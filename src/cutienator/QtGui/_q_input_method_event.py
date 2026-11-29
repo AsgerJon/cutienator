@@ -11,14 +11,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QEvent
+from ..QtCore import QEvent, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QInputMethodEvent(QEvent):
@@ -33,9 +35,12 @@ class QInputMethodEvent(QEvent):
   -----------
 
   Every function of Qt's QInputMethodEvent that has a ritual and that Python
-  can call so far, 6 names in all: 'clone', 'setCommitString',
+  can call so far, 7 names in all: 'clone', 'setCommitString', 'attributes',
   'preeditString', 'commitString', 'replacementStart', 'replacementLength'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QInputMethodEvent that Python can read are attributes, 5 in all:
+  'm_preedit', 'm_commit', 'm_attributes', 'm_replacementStart',
+  'm_replacementLength'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,11 +50,6 @@ class QInputMethodEvent(QEvent):
     operator for it.
   - Qt's 'QInputMethodEvent::~QInputMethodEvent()': the destructor: Python
     never removes a C++ QInputMethodEvent.
-  - Qt's 'QInputMethodEvent::QInputMethodEvent(const QString &preeditText,
-    const QList<Attribute> &attributes)': names
-    'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
-  - Qt's 'const QList<Attribute> &QInputMethodEvent::attributes() const':
-    gives 'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
   - Qt's 'bool operator==(const QInputMethodEvent::Attribute &lhs, const
     QInputMethodEvent::Attribute &rhs)': an operator between other classes,
     written inside this one.
@@ -73,9 +73,6 @@ class QInputMethodEvent(QEvent):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QInputMethodEvent.
-  - Each name of Qt's QInputMethodEvent that has no cute function yet,
-    'attributes', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QInputMethodEvent, each a class in here as in
@@ -110,9 +107,10 @@ class QInputMethodEvent(QEvent):
     What exists
     -----------
 
-    No function of Qt's QInputMethodEvent::Attribute yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QInputMethodEvent::Attribute yet. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QInputMethodEvent::Attribute that Python can read are attributes, 3 in
+    all: 'start', 'length', 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -126,6 +124,9 @@ class QInputMethodEvent(QEvent):
     - Qt's 'QInputMethodEvent::Attribute::~Attribute()': the destructor:
       Python removes its C++ QInputMethodEvent::Attribute by it, and has no
       other use for it.
+    - Qt's 'reads the data member AttributeType
+      QInputMethodEvent::Attribute::type': gives the enum
+      'QInputMethodEvent::AttributeType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -139,9 +140,6 @@ class QInputMethodEvent(QEvent):
       there is as in C++.
     - A function giving a QInputMethodEvent::Attribute back gives a copy the
       ritual made for Python, in a new cute QInputMethodEvent::Attribute.
-    - Each name of Qt's QInputMethodEvent::Attribute that has no cute
-      function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +164,15 @@ class QInputMethodEvent(QEvent):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QInputMethodEvent::Attribute, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    start = Field()
+    length = Field()
+    value = Field()
 
     #  Virtual Variables
 
@@ -173,9 +180,85 @@ class QInputMethodEvent(QEvent):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @start.GET
+    def _getStart(self) -> int:
+      """
+      Reads Qt's data member 'int QInputMethodEvent::Attribute::start'.
+      """
+      #  reads the data member int QInputMethodEvent::Attribute::start
+      return self.uglySide.call(
+          'ritual_get_17QInputMethodEvent9Attribute5start',
+      )
+
+    @length.GET
+    def _getLength(self) -> int:
+      """
+      Reads Qt's data member 'int QInputMethodEvent::Attribute::length'.
+      """
+      #  reads the data member int QInputMethodEvent::Attribute::length
+      return self.uglySide.call(
+          'ritual_get_17QInputMethodEvent9Attribute6length',
+      )
+
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant QInputMethodEvent::Attribute::value'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QInputMethodEvent::Attribute. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVariant QInputMethodEvent::Attribute::value
+      address = self.uglySide.call(
+          'ritual_get_17QInputMethodEvent9Attribute5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @start.SET
+    def _setStart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QInputMethodEvent::Attribute::start'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('start', value, int)
+      #  writes the data member int QInputMethodEvent::Attribute::start
+      self.uglySide.call(
+          'ritual_set_17QInputMethodEvent9Attribute5start', value,
+      )
+
+    @length.SET
+    def _setLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QInputMethodEvent::Attribute::length'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('length', value, int)
+      #  writes the data member int QInputMethodEvent::Attribute::length
+      self.uglySide.call(
+          'ritual_set_17QInputMethodEvent9Attribute6length', value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant QInputMethodEvent::Attribute::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant QInputMethodEvent::Attribute::value
+      self.uglySide.call(
+          'ritual_set_17QInputMethodEvent9Attribute5value',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,29 +268,46 @@ class QInputMethodEvent(QEvent):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Attribute:
+      """
+      Gives a new QInputMethodEvent::Attribute made by Qt's copy constructor:
+      a C++ QInputMethodEvent::Attribute of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QInputMethodEvent.Attribute(self)
+
+    def __deepcopy__(self, memo: dict) -> Attribute:
+      """As '__copy__': C++ copies a QInputMethodEvent::Attribute whole."""
+      return QInputMethodEvent.Attribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QInputMethodEvent.Attribute) -> None:
       """
-      - Qt's 'QInputMethodEvent::Attribute::Attribute(AttributeType typ, int
-        s, int l, QVariant val)': names the enum
-        'QInputMethodEvent::AttributeType', whose class cannot be named here.
-      - Qt's 'QInputMethodEvent::Attribute::Attribute(AttributeType typ, int
-        s, int l)': names the enum 'QInputMethodEvent::AttributeType', whose
-        class cannot be named here.
+      Notes what was given, for Qt's
+      'QInputMethodEvent::Attribute::Attribute(const
+      QInputMethodEvent::Attribute &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qinputmethodevent-attribute.html#Attribute
+
+      Parameters
+      ----------
+
+      other : QInputMethodEvent.Attribute
+        Passed on as a value: Qt reads the C++ QInputMethodEvent::Attribute,
+        which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QInputMethodEvent.Attribute.__init__' has no cute function yet. "
-          "Qt's 'QInputMethodEvent::Attribute::Attribute(AttributeType typ, "
-          "int s, int l, QVariant val)': names the enum "
-          "'QInputMethodEvent::AttributeType', whose class cannot be named "
-          "here. Qt's "
-          "'QInputMethodEvent::Attribute::Attribute(AttributeType typ, int "
-          "s, int l)': names the enum 'QInputMethodEvent::AttributeType', "
-          "whose class cannot be named here.")
+      #  QInputMethodEvent::Attribute::Attribute(const
+      #      QInputMethodEvent::Attribute &other)
+      self._noteCreation(QInputMethodEvent.Attribute, lambda: Rituals.call(
+          'ritual_ZN17QInputMethodEvent9AttributeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +328,19 @@ class QInputMethodEvent(QEvent):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QInputMethodEvent::Attribute>': the list of
+  #  QInputMethodEvent::Attribute, which 'QList[Attribute]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QInputMethodEvent::Attribute.
+  QList.createKind(
+      Attribute, 'value',
+      make='ritual_list_make_QInputMethodEvent__Attribute',
+      add='ritual_list_add_QInputMethodEvent__Attribute',
+      size='ritual_list_size_QInputMethodEvent__Attribute',
+      at='ritual_list_at_QInputMethodEvent__Attribute',
+      drop='ritual_list_drop_QInputMethodEvent__Attribute',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,12 +364,72 @@ class QInputMethodEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputMethodEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_preedit = Field()
+  m_commit = Field()
+  m_attributes = Field()
+  m_replacementStart = Field()
+  m_replacementLength = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_preedit.GET
+  def _getM_preedit(self) -> str:
+    """
+    Reads Qt's data member 'QString QInputMethodEvent::m_preedit'.
+    """
+    #  reads the data member QString QInputMethodEvent::m_preedit
+    return self.uglySide.call('ritual_get_17QInputMethodEvent9m_preedit')
+
+  @m_commit.GET
+  def _getM_commit(self) -> str:
+    """
+    Reads Qt's data member 'QString QInputMethodEvent::m_commit'.
+    """
+    #  reads the data member QString QInputMethodEvent::m_commit
+    return self.uglySide.call('ritual_get_17QInputMethodEvent8m_commit')
+
+  @m_attributes.GET
+  def _getM_attributes(self) -> QList[Attribute]:
+    """
+    Reads Qt's data member 'QList<QInputMethodEvent::Attribute>
+    QInputMethodEvent::m_attributes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QInputMethodEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Attribute> QInputMethodEvent::m_attributes
+    address = self.uglySide.call(
+        'ritual_get_17QInputMethodEvent12m_attributes',
+    )
+    return QList[QInputMethodEvent.Attribute]._cuteInside(address, self)
+
+  @m_replacementStart.GET
+  def _getM_replacementStart(self) -> int:
+    """
+    Reads Qt's data member 'int QInputMethodEvent::m_replacementStart'.
+    """
+    #  reads the data member int QInputMethodEvent::m_replacementStart
+    return self.uglySide.call(
+        'ritual_get_17QInputMethodEvent18m_replacementStart',
+    )
+
+  @m_replacementLength.GET
+  def _getM_replacementLength(self) -> int:
+    """
+    Reads Qt's data member 'int QInputMethodEvent::m_replacementLength'.
+    """
+    #  reads the data member int QInputMethodEvent::m_replacementLength
+    return self.uglySide.call(
+        'ritual_get_17QInputMethodEvent19m_replacementLength',
+    )
 
   def clone(self) -> Optional[QInputMethodEvent]:
     """
@@ -277,6 +450,25 @@ class QInputMethodEvent(QEvent):
       ritual = 'ritual_own_ZNK17QInputMethodEvent5cloneEv'
     address = self.uglySide.call(ritual)
     return QInputMethodEvent._cuteAt(address)
+
+  def attributes(self) -> QList[Attribute]:
+    """
+    Calls Qt's 'const QList<Attribute> &QInputMethodEvent::attributes()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qinputmethodevent.html#attributes
+
+    Returns
+    -------
+
+    QList[Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<Attribute> &QInputMethodEvent::attributes() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QInputMethodEvent10attributesEv',
+    )
+    return QList[QInputMethodEvent.Attribute]._cuteOwning(address)
 
   def preeditString(self) -> str:
     """
@@ -341,6 +533,72 @@ class QInputMethodEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_preedit.SET
+  def _setM_preedit(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QInputMethodEvent::m_preedit'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_preedit', value, str)
+    #  writes the data member QString QInputMethodEvent::m_preedit
+    self.uglySide.call('ritual_set_17QInputMethodEvent9m_preedit', value)
+
+  @m_commit.SET
+  def _setM_commit(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QInputMethodEvent::m_commit'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_commit', value, str)
+    #  writes the data member QString QInputMethodEvent::m_commit
+    self.uglySide.call('ritual_set_17QInputMethodEvent8m_commit', value)
+
+  @m_attributes.SET
+  def _setM_attributes(self, value: QList[Attribute]) -> None:
+    """
+    Writes Qt's data member 'QList<QInputMethodEvent::Attribute>
+    QInputMethodEvent::m_attributes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QInputMethodEvent.Attribute](value)
+    if not isinstance(value, QList[QInputMethodEvent.Attribute]):
+      raise TypeException(
+          'm_attributes', value, QList[QInputMethodEvent.Attribute])
+    #  writes the data member QList<Attribute>
+    #      QInputMethodEvent::m_attributes
+    self.uglySide.call(
+        'ritual_set_17QInputMethodEvent12m_attributes', self._valueOf(value),
+    )
+
+  @m_replacementStart.SET
+  def _setM_replacementStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QInputMethodEvent::m_replacementStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_replacementStart', value, int)
+    #  writes the data member int QInputMethodEvent::m_replacementStart
+    self.uglySide.call(
+        'ritual_set_17QInputMethodEvent18m_replacementStart', value,
+    )
+
+  @m_replacementLength.SET
+  def _setM_replacementLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QInputMethodEvent::m_replacementLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_replacementLength', value, int)
+    #  writes the data member int QInputMethodEvent::m_replacementLength
+    self.uglySide.call(
+        'ritual_set_17QInputMethodEvent19m_replacementLength', value,
+    )
 
   @overload(str)
   @overload(str, int)
@@ -425,6 +683,34 @@ class QInputMethodEvent(QEvent):
         'ritual_ZN17QInputMethodEventC1Ev',
     ))
 
+  @overload(str, QList[Attribute])
+  def __init__(self, preeditText: str, attributes: QList[Attribute]) -> None:
+    """
+    Notes what was given, for Qt's
+    'QInputMethodEvent::QInputMethodEvent(const QString &preeditText, const
+    QList<Attribute> &attributes)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qinputmethodevent.html#QInputMethodEvent
+
+    Parameters
+    ----------
+
+    preeditText : str
+      Passed on as it is: a QString is made of it for the call.
+
+    attributes : QList[Attribute]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QInputMethodEvent::QInputMethodEvent(const QString &preeditText, const
+    #      QList<Attribute> &attributes)
+    self._noteCreation(QInputMethodEvent, lambda: Rituals.call(
+        'ritual_ZN17QInputMethodEventC1ERK7QStringRK5QListINS_9AttributeEE',
+        preeditText, self._valueOf(attributes),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,15 +730,3 @@ class QInputMethodEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def attributes(*__, **_) -> Never:
-    """
-    Qt's 'const QList<Attribute> &QInputMethodEvent::attributes() const':
-    gives 'QList<QInputMethodEvent::Attribute>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QInputMethodEvent.attributes' has no cute function yet. Qt's "
-        "'const QList<Attribute> &QInputMethodEvent::attributes() const': "
-        "gives 'QList<QInputMethodEvent::Attribute>', which has no cute "
-        "class yet.")

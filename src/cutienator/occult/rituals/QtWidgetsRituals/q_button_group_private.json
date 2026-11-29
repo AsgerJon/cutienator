@@ -10,6 +10,14 @@
     "ritual_ZN19QButtonGroupPrivateC1Ev": ["address"],
     "ritual_ZN19QButtonGroupPrivate19detectCheckedButtonEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QButtonGroupPrivate10buttonList": ["address", "address"],
+    "ritual_set_19QButtonGroupPrivate10buttonList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QButtonGroupPrivate9exclusive": ["bool", "address"],
+    "ritual_set_19QButtonGroupPrivate9exclusive": [
+      "nothing", "address", "bool"
     ]
   }
 }

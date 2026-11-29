@@ -13,6 +13,12 @@
     ],
     "ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1Ev": [
+      "address"
+    ],
+    "ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

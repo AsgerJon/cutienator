@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QShaderPrivate that has a ritual and that Python can
   call so far, 3 names in all: 'get', 'readCount', 'qtQsbVersion'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QShaderPrivate that Python can read are attributes, 4 in all: 'ref',
+  'qsbVersion', 'stage', 'desc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -200,6 +204,15 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShaderPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  qsbVersion = Field()
+  stage = Field()
+  desc = Field()
 
   #  Virtual Variables
 
@@ -207,9 +220,102 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QShaderPrivate::ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QShaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QShaderPrivate::ref
+    address = self.uglySide.call('ritual_get_14QShaderPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @qsbVersion.GET
+  def _getQsbVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QShaderPrivate::qsbVersion'.
+    """
+    #  reads the data member int QShaderPrivate::qsbVersion
+    return self.uglySide.call('ritual_get_14QShaderPrivate10qsbVersion')
+
+  @stage.GET
+  def _getStage(self) -> QShader.Stage:
+    """
+    Reads Qt's data member 'QShader::Stage QShaderPrivate::stage'.
+    """
+    #  reads the data member QShader::Stage QShaderPrivate::stage
+    return QShader.Stage(self.uglySide.call(
+        'ritual_get_14QShaderPrivate5stage',
+    ))
+
+  @desc.GET
+  def _getDesc(self) -> QShaderDescription:
+    """
+    Reads Qt's data member 'QShaderDescription QShaderPrivate::desc' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QShaderPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QShaderDescription QShaderPrivate::desc
+    address = self.uglySide.call('ritual_get_14QShaderPrivate4desc')
+    from . import QShaderDescription
+    return QShaderDescription._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QShaderPrivate::ref'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QShaderPrivate::ref
+    self.uglySide.call(
+        'ritual_set_14QShaderPrivate3ref', self._valueOf(value),
+    )
+
+  @qsbVersion.SET
+  def _setQsbVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QShaderPrivate::qsbVersion'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('qsbVersion', value, int)
+    #  writes the data member int QShaderPrivate::qsbVersion
+    self.uglySide.call('ritual_set_14QShaderPrivate10qsbVersion', value)
+
+  @stage.SET
+  def _setStage(self, value: QShader.Stage) -> None:
+    """
+    Writes Qt's data member 'QShader::Stage QShaderPrivate::stage'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShader.Stage):
+      raise TypeException('stage', value, QShader.Stage)
+    #  writes the data member QShader::Stage QShaderPrivate::stage
+    self.uglySide.call('ritual_set_14QShaderPrivate5stage', value.value)
+
+  @desc.SET
+  def _setDesc(self, value: QShaderDescription) -> None:
+    """
+    Writes Qt's data member 'QShaderDescription QShaderPrivate::desc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QShaderDescription
+    if not isinstance(value, QShaderDescription):
+      raise TypeException('desc', value, QShaderDescription)
+    #  writes the data member QShaderDescription QShaderPrivate::desc
+    self.uglySide.call(
+        'ritual_set_14QShaderPrivate4desc', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +324,18 @@ class QShaderPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QShaderPrivate:
+    """
+    Gives a new QShaderPrivate made by Qt's copy constructor: a C++
+    QShaderPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QShaderPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderPrivate:
+    """As '__copy__': C++ copies a QShaderPrivate whole."""
+    return QShaderPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

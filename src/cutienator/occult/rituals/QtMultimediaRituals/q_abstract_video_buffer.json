@@ -14,6 +14,7 @@
     "ritual_take_QAbstractVideoBuffer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN20QAbstractVideoBuffer5unmapEv": ["nothing", "address"]
+    "ritual_own_ZN20QAbstractVideoBuffer5unmapEv": ["nothing", "address"],
+    "ritual_ZN20QAbstractVideoBufferC1Ev": ["address"]
   }
 }

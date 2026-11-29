@@ -30,6 +30,9 @@
     "ritual_own_ZNK15QGeoPathPrivate8containsERK14QGeoCoordinate": [
       "bool", "address", "address"
     ],
-    "ritual_own_ZNK15QGeoPathPrivate4hashEm": ["size_t", "address", "size_t"]
+    "ritual_own_ZNK15QGeoPathPrivate4hashEm": ["size_t", "address", "size_t"],
+    "ritual_ZN15QGeoPathPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_15QGeoPathPrivate7m_width": ["double", "address"],
+    "ritual_set_15QGeoPathPrivate7m_width": ["nothing", "address", "double"]
   }
 }

@@ -52,6 +52,36 @@
     ],
     "ritual_take_QQuickWebEngineAuthenticationDialogRequest": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_42QQuickWebEngineAuthenticationDialogRequest5m_url": [
+      "address", "address"
+    ],
+    "ritual_set_42QQuickWebEngineAuthenticationDialogRequest5m_url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_42QQuickWebEngineAuthenticationDialogRequest7m_realm": [
+      "text", "address"
+    ],
+    "ritual_set_42QQuickWebEngineAuthenticationDialogRequest7m_realm": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_42QQuickWebEngineAuthenticationDialogRequest6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_42QQuickWebEngineAuthenticationDialogRequest6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_42QQuickWebEngineAuthenticationDialogRequest6m_host": [
+      "text", "address"
+    ],
+    "ritual_set_42QQuickWebEngineAuthenticationDialogRequest6m_host": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_42QQuickWebEngineAuthenticationDialogRequest10m_accepted": [
+      "bool", "address"
+    ],
+    "ritual_set_42QQuickWebEngineAuthenticationDialogRequest10m_accepted": [
+      "nothing", "address", "bool"
     ]
   }
 }

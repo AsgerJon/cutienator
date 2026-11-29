@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   'portableTextChanged', 'enabledChanged', 'autoRepeatChanged',
   'contextChanged', 'activated', 'activatedAmbiguously', 'classBegin',
   'componentComplete', 'event'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickShortcut that Python can read
+  are attributes, 4 in all: 'm_enabled', 'm_completed', 'm_autorepeat',
+  'm_context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,12 +180,55 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShortcut, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_completed = Field()
+  m_autorepeat = Field()
+  m_context = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShortcut::m_enabled'.
+    """
+    #  reads the data member bool QQuickShortcut::m_enabled
+    return self.uglySide.call('ritual_get_14QQuickShortcut9m_enabled')
+
+  @m_completed.GET
+  def _getM_completed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShortcut::m_completed'.
+    """
+    #  reads the data member bool QQuickShortcut::m_completed
+    return self.uglySide.call('ritual_get_14QQuickShortcut11m_completed')
+
+  @m_autorepeat.GET
+  def _getM_autorepeat(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickShortcut::m_autorepeat'.
+    """
+    #  reads the data member bool QQuickShortcut::m_autorepeat
+    return self.uglySide.call('ritual_get_14QQuickShortcut12m_autorepeat')
+
+  @m_context.GET
+  def _getM_context(self) -> Qt.ShortcutContext:
+    """
+    Reads Qt's data member 'Qt::ShortcutContext QQuickShortcut::m_context'.
+    """
+    #  reads the data member Qt::ShortcutContext QQuickShortcut::m_context
+    return Qt.ShortcutContext(self.uglySide.call(
+        'ritual_get_14QQuickShortcut9m_context',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -305,6 +352,50 @@ class QQuickShortcut(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShortcut::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickShortcut::m_enabled
+    self.uglySide.call('ritual_set_14QQuickShortcut9m_enabled', value)
+
+  @m_completed.SET
+  def _setM_completed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShortcut::m_completed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_completed', value, bool)
+    #  writes the data member bool QQuickShortcut::m_completed
+    self.uglySide.call('ritual_set_14QQuickShortcut11m_completed', value)
+
+  @m_autorepeat.SET
+  def _setM_autorepeat(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickShortcut::m_autorepeat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autorepeat', value, bool)
+    #  writes the data member bool QQuickShortcut::m_autorepeat
+    self.uglySide.call('ritual_set_14QQuickShortcut12m_autorepeat', value)
+
+  @m_context.SET
+  def _setM_context(self, value: Qt.ShortcutContext) -> None:
+    """
+    Writes Qt's data member 'Qt::ShortcutContext QQuickShortcut::m_context'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ShortcutContext):
+      raise TypeException('m_context', value, Qt.ShortcutContext)
+    #  writes the data member Qt::ShortcutContext QQuickShortcut::m_context
+    self.uglySide.call('ritual_set_14QQuickShortcut9m_context', value.value)
 
   @overload(QVariant)
   def setSequence(self, sequence: QVariant) -> None:

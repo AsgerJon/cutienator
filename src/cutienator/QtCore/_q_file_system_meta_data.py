@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
@@ -45,7 +48,11 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   'wasDeleted', 'isLnkFile', 'isJunction', 'size', 'setPermissions',
   'accessTime', 'birthTime', 'metadataChangeTime', 'modificationTime',
   'userId', 'groupId', 'ownerId', 'isReadable', 'isWritable', 'isExecutable'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QFileSystemMetaData that Python can read are attributes, 9 in all:
+  'knownFlagsMask', 'entryFlags', 'size_', 'accessTime_', 'birthTime_',
+  'metadataChangeTime_', 'modificationTime_', 'userId_', 'groupId_'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,7 +70,7 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 35 functions Qt declares: 1 cannot be called and cannot be called
+  2 of the 36 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied; 1 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
@@ -166,12 +173,111 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileSystemMetaData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  knownFlagsMask = Field()
+  entryFlags = Field()
+  size_ = Field()
+  accessTime_ = Field()
+  birthTime_ = Field()
+  metadataChangeTime_ = Field()
+  modificationTime_ = Field()
+  userId_ = Field()
+  groupId_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @knownFlagsMask.GET
+  def _getKnownFlagsMask(self) -> MetaDataFlags:
+    """
+    Reads Qt's data member 'QFileSystemMetaData::MetaDataFlags
+    QFileSystemMetaData::knownFlagsMask'.
+    """
+    #  reads the data member MetaDataFlags
+    #      QFileSystemMetaData::knownFlagsMask
+    return QFileSystemMetaData.MetaDataFlags(self.uglySide.call(
+        'ritual_get_19QFileSystemMetaData14knownFlagsMask',
+    ))
+
+  @entryFlags.GET
+  def _getEntryFlags(self) -> MetaDataFlags:
+    """
+    Reads Qt's data member 'QFileSystemMetaData::MetaDataFlags
+    QFileSystemMetaData::entryFlags'.
+    """
+    #  reads the data member MetaDataFlags QFileSystemMetaData::entryFlags
+    return QFileSystemMetaData.MetaDataFlags(self.uglySide.call(
+        'ritual_get_19QFileSystemMetaData10entryFlags',
+    ))
+
+  @size_.GET
+  def _getSize_(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileSystemMetaData::size_'.
+    """
+    #  reads the data member qint64 QFileSystemMetaData::size_
+    return self.uglySide.call('ritual_get_19QFileSystemMetaData5size_')
+
+  @accessTime_.GET
+  def _getAccessTime_(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileSystemMetaData::accessTime_'.
+    """
+    #  reads the data member qint64 QFileSystemMetaData::accessTime_
+    return self.uglySide.call(
+        'ritual_get_19QFileSystemMetaData11accessTime_',
+    )
+
+  @birthTime_.GET
+  def _getBirthTime_(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileSystemMetaData::birthTime_'.
+    """
+    #  reads the data member qint64 QFileSystemMetaData::birthTime_
+    return self.uglySide.call('ritual_get_19QFileSystemMetaData10birthTime_')
+
+  @metadataChangeTime_.GET
+  def _getMetadataChangeTime_(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileSystemMetaData::metadataChangeTime_'.
+    """
+    #  reads the data member qint64 QFileSystemMetaData::metadataChangeTime_
+    return self.uglySide.call(
+        'ritual_get_19QFileSystemMetaData19metadataChangeTime_',
+    )
+
+  @modificationTime_.GET
+  def _getModificationTime_(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileSystemMetaData::modificationTime_'.
+    """
+    #  reads the data member qint64 QFileSystemMetaData::modificationTime_
+    return self.uglySide.call(
+        'ritual_get_19QFileSystemMetaData17modificationTime_',
+    )
+
+  @userId_.GET
+  def _getUserId_(self) -> int:
+    """
+    Reads Qt's data member 'uint QFileSystemMetaData::userId_'.
+    """
+    #  reads the data member uint QFileSystemMetaData::userId_
+    return self.uglySide.call('ritual_get_19QFileSystemMetaData7userId_')
+
+  @groupId_.GET
+  def _getGroupId_(self) -> int:
+    """
+    Reads Qt's data member 'uint QFileSystemMetaData::groupId_'.
+    """
+    #  reads the data member uint QFileSystemMetaData::groupId_
+    return self.uglySide.call('ritual_get_19QFileSystemMetaData8groupId_')
 
   @overload(MetaDataFlags)
   def hasFlags(self, flags: MetaDataFlags) -> bool:
@@ -486,6 +592,121 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @knownFlagsMask.SET
+  def _setKnownFlagsMask(self, value: MetaDataFlags) -> None:
+    """
+    Writes Qt's data member 'QFileSystemMetaData::MetaDataFlags
+    QFileSystemMetaData::knownFlagsMask'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFileSystemMetaData.MetaDataFlags):
+      raise TypeException(
+          'knownFlagsMask', value, QFileSystemMetaData.MetaDataFlags)
+    #  writes the data member MetaDataFlags
+    #      QFileSystemMetaData::knownFlagsMask
+    self.uglySide.call(
+        'ritual_set_19QFileSystemMetaData14knownFlagsMask', value.value,
+    )
+
+  @entryFlags.SET
+  def _setEntryFlags(self, value: MetaDataFlags) -> None:
+    """
+    Writes Qt's data member 'QFileSystemMetaData::MetaDataFlags
+    QFileSystemMetaData::entryFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QFileSystemMetaData.MetaDataFlags):
+      raise TypeException(
+          'entryFlags', value, QFileSystemMetaData.MetaDataFlags)
+    #  writes the data member MetaDataFlags QFileSystemMetaData::entryFlags
+    self.uglySide.call(
+        'ritual_set_19QFileSystemMetaData10entryFlags', value.value,
+    )
+
+  @size_.SET
+  def _setSize_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QFileSystemMetaData::size_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size_', value, int)
+    #  writes the data member qint64 QFileSystemMetaData::size_
+    self.uglySide.call('ritual_set_19QFileSystemMetaData5size_', value)
+
+  @accessTime_.SET
+  def _setAccessTime_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QFileSystemMetaData::accessTime_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('accessTime_', value, int)
+    #  writes the data member qint64 QFileSystemMetaData::accessTime_
+    self.uglySide.call(
+        'ritual_set_19QFileSystemMetaData11accessTime_', value,
+    )
+
+  @birthTime_.SET
+  def _setBirthTime_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QFileSystemMetaData::birthTime_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('birthTime_', value, int)
+    #  writes the data member qint64 QFileSystemMetaData::birthTime_
+    self.uglySide.call('ritual_set_19QFileSystemMetaData10birthTime_', value)
+
+  @metadataChangeTime_.SET
+  def _setMetadataChangeTime_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QFileSystemMetaData::metadataChangeTime_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('metadataChangeTime_', value, int)
+    #  writes the data member qint64 QFileSystemMetaData::metadataChangeTime_
+    self.uglySide.call(
+        'ritual_set_19QFileSystemMetaData19metadataChangeTime_', value,
+    )
+
+  @modificationTime_.SET
+  def _setModificationTime_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QFileSystemMetaData::modificationTime_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('modificationTime_', value, int)
+    #  writes the data member qint64 QFileSystemMetaData::modificationTime_
+    self.uglySide.call(
+        'ritual_set_19QFileSystemMetaData17modificationTime_', value,
+    )
+
+  @userId_.SET
+  def _setUserId_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFileSystemMetaData::userId_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('userId_', value, int)
+    #  writes the data member uint QFileSystemMetaData::userId_
+    self.uglySide.call('ritual_set_19QFileSystemMetaData7userId_', value)
+
+  @groupId_.SET
+  def _setGroupId_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFileSystemMetaData::groupId_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('groupId_', value, int)
+    #  writes the data member uint QFileSystemMetaData::groupId_
+    self.uglySide.call('ritual_set_19QFileSystemMetaData8groupId_', value)
+
   @overload(QFileDevice.Permissions)
   def setPermissions(self, permissions: QFileDevice.Permissions) -> None:
     """
@@ -517,6 +738,18 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFileSystemMetaData:
+    """
+    Gives a new QFileSystemMetaData made by Qt's copy constructor: a C++
+    QFileSystemMetaData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFileSystemMetaData(self)
+
+  def __deepcopy__(self, memo: dict) -> QFileSystemMetaData:
+    """As '__copy__': C++ copies a QFileSystemMetaData whole."""
+    return QFileSystemMetaData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -534,6 +767,29 @@ class QFileSystemMetaData(CuteMixin, metaclass=MetaCute):
     #  QFileSystemMetaData::QFileSystemMetaData()
     self._noteCreation(QFileSystemMetaData, lambda: Rituals.call(
         'ritual_ZN19QFileSystemMetaDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFileSystemMetaData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFileSystemMetaData::QFileSystemMetaData(const QFileSystemMetaData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemmetadata.html#QFileSystemMetaData
+
+    Parameters
+    ----------
+
+    other : QFileSystemMetaData
+      Passed on as a value: Qt reads the C++ QFileSystemMetaData, which stays
+      Python's own.
+    """
+    #  QFileSystemMetaData::QFileSystemMetaData(const QFileSystemMetaData
+    #      &other)
+    self._noteCreation(QFileSystemMetaData, lambda: Rituals.call(
+        'ritual_ZN19QFileSystemMetaDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

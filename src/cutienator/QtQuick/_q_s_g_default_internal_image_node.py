@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QSGDefaultInternalImageNode(QSGBasicInternalImageNode):
   'setFiltering', 'setHorizontalWrapMode', 'setVerticalWrapMode',
   'updateMaterialAntialiasing', 'setMaterialTexture', 'materialTexture',
   'updateMaterialBlending', 'supportsWrap'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSGDefaultInternalImageNode
+  that Python can read are attributes, 1 in all: 'm_rc'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -94,12 +98,32 @@ class QSGDefaultInternalImageNode(QSGBasicInternalImageNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultInternalImageNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.GET
+  def _getM_rc(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGDefaultInternalImageNode::m_rc'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGDefaultInternalImageNode::m_rc
+    address = self.uglySide.call(
+        'ritual_get_27QSGDefaultInternalImageNode4m_rc',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
 
   def materialTexture(self) -> Optional[QSGTexture]:
     """
@@ -151,6 +175,23 @@ class QSGDefaultInternalImageNode(QSGBasicInternalImageNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.SET
+  def _setM_rc(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGDefaultInternalImageNode::m_rc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException('m_rc', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGDefaultInternalImageNode::m_rc
+    self.uglySide.call(
+        'ritual_set_27QSGDefaultInternalImageNode4m_rc',
+        self._addressOf(value),
+    )
 
   @overload(QSGTexture.Filtering)
   def setMipmapFiltering(self, filtering: QSGTexture.Filtering) -> None:

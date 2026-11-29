@@ -449,3 +449,27 @@ QSSGCommand *ritual_own_ZN38QQuick3DShaderUtilsRenderPassAddDefine12cloneCommand
     QQuick3DShaderUtilsRenderPassAddDefine *self) {
   return self->QQuick3DShaderUtilsRenderPassAddDefine::cloneCommand();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member QSSGAddShaderDefine
+//      QQuick3DShaderUtilsRenderPassAddDefine::command
+extern "C" Q_DECL_EXPORT
+QSSGAddShaderDefine *ritual_get_38QQuick3DShaderUtilsRenderPassAddDefine7command(
+    QQuick3DShaderUtilsRenderPassAddDefine *self) {
+  return &self->command;
+}
+
+//  writes the data member QSSGAddShaderDefine
+//      QQuick3DShaderUtilsRenderPassAddDefine::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuick3DShaderUtilsRenderPassAddDefine7command(
+    QQuick3DShaderUtilsRenderPassAddDefine *self,
+    const QSSGAddShaderDefine *value) {
+  self->command = *value;
+}

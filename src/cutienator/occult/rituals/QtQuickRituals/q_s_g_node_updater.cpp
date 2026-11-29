@@ -261,3 +261,36 @@ void ritual_own_ZN14QSGNodeUpdater18leaveTransformNodeEP16QSGTransformNode(
   static_cast<OwnQSGNodeUpdater *>(self)->OwnQSGNodeUpdater::leaveTransformNode(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QSGClipNode * QSGNodeUpdater::m_current_clip
+extern "C" Q_DECL_EXPORT
+const QSGClipNode *ritual_get_14QSGNodeUpdater14m_current_clip(
+    QSGNodeUpdater *self) {
+  return self->m_current_clip;
+}
+
+//  writes the data member const QSGClipNode * QSGNodeUpdater::m_current_clip
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSGNodeUpdater14m_current_clip(
+    QSGNodeUpdater *self,
+    const QSGClipNode *value) {
+  self->m_current_clip = value;
+}
+
+//  reads the data member int QSGNodeUpdater::m_force_update
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSGNodeUpdater14m_force_update(QSGNodeUpdater *self) {
+  return self->m_force_update;
+}
+
+//  writes the data member int QSGNodeUpdater::m_force_update
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSGNodeUpdater14m_force_update(
+    QSGNodeUpdater *self,
+    int value) {
+  self->m_force_update = value;
+}

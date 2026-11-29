@@ -54,3 +54,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13VertexIndexerD1Ev(VertexIndexer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  VertexIndexer::VertexIndexer()
+extern "C" Q_DECL_EXPORT
+VertexIndexer *ritual_ZN13VertexIndexerC1Ev() {
+  return new VertexIndexer();
+}
+
+//  VertexIndexer::VertexIndexer(const VertexIndexer &other)
+extern "C" Q_DECL_EXPORT
+VertexIndexer *ritual_ZN13VertexIndexerC1ERKS_(const VertexIndexer *other) {
+  return new VertexIndexer(*other);
+}

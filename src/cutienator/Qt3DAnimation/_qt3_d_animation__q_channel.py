@@ -200,6 +200,18 @@ class QChannel(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QChannel:
+    """
+    Gives a new Qt3DAnimation::QChannel made by Qt's copy constructor: a C++
+    Qt3DAnimation::QChannel of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QChannel(self)
+
+  def __deepcopy__(self, memo: dict) -> QChannel:
+    """As '__copy__': C++ copies a Qt3DAnimation::QChannel whole."""
+    return QChannel(self)
+
   @overload(THIS)
   def __eq__(self, a1: QChannel) -> bool:
     """

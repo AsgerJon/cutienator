@@ -345,3 +345,22 @@ QV4::Heap::String *ritual_ZNK3QV414IdentifierHash8toStringIPNS_4Heap6StringEEET_
     const QV4::IdentifierHash *self, const QV4::PropertyKey *key) {
   return self->toString<QV4::Heap::String *>(*key);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member IdentifierHashData * QV4::IdentifierHash::d
+extern "C" Q_DECL_EXPORT
+QV4::IdentifierHashData *ritual_get_3QV414IdentifierHash1d(
+    QV4::IdentifierHash *self) {
+  return self->d;
+}
+
+//  writes the data member IdentifierHashData * QV4::IdentifierHash::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414IdentifierHash1d(
+    QV4::IdentifierHash *self,
+    QV4::IdentifierHashData *value) {
+  self->d = value;
+}

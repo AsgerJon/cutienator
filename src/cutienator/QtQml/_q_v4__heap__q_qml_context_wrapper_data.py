@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlContextWrapperData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QQmlContextWrapperData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::QQmlContextWrapperData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::QQmlContextWrapperData yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,61 @@ class QQmlContextWrapperData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlContextWrapperData:
+    """
+    Gives a new QV4::Heap::QQmlContextWrapperData made by Qt's copy
+    constructor: a C++ QV4::Heap::QQmlContextWrapperData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlContextWrapperData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlContextWrapperData:
+    """As '__copy__': C++ copies a QV4::Heap::QQmlContextWrapperData whole."""
+    return QQmlContextWrapperData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::QQmlContextWrapperData::QQmlContextWrapperData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlcontextwrapperdata.html
+    """
+    #  QV4::Heap::QQmlContextWrapperData::QQmlContextWrapperData()
+    self._noteCreation(QQmlContextWrapperData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap22QQmlContextWrapperDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlContextWrapperData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::QQmlContextWrapperData::QQmlContextWrapperData(const
+    QV4::Heap::QQmlContextWrapperData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-qqmlcontextwrapperdata.html
+
+    Parameters
+    ----------
+
+    other : QQmlContextWrapperData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::QQmlContextWrapperData, which stays Python's own.
+    """
+    #  QV4::Heap::QQmlContextWrapperData::QQmlContextWrapperData(const
+    #      QV4::Heap::QQmlContextWrapperData &other)
+    self._noteCreation(QQmlContextWrapperData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap22QQmlContextWrapperDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::QQmlContextWrapperData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -106,3 +106,22 @@ bool ritual_own_ZN3QV48Compiler16ControlFlowBlock14requiresUnwindEv(
     QV4::Compiler::ControlFlowBlock *self) {
   return self->QV4::Compiler::ControlFlowBlock::requiresUnwind();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Context * QV4::Compiler::ControlFlowBlock::block
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context *ritual_get_3QV48Compiler16ControlFlowBlock5block(
+    QV4::Compiler::ControlFlowBlock *self) {
+  return self->block;
+}
+
+//  writes the data member Context * QV4::Compiler::ControlFlowBlock::block
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler16ControlFlowBlock5block(
+    QV4::Compiler::ControlFlowBlock *self,
+    QV4::Compiler::Context *value) {
+  self->block = value;
+}

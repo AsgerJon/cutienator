@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
 from . import QQuick3DParticleAffector
 
@@ -63,7 +66,12 @@ class QQuick3DParticleAttractor(QQuick3DParticleAffector):
   'shapeChanged', 'durationChanged', 'durationVariationChanged',
   'hideAtEndChanged', 'useCachedPositionsChanged', 'positionsAmountChanged',
   'prepareToAffect', 'affectParticle', 'updateShapePositions'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleAttractor that Python can read are attributes, 11 in all:
+  'm_shape', 'm_shapePositionList', 'm_centerPos', 'm_particleTransform',
+  'm_shapeDirty', 'm_duration', 'm_durationVariation', 'm_positionVariation',
+  'm_hideAtEnd', 'm_useCachedPositions', 'm_positionsAmount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,12 +169,170 @@ class QQuick3DParticleAttractor(QQuick3DParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleAttractor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_shape = Field()
+  m_shapePositionList = Field()
+  m_centerPos = Field()
+  m_particleTransform = Field()
+  m_shapeDirty = Field()
+  m_duration = Field()
+  m_durationVariation = Field()
+  m_positionVariation = Field()
+  m_hideAtEnd = Field()
+  m_useCachedPositions = Field()
+  m_positionsAmount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shape.GET
+  def _getM_shape(self) -> Optional[QQuick3DParticleAbstractShape]:
+    """
+    Reads Qt's data member 'QQuick3DParticleAbstractShape *
+    QQuick3DParticleAttractor::m_shape'.
+    """
+    #  reads the data member QQuick3DParticleAbstractShape *
+    #      QQuick3DParticleAttractor::m_shape
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor7m_shape',
+    )
+    from . import QQuick3DParticleAbstractShape
+    return QQuick3DParticleAbstractShape._cuteAt(address)
+
+  @m_shapePositionList.GET
+  def _getM_shapePositionList(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D>
+    QQuick3DParticleAttractor::m_shapePositionList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleAttractor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QVector3D>
+    #      QQuick3DParticleAttractor::m_shapePositionList
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor19m_shapePositionList',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_centerPos.GET
+  def _getM_centerPos(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleAttractor::m_centerPos'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleAttractor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleAttractor::m_centerPos
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor11m_centerPos',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_particleTransform.GET
+  def _getM_particleTransform(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QQuick3DParticleAttractor::m_particleTransform' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleAttractor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QQuick3DParticleAttractor::m_particleTransform
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor19m_particleTransform',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_shapeDirty.GET
+  def _getM_shapeDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleAttractor::m_shapeDirty'.
+    """
+    #  reads the data member bool QQuick3DParticleAttractor::m_shapeDirty
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor12m_shapeDirty',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleAttractor::m_duration'.
+    """
+    #  reads the data member int QQuick3DParticleAttractor::m_duration
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor10m_duration',
+    )
+
+  @m_durationVariation.GET
+  def _getM_durationVariation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleAttractor::m_durationVariation'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleAttractor::m_durationVariation
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor19m_durationVariation',
+    )
+
+  @m_positionVariation.GET
+  def _getM_positionVariation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleAttractor::m_positionVariation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleAttractor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleAttractor::m_positionVariation
+    address = self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor19m_positionVariation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_hideAtEnd.GET
+  def _getM_hideAtEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleAttractor::m_hideAtEnd'.
+    """
+    #  reads the data member bool QQuick3DParticleAttractor::m_hideAtEnd
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor11m_hideAtEnd',
+    )
+
+  @m_useCachedPositions.GET
+  def _getM_useCachedPositions(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleAttractor::m_useCachedPositions'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleAttractor::m_useCachedPositions
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor20m_useCachedPositions',
+    )
+
+  @m_positionsAmount.GET
+  def _getM_positionsAmount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleAttractor::m_positionsAmount'.
+    """
+    #  reads the data member int QQuick3DParticleAttractor::m_positionsAmount
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DParticleAttractor17m_positionsAmount',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -297,6 +463,179 @@ class QQuick3DParticleAttractor(QQuick3DParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shape.SET
+  def _setM_shape(self, value: QQuick3DParticleAbstractShape) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleAbstractShape *
+    QQuick3DParticleAttractor::m_shape'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleAbstractShape
+    if not isinstance(value, (QQuick3DParticleAbstractShape, NoneType)):
+      raise TypeException(
+          'm_shape', value, QQuick3DParticleAbstractShape, NoneType)
+    #  writes the data member QQuick3DParticleAbstractShape *
+    #      QQuick3DParticleAttractor::m_shape
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor7m_shape',
+        self._addressOf(value),
+    )
+
+  @m_shapePositionList.SET
+  def _setM_shapePositionList(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D>
+    QQuick3DParticleAttractor::m_shapePositionList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_shapePositionList', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D>
+    #      QQuick3DParticleAttractor::m_shapePositionList
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor19m_shapePositionList',
+        self._valueOf(value),
+    )
+
+  @m_centerPos.SET
+  def _setM_centerPos(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleAttractor::m_centerPos'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_centerPos', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleAttractor::m_centerPos
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor11m_centerPos',
+        self._valueOf(value),
+    )
+
+  @m_particleTransform.SET
+  def _setM_particleTransform(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QQuick3DParticleAttractor::m_particleTransform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_particleTransform', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QQuick3DParticleAttractor::m_particleTransform
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor19m_particleTransform',
+        self._valueOf(value),
+    )
+
+  @m_shapeDirty.SET
+  def _setM_shapeDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleAttractor::m_shapeDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_shapeDirty', value, bool)
+    #  writes the data member bool QQuick3DParticleAttractor::m_shapeDirty
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor12m_shapeDirty', value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleAttractor::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuick3DParticleAttractor::m_duration
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor10m_duration', value,
+    )
+
+  @m_durationVariation.SET
+  def _setM_durationVariation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleAttractor::m_durationVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_durationVariation', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleAttractor::m_durationVariation
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor19m_durationVariation', value,
+    )
+
+  @m_positionVariation.SET
+  def _setM_positionVariation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleAttractor::m_positionVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_positionVariation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleAttractor::m_positionVariation
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor19m_positionVariation',
+        self._valueOf(value),
+    )
+
+  @m_hideAtEnd.SET
+  def _setM_hideAtEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleAttractor::m_hideAtEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hideAtEnd', value, bool)
+    #  writes the data member bool QQuick3DParticleAttractor::m_hideAtEnd
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor11m_hideAtEnd', value,
+    )
+
+  @m_useCachedPositions.SET
+  def _setM_useCachedPositions(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleAttractor::m_useCachedPositions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useCachedPositions', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleAttractor::m_useCachedPositions
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor20m_useCachedPositions',
+        value,
+    )
+
+  @m_positionsAmount.SET
+  def _setM_positionsAmount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleAttractor::m_positionsAmount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_positionsAmount', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleAttractor::m_positionsAmount
+    self.uglySide.call(
+        'ritual_set_25QQuick3DParticleAttractor17m_positionsAmount', value,
+    )
 
   @overload(QVector3D)
   def setPositionVariation(self, positionVariation: QVector3D) -> None:

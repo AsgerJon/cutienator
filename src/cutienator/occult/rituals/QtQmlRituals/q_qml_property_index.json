@@ -20,6 +20,9 @@
     "ritual_ZNK17QQmlPropertyIndexeqERKS_": ["bool", "address", "address"],
     "ritual_ZNK17QQmlPropertyIndexneERKS_": ["bool", "address", "address"],
     "ritual_ZN17QQmlPropertyIndex6encodeEii": ["int", "int", "int"],
-    "ritual_ZN17QQmlPropertyIndexD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQmlPropertyIndexD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQmlPropertyIndexC1ERKS_": ["address", "address"],
+    "ritual_get_17QQmlPropertyIndex5index": ["int", "address"],
+    "ritual_set_17QQmlPropertyIndex5index": ["nothing", "address", "int"]
   }
 }

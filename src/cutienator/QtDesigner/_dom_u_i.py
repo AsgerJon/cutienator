@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -101,7 +103,18 @@ class DomUI(CuteMixin, metaclass=MetaCute):
   'clearElementSlots', 'elementButtonGroups', 'takeElementButtonGroups',
   'setElementButtonGroups', 'hasElementButtonGroups',
   'clearElementButtonGroups'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomUI that Python can read are
+  attributes, 33 in all: 'm_attr_version', 'm_has_attr_version',
+  'm_attr_language', 'm_has_attr_language', 'm_attr_displayname',
+  'm_has_attr_displayname', 'm_attr_idbasedtr', 'm_has_attr_idbasedtr',
+  'm_attr_label', 'm_has_attr_label', 'm_attr_connectslotsbyname',
+  'm_has_attr_connectslotsbyname', 'm_attr_stdsetdef',
+  'm_has_attr_stdsetdef', 'm_attr_stdSetDef', 'm_has_attr_stdSetDef',
+  'm_children', 'm_author', 'm_comment', 'm_exportMacro', 'm_class',
+  'm_widget', 'm_layoutDefault', 'm_layoutFunction', 'm_pixmapFunction',
+  'm_customWidgets', 'm_tabStops', 'm_includes', 'm_resources',
+  'm_connections', 'm_designerdata', 'm_slots', 'm_buttonGroups'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +155,338 @@ class DomUI(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomUI, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_version = Field()
+  m_has_attr_version = Field()
+  m_attr_language = Field()
+  m_has_attr_language = Field()
+  m_attr_displayname = Field()
+  m_has_attr_displayname = Field()
+  m_attr_idbasedtr = Field()
+  m_has_attr_idbasedtr = Field()
+  m_attr_label = Field()
+  m_has_attr_label = Field()
+  m_attr_connectslotsbyname = Field()
+  m_has_attr_connectslotsbyname = Field()
+  m_attr_stdsetdef = Field()
+  m_has_attr_stdsetdef = Field()
+  m_attr_stdSetDef = Field()
+  m_has_attr_stdSetDef = Field()
+  m_children = Field()
+  m_author = Field()
+  m_comment = Field()
+  m_exportMacro = Field()
+  m_class = Field()
+  m_widget = Field()
+  m_layoutDefault = Field()
+  m_layoutFunction = Field()
+  m_pixmapFunction = Field()
+  m_customWidgets = Field()
+  m_tabStops = Field()
+  m_includes = Field()
+  m_resources = Field()
+  m_connections = Field()
+  m_designerdata = Field()
+  m_slots = Field()
+  m_buttonGroups = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_version.GET
+  def _getM_attr_version(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_attr_version'.
+    """
+    #  reads the data member QString DomUI::m_attr_version
+    return self.uglySide.call('ritual_get_5DomUI14m_attr_version')
+
+  @m_has_attr_version.GET
+  def _getM_has_attr_version(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_version'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_version
+    return self.uglySide.call('ritual_get_5DomUI18m_has_attr_version')
+
+  @m_attr_language.GET
+  def _getM_attr_language(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_attr_language'.
+    """
+    #  reads the data member QString DomUI::m_attr_language
+    return self.uglySide.call('ritual_get_5DomUI15m_attr_language')
+
+  @m_has_attr_language.GET
+  def _getM_has_attr_language(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_language'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_language
+    return self.uglySide.call('ritual_get_5DomUI19m_has_attr_language')
+
+  @m_attr_displayname.GET
+  def _getM_attr_displayname(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_attr_displayname'.
+    """
+    #  reads the data member QString DomUI::m_attr_displayname
+    return self.uglySide.call('ritual_get_5DomUI18m_attr_displayname')
+
+  @m_has_attr_displayname.GET
+  def _getM_has_attr_displayname(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_displayname'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_displayname
+    return self.uglySide.call('ritual_get_5DomUI22m_has_attr_displayname')
+
+  @m_attr_idbasedtr.GET
+  def _getM_attr_idbasedtr(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_attr_idbasedtr'.
+    """
+    #  reads the data member bool DomUI::m_attr_idbasedtr
+    return self.uglySide.call('ritual_get_5DomUI16m_attr_idbasedtr')
+
+  @m_has_attr_idbasedtr.GET
+  def _getM_has_attr_idbasedtr(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_idbasedtr'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_idbasedtr
+    return self.uglySide.call('ritual_get_5DomUI20m_has_attr_idbasedtr')
+
+  @m_attr_label.GET
+  def _getM_attr_label(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_attr_label'.
+    """
+    #  reads the data member QString DomUI::m_attr_label
+    return self.uglySide.call('ritual_get_5DomUI12m_attr_label')
+
+  @m_has_attr_label.GET
+  def _getM_has_attr_label(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_label'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_label
+    return self.uglySide.call('ritual_get_5DomUI16m_has_attr_label')
+
+  @m_attr_connectslotsbyname.GET
+  def _getM_attr_connectslotsbyname(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_attr_connectslotsbyname'.
+    """
+    #  reads the data member bool DomUI::m_attr_connectslotsbyname
+    return self.uglySide.call('ritual_get_5DomUI25m_attr_connectslotsbyname')
+
+  @m_has_attr_connectslotsbyname.GET
+  def _getM_has_attr_connectslotsbyname(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_connectslotsbyname'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_connectslotsbyname
+    return self.uglySide.call(
+        'ritual_get_5DomUI29m_has_attr_connectslotsbyname',
+    )
+
+  @m_attr_stdsetdef.GET
+  def _getM_attr_stdsetdef(self) -> int:
+    """
+    Reads Qt's data member 'int DomUI::m_attr_stdsetdef'.
+    """
+    #  reads the data member int DomUI::m_attr_stdsetdef
+    return self.uglySide.call('ritual_get_5DomUI16m_attr_stdsetdef')
+
+  @m_has_attr_stdsetdef.GET
+  def _getM_has_attr_stdsetdef(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_stdsetdef'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_stdsetdef
+    return self.uglySide.call('ritual_get_5DomUI20m_has_attr_stdsetdef')
+
+  @m_attr_stdSetDef.GET
+  def _getM_attr_stdSetDef(self) -> int:
+    """
+    Reads Qt's data member 'int DomUI::m_attr_stdSetDef'.
+    """
+    #  reads the data member int DomUI::m_attr_stdSetDef
+    return self.uglySide.call('ritual_get_5DomUI16m_attr_stdSetDef')
+
+  @m_has_attr_stdSetDef.GET
+  def _getM_has_attr_stdSetDef(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomUI::m_has_attr_stdSetDef'.
+    """
+    #  reads the data member bool DomUI::m_has_attr_stdSetDef
+    return self.uglySide.call('ritual_get_5DomUI20m_has_attr_stdSetDef')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomUI::m_children'.
+    """
+    #  reads the data member uint DomUI::m_children
+    return self.uglySide.call('ritual_get_5DomUI10m_children')
+
+  @m_author.GET
+  def _getM_author(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_author'.
+    """
+    #  reads the data member QString DomUI::m_author
+    return self.uglySide.call('ritual_get_5DomUI8m_author')
+
+  @m_comment.GET
+  def _getM_comment(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_comment'.
+    """
+    #  reads the data member QString DomUI::m_comment
+    return self.uglySide.call('ritual_get_5DomUI9m_comment')
+
+  @m_exportMacro.GET
+  def _getM_exportMacro(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_exportMacro'.
+    """
+    #  reads the data member QString DomUI::m_exportMacro
+    return self.uglySide.call('ritual_get_5DomUI13m_exportMacro')
+
+  @m_class.GET
+  def _getM_class(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_class'.
+    """
+    #  reads the data member QString DomUI::m_class
+    return self.uglySide.call('ritual_get_5DomUI7m_class')
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[DomWidget]:
+    """
+    Reads Qt's data member 'DomWidget * DomUI::m_widget'.
+    """
+    #  reads the data member DomWidget * DomUI::m_widget
+    address = self.uglySide.call('ritual_get_5DomUI8m_widget')
+    from . import DomWidget
+    return DomWidget._cuteAt(address)
+
+  @m_layoutDefault.GET
+  def _getM_layoutDefault(self) -> Optional[DomLayoutDefault]:
+    """
+    Reads Qt's data member 'DomLayoutDefault * DomUI::m_layoutDefault'.
+    """
+    #  reads the data member DomLayoutDefault * DomUI::m_layoutDefault
+    address = self.uglySide.call('ritual_get_5DomUI15m_layoutDefault')
+    from . import DomLayoutDefault
+    return DomLayoutDefault._cuteAt(address)
+
+  @m_layoutFunction.GET
+  def _getM_layoutFunction(self) -> Optional[DomLayoutFunction]:
+    """
+    Reads Qt's data member 'DomLayoutFunction * DomUI::m_layoutFunction'.
+    """
+    #  reads the data member DomLayoutFunction * DomUI::m_layoutFunction
+    address = self.uglySide.call('ritual_get_5DomUI16m_layoutFunction')
+    from . import DomLayoutFunction
+    return DomLayoutFunction._cuteAt(address)
+
+  @m_pixmapFunction.GET
+  def _getM_pixmapFunction(self) -> str:
+    """
+    Reads Qt's data member 'QString DomUI::m_pixmapFunction'.
+    """
+    #  reads the data member QString DomUI::m_pixmapFunction
+    return self.uglySide.call('ritual_get_5DomUI16m_pixmapFunction')
+
+  @m_customWidgets.GET
+  def _getM_customWidgets(self) -> Optional[DomCustomWidgets]:
+    """
+    Reads Qt's data member 'DomCustomWidgets * DomUI::m_customWidgets'.
+    """
+    #  reads the data member DomCustomWidgets * DomUI::m_customWidgets
+    address = self.uglySide.call('ritual_get_5DomUI15m_customWidgets')
+    from . import DomCustomWidgets
+    return DomCustomWidgets._cuteAt(address)
+
+  @m_tabStops.GET
+  def _getM_tabStops(self) -> Optional[DomTabStops]:
+    """
+    Reads Qt's data member 'DomTabStops * DomUI::m_tabStops'.
+    """
+    #  reads the data member DomTabStops * DomUI::m_tabStops
+    address = self.uglySide.call('ritual_get_5DomUI10m_tabStops')
+    from . import DomTabStops
+    return DomTabStops._cuteAt(address)
+
+  @m_includes.GET
+  def _getM_includes(self) -> Optional[DomIncludes]:
+    """
+    Reads Qt's data member 'DomIncludes * DomUI::m_includes'.
+    """
+    #  reads the data member DomIncludes * DomUI::m_includes
+    address = self.uglySide.call('ritual_get_5DomUI10m_includes')
+    from . import DomIncludes
+    return DomIncludes._cuteAt(address)
+
+  @m_resources.GET
+  def _getM_resources(self) -> Optional[DomResources]:
+    """
+    Reads Qt's data member 'DomResources * DomUI::m_resources'.
+    """
+    #  reads the data member DomResources * DomUI::m_resources
+    address = self.uglySide.call('ritual_get_5DomUI11m_resources')
+    from . import DomResources
+    return DomResources._cuteAt(address)
+
+  @m_connections.GET
+  def _getM_connections(self) -> Optional[DomConnections]:
+    """
+    Reads Qt's data member 'DomConnections * DomUI::m_connections'.
+    """
+    #  reads the data member DomConnections * DomUI::m_connections
+    address = self.uglySide.call('ritual_get_5DomUI13m_connections')
+    from . import DomConnections
+    return DomConnections._cuteAt(address)
+
+  @m_designerdata.GET
+  def _getM_designerdata(self) -> Optional[DomDesignerData]:
+    """
+    Reads Qt's data member 'DomDesignerData * DomUI::m_designerdata'.
+    """
+    #  reads the data member DomDesignerData * DomUI::m_designerdata
+    address = self.uglySide.call('ritual_get_5DomUI14m_designerdata')
+    from . import DomDesignerData
+    return DomDesignerData._cuteAt(address)
+
+  @m_slots.GET
+  def _getM_slots(self) -> Optional[DomSlots]:
+    """
+    Reads Qt's data member 'DomSlots * DomUI::m_slots'.
+    """
+    #  reads the data member DomSlots * DomUI::m_slots
+    address = self.uglySide.call('ritual_get_5DomUI7m_slots')
+    from . import DomSlots
+    return DomSlots._cuteAt(address)
+
+  @m_buttonGroups.GET
+  def _getM_buttonGroups(self) -> Optional[DomButtonGroups]:
+    """
+    Reads Qt's data member 'DomButtonGroups * DomUI::m_buttonGroups'.
+    """
+    #  reads the data member DomButtonGroups * DomUI::m_buttonGroups
+    address = self.uglySide.call('ritual_get_5DomUI14m_buttonGroups')
+    from . import DomButtonGroups
+    return DomButtonGroups._cuteAt(address)
 
   def hasAttributeVersion(self) -> bool:
     """
@@ -745,6 +1084,403 @@ class DomUI(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_version.SET
+  def _setM_attr_version(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_attr_version'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_version', value, str)
+    #  writes the data member QString DomUI::m_attr_version
+    self.uglySide.call('ritual_set_5DomUI14m_attr_version', value)
+
+  @m_has_attr_version.SET
+  def _setM_has_attr_version(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_version'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_version', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_version
+    self.uglySide.call('ritual_set_5DomUI18m_has_attr_version', value)
+
+  @m_attr_language.SET
+  def _setM_attr_language(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_attr_language'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_language', value, str)
+    #  writes the data member QString DomUI::m_attr_language
+    self.uglySide.call('ritual_set_5DomUI15m_attr_language', value)
+
+  @m_has_attr_language.SET
+  def _setM_has_attr_language(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_language'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_language', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_language
+    self.uglySide.call('ritual_set_5DomUI19m_has_attr_language', value)
+
+  @m_attr_displayname.SET
+  def _setM_attr_displayname(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_attr_displayname'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_displayname', value, str)
+    #  writes the data member QString DomUI::m_attr_displayname
+    self.uglySide.call('ritual_set_5DomUI18m_attr_displayname', value)
+
+  @m_has_attr_displayname.SET
+  def _setM_has_attr_displayname(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_displayname'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_displayname', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_displayname
+    self.uglySide.call('ritual_set_5DomUI22m_has_attr_displayname', value)
+
+  @m_attr_idbasedtr.SET
+  def _setM_attr_idbasedtr(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_attr_idbasedtr'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_attr_idbasedtr', value, bool)
+    #  writes the data member bool DomUI::m_attr_idbasedtr
+    self.uglySide.call('ritual_set_5DomUI16m_attr_idbasedtr', value)
+
+  @m_has_attr_idbasedtr.SET
+  def _setM_has_attr_idbasedtr(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_idbasedtr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_idbasedtr', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_idbasedtr
+    self.uglySide.call('ritual_set_5DomUI20m_has_attr_idbasedtr', value)
+
+  @m_attr_label.SET
+  def _setM_attr_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_attr_label'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_label', value, str)
+    #  writes the data member QString DomUI::m_attr_label
+    self.uglySide.call('ritual_set_5DomUI12m_attr_label', value)
+
+  @m_has_attr_label.SET
+  def _setM_has_attr_label(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_label'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_label', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_label
+    self.uglySide.call('ritual_set_5DomUI16m_has_attr_label', value)
+
+  @m_attr_connectslotsbyname.SET
+  def _setM_attr_connectslotsbyname(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_attr_connectslotsbyname'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_attr_connectslotsbyname', value, bool)
+    #  writes the data member bool DomUI::m_attr_connectslotsbyname
+    self.uglySide.call('ritual_set_5DomUI25m_attr_connectslotsbyname', value)
+
+  @m_has_attr_connectslotsbyname.SET
+  def _setM_has_attr_connectslotsbyname(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_connectslotsbyname'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_connectslotsbyname', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_connectslotsbyname
+    self.uglySide.call(
+        'ritual_set_5DomUI29m_has_attr_connectslotsbyname', value,
+    )
+
+  @m_attr_stdsetdef.SET
+  def _setM_attr_stdsetdef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomUI::m_attr_stdsetdef'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_stdsetdef', value, int)
+    #  writes the data member int DomUI::m_attr_stdsetdef
+    self.uglySide.call('ritual_set_5DomUI16m_attr_stdsetdef', value)
+
+  @m_has_attr_stdsetdef.SET
+  def _setM_has_attr_stdsetdef(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_stdsetdef'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_stdsetdef', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_stdsetdef
+    self.uglySide.call('ritual_set_5DomUI20m_has_attr_stdsetdef', value)
+
+  @m_attr_stdSetDef.SET
+  def _setM_attr_stdSetDef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomUI::m_attr_stdSetDef'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_attr_stdSetDef', value, int)
+    #  writes the data member int DomUI::m_attr_stdSetDef
+    self.uglySide.call('ritual_set_5DomUI16m_attr_stdSetDef', value)
+
+  @m_has_attr_stdSetDef.SET
+  def _setM_has_attr_stdSetDef(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomUI::m_has_attr_stdSetDef'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_stdSetDef', value, bool)
+    #  writes the data member bool DomUI::m_has_attr_stdSetDef
+    self.uglySide.call('ritual_set_5DomUI20m_has_attr_stdSetDef', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomUI::m_children'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomUI::m_children
+    self.uglySide.call('ritual_set_5DomUI10m_children', value)
+
+  @m_author.SET
+  def _setM_author(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_author'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_author', value, str)
+    #  writes the data member QString DomUI::m_author
+    self.uglySide.call('ritual_set_5DomUI8m_author', value)
+
+  @m_comment.SET
+  def _setM_comment(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_comment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_comment', value, str)
+    #  writes the data member QString DomUI::m_comment
+    self.uglySide.call('ritual_set_5DomUI9m_comment', value)
+
+  @m_exportMacro.SET
+  def _setM_exportMacro(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_exportMacro'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_exportMacro', value, str)
+    #  writes the data member QString DomUI::m_exportMacro
+    self.uglySide.call('ritual_set_5DomUI13m_exportMacro', value)
+
+  @m_class.SET
+  def _setM_class(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_class'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_class', value, str)
+    #  writes the data member QString DomUI::m_class
+    self.uglySide.call('ritual_set_5DomUI7m_class', value)
+
+  @m_widget.SET
+  def _setM_widget(self, value: DomWidget) -> None:
+    """
+    Writes Qt's data member 'DomWidget * DomUI::m_widget'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import DomWidget
+    if not isinstance(value, (DomWidget, NoneType)):
+      raise TypeException('m_widget', value, DomWidget, NoneType)
+    #  writes the data member DomWidget * DomUI::m_widget
+    self.uglySide.call('ritual_set_5DomUI8m_widget', self._addressOf(value))
+
+  @m_layoutDefault.SET
+  def _setM_layoutDefault(self, value: DomLayoutDefault) -> None:
+    """
+    Writes Qt's data member 'DomLayoutDefault * DomUI::m_layoutDefault'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomLayoutDefault
+    if not isinstance(value, (DomLayoutDefault, NoneType)):
+      raise TypeException(
+          'm_layoutDefault', value, DomLayoutDefault, NoneType)
+    #  writes the data member DomLayoutDefault * DomUI::m_layoutDefault
+    self.uglySide.call(
+        'ritual_set_5DomUI15m_layoutDefault', self._addressOf(value),
+    )
+
+  @m_layoutFunction.SET
+  def _setM_layoutFunction(self, value: DomLayoutFunction) -> None:
+    """
+    Writes Qt's data member 'DomLayoutFunction * DomUI::m_layoutFunction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomLayoutFunction
+    if not isinstance(value, (DomLayoutFunction, NoneType)):
+      raise TypeException(
+          'm_layoutFunction', value, DomLayoutFunction, NoneType)
+    #  writes the data member DomLayoutFunction * DomUI::m_layoutFunction
+    self.uglySide.call(
+        'ritual_set_5DomUI16m_layoutFunction', self._addressOf(value),
+    )
+
+  @m_pixmapFunction.SET
+  def _setM_pixmapFunction(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomUI::m_pixmapFunction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pixmapFunction', value, str)
+    #  writes the data member QString DomUI::m_pixmapFunction
+    self.uglySide.call('ritual_set_5DomUI16m_pixmapFunction', value)
+
+  @m_customWidgets.SET
+  def _setM_customWidgets(self, value: DomCustomWidgets) -> None:
+    """
+    Writes Qt's data member 'DomCustomWidgets * DomUI::m_customWidgets'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomCustomWidgets
+    if not isinstance(value, (DomCustomWidgets, NoneType)):
+      raise TypeException(
+          'm_customWidgets', value, DomCustomWidgets, NoneType)
+    #  writes the data member DomCustomWidgets * DomUI::m_customWidgets
+    self.uglySide.call(
+        'ritual_set_5DomUI15m_customWidgets', self._addressOf(value),
+    )
+
+  @m_tabStops.SET
+  def _setM_tabStops(self, value: DomTabStops) -> None:
+    """
+    Writes Qt's data member 'DomTabStops * DomUI::m_tabStops'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomTabStops
+    if not isinstance(value, (DomTabStops, NoneType)):
+      raise TypeException('m_tabStops', value, DomTabStops, NoneType)
+    #  writes the data member DomTabStops * DomUI::m_tabStops
+    self.uglySide.call(
+        'ritual_set_5DomUI10m_tabStops', self._addressOf(value),
+    )
+
+  @m_includes.SET
+  def _setM_includes(self, value: DomIncludes) -> None:
+    """
+    Writes Qt's data member 'DomIncludes * DomUI::m_includes'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomIncludes
+    if not isinstance(value, (DomIncludes, NoneType)):
+      raise TypeException('m_includes', value, DomIncludes, NoneType)
+    #  writes the data member DomIncludes * DomUI::m_includes
+    self.uglySide.call(
+        'ritual_set_5DomUI10m_includes', self._addressOf(value),
+    )
+
+  @m_resources.SET
+  def _setM_resources(self, value: DomResources) -> None:
+    """
+    Writes Qt's data member 'DomResources * DomUI::m_resources'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomResources
+    if not isinstance(value, (DomResources, NoneType)):
+      raise TypeException('m_resources', value, DomResources, NoneType)
+    #  writes the data member DomResources * DomUI::m_resources
+    self.uglySide.call(
+        'ritual_set_5DomUI11m_resources', self._addressOf(value),
+    )
+
+  @m_connections.SET
+  def _setM_connections(self, value: DomConnections) -> None:
+    """
+    Writes Qt's data member 'DomConnections * DomUI::m_connections'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomConnections
+    if not isinstance(value, (DomConnections, NoneType)):
+      raise TypeException('m_connections', value, DomConnections, NoneType)
+    #  writes the data member DomConnections * DomUI::m_connections
+    self.uglySide.call(
+        'ritual_set_5DomUI13m_connections', self._addressOf(value),
+    )
+
+  @m_designerdata.SET
+  def _setM_designerdata(self, value: DomDesignerData) -> None:
+    """
+    Writes Qt's data member 'DomDesignerData * DomUI::m_designerdata'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomDesignerData
+    if not isinstance(value, (DomDesignerData, NoneType)):
+      raise TypeException('m_designerdata', value, DomDesignerData, NoneType)
+    #  writes the data member DomDesignerData * DomUI::m_designerdata
+    self.uglySide.call(
+        'ritual_set_5DomUI14m_designerdata', self._addressOf(value),
+    )
+
+  @m_slots.SET
+  def _setM_slots(self, value: DomSlots) -> None:
+    """
+    Writes Qt's data member 'DomSlots * DomUI::m_slots'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import DomSlots
+    if not isinstance(value, (DomSlots, NoneType)):
+      raise TypeException('m_slots', value, DomSlots, NoneType)
+    #  writes the data member DomSlots * DomUI::m_slots
+    self.uglySide.call('ritual_set_5DomUI7m_slots', self._addressOf(value))
+
+  @m_buttonGroups.SET
+  def _setM_buttonGroups(self, value: DomButtonGroups) -> None:
+    """
+    Writes Qt's data member 'DomButtonGroups * DomUI::m_buttonGroups'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomButtonGroups
+    if not isinstance(value, (DomButtonGroups, NoneType)):
+      raise TypeException('m_buttonGroups', value, DomButtonGroups, NoneType)
+    #  writes the data member DomButtonGroups * DomUI::m_buttonGroups
+    self.uglySide.call(
+        'ritual_set_5DomUI14m_buttonGroups', self._addressOf(value),
+    )
 
   @overload(str)
   def setAttributeVersion(self, a: str) -> None:

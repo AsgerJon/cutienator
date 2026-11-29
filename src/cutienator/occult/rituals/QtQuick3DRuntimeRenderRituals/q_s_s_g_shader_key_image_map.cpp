@@ -183,3 +183,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSSGShaderKeyImageMapD1Ev(QSSGShaderKeyImageMap *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderKeyImageMap::QSSGShaderKeyImageMap(const QSSGShaderKeyImageMap
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyImageMap *ritual_ZN21QSSGShaderKeyImageMapC1ERKS_(
+    const QSSGShaderKeyImageMap *other) {
+  return new QSSGShaderKeyImageMap(*other);
+}

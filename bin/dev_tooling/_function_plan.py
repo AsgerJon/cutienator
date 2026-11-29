@@ -274,6 +274,27 @@ class FunctionPlan:
               words=' '.join(infoSpec.split()),
           ))
           continue
+      if passing['kind'] == 'chars' and arguments:
+        size = arguments[0]
+        named = self._nameFromSource(size, sourceNames)
+        if named is not None:
+          size = dict(size, name=named)
+        if self._isSizeOf(size):
+          #  Bytes and how many they are, as 'const char *data,
+          #  qsizetype size', are one argument in Python: the bytes.
+          arguments.pop(0)
+          bytesName = argument['name']
+          if keyword.iskeyword(bytesName):
+            bytesName = '%s_' % bytesName
+          infoSpec = """Passed on as Qt takes them: where the bytes
+          begin, and how many there are."""
+          parameters.append(dict(
+              name=bytesName, kind='bytes', late=False, nullable=False,
+              default=None, entry='bytes', annotation='bytes',
+              passed='%s, len(%s)' % (bytesName, bytesName),
+              words=' '.join(infoSpec.split()), key='bytes',
+          ))
+          continue
       parameter = self._planParameter(
           argument, static and kind != 'constructor')
       if isinstance(parameter, str):
@@ -320,6 +341,20 @@ class FunctionPlan:
         parameters=parameters, gives=gives, operator=operator,
         selfPassed=selfPassed, inPlace=plan.get('inPlace', False),
     )
+
+  @staticmethod
+  def _isSizeOf(argument: Record) -> bool:
+    """Says whether an argument right after text as C has it is how
+    many bytes that text is, by its name: 'size', 'len', 'length', or
+    one ending in 'Size' or 'Length', as 'dataSize'. Any other number
+    there, as the 'n' of 'tr(const char *s, const char *c, int n)', is
+    an argument of its own."""
+    if argument['passing']['kind'] != 'number':
+      return False
+    name = argument['name']
+    if name in ('size', 'len', 'length'):
+      return True
+    return name.endswith(('Size', 'Length'))
 
   def _findSourceNames(self) -> Optional[List[Optional[str]]]:
     """
@@ -506,8 +541,12 @@ class FunctionPlan:
     if kind in ('address', 'value'):
       if kind == 'address':
         pointed = argument['plain'][:-2]
-        if pointed.startswith('const '):
+        readOnly = pointed.startswith('const ')
+        if readOnly:
           pointed = pointed[6:]
+        numbers = self._planNumbers(record, pointed, readOnly)
+        if numbers is not None:
+          return numbers
       else:
         pointed = passing['className']
       found = viewer.getCuteName(pointed).findClassEntry()
@@ -539,6 +578,45 @@ class FunctionPlan:
     if kind == 'reference':
       return self._planReference(argument, record, helper)
     return 'takes a type Python has no way to hand over yet'
+
+  def _planNumbers(
+      self,
+      record: Record,
+      pointed: str,
+      readOnly: bool,
+  ) -> Any:
+    """
+    Says how the address of numbers looks in Python, as 'const GLfloat
+    *values' or 'const float *values' of 'QMatrix4x4': a list of
+    numbers, which is made into numbers as C has them for the call, and
+    whose address Qt is handed. Qt reads as many as it needs, as in C++.
+    None for the address of anything but numbers. The address of numbers
+    Qt writes is refused: Python cannot know how many Qt writes there.
+    """
+    viewer = self.getViewer()
+    generator = viewer.getRitualGenerator()
+    number = generator._followAliases(pointed.strip())
+    if number not in NumberExpert.getNumberTypes():
+      return None
+    if not readOnly:
+      infoSpec = """takes the address of numbers Qt writes, '%s', and
+      Python cannot know how many Qt writes there"""
+      return ' '.join((infoSpec % pointed).split())
+    word = NumberExpert.findNumberWord(pointed.strip(), number)
+    maker = CTYPES_NUMBERS.get(word)
+    if maker is None:
+      infoSpec = """takes the address of numbers, '%s', whose size is
+      not the same on every system"""
+      return ' '.join((infoSpec % pointed).split())
+    viewer._note('top', 'ctypes')
+    infoSpec = """A list of numbers, passed on as Qt takes it: where
+    the numbers begin. Qt reads as many as it needs, as in C++."""
+    return dict(
+        record, kind='numbers', entry='list', annotation='list',
+        passed='ctypes.addressof(%s)' % record['name'],
+        maker='ctypes.%s' % maker, words=' '.join(infoSpec.split()),
+        key='numbers %s' % word,
+    )
 
   def _planChanged(self, argument: Record, record: Record) -> Any:
     """

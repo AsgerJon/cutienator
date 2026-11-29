@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN24QSSGRenderShaderMetadata14ShaderMetaDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QSSGRenderShaderMetadata14ShaderMetaDataC1Ev": ["address"],
+    "ritual_ZN24QSSGRenderShaderMetadata14ShaderMetaDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata14ShaderMetaData8uniforms": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata14ShaderMetaData8uniforms": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata14ShaderMetaData6images": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata14ShaderMetaData6images": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata14ShaderMetaData6inputs": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata14ShaderMetaData6inputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata14ShaderMetaData7outputs": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata14ShaderMetaData7outputs": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -128,3 +128,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQuickGraphicsDevice6detachEv(QQuickGraphicsDevice *self) {
   self->detach();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickGraphicsDevicePrivate *
+//      QQuickGraphicsDevice::d
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevicePrivate *ritual_get_20QQuickGraphicsDevice1d(
+    QQuickGraphicsDevice *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickGraphicsDevicePrivate *
+//      QQuickGraphicsDevice::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickGraphicsDevice1d(
+    QQuickGraphicsDevice *self,
+    QQuickGraphicsDevicePrivate *value) {
+  self->d = value;
+}

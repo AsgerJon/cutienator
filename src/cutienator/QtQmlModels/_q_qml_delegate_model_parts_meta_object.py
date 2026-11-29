@@ -64,7 +64,7 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'vtable for QQmlPartsModel',
+  2 of the 5 functions Qt declares: 2 leans on 'vtable for QQmlPartsModel',
   which Qt's source does not mark for use from outside Qt and has no code for
   that could be taken.
 
@@ -139,10 +139,16 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQmlDelegateModelPartsMetaObject::QQmlDelegateModelPartsMetaObject(
-    QObject *parent)': leans on 'vtable for QQmlPartsModel', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    - Qt's
+      'QQmlDelegateModelPartsMetaObject::QQmlDelegateModelPartsMetaObject(
+      QObject *parent)': leans on 'vtable for QQmlPartsModel', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's
+      'QQmlDelegateModelPartsMetaObject::QQmlDelegateModelPartsMetaObject(
+      const QQmlDelegateModelPartsMetaObject &other)': leans on 'vtable for
+      QQmlPartsModel', which Qt's source does not mark for use from outside
+      Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlDelegateModelPartsMetaObject.__init__' has no cute function "
@@ -150,7 +156,11 @@ class QQmlDelegateModelPartsMetaObject(QQmlOpenMetaObject):
         "'QQmlDelegateModelPartsMetaObject::QQmlDelegateModelPartsMetaObject"
         "(QObject *parent)': leans on 'vtable for QQmlPartsModel', which "
         "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "for that could be taken. Qt's "
+        "'QQmlDelegateModelPartsMetaObject::QQmlDelegateModelPartsMetaObject"
+        "(const QQmlDelegateModelPartsMetaObject &other)': leans on 'vtable "
+        "for QQmlPartsModel', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -203,3 +203,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7QRgba64D1Ev(QRgba64 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRgba64::QRgba64(const QRgba64 &other)
+extern "C" Q_DECL_EXPORT
+QRgba64 *ritual_ZN7QRgba64C1ERKS_(const QRgba64 *other) {
+  return new QRgba64(*other);
+}
+
+//  reads the data member quint64 QRgba64::rgba
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_7QRgba644rgba(QRgba64 *self) {
+  return self->rgba;
+}
+
+//  writes the data member quint64 QRgba64::rgba
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QRgba644rgba(QRgba64 *self, quint64 value) {
+  self->rgba = value;
+}

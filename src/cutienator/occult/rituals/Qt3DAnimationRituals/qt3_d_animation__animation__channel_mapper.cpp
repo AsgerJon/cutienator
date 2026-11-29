@@ -254,3 +254,62 @@ void ritual_drop_Qt3DAnimation_Animation_ChannelMapper__QVector_Qt3DAnimation_An
     QVector<Qt3DAnimation::Animation::ChannelMapping *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/channelmapping_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DAnimation::Animation::ChannelMapper::m_mappingIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_13Qt3DAnimation9Animation13ChannelMapper12m_mappingIds(
+    Qt3DAnimation::Animation::ChannelMapper *self) {
+  return &self->m_mappingIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DAnimation::Animation::ChannelMapper::m_mappingIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13ChannelMapper12m_mappingIds(
+    Qt3DAnimation::Animation::ChannelMapper *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_mappingIds = *value;
+}
+
+//  reads the data member QVector<ChannelMapping *>
+//      Qt3DAnimation::Animation::ChannelMapper::m_mappings
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::ChannelMapping *> *ritual_get_13Qt3DAnimation9Animation13ChannelMapper10m_mappings(
+    Qt3DAnimation::Animation::ChannelMapper *self) {
+  return &self->m_mappings;
+}
+
+//  writes the data member QVector<ChannelMapping *>
+//      Qt3DAnimation::Animation::ChannelMapper::m_mappings
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13ChannelMapper10m_mappings(
+    Qt3DAnimation::Animation::ChannelMapper *self,
+    const QList<Qt3DAnimation::Animation::ChannelMapping *> *value) {
+  self->m_mappings = *value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::Animation::ChannelMapper::m_isDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation9Animation13ChannelMapper9m_isDirty(
+    Qt3DAnimation::Animation::ChannelMapper *self) {
+  return self->m_isDirty;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::Animation::ChannelMapper::m_isDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13ChannelMapper9m_isDirty(
+    Qt3DAnimation::Animation::ChannelMapper *self,
+    bool value) {
+  self->m_isDirty = value;
+}

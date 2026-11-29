@@ -5,6 +5,54 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN22QQuickRectanglePrivate9ExtraDataC1Ev": ["address"]
+    "ritual_ZN22QQuickRectanglePrivate9ExtraDataC1Ev": ["address"],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData13topLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData13topLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData14topRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData14topRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData16bottomLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData16bottomLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData17bottomRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData17bottomRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData18isTopLeftRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData18isTopLeftRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData19isTopRightRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData19isTopRightRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData21isBottomLeftRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData21isBottomLeftRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickRectanglePrivate9ExtraData22isBottomRightRadiusSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickRectanglePrivate9ExtraData22isBottomRightRadiusSet": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

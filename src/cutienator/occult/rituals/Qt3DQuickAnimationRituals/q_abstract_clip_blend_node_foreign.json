@@ -11,6 +11,8 @@
     "ritual_ZN29QAbstractClipBlendNodeForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN29QAbstractClipBlendNodeForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN29QAbstractClipBlendNodeForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN29QAbstractClipBlendNodeForeignC1Ev": ["address"],
+    "ritual_ZN29QAbstractClipBlendNodeForeignC1ERKS_": ["address", "address"]
   }
 }

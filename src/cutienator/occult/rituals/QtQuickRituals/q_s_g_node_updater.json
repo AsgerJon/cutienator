@@ -61,6 +61,14 @@
     ],
     "ritual_own_ZN14QSGNodeUpdater18leaveTransformNodeEP16QSGTransformNode": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QSGNodeUpdater14m_current_clip": ["address", "address"],
+    "ritual_set_14QSGNodeUpdater14m_current_clip": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSGNodeUpdater14m_force_update": ["int", "address"],
+    "ritual_set_14QSGNodeUpdater14m_force_update": [
+      "nothing", "address", "int"
     ]
   }
 }

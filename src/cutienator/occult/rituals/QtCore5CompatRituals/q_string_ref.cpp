@@ -1023,3 +1023,51 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QStringRef__QList_uint(QList<uint> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStringRef::QStringRef(const QStringRef &other)
+extern "C" Q_DECL_EXPORT
+QStringRef *ritual_ZN10QStringRefC1ERKS_(const QStringRef *other) {
+  return new QStringRef(*other);
+}
+
+//  reads the data member const QString * QStringRef::m_string
+extern "C" Q_DECL_EXPORT
+const QString *ritual_get_10QStringRef8m_string(QStringRef *self) {
+  return self->m_string;
+}
+
+//  writes the data member const QString * QStringRef::m_string
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QStringRef8m_string(
+    QStringRef *self,
+    const QString *value) {
+  self->m_string = value;
+}
+
+//  reads the data member int QStringRef::m_position
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QStringRef10m_position(QStringRef *self) {
+  return self->m_position;
+}
+
+//  writes the data member int QStringRef::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QStringRef10m_position(QStringRef *self, int value) {
+  self->m_position = value;
+}
+
+//  reads the data member int QStringRef::m_size
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QStringRef6m_size(QStringRef *self) {
+  return self->m_size;
+}
+
+//  writes the data member int QStringRef::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QStringRef6m_size(QStringRef *self, int value) {
+  self->m_size = value;
+}

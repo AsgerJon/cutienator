@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,11 @@ class QInputDevicePrivate(QObjectPrivate):
   Python can call so far, 8 names in all: 'q_func', 'registerDevice',
   'unregisterDevice', 'isRegistered', 'fromId',
   'setAvailableVirtualGeometry', 'setCapabilities', 'get'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QInputDevicePrivate that Python can read are attributes, 8 in all: 'name',
+  'seatName', 'busId', 'availableVirtualGeometry', 'systemId',
+  'capabilities', 'deviceType', 'pointingDeviceType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +69,8 @@ class QInputDevicePrivate(QObjectPrivate):
   - Qt's 'const QInputDevicePrivate *QInputDevicePrivate::get(const
     QInputDevice *q)': takes in Python what 'QInputDevicePrivate
     *QInputDevicePrivate::get(QInputDevice *q)' takes.
+  - Qt's 'reads the data member void * QInputDevicePrivate::qqExtra': gives
+    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -225,6 +233,19 @@ class QInputDevicePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputDevicePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  seatName = Field()
+  busId = Field()
+  availableVirtualGeometry = Field()
+  systemId = Field()
+  capabilities = Field()
+  deviceType = Field()
+  pointingDeviceType = Field()
 
   #  Virtual Variables
 
@@ -232,9 +253,195 @@ class QInputDevicePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QInputDevicePrivate::name'.
+    """
+    #  reads the data member QString QInputDevicePrivate::name
+    return self.uglySide.call('ritual_get_19QInputDevicePrivate4name')
+
+  @seatName.GET
+  def _getSeatName(self) -> str:
+    """
+    Reads Qt's data member 'QString QInputDevicePrivate::seatName'.
+    """
+    #  reads the data member QString QInputDevicePrivate::seatName
+    return self.uglySide.call('ritual_get_19QInputDevicePrivate8seatName')
+
+  @busId.GET
+  def _getBusId(self) -> str:
+    """
+    Reads Qt's data member 'QString QInputDevicePrivate::busId'.
+    """
+    #  reads the data member QString QInputDevicePrivate::busId
+    return self.uglySide.call('ritual_get_19QInputDevicePrivate5busId')
+
+  @availableVirtualGeometry.GET
+  def _getAvailableVirtualGeometry(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QInputDevicePrivate::availableVirtualGeometry' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QInputDevicePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QInputDevicePrivate::availableVirtualGeometry
+    address = self.uglySide.call(
+        'ritual_get_19QInputDevicePrivate24availableVirtualGeometry',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @systemId.GET
+  def _getSystemId(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QInputDevicePrivate::systemId'.
+    """
+    #  reads the data member qint64 QInputDevicePrivate::systemId
+    return self.uglySide.call('ritual_get_19QInputDevicePrivate8systemId')
+
+  @capabilities.GET
+  def _getCapabilities(self) -> QInputDevice.Capabilities:
+    """
+    Reads Qt's data member 'QInputDevice::Capabilities
+    QInputDevicePrivate::capabilities'.
+    """
+    #  reads the data member QInputDevice::Capabilities
+    #      QInputDevicePrivate::capabilities
+    return QInputDevice.Capabilities(self.uglySide.call(
+        'ritual_get_19QInputDevicePrivate12capabilities',
+    ))
+
+  @deviceType.GET
+  def _getDeviceType(self) -> QInputDevice.DeviceType:
+    """
+    Reads Qt's data member 'QInputDevice::DeviceType
+    QInputDevicePrivate::deviceType'.
+    """
+    #  reads the data member QInputDevice::DeviceType
+    #      QInputDevicePrivate::deviceType
+    return QInputDevice.DeviceType(self.uglySide.call(
+        'ritual_get_19QInputDevicePrivate10deviceType',
+    ))
+
+  @pointingDeviceType.GET
+  def _getPointingDeviceType(self) -> bool:
+    """
+    Reads Qt's data member 'bool QInputDevicePrivate::pointingDeviceType'.
+    """
+    #  reads the data member bool QInputDevicePrivate::pointingDeviceType
+    return self.uglySide.call(
+        'ritual_get_19QInputDevicePrivate18pointingDeviceType',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QInputDevicePrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QInputDevicePrivate::name
+    self.uglySide.call('ritual_set_19QInputDevicePrivate4name', value)
+
+  @seatName.SET
+  def _setSeatName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QInputDevicePrivate::seatName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('seatName', value, str)
+    #  writes the data member QString QInputDevicePrivate::seatName
+    self.uglySide.call('ritual_set_19QInputDevicePrivate8seatName', value)
+
+  @busId.SET
+  def _setBusId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QInputDevicePrivate::busId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('busId', value, str)
+    #  writes the data member QString QInputDevicePrivate::busId
+    self.uglySide.call('ritual_set_19QInputDevicePrivate5busId', value)
+
+  @availableVirtualGeometry.SET
+  def _setAvailableVirtualGeometry(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QInputDevicePrivate::availableVirtualGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('availableVirtualGeometry', value, QRect)
+    #  writes the data member QRect
+    #      QInputDevicePrivate::availableVirtualGeometry
+    self.uglySide.call(
+        'ritual_set_19QInputDevicePrivate24availableVirtualGeometry',
+        self._valueOf(value),
+    )
+
+  @systemId.SET
+  def _setSystemId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QInputDevicePrivate::systemId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('systemId', value, int)
+    #  writes the data member qint64 QInputDevicePrivate::systemId
+    self.uglySide.call('ritual_set_19QInputDevicePrivate8systemId', value)
+
+  @capabilities.SET
+  def _setCapabilities(self, value: QInputDevice.Capabilities) -> None:
+    """
+    Writes Qt's data member 'QInputDevice::Capabilities
+    QInputDevicePrivate::capabilities'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QInputDevice.Capabilities):
+      raise TypeException('capabilities', value, QInputDevice.Capabilities)
+    #  writes the data member QInputDevice::Capabilities
+    #      QInputDevicePrivate::capabilities
+    self.uglySide.call(
+        'ritual_set_19QInputDevicePrivate12capabilities', value.value,
+    )
+
+  @deviceType.SET
+  def _setDeviceType(self, value: QInputDevice.DeviceType) -> None:
+    """
+    Writes Qt's data member 'QInputDevice::DeviceType
+    QInputDevicePrivate::deviceType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QInputDevice.DeviceType):
+      raise TypeException('deviceType', value, QInputDevice.DeviceType)
+    #  writes the data member QInputDevice::DeviceType
+    #      QInputDevicePrivate::deviceType
+    self.uglySide.call(
+        'ritual_set_19QInputDevicePrivate10deviceType', value.value,
+    )
+
+  @pointingDeviceType.SET
+  def _setPointingDeviceType(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QInputDevicePrivate::pointingDeviceType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pointingDeviceType', value, bool)
+    #  writes the data member bool QInputDevicePrivate::pointingDeviceType
+    self.uglySide.call(
+        'ritual_set_19QInputDevicePrivate18pointingDeviceType', value,
+    )
 
   @overload(QRect)
   def setAvailableVirtualGeometry(self, a: QRect) -> None:

@@ -30,6 +30,10 @@
     "ritual_own_ZNK15QmlMagnetometer6sensorEv": ["address", "address"],
     "ritual_own_ZNK15QmlMagnetometer13createReadingEv": [
       "address", "address"
+    ],
+    "ritual_get_15QmlMagnetometer8m_sensor": ["address", "address"],
+    "ritual_set_15QmlMagnetometer8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

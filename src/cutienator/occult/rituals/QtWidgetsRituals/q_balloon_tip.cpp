@@ -241,3 +241,52 @@ void ritual_own_ZN11QBalloonTip10timerEventEP11QTimerEvent(
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
 
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+#include <QtGui/qpixmap.h>
+
+//  reads the data member QSystemTrayIcon * QBalloonTip::trayIcon
+extern "C" Q_DECL_EXPORT
+QSystemTrayIcon *ritual_get_11QBalloonTip8trayIcon(QBalloonTip *self) {
+  return self->trayIcon;
+}
+
+//  writes the data member QSystemTrayIcon * QBalloonTip::trayIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBalloonTip8trayIcon(
+    QBalloonTip *self,
+    QSystemTrayIcon *value) {
+  self->trayIcon = value;
+}
+
+//  reads the data member QPixmap QBalloonTip::pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_11QBalloonTip6pixmap(QBalloonTip *self) {
+  return &self->pixmap;
+}
+
+//  writes the data member QPixmap QBalloonTip::pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBalloonTip6pixmap(
+    QBalloonTip *self,
+    const QPixmap *value) {
+  self->pixmap = *value;
+}
+
+//  reads the data member bool QBalloonTip::showArrow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QBalloonTip9showArrow(QBalloonTip *self) {
+  return self->showArrow;
+}
+
+//  writes the data member bool QBalloonTip::showArrow
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QBalloonTip9showArrow(QBalloonTip *self, bool value) {
+  self->showArrow = value;
+}
+
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)

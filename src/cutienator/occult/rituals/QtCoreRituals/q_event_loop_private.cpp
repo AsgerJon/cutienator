@@ -71,3 +71,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QEventLoopPrivate5derefEv(QEventLoopPrivate *self) {
   self->deref();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QEventLoopPrivate::quitLockRef
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_17QEventLoopPrivate11quitLockRef(
+    QEventLoopPrivate *self) {
+  return &self->quitLockRef;
+}
+
+//  writes the data member QAtomicInt QEventLoopPrivate::quitLockRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QEventLoopPrivate11quitLockRef(
+    QEventLoopPrivate *self,
+    const QAtomicInt *value) {
+  self->quitLockRef = *value;
+}
+
+//  reads the data member QAtomicInt QEventLoopPrivate::exit
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_17QEventLoopPrivate4exit(QEventLoopPrivate *self) {
+  return &self->exit;
+}
+
+//  writes the data member QAtomicInt QEventLoopPrivate::exit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QEventLoopPrivate4exit(
+    QEventLoopPrivate *self,
+    const QAtomicInt *value) {
+  self->exit = *value;
+}
+
+//  reads the data member QAtomicInt QEventLoopPrivate::returnCode
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_17QEventLoopPrivate10returnCode(
+    QEventLoopPrivate *self) {
+  return &self->returnCode;
+}
+
+//  writes the data member QAtomicInt QEventLoopPrivate::returnCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QEventLoopPrivate10returnCode(
+    QEventLoopPrivate *self,
+    const QAtomicInt *value) {
+  self->returnCode = *value;
+}
+
+//  reads the data member bool QEventLoopPrivate::inExec
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QEventLoopPrivate6inExec(QEventLoopPrivate *self) {
+  return self->inExec;
+}
+
+//  writes the data member bool QEventLoopPrivate::inExec
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QEventLoopPrivate6inExec(
+    QEventLoopPrivate *self,
+    bool value) {
+  self->inExec = value;
+}

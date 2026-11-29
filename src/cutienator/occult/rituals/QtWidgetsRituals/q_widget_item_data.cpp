@@ -40,3 +40,80 @@ void ritual_ZN15QWidgetItemDataD1Ev(QWidgetItemData *self) {
 }
 
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#include <QtCore/qlist.h>
+
+//  QWidgetItemData::QWidgetItemData(const QWidgetItemData &other)
+extern "C" Q_DECL_EXPORT
+QWidgetItemData *ritual_ZN15QWidgetItemDataC1ERKS_(
+    const QWidgetItemData *other) {
+  return new QWidgetItemData(*other);
+}
+
+//  reads the data member int QWidgetItemData::role
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QWidgetItemData4role(QWidgetItemData *self) {
+  return self->role;
+}
+
+//  writes the data member int QWidgetItemData::role
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWidgetItemData4role(QWidgetItemData *self, int value) {
+  self->role = value;
+}
+
+//  reads the data member QVariant QWidgetItemData::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_15QWidgetItemData5value(QWidgetItemData *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant QWidgetItemData::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWidgetItemData5value(
+    QWidgetItemData *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  QList<QWidgetItemData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWidgetItemData> *ritual_list_make_QWidgetItemData() {
+  return new QList<QWidgetItemData>();
+}
+
+//  void QList<QWidgetItemData>::append(const QWidgetItemData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QWidgetItemData(
+    QList<QWidgetItemData> *self,
+    const QWidgetItemData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QWidgetItemData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QWidgetItemData(
+    const QList<QWidgetItemData> *self) {
+  return self->size();
+}
+
+//  const QWidgetItemData &QList<QWidgetItemData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QWidgetItemData *ritual_list_at_QWidgetItemData(
+    const QList<QWidgetItemData> *self,
+    long long index) {
+  return new QWidgetItemData(self->at(index));
+}
+
+//  QList<QWidgetItemData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QWidgetItemData(QList<QWidgetItemData> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(itemviews)

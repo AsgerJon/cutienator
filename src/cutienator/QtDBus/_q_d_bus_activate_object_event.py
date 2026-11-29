@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QAbstractMetaCallEvent
+from . import QDBusConnectionPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,7 +56,9 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
   Every function of Qt's QDBusActivateObjectEvent that has a ritual and that
   Python can call so far, 1 name in all: 'placeMetaCall'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QDBusActivateObjectEvent that Python can
+  read are attributes, 5 in all: 'connection', 'node', 'pathStartPos',
+  'message', 'handled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +70,7 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on
+  2 of the 4 functions Qt declares: 2 leans on
   'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's source does
   not mark for use from outside Qt and has no code for that could be taken.
 
@@ -113,6 +118,16 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusActivateObjectEvent, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  connection = Field()
+  node = Field()
+  pathStartPos = Field()
+  message = Field()
+  handled = Field()
 
   #  Virtual Variables
 
@@ -120,9 +135,149 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @connection.GET
+  def _getConnection(self) -> QDBusConnection:
+    """
+    Reads Qt's data member 'QDBusConnection
+    QDBusActivateObjectEvent::connection' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDBusActivateObjectEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDBusConnection
+    #      QDBusActivateObjectEvent::connection
+    address = self.uglySide.call(
+        'ritual_get_24QDBusActivateObjectEvent10connection',
+    )
+    from . import QDBusConnection
+    return QDBusConnection._cuteInside(address, self)
+
+  @node.GET
+  def _getNode(self) -> QDBusConnectionPrivate.ObjectTreeNode:
+    """
+    Reads Qt's data member 'QDBusConnectionPrivate::ObjectTreeNode
+    QDBusActivateObjectEvent::node' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDBusActivateObjectEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDBusConnectionPrivate::ObjectTreeNode
+    #      QDBusActivateObjectEvent::node
+    address = self.uglySide.call(
+        'ritual_get_24QDBusActivateObjectEvent4node',
+    )
+    return QDBusConnectionPrivate.ObjectTreeNode._cuteInside(address, self)
+
+  @pathStartPos.GET
+  def _getPathStartPos(self) -> int:
+    """
+    Reads Qt's data member 'int QDBusActivateObjectEvent::pathStartPos'.
+    """
+    #  reads the data member int QDBusActivateObjectEvent::pathStartPos
+    return self.uglySide.call(
+        'ritual_get_24QDBusActivateObjectEvent12pathStartPos',
+    )
+
+  @message.GET
+  def _getMessage(self) -> QDBusMessage:
+    """
+    Reads Qt's data member 'QDBusMessage QDBusActivateObjectEvent::message'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusActivateObjectEvent. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDBusMessage QDBusActivateObjectEvent::message
+    address = self.uglySide.call(
+        'ritual_get_24QDBusActivateObjectEvent7message',
+    )
+    from . import QDBusMessage
+    return QDBusMessage._cuteInside(address, self)
+
+  @handled.GET
+  def _getHandled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusActivateObjectEvent::handled'.
+    """
+    #  reads the data member bool QDBusActivateObjectEvent::handled
+    return self.uglySide.call(
+        'ritual_get_24QDBusActivateObjectEvent7handled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connection.SET
+  def _setConnection(self, value: QDBusConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection
+    QDBusActivateObjectEvent::connection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QDBusConnection
+    if not isinstance(value, QDBusConnection):
+      raise TypeException('connection', value, QDBusConnection)
+    #  writes the data member QDBusConnection
+    #      QDBusActivateObjectEvent::connection
+    self.uglySide.call(
+        'ritual_set_24QDBusActivateObjectEvent10connection',
+        self._valueOf(value),
+    )
+
+  @node.SET
+  def _setNode(self, value: QDBusConnectionPrivate.ObjectTreeNode) -> None:
+    """
+    Writes Qt's data member 'QDBusConnectionPrivate::ObjectTreeNode
+    QDBusActivateObjectEvent::node'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusConnectionPrivate.ObjectTreeNode):
+      raise TypeException(
+          'node', value, QDBusConnectionPrivate.ObjectTreeNode)
+    #  writes the data member QDBusConnectionPrivate::ObjectTreeNode
+    #      QDBusActivateObjectEvent::node
+    self.uglySide.call(
+        'ritual_set_24QDBusActivateObjectEvent4node', self._valueOf(value),
+    )
+
+  @pathStartPos.SET
+  def _setPathStartPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDBusActivateObjectEvent::pathStartPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pathStartPos', value, int)
+    #  writes the data member int QDBusActivateObjectEvent::pathStartPos
+    self.uglySide.call(
+        'ritual_set_24QDBusActivateObjectEvent12pathStartPos', value,
+    )
+
+  @message.SET
+  def _setMessage(self, value: QDBusMessage) -> None:
+    """
+    Writes Qt's data member 'QDBusMessage QDBusActivateObjectEvent::message'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusMessage
+    if not isinstance(value, QDBusMessage):
+      raise TypeException('message', value, QDBusMessage)
+    #  writes the data member QDBusMessage QDBusActivateObjectEvent::message
+    self.uglySide.call(
+        'ritual_set_24QDBusActivateObjectEvent7message',
+        self._valueOf(value),
+    )
+
+  @handled.SET
+  def _setHandled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusActivateObjectEvent::handled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('handled', value, bool)
+    #  writes the data member bool QDBusActivateObjectEvent::handled
+    self.uglySide.call(
+        'ritual_set_24QDBusActivateObjectEvent7handled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,12 +294,17 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const
-    QDBusConnection &c, QObject *sender, const
-    QDBusConnectionPrivate::ObjectTreeNode &n, int p, const QDBusMessage &m,
-    QLatch *l)': leans on 'qDBusInterfaceInObject(QObject*, QString const&)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    - Qt's 'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const
+      QDBusConnection &c, QObject *sender, const
+      QDBusConnectionPrivate::ObjectTreeNode &n, int p, const QDBusMessage
+      &m, QLatch *l)': leans on 'qDBusInterfaceInObject(QObject*, QString
+      const&)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
+    - Qt's 'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const
+      QDBusActivateObjectEvent &other)': leans on
+      'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's source
+      does not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QDBusActivateObjectEvent.__init__' has no cute function yet. Qt's "
@@ -152,6 +312,11 @@ class QDBusActivateObjectEvent(QAbstractMetaCallEvent):
         "QDBusConnection &c, QObject *sender, const "
         "QDBusConnectionPrivate::ObjectTreeNode &n, int p, const "
         "QDBusMessage &m, QLatch *l)': leans on "
+        "'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's "
+        "source does not mark for use from outside Qt and has no code for "
+        "that could be taken. Qt's "
+        "'QDBusActivateObjectEvent::QDBusActivateObjectEvent(const "
+        "QDBusActivateObjectEvent &other)': leans on "
         "'qDBusInterfaceInObject(QObject*, QString const&)', which Qt's "
         "source does not mark for use from outside Qt and has no code for "
         "that could be taken.")

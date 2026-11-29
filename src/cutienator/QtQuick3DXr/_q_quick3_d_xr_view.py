@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -78,7 +81,10 @@ class QQuick3DXrView(QQuick3DNode):
   'quitOnSessionEndChanged', 'fixedFoveationChanged', 'frameReady',
   'referenceSpaceChanged', 'depthSubmissionEnabledChanged',
   'multiViewRenderingEnabledChanged', 'view3d'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuick3DXrView that
+  Python can read are attributes, 5 in all: 'm_quitOnSessionEnd',
+  'm_inDestructor', 'm_isInitialized', 'm_xrItems', 'm_xrOrigin'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,8 +165,12 @@ class QQuick3DXrView(QQuick3DNode):
     What exists
     -----------
 
-    No function of Qt's QQuick3DXrView::TouchState yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QQuick3DXrView::TouchState yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DXrView::TouchState that Python can read are attributes, 11 in
+    all: 'pointId', 'grabbed', 'pressed', 'touchDistance', 'touchDepth',
+    'cursorPos', 'previous', 'timer', 'surfacePoint', 'normal', 'uvPosition';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -205,6 +215,23 @@ class QQuick3DXrView(QQuick3DNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DXrView::TouchState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    pointId = Field()
+    grabbed = Field()
+    pressed = Field()
+    touchDistance = Field()
+    touchDepth = Field()
+    cursorPos = Field()
+    previous = Field()
+    timer = Field()
+    surfacePoint = Field()
+    normal = Field()
+    uvPosition = Field()
 
     #  Virtual Variables
 
@@ -212,9 +239,323 @@ class QQuick3DXrView(QQuick3DNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pointId.GET
+    def _getPointId(self) -> int:
+      """
+      Reads Qt's data member 'int QQuick3DXrView::TouchState::pointId'.
+      """
+      #  reads the data member int QQuick3DXrView::TouchState::pointId
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState7pointId',
+      )
+
+    @grabbed.GET
+    def _getGrabbed(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuick3DXrView::TouchState::grabbed'.
+      """
+      #  reads the data member bool QQuick3DXrView::TouchState::grabbed
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState7grabbed',
+      )
+
+    @pressed.GET
+    def _getPressed(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuick3DXrView::TouchState::pressed'.
+      """
+      #  reads the data member bool QQuick3DXrView::TouchState::pressed
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState7pressed',
+      )
+
+    @touchDistance.GET
+    def _getTouchDistance(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuick3DXrView::TouchState::touchDistance'.
+      """
+      #  reads the data member qreal
+      #      QQuick3DXrView::TouchState::touchDistance
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState13touchDistance',
+      )
+
+    @touchDepth.GET
+    def _getTouchDepth(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuick3DXrView::TouchState::touchDepth'.
+      """
+      #  reads the data member qreal QQuick3DXrView::TouchState::touchDepth
+      return self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState10touchDepth',
+      )
+
+    @cursorPos.GET
+    def _getCursorPos(self) -> QPointF:
+      """
+      Reads Qt's data member 'QPointF QQuick3DXrView::TouchState::cursorPos'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuick3DXrView::TouchState. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPointF QQuick3DXrView::TouchState::cursorPos
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState9cursorPos',
+      )
+      from ..QtCore import QPointF
+      return QPointF._cuteInside(address, self)
+
+    @previous.GET
+    def _getPrevious(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D QQuick3DXrView::TouchState::previous'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuick3DXrView::TouchState. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D QQuick3DXrView::TouchState::previous
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState8previous',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @timer.GET
+    def _getTimer(self) -> QElapsedTimer:
+      """
+      Reads Qt's data member 'QElapsedTimer
+      QQuick3DXrView::TouchState::timer' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QQuick3DXrView::TouchState. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QElapsedTimer
+      #      QQuick3DXrView::TouchState::timer
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState5timer',
+      )
+      from ..QtCore import QElapsedTimer
+      return QElapsedTimer._cuteInside(address, self)
+
+    @surfacePoint.GET
+    def _getSurfacePoint(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D
+      QQuick3DXrView::TouchState::surfacePoint' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuick3DXrView::TouchState. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector3D
+      #      QQuick3DXrView::TouchState::surfacePoint
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState12surfacePoint',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @normal.GET
+    def _getNormal(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D QQuick3DXrView::TouchState::normal'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQuick3DXrView::TouchState. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D QQuick3DXrView::TouchState::normal
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState6normal',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @uvPosition.GET
+    def _getUvPosition(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QQuick3DXrView::TouchState::uvPosition' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQuick3DXrView::TouchState. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QVector2D
+      #      QQuick3DXrView::TouchState::uvPosition
+      address = self.uglySide.call(
+          'ritual_get_14QQuick3DXrView10TouchState10uvPosition',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pointId.SET
+    def _setPointId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuick3DXrView::TouchState::pointId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pointId', value, int)
+      #  writes the data member int QQuick3DXrView::TouchState::pointId
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState7pointId', value,
+      )
+
+    @grabbed.SET
+    def _setGrabbed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuick3DXrView::TouchState::grabbed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('grabbed', value, bool)
+      #  writes the data member bool QQuick3DXrView::TouchState::grabbed
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState7grabbed', value,
+      )
+
+    @pressed.SET
+    def _setPressed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuick3DXrView::TouchState::pressed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('pressed', value, bool)
+      #  writes the data member bool QQuick3DXrView::TouchState::pressed
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState7pressed', value,
+      )
+
+    @touchDistance.SET
+    def _setTouchDistance(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuick3DXrView::TouchState::touchDistance'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('touchDistance', value, int, float)
+      #  writes the data member qreal
+      #      QQuick3DXrView::TouchState::touchDistance
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState13touchDistance', value,
+      )
+
+    @touchDepth.SET
+    def _setTouchDepth(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuick3DXrView::TouchState::touchDepth'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('touchDepth', value, int, float)
+      #  writes the data member qreal QQuick3DXrView::TouchState::touchDepth
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState10touchDepth', value,
+      )
+
+    @cursorPos.SET
+    def _setCursorPos(self, value: QPointF) -> None:
+      """
+      Writes Qt's data member 'QPointF
+      QQuick3DXrView::TouchState::cursorPos'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPointF
+      if not isinstance(value, QPointF):
+        raise TypeException('cursorPos', value, QPointF)
+      #  writes the data member QPointF QQuick3DXrView::TouchState::cursorPos
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState9cursorPos',
+          self._valueOf(value, 'QPointF'),
+      )
+
+    @previous.SET
+    def _setPrevious(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DXrView::TouchState::previous'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('previous', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DXrView::TouchState::previous
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState8previous',
+          self._valueOf(value),
+      )
+
+    @timer.SET
+    def _setTimer(self, value: QElapsedTimer) -> None:
+      """
+      Writes Qt's data member 'QElapsedTimer
+      QQuick3DXrView::TouchState::timer'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QElapsedTimer
+      if not isinstance(value, QElapsedTimer):
+        raise TypeException('timer', value, QElapsedTimer)
+      #  writes the data member QElapsedTimer
+      #      QQuick3DXrView::TouchState::timer
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState5timer',
+          self._valueOf(value),
+      )
+
+    @surfacePoint.SET
+    def _setSurfacePoint(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D
+      QQuick3DXrView::TouchState::surfacePoint'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('surfacePoint', value, QVector3D)
+      #  writes the data member QVector3D
+      #      QQuick3DXrView::TouchState::surfacePoint
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState12surfacePoint',
+          self._valueOf(value),
+      )
+
+    @normal.SET
+    def _setNormal(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D QQuick3DXrView::TouchState::normal'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('normal', value, QVector3D)
+      #  writes the data member QVector3D QQuick3DXrView::TouchState::normal
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState6normal',
+          self._valueOf(value),
+      )
+
+    @uvPosition.SET
+    def _setUvPosition(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QQuick3DXrView::TouchState::uvPosition'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('uvPosition', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QQuick3DXrView::TouchState::uvPosition
+      self.uglySide.call(
+          'ritual_set_14QQuick3DXrView10TouchState10uvPosition',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,9 +565,60 @@ class QQuick3DXrView(QQuick3DNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TouchState:
+      """
+      Gives a new QQuick3DXrView::TouchState made by Qt's copy constructor: a
+      C++ QQuick3DXrView::TouchState of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQuick3DXrView.TouchState(self)
+
+    def __deepcopy__(self, memo: dict) -> TouchState:
+      """As '__copy__': C++ copies a QQuick3DXrView::TouchState whole."""
+      return QQuick3DXrView.TouchState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DXrView::TouchState::TouchState()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dxrview-touchstate.html#TouchState
+      """
+      #  QQuick3DXrView::TouchState::TouchState()
+      self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.call(
+          'ritual_ZN14QQuick3DXrView10TouchStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DXrView.TouchState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DXrView::TouchState::TouchState(const
+      QQuick3DXrView::TouchState &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dxrview-touchstate.html#TouchState
+
+      Parameters
+      ----------
+
+      other : QQuick3DXrView.TouchState
+        Passed on as a value: Qt reads the C++ QQuick3DXrView::TouchState,
+        which stays Python's own.
+      """
+      #  QQuick3DXrView::TouchState::TouchState(const
+      #      QQuick3DXrView::TouchState &other)
+      self._noteCreation(QQuick3DXrView.TouchState, lambda: Rituals.call(
+          'ritual_ZN14QQuick3DXrView10TouchStateC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,12 +705,72 @@ class QQuick3DXrView(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrView, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_quitOnSessionEnd = Field()
+  m_inDestructor = Field()
+  m_isInitialized = Field()
+  m_xrItems = Field()
+  m_xrOrigin = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quitOnSessionEnd.GET
+  def _getM_quitOnSessionEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrView::m_quitOnSessionEnd'.
+    """
+    #  reads the data member bool QQuick3DXrView::m_quitOnSessionEnd
+    return self.uglySide.call(
+        'ritual_get_14QQuick3DXrView18m_quitOnSessionEnd',
+    )
+
+  @m_inDestructor.GET
+  def _getM_inDestructor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrView::m_inDestructor'.
+    """
+    #  reads the data member bool QQuick3DXrView::m_inDestructor
+    return self.uglySide.call('ritual_get_14QQuick3DXrView14m_inDestructor')
+
+  @m_isInitialized.GET
+  def _getM_isInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrView::m_isInitialized'.
+    """
+    #  reads the data member bool QQuick3DXrView::m_isInitialized
+    return self.uglySide.call('ritual_get_14QQuick3DXrView15m_isInitialized')
+
+  @m_xrItems.GET
+  def _getM_xrItems(self) -> QList[QQuick3DXrItem]:
+    """
+    Reads Qt's data member 'QList<QQuick3DXrItem *>
+    QQuick3DXrView::m_xrItems' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuick3DXrView. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DXrItem *>
+    #      QQuick3DXrView::m_xrItems
+    address = self.uglySide.call('ritual_get_14QQuick3DXrView9m_xrItems')
+    from . import QQuick3DXrItem
+    return QList[QQuick3DXrItem]._cuteInside(address, self)
+
+  @m_xrOrigin.GET
+  def _getM_xrOrigin(self) -> Optional[QQuick3DXrOrigin]:
+    """
+    Reads Qt's data member 'QQuick3DXrOrigin * QQuick3DXrView::m_xrOrigin'.
+    """
+    #  reads the data member QQuick3DXrOrigin * QQuick3DXrView::m_xrOrigin
+    address = self.uglySide.call('ritual_get_14QQuick3DXrView10m_xrOrigin')
+    from . import QQuick3DXrOrigin
+    return QQuick3DXrOrigin._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -740,6 +1192,73 @@ class QQuick3DXrView(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quitOnSessionEnd.SET
+  def _setM_quitOnSessionEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrView::m_quitOnSessionEnd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_quitOnSessionEnd', value, bool)
+    #  writes the data member bool QQuick3DXrView::m_quitOnSessionEnd
+    self.uglySide.call(
+        'ritual_set_14QQuick3DXrView18m_quitOnSessionEnd', value,
+    )
+
+  @m_inDestructor.SET
+  def _setM_inDestructor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrView::m_inDestructor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inDestructor', value, bool)
+    #  writes the data member bool QQuick3DXrView::m_inDestructor
+    self.uglySide.call('ritual_set_14QQuick3DXrView14m_inDestructor', value)
+
+  @m_isInitialized.SET
+  def _setM_isInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrView::m_isInitialized'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isInitialized', value, bool)
+    #  writes the data member bool QQuick3DXrView::m_isInitialized
+    self.uglySide.call('ritual_set_14QQuick3DXrView15m_isInitialized', value)
+
+  @m_xrItems.SET
+  def _setM_xrItems(self, value: QList[QQuick3DXrItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DXrItem *>
+    QQuick3DXrView::m_xrItems'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQuick3DXrItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DXrItem](value)
+    if not isinstance(value, QList[QQuick3DXrItem]):
+      raise TypeException('m_xrItems', value, QList[QQuick3DXrItem])
+    #  writes the data member QList<QQuick3DXrItem *>
+    #      QQuick3DXrView::m_xrItems
+    self.uglySide.call(
+        'ritual_set_14QQuick3DXrView9m_xrItems', self._valueOf(value),
+    )
+
+  @m_xrOrigin.SET
+  def _setM_xrOrigin(self, value: QQuick3DXrOrigin) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrOrigin * QQuick3DXrView::m_xrOrigin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrOrigin
+    if not isinstance(value, (QQuick3DXrOrigin, NoneType)):
+      raise TypeException('m_xrOrigin', value, QQuick3DXrOrigin, NoneType)
+    #  writes the data member QQuick3DXrOrigin * QQuick3DXrView::m_xrOrigin
+    self.uglySide.call(
+        'ritual_set_14QQuick3DXrView10m_xrOrigin', self._addressOf(value),
+    )
 
   @overload(FoveationLevel)
   def setFixedFoveation(self, level: FoveationLevel) -> None:

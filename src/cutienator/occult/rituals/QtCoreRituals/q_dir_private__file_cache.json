@@ -5,5 +5,24 @@
     "here are lost."
   ],
   "sigils": {
+    "ritual_ZN11QDirPrivate9FileCacheC1Ev": ["address"],
+    "ritual_get_11QDirPrivate9FileCache5files": ["address", "address"],
+    "ritual_set_11QDirPrivate9FileCache5files": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QDirPrivate9FileCache9fileInfos": ["address", "address"],
+    "ritual_set_11QDirPrivate9FileCache9fileInfos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QDirPrivate9FileCache16absoluteDirEntry": [
+      "address", "address"
+    ],
+    "ritual_set_11QDirPrivate9FileCache16absoluteDirEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QDirPrivate9FileCache8metaData": ["address", "address"],
+    "ritual_set_11QDirPrivate9FileCache8metaData": [
+      "nothing", "address", "address"
+    ]
   }
 }

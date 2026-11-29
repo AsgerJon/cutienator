@@ -211,3 +211,95 @@ void ritual_drop_QQmlSslConfiguration__QList_QSsl_SslOption(
 }
 
 #endif  // QT_CONFIG(qml_ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_ssl)
+
+//  QQmlSslConfiguration::QQmlSslConfiguration()
+extern "C" Q_DECL_EXPORT
+QQmlSslConfiguration *ritual_ZN20QQmlSslConfigurationC1Ev() {
+  return new QQmlSslConfiguration();
+}
+
+//  QQmlSslConfiguration::QQmlSslConfiguration(const QQmlSslConfiguration
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlSslConfiguration *ritual_ZN20QQmlSslConfigurationC1ERKS_(
+    const QQmlSslConfiguration *other) {
+  return new QQmlSslConfiguration(*other);
+}
+
+//  reads the data member QStringList
+//      QQmlSslConfiguration::m_certificateFiles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QQmlSslConfiguration18m_certificateFiles(
+    QQmlSslConfiguration *self) {
+  return &self->m_certificateFiles;
+}
+
+//  writes the data member QStringList
+//      QQmlSslConfiguration::m_certificateFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlSslConfiguration18m_certificateFiles(
+    QQmlSslConfiguration *self,
+    const QList<QString> *value) {
+  self->m_certificateFiles = *value;
+}
+
+//  reads the data member QString QQmlSslConfiguration::m_ciphers
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQmlSslConfiguration9m_ciphers(
+    QQmlSslConfiguration *self) {
+  return new QString(self->m_ciphers);
+}
+
+//  writes the data member QString QQmlSslConfiguration::m_ciphers
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlSslConfiguration9m_ciphers(
+    QQmlSslConfiguration *self,
+    const QString *value) {
+  self->m_ciphers = *value;
+}
+
+#if QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
+//  reads the data member QList<QSsl::SslOption>
+//      QQmlSslConfiguration::m_sslOptions
+extern "C" Q_DECL_EXPORT
+QList<QSsl::SslOption> *ritual_get_20QQmlSslConfiguration12m_sslOptions(
+    QQmlSslConfiguration *self) {
+  return &self->m_sslOptions;
+}
+#endif  // QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
+
+#if QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
+//  writes the data member QList<QSsl::SslOption>
+//      QQmlSslConfiguration::m_sslOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlSslConfiguration12m_sslOptions(
+    QQmlSslConfiguration *self,
+    const QList<QSsl::SslOption> *value) {
+  self->m_sslOptions = *value;
+}
+#endif  // QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
+
+//  reads the data member QSslConfiguration
+//      QQmlSslConfiguration::m_configuration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_20QQmlSslConfiguration15m_configuration(
+    QQmlSslConfiguration *self) {
+  return &self->m_configuration;
+}
+
+//  writes the data member QSslConfiguration
+//      QQmlSslConfiguration::m_configuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlSslConfiguration15m_configuration(
+    QQmlSslConfiguration *self,
+    const QSslConfiguration *value) {
+  self->m_configuration = *value;
+}
+
+#endif  // QT_CONFIG(qml_ssl)

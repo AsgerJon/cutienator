@@ -11,6 +11,8 @@
     "ritual_ZN26QCache3QTileEvictionPolicy16aboutToBeEvictedERK12QGeoTileSpec14QSharedPointerI18QGeoCachedTileDiskE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN26QCache3QTileEvictionPolicyD1Ev": ["nothing", "address"]
+    "ritual_ZN26QCache3QTileEvictionPolicyD1Ev": ["nothing", "address"],
+    "ritual_ZN26QCache3QTileEvictionPolicyC1Ev": ["address"],
+    "ritual_ZN26QCache3QTileEvictionPolicyC1ERKS_": ["address", "address"]
   }
 }

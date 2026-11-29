@@ -56,3 +56,40 @@ void ritual_ZN28QGrpcInterceptorChainPrivate5Entry4swapERS0_(
     QGrpcInterceptorChainPrivate::Entry *other) {
   self->swap(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QGrpcInterceptorChainPrivate::Entry::storage
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QGrpcInterceptorChainPrivate5Entry7storage(
+    QGrpcInterceptorChainPrivate::Entry *self) {
+  return self->storage;
+}
+
+//  writes the data member void *
+//      QGrpcInterceptorChainPrivate::Entry::storage
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcInterceptorChainPrivate5Entry7storage(
+    QGrpcInterceptorChainPrivate::Entry *self,
+    void *value) {
+  self->storage = value;
+}
+
+//  reads the data member DeleterFn
+//      QGrpcInterceptorChainPrivate::Entry::deleter
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QGrpcInterceptorChainPrivate5Entry7deleter(
+    QGrpcInterceptorChainPrivate::Entry *self) {
+  return reinterpret_cast<void *>(self->deleter);
+}
+
+//  writes the data member DeleterFn
+//      QGrpcInterceptorChainPrivate::Entry::deleter
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGrpcInterceptorChainPrivate5Entry7deleter(
+    QGrpcInterceptorChainPrivate::Entry *self,
+    void *value) {
+  self->deleter = reinterpret_cast<QGrpcInterceptorChainPrivate::DeleterFn>(value);
+}

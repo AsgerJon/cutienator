@@ -49,11 +49,12 @@ class QVulkanWindow(QWindow):
   -----------
 
   Every function of Qt's QVulkanWindow that has a ritual and that Python can
-  call so far, 26 names in all: 'metaObject', 'tr', 'd_func', 'setFlags',
-  'flags', 'setPhysicalDeviceIndex', 'setDeviceExtensions', 'setSampleCount',
-  'isValid', 'createRenderer', 'frameReady', 'graphicsQueueFamilyIndex',
-  'hostVisibleMemoryIndex', 'deviceLocalMemoryIndex', 'swapChainImageSize',
-  'currentFrame', 'concurrentFrameCount', 'swapChainImageCount',
+  call so far, 27 names in all: 'metaObject', 'tr', 'd_func', 'setFlags',
+  'flags', 'setPhysicalDeviceIndex', 'setDeviceExtensions',
+  'supportedSampleCounts', 'setSampleCount', 'isValid', 'createRenderer',
+  'frameReady', 'graphicsQueueFamilyIndex', 'hostVisibleMemoryIndex',
+  'deviceLocalMemoryIndex', 'swapChainImageSize', 'currentFrame',
+  'concurrentFrameCount', 'swapChainImageCount',
   'currentSwapChainImageIndex', 'supportsGrab', 'grab',
   'clipCorrectionMatrix', 'frameGrabbed', 'exposeEvent', 'resizeEvent',
   'event'. It can be made from Python, in 1 way; see '__init__'.
@@ -83,8 +84,6 @@ class QVulkanWindow(QWindow):
     modifier)': takes a type Python has no way to hand over yet.
   - Qt's 'void QVulkanWindow::setPreferredColorFormats(const QList<VkFormat>
     &formats)': names 'QList<VkFormat>', which has no cute class yet.
-  - Qt's 'QList<int> QVulkanWindow::supportedSampleCounts()': gives a type
-    Python has no way to take yet.
   - Qt's 'void QVulkanWindow::setQueueCreateInfoModifier(const
     QueueCreateInfoModifier &modifier)': names
     'QVulkanWindow::QueueCreateInfoModifier', which has no cute class yet.
@@ -151,9 +150,9 @@ class QVulkanWindow(QWindow):
     'msaaColorImageView', 'physicalDevice', 'physicalDeviceProperties',
     'sampleCountFlagBits', 'setEnabledFeaturesModifier',
     'setPreferredColorFormats', 'setQueueCreateInfoModifier',
-    'supportedDeviceExtensions', 'supportedSampleCounts', 'swapChainImage',
-    'swapChainImageView', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    'supportedDeviceExtensions', 'swapChainImage', 'swapChainImageView',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QVulkanWindow, each a class in here as in
@@ -563,6 +562,25 @@ class QVulkanWindow(QWindow):
     from . import QVulkanWindowPrivate
     return QVulkanWindowPrivate._cuteAt(address)
 
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QVulkanWindow::supportedSampleCounts()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkanwindow.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QVulkanWindow::supportedSampleCounts()
+    address = self.uglySide.call(
+        'ritual_ZN13QVulkanWindow21supportedSampleCountsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def createRenderer(self) -> Optional[QVulkanWindowRenderer]:
     """
     Calls Qt's 'QVulkanWindowRenderer *QVulkanWindow::createRenderer()'.
@@ -950,17 +968,6 @@ class QVulkanWindow(QWindow):
         "yet. Qt's 'QVulkanInfoVector<QVulkanExtension> "
         "QVulkanWindow::supportedDeviceExtensions()': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def supportedSampleCounts(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QVulkanWindow::supportedSampleCounts()': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QVulkanWindow.supportedSampleCounts' has no cute function yet. "
-        "Qt's 'QList<int> QVulkanWindow::supportedSampleCounts()': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def swapChainImage(*__, **_) -> Never:

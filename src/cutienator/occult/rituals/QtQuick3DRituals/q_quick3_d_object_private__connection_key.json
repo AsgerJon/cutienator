@@ -10,6 +10,16 @@
     ],
     "ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1Ev": ["address"],
+    "ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QQuick3DObjectPrivate13ConnectionKey7context": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DObjectPrivate13ConnectionKey7context": [
+      "nothing", "address", "address"
     ]
   }
 }

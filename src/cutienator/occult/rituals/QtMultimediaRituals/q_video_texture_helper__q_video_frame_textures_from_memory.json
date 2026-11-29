@@ -19,6 +19,15 @@
     ],
     "ritual_own_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemory17onFrameEndInvokedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemoryC1Ev": [
+      "address"
+    ],
+    "ritual_get_19QVideoTextureHelper29QVideoFrameTexturesFromMemory13m_mappedFrame": [
+      "address", "address"
+    ],
+    "ritual_set_19QVideoTextureHelper29QVideoFrameTexturesFromMemory13m_mappedFrame": [
+      "nothing", "address", "address"
     ]
   }
 }

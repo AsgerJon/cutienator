@@ -11,8 +11,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList, QMetaMethod
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,7 +41,9 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   'propertyIndexFromSignal', 'propertyRawIndexFromSignal', 'objectSignature',
   'isDynamic', 'isAdapterSignal', 'isAdapterMethod', 'isAdapterProperty'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's SourceApiMap that Python can
+  read are attributes, 2 in all: 'm_models', 'm_subclasses'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -276,12 +280,44 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SourceApiMap, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_models = Field()
+  m_subclasses = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_models.GET
+  def _getM_models(self) -> QList[ModelInfo]:
+    """
+    Reads Qt's data member 'QList<ModelInfo> SourceApiMap::m_models' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SourceApiMap. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<ModelInfo> SourceApiMap::m_models
+    address = self.uglySide.call('ritual_get_12SourceApiMap8m_models')
+    from . import ModelInfo
+    return QList[ModelInfo]._cuteInside(address, self)
+
+  @m_subclasses.GET
+  def _getM_subclasses(self) -> QList[SourceApiMap]:
+    """
+    Reads Qt's data member 'QList<SourceApiMap *> SourceApiMap::m_subclasses'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this SourceApiMap. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<SourceApiMap *> SourceApiMap::m_subclasses
+    address = self.uglySide.call('ritual_get_12SourceApiMap12m_subclasses')
+    return QList[SourceApiMap]._cuteInside(address, self)
 
   def name(self) -> str:
     """
@@ -828,6 +864,39 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_models.SET
+  def _setM_models(self, value: QList[ModelInfo]) -> None:
+    """
+    Writes Qt's data member 'QList<ModelInfo> SourceApiMap::m_models'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ModelInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[ModelInfo](value)
+    if not isinstance(value, QList[ModelInfo]):
+      raise TypeException('m_models', value, QList[ModelInfo])
+    #  writes the data member QList<ModelInfo> SourceApiMap::m_models
+    self.uglySide.call(
+        'ritual_set_12SourceApiMap8m_models', self._valueOf(value),
+    )
+
+  @m_subclasses.SET
+  def _setM_subclasses(self, value: QList[SourceApiMap]) -> None:
+    """
+    Writes Qt's data member 'QList<SourceApiMap *>
+    SourceApiMap::m_subclasses'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[SourceApiMap](value)
+    if not isinstance(value, QList[SourceApiMap]):
+      raise TypeException('m_subclasses', value, QList[SourceApiMap])
+    #  writes the data member QList<SourceApiMap *>
+    #      SourceApiMap::m_subclasses
+    self.uglySide.call(
+        'ritual_set_12SourceApiMap12m_subclasses', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,3 +941,16 @@ class SourceApiMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<SourceApiMap *>': the list of SourceApiMap, which
+#  'QList[SourceApiMap]' gives. It is made here, so that there is one as soon
+#  as there can be a SourceApiMap.
+QList.createKind(
+    SourceApiMap, 'address',
+    make='ritual_list_make_SourceApiMap_ptr',
+    add='ritual_list_add_SourceApiMap_ptr',
+    size='ritual_list_size_SourceApiMap_ptr',
+    at='ritual_list_at_SourceApiMap_ptr',
+    drop='ritual_list_drop_SourceApiMap_ptr',
+)

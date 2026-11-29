@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -71,7 +73,13 @@ class ActionEditor(QDesignerActionEditorInterface):
   'slotCopy', 'slotCut', 'slotPaste', 'itemActivated',
   'contextMenuRequested', 'deleteActions', 'copyActions', 'restoreSettings',
   'saveSettings', 'updateViewModeActions'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  qdesigner_internal::ActionEditor that Python can read are attributes, 17 in
+  all: 'm_core', 'm_actionGroups', 'm_actionView', 'm_actionNew',
+  'm_actionEdit', 'm_actionNavigateToSlot', 'm_actionCopy', 'm_actionCut',
+  'm_actionPaste', 'm_actionSelectAll', 'm_actionDelete', 'm_viewModeGroup',
+  'm_iconViewAction', 'm_listViewAction', 'm_filter', 'm_filterWidget',
+  'm_withinSelectAction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -259,12 +267,268 @@ class ActionEditor(QDesignerActionEditorInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionEditor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_core = Field()
+  m_actionGroups = Field()
+  m_actionView = Field()
+  m_actionNew = Field()
+  m_actionEdit = Field()
+  m_actionNavigateToSlot = Field()
+  m_actionCopy = Field()
+  m_actionCut = Field()
+  m_actionPaste = Field()
+  m_actionSelectAll = Field()
+  m_actionDelete = Field()
+  m_viewModeGroup = Field()
+  m_iconViewAction = Field()
+  m_listViewAction = Field()
+  m_filter = Field()
+  m_filterWidget = Field()
+  m_withinSelectAction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::ActionEditor::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::ActionEditor::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_actionGroups.GET
+  def _getM_actionGroups(self) -> Optional[QListWidget]:
+    """
+    Reads Qt's data member 'QListWidget *
+    qdesigner_internal::ActionEditor::m_actionGroups'.
+    """
+    #  reads the data member QListWidget *
+    #      qdesigner_internal::ActionEditor::m_actionGroups
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor14m_actionGroups',
+    )
+    from ..QtWidgets import QListWidget
+    return QListWidget._cuteAt(address)
+
+  @m_actionView.GET
+  def _getM_actionView(self) -> Optional[qdesigner_internal.ActionView]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ActionView *
+    qdesigner_internal::ActionEditor::m_actionView'.
+    """
+    #  reads the data member ActionView *
+    #      qdesigner_internal::ActionEditor::m_actionView
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor12m_actionView',
+    )
+    return qdesigner_internal.ActionView._cuteAt(address)
+
+  @m_actionNew.GET
+  def _getM_actionNew(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionNew'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionNew
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor11m_actionNew',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionEdit.GET
+  def _getM_actionEdit(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionEdit'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionEdit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor12m_actionEdit',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionNavigateToSlot.GET
+  def _getM_actionNavigateToSlot(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionNavigateToSlot'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionNavigateToSlot
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor22m_actionNavigateToS'
+        'lot',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionCopy.GET
+  def _getM_actionCopy(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionCopy'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionCopy
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor12m_actionCopy',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionCut.GET
+  def _getM_actionCut(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionCut'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionCut
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor11m_actionCut',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionPaste.GET
+  def _getM_actionPaste(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionPaste'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionPaste
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor13m_actionPaste',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionSelectAll.GET
+  def _getM_actionSelectAll(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionSelectAll'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionSelectAll
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor17m_actionSelectAll',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionDelete.GET
+  def _getM_actionDelete(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionDelete'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionDelete
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor14m_actionDelete',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_viewModeGroup.GET
+  def _getM_viewModeGroup(self) -> Optional[QActionGroup]:
+    """
+    Reads Qt's data member 'QActionGroup *
+    qdesigner_internal::ActionEditor::m_viewModeGroup'.
+    """
+    #  reads the data member QActionGroup *
+    #      qdesigner_internal::ActionEditor::m_viewModeGroup
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor15m_viewModeGroup',
+    )
+    from ..QtGui import QActionGroup
+    return QActionGroup._cuteAt(address)
+
+  @m_iconViewAction.GET
+  def _getM_iconViewAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_iconViewAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_iconViewAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor16m_iconViewAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_listViewAction.GET
+  def _getM_listViewAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_listViewAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_listViewAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor16m_listViewAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_filter.GET
+  def _getM_filter(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::ActionEditor::m_filter'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::ActionEditor::m_filter
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor8m_filter',
+    )
+
+  @m_filterWidget.GET
+  def _getM_filterWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::ActionEditor::m_filterWidget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::ActionEditor::m_filterWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor14m_filterWidget',
+    )
+    return QWidget._cuteAt(address)
+
+  @m_withinSelectAction.GET
+  def _getM_withinSelectAction(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ActionEditor::m_withinSelectAction'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ActionEditor::m_withinSelectAction
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal12ActionEditor20m_withinSelectActio'
+        'n',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -401,6 +665,294 @@ class ActionEditor(QDesignerActionEditorInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::ActionEditor::m_core'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::ActionEditor::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor6m_core',
+        self._addressOf(value),
+    )
+
+  @m_actionGroups.SET
+  def _setM_actionGroups(self, value: QListWidget) -> None:
+    """
+    Writes Qt's data member 'QListWidget *
+    qdesigner_internal::ActionEditor::m_actionGroups'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QListWidget
+    if not isinstance(value, (QListWidget, NoneType)):
+      raise TypeException('m_actionGroups', value, QListWidget, NoneType)
+    #  writes the data member QListWidget *
+    #      qdesigner_internal::ActionEditor::m_actionGroups
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor14m_actionGroups',
+        self._addressOf(value),
+    )
+
+  @m_actionView.SET
+  def _setM_actionView(self, value: qdesigner_internal.ActionView) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ActionView *
+    qdesigner_internal::ActionEditor::m_actionView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ActionView, NoneType)):
+      raise TypeException(
+          'm_actionView', value, qdesigner_internal.ActionView, NoneType)
+    #  writes the data member ActionView *
+    #      qdesigner_internal::ActionEditor::m_actionView
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor12m_actionView',
+        self._addressOf(value),
+    )
+
+  @m_actionNew.SET
+  def _setM_actionNew(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionNew'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionNew', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionNew
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor11m_actionNew',
+        self._addressOf(value),
+    )
+
+  @m_actionEdit.SET
+  def _setM_actionEdit(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionEdit'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionEdit', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionEdit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor12m_actionEdit',
+        self._addressOf(value),
+    )
+
+  @m_actionNavigateToSlot.SET
+  def _setM_actionNavigateToSlot(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionNavigateToSlot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionNavigateToSlot', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionNavigateToSlot
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor22m_actionNavigateToS'
+        'lot',
+        self._addressOf(value),
+    )
+
+  @m_actionCopy.SET
+  def _setM_actionCopy(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionCopy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionCopy', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionCopy
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor12m_actionCopy',
+        self._addressOf(value),
+    )
+
+  @m_actionCut.SET
+  def _setM_actionCut(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionCut'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionCut', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionCut
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor11m_actionCut',
+        self._addressOf(value),
+    )
+
+  @m_actionPaste.SET
+  def _setM_actionPaste(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionPaste'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionPaste', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionPaste
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor13m_actionPaste',
+        self._addressOf(value),
+    )
+
+  @m_actionSelectAll.SET
+  def _setM_actionSelectAll(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionSelectAll'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionSelectAll', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionSelectAll
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor17m_actionSelectAll',
+        self._addressOf(value),
+    )
+
+  @m_actionDelete.SET
+  def _setM_actionDelete(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_actionDelete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionDelete', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_actionDelete
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor14m_actionDelete',
+        self._addressOf(value),
+    )
+
+  @m_viewModeGroup.SET
+  def _setM_viewModeGroup(self, value: QActionGroup) -> None:
+    """
+    Writes Qt's data member 'QActionGroup *
+    qdesigner_internal::ActionEditor::m_viewModeGroup'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QActionGroup
+    if not isinstance(value, (QActionGroup, NoneType)):
+      raise TypeException('m_viewModeGroup', value, QActionGroup, NoneType)
+    #  writes the data member QActionGroup *
+    #      qdesigner_internal::ActionEditor::m_viewModeGroup
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor15m_viewModeGroup',
+        self._addressOf(value),
+    )
+
+  @m_iconViewAction.SET
+  def _setM_iconViewAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_iconViewAction'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_iconViewAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_iconViewAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor16m_iconViewAction',
+        self._addressOf(value),
+    )
+
+  @m_listViewAction.SET
+  def _setM_listViewAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::ActionEditor::m_listViewAction'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_listViewAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::ActionEditor::m_listViewAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor16m_listViewAction',
+        self._addressOf(value),
+    )
+
+  @m_filter.SET
+  def _setM_filter(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::ActionEditor::m_filter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filter', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::ActionEditor::m_filter
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor8m_filter', value,
+    )
+
+  @m_filterWidget.SET
+  def _setM_filterWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::ActionEditor::m_filterWidget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_filterWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::ActionEditor::m_filterWidget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor14m_filterWidget',
+        self._addressOf(value),
+    )
+
+  @m_withinSelectAction.SET
+  def _setM_withinSelectAction(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ActionEditor::m_withinSelectAction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_withinSelectAction', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ActionEditor::m_withinSelectAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal12ActionEditor20m_withinSelectActio'
+        'n',
+        value,
+    )
 
   @overload(QDesignerFormWindowInterface)
   @overload(NoneType)

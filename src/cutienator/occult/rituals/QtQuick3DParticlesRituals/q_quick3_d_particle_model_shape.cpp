@@ -412,3 +412,157 @@ QVector3D *ritual_own_ZN26QQuick3DParticleModelShape16getSurfaceNormalEi(
       self->QQuick3DParticleModelShape::getSurfaceNormal(
           particleIndex));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlComponent *
+//      QQuick3DParticleModelShape::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_26QQuick3DParticleModelShape10m_delegate(
+    QQuick3DParticleModelShape *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuick3DParticleModelShape::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape10m_delegate(
+    QQuick3DParticleModelShape *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member QQuick3DModel * QQuick3DParticleModelShape::m_model
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_26QQuick3DParticleModelShape7m_model(
+    QQuick3DParticleModelShape *self) {
+  return self->m_model;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuick3DParticleModelShape::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape7m_model(
+    QQuick3DParticleModelShape *self,
+    QQuick3DModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QVector<QVector3D>
+//      QQuick3DParticleModelShape::m_vertexPositions
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_26QQuick3DParticleModelShape17m_vertexPositions(
+    QQuick3DParticleModelShape *self) {
+  return &self->m_vertexPositions;
+}
+
+//  writes the data member QVector<QVector3D>
+//      QQuick3DParticleModelShape::m_vertexPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape17m_vertexPositions(
+    QQuick3DParticleModelShape *self,
+    const QList<QVector3D> *value) {
+  self->m_vertexPositions = *value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleModelShape::m_modelTriangleAreasSum
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DParticleModelShape23m_modelTriangleAreasSum(
+    QQuick3DParticleModelShape *self) {
+  return self->m_modelTriangleAreasSum;
+}
+
+//  writes the data member float
+//      QQuick3DParticleModelShape::m_modelTriangleAreasSum
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape23m_modelTriangleAreasSum(
+    QQuick3DParticleModelShape *self,
+    float value) {
+  self->m_modelTriangleAreasSum = value;
+}
+
+//  reads the data member QVector<float>
+//      QQuick3DParticleModelShape::m_modelTriangleAreas
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_26QQuick3DParticleModelShape20m_modelTriangleAreas(
+    QQuick3DParticleModelShape *self) {
+  return &self->m_modelTriangleAreas;
+}
+
+//  writes the data member QVector<float>
+//      QQuick3DParticleModelShape::m_modelTriangleAreas
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape20m_modelTriangleAreas(
+    QQuick3DParticleModelShape *self,
+    const QList<float> *value) {
+  self->m_modelTriangleAreas = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleModelShape::m_modelTriangleCenter
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QQuick3DParticleModelShape21m_modelTriangleCenter(
+    QQuick3DParticleModelShape *self) {
+  return &self->m_modelTriangleCenter;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleModelShape::m_modelTriangleCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape21m_modelTriangleCenter(
+    QQuick3DParticleModelShape *self,
+    const QVector3D *value) {
+  self->m_modelTriangleCenter = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleModelShape::m_cachedNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QQuick3DParticleModelShape14m_cachedNormal(
+    QQuick3DParticleModelShape *self) {
+  return &self->m_cachedNormal;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleModelShape::m_cachedNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape14m_cachedNormal(
+    QQuick3DParticleModelShape *self,
+    const QVector3D *value) {
+  self->m_cachedNormal = *value;
+}
+
+//  reads the data member int QQuick3DParticleModelShape::m_cachedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DParticleModelShape13m_cachedIndex(
+    QQuick3DParticleModelShape *self) {
+  return self->m_cachedIndex;
+}
+
+//  writes the data member int QQuick3DParticleModelShape::m_cachedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape13m_cachedIndex(
+    QQuick3DParticleModelShape *self,
+    int value) {
+  self->m_cachedIndex = value;
+}
+
+//  reads the data member bool QQuick3DParticleModelShape::m_fill
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DParticleModelShape6m_fill(
+    QQuick3DParticleModelShape *self) {
+  return self->m_fill;
+}
+
+//  writes the data member bool QQuick3DParticleModelShape::m_fill
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleModelShape6m_fill(
+    QQuick3DParticleModelShape *self,
+    bool value) {
+  self->m_fill = value;
+}

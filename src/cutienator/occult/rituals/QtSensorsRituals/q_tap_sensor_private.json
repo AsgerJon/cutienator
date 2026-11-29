@@ -5,6 +5,12 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QTapSensorPrivateC1Ev": ["address"]
+    "ritual_ZN17QTapSensorPrivateC1Ev": ["address"],
+    "ritual_get_17QTapSensorPrivate21returnDoubleTapEvents": [
+      "bool", "address"
+    ],
+    "ritual_set_17QTapSensorPrivate21returnDoubleTapEvents": [
+      "nothing", "address", "bool"
+    ]
   }
 }

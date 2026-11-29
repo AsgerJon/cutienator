@@ -32,6 +32,18 @@
     ],
     "ritual_drop_QSvgAnimatedPropertyTransform__QList_QSvgAnimatedPropertyTransform_TransformComponent": [
       "nothing", "address"
+    ],
+    "ritual_get_29QSvgAnimatedPropertyTransform12m_components": [
+      "address", "address"
+    ],
+    "ritual_set_29QSvgAnimatedPropertyTransform12m_components": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QSvgAnimatedPropertyTransform16m_transformCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_29QSvgAnimatedPropertyTransform16m_transformCount": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

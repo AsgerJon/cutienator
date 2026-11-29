@@ -16,11 +16,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QObjectPrivate
+from ..QtGui import QPixmapCache
 from . import QGraphicsEffect
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,6 +62,9 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
   'draw', 'update', 'isPixmap', 'pixmap', 'effectBoundingRectChanged',
   'setCachedOffset', 'invalidateCache', 'currentCachedSystem',
   'currentCachedMode'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGraphicsEffectSourcePrivate that Python can read
+  are attributes, 4 in all: 'm_cachedSystem', 'm_cachedMode',
+  'm_cachedOffset', 'm_cacheKey'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -190,12 +196,78 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsEffectSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cachedSystem = Field()
+  m_cachedMode = Field()
+  m_cachedOffset = Field()
+  m_cacheKey = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedSystem.GET
+  def _getM_cachedSystem(self) -> Qt.CoordinateSystem:
+    """
+    Reads Qt's data member 'Qt::CoordinateSystem
+    QGraphicsEffectSourcePrivate::m_cachedSystem'.
+    """
+    #  reads the data member Qt::CoordinateSystem
+    #      QGraphicsEffectSourcePrivate::m_cachedSystem
+    return Qt.CoordinateSystem(self.uglySide.call(
+        'ritual_get_28QGraphicsEffectSourcePrivate14m_cachedSystem',
+    ))
+
+  @m_cachedMode.GET
+  def _getM_cachedMode(self) -> QGraphicsEffect.PixmapPadMode:
+    """
+    Reads Qt's data member 'QGraphicsEffect::PixmapPadMode
+    QGraphicsEffectSourcePrivate::m_cachedMode'.
+    """
+    #  reads the data member QGraphicsEffect::PixmapPadMode
+    #      QGraphicsEffectSourcePrivate::m_cachedMode
+    return QGraphicsEffect.PixmapPadMode(self.uglySide.call(
+        'ritual_get_28QGraphicsEffectSourcePrivate12m_cachedMode',
+    ))
+
+  @m_cachedOffset.GET
+  def _getM_cachedOffset(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QGraphicsEffectSourcePrivate::m_cachedOffset' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsEffectSourcePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint
+    #      QGraphicsEffectSourcePrivate::m_cachedOffset
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsEffectSourcePrivate14m_cachedOffset',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_cacheKey.GET
+  def _getM_cacheKey(self) -> QPixmapCache.Key:
+    """
+    Reads Qt's data member 'QPixmapCache::Key
+    QGraphicsEffectSourcePrivate::m_cacheKey' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsEffectSourcePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPixmapCache::Key
+    #      QGraphicsEffectSourcePrivate::m_cacheKey
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsEffectSourcePrivate10m_cacheKey',
+    )
+    return QPixmapCache.Key._cuteInside(address, self)
 
   @overload(Qt.CoordinateSystem)
   def boundingRect(self, system: Qt.CoordinateSystem) -> QRectF:
@@ -424,6 +496,72 @@ class QGraphicsEffectSourcePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cachedSystem.SET
+  def _setM_cachedSystem(self, value: Qt.CoordinateSystem) -> None:
+    """
+    Writes Qt's data member 'Qt::CoordinateSystem
+    QGraphicsEffectSourcePrivate::m_cachedSystem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CoordinateSystem):
+      raise TypeException('m_cachedSystem', value, Qt.CoordinateSystem)
+    #  writes the data member Qt::CoordinateSystem
+    #      QGraphicsEffectSourcePrivate::m_cachedSystem
+    self.uglySide.call(
+        'ritual_set_28QGraphicsEffectSourcePrivate14m_cachedSystem',
+        value.value,
+    )
+
+  @m_cachedMode.SET
+  def _setM_cachedMode(self, value: QGraphicsEffect.PixmapPadMode) -> None:
+    """
+    Writes Qt's data member 'QGraphicsEffect::PixmapPadMode
+    QGraphicsEffectSourcePrivate::m_cachedMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphicsEffect.PixmapPadMode):
+      raise TypeException(
+          'm_cachedMode', value, QGraphicsEffect.PixmapPadMode)
+    #  writes the data member QGraphicsEffect::PixmapPadMode
+    #      QGraphicsEffectSourcePrivate::m_cachedMode
+    self.uglySide.call(
+        'ritual_set_28QGraphicsEffectSourcePrivate12m_cachedMode',
+        value.value,
+    )
+
+  @m_cachedOffset.SET
+  def _setM_cachedOffset(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QGraphicsEffectSourcePrivate::m_cachedOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_cachedOffset', value, QPoint)
+    #  writes the data member QPoint
+    #      QGraphicsEffectSourcePrivate::m_cachedOffset
+    self.uglySide.call(
+        'ritual_set_28QGraphicsEffectSourcePrivate14m_cachedOffset',
+        self._valueOf(value),
+    )
+
+  @m_cacheKey.SET
+  def _setM_cacheKey(self, value: QPixmapCache.Key) -> None:
+    """
+    Writes Qt's data member 'QPixmapCache::Key
+    QGraphicsEffectSourcePrivate::m_cacheKey'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPixmapCache.Key):
+      raise TypeException('m_cacheKey', value, QPixmapCache.Key)
+    #  writes the data member QPixmapCache::Key
+    #      QGraphicsEffectSourcePrivate::m_cacheKey
+    self.uglySide.call(
+        'ritual_set_28QGraphicsEffectSourcePrivate10m_cacheKey',
+        self._valueOf(value),
+    )
 
   @overload(QPoint)
   def setCachedOffset(self, offset: QPoint) -> None:

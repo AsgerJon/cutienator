@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from . import QGraphicsItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -471,3 +471,16 @@ class QGraphicsObject(QObject, QGraphicsItem):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QGraphicsObject5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(ev))
+
+
+#  Qt's 'QList<QGraphicsObject *>': the list of QGraphicsObject, which
+#  'QList[QGraphicsObject]' gives. It is made here, so that there is one as
+#  soon as there can be a QGraphicsObject.
+QList.createKind(
+    QGraphicsObject, 'address',
+    make='ritual_list_make_QGraphicsObject_ptr',
+    add='ritual_list_add_QGraphicsObject_ptr',
+    size='ritual_list_size_QGraphicsObject_ptr',
+    at='ritual_list_at_QGraphicsObject_ptr',
+    drop='ritual_list_drop_QGraphicsObject_ptr',
+)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QAbstractItemModel, QList, QObject
@@ -47,13 +49,15 @@ class AbstractItemModelHandler(QObject):
   -----------
 
   Every function of Qt's AbstractItemModelHandler that has a ritual and that
-  Python can call so far, 15 names in all: 'metaObject', 'setItemModel',
+  Python can call so far, 16 names in all: 'metaObject', 'setItemModel',
   'itemModel', 'handleColumnsInserted', 'handleColumnsMoved',
-  'handleColumnsRemoved', 'handleLayoutChanged', 'handleModelReset',
-  'handleRowsInserted', 'handleRowsMoved', 'handleRowsRemoved',
-  'handleMappingChanged', 'handlePendingResolve', 'itemModelChanged',
-  'resolveModel'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'handleColumnsRemoved', 'handleDataChanged', 'handleLayoutChanged',
+  'handleModelReset', 'handleRowsInserted', 'handleRowsMoved',
+  'handleRowsRemoved', 'handleMappingChanged', 'handlePendingResolve',
+  'itemModelChanged', 'resolveModel'. None can be made from Python: one comes
+  out of a function of another class that gives one back. The data members of
+  Qt's AbstractItemModelHandler that Python can read are attributes, 2 in
+  all: 'resolvePending', 'm_fullReset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +68,6 @@ class AbstractItemModelHandler(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'AbstractItemModelHandler::~AbstractItemModelHandler()': the
     destructor: Python never removes a C++ AbstractItemModelHandler.
-  - Qt's 'void AbstractItemModelHandler::handleDataChanged(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -89,8 +90,8 @@ class AbstractItemModelHandler(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's AbstractItemModelHandler that has no cute function yet,
-    '__init__', 'handleDataChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,12 +238,39 @@ class AbstractItemModelHandler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AbstractItemModelHandler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  resolvePending = Field()
+  m_fullReset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolvePending.GET
+  def _getResolvePending(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractItemModelHandler::resolvePending'.
+    """
+    #  reads the data member bool AbstractItemModelHandler::resolvePending
+    return self.uglySide.call(
+        'ritual_get_24AbstractItemModelHandler14resolvePending',
+    )
+
+  @m_fullReset.GET
+  def _getM_fullReset(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractItemModelHandler::m_fullReset'.
+    """
+    #  reads the data member bool AbstractItemModelHandler::m_fullReset
+    return self.uglySide.call(
+        'ritual_get_24AbstractItemModelHandler11m_fullReset',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -291,6 +319,32 @@ class AbstractItemModelHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolvePending.SET
+  def _setResolvePending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractItemModelHandler::resolvePending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resolvePending', value, bool)
+    #  writes the data member bool AbstractItemModelHandler::resolvePending
+    self.uglySide.call(
+        'ritual_set_24AbstractItemModelHandler14resolvePending', value,
+    )
+
+  @m_fullReset.SET
+  def _setM_fullReset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractItemModelHandler::m_fullReset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fullReset', value, bool)
+    #  writes the data member bool AbstractItemModelHandler::m_fullReset
+    self.uglySide.call(
+        'ritual_set_24AbstractItemModelHandler11m_fullReset', value,
+    )
 
   @overload(QAbstractItemModel)
   @overload(NoneType)
@@ -494,6 +548,46 @@ class AbstractItemModelHandler(QObject):
           'ritual_own_ZN24AbstractItemModelHandler20handleColumnsRemovedERK'
           '11QModelIndexii')
     self.uglySide.call(ritual, self._valueOf(parent), start, end)
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def handleDataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void AbstractItemModelHandler::handleDataChanged(const
+    QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
+    &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractitemmodelhandler.html#handleDataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void AbstractItemModelHandler::handleDataChanged(const QModelIndex
+    #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN24AbstractItemModelHandler17handleDataChangedERK11QModelI'
+        'ndexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
 
   @overload(QList[QPersistentModelIndex])
   @overload(
@@ -741,17 +835,3 @@ class AbstractItemModelHandler(QObject):
     """
     #  void AbstractItemModelHandler::resolveModel()
     self.uglySide.call('ritual_ZN24AbstractItemModelHandler12resolveModelEv')
-
-  @staticmethod
-  def handleDataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void AbstractItemModelHandler::handleDataChanged(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'AbstractItemModelHandler.handleDataChanged' has no cute function "
-        "yet. Qt's 'void AbstractItemModelHandler::handleDataChanged(const "
-        "QModelIndex &topLeft, const QModelIndex &bottomRight, const "
-        "QList<int> &roles)': names 'QList<int>', which has no cute class "
-        "yet.")

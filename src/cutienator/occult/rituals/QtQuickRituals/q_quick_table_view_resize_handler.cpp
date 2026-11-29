@@ -700,3 +700,105 @@ bool ritual_take_QQuickTableViewResizeHandler(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member int QQuickTableViewResizeHandler::m_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickTableViewResizeHandler5m_row(
+    QQuickTableViewResizeHandler *self) {
+  return self->m_row;
+}
+
+//  writes the data member int QQuickTableViewResizeHandler::m_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTableViewResizeHandler5m_row(
+    QQuickTableViewResizeHandler *self,
+    int value) {
+  self->m_row = value;
+}
+
+//  reads the data member qreal QQuickTableViewResizeHandler::m_rowStartY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QQuickTableViewResizeHandler11m_rowStartY(
+    QQuickTableViewResizeHandler *self) {
+  return self->m_rowStartY;
+}
+
+//  writes the data member qreal QQuickTableViewResizeHandler::m_rowStartY
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTableViewResizeHandler11m_rowStartY(
+    QQuickTableViewResizeHandler *self,
+    qreal value) {
+  self->m_rowStartY = value;
+}
+
+//  reads the data member qreal
+//      QQuickTableViewResizeHandler::m_rowStartHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QQuickTableViewResizeHandler16m_rowStartHeight(
+    QQuickTableViewResizeHandler *self) {
+  return self->m_rowStartHeight;
+}
+
+//  writes the data member qreal
+//      QQuickTableViewResizeHandler::m_rowStartHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTableViewResizeHandler16m_rowStartHeight(
+    QQuickTableViewResizeHandler *self,
+    qreal value) {
+  self->m_rowStartHeight = value;
+}
+
+//  reads the data member int QQuickTableViewResizeHandler::m_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickTableViewResizeHandler8m_column(
+    QQuickTableViewResizeHandler *self) {
+  return self->m_column;
+}
+
+//  writes the data member int QQuickTableViewResizeHandler::m_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTableViewResizeHandler8m_column(
+    QQuickTableViewResizeHandler *self,
+    int value) {
+  self->m_column = value;
+}
+
+//  reads the data member qreal QQuickTableViewResizeHandler::m_columnStartX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QQuickTableViewResizeHandler14m_columnStartX(
+    QQuickTableViewResizeHandler *self) {
+  return self->m_columnStartX;
+}
+
+//  writes the data member qreal QQuickTableViewResizeHandler::m_columnStartX
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTableViewResizeHandler14m_columnStartX(
+    QQuickTableViewResizeHandler *self,
+    qreal value) {
+  self->m_columnStartX = value;
+}
+
+//  reads the data member qreal
+//      QQuickTableViewResizeHandler::m_columnStartWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QQuickTableViewResizeHandler18m_columnStartWidth(
+    QQuickTableViewResizeHandler *self) {
+  return self->m_columnStartWidth;
+}
+
+//  writes the data member qreal
+//      QQuickTableViewResizeHandler::m_columnStartWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickTableViewResizeHandler18m_columnStartWidth(
+    QQuickTableViewResizeHandler *self,
+    qreal value) {
+  self->m_columnStartWidth = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

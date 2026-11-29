@@ -44,6 +44,59 @@
     ],
     "ritual_drop_QSSGMeshBVHBuilder__QSSGMeshBVHBuilder_Split": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QSSGMeshBVHBuilderC1ERKS_": ["address", "address"],
+    "ritual_get_18QSSGMeshBVHBuilder6m_mesh": ["address", "address"],
+    "ritual_set_18QSSGMeshBVHBuilder6m_mesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder26m_indexBufferComponentType": [
+      "int", "address"
+    ],
+    "ritual_set_18QSSGMeshBVHBuilder26m_indexBufferComponentType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder17m_indexBufferData": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGMeshBVHBuilder17m_indexBufferData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder18m_vertexBufferData": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGMeshBVHBuilder18m_vertexBufferData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder14m_vertexStride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGMeshBVHBuilder14m_vertexStride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder17m_hasPositionData": ["bool", "address"],
+    "ritual_set_18QSSGMeshBVHBuilder17m_hasPositionData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder17m_vertexPosOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGMeshBVHBuilder17m_vertexPosOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder11m_hasUVData": ["bool", "address"],
+    "ritual_set_18QSSGMeshBVHBuilder11m_hasUVData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder16m_vertexUVOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QSSGMeshBVHBuilder16m_vertexUVOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSSGMeshBVHBuilder16m_hasIndexBuffer": ["bool", "address"],
+    "ritual_set_18QSSGMeshBVHBuilder16m_hasIndexBuffer": [
+      "nothing", "address", "bool"
     ]
   }
 }

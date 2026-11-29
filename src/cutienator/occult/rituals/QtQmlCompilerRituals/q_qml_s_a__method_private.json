@@ -22,6 +22,15 @@
     "ritual_ZN6QQmlSA13MethodPrivate6methodERKNS_6MethodE": [
       "address", "address"
     ],
-    "ritual_ZN6QQmlSA13MethodPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlSA13MethodPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlSA13MethodPrivateC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlSA13MethodPrivate8m_method": ["address", "address"],
+    "ritual_set_6QQmlSA13MethodPrivate8m_method": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA13MethodPrivate5q_ptr": ["address", "address"],
+    "ritual_set_6QQmlSA13MethodPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

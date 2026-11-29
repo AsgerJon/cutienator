@@ -14,6 +14,34 @@
     "ritual_ZN17QUndoStackPrivate14checkUndoLimitEv": ["bool", "address"],
     "ritual_ZN17QUndoStackPrivate15setPrefixedTextEP7QActionRK7QStringS4_S4_": [
       "nothing", "address", "text", "text", "text"
+    ],
+    "ritual_get_17QUndoStackPrivate12command_list": ["address", "address"],
+    "ritual_set_17QUndoStackPrivate12command_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QUndoStackPrivate11macro_stack": ["address", "address"],
+    "ritual_set_17QUndoStackPrivate11macro_stack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QUndoStackPrivate5index": ["int", "address"],
+    "ritual_set_17QUndoStackPrivate5index": ["nothing", "address", "int"],
+    "ritual_get_17QUndoStackPrivate11clean_index": ["int", "address"],
+    "ritual_set_17QUndoStackPrivate11clean_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QUndoStackPrivate5group": ["address", "address"],
+    "ritual_set_17QUndoStackPrivate5group": ["nothing", "address", "address"],
+    "ritual_get_17QUndoStackPrivate10undo_limit": ["int", "address"],
+    "ritual_set_17QUndoStackPrivate10undo_limit": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QUndoStackPrivate15undoActionState": ["address", "address"],
+    "ritual_set_17QUndoStackPrivate15undoActionState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QUndoStackPrivate15redoActionState": ["address", "address"],
+    "ritual_set_17QUndoStackPrivate15redoActionState": [
+      "nothing", "address", "address"
     ]
   }
 }

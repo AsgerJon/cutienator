@@ -43,6 +43,18 @@
     ],
     "ritual_own_ZN19QQmlLoggingCategory17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQmlLoggingCategory6m_name": ["address", "address"],
+    "ritual_set_19QQmlLoggingCategory6m_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlLoggingCategory17m_defaultLogLevel": ["int", "address"],
+    "ritual_set_19QQmlLoggingCategory17m_defaultLogLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQmlLoggingCategory13m_initialized": ["bool", "address"],
+    "ritual_set_19QQmlLoggingCategory13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,7 +43,8 @@ class Node(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'accept', 'asIf', 'asSend',
   'asInvoke', 'asScript', 'asState', 'asTransition', 'asHistoryState',
   'asScxml', 'asAbstractState'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DocumentModel::Node that Python can
+  read are attributes, 1 in all: 'xmlLocation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,6 +152,12 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::Node, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  xmlLocation = Field()
 
   #  Virtual Variables
 
@@ -155,9 +165,40 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @xmlLocation.GET
+  def _getXmlLocation(self) -> DocumentModel.XmlLocation:
+    """
+    Reads Qt's data member 'DocumentModel::XmlLocation
+    DocumentModel::Node::xmlLocation' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    DocumentModel::Node. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlLocation DocumentModel::Node::xmlLocation
+    address = self._callAs(
+        'DocumentModel::Node',
+        'ritual_get_13DocumentModel4Node11xmlLocation',
+    )
+    return DocumentModel.XmlLocation._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @xmlLocation.SET
+  def _setXmlLocation(self, value: DocumentModel.XmlLocation) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::XmlLocation
+    DocumentModel::Node::xmlLocation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, DocumentModel.XmlLocation):
+      raise TypeException('xmlLocation', value, DocumentModel.XmlLocation)
+    #  writes the data member XmlLocation DocumentModel::Node::xmlLocation
+    self._callAs(
+        'DocumentModel::Node',
+        'ritual_set_13DocumentModel4Node11xmlLocation',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,3 +457,16 @@ class Node(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13DocumentModel4Node15asAbstractStateEv',
     )
     return DocumentModel.AbstractState._cuteAt(address)
+
+
+#  Qt's 'QList<DocumentModel::Node *>': the list of DocumentModel::Node,
+#  which 'QList[Node]' gives. It is made here, so that there is one as soon
+#  as there can be a DocumentModel::Node.
+QList.createKind(
+    Node, 'address',
+    make='ritual_list_make_DocumentModel__Node_ptr',
+    add='ritual_list_add_DocumentModel__Node_ptr',
+    size='ritual_list_size_DocumentModel__Node_ptr',
+    at='ritual_list_at_DocumentModel__Node_ptr',
+    drop='ritual_list_drop_DocumentModel__Node_ptr',
+)

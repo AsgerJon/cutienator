@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtWidgets import QGraphicsItem
 from . import PolarChartAxisRadial
 
@@ -50,10 +51,10 @@ class PolarChartValueAxisRadial(PolarChartAxisRadial):
   -----------
 
   Every function of Qt's PolarChartValueAxisRadial that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'handleTickCountChanged', 'handleMinorTickCountChanged',
-  'handleLabelFormatChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'calculateLayout', 'createAxisLabels', 'handleTickCountChanged',
+  'handleMinorTickCountChanged', 'handleLabelFormatChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +65,6 @@ class PolarChartValueAxisRadial(PolarChartAxisRadial):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'PolarChartValueAxisRadial::~PolarChartValueAxisRadial()': the
     destructor: Python never removes a C++ PolarChartValueAxisRadial.
-  - Qt's 'QList<qreal> PolarChartValueAxisRadial::calculateLayout() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void PolarChartValueAxisRadial::createAxisLabels(const QList<qreal>
-    &layout)': names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -185,6 +182,26 @@ class PolarChartValueAxisRadial(PolarChartAxisRadial):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> PolarChartValueAxisRadial::calculateLayout()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartvalueaxisradial.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> PolarChartValueAxisRadial::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK25PolarChartValueAxisRadial15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +273,30 @@ class PolarChartValueAxisRadial(PolarChartAxisRadial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[float])
+  def createAxisLabels(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void PolarChartValueAxisRadial::createAxisLabels(const
+    QList<qreal> &layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartvalueaxisradial.html#createAxisLabels
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void PolarChartValueAxisRadial::createAxisLabels(const QList<qreal>
+    #      &layout)
+    self.uglySide.call(
+        'ritual_ZN25PolarChartValueAxisRadial16createAxisLabelsERK5QListIdE',
+        self._valueOf(layout),
+    )
 
   @overload(int)
   def handleTickCountChanged(self, tick: int) -> None:

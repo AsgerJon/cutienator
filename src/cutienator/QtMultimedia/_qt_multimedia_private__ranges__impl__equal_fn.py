@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class equal_fn(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class equal_fn(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::ranges::impl::equal_fn yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::ranges::impl::equal_fn yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +50,7 @@ class equal_fn(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -107,9 +110,61 @@ class equal_fn(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> equal_fn:
+    """
+    Gives a new QtMultimediaPrivate::ranges::impl::equal_fn made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::ranges::impl::equal_fn of its
+    own, which Python owns, holding what this one holds.
+    """
+    return equal_fn(self)
+
+  def __deepcopy__(self, memo: dict) -> equal_fn:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::ranges::impl::equal_fn whole."""
+    return equal_fn(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::ranges::impl::equal_fn::equal_fn()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-equal_fn.html
+    """
+    #  QtMultimediaPrivate::ranges::impl::equal_fn::equal_fn()
+    self._noteCreation(equal_fn, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl8equal_fnC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: equal_fn) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::ranges::impl::equal_fn::equal_fn(const
+    QtMultimediaPrivate::ranges::impl::equal_fn &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-ranges-impl-equal_fn.html
+
+    Parameters
+    ----------
+
+    other : equal_fn
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::ranges::impl::equal_fn, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::ranges::impl::equal_fn::equal_fn(const
+    #      QtMultimediaPrivate::ranges::impl::equal_fn &other)
+    self._noteCreation(equal_fn, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate6ranges4impl8equal_fnC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

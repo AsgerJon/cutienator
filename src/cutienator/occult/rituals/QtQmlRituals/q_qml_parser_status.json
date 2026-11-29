@@ -10,6 +10,10 @@
     "ritual_ZN16QQmlParserStatus17componentCompleteEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQmlParserStatus": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlParserStatus": ["bool", "address", "chars", "address"],
+    "ritual_get_16QQmlParserStatus1d": ["unsigned long long", "address"],
+    "ritual_set_16QQmlParserStatus1d": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

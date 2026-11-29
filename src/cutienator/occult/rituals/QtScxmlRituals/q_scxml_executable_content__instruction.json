@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN23QScxmlExecutableContent11InstructionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent11InstructionC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent11InstructionC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

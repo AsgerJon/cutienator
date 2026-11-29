@@ -47,6 +47,12 @@
     ],
     "ritual_drop_QQuickWebEngineClientCertificateSelection__QQmlListProperty_QQuickWebEngineClientCertificateOption": [
       "nothing", "address"
+    ],
+    "ritual_get_41QQuickWebEngineClientCertificateSelection14m_certificates": [
+      "address", "address"
+    ],
+    "ritual_set_41QQuickWebEngineClientCertificateSelection14m_certificates": [
+      "nothing", "address", "address"
     ]
   }
 }

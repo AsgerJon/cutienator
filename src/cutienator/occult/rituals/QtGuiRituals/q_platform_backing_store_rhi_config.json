@@ -28,6 +28,25 @@
     "ritual_ZeqRK30QPlatformBackingStoreRhiConfigS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN30QPlatformBackingStoreRhiConfigD1Ev": ["nothing", "address"]
+    "ritual_ZN30QPlatformBackingStoreRhiConfigD1Ev": ["nothing", "address"],
+    "ritual_ZN30QPlatformBackingStoreRhiConfigC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QPlatformBackingStoreRhiConfig8m_enable": [
+      "bool", "address"
+    ],
+    "ritual_set_30QPlatformBackingStoreRhiConfig8m_enable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QPlatformBackingStoreRhiConfig5m_api": ["int", "address"],
+    "ritual_set_30QPlatformBackingStoreRhiConfig5m_api": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QPlatformBackingStoreRhiConfig12m_debugLayer": [
+      "bool", "address"
+    ],
+    "ritual_set_30QPlatformBackingStoreRhiConfig12m_debugLayer": [
+      "nothing", "address", "bool"
+    ]
   }
 }

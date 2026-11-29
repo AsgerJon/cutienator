@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -47,7 +50,11 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 7 names in all: 'swap', 'calculateResponse',
   'getPrivate', 'digestMd5Response', 'parseHttpResponse',
   'updateCredentials', 'isMethodSupported'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QAuthenticatorPrivate that
+  Python can read are attributes, 13 in all: 'user', 'extractedUser',
+  'password', 'options', 'method', 'realm', 'challenge', 'hasFailed',
+  'phase', 'cnonce', 'nonceCount', 'workstation', 'userDomain'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,6 +188,24 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAuthenticatorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  user = Field()
+  extractedUser = Field()
+  password = Field()
+  options = Field()
+  method = Field()
+  realm = Field()
+  challenge = Field()
+  hasFailed = Field()
+  phase = Field()
+  cnonce = Field()
+  nonceCount = Field()
+  workstation = Field()
+  userDomain = Field()
 
   #  Virtual Variables
 
@@ -188,9 +213,314 @@ class QAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @user.GET
+  def _getUser(self) -> str:
+    """
+    Reads Qt's data member 'QString QAuthenticatorPrivate::user'.
+    """
+    #  reads the data member QString QAuthenticatorPrivate::user
+    return self.uglySide.call('ritual_get_21QAuthenticatorPrivate4user')
+
+  @extractedUser.GET
+  def _getExtractedUser(self) -> str:
+    """
+    Reads Qt's data member 'QString QAuthenticatorPrivate::extractedUser'.
+    """
+    #  reads the data member QString QAuthenticatorPrivate::extractedUser
+    return self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate13extractedUser',
+    )
+
+  @password.GET
+  def _getPassword(self) -> str:
+    """
+    Reads Qt's data member 'QString QAuthenticatorPrivate::password'.
+    """
+    #  reads the data member QString QAuthenticatorPrivate::password
+    return self.uglySide.call('ritual_get_21QAuthenticatorPrivate8password')
+
+  @options.GET
+  def _getOptions(self) -> QHash[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantHash QAuthenticatorPrivate::options' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAuthenticatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantHash QAuthenticatorPrivate::options
+    address = self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate7options',
+    )
+    from ..QtCore import QVariant
+    return QHash[str, QVariant]._cuteInside(address, self)
+
+  @method.GET
+  def _getMethod(self) -> Method:
+    """
+    Reads Qt's data member 'QAuthenticatorPrivate::Method
+    QAuthenticatorPrivate::method'.
+    """
+    #  reads the data member Method QAuthenticatorPrivate::method
+    return QAuthenticatorPrivate.Method(self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate6method',
+    ))
+
+  @realm.GET
+  def _getRealm(self) -> str:
+    """
+    Reads Qt's data member 'QString QAuthenticatorPrivate::realm'.
+    """
+    #  reads the data member QString QAuthenticatorPrivate::realm
+    return self.uglySide.call('ritual_get_21QAuthenticatorPrivate5realm')
+
+  @challenge.GET
+  def _getChallenge(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QAuthenticatorPrivate::challenge' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAuthenticatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QAuthenticatorPrivate::challenge
+    address = self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate9challenge',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @hasFailed.GET
+  def _getHasFailed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAuthenticatorPrivate::hasFailed'.
+    """
+    #  reads the data member bool QAuthenticatorPrivate::hasFailed
+    return self.uglySide.call('ritual_get_21QAuthenticatorPrivate9hasFailed')
+
+  @phase.GET
+  def _getPhase(self) -> Phase:
+    """
+    Reads Qt's data member 'QAuthenticatorPrivate::Phase
+    QAuthenticatorPrivate::phase'.
+    """
+    #  reads the data member Phase QAuthenticatorPrivate::phase
+    return QAuthenticatorPrivate.Phase(self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate5phase',
+    ))
+
+  @cnonce.GET
+  def _getCnonce(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QAuthenticatorPrivate::cnonce' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAuthenticatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QAuthenticatorPrivate::cnonce
+    address = self.uglySide.call('ritual_get_21QAuthenticatorPrivate6cnonce')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @nonceCount.GET
+  def _getNonceCount(self) -> int:
+    """
+    Reads Qt's data member 'int QAuthenticatorPrivate::nonceCount'.
+    """
+    #  reads the data member int QAuthenticatorPrivate::nonceCount
+    return self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate10nonceCount',
+    )
+
+  @workstation.GET
+  def _getWorkstation(self) -> str:
+    """
+    Reads Qt's data member 'QString QAuthenticatorPrivate::workstation'.
+    """
+    #  reads the data member QString QAuthenticatorPrivate::workstation
+    return self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate11workstation',
+    )
+
+  @userDomain.GET
+  def _getUserDomain(self) -> str:
+    """
+    Reads Qt's data member 'QString QAuthenticatorPrivate::userDomain'.
+    """
+    #  reads the data member QString QAuthenticatorPrivate::userDomain
+    return self.uglySide.call(
+        'ritual_get_21QAuthenticatorPrivate10userDomain',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @user.SET
+  def _setUser(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAuthenticatorPrivate::user'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('user', value, str)
+    #  writes the data member QString QAuthenticatorPrivate::user
+    self.uglySide.call('ritual_set_21QAuthenticatorPrivate4user', value)
+
+  @extractedUser.SET
+  def _setExtractedUser(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAuthenticatorPrivate::extractedUser'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('extractedUser', value, str)
+    #  writes the data member QString QAuthenticatorPrivate::extractedUser
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate13extractedUser', value,
+    )
+
+  @password.SET
+  def _setPassword(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAuthenticatorPrivate::password'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('password', value, str)
+    #  writes the data member QString QAuthenticatorPrivate::password
+    self.uglySide.call('ritual_set_21QAuthenticatorPrivate8password', value)
+
+  @options.SET
+  def _setOptions(self, value: QHash[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantHash QAuthenticatorPrivate::options'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QVariant](value)
+    if not isinstance(value, QHash[str, QVariant]):
+      raise TypeException('options', value, QHash[str, QVariant])
+    #  writes the data member QVariantHash QAuthenticatorPrivate::options
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate7options', self._valueOf(value),
+    )
+
+  @method.SET
+  def _setMethod(self, value: Method) -> None:
+    """
+    Writes Qt's data member 'QAuthenticatorPrivate::Method
+    QAuthenticatorPrivate::method'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAuthenticatorPrivate.Method):
+      raise TypeException('method', value, QAuthenticatorPrivate.Method)
+    #  writes the data member Method QAuthenticatorPrivate::method
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate6method', value.value,
+    )
+
+  @realm.SET
+  def _setRealm(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAuthenticatorPrivate::realm'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('realm', value, str)
+    #  writes the data member QString QAuthenticatorPrivate::realm
+    self.uglySide.call('ritual_set_21QAuthenticatorPrivate5realm', value)
+
+  @challenge.SET
+  def _setChallenge(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QAuthenticatorPrivate::challenge'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('challenge', value, QByteArray)
+    #  writes the data member QByteArray QAuthenticatorPrivate::challenge
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate9challenge', self._valueOf(value),
+    )
+
+  @hasFailed.SET
+  def _setHasFailed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAuthenticatorPrivate::hasFailed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasFailed', value, bool)
+    #  writes the data member bool QAuthenticatorPrivate::hasFailed
+    self.uglySide.call('ritual_set_21QAuthenticatorPrivate9hasFailed', value)
+
+  @phase.SET
+  def _setPhase(self, value: Phase) -> None:
+    """
+    Writes Qt's data member 'QAuthenticatorPrivate::Phase
+    QAuthenticatorPrivate::phase'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAuthenticatorPrivate.Phase):
+      raise TypeException('phase', value, QAuthenticatorPrivate.Phase)
+    #  writes the data member Phase QAuthenticatorPrivate::phase
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate5phase', value.value,
+    )
+
+  @cnonce.SET
+  def _setCnonce(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QAuthenticatorPrivate::cnonce'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('cnonce', value, QByteArray)
+    #  writes the data member QByteArray QAuthenticatorPrivate::cnonce
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate6cnonce', self._valueOf(value),
+    )
+
+  @nonceCount.SET
+  def _setNonceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAuthenticatorPrivate::nonceCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nonceCount', value, int)
+    #  writes the data member int QAuthenticatorPrivate::nonceCount
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate10nonceCount', value,
+    )
+
+  @workstation.SET
+  def _setWorkstation(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAuthenticatorPrivate::workstation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('workstation', value, str)
+    #  writes the data member QString QAuthenticatorPrivate::workstation
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate11workstation', value,
+    )
+
+  @userDomain.SET
+  def _setUserDomain(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAuthenticatorPrivate::userDomain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userDomain', value, str)
+    #  writes the data member QString QAuthenticatorPrivate::userDomain
+    self.uglySide.call(
+        'ritual_set_21QAuthenticatorPrivate10userDomain', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

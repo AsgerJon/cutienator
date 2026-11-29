@@ -34,3 +34,21 @@ void ritual_ZN27QQmlProtobufBoolListForeignD1Ev(
     QQmlProtobufBoolListForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlProtobufBoolListForeign::QQmlProtobufBoolListForeign()
+extern "C" Q_DECL_EXPORT
+QQmlProtobufBoolListForeign *ritual_ZN27QQmlProtobufBoolListForeignC1Ev() {
+  return new QQmlProtobufBoolListForeign();
+}
+
+//  QQmlProtobufBoolListForeign::QQmlProtobufBoolListForeign(const
+//      QQmlProtobufBoolListForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlProtobufBoolListForeign *ritual_ZN27QQmlProtobufBoolListForeignC1ERKS_(
+    const QQmlProtobufBoolListForeign *other) {
+  return new QQmlProtobufBoolListForeign(*other);
+}

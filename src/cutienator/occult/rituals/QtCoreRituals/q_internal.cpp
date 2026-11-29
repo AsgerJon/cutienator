@@ -35,3 +35,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QInternalD1Ev(QInternal *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QInternal::QInternal()
+extern "C" Q_DECL_EXPORT
+QInternal *ritual_ZN9QInternalC1Ev() {
+  return new QInternal();
+}
+
+//  QInternal::QInternal(const QInternal &other)
+extern "C" Q_DECL_EXPORT
+QInternal *ritual_ZN9QInternalC1ERKS_(const QInternal *other) {
+  return new QInternal(*other);
+}

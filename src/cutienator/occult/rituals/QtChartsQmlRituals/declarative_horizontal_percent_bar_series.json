@@ -97,6 +97,12 @@
     ],
     "ritual_drop_DeclarativeHorizontalPercentBarSeries__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_37DeclarativeHorizontalPercentBarSeries6m_axes": [
+      "address", "address"
+    ],
+    "ritual_set_37DeclarativeHorizontalPercentBarSeries6m_axes": [
+      "nothing", "address", "address"
     ]
   }
 }

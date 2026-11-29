@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 
@@ -30,8 +36,10 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QItemViewPaintPair yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QItemViewPaintPair yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QItemViewPaintPair that
+  Python can read are attributes, 2 in all: 'rect', 'index'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,13 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QItemViewPaintPair, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rect = Field()
+  index = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,62 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QItemViewPaintPair::rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QItemViewPaintPair. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QItemViewPaintPair::rect
+    address = self.uglySide.call('ritual_get_18QItemViewPaintPair4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @index.GET
+  def _getIndex(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QItemViewPaintPair::index' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QItemViewPaintPair. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QModelIndex QItemViewPaintPair::index
+    address = self.uglySide.call('ritual_get_18QItemViewPaintPair5index')
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QItemViewPaintPair::rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QItemViewPaintPair::rect
+    self.uglySide.call(
+        'ritual_set_18QItemViewPaintPair4rect', self._valueOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QItemViewPaintPair::index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('index', value, QModelIndex)
+    #  writes the data member QModelIndex QItemViewPaintPair::index
+    self.uglySide.call(
+        'ritual_set_18QItemViewPaintPair5index', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +162,59 @@ class QItemViewPaintPair(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QItemViewPaintPair:
+    """
+    Gives a new QItemViewPaintPair made by Qt's copy constructor: a C++
+    QItemViewPaintPair of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QItemViewPaintPair(self)
+
+  def __deepcopy__(self, memo: dict) -> QItemViewPaintPair:
+    """As '__copy__': C++ copies a QItemViewPaintPair whole."""
+    return QItemViewPaintPair(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemViewPaintPair::QItemViewPaintPair()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemviewpaintpair.html#QItemViewPaintPair
+    """
+    #  QItemViewPaintPair::QItemViewPaintPair()
+    self._noteCreation(QItemViewPaintPair, lambda: Rituals.call(
+        'ritual_ZN18QItemViewPaintPairC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QItemViewPaintPair) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemViewPaintPair::QItemViewPaintPair(const QItemViewPaintPair
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemviewpaintpair.html#QItemViewPaintPair
+
+    Parameters
+    ----------
+
+    other : QItemViewPaintPair
+      Passed on as a value: Qt reads the C++ QItemViewPaintPair, which stays
+      Python's own.
+    """
+    #  QItemViewPaintPair::QItemViewPaintPair(const QItemViewPaintPair
+    #      &other)
+    self._noteCreation(QItemViewPaintPair, lambda: Rituals.call(
+        'ritual_ZN18QItemViewPaintPairC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

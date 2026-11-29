@@ -56,6 +56,34 @@
     ],
     "ritual_drop_Qt3DRender_Render_Texture__Qt3DCore_QNodeIdVector": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture7m_dirty": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render7Texture7m_dirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture12m_properties": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture12m_properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture12m_parameters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture12m_parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture17m_sharedTextureId": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture17m_sharedTextureId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render7Texture17m_textureImageIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render7Texture17m_textureImageIds": [
+      "nothing", "address", "address"
     ]
   }
 }

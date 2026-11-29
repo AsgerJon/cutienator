@@ -11,6 +11,8 @@
     "ritual_ZN17QParameterForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QParameterForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QParameterForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QParameterForeignC1Ev": ["address"],
+    "ritual_ZN17QParameterForeignC1ERKS_": ["address", "address"]
   }
 }

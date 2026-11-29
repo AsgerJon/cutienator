@@ -15,11 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ClassExpression(CuteMixin, metaclass=MetaCute):
@@ -33,7 +40,10 @@ class ClassExpression(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ClassExpression that has a ritual and
   that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'asClassDefinition'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlJS::AST::ClassExpression that Python can read are
+  attributes, 6 in all: 'name', 'elements', 'classToken', 'identifierToken',
+  'lbraceToken', 'rbraceToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +53,9 @@ class ClassExpression(CuteMixin, metaclass=MetaCute):
     'QQmlJS::AST::ExpressionNode', which has no cute class yet.
   - Qt's 'void QQmlJS::AST::ClassExpression::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ClassExpression::heritage': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,12 +95,108 @@ class ClassExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ClassExpression, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  name = Field()
+  elements = Field()
+  classToken = Field()
+  identifierToken = Field()
+  lbraceToken = Field()
+  rbraceToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QQmlJS::AST::ClassExpression::name'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::ClassExpression::name
+    return self.uglySide.call('ritual_get_6QQmlJS3AST15ClassExpression4name')
+
+  @elements.GET
+  def _getElements(self) -> Optional[QQmlJS.AST.ClassElementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ClassElementList *
+    QQmlJS::AST::ClassExpression::elements'.
+    """
+    #  reads the data member ClassElementList *
+    #      QQmlJS::AST::ClassExpression::elements
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ClassExpression8elements',
+    )
+    return QQmlJS.AST.ClassElementList._cuteAt(address)
+
+  @classToken.GET
+  def _getClassToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::classToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ClassExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::classToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ClassExpression10classToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ClassExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ClassExpression15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lbraceToken.GET
+  def _getLbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::lbraceToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ClassExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::lbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ClassExpression11lbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbraceToken.GET
+  def _getRbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::rbraceToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ClassExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::rbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST15ClassExpression11rbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +250,98 @@ class ClassExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QQmlJS::AST::ClassExpression::name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView QQmlJS::AST::ClassExpression::name
+    self.uglySide.call('ritual_set_6QQmlJS3AST15ClassExpression4name', value)
+
+  @elements.SET
+  def _setElements(self, value: QQmlJS.AST.ClassElementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ClassElementList *
+    QQmlJS::AST::ClassExpression::elements'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ClassElementList, NoneType)):
+      raise TypeException(
+          'elements', value, QQmlJS.AST.ClassElementList, NoneType)
+    #  writes the data member ClassElementList *
+    #      QQmlJS::AST::ClassExpression::elements
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ClassExpression8elements',
+        self._addressOf(value),
+    )
+
+  @classToken.SET
+  def _setClassToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::classToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('classToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::classToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ClassExpression10classToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ClassExpression15identifierToken',
+        self._valueOf(value),
+    )
+
+  @lbraceToken.SET
+  def _setLbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::lbraceToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::lbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ClassExpression11lbraceToken',
+        self._valueOf(value),
+    )
+
+  @rbraceToken.SET
+  def _setRbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ClassExpression::rbraceToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ClassExpression::rbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST15ClassExpression11rbraceToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,3 +91,45 @@ void ritual_ZN35QQmlDelegateModelAttachedMetaObject15objectDestroyedEP7QObject(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlDelegateModelItemMetaType *const
+//      QQmlDelegateModelAttachedMetaObject::metaType
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItemMetaType *ritual_get_35QQmlDelegateModelAttachedMetaObject8metaType(
+    QQmlDelegateModelAttachedMetaObject *self) {
+  return self->metaType;
+}
+
+//  reads the data member QMetaObject *const
+//      QQmlDelegateModelAttachedMetaObject::metaObject
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_get_35QQmlDelegateModelAttachedMetaObject10metaObject(
+    QQmlDelegateModelAttachedMetaObject *self) {
+  return self->metaObject;
+}
+
+//  reads the data member const int
+//      QQmlDelegateModelAttachedMetaObject::memberPropertyOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QQmlDelegateModelAttachedMetaObject20memberPropertyOffset(
+    QQmlDelegateModelAttachedMetaObject *self) {
+  return self->memberPropertyOffset;
+}
+
+//  reads the data member const int
+//      QQmlDelegateModelAttachedMetaObject::indexPropertyOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_35QQmlDelegateModelAttachedMetaObject19indexPropertyOffset(
+    QQmlDelegateModelAttachedMetaObject *self) {
+  return self->indexPropertyOffset;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

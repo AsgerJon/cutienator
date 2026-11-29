@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime3Div4callERKNS_5ValueES4_": [
       "unsigned long long", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime3DivD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime3DivD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime3DivC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime3DivC1ERKS1_": ["address", "address"]
   }
 }

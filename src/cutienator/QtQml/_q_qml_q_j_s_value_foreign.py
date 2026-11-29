@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlQJSValueForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlQJSValueForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlQJSValueForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlQJSValueForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QQmlQJSValueForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,59 @@ class QQmlQJSValueForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlQJSValueForeign:
+    """
+    Gives a new QQmlQJSValueForeign made by Qt's copy constructor: a C++
+    QQmlQJSValueForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlQJSValueForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlQJSValueForeign:
+    """As '__copy__': C++ copies a QQmlQJSValueForeign whole."""
+    return QQmlQJSValueForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQJSValueForeign::QQmlQJSValueForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlqjsvalueforeign.html#QQmlQJSValueForeign
+    """
+    #  QQmlQJSValueForeign::QQmlQJSValueForeign()
+    self._noteCreation(QQmlQJSValueForeign, lambda: Rituals.call(
+        'ritual_ZN19QQmlQJSValueForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlQJSValueForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQJSValueForeign::QQmlQJSValueForeign(const QQmlQJSValueForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlqjsvalueforeign.html#QQmlQJSValueForeign
+
+    Parameters
+    ----------
+
+    other : QQmlQJSValueForeign
+      Passed on as a value: Qt reads the C++ QQmlQJSValueForeign, which stays
+      Python's own.
+    """
+    #  QQmlQJSValueForeign::QQmlQJSValueForeign(const QQmlQJSValueForeign
+    #      &other)
+    self._noteCreation(QQmlQJSValueForeign, lambda: Rituals.call(
+        'ritual_ZN19QQmlQJSValueForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

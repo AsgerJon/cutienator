@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -50,7 +52,8 @@ class EventLoopHook(QObject):
   that Python can call so far, 4 names in all: 'metaObject',
   'queueProcessEvents', 'doProcessEvents', 'timerEvent'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QScxmlInternal::EventLoopHook that Python
+  can read are attributes, 1 in all: 'smp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +109,32 @@ class EventLoopHook(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlInternal::EventLoopHook, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  smp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @smp.GET
+  def _getSmp(self) -> Optional[QScxmlStateMachinePrivate]:
+    """
+    Reads Qt's data member 'QScxmlStateMachinePrivate *
+    QScxmlInternal::EventLoopHook::smp'.
+    """
+    #  reads the data member QScxmlStateMachinePrivate *
+    #      QScxmlInternal::EventLoopHook::smp
+    address = self.uglySide.call(
+        'ritual_get_14QScxmlInternal13EventLoopHook3smp',
+    )
+    from . import QScxmlStateMachinePrivate
+    return QScxmlStateMachinePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -138,6 +161,23 @@ class EventLoopHook(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @smp.SET
+  def _setSmp(self, value: QScxmlStateMachinePrivate) -> None:
+    """
+    Writes Qt's data member 'QScxmlStateMachinePrivate *
+    QScxmlInternal::EventLoopHook::smp'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QScxmlStateMachinePrivate
+    if not isinstance(value, (QScxmlStateMachinePrivate, NoneType)):
+      raise TypeException('smp', value, QScxmlStateMachinePrivate, NoneType)
+    #  writes the data member QScxmlStateMachinePrivate *
+    #      QScxmlInternal::EventLoopHook::smp
+    self.uglySide.call(
+        'ritual_set_14QScxmlInternal13EventLoopHook3smp',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

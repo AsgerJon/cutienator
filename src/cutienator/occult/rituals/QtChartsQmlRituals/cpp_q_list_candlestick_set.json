@@ -14,6 +14,8 @@
     "ritual_ZN22CppQListCandlestickSet21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22CppQListCandlestickSetD1Ev": ["nothing", "address"]
+    "ritual_ZN22CppQListCandlestickSetD1Ev": ["nothing", "address"],
+    "ritual_ZN22CppQListCandlestickSetC1Ev": ["address"],
+    "ritual_ZN22CppQListCandlestickSetC1ERKS_": ["address", "address"]
   }
 }

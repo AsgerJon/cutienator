@@ -353,3 +353,32 @@ bool ritual_take_QTableWidgetMimeData(
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+#include <QtWidgets/qtablewidget.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QTableWidgetItem *>
+//      QTableWidgetMimeData::items
+extern "C" Q_DECL_EXPORT
+QList<QTableWidgetItem *> *ritual_get_20QTableWidgetMimeData5items(
+    QTableWidgetMimeData *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QTableWidgetItem *>
+//      QTableWidgetMimeData::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTableWidgetMimeData5items(
+    QTableWidgetMimeData *self,
+    const QList<QTableWidgetItem *> *value) {
+  self->items = *value;
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

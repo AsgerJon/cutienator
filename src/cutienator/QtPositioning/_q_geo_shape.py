@@ -390,6 +390,17 @@ class QGeoShape(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoShape:
+    """
+    Gives a new QGeoShape made by Qt's copy constructor: a C++ QGeoShape of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QGeoShape(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoShape:
+    """As '__copy__': C++ copies a QGeoShape whole."""
+    return QGeoShape(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoShape) -> bool:
     """

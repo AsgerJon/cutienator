@@ -16,6 +16,30 @@
     ],
     "ritual_ZN26QNativeSocketEnginePrivate17setPortAndAddressEtRK12QHostAddressP11qt_sockaddrPj": [
       "nothing", "address", "unsigned short", "address", "address", "address"
+    ],
+    "ritual_get_26QNativeSocketEnginePrivate16socketDescriptor": [
+      "long long", "address"
+    ],
+    "ritual_set_26QNativeSocketEnginePrivate16socketDescriptor": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_26QNativeSocketEnginePrivate12readNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_26QNativeSocketEnginePrivate12readNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QNativeSocketEnginePrivate13writeNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_26QNativeSocketEnginePrivate13writeNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QNativeSocketEnginePrivate14exceptNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_26QNativeSocketEnginePrivate14exceptNotifier": [
+      "nothing", "address", "address"
     ]
   }
 }

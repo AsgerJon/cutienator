@@ -17,6 +17,10 @@
     ],
     "ritual_ZNK11QSGMaterial9viewCountEv": ["int", "address"],
     "ritual_take_QSGMaterial": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK11QSGMaterial7compareEPKS_": ["int", "address", "address"]
+    "ritual_own_ZNK11QSGMaterial7compareEPKS_": ["int", "address", "address"],
+    "ritual_get_11QSGMaterial7m_flags": ["int", "address"],
+    "ritual_set_11QSGMaterial7m_flags": ["nothing", "address", "int"],
+    "ritual_get_11QSGMaterial10m_reserved": ["address", "address"],
+    "ritual_set_11QSGMaterial10m_reserved": ["nothing", "address", "address"]
   }
 }

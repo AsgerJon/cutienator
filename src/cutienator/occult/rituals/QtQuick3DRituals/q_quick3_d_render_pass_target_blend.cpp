@@ -48,3 +48,144 @@ void ritual_ZN29QQuick3DRenderPassTargetBlendD1Ev(
     QQuick3DRenderPassTargetBlend *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DRenderPassTargetBlend::QQuick3DRenderPassTargetBlend(const
+//      QQuick3DRenderPassTargetBlend &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend *ritual_ZN29QQuick3DRenderPassTargetBlendC1ERKS_(
+    const QQuick3DRenderPassTargetBlend *other) {
+  return new QQuick3DRenderPassTargetBlend(*other);
+}
+
+//  reads the data member ColorMask QQuick3DRenderPassTargetBlend::colorWrite
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DRenderPassTargetBlend10colorWrite(
+    QQuick3DRenderPassTargetBlend *self) {
+  return static_cast<int>(self->colorWrite.toInt());
+}
+
+//  writes the data member ColorMask
+//      QQuick3DRenderPassTargetBlend::colorWrite
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend10colorWrite(
+    QQuick3DRenderPassTargetBlend *self,
+    int value) {
+  self->colorWrite = QFlags<QQuick3DRenderPassTargetBlend::ColorMaskComponent>::fromInt(value);
+}
+
+//  reads the data member bool QQuick3DRenderPassTargetBlend::enable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuick3DRenderPassTargetBlend6enable(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->enable;
+}
+
+//  writes the data member bool QQuick3DRenderPassTargetBlend::enable
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend6enable(
+    QQuick3DRenderPassTargetBlend *self,
+    bool value) {
+  self->enable = value;
+}
+
+//  reads the data member BlendFactor QQuick3DRenderPassTargetBlend::srcColor
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend::BlendFactor ritual_get_29QQuick3DRenderPassTargetBlend8srcColor(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->srcColor;
+}
+
+//  writes the data member BlendFactor
+//      QQuick3DRenderPassTargetBlend::srcColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend8srcColor(
+    QQuick3DRenderPassTargetBlend *self,
+    QQuick3DRenderPassTargetBlend::BlendFactor value) {
+  self->srcColor = value;
+}
+
+//  reads the data member BlendFactor QQuick3DRenderPassTargetBlend::dstColor
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend::BlendFactor ritual_get_29QQuick3DRenderPassTargetBlend8dstColor(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->dstColor;
+}
+
+//  writes the data member BlendFactor
+//      QQuick3DRenderPassTargetBlend::dstColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend8dstColor(
+    QQuick3DRenderPassTargetBlend *self,
+    QQuick3DRenderPassTargetBlend::BlendFactor value) {
+  self->dstColor = value;
+}
+
+//  reads the data member BlendOperation
+//      QQuick3DRenderPassTargetBlend::opColor
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend::BlendOperation ritual_get_29QQuick3DRenderPassTargetBlend7opColor(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->opColor;
+}
+
+//  writes the data member BlendOperation
+//      QQuick3DRenderPassTargetBlend::opColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend7opColor(
+    QQuick3DRenderPassTargetBlend *self,
+    QQuick3DRenderPassTargetBlend::BlendOperation value) {
+  self->opColor = value;
+}
+
+//  reads the data member BlendFactor QQuick3DRenderPassTargetBlend::srcAlpha
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend::BlendFactor ritual_get_29QQuick3DRenderPassTargetBlend8srcAlpha(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->srcAlpha;
+}
+
+//  writes the data member BlendFactor
+//      QQuick3DRenderPassTargetBlend::srcAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend8srcAlpha(
+    QQuick3DRenderPassTargetBlend *self,
+    QQuick3DRenderPassTargetBlend::BlendFactor value) {
+  self->srcAlpha = value;
+}
+
+//  reads the data member BlendFactor QQuick3DRenderPassTargetBlend::dstAlpha
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend::BlendFactor ritual_get_29QQuick3DRenderPassTargetBlend8dstAlpha(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->dstAlpha;
+}
+
+//  writes the data member BlendFactor
+//      QQuick3DRenderPassTargetBlend::dstAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend8dstAlpha(
+    QQuick3DRenderPassTargetBlend *self,
+    QQuick3DRenderPassTargetBlend::BlendFactor value) {
+  self->dstAlpha = value;
+}
+
+//  reads the data member BlendOperation
+//      QQuick3DRenderPassTargetBlend::opAlpha
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPassTargetBlend::BlendOperation ritual_get_29QQuick3DRenderPassTargetBlend7opAlpha(
+    QQuick3DRenderPassTargetBlend *self) {
+  return self->opAlpha;
+}
+
+//  writes the data member BlendOperation
+//      QQuick3DRenderPassTargetBlend::opAlpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DRenderPassTargetBlend7opAlpha(
+    QQuick3DRenderPassTargetBlend *self,
+    QQuick3DRenderPassTargetBlend::BlendOperation value) {
+  self->opAlpha = value;
+}

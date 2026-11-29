@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QGridLayoutMultiCellData yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGridLayoutMultiCellData that Python can read are attributes, 2 in all:
+  'q_box', 'q_stretch'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,13 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGridLayoutMultiCellData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_box = Field()
+  q_stretch = Field()
 
   #  Virtual Variables
 
@@ -85,9 +97,61 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_box.GET
+  def _getQ_box(self) -> QGridLayoutBox:
+    """
+    Reads Qt's data member 'QGridLayoutBox QGridLayoutMultiCellData::q_box'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGridLayoutMultiCellData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGridLayoutBox QGridLayoutMultiCellData::q_box
+    address = self.uglySide.call(
+        'ritual_get_24QGridLayoutMultiCellData5q_box',
+    )
+    from . import QGridLayoutBox
+    return QGridLayoutBox._cuteInside(address, self)
+
+  @q_stretch.GET
+  def _getQ_stretch(self) -> int:
+    """
+    Reads Qt's data member 'int QGridLayoutMultiCellData::q_stretch'.
+    """
+    #  reads the data member int QGridLayoutMultiCellData::q_stretch
+    return self.uglySide.call(
+        'ritual_get_24QGridLayoutMultiCellData9q_stretch',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_box.SET
+  def _setQ_box(self, value: QGridLayoutBox) -> None:
+    """
+    Writes Qt's data member 'QGridLayoutBox QGridLayoutMultiCellData::q_box'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGridLayoutBox
+    if not isinstance(value, QGridLayoutBox):
+      raise TypeException('q_box', value, QGridLayoutBox)
+    #  writes the data member QGridLayoutBox QGridLayoutMultiCellData::q_box
+    self.uglySide.call(
+        'ritual_set_24QGridLayoutMultiCellData5q_box', self._valueOf(value),
+    )
+
+  @q_stretch.SET
+  def _setQ_stretch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGridLayoutMultiCellData::q_stretch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('q_stretch', value, int)
+    #  writes the data member int QGridLayoutMultiCellData::q_stretch
+    self.uglySide.call(
+        'ritual_set_24QGridLayoutMultiCellData9q_stretch', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +160,18 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGridLayoutMultiCellData:
+    """
+    Gives a new QGridLayoutMultiCellData made by Qt's copy constructor: a C++
+    QGridLayoutMultiCellData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGridLayoutMultiCellData(self)
+
+  def __deepcopy__(self, memo: dict) -> QGridLayoutMultiCellData:
+    """As '__copy__': C++ copies a QGridLayoutMultiCellData whole."""
+    return QGridLayoutMultiCellData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +190,29 @@ class QGridLayoutMultiCellData(CuteMixin, metaclass=MetaCute):
     #  QGridLayoutMultiCellData::QGridLayoutMultiCellData()
     self._noteCreation(QGridLayoutMultiCellData, lambda: Rituals.call(
         'ritual_ZN24QGridLayoutMultiCellDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGridLayoutMultiCellData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGridLayoutMultiCellData::QGridLayoutMultiCellData(const
+    QGridLayoutMultiCellData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgridlayoutmulticelldata.html
+
+    Parameters
+    ----------
+
+    other : QGridLayoutMultiCellData
+      Passed on as a value: Qt reads the C++ QGridLayoutMultiCellData, which
+      stays Python's own.
+    """
+    #  QGridLayoutMultiCellData::QGridLayoutMultiCellData(const
+    #      QGridLayoutMultiCellData &other)
+    self._noteCreation(QGridLayoutMultiCellData, lambda: Rituals.call(
+        'ritual_ZN24QGridLayoutMultiCellDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

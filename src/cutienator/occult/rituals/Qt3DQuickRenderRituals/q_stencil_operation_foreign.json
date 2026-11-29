@@ -8,6 +8,8 @@
     "ritual_ZN24QStencilOperationForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QStencilOperationForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QStencilOperationForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QStencilOperationForeignC1Ev": ["address"],
+    "ritual_ZN24QStencilOperationForeignC1ERKS_": ["address", "address"]
   }
 }

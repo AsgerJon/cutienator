@@ -91,6 +91,62 @@
     ],
     "ritual_own_ZN11QSGRenderer13prepareInlineEv": ["nothing", "address"],
     "ritual_own_ZN11QSGRenderer12renderInlineEv": ["nothing", "address"],
-    "ritual_own_ZN11QSGRenderer10preprocessEv": ["nothing", "address"]
+    "ritual_own_ZN11QSGRenderer10preprocessEv": ["nothing", "address"],
+    "ritual_get_11QSGRenderer27m_current_model_view_matrix": [
+      "address", "address"
+    ],
+    "ritual_set_11QSGRenderer27m_current_model_view_matrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSGRenderer17m_current_opacity": ["double", "address"],
+    "ritual_set_11QSGRenderer17m_current_opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QSGRenderer21m_current_determinant": ["double", "address"],
+    "ritual_set_11QSGRenderer21m_current_determinant": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QSGRenderer20m_device_pixel_ratio": ["double", "address"],
+    "ritual_set_11QSGRenderer20m_device_pixel_ratio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QSGRenderer9m_context": ["address", "address"],
+    "ritual_set_11QSGRenderer9m_context": ["nothing", "address", "address"],
+    "ritual_get_11QSGRenderer22m_current_uniform_data": [
+      "address", "address"
+    ],
+    "ritual_set_11QSGRenderer22m_current_uniform_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSGRenderer31m_current_resource_update_batch": [
+      "address", "address"
+    ],
+    "ritual_set_11QSGRenderer31m_current_resource_update_batch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSGRenderer5m_rhi": ["address", "address"],
+    "ritual_set_11QSGRenderer5m_rhi": ["nothing", "address", "address"],
+    "ritual_get_11QSGRenderer4m_rt": ["address", "address"],
+    "ritual_set_11QSGRenderer4m_rt": ["nothing", "address", "address"],
+    "ritual_get_11QSGRenderer14m_node_updater": ["address", "address"],
+    "ritual_set_11QSGRenderer14m_node_updater": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QSGRenderer17m_changed_emitted": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGRenderer17m_changed_emitted": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGRenderer14m_is_rendering": ["unsigned int", "address"],
+    "ritual_set_11QSGRenderer14m_is_rendering": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGRenderer18m_is_preprocessing": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGRenderer18m_is_preprocessing": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

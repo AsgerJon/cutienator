@@ -129,3 +129,32 @@ void ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorD1Ev(
     Qt3DInput::Input::LogicalDeviceNodeFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::Input::LogicalDeviceNodeFunctor::LogicalDeviceNodeFunctor(cons
+//      t Qt3DInput::Input::LogicalDeviceNodeFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::LogicalDeviceNodeFunctor *ritual_ZN9Qt3DInput5Input24LogicalDeviceNodeFunctorC1ERKS1_(
+    const Qt3DInput::Input::LogicalDeviceNodeFunctor *other) {
+  return new Qt3DInput::Input::LogicalDeviceNodeFunctor(*other);
+}
+
+//  reads the data member LogicalDeviceManager *
+//      Qt3DInput::Input::LogicalDeviceNodeFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::LogicalDeviceManager *ritual_get_9Qt3DInput5Input24LogicalDeviceNodeFunctor9m_manager(
+    Qt3DInput::Input::LogicalDeviceNodeFunctor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member LogicalDeviceManager *
+//      Qt3DInput::Input::LogicalDeviceNodeFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input24LogicalDeviceNodeFunctor9m_manager(
+    Qt3DInput::Input::LogicalDeviceNodeFunctor *self,
+    Qt3DInput::Input::LogicalDeviceManager *value) {
+  self->m_manager = value;
+}

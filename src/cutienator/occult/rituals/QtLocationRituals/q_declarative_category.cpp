@@ -505,3 +505,139 @@ void ritual_own_ZN20QDeclarativeCategory17componentCompleteEv(
     QDeclarativeCategory *self) {
   self->QDeclarativeCategory::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QPlaceCategory QDeclarativeCategory::m_category
+extern "C" Q_DECL_EXPORT
+QPlaceCategory *ritual_get_20QDeclarativeCategory10m_category(
+    QDeclarativeCategory *self) {
+  return &self->m_category;
+}
+
+//  writes the data member QPlaceCategory QDeclarativeCategory::m_category
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativeCategory10m_category(
+    QDeclarativeCategory *self,
+    const QPlaceCategory *value) {
+  self->m_category = *value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeCategory::m_plugin
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_20QDeclarativeCategory8m_plugin(
+    QDeclarativeCategory *self) {
+  return self->m_plugin;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeCategory::m_plugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativeCategory8m_plugin(
+    QDeclarativeCategory *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->m_plugin = value;
+}
+
+//  reads the data member QPlaceReply * QDeclarativeCategory::m_reply
+extern "C" Q_DECL_EXPORT
+QPlaceReply *ritual_get_20QDeclarativeCategory7m_reply(
+    QDeclarativeCategory *self) {
+  return self->m_reply;
+}
+
+//  writes the data member QPlaceReply * QDeclarativeCategory::m_reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativeCategory7m_reply(
+    QDeclarativeCategory *self,
+    QPlaceReply *value) {
+  self->m_reply = value;
+}
+
+//  reads the data member bool QDeclarativeCategory::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDeclarativeCategory10m_complete(
+    QDeclarativeCategory *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QDeclarativeCategory::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativeCategory10m_complete(
+    QDeclarativeCategory *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member Status QDeclarativeCategory::m_status
+extern "C" Q_DECL_EXPORT
+QDeclarativeCategory::Status ritual_get_20QDeclarativeCategory8m_status(
+    QDeclarativeCategory *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QDeclarativeCategory::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativeCategory8m_status(
+    QDeclarativeCategory *self,
+    QDeclarativeCategory::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QString QDeclarativeCategory::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDeclarativeCategory13m_errorString(
+    QDeclarativeCategory *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QDeclarativeCategory::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeclarativeCategory13m_errorString(
+    QDeclarativeCategory *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  QList<QDeclarativeCategory *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeCategory *> *ritual_list_make_QDeclarativeCategory_ptr() {
+  return new QList<QDeclarativeCategory *>();
+}
+
+//  void QList<QDeclarativeCategory *>::append(const QDeclarativeCategory *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDeclarativeCategory_ptr(
+    QList<QDeclarativeCategory *> *self,
+    QDeclarativeCategory *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDeclarativeCategory *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDeclarativeCategory_ptr(
+    const QList<QDeclarativeCategory *> *self) {
+  return self->size();
+}
+
+//  const QDeclarativeCategory * &QList<QDeclarativeCategory *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QDeclarativeCategory *ritual_list_at_QDeclarativeCategory_ptr(
+    const QList<QDeclarativeCategory *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDeclarativeCategory *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDeclarativeCategory_ptr(
+    QList<QDeclarativeCategory *> *self) {
+  delete self;
+}

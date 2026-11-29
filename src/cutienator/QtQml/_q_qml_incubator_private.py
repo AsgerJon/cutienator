@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QList, QMap, QSharedData
 from . import QQmlIncubator
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +55,11 @@ class QQmlIncubatorPrivate(QSharedData):
   'changeStatus', 'clear', 'forceCompletion', 'incubate',
   'incubateCppBasedComponent', 'requiredProperties',
   'hadTopLevelRequiredProperties'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlIncubatorPrivate that Python can
+  read are attributes, 12 in all: 'subComponentToCreate', 'q', 'status',
+  'mode', 'isAsynchronous', 'progress', 'errors', 'enginePriv', 'vmeGuard',
+  'nextWaitingFor', 'recursion', 'initialProperties'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +161,182 @@ class QQmlIncubatorPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlIncubatorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  subComponentToCreate = Field()
+  q = Field()
+  status = Field()
+  mode = Field()
+  isAsynchronous = Field()
+  progress = Field()
+  errors = Field()
+  enginePriv = Field()
+  vmeGuard = Field()
+  nextWaitingFor = Field()
+  recursion = Field()
+  initialProperties = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subComponentToCreate.GET
+  def _getSubComponentToCreate(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlIncubatorPrivate::subComponentToCreate'.
+    """
+    #  reads the data member int QQmlIncubatorPrivate::subComponentToCreate
+    return self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate20subComponentToCreate',
+    )
+
+  @q.GET
+  def _getQ(self) -> Optional[QQmlIncubator]:
+    """
+    Reads Qt's data member 'QQmlIncubator * QQmlIncubatorPrivate::q'.
+    """
+    #  reads the data member QQmlIncubator * QQmlIncubatorPrivate::q
+    address = self.uglySide.call('ritual_get_20QQmlIncubatorPrivate1q')
+    return QQmlIncubator._cuteAt(address)
+
+  @status.GET
+  def _getStatus(self) -> QQmlIncubator.Status:
+    """
+    Reads Qt's data member 'QQmlIncubator::Status
+    QQmlIncubatorPrivate::status'.
+    """
+    #  reads the data member QQmlIncubator::Status
+    #      QQmlIncubatorPrivate::status
+    return QQmlIncubator.Status(self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate6status',
+    ))
+
+  @mode.GET
+  def _getMode(self) -> QQmlIncubator.IncubationMode:
+    """
+    Reads Qt's data member 'QQmlIncubator::IncubationMode
+    QQmlIncubatorPrivate::mode'.
+    """
+    #  reads the data member QQmlIncubator::IncubationMode
+    #      QQmlIncubatorPrivate::mode
+    return QQmlIncubator.IncubationMode(self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate4mode',
+    ))
+
+  @isAsynchronous.GET
+  def _getIsAsynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlIncubatorPrivate::isAsynchronous'.
+    """
+    #  reads the data member bool QQmlIncubatorPrivate::isAsynchronous
+    return self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate14isAsynchronous',
+    )
+
+  @progress.GET
+  def _getProgress(self) -> Progress:
+    """
+    Reads Qt's data member 'QQmlIncubatorPrivate::Progress
+    QQmlIncubatorPrivate::progress'.
+    """
+    #  reads the data member Progress QQmlIncubatorPrivate::progress
+    return QQmlIncubatorPrivate.Progress(self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate8progress',
+    ))
+
+  @errors.GET
+  def _getErrors(self) -> QList[QQmlError]:
+    """
+    Reads Qt's data member 'QList<QQmlError> QQmlIncubatorPrivate::errors' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlIncubatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQmlError> QQmlIncubatorPrivate::errors
+    address = self.uglySide.call('ritual_get_20QQmlIncubatorPrivate6errors')
+    from . import QQmlError
+    return QList[QQmlError]._cuteInside(address, self)
+
+  @enginePriv.GET
+  def _getEnginePriv(self) -> Optional[QQmlEnginePrivate]:
+    """
+    Reads Qt's data member 'QQmlEnginePrivate *
+    QQmlIncubatorPrivate::enginePriv'.
+    """
+    #  reads the data member QQmlEnginePrivate *
+    #      QQmlIncubatorPrivate::enginePriv
+    address = self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate10enginePriv',
+    )
+    from . import QQmlEnginePrivate
+    return QQmlEnginePrivate._cuteAt(address)
+
+  @vmeGuard.GET
+  def _getVmeGuard(self) -> QQmlVMEGuard:
+    """
+    Reads Qt's data member 'QQmlVMEGuard QQmlIncubatorPrivate::vmeGuard' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlIncubatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQmlVMEGuard QQmlIncubatorPrivate::vmeGuard
+    address = self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate8vmeGuard',
+    )
+    from . import QQmlVMEGuard
+    return QQmlVMEGuard._cuteInside(address, self)
+
+  @nextWaitingFor.GET
+  def _getNextWaitingFor(self) -> QIntrusiveListNode:
+    """
+    Reads Qt's data member 'QIntrusiveListNode
+    QQmlIncubatorPrivate::nextWaitingFor' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlIncubatorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIntrusiveListNode
+    #      QQmlIncubatorPrivate::nextWaitingFor
+    address = self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate14nextWaitingFor',
+    )
+    from . import QIntrusiveListNode
+    return QIntrusiveListNode._cuteInside(address, self)
+
+  @recursion.GET
+  def _getRecursion(self) -> QRecursionNode:
+    """
+    Reads Qt's data member 'QRecursionNode QQmlIncubatorPrivate::recursion'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlIncubatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRecursionNode QQmlIncubatorPrivate::recursion
+    address = self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate9recursion',
+    )
+    from . import QRecursionNode
+    return QRecursionNode._cuteInside(address, self)
+
+  @initialProperties.GET
+  def _getInitialProperties(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap
+    QQmlIncubatorPrivate::initialProperties' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlIncubatorPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariantMap
+    #      QQmlIncubatorPrivate::initialProperties
+    address = self.uglySide.call(
+        'ritual_get_20QQmlIncubatorPrivate17initialProperties',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
 
   def calculateStatus(self) -> QQmlIncubator.Status:
     """
@@ -199,6 +375,184 @@ class QQmlIncubatorPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subComponentToCreate.SET
+  def _setSubComponentToCreate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlIncubatorPrivate::subComponentToCreate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subComponentToCreate', value, int)
+    #  writes the data member int QQmlIncubatorPrivate::subComponentToCreate
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate20subComponentToCreate', value,
+    )
+
+  @q.SET
+  def _setQ(self, value: QQmlIncubator) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubator * QQmlIncubatorPrivate::q'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlIncubator, NoneType)):
+      raise TypeException('q', value, QQmlIncubator, NoneType)
+    #  writes the data member QQmlIncubator * QQmlIncubatorPrivate::q
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate1q', self._addressOf(value),
+    )
+
+  @status.SET
+  def _setStatus(self, value: QQmlIncubator.Status) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubator::Status
+    QQmlIncubatorPrivate::status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlIncubator.Status):
+      raise TypeException('status', value, QQmlIncubator.Status)
+    #  writes the data member QQmlIncubator::Status
+    #      QQmlIncubatorPrivate::status
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate6status', value.value,
+    )
+
+  @mode.SET
+  def _setMode(self, value: QQmlIncubator.IncubationMode) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubator::IncubationMode
+    QQmlIncubatorPrivate::mode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlIncubator.IncubationMode):
+      raise TypeException('mode', value, QQmlIncubator.IncubationMode)
+    #  writes the data member QQmlIncubator::IncubationMode
+    #      QQmlIncubatorPrivate::mode
+    self.uglySide.call('ritual_set_20QQmlIncubatorPrivate4mode', value.value)
+
+  @isAsynchronous.SET
+  def _setIsAsynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlIncubatorPrivate::isAsynchronous'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isAsynchronous', value, bool)
+    #  writes the data member bool QQmlIncubatorPrivate::isAsynchronous
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate14isAsynchronous', value,
+    )
+
+  @progress.SET
+  def _setProgress(self, value: Progress) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubatorPrivate::Progress
+    QQmlIncubatorPrivate::progress'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlIncubatorPrivate.Progress):
+      raise TypeException('progress', value, QQmlIncubatorPrivate.Progress)
+    #  writes the data member Progress QQmlIncubatorPrivate::progress
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate8progress', value.value,
+    )
+
+  @errors.SET
+  def _setErrors(self, value: QList[QQmlError]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlError> QQmlIncubatorPrivate::errors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlError
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlError](value)
+    if not isinstance(value, QList[QQmlError]):
+      raise TypeException('errors', value, QList[QQmlError])
+    #  writes the data member QList<QQmlError> QQmlIncubatorPrivate::errors
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate6errors', self._valueOf(value),
+    )
+
+  @enginePriv.SET
+  def _setEnginePriv(self, value: QQmlEnginePrivate) -> None:
+    """
+    Writes Qt's data member 'QQmlEnginePrivate *
+    QQmlIncubatorPrivate::enginePriv'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlEnginePrivate
+    if not isinstance(value, (QQmlEnginePrivate, NoneType)):
+      raise TypeException('enginePriv', value, QQmlEnginePrivate, NoneType)
+    #  writes the data member QQmlEnginePrivate *
+    #      QQmlIncubatorPrivate::enginePriv
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate10enginePriv',
+        self._addressOf(value),
+    )
+
+  @vmeGuard.SET
+  def _setVmeGuard(self, value: QQmlVMEGuard) -> None:
+    """
+    Writes Qt's data member 'QQmlVMEGuard QQmlIncubatorPrivate::vmeGuard'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlVMEGuard
+    if not isinstance(value, QQmlVMEGuard):
+      raise TypeException('vmeGuard', value, QQmlVMEGuard)
+    #  writes the data member QQmlVMEGuard QQmlIncubatorPrivate::vmeGuard
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate8vmeGuard', self._valueOf(value),
+    )
+
+  @nextWaitingFor.SET
+  def _setNextWaitingFor(self, value: QIntrusiveListNode) -> None:
+    """
+    Writes Qt's data member 'QIntrusiveListNode
+    QQmlIncubatorPrivate::nextWaitingFor'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QIntrusiveListNode
+    if not isinstance(value, QIntrusiveListNode):
+      raise TypeException('nextWaitingFor', value, QIntrusiveListNode)
+    #  writes the data member QIntrusiveListNode
+    #      QQmlIncubatorPrivate::nextWaitingFor
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate14nextWaitingFor',
+        self._valueOf(value),
+    )
+
+  @recursion.SET
+  def _setRecursion(self, value: QRecursionNode) -> None:
+    """
+    Writes Qt's data member 'QRecursionNode QQmlIncubatorPrivate::recursion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRecursionNode
+    if not isinstance(value, QRecursionNode):
+      raise TypeException('recursion', value, QRecursionNode)
+    #  writes the data member QRecursionNode QQmlIncubatorPrivate::recursion
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate9recursion', self._valueOf(value),
+    )
+
+  @initialProperties.SET
+  def _setInitialProperties(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap
+    QQmlIncubatorPrivate::initialProperties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('initialProperties', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap
+    #      QQmlIncubatorPrivate::initialProperties
+    self.uglySide.call(
+        'ritual_set_20QQmlIncubatorPrivate17initialProperties',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -62,6 +62,39 @@
     ],
     "ritual_ZN34QRhiTextureRenderTargetDescriptionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN34QRhiTextureRenderTargetDescriptionC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_34QRhiTextureRenderTargetDescription20m_depthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_34QRhiTextureRenderTargetDescription20m_depthStencilBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRhiTextureRenderTargetDescription14m_depthTexture": [
+      "address", "address"
+    ],
+    "ritual_set_34QRhiTextureRenderTargetDescription14m_depthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRhiTextureRenderTargetDescription21m_depthResolveTexture": [
+      "address", "address"
+    ],
+    "ritual_set_34QRhiTextureRenderTargetDescription21m_depthResolveTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRhiTextureRenderTargetDescription16m_shadingRateMap": [
+      "address", "address"
+    ],
+    "ritual_set_34QRhiTextureRenderTargetDescription16m_shadingRateMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QRhiTextureRenderTargetDescription12m_depthLayer": [
+      "int", "address"
+    ],
+    "ritual_set_34QRhiTextureRenderTargetDescription12m_depthLayer": [
+      "nothing", "address", "int"
     ]
   }
 }

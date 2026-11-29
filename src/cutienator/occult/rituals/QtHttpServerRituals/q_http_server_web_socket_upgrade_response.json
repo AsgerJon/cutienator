@@ -45,6 +45,30 @@
     ],
     "ritual_ZN35QHttpServerWebSocketUpgradeResponseC1ENS_12ResponseTypeEi10QByteArray": [
       "address", "int", "int", "address"
+    ],
+    "ritual_get_35QHttpServerWebSocketUpgradeResponse12responseType": [
+      "int", "address"
+    ],
+    "ritual_set_35QHttpServerWebSocketUpgradeResponse12responseType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QHttpServerWebSocketUpgradeResponse11errorStatus": [
+      "int", "address"
+    ],
+    "ritual_set_35QHttpServerWebSocketUpgradeResponse11errorStatus": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QHttpServerWebSocketUpgradeResponse12errorMessage": [
+      "address", "address"
+    ],
+    "ritual_set_35QHttpServerWebSocketUpgradeResponse12errorMessage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QHttpServerWebSocketUpgradeResponse8reserved": [
+      "address", "address"
+    ],
+    "ritual_set_35QHttpServerWebSocketUpgradeResponse8reserved": [
+      "nothing", "address", "address"
     ]
   }
 }

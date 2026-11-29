@@ -71,6 +71,8 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
     C++ QSqlDatabase by it, and has no other use for it.
   - Qt's 'QSqlDatabase &QSqlDatabase::operator=(const QSqlDatabase &other)':
     assignment: Python binds a name and has no operator for it.
+  - Qt's 'reads the data member QSqlDatabasePrivate * QSqlDatabase::d': gives
+    'QSqlDatabasePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -890,6 +892,17 @@ class QSqlDatabase(QSqlDatabaseDefaultConnectionName):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSqlDatabase:
+    """
+    Gives a new QSqlDatabase made by Qt's copy constructor: a C++
+    QSqlDatabase of its own, which Python owns, holding what this one holds.
+    """
+    return QSqlDatabase(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlDatabase:
+    """As '__copy__': C++ copies a QSqlDatabase whole."""
+    return QSqlDatabase(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

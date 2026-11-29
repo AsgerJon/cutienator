@@ -49,6 +49,24 @@
     ],
     "ritual_take_QtMultimediaPrivate_QPlatformAudioSourceStream": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate26QPlatformAudioSourceStream8m_device": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream8m_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate26QPlatformAudioSourceStream29m_ringbufferHasDataConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream29m_ringbufferHasDataConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate26QPlatformAudioSourceStream28m_ringbufferIsFullConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream28m_ringbufferIsFullConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

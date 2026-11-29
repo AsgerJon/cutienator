@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 from . import QCalendarBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QCalendarLocale
 
@@ -47,6 +47,13 @@ class QHijriCalendar(QCalendarBackend):
   - Qt's 'const char16_t *QHijriCalendar::localeMonthData() const': gives
     'unsigned short', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 9 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -58,6 +65,9 @@ class QHijriCalendar(QCalendarBackend):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHijriCalendar.
+  - Each name of Qt's QHijriCalendar that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +227,19 @@ class QHijriCalendar(QCalendarBackend):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QHijriCalendar::QHijriCalendar()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QHijriCalendar.__init__' has no cute function yet. Qt's "
+        "'QHijriCalendar::QHijriCalendar()': the class is abstract, so C++ "
+        "cannot make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

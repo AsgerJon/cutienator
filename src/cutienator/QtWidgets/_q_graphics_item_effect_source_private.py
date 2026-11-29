@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -58,7 +60,9 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   'widget', 'update', 'effectBoundingRectChanged', 'isPixmap', 'styleOption',
   'deviceRect', 'boundingRect', 'draw', 'pixmap', 'paddedEffectRect'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QGraphicsItemEffectSourcePrivate
+  that Python can read are attributes, 3 in all: 'item', 'info',
+  'lastEffectTransform'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -103,12 +107,65 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsItemEffectSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  item = Field()
+  info = Field()
+  lastEffectTransform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @item.GET
+  def _getItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsItemEffectSourcePrivate::item'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsItemEffectSourcePrivate::item
+    address = self.uglySide.call(
+        'ritual_get_32QGraphicsItemEffectSourcePrivate4item',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @info.GET
+  def _getInfo(self) -> Optional[QGraphicsItemPaintInfo]:
+    """
+    Reads Qt's data member 'QGraphicsItemPaintInfo *
+    QGraphicsItemEffectSourcePrivate::info'.
+    """
+    #  reads the data member QGraphicsItemPaintInfo *
+    #      QGraphicsItemEffectSourcePrivate::info
+    address = self.uglySide.call(
+        'ritual_get_32QGraphicsItemEffectSourcePrivate4info',
+    )
+    from . import QGraphicsItemPaintInfo
+    return QGraphicsItemPaintInfo._cuteAt(address)
+
+  @lastEffectTransform.GET
+  def _getLastEffectTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QGraphicsItemEffectSourcePrivate::lastEffectTransform' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGraphicsItemEffectSourcePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTransform
+    #      QGraphicsItemEffectSourcePrivate::lastEffectTransform
+    address = self.uglySide.call(
+        'ritual_get_32QGraphicsItemEffectSourcePrivate19lastEffectTransform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
 
   def graphicsItem(self) -> Optional[QGraphicsItem]:
     """
@@ -351,6 +408,57 @@ class QGraphicsItemEffectSourcePrivate(QGraphicsEffectSourcePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @item.SET
+  def _setItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsItemEffectSourcePrivate::item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('item', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsItemEffectSourcePrivate::item
+    self.uglySide.call(
+        'ritual_set_32QGraphicsItemEffectSourcePrivate4item',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @info.SET
+  def _setInfo(self, value: QGraphicsItemPaintInfo) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItemPaintInfo *
+    QGraphicsItemEffectSourcePrivate::info'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItemPaintInfo
+    if not isinstance(value, (QGraphicsItemPaintInfo, NoneType)):
+      raise TypeException('info', value, QGraphicsItemPaintInfo, NoneType)
+    #  writes the data member QGraphicsItemPaintInfo *
+    #      QGraphicsItemEffectSourcePrivate::info
+    self.uglySide.call(
+        'ritual_set_32QGraphicsItemEffectSourcePrivate4info',
+        self._addressOf(value),
+    )
+
+  @lastEffectTransform.SET
+  def _setLastEffectTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QGraphicsItemEffectSourcePrivate::lastEffectTransform'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('lastEffectTransform', value, QTransform)
+    #  writes the data member QTransform
+    #      QGraphicsItemEffectSourcePrivate::lastEffectTransform
+    self.uglySide.call(
+        'ritual_set_32QGraphicsItemEffectSourcePrivate19lastEffectTransform',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,14 @@
     "ritual_ZNK15DomDesignerData15elementPropertyEv": ["address", "address"],
     "ritual_ZN15DomDesignerData18setElementPropertyERK5QListIP11DomPropertyE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15DomDesignerData10m_children": ["unsigned int", "address"],
+    "ritual_set_15DomDesignerData10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15DomDesignerData10m_property": ["address", "address"],
+    "ritual_set_15DomDesignerData10m_property": [
+      "nothing", "address", "address"
     ]
   }
 }

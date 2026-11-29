@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN26QOrientationReadingPrivateC1Ev": ["address"],
-    "ritual_ZN26QOrientationReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QOrientationReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QOrientationReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QOrientationReadingPrivate11orientation": [
+      "int", "address"
+    ],
+    "ritual_set_26QOrientationReadingPrivate11orientation": [
+      "nothing", "address", "int"
+    ]
   }
 }

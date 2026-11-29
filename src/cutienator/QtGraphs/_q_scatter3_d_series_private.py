@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -60,7 +62,10 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
   'setItemSize', 'setDataArray', 'clearArray', 'setScaleArray',
   'clearScaleArray', 'setAxisX', 'setAxisY', 'setAxisZ', 'resetAxisX',
   'resetAxisY', 'resetAxisZ'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QScatter3DSeriesPrivate that Python
+  can read are attributes, 7 in all: 'm_selectedItem', 'm_itemSize',
+  'm_dataArray', 'm_scaleArray', 'm_axisX', 'm_axisY', 'm_axisZ'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,6 +113,18 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScatter3DSeriesPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectedItem = Field()
+  m_itemSize = Field()
+  m_dataArray = Field()
+  m_scaleArray = Field()
+  m_axisX = Field()
+  m_axisY = Field()
+  m_axisZ = Field()
 
   #  Virtual Variables
 
@@ -115,9 +132,213 @@ class QScatter3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_selectedItem.GET
+  def _getM_selectedItem(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QScatter3DSeriesPrivate::m_selectedItem'.
+    """
+    #  reads the data member qsizetype
+    #      QScatter3DSeriesPrivate::m_selectedItem
+    return self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate14m_selectedItem',
+    )
+
+  @m_itemSize.GET
+  def _getM_itemSize(self) -> float:
+    """
+    Reads Qt's data member 'float QScatter3DSeriesPrivate::m_itemSize'.
+    """
+    #  reads the data member float QScatter3DSeriesPrivate::m_itemSize
+    return self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate10m_itemSize',
+    )
+
+  @m_dataArray.GET
+  def _getM_dataArray(self) -> QList[QScatterDataItem]:
+    """
+    Reads Qt's data member 'QScatterDataArray
+    QScatter3DSeriesPrivate::m_dataArray' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QScatter3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QScatterDataArray
+    #      QScatter3DSeriesPrivate::m_dataArray
+    address = self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate11m_dataArray',
+    )
+    from . import QScatterDataItem
+    return QList[QScatterDataItem]._cuteInside(address, self)
+
+  @m_scaleArray.GET
+  def _getM_scaleArray(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D>
+    QScatter3DSeriesPrivate::m_scaleArray' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QScatter3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QVector3D>
+    #      QScatter3DSeriesPrivate::m_scaleArray
+    address = self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate12m_scaleArray',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_axisX.GET
+  def _getM_axisX(self) -> Optional[QValue3DAxis]:
+    """
+    Reads Qt's data member 'QValue3DAxis * QScatter3DSeriesPrivate::m_axisX'.
+    """
+    #  reads the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisX
+    address = self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate7m_axisX',
+    )
+    from . import QValue3DAxis
+    return QValue3DAxis._cuteAt(address)
+
+  @m_axisY.GET
+  def _getM_axisY(self) -> Optional[QValue3DAxis]:
+    """
+    Reads Qt's data member 'QValue3DAxis * QScatter3DSeriesPrivate::m_axisY'.
+    """
+    #  reads the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisY
+    address = self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate7m_axisY',
+    )
+    from . import QValue3DAxis
+    return QValue3DAxis._cuteAt(address)
+
+  @m_axisZ.GET
+  def _getM_axisZ(self) -> Optional[QValue3DAxis]:
+    """
+    Reads Qt's data member 'QValue3DAxis * QScatter3DSeriesPrivate::m_axisZ'.
+    """
+    #  reads the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisZ
+    address = self.uglySide.call(
+        'ritual_get_23QScatter3DSeriesPrivate7m_axisZ',
+    )
+    from . import QValue3DAxis
+    return QValue3DAxis._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedItem.SET
+  def _setM_selectedItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QScatter3DSeriesPrivate::m_selectedItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedItem', value, int)
+    #  writes the data member qsizetype
+    #      QScatter3DSeriesPrivate::m_selectedItem
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate14m_selectedItem', value,
+    )
+
+  @m_itemSize.SET
+  def _setM_itemSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QScatter3DSeriesPrivate::m_itemSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_itemSize', value, int, float)
+    #  writes the data member float QScatter3DSeriesPrivate::m_itemSize
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate10m_itemSize', value,
+    )
+
+  @m_dataArray.SET
+  def _setM_dataArray(self, value: QList[QScatterDataItem]) -> None:
+    """
+    Writes Qt's data member 'QScatterDataArray
+    QScatter3DSeriesPrivate::m_dataArray'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QScatterDataItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QScatterDataItem](value)
+    if not isinstance(value, QList[QScatterDataItem]):
+      raise TypeException('m_dataArray', value, QList[QScatterDataItem])
+    #  writes the data member QScatterDataArray
+    #      QScatter3DSeriesPrivate::m_dataArray
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate11m_dataArray',
+        self._valueOf(value),
+    )
+
+  @m_scaleArray.SET
+  def _setM_scaleArray(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D>
+    QScatter3DSeriesPrivate::m_scaleArray'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_scaleArray', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D>
+    #      QScatter3DSeriesPrivate::m_scaleArray
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate12m_scaleArray',
+        self._valueOf(value),
+    )
+
+  @m_axisX.SET
+  def _setM_axisX(self, value: QValue3DAxis) -> None:
+    """
+    Writes Qt's data member 'QValue3DAxis *
+    QScatter3DSeriesPrivate::m_axisX'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QValue3DAxis
+    if not isinstance(value, (QValue3DAxis, NoneType)):
+      raise TypeException('m_axisX', value, QValue3DAxis, NoneType)
+    #  writes the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisX
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate7m_axisX',
+        self._addressOf(value),
+    )
+
+  @m_axisY.SET
+  def _setM_axisY(self, value: QValue3DAxis) -> None:
+    """
+    Writes Qt's data member 'QValue3DAxis *
+    QScatter3DSeriesPrivate::m_axisY'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QValue3DAxis
+    if not isinstance(value, (QValue3DAxis, NoneType)):
+      raise TypeException('m_axisY', value, QValue3DAxis, NoneType)
+    #  writes the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisY
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate7m_axisY',
+        self._addressOf(value),
+    )
+
+  @m_axisZ.SET
+  def _setM_axisZ(self, value: QValue3DAxis) -> None:
+    """
+    Writes Qt's data member 'QValue3DAxis *
+    QScatter3DSeriesPrivate::m_axisZ'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QValue3DAxis
+    if not isinstance(value, (QValue3DAxis, NoneType)):
+      raise TypeException('m_axisZ', value, QValue3DAxis, NoneType)
+    #  writes the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisZ
+    self.uglySide.call(
+        'ritual_set_23QScatter3DSeriesPrivate7m_axisZ',
+        self._addressOf(value),
+    )
 
   @overload(QAbstractDataProxy)
   @overload(NoneType)

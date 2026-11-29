@@ -17,8 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QPlaceContent
 
 
 class QPlaceContentRequestPrivate(QSharedData):
@@ -38,9 +42,11 @@ class QPlaceContentRequestPrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlaceContentRequestPrivate that has a ritual and
-  that Python can call so far, 2 names in all: '__eq__', 'clear'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 2 names in all: '__eq__', 'clear'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceContentRequestPrivate that Python can read are attributes, 4 in all:
+  'contentType', 'placeId', 'contentContext', 'limit'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +91,15 @@ class QPlaceContentRequestPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceContentRequestPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  contentType = Field()
+  placeId = Field()
+  contentContext = Field()
+  limit = Field()
 
   #  Virtual Variables
 
@@ -92,9 +107,115 @@ class QPlaceContentRequestPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @contentType.GET
+  def _getContentType(self) -> QPlaceContent.Type:
+    """
+    Reads Qt's data member 'QPlaceContent::Type
+    QPlaceContentRequestPrivate::contentType'.
+    """
+    #  reads the data member QPlaceContent::Type
+    #      QPlaceContentRequestPrivate::contentType
+    return QPlaceContent.Type(self.uglySide.call(
+        'ritual_get_27QPlaceContentRequestPrivate11contentType',
+    ))
+
+  @placeId.GET
+  def _getPlaceId(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceContentRequestPrivate::placeId'.
+    """
+    #  reads the data member QString QPlaceContentRequestPrivate::placeId
+    return self.uglySide.call(
+        'ritual_get_27QPlaceContentRequestPrivate7placeId',
+    )
+
+  @contentContext.GET
+  def _getContentContext(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant
+    QPlaceContentRequestPrivate::contentContext' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPlaceContentRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant
+    #      QPlaceContentRequestPrivate::contentContext
+    address = self.uglySide.call(
+        'ritual_get_27QPlaceContentRequestPrivate14contentContext',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @limit.GET
+  def _getLimit(self) -> int:
+    """
+    Reads Qt's data member 'int QPlaceContentRequestPrivate::limit'.
+    """
+    #  reads the data member int QPlaceContentRequestPrivate::limit
+    return self.uglySide.call(
+        'ritual_get_27QPlaceContentRequestPrivate5limit',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @contentType.SET
+  def _setContentType(self, value: QPlaceContent.Type) -> None:
+    """
+    Writes Qt's data member 'QPlaceContent::Type
+    QPlaceContentRequestPrivate::contentType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlaceContent.Type):
+      raise TypeException('contentType', value, QPlaceContent.Type)
+    #  writes the data member QPlaceContent::Type
+    #      QPlaceContentRequestPrivate::contentType
+    self.uglySide.call(
+        'ritual_set_27QPlaceContentRequestPrivate11contentType', value.value,
+    )
+
+  @placeId.SET
+  def _setPlaceId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceContentRequestPrivate::placeId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('placeId', value, str)
+    #  writes the data member QString QPlaceContentRequestPrivate::placeId
+    self.uglySide.call(
+        'ritual_set_27QPlaceContentRequestPrivate7placeId', value,
+    )
+
+  @contentContext.SET
+  def _setContentContext(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QPlaceContentRequestPrivate::contentContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('contentContext', value, QVariant)
+    #  writes the data member QVariant
+    #      QPlaceContentRequestPrivate::contentContext
+    self.uglySide.call(
+        'ritual_set_27QPlaceContentRequestPrivate14contentContext',
+        self._valueOf(value),
+    )
+
+  @limit.SET
+  def _setLimit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlaceContentRequestPrivate::limit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('limit', value, int)
+    #  writes the data member int QPlaceContentRequestPrivate::limit
+    self.uglySide.call(
+        'ritual_set_27QPlaceContentRequestPrivate5limit', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,6 +224,18 @@ class QPlaceContentRequestPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceContentRequestPrivate:
+    """
+    Gives a new QPlaceContentRequestPrivate made by Qt's copy constructor: a
+    C++ QPlaceContentRequestPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPlaceContentRequestPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceContentRequestPrivate:
+    """As '__copy__': C++ copies a QPlaceContentRequestPrivate whole."""
+    return QPlaceContentRequestPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QPlaceContentRequestPrivate) -> bool:
@@ -139,6 +272,45 @@ class QPlaceContentRequestPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceContentRequestPrivate::QPlaceContentRequestPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacecontentrequestprivate.html
+    """
+    #  QPlaceContentRequestPrivate::QPlaceContentRequestPrivate()
+    self._noteCreation(QPlaceContentRequestPrivate, lambda: Rituals.call(
+        'ritual_ZN27QPlaceContentRequestPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceContentRequestPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceContentRequestPrivate::QPlaceContentRequestPrivate(const
+    QPlaceContentRequestPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacecontentrequestprivate.html
+
+    Parameters
+    ----------
+
+    other : QPlaceContentRequestPrivate
+      Passed on as a value: Qt reads the C++ QPlaceContentRequestPrivate,
+      which stays Python's own.
+    """
+    #  QPlaceContentRequestPrivate::QPlaceContentRequestPrivate(const
+    #      QPlaceContentRequestPrivate &other)
+    self._noteCreation(QPlaceContentRequestPrivate, lambda: Rituals.call(
+        'ritual_ZN27QPlaceContentRequestPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

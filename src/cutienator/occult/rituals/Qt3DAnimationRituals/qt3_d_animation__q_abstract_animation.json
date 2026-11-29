@@ -55,6 +55,19 @@
     ],
     "ritual_ZNK13Qt3DAnimation18QAbstractAnimation6d_funcEv": [
       "address", "address"
+    ],
+    "ritual_list_make_Qt3DAnimation__QAbstractAnimation_ptr": ["address"],
+    "ritual_list_add_Qt3DAnimation__QAbstractAnimation_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__QAbstractAnimation_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__QAbstractAnimation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__QAbstractAnimation_ptr": [
+      "nothing", "address"
     ]
   }
 }

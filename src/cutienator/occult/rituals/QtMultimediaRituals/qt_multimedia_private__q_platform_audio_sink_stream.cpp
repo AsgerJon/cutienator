@@ -481,3 +481,94 @@ bool ritual_take_QtMultimediaPrivate_QPlatformAudioSinkStream(
     void *call) {
   return static_cast<CuteQtMultimediaPrivate_QPlatformAudioSinkStream *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QIODevice *
+//      QtMultimediaPrivate::QPlatformAudioSinkStream::m_device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream8m_device(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self) {
+  return self->m_device;
+}
+
+//  writes the data member QIODevice *
+//      QtMultimediaPrivate::QPlatformAudioSinkStream::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream8m_device(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self,
+    QIODevice *value) {
+  self->m_device = value;
+}
+
+//  reads the data member QMetaObject::Connection QtMultimediaPrivate::QPlatf
+//      ormAudioSinkStream::m_streamIdleDetectionConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream31m_streamIdleDetectionConnection(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self) {
+  return &self->m_streamIdleDetectionConnection;
+}
+
+//  writes the data member QMetaObject::Connection QtMultimediaPrivate::QPlat
+//      formAudioSinkStream::m_streamIdleDetectionConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream31m_streamIdleDetectionConnection(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self,
+    const QMetaObject::Connection *value) {
+  self->m_streamIdleDetectionConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection QtMultimediaPrivate::QPlatf
+//      ormAudioSinkStream::m_ringbufferHasSpaceConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_ringbufferHasSpaceConnection(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self) {
+  return &self->m_ringbufferHasSpaceConnection;
+}
+
+//  writes the data member QMetaObject::Connection QtMultimediaPrivate::QPlat
+//      formAudioSinkStream::m_ringbufferHasSpaceConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_ringbufferHasSpaceConnection(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self,
+    const QMetaObject::Connection *value) {
+  self->m_ringbufferHasSpaceConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection QtMultimediaPrivate::QPlatf
+//      ormAudioSinkStream::m_iodeviceHasNewDataConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_iodeviceHasNewDataConnection(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self) {
+  return &self->m_iodeviceHasNewDataConnection;
+}
+
+//  writes the data member QMetaObject::Connection QtMultimediaPrivate::QPlat
+//      formAudioSinkStream::m_iodeviceHasNewDataConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_iodeviceHasNewDataConnection(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self,
+    const QMetaObject::Connection *value) {
+  self->m_iodeviceHasNewDataConnection = *value;
+}
+
+//  reads the data member bool QtMultimediaPrivate::QPlatformAudioSinkStream:
+//      :m_pullIODeviceReentrancyGuard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream29m_pullIODeviceReentrancyGuard(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self) {
+  return self->m_pullIODeviceReentrancyGuard;
+}
+
+//  writes the data member bool QtMultimediaPrivate::QPlatformAudioSinkStream
+//      ::m_pullIODeviceReentrancyGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream29m_pullIODeviceReentrancyGuard(
+    QtMultimediaPrivate::QPlatformAudioSinkStream *self,
+    bool value) {
+  self->m_pullIODeviceReentrancyGuard = value;
+}

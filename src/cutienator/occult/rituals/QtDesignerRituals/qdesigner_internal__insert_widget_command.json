@@ -31,6 +31,24 @@
     ],
     "ritual_own_ZN18qdesigner_internal19InsertWidgetCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal19InsertWidgetCommand12m_insertMode": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19InsertWidgetCommand12m_insertMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal19InsertWidgetCommand14m_layoutHelper": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19InsertWidgetCommand14m_layoutHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19InsertWidgetCommand18m_widgetWasManaged": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal19InsertWidgetCommand18m_widgetWasManaged": [
+      "nothing", "address", "bool"
     ]
   }
 }

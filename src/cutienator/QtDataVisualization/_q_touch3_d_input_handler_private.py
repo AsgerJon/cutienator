@@ -16,9 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import Q3DInputHandlerPrivate
+from . import Q3DInputHandlerPrivate, QAbstract3DInputHandlerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -29,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
@@ -46,7 +52,10 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
   Every function of Qt's QTouch3DInputHandlerPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'metaObject',
   'handlePinchZoom', 'handleTapAndHold'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QTouch3DInputHandlerPrivate that Python can read are
+  attributes, 5 in all: 'q_ptr', 'm_holdTimer', 'm_inputState',
+  'm_startHoldPos', 'm_touchHoldPos'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +115,94 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTouch3DInputHandlerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_holdTimer = Field()
+  m_inputState = Field()
+  m_startHoldPos = Field()
+  m_touchHoldPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QTouch3DInputHandler]:
+    """
+    Reads Qt's data member 'QTouch3DInputHandler *
+    QTouch3DInputHandlerPrivate::q_ptr'.
+    """
+    #  reads the data member QTouch3DInputHandler *
+    #      QTouch3DInputHandlerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_27QTouch3DInputHandlerPrivate5q_ptr',
+    )
+    from . import QTouch3DInputHandler
+    return QTouch3DInputHandler._cuteAt(address)
+
+  @m_holdTimer.GET
+  def _getM_holdTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer *
+    QTouch3DInputHandlerPrivate::m_holdTimer'.
+    """
+    #  reads the data member QTimer *
+    #      QTouch3DInputHandlerPrivate::m_holdTimer
+    address = self.uglySide.call(
+        'ritual_get_27QTouch3DInputHandlerPrivate11m_holdTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_inputState.GET
+  def _getM_inputState(self) -> QAbstract3DInputHandlerPrivate.InputState:
+    """
+    Reads Qt's data member 'QAbstract3DInputHandlerPrivate::InputState
+    QTouch3DInputHandlerPrivate::m_inputState'.
+    """
+    #  reads the data member QAbstract3DInputHandlerPrivate::InputState
+    #      QTouch3DInputHandlerPrivate::m_inputState
+    return QAbstract3DInputHandlerPrivate.InputState(self.uglySide.call(
+        'ritual_get_27QTouch3DInputHandlerPrivate12m_inputState',
+    ))
+
+  @m_startHoldPos.GET
+  def _getM_startHoldPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QTouch3DInputHandlerPrivate::m_startHoldPos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTouch3DInputHandlerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QTouch3DInputHandlerPrivate::m_startHoldPos
+    address = self.uglySide.call(
+        'ritual_get_27QTouch3DInputHandlerPrivate14m_startHoldPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_touchHoldPos.GET
+  def _getM_touchHoldPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QTouch3DInputHandlerPrivate::m_touchHoldPos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTouch3DInputHandlerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QTouch3DInputHandlerPrivate::m_touchHoldPos
+    address = self.uglySide.call(
+        'ritual_get_27QTouch3DInputHandlerPrivate14m_touchHoldPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -138,6 +229,94 @@ class QTouch3DInputHandlerPrivate(Q3DInputHandlerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QTouch3DInputHandler) -> None:
+    """
+    Writes Qt's data member 'QTouch3DInputHandler *
+    QTouch3DInputHandlerPrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTouch3DInputHandler
+    if not isinstance(value, (QTouch3DInputHandler, NoneType)):
+      raise TypeException('q_ptr', value, QTouch3DInputHandler, NoneType)
+    #  writes the data member QTouch3DInputHandler *
+    #      QTouch3DInputHandlerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_27QTouch3DInputHandlerPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_holdTimer.SET
+  def _setM_holdTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer *
+    QTouch3DInputHandlerPrivate::m_holdTimer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_holdTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer *
+    #      QTouch3DInputHandlerPrivate::m_holdTimer
+    self.uglySide.call(
+        'ritual_set_27QTouch3DInputHandlerPrivate11m_holdTimer',
+        self._addressOf(value),
+    )
+
+  @m_inputState.SET
+  def _setM_inputState(
+      self,
+      value: QAbstract3DInputHandlerPrivate.InputState,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DInputHandlerPrivate::InputState
+    QTouch3DInputHandlerPrivate::m_inputState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DInputHandlerPrivate.InputState):
+      raise TypeException(
+          'm_inputState', value, QAbstract3DInputHandlerPrivate.InputState)
+    #  writes the data member QAbstract3DInputHandlerPrivate::InputState
+    #      QTouch3DInputHandlerPrivate::m_inputState
+    self.uglySide.call(
+        'ritual_set_27QTouch3DInputHandlerPrivate12m_inputState',
+        value.value,
+    )
+
+  @m_startHoldPos.SET
+  def _setM_startHoldPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QTouch3DInputHandlerPrivate::m_startHoldPos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_startHoldPos', value, QPointF)
+    #  writes the data member QPointF
+    #      QTouch3DInputHandlerPrivate::m_startHoldPos
+    self.uglySide.call(
+        'ritual_set_27QTouch3DInputHandlerPrivate14m_startHoldPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_touchHoldPos.SET
+  def _setM_touchHoldPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QTouch3DInputHandlerPrivate::m_touchHoldPos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_touchHoldPos', value, QPointF)
+    #  writes the data member QPointF
+    #      QTouch3DInputHandlerPrivate::m_touchHoldPos
+    self.uglySide.call(
+        'ritual_set_27QTouch3DInputHandlerPrivate14m_touchHoldPos',
+        self._valueOf(value, 'QPointF'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

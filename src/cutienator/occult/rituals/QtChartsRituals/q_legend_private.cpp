@@ -371,3 +371,299 @@ bool ritual_take_QLegendPrivate(
     void *call) {
   return static_cast<CuteQLegendPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qbrush.h>
+#include <QtGui/qpen.h>
+#include <QtGui/qfont.h>
+#include <QtCharts/qabstractseries.h>
+
+//  reads the data member QLegend * QLegendPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QLegend *ritual_get_14QLegendPrivate5q_ptr(QLegendPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QLegend * QLegendPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate5q_ptr(
+    QLegendPrivate *self,
+    QLegend *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member ChartPresenter * QLegendPrivate::m_presenter
+extern "C" Q_DECL_EXPORT
+ChartPresenter *ritual_get_14QLegendPrivate11m_presenter(
+    QLegendPrivate *self) {
+  return self->m_presenter;
+}
+
+//  writes the data member ChartPresenter * QLegendPrivate::m_presenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate11m_presenter(
+    QLegendPrivate *self,
+    ChartPresenter *value) {
+  self->m_presenter = value;
+}
+
+//  reads the data member LegendLayout * QLegendPrivate::m_layout
+extern "C" Q_DECL_EXPORT
+LegendLayout *ritual_get_14QLegendPrivate8m_layout(QLegendPrivate *self) {
+  return self->m_layout;
+}
+
+//  writes the data member LegendLayout * QLegendPrivate::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate8m_layout(
+    QLegendPrivate *self,
+    LegendLayout *value) {
+  self->m_layout = value;
+}
+
+//  reads the data member LegendMoveResizeHandler * QLegendPrivate::m_resizer
+extern "C" Q_DECL_EXPORT
+LegendMoveResizeHandler *ritual_get_14QLegendPrivate9m_resizer(
+    QLegendPrivate *self) {
+  return self->m_resizer;
+}
+
+//  writes the data member LegendMoveResizeHandler *
+//      QLegendPrivate::m_resizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate9m_resizer(
+    QLegendPrivate *self,
+    LegendMoveResizeHandler *value) {
+  self->m_resizer = value;
+}
+
+//  reads the data member QChart * QLegendPrivate::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_14QLegendPrivate7m_chart(QLegendPrivate *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * QLegendPrivate::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate7m_chart(
+    QLegendPrivate *self,
+    QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member QGraphicsItemGroup * QLegendPrivate::m_items
+extern "C" Q_DECL_EXPORT
+QGraphicsItemGroup *ritual_get_14QLegendPrivate7m_items(
+    QLegendPrivate *self) {
+  return self->m_items;
+}
+
+//  writes the data member QGraphicsItemGroup * QLegendPrivate::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate7m_items(
+    QLegendPrivate *self,
+    QGraphicsItemGroup *value) {
+  self->m_items = value;
+}
+
+//  reads the data member Qt::Alignment QLegendPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLegendPrivate11m_alignment(QLegendPrivate *self) {
+  return static_cast<int>(self->m_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QLegendPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate11m_alignment(
+    QLegendPrivate *self,
+    int value) {
+  self->m_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QBrush QLegendPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_14QLegendPrivate7m_brush(QLegendPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QLegendPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate7m_brush(
+    QLegendPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen QLegendPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_14QLegendPrivate5m_pen(QLegendPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QLegendPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate5m_pen(
+    QLegendPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QFont QLegendPrivate::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_14QLegendPrivate6m_font(QLegendPrivate *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QLegendPrivate::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate6m_font(
+    QLegendPrivate *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QBrush QLegendPrivate::m_labelBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_14QLegendPrivate12m_labelBrush(QLegendPrivate *self) {
+  return &self->m_labelBrush;
+}
+
+//  writes the data member QBrush QLegendPrivate::m_labelBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate12m_labelBrush(
+    QLegendPrivate *self,
+    const QBrush *value) {
+  self->m_labelBrush = *value;
+}
+
+//  reads the data member qreal QLegendPrivate::m_diameter
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QLegendPrivate10m_diameter(QLegendPrivate *self) {
+  return self->m_diameter;
+}
+
+//  writes the data member qreal QLegendPrivate::m_diameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate10m_diameter(
+    QLegendPrivate *self,
+    qreal value) {
+  self->m_diameter = value;
+}
+
+//  reads the data member bool QLegendPrivate::m_attachedToChart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QLegendPrivate17m_attachedToChart(QLegendPrivate *self) {
+  return self->m_attachedToChart;
+}
+
+//  writes the data member bool QLegendPrivate::m_attachedToChart
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate17m_attachedToChart(
+    QLegendPrivate *self,
+    bool value) {
+  self->m_attachedToChart = value;
+}
+
+//  reads the data member bool QLegendPrivate::m_backgroundVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QLegendPrivate19m_backgroundVisible(QLegendPrivate *self) {
+  return self->m_backgroundVisible;
+}
+
+//  writes the data member bool QLegendPrivate::m_backgroundVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate19m_backgroundVisible(
+    QLegendPrivate *self,
+    bool value) {
+  self->m_backgroundVisible = value;
+}
+
+//  reads the data member bool QLegendPrivate::m_reverseMarkers
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QLegendPrivate16m_reverseMarkers(QLegendPrivate *self) {
+  return self->m_reverseMarkers;
+}
+
+//  writes the data member bool QLegendPrivate::m_reverseMarkers
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate16m_reverseMarkers(
+    QLegendPrivate *self,
+    bool value) {
+  self->m_reverseMarkers = value;
+}
+
+//  reads the data member bool QLegendPrivate::m_showToolTips
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QLegendPrivate14m_showToolTips(QLegendPrivate *self) {
+  return self->m_showToolTips;
+}
+
+//  writes the data member bool QLegendPrivate::m_showToolTips
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate14m_showToolTips(
+    QLegendPrivate *self,
+    bool value) {
+  self->m_showToolTips = value;
+}
+
+//  reads the data member bool QLegendPrivate::m_interactive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QLegendPrivate13m_interactive(QLegendPrivate *self) {
+  return self->m_interactive;
+}
+
+//  writes the data member bool QLegendPrivate::m_interactive
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate13m_interactive(
+    QLegendPrivate *self,
+    bool value) {
+  self->m_interactive = value;
+}
+
+//  reads the data member QLegend::MarkerShape QLegendPrivate::m_markerShape
+extern "C" Q_DECL_EXPORT
+QLegend::MarkerShape ritual_get_14QLegendPrivate13m_markerShape(
+    QLegendPrivate *self) {
+  return self->m_markerShape;
+}
+
+//  writes the data member QLegend::MarkerShape QLegendPrivate::m_markerShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate13m_markerShape(
+    QLegendPrivate *self,
+    QLegend::MarkerShape value) {
+  self->m_markerShape = value;
+}
+
+//  reads the data member QList<QLegendMarker *> QLegendPrivate::m_markers
+extern "C" Q_DECL_EXPORT
+QList<QLegendMarker *> *ritual_get_14QLegendPrivate9m_markers(
+    QLegendPrivate *self) {
+  return &self->m_markers;
+}
+
+//  writes the data member QList<QLegendMarker *> QLegendPrivate::m_markers
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate9m_markers(
+    QLegendPrivate *self,
+    const QList<QLegendMarker *> *value) {
+  self->m_markers = *value;
+}
+
+//  reads the data member QList<QAbstractSeries *> QLegendPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QList<QAbstractSeries *> *ritual_get_14QLegendPrivate8m_series(
+    QLegendPrivate *self) {
+  return &self->m_series;
+}
+
+//  writes the data member QList<QAbstractSeries *> QLegendPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLegendPrivate8m_series(
+    QLegendPrivate *self,
+    const QList<QAbstractSeries *> *value) {
+  self->m_series = *value;
+}

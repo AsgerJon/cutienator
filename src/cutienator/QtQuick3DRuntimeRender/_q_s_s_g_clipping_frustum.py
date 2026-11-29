@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,7 +48,7 @@ class QSSGClippingFrustum(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGClippingFrustum that has a ritual and that
   Python can call so far, 1 name in all: 'intersectsWith'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,6 +162,18 @@ class QSSGClippingFrustum(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGClippingFrustum:
+    """
+    Gives a new QSSGClippingFrustum made by Qt's copy constructor: a C++
+    QSSGClippingFrustum of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGClippingFrustum(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGClippingFrustum:
+    """As '__copy__': C++ copies a QSSGClippingFrustum whole."""
+    return QSSGClippingFrustum(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +224,29 @@ class QSSGClippingFrustum(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGClippingFrustum, lambda: Rituals.call(
         'ritual_ZN19QSSGClippingFrustumC1ERK10QMatrix4x4RK13QSSGClipPlane',
         self._valueOf(modelviewprojection), self._valueOf(nearPlane),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGClippingFrustum) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGClippingFrustum::QSSGClippingFrustum(const QSSGClippingFrustum
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgclippingfrustum.html#QSSGClippingFrustum
+
+    Parameters
+    ----------
+
+    other : QSSGClippingFrustum
+      Passed on as a value: Qt reads the C++ QSSGClippingFrustum, which stays
+      Python's own.
+    """
+    #  QSSGClippingFrustum::QSSGClippingFrustum(const QSSGClippingFrustum
+    #      &other)
+    self._noteCreation(QSSGClippingFrustum, lambda: Rituals.call(
+        'ritual_ZN19QSSGClippingFrustumC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

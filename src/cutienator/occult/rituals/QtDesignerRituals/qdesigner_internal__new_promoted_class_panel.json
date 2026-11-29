@@ -46,6 +46,48 @@
     ],
     "ritual_ZN18qdesigner_internal21NewPromotedClassPanel13enableButtonsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel22m_promotedHeaderSuffix": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel22m_promotedHeaderSuffix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel25m_promotedHeaderLowerCase": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel25m_promotedHeaderLowerCase": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel16m_baseClassCombo": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel16m_baseClassCombo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel15m_classNameEdit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel15m_classNameEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel17m_includeFileEdit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel17m_includeFileEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel23m_globalIncludeCheckBox": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel23m_globalIncludeCheckBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21NewPromotedClassPanel11m_addButton": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21NewPromotedClassPanel11m_addButton": [
+      "nothing", "address", "address"
     ]
   }
 }

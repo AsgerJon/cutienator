@@ -518,6 +518,15 @@
     ],
     "ritual_own_ZNK17QAbstractItemView16viewportSizeHintEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_list_make_QAbstractItemView_ptr": ["address"],
+    "ritual_list_add_QAbstractItemView_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QAbstractItemView_ptr": ["long long", "address"],
+    "ritual_list_at_QAbstractItemView_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QAbstractItemView_ptr": ["nothing", "address"]
   }
 }

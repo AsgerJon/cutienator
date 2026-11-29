@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   Python can call so far, 15 names in all: 'clear', 'view', 'isEmpty',
   'isNull', 'toString', 'sliced', 'size', 'empty', '__eq__', '__ne__',
   '__le__', '__ge__', '__lt__', '__gt__', 'verify'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QtPrivate::XmlStringRef that Python can read are attributes, 3 in all:
+  'm_string', 'm_pos', 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,50 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::XmlStringRef, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_string = Field()
+  m_pos = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_string.GET
+  def _getM_string(self) -> Optional[QString]:
+    """
+    Reads Qt's data member 'const QString *
+    QtPrivate::XmlStringRef::m_string'.
+    """
+    #  reads the data member const QString *
+    #      QtPrivate::XmlStringRef::m_string
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate12XmlStringRef8m_string',
+    )
+    from . import QString
+    return QString._cuteAt(address)
+
+  @m_pos.GET
+  def _getM_pos(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QtPrivate::XmlStringRef::m_pos'.
+    """
+    #  reads the data member qsizetype QtPrivate::XmlStringRef::m_pos
+    return self.uglySide.call('ritual_get_9QtPrivate12XmlStringRef5m_pos')
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QtPrivate::XmlStringRef::m_size'.
+    """
+    #  reads the data member qsizetype QtPrivate::XmlStringRef::m_size
+    return self.uglySide.call('ritual_get_9QtPrivate12XmlStringRef6m_size')
 
   def view(self) -> str:
     """
@@ -283,6 +325,45 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_string.SET
+  def _setM_string(self, value: QString) -> None:
+    """
+    Writes Qt's data member 'const QString *
+    QtPrivate::XmlStringRef::m_string'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QString
+    if not isinstance(value, (QString, NoneType)):
+      raise TypeException('m_string', value, QString, NoneType)
+    #  writes the data member const QString *
+    #      QtPrivate::XmlStringRef::m_string
+    self.uglySide.call(
+        'ritual_set_9QtPrivate12XmlStringRef8m_string',
+        self._addressOf(value),
+    )
+
+  @m_pos.SET
+  def _setM_pos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QtPrivate::XmlStringRef::m_pos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pos', value, int)
+    #  writes the data member qsizetype QtPrivate::XmlStringRef::m_pos
+    self.uglySide.call('ritual_set_9QtPrivate12XmlStringRef5m_pos', value)
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QtPrivate::XmlStringRef::m_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member qsizetype QtPrivate::XmlStringRef::m_size
+    self.uglySide.call('ritual_set_9QtPrivate12XmlStringRef6m_size', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,6 +371,18 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> XmlStringRef:
+    """
+    Gives a new QtPrivate::XmlStringRef made by Qt's copy constructor: a C++
+    QtPrivate::XmlStringRef of its own, which Python owns, holding what this
+    one holds.
+    """
+    return XmlStringRef(self)
+
+  def __deepcopy__(self, memo: dict) -> XmlStringRef:
+    """As '__copy__': C++ copies a QtPrivate::XmlStringRef whole."""
+    return XmlStringRef(self)
 
   @overload(THIS)
   def __eq__(self, rhs: XmlStringRef) -> bool:
@@ -673,6 +766,29 @@ class XmlStringRef(CuteMixin, metaclass=MetaCute):
     self._noteCreation(XmlStringRef, lambda: Rituals.call(
         'ritual_ZN9QtPrivate12XmlStringRefC1EPK7QString',
         self._addressOf(string),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: XmlStringRef) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::XmlStringRef::XmlStringRef(const QtPrivate::XmlStringRef
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-xmlstringref.html#XmlStringRef
+
+    Parameters
+    ----------
+
+    other : XmlStringRef
+      Passed on as a value: Qt reads the C++ QtPrivate::XmlStringRef, which
+      stays Python's own.
+    """
+    #  QtPrivate::XmlStringRef::XmlStringRef(const QtPrivate::XmlStringRef
+    #      &other)
+    self._noteCreation(XmlStringRef, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate12XmlStringRefC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

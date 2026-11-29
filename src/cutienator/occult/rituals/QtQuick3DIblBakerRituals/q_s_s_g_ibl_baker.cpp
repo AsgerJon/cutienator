@@ -40,3 +40,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QSSGIblBakerD1Ev(QSSGIblBaker *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGIblBaker::QSSGIblBaker()
+extern "C" Q_DECL_EXPORT
+QSSGIblBaker *ritual_ZN12QSSGIblBakerC1Ev() {
+  return new QSSGIblBaker();
+}
+
+//  QSSGIblBaker::QSSGIblBaker(const QSSGIblBaker &other)
+extern "C" Q_DECL_EXPORT
+QSSGIblBaker *ritual_ZN12QSSGIblBakerC1ERKS_(const QSSGIblBaker *other) {
+  return new QSSGIblBaker(*other);
+}
+
+//  reads the data member QStringList QSSGIblBaker::m_generatedFiles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_12QSSGIblBaker16m_generatedFiles(
+    QSSGIblBaker *self) {
+  return &self->m_generatedFiles;
+}
+
+//  writes the data member QStringList QSSGIblBaker::m_generatedFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSSGIblBaker16m_generatedFiles(
+    QSSGIblBaker *self,
+    const QList<QString> *value) {
+  self->m_generatedFiles = *value;
+}

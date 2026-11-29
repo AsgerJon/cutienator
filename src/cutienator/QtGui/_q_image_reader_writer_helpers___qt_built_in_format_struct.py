@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class _qt_BuiltInFormatStruct(CuteMixin, metaclass=MetaCute):
@@ -33,8 +37,7 @@ class _qt_BuiltInFormatStruct(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QImageReaderWriterHelpers::_qt_BuiltInFormatStruct yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +106,67 @@ class _qt_BuiltInFormatStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> _qt_BuiltInFormatStruct:
+    """
+    Gives a new QImageReaderWriterHelpers::_qt_BuiltInFormatStruct made by
+    Qt's copy constructor: a C++
+    QImageReaderWriterHelpers::_qt_BuiltInFormatStruct of its own, which
+    Python owns, holding what this one holds.
+    """
+    return _qt_BuiltInFormatStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> _qt_BuiltInFormatStruct:
+    """As '__copy__': C++ copies a QImageReaderWriterHelpers::_qt_BuiltInFormatStruct whole."""
+    return _qt_BuiltInFormatStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QImageReaderWriterHelpers::_qt_BuiltInFormatStruct::
+    _qt_BuiltInFormatStruct()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagereaderwriterhelpers-_qt_builtinformatstruct.html
+    """
+    #  QImageReaderWriterHelpers::_qt_BuiltInFormatStruct::
+    #      _qt_BuiltInFormatStruct()
+    self._noteCreation(_qt_BuiltInFormatStruct, lambda: Rituals.call(
+        'ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: _qt_BuiltInFormatStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QImageReaderWriterHelpers::_qt_BuiltInFormatStruct::
+    _qt_BuiltInFormatStruct(const
+    QImageReaderWriterHelpers::_qt_BuiltInFormatStruct &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qimagereaderwriterhelpers-_qt_builtinformatstruct.html
+
+    Parameters
+    ----------
+
+    other : _qt_BuiltInFormatStruct
+      Passed on as a value: Qt reads the C++
+      QImageReaderWriterHelpers::_qt_BuiltInFormatStruct, which stays
+      Python's own.
+    """
+    #  QImageReaderWriterHelpers::_qt_BuiltInFormatStruct::
+    #      _qt_BuiltInFormatStruct(const
+    #      QImageReaderWriterHelpers::_qt_BuiltInFormatStruct &other)
+    self._noteCreation(_qt_BuiltInFormatStruct, lambda: Rituals.call(
+        'ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1ERK'
+        'S0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

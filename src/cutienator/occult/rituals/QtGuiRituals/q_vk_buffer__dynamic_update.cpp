@@ -20,3 +20,56 @@ void ritual_ZN9QVkBuffer13DynamicUpdateD1Ev(QVkBuffer::DynamicUpdate *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtGui/6.12.0/QtGui/private/qrhi_p.h>
+
+//  QVkBuffer::DynamicUpdate::DynamicUpdate()
+extern "C" Q_DECL_EXPORT
+QVkBuffer::DynamicUpdate *ritual_ZN9QVkBuffer13DynamicUpdateC1Ev() {
+  return new QVkBuffer::DynamicUpdate();
+}
+
+//  QVkBuffer::DynamicUpdate::DynamicUpdate(const QVkBuffer::DynamicUpdate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QVkBuffer::DynamicUpdate *ritual_ZN9QVkBuffer13DynamicUpdateC1ERKS0_(
+    const QVkBuffer::DynamicUpdate *other) {
+  return new QVkBuffer::DynamicUpdate(*other);
+}
+
+//  reads the data member quint32 QVkBuffer::DynamicUpdate::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_9QVkBuffer13DynamicUpdate6offset(
+    QVkBuffer::DynamicUpdate *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QVkBuffer::DynamicUpdate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QVkBuffer13DynamicUpdate6offset(
+    QVkBuffer::DynamicUpdate *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member QRhiBufferData QVkBuffer::DynamicUpdate::data
+extern "C" Q_DECL_EXPORT
+QRhiBufferData *ritual_get_9QVkBuffer13DynamicUpdate4data(
+    QVkBuffer::DynamicUpdate *self) {
+  return &self->data;
+}
+
+//  writes the data member QRhiBufferData QVkBuffer::DynamicUpdate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QVkBuffer13DynamicUpdate4data(
+    QVkBuffer::DynamicUpdate *self,
+    const QRhiBufferData *value) {
+  self->data = *value;
+}
+
+#endif  // QT_CONFIG(vulkan)

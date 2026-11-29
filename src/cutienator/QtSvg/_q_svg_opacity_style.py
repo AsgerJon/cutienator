@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +58,9 @@ class QSvgOpacityStyle(QSvgStyleProperty):
 
   Every function of Qt's QSvgOpacityStyle that has a ritual and that Python
   can call so far, 5 names in all: 'apply', 'revert', 'type', 'opacity',
-  'isDefault'. It can be made from Python, in 1 way; see '__init__'.
+  'isDefault'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QSvgOpacityStyle that Python can read are attributes,
+  2 in all: 'm_opacity', 'm_oldOpacity'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +115,35 @@ class QSvgOpacityStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgOpacityStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_opacity = Field()
+  m_oldOpacity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgOpacityStyle::m_opacity'.
+    """
+    #  reads the data member qreal QSvgOpacityStyle::m_opacity
+    return self.uglySide.call('ritual_get_16QSvgOpacityStyle9m_opacity')
+
+  @m_oldOpacity.GET
+  def _getM_oldOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgOpacityStyle::m_oldOpacity'.
+    """
+    #  reads the data member qreal QSvgOpacityStyle::m_oldOpacity
+    return self.uglySide.call('ritual_get_16QSvgOpacityStyle12m_oldOpacity')
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -162,6 +190,28 @@ class QSvgOpacityStyle(QSvgStyleProperty):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgOpacityStyle::m_opacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member qreal QSvgOpacityStyle::m_opacity
+    self.uglySide.call('ritual_set_16QSvgOpacityStyle9m_opacity', value)
+
+  @m_oldOpacity.SET
+  def _setM_oldOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgOpacityStyle::m_oldOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_oldOpacity', value, int, float)
+    #  writes the data member qreal QSvgOpacityStyle::m_oldOpacity
+    self.uglySide.call('ritual_set_16QSvgOpacityStyle12m_oldOpacity', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +219,18 @@ class QSvgOpacityStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgOpacityStyle:
+    """
+    Gives a new QSvgOpacityStyle made by Qt's copy constructor: a C++
+    QSvgOpacityStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgOpacityStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgOpacityStyle:
+    """As '__copy__': C++ copies a QSvgOpacityStyle whole."""
+    return QSvgOpacityStyle(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +254,27 @@ class QSvgOpacityStyle(QSvgStyleProperty):
     #  QSvgOpacityStyle::QSvgOpacityStyle(qreal opacity)
     self._noteCreation(QSvgOpacityStyle, lambda: Rituals.call(
         'ritual_ZN16QSvgOpacityStyleC1Ed', opacity,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgOpacityStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgOpacityStyle::QSvgOpacityStyle(const
+    QSvgOpacityStyle &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgopacitystyle.html#QSvgOpacityStyle
+
+    Parameters
+    ----------
+
+    other : QSvgOpacityStyle
+      Passed on as a value: Qt reads the C++ QSvgOpacityStyle, which stays
+      Python's own.
+    """
+    #  QSvgOpacityStyle::QSvgOpacityStyle(const QSvgOpacityStyle &other)
+    self._noteCreation(QSvgOpacityStyle, lambda: Rituals.call(
+        'ritual_ZN16QSvgOpacityStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -29,3 +29,99 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QQmlDirParser6PluginD1Ev(QQmlDirParser::Plugin *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlDirParser::Plugin::Plugin(const QQmlDirParser::Plugin &other)
+extern "C" Q_DECL_EXPORT
+QQmlDirParser::Plugin *ritual_ZN13QQmlDirParser6PluginC1ERKS0_(
+    const QQmlDirParser::Plugin *other) {
+  return new QQmlDirParser::Plugin(*other);
+}
+
+//  reads the data member QString QQmlDirParser::Plugin::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QQmlDirParser6Plugin4name(
+    QQmlDirParser::Plugin *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QQmlDirParser::Plugin::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser6Plugin4name(
+    QQmlDirParser::Plugin *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QQmlDirParser::Plugin::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QQmlDirParser6Plugin4path(
+    QQmlDirParser::Plugin *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString QQmlDirParser::Plugin::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser6Plugin4path(
+    QQmlDirParser::Plugin *self,
+    const QString *value) {
+  self->path = *value;
+}
+
+//  reads the data member bool QQmlDirParser::Plugin::optional
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlDirParser6Plugin8optional(
+    QQmlDirParser::Plugin *self) {
+  return self->optional;
+}
+
+//  writes the data member bool QQmlDirParser::Plugin::optional
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlDirParser6Plugin8optional(
+    QQmlDirParser::Plugin *self,
+    bool value) {
+  self->optional = value;
+}
+
+//  QList<QQmlDirParser::Plugin>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlDirParser::Plugin> *ritual_list_make_QQmlDirParser__Plugin() {
+  return new QList<QQmlDirParser::Plugin>();
+}
+
+//  void QList<QQmlDirParser::Plugin>::append(const QQmlDirParser::Plugin
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlDirParser__Plugin(
+    QList<QQmlDirParser::Plugin> *self,
+    const QQmlDirParser::Plugin *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlDirParser::Plugin>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlDirParser__Plugin(
+    const QList<QQmlDirParser::Plugin> *self) {
+  return self->size();
+}
+
+//  const QQmlDirParser::Plugin &QList<QQmlDirParser::Plugin>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlDirParser::Plugin *ritual_list_at_QQmlDirParser__Plugin(
+    const QList<QQmlDirParser::Plugin> *self,
+    long long index) {
+  return new QQmlDirParser::Plugin(self->at(index));
+}
+
+//  QList<QQmlDirParser::Plugin>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlDirParser__Plugin(
+    QList<QQmlDirParser::Plugin> *self) {
+  delete self;
+}

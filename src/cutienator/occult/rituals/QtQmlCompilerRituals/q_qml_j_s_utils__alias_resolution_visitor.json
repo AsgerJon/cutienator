@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN11QQmlJSUtils22AliasResolutionVisitorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1Ev": ["address"],
+    "ritual_ZN11QQmlJSUtils22AliasResolutionVisitorC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

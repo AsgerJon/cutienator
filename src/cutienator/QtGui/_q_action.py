@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject
+from ..QtCore import Qt, QHash, QList, QObject
 from . import QKeySequence
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1420,4 +1420,20 @@ QList.createKind(
     size='ritual_list_size_QAction_ptr',
     at='ritual_list_at_QAction_ptr',
     drop='ritual_list_drop_QAction_ptr',
+)
+
+
+#  Qt's 'QHash<QString, QAction *>': the QHash from text to QAction, which
+#  'QHash[str, QAction]' gives. It is completed here, in the file of the
+#  class of its values.
+QHash.createKind(
+    str, QAction, 'address',
+    make='ritual_map_make_QHash_QString_QAction_ptr',
+    put='ritual_map_put_QHash_QString_QAction_ptr',
+    size='ritual_map_size_QHash_QString_QAction_ptr',
+    key='ritual_map_key_QHash_QString_QAction_ptr',
+    value='ritual_map_value_QHash_QString_QAction_ptr',
+    has='ritual_map_has_QHash_QString_QAction_ptr',
+    get='ritual_map_get_QHash_QString_QAction_ptr',
+    drop='ritual_map_drop_QHash_QString_QAction_ptr',
 )

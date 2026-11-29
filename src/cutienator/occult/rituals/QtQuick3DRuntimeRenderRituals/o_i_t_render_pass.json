@@ -13,6 +13,60 @@
     "ritual_ZN13OITRenderPass24linkedListRequiresResizeE5QSize": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13OITRenderPassD1Ev": ["nothing", "address"]
+    "ritual_ZN13OITRenderPassD1Ev": ["nothing", "address"],
+    "ritual_get_13OITRenderPass6method": ["unsigned char", "address"],
+    "ritual_set_13OITRenderPass6method": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_13OITRenderPass8clearSrb": ["address", "address"],
+    "ritual_set_13OITRenderPass8clearSrb": ["nothing", "address", "address"],
+    "ritual_get_13OITRenderPass24sortedTransparentObjects": [
+      "address", "address"
+    ],
+    "ritual_set_13OITRenderPass24sortedTransparentObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass2ps": ["address", "address"],
+    "ritual_set_13OITRenderPass2ps": ["nothing", "address", "address"],
+    "ritual_get_13OITRenderPass14shaderFeatures": ["address", "address"],
+    "ritual_set_13OITRenderPass14shaderFeatures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass15rhiCounterImage": ["address", "address"],
+    "ritual_set_13OITRenderPass15rhiCounterImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass16rhiCounterBuffer": ["address", "address"],
+    "ritual_set_13OITRenderPass16rhiCounterBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass13readbackImage": ["address", "address"],
+    "ritual_set_13OITRenderPass13readbackImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass15rhiDepthTexture": ["address", "address"],
+    "ritual_set_13OITRenderPass15rhiDepthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass12renderTarget": ["address", "address"],
+    "ritual_set_13OITRenderPass12renderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13OITRenderPass17reportedNodeCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13OITRenderPass17reportedNodeCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13OITRenderPass16currentNodeCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13OITRenderPass16currentNodeCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13OITRenderPass7results": ["address", "address"],
+    "ritual_set_13OITRenderPass7results": ["nothing", "address", "address"],
+    "ritual_get_13OITRenderPass3rub": ["address", "address"],
+    "ritual_set_13OITRenderPass3rub": ["nothing", "address", "address"]
   }
 }

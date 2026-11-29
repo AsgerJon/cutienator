@@ -12,6 +12,7 @@
     ],
     "ritual_take_QQmlPrivate_AOTTrackedLocalsStorage": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN11QQmlPrivate23AOTTrackedLocalsStorageC1Ev": ["address"]
   }
 }

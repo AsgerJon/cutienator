@@ -22,6 +22,24 @@
     ],
     "ritual_ZN9QtWayland19XdgPopupIntegration21handleGeometryChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_9QtWayland19XdgPopupIntegration6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland19XdgPopupIntegration6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland19XdgPopupIntegration12m_xdgSurface": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland19XdgPopupIntegration12m_xdgSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland19XdgPopupIntegration7m_popup": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland19XdgPopupIntegration7m_popup": [
+      "nothing", "address", "address"
     ]
   }
 }

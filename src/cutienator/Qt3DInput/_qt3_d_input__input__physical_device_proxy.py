@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,6 +48,9 @@ class PhysicalDeviceProxy(Qt3DInput.Input.BackendNode):
   ritual and that Python can call so far, 7 names in all: 'cleanup',
   'deviceName', 'setManager', 'manager', 'setDevice', 'physicalDeviceId',
   'syncFromFrontEnd'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DInput::Input::PhysicalDeviceProxy that Python
+  can read are attributes, 3 in all: 'm_deviceName', 'm_manager',
+  'm_physicalDeviceId'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -77,12 +82,65 @@ class PhysicalDeviceProxy(Qt3DInput.Input.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::PhysicalDeviceProxy, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_deviceName = Field()
+  m_manager = Field()
+  m_physicalDeviceId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_deviceName.GET
+  def _getM_deviceName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DInput::Input::PhysicalDeviceProxy::m_deviceName'.
+    """
+    #  reads the data member QString
+    #      Qt3DInput::Input::PhysicalDeviceProxy::m_deviceName
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input19PhysicalDeviceProxy12m_deviceName',
+    )
+
+  @m_manager.GET
+  def _getM_manager(
+      self,
+  ) -> Optional[Qt3DInput.Input.PhysicalDeviceProxyManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::PhysicalDeviceProxyManager *
+    Qt3DInput::Input::PhysicalDeviceProxy::m_manager'.
+    """
+    #  reads the data member PhysicalDeviceProxyManager *
+    #      Qt3DInput::Input::PhysicalDeviceProxy::m_manager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input19PhysicalDeviceProxy9m_manager',
+    )
+    return Qt3DInput.Input.PhysicalDeviceProxyManager._cuteAt(address)
+
+  @m_physicalDeviceId.GET
+  def _getM_physicalDeviceId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::PhysicalDeviceProxy::m_physicalDeviceId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DInput::Input::PhysicalDeviceProxy. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::PhysicalDeviceProxy::m_physicalDeviceId
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input19PhysicalDeviceProxy18m_physicalDevice'
+        'Id',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
 
   def deviceName(self) -> str:
     """
@@ -151,6 +209,59 @@ class PhysicalDeviceProxy(Qt3DInput.Input.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_deviceName.SET
+  def _setM_deviceName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DInput::Input::PhysicalDeviceProxy::m_deviceName'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_deviceName', value, str)
+    #  writes the data member QString
+    #      Qt3DInput::Input::PhysicalDeviceProxy::m_deviceName
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy12m_deviceName',
+        value,
+    )
+
+  @m_manager.SET
+  def _setM_manager(
+      self,
+      value: Qt3DInput.Input.PhysicalDeviceProxyManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::PhysicalDeviceProxyManager *
+    Qt3DInput::Input::PhysicalDeviceProxy::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.PhysicalDeviceProxyManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DInput.Input.PhysicalDeviceProxyManager, NoneType)
+    #  writes the data member PhysicalDeviceProxyManager *
+    #      Qt3DInput::Input::PhysicalDeviceProxy::m_manager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy9m_manager',
+        self._addressOf(value),
+    )
+
+  @m_physicalDeviceId.SET
+  def _setM_physicalDeviceId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::PhysicalDeviceProxy::m_physicalDeviceId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_physicalDeviceId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::PhysicalDeviceProxy::m_physicalDeviceId
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy18m_physicalDevice'
+        'Id',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DInput.Input.PhysicalDeviceProxyManager'])
   @overload(NoneType)

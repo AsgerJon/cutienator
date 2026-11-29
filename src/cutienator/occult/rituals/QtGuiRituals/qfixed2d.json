@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN8qfixed2d8isFiniteEv": ["bool", "address"],
     "ritual_ZNK8qfixed2deqERKS_": ["bool", "address", "address"],
-    "ritual_ZN8qfixed2dD1Ev": ["nothing", "address"]
+    "ritual_ZN8qfixed2dD1Ev": ["nothing", "address"],
+    "ritual_ZN8qfixed2dC1Ev": ["address"],
+    "ritual_ZN8qfixed2dC1ERKS_": ["address", "address"],
+    "ritual_get_8qfixed2d1x": ["double", "address"],
+    "ritual_set_8qfixed2d1x": ["nothing", "address", "double"],
+    "ritual_get_8qfixed2d1y": ["double", "address"],
+    "ritual_set_8qfixed2d1y": ["nothing", "address", "double"]
   }
 }

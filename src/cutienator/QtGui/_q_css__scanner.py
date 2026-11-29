@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -37,8 +38,8 @@ class Scanner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Scanner that has a ritual and that Python can
-  call so far, 1 name in all: 'preprocess'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  call so far, 1 name in all: 'preprocess'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,9 +138,53 @@ class Scanner(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Scanner:
+    """
+    Gives a new QCss::Scanner made by Qt's copy constructor: a C++
+    QCss::Scanner of its own, which Python owns, holding what this one holds.
+    """
+    return Scanner(self)
+
+  def __deepcopy__(self, memo: dict) -> Scanner:
+    """As '__copy__': C++ copies a QCss::Scanner whole."""
+    return Scanner(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::Scanner::Scanner()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-scanner.html#Scanner
+    """
+    #  QCss::Scanner::Scanner()
+    self._noteCreation(Scanner, lambda: Rituals.call(
+        'ritual_ZN4QCss7ScannerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Scanner) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::Scanner::Scanner(const
+    QCss::Scanner &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-scanner.html#Scanner
+
+    Parameters
+    ----------
+
+    other : Scanner
+      Passed on as a value: Qt reads the C++ QCss::Scanner, which stays
+      Python's own.
+    """
+    #  QCss::Scanner::Scanner(const QCss::Scanner &other)
+    self._noteCreation(Scanner, lambda: Rituals.call(
+        'ritual_ZN4QCss7ScannerC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

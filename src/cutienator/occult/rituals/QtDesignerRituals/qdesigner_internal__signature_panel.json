@@ -43,6 +43,27 @@
     ],
     "ritual_ZN18qdesigner_internal14SignaturePanel11closeEditorEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal14SignaturePanel11m_newPrefix": [
+      "text", "address"
+    ],
+    "ritual_get_18qdesigner_internal14SignaturePanel7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14SignaturePanel7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14SignaturePanel10m_listView": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14SignaturePanel10m_listView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14SignaturePanel14m_removeButton": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14SignaturePanel14m_removeButton": [
+      "nothing", "address", "address"
     ]
   }
 }

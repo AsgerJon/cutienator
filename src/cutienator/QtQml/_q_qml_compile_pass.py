@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlCompilePass that has a ritual and that Python
   can call so far, 3 names in all: 'stringAt', 'recordError', 'resolvedType'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQmlCompilePass that Python can read are attributes, 1 in all:
+  'compiler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +104,28 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlCompilePass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  compiler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compiler.GET
+  def _getCompiler(self) -> Optional[QQmlTypeCompiler]:
+    """
+    Reads Qt's data member 'QQmlTypeCompiler * QQmlCompilePass::compiler'.
+    """
+    #  reads the data member QQmlTypeCompiler * QQmlCompilePass::compiler
+    address = self.uglySide.call('ritual_get_15QQmlCompilePass8compiler')
+    from . import QQmlTypeCompiler
+    return QQmlTypeCompiler._cuteAt(address)
 
   @overload(int)
   def stringAt(self, idx: int) -> str:
@@ -160,6 +181,20 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @compiler.SET
+  def _setCompiler(self, value: QQmlTypeCompiler) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeCompiler * QQmlCompilePass::compiler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlTypeCompiler
+    if not isinstance(value, (QQmlTypeCompiler, NoneType)):
+      raise TypeException('compiler', value, QQmlTypeCompiler, NoneType)
+    #  writes the data member QQmlTypeCompiler * QQmlCompilePass::compiler
+    self.uglySide.call(
+        'ritual_set_15QQmlCompilePass8compiler', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +202,18 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlCompilePass:
+    """
+    Gives a new QQmlCompilePass made by Qt's copy constructor: a C++
+    QQmlCompilePass of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlCompilePass(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlCompilePass:
+    """As '__copy__': C++ copies a QQmlCompilePass whole."""
+    return QQmlCompilePass(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +241,27 @@ class QQmlCompilePass(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmlCompilePass, lambda: Rituals.call(
         'ritual_ZN15QQmlCompilePassC1EP16QQmlTypeCompiler',
         self._addressOf(typeCompiler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlCompilePass) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlCompilePass::QQmlCompilePass(const
+    QQmlCompilePass &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcompilepass.html#QQmlCompilePass
+
+    Parameters
+    ----------
+
+    other : QQmlCompilePass
+      Passed on as a value: Qt reads the C++ QQmlCompilePass, which stays
+      Python's own.
+    """
+    #  QQmlCompilePass::QQmlCompilePass(const QQmlCompilePass &other)
+    self._noteCreation(QQmlCompilePass, lambda: Rituals.call(
+        'ritual_ZN15QQmlCompilePassC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

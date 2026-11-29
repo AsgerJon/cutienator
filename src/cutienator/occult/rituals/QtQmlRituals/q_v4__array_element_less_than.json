@@ -11,6 +11,14 @@
     "ritual_ZNK3QV420ArrayElementLessThanclENS_5ValueES1_": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN3QV420ArrayElementLessThanD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV420ArrayElementLessThanD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV420ArrayElementLessThanC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV420ArrayElementLessThan8m_engine": ["address", "address"],
+    "ritual_set_3QV420ArrayElementLessThan8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV420ArrayElementLessThan11m_comparefn": [
+      "address", "address"
+    ]
   }
 }

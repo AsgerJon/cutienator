@@ -80,6 +80,215 @@
     ],
     "ritual_drop_QQuick3DSceneRenderer__QList_const_QSSGRenderNode": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QQuick3DSceneRendererC1ERKS_": ["address", "address"],
+    "ritual_get_21QQuick3DSceneRenderer7m_layer": ["address", "address"],
+    "ritual_set_21QQuick3DSceneRenderer7m_layer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer13m_surfaceSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer13m_surfaceSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer7fboNode": ["address", "address"],
+    "ritual_set_21QQuick3DSceneRenderer7fboNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer11m_aaIsDirty": ["bool", "address"],
+    "ritual_set_21QQuick3DSceneRenderer11m_aaIsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer17m_temporalIsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer17m_temporalIsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer13m_timeBasedAA": ["bool", "address"],
+    "ritual_set_21QQuick3DSceneRenderer13m_timeBasedAA": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer9m_texture": ["address", "address"],
+    "ritual_set_21QQuick3DSceneRenderer9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer21m_textureRenderTarget": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer21m_textureRenderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer29m_textureRenderPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer29m_textureRenderPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer34m_ssaaTextureToTextureRenderTarget": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer34m_ssaaTextureToTextureRenderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer42m_ssaaTextureToTextureRenderPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer42m_ssaaTextureToTextureRenderPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer24m_msaaRenderBufferLegacy": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer24m_msaaRenderBufferLegacy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer19m_msaaRenderTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer19m_msaaRenderTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer27m_msaaMultiViewRenderBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer27m_msaaMultiViewRenderBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer13m_ssaaTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer13m_ssaaTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer19m_temporalAATexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer19m_temporalAATexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer19m_prevTempAATexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer19m_prevTempAATexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer24m_temporalAARenderTarget": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer24m_temporalAARenderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer32m_temporalAARenderPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer32m_temporalAARenderPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer20m_depthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer20m_depthStencilBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer29m_multiViewDepthStencilBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer29m_multiViewDepthStencilBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer18m_textureNeedsFlip": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer18m_textureNeedsFlip": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer16m_backgroundMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer16m_backgroundMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer21m_userBackgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer21m_userBackgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer23m_linearBackgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer23m_linearBackgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer27m_tonemappedBackgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer27m_tonemappedBackgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer9m_samples": ["int", "address"],
+    "ritual_set_21QQuick3DSceneRenderer9m_samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer14m_effectSystem": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer14m_effectSystem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer15m_sceneRootNode": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer15m_sceneRootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer21m_importSceneRootNode": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer21m_importSceneRootNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer10m_prepared": ["bool", "address"],
+    "ritual_set_21QQuick3DSceneRenderer10m_prepared": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer9lmOptions": ["address", "address"],
+    "ritual_set_21QQuick3DSceneRenderer9lmOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer32m_lightmapBakingFromCmdRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer32m_lightmapBakingFromCmdRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer35m_lightmapDenoisingFromCmdRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer35m_lightmapDenoisingFromCmdRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer22m_requestedFramesCount": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer22m_requestedFramesCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer21m_postProcessingStack": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DSceneRenderer21m_postProcessingStack": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer8m_useFBO": ["bool", "address"],
+    "ritual_set_21QQuick3DSceneRenderer8m_useFBO": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DSceneRenderer11profilingId": ["int", "address"],
+    "ritual_set_21QQuick3DSceneRenderer11profilingId": [
+      "nothing", "address", "int"
     ]
   }
 }

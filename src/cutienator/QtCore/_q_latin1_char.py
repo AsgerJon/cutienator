@@ -33,8 +33,8 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QLatin1Char that has a ritual and that Python can
   call so far, 7 names in all: 'unicode', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  '__gt__', '__le__', '__ge__'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,6 +71,8 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     Python has no name for.
   - Qt's 'QLatin1Char::~QLatin1Char()': the destructor: Python removes its
     C++ QLatin1Char by it, and has no other use for it.
+  - Qt's 'reads the data member char QLatin1Char::ch': gives a single letter
+    as C has it.
 
   What to expect
   --------------
@@ -84,9 +86,9 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLatin1Char back gives a copy the ritual made for
     Python, in a new cute QLatin1Char.
-  - Each name of Qt's QLatin1Char that has no cute function yet, '__init__',
-    'toLatin1', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - Each name of Qt's QLatin1Char that has no cute function yet, 'toLatin1',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +139,17 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLatin1Char:
+    """
+    Gives a new QLatin1Char made by Qt's copy constructor: a C++ QLatin1Char
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QLatin1Char(self)
+
+  def __deepcopy__(self, memo: dict) -> QLatin1Char:
+    """As '__copy__': C++ copies a QLatin1Char whole."""
+    return QLatin1Char(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QLatin1Char) -> bool:
@@ -322,16 +335,25 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QLatin1Char) -> None:
     """
-    Qt's 'QLatin1Char::QLatin1Char(char c)': takes a single letter as C has
-    it.
+    Notes what was given, for Qt's 'QLatin1Char::QLatin1Char(const
+    QLatin1Char &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlatin1char.html#QLatin1Char
+
+    Parameters
+    ----------
+
+    other : QLatin1Char
+      Passed on as a value: Qt reads the C++ QLatin1Char, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QLatin1Char.__init__' has no cute function yet. Qt's "
-        "'QLatin1Char::QLatin1Char(char c)': takes a single letter as C has "
-        "it.")
+    #  QLatin1Char::QLatin1Char(const QLatin1Char &other)
+    self._noteCreation(QLatin1Char, lambda: Rituals.call(
+        'ritual_ZN11QLatin1CharC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

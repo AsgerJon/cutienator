@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQuickPathInterpolator(QObject):
   Python can call so far, 15 names in all: 'metaObject', 'tr', 'path',
   'setPath', 'progress', 'setProgress', 'x', 'y', 'angle', 'pathChanged',
   'progressChanged', 'xChanged', 'yChanged', 'angleChanged',
-  '_q_pathUpdated'. It can be made from Python, in 1 way; see '__init__'.
+  '_q_pathUpdated'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickPathInterpolator that Python can read are
+  attributes, 5 in all: '_path', '_x', '_y', '_angle', '_progress'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +148,66 @@ class QQuickPathInterpolator(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathInterpolator, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _path = Field()
+  _x = Field()
+  _y = Field()
+  _angle = Field()
+  _progress = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_path.GET
+  def _getPath(self) -> Optional[QQuickPath]:
+    """
+    Reads Qt's data member 'QQuickPath * QQuickPathInterpolator::_path'.
+    """
+    #  reads the data member QQuickPath * QQuickPathInterpolator::_path
+    address = self.uglySide.call('ritual_get_22QQuickPathInterpolator5_path')
+    from . import QQuickPath
+    return QQuickPath._cuteAt(address)
+
+  @_x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathInterpolator::_x'.
+    """
+    #  reads the data member qreal QQuickPathInterpolator::_x
+    return self.uglySide.call('ritual_get_22QQuickPathInterpolator2_x')
+
+  @_y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathInterpolator::_y'.
+    """
+    #  reads the data member qreal QQuickPathInterpolator::_y
+    return self.uglySide.call('ritual_get_22QQuickPathInterpolator2_y')
+
+  @_angle.GET
+  def _getAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathInterpolator::_angle'.
+    """
+    #  reads the data member qreal QQuickPathInterpolator::_angle
+    return self.uglySide.call('ritual_get_22QQuickPathInterpolator6_angle')
+
+  @_progress.GET
+  def _getProgress(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathInterpolator::_progress'.
+    """
+    #  reads the data member qreal QQuickPathInterpolator::_progress
+    return self.uglySide.call(
+        'ritual_get_22QQuickPathInterpolator9_progress',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -232,6 +291,66 @@ class QQuickPathInterpolator(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_path.SET
+  def _setPath(self, value: QQuickPath) -> None:
+    """
+    Writes Qt's data member 'QQuickPath * QQuickPathInterpolator::_path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPath
+    if not isinstance(value, (QQuickPath, NoneType)):
+      raise TypeException('_path', value, QQuickPath, NoneType)
+    #  writes the data member QQuickPath * QQuickPathInterpolator::_path
+    self.uglySide.call(
+        'ritual_set_22QQuickPathInterpolator5_path', self._addressOf(value),
+    )
+
+  @_x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathInterpolator::_x'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_x', value, int, float)
+    #  writes the data member qreal QQuickPathInterpolator::_x
+    self.uglySide.call('ritual_set_22QQuickPathInterpolator2_x', value)
+
+  @_y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathInterpolator::_y'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_y', value, int, float)
+    #  writes the data member qreal QQuickPathInterpolator::_y
+    self.uglySide.call('ritual_set_22QQuickPathInterpolator2_y', value)
+
+  @_angle.SET
+  def _setAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathInterpolator::_angle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_angle', value, int, float)
+    #  writes the data member qreal QQuickPathInterpolator::_angle
+    self.uglySide.call('ritual_set_22QQuickPathInterpolator6_angle', value)
+
+  @_progress.SET
+  def _setProgress(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathInterpolator::_progress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_progress', value, int, float)
+    #  writes the data member qreal QQuickPathInterpolator::_progress
+    self.uglySide.call(
+        'ritual_set_22QQuickPathInterpolator9_progress', value,
+    )
 
   @overload(QQuickPath)
   @overload(NoneType)

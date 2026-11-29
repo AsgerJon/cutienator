@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSensorPluginInterface(CuteMixin, metaclass=MetaCute):
@@ -21,9 +24,8 @@ class QSensorPluginInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSensorPluginInterface that has a ritual and that
-  Python can call so far, 1 name in all: 'registerSensors'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 1 name in all: 'registerSensors'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +102,21 @@ class QSensorPluginInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSensorPluginInterface::QSensorPluginInterface()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsensorplugininterface.html#QSensorPluginInterface
+    """
+    #  QSensorPluginInterface::QSensorPluginInterface()
+    self._noteCreation(QSensorPluginInterface, lambda: Rituals.call(
+        'ritual_ZN22QSensorPluginInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

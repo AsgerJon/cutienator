@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -51,9 +52,8 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNonContiguousByteDeviceFactory that has a ritual
-  and that Python can call so far, 2 names in all: 'create', 'wrap'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'create', 'wrap'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -243,9 +243,61 @@ class QNonContiguousByteDeviceFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNonContiguousByteDeviceFactory:
+    """
+    Gives a new QNonContiguousByteDeviceFactory made by Qt's copy
+    constructor: a C++ QNonContiguousByteDeviceFactory of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QNonContiguousByteDeviceFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QNonContiguousByteDeviceFactory:
+    """As '__copy__': C++ copies a QNonContiguousByteDeviceFactory whole."""
+    return QNonContiguousByteDeviceFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html
+    """
+    #  QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory()
+    self._noteCreation(QNonContiguousByteDeviceFactory, lambda: Rituals.call(
+        'ritual_ZN31QNonContiguousByteDeviceFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNonContiguousByteDeviceFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory(const
+    QNonContiguousByteDeviceFactory &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnoncontiguousbytedevicefactory.html
+
+    Parameters
+    ----------
+
+    other : QNonContiguousByteDeviceFactory
+      Passed on as a value: Qt reads the C++ QNonContiguousByteDeviceFactory,
+      which stays Python's own.
+    """
+    #  QNonContiguousByteDeviceFactory::QNonContiguousByteDeviceFactory(const
+    #      QNonContiguousByteDeviceFactory &other)
+    self._noteCreation(QNonContiguousByteDeviceFactory, lambda: Rituals.call(
+        'ritual_ZN31QNonContiguousByteDeviceFactoryC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

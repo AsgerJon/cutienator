@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,11 @@ class DomStringList(CuteMixin, metaclass=MetaCute):
   'attributeExtraComment', 'setAttributeExtraComment',
   'clearAttributeExtraComment', 'hasAttributeId', 'attributeId',
   'setAttributeId', 'clearAttributeId', 'elementString', 'setElementString'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's DomStringList that Python can read are attributes, 10 in all:
+  'm_attr_notr', 'm_has_attr_notr', 'm_attr_comment', 'm_has_attr_comment',
+  'm_attr_extraComment', 'm_has_attr_extraComment', 'm_attr_id',
+  'm_has_attr_id', 'm_children', 'm_string'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +95,116 @@ class DomStringList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomStringList, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_notr = Field()
+  m_has_attr_notr = Field()
+  m_attr_comment = Field()
+  m_has_attr_comment = Field()
+  m_attr_extraComment = Field()
+  m_has_attr_extraComment = Field()
+  m_attr_id = Field()
+  m_has_attr_id = Field()
+  m_children = Field()
+  m_string = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_notr.GET
+  def _getM_attr_notr(self) -> str:
+    """
+    Reads Qt's data member 'QString DomStringList::m_attr_notr'.
+    """
+    #  reads the data member QString DomStringList::m_attr_notr
+    return self.uglySide.call('ritual_get_13DomStringList11m_attr_notr')
+
+  @m_has_attr_notr.GET
+  def _getM_has_attr_notr(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomStringList::m_has_attr_notr'.
+    """
+    #  reads the data member bool DomStringList::m_has_attr_notr
+    return self.uglySide.call('ritual_get_13DomStringList15m_has_attr_notr')
+
+  @m_attr_comment.GET
+  def _getM_attr_comment(self) -> str:
+    """
+    Reads Qt's data member 'QString DomStringList::m_attr_comment'.
+    """
+    #  reads the data member QString DomStringList::m_attr_comment
+    return self.uglySide.call('ritual_get_13DomStringList14m_attr_comment')
+
+  @m_has_attr_comment.GET
+  def _getM_has_attr_comment(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomStringList::m_has_attr_comment'.
+    """
+    #  reads the data member bool DomStringList::m_has_attr_comment
+    return self.uglySide.call(
+        'ritual_get_13DomStringList18m_has_attr_comment',
+    )
+
+  @m_attr_extraComment.GET
+  def _getM_attr_extraComment(self) -> str:
+    """
+    Reads Qt's data member 'QString DomStringList::m_attr_extraComment'.
+    """
+    #  reads the data member QString DomStringList::m_attr_extraComment
+    return self.uglySide.call(
+        'ritual_get_13DomStringList19m_attr_extraComment',
+    )
+
+  @m_has_attr_extraComment.GET
+  def _getM_has_attr_extraComment(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomStringList::m_has_attr_extraComment'.
+    """
+    #  reads the data member bool DomStringList::m_has_attr_extraComment
+    return self.uglySide.call(
+        'ritual_get_13DomStringList23m_has_attr_extraComment',
+    )
+
+  @m_attr_id.GET
+  def _getM_attr_id(self) -> str:
+    """
+    Reads Qt's data member 'QString DomStringList::m_attr_id'.
+    """
+    #  reads the data member QString DomStringList::m_attr_id
+    return self.uglySide.call('ritual_get_13DomStringList9m_attr_id')
+
+  @m_has_attr_id.GET
+  def _getM_has_attr_id(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomStringList::m_has_attr_id'.
+    """
+    #  reads the data member bool DomStringList::m_has_attr_id
+    return self.uglySide.call('ritual_get_13DomStringList13m_has_attr_id')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomStringList::m_children'.
+    """
+    #  reads the data member uint DomStringList::m_children
+    return self.uglySide.call('ritual_get_13DomStringList10m_children')
+
+  @m_string.GET
+  def _getM_string(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DomStringList::m_string' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomStringList. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList DomStringList::m_string
+    address = self.uglySide.call('ritual_get_13DomStringList8m_string')
+    return QStringList._cuteInside(address, self)
 
   def hasAttributeNotr(self) -> bool:
     """
@@ -228,6 +338,126 @@ class DomStringList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_notr.SET
+  def _setM_attr_notr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomStringList::m_attr_notr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_notr', value, str)
+    #  writes the data member QString DomStringList::m_attr_notr
+    self.uglySide.call('ritual_set_13DomStringList11m_attr_notr', value)
+
+  @m_has_attr_notr.SET
+  def _setM_has_attr_notr(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomStringList::m_has_attr_notr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_notr', value, bool)
+    #  writes the data member bool DomStringList::m_has_attr_notr
+    self.uglySide.call('ritual_set_13DomStringList15m_has_attr_notr', value)
+
+  @m_attr_comment.SET
+  def _setM_attr_comment(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomStringList::m_attr_comment'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_comment', value, str)
+    #  writes the data member QString DomStringList::m_attr_comment
+    self.uglySide.call('ritual_set_13DomStringList14m_attr_comment', value)
+
+  @m_has_attr_comment.SET
+  def _setM_has_attr_comment(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomStringList::m_has_attr_comment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_comment', value, bool)
+    #  writes the data member bool DomStringList::m_has_attr_comment
+    self.uglySide.call(
+        'ritual_set_13DomStringList18m_has_attr_comment', value,
+    )
+
+  @m_attr_extraComment.SET
+  def _setM_attr_extraComment(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomStringList::m_attr_extraComment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_extraComment', value, str)
+    #  writes the data member QString DomStringList::m_attr_extraComment
+    self.uglySide.call(
+        'ritual_set_13DomStringList19m_attr_extraComment', value,
+    )
+
+  @m_has_attr_extraComment.SET
+  def _setM_has_attr_extraComment(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomStringList::m_has_attr_extraComment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_extraComment', value, bool)
+    #  writes the data member bool DomStringList::m_has_attr_extraComment
+    self.uglySide.call(
+        'ritual_set_13DomStringList23m_has_attr_extraComment', value,
+    )
+
+  @m_attr_id.SET
+  def _setM_attr_id(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomStringList::m_attr_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_id', value, str)
+    #  writes the data member QString DomStringList::m_attr_id
+    self.uglySide.call('ritual_set_13DomStringList9m_attr_id', value)
+
+  @m_has_attr_id.SET
+  def _setM_has_attr_id(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomStringList::m_has_attr_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_id', value, bool)
+    #  writes the data member bool DomStringList::m_has_attr_id
+    self.uglySide.call('ritual_set_13DomStringList13m_has_attr_id', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomStringList::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomStringList::m_children
+    self.uglySide.call('ritual_set_13DomStringList10m_children', value)
+
+  @m_string.SET
+  def _setM_string(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DomStringList::m_string'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_string', value, QStringList)
+    #  writes the data member QStringList DomStringList::m_string
+    self.uglySide.call(
+        'ritual_set_13DomStringList8m_string', self._valueOf(value),
+    )
 
   @overload(str)
   def setAttributeNotr(self, a: str) -> None:

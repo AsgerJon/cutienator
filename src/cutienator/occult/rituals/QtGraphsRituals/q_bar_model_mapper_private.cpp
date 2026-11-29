@@ -236,3 +236,171 @@ void ritual_ZN22QBarModelMapperPrivate21handleSeriesDestroyedEv(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))
+#include <QtGraphs/qbarset.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QAbstractItemModel *
+//      QBarModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_22QBarModelMapperPrivate7m_model(
+    QBarModelMapperPrivate *self) {
+  return self->m_model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QBarModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate7m_model(
+    QBarModelMapperPrivate *self,
+    QAbstractItemModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QBarSeries * QBarModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QBarSeries *ritual_get_22QBarModelMapperPrivate8m_series(
+    QBarModelMapperPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QBarSeries * QBarModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate8m_series(
+    QBarModelMapperPrivate *self,
+    QBarSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QList<QBarSet *> QBarModelMapperPrivate::m_barSets
+extern "C" Q_DECL_EXPORT
+QList<QBarSet *> *ritual_get_22QBarModelMapperPrivate9m_barSets(
+    QBarModelMapperPrivate *self) {
+  return &self->m_barSets;
+}
+
+//  writes the data member QList<QBarSet *> QBarModelMapperPrivate::m_barSets
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate9m_barSets(
+    QBarModelMapperPrivate *self,
+    const QList<QBarSet *> *value) {
+  self->m_barSets = *value;
+}
+
+//  reads the data member qsizetype
+//      QBarModelMapperPrivate::m_firstBarSetSection
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QBarModelMapperPrivate20m_firstBarSetSection(
+    QBarModelMapperPrivate *self) {
+  return self->m_firstBarSetSection;
+}
+
+//  writes the data member qsizetype
+//      QBarModelMapperPrivate::m_firstBarSetSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate20m_firstBarSetSection(
+    QBarModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_firstBarSetSection = value;
+}
+
+//  reads the data member qsizetype
+//      QBarModelMapperPrivate::m_lastBarSetSection
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QBarModelMapperPrivate19m_lastBarSetSection(
+    QBarModelMapperPrivate *self) {
+  return self->m_lastBarSetSection;
+}
+
+//  writes the data member qsizetype
+//      QBarModelMapperPrivate::m_lastBarSetSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate19m_lastBarSetSection(
+    QBarModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_lastBarSetSection = value;
+}
+
+//  reads the data member qsizetype QBarModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QBarModelMapperPrivate7m_count(
+    QBarModelMapperPrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member qsizetype QBarModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate7m_count(
+    QBarModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_count = value;
+}
+
+//  reads the data member qsizetype QBarModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_22QBarModelMapperPrivate7m_first(
+    QBarModelMapperPrivate *self) {
+  return self->m_first;
+}
+
+//  writes the data member qsizetype QBarModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate7m_first(
+    QBarModelMapperPrivate *self,
+    qsizetype value) {
+  self->m_first = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QBarModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QBarModelMapperPrivate13m_orientation(
+    QBarModelMapperPrivate *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QBarModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate13m_orientation(
+    QBarModelMapperPrivate *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member bool QBarModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QBarModelMapperPrivate20m_seriesSignalsBlock(
+    QBarModelMapperPrivate *self) {
+  return self->m_seriesSignalsBlock;
+}
+
+//  writes the data member bool QBarModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate20m_seriesSignalsBlock(
+    QBarModelMapperPrivate *self,
+    bool value) {
+  self->m_seriesSignalsBlock = value;
+}
+
+//  reads the data member bool QBarModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QBarModelMapperPrivate19m_modelSignalsBlock(
+    QBarModelMapperPrivate *self) {
+  return self->m_modelSignalsBlock;
+}
+
+//  writes the data member bool QBarModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QBarModelMapperPrivate19m_modelSignalsBlock(
+    QBarModelMapperPrivate *self,
+    bool value) {
+  self->m_modelSignalsBlock = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_bar))

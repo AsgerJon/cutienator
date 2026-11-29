@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderShaderValue
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,7 +47,9 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGBaseTypeProperty yet. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QSSGBaseTypeProperty
+  that Python can read are attributes, 5 in all: 'name', 'typeName', 'value',
+  'shaderDataType', 'pid'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +94,16 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBaseTypeProperty, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  typeName = Field()
+  value = Field()
+  shaderDataType = Field()
+  pid = Field()
 
   #  Virtual Variables
 
@@ -95,9 +111,139 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGBaseTypeProperty::name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGBaseTypeProperty. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QSSGBaseTypeProperty::name
+    address = self.uglySide.call('ritual_get_20QSSGBaseTypeProperty4name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @typeName.GET
+  def _getTypeName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGBaseTypeProperty::typeName' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGBaseTypeProperty. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QSSGBaseTypeProperty::typeName
+    address = self.uglySide.call(
+        'ritual_get_20QSSGBaseTypeProperty8typeName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @value.GET
+  def _getValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QSSGBaseTypeProperty::value' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGBaseTypeProperty. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QSSGBaseTypeProperty::value
+    address = self.uglySide.call('ritual_get_20QSSGBaseTypeProperty5value')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @shaderDataType.GET
+  def _getShaderDataType(self) -> QSSGRenderShaderValue.Type:
+    """
+    Reads Qt's data member 'QSSGRenderShaderValue::Type
+    QSSGBaseTypeProperty::shaderDataType'.
+    """
+    #  reads the data member QSSGRenderShaderValue::Type
+    #      QSSGBaseTypeProperty::shaderDataType
+    return QSSGRenderShaderValue.Type(self.uglySide.call(
+        'ritual_get_20QSSGBaseTypeProperty14shaderDataType',
+    ))
+
+  @pid.GET
+  def _getPid(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGBaseTypeProperty::pid'.
+    """
+    #  reads the data member int QSSGBaseTypeProperty::pid
+    return self.uglySide.call('ritual_get_20QSSGBaseTypeProperty3pid')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGBaseTypeProperty::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray QSSGBaseTypeProperty::name
+    self.uglySide.call(
+        'ritual_set_20QSSGBaseTypeProperty4name', self._valueOf(value),
+    )
+
+  @typeName.SET
+  def _setTypeName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGBaseTypeProperty::typeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('typeName', value, QByteArray)
+    #  writes the data member QByteArray QSSGBaseTypeProperty::typeName
+    self.uglySide.call(
+        'ritual_set_20QSSGBaseTypeProperty8typeName', self._valueOf(value),
+    )
+
+  @value.SET
+  def _setValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QSSGBaseTypeProperty::value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('value', value, QVariant)
+    #  writes the data member QVariant QSSGBaseTypeProperty::value
+    self.uglySide.call(
+        'ritual_set_20QSSGBaseTypeProperty5value', self._valueOf(value),
+    )
+
+  @shaderDataType.SET
+  def _setShaderDataType(self, value: QSSGRenderShaderValue.Type) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderShaderValue::Type
+    QSSGBaseTypeProperty::shaderDataType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderShaderValue.Type):
+      raise TypeException(
+          'shaderDataType', value, QSSGRenderShaderValue.Type)
+    #  writes the data member QSSGRenderShaderValue::Type
+    #      QSSGBaseTypeProperty::shaderDataType
+    self.uglySide.call(
+        'ritual_set_20QSSGBaseTypeProperty14shaderDataType', value.value,
+    )
+
+  @pid.SET
+  def _setPid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGBaseTypeProperty::pid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pid', value, int)
+    #  writes the data member int QSSGBaseTypeProperty::pid
+    self.uglySide.call('ritual_set_20QSSGBaseTypeProperty3pid', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +252,18 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGBaseTypeProperty:
+    """
+    Gives a new QSSGBaseTypeProperty made by Qt's copy constructor: a C++
+    QSSGBaseTypeProperty of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGBaseTypeProperty(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBaseTypeProperty:
+    """As '__copy__': C++ copies a QSSGBaseTypeProperty whole."""
+    return QSSGBaseTypeProperty(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +336,29 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
         shaderDataType.value, pid,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QSSGBaseTypeProperty) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGBaseTypeProperty::QSSGBaseTypeProperty(const QSSGBaseTypeProperty
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbasetypeproperty.html#QSSGBaseTypeProperty
+
+    Parameters
+    ----------
+
+    other : QSSGBaseTypeProperty
+      Passed on as a value: Qt reads the C++ QSSGBaseTypeProperty, which
+      stays Python's own.
+    """
+    #  QSSGBaseTypeProperty::QSSGBaseTypeProperty(const QSSGBaseTypeProperty
+    #      &other)
+    self._noteCreation(QSSGBaseTypeProperty, lambda: Rituals.call(
+        'ritual_ZN20QSSGBaseTypePropertyC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,3 +378,16 @@ class QSSGBaseTypeProperty(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSSGBaseTypeProperty>': the list of QSSGBaseTypeProperty,
+#  which 'QList[QSSGBaseTypeProperty]' gives. It is made here, so that there
+#  is one as soon as there can be a QSSGBaseTypeProperty.
+QList.createKind(
+    QSSGBaseTypeProperty, 'value',
+    make='ritual_list_make_QSSGBaseTypeProperty',
+    add='ritual_list_add_QSSGBaseTypeProperty',
+    size='ritual_list_size_QSSGBaseTypeProperty',
+    at='ritual_list_at_QSSGBaseTypeProperty',
+    drop='ritual_list_drop_QSSGBaseTypeProperty',
+)

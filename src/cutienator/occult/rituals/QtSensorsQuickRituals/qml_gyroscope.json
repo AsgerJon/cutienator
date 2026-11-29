@@ -19,6 +19,8 @@
     "ritual_ZNK12QmlGyroscope13createReadingEv": ["address", "address"],
     "ritual_take_QmlGyroscope": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK12QmlGyroscope6sensorEv": ["address", "address"],
-    "ritual_own_ZNK12QmlGyroscope13createReadingEv": ["address", "address"]
+    "ritual_own_ZNK12QmlGyroscope13createReadingEv": ["address", "address"],
+    "ritual_get_12QmlGyroscope8m_sensor": ["address", "address"],
+    "ritual_set_12QmlGyroscope8m_sensor": ["nothing", "address", "address"]
   }
 }

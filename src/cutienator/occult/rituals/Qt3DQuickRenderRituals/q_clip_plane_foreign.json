@@ -8,6 +8,8 @@
     "ritual_ZN17QClipPlaneForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QClipPlaneForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QClipPlaneForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QClipPlaneForeignC1Ev": ["address"],
+    "ritual_ZN17QClipPlaneForeignC1ERKS_": ["address", "address"]
   }
 }

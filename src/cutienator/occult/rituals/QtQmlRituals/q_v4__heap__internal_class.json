@@ -65,6 +65,57 @@
     ],
     "ritual_ZN3QV44Heap13InternalClass16removeChildEntryEPS1_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_3QV44Heap13InternalClass6engine": ["address", "address"],
+    "ritual_set_3QV44Heap13InternalClass6engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap13InternalClass6vtable": ["address", "address"],
+    "ritual_set_3QV44Heap13InternalClass6vtable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap13InternalClass7protoId": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV44Heap13InternalClass7protoId": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_3QV44Heap13InternalClass9prototype": ["address", "address"],
+    "ritual_set_3QV44Heap13InternalClass9prototype": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap13InternalClass6parent": ["address", "address"],
+    "ritual_set_3QV44Heap13InternalClass6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap13InternalClass13propertyTable": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap13InternalClass13propertyTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap13InternalClass4size": ["unsigned int", "address"],
+    "ritual_set_3QV44Heap13InternalClass4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap13InternalClass23numRedundantTransitions": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV44Heap13InternalClass23numRedundantTransitions": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV44Heap13InternalClass5flags": ["unsigned char", "address"],
+    "ritual_set_3QV44Heap13InternalClass5flags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_list_make_QV4__Heap__InternalClass_ptr": ["address"],
+    "ritual_list_add_QV4__Heap__InternalClass_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__Heap__InternalClass_ptr": ["long long", "address"],
+    "ritual_list_at_QV4__Heap__InternalClass_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__Heap__InternalClass_ptr": ["nothing", "address"]
   }
 }

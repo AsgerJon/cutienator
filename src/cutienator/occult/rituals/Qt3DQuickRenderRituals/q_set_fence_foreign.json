@@ -8,6 +8,8 @@
     "ritual_ZN16QSetFenceForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16QSetFenceForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSetFenceForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSetFenceForeignC1Ev": ["address"],
+    "ritual_ZN16QSetFenceForeignC1ERKS_": ["address", "address"]
   }
 }

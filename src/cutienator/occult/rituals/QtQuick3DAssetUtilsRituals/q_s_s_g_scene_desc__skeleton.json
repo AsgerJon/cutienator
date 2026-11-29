@@ -6,6 +6,11 @@
   ],
   "sigils": {
     "ritual_ZN13QSSGSceneDesc8SkeletonC1Ev": ["address"],
-    "ritual_ZN13QSSGSceneDesc8SkeletonD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc8SkeletonD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc8SkeletonC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc8Skeleton8maxIndex": ["size_t", "address"],
+    "ritual_set_13QSSGSceneDesc8Skeleton8maxIndex": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

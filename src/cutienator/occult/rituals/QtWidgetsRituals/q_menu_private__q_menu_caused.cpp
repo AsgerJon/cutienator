@@ -20,3 +20,27 @@ void ritual_ZN12QMenuPrivate11QMenuCausedD1Ev(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  QMenuPrivate::QMenuCaused::QMenuCaused()
+extern "C" Q_DECL_EXPORT
+QMenuPrivate::QMenuCaused *ritual_ZN12QMenuPrivate11QMenuCausedC1Ev() {
+  return new QMenuPrivate::QMenuCaused();
+}
+
+//  QMenuPrivate::QMenuCaused::QMenuCaused(const QMenuPrivate::QMenuCaused
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMenuPrivate::QMenuCaused *ritual_ZN12QMenuPrivate11QMenuCausedC1ERKS0_(
+    const QMenuPrivate::QMenuCaused *other) {
+  return new QMenuPrivate::QMenuCaused(*other);
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

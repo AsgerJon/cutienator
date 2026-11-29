@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -30,6 +32,10 @@ else:
   #  see 'WAIT'.
   QSSGRhiContext = WAIT['QSSGRhiContext']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
   """
@@ -41,7 +47,10 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRhiBuffer that has a ritual and that Python can
   call so far, 4 names in all: 'buffer', 'stride', 'numVertices',
-  'indexFormat'. It can be made from Python, in 1 way; see '__init__'.
+  'indexFormat'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSSGRhiBuffer that Python can read are attributes, 4
+  in all: 'm_context', 'm_buffer', 'm_stride', 'm_indexFormat'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +93,60 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiBuffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_context = Field()
+  m_buffer = Field()
+  m_stride = Field()
+  m_indexFormat = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSSGRhiContext]:
+    """
+    Reads Qt's data member 'QSSGRhiContext & QSSGRhiBuffer::m_context'.
+    """
+    #  reads the data member QSSGRhiContext & QSSGRhiBuffer::m_context
+    address = self.uglySide.call('ritual_get_13QSSGRhiBuffer9m_context')
+    from . import QSSGRhiContext
+    return QSSGRhiContext._cuteAt(address)
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> Optional[QRhiBuffer]:
+    """
+    Reads Qt's data member 'QRhiBuffer * QSSGRhiBuffer::m_buffer'.
+    """
+    #  reads the data member QRhiBuffer * QSSGRhiBuffer::m_buffer
+    address = self.uglySide.call('ritual_get_13QSSGRhiBuffer8m_buffer')
+    return QRhiBuffer._cuteAt(address)
+
+  @m_stride.GET
+  def _getM_stride(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRhiBuffer::m_stride'.
+    """
+    #  reads the data member quint32 QSSGRhiBuffer::m_stride
+    return self.uglySide.call('ritual_get_13QSSGRhiBuffer8m_stride')
+
+  @m_indexFormat.GET
+  def _getM_indexFormat(self) -> QRhiCommandBuffer.IndexFormat:
+    """
+    Reads Qt's data member 'QRhiCommandBuffer::IndexFormat
+    QSSGRhiBuffer::m_indexFormat'.
+    """
+    #  reads the data member QRhiCommandBuffer::IndexFormat
+    #      QSSGRhiBuffer::m_indexFormat
+    return QRhiCommandBuffer.IndexFormat(self.uglySide.call(
+        'ritual_get_13QSSGRhiBuffer13m_indexFormat',
+    ))
 
   def buffer(self) -> Optional[QRhiBuffer]:
     """
@@ -149,6 +206,46 @@ class QSSGRhiBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buffer.SET
+  def _setM_buffer(self, value: QRhiBuffer) -> None:
+    """
+    Writes Qt's data member 'QRhiBuffer * QSSGRhiBuffer::m_buffer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiBuffer, NoneType)):
+      raise TypeException('m_buffer', value, QRhiBuffer, NoneType)
+    #  writes the data member QRhiBuffer * QSSGRhiBuffer::m_buffer
+    self.uglySide.call(
+        'ritual_set_13QSSGRhiBuffer8m_buffer', self._addressOf(value),
+    )
+
+  @m_stride.SET
+  def _setM_stride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRhiBuffer::m_stride'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stride', value, int)
+    #  writes the data member quint32 QSSGRhiBuffer::m_stride
+    self.uglySide.call('ritual_set_13QSSGRhiBuffer8m_stride', value)
+
+  @m_indexFormat.SET
+  def _setM_indexFormat(self, value: QRhiCommandBuffer.IndexFormat) -> None:
+    """
+    Writes Qt's data member 'QRhiCommandBuffer::IndexFormat
+    QSSGRhiBuffer::m_indexFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiCommandBuffer.IndexFormat):
+      raise TypeException(
+          'm_indexFormat', value, QRhiCommandBuffer.IndexFormat)
+    #  writes the data member QRhiCommandBuffer::IndexFormat
+    #      QSSGRhiBuffer::m_indexFormat
+    self.uglySide.call(
+        'ritual_set_13QSSGRhiBuffer13m_indexFormat', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

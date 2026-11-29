@@ -1010,3 +1010,356 @@ bool ritual_take_QLabelPrivate(
 }
 
 #endif  // QT_CONFIG(label)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(label)
+#include <QtGui/qtextcursor.h>
+#include <QtGui/qcursor.h>
+#include <QtWidgets/qsizepolicy.h>
+
+//  reads the data member QSize QLabelPrivate::sh
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QLabelPrivate2sh(QLabelPrivate *self) {
+  return &self->sh;
+}
+
+//  writes the data member QSize QLabelPrivate::sh
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate2sh(QLabelPrivate *self, const QSize *value) {
+  self->sh = *value;
+}
+
+//  reads the data member QSize QLabelPrivate::msh
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QLabelPrivate3msh(QLabelPrivate *self) {
+  return &self->msh;
+}
+
+//  writes the data member QSize QLabelPrivate::msh
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate3msh(
+    QLabelPrivate *self,
+    const QSize *value) {
+  self->msh = *value;
+}
+
+//  reads the data member QString QLabelPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QLabelPrivate4text(QLabelPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QLabelPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate4text(
+    QLabelPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QSize QLabelPrivate::pixmapSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QLabelPrivate10pixmapSize(QLabelPrivate *self) {
+  return &self->pixmapSize;
+}
+
+//  writes the data member QSize QLabelPrivate::pixmapSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate10pixmapSize(
+    QLabelPrivate *self,
+    const QSize *value) {
+  self->pixmapSize = *value;
+}
+
+//  reads the data member QWidgetTextControl * QLabelPrivate::control
+extern "C" Q_DECL_EXPORT
+QWidgetTextControl *ritual_get_13QLabelPrivate7control(QLabelPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QWidgetTextControl * QLabelPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate7control(
+    QLabelPrivate *self,
+    QWidgetTextControl *value) {
+  self->control = value;
+}
+
+//  reads the data member QTextCursor QLabelPrivate::shortcutCursor
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_13QLabelPrivate14shortcutCursor(
+    QLabelPrivate *self) {
+  return &self->shortcutCursor;
+}
+
+//  writes the data member QTextCursor QLabelPrivate::shortcutCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate14shortcutCursor(
+    QLabelPrivate *self,
+    const QTextCursor *value) {
+  self->shortcutCursor = *value;
+}
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member QCursor QLabelPrivate::cursor
+extern "C" Q_DECL_EXPORT
+QCursor *ritual_get_13QLabelPrivate6cursor(QLabelPrivate *self) {
+  return &self->cursor;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member QCursor QLabelPrivate::cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate6cursor(
+    QLabelPrivate *self,
+    const QCursor *value) {
+  self->cursor = *value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_SHORTCUT)
+//  reads the data member int QLabelPrivate::shortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLabelPrivate10shortcutId(QLabelPrivate *self) {
+  return self->shortcutId;
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+#if !defined(QT_NO_SHORTCUT)
+//  writes the data member int QLabelPrivate::shortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate10shortcutId(QLabelPrivate *self, int value) {
+  self->shortcutId = value;
+}
+#endif  // !defined(QT_NO_SHORTCUT)
+
+//  reads the data member Qt::TextFormat QLabelPrivate::textformat
+extern "C" Q_DECL_EXPORT
+Qt::TextFormat ritual_get_13QLabelPrivate10textformat(QLabelPrivate *self) {
+  return self->textformat;
+}
+
+//  writes the data member Qt::TextFormat QLabelPrivate::textformat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate10textformat(
+    QLabelPrivate *self,
+    Qt::TextFormat value) {
+  self->textformat = value;
+}
+
+//  reads the data member Qt::TextFormat QLabelPrivate::effectiveTextFormat
+extern "C" Q_DECL_EXPORT
+Qt::TextFormat ritual_get_13QLabelPrivate19effectiveTextFormat(
+    QLabelPrivate *self) {
+  return self->effectiveTextFormat;
+}
+
+//  writes the data member Qt::TextFormat QLabelPrivate::effectiveTextFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate19effectiveTextFormat(
+    QLabelPrivate *self,
+    Qt::TextFormat value) {
+  self->effectiveTextFormat = value;
+}
+
+//  reads the data member Qt::TextInteractionFlags
+//      QLabelPrivate::textInteractionFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLabelPrivate20textInteractionFlags(QLabelPrivate *self) {
+  return static_cast<int>(self->textInteractionFlags.toInt());
+}
+
+//  writes the data member Qt::TextInteractionFlags
+//      QLabelPrivate::textInteractionFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate20textInteractionFlags(
+    QLabelPrivate *self,
+    int value) {
+  self->textInteractionFlags = QFlags<Qt::TextInteractionFlag>::fromInt(value);
+}
+
+//  reads the data member QSizePolicy QLabelPrivate::sizePolicy
+extern "C" Q_DECL_EXPORT
+QSizePolicy *ritual_get_13QLabelPrivate10sizePolicy(QLabelPrivate *self) {
+  return &self->sizePolicy;
+}
+
+//  writes the data member QSizePolicy QLabelPrivate::sizePolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate10sizePolicy(
+    QLabelPrivate *self,
+    const QSizePolicy *value) {
+  self->sizePolicy = *value;
+}
+
+//  reads the data member int QLabelPrivate::margin
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLabelPrivate6margin(QLabelPrivate *self) {
+  return self->margin;
+}
+
+//  writes the data member int QLabelPrivate::margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate6margin(QLabelPrivate *self, int value) {
+  self->margin = value;
+}
+
+//  reads the data member int QLabelPrivate::align
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLabelPrivate5align(QLabelPrivate *self) {
+  return self->align;
+}
+
+//  writes the data member int QLabelPrivate::align
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate5align(QLabelPrivate *self, int value) {
+  self->align = value;
+}
+
+//  reads the data member int QLabelPrivate::indent
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLabelPrivate6indent(QLabelPrivate *self) {
+  return self->indent;
+}
+
+//  writes the data member int QLabelPrivate::indent
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate6indent(QLabelPrivate *self, int value) {
+  self->indent = value;
+}
+
+//  reads the data member uint QLabelPrivate::valid_hints
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate11valid_hints(QLabelPrivate *self) {
+  return self->valid_hints;
+}
+
+//  writes the data member uint QLabelPrivate::valid_hints
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate11valid_hints(
+    QLabelPrivate *self,
+    uint value) {
+  self->valid_hints = value;
+}
+
+//  reads the data member uint QLabelPrivate::scaledcontents
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate14scaledcontents(QLabelPrivate *self) {
+  return self->scaledcontents;
+}
+
+//  writes the data member uint QLabelPrivate::scaledcontents
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate14scaledcontents(
+    QLabelPrivate *self,
+    uint value) {
+  self->scaledcontents = value;
+}
+
+//  reads the data member uint QLabelPrivate::textLayoutDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate15textLayoutDirty(QLabelPrivate *self) {
+  return self->textLayoutDirty;
+}
+
+//  writes the data member uint QLabelPrivate::textLayoutDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate15textLayoutDirty(
+    QLabelPrivate *self,
+    uint value) {
+  self->textLayoutDirty = value;
+}
+
+//  reads the data member uint QLabelPrivate::textDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate9textDirty(QLabelPrivate *self) {
+  return self->textDirty;
+}
+
+//  writes the data member uint QLabelPrivate::textDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate9textDirty(QLabelPrivate *self, uint value) {
+  self->textDirty = value;
+}
+
+//  reads the data member uint QLabelPrivate::isTextLabel
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate11isTextLabel(QLabelPrivate *self) {
+  return self->isTextLabel;
+}
+
+//  writes the data member uint QLabelPrivate::isTextLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate11isTextLabel(
+    QLabelPrivate *self,
+    uint value) {
+  self->isTextLabel = value;
+}
+
+//  reads the data member uint QLabelPrivate::hasShortcut
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate11hasShortcut(QLabelPrivate *self) {
+  return self->hasShortcut;
+}
+
+//  writes the data member uint QLabelPrivate::hasShortcut
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate11hasShortcut(
+    QLabelPrivate *self,
+    uint value) {
+  self->hasShortcut = value;
+}
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member uint QLabelPrivate::validCursor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate11validCursor(QLabelPrivate *self) {
+  return self->validCursor;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member uint QLabelPrivate::validCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate11validCursor(
+    QLabelPrivate *self,
+    uint value) {
+  self->validCursor = value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member uint QLabelPrivate::onAnchor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate8onAnchor(QLabelPrivate *self) {
+  return self->onAnchor;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member uint QLabelPrivate::onAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate8onAnchor(QLabelPrivate *self, uint value) {
+  self->onAnchor = value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+//  reads the data member uint QLabelPrivate::openExternalLinks
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QLabelPrivate17openExternalLinks(QLabelPrivate *self) {
+  return self->openExternalLinks;
+}
+
+//  writes the data member uint QLabelPrivate::openExternalLinks
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLabelPrivate17openExternalLinks(
+    QLabelPrivate *self,
+    uint value) {
+  self->openExternalLinks = value;
+}
+
+#endif  // QT_CONFIG(label)

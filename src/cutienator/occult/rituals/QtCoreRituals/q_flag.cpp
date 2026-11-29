@@ -51,3 +51,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QFlagD1Ev(QFlag *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFlag::QFlag(const QFlag &other)
+extern "C" Q_DECL_EXPORT
+QFlag *ritual_ZN5QFlagC1ERKS_(const QFlag *other) {
+  return new QFlag(*other);
+}
+
+//  reads the data member int QFlag::i
+extern "C" Q_DECL_EXPORT
+int ritual_get_5QFlag1i(QFlag *self) {
+  return self->i;
+}
+
+//  writes the data member int QFlag::i
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QFlag1i(QFlag *self, int value) {
+  self->i = value;
+}

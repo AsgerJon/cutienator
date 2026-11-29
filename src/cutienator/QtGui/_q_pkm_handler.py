@@ -21,6 +21,8 @@ from ..occult import Rituals
 from . import QTextureFileHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QByteArray
   from . import QTextureFileData
 else:
@@ -55,6 +57,12 @@ class QPkmHandler(QTextureFileHandler):
   - Qt's 'QPkmHandler::~QPkmHandler()': the destructor: Python removes its
     C++ QPkmHandler by it, and has no other use for it.
 
+  What has no ritual
+  ------------------
+
+  2 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 leans on 'QPkmHandler.
+
   What to expect
   --------------
 
@@ -67,6 +75,9 @@ class QPkmHandler(QTextureFileHandler):
     is as in C++.
   - A function giving a QPkmHandler back gives a copy the ritual made for
     Python, in a new cute QPkmHandler.
+  - Each name of Qt's QPkmHandler that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +155,25 @@ class QPkmHandler(QTextureFileHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QPkmHandler::QPkmHandler()': the compiler refuses its ritual as
+      it would be written here: call to implicitly-deleted default
+      constructor of 'CuteQPkmHandler'.
+    - Qt's 'QPkmHandler::QPkmHandler(const QPkmHandler &other)': leans on
+      'QPkmHandler::read()', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QPkmHandler.__init__' has no cute function yet. Qt's "
+        "'QPkmHandler::QPkmHandler()': the compiler refuses its ritual as "
+        "it would be written here: call to implicitly-deleted default "
+        "constructor of 'CuteQPkmHandler'. Qt's "
+        "'QPkmHandler::QPkmHandler(const QPkmHandler &other)': leans on "
+        "'QPkmHandler::read()', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

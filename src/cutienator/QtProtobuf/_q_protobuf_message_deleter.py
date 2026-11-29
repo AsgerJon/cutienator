@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -41,8 +43,8 @@ class QProtobufMessageDeleter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufMessageDeleter that has a ritual and that
-  Python can call so far, 1 name in all: '__call__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: '__call__'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +108,18 @@ class QProtobufMessageDeleter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QProtobufMessageDeleter:
+    """
+    Gives a new QProtobufMessageDeleter made by Qt's copy constructor: a C++
+    QProtobufMessageDeleter of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QProtobufMessageDeleter(self)
+
+  def __deepcopy__(self, memo: dict) -> QProtobufMessageDeleter:
+    """As '__copy__': C++ copies a QProtobufMessageDeleter whole."""
+    return QProtobufMessageDeleter(self)
+
   @overload(QProtobufMessage)
   @overload(NoneType)
   def __call__(self, ptr: Optional[QProtobufMessage]) -> None:
@@ -132,6 +146,44 @@ class QProtobufMessageDeleter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QProtobufMessageDeleter::QProtobufMessageDeleter()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessagedeleter.html
+    """
+    #  QProtobufMessageDeleter::QProtobufMessageDeleter()
+    self._noteCreation(QProtobufMessageDeleter, lambda: Rituals.call(
+        'ritual_ZN23QProtobufMessageDeleterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProtobufMessageDeleter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QProtobufMessageDeleter::QProtobufMessageDeleter(const
+    QProtobufMessageDeleter &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprotobufmessagedeleter.html
+
+    Parameters
+    ----------
+
+    other : QProtobufMessageDeleter
+      Passed on as a value: Qt reads the C++ QProtobufMessageDeleter, which
+      stays Python's own.
+    """
+    #  QProtobufMessageDeleter::QProtobufMessageDeleter(const
+    #      QProtobufMessageDeleter &other)
+    self._noteCreation(QProtobufMessageDeleter, lambda: Rituals.call(
+        'ritual_ZN23QProtobufMessageDeleterC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

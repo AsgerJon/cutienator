@@ -16,6 +16,22 @@
     ],
     "ritual_ZN21QDBusAdaptorConnector11AdaptorDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1Ev": ["address"],
+    "ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QDBusAdaptorConnector11AdaptorData9interface": [
+      "chars", "address"
+    ],
+    "ritual_set_21QDBusAdaptorConnector11AdaptorData9interface": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_21QDBusAdaptorConnector11AdaptorData7adaptor": [
+      "address", "address"
+    ],
+    "ritual_set_21QDBusAdaptorConnector11AdaptorData7adaptor": [
+      "nothing", "address", "address"
     ]
   }
 }

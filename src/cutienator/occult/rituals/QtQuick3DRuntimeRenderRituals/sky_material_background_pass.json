@@ -12,6 +12,46 @@
     "ritual_ZN25SkyMaterialBackgroundPass13resetForFrameEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25SkyMaterialBackgroundPassD1Ev": ["nothing", "address"]
+    "ritual_ZN25SkyMaterialBackgroundPassD1Ev": ["nothing", "address"],
+    "ritual_get_25SkyMaterialBackgroundPass5layer": ["address", "address"],
+    "ritual_set_25SkyMaterialBackgroundPass5layer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass6rpDesc": ["address", "address"],
+    "ritual_set_25SkyMaterialBackgroundPass6rpDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass2ps": ["address", "address"],
+    "ritual_set_25SkyMaterialBackgroundPass2ps": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass15skipTonemapping": [
+      "bool", "address"
+    ],
+    "ritual_set_25SkyMaterialBackgroundPass15skipTonemapping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass5ready": ["bool", "address"],
+    "ritual_set_25SkyMaterialBackgroundPass5ready": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass12scaleDivisor": [
+      "int", "address"
+    ],
+    "ritual_set_25SkyMaterialBackgroundPass12scaleDivisor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass13backgroundSrb": [
+      "address", "address"
+    ],
+    "ritual_set_25SkyMaterialBackgroundPass13backgroundSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25SkyMaterialBackgroundPass16offscreenTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25SkyMaterialBackgroundPass16offscreenTexture": [
+      "nothing", "address", "address"
+    ]
   }
 }

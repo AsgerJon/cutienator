@@ -44,3 +44,45 @@ void ritual_ZN15QQmlTranslation10QsTrIdDataD1Ev(
     QQmlTranslation::QsTrIdData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTranslation::QsTrIdData::QsTrIdData(const QQmlTranslation::QsTrIdData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlTranslation::QsTrIdData *ritual_ZN15QQmlTranslation10QsTrIdDataC1ERKS0_(
+    const QQmlTranslation::QsTrIdData *other) {
+  return new QQmlTranslation::QsTrIdData(*other);
+}
+
+//  reads the data member QByteArray QQmlTranslation::QsTrIdData::m_id
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QQmlTranslation10QsTrIdData4m_id(
+    QQmlTranslation::QsTrIdData *self) {
+  return &self->m_id;
+}
+
+//  writes the data member QByteArray QQmlTranslation::QsTrIdData::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTranslation10QsTrIdData4m_id(
+    QQmlTranslation::QsTrIdData *self,
+    const QByteArray *value) {
+  self->m_id = *value;
+}
+
+//  reads the data member int QQmlTranslation::QsTrIdData::m_number
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QQmlTranslation10QsTrIdData8m_number(
+    QQmlTranslation::QsTrIdData *self) {
+  return self->m_number;
+}
+
+//  writes the data member int QQmlTranslation::QsTrIdData::m_number
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlTranslation10QsTrIdData8m_number(
+    QQmlTranslation::QsTrIdData *self,
+    int value) {
+  self->m_number = value;
+}

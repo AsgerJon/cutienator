@@ -51,6 +51,34 @@
     ],
     "ritual_own_ZN18QQuickAnimatedNode17updateCurrentTimeEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickAnimatedNode9m_running": ["bool", "address"],
+    "ritual_set_18QQuickAnimatedNode9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickAnimatedNode10m_duration": ["int", "address"],
+    "ritual_set_18QQuickAnimatedNode10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickAnimatedNode11m_loopCount": ["int", "address"],
+    "ritual_set_18QQuickAnimatedNode11m_loopCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickAnimatedNode13m_currentTime": ["int", "address"],
+    "ritual_set_18QQuickAnimatedNode13m_currentTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickAnimatedNode13m_currentLoop": ["int", "address"],
+    "ritual_set_18QQuickAnimatedNode13m_currentLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickAnimatedNode7m_timer": ["address", "address"],
+    "ritual_set_18QQuickAnimatedNode7m_timer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickAnimatedNode8m_window": ["address", "address"],
+    "ritual_set_18QQuickAnimatedNode8m_window": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -54,3 +54,25 @@ void ritual_ZN29QQuickDesignerSupportMetaInfoD1Ev(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_designer)
+
+//  QQuickDesignerSupportMetaInfo::QQuickDesignerSupportMetaInfo()
+extern "C" Q_DECL_EXPORT
+QQuickDesignerSupportMetaInfo *ritual_ZN29QQuickDesignerSupportMetaInfoC1Ev() {
+  return new QQuickDesignerSupportMetaInfo();
+}
+
+//  QQuickDesignerSupportMetaInfo::QQuickDesignerSupportMetaInfo(const
+//      QQuickDesignerSupportMetaInfo &other)
+extern "C" Q_DECL_EXPORT
+QQuickDesignerSupportMetaInfo *ritual_ZN29QQuickDesignerSupportMetaInfoC1ERKS_(
+    const QQuickDesignerSupportMetaInfo *other) {
+  return new QQuickDesignerSupportMetaInfo(*other);
+}
+
+#endif  // QT_CONFIG(quick_designer)

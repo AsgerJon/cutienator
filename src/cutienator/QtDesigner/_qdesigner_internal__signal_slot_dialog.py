@@ -17,7 +17,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -60,7 +62,10 @@ class SignalSlotDialog(QDialog):
   ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'showDialog', 'editMetaDataBase', 'editPromotedClass',
   'fakeMethodsToMetaDataBase', 'slotCheckSignature'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::SignalSlotDialog that Python can read are attributes, 4
+  in all: 'm_focusMode', 'm_dialogGui', 'm_slotPanel', 'm_signalPanel'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,9 @@ class SignalSlotDialog(QDialog):
     QDesignerFormEditorInterface *core, QObject *o, QStringList &slotList,
     QStringList &signalList)': names 'QStringList', which has no cute class
     yet.
+  - Qt's 'reads the data member ::Ui::SignalSlotDialogClass *
+    qdesigner_internal::SignalSlotDialog::m_ui': gives
+    '::Ui::SignalSlotDialogClass', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -481,12 +489,73 @@ class SignalSlotDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::SignalSlotDialog, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_focusMode = Field()
+  m_dialogGui = Field()
+  m_slotPanel = Field()
+  m_signalPanel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_focusMode.GET
+  def _getM_focusMode(self) -> FocusMode:
+    """
+    Reads Qt's data member 'qdesigner_internal::SignalSlotDialog::FocusMode
+    qdesigner_internal::SignalSlotDialog::m_focusMode'.
+    """
+    #  reads the data member const FocusMode
+    #      qdesigner_internal::SignalSlotDialog::m_focusMode
+    return SignalSlotDialog.FocusMode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal16SignalSlotDialog11m_focusMode',
+    ))
+
+  @m_dialogGui.GET
+  def _getM_dialogGui(self) -> Optional[QDesignerDialogGuiInterface]:
+    """
+    Reads Qt's data member 'QDesignerDialogGuiInterface *
+    qdesigner_internal::SignalSlotDialog::m_dialogGui'.
+    """
+    #  reads the data member QDesignerDialogGuiInterface *
+    #      qdesigner_internal::SignalSlotDialog::m_dialogGui
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16SignalSlotDialog11m_dialogGui',
+    )
+    from . import QDesignerDialogGuiInterface
+    return QDesignerDialogGuiInterface._cuteAt(address)
+
+  @m_slotPanel.GET
+  def _getM_slotPanel(self) -> Optional[qdesigner_internal.SignaturePanel]:
+    """
+    Reads Qt's data member 'qdesigner_internal::SignaturePanel *
+    qdesigner_internal::SignalSlotDialog::m_slotPanel'.
+    """
+    #  reads the data member SignaturePanel *
+    #      qdesigner_internal::SignalSlotDialog::m_slotPanel
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16SignalSlotDialog11m_slotPanel',
+    )
+    return qdesigner_internal.SignaturePanel._cuteAt(address)
+
+  @m_signalPanel.GET
+  def _getM_signalPanel(self) -> Optional[qdesigner_internal.SignaturePanel]:
+    """
+    Reads Qt's data member 'qdesigner_internal::SignaturePanel *
+    qdesigner_internal::SignalSlotDialog::m_signalPanel'.
+    """
+    #  reads the data member SignaturePanel *
+    #      qdesigner_internal::SignalSlotDialog::m_signalPanel
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16SignalSlotDialog13m_signalPanel',
+    )
+    return qdesigner_internal.SignaturePanel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -514,6 +583,64 @@ class SignalSlotDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dialogGui.SET
+  def _setM_dialogGui(self, value: QDesignerDialogGuiInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerDialogGuiInterface *
+    qdesigner_internal::SignalSlotDialog::m_dialogGui'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerDialogGuiInterface
+    if not isinstance(value, (QDesignerDialogGuiInterface, NoneType)):
+      raise TypeException(
+          'm_dialogGui', value, QDesignerDialogGuiInterface, NoneType)
+    #  writes the data member QDesignerDialogGuiInterface *
+    #      qdesigner_internal::SignalSlotDialog::m_dialogGui
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16SignalSlotDialog11m_dialogGui',
+        self._addressOf(value),
+    )
+
+  @m_slotPanel.SET
+  def _setM_slotPanel(
+      self,
+      value: qdesigner_internal.SignaturePanel,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::SignaturePanel *
+    qdesigner_internal::SignalSlotDialog::m_slotPanel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.SignaturePanel, NoneType)):
+      raise TypeException(
+          'm_slotPanel', value, qdesigner_internal.SignaturePanel, NoneType)
+    #  writes the data member SignaturePanel *
+    #      qdesigner_internal::SignalSlotDialog::m_slotPanel
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16SignalSlotDialog11m_slotPanel',
+        self._addressOf(value),
+    )
+
+  @m_signalPanel.SET
+  def _setM_signalPanel(
+      self,
+      value: qdesigner_internal.SignaturePanel,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::SignaturePanel *
+    qdesigner_internal::SignalSlotDialog::m_signalPanel'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.SignaturePanel, NoneType)):
+      raise TypeException(
+          'm_signalPanel', value, qdesigner_internal.SignaturePanel, NoneType)
+    #  writes the data member SignaturePanel *
+    #      qdesigner_internal::SignalSlotDialog::m_signalPanel
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16SignalSlotDialog13m_signalPanel',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

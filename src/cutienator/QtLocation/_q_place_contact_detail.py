@@ -196,6 +196,18 @@ class QPlaceContactDetail(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceContactDetail:
+    """
+    Gives a new QPlaceContactDetail made by Qt's copy constructor: a C++
+    QPlaceContactDetail of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceContactDetail(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceContactDetail:
+    """As '__copy__': C++ copies a QPlaceContactDetail whole."""
+    return QPlaceContactDetail(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceContactDetail) -> bool:
     """

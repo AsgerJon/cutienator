@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSvgPaintServer
@@ -55,6 +57,9 @@ class QSvgGradientPaint(QSvgPaintServer):
   'setTransform', 'qtransform', 'qgradient', 'gradientStopsSet',
   'setGradientStopsSet', 'brush', 'resolveStops'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSvgGradientPaint that Python can read are
+  attributes, 4 in all: 'm_transform', 'm_doc', 'm_link',
+  'm_gradientStopsSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +113,64 @@ class QSvgGradientPaint(QSvgPaintServer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgGradientPaint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_transform = Field()
+  m_doc = Field()
+  m_link = Field()
+  m_gradientStopsSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transform.GET
+  def _getM_transform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QSvgGradientPaint::m_transform' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgGradientPaint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTransform QSvgGradientPaint::m_transform
+    address = self.uglySide.call(
+        'ritual_get_17QSvgGradientPaint11m_transform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_doc.GET
+  def _getM_doc(self) -> Optional[QSvgDocument]:
+    """
+    Reads Qt's data member 'QSvgDocument * QSvgGradientPaint::m_doc'.
+    """
+    #  reads the data member QSvgDocument * QSvgGradientPaint::m_doc
+    address = self.uglySide.call('ritual_get_17QSvgGradientPaint5m_doc')
+    from . import QSvgDocument
+    return QSvgDocument._cuteAt(address)
+
+  @m_link.GET
+  def _getM_link(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgGradientPaint::m_link'.
+    """
+    #  reads the data member QString QSvgGradientPaint::m_link
+    return self.uglySide.call('ritual_get_17QSvgGradientPaint6m_link')
+
+  @m_gradientStopsSet.GET
+  def _getM_gradientStopsSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgGradientPaint::m_gradientStopsSet'.
+    """
+    #  reads the data member bool QSvgGradientPaint::m_gradientStopsSet
+    return self.uglySide.call(
+        'ritual_get_17QSvgGradientPaint18m_gradientStopsSet',
+    )
 
   def type(self) -> QSvgPaintServer.Type:
     """
@@ -184,6 +241,58 @@ class QSvgGradientPaint(QSvgPaintServer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transform.SET
+  def _setM_transform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QSvgGradientPaint::m_transform'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_transform', value, QTransform)
+    #  writes the data member QTransform QSvgGradientPaint::m_transform
+    self.uglySide.call(
+        'ritual_set_17QSvgGradientPaint11m_transform', self._valueOf(value),
+    )
+
+  @m_doc.SET
+  def _setM_doc(self, value: QSvgDocument) -> None:
+    """
+    Writes Qt's data member 'QSvgDocument * QSvgGradientPaint::m_doc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgDocument
+    if not isinstance(value, (QSvgDocument, NoneType)):
+      raise TypeException('m_doc', value, QSvgDocument, NoneType)
+    #  writes the data member QSvgDocument * QSvgGradientPaint::m_doc
+    self.uglySide.call(
+        'ritual_set_17QSvgGradientPaint5m_doc', self._addressOf(value),
+    )
+
+  @m_link.SET
+  def _setM_link(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgGradientPaint::m_link'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_link', value, str)
+    #  writes the data member QString QSvgGradientPaint::m_link
+    self.uglySide.call('ritual_set_17QSvgGradientPaint6m_link', value)
+
+  @m_gradientStopsSet.SET
+  def _setM_gradientStopsSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgGradientPaint::m_gradientStopsSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gradientStopsSet', value, bool)
+    #  writes the data member bool QSvgGradientPaint::m_gradientStopsSet
+    self.uglySide.call(
+        'ritual_set_17QSvgGradientPaint18m_gradientStopsSet', value,
+    )
 
   @overload(str, QSvgDocument)
   @overload(str, NoneType)

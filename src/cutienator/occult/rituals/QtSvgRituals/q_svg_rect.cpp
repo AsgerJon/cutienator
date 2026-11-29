@@ -194,3 +194,43 @@ bool ritual_own_ZNK8QSvgRect18separateFillStrokeEPK8QPainterRK15QSvgExtraStates(
     const QSvgExtraStates *a1) {
   return self->QSvgRect::separateFillStroke(a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSvgRect::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_8QSvgRect6m_rect(QSvgRect *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSvgRect::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgRect6m_rect(QSvgRect *self, const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member qreal QSvgRect::m_rx
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8QSvgRect4m_rx(QSvgRect *self) {
+  return self->m_rx;
+}
+
+//  writes the data member qreal QSvgRect::m_rx
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgRect4m_rx(QSvgRect *self, qreal value) {
+  self->m_rx = value;
+}
+
+//  reads the data member qreal QSvgRect::m_ry
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8QSvgRect4m_ry(QSvgRect *self) {
+  return self->m_ry;
+}
+
+//  writes the data member qreal QSvgRect::m_ry
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgRect4m_ry(QSvgRect *self, qreal value) {
+  self->m_ry = value;
+}

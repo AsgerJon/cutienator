@@ -5,6 +5,48 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QVkRenderTargetDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QVkRenderTargetDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QVkRenderTargetDataC1Ev": ["address"],
+    "ritual_ZN19QVkRenderTargetDataC1ERKS_": ["address", "address"],
+    "ritual_get_19QVkRenderTargetData2fb": ["address", "address"],
+    "ritual_set_19QVkRenderTargetData2fb": ["nothing", "address", "address"],
+    "ritual_get_19QVkRenderTargetData2rp": ["address", "address"],
+    "ritual_set_19QVkRenderTargetData2rp": ["nothing", "address", "address"],
+    "ritual_get_19QVkRenderTargetData9pixelSize": ["address", "address"],
+    "ritual_set_19QVkRenderTargetData9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QVkRenderTargetData3dpr": ["float", "address"],
+    "ritual_set_19QVkRenderTargetData3dpr": ["nothing", "address", "float"],
+    "ritual_get_19QVkRenderTargetData11sampleCount": ["int", "address"],
+    "ritual_set_19QVkRenderTargetData11sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkRenderTargetData13colorAttCount": ["int", "address"],
+    "ritual_set_19QVkRenderTargetData13colorAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkRenderTargetData10dsAttCount": ["int", "address"],
+    "ritual_set_19QVkRenderTargetData10dsAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkRenderTargetData15resolveAttCount": ["int", "address"],
+    "ritual_set_19QVkRenderTargetData15resolveAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkRenderTargetData17dsResolveAttCount": ["int", "address"],
+    "ritual_set_19QVkRenderTargetData17dsResolveAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkRenderTargetData19shadingRateAttCount": [
+      "int", "address"
+    ],
+    "ritual_set_19QVkRenderTargetData19shadingRateAttCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QVkRenderTargetData14multiViewCount": ["int", "address"],
+    "ritual_set_19QVkRenderTargetData14multiViewCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

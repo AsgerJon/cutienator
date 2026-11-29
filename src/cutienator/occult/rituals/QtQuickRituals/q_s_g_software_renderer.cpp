@@ -388,3 +388,53 @@ bool ritual_take_QSGSoftwareRenderer(
     void *call) {
   return static_cast<CuteQSGSoftwareRenderer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPaintDevice * QSGSoftwareRenderer::m_paintDevice
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_19QSGSoftwareRenderer13m_paintDevice(
+    QSGSoftwareRenderer *self) {
+  return self->m_paintDevice;
+}
+
+//  writes the data member QPaintDevice * QSGSoftwareRenderer::m_paintDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGSoftwareRenderer13m_paintDevice(
+    QSGSoftwareRenderer *self,
+    QPaintDevice *value) {
+  self->m_paintDevice = value;
+}
+
+//  reads the data member QBackingStore * QSGSoftwareRenderer::m_backingStore
+extern "C" Q_DECL_EXPORT
+QBackingStore *ritual_get_19QSGSoftwareRenderer14m_backingStore(
+    QSGSoftwareRenderer *self) {
+  return self->m_backingStore;
+}
+
+//  writes the data member QBackingStore *
+//      QSGSoftwareRenderer::m_backingStore
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGSoftwareRenderer14m_backingStore(
+    QSGSoftwareRenderer *self,
+    QBackingStore *value) {
+  self->m_backingStore = value;
+}
+
+//  reads the data member QRegion QSGSoftwareRenderer::m_flushRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QSGSoftwareRenderer13m_flushRegion(
+    QSGSoftwareRenderer *self) {
+  return &self->m_flushRegion;
+}
+
+//  writes the data member QRegion QSGSoftwareRenderer::m_flushRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGSoftwareRenderer13m_flushRegion(
+    QSGSoftwareRenderer *self,
+    const QRegion *value) {
+  self->m_flushRegion = *value;
+}

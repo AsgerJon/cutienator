@@ -420,3 +420,55 @@ bool ritual_take_GridGeometry(
     void *call) {
   return static_cast<CuteGridGeometry *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int GridGeometry::m_horLines
+extern "C" Q_DECL_EXPORT
+int ritual_get_12GridGeometry10m_horLines(GridGeometry *self) {
+  return self->m_horLines;
+}
+
+//  writes the data member int GridGeometry::m_horLines
+extern "C" Q_DECL_EXPORT
+void ritual_set_12GridGeometry10m_horLines(GridGeometry *self, int value) {
+  self->m_horLines = value;
+}
+
+//  reads the data member int GridGeometry::m_vertLines
+extern "C" Q_DECL_EXPORT
+int ritual_get_12GridGeometry11m_vertLines(GridGeometry *self) {
+  return self->m_vertLines;
+}
+
+//  writes the data member int GridGeometry::m_vertLines
+extern "C" Q_DECL_EXPORT
+void ritual_set_12GridGeometry11m_vertLines(GridGeometry *self, int value) {
+  self->m_vertLines = value;
+}
+
+//  reads the data member float GridGeometry::m_horStep
+extern "C" Q_DECL_EXPORT
+float ritual_get_12GridGeometry9m_horStep(GridGeometry *self) {
+  return self->m_horStep;
+}
+
+//  writes the data member float GridGeometry::m_horStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_12GridGeometry9m_horStep(GridGeometry *self, float value) {
+  self->m_horStep = value;
+}
+
+//  reads the data member float GridGeometry::m_vertStep
+extern "C" Q_DECL_EXPORT
+float ritual_get_12GridGeometry10m_vertStep(GridGeometry *self) {
+  return self->m_vertStep;
+}
+
+//  writes the data member float GridGeometry::m_vertStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_12GridGeometry10m_vertStep(GridGeometry *self, float value) {
+  self->m_vertStep = value;
+}

@@ -27,6 +27,7 @@
     "ritual_ZN18QRandomGenerator646systemEv": ["address"],
     "ritual_ZN18QRandomGenerator646globalEv": ["address"],
     "ritual_ZN18QRandomGenerator6414securelySeededEv": ["address"],
-    "ritual_ZN18QRandomGenerator64D1Ev": ["nothing", "address"]
+    "ritual_ZN18QRandomGenerator64D1Ev": ["nothing", "address"],
+    "ritual_ZN18QRandomGenerator64C1ERKS_": ["address", "address"]
   }
 }

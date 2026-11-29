@@ -18,6 +18,16 @@
     ],
     "ritual_take_QCoapRequestPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QCoapRequestPrivate3uri": ["address", "address"],
+    "ritual_set_19QCoapRequestPrivate3uri": ["nothing", "address", "address"],
+    "ritual_get_19QCoapRequestPrivate8proxyUri": ["address", "address"],
+    "ritual_set_19QCoapRequestPrivate8proxyUri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCoapRequestPrivate6method": ["unsigned char", "address"],
+    "ritual_set_19QCoapRequestPrivate6method": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

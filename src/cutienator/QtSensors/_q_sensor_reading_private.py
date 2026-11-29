@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSensorReadingPrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QSensorReadingPrivate
+  that Python can read are attributes, 1 in all: 'timestamp'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,12 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSensorReadingPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  timestamp = Field()
 
   #  Virtual Variables
 
@@ -85,9 +96,28 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @timestamp.GET
+  def _getTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QSensorReadingPrivate::timestamp'.
+    """
+    #  reads the data member quint64 QSensorReadingPrivate::timestamp
+    return self.uglySide.call('ritual_get_21QSensorReadingPrivate9timestamp')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @timestamp.SET
+  def _setTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QSensorReadingPrivate::timestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timestamp', value, int)
+    #  writes the data member quint64 QSensorReadingPrivate::timestamp
+    self.uglySide.call('ritual_set_21QSensorReadingPrivate9timestamp', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +126,18 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSensorReadingPrivate:
+    """
+    Gives a new QSensorReadingPrivate made by Qt's copy constructor: a C++
+    QSensorReadingPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSensorReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSensorReadingPrivate:
+    """As '__copy__': C++ copies a QSensorReadingPrivate whole."""
+    return QSensorReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +156,29 @@ class QSensorReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QSensorReadingPrivate::QSensorReadingPrivate()
     self._noteCreation(QSensorReadingPrivate, lambda: Rituals.call(
         'ritual_ZN21QSensorReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSensorReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSensorReadingPrivate::QSensorReadingPrivate(const QSensorReadingPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsensorreadingprivate.html#QSensorReadingPrivate
+
+    Parameters
+    ----------
+
+    other : QSensorReadingPrivate
+      Passed on as a value: Qt reads the C++ QSensorReadingPrivate, which
+      stays Python's own.
+    """
+    #  QSensorReadingPrivate::QSensorReadingPrivate(const
+    #      QSensorReadingPrivate &other)
+    self._noteCreation(QSensorReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN21QSensorReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

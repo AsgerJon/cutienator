@@ -113,6 +113,22 @@
     ],
     "ritual_own_ZN18QQuickPinchHandler22handlePointerEventImplEP13QPointerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickPinchHandler15m_startDistance": ["double", "address"],
+    "ritual_set_18QQuickPinchHandler15m_startDistance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPinchHandler34m_accumulatedStartCentroidDistance": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickPinchHandler34m_accumulatedStartCentroidDistance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickPinchHandler16m_startTargetPos": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickPinchHandler16m_startTargetPos": [
+      "nothing", "address", "address"
     ]
   }
 }

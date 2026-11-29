@@ -689,3 +689,131 @@ void ritual_drop_HPack_FieldLookupTable__std_vector_HPack_HeaderField_const_iter
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member quint32 HPack::FieldLookupTable::maxTableSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16FieldLookupTable12maxTableSize(
+    HPack::FieldLookupTable *self) {
+  return self->maxTableSize;
+}
+
+//  writes the data member quint32 HPack::FieldLookupTable::maxTableSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable12maxTableSize(
+    HPack::FieldLookupTable *self,
+    quint32 value) {
+  self->maxTableSize = value;
+}
+
+//  reads the data member quint32 HPack::FieldLookupTable::tableCapacity
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16FieldLookupTable13tableCapacity(
+    HPack::FieldLookupTable *self) {
+  return self->tableCapacity;
+}
+
+//  writes the data member quint32 HPack::FieldLookupTable::tableCapacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable13tableCapacity(
+    HPack::FieldLookupTable *self,
+    quint32 value) {
+  self->tableCapacity = value;
+}
+
+//  reads the data member bool HPack::FieldLookupTable::useIndex
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5HPack16FieldLookupTable8useIndex(
+    HPack::FieldLookupTable *self) {
+  return self->useIndex;
+}
+
+//  writes the data member bool HPack::FieldLookupTable::useIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable8useIndex(
+    HPack::FieldLookupTable *self,
+    bool value) {
+  self->useIndex = value;
+}
+
+//  reads the data member quint32 HPack::FieldLookupTable::nDynamic
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16FieldLookupTable8nDynamic(
+    HPack::FieldLookupTable *self) {
+  return self->nDynamic;
+}
+
+//  writes the data member quint32 HPack::FieldLookupTable::nDynamic
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable8nDynamic(
+    HPack::FieldLookupTable *self,
+    quint32 value) {
+  self->nDynamic = value;
+}
+
+//  reads the data member quint32 HPack::FieldLookupTable::begin
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16FieldLookupTable5begin(
+    HPack::FieldLookupTable *self) {
+  return self->begin;
+}
+
+//  writes the data member quint32 HPack::FieldLookupTable::begin
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable5begin(
+    HPack::FieldLookupTable *self,
+    quint32 value) {
+  self->begin = value;
+}
+
+//  reads the data member quint32 HPack::FieldLookupTable::end
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16FieldLookupTable3end(
+    HPack::FieldLookupTable *self) {
+  return self->end;
+}
+
+//  writes the data member quint32 HPack::FieldLookupTable::end
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable3end(
+    HPack::FieldLookupTable *self,
+    quint32 value) {
+  self->end = value;
+}
+
+//  reads the data member quint32 HPack::FieldLookupTable::dataSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack16FieldLookupTable8dataSize(
+    HPack::FieldLookupTable *self) {
+  return self->dataSize;
+}
+
+//  writes the data member quint32 HPack::FieldLookupTable::dataSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable8dataSize(
+    HPack::FieldLookupTable *self,
+    quint32 value) {
+  self->dataSize = value;
+}
+
+//  reads the data member QByteArray HPack::FieldLookupTable::dummyDst
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_5HPack16FieldLookupTable8dummyDst(
+    HPack::FieldLookupTable *self) {
+  return &self->dummyDst;
+}
+
+//  writes the data member QByteArray HPack::FieldLookupTable::dummyDst
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack16FieldLookupTable8dummyDst(
+    HPack::FieldLookupTable *self,
+    const QByteArray *value) {
+  self->dummyDst = *value;
+}
+
+#endif  // QT_CONFIG(http)

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -40,7 +41,7 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRhiTextureUploadDescription that has a ritual and
   that Python can call so far, 4 names in all: 'cbeginEntries',
-  'cendEntries', 'entryAt', 'entryCount'. It can be made from Python, in 2
+  'cendEntries', 'entryAt', 'entryCount'. It can be made from Python, in 3
   ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -59,7 +60,7 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 10 functions Qt declares: 1 a template.
+  1 of the 11 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -214,6 +215,18 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiTextureUploadDescription:
+    """
+    Gives a new QRhiTextureUploadDescription made by Qt's copy constructor: a
+    C++ QRhiTextureUploadDescription of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QRhiTextureUploadDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiTextureUploadDescription:
+    """As '__copy__': C++ copies a QRhiTextureUploadDescription whole."""
+    return QRhiTextureUploadDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,6 +269,30 @@ class QRhiTextureUploadDescription(CuteMixin, metaclass=MetaCute):
         'ritual_ZN28QRhiTextureUploadDescriptionC1ERK22QRhiTextureUploadEnt'
         'ry',
         self._valueOf(entry),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiTextureUploadDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiTextureUploadDescription::QRhiTextureUploadDescription(const
+    QRhiTextureUploadDescription &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitextureuploaddescription.html
+
+    Parameters
+    ----------
+
+    other : QRhiTextureUploadDescription
+      Passed on as a value: Qt reads the C++ QRhiTextureUploadDescription,
+      which stays Python's own.
+    """
+    #  QRhiTextureUploadDescription::QRhiTextureUploadDescription(const
+    #      QRhiTextureUploadDescription &other)
+    self._noteCreation(QRhiTextureUploadDescription, lambda: Rituals.call(
+        'ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

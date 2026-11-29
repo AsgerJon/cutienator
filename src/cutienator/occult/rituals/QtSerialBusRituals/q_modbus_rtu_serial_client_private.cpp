@@ -311,3 +311,63 @@ QIODevice *ritual_own_ZNK29QModbusRtuSerialClientPrivate6deviceEv(
 }
 
 #endif  // QT_CONFIG(modbus_serialport)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(modbus_serialport)
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QByteArray
+//      QModbusRtuSerialClientPrivate::m_responseBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_29QModbusRtuSerialClientPrivate16m_responseBuffer(
+    QModbusRtuSerialClientPrivate *self) {
+  return &self->m_responseBuffer;
+}
+
+//  writes the data member QByteArray
+//      QModbusRtuSerialClientPrivate::m_responseBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialClientPrivate16m_responseBuffer(
+    QModbusRtuSerialClientPrivate *self,
+    const QByteArray *value) {
+  self->m_responseBuffer = *value;
+}
+
+//  reads the data member QSerialPort *
+//      QModbusRtuSerialClientPrivate::m_serialPort
+extern "C" Q_DECL_EXPORT
+QSerialPort *ritual_get_29QModbusRtuSerialClientPrivate12m_serialPort(
+    QModbusRtuSerialClientPrivate *self) {
+  return self->m_serialPort;
+}
+
+//  writes the data member QSerialPort *
+//      QModbusRtuSerialClientPrivate::m_serialPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialClientPrivate12m_serialPort(
+    QModbusRtuSerialClientPrivate *self,
+    QSerialPort *value) {
+  self->m_serialPort = value;
+}
+
+//  reads the data member int
+//      QModbusRtuSerialClientPrivate::m_turnaroundDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QModbusRtuSerialClientPrivate17m_turnaroundDelay(
+    QModbusRtuSerialClientPrivate *self) {
+  return self->m_turnaroundDelay;
+}
+
+//  writes the data member int
+//      QModbusRtuSerialClientPrivate::m_turnaroundDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialClientPrivate17m_turnaroundDelay(
+    QModbusRtuSerialClientPrivate *self,
+    int value) {
+  self->m_turnaroundDelay = value;
+}
+
+#endif  // QT_CONFIG(modbus_serialport)

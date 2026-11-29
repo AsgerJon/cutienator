@@ -44,6 +44,24 @@
     ],
     "ritual_own_ZNK29CandlestickBodyWicksAnimation12interpolatedERK8QVariantS2_d": [
       "address", "address", "address", "address", "double"
+    ],
+    "ritual_get_29CandlestickBodyWicksAnimation13m_candlestick": [
+      "address", "address"
+    ],
+    "ritual_set_29CandlestickBodyWicksAnimation13m_candlestick": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29CandlestickBodyWicksAnimation22m_candlestickAnimation": [
+      "address", "address"
+    ],
+    "ritual_set_29CandlestickBodyWicksAnimation22m_candlestickAnimation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29CandlestickBodyWicksAnimation17m_changeAnimation": [
+      "bool", "address"
+    ],
+    "ritual_set_29CandlestickBodyWicksAnimation17m_changeAnimation": [
+      "nothing", "address", "bool"
     ]
   }
 }

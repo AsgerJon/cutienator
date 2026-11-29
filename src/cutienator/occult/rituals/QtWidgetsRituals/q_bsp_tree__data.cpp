@@ -29,3 +29,18 @@ void ritual_ZN8QBspTree4DataD1Ev(QBspTree::Data *self) {
 }
 
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+
+//  QBspTree::Data::Data(const QBspTree::Data &other)
+extern "C" Q_DECL_EXPORT
+QBspTree::Data *ritual_ZN8QBspTree4DataC1ERKS0_(
+    const QBspTree::Data *other) {
+  return new QBspTree::Data(*other);
+}
+
+#endif  // QT_CONFIG(itemviews)

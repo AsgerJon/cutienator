@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QPainter
 
 
 class Operator(CuteMixin, metaclass=MetaCute):
@@ -29,14 +36,45 @@ class Operator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Operator yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's Operator yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's Operator that Python can read are
+  attributes, 1 in all: 'mode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Operator::~Operator()': the destructor: Python removes its C++
     Operator by it, and has no other use for it.
+  - Qt's 'reads the data member DestFetchProc Operator::destFetch': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member DestStoreProc Operator::destStore': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member SourceFetchProc Operator::srcFetch': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member CompositionFunctionSolid
+    Operator::funcSolid': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member CompositionFunction Operator::func': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member DestFetchProc64 Operator::destFetch64': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member DestStoreProc64 Operator::destStore64': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member SourceFetchProc64 Operator::srcFetch64':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member CompositionFunctionSolid64
+    Operator::funcSolid64': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member CompositionFunction64 Operator::func64':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member DestFetchProcFP Operator::destFetchFP': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member DestStoreProcFP Operator::destStoreFP': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member SourceFetchProcFP Operator::srcFetchFP':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member CompositionFunctionSolidFP
+    Operator::funcSolidFP': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member CompositionFunctionFP Operator::funcFP':
+    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -72,6 +110,12 @@ class Operator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Operator, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mode = Field()
 
   #  Virtual Variables
 
@@ -79,9 +123,30 @@ class Operator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mode.GET
+  def _getMode(self) -> QPainter.CompositionMode:
+    """
+    Reads Qt's data member 'QPainter::CompositionMode Operator::mode'.
+    """
+    #  reads the data member QPainter::CompositionMode Operator::mode
+    return QPainter.CompositionMode(self.uglySide.call(
+        'ritual_get_8Operator4mode',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mode.SET
+  def _setMode(self, value: QPainter.CompositionMode) -> None:
+    """
+    Writes Qt's data member 'QPainter::CompositionMode Operator::mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPainter.CompositionMode):
+      raise TypeException('mode', value, QPainter.CompositionMode)
+    #  writes the data member QPainter::CompositionMode Operator::mode
+    self.uglySide.call('ritual_set_8Operator4mode', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +156,53 @@ class Operator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Operator:
+    """
+    Gives a new Operator made by Qt's copy constructor: a C++ Operator of its
+    own, which Python owns, holding what this one holds.
+    """
+    return Operator(self)
+
+  def __deepcopy__(self, memo: dict) -> Operator:
+    """As '__copy__': C++ copies a Operator whole."""
+    return Operator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Operator::Operator()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/operator.html#Operator
+    """
+    #  Operator::Operator()
+    self._noteCreation(Operator, lambda: Rituals.call(
+        'ritual_ZN8OperatorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Operator) -> None:
+    """
+    Notes what was given, for Qt's 'Operator::Operator(const Operator
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/operator.html#Operator
+
+    Parameters
+    ----------
+
+    other : Operator
+      Passed on as a value: Qt reads the C++ Operator, which stays Python's
+      own.
+    """
+    #  Operator::Operator(const Operator &other)
+    self._noteCreation(Operator, lambda: Rituals.call(
+        'ritual_ZN8OperatorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

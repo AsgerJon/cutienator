@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,8 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
   call so far, 11 names in all: 'intersections', 'segments', 'points',
   'segmentAt', 'lineAt', 'elementBounds', 'pathId', 'pointAt', 'addPoint',
   'intersectionAt', 'addIntersection'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QPathSegments that Python can read
+  are attributes, 1 in all: 'm_pathId'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -85,9 +88,10 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QPathSegments::Intersection that has a ritual and
-    that Python can call so far, 1 name in all: '__lt__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__lt__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPathSegments::Intersection that Python can read are attributes, 3 in
+    all: 't', 'vertex', 'next'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -132,6 +136,15 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPathSegments::Intersection, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    t = Field()
+    vertex = Field()
+    next = Field()
 
     #  Virtual Variables
 
@@ -139,9 +152,74 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @t.GET
+    def _getT(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPathSegments::Intersection::t'.
+      """
+      #  reads the data member qreal QPathSegments::Intersection::t
+      return self.uglySide.call('ritual_get_13QPathSegments12Intersection1t')
+
+    @vertex.GET
+    def _getVertex(self) -> int:
+      """
+      Reads Qt's data member 'int QPathSegments::Intersection::vertex'.
+      """
+      #  reads the data member int QPathSegments::Intersection::vertex
+      return self.uglySide.call(
+          'ritual_get_13QPathSegments12Intersection6vertex',
+      )
+
+    @next.GET
+    def _getNext(self) -> int:
+      """
+      Reads Qt's data member 'int QPathSegments::Intersection::next'.
+      """
+      #  reads the data member int QPathSegments::Intersection::next
+      return self.uglySide.call(
+          'ritual_get_13QPathSegments12Intersection4next',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @t.SET
+    def _setT(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPathSegments::Intersection::t'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('t', value, int, float)
+      #  writes the data member qreal QPathSegments::Intersection::t
+      self.uglySide.call('ritual_set_13QPathSegments12Intersection1t', value)
+
+    @vertex.SET
+    def _setVertex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPathSegments::Intersection::vertex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('vertex', value, int)
+      #  writes the data member int QPathSegments::Intersection::vertex
+      self.uglySide.call(
+          'ritual_set_13QPathSegments12Intersection6vertex', value,
+      )
+
+    @next.SET
+    def _setNext(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPathSegments::Intersection::next'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('next', value, int)
+      #  writes the data member int QPathSegments::Intersection::next
+      self.uglySide.call(
+          'ritual_set_13QPathSegments12Intersection4next', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +228,18 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Intersection:
+      """
+      Gives a new QPathSegments::Intersection made by Qt's copy constructor:
+      a C++ QPathSegments::Intersection of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QPathSegments.Intersection(self)
+
+    def __deepcopy__(self, memo: dict) -> Intersection:
+      """As '__copy__': C++ copies a QPathSegments::Intersection whole."""
+      return QPathSegments.Intersection(self)
 
     @overload(THIS)
     def __lt__(self, o: QPathSegments.Intersection) -> bool:
@@ -187,6 +277,45 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPathSegments::Intersection::Intersection()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpathsegments-intersection.html#Intersection
+      """
+      #  QPathSegments::Intersection::Intersection()
+      self._noteCreation(QPathSegments.Intersection, lambda: Rituals.call(
+          'ritual_ZN13QPathSegments12IntersectionC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPathSegments.Intersection) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPathSegments::Intersection::Intersection(const
+      QPathSegments::Intersection &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpathsegments-intersection.html#Intersection
+
+      Parameters
+      ----------
+
+      other : QPathSegments.Intersection
+        Passed on as a value: Qt reads the C++ QPathSegments::Intersection,
+        which stays Python's own.
+      """
+      #  QPathSegments::Intersection::Intersection(const
+      #      QPathSegments::Intersection &other)
+      self._noteCreation(QPathSegments.Intersection, lambda: Rituals.call(
+          'ritual_ZN13QPathSegments12IntersectionC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,7 +349,10 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QPathSegments::Segment yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPathSegments::Segment that Python can read are attributes, 5 in all:
+    'path', 'va', 'vb', 'intersection', 'bounds'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -265,6 +397,16 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPathSegments::Segment, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    path = Field()
+    va = Field()
+    vb = Field()
+    intersection = Field()
+    bounds = Field()
 
     #  Virtual Variables
 
@@ -272,9 +414,118 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @path.GET
+    def _getPath(self) -> int:
+      """
+      Reads Qt's data member 'int QPathSegments::Segment::path'.
+      """
+      #  reads the data member int QPathSegments::Segment::path
+      return self.uglySide.call('ritual_get_13QPathSegments7Segment4path')
+
+    @va.GET
+    def _getVa(self) -> int:
+      """
+      Reads Qt's data member 'int QPathSegments::Segment::va'.
+      """
+      #  reads the data member int QPathSegments::Segment::va
+      return self.uglySide.call('ritual_get_13QPathSegments7Segment2va')
+
+    @vb.GET
+    def _getVb(self) -> int:
+      """
+      Reads Qt's data member 'int QPathSegments::Segment::vb'.
+      """
+      #  reads the data member int QPathSegments::Segment::vb
+      return self.uglySide.call('ritual_get_13QPathSegments7Segment2vb')
+
+    @intersection.GET
+    def _getIntersection(self) -> int:
+      """
+      Reads Qt's data member 'int QPathSegments::Segment::intersection'.
+      """
+      #  reads the data member int QPathSegments::Segment::intersection
+      return self.uglySide.call(
+          'ritual_get_13QPathSegments7Segment12intersection',
+      )
+
+    @bounds.GET
+    def _getBounds(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF QPathSegments::Segment::bounds' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QPathSegments::Segment. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRectF QPathSegments::Segment::bounds
+      address = self.uglySide.call(
+          'ritual_get_13QPathSegments7Segment6bounds',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @path.SET
+    def _setPath(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPathSegments::Segment::path'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('path', value, int)
+      #  writes the data member int QPathSegments::Segment::path
+      self.uglySide.call('ritual_set_13QPathSegments7Segment4path', value)
+
+    @va.SET
+    def _setVa(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPathSegments::Segment::va'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('va', value, int)
+      #  writes the data member int QPathSegments::Segment::va
+      self.uglySide.call('ritual_set_13QPathSegments7Segment2va', value)
+
+    @vb.SET
+    def _setVb(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPathSegments::Segment::vb'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('vb', value, int)
+      #  writes the data member int QPathSegments::Segment::vb
+      self.uglySide.call('ritual_set_13QPathSegments7Segment2vb', value)
+
+    @intersection.SET
+    def _setIntersection(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QPathSegments::Segment::intersection'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('intersection', value, int)
+      #  writes the data member int QPathSegments::Segment::intersection
+      self.uglySide.call(
+          'ritual_set_13QPathSegments7Segment12intersection', value,
+      )
+
+    @bounds.SET
+    def _setBounds(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF QPathSegments::Segment::bounds'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('bounds', value, QRectF)
+      #  writes the data member QRectF QPathSegments::Segment::bounds
+      self.uglySide.call(
+          'ritual_set_13QPathSegments7Segment6bounds', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -283,6 +534,18 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Segment:
+      """
+      Gives a new QPathSegments::Segment made by Qt's copy constructor: a C++
+      QPathSegments::Segment of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QPathSegments.Segment(self)
+
+    def __deepcopy__(self, memo: dict) -> Segment:
+      """As '__copy__': C++ copies a QPathSegments::Segment whole."""
+      return QPathSegments.Segment(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -313,6 +576,27 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
       #      vertexB)
       self._noteCreation(QPathSegments.Segment, lambda: Rituals.call(
           'ritual_ZN13QPathSegments7SegmentC1Eiii', pathId, vertexA, vertexB,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPathSegments.Segment) -> None:
+      """
+      Notes what was given, for Qt's 'QPathSegments::Segment::Segment(const
+      QPathSegments::Segment &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpathsegments-segment.html#Segment
+
+      Parameters
+      ----------
+
+      other : QPathSegments.Segment
+        Passed on as a value: Qt reads the C++ QPathSegments::Segment, which
+        stays Python's own.
+      """
+      #  QPathSegments::Segment::Segment(const QPathSegments::Segment &other)
+      self._noteCreation(QPathSegments.Segment, lambda: Rituals.call(
+          'ritual_ZN13QPathSegments7SegmentC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -358,12 +642,26 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPathSegments, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_pathId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pathId.GET
+  def _getM_pathId(self) -> int:
+    """
+    Reads Qt's data member 'int QPathSegments::m_pathId'.
+    """
+    #  reads the data member int QPathSegments::m_pathId
+    return self.uglySide.call('ritual_get_13QPathSegments8m_pathId')
 
   def intersections(self) -> int:
     """
@@ -540,6 +838,17 @@ class QPathSegments(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pathId.SET
+  def _setM_pathId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPathSegments::m_pathId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pathId', value, int)
+    #  writes the data member int QPathSegments::m_pathId
+    self.uglySide.call('ritual_set_13QPathSegments8m_pathId', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

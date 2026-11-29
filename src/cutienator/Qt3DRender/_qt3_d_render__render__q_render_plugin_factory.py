@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -42,8 +43,7 @@ class QRenderPluginFactory(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::QRenderPluginFactory that has a
   ritual and that Python can call so far, 2 names in all: 'keys', 'create'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,9 +173,61 @@ class QRenderPluginFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRenderPluginFactory:
+    """
+    Gives a new Qt3DRender::Render::QRenderPluginFactory made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::QRenderPluginFactory of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QRenderPluginFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QRenderPluginFactory:
+    """As '__copy__': C++ copies a Qt3DRender::Render::QRenderPluginFactory whole."""
+    return QRenderPluginFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::QRenderPluginFactory::QRenderPluginFactory()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-qrenderpluginfactory.html
+    """
+    #  Qt3DRender::Render::QRenderPluginFactory::QRenderPluginFactory()
+    self._noteCreation(QRenderPluginFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRenderPluginFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::QRenderPluginFactory::QRenderPluginFactory(const
+    Qt3DRender::Render::QRenderPluginFactory &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-qrenderpluginfactory.html
+
+    Parameters
+    ----------
+
+    other : QRenderPluginFactory
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::QRenderPluginFactory, which stays Python's own.
+    """
+    #  Qt3DRender::Render::QRenderPluginFactory::QRenderPluginFactory(const
+    #      Qt3DRender::Render::QRenderPluginFactory &other)
+    self._noteCreation(QRenderPluginFactory, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

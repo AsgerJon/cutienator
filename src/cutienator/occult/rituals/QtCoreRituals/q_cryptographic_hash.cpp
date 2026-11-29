@@ -204,3 +204,22 @@ bool ritual_ZN18QCryptographicHash17supportsAlgorithmENS_9AlgorithmE(
     QCryptographicHash::Algorithm method) {
   return QCryptographicHash::supportsAlgorithm(method);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCryptographicHashPrivate * QCryptographicHash::d
+extern "C" Q_DECL_EXPORT
+QCryptographicHashPrivate *ritual_get_18QCryptographicHash1d(
+    QCryptographicHash *self) {
+  return self->d;
+}
+
+//  writes the data member QCryptographicHashPrivate * QCryptographicHash::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCryptographicHash1d(
+    QCryptographicHash *self,
+    QCryptographicHashPrivate *value) {
+  self->d = value;
+}

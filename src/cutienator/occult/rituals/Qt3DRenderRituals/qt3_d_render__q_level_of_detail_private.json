@@ -20,6 +20,36 @@
     ],
     "ritual_own_ZN10Qt3DRender21QLevelOfDetailPrivate15setCurrentIndexEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender21QLevelOfDetailPrivate8m_camera": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QLevelOfDetailPrivate8m_camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender21QLevelOfDetailPrivate14m_currentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender21QLevelOfDetailPrivate14m_currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender21QLevelOfDetailPrivate15m_thresholdType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender21QLevelOfDetailPrivate15m_thresholdType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender21QLevelOfDetailPrivate12m_thresholds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QLevelOfDetailPrivate12m_thresholds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender21QLevelOfDetailPrivate16m_volumeOverride": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QLevelOfDetailPrivate16m_volumeOverride": [
+      "nothing", "address", "address"
     ]
   }
 }

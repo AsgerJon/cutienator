@@ -5,6 +5,70 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN31QGeoRoutingManagerEnginePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN31QGeoRoutingManagerEnginePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN31QGeoRoutingManagerEnginePrivateC1Ev": ["address"],
+    "ritual_ZN31QGeoRoutingManagerEnginePrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate11managerName": [
+      "text", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate11managerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate14managerVersion": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate14managerVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate20supportedTravelModes": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate20supportedTravelModes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate21supportedFeatureTypes": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate21supportedFeatureTypes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate23supportedFeatureWeights": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate23supportedFeatureWeights": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate27supportedRouteOptimizations": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate27supportedRouteOptimizations": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate23supportedSegmentDetails": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate23supportedSegmentDetails": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate24supportedManeuverDetails": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate24supportedManeuverDetails": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate6locale": [
+      "address", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QGeoRoutingManagerEnginePrivate17measurementSystem": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoRoutingManagerEnginePrivate17measurementSystem": [
+      "nothing", "address", "int"
+    ]
   }
 }

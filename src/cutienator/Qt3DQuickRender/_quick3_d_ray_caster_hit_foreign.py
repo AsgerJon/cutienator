@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Quick3DRayCasterHitForeign(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class Quick3DRayCasterHitForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Quick3DRayCasterHitForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Quick3DRayCasterHitForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class Quick3DRayCasterHitForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,59 @@ class Quick3DRayCasterHitForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Quick3DRayCasterHitForeign:
+    """
+    Gives a new Quick3DRayCasterHitForeign made by Qt's copy constructor: a
+    C++ Quick3DRayCasterHitForeign of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Quick3DRayCasterHitForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> Quick3DRayCasterHitForeign:
+    """As '__copy__': C++ copies a Quick3DRayCasterHitForeign whole."""
+    return Quick3DRayCasterHitForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Quick3DRayCasterHitForeign::Quick3DRayCasterHitForeign()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/quick3draycasterhitforeign.html
+    """
+    #  Quick3DRayCasterHitForeign::Quick3DRayCasterHitForeign()
+    self._noteCreation(Quick3DRayCasterHitForeign, lambda: Rituals.call(
+        'ritual_ZN26Quick3DRayCasterHitForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Quick3DRayCasterHitForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'Quick3DRayCasterHitForeign::Quick3DRayCasterHitForeign(const
+    Quick3DRayCasterHitForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/quick3draycasterhitforeign.html
+
+    Parameters
+    ----------
+
+    other : Quick3DRayCasterHitForeign
+      Passed on as a value: Qt reads the C++ Quick3DRayCasterHitForeign,
+      which stays Python's own.
+    """
+    #  Quick3DRayCasterHitForeign::Quick3DRayCasterHitForeign(const
+    #      Quick3DRayCasterHitForeign &other)
+    self._noteCreation(Quick3DRayCasterHitForeign, lambda: Rituals.call(
+        'ritual_ZN26Quick3DRayCasterHitForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

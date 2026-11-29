@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QTlsPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,8 +53,7 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
 
   Every function of Qt's QTlsPrivate::DtlsCookieVerifier that has a ritual
   and that Python can call so far, 2 names in all: 'verifyClient',
-  'verifiedHello'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'verifiedHello'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -156,6 +156,21 @@ class DtlsCookieVerifier(QTlsPrivate.DtlsBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTlsPrivate::DtlsCookieVerifier::DtlsCookieVerifier()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtlsprivate-dtlscookieverifier.html
+    """
+    #  QTlsPrivate::DtlsCookieVerifier::DtlsCookieVerifier()
+    self._noteCreation(DtlsCookieVerifier, lambda: Rituals.call(
+        'ritual_ZN11QTlsPrivate18DtlsCookieVerifierC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

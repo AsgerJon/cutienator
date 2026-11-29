@@ -4,6 +4,8 @@
     "QtCore/q20functional.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3q208identity14is_transparentD1Ev": ["nothing", "address"]
+    "ritual_ZN3q208identity14is_transparentD1Ev": ["nothing", "address"],
+    "ritual_ZN3q208identity14is_transparentC1Ev": ["address"],
+    "ritual_ZN3q208identity14is_transparentC1ERKS1_": ["address", "address"]
   }
 }

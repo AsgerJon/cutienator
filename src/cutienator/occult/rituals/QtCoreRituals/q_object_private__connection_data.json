@@ -13,6 +13,23 @@
     ],
     "ritual_ZNK14QObjectPrivate14ConnectionData17signalVectorCountEv": [
       "int", "address"
+    ],
+    "ritual_ZN14QObjectPrivate14ConnectionDataC1Ev": ["address"],
+    "ritual_get_14QObjectPrivate14ConnectionData3ref": ["address", "address"],
+    "ritual_set_14QObjectPrivate14ConnectionData3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate14ConnectionData7senders": [
+      "address", "address"
+    ],
+    "ritual_set_14QObjectPrivate14ConnectionData7senders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate14ConnectionData13currentSender": [
+      "address", "address"
+    ],
+    "ritual_set_14QObjectPrivate14ConnectionData13currentSender": [
+      "nothing", "address", "address"
     ]
   }
 }

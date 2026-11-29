@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QObject
 from ..Qt3DCore import Qt3DCore
 
@@ -50,8 +51,7 @@ class QGeometryLoaderInterface(QObject):
 
   Every function of Qt's Qt3DRender::QGeometryLoaderInterface that has a
   ritual and that Python can call so far, 2 names in all: 'geometry', 'load'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -157,6 +157,21 @@ class QGeometryLoaderInterface(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QGeometryLoaderInterface::QGeometryLoaderInterface()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qgeometryloaderinterface.html
+    """
+    #  Qt3DRender::QGeometryLoaderInterface::QGeometryLoaderInterface()
+    self._noteCreation(QGeometryLoaderInterface, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender24QGeometryLoaderInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

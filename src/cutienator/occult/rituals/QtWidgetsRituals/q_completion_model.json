@@ -93,6 +93,10 @@
     ],
     "ritual_own_ZNK16QCompletionModel13mapFromSourceERK11QModelIndex": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_16QCompletionModel1c": ["address", "address"],
+    "ritual_set_16QCompletionModel1c": ["nothing", "address", "address"],
+    "ritual_get_16QCompletionModel7showAll": ["bool", "address"],
+    "ritual_set_16QCompletionModel7showAll": ["nothing", "address", "bool"]
   }
 }

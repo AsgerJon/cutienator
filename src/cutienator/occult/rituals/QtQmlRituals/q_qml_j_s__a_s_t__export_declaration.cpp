@@ -306,3 +306,90 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17ExportDeclaration18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ExportDeclaration::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ExportDeclaration::exportToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17ExportDeclaration11exportToken(
+    QQmlJS::AST::ExportDeclaration *self) {
+  return &self->exportToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ExportDeclaration::exportToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ExportDeclaration11exportToken(
+    QQmlJS::AST::ExportDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->exportToken = *value;
+}
+
+//  reads the data member ExportClause *
+//      QQmlJS::AST::ExportDeclaration::exportClause
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExportClause *ritual_get_6QQmlJS3AST17ExportDeclaration12exportClause(
+    QQmlJS::AST::ExportDeclaration *self) {
+  return self->exportClause;
+}
+
+//  writes the data member ExportClause *
+//      QQmlJS::AST::ExportDeclaration::exportClause
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ExportDeclaration12exportClause(
+    QQmlJS::AST::ExportDeclaration *self,
+    QQmlJS::AST::ExportClause *value) {
+  self->exportClause = value;
+}
+
+//  reads the data member FromClause *
+//      QQmlJS::AST::ExportDeclaration::fromClause
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::FromClause *ritual_get_6QQmlJS3AST17ExportDeclaration10fromClause(
+    QQmlJS::AST::ExportDeclaration *self) {
+  return self->fromClause;
+}
+
+//  writes the data member FromClause *
+//      QQmlJS::AST::ExportDeclaration::fromClause
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ExportDeclaration10fromClause(
+    QQmlJS::AST::ExportDeclaration *self,
+    QQmlJS::AST::FromClause *value) {
+  self->fromClause = value;
+}
+
+//  reads the data member Node *
+//      QQmlJS::AST::ExportDeclaration::variableStatementOrDeclaration
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_6QQmlJS3AST17ExportDeclaration30variableStatementOrDeclaration(
+    QQmlJS::AST::ExportDeclaration *self) {
+  return self->variableStatementOrDeclaration;
+}
+
+//  writes the data member Node *
+//      QQmlJS::AST::ExportDeclaration::variableStatementOrDeclaration
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ExportDeclaration30variableStatementOrDeclaration(
+    QQmlJS::AST::ExportDeclaration *self,
+    QQmlJS::AST::Node *value) {
+  self->variableStatementOrDeclaration = value;
+}
+
+//  reads the data member bool QQmlJS::AST::ExportDeclaration::exportDefault
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlJS3AST17ExportDeclaration13exportDefault(
+    QQmlJS::AST::ExportDeclaration *self) {
+  return self->exportDefault;
+}
+
+//  writes the data member bool QQmlJS::AST::ExportDeclaration::exportDefault
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ExportDeclaration13exportDefault(
+    QQmlJS::AST::ExportDeclaration *self,
+    bool value) {
+  self->exportDefault = value;
+}

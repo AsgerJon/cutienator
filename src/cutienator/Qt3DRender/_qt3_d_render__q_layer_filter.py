@@ -14,11 +14,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -40,9 +41,10 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QLayerFilter that has a ritual and that
-  Python can call so far, 8 names in all: 'metaObject', 'tr', 'addLayer',
-  'removeLayer', 'filterMode', 'setFilterMode', 'filterModeChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'addLayer',
+  'removeLayer', 'layers', 'filterMode', 'setFilterMode',
+  'filterModeChanged', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +55,6 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QLayerFilter::~QLayerFilter()': the destructor: Python
     never removes a C++ Qt3DRender::QLayerFilter.
-  - Qt's 'QList<QLayer *> Qt3DRender::QLayerFilter::layers() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QLayerFilterPrivate *Qt3DRender::QLayerFilter::d_func()
     const': takes in Python what 'QLayerFilterPrivate
     *Qt3DRender::QLayerFilter::d_func()' takes.
@@ -78,9 +78,6 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
   - Qt tells when it has removed the C++ Qt3DRender::QLayerFilter. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QLayerFilter that has no cute function yet,
-    'layers', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QLayerFilter, each a class in
@@ -192,6 +189,25 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def layers(self) -> QList[Qt3DRender.QLayer]:
+    """
+    Calls Qt's 'QList<QLayer *> Qt3DRender::QLayerFilter::layers() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlayerfilter.html#layers
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QLayer]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QLayer *> Qt3DRender::QLayerFilter::layers() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender12QLayerFilter6layersEv',
+    )
+    return QList[Qt3DRender.QLayer]._cuteOwning(address)
 
   def filterMode(self) -> FilterMode:
     """
@@ -417,14 +433,3 @@ class QLayerFilter(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender12QLayerFilter6d_funcEv',
     )
     return Qt3DRender.QLayerFilterPrivate._cuteAt(address)
-
-  @staticmethod
-  def layers(*__, **_) -> Never:
-    """
-    Qt's 'QList<QLayer *> Qt3DRender::QLayerFilter::layers() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QLayerFilter.layers' has no cute function yet. Qt's "
-        "'QList<QLayer *> Qt3DRender::QLayerFilter::layers() const': gives "
-        "a type Python has no way to take yet.")

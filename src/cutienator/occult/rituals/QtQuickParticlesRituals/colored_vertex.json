@@ -5,6 +5,34 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13ColoredVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN13ColoredVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN13ColoredVertexC1Ev": ["address"],
+    "ritual_ZN13ColoredVertexC1ERKS_": ["address", "address"],
+    "ritual_get_13ColoredVertex1x": ["float", "address"],
+    "ritual_set_13ColoredVertex1x": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex1y": ["float", "address"],
+    "ritual_set_13ColoredVertex1y": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex1t": ["float", "address"],
+    "ritual_set_13ColoredVertex1t": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex8lifeSpan": ["float", "address"],
+    "ritual_set_13ColoredVertex8lifeSpan": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex4size": ["float", "address"],
+    "ritual_set_13ColoredVertex4size": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex7endSize": ["float", "address"],
+    "ritual_set_13ColoredVertex7endSize": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex2vx": ["float", "address"],
+    "ritual_set_13ColoredVertex2vx": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex2vy": ["float", "address"],
+    "ritual_set_13ColoredVertex2vy": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex2ax": ["float", "address"],
+    "ritual_set_13ColoredVertex2ax": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex2ay": ["float", "address"],
+    "ritual_set_13ColoredVertex2ay": ["nothing", "address", "float"],
+    "ritual_get_13ColoredVertex5color": ["address", "address"],
+    "ritual_set_13ColoredVertex5color": ["nothing", "address", "address"],
+    "ritual_get_13ColoredVertex2tx": ["unsigned char", "address"],
+    "ritual_set_13ColoredVertex2tx": ["nothing", "address", "unsigned char"],
+    "ritual_get_13ColoredVertex2ty": ["unsigned char", "address"],
+    "ritual_set_13ColoredVertex2ty": ["nothing", "address", "unsigned char"]
   }
 }

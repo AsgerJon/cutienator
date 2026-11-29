@@ -139,6 +139,18 @@ class QDomCDATASection(QDomText):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomCDATASection:
+    """
+    Gives a new QDomCDATASection made by Qt's copy constructor: a C++
+    QDomCDATASection of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomCDATASection(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomCDATASection:
+    """As '__copy__': C++ copies a QDomCDATASection whole."""
+    return QDomCDATASection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

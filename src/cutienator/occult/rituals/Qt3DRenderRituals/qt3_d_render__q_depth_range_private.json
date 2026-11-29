@@ -8,6 +8,18 @@
     "ritual_ZN10Qt3DRender18QDepthRangePrivateC1Ev": ["address"],
     "ritual_take_Qt3DRender_QDepthRangePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender18QDepthRangePrivate11m_nearValue": [
+      "double", "address"
+    ],
+    "ritual_set_10Qt3DRender18QDepthRangePrivate11m_nearValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10Qt3DRender18QDepthRangePrivate10m_farValue": [
+      "double", "address"
+    ],
+    "ritual_set_10Qt3DRender18QDepthRangePrivate10m_farValue": [
+      "nothing", "address", "double"
     ]
   }
 }

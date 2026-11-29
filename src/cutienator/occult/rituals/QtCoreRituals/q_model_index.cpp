@@ -220,3 +220,55 @@ void ritual_list_drop_QModelIndex(QList<QModelIndex> *self) {
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QModelIndex::QModelIndex(const QModelIndex &other)
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_ZN11QModelIndexC1ERKS_(const QModelIndex *other) {
+  return new QModelIndex(*other);
+}
+
+//  reads the data member int QModelIndex::r
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QModelIndex1r(QModelIndex *self) {
+  return self->r;
+}
+
+//  writes the data member int QModelIndex::r
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QModelIndex1r(QModelIndex *self, int value) {
+  self->r = value;
+}
+
+//  reads the data member int QModelIndex::c
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QModelIndex1c(QModelIndex *self) {
+  return self->c;
+}
+
+//  writes the data member int QModelIndex::c
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QModelIndex1c(QModelIndex *self, int value) {
+  self->c = value;
+}
+
+//  reads the data member quintptr QModelIndex::i
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_11QModelIndex1i(QModelIndex *self) {
+  return self->i;
+}
+
+//  writes the data member quintptr QModelIndex::i
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QModelIndex1i(QModelIndex *self, quintptr value) {
+  self->i = value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

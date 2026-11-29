@@ -164,6 +164,102 @@
     ],
     "ritual_drop_QQuickContext2DCommandBuffer__QQmlRefPointer_QQuickCanvasPixmap": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer6cmdIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer6cmdIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer6intIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer6intIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer7boolIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer7boolIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer7realIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer7realIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer7rectIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer7rectIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer8colorIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer8colorIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer9matrixIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer9matrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer8brushIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer8brushIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer7pathIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer7pathIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer8imageIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer8imageIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer9pixmapIdx": ["int", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer9pixmapIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer8commands": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickContext2DCommandBuffer8commands": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer4ints": ["address", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer4ints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer5bools": ["address", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer5bools": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer5reals": ["address", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer5reals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer5rects": ["address", "address"],
+    "ritual_set_28QQuickContext2DCommandBuffer5rects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer6colors": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickContext2DCommandBuffer6colors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer8matrixes": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickContext2DCommandBuffer8matrixes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer7brushes": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickContext2DCommandBuffer7brushes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer6pathes": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickContext2DCommandBuffer6pathes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickContext2DCommandBuffer6images": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickContext2DCommandBuffer6images": [
+      "nothing", "address", "address"
     ]
   }
 }

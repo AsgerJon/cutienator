@@ -14,6 +14,30 @@
     ],
     "ritual_take_QMetalShaderResourceBindings": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings10maxBinding": [
+      "int", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings10maxBinding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings24lastUsedGraphicsPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings24lastUsedGraphicsPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings23lastUsedComputePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings23lastUsedComputePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QMetalShaderResourceBindings10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QMetalShaderResourceBindings10generation": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

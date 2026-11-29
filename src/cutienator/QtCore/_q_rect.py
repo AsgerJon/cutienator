@@ -54,7 +54,7 @@ class QRect(CuteMixin, metaclass=MetaCute):
   'setWidth', 'setHeight', 'setSize', '__or__', '__and__', '__ior__',
   '__iand__', 'contains', 'united', 'intersected', 'intersects',
   'marginsAdded', 'marginsRemoved', '__iadd__', '__isub__', 'span', '__eq__',
-  '__ne__', 'toRectF'. It can be made from Python, in 4 ways; see '__init__'.
+  '__ne__', 'toRectF'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -964,6 +964,17 @@ class QRect(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRect:
+    """
+    Gives a new QRect made by Qt's copy constructor: a C++ QRect of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QRect(self)
+
+  def __deepcopy__(self, memo: dict) -> QRect:
+    """As '__copy__': C++ copies a QRect whole."""
+    return QRect(self)
+
   @overload(THIS)
   def __or__(self, r: QRect) -> QRect:
     """
@@ -1284,6 +1295,25 @@ class QRect(CuteMixin, metaclass=MetaCute):
     #  QRect::QRect(int left, int top, int width, int height)
     self._noteCreation(QRect, lambda: Rituals.call(
         'ritual_ZN5QRectC1Eiiii', left, top, width, height,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRect) -> None:
+    """
+    Notes what was given, for Qt's 'QRect::QRect(const QRect &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrect.html#QRect
+
+    Parameters
+    ----------
+
+    other : QRect
+      Passed on as a value: Qt reads the C++ QRect, which stays Python's own.
+    """
+    #  QRect::QRect(const QRect &other)
+    self._noteCreation(QRect, lambda: Rituals.call(
+        'ritual_ZN5QRectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

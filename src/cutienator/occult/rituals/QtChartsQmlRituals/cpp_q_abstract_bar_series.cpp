@@ -32,3 +32,25 @@ void ritual_ZN21CppQAbstractBarSeriesD1Ev(CppQAbstractBarSeries *self) {
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  CppQAbstractBarSeries::CppQAbstractBarSeries()
+extern "C" Q_DECL_EXPORT
+CppQAbstractBarSeries *ritual_ZN21CppQAbstractBarSeriesC1Ev() {
+  return new CppQAbstractBarSeries();
+}
+
+//  CppQAbstractBarSeries::CppQAbstractBarSeries(const CppQAbstractBarSeries
+//      &other)
+extern "C" Q_DECL_EXPORT
+CppQAbstractBarSeries *ritual_ZN21CppQAbstractBarSeriesC1ERKS_(
+    const CppQAbstractBarSeries *other) {
+  return new CppQAbstractBarSeries(*other);
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
   Python can call so far, 19 names in all: 'swap', 'top', 'left', 'bottom',
   'right', 'width', 'height', 'topLeft', 'bottomRight', 'parent', 'model',
   'contains', 'intersects', 'intersected', 'isValid', 'isEmpty', 'indexes',
-  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  '__eq__', '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  The data members of Qt's QItemSelectionRange that Python can read are
+  attributes, 2 in all: 'tl', 'br'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,45 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QItemSelectionRange, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tl = Field()
+  br = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tl.GET
+  def _getTl(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex QItemSelectionRange::tl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QItemSelectionRange. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPersistentModelIndex QItemSelectionRange::tl
+    address = self.uglySide.call('ritual_get_19QItemSelectionRange2tl')
+    from . import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
+
+  @br.GET
+  def _getBr(self) -> QPersistentModelIndex:
+    """
+    Reads Qt's data member 'QPersistentModelIndex QItemSelectionRange::br' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QItemSelectionRange. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPersistentModelIndex QItemSelectionRange::br
+    address = self.uglySide.call('ritual_get_19QItemSelectionRange2br')
+    from . import QPersistentModelIndex
+    return QPersistentModelIndex._cuteInside(address, self)
 
   def top(self) -> int:
     """
@@ -373,6 +410,34 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tl.SET
+  def _setTl(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex QItemSelectionRange::tl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('tl', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex QItemSelectionRange::tl
+    self.uglySide.call(
+        'ritual_set_19QItemSelectionRange2tl', self._valueOf(value),
+    )
+
+  @br.SET
+  def _setBr(self, value: QPersistentModelIndex) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndex QItemSelectionRange::br'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPersistentModelIndex
+    if not isinstance(value, QPersistentModelIndex):
+      raise TypeException('br', value, QPersistentModelIndex)
+    #  writes the data member QPersistentModelIndex QItemSelectionRange::br
+    self.uglySide.call(
+        'ritual_set_19QItemSelectionRange2br', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +445,18 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QItemSelectionRange:
+    """
+    Gives a new QItemSelectionRange made by Qt's copy constructor: a C++
+    QItemSelectionRange of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QItemSelectionRange(self)
+
+  def __deepcopy__(self, memo: dict) -> QItemSelectionRange:
+    """As '__copy__': C++ copies a QItemSelectionRange whole."""
+    return QItemSelectionRange(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QItemSelectionRange) -> bool:
@@ -513,6 +590,29 @@ class QItemSelectionRange(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QItemSelectionRange, lambda: Rituals.call(
         'ritual_ZN19QItemSelectionRangeC1ERK11QModelIndex',
         self._valueOf(index),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QItemSelectionRange) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemSelectionRange::QItemSelectionRange(const QItemSelectionRange
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemselectionrange.html#QItemSelectionRange
+
+    Parameters
+    ----------
+
+    other : QItemSelectionRange
+      Passed on as a value: Qt reads the C++ QItemSelectionRange, which stays
+      Python's own.
+    """
+    #  QItemSelectionRange::QItemSelectionRange(const QItemSelectionRange
+    #      &other)
+    self._noteCreation(QItemSelectionRange, lambda: Rituals.call(
+        'ritual_ZN19QItemSelectionRangeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

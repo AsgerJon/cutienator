@@ -9,6 +9,86 @@
     "ritual_ZN23QOpenGLEngineShaderProgD1Ev": ["nothing", "address"],
     "ritual_ZNK23QOpenGLEngineShaderProgeqERKS_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_ZN23QOpenGLEngineShaderProgC1ERKS_": ["address", "address"],
+    "ritual_get_23QOpenGLEngineShaderProg16mainVertexShader": [
+      "int", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg16mainVertexShader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg20positionVertexShader": [
+      "int", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg20positionVertexShader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg14mainFragShader": [
+      "int", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg14mainFragShader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg18srcPixelFragShader": [
+      "int", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg18srcPixelFragShader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg14maskFragShader": [
+      "int", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg14maskFragShader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg21compositionFragShader": [
+      "int", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg21compositionFragShader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg17customStageSource": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg17customStageSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg7program": ["address", "address"],
+    "ritual_set_23QOpenGLEngineShaderProg7program": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg16uniformLocations": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg16uniformLocations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg16useTextureCoords": [
+      "bool", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg16useTextureCoords": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg19useOpacityAttribute": [
+      "bool", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg19useOpacityAttribute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QOpenGLEngineShaderProg21usePmvMatrixAttribute": [
+      "bool", "address"
+    ],
+    "ritual_set_23QOpenGLEngineShaderProg21usePmvMatrixAttribute": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QOpenGLEngineShaderProg_ptr": ["address"],
+    "ritual_list_add_QOpenGLEngineShaderProg_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QOpenGLEngineShaderProg_ptr": ["long long", "address"],
+    "ritual_list_at_QOpenGLEngineShaderProg_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QOpenGLEngineShaderProg_ptr": ["nothing", "address"]
   }
 }

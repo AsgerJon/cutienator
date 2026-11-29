@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickAgeAffector(QQuickParticleAffector):
   can call so far, 9 names in all: 'metaObject', 'tr', 'lifeLeft',
   'advancePosition', 'affectParticle', 'lifeLeftChanged',
   'advancePositionChanged', 'setLifeLeft', 'setAdvancePosition'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickAgeAffector that Python can read are attributes, 2 in all:
+  'm_lifeLeft', 'm_advancePosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,37 @@ class QQuickAgeAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAgeAffector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_lifeLeft = Field()
+  m_advancePosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lifeLeft.GET
+  def _getM_lifeLeft(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAgeAffector::m_lifeLeft'.
+    """
+    #  reads the data member int QQuickAgeAffector::m_lifeLeft
+    return self.uglySide.call('ritual_get_17QQuickAgeAffector10m_lifeLeft')
+
+  @m_advancePosition.GET
+  def _getM_advancePosition(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAgeAffector::m_advancePosition'.
+    """
+    #  reads the data member bool QQuickAgeAffector::m_advancePosition
+    return self.uglySide.call(
+        'ritual_get_17QQuickAgeAffector17m_advancePosition',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -194,6 +223,30 @@ class QQuickAgeAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lifeLeft.SET
+  def _setM_lifeLeft(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAgeAffector::m_lifeLeft'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lifeLeft', value, int)
+    #  writes the data member int QQuickAgeAffector::m_lifeLeft
+    self.uglySide.call('ritual_set_17QQuickAgeAffector10m_lifeLeft', value)
+
+  @m_advancePosition.SET
+  def _setM_advancePosition(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAgeAffector::m_advancePosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_advancePosition', value, bool)
+    #  writes the data member bool QQuickAgeAffector::m_advancePosition
+    self.uglySide.call(
+        'ritual_set_17QQuickAgeAffector17m_advancePosition', value,
+    )
 
   @overload(int)
   def setLifeLeft(self, arg: int) -> None:

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class GridGeometry(CuteMixin, metaclass=MetaCute):
   'setVerticalLines', 'setHorizontalStep', 'setVerticalStep',
   'horizontalLinesChanged', 'verticalLinesChanged', 'horizontalStepChanged',
   'verticalStepChanged', 'updateData'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's GridGeometry that Python can read
+  are attributes, 4 in all: 'm_horLines', 'm_vertLines', 'm_horStep',
+  'm_vertStep'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,12 +145,53 @@ class GridGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's GridGeometry, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_horLines = Field()
+  m_vertLines = Field()
+  m_horStep = Field()
+  m_vertStep = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_horLines.GET
+  def _getM_horLines(self) -> int:
+    """
+    Reads Qt's data member 'int GridGeometry::m_horLines'.
+    """
+    #  reads the data member int GridGeometry::m_horLines
+    return self.uglySide.call('ritual_get_12GridGeometry10m_horLines')
+
+  @m_vertLines.GET
+  def _getM_vertLines(self) -> int:
+    """
+    Reads Qt's data member 'int GridGeometry::m_vertLines'.
+    """
+    #  reads the data member int GridGeometry::m_vertLines
+    return self.uglySide.call('ritual_get_12GridGeometry11m_vertLines')
+
+  @m_horStep.GET
+  def _getM_horStep(self) -> float:
+    """
+    Reads Qt's data member 'float GridGeometry::m_horStep'.
+    """
+    #  reads the data member float GridGeometry::m_horStep
+    return self.uglySide.call('ritual_get_12GridGeometry9m_horStep')
+
+  @m_vertStep.GET
+  def _getM_vertStep(self) -> float:
+    """
+    Reads Qt's data member 'float GridGeometry::m_vertStep'.
+    """
+    #  reads the data member float GridGeometry::m_vertStep
+    return self.uglySide.call('ritual_get_12GridGeometry10m_vertStep')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -205,6 +250,50 @@ class GridGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_horLines.SET
+  def _setM_horLines(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int GridGeometry::m_horLines'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_horLines', value, int)
+    #  writes the data member int GridGeometry::m_horLines
+    self.uglySide.call('ritual_set_12GridGeometry10m_horLines', value)
+
+  @m_vertLines.SET
+  def _setM_vertLines(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int GridGeometry::m_vertLines'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertLines', value, int)
+    #  writes the data member int GridGeometry::m_vertLines
+    self.uglySide.call('ritual_set_12GridGeometry11m_vertLines', value)
+
+  @m_horStep.SET
+  def _setM_horStep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float GridGeometry::m_horStep'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horStep', value, int, float)
+    #  writes the data member float GridGeometry::m_horStep
+    self.uglySide.call('ritual_set_12GridGeometry9m_horStep', value)
+
+  @m_vertStep.SET
+  def _setM_vertStep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float GridGeometry::m_vertStep'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_vertStep', value, int, float)
+    #  writes the data member float GridGeometry::m_vertStep
+    self.uglySide.call('ritual_set_12GridGeometry10m_vertStep', value)
 
   @overload(int)
   def setHorizontalLines(self, count: int) -> None:

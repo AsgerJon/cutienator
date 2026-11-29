@@ -8,6 +8,21 @@
     "ritual_ZN30QOpenGLVersionFunctionsBackendC1EP14QOpenGLContext": [
       "address", "address"
     ],
-    "ritual_ZN30QOpenGLVersionFunctionsBackendD1Ev": ["nothing", "address"]
+    "ritual_ZN30QOpenGLVersionFunctionsBackendD1Ev": ["nothing", "address"],
+    "ritual_ZN30QOpenGLVersionFunctionsBackendC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QOpenGLVersionFunctionsBackend7context": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVersionFunctionsBackend7context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QOpenGLVersionFunctionsBackend4refs": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVersionFunctionsBackend4refs": [
+      "nothing", "address", "address"
+    ]
   }
 }

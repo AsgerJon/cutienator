@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject
 
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickLayoutMirroringAttached(QObject):
@@ -40,7 +46,9 @@ class QQuickLayoutMirroringAttached(QObject):
   that Python can call so far, 7 names in all: 'metaObject', 'enabled',
   'setEnabled', 'resetEnabled', 'childrenInherit', 'enabledChanged',
   'childrenInheritChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickLayoutMirroringAttached that Python can read are attributes, 1 in
+  all: 'itemPrivate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +104,32 @@ class QQuickLayoutMirroringAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLayoutMirroringAttached, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  itemPrivate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemPrivate.GET
+  def _getItemPrivate(self) -> Optional[QQuickItemPrivate]:
+    """
+    Reads Qt's data member 'QQuickItemPrivate *
+    QQuickLayoutMirroringAttached::itemPrivate'.
+    """
+    #  reads the data member QQuickItemPrivate *
+    #      QQuickLayoutMirroringAttached::itemPrivate
+    address = self.uglySide.call(
+        'ritual_get_29QQuickLayoutMirroringAttached11itemPrivate',
+    )
+    from . import QQuickItemPrivate
+    return QQuickItemPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -152,6 +180,23 @@ class QQuickLayoutMirroringAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemPrivate.SET
+  def _setItemPrivate(self, value: QQuickItemPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickItemPrivate *
+    QQuickLayoutMirroringAttached::itemPrivate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemPrivate
+    if not isinstance(value, (QQuickItemPrivate, NoneType)):
+      raise TypeException('itemPrivate', value, QQuickItemPrivate, NoneType)
+    #  writes the data member QQuickItemPrivate *
+    #      QQuickLayoutMirroringAttached::itemPrivate
+    self.uglySide.call(
+        'ritual_set_29QQuickLayoutMirroringAttached11itemPrivate',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

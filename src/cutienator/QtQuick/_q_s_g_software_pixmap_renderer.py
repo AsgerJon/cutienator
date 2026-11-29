@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,6 +54,8 @@ class QSGSoftwarePixmapRenderer(QSGAbstractSoftwareRenderer):
   Every function of Qt's QSGSoftwarePixmapRenderer that has a ritual and that
   Python can call so far, 3 names in all: 'renderScene', 'render',
   'setProjectionRect'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSGSoftwarePixmapRenderer that Python can read are
+  attributes, 1 in all: 'm_projectionRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,6 +113,12 @@ class QSGSoftwarePixmapRenderer(QSGAbstractSoftwareRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwarePixmapRenderer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_projectionRect = Field()
 
   #  Virtual Variables
 
@@ -116,9 +126,42 @@ class QSGSoftwarePixmapRenderer(QSGAbstractSoftwareRenderer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_projectionRect.GET
+  def _getM_projectionRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QSGSoftwarePixmapRenderer::m_projectionRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGSoftwarePixmapRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QSGSoftwarePixmapRenderer::m_projectionRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGSoftwarePixmapRenderer16m_projectionRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_projectionRect.SET
+  def _setM_projectionRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QSGSoftwarePixmapRenderer::m_projectionRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_projectionRect', value, QRect)
+    #  writes the data member QRect
+    #      QSGSoftwarePixmapRenderer::m_projectionRect
+    self.uglySide.call(
+        'ritual_set_25QSGSoftwarePixmapRenderer16m_projectionRect',
+        self._valueOf(value),
+    )
 
   @overload(QRect)
   def setProjectionRect(self, projectionRect: QRect) -> None:

@@ -520,3 +520,30 @@ void ritual_drop_QQmlScriptBlob__QQmlRefPointer_QQmlScriptData(
     QQmlRefPointer<QQmlScriptData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<ScriptReference> QQmlScriptBlob::m_scripts
+extern "C" Q_DECL_EXPORT
+QList<QQmlScriptBlob::ScriptReference> *ritual_get_14QQmlScriptBlob9m_scripts(
+    QQmlScriptBlob *self) {
+  return &self->m_scripts;
+}
+
+//  writes the data member QList<ScriptReference> QQmlScriptBlob::m_scripts
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlScriptBlob9m_scripts(
+    QQmlScriptBlob *self,
+    const QList<QQmlScriptBlob::ScriptReference> *value) {
+  self->m_scripts = *value;
+}
+
+//  reads the data member const bool QQmlScriptBlob::m_isModule
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQmlScriptBlob10m_isModule(QQmlScriptBlob *self) {
+  return self->m_isModule;
+}

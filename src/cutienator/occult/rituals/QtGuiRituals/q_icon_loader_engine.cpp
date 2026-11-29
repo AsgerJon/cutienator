@@ -674,3 +674,33 @@ QString *ritual_own_ZNK17QIconLoaderEngine3keyEv(
 #endif  // !defined(QT_NO_ICON)
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+
+//  reads the data member QString QIconLoaderEngine::m_iconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QIconLoaderEngine10m_iconName(
+    QIconLoaderEngine *self) {
+  return new QString(self->m_iconName);
+}
+
+//  writes the data member QString QIconLoaderEngine::m_iconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QIconLoaderEngine10m_iconName(
+    QIconLoaderEngine *self,
+    const QString *value) {
+  self->m_iconName = *value;
+}
+
+//  reads the data member QThemeIconInfo QIconLoaderEngine::m_info
+extern "C" Q_DECL_EXPORT
+QThemeIconInfo *ritual_get_17QIconLoaderEngine6m_info(
+    QIconLoaderEngine *self) {
+  return &self->m_info;
+}
+
+#endif  // !defined(QT_NO_ICON)

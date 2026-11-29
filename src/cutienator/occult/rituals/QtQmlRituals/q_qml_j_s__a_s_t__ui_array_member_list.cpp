@@ -283,3 +283,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17UiArrayMemberList18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiArrayMemberList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiArrayMemberList *
+//      QQmlJS::AST::UiArrayMemberList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiArrayMemberList *ritual_get_6QQmlJS3AST17UiArrayMemberList4next(
+    QQmlJS::AST::UiArrayMemberList *self) {
+  return self->next;
+}
+
+//  writes the data member UiArrayMemberList *
+//      QQmlJS::AST::UiArrayMemberList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiArrayMemberList4next(
+    QQmlJS::AST::UiArrayMemberList *self,
+    QQmlJS::AST::UiArrayMemberList *value) {
+  self->next = value;
+}
+
+//  reads the data member UiObjectMember *
+//      QQmlJS::AST::UiArrayMemberList::member
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiObjectMember *ritual_get_6QQmlJS3AST17UiArrayMemberList6member(
+    QQmlJS::AST::UiArrayMemberList *self) {
+  return self->member;
+}
+
+//  writes the data member UiObjectMember *
+//      QQmlJS::AST::UiArrayMemberList::member
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiArrayMemberList6member(
+    QQmlJS::AST::UiArrayMemberList *self,
+    QQmlJS::AST::UiObjectMember *value) {
+  self->member = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiArrayMemberList::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiArrayMemberList10commaToken(
+    QQmlJS::AST::UiArrayMemberList *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiArrayMemberList::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiArrayMemberList10commaToken(
+    QQmlJS::AST::UiArrayMemberList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}

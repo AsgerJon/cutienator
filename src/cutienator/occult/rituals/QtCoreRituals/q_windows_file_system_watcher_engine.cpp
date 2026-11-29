@@ -253,3 +253,46 @@ bool ritual_take_QWindowsFileSystemWatcherEngine(
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QWindowsFileSystemWatcherEngineThread *>
+//      QWindowsFileSystemWatcherEngine::threads
+extern "C" Q_DECL_EXPORT
+QList<QWindowsFileSystemWatcherEngineThread *> *ritual_get_31QWindowsFileSystemWatcherEngine7threads(
+    QWindowsFileSystemWatcherEngine *self) {
+  return &self->threads;
+}
+
+//  writes the data member QList<QWindowsFileSystemWatcherEngineThread *>
+//      QWindowsFileSystemWatcherEngine::threads
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QWindowsFileSystemWatcherEngine7threads(
+    QWindowsFileSystemWatcherEngine *self,
+    const QList<QWindowsFileSystemWatcherEngineThread *> *value) {
+  self->threads = *value;
+}
+
+//  reads the data member QWindowsRemovableDriveListener *
+//      QWindowsFileSystemWatcherEngine::m_driveListener
+extern "C" Q_DECL_EXPORT
+QWindowsRemovableDriveListener *ritual_get_31QWindowsFileSystemWatcherEngine15m_driveListener(
+    QWindowsFileSystemWatcherEngine *self) {
+  return self->m_driveListener;
+}
+
+//  writes the data member QWindowsRemovableDriveListener *
+//      QWindowsFileSystemWatcherEngine::m_driveListener
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QWindowsFileSystemWatcherEngine15m_driveListener(
+    QWindowsFileSystemWatcherEngine *self,
+    QWindowsRemovableDriveListener *value) {
+  self->m_driveListener = value;
+}
+
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

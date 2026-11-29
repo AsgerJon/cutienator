@@ -657,3 +657,30 @@ QFutureInterfaceBase *ritual_ZN20QFutureInterfaceBase3getI7QStringEES_RK7QFuture
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  reads the data member QFutureInterfaceBasePrivate *
+//      QFutureInterfaceBase::d
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate *ritual_get_20QFutureInterfaceBase1d(
+    QFutureInterfaceBase *self) {
+  return self->d;
+}
+
+//  writes the data member QFutureInterfaceBasePrivate *
+//      QFutureInterfaceBase::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFutureInterfaceBase1d(
+    QFutureInterfaceBase *self,
+    QFutureInterfaceBasePrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

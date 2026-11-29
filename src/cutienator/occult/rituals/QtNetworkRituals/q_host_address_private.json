@@ -22,6 +22,20 @@
     "ritual_ZN19QHostAddressPrivate8classifyERK12QHostAddress": [
       "int", "address"
     ],
-    "ritual_ZN19QHostAddressPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QHostAddressPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QHostAddressPrivateC1Ev": ["address"],
+    "ritual_ZN19QHostAddressPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QHostAddressPrivate7scopeId": ["text", "address"],
+    "ritual_set_19QHostAddressPrivate7scopeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QHostAddressPrivate1a": ["unsigned int", "address"],
+    "ritual_set_19QHostAddressPrivate1a": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QHostAddressPrivate8protocol": ["signed char", "address"],
+    "ritual_set_19QHostAddressPrivate8protocol": [
+      "nothing", "address", "signed char"
+    ]
   }
 }

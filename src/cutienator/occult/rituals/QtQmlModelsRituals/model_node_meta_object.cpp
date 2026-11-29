@@ -45,3 +45,72 @@ void ritual_ZN19ModelNodeMetaObject15propertyWrittenEi(
 }
 
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  reads the data member bool ModelNodeMetaObject::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19ModelNodeMetaObject9m_enabled(ModelNodeMetaObject *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool ModelNodeMetaObject::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19ModelNodeMetaObject9m_enabled(
+    ModelNodeMetaObject *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QQmlListModel * ModelNodeMetaObject::m_model
+extern "C" Q_DECL_EXPORT
+QQmlListModel *ritual_get_19ModelNodeMetaObject7m_model(
+    ModelNodeMetaObject *self) {
+  return self->m_model;
+}
+
+//  writes the data member QQmlListModel * ModelNodeMetaObject::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_19ModelNodeMetaObject7m_model(
+    ModelNodeMetaObject *self,
+    QQmlListModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member int ModelNodeMetaObject::m_elementIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_19ModelNodeMetaObject14m_elementIndex(
+    ModelNodeMetaObject *self) {
+  return self->m_elementIndex;
+}
+
+//  writes the data member int ModelNodeMetaObject::m_elementIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19ModelNodeMetaObject14m_elementIndex(
+    ModelNodeMetaObject *self,
+    int value) {
+  self->m_elementIndex = value;
+}
+
+//  reads the data member bool ModelNodeMetaObject::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19ModelNodeMetaObject13m_initialized(
+    ModelNodeMetaObject *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool ModelNodeMetaObject::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_19ModelNodeMetaObject13m_initialized(
+    ModelNodeMetaObject *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

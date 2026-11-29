@@ -5,6 +5,62 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QCDebugCountersD1Ev": ["nothing", "address"]
+    "ritual_ZN15QCDebugCountersD1Ev": ["nothing", "address"],
+    "ritual_ZN15QCDebugCountersC1Ev": ["address"],
+    "ritual_ZN15QCDebugCountersC1ERKS_": ["address", "address"],
+    "ritual_get_15QCDebugCounters17fillDrawCallCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters17fillDrawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters19strokeDrawCallCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters19strokeDrawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters17textDrawCallCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters17textDrawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters17fillTriangleCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters17fillTriangleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters19strokeTriangleCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters19strokeTriangleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters17textTriangleCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters17textTriangleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters13drawCallCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters13drawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters13triangleCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters13triangleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters16imageMemoryUsage": [
+      "long long", "address"
+    ],
+    "ritual_set_15QCDebugCounters16imageMemoryUsage": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_15QCDebugCounters10imageCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters10imageCount": ["nothing", "address", "int"],
+    "ritual_get_15QCDebugCounters14pathGroupCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters14pathGroupCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters18cachedSubpathCount": ["int", "address"],
+    "ritual_set_15QCDebugCounters18cachedSubpathCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QCDebugCounters24cachedPathVertexDataSize": [
+      "int", "address"
+    ],
+    "ritual_set_15QCDebugCounters24cachedPathVertexDataSize": [
+      "nothing", "address", "int"
+    ]
   }
 }

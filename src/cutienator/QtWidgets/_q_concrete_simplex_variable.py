@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QSimplexVariable
 
 
@@ -33,8 +37,8 @@ class QConcreteSimplexVariable(QSimplexVariable):
   What exists
   -----------
 
-  No function of Qt's QConcreteSimplexVariable yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QConcreteSimplexVariable yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +102,59 @@ class QConcreteSimplexVariable(QSimplexVariable):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QConcreteSimplexVariable:
+    """
+    Gives a new QConcreteSimplexVariable made by Qt's copy constructor: a C++
+    QConcreteSimplexVariable of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QConcreteSimplexVariable(self)
+
+  def __deepcopy__(self, memo: dict) -> QConcreteSimplexVariable:
+    """As '__copy__': C++ copies a QConcreteSimplexVariable whole."""
+    return QConcreteSimplexVariable(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QConcreteSimplexVariable::QConcreteSimplexVariable()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qconcretesimplexvariable.html
+    """
+    #  QConcreteSimplexVariable::QConcreteSimplexVariable()
+    self._noteCreation(QConcreteSimplexVariable, lambda: Rituals.call(
+        'ritual_ZN24QConcreteSimplexVariableC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QConcreteSimplexVariable) -> None:
+    """
+    Notes what was given, for Qt's
+    'QConcreteSimplexVariable::QConcreteSimplexVariable(const
+    QConcreteSimplexVariable &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qconcretesimplexvariable.html
+
+    Parameters
+    ----------
+
+    other : QConcreteSimplexVariable
+      Passed on as a value: Qt reads the C++ QConcreteSimplexVariable, which
+      stays Python's own.
+    """
+    #  QConcreteSimplexVariable::QConcreteSimplexVariable(const
+    #      QConcreteSimplexVariable &other)
+    self._noteCreation(QConcreteSimplexVariable, lambda: Rituals.call(
+        'ritual_ZN24QConcreteSimplexVariableC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

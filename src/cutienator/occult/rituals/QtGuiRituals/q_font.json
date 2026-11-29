@@ -142,6 +142,8 @@
     "ritual_ZlsR11QDataStreamRK5QFont": ["address", "address", "address"],
     "ritual_ZrsR11QDataStreamR5QFont": ["address", "address", "address"],
     "ritual_Zls6QDebugRK5QFont": ["address", "address", "address"],
-    "ritual_drop_QFont__QList_QFont_Tag": ["nothing", "address"]
+    "ritual_drop_QFont__QList_QFont_Tag": ["nothing", "address"],
+    "ritual_get_5QFont12resolve_mask": ["unsigned int", "address"],
+    "ritual_set_5QFont12resolve_mask": ["nothing", "address", "unsigned int"]
   }
 }

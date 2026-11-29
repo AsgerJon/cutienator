@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QtProtobuf, QAbstractProtobufSerializer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,7 +39,9 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QProtobufSerializerPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'clearError'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QProtobufSerializerPrivate that Python can
+  read are attributes, 3 in all: 'lastError', 'lastErrorString',
+  'preserveUnknownFields'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -76,9 +85,11 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's
-    QProtobufSerializerPrivate::ProtobufSerializationHandler yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    QProtobufSerializerPrivate::ProtobufSerializationHandler yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QProtobufSerializerPrivate::ProtobufSerializationHandler that Python can
+    read are attributes, 2 in all: 'metaType', 'wireType'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -87,6 +98,15 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
       ~ProtobufSerializationHandler()': the destructor: Python removes its
       C++ QProtobufSerializerPrivate::ProtobufSerializationHandler by it, and
       has no other use for it.
+    - Qt's 'reads the data member Serializer
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::serializer':
+      gives a type Python has no way to take yet.
+    - Qt's 'reads the data member Deserializer
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      deserializer': gives a type Python has no way to take yet.
+    - Qt's 'reads the data member ProtobufFieldPresenceChecker::Function
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::isPresent':
+      gives a type Python has no way to take yet.
 
     What to expect
     --------------
@@ -129,6 +149,15 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QProtobufSerializerPrivate::ProtobufSerializationHandler, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    metaType = Field()
+    wireType = Field()
 
     #  Virtual Variables
 
@@ -136,9 +165,80 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @metaType.GET
+    def _getMetaType(self) -> QMetaType:
+      """
+      Reads Qt's data member 'QMetaType
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::metaType' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QProtobufSerializerPrivate::ProtobufSerializationHandler. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QMetaType
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      metaType
+      address = self.uglySide.call(
+          'ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler8metaType',
+      )
+      from ..QtCore import QMetaType
+      return QMetaType._cuteInside(address, self)
+
+    @wireType.GET
+    def _getWireType(self) -> QtProtobuf.WireTypes:
+      """
+      Reads Qt's data member 'QtProtobuf::WireTypes
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::wireType'.
+      """
+      #  reads the data member QtProtobuf::WireTypes
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      wireType
+      return QtProtobuf.WireTypes(self.uglySide.call(
+          'ritual_get_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler8wireType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @metaType.SET
+    def _setMetaType(self, value: QMetaType) -> None:
+      """
+      Writes Qt's data member 'QMetaType
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::metaType'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QMetaType
+      if not isinstance(value, QMetaType):
+        raise TypeException('metaType', value, QMetaType)
+      #  writes the data member QMetaType
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      metaType
+      self.uglySide.call(
+          'ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler8metaType',
+          self._valueOf(value),
+      )
+
+    @wireType.SET
+    def _setWireType(self, value: QtProtobuf.WireTypes) -> None:
+      """
+      Writes Qt's data member 'QtProtobuf::WireTypes
+      QProtobufSerializerPrivate::ProtobufSerializationHandler::wireType'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtProtobuf.WireTypes):
+        raise TypeException('wireType', value, QtProtobuf.WireTypes)
+      #  writes the data member QtProtobuf::WireTypes
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      wireType
+      self.uglySide.call(
+          'ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHa'
+          'ndler8wireType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,9 +248,73 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ProtobufSerializationHandler:
+      """
+      Gives a new QProtobufSerializerPrivate::ProtobufSerializationHandler
+      made by Qt's copy constructor: a C++
+      QProtobufSerializerPrivate::ProtobufSerializationHandler of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QProtobufSerializerPrivate.ProtobufSerializationHandler(self)
+
+    def __deepcopy__(self, memo: dict) -> ProtobufSerializationHandler:
+      """As '__copy__': C++ copies a QProtobufSerializerPrivate::ProtobufSerializationHandler whole."""
+      return QProtobufSerializerPrivate.ProtobufSerializationHandler(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      ProtobufSerializationHandler()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprotobufserializerprivate-protobufserializationhandler.html
+      """
+      #  QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      ProtobufSerializationHandler()
+      self._noteCreation(
+          QProtobufSerializerPrivate.ProtobufSerializationHandler, lambda: Rituals.call(
+              'ritual_ZN26QProtobufSerializerPrivate28ProtobufSerialization'
+              'HandlerC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QProtobufSerializerPrivate.ProtobufSerializationHandler,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      ProtobufSerializationHandler(const
+      QProtobufSerializerPrivate::ProtobufSerializationHandler &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprotobufserializerprivate-protobufserializationhandler.html
+
+      Parameters
+      ----------
+
+      other : QProtobufSerializerPrivate.ProtobufSerializationHandler
+        Passed on as a value: Qt reads the C++
+        QProtobufSerializerPrivate::ProtobufSerializationHandler, which stays
+        Python's own.
+      """
+      #  QProtobufSerializerPrivate::ProtobufSerializationHandler::
+      #      ProtobufSerializationHandler(const
+      #      QProtobufSerializerPrivate::ProtobufSerializationHandler &other)
+      self._noteCreation(
+          QProtobufSerializerPrivate.ProtobufSerializationHandler, lambda: Rituals.call(
+              'ritual_ZN26QProtobufSerializerPrivate28ProtobufSerialization'
+              'HandlerC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +353,14 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProtobufSerializerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lastError = Field()
+  lastErrorString = Field()
+  preserveUnknownFields = Field()
 
   #  Virtual Variables
 
@@ -196,9 +368,92 @@ class QProtobufSerializerPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lastError.GET
+  def _getLastError(self) -> QAbstractProtobufSerializer.Error:
+    """
+    Reads Qt's data member 'QAbstractProtobufSerializer::Error
+    QProtobufSerializerPrivate::lastError'.
+    """
+    #  reads the data member QAbstractProtobufSerializer::Error
+    #      QProtobufSerializerPrivate::lastError
+    return QAbstractProtobufSerializer.Error(self.uglySide.call(
+        'ritual_get_26QProtobufSerializerPrivate9lastError',
+    ))
+
+  @lastErrorString.GET
+  def _getLastErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QProtobufSerializerPrivate::lastErrorString'.
+    """
+    #  reads the data member QString
+    #      QProtobufSerializerPrivate::lastErrorString
+    return self.uglySide.call(
+        'ritual_get_26QProtobufSerializerPrivate15lastErrorString',
+    )
+
+  @preserveUnknownFields.GET
+  def _getPreserveUnknownFields(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QProtobufSerializerPrivate::preserveUnknownFields'.
+    """
+    #  reads the data member bool
+    #      QProtobufSerializerPrivate::preserveUnknownFields
+    return self.uglySide.call(
+        'ritual_get_26QProtobufSerializerPrivate21preserveUnknownFields',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lastError.SET
+  def _setLastError(self, value: QAbstractProtobufSerializer.Error) -> None:
+    """
+    Writes Qt's data member 'QAbstractProtobufSerializer::Error
+    QProtobufSerializerPrivate::lastError'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractProtobufSerializer.Error):
+      raise TypeException(
+          'lastError', value, QAbstractProtobufSerializer.Error)
+    #  writes the data member QAbstractProtobufSerializer::Error
+    #      QProtobufSerializerPrivate::lastError
+    self.uglySide.call(
+        'ritual_set_26QProtobufSerializerPrivate9lastError', value.value,
+    )
+
+  @lastErrorString.SET
+  def _setLastErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QProtobufSerializerPrivate::lastErrorString'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('lastErrorString', value, str)
+    #  writes the data member QString
+    #      QProtobufSerializerPrivate::lastErrorString
+    self.uglySide.call(
+        'ritual_set_26QProtobufSerializerPrivate15lastErrorString', value,
+    )
+
+  @preserveUnknownFields.SET
+  def _setPreserveUnknownFields(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QProtobufSerializerPrivate::preserveUnknownFields'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('preserveUnknownFields', value, bool)
+    #  writes the data member bool
+    #      QProtobufSerializerPrivate::preserveUnknownFields
+    self.uglySide.call(
+        'ritual_set_26QProtobufSerializerPrivate21preserveUnknownFields',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,6 +31,24 @@
     ],
     "ritual_own_ZN32QQuickShapeGenericStrokeFillNode10preprocessEv": [
       "nothing", "address"
+    ],
+    "ritual_get_32QQuickShapeGenericStrokeFillNode10m_gradient": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickShapeGenericStrokeFillNode10m_gradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickShapeGenericStrokeFillNode21m_fillTextureProvider": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickShapeGenericStrokeFillNode21m_fillTextureProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickShapeGenericStrokeFillNode15m_fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickShapeGenericStrokeFillNode15m_fillTransform": [
+      "nothing", "address", "address"
     ]
   }
 }

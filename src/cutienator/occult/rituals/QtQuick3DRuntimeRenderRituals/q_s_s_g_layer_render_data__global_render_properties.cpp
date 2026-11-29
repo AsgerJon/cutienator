@@ -13,3 +13,72 @@ void ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesD1Ev(
     QSSGLayerRenderData::GlobalRenderProperties *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGLayerRenderData::GlobalRenderProperties::GlobalRenderProperties()
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::GlobalRenderProperties *ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev() {
+  return new QSSGLayerRenderData::GlobalRenderProperties();
+}
+
+//  QSSGLayerRenderData::GlobalRenderProperties::GlobalRenderProperties(const
+//      QSSGLayerRenderData::GlobalRenderProperties &other)
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderData::GlobalRenderProperties *ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1ERKS0_(
+    const QSSGLayerRenderData::GlobalRenderProperties *other) {
+  return new QSSGLayerRenderData::GlobalRenderProperties(*other);
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::GlobalRenderProperties::isYUpInFramebuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData22GlobalRenderProperties18isYUpInFramebuffer(
+    QSSGLayerRenderData::GlobalRenderProperties *self) {
+  return self->isYUpInFramebuffer;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::GlobalRenderProperties::isYUpInFramebuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData22GlobalRenderProperties18isYUpInFramebuffer(
+    QSSGLayerRenderData::GlobalRenderProperties *self,
+    bool value) {
+  self->isYUpInFramebuffer = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::GlobalRenderProperties::isYUpInNDC
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData22GlobalRenderProperties10isYUpInNDC(
+    QSSGLayerRenderData::GlobalRenderProperties *self) {
+  return self->isYUpInNDC;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::GlobalRenderProperties::isYUpInNDC
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData22GlobalRenderProperties10isYUpInNDC(
+    QSSGLayerRenderData::GlobalRenderProperties *self,
+    bool value) {
+  self->isYUpInNDC = value;
+}
+
+//  reads the data member bool
+//      QSSGLayerRenderData::GlobalRenderProperties::isClipDepthZeroToOne
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QSSGLayerRenderData22GlobalRenderProperties20isClipDepthZeroToOne(
+    QSSGLayerRenderData::GlobalRenderProperties *self) {
+  return self->isClipDepthZeroToOne;
+}
+
+//  writes the data member bool
+//      QSSGLayerRenderData::GlobalRenderProperties::isClipDepthZeroToOne
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGLayerRenderData22GlobalRenderProperties20isClipDepthZeroToOne(
+    QSSGLayerRenderData::GlobalRenderProperties *self,
+    bool value) {
+  self->isClipDepthZeroToOne = value;
+}

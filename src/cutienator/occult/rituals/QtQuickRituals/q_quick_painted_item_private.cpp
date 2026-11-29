@@ -344,3 +344,182 @@ bool ritual_take_QQuickPaintedItemPrivate(
     void *call) {
   return static_cast<CuteQQuickPaintedItemPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qrect.h>
+
+//  reads the data member QSize QQuickPaintedItemPrivate::contentsSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_24QQuickPaintedItemPrivate12contentsSize(
+    QQuickPaintedItemPrivate *self) {
+  return &self->contentsSize;
+}
+
+//  writes the data member QSize QQuickPaintedItemPrivate::contentsSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate12contentsSize(
+    QQuickPaintedItemPrivate *self,
+    const QSize *value) {
+  self->contentsSize = *value;
+}
+
+//  reads the data member qreal QQuickPaintedItemPrivate::contentsScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickPaintedItemPrivate13contentsScale(
+    QQuickPaintedItemPrivate *self) {
+  return self->contentsScale;
+}
+
+//  writes the data member qreal QQuickPaintedItemPrivate::contentsScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate13contentsScale(
+    QQuickPaintedItemPrivate *self,
+    qreal value) {
+  self->contentsScale = value;
+}
+
+//  reads the data member QColor QQuickPaintedItemPrivate::fillColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QQuickPaintedItemPrivate9fillColor(
+    QQuickPaintedItemPrivate *self) {
+  return &self->fillColor;
+}
+
+//  writes the data member QColor QQuickPaintedItemPrivate::fillColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate9fillColor(
+    QQuickPaintedItemPrivate *self,
+    const QColor *value) {
+  self->fillColor = *value;
+}
+
+//  reads the data member QQuickPaintedItem::RenderTarget
+//      QQuickPaintedItemPrivate::renderTarget
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItem::RenderTarget ritual_get_24QQuickPaintedItemPrivate12renderTarget(
+    QQuickPaintedItemPrivate *self) {
+  return self->renderTarget;
+}
+
+//  writes the data member QQuickPaintedItem::RenderTarget
+//      QQuickPaintedItemPrivate::renderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate12renderTarget(
+    QQuickPaintedItemPrivate *self,
+    QQuickPaintedItem::RenderTarget value) {
+  self->renderTarget = value;
+}
+
+//  reads the data member QQuickPaintedItem::PerformanceHints
+//      QQuickPaintedItemPrivate::performanceHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickPaintedItemPrivate16performanceHints(
+    QQuickPaintedItemPrivate *self) {
+  return static_cast<int>(self->performanceHints.toInt());
+}
+
+//  writes the data member QQuickPaintedItem::PerformanceHints
+//      QQuickPaintedItemPrivate::performanceHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate16performanceHints(
+    QQuickPaintedItemPrivate *self,
+    int value) {
+  self->performanceHints = QFlags<QQuickPaintedItem::PerformanceHint>::fromInt(value);
+}
+
+//  reads the data member QSize QQuickPaintedItemPrivate::textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_24QQuickPaintedItemPrivate11textureSize(
+    QQuickPaintedItemPrivate *self) {
+  return &self->textureSize;
+}
+
+//  writes the data member QSize QQuickPaintedItemPrivate::textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate11textureSize(
+    QQuickPaintedItemPrivate *self,
+    const QSize *value) {
+  self->textureSize = *value;
+}
+
+//  reads the data member QRect QQuickPaintedItemPrivate::dirtyRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_24QQuickPaintedItemPrivate9dirtyRect(
+    QQuickPaintedItemPrivate *self) {
+  return &self->dirtyRect;
+}
+
+//  writes the data member QRect QQuickPaintedItemPrivate::dirtyRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate9dirtyRect(
+    QQuickPaintedItemPrivate *self,
+    const QRect *value) {
+  self->dirtyRect = *value;
+}
+
+//  reads the data member bool QQuickPaintedItemPrivate::opaquePainting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickPaintedItemPrivate14opaquePainting(
+    QQuickPaintedItemPrivate *self) {
+  return self->opaquePainting;
+}
+
+//  writes the data member bool QQuickPaintedItemPrivate::opaquePainting
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate14opaquePainting(
+    QQuickPaintedItemPrivate *self,
+    bool value) {
+  self->opaquePainting = value;
+}
+
+//  reads the data member bool QQuickPaintedItemPrivate::mipmap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickPaintedItemPrivate6mipmap(
+    QQuickPaintedItemPrivate *self) {
+  return self->mipmap;
+}
+
+//  writes the data member bool QQuickPaintedItemPrivate::mipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate6mipmap(
+    QQuickPaintedItemPrivate *self,
+    bool value) {
+  self->mipmap = value;
+}
+
+//  reads the data member QQuickPaintedItemTextureProvider *
+//      QQuickPaintedItemPrivate::textureProvider
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItemTextureProvider *ritual_get_24QQuickPaintedItemPrivate15textureProvider(
+    QQuickPaintedItemPrivate *self) {
+  return self->textureProvider;
+}
+
+//  writes the data member QQuickPaintedItemTextureProvider *
+//      QQuickPaintedItemPrivate::textureProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate15textureProvider(
+    QQuickPaintedItemPrivate *self,
+    QQuickPaintedItemTextureProvider *value) {
+  self->textureProvider = value;
+}
+
+//  reads the data member QSGPainterNode * QQuickPaintedItemPrivate::node
+extern "C" Q_DECL_EXPORT
+QSGPainterNode *ritual_get_24QQuickPaintedItemPrivate4node(
+    QQuickPaintedItemPrivate *self) {
+  return self->node;
+}
+
+//  writes the data member QSGPainterNode * QQuickPaintedItemPrivate::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPaintedItemPrivate4node(
+    QQuickPaintedItemPrivate *self,
+    QSGPainterNode *value) {
+  self->node = value;
+}

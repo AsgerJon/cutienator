@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'addRect', 'addQuad', 'addVertex',
   'addPath', 'clear', 'data', 'stopCount', 'boundingRect', 'vertexCount',
   'lineToArray', 'addClosingLine', 'addCentroid'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QOpenGL2PEXVertexArray
+  that Python can read are attributes, 5 in all: 'maxX', 'maxY', 'minX',
+  'minY', 'boundingRectDirty'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -86,12 +90,64 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGL2PEXVertexArray, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  maxX = Field()
+  maxY = Field()
+  minX = Field()
+  minY = Field()
+  boundingRectDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maxX.GET
+  def _getMaxX(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGL2PEXVertexArray::maxX'.
+    """
+    #  reads the data member GLfloat QOpenGL2PEXVertexArray::maxX
+    return self.uglySide.call('ritual_get_22QOpenGL2PEXVertexArray4maxX')
+
+  @maxY.GET
+  def _getMaxY(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGL2PEXVertexArray::maxY'.
+    """
+    #  reads the data member GLfloat QOpenGL2PEXVertexArray::maxY
+    return self.uglySide.call('ritual_get_22QOpenGL2PEXVertexArray4maxY')
+
+  @minX.GET
+  def _getMinX(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGL2PEXVertexArray::minX'.
+    """
+    #  reads the data member GLfloat QOpenGL2PEXVertexArray::minX
+    return self.uglySide.call('ritual_get_22QOpenGL2PEXVertexArray4minX')
+
+  @minY.GET
+  def _getMinY(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGL2PEXVertexArray::minY'.
+    """
+    #  reads the data member GLfloat QOpenGL2PEXVertexArray::minY
+    return self.uglySide.call('ritual_get_22QOpenGL2PEXVertexArray4minY')
+
+  @boundingRectDirty.GET
+  def _getBoundingRectDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGL2PEXVertexArray::boundingRectDirty'.
+    """
+    #  reads the data member bool QOpenGL2PEXVertexArray::boundingRectDirty
+    return self.uglySide.call(
+        'ritual_get_22QOpenGL2PEXVertexArray17boundingRectDirty',
+    )
 
   def stopCount(self) -> int:
     """
@@ -140,6 +196,63 @@ class QOpenGL2PEXVertexArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maxX.SET
+  def _setMaxX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGL2PEXVertexArray::maxX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxX', value, int, float)
+    #  writes the data member GLfloat QOpenGL2PEXVertexArray::maxX
+    self.uglySide.call('ritual_set_22QOpenGL2PEXVertexArray4maxX', value)
+
+  @maxY.SET
+  def _setMaxY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGL2PEXVertexArray::maxY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxY', value, int, float)
+    #  writes the data member GLfloat QOpenGL2PEXVertexArray::maxY
+    self.uglySide.call('ritual_set_22QOpenGL2PEXVertexArray4maxY', value)
+
+  @minX.SET
+  def _setMinX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGL2PEXVertexArray::minX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minX', value, int, float)
+    #  writes the data member GLfloat QOpenGL2PEXVertexArray::minX
+    self.uglySide.call('ritual_set_22QOpenGL2PEXVertexArray4minX', value)
+
+  @minY.SET
+  def _setMinY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGL2PEXVertexArray::minY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minY', value, int, float)
+    #  writes the data member GLfloat QOpenGL2PEXVertexArray::minY
+    self.uglySide.call('ritual_set_22QOpenGL2PEXVertexArray4minY', value)
+
+  @boundingRectDirty.SET
+  def _setBoundingRectDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpenGL2PEXVertexArray::boundingRectDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('boundingRectDirty', value, bool)
+    #  writes the data member bool QOpenGL2PEXVertexArray::boundingRectDirty
+    self.uglySide.call(
+        'ritual_set_22QOpenGL2PEXVertexArray17boundingRectDirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

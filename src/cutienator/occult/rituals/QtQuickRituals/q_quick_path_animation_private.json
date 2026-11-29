@@ -12,6 +12,48 @@
     "ritual_ZN26QQuickPathAnimationPrivateC1Ev": ["address"],
     "ritual_take_QQuickPathAnimationPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate4path": ["address", "address"],
+    "ritual_set_26QQuickPathAnimationPrivate4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate6target": ["address", "address"],
+    "ritual_set_26QQuickPathAnimationPrivate6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate11orientation": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationPrivate11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate11anchorPoint": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationPrivate11anchorPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate13entryDuration": [
+      "double", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationPrivate13entryDuration": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate12exitDuration": [
+      "double", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationPrivate12exitDuration": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate8duration": ["int", "address"],
+    "ritual_set_26QQuickPathAnimationPrivate8duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickPathAnimationPrivate11easingCurve": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationPrivate11easingCurve": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -116,3 +116,49 @@ void ritual_drop_Qt3DRender_RayCasting_QCollisionQueryResult__std_vector_Qt3DCor
     std::vector<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DRender::RayCasting::QCollisionQueryResult>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::RayCasting::QCollisionQueryResult> *ritual_list_make_Qt3DRender__RayCasting__QCollisionQueryResult() {
+  return new QList<Qt3DRender::RayCasting::QCollisionQueryResult>();
+}
+
+//  void QList<Qt3DRender::RayCasting::QCollisionQueryResult>::append(const
+//      Qt3DRender::RayCasting::QCollisionQueryResult &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__RayCasting__QCollisionQueryResult(
+    QList<Qt3DRender::RayCasting::QCollisionQueryResult> *self,
+    const Qt3DRender::RayCasting::QCollisionQueryResult *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DRender::RayCasting::QCollisionQueryResult>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__RayCasting__QCollisionQueryResult(
+    const QList<Qt3DRender::RayCasting::QCollisionQueryResult> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::RayCasting::QCollisionQueryResult
+//      &QList<Qt3DRender::RayCasting::QCollisionQueryResult>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::RayCasting::QCollisionQueryResult *ritual_list_at_Qt3DRender__RayCasting__QCollisionQueryResult(
+    const QList<Qt3DRender::RayCasting::QCollisionQueryResult> *self,
+    long long index) {
+  return new Qt3DRender::RayCasting::QCollisionQueryResult(self->at(index));
+}
+
+//  QList<Qt3DRender::RayCasting::QCollisionQueryResult>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__RayCasting__QCollisionQueryResult(
+    QList<Qt3DRender::RayCasting::QCollisionQueryResult> *self) {
+  delete self;
+}

@@ -171,6 +171,20 @@
     ],
     "ritual_ZN19QQuickPathRectangle22emitCornerBevelChangedEN2Qt6CornerE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuickPathRectangle6_width": ["double", "address"],
+    "ritual_set_19QQuickPathRectangle6_width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickPathRectangle7_height": ["double", "address"],
+    "ritual_set_19QQuickPathRectangle7_height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickPathRectangle17_strokeAdjustment": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickPathRectangle17_strokeAdjustment": [
+      "nothing", "address", "double"
     ]
   }
 }

@@ -5,6 +5,16 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16evt_cmd_completeD1Ev": ["nothing", "address"]
+    "ritual_ZN16evt_cmd_completeD1Ev": ["nothing", "address"],
+    "ritual_ZN16evt_cmd_completeC1Ev": ["address"],
+    "ritual_ZN16evt_cmd_completeC1ERKS_": ["address", "address"],
+    "ritual_get_16evt_cmd_complete4ncmd": ["unsigned char", "address"],
+    "ritual_set_16evt_cmd_complete4ncmd": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_16evt_cmd_complete6opcode": ["unsigned short", "address"],
+    "ritual_set_16evt_cmd_complete6opcode": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

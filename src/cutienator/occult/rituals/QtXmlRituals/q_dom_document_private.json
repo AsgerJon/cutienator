@@ -25,6 +25,10 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZNK19QDomDocumentPrivate8nodeTypeEv": ["int", "address"],
-    "ritual_own_ZN19QDomDocumentPrivate5clearEv": ["nothing", "address"]
+    "ritual_own_ZN19QDomDocumentPrivate5clearEv": ["nothing", "address"],
+    "ritual_get_19QDomDocumentPrivate12nodeListTime": ["long", "address"],
+    "ritual_set_19QDomDocumentPrivate12nodeListTime": [
+      "nothing", "address", "long"
+    ]
   }
 }

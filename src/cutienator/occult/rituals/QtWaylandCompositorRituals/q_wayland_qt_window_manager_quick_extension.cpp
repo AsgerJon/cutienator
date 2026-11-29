@@ -102,3 +102,37 @@ void ritual_drop_QWaylandQtWindowManagerQuickExtension__QQmlListProperty_QObject
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QWaylandQtWindowManagerQuickExtension::QWaylandQtWindowManagerQuickExtens
+//      ion()
+extern "C" Q_DECL_EXPORT
+QWaylandQtWindowManagerQuickExtension *ritual_ZN37QWaylandQtWindowManagerQuickExtensionC1Ev() {
+  return new QWaylandQtWindowManagerQuickExtension();
+}
+
+//  reads the data member QList<QObject *>
+//      QWaylandQtWindowManagerQuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_37QWaylandQtWindowManagerQuickExtension9m_objects(
+    QWaylandQtWindowManagerQuickExtension *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QList<QObject *>
+//      QWaylandQtWindowManagerQuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QWaylandQtWindowManagerQuickExtension9m_objects(
+    QWaylandQtWindowManagerQuickExtension *self,
+    const QList<QObject *> *value) {
+  self->m_objects = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

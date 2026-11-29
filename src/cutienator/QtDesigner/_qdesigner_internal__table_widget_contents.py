@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,8 +57,11 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
   Every function of Qt's qdesigner_internal::TableWidgetContents that has a
   ritual and that Python can call so far, 8 names in all: 'clear',
   'fromTableWidget', 'applyToTableWidget', 'nonEmpty', 'defaultHeaderText',
-  'insertHeaderItem', '__eq__', '__ne__'. It can be made from Python, in 1
-  way; see '__init__'.
+  'insertHeaderItem', '__eq__', '__ne__'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::TableWidgetContents that Python can read are
+  attributes, 4 in all: 'm_columnCount', 'm_rowCount', 'm_horizontalHeader',
+  'm_verticalHeader'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -210,6 +215,16 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::TableWidgetContents, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_columnCount = Field()
+  m_rowCount = Field()
+  m_horizontalHeader = Field()
+  m_verticalHeader = Field()
 
   #  Virtual Variables
 
@@ -217,9 +232,143 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_columnCount.GET
+  def _getM_columnCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::TableWidgetContents::m_columnCount'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::TableWidgetContents::m_columnCount
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal19TableWidgetContents13m_columnCoun'
+        't',
+    )
+
+  @m_rowCount.GET
+  def _getM_rowCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::TableWidgetContents::m_rowCount'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::TableWidgetContents::m_rowCount
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal19TableWidgetContents10m_rowCount',
+    )
+
+  @m_horizontalHeader.GET
+  def _getM_horizontalHeader(self) -> qdesigner_internal.ListContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::ListContents
+    qdesigner_internal::TableWidgetContents::m_horizontalHeader' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::TableWidgetContents. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member ListContents
+    #      qdesigner_internal::TableWidgetContents::m_horizontalHeader
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19TableWidgetContents18m_horizontal'
+        'Header',
+    )
+    return qdesigner_internal.ListContents._cuteInside(address, self)
+
+  @m_verticalHeader.GET
+  def _getM_verticalHeader(self) -> qdesigner_internal.ListContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::ListContents
+    qdesigner_internal::TableWidgetContents::m_verticalHeader' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::TableWidgetContents. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member ListContents
+    #      qdesigner_internal::TableWidgetContents::m_verticalHeader
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal19TableWidgetContents16m_verticalHe'
+        'ader',
+    )
+    return qdesigner_internal.ListContents._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_columnCount.SET
+  def _setM_columnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::TableWidgetContents::m_columnCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_columnCount', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::TableWidgetContents::m_columnCount
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19TableWidgetContents13m_columnCoun'
+        't',
+        value,
+    )
+
+  @m_rowCount.SET
+  def _setM_rowCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::TableWidgetContents::m_rowCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rowCount', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::TableWidgetContents::m_rowCount
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19TableWidgetContents10m_rowCount',
+        value,
+    )
+
+  @m_horizontalHeader.SET
+  def _setM_horizontalHeader(
+      self,
+      value: qdesigner_internal.ListContents,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ListContents
+    qdesigner_internal::TableWidgetContents::m_horizontalHeader'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.ListContents):
+      raise TypeException(
+          'm_horizontalHeader', value, qdesigner_internal.ListContents)
+    #  writes the data member ListContents
+    #      qdesigner_internal::TableWidgetContents::m_horizontalHeader
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19TableWidgetContents18m_horizontal'
+        'Header',
+        self._valueOf(value),
+    )
+
+  @m_verticalHeader.SET
+  def _setM_verticalHeader(
+      self,
+      value: qdesigner_internal.ListContents,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ListContents
+    qdesigner_internal::TableWidgetContents::m_verticalHeader'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.ListContents):
+      raise TypeException(
+          'm_verticalHeader', value, qdesigner_internal.ListContents)
+    #  writes the data member ListContents
+    #      qdesigner_internal::TableWidgetContents::m_verticalHeader
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal19TableWidgetContents16m_verticalHe'
+        'ader',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +377,18 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> TableWidgetContents:
+    """
+    Gives a new qdesigner_internal::TableWidgetContents made by Qt's copy
+    constructor: a C++ qdesigner_internal::TableWidgetContents of its own,
+    which Python owns, holding what this one holds.
+    """
+    return TableWidgetContents(self)
+
+  def __deepcopy__(self, memo: dict) -> TableWidgetContents:
+    """As '__copy__': C++ copies a qdesigner_internal::TableWidgetContents whole."""
+    return TableWidgetContents(self)
 
   @overload(THIS)
   def __eq__(self, rhs: TableWidgetContents) -> bool:
@@ -310,6 +471,31 @@ class TableWidgetContents(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::TableWidgetContents::TableWidgetContents()
     self._noteCreation(TableWidgetContents, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal19TableWidgetContentsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TableWidgetContents) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::TableWidgetContents::TableWidgetContents(const
+    qdesigner_internal::TableWidgetContents &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-tablewidgetcontents.html
+
+    Parameters
+    ----------
+
+    other : TableWidgetContents
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::TableWidgetContents, which stays Python's own.
+    """
+    #  qdesigner_internal::TableWidgetContents::TableWidgetContents(const
+    #      qdesigner_internal::TableWidgetContents &other)
+    self._noteCreation(TableWidgetContents, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal19TableWidgetContentsC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -24,6 +24,20 @@
       "unsigned short", "address"
     ],
     "ritual_ZN14QSSGRenderRoot3getEPPS_": ["address", "address"],
-    "ritual_ZN14QSSGRenderRoot7reindexEv": ["nothing", "address"]
+    "ritual_ZN14QSSGRenderRoot7reindexEv": ["nothing", "address"],
+    "ritual_get_14QSSGRenderRoot4self": ["address", "address"],
+    "ritual_set_14QSSGRenderRoot4self": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRenderRoot14m_startVersion": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QSSGRenderRoot14m_startVersion": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QSSGRenderRoot16m_rootDirtyFlags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_14QSSGRenderRoot16m_rootDirtyFlags": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

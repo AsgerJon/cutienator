@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,10 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   'boxSetAt', 'max', 'min', 'populateCategories', 'updated', 'clicked',
   'pressed', 'released', 'doubleClicked', 'updatedBoxes', 'updatedLayout',
   'restructuredBoxes', 'handleSeriesChange', 'handleSeriesRemove', 'q_func'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QBoxPlotSeriesPrivate that Python can read are attributes, 7 in all:
+  'm_boxSets', 'm_pen', 'm_brush', 'm_boxOutlineVisible', 'm_index',
+  'm_animation', 'm_boxWidth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +177,110 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBoxPlotSeriesPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_boxSets = Field()
+  m_pen = Field()
+  m_brush = Field()
+  m_boxOutlineVisible = Field()
+  m_index = Field()
+  m_animation = Field()
+  m_boxWidth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boxSets.GET
+  def _getM_boxSets(self) -> QList[QBoxSet]:
+    """
+    Reads Qt's data member 'QList<QBoxSet *>
+    QBoxPlotSeriesPrivate::m_boxSets' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QBoxPlotSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QBoxSet *>
+    #      QBoxPlotSeriesPrivate::m_boxSets
+    address = self.uglySide.call(
+        'ritual_get_21QBoxPlotSeriesPrivate9m_boxSets',
+    )
+    from . import QBoxSet
+    return QList[QBoxSet]._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QBoxPlotSeriesPrivate::m_pen' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QBoxPlotSeriesPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPen QBoxPlotSeriesPrivate::m_pen
+    address = self.uglySide.call('ritual_get_21QBoxPlotSeriesPrivate5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QBoxPlotSeriesPrivate::m_brush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBoxPlotSeriesPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QBrush QBoxPlotSeriesPrivate::m_brush
+    address = self.uglySide.call(
+        'ritual_get_21QBoxPlotSeriesPrivate7m_brush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_boxOutlineVisible.GET
+  def _getM_boxOutlineVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBoxPlotSeriesPrivate::m_boxOutlineVisible'.
+    """
+    #  reads the data member bool QBoxPlotSeriesPrivate::m_boxOutlineVisible
+    return self.uglySide.call(
+        'ritual_get_21QBoxPlotSeriesPrivate19m_boxOutlineVisible',
+    )
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QBoxPlotSeriesPrivate::m_index'.
+    """
+    #  reads the data member int QBoxPlotSeriesPrivate::m_index
+    return self.uglySide.call('ritual_get_21QBoxPlotSeriesPrivate7m_index')
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[BoxPlotAnimation]:
+    """
+    Reads Qt's data member 'BoxPlotAnimation *
+    QBoxPlotSeriesPrivate::m_animation'.
+    """
+    #  reads the data member BoxPlotAnimation *
+    #      QBoxPlotSeriesPrivate::m_animation
+    address = self.uglySide.call(
+        'ritual_get_21QBoxPlotSeriesPrivate11m_animation',
+    )
+    from . import BoxPlotAnimation
+    return BoxPlotAnimation._cuteAt(address)
+
+  @m_boxWidth.GET
+  def _getM_boxWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBoxPlotSeriesPrivate::m_boxWidth'.
+    """
+    #  reads the data member qreal QBoxPlotSeriesPrivate::m_boxWidth
+    return self.uglySide.call(
+        'ritual_get_21QBoxPlotSeriesPrivate10m_boxWidth',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -284,6 +387,107 @@ class QBoxPlotSeriesPrivate(QAbstractSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boxSets.SET
+  def _setM_boxSets(self, value: QList[QBoxSet]) -> None:
+    """
+    Writes Qt's data member 'QList<QBoxSet *>
+    QBoxPlotSeriesPrivate::m_boxSets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBoxSet
+    if isinstance(value, (list, tuple)):
+      value = QList[QBoxSet](value)
+    if not isinstance(value, QList[QBoxSet]):
+      raise TypeException('m_boxSets', value, QList[QBoxSet])
+    #  writes the data member QList<QBoxSet *>
+    #      QBoxPlotSeriesPrivate::m_boxSets
+    self.uglySide.call(
+        'ritual_set_21QBoxPlotSeriesPrivate9m_boxSets', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QBoxPlotSeriesPrivate::m_pen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen QBoxPlotSeriesPrivate::m_pen
+    self.uglySide.call(
+        'ritual_set_21QBoxPlotSeriesPrivate5m_pen', self._valueOf(value),
+    )
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QBoxPlotSeriesPrivate::m_brush'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush QBoxPlotSeriesPrivate::m_brush
+    self.uglySide.call(
+        'ritual_set_21QBoxPlotSeriesPrivate7m_brush', self._valueOf(value),
+    )
+
+  @m_boxOutlineVisible.SET
+  def _setM_boxOutlineVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBoxPlotSeriesPrivate::m_boxOutlineVisible'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_boxOutlineVisible', value, bool)
+    #  writes the data member bool QBoxPlotSeriesPrivate::m_boxOutlineVisible
+    self.uglySide.call(
+        'ritual_set_21QBoxPlotSeriesPrivate19m_boxOutlineVisible', value,
+    )
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBoxPlotSeriesPrivate::m_index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QBoxPlotSeriesPrivate::m_index
+    self.uglySide.call('ritual_set_21QBoxPlotSeriesPrivate7m_index', value)
+
+  @m_animation.SET
+  def _setM_animation(self, value: BoxPlotAnimation) -> None:
+    """
+    Writes Qt's data member 'BoxPlotAnimation *
+    QBoxPlotSeriesPrivate::m_animation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import BoxPlotAnimation
+    if not isinstance(value, (BoxPlotAnimation, NoneType)):
+      raise TypeException('m_animation', value, BoxPlotAnimation, NoneType)
+    #  writes the data member BoxPlotAnimation *
+    #      QBoxPlotSeriesPrivate::m_animation
+    self.uglySide.call(
+        'ritual_set_21QBoxPlotSeriesPrivate11m_animation',
+        self._addressOf(value),
+    )
+
+  @m_boxWidth.SET
+  def _setM_boxWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBoxPlotSeriesPrivate::m_boxWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_boxWidth', value, int, float)
+    #  writes the data member qreal QBoxPlotSeriesPrivate::m_boxWidth
+    self.uglySide.call(
+        'ritual_set_21QBoxPlotSeriesPrivate10m_boxWidth', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

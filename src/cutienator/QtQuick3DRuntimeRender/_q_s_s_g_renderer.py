@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   'endLayerRender', 'addMaterialDirtyClear', 'cleanupUnreferencedBuffers',
   'resetResourceCounters', 'releaseCachedResources', 'registerItem2DData',
   'unregisterItem2DData'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QSSGRenderer that Python can read are
+  attributes, 8 in all: 'm_contextInterface', 'm_globalPickingEnabled',
+  'm_currentLayer', 'm_activeFrameRef', 'm_frameCount', 'm_viewport',
+  'm_dpr', 'm_scissorRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +122,109 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_contextInterface = Field()
+  m_globalPickingEnabled = Field()
+  m_currentLayer = Field()
+  m_activeFrameRef = Field()
+  m_frameCount = Field()
+  m_viewport = Field()
+  m_dpr = Field()
+  m_scissorRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contextInterface.GET
+  def _getM_contextInterface(self) -> Optional[QSSGRenderContextInterface]:
+    """
+    Reads Qt's data member 'QSSGRenderContextInterface *
+    QSSGRenderer::m_contextInterface'.
+    """
+    #  reads the data member QSSGRenderContextInterface *
+    #      QSSGRenderer::m_contextInterface
+    address = self.uglySide.call(
+        'ritual_get_12QSSGRenderer18m_contextInterface',
+    )
+    from . import QSSGRenderContextInterface
+    return QSSGRenderContextInterface._cuteAt(address)
+
+  @m_globalPickingEnabled.GET
+  def _getM_globalPickingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderer::m_globalPickingEnabled'.
+    """
+    #  reads the data member bool QSSGRenderer::m_globalPickingEnabled
+    return self.uglySide.call(
+        'ritual_get_12QSSGRenderer22m_globalPickingEnabled',
+    )
+
+  @m_currentLayer.GET
+  def _getM_currentLayer(self) -> Optional[QSSGLayerRenderData]:
+    """
+    Reads Qt's data member 'QSSGLayerRenderData *
+    QSSGRenderer::m_currentLayer'.
+    """
+    #  reads the data member QSSGLayerRenderData *
+    #      QSSGRenderer::m_currentLayer
+    address = self.uglySide.call('ritual_get_12QSSGRenderer14m_currentLayer')
+    from . import QSSGLayerRenderData
+    return QSSGLayerRenderData._cuteAt(address)
+
+  @m_activeFrameRef.GET
+  def _getM_activeFrameRef(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderer::m_activeFrameRef'.
+    """
+    #  reads the data member quint32 QSSGRenderer::m_activeFrameRef
+    return self.uglySide.call('ritual_get_12QSSGRenderer16m_activeFrameRef')
+
+  @m_frameCount.GET
+  def _getM_frameCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderer::m_frameCount'.
+    """
+    #  reads the data member quint32 QSSGRenderer::m_frameCount
+    return self.uglySide.call('ritual_get_12QSSGRenderer12m_frameCount')
+
+  @m_viewport.GET
+  def _getM_viewport(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QSSGRenderer::m_viewport' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QSSGRenderer::m_viewport
+    address = self.uglySide.call('ritual_get_12QSSGRenderer10m_viewport')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_dpr.GET
+  def _getM_dpr(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderer::m_dpr'.
+    """
+    #  reads the data member float QSSGRenderer::m_dpr
+    return self.uglySide.call('ritual_get_12QSSGRenderer5m_dpr')
+
+  @m_scissorRect.GET
+  def _getM_scissorRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QSSGRenderer::m_scissorRect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QSSGRenderer::m_scissorRect
+    address = self.uglySide.call('ritual_get_12QSSGRenderer13m_scissorRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def frameCount(self) -> int:
     """
@@ -209,6 +311,118 @@ class QSSGRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contextInterface.SET
+  def _setM_contextInterface(
+      self,
+      value: QSSGRenderContextInterface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderContextInterface *
+    QSSGRenderer::m_contextInterface'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderContextInterface
+    if not isinstance(value, (QSSGRenderContextInterface, NoneType)):
+      raise TypeException(
+          'm_contextInterface', value, QSSGRenderContextInterface, NoneType)
+    #  writes the data member QSSGRenderContextInterface *
+    #      QSSGRenderer::m_contextInterface
+    self.uglySide.call(
+        'ritual_set_12QSSGRenderer18m_contextInterface',
+        self._addressOf(value),
+    )
+
+  @m_globalPickingEnabled.SET
+  def _setM_globalPickingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderer::m_globalPickingEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_globalPickingEnabled', value, bool)
+    #  writes the data member bool QSSGRenderer::m_globalPickingEnabled
+    self.uglySide.call(
+        'ritual_set_12QSSGRenderer22m_globalPickingEnabled', value,
+    )
+
+  @m_currentLayer.SET
+  def _setM_currentLayer(self, value: QSSGLayerRenderData) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderData *
+    QSSGRenderer::m_currentLayer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGLayerRenderData
+    if not isinstance(value, (QSSGLayerRenderData, NoneType)):
+      raise TypeException(
+          'm_currentLayer', value, QSSGLayerRenderData, NoneType)
+    #  writes the data member QSSGLayerRenderData *
+    #      QSSGRenderer::m_currentLayer
+    self.uglySide.call(
+        'ritual_set_12QSSGRenderer14m_currentLayer', self._addressOf(value),
+    )
+
+  @m_activeFrameRef.SET
+  def _setM_activeFrameRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderer::m_activeFrameRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_activeFrameRef', value, int)
+    #  writes the data member quint32 QSSGRenderer::m_activeFrameRef
+    self.uglySide.call('ritual_set_12QSSGRenderer16m_activeFrameRef', value)
+
+  @m_frameCount.SET
+  def _setM_frameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderer::m_frameCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameCount', value, int)
+    #  writes the data member quint32 QSSGRenderer::m_frameCount
+    self.uglySide.call('ritual_set_12QSSGRenderer12m_frameCount', value)
+
+  @m_viewport.SET
+  def _setM_viewport(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QSSGRenderer::m_viewport'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_viewport', value, QRect)
+    #  writes the data member QRect QSSGRenderer::m_viewport
+    self.uglySide.call(
+        'ritual_set_12QSSGRenderer10m_viewport', self._valueOf(value),
+    )
+
+  @m_dpr.SET
+  def _setM_dpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderer::m_dpr'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dpr', value, int, float)
+    #  writes the data member float QSSGRenderer::m_dpr
+    self.uglySide.call('ritual_set_12QSSGRenderer5m_dpr', value)
+
+  @m_scissorRect.SET
+  def _setM_scissorRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QSSGRenderer::m_scissorRect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_scissorRect', value, QRect)
+    #  writes the data member QRect QSSGRenderer::m_scissorRect
+    self.uglySide.call(
+        'ritual_set_12QSSGRenderer13m_scissorRect', self._valueOf(value),
+    )
 
   @overload(QRect)
   def setViewport(self, inViewport: QRect) -> None:

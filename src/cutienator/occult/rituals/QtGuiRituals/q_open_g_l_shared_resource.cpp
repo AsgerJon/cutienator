@@ -159,3 +159,30 @@ void ritual_list_drop_QOpenGLSharedResource_ptr(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  reads the data member QOpenGLContextGroup *
+//      QOpenGLSharedResource::m_group
+extern "C" Q_DECL_EXPORT
+QOpenGLContextGroup *ritual_get_21QOpenGLSharedResource7m_group(
+    QOpenGLSharedResource *self) {
+  return self->m_group;
+}
+
+//  writes the data member QOpenGLContextGroup *
+//      QOpenGLSharedResource::m_group
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLSharedResource7m_group(
+    QOpenGLSharedResource *self,
+    QOpenGLContextGroup *value) {
+  self->m_group = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

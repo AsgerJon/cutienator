@@ -284,3 +284,92 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17ImportDeclaration18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ImportDeclaration::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ImportDeclaration::importToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17ImportDeclaration11importToken(
+    QQmlJS::AST::ImportDeclaration *self) {
+  return &self->importToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ImportDeclaration::importToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ImportDeclaration11importToken(
+    QQmlJS::AST::ImportDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ImportDeclaration::moduleSpecifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17ImportDeclaration20moduleSpecifierToken(
+    QQmlJS::AST::ImportDeclaration *self) {
+  return &self->moduleSpecifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ImportDeclaration::moduleSpecifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ImportDeclaration20moduleSpecifierToken(
+    QQmlJS::AST::ImportDeclaration *self,
+    const QQmlJS::SourceLocation *value) {
+  self->moduleSpecifierToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::ImportDeclaration::moduleSpecifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST17ImportDeclaration15moduleSpecifier(
+    QQmlJS::AST::ImportDeclaration *self) {
+  return new QString(self->moduleSpecifier.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::ImportDeclaration::moduleSpecifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ImportDeclaration15moduleSpecifier(
+    QQmlJS::AST::ImportDeclaration *self,
+    const QString *value) {
+  self->moduleSpecifier = QStringView(*value);
+}
+
+//  reads the data member ImportClause *
+//      QQmlJS::AST::ImportDeclaration::importClause
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ImportClause *ritual_get_6QQmlJS3AST17ImportDeclaration12importClause(
+    QQmlJS::AST::ImportDeclaration *self) {
+  return self->importClause;
+}
+
+//  writes the data member ImportClause *
+//      QQmlJS::AST::ImportDeclaration::importClause
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ImportDeclaration12importClause(
+    QQmlJS::AST::ImportDeclaration *self,
+    QQmlJS::AST::ImportClause *value) {
+  self->importClause = value;
+}
+
+//  reads the data member FromClause *
+//      QQmlJS::AST::ImportDeclaration::fromClause
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::FromClause *ritual_get_6QQmlJS3AST17ImportDeclaration10fromClause(
+    QQmlJS::AST::ImportDeclaration *self) {
+  return self->fromClause;
+}
+
+//  writes the data member FromClause *
+//      QQmlJS::AST::ImportDeclaration::fromClause
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17ImportDeclaration10fromClause(
+    QQmlJS::AST::ImportDeclaration *self,
+    QQmlJS::AST::FromClause *value) {
+  self->fromClause = value;
+}

@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   Python can call so far, 8 names in all: 'isCompressedTextureFormat',
   'isUncompressedTextureFormat', 'isDepthTextureFormat', 'toString',
   'getSizeofFormat', 'getNumberOfComponent', '__eq__', '__ne__'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderTextureFormat that Python can read are attributes, 1 in all:
+  'format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -205,12 +209,29 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderTextureFormat, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format.GET
+  def _getFormat(self) -> Format:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat::Format
+    QSSGRenderTextureFormat::format'.
+    """
+    #  reads the data member Format QSSGRenderTextureFormat::format
+    return QSSGRenderTextureFormat.Format(self.uglySide.call(
+        'ritual_get_23QSSGRenderTextureFormat6format',
+    ))
 
   def isCompressedTextureFormat(self) -> bool:
     """
@@ -298,6 +319,20 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @format.SET
+  def _setFormat(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat::Format
+    QSSGRenderTextureFormat::format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderTextureFormat.Format):
+      raise TypeException('format', value, QSSGRenderTextureFormat.Format)
+    #  writes the data member Format QSSGRenderTextureFormat::format
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderTextureFormat6format', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,6 +340,18 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderTextureFormat:
+    """
+    Gives a new QSSGRenderTextureFormat made by Qt's copy constructor: a C++
+    QSSGRenderTextureFormat of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGRenderTextureFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderTextureFormat:
+    """As '__copy__': C++ copies a QSSGRenderTextureFormat whole."""
+    return QSSGRenderTextureFormat(self)
 
   @overload(THIS)
   def __eq__(self, other: QSSGRenderTextureFormat) -> bool:
@@ -391,6 +438,29 @@ class QSSGRenderTextureFormat(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderTextureFormat::QSSGRenderTextureFormat(Format f)
     self._noteCreation(QSSGRenderTextureFormat, lambda: Rituals.call(
         'ritual_ZN23QSSGRenderTextureFormatC1ENS_6FormatE', f.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderTextureFormat) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderTextureFormat::QSSGRenderTextureFormat(const
+    QSSGRenderTextureFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrendertextureformat.html
+
+    Parameters
+    ----------
+
+    other : QSSGRenderTextureFormat
+      Passed on as a value: Qt reads the C++ QSSGRenderTextureFormat, which
+      stays Python's own.
+    """
+    #  QSSGRenderTextureFormat::QSSGRenderTextureFormat(const
+    #      QSSGRenderTextureFormat &other)
+    self._noteCreation(QSSGRenderTextureFormat, lambda: Rituals.call(
+        'ritual_ZN23QSSGRenderTextureFormatC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

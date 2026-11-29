@@ -155,3 +155,99 @@ bool ritual_own_ZN24QQuickSpriteGoalAffector14affectParticleEP18QQuickParticleDa
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQuickSpriteGoalAffector::m_goalState
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickSpriteGoalAffector11m_goalState(
+    QQuickSpriteGoalAffector *self) {
+  return new QString(self->m_goalState);
+}
+
+//  writes the data member QString QQuickSpriteGoalAffector::m_goalState
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickSpriteGoalAffector11m_goalState(
+    QQuickSpriteGoalAffector *self,
+    const QString *value) {
+  self->m_goalState = *value;
+}
+
+//  reads the data member int QQuickSpriteGoalAffector::m_goalIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickSpriteGoalAffector9m_goalIdx(
+    QQuickSpriteGoalAffector *self) {
+  return self->m_goalIdx;
+}
+
+//  writes the data member int QQuickSpriteGoalAffector::m_goalIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickSpriteGoalAffector9m_goalIdx(
+    QQuickSpriteGoalAffector *self,
+    int value) {
+  self->m_goalIdx = value;
+}
+
+//  reads the data member QQuickStochasticEngine *
+//      QQuickSpriteGoalAffector::m_lastEngine
+extern "C" Q_DECL_EXPORT
+QQuickStochasticEngine *ritual_get_24QQuickSpriteGoalAffector12m_lastEngine(
+    QQuickSpriteGoalAffector *self) {
+  return self->m_lastEngine;
+}
+
+//  writes the data member QQuickStochasticEngine *
+//      QQuickSpriteGoalAffector::m_lastEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickSpriteGoalAffector12m_lastEngine(
+    QQuickSpriteGoalAffector *self,
+    QQuickStochasticEngine *value) {
+  self->m_lastEngine = value;
+}
+
+//  reads the data member bool QQuickSpriteGoalAffector::m_jump
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickSpriteGoalAffector6m_jump(
+    QQuickSpriteGoalAffector *self) {
+  return self->m_jump;
+}
+
+//  writes the data member bool QQuickSpriteGoalAffector::m_jump
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickSpriteGoalAffector6m_jump(
+    QQuickSpriteGoalAffector *self,
+    bool value) {
+  self->m_jump = value;
+}
+
+//  reads the data member bool QQuickSpriteGoalAffector::m_systemStates
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickSpriteGoalAffector14m_systemStates(
+    QQuickSpriteGoalAffector *self) {
+  return self->m_systemStates;
+}
+
+//  writes the data member bool QQuickSpriteGoalAffector::m_systemStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickSpriteGoalAffector14m_systemStates(
+    QQuickSpriteGoalAffector *self,
+    bool value) {
+  self->m_systemStates = value;
+}
+
+//  reads the data member bool QQuickSpriteGoalAffector::m_notUsingEngine
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickSpriteGoalAffector16m_notUsingEngine(
+    QQuickSpriteGoalAffector *self) {
+  return self->m_notUsingEngine;
+}
+
+//  writes the data member bool QQuickSpriteGoalAffector::m_notUsingEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickSpriteGoalAffector16m_notUsingEngine(
+    QQuickSpriteGoalAffector *self,
+    bool value) {
+  self->m_notUsingEngine = value;
+}

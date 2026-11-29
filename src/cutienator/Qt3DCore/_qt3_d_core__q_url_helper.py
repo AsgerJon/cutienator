@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -41,9 +42,8 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QUrlHelper that has a ritual and that
-  Python can call so far, 1 name in all: 'urlToLocalFileOrQrc'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 1 name in all: 'urlToLocalFileOrQrc'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,9 +134,56 @@ class QUrlHelper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QUrlHelper:
+    """
+    Gives a new Qt3DCore::QUrlHelper made by Qt's copy constructor: a C++
+    Qt3DCore::QUrlHelper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QUrlHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> QUrlHelper:
+    """As '__copy__': C++ copies a Qt3DCore::QUrlHelper whole."""
+    return QUrlHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::QUrlHelper::QUrlHelper()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qurlhelper.html#QUrlHelper
+    """
+    #  Qt3DCore::QUrlHelper::QUrlHelper()
+    self._noteCreation(QUrlHelper, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10QUrlHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QUrlHelper) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::QUrlHelper::QUrlHelper(const
+    Qt3DCore::QUrlHelper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qurlhelper.html#QUrlHelper
+
+    Parameters
+    ----------
+
+    other : QUrlHelper
+      Passed on as a value: Qt reads the C++ Qt3DCore::QUrlHelper, which
+      stays Python's own.
+    """
+    #  Qt3DCore::QUrlHelper::QUrlHelper(const Qt3DCore::QUrlHelper &other)
+    self._noteCreation(QUrlHelper, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

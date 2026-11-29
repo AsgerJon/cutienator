@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
   Python can call so far, 6 names in all: 'read', 'write', 'elementTooltip',
   'setElementTooltip', 'elementStringpropertyspecification',
   'setElementStringpropertyspecification'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's DomPropertySpecifications
+  that Python can read are attributes, 3 in all: 'm_children', 'm_tooltip',
+  'm_stringpropertyspecification'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,66 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomPropertySpecifications, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_children = Field()
+  m_tooltip = Field()
+  m_stringpropertyspecification = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomPropertySpecifications::m_children'.
+    """
+    #  reads the data member uint DomPropertySpecifications::m_children
+    return self.uglySide.call(
+        'ritual_get_25DomPropertySpecifications10m_children',
+    )
+
+  @m_tooltip.GET
+  def _getM_tooltip(self) -> QList[DomPropertyToolTip]:
+    """
+    Reads Qt's data member 'QList<DomPropertyToolTip *>
+    DomPropertySpecifications::m_tooltip' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    DomPropertySpecifications. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomPropertyToolTip *>
+    #      DomPropertySpecifications::m_tooltip
+    address = self.uglySide.call(
+        'ritual_get_25DomPropertySpecifications9m_tooltip',
+    )
+    from . import DomPropertyToolTip
+    return QList[DomPropertyToolTip]._cuteInside(address, self)
+
+  @m_stringpropertyspecification.GET
+  def _getM_stringpropertyspecification(
+      self,
+  ) -> QList[DomStringPropertySpecification]:
+    """
+    Reads Qt's data member 'QList<DomStringPropertySpecification *>
+    DomPropertySpecifications::m_stringpropertyspecification' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this DomPropertySpecifications. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomStringPropertySpecification *>
+    #      DomPropertySpecifications::m_stringpropertyspecification
+    address = self.uglySide.call(
+        'ritual_get_25DomPropertySpecifications29m_stringpropertyspecificat'
+        'ion',
+    )
+    from . import DomStringPropertySpecification
+    return QList[DomStringPropertySpecification]._cuteInside(address, self)
 
   def elementTooltip(self) -> QList[DomPropertyToolTip]:
     """
@@ -146,6 +204,62 @@ class DomPropertySpecifications(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomPropertySpecifications::m_children'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomPropertySpecifications::m_children
+    self.uglySide.call(
+        'ritual_set_25DomPropertySpecifications10m_children', value,
+    )
+
+  @m_tooltip.SET
+  def _setM_tooltip(self, value: QList[DomPropertyToolTip]) -> None:
+    """
+    Writes Qt's data member 'QList<DomPropertyToolTip *>
+    DomPropertySpecifications::m_tooltip'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import DomPropertyToolTip
+    if isinstance(value, (list, tuple)):
+      value = QList[DomPropertyToolTip](value)
+    if not isinstance(value, QList[DomPropertyToolTip]):
+      raise TypeException('m_tooltip', value, QList[DomPropertyToolTip])
+    #  writes the data member QList<DomPropertyToolTip *>
+    #      DomPropertySpecifications::m_tooltip
+    self.uglySide.call(
+        'ritual_set_25DomPropertySpecifications9m_tooltip',
+        self._valueOf(value),
+    )
+
+  @m_stringpropertyspecification.SET
+  def _setM_stringpropertyspecification(
+      self,
+      value: QList[DomStringPropertySpecification],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<DomStringPropertySpecification *>
+    DomPropertySpecifications::m_stringpropertyspecification'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomStringPropertySpecification
+    if isinstance(value, (list, tuple)):
+      value = QList[DomStringPropertySpecification](value)
+    if not isinstance(value, QList[DomStringPropertySpecification]):
+      raise TypeException(
+          'm_stringpropertyspecification', value, QList[DomStringPropertySpecification])
+    #  writes the data member QList<DomStringPropertySpecification *>
+    #      DomPropertySpecifications::m_stringpropertyspecification
+    self.uglySide.call(
+        'ritual_set_25DomPropertySpecifications29m_stringpropertyspecificat'
+        'ion',
+        self._valueOf(value),
+    )
 
   @overload(QList[DomPropertyToolTip])
   def setElementTooltip(self, a: QList[DomPropertyToolTip]) -> None:

@@ -78,3 +78,22 @@ void ritual_ZN19QQuickShapeGradient13spreadChangedEv(
     QQuickShapeGradient *self) {
   self->spreadChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SpreadMode QQuickShapeGradient::m_spread
+extern "C" Q_DECL_EXPORT
+QQuickShapeGradient::SpreadMode ritual_get_19QQuickShapeGradient8m_spread(
+    QQuickShapeGradient *self) {
+  return self->m_spread;
+}
+
+//  writes the data member SpreadMode QQuickShapeGradient::m_spread
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickShapeGradient8m_spread(
+    QQuickShapeGradient *self,
+    QQuickShapeGradient::SpreadMode value) {
+  self->m_spread = value;
+}

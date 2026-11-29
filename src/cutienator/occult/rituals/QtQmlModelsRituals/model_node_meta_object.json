@@ -13,6 +13,22 @@
     "ritual_ZNK19ModelNodeMetaObject11initializedEv": ["bool", "address"],
     "ritual_ZN19ModelNodeMetaObject15propertyWrittenEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19ModelNodeMetaObject9m_enabled": ["bool", "address"],
+    "ritual_set_19ModelNodeMetaObject9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19ModelNodeMetaObject7m_model": ["address", "address"],
+    "ritual_set_19ModelNodeMetaObject7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19ModelNodeMetaObject14m_elementIndex": ["int", "address"],
+    "ritual_set_19ModelNodeMetaObject14m_elementIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19ModelNodeMetaObject13m_initialized": ["bool", "address"],
+    "ritual_set_19ModelNodeMetaObject13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

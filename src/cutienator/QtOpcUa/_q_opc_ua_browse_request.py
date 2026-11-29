@@ -268,6 +268,18 @@ class QOpcUaBrowseRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaBrowseRequest:
+    """
+    Gives a new QOpcUaBrowseRequest made by Qt's copy constructor: a C++
+    QOpcUaBrowseRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaBrowseRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaBrowseRequest:
+    """As '__copy__': C++ copies a QOpcUaBrowseRequest whole."""
+    return QOpcUaBrowseRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

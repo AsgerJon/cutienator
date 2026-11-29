@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   'maxTextureSize', 'setMaxTextureCount', 'maxTextureCount',
   'commitResourceUpdates', 'eightBitFormatIsAlphaSwizzled',
   'screenSpaceDerivativesSupported', 'loadPregeneratedCache'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGRhiDistanceFieldGlyphCache that Python can read are attributes, 5 in
+  all: 'm_rc', 'm_rhi', 'm_maxTextureSize', 'm_maxTextureCount',
+  'm_areaAllocator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,12 +134,86 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiDistanceFieldGlyphCache, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rc = Field()
+  m_rhi = Field()
+  m_maxTextureSize = Field()
+  m_maxTextureCount = Field()
+  m_areaAllocator = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.GET
+  def _getM_rc(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiDistanceFieldGlyphCache::m_rc'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGRhiDistanceFieldGlyphCache::m_rc
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache4m_rc',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGRhiDistanceFieldGlyphCache::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGRhiDistanceFieldGlyphCache::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_maxTextureSize.GET
+  def _getM_maxTextureSize(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGRhiDistanceFieldGlyphCache::m_maxTextureSize'.
+    """
+    #  reads the data member int
+    #      QSGRhiDistanceFieldGlyphCache::m_maxTextureSize
+    return self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache16m_maxTextureSize',
+    )
+
+  @m_maxTextureCount.GET
+  def _getM_maxTextureCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGRhiDistanceFieldGlyphCache::m_maxTextureCount'.
+    """
+    #  reads the data member int
+    #      QSGRhiDistanceFieldGlyphCache::m_maxTextureCount
+    return self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache17m_maxTextureCount',
+    )
+
+  @m_areaAllocator.GET
+  def _getM_areaAllocator(self) -> Optional[QSGAreaAllocator]:
+    """
+    Reads Qt's data member 'QSGAreaAllocator *
+    QSGRhiDistanceFieldGlyphCache::m_areaAllocator'.
+    """
+    #  reads the data member QSGAreaAllocator *
+    #      QSGRhiDistanceFieldGlyphCache::m_areaAllocator
+    address = self.uglySide.call(
+        'ritual_get_29QSGRhiDistanceFieldGlyphCache15m_areaAllocator',
+    )
+    from . import QSGAreaAllocator
+    return QSGAreaAllocator._cuteAt(address)
 
   def useTextureResizeWorkaround(self) -> bool:
     """
@@ -242,6 +321,88 @@ class QSGRhiDistanceFieldGlyphCache(QSGDistanceFieldGlyphCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.SET
+  def _setM_rc(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiDistanceFieldGlyphCache::m_rc'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException('m_rc', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGRhiDistanceFieldGlyphCache::m_rc
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache4m_rc',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGRhiDistanceFieldGlyphCache::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGRhiDistanceFieldGlyphCache::m_rhi
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache5m_rhi',
+        self._addressOf(value),
+    )
+
+  @m_maxTextureSize.SET
+  def _setM_maxTextureSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGRhiDistanceFieldGlyphCache::m_maxTextureSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxTextureSize', value, int)
+    #  writes the data member int
+    #      QSGRhiDistanceFieldGlyphCache::m_maxTextureSize
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache16m_maxTextureSize',
+        value,
+    )
+
+  @m_maxTextureCount.SET
+  def _setM_maxTextureCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGRhiDistanceFieldGlyphCache::m_maxTextureCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxTextureCount', value, int)
+    #  writes the data member int
+    #      QSGRhiDistanceFieldGlyphCache::m_maxTextureCount
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache17m_maxTextureCount',
+        value,
+    )
+
+  @m_areaAllocator.SET
+  def _setM_areaAllocator(self, value: QSGAreaAllocator) -> None:
+    """
+    Writes Qt's data member 'QSGAreaAllocator *
+    QSGRhiDistanceFieldGlyphCache::m_areaAllocator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGAreaAllocator
+    if not isinstance(value, (QSGAreaAllocator, NoneType)):
+      raise TypeException(
+          'm_areaAllocator', value, QSGAreaAllocator, NoneType)
+    #  writes the data member QSGAreaAllocator *
+    #      QSGRhiDistanceFieldGlyphCache::m_areaAllocator
+    self.uglySide.call(
+        'ritual_set_29QSGRhiDistanceFieldGlyphCache15m_areaAllocator',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setMaxTextureCount(self, max: int) -> None:

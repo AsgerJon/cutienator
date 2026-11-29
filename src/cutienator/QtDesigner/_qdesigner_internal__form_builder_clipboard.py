@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +55,10 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's qdesigner_internal::FormBuilderClipboard that has a
   ritual and that Python can call so far, 1 name in all: 'empty'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::FormBuilderClipboard that Python can read are
+  attributes, 2 in all: 'm_widgets', 'm_actions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +114,55 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::FormBuilderClipboard, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_widgets = Field()
+  m_actions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.GET
+  def _getM_widgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::FormBuilderClipboard::m_widgets' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::FormBuilderClipboard. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::FormBuilderClipboard::m_widgets
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20FormBuilderClipboard9m_widgets',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_actions.GET
+  def _getM_actions(self) -> QList[QAction]:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::FormBuilderClipboard::ActionList
+    qdesigner_internal::FormBuilderClipboard::m_actions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::FormBuilderClipboard. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ActionList
+    #      qdesigner_internal::FormBuilderClipboard::m_actions
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal20FormBuilderClipboard9m_actions',
+    )
+    from ..QtGui import QAction
+    return QList[QAction]._cuteInside(address, self)
 
   def empty(self) -> bool:
     """
@@ -131,6 +181,45 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_widgets.SET
+  def _setM_widgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::FormBuilderClipboard::m_widgets'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_widgets', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::FormBuilderClipboard::m_widgets
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20FormBuilderClipboard9m_widgets',
+        self._valueOf(value),
+    )
+
+  @m_actions.SET
+  def _setM_actions(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member
+    'qdesigner_internal::FormBuilderClipboard::ActionList
+    qdesigner_internal::FormBuilderClipboard::m_actions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('m_actions', value, QList[QAction])
+    #  writes the data member ActionList
+    #      qdesigner_internal::FormBuilderClipboard::m_actions
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal20FormBuilderClipboard9m_actions',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +227,18 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> FormBuilderClipboard:
+    """
+    Gives a new qdesigner_internal::FormBuilderClipboard made by Qt's copy
+    constructor: a C++ qdesigner_internal::FormBuilderClipboard of its own,
+    which Python owns, holding what this one holds.
+    """
+    return FormBuilderClipboard(self)
+
+  def __deepcopy__(self, memo: dict) -> FormBuilderClipboard:
+    """As '__copy__': C++ copies a qdesigner_internal::FormBuilderClipboard whole."""
+    return FormBuilderClipboard(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +282,31 @@ class FormBuilderClipboard(CuteMixin, metaclass=MetaCute):
     self._noteCreation(FormBuilderClipboard, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal20FormBuilderClipboardC1EP7QWidget',
         self._addressOf(w),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FormBuilderClipboard) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::FormBuilderClipboard::FormBuilderClipboard(const
+    qdesigner_internal::FormBuilderClipboard &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-formbuilderclipboard.html
+
+    Parameters
+    ----------
+
+    other : FormBuilderClipboard
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::FormBuilderClipboard, which stays Python's own.
+    """
+    #  qdesigner_internal::FormBuilderClipboard::FormBuilderClipboard(const
+    #      qdesigner_internal::FormBuilderClipboard &other)
+    self._noteCreation(FormBuilderClipboard, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal20FormBuilderClipboardC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

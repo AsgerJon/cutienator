@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -46,7 +48,10 @@ class FaviconImageRequester(QObject):
   Every function of Qt's FaviconImageRequester that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'iconRequestDone',
   'done'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  FaviconImageRequester that Python can read are attributes, 3 in all:
+  'm_imageSource', 'm_requestedSize', 'm_isIconUrl'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,60 @@ class FaviconImageRequester(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's FaviconImageRequester, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_imageSource = Field()
+  m_requestedSize = Field()
+  m_isIconUrl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageSource.GET
+  def _getM_imageSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl FaviconImageRequester::m_imageSource' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this FaviconImageRequester. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl FaviconImageRequester::m_imageSource
+    address = self.uglySide.call(
+        'ritual_get_21FaviconImageRequester13m_imageSource',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_requestedSize.GET
+  def _getM_requestedSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize FaviconImageRequester::m_requestedSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this FaviconImageRequester. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize FaviconImageRequester::m_requestedSize
+    address = self.uglySide.call(
+        'ritual_get_21FaviconImageRequester15m_requestedSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_isIconUrl.GET
+  def _getM_isIconUrl(self) -> bool:
+    """
+    Reads Qt's data member 'bool FaviconImageRequester::m_isIconUrl'.
+    """
+    #  reads the data member bool FaviconImageRequester::m_isIconUrl
+    return self.uglySide.call(
+        'ritual_get_21FaviconImageRequester11m_isIconUrl',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -134,6 +187,49 @@ class FaviconImageRequester(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_imageSource.SET
+  def _setM_imageSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl FaviconImageRequester::m_imageSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_imageSource', value, QUrl)
+    #  writes the data member QUrl FaviconImageRequester::m_imageSource
+    self.uglySide.call(
+        'ritual_set_21FaviconImageRequester13m_imageSource',
+        self._valueOf(value),
+    )
+
+  @m_requestedSize.SET
+  def _setM_requestedSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize FaviconImageRequester::m_requestedSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_requestedSize', value, QSize)
+    #  writes the data member QSize FaviconImageRequester::m_requestedSize
+    self.uglySide.call(
+        'ritual_set_21FaviconImageRequester15m_requestedSize',
+        self._valueOf(value),
+    )
+
+  @m_isIconUrl.SET
+  def _setM_isIconUrl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FaviconImageRequester::m_isIconUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isIconUrl', value, bool)
+    #  writes the data member bool FaviconImageRequester::m_isIconUrl
+    self.uglySide.call(
+        'ritual_set_21FaviconImageRequester11m_isIconUrl', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

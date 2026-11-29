@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QTimer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSmoothedAnimationTimer(QTimer):
@@ -36,7 +43,9 @@ class QSmoothedAnimationTimer(QTimer):
   Every function of Qt's QSmoothedAnimationTimer that has a ritual and that
   Python can call so far, 2 names in all: 'metaObject', 'stopAnimation'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QSmoothedAnimationTimer that
+  Python can read are attributes, 1 in all: 'm_animation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +104,32 @@ class QSmoothedAnimationTimer(QTimer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSmoothedAnimationTimer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_animation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[QSmoothedAnimation]:
+    """
+    Reads Qt's data member 'QSmoothedAnimation *
+    QSmoothedAnimationTimer::m_animation'.
+    """
+    #  reads the data member QSmoothedAnimation *
+    #      QSmoothedAnimationTimer::m_animation
+    address = self.uglySide.call(
+        'ritual_get_23QSmoothedAnimationTimer11m_animation',
+    )
+    from . import QSmoothedAnimation
+    return QSmoothedAnimation._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -127,6 +156,23 @@ class QSmoothedAnimationTimer(QTimer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animation.SET
+  def _setM_animation(self, value: QSmoothedAnimation) -> None:
+    """
+    Writes Qt's data member 'QSmoothedAnimation *
+    QSmoothedAnimationTimer::m_animation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSmoothedAnimation
+    if not isinstance(value, (QSmoothedAnimation, NoneType)):
+      raise TypeException('m_animation', value, QSmoothedAnimation, NoneType)
+    #  writes the data member QSmoothedAnimation *
+    #      QSmoothedAnimationTimer::m_animation
+    self.uglySide.call(
+        'ritual_set_23QSmoothedAnimationTimer11m_animation',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

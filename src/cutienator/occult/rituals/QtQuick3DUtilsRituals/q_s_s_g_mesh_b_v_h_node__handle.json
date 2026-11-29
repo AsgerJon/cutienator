@@ -12,6 +12,15 @@
     "ritual_ZN15QSSGMeshBVHNode6HandleC1EP11QSSGMeshBVHm": [
       "address", "address", "size_t"
     ],
-    "ritual_ZN15QSSGMeshBVHNode6HandleD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSSGMeshBVHNode6HandleD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSSGMeshBVHNode6HandleC1ERKS0_": ["address", "address"],
+    "ritual_get_15QSSGMeshBVHNode6Handle7m_owner": ["address", "address"],
+    "ritual_set_15QSSGMeshBVHNode6Handle7m_owner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGMeshBVHNode6Handle5m_idx": ["size_t", "address"],
+    "ritual_set_15QSSGMeshBVHNode6Handle5m_idx": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

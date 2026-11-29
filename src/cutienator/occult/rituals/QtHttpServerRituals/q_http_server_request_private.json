@@ -14,6 +14,64 @@
     ],
     "ritual_ZN25QHttpServerRequestPrivateC1Ev": ["address"],
     "ritual_ZN25QHttpServerRequestPrivateC1ERKS_": ["address", "address"],
-    "ritual_ZN25QHttpServerRequestPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN25QHttpServerRequestPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_25QHttpServerRequestPrivate3url": ["address", "address"],
+    "ritual_set_25QHttpServerRequestPrivate3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate6method": ["int", "address"],
+    "ritual_set_25QHttpServerRequestPrivate6method": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate7headers": ["address", "address"],
+    "ritual_set_25QHttpServerRequestPrivate7headers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate13remoteAddress": [
+      "address", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate13remoteAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate10remotePort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate10remotePort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate12localAddress": [
+      "address", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate12localAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate9localPort": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate9localPort": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate12majorVersion": [
+      "int", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate12majorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate12minorVersion": [
+      "int", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate12minorVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_25QHttpServerRequestPrivate16sslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QHttpServerRequestPrivate4body": ["address", "address"],
+    "ritual_set_25QHttpServerRequestPrivate4body": [
+      "nothing", "address", "address"
+    ]
   }
 }

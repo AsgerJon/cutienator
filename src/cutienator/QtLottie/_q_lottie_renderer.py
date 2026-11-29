@@ -15,14 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QLottieBase, QLottieBasicTransform, QLottieEllipse
   from . import QLottieFill, QLottieFillEffect, QLottieFreeFormShape
@@ -76,13 +78,22 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   'setTrimmingState', 'trimmingState', 'render', 'renderPathElements',
   'finish', 'saveTrimmingState', 'restoreTrimmingState', 'applyTransform'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QLottieRenderer that Python
+  can read are attributes, 1 in all: 'm_trimmingState'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QLottieRenderer::~QLottieRenderer()': the destructor: Python never
     removes a C++ QLottieRenderer.
+
+  What has no ritual
+  ------------------
+
+  1 of the 31 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
 
   What to expect
   --------------
@@ -95,6 +106,9 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QLottieRenderer.
+  - Each name of Qt's QLottieRenderer that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QLottieRenderer, each a class in here as in
@@ -321,12 +335,29 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_trimmingState = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_trimmingState.GET
+  def _getM_trimmingState(self) -> TrimmingState:
+    """
+    Reads Qt's data member 'QLottieRenderer::TrimmingState
+    QLottieRenderer::m_trimmingState'.
+    """
+    #  reads the data member TrimmingState QLottieRenderer::m_trimmingState
+    return QLottieRenderer.TrimmingState(self.uglySide.call(
+        'ritual_get_15QLottieRenderer15m_trimmingState',
+    ))
 
   def trimmingState(self) -> TrimmingState:
     """
@@ -351,6 +382,21 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_trimmingState.SET
+  def _setM_trimmingState(self, value: TrimmingState) -> None:
+    """
+    Writes Qt's data member 'QLottieRenderer::TrimmingState
+    QLottieRenderer::m_trimmingState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLottieRenderer.TrimmingState):
+      raise TypeException(
+          'm_trimmingState', value, QLottieRenderer.TrimmingState)
+    #  writes the data member TrimmingState QLottieRenderer::m_trimmingState
+    self.uglySide.call(
+        'ritual_set_15QLottieRenderer15m_trimmingState', value.value,
+    )
 
   @overload(TrimmingState)
   def setTrimmingState(self, state: TrimmingState) -> None:
@@ -386,6 +432,19 @@ class QLottieRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QLottieRenderer::QLottieRenderer()': the class is abstract, so C++
+    cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QLottieRenderer.__init__' has no cute function yet. Qt's "
+        "'QLottieRenderer::QLottieRenderer()': the class is abstract, so "
+        "C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

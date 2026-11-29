@@ -64,8 +64,9 @@ class QNetworkReplyHttpImpl(QNetworkReply):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QNetworkReplyHttpImpl::~QNetworkReplyHttpImpl()': the destructor:
     Python never removes a C++ QNetworkReplyHttpImpl.
-  - Qt's 'qint64 QNetworkReplyHttpImpl::readData(char *a0, qint64 a1)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QNetworkReplyHttpImpl::readData(char *a0, qint64 a1)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'const QNetworkReplyHttpImplPrivate *QNetworkReplyHttpImpl::d_func()
     const': takes in Python what 'QNetworkReplyHttpImplPrivate
     *QNetworkReplyHttpImpl::d_func()' takes.

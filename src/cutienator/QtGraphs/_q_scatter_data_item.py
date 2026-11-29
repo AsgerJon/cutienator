@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +43,9 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QScatterDataItem that has a ritual and that Python
   can call so far, 10 names in all: 'setPosition', 'position', 'setRotation',
   'rotation', 'setX', 'setY', 'setZ', 'x', 'y', 'z'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  Python, in 5 ways; see '__init__'. The data members of Qt's
+  QScatterDataItem that Python can read are attributes, 3 in all:
+  'm_position', 'm_rotation', 'reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,54 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScatterDataItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_rotation = Field()
+  reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QScatterDataItem::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QScatterDataItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QScatterDataItem::m_position
+    address = self.uglySide.call('ritual_get_16QScatterDataItem10m_position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion QScatterDataItem::m_rotation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScatterDataItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion QScatterDataItem::m_rotation
+    address = self.uglySide.call('ritual_get_16QScatterDataItem10m_rotation')
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @reserved.GET
+  def _getReserved(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QScatterDataItem::reserved'.
+    """
+    #  reads the data member quintptr QScatterDataItem::reserved
+    return self.uglySide.call('ritual_get_16QScatterDataItem8reserved')
 
   def position(self) -> QVector3D:
     """
@@ -157,6 +204,45 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QScatterDataItem::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D QScatterDataItem::m_position
+    self.uglySide.call(
+        'ritual_set_16QScatterDataItem10m_position', self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion QScatterDataItem::m_rotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_rotation', value, QQuaternion)
+    #  writes the data member QQuaternion QScatterDataItem::m_rotation
+    self.uglySide.call(
+        'ritual_set_16QScatterDataItem10m_rotation', self._valueOf(value),
+    )
+
+  @reserved.SET
+  def _setReserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QScatterDataItem::reserved'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reserved', value, int)
+    #  writes the data member quintptr QScatterDataItem::reserved
+    self.uglySide.call('ritual_set_16QScatterDataItem8reserved', value)
 
   @overload(QVector3D)
   def setPosition(self, pos: QVector3D) -> None:
@@ -254,6 +340,18 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScatterDataItem:
+    """
+    Gives a new QScatterDataItem made by Qt's copy constructor: a C++
+    QScatterDataItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScatterDataItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QScatterDataItem:
+    """As '__copy__': C++ copies a QScatterDataItem whole."""
+    return QScatterDataItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,6 +444,27 @@ class QScatterDataItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScatterDataItem, lambda: Rituals.call(
         'ritual_ZN16QScatterDataItemC1E9QVector3DRK11QQuaternion',
         self._valueOf(position), self._valueOf(rotation),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScatterDataItem) -> None:
+    """
+    Notes what was given, for Qt's 'QScatterDataItem::QScatterDataItem(const
+    QScatterDataItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscatterdataitem.html#QScatterDataItem
+
+    Parameters
+    ----------
+
+    other : QScatterDataItem
+      Passed on as a value: Qt reads the C++ QScatterDataItem, which stays
+      Python's own.
+    """
+    #  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
+    self._noteCreation(QScatterDataItem, lambda: Rituals.call(
+        'ritual_ZN16QScatterDataItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

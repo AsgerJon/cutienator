@@ -41,6 +41,12 @@
     ],
     "ritual_own_ZN27QQuickPlatformMessageDialog4hideEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQuickPlatformMessageDialog8m_dialog": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickPlatformMessageDialog8m_dialog": [
+      "nothing", "address", "address"
     ]
   }
 }

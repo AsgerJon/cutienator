@@ -366,3 +366,38 @@ void ritual_ZN18QSharedMemoryPosixD1Ev(QSharedMemoryPosix *self) {
 }
 
 #endif  // QT_CONFIG(sharedmemory)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sharedmemory)
+
+//  QSharedMemoryPosix::QSharedMemoryPosix()
+extern "C" Q_DECL_EXPORT
+QSharedMemoryPosix *ritual_ZN18QSharedMemoryPosixC1Ev() {
+  return new QSharedMemoryPosix();
+}
+
+//  QSharedMemoryPosix::QSharedMemoryPosix(const QSharedMemoryPosix &other)
+extern "C" Q_DECL_EXPORT
+QSharedMemoryPosix *ritual_ZN18QSharedMemoryPosixC1ERKS_(
+    const QSharedMemoryPosix *other) {
+  return new QSharedMemoryPosix(*other);
+}
+
+//  reads the data member int QSharedMemoryPosix::hand
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSharedMemoryPosix4hand(QSharedMemoryPosix *self) {
+  return self->hand;
+}
+
+//  writes the data member int QSharedMemoryPosix::hand
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSharedMemoryPosix4hand(
+    QSharedMemoryPosix *self,
+    int value) {
+  self->hand = value;
+}
+
+#endif  // QT_CONFIG(sharedmemory)

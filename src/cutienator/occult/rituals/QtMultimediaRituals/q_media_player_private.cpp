@@ -143,3 +143,103 @@ void ritual_ZN19QMediaPlayerPrivate12setVideoSinkEP10QVideoSink(
     QVideoSink *sink) {
   self->setVideoSink(sink);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtMultimedia/qplaybackoptions.h>
+
+//  reads the data member QPlatformMediaPlayer * QMediaPlayerPrivate::control
+extern "C" Q_DECL_EXPORT
+QPlatformMediaPlayer *ritual_get_19QMediaPlayerPrivate7control(
+    QMediaPlayerPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QPlatformMediaPlayer *
+//      QMediaPlayerPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate7control(
+    QMediaPlayerPrivate *self,
+    QPlatformMediaPlayer *value) {
+  self->control = value;
+}
+
+//  reads the data member QUrl QMediaPlayerPrivate::qrcMedia
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QMediaPlayerPrivate8qrcMedia(QMediaPlayerPrivate *self) {
+  return &self->qrcMedia;
+}
+
+//  writes the data member QUrl QMediaPlayerPrivate::qrcMedia
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate8qrcMedia(
+    QMediaPlayerPrivate *self,
+    const QUrl *value) {
+  self->qrcMedia = *value;
+}
+
+//  reads the data member QUrl QMediaPlayerPrivate::source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QMediaPlayerPrivate6source(QMediaPlayerPrivate *self) {
+  return &self->source;
+}
+
+//  writes the data member QUrl QMediaPlayerPrivate::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate6source(
+    QMediaPlayerPrivate *self,
+    const QUrl *value) {
+  self->source = *value;
+}
+
+//  reads the data member QIODevice * QMediaPlayerPrivate::stream
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_19QMediaPlayerPrivate6stream(
+    QMediaPlayerPrivate *self) {
+  return self->stream;
+}
+
+//  writes the data member QIODevice * QMediaPlayerPrivate::stream
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate6stream(
+    QMediaPlayerPrivate *self,
+    QIODevice *value) {
+  self->stream = value;
+}
+
+//  reads the data member QPlaybackOptions
+//      QMediaPlayerPrivate::playbackOptions
+extern "C" Q_DECL_EXPORT
+QPlaybackOptions *ritual_get_19QMediaPlayerPrivate15playbackOptions(
+    QMediaPlayerPrivate *self) {
+  return &self->playbackOptions;
+}
+
+//  writes the data member QPlaybackOptions
+//      QMediaPlayerPrivate::playbackOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate15playbackOptions(
+    QMediaPlayerPrivate *self,
+    const QPlaybackOptions *value) {
+  self->playbackOptions = *value;
+}
+
+//  reads the data member QMediaPlayer::PlaybackState
+//      QMediaPlayerPrivate::state
+extern "C" Q_DECL_EXPORT
+QMediaPlayer::PlaybackState ritual_get_19QMediaPlayerPrivate5state(
+    QMediaPlayerPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QMediaPlayer::PlaybackState
+//      QMediaPlayerPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QMediaPlayerPrivate5state(
+    QMediaPlayerPrivate *self,
+    QMediaPlayer::PlaybackState value) {
+  self->state = value;
+}

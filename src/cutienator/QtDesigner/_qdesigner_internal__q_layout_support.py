@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +72,10 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   'setCurrentCellFromIndicatorOnEmptyCell', 'setCurrentCellFromIndicator',
   'extendedGeometry', 'supportsIndicatorOrientation', 'itemInfo', 'layout',
   'gridLayout', 'widget', 'setInsertMode'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's qdesigner_internal::QLayoutSupport that Python can read are
+  attributes, 4 in all: 'm_formWindow', 'm_helper', 'm_currentIndex',
+  'm_currentInsertMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -472,12 +477,75 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QLayoutSupport, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_formWindow = Field()
+  m_helper = Field()
+  m_currentIndex = Field()
+  m_currentInsertMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::QLayoutSupport::m_formWindow'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::QLayoutSupport::m_formWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14QLayoutSupport12m_formWindow',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @m_helper.GET
+  def _getM_helper(self) -> Optional[qdesigner_internal.LayoutHelper]:
+    """
+    Reads Qt's data member 'qdesigner_internal::LayoutHelper *
+    qdesigner_internal::QLayoutSupport::m_helper'.
+    """
+    #  reads the data member LayoutHelper *
+    #      qdesigner_internal::QLayoutSupport::m_helper
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14QLayoutSupport8m_helper',
+    )
+    return qdesigner_internal.LayoutHelper._cuteAt(address)
+
+  @m_currentIndex.GET
+  def _getM_currentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::QLayoutSupport::m_currentIndex'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::QLayoutSupport::m_currentIndex
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal14QLayoutSupport14m_currentIndex',
+    )
+
+  @m_currentInsertMode.GET
+  def _getM_currentInsertMode(
+      self,
+  ) -> QDesignerLayoutDecorationExtension.InsertMode:
+    """
+    Reads Qt's data member 'QDesignerLayoutDecorationExtension::InsertMode
+    qdesigner_internal::QLayoutSupport::m_currentInsertMode'.
+    """
+    #  reads the data member InsertMode
+    #      qdesigner_internal::QLayoutSupport::m_currentInsertMode
+    return QDesignerLayoutDecorationExtension.InsertMode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal14QLayoutSupport19m_currentInsertMo'
+        'de',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -896,6 +964,78 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_formWindow.SET
+  def _setM_formWindow(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::QLayoutSupport::m_formWindow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::QLayoutSupport::m_formWindow
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14QLayoutSupport12m_formWindow',
+        self._addressOf(value),
+    )
+
+  @m_helper.SET
+  def _setM_helper(self, value: qdesigner_internal.LayoutHelper) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::LayoutHelper *
+    qdesigner_internal::QLayoutSupport::m_helper'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.LayoutHelper, NoneType)):
+      raise TypeException(
+          'm_helper', value, qdesigner_internal.LayoutHelper, NoneType)
+    #  writes the data member LayoutHelper *
+    #      qdesigner_internal::QLayoutSupport::m_helper
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14QLayoutSupport8m_helper',
+        self._addressOf(value),
+    )
+
+  @m_currentIndex.SET
+  def _setM_currentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::QLayoutSupport::m_currentIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentIndex', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::QLayoutSupport::m_currentIndex
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14QLayoutSupport14m_currentIndex',
+        value,
+    )
+
+  @m_currentInsertMode.SET
+  def _setM_currentInsertMode(
+      self,
+      value: QDesignerLayoutDecorationExtension.InsertMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDesignerLayoutDecorationExtension::InsertMode
+    qdesigner_internal::QLayoutSupport::m_currentInsertMode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDesignerLayoutDecorationExtension.InsertMode):
+      raise TypeException(
+          'm_currentInsertMode', value, QDesignerLayoutDecorationExtension.InsertMode)
+    #  writes the data member InsertMode
+    #      qdesigner_internal::QLayoutSupport::m_currentInsertMode
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14QLayoutSupport19m_currentInsertMo'
+        'de',
+        value.value,
+    )
 
   @overload(int)
   def setCurrentCellFromIndicatorOnEmptyCell(self, index: int) -> None:

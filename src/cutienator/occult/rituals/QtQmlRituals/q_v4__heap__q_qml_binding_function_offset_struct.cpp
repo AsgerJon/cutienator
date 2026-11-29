@@ -14,3 +14,22 @@ void ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructD1Ev(
     QV4::Heap::QQmlBindingFunctionOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::QQmlBindingFunctionOffsetStruct::QQmlBindingFunctionOffsetStru
+//      ct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::QQmlBindingFunctionOffsetStruct *ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructC1Ev() {
+  return new QV4::Heap::QQmlBindingFunctionOffsetStruct();
+}
+
+//  QV4::Heap::QQmlBindingFunctionOffsetStruct::QQmlBindingFunctionOffsetStru
+//      ct(const QV4::Heap::QQmlBindingFunctionOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::QQmlBindingFunctionOffsetStruct *ritual_ZN3QV44Heap31QQmlBindingFunctionOffsetStructC1ERKS1_(
+    const QV4::Heap::QQmlBindingFunctionOffsetStruct *other) {
+  return new QV4::Heap::QQmlBindingFunctionOffsetStruct(*other);
+}

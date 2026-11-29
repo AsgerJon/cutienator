@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime19ThrowReferenceError4callEPNS_15ExecutionEngineEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime19ThrowReferenceErrorD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime19ThrowReferenceErrorD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime19ThrowReferenceErrorC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime19ThrowReferenceErrorC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

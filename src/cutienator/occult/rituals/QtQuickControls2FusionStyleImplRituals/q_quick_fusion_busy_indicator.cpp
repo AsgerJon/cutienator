@@ -346,3 +346,37 @@ void ritual_own_ZN25QQuickFusionBusyIndicator10itemChangeEN10QQuickItem10ItemCha
       change,
       *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickFusionBusyIndicator::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickFusionBusyIndicator9m_running(
+    QQuickFusionBusyIndicator *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuickFusionBusyIndicator::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickFusionBusyIndicator9m_running(
+    QQuickFusionBusyIndicator *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member QColor QQuickFusionBusyIndicator::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QQuickFusionBusyIndicator7m_color(
+    QQuickFusionBusyIndicator *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickFusionBusyIndicator::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickFusionBusyIndicator7m_color(
+    QQuickFusionBusyIndicator *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

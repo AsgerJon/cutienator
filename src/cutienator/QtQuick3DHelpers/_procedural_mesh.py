@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,16 +51,21 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's ProceduralMesh that has a ritual and that Python can
-  call so far, 37 names in all: 'metaObject', 'tr', 'positions',
-  'setPositions', 'primitiveMode', 'setPrimitiveMode', 'normals',
-  'setNormals', 'tangents', 'setTangents', 'binormals', 'setBinormals',
-  'uv0s', 'setUv0s', 'uv1s', 'setUv1s', 'colors', 'setColors', 'joints',
-  'setJoints', 'weights', 'setWeights', 'positionsChanged',
-  'primitiveModeChanged', 'indexesChanged', 'normalsChanged',
-  'tangentsChanged', 'binormalsChanged', 'uv0sChanged', 'uv1sChanged',
-  'colorsChanged', 'jointsChanged', 'weightsChanged', 'requestUpdate',
-  'updateGeometry', 'subsetDestroyed', 'supportsTriangleFanPrimitive'. It can
-  be made from Python, in 1 way; see '__init__'.
+  call so far, 39 names in all: 'metaObject', 'tr', 'positions',
+  'setPositions', 'primitiveMode', 'setPrimitiveMode', 'indexes',
+  'setIndexes', 'normals', 'setNormals', 'tangents', 'setTangents',
+  'binormals', 'setBinormals', 'uv0s', 'setUv0s', 'uv1s', 'setUv1s',
+  'colors', 'setColors', 'joints', 'setJoints', 'weights', 'setWeights',
+  'positionsChanged', 'primitiveModeChanged', 'indexesChanged',
+  'normalsChanged', 'tangentsChanged', 'binormalsChanged', 'uv0sChanged',
+  'uv1sChanged', 'colorsChanged', 'jointsChanged', 'weightsChanged',
+  'requestUpdate', 'updateGeometry', 'subsetDestroyed',
+  'supportsTriangleFanPrimitive'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's ProceduralMesh that Python can read
+  are attributes, 13 in all: 'm_updateRequested', 'm_primitiveMode',
+  'm_positions', 'm_indexes', 'm_normals', 'm_tangents', 'm_binormals',
+  'm_uv0s', 'm_uv1s', 'm_colors', 'm_joints', 'm_weights', 'm_subsets'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +74,6 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     inner workings.
   - Qt's 'int ProceduralMesh::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'QList<unsigned int> ProceduralMesh::indexes() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void ProceduralMesh::setIndexes(const QList<unsigned int>
-    &newIndexes)': names 'QList<unsigned int>', which has no cute class yet.
   - Qt's 'QQmlListProperty<ProceduralMeshSubset> ProceduralMesh::subsets()':
     gives a type Python has no way to take yet.
   - Qt's 'void ProceduralMesh::qmlAppendProceduralMeshSubset(
@@ -107,10 +110,10 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's ProceduralMesh that has no cute function yet,
-    'indexes', 'qmlAppendProceduralMeshSubset',
-    'qmlClearProceduralMeshSubset', 'qmlProceduralMeshSubsetAt',
-    'qmlProceduralMeshSubsetCount', 'setIndexes', 'subsets', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'qmlAppendProceduralMeshSubset', 'qmlClearProceduralMeshSubset',
+    'qmlProceduralMeshSubsetAt', 'qmlProceduralMeshSubsetCount', 'subsets',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside ProceduralMesh, each a class in here as in
@@ -189,12 +192,194 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ProceduralMesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_updateRequested = Field()
+  m_primitiveMode = Field()
+  m_positions = Field()
+  m_indexes = Field()
+  m_normals = Field()
+  m_tangents = Field()
+  m_binormals = Field()
+  m_uv0s = Field()
+  m_uv1s = Field()
+  m_colors = Field()
+  m_joints = Field()
+  m_weights = Field()
+  m_subsets = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_updateRequested.GET
+  def _getM_updateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool ProceduralMesh::m_updateRequested'.
+    """
+    #  reads the data member bool ProceduralMesh::m_updateRequested
+    return self.uglySide.call(
+        'ritual_get_14ProceduralMesh17m_updateRequested',
+    )
+
+  @m_primitiveMode.GET
+  def _getM_primitiveMode(self) -> PrimitiveMode:
+    """
+    Reads Qt's data member 'ProceduralMesh::PrimitiveMode
+    ProceduralMesh::m_primitiveMode'.
+    """
+    #  reads the data member PrimitiveMode ProceduralMesh::m_primitiveMode
+    return ProceduralMesh.PrimitiveMode(self.uglySide.call(
+        'ritual_get_14ProceduralMesh15m_primitiveMode',
+    ))
+
+  @m_positions.GET
+  def _getM_positions(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D> ProceduralMesh::m_positions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector3D> ProceduralMesh::m_positions
+    address = self.uglySide.call('ritual_get_14ProceduralMesh11m_positions')
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_indexes.GET
+  def _getM_indexes(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<unsigned int> ProceduralMesh::m_indexes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<unsigned int> ProceduralMesh::m_indexes
+    address = self.uglySide.call('ritual_get_14ProceduralMesh9m_indexes')
+    return QList['quint32']._cuteInside(address, self)
+
+  @m_normals.GET
+  def _getM_normals(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D> ProceduralMesh::m_normals' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector3D> ProceduralMesh::m_normals
+    address = self.uglySide.call('ritual_get_14ProceduralMesh9m_normals')
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_tangents.GET
+  def _getM_tangents(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D> ProceduralMesh::m_tangents' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector3D> ProceduralMesh::m_tangents
+    address = self.uglySide.call('ritual_get_14ProceduralMesh10m_tangents')
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_binormals.GET
+  def _getM_binormals(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D> ProceduralMesh::m_binormals' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector3D> ProceduralMesh::m_binormals
+    address = self.uglySide.call('ritual_get_14ProceduralMesh11m_binormals')
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_uv0s.GET
+  def _getM_uv0s(self) -> QList[QVector2D]:
+    """
+    Reads Qt's data member 'QList<QVector2D> ProceduralMesh::m_uv0s' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector2D> ProceduralMesh::m_uv0s
+    address = self.uglySide.call('ritual_get_14ProceduralMesh6m_uv0s')
+    from ..QtGui import QVector2D
+    return QList[QVector2D]._cuteInside(address, self)
+
+  @m_uv1s.GET
+  def _getM_uv1s(self) -> QList[QVector2D]:
+    """
+    Reads Qt's data member 'QList<QVector2D> ProceduralMesh::m_uv1s' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector2D> ProceduralMesh::m_uv1s
+    address = self.uglySide.call('ritual_get_14ProceduralMesh6m_uv1s')
+    from ..QtGui import QVector2D
+    return QList[QVector2D]._cuteInside(address, self)
+
+  @m_colors.GET
+  def _getM_colors(self) -> QList[QVector4D]:
+    """
+    Reads Qt's data member 'QList<QVector4D> ProceduralMesh::m_colors' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector4D> ProceduralMesh::m_colors
+    address = self.uglySide.call('ritual_get_14ProceduralMesh8m_colors')
+    from ..QtGui import QVector4D
+    return QList[QVector4D]._cuteInside(address, self)
+
+  @m_joints.GET
+  def _getM_joints(self) -> QList[QVector4D]:
+    """
+    Reads Qt's data member 'QList<QVector4D> ProceduralMesh::m_joints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector4D> ProceduralMesh::m_joints
+    address = self.uglySide.call('ritual_get_14ProceduralMesh8m_joints')
+    from ..QtGui import QVector4D
+    return QList[QVector4D]._cuteInside(address, self)
+
+  @m_weights.GET
+  def _getM_weights(self) -> QList[QVector4D]:
+    """
+    Reads Qt's data member 'QList<QVector4D> ProceduralMesh::m_weights' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ProceduralMesh. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector4D> ProceduralMesh::m_weights
+    address = self.uglySide.call('ritual_get_14ProceduralMesh9m_weights')
+    from ..QtGui import QVector4D
+    return QList[QVector4D]._cuteInside(address, self)
+
+  @m_subsets.GET
+  def _getM_subsets(self) -> QList[ProceduralMeshSubset]:
+    """
+    Reads Qt's data member 'QList<ProceduralMeshSubset *>
+    ProceduralMesh::m_subsets' in place: what it gives stands for the member
+    itself, and a change made through it changes this ProceduralMesh. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ProceduralMeshSubset *>
+    #      ProceduralMesh::m_subsets
+    address = self.uglySide.call('ritual_get_14ProceduralMesh9m_subsets')
+    from . import ProceduralMeshSubset
+    return QList[ProceduralMeshSubset]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -249,6 +434,22 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     return ProceduralMesh.PrimitiveMode(self.uglySide.call(
         'ritual_ZNK14ProceduralMesh13primitiveModeEv',
     ))
+
+  def indexes(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<unsigned int> ProceduralMesh::indexes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/proceduralmesh.html#indexes
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<unsigned int> ProceduralMesh::indexes() const
+    address = self.uglySide.call('ritual_ZNK14ProceduralMesh7indexesEv')
+    return QList['quint32']._cuteOwning(address)
 
   def normals(self) -> QList[QVector3D]:
     """
@@ -402,6 +603,211 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_updateRequested.SET
+  def _setM_updateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ProceduralMesh::m_updateRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateRequested', value, bool)
+    #  writes the data member bool ProceduralMesh::m_updateRequested
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh17m_updateRequested', value,
+    )
+
+  @m_primitiveMode.SET
+  def _setM_primitiveMode(self, value: PrimitiveMode) -> None:
+    """
+    Writes Qt's data member 'ProceduralMesh::PrimitiveMode
+    ProceduralMesh::m_primitiveMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, ProceduralMesh.PrimitiveMode):
+      raise TypeException(
+          'm_primitiveMode', value, ProceduralMesh.PrimitiveMode)
+    #  writes the data member PrimitiveMode ProceduralMesh::m_primitiveMode
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh15m_primitiveMode', value.value,
+    )
+
+  @m_positions.SET
+  def _setM_positions(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D> ProceduralMesh::m_positions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_positions', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D> ProceduralMesh::m_positions
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh11m_positions', self._valueOf(value),
+    )
+
+  @m_indexes.SET
+  def _setM_indexes(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<unsigned int> ProceduralMesh::m_indexes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('m_indexes', value, QList['quint32'])
+    #  writes the data member QList<unsigned int> ProceduralMesh::m_indexes
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh9m_indexes', self._valueOf(value),
+    )
+
+  @m_normals.SET
+  def _setM_normals(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D> ProceduralMesh::m_normals'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_normals', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D> ProceduralMesh::m_normals
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh9m_normals', self._valueOf(value),
+    )
+
+  @m_tangents.SET
+  def _setM_tangents(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D> ProceduralMesh::m_tangents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_tangents', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D> ProceduralMesh::m_tangents
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh10m_tangents', self._valueOf(value),
+    )
+
+  @m_binormals.SET
+  def _setM_binormals(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D> ProceduralMesh::m_binormals'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_binormals', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D> ProceduralMesh::m_binormals
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh11m_binormals', self._valueOf(value),
+    )
+
+  @m_uv0s.SET
+  def _setM_uv0s(self, value: QList[QVector2D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector2D> ProceduralMesh::m_uv0s'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector2D](value)
+    if not isinstance(value, QList[QVector2D]):
+      raise TypeException('m_uv0s', value, QList[QVector2D])
+    #  writes the data member QList<QVector2D> ProceduralMesh::m_uv0s
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh6m_uv0s', self._valueOf(value),
+    )
+
+  @m_uv1s.SET
+  def _setM_uv1s(self, value: QList[QVector2D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector2D> ProceduralMesh::m_uv1s'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector2D](value)
+    if not isinstance(value, QList[QVector2D]):
+      raise TypeException('m_uv1s', value, QList[QVector2D])
+    #  writes the data member QList<QVector2D> ProceduralMesh::m_uv1s
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh6m_uv1s', self._valueOf(value),
+    )
+
+  @m_colors.SET
+  def _setM_colors(self, value: QList[QVector4D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector4D> ProceduralMesh::m_colors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector4D](value)
+    if not isinstance(value, QList[QVector4D]):
+      raise TypeException('m_colors', value, QList[QVector4D])
+    #  writes the data member QList<QVector4D> ProceduralMesh::m_colors
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh8m_colors', self._valueOf(value),
+    )
+
+  @m_joints.SET
+  def _setM_joints(self, value: QList[QVector4D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector4D> ProceduralMesh::m_joints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector4D](value)
+    if not isinstance(value, QList[QVector4D]):
+      raise TypeException('m_joints', value, QList[QVector4D])
+    #  writes the data member QList<QVector4D> ProceduralMesh::m_joints
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh8m_joints', self._valueOf(value),
+    )
+
+  @m_weights.SET
+  def _setM_weights(self, value: QList[QVector4D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector4D> ProceduralMesh::m_weights'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector4D](value)
+    if not isinstance(value, QList[QVector4D]):
+      raise TypeException('m_weights', value, QList[QVector4D])
+    #  writes the data member QList<QVector4D> ProceduralMesh::m_weights
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh9m_weights', self._valueOf(value),
+    )
+
+  @m_subsets.SET
+  def _setM_subsets(self, value: QList[ProceduralMeshSubset]) -> None:
+    """
+    Writes Qt's data member 'QList<ProceduralMeshSubset *>
+    ProceduralMesh::m_subsets'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import ProceduralMeshSubset
+    if isinstance(value, (list, tuple)):
+      value = QList[ProceduralMeshSubset](value)
+    if not isinstance(value, QList[ProceduralMeshSubset]):
+      raise TypeException('m_subsets', value, QList[ProceduralMeshSubset])
+    #  writes the data member QList<ProceduralMeshSubset *>
+    #      ProceduralMesh::m_subsets
+    self.uglySide.call(
+        'ritual_set_14ProceduralMesh9m_subsets', self._valueOf(value),
+    )
+
   @overload(QList[QVector3D])
   def setPositions(self, newPositions: QList[QVector3D]) -> None:
     """
@@ -444,6 +850,28 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN14ProceduralMesh16setPrimitiveModeENS_13PrimitiveModeE',
         newPrimitiveMode.value,
+    )
+
+  @overload(QList['quint32'])
+  def setIndexes(self, newIndexes: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void ProceduralMesh::setIndexes(const QList<unsigned int>
+    &newIndexes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/proceduralmesh.html#setIndexes
+
+    Parameters
+    ----------
+
+    newIndexes : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ProceduralMesh::setIndexes(const QList<unsigned int> &newIndexes)
+    self.uglySide.call(
+        'ritual_ZN14ProceduralMesh10setIndexesERK5QListIjE',
+        self._valueOf(newIndexes),
     )
 
   @overload(QList[QVector3D])
@@ -812,17 +1240,6 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def indexes(*__, **_) -> Never:
-    """
-    Qt's 'QList<unsigned int> ProceduralMesh::indexes() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralMesh.indexes' has no cute function yet. Qt's "
-        "'QList<unsigned int> ProceduralMesh::indexes() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def qmlAppendProceduralMeshSubset(*__, **_) -> Never:
     """
     Qt's 'void ProceduralMesh::qmlAppendProceduralMeshSubset(
@@ -882,18 +1299,6 @@ class ProceduralMesh(CuteMixin, metaclass=MetaCute):
         "duralMeshSubset> *list)': names "
         "'QQmlListProperty<ProceduralMeshSubset>', which has no cute class "
         "yet.")
-
-  @staticmethod
-  def setIndexes(*__, **_) -> Never:
-    """
-    Qt's 'void ProceduralMesh::setIndexes(const QList<unsigned int>
-    &newIndexes)': names 'QList<unsigned int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'ProceduralMesh.setIndexes' has no cute function yet. Qt's 'void "
-        "ProceduralMesh::setIndexes(const QList<unsigned int> "
-        "&newIndexes)': names 'QList<unsigned int>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def subsets(*__, **_) -> Never:

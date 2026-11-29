@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiTextureRenderTarget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,7 +42,10 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
   Python can call so far, 6 names in all: 'destroy', 'pixelSize',
   'devicePixelRatio', 'sampleCount', 'newCompatibleRenderPassDescriptor',
   'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QGles2TextureRenderTarget that Python can read are attributes, 3 in all:
+  'd', 'framebuffer', 'nonMsaaThrowawayDepthTexture'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +96,57 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2TextureRenderTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
+  framebuffer = Field()
+  nonMsaaThrowawayDepthTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> QGles2RenderTargetData:
+    """
+    Reads Qt's data member 'QGles2RenderTargetData
+    QGles2TextureRenderTarget::d' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGles2TextureRenderTarget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGles2RenderTargetData
+    #      QGles2TextureRenderTarget::d
+    address = self.uglySide.call('ritual_get_25QGles2TextureRenderTarget1d')
+    from . import QGles2RenderTargetData
+    return QGles2RenderTargetData._cuteInside(address, self)
+
+  @framebuffer.GET
+  def _getFramebuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QGles2TextureRenderTarget::framebuffer'.
+    """
+    #  reads the data member GLuint QGles2TextureRenderTarget::framebuffer
+    return self.uglySide.call(
+        'ritual_get_25QGles2TextureRenderTarget11framebuffer',
+    )
+
+  @nonMsaaThrowawayDepthTexture.GET
+  def _getNonMsaaThrowawayDepthTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    QGles2TextureRenderTarget::nonMsaaThrowawayDepthTexture'.
+    """
+    #  reads the data member GLuint
+    #      QGles2TextureRenderTarget::nonMsaaThrowawayDepthTexture
+    return self.uglySide.call(
+        'ritual_get_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTextu'
+        're',
+    )
 
   def pixelSize(self) -> QSize:
     """
@@ -148,6 +199,52 @@ class QGles2TextureRenderTarget(QRhiTextureRenderTarget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QGles2RenderTargetData) -> None:
+    """
+    Writes Qt's data member 'QGles2RenderTargetData
+    QGles2TextureRenderTarget::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGles2RenderTargetData
+    if not isinstance(value, QGles2RenderTargetData):
+      raise TypeException('d', value, QGles2RenderTargetData)
+    #  writes the data member QGles2RenderTargetData
+    #      QGles2TextureRenderTarget::d
+    self.uglySide.call(
+        'ritual_set_25QGles2TextureRenderTarget1d', self._valueOf(value),
+    )
+
+  @framebuffer.SET
+  def _setFramebuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QGles2TextureRenderTarget::framebuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('framebuffer', value, int)
+    #  writes the data member GLuint QGles2TextureRenderTarget::framebuffer
+    self.uglySide.call(
+        'ritual_set_25QGles2TextureRenderTarget11framebuffer', value,
+    )
+
+  @nonMsaaThrowawayDepthTexture.SET
+  def _setNonMsaaThrowawayDepthTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    QGles2TextureRenderTarget::nonMsaaThrowawayDepthTexture'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nonMsaaThrowawayDepthTexture', value, int)
+    #  writes the data member GLuint
+    #      QGles2TextureRenderTarget::nonMsaaThrowawayDepthTexture
+    self.uglySide.call(
+        'ritual_set_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTextu'
+        're',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,30 @@
     "rticles_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QSSGTriangleParticleD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGTriangleParticleD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGTriangleParticleC1Ev": ["address"],
+    "ritual_ZN20QSSGTriangleParticleC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGTriangleParticle8position": ["address", "address"],
+    "ritual_set_20QSSGTriangleParticle8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGTriangleParticle4size": ["float", "address"],
+    "ritual_set_20QSSGTriangleParticle4size": ["nothing", "address", "float"],
+    "ritual_get_20QSSGTriangleParticle8rotation": ["address", "address"],
+    "ritual_set_20QSSGTriangleParticle8rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGTriangleParticle3age": ["float", "address"],
+    "ritual_set_20QSSGTriangleParticle3age": ["nothing", "address", "float"],
+    "ritual_get_20QSSGTriangleParticle5color": ["address", "address"],
+    "ritual_set_20QSSGTriangleParticle5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGTriangleParticle6center": ["address", "address"],
+    "ritual_set_20QSSGTriangleParticle6center": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGTriangleParticle4fill": ["float", "address"],
+    "ritual_set_20QSSGTriangleParticle4fill": ["nothing", "address", "float"]
   }
 }

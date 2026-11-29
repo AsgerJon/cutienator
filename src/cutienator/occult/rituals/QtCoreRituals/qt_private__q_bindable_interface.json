@@ -4,6 +4,50 @@
     "QtCore/qproperty.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QtPrivate18QBindableInterfaceD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate18QBindableInterfaceD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate18QBindableInterfaceC1Ev": ["address"],
+    "ritual_ZN9QtPrivate18QBindableInterfaceC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate18QBindableInterface6getter": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface6getter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18QBindableInterface6setter": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface6setter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18QBindableInterface10getBinding": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface10getBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18QBindableInterface10setBinding": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface10setBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18QBindableInterface11makeBinding": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface11makeBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18QBindableInterface11setObserver": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface11setObserver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18QBindableInterface8metaType": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate18QBindableInterface8metaType": [
+      "nothing", "address", "address"
+    ]
   }
 }

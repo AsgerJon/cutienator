@@ -190,3 +190,54 @@ QContextMenuEvent *ritual_own_ZNK17QContextMenuEvent5cloneEv(
 }
 
 #endif  // !defined(QT_NO_CONTEXTMENU)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_CONTEXTMENU)
+
+//  reads the data member QPoint QContextMenuEvent::m_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QContextMenuEvent5m_pos(QContextMenuEvent *self) {
+  return &self->m_pos;
+}
+
+//  writes the data member QPoint QContextMenuEvent::m_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QContextMenuEvent5m_pos(
+    QContextMenuEvent *self,
+    const QPoint *value) {
+  self->m_pos = *value;
+}
+
+//  reads the data member QPoint QContextMenuEvent::m_globalPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QContextMenuEvent11m_globalPos(
+    QContextMenuEvent *self) {
+  return &self->m_globalPos;
+}
+
+//  writes the data member QPoint QContextMenuEvent::m_globalPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QContextMenuEvent11m_globalPos(
+    QContextMenuEvent *self,
+    const QPoint *value) {
+  self->m_globalPos = *value;
+}
+
+//  reads the data member uint QContextMenuEvent::m_reason
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17QContextMenuEvent8m_reason(QContextMenuEvent *self) {
+  return self->m_reason;
+}
+
+//  writes the data member uint QContextMenuEvent::m_reason
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QContextMenuEvent8m_reason(
+    QContextMenuEvent *self,
+    uint value) {
+  self->m_reason = value;
+}
+
+#endif  // !defined(QT_NO_CONTEXTMENU)

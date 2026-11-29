@@ -474,6 +474,18 @@ class QGeoSatelliteInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoSatelliteInfo:
+    """
+    Gives a new QGeoSatelliteInfo made by Qt's copy constructor: a C++
+    QGeoSatelliteInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoSatelliteInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoSatelliteInfo:
+    """As '__copy__': C++ copies a QGeoSatelliteInfo whole."""
+    return QGeoSatelliteInfo(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoSatelliteInfo) -> bool:
     """

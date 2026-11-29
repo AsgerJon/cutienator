@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class RequiredPropertiesAndTarget(RequiredProperties):
   -----------
 
   No function of Qt's RequiredPropertiesAndTarget yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  RequiredPropertiesAndTarget that Python can read are attributes, 1 in all:
+  'target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,6 +120,12 @@ class RequiredPropertiesAndTarget(RequiredProperties):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RequiredPropertiesAndTarget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  target = Field()
 
   #  Virtual Variables
 
@@ -123,9 +133,36 @@ class RequiredPropertiesAndTarget(RequiredProperties):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * RequiredPropertiesAndTarget::target'.
+    """
+    #  reads the data member QObject * RequiredPropertiesAndTarget::target
+    address = self.uglySide.call(
+        'ritual_get_27RequiredPropertiesAndTarget6target',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.SET
+  def _setTarget(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * RequiredPropertiesAndTarget::target'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('target', value, QObject, NoneType)
+    #  writes the data member QObject * RequiredPropertiesAndTarget::target
+    self.uglySide.call(
+        'ritual_set_27RequiredPropertiesAndTarget6target',
+        self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +171,18 @@ class RequiredPropertiesAndTarget(RequiredProperties):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> RequiredPropertiesAndTarget:
+    """
+    Gives a new RequiredPropertiesAndTarget made by Qt's copy constructor: a
+    C++ RequiredPropertiesAndTarget of its own, which Python owns, holding
+    what this one holds.
+    """
+    return RequiredPropertiesAndTarget(self)
+
+  def __deepcopy__(self, memo: dict) -> RequiredPropertiesAndTarget:
+    """As '__copy__': C++ copies a RequiredPropertiesAndTarget whole."""
+    return RequiredPropertiesAndTarget(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

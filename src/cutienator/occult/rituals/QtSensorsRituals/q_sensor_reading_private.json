@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN21QSensorReadingPrivateC1Ev": ["address"],
-    "ritual_ZN21QSensorReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSensorReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSensorReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_21QSensorReadingPrivate9timestamp": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_21QSensorReadingPrivate9timestamp": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

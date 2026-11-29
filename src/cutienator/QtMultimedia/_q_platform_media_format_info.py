@@ -14,15 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QMediaFormat
+from ..QtCore import QList
+from . import QImageCapture, QMediaFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDebug
 
 
@@ -39,8 +41,12 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformMediaFormatInfo that has a ritual and that
-  Python can call so far, 2 names in all: 'isSupported', 'fixupCodecMaps'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 5 names in all: 'supportedFileFormats',
+  'supportedAudioCodecs', 'supportedVideoCodecs', 'isSupported',
+  'fixupCodecMaps'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QPlatformMediaFormatInfo that Python can read are
+  attributes, 3 in all: 'encoders', 'decoders', 'imageFormats'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,18 +54,6 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QPlatformMediaFormatInfo::~QPlatformMediaFormatInfo()': the
     destructor: Python removes its C++ QPlatformMediaFormatInfo by it, and
     has no other use for it.
-  - Qt's 'QList<QMediaFormat::FileFormat>
-    QPlatformMediaFormatInfo::supportedFileFormats(const QMediaFormat
-    &constraints, QMediaFormat::ConversionMode m) const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<QMediaFormat::AudioCodec>
-    QPlatformMediaFormatInfo::supportedAudioCodecs(const QMediaFormat
-    &constraints, QMediaFormat::ConversionMode m) const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<QMediaFormat::VideoCodec>
-    QPlatformMediaFormatInfo::supportedVideoCodecs(const QMediaFormat
-    &constraints, QMediaFormat::ConversionMode m) const': gives a type Python
-    has no way to take yet.
 
   What to expect
   --------------
@@ -73,10 +67,6 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlatformMediaFormatInfo back gives a copy the ritual
     made for Python, in a new cute QPlatformMediaFormatInfo.
-  - Each name of Qt's QPlatformMediaFormatInfo that has no cute function yet,
-    'supportedAudioCodecs', 'supportedFileFormats', 'supportedVideoCodecs',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The classes Qt writes inside QPlatformMediaFormatInfo, each a class in
@@ -96,9 +86,11 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QPlatformMediaFormatInfo::CodecMap that has a
-    ritual and that Python can call so far, 1 name in all: '__rlshift__'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    ritual and that Python can call so far, 1 name in all: '__rlshift__'. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QPlatformMediaFormatInfo::CodecMap that Python can read are
+    attributes, 3 in all: 'format', 'audio', 'video'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -150,6 +142,15 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPlatformMediaFormatInfo::CodecMap, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    format = Field()
+    audio = Field()
+    video = Field()
 
     #  Virtual Variables
 
@@ -157,9 +158,105 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @format.GET
+    def _getFormat(self) -> QMediaFormat.FileFormat:
+      """
+      Reads Qt's data member 'QMediaFormat::FileFormat
+      QPlatformMediaFormatInfo::CodecMap::format'.
+      """
+      #  reads the data member QMediaFormat::FileFormat
+      #      QPlatformMediaFormatInfo::CodecMap::format
+      return QMediaFormat.FileFormat(self.uglySide.call(
+          'ritual_get_24QPlatformMediaFormatInfo8CodecMap6format',
+      ))
+
+    @audio.GET
+    def _getAudio(self) -> QList[QMediaFormat.AudioCodec]:
+      """
+      Reads Qt's data member 'QList<QMediaFormat::AudioCodec>
+      QPlatformMediaFormatInfo::CodecMap::audio' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QPlatformMediaFormatInfo::CodecMap. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QMediaFormat::AudioCodec>
+      #      QPlatformMediaFormatInfo::CodecMap::audio
+      address = self.uglySide.call(
+          'ritual_get_24QPlatformMediaFormatInfo8CodecMap5audio',
+      )
+      return QList[QMediaFormat.AudioCodec]._cuteInside(address, self)
+
+    @video.GET
+    def _getVideo(self) -> QList[QMediaFormat.VideoCodec]:
+      """
+      Reads Qt's data member 'QList<QMediaFormat::VideoCodec>
+      QPlatformMediaFormatInfo::CodecMap::video' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QPlatformMediaFormatInfo::CodecMap. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QMediaFormat::VideoCodec>
+      #      QPlatformMediaFormatInfo::CodecMap::video
+      address = self.uglySide.call(
+          'ritual_get_24QPlatformMediaFormatInfo8CodecMap5video',
+      )
+      return QList[QMediaFormat.VideoCodec]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @format.SET
+    def _setFormat(self, value: QMediaFormat.FileFormat) -> None:
+      """
+      Writes Qt's data member 'QMediaFormat::FileFormat
+      QPlatformMediaFormatInfo::CodecMap::format'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QMediaFormat.FileFormat):
+        raise TypeException('format', value, QMediaFormat.FileFormat)
+      #  writes the data member QMediaFormat::FileFormat
+      #      QPlatformMediaFormatInfo::CodecMap::format
+      self.uglySide.call(
+          'ritual_set_24QPlatformMediaFormatInfo8CodecMap6format',
+          value.value,
+      )
+
+    @audio.SET
+    def _setAudio(self, value: QList[QMediaFormat.AudioCodec]) -> None:
+      """
+      Writes Qt's data member 'QList<QMediaFormat::AudioCodec>
+      QPlatformMediaFormatInfo::CodecMap::audio'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QMediaFormat.AudioCodec](value)
+      if not isinstance(value, QList[QMediaFormat.AudioCodec]):
+        raise TypeException('audio', value, QList[QMediaFormat.AudioCodec])
+      #  writes the data member QList<QMediaFormat::AudioCodec>
+      #      QPlatformMediaFormatInfo::CodecMap::audio
+      self.uglySide.call(
+          'ritual_set_24QPlatformMediaFormatInfo8CodecMap5audio',
+          self._valueOf(value),
+      )
+
+    @video.SET
+    def _setVideo(self, value: QList[QMediaFormat.VideoCodec]) -> None:
+      """
+      Writes Qt's data member 'QList<QMediaFormat::VideoCodec>
+      QPlatformMediaFormatInfo::CodecMap::video'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QMediaFormat.VideoCodec](value)
+      if not isinstance(value, QList[QMediaFormat.VideoCodec]):
+        raise TypeException('video', value, QList[QMediaFormat.VideoCodec])
+      #  writes the data member QList<QMediaFormat::VideoCodec>
+      #      QPlatformMediaFormatInfo::CodecMap::video
+      self.uglySide.call(
+          'ritual_set_24QPlatformMediaFormatInfo8CodecMap5video',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +265,18 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CodecMap:
+      """
+      Gives a new QPlatformMediaFormatInfo::CodecMap made by Qt's copy
+      constructor: a C++ QPlatformMediaFormatInfo::CodecMap of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QPlatformMediaFormatInfo.CodecMap(self)
+
+    def __deepcopy__(self, memo: dict) -> CodecMap:
+      """As '__copy__': C++ copies a QPlatformMediaFormatInfo::CodecMap whole."""
+      return QPlatformMediaFormatInfo.CodecMap(self)
 
     @overload(QDebug)
     def __rlshift__(self, dbg: QDebug) -> QDebug:
@@ -211,6 +320,48 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPlatformMediaFormatInfo::CodecMap::CodecMap()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qplatformmediaformatinfo-codecmap.html#CodecMap
+      """
+      #  QPlatformMediaFormatInfo::CodecMap::CodecMap()
+      self._noteCreation(
+          QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.call(
+              'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QPlatformMediaFormatInfo.CodecMap) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPlatformMediaFormatInfo::CodecMap::CodecMap(const
+      QPlatformMediaFormatInfo::CodecMap &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qplatformmediaformatinfo-codecmap.html#CodecMap
+
+      Parameters
+      ----------
+
+      other : QPlatformMediaFormatInfo.CodecMap
+        Passed on as a value: Qt reads the C++
+        QPlatformMediaFormatInfo::CodecMap, which stays Python's own.
+      """
+      #  QPlatformMediaFormatInfo::CodecMap::CodecMap(const
+      #      QPlatformMediaFormatInfo::CodecMap &other)
+      self._noteCreation(
+          QPlatformMediaFormatInfo.CodecMap, lambda: Rituals.call(
+              'ritual_ZN24QPlatformMediaFormatInfo8CodecMapC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +381,19 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPlatformMediaFormatInfo::CodecMap>': the list of
+  #  QPlatformMediaFormatInfo::CodecMap, which 'QList[CodecMap]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QPlatformMediaFormatInfo::CodecMap.
+  QList.createKind(
+      CodecMap, 'value',
+      make='ritual_list_make_QPlatformMediaFormatInfo__CodecMap',
+      add='ritual_list_add_QPlatformMediaFormatInfo__CodecMap',
+      size='ritual_list_size_QPlatformMediaFormatInfo__CodecMap',
+      at='ritual_list_at_QPlatformMediaFormatInfo__CodecMap',
+      drop='ritual_list_drop_QPlatformMediaFormatInfo__CodecMap',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,12 +417,185 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMediaFormatInfo, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  encoders = Field()
+  decoders = Field()
+  imageFormats = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @encoders.GET
+  def _getEncoders(self) -> QList[CodecMap]:
+    """
+    Reads Qt's data member 'QList<QPlatformMediaFormatInfo::CodecMap>
+    QPlatformMediaFormatInfo::encoders' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QPlatformMediaFormatInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<CodecMap>
+    #      QPlatformMediaFormatInfo::encoders
+    address = self.uglySide.call(
+        'ritual_get_24QPlatformMediaFormatInfo8encoders',
+    )
+    return QList[QPlatformMediaFormatInfo.CodecMap]._cuteInside(address, self)
+
+  @decoders.GET
+  def _getDecoders(self) -> QList[CodecMap]:
+    """
+    Reads Qt's data member 'QList<QPlatformMediaFormatInfo::CodecMap>
+    QPlatformMediaFormatInfo::decoders' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QPlatformMediaFormatInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<CodecMap>
+    #      QPlatformMediaFormatInfo::decoders
+    address = self.uglySide.call(
+        'ritual_get_24QPlatformMediaFormatInfo8decoders',
+    )
+    return QList[QPlatformMediaFormatInfo.CodecMap]._cuteInside(address, self)
+
+  @imageFormats.GET
+  def _getImageFormats(self) -> QList[QImageCapture.FileFormat]:
+    """
+    Reads Qt's data member 'QList<QImageCapture::FileFormat>
+    QPlatformMediaFormatInfo::imageFormats' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QPlatformMediaFormatInfo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QImageCapture::FileFormat>
+    #      QPlatformMediaFormatInfo::imageFormats
+    address = self.uglySide.call(
+        'ritual_get_24QPlatformMediaFormatInfo12imageFormats',
+    )
+    return QList[QImageCapture.FileFormat]._cuteInside(address, self)
+
+  @overload(QMediaFormat, QMediaFormat.ConversionMode)
+  def supportedFileFormats(
+      self,
+      constraints: QMediaFormat,
+      m: QMediaFormat.ConversionMode,
+  ) -> QList[QMediaFormat.FileFormat]:
+    """
+    Calls Qt's 'QList<QMediaFormat::FileFormat>
+    QPlatformMediaFormatInfo::supportedFileFormats(const QMediaFormat
+    &constraints, QMediaFormat::ConversionMode m) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediaformatinfo.html#supportedFileFormats
+
+    Parameters
+    ----------
+
+    constraints : QMediaFormat
+      Passed on as a value: Qt reads the C++ QMediaFormat, which stays
+      Python's own.
+
+    m : QMediaFormat.ConversionMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QMediaFormat.FileFormat]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QMediaFormat::FileFormat>
+    #      QPlatformMediaFormatInfo::supportedFileFormats(const QMediaFormat
+    #      &constraints, QMediaFormat::ConversionMode m) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QPlatformMediaFormatInfo20supportedFileFormatsERK12QMe'
+        'diaFormatNS0_14ConversionModeE',
+        self._valueOf(constraints), m.value,
+    )
+    return QList[QMediaFormat.FileFormat]._cuteOwning(address)
+
+  @overload(QMediaFormat, QMediaFormat.ConversionMode)
+  def supportedAudioCodecs(
+      self,
+      constraints: QMediaFormat,
+      m: QMediaFormat.ConversionMode,
+  ) -> QList[QMediaFormat.AudioCodec]:
+    """
+    Calls Qt's 'QList<QMediaFormat::AudioCodec>
+    QPlatformMediaFormatInfo::supportedAudioCodecs(const QMediaFormat
+    &constraints, QMediaFormat::ConversionMode m) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediaformatinfo.html#supportedAudioCodecs
+
+    Parameters
+    ----------
+
+    constraints : QMediaFormat
+      Passed on as a value: Qt reads the C++ QMediaFormat, which stays
+      Python's own.
+
+    m : QMediaFormat.ConversionMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QMediaFormat.AudioCodec]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QMediaFormat::AudioCodec>
+    #      QPlatformMediaFormatInfo::supportedAudioCodecs(const QMediaFormat
+    #      &constraints, QMediaFormat::ConversionMode m) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QPlatformMediaFormatInfo20supportedAudioCodecsERK12QMe'
+        'diaFormatNS0_14ConversionModeE',
+        self._valueOf(constraints), m.value,
+    )
+    return QList[QMediaFormat.AudioCodec]._cuteOwning(address)
+
+  @overload(QMediaFormat, QMediaFormat.ConversionMode)
+  def supportedVideoCodecs(
+      self,
+      constraints: QMediaFormat,
+      m: QMediaFormat.ConversionMode,
+  ) -> QList[QMediaFormat.VideoCodec]:
+    """
+    Calls Qt's 'QList<QMediaFormat::VideoCodec>
+    QPlatformMediaFormatInfo::supportedVideoCodecs(const QMediaFormat
+    &constraints, QMediaFormat::ConversionMode m) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediaformatinfo.html#supportedVideoCodecs
+
+    Parameters
+    ----------
+
+    constraints : QMediaFormat
+      Passed on as a value: Qt reads the C++ QMediaFormat, which stays
+      Python's own.
+
+    m : QMediaFormat.ConversionMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QMediaFormat.VideoCodec]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QMediaFormat::VideoCodec>
+    #      QPlatformMediaFormatInfo::supportedVideoCodecs(const QMediaFormat
+    #      &constraints, QMediaFormat::ConversionMode m) const
+    address = self.uglySide.call(
+        'ritual_ZNK24QPlatformMediaFormatInfo20supportedVideoCodecsERK12QMe'
+        'diaFormatNS0_14ConversionModeE',
+        self._valueOf(constraints), m.value,
+    )
+    return QList[QMediaFormat.VideoCodec]._cuteOwning(address)
 
   @overload(QMediaFormat, QMediaFormat.ConversionMode)
   def isSupported(
@@ -295,6 +632,63 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @encoders.SET
+  def _setEncoders(self, value: QList[CodecMap]) -> None:
+    """
+    Writes Qt's data member 'QList<QPlatformMediaFormatInfo::CodecMap>
+    QPlatformMediaFormatInfo::encoders'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPlatformMediaFormatInfo.CodecMap](value)
+    if not isinstance(value, QList[QPlatformMediaFormatInfo.CodecMap]):
+      raise TypeException(
+          'encoders', value, QList[QPlatformMediaFormatInfo.CodecMap])
+    #  writes the data member QList<CodecMap>
+    #      QPlatformMediaFormatInfo::encoders
+    self.uglySide.call(
+        'ritual_set_24QPlatformMediaFormatInfo8encoders',
+        self._valueOf(value),
+    )
+
+  @decoders.SET
+  def _setDecoders(self, value: QList[CodecMap]) -> None:
+    """
+    Writes Qt's data member 'QList<QPlatformMediaFormatInfo::CodecMap>
+    QPlatformMediaFormatInfo::decoders'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QPlatformMediaFormatInfo.CodecMap](value)
+    if not isinstance(value, QList[QPlatformMediaFormatInfo.CodecMap]):
+      raise TypeException(
+          'decoders', value, QList[QPlatformMediaFormatInfo.CodecMap])
+    #  writes the data member QList<CodecMap>
+    #      QPlatformMediaFormatInfo::decoders
+    self.uglySide.call(
+        'ritual_set_24QPlatformMediaFormatInfo8decoders',
+        self._valueOf(value),
+    )
+
+  @imageFormats.SET
+  def _setImageFormats(self, value: QList[QImageCapture.FileFormat]) -> None:
+    """
+    Writes Qt's data member 'QList<QImageCapture::FileFormat>
+    QPlatformMediaFormatInfo::imageFormats'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QImageCapture.FileFormat](value)
+    if not isinstance(value, QList[QImageCapture.FileFormat]):
+      raise TypeException(
+          'imageFormats', value, QList[QImageCapture.FileFormat])
+    #  writes the data member QList<QImageCapture::FileFormat>
+    #      QPlatformMediaFormatInfo::imageFormats
+    self.uglySide.call(
+        'ritual_set_24QPlatformMediaFormatInfo12imageFormats',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,6 +696,18 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlatformMediaFormatInfo:
+    """
+    Gives a new QPlatformMediaFormatInfo made by Qt's copy constructor: a C++
+    QPlatformMediaFormatInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlatformMediaFormatInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformMediaFormatInfo:
+    """As '__copy__': C++ copies a QPlatformMediaFormatInfo whole."""
+    return QPlatformMediaFormatInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,6 +726,29 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     #  QPlatformMediaFormatInfo::QPlatformMediaFormatInfo()
     self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.call(
         'ritual_ZN24QPlatformMediaFormatInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformMediaFormatInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformMediaFormatInfo::QPlatformMediaFormatInfo(const
+    QPlatformMediaFormatInfo &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformmediaformatinfo.html
+
+    Parameters
+    ----------
+
+    other : QPlatformMediaFormatInfo
+      Passed on as a value: Qt reads the C++ QPlatformMediaFormatInfo, which
+      stays Python's own.
+    """
+    #  QPlatformMediaFormatInfo::QPlatformMediaFormatInfo(const
+    #      QPlatformMediaFormatInfo &other)
+    self._noteCreation(QPlatformMediaFormatInfo, lambda: Rituals.call(
+        'ritual_ZN24QPlatformMediaFormatInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,48 +782,3 @@ class QPlatformMediaFormatInfo(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN24QPlatformMediaFormatInfo14fixupCodecMapsEv',
     )
-
-  @staticmethod
-  def supportedAudioCodecs(*__, **_) -> Never:
-    """
-    Qt's 'QList<QMediaFormat::AudioCodec>
-    QPlatformMediaFormatInfo::supportedAudioCodecs(const QMediaFormat
-    &constraints, QMediaFormat::ConversionMode m) const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaFormatInfo.supportedAudioCodecs' has no cute "
-        "function yet. Qt's 'QList<QMediaFormat::AudioCodec> "
-        "QPlatformMediaFormatInfo::supportedAudioCodecs(const QMediaFormat "
-        "&constraints, QMediaFormat::ConversionMode m) const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def supportedFileFormats(*__, **_) -> Never:
-    """
-    Qt's 'QList<QMediaFormat::FileFormat>
-    QPlatformMediaFormatInfo::supportedFileFormats(const QMediaFormat
-    &constraints, QMediaFormat::ConversionMode m) const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaFormatInfo.supportedFileFormats' has no cute "
-        "function yet. Qt's 'QList<QMediaFormat::FileFormat> "
-        "QPlatformMediaFormatInfo::supportedFileFormats(const QMediaFormat "
-        "&constraints, QMediaFormat::ConversionMode m) const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def supportedVideoCodecs(*__, **_) -> Never:
-    """
-    Qt's 'QList<QMediaFormat::VideoCodec>
-    QPlatformMediaFormatInfo::supportedVideoCodecs(const QMediaFormat
-    &constraints, QMediaFormat::ConversionMode m) const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformMediaFormatInfo.supportedVideoCodecs' has no cute "
-        "function yet. Qt's 'QList<QMediaFormat::VideoCodec> "
-        "QPlatformMediaFormatInfo::supportedVideoCodecs(const QMediaFormat "
-        "&constraints, QMediaFormat::ConversionMode m) const': gives a type "
-        "Python has no way to take yet.")

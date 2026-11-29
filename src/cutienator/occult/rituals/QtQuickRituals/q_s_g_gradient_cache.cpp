@@ -43,3 +43,42 @@ void ritual_ZN16QSGGradientCache14setTextureDataEP15QSGPlainTextureRK19QSGGradie
     const QSGGradientCacheKey *grad) {
   self->setTextureData(tx, *grad);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qsgplaintexture_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QSGPlainTexture *>
+//      QSGGradientCache::m_textures
+extern "C" Q_DECL_EXPORT
+QList<QSGPlainTexture *> *ritual_get_16QSGGradientCache10m_textures(
+    QSGGradientCache *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QList<QSGPlainTexture *>
+//      QSGGradientCache::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGGradientCache10m_textures(
+    QSGGradientCache *self,
+    const QList<QSGPlainTexture *> *value) {
+  self->m_textures = *value;
+}
+
+//  reads the data member qsizetype QSGGradientCache::m_freeIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QSGGradientCache11m_freeIndex(
+    QSGGradientCache *self) {
+  return self->m_freeIndex;
+}
+
+//  writes the data member qsizetype QSGGradientCache::m_freeIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGGradientCache11m_freeIndex(
+    QSGGradientCache *self,
+    qsizetype value) {
+  self->m_freeIndex = value;
+}

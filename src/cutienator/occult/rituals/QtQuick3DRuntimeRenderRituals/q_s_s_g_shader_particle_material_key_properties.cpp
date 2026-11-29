@@ -28,3 +28,153 @@ void ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesD1Ev(
     QSSGShaderParticleMaterialKeyProperties *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershaderkeys_p.h>
+
+//  QSSGShaderParticleMaterialKeyProperties::QSSGShaderParticleMaterialKeyPro
+//      perties(const QSSGShaderParticleMaterialKeyProperties &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderParticleMaterialKeyProperties *ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesC1ERKS_(
+    const QSSGShaderParticleMaterialKeyProperties *other) {
+  return new QSSGShaderParticleMaterialKeyProperties(*other);
+}
+
+//  reads the data member qsizetype
+//      QSSGShaderParticleMaterialKeyProperties::m_stringBufferSizeHint
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_39QSSGShaderParticleMaterialKeyProperties22m_stringBufferSizeHint(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return self->m_stringBufferSizeHint;
+}
+
+//  writes the data member qsizetype
+//      QSSGShaderParticleMaterialKeyProperties::m_stringBufferSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties22m_stringBufferSizeHint(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    qsizetype value) {
+  self->m_stringBufferSizeHint = value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isSpriteLinear
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties16m_isSpriteLinear(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_isSpriteLinear;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isSpriteLinear
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties16m_isSpriteLinear(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_isSpriteLinear = *value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isColorTableLinear
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties20m_isColorTableLinear(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_isColorTableLinear;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isColorTableLinear
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties20m_isColorTableLinear(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_isColorTableLinear = *value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_hasLighting
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties13m_hasLighting(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_hasLighting;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_hasLighting
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties13m_hasLighting(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_hasLighting = *value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isLineParticle
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties16m_isLineParticle(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_isLineParticle;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isLineParticle
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties16m_isLineParticle(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_isLineParticle = *value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isMapped
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties10m_isMapped(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_isMapped;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isMapped
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties10m_isMapped(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_isMapped = *value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isAnimated
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties12m_isAnimated(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_isAnimated;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_isAnimated
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties12m_isAnimated(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_isAnimated = *value;
+}
+
+//  reads the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_oitMSAA
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeyBoolean *ritual_get_39QSSGShaderParticleMaterialKeyProperties9m_oitMSAA(
+    QSSGShaderParticleMaterialKeyProperties *self) {
+  return &self->m_oitMSAA;
+}
+
+//  writes the data member QSSGShaderKeyBoolean
+//      QSSGShaderParticleMaterialKeyProperties::m_oitMSAA
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QSSGShaderParticleMaterialKeyProperties9m_oitMSAA(
+    QSSGShaderParticleMaterialKeyProperties *self,
+    const QSSGShaderKeyBoolean *value) {
+  self->m_oitMSAA = *value;
+}

@@ -24,6 +24,15 @@
     "ritual_ZN10ListLayout4syncEPS_S0_": ["nothing", "address", "address"],
     "ritual_ZN10ListLayout10createRoleERK7QStringNS_4Role8DataTypeE": [
       "address", "address", "text", "int"
-    ]
+    ],
+    "ritual_ZN10ListLayoutC1ERKS_": ["address", "address"],
+    "ritual_get_10ListLayout12currentBlock": ["int", "address"],
+    "ritual_set_10ListLayout12currentBlock": ["nothing", "address", "int"],
+    "ritual_get_10ListLayout18currentBlockOffset": ["int", "address"],
+    "ritual_set_10ListLayout18currentBlockOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10ListLayout5roles": ["address", "address"],
+    "ritual_set_10ListLayout5roles": ["nothing", "address", "address"]
   }
 }

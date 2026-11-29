@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from ..cute import CuteMixin, MetaCute
+from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -35,6 +36,9 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QAbstractNativeEventFilter::nativeEventFilter(const QByteArray
     &eventType, void *message, qintptr *result)': names 'void', which has no
     cute class yet.
+  - Qt's 'reads the data member QAbstractNativeEventFilterPrivate *
+    QAbstractNativeEventFilter::d': gives
+    'QAbstractNativeEventFilterPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -157,3 +161,17 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
         "QAbstractNativeEventFilter::nativeEventFilter(const QByteArray "
         "&eventType, void *message, qintptr *result)': names 'void', which "
         "has no cute class yet.")
+
+
+#  Qt's 'QList<QAbstractNativeEventFilter *>': the list of
+#  QAbstractNativeEventFilter, which 'QList[QAbstractNativeEventFilter]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QAbstractNativeEventFilter.
+QList.createKind(
+    QAbstractNativeEventFilter, 'address',
+    make='ritual_list_make_QAbstractNativeEventFilter_ptr',
+    add='ritual_list_add_QAbstractNativeEventFilter_ptr',
+    size='ritual_list_size_QAbstractNativeEventFilter_ptr',
+    at='ritual_list_at_QAbstractNativeEventFilter_ptr',
+    drop='ritual_list_drop_QAbstractNativeEventFilter_ptr',
+)

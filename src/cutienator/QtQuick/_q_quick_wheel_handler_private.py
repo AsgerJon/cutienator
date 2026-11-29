@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QQuickSinglePointHandlerPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,6 +54,11 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
   Every function of Qt's QQuickWheelHandlerPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'get',
   'targetMetaProperty'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickWheelHandlerPrivate that Python can read are
+  attributes, 11 in all: 'activeTimeout', 'rotationScale', 'rotation',
+  'targetScaleMultiplier', 'propertyName', 'metaProperty', 'orientation',
+  'metaPropertyDirty', 'invertible', 'targetTransformAroundCursor',
+  'blocking'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,12 +140,153 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWheelHandlerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  activeTimeout = Field()
+  rotationScale = Field()
+  rotation = Field()
+  targetScaleMultiplier = Field()
+  propertyName = Field()
+  metaProperty = Field()
+  orientation = Field()
+  metaPropertyDirty = Field()
+  invertible = Field()
+  targetTransformAroundCursor = Field()
+  blocking = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @activeTimeout.GET
+  def _getActiveTimeout(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWheelHandlerPrivate::activeTimeout'.
+    """
+    #  reads the data member qreal QQuickWheelHandlerPrivate::activeTimeout
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate13activeTimeout',
+    )
+
+  @rotationScale.GET
+  def _getRotationScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWheelHandlerPrivate::rotationScale'.
+    """
+    #  reads the data member qreal QQuickWheelHandlerPrivate::rotationScale
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate13rotationScale',
+    )
+
+  @rotation.GET
+  def _getRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWheelHandlerPrivate::rotation'.
+    """
+    #  reads the data member qreal QQuickWheelHandlerPrivate::rotation
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate8rotation',
+    )
+
+  @targetScaleMultiplier.GET
+  def _getTargetScaleMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickWheelHandlerPrivate::targetScaleMultiplier'.
+    """
+    #  reads the data member qreal
+    #      QQuickWheelHandlerPrivate::targetScaleMultiplier
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate21targetScaleMultiplier',
+    )
+
+  @propertyName.GET
+  def _getPropertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickWheelHandlerPrivate::propertyName'.
+    """
+    #  reads the data member QString QQuickWheelHandlerPrivate::propertyName
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate12propertyName',
+    )
+
+  @metaProperty.GET
+  def _getMetaProperty(self) -> QMetaProperty:
+    """
+    Reads Qt's data member 'QMetaProperty
+    QQuickWheelHandlerPrivate::metaProperty' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickWheelHandlerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaProperty
+    #      QQuickWheelHandlerPrivate::metaProperty
+    address = self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate12metaProperty',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteInside(address, self)
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QQuickWheelHandlerPrivate::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QQuickWheelHandlerPrivate::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate11orientation',
+    ))
+
+  @metaPropertyDirty.GET
+  def _getMetaPropertyDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWheelHandlerPrivate::metaPropertyDirty'.
+    """
+    #  reads the data member bool
+    #      QQuickWheelHandlerPrivate::metaPropertyDirty
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate17metaPropertyDirty',
+    )
+
+  @invertible.GET
+  def _getInvertible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWheelHandlerPrivate::invertible'.
+    """
+    #  reads the data member bool QQuickWheelHandlerPrivate::invertible
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate10invertible',
+    )
+
+  @targetTransformAroundCursor.GET
+  def _getTargetTransformAroundCursor(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWheelHandlerPrivate::targetTransformAroundCursor'.
+    """
+    #  reads the data member bool
+    #      QQuickWheelHandlerPrivate::targetTransformAroundCursor
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate27targetTransformAroundCurso'
+        'r',
+    )
+
+  @blocking.GET
+  def _getBlocking(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWheelHandlerPrivate::blocking'.
+    """
+    #  reads the data member bool QQuickWheelHandlerPrivate::blocking
+    return self.uglySide.call(
+        'ritual_get_25QQuickWheelHandlerPrivate8blocking',
+    )
 
   def targetMetaProperty(self) -> Optional[QMetaProperty]:
     """
@@ -164,6 +313,165 @@ class QQuickWheelHandlerPrivate(QQuickSinglePointHandlerPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @activeTimeout.SET
+  def _setActiveTimeout(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWheelHandlerPrivate::activeTimeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('activeTimeout', value, int, float)
+    #  writes the data member qreal QQuickWheelHandlerPrivate::activeTimeout
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate13activeTimeout', value,
+    )
+
+  @rotationScale.SET
+  def _setRotationScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWheelHandlerPrivate::rotationScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('rotationScale', value, int, float)
+    #  writes the data member qreal QQuickWheelHandlerPrivate::rotationScale
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate13rotationScale', value,
+    )
+
+  @rotation.SET
+  def _setRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWheelHandlerPrivate::rotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('rotation', value, int, float)
+    #  writes the data member qreal QQuickWheelHandlerPrivate::rotation
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate8rotation', value,
+    )
+
+  @targetScaleMultiplier.SET
+  def _setTargetScaleMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickWheelHandlerPrivate::targetScaleMultiplier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('targetScaleMultiplier', value, int, float)
+    #  writes the data member qreal
+    #      QQuickWheelHandlerPrivate::targetScaleMultiplier
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate21targetScaleMultiplier',
+        value,
+    )
+
+  @propertyName.SET
+  def _setPropertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWheelHandlerPrivate::propertyName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('propertyName', value, str)
+    #  writes the data member QString QQuickWheelHandlerPrivate::propertyName
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate12propertyName', value,
+    )
+
+  @metaProperty.SET
+  def _setMetaProperty(self, value: QMetaProperty) -> None:
+    """
+    Writes Qt's data member 'QMetaProperty
+    QQuickWheelHandlerPrivate::metaProperty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaProperty
+    if not isinstance(value, QMetaProperty):
+      raise TypeException('metaProperty', value, QMetaProperty)
+    #  writes the data member QMetaProperty
+    #      QQuickWheelHandlerPrivate::metaProperty
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate12metaProperty',
+        self._valueOf(value),
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QQuickWheelHandlerPrivate::orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QQuickWheelHandlerPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate11orientation', value.value,
+    )
+
+  @metaPropertyDirty.SET
+  def _setMetaPropertyDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWheelHandlerPrivate::metaPropertyDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('metaPropertyDirty', value, bool)
+    #  writes the data member bool
+    #      QQuickWheelHandlerPrivate::metaPropertyDirty
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate17metaPropertyDirty', value,
+    )
+
+  @invertible.SET
+  def _setInvertible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWheelHandlerPrivate::invertible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('invertible', value, bool)
+    #  writes the data member bool QQuickWheelHandlerPrivate::invertible
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate10invertible', value,
+    )
+
+  @targetTransformAroundCursor.SET
+  def _setTargetTransformAroundCursor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWheelHandlerPrivate::targetTransformAroundCursor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('targetTransformAroundCursor', value, bool)
+    #  writes the data member bool
+    #      QQuickWheelHandlerPrivate::targetTransformAroundCursor
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate27targetTransformAroundCurso'
+        'r',
+        value,
+    )
+
+  @blocking.SET
+  def _setBlocking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWheelHandlerPrivate::blocking'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('blocking', value, bool)
+    #  writes the data member bool QQuickWheelHandlerPrivate::blocking
+    self.uglySide.call(
+        'ritual_set_25QQuickWheelHandlerPrivate8blocking', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

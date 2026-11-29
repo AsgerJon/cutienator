@@ -10,6 +10,34 @@
     ],
     "ritual_ZN17QQmlJSCompilePass15VirtualRegisterD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass15VirtualRegisterC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass15VirtualRegister7content": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass15VirtualRegister7content": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass15VirtualRegister7canMove": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass15VirtualRegister7canMove": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass15VirtualRegister21affectedBySideEffects": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass15VirtualRegister21affectedBySideEffects": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSCompilePass15VirtualRegister12isShadowable": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass15VirtualRegister12isShadowable": [
+      "nothing", "address", "bool"
     ]
   }
 }

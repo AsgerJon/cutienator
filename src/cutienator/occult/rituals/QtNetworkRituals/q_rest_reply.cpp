@@ -123,3 +123,23 @@ void ritual_drop_QRestReply__std_optional_QJsonDocument(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member QRestReplyPrivate * QRestReply::d
+extern "C" Q_DECL_EXPORT
+QRestReplyPrivate *ritual_get_10QRestReply1d(QRestReply *self) {
+  return self->d;
+}
+
+//  writes the data member QRestReplyPrivate * QRestReply::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRestReply1d(QRestReply *self, QRestReplyPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(http)

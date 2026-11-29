@@ -659,3 +659,30 @@ int ritual_own_ZNK21QRasterPlatformPixmap6metricEN12QPaintDevice17PaintDeviceMet
   return static_cast<const OwnQRasterPlatformPixmap *>(self)->OwnQRasterPlatformPixmap::metric(
       metric);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRasterPlatformPixmap::QRasterPlatformPixmap(const QRasterPlatformPixmap
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRasterPlatformPixmap *ritual_ZN21QRasterPlatformPixmapC1ERKS_(
+    const QRasterPlatformPixmap *other) {
+  return new CuteQRasterPlatformPixmap(*other);
+}
+
+//  reads the data member QImage QRasterPlatformPixmap::image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_21QRasterPlatformPixmap5image(
+    QRasterPlatformPixmap *self) {
+  return &self->image;
+}
+
+//  writes the data member QImage QRasterPlatformPixmap::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QRasterPlatformPixmap5image(
+    QRasterPlatformPixmap *self,
+    const QImage *value) {
+  self->image = *value;
+}

@@ -14,9 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,8 +37,8 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGInputUtil yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSSGInputUtil yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,9 +125,53 @@ class QSSGInputUtil(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGInputUtil:
+    """
+    Gives a new QSSGInputUtil made by Qt's copy constructor: a C++
+    QSSGInputUtil of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGInputUtil(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGInputUtil:
+    """As '__copy__': C++ copies a QSSGInputUtil whole."""
+    return QSSGInputUtil(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGInputUtil::QSSGInputUtil()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssginpututil.html#QSSGInputUtil
+    """
+    #  QSSGInputUtil::QSSGInputUtil()
+    self._noteCreation(QSSGInputUtil, lambda: Rituals.call(
+        'ritual_ZN13QSSGInputUtilC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGInputUtil) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGInputUtil::QSSGInputUtil(const
+    QSSGInputUtil &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssginpututil.html#QSSGInputUtil
+
+    Parameters
+    ----------
+
+    other : QSSGInputUtil
+      Passed on as a value: Qt reads the C++ QSSGInputUtil, which stays
+      Python's own.
+    """
+    #  QSSGInputUtil::QSSGInputUtil(const QSSGInputUtil &other)
+    self._noteCreation(QSSGInputUtil, lambda: Rituals.call(
+        'ritual_ZN13QSSGInputUtilC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

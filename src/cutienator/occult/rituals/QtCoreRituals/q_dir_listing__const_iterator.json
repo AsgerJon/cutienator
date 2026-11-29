@@ -51,6 +51,16 @@
     "ritual_ZN11QDirListing14const_iteratorD1Ev": [
       "nothing",
       "address"
+    ],
+    "ritual_ZN11QDirListing14const_iteratorC1EOS0_": ["address", "address"],
+    "ritual_ZN11QDirListing14const_iteratoraSEOS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_11QDirListing14const_iterator8dirEntry": [
+      "address", "address"
+    ],
+    "ritual_set_11QDirListing14const_iterator8dirEntry": [
+      "nothing", "address", "address"
     ]
   }
 }

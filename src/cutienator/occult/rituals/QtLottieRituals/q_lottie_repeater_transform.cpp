@@ -357,3 +357,39 @@ void ritual_own_ZN24QLottieRepeaterTransform16updatePropertiesEi(
     int frame) {
   self->QLottieRepeaterTransform::updateProperties(frame);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member int QLottieRepeaterTransform::m_copies
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QLottieRepeaterTransform8m_copies(
+    QLottieRepeaterTransform *self) {
+  return self->m_copies;
+}
+
+//  writes the data member int QLottieRepeaterTransform::m_copies
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLottieRepeaterTransform8m_copies(
+    QLottieRepeaterTransform *self,
+    int value) {
+  self->m_copies = value;
+}
+
+//  reads the data member QList<qreal> QLottieRepeaterTransform::m_opacities
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_24QLottieRepeaterTransform11m_opacities(
+    QLottieRepeaterTransform *self) {
+  return &self->m_opacities;
+}
+
+//  writes the data member QList<qreal> QLottieRepeaterTransform::m_opacities
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QLottieRepeaterTransform11m_opacities(
+    QLottieRepeaterTransform *self,
+    const QList<double> *value) {
+  self->m_opacities = *value;
+}

@@ -86,6 +86,22 @@
     "ritual_ZN12ChartDataSet19findMinMaxForSeriesERK5QListIP15QAbstractSeriesE6QFlagsIN2Qt11OrientationEERdSA_": [
       "nothing", "address", "address", "int", "address", "address"
     ],
-    "ritual_take_ChartDataSet": ["bool", "address", "chars", "address"]
+    "ritual_take_ChartDataSet": ["bool", "address", "chars", "address"],
+    "ritual_get_12ChartDataSet12m_seriesList": ["address", "address"],
+    "ritual_set_12ChartDataSet12m_seriesList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ChartDataSet10m_axisList": ["address", "address"],
+    "ritual_set_12ChartDataSet10m_axisList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ChartDataSet7m_chart": ["address", "address"],
+    "ritual_set_12ChartDataSet7m_chart": ["nothing", "address", "address"],
+    "ritual_get_12ChartDataSet23m_glXYSeriesDataManager": [
+      "address", "address"
+    ],
+    "ritual_set_12ChartDataSet23m_glXYSeriesDataManager": [
+      "nothing", "address", "address"
+    ]
   }
 }

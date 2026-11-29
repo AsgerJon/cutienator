@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -50,6 +52,8 @@ class QPagedPaintDevice(QPaintDevice):
   can call so far, 9 names in all: 'newPage', 'setPageLayout', 'setPageSize',
   'setPageOrientation', 'setPageMargins', 'pageLayout', 'setPageRanges',
   'pageRanges', 'dd'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QPagedPaintDevice that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +166,30 @@ class QPagedPaintDevice(QPaintDevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPagedPaintDevice, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPagedPaintDevicePrivate]:
+    """
+    Reads Qt's data member 'QPagedPaintDevicePrivate * QPagedPaintDevice::d'.
+    """
+    #  reads the data member QPagedPaintDevicePrivate * QPagedPaintDevice::d
+    address = self._callAs(
+        'QPagedPaintDevice', 'ritual_get_17QPagedPaintDevice1d',
+    )
+    from . import QPagedPaintDevicePrivate
+    return QPagedPaintDevicePrivate._cuteAt(address)
 
   def pageLayout(self) -> QPageLayout:
     """
@@ -209,6 +231,22 @@ class QPagedPaintDevice(QPaintDevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QPagedPaintDevicePrivate) -> None:
+    """
+    Writes Qt's data member 'QPagedPaintDevicePrivate *
+    QPagedPaintDevice::d'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    from . import QPagedPaintDevicePrivate
+    if not isinstance(value, (QPagedPaintDevicePrivate, NoneType)):
+      raise TypeException('d', value, QPagedPaintDevicePrivate, NoneType)
+    #  writes the data member QPagedPaintDevicePrivate * QPagedPaintDevice::d
+    self._callAs(
+        'QPagedPaintDevice', 'ritual_set_17QPagedPaintDevice1d',
+        self._addressOf(value),
+    )
 
   @overload(QPageLayout)
   def setPageLayout(self, pageLayout: QPageLayout) -> bool:

@@ -56,3 +56,45 @@ void ritual_ZN27QDeclarativeGeoMapItemUtils4vec2D1Ev(
     QDeclarativeGeoMapItemUtils::vec2 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDeclarativeGeoMapItemUtils::vec2::vec2(const
+//      QDeclarativeGeoMapItemUtils::vec2 &other)
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemUtils::vec2 *ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1ERKS0_(
+    const QDeclarativeGeoMapItemUtils::vec2 *other) {
+  return new QDeclarativeGeoMapItemUtils::vec2(*other);
+}
+
+//  reads the data member float QDeclarativeGeoMapItemUtils::vec2::x
+extern "C" Q_DECL_EXPORT
+float ritual_get_27QDeclarativeGeoMapItemUtils4vec21x(
+    QDeclarativeGeoMapItemUtils::vec2 *self) {
+  return self->x;
+}
+
+//  writes the data member float QDeclarativeGeoMapItemUtils::vec2::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapItemUtils4vec21x(
+    QDeclarativeGeoMapItemUtils::vec2 *self,
+    float value) {
+  self->x = value;
+}
+
+//  reads the data member float QDeclarativeGeoMapItemUtils::vec2::y
+extern "C" Q_DECL_EXPORT
+float ritual_get_27QDeclarativeGeoMapItemUtils4vec21y(
+    QDeclarativeGeoMapItemUtils::vec2 *self) {
+  return self->y;
+}
+
+//  writes the data member float QDeclarativeGeoMapItemUtils::vec2::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapItemUtils4vec21y(
+    QDeclarativeGeoMapItemUtils::vec2 *self,
+    float value) {
+  self->y = value;
+}

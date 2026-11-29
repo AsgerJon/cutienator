@@ -377,3 +377,63 @@ void ritual_own_ZN15QQuickBasicDial5paintEP8QPainter(
     QPainter *painter) {
   self->QQuickBasicDial::paint(painter);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickBasicDial::m_progress
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickBasicDial10m_progress(QQuickBasicDial *self) {
+  return self->m_progress;
+}
+
+//  writes the data member qreal QQuickBasicDial::m_progress
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickBasicDial10m_progress(
+    QQuickBasicDial *self,
+    qreal value) {
+  self->m_progress = value;
+}
+
+//  reads the data member qreal QQuickBasicDial::m_startAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickBasicDial12m_startAngle(QQuickBasicDial *self) {
+  return self->m_startAngle;
+}
+
+//  writes the data member qreal QQuickBasicDial::m_startAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickBasicDial12m_startAngle(
+    QQuickBasicDial *self,
+    qreal value) {
+  self->m_startAngle = value;
+}
+
+//  reads the data member qreal QQuickBasicDial::m_endAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QQuickBasicDial10m_endAngle(QQuickBasicDial *self) {
+  return self->m_endAngle;
+}
+
+//  writes the data member qreal QQuickBasicDial::m_endAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickBasicDial10m_endAngle(
+    QQuickBasicDial *self,
+    qreal value) {
+  self->m_endAngle = value;
+}
+
+//  reads the data member QColor QQuickBasicDial::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15QQuickBasicDial7m_color(QQuickBasicDial *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickBasicDial::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQuickBasicDial7m_color(
+    QQuickBasicDial *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

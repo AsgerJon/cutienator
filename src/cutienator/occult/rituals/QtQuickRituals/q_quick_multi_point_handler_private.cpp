@@ -121,3 +121,113 @@ bool ritual_take_QQuickMultiPointHandlerPrivate(
     void *call) {
   return static_cast<CuteQQuickMultiPointHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickhandlerpoint_p.h>
+#include <QtCore/qmetaobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickHandlerPoint>
+//      QQuickMultiPointHandlerPrivate::currentPoints
+extern "C" Q_DECL_EXPORT
+QList<QQuickHandlerPoint> *ritual_get_30QQuickMultiPointHandlerPrivate13currentPoints(
+    QQuickMultiPointHandlerPrivate *self) {
+  return &self->currentPoints;
+}
+
+//  writes the data member QList<QQuickHandlerPoint>
+//      QQuickMultiPointHandlerPrivate::currentPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMultiPointHandlerPrivate13currentPoints(
+    QQuickMultiPointHandlerPrivate *self,
+    const QList<QQuickHandlerPoint> *value) {
+  self->currentPoints = *value;
+}
+
+//  reads the data member QQuickHandlerPoint
+//      QQuickMultiPointHandlerPrivate::centroid
+extern "C" Q_DECL_EXPORT
+QQuickHandlerPoint *ritual_get_30QQuickMultiPointHandlerPrivate8centroid(
+    QQuickMultiPointHandlerPrivate *self) {
+  return &self->centroid;
+}
+
+//  writes the data member QQuickHandlerPoint
+//      QQuickMultiPointHandlerPrivate::centroid
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMultiPointHandlerPrivate8centroid(
+    QQuickMultiPointHandlerPrivate *self,
+    const QQuickHandlerPoint *value) {
+  self->centroid = *value;
+}
+
+//  reads the data member int
+//      QQuickMultiPointHandlerPrivate::minimumPointCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickMultiPointHandlerPrivate17minimumPointCount(
+    QQuickMultiPointHandlerPrivate *self) {
+  return self->minimumPointCount;
+}
+
+//  writes the data member int
+//      QQuickMultiPointHandlerPrivate::minimumPointCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMultiPointHandlerPrivate17minimumPointCount(
+    QQuickMultiPointHandlerPrivate *self,
+    int value) {
+  self->minimumPointCount = value;
+}
+
+//  reads the data member int
+//      QQuickMultiPointHandlerPrivate::maximumPointCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickMultiPointHandlerPrivate17maximumPointCount(
+    QQuickMultiPointHandlerPrivate *self) {
+  return self->maximumPointCount;
+}
+
+//  writes the data member int
+//      QQuickMultiPointHandlerPrivate::maximumPointCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMultiPointHandlerPrivate17maximumPointCount(
+    QQuickMultiPointHandlerPrivate *self,
+    int value) {
+  self->maximumPointCount = value;
+}
+
+//  reads the data member QMetaProperty
+//      QQuickMultiPointHandlerPrivate::xProperty
+extern "C" Q_DECL_EXPORT
+QMetaProperty *ritual_get_30QQuickMultiPointHandlerPrivate9xProperty(
+    QQuickMultiPointHandlerPrivate *self) {
+  return &self->xProperty;
+}
+
+//  writes the data member QMetaProperty
+//      QQuickMultiPointHandlerPrivate::xProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMultiPointHandlerPrivate9xProperty(
+    QQuickMultiPointHandlerPrivate *self,
+    const QMetaProperty *value) {
+  self->xProperty = *value;
+}
+
+//  reads the data member QMetaProperty
+//      QQuickMultiPointHandlerPrivate::yProperty
+extern "C" Q_DECL_EXPORT
+QMetaProperty *ritual_get_30QQuickMultiPointHandlerPrivate9yProperty(
+    QQuickMultiPointHandlerPrivate *self) {
+  return &self->yProperty;
+}
+
+//  writes the data member QMetaProperty
+//      QQuickMultiPointHandlerPrivate::yProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickMultiPointHandlerPrivate9yProperty(
+    QQuickMultiPointHandlerPrivate *self,
+    const QMetaProperty *value) {
+  self->yProperty = *value;
+}

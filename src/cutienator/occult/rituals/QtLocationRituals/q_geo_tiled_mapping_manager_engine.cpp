@@ -518,3 +518,41 @@ void ritual_drop_QGeoTiledMappingManagerEngine__QSharedPointer_QGeoTileTexture(
     QSharedPointer<QGeoTileTexture> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoTiledMap::PrefetchStyle
+//      QGeoTiledMappingManagerEngine::m_prefetchStyle
+extern "C" Q_DECL_EXPORT
+QGeoTiledMap::PrefetchStyle ritual_get_29QGeoTiledMappingManagerEngine15m_prefetchStyle(
+    QGeoTiledMappingManagerEngine *self) {
+  return self->m_prefetchStyle;
+}
+
+//  writes the data member QGeoTiledMap::PrefetchStyle
+//      QGeoTiledMappingManagerEngine::m_prefetchStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGeoTiledMappingManagerEngine15m_prefetchStyle(
+    QGeoTiledMappingManagerEngine *self,
+    QGeoTiledMap::PrefetchStyle value) {
+  self->m_prefetchStyle = value;
+}
+
+//  reads the data member QGeoTiledMappingManagerEnginePrivate *
+//      QGeoTiledMappingManagerEngine::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoTiledMappingManagerEnginePrivate *ritual_get_29QGeoTiledMappingManagerEngine5d_ptr(
+    QGeoTiledMappingManagerEngine *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoTiledMappingManagerEnginePrivate *
+//      QGeoTiledMappingManagerEngine::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QGeoTiledMappingManagerEngine5d_ptr(
+    QGeoTiledMappingManagerEngine *self,
+    QGeoTiledMappingManagerEnginePrivate *value) {
+  self->d_ptr = value;
+}

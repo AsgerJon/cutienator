@@ -495,3 +495,130 @@ bool ritual_own_ZNK17QHeightFieldShape13isStaticShapeEv(
     const QHeightFieldShape *self) {
   return self->QHeightFieldShape::isStaticShape();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DPhysicsHeightField *
+//      QHeightFieldShape::m_heightField
+extern "C" Q_DECL_EXPORT
+QQuick3DPhysicsHeightField *ritual_get_17QHeightFieldShape13m_heightField(
+    QHeightFieldShape *self) {
+  return self->m_heightField;
+}
+
+//  writes the data member QQuick3DPhysicsHeightField *
+//      QHeightFieldShape::m_heightField
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape13m_heightField(
+    QHeightFieldShape *self,
+    QQuick3DPhysicsHeightField *value) {
+  self->m_heightField = value;
+}
+
+//  reads the data member physx::PxHeightFieldGeometry *
+//      QHeightFieldShape::m_heightFieldGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxHeightFieldGeometry *ritual_get_17QHeightFieldShape21m_heightFieldGeometry(
+    QHeightFieldShape *self) {
+  return self->m_heightFieldGeometry;
+}
+
+//  writes the data member physx::PxHeightFieldGeometry *
+//      QHeightFieldShape::m_heightFieldGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape21m_heightFieldGeometry(
+    QHeightFieldShape *self,
+    physx::PxHeightFieldGeometry *value) {
+  self->m_heightFieldGeometry = value;
+}
+
+//  reads the data member QVector3D QHeightFieldShape::m_hfOffset
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17QHeightFieldShape10m_hfOffset(
+    QHeightFieldShape *self) {
+  return &self->m_hfOffset;
+}
+
+//  writes the data member QVector3D QHeightFieldShape::m_hfOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape10m_hfOffset(
+    QHeightFieldShape *self,
+    const QVector3D *value) {
+  self->m_hfOffset = *value;
+}
+
+//  reads the data member QUrl QHeightFieldShape::m_heightMapSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_17QHeightFieldShape17m_heightMapSource(
+    QHeightFieldShape *self) {
+  return &self->m_heightMapSource;
+}
+
+//  writes the data member QUrl QHeightFieldShape::m_heightMapSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape17m_heightMapSource(
+    QHeightFieldShape *self,
+    const QUrl *value) {
+  self->m_heightMapSource = *value;
+}
+
+//  reads the data member bool QHeightFieldShape::m_dirtyPhysx
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHeightFieldShape12m_dirtyPhysx(QHeightFieldShape *self) {
+  return self->m_dirtyPhysx;
+}
+
+//  writes the data member bool QHeightFieldShape::m_dirtyPhysx
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape12m_dirtyPhysx(
+    QHeightFieldShape *self,
+    bool value) {
+  self->m_dirtyPhysx = value;
+}
+
+//  reads the data member QVector3D QHeightFieldShape::m_extents
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17QHeightFieldShape9m_extents(
+    QHeightFieldShape *self) {
+  return &self->m_extents;
+}
+
+//  writes the data member QVector3D QHeightFieldShape::m_extents
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape9m_extents(
+    QHeightFieldShape *self,
+    const QVector3D *value) {
+  self->m_extents = *value;
+}
+
+//  reads the data member bool QHeightFieldShape::m_extentsSetExplicitly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHeightFieldShape22m_extentsSetExplicitly(
+    QHeightFieldShape *self) {
+  return self->m_extentsSetExplicitly;
+}
+
+//  writes the data member bool QHeightFieldShape::m_extentsSetExplicitly
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape22m_extentsSetExplicitly(
+    QHeightFieldShape *self,
+    bool value) {
+  self->m_extentsSetExplicitly = value;
+}
+
+//  reads the data member QQuickImage * QHeightFieldShape::m_image
+extern "C" Q_DECL_EXPORT
+QQuickImage *ritual_get_17QHeightFieldShape7m_image(
+    QHeightFieldShape *self) {
+  return self->m_image;
+}
+
+//  writes the data member QQuickImage * QHeightFieldShape::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHeightFieldShape7m_image(
+    QHeightFieldShape *self,
+    QQuickImage *value) {
+  self->m_image = value;
+}

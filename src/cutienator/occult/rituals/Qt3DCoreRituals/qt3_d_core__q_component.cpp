@@ -306,3 +306,45 @@ void ritual_drop_Qt3DCore_QComponent__QList_Qt3DCore_QEntity(
     QList<Qt3DCore::QEntity *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DCore::QComponent *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QComponent *> *ritual_list_make_Qt3DCore__QComponent_ptr() {
+  return new QList<Qt3DCore::QComponent *>();
+}
+
+//  void QList<Qt3DCore::QComponent *>::append(const Qt3DCore::QComponent *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__QComponent_ptr(
+    QList<Qt3DCore::QComponent *> *self,
+    Qt3DCore::QComponent *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DCore::QComponent *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__QComponent_ptr(
+    const QList<Qt3DCore::QComponent *> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::QComponent * &QList<Qt3DCore::QComponent *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QComponent *ritual_list_at_Qt3DCore__QComponent_ptr(
+    const QList<Qt3DCore::QComponent *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DCore::QComponent *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__QComponent_ptr(
+    QList<Qt3DCore::QComponent *> *self) {
+  delete self;
+}

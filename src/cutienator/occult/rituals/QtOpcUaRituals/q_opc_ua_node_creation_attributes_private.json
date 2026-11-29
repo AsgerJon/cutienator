@@ -14,6 +14,135 @@
     ],
     "ritual_ZN35QOpcUaNodeCreationAttributesPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35QOpcUaNodeCreationAttributesPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate4mask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate4mask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate11accessLevel": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate11accessLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate15arrayDimensions": [
+      "address", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate15arrayDimensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate15containsNoLoops": [
+      "bool", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate15containsNoLoops": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate10dataTypeId": [
+      "text", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate10dataTypeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate11description": [
+      "address", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate11description": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate11displayName": [
+      "address", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate11displayName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate13eventNotifier": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate13eventNotifier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate10executable": [
+      "bool", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate10executable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate11historizing": [
+      "bool", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate11historizing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate11inverseName": [
+      "address", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate11inverseName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate10isAbstract": [
+      "bool", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate10isAbstract": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate23minimumSamplingInterval": [
+      "double", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate23minimumSamplingInterval": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate9symmetric": [
+      "bool", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate9symmetric": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate15userAccessLevel": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate15userAccessLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate14userExecutable": [
+      "bool", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate14userExecutable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate13userWriteMask": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate13userWriteMask": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate9valueRank": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate9valueRank": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate9writeMask": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate9writeMask": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate5value": [
+      "address", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QOpcUaNodeCreationAttributesPrivate9valueType": [
+      "int", "address"
+    ],
+    "ritual_set_35QOpcUaNodeCreationAttributesPrivate9valueType": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -39,3 +39,92 @@ void ritual_ZN16QSSGRenderEffect8PropertyD1Ev(
     QSSGRenderEffect::Property *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderEffect::Property::Property(const QSSGRenderEffect::Property
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderEffect::Property *ritual_ZN16QSSGRenderEffect8PropertyC1ERKS0_(
+    const QSSGRenderEffect::Property *other) {
+  return new QSSGRenderEffect::Property(*other);
+}
+
+//  reads the data member QByteArray QSSGRenderEffect::Property::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QSSGRenderEffect8Property4name(
+    QSSGRenderEffect::Property *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray QSSGRenderEffect::Property::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect8Property4name(
+    QSSGRenderEffect::Property *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member QByteArray QSSGRenderEffect::Property::typeName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QSSGRenderEffect8Property8typeName(
+    QSSGRenderEffect::Property *self) {
+  return &self->typeName;
+}
+
+//  writes the data member QByteArray QSSGRenderEffect::Property::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect8Property8typeName(
+    QSSGRenderEffect::Property *self,
+    const QByteArray *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member QVariant QSSGRenderEffect::Property::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_16QSSGRenderEffect8Property5value(
+    QSSGRenderEffect::Property *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant QSSGRenderEffect::Property::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect8Property5value(
+    QSSGRenderEffect::Property *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  reads the data member QSSGRenderShaderValue::Type
+//      QSSGRenderEffect::Property::shaderDataType
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderValue::Type ritual_get_16QSSGRenderEffect8Property14shaderDataType(
+    QSSGRenderEffect::Property *self) {
+  return self->shaderDataType;
+}
+
+//  writes the data member QSSGRenderShaderValue::Type
+//      QSSGRenderEffect::Property::shaderDataType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect8Property14shaderDataType(
+    QSSGRenderEffect::Property *self,
+    QSSGRenderShaderValue::Type value) {
+  self->shaderDataType = value;
+}
+
+//  reads the data member int QSSGRenderEffect::Property::pid
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSSGRenderEffect8Property3pid(
+    QSSGRenderEffect::Property *self) {
+  return self->pid;
+}
+
+//  writes the data member int QSSGRenderEffect::Property::pid
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect8Property3pid(
+    QSSGRenderEffect::Property *self,
+    int value) {
+  self->pid = value;
+}

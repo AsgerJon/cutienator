@@ -525,3 +525,157 @@ void ritual_drop_QCoreApplicationPrivate__QCoreApplicationPrivate_QPostEventList
     QCoreApplicationPrivate::QPostEventListLocker *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtCore/qtranslator.h>
+#include <QtCore/qlist.h>
+
+#if !defined(QT_NO_QOBJECT)
+//  reads the data member QAtomicInt QCoreApplicationPrivate::quitLockRef
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_23QCoreApplicationPrivate11quitLockRef(
+    QCoreApplicationPrivate *self) {
+  return &self->quitLockRef;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  writes the data member QAtomicInt QCoreApplicationPrivate::quitLockRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate11quitLockRef(
+    QCoreApplicationPrivate *self,
+    const QAtomicInt *value) {
+  self->quitLockRef = *value;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+//  reads the data member Type QCoreApplicationPrivate::application_type
+extern "C" Q_DECL_EXPORT
+QCoreApplicationPrivate::Type ritual_get_23QCoreApplicationPrivate16application_type(
+    QCoreApplicationPrivate *self) {
+  return self->application_type;
+}
+
+//  writes the data member Type QCoreApplicationPrivate::application_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate16application_type(
+    QCoreApplicationPrivate *self,
+    QCoreApplicationPrivate::Type value) {
+  self->application_type = value;
+}
+
+#if !defined(QT_NO_QOBJECT)
+//  reads the data member bool QCoreApplicationPrivate::in_exec
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QCoreApplicationPrivate7in_exec(
+    QCoreApplicationPrivate *self) {
+  return self->in_exec;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  writes the data member bool QCoreApplicationPrivate::in_exec
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate7in_exec(
+    QCoreApplicationPrivate *self,
+    bool value) {
+  self->in_exec = value;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  reads the data member bool QCoreApplicationPrivate::aboutToQuitEmitted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QCoreApplicationPrivate18aboutToQuitEmitted(
+    QCoreApplicationPrivate *self) {
+  return self->aboutToQuitEmitted;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  writes the data member bool QCoreApplicationPrivate::aboutToQuitEmitted
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate18aboutToQuitEmitted(
+    QCoreApplicationPrivate *self,
+    bool value) {
+  self->aboutToQuitEmitted = value;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  reads the data member bool QCoreApplicationPrivate::threadData_clean
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QCoreApplicationPrivate16threadData_clean(
+    QCoreApplicationPrivate *self) {
+  return self->threadData_clean;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_QOBJECT)
+//  writes the data member bool QCoreApplicationPrivate::threadData_clean
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate16threadData_clean(
+    QCoreApplicationPrivate *self,
+    bool value) {
+  self->threadData_clean = value;
+}
+#endif  // !defined(QT_NO_QOBJECT)
+
+#if !defined(QT_NO_TRANSLATION)
+//  reads the data member QTranslatorList
+//      QCoreApplicationPrivate::translators
+extern "C" Q_DECL_EXPORT
+QList<QTranslator *> *ritual_get_23QCoreApplicationPrivate11translators(
+    QCoreApplicationPrivate *self) {
+  return &self->translators;
+}
+#endif  // !defined(QT_NO_TRANSLATION)
+
+#if !defined(QT_NO_TRANSLATION)
+//  writes the data member QTranslatorList
+//      QCoreApplicationPrivate::translators
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate11translators(
+    QCoreApplicationPrivate *self,
+    const QList<QTranslator *> *value) {
+  self->translators = *value;
+}
+#endif  // !defined(QT_NO_TRANSLATION)
+
+//  reads the data member QString
+//      QCoreApplicationPrivate::cachedApplicationFilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QCoreApplicationPrivate25cachedApplicationFilePath(
+    QCoreApplicationPrivate *self) {
+  return new QString(self->cachedApplicationFilePath);
+}
+
+//  writes the data member QString
+//      QCoreApplicationPrivate::cachedApplicationFilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate25cachedApplicationFilePath(
+    QCoreApplicationPrivate *self,
+    const QString *value) {
+  self->cachedApplicationFilePath = *value;
+}
+
+//  reads the data member QString
+//      QCoreApplicationPrivate::qmljs_debug_arguments
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QCoreApplicationPrivate21qmljs_debug_arguments(
+    QCoreApplicationPrivate *self) {
+  return new QString(self->qmljs_debug_arguments);
+}
+
+//  writes the data member QString
+//      QCoreApplicationPrivate::qmljs_debug_arguments
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QCoreApplicationPrivate21qmljs_debug_arguments(
+    QCoreApplicationPrivate *self,
+    const QString *value) {
+  self->qmljs_debug_arguments = *value;
+}

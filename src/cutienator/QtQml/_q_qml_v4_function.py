@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,7 +40,9 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlV4Function that has a ritual and that Python can
   call so far, 4 names in all: 'length', '__getitem__', 'setReturnValue',
-  'v4engine'. It can be made from Python, in 1 way; see '__init__'.
+  'v4engine'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQmlV4Function that Python can read are attributes, 3 in
+  all: 'callData', 'retVal', 'e'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -75,12 +79,47 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlV4Function, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  callData = Field()
+  retVal = Field()
+  e = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @callData.GET
+  def _getCallData(self) -> Optional[QV4.CallData]:
+    """
+    Reads Qt's data member 'QV4::CallData * QQmlV4Function::callData'.
+    """
+    #  reads the data member QV4::CallData * QQmlV4Function::callData
+    address = self.uglySide.call('ritual_get_14QQmlV4Function8callData')
+    return QV4.CallData._cuteAt(address)
+
+  @retVal.GET
+  def _getRetVal(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QQmlV4Function::retVal'.
+    """
+    #  reads the data member QV4::Value * QQmlV4Function::retVal
+    address = self.uglySide.call('ritual_get_14QQmlV4Function6retVal')
+    return QV4.Value._cuteAt(address)
+
+  @e.GET
+  def _getE(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QQmlV4Function::e'.
+    """
+    #  reads the data member QV4::ExecutionEngine * QQmlV4Function::e
+    address = self.uglySide.call('ritual_get_14QQmlV4Function1e')
+    return QV4.ExecutionEngine._cuteAt(address)
 
   def length(self) -> int:
     """
@@ -111,6 +150,45 @@ class QQmlV4Function(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @callData.SET
+  def _setCallData(self, value: QV4.CallData) -> None:
+    """
+    Writes Qt's data member 'QV4::CallData * QQmlV4Function::callData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CallData, NoneType)):
+      raise TypeException('callData', value, QV4.CallData, NoneType)
+    #  writes the data member QV4::CallData * QQmlV4Function::callData
+    self.uglySide.call(
+        'ritual_set_14QQmlV4Function8callData', self._addressOf(value),
+    )
+
+  @retVal.SET
+  def _setRetVal(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QQmlV4Function::retVal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('retVal', value, QV4.Value, NoneType)
+    #  writes the data member QV4::Value * QQmlV4Function::retVal
+    self.uglySide.call(
+        'ritual_set_14QQmlV4Function6retVal', self._addressOf(value),
+    )
+
+  @e.SET
+  def _setE(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QQmlV4Function::e'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('e', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine * QQmlV4Function::e
+    self.uglySide.call(
+        'ritual_set_14QQmlV4Function1e', self._addressOf(value),
+    )
 
   @overload(int)
   def setReturnValue(self, rv: int) -> None:

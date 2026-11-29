@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QRhiNativeHandles
 
 
@@ -30,9 +34,8 @@ class QRhiVulkanRenderPassNativeHandles(QRhiNativeHandles):
   What exists
   -----------
 
-  No function of Qt's QRhiVulkanRenderPassNativeHandles yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QRhiVulkanRenderPassNativeHandles yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,6 +44,9 @@ class QRhiVulkanRenderPassNativeHandles(QRhiNativeHandles):
     'QRhiVulkanRenderPassNativeHandles::~QRhiVulkanRenderPassNativeHandles(
     )': the destructor: Python removes its C++
     QRhiVulkanRenderPassNativeHandles by it, and has no other use for it.
+  - Qt's 'reads the data member VkRenderPass
+    QRhiVulkanRenderPassNativeHandles::renderPass': gives 'VkRenderPass',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -98,9 +104,64 @@ class QRhiVulkanRenderPassNativeHandles(QRhiNativeHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiVulkanRenderPassNativeHandles:
+    """
+    Gives a new QRhiVulkanRenderPassNativeHandles made by Qt's copy
+    constructor: a C++ QRhiVulkanRenderPassNativeHandles of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QRhiVulkanRenderPassNativeHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiVulkanRenderPassNativeHandles:
+    """As '__copy__': C++ copies a QRhiVulkanRenderPassNativeHandles whole."""
+    return QRhiVulkanRenderPassNativeHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVulkanRenderPassNativeHandles::QRhiVulkanRenderPassNativeHandles()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkanrenderpassnativehandles.html
+    """
+    #  QRhiVulkanRenderPassNativeHandles::QRhiVulkanRenderPassNativeHandles()
+    self._noteCreation(
+        QRhiVulkanRenderPassNativeHandles, lambda: Rituals.call(
+            'ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiVulkanRenderPassNativeHandles) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVulkanRenderPassNativeHandles::QRhiVulkanRenderPassNativeHandles(
+    const QRhiVulkanRenderPassNativeHandles &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivulkanrenderpassnativehandles.html
+
+    Parameters
+    ----------
+
+    other : QRhiVulkanRenderPassNativeHandles
+      Passed on as a value: Qt reads the C++
+      QRhiVulkanRenderPassNativeHandles, which stays Python's own.
+    """
+    #  QRhiVulkanRenderPassNativeHandles::
+    #      QRhiVulkanRenderPassNativeHandles(const
+    #      QRhiVulkanRenderPassNativeHandles &other)
+    self._noteCreation(
+        QRhiVulkanRenderPassNativeHandles, lambda: Rituals.call(
+            'ritual_ZN33QRhiVulkanRenderPassNativeHandlesC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

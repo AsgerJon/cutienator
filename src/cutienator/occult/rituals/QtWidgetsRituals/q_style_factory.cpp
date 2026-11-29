@@ -21,3 +21,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QStyleFactoryD1Ev(QStyleFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStyleFactory::QStyleFactory()
+extern "C" Q_DECL_EXPORT
+QStyleFactory *ritual_ZN13QStyleFactoryC1Ev() {
+  return new QStyleFactory();
+}
+
+//  QStyleFactory::QStyleFactory(const QStyleFactory &other)
+extern "C" Q_DECL_EXPORT
+QStyleFactory *ritual_ZN13QStyleFactoryC1ERKS_(const QStyleFactory *other) {
+  return new QStyleFactory(*other);
+}

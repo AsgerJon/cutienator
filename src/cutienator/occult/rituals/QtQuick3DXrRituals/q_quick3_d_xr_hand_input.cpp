@@ -620,3 +620,86 @@ void ritual_ZN19QQuick3DXrHandInput21isHandTrackingChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuick3DXrHandInput::m_isActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DXrHandInput10m_isActive(
+    QQuick3DXrHandInput *self) {
+  return self->m_isActive;
+}
+
+//  writes the data member bool QQuick3DXrHandInput::m_isActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandInput10m_isActive(
+    QQuick3DXrHandInput *self,
+    bool value) {
+  self->m_isActive = value;
+}
+
+//  reads the data member QList<QVector3D>
+//      QQuick3DXrHandInput::m_jointPositions
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_19QQuick3DXrHandInput16m_jointPositions(
+    QQuick3DXrHandInput *self) {
+  return &self->m_jointPositions;
+}
+
+//  writes the data member QList<QVector3D>
+//      QQuick3DXrHandInput::m_jointPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandInput16m_jointPositions(
+    QQuick3DXrHandInput *self,
+    const QList<QVector3D> *value) {
+  self->m_jointPositions = *value;
+}
+
+//  reads the data member QList<QQuaternion>
+//      QQuick3DXrHandInput::m_jointRotations
+extern "C" Q_DECL_EXPORT
+QList<QQuaternion> *ritual_get_19QQuick3DXrHandInput16m_jointRotations(
+    QQuick3DXrHandInput *self) {
+  return &self->m_jointRotations;
+}
+
+//  writes the data member QList<QQuaternion>
+//      QQuick3DXrHandInput::m_jointRotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandInput16m_jointRotations(
+    QQuick3DXrHandInput *self,
+    const QList<QQuaternion> *value) {
+  self->m_jointRotations = *value;
+}
+
+//  reads the data member QVector3D QQuick3DXrHandInput::m_pokePosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_19QQuick3DXrHandInput14m_pokePosition(
+    QQuick3DXrHandInput *self) {
+  return &self->m_pokePosition;
+}
+
+//  writes the data member QVector3D QQuick3DXrHandInput::m_pokePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandInput14m_pokePosition(
+    QQuick3DXrHandInput *self,
+    const QVector3D *value) {
+  self->m_pokePosition = *value;
+}
+
+//  reads the data member bool QQuick3DXrHandInput::m_isHandTracking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DXrHandInput16m_isHandTracking(
+    QQuick3DXrHandInput *self) {
+  return self->m_isHandTracking;
+}
+
+//  writes the data member bool QQuick3DXrHandInput::m_isHandTracking
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrHandInput16m_isHandTracking(
+    QQuick3DXrHandInput *self,
+    bool value) {
+  self->m_isHandTracking = value;
+}

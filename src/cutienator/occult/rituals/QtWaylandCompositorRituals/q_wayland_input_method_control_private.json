@@ -22,6 +22,30 @@
     ],
     "ritual_ZNK33QWaylandInputMethodControlPrivate15textInputMethodEv": [
       "address", "address"
+    ],
+    "ritual_get_33QWaylandInputMethodControlPrivate10compositor": [
+      "address", "address"
+    ],
+    "ritual_set_33QWaylandInputMethodControlPrivate10compositor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWaylandInputMethodControlPrivate4seat": [
+      "address", "address"
+    ],
+    "ritual_set_33QWaylandInputMethodControlPrivate4seat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWaylandInputMethodControlPrivate7surface": [
+      "address", "address"
+    ],
+    "ritual_set_33QWaylandInputMethodControlPrivate7surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QWaylandInputMethodControlPrivate7enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_33QWaylandInputMethodControlPrivate7enabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

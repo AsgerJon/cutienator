@@ -13,6 +13,12 @@
     ],
     "ritual_ZN18QMultimediaPrivate25QQmlContextSourceResolverD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QMultimediaPrivate25QQmlContextSourceResolverC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QMultimediaPrivate25QQmlContextSourceResolver18m_objectForContext": [
+      "address", "address"
     ]
   }
 }

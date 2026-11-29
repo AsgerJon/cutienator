@@ -23,3 +23,19 @@ quint8 *ritual_ZN12QIPv6AddressixEi(
     int index) {
   return &((*self)[index]);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QIPv6Address::QIPv6Address()
+extern "C" Q_DECL_EXPORT
+QIPv6Address *ritual_ZN12QIPv6AddressC1Ev() {
+  return new QIPv6Address();
+}
+
+//  QIPv6Address::QIPv6Address(const QIPv6Address &other)
+extern "C" Q_DECL_EXPORT
+QIPv6Address *ritual_ZN12QIPv6AddressC1ERKS_(const QIPv6Address *other) {
+  return new QIPv6Address(*other);
+}

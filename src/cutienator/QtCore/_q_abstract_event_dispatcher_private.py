@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QObjectPrivate
+from . import Qt, QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +53,9 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
   Every function of Qt's QAbstractEventDispatcherPrivate that has a ritual
   and that Python can call so far, 4 names in all: 'q_func',
   'allocateTimerId', 'releaseTimerId', 'get'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  QAbstractEventDispatcherPrivate that Python can read are attributes, 2 in
+  all: 'eventFilters', 'isV2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -202,6 +206,13 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractEventDispatcherPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  eventFilters = Field()
+  isV2 = Field()
 
   #  Virtual Variables
 
@@ -209,9 +220,72 @@ class QAbstractEventDispatcherPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @eventFilters.GET
+  def _getEventFilters(self) -> QList[QAbstractNativeEventFilter]:
+    """
+    Reads Qt's data member 'QList<QAbstractNativeEventFilter *>
+    QAbstractEventDispatcherPrivate::eventFilters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractEventDispatcherPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QAbstractNativeEventFilter *>
+    #      QAbstractEventDispatcherPrivate::eventFilters
+    address = self.uglySide.call(
+        'ritual_get_31QAbstractEventDispatcherPrivate12eventFilters',
+    )
+    from . import QAbstractNativeEventFilter
+    return QList[QAbstractNativeEventFilter]._cuteInside(address, self)
+
+  @isV2.GET
+  def _getIsV2(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractEventDispatcherPrivate::isV2'.
+    """
+    #  reads the data member bool QAbstractEventDispatcherPrivate::isV2
+    return self.uglySide.call(
+        'ritual_get_31QAbstractEventDispatcherPrivate4isV2',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @eventFilters.SET
+  def _setEventFilters(
+      self,
+      value: QList[QAbstractNativeEventFilter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractNativeEventFilter *>
+    QAbstractEventDispatcherPrivate::eventFilters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractNativeEventFilter
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractNativeEventFilter](value)
+    if not isinstance(value, QList[QAbstractNativeEventFilter]):
+      raise TypeException(
+          'eventFilters', value, QList[QAbstractNativeEventFilter])
+    #  writes the data member QList<QAbstractNativeEventFilter *>
+    #      QAbstractEventDispatcherPrivate::eventFilters
+    self.uglySide.call(
+        'ritual_set_31QAbstractEventDispatcherPrivate12eventFilters',
+        self._valueOf(value),
+    )
+
+  @isV2.SET
+  def _setIsV2(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractEventDispatcherPrivate::isV2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isV2', value, bool)
+    #  writes the data member bool QAbstractEventDispatcherPrivate::isV2
+    self.uglySide.call(
+        'ritual_set_31QAbstractEventDispatcherPrivate4isV2', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

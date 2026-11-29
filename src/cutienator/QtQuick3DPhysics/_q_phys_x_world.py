@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,19 +38,28 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPhysXWorld yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QPhysXWorld yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QPhysXWorld that Python can read
+  are attributes, 1 in all: 'isRunning'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPhysXWorld::~QPhysXWorld()': the destructor: Python removes its
     C++ QPhysXWorld by it, and has no other use for it.
+  - Qt's 'reads the data member physx::PxControllerManager *
+    QPhysXWorld::controllerManager': gives 'physx::PxControllerManager',
+    which has no cute class yet.
+  - Qt's 'reads the data member SimulationEventCallback *
+    QPhysXWorld::callback': gives 'SimulationEventCallback', which has no
+    cute class yet.
+  - Qt's 'reads the data member physx::PxScene * QPhysXWorld::scene': gives
+    'physx::PxScene', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 6 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -85,6 +100,12 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysXWorld, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  isRunning = Field()
 
   #  Virtual Variables
 
@@ -92,9 +113,28 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @isRunning.GET
+  def _getIsRunning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysXWorld::isRunning'.
+    """
+    #  reads the data member bool QPhysXWorld::isRunning
+    return self.uglySide.call('ritual_get_11QPhysXWorld9isRunning')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isRunning.SET
+  def _setIsRunning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysXWorld::isRunning'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isRunning', value, bool)
+    #  writes the data member bool QPhysXWorld::isRunning
+    self.uglySide.call('ritual_set_11QPhysXWorld9isRunning', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,9 +144,53 @@ class QPhysXWorld(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPhysXWorld:
+    """
+    Gives a new QPhysXWorld made by Qt's copy constructor: a C++ QPhysXWorld
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QPhysXWorld(self)
+
+  def __deepcopy__(self, memo: dict) -> QPhysXWorld:
+    """As '__copy__': C++ copies a QPhysXWorld whole."""
+    return QPhysXWorld(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPhysXWorld::QPhysXWorld()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qphysxworld.html#QPhysXWorld
+    """
+    #  QPhysXWorld::QPhysXWorld()
+    self._noteCreation(QPhysXWorld, lambda: Rituals.call(
+        'ritual_ZN11QPhysXWorldC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPhysXWorld) -> None:
+    """
+    Notes what was given, for Qt's 'QPhysXWorld::QPhysXWorld(const
+    QPhysXWorld &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qphysxworld.html#QPhysXWorld
+
+    Parameters
+    ----------
+
+    other : QPhysXWorld
+      Passed on as a value: Qt reads the C++ QPhysXWorld, which stays
+      Python's own.
+    """
+    #  QPhysXWorld::QPhysXWorld(const QPhysXWorld &other)
+    self._noteCreation(QPhysXWorld, lambda: Rituals.call(
+        'ritual_ZN11QPhysXWorldC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

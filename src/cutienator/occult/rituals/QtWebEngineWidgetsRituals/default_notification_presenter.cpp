@@ -268,3 +268,43 @@ bool ritual_take_DefaultNotificationPresenter(
     void *call) {
   return static_cast<CuteDefaultNotificationPresenter *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qicon.h>
+
+//  reads the data member QSystemTrayIcon *
+//      DefaultNotificationPresenter::m_systemTrayIcon
+extern "C" Q_DECL_EXPORT
+QSystemTrayIcon *ritual_get_28DefaultNotificationPresenter16m_systemTrayIcon(
+    DefaultNotificationPresenter *self) {
+  return self->m_systemTrayIcon;
+}
+
+//  writes the data member QSystemTrayIcon *
+//      DefaultNotificationPresenter::m_systemTrayIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_28DefaultNotificationPresenter16m_systemTrayIcon(
+    DefaultNotificationPresenter *self,
+    QSystemTrayIcon *value) {
+  self->m_systemTrayIcon = value;
+}
+
+//  reads the data member QIcon
+//      DefaultNotificationPresenter::m_notificationIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_28DefaultNotificationPresenter18m_notificationIcon(
+    DefaultNotificationPresenter *self) {
+  return &self->m_notificationIcon;
+}
+
+//  writes the data member QIcon
+//      DefaultNotificationPresenter::m_notificationIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_28DefaultNotificationPresenter18m_notificationIcon(
+    DefaultNotificationPresenter *self,
+    const QIcon *value) {
+  self->m_notificationIcon = *value;
+}

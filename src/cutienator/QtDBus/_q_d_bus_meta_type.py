@@ -10,6 +10,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -45,8 +46,7 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusMetaType that has a ritual and that Python can
   call so far, 3 names in all: 'registerCustomType', 'signatureToMetaType',
-  'typeToSignature'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'typeToSignature'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -207,9 +207,53 @@ class QDBusMetaType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusMetaType:
+    """
+    Gives a new QDBusMetaType made by Qt's copy constructor: a C++
+    QDBusMetaType of its own, which Python owns, holding what this one holds.
+    """
+    return QDBusMetaType(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusMetaType:
+    """As '__copy__': C++ copies a QDBusMetaType whole."""
+    return QDBusMetaType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusMetaType::QDBusMetaType()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmetatype.html#QDBusMetaType
+    """
+    #  QDBusMetaType::QDBusMetaType()
+    self._noteCreation(QDBusMetaType, lambda: Rituals.call(
+        'ritual_ZN13QDBusMetaTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusMetaType) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusMetaType::QDBusMetaType(const
+    QDBusMetaType &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmetatype.html#QDBusMetaType
+
+    Parameters
+    ----------
+
+    other : QDBusMetaType
+      Passed on as a value: Qt reads the C++ QDBusMetaType, which stays
+      Python's own.
+    """
+    #  QDBusMetaType::QDBusMetaType(const QDBusMetaType &other)
+    self._noteCreation(QDBusMetaType, lambda: Rituals.call(
+        'ritual_ZN13QDBusMetaTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,14 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,18 +46,17 @@ class StateSetNode(Qt3DRender.Render.FrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::StateSetNode that has a ritual
-  and that Python can call so far, 4 names in all: 'hasRenderStates',
-  'syncFromFrontEnd', 'addRenderState', 'removeRenderState'. It can be made
-  from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 5 names in all: 'hasRenderStates',
+  'renderStates', 'syncFromFrontEnd', 'addRenderState', 'removeRenderState'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::StateSetNode that Python can read are attributes,
+  1 in all: 'm_renderStates'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DRender::Render::StateSetNode::~StateSetNode()': the destructor:
     Python never removes a C++ Qt3DRender::Render::StateSetNode.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::StateSetNode::renderStates() const': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -67,9 +69,6 @@ class StateSetNode(Qt3DRender.Render.FrameGraphNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::StateSetNode.
-  - Each name of Qt's Qt3DRender::Render::StateSetNode that has no cute
-    function yet, 'renderStates', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,12 +93,34 @@ class StateSetNode(Qt3DRender.Render.FrameGraphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::StateSetNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderStates = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderStates.GET
+  def _getM_renderStates(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::StateSetNode::m_renderStates' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::StateSetNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::StateSetNode::m_renderStates
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12StateSetNode14m_renderStates',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
 
   def hasRenderStates(self) -> bool:
     """
@@ -114,9 +135,48 @@ class StateSetNode(Qt3DRender.Render.FrameGraphNode):
         'ritual_ZNK10Qt3DRender6Render12StateSetNode15hasRenderStatesEv',
     )
 
+  def renderStates(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::StateSetNode::renderStates() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-statesetnode.html#renderStates
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::StateSetNode::renderStates() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render12StateSetNode12renderStatesEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderStates.SET
+  def _setM_renderStates(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::StateSetNode::m_renderStates'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_renderStates', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::StateSetNode::m_renderStates
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12StateSetNode14m_renderStates',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,16 +310,3 @@ class StateSetNode(Qt3DRender.Render.FrameGraphNode):
         '3DCore7QNodeIdE',
         self._valueOf(renderStateId),
     )
-
-  @staticmethod
-  def renderStates(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::StateSetNode::renderStates() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.StateSetNode.renderStates' has no cute function "
-        "yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::StateSetNode::renderStates() const': gives a "
-        "type Python has no way to take yet.")

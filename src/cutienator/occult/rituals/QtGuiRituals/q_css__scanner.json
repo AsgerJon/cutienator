@@ -11,6 +11,8 @@
     "ritual_ZN4QCss7Scanner4scanERK7QStringP5QListINS_6SymbolEE": [
       "nothing", "text", "address"
     ],
-    "ritual_ZN4QCss7ScannerD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss7ScannerD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss7ScannerC1Ev": ["address"],
+    "ritual_ZN4QCss7ScannerC1ERKS0_": ["address", "address"]
   }
 }

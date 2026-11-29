@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,11 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
   'isFinalFrame', 'isControlFrame', 'isDataFrame', 'isContinuationFrame',
   'hasMask', 'mask', 'rsv1', 'rsv2', 'rsv3', 'opCode', 'payload', 'clear',
   'isValid', 'isDone', 'readFrame', 'setError', 'checkValidity'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebSocketFrame that Python can read are attributes, 12 in all:
+  'm_closeReason', 'm_payload', 'm_length', 'm_mask', 'm_closeCode',
+  'm_opCode', 'm_isFinalFrame', 'm_rsv1', 'm_rsv2', 'm_rsv3', 'm_isValid',
+  'm_maxAllowedFrameSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +179,140 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketFrame, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_closeReason = Field()
+  m_payload = Field()
+  m_length = Field()
+  m_mask = Field()
+  m_closeCode = Field()
+  m_opCode = Field()
+  m_isFinalFrame = Field()
+  m_rsv1 = Field()
+  m_rsv2 = Field()
+  m_rsv3 = Field()
+  m_isValid = Field()
+  m_maxAllowedFrameSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_closeReason.GET
+  def _getM_closeReason(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketFrame::m_closeReason'.
+    """
+    #  reads the data member QString QWebSocketFrame::m_closeReason
+    return self.uglySide.call('ritual_get_15QWebSocketFrame13m_closeReason')
+
+  @m_payload.GET
+  def _getM_payload(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QWebSocketFrame::m_payload' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWebSocketFrame. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QWebSocketFrame::m_payload
+    address = self.uglySide.call('ritual_get_15QWebSocketFrame9m_payload')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_length.GET
+  def _getM_length(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QWebSocketFrame::m_length'.
+    """
+    #  reads the data member quint64 QWebSocketFrame::m_length
+    return self.uglySide.call('ritual_get_15QWebSocketFrame8m_length')
+
+  @m_mask.GET
+  def _getM_mask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QWebSocketFrame::m_mask'.
+    """
+    #  reads the data member quint32 QWebSocketFrame::m_mask
+    return self.uglySide.call('ritual_get_15QWebSocketFrame6m_mask')
+
+  @m_closeCode.GET
+  def _getM_closeCode(self) -> QWebSocketProtocol.CloseCode:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketFrame::m_closeCode'.
+    """
+    #  reads the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketFrame::m_closeCode
+    return QWebSocketProtocol.CloseCode(self.uglySide.call(
+        'ritual_get_15QWebSocketFrame11m_closeCode',
+    ))
+
+  @m_opCode.GET
+  def _getM_opCode(self) -> QWebSocketProtocol.OpCode:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::OpCode
+    QWebSocketFrame::m_opCode'.
+    """
+    #  reads the data member QWebSocketProtocol::OpCode
+    #      QWebSocketFrame::m_opCode
+    return QWebSocketProtocol.OpCode(self.uglySide.call(
+        'ritual_get_15QWebSocketFrame8m_opCode',
+    ))
+
+  @m_isFinalFrame.GET
+  def _getM_isFinalFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketFrame::m_isFinalFrame'.
+    """
+    #  reads the data member bool QWebSocketFrame::m_isFinalFrame
+    return self.uglySide.call('ritual_get_15QWebSocketFrame14m_isFinalFrame')
+
+  @m_rsv1.GET
+  def _getM_rsv1(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketFrame::m_rsv1'.
+    """
+    #  reads the data member bool QWebSocketFrame::m_rsv1
+    return self.uglySide.call('ritual_get_15QWebSocketFrame6m_rsv1')
+
+  @m_rsv2.GET
+  def _getM_rsv2(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketFrame::m_rsv2'.
+    """
+    #  reads the data member bool QWebSocketFrame::m_rsv2
+    return self.uglySide.call('ritual_get_15QWebSocketFrame6m_rsv2')
+
+  @m_rsv3.GET
+  def _getM_rsv3(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketFrame::m_rsv3'.
+    """
+    #  reads the data member bool QWebSocketFrame::m_rsv3
+    return self.uglySide.call('ritual_get_15QWebSocketFrame6m_rsv3')
+
+  @m_isValid.GET
+  def _getM_isValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketFrame::m_isValid'.
+    """
+    #  reads the data member bool QWebSocketFrame::m_isValid
+    return self.uglySide.call('ritual_get_15QWebSocketFrame9m_isValid')
+
+  @m_maxAllowedFrameSize.GET
+  def _getM_maxAllowedFrameSize(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QWebSocketFrame::m_maxAllowedFrameSize'.
+    """
+    #  reads the data member quint64 QWebSocketFrame::m_maxAllowedFrameSize
+    return self.uglySide.call(
+        'ritual_get_15QWebSocketFrame21m_maxAllowedFrameSize',
+    )
 
   def maxAllowedFrameSize(self) -> int:
     """
@@ -371,6 +506,149 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_closeReason.SET
+  def _setM_closeReason(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketFrame::m_closeReason'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_closeReason', value, str)
+    #  writes the data member QString QWebSocketFrame::m_closeReason
+    self.uglySide.call('ritual_set_15QWebSocketFrame13m_closeReason', value)
+
+  @m_payload.SET
+  def _setM_payload(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QWebSocketFrame::m_payload'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_payload', value, QByteArray)
+    #  writes the data member QByteArray QWebSocketFrame::m_payload
+    self.uglySide.call(
+        'ritual_set_15QWebSocketFrame9m_payload', self._valueOf(value),
+    )
+
+  @m_length.SET
+  def _setM_length(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QWebSocketFrame::m_length'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_length', value, int)
+    #  writes the data member quint64 QWebSocketFrame::m_length
+    self.uglySide.call('ritual_set_15QWebSocketFrame8m_length', value)
+
+  @m_mask.SET
+  def _setM_mask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QWebSocketFrame::m_mask'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mask', value, int)
+    #  writes the data member quint32 QWebSocketFrame::m_mask
+    self.uglySide.call('ritual_set_15QWebSocketFrame6m_mask', value)
+
+  @m_closeCode.SET
+  def _setM_closeCode(self, value: QWebSocketProtocol.CloseCode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketFrame::m_closeCode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.CloseCode):
+      raise TypeException('m_closeCode', value, QWebSocketProtocol.CloseCode)
+    #  writes the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketFrame::m_closeCode
+    self.uglySide.call(
+        'ritual_set_15QWebSocketFrame11m_closeCode', value.value,
+    )
+
+  @m_opCode.SET
+  def _setM_opCode(self, value: QWebSocketProtocol.OpCode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::OpCode
+    QWebSocketFrame::m_opCode'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.OpCode):
+      raise TypeException('m_opCode', value, QWebSocketProtocol.OpCode)
+    #  writes the data member QWebSocketProtocol::OpCode
+    #      QWebSocketFrame::m_opCode
+    self.uglySide.call('ritual_set_15QWebSocketFrame8m_opCode', value.value)
+
+  @m_isFinalFrame.SET
+  def _setM_isFinalFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketFrame::m_isFinalFrame'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFinalFrame', value, bool)
+    #  writes the data member bool QWebSocketFrame::m_isFinalFrame
+    self.uglySide.call('ritual_set_15QWebSocketFrame14m_isFinalFrame', value)
+
+  @m_rsv1.SET
+  def _setM_rsv1(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketFrame::m_rsv1'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rsv1', value, bool)
+    #  writes the data member bool QWebSocketFrame::m_rsv1
+    self.uglySide.call('ritual_set_15QWebSocketFrame6m_rsv1', value)
+
+  @m_rsv2.SET
+  def _setM_rsv2(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketFrame::m_rsv2'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rsv2', value, bool)
+    #  writes the data member bool QWebSocketFrame::m_rsv2
+    self.uglySide.call('ritual_set_15QWebSocketFrame6m_rsv2', value)
+
+  @m_rsv3.SET
+  def _setM_rsv3(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketFrame::m_rsv3'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_rsv3', value, bool)
+    #  writes the data member bool QWebSocketFrame::m_rsv3
+    self.uglySide.call('ritual_set_15QWebSocketFrame6m_rsv3', value)
+
+  @m_isValid.SET
+  def _setM_isValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketFrame::m_isValid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isValid', value, bool)
+    #  writes the data member bool QWebSocketFrame::m_isValid
+    self.uglySide.call('ritual_set_15QWebSocketFrame9m_isValid', value)
+
+  @m_maxAllowedFrameSize.SET
+  def _setM_maxAllowedFrameSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QWebSocketFrame::m_maxAllowedFrameSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxAllowedFrameSize', value, int)
+    #  writes the data member quint64 QWebSocketFrame::m_maxAllowedFrameSize
+    self.uglySide.call(
+        'ritual_set_15QWebSocketFrame21m_maxAllowedFrameSize', value,
+    )
+
   @overload(int)
   def setMaxAllowedFrameSize(self, maxAllowedFrameSize: int) -> None:
     """
@@ -430,6 +708,18 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebSocketFrame:
+    """
+    Gives a new QWebSocketFrame made by Qt's copy constructor: a C++
+    QWebSocketFrame of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWebSocketFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebSocketFrame:
+    """As '__copy__': C++ copies a QWebSocketFrame whole."""
+    return QWebSocketFrame(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,6 +736,27 @@ class QWebSocketFrame(CuteMixin, metaclass=MetaCute):
     #  QWebSocketFrame::QWebSocketFrame()
     self._noteCreation(QWebSocketFrame, lambda: Rituals.call(
         'ritual_ZN15QWebSocketFrameC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebSocketFrame) -> None:
+    """
+    Notes what was given, for Qt's 'QWebSocketFrame::QWebSocketFrame(const
+    QWebSocketFrame &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketframe.html#QWebSocketFrame
+
+    Parameters
+    ----------
+
+    other : QWebSocketFrame
+      Passed on as a value: Qt reads the C++ QWebSocketFrame, which stays
+      Python's own.
+    """
+    #  QWebSocketFrame::QWebSocketFrame(const QWebSocketFrame &other)
+    self._noteCreation(QWebSocketFrame, lambda: Rituals.call(
+        'ritual_ZN15QWebSocketFrameC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

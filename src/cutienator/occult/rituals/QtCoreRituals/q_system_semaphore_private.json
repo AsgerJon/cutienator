@@ -29,6 +29,22 @@
     ],
     "ritual_ZN23QSystemSemaphorePrivate11cleanHandleEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QSystemSemaphorePrivate9nativeKey": ["address", "address"],
+    "ritual_set_23QSystemSemaphorePrivate9nativeKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSystemSemaphorePrivate11errorString": ["text", "address"],
+    "ritual_set_23QSystemSemaphorePrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QSystemSemaphorePrivate12initialValue": ["int", "address"],
+    "ritual_set_23QSystemSemaphorePrivate12initialValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSystemSemaphorePrivate5error": ["int", "address"],
+    "ritual_set_23QSystemSemaphorePrivate5error": [
+      "nothing", "address", "int"
     ]
   }
 }

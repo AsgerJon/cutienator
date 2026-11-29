@@ -12,17 +12,20 @@ QTextureGlyphCache binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QFontEngine, QFontEngineGlyphCache
+from . import QFontEngine, QFontEngineGlyphCache, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QColor, QFixedPoint, QImage, QTransform
 else:
@@ -32,6 +35,10 @@ else:
   QColor = WAIT['QColor']
   QFixedPoint = WAIT['QFixedPoint']
   QTransform = WAIT['QTransform']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextureGlyphCache(QFontEngineGlyphCache):
@@ -46,22 +53,21 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
   -----------
 
   Every function of Qt's QTextureGlyphCache that has a ritual and that Python
-  can call so far, 15 names in all: 'hasPendingGlyphs',
+  can call so far, 16 names in all: 'populate', 'hasPendingGlyphs',
   'fillInPendingGlyphs', 'createTextureData', 'resizeTextureData',
   'glyphPadding', 'beginFillTexture', 'fillTexture', 'endFillTexture',
   'createCache', 'resizeCache', 'isNull', 'maxTextureWidth',
   'maxTextureHeight', 'textureMapForGlyph', 'calculateSubPixelPositionCount'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QTextureGlyphCache that Python can read are attributes, 6 in all:
+  'm_current_fontengine', 'm_w', 'm_h', 'm_cx', 'm_cy', 'm_currentRowHeight';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QTextureGlyphCache::~QTextureGlyphCache()': the destructor: Python
     never removes a C++ QTextureGlyphCache.
-  - Qt's 'bool QTextureGlyphCache::populate(QFontEngine *fontEngine,
-    qsizetype numGlyphs, const glyph_t *glyphs, const QFixedPoint *positions,
-    QPainter::RenderHints renderHints, bool includeGlyphCacheScale)': names
-    'glyph_t', which has no cute class yet.
 
   What to expect
   --------------
@@ -74,9 +80,6 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTextureGlyphCache.
-  - Each name of Qt's QTextureGlyphCache that has no cute function yet,
-    'populate', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QTextureGlyphCache, each a class in here as
@@ -96,9 +99,11 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     -----------
 
     Every function of Qt's QTextureGlyphCache::Coord that has a ritual and
-    that Python can call so far, 1 name in all: 'isNull'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: 'isNull'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTextureGlyphCache::Coord that Python can read are attributes, 6 in all:
+    'x', 'y', 'w', 'h', 'baseLineX', 'baseLineY'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -143,12 +148,76 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTextureGlyphCache::Coord, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    x = Field()
+    y = Field()
+    w = Field()
+    h = Field()
+    baseLineX = Field()
+    baseLineY = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.GET
+    def _getX(self) -> int:
+      """
+      Reads Qt's data member 'int QTextureGlyphCache::Coord::x'.
+      """
+      #  reads the data member int QTextureGlyphCache::Coord::x
+      return self.uglySide.call('ritual_get_18QTextureGlyphCache5Coord1x')
+
+    @y.GET
+    def _getY(self) -> int:
+      """
+      Reads Qt's data member 'int QTextureGlyphCache::Coord::y'.
+      """
+      #  reads the data member int QTextureGlyphCache::Coord::y
+      return self.uglySide.call('ritual_get_18QTextureGlyphCache5Coord1y')
+
+    @w.GET
+    def _getW(self) -> int:
+      """
+      Reads Qt's data member 'int QTextureGlyphCache::Coord::w'.
+      """
+      #  reads the data member int QTextureGlyphCache::Coord::w
+      return self.uglySide.call('ritual_get_18QTextureGlyphCache5Coord1w')
+
+    @h.GET
+    def _getH(self) -> int:
+      """
+      Reads Qt's data member 'int QTextureGlyphCache::Coord::h'.
+      """
+      #  reads the data member int QTextureGlyphCache::Coord::h
+      return self.uglySide.call('ritual_get_18QTextureGlyphCache5Coord1h')
+
+    @baseLineX.GET
+    def _getBaseLineX(self) -> int:
+      """
+      Reads Qt's data member 'int QTextureGlyphCache::Coord::baseLineX'.
+      """
+      #  reads the data member int QTextureGlyphCache::Coord::baseLineX
+      return self.uglySide.call(
+          'ritual_get_18QTextureGlyphCache5Coord9baseLineX',
+      )
+
+    @baseLineY.GET
+    def _getBaseLineY(self) -> int:
+      """
+      Reads Qt's data member 'int QTextureGlyphCache::Coord::baseLineY'.
+      """
+      #  reads the data member int QTextureGlyphCache::Coord::baseLineY
+      return self.uglySide.call(
+          'ritual_get_18QTextureGlyphCache5Coord9baseLineY',
+      )
 
     def isNull(self) -> bool:
       """
@@ -166,6 +235,76 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @x.SET
+    def _setX(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextureGlyphCache::Coord::x'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('x', value, int)
+      #  writes the data member int QTextureGlyphCache::Coord::x
+      self.uglySide.call('ritual_set_18QTextureGlyphCache5Coord1x', value)
+
+    @y.SET
+    def _setY(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextureGlyphCache::Coord::y'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('y', value, int)
+      #  writes the data member int QTextureGlyphCache::Coord::y
+      self.uglySide.call('ritual_set_18QTextureGlyphCache5Coord1y', value)
+
+    @w.SET
+    def _setW(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextureGlyphCache::Coord::w'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('w', value, int)
+      #  writes the data member int QTextureGlyphCache::Coord::w
+      self.uglySide.call('ritual_set_18QTextureGlyphCache5Coord1w', value)
+
+    @h.SET
+    def _setH(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextureGlyphCache::Coord::h'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('h', value, int)
+      #  writes the data member int QTextureGlyphCache::Coord::h
+      self.uglySide.call('ritual_set_18QTextureGlyphCache5Coord1h', value)
+
+    @baseLineX.SET
+    def _setBaseLineX(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextureGlyphCache::Coord::baseLineX'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('baseLineX', value, int)
+      #  writes the data member int QTextureGlyphCache::Coord::baseLineX
+      self.uglySide.call(
+          'ritual_set_18QTextureGlyphCache5Coord9baseLineX', value,
+      )
+
+    @baseLineY.SET
+    def _setBaseLineY(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextureGlyphCache::Coord::baseLineY'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('baseLineY', value, int)
+      #  writes the data member int QTextureGlyphCache::Coord::baseLineY
+      self.uglySide.call(
+          'ritual_set_18QTextureGlyphCache5Coord9baseLineY', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,9 +313,58 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Coord:
+      """
+      Gives a new QTextureGlyphCache::Coord made by Qt's copy constructor: a
+      C++ QTextureGlyphCache::Coord of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QTextureGlyphCache.Coord(self)
+
+    def __deepcopy__(self, memo: dict) -> Coord:
+      """As '__copy__': C++ copies a QTextureGlyphCache::Coord whole."""
+      return QTextureGlyphCache.Coord(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QTextureGlyphCache::Coord::Coord()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextureglyphcache-coord.html#Coord
+      """
+      #  QTextureGlyphCache::Coord::Coord()
+      self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.call(
+          'ritual_ZN18QTextureGlyphCache5CoordC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTextureGlyphCache.Coord) -> None:
+      """
+      Notes what was given, for Qt's 'QTextureGlyphCache::Coord::Coord(const
+      QTextureGlyphCache::Coord &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextureglyphcache-coord.html#Coord
+
+      Parameters
+      ----------
+
+      other : QTextureGlyphCache.Coord
+        Passed on as a value: Qt reads the C++ QTextureGlyphCache::Coord,
+        which stays Python's own.
+      """
+      #  QTextureGlyphCache::Coord::Coord(const QTextureGlyphCache::Coord
+      #      &other)
+      self._noteCreation(QTextureGlyphCache.Coord, lambda: Rituals.call(
+          'ritual_ZN18QTextureGlyphCache5CoordC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +402,10 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
 
     Every function of Qt's QTextureGlyphCache::GlyphAndSubPixelPosition that
     has a ritual and that Python can call so far, 1 name in all: '__eq__'. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QTextureGlyphCache::GlyphAndSubPixelPosition that Python can read
+    are attributes, 2 in all: 'glyph', 'subPixelPosition'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -269,6 +460,14 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTextureGlyphCache::GlyphAndSubPixelPosition,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    glyph = Field()
+    subPixelPosition = Field()
 
     #  Virtual Variables
 
@@ -276,9 +475,73 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @glyph.GET
+    def _getGlyph(self) -> int:
+      """
+      Reads Qt's data member 'glyph_t
+      QTextureGlyphCache::GlyphAndSubPixelPosition::glyph'.
+      """
+      #  reads the data member glyph_t
+      #      QTextureGlyphCache::GlyphAndSubPixelPosition::glyph
+      return self.uglySide.call(
+          'ritual_get_18QTextureGlyphCache24GlyphAndSubPixelPosition5glyph',
+      )
+
+    @subPixelPosition.GET
+    def _getSubPixelPosition(self) -> QFixedPoint:
+      """
+      Reads Qt's data member 'QFixedPoint
+      QTextureGlyphCache::GlyphAndSubPixelPosition::subPixelPosition' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QTextureGlyphCache::GlyphAndSubPixelPosition.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QFixedPoint
+      #      QTextureGlyphCache::GlyphAndSubPixelPosition::subPixelPosition
+      address = self.uglySide.call(
+          'ritual_get_18QTextureGlyphCache24GlyphAndSubPixelPosition16subPi'
+          'xelPosition',
+      )
+      from . import QFixedPoint
+      return QFixedPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @glyph.SET
+    def _setGlyph(self, value: int) -> None:
+      """
+      Writes Qt's data member 'glyph_t
+      QTextureGlyphCache::GlyphAndSubPixelPosition::glyph'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('glyph', value, int)
+      #  writes the data member glyph_t
+      #      QTextureGlyphCache::GlyphAndSubPixelPosition::glyph
+      self.uglySide.call(
+          'ritual_set_18QTextureGlyphCache24GlyphAndSubPixelPosition5glyph',
+          value,
+      )
+
+    @subPixelPosition.SET
+    def _setSubPixelPosition(self, value: QFixedPoint) -> None:
+      """
+      Writes Qt's data member 'QFixedPoint
+      QTextureGlyphCache::GlyphAndSubPixelPosition::subPixelPosition'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QFixedPoint
+      if not isinstance(value, QFixedPoint):
+        raise TypeException('subPixelPosition', value, QFixedPoint)
+      #  writes the data member QFixedPoint
+      #      QTextureGlyphCache::GlyphAndSubPixelPosition::subPixelPosition
+      self.uglySide.call(
+          'ritual_set_18QTextureGlyphCache24GlyphAndSubPixelPosition16subPi'
+          'xelPosition',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,6 +550,18 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GlyphAndSubPixelPosition:
+      """
+      Gives a new QTextureGlyphCache::GlyphAndSubPixelPosition made by Qt's
+      copy constructor: a C++ QTextureGlyphCache::GlyphAndSubPixelPosition of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QTextureGlyphCache.GlyphAndSubPixelPosition(self)
+
+    def __deepcopy__(self, memo: dict) -> GlyphAndSubPixelPosition:
+      """As '__copy__': C++ copies a QTextureGlyphCache::GlyphAndSubPixelPosition whole."""
+      return QTextureGlyphCache.GlyphAndSubPixelPosition(self)
 
     @overload(THIS)
     def __eq__(
@@ -357,6 +632,39 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
               'ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1EjR'
               'K11QFixedPoint',
               g, self._valueOf(spp),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QTextureGlyphCache.GlyphAndSubPixelPosition,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QTextureGlyphCache::GlyphAndSubPixelPosition::
+      GlyphAndSubPixelPosition(const
+      QTextureGlyphCache::GlyphAndSubPixelPosition &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextureglyphcache-glyphandsubpixelposition.html
+
+      Parameters
+      ----------
+
+      other : QTextureGlyphCache.GlyphAndSubPixelPosition
+        Passed on as a value: Qt reads the C++
+        QTextureGlyphCache::GlyphAndSubPixelPosition, which stays Python's
+        own.
+      """
+      #  QTextureGlyphCache::GlyphAndSubPixelPosition::
+      #      GlyphAndSubPixelPosition(const
+      #      QTextureGlyphCache::GlyphAndSubPixelPosition &other)
+      self._noteCreation(
+          QTextureGlyphCache.GlyphAndSubPixelPosition, lambda: Rituals.call(
+              'ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1ERK'
+              'S0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -459,12 +767,78 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextureGlyphCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_current_fontengine = Field()
+  m_w = Field()
+  m_h = Field()
+  m_cx = Field()
+  m_cy = Field()
+  m_currentRowHeight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_current_fontengine.GET
+  def _getM_current_fontengine(self) -> Optional[QFontEngine]:
+    """
+    Reads Qt's data member 'QFontEngine *
+    QTextureGlyphCache::m_current_fontengine'.
+    """
+    #  reads the data member QFontEngine *
+    #      QTextureGlyphCache::m_current_fontengine
+    address = self.uglySide.call(
+        'ritual_get_18QTextureGlyphCache20m_current_fontengine',
+    )
+    return QFontEngine._cuteAt(address)
+
+  @m_w.GET
+  def _getM_w(self) -> int:
+    """
+    Reads Qt's data member 'int QTextureGlyphCache::m_w'.
+    """
+    #  reads the data member int QTextureGlyphCache::m_w
+    return self.uglySide.call('ritual_get_18QTextureGlyphCache3m_w')
+
+  @m_h.GET
+  def _getM_h(self) -> int:
+    """
+    Reads Qt's data member 'int QTextureGlyphCache::m_h'.
+    """
+    #  reads the data member int QTextureGlyphCache::m_h
+    return self.uglySide.call('ritual_get_18QTextureGlyphCache3m_h')
+
+  @m_cx.GET
+  def _getM_cx(self) -> int:
+    """
+    Reads Qt's data member 'int QTextureGlyphCache::m_cx'.
+    """
+    #  reads the data member int QTextureGlyphCache::m_cx
+    return self.uglySide.call('ritual_get_18QTextureGlyphCache4m_cx')
+
+  @m_cy.GET
+  def _getM_cy(self) -> int:
+    """
+    Reads Qt's data member 'int QTextureGlyphCache::m_cy'.
+    """
+    #  reads the data member int QTextureGlyphCache::m_cy
+    return self.uglySide.call('ritual_get_18QTextureGlyphCache4m_cy')
+
+  @m_currentRowHeight.GET
+  def _getM_currentRowHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QTextureGlyphCache::m_currentRowHeight'.
+    """
+    #  reads the data member int QTextureGlyphCache::m_currentRowHeight
+    return self.uglySide.call(
+        'ritual_get_18QTextureGlyphCache18m_currentRowHeight',
+    )
 
   def hasPendingGlyphs(self) -> bool:
     """
@@ -591,6 +965,80 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_current_fontengine.SET
+  def _setM_current_fontengine(self, value: QFontEngine) -> None:
+    """
+    Writes Qt's data member 'QFontEngine *
+    QTextureGlyphCache::m_current_fontengine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QFontEngine, NoneType)):
+      raise TypeException(
+          'm_current_fontengine', value, QFontEngine, NoneType)
+    #  writes the data member QFontEngine *
+    #      QTextureGlyphCache::m_current_fontengine
+    self.uglySide.call(
+        'ritual_set_18QTextureGlyphCache20m_current_fontengine',
+        self._addressOf(value),
+    )
+
+  @m_w.SET
+  def _setM_w(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextureGlyphCache::m_w'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_w', value, int)
+    #  writes the data member int QTextureGlyphCache::m_w
+    self.uglySide.call('ritual_set_18QTextureGlyphCache3m_w', value)
+
+  @m_h.SET
+  def _setM_h(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextureGlyphCache::m_h'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_h', value, int)
+    #  writes the data member int QTextureGlyphCache::m_h
+    self.uglySide.call('ritual_set_18QTextureGlyphCache3m_h', value)
+
+  @m_cx.SET
+  def _setM_cx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextureGlyphCache::m_cx'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cx', value, int)
+    #  writes the data member int QTextureGlyphCache::m_cx
+    self.uglySide.call('ritual_set_18QTextureGlyphCache4m_cx', value)
+
+  @m_cy.SET
+  def _setM_cy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextureGlyphCache::m_cy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cy', value, int)
+    #  writes the data member int QTextureGlyphCache::m_cy
+    self.uglySide.call('ritual_set_18QTextureGlyphCache4m_cy', value)
+
+  @m_currentRowHeight.SET
+  def _setM_currentRowHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextureGlyphCache::m_currentRowHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentRowHeight', value, int)
+    #  writes the data member int QTextureGlyphCache::m_currentRowHeight
+    self.uglySide.call(
+        'ritual_set_18QTextureGlyphCache18m_currentRowHeight', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -664,6 +1112,71 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QFontEngine, int, list, QFixedPoint)
+  @overload(QFontEngine, int, list, NoneType)
+  @overload(NoneType, int, list, QFixedPoint)
+  @overload(NoneType, int, list, NoneType)
+  @overload(QFontEngine, int, list, QFixedPoint, QPainter.RenderHints)
+  @overload(QFontEngine, int, list, NoneType, QPainter.RenderHints)
+  @overload(NoneType, int, list, QFixedPoint, QPainter.RenderHints)
+  @overload(NoneType, int, list, NoneType, QPainter.RenderHints)
+  @overload(QFontEngine, int, list, QFixedPoint, QPainter.RenderHints, bool)
+  @overload(QFontEngine, int, list, NoneType, QPainter.RenderHints, bool)
+  @overload(NoneType, int, list, QFixedPoint, QPainter.RenderHints, bool)
+  @overload(NoneType, int, list, NoneType, QPainter.RenderHints, bool)
+  def populate(
+      self,
+      fontEngine: Optional[QFontEngine],
+      numGlyphs: int,
+      glyphs: list,
+      positions: Optional[QFixedPoint],
+      renderHints: QPainter.RenderHints = QPainter.RenderHints(),
+      includeGlyphCacheScale: bool = False,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QTextureGlyphCache::populate(QFontEngine *fontEngine,
+    qsizetype numGlyphs, const glyph_t *glyphs, const QFixedPoint *positions,
+    QPainter::RenderHints renderHints, bool includeGlyphCacheScale)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextureglyphcache.html#populate
+
+    Parameters
+    ----------
+
+    fontEngine : Optional[QFontEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    numGlyphs : int
+      Passed on as it is.
+
+    glyphs : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    positions : Optional[QFixedPoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    renderHints : QPainter.RenderHints
+      Passed on as its number. May be left out, as in Qt: it is then
+      QPainter.RenderHints().
+
+    includeGlyphCacheScale : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  bool QTextureGlyphCache::populate(QFontEngine *fontEngine, qsizetype
+    #      numGlyphs, const glyph_t *glyphs, const QFixedPoint *positions,
+    #      QPainter::RenderHints renderHints, bool includeGlyphCacheScale)
+    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    return self.uglySide.call(
+        'ritual_ZN18QTextureGlyphCache8populateEP11QFontEnginexPKjPK11QFixe'
+        'dPoint6QFlagsIN8QPainter10RenderHintEEb',
+        self._addressOf(fontEngine), numGlyphs, ctypes.addressof(glyphs),
+        self._addressOf(positions), renderHints.value,
+        includeGlyphCacheScale,
+    )
 
   def fillInPendingGlyphs(self) -> None:
     """
@@ -828,18 +1341,3 @@ class QTextureGlyphCache(QFontEngineGlyphCache):
     self.uglySide.call(
         'ritual_ZN18QTextureGlyphCache11resizeCacheEii', width, height,
     )
-
-  @staticmethod
-  def populate(*__, **_) -> Never:
-    """
-    Qt's 'bool QTextureGlyphCache::populate(QFontEngine *fontEngine,
-    qsizetype numGlyphs, const glyph_t *glyphs, const QFixedPoint *positions,
-    QPainter::RenderHints renderHints, bool includeGlyphCacheScale)': names
-    'glyph_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTextureGlyphCache.populate' has no cute function yet. Qt's 'bool "
-        "QTextureGlyphCache::populate(QFontEngine *fontEngine, qsizetype "
-        "numGlyphs, const glyph_t *glyphs, const QFixedPoint *positions, "
-        "QPainter::RenderHints renderHints, bool includeGlyphCacheScale)': "
-        "names 'glyph_t', which has no cute class yet.")

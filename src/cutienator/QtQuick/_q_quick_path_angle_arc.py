@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QQuickPathAngleArc(QQuickCurve):
   'moveToStart', 'setMoveToStart', 'addToPath', 'centerXChanged',
   'centerYChanged', 'radiusXChanged', 'radiusYChanged', 'startAngleChanged',
   'sweepAngleChanged', 'moveToStartChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickPathAngleArc that
+  Python can read are attributes, 7 in all: '_centerX', '_centerY',
+  '_radiusX', '_radiusY', '_startAngle', '_sweepAngle', '_moveToStart'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +159,82 @@ class QQuickPathAngleArc(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathAngleArc, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _centerX = Field()
+  _centerY = Field()
+  _radiusX = Field()
+  _radiusY = Field()
+  _startAngle = Field()
+  _sweepAngle = Field()
+  _moveToStart = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_centerX.GET
+  def _getCenterX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAngleArc::_centerX'.
+    """
+    #  reads the data member qreal QQuickPathAngleArc::_centerX
+    return self.uglySide.call('ritual_get_18QQuickPathAngleArc8_centerX')
+
+  @_centerY.GET
+  def _getCenterY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAngleArc::_centerY'.
+    """
+    #  reads the data member qreal QQuickPathAngleArc::_centerY
+    return self.uglySide.call('ritual_get_18QQuickPathAngleArc8_centerY')
+
+  @_radiusX.GET
+  def _getRadiusX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAngleArc::_radiusX'.
+    """
+    #  reads the data member qreal QQuickPathAngleArc::_radiusX
+    return self.uglySide.call('ritual_get_18QQuickPathAngleArc8_radiusX')
+
+  @_radiusY.GET
+  def _getRadiusY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAngleArc::_radiusY'.
+    """
+    #  reads the data member qreal QQuickPathAngleArc::_radiusY
+    return self.uglySide.call('ritual_get_18QQuickPathAngleArc8_radiusY')
+
+  @_startAngle.GET
+  def _getStartAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAngleArc::_startAngle'.
+    """
+    #  reads the data member qreal QQuickPathAngleArc::_startAngle
+    return self.uglySide.call('ritual_get_18QQuickPathAngleArc11_startAngle')
+
+  @_sweepAngle.GET
+  def _getSweepAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAngleArc::_sweepAngle'.
+    """
+    #  reads the data member qreal QQuickPathAngleArc::_sweepAngle
+    return self.uglySide.call('ritual_get_18QQuickPathAngleArc11_sweepAngle')
+
+  @_moveToStart.GET
+  def _getMoveToStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPathAngleArc::_moveToStart'.
+    """
+    #  reads the data member bool QQuickPathAngleArc::_moveToStart
+    return self.uglySide.call(
+        'ritual_get_18QQuickPathAngleArc12_moveToStart',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -250,6 +325,85 @@ class QQuickPathAngleArc(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_centerX.SET
+  def _setCenterX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAngleArc::_centerX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_centerX', value, int, float)
+    #  writes the data member qreal QQuickPathAngleArc::_centerX
+    self.uglySide.call('ritual_set_18QQuickPathAngleArc8_centerX', value)
+
+  @_centerY.SET
+  def _setCenterY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAngleArc::_centerY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_centerY', value, int, float)
+    #  writes the data member qreal QQuickPathAngleArc::_centerY
+    self.uglySide.call('ritual_set_18QQuickPathAngleArc8_centerY', value)
+
+  @_radiusX.SET
+  def _setRadiusX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAngleArc::_radiusX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_radiusX', value, int, float)
+    #  writes the data member qreal QQuickPathAngleArc::_radiusX
+    self.uglySide.call('ritual_set_18QQuickPathAngleArc8_radiusX', value)
+
+  @_radiusY.SET
+  def _setRadiusY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAngleArc::_radiusY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_radiusY', value, int, float)
+    #  writes the data member qreal QQuickPathAngleArc::_radiusY
+    self.uglySide.call('ritual_set_18QQuickPathAngleArc8_radiusY', value)
+
+  @_startAngle.SET
+  def _setStartAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAngleArc::_startAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_startAngle', value, int, float)
+    #  writes the data member qreal QQuickPathAngleArc::_startAngle
+    self.uglySide.call('ritual_set_18QQuickPathAngleArc11_startAngle', value)
+
+  @_sweepAngle.SET
+  def _setSweepAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAngleArc::_sweepAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_sweepAngle', value, int, float)
+    #  writes the data member qreal QQuickPathAngleArc::_sweepAngle
+    self.uglySide.call('ritual_set_18QQuickPathAngleArc11_sweepAngle', value)
+
+  @_moveToStart.SET
+  def _setMoveToStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPathAngleArc::_moveToStart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_moveToStart', value, bool)
+    #  writes the data member bool QQuickPathAngleArc::_moveToStart
+    self.uglySide.call(
+        'ritual_set_18QQuickPathAngleArc12_moveToStart', value,
+    )
 
   @overload(float)
   def setCenterX(self, centerX: float) -> None:

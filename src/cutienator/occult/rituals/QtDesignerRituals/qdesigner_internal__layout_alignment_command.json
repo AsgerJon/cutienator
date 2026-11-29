@@ -28,6 +28,24 @@
     ],
     "ritual_own_ZN18qdesigner_internal22LayoutAlignmentCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal22LayoutAlignmentCommand14m_newAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal22LayoutAlignmentCommand14m_newAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal22LayoutAlignmentCommand14m_oldAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal22LayoutAlignmentCommand14m_oldAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal22LayoutAlignmentCommand8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22LayoutAlignmentCommand8m_widget": [
+      "nothing", "address", "address"
     ]
   }
 }

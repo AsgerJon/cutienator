@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QPathEdge
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,7 +49,9 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
   call so far, 14 names in all: 'simplify', 'edgeCount', 'edge',
   'vertexCount', 'addVertex', 'vertex', 'next', 'addEdge', 'isInside',
   'flip', 'removeEdge', 'insert', 'findInsertStatus', 'delta'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's QWingedEdge
+  that Python can read are attributes, 1 in all: 'm_splitPoints'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,8 +102,10 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QWingedEdge::TraversalStatus that has a ritual and
     that Python can call so far, 3 names in all: 'flipDirection',
-    'flipTraversal', 'flip'. None can be made from Python: one comes out of a
-    function of another class that gives one back.
+    'flipTraversal', 'flip'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QWingedEdge::TraversalStatus that
+    Python can read are attributes, 3 in all: 'edge', 'traversal',
+    'direction'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -142,6 +150,15 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QWingedEdge::TraversalStatus, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    edge = Field()
+    traversal = Field()
+    direction = Field()
 
     #  Virtual Variables
 
@@ -149,9 +166,86 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @edge.GET
+    def _getEdge(self) -> int:
+      """
+      Reads Qt's data member 'int QWingedEdge::TraversalStatus::edge'.
+      """
+      #  reads the data member int QWingedEdge::TraversalStatus::edge
+      return self.uglySide.call(
+          'ritual_get_11QWingedEdge15TraversalStatus4edge',
+      )
+
+    @traversal.GET
+    def _getTraversal(self) -> QPathEdge.Traversal:
+      """
+      Reads Qt's data member 'QPathEdge::Traversal
+      QWingedEdge::TraversalStatus::traversal'.
+      """
+      #  reads the data member QPathEdge::Traversal
+      #      QWingedEdge::TraversalStatus::traversal
+      return QPathEdge.Traversal(self.uglySide.call(
+          'ritual_get_11QWingedEdge15TraversalStatus9traversal',
+      ))
+
+    @direction.GET
+    def _getDirection(self) -> QPathEdge.Direction:
+      """
+      Reads Qt's data member 'QPathEdge::Direction
+      QWingedEdge::TraversalStatus::direction'.
+      """
+      #  reads the data member QPathEdge::Direction
+      #      QWingedEdge::TraversalStatus::direction
+      return QPathEdge.Direction(self.uglySide.call(
+          'ritual_get_11QWingedEdge15TraversalStatus9direction',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @edge.SET
+    def _setEdge(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QWingedEdge::TraversalStatus::edge'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('edge', value, int)
+      #  writes the data member int QWingedEdge::TraversalStatus::edge
+      self.uglySide.call(
+          'ritual_set_11QWingedEdge15TraversalStatus4edge', value,
+      )
+
+    @traversal.SET
+    def _setTraversal(self, value: QPathEdge.Traversal) -> None:
+      """
+      Writes Qt's data member 'QPathEdge::Traversal
+      QWingedEdge::TraversalStatus::traversal'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QPathEdge.Traversal):
+        raise TypeException('traversal', value, QPathEdge.Traversal)
+      #  writes the data member QPathEdge::Traversal
+      #      QWingedEdge::TraversalStatus::traversal
+      self.uglySide.call(
+          'ritual_set_11QWingedEdge15TraversalStatus9traversal', value.value,
+      )
+
+    @direction.SET
+    def _setDirection(self, value: QPathEdge.Direction) -> None:
+      """
+      Writes Qt's data member 'QPathEdge::Direction
+      QWingedEdge::TraversalStatus::direction'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QPathEdge.Direction):
+        raise TypeException('direction', value, QPathEdge.Direction)
+      #  writes the data member QPathEdge::Direction
+      #      QWingedEdge::TraversalStatus::direction
+      self.uglySide.call(
+          'ritual_set_11QWingedEdge15TraversalStatus9direction', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,9 +255,61 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TraversalStatus:
+      """
+      Gives a new QWingedEdge::TraversalStatus made by Qt's copy constructor:
+      a C++ QWingedEdge::TraversalStatus of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QWingedEdge.TraversalStatus(self)
+
+    def __deepcopy__(self, memo: dict) -> TraversalStatus:
+      """As '__copy__': C++ copies a QWingedEdge::TraversalStatus whole."""
+      return QWingedEdge.TraversalStatus(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWingedEdge::TraversalStatus::TraversalStatus()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwingededge-traversalstatus.html#TraversalStatus
+      """
+      #  QWingedEdge::TraversalStatus::TraversalStatus()
+      self._noteCreation(QWingedEdge.TraversalStatus, lambda: Rituals.call(
+          'ritual_ZN11QWingedEdge15TraversalStatusC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QWingedEdge.TraversalStatus) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWingedEdge::TraversalStatus::TraversalStatus(const
+      QWingedEdge::TraversalStatus &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwingededge-traversalstatus.html#TraversalStatus
+
+      Parameters
+      ----------
+
+      other : QWingedEdge.TraversalStatus
+        Passed on as a value: Qt reads the C++ QWingedEdge::TraversalStatus,
+        which stays Python's own.
+      """
+      #  QWingedEdge::TraversalStatus::TraversalStatus(const
+      #      QWingedEdge::TraversalStatus &other)
+      self._noteCreation(QWingedEdge.TraversalStatus, lambda: Rituals.call(
+          'ritual_ZN11QWingedEdge15TraversalStatusC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,12 +440,30 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWingedEdge, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_splitPoints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_splitPoints.GET
+  def _getM_splitPoints(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QWingedEdge::m_splitPoints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWingedEdge. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<qreal> QWingedEdge::m_splitPoints
+    address = self.uglySide.call('ritual_get_11QWingedEdge13m_splitPoints')
+    return QList[float]._cuteInside(address, self)
 
   def edgeCount(self) -> int:
     """
@@ -425,6 +589,21 @@ class QWingedEdge(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_splitPoints.SET
+  def _setM_splitPoints(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QWingedEdge::m_splitPoints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_splitPoints', value, QList[float])
+    #  writes the data member QList<qreal> QWingedEdge::m_splitPoints
+    self.uglySide.call(
+        'ritual_set_11QWingedEdge13m_splitPoints', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

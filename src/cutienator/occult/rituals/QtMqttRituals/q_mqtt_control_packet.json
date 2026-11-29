@@ -36,6 +36,15 @@
       "address", "address"
     ],
     "ritual_ZNK18QMqttControlPacket7payloadEv": ["address", "address"],
-    "ritual_ZN18QMqttControlPacketD1Ev": ["nothing", "address"]
+    "ritual_ZN18QMqttControlPacketD1Ev": ["nothing", "address"],
+    "ritual_ZN18QMqttControlPacketC1ERKS_": ["address", "address"],
+    "ritual_get_18QMqttControlPacket8m_header": ["unsigned char", "address"],
+    "ritual_set_18QMqttControlPacket8m_header": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QMqttControlPacket9m_payload": ["address", "address"],
+    "ritual_set_18QMqttControlPacket9m_payload": [
+      "nothing", "address", "address"
+    ]
   }
 }

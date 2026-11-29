@@ -11,6 +11,8 @@
     "ritual_ZN21QQmlQByteArrayForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QQmlQByteArrayForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlQByteArrayForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQmlQByteArrayForeignC1Ev": ["address"],
+    "ritual_ZN21QQmlQByteArrayForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -16,10 +16,10 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
-from . import QOpcUa
+from . import QOpcUa, QOpcUaUserTokenPolicy
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QMetaObject, QString, QUrl
   from . import QOpcUaAddNodeItem, QOpcUaAddReferenceItem
@@ -74,7 +74,7 @@ class QOpcUaClient(QObject):
   -----------
 
   Every function of Qt's QOpcUaClient that has a ritual and that Python can
-  call so far, 57 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 58 names in all: 'metaObject', 'tr', 'd_func',
   'setApplicationIdentity', 'applicationIdentity', 'setPkiConfiguration',
   'pkiConfiguration', 'connectToEndpoint', 'disconnectFromEndpoint', 'node',
   'updateNamespaceArray', 'namespaceArray', 'resolveExpandedNodeId',
@@ -85,10 +85,10 @@ class QOpcUaClient(QObject):
   'setNamespaceAutoupdateInterval', 'namespaceAutoupdateInterval',
   'setAuthenticationInformation', 'authenticationInformation',
   'setConnectionSettings', 'connectionSettings', 'supportedSecurityPolicies',
-  'readHistoryData', 'readHistoryEvents', 'registerNodes', 'unregisterNodes',
-  'connected', 'disconnected', 'stateChanged', 'errorChanged',
-  'connectError', 'namespaceArrayUpdated', 'namespaceArrayChanged',
-  'endpointsRequestFinished', 'findServersFinished',
+  'supportedUserTokenTypes', 'readHistoryData', 'readHistoryEvents',
+  'registerNodes', 'unregisterNodes', 'connected', 'disconnected',
+  'stateChanged', 'errorChanged', 'connectError', 'namespaceArrayUpdated',
+  'namespaceArrayChanged', 'endpointsRequestFinished', 'findServersFinished',
   'readNodeAttributesFinished', 'writeNodeAttributesFinished',
   'addNodeFinished', 'deleteNodeFinished', 'addReferenceFinished',
   'deleteReferenceFinished', 'passwordForPrivateKeyRequired',
@@ -106,9 +106,6 @@ class QOpcUaClient(QObject):
     Python what 'QOpcUaClientPrivate *QOpcUaClient::d_func()' takes.
   - Qt's 'QOpcUaClient::~QOpcUaClient()': the destructor: Python never
     removes a C++ QOpcUaClient.
-  - Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
-    QOpcUaClient::supportedUserTokenTypes() const': gives a type Python has
-    no way to take yet.
 
   What has no ritual
   ------------------
@@ -129,9 +126,6 @@ class QOpcUaClient(QObject):
   - Qt tells when it has removed the C++ QOpcUaClient. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QOpcUaClient that has no cute function yet,
-    'supportedUserTokenTypes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpcUaClient, each a class in here as in C++,
@@ -553,6 +547,29 @@ class QOpcUaClient(QObject):
         'ritual_ZNK12QOpcUaClient25supportedSecurityPoliciesEv',
     )
     return QStringList._cuteOwning(address)
+
+  def supportedUserTokenTypes(
+      self,
+  ) -> QList[QOpcUaUserTokenPolicy.TokenType]:
+    """
+    Calls Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
+    QOpcUaClient::supportedUserTokenTypes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaclient.html#supportedUserTokenTypes
+
+    Returns
+    -------
+
+    QList[QOpcUaUserTokenPolicy.TokenType]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QOpcUaUserTokenPolicy::TokenType>
+    #      QOpcUaClient::supportedUserTokenTypes() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QOpcUaClient23supportedUserTokenTypesEv',
+    )
+    return QList[QOpcUaUserTokenPolicy.TokenType]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1756,16 +1773,3 @@ class QOpcUaClient(QObject):
         'EN6QOpcUa12UaStatusCodeE',
         self._valueOf(nodesToUnregister), statusCode.value,
     )
-
-  @staticmethod
-  def supportedUserTokenTypes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>
-    QOpcUaClient::supportedUserTokenTypes() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaClient.supportedUserTokenTypes' has no cute function yet. "
-        "Qt's 'QList<QOpcUaUserTokenPolicy::TokenType> "
-        "QOpcUaClient::supportedUserTokenTypes() const': gives a type "
-        "Python has no way to take yet.")

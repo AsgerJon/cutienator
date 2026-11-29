@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -41,7 +42,7 @@ class QNdefNfcUriRecord(QNdefRecord):
 
   Every function of Qt's QNdefNfcUriRecord that has a ritual and that Python
   can call so far, 2 names in all: 'uri', 'setUri'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +140,18 @@ class QNdefNfcUriRecord(QNdefRecord):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNdefNfcUriRecord:
+    """
+    Gives a new QNdefNfcUriRecord made by Qt's copy constructor: a C++
+    QNdefNfcUriRecord of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNdefNfcUriRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefNfcUriRecord:
+    """As '__copy__': C++ copies a QNdefNfcUriRecord whole."""
+    return QNdefNfcUriRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +168,28 @@ class QNdefNfcUriRecord(QNdefRecord):
     #  QNdefNfcUriRecord::QNdefNfcUriRecord()
     self._noteCreation(QNdefNfcUriRecord, lambda: Rituals.call(
         'ritual_ZN17QNdefNfcUriRecordC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNdefNfcUriRecord) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNdefNfcUriRecord::QNdefNfcUriRecord(const QNdefNfcUriRecord &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qndefnfcurirecord.html#QNdefNfcUriRecord
+
+    Parameters
+    ----------
+
+    other : QNdefNfcUriRecord
+      Passed on as a value: Qt reads the C++ QNdefNfcUriRecord, which stays
+      Python's own.
+    """
+    #  QNdefNfcUriRecord::QNdefNfcUriRecord(const QNdefNfcUriRecord &other)
+    self._noteCreation(QNdefNfcUriRecord, lambda: Rituals.call(
+        'ritual_ZN17QNdefNfcUriRecordC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QNdefRecord)

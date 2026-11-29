@@ -15,6 +15,12 @@
     ],
     "ritual_ZNK12QVLABaseBase8capacityEv": ["long long", "address"],
     "ritual_ZNK12QVLABaseBase4sizeEv": ["long long", "address"],
-    "ritual_ZNK12QVLABaseBase5emptyEv": ["bool", "address"]
+    "ritual_ZNK12QVLABaseBase5emptyEv": ["bool", "address"],
+    "ritual_get_12QVLABaseBase1a": ["long long", "address"],
+    "ritual_set_12QVLABaseBase1a": ["nothing", "address", "long long"],
+    "ritual_get_12QVLABaseBase1s": ["long long", "address"],
+    "ritual_set_12QVLABaseBase1s": ["nothing", "address", "long long"],
+    "ritual_get_12QVLABaseBase3ptr": ["address", "address"],
+    "ritual_set_12QVLABaseBase3ptr": ["nothing", "address", "address"]
   }
 }

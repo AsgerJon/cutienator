@@ -566,3 +566,45 @@ void ritual_drop_QSequentialAnimationGroupJob__QSequentialAnimationGroupJob_Anim
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+
+//  reads the data member QAbstractAnimationJob *
+//      QSequentialAnimationGroupJob::m_currentAnimation
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_get_28QSequentialAnimationGroupJob18m_currentAnimation(
+    QSequentialAnimationGroupJob *self) {
+  return self->m_currentAnimation;
+}
+
+//  writes the data member QAbstractAnimationJob *
+//      QSequentialAnimationGroupJob::m_currentAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSequentialAnimationGroupJob18m_currentAnimation(
+    QSequentialAnimationGroupJob *self,
+    QAbstractAnimationJob *value) {
+  self->m_currentAnimation = value;
+}
+
+//  reads the data member int QSequentialAnimationGroupJob::m_previousLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QSequentialAnimationGroupJob14m_previousLoop(
+    QSequentialAnimationGroupJob *self) {
+  return self->m_previousLoop;
+}
+
+//  writes the data member int QSequentialAnimationGroupJob::m_previousLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSequentialAnimationGroupJob14m_previousLoop(
+    QSequentialAnimationGroupJob *self,
+    int value) {
+  self->m_previousLoop = value;
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

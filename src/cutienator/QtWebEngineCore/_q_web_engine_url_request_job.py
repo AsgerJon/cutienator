@@ -70,6 +70,10 @@ class QWebEngineUrlRequestJob(QObject):
     URLRequestCustomJobDelegate *a0)': names
     'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute class
     yet.
+  - Qt's 'reads the data member QtWebEngineCore::URLRequestCustomJobDelegate
+    * QWebEngineUrlRequestJob::d_ptr': gives
+    'QtWebEngineCore::URLRequestCustomJobDelegate', which has no cute class
+    yet.
 
   What has no ritual
   ------------------

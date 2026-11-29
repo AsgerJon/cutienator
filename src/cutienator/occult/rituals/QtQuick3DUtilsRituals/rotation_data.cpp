@@ -175,3 +175,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_RotationData__QMatrix3x3(QMatrix3x3 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  RotationData::RotationData(const RotationData &other)
+extern "C" Q_DECL_EXPORT
+RotationData *ritual_ZN12RotationDataC1ERKS_(const RotationData *other) {
+  return new RotationData(*other);
+}
+
+//  reads the data member QQuaternion RotationData::m_quatRot
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_12RotationData9m_quatRot(RotationData *self) {
+  return &self->m_quatRot;
+}
+
+//  writes the data member QQuaternion RotationData::m_quatRot
+extern "C" Q_DECL_EXPORT
+void ritual_set_12RotationData9m_quatRot(
+    RotationData *self,
+    const QQuaternion *value) {
+  self->m_quatRot = *value;
+}
+
+//  reads the data member QVector3D RotationData::m_eulerRot
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_12RotationData10m_eulerRot(RotationData *self) {
+  return &self->m_eulerRot;
+}
+
+//  writes the data member QVector3D RotationData::m_eulerRot
+extern "C" Q_DECL_EXPORT
+void ritual_set_12RotationData10m_eulerRot(
+    RotationData *self,
+    const QVector3D *value) {
+  self->m_eulerRot = *value;
+}
+
+//  reads the data member Dirty RotationData::m_dirty
+extern "C" Q_DECL_EXPORT
+RotationData::Dirty ritual_get_12RotationData7m_dirty(RotationData *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member Dirty RotationData::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_12RotationData7m_dirty(
+    RotationData *self,
+    RotationData::Dirty value) {
+  self->m_dirty = value;
+}

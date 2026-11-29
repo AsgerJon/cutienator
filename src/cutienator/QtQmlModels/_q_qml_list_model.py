@@ -16,14 +16,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractListModel, QHash, QObject
+from ..QtCore import QAbstractListModel, QHash, QList, QObject, QStringList
 from ..QtQml import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QMetaObject, QModelIndex, QVariant
   from ..QtQml import QJSValue, QQmlV4Function
@@ -56,13 +58,17 @@ class QQmlListModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QQmlListModel that has a ritual and that Python can
-  call so far, 29 names in all: 'metaObject', 'tr', 'index', 'rowCount',
+  call so far, 30 names in all: 'metaObject', 'tr', 'index', 'rowCount',
   'data', 'setData', 'roleNames', 'count', 'clear', 'remove', 'append',
   'insert', 'get', 'set', 'setProperty', 'move', 'sync', 'agent',
   'dynamicRoles', 'setDynamicRoles', 'listModel', 'countChanged', 'engine',
-  'canMove', 'createWithOwner', 'emitItemsAboutToBeInserted',
-  'emitItemsInserted', 'removeElements', 'updateTranslations'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'canMove', 'createWithOwner', 'emitItemsChanged',
+  'emitItemsAboutToBeInserted', 'emitItemsInserted', 'removeElements',
+  'updateTranslations'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QQmlListModel that Python can read are
+  attributes, 9 in all: 'm_agent', 'm_engine', 'm_mainThread', 'm_primary',
+  'm_ownAgent', 'm_dynamicRoles', 'm_layout', 'm_listModel', 'm_roles'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +79,6 @@ class QQmlListModel(QAbstractListModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQmlListModel::~QQmlListModel()': the destructor: Python never
     removes a C++ QQmlListModel.
-  - Qt's 'void QQmlListModel::emitItemsChanged(int index, int count, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -95,9 +99,6 @@ class QQmlListModel(QAbstractListModel):
   - Qt tells when it has removed the C++ QQmlListModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlListModel that has no cute function yet,
-    'emitItemsChanged', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,12 +205,110 @@ class QQmlListModel(QAbstractListModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlListModel, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_agent = Field()
+  m_engine = Field()
+  m_mainThread = Field()
+  m_primary = Field()
+  m_ownAgent = Field()
+  m_dynamicRoles = Field()
+  m_layout = Field()
+  m_listModel = Field()
+  m_roles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_agent.GET
+  def _getM_agent(self) -> Optional[QQmlListModelWorkerAgent]:
+    """
+    Reads Qt's data member 'QQmlListModelWorkerAgent *
+    QQmlListModel::m_agent'.
+    """
+    #  reads the data member QQmlListModelWorkerAgent *
+    #      QQmlListModel::m_agent
+    address = self.uglySide.call('ritual_get_13QQmlListModel7m_agent')
+    from . import QQmlListModelWorkerAgent
+    return QQmlListModelWorkerAgent._cuteAt(address)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QQmlListModel::m_engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine * QQmlListModel::m_engine
+    address = self.uglySide.call('ritual_get_13QQmlListModel8m_engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_mainThread.GET
+  def _getM_mainThread(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlListModel::m_mainThread'.
+    """
+    #  reads the data member bool QQmlListModel::m_mainThread
+    return self.uglySide.call('ritual_get_13QQmlListModel12m_mainThread')
+
+  @m_primary.GET
+  def _getM_primary(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlListModel::m_primary'.
+    """
+    #  reads the data member bool QQmlListModel::m_primary
+    return self.uglySide.call('ritual_get_13QQmlListModel9m_primary')
+
+  @m_ownAgent.GET
+  def _getM_ownAgent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlListModel::m_ownAgent'.
+    """
+    #  reads the data member bool QQmlListModel::m_ownAgent
+    return self.uglySide.call('ritual_get_13QQmlListModel10m_ownAgent')
+
+  @m_dynamicRoles.GET
+  def _getM_dynamicRoles(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlListModel::m_dynamicRoles'.
+    """
+    #  reads the data member bool QQmlListModel::m_dynamicRoles
+    return self.uglySide.call('ritual_get_13QQmlListModel14m_dynamicRoles')
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[ListLayout]:
+    """
+    Reads Qt's data member 'ListLayout * QQmlListModel::m_layout'.
+    """
+    #  reads the data member ListLayout * QQmlListModel::m_layout
+    address = self.uglySide.call('ritual_get_13QQmlListModel8m_layout')
+    from . import ListLayout
+    return ListLayout._cuteAt(address)
+
+  @m_listModel.GET
+  def _getM_listModel(self) -> Optional[ListModel]:
+    """
+    Reads Qt's data member 'ListModel * QQmlListModel::m_listModel'.
+    """
+    #  reads the data member ListModel * QQmlListModel::m_listModel
+    address = self.uglySide.call('ritual_get_13QQmlListModel11m_listModel')
+    from . import ListModel
+    return ListModel._cuteAt(address)
+
+  @m_roles.GET
+  def _getM_roles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QList<QString> QQmlListModel::m_roles' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlListModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QString> QQmlListModel::m_roles
+    address = self.uglySide.call('ritual_get_13QQmlListModel7m_roles')
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -468,6 +567,123 @@ class QQmlListModel(QAbstractListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_agent.SET
+  def _setM_agent(self, value: QQmlListModelWorkerAgent) -> None:
+    """
+    Writes Qt's data member 'QQmlListModelWorkerAgent *
+    QQmlListModel::m_agent'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQmlListModelWorkerAgent
+    if not isinstance(value, (QQmlListModelWorkerAgent, NoneType)):
+      raise TypeException(
+          'm_agent', value, QQmlListModelWorkerAgent, NoneType)
+    #  writes the data member QQmlListModelWorkerAgent *
+    #      QQmlListModel::m_agent
+    self.uglySide.call(
+        'ritual_set_13QQmlListModel7m_agent', self._addressOf(value),
+    )
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QQmlListModel::m_engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine * QQmlListModel::m_engine
+    self.uglySide.call(
+        'ritual_set_13QQmlListModel8m_engine', self._addressOf(value),
+    )
+
+  @m_mainThread.SET
+  def _setM_mainThread(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlListModel::m_mainThread'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mainThread', value, bool)
+    #  writes the data member bool QQmlListModel::m_mainThread
+    self.uglySide.call('ritual_set_13QQmlListModel12m_mainThread', value)
+
+  @m_primary.SET
+  def _setM_primary(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlListModel::m_primary'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_primary', value, bool)
+    #  writes the data member bool QQmlListModel::m_primary
+    self.uglySide.call('ritual_set_13QQmlListModel9m_primary', value)
+
+  @m_ownAgent.SET
+  def _setM_ownAgent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlListModel::m_ownAgent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ownAgent', value, bool)
+    #  writes the data member bool QQmlListModel::m_ownAgent
+    self.uglySide.call('ritual_set_13QQmlListModel10m_ownAgent', value)
+
+  @m_dynamicRoles.SET
+  def _setM_dynamicRoles(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlListModel::m_dynamicRoles'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dynamicRoles', value, bool)
+    #  writes the data member bool QQmlListModel::m_dynamicRoles
+    self.uglySide.call('ritual_set_13QQmlListModel14m_dynamicRoles', value)
+
+  @m_layout.SET
+  def _setM_layout(self, value: ListLayout) -> None:
+    """
+    Writes Qt's data member 'ListLayout * QQmlListModel::m_layout'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import ListLayout
+    if not isinstance(value, (ListLayout, NoneType)):
+      raise TypeException('m_layout', value, ListLayout, NoneType)
+    #  writes the data member ListLayout * QQmlListModel::m_layout
+    self.uglySide.call(
+        'ritual_set_13QQmlListModel8m_layout', self._addressOf(value),
+    )
+
+  @m_listModel.SET
+  def _setM_listModel(self, value: ListModel) -> None:
+    """
+    Writes Qt's data member 'ListModel * QQmlListModel::m_listModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ListModel
+    if not isinstance(value, (ListModel, NoneType)):
+      raise TypeException('m_listModel', value, ListModel, NoneType)
+    #  writes the data member ListModel * QQmlListModel::m_listModel
+    self.uglySide.call(
+        'ritual_set_13QQmlListModel11m_listModel', self._addressOf(value),
+    )
+
+  @m_roles.SET
+  def _setM_roles(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QList<QString> QQmlListModel::m_roles'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_roles', value, QStringList)
+    #  writes the data member QList<QString> QQmlListModel::m_roles
+    self.uglySide.call(
+        'ritual_set_13QQmlListModel7m_roles', self._valueOf(value),
+    )
 
   @overload(QModelIndex, QVariant)
   @overload(QModelIndex, QVariant, int)
@@ -895,6 +1111,41 @@ class QQmlListModel(QAbstractListModel):
     #  void QQmlListModel::countChanged()
     self.uglySide.call('ritual_ZN13QQmlListModel12countChangedEv')
 
+  @overload(int, int, QList[int])
+  def emitItemsChanged(
+      self,
+      index: int,
+      count: int,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQmlListModel::emitItemsChanged(int index, int count,
+    const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmllistmodel.html#emitItemsChanged
+
+    Parameters
+    ----------
+
+    index : int
+      Passed on as it is.
+
+    count : int
+      Passed on as it is.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlListModel::emitItemsChanged(int index, int count, const
+    #      QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN13QQmlListModel16emitItemsChangedEiiRK5QListIiE',
+        index, count, self._valueOf(roles),
+    )
+
   @overload(int, int)
   def emitItemsAboutToBeInserted(self, index: int, count: int) -> None:
     """
@@ -960,15 +1211,3 @@ class QQmlListModel(QAbstractListModel):
     """
     #  void QQmlListModel::updateTranslations()
     self.uglySide.call('ritual_ZN13QQmlListModel18updateTranslationsEv')
-
-  @staticmethod
-  def emitItemsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlListModel::emitItemsChanged(int index, int count, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlListModel.emitItemsChanged' has no cute function yet. Qt's "
-        "'void QQmlListModel::emitItemsChanged(int index, int count, const "
-        "QList<int> &roles)': names 'QList<int>', which has no cute class "
-        "yet.")

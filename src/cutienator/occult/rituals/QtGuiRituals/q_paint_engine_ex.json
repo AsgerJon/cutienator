@@ -219,6 +219,33 @@
     ],
     "ritual_own_ZNK14QPaintEngineEx22shouldDrawCachedGlyphsEP11QFontEngineRK10QTransform": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx9drawRectsEPK5QRecti": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx9drawRectsEPK6QRectFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx9drawLinesEPK5QLinei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx9drawLinesEPK6QLineFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx10drawPointsEPK6QPointi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx11drawPolygonEPK6QPointiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE": [
+      "nothing", "address", "address", "address", "int"
     ]
   }
 }

@@ -10,6 +10,22 @@
     ],
     "ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1Ev": ["address"],
+    "ritual_ZN12_GLOBAL__N_123DecodedArchRequirementsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_12_GLOBAL__N_123DecodedArchRequirements5level": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_12_GLOBAL__N_123DecodedArchRequirements5level": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_12_GLOBAL__N_123DecodedArchRequirements7isDebug": [
+      "bool", "address"
+    ],
+    "ritual_set_12_GLOBAL__N_123DecodedArchRequirements7isDebug": [
+      "nothing", "address", "bool"
     ]
   }
 }

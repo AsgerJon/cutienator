@@ -96,6 +96,15 @@
       "nothing", "address"
     ],
     "ritual_own_ZNK11QQmlBinding14sourceLocationEv": ["address", "address"],
-    "ritual_own_ZNK11QQmlBinding15hasDependenciesEv": ["bool", "address"]
+    "ritual_own_ZNK11QQmlBinding15hasDependenciesEv": ["bool", "address"],
+    "ritual_ZN11QQmlBindingC1Ev": ["address"],
+    "ritual_get_11QQmlBinding16m_sourceLocation": ["address", "address"],
+    "ritual_set_11QQmlBinding16m_sourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlBinding15m_boundFunction": ["address", "address"],
+    "ritual_set_11QQmlBinding15m_boundFunction": [
+      "nothing", "address", "address"
+    ]
   }
 }

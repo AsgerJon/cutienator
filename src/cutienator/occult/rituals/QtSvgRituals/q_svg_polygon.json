@@ -37,6 +37,8 @@
     "ritual_own_ZNK11QSvgPolygon4typeEv": ["int", "address"],
     "ritual_own_ZNK11QSvgPolygon22requiresGroupRenderingEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_get_11QSvgPolygon6m_poly": ["address", "address"],
+    "ritual_set_11QSvgPolygon6m_poly": ["nothing", "address", "address"]
   }
 }

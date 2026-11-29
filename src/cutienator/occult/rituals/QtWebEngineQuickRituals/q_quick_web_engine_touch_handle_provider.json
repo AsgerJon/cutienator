@@ -24,6 +24,12 @@
     ],
     "ritual_own_ZN34QQuickWebEngineTouchHandleProvider12requestImageERK7QStringP5QSizeRKS3_": [
       "address", "address", "text", "address", "address"
+    ],
+    "ritual_get_34QQuickWebEngineTouchHandleProvider16m_touchHandleMap": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickWebEngineTouchHandleProvider16m_touchHandleMap": [
+      "nothing", "address", "address"
     ]
   }
 }

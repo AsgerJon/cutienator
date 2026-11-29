@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,8 +48,10 @@ class QUpdateLaterEvent(QEvent):
   -----------
 
   Every function of Qt's QUpdateLaterEvent that has a ritual and that Python
-  can call so far, 1 name in all: 'region'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 1 name in all: 'region'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QUpdateLaterEvent that
+  Python can read are attributes, 1 in all: 'm_region'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +100,31 @@ class QUpdateLaterEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUpdateLaterEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_region = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_region.GET
+  def _getM_region(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QUpdateLaterEvent::m_region' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QUpdateLaterEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRegion QUpdateLaterEvent::m_region
+    address = self.uglySide.call('ritual_get_17QUpdateLaterEvent8m_region')
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
 
   def region(self) -> QRegion:
     """
@@ -123,6 +147,20 @@ class QUpdateLaterEvent(QEvent):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_region.SET
+  def _setM_region(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QUpdateLaterEvent::m_region'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_region', value, QRegion)
+    #  writes the data member QRegion QUpdateLaterEvent::m_region
+    self.uglySide.call(
+        'ritual_set_17QUpdateLaterEvent8m_region', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -130,6 +168,18 @@ class QUpdateLaterEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QUpdateLaterEvent:
+    """
+    Gives a new QUpdateLaterEvent made by Qt's copy constructor: a C++
+    QUpdateLaterEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QUpdateLaterEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QUpdateLaterEvent:
+    """As '__copy__': C++ copies a QUpdateLaterEvent whole."""
+    return QUpdateLaterEvent(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +206,28 @@ class QUpdateLaterEvent(QEvent):
     self._noteCreation(QUpdateLaterEvent, lambda: Rituals.call(
         'ritual_ZN17QUpdateLaterEventC1ERK7QRegion',
         self._valueOf(paintRegion),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QUpdateLaterEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QUpdateLaterEvent::QUpdateLaterEvent(const QUpdateLaterEvent &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qupdatelaterevent.html#QUpdateLaterEvent
+
+    Parameters
+    ----------
+
+    other : QUpdateLaterEvent
+      Passed on as a value: Qt reads the C++ QUpdateLaterEvent, which stays
+      Python's own.
+    """
+    #  QUpdateLaterEvent::QUpdateLaterEvent(const QUpdateLaterEvent &other)
+    self._noteCreation(QUpdateLaterEvent, lambda: Rituals.call(
+        'ritual_ZN17QUpdateLaterEventC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
 
   Every function of Qt's QQuickPathAnimationAnimator that has a ritual and
   that Python can call so far, 2 names in all: 'clearTemplate',
-  'pathUpdater'. It can be made from Python, in 1 way; see '__init__'.
+  'pathUpdater'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickPathAnimationAnimator that Python can read are
+  attributes, 1 in all: 'animationTemplate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,32 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathAnimationAnimator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  animationTemplate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animationTemplate.GET
+  def _getAnimationTemplate(self) -> Optional[QQuickPathAnimationPrivate]:
+    """
+    Reads Qt's data member 'QQuickPathAnimationPrivate *
+    QQuickPathAnimationAnimator::animationTemplate'.
+    """
+    #  reads the data member QQuickPathAnimationPrivate *
+    #      QQuickPathAnimationAnimator::animationTemplate
+    address = self.uglySide.call(
+        'ritual_get_27QQuickPathAnimationAnimator17animationTemplate',
+    )
+    from . import QQuickPathAnimationPrivate
+    return QQuickPathAnimationPrivate._cuteAt(address)
 
   def pathUpdater(self) -> Optional[QQuickPathAnimationUpdater]:
     """
@@ -133,6 +157,24 @@ class QQuickPathAnimationAnimator(QQuickBulkValueAnimator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animationTemplate.SET
+  def _setAnimationTemplate(self, value: QQuickPathAnimationPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickPathAnimationPrivate *
+    QQuickPathAnimationAnimator::animationTemplate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPathAnimationPrivate
+    if not isinstance(value, (QQuickPathAnimationPrivate, NoneType)):
+      raise TypeException(
+          'animationTemplate', value, QQuickPathAnimationPrivate, NoneType)
+    #  writes the data member QQuickPathAnimationPrivate *
+    #      QQuickPathAnimationAnimator::animationTemplate
+    self.uglySide.call(
+        'ritual_set_27QQuickPathAnimationAnimator17animationTemplate',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

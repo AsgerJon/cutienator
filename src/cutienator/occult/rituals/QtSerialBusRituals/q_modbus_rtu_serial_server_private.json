@@ -25,6 +25,31 @@
     ],
     "ritual_own_ZNK29QModbusRtuSerialServerPrivate6deviceEv": [
       "address", "address"
+    ],
+    "ritual_ZN29QModbusRtuSerialServerPrivateC1Ev": ["address"],
+    "ritual_get_29QModbusRtuSerialServerPrivate15m_requestBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_29QModbusRtuSerialServerPrivate15m_requestBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QModbusRtuSerialServerPrivate20m_processesBroadcast": [
+      "bool", "address"
+    ],
+    "ritual_set_29QModbusRtuSerialServerPrivate20m_processesBroadcast": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QModbusRtuSerialServerPrivate12m_serialPort": [
+      "address", "address"
+    ],
+    "ritual_set_29QModbusRtuSerialServerPrivate12m_serialPort": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QModbusRtuSerialServerPrivate17m_interFrameTimer": [
+      "address", "address"
+    ],
+    "ritual_set_29QModbusRtuSerialServerPrivate17m_interFrameTimer": [
+      "nothing", "address", "address"
     ]
   }
 }

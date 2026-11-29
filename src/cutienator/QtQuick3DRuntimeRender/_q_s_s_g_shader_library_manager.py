@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   Python can call so far, 7 names in all: 'getShaderCodeLibraryDirectory',
   'setShaderSource', 'loadPregeneratedShaderInfo', 'resolveIncludeFiles',
   'getIncludeContents', 'getShaderSource', 'getShaderMetaData'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGShaderLibraryManager that Python can read are attributes, 2 in all:
+  'm_vertShader', 'm_fragShader'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,6 +125,13 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderLibraryManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_vertShader = Field()
+  m_fragShader = Field()
 
   #  Virtual Variables
 
@@ -128,9 +139,75 @@ class QSSGShaderLibraryManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vertShader.GET
+  def _getM_vertShader(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGShaderLibraryManager::m_vertShader' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGShaderLibraryManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGShaderLibraryManager::m_vertShader
+    address = self.uglySide.call(
+        'ritual_get_24QSSGShaderLibraryManager12m_vertShader',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_fragShader.GET
+  def _getM_fragShader(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGShaderLibraryManager::m_fragShader' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGShaderLibraryManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGShaderLibraryManager::m_fragShader
+    address = self.uglySide.call(
+        'ritual_get_24QSSGShaderLibraryManager12m_fragShader',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vertShader.SET
+  def _setM_vertShader(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGShaderLibraryManager::m_vertShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_vertShader', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGShaderLibraryManager::m_vertShader
+    self.uglySide.call(
+        'ritual_set_24QSSGShaderLibraryManager12m_vertShader',
+        self._valueOf(value),
+    )
+
+  @m_fragShader.SET
+  def _setM_fragShader(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGShaderLibraryManager::m_fragShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_fragShader', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGShaderLibraryManager::m_fragShader
+    self.uglySide.call(
+        'ritual_set_24QSSGShaderLibraryManager12m_fragShader',
+        self._valueOf(value),
+    )
 
   @overload(
       QByteArray, QSSGShaderCache.ShaderType, QByteArray,

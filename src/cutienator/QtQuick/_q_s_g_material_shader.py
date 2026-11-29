@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -115,9 +118,13 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSGMaterialShader::GraphicsPipelineState yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSGMaterialShader::GraphicsPipelineState yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSGMaterialShader::GraphicsPipelineState that Python can read are
+    attributes, 12 in all: 'blendEnable', 'srcColor', 'dstColor',
+    'colorWrite', 'blendConstant', 'cullMode', 'polygonMode',
+    'separateBlendFactors', 'srcAlpha', 'dstAlpha', 'opColor', 'opAlpha'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -244,6 +251,24 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGMaterialShader::GraphicsPipelineState,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    blendEnable = Field()
+    srcColor = Field()
+    dstColor = Field()
+    colorWrite = Field()
+    blendConstant = Field()
+    cullMode = Field()
+    polygonMode = Field()
+    separateBlendFactors = Field()
+    srcAlpha = Field()
+    dstAlpha = Field()
+    opColor = Field()
+    opAlpha = Field()
 
     #  Virtual Variables
 
@@ -251,9 +276,404 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @blendEnable.GET
+    def _getBlendEnable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGMaterialShader::GraphicsPipelineState::blendEnable'.
+      """
+      #  reads the data member bool
+      #      QSGMaterialShader::GraphicsPipelineState::blendEnable
+      return self.uglySide.call(
+          'ritual_get_17QSGMaterialShader21GraphicsPipelineState11blendEnab'
+          'le',
+      )
+
+    @srcColor.GET
+    def _getSrcColor(self) -> BlendFactor:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::srcColor'.
+      """
+      #  reads the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::srcColor
+      return QSGMaterialShader.GraphicsPipelineState.BlendFactor(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState8srcCol'
+              'or',
+          ))
+
+    @dstColor.GET
+    def _getDstColor(self) -> BlendFactor:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::dstColor'.
+      """
+      #  reads the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::dstColor
+      return QSGMaterialShader.GraphicsPipelineState.BlendFactor(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState8dstCol'
+              'or',
+          ))
+
+    @colorWrite.GET
+    def _getColorWrite(self) -> ColorMask:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::ColorMask
+      QSGMaterialShader::GraphicsPipelineState::colorWrite'.
+      """
+      #  reads the data member ColorMask
+      #      QSGMaterialShader::GraphicsPipelineState::colorWrite
+      return QSGMaterialShader.GraphicsPipelineState.ColorMask(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState10color'
+              'Write',
+          ))
+
+    @blendConstant.GET
+    def _getBlendConstant(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QSGMaterialShader::GraphicsPipelineState::blendConstant' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QSGMaterialShader::GraphicsPipelineState. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QColor
+      #      QSGMaterialShader::GraphicsPipelineState::blendConstant
+      address = self.uglySide.call(
+          'ritual_get_17QSGMaterialShader21GraphicsPipelineState13blendCons'
+          'tant',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @cullMode.GET
+    def _getCullMode(self) -> CullMode:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::CullMode
+      QSGMaterialShader::GraphicsPipelineState::cullMode'.
+      """
+      #  reads the data member CullMode
+      #      QSGMaterialShader::GraphicsPipelineState::cullMode
+      return QSGMaterialShader.GraphicsPipelineState.CullMode(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState8cullMo'
+              'de',
+          ))
+
+    @polygonMode.GET
+    def _getPolygonMode(self) -> PolygonMode:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::PolygonMode
+      QSGMaterialShader::GraphicsPipelineState::polygonMode'.
+      """
+      #  reads the data member PolygonMode
+      #      QSGMaterialShader::GraphicsPipelineState::polygonMode
+      return QSGMaterialShader.GraphicsPipelineState.PolygonMode(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState11polyg'
+              'onMode',
+          ))
+
+    @separateBlendFactors.GET
+    def _getSeparateBlendFactors(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSGMaterialShader::GraphicsPipelineState::separateBlendFactors'.
+      """
+      #  reads the data member bool
+      #      QSGMaterialShader::GraphicsPipelineState::separateBlendFactors
+      return self.uglySide.call(
+          'ritual_get_17QSGMaterialShader21GraphicsPipelineState20separateB'
+          'lendFactors',
+      )
+
+    @srcAlpha.GET
+    def _getSrcAlpha(self) -> BlendFactor:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::srcAlpha'.
+      """
+      #  reads the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::srcAlpha
+      return QSGMaterialShader.GraphicsPipelineState.BlendFactor(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState8srcAlp'
+              'ha',
+          ))
+
+    @dstAlpha.GET
+    def _getDstAlpha(self) -> BlendFactor:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::dstAlpha'.
+      """
+      #  reads the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::dstAlpha
+      return QSGMaterialShader.GraphicsPipelineState.BlendFactor(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState8dstAlp'
+              'ha',
+          ))
+
+    @opColor.GET
+    def _getOpColor(self) -> BlendOp:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendOp
+      QSGMaterialShader::GraphicsPipelineState::opColor'.
+      """
+      #  reads the data member BlendOp
+      #      QSGMaterialShader::GraphicsPipelineState::opColor
+      return QSGMaterialShader.GraphicsPipelineState.BlendOp(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState7opColo'
+              'r',
+          ))
+
+    @opAlpha.GET
+    def _getOpAlpha(self) -> BlendOp:
+      """
+      Reads Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendOp
+      QSGMaterialShader::GraphicsPipelineState::opAlpha'.
+      """
+      #  reads the data member BlendOp
+      #      QSGMaterialShader::GraphicsPipelineState::opAlpha
+      return QSGMaterialShader.GraphicsPipelineState.BlendOp(
+          self.uglySide.call(
+              'ritual_get_17QSGMaterialShader21GraphicsPipelineState7opAlph'
+              'a',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @blendEnable.SET
+    def _setBlendEnable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGMaterialShader::GraphicsPipelineState::blendEnable'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('blendEnable', value, bool)
+      #  writes the data member bool
+      #      QSGMaterialShader::GraphicsPipelineState::blendEnable
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState11blendEnab'
+          'le',
+          value,
+      )
+
+    @srcColor.SET
+    def _setSrcColor(self, value: BlendFactor) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::srcColor'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.BlendFactor):
+        raise TypeException(
+            'srcColor', value, QSGMaterialShader.GraphicsPipelineState.BlendFactor)
+      #  writes the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::srcColor
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState8srcColor',
+          value.value,
+      )
+
+    @dstColor.SET
+    def _setDstColor(self, value: BlendFactor) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::dstColor'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.BlendFactor):
+        raise TypeException(
+            'dstColor', value, QSGMaterialShader.GraphicsPipelineState.BlendFactor)
+      #  writes the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::dstColor
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState8dstColor',
+          value.value,
+      )
+
+    @colorWrite.SET
+    def _setColorWrite(self, value: ColorMask) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::ColorMask
+      QSGMaterialShader::GraphicsPipelineState::colorWrite'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.ColorMask):
+        raise TypeException(
+            'colorWrite', value, QSGMaterialShader.GraphicsPipelineState.ColorMask)
+      #  writes the data member ColorMask
+      #      QSGMaterialShader::GraphicsPipelineState::colorWrite
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState10colorWrit'
+          'e',
+          value.value,
+      )
+
+    @blendConstant.SET
+    def _setBlendConstant(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QSGMaterialShader::GraphicsPipelineState::blendConstant'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('blendConstant', value, QColor)
+      #  writes the data member QColor
+      #      QSGMaterialShader::GraphicsPipelineState::blendConstant
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState13blendCons'
+          'tant',
+          self._valueOf(value),
+      )
+
+    @cullMode.SET
+    def _setCullMode(self, value: CullMode) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::CullMode
+      QSGMaterialShader::GraphicsPipelineState::cullMode'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.CullMode):
+        raise TypeException(
+            'cullMode', value, QSGMaterialShader.GraphicsPipelineState.CullMode)
+      #  writes the data member CullMode
+      #      QSGMaterialShader::GraphicsPipelineState::cullMode
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState8cullMode',
+          value.value,
+      )
+
+    @polygonMode.SET
+    def _setPolygonMode(self, value: PolygonMode) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::PolygonMode
+      QSGMaterialShader::GraphicsPipelineState::polygonMode'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.PolygonMode):
+        raise TypeException(
+            'polygonMode', value, QSGMaterialShader.GraphicsPipelineState.PolygonMode)
+      #  writes the data member PolygonMode
+      #      QSGMaterialShader::GraphicsPipelineState::polygonMode
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState11polygonMo'
+          'de',
+          value.value,
+      )
+
+    @separateBlendFactors.SET
+    def _setSeparateBlendFactors(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSGMaterialShader::GraphicsPipelineState::separateBlendFactors'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('separateBlendFactors', value, bool)
+      #  writes the data member bool
+      #      QSGMaterialShader::GraphicsPipelineState::separateBlendFactors
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState20separateB'
+          'lendFactors',
+          value,
+      )
+
+    @srcAlpha.SET
+    def _setSrcAlpha(self, value: BlendFactor) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::srcAlpha'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.BlendFactor):
+        raise TypeException(
+            'srcAlpha', value, QSGMaterialShader.GraphicsPipelineState.BlendFactor)
+      #  writes the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::srcAlpha
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState8srcAlpha',
+          value.value,
+      )
+
+    @dstAlpha.SET
+    def _setDstAlpha(self, value: BlendFactor) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendFactor
+      QSGMaterialShader::GraphicsPipelineState::dstAlpha'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.BlendFactor):
+        raise TypeException(
+            'dstAlpha', value, QSGMaterialShader.GraphicsPipelineState.BlendFactor)
+      #  writes the data member BlendFactor
+      #      QSGMaterialShader::GraphicsPipelineState::dstAlpha
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState8dstAlpha',
+          value.value,
+      )
+
+    @opColor.SET
+    def _setOpColor(self, value: BlendOp) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendOp
+      QSGMaterialShader::GraphicsPipelineState::opColor'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.BlendOp):
+        raise TypeException(
+            'opColor', value, QSGMaterialShader.GraphicsPipelineState.BlendOp)
+      #  writes the data member BlendOp
+      #      QSGMaterialShader::GraphicsPipelineState::opColor
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState7opColor',
+          value.value,
+      )
+
+    @opAlpha.SET
+    def _setOpAlpha(self, value: BlendOp) -> None:
+      """
+      Writes Qt's data member
+      'QSGMaterialShader::GraphicsPipelineState::BlendOp
+      QSGMaterialShader::GraphicsPipelineState::opAlpha'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.GraphicsPipelineState.BlendOp):
+        raise TypeException(
+            'opAlpha', value, QSGMaterialShader.GraphicsPipelineState.BlendOp)
+      #  writes the data member BlendOp
+      #      QSGMaterialShader::GraphicsPipelineState::opAlpha
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader21GraphicsPipelineState7opAlpha',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,9 +683,66 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GraphicsPipelineState:
+      """
+      Gives a new QSGMaterialShader::GraphicsPipelineState made by Qt's copy
+      constructor: a C++ QSGMaterialShader::GraphicsPipelineState of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSGMaterialShader.GraphicsPipelineState(self)
+
+    def __deepcopy__(self, memo: dict) -> GraphicsPipelineState:
+      """As '__copy__': C++ copies a QSGMaterialShader::GraphicsPipelineState whole."""
+      return QSGMaterialShader.GraphicsPipelineState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgmaterialshader-graphicspipelinestate.html
+      """
+      #  QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState()
+      self._noteCreation(
+          QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.call(
+              'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSGMaterialShader.GraphicsPipelineState,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState(const
+      QSGMaterialShader::GraphicsPipelineState &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgmaterialshader-graphicspipelinestate.html
+
+      Parameters
+      ----------
+
+      other : QSGMaterialShader.GraphicsPipelineState
+        Passed on as a value: Qt reads the C++
+        QSGMaterialShader::GraphicsPipelineState, which stays Python's own.
+      """
+      #  QSGMaterialShader::GraphicsPipelineState::GraphicsPipelineState(
+      #      const QSGMaterialShader::GraphicsPipelineState &other)
+      self._noteCreation(
+          QSGMaterialShader.GraphicsPipelineState, lambda: Rituals.call(
+              'ritual_ZN17QSGMaterialShader21GraphicsPipelineStateC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -305,8 +782,10 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     'isMatrixDirty', 'isOpacityDirty', 'opacity', 'combinedMatrix',
     'modelViewMatrix', 'projectionMatrix', 'projectionMatrixCount',
     'viewportRect', 'deviceRect', 'determinant', 'devicePixelRatio',
-    'uniformData', 'resourceUpdateBatch', 'rhi'. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    'uniformData', 'resourceUpdateBatch', 'rhi'. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's
+    QSGMaterialShader::RenderState that Python can read are attributes, 1 in
+    all: 'm_dirty'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -314,6 +793,9 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSGMaterialShader::RenderState::~RenderState()': the destructor:
       Python removes its C++ QSGMaterialShader::RenderState by it, and has no
       other use for it.
+    - Qt's 'reads the data member const void *
+      QSGMaterialShader::RenderState::m_data': gives 'void', which has no
+      cute class yet.
 
     What to expect
     --------------
@@ -370,12 +852,31 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGMaterialShader::RenderState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_dirty = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_dirty.GET
+    def _getM_dirty(self) -> DirtyStates:
+      """
+      Reads Qt's data member 'QSGMaterialShader::RenderState::DirtyStates
+      QSGMaterialShader::RenderState::m_dirty'.
+      """
+      #  reads the data member DirtyStates
+      #      QSGMaterialShader::RenderState::m_dirty
+      return QSGMaterialShader.RenderState.DirtyStates(self.uglySide.call(
+          'ritual_get_17QSGMaterialShader11RenderState7m_dirty',
+      ))
 
     def dirtyStates(self) -> DirtyStates:
       """
@@ -646,6 +1147,22 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_dirty.SET
+    def _setM_dirty(self, value: DirtyStates) -> None:
+      """
+      Writes Qt's data member 'QSGMaterialShader::RenderState::DirtyStates
+      QSGMaterialShader::RenderState::m_dirty'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGMaterialShader.RenderState.DirtyStates):
+        raise TypeException(
+            'm_dirty', value, QSGMaterialShader.RenderState.DirtyStates)
+      #  writes the data member DirtyStates
+      #      QSGMaterialShader::RenderState::m_dirty
+      self.uglySide.call(
+          'ritual_set_17QSGMaterialShader11RenderState7m_dirty', value.value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -654,9 +1171,61 @@ class QSGMaterialShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RenderState:
+      """
+      Gives a new QSGMaterialShader::RenderState made by Qt's copy
+      constructor: a C++ QSGMaterialShader::RenderState of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSGMaterialShader.RenderState(self)
+
+    def __deepcopy__(self, memo: dict) -> RenderState:
+      """As '__copy__': C++ copies a QSGMaterialShader::RenderState whole."""
+      return QSGMaterialShader.RenderState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGMaterialShader::RenderState::RenderState()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#RenderState
+      """
+      #  QSGMaterialShader::RenderState::RenderState()
+      self._noteCreation(QSGMaterialShader.RenderState, lambda: Rituals.call(
+          'ritual_ZN17QSGMaterialShader11RenderStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSGMaterialShader.RenderState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGMaterialShader::RenderState::RenderState(const
+      QSGMaterialShader::RenderState &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgmaterialshader-renderstate.html#RenderState
+
+      Parameters
+      ----------
+
+      other : QSGMaterialShader.RenderState
+        Passed on as a value: Qt reads the C++
+        QSGMaterialShader::RenderState, which stays Python's own.
+      """
+      #  QSGMaterialShader::RenderState::RenderState(const
+      #      QSGMaterialShader::RenderState &other)
+      self._noteCreation(QSGMaterialShader.RenderState, lambda: Rituals.call(
+          'ritual_ZN17QSGMaterialShader11RenderStateC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

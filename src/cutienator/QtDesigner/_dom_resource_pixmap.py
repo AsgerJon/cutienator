@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,10 @@ class DomResourcePixmap(CuteMixin, metaclass=MetaCute):
   'hasAttributeResource', 'attributeResource', 'setAttributeResource',
   'clearAttributeResource', 'hasAttributeAlias', 'attributeAlias',
   'setAttributeAlias', 'clearAttributeAlias'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's DomResourcePixmap that
+  Python can read are attributes, 5 in all: 'm_text', 'm_attr_resource',
+  'm_has_attr_resource', 'm_attr_alias', 'm_has_attr_alias'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +90,68 @@ class DomResourcePixmap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomResourcePixmap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_attr_resource = Field()
+  m_has_attr_resource = Field()
+  m_attr_alias = Field()
+  m_has_attr_alias = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString DomResourcePixmap::m_text'.
+    """
+    #  reads the data member QString DomResourcePixmap::m_text
+    return self.uglySide.call('ritual_get_17DomResourcePixmap6m_text')
+
+  @m_attr_resource.GET
+  def _getM_attr_resource(self) -> str:
+    """
+    Reads Qt's data member 'QString DomResourcePixmap::m_attr_resource'.
+    """
+    #  reads the data member QString DomResourcePixmap::m_attr_resource
+    return self.uglySide.call(
+        'ritual_get_17DomResourcePixmap15m_attr_resource',
+    )
+
+  @m_has_attr_resource.GET
+  def _getM_has_attr_resource(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomResourcePixmap::m_has_attr_resource'.
+    """
+    #  reads the data member bool DomResourcePixmap::m_has_attr_resource
+    return self.uglySide.call(
+        'ritual_get_17DomResourcePixmap19m_has_attr_resource',
+    )
+
+  @m_attr_alias.GET
+  def _getM_attr_alias(self) -> str:
+    """
+    Reads Qt's data member 'QString DomResourcePixmap::m_attr_alias'.
+    """
+    #  reads the data member QString DomResourcePixmap::m_attr_alias
+    return self.uglySide.call('ritual_get_17DomResourcePixmap12m_attr_alias')
+
+  @m_has_attr_alias.GET
+  def _getM_has_attr_alias(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomResourcePixmap::m_has_attr_alias'.
+    """
+    #  reads the data member bool DomResourcePixmap::m_has_attr_alias
+    return self.uglySide.call(
+        'ritual_get_17DomResourcePixmap16m_has_attr_alias',
+    )
 
   def text(self) -> str:
     """
@@ -170,6 +231,67 @@ class DomResourcePixmap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomResourcePixmap::m_text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString DomResourcePixmap::m_text
+    self.uglySide.call('ritual_set_17DomResourcePixmap6m_text', value)
+
+  @m_attr_resource.SET
+  def _setM_attr_resource(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomResourcePixmap::m_attr_resource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_resource', value, str)
+    #  writes the data member QString DomResourcePixmap::m_attr_resource
+    self.uglySide.call(
+        'ritual_set_17DomResourcePixmap15m_attr_resource', value,
+    )
+
+  @m_has_attr_resource.SET
+  def _setM_has_attr_resource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomResourcePixmap::m_has_attr_resource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_resource', value, bool)
+    #  writes the data member bool DomResourcePixmap::m_has_attr_resource
+    self.uglySide.call(
+        'ritual_set_17DomResourcePixmap19m_has_attr_resource', value,
+    )
+
+  @m_attr_alias.SET
+  def _setM_attr_alias(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomResourcePixmap::m_attr_alias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_alias', value, str)
+    #  writes the data member QString DomResourcePixmap::m_attr_alias
+    self.uglySide.call('ritual_set_17DomResourcePixmap12m_attr_alias', value)
+
+  @m_has_attr_alias.SET
+  def _setM_has_attr_alias(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomResourcePixmap::m_has_attr_alias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_alias', value, bool)
+    #  writes the data member bool DomResourcePixmap::m_has_attr_alias
+    self.uglySide.call(
+        'ritual_set_17DomResourcePixmap16m_has_attr_alias', value,
+    )
 
   @overload(str)
   def setText(self, s: str) -> None:

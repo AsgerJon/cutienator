@@ -6,6 +6,15 @@
   ],
   "sigils": {
     "ritual_ZN30QOpenGLVersionFunctionsStorageC1Ev": ["address"],
-    "ritual_ZN30QOpenGLVersionFunctionsStorageD1Ev": ["nothing", "address"]
+    "ritual_ZN30QOpenGLVersionFunctionsStorageD1Ev": ["nothing", "address"],
+    "ritual_ZN30QOpenGLVersionFunctionsStorageC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QOpenGLVersionFunctionsStorage8backends": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVersionFunctionsStorage8backends": [
+      "nothing", "address", "address"
+    ]
   }
 }

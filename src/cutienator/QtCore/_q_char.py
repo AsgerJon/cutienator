@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QChar(CuteMixin, metaclass=MetaCute):
   'currentUnicodeVersion', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
   '__ge__', 'isSpace_helper', 'isLetter_helper', 'isNumber_helper',
   'isLetterOrNumber_helper', 'equal_helper', 'compare_helper'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's QChar that
+  Python can read are attributes, 1 in all: 'ucs'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,7 +91,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 110 functions Qt declares: 4 a template; 1 takes or gives a type
+  6 of the 111 functions Qt declares: 4 a template; 1 takes or gives a type
   that cannot be passed yet; 1 the compiler refuses its ritual as it would be
   written here.
 
@@ -748,12 +752,26 @@ class QChar(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QChar, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  ucs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ucs.GET
+  def _getUcs(self) -> int:
+    """
+    Reads Qt's data member 'char16_t QChar::ucs'.
+    """
+    #  reads the data member char16_t QChar::ucs
+    return self.uglySide.call('ritual_get_5QChar3ucs')
 
   @overload()
   def category(self) -> Category:
@@ -1785,6 +1803,17 @@ class QChar(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ucs.SET
+  def _setUcs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'char16_t QChar::ucs'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ucs', value, int)
+    #  writes the data member char16_t QChar::ucs
+    self.uglySide.call('ritual_set_5QChar3ucs', value)
+
   @overload(int)
   def setCell(self, acell: int) -> None:
     """
@@ -1824,6 +1853,17 @@ class QChar(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QChar:
+    """
+    Gives a new QChar made by Qt's copy constructor: a C++ QChar of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QChar(self)
+
+  def __deepcopy__(self, memo: dict) -> QChar:
+    """As '__copy__': C++ copies a QChar whole."""
+    return QChar(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QChar) -> bool:
@@ -2028,6 +2068,25 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  QChar::QChar(uchar c, uchar r)
     self._noteCreation(QChar, lambda: Rituals.call(
         'ritual_ZN5QCharC1Ehh', c, r,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QChar) -> None:
+    """
+    Notes what was given, for Qt's 'QChar::QChar(const QChar &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchar.html#QChar
+
+    Parameters
+    ----------
+
+    other : QChar
+      Passed on as a value: Qt reads the C++ QChar, which stays Python's own.
+    """
+    #  QChar::QChar(const QChar &other)
+    self._noteCreation(QChar, lambda: Rituals.call(
+        'ritual_ZN5QCharC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

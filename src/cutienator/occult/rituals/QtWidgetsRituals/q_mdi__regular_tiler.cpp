@@ -44,3 +44,26 @@ QMdi::Rearranger::Type ritual_own_ZNK4QMdi12RegularTiler4typeEv(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  QMdi::RegularTiler::RegularTiler()
+extern "C" Q_DECL_EXPORT
+QMdi::RegularTiler *ritual_ZN4QMdi12RegularTilerC1Ev() {
+  return new QMdi::RegularTiler();
+}
+
+//  QMdi::RegularTiler::RegularTiler(const QMdi::RegularTiler &other)
+extern "C" Q_DECL_EXPORT
+QMdi::RegularTiler *ritual_ZN4QMdi12RegularTilerC1ERKS0_(
+    const QMdi::RegularTiler *other) {
+  return new QMdi::RegularTiler(*other);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

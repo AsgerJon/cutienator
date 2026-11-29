@@ -36,3 +36,21 @@ void ritual_ZN21QAbstractConcatenable16convertFromAsciiEcRP5QChar(
     QChar **out) {
   QAbstractConcatenable::convertFromAscii(a, *out);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractConcatenable::QAbstractConcatenable()
+extern "C" Q_DECL_EXPORT
+QAbstractConcatenable *ritual_ZN21QAbstractConcatenableC1Ev() {
+  return new QAbstractConcatenable();
+}
+
+//  QAbstractConcatenable::QAbstractConcatenable(const QAbstractConcatenable
+//      &other)
+extern "C" Q_DECL_EXPORT
+QAbstractConcatenable *ritual_ZN21QAbstractConcatenableC1ERKS_(
+    const QAbstractConcatenable *other) {
+  return new QAbstractConcatenable(*other);
+}

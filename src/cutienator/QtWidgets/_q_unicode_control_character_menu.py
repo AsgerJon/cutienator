@@ -15,12 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QMenu
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QUnicodeControlCharacterMenu(QMenu):
@@ -37,7 +44,9 @@ class QUnicodeControlCharacterMenu(QMenu):
   Every function of Qt's QUnicodeControlCharacterMenu that has a ritual and
   that Python can call so far, 2 names in all: 'metaObject',
   'menuActionTriggered'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QUnicodeControlCharacterMenu that Python can read are attributes, 1 in all:
+  'editWidget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +99,31 @@ class QUnicodeControlCharacterMenu(QMenu):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUnicodeControlCharacterMenu, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  editWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @editWidget.GET
+  def _getEditWidget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QUnicodeControlCharacterMenu::editWidget'.
+    """
+    #  reads the data member QObject *
+    #      QUnicodeControlCharacterMenu::editWidget
+    address = self.uglySide.call(
+        'ritual_get_28QUnicodeControlCharacterMenu10editWidget',
+    )
+    return QObject._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -122,6 +150,22 @@ class QUnicodeControlCharacterMenu(QMenu):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @editWidget.SET
+  def _setEditWidget(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QUnicodeControlCharacterMenu::editWidget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('editWidget', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QUnicodeControlCharacterMenu::editWidget
+    self.uglySide.call(
+        'ritual_set_28QUnicodeControlCharacterMenu10editWidget',
+        self._addressOf(value, 'QObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

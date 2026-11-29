@@ -55,3 +55,51 @@ void ritual_ZN14QSignalBlocker7dismissEv(QSignalBlocker *self) {
 }
 
 #endif  // !defined(QT_NO_QOBJECT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_QOBJECT)
+
+//  reads the data member QObject * QSignalBlocker::m_o
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_14QSignalBlocker3m_o(QSignalBlocker *self) {
+  return self->m_o;
+}
+
+//  writes the data member QObject * QSignalBlocker::m_o
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSignalBlocker3m_o(QSignalBlocker *self, QObject *value) {
+  self->m_o = value;
+}
+
+//  reads the data member bool QSignalBlocker::m_blocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QSignalBlocker9m_blocked(QSignalBlocker *self) {
+  return self->m_blocked;
+}
+
+//  writes the data member bool QSignalBlocker::m_blocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSignalBlocker9m_blocked(
+    QSignalBlocker *self,
+    bool value) {
+  self->m_blocked = value;
+}
+
+//  reads the data member bool QSignalBlocker::m_inhibited
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QSignalBlocker11m_inhibited(QSignalBlocker *self) {
+  return self->m_inhibited;
+}
+
+//  writes the data member bool QSignalBlocker::m_inhibited
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSignalBlocker11m_inhibited(
+    QSignalBlocker *self,
+    bool value) {
+  self->m_inhibited = value;
+}
+
+#endif  // !defined(QT_NO_QOBJECT)

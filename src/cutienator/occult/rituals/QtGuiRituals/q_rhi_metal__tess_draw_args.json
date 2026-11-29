@@ -5,6 +5,12 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QRhiMetal12TessDrawArgsD1Ev": ["nothing", "address"]
+    "ritual_ZN9QRhiMetal12TessDrawArgsD1Ev": ["nothing", "address"],
+    "ritual_ZN9QRhiMetal12TessDrawArgsC1Ev": ["address"],
+    "ritual_ZN9QRhiMetal12TessDrawArgsC1ERKS0_": ["address", "address"],
+    "ritual_get_9QRhiMetal12TessDrawArgs3cbD": ["address", "address"],
+    "ritual_set_9QRhiMetal12TessDrawArgs3cbD": [
+      "nothing", "address", "address"
+    ]
   }
 }

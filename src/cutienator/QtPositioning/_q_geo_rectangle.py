@@ -489,6 +489,17 @@ class QGeoRectangle(QGeoShape):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoRectangle:
+    """
+    Gives a new QGeoRectangle made by Qt's copy constructor: a C++
+    QGeoRectangle of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoRectangle(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRectangle:
+    """As '__copy__': C++ copies a QGeoRectangle whole."""
+    return QGeoRectangle(self)
+
   @overload(THIS)
   def __or__(self, rectangle: QGeoRectangle) -> QGeoRectangle:
     """

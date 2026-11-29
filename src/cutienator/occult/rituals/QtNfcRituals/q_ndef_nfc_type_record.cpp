@@ -72,3 +72,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QNdefNfcTypeRecordD1Ev(QNdefNfcTypeRecord *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNdefNfcTypeRecord::QNdefNfcTypeRecord(const QNdefNfcTypeRecord &other)
+extern "C" Q_DECL_EXPORT
+QNdefNfcTypeRecord *ritual_ZN18QNdefNfcTypeRecordC1ERKS_(
+    const QNdefNfcTypeRecord *other) {
+  return new QNdefNfcTypeRecord(*other);
+}

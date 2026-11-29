@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QSpinBoxValidator(QValidator):
 
   Every function of Qt's QSpinBoxValidator that has a ritual and that Python
   can call so far, 2 names in all: 'validate', 'fixup'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSpinBoxValidator that Python can read are attributes, 2 in all: 'qptr',
+  'dptr'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,12 +89,41 @@ class QSpinBoxValidator(QValidator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpinBoxValidator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  qptr = Field()
+  dptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qptr.GET
+  def _getQptr(self) -> Optional[QAbstractSpinBox]:
+    """
+    Reads Qt's data member 'QAbstractSpinBox * QSpinBoxValidator::qptr'.
+    """
+    #  reads the data member QAbstractSpinBox * QSpinBoxValidator::qptr
+    address = self.uglySide.call('ritual_get_17QSpinBoxValidator4qptr')
+    from . import QAbstractSpinBox
+    return QAbstractSpinBox._cuteAt(address)
+
+  @dptr.GET
+  def _getDptr(self) -> Optional[QAbstractSpinBoxPrivate]:
+    """
+    Reads Qt's data member 'QAbstractSpinBoxPrivate *
+    QSpinBoxValidator::dptr'.
+    """
+    #  reads the data member QAbstractSpinBoxPrivate *
+    #      QSpinBoxValidator::dptr
+    address = self.uglySide.call('ritual_get_17QSpinBoxValidator4dptr')
+    from . import QAbstractSpinBoxPrivate
+    return QAbstractSpinBoxPrivate._cuteAt(address)
 
   @overload(str, int)
   def validate(
@@ -136,6 +169,36 @@ class QSpinBoxValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qptr.SET
+  def _setQptr(self, value: QAbstractSpinBox) -> None:
+    """
+    Writes Qt's data member 'QAbstractSpinBox * QSpinBoxValidator::qptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractSpinBox
+    if not isinstance(value, (QAbstractSpinBox, NoneType)):
+      raise TypeException('qptr', value, QAbstractSpinBox, NoneType)
+    #  writes the data member QAbstractSpinBox * QSpinBoxValidator::qptr
+    self.uglySide.call(
+        'ritual_set_17QSpinBoxValidator4qptr', self._addressOf(value),
+    )
+
+  @dptr.SET
+  def _setDptr(self, value: QAbstractSpinBoxPrivate) -> None:
+    """
+    Writes Qt's data member 'QAbstractSpinBoxPrivate *
+    QSpinBoxValidator::dptr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QAbstractSpinBoxPrivate
+    if not isinstance(value, (QAbstractSpinBoxPrivate, NoneType)):
+      raise TypeException('dptr', value, QAbstractSpinBoxPrivate, NoneType)
+    #  writes the data member QAbstractSpinBoxPrivate *
+    #      QSpinBoxValidator::dptr
+    self.uglySide.call(
+        'ritual_set_17QSpinBoxValidator4dptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

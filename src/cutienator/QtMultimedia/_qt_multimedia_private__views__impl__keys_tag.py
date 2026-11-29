@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class keys_tag(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class keys_tag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::views::impl::keys_tag yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::views::impl::keys_tag yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +105,61 @@ class keys_tag(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> keys_tag:
+    """
+    Gives a new QtMultimediaPrivate::views::impl::keys_tag made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::views::impl::keys_tag of its own,
+    which Python owns, holding what this one holds.
+    """
+    return keys_tag(self)
+
+  def __deepcopy__(self, memo: dict) -> keys_tag:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::views::impl::keys_tag whole."""
+    return keys_tag(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::views::impl::keys_tag::keys_tag()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-views-impl-keys_tag.html
+    """
+    #  QtMultimediaPrivate::views::impl::keys_tag::keys_tag()
+    self._noteCreation(keys_tag, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: keys_tag) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::views::impl::keys_tag::keys_tag(const
+    QtMultimediaPrivate::views::impl::keys_tag &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-views-impl-keys_tag.html
+
+    Parameters
+    ----------
+
+    other : keys_tag
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::views::impl::keys_tag, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::views::impl::keys_tag::keys_tag(const
+    #      QtMultimediaPrivate::views::impl::keys_tag &other)
+    self._noteCreation(keys_tag, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

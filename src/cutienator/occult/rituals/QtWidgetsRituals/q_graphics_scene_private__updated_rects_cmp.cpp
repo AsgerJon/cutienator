@@ -31,3 +31,27 @@ void ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpD1Ev(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp()
+extern "C" Q_DECL_EXPORT
+QGraphicsScenePrivate::UpdatedRectsCmp *ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev() {
+  return new QGraphicsScenePrivate::UpdatedRectsCmp();
+}
+
+//  QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp(const
+//      QGraphicsScenePrivate::UpdatedRectsCmp &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsScenePrivate::UpdatedRectsCmp *ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1ERKS0_(
+    const QGraphicsScenePrivate::UpdatedRectsCmp *other) {
+  return new QGraphicsScenePrivate::UpdatedRectsCmp(*other);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

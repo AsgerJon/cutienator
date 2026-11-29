@@ -17,6 +17,10 @@
     ],
     "ritual_own_ZNK22QMapQuickItemMatrix4x47applyToEP10QMatrix4x4": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QMapQuickItemMatrix4x48m_matrix": ["address", "address"],
+    "ritual_set_22QMapQuickItemMatrix4x48m_matrix": [
+      "nothing", "address", "address"
     ]
   }
 }

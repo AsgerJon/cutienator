@@ -103,3 +103,26 @@ bool ritual_ZNK12QQmlProfiler11RefLocation6isNullEv(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  reads the data member bool QQmlProfiler::RefLocation::sent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlProfiler11RefLocation4sent(
+    QQmlProfiler::RefLocation *self) {
+  return self->sent;
+}
+
+//  writes the data member bool QQmlProfiler::RefLocation::sent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlProfiler11RefLocation4sent(
+    QQmlProfiler::RefLocation *self,
+    bool value) {
+  self->sent = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

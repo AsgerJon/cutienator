@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QTapReadingPrivate yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QTapReadingPrivate that
+  Python can read are attributes, 2 in all: 'tapDirection', 'doubleTap'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +82,13 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTapReadingPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tapDirection = Field()
+  doubleTap = Field()
 
   #  Virtual Variables
 
@@ -84,9 +96,51 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tapDirection.GET
+  def _getTapDirection(self) -> int:
+    """
+    Reads Qt's data member 'int QTapReadingPrivate::tapDirection'.
+    """
+    #  reads the data member int QTapReadingPrivate::tapDirection
+    return self.uglySide.call(
+        'ritual_get_18QTapReadingPrivate12tapDirection',
+    )
+
+  @doubleTap.GET
+  def _getDoubleTap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTapReadingPrivate::doubleTap'.
+    """
+    #  reads the data member bool QTapReadingPrivate::doubleTap
+    return self.uglySide.call('ritual_get_18QTapReadingPrivate9doubleTap')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tapDirection.SET
+  def _setTapDirection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTapReadingPrivate::tapDirection'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tapDirection', value, int)
+    #  writes the data member int QTapReadingPrivate::tapDirection
+    self.uglySide.call(
+        'ritual_set_18QTapReadingPrivate12tapDirection', value,
+    )
+
+  @doubleTap.SET
+  def _setDoubleTap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTapReadingPrivate::doubleTap'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('doubleTap', value, bool)
+    #  writes the data member bool QTapReadingPrivate::doubleTap
+    self.uglySide.call('ritual_set_18QTapReadingPrivate9doubleTap', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +149,18 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTapReadingPrivate:
+    """
+    Gives a new QTapReadingPrivate made by Qt's copy constructor: a C++
+    QTapReadingPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTapReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTapReadingPrivate:
+    """As '__copy__': C++ copies a QTapReadingPrivate whole."""
+    return QTapReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +179,29 @@ class QTapReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QTapReadingPrivate::QTapReadingPrivate()
     self._noteCreation(QTapReadingPrivate, lambda: Rituals.call(
         'ritual_ZN18QTapReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTapReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTapReadingPrivate::QTapReadingPrivate(const QTapReadingPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtapreadingprivate.html#QTapReadingPrivate
+
+    Parameters
+    ----------
+
+    other : QTapReadingPrivate
+      Passed on as a value: Qt reads the C++ QTapReadingPrivate, which stays
+      Python's own.
+    """
+    #  QTapReadingPrivate::QTapReadingPrivate(const QTapReadingPrivate
+    #      &other)
+    self._noteCreation(QTapReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN18QTapReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

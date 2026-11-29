@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -90,7 +93,13 @@ class QQuickControlPrivate(QQuickItemPrivate):
   'setLastFocusChangeReason', 'getContentWidth', 'getContentHeight',
   'updateImplicitContentWidth', 'updateImplicitContentHeight',
   'updateImplicitContentSize', 'defaultPalette'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickControlPrivate
+  that Python can read are attributes, 16 in all: 'hasHorizontalPadding',
+  'hasVerticalPadding', 'hasLocale', 'wheelEnabled', 'hovered',
+  'explicitHoverEnabled', 'resizingBackground', 'touchId', 'padding',
+  'horizontalPadding', 'verticalPadding', 'implicitContentWidth',
+  'implicitContentHeight', 'spacing', 'locale', 'resolvedFont'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,9 +151,15 @@ class QQuickControlPrivate(QQuickItemPrivate):
     What exists
     -----------
 
-    No function of Qt's QQuickControlPrivate::ExtraData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickControlPrivate::ExtraData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickControlPrivate::ExtraData that Python can read are attributes, 20
+    in all: 'hasTopPadding', 'hasLeftPadding', 'hasRightPadding',
+    'hasBottomPadding', 'hasBaselineOffset', 'hasTopInset', 'hasLeftInset',
+    'hasRightInset', 'hasBottomInset', 'hasBackgroundWidth',
+    'hasBackgroundHeight', 'topPadding', 'leftPadding', 'rightPadding',
+    'bottomPadding', 'topInset', 'leftInset', 'rightInset', 'bottomInset',
+    'requestedFont'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -190,6 +205,32 @@ class QQuickControlPrivate(QQuickItemPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickControlPrivate::ExtraData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    hasTopPadding = Field()
+    hasLeftPadding = Field()
+    hasRightPadding = Field()
+    hasBottomPadding = Field()
+    hasBaselineOffset = Field()
+    hasTopInset = Field()
+    hasLeftInset = Field()
+    hasRightInset = Field()
+    hasBottomInset = Field()
+    hasBackgroundWidth = Field()
+    hasBackgroundHeight = Field()
+    topPadding = Field()
+    leftPadding = Field()
+    rightPadding = Field()
+    bottomPadding = Field()
+    topInset = Field()
+    leftInset = Field()
+    rightInset = Field()
+    bottomInset = Field()
+    requestedFont = Field()
 
     #  Virtual Variables
 
@@ -197,9 +238,566 @@ class QQuickControlPrivate(QQuickItemPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hasTopPadding.GET
+    def _getHasTopPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasTopPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasTopPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData13hasTopPadding',
+      )
+
+    @hasLeftPadding.GET
+    def _getHasLeftPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasLeftPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasLeftPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData14hasLeftPadding',
+      )
+
+    @hasRightPadding.GET
+    def _getHasRightPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasRightPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasRightPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData15hasRightPadding',
+      )
+
+    @hasBottomPadding.GET
+    def _getHasBottomPadding(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBottomPadding'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBottomPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData16hasBottomPadding',
+      )
+
+    @hasBaselineOffset.GET
+    def _getHasBaselineOffset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBaselineOffset'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBaselineOffset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData17hasBaselineOffset',
+      )
+
+    @hasTopInset.GET
+    def _getHasTopInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasTopInset'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasTopInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData11hasTopInset',
+      )
+
+    @hasLeftInset.GET
+    def _getHasLeftInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasLeftInset'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasLeftInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData12hasLeftInset',
+      )
+
+    @hasRightInset.GET
+    def _getHasRightInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasRightInset'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasRightInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData13hasRightInset',
+      )
+
+    @hasBottomInset.GET
+    def _getHasBottomInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBottomInset'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBottomInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData14hasBottomInset',
+      )
+
+    @hasBackgroundWidth.GET
+    def _getHasBackgroundWidth(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBackgroundWidth'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBackgroundWidth
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData18hasBackgroundWidth',
+      )
+
+    @hasBackgroundHeight.GET
+    def _getHasBackgroundHeight(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBackgroundHeight'.
+      """
+      #  reads the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBackgroundHeight
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData19hasBackgroundHeight',
+      )
+
+    @topPadding.GET
+    def _getTopPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::topPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::topPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData10topPadding',
+      )
+
+    @leftPadding.GET
+    def _getLeftPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::leftPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::leftPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData11leftPadding',
+      )
+
+    @rightPadding.GET
+    def _getRightPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::rightPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::rightPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData12rightPadding',
+      )
+
+    @bottomPadding.GET
+    def _getBottomPadding(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::bottomPadding'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::bottomPadding
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData13bottomPadding',
+      )
+
+    @topInset.GET
+    def _getTopInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::topInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::topInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData8topInset',
+      )
+
+    @leftInset.GET
+    def _getLeftInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::leftInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::leftInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData9leftInset',
+      )
+
+    @rightInset.GET
+    def _getRightInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::rightInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::rightInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData10rightInset',
+      )
+
+    @bottomInset.GET
+    def _getBottomInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::bottomInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickControlPrivate::ExtraData::bottomInset
+      return self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData11bottomInset',
+      )
+
+    @requestedFont.GET
+    def _getRequestedFont(self) -> QFont:
+      """
+      Reads Qt's data member 'QFont
+      QQuickControlPrivate::ExtraData::requestedFont' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickControlPrivate::ExtraData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QFont
+      #      QQuickControlPrivate::ExtraData::requestedFont
+      address = self.uglySide.call(
+          'ritual_get_20QQuickControlPrivate9ExtraData13requestedFont',
+      )
+      from ..QtGui import QFont
+      return QFont._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hasTopPadding.SET
+    def _setHasTopPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasTopPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasTopPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasTopPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData13hasTopPadding',
+          value,
+      )
+
+    @hasLeftPadding.SET
+    def _setHasLeftPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasLeftPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasLeftPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasLeftPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData14hasLeftPadding',
+          value,
+      )
+
+    @hasRightPadding.SET
+    def _setHasRightPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasRightPadding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasRightPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasRightPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData15hasRightPadding',
+          value,
+      )
+
+    @hasBottomPadding.SET
+    def _setHasBottomPadding(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBottomPadding'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBottomPadding', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBottomPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData16hasBottomPadding',
+          value,
+      )
+
+    @hasBaselineOffset.SET
+    def _setHasBaselineOffset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBaselineOffset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBaselineOffset', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBaselineOffset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData17hasBaselineOffset',
+          value,
+      )
+
+    @hasTopInset.SET
+    def _setHasTopInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasTopInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasTopInset', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasTopInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData11hasTopInset', value,
+      )
+
+    @hasLeftInset.SET
+    def _setHasLeftInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasLeftInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasLeftInset', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasLeftInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData12hasLeftInset', value,
+      )
+
+    @hasRightInset.SET
+    def _setHasRightInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasRightInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasRightInset', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasRightInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData13hasRightInset',
+          value,
+      )
+
+    @hasBottomInset.SET
+    def _setHasBottomInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBottomInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBottomInset', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBottomInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData14hasBottomInset',
+          value,
+      )
+
+    @hasBackgroundWidth.SET
+    def _setHasBackgroundWidth(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBackgroundWidth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBackgroundWidth', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBackgroundWidth
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData18hasBackgroundWidth',
+          value,
+      )
+
+    @hasBackgroundHeight.SET
+    def _setHasBackgroundHeight(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickControlPrivate::ExtraData::hasBackgroundHeight'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBackgroundHeight', value, bool)
+      #  writes the data member bool
+      #      QQuickControlPrivate::ExtraData::hasBackgroundHeight
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData19hasBackgroundHeight',
+          value,
+      )
+
+    @topPadding.SET
+    def _setTopPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::topPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('topPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::topPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData10topPadding', value,
+      )
+
+    @leftPadding.SET
+    def _setLeftPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::leftPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('leftPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::leftPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData11leftPadding', value,
+      )
+
+    @rightPadding.SET
+    def _setRightPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::rightPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rightPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::rightPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData12rightPadding', value,
+      )
+
+    @bottomPadding.SET
+    def _setBottomPadding(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::bottomPadding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottomPadding', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::bottomPadding
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData13bottomPadding',
+          value,
+      )
+
+    @topInset.SET
+    def _setTopInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::topInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('topInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::topInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData8topInset', value,
+      )
+
+    @leftInset.SET
+    def _setLeftInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::leftInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('leftInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::leftInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData9leftInset', value,
+      )
+
+    @rightInset.SET
+    def _setRightInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::rightInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rightInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::rightInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData10rightInset', value,
+      )
+
+    @bottomInset.SET
+    def _setBottomInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickControlPrivate::ExtraData::bottomInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottomInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickControlPrivate::ExtraData::bottomInset
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData11bottomInset', value,
+      )
+
+    @requestedFont.SET
+    def _setRequestedFont(self, value: QFont) -> None:
+      """
+      Writes Qt's data member 'QFont
+      QQuickControlPrivate::ExtraData::requestedFont'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QFont
+      if not isinstance(value, QFont):
+        raise TypeException('requestedFont', value, QFont)
+      #  writes the data member QFont
+      #      QQuickControlPrivate::ExtraData::requestedFont
+      self.uglySide.call(
+          'ritual_set_20QQuickControlPrivate9ExtraData13requestedFont',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,9 +807,63 @@ class QQuickControlPrivate(QQuickItemPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuickControlPrivate::ExtraData made by Qt's copy
+      constructor: a C++ QQuickControlPrivate::ExtraData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickControlPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuickControlPrivate::ExtraData whole."""
+      return QQuickControlPrivate.ExtraData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickControlPrivate::ExtraData::ExtraData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickcontrolprivate-extradata.html#ExtraData
+      """
+      #  QQuickControlPrivate::ExtraData::ExtraData()
+      self._noteCreation(
+          QQuickControlPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN20QQuickControlPrivate9ExtraDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickControlPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickControlPrivate::ExtraData::ExtraData(const
+      QQuickControlPrivate::ExtraData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickcontrolprivate-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QQuickControlPrivate.ExtraData
+        Passed on as a value: Qt reads the C++
+        QQuickControlPrivate::ExtraData, which stays Python's own.
+      """
+      #  QQuickControlPrivate::ExtraData::ExtraData(const
+      #      QQuickControlPrivate::ExtraData &other)
+      self._noteCreation(
+          QQuickControlPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN20QQuickControlPrivate9ExtraDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -757,12 +1409,194 @@ class QQuickControlPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickControlPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hasHorizontalPadding = Field()
+  hasVerticalPadding = Field()
+  hasLocale = Field()
+  wheelEnabled = Field()
+  hovered = Field()
+  explicitHoverEnabled = Field()
+  resizingBackground = Field()
+  touchId = Field()
+  padding = Field()
+  horizontalPadding = Field()
+  verticalPadding = Field()
+  implicitContentWidth = Field()
+  implicitContentHeight = Field()
+  spacing = Field()
+  locale = Field()
+  resolvedFont = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasHorizontalPadding.GET
+  def _getHasHorizontalPadding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::hasHorizontalPadding'.
+    """
+    #  reads the data member bool QQuickControlPrivate::hasHorizontalPadding
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate20hasHorizontalPadding',
+    )
+
+  @hasVerticalPadding.GET
+  def _getHasVerticalPadding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::hasVerticalPadding'.
+    """
+    #  reads the data member bool QQuickControlPrivate::hasVerticalPadding
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate18hasVerticalPadding',
+    )
+
+  @hasLocale.GET
+  def _getHasLocale(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::hasLocale'.
+    """
+    #  reads the data member bool QQuickControlPrivate::hasLocale
+    return self.uglySide.call('ritual_get_20QQuickControlPrivate9hasLocale')
+
+  @wheelEnabled.GET
+  def _getWheelEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::wheelEnabled'.
+    """
+    #  reads the data member bool QQuickControlPrivate::wheelEnabled
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate12wheelEnabled',
+    )
+
+  @hovered.GET
+  def _getHovered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::hovered'.
+    """
+    #  reads the data member bool QQuickControlPrivate::hovered
+    return self.uglySide.call('ritual_get_20QQuickControlPrivate7hovered')
+
+  @explicitHoverEnabled.GET
+  def _getExplicitHoverEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::explicitHoverEnabled'.
+    """
+    #  reads the data member bool QQuickControlPrivate::explicitHoverEnabled
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate20explicitHoverEnabled',
+    )
+
+  @resizingBackground.GET
+  def _getResizingBackground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickControlPrivate::resizingBackground'.
+    """
+    #  reads the data member bool QQuickControlPrivate::resizingBackground
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate18resizingBackground',
+    )
+
+  @touchId.GET
+  def _getTouchId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickControlPrivate::touchId'.
+    """
+    #  reads the data member int QQuickControlPrivate::touchId
+    return self.uglySide.call('ritual_get_20QQuickControlPrivate7touchId')
+
+  @padding.GET
+  def _getPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickControlPrivate::padding'.
+    """
+    #  reads the data member qreal QQuickControlPrivate::padding
+    return self.uglySide.call('ritual_get_20QQuickControlPrivate7padding')
+
+  @horizontalPadding.GET
+  def _getHorizontalPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickControlPrivate::horizontalPadding'.
+    """
+    #  reads the data member qreal QQuickControlPrivate::horizontalPadding
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate17horizontalPadding',
+    )
+
+  @verticalPadding.GET
+  def _getVerticalPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickControlPrivate::verticalPadding'.
+    """
+    #  reads the data member qreal QQuickControlPrivate::verticalPadding
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate15verticalPadding',
+    )
+
+  @implicitContentWidth.GET
+  def _getImplicitContentWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickControlPrivate::implicitContentWidth'.
+    """
+    #  reads the data member qreal QQuickControlPrivate::implicitContentWidth
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate20implicitContentWidth',
+    )
+
+  @implicitContentHeight.GET
+  def _getImplicitContentHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickControlPrivate::implicitContentHeight'.
+    """
+    #  reads the data member qreal
+    #      QQuickControlPrivate::implicitContentHeight
+    return self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate21implicitContentHeight',
+    )
+
+  @spacing.GET
+  def _getSpacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickControlPrivate::spacing'.
+    """
+    #  reads the data member qreal QQuickControlPrivate::spacing
+    return self.uglySide.call('ritual_get_20QQuickControlPrivate7spacing')
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QQuickControlPrivate::locale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickControlPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QQuickControlPrivate::locale
+    address = self.uglySide.call('ritual_get_20QQuickControlPrivate6locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @resolvedFont.GET
+  def _getResolvedFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickControlPrivate::resolvedFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickControlPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QQuickControlPrivate::resolvedFont
+    address = self.uglySide.call(
+        'ritual_get_20QQuickControlPrivate12resolvedFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
 
   def getPadding(self) -> QMarginsF:
     """
@@ -995,6 +1829,213 @@ class QQuickControlPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasHorizontalPadding.SET
+  def _setHasHorizontalPadding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickControlPrivate::hasHorizontalPadding'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasHorizontalPadding', value, bool)
+    #  writes the data member bool QQuickControlPrivate::hasHorizontalPadding
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate20hasHorizontalPadding', value,
+    )
+
+  @hasVerticalPadding.SET
+  def _setHasVerticalPadding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickControlPrivate::hasVerticalPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasVerticalPadding', value, bool)
+    #  writes the data member bool QQuickControlPrivate::hasVerticalPadding
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate18hasVerticalPadding', value,
+    )
+
+  @hasLocale.SET
+  def _setHasLocale(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickControlPrivate::hasLocale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasLocale', value, bool)
+    #  writes the data member bool QQuickControlPrivate::hasLocale
+    self.uglySide.call('ritual_set_20QQuickControlPrivate9hasLocale', value)
+
+  @wheelEnabled.SET
+  def _setWheelEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickControlPrivate::wheelEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wheelEnabled', value, bool)
+    #  writes the data member bool QQuickControlPrivate::wheelEnabled
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate12wheelEnabled', value,
+    )
+
+  @hovered.SET
+  def _setHovered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickControlPrivate::hovered'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hovered', value, bool)
+    #  writes the data member bool QQuickControlPrivate::hovered
+    self.uglySide.call('ritual_set_20QQuickControlPrivate7hovered', value)
+
+  @explicitHoverEnabled.SET
+  def _setExplicitHoverEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickControlPrivate::explicitHoverEnabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitHoverEnabled', value, bool)
+    #  writes the data member bool QQuickControlPrivate::explicitHoverEnabled
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate20explicitHoverEnabled', value,
+    )
+
+  @resizingBackground.SET
+  def _setResizingBackground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickControlPrivate::resizingBackground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizingBackground', value, bool)
+    #  writes the data member bool QQuickControlPrivate::resizingBackground
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate18resizingBackground', value,
+    )
+
+  @touchId.SET
+  def _setTouchId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickControlPrivate::touchId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('touchId', value, int)
+    #  writes the data member int QQuickControlPrivate::touchId
+    self.uglySide.call('ritual_set_20QQuickControlPrivate7touchId', value)
+
+  @padding.SET
+  def _setPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickControlPrivate::padding'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('padding', value, int, float)
+    #  writes the data member qreal QQuickControlPrivate::padding
+    self.uglySide.call('ritual_set_20QQuickControlPrivate7padding', value)
+
+  @horizontalPadding.SET
+  def _setHorizontalPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickControlPrivate::horizontalPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('horizontalPadding', value, int, float)
+    #  writes the data member qreal QQuickControlPrivate::horizontalPadding
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate17horizontalPadding', value,
+    )
+
+  @verticalPadding.SET
+  def _setVerticalPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickControlPrivate::verticalPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('verticalPadding', value, int, float)
+    #  writes the data member qreal QQuickControlPrivate::verticalPadding
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate15verticalPadding', value,
+    )
+
+  @implicitContentWidth.SET
+  def _setImplicitContentWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickControlPrivate::implicitContentWidth'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('implicitContentWidth', value, int, float)
+    #  writes the data member qreal
+    #      QQuickControlPrivate::implicitContentWidth
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate20implicitContentWidth', value,
+    )
+
+  @implicitContentHeight.SET
+  def _setImplicitContentHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickControlPrivate::implicitContentHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('implicitContentHeight', value, int, float)
+    #  writes the data member qreal
+    #      QQuickControlPrivate::implicitContentHeight
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate21implicitContentHeight', value,
+    )
+
+  @spacing.SET
+  def _setSpacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickControlPrivate::spacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('spacing', value, int, float)
+    #  writes the data member qreal QQuickControlPrivate::spacing
+    self.uglySide.call('ritual_set_20QQuickControlPrivate7spacing', value)
+
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QQuickControlPrivate::locale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QQuickControlPrivate::locale
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate6locale', self._valueOf(value),
+    )
+
+  @resolvedFont.SET
+  def _setResolvedFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickControlPrivate::resolvedFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('resolvedFont', value, QFont)
+    #  writes the data member QFont QQuickControlPrivate::resolvedFont
+    self.uglySide.call(
+        'ritual_set_20QQuickControlPrivate12resolvedFont',
+        self._valueOf(value),
+    )
 
   @overload(float)
   @overload(float, bool)

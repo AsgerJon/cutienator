@@ -18,6 +18,108 @@
     "ritual_ZN16QVkCommandBuffer13resetCommandsEv": ["nothing", "address"],
     "ritual_ZN16QVkCommandBuffer10resetPoolsEv": ["nothing", "address"],
     "ritual_take_QVkCommandBuffer": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN16QVkCommandBuffer7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN16QVkCommandBuffer7destroyEv": ["nothing", "address"],
+    "ritual_get_16QVkCommandBuffer2cb": ["address", "address"],
+    "ritual_set_16QVkCommandBuffer2cb": ["nothing", "address", "address"],
+    "ritual_get_16QVkCommandBuffer19nativeHandlesStruct": [
+      "address", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer19nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer13recordingPass": ["int", "address"],
+    "ritual_set_16QVkCommandBuffer13recordingPass": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QVkCommandBuffer19passUsesSecondaryCb": ["bool", "address"],
+    "ritual_set_16QVkCommandBuffer19passUsesSecondaryCb": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QVkCommandBuffer11lastGpuTime": ["double", "address"],
+    "ritual_set_16QVkCommandBuffer11lastGpuTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QVkCommandBuffer13currentTarget": ["address", "address"],
+    "ritual_set_16QVkCommandBuffer13currentTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer23currentGraphicsPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer23currentGraphicsPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer22currentComputePipeline": [
+      "address", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer22currentComputePipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer25currentPipelineGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer25currentPipelineGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QVkCommandBuffer18currentGraphicsSrb": [
+      "address", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer18currentGraphicsSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer17currentComputeSrb": [
+      "address", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer17currentComputeSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer20currentSrbGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer20currentSrbGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QVkCommandBuffer18currentDescSetSlot": ["int", "address"],
+    "ritual_set_16QVkCommandBuffer18currentDescSetSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QVkCommandBuffer18currentIndexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer18currentIndexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer18currentIndexOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer18currentIndexOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QVkCommandBuffer10inExternal": ["bool", "address"],
+    "ritual_set_16QVkCommandBuffer10inExternal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QVkCommandBuffer17hasShadingRateSet": ["bool", "address"],
+    "ritual_set_16QVkCommandBuffer17hasShadingRateSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QVkCommandBuffer19hasCustomScissorSet": ["bool", "address"],
+    "ritual_set_16QVkCommandBuffer19hasCustomScissorSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QVkCommandBuffer15currentViewport": ["address", "address"],
+    "ritual_set_16QVkCommandBuffer15currentViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer15passResTrackers": ["address", "address"],
+    "ritual_set_16QVkCommandBuffer15passResTrackers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer26currentPassResTrackerIndex": [
+      "int", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer26currentPassResTrackerIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

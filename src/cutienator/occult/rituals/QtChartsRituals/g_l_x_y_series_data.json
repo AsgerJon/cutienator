@@ -6,6 +6,26 @@
   ],
   "sigils": {
     "ritual_ZN14GLXYSeriesDataaSERKS_": ["address", "address", "address"],
-    "ritual_ZN14GLXYSeriesDataD1Ev": ["nothing", "address"]
+    "ritual_ZN14GLXYSeriesDataD1Ev": ["nothing", "address"],
+    "ritual_ZN14GLXYSeriesDataC1Ev": ["address"],
+    "ritual_ZN14GLXYSeriesDataC1ERKS_": ["address", "address"],
+    "ritual_get_14GLXYSeriesData5array": ["address", "address"],
+    "ritual_set_14GLXYSeriesData5array": ["nothing", "address", "address"],
+    "ritual_get_14GLXYSeriesData5dirty": ["bool", "address"],
+    "ritual_set_14GLXYSeriesData5dirty": ["nothing", "address", "bool"],
+    "ritual_get_14GLXYSeriesData5color": ["address", "address"],
+    "ritual_set_14GLXYSeriesData5color": ["nothing", "address", "address"],
+    "ritual_get_14GLXYSeriesData5width": ["float", "address"],
+    "ritual_set_14GLXYSeriesData5width": ["nothing", "address", "float"],
+    "ritual_get_14GLXYSeriesData4type": ["int", "address"],
+    "ritual_set_14GLXYSeriesData4type": ["nothing", "address", "int"],
+    "ritual_get_14GLXYSeriesData3min": ["address", "address"],
+    "ritual_set_14GLXYSeriesData3min": ["nothing", "address", "address"],
+    "ritual_get_14GLXYSeriesData5delta": ["address", "address"],
+    "ritual_set_14GLXYSeriesData5delta": ["nothing", "address", "address"],
+    "ritual_get_14GLXYSeriesData7visible": ["bool", "address"],
+    "ritual_set_14GLXYSeriesData7visible": ["nothing", "address", "bool"],
+    "ritual_get_14GLXYSeriesData6matrix": ["address", "address"],
+    "ritual_set_14GLXYSeriesData6matrix": ["nothing", "address", "address"]
   }
 }

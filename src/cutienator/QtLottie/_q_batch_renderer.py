@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -46,7 +48,9 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
   call so far, 7 names in all: 'metaObject', 'getFrame', 'frameReady',
   'registerAnimator', 'deregisterAnimator', 'frameRendered', 'run'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QBatchRenderer that Python can
+  read are attributes, 2 in all: 'm_cacheSize', 'm_lastRenderedFrame'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,37 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBatchRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cacheSize = Field()
+  m_lastRenderedFrame = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheSize.GET
+  def _getM_cacheSize(self) -> int:
+    """
+    Reads Qt's data member 'int QBatchRenderer::m_cacheSize'.
+    """
+    #  reads the data member int QBatchRenderer::m_cacheSize
+    return self.uglySide.call('ritual_get_14QBatchRenderer11m_cacheSize')
+
+  @m_lastRenderedFrame.GET
+  def _getM_lastRenderedFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QBatchRenderer::m_lastRenderedFrame'.
+    """
+    #  reads the data member int QBatchRenderer::m_lastRenderedFrame
+    return self.uglySide.call(
+        'ritual_get_14QBatchRenderer19m_lastRenderedFrame',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -136,6 +165,30 @@ class QBatchRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheSize.SET
+  def _setM_cacheSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBatchRenderer::m_cacheSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cacheSize', value, int)
+    #  writes the data member int QBatchRenderer::m_cacheSize
+    self.uglySide.call('ritual_set_14QBatchRenderer11m_cacheSize', value)
+
+  @m_lastRenderedFrame.SET
+  def _setM_lastRenderedFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBatchRenderer::m_lastRenderedFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastRenderedFrame', value, int)
+    #  writes the data member int QBatchRenderer::m_lastRenderedFrame
+    self.uglySide.call(
+        'ritual_set_14QBatchRenderer19m_lastRenderedFrame', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

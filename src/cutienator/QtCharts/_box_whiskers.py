@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtWidgets import QGraphicsObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -68,7 +70,13 @@ class BoxWhiskers(QGraphicsObject):
   'hoverEnterEvent', 'hoverLeaveEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent', 'boundingRect', 'paint', 'updateGeometry',
   'sizeHint', 'setGeometry', 'clicked', 'hovered', 'pressed', 'released',
-  'doubleClicked'. It can be made from Python, in 1 way; see '__init__'.
+  'doubleClicked'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's BoxWhiskers that Python can read are attributes, 19 in
+  all: 'm_boxSet', 'm_domain', 'm_boxPath', 'm_boundingRect', 'm_hovering',
+  'm_validData', 'm_brush', 'm_pen', 'm_medianPen', 'm_outlinePen',
+  'm_boxOutlined', 'm_boxWidth', 'm_data', 'm_domainSize', 'm_middleBox',
+  'm_geometryMedian', 'm_geometryLeft', 'm_geometryRight', 'm_mousePressed';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +174,228 @@ class BoxWhiskers(QGraphicsObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BoxWhiskers, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_boxSet = Field()
+  m_domain = Field()
+  m_boxPath = Field()
+  m_boundingRect = Field()
+  m_hovering = Field()
+  m_validData = Field()
+  m_brush = Field()
+  m_pen = Field()
+  m_medianPen = Field()
+  m_outlinePen = Field()
+  m_boxOutlined = Field()
+  m_boxWidth = Field()
+  m_data = Field()
+  m_domainSize = Field()
+  m_middleBox = Field()
+  m_geometryMedian = Field()
+  m_geometryLeft = Field()
+  m_geometryRight = Field()
+  m_mousePressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boxSet.GET
+  def _getM_boxSet(self) -> Optional[QBoxSet]:
+    """
+    Reads Qt's data member 'QBoxSet * BoxWhiskers::m_boxSet'.
+    """
+    #  reads the data member QBoxSet * BoxWhiskers::m_boxSet
+    address = self.uglySide.call('ritual_get_11BoxWhiskers8m_boxSet')
+    from . import QBoxSet
+    return QBoxSet._cuteAt(address)
+
+  @m_domain.GET
+  def _getM_domain(self) -> Optional[AbstractDomain]:
+    """
+    Reads Qt's data member 'AbstractDomain * BoxWhiskers::m_domain'.
+    """
+    #  reads the data member AbstractDomain * BoxWhiskers::m_domain
+    address = self.uglySide.call('ritual_get_11BoxWhiskers8m_domain')
+    from . import AbstractDomain
+    return AbstractDomain._cuteAt(address)
+
+  @m_boxPath.GET
+  def _getM_boxPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath BoxWhiskers::m_boxPath' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath BoxWhiskers::m_boxPath
+    address = self.uglySide.call('ritual_get_11BoxWhiskers9m_boxPath')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF BoxWhiskers::m_boundingRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF BoxWhiskers::m_boundingRect
+    address = self.uglySide.call('ritual_get_11BoxWhiskers14m_boundingRect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_hovering.GET
+  def _getM_hovering(self) -> bool:
+    """
+    Reads Qt's data member 'bool BoxWhiskers::m_hovering'.
+    """
+    #  reads the data member bool BoxWhiskers::m_hovering
+    return self.uglySide.call('ritual_get_11BoxWhiskers10m_hovering')
+
+  @m_validData.GET
+  def _getM_validData(self) -> bool:
+    """
+    Reads Qt's data member 'bool BoxWhiskers::m_validData'.
+    """
+    #  reads the data member bool BoxWhiskers::m_validData
+    return self.uglySide.call('ritual_get_11BoxWhiskers11m_validData')
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush BoxWhiskers::m_brush' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush BoxWhiskers::m_brush
+    address = self.uglySide.call('ritual_get_11BoxWhiskers7m_brush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen BoxWhiskers::m_pen' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen BoxWhiskers::m_pen
+    address = self.uglySide.call('ritual_get_11BoxWhiskers5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_medianPen.GET
+  def _getM_medianPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen BoxWhiskers::m_medianPen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen BoxWhiskers::m_medianPen
+    address = self.uglySide.call('ritual_get_11BoxWhiskers11m_medianPen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_outlinePen.GET
+  def _getM_outlinePen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen BoxWhiskers::m_outlinePen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen BoxWhiskers::m_outlinePen
+    address = self.uglySide.call('ritual_get_11BoxWhiskers12m_outlinePen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_boxOutlined.GET
+  def _getM_boxOutlined(self) -> bool:
+    """
+    Reads Qt's data member 'bool BoxWhiskers::m_boxOutlined'.
+    """
+    #  reads the data member bool BoxWhiskers::m_boxOutlined
+    return self.uglySide.call('ritual_get_11BoxWhiskers13m_boxOutlined')
+
+  @m_boxWidth.GET
+  def _getM_boxWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal BoxWhiskers::m_boxWidth'.
+    """
+    #  reads the data member qreal BoxWhiskers::m_boxWidth
+    return self.uglySide.call('ritual_get_11BoxWhiskers10m_boxWidth')
+
+  @m_data.GET
+  def _getM_data(self) -> BoxWhiskersData:
+    """
+    Reads Qt's data member 'BoxWhiskersData BoxWhiskers::m_data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member BoxWhiskersData BoxWhiskers::m_data
+    address = self.uglySide.call('ritual_get_11BoxWhiskers6m_data')
+    from . import BoxWhiskersData
+    return BoxWhiskersData._cuteInside(address, self)
+
+  @m_domainSize.GET
+  def _getM_domainSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF BoxWhiskers::m_domainSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizeF BoxWhiskers::m_domainSize
+    address = self.uglySide.call('ritual_get_11BoxWhiskers12m_domainSize')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_middleBox.GET
+  def _getM_middleBox(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF BoxWhiskers::m_middleBox' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this BoxWhiskers. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF BoxWhiskers::m_middleBox
+    address = self.uglySide.call('ritual_get_11BoxWhiskers11m_middleBox')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_geometryMedian.GET
+  def _getM_geometryMedian(self) -> float:
+    """
+    Reads Qt's data member 'qreal BoxWhiskers::m_geometryMedian'.
+    """
+    #  reads the data member qreal BoxWhiskers::m_geometryMedian
+    return self.uglySide.call('ritual_get_11BoxWhiskers16m_geometryMedian')
+
+  @m_geometryLeft.GET
+  def _getM_geometryLeft(self) -> float:
+    """
+    Reads Qt's data member 'qreal BoxWhiskers::m_geometryLeft'.
+    """
+    #  reads the data member qreal BoxWhiskers::m_geometryLeft
+    return self.uglySide.call('ritual_get_11BoxWhiskers14m_geometryLeft')
+
+  @m_geometryRight.GET
+  def _getM_geometryRight(self) -> float:
+    """
+    Reads Qt's data member 'qreal BoxWhiskers::m_geometryRight'.
+    """
+    #  reads the data member qreal BoxWhiskers::m_geometryRight
+    return self.uglySide.call('ritual_get_11BoxWhiskers15m_geometryRight')
+
+  @m_mousePressed.GET
+  def _getM_mousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool BoxWhiskers::m_mousePressed'.
+    """
+    #  reads the data member bool BoxWhiskers::m_mousePressed
+    return self.uglySide.call('ritual_get_11BoxWhiskers14m_mousePressed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -247,6 +471,248 @@ class BoxWhiskers(QGraphicsObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_boxSet.SET
+  def _setM_boxSet(self, value: QBoxSet) -> None:
+    """
+    Writes Qt's data member 'QBoxSet * BoxWhiskers::m_boxSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QBoxSet
+    if not isinstance(value, (QBoxSet, NoneType)):
+      raise TypeException('m_boxSet', value, QBoxSet, NoneType)
+    #  writes the data member QBoxSet * BoxWhiskers::m_boxSet
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers8m_boxSet', self._addressOf(value),
+    )
+
+  @m_domain.SET
+  def _setM_domain(self, value: AbstractDomain) -> None:
+    """
+    Writes Qt's data member 'AbstractDomain * BoxWhiskers::m_domain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AbstractDomain
+    if not isinstance(value, (AbstractDomain, NoneType)):
+      raise TypeException('m_domain', value, AbstractDomain, NoneType)
+    #  writes the data member AbstractDomain * BoxWhiskers::m_domain
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers8m_domain', self._addressOf(value),
+    )
+
+  @m_boxPath.SET
+  def _setM_boxPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath BoxWhiskers::m_boxPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_boxPath', value, QPainterPath)
+    #  writes the data member QPainterPath BoxWhiskers::m_boxPath
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers9m_boxPath', self._valueOf(value),
+    )
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF BoxWhiskers::m_boundingRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF BoxWhiskers::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers14m_boundingRect', self._valueOf(value),
+    )
+
+  @m_hovering.SET
+  def _setM_hovering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BoxWhiskers::m_hovering'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hovering', value, bool)
+    #  writes the data member bool BoxWhiskers::m_hovering
+    self.uglySide.call('ritual_set_11BoxWhiskers10m_hovering', value)
+
+  @m_validData.SET
+  def _setM_validData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BoxWhiskers::m_validData'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_validData', value, bool)
+    #  writes the data member bool BoxWhiskers::m_validData
+    self.uglySide.call('ritual_set_11BoxWhiskers11m_validData', value)
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush BoxWhiskers::m_brush'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush BoxWhiskers::m_brush
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers7m_brush', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen BoxWhiskers::m_pen'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen BoxWhiskers::m_pen
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers5m_pen', self._valueOf(value),
+    )
+
+  @m_medianPen.SET
+  def _setM_medianPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen BoxWhiskers::m_medianPen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_medianPen', value, QPen)
+    #  writes the data member QPen BoxWhiskers::m_medianPen
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers11m_medianPen', self._valueOf(value),
+    )
+
+  @m_outlinePen.SET
+  def _setM_outlinePen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen BoxWhiskers::m_outlinePen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_outlinePen', value, QPen)
+    #  writes the data member QPen BoxWhiskers::m_outlinePen
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers12m_outlinePen', self._valueOf(value),
+    )
+
+  @m_boxOutlined.SET
+  def _setM_boxOutlined(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BoxWhiskers::m_boxOutlined'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_boxOutlined', value, bool)
+    #  writes the data member bool BoxWhiskers::m_boxOutlined
+    self.uglySide.call('ritual_set_11BoxWhiskers13m_boxOutlined', value)
+
+  @m_boxWidth.SET
+  def _setM_boxWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal BoxWhiskers::m_boxWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_boxWidth', value, int, float)
+    #  writes the data member qreal BoxWhiskers::m_boxWidth
+    self.uglySide.call('ritual_set_11BoxWhiskers10m_boxWidth', value)
+
+  @m_data.SET
+  def _setM_data(self, value: BoxWhiskersData) -> None:
+    """
+    Writes Qt's data member 'BoxWhiskersData BoxWhiskers::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import BoxWhiskersData
+    if not isinstance(value, BoxWhiskersData):
+      raise TypeException('m_data', value, BoxWhiskersData)
+    #  writes the data member BoxWhiskersData BoxWhiskers::m_data
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers6m_data', self._valueOf(value),
+    )
+
+  @m_domainSize.SET
+  def _setM_domainSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF BoxWhiskers::m_domainSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_domainSize', value, QSizeF)
+    #  writes the data member QSizeF BoxWhiskers::m_domainSize
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers12m_domainSize', self._valueOf(value),
+    )
+
+  @m_middleBox.SET
+  def _setM_middleBox(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF BoxWhiskers::m_middleBox'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_middleBox', value, QRectF)
+    #  writes the data member QRectF BoxWhiskers::m_middleBox
+    self.uglySide.call(
+        'ritual_set_11BoxWhiskers11m_middleBox', self._valueOf(value),
+    )
+
+  @m_geometryMedian.SET
+  def _setM_geometryMedian(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal BoxWhiskers::m_geometryMedian'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_geometryMedian', value, int, float)
+    #  writes the data member qreal BoxWhiskers::m_geometryMedian
+    self.uglySide.call('ritual_set_11BoxWhiskers16m_geometryMedian', value)
+
+  @m_geometryLeft.SET
+  def _setM_geometryLeft(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal BoxWhiskers::m_geometryLeft'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_geometryLeft', value, int, float)
+    #  writes the data member qreal BoxWhiskers::m_geometryLeft
+    self.uglySide.call('ritual_set_11BoxWhiskers14m_geometryLeft', value)
+
+  @m_geometryRight.SET
+  def _setM_geometryRight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal BoxWhiskers::m_geometryRight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_geometryRight', value, int, float)
+    #  writes the data member qreal BoxWhiskers::m_geometryRight
+    self.uglySide.call('ritual_set_11BoxWhiskers15m_geometryRight', value)
+
+  @m_mousePressed.SET
+  def _setM_mousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BoxWhiskers::m_mousePressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mousePressed', value, bool)
+    #  writes the data member bool BoxWhiskers::m_mousePressed
+    self.uglySide.call('ritual_set_11BoxWhiskers14m_mousePressed', value)
 
   @overload(QBrush)
   def setBrush(self, brush: QBrush) -> None:
@@ -759,3 +1225,16 @@ class BoxWhiskers(QGraphicsObject):
         'ritual_ZN11BoxWhiskers13doubleClickedEP7QBoxSet',
         self._addressOf(boxset),
     )
+
+
+#  Qt's 'QList<BoxWhiskers *>': the list of BoxWhiskers, which
+#  'QList[BoxWhiskers]' gives. It is made here, so that there is one as soon
+#  as there can be a BoxWhiskers.
+QList.createKind(
+    BoxWhiskers, 'address',
+    make='ritual_list_make_BoxWhiskers_ptr',
+    add='ritual_list_add_BoxWhiskers_ptr',
+    size='ritual_list_size_BoxWhiskers_ptr',
+    at='ritual_list_at_BoxWhiskers_ptr',
+    drop='ritual_list_drop_BoxWhiskers_ptr',
+)

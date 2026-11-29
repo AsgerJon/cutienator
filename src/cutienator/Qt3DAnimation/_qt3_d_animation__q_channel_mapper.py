@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,9 @@ class QChannelMapper(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::QChannelMapper that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'addMapping', 'removeMapping', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'addMapping', 'removeMapping', 'mappings', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,9 +53,6 @@ class QChannelMapper(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DAnimation::QChannelMapper::~QChannelMapper()': the destructor:
     Python never removes a C++ Qt3DAnimation::QChannelMapper.
-  - Qt's 'QList<QAbstractChannelMapping *>
-    Qt3DAnimation::QChannelMapper::mappings() const': gives a type Python has
-    no way to take yet.
   - Qt's 'const QChannelMapperPrivate
     *Qt3DAnimation::QChannelMapper::d_func() const': takes in Python what
     'QChannelMapperPrivate *Qt3DAnimation::QChannelMapper::d_func()' takes.
@@ -78,9 +76,6 @@ class QChannelMapper(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DAnimation::QChannelMapper. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DAnimation::QChannelMapper that has no cute function
-    yet, 'mappings', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +173,27 @@ class QChannelMapper(Qt3DCore.QNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def mappings(self) -> QList[Qt3DAnimation.QAbstractChannelMapping]:
+    """
+    Calls Qt's 'QList<QAbstractChannelMapping *>
+    Qt3DAnimation::QChannelMapper::mappings() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qchannelmapper.html#mappings
+
+    Returns
+    -------
+
+    QList[Qt3DAnimation.QAbstractChannelMapping]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAbstractChannelMapping *>
+    #      Qt3DAnimation::QChannelMapper::mappings() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation14QChannelMapper8mappingsEv',
+    )
+    return QList[Qt3DAnimation.QAbstractChannelMapping]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,16 +369,3 @@ class QChannelMapper(Qt3DCore.QNode):
         'ritual_ZN13Qt3DAnimation14QChannelMapper6d_funcEv',
     )
     return Qt3DAnimation.QChannelMapperPrivate._cuteAt(address)
-
-  @staticmethod
-  def mappings(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAbstractChannelMapping *>
-    Qt3DAnimation::QChannelMapper::mappings() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DAnimation.QChannelMapper.mappings' has no cute function yet. "
-        "Qt's 'QList<QAbstractChannelMapping *> "
-        "Qt3DAnimation::QChannelMapper::mappings() const': gives a type "
-        "Python has no way to take yet.")

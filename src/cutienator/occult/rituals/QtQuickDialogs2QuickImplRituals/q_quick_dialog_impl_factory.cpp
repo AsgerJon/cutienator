@@ -34,3 +34,21 @@ void ritual_drop_QQuickDialogImplFactory__std_unique_ptr_QPlatformDialogHelper(
     std::unique_ptr<QPlatformDialogHelper> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickDialogImplFactory::QQuickDialogImplFactory()
+extern "C" Q_DECL_EXPORT
+QQuickDialogImplFactory *ritual_ZN23QQuickDialogImplFactoryC1Ev() {
+  return new QQuickDialogImplFactory();
+}
+
+//  QQuickDialogImplFactory::QQuickDialogImplFactory(const
+//      QQuickDialogImplFactory &other)
+extern "C" Q_DECL_EXPORT
+QQuickDialogImplFactory *ritual_ZN23QQuickDialogImplFactoryC1ERKS_(
+    const QQuickDialogImplFactory *other) {
+  return new QQuickDialogImplFactory(*other);
+}

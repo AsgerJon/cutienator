@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -40,7 +43,9 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QWebEngineHistoryPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'updateItems',
   'urlOrImageProviderUrl'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QWebEngineHistoryPrivate that Python can read are attributes, 1 in all:
+  'items'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +60,9 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtWebEngineCore::WebContentsAdapter
     *QWebEngineHistoryPrivate::adapter() const': gives
     'QtWebEngineCore::WebContentsAdapter', which has no cute class yet.
+  - Qt's 'reads the data member QtWebEngineCore::WebContentsAdapterClient *
+    QWebEngineHistoryPrivate::client': gives
+    'QtWebEngineCore::WebContentsAdapterClient', which has no cute class yet.
 
   What to expect
   --------------
@@ -89,12 +97,34 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineHistoryPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  items = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.GET
+  def _getItems(self) -> QList[QWebEngineHistoryItem]:
+    """
+    Reads Qt's data member 'QList<QWebEngineHistoryItem>
+    QWebEngineHistoryPrivate::items' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QWebEngineHistoryPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWebEngineHistoryItem>
+    #      QWebEngineHistoryPrivate::items
+    address = self.uglySide.call(
+        'ritual_get_24QWebEngineHistoryPrivate5items',
+    )
+    from . import QWebEngineHistoryItem
+    return QList[QWebEngineHistoryItem]._cuteInside(address, self)
 
   @overload(QUrl)
   def urlOrImageProviderUrl(self, url: QUrl) -> QUrl:
@@ -130,6 +160,24 @@ class QWebEngineHistoryPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.SET
+  def _setItems(self, value: QList[QWebEngineHistoryItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QWebEngineHistoryItem>
+    QWebEngineHistoryPrivate::items'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QWebEngineHistoryItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QWebEngineHistoryItem](value)
+    if not isinstance(value, QList[QWebEngineHistoryItem]):
+      raise TypeException('items', value, QList[QWebEngineHistoryItem])
+    #  writes the data member QList<QWebEngineHistoryItem>
+    #      QWebEngineHistoryPrivate::items
+    self.uglySide.call(
+        'ritual_set_24QWebEngineHistoryPrivate5items', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

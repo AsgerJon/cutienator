@@ -23,3 +23,96 @@ void ritual_ZN19QUndoCommandPrivateD1Ev(QUndoCommandPrivate *self) {
 }
 
 #endif  // QT_CONFIG(undocommand)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(undocommand)
+#include <QtGui/qundostack.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QUndoCommandPrivate::QUndoCommandPrivate(const QUndoCommandPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QUndoCommandPrivate *ritual_ZN19QUndoCommandPrivateC1ERKS_(
+    const QUndoCommandPrivate *other) {
+  return new QUndoCommandPrivate(*other);
+}
+
+//  reads the data member QList<QUndoCommand *>
+//      QUndoCommandPrivate::child_list
+extern "C" Q_DECL_EXPORT
+QList<QUndoCommand *> *ritual_get_19QUndoCommandPrivate10child_list(
+    QUndoCommandPrivate *self) {
+  return &self->child_list;
+}
+
+//  writes the data member QList<QUndoCommand *>
+//      QUndoCommandPrivate::child_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QUndoCommandPrivate10child_list(
+    QUndoCommandPrivate *self,
+    const QList<QUndoCommand *> *value) {
+  self->child_list = *value;
+}
+
+//  reads the data member QString QUndoCommandPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QUndoCommandPrivate4text(QUndoCommandPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QUndoCommandPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QUndoCommandPrivate4text(
+    QUndoCommandPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QString QUndoCommandPrivate::actionText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QUndoCommandPrivate10actionText(
+    QUndoCommandPrivate *self) {
+  return new QString(self->actionText);
+}
+
+//  writes the data member QString QUndoCommandPrivate::actionText
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QUndoCommandPrivate10actionText(
+    QUndoCommandPrivate *self,
+    const QString *value) {
+  self->actionText = *value;
+}
+
+//  reads the data member int QUndoCommandPrivate::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QUndoCommandPrivate2id(QUndoCommandPrivate *self) {
+  return self->id;
+}
+
+//  writes the data member int QUndoCommandPrivate::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QUndoCommandPrivate2id(
+    QUndoCommandPrivate *self,
+    int value) {
+  self->id = value;
+}
+
+//  reads the data member bool QUndoCommandPrivate::obsolete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QUndoCommandPrivate8obsolete(QUndoCommandPrivate *self) {
+  return self->obsolete;
+}
+
+//  writes the data member bool QUndoCommandPrivate::obsolete
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QUndoCommandPrivate8obsolete(
+    QUndoCommandPrivate *self,
+    bool value) {
+  self->obsolete = value;
+}
+
+#endif  // QT_CONFIG(undocommand)

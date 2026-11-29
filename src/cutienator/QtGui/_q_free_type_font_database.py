@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -56,8 +57,8 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
   Every function of Qt's QFreeTypeFontDatabase that has a ritual and that
   Python can call so far, 6 names in all: 'populateFontDatabase',
   'fontEngine', 'addApplicationFont', 'supportsVariableApplicationFonts',
-  'supportsColrv0Fonts', 'addTTFile'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'supportsColrv0Fonts', 'addTTFile'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -219,9 +220,59 @@ class QFreeTypeFontDatabase(QPlatformFontDatabase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFreeTypeFontDatabase:
+    """
+    Gives a new QFreeTypeFontDatabase made by Qt's copy constructor: a C++
+    QFreeTypeFontDatabase of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QFreeTypeFontDatabase(self)
+
+  def __deepcopy__(self, memo: dict) -> QFreeTypeFontDatabase:
+    """As '__copy__': C++ copies a QFreeTypeFontDatabase whole."""
+    return QFreeTypeFontDatabase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFreeTypeFontDatabase::QFreeTypeFontDatabase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfreetypefontdatabase.html#QFreeTypeFontDatabase
+    """
+    #  QFreeTypeFontDatabase::QFreeTypeFontDatabase()
+    self._noteCreation(QFreeTypeFontDatabase, lambda: Rituals.call(
+        'ritual_ZN21QFreeTypeFontDatabaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFreeTypeFontDatabase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFreeTypeFontDatabase::QFreeTypeFontDatabase(const QFreeTypeFontDatabase
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfreetypefontdatabase.html#QFreeTypeFontDatabase
+
+    Parameters
+    ----------
+
+    other : QFreeTypeFontDatabase
+      Passed on as a value: Qt reads the C++ QFreeTypeFontDatabase, which
+      stays Python's own.
+    """
+    #  QFreeTypeFontDatabase::QFreeTypeFontDatabase(const
+    #      QFreeTypeFontDatabase &other)
+    self._noteCreation(QFreeTypeFontDatabase, lambda: Rituals.call(
+        'ritual_ZN21QFreeTypeFontDatabaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

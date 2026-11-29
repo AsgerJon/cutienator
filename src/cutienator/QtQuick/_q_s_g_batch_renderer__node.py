@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QSGBatchRenderer, QSGNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,14 +46,19 @@ class Node(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSGBatchRenderer::Node that has a ritual and that
   Python can call so far, 12 names in all: 'parent', 'append', 'remove',
   'firstChild', 'sibling', 'setParent', 'hasChild', 'type', 'element',
-  'renderNodeElement', 'clipInfo', 'rootInfo'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'renderNodeElement', 'clipInfo', 'rootInfo'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QSGBatchRenderer::Node
+  that Python can read are attributes, 9 in all: 'sgNode', 'm_parent',
+  'm_child', 'm_next', 'm_prev', 'dirtyState', 'isOpaque', 'isBatchRoot',
+  'becameBatchRoot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGBatchRenderer::Node::~Node()': the destructor: Python removes
     its C++ QSGBatchRenderer::Node by it, and has no other use for it.
+  - Qt's 'reads the data member void * QSGBatchRenderer::Node::data': gives
+    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -88,12 +96,119 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::Node, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sgNode = Field()
+  m_parent = Field()
+  m_child = Field()
+  m_next = Field()
+  m_prev = Field()
+  dirtyState = Field()
+  isOpaque = Field()
+  isBatchRoot = Field()
+  becameBatchRoot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sgNode.GET
+  def _getSgNode(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QSGBatchRenderer::Node::sgNode'.
+    """
+    #  reads the data member QSGNode * QSGBatchRenderer::Node::sgNode
+    address = self.uglySide.call('ritual_get_16QSGBatchRenderer4Node6sgNode')
+    return QSGNode._cuteAt(address)
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[Node]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_parent'.
+    """
+    #  reads the data member Node * QSGBatchRenderer::Node::m_parent
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer4Node8m_parent',
+    )
+    return Node._cuteAt(address)
+
+  @m_child.GET
+  def _getM_child(self) -> Optional[Node]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_child'.
+    """
+    #  reads the data member Node * QSGBatchRenderer::Node::m_child
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer4Node7m_child',
+    )
+    return Node._cuteAt(address)
+
+  @m_next.GET
+  def _getM_next(self) -> Optional[Node]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_next'.
+    """
+    #  reads the data member Node * QSGBatchRenderer::Node::m_next
+    address = self.uglySide.call('ritual_get_16QSGBatchRenderer4Node6m_next')
+    return Node._cuteAt(address)
+
+  @m_prev.GET
+  def _getM_prev(self) -> Optional[Node]:
+    """
+    Reads Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_prev'.
+    """
+    #  reads the data member Node * QSGBatchRenderer::Node::m_prev
+    address = self.uglySide.call('ritual_get_16QSGBatchRenderer4Node6m_prev')
+    return Node._cuteAt(address)
+
+  @dirtyState.GET
+  def _getDirtyState(self) -> QSGNode.DirtyState:
+    """
+    Reads Qt's data member 'QSGNode::DirtyState
+    QSGBatchRenderer::Node::dirtyState'.
+    """
+    #  reads the data member QSGNode::DirtyState
+    #      QSGBatchRenderer::Node::dirtyState
+    return QSGNode.DirtyState(self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer4Node10dirtyState',
+    ))
+
+  @isOpaque.GET
+  def _getIsOpaque(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBatchRenderer::Node::isOpaque'.
+    """
+    #  reads the data member uint QSGBatchRenderer::Node::isOpaque
+    return self.uglySide.call('ritual_get_16QSGBatchRenderer4Node8isOpaque')
+
+  @isBatchRoot.GET
+  def _getIsBatchRoot(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBatchRenderer::Node::isBatchRoot'.
+    """
+    #  reads the data member uint QSGBatchRenderer::Node::isBatchRoot
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer4Node11isBatchRoot',
+    )
+
+  @becameBatchRoot.GET
+  def _getBecameBatchRoot(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBatchRenderer::Node::becameBatchRoot'.
+    """
+    #  reads the data member uint QSGBatchRenderer::Node::becameBatchRoot
+    return self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer4Node15becameBatchRoot',
+    )
 
   def parent(self) -> Optional[Node]:
     """
@@ -280,6 +395,129 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sgNode.SET
+  def _setSgNode(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QSGBatchRenderer::Node::sgNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('sgNode', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QSGBatchRenderer::Node::sgNode
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node6sgNode',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_parent.SET
+  def _setM_parent(self, value: Node) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_parent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Node, NoneType)):
+      raise TypeException('m_parent', value, Node, NoneType)
+    #  writes the data member Node * QSGBatchRenderer::Node::m_parent
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node8m_parent',
+        self._addressOf(value),
+    )
+
+  @m_child.SET
+  def _setM_child(self, value: Node) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_child'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Node, NoneType)):
+      raise TypeException('m_child', value, Node, NoneType)
+    #  writes the data member Node * QSGBatchRenderer::Node::m_child
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node7m_child', self._addressOf(value),
+    )
+
+  @m_next.SET
+  def _setM_next(self, value: Node) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Node, NoneType)):
+      raise TypeException('m_next', value, Node, NoneType)
+    #  writes the data member Node * QSGBatchRenderer::Node::m_next
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node6m_next', self._addressOf(value),
+    )
+
+  @m_prev.SET
+  def _setM_prev(self, value: Node) -> None:
+    """
+    Writes Qt's data member 'QSGBatchRenderer::Node *
+    QSGBatchRenderer::Node::m_prev'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Node, NoneType)):
+      raise TypeException('m_prev', value, Node, NoneType)
+    #  writes the data member Node * QSGBatchRenderer::Node::m_prev
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node6m_prev', self._addressOf(value),
+    )
+
+  @dirtyState.SET
+  def _setDirtyState(self, value: QSGNode.DirtyState) -> None:
+    """
+    Writes Qt's data member 'QSGNode::DirtyState
+    QSGBatchRenderer::Node::dirtyState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGNode.DirtyState):
+      raise TypeException('dirtyState', value, QSGNode.DirtyState)
+    #  writes the data member QSGNode::DirtyState
+    #      QSGBatchRenderer::Node::dirtyState
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node10dirtyState', value.value,
+    )
+
+  @isOpaque.SET
+  def _setIsOpaque(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGBatchRenderer::Node::isOpaque'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isOpaque', value, int)
+    #  writes the data member uint QSGBatchRenderer::Node::isOpaque
+    self.uglySide.call('ritual_set_16QSGBatchRenderer4Node8isOpaque', value)
+
+  @isBatchRoot.SET
+  def _setIsBatchRoot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGBatchRenderer::Node::isBatchRoot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isBatchRoot', value, int)
+    #  writes the data member uint QSGBatchRenderer::Node::isBatchRoot
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node11isBatchRoot', value,
+    )
+
+  @becameBatchRoot.SET
+  def _setBecameBatchRoot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGBatchRenderer::Node::becameBatchRoot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('becameBatchRoot', value, int)
+    #  writes the data member uint QSGBatchRenderer::Node::becameBatchRoot
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer4Node15becameBatchRoot', value,
+    )
+
   @overload(THIS)
   @overload(NoneType)
   def setParent(self, p: Optional[Node]) -> None:
@@ -310,9 +548,54 @@ class Node(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Node:
+    """
+    Gives a new QSGBatchRenderer::Node made by Qt's copy constructor: a C++
+    QSGBatchRenderer::Node of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Node(self)
+
+  def __deepcopy__(self, memo: dict) -> Node:
+    """As '__copy__': C++ copies a QSGBatchRenderer::Node whole."""
+    return Node(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGBatchRenderer::Node::Node()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-node.html#Node
+    """
+    #  QSGBatchRenderer::Node::Node()
+    self._noteCreation(Node, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer4NodeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Node) -> None:
+    """
+    Notes what was given, for Qt's 'QSGBatchRenderer::Node::Node(const
+    QSGBatchRenderer::Node &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgbatchrenderer-node.html#Node
+
+    Parameters
+    ----------
+
+    other : Node
+      Passed on as a value: Qt reads the C++ QSGBatchRenderer::Node, which
+      stays Python's own.
+    """
+    #  QSGBatchRenderer::Node::Node(const QSGBatchRenderer::Node &other)
+    self._noteCreation(Node, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer4NodeC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

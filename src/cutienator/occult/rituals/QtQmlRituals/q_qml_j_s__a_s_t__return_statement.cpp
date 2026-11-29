@@ -264,3 +264,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15ReturnStatement18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ReturnStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::ReturnStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST15ReturnStatement10expression(
+    QQmlJS::AST::ReturnStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::ReturnStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ReturnStatement10expression(
+    QQmlJS::AST::ReturnStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ReturnStatement::returnToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ReturnStatement11returnToken(
+    QQmlJS::AST::ReturnStatement *self) {
+  return &self->returnToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ReturnStatement::returnToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ReturnStatement11returnToken(
+    QQmlJS::AST::ReturnStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->returnToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ReturnStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ReturnStatement14semicolonToken(
+    QQmlJS::AST::ReturnStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ReturnStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ReturnStatement14semicolonToken(
+    QQmlJS::AST::ReturnStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

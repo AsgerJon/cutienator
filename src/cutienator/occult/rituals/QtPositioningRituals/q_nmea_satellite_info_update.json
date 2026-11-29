@@ -27,6 +27,38 @@
     "ritual_ZNK24QNmeaSatelliteInfoUpdate20calculateValidInViewEv": [
       "bool", "address"
     ],
-    "ritual_ZN24QNmeaSatelliteInfoUpdateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QNmeaSatelliteInfoUpdateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QNmeaSatelliteInfoUpdateC1Ev": ["address"],
+    "ritual_ZN24QNmeaSatelliteInfoUpdateC1ERKS_": ["address", "address"],
+    "ritual_get_24QNmeaSatelliteInfoUpdate24m_satellitesInViewParsed": [
+      "address", "address"
+    ],
+    "ritual_set_24QNmeaSatelliteInfoUpdate24m_satellitesInViewParsed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoUpdate13m_validInView": [
+      "bool", "address"
+    ],
+    "ritual_set_24QNmeaSatelliteInfoUpdate13m_validInView": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoUpdate12m_validInUse": [
+      "bool", "address"
+    ],
+    "ritual_set_24QNmeaSatelliteInfoUpdate12m_validInUse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoUpdate7m_fresh": ["bool", "address"],
+    "ritual_set_24QNmeaSatelliteInfoUpdate7m_fresh": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoUpdate3gsa": ["address", "address"],
+    "ritual_set_24QNmeaSatelliteInfoUpdate3gsa": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNmeaSatelliteInfoUpdate3gsv": ["address", "address"],
+    "ritual_set_24QNmeaSatelliteInfoUpdate3gsv": [
+      "nothing", "address", "address"
+    ]
   }
 }

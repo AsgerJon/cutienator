@@ -17,7 +17,7 @@ from ..occult import Rituals
 from . import Qt, QHash, QList, QMap, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QAbstractItemModelPrivate, QByteArray, QCollator, QDataStream
   from . import QMetaObject, QMimeData, QModelIndex, QModelRoleDataSpan
@@ -52,7 +52,7 @@ class QAbstractItemModel(QObject):
   -----------
 
   Every function of Qt's QAbstractItemModel that has a ritual and that Python
-  can call so far, 87 names in all: 'metaObject', 'tr', 'hasIndex', 'index',
+  can call so far, 88 names in all: 'metaObject', 'tr', 'hasIndex', 'index',
   'parent', 'sibling', 'rowCount', 'columnCount', 'hasChildren', 'data',
   'setData', 'headerData', 'setHeaderData', 'itemData', 'setItemData',
   'clearItemData', 'mimeTypes', 'mimeData', 'canDropMimeData',
@@ -61,20 +61,20 @@ class QAbstractItemModel(QObject):
   'moveColumns', 'insertRow', 'insertColumn', 'removeRow', 'removeColumn',
   'moveRow', 'moveColumn', 'fetchMore', 'canFetchMore', 'flags', 'sort',
   'buddy', 'match', 'span', 'roleNames', 'checkIndex', 'multiData',
-  'headerDataChanged', 'layoutChanged', 'layoutAboutToBeChanged',
-  'rowsAboutToBeInserted', 'rowsInserted', 'rowsAboutToBeRemoved',
-  'rowsRemoved', 'columnsAboutToBeInserted', 'columnsInserted',
-  'columnsAboutToBeRemoved', 'columnsRemoved', 'modelAboutToBeReset',
-  'modelReset', 'rowsAboutToBeMoved', 'rowsMoved', 'columnsAboutToBeMoved',
-  'columnsMoved', 'submit', 'revert', 'resetInternalData', 'createIndex',
-  'encodeData', 'decodeData', 'beginInsertRows', 'endInsertRows',
-  'beginRemoveRows', 'endRemoveRows', 'beginMoveRows', 'endMoveRows',
-  'beginInsertColumns', 'endInsertColumns', 'beginRemoveColumns',
-  'endRemoveColumns', 'beginMoveColumns', 'endMoveColumns',
-  'beginResetModel', 'endResetModel', 'changePersistentIndex',
-  'changePersistentIndexList', 'persistentIndexList', 'compareData',
-  'd_func', 'compareDataImpl'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'dataChanged', 'headerDataChanged', 'layoutChanged',
+  'layoutAboutToBeChanged', 'rowsAboutToBeInserted', 'rowsInserted',
+  'rowsAboutToBeRemoved', 'rowsRemoved', 'columnsAboutToBeInserted',
+  'columnsInserted', 'columnsAboutToBeRemoved', 'columnsRemoved',
+  'modelAboutToBeReset', 'modelReset', 'rowsAboutToBeMoved', 'rowsMoved',
+  'columnsAboutToBeMoved', 'columnsMoved', 'submit', 'revert',
+  'resetInternalData', 'createIndex', 'encodeData', 'decodeData',
+  'beginInsertRows', 'endInsertRows', 'beginRemoveRows', 'endRemoveRows',
+  'beginMoveRows', 'endMoveRows', 'beginInsertColumns', 'endInsertColumns',
+  'beginRemoveColumns', 'endRemoveColumns', 'beginMoveColumns',
+  'endMoveColumns', 'beginResetModel', 'endResetModel',
+  'changePersistentIndex', 'changePersistentIndexList',
+  'persistentIndexList', 'compareData', 'd_func', 'compareDataImpl'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,9 +85,6 @@ class QAbstractItemModel(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractItemModel::~QAbstractItemModel()': the destructor: Python
     never removes a C++ QAbstractItemModel.
-  - Qt's 'void QAbstractItemModel::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': names
-    'QList<int>', which has no cute class yet.
   - Qt's 'QModelIndex QAbstractItemModel::createIndex(int row, int column,
     const void *data) const': names 'void', which has no cute class yet.
   - Qt's 'const QAbstractItemModelPrivate *QAbstractItemModel::d_func()
@@ -113,9 +110,6 @@ class QAbstractItemModel(QObject):
   - Qt tells when it has removed the C++ QAbstractItemModel. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QAbstractItemModel that has no cute function yet,
-    'dataChanged', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QAbstractItemModel, each a class in here as
@@ -2269,6 +2263,45 @@ class QAbstractItemModel(QObject):
         ritual, self._valueOf(index), self._valueOf(roleDataSpan),
     )
 
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QAbstractItemModel::dataChanged(const QModelIndex
+    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractitemmodel.html#dataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QAbstractItemModel::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN18QAbstractItemModel11dataChangedERK11QModelIndexS2_RK5QL'
+        'istIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
+
   @overload(Qt.Orientation, int, int)
   def headerDataChanged(
       self,
@@ -3360,19 +3393,6 @@ class QAbstractItemModel(QObject):
     address = self.uglySide.call('ritual_ZN18QAbstractItemModel6d_funcEv')
     from . import QAbstractItemModelPrivate
     return QAbstractItemModelPrivate._cuteAt(address)
-
-  @staticmethod
-  def dataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QAbstractItemModel::dataChanged(const QModelIndex &topLeft,
-    const QModelIndex &bottomRight, const QList<int> &roles)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractItemModel.dataChanged' has no cute function yet. Qt's "
-        "'void QAbstractItemModel::dataChanged(const QModelIndex &topLeft, "
-        "const QModelIndex &bottomRight, const QList<int> &roles)': names "
-        "'QList<int>', which has no cute class yet.")
 
 
 #  Qt's 'QList<QAbstractItemModel *>': the list of QAbstractItemModel, which

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,10 @@ class QQuickStatePrivate(QObjectPrivate):
 
   Every function of Qt's QQuickStatePrivate that has a ritual and that Python
   can call so far, 3 names in all: 'q_func', 'generateActionList',
-  'complete'. It can be made from Python, in 1 way; see '__init__'.
+  'complete'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickStatePrivate that Python can read are attributes, 10
+  in all: 'name', 'when', 'whenKnown', 'named', 'operations', 'revertList',
+  'reverting', 'extends', 'inState', 'group'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,8 +114,8 @@ class QQuickStatePrivate(QObjectPrivate):
 
     Every function of Qt's QQuickStatePrivate::OperationGuard that has a
     ritual and that Python can call so far, 1 name in all:
-    'objectDestroyedImpl'. None can be made from Python: one comes out of a
-    function of another class that gives one back.
+    'objectDestroyedImpl'. It can be made from Python, in 1 way; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -121,6 +127,10 @@ class QQuickStatePrivate(QObjectPrivate):
     - Qt's 'QQuickStatePrivate::OperationGuard::~OperationGuard()': the
       destructor: Python removes its C++ QQuickStatePrivate::OperationGuard
       by it, and has no other use for it.
+    - Qt's 'reads the data member QList<OperationGuard> *
+      QQuickStatePrivate::OperationGuard::list': gives
+      'QList<QQuickStatePrivate::OperationGuard>', which has no cute class
+      yet.
 
     What to expect
     --------------
@@ -135,9 +145,6 @@ class QQuickStatePrivate(QObjectPrivate):
     - A function giving a QQuickStatePrivate::OperationGuard back gives a
       copy the ritual made for Python, in a new cute
       QQuickStatePrivate::OperationGuard.
-    - Each name of Qt's QQuickStatePrivate::OperationGuard that has no cute
-      function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     #  The cute classes this class names and is not built on. Each waits
@@ -214,25 +221,47 @@ class QQuickStatePrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> OperationGuard:
+      """
+      Gives a new QQuickStatePrivate::OperationGuard made by Qt's copy
+      constructor: a C++ QQuickStatePrivate::OperationGuard of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickStatePrivate.OperationGuard(self)
+
+    def __deepcopy__(self, memo: dict) -> OperationGuard:
+      """As '__copy__': C++ copies a QQuickStatePrivate::OperationGuard whole."""
+      return QQuickStatePrivate.OperationGuard(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QQuickStatePrivate.OperationGuard) -> None:
       """
-      Qt's 'QQuickStatePrivate::OperationGuard::OperationGuard(QObject *obj,
-      QList<OperationGuard> *l)': names
-      'QList<QQuickStatePrivate::OperationGuard>', which has no cute class
-      yet.
+      Notes what was given, for Qt's
+      'QQuickStatePrivate::OperationGuard::OperationGuard(const
+      QQuickStatePrivate::OperationGuard &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickstateprivate-operationguard.html
+
+      Parameters
+      ----------
+
+      other : QQuickStatePrivate.OperationGuard
+        Passed on as a value: Qt reads the C++
+        QQuickStatePrivate::OperationGuard, which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QQuickStatePrivate.OperationGuard.__init__' has no cute "
-          "function yet. Qt's "
-          "'QQuickStatePrivate::OperationGuard::OperationGuard(QObject "
-          "*obj, QList<OperationGuard> *l)': names "
-          "'QList<QQuickStatePrivate::OperationGuard>', which has no cute "
-          "class yet.")
+      #  QQuickStatePrivate::OperationGuard::OperationGuard(const
+      #      QQuickStatePrivate::OperationGuard &other)
+      self._noteCreation(
+          QQuickStatePrivate.OperationGuard, lambda: Rituals.call(
+              'ritual_ZN18QQuickStatePrivate14OperationGuardC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +283,19 @@ class QQuickStatePrivate(QObjectPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQuickStatePrivate::OperationGuard>': the list of
+  #  QQuickStatePrivate::OperationGuard, which 'QList[OperationGuard]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QQuickStatePrivate::OperationGuard.
+  QList.createKind(
+      OperationGuard, 'value',
+      make='ritual_list_make_QQuickStatePrivate__OperationGuard',
+      add='ritual_list_add_QQuickStatePrivate__OperationGuard',
+      size='ritual_list_size_QQuickStatePrivate__OperationGuard',
+      at='ritual_list_at_QQuickStatePrivate__OperationGuard',
+      drop='ritual_list_drop_QQuickStatePrivate__OperationGuard',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,12 +313,129 @@ class QQuickStatePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStatePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  when = Field()
+  whenKnown = Field()
+  named = Field()
+  operations = Field()
+  revertList = Field()
+  reverting = Field()
+  extends = Field()
+  inState = Field()
+  group = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickStatePrivate::name'.
+    """
+    #  reads the data member QString QQuickStatePrivate::name
+    return self.uglySide.call('ritual_get_18QQuickStatePrivate4name')
+
+  @when.GET
+  def _getWhen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStatePrivate::when'.
+    """
+    #  reads the data member bool QQuickStatePrivate::when
+    return self.uglySide.call('ritual_get_18QQuickStatePrivate4when')
+
+  @whenKnown.GET
+  def _getWhenKnown(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStatePrivate::whenKnown'.
+    """
+    #  reads the data member bool QQuickStatePrivate::whenKnown
+    return self.uglySide.call('ritual_get_18QQuickStatePrivate9whenKnown')
+
+  @named.GET
+  def _getNamed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStatePrivate::named'.
+    """
+    #  reads the data member bool QQuickStatePrivate::named
+    return self.uglySide.call('ritual_get_18QQuickStatePrivate5named')
+
+  @operations.GET
+  def _getOperations(self) -> QList[OperationGuard]:
+    """
+    Reads Qt's data member 'QList<QQuickStatePrivate::OperationGuard>
+    QQuickStatePrivate::operations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStatePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<OperationGuard>
+    #      QQuickStatePrivate::operations
+    address = self.uglySide.call(
+        'ritual_get_18QQuickStatePrivate10operations',
+    )
+    return QList[QQuickStatePrivate.OperationGuard]._cuteInside(address, self)
+
+  @revertList.GET
+  def _getRevertList(self) -> QList[QQuickSimpleAction]:
+    """
+    Reads Qt's data member 'QQuickStatePrivate::SimpleActionList
+    QQuickStatePrivate::revertList' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStatePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member SimpleActionList QQuickStatePrivate::revertList
+    address = self.uglySide.call(
+        'ritual_get_18QQuickStatePrivate10revertList',
+    )
+    from . import QQuickSimpleAction
+    return QList[QQuickSimpleAction]._cuteInside(address, self)
+
+  @reverting.GET
+  def _getReverting(self) -> QList[QQuickRevertAction]:
+    """
+    Reads Qt's data member 'QList<QQuickRevertAction>
+    QQuickStatePrivate::reverting' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStatePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickRevertAction>
+    #      QQuickStatePrivate::reverting
+    address = self.uglySide.call('ritual_get_18QQuickStatePrivate9reverting')
+    from . import QQuickRevertAction
+    return QList[QQuickRevertAction]._cuteInside(address, self)
+
+  @extends.GET
+  def _getExtends(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickStatePrivate::extends'.
+    """
+    #  reads the data member QString QQuickStatePrivate::extends
+    return self.uglySide.call('ritual_get_18QQuickStatePrivate7extends')
+
+  @inState.GET
+  def _getInState(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStatePrivate::inState'.
+    """
+    #  reads the data member bool QQuickStatePrivate::inState
+    return self.uglySide.call('ritual_get_18QQuickStatePrivate7inState')
+
+  @group.GET
+  def _getGroup(self) -> Optional[QQuickStateGroup]:
+    """
+    Reads Qt's data member 'QQuickStateGroup * QQuickStatePrivate::group'.
+    """
+    #  reads the data member QQuickStateGroup * QQuickStatePrivate::group
+    address = self.uglySide.call('ritual_get_18QQuickStatePrivate5group')
+    from . import QQuickStateGroup
+    return QQuickStateGroup._cuteAt(address)
 
   def generateActionList(self) -> QList[QQuickStateAction]:
     """
@@ -303,6 +462,139 @@ class QQuickStatePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickStatePrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QQuickStatePrivate::name
+    self.uglySide.call('ritual_set_18QQuickStatePrivate4name', value)
+
+  @when.SET
+  def _setWhen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStatePrivate::when'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('when', value, bool)
+    #  writes the data member bool QQuickStatePrivate::when
+    self.uglySide.call('ritual_set_18QQuickStatePrivate4when', value)
+
+  @whenKnown.SET
+  def _setWhenKnown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStatePrivate::whenKnown'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('whenKnown', value, bool)
+    #  writes the data member bool QQuickStatePrivate::whenKnown
+    self.uglySide.call('ritual_set_18QQuickStatePrivate9whenKnown', value)
+
+  @named.SET
+  def _setNamed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStatePrivate::named'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('named', value, bool)
+    #  writes the data member bool QQuickStatePrivate::named
+    self.uglySide.call('ritual_set_18QQuickStatePrivate5named', value)
+
+  @operations.SET
+  def _setOperations(self, value: QList[OperationGuard]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickStatePrivate::OperationGuard>
+    QQuickStatePrivate::operations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickStatePrivate.OperationGuard](value)
+    if not isinstance(value, QList[QQuickStatePrivate.OperationGuard]):
+      raise TypeException(
+          'operations', value, QList[QQuickStatePrivate.OperationGuard])
+    #  writes the data member QList<OperationGuard>
+    #      QQuickStatePrivate::operations
+    self.uglySide.call(
+        'ritual_set_18QQuickStatePrivate10operations', self._valueOf(value),
+    )
+
+  @revertList.SET
+  def _setRevertList(self, value: QList[QQuickSimpleAction]) -> None:
+    """
+    Writes Qt's data member 'QQuickStatePrivate::SimpleActionList
+    QQuickStatePrivate::revertList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickSimpleAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickSimpleAction](value)
+    if not isinstance(value, QList[QQuickSimpleAction]):
+      raise TypeException('revertList', value, QList[QQuickSimpleAction])
+    #  writes the data member SimpleActionList QQuickStatePrivate::revertList
+    self.uglySide.call(
+        'ritual_set_18QQuickStatePrivate10revertList', self._valueOf(value),
+    )
+
+  @reverting.SET
+  def _setReverting(self, value: QList[QQuickRevertAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickRevertAction>
+    QQuickStatePrivate::reverting'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickRevertAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickRevertAction](value)
+    if not isinstance(value, QList[QQuickRevertAction]):
+      raise TypeException('reverting', value, QList[QQuickRevertAction])
+    #  writes the data member QList<QQuickRevertAction>
+    #      QQuickStatePrivate::reverting
+    self.uglySide.call(
+        'ritual_set_18QQuickStatePrivate9reverting', self._valueOf(value),
+    )
+
+  @extends.SET
+  def _setExtends(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickStatePrivate::extends'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('extends', value, str)
+    #  writes the data member QString QQuickStatePrivate::extends
+    self.uglySide.call('ritual_set_18QQuickStatePrivate7extends', value)
+
+  @inState.SET
+  def _setInState(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStatePrivate::inState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inState', value, bool)
+    #  writes the data member bool QQuickStatePrivate::inState
+    self.uglySide.call('ritual_set_18QQuickStatePrivate7inState', value)
+
+  @group.SET
+  def _setGroup(self, value: QQuickStateGroup) -> None:
+    """
+    Writes Qt's data member 'QQuickStateGroup * QQuickStatePrivate::group'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickStateGroup
+    if not isinstance(value, (QQuickStateGroup, NoneType)):
+      raise TypeException('group', value, QQuickStateGroup, NoneType)
+    #  writes the data member QQuickStateGroup * QQuickStatePrivate::group
+    self.uglySide.call(
+        'ritual_set_18QQuickStatePrivate5group', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,3 +50,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13DebugDrawPassD1Ev(DebugDrawPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRhiGraphicsPipelineState DebugDrawPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_13DebugDrawPass2ps(
+    DebugDrawPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState DebugDrawPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DebugDrawPass2ps(
+    DebugDrawPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}

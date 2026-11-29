@@ -216,3 +216,47 @@ extern "C" Q_DECL_EXPORT
 QLottieBase *ritual_own_ZNK12QLottieImage5cloneEv(const QLottieImage *self) {
   return self->QLottieImage::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QLottieImage::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_12QLottieImage5m_url(QLottieImage *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QLottieImage::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieImage5m_url(QLottieImage *self, const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QSizeF QLottieImage::m_size
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_12QLottieImage6m_size(QLottieImage *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSizeF QLottieImage::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieImage6m_size(
+    QLottieImage *self,
+    const QSizeF *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QImage QLottieImage::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_12QLottieImage7m_image(QLottieImage *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QLottieImage::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieImage7m_image(
+    QLottieImage *self,
+    const QImage *value) {
+  self->m_image = *value;
+}

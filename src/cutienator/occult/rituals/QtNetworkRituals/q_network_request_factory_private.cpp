@@ -98,3 +98,173 @@ void ritual_ZN29QNetworkRequestFactoryPrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#include <QtNetwork/qhttpheaders.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qurlquery.h>
+
+//  QNetworkRequestFactoryPrivate::QNetworkRequestFactoryPrivate(const
+//      QNetworkRequestFactoryPrivate &other)
+extern "C" Q_DECL_EXPORT
+QNetworkRequestFactoryPrivate *ritual_ZN29QNetworkRequestFactoryPrivateC1ERKS_(
+    const QNetworkRequestFactoryPrivate *other) {
+  return new QNetworkRequestFactoryPrivate(*other);
+}
+
+#if QT_CONFIG(ssl)
+//  reads the data member QSslConfiguration
+//      QNetworkRequestFactoryPrivate::sslConfig
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_29QNetworkRequestFactoryPrivate9sslConfig(
+    QNetworkRequestFactoryPrivate *self) {
+  return &self->sslConfig;
+}
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+//  writes the data member QSslConfiguration
+//      QNetworkRequestFactoryPrivate::sslConfig
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate9sslConfig(
+    QNetworkRequestFactoryPrivate *self,
+    const QSslConfiguration *value) {
+  self->sslConfig = *value;
+}
+#endif  // QT_CONFIG(ssl)
+
+//  reads the data member QUrl QNetworkRequestFactoryPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_29QNetworkRequestFactoryPrivate7baseUrl(
+    QNetworkRequestFactoryPrivate *self) {
+  return &self->baseUrl;
+}
+
+//  writes the data member QUrl QNetworkRequestFactoryPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate7baseUrl(
+    QNetworkRequestFactoryPrivate *self,
+    const QUrl *value) {
+  self->baseUrl = *value;
+}
+
+//  reads the data member QHttpHeaders QNetworkRequestFactoryPrivate::headers
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_29QNetworkRequestFactoryPrivate7headers(
+    QNetworkRequestFactoryPrivate *self) {
+  return &self->headers;
+}
+
+//  writes the data member QHttpHeaders
+//      QNetworkRequestFactoryPrivate::headers
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate7headers(
+    QNetworkRequestFactoryPrivate *self,
+    const QHttpHeaders *value) {
+  self->headers = *value;
+}
+
+//  reads the data member QByteArray
+//      QNetworkRequestFactoryPrivate::bearerToken
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_29QNetworkRequestFactoryPrivate11bearerToken(
+    QNetworkRequestFactoryPrivate *self) {
+  return &self->bearerToken;
+}
+
+//  writes the data member QByteArray
+//      QNetworkRequestFactoryPrivate::bearerToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate11bearerToken(
+    QNetworkRequestFactoryPrivate *self,
+    const QByteArray *value) {
+  self->bearerToken = *value;
+}
+
+//  reads the data member QString QNetworkRequestFactoryPrivate::userName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QNetworkRequestFactoryPrivate8userName(
+    QNetworkRequestFactoryPrivate *self) {
+  return new QString(self->userName);
+}
+
+//  writes the data member QString QNetworkRequestFactoryPrivate::userName
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate8userName(
+    QNetworkRequestFactoryPrivate *self,
+    const QString *value) {
+  self->userName = *value;
+}
+
+//  reads the data member QString QNetworkRequestFactoryPrivate::password
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QNetworkRequestFactoryPrivate8password(
+    QNetworkRequestFactoryPrivate *self) {
+  return new QString(self->password);
+}
+
+//  writes the data member QString QNetworkRequestFactoryPrivate::password
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate8password(
+    QNetworkRequestFactoryPrivate *self,
+    const QString *value) {
+  self->password = *value;
+}
+
+//  reads the data member QUrlQuery
+//      QNetworkRequestFactoryPrivate::queryParameters
+extern "C" Q_DECL_EXPORT
+QUrlQuery *ritual_get_29QNetworkRequestFactoryPrivate15queryParameters(
+    QNetworkRequestFactoryPrivate *self) {
+  return &self->queryParameters;
+}
+
+//  writes the data member QUrlQuery
+//      QNetworkRequestFactoryPrivate::queryParameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate15queryParameters(
+    QNetworkRequestFactoryPrivate *self,
+    const QUrlQuery *value) {
+  self->queryParameters = *value;
+}
+
+//  reads the data member QNetworkRequest::Priority
+//      QNetworkRequestFactoryPrivate::priority
+extern "C" Q_DECL_EXPORT
+QNetworkRequest::Priority ritual_get_29QNetworkRequestFactoryPrivate8priority(
+    QNetworkRequestFactoryPrivate *self) {
+  return self->priority;
+}
+
+//  writes the data member QNetworkRequest::Priority
+//      QNetworkRequestFactoryPrivate::priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate8priority(
+    QNetworkRequestFactoryPrivate *self,
+    QNetworkRequest::Priority value) {
+  self->priority = value;
+}
+
+//  reads the data member std::chrono::milliseconds
+//      QNetworkRequestFactoryPrivate::transferTimeout
+extern "C" Q_DECL_EXPORT
+long long ritual_get_29QNetworkRequestFactoryPrivate15transferTimeout(
+    QNetworkRequestFactoryPrivate *self) {
+  return static_cast<long long>(self->transferTimeout.count());
+}
+
+//  writes the data member std::chrono::milliseconds
+//      QNetworkRequestFactoryPrivate::transferTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QNetworkRequestFactoryPrivate15transferTimeout(
+    QNetworkRequestFactoryPrivate *self,
+    long long value) {
+  self->transferTimeout = std::chrono::milliseconds(value);
+}
+
+#endif  // QT_CONFIG(http)

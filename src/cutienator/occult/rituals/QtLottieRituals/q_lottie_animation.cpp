@@ -1229,3 +1229,301 @@ int ritual_own_ZN16QLottieAnimation5parseERK10QByteArray(
   return static_cast<OwnQLottieAnimation *>(self)->OwnQLottieAnimation::parse(
       *jsonSource);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QBatchRenderer *
+//      QLottieAnimation::m_frameRenderThread
+extern "C" Q_DECL_EXPORT
+QBatchRenderer *ritual_get_16QLottieAnimation19m_frameRenderThread(
+    QLottieAnimation *self) {
+  return self->m_frameRenderThread;
+}
+
+//  writes the data member QBatchRenderer *
+//      QLottieAnimation::m_frameRenderThread
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation19m_frameRenderThread(
+    QLottieAnimation *self,
+    QBatchRenderer *value) {
+  self->m_frameRenderThread = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QLottieAnimation::m_waitForFrameConn
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_16QLottieAnimation18m_waitForFrameConn(
+    QLottieAnimation *self) {
+  return &self->m_waitForFrameConn;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QLottieAnimation::m_waitForFrameConn
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation18m_waitForFrameConn(
+    QLottieAnimation *self,
+    const QMetaObject::Connection *value) {
+  self->m_waitForFrameConn = *value;
+}
+
+//  reads the data member Status QLottieAnimation::m_status
+extern "C" Q_DECL_EXPORT
+QLottieAnimation::Status ritual_get_16QLottieAnimation8m_status(
+    QLottieAnimation *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QLottieAnimation::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation8m_status(
+    QLottieAnimation *self,
+    QLottieAnimation::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QVersionNumber QLottieAnimation::m_version
+extern "C" Q_DECL_EXPORT
+QVersionNumber *ritual_get_16QLottieAnimation9m_version(
+    QLottieAnimation *self) {
+  return &self->m_version;
+}
+
+//  writes the data member QVersionNumber QLottieAnimation::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation9m_version(
+    QLottieAnimation *self,
+    const QVersionNumber *value) {
+  self->m_version = *value;
+}
+
+//  reads the data member int QLottieAnimation::m_startFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation12m_startFrame(QLottieAnimation *self) {
+  return self->m_startFrame;
+}
+
+//  writes the data member int QLottieAnimation::m_startFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation12m_startFrame(
+    QLottieAnimation *self,
+    int value) {
+  self->m_startFrame = value;
+}
+
+//  reads the data member int QLottieAnimation::m_endFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation10m_endFrame(QLottieAnimation *self) {
+  return self->m_endFrame;
+}
+
+//  writes the data member int QLottieAnimation::m_endFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation10m_endFrame(
+    QLottieAnimation *self,
+    int value) {
+  self->m_endFrame = value;
+}
+
+//  reads the data member int QLottieAnimation::m_currentFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation14m_currentFrame(QLottieAnimation *self) {
+  return self->m_currentFrame;
+}
+
+//  writes the data member int QLottieAnimation::m_currentFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation14m_currentFrame(
+    QLottieAnimation *self,
+    int value) {
+  self->m_currentFrame = value;
+}
+
+//  reads the data member int QLottieAnimation::m_currentPaintedFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation21m_currentPaintedFrame(
+    QLottieAnimation *self) {
+  return self->m_currentPaintedFrame;
+}
+
+//  writes the data member int QLottieAnimation::m_currentPaintedFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation21m_currentPaintedFrame(
+    QLottieAnimation *self,
+    int value) {
+  self->m_currentPaintedFrame = value;
+}
+
+//  reads the data member int QLottieAnimation::m_frameRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation11m_frameRate(QLottieAnimation *self) {
+  return self->m_frameRate;
+}
+
+//  writes the data member int QLottieAnimation::m_frameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation11m_frameRate(
+    QLottieAnimation *self,
+    int value) {
+  self->m_frameRate = value;
+}
+
+//  reads the data member int QLottieAnimation::m_animFrameRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation15m_animFrameRate(QLottieAnimation *self) {
+  return self->m_animFrameRate;
+}
+
+//  writes the data member int QLottieAnimation::m_animFrameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation15m_animFrameRate(
+    QLottieAnimation *self,
+    int value) {
+  self->m_animFrameRate = value;
+}
+
+//  reads the data member qreal QLottieAnimation::m_animWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QLottieAnimation11m_animWidth(QLottieAnimation *self) {
+  return self->m_animWidth;
+}
+
+//  writes the data member qreal QLottieAnimation::m_animWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation11m_animWidth(
+    QLottieAnimation *self,
+    qreal value) {
+  self->m_animWidth = value;
+}
+
+//  reads the data member qreal QLottieAnimation::m_animHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QLottieAnimation12m_animHeight(QLottieAnimation *self) {
+  return self->m_animHeight;
+}
+
+//  writes the data member qreal QLottieAnimation::m_animHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation12m_animHeight(
+    QLottieAnimation *self,
+    qreal value) {
+  self->m_animHeight = value;
+}
+
+//  reads the data member QUrl QLottieAnimation::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_16QLottieAnimation8m_source(QLottieAnimation *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QLottieAnimation::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation8m_source(
+    QLottieAnimation *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QTimer * QLottieAnimation::m_frameAdvance
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_16QLottieAnimation14m_frameAdvance(
+    QLottieAnimation *self) {
+  return self->m_frameAdvance;
+}
+
+//  writes the data member QTimer * QLottieAnimation::m_frameAdvance
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation14m_frameAdvance(
+    QLottieAnimation *self,
+    QTimer *value) {
+  self->m_frameAdvance = value;
+}
+
+//  reads the data member Quality QLottieAnimation::m_quality
+extern "C" Q_DECL_EXPORT
+QLottieAnimation::Quality ritual_get_16QLottieAnimation9m_quality(
+    QLottieAnimation *self) {
+  return self->m_quality;
+}
+
+//  writes the data member Quality QLottieAnimation::m_quality
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation9m_quality(
+    QLottieAnimation *self,
+    QLottieAnimation::Quality value) {
+  self->m_quality = value;
+}
+
+//  reads the data member bool QLottieAnimation::m_autoPlay
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QLottieAnimation10m_autoPlay(QLottieAnimation *self) {
+  return self->m_autoPlay;
+}
+
+//  writes the data member bool QLottieAnimation::m_autoPlay
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation10m_autoPlay(
+    QLottieAnimation *self,
+    bool value) {
+  self->m_autoPlay = value;
+}
+
+//  reads the data member int QLottieAnimation::m_loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation7m_loops(QLottieAnimation *self) {
+  return self->m_loops;
+}
+
+//  writes the data member int QLottieAnimation::m_loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation7m_loops(
+    QLottieAnimation *self,
+    int value) {
+  self->m_loops = value;
+}
+
+//  reads the data member int QLottieAnimation::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation13m_currentLoop(QLottieAnimation *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int QLottieAnimation::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation13m_currentLoop(
+    QLottieAnimation *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member int QLottieAnimation::m_direction
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLottieAnimation11m_direction(QLottieAnimation *self) {
+  return self->m_direction;
+}
+
+//  writes the data member int QLottieAnimation::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation11m_direction(
+    QLottieAnimation *self,
+    int value) {
+  self->m_direction = value;
+}
+
+//  reads the data member QByteArray QLottieAnimation::m_jsonSource
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QLottieAnimation12m_jsonSource(
+    QLottieAnimation *self) {
+  return &self->m_jsonSource;
+}
+
+//  writes the data member QByteArray QLottieAnimation::m_jsonSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLottieAnimation12m_jsonSource(
+    QLottieAnimation *self,
+    const QByteArray *value) {
+  self->m_jsonSource = *value;
+}

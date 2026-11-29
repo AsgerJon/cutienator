@@ -43,6 +43,35 @@
     "ritual_ZNK3QV48Function16isClosureWrapperEv": ["bool", "address"],
     "ritual_ZNK3QV48Function14sourceLocationEv": ["address", "address"],
     "ritual_ZNK3QV48Function14nestedFunctionEv": ["address", "address"],
-    "ritual_ZNK3QV48Function10isJittableEv": ["bool", "address"]
+    "ritual_ZNK3QV48Function10isJittableEv": ["bool", "address"],
+    "ritual_get_3QV48Function16compiledFunction": ["address", "address"],
+    "ritual_set_3QV48Function16compiledFunction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Function8codeData": ["chars", "address"],
+    "ritual_set_3QV48Function8codeData": ["nothing", "address", "chars"],
+    "ritual_get_3QV48Function7codeRef": ["address", "address"],
+    "ritual_set_3QV48Function7codeRef": ["nothing", "address", "address"],
+    "ritual_get_3QV48Function20interpreterCallCount": ["int", "address"],
+    "ritual_set_3QV48Function20interpreterCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Function8nFormals": ["unsigned short", "address"],
+    "ritual_set_3QV48Function8nFormals": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV48Function4kind": ["unsigned char", "address"],
+    "ritual_set_3QV48Function4kind": ["nothing", "address", "unsigned char"],
+    "ritual_get_3QV48Function26detectedInjectedParameters": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Function26detectedInjectedParameters": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QV4__Function_ptr": ["address"],
+    "ritual_list_add_QV4__Function_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QV4__Function_ptr": ["long long", "address"],
+    "ritual_list_at_QV4__Function_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QV4__Function_ptr": ["nothing", "address"]
   }
 }

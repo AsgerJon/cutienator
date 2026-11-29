@@ -61,6 +61,30 @@
     ],
     "ritual_own_ZNK25QSGCompressedAtlasTexture7Texture16removedFromAtlasEP23QRhiResourceUpdateBatch": [
       "address", "address", "address"
+    ],
+    "ritual_get_25QSGCompressedAtlasTexture7Texture21m_texture_coords_rect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGCompressedAtlasTexture7Texture21m_texture_coords_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGCompressedAtlasTexture7Texture18m_nonatlas_texture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGCompressedAtlasTexture7Texture18m_nonatlas_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGCompressedAtlasTexture7Texture6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGCompressedAtlasTexture7Texture6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGCompressedAtlasTexture7Texture6m_size": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGCompressedAtlasTexture7Texture6m_size": [
+      "nothing", "address", "address"
     ]
   }
 }

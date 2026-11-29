@@ -146,6 +146,17 @@ class QOpcUaXValue(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaXValue:
+    """
+    Gives a new QOpcUaXValue made by Qt's copy constructor: a C++
+    QOpcUaXValue of its own, which Python owns, holding what this one holds.
+    """
+    return QOpcUaXValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaXValue:
+    """As '__copy__': C++ copies a QOpcUaXValue whole."""
+    return QOpcUaXValue(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaXValue) -> bool:
     """

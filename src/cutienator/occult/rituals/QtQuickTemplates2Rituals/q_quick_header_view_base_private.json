@@ -79,6 +79,18 @@
     ],
     "ritual_drop_QQuickHeaderViewBasePrivate__QPointer_QQuickItem": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQuickHeaderViewBasePrivate20m_modelExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickHeaderViewBasePrivate20m_modelExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickHeaderViewBasePrivate10m_textRole": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickHeaderViewBasePrivate10m_textRole": [
+      "nothing", "address", "text"
     ]
   }
 }

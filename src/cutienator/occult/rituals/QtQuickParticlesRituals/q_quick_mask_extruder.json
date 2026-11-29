@@ -43,6 +43,26 @@
     ],
     "ritual_own_ZN18QQuickMaskExtruder8containsERK6QRectFRK7QPointF": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_18QQuickMaskExtruder8m_source": ["address", "address"],
+    "ritual_set_18QQuickMaskExtruder8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickMaskExtruder11m_lastWidth": ["int", "address"],
+    "ritual_set_18QQuickMaskExtruder11m_lastWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickMaskExtruder12m_lastHeight": ["int", "address"],
+    "ritual_set_18QQuickMaskExtruder12m_lastHeight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickMaskExtruder5m_img": ["address", "address"],
+    "ritual_set_18QQuickMaskExtruder5m_img": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickMaskExtruder6m_mask": ["address", "address"],
+    "ritual_set_18QQuickMaskExtruder6m_mask": [
+      "nothing", "address", "address"
     ]
   }
 }

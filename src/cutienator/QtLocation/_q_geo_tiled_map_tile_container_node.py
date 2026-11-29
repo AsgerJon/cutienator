@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtQuick import QSGTransformNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,9 +51,8 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
   -----------
 
   Every function of Qt's QGeoTiledMapTileContainerNode that has a ritual and
-  that Python can call so far, 1 name in all: 'addChild'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 1 name in all: 'addChild'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -111,6 +111,21 @@ class QGeoTiledMapTileContainerNode(QSGTransformNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoTiledMapTileContainerNode::QGeoTiledMapTileContainerNode()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmaptilecontainernode.html
+    """
+    #  QGeoTiledMapTileContainerNode::QGeoTiledMapTileContainerNode()
+    self._noteCreation(QGeoTiledMapTileContainerNode, lambda: Rituals.call(
+        'ritual_ZN29QGeoTiledMapTileContainerNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

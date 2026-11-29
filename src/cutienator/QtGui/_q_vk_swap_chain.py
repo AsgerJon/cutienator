@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from . import QRhiSwapChain
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -26,6 +30,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QSize
   from . import QRhiCommandBuffer, QRhiRenderPassDescriptor, QRhiRenderTarget
   from . import QRhiSwapChainHdrInfo
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QVkSwapChain(QRhiSwapChain):
@@ -44,13 +52,28 @@ class QVkSwapChain(QRhiSwapChain):
   'currentFrameRenderTarget', 'surfacePixelSize', 'isFormatSupported',
   'hdrInfo', 'newCompatibleRenderPassDescriptor', 'createOrResize'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QVkSwapChain that Python can read
+  are attributes, 8 in all: 'window', 'pixelSize', 'supportsReadback',
+  'stereo', 'bufferCount', 'ds', 'currentImageIndex', 'frameCount'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkSwapChain::~QVkSwapChain()': the destructor: Python never
     removes a C++ QVkSwapChain.
+  - Qt's 'reads the data member VkSwapchainKHR QVkSwapChain::sc': gives
+    'VkSwapchainKHR', which has no cute class yet.
+  - Qt's 'reads the data member VkSurfaceKHR QVkSwapChain::surface': gives
+    'VkSurfaceKHR', which has no cute class yet.
+  - Qt's 'reads the data member VkSurfaceKHR
+    QVkSwapChain::lastConnectedSurface': gives 'VkSurfaceKHR', which has no
+    cute class yet.
+  - Qt's 'reads the data member VkDeviceMemory QVkSwapChain::msaaImageMem':
+    gives 'VkDeviceMemory', which has no cute class yet.
+  - Qt's 'reads the data member VkImageView
+    QVkSwapChain::shadingRateMapView': gives 'VkImageView', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -91,9 +114,11 @@ class QVkSwapChain(QRhiSwapChain):
     What exists
     -----------
 
-    No function of Qt's QVkSwapChain::FrameResources yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QVkSwapChain::FrameResources yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVkSwapChain::FrameResources that Python can read are attributes, 4 in
+    all: 'imageAcquired', 'imageSemWaitable', 'cmdFenceWaitable',
+    'timestampQueryIndex'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -101,6 +126,15 @@ class QVkSwapChain(QRhiSwapChain):
     - Qt's 'QVkSwapChain::FrameResources::~FrameResources()': the destructor:
       Python removes its C++ QVkSwapChain::FrameResources by it, and has no
       other use for it.
+    - Qt's 'reads the data member VkSemaphore
+      QVkSwapChain::FrameResources::imageSem': gives 'VkSemaphore', which has
+      no cute class yet.
+    - Qt's 'reads the data member VkFence
+      QVkSwapChain::FrameResources::cmdFence': gives 'VkFence', which has no
+      cute class yet.
+    - Qt's 'reads the data member VkCommandBuffer
+      QVkSwapChain::FrameResources::cmdBuf': gives 'VkCommandBuffer', which
+      has no cute class yet.
 
     What to expect
     --------------
@@ -138,6 +172,16 @@ class QVkSwapChain(QRhiSwapChain):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVkSwapChain::FrameResources, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    imageAcquired = Field()
+    imageSemWaitable = Field()
+    cmdFenceWaitable = Field()
+    timestampQueryIndex = Field()
 
     #  Virtual Variables
 
@@ -145,9 +189,120 @@ class QVkSwapChain(QRhiSwapChain):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @imageAcquired.GET
+    def _getImageAcquired(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QVkSwapChain::FrameResources::imageAcquired'.
+      """
+      #  reads the data member bool
+      #      QVkSwapChain::FrameResources::imageAcquired
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources13imageAcquired',
+      )
+
+    @imageSemWaitable.GET
+    def _getImageSemWaitable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QVkSwapChain::FrameResources::imageSemWaitable'.
+      """
+      #  reads the data member bool
+      #      QVkSwapChain::FrameResources::imageSemWaitable
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources16imageSemWaitable',
+      )
+
+    @cmdFenceWaitable.GET
+    def _getCmdFenceWaitable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QVkSwapChain::FrameResources::cmdFenceWaitable'.
+      """
+      #  reads the data member bool
+      #      QVkSwapChain::FrameResources::cmdFenceWaitable
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources16cmdFenceWaitable',
+      )
+
+    @timestampQueryIndex.GET
+    def _getTimestampQueryIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QVkSwapChain::FrameResources::timestampQueryIndex'.
+      """
+      #  reads the data member int
+      #      QVkSwapChain::FrameResources::timestampQueryIndex
+      return self.uglySide.call(
+          'ritual_get_12QVkSwapChain14FrameResources19timestampQueryIndex',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @imageAcquired.SET
+    def _setImageAcquired(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QVkSwapChain::FrameResources::imageAcquired'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('imageAcquired', value, bool)
+      #  writes the data member bool
+      #      QVkSwapChain::FrameResources::imageAcquired
+      self.uglySide.call(
+          'ritual_set_12QVkSwapChain14FrameResources13imageAcquired', value,
+      )
+
+    @imageSemWaitable.SET
+    def _setImageSemWaitable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QVkSwapChain::FrameResources::imageSemWaitable'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('imageSemWaitable', value, bool)
+      #  writes the data member bool
+      #      QVkSwapChain::FrameResources::imageSemWaitable
+      self.uglySide.call(
+          'ritual_set_12QVkSwapChain14FrameResources16imageSemWaitable',
+          value,
+      )
+
+    @cmdFenceWaitable.SET
+    def _setCmdFenceWaitable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QVkSwapChain::FrameResources::cmdFenceWaitable'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('cmdFenceWaitable', value, bool)
+      #  writes the data member bool
+      #      QVkSwapChain::FrameResources::cmdFenceWaitable
+      self.uglySide.call(
+          'ritual_set_12QVkSwapChain14FrameResources16cmdFenceWaitable',
+          value,
+      )
+
+    @timestampQueryIndex.SET
+    def _setTimestampQueryIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QVkSwapChain::FrameResources::timestampQueryIndex'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timestampQueryIndex', value, int)
+      #  writes the data member int
+      #      QVkSwapChain::FrameResources::timestampQueryIndex
+      self.uglySide.call(
+          'ritual_set_12QVkSwapChain14FrameResources19timestampQueryIndex',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,9 +312,61 @@ class QVkSwapChain(QRhiSwapChain):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> FrameResources:
+      """
+      Gives a new QVkSwapChain::FrameResources made by Qt's copy constructor:
+      a C++ QVkSwapChain::FrameResources of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QVkSwapChain.FrameResources(self)
+
+    def __deepcopy__(self, memo: dict) -> FrameResources:
+      """As '__copy__': C++ copies a QVkSwapChain::FrameResources whole."""
+      return QVkSwapChain.FrameResources(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkSwapChain::FrameResources::FrameResources()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkswapchain-frameresources.html#FrameResources
+      """
+      #  QVkSwapChain::FrameResources::FrameResources()
+      self._noteCreation(QVkSwapChain.FrameResources, lambda: Rituals.call(
+          'ritual_ZN12QVkSwapChain14FrameResourcesC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVkSwapChain.FrameResources) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkSwapChain::FrameResources::FrameResources(const
+      QVkSwapChain::FrameResources &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkswapchain-frameresources.html#FrameResources
+
+      Parameters
+      ----------
+
+      other : QVkSwapChain.FrameResources
+        Passed on as a value: Qt reads the C++ QVkSwapChain::FrameResources,
+        which stays Python's own.
+      """
+      #  QVkSwapChain::FrameResources::FrameResources(const
+      #      QVkSwapChain::FrameResources &other)
+      self._noteCreation(QVkSwapChain.FrameResources, lambda: Rituals.call(
+          'ritual_ZN12QVkSwapChain14FrameResourcesC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,9 +401,10 @@ class QVkSwapChain(QRhiSwapChain):
     What exists
     -----------
 
-    No function of Qt's QVkSwapChain::ImageResources yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QVkSwapChain::ImageResources yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVkSwapChain::ImageResources that Python can read are attributes, 1 in
+    all: 'lastUse'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -204,6 +412,24 @@ class QVkSwapChain(QRhiSwapChain):
     - Qt's 'QVkSwapChain::ImageResources::~ImageResources()': the destructor:
       Python removes its C++ QVkSwapChain::ImageResources by it, and has no
       other use for it.
+    - Qt's 'reads the data member VkImage
+      QVkSwapChain::ImageResources::image': gives 'VkImage', which has no
+      cute class yet.
+    - Qt's 'reads the data member VkImageView
+      QVkSwapChain::ImageResources::imageView': gives 'VkImageView', which
+      has no cute class yet.
+    - Qt's 'reads the data member VkFramebuffer
+      QVkSwapChain::ImageResources::fb': gives 'VkFramebuffer', which has no
+      cute class yet.
+    - Qt's 'reads the data member VkImage
+      QVkSwapChain::ImageResources::msaaImage': gives 'VkImage', which has no
+      cute class yet.
+    - Qt's 'reads the data member VkImageView
+      QVkSwapChain::ImageResources::msaaImageView': gives 'VkImageView',
+      which has no cute class yet.
+    - Qt's 'reads the data member VkSemaphore
+      QVkSwapChain::ImageResources::drawSem': gives 'VkSemaphore', which has
+      no cute class yet.
 
     What to expect
     --------------
@@ -255,6 +481,13 @@ class QVkSwapChain(QRhiSwapChain):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVkSwapChain::ImageResources, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lastUse = Field()
 
     #  Virtual Variables
 
@@ -262,9 +495,35 @@ class QVkSwapChain(QRhiSwapChain):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lastUse.GET
+    def _getLastUse(self) -> LastUse:
+      """
+      Reads Qt's data member 'QVkSwapChain::ImageResources::LastUse
+      QVkSwapChain::ImageResources::lastUse'.
+      """
+      #  reads the data member LastUse QVkSwapChain::ImageResources::lastUse
+      return QVkSwapChain.ImageResources.LastUse(self.uglySide.call(
+          'ritual_get_12QVkSwapChain14ImageResources7lastUse',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lastUse.SET
+    def _setLastUse(self, value: LastUse) -> None:
+      """
+      Writes Qt's data member 'QVkSwapChain::ImageResources::LastUse
+      QVkSwapChain::ImageResources::lastUse'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QVkSwapChain.ImageResources.LastUse):
+        raise TypeException(
+            'lastUse', value, QVkSwapChain.ImageResources.LastUse)
+      #  writes the data member LastUse QVkSwapChain::ImageResources::lastUse
+      self.uglySide.call(
+          'ritual_set_12QVkSwapChain14ImageResources7lastUse', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,9 +533,61 @@ class QVkSwapChain(QRhiSwapChain):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ImageResources:
+      """
+      Gives a new QVkSwapChain::ImageResources made by Qt's copy constructor:
+      a C++ QVkSwapChain::ImageResources of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QVkSwapChain.ImageResources(self)
+
+    def __deepcopy__(self, memo: dict) -> ImageResources:
+      """As '__copy__': C++ copies a QVkSwapChain::ImageResources whole."""
+      return QVkSwapChain.ImageResources(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkSwapChain::ImageResources::ImageResources()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkswapchain-imageresources.html#ImageResources
+      """
+      #  QVkSwapChain::ImageResources::ImageResources()
+      self._noteCreation(QVkSwapChain.ImageResources, lambda: Rituals.call(
+          'ritual_ZN12QVkSwapChain14ImageResourcesC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVkSwapChain.ImageResources) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkSwapChain::ImageResources::ImageResources(const
+      QVkSwapChain::ImageResources &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkswapchain-imageresources.html#ImageResources
+
+      Parameters
+      ----------
+
+      other : QVkSwapChain.ImageResources
+        Passed on as a value: Qt reads the C++ QVkSwapChain::ImageResources,
+        which stays Python's own.
+      """
+      #  QVkSwapChain::ImageResources::ImageResources(const
+      #      QVkSwapChain::ImageResources &other)
+      self._noteCreation(QVkSwapChain.ImageResources, lambda: Rituals.call(
+          'ritual_ZN12QVkSwapChain14ImageResourcesC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,6 +631,19 @@ class QVkSwapChain(QRhiSwapChain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkSwapChain, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  window = Field()
+  pixelSize = Field()
+  supportsReadback = Field()
+  stereo = Field()
+  bufferCount = Field()
+  ds = Field()
+  currentImageIndex = Field()
+  frameCount = Field()
 
   #  Virtual Variables
 
@@ -327,9 +651,178 @@ class QVkSwapChain(QRhiSwapChain):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @window.GET
+  def _getWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QVkSwapChain::window'.
+    """
+    #  reads the data member QWindow * QVkSwapChain::window
+    address = self.uglySide.call('ritual_get_12QVkSwapChain6window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @pixelSize.GET
+  def _getPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QVkSwapChain::pixelSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QVkSwapChain. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QVkSwapChain::pixelSize
+    address = self.uglySide.call('ritual_get_12QVkSwapChain9pixelSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @supportsReadback.GET
+  def _getSupportsReadback(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVkSwapChain::supportsReadback'.
+    """
+    #  reads the data member bool QVkSwapChain::supportsReadback
+    return self.uglySide.call('ritual_get_12QVkSwapChain16supportsReadback')
+
+  @stereo.GET
+  def _getStereo(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVkSwapChain::stereo'.
+    """
+    #  reads the data member bool QVkSwapChain::stereo
+    return self.uglySide.call('ritual_get_12QVkSwapChain6stereo')
+
+  @bufferCount.GET
+  def _getBufferCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkSwapChain::bufferCount'.
+    """
+    #  reads the data member int QVkSwapChain::bufferCount
+    return self.uglySide.call('ritual_get_12QVkSwapChain11bufferCount')
+
+  @ds.GET
+  def _getDs(self) -> Optional[QVkRenderBuffer]:
+    """
+    Reads Qt's data member 'QVkRenderBuffer * QVkSwapChain::ds'.
+    """
+    #  reads the data member QVkRenderBuffer * QVkSwapChain::ds
+    address = self.uglySide.call('ritual_get_12QVkSwapChain2ds')
+    from . import QVkRenderBuffer
+    return QVkRenderBuffer._cuteAt(address)
+
+  @currentImageIndex.GET
+  def _getCurrentImageIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QVkSwapChain::currentImageIndex'.
+    """
+    #  reads the data member quint32 QVkSwapChain::currentImageIndex
+    return self.uglySide.call('ritual_get_12QVkSwapChain17currentImageIndex')
+
+  @frameCount.GET
+  def _getFrameCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVkSwapChain::frameCount'.
+    """
+    #  reads the data member int QVkSwapChain::frameCount
+    return self.uglySide.call('ritual_get_12QVkSwapChain10frameCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @window.SET
+  def _setWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QVkSwapChain::window'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QVkSwapChain::window
+    self.uglySide.call(
+        'ritual_set_12QVkSwapChain6window', self._addressOf(value),
+    )
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QVkSwapChain::pixelSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixelSize', value, QSize)
+    #  writes the data member QSize QVkSwapChain::pixelSize
+    self.uglySide.call(
+        'ritual_set_12QVkSwapChain9pixelSize', self._valueOf(value),
+    )
+
+  @supportsReadback.SET
+  def _setSupportsReadback(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVkSwapChain::supportsReadback'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('supportsReadback', value, bool)
+    #  writes the data member bool QVkSwapChain::supportsReadback
+    self.uglySide.call('ritual_set_12QVkSwapChain16supportsReadback', value)
+
+  @stereo.SET
+  def _setStereo(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVkSwapChain::stereo'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stereo', value, bool)
+    #  writes the data member bool QVkSwapChain::stereo
+    self.uglySide.call('ritual_set_12QVkSwapChain6stereo', value)
+
+  @bufferCount.SET
+  def _setBufferCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkSwapChain::bufferCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bufferCount', value, int)
+    #  writes the data member int QVkSwapChain::bufferCount
+    self.uglySide.call('ritual_set_12QVkSwapChain11bufferCount', value)
+
+  @ds.SET
+  def _setDs(self, value: QVkRenderBuffer) -> None:
+    """
+    Writes Qt's data member 'QVkRenderBuffer * QVkSwapChain::ds'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVkRenderBuffer
+    if not isinstance(value, (QVkRenderBuffer, NoneType)):
+      raise TypeException('ds', value, QVkRenderBuffer, NoneType)
+    #  writes the data member QVkRenderBuffer * QVkSwapChain::ds
+    self.uglySide.call(
+        'ritual_set_12QVkSwapChain2ds', self._addressOf(value),
+    )
+
+  @currentImageIndex.SET
+  def _setCurrentImageIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QVkSwapChain::currentImageIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentImageIndex', value, int)
+    #  writes the data member quint32 QVkSwapChain::currentImageIndex
+    self.uglySide.call('ritual_set_12QVkSwapChain17currentImageIndex', value)
+
+  @frameCount.SET
+  def _setFrameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkSwapChain::frameCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameCount', value, int)
+    #  writes the data member int QVkSwapChain::frameCount
+    self.uglySide.call('ritual_set_12QVkSwapChain10frameCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

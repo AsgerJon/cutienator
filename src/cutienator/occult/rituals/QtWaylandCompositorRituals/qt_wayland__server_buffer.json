@@ -33,6 +33,14 @@
     ],
     "ritual_own_ZNK9QtWayland12ServerBuffer11isYInvertedEv": [
       "bool", "address"
+    ],
+    "ritual_get_9QtWayland12ServerBuffer6m_size": ["address", "address"],
+    "ritual_set_9QtWayland12ServerBuffer6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland12ServerBuffer8m_format": ["int", "address"],
+    "ritual_set_9QtWayland12ServerBuffer8m_format": [
+      "nothing", "address", "int"
     ]
   }
 }

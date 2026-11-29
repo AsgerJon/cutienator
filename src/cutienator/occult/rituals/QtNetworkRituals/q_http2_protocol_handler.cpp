@@ -784,3 +784,45 @@ bool ritual_own_ZN21QHttp2ProtocolHandler14tryRemoveReplyEP17QHttpNetworkReply(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  reads the data member QHttp2Connection *
+//      QHttp2ProtocolHandler::h2Connection
+extern "C" Q_DECL_EXPORT
+QHttp2Connection *ritual_get_21QHttp2ProtocolHandler12h2Connection(
+    QHttp2ProtocolHandler *self) {
+  return self->h2Connection;
+}
+
+//  writes the data member QHttp2Connection *
+//      QHttp2ProtocolHandler::h2Connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QHttp2ProtocolHandler12h2Connection(
+    QHttp2ProtocolHandler *self,
+    QHttp2Connection *value) {
+  self->h2Connection = value;
+}
+
+//  reads the data member bool QHttp2ProtocolHandler::waitingForSettingsACK
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QHttp2ProtocolHandler21waitingForSettingsACK(
+    QHttp2ProtocolHandler *self) {
+  return self->waitingForSettingsACK;
+}
+
+//  writes the data member bool QHttp2ProtocolHandler::waitingForSettingsACK
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QHttp2ProtocolHandler21waitingForSettingsACK(
+    QHttp2ProtocolHandler *self,
+    bool value) {
+  self->waitingForSettingsACK = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

@@ -587,3 +587,181 @@ void ritual_own_ZN13Qt3DAnimation9Animation13AnimationClip16syncFromFrontEndEPKN
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/qanimationclipdata.h>
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/fcurve_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QUrl
+//      Qt3DAnimation::Animation::AnimationClip::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_13Qt3DAnimation9Animation13AnimationClip8m_source(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl
+//      Qt3DAnimation::Animation::AnimationClip::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip8m_source(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QAnimationClipLoader::Status
+//      Qt3DAnimation::Animation::AnimationClip::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationClipLoader::Status ritual_get_13Qt3DAnimation9Animation13AnimationClip8m_status(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return self->m_status;
+}
+
+//  writes the data member QAnimationClipLoader::Status
+//      Qt3DAnimation::Animation::AnimationClip::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip8m_status(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    Qt3DAnimation::QAnimationClipLoader::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QAnimationClipData
+//      Qt3DAnimation::Animation::AnimationClip::m_clipData
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAnimationClipData *ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_clipData(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return &self->m_clipData;
+}
+
+//  writes the data member QAnimationClipData
+//      Qt3DAnimation::Animation::AnimationClip::m_clipData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_clipData(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    const Qt3DAnimation::QAnimationClipData *value) {
+  self->m_clipData = *value;
+}
+
+//  reads the data member ClipDataType
+//      Qt3DAnimation::Animation::AnimationClip::m_dataType
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::AnimationClip::ClipDataType ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_dataType(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return self->m_dataType;
+}
+
+//  writes the data member ClipDataType
+//      Qt3DAnimation::Animation::AnimationClip::m_dataType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_dataType(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    Qt3DAnimation::Animation::AnimationClip::ClipDataType value) {
+  self->m_dataType = value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::AnimationClip::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation13AnimationClip6m_name(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::AnimationClip::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip6m_name(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QVector<Channel>
+//      Qt3DAnimation::Animation::AnimationClip::m_channels
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::Channel> *ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_channels(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return &self->m_channels;
+}
+
+//  writes the data member QVector<Channel>
+//      Qt3DAnimation::Animation::AnimationClip::m_channels
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_channels(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    const QList<Qt3DAnimation::Animation::Channel> *value) {
+  self->m_channels = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::Animation::AnimationClip::m_duration
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation9Animation13AnimationClip10m_duration(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return self->m_duration;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::Animation::AnimationClip::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip10m_duration(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    float value) {
+  self->m_duration = value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DAnimation::Animation::AnimationClip::m_channelComponentCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13Qt3DAnimation9Animation13AnimationClip23m_channelComponentCount(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return self->m_channelComponentCount;
+}
+
+//  writes the data member qsizetype
+//      Qt3DAnimation::Animation::AnimationClip::m_channelComponentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip23m_channelComponentCount(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    qsizetype value) {
+  self->m_channelComponentCount = value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DAnimation::Animation::AnimationClip::m_dependingAnimators
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_13Qt3DAnimation9Animation13AnimationClip20m_dependingAnimators(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return &self->m_dependingAnimators;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DAnimation::Animation::AnimationClip::m_dependingAnimators
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip20m_dependingAnimators(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_dependingAnimators = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DAnimation::Animation::AnimationClip::m_dependingBlendedAnimators
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_13Qt3DAnimation9Animation13AnimationClip27m_dependingBlendedAnimators(
+    Qt3DAnimation::Animation::AnimationClip *self) {
+  return &self->m_dependingBlendedAnimators;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DAnimation::Animation::AnimationClip::m_dependingBlendedAnimators
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13AnimationClip27m_dependingBlendedAnimators(
+    Qt3DAnimation::Animation::AnimationClip *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_dependingBlendedAnimators = *value;
+}

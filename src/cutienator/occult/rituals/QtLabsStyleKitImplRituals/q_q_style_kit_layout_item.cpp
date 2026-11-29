@@ -855,3 +855,164 @@ void ritual_ZN20QQStyleKitLayoutItem17fillHeightChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt::Alignment QQStyleKitLayoutItem::m_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQStyleKitLayoutItem11m_alignment(
+    QQStyleKitLayoutItem *self) {
+  return static_cast<int>(self->m_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QQStyleKitLayoutItem::m_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem11m_alignment(
+    QQStyleKitLayoutItem *self,
+    int value) {
+  self->m_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member QMarginsF QQStyleKitLayoutItem::m_margins
+extern "C" Q_DECL_EXPORT
+QMarginsF *ritual_get_20QQStyleKitLayoutItem9m_margins(
+    QQStyleKitLayoutItem *self) {
+  return &self->m_margins;
+}
+
+//  writes the data member QMarginsF QQStyleKitLayoutItem::m_margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem9m_margins(
+    QQStyleKitLayoutItem *self,
+    const QMarginsF *value) {
+  self->m_margins = *value;
+}
+
+//  reads the data member bool QQStyleKitLayoutItem::m_fillWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQStyleKitLayoutItem11m_fillWidth(
+    QQStyleKitLayoutItem *self) {
+  return self->m_fillWidth;
+}
+
+//  writes the data member bool QQStyleKitLayoutItem::m_fillWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem11m_fillWidth(
+    QQStyleKitLayoutItem *self,
+    bool value) {
+  self->m_fillWidth = value;
+}
+
+//  reads the data member bool QQStyleKitLayoutItem::m_fillHeight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQStyleKitLayoutItem12m_fillHeight(
+    QQStyleKitLayoutItem *self) {
+  return self->m_fillHeight;
+}
+
+//  writes the data member bool QQStyleKitLayoutItem::m_fillHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem12m_fillHeight(
+    QQStyleKitLayoutItem *self,
+    bool value) {
+  self->m_fillHeight = value;
+}
+
+//  reads the data member qreal QQStyleKitLayoutItem::m_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQStyleKitLayoutItem3m_x(QQStyleKitLayoutItem *self) {
+  return self->m_x;
+}
+
+//  writes the data member qreal QQStyleKitLayoutItem::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem3m_x(
+    QQStyleKitLayoutItem *self,
+    qreal value) {
+  self->m_x = value;
+}
+
+//  reads the data member qreal QQStyleKitLayoutItem::m_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQStyleKitLayoutItem3m_y(QQStyleKitLayoutItem *self) {
+  return self->m_y;
+}
+
+//  writes the data member qreal QQStyleKitLayoutItem::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem3m_y(
+    QQStyleKitLayoutItem *self,
+    qreal value) {
+  self->m_y = value;
+}
+
+//  reads the data member qreal QQStyleKitLayoutItem::m_width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQStyleKitLayoutItem7m_width(QQStyleKitLayoutItem *self) {
+  return self->m_width;
+}
+
+//  writes the data member qreal QQStyleKitLayoutItem::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem7m_width(
+    QQStyleKitLayoutItem *self,
+    qreal value) {
+  self->m_width = value;
+}
+
+//  reads the data member qreal QQStyleKitLayoutItem::m_height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQStyleKitLayoutItem8m_height(
+    QQStyleKitLayoutItem *self) {
+  return self->m_height;
+}
+
+//  writes the data member qreal QQStyleKitLayoutItem::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQStyleKitLayoutItem8m_height(
+    QQStyleKitLayoutItem *self,
+    qreal value) {
+  self->m_height = value;
+}
+
+//  QList<QQStyleKitLayoutItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQStyleKitLayoutItem *> *ritual_list_make_QQStyleKitLayoutItem_ptr() {
+  return new QList<QQStyleKitLayoutItem *>();
+}
+
+//  void QList<QQStyleKitLayoutItem *>::append(const QQStyleKitLayoutItem *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQStyleKitLayoutItem_ptr(
+    QList<QQStyleKitLayoutItem *> *self,
+    QQStyleKitLayoutItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQStyleKitLayoutItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQStyleKitLayoutItem_ptr(
+    const QList<QQStyleKitLayoutItem *> *self) {
+  return self->size();
+}
+
+//  const QQStyleKitLayoutItem * &QList<QQStyleKitLayoutItem *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQStyleKitLayoutItem *ritual_list_at_QQStyleKitLayoutItem_ptr(
+    const QList<QQStyleKitLayoutItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQStyleKitLayoutItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQStyleKitLayoutItem_ptr(
+    QList<QQStyleKitLayoutItem *> *self) {
+  delete self;
+}

@@ -11,6 +11,7 @@
     ],
     "ritual_ZN16QGeoPolygonEagerC1ERK11QGeoPolygon": ["address", "address"],
     "ritual_ZN16QGeoPolygonEagerC1ERK9QGeoShape": ["address", "address"],
-    "ritual_ZN16QGeoPolygonEagerD1Ev": ["nothing", "address"]
+    "ritual_ZN16QGeoPolygonEagerD1Ev": ["nothing", "address"],
+    "ritual_ZN16QGeoPolygonEagerC1ERKS_": ["address", "address"]
   }
 }

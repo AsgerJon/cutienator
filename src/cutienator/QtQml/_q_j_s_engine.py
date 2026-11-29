@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QJSEngine(QObject):
   'catchError', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
   'convertQObjectToString', 'convertDateTimeToString',
   'convertDateTimeToNumber', 'convertDateTimeToDate', 'd_func'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QJSEngine that Python can read are attributes, 1 in all: 'm_v4Engine'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -306,12 +310,27 @@ class QJSEngine(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJSEngine, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_v4Engine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_v4Engine.GET
+  def _getM_v4Engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QJSEngine::m_v4Engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine * QJSEngine::m_v4Engine
+    address = self.uglySide.call('ritual_get_9QJSEngine10m_v4Engine')
+    return QV4.ExecutionEngine._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -400,6 +419,19 @@ class QJSEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_v4Engine.SET
+  def _setM_v4Engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine * QJSEngine::m_v4Engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_v4Engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine * QJSEngine::m_v4Engine
+    self.uglySide.call(
+        'ritual_set_9QJSEngine10m_v4Engine', self._addressOf(value),
+    )
 
   @overload(bool)
   def setInterrupted(self, interrupted: bool) -> None:

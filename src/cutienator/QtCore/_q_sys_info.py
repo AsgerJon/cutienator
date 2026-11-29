@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
@@ -34,8 +36,7 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
   so far, 11 names in all: 'buildCpuArchitecture', 'currentCpuArchitecture',
   'buildAbi', 'kernelType', 'kernelVersion', 'productType', 'productVersion',
   'prettyProductName', 'machineHostName', 'machineUniqueId', 'bootUniqueId'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -292,9 +293,53 @@ class QSysInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSysInfo:
+    """
+    Gives a new QSysInfo made by Qt's copy constructor: a C++ QSysInfo of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QSysInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QSysInfo:
+    """As '__copy__': C++ copies a QSysInfo whole."""
+    return QSysInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSysInfo::QSysInfo()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsysinfo.html#QSysInfo
+    """
+    #  QSysInfo::QSysInfo()
+    self._noteCreation(QSysInfo, lambda: Rituals.call(
+        'ritual_ZN8QSysInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSysInfo) -> None:
+    """
+    Notes what was given, for Qt's 'QSysInfo::QSysInfo(const QSysInfo
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsysinfo.html#QSysInfo
+
+    Parameters
+    ----------
+
+    other : QSysInfo
+      Passed on as a value: Qt reads the C++ QSysInfo, which stays Python's
+      own.
+    """
+    #  QSysInfo::QSysInfo(const QSysInfo &other)
+    self._noteCreation(QSysInfo, lambda: Rituals.call(
+        'ritual_ZN8QSysInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

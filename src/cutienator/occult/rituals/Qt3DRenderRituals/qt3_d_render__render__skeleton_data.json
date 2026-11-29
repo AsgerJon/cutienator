@@ -9,6 +9,27 @@
     "ritual_ZN10Qt3DRender6Render12SkeletonData7reserveEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10Qt3DRender6Render12SkeletonDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render12SkeletonDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render12SkeletonDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12SkeletonData6joints": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12SkeletonData6joints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12SkeletonData10localPoses": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12SkeletonData10localPoses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12SkeletonData10jointNames": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12SkeletonData10jointNames": [
+      "nothing", "address", "address"
+    ]
   }
 }

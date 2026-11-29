@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,10 @@ class QDesignerMimeData(QMimeData):
   'tr', 'items', 'execDrag', 'hotSpot', 'moveDecoration',
   'removeMovedWidgetsFromSourceForm', 'acceptEvent', 'acceptEventWithAction',
   'proposedDropAction', 'setImageTransparency'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::QDesignerMimeData that Python can read are attributes,
+  3 in all: 'm_items', 'm_globalStartPos', 'm_hotSpot'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -299,12 +304,71 @@ class QDesignerMimeData(QMimeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerMimeData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_items = Field()
+  m_globalStartPos = Field()
+  m_hotSpot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_items.GET
+  def _getM_items(self) -> QList[QDesignerDnDItemInterface]:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::QDesignerMimeData::QDesignerDnDItems
+    qdesigner_internal::QDesignerMimeData::m_items'.
+    """
+    #  reads the data member const QDesignerDnDItems
+    #      qdesigner_internal::QDesignerMimeData::m_items
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17QDesignerMimeData7m_items',
+    )
+    from . import QDesignerDnDItemInterface
+    return QList[QDesignerDnDItemInterface]._cuteOwning(address)
+
+  @m_globalStartPos.GET
+  def _getM_globalStartPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::QDesignerMimeData::m_globalStartPos' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::QDesignerMimeData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::QDesignerMimeData::m_globalStartPos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17QDesignerMimeData16m_globalStartP'
+        'os',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_hotSpot.GET
+  def _getM_hotSpot(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::QDesignerMimeData::m_hotSpot' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::QDesignerMimeData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::QDesignerMimeData::m_hotSpot
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal17QDesignerMimeData9m_hotSpot',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -398,6 +462,41 @@ class QDesignerMimeData(QMimeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_globalStartPos.SET
+  def _setM_globalStartPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::QDesignerMimeData::m_globalStartPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_globalStartPos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::QDesignerMimeData::m_globalStartPos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17QDesignerMimeData16m_globalStartP'
+        'os',
+        self._valueOf(value),
+    )
+
+  @m_hotSpot.SET
+  def _setM_hotSpot(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::QDesignerMimeData::m_hotSpot'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_hotSpot', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::QDesignerMimeData::m_hotSpot
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal17QDesignerMimeData9m_hotSpot',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

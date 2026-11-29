@@ -18,7 +18,8 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import Qt, QAbstractEventDispatcherV2, QEventLoop, QObject
+from . import Qt, QAbstractEventDispatcher, QAbstractEventDispatcherV2
+from . import QEventLoop, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,10 +50,11 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
   -----------
 
   Every function of Qt's QEventDispatcherGlib that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'd_func',
   'processEvents', 'registerSocketNotifier', 'unregisterSocketNotifier',
-  'unregisterTimer', 'unregisterTimers', 'wakeUp', 'interrupt',
-  'versionSupported'. It can be made from Python, in 2 ways; see '__init__'.
+  'unregisterTimer', 'unregisterTimers', 'timersForObject', 'wakeUp',
+  'interrupt', 'versionSupported'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +73,6 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
   - Qt's 'void QEventDispatcherGlib::registerTimer(Qt::TimerId timerId,
     Duration interval, Qt::TimerType timerType, QObject *object)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'QList<TimerInfoV2> QEventDispatcherGlib::timersForObject(QObject
-    *object) const': gives a type Python has no way to take yet.
   - Qt's 'Duration QEventDispatcherGlib::remainingTime(Qt::TimerId timerId)
     const': gives a type Python has no way to take yet.
 
@@ -202,6 +202,40 @@ class QEventDispatcherGlib(QAbstractEventDispatcherV2):
     )
     from . import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  @overload(QObject)
+  @overload(NoneType)
+  def timersForObject(
+      self,
+      object: Optional[QObject],
+  ) -> QList[QAbstractEventDispatcher.TimerInfoV2]:
+    """
+    Calls Qt's 'QList<TimerInfoV2>
+    QEventDispatcherGlib::timersForObject(QObject *object) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qeventdispatcherglib.html#timersForObject
+
+    Parameters
+    ----------
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QAbstractEventDispatcher.TimerInfoV2]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TimerInfoV2> QEventDispatcherGlib::timersForObject(QObject
+    #      *object) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QEventDispatcherGlib15timersForObjectEP7QObject',
+        self._addressOf(object, 'QObject'),
+    )
+    return QList[QAbstractEventDispatcher.TimerInfoV2]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

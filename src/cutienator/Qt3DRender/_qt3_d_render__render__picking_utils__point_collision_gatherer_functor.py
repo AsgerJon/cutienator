@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
+from ..occult import Rituals
 from . import Qt3DRender
 
 
@@ -43,9 +49,11 @@ class PointCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColli
   -----------
 
   No function of Qt's
-  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor that Python
+  can read are attributes, 1 in all: 'm_pickWorldSpaceTolerance'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +113,14 @@ class PointCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColli
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_pickWorldSpaceTolerance = Field()
 
   #  Virtual Variables
 
@@ -112,9 +128,41 @@ class PointCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColli
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pickWorldSpaceTolerance.GET
+  def _getM_pickWorldSpaceTolerance(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::m_pickWorldSpaceTolerance'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
+    #      m_pickWorldSpaceTolerance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12PickingUtils29PointCollisionGather'
+        'erFunctor25m_pickWorldSpaceTolerance',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pickWorldSpaceTolerance.SET
+  def _setM_pickWorldSpaceTolerance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::m_pickWorldSpaceTolerance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pickWorldSpaceTolerance', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
+    #      m_pickWorldSpaceTolerance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12PickingUtils29PointCollisionGather'
+        'erFunctor25m_pickWorldSpaceTolerance',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,9 +172,70 @@ class PointCollisionGathererFunctor(Qt3DRender.Render.PickingUtils.AbstractColli
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PointCollisionGathererFunctor:
+    """
+    Gives a new
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor made by
+    Qt's copy constructor: a C++
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return PointCollisionGathererFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> PointCollisionGathererFunctor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor whole."""
+    return PointCollisionGathererFunctor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
+    PointCollisionGathererFunctor()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-pointcollisiongathererfunctor.html
+    """
+    #  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
+    #      PointCollisionGathererFunctor()
+    self._noteCreation(PointCollisionGathererFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGatherer'
+        'FunctorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PointCollisionGathererFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
+    PointCollisionGathererFunctor(const
+    Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-pickingutils-pointcollisiongathererfunctor.html
+
+    Parameters
+    ----------
+
+    other : PointCollisionGathererFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor, which
+      stays Python's own.
+    """
+    #  Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor::
+    #      PointCollisionGathererFunctor(const
+    #      Qt3DRender::Render::PickingUtils::PointCollisionGathererFunctor
+    #      &other)
+    self._noteCreation(PointCollisionGathererFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12PickingUtils29PointCollisionGatherer'
+        'FunctorC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -210,6 +210,17 @@ class QSslError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslError:
+    """
+    Gives a new QSslError made by Qt's copy constructor: a C++ QSslError of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSslError(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslError:
+    """As '__copy__': C++ copies a QSslError whole."""
+    return QSslError(self)
+
   @overload(THIS)
   def __eq__(self, other: QSslError) -> bool:
     """

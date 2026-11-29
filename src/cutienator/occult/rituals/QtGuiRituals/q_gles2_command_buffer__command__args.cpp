@@ -18,3 +18,25 @@ void ritual_ZN19QGles2CommandBuffer7Command4ArgsD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QGles2CommandBuffer::Command::Args::Args()
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::Command::Args *ritual_ZN19QGles2CommandBuffer7Command4ArgsC1Ev() {
+  return new QGles2CommandBuffer::Command::Args();
+}
+
+//  QGles2CommandBuffer::Command::Args::Args(const
+//      QGles2CommandBuffer::Command::Args &other)
+extern "C" Q_DECL_EXPORT
+QGles2CommandBuffer::Command::Args *ritual_ZN19QGles2CommandBuffer7Command4ArgsC1ERKS1_(
+    const QGles2CommandBuffer::Command::Args *other) {
+  return new QGles2CommandBuffer::Command::Args(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

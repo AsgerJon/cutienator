@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -40,7 +43,9 @@ class QChannelMapperPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DAnimation::QChannelMapperPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QChannelMapperPrivate that Python can read are attributes, 1
+  in all: 'm_mappings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +90,12 @@ class QChannelMapperPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QChannelMapperPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mappings = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,47 @@ class QChannelMapperPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mappings.GET
+  def _getM_mappings(self) -> QList[Qt3DAnimation.QAbstractChannelMapping]:
+    """
+    Reads Qt's data member 'QList<Qt3DAnimation::QAbstractChannelMapping *>
+    Qt3DAnimation::QChannelMapperPrivate::m_mappings' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::QChannelMapperPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QAbstractChannelMapping *>
+    #      Qt3DAnimation::QChannelMapperPrivate::m_mappings
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation21QChannelMapperPrivate10m_mappings',
+    )
+    return QList[Qt3DAnimation.QAbstractChannelMapping]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mappings.SET
+  def _setM_mappings(
+      self,
+      value: QList[Qt3DAnimation.QAbstractChannelMapping],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DAnimation::QAbstractChannelMapping *>
+    Qt3DAnimation::QChannelMapperPrivate::m_mappings'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.QAbstractChannelMapping](value)
+    if not isinstance(value, QList[Qt3DAnimation.QAbstractChannelMapping]):
+      raise TypeException(
+          'm_mappings', value, QList[Qt3DAnimation.QAbstractChannelMapping])
+    #  writes the data member QList<QAbstractChannelMapping *>
+    #      Qt3DAnimation::QChannelMapperPrivate::m_mappings
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation21QChannelMapperPrivate10m_mappings',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

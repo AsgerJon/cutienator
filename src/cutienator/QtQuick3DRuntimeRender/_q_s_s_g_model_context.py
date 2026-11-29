@@ -14,10 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
 
 class QSSGModelContext(CuteMixin, metaclass=MetaCute):
@@ -29,7 +31,9 @@ class QSSGModelContext(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGModelContext yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSSGModelContext that Python can read are attributes, 2 in
+  all: 'model', 'globalTransform'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,12 +81,42 @@ class QSSGModelContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGModelContext, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
+  globalTransform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QSSGRenderModel]:
+    """
+    Reads Qt's data member 'const QSSGRenderModel & QSSGModelContext::model'.
+    """
+    #  reads the data member const QSSGRenderModel & QSSGModelContext::model
+    address = self.uglySide.call('ritual_get_16QSSGModelContext5model')
+    from . import QSSGRenderModel
+    return QSSGRenderModel._cuteAt(address)
+
+  @globalTransform.GET
+  def _getGlobalTransform(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QSSGModelContext::globalTransform'.
+    """
+    #  reads the data member const QMatrix4x4
+    #      QSSGModelContext::globalTransform
+    address = self.uglySide.call(
+        'ritual_get_16QSSGModelContext15globalTransform',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

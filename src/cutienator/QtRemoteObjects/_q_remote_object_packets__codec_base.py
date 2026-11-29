@@ -20,6 +20,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import QList
+from . import QRemoteObjectPackets
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +52,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRemoteObjectPackets::CodecBase that has a ritual
-  and that Python can call so far, 17 names in all: 'serializeInitPacket',
+  and that Python can call so far, 18 names in all:
+  'serializeObjectListPacket', 'serializeInitPacket',
   'serializeInitDynamicPacket', 'serializePropertyChangePacket',
   'deserializePropertyChangePacket', 'serializeProperty',
   'serializePingPacket', 'serializePongPacket', 'serializeInvokePacket',
@@ -71,10 +73,6 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
     &&a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QRemoteObjectPackets::CodecBase::~CodecBase()': the destructor:
     Python never removes a C++ QRemoteObjectPackets::CodecBase.
-  - Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const
-    ObjectInfoList &a0)': names 'QRemoteObjectPackets::ObjectInfoList', which
-    has no cute class yet.
   - Qt's 'void
     QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDataStream
     &in, ObjectInfoList &a1)': names 'QRemoteObjectPackets::ObjectInfoList',
@@ -111,9 +109,8 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QRemoteObjectPackets::CodecBase.
   - Each name of Qt's QRemoteObjectPackets::CodecBase that has no cute
     function yet, '__init__', 'deserializeInitPacket',
-    'deserializeInvokePacket', 'deserializeObjectListPacket',
-    'serializeObjectListPacket', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'deserializeInvokePacket', 'deserializeObjectListPacket', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,6 +353,35 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[WAIT['QRemoteObjectPackets.ObjectInfo']])
+  def serializeObjectListPacket(
+      self,
+      objects: QList[QRemoteObjectPackets.ObjectInfo],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const
+    ObjectInfoList &a0)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectpackets-codecbase.html
+
+    Parameters
+    ----------
+
+    objects : QList[QRemoteObjectPackets.ObjectInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const
+    #      ObjectInfoList &a0)
+    self.uglySide.call(
+        'ritual_ZN20QRemoteObjectPackets9CodecBase25serializeObjectListPack'
+        'etERK5QListINS_10ObjectInfoEE',
+        self._valueOf(objects),
+    )
 
   @overload(QRemoteObjectRootSource)
   @overload(NoneType)
@@ -919,21 +945,5 @@ class CodecBase(CuteMixin, metaclass=MetaCute):
         "no cute function yet. Qt's 'void "
         "QRemoteObjectPackets::CodecBase::deserializeObjectListPacket(QDataS"
         "tream &in, ObjectInfoList &a1)': names "
-        "'QRemoteObjectPackets::ObjectInfoList', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def serializeObjectListPacket(*__, **_) -> Never:
-    """
-    Qt's 'void
-    QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const
-    ObjectInfoList &a0)': names 'QRemoteObjectPackets::ObjectInfoList', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectPackets.CodecBase.serializeObjectListPacket' has no "
-        "cute function yet. Qt's 'void "
-        "QRemoteObjectPackets::CodecBase::serializeObjectListPacket(const "
-        "ObjectInfoList &a0)': names "
         "'QRemoteObjectPackets::ObjectInfoList', which has no cute class "
         "yet.")

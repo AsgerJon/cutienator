@@ -17,6 +17,12 @@
     ],
     "ritual_drop_Qt3DRender_Render_RenderTargetManager__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render19RenderTargetManager26m_renderTargetIdsToCleanup": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render19RenderTargetManager26m_renderTargetIdsToCleanup": [
+      "nothing", "address", "address"
     ]
   }
 }

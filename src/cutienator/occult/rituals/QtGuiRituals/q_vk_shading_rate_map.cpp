@@ -196,3 +196,25 @@ bool ritual_own_ZN17QVkShadingRateMap10createFromEP11QRhiTexture(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member QVkTexture * QVkShadingRateMap::texture
+extern "C" Q_DECL_EXPORT
+QVkTexture *ritual_get_17QVkShadingRateMap7texture(QVkShadingRateMap *self) {
+  return self->texture;
+}
+
+//  writes the data member QVkTexture * QVkShadingRateMap::texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QVkShadingRateMap7texture(
+    QVkShadingRateMap *self,
+    QVkTexture *value) {
+  self->texture = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

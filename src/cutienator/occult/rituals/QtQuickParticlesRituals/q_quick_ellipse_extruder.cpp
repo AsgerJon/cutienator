@@ -110,3 +110,21 @@ bool ritual_own_ZN21QQuickEllipseExtruder8containsERK6QRectFRK7QPointF(
     const QPointF *point) {
   return self->QQuickEllipseExtruder::contains(*bounds, *point);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickEllipseExtruder::m_fill
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickEllipseExtruder6m_fill(QQuickEllipseExtruder *self) {
+  return self->m_fill;
+}
+
+//  writes the data member bool QQuickEllipseExtruder::m_fill
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickEllipseExtruder6m_fill(
+    QQuickEllipseExtruder *self,
+    bool value) {
+  self->m_fill = value;
+}

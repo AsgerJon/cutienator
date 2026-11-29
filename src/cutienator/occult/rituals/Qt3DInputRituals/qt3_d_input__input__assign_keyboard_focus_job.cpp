@@ -16,3 +16,34 @@ void ritual_ZN9Qt3DInput5Input22AssignKeyboardFocusJob3runEv(
     Qt3DInput::Input::AssignKeyboardFocusJob *self) {
   self->run();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::AssignKeyboardFocusJob::m_inputHandler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input22AssignKeyboardFocusJob14m_inputHandler(
+    Qt3DInput::Input::AssignKeyboardFocusJob *self) {
+  return self->m_inputHandler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::AssignKeyboardFocusJob::m_inputHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input22AssignKeyboardFocusJob14m_inputHandler(
+    Qt3DInput::Input::AssignKeyboardFocusJob *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_inputHandler = value;
+}
+
+//  reads the data member const Qt3DCore::QNodeId
+//      Qt3DInput::Input::AssignKeyboardFocusJob::m_keyboardDevice
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input22AssignKeyboardFocusJob16m_keyboardDevice(
+    Qt3DInput::Input::AssignKeyboardFocusJob *self) {
+  return new Qt3DCore::QNodeId(self->m_keyboardDevice);
+}

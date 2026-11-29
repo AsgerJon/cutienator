@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 
@@ -36,9 +39,10 @@ class QPlaceRatingsPrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlaceRatingsPrivate that has a ritual and that
-  Python can call so far, 2 names in all: '__eq__', 'isEmpty'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 2 names in all: '__eq__', 'isEmpty'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceRatingsPrivate that Python can read are attributes, 3 in all:
+  'average', 'maximum', 'count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,44 @@ class QPlaceRatingsPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceRatingsPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  average = Field()
+  maximum = Field()
+  count = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @average.GET
+  def _getAverage(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPlaceRatingsPrivate::average'.
+    """
+    #  reads the data member qreal QPlaceRatingsPrivate::average
+    return self.uglySide.call('ritual_get_20QPlaceRatingsPrivate7average')
+
+  @maximum.GET
+  def _getMaximum(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPlaceRatingsPrivate::maximum'.
+    """
+    #  reads the data member qreal QPlaceRatingsPrivate::maximum
+    return self.uglySide.call('ritual_get_20QPlaceRatingsPrivate7maximum')
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'int QPlaceRatingsPrivate::count'.
+    """
+    #  reads the data member int QPlaceRatingsPrivate::count
+    return self.uglySide.call('ritual_get_20QPlaceRatingsPrivate5count')
 
   def isEmpty(self) -> bool:
     """
@@ -103,6 +139,39 @@ class QPlaceRatingsPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @average.SET
+  def _setAverage(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPlaceRatingsPrivate::average'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('average', value, int, float)
+    #  writes the data member qreal QPlaceRatingsPrivate::average
+    self.uglySide.call('ritual_set_20QPlaceRatingsPrivate7average', value)
+
+  @maximum.SET
+  def _setMaximum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPlaceRatingsPrivate::maximum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maximum', value, int, float)
+    #  writes the data member qreal QPlaceRatingsPrivate::maximum
+    self.uglySide.call('ritual_set_20QPlaceRatingsPrivate7maximum', value)
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPlaceRatingsPrivate::count'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member int QPlaceRatingsPrivate::count
+    self.uglySide.call('ritual_set_20QPlaceRatingsPrivate5count', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +179,18 @@ class QPlaceRatingsPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceRatingsPrivate:
+    """
+    Gives a new QPlaceRatingsPrivate made by Qt's copy constructor: a C++
+    QPlaceRatingsPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceRatingsPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceRatingsPrivate:
+    """As '__copy__': C++ copies a QPlaceRatingsPrivate whole."""
+    return QPlaceRatingsPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QPlaceRatingsPrivate) -> bool:
@@ -145,6 +226,44 @@ class QPlaceRatingsPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceRatingsPrivate::QPlaceRatingsPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceratingsprivate.html#QPlaceRatingsPrivate
+    """
+    #  QPlaceRatingsPrivate::QPlaceRatingsPrivate()
+    self._noteCreation(QPlaceRatingsPrivate, lambda: Rituals.call(
+        'ritual_ZN20QPlaceRatingsPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceRatingsPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceRatingsPrivate::QPlaceRatingsPrivate(const QPlaceRatingsPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceratingsprivate.html#QPlaceRatingsPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceRatingsPrivate
+      Passed on as a value: Qt reads the C++ QPlaceRatingsPrivate, which
+      stays Python's own.
+    """
+    #  QPlaceRatingsPrivate::QPlaceRatingsPrivate(const QPlaceRatingsPrivate
+    #      &other)
+    self._noteCreation(QPlaceRatingsPrivate, lambda: Rituals.call(
+        'ritual_ZN20QPlaceRatingsPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

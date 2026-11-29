@@ -135,3 +135,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSensorFilter_ptr(QList<QSensorFilter *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSensor * QSensorFilter::m_sensor
+extern "C" Q_DECL_EXPORT
+QSensor *ritual_get_13QSensorFilter8m_sensor(QSensorFilter *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QSensor * QSensorFilter::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSensorFilter8m_sensor(
+    QSensorFilter *self,
+    QSensor *value) {
+  self->m_sensor = value;
+}

@@ -112,3 +112,53 @@ bool ritual_take_Qt3DRender_Render_QRenderPlugin(
     void *call) {
   return static_cast<CuteQt3DRender_Render_QRenderPlugin *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  Qt3DRender::Render::QRenderPlugin::QRenderPlugin()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::QRenderPlugin *ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev() {
+  return new CuteQt3DRender_Render_QRenderPlugin();
+}
+
+//  QList<Qt3DRender::Render::QRenderPlugin *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::QRenderPlugin *> *ritual_list_make_Qt3DRender__Render__QRenderPlugin_ptr() {
+  return new QList<Qt3DRender::Render::QRenderPlugin *>();
+}
+
+//  void QList<Qt3DRender::Render::QRenderPlugin *>::append(const
+//      Qt3DRender::Render::QRenderPlugin * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__Render__QRenderPlugin_ptr(
+    QList<Qt3DRender::Render::QRenderPlugin *> *self,
+    Qt3DRender::Render::QRenderPlugin *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::Render::QRenderPlugin *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__Render__QRenderPlugin_ptr(
+    const QList<Qt3DRender::Render::QRenderPlugin *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::Render::QRenderPlugin *
+//      &QList<Qt3DRender::Render::QRenderPlugin *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::QRenderPlugin *ritual_list_at_Qt3DRender__Render__QRenderPlugin_ptr(
+    const QList<Qt3DRender::Render::QRenderPlugin *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::Render::QRenderPlugin *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__Render__QRenderPlugin_ptr(
+    QList<Qt3DRender::Render::QRenderPlugin *> *self) {
+  delete self;
+}

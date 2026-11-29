@@ -8,6 +8,8 @@
     "ritual_ZNK15LessHostAddressclERK12QHostAddressS2_": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN15LessHostAddressD1Ev": ["nothing", "address"]
+    "ritual_ZN15LessHostAddressD1Ev": ["nothing", "address"],
+    "ritual_ZN15LessHostAddressC1Ev": ["address"],
+    "ritual_ZN15LessHostAddressC1ERKS_": ["address", "address"]
   }
 }

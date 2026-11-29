@@ -16,13 +16,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -42,19 +45,20 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::SparseArray that has a ritual and that Python
-  can call so far, 20 names in all: 'rotateLeft', 'rotateRight', 'rebalance',
+  can call so far, 21 names in all: 'rotateLeft', 'rotateRight', 'rebalance',
   'recalcMostLeftNode', 'root', 'deleteNode', 'createNode', 'freeTree',
   'findNode', 'nEntries', 'pop_front', 'push_front', 'pop_back', 'push_back',
-  'end', 'begin', 'erase', 'lowerBound', 'upperBound', 'insert'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'keys', 'end', 'begin', 'erase', 'lowerBound', 'upperBound', 'insert'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QV4::SparseArray that Python can read are attributes, 4 in all:
+  'freeList', 'numEntries', 'header', 'mostLeftNode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::SparseArray::~SparseArray()': the destructor: Python removes
     its C++ QV4::SparseArray by it, and has no other use for it.
-  - Qt's 'QList<int> QV4::SparseArray::keys() const': gives a type Python has
-    no way to take yet.
   - Qt's 'SparseArrayNode *QV4::SparseArray::end()': takes in Python what
     'const SparseArrayNode *QV4::SparseArray::end() const' takes.
   - Qt's 'SparseArrayNode *QV4::SparseArray::begin()': takes in Python what
@@ -83,9 +87,6 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QV4::SparseArray back gives a copy the ritual made
     for Python, in a new cute QV4::SparseArray.
-  - Each name of Qt's QV4::SparseArray that has no cute function yet, 'keys',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,12 +111,65 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::SparseArray, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  freeList = Field()
+  numEntries = Field()
+  header = Field()
+  mostLeftNode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @freeList.GET
+  def _getFreeList(self) -> QV4.Value:
+    """
+    Reads Qt's data member 'QV4::Value QV4::SparseArray::freeList' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QV4::SparseArray. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Value QV4::SparseArray::freeList
+    address = self.uglySide.call('ritual_get_3QV411SparseArray8freeList')
+    return QV4.Value._cuteInside(address, self)
+
+  @numEntries.GET
+  def _getNumEntries(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::SparseArray::numEntries'.
+    """
+    #  reads the data member int QV4::SparseArray::numEntries
+    return self.uglySide.call('ritual_get_3QV411SparseArray10numEntries')
+
+  @header.GET
+  def _getHeader(self) -> QV4.SparseArrayNode:
+    """
+    Reads Qt's data member 'QV4::SparseArrayNode QV4::SparseArray::header' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::SparseArray. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member SparseArrayNode QV4::SparseArray::header
+    address = self.uglySide.call('ritual_get_3QV411SparseArray6header')
+    return QV4.SparseArrayNode._cuteInside(address, self)
+
+  @mostLeftNode.GET
+  def _getMostLeftNode(self) -> Optional[QV4.SparseArrayNode]:
+    """
+    Reads Qt's data member 'QV4::SparseArrayNode *
+    QV4::SparseArray::mostLeftNode'.
+    """
+    #  reads the data member SparseArrayNode * QV4::SparseArray::mostLeftNode
+    address = self.uglySide.call(
+        'ritual_get_3QV411SparseArray12mostLeftNode',
+    )
+    return QV4.SparseArrayNode._cuteAt(address)
 
   def root(self) -> Optional[QV4.SparseArrayNode]:
     """
@@ -170,6 +224,22 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
     #  uint QV4::SparseArray::nEntries() const
     return self.uglySide.call('ritual_ZNK3QV411SparseArray8nEntriesEv')
 
+  def keys(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QV4::SparseArray::keys() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-sparsearray.html#keys
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QV4::SparseArray::keys() const
+    address = self.uglySide.call('ritual_ZNK3QV411SparseArray4keysEv')
+    return QList[int]._cuteOwning(address)
+
   def end(self) -> Optional[QV4.SparseArrayNode]:
     """
     Calls Qt's 'const SparseArrayNode *QV4::SparseArray::end() const'.
@@ -208,6 +278,59 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @freeList.SET
+  def _setFreeList(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value QV4::SparseArray::freeList'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.Value):
+      raise TypeException('freeList', value, QV4.Value)
+    #  writes the data member Value QV4::SparseArray::freeList
+    self.uglySide.call(
+        'ritual_set_3QV411SparseArray8freeList', self._valueOf(value),
+    )
+
+  @numEntries.SET
+  def _setNumEntries(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::SparseArray::numEntries'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numEntries', value, int)
+    #  writes the data member int QV4::SparseArray::numEntries
+    self.uglySide.call('ritual_set_3QV411SparseArray10numEntries', value)
+
+  @header.SET
+  def _setHeader(self, value: QV4.SparseArrayNode) -> None:
+    """
+    Writes Qt's data member 'QV4::SparseArrayNode QV4::SparseArray::header'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.SparseArrayNode):
+      raise TypeException('header', value, QV4.SparseArrayNode)
+    #  writes the data member SparseArrayNode QV4::SparseArray::header
+    self.uglySide.call(
+        'ritual_set_3QV411SparseArray6header', self._valueOf(value),
+    )
+
+  @mostLeftNode.SET
+  def _setMostLeftNode(self, value: QV4.SparseArrayNode) -> None:
+    """
+    Writes Qt's data member 'QV4::SparseArrayNode *
+    QV4::SparseArray::mostLeftNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.SparseArrayNode, NoneType)):
+      raise TypeException(
+          'mostLeftNode', value, QV4.SparseArrayNode, NoneType)
+    #  writes the data member SparseArrayNode *
+    #      QV4::SparseArray::mostLeftNode
+    self.uglySide.call(
+        'ritual_set_3QV411SparseArray12mostLeftNode', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,6 +338,18 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SparseArray:
+    """
+    Gives a new QV4::SparseArray made by Qt's copy constructor: a C++
+    QV4::SparseArray of its own, which Python owns, holding what this one
+    holds.
+    """
+    return SparseArray(self)
+
+  def __deepcopy__(self, memo: dict) -> SparseArray:
+    """As '__copy__': C++ copies a QV4::SparseArray whole."""
+    return SparseArray(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -606,14 +741,3 @@ class SparseArray(CuteMixin, metaclass=MetaCute):
     #  SparseArrayNode *QV4::SparseArray::insert(uint akey)
     address = self.uglySide.call('ritual_ZN3QV411SparseArray6insertEj', akey)
     return QV4.SparseArrayNode._cuteAt(address)
-
-  @staticmethod
-  def keys(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QV4::SparseArray::keys() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QV4.SparseArray.keys' has no cute function yet. Qt's 'QList<int> "
-        "QV4::SparseArray::keys() const': gives a type Python has no way to "
-        "take yet.")

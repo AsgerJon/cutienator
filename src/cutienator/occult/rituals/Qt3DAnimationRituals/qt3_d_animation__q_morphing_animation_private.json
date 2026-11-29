@@ -20,6 +20,90 @@
     ],
     "ritual_ZNK13Qt3DAnimation25QMorphingAnimationPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate13m_minposition": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate13m_minposition": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate13m_maxposition": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate13m_maxposition": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate17m_targetPositions": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate17m_targetPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate10m_morphKey": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate10m_morphKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate16m_attributeNames": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate16m_attributeNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate14m_morphTargets": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate14m_morphTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate11m_flattened": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate11m_flattened": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate8m_method": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate8m_method": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate8m_easing": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate8m_easing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate14m_interpolator": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate14m_interpolator": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate8m_target": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate8m_target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate12m_targetName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate12m_targetName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate15m_currentTarget": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate15m_currentTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate20m_positionConnection": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate20m_positionConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

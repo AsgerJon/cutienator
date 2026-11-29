@@ -19,9 +19,10 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
   from . import QQuickShapeGradient, QQuickShapePathPrivate, QQuickShapeTrim
@@ -51,22 +52,22 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickShapePath that has a ritual and that Python
-  can call so far, 54 names in all: 'metaObject', 'tr', 'strokeColor',
+  can call so far, 56 names in all: 'metaObject', 'tr', 'strokeColor',
   'setStrokeColor', 'strokeWidth', 'setStrokeWidth', 'setStrokeGradient',
   'strokeGradient', 'resetStrokeGradient', 'fillColor', 'setFillColor',
   'fillRule', 'setFillRule', 'joinStyle', 'setJoinStyle', 'miterLimit',
   'setMiterLimit', 'capStyle', 'setCapStyle', 'strokeStyle',
-  'setStrokeStyle', 'dashOffset', 'setDashOffset', 'fillGradient',
-  'setFillGradient', 'resetFillGradient', 'pathHints', 'setPathHints',
-  'fillTransform', 'setFillTransform', 'fillItem', 'setFillItem', 'trim',
-  'hasTrim', 'cosmeticStroke', 'setCosmeticStroke', 'shapePathChanged',
-  'strokeColorChanged', 'strokeWidthChanged', 'fillColorChanged',
-  'fillRuleChanged', 'joinStyleChanged', 'miterLimitChanged',
-  'capStyleChanged', 'strokeStyleChanged', 'dashOffsetChanged',
-  'dashPatternChanged', 'fillGradientChanged', 'pathHintsChanged',
-  'fillTransformChanged', 'fillItemChanged', 'cosmeticStrokeChanged',
-  'strokeGradientChanged', 'd_func'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'setStrokeStyle', 'dashOffset', 'setDashOffset', 'dashPattern',
+  'setDashPattern', 'fillGradient', 'setFillGradient', 'resetFillGradient',
+  'pathHints', 'setPathHints', 'fillTransform', 'setFillTransform',
+  'fillItem', 'setFillItem', 'trim', 'hasTrim', 'cosmeticStroke',
+  'setCosmeticStroke', 'shapePathChanged', 'strokeColorChanged',
+  'strokeWidthChanged', 'fillColorChanged', 'fillRuleChanged',
+  'joinStyleChanged', 'miterLimitChanged', 'capStyleChanged',
+  'strokeStyleChanged', 'dashOffsetChanged', 'dashPatternChanged',
+  'fillGradientChanged', 'pathHintsChanged', 'fillTransformChanged',
+  'fillItemChanged', 'cosmeticStrokeChanged', 'strokeGradientChanged',
+  'd_func'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,10 +78,6 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickShapePath::~QQuickShapePath()': the destructor: Python never
     removes a C++ QQuickShapePath.
-  - Qt's 'QList<qreal> QQuickShapePath::dashPattern() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void QQuickShapePath::setDashPattern(const QList<qreal> &array)':
-    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickShapePathPrivate *QQuickShapePath::d_func() const':
     takes in Python what 'QQuickShapePathPrivate *QQuickShapePath::d_func()'
     takes.
@@ -104,9 +101,6 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickShapePath. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickShapePath that has no cute function yet,
-    'dashPattern', 'setDashPattern', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickShapePath, each a class in here as in
@@ -421,6 +415,24 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
     #  qreal QQuickShapePath::dashOffset() const
     return self.uglySide.call('ritual_ZNK15QQuickShapePath10dashOffsetEv')
 
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QQuickShapePath::dashPattern() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickshapepath.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QQuickShapePath::dashPattern() const
+    address = self.uglySide.call(
+        'ritual_ZNK15QQuickShapePath11dashPatternEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   def fillGradient(self) -> Optional[QQuickShapeGradient]:
     """
     Calls Qt's 'QQuickShapeGradient *QQuickShapePath::fillGradient() const'.
@@ -712,6 +724,29 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
     """
     #  void QQuickShapePath::setDashOffset(qreal offset)
     self.uglySide.call('ritual_ZN15QQuickShapePath13setDashOffsetEd', offset)
+
+  @overload(QList[float])
+  def setDashPattern(self, array: QList[float]) -> None:
+    """
+    Calls Qt's 'void QQuickShapePath::setDashPattern(const QList<qreal>
+    &array)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapepath.html#setDashPattern
+
+    Parameters
+    ----------
+
+    array : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickShapePath::setDashPattern(const QList<qreal> &array)
+    self.uglySide.call(
+        'ritual_ZN15QQuickShapePath14setDashPatternERK5QListIdE',
+        self._valueOf(array),
+    )
 
   @overload(QQuickShapeGradient)
   @overload(NoneType)
@@ -1097,24 +1132,15 @@ class QQuickShapePath(CuteMixin, metaclass=MetaCute):
     from . import QQuickShapePathPrivate
     return QQuickShapePathPrivate._cuteAt(address)
 
-  @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QQuickShapePath::dashPattern() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickShapePath.dashPattern' has no cute function yet. Qt's "
-        "'QList<qreal> QQuickShapePath::dashPattern() const': gives a type "
-        "Python has no way to take yet.")
 
-  @staticmethod
-  def setDashPattern(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickShapePath::setDashPattern(const QList<qreal> &array)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickShapePath.setDashPattern' has no cute function yet. Qt's "
-        "'void QQuickShapePath::setDashPattern(const QList<qreal> &array)': "
-        "names 'QList<qreal>', which has no cute class yet.")
+#  Qt's 'QList<QQuickShapePath *>': the list of QQuickShapePath, which
+#  'QList[QQuickShapePath]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickShapePath.
+QList.createKind(
+    QQuickShapePath, 'address',
+    make='ritual_list_make_QQuickShapePath_ptr',
+    add='ritual_list_add_QQuickShapePath_ptr',
+    size='ritual_list_size_QQuickShapePath_ptr',
+    at='ritual_list_at_QQuickShapePath_ptr',
+    drop='ritual_list_drop_QQuickShapePath_ptr',
+)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
   that has a ritual and that Python can call so far, 6 names in all:
   'setNodeManagers', 'setTechniqueFilter', 'setRenderPassFilter',
   'techniqueFilter', 'renderPassFilter', 'run'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::MaterialParameterGathererJob that Python can read are
+  attributes, 3 in all: 'm_manager', 'm_techniqueFilter',
+  'm_renderPassFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +114,69 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::MaterialParameterGathererJob, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_manager = Field()
+  m_techniqueFilter = Field()
+  m_renderPassFilter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::MaterialParameterGathererJob::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::MaterialParameterGathererJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render28MaterialParameterGathererJob9m_man'
+        'ager',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_techniqueFilter.GET
+  def _getM_techniqueFilter(
+      self,
+  ) -> Optional[Qt3DRender.Render.TechniqueFilter]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::TechniqueFilter *
+    Qt3DRender::Render::MaterialParameterGathererJob::m_techniqueFilter'.
+    """
+    #  reads the data member TechniqueFilter *
+    #      Qt3DRender::Render::MaterialParameterGathererJob::
+    #      m_techniqueFilter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render28MaterialParameterGathererJob17m_te'
+        'chniqueFilter',
+    )
+    return Qt3DRender.Render.TechniqueFilter._cuteAt(address)
+
+  @m_renderPassFilter.GET
+  def _getM_renderPassFilter(
+      self,
+  ) -> Optional[Qt3DRender.Render.RenderPassFilter]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::RenderPassFilter *
+    Qt3DRender::Render::MaterialParameterGathererJob::m_renderPassFilter'.
+    """
+    #  reads the data member RenderPassFilter *
+    #      Qt3DRender::Render::MaterialParameterGathererJob::
+    #      m_renderPassFilter
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render28MaterialParameterGathererJob18m_re'
+        'nderPassFilter',
+    )
+    return Qt3DRender.Render.RenderPassFilter._cuteAt(address)
 
   def techniqueFilter(self) -> Optional[Qt3DRender.Render.TechniqueFilter]:
     """
@@ -167,6 +229,68 @@ class MaterialParameterGathererJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::MaterialParameterGathererJob::m_manager'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::MaterialParameterGathererJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob9m_man'
+        'ager',
+        self._addressOf(value),
+    )
+
+  @m_techniqueFilter.SET
+  def _setM_techniqueFilter(
+      self,
+      value: Qt3DRender.Render.TechniqueFilter,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::TechniqueFilter *
+    Qt3DRender::Render::MaterialParameterGathererJob::m_techniqueFilter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.TechniqueFilter, NoneType)):
+      raise TypeException(
+          'm_techniqueFilter', value, Qt3DRender.Render.TechniqueFilter, NoneType)
+    #  writes the data member TechniqueFilter *
+    #      Qt3DRender::Render::MaterialParameterGathererJob::
+    #      m_techniqueFilter
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob17m_te'
+        'chniqueFilter',
+        self._addressOf(value),
+    )
+
+  @m_renderPassFilter.SET
+  def _setM_renderPassFilter(
+      self,
+      value: Qt3DRender.Render.RenderPassFilter,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::RenderPassFilter *
+    Qt3DRender::Render::MaterialParameterGathererJob::m_renderPassFilter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.RenderPassFilter, NoneType)):
+      raise TypeException(
+          'm_renderPassFilter', value, Qt3DRender.Render.RenderPassFilter, NoneType)
+    #  writes the data member RenderPassFilter *
+    #      Qt3DRender::Render::MaterialParameterGathererJob::
+    #      m_renderPassFilter
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render28MaterialParameterGathererJob18m_re'
+        'nderPassFilter',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.NodeManagers'])
   @overload(NoneType)

@@ -91,3 +91,41 @@ bool ritual_take_Qt3DRender_QAbstractLightPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QAbstractLightPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractLight::Type
+//      Qt3DRender::QAbstractLightPrivate::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractLight::Type ritual_get_10Qt3DRender21QAbstractLightPrivate6m_type(
+    Qt3DRender::QAbstractLightPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAbstractLight::Type
+//      Qt3DRender::QAbstractLightPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QAbstractLightPrivate6m_type(
+    Qt3DRender::QAbstractLightPrivate *self,
+    Qt3DRender::QAbstractLight::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QShaderData *
+//      Qt3DRender::QAbstractLightPrivate::m_shaderData
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderData *ritual_get_10Qt3DRender21QAbstractLightPrivate12m_shaderData(
+    Qt3DRender::QAbstractLightPrivate *self) {
+  return self->m_shaderData;
+}
+
+//  writes the data member QShaderData *
+//      Qt3DRender::QAbstractLightPrivate::m_shaderData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender21QAbstractLightPrivate12m_shaderData(
+    Qt3DRender::QAbstractLightPrivate *self,
+    Qt3DRender::QShaderData *value) {
+  self->m_shaderData = value;
+}

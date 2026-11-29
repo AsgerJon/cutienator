@@ -17,7 +17,7 @@ from ..QtCore import Qt, QList
 from . import QTabWidget, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QEvent, QMetaObject, QPoint, QSize
   from ..QtGui import QContextMenuEvent
@@ -53,7 +53,7 @@ class QMainWindow(QWidget):
   -----------
 
   Every function of Qt's QMainWindow that has a ritual and that Python can
-  call so far, 55 names in all: 'metaObject', 'tr', 'iconSize',
+  call so far, 56 names in all: 'metaObject', 'tr', 'iconSize',
   'setIconSize', 'toolButtonStyle', 'setToolButtonStyle', 'isAnimated',
   'isDockNestingEnabled', 'documentMode', 'setDocumentMode', 'tabShape',
   'setTabShape', 'tabPosition', 'setTabPosition', 'setDockOptions',
@@ -64,8 +64,8 @@ class QMainWindow(QWidget):
   'removeToolBar', 'removeToolBarBreak', 'unifiedTitleAndToolBarOnMac',
   'toolBarArea', 'toolBarBreak', 'addDockWidget', 'splitDockWidget',
   'tabifyDockWidget', 'tabifiedDockWidgets', 'removeDockWidget',
-  'restoreDockWidget', 'dockWidgetArea', 'saveState', 'restoreState',
-  'createPopupMenu', 'setAnimated', 'setDockNestingEnabled',
+  'restoreDockWidget', 'dockWidgetArea', 'resizeDocks', 'saveState',
+  'restoreState', 'createPopupMenu', 'setAnimated', 'setDockNestingEnabled',
   'setUnifiedTitleAndToolBarOnMac', 'iconSizeChanged',
   'toolButtonStyleChanged', 'tabifiedDockWidgetActivated',
   'contextMenuEvent', 'event'. It can be made from Python, in 1 way; see
@@ -80,9 +80,6 @@ class QMainWindow(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMainWindow::~QMainWindow()': the destructor: Python never removes
     a C++ QMainWindow.
-  - Qt's 'void QMainWindow::resizeDocks(const QList<QDockWidget *> &docks,
-    const QList<int> &sizes, Qt::Orientation orientation)': names
-    'QList<int>', which has no cute class yet.
   - Qt's 'QMainWindowPrivate *QMainWindow::d_func()': gives
     'QMainWindowPrivate', which has no cute class yet.
   - Qt's 'const QMainWindowPrivate *QMainWindow::d_func() const': gives
@@ -107,9 +104,6 @@ class QMainWindow(QWidget):
   - Qt tells when it has removed the C++ QMainWindow. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QMainWindow that has no cute function yet,
-    'resizeDocks', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QMainWindow, each a class in here as in C++,
@@ -1393,6 +1387,43 @@ class QMainWindow(QWidget):
         self._addressOf(dockwidget),
     )
 
+  @overload(QList[QDockWidget], QList[int], Qt.Orientation)
+  def resizeDocks(
+      self,
+      docks: QList[QDockWidget],
+      sizes: QList[int],
+      orientation: Qt.Orientation,
+  ) -> None:
+    """
+    Calls Qt's 'void QMainWindow::resizeDocks(const QList<QDockWidget *>
+    &docks, const QList<int> &sizes, Qt::Orientation orientation)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmainwindow.html#resizeDocks
+
+    Parameters
+    ----------
+
+    docks : QList[QDockWidget]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    sizes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    orientation : Qt.Orientation
+      Passed on as its number.
+    """
+    #  void QMainWindow::resizeDocks(const QList<QDockWidget *> &docks, const
+    #      QList<int> &sizes, Qt::Orientation orientation)
+    self.uglySide.call(
+        'ritual_ZN11QMainWindow11resizeDocksERK5QListIP11QDockWidgetERKS0_I'
+        'iEN2Qt11OrientationE',
+        self._valueOf(docks), self._valueOf(sizes), orientation.value,
+    )
+
   @overload(QByteArray)
   @overload(QByteArray, int)
   def restoreState(self, state: QByteArray, version: int = 0) -> bool:
@@ -1554,16 +1585,3 @@ class QMainWindow(QWidget):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QMainWindow5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(event))
-
-  @staticmethod
-  def resizeDocks(*__, **_) -> Never:
-    """
-    Qt's 'void QMainWindow::resizeDocks(const QList<QDockWidget *> &docks,
-    const QList<int> &sizes, Qt::Orientation orientation)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QMainWindow.resizeDocks' has no cute function yet. Qt's 'void "
-        "QMainWindow::resizeDocks(const QList<QDockWidget *> &docks, const "
-        "QList<int> &sizes, Qt::Orientation orientation)': names "
-        "'QList<int>', which has no cute class yet.")

@@ -14,6 +14,8 @@
     "ritual_ZN22QModelIndexListForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QModelIndexListForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QModelIndexListForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QModelIndexListForeignC1Ev": ["address"],
+    "ritual_ZN22QModelIndexListForeignC1ERKS_": ["address", "address"]
   }
 }

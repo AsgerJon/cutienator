@@ -14,3 +14,39 @@ void ritual_ZN3QV44Heap32StringIteratorObjectOffsetStructD1Ev(
     QV4::Heap::StringIteratorObjectOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::StringIteratorObjectOffsetStruct::StringIteratorObjectOffsetSt
+//      ruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::StringIteratorObjectOffsetStruct *ritual_ZN3QV44Heap32StringIteratorObjectOffsetStructC1Ev() {
+  return new QV4::Heap::StringIteratorObjectOffsetStruct();
+}
+
+//  QV4::Heap::StringIteratorObjectOffsetStruct::StringIteratorObjectOffsetSt
+//      ruct(const QV4::Heap::StringIteratorObjectOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::StringIteratorObjectOffsetStruct *ritual_ZN3QV44Heap32StringIteratorObjectOffsetStructC1ERKS1_(
+    const QV4::Heap::StringIteratorObjectOffsetStruct *other) {
+  return new QV4::Heap::StringIteratorObjectOffsetStruct(*other);
+}
+
+//  reads the data member quint32
+//      QV4::Heap::StringIteratorObjectOffsetStruct::nextIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_3QV44Heap32StringIteratorObjectOffsetStruct9nextIndex(
+    QV4::Heap::StringIteratorObjectOffsetStruct *self) {
+  return self->nextIndex;
+}
+
+//  writes the data member quint32
+//      QV4::Heap::StringIteratorObjectOffsetStruct::nextIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap32StringIteratorObjectOffsetStruct9nextIndex(
+    QV4::Heap::StringIteratorObjectOffsetStruct *self,
+    quint32 value) {
+  self->nextIndex = value;
+}

@@ -224,3 +224,137 @@ void ritual_ZN25SkyMaterialBackgroundPassD1Ev(
     SkyMaterialBackgroundPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRenderLayer * SkyMaterialBackgroundPass::layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_25SkyMaterialBackgroundPass5layer(
+    SkyMaterialBackgroundPass *self) {
+  return self->layer;
+}
+
+//  writes the data member QSSGRenderLayer * SkyMaterialBackgroundPass::layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass5layer(
+    SkyMaterialBackgroundPass *self,
+    QSSGRenderLayer *value) {
+  self->layer = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      SkyMaterialBackgroundPass::rpDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_25SkyMaterialBackgroundPass6rpDesc(
+    SkyMaterialBackgroundPass *self) {
+  return self->rpDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      SkyMaterialBackgroundPass::rpDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass6rpDesc(
+    SkyMaterialBackgroundPass *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rpDesc = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState
+//      SkyMaterialBackgroundPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_25SkyMaterialBackgroundPass2ps(
+    SkyMaterialBackgroundPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState
+//      SkyMaterialBackgroundPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass2ps(
+    SkyMaterialBackgroundPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member bool SkyMaterialBackgroundPass::skipTonemapping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25SkyMaterialBackgroundPass15skipTonemapping(
+    SkyMaterialBackgroundPass *self) {
+  return self->skipTonemapping;
+}
+
+//  writes the data member bool SkyMaterialBackgroundPass::skipTonemapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass15skipTonemapping(
+    SkyMaterialBackgroundPass *self,
+    bool value) {
+  self->skipTonemapping = value;
+}
+
+//  reads the data member bool SkyMaterialBackgroundPass::ready
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25SkyMaterialBackgroundPass5ready(
+    SkyMaterialBackgroundPass *self) {
+  return self->ready;
+}
+
+//  writes the data member bool SkyMaterialBackgroundPass::ready
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass5ready(
+    SkyMaterialBackgroundPass *self,
+    bool value) {
+  self->ready = value;
+}
+
+//  reads the data member int SkyMaterialBackgroundPass::scaleDivisor
+extern "C" Q_DECL_EXPORT
+int ritual_get_25SkyMaterialBackgroundPass12scaleDivisor(
+    SkyMaterialBackgroundPass *self) {
+  return self->scaleDivisor;
+}
+
+//  writes the data member int SkyMaterialBackgroundPass::scaleDivisor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass12scaleDivisor(
+    SkyMaterialBackgroundPass *self,
+    int value) {
+  self->scaleDivisor = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      SkyMaterialBackgroundPass::backgroundSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_25SkyMaterialBackgroundPass13backgroundSrb(
+    SkyMaterialBackgroundPass *self) {
+  return self->backgroundSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      SkyMaterialBackgroundPass::backgroundSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass13backgroundSrb(
+    SkyMaterialBackgroundPass *self,
+    QRhiShaderResourceBindings *value) {
+  self->backgroundSrb = value;
+}
+
+//  reads the data member QSSGRhiRenderableTexture *
+//      SkyMaterialBackgroundPass::offscreenTexture
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_25SkyMaterialBackgroundPass16offscreenTexture(
+    SkyMaterialBackgroundPass *self) {
+  return self->offscreenTexture;
+}
+
+//  writes the data member QSSGRhiRenderableTexture *
+//      SkyMaterialBackgroundPass::offscreenTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25SkyMaterialBackgroundPass16offscreenTexture(
+    SkyMaterialBackgroundPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->offscreenTexture = value;
+}

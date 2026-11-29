@@ -14,7 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObjectPrivate
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -34,8 +39,10 @@ class QNetworkCookieJarPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QNetworkCookieJarPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QNetworkCookieJarPrivate that Python can read are attributes, 1 in all:
+  'allCookies'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +81,12 @@ class QNetworkCookieJarPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkCookieJarPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  allCookies = Field()
 
   #  Virtual Variables
 
@@ -81,9 +94,44 @@ class QNetworkCookieJarPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @allCookies.GET
+  def _getAllCookies(self) -> QList[QNetworkCookie]:
+    """
+    Reads Qt's data member 'QList<QNetworkCookie>
+    QNetworkCookieJarPrivate::allCookies' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QNetworkCookieJarPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QNetworkCookie>
+    #      QNetworkCookieJarPrivate::allCookies
+    address = self.uglySide.call(
+        'ritual_get_24QNetworkCookieJarPrivate10allCookies',
+    )
+    from . import QNetworkCookie
+    return QList[QNetworkCookie]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @allCookies.SET
+  def _setAllCookies(self, value: QList[QNetworkCookie]) -> None:
+    """
+    Writes Qt's data member 'QList<QNetworkCookie>
+    QNetworkCookieJarPrivate::allCookies'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QNetworkCookie
+    if isinstance(value, (list, tuple)):
+      value = QList[QNetworkCookie](value)
+    if not isinstance(value, QList[QNetworkCookie]):
+      raise TypeException('allCookies', value, QList[QNetworkCookie])
+    #  writes the data member QList<QNetworkCookie>
+    #      QNetworkCookieJarPrivate::allCookies
+    self.uglySide.call(
+        'ritual_set_24QNetworkCookieJarPrivate10allCookies',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +144,21 @@ class QNetworkCookieJarPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkCookieJarPrivate::QNetworkCookieJarPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkcookiejarprivate.html
+    """
+    #  QNetworkCookieJarPrivate::QNetworkCookieJarPrivate()
+    self._noteCreation(QNetworkCookieJarPrivate, lambda: Rituals.call(
+        'ritual_ZN24QNetworkCookieJarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

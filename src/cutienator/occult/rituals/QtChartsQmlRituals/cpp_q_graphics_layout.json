@@ -8,6 +8,8 @@
     "ritual_ZN18CppQGraphicsLayout20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18CppQGraphicsLayoutD1Ev": ["nothing", "address"]
+    "ritual_ZN18CppQGraphicsLayoutD1Ev": ["nothing", "address"],
+    "ritual_ZN18CppQGraphicsLayoutC1Ev": ["address"],
+    "ritual_ZN18CppQGraphicsLayoutC1ERKS_": ["address", "address"]
   }
 }

@@ -23,3 +23,22 @@ const QVectorPath *ritual_ZN20QVectorPathConverter10vectorPathEv(
     QVectorPathConverter *self) {
   return &(self->vectorPath());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVectorPathData QVectorPathConverter::pathData
+extern "C" Q_DECL_EXPORT
+QVectorPathConverter::QVectorPathData *ritual_get_20QVectorPathConverter8pathData(
+    QVectorPathConverter *self) {
+  return &self->pathData;
+}
+
+//  writes the data member QVectorPathData QVectorPathConverter::pathData
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QVectorPathConverter8pathData(
+    QVectorPathConverter *self,
+    const QVectorPathConverter::QVectorPathData *value) {
+  self->pathData = *value;
+}

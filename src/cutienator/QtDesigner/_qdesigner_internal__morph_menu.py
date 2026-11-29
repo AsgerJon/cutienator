@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class MorphMenu(QObject):
   Every function of Qt's qdesigner_internal::MorphMenu that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'populate', 'slotMorph', 'populateMenu'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's qdesigner_internal::MorphMenu
+  that Python can read are attributes, 4 in all: 'm_subMenuAction', 'm_menu',
+  'm_widget', 'm_formWindow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,75 @@ class MorphMenu(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::MorphMenu, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_subMenuAction = Field()
+  m_menu = Field()
+  m_widget = Field()
+  m_formWindow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_subMenuAction.GET
+  def _getM_subMenuAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::MorphMenu::m_subMenuAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::MorphMenu::m_subMenuAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal9MorphMenu15m_subMenuAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_menu.GET
+  def _getM_menu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QMenu * qdesigner_internal::MorphMenu::m_menu'.
+    """
+    #  reads the data member QMenu * qdesigner_internal::MorphMenu::m_menu
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal9MorphMenu6m_menu',
+    )
+    from ..QtWidgets import QMenu
+    return QMenu._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::MorphMenu::m_widget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::MorphMenu::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal9MorphMenu8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::MorphMenu::m_formWindow'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::MorphMenu::m_formWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal9MorphMenu12m_formWindow',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -182,6 +249,73 @@ class MorphMenu(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_subMenuAction.SET
+  def _setM_subMenuAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::MorphMenu::m_subMenuAction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_subMenuAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::MorphMenu::m_subMenuAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal9MorphMenu15m_subMenuAction',
+        self._addressOf(value),
+    )
+
+  @m_menu.SET
+  def _setM_menu(self, value: QMenu) -> None:
+    """
+    Writes Qt's data member 'QMenu * qdesigner_internal::MorphMenu::m_menu'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QMenu
+    if not isinstance(value, (QMenu, NoneType)):
+      raise TypeException('m_menu', value, QMenu, NoneType)
+    #  writes the data member QMenu * qdesigner_internal::MorphMenu::m_menu
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal9MorphMenu6m_menu',
+        self._addressOf(value),
+    )
+
+  @m_widget.SET
+  def _setM_widget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::MorphMenu::m_widget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_widget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::MorphMenu::m_widget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal9MorphMenu8m_widget',
+        self._addressOf(value),
+    )
+
+  @m_formWindow.SET
+  def _setM_formWindow(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::MorphMenu::m_formWindow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::MorphMenu::m_formWindow
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal9MorphMenu12m_formWindow',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,12 @@
     ],
     "ritual_ZN37QQmlPropertyToBindablePropertyBinding6updateI37QQmlBindableToBindablePropertyBindingEEb9QMetaTypeP20QUntypedPropertyDataPv": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_37QQmlPropertyToBindablePropertyBinding9m_binding": [
+      "address", "address"
+    ],
+    "ritual_set_37QQmlPropertyToBindablePropertyBinding9m_binding": [
+      "nothing", "address", "address"
     ]
   }
 }

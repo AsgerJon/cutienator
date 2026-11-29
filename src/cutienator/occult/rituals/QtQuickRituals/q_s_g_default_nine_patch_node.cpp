@@ -246,3 +246,54 @@ void ritual_own_ZN23QSGDefaultNinePatchNode6updateEv(
     QSGDefaultNinePatchNode *self) {
   self->QSGDefaultNinePatchNode::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QRectF QSGDefaultNinePatchNode::m_bounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_23QSGDefaultNinePatchNode8m_bounds(
+    QSGDefaultNinePatchNode *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QRectF QSGDefaultNinePatchNode::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultNinePatchNode8m_bounds(
+    QSGDefaultNinePatchNode *self,
+    const QRectF *value) {
+  self->m_bounds = *value;
+}
+
+//  reads the data member qreal QSGDefaultNinePatchNode::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QSGDefaultNinePatchNode18m_devicePixelRatio(
+    QSGDefaultNinePatchNode *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal QSGDefaultNinePatchNode::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultNinePatchNode18m_devicePixelRatio(
+    QSGDefaultNinePatchNode *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member QVector4D QSGDefaultNinePatchNode::m_padding
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_23QSGDefaultNinePatchNode9m_padding(
+    QSGDefaultNinePatchNode *self) {
+  return &self->m_padding;
+}
+
+//  writes the data member QVector4D QSGDefaultNinePatchNode::m_padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGDefaultNinePatchNode9m_padding(
+    QSGDefaultNinePatchNode *self,
+    const QVector4D *value) {
+  self->m_padding = *value;
+}

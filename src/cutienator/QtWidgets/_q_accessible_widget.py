@@ -65,6 +65,9 @@ class QAccessibleWidget(QAccessibleObject, QAccessibleActionInterface):
     t)': gives 'void', which has no cute class yet.
   - Qt's 'QAccessibleWidget::~QAccessibleWidget()': the destructor: Python
     never removes a C++ QAccessibleWidget.
+  - Qt's 'reads the data member QAccessibleWidgetPrivate *
+    QAccessibleWidget::d': gives 'QAccessibleWidgetPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

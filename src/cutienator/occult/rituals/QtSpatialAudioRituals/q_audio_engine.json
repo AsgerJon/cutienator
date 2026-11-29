@@ -53,6 +53,8 @@
     "ritual_ZN12QAudioEngine6resumeEv": ["nothing", "address"],
     "ritual_ZN12QAudioEngine6d_funcEv": ["address", "address"],
     "ritual_ZNK12QAudioEngine6d_funcEv": ["address", "address"],
-    "ritual_take_QAudioEngine": ["bool", "address", "chars", "address"]
+    "ritual_take_QAudioEngine": ["bool", "address", "chars", "address"],
+    "ritual_get_12QAudioEngine6unused": ["address", "address"],
+    "ritual_set_12QAudioEngine6unused": ["nothing", "address", "address"]
   }
 }

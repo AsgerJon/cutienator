@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,8 @@ class QKtxHandler(QTextureFileHandler):
   Every function of Qt's QKtxHandler that has a ritual and that Python can
   call so far, 3 names in all: 'canRead', 'read', 'decode'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QKtxHandler that Python can read are
+  attributes, 1 in all: 'inverseEndian'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +64,10 @@ class QKtxHandler(QTextureFileHandler):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  4 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 the
+  compiler refuses its ritual as it would be written here; 1 leans on
+  'QKtxHandler.
 
   What to expect
   --------------
@@ -76,7 +81,7 @@ class QKtxHandler(QTextureFileHandler):
     is as in C++.
   - A function giving a QKtxHandler back gives a copy the ritual made for
     Python, in a new cute QKtxHandler.
-  - Each name of Qt's QKtxHandler that has no cute function yet,
+  - Each name of Qt's QKtxHandler that has no cute function yet, '__init__',
     'checkHeader', 'decodeKeyValues', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -134,12 +139,26 @@ class QKtxHandler(QTextureFileHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKtxHandler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  inverseEndian = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @inverseEndian.GET
+  def _getInverseEndian(self) -> bool:
+    """
+    Reads Qt's data member 'bool QKtxHandler::inverseEndian'.
+    """
+    #  reads the data member bool QKtxHandler::inverseEndian
+    return self.uglySide.call('ritual_get_11QKtxHandler13inverseEndian')
 
   @overload(int)
   def decode(self, val: int) -> int:
@@ -161,6 +180,17 @@ class QKtxHandler(QTextureFileHandler):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @inverseEndian.SET
+  def _setInverseEndian(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QKtxHandler::inverseEndian'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inverseEndian', value, bool)
+    #  writes the data member bool QKtxHandler::inverseEndian
+    self.uglySide.call('ritual_set_11QKtxHandler13inverseEndian', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +202,25 @@ class QKtxHandler(QTextureFileHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QKtxHandler::QKtxHandler()': the compiler refuses its ritual as
+      it would be written here: call to implicitly-deleted default
+      constructor of 'CuteQKtxHandler'.
+    - Qt's 'QKtxHandler::QKtxHandler(const QKtxHandler &other)': leans on
+      'QKtxHandler::read()', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QKtxHandler.__init__' has no cute function yet. Qt's "
+        "'QKtxHandler::QKtxHandler()': the compiler refuses its ritual as "
+        "it would be written here: call to implicitly-deleted default "
+        "constructor of 'CuteQKtxHandler'. Qt's "
+        "'QKtxHandler::QKtxHandler(const QKtxHandler &other)': leans on "
+        "'QKtxHandler::read()', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

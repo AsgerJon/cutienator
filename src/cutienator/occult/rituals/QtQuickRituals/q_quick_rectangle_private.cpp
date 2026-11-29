@@ -407,3 +407,71 @@ bool ritual_take_QQuickRectanglePrivate(
     void *call) {
   return static_cast<CuteQQuickRectanglePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+#include <QtQml/QtQml>
+#include <QtQml/qjsvalue.h>
+
+//  reads the data member QColor QQuickRectanglePrivate::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QQuickRectanglePrivate5color(
+    QQuickRectanglePrivate *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QQuickRectanglePrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate5color(
+    QQuickRectanglePrivate *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QJSValue QQuickRectanglePrivate::gradient
+extern "C" Q_DECL_EXPORT
+QJSValue *ritual_get_22QQuickRectanglePrivate8gradient(
+    QQuickRectanglePrivate *self) {
+  return &self->gradient;
+}
+
+//  writes the data member QJSValue QQuickRectanglePrivate::gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate8gradient(
+    QQuickRectanglePrivate *self,
+    const QJSValue *value) {
+  self->gradient = *value;
+}
+
+//  reads the data member QQuickPen * QQuickRectanglePrivate::pen
+extern "C" Q_DECL_EXPORT
+QQuickPen *ritual_get_22QQuickRectanglePrivate3pen(
+    QQuickRectanglePrivate *self) {
+  return self->pen;
+}
+
+//  writes the data member QQuickPen * QQuickRectanglePrivate::pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate3pen(
+    QQuickRectanglePrivate *self,
+    QQuickPen *value) {
+  self->pen = value;
+}
+
+//  reads the data member qreal QQuickRectanglePrivate::radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickRectanglePrivate6radius(
+    QQuickRectanglePrivate *self) {
+  return self->radius;
+}
+
+//  writes the data member qreal QQuickRectanglePrivate::radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickRectanglePrivate6radius(
+    QQuickRectanglePrivate *self,
+    qreal value) {
+  self->radius = value;
+}

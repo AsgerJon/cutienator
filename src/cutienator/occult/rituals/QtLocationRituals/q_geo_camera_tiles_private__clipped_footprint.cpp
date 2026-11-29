@@ -38,3 +38,66 @@ void ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintD1Ev(
     QGeoCameraTilesPrivate::ClippedFootprint *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoCameraTilesPrivate::ClippedFootprint::ClippedFootprint(const
+//      QGeoCameraTilesPrivate::ClippedFootprint &other)
+extern "C" Q_DECL_EXPORT
+QGeoCameraTilesPrivate::ClippedFootprint *ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1ERKS0_(
+    const QGeoCameraTilesPrivate::ClippedFootprint *other) {
+  return new QGeoCameraTilesPrivate::ClippedFootprint(*other);
+}
+
+//  reads the data member PolygonVector
+//      QGeoCameraTilesPrivate::ClippedFootprint::left
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector3D> *ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint4left(
+    QGeoCameraTilesPrivate::ClippedFootprint *self) {
+  return &self->left;
+}
+
+//  writes the data member PolygonVector
+//      QGeoCameraTilesPrivate::ClippedFootprint::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint4left(
+    QGeoCameraTilesPrivate::ClippedFootprint *self,
+    const QList<QDoubleVector3D> *value) {
+  self->left = *value;
+}
+
+//  reads the data member PolygonVector
+//      QGeoCameraTilesPrivate::ClippedFootprint::mid
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector3D> *ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint3mid(
+    QGeoCameraTilesPrivate::ClippedFootprint *self) {
+  return &self->mid;
+}
+
+//  writes the data member PolygonVector
+//      QGeoCameraTilesPrivate::ClippedFootprint::mid
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint3mid(
+    QGeoCameraTilesPrivate::ClippedFootprint *self,
+    const QList<QDoubleVector3D> *value) {
+  self->mid = *value;
+}
+
+//  reads the data member PolygonVector
+//      QGeoCameraTilesPrivate::ClippedFootprint::right
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector3D> *ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint5right(
+    QGeoCameraTilesPrivate::ClippedFootprint *self) {
+  return &self->right;
+}
+
+//  writes the data member PolygonVector
+//      QGeoCameraTilesPrivate::ClippedFootprint::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint5right(
+    QGeoCameraTilesPrivate::ClippedFootprint *self,
+    const QList<QDoubleVector3D> *value) {
+  self->right = *value;
+}

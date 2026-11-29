@@ -40,6 +40,24 @@
     ],
     "ritual_own_ZN24QAbstractLayoutStyleInfo10invalidateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QAbstractLayoutStyleInfo10m_isWindow": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QAbstractLayoutStyleInfo10m_isWindow": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QAbstractLayoutStyleInfo15m_hSpacingState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QAbstractLayoutStyleInfo15m_hSpacingState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QAbstractLayoutStyleInfo15m_vSpacingState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QAbstractLayoutStyleInfo15m_vSpacingState": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

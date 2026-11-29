@@ -59,3 +59,124 @@ void ritual_ZN24QGeoTiledMapReplyPrivateD1Ev(
     QGeoTiledMapReplyPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QGeoTiledMapReplyPrivate::QGeoTiledMapReplyPrivate(const
+//      QGeoTiledMapReplyPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapReplyPrivate *ritual_ZN24QGeoTiledMapReplyPrivateC1ERKS_(
+    const QGeoTiledMapReplyPrivate *other) {
+  return new QGeoTiledMapReplyPrivate(*other);
+}
+
+//  reads the data member QGeoTiledMapReply::Error
+//      QGeoTiledMapReplyPrivate::error
+extern "C" Q_DECL_EXPORT
+QGeoTiledMapReply::Error ritual_get_24QGeoTiledMapReplyPrivate5error(
+    QGeoTiledMapReplyPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QGeoTiledMapReply::Error
+//      QGeoTiledMapReplyPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate5error(
+    QGeoTiledMapReplyPrivate *self,
+    QGeoTiledMapReply::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QString QGeoTiledMapReplyPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QGeoTiledMapReplyPrivate11errorString(
+    QGeoTiledMapReplyPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QGeoTiledMapReplyPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate11errorString(
+    QGeoTiledMapReplyPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member bool QGeoTiledMapReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QGeoTiledMapReplyPrivate10isFinished(
+    QGeoTiledMapReplyPrivate *self) {
+  return self->isFinished;
+}
+
+//  writes the data member bool QGeoTiledMapReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate10isFinished(
+    QGeoTiledMapReplyPrivate *self,
+    bool value) {
+  self->isFinished = value;
+}
+
+//  reads the data member bool QGeoTiledMapReplyPrivate::isCached
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QGeoTiledMapReplyPrivate8isCached(
+    QGeoTiledMapReplyPrivate *self) {
+  return self->isCached;
+}
+
+//  writes the data member bool QGeoTiledMapReplyPrivate::isCached
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate8isCached(
+    QGeoTiledMapReplyPrivate *self,
+    bool value) {
+  self->isCached = value;
+}
+
+//  reads the data member QGeoTileSpec QGeoTiledMapReplyPrivate::spec
+extern "C" Q_DECL_EXPORT
+QGeoTileSpec *ritual_get_24QGeoTiledMapReplyPrivate4spec(
+    QGeoTiledMapReplyPrivate *self) {
+  return &self->spec;
+}
+
+//  writes the data member QGeoTileSpec QGeoTiledMapReplyPrivate::spec
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate4spec(
+    QGeoTiledMapReplyPrivate *self,
+    const QGeoTileSpec *value) {
+  self->spec = *value;
+}
+
+//  reads the data member QByteArray QGeoTiledMapReplyPrivate::mapImageData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QGeoTiledMapReplyPrivate12mapImageData(
+    QGeoTiledMapReplyPrivate *self) {
+  return &self->mapImageData;
+}
+
+//  writes the data member QByteArray QGeoTiledMapReplyPrivate::mapImageData
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate12mapImageData(
+    QGeoTiledMapReplyPrivate *self,
+    const QByteArray *value) {
+  self->mapImageData = *value;
+}
+
+//  reads the data member QString QGeoTiledMapReplyPrivate::mapImageFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QGeoTiledMapReplyPrivate14mapImageFormat(
+    QGeoTiledMapReplyPrivate *self) {
+  return new QString(self->mapImageFormat);
+}
+
+//  writes the data member QString QGeoTiledMapReplyPrivate::mapImageFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGeoTiledMapReplyPrivate14mapImageFormat(
+    QGeoTiledMapReplyPrivate *self,
+    const QString *value) {
+  self->mapImageFormat = *value;
+}

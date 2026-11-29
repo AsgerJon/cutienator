@@ -296,3 +296,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLineF(QList<QLineF> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLineF::QLineF(const QLineF &other)
+extern "C" Q_DECL_EXPORT
+QLineF *ritual_ZN6QLineFC1ERKS_(const QLineF *other) {
+  return new QLineF(*other);
+}
+
+//  reads the data member QPointF QLineF::pt1
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_6QLineF3pt1(QLineF *self) {
+  return &self->pt1;
+}
+
+//  writes the data member QPointF QLineF::pt1
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QLineF3pt1(QLineF *self, const QPointF *value) {
+  self->pt1 = *value;
+}
+
+//  reads the data member QPointF QLineF::pt2
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_6QLineF3pt2(QLineF *self) {
+  return &self->pt2;
+}
+
+//  writes the data member QPointF QLineF::pt2
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QLineF3pt2(QLineF *self, const QPointF *value) {
+  self->pt2 = *value;
+}

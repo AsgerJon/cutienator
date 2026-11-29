@@ -370,3 +370,189 @@ bool ritual_take_QQuickSpriteSequencePrivate(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+#include <QtQuick/6.12.0/QtQuick/private/qquicksprite_p.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickSprite *>
+//      QQuickSpriteSequencePrivate::m_sprites
+extern "C" Q_DECL_EXPORT
+QList<QQuickSprite *> *ritual_get_27QQuickSpriteSequencePrivate9m_sprites(
+    QQuickSpriteSequencePrivate *self) {
+  return &self->m_sprites;
+}
+
+//  writes the data member QList<QQuickSprite *>
+//      QQuickSpriteSequencePrivate::m_sprites
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate9m_sprites(
+    QQuickSpriteSequencePrivate *self,
+    const QList<QQuickSprite *> *value) {
+  self->m_sprites = *value;
+}
+
+//  reads the data member QQuickSpriteEngine *
+//      QQuickSpriteSequencePrivate::m_spriteEngine
+extern "C" Q_DECL_EXPORT
+QQuickSpriteEngine *ritual_get_27QQuickSpriteSequencePrivate14m_spriteEngine(
+    QQuickSpriteSequencePrivate *self) {
+  return self->m_spriteEngine;
+}
+
+//  writes the data member QQuickSpriteEngine *
+//      QQuickSpriteSequencePrivate::m_spriteEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate14m_spriteEngine(
+    QQuickSpriteSequencePrivate *self,
+    QQuickSpriteEngine *value) {
+  self->m_spriteEngine = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QQuickSpriteSequencePrivate::m_timestamp
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_27QQuickSpriteSequencePrivate11m_timestamp(
+    QQuickSpriteSequencePrivate *self) {
+  return &self->m_timestamp;
+}
+
+//  writes the data member QElapsedTimer
+//      QQuickSpriteSequencePrivate::m_timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate11m_timestamp(
+    QQuickSpriteSequencePrivate *self,
+    const QElapsedTimer *value) {
+  self->m_timestamp = *value;
+}
+
+//  reads the data member int QQuickSpriteSequencePrivate::m_curFrame
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickSpriteSequencePrivate10m_curFrame(
+    QQuickSpriteSequencePrivate *self) {
+  return self->m_curFrame;
+}
+
+//  writes the data member int QQuickSpriteSequencePrivate::m_curFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate10m_curFrame(
+    QQuickSpriteSequencePrivate *self,
+    int value) {
+  self->m_curFrame = value;
+}
+
+//  reads the data member bool QQuickSpriteSequencePrivate::m_pleaseReset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickSpriteSequencePrivate13m_pleaseReset(
+    QQuickSpriteSequencePrivate *self) {
+  return self->m_pleaseReset;
+}
+
+//  writes the data member bool QQuickSpriteSequencePrivate::m_pleaseReset
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate13m_pleaseReset(
+    QQuickSpriteSequencePrivate *self,
+    bool value) {
+  self->m_pleaseReset = value;
+}
+
+//  reads the data member bool QQuickSpriteSequencePrivate::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickSpriteSequencePrivate9m_running(
+    QQuickSpriteSequencePrivate *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuickSpriteSequencePrivate::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate9m_running(
+    QQuickSpriteSequencePrivate *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member bool QQuickSpriteSequencePrivate::m_interpolate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickSpriteSequencePrivate13m_interpolate(
+    QQuickSpriteSequencePrivate *self) {
+  return self->m_interpolate;
+}
+
+//  writes the data member bool QQuickSpriteSequencePrivate::m_interpolate
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate13m_interpolate(
+    QQuickSpriteSequencePrivate *self,
+    bool value) {
+  self->m_interpolate = value;
+}
+
+//  reads the data member QString QQuickSpriteSequencePrivate::m_goalState
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickSpriteSequencePrivate11m_goalState(
+    QQuickSpriteSequencePrivate *self) {
+  return new QString(self->m_goalState);
+}
+
+//  writes the data member QString QQuickSpriteSequencePrivate::m_goalState
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate11m_goalState(
+    QQuickSpriteSequencePrivate *self,
+    const QString *value) {
+  self->m_goalState = *value;
+}
+
+//  reads the data member QString QQuickSpriteSequencePrivate::m_curState
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickSpriteSequencePrivate10m_curState(
+    QQuickSpriteSequencePrivate *self) {
+  return new QString(self->m_curState);
+}
+
+//  writes the data member QString QQuickSpriteSequencePrivate::m_curState
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate10m_curState(
+    QQuickSpriteSequencePrivate *self,
+    const QString *value) {
+  self->m_curState = *value;
+}
+
+//  reads the data member int QQuickSpriteSequencePrivate::m_curStateIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickSpriteSequencePrivate13m_curStateIdx(
+    QQuickSpriteSequencePrivate *self) {
+  return self->m_curStateIdx;
+}
+
+//  writes the data member int QQuickSpriteSequencePrivate::m_curStateIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate13m_curStateIdx(
+    QQuickSpriteSequencePrivate *self,
+    int value) {
+  self->m_curStateIdx = value;
+}
+
+//  reads the data member QSize QQuickSpriteSequencePrivate::m_sheetSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_27QQuickSpriteSequencePrivate11m_sheetSize(
+    QQuickSpriteSequencePrivate *self) {
+  return &self->m_sheetSize;
+}
+
+//  writes the data member QSize QQuickSpriteSequencePrivate::m_sheetSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickSpriteSequencePrivate11m_sheetSize(
+    QQuickSpriteSequencePrivate *self,
+    const QSize *value) {
+  self->m_sheetSize = *value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

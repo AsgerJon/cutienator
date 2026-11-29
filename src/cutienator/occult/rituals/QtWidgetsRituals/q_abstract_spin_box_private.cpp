@@ -1473,3 +1473,610 @@ QVariant *ritual_own_ZNK23QAbstractSpinBoxPrivate28calculateAdaptiveDecimalStepE
 
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(spinbox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(spinbox)
+#if QT_CONFIG(spinbox)
+#include <QtCore/qrect.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QString QAbstractSpinBoxPrivate::prefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QAbstractSpinBoxPrivate6prefix(
+    QAbstractSpinBoxPrivate *self) {
+  return new QString(self->prefix);
+}
+
+//  writes the data member QString QAbstractSpinBoxPrivate::prefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate6prefix(
+    QAbstractSpinBoxPrivate *self,
+    const QString *value) {
+  self->prefix = *value;
+}
+
+//  reads the data member QString QAbstractSpinBoxPrivate::suffix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QAbstractSpinBoxPrivate6suffix(
+    QAbstractSpinBoxPrivate *self) {
+  return new QString(self->suffix);
+}
+
+//  writes the data member QString QAbstractSpinBoxPrivate::suffix
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate6suffix(
+    QAbstractSpinBoxPrivate *self,
+    const QString *value) {
+  self->suffix = *value;
+}
+
+//  reads the data member QString QAbstractSpinBoxPrivate::specialValueText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QAbstractSpinBoxPrivate16specialValueText(
+    QAbstractSpinBoxPrivate *self) {
+  return new QString(self->specialValueText);
+}
+
+//  writes the data member QString QAbstractSpinBoxPrivate::specialValueText
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate16specialValueText(
+    QAbstractSpinBoxPrivate *self,
+    const QString *value) {
+  self->specialValueText = *value;
+}
+
+//  reads the data member QVariant QAbstractSpinBoxPrivate::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QAbstractSpinBoxPrivate5value(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant QAbstractSpinBoxPrivate::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate5value(
+    QAbstractSpinBoxPrivate *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  reads the data member QVariant QAbstractSpinBoxPrivate::minimum
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QAbstractSpinBoxPrivate7minimum(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->minimum;
+}
+
+//  writes the data member QVariant QAbstractSpinBoxPrivate::minimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate7minimum(
+    QAbstractSpinBoxPrivate *self,
+    const QVariant *value) {
+  self->minimum = *value;
+}
+
+//  reads the data member QVariant QAbstractSpinBoxPrivate::maximum
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QAbstractSpinBoxPrivate7maximum(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->maximum;
+}
+
+//  writes the data member QVariant QAbstractSpinBoxPrivate::maximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate7maximum(
+    QAbstractSpinBoxPrivate *self,
+    const QVariant *value) {
+  self->maximum = *value;
+}
+
+//  reads the data member QVariant QAbstractSpinBoxPrivate::singleStep
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QAbstractSpinBoxPrivate10singleStep(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->singleStep;
+}
+
+//  writes the data member QVariant QAbstractSpinBoxPrivate::singleStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate10singleStep(
+    QAbstractSpinBoxPrivate *self,
+    const QVariant *value) {
+  self->singleStep = *value;
+}
+
+//  reads the data member QRect QAbstractSpinBoxPrivate::hoverRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_23QAbstractSpinBoxPrivate9hoverRect(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->hoverRect;
+}
+
+//  writes the data member QRect QAbstractSpinBoxPrivate::hoverRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate9hoverRect(
+    QAbstractSpinBoxPrivate *self,
+    const QRect *value) {
+  self->hoverRect = *value;
+}
+
+//  reads the data member QString QAbstractSpinBoxPrivate::cachedText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QAbstractSpinBoxPrivate10cachedText(
+    QAbstractSpinBoxPrivate *self) {
+  return new QString(self->cachedText);
+}
+
+//  writes the data member QString QAbstractSpinBoxPrivate::cachedText
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate10cachedText(
+    QAbstractSpinBoxPrivate *self,
+    const QString *value) {
+  self->cachedText = *value;
+}
+
+//  reads the data member QVariant QAbstractSpinBoxPrivate::cachedValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QAbstractSpinBoxPrivate11cachedValue(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->cachedValue;
+}
+
+//  writes the data member QVariant QAbstractSpinBoxPrivate::cachedValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate11cachedValue(
+    QAbstractSpinBoxPrivate *self,
+    const QVariant *value) {
+  self->cachedValue = *value;
+}
+
+//  reads the data member QSize QAbstractSpinBoxPrivate::cachedSizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_23QAbstractSpinBoxPrivate14cachedSizeHint(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->cachedSizeHint;
+}
+
+//  writes the data member QSize QAbstractSpinBoxPrivate::cachedSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate14cachedSizeHint(
+    QAbstractSpinBoxPrivate *self,
+    const QSize *value) {
+  self->cachedSizeHint = *value;
+}
+
+//  reads the data member QSize
+//      QAbstractSpinBoxPrivate::cachedMinimumSizeHint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_23QAbstractSpinBoxPrivate21cachedMinimumSizeHint(
+    QAbstractSpinBoxPrivate *self) {
+  return &self->cachedMinimumSizeHint;
+}
+
+//  writes the data member QSize
+//      QAbstractSpinBoxPrivate::cachedMinimumSizeHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate21cachedMinimumSizeHint(
+    QAbstractSpinBoxPrivate *self,
+    const QSize *value) {
+  self->cachedMinimumSizeHint = *value;
+}
+
+//  reads the data member QLineEdit * QAbstractSpinBoxPrivate::edit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_23QAbstractSpinBoxPrivate4edit(
+    QAbstractSpinBoxPrivate *self) {
+  return self->edit;
+}
+
+//  writes the data member QLineEdit * QAbstractSpinBoxPrivate::edit
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate4edit(
+    QAbstractSpinBoxPrivate *self,
+    QLineEdit *value) {
+  self->edit = value;
+}
+
+//  reads the data member QSpinBoxValidator *
+//      QAbstractSpinBoxPrivate::validator
+extern "C" Q_DECL_EXPORT
+QSpinBoxValidator *ritual_get_23QAbstractSpinBoxPrivate9validator(
+    QAbstractSpinBoxPrivate *self) {
+  return self->validator;
+}
+
+//  writes the data member QSpinBoxValidator *
+//      QAbstractSpinBoxPrivate::validator
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate9validator(
+    QAbstractSpinBoxPrivate *self,
+    QSpinBoxValidator *value) {
+  self->validator = value;
+}
+
+//  reads the data member QMetaType::Type QAbstractSpinBoxPrivate::type
+extern "C" Q_DECL_EXPORT
+QMetaType::Type ritual_get_23QAbstractSpinBoxPrivate4type(
+    QAbstractSpinBoxPrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QMetaType::Type QAbstractSpinBoxPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate4type(
+    QAbstractSpinBoxPrivate *self,
+    QMetaType::Type value) {
+  self->type = value;
+}
+
+//  reads the data member int QAbstractSpinBoxPrivate::spinClickTimerInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractSpinBoxPrivate22spinClickTimerInterval(
+    QAbstractSpinBoxPrivate *self) {
+  return self->spinClickTimerInterval;
+}
+
+//  writes the data member int
+//      QAbstractSpinBoxPrivate::spinClickTimerInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate22spinClickTimerInterval(
+    QAbstractSpinBoxPrivate *self,
+    int value) {
+  self->spinClickTimerInterval = value;
+}
+
+//  reads the data member int
+//      QAbstractSpinBoxPrivate::spinClickThresholdTimerInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractSpinBoxPrivate31spinClickThresholdTimerInterval(
+    QAbstractSpinBoxPrivate *self) {
+  return self->spinClickThresholdTimerInterval;
+}
+
+//  writes the data member int
+//      QAbstractSpinBoxPrivate::spinClickThresholdTimerInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate31spinClickThresholdTimerInterval(
+    QAbstractSpinBoxPrivate *self,
+    int value) {
+  self->spinClickThresholdTimerInterval = value;
+}
+
+//  reads the data member qreal
+//      QAbstractSpinBoxPrivate::effectiveSpinRepeatRate
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QAbstractSpinBoxPrivate23effectiveSpinRepeatRate(
+    QAbstractSpinBoxPrivate *self) {
+  return self->effectiveSpinRepeatRate;
+}
+
+//  writes the data member qreal
+//      QAbstractSpinBoxPrivate::effectiveSpinRepeatRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate23effectiveSpinRepeatRate(
+    QAbstractSpinBoxPrivate *self,
+    qreal value) {
+  self->effectiveSpinRepeatRate = value;
+}
+
+//  reads the data member int QAbstractSpinBoxPrivate::acceleration
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractSpinBoxPrivate12acceleration(
+    QAbstractSpinBoxPrivate *self) {
+  return self->acceleration;
+}
+
+//  writes the data member int QAbstractSpinBoxPrivate::acceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate12acceleration(
+    QAbstractSpinBoxPrivate *self,
+    int value) {
+  self->acceleration = value;
+}
+
+//  reads the data member int QAbstractSpinBoxPrivate::wheelDeltaRemainder
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractSpinBoxPrivate19wheelDeltaRemainder(
+    QAbstractSpinBoxPrivate *self) {
+  return self->wheelDeltaRemainder;
+}
+
+//  writes the data member int QAbstractSpinBoxPrivate::wheelDeltaRemainder
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate19wheelDeltaRemainder(
+    QAbstractSpinBoxPrivate *self,
+    int value) {
+  self->wheelDeltaRemainder = value;
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QAbstractSpinBoxPrivate::keyboardModifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractSpinBoxPrivate17keyboardModifiers(
+    QAbstractSpinBoxPrivate *self) {
+  return static_cast<int>(self->keyboardModifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QAbstractSpinBoxPrivate::keyboardModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate17keyboardModifiers(
+    QAbstractSpinBoxPrivate *self,
+    int value) {
+  self->keyboardModifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifier
+//      QAbstractSpinBoxPrivate::stepModifier
+extern "C" Q_DECL_EXPORT
+Qt::KeyboardModifier ritual_get_23QAbstractSpinBoxPrivate12stepModifier(
+    QAbstractSpinBoxPrivate *self) {
+  return self->stepModifier;
+}
+
+//  writes the data member Qt::KeyboardModifier
+//      QAbstractSpinBoxPrivate::stepModifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate12stepModifier(
+    QAbstractSpinBoxPrivate *self,
+    Qt::KeyboardModifier value) {
+  self->stepModifier = value;
+}
+
+//  reads the data member QAbstractSpinBox::CorrectionMode
+//      QAbstractSpinBoxPrivate::correctionMode
+extern "C" Q_DECL_EXPORT
+QAbstractSpinBox::CorrectionMode ritual_get_23QAbstractSpinBoxPrivate14correctionMode(
+    QAbstractSpinBoxPrivate *self) {
+  return self->correctionMode;
+}
+
+//  writes the data member QAbstractSpinBox::CorrectionMode
+//      QAbstractSpinBoxPrivate::correctionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate14correctionMode(
+    QAbstractSpinBoxPrivate *self,
+    QAbstractSpinBox::CorrectionMode value) {
+  self->correctionMode = value;
+}
+
+//  reads the data member QAbstractSpinBox::StepType
+//      QAbstractSpinBoxPrivate::stepType
+extern "C" Q_DECL_EXPORT
+QAbstractSpinBox::StepType ritual_get_23QAbstractSpinBoxPrivate8stepType(
+    QAbstractSpinBoxPrivate *self) {
+  return self->stepType;
+}
+
+//  writes the data member QAbstractSpinBox::StepType
+//      QAbstractSpinBoxPrivate::stepType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate8stepType(
+    QAbstractSpinBoxPrivate *self,
+    QAbstractSpinBox::StepType value) {
+  self->stepType = value;
+}
+
+//  reads the data member QAbstractSpinBox::ButtonSymbols
+//      QAbstractSpinBoxPrivate::buttonSymbols
+extern "C" Q_DECL_EXPORT
+QAbstractSpinBox::ButtonSymbols ritual_get_23QAbstractSpinBoxPrivate13buttonSymbols(
+    QAbstractSpinBoxPrivate *self) {
+  return self->buttonSymbols;
+}
+
+//  writes the data member QAbstractSpinBox::ButtonSymbols
+//      QAbstractSpinBoxPrivate::buttonSymbols
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate13buttonSymbols(
+    QAbstractSpinBoxPrivate *self,
+    QAbstractSpinBox::ButtonSymbols value) {
+  self->buttonSymbols = value;
+}
+
+//  reads the data member QStyle::SubControl
+//      QAbstractSpinBoxPrivate::hoverControl
+extern "C" Q_DECL_EXPORT
+QStyle::SubControl ritual_get_23QAbstractSpinBoxPrivate12hoverControl(
+    QAbstractSpinBoxPrivate *self) {
+  return self->hoverControl;
+}
+
+//  writes the data member QStyle::SubControl
+//      QAbstractSpinBoxPrivate::hoverControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate12hoverControl(
+    QAbstractSpinBoxPrivate *self,
+    QStyle::SubControl value) {
+  self->hoverControl = value;
+}
+
+//  reads the data member QValidator::State
+//      QAbstractSpinBoxPrivate::cachedState
+extern "C" Q_DECL_EXPORT
+QValidator::State ritual_get_23QAbstractSpinBoxPrivate11cachedState(
+    QAbstractSpinBoxPrivate *self) {
+  return self->cachedState;
+}
+
+//  writes the data member QValidator::State
+//      QAbstractSpinBoxPrivate::cachedState
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate11cachedState(
+    QAbstractSpinBoxPrivate *self,
+    QValidator::State value) {
+  self->cachedState = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::buttonState
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate11buttonState(
+    QAbstractSpinBoxPrivate *self) {
+  return self->buttonState;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::buttonState
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate11buttonState(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->buttonState = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::pendingEmit
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate11pendingEmit(
+    QAbstractSpinBoxPrivate *self) {
+  return self->pendingEmit;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::pendingEmit
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate11pendingEmit(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->pendingEmit = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::readOnly
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate8readOnly(
+    QAbstractSpinBoxPrivate *self) {
+  return self->readOnly;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::readOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate8readOnly(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->readOnly = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::wrapping
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate8wrapping(
+    QAbstractSpinBoxPrivate *self) {
+  return self->wrapping;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::wrapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate8wrapping(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->wrapping = value;
+}
+
+//  reads the data member uint
+//      QAbstractSpinBoxPrivate::ignoreCursorPositionChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate27ignoreCursorPositionChanged(
+    QAbstractSpinBoxPrivate *self) {
+  return self->ignoreCursorPositionChanged;
+}
+
+//  writes the data member uint
+//      QAbstractSpinBoxPrivate::ignoreCursorPositionChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate27ignoreCursorPositionChanged(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->ignoreCursorPositionChanged = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::frame
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate5frame(
+    QAbstractSpinBoxPrivate *self) {
+  return self->frame;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate5frame(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->frame = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::accelerate
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate10accelerate(
+    QAbstractSpinBoxPrivate *self) {
+  return self->accelerate;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::accelerate
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate10accelerate(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->accelerate = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::keyboardTracking
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate16keyboardTracking(
+    QAbstractSpinBoxPrivate *self) {
+  return self->keyboardTracking;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::keyboardTracking
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate16keyboardTracking(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->keyboardTracking = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::cleared
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate7cleared(
+    QAbstractSpinBoxPrivate *self) {
+  return self->cleared;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::cleared
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate7cleared(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->cleared = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::ignoreUpdateEdit
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate16ignoreUpdateEdit(
+    QAbstractSpinBoxPrivate *self) {
+  return self->ignoreUpdateEdit;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::ignoreUpdateEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate16ignoreUpdateEdit(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->ignoreUpdateEdit = value;
+}
+
+//  reads the data member uint QAbstractSpinBoxPrivate::showGroupSeparator
+extern "C" Q_DECL_EXPORT
+uint ritual_get_23QAbstractSpinBoxPrivate18showGroupSeparator(
+    QAbstractSpinBoxPrivate *self) {
+  return self->showGroupSeparator;
+}
+
+//  writes the data member uint QAbstractSpinBoxPrivate::showGroupSeparator
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractSpinBoxPrivate18showGroupSeparator(
+    QAbstractSpinBoxPrivate *self,
+    uint value) {
+  self->showGroupSeparator = value;
+}
+
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(spinbox)

@@ -12,6 +12,25 @@
     "ritual_ZN23QtROSequentialContainer12setValueTypeERK10QByteArray": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN23QtROSequentialContainerD1Ev": ["nothing", "address"]
+    "ritual_ZN23QtROSequentialContainerD1Ev": ["nothing", "address"],
+    "ritual_ZN23QtROSequentialContainerC1ERKS_": ["address", "address"],
+    "ritual_get_23QtROSequentialContainer11m_valueType": [
+      "address", "address"
+    ],
+    "ritual_set_23QtROSequentialContainer11m_valueType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QtROSequentialContainer10m_typeName": [
+      "address", "address"
+    ],
+    "ritual_set_23QtROSequentialContainer10m_typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QtROSequentialContainer15m_valueTypeName": [
+      "address", "address"
+    ],
+    "ritual_set_23QtROSequentialContainer15m_valueTypeName": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -6,6 +6,42 @@
   ],
   "sigils": {
     "ritual_ZN31QGeoMappingManagerEnginePrivateC1Ev": ["address"],
-    "ritual_ZN31QGeoMappingManagerEnginePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN31QGeoMappingManagerEnginePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_31QGeoMappingManagerEnginePrivate11managerName": [
+      "text", "address"
+    ],
+    "ritual_set_31QGeoMappingManagerEnginePrivate11managerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QGeoMappingManagerEnginePrivate17supportedMapTypes": [
+      "address", "address"
+    ],
+    "ritual_set_31QGeoMappingManagerEnginePrivate17supportedMapTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QGeoMappingManagerEnginePrivate6locale": [
+      "address", "address"
+    ],
+    "ritual_set_31QGeoMappingManagerEnginePrivate6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QGeoMappingManagerEnginePrivate13capabilities_": [
+      "address", "address"
+    ],
+    "ritual_set_31QGeoMappingManagerEnginePrivate13capabilities_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QGeoMappingManagerEnginePrivate11initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_31QGeoMappingManagerEnginePrivate11initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QGeoMappingManagerEnginePrivate14managerVersion": [
+      "int", "address"
+    ],
+    "ritual_set_31QGeoMappingManagerEnginePrivate14managerVersion": [
+      "nothing", "address", "int"
+    ]
   }
 }

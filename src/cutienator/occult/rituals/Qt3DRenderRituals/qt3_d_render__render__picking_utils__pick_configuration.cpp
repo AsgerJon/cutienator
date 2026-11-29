@@ -185,3 +185,140 @@ void ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationD1Ev(
     Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::PickingUtils::PickConfiguration::PickConfiguration(co
+//      nst Qt3DRender::Render::PickingUtils::PickConfiguration &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::PickConfiguration *ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::PickConfiguration *other) {
+  return new Qt3DRender::Render::PickingUtils::PickConfiguration(*other);
+}
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::PickConfigur
+//      ation::trianglePickingRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration24trianglePickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->trianglePickingRequested;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::PickConfigu
+//      ration::trianglePickingRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration24trianglePickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    bool value) {
+  self->trianglePickingRequested = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::PickingUtils::PickConfiguration::edgePickingReque
+//      sted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration20edgePickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->edgePickingRequested;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::PickingUtils::PickConfiguration::edgePickingReque
+//      sted
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration20edgePickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    bool value) {
+  self->edgePickingRequested = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::PickConfigur
+//      ation::pointPickingRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration21pointPickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->pointPickingRequested;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::PickConfigu
+//      ration::pointPickingRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration21pointPickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    bool value) {
+  self->pointPickingRequested = value;
+}
+
+//  reads the data member bool Qt3DRender::Render::PickingUtils::PickConfigur
+//      ation::primitivePickingRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration25primitivePickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->primitivePickingRequested;
+}
+
+//  writes the data member bool Qt3DRender::Render::PickingUtils::PickConfigu
+//      ration::primitivePickingRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration25primitivePickingRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    bool value) {
+  self->primitivePickingRequested = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::PickingUtils::PickConfiguration::frontFaceRequest
+//      ed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration18frontFaceRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->frontFaceRequested;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::PickingUtils::PickConfiguration::frontFaceRequest
+//      ed
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration18frontFaceRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    bool value) {
+  self->frontFaceRequested = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::PickingUtils::PickConfiguration::backFaceRequeste
+//      d
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration17backFaceRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->backFaceRequested;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::PickingUtils::PickConfiguration::backFaceRequeste
+//      d
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration17backFaceRequested(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    bool value) {
+  self->backFaceRequested = value;
+}
+
+//  reads the data member float Qt3DRender::Render::PickingUtils::PickConfigu
+//      ration::pickWorldSpaceTolerance
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration23pickWorldSpaceTolerance(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self) {
+  return self->pickWorldSpaceTolerance;
+}
+
+//  writes the data member float Qt3DRender::Render::PickingUtils::PickConfig
+//      uration::pickWorldSpaceTolerance
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration23pickWorldSpaceTolerance(
+    Qt3DRender::Render::PickingUtils::PickConfiguration *self,
+    float value) {
+  self->pickWorldSpaceTolerance = value;
+}

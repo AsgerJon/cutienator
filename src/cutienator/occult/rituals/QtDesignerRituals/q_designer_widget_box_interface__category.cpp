@@ -87,3 +87,66 @@ void ritual_ZN27QDesignerWidgetBoxInterface8CategoryD1Ev(
     QDesignerWidgetBoxInterface::Category *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QDesignerWidgetBoxInterface::Category::Category(const
+//      QDesignerWidgetBoxInterface::Category &other)
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetBoxInterface::Category *ritual_ZN27QDesignerWidgetBoxInterface8CategoryC1ERKS0_(
+    const QDesignerWidgetBoxInterface::Category *other) {
+  return new QDesignerWidgetBoxInterface::Category(*other);
+}
+
+//  reads the data member QString
+//      QDesignerWidgetBoxInterface::Category::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QDesignerWidgetBoxInterface8Category6m_name(
+    QDesignerWidgetBoxInterface::Category *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString
+//      QDesignerWidgetBoxInterface::Category::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDesignerWidgetBoxInterface8Category6m_name(
+    QDesignerWidgetBoxInterface::Category *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member Type QDesignerWidgetBoxInterface::Category::m_type
+extern "C" Q_DECL_EXPORT
+QDesignerWidgetBoxInterface::Category::Type ritual_get_27QDesignerWidgetBoxInterface8Category6m_type(
+    QDesignerWidgetBoxInterface::Category *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QDesignerWidgetBoxInterface::Category::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDesignerWidgetBoxInterface8Category6m_type(
+    QDesignerWidgetBoxInterface::Category *self,
+    QDesignerWidgetBoxInterface::Category::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member WidgetList
+//      QDesignerWidgetBoxInterface::Category::m_widget_list
+extern "C" Q_DECL_EXPORT
+QList<QDesignerWidgetBoxInterface::Widget> *ritual_get_27QDesignerWidgetBoxInterface8Category13m_widget_list(
+    QDesignerWidgetBoxInterface::Category *self) {
+  return &self->m_widget_list;
+}
+
+//  writes the data member WidgetList
+//      QDesignerWidgetBoxInterface::Category::m_widget_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDesignerWidgetBoxInterface8Category13m_widget_list(
+    QDesignerWidgetBoxInterface::Category *self,
+    const QList<QDesignerWidgetBoxInterface::Widget> *value) {
+  self->m_widget_list = *value;
+}

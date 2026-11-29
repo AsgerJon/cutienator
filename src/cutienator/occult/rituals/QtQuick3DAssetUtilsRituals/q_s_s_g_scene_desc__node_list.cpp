@@ -20,3 +20,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGSceneDesc8NodeListD1Ev(QSSGSceneDesc::NodeList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSceneDesc::NodeList::NodeList(const QSSGSceneDesc::NodeList &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::NodeList *ritual_ZN13QSSGSceneDesc8NodeListC1ERKS0_(
+    const QSSGSceneDesc::NodeList *other) {
+  return new QSSGSceneDesc::NodeList(*other);
+}
+
+//  reads the data member Node ** QSSGSceneDesc::NodeList::head
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Node **ritual_get_13QSSGSceneDesc8NodeList4head(
+    QSSGSceneDesc::NodeList *self) {
+  return self->head;
+}
+
+//  writes the data member Node ** QSSGSceneDesc::NodeList::head
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc8NodeList4head(
+    QSSGSceneDesc::NodeList *self,
+    QSSGSceneDesc::Node **value) {
+  self->head = value;
+}
+
+//  reads the data member qsizetype QSSGSceneDesc::NodeList::count
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13QSSGSceneDesc8NodeList5count(
+    QSSGSceneDesc::NodeList *self) {
+  return self->count;
+}
+
+//  writes the data member qsizetype QSSGSceneDesc::NodeList::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc8NodeList5count(
+    QSSGSceneDesc::NodeList *self,
+    qsizetype value) {
+  self->count = value;
+}

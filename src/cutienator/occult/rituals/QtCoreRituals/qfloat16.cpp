@@ -1532,3 +1532,13 @@ qfloat16 * ritual_ZN8qfloat16C2IxvEET_(
     long long value) {
   return new qfloat16(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qfloat16::qfloat16(const qfloat16 &other)
+extern "C" Q_DECL_EXPORT
+qfloat16 *ritual_ZN8qfloat16C1ERKS_(const qfloat16 *other) {
+  return new qfloat16(*other);
+}

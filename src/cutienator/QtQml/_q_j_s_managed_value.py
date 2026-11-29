@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   'toInteger', 'toRegularExpression', 'toUrl', 'toQObject', 'toQMetaObject',
   'toDateTime', 'hasProperty', 'hasOwnProperty', 'property', 'setProperty',
   'deleteProperty', 'call', 'callWithInstance', 'callAsConstructor',
-  'jsMetaMembers'. It can be made from Python, in 6 ways; see '__init__'.
+  'jsMetaMembers'. It can be made from Python, in 6 ways; see '__init__'. The
+  data members of Qt's QJSManagedValue that Python can read are attributes, 1
+  in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +138,27 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJSManagedValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QJSManagedValue::d'.
+    """
+    #  reads the data member QV4::Value * QJSManagedValue::d
+    address = self.uglySide.call('ritual_get_15QJSManagedValue1d')
+    return QV4.Value._cuteAt(address)
 
   @overload(THIS)
   def equals(self, other: QJSManagedValue) -> bool:
@@ -830,6 +849,19 @@ class QJSManagedValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QJSManagedValue::d'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('d', value, QV4.Value, NoneType)
+    #  writes the data member QV4::Value * QJSManagedValue::d
+    self.uglySide.call(
+        'ritual_set_15QJSManagedValue1d', self._addressOf(value),
+    )
 
   @overload(THIS)
   def setPrototype(self, prototype: QJSManagedValue) -> None:

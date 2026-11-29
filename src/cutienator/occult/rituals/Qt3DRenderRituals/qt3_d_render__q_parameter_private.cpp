@@ -115,3 +115,56 @@ void ritual_own_ZN10Qt3DRender17QParameterPrivate8setValueERK8QVariant(
     const QVariant *v) {
   self->Qt3DRender::QParameterPrivate::setValue(*v);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString Qt3DRender::QParameterPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender17QParameterPrivate6m_name(
+    Qt3DRender::QParameterPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString Qt3DRender::QParameterPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QParameterPrivate6m_name(
+    Qt3DRender::QParameterPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QVariant Qt3DRender::QParameterPrivate::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_10Qt3DRender17QParameterPrivate7m_value(
+    Qt3DRender::QParameterPrivate *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant Qt3DRender::QParameterPrivate::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QParameterPrivate7m_value(
+    Qt3DRender::QParameterPrivate *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QVariant
+//      Qt3DRender::QParameterPrivate::m_backendValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_10Qt3DRender17QParameterPrivate14m_backendValue(
+    Qt3DRender::QParameterPrivate *self) {
+  return &self->m_backendValue;
+}
+
+//  writes the data member QVariant
+//      Qt3DRender::QParameterPrivate::m_backendValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QParameterPrivate14m_backendValue(
+    Qt3DRender::QParameterPrivate *self,
+    const QVariant *value) {
+  self->m_backendValue = *value;
+}

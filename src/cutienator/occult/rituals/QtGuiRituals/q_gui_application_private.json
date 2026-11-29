@@ -293,6 +293,64 @@
     ],
     "ritual_own_ZN22QGuiApplicationPrivate17notifyDragStartedEPK5QDrag": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate15modalWindowList": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate15modalWindowList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate11cursor_list": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate11cursor_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate11inputMethod": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate11inputMethod": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate16firstWindowTitle": [
+      "text", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate16firstWindowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QGuiApplicationPrivate16forcedWindowIcon": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate16forcedWindowIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate15session_manager": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate15session_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate19is_session_restored": [
+      "bool", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate19is_session_restored": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QGuiApplicationPrivate17is_saving_session": [
+      "bool", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate17is_saving_session": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QGuiApplicationPrivate13lastTouchType": ["int", "address"],
+    "ritual_set_22QGuiApplicationPrivate13lastTouchType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QGuiApplicationPrivate21ownGlobalShareContext": [
+      "bool", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate21ownGlobalShareContext": [
+      "nothing", "address", "bool"
     ]
   }
 }

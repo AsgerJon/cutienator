@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime15PushWithContext4callEPNS_15ExecutionEngineERKNS_5ValueE": [
       "unsigned long long", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime15PushWithContextD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime15PushWithContextD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime15PushWithContextC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime15PushWithContextC1ERKS1_": ["address", "address"]
   }
 }

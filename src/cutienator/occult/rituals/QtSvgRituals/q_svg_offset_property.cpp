@@ -18,3 +18,69 @@ void ritual_ZN18QSvgOffsetPropertyD1Ev(QSvgOffsetProperty *self) {
 }
 
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+
+//  QSvgOffsetProperty::QSvgOffsetProperty()
+extern "C" Q_DECL_EXPORT
+QSvgOffsetProperty *ritual_ZN18QSvgOffsetPropertyC1Ev() {
+  return new QSvgOffsetProperty();
+}
+
+//  QSvgOffsetProperty::QSvgOffsetProperty(const QSvgOffsetProperty &other)
+extern "C" Q_DECL_EXPORT
+QSvgOffsetProperty *ritual_ZN18QSvgOffsetPropertyC1ERKS_(
+    const QSvgOffsetProperty *other) {
+  return new QSvgOffsetProperty(*other);
+}
+
+//  reads the data member qreal QSvgOffsetProperty::distance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSvgOffsetProperty8distance(QSvgOffsetProperty *self) {
+  return self->distance;
+}
+
+//  writes the data member qreal QSvgOffsetProperty::distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgOffsetProperty8distance(
+    QSvgOffsetProperty *self,
+    qreal value) {
+  self->distance = value;
+}
+
+//  reads the data member qreal QSvgOffsetProperty::angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QSvgOffsetProperty5angle(QSvgOffsetProperty *self) {
+  return self->angle;
+}
+
+//  writes the data member qreal QSvgOffsetProperty::angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgOffsetProperty5angle(
+    QSvgOffsetProperty *self,
+    qreal value) {
+  self->angle = value;
+}
+
+//  reads the data member QtSvg::OffsetRotateType
+//      QSvgOffsetProperty::rotateType
+extern "C" Q_DECL_EXPORT
+QtSvg::OffsetRotateType ritual_get_18QSvgOffsetProperty10rotateType(
+    QSvgOffsetProperty *self) {
+  return self->rotateType;
+}
+
+//  writes the data member QtSvg::OffsetRotateType
+//      QSvgOffsetProperty::rotateType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSvgOffsetProperty10rotateType(
+    QSvgOffsetProperty *self,
+    QtSvg::OffsetRotateType value) {
+  self->rotateType = value;
+}
+
+#endif  // QT_CONFIG(cssparser)

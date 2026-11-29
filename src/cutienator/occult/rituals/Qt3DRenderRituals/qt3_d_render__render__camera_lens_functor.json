@@ -25,6 +25,27 @@
     ],
     "ritual_own_ZNK10Qt3DRender6Render17CameraLensFunctor7destroyEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render17CameraLensFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17CameraLensFunctor9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17CameraLensFunctor9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17CameraLensFunctor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17CameraLensFunctor10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17CameraLensFunctor14m_renderAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17CameraLensFunctor14m_renderAspect": [
+      "nothing", "address", "address"
     ]
   }
 }

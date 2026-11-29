@@ -17,6 +17,8 @@
     ],
     "ritual_own_ZNK18QPlatformKeyMapper22queryKeyboardModifiersEv": [
       "int", "address"
-    ]
+    ],
+    "ritual_ZN18QPlatformKeyMapperC1Ev": ["address"],
+    "ritual_ZN18QPlatformKeyMapperC1ERKS_": ["address", "address"]
   }
 }

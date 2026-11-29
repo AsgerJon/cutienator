@@ -57,6 +57,13 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QReplicaImplementationInterface::setProperties(QVariantList
     &&a0)': takes a type Python has no way to hand over yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 11 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -69,7 +76,7 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QReplicaImplementationInterface.
   - Each name of Qt's QReplicaImplementationInterface that has no cute
-    function yet, 'setProperties', holds a function that raises
+    function yet, '__init__', 'setProperties', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -301,6 +308,21 @@ class QReplicaImplementationInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's
+    'QReplicaImplementationInterface::QReplicaImplementationInterface()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QReplicaImplementationInterface.__init__' has no cute function "
+        "yet. Qt's "
+        "'QReplicaImplementationInterface::QReplicaImplementationInterface()"
+        "': the class is abstract, so C++ cannot make one, and the C++ "
+        "class of ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

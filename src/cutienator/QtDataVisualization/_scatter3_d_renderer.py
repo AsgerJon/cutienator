@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from . import Abstract3DRenderer, QAbstract3DAxis, QAbstract3DGraph
-from . import QAbstract3DSeries
+from . import QAbstract3DSeries, Scatter3DController
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -58,20 +60,32 @@ class Scatter3DRenderer(Abstract3DRenderer):
   -----------
 
   Every function of Qt's Scatter3DRenderer that has a ritual and that Python
-  can call so far, 38 names in all: 'metaObject', 'tr', 'updateData',
-  'updateSeries', 'createNewCache', 'updateScene', 'updateAxisLabels',
-  'updateAxisTitleVisibility', 'updateOptimizationHint', 'updateMargin',
-  'convertPositionToTranslation', 'clickedIndex', 'resetClickedStatus',
-  'render', 'updateSelectedItem', 'contextCleanup', 'initializeOpenGL',
-  'fixCameraTarget', 'getVisibleItemBounds', 'initShaders',
-  'initGradientShaders', 'initStaticSelectedItemShaders',
+  can call so far, 39 names in all: 'metaObject', 'tr', 'updateData',
+  'updateSeries', 'createNewCache', 'updateItems', 'updateScene',
+  'updateAxisLabels', 'updateAxisTitleVisibility', 'updateOptimizationHint',
+  'updateMargin', 'convertPositionToTranslation', 'clickedIndex',
+  'resetClickedStatus', 'render', 'updateSelectedItem', 'contextCleanup',
+  'initializeOpenGL', 'fixCameraTarget', 'getVisibleItemBounds',
+  'initShaders', 'initGradientShaders', 'initStaticSelectedItemShaders',
   'updateShadowQuality', 'updateTextures', 'fixMeshFileName', 'drawScene',
   'drawLabels', 'loadBackgroundMesh', 'initSelectionShader',
   'initBackgroundShaders', 'initStaticPointShaders', 'initSelectionBuffer',
   'initDepthShader', 'updateDepthBuffer', 'initPointShader',
   'calculateTranslation', 'calculateSceneScalingFactors', 'updateRenderItem'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's Scatter3DRenderer that Python
+  can read are attributes, 32 in all: 'm_selectedItem', 'm_updateLabels',
+  'm_dotShader', 'm_dotGradientShader', 'm_staticSelectedItemGradientShader',
+  'm_staticSelectedItemShader', 'm_pointShader', 'm_depthShader',
+  'm_selectionShader', 'm_backgroundShader', 'm_staticGradientPointShader',
+  'm_bgrTexture', 'm_selectionTexture', 'm_depthFrameBuffer',
+  'm_selectionFrameBuffer', 'm_selectionDepthBuffer',
+  'm_shadowQualityToShader', 'm_shadowQualityMultiplier', 'm_scaleX',
+  'm_scaleY', 'm_scaleZ', 'm_selectedItemIndex', 'm_selectedSeriesCache',
+  'm_oldSelectedSeriesCache', 'm_dotSizeScale', 'm_dummyRenderItem',
+  'm_maxItemSize', 'm_clickedIndex', 'm_havePointSeries', 'm_haveMeshSeries',
+  'm_haveUniformColorMeshSeries', 'm_haveGradientMeshSeries'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,9 +96,6 @@ class Scatter3DRenderer(Abstract3DRenderer):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Scatter3DRenderer::~Scatter3DRenderer()': the destructor: Python
     never removes a C++ Scatter3DRenderer.
-  - Qt's 'void Scatter3DRenderer::updateItems(const
-    QList<Scatter3DController::ChangeItem> &items)': names
-    'QList<Scatter3DController::ChangeItem>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -107,8 +118,8 @@ class Scatter3DRenderer(Abstract3DRenderer):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Scatter3DRenderer that has no cute function yet,
-    '__init__', 'selectionColorToSeriesAndIndex', 'updateItems', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'selectionColorToSeriesAndIndex', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,12 +187,420 @@ class Scatter3DRenderer(Abstract3DRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Scatter3DRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectedItem = Field()
+  m_updateLabels = Field()
+  m_dotShader = Field()
+  m_dotGradientShader = Field()
+  m_staticSelectedItemGradientShader = Field()
+  m_staticSelectedItemShader = Field()
+  m_pointShader = Field()
+  m_depthShader = Field()
+  m_selectionShader = Field()
+  m_backgroundShader = Field()
+  m_staticGradientPointShader = Field()
+  m_bgrTexture = Field()
+  m_selectionTexture = Field()
+  m_depthFrameBuffer = Field()
+  m_selectionFrameBuffer = Field()
+  m_selectionDepthBuffer = Field()
+  m_shadowQualityToShader = Field()
+  m_shadowQualityMultiplier = Field()
+  m_scaleX = Field()
+  m_scaleY = Field()
+  m_scaleZ = Field()
+  m_selectedItemIndex = Field()
+  m_selectedSeriesCache = Field()
+  m_oldSelectedSeriesCache = Field()
+  m_dotSizeScale = Field()
+  m_dummyRenderItem = Field()
+  m_maxItemSize = Field()
+  m_clickedIndex = Field()
+  m_havePointSeries = Field()
+  m_haveMeshSeries = Field()
+  m_haveUniformColorMeshSeries = Field()
+  m_haveGradientMeshSeries = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedItem.GET
+  def _getM_selectedItem(self) -> Optional[ScatterRenderItem]:
+    """
+    Reads Qt's data member 'ScatterRenderItem *
+    Scatter3DRenderer::m_selectedItem'.
+    """
+    #  reads the data member ScatterRenderItem *
+    #      Scatter3DRenderer::m_selectedItem
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer14m_selectedItem',
+    )
+    from . import ScatterRenderItem
+    return ScatterRenderItem._cuteAt(address)
+
+  @m_updateLabels.GET
+  def _getM_updateLabels(self) -> bool:
+    """
+    Reads Qt's data member 'bool Scatter3DRenderer::m_updateLabels'.
+    """
+    #  reads the data member bool Scatter3DRenderer::m_updateLabels
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer14m_updateLabels',
+    )
+
+  @m_dotShader.GET
+  def _getM_dotShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * Scatter3DRenderer::m_dotShader'.
+    """
+    #  reads the data member ShaderHelper * Scatter3DRenderer::m_dotShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer11m_dotShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_dotGradientShader.GET
+  def _getM_dotGradientShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_dotGradientShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Scatter3DRenderer::m_dotGradientShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer19m_dotGradientShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_staticSelectedItemGradientShader.GET
+  def _getM_staticSelectedItemGradientShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_staticSelectedItemGradientShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Scatter3DRenderer::m_staticSelectedItemGradientShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer34m_staticSelectedItemGradientShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_staticSelectedItemShader.GET
+  def _getM_staticSelectedItemShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_staticSelectedItemShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Scatter3DRenderer::m_staticSelectedItemShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer26m_staticSelectedItemShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_pointShader.GET
+  def _getM_pointShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * Scatter3DRenderer::m_pointShader'.
+    """
+    #  reads the data member ShaderHelper * Scatter3DRenderer::m_pointShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer13m_pointShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_depthShader.GET
+  def _getM_depthShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * Scatter3DRenderer::m_depthShader'.
+    """
+    #  reads the data member ShaderHelper * Scatter3DRenderer::m_depthShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer13m_depthShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_selectionShader.GET
+  def _getM_selectionShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_selectionShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Scatter3DRenderer::m_selectionShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer17m_selectionShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_backgroundShader.GET
+  def _getM_backgroundShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_backgroundShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Scatter3DRenderer::m_backgroundShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer18m_backgroundShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_staticGradientPointShader.GET
+  def _getM_staticGradientPointShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_staticGradientPointShader'.
+    """
+    #  reads the data member ShaderHelper *
+    #      Scatter3DRenderer::m_staticGradientPointShader
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer27m_staticGradientPointShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_bgrTexture.GET
+  def _getM_bgrTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Scatter3DRenderer::m_bgrTexture'.
+    """
+    #  reads the data member GLuint Scatter3DRenderer::m_bgrTexture
+    return self.uglySide.call('ritual_get_17Scatter3DRenderer12m_bgrTexture')
+
+  @m_selectionTexture.GET
+  def _getM_selectionTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Scatter3DRenderer::m_selectionTexture'.
+    """
+    #  reads the data member GLuint Scatter3DRenderer::m_selectionTexture
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer18m_selectionTexture',
+    )
+
+  @m_depthFrameBuffer.GET
+  def _getM_depthFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint Scatter3DRenderer::m_depthFrameBuffer'.
+    """
+    #  reads the data member GLuint Scatter3DRenderer::m_depthFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer18m_depthFrameBuffer',
+    )
+
+  @m_selectionFrameBuffer.GET
+  def _getM_selectionFrameBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Scatter3DRenderer::m_selectionFrameBuffer'.
+    """
+    #  reads the data member GLuint Scatter3DRenderer::m_selectionFrameBuffer
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer22m_selectionFrameBuffer',
+    )
+
+  @m_selectionDepthBuffer.GET
+  def _getM_selectionDepthBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    Scatter3DRenderer::m_selectionDepthBuffer'.
+    """
+    #  reads the data member GLuint Scatter3DRenderer::m_selectionDepthBuffer
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer22m_selectionDepthBuffer',
+    )
+
+  @m_shadowQualityToShader.GET
+  def _getM_shadowQualityToShader(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat
+    Scatter3DRenderer::m_shadowQualityToShader'.
+    """
+    #  reads the data member GLfloat
+    #      Scatter3DRenderer::m_shadowQualityToShader
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer23m_shadowQualityToShader',
+    )
+
+  @m_shadowQualityMultiplier.GET
+  def _getM_shadowQualityMultiplier(self) -> int:
+    """
+    Reads Qt's data member 'GLint
+    Scatter3DRenderer::m_shadowQualityMultiplier'.
+    """
+    #  reads the data member GLint
+    #      Scatter3DRenderer::m_shadowQualityMultiplier
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer25m_shadowQualityMultiplier',
+    )
+
+  @m_scaleX.GET
+  def _getM_scaleX(self) -> float:
+    """
+    Reads Qt's data member 'float Scatter3DRenderer::m_scaleX'.
+    """
+    #  reads the data member float Scatter3DRenderer::m_scaleX
+    return self.uglySide.call('ritual_get_17Scatter3DRenderer8m_scaleX')
+
+  @m_scaleY.GET
+  def _getM_scaleY(self) -> float:
+    """
+    Reads Qt's data member 'float Scatter3DRenderer::m_scaleY'.
+    """
+    #  reads the data member float Scatter3DRenderer::m_scaleY
+    return self.uglySide.call('ritual_get_17Scatter3DRenderer8m_scaleY')
+
+  @m_scaleZ.GET
+  def _getM_scaleZ(self) -> float:
+    """
+    Reads Qt's data member 'float Scatter3DRenderer::m_scaleZ'.
+    """
+    #  reads the data member float Scatter3DRenderer::m_scaleZ
+    return self.uglySide.call('ritual_get_17Scatter3DRenderer8m_scaleZ')
+
+  @m_selectedItemIndex.GET
+  def _getM_selectedItemIndex(self) -> int:
+    """
+    Reads Qt's data member 'int Scatter3DRenderer::m_selectedItemIndex'.
+    """
+    #  reads the data member int Scatter3DRenderer::m_selectedItemIndex
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer19m_selectedItemIndex',
+    )
+
+  @m_selectedSeriesCache.GET
+  def _getM_selectedSeriesCache(self) -> Optional[ScatterSeriesRenderCache]:
+    """
+    Reads Qt's data member 'ScatterSeriesRenderCache *
+    Scatter3DRenderer::m_selectedSeriesCache'.
+    """
+    #  reads the data member ScatterSeriesRenderCache *
+    #      Scatter3DRenderer::m_selectedSeriesCache
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer21m_selectedSeriesCache',
+    )
+    from . import ScatterSeriesRenderCache
+    return ScatterSeriesRenderCache._cuteAt(address)
+
+  @m_oldSelectedSeriesCache.GET
+  def _getM_oldSelectedSeriesCache(
+      self,
+  ) -> Optional[ScatterSeriesRenderCache]:
+    """
+    Reads Qt's data member 'ScatterSeriesRenderCache *
+    Scatter3DRenderer::m_oldSelectedSeriesCache'.
+    """
+    #  reads the data member ScatterSeriesRenderCache *
+    #      Scatter3DRenderer::m_oldSelectedSeriesCache
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer24m_oldSelectedSeriesCache',
+    )
+    from . import ScatterSeriesRenderCache
+    return ScatterSeriesRenderCache._cuteAt(address)
+
+  @m_dotSizeScale.GET
+  def _getM_dotSizeScale(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Scatter3DRenderer::m_dotSizeScale'.
+    """
+    #  reads the data member GLfloat Scatter3DRenderer::m_dotSizeScale
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer14m_dotSizeScale',
+    )
+
+  @m_dummyRenderItem.GET
+  def _getM_dummyRenderItem(self) -> ScatterRenderItem:
+    """
+    Reads Qt's data member 'ScatterRenderItem
+    Scatter3DRenderer::m_dummyRenderItem' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Scatter3DRenderer. It keeps this object alive while it is held.
+    """
+    #  reads the data member ScatterRenderItem
+    #      Scatter3DRenderer::m_dummyRenderItem
+    address = self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer17m_dummyRenderItem',
+    )
+    from . import ScatterRenderItem
+    return ScatterRenderItem._cuteInside(address, self)
+
+  @m_maxItemSize.GET
+  def _getM_maxItemSize(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat Scatter3DRenderer::m_maxItemSize'.
+    """
+    #  reads the data member GLfloat Scatter3DRenderer::m_maxItemSize
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer13m_maxItemSize',
+    )
+
+  @m_clickedIndex.GET
+  def _getM_clickedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int Scatter3DRenderer::m_clickedIndex'.
+    """
+    #  reads the data member int Scatter3DRenderer::m_clickedIndex
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer14m_clickedIndex',
+    )
+
+  @m_havePointSeries.GET
+  def _getM_havePointSeries(self) -> bool:
+    """
+    Reads Qt's data member 'bool Scatter3DRenderer::m_havePointSeries'.
+    """
+    #  reads the data member bool Scatter3DRenderer::m_havePointSeries
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer17m_havePointSeries',
+    )
+
+  @m_haveMeshSeries.GET
+  def _getM_haveMeshSeries(self) -> bool:
+    """
+    Reads Qt's data member 'bool Scatter3DRenderer::m_haveMeshSeries'.
+    """
+    #  reads the data member bool Scatter3DRenderer::m_haveMeshSeries
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer16m_haveMeshSeries',
+    )
+
+  @m_haveUniformColorMeshSeries.GET
+  def _getM_haveUniformColorMeshSeries(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Scatter3DRenderer::m_haveUniformColorMeshSeries'.
+    """
+    #  reads the data member bool
+    #      Scatter3DRenderer::m_haveUniformColorMeshSeries
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer28m_haveUniformColorMeshSeries',
+    )
+
+  @m_haveGradientMeshSeries.GET
+  def _getM_haveGradientMeshSeries(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Scatter3DRenderer::m_haveGradientMeshSeries'.
+    """
+    #  reads the data member bool Scatter3DRenderer::m_haveGradientMeshSeries
+    return self.uglySide.call(
+        'ritual_get_17Scatter3DRenderer24m_haveGradientMeshSeries',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -218,6 +637,492 @@ class Scatter3DRenderer(Abstract3DRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedItem.SET
+  def _setM_selectedItem(self, value: ScatterRenderItem) -> None:
+    """
+    Writes Qt's data member 'ScatterRenderItem *
+    Scatter3DRenderer::m_selectedItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ScatterRenderItem
+    if not isinstance(value, (ScatterRenderItem, NoneType)):
+      raise TypeException(
+          'm_selectedItem', value, ScatterRenderItem, NoneType)
+    #  writes the data member ScatterRenderItem *
+    #      Scatter3DRenderer::m_selectedItem
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer14m_selectedItem',
+        self._addressOf(value),
+    )
+
+  @m_updateLabels.SET
+  def _setM_updateLabels(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Scatter3DRenderer::m_updateLabels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateLabels', value, bool)
+    #  writes the data member bool Scatter3DRenderer::m_updateLabels
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer14m_updateLabels', value,
+    )
+
+  @m_dotShader.SET
+  def _setM_dotShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper * Scatter3DRenderer::m_dotShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_dotShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * Scatter3DRenderer::m_dotShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer11m_dotShader',
+        self._addressOf(value),
+    )
+
+  @m_dotGradientShader.SET
+  def _setM_dotGradientShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_dotGradientShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_dotGradientShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Scatter3DRenderer::m_dotGradientShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer19m_dotGradientShader',
+        self._addressOf(value),
+    )
+
+  @m_staticSelectedItemGradientShader.SET
+  def _setM_staticSelectedItemGradientShader(
+      self,
+      value: ShaderHelper,
+  ) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_staticSelectedItemGradientShader'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_staticSelectedItemGradientShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Scatter3DRenderer::m_staticSelectedItemGradientShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer34m_staticSelectedItemGradientShader',
+        self._addressOf(value),
+    )
+
+  @m_staticSelectedItemShader.SET
+  def _setM_staticSelectedItemShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_staticSelectedItemShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_staticSelectedItemShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Scatter3DRenderer::m_staticSelectedItemShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer26m_staticSelectedItemShader',
+        self._addressOf(value),
+    )
+
+  @m_pointShader.SET
+  def _setM_pointShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_pointShader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_pointShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * Scatter3DRenderer::m_pointShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer13m_pointShader',
+        self._addressOf(value),
+    )
+
+  @m_depthShader.SET
+  def _setM_depthShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_depthShader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_depthShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * Scatter3DRenderer::m_depthShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer13m_depthShader',
+        self._addressOf(value),
+    )
+
+  @m_selectionShader.SET
+  def _setM_selectionShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_selectionShader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_selectionShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Scatter3DRenderer::m_selectionShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer17m_selectionShader',
+        self._addressOf(value),
+    )
+
+  @m_backgroundShader.SET
+  def _setM_backgroundShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_backgroundShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_backgroundShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Scatter3DRenderer::m_backgroundShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer18m_backgroundShader',
+        self._addressOf(value),
+    )
+
+  @m_staticGradientPointShader.SET
+  def _setM_staticGradientPointShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper *
+    Scatter3DRenderer::m_staticGradientPointShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException(
+          'm_staticGradientPointShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper *
+    #      Scatter3DRenderer::m_staticGradientPointShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer27m_staticGradientPointShader',
+        self._addressOf(value),
+    )
+
+  @m_bgrTexture.SET
+  def _setM_bgrTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Scatter3DRenderer::m_bgrTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bgrTexture', value, int)
+    #  writes the data member GLuint Scatter3DRenderer::m_bgrTexture
+    self.uglySide.call('ritual_set_17Scatter3DRenderer12m_bgrTexture', value)
+
+  @m_selectionTexture.SET
+  def _setM_selectionTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Scatter3DRenderer::m_selectionTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionTexture', value, int)
+    #  writes the data member GLuint Scatter3DRenderer::m_selectionTexture
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer18m_selectionTexture', value,
+    )
+
+  @m_depthFrameBuffer.SET
+  def _setM_depthFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint Scatter3DRenderer::m_depthFrameBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_depthFrameBuffer', value, int)
+    #  writes the data member GLuint Scatter3DRenderer::m_depthFrameBuffer
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer18m_depthFrameBuffer', value,
+    )
+
+  @m_selectionFrameBuffer.SET
+  def _setM_selectionFrameBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Scatter3DRenderer::m_selectionFrameBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionFrameBuffer', value, int)
+    #  writes the data member GLuint
+    #      Scatter3DRenderer::m_selectionFrameBuffer
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer22m_selectionFrameBuffer', value,
+    )
+
+  @m_selectionDepthBuffer.SET
+  def _setM_selectionDepthBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    Scatter3DRenderer::m_selectionDepthBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionDepthBuffer', value, int)
+    #  writes the data member GLuint
+    #      Scatter3DRenderer::m_selectionDepthBuffer
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer22m_selectionDepthBuffer', value,
+    )
+
+  @m_shadowQualityToShader.SET
+  def _setM_shadowQualityToShader(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat
+    Scatter3DRenderer::m_shadowQualityToShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shadowQualityToShader', value, int, float)
+    #  writes the data member GLfloat
+    #      Scatter3DRenderer::m_shadowQualityToShader
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer23m_shadowQualityToShader', value,
+    )
+
+  @m_shadowQualityMultiplier.SET
+  def _setM_shadowQualityMultiplier(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLint
+    Scatter3DRenderer::m_shadowQualityMultiplier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shadowQualityMultiplier', value, int)
+    #  writes the data member GLint
+    #      Scatter3DRenderer::m_shadowQualityMultiplier
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer25m_shadowQualityMultiplier', value,
+    )
+
+  @m_scaleX.SET
+  def _setM_scaleX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Scatter3DRenderer::m_scaleX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleX', value, int, float)
+    #  writes the data member float Scatter3DRenderer::m_scaleX
+    self.uglySide.call('ritual_set_17Scatter3DRenderer8m_scaleX', value)
+
+  @m_scaleY.SET
+  def _setM_scaleY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Scatter3DRenderer::m_scaleY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleY', value, int, float)
+    #  writes the data member float Scatter3DRenderer::m_scaleY
+    self.uglySide.call('ritual_set_17Scatter3DRenderer8m_scaleY', value)
+
+  @m_scaleZ.SET
+  def _setM_scaleZ(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Scatter3DRenderer::m_scaleZ'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleZ', value, int, float)
+    #  writes the data member float Scatter3DRenderer::m_scaleZ
+    self.uglySide.call('ritual_set_17Scatter3DRenderer8m_scaleZ', value)
+
+  @m_selectedItemIndex.SET
+  def _setM_selectedItemIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Scatter3DRenderer::m_selectedItemIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedItemIndex', value, int)
+    #  writes the data member int Scatter3DRenderer::m_selectedItemIndex
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer19m_selectedItemIndex', value,
+    )
+
+  @m_selectedSeriesCache.SET
+  def _setM_selectedSeriesCache(
+      self,
+      value: ScatterSeriesRenderCache,
+  ) -> None:
+    """
+    Writes Qt's data member 'ScatterSeriesRenderCache *
+    Scatter3DRenderer::m_selectedSeriesCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ScatterSeriesRenderCache
+    if not isinstance(value, (ScatterSeriesRenderCache, NoneType)):
+      raise TypeException(
+          'm_selectedSeriesCache', value, ScatterSeriesRenderCache, NoneType)
+    #  writes the data member ScatterSeriesRenderCache *
+    #      Scatter3DRenderer::m_selectedSeriesCache
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer21m_selectedSeriesCache',
+        self._addressOf(value),
+    )
+
+  @m_oldSelectedSeriesCache.SET
+  def _setM_oldSelectedSeriesCache(
+      self,
+      value: ScatterSeriesRenderCache,
+  ) -> None:
+    """
+    Writes Qt's data member 'ScatterSeriesRenderCache *
+    Scatter3DRenderer::m_oldSelectedSeriesCache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import ScatterSeriesRenderCache
+    if not isinstance(value, (ScatterSeriesRenderCache, NoneType)):
+      raise TypeException(
+          'm_oldSelectedSeriesCache', value, ScatterSeriesRenderCache, NoneType)
+    #  writes the data member ScatterSeriesRenderCache *
+    #      Scatter3DRenderer::m_oldSelectedSeriesCache
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer24m_oldSelectedSeriesCache',
+        self._addressOf(value),
+    )
+
+  @m_dotSizeScale.SET
+  def _setM_dotSizeScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Scatter3DRenderer::m_dotSizeScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dotSizeScale', value, int, float)
+    #  writes the data member GLfloat Scatter3DRenderer::m_dotSizeScale
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer14m_dotSizeScale', value,
+    )
+
+  @m_dummyRenderItem.SET
+  def _setM_dummyRenderItem(self, value: ScatterRenderItem) -> None:
+    """
+    Writes Qt's data member 'ScatterRenderItem
+    Scatter3DRenderer::m_dummyRenderItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ScatterRenderItem
+    if not isinstance(value, ScatterRenderItem):
+      raise TypeException('m_dummyRenderItem', value, ScatterRenderItem)
+    #  writes the data member ScatterRenderItem
+    #      Scatter3DRenderer::m_dummyRenderItem
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer17m_dummyRenderItem',
+        self._valueOf(value),
+    )
+
+  @m_maxItemSize.SET
+  def _setM_maxItemSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat Scatter3DRenderer::m_maxItemSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxItemSize', value, int, float)
+    #  writes the data member GLfloat Scatter3DRenderer::m_maxItemSize
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer13m_maxItemSize', value,
+    )
+
+  @m_clickedIndex.SET
+  def _setM_clickedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Scatter3DRenderer::m_clickedIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_clickedIndex', value, int)
+    #  writes the data member int Scatter3DRenderer::m_clickedIndex
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer14m_clickedIndex', value,
+    )
+
+  @m_havePointSeries.SET
+  def _setM_havePointSeries(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Scatter3DRenderer::m_havePointSeries'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_havePointSeries', value, bool)
+    #  writes the data member bool Scatter3DRenderer::m_havePointSeries
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer17m_havePointSeries', value,
+    )
+
+  @m_haveMeshSeries.SET
+  def _setM_haveMeshSeries(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Scatter3DRenderer::m_haveMeshSeries'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveMeshSeries', value, bool)
+    #  writes the data member bool Scatter3DRenderer::m_haveMeshSeries
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer16m_haveMeshSeries', value,
+    )
+
+  @m_haveUniformColorMeshSeries.SET
+  def _setM_haveUniformColorMeshSeries(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Scatter3DRenderer::m_haveUniformColorMeshSeries'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveUniformColorMeshSeries', value, bool)
+    #  writes the data member bool
+    #      Scatter3DRenderer::m_haveUniformColorMeshSeries
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer28m_haveUniformColorMeshSeries',
+        value,
+    )
+
+  @m_haveGradientMeshSeries.SET
+  def _setM_haveGradientMeshSeries(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Scatter3DRenderer::m_haveGradientMeshSeries'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveGradientMeshSeries', value, bool)
+    #  writes the data member bool
+    #      Scatter3DRenderer::m_haveGradientMeshSeries
+    self.uglySide.call(
+        'ritual_set_17Scatter3DRenderer24m_haveGradientMeshSeries', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,6 +1246,33 @@ class Scatter3DRenderer(Abstract3DRenderer):
     address = self.uglySide.call(ritual, self._addressOf(series))
     from . import SeriesRenderCache
     return SeriesRenderCache._cuteAt(address)
+
+  @overload(QList[Scatter3DController.ChangeItem])
+  def updateItems(
+      self,
+      items: QList[Scatter3DController.ChangeItem],
+  ) -> None:
+    """
+    Calls Qt's 'void Scatter3DRenderer::updateItems(const
+    QList<Scatter3DController::ChangeItem> &items)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/scatter3drenderer.html#updateItems
+
+    Parameters
+    ----------
+
+    items : QList[Scatter3DController.ChangeItem]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Scatter3DRenderer::updateItems(const
+    #      QList<Scatter3DController::ChangeItem> &items)
+    self.uglySide.call(
+        'ritual_ZN17Scatter3DRenderer11updateItemsERK5QListIN19Scatter3DCon'
+        'troller10ChangeItemEE',
+        self._valueOf(items),
+    )
 
   @overload(Q3DScene)
   @overload(NoneType)
@@ -1116,17 +2048,3 @@ class Scatter3DRenderer(Abstract3DRenderer):
         "Scatter3DRenderer::selectionColorToSeriesAndIndex(const QVector4D "
         "&color, int &index, QAbstract3DSeries *&series)': takes or gives a "
         "type that cannot be passed yet: QAbstract3DSeries *&.")
-
-  @staticmethod
-  def updateItems(*__, **_) -> Never:
-    """
-    Qt's 'void Scatter3DRenderer::updateItems(const
-    QList<Scatter3DController::ChangeItem> &items)': names
-    'QList<Scatter3DController::ChangeItem>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Scatter3DRenderer.updateItems' has no cute function yet. Qt's "
-        "'void Scatter3DRenderer::updateItems(const "
-        "QList<Scatter3DController::ChangeItem> &items)': names "
-        "'QList<Scatter3DController::ChangeItem>', which has no cute class "
-        "yet.")

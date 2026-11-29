@@ -8,6 +8,21 @@
     "ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1Ev": ["address"],
     "ritual_ZN31QWindowsFileSystemWatcherEngine6HandleD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN31QWindowsFileSystemWatcherEngine6HandleC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine6Handle6handle": [
+      "address", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine6Handle6handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine6Handle5flags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine6Handle5flags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

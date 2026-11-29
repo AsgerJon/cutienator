@@ -734,3 +734,13 @@ void ritual_drop_QSGRenderLoop__QSet_QQuickWindow(
     QSet<QQuickWindow *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRenderLoop::QSGRenderLoop()
+extern "C" Q_DECL_EXPORT
+QSGRenderLoop *ritual_ZN13QSGRenderLoopC1Ev() {
+  return new CuteQSGRenderLoop();
+}

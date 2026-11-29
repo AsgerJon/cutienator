@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QGraphicsEffectPrivate
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QGraphicsDropShadowEffect
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGraphicsDropShadowEffectPrivate(QGraphicsEffectPrivate):
@@ -40,7 +46,9 @@ class QGraphicsDropShadowEffectPrivate(QGraphicsEffectPrivate):
 
   Every function of Qt's QGraphicsDropShadowEffectPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsDropShadowEffectPrivate that Python can read are attributes, 1 in
+  all: 'filter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +92,12 @@ class QGraphicsDropShadowEffectPrivate(QGraphicsEffectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsDropShadowEffectPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  filter = Field()
 
   #  Virtual Variables
 
@@ -91,9 +105,40 @@ class QGraphicsDropShadowEffectPrivate(QGraphicsEffectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @filter.GET
+  def _getFilter(self) -> Optional[QPixmapDropShadowFilter]:
+    """
+    Reads Qt's data member 'QPixmapDropShadowFilter *
+    QGraphicsDropShadowEffectPrivate::filter'.
+    """
+    #  reads the data member QPixmapDropShadowFilter *
+    #      QGraphicsDropShadowEffectPrivate::filter
+    address = self.uglySide.call(
+        'ritual_get_32QGraphicsDropShadowEffectPrivate6filter',
+    )
+    from . import QPixmapDropShadowFilter
+    return QPixmapDropShadowFilter._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @filter.SET
+  def _setFilter(self, value: QPixmapDropShadowFilter) -> None:
+    """
+    Writes Qt's data member 'QPixmapDropShadowFilter *
+    QGraphicsDropShadowEffectPrivate::filter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPixmapDropShadowFilter
+    if not isinstance(value, (QPixmapDropShadowFilter, NoneType)):
+      raise TypeException('filter', value, QPixmapDropShadowFilter, NoneType)
+    #  writes the data member QPixmapDropShadowFilter *
+    #      QGraphicsDropShadowEffectPrivate::filter
+    self.uglySide.call(
+        'ritual_set_32QGraphicsDropShadowEffectPrivate6filter',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

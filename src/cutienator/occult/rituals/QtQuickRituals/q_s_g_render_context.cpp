@@ -854,3 +854,27 @@ extern "C" Q_DECL_EXPORT
 QRhi *ritual_own_ZNK16QSGRenderContext3rhiEv(const QSGRenderContext *self) {
   return self->QSGRenderContext::rhi();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qsgadaptationlayer_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QSGDistanceFieldGlyphCache *>
+//      QSGRenderContext::m_staleGlyphCaches
+extern "C" Q_DECL_EXPORT
+QList<QSGDistanceFieldGlyphCache *> *ritual_get_16QSGRenderContext18m_staleGlyphCaches(
+    QSGRenderContext *self) {
+  return &self->m_staleGlyphCaches;
+}
+
+//  writes the data member QList<QSGDistanceFieldGlyphCache *>
+//      QSGRenderContext::m_staleGlyphCaches
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGRenderContext18m_staleGlyphCaches(
+    QSGRenderContext *self,
+    const QList<QSGDistanceFieldGlyphCache *> *value) {
+  self->m_staleGlyphCaches = *value;
+}

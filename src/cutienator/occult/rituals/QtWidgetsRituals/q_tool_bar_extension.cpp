@@ -312,3 +312,28 @@ bool ritual_own_ZN17QToolBarExtension5eventEP6QEvent(
 
 #endif  // QT_CONFIG(toolbutton)
 #endif  // QT_CONFIG(toolbutton)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbutton)
+#if QT_CONFIG(toolbutton)
+
+//  reads the data member Qt::Orientation QToolBarExtension::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_17QToolBarExtension13m_orientation(
+    QToolBarExtension *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation QToolBarExtension::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QToolBarExtension13m_orientation(
+    QToolBarExtension *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+#endif  // QT_CONFIG(toolbutton)
+#endif  // QT_CONFIG(toolbutton)

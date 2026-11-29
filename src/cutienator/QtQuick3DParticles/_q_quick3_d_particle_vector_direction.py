@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QQuick3DParticleVectorDirection(QQuick3DParticleDirection):
   'direction', 'directionVariation', 'normalized', 'setDirection',
   'setDirectionVariation', 'setNormalized', 'directionChanged',
   'directionVariationChanged', 'normalizedChanged', 'sample'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleVectorDirection that Python can read are attributes, 3 in
+  all: 'm_direction', 'm_directionVariation', 'm_normalized'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +162,66 @@ class QQuick3DParticleVectorDirection(QQuick3DParticleDirection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleVectorDirection, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_direction = Field()
+  m_directionVariation = Field()
+  m_normalized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_direction.GET
+  def _getM_direction(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleVectorDirection::m_direction' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleVectorDirection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleVectorDirection::m_direction
+    address = self.uglySide.call(
+        'ritual_get_31QQuick3DParticleVectorDirection11m_direction',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_directionVariation.GET
+  def _getM_directionVariation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleVectorDirection::m_directionVariation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleVectorDirection. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleVectorDirection::m_directionVariation
+    address = self.uglySide.call(
+        'ritual_get_31QQuick3DParticleVectorDirection20m_directionVariation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_normalized.GET
+  def _getM_normalized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleVectorDirection::m_normalized'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleVectorDirection::m_normalized
+    return self.uglySide.call(
+        'ritual_get_31QQuick3DParticleVectorDirection12m_normalized',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -243,6 +302,55 @@ class QQuick3DParticleVectorDirection(QQuick3DParticleDirection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_direction.SET
+  def _setM_direction(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleVectorDirection::m_direction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_direction', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleVectorDirection::m_direction
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleVectorDirection11m_direction',
+        self._valueOf(value),
+    )
+
+  @m_directionVariation.SET
+  def _setM_directionVariation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleVectorDirection::m_directionVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_directionVariation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleVectorDirection::m_directionVariation
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleVectorDirection20m_directionVariation',
+        self._valueOf(value),
+    )
+
+  @m_normalized.SET
+  def _setM_normalized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleVectorDirection::m_normalized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_normalized', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleVectorDirection::m_normalized
+    self.uglySide.call(
+        'ritual_set_31QQuick3DParticleVectorDirection12m_normalized', value,
+    )
 
   @overload(QVector3D)
   def setDirection(self, direction: QVector3D) -> None:

@@ -13,6 +13,86 @@
     ],
     "ritual_ZN18QMqttClientPrivate11setClientIdERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_18QMqttClientPrivate8m_client": ["address", "address"],
+    "ritual_set_18QMqttClientPrivate8m_client": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QMqttClientPrivate10m_hostname": ["text", "address"],
+    "ritual_set_18QMqttClientPrivate10m_hostname": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QMqttClientPrivate6m_port": ["unsigned short", "address"],
+    "ritual_set_18QMqttClientPrivate6m_port": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_18QMqttClientPrivate10m_clientId": ["text", "address"],
+    "ritual_set_18QMqttClientPrivate10m_clientId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QMqttClientPrivate11m_keepAlive": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_18QMqttClientPrivate11m_keepAlive": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_18QMqttClientPrivate17m_protocolVersion": ["int", "address"],
+    "ritual_set_18QMqttClientPrivate17m_protocolVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QMqttClientPrivate7m_state": ["int", "address"],
+    "ritual_set_18QMqttClientPrivate7m_state": ["nothing", "address", "int"],
+    "ritual_get_18QMqttClientPrivate7m_error": ["int", "address"],
+    "ritual_set_18QMqttClientPrivate7m_error": ["nothing", "address", "int"],
+    "ritual_get_18QMqttClientPrivate11m_willTopic": ["text", "address"],
+    "ritual_set_18QMqttClientPrivate11m_willTopic": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QMqttClientPrivate13m_willMessage": ["address", "address"],
+    "ritual_set_18QMqttClientPrivate13m_willMessage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QMqttClientPrivate9m_willQoS": ["unsigned char", "address"],
+    "ritual_set_18QMqttClientPrivate9m_willQoS": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QMqttClientPrivate12m_willRetain": ["bool", "address"],
+    "ritual_set_18QMqttClientPrivate12m_willRetain": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QMqttClientPrivate15m_autoKeepAlive": ["bool", "address"],
+    "ritual_set_18QMqttClientPrivate15m_autoKeepAlive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QMqttClientPrivate10m_username": ["text", "address"],
+    "ritual_set_18QMqttClientPrivate10m_username": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QMqttClientPrivate10m_password": ["text", "address"],
+    "ritual_set_18QMqttClientPrivate10m_password": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QMqttClientPrivate14m_cleanSession": ["bool", "address"],
+    "ritual_set_18QMqttClientPrivate14m_cleanSession": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QMqttClientPrivate22m_connectionProperties": [
+      "address", "address"
+    ],
+    "ritual_set_18QMqttClientPrivate22m_connectionProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QMqttClientPrivate20m_lastWillProperties": [
+      "address", "address"
+    ],
+    "ritual_set_18QMqttClientPrivate20m_lastWillProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QMqttClientPrivate28m_serverConnectionProperties": [
+      "address", "address"
+    ],
+    "ritual_set_18QMqttClientPrivate28m_serverConnectionProperties": [
+      "nothing", "address", "address"
     ]
   }
 }

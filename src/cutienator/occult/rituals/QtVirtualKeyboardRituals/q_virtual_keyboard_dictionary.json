@@ -32,6 +32,13 @@
     ],
     "ritual_ZN26QVirtualKeyboardDictionary15contentsChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QVirtualKeyboardDictionary5_name": ["text", "address"],
+    "ritual_get_26QVirtualKeyboardDictionary9_wordList": [
+      "address", "address"
+    ],
+    "ritual_set_26QVirtualKeyboardDictionary9_wordList": [
+      "nothing", "address", "address"
     ]
   }
 }

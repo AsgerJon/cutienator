@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Heap29PromiseCapabilityOffsetStructD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap29PromiseCapabilityOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap29PromiseCapabilityOffsetStructC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

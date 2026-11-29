@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QIORingRequestEmptyBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN23QIORingRequestEmptyBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN23QIORingRequestEmptyBaseC1Ev": ["address"],
+    "ritual_ZN23QIORingRequestEmptyBaseC1ERKS_": ["address", "address"]
   }
 }

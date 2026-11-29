@@ -18,6 +18,10 @@
     ],
     "ritual_take_QQuickTransitionInstance": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickTransitionInstance6m_anim": ["address", "address"],
+    "ritual_set_24QQuickTransitionInstance6m_anim": [
+      "nothing", "address", "address"
     ]
   }
 }

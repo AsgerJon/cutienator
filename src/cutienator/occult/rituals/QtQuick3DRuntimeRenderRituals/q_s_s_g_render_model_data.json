@@ -41,6 +41,13 @@
     "ritual_drop_QSSGRenderModelData__QSSGRenderModelData_ModelViewProjections": [
       "nothing", "address"
     ],
-    "ritual_drop_QSSGRenderModelData__QMatrix3x3": ["nothing", "address"]
+    "ritual_drop_QSSGRenderModelData__QMatrix3x3": ["nothing", "address"],
+    "ritual_get_19QSSGRenderModelData9m_version": ["unsigned int", "address"],
+    "ritual_set_19QSSGRenderModelData9m_version": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSSGRenderModelData21m_threadPoolThreshold": [
+      "unsigned int", "address"
+    ]
   }
 }

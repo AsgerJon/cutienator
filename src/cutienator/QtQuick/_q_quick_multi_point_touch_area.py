@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import QList, QMap, QObject
 from . import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -67,7 +69,13 @@ class QQuickMultiPointTouchArea(QQuickItem):
   'mouseUngrabEvent', 'touchUngrabEvent', 'addTouchPrototype',
   'addTouchPoint', 'clearTouchLists', 'updateTouchPoint', 'sendMouseEvent',
   'shouldFilter', 'grabGesture', 'updatePaintNode', 'ungrab'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickMultiPointTouchArea that Python can read are attributes, 13 in all:
+  '_touchPrototypes', '_touchPoints', '_releasedTouchPoints',
+  '_pressedTouchPoints', '_movedTouchPoints', '_minimumTouchPoints',
+  '_maximumTouchPoints', '_lastFilterableTouchPointIds',
+  '_mouseQpaTouchPoint', '_touchMouseDevice', '_mousePos', '_stealMouse',
+  '_mouseEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,12 +200,212 @@ class QQuickMultiPointTouchArea(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMultiPointTouchArea, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  _touchPrototypes = Field()
+  _touchPoints = Field()
+  _releasedTouchPoints = Field()
+  _pressedTouchPoints = Field()
+  _movedTouchPoints = Field()
+  _minimumTouchPoints = Field()
+  _maximumTouchPoints = Field()
+  _lastFilterableTouchPointIds = Field()
+  _mouseQpaTouchPoint = Field()
+  _touchMouseDevice = Field()
+  _mousePos = Field()
+  _stealMouse = Field()
+  _mouseEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_touchPrototypes.GET
+  def _getTouchPrototypes(self) -> QMap[int, QQuickTouchPoint]:
+    """
+    Reads Qt's data member 'QMap<int, QQuickTouchPoint *>
+    QQuickMultiPointTouchArea::_touchPrototypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMultiPointTouchArea. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QQuickTouchPoint *>
+    #      QQuickMultiPointTouchArea::_touchPrototypes
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea16_touchPrototypes',
+    )
+    from . import QQuickTouchPoint
+    return QMap[int, QQuickTouchPoint]._cuteInside(address, self)
+
+  @_touchPoints.GET
+  def _getTouchPoints(self) -> QMap[int, QObject]:
+    """
+    Reads Qt's data member 'QMap<int, QObject *>
+    QQuickMultiPointTouchArea::_touchPoints' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickMultiPointTouchArea. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QObject *>
+    #      QQuickMultiPointTouchArea::_touchPoints
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea12_touchPoints',
+    )
+    return QMap[int, QObject]._cuteInside(address, self)
+
+  @_releasedTouchPoints.GET
+  def _getReleasedTouchPoints(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickMultiPointTouchArea::_releasedTouchPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMultiPointTouchArea. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickMultiPointTouchArea::_releasedTouchPoints
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea20_releasedTouchPoints',
+    )
+    return QList[QObject]._cuteInside(address, self)
+
+  @_pressedTouchPoints.GET
+  def _getPressedTouchPoints(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickMultiPointTouchArea::_pressedTouchPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMultiPointTouchArea. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickMultiPointTouchArea::_pressedTouchPoints
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea19_pressedTouchPoints',
+    )
+    return QList[QObject]._cuteInside(address, self)
+
+  @_movedTouchPoints.GET
+  def _getMovedTouchPoints(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickMultiPointTouchArea::_movedTouchPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMultiPointTouchArea. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickMultiPointTouchArea::_movedTouchPoints
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea17_movedTouchPoints',
+    )
+    return QList[QObject]._cuteInside(address, self)
+
+  @_minimumTouchPoints.GET
+  def _getMinimumTouchPoints(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMultiPointTouchArea::_minimumTouchPoints'.
+    """
+    #  reads the data member int
+    #      QQuickMultiPointTouchArea::_minimumTouchPoints
+    return self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea19_minimumTouchPoints',
+    )
+
+  @_maximumTouchPoints.GET
+  def _getMaximumTouchPoints(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMultiPointTouchArea::_maximumTouchPoints'.
+    """
+    #  reads the data member int
+    #      QQuickMultiPointTouchArea::_maximumTouchPoints
+    return self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea19_maximumTouchPoints',
+    )
+
+  @_lastFilterableTouchPointIds.GET
+  def _getLastFilterableTouchPointIds(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQuickMultiPointTouchArea::_lastFilterableTouchPointIds' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickMultiPointTouchArea. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<int>
+    #      QQuickMultiPointTouchArea::_lastFilterableTouchPointIds
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea28_lastFilterableTouchPointI'
+        'ds',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @_mouseQpaTouchPoint.GET
+  def _getMouseQpaTouchPoint(self) -> QEventPoint:
+    """
+    Reads Qt's data member 'QEventPoint
+    QQuickMultiPointTouchArea::_mouseQpaTouchPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickMultiPointTouchArea. It keeps this object alive while it is held.
+    """
+    #  reads the data member QEventPoint
+    #      QQuickMultiPointTouchArea::_mouseQpaTouchPoint
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea19_mouseQpaTouchPoint',
+    )
+    from ..QtGui import QEventPoint
+    return QEventPoint._cuteInside(address, self)
+
+  @_touchMouseDevice.GET
+  def _getTouchMouseDevice(self) -> Optional[QPointingDevice]:
+    """
+    Reads Qt's data member 'const QPointingDevice *
+    QQuickMultiPointTouchArea::_touchMouseDevice'.
+    """
+    #  reads the data member const QPointingDevice *
+    #      QQuickMultiPointTouchArea::_touchMouseDevice
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea17_touchMouseDevice',
+    )
+    from ..QtGui import QPointingDevice
+    return QPointingDevice._cuteAt(address)
+
+  @_mousePos.GET
+  def _getMousePos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickMultiPointTouchArea::_mousePos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickMultiPointTouchArea. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickMultiPointTouchArea::_mousePos
+    address = self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea9_mousePos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @_stealMouse.GET
+  def _getStealMouse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMultiPointTouchArea::_stealMouse'.
+    """
+    #  reads the data member bool QQuickMultiPointTouchArea::_stealMouse
+    return self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea11_stealMouse',
+    )
+
+  @_mouseEnabled.GET
+  def _getMouseEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMultiPointTouchArea::_mouseEnabled'.
+    """
+    #  reads the data member bool QQuickMultiPointTouchArea::_mouseEnabled
+    return self.uglySide.call(
+        'ritual_get_25QQuickMultiPointTouchArea13_mouseEnabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -260,6 +468,223 @@ class QQuickMultiPointTouchArea(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_touchPrototypes.SET
+  def _setTouchPrototypes(self, value: QMap[int, QQuickTouchPoint]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QQuickTouchPoint *>
+    QQuickMultiPointTouchArea::_touchPrototypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickTouchPoint
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QQuickTouchPoint](value)
+    if not isinstance(value, QMap[int, QQuickTouchPoint]):
+      raise TypeException(
+          '_touchPrototypes', value, QMap[int, QQuickTouchPoint])
+    #  writes the data member QMap<int, QQuickTouchPoint *>
+    #      QQuickMultiPointTouchArea::_touchPrototypes
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea16_touchPrototypes',
+        self._valueOf(value),
+    )
+
+  @_touchPoints.SET
+  def _setTouchPoints(self, value: QMap[int, QObject]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QObject *>
+    QQuickMultiPointTouchArea::_touchPoints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QObject](value)
+    if not isinstance(value, QMap[int, QObject]):
+      raise TypeException('_touchPoints', value, QMap[int, QObject])
+    #  writes the data member QMap<int, QObject *>
+    #      QQuickMultiPointTouchArea::_touchPoints
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea12_touchPoints',
+        self._valueOf(value),
+    )
+
+  @_releasedTouchPoints.SET
+  def _setReleasedTouchPoints(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickMultiPointTouchArea::_releasedTouchPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('_releasedTouchPoints', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickMultiPointTouchArea::_releasedTouchPoints
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea20_releasedTouchPoints',
+        self._valueOf(value),
+    )
+
+  @_pressedTouchPoints.SET
+  def _setPressedTouchPoints(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickMultiPointTouchArea::_pressedTouchPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('_pressedTouchPoints', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickMultiPointTouchArea::_pressedTouchPoints
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea19_pressedTouchPoints',
+        self._valueOf(value),
+    )
+
+  @_movedTouchPoints.SET
+  def _setMovedTouchPoints(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickMultiPointTouchArea::_movedTouchPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('_movedTouchPoints', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickMultiPointTouchArea::_movedTouchPoints
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea17_movedTouchPoints',
+        self._valueOf(value),
+    )
+
+  @_minimumTouchPoints.SET
+  def _setMinimumTouchPoints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMultiPointTouchArea::_minimumTouchPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_minimumTouchPoints', value, int)
+    #  writes the data member int
+    #      QQuickMultiPointTouchArea::_minimumTouchPoints
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea19_minimumTouchPoints', value,
+    )
+
+  @_maximumTouchPoints.SET
+  def _setMaximumTouchPoints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMultiPointTouchArea::_maximumTouchPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_maximumTouchPoints', value, int)
+    #  writes the data member int
+    #      QQuickMultiPointTouchArea::_maximumTouchPoints
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea19_maximumTouchPoints', value,
+    )
+
+  @_lastFilterableTouchPointIds.SET
+  def _setLastFilterableTouchPointIds(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickMultiPointTouchArea::_lastFilterableTouchPointIds'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('_lastFilterableTouchPointIds', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQuickMultiPointTouchArea::_lastFilterableTouchPointIds
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea28_lastFilterableTouchPointI'
+        'ds',
+        self._valueOf(value),
+    )
+
+  @_mouseQpaTouchPoint.SET
+  def _setMouseQpaTouchPoint(self, value: QEventPoint) -> None:
+    """
+    Writes Qt's data member 'QEventPoint
+    QQuickMultiPointTouchArea::_mouseQpaTouchPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QEventPoint
+    if not isinstance(value, QEventPoint):
+      raise TypeException('_mouseQpaTouchPoint', value, QEventPoint)
+    #  writes the data member QEventPoint
+    #      QQuickMultiPointTouchArea::_mouseQpaTouchPoint
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea19_mouseQpaTouchPoint',
+        self._valueOf(value),
+    )
+
+  @_touchMouseDevice.SET
+  def _setTouchMouseDevice(self, value: QPointingDevice) -> None:
+    """
+    Writes Qt's data member 'const QPointingDevice *
+    QQuickMultiPointTouchArea::_touchMouseDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPointingDevice
+    if not isinstance(value, (QPointingDevice, NoneType)):
+      raise TypeException(
+          '_touchMouseDevice', value, QPointingDevice, NoneType)
+    #  writes the data member const QPointingDevice *
+    #      QQuickMultiPointTouchArea::_touchMouseDevice
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea17_touchMouseDevice',
+        self._addressOf(value),
+    )
+
+  @_mousePos.SET
+  def _setMousePos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickMultiPointTouchArea::_mousePos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('_mousePos', value, QPointF)
+    #  writes the data member QPointF QQuickMultiPointTouchArea::_mousePos
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea9_mousePos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @_stealMouse.SET
+  def _setStealMouse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMultiPointTouchArea::_stealMouse'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_stealMouse', value, bool)
+    #  writes the data member bool QQuickMultiPointTouchArea::_stealMouse
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea11_stealMouse', value,
+    )
+
+  @_mouseEnabled.SET
+  def _setMouseEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMultiPointTouchArea::_mouseEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_mouseEnabled', value, bool)
+    #  writes the data member bool QQuickMultiPointTouchArea::_mouseEnabled
+    self.uglySide.call(
+        'ritual_set_25QQuickMultiPointTouchArea13_mouseEnabled', value,
+    )
 
   @overload(int)
   def setMinimumTouchPoints(self, num: int) -> None:

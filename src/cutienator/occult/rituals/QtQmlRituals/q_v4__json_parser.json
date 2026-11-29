@@ -9,6 +9,21 @@
       "address", "address", "address", "int"
     ],
     "ritual_ZN3QV410JsonParser9nextTokenEv": ["address", "address"],
-    "ritual_ZN3QV410JsonParserD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV410JsonParserD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV410JsonParserC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV410JsonParser6engine": ["address", "address"],
+    "ritual_set_3QV410JsonParser6engine": ["nothing", "address", "address"],
+    "ritual_get_3QV410JsonParser4head": ["address", "address"],
+    "ritual_set_3QV410JsonParser4head": ["nothing", "address", "address"],
+    "ritual_get_3QV410JsonParser4json": ["address", "address"],
+    "ritual_set_3QV410JsonParser4json": ["nothing", "address", "address"],
+    "ritual_get_3QV410JsonParser3end": ["address", "address"],
+    "ritual_set_3QV410JsonParser3end": ["nothing", "address", "address"],
+    "ritual_get_3QV410JsonParser12nestingLevel": ["int", "address"],
+    "ritual_set_3QV410JsonParser12nestingLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV410JsonParser9lastError": ["int", "address"],
+    "ritual_set_3QV410JsonParser9lastError": ["nothing", "address", "int"]
   }
 }

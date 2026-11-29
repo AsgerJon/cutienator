@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QPaintDevice, QPlatformPixmap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,7 +66,9 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
   'setBlittable', 'resize', 'metric', 'fill', 'buffer', 'toImage',
   'hasAlphaChannel', 'fromImage', 'devicePixelRatio', 'setDevicePixelRatio',
   'paintEngine', 'markRasterOverlay', 'unmarkRasterOverlay'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBlittablePlatformPixmap that Python can read are attributes, 2 in all:
+  'm_alpha', 'm_devicePixelRatio'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +126,41 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBlittablePlatformPixmap, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_alpha = Field()
+  m_devicePixelRatio = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_alpha.GET
+  def _getM_alpha(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBlittablePlatformPixmap::m_alpha'.
+    """
+    #  reads the data member bool QBlittablePlatformPixmap::m_alpha
+    return self.uglySide.call(
+        'ritual_get_24QBlittablePlatformPixmap7m_alpha',
+    )
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QBlittablePlatformPixmap::m_devicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QBlittablePlatformPixmap::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_24QBlittablePlatformPixmap18m_devicePixelRatio',
+    )
 
   @overload(QSize, bool)
   def createBlittable(
@@ -287,6 +320,34 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_alpha.SET
+  def _setM_alpha(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBlittablePlatformPixmap::m_alpha'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_alpha', value, bool)
+    #  writes the data member bool QBlittablePlatformPixmap::m_alpha
+    self.uglySide.call(
+        'ritual_set_24QBlittablePlatformPixmap7m_alpha', value,
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QBlittablePlatformPixmap::m_devicePixelRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QBlittablePlatformPixmap::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_24QBlittablePlatformPixmap18m_devicePixelRatio', value,
+    )
 
   @overload(QBlittable)
   @overload(NoneType)
@@ -574,76 +635,11 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
         self._valueOf(a0),
     )
 
-  @overload(QRect, int)
-  @overload(NoneType, int)
-  def markRasterOverlay(
-      self,
-      rects: Optional[QRect],
-      rectCount: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const QRect
-    *rects, int rectCount)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
-
-    Parameters
-    ----------
-
-    rects : Optional[QRect]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rectCount : int
-      Passed on as it is.
-    """
-    #  void QBlittablePlatformPixmap::markRasterOverlay(const QRect *rects,
-    #      int rectCount)
-    self.uglySide.call(
-        'ritual_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK5QRecti',
-        self._addressOf(rects), rectCount,
-    )
-
-  @overload(QRectF, int)
-  def markRasterOverlay(
-      self,
-      rects: Optional[QRectF],
-      rectCount: int,
-  ) -> None:
-    """
-    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const QRectF
-    *rects, int rectCount)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
-
-    Parameters
-    ----------
-
-    rects : Optional[QRectF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    rectCount : int
-      Passed on as it is.
-    """
-    #  void QBlittablePlatformPixmap::markRasterOverlay(const QRectF *rects,
-    #      int rectCount)
-    self.uglySide.call(
-        'ritual_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK6QRectFi',
-        self._addressOf(rects), rectCount,
-    )
-
-  @overload(QPointF, int)
-  def markRasterOverlay(
-      self,
-      points: Optional[QPointF],
-      pointCount: int,
-  ) -> None:
+  @overload(QList[QRect])
+  def markRasterOverlay(self, rects: QList[QRect]) -> None:
     """
     Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const
-    QPointF *points, int pointCount)'.
+    QList<QRect> &rects)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
@@ -651,29 +647,24 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
     Parameters
     ----------
 
-    points : Optional[QPointF]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    rects : QList[QRect]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QBlittablePlatformPixmap::markRasterOverlay(const QPointF
-    #      *points, int pointCount)
+    #  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QRect>
+    #      &rects)
     self.uglySide.call(
-        'ritual_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK7QPointFi',
-        self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK5Q'
+        'Recti',
+        self._valueOf(rects),
     )
 
-  @overload(QPoint, int)
-  def markRasterOverlay(
-      self,
-      points: Optional[QPoint],
-      pointCount: int,
-  ) -> None:
+  @overload(QList[QRectF])
+  def markRasterOverlay(self, rects: QList[QRectF]) -> None:
     """
-    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const QPoint
-    *points, int pointCount)'.
+    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const
+    QList<QRectF> &rects)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
@@ -681,18 +672,67 @@ class QBlittablePlatformPixmap(QPlatformPixmap):
     Parameters
     ----------
 
-    points : Optional[QPoint]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    pointCount : int
-      Passed on as it is.
+    rects : QList[QRectF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QBlittablePlatformPixmap::markRasterOverlay(const QPoint *points,
-    #      int pointCount)
+    #  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QRectF>
+    #      &rects)
     self.uglySide.call(
-        'ritual_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK6QPointi',
-        self._addressOf(points), pointCount,
+        'ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK6Q'
+        'RectFi',
+        self._valueOf(rects),
+    )
+
+  @overload(QList[QPointF])
+  def markRasterOverlay(self, points: QList[QPointF]) -> None:
+    """
+    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const
+    QList<QPointF> &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QPointF>
+    #      &points)
+    self.uglySide.call(
+        'ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK7Q'
+        'PointFi',
+        self._valueOf(points),
+    )
+
+  @overload(QList[QPoint])
+  def markRasterOverlay(self, points: QList[QPoint]) -> None:
+    """
+    Calls Qt's 'void QBlittablePlatformPixmap::markRasterOverlay(const
+    QList<QPoint> &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblittableplatformpixmap.html#markRasterOverlay
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBlittablePlatformPixmap::markRasterOverlay(const QList<QPoint>
+    #      &points)
+    self.uglySide.call(
+        'ritual_listed_ZN24QBlittablePlatformPixmap17markRasterOverlayEPK6Q'
+        'Pointi',
+        self._valueOf(points),
     )
 
   @overload(QRectF)

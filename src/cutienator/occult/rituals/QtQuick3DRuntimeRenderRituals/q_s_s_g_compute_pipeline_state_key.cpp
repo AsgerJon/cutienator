@@ -29,3 +29,55 @@ void ritual_ZN27QSSGComputePipelineStateKeyD1Ev(
     QSSGComputePipelineStateKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSSGComputePipelineStateKey::QSSGComputePipelineStateKey()
+extern "C" Q_DECL_EXPORT
+QSSGComputePipelineStateKey *ritual_ZN27QSSGComputePipelineStateKeyC1Ev() {
+  return new QSSGComputePipelineStateKey();
+}
+
+//  QSSGComputePipelineStateKey::QSSGComputePipelineStateKey(const
+//      QSSGComputePipelineStateKey &other)
+extern "C" Q_DECL_EXPORT
+QSSGComputePipelineStateKey *ritual_ZN27QSSGComputePipelineStateKeyC1ERKS_(
+    const QSSGComputePipelineStateKey *other) {
+  return new QSSGComputePipelineStateKey(*other);
+}
+
+//  reads the data member QShader QSSGComputePipelineStateKey::shader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_27QSSGComputePipelineStateKey6shader(
+    QSSGComputePipelineStateKey *self) {
+  return &self->shader;
+}
+
+//  writes the data member QShader QSSGComputePipelineStateKey::shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGComputePipelineStateKey6shader(
+    QSSGComputePipelineStateKey *self,
+    const QShader *value) {
+  self->shader = *value;
+}
+
+//  reads the data member QVector<quint32>
+//      QSSGComputePipelineStateKey::srbLayoutDescription
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_27QSSGComputePipelineStateKey20srbLayoutDescription(
+    QSSGComputePipelineStateKey *self) {
+  return &self->srbLayoutDescription;
+}
+
+//  writes the data member QVector<quint32>
+//      QSSGComputePipelineStateKey::srbLayoutDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGComputePipelineStateKey20srbLayoutDescription(
+    QSSGComputePipelineStateKey *self,
+    const QList<unsigned int> *value) {
+  self->srbLayoutDescription = *value;
+}

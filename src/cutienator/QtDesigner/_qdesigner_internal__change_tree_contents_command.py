@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::ChangeTreeContentsCommand that
   has a ritual and that Python can call so far, 3 names in all: 'init',
-  'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'redo', 'undo'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's qdesigner_internal::ChangeTreeContentsCommand that
+  Python can read are attributes, 3 in all: 'm_oldState', 'm_newState',
+  'm_iconCache'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -102,6 +107,15 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ChangeTreeContentsCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_oldState = Field()
+  m_newState = Field()
+  m_iconCache = Field()
 
   #  Virtual Variables
 
@@ -109,9 +123,122 @@ class ChangeTreeContentsCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_oldState.GET
+  def _getM_oldState(self) -> qdesigner_internal.TreeWidgetContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::TreeWidgetContents
+    qdesigner_internal::ChangeTreeContentsCommand::m_oldState' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeTreeContentsCommand. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member TreeWidgetContents
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_oldState
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ChangeTreeContentsCommand10m_oldS'
+        'tate',
+    )
+    return qdesigner_internal.TreeWidgetContents._cuteInside(address, self)
+
+  @m_newState.GET
+  def _getM_newState(self) -> qdesigner_internal.TreeWidgetContents:
+    """
+    Reads Qt's data member 'qdesigner_internal::TreeWidgetContents
+    qdesigner_internal::ChangeTreeContentsCommand::m_newState' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this qdesigner_internal::ChangeTreeContentsCommand. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member TreeWidgetContents
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_newState
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ChangeTreeContentsCommand10m_newS'
+        'tate',
+    )
+    return qdesigner_internal.TreeWidgetContents._cuteInside(address, self)
+
+  @m_iconCache.GET
+  def _getM_iconCache(
+      self,
+  ) -> Optional[qdesigner_internal.DesignerIconCache]:
+    """
+    Reads Qt's data member 'qdesigner_internal::DesignerIconCache *
+    qdesigner_internal::ChangeTreeContentsCommand::m_iconCache'.
+    """
+    #  reads the data member DesignerIconCache *
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_iconCache
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ChangeTreeContentsCommand11m_icon'
+        'Cache',
+    )
+    return qdesigner_internal.DesignerIconCache._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_oldState.SET
+  def _setM_oldState(
+      self,
+      value: qdesigner_internal.TreeWidgetContents,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::TreeWidgetContents
+    qdesigner_internal::ChangeTreeContentsCommand::m_oldState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.TreeWidgetContents):
+      raise TypeException(
+          'm_oldState', value, qdesigner_internal.TreeWidgetContents)
+    #  writes the data member TreeWidgetContents
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_oldState
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal25ChangeTreeContentsCommand10m_oldS'
+        'tate',
+        self._valueOf(value),
+    )
+
+  @m_newState.SET
+  def _setM_newState(
+      self,
+      value: qdesigner_internal.TreeWidgetContents,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::TreeWidgetContents
+    qdesigner_internal::ChangeTreeContentsCommand::m_newState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.TreeWidgetContents):
+      raise TypeException(
+          'm_newState', value, qdesigner_internal.TreeWidgetContents)
+    #  writes the data member TreeWidgetContents
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_newState
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal25ChangeTreeContentsCommand10m_newS'
+        'tate',
+        self._valueOf(value),
+    )
+
+  @m_iconCache.SET
+  def _setM_iconCache(
+      self,
+      value: qdesigner_internal.DesignerIconCache,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::DesignerIconCache *
+    qdesigner_internal::ChangeTreeContentsCommand::m_iconCache'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.DesignerIconCache, NoneType)):
+      raise TypeException(
+          'm_iconCache', value, qdesigner_internal.DesignerIconCache, NoneType)
+    #  writes the data member DesignerIconCache *
+    #      qdesigner_internal::ChangeTreeContentsCommand::m_iconCache
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal25ChangeTreeContentsCommand11m_icon'
+        'Cache',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

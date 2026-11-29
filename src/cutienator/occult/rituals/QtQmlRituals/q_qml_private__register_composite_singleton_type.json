@@ -6,6 +6,40 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate30RegisterCompositeSingletonTypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate30RegisterCompositeSingletonTypeC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate30RegisterCompositeSingletonTypeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate30RegisterCompositeSingletonType13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate30RegisterCompositeSingletonType13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate30RegisterCompositeSingletonType3url": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate30RegisterCompositeSingletonType3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate30RegisterCompositeSingletonType3uri": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate30RegisterCompositeSingletonType3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate30RegisterCompositeSingletonType7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate30RegisterCompositeSingletonType7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate30RegisterCompositeSingletonType8typeName": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate30RegisterCompositeSingletonType8typeName": [
+      "nothing", "address", "chars"
     ]
   }
 }

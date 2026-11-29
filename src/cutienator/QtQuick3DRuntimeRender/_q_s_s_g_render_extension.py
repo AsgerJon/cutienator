@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
+from ..QtCore import QList
 from . import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -330,3 +331,16 @@ class QSSGRenderExtension(QSSGRenderGraphObject):
     """
     #  void QSSGRenderExtension::resetForFrame()
     self.uglySide.call('ritual_ZN19QSSGRenderExtension13resetForFrameEv')
+
+
+#  Qt's 'QList<QSSGRenderExtension *>': the list of QSSGRenderExtension,
+#  which 'QList[QSSGRenderExtension]' gives. It is made here, so that there
+#  is one as soon as there can be a QSSGRenderExtension.
+QList.createKind(
+    QSSGRenderExtension, 'address',
+    make='ritual_list_make_QSSGRenderExtension_ptr',
+    add='ritual_list_add_QSSGRenderExtension_ptr',
+    size='ritual_list_size_QSSGRenderExtension_ptr',
+    at='ritual_list_at_QSSGRenderExtension_ptr',
+    drop='ritual_list_drop_QSSGRenderExtension_ptr',
+)

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QLottieRoot(QLottieBase):
   call so far, 9 names in all: 'clone', 'updateProperties', 'layerSize',
   'parseSource', 'setStructureDumping', 'startFrame', 'endFrame',
   'frameRate', 'precompositions'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLottieRoot that Python can read are
+  attributes, 5 in all: 'm_precompositions', 'm_size', 'm_frameRate',
+  'm_startFrame', 'm_endFrame'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,74 @@ class QLottieRoot(QLottieBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieRoot, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_precompositions = Field()
+  m_size = Field()
+  m_frameRate = Field()
+  m_startFrame = Field()
+  m_endFrame = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_precompositions.GET
+  def _getM_precompositions(self) -> QMap[str, QLottiePrecomposition]:
+    """
+    Reads Qt's data member 'QMap<QString, QLottiePrecomposition *>
+    QLottieRoot::m_precompositions' in place: what it gives stands for the
+    member itself, and a change made through it changes this QLottieRoot. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QLottiePrecomposition *>
+    #      QLottieRoot::m_precompositions
+    address = self.uglySide.call(
+        'ritual_get_11QLottieRoot17m_precompositions',
+    )
+    from . import QLottiePrecomposition
+    return QMap[str, QLottiePrecomposition]._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QLottieRoot::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLottieRoot. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QLottieRoot::m_size
+    address = self.uglySide.call('ritual_get_11QLottieRoot6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_frameRate.GET
+  def _getM_frameRate(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieRoot::m_frameRate'.
+    """
+    #  reads the data member int QLottieRoot::m_frameRate
+    return self.uglySide.call('ritual_get_11QLottieRoot11m_frameRate')
+
+  @m_startFrame.GET
+  def _getM_startFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieRoot::m_startFrame'.
+    """
+    #  reads the data member int QLottieRoot::m_startFrame
+    return self.uglySide.call('ritual_get_11QLottieRoot12m_startFrame')
+
+  @m_endFrame.GET
+  def _getM_endFrame(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieRoot::m_endFrame'.
+    """
+    #  reads the data member int QLottieRoot::m_endFrame
+    return self.uglySide.call('ritual_get_11QLottieRoot10m_endFrame')
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -207,6 +273,75 @@ class QLottieRoot(QLottieBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_precompositions.SET
+  def _setM_precompositions(
+      self,
+      value: QMap[str, QLottiePrecomposition],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QLottiePrecomposition *>
+    QLottieRoot::m_precompositions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLottiePrecomposition
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QLottiePrecomposition](value)
+    if not isinstance(value, QMap[str, QLottiePrecomposition]):
+      raise TypeException(
+          'm_precompositions', value, QMap[str, QLottiePrecomposition])
+    #  writes the data member QMap<QString, QLottiePrecomposition *>
+    #      QLottieRoot::m_precompositions
+    self.uglySide.call(
+        'ritual_set_11QLottieRoot17m_precompositions', self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QLottieRoot::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QLottieRoot::m_size
+    self.uglySide.call(
+        'ritual_set_11QLottieRoot6m_size', self._valueOf(value),
+    )
+
+  @m_frameRate.SET
+  def _setM_frameRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieRoot::m_frameRate'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameRate', value, int)
+    #  writes the data member int QLottieRoot::m_frameRate
+    self.uglySide.call('ritual_set_11QLottieRoot11m_frameRate', value)
+
+  @m_startFrame.SET
+  def _setM_startFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieRoot::m_startFrame'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startFrame', value, int)
+    #  writes the data member int QLottieRoot::m_startFrame
+    self.uglySide.call('ritual_set_11QLottieRoot12m_startFrame', value)
+
+  @m_endFrame.SET
+  def _setM_endFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieRoot::m_endFrame'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endFrame', value, int)
+    #  writes the data member int QLottieRoot::m_endFrame
+    self.uglySide.call('ritual_set_11QLottieRoot10m_endFrame', value)
+
   @overload(bool)
   def setStructureDumping(self, enabled: bool) -> None:
     """
@@ -233,6 +368,17 @@ class QLottieRoot(QLottieBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieRoot:
+    """
+    Gives a new QLottieRoot made by Qt's copy constructor: a C++ QLottieRoot
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieRoot(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieRoot:
+    """As '__copy__': C++ copies a QLottieRoot whole."""
+    return QLottieRoot(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

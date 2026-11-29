@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,6 +36,8 @@ class QCollatorSortKeyPrivate(QSharedData):
 
   No function of Qt's QCollatorSortKeyPrivate yet. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QCollatorSortKeyPrivate that Python can read are
+  attributes, 1 in all: 'm_key'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,12 @@ class QCollatorSortKeyPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCollatorSortKeyPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_key = Field()
 
   #  Virtual Variables
 
@@ -85,9 +96,38 @@ class QCollatorSortKeyPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_key.GET
+  def _getM_key(self) -> QByteArray:
+    """
+    Reads Qt's data member 'CollatorKeyType QCollatorSortKeyPrivate::m_key'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCollatorSortKeyPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member CollatorKeyType QCollatorSortKeyPrivate::m_key
+    address = self.uglySide.call(
+        'ritual_get_23QCollatorSortKeyPrivate5m_key',
+    )
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.SET
+  def _setM_key(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'CollatorKeyType QCollatorSortKeyPrivate::m_key'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_key', value, QByteArray)
+    #  writes the data member CollatorKeyType QCollatorSortKeyPrivate::m_key
+    self.uglySide.call(
+        'ritual_set_23QCollatorSortKeyPrivate5m_key', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -189,3 +189,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCoapOption(QList<QCoapOption> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCoapOptionPrivate * QCoapOption::d_ptr
+extern "C" Q_DECL_EXPORT
+QCoapOptionPrivate *ritual_get_11QCoapOption5d_ptr(QCoapOption *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QCoapOptionPrivate * QCoapOption::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QCoapOption5d_ptr(
+    QCoapOption *self,
+    QCoapOptionPrivate *value) {
+  self->d_ptr = value;
+}

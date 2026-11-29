@@ -90,3 +90,96 @@ void ritual_ZN18QGraphicsItemCacheD1Ev(QGraphicsItemCache *self) {
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qrect.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  QGraphicsItemCache::QGraphicsItemCache(const QGraphicsItemCache &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsItemCache *ritual_ZN18QGraphicsItemCacheC1ERKS_(
+    const QGraphicsItemCache *other) {
+  return new QGraphicsItemCache(*other);
+}
+
+//  reads the data member QRect QGraphicsItemCache::boundingRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18QGraphicsItemCache12boundingRect(
+    QGraphicsItemCache *self) {
+  return &self->boundingRect;
+}
+
+//  writes the data member QRect QGraphicsItemCache::boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphicsItemCache12boundingRect(
+    QGraphicsItemCache *self,
+    const QRect *value) {
+  self->boundingRect = *value;
+}
+
+//  reads the data member QSize QGraphicsItemCache::fixedSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QGraphicsItemCache9fixedSize(QGraphicsItemCache *self) {
+  return &self->fixedSize;
+}
+
+//  writes the data member QSize QGraphicsItemCache::fixedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphicsItemCache9fixedSize(
+    QGraphicsItemCache *self,
+    const QSize *value) {
+  self->fixedSize = *value;
+}
+
+//  reads the data member QPixmapCache::Key QGraphicsItemCache::key
+extern "C" Q_DECL_EXPORT
+QPixmapCache::Key *ritual_get_18QGraphicsItemCache3key(
+    QGraphicsItemCache *self) {
+  return &self->key;
+}
+
+//  writes the data member QPixmapCache::Key QGraphicsItemCache::key
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphicsItemCache3key(
+    QGraphicsItemCache *self,
+    const QPixmapCache::Key *value) {
+  self->key = *value;
+}
+
+//  reads the data member QList<QRectF> QGraphicsItemCache::exposed
+extern "C" Q_DECL_EXPORT
+QList<QRectF> *ritual_get_18QGraphicsItemCache7exposed(
+    QGraphicsItemCache *self) {
+  return &self->exposed;
+}
+
+//  writes the data member QList<QRectF> QGraphicsItemCache::exposed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphicsItemCache7exposed(
+    QGraphicsItemCache *self,
+    const QList<QRectF> *value) {
+  self->exposed = *value;
+}
+
+//  reads the data member bool QGraphicsItemCache::allExposed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGraphicsItemCache10allExposed(QGraphicsItemCache *self) {
+  return self->allExposed;
+}
+
+//  writes the data member bool QGraphicsItemCache::allExposed
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGraphicsItemCache10allExposed(
+    QGraphicsItemCache *self,
+    bool value) {
+  self->allExposed = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

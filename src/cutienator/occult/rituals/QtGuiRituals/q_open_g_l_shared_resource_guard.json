@@ -26,6 +26,16 @@
     ],
     "ritual_own_ZN26QOpenGLSharedResourceGuard12freeResourceEP14QOpenGLContext": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_26QOpenGLSharedResourceGuard4m_id": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QOpenGLSharedResourceGuard4m_id": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QOpenGLSharedResourceGuard6m_func": ["address", "address"],
+    "ritual_set_26QOpenGLSharedResourceGuard6m_func": [
+      "nothing", "address", "address"
     ]
   }
 }

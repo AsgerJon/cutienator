@@ -1878,3 +1878,88 @@ bool ritual_own_ZNK18QRasterPaintEngine22shouldDrawCachedGlyphsEP11QFontEngineRK
     const QTransform *m) {
   return self->QRasterPaintEngine::shouldDrawCachedGlyphs(fontEngine, *m);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qline.h>
+#include <QtCore/qlist.h>
+
+//  void QRasterPaintEngine::fillPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine11fillPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE(
+    QRasterPaintEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->fillPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QRasterPaintEngine::drawPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE(
+    QRasterPaintEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QRasterPaintEngine::drawPolygon(const QList<QPoint> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine11drawPolygonEPK6QPointiN12QPaintEngine15PolygonDrawModeE(
+    QRasterPaintEngine *self,
+    const QList<QPoint> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QRasterPaintEngine::drawRects(const QList<QRect> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine9drawRectsEPK5QRecti(
+    QRasterPaintEngine *self,
+    const QList<QRect> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QRasterPaintEngine::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine9drawRectsEPK6QRectFi(
+    QRasterPaintEngine *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QRasterPaintEngine::drawLines(const QList<QLine> &line)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine9drawLinesEPK5QLinei(
+    QRasterPaintEngine *self,
+    const QList<QLine> *line) {
+  self->drawLines(line->constData(), int(line->size()));
+}
+
+//  void QRasterPaintEngine::drawLines(const QList<QLineF> &line)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine9drawLinesEPK6QLineFi(
+    QRasterPaintEngine *self,
+    const QList<QLineF> *line) {
+  self->drawLines(line->constData(), int(line->size()));
+}
+
+//  void QRasterPaintEngine::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine10drawPointsEPK7QPointFi(
+    QRasterPaintEngine *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QRasterPaintEngine::drawPoints(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN18QRasterPaintEngine10drawPointsEPK6QPointi(
+    QRasterPaintEngine *self,
+    const QList<QPoint> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}

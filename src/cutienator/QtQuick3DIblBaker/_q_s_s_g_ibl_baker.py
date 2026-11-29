@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,9 +40,10 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGIblBaker that has a ritual and that Python can
-  call so far, 2 names in all: 'inputExtensions', 'outputExtension'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 2 names in all: 'inputExtensions', 'outputExtension'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGIblBaker that Python can read are attributes, 1 in all:
+  'm_generatedFiles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +57,7 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 not a gap.
+  1 of the 7 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -90,12 +97,32 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGIblBaker, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_generatedFiles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_generatedFiles.GET
+  def _getM_generatedFiles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSSGIblBaker::m_generatedFiles' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGIblBaker. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QStringList QSSGIblBaker::m_generatedFiles
+    address = self.uglySide.call(
+        'ritual_get_12QSSGIblBaker16m_generatedFiles',
+    )
+    return QStringList._cuteInside(address, self)
 
   def inputExtensions(self) -> QStringList:
     """
@@ -134,6 +161,21 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_generatedFiles.SET
+  def _setM_generatedFiles(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSSGIblBaker::m_generatedFiles'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_generatedFiles', value, QStringList)
+    #  writes the data member QStringList QSSGIblBaker::m_generatedFiles
+    self.uglySide.call(
+        'ritual_set_12QSSGIblBaker16m_generatedFiles', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,9 +184,53 @@ class QSSGIblBaker(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGIblBaker:
+    """
+    Gives a new QSSGIblBaker made by Qt's copy constructor: a C++
+    QSSGIblBaker of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGIblBaker(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGIblBaker:
+    """As '__copy__': C++ copies a QSSGIblBaker whole."""
+    return QSSGIblBaker(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGIblBaker::QSSGIblBaker()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgiblbaker.html#QSSGIblBaker
+    """
+    #  QSSGIblBaker::QSSGIblBaker()
+    self._noteCreation(QSSGIblBaker, lambda: Rituals.call(
+        'ritual_ZN12QSSGIblBakerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGIblBaker) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGIblBaker::QSSGIblBaker(const
+    QSSGIblBaker &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgiblbaker.html#QSSGIblBaker
+
+    Parameters
+    ----------
+
+    other : QSSGIblBaker
+      Passed on as a value: Qt reads the C++ QSSGIblBaker, which stays
+      Python's own.
+    """
+    #  QSSGIblBaker::QSSGIblBaker(const QSSGIblBaker &other)
+    self._noteCreation(QSSGIblBaker, lambda: Rituals.call(
+        'ritual_ZN12QSSGIblBakerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

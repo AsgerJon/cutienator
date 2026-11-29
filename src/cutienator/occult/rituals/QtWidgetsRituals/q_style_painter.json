@@ -31,6 +31,10 @@
     "ritual_ZN13QStylePainter14drawItemPixmapERK5QRectiRK7QPixmap": [
       "nothing", "address", "address", "int", "address"
     ],
-    "ritual_ZNK13QStylePainter5styleEv": ["address", "address"]
+    "ritual_ZNK13QStylePainter5styleEv": ["address", "address"],
+    "ritual_get_13QStylePainter6widget": ["address", "address"],
+    "ritual_set_13QStylePainter6widget": ["nothing", "address", "address"],
+    "ritual_get_13QStylePainter6wstyle": ["address", "address"],
+    "ritual_set_13QStylePainter6wstyle": ["nothing", "address", "address"]
   }
 }

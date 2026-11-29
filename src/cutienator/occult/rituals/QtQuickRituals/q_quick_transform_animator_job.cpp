@@ -424,3 +424,22 @@ void ritual_own_ZN26QQuickTransformAnimatorJob10invalidateEv(
     QQuickTransformAnimatorJob *self) {
   static_cast<OwnQQuickTransformAnimatorJob *>(self)->OwnQQuickTransformAnimatorJob::invalidate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Helper * QQuickTransformAnimatorJob::m_helper
+extern "C" Q_DECL_EXPORT
+QQuickTransformAnimatorJob::Helper *ritual_get_26QQuickTransformAnimatorJob8m_helper(
+    QQuickTransformAnimatorJob *self) {
+  return self->m_helper;
+}
+
+//  writes the data member Helper * QQuickTransformAnimatorJob::m_helper
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickTransformAnimatorJob8m_helper(
+    QQuickTransformAnimatorJob *self,
+    QQuickTransformAnimatorJob::Helper *value) {
+  self->m_helper = value;
+}

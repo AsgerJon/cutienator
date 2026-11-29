@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusError that has a ritual and that Python can
   call so far, 6 names in all: 'swap', 'type', 'name', 'message', 'isValid',
-  'errorString'. It can be made from Python, in 4 ways; see '__init__'.
+  'errorString'. It can be made from Python, in 4 ways; see '__init__'. The
+  data members of Qt's QDBusError that Python can read are attributes, 3 in
+  all: 'code', 'msg', 'nm'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +60,8 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDBusError::~QDBusError()': the destructor: Python removes its C++
     QDBusError by it, and has no other use for it.
+  - Qt's 'reads the data member void * QDBusError::unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -165,12 +171,46 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusError, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  code = Field()
+  msg = Field()
+  nm = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @code.GET
+  def _getCode(self) -> ErrorType:
+    """
+    Reads Qt's data member 'QDBusError::ErrorType QDBusError::code'.
+    """
+    #  reads the data member ErrorType QDBusError::code
+    return QDBusError.ErrorType(self.uglySide.call(
+        'ritual_get_10QDBusError4code',
+    ))
+
+  @msg.GET
+  def _getMsg(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusError::msg'.
+    """
+    #  reads the data member QString QDBusError::msg
+    return self.uglySide.call('ritual_get_10QDBusError3msg')
+
+  @nm.GET
+  def _getNm(self) -> str:
+    """
+    Reads Qt's data member 'QString QDBusError::nm'.
+    """
+    #  reads the data member QString QDBusError::nm
+    return self.uglySide.call('ritual_get_10QDBusError2nm')
 
   def type(self) -> ErrorType:
     """
@@ -233,6 +273,39 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @code.SET
+  def _setCode(self, value: ErrorType) -> None:
+    """
+    Writes Qt's data member 'QDBusError::ErrorType QDBusError::code'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusError.ErrorType):
+      raise TypeException('code', value, QDBusError.ErrorType)
+    #  writes the data member ErrorType QDBusError::code
+    self.uglySide.call('ritual_set_10QDBusError4code', value.value)
+
+  @msg.SET
+  def _setMsg(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusError::msg'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('msg', value, str)
+    #  writes the data member QString QDBusError::msg
+    self.uglySide.call('ritual_set_10QDBusError3msg', value)
+
+  @nm.SET
+  def _setNm(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDBusError::nm'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('nm', value, str)
+    #  writes the data member QString QDBusError::nm
+    self.uglySide.call('ritual_set_10QDBusError2nm', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,6 +313,17 @@ class QDBusError(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusError:
+    """
+    Gives a new QDBusError made by Qt's copy constructor: a C++ QDBusError of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QDBusError(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusError:
+    """As '__copy__': C++ copies a QDBusError whole."""
+    return QDBusError(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

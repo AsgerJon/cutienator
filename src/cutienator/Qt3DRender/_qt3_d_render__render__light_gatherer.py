@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class LightGatherer(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DRender::Render::LightGatherer that has a ritual
   and that Python can call so far, 3 names in all: 'setManager',
   'environmentLight', 'run'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::LightGatherer that
+  Python can read are attributes, 2 in all: 'm_manager',
+  'm_environmentLight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,47 @@ class LightGatherer(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::LightGatherer, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_manager = Field()
+  m_environmentLight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.EntityManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::EntityManager *
+    Qt3DRender::Render::LightGatherer::m_manager'.
+    """
+    #  reads the data member EntityManager *
+    #      Qt3DRender::Render::LightGatherer::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13LightGatherer9m_manager',
+    )
+    return Qt3DRender.Render.EntityManager._cuteAt(address)
+
+  @m_environmentLight.GET
+  def _getM_environmentLight(
+      self,
+  ) -> Optional[Qt3DRender.Render.EnvironmentLight]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::EnvironmentLight *
+    Qt3DRender::Render::LightGatherer::m_environmentLight'.
+    """
+    #  reads the data member EnvironmentLight *
+    #      Qt3DRender::Render::LightGatherer::m_environmentLight
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13LightGatherer18m_environmentLight',
+    )
+    return Qt3DRender.Render.EnvironmentLight._cuteAt(address)
 
   def environmentLight(self) -> Optional[Qt3DRender.Render.EnvironmentLight]:
     """
@@ -120,6 +159,43 @@ class LightGatherer(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.EntityManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::EntityManager *
+    Qt3DRender::Render::LightGatherer::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.EntityManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.EntityManager, NoneType)
+    #  writes the data member EntityManager *
+    #      Qt3DRender::Render::LightGatherer::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13LightGatherer9m_manager',
+        self._addressOf(value),
+    )
+
+  @m_environmentLight.SET
+  def _setM_environmentLight(
+      self,
+      value: Qt3DRender.Render.EnvironmentLight,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::EnvironmentLight *
+    Qt3DRender::Render::LightGatherer::m_environmentLight'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.EnvironmentLight, NoneType)):
+      raise TypeException(
+          'm_environmentLight', value, Qt3DRender.Render.EnvironmentLight, NoneType)
+    #  writes the data member EnvironmentLight *
+    #      Qt3DRender::Render::LightGatherer::m_environmentLight
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13LightGatherer18m_environmentLight',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.EntityManager'])
   @overload(NoneType)

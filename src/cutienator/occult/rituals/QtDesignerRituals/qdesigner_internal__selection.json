@@ -12,6 +12,26 @@
     "ritual_ZNK18qdesigner_internal9Selection9selectionEv": [
       "address", "address"
     ],
-    "ritual_ZN18qdesigner_internal9SelectionD1Ev": ["nothing", "address"]
+    "ritual_ZN18qdesigner_internal9SelectionD1Ev": ["nothing", "address"],
+    "ritual_ZN18qdesigner_internal9SelectionC1Ev": ["address"],
+    "ritual_ZN18qdesigner_internal9SelectionC1ERKS0_": ["address", "address"],
+    "ritual_get_18qdesigner_internal9Selection7managed": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9Selection7managed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9Selection9unmanaged": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9Selection9unmanaged": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9Selection7objects": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9Selection7objects": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QScxmlEventForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QScxmlEventForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QScxmlEventForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QScxmlEventForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QScxmlEventForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,59 @@ class QScxmlEventForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScxmlEventForeign:
+    """
+    Gives a new QScxmlEventForeign made by Qt's copy constructor: a C++
+    QScxmlEventForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScxmlEventForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QScxmlEventForeign:
+    """As '__copy__': C++ copies a QScxmlEventForeign whole."""
+    return QScxmlEventForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlEventForeign::QScxmlEventForeign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmleventforeign.html#QScxmlEventForeign
+    """
+    #  QScxmlEventForeign::QScxmlEventForeign()
+    self._noteCreation(QScxmlEventForeign, lambda: Rituals.call(
+        'ritual_ZN18QScxmlEventForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScxmlEventForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlEventForeign::QScxmlEventForeign(const QScxmlEventForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmleventforeign.html#QScxmlEventForeign
+
+    Parameters
+    ----------
+
+    other : QScxmlEventForeign
+      Passed on as a value: Qt reads the C++ QScxmlEventForeign, which stays
+      Python's own.
+    """
+    #  QScxmlEventForeign::QScxmlEventForeign(const QScxmlEventForeign
+    #      &other)
+    self._noteCreation(QScxmlEventForeign, lambda: Rituals.call(
+        'ritual_ZN18QScxmlEventForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

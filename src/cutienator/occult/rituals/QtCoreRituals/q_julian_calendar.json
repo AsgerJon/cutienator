@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK15QJulianCalendar15julianDayToDateEx": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_ZN15QJulianCalendarC1Ev": ["address"]
   }
 }

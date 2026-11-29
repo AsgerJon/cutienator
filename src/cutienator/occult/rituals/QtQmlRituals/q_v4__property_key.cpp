@@ -277,3 +277,36 @@ QV4::PropertyKey * ritual_ZN3QV411PropertyKey18fromStringOrSymbolINS_4Heap6Symbo
       QV4::PropertyKey::fromStringOrSymbol<QV4::Heap::Symbol, QV4::EngineBase>(
           engine, b));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4staticvalue_p.h>
+
+//  QV4::PropertyKey::PropertyKey()
+extern "C" Q_DECL_EXPORT
+QV4::PropertyKey *ritual_ZN3QV411PropertyKeyC1Ev() {
+  return new QV4::PropertyKey();
+}
+
+//  QV4::PropertyKey::PropertyKey(const QV4::PropertyKey &other)
+extern "C" Q_DECL_EXPORT
+QV4::PropertyKey *ritual_ZN3QV411PropertyKeyC1ERKS0_(
+    const QV4::PropertyKey *other) {
+  return new QV4::PropertyKey(*other);
+}
+
+//  reads the data member QV4::StaticValue QV4::PropertyKey::val
+extern "C" Q_DECL_EXPORT
+QV4::StaticValue *ritual_get_3QV411PropertyKey3val(QV4::PropertyKey *self) {
+  return &self->val;
+}
+
+//  writes the data member QV4::StaticValue QV4::PropertyKey::val
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411PropertyKey3val(
+    QV4::PropertyKey *self,
+    const QV4::StaticValue *value) {
+  self->val = *value;
+}

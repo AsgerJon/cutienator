@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 
@@ -42,7 +44,12 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   'verticalPaddingChanged', 'adjustTransformOrigin', 'shouldFloat',
   'shouldAnimate', 'updateY', 'updateX', 'normalTargetY', 'normalTargetX',
   'floatingTargetX', 'componentComplete'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickMaterialPlaceholderText that Python can read are
+  attributes, 9 in all: 'm_filled', 'm_controlHasActiveFocus',
+  'm_controlHasText', 'm_largestHeight', 'm_verticalPadding',
+  'm_controlImplicitBackgroundHeight', 'm_controlHeight', 'm_leftPadding',
+  'm_floatingLeftPadding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +105,133 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMaterialPlaceholderText, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_filled = Field()
+  m_controlHasActiveFocus = Field()
+  m_controlHasText = Field()
+  m_largestHeight = Field()
+  m_verticalPadding = Field()
+  m_controlImplicitBackgroundHeight = Field()
+  m_controlHeight = Field()
+  m_leftPadding = Field()
+  m_floatingLeftPadding = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filled.GET
+  def _getM_filled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMaterialPlaceholderText::m_filled'.
+    """
+    #  reads the data member bool QQuickMaterialPlaceholderText::m_filled
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText8m_filled',
+    )
+
+  @m_controlHasActiveFocus.GET
+  def _getM_controlHasActiveFocus(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickMaterialPlaceholderText::m_controlHasActiveFocus'.
+    """
+    #  reads the data member bool
+    #      QQuickMaterialPlaceholderText::m_controlHasActiveFocus
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText23m_controlHasActiveFocu'
+        's',
+    )
+
+  @m_controlHasText.GET
+  def _getM_controlHasText(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickMaterialPlaceholderText::m_controlHasText'.
+    """
+    #  reads the data member bool
+    #      QQuickMaterialPlaceholderText::m_controlHasText
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText16m_controlHasText',
+    )
+
+  @m_largestHeight.GET
+  def _getM_largestHeight(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMaterialPlaceholderText::m_largestHeight'.
+    """
+    #  reads the data member int
+    #      QQuickMaterialPlaceholderText::m_largestHeight
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText15m_largestHeight',
+    )
+
+  @m_verticalPadding.GET
+  def _getM_verticalPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickMaterialPlaceholderText::m_verticalPadding'.
+    """
+    #  reads the data member qreal
+    #      QQuickMaterialPlaceholderText::m_verticalPadding
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText17m_verticalPadding',
+    )
+
+  @m_controlImplicitBackgroundHeight.GET
+  def _getM_controlImplicitBackgroundHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickMaterialPlaceholderText::m_controlImplicitBackgroundHeight'.
+    """
+    #  reads the data member qreal
+    #      QQuickMaterialPlaceholderText::m_controlImplicitBackgroundHeight
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText33m_controlImplicitBackg'
+        'roundHeight',
+    )
+
+  @m_controlHeight.GET
+  def _getM_controlHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickMaterialPlaceholderText::m_controlHeight'.
+    """
+    #  reads the data member qreal
+    #      QQuickMaterialPlaceholderText::m_controlHeight
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText15m_controlHeight',
+    )
+
+  @m_leftPadding.GET
+  def _getM_leftPadding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMaterialPlaceholderText::m_leftPadding'.
+    """
+    #  reads the data member int QQuickMaterialPlaceholderText::m_leftPadding
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText13m_leftPadding',
+    )
+
+  @m_floatingLeftPadding.GET
+  def _getM_floatingLeftPadding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickMaterialPlaceholderText::m_floatingLeftPadding'.
+    """
+    #  reads the data member int
+    #      QQuickMaterialPlaceholderText::m_floatingLeftPadding
+    return self.uglySide.call(
+        'ritual_get_29QQuickMaterialPlaceholderText21m_floatingLeftPadding',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -280,6 +408,147 @@ class QQuickMaterialPlaceholderText(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filled.SET
+  def _setM_filled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMaterialPlaceholderText::m_filled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_filled', value, bool)
+    #  writes the data member bool QQuickMaterialPlaceholderText::m_filled
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText8m_filled', value,
+    )
+
+  @m_controlHasActiveFocus.SET
+  def _setM_controlHasActiveFocus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMaterialPlaceholderText::m_controlHasActiveFocus'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_controlHasActiveFocus', value, bool)
+    #  writes the data member bool
+    #      QQuickMaterialPlaceholderText::m_controlHasActiveFocus
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText23m_controlHasActiveFocu'
+        's',
+        value,
+    )
+
+  @m_controlHasText.SET
+  def _setM_controlHasText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMaterialPlaceholderText::m_controlHasText'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_controlHasText', value, bool)
+    #  writes the data member bool
+    #      QQuickMaterialPlaceholderText::m_controlHasText
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText16m_controlHasText',
+        value,
+    )
+
+  @m_largestHeight.SET
+  def _setM_largestHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMaterialPlaceholderText::m_largestHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_largestHeight', value, int)
+    #  writes the data member int
+    #      QQuickMaterialPlaceholderText::m_largestHeight
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText15m_largestHeight', value,
+    )
+
+  @m_verticalPadding.SET
+  def _setM_verticalPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickMaterialPlaceholderText::m_verticalPadding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalPadding', value, int, float)
+    #  writes the data member qreal
+    #      QQuickMaterialPlaceholderText::m_verticalPadding
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText17m_verticalPadding',
+        value,
+    )
+
+  @m_controlImplicitBackgroundHeight.SET
+  def _setM_controlImplicitBackgroundHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickMaterialPlaceholderText::m_controlImplicitBackgroundHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException(
+          'm_controlImplicitBackgroundHeight', value, int, float)
+    #  writes the data member qreal
+    #      QQuickMaterialPlaceholderText::m_controlImplicitBackgroundHeight
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText33m_controlImplicitBackg'
+        'roundHeight',
+        value,
+    )
+
+  @m_controlHeight.SET
+  def _setM_controlHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickMaterialPlaceholderText::m_controlHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_controlHeight', value, int, float)
+    #  writes the data member qreal
+    #      QQuickMaterialPlaceholderText::m_controlHeight
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText15m_controlHeight', value,
+    )
+
+  @m_leftPadding.SET
+  def _setM_leftPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMaterialPlaceholderText::m_leftPadding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_leftPadding', value, int)
+    #  writes the data member int
+    #      QQuickMaterialPlaceholderText::m_leftPadding
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText13m_leftPadding', value,
+    )
+
+  @m_floatingLeftPadding.SET
+  def _setM_floatingLeftPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickMaterialPlaceholderText::m_floatingLeftPadding'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_floatingLeftPadding', value, int)
+    #  writes the data member int
+    #      QQuickMaterialPlaceholderText::m_floatingLeftPadding
+    self.uglySide.call(
+        'ritual_set_29QQuickMaterialPlaceholderText21m_floatingLeftPadding',
+        value,
+    )
 
   @overload(bool)
   def setFilled(self, filled: bool) -> None:

@@ -70,6 +70,8 @@
     "ritual_Zls6QDebugRK10QJsonValue": ["address", "address", "address"],
     "ritual_ZlsR11QDataStreamRK10QJsonValue": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_10QJsonValue5value": ["address", "address"],
+    "ritual_set_10QJsonValue5value": ["nothing", "address", "address"]
   }
 }

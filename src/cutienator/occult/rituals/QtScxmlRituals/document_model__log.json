@@ -14,6 +14,10 @@
     "ritual_take_DocumentModel_Log": ["bool", "address", "chars", "address"],
     "ritual_own_ZN13DocumentModel3Log6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DocumentModel3Log5label": ["text", "address"],
+    "ritual_set_13DocumentModel3Log5label": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel3Log4expr": ["text", "address"],
+    "ritual_set_13DocumentModel3Log4expr": ["nothing", "address", "text"]
   }
 }

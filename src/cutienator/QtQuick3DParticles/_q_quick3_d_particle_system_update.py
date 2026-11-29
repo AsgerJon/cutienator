@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QAbstractAnimation
 
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuick3DParticleSystemUpdate(QAbstractAnimation):
@@ -40,7 +46,9 @@ class QQuick3DParticleSystemUpdate(QAbstractAnimation):
   Every function of Qt's QQuick3DParticleSystemUpdate that has a ritual and
   that Python can call so far, 4 names in all: 'metaObject', 'setDirty',
   'updateCurrentTime', 'duration'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuick3DParticleSystemUpdate that Python can read are attributes, 2 in
+  all: 'm_system', 'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +102,43 @@ class QQuick3DParticleSystemUpdate(QAbstractAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleSystemUpdate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_system = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuick3DParticleSystem]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleSystemUpdate::m_system'.
+    """
+    #  reads the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleSystemUpdate::m_system
+    address = self.uglySide.call(
+        'ritual_get_28QQuick3DParticleSystemUpdate8m_system',
+    )
+    from . import QQuick3DParticleSystem
+    return QQuick3DParticleSystem._cuteAt(address)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleSystemUpdate::m_dirty'.
+    """
+    #  reads the data member bool QQuick3DParticleSystemUpdate::m_dirty
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleSystemUpdate7m_dirty',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -139,6 +178,37 @@ class QQuick3DParticleSystemUpdate(QAbstractAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.SET
+  def _setM_system(self, value: QQuick3DParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticleSystemUpdate::m_system'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystem
+    if not isinstance(value, (QQuick3DParticleSystem, NoneType)):
+      raise TypeException(
+          'm_system', value, QQuick3DParticleSystem, NoneType)
+    #  writes the data member QQuick3DParticleSystem *
+    #      QQuick3DParticleSystemUpdate::m_system
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleSystemUpdate8m_system',
+        self._addressOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleSystemUpdate::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool QQuick3DParticleSystemUpdate::m_dirty
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleSystemUpdate7m_dirty', value,
+    )
 
   @overload(bool)
   def setDirty(self, dirty: bool) -> None:

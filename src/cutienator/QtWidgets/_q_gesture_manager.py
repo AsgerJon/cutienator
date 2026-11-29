@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import Qt, QObject
@@ -52,7 +54,9 @@ class QGestureManager(QObject):
   can call so far, 6 names in all: 'metaObject', 'registerGestureRecognizer',
   'unregisterGestureRecognizer', 'cleanupCachedGestures', 'recycle',
   'cleanupGesturesForRemovedRecognizer'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QGestureManager that Python can read are attributes, 1 in
+  all: 'm_lastCustomGestureId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +134,28 @@ class QGestureManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGestureManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_lastCustomGestureId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastCustomGestureId.GET
+  def _getM_lastCustomGestureId(self) -> int:
+    """
+    Reads Qt's data member 'int QGestureManager::m_lastCustomGestureId'.
+    """
+    #  reads the data member int QGestureManager::m_lastCustomGestureId
+    return self.uglySide.call(
+        'ritual_get_15QGestureManager21m_lastCustomGestureId',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -158,6 +178,19 @@ class QGestureManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastCustomGestureId.SET
+  def _setM_lastCustomGestureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGestureManager::m_lastCustomGestureId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastCustomGestureId', value, int)
+    #  writes the data member int QGestureManager::m_lastCustomGestureId
+    self.uglySide.call(
+        'ritual_set_15QGestureManager21m_lastCustomGestureId', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

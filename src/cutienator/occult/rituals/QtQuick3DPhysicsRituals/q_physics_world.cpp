@@ -797,3 +797,392 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN13QPhysicsWorld17componentCompleteEv(QPhysicsWorld *self) {
   self->QPhysicsWorld::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qjoint_p.h>
+#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qabstractphysicsnode_p.h>
+#include <QtQuick3D/QtQuick3D>
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dprincipledmaterial_p.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QPhysicsJoint *> QPhysicsWorld::m_joints
+extern "C" Q_DECL_EXPORT
+QList<QPhysicsJoint *> *ritual_get_13QPhysicsWorld8m_joints(
+    QPhysicsWorld *self) {
+  return &self->m_joints;
+}
+
+//  writes the data member QList<QPhysicsJoint *> QPhysicsWorld::m_joints
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld8m_joints(
+    QPhysicsWorld *self,
+    const QList<QPhysicsJoint *> *value) {
+  self->m_joints = *value;
+}
+
+//  reads the data member QList<QAbstractPhysicsNode *>
+//      QPhysicsWorld::m_newPhysicsNodes
+extern "C" Q_DECL_EXPORT
+QList<QAbstractPhysicsNode *> *ritual_get_13QPhysicsWorld17m_newPhysicsNodes(
+    QPhysicsWorld *self) {
+  return &self->m_newPhysicsNodes;
+}
+
+//  writes the data member QList<QAbstractPhysicsNode *>
+//      QPhysicsWorld::m_newPhysicsNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld17m_newPhysicsNodes(
+    QPhysicsWorld *self,
+    const QList<QAbstractPhysicsNode *> *value) {
+  self->m_newPhysicsNodes = *value;
+}
+
+//  reads the data member QVector3D QPhysicsWorld::m_gravity
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_13QPhysicsWorld9m_gravity(QPhysicsWorld *self) {
+  return &self->m_gravity;
+}
+
+//  writes the data member QVector3D QPhysicsWorld::m_gravity
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld9m_gravity(
+    QPhysicsWorld *self,
+    const QVector3D *value) {
+  self->m_gravity = *value;
+}
+
+//  reads the data member float QPhysicsWorld::m_typicalLength
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QPhysicsWorld15m_typicalLength(QPhysicsWorld *self) {
+  return self->m_typicalLength;
+}
+
+//  writes the data member float QPhysicsWorld::m_typicalLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld15m_typicalLength(
+    QPhysicsWorld *self,
+    float value) {
+  self->m_typicalLength = value;
+}
+
+//  reads the data member float QPhysicsWorld::m_typicalSpeed
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QPhysicsWorld14m_typicalSpeed(QPhysicsWorld *self) {
+  return self->m_typicalSpeed;
+}
+
+//  writes the data member float QPhysicsWorld::m_typicalSpeed
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld14m_typicalSpeed(
+    QPhysicsWorld *self,
+    float value) {
+  self->m_typicalSpeed = value;
+}
+
+//  reads the data member float QPhysicsWorld::m_defaultDensity
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QPhysicsWorld16m_defaultDensity(QPhysicsWorld *self) {
+  return self->m_defaultDensity;
+}
+
+//  writes the data member float QPhysicsWorld::m_defaultDensity
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld16m_defaultDensity(
+    QPhysicsWorld *self,
+    float value) {
+  self->m_defaultDensity = value;
+}
+
+//  reads the data member float QPhysicsWorld::m_minTimestep
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QPhysicsWorld13m_minTimestep(QPhysicsWorld *self) {
+  return self->m_minTimestep;
+}
+
+//  writes the data member float QPhysicsWorld::m_minTimestep
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld13m_minTimestep(
+    QPhysicsWorld *self,
+    float value) {
+  self->m_minTimestep = value;
+}
+
+//  reads the data member float QPhysicsWorld::m_maxTimestep
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QPhysicsWorld13m_maxTimestep(QPhysicsWorld *self) {
+  return self->m_maxTimestep;
+}
+
+//  writes the data member float QPhysicsWorld::m_maxTimestep
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld13m_maxTimestep(
+    QPhysicsWorld *self,
+    float value) {
+  self->m_maxTimestep = value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld9m_running(QPhysicsWorld *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QPhysicsWorld::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld9m_running(QPhysicsWorld *self, bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_forceDebugDraw
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld16m_forceDebugDraw(QPhysicsWorld *self) {
+  return self->m_forceDebugDraw;
+}
+
+//  writes the data member bool QPhysicsWorld::m_forceDebugDraw
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld16m_forceDebugDraw(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_forceDebugDraw = value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_hasIndividualDebugDraw
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld24m_hasIndividualDebugDraw(
+    QPhysicsWorld *self) {
+  return self->m_hasIndividualDebugDraw;
+}
+
+//  writes the data member bool QPhysicsWorld::m_hasIndividualDebugDraw
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld24m_hasIndividualDebugDraw(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_hasIndividualDebugDraw = value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_physicsInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld20m_physicsInitialized(QPhysicsWorld *self) {
+  return self->m_physicsInitialized;
+}
+
+//  writes the data member bool QPhysicsWorld::m_physicsInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld20m_physicsInitialized(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_physicsInitialized = value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_enableCCD
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld11m_enableCCD(QPhysicsWorld *self) {
+  return self->m_enableCCD;
+}
+
+//  writes the data member bool QPhysicsWorld::m_enableCCD
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld11m_enableCCD(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_enableCCD = value;
+}
+
+//  reads the data member QPhysXWorld * QPhysicsWorld::m_physx
+extern "C" Q_DECL_EXPORT
+QPhysXWorld *ritual_get_13QPhysicsWorld7m_physx(QPhysicsWorld *self) {
+  return self->m_physx;
+}
+
+//  writes the data member QPhysXWorld * QPhysicsWorld::m_physx
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld7m_physx(
+    QPhysicsWorld *self,
+    QPhysXWorld *value) {
+  self->m_physx = value;
+}
+
+//  reads the data member QQuick3DNode * QPhysicsWorld::m_viewport
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_13QPhysicsWorld10m_viewport(QPhysicsWorld *self) {
+  return self->m_viewport;
+}
+
+//  writes the data member QQuick3DNode * QPhysicsWorld::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld10m_viewport(
+    QPhysicsWorld *self,
+    QQuick3DNode *value) {
+  self->m_viewport = value;
+}
+
+//  reads the data member QVector<QQuick3DPrincipledMaterial *>
+//      QPhysicsWorld::m_debugMaterials
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DPrincipledMaterial *> *ritual_get_13QPhysicsWorld16m_debugMaterials(
+    QPhysicsWorld *self) {
+  return &self->m_debugMaterials;
+}
+
+//  writes the data member QVector<QQuick3DPrincipledMaterial *>
+//      QPhysicsWorld::m_debugMaterials
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld16m_debugMaterials(
+    QPhysicsWorld *self,
+    const QList<QQuick3DPrincipledMaterial *> *value) {
+  self->m_debugMaterials = *value;
+}
+
+//  reads the data member FrameAnimator * QPhysicsWorld::m_frameAnimator
+extern "C" Q_DECL_EXPORT
+FrameAnimator *ritual_get_13QPhysicsWorld15m_frameAnimator(
+    QPhysicsWorld *self) {
+  return self->m_frameAnimator;
+}
+
+//  writes the data member FrameAnimator * QPhysicsWorld::m_frameAnimator
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld15m_frameAnimator(
+    QPhysicsWorld *self,
+    FrameAnimator *value) {
+  self->m_frameAnimator = value;
+}
+
+//  reads the data member QQuick3DNode * QPhysicsWorld::m_scene
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_13QPhysicsWorld7m_scene(QPhysicsWorld *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QQuick3DNode * QPhysicsWorld::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld7m_scene(
+    QPhysicsWorld *self,
+    QQuick3DNode *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_inDesignStudio
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld16m_inDesignStudio(QPhysicsWorld *self) {
+  return self->m_inDesignStudio;
+}
+
+//  writes the data member bool QPhysicsWorld::m_inDesignStudio
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld16m_inDesignStudio(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_inDesignStudio = value;
+}
+
+//  reads the data member int QPhysicsWorld::m_numThreads
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QPhysicsWorld12m_numThreads(QPhysicsWorld *self) {
+  return self->m_numThreads;
+}
+
+//  writes the data member int QPhysicsWorld::m_numThreads
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld12m_numThreads(
+    QPhysicsWorld *self,
+    int value) {
+  self->m_numThreads = value;
+}
+
+//  reads the data member bool
+//      QPhysicsWorld::m_reportKinematicKinematicCollisions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld36m_reportKinematicKinematicCollisions(
+    QPhysicsWorld *self) {
+  return self->m_reportKinematicKinematicCollisions;
+}
+
+//  writes the data member bool
+//      QPhysicsWorld::m_reportKinematicKinematicCollisions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld36m_reportKinematicKinematicCollisions(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_reportKinematicKinematicCollisions = value;
+}
+
+//  reads the data member bool
+//      QPhysicsWorld::m_reportStaticKinematicCollisions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld33m_reportStaticKinematicCollisions(
+    QPhysicsWorld *self) {
+  return self->m_reportStaticKinematicCollisions;
+}
+
+//  writes the data member bool
+//      QPhysicsWorld::m_reportStaticKinematicCollisions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld33m_reportStaticKinematicCollisions(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_reportStaticKinematicCollisions = value;
+}
+
+//  reads the data member QElapsedTimer QPhysicsWorld::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_13QPhysicsWorld7m_timer(QPhysicsWorld *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer QPhysicsWorld::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld7m_timer(
+    QPhysicsWorld *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member float QPhysicsWorld::m_currTimeStep
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QPhysicsWorld14m_currTimeStep(QPhysicsWorld *self) {
+  return self->m_currTimeStep;
+}
+
+//  writes the data member float QPhysicsWorld::m_currTimeStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld14m_currTimeStep(
+    QPhysicsWorld *self,
+    float value) {
+  self->m_currTimeStep = value;
+}
+
+//  reads the data member QList<float> QPhysicsWorld::m_frameTimings
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13QPhysicsWorld14m_frameTimings(
+    QPhysicsWorld *self) {
+  return &self->m_frameTimings;
+}
+
+//  writes the data member QList<float> QPhysicsWorld::m_frameTimings
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld14m_frameTimings(
+    QPhysicsWorld *self,
+    const QList<float> *value) {
+  self->m_frameTimings = *value;
+}
+
+//  reads the data member bool QPhysicsWorld::m_frameFetched
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QPhysicsWorld14m_frameFetched(QPhysicsWorld *self) {
+  return self->m_frameFetched;
+}
+
+//  writes the data member bool QPhysicsWorld::m_frameFetched
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPhysicsWorld14m_frameFetched(
+    QPhysicsWorld *self,
+    bool value) {
+  self->m_frameFetched = value;
+}

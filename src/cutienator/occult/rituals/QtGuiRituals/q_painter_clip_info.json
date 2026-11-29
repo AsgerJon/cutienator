@@ -18,6 +18,26 @@
     "ritual_ZN16QPainterClipInfoC1ERK6QRectFN2Qt13ClipOperationERK10QTransform": [
       "address", "address", "int", "address"
     ],
-    "ritual_ZN16QPainterClipInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN16QPainterClipInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN16QPainterClipInfoC1ERKS_": ["address", "address"],
+    "ritual_get_16QPainterClipInfo8clipType": ["int", "address"],
+    "ritual_set_16QPainterClipInfo8clipType": ["nothing", "address", "int"],
+    "ritual_get_16QPainterClipInfo6matrix": ["address", "address"],
+    "ritual_set_16QPainterClipInfo6matrix": ["nothing", "address", "address"],
+    "ritual_get_16QPainterClipInfo9operation": ["int", "address"],
+    "ritual_set_16QPainterClipInfo9operation": ["nothing", "address", "int"],
+    "ritual_get_16QPainterClipInfo4path": ["address", "address"],
+    "ritual_set_16QPainterClipInfo4path": ["nothing", "address", "address"],
+    "ritual_get_16QPainterClipInfo6region": ["address", "address"],
+    "ritual_set_16QPainterClipInfo6region": ["nothing", "address", "address"],
+    "ritual_get_16QPainterClipInfo4rect": ["address", "address"],
+    "ritual_set_16QPainterClipInfo4rect": ["nothing", "address", "address"],
+    "ritual_get_16QPainterClipInfo5rectf": ["address", "address"],
+    "ritual_set_16QPainterClipInfo5rectf": ["nothing", "address", "address"],
+    "ritual_list_make_QPainterClipInfo": ["address"],
+    "ritual_list_add_QPainterClipInfo": ["nothing", "address", "address"],
+    "ritual_list_size_QPainterClipInfo": ["long long", "address"],
+    "ritual_list_at_QPainterClipInfo": ["address", "address", "long long"],
+    "ritual_list_drop_QPainterClipInfo": ["nothing", "address"]
   }
 }

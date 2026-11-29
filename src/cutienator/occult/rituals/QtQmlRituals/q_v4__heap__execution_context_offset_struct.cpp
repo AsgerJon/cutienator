@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap28ExecutionContextOffsetStructD1Ev(
     QV4::Heap::ExecutionContextOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ExecutionContextOffsetStruct::ExecutionContextOffsetStruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ExecutionContextOffsetStruct *ritual_ZN3QV44Heap28ExecutionContextOffsetStructC1Ev() {
+  return new QV4::Heap::ExecutionContextOffsetStruct();
+}
+
+//  QV4::Heap::ExecutionContextOffsetStruct::ExecutionContextOffsetStruct(con
+//      st QV4::Heap::ExecutionContextOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ExecutionContextOffsetStruct *ritual_ZN3QV44Heap28ExecutionContextOffsetStructC1ERKS1_(
+    const QV4::Heap::ExecutionContextOffsetStruct *other) {
+  return new QV4::Heap::ExecutionContextOffsetStruct(*other);
+}

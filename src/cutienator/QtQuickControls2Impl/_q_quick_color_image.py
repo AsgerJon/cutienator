@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuickColorImage(QQuickImage):
   can call so far, 11 names in all: 'metaObject', 'tr', 'color', 'setColor',
   'resetColor', 'defaultColor', 'setDefaultColor', 'resetDefaultColor',
   'colorChanged', 'defaultColorChanged', 'pixmapChange'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuickColorImage
+  that Python can read are attributes, 2 in all: 'm_color', 'm_defaultColor';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +146,47 @@ class QQuickColorImage(QQuickImage):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickColorImage, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_color = Field()
+  m_defaultColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickColorImage::m_color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickColorImage. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickColorImage::m_color
+    address = self.uglySide.call('ritual_get_16QQuickColorImage7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_defaultColor.GET
+  def _getM_defaultColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickColorImage::m_defaultColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickColorImage. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickColorImage::m_defaultColor
+    address = self.uglySide.call(
+        'ritual_get_16QQuickColorImage14m_defaultColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -208,6 +247,35 @@ class QQuickColorImage(QQuickImage):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickColorImage::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickColorImage::m_color
+    self.uglySide.call(
+        'ritual_set_16QQuickColorImage7m_color', self._valueOf(value),
+    )
+
+  @m_defaultColor.SET
+  def _setM_defaultColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickColorImage::m_defaultColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_defaultColor', value, QColor)
+    #  writes the data member QColor QQuickColorImage::m_defaultColor
+    self.uglySide.call(
+        'ritual_set_16QQuickColorImage14m_defaultColor',
+        self._valueOf(value),
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

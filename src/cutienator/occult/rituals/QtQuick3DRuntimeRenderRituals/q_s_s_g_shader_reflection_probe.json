@@ -5,6 +5,36 @@
     "leobjects_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QSSGShaderReflectionProbeD1Ev": ["nothing", "address"]
+    "ritual_ZN25QSSGShaderReflectionProbeD1Ev": ["nothing", "address"],
+    "ritual_ZN25QSSGShaderReflectionProbeC1Ev": ["address"],
+    "ritual_ZN25QSSGShaderReflectionProbeC1ERKS_": ["address", "address"],
+    "ritual_get_25QSSGShaderReflectionProbe18probeCubeMapCenter": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGShaderReflectionProbe18probeCubeMapCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGShaderReflectionProbe11probeBoxMax": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGShaderReflectionProbe11probeBoxMax": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGShaderReflectionProbe11probeBoxMin": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGShaderReflectionProbe11probeBoxMin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGShaderReflectionProbe7enabled": ["bool", "address"],
+    "ritual_set_25QSSGShaderReflectionProbe7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSSGShaderReflectionProbe18parallaxCorrection": [
+      "int", "address"
+    ],
+    "ritual_set_25QSSGShaderReflectionProbe18parallaxCorrection": [
+      "nothing", "address", "int"
+    ]
   }
 }

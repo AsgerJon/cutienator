@@ -5,6 +5,20 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN21QReadWriteLockPrivate6ReaderD1Ev": ["nothing", "address"]
+    "ritual_ZN21QReadWriteLockPrivate6ReaderD1Ev": ["nothing", "address"],
+    "ritual_ZN21QReadWriteLockPrivate6ReaderC1Ev": ["address"],
+    "ritual_ZN21QReadWriteLockPrivate6ReaderC1ERKS0_": ["address", "address"],
+    "ritual_get_21QReadWriteLockPrivate6Reader6handle": [
+      "address", "address"
+    ],
+    "ritual_set_21QReadWriteLockPrivate6Reader6handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QReadWriteLockPrivate6Reader14recursionLevel": [
+      "int", "address"
+    ],
+    "ritual_set_21QReadWriteLockPrivate6Reader14recursionLevel": [
+      "nothing", "address", "int"
+    ]
   }
 }

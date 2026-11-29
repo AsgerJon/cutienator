@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
 
   Every function of Qt's qdesigner_internal::LayoutCommand that has a ritual
   and that Python can call so far, 4 names in all: 'widgets', 'init', 'redo',
-  'undo'. It can be made from Python, in 1 way; see '__init__'.
+  'undo'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::LayoutCommand that Python can read are
+  attributes, 2 in all: 'm_widgets', 'm_setup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,46 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::LayoutCommand, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_widgets = Field()
+  m_setup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.GET
+  def _getM_widgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::LayoutCommand::m_widgets' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::LayoutCommand. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::LayoutCommand::m_widgets
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13LayoutCommand9m_widgets',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_setup.GET
+  def _getM_setup(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::LayoutCommand::m_setup'.
+    """
+    #  reads the data member bool qdesigner_internal::LayoutCommand::m_setup
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal13LayoutCommand7m_setup',
+    )
 
   def widgets(self) -> QList[QWidget]:
     """
@@ -128,6 +166,39 @@ class LayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.SET
+  def _setM_widgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::LayoutCommand::m_widgets'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_widgets', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::LayoutCommand::m_widgets
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13LayoutCommand9m_widgets',
+        self._valueOf(value),
+    )
+
+  @m_setup.SET
+  def _setM_setup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::LayoutCommand::m_setup'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_setup', value, bool)
+    #  writes the data member bool qdesigner_internal::LayoutCommand::m_setup
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13LayoutCommand7m_setup', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

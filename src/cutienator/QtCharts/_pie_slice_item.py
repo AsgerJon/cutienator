@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -65,7 +67,10 @@ class PieSliceItem(QGraphicsObject):
   'mouseReleaseEvent', 'mouseDoubleClickEvent', 'setLayout', 'sliceCenter',
   'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
   'updateGeometry', 'slicePath', 'labelArmPath'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's PieSliceItem that Python
+  can read are attributes, 8 in all: 'm_data', 'm_boundingRect',
+  'm_slicePath', 'm_labelArmPath', 'm_labelTextRect', 'm_hovered',
+  'm_labelItem', 'm_mousePressed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -213,12 +218,114 @@ class PieSliceItem(QGraphicsObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PieSliceItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_data = Field()
+  m_boundingRect = Field()
+  m_slicePath = Field()
+  m_labelArmPath = Field()
+  m_labelTextRect = Field()
+  m_hovered = Field()
+  m_labelItem = Field()
+  m_mousePressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> PieSliceData:
+    """
+    Reads Qt's data member 'PieSliceData PieSliceItem::m_data' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this PieSliceItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member PieSliceData PieSliceItem::m_data
+    address = self.uglySide.call('ritual_get_12PieSliceItem6m_data')
+    from . import PieSliceData
+    return PieSliceData._cuteInside(address, self)
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF PieSliceItem::m_boundingRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this PieSliceItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF PieSliceItem::m_boundingRect
+    address = self.uglySide.call('ritual_get_12PieSliceItem14m_boundingRect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_slicePath.GET
+  def _getM_slicePath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath PieSliceItem::m_slicePath' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this PieSliceItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath PieSliceItem::m_slicePath
+    address = self.uglySide.call('ritual_get_12PieSliceItem11m_slicePath')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_labelArmPath.GET
+  def _getM_labelArmPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath PieSliceItem::m_labelArmPath' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this PieSliceItem. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPainterPath PieSliceItem::m_labelArmPath
+    address = self.uglySide.call('ritual_get_12PieSliceItem14m_labelArmPath')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_labelTextRect.GET
+  def _getM_labelTextRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF PieSliceItem::m_labelTextRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this PieSliceItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF PieSliceItem::m_labelTextRect
+    address = self.uglySide.call(
+        'ritual_get_12PieSliceItem15m_labelTextRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_hovered.GET
+  def _getM_hovered(self) -> bool:
+    """
+    Reads Qt's data member 'bool PieSliceItem::m_hovered'.
+    """
+    #  reads the data member bool PieSliceItem::m_hovered
+    return self.uglySide.call('ritual_get_12PieSliceItem9m_hovered')
+
+  @m_labelItem.GET
+  def _getM_labelItem(self) -> Optional[QGraphicsTextItem]:
+    """
+    Reads Qt's data member 'QGraphicsTextItem * PieSliceItem::m_labelItem'.
+    """
+    #  reads the data member QGraphicsTextItem * PieSliceItem::m_labelItem
+    address = self.uglySide.call('ritual_get_12PieSliceItem11m_labelItem')
+    from ..QtWidgets import QGraphicsTextItem
+    return QGraphicsTextItem._cuteAt(address)
+
+  @m_mousePressed.GET
+  def _getM_mousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool PieSliceItem::m_mousePressed'.
+    """
+    #  reads the data member bool PieSliceItem::m_mousePressed
+    return self.uglySide.call('ritual_get_12PieSliceItem14m_mousePressed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -281,6 +388,112 @@ class PieSliceItem(QGraphicsObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: PieSliceData) -> None:
+    """
+    Writes Qt's data member 'PieSliceData PieSliceItem::m_data'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import PieSliceData
+    if not isinstance(value, PieSliceData):
+      raise TypeException('m_data', value, PieSliceData)
+    #  writes the data member PieSliceData PieSliceItem::m_data
+    self.uglySide.call(
+        'ritual_set_12PieSliceItem6m_data', self._valueOf(value),
+    )
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF PieSliceItem::m_boundingRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF PieSliceItem::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_12PieSliceItem14m_boundingRect', self._valueOf(value),
+    )
+
+  @m_slicePath.SET
+  def _setM_slicePath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath PieSliceItem::m_slicePath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_slicePath', value, QPainterPath)
+    #  writes the data member QPainterPath PieSliceItem::m_slicePath
+    self.uglySide.call(
+        'ritual_set_12PieSliceItem11m_slicePath', self._valueOf(value),
+    )
+
+  @m_labelArmPath.SET
+  def _setM_labelArmPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath PieSliceItem::m_labelArmPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_labelArmPath', value, QPainterPath)
+    #  writes the data member QPainterPath PieSliceItem::m_labelArmPath
+    self.uglySide.call(
+        'ritual_set_12PieSliceItem14m_labelArmPath', self._valueOf(value),
+    )
+
+  @m_labelTextRect.SET
+  def _setM_labelTextRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF PieSliceItem::m_labelTextRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_labelTextRect', value, QRectF)
+    #  writes the data member QRectF PieSliceItem::m_labelTextRect
+    self.uglySide.call(
+        'ritual_set_12PieSliceItem15m_labelTextRect', self._valueOf(value),
+    )
+
+  @m_hovered.SET
+  def _setM_hovered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PieSliceItem::m_hovered'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hovered', value, bool)
+    #  writes the data member bool PieSliceItem::m_hovered
+    self.uglySide.call('ritual_set_12PieSliceItem9m_hovered', value)
+
+  @m_labelItem.SET
+  def _setM_labelItem(self, value: QGraphicsTextItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsTextItem * PieSliceItem::m_labelItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsTextItem
+    if not isinstance(value, (QGraphicsTextItem, NoneType)):
+      raise TypeException('m_labelItem', value, QGraphicsTextItem, NoneType)
+    #  writes the data member QGraphicsTextItem * PieSliceItem::m_labelItem
+    self.uglySide.call(
+        'ritual_set_12PieSliceItem11m_labelItem', self._addressOf(value),
+    )
+
+  @m_mousePressed.SET
+  def _setM_mousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool PieSliceItem::m_mousePressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mousePressed', value, bool)
+    #  writes the data member bool PieSliceItem::m_mousePressed
+    self.uglySide.call('ritual_set_12PieSliceItem14m_mousePressed', value)
 
   @overload(PieSliceData)
   def setLayout(self, sliceData: PieSliceData) -> None:

@@ -58,6 +58,8 @@
     ],
     "ritual_ZNK3QV414IdentifierHash8toStringIPNS_4Heap6StringEEET_NS_11PropertyKeyE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_3QV414IdentifierHash1d": ["address", "address"],
+    "ritual_set_3QV414IdentifierHash1d": ["nothing", "address", "address"]
   }
 }

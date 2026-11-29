@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,7 +42,9 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QShaderCode that has a ritual and that Python can
   call so far, 4 names in all: 'shader', 'setShader', 'entryPoint',
-  'setEntryPoint'. It can be made from Python, in 2 ways; see '__init__'.
+  'setEntryPoint'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QShaderCode that Python can read are attributes, 2 in
+  all: 'm_shader', 'm_entryPoint'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +93,43 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShaderCode, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_shader = Field()
+  m_entryPoint = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shader.GET
+  def _getM_shader(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QShaderCode::m_shader' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QShaderCode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QShaderCode::m_shader
+    address = self.uglySide.call('ritual_get_11QShaderCode8m_shader')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_entryPoint.GET
+  def _getM_entryPoint(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QShaderCode::m_entryPoint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QShaderCode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QShaderCode::m_entryPoint
+    address = self.uglySide.call('ritual_get_11QShaderCode12m_entryPoint')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def shader(self) -> QByteArray:
     """
@@ -132,6 +168,34 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shader.SET
+  def _setM_shader(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QShaderCode::m_shader'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_shader', value, QByteArray)
+    #  writes the data member QByteArray QShaderCode::m_shader
+    self.uglySide.call(
+        'ritual_set_11QShaderCode8m_shader', self._valueOf(value),
+    )
+
+  @m_entryPoint.SET
+  def _setM_entryPoint(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QShaderCode::m_entryPoint'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_entryPoint', value, QByteArray)
+    #  writes the data member QByteArray QShaderCode::m_entryPoint
+    self.uglySide.call(
+        'ritual_set_11QShaderCode12m_entryPoint', self._valueOf(value),
+    )
 
   @overload(QByteArray)
   def setShader(self, code: QByteArray) -> None:
@@ -180,6 +244,17 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QShaderCode:
+    """
+    Gives a new QShaderCode made by Qt's copy constructor: a C++ QShaderCode
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QShaderCode(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderCode:
+    """As '__copy__': C++ copies a QShaderCode whole."""
+    return QShaderCode(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,6 +305,26 @@ class QShaderCode(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QShaderCode, lambda: Rituals.call(
         'ritual_ZN11QShaderCodeC1ERK10QByteArrayS2_',
         self._valueOf(code), self._valueOf(entry),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderCode) -> None:
+    """
+    Notes what was given, for Qt's 'QShaderCode::QShaderCode(const
+    QShaderCode &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshadercode.html#QShaderCode
+
+    Parameters
+    ----------
+
+    other : QShaderCode
+      Passed on as a value: Qt reads the C++ QShaderCode, which stays
+      Python's own.
+    """
+    #  QShaderCode::QShaderCode(const QShaderCode &other)
+    self._noteCreation(QShaderCode, lambda: Rituals.call(
+        'ritual_ZN11QShaderCodeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -179,6 +179,66 @@
     ],
     "ritual_own_ZN16Bars3DController17createDefaultAxisEN15QAbstract3DAxis15AxisOrientationE": [
       "address", "address", "int"
+    ],
+    "ritual_get_16Bars3DController15m_changeTracker": ["address", "address"],
+    "ritual_set_16Bars3DController15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController14m_changedItems": ["address", "address"],
+    "ritual_set_16Bars3DController14m_changedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController13m_changedRows": ["address", "address"],
+    "ritual_set_16Bars3DController13m_changedRows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController13m_selectedBar": ["address", "address"],
+    "ritual_set_16Bars3DController13m_selectedBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController19m_selectedBarSeries": [
+      "address", "address"
+    ],
+    "ritual_set_16Bars3DController19m_selectedBarSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController15m_primarySeries": ["address", "address"],
+    "ritual_set_16Bars3DController15m_primarySeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController22m_isMultiSeriesUniform": [
+      "bool", "address"
+    ],
+    "ritual_set_16Bars3DController22m_isMultiSeriesUniform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16Bars3DController19m_isBarSpecRelative": ["bool", "address"],
+    "ritual_set_16Bars3DController19m_isBarSpecRelative": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16Bars3DController19m_barThicknessRatio": [
+      "float", "address"
+    ],
+    "ritual_set_16Bars3DController19m_barThicknessRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Bars3DController12m_barSpacing": ["address", "address"],
+    "ritual_set_16Bars3DController12m_barSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController12m_floorLevel": ["float", "address"],
+    "ritual_set_16Bars3DController12m_floorLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Bars3DController17m_barSeriesMargin": [
+      "address", "address"
+    ],
+    "ritual_set_16Bars3DController17m_barSeriesMargin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Bars3DController10m_renderer": ["address", "address"],
+    "ritual_set_16Bars3DController10m_renderer": [
+      "nothing", "address", "address"
     ]
   }
 }

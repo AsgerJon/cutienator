@@ -155,3 +155,92 @@ void ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemContentsD1Ev(
     qdesigner_internal::TreeWidgetContents::ItemContents *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  qdesigner_internal::TreeWidgetContents::ItemContents::ItemContents(const
+//      qdesigner_internal::TreeWidgetContents::ItemContents &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TreeWidgetContents::ItemContents *ritual_ZN18qdesigner_internal18TreeWidgetContents12ItemContentsC1ERKS1_(
+    const qdesigner_internal::TreeWidgetContents::ItemContents *other) {
+  return new qdesigner_internal::TreeWidgetContents::ItemContents(*other);
+}
+
+//  reads the data member int
+//      qdesigner_internal::TreeWidgetContents::ItemContents::m_itemFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal18TreeWidgetContents12ItemContents11m_itemFlags(
+    qdesigner_internal::TreeWidgetContents::ItemContents *self) {
+  return self->m_itemFlags;
+}
+
+//  writes the data member int
+//      qdesigner_internal::TreeWidgetContents::ItemContents::m_itemFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TreeWidgetContents12ItemContents11m_itemFlags(
+    qdesigner_internal::TreeWidgetContents::ItemContents *self,
+    int value) {
+  self->m_itemFlags = value;
+}
+
+//  reads the data member QList<ItemContents>
+//      qdesigner_internal::TreeWidgetContents::ItemContents::m_children
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::TreeWidgetContents::ItemContents> *ritual_get_18qdesigner_internal18TreeWidgetContents12ItemContents10m_children(
+    qdesigner_internal::TreeWidgetContents::ItemContents *self) {
+  return &self->m_children;
+}
+
+//  writes the data member QList<ItemContents>
+//      qdesigner_internal::TreeWidgetContents::ItemContents::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18TreeWidgetContents12ItemContents10m_children(
+    qdesigner_internal::TreeWidgetContents::ItemContents *self,
+    const QList<qdesigner_internal::TreeWidgetContents::ItemContents> *value) {
+  self->m_children = *value;
+}
+
+//  QList<qdesigner_internal::TreeWidgetContents::ItemContents>::QList()
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::TreeWidgetContents::ItemContents> *ritual_list_make_qdesigner_internal__TreeWidgetContents__ItemContents() {
+  return new QList<qdesigner_internal::TreeWidgetContents::ItemContents>();
+}
+
+//  void
+//      QList<qdesigner_internal::TreeWidgetContents::ItemContents>::append(c
+//      onst qdesigner_internal::TreeWidgetContents::ItemContents &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_qdesigner_internal__TreeWidgetContents__ItemContents(
+    QList<qdesigner_internal::TreeWidgetContents::ItemContents> *self,
+    const qdesigner_internal::TreeWidgetContents::ItemContents *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<qdesigner_internal::TreeWidgetContents::ItemContents>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_qdesigner_internal__TreeWidgetContents__ItemContents(
+    const QList<qdesigner_internal::TreeWidgetContents::ItemContents> *self) {
+  return self->size();
+}
+
+//  const qdesigner_internal::TreeWidgetContents::ItemContents &QList<qdesign
+//      er_internal::TreeWidgetContents::ItemContents>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TreeWidgetContents::ItemContents *ritual_list_at_qdesigner_internal__TreeWidgetContents__ItemContents(
+    const QList<qdesigner_internal::TreeWidgetContents::ItemContents> *self,
+    long long index) {
+  return new qdesigner_internal::TreeWidgetContents::ItemContents(self->at(index));
+}
+
+//  QList<qdesigner_internal::TreeWidgetContents::ItemContents>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_qdesigner_internal__TreeWidgetContents__ItemContents(
+    QList<qdesigner_internal::TreeWidgetContents::ItemContents> *self) {
+  delete self;
+}

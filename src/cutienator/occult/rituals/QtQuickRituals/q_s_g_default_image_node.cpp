@@ -590,3 +590,100 @@ bool ritual_own_ZNK19QSGDefaultImageNode11ownsTextureEv(
     const QSGDefaultImageNode *self) {
   return self->QSGDefaultImageNode::ownsTexture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member QRectF QSGDefaultImageNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QSGDefaultImageNode6m_rect(QSGDefaultImageNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSGDefaultImageNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultImageNode6m_rect(
+    QSGDefaultImageNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QRectF QSGDefaultImageNode::m_sourceRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QSGDefaultImageNode12m_sourceRect(
+    QSGDefaultImageNode *self) {
+  return &self->m_sourceRect;
+}
+
+//  writes the data member QRectF QSGDefaultImageNode::m_sourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultImageNode12m_sourceRect(
+    QSGDefaultImageNode *self,
+    const QRectF *value) {
+  self->m_sourceRect = *value;
+}
+
+//  reads the data member QSize QSGDefaultImageNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QSGDefaultImageNode13m_textureSize(
+    QSGDefaultImageNode *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize QSGDefaultImageNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultImageNode13m_textureSize(
+    QSGDefaultImageNode *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member TextureCoordinatesTransformMode
+//      QSGDefaultImageNode::m_texCoordMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSGDefaultImageNode14m_texCoordMode(
+    QSGDefaultImageNode *self) {
+  return static_cast<int>(self->m_texCoordMode.toInt());
+}
+
+//  writes the data member TextureCoordinatesTransformMode
+//      QSGDefaultImageNode::m_texCoordMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultImageNode14m_texCoordMode(
+    QSGDefaultImageNode *self,
+    int value) {
+  self->m_texCoordMode = QFlags<QSGImageNode::TextureCoordinatesTransformFlag>::fromInt(value);
+}
+
+//  reads the data member uint QSGDefaultImageNode::m_isAtlasTexture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QSGDefaultImageNode16m_isAtlasTexture(
+    QSGDefaultImageNode *self) {
+  return self->m_isAtlasTexture;
+}
+
+//  writes the data member uint QSGDefaultImageNode::m_isAtlasTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultImageNode16m_isAtlasTexture(
+    QSGDefaultImageNode *self,
+    uint value) {
+  self->m_isAtlasTexture = value;
+}
+
+//  reads the data member uint QSGDefaultImageNode::m_ownsTexture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QSGDefaultImageNode13m_ownsTexture(
+    QSGDefaultImageNode *self) {
+  return self->m_ownsTexture;
+}
+
+//  writes the data member uint QSGDefaultImageNode::m_ownsTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGDefaultImageNode13m_ownsTexture(
+    QSGDefaultImageNode *self,
+    uint value) {
+  self->m_ownsTexture = value;
+}

@@ -26,6 +26,17 @@
     "ritual_ZN18QModelRoleDataSpanD1Ev": ["nothing", "address"],
     "ritual_ZN18QModelRoleDataSpanC1I5QListI14QModelRoleDataELb1EERT_": [
       "address", "address"
+    ],
+    "ritual_ZN18QModelRoleDataSpanC1ERKS_": ["address", "address"],
+    "ritual_get_18QModelRoleDataSpan15m_modelRoleData": [
+      "address", "address"
+    ],
+    "ritual_set_18QModelRoleDataSpan15m_modelRoleData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QModelRoleDataSpan5m_len": ["long long", "address"],
+    "ritual_set_18QModelRoleDataSpan5m_len": [
+      "nothing", "address", "long long"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -67,7 +69,11 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   can call so far, 8 names in all: 'load', 'incubate', 'initialize',
   'transitionNextReposition', 'prepareTransition', 'startTransition',
   'completeTransition', 'itemDestroyed'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickStackElement that Python can read are attributes, 12
+  in all: 'index', 'init', 'removal', 'ownItem', 'ownComponent',
+  'widthValid', 'heightValid', 'component', 'view', 'status', 'properties',
+  'qmlCallingContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +84,9 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   What has no ritual
   ------------------
 
-  8 of the 17 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 leans on
-  'non-virtual thunk to QQuickStackElement.
+  9 of the 18 functions Qt declares: 5 leans on 'non-virtual thunk to
+  QQuickStackElement; 4 Qt's library has no name for it, and its code in Qt's
+  source does not compile apart from its file.
 
   What to expect
   --------------
@@ -136,6 +142,23 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStackElement, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  init = Field()
+  removal = Field()
+  ownItem = Field()
+  ownComponent = Field()
+  widthValid = Field()
+  heightValid = Field()
+  component = Field()
+  view = Field()
+  status = Field()
+  properties = Field()
+  qmlCallingContext = Field()
 
   #  Virtual Variables
 
@@ -143,9 +166,278 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStackElement::index'.
+    """
+    #  reads the data member int QQuickStackElement::index
+    return self.uglySide.call('ritual_get_18QQuickStackElement5index')
+
+  @init.GET
+  def _getInit(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackElement::init'.
+    """
+    #  reads the data member bool QQuickStackElement::init
+    return self.uglySide.call('ritual_get_18QQuickStackElement4init')
+
+  @removal.GET
+  def _getRemoval(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackElement::removal'.
+    """
+    #  reads the data member bool QQuickStackElement::removal
+    return self.uglySide.call('ritual_get_18QQuickStackElement7removal')
+
+  @ownItem.GET
+  def _getOwnItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackElement::ownItem'.
+    """
+    #  reads the data member bool QQuickStackElement::ownItem
+    return self.uglySide.call('ritual_get_18QQuickStackElement7ownItem')
+
+  @ownComponent.GET
+  def _getOwnComponent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackElement::ownComponent'.
+    """
+    #  reads the data member bool QQuickStackElement::ownComponent
+    return self.uglySide.call(
+        'ritual_get_18QQuickStackElement12ownComponent',
+    )
+
+  @widthValid.GET
+  def _getWidthValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackElement::widthValid'.
+    """
+    #  reads the data member bool QQuickStackElement::widthValid
+    return self.uglySide.call('ritual_get_18QQuickStackElement10widthValid')
+
+  @heightValid.GET
+  def _getHeightValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackElement::heightValid'.
+    """
+    #  reads the data member bool QQuickStackElement::heightValid
+    return self.uglySide.call('ritual_get_18QQuickStackElement11heightValid')
+
+  @component.GET
+  def _getComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickStackElement::component'.
+    """
+    #  reads the data member QQmlComponent * QQuickStackElement::component
+    address = self.uglySide.call('ritual_get_18QQuickStackElement9component')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @view.GET
+  def _getView(self) -> Optional[QQuickStackView]:
+    """
+    Reads Qt's data member 'QQuickStackView * QQuickStackElement::view'.
+    """
+    #  reads the data member QQuickStackView * QQuickStackElement::view
+    address = self.uglySide.call('ritual_get_18QQuickStackElement4view')
+    return QQuickStackView._cuteAt(address)
+
+  @status.GET
+  def _getStatus(self) -> QQuickStackView.Status:
+    """
+    Reads Qt's data member 'QQuickStackView::Status
+    QQuickStackElement::status'.
+    """
+    #  reads the data member QQuickStackView::Status
+    #      QQuickStackElement::status
+    return QQuickStackView.Status(self.uglySide.call(
+        'ritual_get_18QQuickStackElement6status',
+    ))
+
+  @properties.GET
+  def _getProperties(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuickStackElement::properties' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStackElement. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuickStackElement::properties
+    address = self.uglySide.call(
+        'ritual_get_18QQuickStackElement10properties',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @qmlCallingContext.GET
+  def _getQmlCallingContext(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuickStackElement::qmlCallingContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickStackElement. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuickStackElement::qmlCallingContext
+    address = self.uglySide.call(
+        'ritual_get_18QQuickStackElement17qmlCallingContext',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStackElement::index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QQuickStackElement::index
+    self.uglySide.call('ritual_set_18QQuickStackElement5index', value)
+
+  @init.SET
+  def _setInit(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackElement::init'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('init', value, bool)
+    #  writes the data member bool QQuickStackElement::init
+    self.uglySide.call('ritual_set_18QQuickStackElement4init', value)
+
+  @removal.SET
+  def _setRemoval(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackElement::removal'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('removal', value, bool)
+    #  writes the data member bool QQuickStackElement::removal
+    self.uglySide.call('ritual_set_18QQuickStackElement7removal', value)
+
+  @ownItem.SET
+  def _setOwnItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackElement::ownItem'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownItem', value, bool)
+    #  writes the data member bool QQuickStackElement::ownItem
+    self.uglySide.call('ritual_set_18QQuickStackElement7ownItem', value)
+
+  @ownComponent.SET
+  def _setOwnComponent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackElement::ownComponent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownComponent', value, bool)
+    #  writes the data member bool QQuickStackElement::ownComponent
+    self.uglySide.call(
+        'ritual_set_18QQuickStackElement12ownComponent', value,
+    )
+
+  @widthValid.SET
+  def _setWidthValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackElement::widthValid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('widthValid', value, bool)
+    #  writes the data member bool QQuickStackElement::widthValid
+    self.uglySide.call('ritual_set_18QQuickStackElement10widthValid', value)
+
+  @heightValid.SET
+  def _setHeightValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStackElement::heightValid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('heightValid', value, bool)
+    #  writes the data member bool QQuickStackElement::heightValid
+    self.uglySide.call('ritual_set_18QQuickStackElement11heightValid', value)
+
+  @component.SET
+  def _setComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickStackElement::component'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('component', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickStackElement::component
+    self.uglySide.call(
+        'ritual_set_18QQuickStackElement9component', self._addressOf(value),
+    )
+
+  @view.SET
+  def _setView(self, value: QQuickStackView) -> None:
+    """
+    Writes Qt's data member 'QQuickStackView * QQuickStackElement::view'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickStackView, NoneType)):
+      raise TypeException('view', value, QQuickStackView, NoneType)
+    #  writes the data member QQuickStackView * QQuickStackElement::view
+    self.uglySide.call(
+        'ritual_set_18QQuickStackElement4view', self._addressOf(value),
+    )
+
+  @status.SET
+  def _setStatus(self, value: QQuickStackView.Status) -> None:
+    """
+    Writes Qt's data member 'QQuickStackView::Status
+    QQuickStackElement::status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickStackView.Status):
+      raise TypeException('status', value, QQuickStackView.Status)
+    #  writes the data member QQuickStackView::Status
+    #      QQuickStackElement::status
+    self.uglySide.call('ritual_set_18QQuickStackElement6status', value.value)
+
+  @properties.SET
+  def _setProperties(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickStackElement::properties'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('properties', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuickStackElement::properties
+    self.uglySide.call(
+        'ritual_set_18QQuickStackElement10properties', self._valueOf(value),
+    )
+
+  @qmlCallingContext.SET
+  def _setQmlCallingContext(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickStackElement::qmlCallingContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('qmlCallingContext', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuickStackElement::qmlCallingContext
+    self.uglySide.call(
+        'ritual_set_18QQuickStackElement17qmlCallingContext',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,17 +454,27 @@ class QQuickStackElement(QQuickItemViewTransitionableItem, QQuickItemChangeListe
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQuickStackElement::QQuickStackElement()': leans on 'non-virtual
-    thunk to QQuickStackElement::itemDestroyed(QQuickItem*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    - Qt's 'QQuickStackElement::QQuickStackElement()': leans on 'non-virtual
+      thunk to QQuickStackElement::itemDestroyed(QQuickItem*)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's 'QQuickStackElement::QQuickStackElement(const QQuickStackElement
+      &other)': leans on 'non-virtual thunk to
+      QQuickStackElement::itemDestroyed(QQuickItem*)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QQuickStackElement.__init__' has no cute function yet. Qt's "
         "'QQuickStackElement::QQuickStackElement()': leans on 'non-virtual "
         "thunk to QQuickStackElement::itemDestroyed(QQuickItem*)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
-        "for that could be taken.")
+        "for that could be taken. Qt's "
+        "'QQuickStackElement::QQuickStackElement(const QQuickStackElement "
+        "&other)': leans on 'non-virtual thunk to "
+        "QQuickStackElement::itemDestroyed(QQuickItem*)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

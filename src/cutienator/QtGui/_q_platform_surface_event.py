@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QPlatformSurfaceEvent(QEvent):
 
   Every function of Qt's QPlatformSurfaceEvent that has a ritual and that
   Python can call so far, 2 names in all: 'clone', 'surfaceEventType'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlatformSurfaceEvent that Python can read are attributes, 1 in all:
+  'm_surfaceEventType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,30 @@ class QPlatformSurfaceEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformSurfaceEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_surfaceEventType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceEventType.GET
+  def _getM_surfaceEventType(self) -> SurfaceEventType:
+    """
+    Reads Qt's data member 'QPlatformSurfaceEvent::SurfaceEventType
+    QPlatformSurfaceEvent::m_surfaceEventType'.
+    """
+    #  reads the data member SurfaceEventType
+    #      QPlatformSurfaceEvent::m_surfaceEventType
+    return QPlatformSurfaceEvent.SurfaceEventType(self.uglySide.call(
+        'ritual_get_21QPlatformSurfaceEvent18m_surfaceEventType',
+    ))
 
   def clone(self) -> Optional[QPlatformSurfaceEvent]:
     """
@@ -148,6 +170,23 @@ class QPlatformSurfaceEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceEventType.SET
+  def _setM_surfaceEventType(self, value: SurfaceEventType) -> None:
+    """
+    Writes Qt's data member 'QPlatformSurfaceEvent::SurfaceEventType
+    QPlatformSurfaceEvent::m_surfaceEventType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformSurfaceEvent.SurfaceEventType):
+      raise TypeException(
+          'm_surfaceEventType', value, QPlatformSurfaceEvent.SurfaceEventType)
+    #  writes the data member SurfaceEventType
+    #      QPlatformSurfaceEvent::m_surfaceEventType
+    self.uglySide.call(
+        'ritual_set_21QPlatformSurfaceEvent18m_surfaceEventType',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

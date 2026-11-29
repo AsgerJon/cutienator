@@ -17,6 +17,19 @@
     ],
     "ritual_take_QStateMachine_WrappedEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN13QStateMachine12WrappedEventC1ERKS0_": ["address", "address"],
+    "ritual_get_13QStateMachine12WrappedEvent8m_object": [
+      "address", "address"
+    ],
+    "ritual_set_13QStateMachine12WrappedEvent8m_object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QStateMachine12WrappedEvent7m_event": [
+      "address", "address"
+    ],
+    "ritual_set_13QStateMachine12WrappedEvent7m_event": [
+      "nothing", "address", "address"
     ]
   }
 }

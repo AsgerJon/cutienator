@@ -6,6 +6,43 @@
   ],
   "sigils": {
     "ritual_ZN21QNetworkCookiePrivateC1Ev": ["address"],
-    "ritual_ZN21QNetworkCookiePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QNetworkCookiePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN21QNetworkCookiePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_21QNetworkCookiePrivate14expirationDate": [
+      "address", "address"
+    ],
+    "ritual_set_21QNetworkCookiePrivate14expirationDate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QNetworkCookiePrivate6domain": ["text", "address"],
+    "ritual_set_21QNetworkCookiePrivate6domain": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QNetworkCookiePrivate4path": ["text", "address"],
+    "ritual_set_21QNetworkCookiePrivate4path": ["nothing", "address", "text"],
+    "ritual_get_21QNetworkCookiePrivate7comment": ["text", "address"],
+    "ritual_set_21QNetworkCookiePrivate7comment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QNetworkCookiePrivate4name": ["address", "address"],
+    "ritual_set_21QNetworkCookiePrivate4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QNetworkCookiePrivate5value": ["address", "address"],
+    "ritual_set_21QNetworkCookiePrivate5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QNetworkCookiePrivate8sameSite": ["int", "address"],
+    "ritual_set_21QNetworkCookiePrivate8sameSite": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QNetworkCookiePrivate6secure": ["bool", "address"],
+    "ritual_set_21QNetworkCookiePrivate6secure": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QNetworkCookiePrivate8httpOnly": ["bool", "address"],
+    "ritual_set_21QNetworkCookiePrivate8httpOnly": [
+      "nothing", "address", "bool"
+    ]
   }
 }

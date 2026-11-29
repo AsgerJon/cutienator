@@ -52,8 +52,10 @@ class QQuickTextUtil(QObject):
   What has no ritual
   ------------------
 
-  7 of the 12 functions Qt declares: 3 a template; 2 not a gap; 2 leans on
-  'QQuickTextUtil.
+  8 of the 13 functions Qt declares: 3 a template; 2 not a gap; 2 leans on
+  'QQuickTextUtil; 1 leans on 'vtable for QQuickTextUtil', which Qt's source
+  does not mark for use from outside Qt and has no code for that could be
+  taken.
 
   What to expect
   --------------
@@ -70,8 +72,8 @@ class QQuickTextUtil(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickTextUtil that has no cute function yet,
-    'createCursor', 'setCursorDelegate', 'textRenderType', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'createCursor', 'setCursorDelegate', 'textRenderType', holds
+    a function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +193,19 @@ class QQuickTextUtil(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickTextUtil::QQuickTextUtil()': leans on 'vtable for
+    QQuickTextUtil', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQuickTextUtil.__init__' has no cute function yet. Qt's "
+        "'QQuickTextUtil::QQuickTextUtil()': leans on 'vtable for "
+        "QQuickTextUtil', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -614,3 +614,150 @@ void ritual_ZN15QPainterPrivate19setEngineDirtyFlagsE5QSpanIK6QFlagsIN12QPaintEn
     const QSpan<const QPaintEngine::DirtyFlags> *a0) {
   self->setEngineDirtyFlags(*a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qbrush.h>
+
+//  reads the data member QPainter * QPainterPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_15QPainterPrivate5q_ptr(QPainterPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QPainter * QPainterPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate5q_ptr(
+    QPainterPrivate *self,
+    QPainter *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QTransform QPainterPrivate::invMatrix
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_15QPainterPrivate9invMatrix(QPainterPrivate *self) {
+  return &self->invMatrix;
+}
+
+//  writes the data member QTransform QPainterPrivate::invMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate9invMatrix(
+    QPainterPrivate *self,
+    const QTransform *value) {
+  self->invMatrix = *value;
+}
+
+//  reads the data member uint QPainterPrivate::txinv
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPainterPrivate5txinv(QPainterPrivate *self) {
+  return self->txinv;
+}
+
+//  writes the data member uint QPainterPrivate::txinv
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate5txinv(QPainterPrivate *self, uint value) {
+  self->txinv = value;
+}
+
+//  reads the data member uint QPainterPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPainterPrivate12inDestructor(QPainterPrivate *self) {
+  return self->inDestructor;
+}
+
+//  writes the data member uint QPainterPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate12inDestructor(
+    QPainterPrivate *self,
+    uint value) {
+  self->inDestructor = value;
+}
+
+//  reads the data member uint QPainterPrivate::refcount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPainterPrivate8refcount(QPainterPrivate *self) {
+  return self->refcount;
+}
+
+//  writes the data member uint QPainterPrivate::refcount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate8refcount(
+    QPainterPrivate *self,
+    uint value) {
+  self->refcount = value;
+}
+
+//  reads the data member QPaintDevice * QPainterPrivate::device
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_15QPainterPrivate6device(QPainterPrivate *self) {
+  return self->device;
+}
+
+//  writes the data member QPaintDevice * QPainterPrivate::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate6device(
+    QPainterPrivate *self,
+    QPaintDevice *value) {
+  self->device = value;
+}
+
+//  reads the data member QPaintDevice * QPainterPrivate::original_device
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_15QPainterPrivate15original_device(
+    QPainterPrivate *self) {
+  return self->original_device;
+}
+
+//  writes the data member QPaintDevice * QPainterPrivate::original_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate15original_device(
+    QPainterPrivate *self,
+    QPaintDevice *value) {
+  self->original_device = value;
+}
+
+//  reads the data member QPaintDevice * QPainterPrivate::helper_device
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_15QPainterPrivate13helper_device(
+    QPainterPrivate *self) {
+  return self->helper_device;
+}
+
+//  writes the data member QPaintDevice * QPainterPrivate::helper_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate13helper_device(
+    QPainterPrivate *self,
+    QPaintDevice *value) {
+  self->helper_device = value;
+}
+
+//  reads the data member QPaintEngineEx * QPainterPrivate::extended
+extern "C" Q_DECL_EXPORT
+QPaintEngineEx *ritual_get_15QPainterPrivate8extended(
+    QPainterPrivate *self) {
+  return self->extended;
+}
+
+//  writes the data member QPaintEngineEx * QPainterPrivate::extended
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate8extended(
+    QPainterPrivate *self,
+    QPaintEngineEx *value) {
+  self->extended = value;
+}
+
+//  reads the data member QBrush QPainterPrivate::colorBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_15QPainterPrivate10colorBrush(QPainterPrivate *self) {
+  return &self->colorBrush;
+}
+
+//  writes the data member QBrush QPainterPrivate::colorBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPainterPrivate10colorBrush(
+    QPainterPrivate *self,
+    const QBrush *value) {
+  self->colorBrush = *value;
+}

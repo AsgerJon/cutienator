@@ -89,3 +89,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9DomLocale21clearAttributeCountryEv(DomLocale *self) {
   self->clearAttributeCountry();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomLocale::m_attr_language
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLocale15m_attr_language(DomLocale *self) {
+  return new QString(self->m_attr_language);
+}
+
+//  writes the data member QString DomLocale::m_attr_language
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLocale15m_attr_language(
+    DomLocale *self,
+    const QString *value) {
+  self->m_attr_language = *value;
+}
+
+//  reads the data member bool DomLocale::m_has_attr_language
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLocale19m_has_attr_language(DomLocale *self) {
+  return self->m_has_attr_language;
+}
+
+//  writes the data member bool DomLocale::m_has_attr_language
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLocale19m_has_attr_language(
+    DomLocale *self,
+    bool value) {
+  self->m_has_attr_language = value;
+}
+
+//  reads the data member QString DomLocale::m_attr_country
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLocale14m_attr_country(DomLocale *self) {
+  return new QString(self->m_attr_country);
+}
+
+//  writes the data member QString DomLocale::m_attr_country
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLocale14m_attr_country(
+    DomLocale *self,
+    const QString *value) {
+  self->m_attr_country = *value;
+}
+
+//  reads the data member bool DomLocale::m_has_attr_country
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLocale18m_has_attr_country(DomLocale *self) {
+  return self->m_has_attr_country;
+}
+
+//  writes the data member bool DomLocale::m_has_attr_country
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLocale18m_has_attr_country(DomLocale *self, bool value) {
+  self->m_has_attr_country = value;
+}

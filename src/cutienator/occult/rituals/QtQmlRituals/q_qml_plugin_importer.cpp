@@ -211,3 +211,74 @@ QString *ritual_ZN18QQmlPluginImporter19truncateToDirectoryERK7QString(
       QQmlPluginImporter::truncateToDirectory(
           *qmldirFilePath));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QString QQmlPluginImporter::uri
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlPluginImporter3uri(QQmlPluginImporter *self) {
+  return new QString(self->uri);
+}
+
+//  reads the data member const QString QQmlPluginImporter::qmldirPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlPluginImporter10qmldirPath(
+    QQmlPluginImporter *self) {
+  return new QString(self->qmldirPath);
+}
+
+//  reads the data member const QQmlTypeLoaderQmldirContent *
+//      QQmlPluginImporter::qmldir
+extern "C" Q_DECL_EXPORT
+const QQmlTypeLoaderQmldirContent *ritual_get_18QQmlPluginImporter6qmldir(
+    QQmlPluginImporter *self) {
+  return self->qmldir;
+}
+
+//  writes the data member const QQmlTypeLoaderQmldirContent *
+//      QQmlPluginImporter::qmldir
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlPluginImporter6qmldir(
+    QQmlPluginImporter *self,
+    const QQmlTypeLoaderQmldirContent *value) {
+  self->qmldir = value;
+}
+
+//  reads the data member QQmlTypeLoader * QQmlPluginImporter::typeLoader
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_18QQmlPluginImporter10typeLoader(
+    QQmlPluginImporter *self) {
+  return self->typeLoader;
+}
+
+//  writes the data member QQmlTypeLoader * QQmlPluginImporter::typeLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlPluginImporter10typeLoader(
+    QQmlPluginImporter *self,
+    QQmlTypeLoader *value) {
+  self->typeLoader = value;
+}
+
+//  reads the data member QList<QQmlError> * QQmlPluginImporter::errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_get_18QQmlPluginImporter6errors(
+    QQmlPluginImporter *self) {
+  return self->errors;
+}
+
+//  writes the data member QList<QQmlError> * QQmlPluginImporter::errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlPluginImporter6errors(
+    QQmlPluginImporter *self,
+    QList<QQmlError> *value) {
+  self->errors = value;
+}
+
+//  reads the data member const QTypeRevision QQmlPluginImporter::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_18QQmlPluginImporter7version(
+    QQmlPluginImporter *self) {
+  return new QTypeRevision(self->version);
+}

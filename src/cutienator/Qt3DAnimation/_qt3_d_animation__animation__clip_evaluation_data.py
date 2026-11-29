@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,11 @@ class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::Animation::ClipEvaluationData yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DAnimation::Animation::ClipEvaluationData yet. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DAnimation::Animation::ClipEvaluationData that Python can read are
+  attributes, 4 in all: 'currentLoop', 'normalizedLocalTime', 'localTime',
+  'isFinalFrame'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +92,16 @@ class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::ClipEvaluationData,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  currentLoop = Field()
+  normalizedLocalTime = Field()
+  localTime = Field()
+  isFinalFrame = Field()
 
   #  Virtual Variables
 
@@ -91,9 +109,127 @@ class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentLoop.GET
+  def _getCurrentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::ClipEvaluationData::currentLoop'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::ClipEvaluationData::currentLoop
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData11currentL'
+        'oop',
+    )
+
+  @normalizedLocalTime.GET
+  def _getNormalizedLocalTime(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::ClipEvaluationData::normalizedLocalTime'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::ClipEvaluationData::normalizedLocalTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData19normaliz'
+        'edLocalTime',
+    )
+
+  @localTime.GET
+  def _getLocalTime(self) -> float:
+    """
+    Reads Qt's data member 'double
+    Qt3DAnimation::Animation::ClipEvaluationData::localTime'.
+    """
+    #  reads the data member double
+    #      Qt3DAnimation::Animation::ClipEvaluationData::localTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData9localTime',
+    )
+
+  @isFinalFrame.GET
+  def _getIsFinalFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DAnimation::Animation::ClipEvaluationData::isFinalFrame'.
+    """
+    #  reads the data member bool
+    #      Qt3DAnimation::Animation::ClipEvaluationData::isFinalFrame
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData12isFinalF'
+        'rame',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentLoop.SET
+  def _setCurrentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::ClipEvaluationData::currentLoop'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentLoop', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::ClipEvaluationData::currentLoop
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData11currentL'
+        'oop',
+        value,
+    )
+
+  @normalizedLocalTime.SET
+  def _setNormalizedLocalTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::ClipEvaluationData::normalizedLocalTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('normalizedLocalTime', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::ClipEvaluationData::normalizedLocalTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData19normaliz'
+        'edLocalTime',
+        value,
+    )
+
+  @localTime.SET
+  def _setLocalTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    Qt3DAnimation::Animation::ClipEvaluationData::localTime'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('localTime', value, int, float)
+    #  writes the data member double
+    #      Qt3DAnimation::Animation::ClipEvaluationData::localTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData9localTime',
+        value,
+    )
+
+  @isFinalFrame.SET
+  def _setIsFinalFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DAnimation::Animation::ClipEvaluationData::isFinalFrame'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isFinalFrame', value, bool)
+    #  writes the data member bool
+    #      Qt3DAnimation::Animation::ClipEvaluationData::isFinalFrame
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData12isFinalF'
+        'rame',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +239,61 @@ class ClipEvaluationData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ClipEvaluationData:
+    """
+    Gives a new Qt3DAnimation::Animation::ClipEvaluationData made by Qt's
+    copy constructor: a C++ Qt3DAnimation::Animation::ClipEvaluationData of
+    its own, which Python owns, holding what this one holds.
+    """
+    return ClipEvaluationData(self)
+
+  def __deepcopy__(self, memo: dict) -> ClipEvaluationData:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::ClipEvaluationData whole."""
+    return ClipEvaluationData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipevaluationdata.html
+    """
+    #  Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData()
+    self._noteCreation(ClipEvaluationData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClipEvaluationData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData(const
+    Qt3DAnimation::Animation::ClipEvaluationData &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipevaluationdata.html
+
+    Parameters
+    ----------
+
+    other : ClipEvaluationData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::ClipEvaluationData, which stays Python's own.
+    """
+    #  Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData(const
+    #      Qt3DAnimation::Animation::ClipEvaluationData &other)
+    self._noteCreation(ClipEvaluationData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

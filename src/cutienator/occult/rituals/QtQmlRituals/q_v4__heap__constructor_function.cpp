@@ -23,3 +23,24 @@ QV4::Heap::ConstructorFunctionData *ritual_cast_QV4_Heap_ConstructorFunction_QV4
     QV4::Heap::ConstructorFunction *self) {
   return static_cast<QV4::Heap::ConstructorFunctionData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QV4::Heap::ConstructorFunction::isDerivedConstructor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap19ConstructorFunction20isDerivedConstructor(
+    QV4::Heap::ConstructorFunction *self) {
+  return self->isDerivedConstructor;
+}
+
+//  writes the data member bool
+//      QV4::Heap::ConstructorFunction::isDerivedConstructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap19ConstructorFunction20isDerivedConstructor(
+    QV4::Heap::ConstructorFunction *self,
+    bool value) {
+  self->isDerivedConstructor = value;
+}

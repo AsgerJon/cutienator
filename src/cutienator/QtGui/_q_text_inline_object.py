@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   can call so far, 13 names in all: 'isValid', 'rect', 'width', 'ascent',
   'descent', 'height', 'textDirection', 'setWidth', 'setAscent',
   'setDescent', 'textPosition', 'formatIndex', 'format'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QTextInlineObject that Python can read are attributes, 2 in all: 'itm',
+  'eng'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +96,37 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextInlineObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  itm = Field()
+  eng = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itm.GET
+  def _getItm(self) -> int:
+    """
+    Reads Qt's data member 'int QTextInlineObject::itm'.
+    """
+    #  reads the data member int QTextInlineObject::itm
+    return self.uglySide.call('ritual_get_17QTextInlineObject3itm')
+
+  @eng.GET
+  def _getEng(self) -> Optional[QTextEngine]:
+    """
+    Reads Qt's data member 'QTextEngine * QTextInlineObject::eng'.
+    """
+    #  reads the data member QTextEngine * QTextInlineObject::eng
+    address = self.uglySide.call('ritual_get_17QTextInlineObject3eng')
+    from . import QTextEngine
+    return QTextEngine._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -223,6 +253,31 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @itm.SET
+  def _setItm(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextInlineObject::itm'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itm', value, int)
+    #  writes the data member int QTextInlineObject::itm
+    self.uglySide.call('ritual_set_17QTextInlineObject3itm', value)
+
+  @eng.SET
+  def _setEng(self, value: QTextEngine) -> None:
+    """
+    Writes Qt's data member 'QTextEngine * QTextInlineObject::eng'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextEngine
+    if not isinstance(value, (QTextEngine, NoneType)):
+      raise TypeException('eng', value, QTextEngine, NoneType)
+    #  writes the data member QTextEngine * QTextInlineObject::eng
+    self.uglySide.call(
+        'ritual_set_17QTextInlineObject3eng', self._addressOf(value),
+    )
+
   @overload(float)
   def setWidth(self, w: float) -> None:
     """
@@ -279,6 +334,18 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextInlineObject:
+    """
+    Gives a new QTextInlineObject made by Qt's copy constructor: a C++
+    QTextInlineObject of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextInlineObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextInlineObject:
+    """As '__copy__': C++ copies a QTextInlineObject whole."""
+    return QTextInlineObject(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,6 +388,28 @@ class QTextInlineObject(CuteMixin, metaclass=MetaCute):
     #  QTextInlineObject::QTextInlineObject()
     self._noteCreation(QTextInlineObject, lambda: Rituals.call(
         'ritual_ZN17QTextInlineObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextInlineObject) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextInlineObject::QTextInlineObject(const QTextInlineObject &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextinlineobject.html#QTextInlineObject
+
+    Parameters
+    ----------
+
+    other : QTextInlineObject
+      Passed on as a value: Qt reads the C++ QTextInlineObject, which stays
+      Python's own.
+    """
+    #  QTextInlineObject::QTextInlineObject(const QTextInlineObject &other)
+    self._noteCreation(QTextInlineObject, lambda: Rituals.call(
+        'ritual_ZN17QTextInlineObjectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

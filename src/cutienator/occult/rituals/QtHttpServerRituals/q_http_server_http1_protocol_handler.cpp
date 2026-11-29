@@ -516,3 +516,195 @@ void ritual_ZN31QHttpServerHttp1ProtocolHandler15closeConnectionEv(
     QHttpServerHttp1ProtocolHandler *self) {
   self->closeConnection();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QAbstractHttpServer *
+//      QHttpServerHttp1ProtocolHandler::server
+extern "C" Q_DECL_EXPORT
+QAbstractHttpServer *ritual_get_31QHttpServerHttp1ProtocolHandler6server(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->server;
+}
+
+//  writes the data member QAbstractHttpServer *
+//      QHttpServerHttp1ProtocolHandler::server
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler6server(
+    QHttpServerHttp1ProtocolHandler *self,
+    QAbstractHttpServer *value) {
+  self->server = value;
+}
+
+//  reads the data member QIODevice * QHttpServerHttp1ProtocolHandler::socket
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_31QHttpServerHttp1ProtocolHandler6socket(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->socket;
+}
+
+//  writes the data member QIODevice *
+//      QHttpServerHttp1ProtocolHandler::socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler6socket(
+    QHttpServerHttp1ProtocolHandler *self,
+    QIODevice *value) {
+  self->socket = value;
+}
+
+//  reads the data member QTcpSocket *
+//      QHttpServerHttp1ProtocolHandler::tcpSocket
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_31QHttpServerHttp1ProtocolHandler9tcpSocket(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->tcpSocket;
+}
+
+//  writes the data member QTcpSocket *
+//      QHttpServerHttp1ProtocolHandler::tcpSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler9tcpSocket(
+    QHttpServerHttp1ProtocolHandler *self,
+    QTcpSocket *value) {
+  self->tcpSocket = value;
+}
+
+#if QT_CONFIG(localserver)
+//  reads the data member QLocalSocket *
+//      QHttpServerHttp1ProtocolHandler::localSocket
+extern "C" Q_DECL_EXPORT
+QLocalSocket *ritual_get_31QHttpServerHttp1ProtocolHandler11localSocket(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->localSocket;
+}
+#endif  // QT_CONFIG(localserver)
+
+#if QT_CONFIG(localserver)
+//  writes the data member QLocalSocket *
+//      QHttpServerHttp1ProtocolHandler::localSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler11localSocket(
+    QHttpServerHttp1ProtocolHandler *self,
+    QLocalSocket *value) {
+  self->localSocket = value;
+}
+#endif  // QT_CONFIG(localserver)
+
+//  reads the data member QHttpServerRequestFilter *
+//      QHttpServerHttp1ProtocolHandler::m_filter
+extern "C" Q_DECL_EXPORT
+QHttpServerRequestFilter *ritual_get_31QHttpServerHttp1ProtocolHandler8m_filter(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->m_filter;
+}
+
+//  writes the data member QHttpServerRequestFilter *
+//      QHttpServerHttp1ProtocolHandler::m_filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler8m_filter(
+    QHttpServerHttp1ProtocolHandler *self,
+    QHttpServerRequestFilter *value) {
+  self->m_filter = value;
+}
+
+//  reads the data member QHttpServerConfiguration *
+//      QHttpServerHttp1ProtocolHandler::m_configuration
+extern "C" Q_DECL_EXPORT
+QHttpServerConfiguration *ritual_get_31QHttpServerHttp1ProtocolHandler15m_configuration(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->m_configuration;
+}
+
+//  writes the data member QHttpServerConfiguration *
+//      QHttpServerHttp1ProtocolHandler::m_configuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler15m_configuration(
+    QHttpServerHttp1ProtocolHandler *self,
+    QHttpServerConfiguration *value) {
+  self->m_configuration = value;
+}
+
+//  reads the data member bool
+//      QHttpServerHttp1ProtocolHandler::handlingRequest
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QHttpServerHttp1ProtocolHandler15handlingRequest(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->handlingRequest;
+}
+
+//  writes the data member bool
+//      QHttpServerHttp1ProtocolHandler::handlingRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler15handlingRequest(
+    QHttpServerHttp1ProtocolHandler *self,
+    bool value) {
+  self->handlingRequest = value;
+}
+
+//  reads the data member bool
+//      QHttpServerHttp1ProtocolHandler::protocolChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QHttpServerHttp1ProtocolHandler15protocolChanged(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->protocolChanged;
+}
+
+//  writes the data member bool
+//      QHttpServerHttp1ProtocolHandler::protocolChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler15protocolChanged(
+    QHttpServerHttp1ProtocolHandler *self,
+    bool value) {
+  self->protocolChanged = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QHttpServerHttp1ProtocolHandler::lastActiveTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_31QHttpServerHttp1ProtocolHandler15lastActiveTimer(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return &self->lastActiveTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QHttpServerHttp1ProtocolHandler::lastActiveTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler15lastActiveTimer(
+    QHttpServerHttp1ProtocolHandler *self,
+    const QElapsedTimer *value) {
+  self->lastActiveTimer = *value;
+}
+
+//  reads the data member bool QHttpServerHttp1ProtocolHandler::useHttp1_1
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QHttpServerHttp1ProtocolHandler10useHttp1_1(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->useHttp1_1;
+}
+
+//  writes the data member bool QHttpServerHttp1ProtocolHandler::useHttp1_1
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler10useHttp1_1(
+    QHttpServerHttp1ProtocolHandler *self,
+    bool value) {
+  self->useHttp1_1 = value;
+}
+
+//  reads the data member bool QHttpServerHttp1ProtocolHandler::keepAlive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QHttpServerHttp1ProtocolHandler9keepAlive(
+    QHttpServerHttp1ProtocolHandler *self) {
+  return self->keepAlive;
+}
+
+//  writes the data member bool QHttpServerHttp1ProtocolHandler::keepAlive
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QHttpServerHttp1ProtocolHandler9keepAlive(
+    QHttpServerHttp1ProtocolHandler *self,
+    bool value) {
+  self->keepAlive = value;
+}

@@ -97,3 +97,100 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QGeoTileSpecPrivateD1Ev(QGeoTileSpecPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoTileSpecPrivate::QGeoTileSpecPrivate(const QGeoTileSpecPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QGeoTileSpecPrivate *ritual_ZN19QGeoTileSpecPrivateC1ERKS_(
+    const QGeoTileSpecPrivate *other) {
+  return new QGeoTileSpecPrivate(*other);
+}
+
+//  reads the data member QString QGeoTileSpecPrivate::plugin_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QGeoTileSpecPrivate7plugin_(
+    QGeoTileSpecPrivate *self) {
+  return new QString(self->plugin_);
+}
+
+//  writes the data member QString QGeoTileSpecPrivate::plugin_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTileSpecPrivate7plugin_(
+    QGeoTileSpecPrivate *self,
+    const QString *value) {
+  self->plugin_ = *value;
+}
+
+//  reads the data member int QGeoTileSpecPrivate::mapId_
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTileSpecPrivate6mapId_(QGeoTileSpecPrivate *self) {
+  return self->mapId_;
+}
+
+//  writes the data member int QGeoTileSpecPrivate::mapId_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTileSpecPrivate6mapId_(
+    QGeoTileSpecPrivate *self,
+    int value) {
+  self->mapId_ = value;
+}
+
+//  reads the data member int QGeoTileSpecPrivate::zoom_
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTileSpecPrivate5zoom_(QGeoTileSpecPrivate *self) {
+  return self->zoom_;
+}
+
+//  writes the data member int QGeoTileSpecPrivate::zoom_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTileSpecPrivate5zoom_(
+    QGeoTileSpecPrivate *self,
+    int value) {
+  self->zoom_ = value;
+}
+
+//  reads the data member int QGeoTileSpecPrivate::x_
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTileSpecPrivate2x_(QGeoTileSpecPrivate *self) {
+  return self->x_;
+}
+
+//  writes the data member int QGeoTileSpecPrivate::x_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTileSpecPrivate2x_(
+    QGeoTileSpecPrivate *self,
+    int value) {
+  self->x_ = value;
+}
+
+//  reads the data member int QGeoTileSpecPrivate::y_
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTileSpecPrivate2y_(QGeoTileSpecPrivate *self) {
+  return self->y_;
+}
+
+//  writes the data member int QGeoTileSpecPrivate::y_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTileSpecPrivate2y_(
+    QGeoTileSpecPrivate *self,
+    int value) {
+  self->y_ = value;
+}
+
+//  reads the data member int QGeoTileSpecPrivate::version_
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QGeoTileSpecPrivate8version_(QGeoTileSpecPrivate *self) {
+  return self->version_;
+}
+
+//  writes the data member int QGeoTileSpecPrivate::version_
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGeoTileSpecPrivate8version_(
+    QGeoTileSpecPrivate *self,
+    int value) {
+  self->version_ = value;
+}

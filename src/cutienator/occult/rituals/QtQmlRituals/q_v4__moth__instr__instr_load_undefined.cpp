@@ -13,3 +13,21 @@ void ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedD1Ev(
     QV4::Moth::Instr::instr_LoadUndefined *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadUndefined *ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1Ev() {
+  return new QV4::Moth::Instr::instr_LoadUndefined();
+}
+
+//  QV4::Moth::Instr::instr_LoadUndefined::instr_LoadUndefined(const
+//      QV4::Moth::Instr::instr_LoadUndefined &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadUndefined *ritual_ZN3QV44Moth5Instr19instr_LoadUndefinedC1ERKS2_(
+    const QV4::Moth::Instr::instr_LoadUndefined *other) {
+  return new QV4::Moth::Instr::instr_LoadUndefined(*other);
+}

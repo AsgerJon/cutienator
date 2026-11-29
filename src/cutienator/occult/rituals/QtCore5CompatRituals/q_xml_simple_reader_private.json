@@ -54,6 +54,252 @@
       "bool", "address", "address"
     ],
     "ritual_ZN23QXmlSimpleReaderPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK23QXmlSimpleReaderPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK23QXmlSimpleReaderPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_23QXmlSimpleReaderPrivate7doctype": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate7doctype": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate10xmlVersion": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate10xmlVersion": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8encoding": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8encoding": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate10standalone": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate10standalone": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8publicId": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8publicId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8systemId": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8systemId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12thisPublicId": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12thisPublicId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12thisSystemId": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12thisSystemId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12attDeclEName": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12attDeclEName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12attDeclAName": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12attDeclAName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate13useNamespaces": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate13useNamespaces": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate20useNamespacePrefixes": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate20useNamespacePrefixes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate24reportWhitespaceCharData": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate24reportWhitespaceCharData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate14reportEntities": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate14reportEntities": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate7attList": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate7attList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate19contentCharDataRead": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate19contentCharDataRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate25skipped_entity_in_content": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate25skipped_entity_in_content": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate5error": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate5error": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate15parsePI_xmldecl": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate15parsePI_xmldecl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate16parseName_useRef": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate16parseName_useRef": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate27parseReference_charDataRead": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate27parseReference_charDataRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate22parseReference_context": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate22parseReference_context": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate29parseExternalID_allowPublicID": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate29parseExternalID_allowPublicID": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate24parsePEReference_context": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate24parsePEReference_context": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate13parseString_s": [
+      "text", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate13parseString_s": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate10parseStack": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate10parseStack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate16xmldecl_possible": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate16xmldecl_possible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12doctype_read": ["bool", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12doctype_read": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate19startDTDwasReported": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate19startDTDwasReported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate4Done": ["signed char", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate4Done": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate10contentHnd": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate10contentHnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8errorHnd": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8errorHnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate6dtdHnd": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate6dtdHnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate9entityRes": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate9entityRes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate10lexicalHnd": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate10lexicalHnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate7declHnd": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate7declHnd": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate11inputSource": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate11inputSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate1c": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate1c": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate6lineNr": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate6lineNr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8columnNr": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8columnNr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate9nameValue": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate9nameValue": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12nameArrayPos": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12nameArrayPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate12nameValueLen": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate12nameValueLen": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8refValue": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8refValue": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate11refArrayPos": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate11refArrayPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate11refValueLen": ["int", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate11refValueLen": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate11stringValue": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate11stringValue": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate14stringArrayPos": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate14stringArrayPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate14stringValueLen": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlSimpleReaderPrivate14stringValueLen": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate8emptyStr": ["text", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate8emptyStr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlSimpleReaderPrivate5q_ptr": ["address", "address"],
+    "ritual_set_23QXmlSimpleReaderPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

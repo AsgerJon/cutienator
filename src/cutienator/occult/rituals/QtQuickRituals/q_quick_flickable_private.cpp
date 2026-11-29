@@ -453,3 +453,540 @@ bool ritual_own_ZN22QQuickFlickablePrivate17wantsPointerEventEPK13QPointerEvent(
     const QPointerEvent *a0) {
   return self->QQuickFlickablePrivate::wantsPointerEvent(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QQuickItem * QQuickFlickablePrivate::contentItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_22QQuickFlickablePrivate11contentItem(
+    QQuickFlickablePrivate *self) {
+  return self->contentItem;
+}
+
+//  writes the data member QQuickItem * QQuickFlickablePrivate::contentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate11contentItem(
+    QQuickFlickablePrivate *self,
+    QQuickItem *value) {
+  self->contentItem = value;
+}
+
+//  reads the data member MovementReason QQuickFlickablePrivate::moveReason
+extern "C" Q_DECL_EXPORT
+QQuickFlickablePrivate::MovementReason ritual_get_22QQuickFlickablePrivate10moveReason(
+    QQuickFlickablePrivate *self) {
+  return self->moveReason;
+}
+
+//  writes the data member MovementReason QQuickFlickablePrivate::moveReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate10moveReason(
+    QQuickFlickablePrivate *self,
+    QQuickFlickablePrivate::MovementReason value) {
+  self->moveReason = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::hMoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate6hMoved(
+    QQuickFlickablePrivate *self) {
+  return self->hMoved;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::hMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate6hMoved(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->hMoved = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::vMoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate6vMoved(
+    QQuickFlickablePrivate *self) {
+  return self->vMoved;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::vMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate6vMoved(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->vMoved = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::stealGrab
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate9stealGrab(
+    QQuickFlickablePrivate *self) {
+  return self->stealGrab;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::stealGrab
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate9stealGrab(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->stealGrab = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate7pressed(
+    QQuickFlickablePrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate7pressed(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->pressed = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::scrollingPhase
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate14scrollingPhase(
+    QQuickFlickablePrivate *self) {
+  return self->scrollingPhase;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::scrollingPhase
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate14scrollingPhase(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->scrollingPhase = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::interactive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate11interactive(
+    QQuickFlickablePrivate *self) {
+  return self->interactive;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::interactive
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate11interactive(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->interactive = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::calcVelocity
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate12calcVelocity(
+    QQuickFlickablePrivate *self) {
+  return self->calcVelocity;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::calcVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate12calcVelocity(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->calcVelocity = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::pixelAligned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate12pixelAligned(
+    QQuickFlickablePrivate *self) {
+  return self->pixelAligned;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::pixelAligned
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate12pixelAligned(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->pixelAligned = value;
+}
+
+//  reads the data member bool QQuickFlickablePrivate::syncDrag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickFlickablePrivate8syncDrag(
+    QQuickFlickablePrivate *self) {
+  return self->syncDrag;
+}
+
+//  writes the data member bool QQuickFlickablePrivate::syncDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate8syncDrag(
+    QQuickFlickablePrivate *self,
+    bool value) {
+  self->syncDrag = value;
+}
+
+//  reads the data member Qt::MouseButtons
+//      QQuickFlickablePrivate::acceptedButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickFlickablePrivate15acceptedButtons(
+    QQuickFlickablePrivate *self) {
+  return static_cast<int>(self->acceptedButtons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QQuickFlickablePrivate::acceptedButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate15acceptedButtons(
+    QQuickFlickablePrivate *self,
+    int value) {
+  self->acceptedButtons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member QElapsedTimer QQuickFlickablePrivate::timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_22QQuickFlickablePrivate5timer(
+    QQuickFlickablePrivate *self) {
+  return &self->timer;
+}
+
+//  writes the data member QElapsedTimer QQuickFlickablePrivate::timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate5timer(
+    QQuickFlickablePrivate *self,
+    const QElapsedTimer *value) {
+  self->timer = *value;
+}
+
+//  reads the data member qint64 QQuickFlickablePrivate::lastPosTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QQuickFlickablePrivate11lastPosTime(
+    QQuickFlickablePrivate *self) {
+  return self->lastPosTime;
+}
+
+//  writes the data member qint64 QQuickFlickablePrivate::lastPosTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate11lastPosTime(
+    QQuickFlickablePrivate *self,
+    qint64 value) {
+  self->lastPosTime = value;
+}
+
+//  reads the data member qint64 QQuickFlickablePrivate::lastPressTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QQuickFlickablePrivate13lastPressTime(
+    QQuickFlickablePrivate *self) {
+  return self->lastPressTime;
+}
+
+//  writes the data member qint64 QQuickFlickablePrivate::lastPressTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate13lastPressTime(
+    QQuickFlickablePrivate *self,
+    qint64 value) {
+  self->lastPressTime = value;
+}
+
+//  reads the data member QPointF QQuickFlickablePrivate::lastPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickFlickablePrivate7lastPos(
+    QQuickFlickablePrivate *self) {
+  return &self->lastPos;
+}
+
+//  writes the data member QPointF QQuickFlickablePrivate::lastPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate7lastPos(
+    QQuickFlickablePrivate *self,
+    const QPointF *value) {
+  self->lastPos = *value;
+}
+
+//  reads the data member QPointF QQuickFlickablePrivate::pressPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickFlickablePrivate8pressPos(
+    QQuickFlickablePrivate *self) {
+  return &self->pressPos;
+}
+
+//  writes the data member QPointF QQuickFlickablePrivate::pressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate8pressPos(
+    QQuickFlickablePrivate *self,
+    const QPointF *value) {
+  self->pressPos = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickFlickablePrivate::accumulatedWheelPixelDelta
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_22QQuickFlickablePrivate26accumulatedWheelPixelDelta(
+    QQuickFlickablePrivate *self) {
+  return &self->accumulatedWheelPixelDelta;
+}
+
+//  writes the data member QVector2D
+//      QQuickFlickablePrivate::accumulatedWheelPixelDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate26accumulatedWheelPixelDelta(
+    QQuickFlickablePrivate *self,
+    const QVector2D *value) {
+  self->accumulatedWheelPixelDelta = *value;
+}
+
+//  reads the data member qreal QQuickFlickablePrivate::deceleration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFlickablePrivate12deceleration(
+    QQuickFlickablePrivate *self) {
+  return self->deceleration;
+}
+
+//  writes the data member qreal QQuickFlickablePrivate::deceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate12deceleration(
+    QQuickFlickablePrivate *self,
+    qreal value) {
+  self->deceleration = value;
+}
+
+//  reads the data member qreal QQuickFlickablePrivate::wheelDeceleration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFlickablePrivate17wheelDeceleration(
+    QQuickFlickablePrivate *self) {
+  return self->wheelDeceleration;
+}
+
+//  writes the data member qreal QQuickFlickablePrivate::wheelDeceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate17wheelDeceleration(
+    QQuickFlickablePrivate *self,
+    qreal value) {
+  self->wheelDeceleration = value;
+}
+
+//  reads the data member qreal QQuickFlickablePrivate::maxVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFlickablePrivate11maxVelocity(
+    QQuickFlickablePrivate *self) {
+  return self->maxVelocity;
+}
+
+//  writes the data member qreal QQuickFlickablePrivate::maxVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate11maxVelocity(
+    QQuickFlickablePrivate *self,
+    qreal value) {
+  self->maxVelocity = value;
+}
+
+//  reads the data member QPointerEvent *
+//      QQuickFlickablePrivate::delayedPressEvent
+extern "C" Q_DECL_EXPORT
+QPointerEvent *ritual_get_22QQuickFlickablePrivate17delayedPressEvent(
+    QQuickFlickablePrivate *self) {
+  return self->delayedPressEvent;
+}
+
+//  writes the data member QPointerEvent *
+//      QQuickFlickablePrivate::delayedPressEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate17delayedPressEvent(
+    QQuickFlickablePrivate *self,
+    QPointerEvent *value) {
+  self->delayedPressEvent = value;
+}
+
+//  reads the data member int QQuickFlickablePrivate::pressDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickFlickablePrivate10pressDelay(
+    QQuickFlickablePrivate *self) {
+  return self->pressDelay;
+}
+
+//  writes the data member int QQuickFlickablePrivate::pressDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate10pressDelay(
+    QQuickFlickablePrivate *self,
+    int value) {
+  self->pressDelay = value;
+}
+
+//  reads the data member int QQuickFlickablePrivate::fixupDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickFlickablePrivate13fixupDuration(
+    QQuickFlickablePrivate *self) {
+  return self->fixupDuration;
+}
+
+//  writes the data member int QQuickFlickablePrivate::fixupDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate13fixupDuration(
+    QQuickFlickablePrivate *self,
+    int value) {
+  self->fixupDuration = value;
+}
+
+//  reads the data member qreal QQuickFlickablePrivate::flickBoost
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFlickablePrivate10flickBoost(
+    QQuickFlickablePrivate *self) {
+  return self->flickBoost;
+}
+
+//  writes the data member qreal QQuickFlickablePrivate::flickBoost
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate10flickBoost(
+    QQuickFlickablePrivate *self,
+    qreal value) {
+  self->flickBoost = value;
+}
+
+//  reads the data member qreal
+//      QQuickFlickablePrivate::initialWheelFlickDistance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickFlickablePrivate25initialWheelFlickDistance(
+    QQuickFlickablePrivate *self) {
+  return self->initialWheelFlickDistance;
+}
+
+//  writes the data member qreal
+//      QQuickFlickablePrivate::initialWheelFlickDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate25initialWheelFlickDistance(
+    QQuickFlickablePrivate *self,
+    qreal value) {
+  self->initialWheelFlickDistance = value;
+}
+
+//  reads the data member FixupMode QQuickFlickablePrivate::fixupMode
+extern "C" Q_DECL_EXPORT
+QQuickFlickablePrivate::FixupMode ritual_get_22QQuickFlickablePrivate9fixupMode(
+    QQuickFlickablePrivate *self) {
+  return self->fixupMode;
+}
+
+//  writes the data member FixupMode QQuickFlickablePrivate::fixupMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate9fixupMode(
+    QQuickFlickablePrivate *self,
+    QQuickFlickablePrivate::FixupMode value) {
+  self->fixupMode = value;
+}
+
+//  reads the data member int QQuickFlickablePrivate::vTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickFlickablePrivate5vTime(QQuickFlickablePrivate *self) {
+  return self->vTime;
+}
+
+//  writes the data member int QQuickFlickablePrivate::vTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate5vTime(
+    QQuickFlickablePrivate *self,
+    int value) {
+  self->vTime = value;
+}
+
+//  reads the data member QQuickFlickableVisibleArea *
+//      QQuickFlickablePrivate::visibleArea
+extern "C" Q_DECL_EXPORT
+QQuickFlickableVisibleArea *ritual_get_22QQuickFlickablePrivate11visibleArea(
+    QQuickFlickablePrivate *self) {
+  return self->visibleArea;
+}
+
+//  writes the data member QQuickFlickableVisibleArea *
+//      QQuickFlickablePrivate::visibleArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate11visibleArea(
+    QQuickFlickablePrivate *self,
+    QQuickFlickableVisibleArea *value) {
+  self->visibleArea = value;
+}
+
+//  reads the data member QQuickFlickable::FlickableDirection
+//      QQuickFlickablePrivate::flickableDirection
+extern "C" Q_DECL_EXPORT
+QQuickFlickable::FlickableDirection ritual_get_22QQuickFlickablePrivate18flickableDirection(
+    QQuickFlickablePrivate *self) {
+  return self->flickableDirection;
+}
+
+//  writes the data member QQuickFlickable::FlickableDirection
+//      QQuickFlickablePrivate::flickableDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate18flickableDirection(
+    QQuickFlickablePrivate *self,
+    QQuickFlickable::FlickableDirection value) {
+  self->flickableDirection = value;
+}
+
+//  reads the data member QQuickFlickable::BoundsBehavior
+//      QQuickFlickablePrivate::boundsBehavior
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickFlickablePrivate14boundsBehavior(
+    QQuickFlickablePrivate *self) {
+  return static_cast<int>(self->boundsBehavior.toInt());
+}
+
+//  writes the data member QQuickFlickable::BoundsBehavior
+//      QQuickFlickablePrivate::boundsBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate14boundsBehavior(
+    QQuickFlickablePrivate *self,
+    int value) {
+  self->boundsBehavior = QFlags<QQuickFlickable::BoundsBehaviorFlag>::fromInt(value);
+}
+
+//  reads the data member QQuickFlickable::BoundsMovement
+//      QQuickFlickablePrivate::boundsMovement
+extern "C" Q_DECL_EXPORT
+QQuickFlickable::BoundsMovement ritual_get_22QQuickFlickablePrivate14boundsMovement(
+    QQuickFlickablePrivate *self) {
+  return self->boundsMovement;
+}
+
+//  writes the data member QQuickFlickable::BoundsMovement
+//      QQuickFlickablePrivate::boundsMovement
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate14boundsMovement(
+    QQuickFlickablePrivate *self,
+    QQuickFlickable::BoundsMovement value) {
+  self->boundsMovement = value;
+}
+
+//  reads the data member QQuickTransition * QQuickFlickablePrivate::rebound
+extern "C" Q_DECL_EXPORT
+QQuickTransition *ritual_get_22QQuickFlickablePrivate7rebound(
+    QQuickFlickablePrivate *self) {
+  return self->rebound;
+}
+
+//  writes the data member QQuickTransition * QQuickFlickablePrivate::rebound
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate7rebound(
+    QQuickFlickablePrivate *self,
+    QQuickTransition *value) {
+  self->rebound = value;
+}
+
+#if QT_CONFIG(accessibility)
+//  reads the data member QElapsedTimer
+//      QQuickFlickablePrivate::m_scrollEventTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_22QQuickFlickablePrivate18m_scrollEventTimer(
+    QQuickFlickablePrivate *self) {
+  return &self->m_scrollEventTimer;
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  writes the data member QElapsedTimer
+//      QQuickFlickablePrivate::m_scrollEventTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate18m_scrollEventTimer(
+    QQuickFlickablePrivate *self,
+    const QElapsedTimer *value) {
+  self->m_scrollEventTimer = *value;
+}
+#endif  // QT_CONFIG(accessibility)

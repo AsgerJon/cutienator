@@ -17,3 +17,25 @@ void ritual_ZN23QIORingRequestEmptyBaseD1Ev(QIORingRequestEmptyBase *self) {
 }
 
 #endif  // (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))
+
+//  QIORingRequestEmptyBase::QIORingRequestEmptyBase()
+extern "C" Q_DECL_EXPORT
+QIORingRequestEmptyBase *ritual_ZN23QIORingRequestEmptyBaseC1Ev() {
+  return new QIORingRequestEmptyBase();
+}
+
+//  QIORingRequestEmptyBase::QIORingRequestEmptyBase(const
+//      QIORingRequestEmptyBase &other)
+extern "C" Q_DECL_EXPORT
+QIORingRequestEmptyBase *ritual_ZN23QIORingRequestEmptyBaseC1ERKS_(
+    const QIORingRequestEmptyBase *other) {
+  return new QIORingRequestEmptyBase(*other);
+}
+
+#endif  // (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))

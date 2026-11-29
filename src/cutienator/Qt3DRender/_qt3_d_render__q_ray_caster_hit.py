@@ -15,6 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -322,6 +323,18 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRayCasterHit:
+    """
+    Gives a new Qt3DRender::QRayCasterHit made by Qt's copy constructor: a
+    C++ Qt3DRender::QRayCasterHit of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QRayCasterHit(self)
+
+  def __deepcopy__(self, memo: dict) -> QRayCasterHit:
+    """As '__copy__': C++ copies a Qt3DRender::QRayCasterHit whole."""
+    return QRayCasterHit(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,3 +484,17 @@ class QRayCasterHit(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN10Qt3DRender13QRayCasterHit8toStringEv',
     )
+
+
+#  Qt's 'QList<Qt3DRender::QRayCasterHit>': the list of
+#  Qt3DRender::QRayCasterHit, which 'QList[QRayCasterHit]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::QRayCasterHit.
+QList.createKind(
+    QRayCasterHit, 'value',
+    make='ritual_list_make_Qt3DRender__QRayCasterHit',
+    add='ritual_list_add_Qt3DRender__QRayCasterHit',
+    size='ritual_list_size_Qt3DRender__QRayCasterHit',
+    at='ritual_list_at_Qt3DRender__QRayCasterHit',
+    drop='ritual_list_drop_Qt3DRender__QRayCasterHit',
+)

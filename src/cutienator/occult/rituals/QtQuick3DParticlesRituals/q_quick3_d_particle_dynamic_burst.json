@@ -46,6 +46,24 @@
     ],
     "ritual_ZN28QQuick3DParticleDynamicBurst18triggerModeChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQuick3DParticleDynamicBurst9m_enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuick3DParticleDynamicBurst9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuick3DParticleDynamicBurst17m_amountVariation": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuick3DParticleDynamicBurst17m_amountVariation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuick3DParticleDynamicBurst13m_triggerMode": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuick3DParticleDynamicBurst13m_triggerMode": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -17,6 +17,10 @@
       "address", "address", "address"
     ],
     "ritual_ZNK13LocalServerIo10connectionEv": ["address", "address"],
-    "ritual_ZN13LocalServerIo7doCloseEv": ["nothing", "address"]
+    "ritual_ZN13LocalServerIo7doCloseEv": ["nothing", "address"],
+    "ritual_get_13LocalServerIo12m_connection": ["address", "address"],
+    "ritual_set_13LocalServerIo12m_connection": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -317,3 +317,22 @@ void ritual_own_ZN9Qt3DLogic19QLogicAspectPrivate23onEngineAboutToShutdownEv(
     Qt3DLogic::QLogicAspectPrivate *self) {
   self->Qt3DLogic::QLogicAspectPrivate::onEngineAboutToShutdown();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64 Qt3DLogic::QLogicAspectPrivate::m_time
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DLogic19QLogicAspectPrivate6m_time(
+    Qt3DLogic::QLogicAspectPrivate *self) {
+  return self->m_time;
+}
+
+//  writes the data member qint64 Qt3DLogic::QLogicAspectPrivate::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic19QLogicAspectPrivate6m_time(
+    Qt3DLogic::QLogicAspectPrivate *self,
+    qint64 value) {
+  self->m_time = value;
+}

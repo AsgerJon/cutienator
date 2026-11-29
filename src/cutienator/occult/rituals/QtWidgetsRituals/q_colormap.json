@@ -18,6 +18,8 @@
     ],
     "ritual_ZNK9QColormap7colorAtEj": ["address", "address", "unsigned int"],
     "ritual_ZNK9QColormap8colormapEv": ["address", "address"],
-    "ritual_ZN9QColormapC1Ev": ["address"]
+    "ritual_ZN9QColormapC1Ev": ["address"],
+    "ritual_get_9QColormap1d": ["address", "address"],
+    "ritual_set_9QColormap1d": ["nothing", "address", "address"]
   }
 }

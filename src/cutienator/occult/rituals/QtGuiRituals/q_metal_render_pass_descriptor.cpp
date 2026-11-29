@@ -158,3 +158,91 @@ void ritual_drop_QMetalRenderPassDescriptor__QVector_quint32(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+#include <QtCore/qlist.h>
+
+//  reads the data member int
+//      QMetalRenderPassDescriptor::colorAttachmentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QMetalRenderPassDescriptor20colorAttachmentCount(
+    QMetalRenderPassDescriptor *self) {
+  return self->colorAttachmentCount;
+}
+
+//  writes the data member int
+//      QMetalRenderPassDescriptor::colorAttachmentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QMetalRenderPassDescriptor20colorAttachmentCount(
+    QMetalRenderPassDescriptor *self,
+    int value) {
+  self->colorAttachmentCount = value;
+}
+
+//  reads the data member bool QMetalRenderPassDescriptor::hasDepthStencil
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QMetalRenderPassDescriptor15hasDepthStencil(
+    QMetalRenderPassDescriptor *self) {
+  return self->hasDepthStencil;
+}
+
+//  writes the data member bool QMetalRenderPassDescriptor::hasDepthStencil
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QMetalRenderPassDescriptor15hasDepthStencil(
+    QMetalRenderPassDescriptor *self,
+    bool value) {
+  self->hasDepthStencil = value;
+}
+
+//  reads the data member int QMetalRenderPassDescriptor::dsFormat
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QMetalRenderPassDescriptor8dsFormat(
+    QMetalRenderPassDescriptor *self) {
+  return self->dsFormat;
+}
+
+//  writes the data member int QMetalRenderPassDescriptor::dsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QMetalRenderPassDescriptor8dsFormat(
+    QMetalRenderPassDescriptor *self,
+    int value) {
+  self->dsFormat = value;
+}
+
+//  reads the data member bool QMetalRenderPassDescriptor::hasShadingRateMap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QMetalRenderPassDescriptor17hasShadingRateMap(
+    QMetalRenderPassDescriptor *self) {
+  return self->hasShadingRateMap;
+}
+
+//  writes the data member bool QMetalRenderPassDescriptor::hasShadingRateMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QMetalRenderPassDescriptor17hasShadingRateMap(
+    QMetalRenderPassDescriptor *self,
+    bool value) {
+  self->hasShadingRateMap = value;
+}
+
+//  reads the data member QVector<quint32>
+//      QMetalRenderPassDescriptor::serializedFormatData
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_26QMetalRenderPassDescriptor20serializedFormatData(
+    QMetalRenderPassDescriptor *self) {
+  return &self->serializedFormatData;
+}
+
+//  writes the data member QVector<quint32>
+//      QMetalRenderPassDescriptor::serializedFormatData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QMetalRenderPassDescriptor20serializedFormatData(
+    QMetalRenderPassDescriptor *self,
+    const QList<unsigned int> *value) {
+  self->serializedFormatData = *value;
+}
+
+#endif  // QT_CONFIG(metal)

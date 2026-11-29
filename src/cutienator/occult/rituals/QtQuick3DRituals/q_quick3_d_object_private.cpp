@@ -520,3 +520,311 @@ void ritual_drop_QQuick3DObjectPrivate__QQmlListProperty_QQuickTransition(
     QQmlListProperty<QQuickTransition> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QQuick3DObjectPrivate::ChangeListener>
+//      QQuick3DObjectPrivate::changeListeners
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DObjectPrivate::ChangeListener> *ritual_get_21QQuick3DObjectPrivate15changeListeners(
+    QQuick3DObjectPrivate *self) {
+  return &self->changeListeners;
+}
+
+//  writes the data member QVector<QQuick3DObjectPrivate::ChangeListener>
+//      QQuick3DObjectPrivate::changeListeners
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate15changeListeners(
+    QQuick3DObjectPrivate *self,
+    const QList<QQuick3DObjectPrivate::ChangeListener> *value) {
+  self->changeListeners = *value;
+}
+
+//  reads the data member QQuickStateGroup *
+//      QQuick3DObjectPrivate::_stateGroup
+extern "C" Q_DECL_EXPORT
+QQuickStateGroup *ritual_get_21QQuick3DObjectPrivate11_stateGroup(
+    QQuick3DObjectPrivate *self) {
+  return self->_stateGroup;
+}
+
+//  writes the data member QQuickStateGroup *
+//      QQuick3DObjectPrivate::_stateGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate11_stateGroup(
+    QQuick3DObjectPrivate *self,
+    QQuickStateGroup *value) {
+  self->_stateGroup = value;
+}
+
+//  reads the data member quint32 QQuick3DObjectPrivate::dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QQuick3DObjectPrivate15dirtyAttributes(
+    QQuick3DObjectPrivate *self) {
+  return self->dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DObjectPrivate::dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate15dirtyAttributes(
+    QQuick3DObjectPrivate *self,
+    quint32 value) {
+  self->dirtyAttributes = value;
+}
+
+//  reads the data member QQuick3DObject *
+//      QQuick3DObjectPrivate::nextDirtyItem
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_get_21QQuick3DObjectPrivate13nextDirtyItem(
+    QQuick3DObjectPrivate *self) {
+  return self->nextDirtyItem;
+}
+
+//  writes the data member QQuick3DObject *
+//      QQuick3DObjectPrivate::nextDirtyItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate13nextDirtyItem(
+    QQuick3DObjectPrivate *self,
+    QQuick3DObject *value) {
+  self->nextDirtyItem = value;
+}
+
+//  reads the data member QQuick3DObject **
+//      QQuick3DObjectPrivate::prevDirtyItem
+extern "C" Q_DECL_EXPORT
+QQuick3DObject **ritual_get_21QQuick3DObjectPrivate13prevDirtyItem(
+    QQuick3DObjectPrivate *self) {
+  return self->prevDirtyItem;
+}
+
+//  writes the data member QQuick3DObject **
+//      QQuick3DObjectPrivate::prevDirtyItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate13prevDirtyItem(
+    QQuick3DObjectPrivate *self,
+    QQuick3DObject **value) {
+  self->prevDirtyItem = value;
+}
+
+//  reads the data member int QQuick3DObjectPrivate::sceneRefCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DObjectPrivate13sceneRefCount(
+    QQuick3DObjectPrivate *self) {
+  return self->sceneRefCount;
+}
+
+//  writes the data member int QQuick3DObjectPrivate::sceneRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate13sceneRefCount(
+    QQuick3DObjectPrivate *self,
+    int value) {
+  self->sceneRefCount = value;
+}
+
+//  reads the data member QQuick3DObject * QQuick3DObjectPrivate::parentItem
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_get_21QQuick3DObjectPrivate10parentItem(
+    QQuick3DObjectPrivate *self) {
+  return self->parentItem;
+}
+
+//  writes the data member QQuick3DObject * QQuick3DObjectPrivate::parentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate10parentItem(
+    QQuick3DObjectPrivate *self,
+    QQuick3DObject *value) {
+  self->parentItem = value;
+}
+
+//  reads the data member QList<QQuick3DObject *>
+//      QQuick3DObjectPrivate::childItems
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DObject *> *ritual_get_21QQuick3DObjectPrivate10childItems(
+    QQuick3DObjectPrivate *self) {
+  return &self->childItems;
+}
+
+//  writes the data member QList<QQuick3DObject *>
+//      QQuick3DObjectPrivate::childItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate10childItems(
+    QQuick3DObjectPrivate *self,
+    const QList<QQuick3DObject *> *value) {
+  self->childItems = *value;
+}
+
+//  reads the data member QQuick3DObject *
+//      QQuick3DObjectPrivate::subFocusItem
+extern "C" Q_DECL_EXPORT
+QQuick3DObject *ritual_get_21QQuick3DObjectPrivate12subFocusItem(
+    QQuick3DObjectPrivate *self) {
+  return self->subFocusItem;
+}
+
+//  writes the data member QQuick3DObject *
+//      QQuick3DObjectPrivate::subFocusItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate12subFocusItem(
+    QQuick3DObjectPrivate *self,
+    QQuick3DObject *value) {
+  self->subFocusItem = value;
+}
+
+//  reads the data member QSSGRenderGraphObject *
+//      QQuick3DObjectPrivate::spatialNode
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject *ritual_get_21QQuick3DObjectPrivate11spatialNode(
+    QQuick3DObjectPrivate *self) {
+  return self->spatialNode;
+}
+
+//  writes the data member QSSGRenderGraphObject *
+//      QQuick3DObjectPrivate::spatialNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate11spatialNode(
+    QQuick3DObjectPrivate *self,
+    QSSGRenderGraphObject *value) {
+  self->spatialNode = value;
+}
+
+//  reads the data member Type QQuick3DObjectPrivate::type
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::Type ritual_get_21QQuick3DObjectPrivate4type(
+    QQuick3DObjectPrivate *self) {
+  return self->type;
+}
+
+//  writes the data member Type QQuick3DObjectPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate4type(
+    QQuick3DObjectPrivate *self,
+    QQuick3DObjectPrivate::Type value) {
+  self->type = value;
+}
+
+//  reads the data member FlagsT QQuick3DObjectPrivate::flags
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectPrivate::FlagsT ritual_get_21QQuick3DObjectPrivate5flags(
+    QQuick3DObjectPrivate *self) {
+  return self->flags;
+}
+
+//  writes the data member FlagsT QQuick3DObjectPrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate5flags(
+    QQuick3DObjectPrivate *self,
+    QQuick3DObjectPrivate::FlagsT value) {
+  self->flags = value;
+}
+
+//  reads the data member bool
+//      QQuick3DObjectPrivate::secondaryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DObjectPrivate24secondaryUpdateRequested(
+    QQuick3DObjectPrivate *self) {
+  return self->secondaryUpdateRequested;
+}
+
+//  writes the data member bool
+//      QQuick3DObjectPrivate::secondaryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate24secondaryUpdateRequested(
+    QQuick3DObjectPrivate *self,
+    bool value) {
+  self->secondaryUpdateRequested = value;
+}
+
+//  reads the data member bool QQuick3DObjectPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DObjectPrivate17componentComplete(
+    QQuick3DObjectPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member bool QQuick3DObjectPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate17componentComplete(
+    QQuick3DObjectPrivate *self,
+    bool value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member bool QQuick3DObjectPrivate::preSyncNeeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DObjectPrivate13preSyncNeeded(
+    QQuick3DObjectPrivate *self) {
+  return self->preSyncNeeded;
+}
+
+//  writes the data member bool QQuick3DObjectPrivate::preSyncNeeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate13preSyncNeeded(
+    QQuick3DObjectPrivate *self,
+    bool value) {
+  self->preSyncNeeded = value;
+}
+
+//  reads the data member bool QQuick3DObjectPrivate::culled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DObjectPrivate6culled(QQuick3DObjectPrivate *self) {
+  return self->culled;
+}
+
+//  writes the data member bool QQuick3DObjectPrivate::culled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate6culled(
+    QQuick3DObjectPrivate *self,
+    bool value) {
+  self->culled = value;
+}
+
+//  reads the data member bool QQuick3DObjectPrivate::sharedResource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DObjectPrivate14sharedResource(
+    QQuick3DObjectPrivate *self) {
+  return self->sharedResource;
+}
+
+//  writes the data member bool QQuick3DObjectPrivate::sharedResource
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate14sharedResource(
+    QQuick3DObjectPrivate *self,
+    bool value) {
+  self->sharedResource = value;
+}
+
+//  reads the data member QQuick3DItem2D *
+//      QQuick3DObjectPrivate::contentItem2d
+extern "C" Q_DECL_EXPORT
+QQuick3DItem2D *ritual_get_21QQuick3DObjectPrivate13contentItem2d(
+    QQuick3DObjectPrivate *self) {
+  return self->contentItem2d;
+}
+
+//  writes the data member QQuick3DItem2D *
+//      QQuick3DObjectPrivate::contentItem2d
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate13contentItem2d(
+    QQuick3DObjectPrivate *self,
+    QQuick3DItem2D *value) {
+  self->contentItem2d = value;
+}
+
+//  reads the data member int QQuick3DObjectPrivate::profilingId
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DObjectPrivate11profilingId(
+    QQuick3DObjectPrivate *self) {
+  return self->profilingId;
+}
+
+//  writes the data member int QQuick3DObjectPrivate::profilingId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DObjectPrivate11profilingId(
+    QQuick3DObjectPrivate *self,
+    int value) {
+  self->profilingId = value;
+}

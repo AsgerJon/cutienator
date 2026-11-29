@@ -305,3 +305,34 @@ QRgb ritual_ZN13TextureHelper29qt_gl_convertToGLFormatHelperEjj(
     GLenum texture_format) {
   return self->qt_gl_convertToGLFormatHelper(src_pixel, texture_format);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  TextureHelper::TextureHelper(const TextureHelper &other)
+extern "C" Q_DECL_EXPORT
+TextureHelper *ritual_ZN13TextureHelperC1ERKS_(const TextureHelper *other) {
+  return new TextureHelper(*other);
+}
+
+#if !QT_CONFIG(opengles2)
+//  reads the data member QOpenGLFunctions_2_1 *
+//      TextureHelper::m_openGlFunctions_2_1
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_2_1 *ritual_get_13TextureHelper21m_openGlFunctions_2_1(
+    TextureHelper *self) {
+  return self->m_openGlFunctions_2_1;
+}
+#endif  // !QT_CONFIG(opengles2)
+
+#if !QT_CONFIG(opengles2)
+//  writes the data member QOpenGLFunctions_2_1 *
+//      TextureHelper::m_openGlFunctions_2_1
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TextureHelper21m_openGlFunctions_2_1(
+    TextureHelper *self,
+    QOpenGLFunctions_2_1 *value) {
+  self->m_openGlFunctions_2_1 = value;
+}
+#endif  // !QT_CONFIG(opengles2)

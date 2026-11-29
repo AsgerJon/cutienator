@@ -21,6 +21,23 @@
     ],
     "ritual_ZN17QSvgAnimatedStyle10applyStyleEP8QPainterR15QSvgExtraStatesRK14QSvgStyleState": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_ZN17QSvgAnimatedStyleC1ERKS_": ["address", "address"],
+    "ritual_get_17QSvgAnimatedStyle16m_worldTransform": [
+      "address", "address"
+    ],
+    "ritual_set_17QSvgAnimatedStyle16m_worldTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgAnimatedStyle17m_transformToNode": [
+      "address", "address"
+    ],
+    "ritual_set_17QSvgAnimatedStyle17m_transformToNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSvgAnimatedStyle8m_static": ["address", "address"],
+    "ritual_set_17QSvgAnimatedStyle8m_static": [
+      "nothing", "address", "address"
     ]
   }
 }

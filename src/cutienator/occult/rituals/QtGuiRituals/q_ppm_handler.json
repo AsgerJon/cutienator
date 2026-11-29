@@ -29,6 +29,18 @@
     ],
     "ritual_own_ZNK11QPpmHandler14supportsOptionEN15QImageIOHandler11ImageOptionE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_get_11QPpmHandler5state": ["int", "address"],
+    "ritual_set_11QPpmHandler5state": ["nothing", "address", "int"],
+    "ritual_get_11QPpmHandler4type": ["char", "address"],
+    "ritual_set_11QPpmHandler4type": ["nothing", "address", "char"],
+    "ritual_get_11QPpmHandler5width": ["int", "address"],
+    "ritual_set_11QPpmHandler5width": ["nothing", "address", "int"],
+    "ritual_get_11QPpmHandler6height": ["int", "address"],
+    "ritual_set_11QPpmHandler6height": ["nothing", "address", "int"],
+    "ritual_get_11QPpmHandler3mcc": ["unsigned short", "address"],
+    "ritual_set_11QPpmHandler3mcc": ["nothing", "address", "unsigned short"],
+    "ritual_get_11QPpmHandler7subType": ["address", "address"],
+    "ritual_set_11QPpmHandler7subType": ["nothing", "address", "address"]
   }
 }

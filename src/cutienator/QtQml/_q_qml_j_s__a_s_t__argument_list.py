@@ -14,11 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ArgumentList(CuteMixin, metaclass=MetaCute):
@@ -32,7 +39,9 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ArgumentList that has a ritual and that
   Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'finish'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QQmlJS::AST::ArgumentList that Python can read are attributes, 3 in
+  all: 'next', 'commaToken', 'spreadToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +53,9 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
     cute class yet.
   - Qt's 'void QQmlJS::AST::ArgumentList::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ArgumentList::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -83,12 +95,60 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ArgumentList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  next = Field()
+  commaToken = Field()
+  spreadToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[ArgumentList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ArgumentList *
+    QQmlJS::AST::ArgumentList::next'.
+    """
+    #  reads the data member ArgumentList * QQmlJS::AST::ArgumentList::next
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST12ArgumentList4next')
+    return ArgumentList._cuteAt(address)
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArgumentList::commaToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::ArgumentList. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArgumentList::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArgumentList10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @spreadToken.GET
+  def _getSpreadToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArgumentList::spreadToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ArgumentList. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArgumentList::spreadToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ArgumentList11spreadToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -139,6 +199,52 @@ class ArgumentList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: ArgumentList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ArgumentList *
+    QQmlJS::AST::ArgumentList::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (ArgumentList, NoneType)):
+      raise TypeException('next', value, ArgumentList, NoneType)
+    #  writes the data member ArgumentList * QQmlJS::AST::ArgumentList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArgumentList4next', self._addressOf(value),
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArgumentList::commaToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArgumentList::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArgumentList10commaToken',
+        self._valueOf(value),
+    )
+
+  @spreadToken.SET
+  def _setSpreadToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArgumentList::spreadToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('spreadToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArgumentList::spreadToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ArgumentList11spreadToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

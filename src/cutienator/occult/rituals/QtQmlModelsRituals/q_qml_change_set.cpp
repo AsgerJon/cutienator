@@ -179,3 +179,68 @@ void ritual_ZN13QQmlChangeSet6changeEP5QListINS_6ChangeEE(
     QList<QQmlChangeSet::Change> *changes) {
   self->change(changes);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<Change> QQmlChangeSet::m_removes
+extern "C" Q_DECL_EXPORT
+QList<QQmlChangeSet::Change> *ritual_get_13QQmlChangeSet9m_removes(
+    QQmlChangeSet *self) {
+  return &self->m_removes;
+}
+
+//  writes the data member QList<Change> QQmlChangeSet::m_removes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlChangeSet9m_removes(
+    QQmlChangeSet *self,
+    const QList<QQmlChangeSet::Change> *value) {
+  self->m_removes = *value;
+}
+
+//  reads the data member QList<Change> QQmlChangeSet::m_inserts
+extern "C" Q_DECL_EXPORT
+QList<QQmlChangeSet::Change> *ritual_get_13QQmlChangeSet9m_inserts(
+    QQmlChangeSet *self) {
+  return &self->m_inserts;
+}
+
+//  writes the data member QList<Change> QQmlChangeSet::m_inserts
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlChangeSet9m_inserts(
+    QQmlChangeSet *self,
+    const QList<QQmlChangeSet::Change> *value) {
+  self->m_inserts = *value;
+}
+
+//  reads the data member QList<Change> QQmlChangeSet::m_changes
+extern "C" Q_DECL_EXPORT
+QList<QQmlChangeSet::Change> *ritual_get_13QQmlChangeSet9m_changes(
+    QQmlChangeSet *self) {
+  return &self->m_changes;
+}
+
+//  writes the data member QList<Change> QQmlChangeSet::m_changes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlChangeSet9m_changes(
+    QQmlChangeSet *self,
+    const QList<QQmlChangeSet::Change> *value) {
+  self->m_changes = *value;
+}
+
+//  reads the data member int QQmlChangeSet::m_difference
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QQmlChangeSet12m_difference(QQmlChangeSet *self) {
+  return self->m_difference;
+}
+
+//  writes the data member int QQmlChangeSet::m_difference
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlChangeSet12m_difference(
+    QQmlChangeSet *self,
+    int value) {
+  self->m_difference = value;
+}

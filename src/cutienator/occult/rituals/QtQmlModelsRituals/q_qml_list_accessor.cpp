@@ -364,3 +364,63 @@ QQmlListAccessor::Type ritual_ZNK16QQmlListAccessor4typeEv(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qmetacontainer.h>
+
+//  QQmlListAccessor::QQmlListAccessor(const QQmlListAccessor &other)
+extern "C" Q_DECL_EXPORT
+QQmlListAccessor *ritual_ZN16QQmlListAccessorC1ERKS_(
+    const QQmlListAccessor *other) {
+  return new QQmlListAccessor(*other);
+}
+
+//  reads the data member Type QQmlListAccessor::m_type
+extern "C" Q_DECL_EXPORT
+QQmlListAccessor::Type ritual_get_16QQmlListAccessor6m_type(
+    QQmlListAccessor *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QQmlListAccessor::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlListAccessor6m_type(
+    QQmlListAccessor *self,
+    QQmlListAccessor::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QMetaSequence QQmlListAccessor::m_metaSequence
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_get_16QQmlListAccessor14m_metaSequence(
+    QQmlListAccessor *self) {
+  return &self->m_metaSequence;
+}
+
+//  writes the data member QMetaSequence QQmlListAccessor::m_metaSequence
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlListAccessor14m_metaSequence(
+    QQmlListAccessor *self,
+    const QMetaSequence *value) {
+  self->m_metaSequence = *value;
+}
+
+//  reads the data member QVariant QQmlListAccessor::d
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_16QQmlListAccessor1d(QQmlListAccessor *self) {
+  return &self->d;
+}
+
+//  writes the data member QVariant QQmlListAccessor::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlListAccessor1d(
+    QQmlListAccessor *self,
+    const QVariant *value) {
+  self->d = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

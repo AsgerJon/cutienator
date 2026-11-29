@@ -545,3 +545,58 @@ void ritual_drop_QQuickLabsPlatformFileNameFilter__QSharedPointer_QFileDialogOpt
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member int QQuickLabsPlatformFileNameFilter::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QQuickLabsPlatformFileNameFilter7m_index(
+    QQuickLabsPlatformFileNameFilter *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQuickLabsPlatformFileNameFilter::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformFileNameFilter7m_index(
+    QQuickLabsPlatformFileNameFilter *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member QString QQuickLabsPlatformFileNameFilter::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QQuickLabsPlatformFileNameFilter6m_name(
+    QQuickLabsPlatformFileNameFilter *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickLabsPlatformFileNameFilter::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformFileNameFilter6m_name(
+    QQuickLabsPlatformFileNameFilter *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QStringList
+//      QQuickLabsPlatformFileNameFilter::m_extensions
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_32QQuickLabsPlatformFileNameFilter12m_extensions(
+    QQuickLabsPlatformFileNameFilter *self) {
+  return &self->m_extensions;
+}
+
+//  writes the data member QStringList
+//      QQuickLabsPlatformFileNameFilter::m_extensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickLabsPlatformFileNameFilter12m_extensions(
+    QQuickLabsPlatformFileNameFilter *self,
+    const QList<QString> *value) {
+  self->m_extensions = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

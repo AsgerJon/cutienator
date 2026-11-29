@@ -37,7 +37,7 @@ class Location(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CompiledData::Location that has a ritual and
   that Python can call so far, 6 names in all: '__lt__', '__eq__', '__ne__',
-  'set', 'line', 'column'. It can be made from Python, in 2 ways; see
+  'set', 'line', 'column'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -123,6 +123,18 @@ class Location(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Location:
+    """
+    Gives a new QV4::CompiledData::Location made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Location of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Location(self)
+
+  def __deepcopy__(self, memo: dict) -> Location:
+    """As '__copy__': C++ copies a QV4::CompiledData::Location whole."""
+    return Location(self)
 
   @overload(THIS)
   def __lt__(self, other: Location) -> bool:
@@ -256,6 +268,29 @@ class Location(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::Location::Location(quint32 l, quint32 c)
     self._noteCreation(Location, lambda: Rituals.call(
         'ritual_ZN3QV412CompiledData8LocationC1Ejj', l, c,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Location) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::Location::Location(const QV4::CompiledData::Location
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-location.html#Location
+
+    Parameters
+    ----------
+
+    other : Location
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Location,
+      which stays Python's own.
+    """
+    #  QV4::CompiledData::Location::Location(const
+    #      QV4::CompiledData::Location &other)
+    self._noteCreation(Location, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData8LocationC1ERKS1_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

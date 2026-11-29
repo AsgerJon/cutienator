@@ -11,6 +11,27 @@
     "ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1Ev": ["address"],
     "ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField15mainColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField15mainColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField14subColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField14subColorCustom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField20labelTextColorCustom": [
+      "bool", "address"
+    ],
+    "ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField20labelTextColorCustom": [
+      "nothing", "address", "bool"
     ]
   }
 }

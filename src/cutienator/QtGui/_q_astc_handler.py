@@ -21,6 +21,8 @@ from ..occult import Rituals
 from . import QTextureFileHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QByteArray
   from . import QTextureFileData
 else:
@@ -56,6 +58,12 @@ class QAstcHandler(QTextureFileHandler):
   - Qt's 'QAstcHandler::~QAstcHandler()': the destructor: Python removes its
     C++ QAstcHandler by it, and has no other use for it.
 
+  What has no ritual
+  ------------------
+
+  2 of the 6 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 leans on 'QAstcHandler.
+
   What to expect
   --------------
 
@@ -68,6 +76,9 @@ class QAstcHandler(QTextureFileHandler):
     is as in C++.
   - A function giving a QAstcHandler back gives a copy the ritual made for
     Python, in a new cute QAstcHandler.
+  - Each name of Qt's QAstcHandler that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,6 +179,25 @@ class QAstcHandler(QTextureFileHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'QAstcHandler::QAstcHandler()': the compiler refuses its ritual as
+      it would be written here: call to implicitly-deleted default
+      constructor of 'CuteQAstcHandler'.
+    - Qt's 'QAstcHandler::QAstcHandler(const QAstcHandler &other)': leans on
+      'QAstcHandler::read()', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QAstcHandler.__init__' has no cute function yet. Qt's "
+        "'QAstcHandler::QAstcHandler()': the compiler refuses its ritual as "
+        "it would be written here: call to implicitly-deleted default "
+        "constructor of 'CuteQAstcHandler'. Qt's "
+        "'QAstcHandler::QAstcHandler(const QAstcHandler &other)': leans on "
+        "'QAstcHandler::read()', which Qt's source does not mark for use "
+        "from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

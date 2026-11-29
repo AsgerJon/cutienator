@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -32,7 +33,7 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQuick3DExtensionHelpers yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +59,7 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 a template.
+  1 of the 9 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -119,6 +120,18 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DExtensionHelpers:
+    """
+    Gives a new QQuick3DExtensionHelpers made by Qt's copy constructor: a C++
+    QQuick3DExtensionHelpers of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuick3DExtensionHelpers(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DExtensionHelpers:
+    """As '__copy__': C++ copies a QQuick3DExtensionHelpers whole."""
+    return QQuick3DExtensionHelpers(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +149,29 @@ class QQuick3DExtensionHelpers(CuteMixin, metaclass=MetaCute):
     #  QQuick3DExtensionHelpers::QQuick3DExtensionHelpers()
     self._noteCreation(QQuick3DExtensionHelpers, lambda: Rituals.call(
         'ritual_ZN24QQuick3DExtensionHelpersC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DExtensionHelpers) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DExtensionHelpers::QQuick3DExtensionHelpers(const
+    QQuick3DExtensionHelpers &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dextensionhelpers.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DExtensionHelpers
+      Passed on as a value: Qt reads the C++ QQuick3DExtensionHelpers, which
+      stays Python's own.
+    """
+    #  QQuick3DExtensionHelpers::QQuick3DExtensionHelpers(const
+    #      QQuick3DExtensionHelpers &other)
+    self._noteCreation(QQuick3DExtensionHelpers, lambda: Rituals.call(
+        'ritual_ZN24QQuick3DExtensionHelpersC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

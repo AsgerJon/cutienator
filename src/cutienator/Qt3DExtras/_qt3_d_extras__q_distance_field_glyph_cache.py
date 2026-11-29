@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,8 +55,10 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DExtras::QDistanceFieldGlyphCache that has a
   ritual and that Python can call so far, 3 names in all: 'setRootNode',
-  'rootNode', 'fontKey'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'rootNode', 'fontKey'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's Qt3DExtras::QDistanceFieldGlyphCache
+  that Python can read are attributes, 1 in all: 'm_rootNode'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +70,7 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 11 functions Qt declares: 5 Qt's library has no name for it, and
+  6 of the 12 functions Qt declares: 5 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 the
   compiler refuses its ritual as it would be written here.
 
@@ -104,9 +110,11 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's Qt3DExtras::QDistanceFieldGlyphCache::Glyph yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's Qt3DExtras::QDistanceFieldGlyphCache::Glyph yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's Qt3DExtras::QDistanceFieldGlyphCache::Glyph that Python can read are
+    attributes, 3 in all: 'texture', 'glyphPathBoundingRect', 'texCoords';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -155,6 +163,15 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Qt3DExtras::QDistanceFieldGlyphCache::Glyph,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    texture = Field()
+    glyphPathBoundingRect = Field()
+    texCoords = Field()
 
     #  Virtual Variables
 
@@ -162,9 +179,113 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @texture.GET
+    def _getTexture(self) -> Optional[Qt3DRender.QAbstractTexture]:
+      """
+      Reads Qt's data member 'Qt3DRender::QAbstractTexture *
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texture'.
+      """
+      #  reads the data member Qt3DRender::QAbstractTexture *
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texture
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph7texture',
+      )
+      return Qt3DRender.QAbstractTexture._cuteAt(address)
+
+    @glyphPathBoundingRect.GET
+    def _getGlyphPathBoundingRect(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::glyphPathBoundingRect' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this Qt3DExtras::QDistanceFieldGlyphCache::Glyph. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::
+      #      glyphPathBoundingRect
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph21glyphPa'
+          'thBoundingRect',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @texCoords.GET
+    def _getTexCoords(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texCoords' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this Qt3DExtras::QDistanceFieldGlyphCache::Glyph. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texCoords
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph9texCoord'
+          's',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @texture.SET
+    def _setTexture(self, value: Qt3DRender.QAbstractTexture) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::QAbstractTexture *
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texture'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (Qt3DRender.QAbstractTexture, NoneType)):
+        raise TypeException(
+            'texture', value, Qt3DRender.QAbstractTexture, NoneType)
+      #  writes the data member Qt3DRender::QAbstractTexture *
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texture
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph7texture',
+          self._addressOf(value),
+      )
+
+    @glyphPathBoundingRect.SET
+    def _setGlyphPathBoundingRect(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::glyphPathBoundingRect'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('glyphPathBoundingRect', value, QRectF)
+      #  writes the data member QRectF
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::
+      #      glyphPathBoundingRect
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph21glyphPa'
+          'thBoundingRect',
+          self._valueOf(value),
+      )
+
+    @texCoords.SET
+    def _setTexCoords(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texCoords'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('texCoords', value, QRectF)
+      #  writes the data member QRectF
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph::texCoords
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache5Glyph9texCoord'
+          's',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,9 +295,65 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Glyph:
+      """
+      Gives a new Qt3DExtras::QDistanceFieldGlyphCache::Glyph made by Qt's
+      copy constructor: a C++ Qt3DExtras::QDistanceFieldGlyphCache::Glyph of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QDistanceFieldGlyphCache.Glyph(self)
+
+    def __deepcopy__(self, memo: dict) -> Glyph:
+      """As '__copy__': C++ copies a Qt3DExtras::QDistanceFieldGlyphCache::Glyph whole."""
+      return QDistanceFieldGlyphCache.Glyph(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DExtras::QDistanceFieldGlyphCache::Glyph::Glyph()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dextras-qdistancefieldglyphcache-glyph.html
+      """
+      #  Qt3DExtras::QDistanceFieldGlyphCache::Glyph::Glyph()
+      self._noteCreation(
+          QDistanceFieldGlyphCache.Glyph, lambda: Rituals.call(
+              'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QDistanceFieldGlyphCache.Glyph) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DExtras::QDistanceFieldGlyphCache::Glyph::Glyph(const
+      Qt3DExtras::QDistanceFieldGlyphCache::Glyph &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dextras-qdistancefieldglyphcache-glyph.html
+
+      Parameters
+      ----------
+
+      other : QDistanceFieldGlyphCache.Glyph
+        Passed on as a value: Qt reads the C++
+        Qt3DExtras::QDistanceFieldGlyphCache::Glyph, which stays Python's
+        own.
+      """
+      #  Qt3DExtras::QDistanceFieldGlyphCache::Glyph::Glyph(const
+      #      Qt3DExtras::QDistanceFieldGlyphCache::Glyph &other)
+      self._noteCreation(
+          QDistanceFieldGlyphCache.Glyph, lambda: Rituals.call(
+              'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache5GlyphC1ERKS1'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +374,19 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<Qt3DExtras::QDistanceFieldGlyphCache::Glyph>': the list of
+  #  Qt3DExtras::QDistanceFieldGlyphCache::Glyph, which 'QList[Glyph]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  Qt3DExtras::QDistanceFieldGlyphCache::Glyph.
+  QList.createKind(
+      Glyph, 'value',
+      make='ritual_list_make_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
+      add='ritual_list_add_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
+      size='ritual_list_size_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
+      at='ritual_list_at_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
+      drop='ritual_list_drop_Qt3DExtras__QDistanceFieldGlyphCache__Glyph',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,12 +441,31 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QDistanceFieldGlyphCache, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rootNode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.GET
+  def _getM_rootNode(self) -> Optional[Qt3DCore.QNode]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNode *
+    Qt3DExtras::QDistanceFieldGlyphCache::m_rootNode'.
+    """
+    #  reads the data member Qt3DCore::QNode *
+    #      Qt3DExtras::QDistanceFieldGlyphCache::m_rootNode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode',
+    )
+    return Qt3DCore.QNode._cuteAt(address)
 
   def rootNode(self) -> Optional[Qt3DCore.QNode]:
     """
@@ -283,6 +492,22 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.SET
+  def _setM_rootNode(self, value: Qt3DCore.QNode) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNode *
+    Qt3DExtras::QDistanceFieldGlyphCache::m_rootNode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QNode, NoneType)):
+      raise TypeException('m_rootNode', value, Qt3DCore.QNode, NoneType)
+    #  writes the data member Qt3DCore::QNode *
+    #      Qt3DExtras::QDistanceFieldGlyphCache::m_rootNode
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QNode'])
   @overload(NoneType)
@@ -318,6 +543,18 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDistanceFieldGlyphCache:
+    """
+    Gives a new Qt3DExtras::QDistanceFieldGlyphCache made by Qt's copy
+    constructor: a C++ Qt3DExtras::QDistanceFieldGlyphCache of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QDistanceFieldGlyphCache(self)
+
+  def __deepcopy__(self, memo: dict) -> QDistanceFieldGlyphCache:
+    """As '__copy__': C++ copies a Qt3DExtras::QDistanceFieldGlyphCache whole."""
+    return QDistanceFieldGlyphCache(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,6 +572,31 @@ class QDistanceFieldGlyphCache(CuteMixin, metaclass=MetaCute):
     #  Qt3DExtras::QDistanceFieldGlyphCache::QDistanceFieldGlyphCache()
     self._noteCreation(QDistanceFieldGlyphCache, lambda: Rituals.call(
         'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDistanceFieldGlyphCache) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::QDistanceFieldGlyphCache::QDistanceFieldGlyphCache(const
+    Qt3DExtras::QDistanceFieldGlyphCache &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-qdistancefieldglyphcache.html
+
+    Parameters
+    ----------
+
+    other : QDistanceFieldGlyphCache
+      Passed on as a value: Qt reads the C++
+      Qt3DExtras::QDistanceFieldGlyphCache, which stays Python's own.
+    """
+    #  Qt3DExtras::QDistanceFieldGlyphCache::QDistanceFieldGlyphCache(const
+    #      Qt3DExtras::QDistanceFieldGlyphCache &other)
+    self._noteCreation(QDistanceFieldGlyphCache, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

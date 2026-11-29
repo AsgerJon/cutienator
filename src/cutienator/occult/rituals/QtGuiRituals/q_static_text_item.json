@@ -14,6 +14,27 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK15QStaticTextItem10fontEngineEv": ["address", "address"],
-    "ritual_ZN15QStaticTextItemD1Ev": ["nothing", "address"]
+    "ritual_ZN15QStaticTextItemD1Ev": ["nothing", "address"],
+    "ritual_ZN15QStaticTextItemC1ERKS_": ["address", "address"],
+    "ritual_get_15QStaticTextItem9numGlyphs": ["int", "address"],
+    "ritual_set_15QStaticTextItem9numGlyphs": ["nothing", "address", "int"],
+    "ritual_get_15QStaticTextItem4font": ["address", "address"],
+    "ritual_set_15QStaticTextItem4font": ["nothing", "address", "address"],
+    "ritual_get_15QStaticTextItem5color": ["address", "address"],
+    "ritual_set_15QStaticTextItem5color": ["nothing", "address", "address"],
+    "ritual_get_15QStaticTextItem23useBackendOptimizations": [
+      "char", "address"
+    ],
+    "ritual_set_15QStaticTextItem23useBackendOptimizations": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_15QStaticTextItem19userDataNeedsUpdate": ["char", "address"],
+    "ritual_set_15QStaticTextItem19userDataNeedsUpdate": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_15QStaticTextItem11usesRawFont": ["char", "address"],
+    "ritual_set_15QStaticTextItem11usesRawFont": [
+      "nothing", "address", "char"
+    ]
   }
 }

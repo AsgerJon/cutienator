@@ -502,3 +502,107 @@ bool ritual_take_QQuickBorderImagePrivate(
     void *call) {
   return static_cast<CuteQQuickBorderImagePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl QQuickBorderImagePrivate::sciurl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_24QQuickBorderImagePrivate6sciurl(
+    QQuickBorderImagePrivate *self) {
+  return &self->sciurl;
+}
+
+//  writes the data member QUrl QQuickBorderImagePrivate::sciurl
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBorderImagePrivate6sciurl(
+    QQuickBorderImagePrivate *self,
+    const QUrl *value) {
+  self->sciurl = *value;
+}
+
+//  reads the data member QQuickScaleGrid * QQuickBorderImagePrivate::border
+extern "C" Q_DECL_EXPORT
+QQuickScaleGrid *ritual_get_24QQuickBorderImagePrivate6border(
+    QQuickBorderImagePrivate *self) {
+  return self->border;
+}
+
+//  writes the data member QQuickScaleGrid * QQuickBorderImagePrivate::border
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBorderImagePrivate6border(
+    QQuickBorderImagePrivate *self,
+    QQuickScaleGrid *value) {
+  self->border = value;
+}
+
+//  reads the data member QQuickBorderImage::TileMode
+//      QQuickBorderImagePrivate::horizontalTileMode
+extern "C" Q_DECL_EXPORT
+QQuickBorderImage::TileMode ritual_get_24QQuickBorderImagePrivate18horizontalTileMode(
+    QQuickBorderImagePrivate *self) {
+  return self->horizontalTileMode;
+}
+
+//  writes the data member QQuickBorderImage::TileMode
+//      QQuickBorderImagePrivate::horizontalTileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBorderImagePrivate18horizontalTileMode(
+    QQuickBorderImagePrivate *self,
+    QQuickBorderImage::TileMode value) {
+  self->horizontalTileMode = value;
+}
+
+//  reads the data member QQuickBorderImage::TileMode
+//      QQuickBorderImagePrivate::verticalTileMode
+extern "C" Q_DECL_EXPORT
+QQuickBorderImage::TileMode ritual_get_24QQuickBorderImagePrivate16verticalTileMode(
+    QQuickBorderImagePrivate *self) {
+  return self->verticalTileMode;
+}
+
+//  writes the data member QQuickBorderImage::TileMode
+//      QQuickBorderImagePrivate::verticalTileMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBorderImagePrivate16verticalTileMode(
+    QQuickBorderImagePrivate *self,
+    QQuickBorderImage::TileMode value) {
+  self->verticalTileMode = value;
+}
+
+//  reads the data member bool QQuickBorderImagePrivate::pixmapChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickBorderImagePrivate13pixmapChanged(
+    QQuickBorderImagePrivate *self) {
+  return self->pixmapChanged;
+}
+
+//  writes the data member bool QQuickBorderImagePrivate::pixmapChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBorderImagePrivate13pixmapChanged(
+    QQuickBorderImagePrivate *self,
+    bool value) {
+  self->pixmapChanged = value;
+}
+
+#if QT_CONFIG(qml_network)
+//  reads the data member QNetworkReply * QQuickBorderImagePrivate::sciReply
+extern "C" Q_DECL_EXPORT
+QNetworkReply *ritual_get_24QQuickBorderImagePrivate8sciReply(
+    QQuickBorderImagePrivate *self) {
+  return self->sciReply;
+}
+#endif  // QT_CONFIG(qml_network)
+
+#if QT_CONFIG(qml_network)
+//  writes the data member QNetworkReply * QQuickBorderImagePrivate::sciReply
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickBorderImagePrivate8sciReply(
+    QQuickBorderImagePrivate *self,
+    QNetworkReply *value) {
+  self->sciReply = value;
+}
+#endif  // QT_CONFIG(qml_network)

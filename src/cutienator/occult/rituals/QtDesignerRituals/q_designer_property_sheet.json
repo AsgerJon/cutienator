@@ -222,6 +222,10 @@
     ],
     "ritual_own_ZNK22QDesignerPropertySheet9isEnabledEi": [
       "bool", "address", "int"
+    ],
+    "ritual_get_22QDesignerPropertySheet1d": ["address", "address"],
+    "ritual_set_22QDesignerPropertySheet1d": [
+      "nothing", "address", "address"
     ]
   }
 }

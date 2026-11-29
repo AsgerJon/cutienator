@@ -24,6 +24,16 @@
     "ritual_take_QFutureCallOutEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QFutureCallOutEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK19QFutureCallOutEvent5cloneEv": ["address", "address"],
+    "ritual_get_19QFutureCallOutEvent11callOutType": ["int", "address"],
+    "ritual_set_19QFutureCallOutEvent11callOutType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QFutureCallOutEvent6index1": ["int", "address"],
+    "ritual_set_19QFutureCallOutEvent6index1": ["nothing", "address", "int"],
+    "ritual_get_19QFutureCallOutEvent6index2": ["int", "address"],
+    "ritual_set_19QFutureCallOutEvent6index2": ["nothing", "address", "int"],
+    "ritual_get_19QFutureCallOutEvent4text": ["text", "address"],
+    "ritual_set_19QFutureCallOutEvent4text": ["nothing", "address", "text"]
   }
 }

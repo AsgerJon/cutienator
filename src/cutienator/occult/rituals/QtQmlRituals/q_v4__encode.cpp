@@ -104,3 +104,25 @@ QV4::Encode *ritual_ZN3QV46EncodeC2INS_4Heap6StringEEEPT_(
     QV4::Heap::String *o) {
   return new QV4::Encode(o);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Encode::Encode(const QV4::Encode &other)
+extern "C" Q_DECL_EXPORT
+QV4::Encode *ritual_ZN3QV46EncodeC1ERKS0_(const QV4::Encode *other) {
+  return new QV4::Encode(*other);
+}
+
+//  reads the data member quint64 QV4::Encode::val
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_3QV46Encode3val(QV4::Encode *self) {
+  return self->val;
+}
+
+//  writes the data member quint64 QV4::Encode::val
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Encode3val(QV4::Encode *self, quint64 value) {
+  self->val = value;
+}

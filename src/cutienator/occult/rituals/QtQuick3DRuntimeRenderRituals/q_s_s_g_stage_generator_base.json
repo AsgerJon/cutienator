@@ -126,6 +126,55 @@
     ],
     "ritual_own_ZN22QSSGStageGeneratorBase20addShaderOutgoingMapEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QSSGStageGeneratorBaseC1ERKS_": ["address", "address"],
+    "ritual_get_22QSSGStageGeneratorBase10m_outgoing": ["address", "address"],
+    "ritual_set_22QSSGStageGeneratorBase10m_outgoing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase14m_flatOutgoing": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase14m_flatOutgoing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase10m_prefixes": ["address", "address"],
+    "ritual_set_22QSSGStageGeneratorBase10m_prefixes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase13m_codeBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase13m_codeBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase14m_finalBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase14m_finalBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase7m_stage": ["int", "address"],
+    "ritual_set_22QSSGStageGeneratorBase7m_stage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase15m_enabledStages": [
+      "int", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase15m_enabledStages": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase16m_addedFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase16m_addedFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGStageGeneratorBase14m_mergeContext": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGStageGeneratorBase14m_mergeContext": [
+      "nothing", "address", "address"
     ]
   }
 }

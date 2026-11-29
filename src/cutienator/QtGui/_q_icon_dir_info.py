@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -34,8 +37,10 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QIconDirInfo yet. It can be made from Python, in 1 way;
-  see '__init__'.
+  No function of Qt's QIconDirInfo yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QIconDirInfo that Python can
+  read are attributes, 8 in all: 'path', 'size', 'maxSize', 'minSize',
+  'threshold', 'scale', 'type', 'context'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +111,19 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIconDirInfo, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  path = Field()
+  size = Field()
+  maxSize = Field()
+  minSize = Field()
+  threshold = Field()
+  scale = Field()
+  type = Field()
+  context = Field()
 
   #  Virtual Variables
 
@@ -113,9 +131,165 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @path.GET
+  def _getPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QIconDirInfo::path'.
+    """
+    #  reads the data member QString QIconDirInfo::path
+    return self.uglySide.call('ritual_get_12QIconDirInfo4path')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'short QIconDirInfo::size'.
+    """
+    #  reads the data member short QIconDirInfo::size
+    return self.uglySide.call('ritual_get_12QIconDirInfo4size')
+
+  @maxSize.GET
+  def _getMaxSize(self) -> int:
+    """
+    Reads Qt's data member 'short QIconDirInfo::maxSize'.
+    """
+    #  reads the data member short QIconDirInfo::maxSize
+    return self.uglySide.call('ritual_get_12QIconDirInfo7maxSize')
+
+  @minSize.GET
+  def _getMinSize(self) -> int:
+    """
+    Reads Qt's data member 'short QIconDirInfo::minSize'.
+    """
+    #  reads the data member short QIconDirInfo::minSize
+    return self.uglySide.call('ritual_get_12QIconDirInfo7minSize')
+
+  @threshold.GET
+  def _getThreshold(self) -> int:
+    """
+    Reads Qt's data member 'short QIconDirInfo::threshold'.
+    """
+    #  reads the data member short QIconDirInfo::threshold
+    return self.uglySide.call('ritual_get_12QIconDirInfo9threshold')
+
+  @scale.GET
+  def _getScale(self) -> int:
+    """
+    Reads Qt's data member 'short QIconDirInfo::scale'.
+    """
+    #  reads the data member short QIconDirInfo::scale
+    return self.uglySide.call('ritual_get_12QIconDirInfo5scale')
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QIconDirInfo::Type QIconDirInfo::type'.
+    """
+    #  reads the data member Type QIconDirInfo::type
+    return QIconDirInfo.Type(self.uglySide.call(
+        'ritual_get_12QIconDirInfo4type',
+    ))
+
+  @context.GET
+  def _getContext(self) -> Context:
+    """
+    Reads Qt's data member 'QIconDirInfo::Context QIconDirInfo::context'.
+    """
+    #  reads the data member Context QIconDirInfo::context
+    return QIconDirInfo.Context(self.uglySide.call(
+        'ritual_get_12QIconDirInfo7context',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @path.SET
+  def _setPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QIconDirInfo::path'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('path', value, str)
+    #  writes the data member QString QIconDirInfo::path
+    self.uglySide.call('ritual_set_12QIconDirInfo4path', value)
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QIconDirInfo::size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member short QIconDirInfo::size
+    self.uglySide.call('ritual_set_12QIconDirInfo4size', value)
+
+  @maxSize.SET
+  def _setMaxSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QIconDirInfo::maxSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxSize', value, int)
+    #  writes the data member short QIconDirInfo::maxSize
+    self.uglySide.call('ritual_set_12QIconDirInfo7maxSize', value)
+
+  @minSize.SET
+  def _setMinSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QIconDirInfo::minSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minSize', value, int)
+    #  writes the data member short QIconDirInfo::minSize
+    self.uglySide.call('ritual_set_12QIconDirInfo7minSize', value)
+
+  @threshold.SET
+  def _setThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QIconDirInfo::threshold'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('threshold', value, int)
+    #  writes the data member short QIconDirInfo::threshold
+    self.uglySide.call('ritual_set_12QIconDirInfo9threshold', value)
+
+  @scale.SET
+  def _setScale(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QIconDirInfo::scale'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scale', value, int)
+    #  writes the data member short QIconDirInfo::scale
+    self.uglySide.call('ritual_set_12QIconDirInfo5scale', value)
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QIconDirInfo::Type QIconDirInfo::type'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIconDirInfo.Type):
+      raise TypeException('type', value, QIconDirInfo.Type)
+    #  writes the data member Type QIconDirInfo::type
+    self.uglySide.call('ritual_set_12QIconDirInfo4type', value.value)
+
+  @context.SET
+  def _setContext(self, value: Context) -> None:
+    """
+    Writes Qt's data member 'QIconDirInfo::Context QIconDirInfo::context'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIconDirInfo.Context):
+      raise TypeException('context', value, QIconDirInfo.Context)
+    #  writes the data member Context QIconDirInfo::context
+    self.uglySide.call('ritual_set_12QIconDirInfo7context', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +298,17 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QIconDirInfo:
+    """
+    Gives a new QIconDirInfo made by Qt's copy constructor: a C++
+    QIconDirInfo of its own, which Python owns, holding what this one holds.
+    """
+    return QIconDirInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QIconDirInfo:
+    """As '__copy__': C++ copies a QIconDirInfo whole."""
+    return QIconDirInfo(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +333,26 @@ class QIconDirInfo(CuteMixin, metaclass=MetaCute):
     #  QIconDirInfo::QIconDirInfo(const QString &_path)
     self._noteCreation(QIconDirInfo, lambda: Rituals.call(
         'ritual_ZN12QIconDirInfoC1ERK7QString', _path,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QIconDirInfo) -> None:
+    """
+    Notes what was given, for Qt's 'QIconDirInfo::QIconDirInfo(const
+    QIconDirInfo &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qicondirinfo.html#QIconDirInfo
+
+    Parameters
+    ----------
+
+    other : QIconDirInfo
+      Passed on as a value: Qt reads the C++ QIconDirInfo, which stays
+      Python's own.
+    """
+    #  QIconDirInfo::QIconDirInfo(const QIconDirInfo &other)
+    self._noteCreation(QIconDirInfo, lambda: Rituals.call(
+        'ritual_ZN12QIconDirInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

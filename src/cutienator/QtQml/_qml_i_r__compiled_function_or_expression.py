@@ -15,10 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
@@ -35,7 +46,9 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QmlIR::CompiledFunctionOrExpression yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QmlIR::CompiledFunctionOrExpression that Python can read are attributes, 2
+  in all: 'nameIndex', 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,6 +57,12 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     'QmlIR::CompiledFunctionOrExpression::~CompiledFunctionOrExpression()':
     the destructor: Python removes its C++
     QmlIR::CompiledFunctionOrExpression by it, and has no other use for it.
+  - Qt's 'reads the data member QQmlJS::AST::Node *
+    QmlIR::CompiledFunctionOrExpression::parentNode': gives
+    'QQmlJS::AST::Node', which has no cute class yet.
+  - Qt's 'reads the data member QQmlJS::AST::Node *
+    QmlIR::CompiledFunctionOrExpression::node': gives 'QQmlJS::AST::Node',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -82,6 +101,13 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::CompiledFunctionOrExpression, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  nameIndex = Field()
+  next = Field()
 
   #  Virtual Variables
 
@@ -89,9 +115,66 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nameIndex.GET
+  def _getNameIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QmlIR::CompiledFunctionOrExpression::nameIndex'.
+    """
+    #  reads the data member quint32
+    #      QmlIR::CompiledFunctionOrExpression::nameIndex
+    return self.uglySide.call(
+        'ritual_get_5QmlIR28CompiledFunctionOrExpression9nameIndex',
+    )
+
+  @next.GET
+  def _getNext(self) -> Optional[CompiledFunctionOrExpression]:
+    """
+    Reads Qt's data member 'QmlIR::CompiledFunctionOrExpression *
+    QmlIR::CompiledFunctionOrExpression::next'.
+    """
+    #  reads the data member CompiledFunctionOrExpression *
+    #      QmlIR::CompiledFunctionOrExpression::next
+    address = self.uglySide.call(
+        'ritual_get_5QmlIR28CompiledFunctionOrExpression4next',
+    )
+    return CompiledFunctionOrExpression._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nameIndex.SET
+  def _setNameIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QmlIR::CompiledFunctionOrExpression::nameIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nameIndex', value, int)
+    #  writes the data member quint32
+    #      QmlIR::CompiledFunctionOrExpression::nameIndex
+    self.uglySide.call(
+        'ritual_set_5QmlIR28CompiledFunctionOrExpression9nameIndex', value,
+    )
+
+  @next.SET
+  def _setNext(self, value: CompiledFunctionOrExpression) -> None:
+    """
+    Writes Qt's data member 'QmlIR::CompiledFunctionOrExpression *
+    QmlIR::CompiledFunctionOrExpression::next'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (CompiledFunctionOrExpression, NoneType)):
+      raise TypeException(
+          'next', value, CompiledFunctionOrExpression, NoneType)
+    #  writes the data member CompiledFunctionOrExpression *
+    #      QmlIR::CompiledFunctionOrExpression::next
+    self.uglySide.call(
+        'ritual_set_5QmlIR28CompiledFunctionOrExpression4next',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +183,18 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> CompiledFunctionOrExpression:
+    """
+    Gives a new QmlIR::CompiledFunctionOrExpression made by Qt's copy
+    constructor: a C++ QmlIR::CompiledFunctionOrExpression of its own, which
+    Python owns, holding what this one holds.
+    """
+    return CompiledFunctionOrExpression(self)
+
+  def __deepcopy__(self, memo: dict) -> CompiledFunctionOrExpression:
+    """As '__copy__': C++ copies a QmlIR::CompiledFunctionOrExpression whole."""
+    return CompiledFunctionOrExpression(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +213,31 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
     #  QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression()
     self._noteCreation(CompiledFunctionOrExpression, lambda: Rituals.call(
         'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CompiledFunctionOrExpression) -> None:
+    """
+    Notes what was given, for Qt's
+    'QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression(const
+    QmlIR::CompiledFunctionOrExpression &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmlir-compiledfunctionorexpression.html
+
+    Parameters
+    ----------
+
+    other : CompiledFunctionOrExpression
+      Passed on as a value: Qt reads the C++
+      QmlIR::CompiledFunctionOrExpression, which stays Python's own.
+    """
+    #  QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression(
+    #      const QmlIR::CompiledFunctionOrExpression &other)
+    self._noteCreation(CompiledFunctionOrExpression, lambda: Rituals.call(
+        'ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,3 +259,18 @@ class CompiledFunctionOrExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QmlIR::CompiledFunctionOrExpression>': the list of
+#  QmlIR::CompiledFunctionOrExpression, which
+#  'QList[CompiledFunctionOrExpression]' gives. It is made here, so that
+#  there is one as soon as there can be a
+#  QmlIR::CompiledFunctionOrExpression.
+QList.createKind(
+    CompiledFunctionOrExpression, 'value',
+    make='ritual_list_make_QmlIR__CompiledFunctionOrExpression',
+    add='ritual_list_add_QmlIR__CompiledFunctionOrExpression',
+    size='ritual_list_size_QmlIR__CompiledFunctionOrExpression',
+    at='ritual_list_at_QmlIR__CompiledFunctionOrExpression',
+    drop='ritual_list_drop_QmlIR__CompiledFunctionOrExpression',
+)

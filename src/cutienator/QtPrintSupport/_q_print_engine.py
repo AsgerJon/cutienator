@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtGui import QPaintDevice
 from . import QPrinter
 
@@ -35,8 +36,8 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPrintEngine that has a ritual and that Python can
   call so far, 6 names in all: 'setProperty', 'property', 'newPage', 'abort',
-  'metric', 'printerState'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'metric', 'printerState'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -291,6 +292,19 @@ class QPrintEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPrintEngine::QPrintEngine()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qprintengine.html#QPrintEngine
+    """
+    #  QPrintEngine::QPrintEngine()
+    self._noteCreation(QPrintEngine, lambda: Rituals.call(
+        'ritual_ZN12QPrintEngineC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

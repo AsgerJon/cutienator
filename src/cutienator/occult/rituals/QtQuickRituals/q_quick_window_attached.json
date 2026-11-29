@@ -53,6 +53,14 @@
     ],
     "ritual_ZN20QQuickWindowAttached12windowChangeEP12QQuickWindow": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickWindowAttached8m_window": ["address", "address"],
+    "ritual_set_20QQuickWindowAttached8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickWindowAttached10m_attachee": ["address", "address"],
+    "ritual_set_20QQuickWindowAttached10m_attachee": [
+      "nothing", "address", "address"
     ]
   }
 }

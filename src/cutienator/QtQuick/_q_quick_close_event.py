@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QQuickCloseEvent(QObject):
 
   Every function of Qt's QQuickCloseEvent that has a ritual and that Python
   can call so far, 4 names in all: 'metaObject', 'tr', 'isAccepted',
-  'setAccepted'. It can be made from Python, in 1 way; see '__init__'.
+  'setAccepted'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickCloseEvent that Python can read are attributes,
+  1 in all: '_accepted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +140,26 @@ class QQuickCloseEvent(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickCloseEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_accepted.GET
+  def _getAccepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickCloseEvent::_accepted'.
+    """
+    #  reads the data member bool QQuickCloseEvent::_accepted
+    return self.uglySide.call('ritual_get_16QQuickCloseEvent9_accepted')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -166,6 +184,17 @@ class QQuickCloseEvent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_accepted.SET
+  def _setAccepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickCloseEvent::_accepted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_accepted', value, bool)
+    #  writes the data member bool QQuickCloseEvent::_accepted
+    self.uglySide.call('ritual_set_16QQuickCloseEvent9_accepted', value)
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

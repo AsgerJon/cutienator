@@ -654,3 +654,133 @@ bool ritual_take_CameraHelper(
     void *call) {
   return static_cast<CuteCameraHelper *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D CameraHelper::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_12CameraHelper10m_position(CameraHelper *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D CameraHelper::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper10m_position(
+    CameraHelper *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D CameraHelper::m_target
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_12CameraHelper8m_target(CameraHelper *self) {
+  return &self->m_target;
+}
+
+//  writes the data member QVector3D CameraHelper::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper8m_target(
+    CameraHelper *self,
+    const QVector3D *value) {
+  self->m_target = *value;
+}
+
+//  reads the data member QVector3D CameraHelper::m_up
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_12CameraHelper4m_up(CameraHelper *self) {
+  return &self->m_up;
+}
+
+//  writes the data member QVector3D CameraHelper::m_up
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper4m_up(
+    CameraHelper *self,
+    const QVector3D *value) {
+  self->m_up = *value;
+}
+
+//  reads the data member QPoint CameraHelper::m_previousMousePos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_12CameraHelper18m_previousMousePos(CameraHelper *self) {
+  return &self->m_previousMousePos;
+}
+
+//  writes the data member QPoint CameraHelper::m_previousMousePos
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper18m_previousMousePos(
+    CameraHelper *self,
+    const QPoint *value) {
+  self->m_previousMousePos = *value;
+}
+
+//  reads the data member GLfloat CameraHelper::m_xRotation
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12CameraHelper11m_xRotation(CameraHelper *self) {
+  return self->m_xRotation;
+}
+
+//  writes the data member GLfloat CameraHelper::m_xRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper11m_xRotation(
+    CameraHelper *self,
+    GLfloat value) {
+  self->m_xRotation = value;
+}
+
+//  reads the data member GLfloat CameraHelper::m_yRotation
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12CameraHelper11m_yRotation(CameraHelper *self) {
+  return self->m_yRotation;
+}
+
+//  writes the data member GLfloat CameraHelper::m_yRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper11m_yRotation(
+    CameraHelper *self,
+    GLfloat value) {
+  self->m_yRotation = value;
+}
+
+//  reads the data member GLfloat CameraHelper::m_defaultXRotation
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12CameraHelper18m_defaultXRotation(CameraHelper *self) {
+  return self->m_defaultXRotation;
+}
+
+//  writes the data member GLfloat CameraHelper::m_defaultXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper18m_defaultXRotation(
+    CameraHelper *self,
+    GLfloat value) {
+  self->m_defaultXRotation = value;
+}
+
+//  reads the data member GLfloat CameraHelper::m_defaultYRotation
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12CameraHelper18m_defaultYRotation(CameraHelper *self) {
+  return self->m_defaultYRotation;
+}
+
+//  writes the data member GLfloat CameraHelper::m_defaultYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper18m_defaultYRotation(
+    CameraHelper *self,
+    GLfloat value) {
+  self->m_defaultYRotation = value;
+}
+
+//  reads the data member GLfloat CameraHelper::m_rotationSpeed
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_12CameraHelper15m_rotationSpeed(CameraHelper *self) {
+  return self->m_rotationSpeed;
+}
+
+//  writes the data member GLfloat CameraHelper::m_rotationSpeed
+extern "C" Q_DECL_EXPORT
+void ritual_set_12CameraHelper15m_rotationSpeed(
+    CameraHelper *self,
+    GLfloat value) {
+  self->m_rotationSpeed = value;
+}

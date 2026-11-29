@@ -887,3 +887,348 @@ void ritual_drop_QDeclarativePlace__QQmlListProperty_QDeclarativeCategory(
     QQmlListProperty<QDeclarativeCategory> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativecategory_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QDeclarativeCategory *>
+//      QDeclarativePlace::m_categories
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeCategory *> *ritual_get_17QDeclarativePlace12m_categories(
+    QDeclarativePlace *self) {
+  return &self->m_categories;
+}
+
+//  writes the data member QList<QDeclarativeCategory *>
+//      QDeclarativePlace::m_categories
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace12m_categories(
+    QDeclarativePlace *self,
+    const QList<QDeclarativeCategory *> *value) {
+  self->m_categories = *value;
+}
+
+//  reads the data member QDeclarativeGeoLocation *
+//      QDeclarativePlace::m_location
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoLocation *ritual_get_17QDeclarativePlace10m_location(
+    QDeclarativePlace *self) {
+  return self->m_location;
+}
+
+//  writes the data member QDeclarativeGeoLocation *
+//      QDeclarativePlace::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace10m_location(
+    QDeclarativePlace *self,
+    QDeclarativeGeoLocation *value) {
+  self->m_location = value;
+}
+
+//  reads the data member QDeclarativePlaceReviewModel *
+//      QDeclarativePlace::m_reviewModel
+extern "C" Q_DECL_EXPORT
+QDeclarativePlaceReviewModel *ritual_get_17QDeclarativePlace13m_reviewModel(
+    QDeclarativePlace *self) {
+  return self->m_reviewModel;
+}
+
+//  writes the data member QDeclarativePlaceReviewModel *
+//      QDeclarativePlace::m_reviewModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace13m_reviewModel(
+    QDeclarativePlace *self,
+    QDeclarativePlaceReviewModel *value) {
+  self->m_reviewModel = value;
+}
+
+//  reads the data member QDeclarativePlaceImageModel *
+//      QDeclarativePlace::m_imageModel
+extern "C" Q_DECL_EXPORT
+QDeclarativePlaceImageModel *ritual_get_17QDeclarativePlace12m_imageModel(
+    QDeclarativePlace *self) {
+  return self->m_imageModel;
+}
+
+//  writes the data member QDeclarativePlaceImageModel *
+//      QDeclarativePlace::m_imageModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace12m_imageModel(
+    QDeclarativePlace *self,
+    QDeclarativePlaceImageModel *value) {
+  self->m_imageModel = value;
+}
+
+//  reads the data member QDeclarativePlaceEditorialModel *
+//      QDeclarativePlace::m_editorialModel
+extern "C" Q_DECL_EXPORT
+QDeclarativePlaceEditorialModel *ritual_get_17QDeclarativePlace16m_editorialModel(
+    QDeclarativePlace *self) {
+  return self->m_editorialModel;
+}
+
+//  writes the data member QDeclarativePlaceEditorialModel *
+//      QDeclarativePlace::m_editorialModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace16m_editorialModel(
+    QDeclarativePlace *self,
+    QDeclarativePlaceEditorialModel *value) {
+  self->m_editorialModel = value;
+}
+
+//  reads the data member QQmlPropertyMap *
+//      QDeclarativePlace::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+QQmlPropertyMap *ritual_get_17QDeclarativePlace20m_extendedAttributes(
+    QDeclarativePlace *self) {
+  return self->m_extendedAttributes;
+}
+
+//  writes the data member QQmlPropertyMap *
+//      QDeclarativePlace::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace20m_extendedAttributes(
+    QDeclarativePlace *self,
+    QQmlPropertyMap *value) {
+  self->m_extendedAttributes = value;
+}
+
+//  reads the data member QDeclarativeContactDetails *
+//      QDeclarativePlace::m_contactDetails
+extern "C" Q_DECL_EXPORT
+QDeclarativeContactDetails *ritual_get_17QDeclarativePlace16m_contactDetails(
+    QDeclarativePlace *self) {
+  return self->m_contactDetails;
+}
+
+//  writes the data member QDeclarativeContactDetails *
+//      QDeclarativePlace::m_contactDetails
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace16m_contactDetails(
+    QDeclarativePlace *self,
+    QDeclarativeContactDetails *value) {
+  self->m_contactDetails = value;
+}
+
+//  reads the data member QPlace QDeclarativePlace::m_src
+extern "C" Q_DECL_EXPORT
+QPlace *ritual_get_17QDeclarativePlace5m_src(QDeclarativePlace *self) {
+  return &self->m_src;
+}
+
+//  writes the data member QPlace QDeclarativePlace::m_src
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace5m_src(
+    QDeclarativePlace *self,
+    const QPlace *value) {
+  self->m_src = *value;
+}
+
+//  reads the data member QPlaceReply * QDeclarativePlace::m_reply
+extern "C" Q_DECL_EXPORT
+QPlaceReply *ritual_get_17QDeclarativePlace7m_reply(
+    QDeclarativePlace *self) {
+  return self->m_reply;
+}
+
+//  writes the data member QPlaceReply * QDeclarativePlace::m_reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace7m_reply(
+    QDeclarativePlace *self,
+    QPlaceReply *value) {
+  self->m_reply = value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativePlace::m_plugin
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_17QDeclarativePlace8m_plugin(
+    QDeclarativePlace *self) {
+  return self->m_plugin;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativePlace::m_plugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace8m_plugin(
+    QDeclarativePlace *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->m_plugin = value;
+}
+
+//  reads the data member bool QDeclarativePlace::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDeclarativePlace10m_complete(QDeclarativePlace *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QDeclarativePlace::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace10m_complete(
+    QDeclarativePlace *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member QString QDeclarativePlace::m_prevPrimaryPhone
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QDeclarativePlace18m_prevPrimaryPhone(
+    QDeclarativePlace *self) {
+  return new QString(self->m_prevPrimaryPhone);
+}
+
+//  writes the data member QString QDeclarativePlace::m_prevPrimaryPhone
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace18m_prevPrimaryPhone(
+    QDeclarativePlace *self,
+    const QString *value) {
+  self->m_prevPrimaryPhone = *value;
+}
+
+//  reads the data member QString QDeclarativePlace::m_prevPrimaryEmail
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QDeclarativePlace18m_prevPrimaryEmail(
+    QDeclarativePlace *self) {
+  return new QString(self->m_prevPrimaryEmail);
+}
+
+//  writes the data member QString QDeclarativePlace::m_prevPrimaryEmail
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace18m_prevPrimaryEmail(
+    QDeclarativePlace *self,
+    const QString *value) {
+  self->m_prevPrimaryEmail = *value;
+}
+
+//  reads the data member QString QDeclarativePlace::m_prevPrimaryFax
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QDeclarativePlace16m_prevPrimaryFax(
+    QDeclarativePlace *self) {
+  return new QString(self->m_prevPrimaryFax);
+}
+
+//  writes the data member QString QDeclarativePlace::m_prevPrimaryFax
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace16m_prevPrimaryFax(
+    QDeclarativePlace *self,
+    const QString *value) {
+  self->m_prevPrimaryFax = *value;
+}
+
+//  reads the data member QUrl QDeclarativePlace::m_prevPrimaryWebsite
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_17QDeclarativePlace20m_prevPrimaryWebsite(
+    QDeclarativePlace *self) {
+  return &self->m_prevPrimaryWebsite;
+}
+
+//  writes the data member QUrl QDeclarativePlace::m_prevPrimaryWebsite
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace20m_prevPrimaryWebsite(
+    QDeclarativePlace *self,
+    const QUrl *value) {
+  self->m_prevPrimaryWebsite = *value;
+}
+
+//  reads the data member QDeclarativePlace * QDeclarativePlace::m_favorite
+extern "C" Q_DECL_EXPORT
+QDeclarativePlace *ritual_get_17QDeclarativePlace10m_favorite(
+    QDeclarativePlace *self) {
+  return self->m_favorite;
+}
+
+//  writes the data member QDeclarativePlace * QDeclarativePlace::m_favorite
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace10m_favorite(
+    QDeclarativePlace *self,
+    QDeclarativePlace *value) {
+  self->m_favorite = value;
+}
+
+//  reads the data member Status QDeclarativePlace::m_status
+extern "C" Q_DECL_EXPORT
+QDeclarativePlace::Status ritual_get_17QDeclarativePlace8m_status(
+    QDeclarativePlace *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QDeclarativePlace::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace8m_status(
+    QDeclarativePlace *self,
+    QDeclarativePlace::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QString QDeclarativePlace::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QDeclarativePlace13m_errorString(
+    QDeclarativePlace *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QDeclarativePlace::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace13m_errorString(
+    QDeclarativePlace *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member QList<QDeclarativeCategory *>
+//      QDeclarativePlace::m_categoriesToBeDeleted
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeCategory *> *ritual_get_17QDeclarativePlace23m_categoriesToBeDeleted(
+    QDeclarativePlace *self) {
+  return &self->m_categoriesToBeDeleted;
+}
+
+//  writes the data member QList<QDeclarativeCategory *>
+//      QDeclarativePlace::m_categoriesToBeDeleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDeclarativePlace23m_categoriesToBeDeleted(
+    QDeclarativePlace *self,
+    const QList<QDeclarativeCategory *> *value) {
+  self->m_categoriesToBeDeleted = *value;
+}
+
+//  QList<QDeclarativePlace *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativePlace *> *ritual_list_make_QDeclarativePlace_ptr() {
+  return new QList<QDeclarativePlace *>();
+}
+
+//  void QList<QDeclarativePlace *>::append(const QDeclarativePlace * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDeclarativePlace_ptr(
+    QList<QDeclarativePlace *> *self,
+    QDeclarativePlace *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDeclarativePlace *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDeclarativePlace_ptr(
+    const QList<QDeclarativePlace *> *self) {
+  return self->size();
+}
+
+//  const QDeclarativePlace * &QList<QDeclarativePlace *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QDeclarativePlace *ritual_list_at_QDeclarativePlace_ptr(
+    const QList<QDeclarativePlace *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDeclarativePlace *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDeclarativePlace_ptr(
+    QList<QDeclarativePlace *> *self) {
+  delete self;
+}

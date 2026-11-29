@@ -19,3 +19,50 @@ void ritual_ZN25QBluetoothHostInfoPrivateD1Ev(
     QBluetoothHostInfoPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtBluetooth/qbluetoothaddress.h>
+#include <QtCore/qstring.h>
+
+//  QBluetoothHostInfoPrivate::QBluetoothHostInfoPrivate(const
+//      QBluetoothHostInfoPrivate &other)
+extern "C" Q_DECL_EXPORT
+QBluetoothHostInfoPrivate *ritual_ZN25QBluetoothHostInfoPrivateC1ERKS_(
+    const QBluetoothHostInfoPrivate *other) {
+  return new QBluetoothHostInfoPrivate(*other);
+}
+
+//  reads the data member QBluetoothAddress
+//      QBluetoothHostInfoPrivate::m_address
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_25QBluetoothHostInfoPrivate9m_address(
+    QBluetoothHostInfoPrivate *self) {
+  return &self->m_address;
+}
+
+//  writes the data member QBluetoothAddress
+//      QBluetoothHostInfoPrivate::m_address
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QBluetoothHostInfoPrivate9m_address(
+    QBluetoothHostInfoPrivate *self,
+    const QBluetoothAddress *value) {
+  self->m_address = *value;
+}
+
+//  reads the data member QString QBluetoothHostInfoPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QBluetoothHostInfoPrivate6m_name(
+    QBluetoothHostInfoPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QBluetoothHostInfoPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QBluetoothHostInfoPrivate6m_name(
+    QBluetoothHostInfoPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}

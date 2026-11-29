@@ -33,3 +33,22 @@ void ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateD1Ev(
     QSSGRhiGraphicsPipelineStatePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiGraphicsPipelineStatePrivate::QSSGRhiGraphicsPipelineStatePrivate(
+//      )
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineStatePrivate *ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1Ev() {
+  return new QSSGRhiGraphicsPipelineStatePrivate();
+}
+
+//  QSSGRhiGraphicsPipelineStatePrivate::QSSGRhiGraphicsPipelineStatePrivate(
+//      const QSSGRhiGraphicsPipelineStatePrivate &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineStatePrivate *ritual_ZN35QSSGRhiGraphicsPipelineStatePrivateC1ERKS_(
+    const QSSGRhiGraphicsPipelineStatePrivate *other) {
+  return new QSSGRhiGraphicsPipelineStatePrivate(*other);
+}

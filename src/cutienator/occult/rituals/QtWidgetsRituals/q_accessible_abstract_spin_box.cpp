@@ -2488,3 +2488,32 @@ void ritual_own_ZN26QAccessibleAbstractSpinBox11replaceTextEiiRK7QString(
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
+
+//  reads the data member QAccessibleLineEdit *
+//      QAccessibleAbstractSpinBox::lineEdit
+extern "C" Q_DECL_EXPORT
+QAccessibleLineEdit *ritual_get_26QAccessibleAbstractSpinBox8lineEdit(
+    QAccessibleAbstractSpinBox *self) {
+  return self->lineEdit;
+}
+
+//  writes the data member QAccessibleLineEdit *
+//      QAccessibleAbstractSpinBox::lineEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAccessibleAbstractSpinBox8lineEdit(
+    QAccessibleAbstractSpinBox *self,
+    QAccessibleLineEdit *value) {
+  self->lineEdit = value;
+}
+
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
@@ -45,15 +46,20 @@ class QQuickDropEventEx(QDropEvent):
   -----------
 
   Every function of Qt's QQuickDropEventEx that has a ritual and that Python
-  can call so far, 2 names in all: 'setProposedAction', 'copyActions'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 2 names in all: 'setProposedAction', 'copyActions'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickDropEventEx::~QQuickDropEventEx()': the destructor: Python
     removes its C++ QQuickDropEventEx by it, and has no other use for it.
+
+  What has no ritual
+  ------------------
+
+  1 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
 
   What to expect
   --------------
@@ -168,9 +174,43 @@ class QQuickDropEventEx(QDropEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDropEventEx:
+    """
+    Gives a new QQuickDropEventEx made by Qt's copy constructor: a C++
+    QQuickDropEventEx of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickDropEventEx(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDropEventEx:
+    """As '__copy__': C++ copies a QQuickDropEventEx whole."""
+    return QQuickDropEventEx(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QQuickDropEventEx) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDropEventEx::QQuickDropEventEx(const QQuickDropEventEx &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdropeventex.html#QQuickDropEventEx
+
+    Parameters
+    ----------
+
+    other : QQuickDropEventEx
+      Passed on as a value: Qt reads the C++ QQuickDropEventEx, which stays
+      Python's own.
+    """
+    #  QQuickDropEventEx::QQuickDropEventEx(const QQuickDropEventEx &other)
+    self._noteCreation(QQuickDropEventEx, lambda: Rituals.call(
+        'ritual_ZN17QQuickDropEventExC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

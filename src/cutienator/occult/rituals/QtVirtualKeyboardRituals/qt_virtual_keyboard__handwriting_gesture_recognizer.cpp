@@ -88,3 +88,24 @@ QMap<QString, QVariant> *ritual_ZN17QtVirtualKeyboard28HandwritingGestureRecogni
     const QList<QVirtualKeyboardTrace *> *traceList) {
   return new QMap<QString, QVariant>(self->recognize(*traceList));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QtVirtualKeyboard::HandwritingGestureRecognizer::m_dpi
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QtVirtualKeyboard28HandwritingGestureRecognizer5m_dpi(
+    QtVirtualKeyboard::HandwritingGestureRecognizer *self) {
+  return self->m_dpi;
+}
+
+//  writes the data member int
+//      QtVirtualKeyboard::HandwritingGestureRecognizer::m_dpi
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtVirtualKeyboard28HandwritingGestureRecognizer5m_dpi(
+    QtVirtualKeyboard::HandwritingGestureRecognizer *self,
+    int value) {
+  self->m_dpi = value;
+}

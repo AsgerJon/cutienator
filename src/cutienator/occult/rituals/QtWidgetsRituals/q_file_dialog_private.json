@@ -238,6 +238,88 @@
     ],
     "ritual_own_ZN18QFileDialogPrivate10helperDoneEN7QDialog10DialogCodeEP21QPlatformDialogHelper": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate10proxyModel": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate10proxyModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate8watching": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate8watching": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate5model": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate9completer": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate9completer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate14setWindowTitle": ["text", "address"],
+    "ritual_set_18QFileDialogPrivate14setWindowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QFileDialogPrivate14currentHistory": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate14currentHistory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate22currentHistoryLocation": [
+      "int", "address"
+    ],
+    "ritual_set_18QFileDialogPrivate22currentHistoryLocation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QFileDialogPrivate12renameAction": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate12renameAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate12deleteAction": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate12deleteAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate16showHiddenAction": [
+      "address", "address"
+    ],
+    "ritual_set_18QFileDialogPrivate16showHiddenAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate15newFolderAction": [
+      "address", "address"
+    ],
+    "ritual_set_18QFileDialogPrivate15newFolderAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate17useDefaultCaption": ["bool", "address"],
+    "ritual_set_18QFileDialogPrivate17useDefaultCaption": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QFileDialogPrivate11acceptLabel": ["text", "address"],
+    "ritual_set_18QFileDialogPrivate11acceptLabel": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QFileDialogPrivate25memberToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_18QFileDialogPrivate25memberToDisconnectOnClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate25signalToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_18QFileDialogPrivate25signalToDisconnectOnClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate13splitterState": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate13splitterState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate10headerData": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate10headerData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFileDialogPrivate11sidebarUrls": ["address", "address"],
+    "ritual_set_18QFileDialogPrivate11sidebarUrls": [
+      "nothing", "address", "address"
     ]
   }
 }

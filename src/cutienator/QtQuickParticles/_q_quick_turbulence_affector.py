@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,10 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
   'affectSystem', 'strength', 'noiseSource', 'strengthChanged',
   'noiseSourceChanged', 'setStrength', 'setNoiseSource', 'geometryChange',
   'ensureInit', 'initializeGrid', 'boundsRespectingField'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTurbulenceAffector that Python can read are attributes, 4 in all:
+  'm_strength', 'm_gridSize', 'm_inited', 'm_noiseSource'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +70,11 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickTurbulenceAffector::~QQuickTurbulenceAffector()': the
     destructor: Python never removes a C++ QQuickTurbulenceAffector.
+  - Qt's 'reads the data member qreal ** QQuickTurbulenceAffector::m_field':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QPointF **
+    QQuickTurbulenceAffector::m_vectorField': gives a type Python has no way
+    to take yet.
 
   What has no ritual
   ------------------
@@ -153,12 +163,66 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTurbulenceAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_strength = Field()
+  m_gridSize = Field()
+  m_inited = Field()
+  m_noiseSource = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_strength.GET
+  def _getM_strength(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTurbulenceAffector::m_strength'.
+    """
+    #  reads the data member qreal QQuickTurbulenceAffector::m_strength
+    return self.uglySide.call(
+        'ritual_get_24QQuickTurbulenceAffector10m_strength',
+    )
+
+  @m_gridSize.GET
+  def _getM_gridSize(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTurbulenceAffector::m_gridSize'.
+    """
+    #  reads the data member int QQuickTurbulenceAffector::m_gridSize
+    return self.uglySide.call(
+        'ritual_get_24QQuickTurbulenceAffector10m_gridSize',
+    )
+
+  @m_inited.GET
+  def _getM_inited(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTurbulenceAffector::m_inited'.
+    """
+    #  reads the data member bool QQuickTurbulenceAffector::m_inited
+    return self.uglySide.call(
+        'ritual_get_24QQuickTurbulenceAffector8m_inited',
+    )
+
+  @m_noiseSource.GET
+  def _getM_noiseSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickTurbulenceAffector::m_noiseSource' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTurbulenceAffector. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickTurbulenceAffector::m_noiseSource
+    address = self.uglySide.call(
+        'ritual_get_24QQuickTurbulenceAffector13m_noiseSource',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -217,6 +281,60 @@ class QQuickTurbulenceAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_strength.SET
+  def _setM_strength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTurbulenceAffector::m_strength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_strength', value, int, float)
+    #  writes the data member qreal QQuickTurbulenceAffector::m_strength
+    self.uglySide.call(
+        'ritual_set_24QQuickTurbulenceAffector10m_strength', value,
+    )
+
+  @m_gridSize.SET
+  def _setM_gridSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTurbulenceAffector::m_gridSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_gridSize', value, int)
+    #  writes the data member int QQuickTurbulenceAffector::m_gridSize
+    self.uglySide.call(
+        'ritual_set_24QQuickTurbulenceAffector10m_gridSize', value,
+    )
+
+  @m_inited.SET
+  def _setM_inited(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTurbulenceAffector::m_inited'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inited', value, bool)
+    #  writes the data member bool QQuickTurbulenceAffector::m_inited
+    self.uglySide.call(
+        'ritual_set_24QQuickTurbulenceAffector8m_inited', value,
+    )
+
+  @m_noiseSource.SET
+  def _setM_noiseSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickTurbulenceAffector::m_noiseSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_noiseSource', value, QUrl)
+    #  writes the data member QUrl QQuickTurbulenceAffector::m_noiseSource
+    self.uglySide.call(
+        'ritual_set_24QQuickTurbulenceAffector13m_noiseSource',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setStrength(self, arg: float) -> None:

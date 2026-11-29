@@ -104,3 +104,24 @@ bool ritual_ZN37QQmlPropertyToBindablePropertyBinding6updateI37QQmlBindableToBin
   return QQmlPropertyToBindablePropertyBinding::update<QQmlBindableToBindablePropertyBinding>(
       *metaType, dataPtr, f);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlPropertyToPropertyBinding
+//      QQmlPropertyToBindablePropertyBinding::m_binding
+extern "C" Q_DECL_EXPORT
+QQmlPropertyToPropertyBinding *ritual_get_37QQmlPropertyToBindablePropertyBinding9m_binding(
+    QQmlPropertyToBindablePropertyBinding *self) {
+  return &self->m_binding;
+}
+
+//  writes the data member QQmlPropertyToPropertyBinding
+//      QQmlPropertyToBindablePropertyBinding::m_binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQmlPropertyToBindablePropertyBinding9m_binding(
+    QQmlPropertyToBindablePropertyBinding *self,
+    const QQmlPropertyToPropertyBinding *value) {
+  self->m_binding = *value;
+}

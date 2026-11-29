@@ -11,6 +11,8 @@
     "ritual_ZN14QScreenForeign22qt_qmlMarker_anonymousEv": [
       "nothing", "address"
     ],
-    "ritual_ZN14QScreenForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN14QScreenForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN14QScreenForeignC1Ev": ["address"],
+    "ritual_ZN14QScreenForeignC1ERKS_": ["address", "address"]
   }
 }

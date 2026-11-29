@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN23QSGDefaultRenderContext10InitParamsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QSGDefaultRenderContext10InitParamsC1Ev": ["address"],
+    "ritual_ZN23QSGDefaultRenderContext10InitParamsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext10InitParams5sType": [
+      "int", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext10InitParams5sType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSGDefaultRenderContext10InitParams3rhi": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext10InitParams3rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext10InitParams11sampleCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext10InitParams11sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSGDefaultRenderContext10InitParams23initialSurfacePixelSize": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext10InitParams23initialSurfacePixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext10InitParams12maybeSurface": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext10InitParams12maybeSurface": [
+      "nothing", "address", "address"
     ]
   }
 }

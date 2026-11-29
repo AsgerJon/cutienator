@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
@@ -54,7 +55,9 @@ class QInputControl(QObject):
   Every function of Qt's QInputControl that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'isAcceptableInput',
   'isCommonTextEditShortcut', 'selectionWrapper', 'mimeDataForInputEvent'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QInputControl that Python can read are attributes, 1 in all: 'm_type';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -249,12 +252,28 @@ class QInputControl(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputControl, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QInputControl::Type QInputControl::m_type'.
+    """
+    #  reads the data member const Type QInputControl::m_type
+    return QInputControl.Type(self.uglySide.call(
+        'ritual_get_13QInputControl6m_type',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

@@ -58,3 +58,77 @@ const Qt3DAnimation::QAbstractAnimation *ritual_ZNK13Qt3DAnimation25QAbstractAni
     const Qt3DAnimation::QAbstractAnimationPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_animationName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationName(
+    Qt3DAnimation::QAbstractAnimationPrivate *self) {
+  return new QString(self->m_animationName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_animationName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationName(
+    Qt3DAnimation::QAbstractAnimationPrivate *self,
+    const QString *value) {
+  self->m_animationName = *value;
+}
+
+//  reads the data member QAbstractAnimation::AnimationType
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_animationType
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractAnimation::AnimationType ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationType(
+    Qt3DAnimation::QAbstractAnimationPrivate *self) {
+  return self->m_animationType;
+}
+
+//  writes the data member QAbstractAnimation::AnimationType
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_animationType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationType(
+    Qt3DAnimation::QAbstractAnimationPrivate *self,
+    Qt3DAnimation::QAbstractAnimation::AnimationType value) {
+  self->m_animationType = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_position
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate10m_position(
+    Qt3DAnimation::QAbstractAnimationPrivate *self) {
+  return self->m_position;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate10m_position(
+    Qt3DAnimation::QAbstractAnimationPrivate *self,
+    float value) {
+  self->m_position = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_duration
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate10m_duration(
+    Qt3DAnimation::QAbstractAnimationPrivate *self) {
+  return self->m_duration;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAbstractAnimationPrivate::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate10m_duration(
+    Qt3DAnimation::QAbstractAnimationPrivate *self,
+    float value) {
+  self->m_duration = value;
+}

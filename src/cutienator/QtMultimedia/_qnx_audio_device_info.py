@@ -14,10 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QAudioDevicePrivate
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from . import QAudioDevicePrivate
 
 
 class QnxAudioDeviceInfo(QAudioDevicePrivate):
@@ -35,8 +36,8 @@ class QnxAudioDeviceInfo(QAudioDevicePrivate):
   What exists
   -----------
 
-  No function of Qt's QnxAudioDeviceInfo yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QnxAudioDeviceInfo yet. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +48,7 @@ class QnxAudioDeviceInfo(QAudioDevicePrivate):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 4 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -62,9 +63,6 @@ class QnxAudioDeviceInfo(QAudioDevicePrivate):
     is as in C++.
   - A function giving a QnxAudioDeviceInfo back gives a copy the ritual made
     for Python, in a new cute QnxAudioDeviceInfo.
-  - Each name of Qt's QnxAudioDeviceInfo that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,25 +106,44 @@ class QnxAudioDeviceInfo(QAudioDevicePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QnxAudioDeviceInfo:
+    """
+    Gives a new QnxAudioDeviceInfo made by Qt's copy constructor: a C++
+    QnxAudioDeviceInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QnxAudioDeviceInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QnxAudioDeviceInfo:
+    """As '__copy__': C++ copies a QnxAudioDeviceInfo whole."""
+    return QnxAudioDeviceInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QnxAudioDeviceInfo) -> None:
     """
-    Qt's 'QnxAudioDeviceInfo::QnxAudioDeviceInfo(const QByteArray
-    &deviceName, QAudioDevice::Mode mode)': Qt's library has no name for it,
-    and its code in Qt's source does not compile apart from its file: use of
-    undeclared identifier 'createQnxAudioDeviceFormatFromDeviceName'.
+    Notes what was given, for Qt's
+    'QnxAudioDeviceInfo::QnxAudioDeviceInfo(const QnxAudioDeviceInfo
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnxaudiodeviceinfo.html#QnxAudioDeviceInfo
+
+    Parameters
+    ----------
+
+    other : QnxAudioDeviceInfo
+      Passed on as a value: Qt reads the C++ QnxAudioDeviceInfo, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QnxAudioDeviceInfo.__init__' has no cute function yet. Qt's "
-        "'QnxAudioDeviceInfo::QnxAudioDeviceInfo(const QByteArray "
-        "&deviceName, QAudioDevice::Mode mode)': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier "
-        "'createQnxAudioDeviceFormatFromDeviceName'.")
+    #  QnxAudioDeviceInfo::QnxAudioDeviceInfo(const QnxAudioDeviceInfo
+    #      &other)
+    self._noteCreation(QnxAudioDeviceInfo, lambda: Rituals.call(
+        'ritual_ZN18QnxAudioDeviceInfoC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

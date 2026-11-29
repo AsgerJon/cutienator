@@ -22,6 +22,8 @@
     "ritual_ZN16QQuickCloseEvent10isAcceptedEv": ["bool", "address"],
     "ritual_ZN16QQuickCloseEvent11setAcceptedEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_get_16QQuickCloseEvent9_accepted": ["bool", "address"],
+    "ritual_set_16QQuickCloseEvent9_accepted": ["nothing", "address", "bool"]
   }
 }

@@ -153,3 +153,62 @@ void ritual_list_drop_QScatterDataItem(QList<QScatterDataItem> *self) {
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  QScatterDataItem::QScatterDataItem(const QScatterDataItem &other)
+extern "C" Q_DECL_EXPORT
+QScatterDataItem *ritual_ZN16QScatterDataItemC1ERKS_(
+    const QScatterDataItem *other) {
+  return new QScatterDataItem(*other);
+}
+
+//  reads the data member QVector3D QScatterDataItem::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QScatterDataItem10m_position(
+    QScatterDataItem *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QScatterDataItem::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScatterDataItem10m_position(
+    QScatterDataItem *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QQuaternion QScatterDataItem::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_16QScatterDataItem10m_rotation(
+    QScatterDataItem *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion QScatterDataItem::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScatterDataItem10m_rotation(
+    QScatterDataItem *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member quintptr QScatterDataItem::reserved
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_16QScatterDataItem8reserved(QScatterDataItem *self) {
+  return self->reserved;
+}
+
+//  writes the data member quintptr QScatterDataItem::reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScatterDataItem8reserved(
+    QScatterDataItem *self,
+    quintptr value) {
+  self->reserved = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

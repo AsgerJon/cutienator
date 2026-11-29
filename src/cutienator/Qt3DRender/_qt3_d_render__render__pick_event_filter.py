@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class PickEventFilter(QObject):
 
   Every function of Qt's Qt3DRender::Render::PickEventFilter that has a
   ritual and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'eventFilter'. It can be made from Python, in 1 way; see '__init__'.
+  'eventFilter'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's Qt3DRender::Render::PickEventFilter that Python can
+  read are attributes, 1 in all: 'm_aspect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,31 @@ class PickEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::PickEventFilter, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_aspect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.GET
+  def _getM_aspect(self) -> Optional[Qt3DRender.QRenderAspectPrivate]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderAspectPrivate *
+    Qt3DRender::Render::PickEventFilter::m_aspect'.
+    """
+    #  reads the data member QRenderAspectPrivate *
+    #      Qt3DRender::Render::PickEventFilter::m_aspect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15PickEventFilter8m_aspect',
+    )
+    return Qt3DRender.QRenderAspectPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -186,6 +209,23 @@ class PickEventFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspect.SET
+  def _setM_aspect(self, value: Qt3DRender.QRenderAspectPrivate) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderAspectPrivate *
+    Qt3DRender::Render::PickEventFilter::m_aspect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderAspectPrivate, NoneType)):
+      raise TypeException(
+          'm_aspect', value, Qt3DRender.QRenderAspectPrivate, NoneType)
+    #  writes the data member QRenderAspectPrivate *
+    #      Qt3DRender::Render::PickEventFilter::m_aspect
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15PickEventFilter8m_aspect',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

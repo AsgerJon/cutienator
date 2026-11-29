@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QStringList
 from ..QtGui import QAccessible, QAccessibleActionInterface
@@ -51,7 +53,9 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   'isValid', 'indexOfChild', 'parent', 'child', 'object', 'window', 'rect',
   'role', 'setText', 'state', 'text', 'actionNames', 'doAction',
   'keyBindingsForAction', 'owner', 'action'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QAccessibleMenuItem that Python can read are attributes, 1
+  in all: 'm_action'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,28 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleMenuItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_action = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.GET
+  def _getM_action(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QAccessibleMenuItem::m_action'.
+    """
+    #  reads the data member QAction * QAccessibleMenuItem::m_action
+    address = self.uglySide.call('ritual_get_19QAccessibleMenuItem8m_action')
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
 
   def childCount(self) -> int:
     """
@@ -470,6 +490,20 @@ class QAccessibleMenuItem(QAccessibleInterface, QAccessibleActionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.SET
+  def _setM_action(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QAccessibleMenuItem::m_action'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_action', value, QAction, NoneType)
+    #  writes the data member QAction * QAccessibleMenuItem::m_action
+    self.uglySide.call(
+        'ritual_set_19QAccessibleMenuItem8m_action', self._addressOf(value),
+    )
 
   @overload(QAccessible.Text, str)
   def setText(self, t: QAccessible.Text, text: str) -> None:

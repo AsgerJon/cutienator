@@ -28,6 +28,18 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST16DeleteExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16DeleteExpression10expression": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST16DeleteExpression10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16DeleteExpression11deleteToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST16DeleteExpression11deleteToken": [
+      "nothing", "address", "address"
     ]
   }
 }

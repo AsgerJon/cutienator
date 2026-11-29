@@ -251,3 +251,118 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QTextCopyHelperD1Ev(QTextCopyHelper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtextcursor.h>
+#include <QtCore/qstring.h>
+
+//  QTextCopyHelper::QTextCopyHelper(const QTextCopyHelper &other)
+extern "C" Q_DECL_EXPORT
+QTextCopyHelper *ritual_ZN15QTextCopyHelperC1ERKS_(
+    const QTextCopyHelper *other) {
+  return new QTextCopyHelper(*other);
+}
+
+//  reads the data member int QTextCopyHelper::insertPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QTextCopyHelper9insertPos(QTextCopyHelper *self) {
+  return self->insertPos;
+}
+
+//  writes the data member int QTextCopyHelper::insertPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextCopyHelper9insertPos(
+    QTextCopyHelper *self,
+    int value) {
+  self->insertPos = value;
+}
+
+//  reads the data member bool QTextCopyHelper::forceCharFormat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QTextCopyHelper15forceCharFormat(QTextCopyHelper *self) {
+  return self->forceCharFormat;
+}
+
+//  writes the data member bool QTextCopyHelper::forceCharFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextCopyHelper15forceCharFormat(
+    QTextCopyHelper *self,
+    bool value) {
+  self->forceCharFormat = value;
+}
+
+//  reads the data member int QTextCopyHelper::primaryCharFormatIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QTextCopyHelper22primaryCharFormatIndex(
+    QTextCopyHelper *self) {
+  return self->primaryCharFormatIndex;
+}
+
+//  writes the data member int QTextCopyHelper::primaryCharFormatIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextCopyHelper22primaryCharFormatIndex(
+    QTextCopyHelper *self,
+    int value) {
+  self->primaryCharFormatIndex = value;
+}
+
+//  reads the data member QTextCursor QTextCopyHelper::cursor
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_15QTextCopyHelper6cursor(QTextCopyHelper *self) {
+  return &self->cursor;
+}
+
+//  writes the data member QTextCursor QTextCopyHelper::cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextCopyHelper6cursor(
+    QTextCopyHelper *self,
+    const QTextCursor *value) {
+  self->cursor = *value;
+}
+
+//  reads the data member QTextDocumentPrivate * QTextCopyHelper::dst
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate *ritual_get_15QTextCopyHelper3dst(
+    QTextCopyHelper *self) {
+  return self->dst;
+}
+
+//  writes the data member QTextDocumentPrivate * QTextCopyHelper::dst
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextCopyHelper3dst(
+    QTextCopyHelper *self,
+    QTextDocumentPrivate *value) {
+  self->dst = value;
+}
+
+//  reads the data member QTextDocumentPrivate * QTextCopyHelper::src
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate *ritual_get_15QTextCopyHelper3src(
+    QTextCopyHelper *self) {
+  return self->src;
+}
+
+//  writes the data member QTextDocumentPrivate * QTextCopyHelper::src
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextCopyHelper3src(
+    QTextCopyHelper *self,
+    QTextDocumentPrivate *value) {
+  self->src = value;
+}
+
+//  reads the data member QTextFormatCollection &
+//      QTextCopyHelper::formatCollection
+extern "C" Q_DECL_EXPORT
+QTextFormatCollection *ritual_get_15QTextCopyHelper16formatCollection(
+    QTextCopyHelper *self) {
+  return &(self->formatCollection);
+}
+
+//  reads the data member const QString QTextCopyHelper::originalText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QTextCopyHelper12originalText(QTextCopyHelper *self) {
+  return new QString(self->originalText);
+}

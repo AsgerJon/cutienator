@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,7 +51,10 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuick3DPropertyChangedTracker that has a ritual and
   that Python can call so far, 2 names in all: 'addPropertyWatcher',
   'markTrackedPropertyDirty'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QQuick3DPropertyChangedTracker that Python can read are attributes, 4 in
+  all: 'm_owner', 'm_superClassName', 'm_propertyList', 'm_extracted'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +145,15 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DPropertyChangedTracker, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_owner = Field()
+  m_superClassName = Field()
+  m_propertyList = Field()
+  m_extracted = Field()
 
   #  Virtual Variables
 
@@ -146,9 +161,143 @@ class QQuick3DPropertyChangedTracker(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_owner.GET
+  def _getM_owner(self) -> Optional[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QQuick3DObject *
+    QQuick3DPropertyChangedTracker::m_owner'.
+    """
+    #  reads the data member QQuick3DObject *
+    #      QQuick3DPropertyChangedTracker::m_owner
+    address = self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_get_30QQuick3DPropertyChangedTracker7m_owner',
+    )
+    from . import QQuick3DObject
+    return QQuick3DObject._cuteAt(address)
+
+  @m_superClassName.GET
+  def _getM_superClassName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char *
+    QQuick3DPropertyChangedTracker::m_superClassName'.
+    """
+    #  reads the data member const char *
+    #      QQuick3DPropertyChangedTracker::m_superClassName
+    chars = self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_get_30QQuick3DPropertyChangedTracker16m_superClassName',
+    )
+    return None if not chars else ctypes.string_at(chars).decode()
+
+  @m_propertyList.GET
+  def _getM_propertyList(self) -> QList[QSSGBaseTypeProperty]:
+    """
+    Reads Qt's data member
+    'QList<QQuick3DPropertyChangedTracker::UniformProperty>
+    QQuick3DPropertyChangedTracker::m_propertyList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DPropertyChangedTracker. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<UniformProperty>
+    #      QQuick3DPropertyChangedTracker::m_propertyList
+    address = self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_get_30QQuick3DPropertyChangedTracker14m_propertyList',
+    )
+    from ..QtQuick3DUtils import QSSGBaseTypeProperty
+    return QList[QSSGBaseTypeProperty]._cuteInside(address, self)
+
+  @m_extracted.GET
+  def _getM_extracted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DPropertyChangedTracker::m_extracted'.
+    """
+    #  reads the data member bool QQuick3DPropertyChangedTracker::m_extracted
+    return self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_get_30QQuick3DPropertyChangedTracker11m_extracted',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_owner.SET
+  def _setM_owner(self, value: QQuick3DObject) -> None:
+    """
+    Writes Qt's data member 'QQuick3DObject *
+    QQuick3DPropertyChangedTracker::m_owner'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DObject
+    if not isinstance(value, (QQuick3DObject, NoneType)):
+      raise TypeException('m_owner', value, QQuick3DObject, NoneType)
+    #  writes the data member QQuick3DObject *
+    #      QQuick3DPropertyChangedTracker::m_owner
+    self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_set_30QQuick3DPropertyChangedTracker7m_owner',
+        self._addressOf(value),
+    )
+
+  @m_superClassName.SET
+  def _setM_superClassName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char *
+    QQuick3DPropertyChangedTracker::m_superClassName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_superClassName', value, str)
+    #  writes the data member const char *
+    #      QQuick3DPropertyChangedTracker::m_superClassName
+    self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_set_30QQuick3DPropertyChangedTracker16m_superClassName',
+        self._bytesOf(value),
+    )
+
+  @m_propertyList.SET
+  def _setM_propertyList(self, value: QList[QSSGBaseTypeProperty]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQuick3DPropertyChangedTracker::UniformProperty>
+    QQuick3DPropertyChangedTracker::m_propertyList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGBaseTypeProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGBaseTypeProperty](value)
+    if not isinstance(value, QList[QSSGBaseTypeProperty]):
+      raise TypeException(
+          'm_propertyList', value, QList[QSSGBaseTypeProperty])
+    #  writes the data member QList<UniformProperty>
+    #      QQuick3DPropertyChangedTracker::m_propertyList
+    self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_set_30QQuick3DPropertyChangedTracker14m_propertyList',
+        self._valueOf(value),
+    )
+
+  @m_extracted.SET
+  def _setM_extracted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DPropertyChangedTracker::m_extracted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_extracted', value, bool)
+    #  writes the data member bool
+    #      QQuick3DPropertyChangedTracker::m_extracted
+    self._callAs(
+        'QQuick3DPropertyChangedTracker',
+        'ritual_set_30QQuick3DPropertyChangedTracker11m_extracted',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

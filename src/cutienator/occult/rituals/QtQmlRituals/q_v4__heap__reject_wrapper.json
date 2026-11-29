@@ -11,6 +11,12 @@
     "ritual_ZN3QV44Heap13RejectWrapper4initEv": ["nothing", "address"],
     "ritual_cast_QV4_Heap_RejectWrapper_QV4_Heap_RejectWrapperData": [
       "address", "address"
+    ],
+    "ritual_get_3QV44Heap13RejectWrapper15alreadyResolved": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV44Heap13RejectWrapper15alreadyResolved": [
+      "nothing", "address", "bool"
     ]
   }
 }

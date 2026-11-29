@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -67,7 +69,10 @@ class Bar(QObject, QGraphicsRectItem):
   'setLabelDirty', 'labelDirty', 'setLabelItem', 'labelItem', 'setIndex',
   'index', 'setLayoutIndex', 'layoutIndex', 'clicked', 'hovered', 'pressed',
   'released', 'doubleClicked'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Bar that Python can read are
+  attributes, 8 in all: 'm_index', 'm_layoutIndex', 'm_barset',
+  'm_labelItem', 'm_hovering', 'm_mousePressed', 'm_visualsDirty',
+  'm_labelDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -175,12 +180,93 @@ class Bar(QObject, QGraphicsRectItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Bar, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_index = Field()
+  m_layoutIndex = Field()
+  m_barset = Field()
+  m_labelItem = Field()
+  m_hovering = Field()
+  m_mousePressed = Field()
+  m_visualsDirty = Field()
+  m_labelDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int Bar::m_index'.
+    """
+    #  reads the data member int Bar::m_index
+    return self.uglySide.call('ritual_get_3Bar7m_index')
+
+  @m_layoutIndex.GET
+  def _getM_layoutIndex(self) -> int:
+    """
+    Reads Qt's data member 'int Bar::m_layoutIndex'.
+    """
+    #  reads the data member int Bar::m_layoutIndex
+    return self.uglySide.call('ritual_get_3Bar13m_layoutIndex')
+
+  @m_barset.GET
+  def _getM_barset(self) -> Optional[QBarSet]:
+    """
+    Reads Qt's data member 'QBarSet * Bar::m_barset'.
+    """
+    #  reads the data member QBarSet * Bar::m_barset
+    address = self.uglySide.call('ritual_get_3Bar8m_barset')
+    from . import QBarSet
+    return QBarSet._cuteAt(address)
+
+  @m_labelItem.GET
+  def _getM_labelItem(self) -> Optional[QGraphicsTextItem]:
+    """
+    Reads Qt's data member 'QGraphicsTextItem * Bar::m_labelItem'.
+    """
+    #  reads the data member QGraphicsTextItem * Bar::m_labelItem
+    address = self.uglySide.call('ritual_get_3Bar11m_labelItem')
+    from ..QtWidgets import QGraphicsTextItem
+    return QGraphicsTextItem._cuteAt(address)
+
+  @m_hovering.GET
+  def _getM_hovering(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bar::m_hovering'.
+    """
+    #  reads the data member bool Bar::m_hovering
+    return self.uglySide.call('ritual_get_3Bar10m_hovering')
+
+  @m_mousePressed.GET
+  def _getM_mousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bar::m_mousePressed'.
+    """
+    #  reads the data member bool Bar::m_mousePressed
+    return self.uglySide.call('ritual_get_3Bar14m_mousePressed')
+
+  @m_visualsDirty.GET
+  def _getM_visualsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bar::m_visualsDirty'.
+    """
+    #  reads the data member bool Bar::m_visualsDirty
+    return self.uglySide.call('ritual_get_3Bar14m_visualsDirty')
+
+  @m_labelDirty.GET
+  def _getM_labelDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Bar::m_labelDirty'.
+    """
+    #  reads the data member bool Bar::m_labelDirty
+    return self.uglySide.call('ritual_get_3Bar12m_labelDirty')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -257,6 +343,98 @@ class Bar(QObject, QGraphicsRectItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Bar::m_index'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int Bar::m_index
+    self.uglySide.call('ritual_set_3Bar7m_index', value)
+
+  @m_layoutIndex.SET
+  def _setM_layoutIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Bar::m_layoutIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layoutIndex', value, int)
+    #  writes the data member int Bar::m_layoutIndex
+    self.uglySide.call('ritual_set_3Bar13m_layoutIndex', value)
+
+  @m_barset.SET
+  def _setM_barset(self, value: QBarSet) -> None:
+    """
+    Writes Qt's data member 'QBarSet * Bar::m_barset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QBarSet
+    if not isinstance(value, (QBarSet, NoneType)):
+      raise TypeException('m_barset', value, QBarSet, NoneType)
+    #  writes the data member QBarSet * Bar::m_barset
+    self.uglySide.call('ritual_set_3Bar8m_barset', self._addressOf(value))
+
+  @m_labelItem.SET
+  def _setM_labelItem(self, value: QGraphicsTextItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsTextItem * Bar::m_labelItem'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsTextItem
+    if not isinstance(value, (QGraphicsTextItem, NoneType)):
+      raise TypeException('m_labelItem', value, QGraphicsTextItem, NoneType)
+    #  writes the data member QGraphicsTextItem * Bar::m_labelItem
+    self.uglySide.call(
+        'ritual_set_3Bar11m_labelItem', self._addressOf(value),
+    )
+
+  @m_hovering.SET
+  def _setM_hovering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bar::m_hovering'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hovering', value, bool)
+    #  writes the data member bool Bar::m_hovering
+    self.uglySide.call('ritual_set_3Bar10m_hovering', value)
+
+  @m_mousePressed.SET
+  def _setM_mousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bar::m_mousePressed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mousePressed', value, bool)
+    #  writes the data member bool Bar::m_mousePressed
+    self.uglySide.call('ritual_set_3Bar14m_mousePressed', value)
+
+  @m_visualsDirty.SET
+  def _setM_visualsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bar::m_visualsDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visualsDirty', value, bool)
+    #  writes the data member bool Bar::m_visualsDirty
+    self.uglySide.call('ritual_set_3Bar14m_visualsDirty', value)
+
+  @m_labelDirty.SET
+  def _setM_labelDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Bar::m_labelDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelDirty', value, bool)
+    #  writes the data member bool Bar::m_labelDirty
+    self.uglySide.call('ritual_set_3Bar12m_labelDirty', value)
 
   @overload(bool)
   def setVisualsDirty(self, dirty: bool) -> None:

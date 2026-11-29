@@ -579,3 +579,183 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QWebSocketFrameD1Ev(QWebSocketFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebSocketFrame::QWebSocketFrame(const QWebSocketFrame &other)
+extern "C" Q_DECL_EXPORT
+QWebSocketFrame *ritual_ZN15QWebSocketFrameC1ERKS_(
+    const QWebSocketFrame *other) {
+  return new QWebSocketFrame(*other);
+}
+
+//  reads the data member QString QWebSocketFrame::m_closeReason
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QWebSocketFrame13m_closeReason(QWebSocketFrame *self) {
+  return new QString(self->m_closeReason);
+}
+
+//  writes the data member QString QWebSocketFrame::m_closeReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame13m_closeReason(
+    QWebSocketFrame *self,
+    const QString *value) {
+  self->m_closeReason = *value;
+}
+
+//  reads the data member QByteArray QWebSocketFrame::m_payload
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QWebSocketFrame9m_payload(QWebSocketFrame *self) {
+  return &self->m_payload;
+}
+
+//  writes the data member QByteArray QWebSocketFrame::m_payload
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame9m_payload(
+    QWebSocketFrame *self,
+    const QByteArray *value) {
+  self->m_payload = *value;
+}
+
+//  reads the data member quint64 QWebSocketFrame::m_length
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_15QWebSocketFrame8m_length(QWebSocketFrame *self) {
+  return self->m_length;
+}
+
+//  writes the data member quint64 QWebSocketFrame::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame8m_length(
+    QWebSocketFrame *self,
+    quint64 value) {
+  self->m_length = value;
+}
+
+//  reads the data member quint32 QWebSocketFrame::m_mask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_15QWebSocketFrame6m_mask(QWebSocketFrame *self) {
+  return self->m_mask;
+}
+
+//  writes the data member quint32 QWebSocketFrame::m_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame6m_mask(
+    QWebSocketFrame *self,
+    quint32 value) {
+  self->m_mask = value;
+}
+
+//  reads the data member QWebSocketProtocol::CloseCode
+//      QWebSocketFrame::m_closeCode
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::CloseCode ritual_get_15QWebSocketFrame11m_closeCode(
+    QWebSocketFrame *self) {
+  return self->m_closeCode;
+}
+
+//  writes the data member QWebSocketProtocol::CloseCode
+//      QWebSocketFrame::m_closeCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame11m_closeCode(
+    QWebSocketFrame *self,
+    QWebSocketProtocol::CloseCode value) {
+  self->m_closeCode = value;
+}
+
+//  reads the data member QWebSocketProtocol::OpCode
+//      QWebSocketFrame::m_opCode
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::OpCode ritual_get_15QWebSocketFrame8m_opCode(
+    QWebSocketFrame *self) {
+  return self->m_opCode;
+}
+
+//  writes the data member QWebSocketProtocol::OpCode
+//      QWebSocketFrame::m_opCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame8m_opCode(
+    QWebSocketFrame *self,
+    QWebSocketProtocol::OpCode value) {
+  self->m_opCode = value;
+}
+
+//  reads the data member bool QWebSocketFrame::m_isFinalFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QWebSocketFrame14m_isFinalFrame(QWebSocketFrame *self) {
+  return self->m_isFinalFrame;
+}
+
+//  writes the data member bool QWebSocketFrame::m_isFinalFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame14m_isFinalFrame(
+    QWebSocketFrame *self,
+    bool value) {
+  self->m_isFinalFrame = value;
+}
+
+//  reads the data member bool QWebSocketFrame::m_rsv1
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QWebSocketFrame6m_rsv1(QWebSocketFrame *self) {
+  return self->m_rsv1;
+}
+
+//  writes the data member bool QWebSocketFrame::m_rsv1
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame6m_rsv1(QWebSocketFrame *self, bool value) {
+  self->m_rsv1 = value;
+}
+
+//  reads the data member bool QWebSocketFrame::m_rsv2
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QWebSocketFrame6m_rsv2(QWebSocketFrame *self) {
+  return self->m_rsv2;
+}
+
+//  writes the data member bool QWebSocketFrame::m_rsv2
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame6m_rsv2(QWebSocketFrame *self, bool value) {
+  self->m_rsv2 = value;
+}
+
+//  reads the data member bool QWebSocketFrame::m_rsv3
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QWebSocketFrame6m_rsv3(QWebSocketFrame *self) {
+  return self->m_rsv3;
+}
+
+//  writes the data member bool QWebSocketFrame::m_rsv3
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame6m_rsv3(QWebSocketFrame *self, bool value) {
+  self->m_rsv3 = value;
+}
+
+//  reads the data member bool QWebSocketFrame::m_isValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QWebSocketFrame9m_isValid(QWebSocketFrame *self) {
+  return self->m_isValid;
+}
+
+//  writes the data member bool QWebSocketFrame::m_isValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame9m_isValid(
+    QWebSocketFrame *self,
+    bool value) {
+  self->m_isValid = value;
+}
+
+//  reads the data member quint64 QWebSocketFrame::m_maxAllowedFrameSize
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_15QWebSocketFrame21m_maxAllowedFrameSize(
+    QWebSocketFrame *self) {
+  return self->m_maxAllowedFrameSize;
+}
+
+//  writes the data member quint64 QWebSocketFrame::m_maxAllowedFrameSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QWebSocketFrame21m_maxAllowedFrameSize(
+    QWebSocketFrame *self,
+    quint64 value) {
+  self->m_maxAllowedFrameSize = value;
+}

@@ -56,6 +56,46 @@
     ],
     "ritual_own_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial9m_texture": ["address", "address"],
+    "ritual_set_24QSGOpaqueTextureMaterial9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial11m_filtering": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSGOpaqueTextureMaterial11m_filtering": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial18m_mipmap_filtering": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSGOpaqueTextureMaterial18m_mipmap_filtering": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial17m_horizontal_wrap": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSGOpaqueTextureMaterial17m_horizontal_wrap": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial15m_vertical_wrap": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSGOpaqueTextureMaterial15m_vertical_wrap": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial18m_anisotropy_level": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSGOpaqueTextureMaterial18m_anisotropy_level": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSGOpaqueTextureMaterial10m_reserved": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSGOpaqueTextureMaterial10m_reserved": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

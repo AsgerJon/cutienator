@@ -15,6 +15,8 @@ from worktoy.keenum import Kee
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtProtobuf import QProtobufMessage
   from . import QGrpcCallOptions, QGrpcInterceptionContext
 else:
@@ -44,6 +46,13 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
   - Qt's 'QGrpcStartInterceptor::~QGrpcStartInterceptor()': the destructor:
     Python never removes a C++ QGrpcStartInterceptor.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -55,6 +64,9 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGrpcStartInterceptor.
+  - Each name of Qt's QGrpcStartInterceptor that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QGrpcStartInterceptor, each a class in here
@@ -121,6 +133,19 @@ class QGrpcStartInterceptor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QGrpcStartInterceptor::QGrpcStartInterceptor()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QGrpcStartInterceptor.__init__' has no cute function yet. Qt's "
+        "'QGrpcStartInterceptor::QGrpcStartInterceptor()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

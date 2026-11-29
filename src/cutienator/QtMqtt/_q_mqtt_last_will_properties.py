@@ -397,6 +397,18 @@ class QMqttLastWillProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttLastWillProperties:
+    """
+    Gives a new QMqttLastWillProperties made by Qt's copy constructor: a C++
+    QMqttLastWillProperties of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMqttLastWillProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttLastWillProperties:
+    """As '__copy__': C++ copies a QMqttLastWillProperties whole."""
+    return QMqttLastWillProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

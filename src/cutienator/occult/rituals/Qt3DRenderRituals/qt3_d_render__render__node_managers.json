@@ -147,6 +147,225 @@
     ],
     "ritual_ZN10Qt3DRender6Render12NodeManagers4dataINS0_8MaterialENS0_15MaterialManagerEN8Qt3DCore7QHandleIS3_EEEEPT_T1_": [
       "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12NodeManagersC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers15m_cameraManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers15m_cameraManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers20m_renderNodesManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers20m_renderNodesManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers17m_materialManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers17m_materialManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers20m_worldMatrixManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers20m_worldMatrixManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers15m_shaderManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers15m_shaderManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers22m_shaderBuilderManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers22m_shaderBuilderManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers18m_techniqueManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers18m_techniqueManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers15m_effectManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers15m_effectManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers19m_renderPassManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers19m_renderPassManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers16m_textureManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers16m_textureManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers21m_textureImageManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers21m_textureImageManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers14m_layerManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers14m_layerManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers22m_levelOfDetailManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers22m_levelOfDetailManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers18m_filterKeyManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers18m_filterKeyManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers19m_frameGraphManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers19m_frameGraphManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers18m_transformManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers18m_transformManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers21m_renderTargetManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers21m_renderTargetManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers14m_sceneManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers14m_sceneManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers19m_attachmentManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers19m_attachmentManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers18m_parameterManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers18m_parameterManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers19m_shaderDataManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers19m_shaderDataManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers15m_bufferManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers15m_bufferManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers18m_attributeManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers18m_attributeManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers17m_geometryManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers17m_geometryManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers25m_geometryRendererManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers25m_geometryRendererManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers21m_objectPickerManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers21m_objectPickerManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers18m_rayCasterManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers18m_rayCasterManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers14m_lightManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers14m_lightManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers25m_environmentLightManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers25m_environmentLightManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers19m_computeJobManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers19m_computeJobManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers20m_renderStateManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers20m_renderStateManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers17m_armatureManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers17m_armatureManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers17m_skeletonManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers17m_skeletonManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers14m_jointManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers14m_jointManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers20m_shaderImageManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers20m_shaderImageManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12NodeManagers21m_pickingProxyManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12NodeManagers21m_pickingProxyManager": [
+      "nothing", "address", "address"
     ]
   }
 }

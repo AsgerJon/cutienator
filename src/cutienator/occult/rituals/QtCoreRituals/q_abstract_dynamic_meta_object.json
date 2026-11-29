@@ -26,6 +26,8 @@
     ],
     "ritual_own_ZN26QAbstractDynamicMetaObject19toDynamicMetaObjectEP7QObject": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN26QAbstractDynamicMetaObjectC1Ev": ["address"],
+    "ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_": ["address", "address"]
   }
 }

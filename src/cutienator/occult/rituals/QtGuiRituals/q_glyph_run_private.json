@@ -8,6 +8,60 @@
     "ritual_ZN16QGlyphRunPrivateC1Ev": ["address"],
     "ritual_ZN16QGlyphRunPrivateC1ERKS_": ["address", "address"],
     "ritual_ZN16QGlyphRunPrivate3getERK9QGlyphRun": ["address", "address"],
-    "ritual_ZN16QGlyphRunPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QGlyphRunPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_16QGlyphRunPrivate12glyphIndexes": ["address", "address"],
+    "ritual_set_16QGlyphRunPrivate12glyphIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate14glyphPositions": ["address", "address"],
+    "ritual_set_16QGlyphRunPrivate14glyphPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate13stringIndexes": ["address", "address"],
+    "ritual_set_16QGlyphRunPrivate13stringIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate7rawFont": ["address", "address"],
+    "ritual_set_16QGlyphRunPrivate7rawFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate12boundingRect": ["address", "address"],
+    "ritual_set_16QGlyphRunPrivate12boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate12sourceString": ["text", "address"],
+    "ritual_set_16QGlyphRunPrivate12sourceString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QGlyphRunPrivate5flags": ["int", "address"],
+    "ritual_set_16QGlyphRunPrivate5flags": ["nothing", "address", "int"],
+    "ritual_get_16QGlyphRunPrivate14glyphIndexData": ["address", "address"],
+    "ritual_set_16QGlyphRunPrivate14glyphIndexData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate18glyphIndexDataSize": ["int", "address"],
+    "ritual_set_16QGlyphRunPrivate18glyphIndexDataSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QGlyphRunPrivate17glyphPositionData": [
+      "address", "address"
+    ],
+    "ritual_set_16QGlyphRunPrivate17glyphPositionData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGlyphRunPrivate21glyphPositionDataSize": [
+      "int", "address"
+    ],
+    "ritual_set_16QGlyphRunPrivate21glyphPositionDataSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QGlyphRunPrivate14textRangeStart": ["int", "address"],
+    "ritual_set_16QGlyphRunPrivate14textRangeStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QGlyphRunPrivate12textRangeEnd": ["int", "address"],
+    "ritual_set_16QGlyphRunPrivate12textRangeEnd": [
+      "nothing", "address", "int"
+    ]
   }
 }

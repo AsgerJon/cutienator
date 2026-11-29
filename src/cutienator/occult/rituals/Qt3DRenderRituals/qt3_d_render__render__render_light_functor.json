@@ -22,6 +22,21 @@
     ],
     "ritual_own_ZNK10Qt3DRender6Render18RenderLightFunctor6createEN8Qt3DCore7QNodeIdE": [
       "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render18RenderLightFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18RenderLightFunctor10m_managers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18RenderLightFunctor10m_managers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render18RenderLightFunctor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render18RenderLightFunctor10m_renderer": [
+      "nothing", "address", "address"
     ]
   }
 }

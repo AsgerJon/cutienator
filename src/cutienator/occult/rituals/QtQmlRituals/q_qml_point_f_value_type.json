@@ -23,6 +23,7 @@
     "ritual_ZN19QQmlPointFValueType4setYEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN19QQmlPointFValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQmlPointFValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQmlPointFValueTypeC1ERKS_": ["address", "address"]
   }
 }

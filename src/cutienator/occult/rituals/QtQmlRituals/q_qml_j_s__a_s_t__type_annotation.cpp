@@ -264,3 +264,39 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST14TypeAnnotation18lastSourceLoc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::TypeAnnotation::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Type * QQmlJS::AST::TypeAnnotation::type
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Type *ritual_get_6QQmlJS3AST14TypeAnnotation4type(
+    QQmlJS::AST::TypeAnnotation *self) {
+  return self->type;
+}
+
+//  writes the data member Type * QQmlJS::AST::TypeAnnotation::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14TypeAnnotation4type(
+    QQmlJS::AST::TypeAnnotation *self,
+    QQmlJS::AST::Type *value) {
+  self->type = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::TypeAnnotation::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14TypeAnnotation10colonToken(
+    QQmlJS::AST::TypeAnnotation *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::TypeAnnotation::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14TypeAnnotation10colonToken(
+    QQmlJS::AST::TypeAnnotation *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

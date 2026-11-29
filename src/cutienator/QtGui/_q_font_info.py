@@ -302,6 +302,17 @@ class QFontInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFontInfo:
+    """
+    Gives a new QFontInfo made by Qt's copy constructor: a C++ QFontInfo of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QFontInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontInfo:
+    """As '__copy__': C++ copies a QFontInfo whole."""
+    return QFontInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

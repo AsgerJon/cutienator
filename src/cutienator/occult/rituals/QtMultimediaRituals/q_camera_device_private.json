@@ -15,6 +15,36 @@
       "bool", "address", "address"
     ],
     "ritual_ZN20QCameraDevicePrivate6createEv": ["address", "address"],
-    "ritual_ZN20QCameraDevicePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN20QCameraDevicePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN20QCameraDevicePrivateC1Ev": ["address"],
+    "ritual_ZN20QCameraDevicePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_20QCameraDevicePrivate2id": ["address", "address"],
+    "ritual_set_20QCameraDevicePrivate2id": ["nothing", "address", "address"],
+    "ritual_get_20QCameraDevicePrivate11description": ["text", "address"],
+    "ritual_set_20QCameraDevicePrivate11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QCameraDevicePrivate9isDefault": ["bool", "address"],
+    "ritual_set_20QCameraDevicePrivate9isDefault": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCameraDevicePrivate8position": ["int", "address"],
+    "ritual_set_20QCameraDevicePrivate8position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCameraDevicePrivate11orientation": ["int", "address"],
+    "ritual_set_20QCameraDevicePrivate11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCameraDevicePrivate16photoResolutions": [
+      "address", "address"
+    ],
+    "ritual_set_20QCameraDevicePrivate16photoResolutions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCameraDevicePrivate12videoFormats": ["address", "address"],
+    "ritual_set_20QCameraDevicePrivate12videoFormats": [
+      "nothing", "address", "address"
+    ]
   }
 }

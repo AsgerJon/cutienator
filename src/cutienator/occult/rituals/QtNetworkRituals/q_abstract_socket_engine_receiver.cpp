@@ -184,3 +184,13 @@ bool ritual_take_QAbstractSocketEngineReceiver(
     void *call) {
   return static_cast<CuteQAbstractSocketEngineReceiver *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractSocketEngineReceiver::QAbstractSocketEngineReceiver()
+extern "C" Q_DECL_EXPORT
+QAbstractSocketEngineReceiver *ritual_ZN29QAbstractSocketEngineReceiverC1Ev() {
+  return new CuteQAbstractSocketEngineReceiver();
+}

@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QInputChordData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +38,10 @@ class QInputChordData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QInputChordData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DInput::QInputChordData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QInputChordData that Python can read are attributes, 2 in all:
+  'chordIds', 'timeout'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +86,13 @@ class QInputChordData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QInputChordData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  chordIds = Field()
+  timeout = Field()
 
   #  Virtual Variables
 
@@ -84,9 +100,65 @@ class QInputChordData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @chordIds.GET
+  def _getChordIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DInput::QInputChordData::chordIds' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DInput::QInputChordData. It keeps this object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeIdVector
+    #      Qt3DInput::QInputChordData::chordIds
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput15QInputChordData8chordIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @timeout.GET
+  def _getTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DInput::QInputChordData::timeout'.
+    """
+    #  reads the data member int Qt3DInput::QInputChordData::timeout
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput15QInputChordData7timeout',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @chordIds.SET
+  def _setChordIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DInput::QInputChordData::chordIds'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('chordIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member Qt3DCore::QNodeIdVector
+    #      Qt3DInput::QInputChordData::chordIds
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput15QInputChordData8chordIds',
+        self._valueOf(value),
+    )
+
+  @timeout.SET
+  def _setTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DInput::QInputChordData::timeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timeout', value, int)
+    #  writes the data member int Qt3DInput::QInputChordData::timeout
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput15QInputChordData7timeout', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +168,59 @@ class QInputChordData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QInputChordData:
+    """
+    Gives a new Qt3DInput::QInputChordData made by Qt's copy constructor: a
+    C++ Qt3DInput::QInputChordData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QInputChordData(self)
+
+  def __deepcopy__(self, memo: dict) -> QInputChordData:
+    """As '__copy__': C++ copies a Qt3DInput::QInputChordData whole."""
+    return QInputChordData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputChordData::QInputChordData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputchorddata.html#QInputChordData
+    """
+    #  Qt3DInput::QInputChordData::QInputChordData()
+    self._noteCreation(QInputChordData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput15QInputChordDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QInputChordData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QInputChordData::QInputChordData(const
+    Qt3DInput::QInputChordData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputchorddata.html#QInputChordData
+
+    Parameters
+    ----------
+
+    other : QInputChordData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QInputChordData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QInputChordData::QInputChordData(const
+    #      Qt3DInput::QInputChordData &other)
+    self._noteCreation(QInputChordData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput15QInputChordDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

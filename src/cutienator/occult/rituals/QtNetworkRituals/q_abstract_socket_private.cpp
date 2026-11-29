@@ -656,3 +656,540 @@ bool ritual_own_ZN22QAbstractSocketPrivate13writeToSocketEv(
     QAbstractSocketPrivate *self) {
   return self->QAbstractSocketPrivate::writeToSocket();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QAbstractSocketPrivate::emittedReadyRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate16emittedReadyRead(
+    QAbstractSocketPrivate *self) {
+  return self->emittedReadyRead;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::emittedReadyRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate16emittedReadyRead(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->emittedReadyRead = value;
+}
+
+//  reads the data member bool QAbstractSocketPrivate::emittedBytesWritten
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate19emittedBytesWritten(
+    QAbstractSocketPrivate *self) {
+  return self->emittedBytesWritten;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::emittedBytesWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate19emittedBytesWritten(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->emittedBytesWritten = value;
+}
+
+//  reads the data member bool QAbstractSocketPrivate::abortCalled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate11abortCalled(
+    QAbstractSocketPrivate *self) {
+  return self->abortCalled;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::abortCalled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate11abortCalled(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->abortCalled = value;
+}
+
+//  reads the data member bool QAbstractSocketPrivate::pendingClose
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate12pendingClose(
+    QAbstractSocketPrivate *self) {
+  return self->pendingClose;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::pendingClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate12pendingClose(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->pendingClose = value;
+}
+
+//  reads the data member QAbstractSocket::PauseModes
+//      QAbstractSocketPrivate::pauseMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSocketPrivate9pauseMode(
+    QAbstractSocketPrivate *self) {
+  return static_cast<int>(self->pauseMode.toInt());
+}
+
+//  writes the data member QAbstractSocket::PauseModes
+//      QAbstractSocketPrivate::pauseMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate9pauseMode(
+    QAbstractSocketPrivate *self,
+    int value) {
+  self->pauseMode = QFlags<QAbstractSocket::PauseMode>::fromInt(value);
+}
+
+//  reads the data member QString QAbstractSocketPrivate::hostName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractSocketPrivate8hostName(
+    QAbstractSocketPrivate *self) {
+  return new QString(self->hostName);
+}
+
+//  writes the data member QString QAbstractSocketPrivate::hostName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate8hostName(
+    QAbstractSocketPrivate *self,
+    const QString *value) {
+  self->hostName = *value;
+}
+
+//  reads the data member quint16 QAbstractSocketPrivate::port
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_22QAbstractSocketPrivate4port(
+    QAbstractSocketPrivate *self) {
+  return self->port;
+}
+
+//  writes the data member quint16 QAbstractSocketPrivate::port
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate4port(
+    QAbstractSocketPrivate *self,
+    quint16 value) {
+  self->port = value;
+}
+
+//  reads the data member QHostAddress QAbstractSocketPrivate::host
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_22QAbstractSocketPrivate4host(
+    QAbstractSocketPrivate *self) {
+  return &self->host;
+}
+
+//  writes the data member QHostAddress QAbstractSocketPrivate::host
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate4host(
+    QAbstractSocketPrivate *self,
+    const QHostAddress *value) {
+  self->host = *value;
+}
+
+//  reads the data member QList<QHostAddress>
+//      QAbstractSocketPrivate::addresses
+extern "C" Q_DECL_EXPORT
+QList<QHostAddress> *ritual_get_22QAbstractSocketPrivate9addresses(
+    QAbstractSocketPrivate *self) {
+  return &self->addresses;
+}
+
+//  writes the data member QList<QHostAddress>
+//      QAbstractSocketPrivate::addresses
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate9addresses(
+    QAbstractSocketPrivate *self,
+    const QList<QHostAddress> *value) {
+  self->addresses = *value;
+}
+
+//  reads the data member quint16 QAbstractSocketPrivate::localPort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_22QAbstractSocketPrivate9localPort(
+    QAbstractSocketPrivate *self) {
+  return self->localPort;
+}
+
+//  writes the data member quint16 QAbstractSocketPrivate::localPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate9localPort(
+    QAbstractSocketPrivate *self,
+    quint16 value) {
+  self->localPort = value;
+}
+
+//  reads the data member quint16 QAbstractSocketPrivate::peerPort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_22QAbstractSocketPrivate8peerPort(
+    QAbstractSocketPrivate *self) {
+  return self->peerPort;
+}
+
+//  writes the data member quint16 QAbstractSocketPrivate::peerPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate8peerPort(
+    QAbstractSocketPrivate *self,
+    quint16 value) {
+  self->peerPort = value;
+}
+
+//  reads the data member QHostAddress QAbstractSocketPrivate::localAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_22QAbstractSocketPrivate12localAddress(
+    QAbstractSocketPrivate *self) {
+  return &self->localAddress;
+}
+
+//  writes the data member QHostAddress QAbstractSocketPrivate::localAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate12localAddress(
+    QAbstractSocketPrivate *self,
+    const QHostAddress *value) {
+  self->localAddress = *value;
+}
+
+//  reads the data member QHostAddress QAbstractSocketPrivate::peerAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_22QAbstractSocketPrivate11peerAddress(
+    QAbstractSocketPrivate *self) {
+  return &self->peerAddress;
+}
+
+//  writes the data member QHostAddress QAbstractSocketPrivate::peerAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate11peerAddress(
+    QAbstractSocketPrivate *self,
+    const QHostAddress *value) {
+  self->peerAddress = *value;
+}
+
+//  reads the data member QString QAbstractSocketPrivate::peerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractSocketPrivate8peerName(
+    QAbstractSocketPrivate *self) {
+  return new QString(self->peerName);
+}
+
+//  writes the data member QString QAbstractSocketPrivate::peerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate8peerName(
+    QAbstractSocketPrivate *self,
+    const QString *value) {
+  self->peerName = *value;
+}
+
+//  reads the data member QAbstractSocketEngine *
+//      QAbstractSocketPrivate::socketEngine
+extern "C" Q_DECL_EXPORT
+QAbstractSocketEngine *ritual_get_22QAbstractSocketPrivate12socketEngine(
+    QAbstractSocketPrivate *self) {
+  return self->socketEngine;
+}
+
+//  writes the data member QAbstractSocketEngine *
+//      QAbstractSocketPrivate::socketEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate12socketEngine(
+    QAbstractSocketPrivate *self,
+    QAbstractSocketEngine *value) {
+  self->socketEngine = value;
+}
+
+//  reads the data member qintptr
+//      QAbstractSocketPrivate::cachedSocketDescriptor
+extern "C" Q_DECL_EXPORT
+qintptr ritual_get_22QAbstractSocketPrivate22cachedSocketDescriptor(
+    QAbstractSocketPrivate *self) {
+  return self->cachedSocketDescriptor;
+}
+
+//  writes the data member qintptr
+//      QAbstractSocketPrivate::cachedSocketDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate22cachedSocketDescriptor(
+    QAbstractSocketPrivate *self,
+    qintptr value) {
+  self->cachedSocketDescriptor = value;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QAbstractSocketPrivate::proxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_22QAbstractSocketPrivate5proxy(
+    QAbstractSocketPrivate *self) {
+  return &self->proxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QAbstractSocketPrivate::proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate5proxy(
+    QAbstractSocketPrivate *self,
+    const QNetworkProxy *value) {
+  self->proxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QAbstractSocketPrivate::proxyInUse
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_22QAbstractSocketPrivate10proxyInUse(
+    QAbstractSocketPrivate *self) {
+  return &self->proxyInUse;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QAbstractSocketPrivate::proxyInUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate10proxyInUse(
+    QAbstractSocketPrivate *self,
+    const QNetworkProxy *value) {
+  self->proxyInUse = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QString QAbstractSocketPrivate::protocolTag
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstractSocketPrivate11protocolTag(
+    QAbstractSocketPrivate *self) {
+  return new QString(self->protocolTag);
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QString QAbstractSocketPrivate::protocolTag
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate11protocolTag(
+    QAbstractSocketPrivate *self,
+    const QString *value) {
+  self->protocolTag = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  reads the data member qint64 QAbstractSocketPrivate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QAbstractSocketPrivate17readBufferMaxSize(
+    QAbstractSocketPrivate *self) {
+  return self->readBufferMaxSize;
+}
+
+//  writes the data member qint64 QAbstractSocketPrivate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate17readBufferMaxSize(
+    QAbstractSocketPrivate *self,
+    qint64 value) {
+  self->readBufferMaxSize = value;
+}
+
+//  reads the data member bool QAbstractSocketPrivate::isBuffered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate10isBuffered(
+    QAbstractSocketPrivate *self) {
+  return self->isBuffered;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::isBuffered
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate10isBuffered(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->isBuffered = value;
+}
+
+//  reads the data member bool QAbstractSocketPrivate::hasPendingData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate14hasPendingData(
+    QAbstractSocketPrivate *self) {
+  return self->hasPendingData;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::hasPendingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate14hasPendingData(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->hasPendingData = value;
+}
+
+//  reads the data member bool QAbstractSocketPrivate::hasPendingDatagram
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate18hasPendingDatagram(
+    QAbstractSocketPrivate *self) {
+  return self->hasPendingDatagram;
+}
+
+//  writes the data member bool QAbstractSocketPrivate::hasPendingDatagram
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate18hasPendingDatagram(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->hasPendingDatagram = value;
+}
+
+//  reads the data member quint32
+//      QAbstractSocketPrivate::bytesWrittenEmissionCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QAbstractSocketPrivate25bytesWrittenEmissionCount(
+    QAbstractSocketPrivate *self) {
+  return self->bytesWrittenEmissionCount;
+}
+
+//  writes the data member quint32
+//      QAbstractSocketPrivate::bytesWrittenEmissionCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate25bytesWrittenEmissionCount(
+    QAbstractSocketPrivate *self,
+    quint32 value) {
+  self->bytesWrittenEmissionCount = value;
+}
+
+//  reads the data member QTimer * QAbstractSocketPrivate::connectTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_22QAbstractSocketPrivate12connectTimer(
+    QAbstractSocketPrivate *self) {
+  return self->connectTimer;
+}
+
+//  writes the data member QTimer * QAbstractSocketPrivate::connectTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate12connectTimer(
+    QAbstractSocketPrivate *self,
+    QTimer *value) {
+  self->connectTimer = value;
+}
+
+//  reads the data member int QAbstractSocketPrivate::hostLookupId
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSocketPrivate12hostLookupId(
+    QAbstractSocketPrivate *self) {
+  return self->hostLookupId;
+}
+
+//  writes the data member int QAbstractSocketPrivate::hostLookupId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate12hostLookupId(
+    QAbstractSocketPrivate *self,
+    int value) {
+  self->hostLookupId = value;
+}
+
+//  reads the data member QAbstractSocket::SocketType
+//      QAbstractSocketPrivate::socketType
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketType ritual_get_22QAbstractSocketPrivate10socketType(
+    QAbstractSocketPrivate *self) {
+  return self->socketType;
+}
+
+//  writes the data member QAbstractSocket::SocketType
+//      QAbstractSocketPrivate::socketType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate10socketType(
+    QAbstractSocketPrivate *self,
+    QAbstractSocket::SocketType value) {
+  self->socketType = value;
+}
+
+//  reads the data member QAbstractSocket::SocketState
+//      QAbstractSocketPrivate::state
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketState ritual_get_22QAbstractSocketPrivate5state(
+    QAbstractSocketPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QAbstractSocket::SocketState
+//      QAbstractSocketPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate5state(
+    QAbstractSocketPrivate *self,
+    QAbstractSocket::SocketState value) {
+  self->state = value;
+}
+
+//  reads the data member QAbstractSocket::SocketError
+//      QAbstractSocketPrivate::socketError
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketError ritual_get_22QAbstractSocketPrivate11socketError(
+    QAbstractSocketPrivate *self) {
+  return self->socketError;
+}
+
+//  writes the data member QAbstractSocket::SocketError
+//      QAbstractSocketPrivate::socketError
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate11socketError(
+    QAbstractSocketPrivate *self,
+    QAbstractSocket::SocketError value) {
+  self->socketError = value;
+}
+
+//  reads the data member QAbstractSocket::NetworkLayerProtocol
+//      QAbstractSocketPrivate::preferredNetworkLayerProtocol
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::NetworkLayerProtocol ritual_get_22QAbstractSocketPrivate29preferredNetworkLayerProtocol(
+    QAbstractSocketPrivate *self) {
+  return self->preferredNetworkLayerProtocol;
+}
+
+//  writes the data member QAbstractSocket::NetworkLayerProtocol
+//      QAbstractSocketPrivate::preferredNetworkLayerProtocol
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate29preferredNetworkLayerProtocol(
+    QAbstractSocketPrivate *self,
+    QAbstractSocket::NetworkLayerProtocol value) {
+  self->preferredNetworkLayerProtocol = value;
+}
+
+//  reads the data member bool
+//      QAbstractSocketPrivate::prePauseReadSocketNotifierState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate31prePauseReadSocketNotifierState(
+    QAbstractSocketPrivate *self) {
+  return self->prePauseReadSocketNotifierState;
+}
+
+//  writes the data member bool
+//      QAbstractSocketPrivate::prePauseReadSocketNotifierState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate31prePauseReadSocketNotifierState(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->prePauseReadSocketNotifierState = value;
+}
+
+//  reads the data member bool
+//      QAbstractSocketPrivate::prePauseWriteSocketNotifierState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate32prePauseWriteSocketNotifierState(
+    QAbstractSocketPrivate *self) {
+  return self->prePauseWriteSocketNotifierState;
+}
+
+//  writes the data member bool
+//      QAbstractSocketPrivate::prePauseWriteSocketNotifierState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate32prePauseWriteSocketNotifierState(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->prePauseWriteSocketNotifierState = value;
+}
+
+//  reads the data member bool
+//      QAbstractSocketPrivate::prePauseExceptionSocketNotifierState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSocketPrivate36prePauseExceptionSocketNotifierState(
+    QAbstractSocketPrivate *self) {
+  return self->prePauseExceptionSocketNotifierState;
+}
+
+//  writes the data member bool
+//      QAbstractSocketPrivate::prePauseExceptionSocketNotifierState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSocketPrivate36prePauseExceptionSocketNotifierState(
+    QAbstractSocketPrivate *self,
+    bool value) {
+  self->prePauseExceptionSocketNotifierState = value;
+}

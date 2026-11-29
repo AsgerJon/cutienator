@@ -30,6 +30,30 @@
       "unsigned int", "address"
     ],
     "ritual_ZNK21QMimeMagicRuleMatcher8mimetypeEv": ["text", "address"],
-    "ritual_ZN21QMimeMagicRuleMatcherD1Ev": ["nothing", "address"]
+    "ritual_ZN21QMimeMagicRuleMatcherD1Ev": ["nothing", "address"],
+    "ritual_ZN21QMimeMagicRuleMatcherC1ERKS_": ["address", "address"],
+    "ritual_get_21QMimeMagicRuleMatcher6m_list": ["address", "address"],
+    "ritual_set_21QMimeMagicRuleMatcher6m_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QMimeMagicRuleMatcher10m_priority": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QMimeMagicRuleMatcher10m_priority": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QMimeMagicRuleMatcher10m_mimetype": ["text", "address"],
+    "ritual_set_21QMimeMagicRuleMatcher10m_mimetype": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_QMimeMagicRuleMatcher": ["address"],
+    "ritual_list_add_QMimeMagicRuleMatcher": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QMimeMagicRuleMatcher": ["long long", "address"],
+    "ritual_list_at_QMimeMagicRuleMatcher": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QMimeMagicRuleMatcher": ["nothing", "address"]
   }
 }

@@ -7,6 +7,33 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilderD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilderC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder25activeUniformNamesToValue": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder25activeUniformNamesToValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder17m_uniformNamesIds": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder19m_shaderDataManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder19m_shaderDataManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder16m_textureManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render24UniformBlockValueBuilder16m_textureManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render24UniformBlockValueBuilder12m_viewMatrix": [
+      "address", "address"
     ]
   }
 }

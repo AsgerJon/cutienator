@@ -29,6 +29,20 @@
     ],
     "ritual_own_ZNK26QQuickImageTextureProvider7textureEv": [
       "address", "address"
+    ],
+    "ritual_get_26QQuickImageTextureProvider9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickImageTextureProvider9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickImageTextureProvider8m_smooth": ["bool", "address"],
+    "ritual_set_26QQuickImageTextureProvider8m_smooth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickImageTextureProvider8m_mipmap": ["bool", "address"],
+    "ritual_set_26QQuickImageTextureProvider8m_mipmap": [
+      "nothing", "address", "bool"
     ]
   }
 }

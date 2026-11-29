@@ -36,6 +36,8 @@
     ],
     "ritual_own_ZN14Q3DBarsPrivate18handleAxisZChangedEP15QAbstract3DAxis": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14Q3DBarsPrivate8m_shared": ["address", "address"],
+    "ritual_set_14Q3DBarsPrivate8m_shared": ["nothing", "address", "address"]
   }
 }

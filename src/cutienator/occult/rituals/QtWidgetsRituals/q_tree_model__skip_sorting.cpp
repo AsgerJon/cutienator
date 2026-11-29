@@ -26,3 +26,36 @@ void ritual_ZN10QTreeModel11SkipSortingD1Ev(QTreeModel::SkipSorting *self) {
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+
+//  QTreeModel::SkipSorting::SkipSorting(const QTreeModel::SkipSorting
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTreeModel::SkipSorting *ritual_ZN10QTreeModel11SkipSortingC1ERKS0_(
+    const QTreeModel::SkipSorting *other) {
+  return new QTreeModel::SkipSorting(*other);
+}
+
+//  reads the data member const QTreeModel *const
+//      QTreeModel::SkipSorting::model
+extern "C" Q_DECL_EXPORT
+const QTreeModel *ritual_get_10QTreeModel11SkipSorting5model(
+    QTreeModel::SkipSorting *self) {
+  return self->model;
+}
+
+//  reads the data member const bool QTreeModel::SkipSorting::previous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QTreeModel11SkipSorting8previous(
+    QTreeModel::SkipSorting *self) {
+  return self->previous;
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

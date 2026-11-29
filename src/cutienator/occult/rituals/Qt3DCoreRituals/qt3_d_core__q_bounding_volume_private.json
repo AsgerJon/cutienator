@@ -26,6 +26,66 @@
     ],
     "ritual_own_ZN8Qt3DCore22QBoundingVolumePrivate7setViewEPNS_13QGeometryViewE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate6m_view": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate18m_implicitMinPoint": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate18m_implicitMinPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate18m_implicitMaxPoint": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate18m_implicitMaxPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate16m_implicitCenter": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate16m_implicitCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate10m_minPoint": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate10m_minPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate10m_maxPoint": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate10m_maxPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate16m_implicitRadius": [
+      "float", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate16m_implicitRadius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate21m_implicitPointsValid": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate21m_implicitPointsValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate21m_explicitPointsValid": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate21m_explicitPointsValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider": [
+      "nothing", "address", "bool"
     ]
   }
 }

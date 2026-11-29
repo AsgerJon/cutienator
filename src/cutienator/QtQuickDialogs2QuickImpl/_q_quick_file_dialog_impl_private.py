@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,12 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   'setFileDialogListViewCurrentIndex',
   'tryUpdateFileDialogListViewCurrentIndex',
   'fileDialogListViewCountChanged', 'handleAccept', 'handleClick',
-  'selectFile'. It can be made from Python, in 1 way; see '__init__'.
+  'selectFile'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickFileDialogImplPrivate that Python can read are
+  attributes, 10 in all: 'currentFolder', 'selectedFile',
+  'lastButtonClicked', 'nameFilters', 'selectedNameFilter', 'acceptLabel',
+  'rejectLabel', 'setCurrentIndexToInitiallySelectedFile', 'cachedFileList',
+  'pendingCurrentIndexToSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,6 +190,21 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFileDialogImplPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  currentFolder = Field()
+  selectedFile = Field()
+  lastButtonClicked = Field()
+  nameFilters = Field()
+  selectedNameFilter = Field()
+  acceptLabel = Field()
+  rejectLabel = Field()
+  setCurrentIndexToInitiallySelectedFile = Field()
+  cachedFileList = Field()
+  pendingCurrentIndexToSet = Field()
 
   #  Virtual Variables
 
@@ -190,9 +212,313 @@ class QQuickFileDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentFolder.GET
+  def _getCurrentFolder(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickFileDialogImplPrivate::currentFolder'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileDialogImplPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickFileDialogImplPrivate::currentFolder
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate13currentFolder',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @selectedFile.GET
+  def _getSelectedFile(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickFileDialogImplPrivate::selectedFile'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileDialogImplPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickFileDialogImplPrivate::selectedFile
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate12selectedFile',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @lastButtonClicked.GET
+  def _getLastButtonClicked(self) -> Optional[QQuickAbstractButton]:
+    """
+    Reads Qt's data member 'QQuickAbstractButton *
+    QQuickFileDialogImplPrivate::lastButtonClicked'.
+    """
+    #  reads the data member QQuickAbstractButton *
+    #      QQuickFileDialogImplPrivate::lastButtonClicked
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate17lastButtonClicked',
+    )
+    from ..QtQuickTemplates2 import QQuickAbstractButton
+    return QQuickAbstractButton._cuteAt(address)
+
+  @nameFilters.GET
+  def _getNameFilters(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQuickFileDialogImplPrivate::nameFilters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickFileDialogImplPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQuickFileDialogImplPrivate::nameFilters
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate11nameFilters',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @selectedNameFilter.GET
+  def _getSelectedNameFilter(self) -> Optional[QQuickFileNameFilter]:
+    """
+    Reads Qt's data member 'QQuickFileNameFilter *
+    QQuickFileDialogImplPrivate::selectedNameFilter'.
+    """
+    #  reads the data member QQuickFileNameFilter *
+    #      QQuickFileDialogImplPrivate::selectedNameFilter
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate18selectedNameFilter',
+    )
+    from ..QtQuickDialogs2Utils import QQuickFileNameFilter
+    return QQuickFileNameFilter._cuteAt(address)
+
+  @acceptLabel.GET
+  def _getAcceptLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickFileDialogImplPrivate::acceptLabel'.
+    """
+    #  reads the data member QString QQuickFileDialogImplPrivate::acceptLabel
+    return self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate11acceptLabel',
+    )
+
+  @rejectLabel.GET
+  def _getRejectLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickFileDialogImplPrivate::rejectLabel'.
+    """
+    #  reads the data member QString QQuickFileDialogImplPrivate::rejectLabel
+    return self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate11rejectLabel',
+    )
+
+  @setCurrentIndexToInitiallySelectedFile.GET
+  def _getSetCurrentIndexToInitiallySelectedFile(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickFileDialogImplPrivate::setCurrentIndexToInitiallySelectedFile'.
+    """
+    #  reads the data member bool QQuickFileDialogImplPrivate::
+    #      setCurrentIndexToInitiallySelectedFile
+    return self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate38setCurrentIndexToInitial'
+        'lySelectedFile',
+    )
+
+  @cachedFileList.GET
+  def _getCachedFileList(self) -> QList[QFileInfo]:
+    """
+    Reads Qt's data member 'QFileInfoList
+    QQuickFileDialogImplPrivate::cachedFileList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickFileDialogImplPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFileInfoList
+    #      QQuickFileDialogImplPrivate::cachedFileList
+    address = self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate14cachedFileList',
+    )
+    from ..QtCore import QFileInfo
+    return QList[QFileInfo]._cuteInside(address, self)
+
+  @pendingCurrentIndexToSet.GET
+  def _getPendingCurrentIndexToSet(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickFileDialogImplPrivate::pendingCurrentIndexToSet'.
+    """
+    #  reads the data member int
+    #      QQuickFileDialogImplPrivate::pendingCurrentIndexToSet
+    return self.uglySide.call(
+        'ritual_get_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentFolder.SET
+  def _setCurrentFolder(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuickFileDialogImplPrivate::currentFolder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('currentFolder', value, QUrl)
+    #  writes the data member QUrl QQuickFileDialogImplPrivate::currentFolder
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate13currentFolder',
+        self._valueOf(value),
+    )
+
+  @selectedFile.SET
+  def _setSelectedFile(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickFileDialogImplPrivate::selectedFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('selectedFile', value, QUrl)
+    #  writes the data member QUrl QQuickFileDialogImplPrivate::selectedFile
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate12selectedFile',
+        self._valueOf(value),
+    )
+
+  @lastButtonClicked.SET
+  def _setLastButtonClicked(self, value: QQuickAbstractButton) -> None:
+    """
+    Writes Qt's data member 'QQuickAbstractButton *
+    QQuickFileDialogImplPrivate::lastButtonClicked'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickAbstractButton
+    if not isinstance(value, (QQuickAbstractButton, NoneType)):
+      raise TypeException(
+          'lastButtonClicked', value, QQuickAbstractButton, NoneType)
+    #  writes the data member QQuickAbstractButton *
+    #      QQuickFileDialogImplPrivate::lastButtonClicked
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate17lastButtonClicked',
+        self._addressOf(value),
+    )
+
+  @nameFilters.SET
+  def _setNameFilters(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQuickFileDialogImplPrivate::nameFilters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('nameFilters', value, QStringList)
+    #  writes the data member QStringList
+    #      QQuickFileDialogImplPrivate::nameFilters
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate11nameFilters',
+        self._valueOf(value),
+    )
+
+  @selectedNameFilter.SET
+  def _setSelectedNameFilter(self, value: QQuickFileNameFilter) -> None:
+    """
+    Writes Qt's data member 'QQuickFileNameFilter *
+    QQuickFileDialogImplPrivate::selectedNameFilter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickDialogs2Utils import QQuickFileNameFilter
+    if not isinstance(value, (QQuickFileNameFilter, NoneType)):
+      raise TypeException(
+          'selectedNameFilter', value, QQuickFileNameFilter, NoneType)
+    #  writes the data member QQuickFileNameFilter *
+    #      QQuickFileDialogImplPrivate::selectedNameFilter
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate18selectedNameFilter',
+        self._addressOf(value),
+    )
+
+  @acceptLabel.SET
+  def _setAcceptLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickFileDialogImplPrivate::acceptLabel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('acceptLabel', value, str)
+    #  writes the data member QString
+    #      QQuickFileDialogImplPrivate::acceptLabel
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate11acceptLabel', value,
+    )
+
+  @rejectLabel.SET
+  def _setRejectLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickFileDialogImplPrivate::rejectLabel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('rejectLabel', value, str)
+    #  writes the data member QString
+    #      QQuickFileDialogImplPrivate::rejectLabel
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate11rejectLabel', value,
+    )
+
+  @setCurrentIndexToInitiallySelectedFile.SET
+  def _setSetCurrentIndexToInitiallySelectedFile(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickFileDialogImplPrivate::setCurrentIndexToInitiallySelectedFile'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'setCurrentIndexToInitiallySelectedFile', value, bool)
+    #  writes the data member bool QQuickFileDialogImplPrivate::
+    #      setCurrentIndexToInitiallySelectedFile
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate38setCurrentIndexToInitial'
+        'lySelectedFile',
+        value,
+    )
+
+  @cachedFileList.SET
+  def _setCachedFileList(self, value: QList[QFileInfo]) -> None:
+    """
+    Writes Qt's data member 'QFileInfoList
+    QQuickFileDialogImplPrivate::cachedFileList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QFileInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[QFileInfo](value)
+    if not isinstance(value, QList[QFileInfo]):
+      raise TypeException('cachedFileList', value, QList[QFileInfo])
+    #  writes the data member QFileInfoList
+    #      QQuickFileDialogImplPrivate::cachedFileList
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate14cachedFileList',
+        self._valueOf(value),
+    )
+
+  @pendingCurrentIndexToSet.SET
+  def _setPendingCurrentIndexToSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickFileDialogImplPrivate::pendingCurrentIndexToSet'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pendingCurrentIndexToSet', value, int)
+    #  writes the data member int
+    #      QQuickFileDialogImplPrivate::pendingCurrentIndexToSet
+    self.uglySide.call(
+        'ritual_set_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet',
+        value,
+    )
 
   @overload(QStringList)
   def setNameFilters(self, filters: QStringList) -> None:

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QFileDevice, QIODevicePrivate
@@ -39,7 +41,9 @@ class QFileDevicePrivate(QIODevicePrivate):
   Every function of Qt's QFileDevicePrivate that has a ritual and that Python
   can call so far, 6 names in all: 'q_func', 'engine', 'permissions',
   'setPermissions', 'ensureFlushed', 'setError'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QFileDevicePrivate that
+  Python can read are attributes, 4 in all: 'cachedSize', 'handleFlags',
+  'error', 'lastWasWrite'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +115,62 @@ class QFileDevicePrivate(QIODevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileDevicePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cachedSize = Field()
+  handleFlags = Field()
+  error = Field()
+  lastWasWrite = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cachedSize.GET
+  def _getCachedSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QFileDevicePrivate::cachedSize'.
+    """
+    #  reads the data member qint64 QFileDevicePrivate::cachedSize
+    return self.uglySide.call('ritual_get_18QFileDevicePrivate10cachedSize')
+
+  @handleFlags.GET
+  def _getHandleFlags(self) -> QFileDevice.FileHandleFlags:
+    """
+    Reads Qt's data member 'QFileDevice::FileHandleFlags
+    QFileDevicePrivate::handleFlags'.
+    """
+    #  reads the data member QFileDevice::FileHandleFlags
+    #      QFileDevicePrivate::handleFlags
+    return QFileDevice.FileHandleFlags(self.uglySide.call(
+        'ritual_get_18QFileDevicePrivate11handleFlags',
+    ))
+
+  @error.GET
+  def _getError(self) -> QFileDevice.FileError:
+    """
+    Reads Qt's data member 'QFileDevice::FileError
+    QFileDevicePrivate::error'.
+    """
+    #  reads the data member QFileDevice::FileError QFileDevicePrivate::error
+    return QFileDevice.FileError(self.uglySide.call(
+        'ritual_get_18QFileDevicePrivate5error',
+    ))
+
+  @lastWasWrite.GET
+  def _getLastWasWrite(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileDevicePrivate::lastWasWrite'.
+    """
+    #  reads the data member bool QFileDevicePrivate::lastWasWrite
+    return self.uglySide.call(
+        'ritual_get_18QFileDevicePrivate12lastWasWrite',
+    )
 
   def engine(self) -> Optional[QAbstractFileEngine]:
     """
@@ -174,6 +228,58 @@ class QFileDevicePrivate(QIODevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cachedSize.SET
+  def _setCachedSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QFileDevicePrivate::cachedSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cachedSize', value, int)
+    #  writes the data member qint64 QFileDevicePrivate::cachedSize
+    self.uglySide.call('ritual_set_18QFileDevicePrivate10cachedSize', value)
+
+  @handleFlags.SET
+  def _setHandleFlags(self, value: QFileDevice.FileHandleFlags) -> None:
+    """
+    Writes Qt's data member 'QFileDevice::FileHandleFlags
+    QFileDevicePrivate::handleFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QFileDevice.FileHandleFlags):
+      raise TypeException('handleFlags', value, QFileDevice.FileHandleFlags)
+    #  writes the data member QFileDevice::FileHandleFlags
+    #      QFileDevicePrivate::handleFlags
+    self.uglySide.call(
+        'ritual_set_18QFileDevicePrivate11handleFlags', value.value,
+    )
+
+  @error.SET
+  def _setError(self, value: QFileDevice.FileError) -> None:
+    """
+    Writes Qt's data member 'QFileDevice::FileError
+    QFileDevicePrivate::error'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QFileDevice.FileError):
+      raise TypeException('error', value, QFileDevice.FileError)
+    #  writes the data member QFileDevice::FileError
+    #      QFileDevicePrivate::error
+    self.uglySide.call('ritual_set_18QFileDevicePrivate5error', value.value)
+
+  @lastWasWrite.SET
+  def _setLastWasWrite(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileDevicePrivate::lastWasWrite'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lastWasWrite', value, bool)
+    #  writes the data member bool QFileDevicePrivate::lastWasWrite
+    self.uglySide.call(
+        'ritual_set_18QFileDevicePrivate12lastWasWrite', value,
+    )
 
   @overload(QFileDevice.Permissions)
   def setPermissions(self, perms: QFileDevice.Permissions) -> bool:

@@ -449,3 +449,28 @@ size_t ritual_own_ZNK15QGeoPathPrivate4hashEm(
     size_t seed) {
   return self->QGeoPathPrivate::hash(seed);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoPathPrivate::QGeoPathPrivate(const QGeoPathPrivate &other)
+extern "C" Q_DECL_EXPORT
+QGeoPathPrivate *ritual_ZN15QGeoPathPrivateC1ERKS_(
+    const QGeoPathPrivate *other) {
+  return new CuteQGeoPathPrivate(*other);
+}
+
+//  reads the data member qreal QGeoPathPrivate::m_width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_15QGeoPathPrivate7m_width(QGeoPathPrivate *self) {
+  return self->m_width;
+}
+
+//  writes the data member qreal QGeoPathPrivate::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGeoPathPrivate7m_width(
+    QGeoPathPrivate *self,
+    qreal value) {
+  self->m_width = value;
+}

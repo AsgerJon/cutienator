@@ -1075,3 +1075,222 @@ QQuickPopup::PopupType ritual_own_ZNK17QQuickMenuPrivate17resolvedPopupTypeEv(
 }
 
 #endif  // QT_CONFIG(qml_object_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_object_model)
+#include <QtCore/qobject.h>
+#include <QtCore/qstring.h>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickicon_p.h>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquicknativemenuitem_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickMenuPrivate::cascade
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickMenuPrivate7cascade(QQuickMenuPrivate *self) {
+  return self->cascade;
+}
+
+//  writes the data member bool QQuickMenuPrivate::cascade
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate7cascade(
+    QQuickMenuPrivate *self,
+    bool value) {
+  self->cascade = value;
+}
+
+//  reads the data member bool QQuickMenuPrivate::collapsibleSeparators
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickMenuPrivate21collapsibleSeparators(
+    QQuickMenuPrivate *self) {
+  return self->collapsibleSeparators;
+}
+
+//  writes the data member bool QQuickMenuPrivate::collapsibleSeparators
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate21collapsibleSeparators(
+    QQuickMenuPrivate *self,
+    bool value) {
+  self->collapsibleSeparators = value;
+}
+
+//  reads the data member bool QQuickMenuPrivate::updatingCollapsedSeparators
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickMenuPrivate27updatingCollapsedSeparators(
+    QQuickMenuPrivate *self) {
+  return self->updatingCollapsedSeparators;
+}
+
+//  writes the data member bool
+//      QQuickMenuPrivate::updatingCollapsedSeparators
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate27updatingCollapsedSeparators(
+    QQuickMenuPrivate *self,
+    bool value) {
+  self->updatingCollapsedSeparators = value;
+}
+
+//  reads the data member bool QQuickMenuPrivate::triedToCreateNativeMenu
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickMenuPrivate23triedToCreateNativeMenu(
+    QQuickMenuPrivate *self) {
+  return self->triedToCreateNativeMenu;
+}
+
+//  writes the data member bool QQuickMenuPrivate::triedToCreateNativeMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate23triedToCreateNativeMenu(
+    QQuickMenuPrivate *self,
+    bool value) {
+  self->triedToCreateNativeMenu = value;
+}
+
+//  reads the data member int QQuickMenuPrivate::hoverTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickMenuPrivate10hoverTimer(QQuickMenuPrivate *self) {
+  return self->hoverTimer;
+}
+
+//  writes the data member int QQuickMenuPrivate::hoverTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate10hoverTimer(
+    QQuickMenuPrivate *self,
+    int value) {
+  self->hoverTimer = value;
+}
+
+//  reads the data member int QQuickMenuPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickMenuPrivate12currentIndex(QQuickMenuPrivate *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member int QQuickMenuPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate12currentIndex(
+    QQuickMenuPrivate *self,
+    int value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member qreal QQuickMenuPrivate::overlap
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickMenuPrivate7overlap(QQuickMenuPrivate *self) {
+  return self->overlap;
+}
+
+//  writes the data member qreal QQuickMenuPrivate::overlap
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate7overlap(
+    QQuickMenuPrivate *self,
+    qreal value) {
+  self->overlap = value;
+}
+
+//  reads the data member qreal QQuickMenuPrivate::textPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickMenuPrivate11textPadding(QQuickMenuPrivate *self) {
+  return self->textPadding;
+}
+
+//  writes the data member qreal QQuickMenuPrivate::textPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate11textPadding(
+    QQuickMenuPrivate *self,
+    qreal value) {
+  self->textPadding = value;
+}
+
+//  reads the data member QList<QObject *> QQuickMenuPrivate::contentData
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_17QQuickMenuPrivate11contentData(
+    QQuickMenuPrivate *self) {
+  return &self->contentData;
+}
+
+//  writes the data member QList<QObject *> QQuickMenuPrivate::contentData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate11contentData(
+    QQuickMenuPrivate *self,
+    const QList<QObject *> *value) {
+  self->contentData = *value;
+}
+
+//  reads the data member QQmlComponent * QQuickMenuPrivate::delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_17QQuickMenuPrivate8delegate(
+    QQuickMenuPrivate *self) {
+  return self->delegate;
+}
+
+//  writes the data member QQmlComponent * QQuickMenuPrivate::delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate8delegate(
+    QQuickMenuPrivate *self,
+    QQmlComponent *value) {
+  self->delegate = value;
+}
+
+//  reads the data member QString QQuickMenuPrivate::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQuickMenuPrivate5title(QQuickMenuPrivate *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QQuickMenuPrivate::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate5title(
+    QQuickMenuPrivate *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QQuickIcon QQuickMenuPrivate::icon
+extern "C" Q_DECL_EXPORT
+QQuickIcon *ritual_get_17QQuickMenuPrivate4icon(QQuickMenuPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QQuickIcon QQuickMenuPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate4icon(
+    QQuickMenuPrivate *self,
+    const QQuickIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QList<QQuickNativeMenuItem *>
+//      QQuickMenuPrivate::nativeItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickNativeMenuItem *> *ritual_get_17QQuickMenuPrivate11nativeItems(
+    QQuickMenuPrivate *self) {
+  return &self->nativeItems;
+}
+
+//  writes the data member QList<QQuickNativeMenuItem *>
+//      QQuickMenuPrivate::nativeItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate11nativeItems(
+    QQuickMenuPrivate *self,
+    const QList<QQuickNativeMenuItem *> *value) {
+  self->nativeItems = *value;
+}
+
+//  reads the data member qreal QQuickMenuPrivate::lastDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickMenuPrivate20lastDevicePixelRatio(
+    QQuickMenuPrivate *self) {
+  return self->lastDevicePixelRatio;
+}
+
+//  writes the data member qreal QQuickMenuPrivate::lastDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickMenuPrivate20lastDevicePixelRatio(
+    QQuickMenuPrivate *self,
+    qreal value) {
+  self->lastDevicePixelRatio = value;
+}
+
+#endif  // QT_CONFIG(qml_object_model)

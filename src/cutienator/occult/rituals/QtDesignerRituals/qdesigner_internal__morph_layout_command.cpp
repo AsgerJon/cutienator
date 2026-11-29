@@ -204,3 +204,95 @@ void ritual_own_ZN18qdesigner_internal18MorphLayoutCommand4undoEv(
     qdesigner_internal::MorphLayoutCommand *self) {
   self->qdesigner_internal::MorphLayoutCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtWidgets/qwidget.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member BreakLayoutCommand *
+//      qdesigner_internal::MorphLayoutCommand::m_breakLayoutCommand
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::BreakLayoutCommand *ritual_get_18qdesigner_internal18MorphLayoutCommand20m_breakLayoutCommand(
+    qdesigner_internal::MorphLayoutCommand *self) {
+  return self->m_breakLayoutCommand;
+}
+
+//  writes the data member BreakLayoutCommand *
+//      qdesigner_internal::MorphLayoutCommand::m_breakLayoutCommand
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MorphLayoutCommand20m_breakLayoutCommand(
+    qdesigner_internal::MorphLayoutCommand *self,
+    qdesigner_internal::BreakLayoutCommand *value) {
+  self->m_breakLayoutCommand = value;
+}
+
+//  reads the data member LayoutCommand *
+//      qdesigner_internal::MorphLayoutCommand::m_layoutCommand
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutCommand *ritual_get_18qdesigner_internal18MorphLayoutCommand15m_layoutCommand(
+    qdesigner_internal::MorphLayoutCommand *self) {
+  return self->m_layoutCommand;
+}
+
+//  writes the data member LayoutCommand *
+//      qdesigner_internal::MorphLayoutCommand::m_layoutCommand
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MorphLayoutCommand15m_layoutCommand(
+    qdesigner_internal::MorphLayoutCommand *self,
+    qdesigner_internal::LayoutCommand *value) {
+  self->m_layoutCommand = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::MorphLayoutCommand::m_newType
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal18MorphLayoutCommand9m_newType(
+    qdesigner_internal::MorphLayoutCommand *self) {
+  return self->m_newType;
+}
+
+//  writes the data member int
+//      qdesigner_internal::MorphLayoutCommand::m_newType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MorphLayoutCommand9m_newType(
+    qdesigner_internal::MorphLayoutCommand *self,
+    int value) {
+  self->m_newType = value;
+}
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::MorphLayoutCommand::m_widgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal18MorphLayoutCommand9m_widgets(
+    qdesigner_internal::MorphLayoutCommand *self) {
+  return &self->m_widgets;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::MorphLayoutCommand::m_widgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MorphLayoutCommand9m_widgets(
+    qdesigner_internal::MorphLayoutCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_widgets = *value;
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::MorphLayoutCommand::m_layoutBase
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal18MorphLayoutCommand12m_layoutBase(
+    qdesigner_internal::MorphLayoutCommand *self) {
+  return self->m_layoutBase;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::MorphLayoutCommand::m_layoutBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18MorphLayoutCommand12m_layoutBase(
+    qdesigner_internal::MorphLayoutCommand *self,
+    QWidget *value) {
+  self->m_layoutBase = value;
+}

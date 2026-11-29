@@ -1817,3 +1817,705 @@ void ritual_drop_QGraphsView__QQmlListProperty_QObject(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  reads the data member AxisRenderer * QGraphsView::m_axisRenderer
+extern "C" Q_DECL_EXPORT
+AxisRenderer *ritual_get_11QGraphsView14m_axisRenderer(QGraphsView *self) {
+  return self->m_axisRenderer;
+}
+
+//  writes the data member AxisRenderer * QGraphsView::m_axisRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_axisRenderer(
+    QGraphsView *self,
+    AxisRenderer *value) {
+  self->m_axisRenderer = value;
+}
+
+//  reads the data member BarsRenderer * QGraphsView::m_barsRenderer
+extern "C" Q_DECL_EXPORT
+BarsRenderer *ritual_get_11QGraphsView14m_barsRenderer(QGraphsView *self) {
+  return self->m_barsRenderer;
+}
+
+//  writes the data member BarsRenderer * QGraphsView::m_barsRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_barsRenderer(
+    QGraphsView *self,
+    BarsRenderer *value) {
+  self->m_barsRenderer = value;
+}
+
+//  reads the data member PointRenderer * QGraphsView::m_pointRenderer
+extern "C" Q_DECL_EXPORT
+PointRenderer *ritual_get_11QGraphsView15m_pointRenderer(QGraphsView *self) {
+  return self->m_pointRenderer;
+}
+
+//  writes the data member PointRenderer * QGraphsView::m_pointRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView15m_pointRenderer(
+    QGraphsView *self,
+    PointRenderer *value) {
+  self->m_pointRenderer = value;
+}
+
+//  reads the data member PieRenderer * QGraphsView::m_pieRenderer
+extern "C" Q_DECL_EXPORT
+PieRenderer *ritual_get_11QGraphsView13m_pieRenderer(QGraphsView *self) {
+  return self->m_pieRenderer;
+}
+
+//  writes the data member PieRenderer * QGraphsView::m_pieRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_pieRenderer(
+    QGraphsView *self,
+    PieRenderer *value) {
+  self->m_pieRenderer = value;
+}
+
+//  reads the data member AreaRenderer * QGraphsView::m_areaRenderer
+extern "C" Q_DECL_EXPORT
+AreaRenderer *ritual_get_11QGraphsView14m_areaRenderer(QGraphsView *self) {
+  return self->m_areaRenderer;
+}
+
+//  writes the data member AreaRenderer * QGraphsView::m_areaRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_areaRenderer(
+    QGraphsView *self,
+    AreaRenderer *value) {
+  self->m_areaRenderer = value;
+}
+
+//  reads the data member CustomRenderer * QGraphsView::m_customRenderer
+extern "C" Q_DECL_EXPORT
+CustomRenderer *ritual_get_11QGraphsView16m_customRenderer(
+    QGraphsView *self) {
+  return self->m_customRenderer;
+}
+
+//  writes the data member CustomRenderer * QGraphsView::m_customRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView16m_customRenderer(
+    QGraphsView *self,
+    CustomRenderer *value) {
+  self->m_customRenderer = value;
+}
+
+//  reads the data member QList<QObject *> QGraphsView::m_seriesList
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_11QGraphsView12m_seriesList(QGraphsView *self) {
+  return &self->m_seriesList;
+}
+
+//  writes the data member QList<QObject *> QGraphsView::m_seriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_seriesList(
+    QGraphsView *self,
+    const QList<QObject *> *value) {
+  self->m_seriesList = *value;
+}
+
+//  reads the data member QQuickRectangle *
+//      QGraphsView::m_backgroundRectangle
+extern "C" Q_DECL_EXPORT
+QQuickRectangle *ritual_get_11QGraphsView21m_backgroundRectangle(
+    QGraphsView *self) {
+  return self->m_backgroundRectangle;
+}
+
+//  writes the data member QQuickRectangle *
+//      QGraphsView::m_backgroundRectangle
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView21m_backgroundRectangle(
+    QGraphsView *self,
+    QQuickRectangle *value) {
+  self->m_backgroundRectangle = value;
+}
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  reads the data member QCPainterItem * QGraphsView::m_painterItem
+extern "C" Q_DECL_EXPORT
+QCPainterItem *ritual_get_11QGraphsView13m_painterItem(QGraphsView *self) {
+  return self->m_painterItem;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  writes the data member QCPainterItem * QGraphsView::m_painterItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_painterItem(
+    QGraphsView *self,
+    QCPainterItem *value) {
+  self->m_painterItem = value;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+//  reads the data member QAbstractAxis * QGraphsView::m_axisX
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_11QGraphsView7m_axisX(QGraphsView *self) {
+  return self->m_axisX;
+}
+
+//  writes the data member QAbstractAxis * QGraphsView::m_axisX
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView7m_axisX(
+    QGraphsView *self,
+    QAbstractAxis *value) {
+  self->m_axisX = value;
+}
+
+//  reads the data member QAbstractAxis * QGraphsView::m_axisY
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_11QGraphsView7m_axisY(QGraphsView *self) {
+  return self->m_axisY;
+}
+
+//  writes the data member QAbstractAxis * QGraphsView::m_axisY
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView7m_axisY(
+    QGraphsView *self,
+    QAbstractAxis *value) {
+  self->m_axisY = value;
+}
+
+//  reads the data member Qt::Orientation QGraphsView::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_11QGraphsView13m_orientation(QGraphsView *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation QGraphsView::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_orientation(
+    QGraphsView *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member QGraphsTheme * QGraphsView::m_theme
+extern "C" Q_DECL_EXPORT
+QGraphsTheme *ritual_get_11QGraphsView7m_theme(QGraphsView *self) {
+  return self->m_theme;
+}
+
+//  writes the data member QGraphsTheme * QGraphsView::m_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView7m_theme(
+    QGraphsView *self,
+    QGraphsTheme *value) {
+  self->m_theme = value;
+}
+
+//  reads the data member QGraphsTheme * QGraphsView::m_defaultTheme
+extern "C" Q_DECL_EXPORT
+QGraphsTheme *ritual_get_11QGraphsView14m_defaultTheme(QGraphsView *self) {
+  return self->m_defaultTheme;
+}
+
+//  writes the data member QGraphsTheme * QGraphsView::m_defaultTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_defaultTheme(
+    QGraphsView *self,
+    QGraphsTheme *value) {
+  self->m_defaultTheme = value;
+}
+
+//  reads the data member qsizetype QGraphsView::m_graphSeriesCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_11QGraphsView18m_graphSeriesCount(QGraphsView *self) {
+  return self->m_graphSeriesCount;
+}
+
+//  writes the data member qsizetype QGraphsView::m_graphSeriesCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView18m_graphSeriesCount(
+    QGraphsView *self,
+    qsizetype value) {
+  self->m_graphSeriesCount = value;
+}
+
+//  reads the data member bool QGraphsView::m_clipPlotArea
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QGraphsView14m_clipPlotArea(QGraphsView *self) {
+  return self->m_clipPlotArea;
+}
+
+//  writes the data member bool QGraphsView::m_clipPlotArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_clipPlotArea(
+    QGraphsView *self,
+    bool value) {
+  self->m_clipPlotArea = value;
+}
+
+//  reads the data member qreal QGraphsView::m_marginTop
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView11m_marginTop(QGraphsView *self) {
+  return self->m_marginTop;
+}
+
+//  writes the data member qreal QGraphsView::m_marginTop
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView11m_marginTop(QGraphsView *self, qreal value) {
+  self->m_marginTop = value;
+}
+
+//  reads the data member qreal QGraphsView::m_marginBottom
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView14m_marginBottom(QGraphsView *self) {
+  return self->m_marginBottom;
+}
+
+//  writes the data member qreal QGraphsView::m_marginBottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_marginBottom(
+    QGraphsView *self,
+    qreal value) {
+  self->m_marginBottom = value;
+}
+
+//  reads the data member qreal QGraphsView::m_marginLeft
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView12m_marginLeft(QGraphsView *self) {
+  return self->m_marginLeft;
+}
+
+//  writes the data member qreal QGraphsView::m_marginLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_marginLeft(QGraphsView *self, qreal value) {
+  self->m_marginLeft = value;
+}
+
+//  reads the data member qreal QGraphsView::m_marginRight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView13m_marginRight(QGraphsView *self) {
+  return self->m_marginRight;
+}
+
+//  writes the data member qreal QGraphsView::m_marginRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_marginRight(
+    QGraphsView *self,
+    qreal value) {
+  self->m_marginRight = value;
+}
+
+//  reads the data member QRectF QGraphsView::m_plotArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QGraphsView10m_plotArea(QGraphsView *self) {
+  return &self->m_plotArea;
+}
+
+//  writes the data member QRectF QGraphsView::m_plotArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView10m_plotArea(
+    QGraphsView *self,
+    const QRectF *value) {
+  self->m_plotArea = *value;
+}
+
+//  reads the data member QRectF QGraphsView::m_x1AxisArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QGraphsView12m_x1AxisArea(QGraphsView *self) {
+  return &self->m_x1AxisArea;
+}
+
+//  writes the data member QRectF QGraphsView::m_x1AxisArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_x1AxisArea(
+    QGraphsView *self,
+    const QRectF *value) {
+  self->m_x1AxisArea = *value;
+}
+
+//  reads the data member QRectF QGraphsView::m_x2AxisArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QGraphsView12m_x2AxisArea(QGraphsView *self) {
+  return &self->m_x2AxisArea;
+}
+
+//  writes the data member QRectF QGraphsView::m_x2AxisArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_x2AxisArea(
+    QGraphsView *self,
+    const QRectF *value) {
+  self->m_x2AxisArea = *value;
+}
+
+//  reads the data member QRectF QGraphsView::m_y1AxisArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QGraphsView12m_y1AxisArea(QGraphsView *self) {
+  return &self->m_y1AxisArea;
+}
+
+//  writes the data member QRectF QGraphsView::m_y1AxisArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_y1AxisArea(
+    QGraphsView *self,
+    const QRectF *value) {
+  self->m_y1AxisArea = *value;
+}
+
+//  reads the data member QRectF QGraphsView::m_y2AxisArea
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QGraphsView12m_y2AxisArea(QGraphsView *self) {
+  return &self->m_y2AxisArea;
+}
+
+//  writes the data member QRectF QGraphsView::m_y2AxisArea
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_y2AxisArea(
+    QGraphsView *self,
+    const QRectF *value) {
+  self->m_y2AxisArea = *value;
+}
+
+//  reads the data member qreal QGraphsView::m_y1AxisWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView13m_y1AxisWidth(QGraphsView *self) {
+  return self->m_y1AxisWidth;
+}
+
+//  writes the data member qreal QGraphsView::m_y1AxisWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_y1AxisWidth(
+    QGraphsView *self,
+    qreal value) {
+  self->m_y1AxisWidth = value;
+}
+
+//  reads the data member qreal QGraphsView::m_y2AxisWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView13m_y2AxisWidth(QGraphsView *self) {
+  return self->m_y2AxisWidth;
+}
+
+//  writes the data member qreal QGraphsView::m_y2AxisWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_y2AxisWidth(
+    QGraphsView *self,
+    qreal value) {
+  self->m_y2AxisWidth = value;
+}
+
+//  reads the data member qreal QGraphsView::m_x1AxisHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView14m_x1AxisHeight(QGraphsView *self) {
+  return self->m_x1AxisHeight;
+}
+
+//  writes the data member qreal QGraphsView::m_x1AxisHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_x1AxisHeight(
+    QGraphsView *self,
+    qreal value) {
+  self->m_x1AxisHeight = value;
+}
+
+//  reads the data member qreal QGraphsView::m_x2AxisHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView14m_x2AxisHeight(QGraphsView *self) {
+  return self->m_x2AxisHeight;
+}
+
+//  writes the data member qreal QGraphsView::m_x2AxisHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_x2AxisHeight(
+    QGraphsView *self,
+    qreal value) {
+  self->m_x2AxisHeight = value;
+}
+
+//  reads the data member int QGraphsView::m_hoverCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QGraphsView12m_hoverCount(QGraphsView *self) {
+  return self->m_hoverCount;
+}
+
+//  writes the data member int QGraphsView::m_hoverCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView12m_hoverCount(QGraphsView *self, int value) {
+  self->m_hoverCount = value;
+}
+
+//  reads the data member qreal QGraphsView::m_axisXSmoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView16m_axisXSmoothing(QGraphsView *self) {
+  return self->m_axisXSmoothing;
+}
+
+//  writes the data member qreal QGraphsView::m_axisXSmoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView16m_axisXSmoothing(
+    QGraphsView *self,
+    qreal value) {
+  self->m_axisXSmoothing = value;
+}
+
+//  reads the data member qreal QGraphsView::m_axisYSmoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView16m_axisYSmoothing(QGraphsView *self) {
+  return self->m_axisYSmoothing;
+}
+
+//  writes the data member qreal QGraphsView::m_axisYSmoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView16m_axisYSmoothing(
+    QGraphsView *self,
+    qreal value) {
+  self->m_axisYSmoothing = value;
+}
+
+//  reads the data member qreal QGraphsView::m_gridSmoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView15m_gridSmoothing(QGraphsView *self) {
+  return self->m_gridSmoothing;
+}
+
+//  writes the data member qreal QGraphsView::m_gridSmoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView15m_gridSmoothing(
+    QGraphsView *self,
+    qreal value) {
+  self->m_gridSmoothing = value;
+}
+
+//  reads the data member bool QGraphsView::m_isShadowVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QGraphsView17m_isShadowVisible(QGraphsView *self) {
+  return self->m_isShadowVisible;
+}
+
+//  writes the data member bool QGraphsView::m_isShadowVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView17m_isShadowVisible(
+    QGraphsView *self,
+    bool value) {
+  self->m_isShadowVisible = value;
+}
+
+//  reads the data member QColor QGraphsView::m_shadowColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11QGraphsView13m_shadowColor(QGraphsView *self) {
+  return &self->m_shadowColor;
+}
+
+//  writes the data member QColor QGraphsView::m_shadowColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_shadowColor(
+    QGraphsView *self,
+    const QColor *value) {
+  self->m_shadowColor = *value;
+}
+
+//  reads the data member qreal QGraphsView::m_shadowBarWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView16m_shadowBarWidth(QGraphsView *self) {
+  return self->m_shadowBarWidth;
+}
+
+//  writes the data member qreal QGraphsView::m_shadowBarWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView16m_shadowBarWidth(
+    QGraphsView *self,
+    qreal value) {
+  self->m_shadowBarWidth = value;
+}
+
+//  reads the data member qreal QGraphsView::m_shadowXOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView15m_shadowXOffset(QGraphsView *self) {
+  return self->m_shadowXOffset;
+}
+
+//  writes the data member qreal QGraphsView::m_shadowXOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView15m_shadowXOffset(
+    QGraphsView *self,
+    qreal value) {
+  self->m_shadowXOffset = value;
+}
+
+//  reads the data member qreal QGraphsView::m_shadowYOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView15m_shadowYOffset(QGraphsView *self) {
+  return self->m_shadowYOffset;
+}
+
+//  writes the data member qreal QGraphsView::m_shadowYOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView15m_shadowYOffset(
+    QGraphsView *self,
+    qreal value) {
+  self->m_shadowYOffset = value;
+}
+
+//  reads the data member qreal QGraphsView::m_shadowSmoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView17m_shadowSmoothing(QGraphsView *self) {
+  return self->m_shadowSmoothing;
+}
+
+//  writes the data member qreal QGraphsView::m_shadowSmoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView17m_shadowSmoothing(
+    QGraphsView *self,
+    qreal value) {
+  self->m_shadowSmoothing = value;
+}
+
+//  reads the data member ZoomStyle QGraphsView::m_zoomStyle
+extern "C" Q_DECL_EXPORT
+QGraphsView::ZoomStyle ritual_get_11QGraphsView11m_zoomStyle(
+    QGraphsView *self) {
+  return self->m_zoomStyle;
+}
+
+//  writes the data member ZoomStyle QGraphsView::m_zoomStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView11m_zoomStyle(
+    QGraphsView *self,
+    QGraphsView::ZoomStyle value) {
+  self->m_zoomStyle = value;
+}
+
+//  reads the data member PanStyle QGraphsView::m_panStyle
+extern "C" Q_DECL_EXPORT
+QGraphsView::PanStyle ritual_get_11QGraphsView10m_panStyle(
+    QGraphsView *self) {
+  return self->m_panStyle;
+}
+
+//  writes the data member PanStyle QGraphsView::m_panStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView10m_panStyle(
+    QGraphsView *self,
+    QGraphsView::PanStyle value) {
+  self->m_panStyle = value;
+}
+
+//  reads the data member qreal QGraphsView::m_zoomSensitivity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QGraphsView17m_zoomSensitivity(QGraphsView *self) {
+  return self->m_zoomSensitivity;
+}
+
+//  writes the data member qreal QGraphsView::m_zoomSensitivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView17m_zoomSensitivity(
+    QGraphsView *self,
+    qreal value) {
+  self->m_zoomSensitivity = value;
+}
+
+//  reads the data member bool QGraphsView::m_zoomAreaEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QGraphsView17m_zoomAreaEnabled(QGraphsView *self) {
+  return self->m_zoomAreaEnabled;
+}
+
+//  writes the data member bool QGraphsView::m_zoomAreaEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView17m_zoomAreaEnabled(
+    QGraphsView *self,
+    bool value) {
+  self->m_zoomAreaEnabled = value;
+}
+
+//  reads the data member QQmlComponent * QGraphsView::m_zoomAreaDelegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_11QGraphsView18m_zoomAreaDelegate(
+    QGraphsView *self) {
+  return self->m_zoomAreaDelegate;
+}
+
+//  writes the data member QQmlComponent * QGraphsView::m_zoomAreaDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView18m_zoomAreaDelegate(
+    QGraphsView *self,
+    QQmlComponent *value) {
+  self->m_zoomAreaDelegate = value;
+}
+
+//  reads the data member QQuickItem * QGraphsView::m_zoomAreaItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_11QGraphsView14m_zoomAreaItem(QGraphsView *self) {
+  return self->m_zoomAreaItem;
+}
+
+//  writes the data member QQuickItem * QGraphsView::m_zoomAreaItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_zoomAreaItem(
+    QGraphsView *self,
+    QQuickItem *value) {
+  self->m_zoomAreaItem = value;
+}
+
+//  reads the data member QQuickPinchHandler * QGraphsView::m_pinchHandler
+extern "C" Q_DECL_EXPORT
+QQuickPinchHandler *ritual_get_11QGraphsView14m_pinchHandler(
+    QGraphsView *self) {
+  return self->m_pinchHandler;
+}
+
+//  writes the data member QQuickPinchHandler * QGraphsView::m_pinchHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView14m_pinchHandler(
+    QGraphsView *self,
+    QQuickPinchHandler *value) {
+  self->m_pinchHandler = value;
+}
+
+//  reads the data member bool QGraphsView::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QGraphsView13m_initialized(QGraphsView *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QGraphsView::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView13m_initialized(QGraphsView *self, bool value) {
+  self->m_initialized = value;
+}
+
+#if QT_CONFIG(graphs_2d_high_quality_backend)
+//  reads the data member bool QGraphsView::m_useCanvasPainter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QGraphsView18m_useCanvasPainter(QGraphsView *self) {
+  return self->m_useCanvasPainter;
+}
+#endif  // QT_CONFIG(graphs_2d_high_quality_backend)
+
+#if QT_CONFIG(graphs_2d_high_quality_backend)
+//  writes the data member bool QGraphsView::m_useCanvasPainter
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView18m_useCanvasPainter(
+    QGraphsView *self,
+    bool value) {
+  self->m_useCanvasPainter = value;
+}
+#endif  // QT_CONFIG(graphs_2d_high_quality_backend)
+
+//  reads the data member bool QGraphsView::m_dynamicLabelMargins
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QGraphsView21m_dynamicLabelMargins(QGraphsView *self) {
+  return self->m_dynamicLabelMargins;
+}
+
+//  writes the data member bool QGraphsView::m_dynamicLabelMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QGraphsView21m_dynamicLabelMargins(
+    QGraphsView *self,
+    bool value) {
+  self->m_dynamicLabelMargins = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

@@ -32,6 +32,8 @@
     ],
     "ritual_drop_QSSGLightmapLoader__QList_std_pair_QString_QSSGLightmapIODataTag": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_18QSSGLightmapLoader1d": ["address", "address"],
+    "ritual_set_18QSSGLightmapLoader1d": ["nothing", "address", "address"]
   }
 }

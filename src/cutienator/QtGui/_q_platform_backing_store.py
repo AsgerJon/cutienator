@@ -65,6 +65,9 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
     *resourceUpdates, const QRegion &dirtyRegion, TextureFlags *flags)
     const': names 'QPlatformBackingStore::TextureFlags', which has no cute
     class yet.
+  - Qt's 'reads the data member QPlatformBackingStorePrivate *
+    QPlatformBackingStore::d_ptr': gives 'QPlatformBackingStorePrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

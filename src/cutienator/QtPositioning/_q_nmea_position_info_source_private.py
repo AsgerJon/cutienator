@@ -17,9 +17,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
+from . import QGeoPositionInfoSource, QNmeaPositionInfoSource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -56,7 +59,13 @@ class QNmeaPositionInfoSourcePrivate(QObject):
   'emitPendingUpdate', 'sourceDataClosed', 'updateRequestTimeout',
   'openSourceDevice', 'prepareSourceDevice', 'emitUpdated'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QNmeaPositionInfoSourcePrivate that Python
+  can read are attributes, 16 in all: 'm_updateMode', 'm_lastUpdate',
+  'm_invokedStart', 'm_positionError', 'm_userEquivalentRangeError',
+  'm_source', 'm_nmeaReader', 'm_pendingUpdate', 'm_currentDate',
+  'm_updateTimer', 'm_requestTimer', 'm_horizontalAccuracy',
+  'm_verticalAccuracy', 'm_noUpdateLastInterval', 'm_updateTimeoutSent',
+  'm_connectedReadyRead'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +126,249 @@ class QNmeaPositionInfoSourcePrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNmeaPositionInfoSourcePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_updateMode = Field()
+  m_lastUpdate = Field()
+  m_invokedStart = Field()
+  m_positionError = Field()
+  m_userEquivalentRangeError = Field()
+  m_source = Field()
+  m_nmeaReader = Field()
+  m_pendingUpdate = Field()
+  m_currentDate = Field()
+  m_updateTimer = Field()
+  m_requestTimer = Field()
+  m_horizontalAccuracy = Field()
+  m_verticalAccuracy = Field()
+  m_noUpdateLastInterval = Field()
+  m_updateTimeoutSent = Field()
+  m_connectedReadyRead = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_updateMode.GET
+  def _getM_updateMode(self) -> QNmeaPositionInfoSource.UpdateMode:
+    """
+    Reads Qt's data member 'QNmeaPositionInfoSource::UpdateMode
+    QNmeaPositionInfoSourcePrivate::m_updateMode'.
+    """
+    #  reads the data member QNmeaPositionInfoSource::UpdateMode
+    #      QNmeaPositionInfoSourcePrivate::m_updateMode
+    return QNmeaPositionInfoSource.UpdateMode(self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate12m_updateMode',
+    ))
+
+  @m_lastUpdate.GET
+  def _getM_lastUpdate(self) -> QGeoPositionInfo:
+    """
+    Reads Qt's data member 'QGeoPositionInfo
+    QNmeaPositionInfoSourcePrivate::m_lastUpdate' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNmeaPositionInfoSourcePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGeoPositionInfo
+    #      QNmeaPositionInfoSourcePrivate::m_lastUpdate
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate12m_lastUpdate',
+    )
+    from . import QGeoPositionInfo
+    return QGeoPositionInfo._cuteInside(address, self)
+
+  @m_invokedStart.GET
+  def _getM_invokedStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_invokedStart'.
+    """
+    #  reads the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_invokedStart
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate14m_invokedStart',
+    )
+
+  @m_positionError.GET
+  def _getM_positionError(self) -> QGeoPositionInfoSource.Error:
+    """
+    Reads Qt's data member 'QGeoPositionInfoSource::Error
+    QNmeaPositionInfoSourcePrivate::m_positionError'.
+    """
+    #  reads the data member QGeoPositionInfoSource::Error
+    #      QNmeaPositionInfoSourcePrivate::m_positionError
+    return QGeoPositionInfoSource.Error(self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate15m_positionError',
+    ))
+
+  @m_userEquivalentRangeError.GET
+  def _getM_userEquivalentRangeError(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QNmeaPositionInfoSourcePrivate::m_userEquivalentRangeError'.
+    """
+    #  reads the data member double
+    #      QNmeaPositionInfoSourcePrivate::m_userEquivalentRangeError
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate26m_userEquivalentRange'
+        'Error',
+    )
+
+  @m_source.GET
+  def _getM_source(self) -> Optional[QNmeaPositionInfoSource]:
+    """
+    Reads Qt's data member 'QNmeaPositionInfoSource *
+    QNmeaPositionInfoSourcePrivate::m_source'.
+    """
+    #  reads the data member QNmeaPositionInfoSource *
+    #      QNmeaPositionInfoSourcePrivate::m_source
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate8m_source',
+    )
+    return QNmeaPositionInfoSource._cuteAt(address)
+
+  @m_nmeaReader.GET
+  def _getM_nmeaReader(self) -> Optional[QNmeaReader]:
+    """
+    Reads Qt's data member 'QNmeaReader *
+    QNmeaPositionInfoSourcePrivate::m_nmeaReader'.
+    """
+    #  reads the data member QNmeaReader *
+    #      QNmeaPositionInfoSourcePrivate::m_nmeaReader
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate12m_nmeaReader',
+    )
+    from . import QNmeaReader
+    return QNmeaReader._cuteAt(address)
+
+  @m_pendingUpdate.GET
+  def _getM_pendingUpdate(self) -> QGeoPositionInfo:
+    """
+    Reads Qt's data member 'QGeoPositionInfo
+    QNmeaPositionInfoSourcePrivate::m_pendingUpdate' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNmeaPositionInfoSourcePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGeoPositionInfo
+    #      QNmeaPositionInfoSourcePrivate::m_pendingUpdate
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate15m_pendingUpdate',
+    )
+    from . import QGeoPositionInfo
+    return QGeoPositionInfo._cuteInside(address, self)
+
+  @m_currentDate.GET
+  def _getM_currentDate(self) -> QDate:
+    """
+    Reads Qt's data member 'QDate
+    QNmeaPositionInfoSourcePrivate::m_currentDate' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QNmeaPositionInfoSourcePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDate
+    #      QNmeaPositionInfoSourcePrivate::m_currentDate
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate13m_currentDate',
+    )
+    from ..QtCore import QDate
+    return QDate._cuteInside(address, self)
+
+  @m_updateTimer.GET
+  def _getM_updateTimer(self) -> Optional[QBasicTimer]:
+    """
+    Reads Qt's data member 'QBasicTimer *
+    QNmeaPositionInfoSourcePrivate::m_updateTimer'.
+    """
+    #  reads the data member QBasicTimer *
+    #      QNmeaPositionInfoSourcePrivate::m_updateTimer
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate13m_updateTimer',
+    )
+    from ..QtCore import QBasicTimer
+    return QBasicTimer._cuteAt(address)
+
+  @m_requestTimer.GET
+  def _getM_requestTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer *
+    QNmeaPositionInfoSourcePrivate::m_requestTimer'.
+    """
+    #  reads the data member QTimer *
+    #      QNmeaPositionInfoSourcePrivate::m_requestTimer
+    address = self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate14m_requestTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
+  @m_horizontalAccuracy.GET
+  def _getM_horizontalAccuracy(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QNmeaPositionInfoSourcePrivate::m_horizontalAccuracy'.
+    """
+    #  reads the data member qreal
+    #      QNmeaPositionInfoSourcePrivate::m_horizontalAccuracy
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate20m_horizontalAccuracy',
+    )
+
+  @m_verticalAccuracy.GET
+  def _getM_verticalAccuracy(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QNmeaPositionInfoSourcePrivate::m_verticalAccuracy'.
+    """
+    #  reads the data member qreal
+    #      QNmeaPositionInfoSourcePrivate::m_verticalAccuracy
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate18m_verticalAccuracy',
+    )
+
+  @m_noUpdateLastInterval.GET
+  def _getM_noUpdateLastInterval(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_noUpdateLastInterval'.
+    """
+    #  reads the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_noUpdateLastInterval
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate22m_noUpdateLastInterva'
+        'l',
+    )
+
+  @m_updateTimeoutSent.GET
+  def _getM_updateTimeoutSent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_updateTimeoutSent'.
+    """
+    #  reads the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_updateTimeoutSent
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate19m_updateTimeoutSent',
+    )
+
+  @m_connectedReadyRead.GET
+  def _getM_connectedReadyRead(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_connectedReadyRead'.
+    """
+    #  reads the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_connectedReadyRead
+    return self.uglySide.call(
+        'ritual_get_30QNmeaPositionInfoSourcePrivate20m_connectedReadyRead',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -149,6 +395,275 @@ class QNmeaPositionInfoSourcePrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_updateMode.SET
+  def _setM_updateMode(
+      self,
+      value: QNmeaPositionInfoSource.UpdateMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QNmeaPositionInfoSource::UpdateMode
+    QNmeaPositionInfoSourcePrivate::m_updateMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNmeaPositionInfoSource.UpdateMode):
+      raise TypeException(
+          'm_updateMode', value, QNmeaPositionInfoSource.UpdateMode)
+    #  writes the data member QNmeaPositionInfoSource::UpdateMode
+    #      QNmeaPositionInfoSourcePrivate::m_updateMode
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate12m_updateMode',
+        value.value,
+    )
+
+  @m_lastUpdate.SET
+  def _setM_lastUpdate(self, value: QGeoPositionInfo) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfo
+    QNmeaPositionInfoSourcePrivate::m_lastUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGeoPositionInfo
+    if not isinstance(value, QGeoPositionInfo):
+      raise TypeException('m_lastUpdate', value, QGeoPositionInfo)
+    #  writes the data member QGeoPositionInfo
+    #      QNmeaPositionInfoSourcePrivate::m_lastUpdate
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate12m_lastUpdate',
+        self._valueOf(value),
+    )
+
+  @m_invokedStart.SET
+  def _setM_invokedStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_invokedStart'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_invokedStart', value, bool)
+    #  writes the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_invokedStart
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate14m_invokedStart', value,
+    )
+
+  @m_positionError.SET
+  def _setM_positionError(self, value: QGeoPositionInfoSource.Error) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfoSource::Error
+    QNmeaPositionInfoSourcePrivate::m_positionError'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoPositionInfoSource.Error):
+      raise TypeException(
+          'm_positionError', value, QGeoPositionInfoSource.Error)
+    #  writes the data member QGeoPositionInfoSource::Error
+    #      QNmeaPositionInfoSourcePrivate::m_positionError
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate15m_positionError',
+        value.value,
+    )
+
+  @m_userEquivalentRangeError.SET
+  def _setM_userEquivalentRangeError(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QNmeaPositionInfoSourcePrivate::m_userEquivalentRangeError'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_userEquivalentRangeError', value, int, float)
+    #  writes the data member double
+    #      QNmeaPositionInfoSourcePrivate::m_userEquivalentRangeError
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate26m_userEquivalentRange'
+        'Error',
+        value,
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: QNmeaPositionInfoSource) -> None:
+    """
+    Writes Qt's data member 'QNmeaPositionInfoSource *
+    QNmeaPositionInfoSourcePrivate::m_source'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QNmeaPositionInfoSource, NoneType)):
+      raise TypeException(
+          'm_source', value, QNmeaPositionInfoSource, NoneType)
+    #  writes the data member QNmeaPositionInfoSource *
+    #      QNmeaPositionInfoSourcePrivate::m_source
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate8m_source',
+        self._addressOf(value),
+    )
+
+  @m_nmeaReader.SET
+  def _setM_nmeaReader(self, value: QNmeaReader) -> None:
+    """
+    Writes Qt's data member 'QNmeaReader *
+    QNmeaPositionInfoSourcePrivate::m_nmeaReader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QNmeaReader
+    if not isinstance(value, (QNmeaReader, NoneType)):
+      raise TypeException('m_nmeaReader', value, QNmeaReader, NoneType)
+    #  writes the data member QNmeaReader *
+    #      QNmeaPositionInfoSourcePrivate::m_nmeaReader
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate12m_nmeaReader',
+        self._addressOf(value, 'QNmeaReader'),
+    )
+
+  @m_pendingUpdate.SET
+  def _setM_pendingUpdate(self, value: QGeoPositionInfo) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfo
+    QNmeaPositionInfoSourcePrivate::m_pendingUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGeoPositionInfo
+    if not isinstance(value, QGeoPositionInfo):
+      raise TypeException('m_pendingUpdate', value, QGeoPositionInfo)
+    #  writes the data member QGeoPositionInfo
+    #      QNmeaPositionInfoSourcePrivate::m_pendingUpdate
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate15m_pendingUpdate',
+        self._valueOf(value),
+    )
+
+  @m_currentDate.SET
+  def _setM_currentDate(self, value: QDate) -> None:
+    """
+    Writes Qt's data member 'QDate
+    QNmeaPositionInfoSourcePrivate::m_currentDate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDate
+    if not isinstance(value, QDate):
+      raise TypeException('m_currentDate', value, QDate)
+    #  writes the data member QDate
+    #      QNmeaPositionInfoSourcePrivate::m_currentDate
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate13m_currentDate',
+        self._valueOf(value),
+    )
+
+  @m_updateTimer.SET
+  def _setM_updateTimer(self, value: QBasicTimer) -> None:
+    """
+    Writes Qt's data member 'QBasicTimer *
+    QNmeaPositionInfoSourcePrivate::m_updateTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QBasicTimer
+    if not isinstance(value, (QBasicTimer, NoneType)):
+      raise TypeException('m_updateTimer', value, QBasicTimer, NoneType)
+    #  writes the data member QBasicTimer *
+    #      QNmeaPositionInfoSourcePrivate::m_updateTimer
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate13m_updateTimer',
+        self._addressOf(value),
+    )
+
+  @m_requestTimer.SET
+  def _setM_requestTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer *
+    QNmeaPositionInfoSourcePrivate::m_requestTimer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_requestTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer *
+    #      QNmeaPositionInfoSourcePrivate::m_requestTimer
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate14m_requestTimer',
+        self._addressOf(value),
+    )
+
+  @m_horizontalAccuracy.SET
+  def _setM_horizontalAccuracy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QNmeaPositionInfoSourcePrivate::m_horizontalAccuracy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalAccuracy', value, int, float)
+    #  writes the data member qreal
+    #      QNmeaPositionInfoSourcePrivate::m_horizontalAccuracy
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate20m_horizontalAccuracy',
+        value,
+    )
+
+  @m_verticalAccuracy.SET
+  def _setM_verticalAccuracy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QNmeaPositionInfoSourcePrivate::m_verticalAccuracy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalAccuracy', value, int, float)
+    #  writes the data member qreal
+    #      QNmeaPositionInfoSourcePrivate::m_verticalAccuracy
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate18m_verticalAccuracy',
+        value,
+    )
+
+  @m_noUpdateLastInterval.SET
+  def _setM_noUpdateLastInterval(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_noUpdateLastInterval'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_noUpdateLastInterval', value, bool)
+    #  writes the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_noUpdateLastInterval
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate22m_noUpdateLastInterva'
+        'l',
+        value,
+    )
+
+  @m_updateTimeoutSent.SET
+  def _setM_updateTimeoutSent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_updateTimeoutSent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updateTimeoutSent', value, bool)
+    #  writes the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_updateTimeoutSent
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate19m_updateTimeoutSent',
+        value,
+    )
+
+  @m_connectedReadyRead.SET
+  def _setM_connectedReadyRead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNmeaPositionInfoSourcePrivate::m_connectedReadyRead'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_connectedReadyRead', value, bool)
+    #  writes the data member bool
+    #      QNmeaPositionInfoSourcePrivate::m_connectedReadyRead
+    self.uglySide.call(
+        'ritual_set_30QNmeaPositionInfoSourcePrivate20m_connectedReadyRead',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

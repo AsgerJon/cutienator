@@ -139,3 +139,24 @@ QRhiResource::Type ritual_own_ZNK25QRhiSwapChainRenderTarget12resourceTypeEv(
     const QRhiSwapChainRenderTarget *self) {
   return self->QRhiSwapChainRenderTarget::resourceType();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRhiSwapChain *
+//      QRhiSwapChainRenderTarget::m_swapchain
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain *ritual_get_25QRhiSwapChainRenderTarget11m_swapchain(
+    QRhiSwapChainRenderTarget *self) {
+  return self->m_swapchain;
+}
+
+//  writes the data member QRhiSwapChain *
+//      QRhiSwapChainRenderTarget::m_swapchain
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiSwapChainRenderTarget11m_swapchain(
+    QRhiSwapChainRenderTarget *self,
+    QRhiSwapChain *value) {
+  self->m_swapchain = value;
+}

@@ -10,6 +10,50 @@
       "address", "address", "address"
     ],
     "ritual_ZN26QStyleOptionTabWidgetFrameC1Ei": ["address", "int"],
-    "ritual_ZN26QStyleOptionTabWidgetFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN26QStyleOptionTabWidgetFrameD1Ev": ["nothing", "address"],
+    "ritual_get_26QStyleOptionTabWidgetFrame9lineWidth": ["int", "address"],
+    "ritual_set_26QStyleOptionTabWidgetFrame9lineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame12midLineWidth": [
+      "int", "address"
+    ],
+    "ritual_set_26QStyleOptionTabWidgetFrame12midLineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame5shape": ["int", "address"],
+    "ritual_set_26QStyleOptionTabWidgetFrame5shape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame10tabBarSize": [
+      "address", "address"
+    ],
+    "ritual_set_26QStyleOptionTabWidgetFrame10tabBarSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame21rightCornerWidgetSize": [
+      "address", "address"
+    ],
+    "ritual_set_26QStyleOptionTabWidgetFrame21rightCornerWidgetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame20leftCornerWidgetSize": [
+      "address", "address"
+    ],
+    "ritual_set_26QStyleOptionTabWidgetFrame20leftCornerWidgetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame10tabBarRect": [
+      "address", "address"
+    ],
+    "ritual_set_26QStyleOptionTabWidgetFrame10tabBarRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QStyleOptionTabWidgetFrame15selectedTabRect": [
+      "address", "address"
+    ],
+    "ritual_set_26QStyleOptionTabWidgetFrame15selectedTabRect": [
+      "nothing", "address", "address"
+    ]
   }
 }

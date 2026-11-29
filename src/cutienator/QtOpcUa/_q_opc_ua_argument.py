@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -39,29 +40,22 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaArgument that has a ritual and that Python can
-  call so far, 9 names in all: '__eq__', 'name', 'setName', 'dataTypeId',
-  'setDataTypeId', 'valueRank', 'setValueRank', 'description',
-  'setDescription'. It can be made from Python, in 2 ways; see '__init__'.
+  call so far, 11 names in all: '__eq__', 'name', 'setName', 'dataTypeId',
+  'setDataTypeId', 'valueRank', 'setValueRank', 'arrayDimensions',
+  'setArrayDimensions', 'description', 'setDescription'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QOpcUaArgument::QOpcUaArgument(const QString &name, const QString
-    &dataTypeId, qint32 valueRank, const QList<quint32> &arrayDimensions,
-    const QOpcUaLocalizedText &description)': names 'QList<quint32>', which
-    has no cute class yet.
   - Qt's 'QOpcUaArgument &QOpcUaArgument::operator=(const QOpcUaArgument
     &a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QVariant QOpcUaArgument::operator QVariant() const': an operator
     Python has no name for.
   - Qt's 'QOpcUaArgument::~QOpcUaArgument()': the destructor: Python removes
     its C++ QOpcUaArgument by it, and has no other use for it.
-  - Qt's 'QList<quint32> QOpcUaArgument::arrayDimensions() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives
     'QList<quint32>', which has no cute class yet.
-  - Qt's 'void QOpcUaArgument::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
 
   What to expect
   --------------
@@ -76,8 +70,8 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaArgument back gives a copy the ritual made for
     Python, in a new cute QOpcUaArgument.
   - Each name of Qt's QOpcUaArgument that has no cute function yet,
-    'arrayDimensions', 'arrayDimensionsRef', 'setArrayDimensions', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'arrayDimensionsRef', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +141,25 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
     """
     #  qint32 QOpcUaArgument::valueRank() const
     return self.uglySide.call('ritual_ZNK14QOpcUaArgument9valueRankEv')
+
+  def arrayDimensions(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32> QOpcUaArgument::arrayDimensions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaargument.html#arrayDimensions
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QOpcUaArgument::arrayDimensions() const
+    address = self.uglySide.call(
+        'ritual_ZNK14QOpcUaArgument15arrayDimensionsEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   def description(self) -> QOpcUaLocalizedText:
     """
@@ -223,6 +236,30 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QOpcUaArgument12setValueRankEi', valueRank,
     )
 
+  @overload(QList['quint32'])
+  def setArrayDimensions(self, arrayDimensions: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QOpcUaArgument::setArrayDimensions(const QList<quint32>
+    &arrayDimensions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuaargument.html#setArrayDimensions
+
+    Parameters
+    ----------
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaArgument::setArrayDimensions(const QList<quint32>
+    #      &arrayDimensions)
+    self.uglySide.call(
+        'ritual_ZN14QOpcUaArgument18setArrayDimensionsERK5QListIjE',
+        self._valueOf(arrayDimensions),
+    )
+
   @overload(QOpcUaLocalizedText)
   def setDescription(self, description: QOpcUaLocalizedText) -> None:
     """
@@ -252,6 +289,18 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaArgument:
+    """
+    Gives a new QOpcUaArgument made by Qt's copy constructor: a C++
+    QOpcUaArgument of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaArgument(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaArgument:
+    """As '__copy__': C++ copies a QOpcUaArgument whole."""
+    return QOpcUaArgument(self)
 
   @overload(THIS)
   def __eq__(self, other: QOpcUaArgument) -> bool:
@@ -319,6 +368,54 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QOpcUaArgumentC1ERKS_', self._valueOf(rhs),
     ))
 
+  @overload(str, str, int, QList['quint32'], QOpcUaLocalizedText)
+  def __init__(
+      self,
+      name: str,
+      dataTypeId: str,
+      valueRank: int,
+      arrayDimensions: QList['quint32'],
+      description: QOpcUaLocalizedText,
+  ) -> None:
+    """
+    Notes what was given, for Qt's 'QOpcUaArgument::QOpcUaArgument(const
+    QString &name, const QString &dataTypeId, qint32 valueRank, const
+    QList<quint32> &arrayDimensions, const QOpcUaLocalizedText
+    &description)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopcuaargument.html#QOpcUaArgument
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    dataTypeId : str
+      Passed on as it is: a QString is made of it for the call.
+
+    valueRank : int
+      Passed on as it is.
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    description : QOpcUaLocalizedText
+      Passed on as a value: Qt reads the C++ QOpcUaLocalizedText, which stays
+      Python's own.
+    """
+    #  QOpcUaArgument::QOpcUaArgument(const QString &name, const QString
+    #      &dataTypeId, qint32 valueRank, const QList<quint32>
+    #      &arrayDimensions, const QOpcUaLocalizedText &description)
+    self._noteCreation(QOpcUaArgument, lambda: Rituals.call(
+        'ritual_ZN14QOpcUaArgumentC1ERK7QStringS2_iRK5QListIjERK19QOpcUaLoc'
+        'alizedText',
+        name, dataTypeId, valueRank, self._valueOf(arrayDimensions),
+        self._valueOf(description),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -340,17 +437,6 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def arrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QOpcUaArgument::arrayDimensions() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaArgument.arrayDimensions' has no cute function yet. Qt's "
-        "'QList<quint32> QOpcUaArgument::arrayDimensions() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def arrayDimensionsRef(*__, **_) -> Never:
     """
     Qt's 'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives
@@ -360,15 +446,3 @@ class QOpcUaArgument(CuteMixin, metaclass=MetaCute):
         "'QOpcUaArgument.arrayDimensionsRef' has no cute function yet. Qt's "
         "'QList<quint32> &QOpcUaArgument::arrayDimensionsRef()': gives "
         "'QList<quint32>', which has no cute class yet.")
-
-  @staticmethod
-  def setArrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaArgument::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaArgument.setArrayDimensions' has no cute function yet. Qt's "
-        "'void QOpcUaArgument::setArrayDimensions(const QList<quint32> "
-        "&arrayDimensions)': names 'QList<quint32>', which has no cute "
-        "class yet.")

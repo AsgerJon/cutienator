@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QWebEngineMessagePumpScheduler(QObject):
   that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'scheduleImmediateWork', 'scheduleDelayedWork', 'timerEvent'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QWebEngineMessagePumpScheduler that
+  Python can read are attributes, 1 in all: 'm_timerId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +155,28 @@ class QWebEngineMessagePumpScheduler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineMessagePumpScheduler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_timerId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timerId.GET
+  def _getM_timerId(self) -> int:
+    """
+    Reads Qt's data member 'int QWebEngineMessagePumpScheduler::m_timerId'.
+    """
+    #  reads the data member int QWebEngineMessagePumpScheduler::m_timerId
+    return self.uglySide.call(
+        'ritual_get_30QWebEngineMessagePumpScheduler9m_timerId',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -183,6 +203,19 @@ class QWebEngineMessagePumpScheduler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timerId.SET
+  def _setM_timerId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWebEngineMessagePumpScheduler::m_timerId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timerId', value, int)
+    #  writes the data member int QWebEngineMessagePumpScheduler::m_timerId
+    self.uglySide.call(
+        'ritual_set_30QWebEngineMessagePumpScheduler9m_timerId', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

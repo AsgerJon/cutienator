@@ -18,6 +18,14 @@
     ],
     "ritual_ZN16DomCustomWidgets22setElementCustomWidgetERK5QListIP15DomCustomWidgetE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16DomCustomWidgets10m_children": ["unsigned int", "address"],
+    "ritual_set_16DomCustomWidgets10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16DomCustomWidgets14m_customWidget": ["address", "address"],
+    "ritual_set_16DomCustomWidgets14m_customWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

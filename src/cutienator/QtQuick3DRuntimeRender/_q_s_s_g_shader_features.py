@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,9 +49,10 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGShaderFeatures that has a ritual and that Python
   can call so far, 8 names in all: 'asDefineString', 'fromIndex', 'isNull',
-  'isSet', 'set', '__eq__', 'disableTonemapping', '__rlshift__'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'isSet', 'set', '__eq__', 'disableTonemapping', '__rlshift__'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGShaderFeatures that Python can read are attributes, 1 in all: 'flags';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,12 +187,27 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderFeatures, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  flags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGShaderFeatures::FlagType
+    QSSGShaderFeatures::flags'.
+    """
+    #  reads the data member FlagType QSSGShaderFeatures::flags
+    return self.uglySide.call('ritual_get_18QSSGShaderFeatures5flags')
 
   def isNull(self) -> bool:
     """
@@ -222,6 +240,18 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderFeatures::FlagType
+    QSSGShaderFeatures::flags'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member FlagType QSSGShaderFeatures::flags
+    self.uglySide.call('ritual_set_18QSSGShaderFeatures5flags', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -229,6 +259,18 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGShaderFeatures:
+    """
+    Gives a new QSSGShaderFeatures made by Qt's copy constructor: a C++
+    QSSGShaderFeatures of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGShaderFeatures(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderFeatures:
+    """As '__copy__': C++ copies a QSSGShaderFeatures whole."""
+    return QSSGShaderFeatures(self)
 
   @overload(THIS)
   def __eq__(self, b: QSSGShaderFeatures) -> bool:
@@ -300,6 +342,44 @@ class QSSGShaderFeatures(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderFeatures::QSSGShaderFeatures()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderfeatures.html#QSSGShaderFeatures
+    """
+    #  QSSGShaderFeatures::QSSGShaderFeatures()
+    self._noteCreation(QSSGShaderFeatures, lambda: Rituals.call(
+        'ritual_ZN18QSSGShaderFeaturesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderFeatures) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderFeatures::QSSGShaderFeatures(const QSSGShaderFeatures
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderfeatures.html#QSSGShaderFeatures
+
+    Parameters
+    ----------
+
+    other : QSSGShaderFeatures
+      Passed on as a value: Qt reads the C++ QSSGShaderFeatures, which stays
+      Python's own.
+    """
+    #  QSSGShaderFeatures::QSSGShaderFeatures(const QSSGShaderFeatures
+    #      &other)
+    self._noteCreation(QSSGShaderFeatures, lambda: Rituals.call(
+        'ritual_ZN18QSSGShaderFeaturesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,9 +48,11 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlSslKey that has a ritual and that Python can
   call so far, 12 names in all: 'getSslKey', 'keyFile', 'keyAlgorithm',
   'keyFormat', 'keyPassPhrase', 'keyType', 'setKeyFile', 'setKeyAlgorithm',
-  'setKeyFormat', 'setKeyPassPhrase', 'setKeyType', '__eq__'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'setKeyFormat', 'setKeyPassPhrase', 'setKeyType', '__eq__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's QQmlSslKey
+  that Python can read are attributes, 5 in all: 'm_keyFile',
+  'm_keyPassPhrase', 'm_keyAlgorithm', 'm_keyFormat', 'm_keyType'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +63,7 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 16 functions Qt declares: 3 not a gap.
+  3 of the 18 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -95,12 +99,72 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSslKey, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_keyFile = Field()
+  m_keyPassPhrase = Field()
+  m_keyAlgorithm = Field()
+  m_keyFormat = Field()
+  m_keyType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keyFile.GET
+  def _getM_keyFile(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlSslKey::m_keyFile'.
+    """
+    #  reads the data member QString QQmlSslKey::m_keyFile
+    return self.uglySide.call('ritual_get_10QQmlSslKey9m_keyFile')
+
+  @m_keyPassPhrase.GET
+  def _getM_keyPassPhrase(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQmlSslKey::m_keyPassPhrase' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlSslKey. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QQmlSslKey::m_keyPassPhrase
+    address = self.uglySide.call('ritual_get_10QQmlSslKey15m_keyPassPhrase')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_keyAlgorithm.GET
+  def _getM_keyAlgorithm(self) -> QSsl.KeyAlgorithm:
+    """
+    Reads Qt's data member 'QSsl::KeyAlgorithm QQmlSslKey::m_keyAlgorithm'.
+    """
+    #  reads the data member QSsl::KeyAlgorithm QQmlSslKey::m_keyAlgorithm
+    return QSsl.KeyAlgorithm(self.uglySide.call(
+        'ritual_get_10QQmlSslKey14m_keyAlgorithm',
+    ))
+
+  @m_keyFormat.GET
+  def _getM_keyFormat(self) -> QSsl.EncodingFormat:
+    """
+    Reads Qt's data member 'QSsl::EncodingFormat QQmlSslKey::m_keyFormat'.
+    """
+    #  reads the data member QSsl::EncodingFormat QQmlSslKey::m_keyFormat
+    return QSsl.EncodingFormat(self.uglySide.call(
+        'ritual_get_10QQmlSslKey11m_keyFormat',
+    ))
+
+  @m_keyType.GET
+  def _getM_keyType(self) -> QSsl.KeyType:
+    """
+    Reads Qt's data member 'QSsl::KeyType QQmlSslKey::m_keyType'.
+    """
+    #  reads the data member QSsl::KeyType QQmlSslKey::m_keyType
+    return QSsl.KeyType(self.uglySide.call(
+        'ritual_get_10QQmlSslKey9m_keyType',
+    ))
 
   def getSslKey(self) -> QSslKey:
     """
@@ -212,6 +276,66 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_keyFile.SET
+  def _setM_keyFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlSslKey::m_keyFile'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_keyFile', value, str)
+    #  writes the data member QString QQmlSslKey::m_keyFile
+    self.uglySide.call('ritual_set_10QQmlSslKey9m_keyFile', value)
+
+  @m_keyPassPhrase.SET
+  def _setM_keyPassPhrase(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QQmlSslKey::m_keyPassPhrase'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_keyPassPhrase', value, QByteArray)
+    #  writes the data member QByteArray QQmlSslKey::m_keyPassPhrase
+    self.uglySide.call(
+        'ritual_set_10QQmlSslKey15m_keyPassPhrase', self._valueOf(value),
+    )
+
+  @m_keyAlgorithm.SET
+  def _setM_keyAlgorithm(self, value: QSsl.KeyAlgorithm) -> None:
+    """
+    Writes Qt's data member 'QSsl::KeyAlgorithm QQmlSslKey::m_keyAlgorithm'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSsl.KeyAlgorithm):
+      raise TypeException('m_keyAlgorithm', value, QSsl.KeyAlgorithm)
+    #  writes the data member QSsl::KeyAlgorithm QQmlSslKey::m_keyAlgorithm
+    self.uglySide.call(
+        'ritual_set_10QQmlSslKey14m_keyAlgorithm', value.value,
+    )
+
+  @m_keyFormat.SET
+  def _setM_keyFormat(self, value: QSsl.EncodingFormat) -> None:
+    """
+    Writes Qt's data member 'QSsl::EncodingFormat QQmlSslKey::m_keyFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSsl.EncodingFormat):
+      raise TypeException('m_keyFormat', value, QSsl.EncodingFormat)
+    #  writes the data member QSsl::EncodingFormat QQmlSslKey::m_keyFormat
+    self.uglySide.call('ritual_set_10QQmlSslKey11m_keyFormat', value.value)
+
+  @m_keyType.SET
+  def _setM_keyType(self, value: QSsl.KeyType) -> None:
+    """
+    Writes Qt's data member 'QSsl::KeyType QQmlSslKey::m_keyType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSsl.KeyType):
+      raise TypeException('m_keyType', value, QSsl.KeyType)
+    #  writes the data member QSsl::KeyType QQmlSslKey::m_keyType
+    self.uglySide.call('ritual_set_10QQmlSslKey9m_keyType', value.value)
+
   @overload(str)
   def setKeyFile(self, key: str) -> None:
     """
@@ -312,6 +436,17 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlSslKey:
+    """
+    Gives a new QQmlSslKey made by Qt's copy constructor: a C++ QQmlSslKey of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQmlSslKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlSslKey:
+    """As '__copy__': C++ copies a QQmlSslKey whole."""
+    return QQmlSslKey(self)
+
   @overload(THIS)
   def __eq__(self, rvalue: QQmlSslKey) -> bool:
     """
@@ -345,6 +480,39 @@ class QQmlSslKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlSslKey::QQmlSslKey()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsslkey.html#QQmlSslKey
+    """
+    #  QQmlSslKey::QQmlSslKey()
+    self._noteCreation(QQmlSslKey, lambda: Rituals.call(
+        'ritual_ZN10QQmlSslKeyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlSslKey) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlSslKey::QQmlSslKey(const QQmlSslKey
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlsslkey.html#QQmlSslKey
+
+    Parameters
+    ----------
+
+    other : QQmlSslKey
+      Passed on as a value: Qt reads the C++ QQmlSslKey, which stays Python's
+      own.
+    """
+    #  QQmlSslKey::QQmlSslKey(const QQmlSslKey &other)
+    self._noteCreation(QQmlSslKey, lambda: Rituals.call(
+        'ritual_ZN10QQmlSslKeyC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

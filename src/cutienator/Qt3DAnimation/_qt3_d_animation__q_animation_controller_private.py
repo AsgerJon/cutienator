@@ -16,14 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAnimationControllerPrivate(QObjectPrivate):
@@ -42,7 +48,11 @@ class QAnimationControllerPrivate(QObjectPrivate):
   Every function of Qt's Qt3DAnimation::QAnimationControllerPrivate that has
   a ritual and that Python can call so far, 6 names in all: 'updatePosition',
   'extractAnimations', 'clearAnimations', 'findGroup', 'scaledPosition',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DAnimation::QAnimationControllerPrivate that Python can
+  read are attributes, 9 in all: 'm_name', 'm_activeAnimationGroup',
+  'm_animationGroups', 'm_position', 'm_scaledPosition', 'm_positionScale',
+  'm_positionOffset', 'm_entity', 'm_recursive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +92,147 @@ class QAnimationControllerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAnimationControllerPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_name = Field()
+  m_activeAnimationGroup = Field()
+  m_animationGroups = Field()
+  m_position = Field()
+  m_scaledPosition = Field()
+  m_positionScale = Field()
+  m_positionOffset = Field()
+  m_entity = Field()
+  m_recursive = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DAnimation::QAnimationControllerPrivate::m_name'.
+    """
+    #  reads the data member QString
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_name
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate6m_name',
+    )
+
+  @m_activeAnimationGroup.GET
+  def _getM_activeAnimationGroup(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::QAnimationControllerPrivate::m_activeAnimationGroup'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_activeAnimationGroup
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate22m_activeA'
+        'nimationGroup',
+    )
+
+  @m_animationGroups.GET
+  def _getM_animationGroups(self) -> QList[Qt3DAnimation.QAnimationGroup]:
+    """
+    Reads Qt's data member 'QList<Qt3DAnimation::QAnimationGroup *>
+    Qt3DAnimation::QAnimationControllerPrivate::m_animationGroups' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::QAnimationControllerPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<QAnimationGroup *>
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_animationGroups
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate17m_animati'
+        'onGroups',
+    )
+    return QList[Qt3DAnimation.QAnimationGroup]._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_position'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_position
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate10m_positio'
+        'n',
+    )
+
+  @m_scaledPosition.GET
+  def _getM_scaledPosition(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_scaledPosition'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_scaledPosition
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate16m_scaledP'
+        'osition',
+    )
+
+  @m_positionScale.GET
+  def _getM_positionScale(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_positionScale'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_positionScale
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate15m_positio'
+        'nScale',
+    )
+
+  @m_positionOffset.GET
+  def _getM_positionOffset(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_positionOffset'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_positionOffset
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate16m_positio'
+        'nOffset',
+    )
+
+  @m_entity.GET
+  def _getM_entity(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DAnimation::QAnimationControllerPrivate::m_entity'.
+    """
+    #  reads the data member Qt3DCore::QEntity *
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_entity
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate8m_entity',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
+  @m_recursive.GET
+  def _getM_recursive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DAnimation::QAnimationControllerPrivate::m_recursive'.
+    """
+    #  reads the data member bool
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_recursive
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation27QAnimationControllerPrivate11m_recursi'
+        've',
+    )
 
   @overload(float)
   def scaledPosition(self, position: float) -> float:
@@ -116,6 +261,163 @@ class QAnimationControllerPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DAnimation::QAnimationControllerPrivate::m_name'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_name
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate6m_name',
+        value,
+    )
+
+  @m_activeAnimationGroup.SET
+  def _setM_activeAnimationGroup(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::QAnimationControllerPrivate::m_activeAnimationGroup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_activeAnimationGroup', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_activeAnimationGroup
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate22m_activeA'
+        'nimationGroup',
+        value,
+    )
+
+  @m_animationGroups.SET
+  def _setM_animationGroups(
+      self,
+      value: QList[Qt3DAnimation.QAnimationGroup],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DAnimation::QAnimationGroup *>
+    Qt3DAnimation::QAnimationControllerPrivate::m_animationGroups'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.QAnimationGroup](value)
+    if not isinstance(value, QList[Qt3DAnimation.QAnimationGroup]):
+      raise TypeException(
+          'm_animationGroups', value, QList[Qt3DAnimation.QAnimationGroup])
+    #  writes the data member QList<QAnimationGroup *>
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_animationGroups
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate17m_animati'
+        'onGroups',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_position'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_position', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_position
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate10m_positio'
+        'n',
+        value,
+    )
+
+  @m_scaledPosition.SET
+  def _setM_scaledPosition(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_scaledPosition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaledPosition', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_scaledPosition
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate16m_scaledP'
+        'osition',
+        value,
+    )
+
+  @m_positionScale.SET
+  def _setM_positionScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_positionScale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_positionScale', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_positionScale
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate15m_positio'
+        'nScale',
+        value,
+    )
+
+  @m_positionOffset.SET
+  def _setM_positionOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAnimationControllerPrivate::m_positionOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_positionOffset', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_positionOffset
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate16m_positio'
+        'nOffset',
+        value,
+    )
+
+  @m_entity.SET
+  def _setM_entity(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DAnimation::QAnimationControllerPrivate::m_entity'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_entity', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member Qt3DCore::QEntity *
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_entity
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate8m_entity',
+        self._addressOf(value),
+    )
+
+  @m_recursive.SET
+  def _setM_recursive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DAnimation::QAnimationControllerPrivate::m_recursive'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recursive', value, bool)
+    #  writes the data member bool
+    #      Qt3DAnimation::QAnimationControllerPrivate::m_recursive
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation27QAnimationControllerPrivate11m_recursi'
+        've',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

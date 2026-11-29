@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCColor(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,9 @@ class QCColor(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCColor yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QCColor yet. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QCColor that Python can read are
+  attributes, 4 in all: 'r', 'g', 'b', 'a'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +79,15 @@ class QCColor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCColor, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  r = Field()
+  g = Field()
+  b = Field()
+  a = Field()
 
   #  Virtual Variables
 
@@ -79,9 +95,85 @@ class QCColor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @r.GET
+  def _getR(self) -> float:
+    """
+    Reads Qt's data member 'float QCColor::r'.
+    """
+    #  reads the data member float QCColor::r
+    return self.uglySide.call('ritual_get_7QCColor1r')
+
+  @g.GET
+  def _getG(self) -> float:
+    """
+    Reads Qt's data member 'float QCColor::g'.
+    """
+    #  reads the data member float QCColor::g
+    return self.uglySide.call('ritual_get_7QCColor1g')
+
+  @b.GET
+  def _getB(self) -> float:
+    """
+    Reads Qt's data member 'float QCColor::b'.
+    """
+    #  reads the data member float QCColor::b
+    return self.uglySide.call('ritual_get_7QCColor1b')
+
+  @a.GET
+  def _getA(self) -> float:
+    """
+    Reads Qt's data member 'float QCColor::a'.
+    """
+    #  reads the data member float QCColor::a
+    return self.uglySide.call('ritual_get_7QCColor1a')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @r.SET
+  def _setR(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCColor::r'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('r', value, int, float)
+    #  writes the data member float QCColor::r
+    self.uglySide.call('ritual_set_7QCColor1r', value)
+
+  @g.SET
+  def _setG(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCColor::g'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('g', value, int, float)
+    #  writes the data member float QCColor::g
+    self.uglySide.call('ritual_set_7QCColor1g', value)
+
+  @b.SET
+  def _setB(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCColor::b'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('b', value, int, float)
+    #  writes the data member float QCColor::b
+    self.uglySide.call('ritual_set_7QCColor1b', value)
+
+  @a.SET
+  def _setA(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCColor::a'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('a', value, int, float)
+    #  writes the data member float QCColor::a
+    self.uglySide.call('ritual_set_7QCColor1a', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +183,53 @@ class QCColor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCColor:
+    """
+    Gives a new QCColor made by Qt's copy constructor: a C++ QCColor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QCColor(self)
+
+  def __deepcopy__(self, memo: dict) -> QCColor:
+    """As '__copy__': C++ copies a QCColor whole."""
+    return QCColor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCColor::QCColor()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qccolor.html#QCColor
+    """
+    #  QCColor::QCColor()
+    self._noteCreation(QCColor, lambda: Rituals.call(
+        'ritual_ZN7QCColorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCColor) -> None:
+    """
+    Notes what was given, for Qt's 'QCColor::QCColor(const QCColor &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qccolor.html#QCColor
+
+    Parameters
+    ----------
+
+    other : QCColor
+      Passed on as a value: Qt reads the C++ QCColor, which stays Python's
+      own.
+    """
+    #  QCColor::QCColor(const QCColor &other)
+    self._noteCreation(QCColor, lambda: Rituals.call(
+        'ritual_ZN7QCColorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

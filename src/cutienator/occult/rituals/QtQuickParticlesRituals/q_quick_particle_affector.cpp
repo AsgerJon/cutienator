@@ -326,3 +326,165 @@ void ritual_own_ZN22QQuickParticleAffector17componentCompleteEv(
     QQuickParticleAffector *self) {
   static_cast<OwnQQuickParticleAffector *>(self)->OwnQQuickParticleAffector::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  reads the data member bool QQuickParticleAffector::m_needsReset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickParticleAffector12m_needsReset(
+    QQuickParticleAffector *self) {
+  return self->m_needsReset;
+}
+
+//  writes the data member bool QQuickParticleAffector::m_needsReset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector12m_needsReset(
+    QQuickParticleAffector *self,
+    bool value) {
+  self->m_needsReset = value;
+}
+
+//  reads the data member bool QQuickParticleAffector::m_ignoresTime
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickParticleAffector13m_ignoresTime(
+    QQuickParticleAffector *self) {
+  return self->m_ignoresTime;
+}
+
+//  writes the data member bool QQuickParticleAffector::m_ignoresTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector13m_ignoresTime(
+    QQuickParticleAffector *self,
+    bool value) {
+  self->m_ignoresTime = value;
+}
+
+//  reads the data member bool QQuickParticleAffector::m_onceOff
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickParticleAffector9m_onceOff(
+    QQuickParticleAffector *self) {
+  return self->m_onceOff;
+}
+
+//  writes the data member bool QQuickParticleAffector::m_onceOff
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector9m_onceOff(
+    QQuickParticleAffector *self,
+    bool value) {
+  self->m_onceOff = value;
+}
+
+//  reads the data member bool QQuickParticleAffector::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickParticleAffector9m_enabled(
+    QQuickParticleAffector *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickParticleAffector::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector9m_enabled(
+    QQuickParticleAffector *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member QQuickParticleSystem *
+//      QQuickParticleAffector::m_system
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystem *ritual_get_22QQuickParticleAffector8m_system(
+    QQuickParticleAffector *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuickParticleSystem *
+//      QQuickParticleAffector::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector8m_system(
+    QQuickParticleAffector *self,
+    QQuickParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member QStringList QQuickParticleAffector::m_groups
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_22QQuickParticleAffector8m_groups(
+    QQuickParticleAffector *self) {
+  return &self->m_groups;
+}
+
+//  writes the data member QStringList QQuickParticleAffector::m_groups
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector8m_groups(
+    QQuickParticleAffector *self,
+    const QList<QString> *value) {
+  self->m_groups = *value;
+}
+
+//  reads the data member QPointF QQuickParticleAffector::m_offset
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickParticleAffector8m_offset(
+    QQuickParticleAffector *self) {
+  return &self->m_offset;
+}
+
+//  writes the data member QPointF QQuickParticleAffector::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector8m_offset(
+    QQuickParticleAffector *self,
+    const QPointF *value) {
+  self->m_offset = *value;
+}
+
+//  reads the data member bool QQuickParticleAffector::m_updateIntSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickParticleAffector14m_updateIntSet(
+    QQuickParticleAffector *self) {
+  return self->m_updateIntSet;
+}
+
+//  writes the data member bool QQuickParticleAffector::m_updateIntSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector14m_updateIntSet(
+    QQuickParticleAffector *self,
+    bool value) {
+  self->m_updateIntSet = value;
+}
+
+//  reads the data member QQuickParticleExtruder *
+//      QQuickParticleAffector::m_shape
+extern "C" Q_DECL_EXPORT
+QQuickParticleExtruder *ritual_get_22QQuickParticleAffector7m_shape(
+    QQuickParticleAffector *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QQuickParticleExtruder *
+//      QQuickParticleAffector::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector7m_shape(
+    QQuickParticleAffector *self,
+    QQuickParticleExtruder *value) {
+  self->m_shape = value;
+}
+
+//  reads the data member QStringList
+//      QQuickParticleAffector::m_whenCollidingWith
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_22QQuickParticleAffector19m_whenCollidingWith(
+    QQuickParticleAffector *self) {
+  return &self->m_whenCollidingWith;
+}
+
+//  writes the data member QStringList
+//      QQuickParticleAffector::m_whenCollidingWith
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickParticleAffector19m_whenCollidingWith(
+    QQuickParticleAffector *self,
+    const QList<QString> *value) {
+  self->m_whenCollidingWith = *value;
+}

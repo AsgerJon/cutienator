@@ -286,3 +286,49 @@ bool ritual_take_QmlSensorOutputRange(
     void *call) {
   return static_cast<CuteQmlSensorOutputRange *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QmlSensorOutputRange::min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QmlSensorOutputRange3min(QmlSensorOutputRange *self) {
+  return self->min;
+}
+
+//  writes the data member qreal QmlSensorOutputRange::min
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QmlSensorOutputRange3min(
+    QmlSensorOutputRange *self,
+    qreal value) {
+  self->min = value;
+}
+
+//  reads the data member qreal QmlSensorOutputRange::max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QmlSensorOutputRange3max(QmlSensorOutputRange *self) {
+  return self->max;
+}
+
+//  writes the data member qreal QmlSensorOutputRange::max
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QmlSensorOutputRange3max(
+    QmlSensorOutputRange *self,
+    qreal value) {
+  self->max = value;
+}
+
+//  reads the data member qreal QmlSensorOutputRange::acc
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QmlSensorOutputRange3acc(QmlSensorOutputRange *self) {
+  return self->acc;
+}
+
+//  writes the data member qreal QmlSensorOutputRange::acc
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QmlSensorOutputRange3acc(
+    QmlSensorOutputRange *self,
+    qreal value) {
+  self->acc = value;
+}

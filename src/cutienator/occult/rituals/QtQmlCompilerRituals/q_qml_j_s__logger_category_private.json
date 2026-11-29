@@ -24,6 +24,41 @@
     "ritual_ZNK6QQmlJS21LoggerCategoryPrivateeqEN6QQmlSA15LoggerWarningIdE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN6QQmlJS21LoggerCategoryPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS21LoggerCategoryPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS21LoggerCategoryPrivate6m_name": ["text", "address"],
+    "ritual_set_6QQmlJS21LoggerCategoryPrivate6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS21LoggerCategoryPrivate14m_settingsName": [
+      "text", "address"
+    ],
+    "ritual_set_6QQmlJS21LoggerCategoryPrivate14m_settingsName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS21LoggerCategoryPrivate13m_description": [
+      "text", "address"
+    ],
+    "ritual_set_6QQmlJS21LoggerCategoryPrivate13m_description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS21LoggerCategoryPrivate10m_severity": [
+      "int", "address"
+    ],
+    "ritual_set_6QQmlJS21LoggerCategoryPrivate10m_severity": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_6QQmlJS21LoggerCategoryPrivate13m_isEssential": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS21LoggerCategoryPrivate13m_isEssential": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlJS21LoggerCategoryPrivate9m_changed": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS21LoggerCategoryPrivate9m_changed": [
+      "nothing", "address", "bool"
+    ]
   }
 }

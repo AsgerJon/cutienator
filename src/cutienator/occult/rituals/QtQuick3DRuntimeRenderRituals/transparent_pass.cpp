@@ -107,3 +107,56 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15TransparentPassD1Ev(TransparentPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRenderableObjectList
+//      TransparentPass::sortedTransparentObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_15TransparentPass24sortedTransparentObjects(
+    TransparentPass *self) {
+  return &self->sortedTransparentObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      TransparentPass::sortedTransparentObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_15TransparentPass24sortedTransparentObjects(
+    TransparentPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->sortedTransparentObjects = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState TransparentPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_15TransparentPass2ps(
+    TransparentPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState TransparentPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_15TransparentPass2ps(
+    TransparentPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGShaderFeatures TransparentPass::shaderFeatures
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_get_15TransparentPass14shaderFeatures(
+    TransparentPass *self) {
+  return &self->shaderFeatures;
+}
+
+//  writes the data member QSSGShaderFeatures TransparentPass::shaderFeatures
+extern "C" Q_DECL_EXPORT
+void ritual_set_15TransparentPass14shaderFeatures(
+    TransparentPass *self,
+    const QSSGShaderFeatures *value) {
+  self->shaderFeatures = *value;
+}

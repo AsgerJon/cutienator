@@ -32,6 +32,12 @@
     ],
     "ritual_ZN30QVideoOutputOrientationHandler24screenOrientationChangedEN2Qt17ScreenOrientationE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_30QVideoOutputOrientationHandler20m_currentOrientation": [
+      "int", "address"
+    ],
+    "ritual_set_30QVideoOutputOrientationHandler20m_currentOrientation": [
+      "nothing", "address", "int"
     ]
   }
 }

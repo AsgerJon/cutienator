@@ -517,3 +517,67 @@ void ritual_own_ZN17QFileInfoGatherer3runEv(QFileInfoGatherer *self) {
 
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(filesystemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemmodel)
+#if QT_CONFIG(filesystemmodel)
+
+#if QT_CONFIG(filesystemwatcher)
+//  reads the data member QFileSystemWatcher * QFileInfoGatherer::m_watcher
+extern "C" Q_DECL_EXPORT
+QFileSystemWatcher *ritual_get_17QFileInfoGatherer9m_watcher(
+    QFileInfoGatherer *self) {
+  return self->m_watcher;
+}
+#endif  // QT_CONFIG(filesystemwatcher)
+
+#if QT_CONFIG(filesystemwatcher)
+//  writes the data member QFileSystemWatcher * QFileInfoGatherer::m_watcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFileInfoGatherer9m_watcher(
+    QFileInfoGatherer *self,
+    QFileSystemWatcher *value) {
+  self->m_watcher = value;
+}
+#endif  // QT_CONFIG(filesystemwatcher)
+
+//  reads the data member QAbstractFileIconProvider *
+//      QFileInfoGatherer::m_iconProvider
+extern "C" Q_DECL_EXPORT
+QAbstractFileIconProvider *ritual_get_17QFileInfoGatherer14m_iconProvider(
+    QFileInfoGatherer *self) {
+  return self->m_iconProvider;
+}
+
+//  writes the data member QAbstractFileIconProvider *
+//      QFileInfoGatherer::m_iconProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFileInfoGatherer14m_iconProvider(
+    QFileInfoGatherer *self,
+    QAbstractFileIconProvider *value) {
+  self->m_iconProvider = value;
+}
+
+#if QT_CONFIG(filesystemwatcher)
+//  reads the data member bool QFileInfoGatherer::m_watching
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QFileInfoGatherer10m_watching(QFileInfoGatherer *self) {
+  return self->m_watching;
+}
+#endif  // QT_CONFIG(filesystemwatcher)
+
+#if QT_CONFIG(filesystemwatcher)
+//  writes the data member bool QFileInfoGatherer::m_watching
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QFileInfoGatherer10m_watching(
+    QFileInfoGatherer *self,
+    bool value) {
+  self->m_watching = value;
+}
+#endif  // QT_CONFIG(filesystemwatcher)
+
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(filesystemmodel)

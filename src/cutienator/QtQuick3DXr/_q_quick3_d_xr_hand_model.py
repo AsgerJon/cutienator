@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..QtQuick3D import QQuick3DModel
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuick3DXrHandModel(QQuick3DModel):
@@ -40,7 +46,9 @@ class QQuick3DXrHandModel(QQuick3DModel):
   Python can call so far, 6 names in all: 'metaObject', 'componentComplete',
   'hand', 'handChanged', 'handTrackerChanged', 'updatePose'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuick3DXrHandModel that Python can read are
+  attributes, 3 in all: 'm_handTracker', 'm_initialized', 'm_hand'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +116,55 @@ class QQuick3DXrHandModel(QQuick3DModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrHandModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_handTracker = Field()
+  m_initialized = Field()
+  m_hand = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handTracker.GET
+  def _getM_handTracker(self) -> Optional[QQuick3DXrHandInput]:
+    """
+    Reads Qt's data member 'QQuick3DXrHandInput *
+    QQuick3DXrHandModel::m_handTracker'.
+    """
+    #  reads the data member QQuick3DXrHandInput *
+    #      QQuick3DXrHandModel::m_handTracker
+    address = self.uglySide.call(
+        'ritual_get_19QQuick3DXrHandModel13m_handTracker',
+    )
+    from . import QQuick3DXrHandInput
+    return QQuick3DXrHandInput._cuteAt(address)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrHandModel::m_initialized'.
+    """
+    #  reads the data member bool QQuick3DXrHandModel::m_initialized
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DXrHandModel13m_initialized',
+    )
+
+  @m_hand.GET
+  def _getM_hand(self) -> Hand:
+    """
+    Reads Qt's data member 'QQuick3DXrHandModel::Hand
+    QQuick3DXrHandModel::m_hand'.
+    """
+    #  reads the data member Hand QQuick3DXrHandModel::m_hand
+    return QQuick3DXrHandModel.Hand(self.uglySide.call(
+        'ritual_get_19QQuick3DXrHandModel6m_hand',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -157,6 +208,51 @@ class QQuick3DXrHandModel(QQuick3DModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handTracker.SET
+  def _setM_handTracker(self, value: QQuick3DXrHandInput) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrHandInput *
+    QQuick3DXrHandModel::m_handTracker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrHandInput
+    if not isinstance(value, (QQuick3DXrHandInput, NoneType)):
+      raise TypeException(
+          'm_handTracker', value, QQuick3DXrHandInput, NoneType)
+    #  writes the data member QQuick3DXrHandInput *
+    #      QQuick3DXrHandModel::m_handTracker
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrHandModel13m_handTracker',
+        self._addressOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrHandModel::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QQuick3DXrHandModel::m_initialized
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrHandModel13m_initialized', value,
+    )
+
+  @m_hand.SET
+  def _setM_hand(self, value: Hand) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrHandModel::Hand
+    QQuick3DXrHandModel::m_hand'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrHandModel.Hand):
+      raise TypeException('m_hand', value, QQuick3DXrHandModel.Hand)
+    #  writes the data member Hand QQuick3DXrHandModel::m_hand
+    self.uglySide.call(
+        'ritual_set_19QQuick3DXrHandModel6m_hand', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

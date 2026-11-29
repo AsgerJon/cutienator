@@ -103,3 +103,33 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQmlAliasAnnotatorD1Ev(QQmlAliasAnnotator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlAliasAnnotator::QQmlAliasAnnotator(const QQmlAliasAnnotator &other)
+extern "C" Q_DECL_EXPORT
+QQmlAliasAnnotator *ritual_ZN18QQmlAliasAnnotatorC1ERKS_(
+    const QQmlAliasAnnotator *other) {
+  return new QQmlAliasAnnotator(*other);
+}
+
+//  reads the data member const QList<QmlIR::Object *> &
+//      QQmlAliasAnnotator::qmlObjects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_18QQmlAliasAnnotator10qmlObjects(
+    QQmlAliasAnnotator *self) {
+  return new QList<QmlIR::Object *>(self->qmlObjects);
+}
+
+//  reads the data member const QQmlPropertyCacheVector *const
+//      QQmlAliasAnnotator::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_18QQmlAliasAnnotator14propertyCaches(
+    QQmlAliasAnnotator *self) {
+  return self->propertyCaches;
+}

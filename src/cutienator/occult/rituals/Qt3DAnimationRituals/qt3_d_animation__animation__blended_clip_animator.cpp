@@ -537,3 +537,199 @@ void ritual_drop_Qt3DAnimation_Animation_BlendedClipAnimator__QVector_Qt3DAnimat
     QVector<Qt3DAnimation::Animation::MappingData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/animationutils_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_blendTreeRootId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator17m_blendTreeRootId(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return &self->m_blendTreeRootId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_blendTreeRootId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator17m_blendTreeRootId(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_blendTreeRootId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_mapperId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator10m_mapperId(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return &self->m_mapperId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_mapperId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator10m_mapperId(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_mapperId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_clockId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator9m_clockId(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return &self->m_clockId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_clockId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator9m_clockId(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_clockId = *value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator9m_running(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator9m_running(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member qint64
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastGlobalTimeNS
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator18m_lastGlobalTimeNS(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_lastGlobalTimeNS;
+}
+
+//  writes the data member qint64
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastGlobalTimeNS
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator18m_lastGlobalTimeNS(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    qint64 value) {
+  self->m_lastGlobalTimeNS = value;
+}
+
+//  reads the data member double
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastLocalTime
+extern "C" Q_DECL_EXPORT
+double ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator15m_lastLocalTime(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_lastLocalTime;
+}
+
+//  writes the data member double
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastLocalTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator15m_lastLocalTime(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    double value) {
+  self->m_lastLocalTime = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator13m_currentLoop(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator13m_currentLoop(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_loops
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator7m_loops(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_loops;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_loops
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator7m_loops(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    int value) {
+  self->m_loops = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_normalizedLocalTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator21m_normalizedLocalTime(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_normalizedLocalTime;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_normalizedLocalTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator21m_normalizedLocalTime(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    float value) {
+  self->m_normalizedLocalTime = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastNormalizedLocalT
+//      ime
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator25m_lastNormalizedLocalTime(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return self->m_lastNormalizedLocalTime;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastNormalizedLocalT
+//      ime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator25m_lastNormalizedLocalTime(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    float value) {
+  self->m_lastNormalizedLocalTime = value;
+}
+
+//  reads the data member QVector<MappingData>
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::MappingData> *ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator13m_mappingData(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self) {
+  return &self->m_mappingData;
+}
+
+//  writes the data member QVector<MappingData>
+//      Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator13m_mappingData(
+    Qt3DAnimation::Animation::BlendedClipAnimator *self,
+    const QList<Qt3DAnimation::Animation::MappingData> *value) {
+  self->m_mappingData = *value;
+}

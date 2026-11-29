@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap24SymbolObjectOffsetStructD1Ev(
     QV4::Heap::SymbolObjectOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::SymbolObjectOffsetStruct::SymbolObjectOffsetStruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::SymbolObjectOffsetStruct *ritual_ZN3QV44Heap24SymbolObjectOffsetStructC1Ev() {
+  return new QV4::Heap::SymbolObjectOffsetStruct();
+}
+
+//  QV4::Heap::SymbolObjectOffsetStruct::SymbolObjectOffsetStruct(const
+//      QV4::Heap::SymbolObjectOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::SymbolObjectOffsetStruct *ritual_ZN3QV44Heap24SymbolObjectOffsetStructC1ERKS1_(
+    const QV4::Heap::SymbolObjectOffsetStruct *other) {
+  return new QV4::Heap::SymbolObjectOffsetStruct(*other);
+}

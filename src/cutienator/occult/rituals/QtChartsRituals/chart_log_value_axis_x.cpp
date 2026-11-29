@@ -1402,3 +1402,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_ChartLogValueAxisX__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLogValueAxis * ChartLogValueAxisX::m_axis
+extern "C" Q_DECL_EXPORT
+QLogValueAxis *ritual_get_18ChartLogValueAxisX6m_axis(
+    ChartLogValueAxisX *self) {
+  return self->m_axis;
+}
+
+//  writes the data member QLogValueAxis * ChartLogValueAxisX::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_18ChartLogValueAxisX6m_axis(
+    ChartLogValueAxisX *self,
+    QLogValueAxis *value) {
+  self->m_axis = value;
+}

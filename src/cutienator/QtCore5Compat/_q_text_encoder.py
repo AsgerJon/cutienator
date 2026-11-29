@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextEncoder that has a ritual and that Python can
   call so far, 2 names in all: 'fromUnicode', 'hasFailure'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QTextEncoder that Python can read are attributes, 1 in all: 'c'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,28 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextEncoder, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  c = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.GET
+  def _getC(self) -> Optional[QTextCodec]:
+    """
+    Reads Qt's data member 'const QTextCodec * QTextEncoder::c'.
+    """
+    #  reads the data member const QTextCodec * QTextEncoder::c
+    address = self.uglySide.call('ritual_get_12QTextEncoder1c')
+    from . import QTextCodec
+    return QTextCodec._cuteAt(address)
 
   def hasFailure(self) -> bool:
     """
@@ -107,6 +127,18 @@ class QTextEncoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.SET
+  def _setC(self, value: QTextCodec) -> None:
+    """
+    Writes Qt's data member 'const QTextCodec * QTextEncoder::c'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextCodec
+    if not isinstance(value, (QTextCodec, NoneType)):
+      raise TypeException('c', value, QTextCodec, NoneType)
+    #  writes the data member const QTextCodec * QTextEncoder::c
+    self.uglySide.call('ritual_set_12QTextEncoder1c', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

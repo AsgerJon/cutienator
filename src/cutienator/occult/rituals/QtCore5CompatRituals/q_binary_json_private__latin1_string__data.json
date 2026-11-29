@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN18QBinaryJsonPrivate12Latin1String4DataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1Ev": ["address"],
+    "ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

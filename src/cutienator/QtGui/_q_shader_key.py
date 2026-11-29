@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +43,9 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QShaderKey that has a ritual and that Python can
   call so far, 6 names in all: 'source', 'setSource', 'sourceVersion',
   'setSourceVersion', 'sourceVariant', 'setSourceVariant'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's QShaderKey
+  that Python can read are attributes, 3 in all: 'm_source',
+  'm_sourceVersion', 'm_sourceVariant'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +87,53 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShaderKey, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_source = Field()
+  m_sourceVersion = Field()
+  m_sourceVariant = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QShader.Source:
+    """
+    Reads Qt's data member 'QShader::Source QShaderKey::m_source'.
+    """
+    #  reads the data member QShader::Source QShaderKey::m_source
+    return QShader.Source(self.uglySide.call(
+        'ritual_get_10QShaderKey8m_source',
+    ))
+
+  @m_sourceVersion.GET
+  def _getM_sourceVersion(self) -> QShaderVersion:
+    """
+    Reads Qt's data member 'QShaderVersion QShaderKey::m_sourceVersion' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QShaderKey. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QShaderVersion QShaderKey::m_sourceVersion
+    address = self.uglySide.call('ritual_get_10QShaderKey15m_sourceVersion')
+    from . import QShaderVersion
+    return QShaderVersion._cuteInside(address, self)
+
+  @m_sourceVariant.GET
+  def _getM_sourceVariant(self) -> QShader.Variant:
+    """
+    Reads Qt's data member 'QShader::Variant QShaderKey::m_sourceVariant'.
+    """
+    #  reads the data member QShader::Variant QShaderKey::m_sourceVariant
+    return QShader.Variant(self.uglySide.call(
+        'ritual_get_10QShaderKey15m_sourceVariant',
+    ))
 
   def source(self) -> QShader.Source:
     """
@@ -147,6 +193,44 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QShader.Source) -> None:
+    """
+    Writes Qt's data member 'QShader::Source QShaderKey::m_source'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShader.Source):
+      raise TypeException('m_source', value, QShader.Source)
+    #  writes the data member QShader::Source QShaderKey::m_source
+    self.uglySide.call('ritual_set_10QShaderKey8m_source', value.value)
+
+  @m_sourceVersion.SET
+  def _setM_sourceVersion(self, value: QShaderVersion) -> None:
+    """
+    Writes Qt's data member 'QShaderVersion QShaderKey::m_sourceVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QShaderVersion
+    if not isinstance(value, QShaderVersion):
+      raise TypeException('m_sourceVersion', value, QShaderVersion)
+    #  writes the data member QShaderVersion QShaderKey::m_sourceVersion
+    self.uglySide.call(
+        'ritual_set_10QShaderKey15m_sourceVersion', self._valueOf(value),
+    )
+
+  @m_sourceVariant.SET
+  def _setM_sourceVariant(self, value: QShader.Variant) -> None:
+    """
+    Writes Qt's data member 'QShader::Variant QShaderKey::m_sourceVariant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShader.Variant):
+      raise TypeException('m_sourceVariant', value, QShader.Variant)
+    #  writes the data member QShader::Variant QShaderKey::m_sourceVariant
+    self.uglySide.call(
+        'ritual_set_10QShaderKey15m_sourceVariant', value.value,
+    )
 
   @overload(QShader.Source)
   def setSource(self, s: QShader.Source) -> None:
@@ -214,6 +298,17 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShaderKey:
+    """
+    Gives a new QShaderKey made by Qt's copy constructor: a C++ QShaderKey of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QShaderKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderKey:
+    """As '__copy__': C++ copies a QShaderKey whole."""
+    return QShaderKey(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +361,26 @@ class QShaderKey(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QShaderKeyC1EN7QShader6SourceERK14QShaderVersionNS0_7Va'
         'riantE',
         s.value, self._valueOf(sver), svar.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderKey) -> None:
+    """
+    Notes what was given, for Qt's 'QShaderKey::QShaderKey(const QShaderKey
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qshaderkey.html#QShaderKey
+
+    Parameters
+    ----------
+
+    other : QShaderKey
+      Passed on as a value: Qt reads the C++ QShaderKey, which stays Python's
+      own.
+    """
+    #  QShaderKey::QShaderKey(const QShaderKey &other)
+    self._noteCreation(QShaderKey, lambda: Rituals.call(
+        'ritual_ZN10QShaderKeyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

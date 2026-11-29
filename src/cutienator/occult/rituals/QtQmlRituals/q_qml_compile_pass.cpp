@@ -93,3 +93,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QQmlCompilePassD1Ev(QQmlCompilePass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlCompilePass::QQmlCompilePass(const QQmlCompilePass &other)
+extern "C" Q_DECL_EXPORT
+QQmlCompilePass *ritual_ZN15QQmlCompilePassC1ERKS_(
+    const QQmlCompilePass *other) {
+  return new QQmlCompilePass(*other);
+}
+
+//  reads the data member QQmlTypeCompiler * QQmlCompilePass::compiler
+extern "C" Q_DECL_EXPORT
+QQmlTypeCompiler *ritual_get_15QQmlCompilePass8compiler(
+    QQmlCompilePass *self) {
+  return self->compiler;
+}
+
+//  writes the data member QQmlTypeCompiler * QQmlCompilePass::compiler
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQmlCompilePass8compiler(
+    QQmlCompilePass *self,
+    QQmlTypeCompiler *value) {
+  self->compiler = value;
+}

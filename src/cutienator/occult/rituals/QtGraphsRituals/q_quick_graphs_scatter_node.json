@@ -116,6 +116,54 @@
     ],
     "ritual_drop_QQuickGraphsScatterNode__QQmlListProperty_QScatter3DSeries": [
       "nothing", "address"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode20m_multiSeriesUniform": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode20m_multiSeriesUniform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode12m_barSpacing": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode12m_barSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode14m_barThickness": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode14m_barThickness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode20m_barSpacingRelative": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode20m_barSpacingRelative": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode17m_barSeriesMargin": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode17m_barSeriesMargin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode15m_primarySeries": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode15m_primarySeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode16m_selectedSeries": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode16m_selectedSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickGraphsScatterNode12m_floorLevel": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuickGraphsScatterNode12m_floorLevel": [
+      "nothing", "address", "float"
     ]
   }
 }

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QRunnable
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QRunnable
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -33,7 +36,9 @@ class QHostInfoRunnable(QRunnable):
 
   Every function of Qt's QHostInfoRunnable that has a ritual and that Python
   can call so far, 1 name in all: 'run'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QHostInfoRunnable that Python can read are attributes, 2 in
+  all: 'toBeLookedUp', 'id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +90,13 @@ class QHostInfoRunnable(QRunnable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHostInfoRunnable, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  toBeLookedUp = Field()
+  id = Field()
 
   #  Virtual Variables
 
@@ -92,9 +104,47 @@ class QHostInfoRunnable(QRunnable):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @toBeLookedUp.GET
+  def _getToBeLookedUp(self) -> str:
+    """
+    Reads Qt's data member 'QString QHostInfoRunnable::toBeLookedUp'.
+    """
+    #  reads the data member QString QHostInfoRunnable::toBeLookedUp
+    return self.uglySide.call('ritual_get_17QHostInfoRunnable12toBeLookedUp')
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QHostInfoRunnable::id'.
+    """
+    #  reads the data member int QHostInfoRunnable::id
+    return self.uglySide.call('ritual_get_17QHostInfoRunnable2id')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @toBeLookedUp.SET
+  def _setToBeLookedUp(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHostInfoRunnable::toBeLookedUp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('toBeLookedUp', value, str)
+    #  writes the data member QString QHostInfoRunnable::toBeLookedUp
+    self.uglySide.call('ritual_set_17QHostInfoRunnable12toBeLookedUp', value)
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHostInfoRunnable::id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QHostInfoRunnable::id
+    self.uglySide.call('ritual_set_17QHostInfoRunnable2id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,3 +203,16 @@ class QHostInfoRunnable(QRunnable):
     """
     #  void QHostInfoRunnable::run()
     self.uglySide.call('ritual_ZN17QHostInfoRunnable3runEv')
+
+
+#  Qt's 'QList<QHostInfoRunnable *>': the list of QHostInfoRunnable, which
+#  'QList[QHostInfoRunnable]' gives. It is made here, so that there is one as
+#  soon as there can be a QHostInfoRunnable.
+QList.createKind(
+    QHostInfoRunnable, 'address',
+    make='ritual_list_make_QHostInfoRunnable_ptr',
+    add='ritual_list_add_QHostInfoRunnable_ptr',
+    size='ritual_list_size_QHostInfoRunnable_ptr',
+    at='ritual_list_at_QHostInfoRunnable_ptr',
+    drop='ritual_list_drop_QHostInfoRunnable_ptr',
+)

@@ -45,6 +45,12 @@
     ],
     "ritual_ZN26QQuickPaletteColorProvider22ensureRequestedPaletteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QQuickPaletteColorProvider17m_resolvedPalette": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPaletteColorProvider17m_resolvedPalette": [
+      "nothing", "address", "address"
     ]
   }
 }

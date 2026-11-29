@@ -14,3 +14,21 @@ void ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataD1Ev(
     Qt3DAnimation::QAbstractChannelMappingData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::QAbstractChannelMappingData::QAbstractChannelMappingData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractChannelMappingData *ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataC1Ev() {
+  return new Qt3DAnimation::QAbstractChannelMappingData();
+}
+
+//  Qt3DAnimation::QAbstractChannelMappingData::QAbstractChannelMappingData(c
+//      onst Qt3DAnimation::QAbstractChannelMappingData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractChannelMappingData *ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataC1ERKS0_(
+    const Qt3DAnimation::QAbstractChannelMappingData *other) {
+  return new Qt3DAnimation::QAbstractChannelMappingData(*other);
+}

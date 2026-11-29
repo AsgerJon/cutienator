@@ -134,3 +134,33 @@ extern "C" Q_DECL_EXPORT
 QHelpEvent *ritual_own_ZNK10QHelpEvent5cloneEv(const QHelpEvent *self) {
   return self->QHelpEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPoint QHelpEvent::m_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QHelpEvent5m_pos(QHelpEvent *self) {
+  return &self->m_pos;
+}
+
+//  writes the data member QPoint QHelpEvent::m_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QHelpEvent5m_pos(QHelpEvent *self, const QPoint *value) {
+  self->m_pos = *value;
+}
+
+//  reads the data member QPoint QHelpEvent::m_globalPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QHelpEvent11m_globalPos(QHelpEvent *self) {
+  return &self->m_globalPos;
+}
+
+//  writes the data member QPoint QHelpEvent::m_globalPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QHelpEvent11m_globalPos(
+    QHelpEvent *self,
+    const QPoint *value) {
+  self->m_globalPos = *value;
+}

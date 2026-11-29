@@ -105,3 +105,111 @@ bool ritual_take_Qt3DRender_QRenderSurfaceSelectorPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderSurfaceSelectorPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QSurface *
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_surface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate9m_surface(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self) {
+  return self->m_surface;
+}
+
+//  writes the data member QSurface *
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate9m_surface(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self,
+    QSurface *value) {
+  self->m_surface = value;
+}
+
+//  reads the data member QSize
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_externalRenderTargetSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate26m_externalRenderTargetSize(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self) {
+  return &self->m_externalRenderTargetSize;
+}
+
+//  writes the data member QSize
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_externalRenderTargetSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate26m_externalRenderTargetSize(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self,
+    const QSize *value) {
+  self->m_externalRenderTargetSize = *value;
+}
+
+//  reads the data member float
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_surfacePixelRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate19m_surfacePixelRatio(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self) {
+  return self->m_surfacePixelRatio;
+}
+
+//  writes the data member float
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_surfacePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate19m_surfacePixelRatio(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self,
+    float value) {
+  self->m_surfacePixelRatio = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_heightConn
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_heightConn(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self) {
+  return &self->m_heightConn;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_heightConn
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_heightConn(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_heightConn = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_widthConn
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate11m_widthConn(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self) {
+  return &self->m_widthConn;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_widthConn
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate11m_widthConn(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_widthConn = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_screenConn
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_screenConn(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self) {
+  return &self->m_screenConn;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DRender::QRenderSurfaceSelectorPrivate::m_screenConn
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_screenConn(
+    Qt3DRender::QRenderSurfaceSelectorPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_screenConn = *value;
+}

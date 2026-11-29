@@ -13,3 +13,100 @@ void ritual_ZN28QSSGRenderInstanceTableEntryD1Ev(
     QSSGRenderInstanceTableEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QSSGRenderInstanceTableEntry::QSSGRenderInstanceTableEntry()
+extern "C" Q_DECL_EXPORT
+QSSGRenderInstanceTableEntry *ritual_ZN28QSSGRenderInstanceTableEntryC1Ev() {
+  return new QSSGRenderInstanceTableEntry();
+}
+
+//  QSSGRenderInstanceTableEntry::QSSGRenderInstanceTableEntry(const
+//      QSSGRenderInstanceTableEntry &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderInstanceTableEntry *ritual_ZN28QSSGRenderInstanceTableEntryC1ERKS_(
+    const QSSGRenderInstanceTableEntry *other) {
+  return new QSSGRenderInstanceTableEntry(*other);
+}
+
+//  reads the data member QVector4D QSSGRenderInstanceTableEntry::row0
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_28QSSGRenderInstanceTableEntry4row0(
+    QSSGRenderInstanceTableEntry *self) {
+  return &self->row0;
+}
+
+//  writes the data member QVector4D QSSGRenderInstanceTableEntry::row0
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderInstanceTableEntry4row0(
+    QSSGRenderInstanceTableEntry *self,
+    const QVector4D *value) {
+  self->row0 = *value;
+}
+
+//  reads the data member QVector4D QSSGRenderInstanceTableEntry::row1
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_28QSSGRenderInstanceTableEntry4row1(
+    QSSGRenderInstanceTableEntry *self) {
+  return &self->row1;
+}
+
+//  writes the data member QVector4D QSSGRenderInstanceTableEntry::row1
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderInstanceTableEntry4row1(
+    QSSGRenderInstanceTableEntry *self,
+    const QVector4D *value) {
+  self->row1 = *value;
+}
+
+//  reads the data member QVector4D QSSGRenderInstanceTableEntry::row2
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_28QSSGRenderInstanceTableEntry4row2(
+    QSSGRenderInstanceTableEntry *self) {
+  return &self->row2;
+}
+
+//  writes the data member QVector4D QSSGRenderInstanceTableEntry::row2
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderInstanceTableEntry4row2(
+    QSSGRenderInstanceTableEntry *self,
+    const QVector4D *value) {
+  self->row2 = *value;
+}
+
+//  reads the data member QVector4D QSSGRenderInstanceTableEntry::color
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_28QSSGRenderInstanceTableEntry5color(
+    QSSGRenderInstanceTableEntry *self) {
+  return &self->color;
+}
+
+//  writes the data member QVector4D QSSGRenderInstanceTableEntry::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderInstanceTableEntry5color(
+    QSSGRenderInstanceTableEntry *self,
+    const QVector4D *value) {
+  self->color = *value;
+}
+
+//  reads the data member QVector4D
+//      QSSGRenderInstanceTableEntry::instanceData
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_28QSSGRenderInstanceTableEntry12instanceData(
+    QSSGRenderInstanceTableEntry *self) {
+  return &self->instanceData;
+}
+
+//  writes the data member QVector4D
+//      QSSGRenderInstanceTableEntry::instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QSSGRenderInstanceTableEntry12instanceData(
+    QSSGRenderInstanceTableEntry *self,
+    const QVector4D *value) {
+  self->instanceData = *value;
+}

@@ -95,6 +95,9 @@ class QGraphicsTextItem(QGraphicsObject):
   - Qt's 'void QGraphicsTextItem::setExtension(Extension extension, const
     QVariant &variant)': names the enum 'QGraphicsItem::Extension', whose
     class cannot be named here.
+  - Qt's 'reads the data member QGraphicsTextItemPrivate *
+    QGraphicsTextItem::dd': gives 'QGraphicsTextItemPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

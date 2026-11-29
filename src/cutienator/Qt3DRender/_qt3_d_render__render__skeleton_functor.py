@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +52,10 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DRender::Render::SkeletonFunctor that has a
   ritual and that Python can call so far, 3 names in all: 'create', 'get',
-  'destroy'. It can be made from Python, in 1 way; see '__init__'.
+  'destroy'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::SkeletonFunctor that Python can read
+  are attributes, 3 in all: 'm_renderer', 'm_skeletonManager',
+  'm_jointManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +101,61 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::SkeletonFunctor, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderer = Field()
+  m_skeletonManager = Field()
+  m_jointManager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::SkeletonFunctor::m_renderer'.
+    """
+    #  reads the data member AbstractRenderer *
+    #      Qt3DRender::Render::SkeletonFunctor::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15SkeletonFunctor10m_renderer',
+    )
+    return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
+
+  @m_skeletonManager.GET
+  def _getM_skeletonManager(
+      self,
+  ) -> Optional[Qt3DRender.Render.SkeletonManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::SkeletonManager *
+    Qt3DRender::Render::SkeletonFunctor::m_skeletonManager'.
+    """
+    #  reads the data member SkeletonManager *
+    #      Qt3DRender::Render::SkeletonFunctor::m_skeletonManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15SkeletonFunctor17m_skeletonManager',
+    )
+    return Qt3DRender.Render.SkeletonManager._cuteAt(address)
+
+  @m_jointManager.GET
+  def _getM_jointManager(self) -> Optional[Qt3DRender.Render.JointManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::JointManager *
+    Qt3DRender::Render::SkeletonFunctor::m_jointManager'.
+    """
+    #  reads the data member JointManager *
+    #      Qt3DRender::Render::SkeletonFunctor::m_jointManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15SkeletonFunctor14m_jointManager',
+    )
+    return Qt3DRender.Render.JointManager._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -173,6 +228,66 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_renderer.SET
+  def _setM_renderer(
+      self,
+      value: Qt3DRender.Render.AbstractRenderer,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::Render::SkeletonFunctor::m_renderer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+    #  writes the data member AbstractRenderer *
+    #      Qt3DRender::Render::SkeletonFunctor::m_renderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15SkeletonFunctor10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_skeletonManager.SET
+  def _setM_skeletonManager(
+      self,
+      value: Qt3DRender.Render.SkeletonManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::SkeletonManager *
+    Qt3DRender::Render::SkeletonFunctor::m_skeletonManager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.SkeletonManager, NoneType)):
+      raise TypeException(
+          'm_skeletonManager', value, Qt3DRender.Render.SkeletonManager, NoneType)
+    #  writes the data member SkeletonManager *
+    #      Qt3DRender::Render::SkeletonFunctor::m_skeletonManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15SkeletonFunctor17m_skeletonManager',
+        self._addressOf(value),
+    )
+
+  @m_jointManager.SET
+  def _setM_jointManager(
+      self,
+      value: Qt3DRender.Render.JointManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::JointManager *
+    Qt3DRender::Render::SkeletonFunctor::m_jointManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.JointManager, NoneType)):
+      raise TypeException(
+          'm_jointManager', value, Qt3DRender.Render.JointManager, NoneType)
+    #  writes the data member JointManager *
+    #      Qt3DRender::Render::SkeletonFunctor::m_jointManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15SkeletonFunctor14m_jointManager',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +295,18 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SkeletonFunctor:
+    """
+    Gives a new Qt3DRender::Render::SkeletonFunctor made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::SkeletonFunctor of its own, which
+    Python owns, holding what this one holds.
+    """
+    return SkeletonFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> SkeletonFunctor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::SkeletonFunctor whole."""
+    return SkeletonFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +371,31 @@ class SkeletonFunctor(Qt3DCore.QBackendNodeMapper):
         'dererEPNS0_15SkeletonManagerEPNS0_12JointManagerE',
         self._addressOf(renderer), self._addressOf(skeletonManager),
         self._addressOf(jointManager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SkeletonFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::SkeletonFunctor::SkeletonFunctor(const
+    Qt3DRender::Render::SkeletonFunctor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-skeletonfunctor.html
+
+    Parameters
+    ----------
+
+    other : SkeletonFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::SkeletonFunctor, which stays Python's own.
+    """
+    #  Qt3DRender::Render::SkeletonFunctor::SkeletonFunctor(const
+    #      Qt3DRender::Render::SkeletonFunctor &other)
+    self._noteCreation(SkeletonFunctor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render15SkeletonFunctorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

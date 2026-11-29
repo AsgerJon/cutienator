@@ -24,6 +24,10 @@
     "ritual_ZN14QmlSensorRange10setMinumumEi": ["nothing", "address", "int"],
     "ritual_ZNK14QmlSensorRange7maximumEv": ["int", "address"],
     "ritual_ZN14QmlSensorRange10setMaximumEi": ["nothing", "address", "int"],
-    "ritual_take_QmlSensorRange": ["bool", "address", "chars", "address"]
+    "ritual_take_QmlSensorRange": ["bool", "address", "chars", "address"],
+    "ritual_get_14QmlSensorRange3min": ["int", "address"],
+    "ritual_set_14QmlSensorRange3min": ["nothing", "address", "int"],
+    "ritual_get_14QmlSensorRange3max": ["int", "address"],
+    "ritual_set_14QmlSensorRange3max": ["nothing", "address", "int"]
   }
 }

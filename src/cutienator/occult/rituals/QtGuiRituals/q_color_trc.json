@@ -34,6 +34,15 @@
     "ritual_ZNK9QColorTrc4typeEv": ["int", "address"],
     "ritual_ZeqRK9QColorTrcS1_": ["bool", "address", "address"],
     "ritual_ZneRK9QColorTrcS1_": ["bool", "address", "address"],
-    "ritual_ZN9QColorTrcD1Ev": ["nothing", "address"]
+    "ritual_ZN9QColorTrcD1Ev": ["nothing", "address"],
+    "ritual_ZN9QColorTrcC1ERKS_": ["address", "address"],
+    "ritual_get_9QColorTrc6m_type": ["int", "address"],
+    "ritual_set_9QColorTrc6m_type": ["nothing", "address", "int"],
+    "ritual_get_9QColorTrc5m_fun": ["address", "address"],
+    "ritual_set_9QColorTrc5m_fun": ["nothing", "address", "address"],
+    "ritual_get_9QColorTrc7m_table": ["address", "address"],
+    "ritual_set_9QColorTrc7m_table": ["nothing", "address", "address"],
+    "ritual_get_9QColorTrc5m_hdr": ["address", "address"],
+    "ritual_set_9QColorTrc5m_hdr": ["nothing", "address", "address"]
   }
 }

@@ -367,6 +367,18 @@ class QOpcUaHistoryReadRawRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaHistoryReadRawRequest:
+    """
+    Gives a new QOpcUaHistoryReadRawRequest made by Qt's copy constructor: a
+    C++ QOpcUaHistoryReadRawRequest of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaHistoryReadRawRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaHistoryReadRawRequest:
+    """As '__copy__': C++ copies a QOpcUaHistoryReadRawRequest whole."""
+    return QOpcUaHistoryReadRawRequest(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaHistoryReadRawRequest) -> bool:
     """

@@ -9,6 +9,29 @@
     "ritual_ZN20QSGRenderNodePrivate3getEP13QSGRenderNode": [
       "address", "address"
     ],
-    "ritual_ZN20QSGRenderNodePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSGRenderNodePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSGRenderNodePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_20QSGRenderNodePrivate8m_matrix": ["address", "address"],
+    "ritual_set_20QSGRenderNodePrivate8m_matrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGRenderNodePrivate11m_clip_list": ["address", "address"],
+    "ritual_set_20QSGRenderNodePrivate11m_clip_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGRenderNodePrivate9m_opacity": ["double", "address"],
+    "ritual_set_20QSGRenderNodePrivate9m_opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QSGRenderNodePrivate4m_rt": ["address", "address"],
+    "ritual_set_20QSGRenderNodePrivate4m_rt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSGRenderNodePrivate13m_localMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_20QSGRenderNodePrivate13m_localMatrix": [
+      "nothing", "address", "address"
+    ]
   }
 }

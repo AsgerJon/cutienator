@@ -88,6 +88,44 @@
     ],
     "ritual_own_ZN19QQuick3DSkyMaterial24markTrackedPropertyDirtyE13QMetaPropertyN30QQuick3DPropertyChangedTracker17DirtyPropertyHintE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial17m_radianceMapSize": ["int", "address"],
+    "ritual_set_19QQuick3DSkyMaterial17m_radianceMapSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial16m_fragmentShader": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuick3DSkyMaterial16m_fragmentShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial11m_dirtyFlag": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_19QQuick3DSkyMaterial11m_dirtyFlag": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial11m_enableIBL": ["bool", "address"],
+    "ritual_set_19QQuick3DSkyMaterial11m_enableIBL": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial16m_iblSampleCount": ["int", "address"],
+    "ritual_set_19QQuick3DSkyMaterial16m_iblSampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial17m_iblRenderFrames": ["int", "address"],
+    "ritual_set_19QQuick3DSkyMaterial17m_iblRenderFrames": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial12m_skyboxMode": ["int", "address"],
+    "ritual_set_19QQuick3DSkyMaterial12m_skyboxMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQuick3DSkyMaterial20m_fragmentShaderCode": [
+      "text", "address"
+    ],
+    "ritual_set_19QQuick3DSkyMaterial20m_fragmentShaderCode": [
+      "nothing", "address", "text"
     ]
   }
 }

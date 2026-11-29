@@ -338,3 +338,364 @@ bool ritual_take_Qt3DExtras_QMorphPhongMaterialPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QMorphPhongMaterialPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongEffect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate13m_phongEffect(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongEffect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate13m_phongEffect(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_phongEffect = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_ambientParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate18m_ambientParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_ambientParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_ambientParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate18m_ambientParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_ambientParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_diffuseParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate18m_diffuseParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_diffuseParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_diffuseParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate18m_diffuseParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_diffuseParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_specularParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_specularParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_specularParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_specularParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_specularParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_specularParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_shininessParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_shininessParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_shininessParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_shininessParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_shininessParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_shininessParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_interpolatorParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate23m_interpolatorParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_interpolatorParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_interpolatorParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate23m_interpolatorParameter(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_interpolatorParameter = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL3Technique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL3Technique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_phongGL3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2Technique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2Technique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_phongGL2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongES2Technique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongES2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongES2Technique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_phongES2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHITechnique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongRHITechnique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongRHITechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHITechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongRHITechnique(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_phongRHITechnique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL3RenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL3RenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_phongGL3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL2RenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongGL2RenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_phongGL2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongES2RenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongES2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongES2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongES2RenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_phongES2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongRHIRenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongRHIRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate20m_phongRHIRenderPass(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_phongRHIRenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongGL3Shader(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongGL3Shader(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_phongGL3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2ES2Shader(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL2ES2Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate19m_phongGL2ES2Shader(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_phongGL2ES2Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongRHIShader(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongRHIShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate16m_phongRHIShader(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_phongRHIShader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongGL3ShaderBuilder(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL3ShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL3ShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongGL3ShaderBuilder(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_phongGL3ShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2ShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate26m_phongGL2ES2ShaderBuilder(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongGL2ES2ShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongGL2ES2ShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate26m_phongGL2ES2ShaderBuilder(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_phongGL2ES2ShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShaderBuilder
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgramBuilder *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongRHIShaderBuilder(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_phongRHIShaderBuilder;
+}
+
+//  writes the data member Qt3DRender::QShaderProgramBuilder *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_phongRHIShaderBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate23m_phongRHIShaderBuilder(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QShaderProgramBuilder *value) {
+  self->m_phongRHIShaderBuilder = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras26QMorphPhongMaterialPrivate11m_filterKey(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QMorphPhongMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras26QMorphPhongMaterialPrivate11m_filterKey(
+    Qt3DExtras::QMorphPhongMaterialPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}

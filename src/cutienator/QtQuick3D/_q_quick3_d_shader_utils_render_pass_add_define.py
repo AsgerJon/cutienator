@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuick3DShaderUtilsRenderPassAddDefine(QQuick3DShaderUtilsRenderCommand):
   Every function of Qt's QQuick3DShaderUtilsRenderPassAddDefine that has a
   ritual and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'cloneCommand', 'name', 'setName', 'value', 'setValue', 'nameChanged',
-  'valueChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'valueChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuick3DShaderUtilsRenderPassAddDefine that Python can
+  read are attributes, 1 in all: 'command'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,36 @@ class QQuick3DShaderUtilsRenderPassAddDefine(QQuick3DShaderUtilsRenderCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsRenderPassAddDefine, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  command = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.GET
+  def _getCommand(self) -> QSSGAddShaderDefine:
+    """
+    Reads Qt's data member 'QSSGAddShaderDefine
+    QQuick3DShaderUtilsRenderPassAddDefine::command' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DShaderUtilsRenderPassAddDefine. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSSGAddShaderDefine
+    #      QQuick3DShaderUtilsRenderPassAddDefine::command
+    address = self.uglySide.call(
+        'ritual_get_38QQuick3DShaderUtilsRenderPassAddDefine7command',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGAddShaderDefine
+    return QSSGAddShaderDefine._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -222,6 +250,23 @@ class QQuick3DShaderUtilsRenderPassAddDefine(QQuick3DShaderUtilsRenderCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.SET
+  def _setCommand(self, value: QSSGAddShaderDefine) -> None:
+    """
+    Writes Qt's data member 'QSSGAddShaderDefine
+    QQuick3DShaderUtilsRenderPassAddDefine::command'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGAddShaderDefine
+    if not isinstance(value, QSSGAddShaderDefine):
+      raise TypeException('command', value, QSSGAddShaderDefine)
+    #  writes the data member QSSGAddShaderDefine
+    #      QQuick3DShaderUtilsRenderPassAddDefine::command
+    self.uglySide.call(
+        'ritual_set_38QQuick3DShaderUtilsRenderPassAddDefine7command',
+        self._valueOf(value),
+    )
 
   @overload(QByteArray)
   def setName(self, newName: QByteArray) -> None:

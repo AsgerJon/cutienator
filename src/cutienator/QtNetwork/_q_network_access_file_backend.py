@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QNetworkAccessBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,7 +41,9 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
   Python can call so far, 6 names in all: 'metaObject', 'open', 'close',
   'bytesAvailable', 'uploadReadyReadSlot', 'loadFileInfo'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QNetworkAccessFileBackend that Python can
+  read are attributes, 2 in all: 'totalBytes', 'hasUploadFinished'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +55,8 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
   - Qt's 'QNetworkAccessFileBackend::~QNetworkAccessFileBackend()': the
     destructor: Python never removes a C++ QNetworkAccessFileBackend.
   - Qt's 'qint64 QNetworkAccessFileBackend::read(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -99,12 +105,41 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkAccessFileBackend, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  totalBytes = Field()
+  hasUploadFinished = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @totalBytes.GET
+  def _getTotalBytes(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QNetworkAccessFileBackend::totalBytes'.
+    """
+    #  reads the data member qint64 QNetworkAccessFileBackend::totalBytes
+    return self.uglySide.call(
+        'ritual_get_25QNetworkAccessFileBackend10totalBytes',
+    )
+
+  @hasUploadFinished.GET
+  def _getHasUploadFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkAccessFileBackend::hasUploadFinished'.
+    """
+    #  reads the data member bool
+    #      QNetworkAccessFileBackend::hasUploadFinished
+    return self.uglySide.call(
+        'ritual_get_25QNetworkAccessFileBackend17hasUploadFinished',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -144,6 +179,34 @@ class QNetworkAccessFileBackend(QNetworkAccessBackend):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @totalBytes.SET
+  def _setTotalBytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QNetworkAccessFileBackend::totalBytes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('totalBytes', value, int)
+    #  writes the data member qint64 QNetworkAccessFileBackend::totalBytes
+    self.uglySide.call(
+        'ritual_set_25QNetworkAccessFileBackend10totalBytes', value,
+    )
+
+  @hasUploadFinished.SET
+  def _setHasUploadFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkAccessFileBackend::hasUploadFinished'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasUploadFinished', value, bool)
+    #  writes the data member bool
+    #      QNetworkAccessFileBackend::hasUploadFinished
+    self.uglySide.call(
+        'ritual_set_25QNetworkAccessFileBackend17hasUploadFinished', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

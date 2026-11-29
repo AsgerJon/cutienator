@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   'destinationAddress', 'senderPort', 'destinationPort', 'setSender',
   'setDestination', 'hopLimit', 'setHopLimit', 'data', 'setData',
   'makeReply', 'makeReply_helper', 'makeReply_helper_inplace', 'destroy'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QNetworkDatagram that Python can read are attributes, 1 in all: 'd';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,12 +139,28 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkDatagram, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QNetworkDatagramPrivate]:
+    """
+    Reads Qt's data member 'QNetworkDatagramPrivate * QNetworkDatagram::d'.
+    """
+    #  reads the data member QNetworkDatagramPrivate * QNetworkDatagram::d
+    address = self.uglySide.call('ritual_get_16QNetworkDatagram1d')
+    from . import QNetworkDatagramPrivate
+    return QNetworkDatagramPrivate._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -324,6 +344,20 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QNetworkDatagramPrivate) -> None:
+    """
+    Writes Qt's data member 'QNetworkDatagramPrivate * QNetworkDatagram::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkDatagramPrivate
+    if not isinstance(value, (QNetworkDatagramPrivate, NoneType)):
+      raise TypeException('d', value, QNetworkDatagramPrivate, NoneType)
+    #  writes the data member QNetworkDatagramPrivate * QNetworkDatagram::d
+    self.uglySide.call(
+        'ritual_set_16QNetworkDatagram1d', self._addressOf(value),
+    )
+
   @overload(int)
   def setInterfaceIndex(self, index: int) -> None:
     """
@@ -438,6 +472,18 @@ class QNetworkDatagram(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNetworkDatagram:
+    """
+    Gives a new QNetworkDatagram made by Qt's copy constructor: a C++
+    QNetworkDatagram of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNetworkDatagram(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkDatagram:
+    """As '__copy__': C++ copies a QNetworkDatagram whole."""
+    return QNetworkDatagram(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

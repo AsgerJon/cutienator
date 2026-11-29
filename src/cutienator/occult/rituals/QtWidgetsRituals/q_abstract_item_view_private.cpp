@@ -2816,3 +2816,1002 @@ QRect *ritual_own_ZNK24QAbstractItemViewPrivate10visualRectERK11QModelIndex(
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#include <QtCore/qstring.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qitemselectionmodel.h>
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QAbstractItemModel *
+//      QAbstractItemViewPrivate::model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_24QAbstractItemViewPrivate5model(
+    QAbstractItemViewPrivate *self) {
+  return self->model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QAbstractItemViewPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate5model(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemModel *value) {
+  self->model = value;
+}
+
+//  reads the data member QItemSelectionModel::SelectionFlag
+//      QAbstractItemViewPrivate::ctrlDragSelectionFlag
+extern "C" Q_DECL_EXPORT
+QItemSelectionModel::SelectionFlag ritual_get_24QAbstractItemViewPrivate21ctrlDragSelectionFlag(
+    QAbstractItemViewPrivate *self) {
+  return self->ctrlDragSelectionFlag;
+}
+
+//  writes the data member QItemSelectionModel::SelectionFlag
+//      QAbstractItemViewPrivate::ctrlDragSelectionFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate21ctrlDragSelectionFlag(
+    QAbstractItemViewPrivate *self,
+    QItemSelectionModel::SelectionFlag value) {
+  self->ctrlDragSelectionFlag = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::noSelectionOnMousePress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate23noSelectionOnMousePress(
+    QAbstractItemViewPrivate *self) {
+  return self->noSelectionOnMousePress;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::noSelectionOnMousePress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate23noSelectionOnMousePress(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->noSelectionOnMousePress = value;
+}
+
+//  reads the data member QAbstractItemView::SelectionMode
+//      QAbstractItemViewPrivate::selectionMode
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::SelectionMode ritual_get_24QAbstractItemViewPrivate13selectionMode(
+    QAbstractItemViewPrivate *self) {
+  return self->selectionMode;
+}
+
+//  writes the data member QAbstractItemView::SelectionMode
+//      QAbstractItemViewPrivate::selectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate13selectionMode(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::SelectionMode value) {
+  self->selectionMode = value;
+}
+
+//  reads the data member QAbstractItemView::SelectionBehavior
+//      QAbstractItemViewPrivate::selectionBehavior
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::SelectionBehavior ritual_get_24QAbstractItemViewPrivate17selectionBehavior(
+    QAbstractItemViewPrivate *self) {
+  return self->selectionBehavior;
+}
+
+//  writes the data member QAbstractItemView::SelectionBehavior
+//      QAbstractItemViewPrivate::selectionBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17selectionBehavior(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::SelectionBehavior value) {
+  self->selectionBehavior = value;
+}
+
+//  reads the data member QWidget *
+//      QAbstractItemViewPrivate::currentlyCommittingEditor
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_24QAbstractItemViewPrivate25currentlyCommittingEditor(
+    QAbstractItemViewPrivate *self) {
+  return self->currentlyCommittingEditor;
+}
+
+//  writes the data member QWidget *
+//      QAbstractItemViewPrivate::currentlyCommittingEditor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate25currentlyCommittingEditor(
+    QAbstractItemViewPrivate *self,
+    QWidget *value) {
+  self->currentlyCommittingEditor = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::lastEditedIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_24QAbstractItemViewPrivate15lastEditedIndex(
+    QAbstractItemViewPrivate *self) {
+  return &self->lastEditedIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::lastEditedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15lastEditedIndex(
+    QAbstractItemViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->lastEditedIndex = *value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::pressClosedEditor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate17pressClosedEditor(
+    QAbstractItemViewPrivate *self) {
+  return self->pressClosedEditor;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::pressClosedEditor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17pressClosedEditor(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->pressClosedEditor = value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::waitForIMCommit
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate15waitForIMCommit(
+    QAbstractItemViewPrivate *self) {
+  return self->waitForIMCommit;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::waitForIMCommit
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15waitForIMCommit(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->waitForIMCommit = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::enteredIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_24QAbstractItemViewPrivate12enteredIndex(
+    QAbstractItemViewPrivate *self) {
+  return &self->enteredIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::enteredIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12enteredIndex(
+    QAbstractItemViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->enteredIndex = *value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::pressedIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_24QAbstractItemViewPrivate12pressedIndex(
+    QAbstractItemViewPrivate *self) {
+  return &self->pressedIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::pressedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12pressedIndex(
+    QAbstractItemViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->pressedIndex = *value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::currentSelectionStartIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_24QAbstractItemViewPrivate26currentSelectionStartIndex(
+    QAbstractItemViewPrivate *self) {
+  return &self->currentSelectionStartIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::currentSelectionStartIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate26currentSelectionStartIndex(
+    QAbstractItemViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->currentSelectionStartIndex = *value;
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QAbstractItemViewPrivate::pressedModifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractItemViewPrivate16pressedModifiers(
+    QAbstractItemViewPrivate *self) {
+  return static_cast<int>(self->pressedModifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QAbstractItemViewPrivate::pressedModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate16pressedModifiers(
+    QAbstractItemViewPrivate *self,
+    int value) {
+  self->pressedModifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member QPoint QAbstractItemViewPrivate::pressedPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_24QAbstractItemViewPrivate15pressedPosition(
+    QAbstractItemViewPrivate *self) {
+  return &self->pressedPosition;
+}
+
+//  writes the data member QPoint QAbstractItemViewPrivate::pressedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15pressedPosition(
+    QAbstractItemViewPrivate *self,
+    const QPoint *value) {
+  self->pressedPosition = *value;
+}
+
+//  reads the data member QPoint QAbstractItemViewPrivate::draggedPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_24QAbstractItemViewPrivate15draggedPosition(
+    QAbstractItemViewPrivate *self) {
+  return &self->draggedPosition;
+}
+
+//  writes the data member QPoint QAbstractItemViewPrivate::draggedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15draggedPosition(
+    QAbstractItemViewPrivate *self,
+    const QPoint *value) {
+  self->draggedPosition = *value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::pressedAlreadySelected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate22pressedAlreadySelected(
+    QAbstractItemViewPrivate *self) {
+  return self->pressedAlreadySelected;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::pressedAlreadySelected
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate22pressedAlreadySelected(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->pressedAlreadySelected = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::releaseFromDoubleClick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate22releaseFromDoubleClick(
+    QAbstractItemViewPrivate *self) {
+  return self->releaseFromDoubleClick;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::releaseFromDoubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate22releaseFromDoubleClick(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->releaseFromDoubleClick = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::viewportEnteredNeeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate21viewportEnteredNeeded(
+    QAbstractItemViewPrivate *self) {
+  return self->viewportEnteredNeeded;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::viewportEnteredNeeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate21viewportEnteredNeeded(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->viewportEnteredNeeded = value;
+}
+
+//  reads the data member QAbstractItemView::State
+//      QAbstractItemViewPrivate::state
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::State ritual_get_24QAbstractItemViewPrivate5state(
+    QAbstractItemViewPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QAbstractItemView::State
+//      QAbstractItemViewPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate5state(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::State value) {
+  self->state = value;
+}
+
+//  reads the data member QAbstractItemView::State
+//      QAbstractItemViewPrivate::stateBeforeAnimation
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::State ritual_get_24QAbstractItemViewPrivate20stateBeforeAnimation(
+    QAbstractItemViewPrivate *self) {
+  return self->stateBeforeAnimation;
+}
+
+//  writes the data member QAbstractItemView::State
+//      QAbstractItemViewPrivate::stateBeforeAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate20stateBeforeAnimation(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::State value) {
+  self->stateBeforeAnimation = value;
+}
+
+//  reads the data member QAbstractItemView::EditTriggers
+//      QAbstractItemViewPrivate::editTriggers
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractItemViewPrivate12editTriggers(
+    QAbstractItemViewPrivate *self) {
+  return static_cast<int>(self->editTriggers.toInt());
+}
+
+//  writes the data member QAbstractItemView::EditTriggers
+//      QAbstractItemViewPrivate::editTriggers
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12editTriggers(
+    QAbstractItemViewPrivate *self,
+    int value) {
+  self->editTriggers = QFlags<QAbstractItemView::EditTrigger>::fromInt(value);
+}
+
+//  reads the data member QAbstractItemView::EditTrigger
+//      QAbstractItemViewPrivate::lastTrigger
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::EditTrigger ritual_get_24QAbstractItemViewPrivate11lastTrigger(
+    QAbstractItemViewPrivate *self) {
+  return self->lastTrigger;
+}
+
+//  writes the data member QAbstractItemView::EditTrigger
+//      QAbstractItemViewPrivate::lastTrigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate11lastTrigger(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::EditTrigger value) {
+  self->lastTrigger = value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::root
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_24QAbstractItemViewPrivate4root(
+    QAbstractItemViewPrivate *self) {
+  return &self->root;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::root
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate4root(
+    QAbstractItemViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->root = *value;
+}
+
+//  reads the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::hover
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_24QAbstractItemViewPrivate5hover(
+    QAbstractItemViewPrivate *self) {
+  return &self->hover;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QAbstractItemViewPrivate::hover
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate5hover(
+    QAbstractItemViewPrivate *self,
+    const QPersistentModelIndex *value) {
+  self->hover = *value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::tabKeyNavigation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate16tabKeyNavigation(
+    QAbstractItemViewPrivate *self) {
+  return self->tabKeyNavigation;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::tabKeyNavigation
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate16tabKeyNavigation(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->tabKeyNavigation = value;
+}
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member bool QAbstractItemViewPrivate::showDropIndicator
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate17showDropIndicator(
+    QAbstractItemViewPrivate *self) {
+  return self->showDropIndicator;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member bool QAbstractItemViewPrivate::showDropIndicator
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17showDropIndicator(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->showDropIndicator = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member QRect QAbstractItemViewPrivate::dropIndicatorRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_24QAbstractItemViewPrivate17dropIndicatorRect(
+    QAbstractItemViewPrivate *self) {
+  return &self->dropIndicatorRect;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member QRect QAbstractItemViewPrivate::dropIndicatorRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17dropIndicatorRect(
+    QAbstractItemViewPrivate *self,
+    const QRect *value) {
+  self->dropIndicatorRect = *value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member bool QAbstractItemViewPrivate::dragEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate11dragEnabled(
+    QAbstractItemViewPrivate *self) {
+  return self->dragEnabled;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member bool QAbstractItemViewPrivate::dragEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate11dragEnabled(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->dragEnabled = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member QAbstractItemView::DragDropMode
+//      QAbstractItemViewPrivate::dragDropMode
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::DragDropMode ritual_get_24QAbstractItemViewPrivate12dragDropMode(
+    QAbstractItemViewPrivate *self) {
+  return self->dragDropMode;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member QAbstractItemView::DragDropMode
+//      QAbstractItemViewPrivate::dragDropMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12dragDropMode(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::DragDropMode value) {
+  self->dragDropMode = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member bool QAbstractItemViewPrivate::overwrite
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate9overwrite(
+    QAbstractItemViewPrivate *self) {
+  return self->overwrite;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member bool QAbstractItemViewPrivate::overwrite
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate9overwrite(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->overwrite = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member bool QAbstractItemViewPrivate::dropEventMoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate14dropEventMoved(
+    QAbstractItemViewPrivate *self) {
+  return self->dropEventMoved;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member bool QAbstractItemViewPrivate::dropEventMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate14dropEventMoved(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->dropEventMoved = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member QAbstractItemView::DropIndicatorPosition
+//      QAbstractItemViewPrivate::dropIndicatorPosition
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::DropIndicatorPosition ritual_get_24QAbstractItemViewPrivate21dropIndicatorPosition(
+    QAbstractItemViewPrivate *self) {
+  return self->dropIndicatorPosition;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member QAbstractItemView::DropIndicatorPosition
+//      QAbstractItemViewPrivate::dropIndicatorPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate21dropIndicatorPosition(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::DropIndicatorPosition value) {
+  self->dropIndicatorPosition = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  reads the data member Qt::DropAction
+//      QAbstractItemViewPrivate::defaultDropAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_24QAbstractItemViewPrivate17defaultDropAction(
+    QAbstractItemViewPrivate *self) {
+  return self->defaultDropAction;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+#if QT_CONFIG(draganddrop)
+//  writes the data member Qt::DropAction
+//      QAbstractItemViewPrivate::defaultDropAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17defaultDropAction(
+    QAbstractItemViewPrivate *self,
+    Qt::DropAction value) {
+  self->defaultDropAction = value;
+}
+#endif  // QT_CONFIG(draganddrop)
+
+//  reads the data member QString QAbstractItemViewPrivate::keyboardInput
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QAbstractItemViewPrivate13keyboardInput(
+    QAbstractItemViewPrivate *self) {
+  return new QString(self->keyboardInput);
+}
+
+//  writes the data member QString QAbstractItemViewPrivate::keyboardInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate13keyboardInput(
+    QAbstractItemViewPrivate *self,
+    const QString *value) {
+  self->keyboardInput = *value;
+}
+
+//  reads the data member QElapsedTimer
+//      QAbstractItemViewPrivate::keyboardInputTime
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_24QAbstractItemViewPrivate17keyboardInputTime(
+    QAbstractItemViewPrivate *self) {
+  return &self->keyboardInputTime;
+}
+
+//  writes the data member QElapsedTimer
+//      QAbstractItemViewPrivate::keyboardInputTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17keyboardInputTime(
+    QAbstractItemViewPrivate *self,
+    const QElapsedTimer *value) {
+  self->keyboardInputTime = *value;
+}
+
+//  reads the data member Qt::MatchFlags
+//      QAbstractItemViewPrivate::keyboardSearchFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractItemViewPrivate19keyboardSearchFlags(
+    QAbstractItemViewPrivate *self) {
+  return static_cast<int>(self->keyboardSearchFlags.toInt());
+}
+
+//  writes the data member Qt::MatchFlags
+//      QAbstractItemViewPrivate::keyboardSearchFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate19keyboardSearchFlags(
+    QAbstractItemViewPrivate *self,
+    int value) {
+  self->keyboardSearchFlags = QFlags<Qt::MatchFlag>::fromInt(value);
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::autoScroll
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate10autoScroll(
+    QAbstractItemViewPrivate *self) {
+  return self->autoScroll;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::autoScroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate10autoScroll(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->autoScroll = value;
+}
+
+//  reads the data member int QAbstractItemViewPrivate::autoScrollMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractItemViewPrivate16autoScrollMargin(
+    QAbstractItemViewPrivate *self) {
+  return self->autoScrollMargin;
+}
+
+//  writes the data member int QAbstractItemViewPrivate::autoScrollMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate16autoScrollMargin(
+    QAbstractItemViewPrivate *self,
+    int value) {
+  self->autoScrollMargin = value;
+}
+
+//  reads the data member int QAbstractItemViewPrivate::autoScrollCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractItemViewPrivate15autoScrollCount(
+    QAbstractItemViewPrivate *self) {
+  return self->autoScrollCount;
+}
+
+//  writes the data member int QAbstractItemViewPrivate::autoScrollCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15autoScrollCount(
+    QAbstractItemViewPrivate *self,
+    int value) {
+  self->autoScrollCount = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::shouldScrollToCurrentOnShow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate27shouldScrollToCurrentOnShow(
+    QAbstractItemViewPrivate *self) {
+  return self->shouldScrollToCurrentOnShow;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::shouldScrollToCurrentOnShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate27shouldScrollToCurrentOnShow(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->shouldScrollToCurrentOnShow = value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::shouldClearStatusTip
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate20shouldClearStatusTip(
+    QAbstractItemViewPrivate *self) {
+  return self->shouldClearStatusTip;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::shouldClearStatusTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate20shouldClearStatusTip(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->shouldClearStatusTip = value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::alternatingColors
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate17alternatingColors(
+    QAbstractItemViewPrivate *self) {
+  return self->alternatingColors;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::alternatingColors
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17alternatingColors(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->alternatingColors = value;
+}
+
+//  reads the data member QSize QAbstractItemViewPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_24QAbstractItemViewPrivate8iconSize(
+    QAbstractItemViewPrivate *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QAbstractItemViewPrivate::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate8iconSize(
+    QAbstractItemViewPrivate *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}
+
+//  reads the data member Qt::TextElideMode
+//      QAbstractItemViewPrivate::textElideMode
+extern "C" Q_DECL_EXPORT
+Qt::TextElideMode ritual_get_24QAbstractItemViewPrivate13textElideMode(
+    QAbstractItemViewPrivate *self) {
+  return self->textElideMode;
+}
+
+//  writes the data member Qt::TextElideMode
+//      QAbstractItemViewPrivate::textElideMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate13textElideMode(
+    QAbstractItemViewPrivate *self,
+    Qt::TextElideMode value) {
+  self->textElideMode = value;
+}
+
+//  reads the data member QRegion QAbstractItemViewPrivate::updateRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_24QAbstractItemViewPrivate12updateRegion(
+    QAbstractItemViewPrivate *self) {
+  return &self->updateRegion;
+}
+
+//  writes the data member QRegion QAbstractItemViewPrivate::updateRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12updateRegion(
+    QAbstractItemViewPrivate *self,
+    const QRegion *value) {
+  self->updateRegion = *value;
+}
+
+//  reads the data member QPoint QAbstractItemViewPrivate::scrollDelayOffset
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_24QAbstractItemViewPrivate17scrollDelayOffset(
+    QAbstractItemViewPrivate *self) {
+  return &self->scrollDelayOffset;
+}
+
+//  writes the data member QPoint QAbstractItemViewPrivate::scrollDelayOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17scrollDelayOffset(
+    QAbstractItemViewPrivate *self,
+    const QPoint *value) {
+  self->scrollDelayOffset = *value;
+}
+
+//  reads the data member QAbstractItemView::ScrollMode
+//      QAbstractItemViewPrivate::verticalScrollMode
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::ScrollMode ritual_get_24QAbstractItemViewPrivate18verticalScrollMode(
+    QAbstractItemViewPrivate *self) {
+  return self->verticalScrollMode;
+}
+
+//  writes the data member QAbstractItemView::ScrollMode
+//      QAbstractItemViewPrivate::verticalScrollMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate18verticalScrollMode(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::ScrollMode value) {
+  self->verticalScrollMode = value;
+}
+
+//  reads the data member QAbstractItemView::ScrollMode
+//      QAbstractItemViewPrivate::horizontalScrollMode
+extern "C" Q_DECL_EXPORT
+QAbstractItemView::ScrollMode ritual_get_24QAbstractItemViewPrivate20horizontalScrollMode(
+    QAbstractItemViewPrivate *self) {
+  return self->horizontalScrollMode;
+}
+
+//  writes the data member QAbstractItemView::ScrollMode
+//      QAbstractItemViewPrivate::horizontalScrollMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate20horizontalScrollMode(
+    QAbstractItemViewPrivate *self,
+    QAbstractItemView::ScrollMode value) {
+  self->horizontalScrollMode = value;
+}
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member QItemSelection
+//      QAbstractItemViewPrivate::oldSelection
+extern "C" Q_DECL_EXPORT
+QItemSelection *ritual_get_24QAbstractItemViewPrivate12oldSelection(
+    QAbstractItemViewPrivate *self) {
+  return &self->oldSelection;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member QItemSelection
+//      QAbstractItemViewPrivate::oldSelection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12oldSelection(
+    QAbstractItemViewPrivate *self,
+    const QItemSelection *value) {
+  self->oldSelection = *value;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member QModelIndex QAbstractItemViewPrivate::oldCurrent
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_24QAbstractItemViewPrivate10oldCurrent(
+    QAbstractItemViewPrivate *self) {
+  return &self->oldCurrent;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member QModelIndex QAbstractItemViewPrivate::oldCurrent
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate10oldCurrent(
+    QAbstractItemViewPrivate *self,
+    const QModelIndex *value) {
+  self->oldCurrent = *value;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+//  reads the data member bool QAbstractItemViewPrivate::currentIndexSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate15currentIndexSet(
+    QAbstractItemViewPrivate *self) {
+  return self->currentIndexSet;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::currentIndexSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15currentIndexSet(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->currentIndexSet = value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::wrapItemText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate12wrapItemText(
+    QAbstractItemViewPrivate *self) {
+  return self->wrapItemText;
+}
+
+//  writes the data member bool QAbstractItemViewPrivate::wrapItemText
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate12wrapItemText(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->wrapItemText = value;
+}
+
+//  reads the data member bool QAbstractItemViewPrivate::delayedPendingLayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate20delayedPendingLayout(
+    QAbstractItemViewPrivate *self) {
+  return self->delayedPendingLayout;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::delayedPendingLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate20delayedPendingLayout(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->delayedPendingLayout = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::moveCursorUpdatedView
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate21moveCursorUpdatedView(
+    QAbstractItemViewPrivate *self) {
+  return self->moveCursorUpdatedView;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::moveCursorUpdatedView
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate21moveCursorUpdatedView(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->moveCursorUpdatedView = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::verticalScrollModeSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate21verticalScrollModeSet(
+    QAbstractItemViewPrivate *self) {
+  return self->verticalScrollModeSet;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::verticalScrollModeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate21verticalScrollModeSet(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->verticalScrollModeSet = value;
+}
+
+//  reads the data member bool
+//      QAbstractItemViewPrivate::horizontalScrollModeSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAbstractItemViewPrivate23horizontalScrollModeSet(
+    QAbstractItemViewPrivate *self) {
+  return self->horizontalScrollModeSet;
+}
+
+//  writes the data member bool
+//      QAbstractItemViewPrivate::horizontalScrollModeSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate23horizontalScrollModeSet(
+    QAbstractItemViewPrivate *self,
+    bool value) {
+  self->horizontalScrollModeSet = value;
+}
+
+//  reads the data member int QAbstractItemViewPrivate::updateThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractItemViewPrivate15updateThreshold(
+    QAbstractItemViewPrivate *self) {
+  return self->updateThreshold;
+}
+
+//  writes the data member int QAbstractItemViewPrivate::updateThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate15updateThreshold(
+    QAbstractItemViewPrivate *self,
+    int value) {
+  self->updateThreshold = value;
+}
+
+#if QT_CONFIG(gestures) && QT_CONFIG(scroller)
+//  reads the data member QMetaObject::Connection
+//      QAbstractItemViewPrivate::scollerConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QAbstractItemViewPrivate17scollerConnection(
+    QAbstractItemViewPrivate *self) {
+  return &self->scollerConnection;
+}
+#endif  // QT_CONFIG(gestures) && QT_CONFIG(scroller)
+
+#if QT_CONFIG(gestures) && QT_CONFIG(scroller)
+//  writes the data member QMetaObject::Connection
+//      QAbstractItemViewPrivate::scollerConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractItemViewPrivate17scollerConnection(
+    QAbstractItemViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->scollerConnection = *value;
+}
+#endif  // QT_CONFIG(gestures) && QT_CONFIG(scroller)
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

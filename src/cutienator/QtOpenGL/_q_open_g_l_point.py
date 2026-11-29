@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +49,9 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QOpenGLPoint yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  No function of Qt's QOpenGLPoint yet. It can be made from Python, in 4
+  ways; see '__init__'. The data members of Qt's QOpenGLPoint that Python can
+  read are attributes, 2 in all: 'x', 'y'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +104,13 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLPoint, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
 
   #  Virtual Variables
 
@@ -107,9 +118,47 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGLPoint::x'.
+    """
+    #  reads the data member GLfloat QOpenGLPoint::x
+    return self.uglySide.call('ritual_get_12QOpenGLPoint1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGLPoint::y'.
+    """
+    #  reads the data member GLfloat QOpenGLPoint::y
+    return self.uglySide.call('ritual_get_12QOpenGLPoint1y')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGLPoint::x'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member GLfloat QOpenGLPoint::x
+    self.uglySide.call('ritual_set_12QOpenGLPoint1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGLPoint::y'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member GLfloat QOpenGLPoint::y
+    self.uglySide.call('ritual_set_12QOpenGLPoint1y', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +167,17 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLPoint:
+    """
+    Gives a new QOpenGLPoint made by Qt's copy constructor: a C++
+    QOpenGLPoint of its own, which Python owns, holding what this one holds.
+    """
+    return QOpenGLPoint(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLPoint:
+    """As '__copy__': C++ copies a QOpenGLPoint whole."""
+    return QOpenGLPoint(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +244,26 @@ class QOpenGLPoint(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLPoint, lambda: Rituals.call(
         'ritual_ZN12QOpenGLPointC1EPK7QPointF',
         self._addressOf(p, 'QPointF'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLPoint) -> None:
+    """
+    Notes what was given, for Qt's 'QOpenGLPoint::QOpenGLPoint(const
+    QOpenGLPoint &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglpoint.html#QOpenGLPoint
+
+    Parameters
+    ----------
+
+    other : QOpenGLPoint
+      Passed on as a value: Qt reads the C++ QOpenGLPoint, which stays
+      Python's own.
+    """
+    #  QOpenGLPoint::QOpenGLPoint(const QOpenGLPoint &other)
+    self._noteCreation(QOpenGLPoint, lambda: Rituals.call(
+        'ritual_ZN12QOpenGLPointC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -241,6 +241,18 @@ class QPlaceSearchResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceSearchResult:
+    """
+    Gives a new QPlaceSearchResult made by Qt's copy constructor: a C++
+    QPlaceSearchResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceSearchResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceSearchResult:
+    """As '__copy__': C++ copies a QPlaceSearchResult whole."""
+    return QPlaceSearchResult(self)
+
   @overload(THIS)
   def __eq__(self, other: QPlaceSearchResult) -> bool:
     """

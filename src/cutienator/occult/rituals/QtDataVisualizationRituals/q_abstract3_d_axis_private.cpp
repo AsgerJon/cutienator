@@ -741,3 +741,193 @@ void ritual_own_ZN22QAbstract3DAxisPrivate12updateLabelsEv(
     QAbstract3DAxisPrivate *self) {
   static_cast<OwnQAbstract3DAxisPrivate *>(self)->OwnQAbstract3DAxisPrivate::updateLabels();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QAbstract3DAxis * QAbstract3DAxisPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_22QAbstract3DAxisPrivate5q_ptr(
+    QAbstract3DAxisPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstract3DAxis * QAbstract3DAxisPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate5q_ptr(
+    QAbstract3DAxisPrivate *self,
+    QAbstract3DAxis *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QString QAbstract3DAxisPrivate::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QAbstract3DAxisPrivate7m_title(
+    QAbstract3DAxisPrivate *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString QAbstract3DAxisPrivate::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate7m_title(
+    QAbstract3DAxisPrivate *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member QStringList QAbstract3DAxisPrivate::m_labels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_22QAbstract3DAxisPrivate8m_labels(
+    QAbstract3DAxisPrivate *self) {
+  return &self->m_labels;
+}
+
+//  writes the data member QStringList QAbstract3DAxisPrivate::m_labels
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate8m_labels(
+    QAbstract3DAxisPrivate *self,
+    const QList<QString> *value) {
+  self->m_labels = *value;
+}
+
+//  reads the data member QAbstract3DAxis::AxisOrientation
+//      QAbstract3DAxisPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis::AxisOrientation ritual_get_22QAbstract3DAxisPrivate13m_orientation(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member QAbstract3DAxis::AxisOrientation
+//      QAbstract3DAxisPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate13m_orientation(
+    QAbstract3DAxisPrivate *self,
+    QAbstract3DAxis::AxisOrientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member QAbstract3DAxis::AxisType
+//      QAbstract3DAxisPrivate::m_type
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis::AxisType ritual_get_22QAbstract3DAxisPrivate6m_type(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAbstract3DAxis::AxisType
+//      QAbstract3DAxisPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate6m_type(
+    QAbstract3DAxisPrivate *self,
+    QAbstract3DAxis::AxisType value) {
+  self->m_type = value;
+}
+
+//  reads the data member bool QAbstract3DAxisPrivate::m_isDefaultAxis
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstract3DAxisPrivate15m_isDefaultAxis(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_isDefaultAxis;
+}
+
+//  writes the data member bool QAbstract3DAxisPrivate::m_isDefaultAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate15m_isDefaultAxis(
+    QAbstract3DAxisPrivate *self,
+    bool value) {
+  self->m_isDefaultAxis = value;
+}
+
+//  reads the data member float QAbstract3DAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QAbstract3DAxisPrivate5m_min(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member float QAbstract3DAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate5m_min(
+    QAbstract3DAxisPrivate *self,
+    float value) {
+  self->m_min = value;
+}
+
+//  reads the data member float QAbstract3DAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QAbstract3DAxisPrivate5m_max(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member float QAbstract3DAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate5m_max(
+    QAbstract3DAxisPrivate *self,
+    float value) {
+  self->m_max = value;
+}
+
+//  reads the data member bool QAbstract3DAxisPrivate::m_autoAdjust
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstract3DAxisPrivate12m_autoAdjust(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_autoAdjust;
+}
+
+//  writes the data member bool QAbstract3DAxisPrivate::m_autoAdjust
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate12m_autoAdjust(
+    QAbstract3DAxisPrivate *self,
+    bool value) {
+  self->m_autoAdjust = value;
+}
+
+//  reads the data member float QAbstract3DAxisPrivate::m_labelAutoRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QAbstract3DAxisPrivate19m_labelAutoRotation(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_labelAutoRotation;
+}
+
+//  writes the data member float QAbstract3DAxisPrivate::m_labelAutoRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate19m_labelAutoRotation(
+    QAbstract3DAxisPrivate *self,
+    float value) {
+  self->m_labelAutoRotation = value;
+}
+
+//  reads the data member bool QAbstract3DAxisPrivate::m_titleVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstract3DAxisPrivate14m_titleVisible(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_titleVisible;
+}
+
+//  writes the data member bool QAbstract3DAxisPrivate::m_titleVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate14m_titleVisible(
+    QAbstract3DAxisPrivate *self,
+    bool value) {
+  self->m_titleVisible = value;
+}
+
+//  reads the data member bool QAbstract3DAxisPrivate::m_titleFixed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstract3DAxisPrivate12m_titleFixed(
+    QAbstract3DAxisPrivate *self) {
+  return self->m_titleFixed;
+}
+
+//  writes the data member bool QAbstract3DAxisPrivate::m_titleFixed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstract3DAxisPrivate12m_titleFixed(
+    QAbstract3DAxisPrivate *self,
+    bool value) {
+  self->m_titleFixed = value;
+}

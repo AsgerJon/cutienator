@@ -95,3 +95,58 @@ bool ritual_take_Qt3DInput_QInputSequencePrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QInputSequencePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member int Qt3DInput::QInputSequencePrivate::m_timeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_9Qt3DInput21QInputSequencePrivate9m_timeout(
+    Qt3DInput::QInputSequencePrivate *self) {
+  return self->m_timeout;
+}
+
+//  writes the data member int Qt3DInput::QInputSequencePrivate::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput21QInputSequencePrivate9m_timeout(
+    Qt3DInput::QInputSequencePrivate *self,
+    int value) {
+  self->m_timeout = value;
+}
+
+//  reads the data member int
+//      Qt3DInput::QInputSequencePrivate::m_buttonInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_9Qt3DInput21QInputSequencePrivate16m_buttonInterval(
+    Qt3DInput::QInputSequencePrivate *self) {
+  return self->m_buttonInterval;
+}
+
+//  writes the data member int
+//      Qt3DInput::QInputSequencePrivate::m_buttonInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput21QInputSequencePrivate16m_buttonInterval(
+    Qt3DInput::QInputSequencePrivate *self,
+    int value) {
+  self->m_buttonInterval = value;
+}
+
+//  reads the data member QList<QAbstractActionInput *>
+//      Qt3DInput::QInputSequencePrivate::m_sequences
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAbstractActionInput *> *ritual_get_9Qt3DInput21QInputSequencePrivate11m_sequences(
+    Qt3DInput::QInputSequencePrivate *self) {
+  return &self->m_sequences;
+}
+
+//  writes the data member QList<QAbstractActionInput *>
+//      Qt3DInput::QInputSequencePrivate::m_sequences
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput21QInputSequencePrivate11m_sequences(
+    Qt3DInput::QInputSequencePrivate *self,
+    const QList<Qt3DInput::QAbstractActionInput *> *value) {
+  self->m_sequences = *value;
+}

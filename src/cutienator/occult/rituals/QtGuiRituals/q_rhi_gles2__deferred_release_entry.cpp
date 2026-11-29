@@ -18,3 +18,79 @@ void ritual_ZN9QRhiGles220DeferredReleaseEntryD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtCore/qlist.h>
+
+//  QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry()
+extern "C" Q_DECL_EXPORT
+QRhiGles2::DeferredReleaseEntry *ritual_ZN9QRhiGles220DeferredReleaseEntryC1Ev() {
+  return new QRhiGles2::DeferredReleaseEntry();
+}
+
+//  QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry(const
+//      QRhiGles2::DeferredReleaseEntry &other)
+extern "C" Q_DECL_EXPORT
+QRhiGles2::DeferredReleaseEntry *ritual_ZN9QRhiGles220DeferredReleaseEntryC1ERKS0_(
+    const QRhiGles2::DeferredReleaseEntry *other) {
+  return new QRhiGles2::DeferredReleaseEntry(*other);
+}
+
+//  reads the data member Type QRhiGles2::DeferredReleaseEntry::type
+extern "C" Q_DECL_EXPORT
+QRhiGles2::DeferredReleaseEntry::Type ritual_get_9QRhiGles220DeferredReleaseEntry4type(
+    QRhiGles2::DeferredReleaseEntry *self) {
+  return self->type;
+}
+
+//  writes the data member Type QRhiGles2::DeferredReleaseEntry::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QRhiGles220DeferredReleaseEntry4type(
+    QRhiGles2::DeferredReleaseEntry *self,
+    QRhiGles2::DeferredReleaseEntry::Type value) {
+  self->type = value;
+}
+
+//  QList<QRhiGles2::DeferredReleaseEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiGles2::DeferredReleaseEntry> *ritual_list_make_QRhiGles2__DeferredReleaseEntry() {
+  return new QList<QRhiGles2::DeferredReleaseEntry>();
+}
+
+//  void QList<QRhiGles2::DeferredReleaseEntry>::append(const
+//      QRhiGles2::DeferredReleaseEntry &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiGles2__DeferredReleaseEntry(
+    QList<QRhiGles2::DeferredReleaseEntry> *self,
+    const QRhiGles2::DeferredReleaseEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRhiGles2::DeferredReleaseEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiGles2__DeferredReleaseEntry(
+    const QList<QRhiGles2::DeferredReleaseEntry> *self) {
+  return self->size();
+}
+
+//  const QRhiGles2::DeferredReleaseEntry
+//      &QList<QRhiGles2::DeferredReleaseEntry>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiGles2::DeferredReleaseEntry *ritual_list_at_QRhiGles2__DeferredReleaseEntry(
+    const QList<QRhiGles2::DeferredReleaseEntry> *self,
+    long long index) {
+  return new QRhiGles2::DeferredReleaseEntry(self->at(index));
+}
+
+//  QList<QRhiGles2::DeferredReleaseEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiGles2__DeferredReleaseEntry(
+    QList<QRhiGles2::DeferredReleaseEntry> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(opengl)

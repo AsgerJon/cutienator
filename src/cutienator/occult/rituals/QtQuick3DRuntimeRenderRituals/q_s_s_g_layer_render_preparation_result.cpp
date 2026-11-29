@@ -147,3 +147,79 @@ void ritual_ZN32QSSGLayerRenderPreparationResultD1Ev(
     QSSGLayerRenderPreparationResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGLayerRenderPreparationResult::QSSGLayerRenderPreparationResult(const
+//      QSSGLayerRenderPreparationResult &other)
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderPreparationResult *ritual_ZN32QSSGLayerRenderPreparationResultC1ERKS_(
+    const QSSGLayerRenderPreparationResult *other) {
+  return new QSSGLayerRenderPreparationResult(*other);
+}
+
+//  reads the data member QSSGLayerRenderPreparationResultFlags
+//      QSSGLayerRenderPreparationResult::flags
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderPreparationResultFlags *ritual_get_32QSSGLayerRenderPreparationResult5flags(
+    QSSGLayerRenderPreparationResult *self) {
+  return &self->flags;
+}
+
+//  writes the data member QSSGLayerRenderPreparationResultFlags
+//      QSSGLayerRenderPreparationResult::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSSGLayerRenderPreparationResult5flags(
+    QSSGLayerRenderPreparationResult *self,
+    const QSSGLayerRenderPreparationResultFlags *value) {
+  self->flags = *value;
+}
+
+//  reads the data member QRectF QSSGLayerRenderPreparationResult::viewport
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_32QSSGLayerRenderPreparationResult8viewport(
+    QSSGLayerRenderPreparationResult *self) {
+  return &self->viewport;
+}
+
+//  writes the data member QRectF QSSGLayerRenderPreparationResult::viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSSGLayerRenderPreparationResult8viewport(
+    QSSGLayerRenderPreparationResult *self,
+    const QRectF *value) {
+  self->viewport = *value;
+}
+
+//  reads the data member QSSGRenderLayer *
+//      QSSGLayerRenderPreparationResult::layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_32QSSGLayerRenderPreparationResult5layer(
+    QSSGLayerRenderPreparationResult *self) {
+  return self->layer;
+}
+
+//  writes the data member QSSGRenderLayer *
+//      QSSGLayerRenderPreparationResult::layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSSGLayerRenderPreparationResult5layer(
+    QSSGLayerRenderPreparationResult *self,
+    QSSGRenderLayer *value) {
+  self->layer = value;
+}
+
+//  reads the data member State QSSGLayerRenderPreparationResult::m_state
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderPreparationResult::State ritual_get_32QSSGLayerRenderPreparationResult7m_state(
+    QSSGLayerRenderPreparationResult *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QSSGLayerRenderPreparationResult::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSSGLayerRenderPreparationResult7m_state(
+    QSSGLayerRenderPreparationResult *self,
+    QSSGLayerRenderPreparationResult::State value) {
+  self->m_state = value;
+}

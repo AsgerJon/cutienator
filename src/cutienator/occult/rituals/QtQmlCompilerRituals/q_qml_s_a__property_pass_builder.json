@@ -26,6 +26,12 @@
     ],
     "ritual_ZN6QQmlSA19PropertyPassBuilder17registerOnBuiltinE14QAnyStringViewS1_": [
       "nothing", "address", "text", "text"
+    ],
+    "ritual_get_6QQmlSA19PropertyPassBuilder13m_passManager": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA19PropertyPassBuilder13m_passManager": [
+      "nothing", "address", "address"
     ]
   }
 }

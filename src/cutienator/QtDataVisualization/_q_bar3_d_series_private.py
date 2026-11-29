@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -58,7 +60,9 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   'connectControllerAndProxy', 'createItemLabel',
   'handleMeshRotationChanged', 'setSelectedBar', 'setRowColors', 'qptr'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QBar3DSeriesPrivate that Python
+  can read are attributes, 2 in all: 'm_selectedBar', 'm_rowColors'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +123,49 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBar3DSeriesPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectedBar = Field()
+  m_rowColors = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedBar.GET
+  def _getM_selectedBar(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QBar3DSeriesPrivate::m_selectedBar' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QBar3DSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QBar3DSeriesPrivate::m_selectedBar
+    address = self.uglySide.call(
+        'ritual_get_19QBar3DSeriesPrivate13m_selectedBar',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_rowColors.GET
+  def _getM_rowColors(self) -> QList[QColor]:
+    """
+    Reads Qt's data member 'QList<QColor> QBar3DSeriesPrivate::m_rowColors'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QBar3DSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QColor> QBar3DSeriesPrivate::m_rowColors
+    address = self.uglySide.call(
+        'ritual_get_19QBar3DSeriesPrivate11m_rowColors',
+    )
+    from ..QtGui import QColor
+    return QList[QColor]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -150,6 +191,38 @@ class QBar3DSeriesPrivate(QAbstract3DSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedBar.SET
+  def _setM_selectedBar(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QBar3DSeriesPrivate::m_selectedBar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedBar', value, QPoint)
+    #  writes the data member QPoint QBar3DSeriesPrivate::m_selectedBar
+    self.uglySide.call(
+        'ritual_set_19QBar3DSeriesPrivate13m_selectedBar',
+        self._valueOf(value),
+    )
+
+  @m_rowColors.SET
+  def _setM_rowColors(self, value: QList[QColor]) -> None:
+    """
+    Writes Qt's data member 'QList<QColor> QBar3DSeriesPrivate::m_rowColors'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if isinstance(value, (list, tuple)):
+      value = QList[QColor](value)
+    if not isinstance(value, QList[QColor]):
+      raise TypeException('m_rowColors', value, QList[QColor])
+    #  writes the data member QList<QColor> QBar3DSeriesPrivate::m_rowColors
+    self.uglySide.call(
+        'ritual_set_19QBar3DSeriesPrivate11m_rowColors',
+        self._valueOf(value),
+    )
 
   @overload(QAbstractDataProxy)
   @overload(NoneType)

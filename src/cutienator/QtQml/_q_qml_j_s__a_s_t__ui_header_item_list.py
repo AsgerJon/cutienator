@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,13 +43,18 @@ class UiHeaderItemList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiHeaderItemList that has a ritual and
   that Python can call so far, 3 names in all: 'finish',
   'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
-  4 ways; see '__init__'.
+  4 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::UiHeaderItemList that Python can read are attributes, 1 in
+  all: 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void QQmlJS::AST::UiHeaderItemList::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member Node *
+    QQmlJS::AST::UiHeaderItemList::headerItem': gives 'QQmlJS::AST::Node',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -87,12 +94,31 @@ class UiHeaderItemList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiHeaderItemList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[UiHeaderItemList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiHeaderItemList *
+    QQmlJS::AST::UiHeaderItemList::next'.
+    """
+    #  reads the data member UiHeaderItemList *
+    #      QQmlJS::AST::UiHeaderItemList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiHeaderItemList4next',
+    )
+    return UiHeaderItemList._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +173,22 @@ class UiHeaderItemList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: UiHeaderItemList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiHeaderItemList *
+    QQmlJS::AST::UiHeaderItemList::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (UiHeaderItemList, NoneType)):
+      raise TypeException('next', value, UiHeaderItemList, NoneType)
+    #  writes the data member UiHeaderItemList *
+    #      QQmlJS::AST::UiHeaderItemList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiHeaderItemList4next',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,3 +23,60 @@ void ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferDataD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkShaderResourceBindings::BoundUniformBufferData::BoundUniformBufferData
+//      ()
+extern "C" Q_DECL_EXPORT
+QVkShaderResourceBindings::BoundUniformBufferData *ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferDataC1Ev() {
+  return new QVkShaderResourceBindings::BoundUniformBufferData();
+}
+
+//  QVkShaderResourceBindings::BoundUniformBufferData::BoundUniformBufferData
+//      (const QVkShaderResourceBindings::BoundUniformBufferData &other)
+extern "C" Q_DECL_EXPORT
+QVkShaderResourceBindings::BoundUniformBufferData *ritual_ZN25QVkShaderResourceBindings22BoundUniformBufferDataC1ERKS0_(
+    const QVkShaderResourceBindings::BoundUniformBufferData *other) {
+  return new QVkShaderResourceBindings::BoundUniformBufferData(*other);
+}
+
+//  reads the data member quint64
+//      QVkShaderResourceBindings::BoundUniformBufferData::id
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_25QVkShaderResourceBindings22BoundUniformBufferData2id(
+    QVkShaderResourceBindings::BoundUniformBufferData *self) {
+  return self->id;
+}
+
+//  writes the data member quint64
+//      QVkShaderResourceBindings::BoundUniformBufferData::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings22BoundUniformBufferData2id(
+    QVkShaderResourceBindings::BoundUniformBufferData *self,
+    quint64 value) {
+  self->id = value;
+}
+
+//  reads the data member uint
+//      QVkShaderResourceBindings::BoundUniformBufferData::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QVkShaderResourceBindings22BoundUniformBufferData10generation(
+    QVkShaderResourceBindings::BoundUniformBufferData *self) {
+  return self->generation;
+}
+
+//  writes the data member uint
+//      QVkShaderResourceBindings::BoundUniformBufferData::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings22BoundUniformBufferData10generation(
+    QVkShaderResourceBindings::BoundUniformBufferData *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

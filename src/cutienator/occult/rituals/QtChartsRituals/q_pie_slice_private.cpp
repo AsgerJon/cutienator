@@ -352,3 +352,46 @@ bool ritual_take_QPieSlicePrivate(
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+#include <QtCharts/6.12.0/QtCharts/private/pieslicedata_p.h>
+
+//  reads the data member QPieSlice *const QPieSlicePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QPieSlice *ritual_get_16QPieSlicePrivate5q_ptr(QPieSlicePrivate *self) {
+  return self->q_ptr;
+}
+
+//  reads the data member PieSliceData QPieSlicePrivate::m_data
+extern "C" Q_DECL_EXPORT
+PieSliceData *ritual_get_16QPieSlicePrivate6m_data(QPieSlicePrivate *self) {
+  return &self->m_data;
+}
+
+//  writes the data member PieSliceData QPieSlicePrivate::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate6m_data(
+    QPieSlicePrivate *self,
+    const PieSliceData *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QPieSeries * QPieSlicePrivate::m_series
+extern "C" Q_DECL_EXPORT
+QPieSeries *ritual_get_16QPieSlicePrivate8m_series(QPieSlicePrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QPieSeries * QPieSlicePrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QPieSlicePrivate8m_series(
+    QPieSlicePrivate *self,
+    QPieSeries *value) {
+  self->m_series = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

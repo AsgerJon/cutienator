@@ -98,6 +98,22 @@
     ],
     "ritual_own_ZN26QDeclarativePolygonMapItem12updatePolishEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QDeclarativePolygonMapItem9m_geopoly": [
+      "address", "address"
+    ],
+    "ritual_set_26QDeclarativePolygonMapItem9m_geopoly": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QDeclarativePolygonMapItem7m_color": ["address", "address"],
+    "ritual_set_26QDeclarativePolygonMapItem7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QDeclarativePolygonMapItem18m_updatingGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_26QDeclarativePolygonMapItem18m_updatingGeometry": [
+      "nothing", "address", "bool"
     ]
   }
 }

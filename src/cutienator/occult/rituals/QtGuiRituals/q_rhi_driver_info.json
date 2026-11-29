@@ -5,6 +5,22 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN14QRhiDriverInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN14QRhiDriverInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN14QRhiDriverInfoC1Ev": ["address"],
+    "ritual_ZN14QRhiDriverInfoC1ERKS_": ["address", "address"],
+    "ritual_get_14QRhiDriverInfo10deviceName": ["address", "address"],
+    "ritual_set_14QRhiDriverInfo10deviceName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QRhiDriverInfo8deviceId": ["unsigned long long", "address"],
+    "ritual_set_14QRhiDriverInfo8deviceId": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_14QRhiDriverInfo8vendorId": ["unsigned long long", "address"],
+    "ritual_set_14QRhiDriverInfo8vendorId": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_14QRhiDriverInfo10deviceType": ["int", "address"],
+    "ritual_set_14QRhiDriverInfo10deviceType": ["nothing", "address", "int"]
   }
 }

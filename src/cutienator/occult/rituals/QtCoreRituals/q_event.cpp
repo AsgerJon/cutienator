@@ -188,3 +188,115 @@ extern "C" Q_DECL_EXPORT
 QEvent *ritual_own_ZNK6QEvent5cloneEv(const QEvent *self) {
   return self->QEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint16 QEvent::t
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_6QEvent1t(QEvent *self) {
+  return self->t;
+}
+
+//  writes the data member quint16 QEvent::t
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent1t(QEvent *self, quint16 value) {
+  self->t = value;
+}
+
+//  reads the data member bool QEvent::m_posted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QEvent8m_posted(QEvent *self) {
+  return self->m_posted;
+}
+
+//  writes the data member bool QEvent::m_posted
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent8m_posted(QEvent *self, bool value) {
+  self->m_posted = value;
+}
+
+//  reads the data member bool QEvent::m_spont
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QEvent7m_spont(QEvent *self) {
+  return self->m_spont;
+}
+
+//  writes the data member bool QEvent::m_spont
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent7m_spont(QEvent *self, bool value) {
+  self->m_spont = value;
+}
+
+//  reads the data member bool QEvent::m_accept
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QEvent8m_accept(QEvent *self) {
+  return self->m_accept;
+}
+
+//  writes the data member bool QEvent::m_accept
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent8m_accept(QEvent *self, bool value) {
+  self->m_accept = value;
+}
+
+//  reads the data member bool QEvent::m_unused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QEvent8m_unused(QEvent *self) {
+  return self->m_unused;
+}
+
+//  writes the data member bool QEvent::m_unused
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent8m_unused(QEvent *self, bool value) {
+  self->m_unused = value;
+}
+
+//  reads the data member quint16 QEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_6QEvent10m_reserved(QEvent *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member quint16 QEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent10m_reserved(QEvent *self, quint16 value) {
+  self->m_reserved = value;
+}
+
+//  reads the data member quint16 QEvent::m_inputEvent
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_6QEvent12m_inputEvent(QEvent *self) {
+  return self->m_inputEvent;
+}
+
+//  writes the data member quint16 QEvent::m_inputEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent12m_inputEvent(QEvent *self, quint16 value) {
+  self->m_inputEvent = value;
+}
+
+//  reads the data member quint16 QEvent::m_pointerEvent
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_6QEvent14m_pointerEvent(QEvent *self) {
+  return self->m_pointerEvent;
+}
+
+//  writes the data member quint16 QEvent::m_pointerEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent14m_pointerEvent(QEvent *self, quint16 value) {
+  self->m_pointerEvent = value;
+}
+
+//  reads the data member quint16 QEvent::m_singlePointEvent
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_6QEvent18m_singlePointEvent(QEvent *self) {
+  return self->m_singlePointEvent;
+}
+
+//  writes the data member quint16 QEvent::m_singlePointEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QEvent18m_singlePointEvent(QEvent *self, quint16 value) {
+  self->m_singlePointEvent = value;
+}

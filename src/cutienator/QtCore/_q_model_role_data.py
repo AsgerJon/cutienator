@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +37,9 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QModelRoleData that has a ritual and that Python can
   call so far, 3 names in all: 'role', 'data', 'clearData'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QModelRoleData that Python can read are attributes, 2 in all: 'm_role',
+  'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +52,7 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 a template.
+  1 of the 8 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -88,12 +93,39 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModelRoleData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_role = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_role.GET
+  def _getM_role(self) -> int:
+    """
+    Reads Qt's data member 'int QModelRoleData::m_role'.
+    """
+    #  reads the data member int QModelRoleData::m_role
+    return self.uglySide.call('ritual_get_14QModelRoleData6m_role')
+
+  @m_data.GET
+  def _getM_data(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QModelRoleData::m_data' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QModelRoleData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant QModelRoleData::m_data
+    address = self.uglySide.call('ritual_get_14QModelRoleData6m_data')
+    from . import QVariant
+    return QVariant._cuteInside(address, self)
 
   def role(self) -> int:
     """
@@ -108,6 +140,31 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_role.SET
+  def _setM_role(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModelRoleData::m_role'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_role', value, int)
+    #  writes the data member int QModelRoleData::m_role
+    self.uglySide.call('ritual_set_14QModelRoleData6m_role', value)
+
+  @m_data.SET
+  def _setM_data(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QModelRoleData::m_data'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_data', value, QVariant)
+    #  writes the data member QVariant QModelRoleData::m_data
+    self.uglySide.call(
+        'ritual_set_14QModelRoleData6m_data', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +172,18 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QModelRoleData:
+    """
+    Gives a new QModelRoleData made by Qt's copy constructor: a C++
+    QModelRoleData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QModelRoleData(self)
+
+  def __deepcopy__(self, memo: dict) -> QModelRoleData:
+    """As '__copy__': C++ copies a QModelRoleData whole."""
+    return QModelRoleData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,6 +206,26 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
     #  QModelRoleData::QModelRoleData(int role)
     self._noteCreation(QModelRoleData, lambda: Rituals.call(
         'ritual_ZN14QModelRoleDataC1Ei', role,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModelRoleData) -> None:
+    """
+    Notes what was given, for Qt's 'QModelRoleData::QModelRoleData(const
+    QModelRoleData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmodelroledata.html#QModelRoleData
+
+    Parameters
+    ----------
+
+    other : QModelRoleData
+      Passed on as a value: Qt reads the C++ QModelRoleData, which stays
+      Python's own.
+    """
+    #  QModelRoleData::QModelRoleData(const QModelRoleData &other)
+    self._noteCreation(QModelRoleData, lambda: Rituals.call(
+        'ritual_ZN14QModelRoleDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

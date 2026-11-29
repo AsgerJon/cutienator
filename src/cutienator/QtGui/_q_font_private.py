@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,11 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
   'alterCharForCapitalization', 'smallCapsFont', 'smallCapsFontPrivate',
   'get', 'resolve', 'detachButKeepEngineData', 'setFeature', 'unsetFeature',
   'setVariableAxis', 'unsetVariableAxis', 'hasVariableAxis'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QFontPrivate that Python can read are attributes, 13 in all: 'ref',
+  'request', 'engineData', 'dpi', 'underline', 'overline', 'strikeOut',
+  'kerning', 'capital', 'letterSpacingIsAbsolute', 'letterSpacing',
+  'wordSpacing', 'scFont'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +174,155 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  ref = Field()
+  request = Field()
+  engineData = Field()
+  dpi = Field()
+  underline = Field()
+  overline = Field()
+  strikeOut = Field()
+  kerning = Field()
+  capital = Field()
+  letterSpacingIsAbsolute = Field()
+  letterSpacing = Field()
+  wordSpacing = Field()
+  scFont = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QFontPrivate::ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QFontPrivate::ref
+    address = self.uglySide.call('ritual_get_12QFontPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @request.GET
+  def _getRequest(self) -> QFontDef:
+    """
+    Reads Qt's data member 'QFontDef QFontPrivate::request' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFontPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFontDef QFontPrivate::request
+    address = self.uglySide.call('ritual_get_12QFontPrivate7request')
+    from . import QFontDef
+    return QFontDef._cuteInside(address, self)
+
+  @engineData.GET
+  def _getEngineData(self) -> Optional[QFontEngineData]:
+    """
+    Reads Qt's data member 'QFontEngineData * QFontPrivate::engineData'.
+    """
+    #  reads the data member QFontEngineData * QFontPrivate::engineData
+    address = self.uglySide.call('ritual_get_12QFontPrivate10engineData')
+    from . import QFontEngineData
+    return QFontEngineData._cuteAt(address)
+
+  @dpi.GET
+  def _getDpi(self) -> int:
+    """
+    Reads Qt's data member 'int QFontPrivate::dpi'.
+    """
+    #  reads the data member int QFontPrivate::dpi
+    return self.uglySide.call('ritual_get_12QFontPrivate3dpi')
+
+  @underline.GET
+  def _getUnderline(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontPrivate::underline'.
+    """
+    #  reads the data member uint QFontPrivate::underline
+    return self.uglySide.call('ritual_get_12QFontPrivate9underline')
+
+  @overline.GET
+  def _getOverline(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontPrivate::overline'.
+    """
+    #  reads the data member uint QFontPrivate::overline
+    return self.uglySide.call('ritual_get_12QFontPrivate8overline')
+
+  @strikeOut.GET
+  def _getStrikeOut(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontPrivate::strikeOut'.
+    """
+    #  reads the data member uint QFontPrivate::strikeOut
+    return self.uglySide.call('ritual_get_12QFontPrivate9strikeOut')
+
+  @kerning.GET
+  def _getKerning(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontPrivate::kerning'.
+    """
+    #  reads the data member uint QFontPrivate::kerning
+    return self.uglySide.call('ritual_get_12QFontPrivate7kerning')
+
+  @capital.GET
+  def _getCapital(self) -> int:
+    """
+    Reads Qt's data member 'uint QFontPrivate::capital'.
+    """
+    #  reads the data member uint QFontPrivate::capital
+    return self.uglySide.call('ritual_get_12QFontPrivate7capital')
+
+  @letterSpacingIsAbsolute.GET
+  def _getLetterSpacingIsAbsolute(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFontPrivate::letterSpacingIsAbsolute'.
+    """
+    #  reads the data member bool QFontPrivate::letterSpacingIsAbsolute
+    return self.uglySide.call(
+        'ritual_get_12QFontPrivate23letterSpacingIsAbsolute',
+    )
+
+  @letterSpacing.GET
+  def _getLetterSpacing(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFontPrivate::letterSpacing' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QFontPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFontPrivate::letterSpacing
+    address = self.uglySide.call('ritual_get_12QFontPrivate13letterSpacing')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @wordSpacing.GET
+  def _getWordSpacing(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFontPrivate::wordSpacing' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QFontPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFontPrivate::wordSpacing
+    address = self.uglySide.call('ritual_get_12QFontPrivate11wordSpacing')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @scFont.GET
+  def _getScFont(self) -> Optional[QFontPrivate]:
+    """
+    Reads Qt's data member 'QFontPrivate * QFontPrivate::scFont'.
+    """
+    #  reads the data member QFontPrivate * QFontPrivate::scFont
+    address = self.uglySide.call('ritual_get_12QFontPrivate6scFont')
+    return QFontPrivate._cuteAt(address)
 
   @overload(int)
   def engineForScript(self, script: int) -> Optional[QFontEngine]:
@@ -308,6 +457,166 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QFontPrivate::ref'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QFontPrivate::ref
+    self.uglySide.call('ritual_set_12QFontPrivate3ref', self._valueOf(value))
+
+  @request.SET
+  def _setRequest(self, value: QFontDef) -> None:
+    """
+    Writes Qt's data member 'QFontDef QFontPrivate::request'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFontDef
+    if not isinstance(value, QFontDef):
+      raise TypeException('request', value, QFontDef)
+    #  writes the data member QFontDef QFontPrivate::request
+    self.uglySide.call(
+        'ritual_set_12QFontPrivate7request', self._valueOf(value),
+    )
+
+  @engineData.SET
+  def _setEngineData(self, value: QFontEngineData) -> None:
+    """
+    Writes Qt's data member 'QFontEngineData * QFontPrivate::engineData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFontEngineData
+    if not isinstance(value, (QFontEngineData, NoneType)):
+      raise TypeException('engineData', value, QFontEngineData, NoneType)
+    #  writes the data member QFontEngineData * QFontPrivate::engineData
+    self.uglySide.call(
+        'ritual_set_12QFontPrivate10engineData', self._addressOf(value),
+    )
+
+  @dpi.SET
+  def _setDpi(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFontPrivate::dpi'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dpi', value, int)
+    #  writes the data member int QFontPrivate::dpi
+    self.uglySide.call('ritual_set_12QFontPrivate3dpi', value)
+
+  @underline.SET
+  def _setUnderline(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontPrivate::underline'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('underline', value, int)
+    #  writes the data member uint QFontPrivate::underline
+    self.uglySide.call('ritual_set_12QFontPrivate9underline', value)
+
+  @overline.SET
+  def _setOverline(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontPrivate::overline'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('overline', value, int)
+    #  writes the data member uint QFontPrivate::overline
+    self.uglySide.call('ritual_set_12QFontPrivate8overline', value)
+
+  @strikeOut.SET
+  def _setStrikeOut(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontPrivate::strikeOut'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('strikeOut', value, int)
+    #  writes the data member uint QFontPrivate::strikeOut
+    self.uglySide.call('ritual_set_12QFontPrivate9strikeOut', value)
+
+  @kerning.SET
+  def _setKerning(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontPrivate::kerning'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('kerning', value, int)
+    #  writes the data member uint QFontPrivate::kerning
+    self.uglySide.call('ritual_set_12QFontPrivate7kerning', value)
+
+  @capital.SET
+  def _setCapital(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QFontPrivate::capital'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('capital', value, int)
+    #  writes the data member uint QFontPrivate::capital
+    self.uglySide.call('ritual_set_12QFontPrivate7capital', value)
+
+  @letterSpacingIsAbsolute.SET
+  def _setLetterSpacingIsAbsolute(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFontPrivate::letterSpacingIsAbsolute'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('letterSpacingIsAbsolute', value, bool)
+    #  writes the data member bool QFontPrivate::letterSpacingIsAbsolute
+    self.uglySide.call(
+        'ritual_set_12QFontPrivate23letterSpacingIsAbsolute', value,
+    )
+
+  @letterSpacing.SET
+  def _setLetterSpacing(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFontPrivate::letterSpacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('letterSpacing', value, QFixed)
+    #  writes the data member QFixed QFontPrivate::letterSpacing
+    self.uglySide.call(
+        'ritual_set_12QFontPrivate13letterSpacing', self._valueOf(value),
+    )
+
+  @wordSpacing.SET
+  def _setWordSpacing(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFontPrivate::wordSpacing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('wordSpacing', value, QFixed)
+    #  writes the data member QFixed QFontPrivate::wordSpacing
+    self.uglySide.call(
+        'ritual_set_12QFontPrivate11wordSpacing', self._valueOf(value),
+    )
+
+  @scFont.SET
+  def _setScFont(self, value: QFontPrivate) -> None:
+    """
+    Writes Qt's data member 'QFontPrivate * QFontPrivate::scFont'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QFontPrivate, NoneType)):
+      raise TypeException('scFont', value, QFontPrivate, NoneType)
+    #  writes the data member QFontPrivate * QFontPrivate::scFont
+    self.uglySide.call(
+        'ritual_set_12QFontPrivate6scFont', self._addressOf(value),
+    )
+
   @overload(QFont.Tag, int)
   def setFeature(self, tag: QFont.Tag, value: int) -> None:
     """
@@ -363,6 +672,17 @@ class QFontPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFontPrivate:
+    """
+    Gives a new QFontPrivate made by Qt's copy constructor: a C++
+    QFontPrivate of its own, which Python owns, holding what this one holds.
+    """
+    return QFontPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontPrivate:
+    """As '__copy__': C++ copies a QFontPrivate whole."""
+    return QFontPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

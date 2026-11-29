@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_ZN19QAdoptSharedDataTagC1Ev": ["address"],
-    "ritual_ZN19QAdoptSharedDataTagD1Ev": ["nothing", "address"]
+    "ritual_ZN19QAdoptSharedDataTagD1Ev": ["nothing", "address"],
+    "ritual_ZN19QAdoptSharedDataTagC1ERKS_": ["address", "address"]
   }
 }

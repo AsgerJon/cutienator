@@ -49,6 +49,30 @@
     "ritual_own_ZN6QQmlSA19GenericPropertyPass7onWriteERKNS_7ElementERK7QStringS3_S3_NS_14SourceLocationE": [
       "nothing", "address", "address", "text", "address", "address",
       "address"
+    ],
+    "ritual_get_6QQmlSA19GenericPropertyPass11m_onBinding": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA19GenericPropertyPass11m_onBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA19GenericPropertyPass8m_onRead": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA19GenericPropertyPass8m_onRead": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA19GenericPropertyPass8m_onCall": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA19GenericPropertyPass8m_onCall": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA19GenericPropertyPass9m_onWrite": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA19GenericPropertyPass9m_onWrite": [
+      "nothing", "address", "address"
     ]
   }
 }

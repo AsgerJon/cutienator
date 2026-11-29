@@ -233,3 +233,45 @@ bool ritual_take_QQmlDMObjectDataMetaObject(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlDMObjectData *
+//      QQmlDMObjectDataMetaObject::m_data
+extern "C" Q_DECL_EXPORT
+QQmlDMObjectData *ritual_get_26QQmlDMObjectDataMetaObject6m_data(
+    QQmlDMObjectDataMetaObject *self) {
+  return self->m_data;
+}
+
+//  writes the data member QQmlDMObjectData *
+//      QQmlDMObjectDataMetaObject::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQmlDMObjectDataMetaObject6m_data(
+    QQmlDMObjectDataMetaObject *self,
+    QQmlDMObjectData *value) {
+  self->m_data = value;
+}
+
+//  reads the data member VDMObjectDelegateDataType *
+//      QQmlDMObjectDataMetaObject::m_type
+extern "C" Q_DECL_EXPORT
+VDMObjectDelegateDataType *ritual_get_26QQmlDMObjectDataMetaObject6m_type(
+    QQmlDMObjectDataMetaObject *self) {
+  return self->m_type;
+}
+
+//  writes the data member VDMObjectDelegateDataType *
+//      QQmlDMObjectDataMetaObject::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQmlDMObjectDataMetaObject6m_type(
+    QQmlDMObjectDataMetaObject *self,
+    VDMObjectDelegateDataType *value) {
+  self->m_type = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

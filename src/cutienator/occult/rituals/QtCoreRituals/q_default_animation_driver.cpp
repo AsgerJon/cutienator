@@ -568,3 +568,30 @@ void ritual_own_ZN23QDefaultAnimationDriver10timerEventEP11QTimerEvent(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member QUnifiedTimer *
+//      QDefaultAnimationDriver::m_unified_timer
+extern "C" Q_DECL_EXPORT
+QUnifiedTimer *ritual_get_23QDefaultAnimationDriver15m_unified_timer(
+    QDefaultAnimationDriver *self) {
+  return self->m_unified_timer;
+}
+
+//  writes the data member QUnifiedTimer *
+//      QDefaultAnimationDriver::m_unified_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDefaultAnimationDriver15m_unified_timer(
+    QDefaultAnimationDriver *self,
+    QUnifiedTimer *value) {
+  self->m_unified_timer = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

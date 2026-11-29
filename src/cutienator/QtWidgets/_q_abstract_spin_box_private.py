@@ -16,22 +16,29 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QStyle, QWidgetPrivate
+from ..QtCore import Qt, QMetaType
+from ..QtGui import QValidator
+from . import QAbstractSpinBox, QStyle, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QPoint, QVariant
-  from . import QAbstractSpinBox
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractSpinBoxPrivate(QWidgetPrivate):
@@ -53,7 +60,18 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   'updateHoverControl', 'clearCache', 'updateEditFieldGeometry',
   'variantCompare', 'variantBound', 'calculateAdaptiveDecimalStep'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QAbstractSpinBoxPrivate that
+  Python can read are attributes, 38 in all: 'prefix', 'suffix',
+  'specialValueText', 'value', 'minimum', 'maximum', 'singleStep',
+  'hoverRect', 'cachedText', 'cachedValue', 'cachedSizeHint',
+  'cachedMinimumSizeHint', 'edit', 'validator', 'type',
+  'spinClickTimerInterval', 'spinClickThresholdTimerInterval',
+  'effectiveSpinRepeatRate', 'acceleration', 'wheelDeltaRemainder',
+  'keyboardModifiers', 'stepModifier', 'correctionMode', 'stepType',
+  'buttonSymbols', 'hoverControl', 'cachedState', 'buttonState',
+  'pendingEmit', 'readOnly', 'wrapping', 'ignoreCursorPositionChanged',
+  'frame', 'accelerate', 'keyboardTracking', 'cleared', 'ignoreUpdateEdit',
+  'showGroupSeparator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -291,12 +309,499 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractSpinBoxPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  prefix = Field()
+  suffix = Field()
+  specialValueText = Field()
+  value = Field()
+  minimum = Field()
+  maximum = Field()
+  singleStep = Field()
+  hoverRect = Field()
+  cachedText = Field()
+  cachedValue = Field()
+  cachedSizeHint = Field()
+  cachedMinimumSizeHint = Field()
+  edit = Field()
+  validator = Field()
+  type = Field()
+  spinClickTimerInterval = Field()
+  spinClickThresholdTimerInterval = Field()
+  effectiveSpinRepeatRate = Field()
+  acceleration = Field()
+  wheelDeltaRemainder = Field()
+  keyboardModifiers = Field()
+  stepModifier = Field()
+  correctionMode = Field()
+  stepType = Field()
+  buttonSymbols = Field()
+  hoverControl = Field()
+  cachedState = Field()
+  buttonState = Field()
+  pendingEmit = Field()
+  readOnly = Field()
+  wrapping = Field()
+  ignoreCursorPositionChanged = Field()
+  frame = Field()
+  accelerate = Field()
+  keyboardTracking = Field()
+  cleared = Field()
+  ignoreUpdateEdit = Field()
+  showGroupSeparator = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @prefix.GET
+  def _getPrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSpinBoxPrivate::prefix'.
+    """
+    #  reads the data member QString QAbstractSpinBoxPrivate::prefix
+    return self.uglySide.call('ritual_get_23QAbstractSpinBoxPrivate6prefix')
+
+  @suffix.GET
+  def _getSuffix(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSpinBoxPrivate::suffix'.
+    """
+    #  reads the data member QString QAbstractSpinBoxPrivate::suffix
+    return self.uglySide.call('ritual_get_23QAbstractSpinBoxPrivate6suffix')
+
+  @specialValueText.GET
+  def _getSpecialValueText(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QAbstractSpinBoxPrivate::specialValueText'.
+    """
+    #  reads the data member QString
+    #      QAbstractSpinBoxPrivate::specialValueText
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate16specialValueText',
+    )
+
+  @value.GET
+  def _getValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QAbstractSpinBoxPrivate::value' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QAbstractSpinBoxPrivate::value
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate5value',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @minimum.GET
+  def _getMinimum(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QAbstractSpinBoxPrivate::minimum' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QAbstractSpinBoxPrivate::minimum
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate7minimum',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @maximum.GET
+  def _getMaximum(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QAbstractSpinBoxPrivate::maximum' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QAbstractSpinBoxPrivate::maximum
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate7maximum',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @singleStep.GET
+  def _getSingleStep(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QAbstractSpinBoxPrivate::singleStep' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QAbstractSpinBoxPrivate::singleStep
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate10singleStep',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @hoverRect.GET
+  def _getHoverRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QAbstractSpinBoxPrivate::hoverRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QAbstractSpinBoxPrivate::hoverRect
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate9hoverRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @cachedText.GET
+  def _getCachedText(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractSpinBoxPrivate::cachedText'.
+    """
+    #  reads the data member QString QAbstractSpinBoxPrivate::cachedText
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate10cachedText',
+    )
+
+  @cachedValue.GET
+  def _getCachedValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QAbstractSpinBoxPrivate::cachedValue' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QAbstractSpinBoxPrivate::cachedValue
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate11cachedValue',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @cachedSizeHint.GET
+  def _getCachedSizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QAbstractSpinBoxPrivate::cachedSizeHint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractSpinBoxPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QAbstractSpinBoxPrivate::cachedSizeHint
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate14cachedSizeHint',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @cachedMinimumSizeHint.GET
+  def _getCachedMinimumSizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QAbstractSpinBoxPrivate::cachedMinimumSizeHint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstractSpinBoxPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      QAbstractSpinBoxPrivate::cachedMinimumSizeHint
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate21cachedMinimumSizeHint',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @edit.GET
+  def _getEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit * QAbstractSpinBoxPrivate::edit'.
+    """
+    #  reads the data member QLineEdit * QAbstractSpinBoxPrivate::edit
+    address = self.uglySide.call('ritual_get_23QAbstractSpinBoxPrivate4edit')
+    from . import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @validator.GET
+  def _getValidator(self) -> Optional[QSpinBoxValidator]:
+    """
+    Reads Qt's data member 'QSpinBoxValidator *
+    QAbstractSpinBoxPrivate::validator'.
+    """
+    #  reads the data member QSpinBoxValidator *
+    #      QAbstractSpinBoxPrivate::validator
+    address = self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate9validator',
+    )
+    from . import QSpinBoxValidator
+    return QSpinBoxValidator._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> QMetaType.Type:
+    """
+    Reads Qt's data member 'QMetaType::Type QAbstractSpinBoxPrivate::type'.
+    """
+    #  reads the data member QMetaType::Type QAbstractSpinBoxPrivate::type
+    return QMetaType.Type(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate4type',
+    ))
+
+  @spinClickTimerInterval.GET
+  def _getSpinClickTimerInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractSpinBoxPrivate::spinClickTimerInterval'.
+    """
+    #  reads the data member int
+    #      QAbstractSpinBoxPrivate::spinClickTimerInterval
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate22spinClickTimerInterval',
+    )
+
+  @spinClickThresholdTimerInterval.GET
+  def _getSpinClickThresholdTimerInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractSpinBoxPrivate::spinClickThresholdTimerInterval'.
+    """
+    #  reads the data member int
+    #      QAbstractSpinBoxPrivate::spinClickThresholdTimerInterval
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate31spinClickThresholdTimerInter'
+        'val',
+    )
+
+  @effectiveSpinRepeatRate.GET
+  def _getEffectiveSpinRepeatRate(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QAbstractSpinBoxPrivate::effectiveSpinRepeatRate'.
+    """
+    #  reads the data member qreal
+    #      QAbstractSpinBoxPrivate::effectiveSpinRepeatRate
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate23effectiveSpinRepeatRate',
+    )
+
+  @acceleration.GET
+  def _getAcceleration(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSpinBoxPrivate::acceleration'.
+    """
+    #  reads the data member int QAbstractSpinBoxPrivate::acceleration
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate12acceleration',
+    )
+
+  @wheelDeltaRemainder.GET
+  def _getWheelDeltaRemainder(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractSpinBoxPrivate::wheelDeltaRemainder'.
+    """
+    #  reads the data member int QAbstractSpinBoxPrivate::wheelDeltaRemainder
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate19wheelDeltaRemainder',
+    )
+
+  @keyboardModifiers.GET
+  def _getKeyboardModifiers(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers
+    QAbstractSpinBoxPrivate::keyboardModifiers'.
+    """
+    #  reads the data member Qt::KeyboardModifiers
+    #      QAbstractSpinBoxPrivate::keyboardModifiers
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate17keyboardModifiers',
+    ))
+
+  @stepModifier.GET
+  def _getStepModifier(self) -> Qt.KeyboardModifier:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifier
+    QAbstractSpinBoxPrivate::stepModifier'.
+    """
+    #  reads the data member Qt::KeyboardModifier
+    #      QAbstractSpinBoxPrivate::stepModifier
+    return Qt.KeyboardModifier(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate12stepModifier',
+    ))
+
+  @correctionMode.GET
+  def _getCorrectionMode(self) -> QAbstractSpinBox.CorrectionMode:
+    """
+    Reads Qt's data member 'QAbstractSpinBox::CorrectionMode
+    QAbstractSpinBoxPrivate::correctionMode'.
+    """
+    #  reads the data member QAbstractSpinBox::CorrectionMode
+    #      QAbstractSpinBoxPrivate::correctionMode
+    return QAbstractSpinBox.CorrectionMode(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate14correctionMode',
+    ))
+
+  @stepType.GET
+  def _getStepType(self) -> QAbstractSpinBox.StepType:
+    """
+    Reads Qt's data member 'QAbstractSpinBox::StepType
+    QAbstractSpinBoxPrivate::stepType'.
+    """
+    #  reads the data member QAbstractSpinBox::StepType
+    #      QAbstractSpinBoxPrivate::stepType
+    return QAbstractSpinBox.StepType(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate8stepType',
+    ))
+
+  @buttonSymbols.GET
+  def _getButtonSymbols(self) -> QAbstractSpinBox.ButtonSymbols:
+    """
+    Reads Qt's data member 'QAbstractSpinBox::ButtonSymbols
+    QAbstractSpinBoxPrivate::buttonSymbols'.
+    """
+    #  reads the data member QAbstractSpinBox::ButtonSymbols
+    #      QAbstractSpinBoxPrivate::buttonSymbols
+    return QAbstractSpinBox.ButtonSymbols(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate13buttonSymbols',
+    ))
+
+  @hoverControl.GET
+  def _getHoverControl(self) -> QStyle.SubControl:
+    """
+    Reads Qt's data member 'QStyle::SubControl
+    QAbstractSpinBoxPrivate::hoverControl'.
+    """
+    #  reads the data member QStyle::SubControl
+    #      QAbstractSpinBoxPrivate::hoverControl
+    return QStyle.SubControl(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate12hoverControl',
+    ))
+
+  @cachedState.GET
+  def _getCachedState(self) -> QValidator.State:
+    """
+    Reads Qt's data member 'QValidator::State
+    QAbstractSpinBoxPrivate::cachedState'.
+    """
+    #  reads the data member QValidator::State
+    #      QAbstractSpinBoxPrivate::cachedState
+    return QValidator.State(self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate11cachedState',
+    ))
+
+  @buttonState.GET
+  def _getButtonState(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::buttonState'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::buttonState
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate11buttonState',
+    )
+
+  @pendingEmit.GET
+  def _getPendingEmit(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::pendingEmit'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::pendingEmit
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate11pendingEmit',
+    )
+
+  @readOnly.GET
+  def _getReadOnly(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::readOnly'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::readOnly
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate8readOnly',
+    )
+
+  @wrapping.GET
+  def _getWrapping(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::wrapping'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::wrapping
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate8wrapping',
+    )
+
+  @ignoreCursorPositionChanged.GET
+  def _getIgnoreCursorPositionChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QAbstractSpinBoxPrivate::ignoreCursorPositionChanged'.
+    """
+    #  reads the data member uint
+    #      QAbstractSpinBoxPrivate::ignoreCursorPositionChanged
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate27ignoreCursorPositionChanged',
+    )
+
+  @frame.GET
+  def _getFrame(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::frame'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::frame
+    return self.uglySide.call('ritual_get_23QAbstractSpinBoxPrivate5frame')
+
+  @accelerate.GET
+  def _getAccelerate(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::accelerate'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::accelerate
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate10accelerate',
+    )
+
+  @keyboardTracking.GET
+  def _getKeyboardTracking(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::keyboardTracking'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::keyboardTracking
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate16keyboardTracking',
+    )
+
+  @cleared.GET
+  def _getCleared(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::cleared'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::cleared
+    return self.uglySide.call('ritual_get_23QAbstractSpinBoxPrivate7cleared')
+
+  @ignoreUpdateEdit.GET
+  def _getIgnoreUpdateEdit(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSpinBoxPrivate::ignoreUpdateEdit'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::ignoreUpdateEdit
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate16ignoreUpdateEdit',
+    )
+
+  @showGroupSeparator.GET
+  def _getShowGroupSeparator(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QAbstractSpinBoxPrivate::showGroupSeparator'.
+    """
+    #  reads the data member uint QAbstractSpinBoxPrivate::showGroupSeparator
+    return self.uglySide.call(
+        'ritual_get_23QAbstractSpinBoxPrivate18showGroupSeparator',
+    )
 
   @overload(str)
   def stripped(self, text: str) -> Tuple[str, int]:
@@ -544,6 +1049,551 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @prefix.SET
+  def _setPrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSpinBoxPrivate::prefix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('prefix', value, str)
+    #  writes the data member QString QAbstractSpinBoxPrivate::prefix
+    self.uglySide.call('ritual_set_23QAbstractSpinBoxPrivate6prefix', value)
+
+  @suffix.SET
+  def _setSuffix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSpinBoxPrivate::suffix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('suffix', value, str)
+    #  writes the data member QString QAbstractSpinBoxPrivate::suffix
+    self.uglySide.call('ritual_set_23QAbstractSpinBoxPrivate6suffix', value)
+
+  @specialValueText.SET
+  def _setSpecialValueText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstractSpinBoxPrivate::specialValueText'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('specialValueText', value, str)
+    #  writes the data member QString
+    #      QAbstractSpinBoxPrivate::specialValueText
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate16specialValueText', value,
+    )
+
+  @value.SET
+  def _setValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QAbstractSpinBoxPrivate::value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('value', value, QVariant)
+    #  writes the data member QVariant QAbstractSpinBoxPrivate::value
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate5value', self._valueOf(value),
+    )
+
+  @minimum.SET
+  def _setMinimum(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QAbstractSpinBoxPrivate::minimum'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('minimum', value, QVariant)
+    #  writes the data member QVariant QAbstractSpinBoxPrivate::minimum
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate7minimum', self._valueOf(value),
+    )
+
+  @maximum.SET
+  def _setMaximum(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QAbstractSpinBoxPrivate::maximum'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('maximum', value, QVariant)
+    #  writes the data member QVariant QAbstractSpinBoxPrivate::maximum
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate7maximum', self._valueOf(value),
+    )
+
+  @singleStep.SET
+  def _setSingleStep(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QAbstractSpinBoxPrivate::singleStep'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('singleStep', value, QVariant)
+    #  writes the data member QVariant QAbstractSpinBoxPrivate::singleStep
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate10singleStep',
+        self._valueOf(value),
+    )
+
+  @hoverRect.SET
+  def _setHoverRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QAbstractSpinBoxPrivate::hoverRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('hoverRect', value, QRect)
+    #  writes the data member QRect QAbstractSpinBoxPrivate::hoverRect
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate9hoverRect',
+        self._valueOf(value),
+    )
+
+  @cachedText.SET
+  def _setCachedText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractSpinBoxPrivate::cachedText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('cachedText', value, str)
+    #  writes the data member QString QAbstractSpinBoxPrivate::cachedText
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate10cachedText', value,
+    )
+
+  @cachedValue.SET
+  def _setCachedValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QAbstractSpinBoxPrivate::cachedValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('cachedValue', value, QVariant)
+    #  writes the data member QVariant QAbstractSpinBoxPrivate::cachedValue
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate11cachedValue',
+        self._valueOf(value),
+    )
+
+  @cachedSizeHint.SET
+  def _setCachedSizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QAbstractSpinBoxPrivate::cachedSizeHint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('cachedSizeHint', value, QSize)
+    #  writes the data member QSize QAbstractSpinBoxPrivate::cachedSizeHint
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate14cachedSizeHint',
+        self._valueOf(value),
+    )
+
+  @cachedMinimumSizeHint.SET
+  def _setCachedMinimumSizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QAbstractSpinBoxPrivate::cachedMinimumSizeHint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('cachedMinimumSizeHint', value, QSize)
+    #  writes the data member QSize
+    #      QAbstractSpinBoxPrivate::cachedMinimumSizeHint
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate21cachedMinimumSizeHint',
+        self._valueOf(value),
+    )
+
+  @edit.SET
+  def _setEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit * QAbstractSpinBoxPrivate::edit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('edit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit * QAbstractSpinBoxPrivate::edit
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate4edit', self._addressOf(value),
+    )
+
+  @validator.SET
+  def _setValidator(self, value: QSpinBoxValidator) -> None:
+    """
+    Writes Qt's data member 'QSpinBoxValidator *
+    QAbstractSpinBoxPrivate::validator'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSpinBoxValidator
+    if not isinstance(value, (QSpinBoxValidator, NoneType)):
+      raise TypeException('validator', value, QSpinBoxValidator, NoneType)
+    #  writes the data member QSpinBoxValidator *
+    #      QAbstractSpinBoxPrivate::validator
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate9validator',
+        self._addressOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: QMetaType.Type) -> None:
+    """
+    Writes Qt's data member 'QMetaType::Type QAbstractSpinBoxPrivate::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaType.Type):
+      raise TypeException('type', value, QMetaType.Type)
+    #  writes the data member QMetaType::Type QAbstractSpinBoxPrivate::type
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate4type', value.value,
+    )
+
+  @spinClickTimerInterval.SET
+  def _setSpinClickTimerInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractSpinBoxPrivate::spinClickTimerInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('spinClickTimerInterval', value, int)
+    #  writes the data member int
+    #      QAbstractSpinBoxPrivate::spinClickTimerInterval
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate22spinClickTimerInterval',
+        value,
+    )
+
+  @spinClickThresholdTimerInterval.SET
+  def _setSpinClickThresholdTimerInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractSpinBoxPrivate::spinClickThresholdTimerInterval'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('spinClickThresholdTimerInterval', value, int)
+    #  writes the data member int
+    #      QAbstractSpinBoxPrivate::spinClickThresholdTimerInterval
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate31spinClickThresholdTimerInter'
+        'val',
+        value,
+    )
+
+  @effectiveSpinRepeatRate.SET
+  def _setEffectiveSpinRepeatRate(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QAbstractSpinBoxPrivate::effectiveSpinRepeatRate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('effectiveSpinRepeatRate', value, int, float)
+    #  writes the data member qreal
+    #      QAbstractSpinBoxPrivate::effectiveSpinRepeatRate
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate23effectiveSpinRepeatRate',
+        value,
+    )
+
+  @acceleration.SET
+  def _setAcceleration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSpinBoxPrivate::acceleration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('acceleration', value, int)
+    #  writes the data member int QAbstractSpinBoxPrivate::acceleration
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate12acceleration', value,
+    )
+
+  @wheelDeltaRemainder.SET
+  def _setWheelDeltaRemainder(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractSpinBoxPrivate::wheelDeltaRemainder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('wheelDeltaRemainder', value, int)
+    #  writes the data member int
+    #      QAbstractSpinBoxPrivate::wheelDeltaRemainder
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate19wheelDeltaRemainder', value,
+    )
+
+  @keyboardModifiers.SET
+  def _setKeyboardModifiers(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers
+    QAbstractSpinBoxPrivate::keyboardModifiers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('keyboardModifiers', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers
+    #      QAbstractSpinBoxPrivate::keyboardModifiers
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate17keyboardModifiers',
+        value.value,
+    )
+
+  @stepModifier.SET
+  def _setStepModifier(self, value: Qt.KeyboardModifier) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifier
+    QAbstractSpinBoxPrivate::stepModifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifier):
+      raise TypeException('stepModifier', value, Qt.KeyboardModifier)
+    #  writes the data member Qt::KeyboardModifier
+    #      QAbstractSpinBoxPrivate::stepModifier
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate12stepModifier', value.value,
+    )
+
+  @correctionMode.SET
+  def _setCorrectionMode(
+      self,
+      value: QAbstractSpinBox.CorrectionMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractSpinBox::CorrectionMode
+    QAbstractSpinBoxPrivate::correctionMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSpinBox.CorrectionMode):
+      raise TypeException(
+          'correctionMode', value, QAbstractSpinBox.CorrectionMode)
+    #  writes the data member QAbstractSpinBox::CorrectionMode
+    #      QAbstractSpinBoxPrivate::correctionMode
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate14correctionMode', value.value,
+    )
+
+  @stepType.SET
+  def _setStepType(self, value: QAbstractSpinBox.StepType) -> None:
+    """
+    Writes Qt's data member 'QAbstractSpinBox::StepType
+    QAbstractSpinBoxPrivate::stepType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSpinBox.StepType):
+      raise TypeException('stepType', value, QAbstractSpinBox.StepType)
+    #  writes the data member QAbstractSpinBox::StepType
+    #      QAbstractSpinBoxPrivate::stepType
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate8stepType', value.value,
+    )
+
+  @buttonSymbols.SET
+  def _setButtonSymbols(self, value: QAbstractSpinBox.ButtonSymbols) -> None:
+    """
+    Writes Qt's data member 'QAbstractSpinBox::ButtonSymbols
+    QAbstractSpinBoxPrivate::buttonSymbols'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSpinBox.ButtonSymbols):
+      raise TypeException(
+          'buttonSymbols', value, QAbstractSpinBox.ButtonSymbols)
+    #  writes the data member QAbstractSpinBox::ButtonSymbols
+    #      QAbstractSpinBoxPrivate::buttonSymbols
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate13buttonSymbols', value.value,
+    )
+
+  @hoverControl.SET
+  def _setHoverControl(self, value: QStyle.SubControl) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControl
+    QAbstractSpinBoxPrivate::hoverControl'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControl):
+      raise TypeException('hoverControl', value, QStyle.SubControl)
+    #  writes the data member QStyle::SubControl
+    #      QAbstractSpinBoxPrivate::hoverControl
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate12hoverControl', value.value,
+    )
+
+  @cachedState.SET
+  def _setCachedState(self, value: QValidator.State) -> None:
+    """
+    Writes Qt's data member 'QValidator::State
+    QAbstractSpinBoxPrivate::cachedState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QValidator.State):
+      raise TypeException('cachedState', value, QValidator.State)
+    #  writes the data member QValidator::State
+    #      QAbstractSpinBoxPrivate::cachedState
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate11cachedState', value.value,
+    )
+
+  @buttonState.SET
+  def _setButtonState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::buttonState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buttonState', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::buttonState
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate11buttonState', value,
+    )
+
+  @pendingEmit.SET
+  def _setPendingEmit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::pendingEmit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pendingEmit', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::pendingEmit
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate11pendingEmit', value,
+    )
+
+  @readOnly.SET
+  def _setReadOnly(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::readOnly'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readOnly', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::readOnly
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate8readOnly', value,
+    )
+
+  @wrapping.SET
+  def _setWrapping(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::wrapping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('wrapping', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::wrapping
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate8wrapping', value,
+    )
+
+  @ignoreCursorPositionChanged.SET
+  def _setIgnoreCursorPositionChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QAbstractSpinBoxPrivate::ignoreCursorPositionChanged'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ignoreCursorPositionChanged', value, int)
+    #  writes the data member uint
+    #      QAbstractSpinBoxPrivate::ignoreCursorPositionChanged
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate27ignoreCursorPositionChanged',
+        value,
+    )
+
+  @frame.SET
+  def _setFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::frame'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frame', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::frame
+    self.uglySide.call('ritual_set_23QAbstractSpinBoxPrivate5frame', value)
+
+  @accelerate.SET
+  def _setAccelerate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::accelerate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('accelerate', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::accelerate
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate10accelerate', value,
+    )
+
+  @keyboardTracking.SET
+  def _setKeyboardTracking(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::keyboardTracking'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keyboardTracking', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::keyboardTracking
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate16keyboardTracking', value,
+    )
+
+  @cleared.SET
+  def _setCleared(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::cleared'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cleared', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::cleared
+    self.uglySide.call('ritual_set_23QAbstractSpinBoxPrivate7cleared', value)
+
+  @ignoreUpdateEdit.SET
+  def _setIgnoreUpdateEdit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSpinBoxPrivate::ignoreUpdateEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ignoreUpdateEdit', value, int)
+    #  writes the data member uint QAbstractSpinBoxPrivate::ignoreUpdateEdit
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate16ignoreUpdateEdit', value,
+    )
+
+  @showGroupSeparator.SET
+  def _setShowGroupSeparator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QAbstractSpinBoxPrivate::showGroupSeparator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('showGroupSeparator', value, int)
+    #  writes the data member uint
+    #      QAbstractSpinBoxPrivate::showGroupSeparator
+    self.uglySide.call(
+        'ritual_set_23QAbstractSpinBoxPrivate18showGroupSeparator', value,
+    )
+
   @overload(QVariant, QVariant)
   def setRange(self, min: QVariant, max: QVariant) -> None:
     """
@@ -636,7 +1686,6 @@ class QAbstractSpinBoxPrivate(QWidgetPrivate):
     address = self.uglySide.call(
         'ritual_ZN23QAbstractSpinBoxPrivate6q_funcEv',
     )
-    from . import QAbstractSpinBox
     return QAbstractSpinBox._cuteAt(address)
 
   def init(self) -> None:

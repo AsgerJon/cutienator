@@ -276,3 +276,61 @@ void ritual_ZN20QMimeAllGlobPatternsD1Ev(QMimeAllGlobPatterns *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  QMimeAllGlobPatterns::QMimeAllGlobPatterns()
+extern "C" Q_DECL_EXPORT
+QMimeAllGlobPatterns *ritual_ZN20QMimeAllGlobPatternsC1Ev() {
+  return new QMimeAllGlobPatterns();
+}
+
+//  QMimeAllGlobPatterns::QMimeAllGlobPatterns(const QMimeAllGlobPatterns
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMimeAllGlobPatterns *ritual_ZN20QMimeAllGlobPatternsC1ERKS_(
+    const QMimeAllGlobPatterns *other) {
+  return new QMimeAllGlobPatterns(*other);
+}
+
+//  reads the data member QMimeGlobPatternList
+//      QMimeAllGlobPatterns::m_highWeightGlobs
+extern "C" Q_DECL_EXPORT
+QMimeGlobPatternList *ritual_get_20QMimeAllGlobPatterns17m_highWeightGlobs(
+    QMimeAllGlobPatterns *self) {
+  return &self->m_highWeightGlobs;
+}
+
+//  writes the data member QMimeGlobPatternList
+//      QMimeAllGlobPatterns::m_highWeightGlobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeAllGlobPatterns17m_highWeightGlobs(
+    QMimeAllGlobPatterns *self,
+    const QMimeGlobPatternList *value) {
+  self->m_highWeightGlobs = *value;
+}
+
+//  reads the data member QMimeGlobPatternList
+//      QMimeAllGlobPatterns::m_lowWeightGlobs
+extern "C" Q_DECL_EXPORT
+QMimeGlobPatternList *ritual_get_20QMimeAllGlobPatterns16m_lowWeightGlobs(
+    QMimeAllGlobPatterns *self) {
+  return &self->m_lowWeightGlobs;
+}
+
+//  writes the data member QMimeGlobPatternList
+//      QMimeAllGlobPatterns::m_lowWeightGlobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMimeAllGlobPatterns16m_lowWeightGlobs(
+    QMimeAllGlobPatterns *self,
+    const QMimeGlobPatternList *value) {
+  self->m_lowWeightGlobs = *value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

@@ -60,6 +60,38 @@
     ],
     "ritual_own_ZN26QPlatformAudioEndpointBase9setVolumeEf": [
       "nothing", "address", "float"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase13m_audioDevice": [
+      "address", "address"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase8m_format": [
+      "address", "address"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase13m_streamState": [
+      "int", "address"
+    ],
+    "ritual_set_26QPlatformAudioEndpointBase13m_streamState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase15m_inferredState": [
+      "int", "address"
+    ],
+    "ritual_set_26QPlatformAudioEndpointBase15m_inferredState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase7m_error": ["int", "address"],
+    "ritual_set_26QPlatformAudioEndpointBase7m_error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase14m_streamIsIdle": [
+      "bool", "address"
+    ],
+    "ritual_set_26QPlatformAudioEndpointBase14m_streamIsIdle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QPlatformAudioEndpointBase8m_volume": ["float", "address"],
+    "ritual_set_26QPlatformAudioEndpointBase8m_volume": [
+      "nothing", "address", "float"
     ]
   }
 }

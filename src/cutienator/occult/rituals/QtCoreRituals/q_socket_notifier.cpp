@@ -332,3 +332,44 @@ bool ritual_own_ZN15QSocketNotifier5eventEP6QEvent(
   return static_cast<OwnQSocketNotifier *>(self)->OwnQSocketNotifier::event(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSocketNotifier *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSocketNotifier *> *ritual_list_make_QSocketNotifier_ptr() {
+  return new QList<QSocketNotifier *>();
+}
+
+//  void QList<QSocketNotifier *>::append(const QSocketNotifier * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSocketNotifier_ptr(
+    QList<QSocketNotifier *> *self,
+    QSocketNotifier *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSocketNotifier *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSocketNotifier_ptr(
+    const QList<QSocketNotifier *> *self) {
+  return self->size();
+}
+
+//  const QSocketNotifier * &QList<QSocketNotifier *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_list_at_QSocketNotifier_ptr(
+    const QList<QSocketNotifier *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSocketNotifier *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSocketNotifier_ptr(QList<QSocketNotifier *> *self) {
+  delete self;
+}

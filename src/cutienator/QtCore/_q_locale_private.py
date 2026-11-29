@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,6 +48,9 @@ class QLocalePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLocalePrivate that has a ritual and that Python can
   call so far, 4 names in all: 'languageId', 'territoryId', 'get',
   'measurementSystem'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QLocalePrivate that Python can read are
+  attributes, 3 in all: 'm_data', 'm_index', 'm_numberOptions'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -118,12 +123,50 @@ class QLocalePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLocalePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_data = Field()
+  m_index = Field()
+  m_numberOptions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[QLocaleData]:
+    """
+    Reads Qt's data member 'const QLocaleData * QLocalePrivate::m_data'.
+    """
+    #  reads the data member const QLocaleData *const QLocalePrivate::m_data
+    address = self.uglySide.call('ritual_get_14QLocalePrivate6m_data')
+    from . import QLocaleData
+    return QLocaleData._cuteAt(address)
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QLocalePrivate::m_index'.
+    """
+    #  reads the data member qsizetype QLocalePrivate::m_index
+    return self.uglySide.call('ritual_get_14QLocalePrivate7m_index')
+
+  @m_numberOptions.GET
+  def _getM_numberOptions(self) -> QLocale.NumberOptions:
+    """
+    Reads Qt's data member 'QLocale::NumberOptions
+    QLocalePrivate::m_numberOptions'.
+    """
+    #  reads the data member QLocale::NumberOptions
+    #      QLocalePrivate::m_numberOptions
+    return QLocale.NumberOptions(self.uglySide.call(
+        'ritual_get_14QLocalePrivate15m_numberOptions',
+    ))
 
   def languageId(self) -> int:
     """
@@ -167,6 +210,32 @@ class QLocalePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QLocalePrivate::m_index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member qsizetype QLocalePrivate::m_index
+    self.uglySide.call('ritual_set_14QLocalePrivate7m_index', value)
+
+  @m_numberOptions.SET
+  def _setM_numberOptions(self, value: QLocale.NumberOptions) -> None:
+    """
+    Writes Qt's data member 'QLocale::NumberOptions
+    QLocalePrivate::m_numberOptions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocale.NumberOptions):
+      raise TypeException('m_numberOptions', value, QLocale.NumberOptions)
+    #  writes the data member QLocale::NumberOptions
+    #      QLocalePrivate::m_numberOptions
+    self.uglySide.call(
+        'ritual_set_14QLocalePrivate15m_numberOptions', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -659,3 +659,58 @@ void ritual_own_ZN20QMetaObjectPublisher10timerEventEP11QTimerEvent(
   static_cast<OwnQMetaObjectPublisher *>(self)->OwnQMetaObjectPublisher::timerEvent(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+
+//  reads the data member QWebChannel * QMetaObjectPublisher::webChannel
+extern "C" Q_DECL_EXPORT
+QWebChannel *ritual_get_20QMetaObjectPublisher10webChannel(
+    QMetaObjectPublisher *self) {
+  return self->webChannel;
+}
+
+//  writes the data member QWebChannel * QMetaObjectPublisher::webChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaObjectPublisher10webChannel(
+    QMetaObjectPublisher *self,
+    QWebChannel *value) {
+  self->webChannel = value;
+}
+
+//  reads the data member bool
+//      QMetaObjectPublisher::propertyUpdatesInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QMetaObjectPublisher26propertyUpdatesInitialized(
+    QMetaObjectPublisher *self) {
+  return self->propertyUpdatesInitialized;
+}
+
+//  writes the data member bool
+//      QMetaObjectPublisher::propertyUpdatesInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaObjectPublisher26propertyUpdatesInitialized(
+    QMetaObjectPublisher *self,
+    bool value) {
+  self->propertyUpdatesInitialized = value;
+}
+
+//  reads the data member QHash<QString, QObject *>
+//      QMetaObjectPublisher::registeredObjects
+extern "C" Q_DECL_EXPORT
+QHash<QString, QObject *> *ritual_get_20QMetaObjectPublisher17registeredObjects(
+    QMetaObjectPublisher *self) {
+  return &self->registeredObjects;
+}
+
+//  writes the data member QHash<QString, QObject *>
+//      QMetaObjectPublisher::registeredObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QMetaObjectPublisher17registeredObjects(
+    QMetaObjectPublisher *self,
+    const QHash<QString, QObject *> *value) {
+  self->registeredObjects = *value;
+}

@@ -34,6 +34,14 @@
     ],
     "ritual_ZNK25QQmlBoundSignalExpression23expressionFunctionValidEv": [
       "bool", "address"
+    ],
+    "ritual_get_25QQmlBoundSignalExpression7m_index": ["int", "address"],
+    "ritual_set_25QQmlBoundSignalExpression7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQmlBoundSignalExpression8m_target": ["address", "address"],
+    "ritual_set_25QQmlBoundSignalExpression8m_target": [
+      "nothing", "address", "address"
     ]
   }
 }

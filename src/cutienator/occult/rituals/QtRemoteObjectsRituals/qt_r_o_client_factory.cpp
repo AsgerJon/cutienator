@@ -89,3 +89,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QtROClientFactoryD1Ev(QtROClientFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtROClientFactory::QtROClientFactory(const QtROClientFactory &other)
+extern "C" Q_DECL_EXPORT
+QtROClientFactory *ritual_ZN17QtROClientFactoryC1ERKS_(
+    const QtROClientFactory *other) {
+  return new QtROClientFactory(*other);
+}

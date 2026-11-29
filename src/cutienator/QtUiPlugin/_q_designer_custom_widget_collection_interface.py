@@ -13,6 +13,8 @@ from ..cute import CuteMixin, MetaCute
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QDesignerCustomWidgetInterface
 
 
@@ -37,6 +39,13 @@ class QDesignerCustomWidgetCollectionInterface(CuteMixin, metaclass=MetaCute):
     ~QDesignerCustomWidgetCollectionInterface()': the destructor: Python
     never removes a C++ QDesignerCustomWidgetCollectionInterface.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -48,6 +57,9 @@ class QDesignerCustomWidgetCollectionInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDesignerCustomWidgetCollectionInterface.
+  - Each name of Qt's QDesignerCustomWidgetCollectionInterface that has no
+    cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +136,22 @@ class QDesignerCustomWidgetCollectionInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QDesignerCustomWidgetCollectionInterface::
+    QDesignerCustomWidgetCollectionInterface()': the class is abstract, so
+    C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QDesignerCustomWidgetCollectionInterface.__init__' has no cute "
+        "function yet. Qt's "
+        "'QDesignerCustomWidgetCollectionInterface::QDesignerCustomWidgetCol"
+        "lectionInterface()': the class is abstract, so C++ cannot make "
+        "one, and the C++ class of ours does not fill in every function it "
+        "leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

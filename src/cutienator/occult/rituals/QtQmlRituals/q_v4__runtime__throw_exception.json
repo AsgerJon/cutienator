@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime14ThrowException4callEPNS_15ExecutionEngineERKNS_5ValueE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime14ThrowExceptionD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime14ThrowExceptionD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime14ThrowExceptionC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime14ThrowExceptionC1ERKS1_": ["address", "address"]
   }
 }

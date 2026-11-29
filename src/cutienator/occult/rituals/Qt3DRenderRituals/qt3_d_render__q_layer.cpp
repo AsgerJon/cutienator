@@ -273,3 +273,47 @@ bool ritual_take_Qt3DRender_QLayer(
     void *call) {
   return static_cast<CuteQt3DRender_QLayer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DRender::QLayer *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QLayer *> *ritual_list_make_Qt3DRender__QLayer_ptr() {
+  return new QList<Qt3DRender::QLayer *>();
+}
+
+//  void QList<Qt3DRender::QLayer *>::append(const Qt3DRender::QLayer *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QLayer_ptr(
+    QList<Qt3DRender::QLayer *> *self,
+    Qt3DRender::QLayer *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QLayer *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QLayer_ptr(
+    const QList<Qt3DRender::QLayer *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QLayer * &QList<Qt3DRender::QLayer *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLayer *ritual_list_at_Qt3DRender__QLayer_ptr(
+    const QList<Qt3DRender::QLayer *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QLayer *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QLayer_ptr(
+    QList<Qt3DRender::QLayer *> *self) {
+  delete self;
+}

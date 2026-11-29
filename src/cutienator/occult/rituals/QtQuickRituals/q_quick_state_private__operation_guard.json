@@ -13,6 +13,28 @@
     ],
     "ritual_ZN18QQuickStatePrivate14OperationGuardD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QQuickStatePrivate14OperationGuardC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QQuickStatePrivate14OperationGuard4list": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickStatePrivate14OperationGuard4list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickStatePrivate__OperationGuard": ["address"],
+    "ritual_list_add_QQuickStatePrivate__OperationGuard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickStatePrivate__OperationGuard": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickStatePrivate__OperationGuard": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickStatePrivate__OperationGuard": [
+      "nothing", "address"
     ]
   }
 }

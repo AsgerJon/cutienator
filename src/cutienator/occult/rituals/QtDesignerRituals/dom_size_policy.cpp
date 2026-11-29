@@ -209,3 +209,133 @@ void ritual_ZN13DomSizePolicy22clearElementVerStretchEv(
     DomSizePolicy *self) {
   self->clearElementVerStretch();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomSizePolicy::m_attr_hSizeType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomSizePolicy16m_attr_hSizeType(DomSizePolicy *self) {
+  return new QString(self->m_attr_hSizeType);
+}
+
+//  writes the data member QString DomSizePolicy::m_attr_hSizeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy16m_attr_hSizeType(
+    DomSizePolicy *self,
+    const QString *value) {
+  self->m_attr_hSizeType = *value;
+}
+
+//  reads the data member bool DomSizePolicy::m_has_attr_hSizeType
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomSizePolicy20m_has_attr_hSizeType(DomSizePolicy *self) {
+  return self->m_has_attr_hSizeType;
+}
+
+//  writes the data member bool DomSizePolicy::m_has_attr_hSizeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy20m_has_attr_hSizeType(
+    DomSizePolicy *self,
+    bool value) {
+  self->m_has_attr_hSizeType = value;
+}
+
+//  reads the data member QString DomSizePolicy::m_attr_vSizeType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomSizePolicy16m_attr_vSizeType(DomSizePolicy *self) {
+  return new QString(self->m_attr_vSizeType);
+}
+
+//  writes the data member QString DomSizePolicy::m_attr_vSizeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy16m_attr_vSizeType(
+    DomSizePolicy *self,
+    const QString *value) {
+  self->m_attr_vSizeType = *value;
+}
+
+//  reads the data member bool DomSizePolicy::m_has_attr_vSizeType
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomSizePolicy20m_has_attr_vSizeType(DomSizePolicy *self) {
+  return self->m_has_attr_vSizeType;
+}
+
+//  writes the data member bool DomSizePolicy::m_has_attr_vSizeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy20m_has_attr_vSizeType(
+    DomSizePolicy *self,
+    bool value) {
+  self->m_has_attr_vSizeType = value;
+}
+
+//  reads the data member uint DomSizePolicy::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13DomSizePolicy10m_children(DomSizePolicy *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomSizePolicy::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy10m_children(
+    DomSizePolicy *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomSizePolicy::m_hSizeType
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomSizePolicy11m_hSizeType(DomSizePolicy *self) {
+  return self->m_hSizeType;
+}
+
+//  writes the data member int DomSizePolicy::m_hSizeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy11m_hSizeType(
+    DomSizePolicy *self,
+    int value) {
+  self->m_hSizeType = value;
+}
+
+//  reads the data member int DomSizePolicy::m_vSizeType
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomSizePolicy11m_vSizeType(DomSizePolicy *self) {
+  return self->m_vSizeType;
+}
+
+//  writes the data member int DomSizePolicy::m_vSizeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy11m_vSizeType(
+    DomSizePolicy *self,
+    int value) {
+  self->m_vSizeType = value;
+}
+
+//  reads the data member int DomSizePolicy::m_horStretch
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomSizePolicy12m_horStretch(DomSizePolicy *self) {
+  return self->m_horStretch;
+}
+
+//  writes the data member int DomSizePolicy::m_horStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy12m_horStretch(
+    DomSizePolicy *self,
+    int value) {
+  self->m_horStretch = value;
+}
+
+//  reads the data member int DomSizePolicy::m_verStretch
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomSizePolicy12m_verStretch(DomSizePolicy *self) {
+  return self->m_verStretch;
+}
+
+//  writes the data member int DomSizePolicy::m_verStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomSizePolicy12m_verStretch(
+    DomSizePolicy *self,
+    int value) {
+  self->m_verStretch = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QQuickShapeConicalGradient(QQuickShapeGradient):
   that Python can call so far, 11 names in all: 'metaObject', 'tr',
   'centerX', 'setCenterX', 'centerY', 'setCenterY', 'angle', 'setAngle',
   'centerXChanged', 'centerYChanged', 'angleChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShapeConicalGradient that Python can read are attributes, 2 in all:
+  'm_centerPoint', 'm_angle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +151,45 @@ class QQuickShapeConicalGradient(QQuickShapeGradient):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeConicalGradient, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_centerPoint = Field()
+  m_angle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_centerPoint.GET
+  def _getM_centerPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickShapeConicalGradient::m_centerPoint' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickShapeConicalGradient. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QQuickShapeConicalGradient::m_centerPoint
+    address = self.uglySide.call(
+        'ritual_get_26QQuickShapeConicalGradient13m_centerPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_angle.GET
+  def _getM_angle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickShapeConicalGradient::m_angle'.
+    """
+    #  reads the data member qreal QQuickShapeConicalGradient::m_angle
+    return self.uglySide.call(
+        'ritual_get_26QQuickShapeConicalGradient7m_angle',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -215,6 +252,36 @@ class QQuickShapeConicalGradient(QQuickShapeGradient):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_centerPoint.SET
+  def _setM_centerPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickShapeConicalGradient::m_centerPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_centerPoint', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickShapeConicalGradient::m_centerPoint
+    self.uglySide.call(
+        'ritual_set_26QQuickShapeConicalGradient13m_centerPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_angle.SET
+  def _setM_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickShapeConicalGradient::m_angle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angle', value, int, float)
+    #  writes the data member qreal QQuickShapeConicalGradient::m_angle
+    self.uglySide.call(
+        'ritual_set_26QQuickShapeConicalGradient7m_angle', value,
+    )
 
   @overload(float)
   def setCenterX(self, v: float) -> None:

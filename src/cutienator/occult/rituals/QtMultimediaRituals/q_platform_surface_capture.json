@@ -85,6 +85,22 @@
     ],
     "ritual_ZNK23QPlatformSurfaceCapture6sourceI17QCapturableWindowEET_v": [
       "address", "address"
+    ],
+    "ritual_get_23QPlatformSurfaceCapture8m_active": ["bool", "address"],
+    "ritual_set_23QPlatformSurfaceCapture8m_active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPlatformSurfaceCapture14m_ignoreCursor": [
+      "bool", "address"
+    ],
+    "ritual_set_23QPlatformSurfaceCapture14m_ignoreCursor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPlatformSurfaceCapture18m_ignoreDropShadow": [
+      "bool", "address"
+    ],
+    "ritual_set_23QPlatformSurfaceCapture18m_ignoreDropShadow": [
+      "nothing", "address", "bool"
     ]
   }
 }

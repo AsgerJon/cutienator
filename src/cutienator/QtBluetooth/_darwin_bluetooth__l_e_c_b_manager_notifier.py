@@ -73,7 +73,7 @@ class LECBManagerNotifier(QObject):
   What has no ritual
   ------------------
 
-  3 of the 26 functions Qt declares: 2 not a gap; 1 leans on
+  4 of the 27 functions Qt declares: 2 not a gap; 2 leans on
   'DarwinBluetooth.
 
   What to expect
@@ -92,8 +92,8 @@ class LECBManagerNotifier(QObject):
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
   - Each name of Qt's DarwinBluetooth::LECBManagerNotifier that has no cute
-    function yet, 'serviceDetailsDiscoveryFinished', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'serviceDetailsDiscoveryFinished', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +163,23 @@ class LECBManagerNotifier(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'DarwinBluetooth::LECBManagerNotifier::LECBManagerNotifier()': leans
+    on 'DarwinBluetooth::LECBManagerNotifier::qt_metacall(QMetaObject::Call,
+    int, void**)', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'DarwinBluetooth.LECBManagerNotifier.__init__' has no cute "
+        "function yet. Qt's "
+        "'DarwinBluetooth::LECBManagerNotifier::LECBManagerNotifier()': "
+        "leans on "
+        "'DarwinBluetooth::LECBManagerNotifier::qt_metacall(QMetaObject::Cal"
+        "l, int, void**)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,7 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QtGrpc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -29,9 +36,10 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtGrpcPrivate::InterceptorCapabilityBinding yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtGrpcPrivate::InterceptorCapabilityBinding yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtGrpcPrivate::InterceptorCapabilityBinding that Python can read are
+  attributes, 1 in all: 'capability'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,11 +48,14 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
     ~InterceptorCapabilityBinding()': the destructor: Python removes its C++
     QtGrpcPrivate::InterceptorCapabilityBinding by it, and has no other use
     for it.
+  - Qt's 'reads the data member void *
+    QtGrpcPrivate::InterceptorCapabilityBinding::interface': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -88,6 +99,13 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtGrpcPrivate::InterceptorCapabilityBinding,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  capability = Field()
 
   #  Virtual Variables
 
@@ -95,9 +113,39 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @capability.GET
+  def _getCapability(self) -> QtGrpc.InterceptorCapability:
+    """
+    Reads Qt's data member 'QtGrpc::InterceptorCapability
+    QtGrpcPrivate::InterceptorCapabilityBinding::capability'.
+    """
+    #  reads the data member QtGrpc::InterceptorCapability
+    #      QtGrpcPrivate::InterceptorCapabilityBinding::capability
+    return QtGrpc.InterceptorCapability(self.uglySide.call(
+        'ritual_get_13QtGrpcPrivate28InterceptorCapabilityBinding10capabili'
+        'ty',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @capability.SET
+  def _setCapability(self, value: QtGrpc.InterceptorCapability) -> None:
+    """
+    Writes Qt's data member 'QtGrpc::InterceptorCapability
+    QtGrpcPrivate::InterceptorCapabilityBinding::capability'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGrpc.InterceptorCapability):
+      raise TypeException('capability', value, QtGrpc.InterceptorCapability)
+    #  writes the data member QtGrpc::InterceptorCapability
+    #      QtGrpcPrivate::InterceptorCapabilityBinding::capability
+    self.uglySide.call(
+        'ritual_set_13QtGrpcPrivate28InterceptorCapabilityBinding10capabili'
+        'ty',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,9 +155,64 @@ class InterceptorCapabilityBinding(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> InterceptorCapabilityBinding:
+    """
+    Gives a new QtGrpcPrivate::InterceptorCapabilityBinding made by Qt's copy
+    constructor: a C++ QtGrpcPrivate::InterceptorCapabilityBinding of its
+    own, which Python owns, holding what this one holds.
+    """
+    return InterceptorCapabilityBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> InterceptorCapabilityBinding:
+    """As '__copy__': C++ copies a QtGrpcPrivate::InterceptorCapabilityBinding whole."""
+    return InterceptorCapabilityBinding(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtGrpcPrivate::InterceptorCapabilityBinding::
+    InterceptorCapabilityBinding()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtgrpcprivate-interceptorcapabilitybinding.html
+    """
+    #  QtGrpcPrivate::InterceptorCapabilityBinding::
+    #      InterceptorCapabilityBinding()
+    self._noteCreation(InterceptorCapabilityBinding, lambda: Rituals.call(
+        'ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: InterceptorCapabilityBinding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtGrpcPrivate::InterceptorCapabilityBinding::
+    InterceptorCapabilityBinding(const
+    QtGrpcPrivate::InterceptorCapabilityBinding &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtgrpcprivate-interceptorcapabilitybinding.html
+
+    Parameters
+    ----------
+
+    other : InterceptorCapabilityBinding
+      Passed on as a value: Qt reads the C++
+      QtGrpcPrivate::InterceptorCapabilityBinding, which stays Python's own.
+    """
+    #  QtGrpcPrivate::InterceptorCapabilityBinding::
+    #      InterceptorCapabilityBinding(const
+    #      QtGrpcPrivate::InterceptorCapabilityBinding &other)
+    self._noteCreation(InterceptorCapabilityBinding, lambda: Rituals.call(
+        'ritual_ZN13QtGrpcPrivate28InterceptorCapabilityBindingC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -379,3 +379,54 @@ bool ritual_take_QNmeaSimulatedReader(
     void *call) {
   return static_cast<CuteQNmeaSimulatedReader *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QByteArray QNmeaSimulatedReader::m_nextLine
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QNmeaSimulatedReader10m_nextLine(
+    QNmeaSimulatedReader *self) {
+  return &self->m_nextLine;
+}
+
+//  writes the data member QByteArray QNmeaSimulatedReader::m_nextLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNmeaSimulatedReader10m_nextLine(
+    QNmeaSimulatedReader *self,
+    const QByteArray *value) {
+  self->m_nextLine = *value;
+}
+
+//  reads the data member int QNmeaSimulatedReader::m_currTimerId
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QNmeaSimulatedReader13m_currTimerId(
+    QNmeaSimulatedReader *self) {
+  return self->m_currTimerId;
+}
+
+//  writes the data member int QNmeaSimulatedReader::m_currTimerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNmeaSimulatedReader13m_currTimerId(
+    QNmeaSimulatedReader *self,
+    int value) {
+  self->m_currTimerId = value;
+}
+
+//  reads the data member bool QNmeaSimulatedReader::m_hasValidDateTime
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QNmeaSimulatedReader18m_hasValidDateTime(
+    QNmeaSimulatedReader *self) {
+  return self->m_hasValidDateTime;
+}
+
+//  writes the data member bool QNmeaSimulatedReader::m_hasValidDateTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNmeaSimulatedReader18m_hasValidDateTime(
+    QNmeaSimulatedReader *self,
+    bool value) {
+  self->m_hasValidDateTime = value;
+}

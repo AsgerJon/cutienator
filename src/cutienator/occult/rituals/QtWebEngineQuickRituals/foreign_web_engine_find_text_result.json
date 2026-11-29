@@ -8,6 +8,10 @@
     "ritual_ZN30ForeignWebEngineFindTextResult20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30ForeignWebEngineFindTextResultD1Ev": ["nothing", "address"]
+    "ritual_ZN30ForeignWebEngineFindTextResultD1Ev": ["nothing", "address"],
+    "ritual_ZN30ForeignWebEngineFindTextResultC1Ev": ["address"],
+    "ritual_ZN30ForeignWebEngineFindTextResultC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

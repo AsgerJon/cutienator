@@ -90,3 +90,22 @@ unsigned long long ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompare5ge
   return QtMultimediaPrivate::QRtAudioEngineVoiceCompare::getId(
       static_cast<QtMultimediaPrivate::VoiceId>(arg));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::QRtAudioEngineVoiceCompare::QRtAudioEngineVoiceCompa
+//      re()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QRtAudioEngineVoiceCompare *ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1Ev() {
+  return new QtMultimediaPrivate::QRtAudioEngineVoiceCompare();
+}
+
+//  QtMultimediaPrivate::QRtAudioEngineVoiceCompare::QRtAudioEngineVoiceCompa
+//      re(const QtMultimediaPrivate::QRtAudioEngineVoiceCompare &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QRtAudioEngineVoiceCompare *ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1ERKS0_(
+    const QtMultimediaPrivate::QRtAudioEngineVoiceCompare *other) {
+  return new QtMultimediaPrivate::QRtAudioEngineVoiceCompare(*other);
+}

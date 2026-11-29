@@ -22,6 +22,21 @@
       "bool", "address", "int"
     ],
     "ritual_ZNK18QQmlListCompositor6Change6groupsEv": ["int", "address"],
-    "ritual_ZN18QQmlListCompositor6ChangeD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlListCompositor6ChangeD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlListCompositor6ChangeC1ERKS0_": ["address", "address"],
+    "ritual_get_18QQmlListCompositor6Change5count": ["int", "address"],
+    "ritual_set_18QQmlListCompositor6Change5count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor6Change5flags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QQmlListCompositor6Change5flags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QQmlListCompositor6Change6moveId": ["int", "address"],
+    "ritual_set_18QQmlListCompositor6Change6moveId": [
+      "nothing", "address", "int"
+    ]
   }
 }

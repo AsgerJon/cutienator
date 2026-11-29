@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,9 +40,8 @@ class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::TypeReferenceMap that has a
-  ritual and that Python can call so far, 1 name in all: 'add'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  ritual and that Python can call so far, 1 name in all: 'add'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +53,7 @@ class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 2 a template.
+  2 of the 6 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -113,9 +114,61 @@ class TypeReferenceMap(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TypeReferenceMap:
+    """
+    Gives a new QV4::CompiledData::TypeReferenceMap made by Qt's copy
+    constructor: a C++ QV4::CompiledData::TypeReferenceMap of its own, which
+    Python owns, holding what this one holds.
+    """
+    return TypeReferenceMap(self)
+
+  def __deepcopy__(self, memo: dict) -> TypeReferenceMap:
+    """As '__copy__': C++ copies a QV4::CompiledData::TypeReferenceMap whole."""
+    return TypeReferenceMap(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::TypeReferenceMap::TypeReferenceMap()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-typereferencemap.html
+    """
+    #  QV4::CompiledData::TypeReferenceMap::TypeReferenceMap()
+    self._noteCreation(TypeReferenceMap, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData16TypeReferenceMapC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TypeReferenceMap) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::TypeReferenceMap::TypeReferenceMap(const
+    QV4::CompiledData::TypeReferenceMap &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-typereferencemap.html
+
+    Parameters
+    ----------
+
+    other : TypeReferenceMap
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::TypeReferenceMap, which stays Python's own.
+    """
+    #  QV4::CompiledData::TypeReferenceMap::TypeReferenceMap(const
+    #      QV4::CompiledData::TypeReferenceMap &other)
+    self._noteCreation(TypeReferenceMap, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData16TypeReferenceMapC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,13 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class TextureManager(CuteMixin, metaclass=MetaCute):
@@ -34,16 +34,11 @@ class TextureManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::TextureManager that has a ritual
-  and that Python can call so far, 2 names in all: 'addTextureIdToCleanup',
-  'removeTextureIdToCleanup'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::TextureManager::takeTexturesIdsToCleanup()': gives a
-    type Python has no way to take yet.
+  and that Python can call so far, 3 names in all: 'addTextureIdToCleanup',
+  'removeTextureIdToCleanup', 'takeTexturesIdsToCleanup'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::TextureManager that Python can read are attributes, 1
+  in all: 'm_textureIdsToCleanup'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -56,9 +51,6 @@ class TextureManager(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::TextureManager.
-  - Each name of Qt's Qt3DRender::Render::TextureManager that has no cute
-    function yet, 'takeTexturesIdsToCleanup', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -78,6 +70,12 @@ class TextureManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::TextureManager, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_textureIdsToCleanup = Field()
 
   #  Virtual Variables
 
@@ -85,9 +83,49 @@ class TextureManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_textureIdsToCleanup.GET
+  def _getM_textureIdsToCleanup(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::TextureManager::m_textureIdsToCleanup' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::TextureManager. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::TextureManager::m_textureIdsToCleanup
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14TextureManager21m_textureIdsToClea'
+        'nup',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureIdsToCleanup.SET
+  def _setM_textureIdsToCleanup(
+      self,
+      value: QList[Qt3DCore.QNodeId],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::TextureManager::m_textureIdsToCleanup'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_textureIdsToCleanup', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::TextureManager::m_textureIdsToCleanup
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14TextureManager21m_textureIdsToClea'
+        'nup',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,15 +224,24 @@ class TextureManager(CuteMixin, metaclass=MetaCute):
         self._valueOf(id),
     )
 
-  @staticmethod
-  def takeTexturesIdsToCleanup(*__, **_) -> Never:
+  def takeTexturesIdsToCleanup(self) -> QList[Qt3DCore.QNodeId]:
     """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::TextureManager::takeTexturesIdsToCleanup()': gives a
-    type Python has no way to take yet.
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::TextureManager::takeTexturesIdsToCleanup()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-texturemanager.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
     """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.TextureManager.takeTexturesIdsToCleanup' has no "
-        "cute function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::TextureManager::takeTexturesIdsToCleanup()': "
-        "gives a type Python has no way to take yet.")
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::TextureManager::takeTexturesIdsToCleanup()
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render14TextureManager24takeTexturesIdsToCle'
+        'anupEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)

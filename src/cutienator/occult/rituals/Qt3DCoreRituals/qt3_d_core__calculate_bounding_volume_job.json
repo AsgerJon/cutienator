@@ -38,6 +38,18 @@
     ],
     "ritual_own_ZN8Qt3DCore26CalculateBoundingVolumeJob9postFrameEPNS_13QAspectEngineE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore26CalculateBoundingVolumeJob8m_aspect": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore26CalculateBoundingVolumeJob8m_aspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore26CalculateBoundingVolumeJob6m_root": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore26CalculateBoundingVolumeJob6m_root": [
+      "nothing", "address", "address"
     ]
   }
 }

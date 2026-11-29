@@ -80,6 +80,8 @@
     "ritual_list_add_QQmlProperty": ["nothing", "address", "address"],
     "ritual_list_size_QQmlProperty": ["long long", "address"],
     "ritual_list_at_QQmlProperty": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlProperty": ["nothing", "address"]
+    "ritual_list_drop_QQmlProperty": ["nothing", "address"],
+    "ritual_get_12QQmlProperty1d": ["address", "address"],
+    "ritual_set_12QQmlProperty1d": ["nothing", "address", "address"]
   }
 }

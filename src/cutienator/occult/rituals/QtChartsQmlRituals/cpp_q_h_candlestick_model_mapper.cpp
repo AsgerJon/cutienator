@@ -26,3 +26,25 @@ void ritual_ZN27CppQHCandlestickModelMapperD1Ev(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  CppQHCandlestickModelMapper::CppQHCandlestickModelMapper()
+extern "C" Q_DECL_EXPORT
+CppQHCandlestickModelMapper *ritual_ZN27CppQHCandlestickModelMapperC1Ev() {
+  return new CppQHCandlestickModelMapper();
+}
+
+//  CppQHCandlestickModelMapper::CppQHCandlestickModelMapper(const
+//      CppQHCandlestickModelMapper &other)
+extern "C" Q_DECL_EXPORT
+CppQHCandlestickModelMapper *ritual_ZN27CppQHCandlestickModelMapperC1ERKS_(
+    const CppQHCandlestickModelMapper *other) {
+  return new CppQHCandlestickModelMapper(*other);
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

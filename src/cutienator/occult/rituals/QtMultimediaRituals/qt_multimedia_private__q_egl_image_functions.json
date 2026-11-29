@@ -17,6 +17,15 @@
     ],
     "ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate18QEglImageFunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate18QEglImageFunctions30m_glEGLImageTargetTexture2DOES": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate18QEglImageFunctions30m_glEGLImageTargetTexture2DOES": [
+      "nothing", "address", "address"
     ]
   }
 }

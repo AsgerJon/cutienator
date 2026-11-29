@@ -34,6 +34,10 @@
     "ritual_ZN3QV48PropertyC1Ev": ["address"],
     "ritual_ZN3QV48PropertyC1EPNS_4Heap14FunctionObjectES3_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_3QV48Property5value": ["address", "address"],
+    "ritual_set_3QV48Property5value": ["nothing", "address", "address"],
+    "ritual_get_3QV48Property3set": ["address", "address"],
+    "ritual_set_3QV48Property3set": ["nothing", "address", "address"]
   }
 }

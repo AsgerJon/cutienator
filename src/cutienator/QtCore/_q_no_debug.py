@@ -9,9 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -38,8 +40,8 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QNoDebug that has a ritual and that Python can call
   so far, 7 names in all: '__lshift__', 'space', 'nospace', 'maybeSpace',
-  'quote', 'noquote', 'verbosity'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'quote', 'noquote', 'verbosity'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +56,7 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 11 functions Qt declares: 1 a template.
+  1 of the 13 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -112,6 +114,17 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNoDebug:
+    """
+    Gives a new QNoDebug made by Qt's copy constructor: a C++ QNoDebug of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QNoDebug(self)
+
+  def __deepcopy__(self, memo: dict) -> QNoDebug:
+    """As '__copy__': C++ copies a QNoDebug whole."""
+    return QNoDebug(self)
+
   @overload(QTextStreamManipulator)
   def __lshift__(self, a0: QTextStreamManipulator) -> Optional[QNoDebug]:
     """
@@ -151,6 +164,39 @@ class QNoDebug(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QNoDebug::QNoDebug()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#QNoDebug
+    """
+    #  QNoDebug::QNoDebug()
+    self._noteCreation(QNoDebug, lambda: Rituals.call(
+        'ritual_ZN8QNoDebugC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNoDebug) -> None:
+    """
+    Notes what was given, for Qt's 'QNoDebug::QNoDebug(const QNoDebug
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qnodebug.html#QNoDebug
+
+    Parameters
+    ----------
+
+    other : QNoDebug
+      Passed on as a value: Qt reads the C++ QNoDebug, which stays Python's
+      own.
+    """
+    #  QNoDebug::QNoDebug(const QNoDebug &other)
+    self._noteCreation(QNoDebug, lambda: Rituals.call(
+        'ritual_ZN8QNoDebugC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -169,6 +169,24 @@
     ],
     "ritual_drop_QCommonListViewBase__QListView_ScrollMode": [
       "nothing", "address"
+    ],
+    "ritual_get_19QCommonListViewBase2dd": ["address", "address"],
+    "ritual_set_19QCommonListViewBase2dd": ["nothing", "address", "address"],
+    "ritual_get_19QCommonListViewBase2qq": ["address", "address"],
+    "ritual_set_19QCommonListViewBase2qq": ["nothing", "address", "address"],
+    "ritual_get_19QCommonListViewBase12contentsSize": ["address", "address"],
+    "ritual_set_19QCommonListViewBase12contentsSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCommonListViewBase13batchStartRow": ["int", "address"],
+    "ritual_set_19QCommonListViewBase13batchStartRow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QCommonListViewBase18batchSavedDeltaSeg": [
+      "int", "address"
+    ],
+    "ritual_set_19QCommonListViewBase18batchSavedDeltaSeg": [
+      "nothing", "address", "int"
     ]
   }
 }

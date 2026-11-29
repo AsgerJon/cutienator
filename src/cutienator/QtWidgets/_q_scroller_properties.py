@@ -261,6 +261,18 @@ class QScrollerProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScrollerProperties:
+    """
+    Gives a new QScrollerProperties made by Qt's copy constructor: a C++
+    QScrollerProperties of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScrollerProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QScrollerProperties:
+    """As '__copy__': C++ copies a QScrollerProperties whole."""
+    return QScrollerProperties(self)
+
   @overload(THIS)
   def __eq__(self, sp: QScrollerProperties) -> bool:
     """

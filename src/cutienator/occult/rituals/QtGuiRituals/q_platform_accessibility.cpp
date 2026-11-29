@@ -222,3 +222,34 @@ void ritual_own_ZN22QPlatformAccessibility7cleanupEv(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  QPlatformAccessibility::QPlatformAccessibility(const
+//      QPlatformAccessibility &other)
+extern "C" Q_DECL_EXPORT
+QPlatformAccessibility *ritual_ZN22QPlatformAccessibilityC1ERKS_(
+    const QPlatformAccessibility *other) {
+  return new CuteQPlatformAccessibility(*other);
+}
+
+//  reads the data member bool QPlatformAccessibility::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QPlatformAccessibility8m_active(
+    QPlatformAccessibility *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool QPlatformAccessibility::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPlatformAccessibility8m_active(
+    QPlatformAccessibility *self,
+    bool value) {
+  self->m_active = value;
+}
+
+#endif  // QT_CONFIG(accessibility)

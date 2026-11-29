@@ -23,3 +23,33 @@ void ritual_ZN29QWindowSystemInterfacePrivate22ScreenOrientationEventD1Ev(
     QWindowSystemInterfacePrivate::ScreenOrientationEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::ScreenOrientationEvent::ScreenOrientationE
+//      vent(const QWindowSystemInterfacePrivate::ScreenOrientationEvent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::ScreenOrientationEvent *ritual_ZN29QWindowSystemInterfacePrivate22ScreenOrientationEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::ScreenOrientationEvent *other) {
+  return new QWindowSystemInterfacePrivate::ScreenOrientationEvent(*other);
+}
+
+//  reads the data member Qt::ScreenOrientation
+//      QWindowSystemInterfacePrivate::ScreenOrientationEvent::orientation
+extern "C" Q_DECL_EXPORT
+Qt::ScreenOrientation ritual_get_29QWindowSystemInterfacePrivate22ScreenOrientationEvent11orientation(
+    QWindowSystemInterfacePrivate::ScreenOrientationEvent *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::ScreenOrientation
+//      QWindowSystemInterfacePrivate::ScreenOrientationEvent::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate22ScreenOrientationEvent11orientation(
+    QWindowSystemInterfacePrivate::ScreenOrientationEvent *self,
+    Qt::ScreenOrientation value) {
+  self->orientation = value;
+}

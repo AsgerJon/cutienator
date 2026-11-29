@@ -45,3 +45,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QPlaceIconPrivateD1Ev(QPlaceIconPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QPlaceIconPrivate::QPlaceIconPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceIconPrivate *ritual_ZN17QPlaceIconPrivateC1Ev() {
+  return new QPlaceIconPrivate();
+}
+
+//  QPlaceIconPrivate::QPlaceIconPrivate(const QPlaceIconPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceIconPrivate *ritual_ZN17QPlaceIconPrivateC1ERKS_(
+    const QPlaceIconPrivate *other) {
+  return new QPlaceIconPrivate(*other);
+}
+
+//  reads the data member QPlaceManager * QPlaceIconPrivate::manager
+extern "C" Q_DECL_EXPORT
+QPlaceManager *ritual_get_17QPlaceIconPrivate7manager(
+    QPlaceIconPrivate *self) {
+  return self->manager;
+}
+
+//  writes the data member QPlaceManager * QPlaceIconPrivate::manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPlaceIconPrivate7manager(
+    QPlaceIconPrivate *self,
+    QPlaceManager *value) {
+  self->manager = value;
+}
+
+//  reads the data member QVariantMap QPlaceIconPrivate::parameters
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_17QPlaceIconPrivate10parameters(
+    QPlaceIconPrivate *self) {
+  return &self->parameters;
+}
+
+//  writes the data member QVariantMap QPlaceIconPrivate::parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPlaceIconPrivate10parameters(
+    QPlaceIconPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->parameters = *value;
+}

@@ -80,6 +80,16 @@
     "ritual_own_ZN24QQuickPlatformFileDialog4showE6QFlagsIN2Qt10WindowTypeEENS1_14WindowModalityEP7QWindow": [
       "bool", "address", "int", "int", "address"
     ],
-    "ritual_own_ZN24QQuickPlatformFileDialog4hideEv": ["nothing", "address"]
+    "ritual_own_ZN24QQuickPlatformFileDialog4hideEv": ["nothing", "address"],
+    "ritual_get_24QQuickPlatformFileDialog8m_dialog": ["address", "address"],
+    "ritual_set_24QQuickPlatformFileDialog8m_dialog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickPlatformFileDialog19m_pendingNameFilter": [
+      "text", "address"
+    ],
+    "ritual_set_24QQuickPlatformFileDialog19m_pendingNameFilter": [
+      "nothing", "address", "text"
+    ]
   }
 }

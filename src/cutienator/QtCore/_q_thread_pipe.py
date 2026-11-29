@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -36,8 +39,9 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QThreadPipe that has a ritual and that Python can
-  call so far, 1 name in all: 'wakeUp'. It can be made from Python, in 1 way;
-  see '__init__'.
+  call so far, 1 name in all: 'wakeUp'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QThreadPipe that Python can
+  read are attributes, 1 in all: 'wakeUps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +54,7 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -91,6 +95,12 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QThreadPipe, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  wakeUps = Field()
 
   #  Virtual Variables
 
@@ -98,9 +108,35 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @wakeUps.GET
+  def _getWakeUps(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QThreadPipe::wakeUps' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QThreadPipe. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QThreadPipe::wakeUps
+    address = self.uglySide.call('ritual_get_11QThreadPipe7wakeUps')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wakeUps.SET
+  def _setWakeUps(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QThreadPipe::wakeUps'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('wakeUps', value, QAtomicInt)
+    #  writes the data member QAtomicInt QThreadPipe::wakeUps
+    self.uglySide.call(
+        'ritual_set_11QThreadPipe7wakeUps', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +145,17 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QThreadPipe:
+    """
+    Gives a new QThreadPipe made by Qt's copy constructor: a C++ QThreadPipe
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QThreadPipe(self)
+
+  def __deepcopy__(self, memo: dict) -> QThreadPipe:
+    """As '__copy__': C++ copies a QThreadPipe whole."""
+    return QThreadPipe(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +172,26 @@ class QThreadPipe(CuteMixin, metaclass=MetaCute):
     #  QThreadPipe::QThreadPipe()
     self._noteCreation(QThreadPipe, lambda: Rituals.call(
         'ritual_ZN11QThreadPipeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QThreadPipe) -> None:
+    """
+    Notes what was given, for Qt's 'QThreadPipe::QThreadPipe(const
+    QThreadPipe &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qthreadpipe.html#QThreadPipe
+
+    Parameters
+    ----------
+
+    other : QThreadPipe
+      Passed on as a value: Qt reads the C++ QThreadPipe, which stays
+      Python's own.
+    """
+    #  QThreadPipe::QThreadPipe(const QThreadPipe &other)
+    self._noteCreation(QThreadPipe, lambda: Rituals.call(
+        'ritual_ZN11QThreadPipeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

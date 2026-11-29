@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -50,36 +52,31 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlDirParser that has a ritual and that Python can
-  call so far, 18 names in all: 'clear', 'parse',
-  'disambiguateFileSelectors', 'hasError', 'setError', 'hasTypeNamespace',
-  'typeNamespace', 'setTypeNamespace', 'checkNonRelative',
+  call so far, 23 names in all: 'clear', 'parse',
+  'disambiguateFileSelectors', 'hasError', 'setError', 'errors',
+  'hasTypeNamespace', 'typeNamespace', 'setTypeNamespace',
+  'checkNonRelative', 'dependencies', 'imports', 'scripts', 'plugins',
   'designerSupported', 'isStaticModule', 'isSystemModule', 'typeInfos',
   'classNames', 'preferredPath', 'linkTarget', 'reportError',
-  'insertComponentOrScript'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'insertComponentOrScript'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QQmlDirParser that Python can read are
+  attributes, 13 in all: '_errors', '_typeNamespace', '_preferredPath',
+  '_dependencies', '_imports', '_scripts', '_plugins', '_designerSupported',
+  '_isStaticModule', '_isSystemModule', '_typeInfos', '_classNames',
+  '_linkTarget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<QQmlJS::DiagnosticMessage> QQmlDirParser::errors(const
-    QString &uri) const': gives a type Python has no way to take yet.
   - Qt's 'QMultiHash<QString, Component> QQmlDirParser::components() const':
     gives a type Python has no way to take yet.
-  - Qt's 'QList<Import> QQmlDirParser::dependencies() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QList<Import> QQmlDirParser::imports() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<Script> QQmlDirParser::scripts() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<Plugin> QQmlDirParser::plugins() const': gives a type Python
-    has no way to take yet.
   - Qt's 'QQmlDirParser::~QQmlDirParser()': the destructor: Python removes
     its C++ QQmlDirParser by it, and has no other use for it.
 
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 1 not a gap; 1 takes or gives a type
+  2 of the 29 functions Qt declares: 1 not a gap; 1 takes or gives a type
   that cannot be passed yet.
 
   What to expect
@@ -95,8 +92,7 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlDirParser back gives a copy the ritual made for
     Python, in a new cute QQmlDirParser.
   - Each name of Qt's QQmlDirParser that has no cute function yet,
-    'components', 'dependencies', 'errors', 'imports', 'plugins',
-    'scanQuotedWord', 'scripts', holds a function that raises
+    'components', 'scanQuotedWord', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -117,7 +113,10 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQmlDirParser::Component yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlDirParser::Component that Python can read are attributes, 5 in all:
+    'typeName', 'fileName', 'version', 'internal', 'singleton'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -168,6 +167,17 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDirParser::Component, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    typeName = Field()
+    fileName = Field()
+    version = Field()
+    internal = Field()
+    singleton = Field()
 
     #  Virtual Variables
 
@@ -175,9 +185,134 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @typeName.GET
+    def _getTypeName(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Component::typeName'.
+      """
+      #  reads the data member QString QQmlDirParser::Component::typeName
+      return self.uglySide.call(
+          'ritual_get_13QQmlDirParser9Component8typeName',
+      )
+
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Component::fileName'.
+      """
+      #  reads the data member QString QQmlDirParser::Component::fileName
+      return self.uglySide.call(
+          'ritual_get_13QQmlDirParser9Component8fileName',
+      )
+
+    @version.GET
+    def _getVersion(self) -> QTypeRevision:
+      """
+      Reads Qt's data member 'QTypeRevision
+      QQmlDirParser::Component::version' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QQmlDirParser::Component. It keeps this object alive while it is held.
+      """
+      #  reads the data member QTypeRevision
+      #      QQmlDirParser::Component::version
+      address = self.uglySide.call(
+          'ritual_get_13QQmlDirParser9Component7version',
+      )
+      from ..QtCore import QTypeRevision
+      return QTypeRevision._cuteInside(address, self)
+
+    @internal.GET
+    def _getInternal(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlDirParser::Component::internal'.
+      """
+      #  reads the data member bool QQmlDirParser::Component::internal
+      return self.uglySide.call(
+          'ritual_get_13QQmlDirParser9Component8internal',
+      )
+
+    @singleton.GET
+    def _getSingleton(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlDirParser::Component::singleton'.
+      """
+      #  reads the data member bool QQmlDirParser::Component::singleton
+      return self.uglySide.call(
+          'ritual_get_13QQmlDirParser9Component9singleton',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @typeName.SET
+    def _setTypeName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Component::typeName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('typeName', value, str)
+      #  writes the data member QString QQmlDirParser::Component::typeName
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser9Component8typeName', value,
+      )
+
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Component::fileName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString QQmlDirParser::Component::fileName
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser9Component8fileName', value,
+      )
+
+    @version.SET
+    def _setVersion(self, value: QTypeRevision) -> None:
+      """
+      Writes Qt's data member 'QTypeRevision
+      QQmlDirParser::Component::version'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QTypeRevision
+      if not isinstance(value, QTypeRevision):
+        raise TypeException('version', value, QTypeRevision)
+      #  writes the data member QTypeRevision
+      #      QQmlDirParser::Component::version
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser9Component7version',
+          self._valueOf(value),
+      )
+
+    @internal.SET
+    def _setInternal(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlDirParser::Component::internal'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('internal', value, bool)
+      #  writes the data member bool QQmlDirParser::Component::internal
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser9Component8internal', value,
+      )
+
+    @singleton.SET
+    def _setSingleton(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlDirParser::Component::singleton'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('singleton', value, bool)
+      #  writes the data member bool QQmlDirParser::Component::singleton
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser9Component9singleton', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +321,18 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Component:
+      """
+      Gives a new QQmlDirParser::Component made by Qt's copy constructor: a
+      C++ QQmlDirParser::Component of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlDirParser.Component(self)
+
+    def __deepcopy__(self, memo: dict) -> Component:
+      """As '__copy__': C++ copies a QQmlDirParser::Component whole."""
+      return QQmlDirParser.Component(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +389,29 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
           typeName, fileName, self._valueOf(version),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlDirParser.Component) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlDirParser::Component::Component(const QQmlDirParser::Component
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmldirparser-component.html#Component
+
+      Parameters
+      ----------
+
+      other : QQmlDirParser.Component
+        Passed on as a value: Qt reads the C++ QQmlDirParser::Component,
+        which stays Python's own.
+      """
+      #  QQmlDirParser::Component::Component(const QQmlDirParser::Component
+      #      &other)
+      self._noteCreation(QQmlDirParser.Component, lambda: Rituals.call(
+          'ritual_ZN13QQmlDirParser9ComponentC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,7 +446,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlDirParser::Import that has a ritual and that
     Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlDirParser::Import that Python can read are attributes, 3 in all:
+    'module', 'version', 'flags'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -344,6 +516,14 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDirParser::Import, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    module = Field()
+    version = Field()
+    flags = Field()
 
     #  Virtual Variables
 
@@ -351,9 +531,82 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @module.GET
+    def _getModule(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Import::module'.
+      """
+      #  reads the data member QString QQmlDirParser::Import::module
+      return self.uglySide.call('ritual_get_13QQmlDirParser6Import6module')
+
+    @version.GET
+    def _getVersion(self) -> QTypeRevision:
+      """
+      Reads Qt's data member 'QTypeRevision QQmlDirParser::Import::version'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlDirParser::Import. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QTypeRevision QQmlDirParser::Import::version
+      address = self.uglySide.call(
+          'ritual_get_13QQmlDirParser6Import7version',
+      )
+      from ..QtCore import QTypeRevision
+      return QTypeRevision._cuteInside(address, self)
+
+    @flags.GET
+    def _getFlags(self) -> Flags:
+      """
+      Reads Qt's data member 'QQmlDirParser::Import::Flags
+      QQmlDirParser::Import::flags'.
+      """
+      #  reads the data member Flags QQmlDirParser::Import::flags
+      return QQmlDirParser.Import.Flags(self.uglySide.call(
+          'ritual_get_13QQmlDirParser6Import5flags',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @module.SET
+    def _setModule(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Import::module'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('module', value, str)
+      #  writes the data member QString QQmlDirParser::Import::module
+      self.uglySide.call('ritual_set_13QQmlDirParser6Import6module', value)
+
+    @version.SET
+    def _setVersion(self, value: QTypeRevision) -> None:
+      """
+      Writes Qt's data member 'QTypeRevision QQmlDirParser::Import::version'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QTypeRevision
+      if not isinstance(value, QTypeRevision):
+        raise TypeException('version', value, QTypeRevision)
+      #  writes the data member QTypeRevision QQmlDirParser::Import::version
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser6Import7version', self._valueOf(value),
+      )
+
+    @flags.SET
+    def _setFlags(self, value: Flags) -> None:
+      """
+      Writes Qt's data member 'QQmlDirParser::Import::Flags
+      QQmlDirParser::Import::flags'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QQmlDirParser.Import.Flags):
+        raise TypeException('flags', value, QQmlDirParser.Import.Flags)
+      #  writes the data member Flags QQmlDirParser::Import::flags
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser6Import5flags', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,6 +615,18 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Import:
+      """
+      Gives a new QQmlDirParser::Import made by Qt's copy constructor: a C++
+      QQmlDirParser::Import of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlDirParser.Import(self)
+
+    def __deepcopy__(self, memo: dict) -> Import:
+      """As '__copy__': C++ copies a QQmlDirParser::Import whole."""
+      return QQmlDirParser.Import(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QQmlDirParser.Import) -> bool:
@@ -475,6 +740,26 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
           module, self._valueOf(version), flags.value,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlDirParser.Import) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlDirParser::Import::Import(const
+      QQmlDirParser::Import &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmldirparser-import.html#Import
+
+      Parameters
+      ----------
+
+      other : QQmlDirParser.Import
+        Passed on as a value: Qt reads the C++ QQmlDirParser::Import, which
+        stays Python's own.
+      """
+      #  QQmlDirParser::Import::Import(const QQmlDirParser::Import &other)
+      self._noteCreation(QQmlDirParser.Import, lambda: Rituals.call(
+          'ritual_ZN13QQmlDirParser6ImportC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,6 +780,20 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQmlDirParser::Import>': the list of QQmlDirParser::Import,
+  #  which 'QList[Import]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQmlDirParser::Import. Qt has a name of its own
+  #  for it.
+  QQmlDirImports = QList.createKind(
+      Import, 'value',
+      name='QQmlDirImports',
+      make='ritual_list_make_QQmlDirParser__Import',
+      add='ritual_list_add_QQmlDirParser__Import',
+      size='ritual_list_size_QQmlDirParser__Import',
+      at='ritual_list_at_QQmlDirParser__Import',
+      drop='ritual_list_drop_QQmlDirParser__Import',
+  )
+
   class Plugin(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlDirParser::Plugin: a plain Python object
@@ -508,7 +807,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQmlDirParser::Plugin yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlDirParser::Plugin that Python can read are attributes, 3 in all:
+    'name', 'path', 'optional'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -552,6 +853,14 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDirParser::Plugin, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    name = Field()
+    path = Field()
+    optional = Field()
 
     #  Virtual Variables
 
@@ -559,9 +868,66 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Plugin::name'.
+      """
+      #  reads the data member QString QQmlDirParser::Plugin::name
+      return self.uglySide.call('ritual_get_13QQmlDirParser6Plugin4name')
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Plugin::path'.
+      """
+      #  reads the data member QString QQmlDirParser::Plugin::path
+      return self.uglySide.call('ritual_get_13QQmlDirParser6Plugin4path')
+
+    @optional.GET
+    def _getOptional(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlDirParser::Plugin::optional'.
+      """
+      #  reads the data member bool QQmlDirParser::Plugin::optional
+      return self.uglySide.call('ritual_get_13QQmlDirParser6Plugin8optional')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Plugin::name'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QQmlDirParser::Plugin::name
+      self.uglySide.call('ritual_set_13QQmlDirParser6Plugin4name', value)
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Plugin::path'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString QQmlDirParser::Plugin::path
+      self.uglySide.call('ritual_set_13QQmlDirParser6Plugin4path', value)
+
+    @optional.SET
+    def _setOptional(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlDirParser::Plugin::optional'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('optional', value, bool)
+      #  writes the data member bool QQmlDirParser::Plugin::optional
+      self.uglySide.call('ritual_set_13QQmlDirParser6Plugin8optional', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -570,6 +936,18 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Plugin:
+      """
+      Gives a new QQmlDirParser::Plugin made by Qt's copy constructor: a C++
+      QQmlDirParser::Plugin of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlDirParser.Plugin(self)
+
+    def __deepcopy__(self, memo: dict) -> Plugin:
+      """As '__copy__': C++ copies a QQmlDirParser::Plugin whole."""
+      return QQmlDirParser.Plugin(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -616,6 +994,26 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
           name, path, optional,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlDirParser.Plugin) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlDirParser::Plugin::Plugin(const
+      QQmlDirParser::Plugin &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmldirparser-plugin.html#Plugin
+
+      Parameters
+      ----------
+
+      other : QQmlDirParser.Plugin
+        Passed on as a value: Qt reads the C++ QQmlDirParser::Plugin, which
+        stays Python's own.
+      """
+      #  QQmlDirParser::Plugin::Plugin(const QQmlDirParser::Plugin &other)
+      self._noteCreation(QQmlDirParser.Plugin, lambda: Rituals.call(
+          'ritual_ZN13QQmlDirParser6PluginC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -636,6 +1034,20 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQmlDirParser::Plugin>': the list of QQmlDirParser::Plugin,
+  #  which 'QList[Plugin]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQmlDirParser::Plugin. Qt has a name of its own
+  #  for it.
+  QQmlDirPlugins = QList.createKind(
+      Plugin, 'value',
+      name='QQmlDirPlugins',
+      make='ritual_list_make_QQmlDirParser__Plugin',
+      add='ritual_list_add_QQmlDirParser__Plugin',
+      size='ritual_list_size_QQmlDirParser__Plugin',
+      at='ritual_list_at_QQmlDirParser__Plugin',
+      drop='ritual_list_drop_QQmlDirParser__Plugin',
+  )
+
   class Script(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlDirParser::Script: a plain Python object
@@ -649,7 +1061,9 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QQmlDirParser::Script yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 3 ways; see '__init__'. The data members of Qt's
+    QQmlDirParser::Script that Python can read are attributes, 3 in all:
+    'nameSpace', 'fileName', 'version'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -699,6 +1113,14 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlDirParser::Script, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    nameSpace = Field()
+    fileName = Field()
+    version = Field()
 
     #  Virtual Variables
 
@@ -706,9 +1128,80 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @nameSpace.GET
+    def _getNameSpace(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Script::nameSpace'.
+      """
+      #  reads the data member QString QQmlDirParser::Script::nameSpace
+      return self.uglySide.call(
+          'ritual_get_13QQmlDirParser6Script9nameSpace',
+      )
+
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlDirParser::Script::fileName'.
+      """
+      #  reads the data member QString QQmlDirParser::Script::fileName
+      return self.uglySide.call('ritual_get_13QQmlDirParser6Script8fileName')
+
+    @version.GET
+    def _getVersion(self) -> QTypeRevision:
+      """
+      Reads Qt's data member 'QTypeRevision QQmlDirParser::Script::version'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlDirParser::Script. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QTypeRevision QQmlDirParser::Script::version
+      address = self.uglySide.call(
+          'ritual_get_13QQmlDirParser6Script7version',
+      )
+      from ..QtCore import QTypeRevision
+      return QTypeRevision._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @nameSpace.SET
+    def _setNameSpace(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Script::nameSpace'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('nameSpace', value, str)
+      #  writes the data member QString QQmlDirParser::Script::nameSpace
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser6Script9nameSpace', value,
+      )
+
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlDirParser::Script::fileName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString QQmlDirParser::Script::fileName
+      self.uglySide.call('ritual_set_13QQmlDirParser6Script8fileName', value)
+
+    @version.SET
+    def _setVersion(self, value: QTypeRevision) -> None:
+      """
+      Writes Qt's data member 'QTypeRevision QQmlDirParser::Script::version'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QTypeRevision
+      if not isinstance(value, QTypeRevision):
+        raise TypeException('version', value, QTypeRevision)
+      #  writes the data member QTypeRevision QQmlDirParser::Script::version
+      self.uglySide.call(
+          'ritual_set_13QQmlDirParser6Script7version', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -717,6 +1210,18 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Script:
+      """
+      Gives a new QQmlDirParser::Script made by Qt's copy constructor: a C++
+      QQmlDirParser::Script of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlDirParser.Script(self)
+
+    def __deepcopy__(self, memo: dict) -> Script:
+      """As '__copy__': C++ copies a QQmlDirParser::Script whole."""
+      return QQmlDirParser.Script(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,6 +1274,26 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
           nameSpace, fileName, self._valueOf(version),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlDirParser.Script) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlDirParser::Script::Script(const
+      QQmlDirParser::Script &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmldirparser-script.html#Script
+
+      Parameters
+      ----------
+
+      other : QQmlDirParser.Script
+        Passed on as a value: Qt reads the C++ QQmlDirParser::Script, which
+        stays Python's own.
+      """
+      #  QQmlDirParser::Script::Script(const QQmlDirParser::Script &other)
+      self._noteCreation(QQmlDirParser.Script, lambda: Rituals.call(
+          'ritual_ZN13QQmlDirParser6ScriptC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -788,6 +1313,20 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlDirParser::Script>': the list of QQmlDirParser::Script,
+  #  which 'QList[Script]' gives. It is made here, so that there is one as
+  #  soon as there can be a QQmlDirParser::Script. Qt has a name of its own
+  #  for it.
+  QQmlDirScripts = QList.createKind(
+      Script, 'value',
+      name='QQmlDirScripts',
+      make='ritual_list_make_QQmlDirParser__Script',
+      add='ritual_list_add_QQmlDirParser__Script',
+      size='ritual_list_size_QQmlDirParser__Script',
+      at='ritual_list_at_QQmlDirParser__Script',
+      drop='ritual_list_drop_QQmlDirParser__Script',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -845,12 +1384,163 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDirParser, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  _errors = Field()
+  _typeNamespace = Field()
+  _preferredPath = Field()
+  _dependencies = Field()
+  _imports = Field()
+  _scripts = Field()
+  _plugins = Field()
+  _designerSupported = Field()
+  _isStaticModule = Field()
+  _isSystemModule = Field()
+  _typeInfos = Field()
+  _classNames = Field()
+  _linkTarget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_errors.GET
+  def _getErrors(self) -> QList[QQmlJS.DiagnosticMessage]:
+    """
+    Reads Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+    QQmlDirParser::_errors' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlDirParser. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJS::DiagnosticMessage>
+    #      QQmlDirParser::_errors
+    address = self.uglySide.call('ritual_get_13QQmlDirParser7_errors')
+    return QList[QQmlJS.DiagnosticMessage]._cuteInside(address, self)
+
+  @_typeNamespace.GET
+  def _getTypeNamespace(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDirParser::_typeNamespace'.
+    """
+    #  reads the data member QString QQmlDirParser::_typeNamespace
+    return self.uglySide.call('ritual_get_13QQmlDirParser14_typeNamespace')
+
+  @_preferredPath.GET
+  def _getPreferredPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDirParser::_preferredPath'.
+    """
+    #  reads the data member QString QQmlDirParser::_preferredPath
+    return self.uglySide.call('ritual_get_13QQmlDirParser14_preferredPath')
+
+  @_dependencies.GET
+  def _getDependencies(self) -> QList[Import]:
+    """
+    Reads Qt's data member 'QList<QQmlDirParser::Import>
+    QQmlDirParser::_dependencies' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlDirParser.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Import> QQmlDirParser::_dependencies
+    address = self.uglySide.call('ritual_get_13QQmlDirParser13_dependencies')
+    return QList[QQmlDirParser.Import]._cuteInside(address, self)
+
+  @_imports.GET
+  def _getImports(self) -> QList[Import]:
+    """
+    Reads Qt's data member 'QList<QQmlDirParser::Import>
+    QQmlDirParser::_imports' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlDirParser. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Import> QQmlDirParser::_imports
+    address = self.uglySide.call('ritual_get_13QQmlDirParser8_imports')
+    return QList[QQmlDirParser.Import]._cuteInside(address, self)
+
+  @_scripts.GET
+  def _getScripts(self) -> QList[Script]:
+    """
+    Reads Qt's data member 'QList<QQmlDirParser::Script>
+    QQmlDirParser::_scripts' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlDirParser. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Script> QQmlDirParser::_scripts
+    address = self.uglySide.call('ritual_get_13QQmlDirParser8_scripts')
+    return QList[QQmlDirParser.Script]._cuteInside(address, self)
+
+  @_plugins.GET
+  def _getPlugins(self) -> QList[Plugin]:
+    """
+    Reads Qt's data member 'QList<QQmlDirParser::Plugin>
+    QQmlDirParser::_plugins' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlDirParser. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Plugin> QQmlDirParser::_plugins
+    address = self.uglySide.call('ritual_get_13QQmlDirParser8_plugins')
+    return QList[QQmlDirParser.Plugin]._cuteInside(address, self)
+
+  @_designerSupported.GET
+  def _getDesignerSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDirParser::_designerSupported'.
+    """
+    #  reads the data member bool QQmlDirParser::_designerSupported
+    return self.uglySide.call(
+        'ritual_get_13QQmlDirParser18_designerSupported',
+    )
+
+  @_isStaticModule.GET
+  def _getIsStaticModule(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDirParser::_isStaticModule'.
+    """
+    #  reads the data member bool QQmlDirParser::_isStaticModule
+    return self.uglySide.call('ritual_get_13QQmlDirParser15_isStaticModule')
+
+  @_isSystemModule.GET
+  def _getIsSystemModule(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlDirParser::_isSystemModule'.
+    """
+    #  reads the data member bool QQmlDirParser::_isSystemModule
+    return self.uglySide.call('ritual_get_13QQmlDirParser15_isSystemModule')
+
+  @_typeInfos.GET
+  def _getTypeInfos(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlDirParser::_typeInfos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlDirParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QQmlDirParser::_typeInfos
+    address = self.uglySide.call('ritual_get_13QQmlDirParser10_typeInfos')
+    return QStringList._cuteInside(address, self)
+
+  @_classNames.GET
+  def _getClassNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlDirParser::_classNames' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlDirParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QQmlDirParser::_classNames
+    address = self.uglySide.call('ritual_get_13QQmlDirParser11_classNames')
+    return QStringList._cuteInside(address, self)
+
+  @_linkTarget.GET
+  def _getLinkTarget(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDirParser::_linkTarget'.
+    """
+    #  reads the data member QString QQmlDirParser::_linkTarget
+    return self.uglySide.call('ritual_get_13QQmlDirParser11_linkTarget')
 
   def hasError(self) -> bool:
     """
@@ -860,6 +1550,33 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     """
     #  bool QQmlDirParser::hasError() const
     return self.uglySide.call('ritual_ZNK13QQmlDirParser8hasErrorEv')
+
+  @overload(str)
+  def errors(self, uri: str) -> QList[QQmlJS.DiagnosticMessage]:
+    """
+    Calls Qt's 'QList<QQmlJS::DiagnosticMessage> QQmlDirParser::errors(const
+    QString &uri) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#errors
+
+    Parameters
+    ----------
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList[QQmlJS.DiagnosticMessage]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlJS::DiagnosticMessage> QQmlDirParser::errors(const QString
+    #      &uri) const
+    address = self.uglySide.call(
+        'ritual_ZNK13QQmlDirParser6errorsERK7QString', uri,
+    )
+    return QList[QQmlJS.DiagnosticMessage]._cuteOwning(address)
 
   def hasTypeNamespace(self) -> bool:
     """
@@ -887,6 +1604,70 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
     """
     #  QString QQmlDirParser::typeNamespace() const
     return self.uglySide.call('ritual_ZNK13QQmlDirParser13typeNamespaceEv')
+
+  def dependencies(self) -> QList[Import]:
+    """
+    Calls Qt's 'QList<Import> QQmlDirParser::dependencies() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#dependencies
+
+    Returns
+    -------
+
+    QList[Import]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Import> QQmlDirParser::dependencies() const
+    address = self.uglySide.call('ritual_ZNK13QQmlDirParser12dependenciesEv')
+    return QList[QQmlDirParser.Import]._cuteOwning(address)
+
+  def imports(self) -> QList[Import]:
+    """
+    Calls Qt's 'QList<Import> QQmlDirParser::imports() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#imports
+
+    Returns
+    -------
+
+    QList[Import]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Import> QQmlDirParser::imports() const
+    address = self.uglySide.call('ritual_ZNK13QQmlDirParser7importsEv')
+    return QList[QQmlDirParser.Import]._cuteOwning(address)
+
+  def scripts(self) -> QList[Script]:
+    """
+    Calls Qt's 'QList<Script> QQmlDirParser::scripts() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#scripts
+
+    Returns
+    -------
+
+    QList[Script]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Script> QQmlDirParser::scripts() const
+    address = self.uglySide.call('ritual_ZNK13QQmlDirParser7scriptsEv')
+    return QList[QQmlDirParser.Script]._cuteOwning(address)
+
+  def plugins(self) -> QList[Plugin]:
+    """
+    Calls Qt's 'QList<Plugin> QQmlDirParser::plugins() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#plugins
+
+    Returns
+    -------
+
+    QList[Plugin]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Plugin> QQmlDirParser::plugins() const
+    address = self.uglySide.call('ritual_ZNK13QQmlDirParser7pluginsEv')
+    return QList[QQmlDirParser.Plugin]._cuteOwning(address)
 
   def designerSupported(self) -> bool:
     """
@@ -984,6 +1765,186 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_errors.SET
+  def _setErrors(self, value: QList[QQmlJS.DiagnosticMessage]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJS::DiagnosticMessage>
+    QQmlDirParser::_errors'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJS.DiagnosticMessage](value)
+    if not isinstance(value, QList[QQmlJS.DiagnosticMessage]):
+      raise TypeException('_errors', value, QList[QQmlJS.DiagnosticMessage])
+    #  writes the data member QList<QQmlJS::DiagnosticMessage>
+    #      QQmlDirParser::_errors
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser7_errors', self._valueOf(value),
+    )
+
+  @_typeNamespace.SET
+  def _setTypeNamespace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDirParser::_typeNamespace'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_typeNamespace', value, str)
+    #  writes the data member QString QQmlDirParser::_typeNamespace
+    self.uglySide.call('ritual_set_13QQmlDirParser14_typeNamespace', value)
+
+  @_preferredPath.SET
+  def _setPreferredPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDirParser::_preferredPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_preferredPath', value, str)
+    #  writes the data member QString QQmlDirParser::_preferredPath
+    self.uglySide.call('ritual_set_13QQmlDirParser14_preferredPath', value)
+
+  @_dependencies.SET
+  def _setDependencies(self, value: QList[Import]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDirParser::Import>
+    QQmlDirParser::_dependencies'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDirParser.Import](value)
+    if not isinstance(value, QList[QQmlDirParser.Import]):
+      raise TypeException(
+          '_dependencies', value, QList[QQmlDirParser.Import])
+    #  writes the data member QList<Import> QQmlDirParser::_dependencies
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser13_dependencies', self._valueOf(value),
+    )
+
+  @_imports.SET
+  def _setImports(self, value: QList[Import]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDirParser::Import>
+    QQmlDirParser::_imports'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDirParser.Import](value)
+    if not isinstance(value, QList[QQmlDirParser.Import]):
+      raise TypeException('_imports', value, QList[QQmlDirParser.Import])
+    #  writes the data member QList<Import> QQmlDirParser::_imports
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser8_imports', self._valueOf(value),
+    )
+
+  @_scripts.SET
+  def _setScripts(self, value: QList[Script]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDirParser::Script>
+    QQmlDirParser::_scripts'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDirParser.Script](value)
+    if not isinstance(value, QList[QQmlDirParser.Script]):
+      raise TypeException('_scripts', value, QList[QQmlDirParser.Script])
+    #  writes the data member QList<Script> QQmlDirParser::_scripts
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser8_scripts', self._valueOf(value),
+    )
+
+  @_plugins.SET
+  def _setPlugins(self, value: QList[Plugin]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDirParser::Plugin>
+    QQmlDirParser::_plugins'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDirParser.Plugin](value)
+    if not isinstance(value, QList[QQmlDirParser.Plugin]):
+      raise TypeException('_plugins', value, QList[QQmlDirParser.Plugin])
+    #  writes the data member QList<Plugin> QQmlDirParser::_plugins
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser8_plugins', self._valueOf(value),
+    )
+
+  @_designerSupported.SET
+  def _setDesignerSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDirParser::_designerSupported'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_designerSupported', value, bool)
+    #  writes the data member bool QQmlDirParser::_designerSupported
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser18_designerSupported', value,
+    )
+
+  @_isStaticModule.SET
+  def _setIsStaticModule(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDirParser::_isStaticModule'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_isStaticModule', value, bool)
+    #  writes the data member bool QQmlDirParser::_isStaticModule
+    self.uglySide.call('ritual_set_13QQmlDirParser15_isStaticModule', value)
+
+  @_isSystemModule.SET
+  def _setIsSystemModule(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlDirParser::_isSystemModule'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_isSystemModule', value, bool)
+    #  writes the data member bool QQmlDirParser::_isSystemModule
+    self.uglySide.call('ritual_set_13QQmlDirParser15_isSystemModule', value)
+
+  @_typeInfos.SET
+  def _setTypeInfos(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlDirParser::_typeInfos'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('_typeInfos', value, QStringList)
+    #  writes the data member QStringList QQmlDirParser::_typeInfos
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser10_typeInfos', self._valueOf(value),
+    )
+
+  @_classNames.SET
+  def _setClassNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlDirParser::_classNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('_classNames', value, QStringList)
+    #  writes the data member QStringList QQmlDirParser::_classNames
+    self.uglySide.call(
+        'ritual_set_13QQmlDirParser11_classNames', self._valueOf(value),
+    )
+
+  @_linkTarget.SET
+  def _setLinkTarget(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDirParser::_linkTarget'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_linkTarget', value, str)
+    #  writes the data member QString QQmlDirParser::_linkTarget
+    self.uglySide.call('ritual_set_13QQmlDirParser11_linkTarget', value)
+
   @overload(WAIT['QQmlJS.DiagnosticMessage'])
   def setError(self, e: QQmlJS.DiagnosticMessage) -> None:
     """
@@ -1032,9 +1993,53 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlDirParser:
+    """
+    Gives a new QQmlDirParser made by Qt's copy constructor: a C++
+    QQmlDirParser of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlDirParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlDirParser:
+    """As '__copy__': C++ copies a QQmlDirParser whole."""
+    return QQmlDirParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlDirParser::QQmlDirParser()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#QQmlDirParser
+    """
+    #  QQmlDirParser::QQmlDirParser()
+    self._noteCreation(QQmlDirParser, lambda: Rituals.call(
+        'ritual_ZN13QQmlDirParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlDirParser) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlDirParser::QQmlDirParser(const
+    QQmlDirParser &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmldirparser.html#QQmlDirParser
+
+    Parameters
+    ----------
+
+    other : QQmlDirParser
+      Passed on as a value: Qt reads the C++ QQmlDirParser, which stays
+      Python's own.
+    """
+    #  QQmlDirParser::QQmlDirParser(const QQmlDirParser &other)
+    self._noteCreation(QQmlDirParser, lambda: Rituals.call(
+        'ritual_ZN13QQmlDirParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1169,50 +2174,6 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         "const': gives a type Python has no way to take yet.")
 
   @staticmethod
-  def dependencies(*__, **_) -> Never:
-    """
-    Qt's 'QList<Import> QQmlDirParser::dependencies() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDirParser.dependencies' has no cute function yet. Qt's "
-        "'QList<Import> QQmlDirParser::dependencies() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def errors(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlJS::DiagnosticMessage> QQmlDirParser::errors(const
-    QString &uri) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDirParser.errors' has no cute function yet. Qt's "
-        "'QList<QQmlJS::DiagnosticMessage> QQmlDirParser::errors(const "
-        "QString &uri) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def imports(*__, **_) -> Never:
-    """
-    Qt's 'QList<Import> QQmlDirParser::imports() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDirParser.imports' has no cute function yet. Qt's "
-        "'QList<Import> QQmlDirParser::imports() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def plugins(*__, **_) -> Never:
-    """
-    Qt's 'QList<Plugin> QQmlDirParser::plugins() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDirParser.plugins' has no cute function yet. Qt's "
-        "'QList<Plugin> QQmlDirParser::plugins() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def scanQuotedWord(*__, **_) -> Never:
     """
     Qt's 'QString QQmlDirParser::scanQuotedWord(const QChar *&ch, quint16
@@ -1224,14 +2185,3 @@ class QQmlDirParser(CuteMixin, metaclass=MetaCute):
         "'QString QQmlDirParser::scanQuotedWord(const QChar *&ch, quint16 "
         "lineNumber, quint16 columnNumber)': takes or gives a type that "
         "cannot be passed yet: const QChar *&.")
-
-  @staticmethod
-  def scripts(*__, **_) -> Never:
-    """
-    Qt's 'QList<Script> QQmlDirParser::scripts() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlDirParser.scripts' has no cute function yet. Qt's "
-        "'QList<Script> QQmlDirParser::scripts() const': gives a type "
-        "Python has no way to take yet.")

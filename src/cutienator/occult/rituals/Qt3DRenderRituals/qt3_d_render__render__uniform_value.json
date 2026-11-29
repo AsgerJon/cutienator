@@ -82,6 +82,27 @@
     ],
     "ritual_ZN10Qt3DRender6Render12UniformValue4dataIjEEPT_v": [
       "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12UniformValueC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12UniformValue11m_valueType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12UniformValue11m_valueType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12UniformValue12m_storedType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12UniformValue12m_storedType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render12UniformValue17m_elementByteSize": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12UniformValue17m_elementByteSize": [
+      "nothing", "address", "int"
     ]
   }
 }

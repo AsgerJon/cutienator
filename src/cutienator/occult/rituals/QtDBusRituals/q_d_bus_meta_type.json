@@ -22,6 +22,8 @@
     "ritual_ZN13QDBusMetaType15typeToSignatureE9QMetaType": [
       "chars", "address"
     ],
-    "ritual_ZN13QDBusMetaTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN13QDBusMetaTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN13QDBusMetaTypeC1Ev": ["address"],
+    "ritual_ZN13QDBusMetaTypeC1ERKS_": ["address", "address"]
   }
 }

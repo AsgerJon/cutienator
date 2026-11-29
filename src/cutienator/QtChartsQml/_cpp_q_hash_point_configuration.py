@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CppQHashPointConfiguration(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class CppQHashPointConfiguration(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CppQHashPointConfiguration yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's CppQHashPointConfiguration yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +54,7 @@ class CppQHashPointConfiguration(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -107,9 +111,59 @@ class CppQHashPointConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppQHashPointConfiguration:
+    """
+    Gives a new CppQHashPointConfiguration made by Qt's copy constructor: a
+    C++ CppQHashPointConfiguration of its own, which Python owns, holding
+    what this one holds.
+    """
+    return CppQHashPointConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> CppQHashPointConfiguration:
+    """As '__copy__': C++ copies a CppQHashPointConfiguration whole."""
+    return CppQHashPointConfiguration(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQHashPointConfiguration::CppQHashPointConfiguration()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqhashpointconfiguration.html
+    """
+    #  CppQHashPointConfiguration::CppQHashPointConfiguration()
+    self._noteCreation(CppQHashPointConfiguration, lambda: Rituals.call(
+        'ritual_ZN26CppQHashPointConfigurationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppQHashPointConfiguration) -> None:
+    """
+    Notes what was given, for Qt's
+    'CppQHashPointConfiguration::CppQHashPointConfiguration(const
+    CppQHashPointConfiguration &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/cppqhashpointconfiguration.html
+
+    Parameters
+    ----------
+
+    other : CppQHashPointConfiguration
+      Passed on as a value: Qt reads the C++ CppQHashPointConfiguration,
+      which stays Python's own.
+    """
+    #  CppQHashPointConfiguration::CppQHashPointConfiguration(const
+    #      CppQHashPointConfiguration &other)
+    self._noteCreation(CppQHashPointConfiguration, lambda: Rituals.call(
+        'ritual_ZN26CppQHashPointConfigurationC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

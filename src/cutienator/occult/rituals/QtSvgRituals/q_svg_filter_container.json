@@ -36,6 +36,26 @@
     "ritual_take_QSvgFilterContainer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QSvgFilterContainer4typeEv": ["int", "address"]
+    "ritual_own_ZNK19QSvgFilterContainer4typeEv": ["int", "address"],
+    "ritual_get_19QSvgFilterContainer6m_rect": ["address", "address"],
+    "ritual_set_19QSvgFilterContainer6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSvgFilterContainer13m_filterUnits": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSvgFilterContainer13m_filterUnits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSvgFilterContainer16m_primitiveUnits": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSvgFilterContainer16m_primitiveUnits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSvgFilterContainer11m_supported": ["bool", "address"],
+    "ritual_set_19QSvgFilterContainer11m_supported": [
+      "nothing", "address", "bool"
+    ]
   }
 }

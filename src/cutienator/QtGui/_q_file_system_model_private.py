@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractItemModelPrivate, QStringList
+from ..QtCore import Qt, QAbstractItemModelPrivate, QDir, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -59,7 +61,11 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   'myComputer', 'delayedSort', 'icon', 'name', 'displayName', 'filePath',
   'size', 'type', 'time', 'directoryChanged', 'performDelayedSort',
   'resolvedName', 'rebuildNameFilterRegexps'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QFileSystemModelPrivate
+  that Python can read are attributes, 11 in all: 'rootDir', 'nameFilters',
+  'toFetch', 'filters', 'sortColumn', 'sortOrder', 'forceSort', 'readOnly',
+  'setRootPath', 'nameFilterDisables', 'disableRecursiveSort'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,9 +111,10 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     What exists
     -----------
 
-    No function of Qt's QFileSystemModelPrivate::Fetching yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QFileSystemModelPrivate::Fetching yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFileSystemModelPrivate::Fetching that Python can read are attributes, 2
+    in all: 'dir', 'file'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -115,6 +122,10 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     - Qt's 'QFileSystemModelPrivate::Fetching::~Fetching()': the destructor:
       Python removes its C++ QFileSystemModelPrivate::Fetching by it, and has
       no other use for it.
+    - Qt's 'reads the data member const QFileSystemNode *
+      QFileSystemModelPrivate::Fetching::node': gives
+      'QFileSystemModelPrivate::QFileSystemNode', which stands beside this
+      class inside 'QFileSystemModelPrivate' and cannot be named from here.
 
     What to expect
     --------------
@@ -153,6 +164,14 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFileSystemModelPrivate::Fetching, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    dir = Field()
+    file = Field()
 
     #  Virtual Variables
 
@@ -160,9 +179,62 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @dir.GET
+    def _getDir(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFileSystemModelPrivate::Fetching::dir'.
+      """
+      #  reads the data member QString QFileSystemModelPrivate::Fetching::dir
+      return self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate8Fetching3dir',
+      )
+
+    @file.GET
+    def _getFile(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFileSystemModelPrivate::Fetching::file'.
+      """
+      #  reads the data member QString
+      #      QFileSystemModelPrivate::Fetching::file
+      return self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate8Fetching4file',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @dir.SET
+    def _setDir(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFileSystemModelPrivate::Fetching::dir'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('dir', value, str)
+      #  writes the data member QString
+      #      QFileSystemModelPrivate::Fetching::dir
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate8Fetching3dir', value,
+      )
+
+    @file.SET
+    def _setFile(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFileSystemModelPrivate::Fetching::file'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('file', value, str)
+      #  writes the data member QString
+      #      QFileSystemModelPrivate::Fetching::file
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate8Fetching4file', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,9 +244,63 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Fetching:
+      """
+      Gives a new QFileSystemModelPrivate::Fetching made by Qt's copy
+      constructor: a C++ QFileSystemModelPrivate::Fetching of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QFileSystemModelPrivate.Fetching(self)
+
+    def __deepcopy__(self, memo: dict) -> Fetching:
+      """As '__copy__': C++ copies a QFileSystemModelPrivate::Fetching whole."""
+      return QFileSystemModelPrivate.Fetching(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemModelPrivate::Fetching::Fetching()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemmodelprivate-fetching.html#Fetching
+      """
+      #  QFileSystemModelPrivate::Fetching::Fetching()
+      self._noteCreation(
+          QFileSystemModelPrivate.Fetching, lambda: Rituals.call(
+              'ritual_ZN23QFileSystemModelPrivate8FetchingC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFileSystemModelPrivate.Fetching) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFileSystemModelPrivate::Fetching::Fetching(const
+      QFileSystemModelPrivate::Fetching &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfilesystemmodelprivate-fetching.html#Fetching
+
+      Parameters
+      ----------
+
+      other : QFileSystemModelPrivate.Fetching
+        Passed on as a value: Qt reads the C++
+        QFileSystemModelPrivate::Fetching, which stays Python's own.
+      """
+      #  QFileSystemModelPrivate::Fetching::Fetching(const
+      #      QFileSystemModelPrivate::Fetching &other)
+      self._noteCreation(
+          QFileSystemModelPrivate.Fetching, lambda: Rituals.call(
+              'ritual_ZN23QFileSystemModelPrivate8FetchingC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +322,19 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QFileSystemModelPrivate::Fetching>': the list of
+  #  QFileSystemModelPrivate::Fetching, which 'QList[Fetching]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QFileSystemModelPrivate::Fetching.
+  QList.createKind(
+      Fetching, 'value',
+      make='ritual_list_make_QFileSystemModelPrivate__Fetching',
+      add='ritual_list_add_QFileSystemModelPrivate__Fetching',
+      size='ritual_list_size_QFileSystemModelPrivate__Fetching',
+      at='ritual_list_at_QFileSystemModelPrivate__Fetching',
+      drop='ritual_list_drop_QFileSystemModelPrivate__Fetching',
+  )
+
   class QFileSystemNode(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QFileSystemModelPrivate::QFileSystemNode: a plain
@@ -212,7 +351,11 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     'caseSensitive', 'icon', '__lt__', '__gt__', '__ne__', '__eq__',
     'hasInformation', 'populate', 'visibleLocation', 'updateIcon',
     'retranslateStrings'. It can be made from Python, in 1 way; see
-    '__init__'.
+    '__init__'. The data members of Qt's
+    QFileSystemModelPrivate::QFileSystemNode that Python can read are
+    attributes, 7 in all: 'fileName', 'visibleChildren', 'info', 'parent',
+    'dirtyChildrenIndex', 'populatedChildren', 'isVisible'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -270,12 +413,121 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFileSystemModelPrivate::QFileSystemNode,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    fileName = Field()
+    visibleChildren = Field()
+    info = Field()
+    parent = Field()
+    dirtyChildrenIndex = Field()
+    populatedChildren = Field()
+    isVisible = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fileName.GET
+    def _getFileName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFileSystemModelPrivate::QFileSystemNode::fileName'.
+      """
+      #  reads the data member QString
+      #      QFileSystemModelPrivate::QFileSystemNode::fileName
+      return self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode8fileName',
+      )
+
+    @visibleChildren.GET
+    def _getVisibleChildren(self) -> QStringList:
+      """
+      Reads Qt's data member 'QList<QString>
+      QFileSystemModelPrivate::QFileSystemNode::visibleChildren' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QFileSystemModelPrivate::QFileSystemNode. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QString>
+      #      QFileSystemModelPrivate::QFileSystemNode::visibleChildren
+      address = self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode15visibleCh'
+          'ildren',
+      )
+      return QStringList._cuteInside(address, self)
+
+    @info.GET
+    def _getInfo(self) -> Optional[QExtendedInformation]:
+      """
+      Reads Qt's data member 'QExtendedInformation *
+      QFileSystemModelPrivate::QFileSystemNode::info'.
+      """
+      #  reads the data member QExtendedInformation *
+      #      QFileSystemModelPrivate::QFileSystemNode::info
+      address = self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode4info',
+      )
+      from . import QExtendedInformation
+      return QExtendedInformation._cuteAt(address)
+
+    @parent.GET
+    def _getParent(
+        self,
+    ) -> Optional[QFileSystemModelPrivate.QFileSystemNode]:
+      """
+      Reads Qt's data member 'QFileSystemModelPrivate::QFileSystemNode *
+      QFileSystemModelPrivate::QFileSystemNode::parent'.
+      """
+      #  reads the data member QFileSystemNode *
+      #      QFileSystemModelPrivate::QFileSystemNode::parent
+      address = self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode6parent',
+      )
+      return QFileSystemModelPrivate.QFileSystemNode._cuteAt(address)
+
+    @dirtyChildrenIndex.GET
+    def _getDirtyChildrenIndex(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QFileSystemModelPrivate::QFileSystemNode::dirtyChildrenIndex'.
+      """
+      #  reads the data member int
+      #      QFileSystemModelPrivate::QFileSystemNode::dirtyChildrenIndex
+      return self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode18dirtyChil'
+          'drenIndex',
+      )
+
+    @populatedChildren.GET
+    def _getPopulatedChildren(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QFileSystemModelPrivate::QFileSystemNode::populatedChildren'.
+      """
+      #  reads the data member bool
+      #      QFileSystemModelPrivate::QFileSystemNode::populatedChildren
+      return self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode17populated'
+          'Children',
+      )
+
+    @isVisible.GET
+    def _getIsVisible(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QFileSystemModelPrivate::QFileSystemNode::isVisible'.
+      """
+      #  reads the data member bool
+      #      QFileSystemModelPrivate::QFileSystemNode::isVisible
+      return self.uglySide.call(
+          'ritual_get_23QFileSystemModelPrivate15QFileSystemNode9isVisible',
+      )
 
     def size(self) -> int:
       """
@@ -535,6 +787,128 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @fileName.SET
+    def _setFileName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFileSystemModelPrivate::QFileSystemNode::fileName'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('fileName', value, str)
+      #  writes the data member QString
+      #      QFileSystemModelPrivate::QFileSystemNode::fileName
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode8fileName',
+          value,
+      )
+
+    @visibleChildren.SET
+    def _setVisibleChildren(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QList<QString>
+      QFileSystemModelPrivate::QFileSystemNode::visibleChildren'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('visibleChildren', value, QStringList)
+      #  writes the data member QList<QString>
+      #      QFileSystemModelPrivate::QFileSystemNode::visibleChildren
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode15visibleCh'
+          'ildren',
+          self._valueOf(value),
+      )
+
+    @info.SET
+    def _setInfo(self, value: QExtendedInformation) -> None:
+      """
+      Writes Qt's data member 'QExtendedInformation *
+      QFileSystemModelPrivate::QFileSystemNode::info'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QExtendedInformation
+      if not isinstance(value, (QExtendedInformation, NoneType)):
+        raise TypeException('info', value, QExtendedInformation, NoneType)
+      #  writes the data member QExtendedInformation *
+      #      QFileSystemModelPrivate::QFileSystemNode::info
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode4info',
+          self._addressOf(value),
+      )
+
+    @parent.SET
+    def _setParent(
+        self,
+        value: QFileSystemModelPrivate.QFileSystemNode,
+    ) -> None:
+      """
+      Writes Qt's data member 'QFileSystemModelPrivate::QFileSystemNode *
+      QFileSystemModelPrivate::QFileSystemNode::parent'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QFileSystemModelPrivate.QFileSystemNode, NoneType)):
+        raise TypeException(
+            'parent', value, QFileSystemModelPrivate.QFileSystemNode, NoneType)
+      #  writes the data member QFileSystemNode *
+      #      QFileSystemModelPrivate::QFileSystemNode::parent
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode6parent',
+          self._addressOf(value),
+      )
+
+    @dirtyChildrenIndex.SET
+    def _setDirtyChildrenIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QFileSystemModelPrivate::QFileSystemNode::dirtyChildrenIndex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('dirtyChildrenIndex', value, int)
+      #  writes the data member int
+      #      QFileSystemModelPrivate::QFileSystemNode::dirtyChildrenIndex
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode18dirtyChil'
+          'drenIndex',
+          value,
+      )
+
+    @populatedChildren.SET
+    def _setPopulatedChildren(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QFileSystemModelPrivate::QFileSystemNode::populatedChildren'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('populatedChildren', value, bool)
+      #  writes the data member bool
+      #      QFileSystemModelPrivate::QFileSystemNode::populatedChildren
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode17populated'
+          'Children',
+          value,
+      )
+
+    @isVisible.SET
+    def _setIsVisible(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QFileSystemModelPrivate::QFileSystemNode::isVisible'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isVisible', value, bool)
+      #  writes the data member bool
+      #      QFileSystemModelPrivate::QFileSystemNode::isVisible
+      self.uglySide.call(
+          'ritual_set_23QFileSystemModelPrivate15QFileSystemNode9isVisible',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -954,12 +1328,154 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileSystemModelPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rootDir = Field()
+  nameFilters = Field()
+  toFetch = Field()
+  filters = Field()
+  sortColumn = Field()
+  sortOrder = Field()
+  forceSort = Field()
+  readOnly = Field()
+  setRootPath = Field()
+  nameFilterDisables = Field()
+  disableRecursiveSort = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rootDir.GET
+  def _getRootDir(self) -> QDir:
+    """
+    Reads Qt's data member 'QDir QFileSystemModelPrivate::rootDir' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QFileSystemModelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QDir QFileSystemModelPrivate::rootDir
+    address = self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate7rootDir',
+    )
+    return QDir._cuteInside(address, self)
+
+  @nameFilters.GET
+  def _getNameFilters(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFileSystemModelPrivate::nameFilters'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QFileSystemModelPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QFileSystemModelPrivate::nameFilters
+    address = self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate11nameFilters',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @toFetch.GET
+  def _getToFetch(self) -> QList[Fetching]:
+    """
+    Reads Qt's data member 'QList<QFileSystemModelPrivate::Fetching>
+    QFileSystemModelPrivate::toFetch' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QFileSystemModelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Fetching> QFileSystemModelPrivate::toFetch
+    address = self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate7toFetch',
+    )
+    return QList[QFileSystemModelPrivate.Fetching]._cuteInside(address, self)
+
+  @filters.GET
+  def _getFilters(self) -> QDir.Filters:
+    """
+    Reads Qt's data member 'QDir::Filters QFileSystemModelPrivate::filters'.
+    """
+    #  reads the data member QDir::Filters QFileSystemModelPrivate::filters
+    return QDir.Filters(self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate7filters',
+    ))
+
+  @sortColumn.GET
+  def _getSortColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QFileSystemModelPrivate::sortColumn'.
+    """
+    #  reads the data member int QFileSystemModelPrivate::sortColumn
+    return self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate10sortColumn',
+    )
+
+  @sortOrder.GET
+  def _getSortOrder(self) -> Qt.SortOrder:
+    """
+    Reads Qt's data member 'Qt::SortOrder
+    QFileSystemModelPrivate::sortOrder'.
+    """
+    #  reads the data member Qt::SortOrder QFileSystemModelPrivate::sortOrder
+    return Qt.SortOrder(self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate9sortOrder',
+    ))
+
+  @forceSort.GET
+  def _getForceSort(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileSystemModelPrivate::forceSort'.
+    """
+    #  reads the data member bool QFileSystemModelPrivate::forceSort
+    return self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate9forceSort',
+    )
+
+  @readOnly.GET
+  def _getReadOnly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileSystemModelPrivate::readOnly'.
+    """
+    #  reads the data member bool QFileSystemModelPrivate::readOnly
+    return self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate8readOnly',
+    )
+
+  @setRootPath.GET
+  def _getSetRootPath(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFileSystemModelPrivate::setRootPath'.
+    """
+    #  reads the data member bool QFileSystemModelPrivate::setRootPath
+    return self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate11setRootPath',
+    )
+
+  @nameFilterDisables.GET
+  def _getNameFilterDisables(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QFileSystemModelPrivate::nameFilterDisables'.
+    """
+    #  reads the data member bool QFileSystemModelPrivate::nameFilterDisables
+    return self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate18nameFilterDisables',
+    )
+
+  @disableRecursiveSort.GET
+  def _getDisableRecursiveSort(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QFileSystemModelPrivate::disableRecursiveSort'.
+    """
+    #  reads the data member bool
+    #      QFileSystemModelPrivate::disableRecursiveSort
+    return self.uglySide.call(
+        'ritual_get_23QFileSystemModelPrivate20disableRecursiveSort',
+    )
 
   @overload(QFileSystemNode, QModelIndex)
   @overload(NoneType, QModelIndex)
@@ -1361,6 +1877,165 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rootDir.SET
+  def _setRootDir(self, value: QDir) -> None:
+    """
+    Writes Qt's data member 'QDir QFileSystemModelPrivate::rootDir'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDir):
+      raise TypeException('rootDir', value, QDir)
+    #  writes the data member QDir QFileSystemModelPrivate::rootDir
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate7rootDir', self._valueOf(value),
+    )
+
+  @nameFilters.SET
+  def _setNameFilters(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QFileSystemModelPrivate::nameFilters'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('nameFilters', value, QStringList)
+    #  writes the data member QStringList
+    #      QFileSystemModelPrivate::nameFilters
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate11nameFilters',
+        self._valueOf(value),
+    )
+
+  @toFetch.SET
+  def _setToFetch(self, value: QList[Fetching]) -> None:
+    """
+    Writes Qt's data member 'QList<QFileSystemModelPrivate::Fetching>
+    QFileSystemModelPrivate::toFetch'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QFileSystemModelPrivate.Fetching](value)
+    if not isinstance(value, QList[QFileSystemModelPrivate.Fetching]):
+      raise TypeException(
+          'toFetch', value, QList[QFileSystemModelPrivate.Fetching])
+    #  writes the data member QList<Fetching>
+    #      QFileSystemModelPrivate::toFetch
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate7toFetch', self._valueOf(value),
+    )
+
+  @filters.SET
+  def _setFilters(self, value: QDir.Filters) -> None:
+    """
+    Writes Qt's data member 'QDir::Filters QFileSystemModelPrivate::filters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDir.Filters):
+      raise TypeException('filters', value, QDir.Filters)
+    #  writes the data member QDir::Filters QFileSystemModelPrivate::filters
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate7filters', value.value,
+    )
+
+  @sortColumn.SET
+  def _setSortColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFileSystemModelPrivate::sortColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sortColumn', value, int)
+    #  writes the data member int QFileSystemModelPrivate::sortColumn
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate10sortColumn', value,
+    )
+
+  @sortOrder.SET
+  def _setSortOrder(self, value: Qt.SortOrder) -> None:
+    """
+    Writes Qt's data member 'Qt::SortOrder
+    QFileSystemModelPrivate::sortOrder'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SortOrder):
+      raise TypeException('sortOrder', value, Qt.SortOrder)
+    #  writes the data member Qt::SortOrder
+    #      QFileSystemModelPrivate::sortOrder
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate9sortOrder', value.value,
+    )
+
+  @forceSort.SET
+  def _setForceSort(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileSystemModelPrivate::forceSort'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('forceSort', value, bool)
+    #  writes the data member bool QFileSystemModelPrivate::forceSort
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate9forceSort', value,
+    )
+
+  @readOnly.SET
+  def _setReadOnly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileSystemModelPrivate::readOnly'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('readOnly', value, bool)
+    #  writes the data member bool QFileSystemModelPrivate::readOnly
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate8readOnly', value,
+    )
+
+  @setRootPath.SET
+  def _setSetRootPath(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFileSystemModelPrivate::setRootPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('setRootPath', value, bool)
+    #  writes the data member bool QFileSystemModelPrivate::setRootPath
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate11setRootPath', value,
+    )
+
+  @nameFilterDisables.SET
+  def _setNameFilterDisables(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QFileSystemModelPrivate::nameFilterDisables'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('nameFilterDisables', value, bool)
+    #  writes the data member bool
+    #      QFileSystemModelPrivate::nameFilterDisables
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate18nameFilterDisables', value,
+    )
+
+  @disableRecursiveSort.SET
+  def _setDisableRecursiveSort(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QFileSystemModelPrivate::disableRecursiveSort'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('disableRecursiveSort', value, bool)
+    #  writes the data member bool
+    #      QFileSystemModelPrivate::disableRecursiveSort
+    self.uglySide.call(
+        'ritual_set_23QFileSystemModelPrivate20disableRecursiveSort', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

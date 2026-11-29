@@ -52,6 +52,33 @@
     ],
     "ritual_take_qdesigner_internal_SignalSlotDialog": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal16SignalSlotDialog11m_focusMode": [
+      "int", "address"
+    ],
+    "ritual_get_18qdesigner_internal16SignalSlotDialog4m_ui": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16SignalSlotDialog4m_ui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16SignalSlotDialog11m_dialogGui": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16SignalSlotDialog11m_dialogGui": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16SignalSlotDialog11m_slotPanel": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16SignalSlotDialog11m_slotPanel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16SignalSlotDialog13m_signalPanel": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16SignalSlotDialog13m_signalPanel": [
+      "nothing", "address", "address"
     ]
   }
 }

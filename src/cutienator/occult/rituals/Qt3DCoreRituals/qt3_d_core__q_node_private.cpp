@@ -315,3 +315,162 @@ void ritual_own_ZN8Qt3DCore12QNodePrivate6updateEv(
     Qt3DCore::QNodePrivate *self) {
   self->Qt3DCore::QNodePrivate::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QChangeArbiter *
+//      Qt3DCore::QNodePrivate::m_changeArbiter
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QChangeArbiter *ritual_get_8Qt3DCore12QNodePrivate15m_changeArbiter(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_changeArbiter;
+}
+
+//  writes the data member QChangeArbiter *
+//      Qt3DCore::QNodePrivate::m_changeArbiter
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate15m_changeArbiter(
+    Qt3DCore::QNodePrivate *self,
+    Qt3DCore::QChangeArbiter *value) {
+  self->m_changeArbiter = value;
+}
+
+//  reads the data member QMetaObject * Qt3DCore::QNodePrivate::m_typeInfo
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_get_8Qt3DCore12QNodePrivate10m_typeInfo(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_typeInfo;
+}
+
+//  writes the data member QMetaObject * Qt3DCore::QNodePrivate::m_typeInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate10m_typeInfo(
+    Qt3DCore::QNodePrivate *self,
+    QMetaObject *value) {
+  self->m_typeInfo = value;
+}
+
+//  reads the data member QScene * Qt3DCore::QNodePrivate::m_scene
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QScene *ritual_get_8Qt3DCore12QNodePrivate7m_scene(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QScene * Qt3DCore::QNodePrivate::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate7m_scene(
+    Qt3DCore::QNodePrivate *self,
+    Qt3DCore::QScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QNodeId Qt3DCore::QNodePrivate::m_id
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_8Qt3DCore12QNodePrivate4m_id(
+    Qt3DCore::QNodePrivate *self) {
+  return &self->m_id;
+}
+
+//  writes the data member QNodeId Qt3DCore::QNodePrivate::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate4m_id(
+    Qt3DCore::QNodePrivate *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_id = *value;
+}
+
+//  reads the data member QNodeId Qt3DCore::QNodePrivate::m_parentId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_8Qt3DCore12QNodePrivate10m_parentId(
+    Qt3DCore::QNodePrivate *self) {
+  return &self->m_parentId;
+}
+
+//  writes the data member QNodeId Qt3DCore::QNodePrivate::m_parentId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate10m_parentId(
+    Qt3DCore::QNodePrivate *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_parentId = *value;
+}
+
+//  reads the data member bool Qt3DCore::QNodePrivate::m_blockNotifications
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore12QNodePrivate20m_blockNotifications(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_blockNotifications;
+}
+
+//  writes the data member bool Qt3DCore::QNodePrivate::m_blockNotifications
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate20m_blockNotifications(
+    Qt3DCore::QNodePrivate *self,
+    bool value) {
+  self->m_blockNotifications = value;
+}
+
+//  reads the data member bool Qt3DCore::QNodePrivate::m_hasBackendNode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore12QNodePrivate16m_hasBackendNode(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_hasBackendNode;
+}
+
+//  writes the data member bool Qt3DCore::QNodePrivate::m_hasBackendNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate16m_hasBackendNode(
+    Qt3DCore::QNodePrivate *self,
+    bool value) {
+  self->m_hasBackendNode = value;
+}
+
+//  reads the data member bool Qt3DCore::QNodePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore12QNodePrivate9m_enabled(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool Qt3DCore::QNodePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate9m_enabled(
+    Qt3DCore::QNodePrivate *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool Qt3DCore::QNodePrivate::m_notifiedParent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore12QNodePrivate16m_notifiedParent(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_notifiedParent;
+}
+
+//  writes the data member bool Qt3DCore::QNodePrivate::m_notifiedParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate16m_notifiedParent(
+    Qt3DCore::QNodePrivate *self,
+    bool value) {
+  self->m_notifiedParent = value;
+}
+
+//  reads the data member bool Qt3DCore::QNodePrivate::m_propertyChangesSetup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore12QNodePrivate22m_propertyChangesSetup(
+    Qt3DCore::QNodePrivate *self) {
+  return self->m_propertyChangesSetup;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QNodePrivate::m_propertyChangesSetup
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QNodePrivate22m_propertyChangesSetup(
+    Qt3DCore::QNodePrivate *self,
+    bool value) {
+  self->m_propertyChangesSetup = value;
+}

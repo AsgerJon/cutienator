@@ -145,6 +145,7 @@
     "ritual_ZNK24QQuickMatrix4x4ValueType11fuzzyEqualsERK10QMatrix4x4": [
       "bool", "address", "address"
     ],
-    "ritual_ZN24QQuickMatrix4x4ValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQuickMatrix4x4ValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_": ["address", "address"]
   }
 }

@@ -58,3 +58,21 @@ void ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryD1Ev(
     Qt3DRender::QuickScene2DNodeFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QuickScene2DNodeFactory *ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1Ev() {
+  return new Qt3DRender::QuickScene2DNodeFactory();
+}
+
+//  Qt3DRender::QuickScene2DNodeFactory::QuickScene2DNodeFactory(const
+//      Qt3DRender::QuickScene2DNodeFactory &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QuickScene2DNodeFactory *ritual_ZN10Qt3DRender23QuickScene2DNodeFactoryC1ERKS0_(
+    const Qt3DRender::QuickScene2DNodeFactory *other) {
+  return new Qt3DRender::QuickScene2DNodeFactory(*other);
+}

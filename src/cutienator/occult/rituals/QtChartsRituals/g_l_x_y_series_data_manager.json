@@ -54,6 +54,10 @@
     ],
     "ritual_take_GLXYSeriesDataManager": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21GLXYSeriesDataManager10m_mapDirty": ["bool", "address"],
+    "ritual_set_21GLXYSeriesDataManager10m_mapDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

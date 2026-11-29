@@ -158,6 +158,18 @@ class QDBusUnixFileDescriptor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusUnixFileDescriptor:
+    """
+    Gives a new QDBusUnixFileDescriptor made by Qt's copy constructor: a C++
+    QDBusUnixFileDescriptor of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDBusUnixFileDescriptor(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusUnixFileDescriptor:
+    """As '__copy__': C++ copies a QDBusUnixFileDescriptor whole."""
+    return QDBusUnixFileDescriptor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

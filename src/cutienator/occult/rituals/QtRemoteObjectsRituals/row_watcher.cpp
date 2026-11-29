@@ -318,3 +318,52 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_RowWatcher(RowWatcher *self, const char *key, void *call) {
   return static_cast<CuteRowWatcher *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectabstractitemmodeltypes_p.h>
+
+//  reads the data member QtPrivate::IndexList RowWatcher::start
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::ModelIndex> *ritual_get_10RowWatcher5start(
+    RowWatcher *self) {
+  return &self->start;
+}
+
+//  writes the data member QtPrivate::IndexList RowWatcher::start
+extern "C" Q_DECL_EXPORT
+void ritual_set_10RowWatcher5start(
+    RowWatcher *self,
+    const QList<QtPrivate::ModelIndex> *value) {
+  self->start = *value;
+}
+
+//  reads the data member QtPrivate::IndexList RowWatcher::end
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::ModelIndex> *ritual_get_10RowWatcher3end(RowWatcher *self) {
+  return &self->end;
+}
+
+//  writes the data member QtPrivate::IndexList RowWatcher::end
+extern "C" Q_DECL_EXPORT
+void ritual_set_10RowWatcher3end(
+    RowWatcher *self,
+    const QList<QtPrivate::ModelIndex> *value) {
+  self->end = *value;
+}
+
+//  reads the data member QList<int> RowWatcher::roles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_10RowWatcher5roles(RowWatcher *self) {
+  return &self->roles;
+}
+
+//  writes the data member QList<int> RowWatcher::roles
+extern "C" Q_DECL_EXPORT
+void ritual_set_10RowWatcher5roles(
+    RowWatcher *self,
+    const QList<int> *value) {
+  self->roles = *value;
+}

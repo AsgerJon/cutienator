@@ -47,6 +47,13 @@
     ],
     "ritual_drop_QQmlDelegateChooser__QQmlListProperty_QQmlDelegateChoice": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlDelegateChooserC1Ev": ["address"],
+    "ritual_get_19QQmlDelegateChooser6m_role": ["text", "address"],
+    "ritual_set_19QQmlDelegateChooser6m_role": ["nothing", "address", "text"],
+    "ritual_get_19QQmlDelegateChooser9m_choices": ["address", "address"],
+    "ritual_set_19QQmlDelegateChooser9m_choices": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -112,6 +112,18 @@
     ],
     "ritual_own_ZN27QDeclarativePolylineMapItem12updatePolishEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QDeclarativePolylineMapItem9m_geopath": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativePolylineMapItem9m_geopath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativePolylineMapItem18m_updatingGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_27QDeclarativePolylineMapItem18m_updatingGeometry": [
+      "nothing", "address", "bool"
     ]
   }
 }

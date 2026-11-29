@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QSGNodeUpdater(CuteMixin, metaclass=MetaCute):
   'leaveClipNode', 'enterOpacityNode', 'leaveOpacityNode',
   'enterGeometryNode', 'leaveGeometryNode', 'enterRenderNode',
   'leaveRenderNode', 'visitNode', 'visitChildren'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QSGNodeUpdater
+  that Python can read are attributes, 2 in all: 'm_current_clip',
+  'm_force_update'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +137,41 @@ class QSGNodeUpdater(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGNodeUpdater, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_current_clip = Field()
+  m_force_update = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_current_clip.GET
+  def _getM_current_clip(self) -> Optional[QSGClipNode]:
+    """
+    Reads Qt's data member 'const QSGClipNode *
+    QSGNodeUpdater::m_current_clip'.
+    """
+    #  reads the data member const QSGClipNode *
+    #      QSGNodeUpdater::m_current_clip
+    address = self.uglySide.call(
+        'ritual_get_14QSGNodeUpdater14m_current_clip',
+    )
+    from . import QSGClipNode
+    return QSGClipNode._cuteAt(address)
+
+  @m_force_update.GET
+  def _getM_force_update(self) -> int:
+    """
+    Reads Qt's data member 'int QSGNodeUpdater::m_force_update'.
+    """
+    #  reads the data member int QSGNodeUpdater::m_force_update
+    return self.uglySide.call('ritual_get_14QSGNodeUpdater14m_force_update')
 
   @overload(QSGNode, QSGNode)
   @overload(QSGNode, NoneType)
@@ -178,6 +211,34 @@ class QSGNodeUpdater(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_current_clip.SET
+  def _setM_current_clip(self, value: QSGClipNode) -> None:
+    """
+    Writes Qt's data member 'const QSGClipNode *
+    QSGNodeUpdater::m_current_clip'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGClipNode
+    if not isinstance(value, (QSGClipNode, NoneType)):
+      raise TypeException('m_current_clip', value, QSGClipNode, NoneType)
+    #  writes the data member const QSGClipNode *
+    #      QSGNodeUpdater::m_current_clip
+    self.uglySide.call(
+        'ritual_set_14QSGNodeUpdater14m_current_clip',
+        self._addressOf(value),
+    )
+
+  @m_force_update.SET
+  def _setM_force_update(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSGNodeUpdater::m_force_update'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_force_update', value, int)
+    #  writes the data member int QSGNodeUpdater::m_force_update
+    self.uglySide.call('ritual_set_14QSGNodeUpdater14m_force_update', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

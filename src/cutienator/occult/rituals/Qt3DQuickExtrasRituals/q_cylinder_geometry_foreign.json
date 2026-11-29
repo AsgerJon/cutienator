@@ -8,6 +8,8 @@
     "ritual_ZN24QCylinderGeometryForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QCylinderGeometryForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QCylinderGeometryForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QCylinderGeometryForeignC1Ev": ["address"],
+    "ritual_ZN24QCylinderGeometryForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -82,6 +82,10 @@
     ],
     "ritual_drop_QWaylandXdgOutputV1__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_19QWaylandXdgOutputV110m_children": ["address", "address"],
+    "ritual_set_19QWaylandXdgOutputV110m_children": [
+      "nothing", "address", "address"
     ]
   }
 }

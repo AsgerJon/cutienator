@@ -36,3 +36,53 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QStyleOptionHeaderV2D1Ev(QStyleOptionHeaderV2 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::TextElideMode
+//      QStyleOptionHeaderV2::textElideMode
+extern "C" Q_DECL_EXPORT
+Qt::TextElideMode ritual_get_20QStyleOptionHeaderV213textElideMode(
+    QStyleOptionHeaderV2 *self) {
+  return self->textElideMode;
+}
+
+//  writes the data member Qt::TextElideMode
+//      QStyleOptionHeaderV2::textElideMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionHeaderV213textElideMode(
+    QStyleOptionHeaderV2 *self,
+    Qt::TextElideMode value) {
+  self->textElideMode = value;
+}
+
+//  reads the data member bool QStyleOptionHeaderV2::isSectionDragTarget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QStyleOptionHeaderV219isSectionDragTarget(
+    QStyleOptionHeaderV2 *self) {
+  return self->isSectionDragTarget;
+}
+
+//  writes the data member bool QStyleOptionHeaderV2::isSectionDragTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionHeaderV219isSectionDragTarget(
+    QStyleOptionHeaderV2 *self,
+    bool value) {
+  self->isSectionDragTarget = value;
+}
+
+//  reads the data member int QStyleOptionHeaderV2::unused
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStyleOptionHeaderV26unused(QStyleOptionHeaderV2 *self) {
+  return self->unused;
+}
+
+//  writes the data member int QStyleOptionHeaderV2::unused
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionHeaderV26unused(
+    QStyleOptionHeaderV2 *self,
+    int value) {
+  self->unused = value;
+}

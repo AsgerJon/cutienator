@@ -19,6 +19,25 @@
     ],
     "ritual_own_ZNK30QQuickTableViewDelegatePrivate14defaultPaletteEv": [
       "address", "address"
+    ],
+    "ritual_ZN30QQuickTableViewDelegatePrivateC1Ev": ["address"],
+    "ritual_get_30QQuickTableViewDelegatePrivate7current": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickTableViewDelegatePrivate7current": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickTableViewDelegatePrivate8selected": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickTableViewDelegatePrivate8selected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickTableViewDelegatePrivate7editing": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickTableViewDelegatePrivate7editing": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,12 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
@@ -34,7 +40,9 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlPluginImporter that has a ritual and that Python
   can call so far, 1 name in all: 'truncateToDirectory'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQmlPluginImporter that Python can read are
+  attributes, 5 in all: 'uri', 'qmldirPath', 'qmldir', 'typeLoader',
+  'version'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,6 +53,9 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
     'QList<QQmlError>', which has no cute class yet.
   - Qt's 'QQmlPluginImporter::~QQmlPluginImporter()': the destructor: Python
     never removes a C++ QQmlPluginImporter.
+  - Qt's 'reads the data member QList<QQmlError> *
+    QQmlPluginImporter::errors': gives 'QList<QQmlError>', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -117,6 +128,16 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPluginImporter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  uri = Field()
+  qmldirPath = Field()
+  qmldir = Field()
+  typeLoader = Field()
+  version = Field()
 
   #  Virtual Variables
 
@@ -124,9 +145,92 @@ class QQmlPluginImporter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @uri.GET
+  def _getUri(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlPluginImporter::uri'.
+    """
+    #  reads the data member const QString QQmlPluginImporter::uri
+    return self.uglySide.call('ritual_get_18QQmlPluginImporter3uri')
+
+  @qmldirPath.GET
+  def _getQmldirPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlPluginImporter::qmldirPath'.
+    """
+    #  reads the data member const QString QQmlPluginImporter::qmldirPath
+    return self.uglySide.call('ritual_get_18QQmlPluginImporter10qmldirPath')
+
+  @qmldir.GET
+  def _getQmldir(self) -> Optional[QQmlTypeLoaderQmldirContent]:
+    """
+    Reads Qt's data member 'const QQmlTypeLoaderQmldirContent *
+    QQmlPluginImporter::qmldir'.
+    """
+    #  reads the data member const QQmlTypeLoaderQmldirContent *
+    #      QQmlPluginImporter::qmldir
+    address = self.uglySide.call('ritual_get_18QQmlPluginImporter6qmldir')
+    from . import QQmlTypeLoaderQmldirContent
+    return QQmlTypeLoaderQmldirContent._cuteAt(address)
+
+  @typeLoader.GET
+  def _getTypeLoader(self) -> Optional[QQmlTypeLoader]:
+    """
+    Reads Qt's data member 'QQmlTypeLoader * QQmlPluginImporter::typeLoader'.
+    """
+    #  reads the data member QQmlTypeLoader * QQmlPluginImporter::typeLoader
+    address = self.uglySide.call(
+        'ritual_get_18QQmlPluginImporter10typeLoader',
+    )
+    from . import QQmlTypeLoader
+    return QQmlTypeLoader._cuteAt(address)
+
+  @version.GET
+  def _getVersion(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlPluginImporter::version'.
+    """
+    #  reads the data member const QTypeRevision QQmlPluginImporter::version
+    address = self.uglySide.call('ritual_get_18QQmlPluginImporter7version')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmldir.SET
+  def _setQmldir(self, value: QQmlTypeLoaderQmldirContent) -> None:
+    """
+    Writes Qt's data member 'const QQmlTypeLoaderQmldirContent *
+    QQmlPluginImporter::qmldir'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoaderQmldirContent
+    if not isinstance(value, (QQmlTypeLoaderQmldirContent, NoneType)):
+      raise TypeException(
+          'qmldir', value, QQmlTypeLoaderQmldirContent, NoneType)
+    #  writes the data member const QQmlTypeLoaderQmldirContent *
+    #      QQmlPluginImporter::qmldir
+    self.uglySide.call(
+        'ritual_set_18QQmlPluginImporter6qmldir', self._addressOf(value),
+    )
+
+  @typeLoader.SET
+  def _setTypeLoader(self, value: QQmlTypeLoader) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoader *
+    QQmlPluginImporter::typeLoader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoader
+    if not isinstance(value, (QQmlTypeLoader, NoneType)):
+      raise TypeException('typeLoader', value, QQmlTypeLoader, NoneType)
+    #  writes the data member QQmlTypeLoader * QQmlPluginImporter::typeLoader
+    self.uglySide.call(
+        'ritual_set_18QQmlPluginImporter10typeLoader',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

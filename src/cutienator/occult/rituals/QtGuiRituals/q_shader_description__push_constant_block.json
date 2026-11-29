@@ -7,6 +7,41 @@
   "sigils": {
     "ritual_ZN18QShaderDescription17PushConstantBlockD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QShaderDescription17PushConstantBlockC1Ev": ["address"],
+    "ritual_ZN18QShaderDescription17PushConstantBlockC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QShaderDescription17PushConstantBlock4name": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription17PushConstantBlock4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription17PushConstantBlock4size": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription17PushConstantBlock4size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription17PushConstantBlock7members": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription17PushConstantBlock7members": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QShaderDescription__PushConstantBlock": ["address"],
+    "ritual_list_add_QShaderDescription__PushConstantBlock": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QShaderDescription__PushConstantBlock": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QShaderDescription__PushConstantBlock": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QShaderDescription__PushConstantBlock": [
+      "nothing", "address"
     ]
   }
 }

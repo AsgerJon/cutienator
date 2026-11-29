@@ -14,6 +14,8 @@
     "ritual_ZNK20QMimeGlobPatternList5matchER20QMimeGlobMatchResultRK7QStringRKSt8functionIFbS4_EE": [
       "nothing", "address", "address", "text", "address"
     ],
-    "ritual_ZN20QMimeGlobPatternListD1Ev": ["nothing", "address"]
+    "ritual_ZN20QMimeGlobPatternListD1Ev": ["nothing", "address"],
+    "ritual_ZN20QMimeGlobPatternListC1Ev": ["address"],
+    "ritual_ZN20QMimeGlobPatternListC1ERKS_": ["address", "address"]
   }
 }

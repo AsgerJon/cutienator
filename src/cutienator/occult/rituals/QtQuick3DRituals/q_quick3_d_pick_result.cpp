@@ -174,3 +174,165 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuick3DPickResult(QList<QQuick3DPickResult> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DPickResult::QQuick3DPickResult(const QQuick3DPickResult &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DPickResult *ritual_ZN18QQuick3DPickResultC1ERKS_(
+    const QQuick3DPickResult *other) {
+  return new QQuick3DPickResult(*other);
+}
+
+//  reads the data member QQuick3DModel * QQuick3DPickResult::m_objectHit
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_18QQuick3DPickResult11m_objectHit(
+    QQuick3DPickResult *self) {
+  return self->m_objectHit;
+}
+
+//  writes the data member QQuick3DModel * QQuick3DPickResult::m_objectHit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult11m_objectHit(
+    QQuick3DPickResult *self,
+    QQuick3DModel *value) {
+  self->m_objectHit = value;
+}
+
+//  reads the data member float QQuick3DPickResult::m_distance
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QQuick3DPickResult10m_distance(QQuick3DPickResult *self) {
+  return self->m_distance;
+}
+
+//  writes the data member float QQuick3DPickResult::m_distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult10m_distance(
+    QQuick3DPickResult *self,
+    float value) {
+  self->m_distance = value;
+}
+
+//  reads the data member QVector2D QQuick3DPickResult::m_uvPosition
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_18QQuick3DPickResult12m_uvPosition(
+    QQuick3DPickResult *self) {
+  return &self->m_uvPosition;
+}
+
+//  writes the data member QVector2D QQuick3DPickResult::m_uvPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult12m_uvPosition(
+    QQuick3DPickResult *self,
+    const QVector2D *value) {
+  self->m_uvPosition = *value;
+}
+
+//  reads the data member QVector3D QQuick3DPickResult::m_scenePosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18QQuick3DPickResult15m_scenePosition(
+    QQuick3DPickResult *self) {
+  return &self->m_scenePosition;
+}
+
+//  writes the data member QVector3D QQuick3DPickResult::m_scenePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult15m_scenePosition(
+    QQuick3DPickResult *self,
+    const QVector3D *value) {
+  self->m_scenePosition = *value;
+}
+
+//  reads the data member QVector3D QQuick3DPickResult::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18QQuick3DPickResult10m_position(
+    QQuick3DPickResult *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QQuick3DPickResult::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult10m_position(
+    QQuick3DPickResult *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D QQuick3DPickResult::m_normal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18QQuick3DPickResult8m_normal(
+    QQuick3DPickResult *self) {
+  return &self->m_normal;
+}
+
+//  writes the data member QVector3D QQuick3DPickResult::m_normal
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult8m_normal(
+    QQuick3DPickResult *self,
+    const QVector3D *value) {
+  self->m_normal = *value;
+}
+
+//  reads the data member QVector3D QQuick3DPickResult::m_sceneNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_18QQuick3DPickResult13m_sceneNormal(
+    QQuick3DPickResult *self) {
+  return &self->m_sceneNormal;
+}
+
+//  writes the data member QVector3D QQuick3DPickResult::m_sceneNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult13m_sceneNormal(
+    QQuick3DPickResult *self,
+    const QVector3D *value) {
+  self->m_sceneNormal = *value;
+}
+
+//  reads the data member int QQuick3DPickResult::m_instanceIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuick3DPickResult15m_instanceIndex(
+    QQuick3DPickResult *self) {
+  return self->m_instanceIndex;
+}
+
+//  writes the data member int QQuick3DPickResult::m_instanceIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult15m_instanceIndex(
+    QQuick3DPickResult *self,
+    int value) {
+  self->m_instanceIndex = value;
+}
+
+//  reads the data member QQuickItem * QQuick3DPickResult::m_itemHit
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_18QQuick3DPickResult9m_itemHit(
+    QQuick3DPickResult *self) {
+  return self->m_itemHit;
+}
+
+//  writes the data member QQuickItem * QQuick3DPickResult::m_itemHit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult9m_itemHit(
+    QQuick3DPickResult *self,
+    QQuickItem *value) {
+  self->m_itemHit = value;
+}
+
+//  reads the data member QQuick3DPickResultEnums::HitType
+//      QQuick3DPickResult::m_hitType
+extern "C" Q_DECL_EXPORT
+QQuick3DPickResultEnums::HitType ritual_get_18QQuick3DPickResult9m_hitType(
+    QQuick3DPickResult *self) {
+  return self->m_hitType;
+}
+
+//  writes the data member QQuick3DPickResultEnums::HitType
+//      QQuick3DPickResult::m_hitType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPickResult9m_hitType(
+    QQuick3DPickResult *self,
+    QQuick3DPickResultEnums::HitType value) {
+  self->m_hitType = value;
+}

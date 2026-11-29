@@ -352,3 +352,41 @@ void ritual_own_ZN27QQuickAnimationGroupPrivate27animationCurrentLoopChangedEP21
     QAbstractAnimationJob *job) {
   self->QQuickAnimationGroupPrivate::animationCurrentLoopChanged(job);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickAbstractAnimation *>
+//      QQuickAnimationGroupPrivate::animations
+extern "C" Q_DECL_EXPORT
+QList<QQuickAbstractAnimation *> *ritual_get_27QQuickAnimationGroupPrivate10animations(
+    QQuickAnimationGroupPrivate *self) {
+  return &self->animations;
+}
+
+//  writes the data member QList<QQuickAbstractAnimation *>
+//      QQuickAnimationGroupPrivate::animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAnimationGroupPrivate10animations(
+    QQuickAnimationGroupPrivate *self,
+    const QList<QQuickAbstractAnimation *> *value) {
+  self->animations = *value;
+}
+
+//  reads the data member bool QQuickAnimationGroupPrivate::animationDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAnimationGroupPrivate14animationDirty(
+    QQuickAnimationGroupPrivate *self) {
+  return self->animationDirty;
+}
+
+//  writes the data member bool QQuickAnimationGroupPrivate::animationDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAnimationGroupPrivate14animationDirty(
+    QQuickAnimationGroupPrivate *self,
+    bool value) {
+  self->animationDirty = value;
+}

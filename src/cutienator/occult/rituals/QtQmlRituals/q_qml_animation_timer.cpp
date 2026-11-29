@@ -477,3 +477,153 @@ qsizetype ritual_own_ZNK18QQmlAnimationTimer21runningAnimationCountEv(
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+#include <QtCore/qlist.h>
+
+//  reads the data member qint64 QQmlAnimationTimer::lastTick
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QQmlAnimationTimer8lastTick(QQmlAnimationTimer *self) {
+  return self->lastTick;
+}
+
+//  writes the data member qint64 QQmlAnimationTimer::lastTick
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer8lastTick(
+    QQmlAnimationTimer *self,
+    qint64 value) {
+  self->lastTick = value;
+}
+
+//  reads the data member int QQmlAnimationTimer::currentAnimationIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlAnimationTimer19currentAnimationIdx(
+    QQmlAnimationTimer *self) {
+  return self->currentAnimationIdx;
+}
+
+//  writes the data member int QQmlAnimationTimer::currentAnimationIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer19currentAnimationIdx(
+    QQmlAnimationTimer *self,
+    int value) {
+  self->currentAnimationIdx = value;
+}
+
+//  reads the data member bool QQmlAnimationTimer::insideTick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlAnimationTimer10insideTick(QQmlAnimationTimer *self) {
+  return self->insideTick;
+}
+
+//  writes the data member bool QQmlAnimationTimer::insideTick
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer10insideTick(
+    QQmlAnimationTimer *self,
+    bool value) {
+  self->insideTick = value;
+}
+
+//  reads the data member bool QQmlAnimationTimer::startAnimationPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlAnimationTimer21startAnimationPending(
+    QQmlAnimationTimer *self) {
+  return self->startAnimationPending;
+}
+
+//  writes the data member bool QQmlAnimationTimer::startAnimationPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer21startAnimationPending(
+    QQmlAnimationTimer *self,
+    bool value) {
+  self->startAnimationPending = value;
+}
+
+//  reads the data member bool QQmlAnimationTimer::stopTimerPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlAnimationTimer16stopTimerPending(
+    QQmlAnimationTimer *self) {
+  return self->stopTimerPending;
+}
+
+//  writes the data member bool QQmlAnimationTimer::stopTimerPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer16stopTimerPending(
+    QQmlAnimationTimer *self,
+    bool value) {
+  self->stopTimerPending = value;
+}
+
+//  reads the data member QList<QAbstractAnimationJob *>
+//      QQmlAnimationTimer::animations
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationJob *> *ritual_get_18QQmlAnimationTimer10animations(
+    QQmlAnimationTimer *self) {
+  return &self->animations;
+}
+
+//  writes the data member QList<QAbstractAnimationJob *>
+//      QQmlAnimationTimer::animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer10animations(
+    QQmlAnimationTimer *self,
+    const QList<QAbstractAnimationJob *> *value) {
+  self->animations = *value;
+}
+
+//  reads the data member QList<QAbstractAnimationJob *>
+//      QQmlAnimationTimer::animationsToStart
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationJob *> *ritual_get_18QQmlAnimationTimer17animationsToStart(
+    QQmlAnimationTimer *self) {
+  return &self->animationsToStart;
+}
+
+//  writes the data member QList<QAbstractAnimationJob *>
+//      QQmlAnimationTimer::animationsToStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer17animationsToStart(
+    QQmlAnimationTimer *self,
+    const QList<QAbstractAnimationJob *> *value) {
+  self->animationsToStart = *value;
+}
+
+//  reads the data member int QQmlAnimationTimer::runningLeafAnimations
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlAnimationTimer21runningLeafAnimations(
+    QQmlAnimationTimer *self) {
+  return self->runningLeafAnimations;
+}
+
+//  writes the data member int QQmlAnimationTimer::runningLeafAnimations
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer21runningLeafAnimations(
+    QQmlAnimationTimer *self,
+    int value) {
+  self->runningLeafAnimations = value;
+}
+
+//  reads the data member QList<QAbstractAnimationJob *>
+//      QQmlAnimationTimer::runningPauseAnimations
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationJob *> *ritual_get_18QQmlAnimationTimer22runningPauseAnimations(
+    QQmlAnimationTimer *self) {
+  return &self->runningPauseAnimations;
+}
+
+//  writes the data member QList<QAbstractAnimationJob *>
+//      QQmlAnimationTimer::runningPauseAnimations
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlAnimationTimer22runningPauseAnimations(
+    QQmlAnimationTimer *self,
+    const QList<QAbstractAnimationJob *> *value) {
+  self->runningPauseAnimations = *value;
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

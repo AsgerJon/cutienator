@@ -149,6 +149,9 @@
     ],
     "ritual_ZN16QDoubleMatrix4x4D1Ev": ["nothing", "address"],
     "ritual_ZN16QDoubleMatrix4x4clEii": ["address", "address", "int", "int"],
-    "ritual_ZN16QDoubleMatrix4x44dataEv": ["address", "address"]
+    "ritual_ZN16QDoubleMatrix4x44dataEv": ["address", "address"],
+    "ritual_ZN16QDoubleMatrix4x4C1ERKS_": ["address", "address"],
+    "ritual_get_16QDoubleMatrix4x48flagBits": ["int", "address"],
+    "ritual_set_16QDoubleMatrix4x48flagBits": ["nothing", "address", "int"]
   }
 }

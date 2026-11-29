@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
@@ -33,14 +37,13 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQuick3DProfilerData yet. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 4 ways; see '__init__'. The data members of Qt's QQuick3DProfilerData
+  that Python can read are attributes, 5 in all: 'time', 'messageType',
+  'detailType', 'subdata1', 'subdata2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int
-    messageType, int detailType, qint64 d1, qint64 d2, const QList<int>
-    &ids)': names 'QList<int>', which has no cute class yet.
   - Qt's 'QQuick3DProfilerData::~QQuick3DProfilerData()': the destructor:
     Python removes its C++ QQuick3DProfilerData by it, and has no other use
     for it.
@@ -81,6 +84,16 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DProfilerData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  time = Field()
+  messageType = Field()
+  detailType = Field()
+  subdata1 = Field()
+  subdata2 = Field()
 
   #  Virtual Variables
 
@@ -88,9 +101,112 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @time.GET
+  def _getTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuick3DProfilerData::time'.
+    """
+    #  reads the data member qint64 QQuick3DProfilerData::time
+    return self.uglySide.call('ritual_get_20QQuick3DProfilerData4time')
+
+  @messageType.GET
+  def _getMessageType(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QQuick3DProfilerData::messageType'.
+    """
+    #  reads the data member qint32 QQuick3DProfilerData::messageType
+    return self.uglySide.call(
+        'ritual_get_20QQuick3DProfilerData11messageType',
+    )
+
+  @detailType.GET
+  def _getDetailType(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QQuick3DProfilerData::detailType'.
+    """
+    #  reads the data member qint32 QQuick3DProfilerData::detailType
+    return self.uglySide.call(
+        'ritual_get_20QQuick3DProfilerData10detailType',
+    )
+
+  @subdata1.GET
+  def _getSubdata1(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuick3DProfilerData::subdata1'.
+    """
+    #  reads the data member qint64 QQuick3DProfilerData::subdata1
+    return self.uglySide.call('ritual_get_20QQuick3DProfilerData8subdata1')
+
+  @subdata2.GET
+  def _getSubdata2(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuick3DProfilerData::subdata2'.
+    """
+    #  reads the data member qint64 QQuick3DProfilerData::subdata2
+    return self.uglySide.call('ritual_get_20QQuick3DProfilerData8subdata2')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @time.SET
+  def _setTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuick3DProfilerData::time'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('time', value, int)
+    #  writes the data member qint64 QQuick3DProfilerData::time
+    self.uglySide.call('ritual_set_20QQuick3DProfilerData4time', value)
+
+  @messageType.SET
+  def _setMessageType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QQuick3DProfilerData::messageType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('messageType', value, int)
+    #  writes the data member qint32 QQuick3DProfilerData::messageType
+    self.uglySide.call(
+        'ritual_set_20QQuick3DProfilerData11messageType', value,
+    )
+
+  @detailType.SET
+  def _setDetailType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QQuick3DProfilerData::detailType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('detailType', value, int)
+    #  writes the data member qint32 QQuick3DProfilerData::detailType
+    self.uglySide.call(
+        'ritual_set_20QQuick3DProfilerData10detailType', value,
+    )
+
+  @subdata1.SET
+  def _setSubdata1(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuick3DProfilerData::subdata1'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subdata1', value, int)
+    #  writes the data member qint64 QQuick3DProfilerData::subdata1
+    self.uglySide.call('ritual_set_20QQuick3DProfilerData8subdata1', value)
+
+  @subdata2.SET
+  def _setSubdata2(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuick3DProfilerData::subdata2'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('subdata2', value, int)
+    #  writes the data member qint64 QQuick3DProfilerData::subdata2
+    self.uglySide.call('ritual_set_20QQuick3DProfilerData8subdata2', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +215,18 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuick3DProfilerData:
+    """
+    Gives a new QQuick3DProfilerData made by Qt's copy constructor: a C++
+    QQuick3DProfilerData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuick3DProfilerData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DProfilerData:
+    """As '__copy__': C++ copies a QQuick3DProfilerData whole."""
+    return QQuick3DProfilerData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,6 +287,79 @@ class QQuick3DProfilerData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
         'ritual_ZN20QQuick3DProfilerDataC1Exiixx',
         time, messageType, detailType, d1, d2,
+    ))
+
+  @overload(int, int, int, int, int, QList[int])
+  def __init__(
+      self,
+      time: int,
+      messageType: int,
+      detailType: int,
+      d1: int,
+      d2: int,
+      ids: QList[int],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int messageType,
+    int detailType, qint64 d1, qint64 d2, const QList<int> &ids)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dprofilerdata.html#QQuick3DProfilerData
+
+    Parameters
+    ----------
+
+    time : int
+      Passed on as it is.
+
+    messageType : int
+      Passed on as it is.
+
+    detailType : int
+      Passed on as it is.
+
+    d1 : int
+      Passed on as it is.
+
+    d2 : int
+      Passed on as it is.
+
+    ids : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QQuick3DProfilerData::QQuick3DProfilerData(qint64 time, int
+    #      messageType, int detailType, qint64 d1, qint64 d2, const
+    #      QList<int> &ids)
+    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
+        'ritual_ZN20QQuick3DProfilerDataC1ExiixxRK5QListIiE',
+        time, messageType, detailType, d1, d2, self._valueOf(ids),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DProfilerData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DProfilerData::QQuick3DProfilerData(const QQuick3DProfilerData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dprofilerdata.html#QQuick3DProfilerData
+
+    Parameters
+    ----------
+
+    other : QQuick3DProfilerData
+      Passed on as a value: Qt reads the C++ QQuick3DProfilerData, which
+      stays Python's own.
+    """
+    #  QQuick3DProfilerData::QQuick3DProfilerData(const QQuick3DProfilerData
+    #      &other)
+    self._noteCreation(QQuick3DProfilerData, lambda: Rituals.call(
+        'ritual_ZN20QQuick3DProfilerDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

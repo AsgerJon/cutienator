@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -52,8 +56,11 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGGraphicsPipelineStateKey that has a ritual and
-  that Python can call so far, 1 name in all: 'create'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 1 name in all: 'create'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGGraphicsPipelineStateKey that Python can read are attributes, 3 in all:
+  'state', 'renderTargetDescription', 'srbLayoutDescription'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,6 +165,14 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGGraphicsPipelineStateKey, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  state = Field()
+  renderTargetDescription = Field()
+  srbLayoutDescription = Field()
 
   #  Virtual Variables
 
@@ -165,9 +180,111 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @state.GET
+  def _getState(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+    QSSGGraphicsPipelineStateKey::state' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGGraphicsPipelineStateKey. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState
+    #      QSSGGraphicsPipelineStateKey::state
+    address = self.uglySide.call(
+        'ritual_get_28QSSGGraphicsPipelineStateKey5state',
+    )
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @renderTargetDescription.GET
+  def _getRenderTargetDescription(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QVector<quint32>
+    QSSGGraphicsPipelineStateKey::renderTargetDescription' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGGraphicsPipelineStateKey. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<quint32>
+    #      QSSGGraphicsPipelineStateKey::renderTargetDescription
+    address = self.uglySide.call(
+        'ritual_get_28QSSGGraphicsPipelineStateKey23renderTargetDescription',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @srbLayoutDescription.GET
+  def _getSrbLayoutDescription(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QVector<quint32>
+    QSSGGraphicsPipelineStateKey::srbLayoutDescription' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGGraphicsPipelineStateKey. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<quint32>
+    #      QSSGGraphicsPipelineStateKey::srbLayoutDescription
+    address = self.uglySide.call(
+        'ritual_get_28QSSGGraphicsPipelineStateKey20srbLayoutDescription',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+    QSSGGraphicsPipelineStateKey::state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('state', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState
+    #      QSSGGraphicsPipelineStateKey::state
+    self.uglySide.call(
+        'ritual_set_28QSSGGraphicsPipelineStateKey5state',
+        self._valueOf(value),
+    )
+
+  @renderTargetDescription.SET
+  def _setRenderTargetDescription(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QVector<quint32>
+    QSSGGraphicsPipelineStateKey::renderTargetDescription'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('renderTargetDescription', value, QList['quint32'])
+    #  writes the data member QVector<quint32>
+    #      QSSGGraphicsPipelineStateKey::renderTargetDescription
+    self.uglySide.call(
+        'ritual_set_28QSSGGraphicsPipelineStateKey23renderTargetDescription',
+        self._valueOf(value),
+    )
+
+  @srbLayoutDescription.SET
+  def _setSrbLayoutDescription(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QVector<quint32>
+    QSSGGraphicsPipelineStateKey::srbLayoutDescription'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('srbLayoutDescription', value, QList['quint32'])
+    #  writes the data member QVector<quint32>
+    #      QSSGGraphicsPipelineStateKey::srbLayoutDescription
+    self.uglySide.call(
+        'ritual_set_28QSSGGraphicsPipelineStateKey20srbLayoutDescription',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,9 +294,60 @@ class QSSGGraphicsPipelineStateKey(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGGraphicsPipelineStateKey:
+    """
+    Gives a new QSSGGraphicsPipelineStateKey made by Qt's copy constructor: a
+    C++ QSSGGraphicsPipelineStateKey of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGGraphicsPipelineStateKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGGraphicsPipelineStateKey:
+    """As '__copy__': C++ copies a QSSGGraphicsPipelineStateKey whole."""
+    return QSSGGraphicsPipelineStateKey(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssggraphicspipelinestatekey.html
+    """
+    #  QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey()
+    self._noteCreation(QSSGGraphicsPipelineStateKey, lambda: Rituals.call(
+        'ritual_ZN28QSSGGraphicsPipelineStateKeyC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGGraphicsPipelineStateKey) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey(const
+    QSSGGraphicsPipelineStateKey &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssggraphicspipelinestatekey.html
+
+    Parameters
+    ----------
+
+    other : QSSGGraphicsPipelineStateKey
+      Passed on as a value: Qt reads the C++ QSSGGraphicsPipelineStateKey,
+      which stays Python's own.
+    """
+    #  QSSGGraphicsPipelineStateKey::QSSGGraphicsPipelineStateKey(const
+    #      QSSGGraphicsPipelineStateKey &other)
+    self._noteCreation(QSSGGraphicsPipelineStateKey, lambda: Rituals.call(
+        'ritual_ZN28QSSGGraphicsPipelineStateKeyC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -56,3 +56,28 @@ bool ritual_ZN19QSharedMemoryLocker4lockEv(QSharedMemoryLocker *self) {
 
 #endif  // QT_CONFIG(systemsemaphore)
 #endif  // QT_CONFIG(sharedmemory)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sharedmemory)
+#if QT_CONFIG(systemsemaphore)
+
+//  reads the data member QSharedMemory * QSharedMemoryLocker::q_sm
+extern "C" Q_DECL_EXPORT
+QSharedMemory *ritual_get_19QSharedMemoryLocker4q_sm(
+    QSharedMemoryLocker *self) {
+  return self->q_sm;
+}
+
+//  writes the data member QSharedMemory * QSharedMemoryLocker::q_sm
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSharedMemoryLocker4q_sm(
+    QSharedMemoryLocker *self,
+    QSharedMemory *value) {
+  self->q_sm = value;
+}
+
+#endif  // QT_CONFIG(systemsemaphore)
+#endif  // QT_CONFIG(sharedmemory)

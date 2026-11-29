@@ -12,11 +12,16 @@ QHostAddressPrivate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,15 +51,14 @@ class QHostAddressPrivate(QSharedData):
   -----------
 
   Every function of Qt's QHostAddressPrivate that has a ritual and that
-  Python can call so far, 3 names in all: 'setAddress', 'parse', 'clear'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  Python can call so far, 3 names in all: 'setAddress', 'parse', 'clear'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QHostAddressPrivate that Python can read are attributes, 3 in all:
+  'scopeId', 'a', 'protocol'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QHostAddressPrivate::setAddress(const quint8 *a_)': names
-    'quint8', which has no cute class yet.
   - Qt's 'AddressClassification QHostAddressPrivate::classify() const': gives
     the enum 'AddressClassification', whose class cannot be named here.
   - Qt's 'AddressClassification QHostAddressPrivate::classify(const
@@ -103,6 +107,14 @@ class QHostAddressPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHostAddressPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  scopeId = Field()
+  a = Field()
+  protocol = Field()
 
   #  Virtual Variables
 
@@ -110,9 +122,66 @@ class QHostAddressPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @scopeId.GET
+  def _getScopeId(self) -> str:
+    """
+    Reads Qt's data member 'QString QHostAddressPrivate::scopeId'.
+    """
+    #  reads the data member QString QHostAddressPrivate::scopeId
+    return self.uglySide.call('ritual_get_19QHostAddressPrivate7scopeId')
+
+  @a.GET
+  def _getA(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHostAddressPrivate::a'.
+    """
+    #  reads the data member quint32 QHostAddressPrivate::a
+    return self.uglySide.call('ritual_get_19QHostAddressPrivate1a')
+
+  @protocol.GET
+  def _getProtocol(self) -> int:
+    """
+    Reads Qt's data member 'qint8 QHostAddressPrivate::protocol'.
+    """
+    #  reads the data member qint8 QHostAddressPrivate::protocol
+    return self.uglySide.call('ritual_get_19QHostAddressPrivate8protocol')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scopeId.SET
+  def _setScopeId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QHostAddressPrivate::scopeId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('scopeId', value, str)
+    #  writes the data member QString QHostAddressPrivate::scopeId
+    self.uglySide.call('ritual_set_19QHostAddressPrivate7scopeId', value)
+
+  @a.SET
+  def _setA(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHostAddressPrivate::a'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('a', value, int)
+    #  writes the data member quint32 QHostAddressPrivate::a
+    self.uglySide.call('ritual_set_19QHostAddressPrivate1a', value)
+
+  @protocol.SET
+  def _setProtocol(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8 QHostAddressPrivate::protocol'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('protocol', value, int)
+    #  writes the data member qint8 QHostAddressPrivate::protocol
+    self.uglySide.call('ritual_set_19QHostAddressPrivate8protocol', value)
 
   @overload()
   @overload(int)
@@ -131,6 +200,28 @@ class QHostAddressPrivate(QSharedData):
     """
     #  void QHostAddressPrivate::setAddress(quint32 a_)
     self.uglySide.call('ritual_ZN19QHostAddressPrivate10setAddressEj', a_)
+
+  @overload(list)
+  def setAddress(self, a_: list) -> None:
+    """
+    Calls Qt's 'void QHostAddressPrivate::setAddress(const quint8 *a_)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhostaddressprivate.html#setAddress
+
+    Parameters
+    ----------
+
+    a_ : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QHostAddressPrivate::setAddress(const quint8 *a_)
+    a_ = (ctypes.c_ubyte * len(a_))(*a_)
+    self.uglySide.call(
+        'ritual_ZN19QHostAddressPrivate10setAddressEPKh',
+        ctypes.addressof(a_),
+    )
 
   @overload(QIPv6Address)
   def setAddress(self, a_: QIPv6Address) -> None:
@@ -161,9 +252,59 @@ class QHostAddressPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHostAddressPrivate:
+    """
+    Gives a new QHostAddressPrivate made by Qt's copy constructor: a C++
+    QHostAddressPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHostAddressPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHostAddressPrivate:
+    """As '__copy__': C++ copies a QHostAddressPrivate whole."""
+    return QHostAddressPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHostAddressPrivate::QHostAddressPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhostaddressprivate.html#QHostAddressPrivate
+    """
+    #  QHostAddressPrivate::QHostAddressPrivate()
+    self._noteCreation(QHostAddressPrivate, lambda: Rituals.call(
+        'ritual_ZN19QHostAddressPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHostAddressPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHostAddressPrivate::QHostAddressPrivate(const QHostAddressPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhostaddressprivate.html#QHostAddressPrivate
+
+    Parameters
+    ----------
+
+    other : QHostAddressPrivate
+      Passed on as a value: Qt reads the C++ QHostAddressPrivate, which stays
+      Python's own.
+    """
+    #  QHostAddressPrivate::QHostAddressPrivate(const QHostAddressPrivate
+    #      &other)
+    self._noteCreation(QHostAddressPrivate, lambda: Rituals.call(
+        'ritual_ZN19QHostAddressPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

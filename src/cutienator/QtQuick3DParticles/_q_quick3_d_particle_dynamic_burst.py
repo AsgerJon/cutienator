@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class QQuick3DParticleDynamicBurst(QQuick3DParticleEmitBurst):
   'enabled', 'amountVariation', 'triggerMode', 'setEnabled',
   'setAmountVariation', 'setTriggerMode', 'enabledChanged',
   'amountVariationChanged', 'triggerModeChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleDynamicBurst that Python can read are attributes, 3 in all:
+  'm_enabled', 'm_amountVariation', 'm_triggerMode'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +162,54 @@ class QQuick3DParticleDynamicBurst(QQuick3DParticleEmitBurst):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleDynamicBurst, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_amountVariation = Field()
+  m_triggerMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleDynamicBurst::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DParticleDynamicBurst::m_enabled
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleDynamicBurst9m_enabled',
+    )
+
+  @m_amountVariation.GET
+  def _getM_amountVariation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleDynamicBurst::m_amountVariation'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleDynamicBurst::m_amountVariation
+    return self.uglySide.call(
+        'ritual_get_28QQuick3DParticleDynamicBurst17m_amountVariation',
+    )
+
+  @m_triggerMode.GET
+  def _getM_triggerMode(self) -> TriggerMode:
+    """
+    Reads Qt's data member 'QQuick3DParticleDynamicBurst::TriggerMode
+    QQuick3DParticleDynamicBurst::m_triggerMode'.
+    """
+    #  reads the data member TriggerMode
+    #      QQuick3DParticleDynamicBurst::m_triggerMode
+    return QQuick3DParticleDynamicBurst.TriggerMode(self.uglySide.call(
+        'ritual_get_28QQuick3DParticleDynamicBurst13m_triggerMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -234,6 +281,52 @@ class QQuick3DParticleDynamicBurst(QQuick3DParticleEmitBurst):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleDynamicBurst::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DParticleDynamicBurst::m_enabled
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleDynamicBurst9m_enabled', value,
+    )
+
+  @m_amountVariation.SET
+  def _setM_amountVariation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleDynamicBurst::m_amountVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_amountVariation', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleDynamicBurst::m_amountVariation
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleDynamicBurst17m_amountVariation',
+        value,
+    )
+
+  @m_triggerMode.SET
+  def _setM_triggerMode(self, value: TriggerMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleDynamicBurst::TriggerMode
+    QQuick3DParticleDynamicBurst::m_triggerMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleDynamicBurst.TriggerMode):
+      raise TypeException(
+          'm_triggerMode', value, QQuick3DParticleDynamicBurst.TriggerMode)
+    #  writes the data member TriggerMode
+    #      QQuick3DParticleDynamicBurst::m_triggerMode
+    self.uglySide.call(
+        'ritual_set_28QQuick3DParticleDynamicBurst13m_triggerMode',
+        value.value,
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

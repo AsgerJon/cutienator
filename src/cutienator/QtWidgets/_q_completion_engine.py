@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCompletionEngine that has a ritual and that Python
   can call so far, 7 names in all: 'filter', 'filterHistory', 'matchHint',
   'saveInCache', 'lookupCache', 'filterOnDemand', 'matchCount'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCompletionEngine that Python can read are attributes, 7 in all:
+  'curMatch', 'historyMatch', 'c', 'curParts', 'curParent', 'curRow', 'cost';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +126,103 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCompletionEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  curMatch = Field()
+  historyMatch = Field()
+  c = Field()
+  curParts = Field()
+  curParent = Field()
+  curRow = Field()
+  cost = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @curMatch.GET
+  def _getCurMatch(self) -> QMatchData:
+    """
+    Reads Qt's data member 'QMatchData QCompletionEngine::curMatch' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCompletionEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMatchData QCompletionEngine::curMatch
+    address = self.uglySide.call('ritual_get_17QCompletionEngine8curMatch')
+    from . import QMatchData
+    return QMatchData._cuteInside(address, self)
+
+  @historyMatch.GET
+  def _getHistoryMatch(self) -> QMatchData:
+    """
+    Reads Qt's data member 'QMatchData QCompletionEngine::historyMatch' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCompletionEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatchData QCompletionEngine::historyMatch
+    address = self.uglySide.call(
+        'ritual_get_17QCompletionEngine12historyMatch',
+    )
+    from . import QMatchData
+    return QMatchData._cuteInside(address, self)
+
+  @c.GET
+  def _getC(self) -> Optional[QCompleterPrivate]:
+    """
+    Reads Qt's data member 'QCompleterPrivate * QCompletionEngine::c'.
+    """
+    #  reads the data member QCompleterPrivate * QCompletionEngine::c
+    address = self.uglySide.call('ritual_get_17QCompletionEngine1c')
+    from . import QCompleterPrivate
+    return QCompleterPrivate._cuteAt(address)
+
+  @curParts.GET
+  def _getCurParts(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QCompletionEngine::curParts' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCompletionEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QCompletionEngine::curParts
+    address = self.uglySide.call('ritual_get_17QCompletionEngine8curParts')
+    return QStringList._cuteInside(address, self)
+
+  @curParent.GET
+  def _getCurParent(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QCompletionEngine::curParent' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCompletionEngine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QModelIndex QCompletionEngine::curParent
+    address = self.uglySide.call('ritual_get_17QCompletionEngine9curParent')
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @curRow.GET
+  def _getCurRow(self) -> int:
+    """
+    Reads Qt's data member 'int QCompletionEngine::curRow'.
+    """
+    #  reads the data member int QCompletionEngine::curRow
+    return self.uglySide.call('ritual_get_17QCompletionEngine6curRow')
+
+  @cost.GET
+  def _getCost(self) -> int:
+    """
+    Reads Qt's data member 'int QCompletionEngine::cost'.
+    """
+    #  reads the data member int QCompletionEngine::cost
+    return self.uglySide.call('ritual_get_17QCompletionEngine4cost')
 
   @overload(str, QModelIndex, QMatchData)
   @overload(str, QModelIndex, NoneType)
@@ -212,6 +308,99 @@ class QCompletionEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @curMatch.SET
+  def _setCurMatch(self, value: QMatchData) -> None:
+    """
+    Writes Qt's data member 'QMatchData QCompletionEngine::curMatch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMatchData
+    if not isinstance(value, QMatchData):
+      raise TypeException('curMatch', value, QMatchData)
+    #  writes the data member QMatchData QCompletionEngine::curMatch
+    self.uglySide.call(
+        'ritual_set_17QCompletionEngine8curMatch', self._valueOf(value),
+    )
+
+  @historyMatch.SET
+  def _setHistoryMatch(self, value: QMatchData) -> None:
+    """
+    Writes Qt's data member 'QMatchData QCompletionEngine::historyMatch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMatchData
+    if not isinstance(value, QMatchData):
+      raise TypeException('historyMatch', value, QMatchData)
+    #  writes the data member QMatchData QCompletionEngine::historyMatch
+    self.uglySide.call(
+        'ritual_set_17QCompletionEngine12historyMatch', self._valueOf(value),
+    )
+
+  @c.SET
+  def _setC(self, value: QCompleterPrivate) -> None:
+    """
+    Writes Qt's data member 'QCompleterPrivate * QCompletionEngine::c'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCompleterPrivate
+    if not isinstance(value, (QCompleterPrivate, NoneType)):
+      raise TypeException('c', value, QCompleterPrivate, NoneType)
+    #  writes the data member QCompleterPrivate * QCompletionEngine::c
+    self.uglySide.call(
+        'ritual_set_17QCompletionEngine1c', self._addressOf(value),
+    )
+
+  @curParts.SET
+  def _setCurParts(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QCompletionEngine::curParts'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('curParts', value, QStringList)
+    #  writes the data member QStringList QCompletionEngine::curParts
+    self.uglySide.call(
+        'ritual_set_17QCompletionEngine8curParts', self._valueOf(value),
+    )
+
+  @curParent.SET
+  def _setCurParent(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QCompletionEngine::curParent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('curParent', value, QModelIndex)
+    #  writes the data member QModelIndex QCompletionEngine::curParent
+    self.uglySide.call(
+        'ritual_set_17QCompletionEngine9curParent', self._valueOf(value),
+    )
+
+  @curRow.SET
+  def _setCurRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCompletionEngine::curRow'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('curRow', value, int)
+    #  writes the data member int QCompletionEngine::curRow
+    self.uglySide.call('ritual_set_17QCompletionEngine6curRow', value)
+
+  @cost.SET
+  def _setCost(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCompletionEngine::cost'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cost', value, int)
+    #  writes the data member int QCompletionEngine::cost
+    self.uglySide.call('ritual_set_17QCompletionEngine4cost', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

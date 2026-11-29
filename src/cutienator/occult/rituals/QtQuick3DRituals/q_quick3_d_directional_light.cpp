@@ -498,3 +498,99 @@ QSSGRenderGraphObject *ritual_own_ZN24QQuick3DDirectionalLight17updateSpatialNod
   return static_cast<OwnQQuick3DDirectionalLight *>(self)->OwnQQuick3DDirectionalLight::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DDirectionalLight::m_csmSplit1
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DDirectionalLight11m_csmSplit1(
+    QQuick3DDirectionalLight *self) {
+  return self->m_csmSplit1;
+}
+
+//  writes the data member float QQuick3DDirectionalLight::m_csmSplit1
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DDirectionalLight11m_csmSplit1(
+    QQuick3DDirectionalLight *self,
+    float value) {
+  self->m_csmSplit1 = value;
+}
+
+//  reads the data member float QQuick3DDirectionalLight::m_csmSplit2
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DDirectionalLight11m_csmSplit2(
+    QQuick3DDirectionalLight *self) {
+  return self->m_csmSplit2;
+}
+
+//  writes the data member float QQuick3DDirectionalLight::m_csmSplit2
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DDirectionalLight11m_csmSplit2(
+    QQuick3DDirectionalLight *self,
+    float value) {
+  self->m_csmSplit2 = value;
+}
+
+//  reads the data member float QQuick3DDirectionalLight::m_csmSplit3
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DDirectionalLight11m_csmSplit3(
+    QQuick3DDirectionalLight *self) {
+  return self->m_csmSplit3;
+}
+
+//  writes the data member float QQuick3DDirectionalLight::m_csmSplit3
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DDirectionalLight11m_csmSplit3(
+    QQuick3DDirectionalLight *self,
+    float value) {
+  self->m_csmSplit3 = value;
+}
+
+//  reads the data member int QQuick3DDirectionalLight::m_csmNumSplits
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuick3DDirectionalLight14m_csmNumSplits(
+    QQuick3DDirectionalLight *self) {
+  return self->m_csmNumSplits;
+}
+
+//  writes the data member int QQuick3DDirectionalLight::m_csmNumSplits
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DDirectionalLight14m_csmNumSplits(
+    QQuick3DDirectionalLight *self,
+    int value) {
+  self->m_csmNumSplits = value;
+}
+
+//  reads the data member float QQuick3DDirectionalLight::m_csmBlendRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DDirectionalLight15m_csmBlendRatio(
+    QQuick3DDirectionalLight *self) {
+  return self->m_csmBlendRatio;
+}
+
+//  writes the data member float QQuick3DDirectionalLight::m_csmBlendRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DDirectionalLight15m_csmBlendRatio(
+    QQuick3DDirectionalLight *self,
+    float value) {
+  self->m_csmBlendRatio = value;
+}
+
+//  reads the data member bool
+//      QQuick3DDirectionalLight::m_lockShadowmapTexels
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DDirectionalLight21m_lockShadowmapTexels(
+    QQuick3DDirectionalLight *self) {
+  return self->m_lockShadowmapTexels;
+}
+
+//  writes the data member bool
+//      QQuick3DDirectionalLight::m_lockShadowmapTexels
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DDirectionalLight21m_lockShadowmapTexels(
+    QQuick3DDirectionalLight *self,
+    bool value) {
+  self->m_lockShadowmapTexels = value;
+}

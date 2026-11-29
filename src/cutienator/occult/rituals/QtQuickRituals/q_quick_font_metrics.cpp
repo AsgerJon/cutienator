@@ -212,3 +212,38 @@ void ritual_ZN17QQuickFontMetrics11fontChangedERK5QFont(
     const QFont *font) {
   self->fontChanged(*font);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfontmetrics.h>
+
+//  reads the data member QFont QQuickFontMetrics::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_17QQuickFontMetrics6m_font(QQuickFontMetrics *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QQuickFontMetrics::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickFontMetrics6m_font(
+    QQuickFontMetrics *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QFontMetricsF QQuickFontMetrics::m_metrics
+extern "C" Q_DECL_EXPORT
+QFontMetricsF *ritual_get_17QQuickFontMetrics9m_metrics(
+    QQuickFontMetrics *self) {
+  return &self->m_metrics;
+}
+
+//  writes the data member QFontMetricsF QQuickFontMetrics::m_metrics
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickFontMetrics9m_metrics(
+    QQuickFontMetrics *self,
+    const QFontMetricsF *value) {
+  self->m_metrics = *value;
+}

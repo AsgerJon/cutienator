@@ -5,6 +5,24 @@
     "mera_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSSGRenderCamera7FrustumD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderCamera7FrustumD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGRenderCamera7FrustumC1Ev": ["address"],
+    "ritual_ZN16QSSGRenderCamera7FrustumC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSSGRenderCamera7Frustum3top": ["float", "address"],
+    "ritual_set_16QSSGRenderCamera7Frustum3top": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSSGRenderCamera7Frustum6bottom": ["float", "address"],
+    "ritual_set_16QSSGRenderCamera7Frustum6bottom": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSSGRenderCamera7Frustum4left": ["float", "address"],
+    "ritual_set_16QSSGRenderCamera7Frustum4left": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSSGRenderCamera7Frustum5right": ["float", "address"],
+    "ritual_set_16QSSGRenderCamera7Frustum5right": [
+      "nothing", "address", "float"
+    ]
   }
 }

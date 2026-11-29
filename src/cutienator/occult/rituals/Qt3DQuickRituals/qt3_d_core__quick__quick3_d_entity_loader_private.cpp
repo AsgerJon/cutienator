@@ -169,3 +169,111 @@ bool ritual_take_Qt3DCore_Quick_Quick3DEntityLoaderPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_Quick_Quick3DEntityLoaderPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_source(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_source(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QQmlContext *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_context
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate9m_context(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  return self->m_context;
+}
+
+//  writes the data member QQmlContext *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate9m_context(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    QQmlContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QQmlComponent *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_component(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  return self->m_component;
+}
+
+//  writes the data member QQmlComponent *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_component
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_component(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    QQmlComponent *value) {
+  self->m_component = value;
+}
+
+//  reads the data member QQmlComponent *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceComponent(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  return self->m_sourceComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_sourceComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceComponent(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    QQmlComponent *value) {
+  self->m_sourceComponent = value;
+}
+
+//  reads the data member QEntity *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_entity
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_entity(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  return self->m_entity;
+}
+
+//  writes the data member QEntity *
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_entity
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_entity(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_entity = value;
+}
+
+//  reads the data member Quick3DEntityLoader::Status
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::Quick3DEntityLoader::Status ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member Quick3DEntityLoader::Status
+//      Qt3DCore::Quick::Quick3DEntityLoaderPrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status(
+    Qt3DCore::Quick::Quick3DEntityLoaderPrivate *self,
+    Qt3DCore::Quick::Quick3DEntityLoader::Status value) {
+  self->m_status = value;
+}

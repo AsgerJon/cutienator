@@ -31,6 +31,36 @@
     ],
     "ritual_ZN27QCanvasGradientBrushPrivate6createI18QCanvasBoxGradientEET_RK12QCanvasBrush": [
       "address", "address"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate13gradientStops": [
+      "address", "address"
+    ],
+    "ritual_set_27QCanvasGradientBrushPrivate13gradientStops": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate4data": ["address", "address"],
+    "ritual_set_27QCanvasGradientBrushPrivate4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate7imageId": ["int", "address"],
+    "ritual_set_27QCanvasGradientBrushPrivate7imageId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate6imageY": ["double", "address"],
+    "ritual_set_27QCanvasGradientBrushPrivate6imageY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate5paint": ["address", "address"],
+    "ritual_set_27QCanvasGradientBrushPrivate5paint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate5dirty": ["int", "address"],
+    "ritual_set_27QCanvasGradientBrushPrivate5dirty": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QCanvasGradientBrushPrivate9textureId": ["int", "address"],
+    "ritual_set_27QCanvasGradientBrushPrivate9textureId": [
+      "nothing", "address", "int"
     ]
   }
 }

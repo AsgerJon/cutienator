@@ -25,3 +25,24 @@ void ritual_ZN17QQmlRegexpForeignD1Ev(QQmlRegexpForeign *self) {
 }
 
 #endif  // QT_CONFIG(regularexpression)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(regularexpression)
+
+//  QQmlRegexpForeign::QQmlRegexpForeign()
+extern "C" Q_DECL_EXPORT
+QQmlRegexpForeign *ritual_ZN17QQmlRegexpForeignC1Ev() {
+  return new QQmlRegexpForeign();
+}
+
+//  QQmlRegexpForeign::QQmlRegexpForeign(const QQmlRegexpForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlRegexpForeign *ritual_ZN17QQmlRegexpForeignC1ERKS_(
+    const QQmlRegexpForeign *other) {
+  return new QQmlRegexpForeign(*other);
+}
+
+#endif  // QT_CONFIG(regularexpression)

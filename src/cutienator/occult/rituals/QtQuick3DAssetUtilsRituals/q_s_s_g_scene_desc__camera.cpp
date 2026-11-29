@@ -19,3 +19,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGSceneDesc6CameraD1Ev(QSSGSceneDesc::Camera *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSceneDesc::Camera::Camera(const QSSGSceneDesc::Camera &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Camera *ritual_ZN13QSSGSceneDesc6CameraC1ERKS0_(
+    const QSSGSceneDesc::Camera *other) {
+  return new QSSGSceneDesc::Camera(*other);
+}

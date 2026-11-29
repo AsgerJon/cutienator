@@ -26,6 +26,76 @@
     ],
     "ritual_ZN10Qt3DRender18QCameraLensPrivate23updateFrustumProjectionEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate16m_projectionType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate16m_projectionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate11m_nearPlane": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate11m_nearPlane": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate10m_farPlane": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate10m_farPlane": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate13m_fieldOfView": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate13m_fieldOfView": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate13m_aspectRatio": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate13m_aspectRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate6m_left": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate6m_left": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate7m_right": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate7m_right": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate8m_bottom": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate8m_bottom": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate5m_top": ["float", "address"],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate5m_top": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate18m_projectionMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate18m_projectionMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate10m_exposure": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate10m_exposure": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender18QCameraLensPrivate23m_pendingViewAllRequest": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender18QCameraLensPrivate23m_pendingViewAllRequest": [
+      "nothing", "address", "address"
     ]
   }
 }

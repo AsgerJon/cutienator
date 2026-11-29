@@ -32,3 +32,49 @@ void ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionD1Ev(
     QTextureGlyphCache::GlyphAndSubPixelPosition *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextureGlyphCache::GlyphAndSubPixelPosition::GlyphAndSubPixelPosition(co
+//      nst QTextureGlyphCache::GlyphAndSubPixelPosition &other)
+extern "C" Q_DECL_EXPORT
+QTextureGlyphCache::GlyphAndSubPixelPosition *ritual_ZN18QTextureGlyphCache24GlyphAndSubPixelPositionC1ERKS0_(
+    const QTextureGlyphCache::GlyphAndSubPixelPosition *other) {
+  return new QTextureGlyphCache::GlyphAndSubPixelPosition(*other);
+}
+
+//  reads the data member glyph_t
+//      QTextureGlyphCache::GlyphAndSubPixelPosition::glyph
+extern "C" Q_DECL_EXPORT
+glyph_t ritual_get_18QTextureGlyphCache24GlyphAndSubPixelPosition5glyph(
+    QTextureGlyphCache::GlyphAndSubPixelPosition *self) {
+  return self->glyph;
+}
+
+//  writes the data member glyph_t
+//      QTextureGlyphCache::GlyphAndSubPixelPosition::glyph
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache24GlyphAndSubPixelPosition5glyph(
+    QTextureGlyphCache::GlyphAndSubPixelPosition *self,
+    glyph_t value) {
+  self->glyph = value;
+}
+
+//  reads the data member QFixedPoint
+//      QTextureGlyphCache::GlyphAndSubPixelPosition::subPixelPosition
+extern "C" Q_DECL_EXPORT
+QFixedPoint *ritual_get_18QTextureGlyphCache24GlyphAndSubPixelPosition16subPixelPosition(
+    QTextureGlyphCache::GlyphAndSubPixelPosition *self) {
+  return &self->subPixelPosition;
+}
+
+//  writes the data member QFixedPoint
+//      QTextureGlyphCache::GlyphAndSubPixelPosition::subPixelPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextureGlyphCache24GlyphAndSubPixelPosition16subPixelPosition(
+    QTextureGlyphCache::GlyphAndSubPixelPosition *self,
+    const QFixedPoint *value) {
+  self->subPixelPosition = *value;
+}

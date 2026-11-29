@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QDateTime
   from ..QtPositioning import QGeoCoordinate, QGeoRectangle
 else:
@@ -43,13 +41,14 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGeoRouteRequest that has a ritual and that Python
-  can call so far, 22 names in all: 'swap', '__eq__', '__ne__',
+  can call so far, 23 names in all: 'swap', '__eq__', '__ne__',
   'setWaypoints', 'waypoints', 'setExcludeAreas', 'excludeAreas',
   'setNumberAlternativeRoutes', 'numberAlternativeRoutes', 'setTravelModes',
-  'travelModes', 'setFeatureWeight', 'featureWeight', 'setRouteOptimization',
-  'routeOptimization', 'setSegmentDetail', 'segmentDetail',
-  'setManeuverDetail', 'maneuverDetail', 'setDepartureTime', 'departureTime',
-  'isEqual'. It can be made from Python, in 3 ways; see '__init__'.
+  'travelModes', 'setFeatureWeight', 'featureWeight', 'featureTypes',
+  'setRouteOptimization', 'routeOptimization', 'setSegmentDetail',
+  'segmentDetail', 'setManeuverDetail', 'maneuverDetail', 'setDepartureTime',
+  'departureTime', 'isEqual'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +62,6 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QGeoRouteRequest &QGeoRouteRequest::operator=(QGeoRouteRequest
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<FeatureType> QGeoRouteRequest::featureTypes() const': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -78,9 +75,6 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGeoRouteRequest back gives a copy the ritual made
     for Python, in a new cute QGeoRouteRequest.
-  - Each name of Qt's QGeoRouteRequest that has no cute function yet,
-    'featureTypes', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QGeoRouteRequest, each a class in here as in
@@ -173,6 +167,19 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     TruckTravel = 0x10
 
   TravelModes = TravelMode
+
+  #  Qt's 'QList<QGeoRouteRequest::FeatureType>': the list of
+  #  QGeoRouteRequest::FeatureType, which 'QList[FeatureType]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QGeoRouteRequest::FeatureType.
+  QList.createKind(
+      FeatureType, 'enum',
+      make='ritual_list_make_QGeoRouteRequest__FeatureType',
+      add='ritual_list_add_QGeoRouteRequest__FeatureType',
+      size='ritual_list_size_QGeoRouteRequest__FeatureType',
+      at='ritual_list_at_QGeoRouteRequest__FeatureType',
+      drop='ritual_list_drop_QGeoRouteRequest__FeatureType',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +304,24 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK16QGeoRouteRequest13featureWeightENS_11FeatureTypeE',
         featureType.value,
     ))
+
+  def featureTypes(self) -> QList[FeatureType]:
+    """
+    Calls Qt's 'QList<FeatureType> QGeoRouteRequest::featureTypes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgeorouterequest.html#featureTypes
+
+    Returns
+    -------
+
+    QList[FeatureType]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<FeatureType> QGeoRouteRequest::featureTypes() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QGeoRouteRequest12featureTypesEv',
+    )
+    return QList[QGeoRouteRequest.FeatureType]._cuteOwning(address)
 
   def routeOptimization(self) -> RouteOptimizations:
     """
@@ -621,6 +646,18 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoRouteRequest:
+    """
+    Gives a new QGeoRouteRequest made by Qt's copy constructor: a C++
+    QGeoRouteRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoRouteRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRouteRequest:
+    """As '__copy__': C++ copies a QGeoRouteRequest whole."""
+    return QGeoRouteRequest(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoRouteRequest) -> bool:
     """
@@ -802,14 +839,3 @@ class QGeoRouteRequest(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN16QGeoRouteRequest4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def featureTypes(*__, **_) -> Never:
-    """
-    Qt's 'QList<FeatureType> QGeoRouteRequest::featureTypes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QGeoRouteRequest.featureTypes' has no cute function yet. Qt's "
-        "'QList<FeatureType> QGeoRouteRequest::featureTypes() const': gives "
-        "a type Python has no way to take yet.")

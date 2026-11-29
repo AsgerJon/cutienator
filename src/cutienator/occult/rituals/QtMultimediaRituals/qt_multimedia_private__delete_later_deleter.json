@@ -10,6 +10,10 @@
     ],
     "ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -12,12 +12,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QDebug
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -25,6 +29,10 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QDebug = WAIT['QDebug']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
@@ -50,7 +58,9 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
   'isAutomaticPipelineCacheEnabled', 'setPipelineCacheSaveFile',
   'pipelineCacheSaveFile', 'setPipelineCacheLoadFile',
   'pipelineCacheLoadFile', 'detach', '__rlshift__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickGraphicsConfiguration that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +132,32 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphicsConfiguration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QQuickGraphicsConfigurationPrivate]:
+    """
+    Reads Qt's data member 'QQuickGraphicsConfigurationPrivate *
+    QQuickGraphicsConfiguration::d'.
+    """
+    #  reads the data member QQuickGraphicsConfigurationPrivate *
+    #      QQuickGraphicsConfiguration::d
+    address = self.uglySide.call(
+        'ritual_get_27QQuickGraphicsConfiguration1d',
+    )
+    from . import QQuickGraphicsConfigurationPrivate
+    return QQuickGraphicsConfigurationPrivate._cuteAt(address)
 
   def deviceExtensions(self) -> QList[QByteArray]:
     """
@@ -271,6 +301,23 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QQuickGraphicsConfigurationPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsConfigurationPrivate *
+    QQuickGraphicsConfiguration::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickGraphicsConfigurationPrivate
+    if not isinstance(value, (QQuickGraphicsConfigurationPrivate, NoneType)):
+      raise TypeException(
+          'd', value, QQuickGraphicsConfigurationPrivate, NoneType)
+    #  writes the data member QQuickGraphicsConfigurationPrivate *
+    #      QQuickGraphicsConfiguration::d
+    self.uglySide.call(
+        'ritual_set_27QQuickGraphicsConfiguration1d', self._addressOf(value),
+    )
 
   @overload(QList[QByteArray])
   def setDeviceExtensions(self, extensions: QList[QByteArray]) -> None:
@@ -477,6 +524,18 @@ class QQuickGraphicsConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickGraphicsConfiguration:
+    """
+    Gives a new QQuickGraphicsConfiguration made by Qt's copy constructor: a
+    C++ QQuickGraphicsConfiguration of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickGraphicsConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickGraphicsConfiguration:
+    """As '__copy__': C++ copies a QQuickGraphicsConfiguration whole."""
+    return QQuickGraphicsConfiguration(self)
 
   @overload(QDebug)
   def __rlshift__(self, dbg: QDebug) -> QDebug:

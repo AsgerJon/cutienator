@@ -16,7 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QList
@@ -58,7 +60,9 @@ class QQuickBorderImageMesh(QQuickShaderEffectMesh):
   'horizontalTileMode', 'verticalTileMode', 'sizeChanged',
   'horizontalTileModeChanged', 'verticalTileModeChanged'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuickBorderImageMesh that Python can read
+  are attributes, 4 in all: 'm_border', 'm_size', 'm_horizontalTileMode',
+  'm_verticalTileMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +130,72 @@ class QQuickBorderImageMesh(QQuickShaderEffectMesh):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickBorderImageMesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_border = Field()
+  m_size = Field()
+  m_horizontalTileMode = Field()
+  m_verticalTileMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_border.GET
+  def _getM_border(self) -> Optional[QQuickScaleGrid]:
+    """
+    Reads Qt's data member 'QQuickScaleGrid *
+    QQuickBorderImageMesh::m_border'.
+    """
+    #  reads the data member QQuickScaleGrid *
+    #      QQuickBorderImageMesh::m_border
+    address = self.uglySide.call(
+        'ritual_get_21QQuickBorderImageMesh8m_border',
+    )
+    from . import QQuickScaleGrid
+    return QQuickScaleGrid._cuteAt(address)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickBorderImageMesh::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickBorderImageMesh. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QQuickBorderImageMesh::m_size
+    address = self.uglySide.call('ritual_get_21QQuickBorderImageMesh6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_horizontalTileMode.GET
+  def _getM_horizontalTileMode(self) -> TileMode:
+    """
+    Reads Qt's data member 'QQuickBorderImageMesh::TileMode
+    QQuickBorderImageMesh::m_horizontalTileMode'.
+    """
+    #  reads the data member TileMode
+    #      QQuickBorderImageMesh::m_horizontalTileMode
+    return QQuickBorderImageMesh.TileMode(self.uglySide.call(
+        'ritual_get_21QQuickBorderImageMesh20m_horizontalTileMode',
+    ))
+
+  @m_verticalTileMode.GET
+  def _getM_verticalTileMode(self) -> TileMode:
+    """
+    Reads Qt's data member 'QQuickBorderImageMesh::TileMode
+    QQuickBorderImageMesh::m_verticalTileMode'.
+    """
+    #  reads the data member TileMode
+    #      QQuickBorderImageMesh::m_verticalTileMode
+    return QQuickBorderImageMesh.TileMode(self.uglySide.call(
+        'ritual_get_21QQuickBorderImageMesh18m_verticalTileMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -233,6 +297,71 @@ class QQuickBorderImageMesh(QQuickShaderEffectMesh):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_border.SET
+  def _setM_border(self, value: QQuickScaleGrid) -> None:
+    """
+    Writes Qt's data member 'QQuickScaleGrid *
+    QQuickBorderImageMesh::m_border'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickScaleGrid
+    if not isinstance(value, (QQuickScaleGrid, NoneType)):
+      raise TypeException('m_border', value, QQuickScaleGrid, NoneType)
+    #  writes the data member QQuickScaleGrid *
+    #      QQuickBorderImageMesh::m_border
+    self.uglySide.call(
+        'ritual_set_21QQuickBorderImageMesh8m_border',
+        self._addressOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickBorderImageMesh::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QQuickBorderImageMesh::m_size
+    self.uglySide.call(
+        'ritual_set_21QQuickBorderImageMesh6m_size', self._valueOf(value),
+    )
+
+  @m_horizontalTileMode.SET
+  def _setM_horizontalTileMode(self, value: TileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickBorderImageMesh::TileMode
+    QQuickBorderImageMesh::m_horizontalTileMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBorderImageMesh.TileMode):
+      raise TypeException(
+          'm_horizontalTileMode', value, QQuickBorderImageMesh.TileMode)
+    #  writes the data member TileMode
+    #      QQuickBorderImageMesh::m_horizontalTileMode
+    self.uglySide.call(
+        'ritual_set_21QQuickBorderImageMesh20m_horizontalTileMode',
+        value.value,
+    )
+
+  @m_verticalTileMode.SET
+  def _setM_verticalTileMode(self, value: TileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickBorderImageMesh::TileMode
+    QQuickBorderImageMesh::m_verticalTileMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBorderImageMesh.TileMode):
+      raise TypeException(
+          'm_verticalTileMode', value, QQuickBorderImageMesh.TileMode)
+    #  writes the data member TileMode
+    #      QQuickBorderImageMesh::m_verticalTileMode
+    self.uglySide.call(
+        'ritual_set_21QQuickBorderImageMesh18m_verticalTileMode',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

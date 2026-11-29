@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -61,7 +63,11 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
   'initializeCollection', 'rowCount', 'data', 'roleNames', 'canFetchMore',
   'fetchMore', 'classBegin', 'componentComplete', 'placeChanged',
   'batchSizeChanged', 'totalCountChanged', 'fetchFinished'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativePlaceContentModel that Python can read are attributes, 10 in
+  all: 'm_content', 'm_suppliers', 'm_users', 'm_place', 'm_type',
+  'm_batchSize', 'm_contentCount', 'm_reply', 'm_nextRequest', 'm_complete';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -196,12 +202,166 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePlaceContentModel, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_content = Field()
+  m_suppliers = Field()
+  m_users = Field()
+  m_place = Field()
+  m_type = Field()
+  m_batchSize = Field()
+  m_contentCount = Field()
+  m_reply = Field()
+  m_nextRequest = Field()
+  m_complete = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_content.GET
+  def _getM_content(self) -> QMap[int, QPlaceContent]:
+    """
+    Reads Qt's data member 'QPlaceContent::Collection
+    QDeclarativePlaceContentModel::m_content' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativePlaceContentModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPlaceContent::Collection
+    #      QDeclarativePlaceContentModel::m_content
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel9m_content',
+    )
+    return QMap[int, QPlaceContent]._cuteInside(address, self)
+
+  @m_suppliers.GET
+  def _getM_suppliers(self) -> QMap[str, QPlaceSupplier]:
+    """
+    Reads Qt's data member 'QMap<QString, QPlaceSupplier>
+    QDeclarativePlaceContentModel::m_suppliers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativePlaceContentModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<QString, QPlaceSupplier>
+    #      QDeclarativePlaceContentModel::m_suppliers
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel11m_suppliers',
+    )
+    from . import QPlaceSupplier
+    return QMap[str, QPlaceSupplier]._cuteInside(address, self)
+
+  @m_users.GET
+  def _getM_users(self) -> QMap[str, QPlaceUser]:
+    """
+    Reads Qt's data member 'QMap<QString, QPlaceUser>
+    QDeclarativePlaceContentModel::m_users' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativePlaceContentModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMap<QString, QPlaceUser>
+    #      QDeclarativePlaceContentModel::m_users
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel7m_users',
+    )
+    from . import QPlaceUser
+    return QMap[str, QPlaceUser]._cuteInside(address, self)
+
+  @m_place.GET
+  def _getM_place(self) -> Optional[QDeclarativePlace]:
+    """
+    Reads Qt's data member 'QDeclarativePlace *
+    QDeclarativePlaceContentModel::m_place'.
+    """
+    #  reads the data member QDeclarativePlace *
+    #      QDeclarativePlaceContentModel::m_place
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel7m_place',
+    )
+    from . import QDeclarativePlace
+    return QDeclarativePlace._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> QPlaceContent.Type:
+    """
+    Reads Qt's data member 'QPlaceContent::Type
+    QDeclarativePlaceContentModel::m_type'.
+    """
+    #  reads the data member QPlaceContent::Type
+    #      QDeclarativePlaceContentModel::m_type
+    return QPlaceContent.Type(self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel6m_type',
+    ))
+
+  @m_batchSize.GET
+  def _getM_batchSize(self) -> int:
+    """
+    Reads Qt's data member 'int QDeclarativePlaceContentModel::m_batchSize'.
+    """
+    #  reads the data member int QDeclarativePlaceContentModel::m_batchSize
+    return self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel11m_batchSize',
+    )
+
+  @m_contentCount.GET
+  def _getM_contentCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QDeclarativePlaceContentModel::m_contentCount'.
+    """
+    #  reads the data member int
+    #      QDeclarativePlaceContentModel::m_contentCount
+    return self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel14m_contentCount',
+    )
+
+  @m_reply.GET
+  def _getM_reply(self) -> Optional[QPlaceContentReply]:
+    """
+    Reads Qt's data member 'QPlaceContentReply *
+    QDeclarativePlaceContentModel::m_reply'.
+    """
+    #  reads the data member QPlaceContentReply *
+    #      QDeclarativePlaceContentModel::m_reply
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel7m_reply',
+    )
+    from . import QPlaceContentReply
+    return QPlaceContentReply._cuteAt(address)
+
+  @m_nextRequest.GET
+  def _getM_nextRequest(self) -> QPlaceContentRequest:
+    """
+    Reads Qt's data member 'QPlaceContentRequest
+    QDeclarativePlaceContentModel::m_nextRequest' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativePlaceContentModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPlaceContentRequest
+    #      QDeclarativePlaceContentModel::m_nextRequest
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel13m_nextRequest',
+    )
+    from . import QPlaceContentRequest
+    return QPlaceContentRequest._cuteInside(address, self)
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativePlaceContentModel::m_complete'.
+    """
+    #  reads the data member bool QDeclarativePlaceContentModel::m_complete
+    return self.uglySide.call(
+        'ritual_get_29QDeclarativePlaceContentModel10m_complete',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -386,6 +546,169 @@ class QDeclarativePlaceContentModel(QAbstractListModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_content.SET
+  def _setM_content(self, value: QMap[int, QPlaceContent]) -> None:
+    """
+    Writes Qt's data member 'QPlaceContent::Collection
+    QDeclarativePlaceContentModel::m_content'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QPlaceContent](value)
+    if not isinstance(value, QMap[int, QPlaceContent]):
+      raise TypeException('m_content', value, QMap[int, QPlaceContent])
+    #  writes the data member QPlaceContent::Collection
+    #      QDeclarativePlaceContentModel::m_content
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel9m_content',
+        self._valueOf(value),
+    )
+
+  @m_suppliers.SET
+  def _setM_suppliers(self, value: QMap[str, QPlaceSupplier]) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QPlaceSupplier>
+    QDeclarativePlaceContentModel::m_suppliers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSupplier
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QPlaceSupplier](value)
+    if not isinstance(value, QMap[str, QPlaceSupplier]):
+      raise TypeException('m_suppliers', value, QMap[str, QPlaceSupplier])
+    #  writes the data member QMap<QString, QPlaceSupplier>
+    #      QDeclarativePlaceContentModel::m_suppliers
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel11m_suppliers',
+        self._valueOf(value),
+    )
+
+  @m_users.SET
+  def _setM_users(self, value: QMap[str, QPlaceUser]) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QPlaceUser>
+    QDeclarativePlaceContentModel::m_users'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceUser
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QPlaceUser](value)
+    if not isinstance(value, QMap[str, QPlaceUser]):
+      raise TypeException('m_users', value, QMap[str, QPlaceUser])
+    #  writes the data member QMap<QString, QPlaceUser>
+    #      QDeclarativePlaceContentModel::m_users
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel7m_users',
+        self._valueOf(value),
+    )
+
+  @m_place.SET
+  def _setM_place(self, value: QDeclarativePlace) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePlace *
+    QDeclarativePlaceContentModel::m_place'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativePlace
+    if not isinstance(value, (QDeclarativePlace, NoneType)):
+      raise TypeException('m_place', value, QDeclarativePlace, NoneType)
+    #  writes the data member QDeclarativePlace *
+    #      QDeclarativePlaceContentModel::m_place
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel7m_place',
+        self._addressOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: QPlaceContent.Type) -> None:
+    """
+    Writes Qt's data member 'QPlaceContent::Type
+    QDeclarativePlaceContentModel::m_type'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlaceContent.Type):
+      raise TypeException('m_type', value, QPlaceContent.Type)
+    #  writes the data member QPlaceContent::Type
+    #      QDeclarativePlaceContentModel::m_type
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel6m_type', value.value,
+    )
+
+  @m_batchSize.SET
+  def _setM_batchSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeclarativePlaceContentModel::m_batchSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_batchSize', value, int)
+    #  writes the data member int QDeclarativePlaceContentModel::m_batchSize
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel11m_batchSize', value,
+    )
+
+  @m_contentCount.SET
+  def _setM_contentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QDeclarativePlaceContentModel::m_contentCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_contentCount', value, int)
+    #  writes the data member int
+    #      QDeclarativePlaceContentModel::m_contentCount
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel14m_contentCount', value,
+    )
+
+  @m_reply.SET
+  def _setM_reply(self, value: QPlaceContentReply) -> None:
+    """
+    Writes Qt's data member 'QPlaceContentReply *
+    QDeclarativePlaceContentModel::m_reply'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPlaceContentReply
+    if not isinstance(value, (QPlaceContentReply, NoneType)):
+      raise TypeException('m_reply', value, QPlaceContentReply, NoneType)
+    #  writes the data member QPlaceContentReply *
+    #      QDeclarativePlaceContentModel::m_reply
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel7m_reply',
+        self._addressOf(value),
+    )
+
+  @m_nextRequest.SET
+  def _setM_nextRequest(self, value: QPlaceContentRequest) -> None:
+    """
+    Writes Qt's data member 'QPlaceContentRequest
+    QDeclarativePlaceContentModel::m_nextRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceContentRequest
+    if not isinstance(value, QPlaceContentRequest):
+      raise TypeException('m_nextRequest', value, QPlaceContentRequest)
+    #  writes the data member QPlaceContentRequest
+    #      QDeclarativePlaceContentModel::m_nextRequest
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel13m_nextRequest',
+        self._valueOf(value),
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativePlaceContentModel::m_complete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QDeclarativePlaceContentModel::m_complete
+    self.uglySide.call(
+        'ritual_set_29QDeclarativePlaceContentModel10m_complete', value,
+    )
 
   @overload(QDeclarativePlace)
   @overload(NoneType)

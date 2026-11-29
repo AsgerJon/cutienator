@@ -56,3 +56,22 @@ QV4::Heap::ResolveWrapperData *ritual_cast_QV4_Heap_ResolveWrapper_QV4_Heap_Reso
     QV4::Heap::ResolveWrapper *self) {
   return static_cast<QV4::Heap::ResolveWrapperData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QV4::Heap::ResolveWrapper::alreadyResolved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap14ResolveWrapper15alreadyResolved(
+    QV4::Heap::ResolveWrapper *self) {
+  return self->alreadyResolved;
+}
+
+//  writes the data member bool QV4::Heap::ResolveWrapper::alreadyResolved
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap14ResolveWrapper15alreadyResolved(
+    QV4::Heap::ResolveWrapper *self,
+    bool value) {
+  self->alreadyResolved = value;
+}

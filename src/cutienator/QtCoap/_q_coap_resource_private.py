@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -37,7 +39,10 @@ class QCoapResourcePrivate(QSharedData):
   -----------
 
   No function of Qt's QCoapResourcePrivate yet. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QCoapResourcePrivate
+  that Python can read are attributes, 8 in all: 'maximumSize',
+  'contentFormat', 'resourceType', 'interface', 'host', 'path', 'title',
+  'observable'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,19 @@ class QCoapResourcePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapResourcePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  maximumSize = Field()
+  contentFormat = Field()
+  resourceType = Field()
+  interface = Field()
+  host = Field()
+  path = Field()
+  title = Field()
+  observable = Field()
 
   #  Virtual Variables
 
@@ -89,9 +107,185 @@ class QCoapResourcePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @maximumSize.GET
+  def _getMaximumSize(self) -> int:
+    """
+    Reads Qt's data member 'int QCoapResourcePrivate::maximumSize'.
+    """
+    #  reads the data member int QCoapResourcePrivate::maximumSize
+    return self.uglySide.call(
+        'ritual_get_20QCoapResourcePrivate11maximumSize',
+    )
+
+  @contentFormat.GET
+  def _getContentFormat(self) -> int:
+    """
+    Reads Qt's data member 'uint QCoapResourcePrivate::contentFormat'.
+    """
+    #  reads the data member uint QCoapResourcePrivate::contentFormat
+    return self.uglySide.call(
+        'ritual_get_20QCoapResourcePrivate13contentFormat',
+    )
+
+  @resourceType.GET
+  def _getResourceType(self) -> str:
+    """
+    Reads Qt's data member 'QString QCoapResourcePrivate::resourceType'.
+    """
+    #  reads the data member QString QCoapResourcePrivate::resourceType
+    return self.uglySide.call(
+        'ritual_get_20QCoapResourcePrivate12resourceType',
+    )
+
+  @interface.GET
+  def _getInterface(self) -> str:
+    """
+    Reads Qt's data member 'QString QCoapResourcePrivate::interface'.
+    """
+    #  reads the data member QString QCoapResourcePrivate::interface
+    return self.uglySide.call('ritual_get_20QCoapResourcePrivate9interface')
+
+  @host.GET
+  def _getHost(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QCoapResourcePrivate::host' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCoapResourcePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHostAddress QCoapResourcePrivate::host
+    address = self.uglySide.call('ritual_get_20QCoapResourcePrivate4host')
+    from ..QtNetwork import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @path.GET
+  def _getPath(self) -> str:
+    """
+    Reads Qt's data member 'QString QCoapResourcePrivate::path'.
+    """
+    #  reads the data member QString QCoapResourcePrivate::path
+    return self.uglySide.call('ritual_get_20QCoapResourcePrivate4path')
+
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QCoapResourcePrivate::title'.
+    """
+    #  reads the data member QString QCoapResourcePrivate::title
+    return self.uglySide.call('ritual_get_20QCoapResourcePrivate5title')
+
+  @observable.GET
+  def _getObservable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCoapResourcePrivate::observable'.
+    """
+    #  reads the data member bool QCoapResourcePrivate::observable
+    return self.uglySide.call(
+        'ritual_get_20QCoapResourcePrivate10observable',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maximumSize.SET
+  def _setMaximumSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCoapResourcePrivate::maximumSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumSize', value, int)
+    #  writes the data member int QCoapResourcePrivate::maximumSize
+    self.uglySide.call(
+        'ritual_set_20QCoapResourcePrivate11maximumSize', value,
+    )
+
+  @contentFormat.SET
+  def _setContentFormat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QCoapResourcePrivate::contentFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('contentFormat', value, int)
+    #  writes the data member uint QCoapResourcePrivate::contentFormat
+    self.uglySide.call(
+        'ritual_set_20QCoapResourcePrivate13contentFormat', value,
+    )
+
+  @resourceType.SET
+  def _setResourceType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCoapResourcePrivate::resourceType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('resourceType', value, str)
+    #  writes the data member QString QCoapResourcePrivate::resourceType
+    self.uglySide.call(
+        'ritual_set_20QCoapResourcePrivate12resourceType', value,
+    )
+
+  @interface.SET
+  def _setInterface(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCoapResourcePrivate::interface'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('interface', value, str)
+    #  writes the data member QString QCoapResourcePrivate::interface
+    self.uglySide.call('ritual_set_20QCoapResourcePrivate9interface', value)
+
+  @host.SET
+  def _setHost(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress QCoapResourcePrivate::host'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('host', value, QHostAddress)
+    #  writes the data member QHostAddress QCoapResourcePrivate::host
+    self.uglySide.call(
+        'ritual_set_20QCoapResourcePrivate4host', self._valueOf(value),
+    )
+
+  @path.SET
+  def _setPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCoapResourcePrivate::path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('path', value, str)
+    #  writes the data member QString QCoapResourcePrivate::path
+    self.uglySide.call('ritual_set_20QCoapResourcePrivate4path', value)
+
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCoapResourcePrivate::title'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QCoapResourcePrivate::title
+    self.uglySide.call('ritual_set_20QCoapResourcePrivate5title', value)
+
+  @observable.SET
+  def _setObservable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCoapResourcePrivate::observable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('observable', value, bool)
+    #  writes the data member bool QCoapResourcePrivate::observable
+    self.uglySide.call(
+        'ritual_set_20QCoapResourcePrivate10observable', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +294,18 @@ class QCoapResourcePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCoapResourcePrivate:
+    """
+    Gives a new QCoapResourcePrivate made by Qt's copy constructor: a C++
+    QCoapResourcePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCoapResourcePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapResourcePrivate:
+    """As '__copy__': C++ copies a QCoapResourcePrivate whole."""
+    return QCoapResourcePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

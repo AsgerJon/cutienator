@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -52,7 +53,7 @@ class QTextFrameFormat(QTextFormat):
   'setBottomMargin', 'bottomMargin', 'setLeftMargin', 'leftMargin',
   'setRightMargin', 'rightMargin', 'setPadding', 'padding', 'setWidth',
   'width', 'setHeight', 'height', 'setPageBreakPolicy', 'pageBreakPolicy',
-  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -602,6 +603,18 @@ class QTextFrameFormat(QTextFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextFrameFormat:
+    """
+    Gives a new QTextFrameFormat made by Qt's copy constructor: a C++
+    QTextFrameFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextFrameFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextFrameFormat:
+    """As '__copy__': C++ copies a QTextFrameFormat whole."""
+    return QTextFrameFormat(self)
+
   @overload(QDataStream)
   def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
     """
@@ -657,6 +670,27 @@ class QTextFrameFormat(QTextFormat):
     #  QTextFrameFormat::QTextFrameFormat()
     self._noteCreation(QTextFrameFormat, lambda: Rituals.call(
         'ritual_ZN16QTextFrameFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextFrameFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QTextFrameFormat::QTextFrameFormat(const
+    QTextFrameFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextframeformat.html#QTextFrameFormat
+
+    Parameters
+    ----------
+
+    other : QTextFrameFormat
+      Passed on as a value: Qt reads the C++ QTextFrameFormat, which stays
+      Python's own.
+    """
+    #  QTextFrameFormat::QTextFrameFormat(const QTextFrameFormat &other)
+    self._noteCreation(QTextFrameFormat, lambda: Rituals.call(
+        'ritual_ZN16QTextFrameFormatC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QTextFormat)

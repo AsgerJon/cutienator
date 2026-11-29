@@ -373,3 +373,41 @@ void ritual_own_ZN28QQuickLabsPlatformFontDialog6onShowEP21QPlatformDialogHelper
 #endif  // QT_DEPRECATED_SINCE(6, 9)
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member QFont QQuickLabsPlatformFontDialog::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_28QQuickLabsPlatformFontDialog6m_font(
+    QQuickLabsPlatformFontDialog *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QQuickLabsPlatformFontDialog::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFontDialog6m_font(
+    QQuickLabsPlatformFontDialog *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QFont QQuickLabsPlatformFontDialog::m_currentFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_28QQuickLabsPlatformFontDialog13m_currentFont(
+    QQuickLabsPlatformFontDialog *self) {
+  return &self->m_currentFont;
+}
+
+//  writes the data member QFont QQuickLabsPlatformFontDialog::m_currentFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickLabsPlatformFontDialog13m_currentFont(
+    QQuickLabsPlatformFontDialog *self,
+    const QFont *value) {
+  self->m_currentFont = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

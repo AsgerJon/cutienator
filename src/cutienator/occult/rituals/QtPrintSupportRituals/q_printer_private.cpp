@@ -132,3 +132,219 @@ void ritual_drop_QPrinterPrivate__QList_const_QPicture(
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PRINTER)
+
+//  QPrinterPrivate::QPrinterPrivate(const QPrinterPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPrinterPrivate *ritual_ZN15QPrinterPrivateC1ERKS_(
+    const QPrinterPrivate *other) {
+  return new QPrinterPrivate(*other);
+}
+
+//  reads the data member QPrinter::PrinterMode QPrinterPrivate::printerMode
+extern "C" Q_DECL_EXPORT
+QPrinter::PrinterMode ritual_get_15QPrinterPrivate11printerMode(
+    QPrinterPrivate *self) {
+  return self->printerMode;
+}
+
+//  writes the data member QPrinter::PrinterMode QPrinterPrivate::printerMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate11printerMode(
+    QPrinterPrivate *self,
+    QPrinter::PrinterMode value) {
+  self->printerMode = value;
+}
+
+//  reads the data member QPrinter::OutputFormat
+//      QPrinterPrivate::outputFormat
+extern "C" Q_DECL_EXPORT
+QPrinter::OutputFormat ritual_get_15QPrinterPrivate12outputFormat(
+    QPrinterPrivate *self) {
+  return self->outputFormat;
+}
+
+//  writes the data member QPrinter::OutputFormat
+//      QPrinterPrivate::outputFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate12outputFormat(
+    QPrinterPrivate *self,
+    QPrinter::OutputFormat value) {
+  self->outputFormat = value;
+}
+
+//  reads the data member QPrintEngine * QPrinterPrivate::printEngine
+extern "C" Q_DECL_EXPORT
+QPrintEngine *ritual_get_15QPrinterPrivate11printEngine(
+    QPrinterPrivate *self) {
+  return self->printEngine;
+}
+
+//  writes the data member QPrintEngine * QPrinterPrivate::printEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate11printEngine(
+    QPrinterPrivate *self,
+    QPrintEngine *value) {
+  self->printEngine = value;
+}
+
+//  reads the data member QPaintEngine * QPrinterPrivate::paintEngine
+extern "C" Q_DECL_EXPORT
+QPaintEngine *ritual_get_15QPrinterPrivate11paintEngine(
+    QPrinterPrivate *self) {
+  return self->paintEngine;
+}
+
+//  writes the data member QPaintEngine * QPrinterPrivate::paintEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate11paintEngine(
+    QPrinterPrivate *self,
+    QPaintEngine *value) {
+  self->paintEngine = value;
+}
+
+//  reads the data member QPrintEngine * QPrinterPrivate::realPrintEngine
+extern "C" Q_DECL_EXPORT
+QPrintEngine *ritual_get_15QPrinterPrivate15realPrintEngine(
+    QPrinterPrivate *self) {
+  return self->realPrintEngine;
+}
+
+//  writes the data member QPrintEngine * QPrinterPrivate::realPrintEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate15realPrintEngine(
+    QPrinterPrivate *self,
+    QPrintEngine *value) {
+  self->realPrintEngine = value;
+}
+
+//  reads the data member QPaintEngine * QPrinterPrivate::realPaintEngine
+extern "C" Q_DECL_EXPORT
+QPaintEngine *ritual_get_15QPrinterPrivate15realPaintEngine(
+    QPrinterPrivate *self) {
+  return self->realPaintEngine;
+}
+
+//  writes the data member QPaintEngine * QPrinterPrivate::realPaintEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate15realPaintEngine(
+    QPrinterPrivate *self,
+    QPaintEngine *value) {
+  self->realPaintEngine = value;
+}
+
+#if QT_CONFIG(printpreviewwidget)
+//  reads the data member QPreviewPaintEngine *
+//      QPrinterPrivate::previewEngine
+extern "C" Q_DECL_EXPORT
+QPreviewPaintEngine *ritual_get_15QPrinterPrivate13previewEngine(
+    QPrinterPrivate *self) {
+  return self->previewEngine;
+}
+#endif  // QT_CONFIG(printpreviewwidget)
+
+#if QT_CONFIG(printpreviewwidget)
+//  writes the data member QPreviewPaintEngine *
+//      QPrinterPrivate::previewEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate13previewEngine(
+    QPrinterPrivate *self,
+    QPreviewPaintEngine *value) {
+  self->previewEngine = value;
+}
+#endif  // QT_CONFIG(printpreviewwidget)
+
+//  reads the data member QPrinter * QPrinterPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QPrinter *ritual_get_15QPrinterPrivate5q_ptr(QPrinterPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QPrinter * QPrinterPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate5q_ptr(
+    QPrinterPrivate *self,
+    QPrinter *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QPrinter::PrintRange QPrinterPrivate::printRange
+extern "C" Q_DECL_EXPORT
+QPrinter::PrintRange ritual_get_15QPrinterPrivate10printRange(
+    QPrinterPrivate *self) {
+  return self->printRange;
+}
+
+//  writes the data member QPrinter::PrintRange QPrinterPrivate::printRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate10printRange(
+    QPrinterPrivate *self,
+    QPrinter::PrintRange value) {
+  self->printRange = value;
+}
+
+//  reads the data member uint QPrinterPrivate::use_default_engine
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPrinterPrivate18use_default_engine(
+    QPrinterPrivate *self) {
+  return self->use_default_engine;
+}
+
+//  writes the data member uint QPrinterPrivate::use_default_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate18use_default_engine(
+    QPrinterPrivate *self,
+    uint value) {
+  self->use_default_engine = value;
+}
+
+//  reads the data member uint QPrinterPrivate::had_default_engines
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPrinterPrivate19had_default_engines(
+    QPrinterPrivate *self) {
+  return self->had_default_engines;
+}
+
+//  writes the data member uint QPrinterPrivate::had_default_engines
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate19had_default_engines(
+    QPrinterPrivate *self,
+    uint value) {
+  self->had_default_engines = value;
+}
+
+//  reads the data member uint QPrinterPrivate::validPrinter
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPrinterPrivate12validPrinter(QPrinterPrivate *self) {
+  return self->validPrinter;
+}
+
+//  writes the data member uint QPrinterPrivate::validPrinter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate12validPrinter(
+    QPrinterPrivate *self,
+    uint value) {
+  self->validPrinter = value;
+}
+
+//  reads the data member uint QPrinterPrivate::hasCustomPageMargins
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QPrinterPrivate20hasCustomPageMargins(
+    QPrinterPrivate *self) {
+  return self->hasCustomPageMargins;
+}
+
+//  writes the data member uint QPrinterPrivate::hasCustomPageMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPrinterPrivate20hasCustomPageMargins(
+    QPrinterPrivate *self,
+    uint value) {
+  self->hasCustomPageMargins = value;
+}
+
+#endif  // !defined(QT_NO_PRINTER)

@@ -14,14 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import QStringList
+from ..occult import Rituals
+from ..QtCore import Qt, QList, QStringList
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class StyleSelector(CuteMixin, metaclass=MetaCute):
@@ -33,22 +41,20 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::StyleSelector that has a ritual and that
-  Python can call so far, 12 names in all: 'nodeNameEquals',
-  'attributeValue', 'hasAttributes', 'nodeIds', 'nodeNames', 'isNullNode',
-  'parentNode', 'previousSiblingNode', 'duplicateNode', 'freeNode',
-  'selectorMatches', 'basicSelectorMatches'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  Python can call so far, 14 names in all: 'styleRulesForNode',
+  'declarationsForNode', 'nodeNameEquals', 'attributeValue', 'hasAttributes',
+  'nodeIds', 'nodeNames', 'isNullNode', 'parentNode', 'previousSiblingNode',
+  'duplicateNode', 'freeNode', 'selectorMatches', 'basicSelectorMatches'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back. The data members of Qt's QCss::StyleSelector that
+  Python can read are attributes, 3 in all: 'styleSheets', 'medium',
+  'nameCaseSensitivity'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCss::StyleSelector::~StyleSelector()': the destructor: Python
     never removes a C++ QCss::StyleSelector.
-  - Qt's 'QList<StyleRule> QCss::StyleSelector::styleRulesForNode(NodePtr
-    node)': gives a type Python has no way to take yet.
-  - Qt's 'QList<Declaration> QCss::StyleSelector::declarationsForNode(NodePtr
-    node, const char *extraPseudo)': gives a type Python has no way to take
-    yet.
   - Qt's 'void QCss::StyleSelector::matchRule(NodePtr node, const StyleRule
     &rules, StyleSheetOrigin origin, int depth, std::multimap<uint64_t,
     StyleRule> *weightedRules) const': names 'std::multimap<uint64_t,
@@ -73,9 +79,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QCss::StyleSelector.
   - Each name of Qt's QCss::StyleSelector that has no cute function yet,
-    '__init__', 'declarationsForNode', 'matchRule', 'styleRulesForNode',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    '__init__', 'matchRule', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCss::StyleSelector, each a class in here
@@ -94,9 +99,10 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QCss::StyleSelector::NodePtr yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QCss::StyleSelector::NodePtr yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCss::StyleSelector::NodePtr that Python can read are attributes, 1 in
+    all: 'id'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -104,6 +110,8 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     - Qt's 'QCss::StyleSelector::NodePtr::~NodePtr()': the destructor: Python
       removes its C++ QCss::StyleSelector::NodePtr by it, and has no other
       use for it.
+    - Qt's 'reads the data member void * QCss::StyleSelector::NodePtr::ptr':
+      gives 'void', which has no cute class yet.
 
     What to expect
     --------------
@@ -141,6 +149,13 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCss::StyleSelector::NodePtr, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    id = Field()
 
     #  Virtual Variables
 
@@ -148,9 +163,28 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @id.GET
+    def _getId(self) -> int:
+      """
+      Reads Qt's data member 'int QCss::StyleSelector::NodePtr::id'.
+      """
+      #  reads the data member int QCss::StyleSelector::NodePtr::id
+      return self.uglySide.call('ritual_get_4QCss13StyleSelector7NodePtr2id')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.SET
+    def _setId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QCss::StyleSelector::NodePtr::id'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('id', value, int)
+      #  writes the data member int QCss::StyleSelector::NodePtr::id
+      self.uglySide.call('ritual_set_4QCss13StyleSelector7NodePtr2id', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,9 +194,61 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NodePtr:
+      """
+      Gives a new QCss::StyleSelector::NodePtr made by Qt's copy constructor:
+      a C++ QCss::StyleSelector::NodePtr of its own, which Python owns,
+      holding what this one holds.
+      """
+      return StyleSelector.NodePtr(self)
+
+    def __deepcopy__(self, memo: dict) -> NodePtr:
+      """As '__copy__': C++ copies a QCss::StyleSelector::NodePtr whole."""
+      return StyleSelector.NodePtr(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCss::StyleSelector::NodePtr::NodePtr()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcss-styleselector-nodeptr.html#NodePtr
+      """
+      #  QCss::StyleSelector::NodePtr::NodePtr()
+      self._noteCreation(StyleSelector.NodePtr, lambda: Rituals.call(
+          'ritual_ZN4QCss13StyleSelector7NodePtrC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: StyleSelector.NodePtr) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCss::StyleSelector::NodePtr::NodePtr(const
+      QCss::StyleSelector::NodePtr &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcss-styleselector-nodeptr.html#NodePtr
+
+      Parameters
+      ----------
+
+      other : StyleSelector.NodePtr
+        Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
+        which stays Python's own.
+      """
+      #  QCss::StyleSelector::NodePtr::NodePtr(const
+      #      QCss::StyleSelector::NodePtr &other)
+      self._noteCreation(StyleSelector.NodePtr, lambda: Rituals.call(
+          'ritual_ZN4QCss13StyleSelector7NodePtrC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,12 +372,55 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::StyleSelector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  styleSheets = Field()
+  medium = Field()
+  nameCaseSensitivity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @styleSheets.GET
+  def _getStyleSheets(self) -> QList[QCss.StyleSheet]:
+    """
+    Reads Qt's data member 'QList<QCss::StyleSheet>
+    QCss::StyleSelector::styleSheets' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCss::StyleSelector. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<StyleSheet>
+    #      QCss::StyleSelector::styleSheets
+    address = self.uglySide.call(
+        'ritual_get_4QCss13StyleSelector11styleSheets',
+    )
+    return QList[QCss.StyleSheet]._cuteInside(address, self)
+
+  @medium.GET
+  def _getMedium(self) -> str:
+    """
+    Reads Qt's data member 'QString QCss::StyleSelector::medium'.
+    """
+    #  reads the data member QString QCss::StyleSelector::medium
+    return self.uglySide.call('ritual_get_4QCss13StyleSelector6medium')
+
+  @nameCaseSensitivity.GET
+  def _getNameCaseSensitivity(self) -> Qt.CaseSensitivity:
+    """
+    Reads Qt's data member 'Qt::CaseSensitivity
+    QCss::StyleSelector::nameCaseSensitivity'.
+    """
+    #  reads the data member Qt::CaseSensitivity
+    #      QCss::StyleSelector::nameCaseSensitivity
+    return Qt.CaseSensitivity(self.uglySide.call(
+        'ritual_get_4QCss13StyleSelector19nameCaseSensitivity',
+    ))
 
   @overload(NodePtr, str)
   def nodeNameEquals(self, node: NodePtr, nodeName: str) -> bool:
@@ -610,6 +739,49 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @styleSheets.SET
+  def _setStyleSheets(self, value: QList[QCss.StyleSheet]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::StyleSheet>
+    QCss::StyleSelector::styleSheets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.StyleSheet](value)
+    if not isinstance(value, QList[QCss.StyleSheet]):
+      raise TypeException('styleSheets', value, QList[QCss.StyleSheet])
+    #  writes the data member QList<StyleSheet>
+    #      QCss::StyleSelector::styleSheets
+    self.uglySide.call(
+        'ritual_set_4QCss13StyleSelector11styleSheets', self._valueOf(value),
+    )
+
+  @medium.SET
+  def _setMedium(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCss::StyleSelector::medium'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('medium', value, str)
+    #  writes the data member QString QCss::StyleSelector::medium
+    self.uglySide.call('ritual_set_4QCss13StyleSelector6medium', value)
+
+  @nameCaseSensitivity.SET
+  def _setNameCaseSensitivity(self, value: Qt.CaseSensitivity) -> None:
+    """
+    Writes Qt's data member 'Qt::CaseSensitivity
+    QCss::StyleSelector::nameCaseSensitivity'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CaseSensitivity):
+      raise TypeException('nameCaseSensitivity', value, Qt.CaseSensitivity)
+    #  writes the data member Qt::CaseSensitivity
+    #      QCss::StyleSelector::nameCaseSensitivity
+    self.uglySide.call(
+        'ritual_set_4QCss13StyleSelector19nameCaseSensitivity', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,6 +828,77 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(NodePtr)
+  def styleRulesForNode(self, node: NodePtr) -> QList[QCss.StyleRule]:
+    """
+    Calls Qt's 'QList<StyleRule>
+    QCss::StyleSelector::styleRulesForNode(NodePtr node)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-styleselector.html#styleRulesForNode
+
+    Parameters
+    ----------
+
+    node : NodePtr
+      Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
+      which stays Python's own.
+
+    Returns
+    -------
+
+    QList[QCss.StyleRule]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<StyleRule> QCss::StyleSelector::styleRulesForNode(NodePtr node)
+    address = self.uglySide.call(
+        'ritual_ZN4QCss13StyleSelector17styleRulesForNodeENS0_7NodePtrE',
+        self._valueOf(node),
+    )
+    return QList[QCss.StyleRule]._cuteOwning(address)
+
+  @overload(NodePtr)
+  @overload(NodePtr, str)
+  @overload(NodePtr, NoneType)
+  def declarationsForNode(
+      self,
+      node: NodePtr,
+      extraPseudo: Optional[str] = None,
+  ) -> QList[QCss.Declaration]:
+    """
+    Calls Qt's 'QList<Declaration>
+    QCss::StyleSelector::declarationsForNode(NodePtr node, const char
+    *extraPseudo)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcss-styleselector.html#declarationsForNode
+
+    Parameters
+    ----------
+
+    node : NodePtr
+      Passed on as a value: Qt reads the C++ QCss::StyleSelector::NodePtr,
+      which stays Python's own.
+
+    extraPseudo : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    Returns
+    -------
+
+    QList[QCss.Declaration]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Declaration> QCss::StyleSelector::declarationsForNode(NodePtr
+    #      node, const char *extraPseudo)
+    address = self.uglySide.call(
+        'ritual_ZN4QCss13StyleSelector19declarationsForNodeENS0_7NodePtrEPK'
+        'c',
+        self._valueOf(node), self._bytesOf(extraPseudo),
+    )
+    return QList[QCss.Declaration]._cuteOwning(address)
+
+  @overload(NodePtr)
   def freeNode(self, node: NodePtr) -> None:
     """
     Calls Qt's 'void QCss::StyleSelector::freeNode(NodePtr node) const'.
@@ -676,19 +919,6 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def declarationsForNode(*__, **_) -> Never:
-    """
-    Qt's 'QList<Declaration> QCss::StyleSelector::declarationsForNode(NodePtr
-    node, const char *extraPseudo)': gives a type Python has no way to take
-    yet.
-    """
-    raise NotImplementedError(
-        "'QCss.StyleSelector.declarationsForNode' has no cute function yet. "
-        "Qt's 'QList<Declaration> "
-        "QCss::StyleSelector::declarationsForNode(NodePtr node, const char "
-        "*extraPseudo)': gives a type Python has no way to take yet.")
-
-  @staticmethod
   def matchRule(*__, **_) -> Never:
     """
     Qt's 'void QCss::StyleSelector::matchRule(NodePtr node, const StyleRule
@@ -703,15 +933,3 @@ class StyleSelector(CuteMixin, metaclass=MetaCute):
         "std::multimap<uint64_t, StyleRule> *weightedRules) const': names "
         "'std::multimap<uint64_t, QCss::StyleRule>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def styleRulesForNode(*__, **_) -> Never:
-    """
-    Qt's 'QList<StyleRule> QCss::StyleSelector::styleRulesForNode(NodePtr
-    node)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCss.StyleSelector.styleRulesForNode' has no cute function yet. "
-        "Qt's 'QList<StyleRule> "
-        "QCss::StyleSelector::styleRulesForNode(NodePtr node)': gives a "
-        "type Python has no way to take yet.")

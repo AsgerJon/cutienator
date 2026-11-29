@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class LengthData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,9 @@ class LengthData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::LengthData yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QCss::LengthData yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCss::LengthData that Python
+  can read are attributes, 1 in all: 'number'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +81,12 @@ class LengthData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::LengthData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  number = Field()
 
   #  Virtual Variables
 
@@ -81,9 +94,28 @@ class LengthData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @number.GET
+  def _getNumber(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCss::LengthData::number'.
+    """
+    #  reads the data member qreal QCss::LengthData::number
+    return self.uglySide.call('ritual_get_4QCss10LengthData6number')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @number.SET
+  def _setNumber(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCss::LengthData::number'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('number', value, int, float)
+    #  writes the data member qreal QCss::LengthData::number
+    self.uglySide.call('ritual_set_4QCss10LengthData6number', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +125,54 @@ class LengthData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> LengthData:
+    """
+    Gives a new QCss::LengthData made by Qt's copy constructor: a C++
+    QCss::LengthData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return LengthData(self)
+
+  def __deepcopy__(self, memo: dict) -> LengthData:
+    """As '__copy__': C++ copies a QCss::LengthData whole."""
+    return LengthData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::LengthData::LengthData()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-lengthdata.html#LengthData
+    """
+    #  QCss::LengthData::LengthData()
+    self._noteCreation(LengthData, lambda: Rituals.call(
+        'ritual_ZN4QCss10LengthDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LengthData) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::LengthData::LengthData(const
+    QCss::LengthData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-lengthdata.html#LengthData
+
+    Parameters
+    ----------
+
+    other : LengthData
+      Passed on as a value: Qt reads the C++ QCss::LengthData, which stays
+      Python's own.
+    """
+    #  QCss::LengthData::LengthData(const QCss::LengthData &other)
+    self._noteCreation(LengthData, lambda: Rituals.call(
+        'ritual_ZN4QCss10LengthDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

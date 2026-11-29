@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..Qt3DCore import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,8 +35,7 @@ class JointManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::JointManager that has a ritual
   and that Python can call so far, 2 names in all: 'addDirtyJoint',
-  'removeDirtyJoint'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'removeDirtyJoint'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +98,21 @@ class JointManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::JointManager::JointManager()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-jointmanager.html#JointManager
+    """
+    #  Qt3DRender::Render::JointManager::JointManager()
+    self._noteCreation(JointManager, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render12JointManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

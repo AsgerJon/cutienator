@@ -160,6 +160,220 @@
     ],
     "ritual_drop_QQuickWindowPrivate__std_pair_QQuickItem_QQuickPointerHandler": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate11contentItem": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate11contentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13deliveryAgent": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13deliveryAgent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate10cursorItem": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate10cursorItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13cursorHandler": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13cursorHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate19updatePaintNodeData": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate19updatePaintNodeData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13dirtyItemList": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13dirtyItemList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate15cleanupNodeList": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate15cleanupNodeList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13itemsToPolish": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13itemsToPolish": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate32lastReportedItemDevicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate32lastReportedItemDevicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickWindowPrivate28physicalDpiChangedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate28physicalDpiChangedConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate35needsChildWindowStackingOrderUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate35needsChildWindowStackingOrderUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWindowPrivate7context": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate7context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate8renderer": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate17visualizationMode": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate17visualizationMode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13windowManager": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13windowManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13renderControl": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13renderControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate10clearColor": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate10clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate18persistentGraphics": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate18persistentGraphics": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate20persistentSceneGraph": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate20persistentSceneGraph": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate12inDestructor": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate12inDestructor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate18customRenderTarget": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate18customRenderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate19customDeviceObjects": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate19customDeviceObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate14graphicsConfig": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate14graphicsConfig": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate20incubationController": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate20incubationController": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate23beforeSynchronizingJobs": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate23beforeSynchronizingJobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate22afterSynchronizingJobs": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate22afterSynchronizingJobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate19beforeRenderingJobs": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate19beforeRenderingJobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate18afterRenderingJobs": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate18afterRenderingJobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate13afterSwapJobs": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate13afterSwapJobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate12rhiStateInfo": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate12rhiStateInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate3rhi": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate3rhi": ["nothing", "address", "address"],
+    "ritual_get_19QQuickWindowPrivate9swapchain": ["address", "address"],
+    "ritual_set_19QQuickWindowPrivate9swapchain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate24depthStencilForSwapchain": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate24depthStencilForSwapchain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate18rpDescForSwapchain": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate18rpDescForSwapchain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickWindowPrivate18hasActiveSwapchain": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate18hasActiveSwapchain": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate22hasRenderableSwapchain": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate22hasRenderableSwapchain": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate29swapchainJustBecameRenderable": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate29swapchainJustBecameRenderable": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate14updatesEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate14updatesEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QQuickWindowPrivate17pendingFontUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate17pendingFontUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWindowPrivate19windowEventDispatch": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate19windowEventDispatch": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQuickWindowPrivate26rmbContextMenuEventEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickWindowPrivate26rmbContextMenuEventEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

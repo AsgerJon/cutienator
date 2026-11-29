@@ -294,3 +294,55 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK7QSvgUse4typeEv(const QSvgUse *self) {
   return self->QSvgUse::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSvgNode * QSvgUse::m_link
+extern "C" Q_DECL_EXPORT
+QSvgNode *ritual_get_7QSvgUse6m_link(QSvgUse *self) {
+  return self->m_link;
+}
+
+//  writes the data member QSvgNode * QSvgUse::m_link
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSvgUse6m_link(QSvgUse *self, QSvgNode *value) {
+  self->m_link = value;
+}
+
+//  reads the data member QPointF QSvgUse::m_start
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_7QSvgUse7m_start(QSvgUse *self) {
+  return &self->m_start;
+}
+
+//  writes the data member QPointF QSvgUse::m_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSvgUse7m_start(QSvgUse *self, const QPointF *value) {
+  self->m_start = *value;
+}
+
+//  reads the data member QString QSvgUse::m_linkId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_7QSvgUse8m_linkId(QSvgUse *self) {
+  return new QString(self->m_linkId);
+}
+
+//  writes the data member QString QSvgUse::m_linkId
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSvgUse8m_linkId(QSvgUse *self, const QString *value) {
+  self->m_linkId = *value;
+}
+
+//  reads the data member bool QSvgUse::m_recursing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_7QSvgUse11m_recursing(QSvgUse *self) {
+  return self->m_recursing;
+}
+
+//  writes the data member bool QSvgUse::m_recursing
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSvgUse11m_recursing(QSvgUse *self, bool value) {
+  self->m_recursing = value;
+}

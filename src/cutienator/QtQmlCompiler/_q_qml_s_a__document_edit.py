@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -158,6 +159,18 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> DocumentEdit:
+    """
+    Gives a new QQmlSA::DocumentEdit made by Qt's copy constructor: a C++
+    QQmlSA::DocumentEdit of its own, which Python owns, holding what this one
+    holds.
+    """
+    return DocumentEdit(self)
+
+  def __deepcopy__(self, memo: dict) -> DocumentEdit:
+    """As '__copy__': C++ copies a QQmlSA::DocumentEdit whole."""
+    return DocumentEdit(self)
 
   @overload(THIS)
   def __eq__(self, rhs: DocumentEdit) -> bool:
@@ -318,3 +331,16 @@ class DocumentEdit(CuteMixin, metaclass=MetaCute):
     #  DocumentEditPrivate *QQmlSA::DocumentEdit::d_func()
     address = self.uglySide.call('ritual_ZN6QQmlSA12DocumentEdit6d_funcEv')
     return QQmlSA.DocumentEditPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QQmlSA::DocumentEdit>': the list of QQmlSA::DocumentEdit,
+#  which 'QList[DocumentEdit]' gives. It is made here, so that there is one
+#  as soon as there can be a QQmlSA::DocumentEdit.
+QList.createKind(
+    DocumentEdit, 'value',
+    make='ritual_list_make_QQmlSA__DocumentEdit',
+    add='ritual_list_add_QQmlSA__DocumentEdit',
+    size='ritual_list_size_QQmlSA__DocumentEdit',
+    at='ritual_list_at_QQmlSA__DocumentEdit',
+    drop='ritual_list_drop_QQmlSA__DocumentEdit',
+)

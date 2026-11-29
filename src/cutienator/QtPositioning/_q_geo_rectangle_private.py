@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
   Every function of Qt's QGeoRectanglePrivate that has a ritual and that
   Python can call so far, 9 names in all: 'isValid', 'isEmpty', 'contains',
   'center', 'boundingGeoRectangle', 'extendRectangle', 'clone', '__eq__',
-  'hash'. It can be made from Python, in 3 ways; see '__init__'.
+  'hash'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QGeoRectanglePrivate that Python can read are attributes, 2
+  in all: 'topLeft', 'bottomRight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,47 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoRectanglePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  topLeft = Field()
+  bottomRight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @topLeft.GET
+  def _getTopLeft(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate QGeoRectanglePrivate::topLeft' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoRectanglePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoCoordinate QGeoRectanglePrivate::topLeft
+    address = self.uglySide.call('ritual_get_20QGeoRectanglePrivate7topLeft')
+    from . import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
+  @bottomRight.GET
+  def _getBottomRight(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate QGeoRectanglePrivate::bottomRight'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoRectanglePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoCoordinate QGeoRectanglePrivate::bottomRight
+    address = self.uglySide.call(
+        'ritual_get_20QGeoRectanglePrivate11bottomRight',
+    )
+    from . import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -239,6 +278,37 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @topLeft.SET
+  def _setTopLeft(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate QGeoRectanglePrivate::topLeft'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('topLeft', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate QGeoRectanglePrivate::topLeft
+    self.uglySide.call(
+        'ritual_set_20QGeoRectanglePrivate7topLeft', self._valueOf(value),
+    )
+
+  @bottomRight.SET
+  def _setBottomRight(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate
+    QGeoRectanglePrivate::bottomRight'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('bottomRight', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate
+    #      QGeoRectanglePrivate::bottomRight
+    self.uglySide.call(
+        'ritual_set_20QGeoRectanglePrivate11bottomRight',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,6 +316,18 @@ class QGeoRectanglePrivate(QGeoShapePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoRectanglePrivate:
+    """
+    Gives a new QGeoRectanglePrivate made by Qt's copy constructor: a C++
+    QGeoRectanglePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoRectanglePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoRectanglePrivate:
+    """As '__copy__': C++ copies a QGeoRectanglePrivate whole."""
+    return QGeoRectanglePrivate(self)
 
   @overload(QGeoShapePrivate)
   def __eq__(self, other: QGeoShapePrivate) -> bool:

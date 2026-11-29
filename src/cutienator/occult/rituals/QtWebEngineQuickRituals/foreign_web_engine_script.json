@@ -8,6 +8,8 @@
     "ritual_ZN22ForeignWebEngineScript20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22ForeignWebEngineScriptD1Ev": ["nothing", "address"]
+    "ritual_ZN22ForeignWebEngineScriptD1Ev": ["nothing", "address"],
+    "ritual_ZN22ForeignWebEngineScriptC1Ev": ["address"],
+    "ritual_ZN22ForeignWebEngineScriptC1ERKS_": ["address", "address"]
   }
 }

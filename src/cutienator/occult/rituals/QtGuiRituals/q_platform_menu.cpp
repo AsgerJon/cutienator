@@ -286,3 +286,19 @@ QPlatformMenu *ritual_own_ZNK13QPlatformMenu13createSubMenuEv(
     const QPlatformMenu *self) {
   return self->QPlatformMenu::createSubMenu();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quintptr QPlatformMenu::m_tag
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_13QPlatformMenu5m_tag(QPlatformMenu *self) {
+  return self->m_tag;
+}
+
+//  writes the data member quintptr QPlatformMenu::m_tag
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QPlatformMenu5m_tag(QPlatformMenu *self, quintptr value) {
+  self->m_tag = value;
+}

@@ -34,6 +34,36 @@
     ],
     "ritual_own_ZN39QDeclarativeGeoMapItemTransitionManager8finishedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_39QDeclarativeGeoMapItemTransitionManager9m_mapItem": [
+      "address", "address"
+    ],
+    "ritual_set_39QDeclarativeGeoMapItemTransitionManager9m_mapItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QDeclarativeGeoMapItemTransitionManager6m_view": [
+      "address", "address"
+    ],
+    "ritual_set_39QDeclarativeGeoMapItemTransitionManager6m_view": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QDeclarativeGeoMapItemTransitionManager12enterActions": [
+      "address", "address"
+    ],
+    "ritual_set_39QDeclarativeGeoMapItemTransitionManager12enterActions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QDeclarativeGeoMapItemTransitionManager11exitActions": [
+      "address", "address"
+    ],
+    "ritual_set_39QDeclarativeGeoMapItemTransitionManager11exitActions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QDeclarativeGeoMapItemTransitionManager17m_transitionState": [
+      "int", "address"
+    ],
+    "ritual_set_39QDeclarativeGeoMapItemTransitionManager17m_transitionState": [
+      "nothing", "address", "int"
     ]
   }
 }

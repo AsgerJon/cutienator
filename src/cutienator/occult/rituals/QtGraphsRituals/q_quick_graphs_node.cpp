@@ -1156,3 +1156,255 @@ void ritual_drop_QQuickGraphsNode__QQmlListProperty_QCustom3DItem(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+#include <QtGraphs/qcustom3ditem.h>
+
+//  reads the data member QList<QAbstract3DSeries *>
+//      QQuickGraphsNode::m_seriesList
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DSeries *> *ritual_get_16QQuickGraphsNode12m_seriesList(
+    QQuickGraphsNode *self) {
+  return &self->m_seriesList;
+}
+
+//  writes the data member QList<QAbstract3DSeries *>
+//      QQuickGraphsNode::m_seriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode12m_seriesList(
+    QQuickGraphsNode *self,
+    const QList<QAbstract3DSeries *> *value) {
+  self->m_seriesList = *value;
+}
+
+//  reads the data member QtGraphs3D::SelectionFlags
+//      QQuickGraphsNode::m_selectionMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsNode15m_selectionMode(QQuickGraphsNode *self) {
+  return static_cast<int>(self->m_selectionMode.toInt());
+}
+
+//  writes the data member QtGraphs3D::SelectionFlags
+//      QQuickGraphsNode::m_selectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode15m_selectionMode(
+    QQuickGraphsNode *self,
+    int value) {
+  self->m_selectionMode = QFlags<QtGraphs3D::SelectionFlag>::fromInt(value);
+}
+
+//  reads the data member QAbstract3DAxis * QQuickGraphsNode::m_axisX
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_16QQuickGraphsNode7m_axisX(
+    QQuickGraphsNode *self) {
+  return self->m_axisX;
+}
+
+//  writes the data member QAbstract3DAxis * QQuickGraphsNode::m_axisX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode7m_axisX(
+    QQuickGraphsNode *self,
+    QAbstract3DAxis *value) {
+  self->m_axisX = value;
+}
+
+//  reads the data member QAbstract3DAxis * QQuickGraphsNode::m_axisY
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_16QQuickGraphsNode7m_axisY(
+    QQuickGraphsNode *self) {
+  return self->m_axisY;
+}
+
+//  writes the data member QAbstract3DAxis * QQuickGraphsNode::m_axisY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode7m_axisY(
+    QQuickGraphsNode *self,
+    QAbstract3DAxis *value) {
+  self->m_axisY = value;
+}
+
+//  reads the data member QAbstract3DAxis * QQuickGraphsNode::m_axisZ
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_16QQuickGraphsNode7m_axisZ(
+    QQuickGraphsNode *self) {
+  return self->m_axisZ;
+}
+
+//  writes the data member QAbstract3DAxis * QQuickGraphsNode::m_axisZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode7m_axisZ(
+    QQuickGraphsNode *self,
+    QAbstract3DAxis *value) {
+  self->m_axisZ = value;
+}
+
+//  reads the data member QGraphsTheme * QQuickGraphsNode::m_theme
+extern "C" Q_DECL_EXPORT
+QGraphsTheme *ritual_get_16QQuickGraphsNode7m_theme(QQuickGraphsNode *self) {
+  return self->m_theme;
+}
+
+//  writes the data member QGraphsTheme * QQuickGraphsNode::m_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode7m_theme(
+    QQuickGraphsNode *self,
+    QGraphsTheme *value) {
+  self->m_theme = value;
+}
+
+//  reads the data member qreal QQuickGraphsNode::m_aspectRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsNode13m_aspectRatio(QQuickGraphsNode *self) {
+  return self->m_aspectRatio;
+}
+
+//  writes the data member qreal QQuickGraphsNode::m_aspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode13m_aspectRatio(
+    QQuickGraphsNode *self,
+    qreal value) {
+  self->m_aspectRatio = value;
+}
+
+//  reads the data member QtGraphs3D::OptimizationHint
+//      QQuickGraphsNode::m_optimizationHint
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::OptimizationHint ritual_get_16QQuickGraphsNode18m_optimizationHint(
+    QQuickGraphsNode *self) {
+  return self->m_optimizationHint;
+}
+
+//  writes the data member QtGraphs3D::OptimizationHint
+//      QQuickGraphsNode::m_optimizationHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode18m_optimizationHint(
+    QQuickGraphsNode *self,
+    QtGraphs3D::OptimizationHint value) {
+  self->m_optimizationHint = value;
+}
+
+//  reads the data member bool QQuickGraphsNode::m_polar
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsNode7m_polar(QQuickGraphsNode *self) {
+  return self->m_polar;
+}
+
+//  writes the data member bool QQuickGraphsNode::m_polar
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode7m_polar(
+    QQuickGraphsNode *self,
+    bool value) {
+  self->m_polar = value;
+}
+
+//  reads the data member float QQuickGraphsNode::m_labelMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsNode13m_labelMargin(QQuickGraphsNode *self) {
+  return self->m_labelMargin;
+}
+
+//  writes the data member float QQuickGraphsNode::m_labelMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode13m_labelMargin(
+    QQuickGraphsNode *self,
+    float value) {
+  self->m_labelMargin = value;
+}
+
+//  reads the data member float QQuickGraphsNode::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsNode19m_radialLabelOffset(
+    QQuickGraphsNode *self) {
+  return self->m_radialLabelOffset;
+}
+
+//  writes the data member float QQuickGraphsNode::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode19m_radialLabelOffset(
+    QQuickGraphsNode *self,
+    float value) {
+  self->m_radialLabelOffset = value;
+}
+
+//  reads the data member qreal QQuickGraphsNode::m_horizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsNode23m_horizontalAspectRatio(
+    QQuickGraphsNode *self) {
+  return self->m_horizontalAspectRatio;
+}
+
+//  writes the data member qreal QQuickGraphsNode::m_horizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode23m_horizontalAspectRatio(
+    QQuickGraphsNode *self,
+    qreal value) {
+  self->m_horizontalAspectRatio = value;
+}
+
+//  reads the data member QLocale QQuickGraphsNode::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_16QQuickGraphsNode8m_locale(QQuickGraphsNode *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale QQuickGraphsNode::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode8m_locale(
+    QQuickGraphsNode *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member qreal QQuickGraphsNode::m_margin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsNode8m_margin(QQuickGraphsNode *self) {
+  return self->m_margin;
+}
+
+//  writes the data member qreal QQuickGraphsNode::m_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode8m_margin(
+    QQuickGraphsNode *self,
+    qreal value) {
+  self->m_margin = value;
+}
+
+//  reads the data member QtGraphs3D::GridLineType
+//      QQuickGraphsNode::m_gridLineType
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::GridLineType ritual_get_16QQuickGraphsNode14m_gridLineType(
+    QQuickGraphsNode *self) {
+  return self->m_gridLineType;
+}
+
+//  writes the data member QtGraphs3D::GridLineType
+//      QQuickGraphsNode::m_gridLineType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode14m_gridLineType(
+    QQuickGraphsNode *self,
+    QtGraphs3D::GridLineType value) {
+  self->m_gridLineType = value;
+}
+
+//  reads the data member QList<QCustom3DItem *>
+//      QQuickGraphsNode::m_customItemList
+extern "C" Q_DECL_EXPORT
+QList<QCustom3DItem *> *ritual_get_16QQuickGraphsNode16m_customItemList(
+    QQuickGraphsNode *self) {
+  return &self->m_customItemList;
+}
+
+//  writes the data member QList<QCustom3DItem *>
+//      QQuickGraphsNode::m_customItemList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsNode16m_customItemList(
+    QQuickGraphsNode *self,
+    const QList<QCustom3DItem *> *value) {
+  self->m_customItemList = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

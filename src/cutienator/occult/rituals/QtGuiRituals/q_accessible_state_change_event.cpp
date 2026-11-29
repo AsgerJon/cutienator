@@ -83,3 +83,28 @@ bool ritual_take_QAccessibleStateChangeEvent(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QAccessible::State
+//      QAccessibleStateChangeEvent::m_changedStates
+extern "C" Q_DECL_EXPORT
+QAccessible::State *ritual_get_27QAccessibleStateChangeEvent15m_changedStates(
+    QAccessibleStateChangeEvent *self) {
+  return &self->m_changedStates;
+}
+
+//  writes the data member QAccessible::State
+//      QAccessibleStateChangeEvent::m_changedStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAccessibleStateChangeEvent15m_changedStates(
+    QAccessibleStateChangeEvent *self,
+    const QAccessible::State *value) {
+  self->m_changedStates = *value;
+}
+
+#endif  // QT_CONFIG(accessibility)

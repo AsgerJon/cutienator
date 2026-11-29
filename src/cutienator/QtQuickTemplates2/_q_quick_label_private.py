@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -68,7 +70,9 @@ class QQuickLabelPrivate(QQuickTextPrivate):
   'executeBackground', 'itemGeometryChanged', 'itemImplicitWidthChanged',
   'itemImplicitHeightChanged', 'itemDestroyed', 'defaultPalette'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQuickLabelPrivate that Python can read
+  are attributes, 1 in all: 'resizingBackground'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,9 +115,13 @@ class QQuickLabelPrivate(QQuickTextPrivate):
     What exists
     -----------
 
-    No function of Qt's QQuickLabelPrivate::ExtraData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickLabelPrivate::ExtraData yet. It can be made
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQuickLabelPrivate::ExtraData that Python can read are attributes, 11 in
+    all: 'hasTopInset', 'hasLeftInset', 'hasRightInset', 'hasBottomInset',
+    'hasBackgroundWidth', 'hasBackgroundHeight', 'topInset', 'leftInset',
+    'rightInset', 'bottomInset', 'requestedFont'; see the section
+    'NAMESPACE'.
 
     What to expect
     --------------
@@ -145,6 +153,23 @@ class QQuickLabelPrivate(QQuickTextPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickLabelPrivate::ExtraData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    hasTopInset = Field()
+    hasLeftInset = Field()
+    hasRightInset = Field()
+    hasBottomInset = Field()
+    hasBackgroundWidth = Field()
+    hasBackgroundHeight = Field()
+    topInset = Field()
+    leftInset = Field()
+    rightInset = Field()
+    bottomInset = Field()
+    requestedFont = Field()
 
     #  Virtual Variables
 
@@ -152,9 +177,311 @@ class QQuickLabelPrivate(QQuickTextPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hasTopInset.GET
+    def _getHasTopInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasTopInset'.
+      """
+      #  reads the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasTopInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData11hasTopInset',
+      )
+
+    @hasLeftInset.GET
+    def _getHasLeftInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasLeftInset'.
+      """
+      #  reads the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasLeftInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData12hasLeftInset',
+      )
+
+    @hasRightInset.GET
+    def _getHasRightInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasRightInset'.
+      """
+      #  reads the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasRightInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData13hasRightInset',
+      )
+
+    @hasBottomInset.GET
+    def _getHasBottomInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasBottomInset'.
+      """
+      #  reads the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasBottomInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData14hasBottomInset',
+      )
+
+    @hasBackgroundWidth.GET
+    def _getHasBackgroundWidth(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasBackgroundWidth'.
+      """
+      #  reads the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasBackgroundWidth
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData18hasBackgroundWidth',
+      )
+
+    @hasBackgroundHeight.GET
+    def _getHasBackgroundHeight(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasBackgroundHeight'.
+      """
+      #  reads the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasBackgroundHeight
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData19hasBackgroundHeight',
+      )
+
+    @topInset.GET
+    def _getTopInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickLabelPrivate::ExtraData::topInset'.
+      """
+      #  reads the data member qreal QQuickLabelPrivate::ExtraData::topInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData8topInset',
+      )
+
+    @leftInset.GET
+    def _getLeftInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::leftInset'.
+      """
+      #  reads the data member qreal QQuickLabelPrivate::ExtraData::leftInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData9leftInset',
+      )
+
+    @rightInset.GET
+    def _getRightInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::rightInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickLabelPrivate::ExtraData::rightInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData10rightInset',
+      )
+
+    @bottomInset.GET
+    def _getBottomInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::bottomInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickLabelPrivate::ExtraData::bottomInset
+      return self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData11bottomInset',
+      )
+
+    @requestedFont.GET
+    def _getRequestedFont(self) -> QFont:
+      """
+      Reads Qt's data member 'QFont
+      QQuickLabelPrivate::ExtraData::requestedFont' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickLabelPrivate::ExtraData. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QFont
+      #      QQuickLabelPrivate::ExtraData::requestedFont
+      address = self.uglySide.call(
+          'ritual_get_18QQuickLabelPrivate9ExtraData13requestedFont',
+      )
+      from ..QtGui import QFont
+      return QFont._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hasTopInset.SET
+    def _setHasTopInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasTopInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasTopInset', value, bool)
+      #  writes the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasTopInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData11hasTopInset', value,
+      )
+
+    @hasLeftInset.SET
+    def _setHasLeftInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasLeftInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasLeftInset', value, bool)
+      #  writes the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasLeftInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData12hasLeftInset', value,
+      )
+
+    @hasRightInset.SET
+    def _setHasRightInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasRightInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasRightInset', value, bool)
+      #  writes the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasRightInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData13hasRightInset', value,
+      )
+
+    @hasBottomInset.SET
+    def _setHasBottomInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasBottomInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBottomInset', value, bool)
+      #  writes the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasBottomInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData14hasBottomInset', value,
+      )
+
+    @hasBackgroundWidth.SET
+    def _setHasBackgroundWidth(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasBackgroundWidth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBackgroundWidth', value, bool)
+      #  writes the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasBackgroundWidth
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData18hasBackgroundWidth',
+          value,
+      )
+
+    @hasBackgroundHeight.SET
+    def _setHasBackgroundHeight(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickLabelPrivate::ExtraData::hasBackgroundHeight'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBackgroundHeight', value, bool)
+      #  writes the data member bool
+      #      QQuickLabelPrivate::ExtraData::hasBackgroundHeight
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData19hasBackgroundHeight',
+          value,
+      )
+
+    @topInset.SET
+    def _setTopInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::topInset'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('topInset', value, int, float)
+      #  writes the data member qreal QQuickLabelPrivate::ExtraData::topInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData8topInset', value,
+      )
+
+    @leftInset.SET
+    def _setLeftInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::leftInset'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('leftInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickLabelPrivate::ExtraData::leftInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData9leftInset', value,
+      )
+
+    @rightInset.SET
+    def _setRightInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::rightInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rightInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickLabelPrivate::ExtraData::rightInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData10rightInset', value,
+      )
+
+    @bottomInset.SET
+    def _setBottomInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickLabelPrivate::ExtraData::bottomInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottomInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickLabelPrivate::ExtraData::bottomInset
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData11bottomInset', value,
+      )
+
+    @requestedFont.SET
+    def _setRequestedFont(self, value: QFont) -> None:
+      """
+      Writes Qt's data member 'QFont
+      QQuickLabelPrivate::ExtraData::requestedFont'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QFont
+      if not isinstance(value, QFont):
+        raise TypeException('requestedFont', value, QFont)
+      #  writes the data member QFont
+      #      QQuickLabelPrivate::ExtraData::requestedFont
+      self.uglySide.call(
+          'ritual_set_18QQuickLabelPrivate9ExtraData13requestedFont',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +494,21 @@ class QQuickLabelPrivate(QQuickTextPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickLabelPrivate::ExtraData::ExtraData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicklabelprivate-extradata.html#ExtraData
+      """
+      #  QQuickLabelPrivate::ExtraData::ExtraData()
+      self._noteCreation(QQuickLabelPrivate.ExtraData, lambda: Rituals.call(
+          'ritual_ZN18QQuickLabelPrivate9ExtraDataC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,12 +627,28 @@ class QQuickLabelPrivate(QQuickTextPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabelPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  resizingBackground = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resizingBackground.GET
+  def _getResizingBackground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabelPrivate::resizingBackground'.
+    """
+    #  reads the data member bool QQuickLabelPrivate::resizingBackground
+    return self.uglySide.call(
+        'ritual_get_18QQuickLabelPrivate18resizingBackground',
+    )
 
   def getInset(self) -> QMarginsF:
     """
@@ -403,6 +761,19 @@ class QQuickLabelPrivate(QQuickTextPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resizingBackground.SET
+  def _setResizingBackground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLabelPrivate::resizingBackground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizingBackground', value, bool)
+    #  writes the data member bool QQuickLabelPrivate::resizingBackground
+    self.uglySide.call(
+        'ritual_set_18QQuickLabelPrivate18resizingBackground', value,
+    )
 
   @overload(float)
   @overload(float, bool)

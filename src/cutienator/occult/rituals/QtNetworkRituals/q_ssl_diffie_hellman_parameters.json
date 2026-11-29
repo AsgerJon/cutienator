@@ -44,6 +44,10 @@
     ],
     "ritual_Zls6QDebugRK27QSslDiffieHellmanParameters": [
       "address", "address", "address"
+    ],
+    "ritual_get_27QSslDiffieHellmanParameters1d": ["address", "address"],
+    "ritual_set_27QSslDiffieHellmanParameters1d": [
+      "nothing", "address", "address"
     ]
   }
 }

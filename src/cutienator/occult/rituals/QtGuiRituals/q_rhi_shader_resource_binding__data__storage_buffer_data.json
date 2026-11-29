@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QRhiShaderResourceBinding4Data17StorageBufferDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData3buf": [
+      "address", "address"
+    ],
+    "ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData3buf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData6offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QRhiShaderResourceBinding4Data17StorageBufferData9maybeSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData9maybeSize": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -325,3 +325,27 @@ int ritual_own_ZNK16QStringListModel20supportedDropActionsEv(
 
 #endif  // QT_CONFIG(stringlistmodel)
 #endif  // QT_CONFIG(stringlistmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(stringlistmodel)
+#if QT_CONFIG(stringlistmodel)
+
+//  reads the data member QStringList QStringListModel::lst
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_16QStringListModel3lst(QStringListModel *self) {
+  return &self->lst;
+}
+
+//  writes the data member QStringList QStringListModel::lst
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QStringListModel3lst(
+    QStringListModel *self,
+    const QList<QString> *value) {
+  self->lst = *value;
+}
+
+#endif  // QT_CONFIG(stringlistmodel)
+#endif  // QT_CONFIG(stringlistmodel)

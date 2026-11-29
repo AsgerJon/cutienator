@@ -31,6 +31,30 @@
     ],
     "ritual_ZN18qdesigner_internal9MorphMenu12populateMenuEP7QWidgetP28QDesignerFormWindowInterface": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9MorphMenu15m_subMenuAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9MorphMenu15m_subMenuAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9MorphMenu6m_menu": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9MorphMenu6m_menu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9MorphMenu8m_widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9MorphMenu8m_widget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9MorphMenu12m_formWindow": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9MorphMenu12m_formWindow": [
+      "nothing", "address", "address"
     ]
   }
 }

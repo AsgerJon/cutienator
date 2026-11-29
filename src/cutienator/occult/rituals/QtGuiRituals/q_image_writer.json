@@ -64,6 +64,8 @@
     "ritual_ZN12QImageWriter18supportedMimeTypesEv": ["address"],
     "ritual_ZN12QImageWriter23imageFormatsForMimeTypeERK10QByteArray": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_12QImageWriter1d": ["address", "address"],
+    "ritual_set_12QImageWriter1d": ["nothing", "address", "address"]
   }
 }

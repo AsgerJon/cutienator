@@ -44,6 +44,10 @@
     ],
     "ritual_ZN14QQuickPathQuad23relativeControlYChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_14QQuickPathQuad9_controlX": ["double", "address"],
+    "ritual_set_14QQuickPathQuad9_controlX": ["nothing", "address", "double"],
+    "ritual_get_14QQuickPathQuad9_controlY": ["double", "address"],
+    "ritual_set_14QQuickPathQuad9_controlY": ["nothing", "address", "double"]
   }
 }

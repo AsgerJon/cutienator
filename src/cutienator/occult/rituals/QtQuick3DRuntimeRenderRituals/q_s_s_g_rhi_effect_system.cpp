@@ -243,3 +243,141 @@ void ritual_drop_QSSGRhiEffectSystem__QSSGRhiShaderPipelinePtr(
     QSSGRhiShaderPipelinePtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QSSGRhiEffectSystem::QSSGRhiEffectSystem(const QSSGRhiEffectSystem
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiEffectSystem *ritual_ZN19QSSGRhiEffectSystemC1ERKS_(
+    const QSSGRhiEffectSystem *other) {
+  return new QSSGRhiEffectSystem(*other);
+}
+
+//  reads the data member QSize QSSGRhiEffectSystem::m_outSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QSSGRhiEffectSystem9m_outSize(
+    QSSGRhiEffectSystem *self) {
+  return &self->m_outSize;
+}
+
+//  writes the data member QSize QSSGRhiEffectSystem::m_outSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem9m_outSize(
+    QSSGRhiEffectSystem *self,
+    const QSize *value) {
+  self->m_outSize = *value;
+}
+
+//  reads the data member QRhiTexture * QSSGRhiEffectSystem::m_depthTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_19QSSGRhiEffectSystem14m_depthTexture(
+    QSSGRhiEffectSystem *self) {
+  return self->m_depthTexture;
+}
+
+//  writes the data member QRhiTexture * QSSGRhiEffectSystem::m_depthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem14m_depthTexture(
+    QSSGRhiEffectSystem *self,
+    QRhiTexture *value) {
+  self->m_depthTexture = value;
+}
+
+//  reads the data member QRhiTexture * QSSGRhiEffectSystem::m_normalTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_19QSSGRhiEffectSystem15m_normalTexture(
+    QSSGRhiEffectSystem *self) {
+  return self->m_normalTexture;
+}
+
+//  writes the data member QRhiTexture * QSSGRhiEffectSystem::m_normalTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem15m_normalTexture(
+    QSSGRhiEffectSystem *self,
+    QRhiTexture *value) {
+  self->m_normalTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSSGRhiEffectSystem::m_motionVectorTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_19QSSGRhiEffectSystem21m_motionVectorTexture(
+    QSSGRhiEffectSystem *self) {
+  return self->m_motionVectorTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSSGRhiEffectSystem::m_motionVectorTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem21m_motionVectorTexture(
+    QSSGRhiEffectSystem *self,
+    QRhiTexture *value) {
+  self->m_motionVectorTexture = value;
+}
+
+//  reads the data member QVector2D QSSGRhiEffectSystem::m_cameraClipRange
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_19QSSGRhiEffectSystem17m_cameraClipRange(
+    QSSGRhiEffectSystem *self) {
+  return &self->m_cameraClipRange;
+}
+
+//  writes the data member QVector2D QSSGRhiEffectSystem::m_cameraClipRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem17m_cameraClipRange(
+    QSSGRhiEffectSystem *self,
+    const QVector2D *value) {
+  self->m_cameraClipRange = *value;
+}
+
+//  reads the data member int QSSGRhiEffectSystem::m_currentUbufIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSSGRhiEffectSystem18m_currentUbufIndex(
+    QSSGRhiEffectSystem *self) {
+  return self->m_currentUbufIndex;
+}
+
+//  writes the data member int QSSGRhiEffectSystem::m_currentUbufIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem18m_currentUbufIndex(
+    QSSGRhiEffectSystem *self,
+    int value) {
+  self->m_currentUbufIndex = value;
+}
+
+//  reads the data member QSSGRhiShaderPipeline *
+//      QSSGRhiEffectSystem::m_currentShaderPipeline
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderPipeline *ritual_get_19QSSGRhiEffectSystem23m_currentShaderPipeline(
+    QSSGRhiEffectSystem *self) {
+  return self->m_currentShaderPipeline;
+}
+
+//  writes the data member QSSGRhiShaderPipeline *
+//      QSSGRhiEffectSystem::m_currentShaderPipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem23m_currentShaderPipeline(
+    QSSGRhiEffectSystem *self,
+    QSSGRhiShaderPipeline *value) {
+  self->m_currentShaderPipeline = value;
+}
+
+//  reads the data member char * QSSGRhiEffectSystem::m_currentUBufData
+extern "C" Q_DECL_EXPORT
+char *ritual_get_19QSSGRhiEffectSystem17m_currentUBufData(
+    QSSGRhiEffectSystem *self) {
+  return self->m_currentUBufData;
+}
+
+//  writes the data member char * QSSGRhiEffectSystem::m_currentUBufData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiEffectSystem17m_currentUBufData(
+    QSSGRhiEffectSystem *self,
+    char *value) {
+  self->m_currentUBufData = value;
+}

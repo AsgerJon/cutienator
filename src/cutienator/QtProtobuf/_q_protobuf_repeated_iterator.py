@@ -46,6 +46,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufRepeatedIterator
     &QProtobufRepeatedIterator::operator=(QProtobufRepeatedIterator
     &&other)': assignment: Python binds a name and has no operator for it.
+  - Qt's 'reads the data member ImplFn QProtobufRepeatedIterator::m_impl':
+    gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------

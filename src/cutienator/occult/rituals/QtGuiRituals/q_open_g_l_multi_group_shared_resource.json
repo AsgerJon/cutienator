@@ -18,6 +18,18 @@
     ],
     "ritual_ZNK31QOpenGLMultiGroupSharedResource9resourcesEv": [
       "address", "address"
+    ],
+    "ritual_get_31QOpenGLMultiGroupSharedResource6active": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLMultiGroupSharedResource6active": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLMultiGroupSharedResource8m_groups": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLMultiGroupSharedResource8m_groups": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -107,6 +107,170 @@
     ],
     "ritual_take_QMdiSubWindowPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate10rubberBand": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate10rubberBand": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate18mousePressPosition": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate18mousePressPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate11oldGeometry": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate11oldGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate19internalMinimumSize": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate19internalMinimumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate15userMinimumSize": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate15userMinimumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate11restoreSize": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate11restoreSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13resizeEnabled": ["bool", "address"],
+    "ritual_set_20QMdiSubWindowPrivate13resizeEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate11moveEnabled": ["bool", "address"],
+    "ritual_set_20QMdiSubWindowPrivate11moveEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate19isInInteractiveMode": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate19isInInteractiveMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate18isInRubberBandMode": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate18isInRubberBandMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate11isShadeMode": ["bool", "address"],
+    "ritual_set_20QMdiSubWindowPrivate11isShadeMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate23ignoreWindowTitleChange": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate23ignoreWindowTitleChange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate25ignoreNextActivationEvent": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate25ignoreNextActivationEvent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate17activationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate17activationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate30isShadeRequestFromMinimizeMode": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate30isShadeRequestFromMinimizeMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate14isMaximizeMode": ["bool", "address"],
+    "ritual_set_20QMdiSubWindowPrivate14isMaximizeMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate18isWidgetHiddenByUs": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate18isWidgetHiddenByUs": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate8isActive": ["bool", "address"],
+    "ritual_set_20QMdiSubWindowPrivate8isActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate23isExplicitlyDeactivated": [
+      "bool", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate23isExplicitlyDeactivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate18keyboardSingleStep": [
+      "int", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate18keyboardSingleStep": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate16keyboardPageStep": ["int", "address"],
+    "ritual_set_20QMdiSubWindowPrivate16keyboardPageStep": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate16currentOperation": ["int", "address"],
+    "ritual_set_20QMdiSubWindowPrivate16currentOperation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate17hoveredSubControl": [
+      "int", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate17hoveredSubControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate16activeSubControl": ["int", "address"],
+    "ritual_set_20QMdiSubWindowPrivate16activeSubControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13focusInReason": ["int", "address"],
+    "ritual_set_20QMdiSubWindowPrivate13focusInReason": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate7options": ["int", "address"],
+    "ritual_set_20QMdiSubWindowPrivate7options": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate20lastChildWindowTitle": [
+      "text", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate20lastChildWindowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate15titleBarPalette": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate15titleBarPalette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate11windowTitle": ["text", "address"],
+    "ritual_set_20QMdiSubWindowPrivate11windowTitle": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate4font": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate4font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate8menuIcon": ["address", "address"],
+    "ritual_set_20QMdiSubWindowPrivate8menuIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate18cachedStyleOptions": [
+      "address", "address"
+    ],
+    "ritual_set_20QMdiSubWindowPrivate18cachedStyleOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMdiSubWindowPrivate13originalTitle": ["text", "address"],
+    "ritual_set_20QMdiSubWindowPrivate13originalTitle": [
+      "nothing", "address", "text"
     ]
   }
 }

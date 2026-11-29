@@ -240,3 +240,46 @@ void ritual_own_ZN34QSGRhiGuiThreadShaderEffectManager17prepareShaderCodeEN31QSG
       *src,
       result);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRhiGuiThreadShaderEffectManager::QSGRhiGuiThreadShaderEffectManager()
+extern "C" Q_DECL_EXPORT
+QSGRhiGuiThreadShaderEffectManager *ritual_ZN34QSGRhiGuiThreadShaderEffectManagerC1Ev() {
+  return new QSGRhiGuiThreadShaderEffectManager();
+}
+
+//  reads the data member Status QSGRhiGuiThreadShaderEffectManager::m_status
+extern "C" Q_DECL_EXPORT
+QSGGuiThreadShaderEffectManager::Status ritual_get_34QSGRhiGuiThreadShaderEffectManager8m_status(
+    QSGRhiGuiThreadShaderEffectManager *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status
+//      QSGRhiGuiThreadShaderEffectManager::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QSGRhiGuiThreadShaderEffectManager8m_status(
+    QSGRhiGuiThreadShaderEffectManager *self,
+    QSGGuiThreadShaderEffectManager::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QFileSelector *
+//      QSGRhiGuiThreadShaderEffectManager::m_fileSelector
+extern "C" Q_DECL_EXPORT
+QFileSelector *ritual_get_34QSGRhiGuiThreadShaderEffectManager14m_fileSelector(
+    QSGRhiGuiThreadShaderEffectManager *self) {
+  return self->m_fileSelector;
+}
+
+//  writes the data member QFileSelector *
+//      QSGRhiGuiThreadShaderEffectManager::m_fileSelector
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QSGRhiGuiThreadShaderEffectManager14m_fileSelector(
+    QSGRhiGuiThreadShaderEffectManager *self,
+    QFileSelector *value) {
+  self->m_fileSelector = value;
+}

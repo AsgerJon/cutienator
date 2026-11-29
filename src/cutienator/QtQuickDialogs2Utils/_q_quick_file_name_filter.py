@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class QQuickFileNameFilter(QObject):
   Python can call so far, 14 names in all: 'metaObject', 'tr', 'index',
   'setIndex', 'name', 'extensions', 'globs', 'update', 'indexChanged',
   'nameChanged', 'extensionsChanged', 'globsChanged', 'nameFilters',
-  'nameFilter'. It can be made from Python, in 1 way; see '__init__'.
+  'nameFilter'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickFileNameFilter that Python can read are
+  attributes, 4 in all: 'm_index', 'm_name', 'm_extensions', 'm_globs'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +149,63 @@ class QQuickFileNameFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFileNameFilter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_name = Field()
+  m_extensions = Field()
+  m_globs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickFileNameFilter::m_index'.
+    """
+    #  reads the data member int QQuickFileNameFilter::m_index
+    return self.uglySide.call('ritual_get_20QQuickFileNameFilter7m_index')
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickFileNameFilter::m_name'.
+    """
+    #  reads the data member QString QQuickFileNameFilter::m_name
+    return self.uglySide.call('ritual_get_20QQuickFileNameFilter6m_name')
+
+  @m_extensions.GET
+  def _getM_extensions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickFileNameFilter::m_extensions'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileNameFilter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQuickFileNameFilter::m_extensions
+    address = self.uglySide.call(
+        'ritual_get_20QQuickFileNameFilter12m_extensions',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_globs.GET
+  def _getM_globs(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickFileNameFilter::m_globs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileNameFilter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQuickFileNameFilter::m_globs
+    address = self.uglySide.call('ritual_get_20QQuickFileNameFilter7m_globs')
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -278,6 +334,59 @@ class QQuickFileNameFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickFileNameFilter::m_index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQuickFileNameFilter::m_index
+    self.uglySide.call('ritual_set_20QQuickFileNameFilter7m_index', value)
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickFileNameFilter::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQuickFileNameFilter::m_name
+    self.uglySide.call('ritual_set_20QQuickFileNameFilter6m_name', value)
+
+  @m_extensions.SET
+  def _setM_extensions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickFileNameFilter::m_extensions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_extensions', value, QStringList)
+    #  writes the data member QStringList QQuickFileNameFilter::m_extensions
+    self.uglySide.call(
+        'ritual_set_20QQuickFileNameFilter12m_extensions',
+        self._valueOf(value),
+    )
+
+  @m_globs.SET
+  def _setM_globs(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickFileNameFilter::m_globs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_globs', value, QStringList)
+    #  writes the data member QStringList QQuickFileNameFilter::m_globs
+    self.uglySide.call(
+        'ritual_set_20QQuickFileNameFilter7m_globs', self._valueOf(value),
+    )
 
   @overload(int)
   def setIndex(self, index: int) -> None:

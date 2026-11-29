@@ -8,6 +8,8 @@
     "ritual_ZN18QSphereMeshForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QSphereMeshForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSphereMeshForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSphereMeshForeignC1Ev": ["address"],
+    "ritual_ZN18QSphereMeshForeignC1ERKS_": ["address", "address"]
   }
 }

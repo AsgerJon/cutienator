@@ -316,3 +316,19 @@ bool ritual_take_QAccessibleCache(
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+
+//  QAccessibleCache::QAccessibleCache()
+extern "C" Q_DECL_EXPORT
+QAccessibleCache *ritual_ZN16QAccessibleCacheC1Ev() {
+  return new CuteQAccessibleCache();
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

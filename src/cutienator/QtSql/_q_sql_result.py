@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,6 +58,8 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   'setNumericalPrecisionPolicy', 'numericalPrecisionPolicy',
   'setPositionalBindingEnabled', 'isPositionalBindingEnabled', 'nextResult',
   'resetBindCount'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QSqlResult that Python can read are attributes, 1
+  in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -313,12 +317,28 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSqlResult, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QSqlResultPrivate]:
+    """
+    Reads Qt's data member 'QSqlResultPrivate * QSqlResult::d_ptr'.
+    """
+    #  reads the data member QSqlResultPrivate * QSqlResult::d_ptr
+    address = self.uglySide.call('ritual_get_10QSqlResult5d_ptr')
+    from . import QSqlResultPrivate
+    return QSqlResultPrivate._cuteAt(address)
 
   def handle(self) -> QVariant:
     """
@@ -715,6 +735,20 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QSqlResultPrivate) -> None:
+    """
+    Writes Qt's data member 'QSqlResultPrivate * QSqlResult::d_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSqlResultPrivate
+    if not isinstance(value, (QSqlResultPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QSqlResultPrivate, NoneType)
+    #  writes the data member QSqlResultPrivate * QSqlResult::d_ptr
+    self.uglySide.call(
+        'ritual_set_10QSqlResult5d_ptr', self._addressOf(value),
+    )
 
   @overload(int)
   def setAt(self, at: int) -> None:

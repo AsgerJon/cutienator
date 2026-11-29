@@ -926,3 +926,47 @@ QPaintEngine::Type ritual_own_ZNK10QPdfEngine4typeEv(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PDF)
+#include <QtCore/qline.h>
+#include <QtCore/qlist.h>
+
+//  void QPdfEngine::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN10QPdfEngine10drawPointsEPK7QPointFi(
+    QPdfEngine *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPdfEngine::drawLines(const QList<QLineF> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN10QPdfEngine9drawLinesEPK6QLineFi(
+    QPdfEngine *self,
+    const QList<QLineF> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPdfEngine::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN10QPdfEngine9drawRectsEPK6QRectFi(
+    QPdfEngine *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPdfEngine::drawPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE(
+    QPdfEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+#endif  // !defined(QT_NO_PDF)

@@ -82,6 +82,52 @@
     ],
     "ritual_own_ZN19QBar3DSeriesPrivate15createItemLabelEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate11m_rowLabels": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate11m_rowLabels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate14m_columnLabels": [
+      "address", "address"
+    ],
+    "ritual_set_19QBar3DSeriesPrivate14m_columnLabels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate17m_customRowLabels": [
+      "address", "address"
+    ],
+    "ritual_set_19QBar3DSeriesPrivate17m_customRowLabels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate20m_customColumnLabels": [
+      "address", "address"
+    ],
+    "ritual_set_19QBar3DSeriesPrivate20m_customColumnLabels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate13m_selectedBar": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate13m_selectedBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate11m_rowColors": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate11m_rowColors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate15m_valueColoring": ["bool", "address"],
+    "ritual_set_19QBar3DSeriesPrivate15m_valueColoring": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate9m_rowAxis": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate9m_rowAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate11m_valueAxis": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate11m_valueAxis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QBar3DSeriesPrivate12m_columnAxis": ["address", "address"],
+    "ritual_set_19QBar3DSeriesPrivate12m_columnAxis": [
+      "nothing", "address", "address"
     ]
   }
 }

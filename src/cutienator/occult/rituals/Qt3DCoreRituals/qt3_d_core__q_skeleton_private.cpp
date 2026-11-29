@@ -82,3 +82,22 @@ bool ritual_take_Qt3DCore_QSkeletonPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_QSkeletonPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QJoint * Qt3DCore::QSkeletonPrivate::m_rootJoint
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QJoint *ritual_get_8Qt3DCore16QSkeletonPrivate11m_rootJoint(
+    Qt3DCore::QSkeletonPrivate *self) {
+  return self->m_rootJoint;
+}
+
+//  writes the data member QJoint * Qt3DCore::QSkeletonPrivate::m_rootJoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QSkeletonPrivate11m_rootJoint(
+    Qt3DCore::QSkeletonPrivate *self,
+    Qt3DCore::QJoint *value) {
+  self->m_rootJoint = value;
+}

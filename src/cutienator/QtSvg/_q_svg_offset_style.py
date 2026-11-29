@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,8 +60,10 @@ class QSvgOffsetStyle(QSvgStyleProperty):
   Every function of Qt's QSvgOffsetStyle that has a ritual and that Python
   can call so far, 11 names in all: 'apply', 'revert', 'type', 'setPath',
   'path', 'setRotateAngle', 'rotateAngle', 'setRotateType', 'rotateType',
-  'setDistance', 'distance'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setDistance', 'distance'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSvgOffsetStyle that Python can read
+  are attributes, 4 in all: 'm_path', 'm_distance', 'm_rotateAngle',
+  'm_rotateType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +112,62 @@ class QSvgOffsetStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgOffsetStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_path = Field()
+  m_distance = Field()
+  m_rotateAngle = Field()
+  m_rotateType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QSvgOffsetStyle::m_path' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgOffsetStyle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPainterPath QSvgOffsetStyle::m_path
+    address = self.uglySide.call('ritual_get_15QSvgOffsetStyle6m_path')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_distance.GET
+  def _getM_distance(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgOffsetStyle::m_distance'.
+    """
+    #  reads the data member qreal QSvgOffsetStyle::m_distance
+    return self.uglySide.call('ritual_get_15QSvgOffsetStyle10m_distance')
+
+  @m_rotateAngle.GET
+  def _getM_rotateAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgOffsetStyle::m_rotateAngle'.
+    """
+    #  reads the data member qreal QSvgOffsetStyle::m_rotateAngle
+    return self.uglySide.call('ritual_get_15QSvgOffsetStyle13m_rotateAngle')
+
+  @m_rotateType.GET
+  def _getM_rotateType(self) -> QtSvg.OffsetRotateType:
+    """
+    Reads Qt's data member 'QtSvg::OffsetRotateType
+    QSvgOffsetStyle::m_rotateType'.
+    """
+    #  reads the data member QtSvg::OffsetRotateType
+    #      QSvgOffsetStyle::m_rotateType
+    return QtSvg.OffsetRotateType(self.uglySide.call(
+        'ritual_get_15QSvgOffsetStyle12m_rotateType',
+    ))
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -191,6 +246,57 @@ class QSvgOffsetStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.SET
+  def _setM_path(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QSvgOffsetStyle::m_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_path', value, QPainterPath)
+    #  writes the data member QPainterPath QSvgOffsetStyle::m_path
+    self.uglySide.call(
+        'ritual_set_15QSvgOffsetStyle6m_path', self._valueOf(value),
+    )
+
+  @m_distance.SET
+  def _setM_distance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgOffsetStyle::m_distance'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distance', value, int, float)
+    #  writes the data member qreal QSvgOffsetStyle::m_distance
+    self.uglySide.call('ritual_set_15QSvgOffsetStyle10m_distance', value)
+
+  @m_rotateAngle.SET
+  def _setM_rotateAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgOffsetStyle::m_rotateAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotateAngle', value, int, float)
+    #  writes the data member qreal QSvgOffsetStyle::m_rotateAngle
+    self.uglySide.call('ritual_set_15QSvgOffsetStyle13m_rotateAngle', value)
+
+  @m_rotateType.SET
+  def _setM_rotateType(self, value: QtSvg.OffsetRotateType) -> None:
+    """
+    Writes Qt's data member 'QtSvg::OffsetRotateType
+    QSvgOffsetStyle::m_rotateType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtSvg.OffsetRotateType):
+      raise TypeException('m_rotateType', value, QtSvg.OffsetRotateType)
+    #  writes the data member QtSvg::OffsetRotateType
+    #      QSvgOffsetStyle::m_rotateType
+    self.uglySide.call(
+        'ritual_set_15QSvgOffsetStyle12m_rotateType', value.value,
+    )
 
   @overload(QPainterPath)
   def setPath(self, path: QPainterPath) -> None:
@@ -274,6 +380,18 @@ class QSvgOffsetStyle(QSvgStyleProperty):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgOffsetStyle:
+    """
+    Gives a new QSvgOffsetStyle made by Qt's copy constructor: a C++
+    QSvgOffsetStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgOffsetStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgOffsetStyle:
+    """As '__copy__': C++ copies a QSvgOffsetStyle whole."""
+    return QSvgOffsetStyle(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,6 +408,27 @@ class QSvgOffsetStyle(QSvgStyleProperty):
     #  QSvgOffsetStyle::QSvgOffsetStyle()
     self._noteCreation(QSvgOffsetStyle, lambda: Rituals.call(
         'ritual_ZN15QSvgOffsetStyleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgOffsetStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgOffsetStyle::QSvgOffsetStyle(const
+    QSvgOffsetStyle &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgoffsetstyle.html#QSvgOffsetStyle
+
+    Parameters
+    ----------
+
+    other : QSvgOffsetStyle
+      Passed on as a value: Qt reads the C++ QSvgOffsetStyle, which stays
+      Python's own.
+    """
+    #  QSvgOffsetStyle::QSvgOffsetStyle(const QSvgOffsetStyle &other)
+    self._noteCreation(QSvgOffsetStyle, lambda: Rituals.call(
+        'ritual_ZN15QSvgOffsetStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

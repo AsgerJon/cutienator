@@ -5,6 +5,30 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QSSGRhiShaderUniformArrayD1Ev": ["nothing", "address"]
+    "ritual_ZN25QSSGRhiShaderUniformArrayD1Ev": ["nothing", "address"],
+    "ritual_ZN25QSSGRhiShaderUniformArrayC1Ev": ["address"],
+    "ritual_ZN25QSSGRhiShaderUniformArrayC1ERKS_": ["address", "address"],
+    "ritual_get_25QSSGRhiShaderUniformArray8typeSize": ["size_t", "address"],
+    "ritual_set_25QSSGRhiShaderUniformArray8typeSize": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_25QSSGRhiShaderUniformArray9itemCount": ["size_t", "address"],
+    "ritual_set_25QSSGRhiShaderUniformArray9itemCount": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_25QSSGRhiShaderUniformArray6offset": ["size_t", "address"],
+    "ritual_set_25QSSGRhiShaderUniformArray6offset": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_25QSSGRhiShaderUniformArray4size": ["size_t", "address"],
+    "ritual_set_25QSSGRhiShaderUniformArray4size": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_25QSSGRhiShaderUniformArray11maybeExists": [
+      "bool", "address"
+    ],
+    "ritual_set_25QSSGRhiShaderUniformArray11maybeExists": [
+      "nothing", "address", "bool"
+    ]
   }
 }

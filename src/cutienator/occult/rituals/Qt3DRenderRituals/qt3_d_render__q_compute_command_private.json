@@ -11,6 +11,36 @@
     ],
     "ritual_take_Qt3DRender_QComputeCommandPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender22QComputeCommandPrivate12m_workGroupX": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender22QComputeCommandPrivate12m_workGroupX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender22QComputeCommandPrivate12m_workGroupY": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender22QComputeCommandPrivate12m_workGroupY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender22QComputeCommandPrivate12m_workGroupZ": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender22QComputeCommandPrivate12m_workGroupZ": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender22QComputeCommandPrivate9m_runType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender22QComputeCommandPrivate9m_runType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender22QComputeCommandPrivate12m_frameCount": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender22QComputeCommandPrivate12m_frameCount": [
+      "nothing", "address", "int"
     ]
   }
 }

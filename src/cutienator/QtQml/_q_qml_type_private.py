@@ -14,12 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QQmlPropertyCache, QQmlType, QV4
+from ..QtCore import QList
+from . import QQmlPropertyCache, QQmlProxyMetaObject, QQmlType, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,7 +57,10 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
   'metaObject', 'metaObjectForValueType', 'visibleQmlTypeByName',
   'initEnums', 'insertEnums', 'insertEnumsFromPropertyCache',
   'createEnumConflictReport'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlTypePrivate that Python can read
+  are attributes, 10 in all: 'index', 'module', 'name', 'elementName',
+  'typeId', 'listId', 'regType', 'version', 'revision', 'baseMetaObject'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,8 +114,8 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlTypePrivate::Enums yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QQmlTypePrivate::Enums yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -184,9 +191,54 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Enums:
+      """
+      Gives a new QQmlTypePrivate::Enums made by Qt's copy constructor: a C++
+      QQmlTypePrivate::Enums of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlTypePrivate.Enums(self)
+
+    def __deepcopy__(self, memo: dict) -> Enums:
+      """As '__copy__': C++ copies a QQmlTypePrivate::Enums whole."""
+      return QQmlTypePrivate.Enums(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlTypePrivate::Enums::Enums()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmltypeprivate-enums.html#Enums
+      """
+      #  QQmlTypePrivate::Enums::Enums()
+      self._noteCreation(QQmlTypePrivate.Enums, lambda: Rituals.call(
+          'ritual_ZN15QQmlTypePrivate5EnumsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTypePrivate.Enums) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlTypePrivate::Enums::Enums(const
+      QQmlTypePrivate::Enums &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmltypeprivate-enums.html#Enums
+
+      Parameters
+      ----------
+
+      other : QQmlTypePrivate.Enums
+        Passed on as a value: Qt reads the C++ QQmlTypePrivate::Enums, which
+        stays Python's own.
+      """
+      #  QQmlTypePrivate::Enums::Enums(const QQmlTypePrivate::Enums &other)
+      self._noteCreation(QQmlTypePrivate.Enums, lambda: Rituals.call(
+          'ritual_ZN15QQmlTypePrivate5EnumsC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -221,9 +273,11 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlTypePrivate::ProxyMetaObjects yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlTypePrivate::ProxyMetaObjects yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlTypePrivate::ProxyMetaObjects that Python can read are attributes, 2
+    in all: 'data', 'containsRevisionedAttributes'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -269,6 +323,14 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlTypePrivate::ProxyMetaObjects, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    data = Field()
+    containsRevisionedAttributes = Field()
 
     #  Virtual Variables
 
@@ -276,9 +338,74 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @data.GET
+    def _getData(self) -> QList[QQmlProxyMetaObject.ProxyData]:
+      """
+      Reads Qt's data member 'QList<QQmlProxyMetaObject::ProxyData>
+      QQmlTypePrivate::ProxyMetaObjects::data' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QQmlTypePrivate::ProxyMetaObjects. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<QQmlProxyMetaObject::ProxyData>
+      #      QQmlTypePrivate::ProxyMetaObjects::data
+      address = self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate16ProxyMetaObjects4data',
+      )
+      return QList[QQmlProxyMetaObject.ProxyData]._cuteInside(address, self)
+
+    @containsRevisionedAttributes.GET
+    def _getContainsRevisionedAttributes(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlTypePrivate::ProxyMetaObjects::containsRevisionedAttributes'.
+      """
+      #  reads the data member bool
+      #      QQmlTypePrivate::ProxyMetaObjects::containsRevisionedAttributes
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate16ProxyMetaObjects28containsRevision'
+          'edAttributes',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @data.SET
+    def _setData(self, value: QList[QQmlProxyMetaObject.ProxyData]) -> None:
+      """
+      Writes Qt's data member 'QList<QQmlProxyMetaObject::ProxyData>
+      QQmlTypePrivate::ProxyMetaObjects::data'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QQmlProxyMetaObject.ProxyData](value)
+      if not isinstance(value, QList[QQmlProxyMetaObject.ProxyData]):
+        raise TypeException(
+            'data', value, QList[QQmlProxyMetaObject.ProxyData])
+      #  writes the data member QList<QQmlProxyMetaObject::ProxyData>
+      #      QQmlTypePrivate::ProxyMetaObjects::data
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate16ProxyMetaObjects4data',
+          self._valueOf(value),
+      )
+
+    @containsRevisionedAttributes.SET
+    def _setContainsRevisionedAttributes(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlTypePrivate::ProxyMetaObjects::containsRevisionedAttributes'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('containsRevisionedAttributes', value, bool)
+      #  writes the data member bool
+      #      QQmlTypePrivate::ProxyMetaObjects::containsRevisionedAttributes
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate16ProxyMetaObjects28containsRevision'
+          'edAttributes',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,9 +415,63 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ProxyMetaObjects:
+      """
+      Gives a new QQmlTypePrivate::ProxyMetaObjects made by Qt's copy
+      constructor: a C++ QQmlTypePrivate::ProxyMetaObjects of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlTypePrivate.ProxyMetaObjects(self)
+
+    def __deepcopy__(self, memo: dict) -> ProxyMetaObjects:
+      """As '__copy__': C++ copies a QQmlTypePrivate::ProxyMetaObjects whole."""
+      return QQmlTypePrivate.ProxyMetaObjects(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypePrivate::ProxyMetaObjects::ProxyMetaObjects()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeprivate-proxymetaobjects.html
+      """
+      #  QQmlTypePrivate::ProxyMetaObjects::ProxyMetaObjects()
+      self._noteCreation(
+          QQmlTypePrivate.ProxyMetaObjects, lambda: Rituals.call(
+              'ritual_ZN15QQmlTypePrivate16ProxyMetaObjectsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTypePrivate.ProxyMetaObjects) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypePrivate::ProxyMetaObjects::ProxyMetaObjects(const
+      QQmlTypePrivate::ProxyMetaObjects &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeprivate-proxymetaobjects.html
+
+      Parameters
+      ----------
+
+      other : QQmlTypePrivate.ProxyMetaObjects
+        Passed on as a value: Qt reads the C++
+        QQmlTypePrivate::ProxyMetaObjects, which stays Python's own.
+      """
+      #  QQmlTypePrivate::ProxyMetaObjects::ProxyMetaObjects(const
+      #      QQmlTypePrivate::ProxyMetaObjects &other)
+      self._noteCreation(
+          QQmlTypePrivate.ProxyMetaObjects, lambda: Rituals.call(
+              'ritual_ZN15QQmlTypePrivate16ProxyMetaObjectsC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,9 +506,15 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlTypePrivate::QQmlCppTypeData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlTypePrivate::QQmlCppTypeData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlTypePrivate::QQmlCppTypeData that Python can read are attributes, 13
+    in all: 'allocationSize', 'noCreationReason', 'parserStatusCast',
+    'extMetaObject', 'customParser', 'attachedPropertiesType',
+    'propertyValueSourceCast', 'propertyValueInterceptorCast',
+    'finalizerCast', 'registerEnumClassesUnscoped',
+    'registerEnumsFromRelatedTypes', 'constructValueType',
+    'populateValueType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -335,6 +522,21 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     - Qt's 'QQmlTypePrivate::QQmlCppTypeData::~QQmlCppTypeData()': the
       destructor: Python removes its C++ QQmlTypePrivate::QQmlCppTypeData by
       it, and has no other use for it.
+    - Qt's 'reads the data member void (*)(void *, void *)
+      QQmlTypePrivate::QQmlCppTypeData::newFunc': gives a type Python has no
+      way to take yet.
+    - Qt's 'reads the data member void *
+      QQmlTypePrivate::QQmlCppTypeData::userdata': gives 'void', which has no
+      cute class yet.
+    - Qt's 'reads the data member QVariant (*)(const QJSValue &)
+      QQmlTypePrivate::QQmlCppTypeData::createValueTypeFunc': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member QObject *(*)(QObject *)
+      QQmlTypePrivate::QQmlCppTypeData::extFunc': gives a type Python has no
+      way to take yet.
+    - Qt's 'reads the data member QQmlAttachedPropertiesFunc
+      QQmlTypePrivate::QQmlCppTypeData::attachedPropertiesFunc': gives a type
+      Python has no way to take yet.
 
     What to expect
     --------------
@@ -373,6 +575,25 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlTypePrivate::QQmlCppTypeData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    allocationSize = Field()
+    noCreationReason = Field()
+    parserStatusCast = Field()
+    extMetaObject = Field()
+    customParser = Field()
+    attachedPropertiesType = Field()
+    propertyValueSourceCast = Field()
+    propertyValueInterceptorCast = Field()
+    finalizerCast = Field()
+    registerEnumClassesUnscoped = Field()
+    registerEnumsFromRelatedTypes = Field()
+    constructValueType = Field()
+    populateValueType = Field()
 
     #  Virtual Variables
 
@@ -380,9 +601,396 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @allocationSize.GET
+    def _getAllocationSize(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::allocationSize'.
+      """
+      #  reads the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::allocationSize
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData14allocationSize',
+      )
+
+    @noCreationReason.GET
+    def _getNoCreationReason(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlTypePrivate::QQmlCppTypeData::noCreationReason'.
+      """
+      #  reads the data member QString
+      #      QQmlTypePrivate::QQmlCppTypeData::noCreationReason
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData16noCreationReason',
+      )
+
+    @parserStatusCast.GET
+    def _getParserStatusCast(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::parserStatusCast'.
+      """
+      #  reads the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::parserStatusCast
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData16parserStatusCast',
+      )
+
+    @extMetaObject.GET
+    def _getExtMetaObject(self) -> Optional[QMetaObject]:
+      """
+      Reads Qt's data member 'const QMetaObject *
+      QQmlTypePrivate::QQmlCppTypeData::extMetaObject'.
+      """
+      #  reads the data member const QMetaObject *
+      #      QQmlTypePrivate::QQmlCppTypeData::extMetaObject
+      address = self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData13extMetaObject',
+      )
+      from ..QtCore import QMetaObject
+      return QMetaObject._cuteAt(address)
+
+    @customParser.GET
+    def _getCustomParser(self) -> Optional[QQmlCustomParser]:
+      """
+      Reads Qt's data member 'QQmlCustomParser *
+      QQmlTypePrivate::QQmlCppTypeData::customParser'.
+      """
+      #  reads the data member QQmlCustomParser *
+      #      QQmlTypePrivate::QQmlCppTypeData::customParser
+      address = self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData12customParser',
+      )
+      from . import QQmlCustomParser
+      return QQmlCustomParser._cuteAt(address)
+
+    @attachedPropertiesType.GET
+    def _getAttachedPropertiesType(self) -> Optional[QMetaObject]:
+      """
+      Reads Qt's data member 'const QMetaObject *
+      QQmlTypePrivate::QQmlCppTypeData::attachedPropertiesType'.
+      """
+      #  reads the data member const QMetaObject *
+      #      QQmlTypePrivate::QQmlCppTypeData::attachedPropertiesType
+      address = self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData22attachedPropertie'
+          'sType',
+      )
+      from ..QtCore import QMetaObject
+      return QMetaObject._cuteAt(address)
+
+    @propertyValueSourceCast.GET
+    def _getPropertyValueSourceCast(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::propertyValueSourceCast'.
+      """
+      #  reads the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::propertyValueSourceCast
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData23propertyValueSour'
+          'ceCast',
+      )
+
+    @propertyValueInterceptorCast.GET
+    def _getPropertyValueInterceptorCast(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::propertyValueInterceptorCast'.
+      """
+      #  reads the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::propertyValueInterceptorCast
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData28propertyValueInte'
+          'rceptorCast',
+      )
+
+    @finalizerCast.GET
+    def _getFinalizerCast(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::finalizerCast'.
+      """
+      #  reads the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::finalizerCast
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData13finalizerCast',
+      )
+
+    @registerEnumClassesUnscoped.GET
+    def _getRegisterEnumClassesUnscoped(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::registerEnumClassesUnscoped'.
+      """
+      #  reads the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::registerEnumClassesUnscoped
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData27registerEnumClass'
+          'esUnscoped',
+      )
+
+    @registerEnumsFromRelatedTypes.GET
+    def _getRegisterEnumsFromRelatedTypes(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::registerEnumsFromRelatedTypes'.
+      """
+      #  reads the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::registerEnumsFromRelatedTypes
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData29registerEnumsFrom'
+          'RelatedTypes',
+      )
+
+    @constructValueType.GET
+    def _getConstructValueType(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::constructValueType'.
+      """
+      #  reads the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::constructValueType
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData18constructValueTyp'
+          'e',
+      )
+
+    @populateValueType.GET
+    def _getPopulateValueType(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::populateValueType'.
+      """
+      #  reads the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::populateValueType
+      return self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate15QQmlCppTypeData17populateValueType',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @allocationSize.SET
+    def _setAllocationSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::allocationSize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('allocationSize', value, int)
+      #  writes the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::allocationSize
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData14allocationSize',
+          value,
+      )
+
+    @noCreationReason.SET
+    def _setNoCreationReason(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlTypePrivate::QQmlCppTypeData::noCreationReason'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('noCreationReason', value, str)
+      #  writes the data member QString
+      #      QQmlTypePrivate::QQmlCppTypeData::noCreationReason
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData16noCreationReason',
+          value,
+      )
+
+    @parserStatusCast.SET
+    def _setParserStatusCast(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::parserStatusCast'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('parserStatusCast', value, int)
+      #  writes the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::parserStatusCast
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData16parserStatusCast',
+          value,
+      )
+
+    @extMetaObject.SET
+    def _setExtMetaObject(self, value: QMetaObject) -> None:
+      """
+      Writes Qt's data member 'const QMetaObject *
+      QQmlTypePrivate::QQmlCppTypeData::extMetaObject'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QMetaObject
+      if not isinstance(value, (QMetaObject, NoneType)):
+        raise TypeException('extMetaObject', value, QMetaObject, NoneType)
+      #  writes the data member const QMetaObject *
+      #      QQmlTypePrivate::QQmlCppTypeData::extMetaObject
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData13extMetaObject',
+          self._addressOf(value, 'QMetaObject'),
+      )
+
+    @customParser.SET
+    def _setCustomParser(self, value: QQmlCustomParser) -> None:
+      """
+      Writes Qt's data member 'QQmlCustomParser *
+      QQmlTypePrivate::QQmlCppTypeData::customParser'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlCustomParser
+      if not isinstance(value, (QQmlCustomParser, NoneType)):
+        raise TypeException(
+            'customParser', value, QQmlCustomParser, NoneType)
+      #  writes the data member QQmlCustomParser *
+      #      QQmlTypePrivate::QQmlCppTypeData::customParser
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData12customParser',
+          self._addressOf(value),
+      )
+
+    @attachedPropertiesType.SET
+    def _setAttachedPropertiesType(self, value: QMetaObject) -> None:
+      """
+      Writes Qt's data member 'const QMetaObject *
+      QQmlTypePrivate::QQmlCppTypeData::attachedPropertiesType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QMetaObject
+      if not isinstance(value, (QMetaObject, NoneType)):
+        raise TypeException(
+            'attachedPropertiesType', value, QMetaObject, NoneType)
+      #  writes the data member const QMetaObject *
+      #      QQmlTypePrivate::QQmlCppTypeData::attachedPropertiesType
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData22attachedPropertie'
+          'sType',
+          self._addressOf(value, 'QMetaObject'),
+      )
+
+    @propertyValueSourceCast.SET
+    def _setPropertyValueSourceCast(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::propertyValueSourceCast'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('propertyValueSourceCast', value, int)
+      #  writes the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::propertyValueSourceCast
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData23propertyValueSour'
+          'ceCast',
+          value,
+      )
+
+    @propertyValueInterceptorCast.SET
+    def _setPropertyValueInterceptorCast(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::propertyValueInterceptorCast'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('propertyValueInterceptorCast', value, int)
+      #  writes the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::propertyValueInterceptorCast
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData28propertyValueInte'
+          'rceptorCast',
+          value,
+      )
+
+    @finalizerCast.SET
+    def _setFinalizerCast(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQmlTypePrivate::QQmlCppTypeData::finalizerCast'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('finalizerCast', value, int)
+      #  writes the data member int
+      #      QQmlTypePrivate::QQmlCppTypeData::finalizerCast
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData13finalizerCast',
+          value,
+      )
+
+    @registerEnumClassesUnscoped.SET
+    def _setRegisterEnumClassesUnscoped(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::registerEnumClassesUnscoped'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('registerEnumClassesUnscoped', value, bool)
+      #  writes the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::registerEnumClassesUnscoped
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData27registerEnumClass'
+          'esUnscoped',
+          value,
+      )
+
+    @registerEnumsFromRelatedTypes.SET
+    def _setRegisterEnumsFromRelatedTypes(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::registerEnumsFromRelatedTypes'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('registerEnumsFromRelatedTypes', value, bool)
+      #  writes the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::registerEnumsFromRelatedTypes
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData29registerEnumsFrom'
+          'RelatedTypes',
+          value,
+      )
+
+    @constructValueType.SET
+    def _setConstructValueType(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::constructValueType'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('constructValueType', value, bool)
+      #  writes the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::constructValueType
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData18constructValueTyp'
+          'e',
+          value,
+      )
+
+    @populateValueType.SET
+    def _setPopulateValueType(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlTypePrivate::QQmlCppTypeData::populateValueType'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('populateValueType', value, bool)
+      #  writes the data member bool
+      #      QQmlTypePrivate::QQmlCppTypeData::populateValueType
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate15QQmlCppTypeData17populateValueType',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,9 +1000,63 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QQmlCppTypeData:
+      """
+      Gives a new QQmlTypePrivate::QQmlCppTypeData made by Qt's copy
+      constructor: a C++ QQmlTypePrivate::QQmlCppTypeData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlTypePrivate.QQmlCppTypeData(self)
+
+    def __deepcopy__(self, memo: dict) -> QQmlCppTypeData:
+      """As '__copy__': C++ copies a QQmlTypePrivate::QQmlCppTypeData whole."""
+      return QQmlTypePrivate.QQmlCppTypeData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypePrivate::QQmlCppTypeData::QQmlCppTypeData()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeprivate-qqmlcpptypedata.html
+      """
+      #  QQmlTypePrivate::QQmlCppTypeData::QQmlCppTypeData()
+      self._noteCreation(
+          QQmlTypePrivate.QQmlCppTypeData, lambda: Rituals.call(
+              'ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTypePrivate.QQmlCppTypeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypePrivate::QQmlCppTypeData::QQmlCppTypeData(const
+      QQmlTypePrivate::QQmlCppTypeData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeprivate-qqmlcpptypedata.html
+
+      Parameters
+      ----------
+
+      other : QQmlTypePrivate.QQmlCppTypeData
+        Passed on as a value: Qt reads the C++
+        QQmlTypePrivate::QQmlCppTypeData, which stays Python's own.
+      """
+      #  QQmlTypePrivate::QQmlCppTypeData::QQmlCppTypeData(const
+      #      QQmlTypePrivate::QQmlCppTypeData &other)
+      self._noteCreation(
+          QQmlTypePrivate.QQmlCppTypeData, lambda: Rituals.call(
+              'ritual_ZN15QQmlTypePrivate15QQmlCppTypeDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -430,9 +1092,10 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlTypePrivate::QQmlSingletonTypeData yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QQmlTypePrivate::QQmlSingletonTypeData yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlTypePrivate::QQmlSingletonTypeData that Python can read are
+    attributes, 1 in all: 'extMetaObject'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -442,6 +1105,9 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QQmlTypePrivate::QQmlSingletonTypeData by it, and has no other use for
       it.
+    - Qt's 'reads the data member QObject *(*)(QObject *)
+      QQmlTypePrivate::QQmlSingletonTypeData::extFunc': gives a type Python
+      has no way to take yet.
 
     What to expect
     --------------
@@ -482,6 +1148,13 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlTypePrivate::QQmlSingletonTypeData, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    extMetaObject = Field()
 
     #  Virtual Variables
 
@@ -489,9 +1162,42 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @extMetaObject.GET
+    def _getExtMetaObject(self) -> Optional[QMetaObject]:
+      """
+      Reads Qt's data member 'const QMetaObject *
+      QQmlTypePrivate::QQmlSingletonTypeData::extMetaObject'.
+      """
+      #  reads the data member const QMetaObject *
+      #      QQmlTypePrivate::QQmlSingletonTypeData::extMetaObject
+      address = self.uglySide.call(
+          'ritual_get_15QQmlTypePrivate21QQmlSingletonTypeData13extMetaObje'
+          'ct',
+      )
+      from ..QtCore import QMetaObject
+      return QMetaObject._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @extMetaObject.SET
+    def _setExtMetaObject(self, value: QMetaObject) -> None:
+      """
+      Writes Qt's data member 'const QMetaObject *
+      QQmlTypePrivate::QQmlSingletonTypeData::extMetaObject'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QMetaObject
+      if not isinstance(value, (QMetaObject, NoneType)):
+        raise TypeException('extMetaObject', value, QMetaObject, NoneType)
+      #  writes the data member const QMetaObject *
+      #      QQmlTypePrivate::QQmlSingletonTypeData::extMetaObject
+      self.uglySide.call(
+          'ritual_set_15QQmlTypePrivate21QQmlSingletonTypeData13extMetaObje'
+          'ct',
+          self._addressOf(value, 'QMetaObject'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,9 +1207,63 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QQmlSingletonTypeData:
+      """
+      Gives a new QQmlTypePrivate::QQmlSingletonTypeData made by Qt's copy
+      constructor: a C++ QQmlTypePrivate::QQmlSingletonTypeData of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlTypePrivate.QQmlSingletonTypeData(self)
+
+    def __deepcopy__(self, memo: dict) -> QQmlSingletonTypeData:
+      """As '__copy__': C++ copies a QQmlTypePrivate::QQmlSingletonTypeData whole."""
+      return QQmlTypePrivate.QQmlSingletonTypeData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypePrivate::QQmlSingletonTypeData::QQmlSingletonTypeData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeprivate-qqmlsingletontypedata.html
+      """
+      #  QQmlTypePrivate::QQmlSingletonTypeData::QQmlSingletonTypeData()
+      self._noteCreation(
+          QQmlTypePrivate.QQmlSingletonTypeData, lambda: Rituals.call(
+              'ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlTypePrivate.QQmlSingletonTypeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlTypePrivate::QQmlSingletonTypeData::QQmlSingletonTypeData(const
+      QQmlTypePrivate::QQmlSingletonTypeData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmltypeprivate-qqmlsingletontypedata.html
+
+      Parameters
+      ----------
+
+      other : QQmlTypePrivate.QQmlSingletonTypeData
+        Passed on as a value: Qt reads the C++
+        QQmlTypePrivate::QQmlSingletonTypeData, which stays Python's own.
+      """
+      #  QQmlTypePrivate::QQmlSingletonTypeData::QQmlSingletonTypeData(const
+      #      QQmlTypePrivate::QQmlSingletonTypeData &other)
+      self._noteCreation(
+          QQmlTypePrivate.QQmlSingletonTypeData, lambda: Rituals.call(
+              'ritual_ZN15QQmlTypePrivate21QQmlSingletonTypeDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -706,12 +1466,142 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  module = Field()
+  name = Field()
+  elementName = Field()
+  typeId = Field()
+  listId = Field()
+  regType = Field()
+  version = Field()
+  revision = Field()
+  baseMetaObject = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlTypePrivate::index'.
+    """
+    #  reads the data member int QQmlTypePrivate::index
+    return self.uglySide.call('ritual_get_15QQmlTypePrivate5index')
+
+  @module.GET
+  def _getModule(self) -> QHashedString:
+    """
+    Reads Qt's data member 'QHashedString QQmlTypePrivate::module' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlTypePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHashedString QQmlTypePrivate::module
+    address = self.uglySide.call('ritual_get_15QQmlTypePrivate6module')
+    from . import QHashedString
+    return QHashedString._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlTypePrivate::name'.
+    """
+    #  reads the data member QString QQmlTypePrivate::name
+    return self.uglySide.call('ritual_get_15QQmlTypePrivate4name')
+
+  @elementName.GET
+  def _getElementName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlTypePrivate::elementName'.
+    """
+    #  reads the data member QString QQmlTypePrivate::elementName
+    return self.uglySide.call('ritual_get_15QQmlTypePrivate11elementName')
+
+  @typeId.GET
+  def _getTypeId(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QQmlTypePrivate::typeId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlTypePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaType QQmlTypePrivate::typeId
+    address = self.uglySide.call('ritual_get_15QQmlTypePrivate6typeId')
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @listId.GET
+  def _getListId(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QQmlTypePrivate::listId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlTypePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaType QQmlTypePrivate::listId
+    address = self.uglySide.call('ritual_get_15QQmlTypePrivate6listId')
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @regType.GET
+  def _getRegType(self) -> QQmlType.RegistrationType:
+    """
+    Reads Qt's data member 'QQmlType::RegistrationType
+    QQmlTypePrivate::regType'.
+    """
+    #  reads the data member QQmlType::RegistrationType
+    #      QQmlTypePrivate::regType
+    return QQmlType.RegistrationType(self.uglySide.call(
+        'ritual_get_15QQmlTypePrivate7regType',
+    ))
+
+  @version.GET
+  def _getVersion(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlTypePrivate::version' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlTypePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTypeRevision QQmlTypePrivate::version
+    address = self.uglySide.call('ritual_get_15QQmlTypePrivate7version')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @revision.GET
+  def _getRevision(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlTypePrivate::revision' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlTypePrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTypeRevision QQmlTypePrivate::revision
+    address = self.uglySide.call('ritual_get_15QQmlTypePrivate8revision')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @baseMetaObject.GET
+  def _getBaseMetaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QQmlTypePrivate::baseMetaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QQmlTypePrivate::baseMetaObject
+    address = self.uglySide.call(
+        'ritual_get_15QQmlTypePrivate14baseMetaObject',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
 
   def init(self) -> Optional[ProxyMetaObjects]:
     """
@@ -954,6 +1844,139 @@ class QQmlTypePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlTypePrivate::index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QQmlTypePrivate::index
+    self.uglySide.call('ritual_set_15QQmlTypePrivate5index', value)
+
+  @module.SET
+  def _setModule(self, value: QHashedString) -> None:
+    """
+    Writes Qt's data member 'QHashedString QQmlTypePrivate::module'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHashedString
+    if not isinstance(value, QHashedString):
+      raise TypeException('module', value, QHashedString)
+    #  writes the data member QHashedString QQmlTypePrivate::module
+    self.uglySide.call(
+        'ritual_set_15QQmlTypePrivate6module', self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlTypePrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QQmlTypePrivate::name
+    self.uglySide.call('ritual_set_15QQmlTypePrivate4name', value)
+
+  @elementName.SET
+  def _setElementName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlTypePrivate::elementName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('elementName', value, str)
+    #  writes the data member QString QQmlTypePrivate::elementName
+    self.uglySide.call('ritual_set_15QQmlTypePrivate11elementName', value)
+
+  @typeId.SET
+  def _setTypeId(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QQmlTypePrivate::typeId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('typeId', value, QMetaType)
+    #  writes the data member QMetaType QQmlTypePrivate::typeId
+    self.uglySide.call(
+        'ritual_set_15QQmlTypePrivate6typeId', self._valueOf(value),
+    )
+
+  @listId.SET
+  def _setListId(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QQmlTypePrivate::listId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('listId', value, QMetaType)
+    #  writes the data member QMetaType QQmlTypePrivate::listId
+    self.uglySide.call(
+        'ritual_set_15QQmlTypePrivate6listId', self._valueOf(value),
+    )
+
+  @regType.SET
+  def _setRegType(self, value: QQmlType.RegistrationType) -> None:
+    """
+    Writes Qt's data member 'QQmlType::RegistrationType
+    QQmlTypePrivate::regType'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlType.RegistrationType):
+      raise TypeException('regType', value, QQmlType.RegistrationType)
+    #  writes the data member QQmlType::RegistrationType
+    #      QQmlTypePrivate::regType
+    self.uglySide.call('ritual_set_15QQmlTypePrivate7regType', value.value)
+
+  @version.SET
+  def _setVersion(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlTypePrivate::version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('version', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlTypePrivate::version
+    self.uglySide.call(
+        'ritual_set_15QQmlTypePrivate7version', self._valueOf(value),
+    )
+
+  @revision.SET
+  def _setRevision(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlTypePrivate::revision'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('revision', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlTypePrivate::revision
+    self.uglySide.call(
+        'ritual_set_15QQmlTypePrivate8revision', self._valueOf(value),
+    )
+
+  @baseMetaObject.SET
+  def _setBaseMetaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QQmlTypePrivate::baseMetaObject'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('baseMetaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QQmlTypePrivate::baseMetaObject
+    self.uglySide.call(
+        'ritual_set_15QQmlTypePrivate14baseMetaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
 
   @overload(str, str)
   def setName(self, uri: str, element: str) -> None:

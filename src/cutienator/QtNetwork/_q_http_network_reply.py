@@ -91,7 +91,8 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
   - Qt's 'QHttpNetworkReply::~QHttpNetworkReply()': the destructor: Python
     never removes a C++ QHttpNetworkReply.
   - Qt's 'void QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'char *QHttpNetworkReply::userProvidedDownloadBuffer()': gives
     'char', which has no cute class yet.
   - Qt's 'const QHttpNetworkReplyPrivate *QHttpNetworkReply::d_func() const':
@@ -1496,13 +1497,15 @@ class QHttpNetworkReply(QObject, QHttpNetworkHeader):
   def setUserProvidedDownloadBuffer(*__, **_) -> Never:
     """
     Qt's 'void QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
     """
     raise NotImplementedError(
         "'QHttpNetworkReply.setUserProvidedDownloadBuffer' has no cute "
         "function yet. Qt's 'void "
-        "QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)': names "
-        "'char', which has no cute class yet.")
+        "QHttpNetworkReply::setUserProvidedDownloadBuffer(char *a0)': takes "
+        "the address of numbers Qt writes, 'char', and Python cannot know "
+        "how many Qt writes there.")
 
   @staticmethod
   def userProvidedDownloadBuffer(*__, **_) -> Never:

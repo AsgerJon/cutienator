@@ -92,3 +92,81 @@ void ritual_ZN24QQuickVelocityCalculatorD1Ev(
     QQuickVelocityCalculator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickVelocityCalculator::QQuickVelocityCalculator()
+extern "C" Q_DECL_EXPORT
+QQuickVelocityCalculator *ritual_ZN24QQuickVelocityCalculatorC1Ev() {
+  return new QQuickVelocityCalculator();
+}
+
+//  QQuickVelocityCalculator::QQuickVelocityCalculator(const
+//      QQuickVelocityCalculator &other)
+extern "C" Q_DECL_EXPORT
+QQuickVelocityCalculator *ritual_ZN24QQuickVelocityCalculatorC1ERKS_(
+    const QQuickVelocityCalculator *other) {
+  return new QQuickVelocityCalculator(*other);
+}
+
+//  reads the data member QPointF QQuickVelocityCalculator::m_point1
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QQuickVelocityCalculator8m_point1(
+    QQuickVelocityCalculator *self) {
+  return &self->m_point1;
+}
+
+//  writes the data member QPointF QQuickVelocityCalculator::m_point1
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVelocityCalculator8m_point1(
+    QQuickVelocityCalculator *self,
+    const QPointF *value) {
+  self->m_point1 = *value;
+}
+
+//  reads the data member QPointF QQuickVelocityCalculator::m_point2
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QQuickVelocityCalculator8m_point2(
+    QQuickVelocityCalculator *self) {
+  return &self->m_point2;
+}
+
+//  writes the data member QPointF QQuickVelocityCalculator::m_point2
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVelocityCalculator8m_point2(
+    QQuickVelocityCalculator *self,
+    const QPointF *value) {
+  self->m_point2 = *value;
+}
+
+//  reads the data member qint64 QQuickVelocityCalculator::m_point1Timestamp
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_24QQuickVelocityCalculator17m_point1Timestamp(
+    QQuickVelocityCalculator *self) {
+  return self->m_point1Timestamp;
+}
+
+//  writes the data member qint64 QQuickVelocityCalculator::m_point1Timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVelocityCalculator17m_point1Timestamp(
+    QQuickVelocityCalculator *self,
+    qint64 value) {
+  self->m_point1Timestamp = value;
+}
+
+//  reads the data member qint64 QQuickVelocityCalculator::m_point2Timestamp
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_24QQuickVelocityCalculator17m_point2Timestamp(
+    QQuickVelocityCalculator *self) {
+  return self->m_point2Timestamp;
+}
+
+//  writes the data member qint64 QQuickVelocityCalculator::m_point2Timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVelocityCalculator17m_point2Timestamp(
+    QQuickVelocityCalculator *self,
+    qint64 value) {
+  self->m_point2Timestamp = value;
+}

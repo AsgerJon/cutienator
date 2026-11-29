@@ -489,3 +489,193 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN12QQmlDataBlob9completedEv(QQmlDataBlob *self) {
   static_cast<OwnQQmlDataBlob *>(self)->OwnQQmlDataBlob::completed();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlTypeLoader * QQmlDataBlob::m_typeLoader
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_12QQmlDataBlob12m_typeLoader(QQmlDataBlob *self) {
+  return self->m_typeLoader;
+}
+
+//  writes the data member QQmlTypeLoader * QQmlDataBlob::m_typeLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob12m_typeLoader(
+    QQmlDataBlob *self,
+    QQmlTypeLoader *value) {
+  self->m_typeLoader = value;
+}
+
+//  reads the data member QList<QQmlError> QQmlDataBlob::m_errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_get_12QQmlDataBlob8m_errors(QQmlDataBlob *self) {
+  return &self->m_errors;
+}
+
+//  writes the data member QList<QQmlError> QQmlDataBlob::m_errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob8m_errors(
+    QQmlDataBlob *self,
+    const QList<QQmlError> *value) {
+  self->m_errors = *value;
+}
+
+//  reads the data member Type QQmlDataBlob::m_type
+extern "C" Q_DECL_EXPORT
+QQmlDataBlob::Type ritual_get_12QQmlDataBlob6m_type(QQmlDataBlob *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QQmlDataBlob::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob6m_type(
+    QQmlDataBlob *self,
+    QQmlDataBlob::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QUrl QQmlDataBlob::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_12QQmlDataBlob5m_url(QQmlDataBlob *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QQmlDataBlob::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob5m_url(QQmlDataBlob *self, const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QUrl QQmlDataBlob::m_finalUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_12QQmlDataBlob10m_finalUrl(QQmlDataBlob *self) {
+  return &self->m_finalUrl;
+}
+
+//  writes the data member QUrl QQmlDataBlob::m_finalUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob10m_finalUrl(
+    QQmlDataBlob *self,
+    const QUrl *value) {
+  self->m_finalUrl = *value;
+}
+
+//  reads the data member QString QQmlDataBlob::m_urlString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlDataBlob11m_urlString(QQmlDataBlob *self) {
+  return new QString(self->m_urlString);
+}
+
+//  writes the data member QString QQmlDataBlob::m_urlString
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob11m_urlString(
+    QQmlDataBlob *self,
+    const QString *value) {
+  self->m_urlString = *value;
+}
+
+//  reads the data member QString QQmlDataBlob::m_finalUrlString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlDataBlob16m_finalUrlString(QQmlDataBlob *self) {
+  return new QString(self->m_finalUrlString);
+}
+
+//  writes the data member QString QQmlDataBlob::m_finalUrlString
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob16m_finalUrlString(
+    QQmlDataBlob *self,
+    const QString *value) {
+  self->m_finalUrlString = *value;
+}
+
+//  reads the data member QList<QQmlDataBlob *> QQmlDataBlob::m_waitingOnMe
+extern "C" Q_DECL_EXPORT
+QList<QQmlDataBlob *> *ritual_get_12QQmlDataBlob13m_waitingOnMe(
+    QQmlDataBlob *self) {
+  return &self->m_waitingOnMe;
+}
+
+//  writes the data member QList<QQmlDataBlob *> QQmlDataBlob::m_waitingOnMe
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob13m_waitingOnMe(
+    QQmlDataBlob *self,
+    const QList<QQmlDataBlob *> *value) {
+  self->m_waitingOnMe = *value;
+}
+
+//  reads the data member int QQmlDataBlob::m_redirectCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQmlDataBlob15m_redirectCount(QQmlDataBlob *self) {
+  return self->m_redirectCount;
+}
+
+//  writes the data member int QQmlDataBlob::m_redirectCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob15m_redirectCount(
+    QQmlDataBlob *self,
+    int value) {
+  self->m_redirectCount = value;
+}
+
+//  reads the data member bool QQmlDataBlob::m_inCallback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlDataBlob12m_inCallback(QQmlDataBlob *self) {
+  return self->m_inCallback;
+}
+
+//  writes the data member bool QQmlDataBlob::m_inCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob12m_inCallback(
+    QQmlDataBlob *self,
+    bool value) {
+  self->m_inCallback = value;
+}
+
+//  reads the data member bool QQmlDataBlob::m_isDone
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlDataBlob8m_isDone(QQmlDataBlob *self) {
+  return self->m_isDone;
+}
+
+//  writes the data member bool QQmlDataBlob::m_isDone
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob8m_isDone(QQmlDataBlob *self, bool value) {
+  self->m_isDone = value;
+}
+
+//  QList<QQmlDataBlob *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlDataBlob *> *ritual_list_make_QQmlDataBlob_ptr() {
+  return new QList<QQmlDataBlob *>();
+}
+
+//  void QList<QQmlDataBlob *>::append(const QQmlDataBlob * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlDataBlob_ptr(
+    QList<QQmlDataBlob *> *self,
+    QQmlDataBlob *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlDataBlob *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlDataBlob_ptr(
+    const QList<QQmlDataBlob *> *self) {
+  return self->size();
+}
+
+//  const QQmlDataBlob * &QList<QQmlDataBlob *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlDataBlob *ritual_list_at_QQmlDataBlob_ptr(
+    const QList<QQmlDataBlob *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlDataBlob *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlDataBlob_ptr(QList<QQmlDataBlob *> *self) {
+  delete self;
+}

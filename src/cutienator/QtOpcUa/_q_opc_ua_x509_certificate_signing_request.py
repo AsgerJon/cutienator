@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -52,7 +53,7 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 9 names in all: 'setMessageDigest',
   'messageDigest', 'setEncoding', 'encoding', 'setSubject', 'subject',
   'addExtension', 'createRequest', 'createSelfSignedCertificate'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +70,10 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     ~QOpcUaX509CertificateSigningRequest()': the destructor: Python removes
     its C++ QOpcUaX509CertificateSigningRequest by it, and has no other use
     for it.
+  - Qt's 'reads the data member QOpcUaX509CertificateSigningRequestPrivate *
+    QOpcUaX509CertificateSigningRequest::d_ptr': gives
+    'QOpcUaX509CertificateSigningRequestPrivate', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -290,6 +295,18 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaX509CertificateSigningRequest:
+    """
+    Gives a new QOpcUaX509CertificateSigningRequest made by Qt's copy
+    constructor: a C++ QOpcUaX509CertificateSigningRequest of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpcUaX509CertificateSigningRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaX509CertificateSigningRequest:
+    """As '__copy__': C++ copies a QOpcUaX509CertificateSigningRequest whole."""
+    return QOpcUaX509CertificateSigningRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +325,33 @@ class QOpcUaX509CertificateSigningRequest(CuteMixin, metaclass=MetaCute):
     self._noteCreation(
         QOpcUaX509CertificateSigningRequest, lambda: Rituals.call(
             'ritual_ZN35QOpcUaX509CertificateSigningRequestC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpcUaX509CertificateSigningRequest) -> None:
+    """
+    Notes what was given, for Qt's 'QOpcUaX509CertificateSigningRequest::
+    QOpcUaX509CertificateSigningRequest(const
+    QOpcUaX509CertificateSigningRequest &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuax509certificatesigningrequest.html
+
+    Parameters
+    ----------
+
+    other : QOpcUaX509CertificateSigningRequest
+      Passed on as a value: Qt reads the C++
+      QOpcUaX509CertificateSigningRequest, which stays Python's own.
+    """
+    #  QOpcUaX509CertificateSigningRequest::
+    #      QOpcUaX509CertificateSigningRequest(const
+    #      QOpcUaX509CertificateSigningRequest &other)
+    self._noteCreation(
+        QOpcUaX509CertificateSigningRequest, lambda: Rituals.call(
+            'ritual_ZN35QOpcUaX509CertificateSigningRequestC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

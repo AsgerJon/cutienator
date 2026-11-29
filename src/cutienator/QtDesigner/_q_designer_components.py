@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -27,8 +31,8 @@ class QDesignerComponents(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QDesignerComponents yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QDesignerComponents yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -40,7 +44,7 @@ class QDesignerComponents(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  12 of the 13 functions Qt declares: 12 cannot be called and cannot be
+  12 of the 15 functions Qt declares: 12 cannot be called and cannot be
   called through the meta-object and cannot be copied.
 
   What to expect
@@ -105,9 +109,59 @@ class QDesignerComponents(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDesignerComponents:
+    """
+    Gives a new QDesignerComponents made by Qt's copy constructor: a C++
+    QDesignerComponents of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDesignerComponents(self)
+
+  def __deepcopy__(self, memo: dict) -> QDesignerComponents:
+    """As '__copy__': C++ copies a QDesignerComponents whole."""
+    return QDesignerComponents(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDesignerComponents::QDesignerComponents()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignercomponents.html#QDesignerComponents
+    """
+    #  QDesignerComponents::QDesignerComponents()
+    self._noteCreation(QDesignerComponents, lambda: Rituals.call(
+        'ritual_ZN19QDesignerComponentsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDesignerComponents) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDesignerComponents::QDesignerComponents(const QDesignerComponents
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignercomponents.html#QDesignerComponents
+
+    Parameters
+    ----------
+
+    other : QDesignerComponents
+      Passed on as a value: Qt reads the C++ QDesignerComponents, which stays
+      Python's own.
+    """
+    #  QDesignerComponents::QDesignerComponents(const QDesignerComponents
+    #      &other)
+    self._noteCreation(QDesignerComponents, lambda: Rituals.call(
+        'ritual_ZN19QDesignerComponentsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -66,6 +66,42 @@
     ],
     "ritual_own_ZN28QSGDistanceFieldTextMaterial8setColorERK6QColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGDistanceFieldTextMaterial6m_size": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGDistanceFieldTextMaterial6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGDistanceFieldTextMaterial7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGDistanceFieldTextMaterial7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGDistanceFieldTextMaterial13m_glyph_cache": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGDistanceFieldTextMaterial13m_glyph_cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGDistanceFieldTextMaterial9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGDistanceFieldTextMaterial9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSGDistanceFieldTextMaterial11m_fontScale": [
+      "double", "address"
+    ],
+    "ritual_set_28QSGDistanceFieldTextMaterial11m_fontScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QSGDistanceFieldTextMaterial11m_sgTexture": [
+      "address", "address"
+    ],
+    "ritual_set_28QSGDistanceFieldTextMaterial11m_sgTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

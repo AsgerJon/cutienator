@@ -82,3 +82,45 @@ bool ritual_take_Qt3DRender_QEffectPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QEffectPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/qparameter.h>
+#include <Qt3DRender/qtechnique.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QParameter *>
+//      Qt3DRender::QEffectPrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QParameter *> *ritual_get_10Qt3DRender14QEffectPrivate12m_parameters(
+    Qt3DRender::QEffectPrivate *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QParameter *>
+//      Qt3DRender::QEffectPrivate::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QEffectPrivate12m_parameters(
+    Qt3DRender::QEffectPrivate *self,
+    const QList<Qt3DRender::QParameter *> *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member QList<QTechnique *>
+//      Qt3DRender::QEffectPrivate::m_techniques
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QTechnique *> *ritual_get_10Qt3DRender14QEffectPrivate12m_techniques(
+    Qt3DRender::QEffectPrivate *self) {
+  return &self->m_techniques;
+}
+
+//  writes the data member QList<QTechnique *>
+//      Qt3DRender::QEffectPrivate::m_techniques
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QEffectPrivate12m_techniques(
+    Qt3DRender::QEffectPrivate *self,
+    const QList<Qt3DRender::QTechnique *> *value) {
+  self->m_techniques = *value;
+}

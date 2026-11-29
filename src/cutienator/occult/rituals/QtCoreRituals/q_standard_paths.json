@@ -23,6 +23,19 @@
       "text", "text", "address"
     ],
     "ritual_ZN14QStandardPaths18setTestModeEnabledEb": ["nothing", "bool"],
-    "ritual_ZN14QStandardPaths17isTestModeEnabledEv": ["bool"]
+    "ritual_ZN14QStandardPaths17isTestModeEnabledEv": ["bool"],
+    "ritual_list_make_QStandardPaths__StandardLocation": ["address"],
+    "ritual_list_add_QStandardPaths__StandardLocation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QStandardPaths__StandardLocation": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QStandardPaths__StandardLocation": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QStandardPaths__StandardLocation": [
+      "nothing", "address"
+    ]
   }
 }

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,9 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
   'returnType', 'setReturnType', 'parameterTypes', 'parameterNames',
   'setParameterNames', 'tag', 'setTag', 'access', 'setAccess', 'attributes',
   'setAttributes', 'isConst', 'setConst', 'revision', 'setRevision'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QMetaMethodBuilder that Python can read are attributes, 3 in all: '_mobj',
+  '_index', '_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,52 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaMethodBuilder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _mobj = Field()
+  _index = Field()
+  _type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_mobj.GET
+  def _getMobj(self) -> Optional[QMetaObjectBuilder]:
+    """
+    Reads Qt's data member 'const QMetaObjectBuilder *
+    QMetaMethodBuilder::_mobj'.
+    """
+    #  reads the data member const QMetaObjectBuilder *
+    #      QMetaMethodBuilder::_mobj
+    address = self.uglySide.call('ritual_get_18QMetaMethodBuilder5_mobj')
+    from . import QMetaObjectBuilder
+    return QMetaObjectBuilder._cuteAt(address)
+
+  @_index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QMetaMethodBuilder::_index'.
+    """
+    #  reads the data member int QMetaMethodBuilder::_index
+    return self.uglySide.call('ritual_get_18QMetaMethodBuilder6_index')
+
+  @_type.GET
+  def _getType(self) -> QMetaMethod.MethodType:
+    """
+    Reads Qt's data member 'QMetaMethod::MethodType
+    QMetaMethodBuilder::_type'.
+    """
+    #  reads the data member QMetaMethod::MethodType
+    #      QMetaMethodBuilder::_type
+    return QMetaMethod.MethodType(self.uglySide.call(
+        'ritual_get_18QMetaMethodBuilder5_type',
+    ))
 
   def index(self) -> int:
     """
@@ -285,6 +330,46 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_mobj.SET
+  def _setMobj(self, value: QMetaObjectBuilder) -> None:
+    """
+    Writes Qt's data member 'const QMetaObjectBuilder *
+    QMetaMethodBuilder::_mobj'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QMetaObjectBuilder
+    if not isinstance(value, (QMetaObjectBuilder, NoneType)):
+      raise TypeException('_mobj', value, QMetaObjectBuilder, NoneType)
+    #  writes the data member const QMetaObjectBuilder *
+    #      QMetaMethodBuilder::_mobj
+    self.uglySide.call(
+        'ritual_set_18QMetaMethodBuilder5_mobj', self._addressOf(value),
+    )
+
+  @_index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetaMethodBuilder::_index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_index', value, int)
+    #  writes the data member int QMetaMethodBuilder::_index
+    self.uglySide.call('ritual_set_18QMetaMethodBuilder6_index', value)
+
+  @_type.SET
+  def _setType(self, value: QMetaMethod.MethodType) -> None:
+    """
+    Writes Qt's data member 'QMetaMethod::MethodType
+    QMetaMethodBuilder::_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QMetaMethod.MethodType):
+      raise TypeException('_type', value, QMetaMethod.MethodType)
+    #  writes the data member QMetaMethod::MethodType
+    #      QMetaMethodBuilder::_type
+    self.uglySide.call('ritual_set_18QMetaMethodBuilder5_type', value.value)
+
   @overload(QByteArray)
   def setReturnType(self, value: QByteArray) -> None:
     """
@@ -437,6 +522,18 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaMethodBuilder:
+    """
+    Gives a new QMetaMethodBuilder made by Qt's copy constructor: a C++
+    QMetaMethodBuilder of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMetaMethodBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaMethodBuilder:
+    """As '__copy__': C++ copies a QMetaMethodBuilder whole."""
+    return QMetaMethodBuilder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,6 +589,29 @@ class QMetaMethodBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QMetaMethodBuilderC1EPK18QMetaObjectBuilderiN11QMetaMet'
         'hod10MethodTypeE',
         self._addressOf(mobj), index, type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaMethodBuilder) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMetaMethodBuilder::QMetaMethodBuilder(const QMetaMethodBuilder
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmetamethodbuilder.html#QMetaMethodBuilder
+
+    Parameters
+    ----------
+
+    other : QMetaMethodBuilder
+      Passed on as a value: Qt reads the C++ QMetaMethodBuilder, which stays
+      Python's own.
+    """
+    #  QMetaMethodBuilder::QMetaMethodBuilder(const QMetaMethodBuilder
+    #      &other)
+    self._noteCreation(QMetaMethodBuilder, lambda: Rituals.call(
+        'ritual_ZN18QMetaMethodBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

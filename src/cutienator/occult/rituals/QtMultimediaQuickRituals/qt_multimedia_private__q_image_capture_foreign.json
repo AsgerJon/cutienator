@@ -13,6 +13,10 @@
     ],
     "ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate20QImageCaptureForeignC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -18,10 +18,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,8 +58,9 @@ class SimpleArrayData(QV4.ArrayData):
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 1 not a gap; 1 takes or gives a type
-  that cannot be passed yet.
+  3 of the 21 functions Qt declares: 1 not a gap; 1 takes or gives a type
+  that cannot be passed yet; 1 the compiler refuses its ritual as it would be
+  written here.
 
   What to expect
   --------------
@@ -71,6 +73,9 @@ class SimpleArrayData(QV4.ArrayData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::SimpleArrayData.
+  - Each name of Qt's QV4::SimpleArrayData that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -215,19 +220,16 @@ class SimpleArrayData(QV4.ArrayData):
     )
 
   @staticmethod
-  @overload(WAIT['QV4.Object'], int, QV4.Value, int)
-  @overload(WAIT['QV4.Object'], int, NoneType, int)
-  @overload(NoneType, int, QV4.Value, int)
-  @overload(NoneType, int, NoneType, int)
+  @overload(WAIT['QV4.Object'], int, QList[QV4.Value])
+  @overload(NoneType, int, QList[QV4.Value])
   def putArray(
       o: Optional[QV4.Object],
       index: int,
-      values: Optional[QV4.Value],
-      n: int,
+      values: QList[QV4.Value],
   ) -> bool:
     """
     Calls Qt's 'bool QV4::SimpleArrayData::putArray(Object *o, uint index,
-    const Value *values, uint n)'.
+    const QList<QV4::Value> &values)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qv4-simplearraydata.html#putArray
 
@@ -241,18 +243,17 @@ class SimpleArrayData(QV4.ArrayData):
     index : int
       Passed on as it is.
 
-    values : Optional[QV4.Value]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    n : int
-      Passed on as it is.
+    values : QList[QV4.Value]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  bool QV4::SimpleArrayData::putArray(Object *o, uint index, const Value
-    #      *values, uint n)
+    #  bool QV4::SimpleArrayData::putArray(Object *o, uint index, const
+    #      QList<QV4::Value> &values)
     return Rituals.call(
-        'ritual_ZN3QV415SimpleArrayData8putArrayEPNS_6ObjectEjPKNS_5ValueEj',
-        CuteMixin._addressOf(o), index, CuteMixin._addressOf(values), n,
+        'ritual_listed_ZN3QV415SimpleArrayData8putArrayEPNS_6ObjectEjPKNS_5'
+        'ValueEj',
+        CuteMixin._addressOf(o), index, CuteMixin._valueOf(values),
     )
 
   @staticmethod
@@ -318,18 +319,12 @@ class SimpleArrayData(QV4.ArrayData):
     )
 
   @staticmethod
-  @overload(WAIT['QV4.Object'], QV4.Value, int)
-  @overload(WAIT['QV4.Object'], NoneType, int)
-  @overload(NoneType, QV4.Value, int)
-  @overload(NoneType, NoneType, int)
-  def push_front(
-      o: Optional[QV4.Object],
-      values: Optional[QV4.Value],
-      n: int,
-  ) -> None:
+  @overload(WAIT['QV4.Object'], QList[QV4.Value])
+  @overload(NoneType, QList[QV4.Value])
+  def push_front(o: Optional[QV4.Object], values: QList[QV4.Value]) -> None:
     """
-    Calls Qt's 'void QV4::SimpleArrayData::push_front(Object *o, const Value
-    *values, uint n)'.
+    Calls Qt's 'void QV4::SimpleArrayData::push_front(Object *o, const
+    QList<QV4::Value> &values)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qv4-simplearraydata.html#push_front
@@ -341,19 +336,17 @@ class SimpleArrayData(QV4.ArrayData):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    values : Optional[QV4.Value]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    n : int
-      Passed on as it is.
+    values : QList[QV4.Value]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  void QV4::SimpleArrayData::push_front(Object *o, const Value *values,
-    #      uint n)
+    #  void QV4::SimpleArrayData::push_front(Object *o, const
+    #      QList<QV4::Value> &values)
     Rituals.call(
-        'ritual_ZN3QV415SimpleArrayData10push_frontEPNS_6ObjectEPKNS_5Value'
-        'Ej',
-        CuteMixin._addressOf(o), CuteMixin._addressOf(values), n,
+        'ritual_listed_ZN3QV415SimpleArrayData10push_frontEPNS_6ObjectEPKNS'
+        '_5ValueEj',
+        CuteMixin._addressOf(o), CuteMixin._valueOf(values),
     )
 
   @staticmethod
@@ -530,6 +523,19 @@ class SimpleArrayData(QV4.ArrayData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::SimpleArrayData::SimpleArrayData()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::SimpleArrayData'.
+    """
+    raise NotImplementedError(
+        "'QV4.SimpleArrayData.__init__' has no cute function yet. Qt's "
+        "'QV4::SimpleArrayData::SimpleArrayData()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::SimpleArrayData'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

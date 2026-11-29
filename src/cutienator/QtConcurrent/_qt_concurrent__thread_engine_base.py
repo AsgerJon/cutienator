@@ -11,6 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class ThreadEngineBase(QRunnable):
   'shouldStartThread', 'shouldThrottleThread', 'startThreadInternal',
   'startThreads', 'threadExit', 'threadThrottleExit', 'run',
   'asynchronousFinish', 'handleException'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  QtConcurrent::ThreadEngineBase that Python can read are attributes, 3 in
+  all: 'futureInterface', 'threadPool', 'exceptionStore'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +144,14 @@ class ThreadEngineBase(QRunnable):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtConcurrent::ThreadEngineBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  futureInterface = Field()
+  threadPool = Field()
+  exceptionStore = Field()
 
   #  Virtual Variables
 
@@ -146,9 +159,104 @@ class ThreadEngineBase(QRunnable):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @futureInterface.GET
+  def _getFutureInterface(self) -> Optional[QFutureInterfaceBase]:
+    """
+    Reads Qt's data member 'QFutureInterfaceBase *
+    QtConcurrent::ThreadEngineBase::futureInterface'.
+    """
+    #  reads the data member QFutureInterfaceBase *
+    #      QtConcurrent::ThreadEngineBase::futureInterface
+    address = self.uglySide.call(
+        'ritual_get_12QtConcurrent16ThreadEngineBase15futureInterface',
+    )
+    from ..QtCore import QFutureInterfaceBase
+    return QFutureInterfaceBase._cuteAt(address)
+
+  @threadPool.GET
+  def _getThreadPool(self) -> Optional[QThreadPool]:
+    """
+    Reads Qt's data member 'QThreadPool *
+    QtConcurrent::ThreadEngineBase::threadPool'.
+    """
+    #  reads the data member QThreadPool *
+    #      QtConcurrent::ThreadEngineBase::threadPool
+    address = self.uglySide.call(
+        'ritual_get_12QtConcurrent16ThreadEngineBase10threadPool',
+    )
+    from ..QtCore import QThreadPool
+    return QThreadPool._cuteAt(address)
+
+  @exceptionStore.GET
+  def _getExceptionStore(self) -> QtPrivate.ExceptionStore:
+    """
+    Reads Qt's data member 'QtPrivate::ExceptionStore
+    QtConcurrent::ThreadEngineBase::exceptionStore' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtConcurrent::ThreadEngineBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QtPrivate::ExceptionStore
+    #      QtConcurrent::ThreadEngineBase::exceptionStore
+    address = self.uglySide.call(
+        'ritual_get_12QtConcurrent16ThreadEngineBase14exceptionStore',
+    )
+    return QtPrivate.ExceptionStore._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @futureInterface.SET
+  def _setFutureInterface(self, value: QFutureInterfaceBase) -> None:
+    """
+    Writes Qt's data member 'QFutureInterfaceBase *
+    QtConcurrent::ThreadEngineBase::futureInterface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QFutureInterfaceBase
+    if not isinstance(value, (QFutureInterfaceBase, NoneType)):
+      raise TypeException(
+          'futureInterface', value, QFutureInterfaceBase, NoneType)
+    #  writes the data member QFutureInterfaceBase *
+    #      QtConcurrent::ThreadEngineBase::futureInterface
+    self.uglySide.call(
+        'ritual_set_12QtConcurrent16ThreadEngineBase15futureInterface',
+        self._addressOf(value),
+    )
+
+  @threadPool.SET
+  def _setThreadPool(self, value: QThreadPool) -> None:
+    """
+    Writes Qt's data member 'QThreadPool *
+    QtConcurrent::ThreadEngineBase::threadPool'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThreadPool
+    if not isinstance(value, (QThreadPool, NoneType)):
+      raise TypeException('threadPool', value, QThreadPool, NoneType)
+    #  writes the data member QThreadPool *
+    #      QtConcurrent::ThreadEngineBase::threadPool
+    self.uglySide.call(
+        'ritual_set_12QtConcurrent16ThreadEngineBase10threadPool',
+        self._addressOf(value),
+    )
+
+  @exceptionStore.SET
+  def _setExceptionStore(self, value: QtPrivate.ExceptionStore) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::ExceptionStore
+    QtConcurrent::ThreadEngineBase::exceptionStore'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.ExceptionStore):
+      raise TypeException('exceptionStore', value, QtPrivate.ExceptionStore)
+    #  writes the data member QtPrivate::ExceptionStore
+    #      QtConcurrent::ThreadEngineBase::exceptionStore
+    self.uglySide.call(
+        'ritual_set_12QtConcurrent16ThreadEngineBase14exceptionStore',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setProgressValue(self, progress: int) -> None:

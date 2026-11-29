@@ -34,3 +34,28 @@ void ritual_ZN29QPAEventDispatcherGlibPrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(glib) && defined(Q_OS_UNIX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(glib) && defined(Q_OS_UNIX)
+
+//  reads the data member GUserEventSource *
+//      QPAEventDispatcherGlibPrivate::userEventSource
+extern "C" Q_DECL_EXPORT
+GUserEventSource *ritual_get_29QPAEventDispatcherGlibPrivate15userEventSource(
+    QPAEventDispatcherGlibPrivate *self) {
+  return self->userEventSource;
+}
+
+//  writes the data member GUserEventSource *
+//      QPAEventDispatcherGlibPrivate::userEventSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QPAEventDispatcherGlibPrivate15userEventSource(
+    QPAEventDispatcherGlibPrivate *self,
+    GUserEventSource *value) {
+  self->userEventSource = value;
+}
+
+#endif  // QT_CONFIG(glib) && defined(Q_OS_UNIX)

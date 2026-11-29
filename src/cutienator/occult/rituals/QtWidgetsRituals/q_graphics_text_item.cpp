@@ -1689,3 +1689,28 @@ QVariant *ritual_own_ZNK17QGraphicsTextItem9extensionERK8QVariant(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QGraphicsTextItemPrivate * QGraphicsTextItem::dd
+extern "C" Q_DECL_EXPORT
+QGraphicsTextItemPrivate *ritual_get_17QGraphicsTextItem2dd(
+    QGraphicsTextItem *self) {
+  return self->dd;
+}
+
+//  writes the data member QGraphicsTextItemPrivate * QGraphicsTextItem::dd
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGraphicsTextItem2dd(
+    QGraphicsTextItem *self,
+    QGraphicsTextItemPrivate *value) {
+  self->dd = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

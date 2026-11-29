@@ -56,6 +56,18 @@
     ],
     "ritual_own_ZNK23QPlatformGraphicsBuffer6originEv": ["int", "address"],
     "ritual_ZN23QPlatformGraphicsBuffer4dataEv": ["address", "address"],
-    "ritual_own_ZN23QPlatformGraphicsBuffer4dataEv": ["address", "address"]
+    "ritual_own_ZN23QPlatformGraphicsBuffer4dataEv": ["address", "address"],
+    "ritual_get_23QPlatformGraphicsBuffer6m_size": ["address", "address"],
+    "ritual_set_23QPlatformGraphicsBuffer6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPlatformGraphicsBuffer8m_format": ["address", "address"],
+    "ritual_set_23QPlatformGraphicsBuffer8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPlatformGraphicsBuffer13m_lock_access": ["int", "address"],
+    "ritual_set_23QPlatformGraphicsBuffer13m_lock_access": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -5,6 +5,64 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN30QSSGShaderDirectionalLightDataD1Ev": ["nothing", "address"]
+    "ritual_ZN30QSSGShaderDirectionalLightDataD1Ev": ["nothing", "address"],
+    "ritual_ZN30QSSGShaderDirectionalLightDataC1Ev": ["address"],
+    "ritual_ZN30QSSGShaderDirectionalLightDataC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData10shadowBias": [
+      "float", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData10shadowBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData12shadowFactor": [
+      "float", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData12shadowFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData13enableShadows": [
+      "float", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData13enableShadows": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData13lightmapState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData13lightmapState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData16shadowPcfSamples": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData16shadowPcfSamples": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData12csmNumSplits": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData12csmNumSplits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData15shadowPcfFactor": [
+      "float", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData15shadowPcfFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData12shadowMapFar": [
+      "float", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData12shadowMapFar": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_30QSSGShaderDirectionalLightData13csmBlendRatio": [
+      "float", "address"
+    ],
+    "ritual_set_30QSSGShaderDirectionalLightData13csmBlendRatio": [
+      "nothing", "address", "float"
+    ]
   }
 }

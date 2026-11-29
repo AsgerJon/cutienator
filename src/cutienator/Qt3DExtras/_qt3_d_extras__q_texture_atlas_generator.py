@@ -16,7 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..cute import WAIT
+from ..QtOpenGL import QOpenGLTexture
 from ..Qt3DRender import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,7 +42,9 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   Every function of Qt's Qt3DExtras::QTextureAtlasGenerator that has a ritual
   and that Python can call so far, 2 names in all: '__eq__', 'id'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's Qt3DExtras::QTextureAtlasGenerator
+  that Python can read are attributes, 4 in all: 'm_format', 'm_pixelFormat',
+  'm_generation', 'm_atlasId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +99,73 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::QTextureAtlasGenerator, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_format = Field()
+  m_pixelFormat = Field()
+  m_generation = Field()
+  m_atlasId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> Qt3DRender.QAbstractTexture.TextureFormat:
+    """
+    Reads Qt's data member 'Qt3DRender::QAbstractTexture::TextureFormat
+    Qt3DExtras::QTextureAtlasGenerator::m_format'.
+    """
+    #  reads the data member Qt3DRender::QAbstractTexture::TextureFormat
+    #      Qt3DExtras::QTextureAtlasGenerator::m_format
+    return Qt3DRender.QAbstractTexture.TextureFormat(self.uglySide.call(
+        'ritual_get_10Qt3DExtras22QTextureAtlasGenerator8m_format',
+    ))
+
+  @m_pixelFormat.GET
+  def _getM_pixelFormat(self) -> QOpenGLTexture.PixelFormat:
+    """
+    Reads Qt's data member 'QOpenGLTexture::PixelFormat
+    Qt3DExtras::QTextureAtlasGenerator::m_pixelFormat'.
+    """
+    #  reads the data member QOpenGLTexture::PixelFormat
+    #      Qt3DExtras::QTextureAtlasGenerator::m_pixelFormat
+    return QOpenGLTexture.PixelFormat(self.uglySide.call(
+        'ritual_get_10Qt3DExtras22QTextureAtlasGenerator13m_pixelFormat',
+    ))
+
+  @m_generation.GET
+  def _getM_generation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DExtras::QTextureAtlasGenerator::m_generation'.
+    """
+    #  reads the data member int
+    #      Qt3DExtras::QTextureAtlasGenerator::m_generation
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras22QTextureAtlasGenerator12m_generation',
+    )
+
+  @m_atlasId.GET
+  def _getM_atlasId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DExtras::QTextureAtlasGenerator::m_atlasId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DExtras::QTextureAtlasGenerator. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DExtras::QTextureAtlasGenerator::m_atlasId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras22QTextureAtlasGenerator9m_atlasId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
 
   def id(self) -> int:
     """
@@ -116,6 +183,74 @@ class QTextureAtlasGenerator(Qt3DRender.QTextureGenerator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.SET
+  def _setM_format(
+      self,
+      value: Qt3DRender.QAbstractTexture.TextureFormat,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QAbstractTexture::TextureFormat
+    Qt3DExtras::QTextureAtlasGenerator::m_format'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QAbstractTexture.TextureFormat):
+      raise TypeException(
+          'm_format', value, Qt3DRender.QAbstractTexture.TextureFormat)
+    #  writes the data member Qt3DRender::QAbstractTexture::TextureFormat
+    #      Qt3DExtras::QTextureAtlasGenerator::m_format
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras22QTextureAtlasGenerator8m_format',
+        value.value,
+    )
+
+  @m_pixelFormat.SET
+  def _setM_pixelFormat(self, value: QOpenGLTexture.PixelFormat) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::PixelFormat
+    Qt3DExtras::QTextureAtlasGenerator::m_pixelFormat'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.PixelFormat):
+      raise TypeException('m_pixelFormat', value, QOpenGLTexture.PixelFormat)
+    #  writes the data member QOpenGLTexture::PixelFormat
+    #      Qt3DExtras::QTextureAtlasGenerator::m_pixelFormat
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras22QTextureAtlasGenerator13m_pixelFormat',
+        value.value,
+    )
+
+  @m_generation.SET
+  def _setM_generation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DExtras::QTextureAtlasGenerator::m_generation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_generation', value, int)
+    #  writes the data member int
+    #      Qt3DExtras::QTextureAtlasGenerator::m_generation
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras22QTextureAtlasGenerator12m_generation',
+        value,
+    )
+
+  @m_atlasId.SET
+  def _setM_atlasId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DExtras::QTextureAtlasGenerator::m_atlasId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_atlasId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DExtras::QTextureAtlasGenerator::m_atlasId
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras22QTextureAtlasGenerator9m_atlasId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

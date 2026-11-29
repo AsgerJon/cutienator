@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtMultimedia import QMediaFormat
 
 
@@ -36,9 +40,8 @@ class QMediaFormatDerived(QMediaFormat):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QMediaFormatDerived yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QMediaFormatDerived yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +54,7 @@ class QMediaFormatDerived(QMediaFormat):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -111,9 +114,61 @@ class QMediaFormatDerived(QMediaFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMediaFormatDerived:
+    """
+    Gives a new QtMultimediaPrivate::QMediaFormatDerived made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QMediaFormatDerived of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QMediaFormatDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaFormatDerived:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QMediaFormatDerived whole."""
+    return QMediaFormatDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QMediaFormatDerived::QMediaFormatDerived()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qmediaformatderived.html
+    """
+    #  QtMultimediaPrivate::QMediaFormatDerived::QMediaFormatDerived()
+    self._noteCreation(QMediaFormatDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QMediaFormatDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMediaFormatDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QMediaFormatDerived::QMediaFormatDerived(const
+    QtMultimediaPrivate::QMediaFormatDerived &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qmediaformatderived.html
+
+    Parameters
+    ----------
+
+    other : QMediaFormatDerived
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QMediaFormatDerived, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QMediaFormatDerived::QMediaFormatDerived(const
+    #      QtMultimediaPrivate::QMediaFormatDerived &other)
+    self._noteCreation(QMediaFormatDerived, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate19QMediaFormatDerivedC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

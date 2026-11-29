@@ -44,3 +44,24 @@ bool ritual_own_ZN18qdesigner_internal9CECommand9mergeWithEPK12QUndoCommand(
     const QUndoCommand *a0) {
   return self->qdesigner_internal::CECommand::mergeWith(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ConnectionEdit *
+//      qdesigner_internal::CECommand::m_edit
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::ConnectionEdit *ritual_get_18qdesigner_internal9CECommand6m_edit(
+    qdesigner_internal::CECommand *self) {
+  return self->m_edit;
+}
+
+//  writes the data member ConnectionEdit *
+//      qdesigner_internal::CECommand::m_edit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal9CECommand6m_edit(
+    qdesigner_internal::CECommand *self,
+    qdesigner_internal::ConnectionEdit *value) {
+  self->m_edit = value;
+}

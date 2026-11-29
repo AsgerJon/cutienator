@@ -8,6 +8,10 @@
     "ritual_ZN31QDiffuseSpecularMaterialForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN31QDiffuseSpecularMaterialForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN31QDiffuseSpecularMaterialForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN31QDiffuseSpecularMaterialForeignC1Ev": ["address"],
+    "ritual_ZN31QDiffuseSpecularMaterialForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

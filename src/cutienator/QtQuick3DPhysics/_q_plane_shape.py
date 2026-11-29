@@ -57,6 +57,9 @@ class QPlaneShape(QAbstractCollisionShape):
     a C++ QPlaneShape.
   - Qt's 'physx::PxGeometry *QPlaneShape::getPhysXGeometry()': gives
     'physx::PxGeometry', which has no cute class yet.
+  - Qt's 'reads the data member physx::PxPlaneGeometry *
+    QPlaneShape::m_planeGeometry': gives 'physx::PxPlaneGeometry', which has
+    no cute class yet.
 
   What has no ritual
   ------------------

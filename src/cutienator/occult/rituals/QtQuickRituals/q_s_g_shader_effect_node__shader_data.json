@@ -6,6 +6,27 @@
   ],
   "sigils": {
     "ritual_ZN19QSGShaderEffectNode10ShaderDataC1Ev": ["address"],
-    "ritual_ZN19QSGShaderEffectNode10ShaderDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSGShaderEffectNode10ShaderDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSGShaderEffectNode10ShaderDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode10ShaderData13hasShaderCode": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode10ShaderData13hasShaderCode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSGShaderEffectNode10ShaderData10shaderInfo": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode10ShaderData10shaderInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGShaderEffectNode10ShaderData7varData": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGShaderEffectNode10ShaderData7varData": [
+      "nothing", "address", "address"
+    ]
   }
 }

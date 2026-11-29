@@ -183,3 +183,160 @@ bool ritual_take_QCanvasImagePatternPrivate(
     void *call) {
   return static_cast<CuteQCanvasImagePatternPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCanvasPainter/qcanvasimage.h>
+#include <QtGui/qcolor.h>
+
+//  reads the data member QCanvasImage QCanvasImagePatternPrivate::image
+extern "C" Q_DECL_EXPORT
+QCanvasImage *ritual_get_26QCanvasImagePatternPrivate5image(
+    QCanvasImagePatternPrivate *self) {
+  return &self->image;
+}
+
+//  writes the data member QCanvasImage QCanvasImagePatternPrivate::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate5image(
+    QCanvasImagePatternPrivate *self,
+    const QCanvasImage *value) {
+  self->image = *value;
+}
+
+//  reads the data member QCPaint QCanvasImagePatternPrivate::paint
+extern "C" Q_DECL_EXPORT
+QCPaint *ritual_get_26QCanvasImagePatternPrivate5paint(
+    QCanvasImagePatternPrivate *self) {
+  return &self->paint;
+}
+
+//  writes the data member QCPaint QCanvasImagePatternPrivate::paint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate5paint(
+    QCanvasImagePatternPrivate *self,
+    const QCPaint *value) {
+  self->paint = *value;
+}
+
+//  reads the data member QColor QCanvasImagePatternPrivate::tintColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_26QCanvasImagePatternPrivate9tintColor(
+    QCanvasImagePatternPrivate *self) {
+  return &self->tintColor;
+}
+
+//  writes the data member QColor QCanvasImagePatternPrivate::tintColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate9tintColor(
+    QCanvasImagePatternPrivate *self,
+    const QColor *value) {
+  self->tintColor = *value;
+}
+
+//  reads the data member qreal QCanvasImagePatternPrivate::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QCanvasImagePatternPrivate1x(
+    QCanvasImagePatternPrivate *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QCanvasImagePatternPrivate::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate1x(
+    QCanvasImagePatternPrivate *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QCanvasImagePatternPrivate::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QCanvasImagePatternPrivate1y(
+    QCanvasImagePatternPrivate *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QCanvasImagePatternPrivate::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate1y(
+    QCanvasImagePatternPrivate *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QCanvasImagePatternPrivate::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QCanvasImagePatternPrivate5width(
+    QCanvasImagePatternPrivate *self) {
+  return self->width;
+}
+
+//  writes the data member qreal QCanvasImagePatternPrivate::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate5width(
+    QCanvasImagePatternPrivate *self,
+    qreal value) {
+  self->width = value;
+}
+
+//  reads the data member qreal QCanvasImagePatternPrivate::height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QCanvasImagePatternPrivate6height(
+    QCanvasImagePatternPrivate *self) {
+  return self->height;
+}
+
+//  writes the data member qreal QCanvasImagePatternPrivate::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate6height(
+    QCanvasImagePatternPrivate *self,
+    qreal value) {
+  self->height = value;
+}
+
+//  reads the data member qreal QCanvasImagePatternPrivate::angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QCanvasImagePatternPrivate5angle(
+    QCanvasImagePatternPrivate *self) {
+  return self->angle;
+}
+
+//  writes the data member qreal QCanvasImagePatternPrivate::angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate5angle(
+    QCanvasImagePatternPrivate *self,
+    qreal value) {
+  self->angle = value;
+}
+
+//  reads the data member bool QCanvasImagePatternPrivate::changed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QCanvasImagePatternPrivate7changed(
+    QCanvasImagePatternPrivate *self) {
+  return self->changed;
+}
+
+//  writes the data member bool QCanvasImagePatternPrivate::changed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate7changed(
+    QCanvasImagePatternPrivate *self,
+    bool value) {
+  self->changed = value;
+}
+
+//  reads the data member uint QCanvasImagePatternPrivate::serialNumber
+extern "C" Q_DECL_EXPORT
+uint ritual_get_26QCanvasImagePatternPrivate12serialNumber(
+    QCanvasImagePatternPrivate *self) {
+  return self->serialNumber;
+}
+
+//  writes the data member uint QCanvasImagePatternPrivate::serialNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QCanvasImagePatternPrivate12serialNumber(
+    QCanvasImagePatternPrivate *self,
+    uint value) {
+  self->serialNumber = value;
+}

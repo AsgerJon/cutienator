@@ -205,3 +205,38 @@ void ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueTypeD1Ev(
     Qt3DCore::Quick::QQuick3DVector3DValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QQuick3DVector3DValueType::QQuick3DVector3DValueType()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QQuick3DVector3DValueType *ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueTypeC1Ev() {
+  return new Qt3DCore::Quick::QQuick3DVector3DValueType();
+}
+
+//  Qt3DCore::Quick::QQuick3DVector3DValueType::QQuick3DVector3DValueType(con
+//      st Qt3DCore::Quick::QQuick3DVector3DValueType &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QQuick3DVector3DValueType *ritual_ZN8Qt3DCore5Quick25QQuick3DVector3DValueTypeC1ERKS1_(
+    const Qt3DCore::Quick::QQuick3DVector3DValueType *other) {
+  return new Qt3DCore::Quick::QQuick3DVector3DValueType(*other);
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::Quick::QQuick3DVector3DValueType::v
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore5Quick25QQuick3DVector3DValueType1v(
+    Qt3DCore::Quick::QQuick3DVector3DValueType *self) {
+  return &self->v;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::Quick::QQuick3DVector3DValueType::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick25QQuick3DVector3DValueType1v(
+    Qt3DCore::Quick::QQuick3DVector3DValueType *self,
+    const QVector3D *value) {
+  self->v = *value;
+}

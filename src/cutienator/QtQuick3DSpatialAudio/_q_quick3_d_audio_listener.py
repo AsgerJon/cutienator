@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -47,7 +49,8 @@ class QQuick3DAudioListener(CuteMixin, metaclass=MetaCute):
   Python can call so far, 5 names in all: 'metaObject', 'listener',
   'updateSpatialNode', 'updatePosition', 'updateRotation'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuick3DAudioListener that Python can read
+  are attributes, 1 in all: 'm_listener'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +109,32 @@ class QQuick3DAudioListener(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DAudioListener, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_listener = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_listener.GET
+  def _getM_listener(self) -> Optional[QAudioListener]:
+    """
+    Reads Qt's data member 'QAudioListener *
+    QQuick3DAudioListener::m_listener'.
+    """
+    #  reads the data member QAudioListener *
+    #      QQuick3DAudioListener::m_listener
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DAudioListener10m_listener',
+    )
+    from ..QtSpatialAudio import QAudioListener
+    return QAudioListener._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -138,6 +161,23 @@ class QQuick3DAudioListener(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_listener.SET
+  def _setM_listener(self, value: QAudioListener) -> None:
+    """
+    Writes Qt's data member 'QAudioListener *
+    QQuick3DAudioListener::m_listener'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtSpatialAudio import QAudioListener
+    if not isinstance(value, (QAudioListener, NoneType)):
+      raise TypeException('m_listener', value, QAudioListener, NoneType)
+    #  writes the data member QAudioListener *
+    #      QQuick3DAudioListener::m_listener
+    self.uglySide.call(
+        'ritual_set_21QQuick3DAudioListener10m_listener',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,9 +58,10 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
   'setM21', 'setM22', 'setM23', 'setM24', 'setM31', 'setM32', 'setM33',
   'setM34', 'setM41', 'setM42', 'setM43', 'setM44', 'translate', 'rotate',
   'scale', 'lookAt', 'times', 'plus', 'minus', 'row', 'column',
-  'determinant', 'inverted', 'transposed', 'fuzzyEquals'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'determinant', 'inverted', 'transposed', 'fuzzyEquals'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType that Python can read are
+  attributes, 1 in all: 'v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +80,7 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 58 functions Qt declares: 3 not a gap.
+  3 of the 60 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -151,12 +155,36 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::QQuick3DMatrix4x4ValueType,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  v = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v.GET
+  def _getV(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::v' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::Quick::QQuick3DMatrix4x4ValueType. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::v
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType1v',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
 
   def m11(self) -> float:
     """
@@ -735,6 +763,23 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @v.SET
+  def _setV(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::v'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('v', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::v
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick26QQuick3DMatrix4x4ValueType1v',
+        self._valueOf(value),
+    )
+
   @overload(float)
   def setM11(self, value: float) -> None:
     """
@@ -1079,9 +1124,63 @@ class QQuick3DMatrix4x4ValueType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DMatrix4x4ValueType:
+    """
+    Gives a new Qt3DCore::Quick::QQuick3DMatrix4x4ValueType made by Qt's copy
+    constructor: a C++ Qt3DCore::Quick::QQuick3DMatrix4x4ValueType of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QQuick3DMatrix4x4ValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DMatrix4x4ValueType:
+    """As '__copy__': C++ copies a Qt3DCore::Quick::QQuick3DMatrix4x4ValueType whole."""
+    return QQuick3DMatrix4x4ValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::QQuick3DMatrix4x4ValueType(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dmatrix4x4valuetype.html
+    """
+    #  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::
+    #      QQuick3DMatrix4x4ValueType()
+    self._noteCreation(QQuick3DMatrix4x4ValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DMatrix4x4ValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::QQuick3DMatrix4x4ValueType(
+    const Qt3DCore::Quick::QQuick3DMatrix4x4ValueType &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dmatrix4x4valuetype.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DMatrix4x4ValueType
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType, which stays Python's own.
+    """
+    #  Qt3DCore::Quick::QQuick3DMatrix4x4ValueType::
+    #      QQuick3DMatrix4x4ValueType(const
+    #      Qt3DCore::Quick::QQuick3DMatrix4x4ValueType &other)
+    self._noteCreation(QQuick3DMatrix4x4ValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick26QQuick3DMatrix4x4ValueTypeC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

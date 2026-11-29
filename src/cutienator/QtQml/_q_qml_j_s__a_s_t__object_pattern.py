@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class ObjectPattern(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ObjectPattern that has a ritual and
   that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'convertLiteralToAssignmentPattern'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::ObjectPattern that Python can read are attributes, 3 in all:
+  'properties', 'lbraceToken', 'rbraceToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,63 @@ class ObjectPattern(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ObjectPattern, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  properties = Field()
+  lbraceToken = Field()
+  rbraceToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @properties.GET
+  def _getProperties(self) -> Optional[QQmlJS.AST.PatternPropertyList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternPropertyList *
+    QQmlJS::AST::ObjectPattern::properties'.
+    """
+    #  reads the data member PatternPropertyList *
+    #      QQmlJS::AST::ObjectPattern::properties
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13ObjectPattern10properties',
+    )
+    return QQmlJS.AST.PatternPropertyList._cuteAt(address)
+
+  @lbraceToken.GET
+  def _getLbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ObjectPattern::lbraceToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ObjectPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ObjectPattern::lbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13ObjectPattern11lbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbraceToken.GET
+  def _getRbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ObjectPattern::rbraceToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ObjectPattern. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ObjectPattern::rbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13ObjectPattern11rbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -156,6 +211,55 @@ class ObjectPattern(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @properties.SET
+  def _setProperties(self, value: QQmlJS.AST.PatternPropertyList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternPropertyList *
+    QQmlJS::AST::ObjectPattern::properties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternPropertyList, NoneType)):
+      raise TypeException(
+          'properties', value, QQmlJS.AST.PatternPropertyList, NoneType)
+    #  writes the data member PatternPropertyList *
+    #      QQmlJS::AST::ObjectPattern::properties
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13ObjectPattern10properties',
+        self._addressOf(value),
+    )
+
+  @lbraceToken.SET
+  def _setLbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ObjectPattern::lbraceToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ObjectPattern::lbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13ObjectPattern11lbraceToken',
+        self._valueOf(value),
+    )
+
+  @rbraceToken.SET
+  def _setRbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ObjectPattern::rbraceToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ObjectPattern::rbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13ObjectPattern11rbraceToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

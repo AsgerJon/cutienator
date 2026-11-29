@@ -13,6 +13,9 @@
     ],
     "ritual_ZN33QQmlObjectCreatorRecursionWatcherD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QQmlObjectCreatorRecursionWatcherC1ERKS_": [
+      "address", "address"
     ]
   }
 }

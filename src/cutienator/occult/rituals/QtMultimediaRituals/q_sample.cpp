@@ -79,3 +79,81 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7QSample11clearParentEv(QSample *self) {
   self->clearParent();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/QSpan>
+#include <QtCore/QUrl>
+#include <optional>
+
+//  QSample::QSample(const QSample &other)
+extern "C" Q_DECL_EXPORT
+QSample *ritual_ZN7QSampleC1ERKS_(const QSample *other) {
+  return new QSample(*other);
+}
+
+//  reads the data member QSampleCache * QSample::m_parent
+extern "C" Q_DECL_EXPORT
+QSampleCache *ritual_get_7QSample8m_parent(QSample *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QSampleCache * QSample::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSample8m_parent(QSample *self, QSampleCache *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member QByteArray QSample::m_soundData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_7QSample11m_soundData(QSample *self) {
+  return &self->m_soundData;
+}
+
+//  writes the data member QByteArray QSample::m_soundData
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSample11m_soundData(
+    QSample *self,
+    const QByteArray *value) {
+  self->m_soundData = *value;
+}
+
+//  reads the data member QAudioFormat QSample::m_audioFormat
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_7QSample13m_audioFormat(QSample *self) {
+  return &self->m_audioFormat;
+}
+
+//  writes the data member QAudioFormat QSample::m_audioFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSample13m_audioFormat(
+    QSample *self,
+    const QAudioFormat *value) {
+  self->m_audioFormat = *value;
+}
+
+//  reads the data member const QUrl QSample::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_7QSample5m_url(QSample *self) {
+  return new QUrl(self->m_url);
+}
+
+//  reads the data member State QSample::m_state
+extern "C" Q_DECL_EXPORT
+QSample::State ritual_get_7QSample7m_state(QSample *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QSample::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_7QSample7m_state(QSample *self, QSample::State value) {
+  self->m_state = value;
+}
+
+//  a QSpan<const float> a ritual of QSample gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QSample__QSpan_const_float(QSpan<const float> *self) {
+  delete self;
+}

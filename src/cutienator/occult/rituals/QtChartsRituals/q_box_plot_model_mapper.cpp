@@ -346,3 +346,19 @@ bool ritual_take_QBoxPlotModelMapper(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  reads the data member QBoxPlotModelMapperPrivate *const
+//      QBoxPlotModelMapper::d_ptr
+extern "C" Q_DECL_EXPORT
+QBoxPlotModelMapperPrivate *ritual_get_19QBoxPlotModelMapper5d_ptr(
+    QBoxPlotModelMapper *self) {
+  return self->d_ptr;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

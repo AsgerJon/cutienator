@@ -29,6 +29,144 @@
     ],
     "ritual_take_Qt3DExtras_QPhongAlphaMaterialPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate13m_phongEffect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate13m_phongEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate18m_ambientParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate18m_ambientParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate18m_diffuseParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate18m_diffuseParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate19m_specularParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate19m_specularParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate20m_shininessParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate20m_shininessParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaGL3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaGL3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaGL2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaGL2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaES2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaES2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaRHITechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaRHITechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaGL3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaGL3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaGL2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaGL2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaES2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaES2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaRHIRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate25m_phongAlphaRHIRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate21m_phongAlphaGL3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate21m_phongAlphaGL3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate28m_phongAlphaGL3ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate28m_phongAlphaGL3ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaGL2ES2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate24m_phongAlphaGL2ES2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate31m_phongAlphaGL2ES2ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate31m_phongAlphaGL2ES2ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate21m_phongAlphaRHIShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate21m_phongAlphaRHIShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate28m_phongAlphaRHIShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate28m_phongAlphaRHIShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate13m_noDepthMask": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate13m_noDepthMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate12m_blendState": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate12m_blendState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate15m_blendEquation": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate15m_blendEquation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras26QPhongAlphaMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras26QPhongAlphaMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -1265,3 +1265,243 @@ QUrl *ritual_own_ZNK16QTextEditPrivate10resolveUrlERK4QUrl(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+#include <QtCore/qstring.h>
+
+//  reads the data member QWidgetTextControl * QTextEditPrivate::control
+extern "C" Q_DECL_EXPORT
+QWidgetTextControl *ritual_get_16QTextEditPrivate7control(
+    QTextEditPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QWidgetTextControl * QTextEditPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate7control(
+    QTextEditPrivate *self,
+    QWidgetTextControl *value) {
+  self->control = value;
+}
+
+//  reads the data member QTextEdit::AutoFormatting
+//      QTextEditPrivate::autoFormatting
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTextEditPrivate14autoFormatting(QTextEditPrivate *self) {
+  return static_cast<int>(self->autoFormatting.toInt());
+}
+
+//  writes the data member QTextEdit::AutoFormatting
+//      QTextEditPrivate::autoFormatting
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate14autoFormatting(
+    QTextEditPrivate *self,
+    int value) {
+  self->autoFormatting = QFlags<QTextEdit::AutoFormattingFlag>::fromInt(value);
+}
+
+//  reads the data member bool QTextEditPrivate::tabChangesFocus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTextEditPrivate15tabChangesFocus(QTextEditPrivate *self) {
+  return self->tabChangesFocus;
+}
+
+//  writes the data member bool QTextEditPrivate::tabChangesFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate15tabChangesFocus(
+    QTextEditPrivate *self,
+    bool value) {
+  self->tabChangesFocus = value;
+}
+
+//  reads the data member QPoint QTextEditPrivate::autoScrollDragPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QTextEditPrivate17autoScrollDragPos(
+    QTextEditPrivate *self) {
+  return &self->autoScrollDragPos;
+}
+
+//  writes the data member QPoint QTextEditPrivate::autoScrollDragPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate17autoScrollDragPos(
+    QTextEditPrivate *self,
+    const QPoint *value) {
+  self->autoScrollDragPos = *value;
+}
+
+//  reads the data member QTextEdit::LineWrapMode QTextEditPrivate::lineWrap
+extern "C" Q_DECL_EXPORT
+QTextEdit::LineWrapMode ritual_get_16QTextEditPrivate8lineWrap(
+    QTextEditPrivate *self) {
+  return self->lineWrap;
+}
+
+//  writes the data member QTextEdit::LineWrapMode QTextEditPrivate::lineWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate8lineWrap(
+    QTextEditPrivate *self,
+    QTextEdit::LineWrapMode value) {
+  self->lineWrap = value;
+}
+
+//  reads the data member int QTextEditPrivate::lineWrapColumnOrWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTextEditPrivate21lineWrapColumnOrWidth(
+    QTextEditPrivate *self) {
+  return self->lineWrapColumnOrWidth;
+}
+
+//  writes the data member int QTextEditPrivate::lineWrapColumnOrWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate21lineWrapColumnOrWidth(
+    QTextEditPrivate *self,
+    int value) {
+  self->lineWrapColumnOrWidth = value;
+}
+
+//  reads the data member QTextOption::WrapMode QTextEditPrivate::wordWrap
+extern "C" Q_DECL_EXPORT
+QTextOption::WrapMode ritual_get_16QTextEditPrivate8wordWrap(
+    QTextEditPrivate *self) {
+  return self->wordWrap;
+}
+
+//  writes the data member QTextOption::WrapMode QTextEditPrivate::wordWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate8wordWrap(
+    QTextEditPrivate *self,
+    QTextOption::WrapMode value) {
+  self->wordWrap = value;
+}
+
+//  reads the data member uint
+//      QTextEditPrivate::ignoreAutomaticScrollbarAdjustment
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextEditPrivate34ignoreAutomaticScrollbarAdjustment(
+    QTextEditPrivate *self) {
+  return self->ignoreAutomaticScrollbarAdjustment;
+}
+
+//  writes the data member uint
+//      QTextEditPrivate::ignoreAutomaticScrollbarAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate34ignoreAutomaticScrollbarAdjustment(
+    QTextEditPrivate *self,
+    uint value) {
+  self->ignoreAutomaticScrollbarAdjustment = value;
+}
+
+//  reads the data member uint QTextEditPrivate::preferRichText
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextEditPrivate14preferRichText(QTextEditPrivate *self) {
+  return self->preferRichText;
+}
+
+//  writes the data member uint QTextEditPrivate::preferRichText
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate14preferRichText(
+    QTextEditPrivate *self,
+    uint value) {
+  self->preferRichText = value;
+}
+
+//  reads the data member uint QTextEditPrivate::showCursorOnInitialShow
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextEditPrivate23showCursorOnInitialShow(
+    QTextEditPrivate *self) {
+  return self->showCursorOnInitialShow;
+}
+
+//  writes the data member uint QTextEditPrivate::showCursorOnInitialShow
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate23showCursorOnInitialShow(
+    QTextEditPrivate *self,
+    uint value) {
+  self->showCursorOnInitialShow = value;
+}
+
+//  reads the data member uint QTextEditPrivate::inDrag
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextEditPrivate6inDrag(QTextEditPrivate *self) {
+  return self->inDrag;
+}
+
+//  writes the data member uint QTextEditPrivate::inDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate6inDrag(
+    QTextEditPrivate *self,
+    uint value) {
+  self->inDrag = value;
+}
+
+//  reads the data member uint QTextEditPrivate::clickCausedFocus
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QTextEditPrivate16clickCausedFocus(
+    QTextEditPrivate *self) {
+  return self->clickCausedFocus;
+}
+
+//  writes the data member uint QTextEditPrivate::clickCausedFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate16clickCausedFocus(
+    QTextEditPrivate *self,
+    uint value) {
+  self->clickCausedFocus = value;
+}
+
+//  reads the data member QString
+//      QTextEditPrivate::anchorToScrollToWhenVisible
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QTextEditPrivate27anchorToScrollToWhenVisible(
+    QTextEditPrivate *self) {
+  return new QString(self->anchorToScrollToWhenVisible);
+}
+
+//  writes the data member QString
+//      QTextEditPrivate::anchorToScrollToWhenVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate27anchorToScrollToWhenVisible(
+    QTextEditPrivate *self,
+    const QString *value) {
+  self->anchorToScrollToWhenVisible = *value;
+}
+
+//  reads the data member QString QTextEditPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QTextEditPrivate15placeholderText(
+    QTextEditPrivate *self) {
+  return new QString(self->placeholderText);
+}
+
+//  writes the data member QString QTextEditPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate15placeholderText(
+    QTextEditPrivate *self,
+    const QString *value) {
+  self->placeholderText = *value;
+}
+
+//  reads the data member Qt::CursorShape
+//      QTextEditPrivate::cursorToRestoreAfterHover
+extern "C" Q_DECL_EXPORT
+Qt::CursorShape ritual_get_16QTextEditPrivate25cursorToRestoreAfterHover(
+    QTextEditPrivate *self) {
+  return self->cursorToRestoreAfterHover;
+}
+
+//  writes the data member Qt::CursorShape
+//      QTextEditPrivate::cursorToRestoreAfterHover
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextEditPrivate25cursorToRestoreAfterHover(
+    QTextEditPrivate *self,
+    Qt::CursorShape value) {
+  self->cursorToRestoreAfterHover = value;
+}
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

@@ -220,3 +220,99 @@ void ritual_own_ZN17QQuickTumblerView10itemChangeEN10QQuickItem10ItemChangeERKNS
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
+
+//  reads the data member QQuickTumbler * QQuickTumblerView::m_tumbler
+extern "C" Q_DECL_EXPORT
+QQuickTumbler *ritual_get_17QQuickTumblerView9m_tumbler(
+    QQuickTumblerView *self) {
+  return self->m_tumbler;
+}
+
+//  writes the data member QQuickTumbler * QQuickTumblerView::m_tumbler
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTumblerView9m_tumbler(
+    QQuickTumblerView *self,
+    QQuickTumbler *value) {
+  self->m_tumbler = value;
+}
+
+//  reads the data member QVariant QQuickTumblerView::m_model
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_17QQuickTumblerView7m_model(QQuickTumblerView *self) {
+  return &self->m_model;
+}
+
+//  writes the data member QVariant QQuickTumblerView::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTumblerView7m_model(
+    QQuickTumblerView *self,
+    const QVariant *value) {
+  self->m_model = *value;
+}
+
+//  reads the data member QQmlComponent * QQuickTumblerView::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_17QQuickTumblerView10m_delegate(
+    QQuickTumblerView *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent * QQuickTumblerView::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTumblerView10m_delegate(
+    QQuickTumblerView *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member QQuickPathView * QQuickTumblerView::m_pathView
+extern "C" Q_DECL_EXPORT
+QQuickPathView *ritual_get_17QQuickTumblerView10m_pathView(
+    QQuickTumblerView *self) {
+  return self->m_pathView;
+}
+
+//  writes the data member QQuickPathView * QQuickTumblerView::m_pathView
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTumblerView10m_pathView(
+    QQuickTumblerView *self,
+    QQuickPathView *value) {
+  self->m_pathView = value;
+}
+
+//  reads the data member QQuickListView * QQuickTumblerView::m_listView
+extern "C" Q_DECL_EXPORT
+QQuickListView *ritual_get_17QQuickTumblerView10m_listView(
+    QQuickTumblerView *self) {
+  return self->m_listView;
+}
+
+//  writes the data member QQuickListView * QQuickTumblerView::m_listView
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTumblerView10m_listView(
+    QQuickTumblerView *self,
+    QQuickListView *value) {
+  self->m_listView = value;
+}
+
+//  reads the data member QQuickPath * QQuickTumblerView::m_path
+extern "C" Q_DECL_EXPORT
+QQuickPath *ritual_get_17QQuickTumblerView6m_path(QQuickTumblerView *self) {
+  return self->m_path;
+}
+
+//  writes the data member QQuickPath * QQuickTumblerView::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickTumblerView6m_path(
+    QQuickTumblerView *self,
+    QQuickPath *value) {
+  self->m_path = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)

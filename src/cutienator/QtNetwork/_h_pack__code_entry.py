@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CodeEntry(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's HPack::CodeEntry yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's HPack::CodeEntry yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's HPack::CodeEntry that Python
+  can read are attributes, 3 in all: 'byteValue', 'huffmanCode', 'bitLength';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,14 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::CodeEntry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  byteValue = Field()
+  huffmanCode = Field()
+  bitLength = Field()
 
   #  Virtual Variables
 
@@ -81,9 +97,66 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @byteValue.GET
+  def _getByteValue(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::CodeEntry::byteValue'.
+    """
+    #  reads the data member quint32 HPack::CodeEntry::byteValue
+    return self.uglySide.call('ritual_get_5HPack9CodeEntry9byteValue')
+
+  @huffmanCode.GET
+  def _getHuffmanCode(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::CodeEntry::huffmanCode'.
+    """
+    #  reads the data member quint32 HPack::CodeEntry::huffmanCode
+    return self.uglySide.call('ritual_get_5HPack9CodeEntry11huffmanCode')
+
+  @bitLength.GET
+  def _getBitLength(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::CodeEntry::bitLength'.
+    """
+    #  reads the data member quint32 HPack::CodeEntry::bitLength
+    return self.uglySide.call('ritual_get_5HPack9CodeEntry9bitLength')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @byteValue.SET
+  def _setByteValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::CodeEntry::byteValue'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('byteValue', value, int)
+    #  writes the data member quint32 HPack::CodeEntry::byteValue
+    self.uglySide.call('ritual_set_5HPack9CodeEntry9byteValue', value)
+
+  @huffmanCode.SET
+  def _setHuffmanCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::CodeEntry::huffmanCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('huffmanCode', value, int)
+    #  writes the data member quint32 HPack::CodeEntry::huffmanCode
+    self.uglySide.call('ritual_set_5HPack9CodeEntry11huffmanCode', value)
+
+  @bitLength.SET
+  def _setBitLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::CodeEntry::bitLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bitLength', value, int)
+    #  writes the data member quint32 HPack::CodeEntry::bitLength
+    self.uglySide.call('ritual_set_5HPack9CodeEntry9bitLength', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +166,54 @@ class CodeEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CodeEntry:
+    """
+    Gives a new HPack::CodeEntry made by Qt's copy constructor: a C++
+    HPack::CodeEntry of its own, which Python owns, holding what this one
+    holds.
+    """
+    return CodeEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> CodeEntry:
+    """As '__copy__': C++ copies a HPack::CodeEntry whole."""
+    return CodeEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'HPack::CodeEntry::CodeEntry()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-codeentry.html#CodeEntry
+    """
+    #  HPack::CodeEntry::CodeEntry()
+    self._noteCreation(CodeEntry, lambda: Rituals.call(
+        'ritual_ZN5HPack9CodeEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CodeEntry) -> None:
+    """
+    Notes what was given, for Qt's 'HPack::CodeEntry::CodeEntry(const
+    HPack::CodeEntry &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/hpack-codeentry.html#CodeEntry
+
+    Parameters
+    ----------
+
+    other : CodeEntry
+      Passed on as a value: Qt reads the C++ HPack::CodeEntry, which stays
+      Python's own.
+    """
+    #  HPack::CodeEntry::CodeEntry(const HPack::CodeEntry &other)
+    self._noteCreation(CodeEntry, lambda: Rituals.call(
+        'ritual_ZN5HPack9CodeEntryC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

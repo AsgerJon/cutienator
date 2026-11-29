@@ -42,3 +42,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QQuickAnchorLineD1Ev(QQuickAnchorLine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickAnchorLine::QQuickAnchorLine(const QQuickAnchorLine &other)
+extern "C" Q_DECL_EXPORT
+QQuickAnchorLine *ritual_ZN16QQuickAnchorLineC1ERKS_(
+    const QQuickAnchorLine *other) {
+  return new QQuickAnchorLine(*other);
+}
+
+//  reads the data member QQuickItem * QQuickAnchorLine::item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_16QQuickAnchorLine4item(QQuickAnchorLine *self) {
+  return self->item;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorLine::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickAnchorLine4item(
+    QQuickAnchorLine *self,
+    QQuickItem *value) {
+  self->item = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor QQuickAnchorLine::anchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_16QQuickAnchorLine10anchorLine(
+    QQuickAnchorLine *self) {
+  return self->anchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor QQuickAnchorLine::anchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickAnchorLine10anchorLine(
+    QQuickAnchorLine *self,
+    QQuickAnchors::Anchor value) {
+  self->anchorLine = value;
+}

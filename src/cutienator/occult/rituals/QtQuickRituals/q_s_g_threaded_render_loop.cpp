@@ -1693,3 +1693,88 @@ bool ritual_own_ZN21QSGThreadedRenderLoop11eventFilterEP7QObjectP6QEvent(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+
+//  reads the data member QSGContext * QSGThreadedRenderLoop::sg
+extern "C" Q_DECL_EXPORT
+QSGContext *ritual_get_21QSGThreadedRenderLoop2sg(
+    QSGThreadedRenderLoop *self) {
+  return self->sg;
+}
+
+//  writes the data member QSGContext * QSGThreadedRenderLoop::sg
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop2sg(
+    QSGThreadedRenderLoop *self,
+    QSGContext *value) {
+  self->sg = value;
+}
+
+//  reads the data member QAnimationDriver *
+//      QSGThreadedRenderLoop::m_animation_driver
+extern "C" Q_DECL_EXPORT
+QAnimationDriver *ritual_get_21QSGThreadedRenderLoop18m_animation_driver(
+    QSGThreadedRenderLoop *self) {
+  return self->m_animation_driver;
+}
+
+//  writes the data member QAnimationDriver *
+//      QSGThreadedRenderLoop::m_animation_driver
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop18m_animation_driver(
+    QSGThreadedRenderLoop *self,
+    QAnimationDriver *value) {
+  self->m_animation_driver = value;
+}
+
+//  reads the data member int QSGThreadedRenderLoop::m_animation_timer
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSGThreadedRenderLoop17m_animation_timer(
+    QSGThreadedRenderLoop *self) {
+  return self->m_animation_timer;
+}
+
+//  writes the data member int QSGThreadedRenderLoop::m_animation_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop17m_animation_timer(
+    QSGThreadedRenderLoop *self,
+    int value) {
+  self->m_animation_timer = value;
+}
+
+//  reads the data member bool QSGThreadedRenderLoop::m_lockedForSync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGThreadedRenderLoop15m_lockedForSync(
+    QSGThreadedRenderLoop *self) {
+  return self->m_lockedForSync;
+}
+
+//  writes the data member bool QSGThreadedRenderLoop::m_lockedForSync
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop15m_lockedForSync(
+    QSGThreadedRenderLoop *self,
+    bool value) {
+  self->m_lockedForSync = value;
+}
+
+//  reads the data member bool QSGThreadedRenderLoop::m_inPolish
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGThreadedRenderLoop10m_inPolish(
+    QSGThreadedRenderLoop *self) {
+  return self->m_inPolish;
+}
+
+//  writes the data member bool QSGThreadedRenderLoop::m_inPolish
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGThreadedRenderLoop10m_inPolish(
+    QSGThreadedRenderLoop *self,
+    bool value) {
+  self->m_inPolish = value;
+}
+
+#endif  // QT_CONFIG(thread)

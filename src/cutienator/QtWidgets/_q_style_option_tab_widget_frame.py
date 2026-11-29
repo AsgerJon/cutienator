@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
-from . import QStyleOption
+from . import QStyleOption, QTabBar
 
 
 class QStyleOptionTabWidgetFrame(QStyleOption):
@@ -35,7 +37,11 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionTabWidgetFrame yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QStyleOptionTabWidgetFrame that Python can read are attributes, 8 in all:
+  'lineWidth', 'midLineWidth', 'shape', 'tabBarSize',
+  'rightCornerWidgetSize', 'leftCornerWidgetSize', 'tabBarRect',
+  'selectedTabRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +116,19 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionTabWidgetFrame, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lineWidth = Field()
+  midLineWidth = Field()
+  shape = Field()
+  tabBarSize = Field()
+  rightCornerWidgetSize = Field()
+  leftCornerWidgetSize = Field()
+  tabBarRect = Field()
+  selectedTabRect = Field()
 
   #  Virtual Variables
 
@@ -117,9 +136,241 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lineWidth.GET
+  def _getLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionTabWidgetFrame::lineWidth'.
+    """
+    #  reads the data member int QStyleOptionTabWidgetFrame::lineWidth
+    return self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame9lineWidth',
+    )
+
+  @midLineWidth.GET
+  def _getMidLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionTabWidgetFrame::midLineWidth'.
+    """
+    #  reads the data member int QStyleOptionTabWidgetFrame::midLineWidth
+    return self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame12midLineWidth',
+    )
+
+  @shape.GET
+  def _getShape(self) -> QTabBar.Shape:
+    """
+    Reads Qt's data member 'QTabBar::Shape
+    QStyleOptionTabWidgetFrame::shape'.
+    """
+    #  reads the data member QTabBar::Shape QStyleOptionTabWidgetFrame::shape
+    return QTabBar.Shape(self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame5shape',
+    ))
+
+  @tabBarSize.GET
+  def _getTabBarSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QStyleOptionTabWidgetFrame::tabBarSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionTabWidgetFrame. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QStyleOptionTabWidgetFrame::tabBarSize
+    address = self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame10tabBarSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @rightCornerWidgetSize.GET
+  def _getRightCornerWidgetSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QStyleOptionTabWidgetFrame::rightCornerWidgetSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStyleOptionTabWidgetFrame. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize
+    #      QStyleOptionTabWidgetFrame::rightCornerWidgetSize
+    address = self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame21rightCornerWidgetSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @leftCornerWidgetSize.GET
+  def _getLeftCornerWidgetSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QStyleOptionTabWidgetFrame::leftCornerWidgetSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QStyleOptionTabWidgetFrame. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      QStyleOptionTabWidgetFrame::leftCornerWidgetSize
+    address = self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame20leftCornerWidgetSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @tabBarRect.GET
+  def _getTabBarRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QStyleOptionTabWidgetFrame::tabBarRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionTabWidgetFrame. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QStyleOptionTabWidgetFrame::tabBarRect
+    address = self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame10tabBarRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @selectedTabRect.GET
+  def _getSelectedTabRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QStyleOptionTabWidgetFrame::selectedTabRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QStyleOptionTabWidgetFrame. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QStyleOptionTabWidgetFrame::selectedTabRect
+    address = self.uglySide.call(
+        'ritual_get_26QStyleOptionTabWidgetFrame15selectedTabRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionTabWidgetFrame::lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineWidth', value, int)
+    #  writes the data member int QStyleOptionTabWidgetFrame::lineWidth
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame9lineWidth', value,
+    )
+
+  @midLineWidth.SET
+  def _setMidLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionTabWidgetFrame::midLineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('midLineWidth', value, int)
+    #  writes the data member int QStyleOptionTabWidgetFrame::midLineWidth
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame12midLineWidth', value,
+    )
+
+  @shape.SET
+  def _setShape(self, value: QTabBar.Shape) -> None:
+    """
+    Writes Qt's data member 'QTabBar::Shape
+    QStyleOptionTabWidgetFrame::shape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTabBar.Shape):
+      raise TypeException('shape', value, QTabBar.Shape)
+    #  writes the data member QTabBar::Shape
+    #      QStyleOptionTabWidgetFrame::shape
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame5shape', value.value,
+    )
+
+  @tabBarSize.SET
+  def _setTabBarSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QStyleOptionTabWidgetFrame::tabBarSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('tabBarSize', value, QSize)
+    #  writes the data member QSize QStyleOptionTabWidgetFrame::tabBarSize
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame10tabBarSize',
+        self._valueOf(value),
+    )
+
+  @rightCornerWidgetSize.SET
+  def _setRightCornerWidgetSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QStyleOptionTabWidgetFrame::rightCornerWidgetSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('rightCornerWidgetSize', value, QSize)
+    #  writes the data member QSize
+    #      QStyleOptionTabWidgetFrame::rightCornerWidgetSize
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame21rightCornerWidgetSize',
+        self._valueOf(value),
+    )
+
+  @leftCornerWidgetSize.SET
+  def _setLeftCornerWidgetSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QStyleOptionTabWidgetFrame::leftCornerWidgetSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('leftCornerWidgetSize', value, QSize)
+    #  writes the data member QSize
+    #      QStyleOptionTabWidgetFrame::leftCornerWidgetSize
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame20leftCornerWidgetSize',
+        self._valueOf(value),
+    )
+
+  @tabBarRect.SET
+  def _setTabBarRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QStyleOptionTabWidgetFrame::tabBarRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('tabBarRect', value, QRect)
+    #  writes the data member QRect QStyleOptionTabWidgetFrame::tabBarRect
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame10tabBarRect',
+        self._valueOf(value),
+    )
+
+  @selectedTabRect.SET
+  def _setSelectedTabRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QStyleOptionTabWidgetFrame::selectedTabRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('selectedTabRect', value, QRect)
+    #  writes the data member QRect
+    #      QStyleOptionTabWidgetFrame::selectedTabRect
+    self.uglySide.call(
+        'ritual_set_26QStyleOptionTabWidgetFrame15selectedTabRect',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +379,18 @@ class QStyleOptionTabWidgetFrame(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionTabWidgetFrame:
+    """
+    Gives a new QStyleOptionTabWidgetFrame made by Qt's copy constructor: a
+    C++ QStyleOptionTabWidgetFrame of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QStyleOptionTabWidgetFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionTabWidgetFrame:
+    """As '__copy__': C++ copies a QStyleOptionTabWidgetFrame whole."""
+    return QStyleOptionTabWidgetFrame(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -83,3 +83,21 @@ void ritual_own_ZN12ScrollTicker10timerEventEP11QTimerEvent(
     QTimerEvent *event) {
   static_cast<OwnScrollTicker *>(self)->OwnScrollTicker::timerEvent(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Scroller * ScrollTicker::m_scroller
+extern "C" Q_DECL_EXPORT
+Scroller *ritual_get_12ScrollTicker10m_scroller(ScrollTicker *self) {
+  return self->m_scroller;
+}
+
+//  writes the data member Scroller * ScrollTicker::m_scroller
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ScrollTicker10m_scroller(
+    ScrollTicker *self,
+    Scroller *value) {
+  self->m_scroller = value;
+}

@@ -1943,3 +1943,21 @@ void ritual_ZN22QWindowSystemInterface24handleWindowStateChangedINS_20Asynchrono
       QFlags<Qt::WindowState>::fromInt(newState),
       oldState);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterface::QWindowSystemInterface()
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterface *ritual_ZN22QWindowSystemInterfaceC1Ev() {
+  return new QWindowSystemInterface();
+}
+
+//  QWindowSystemInterface::QWindowSystemInterface(const
+//      QWindowSystemInterface &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterface *ritual_ZN22QWindowSystemInterfaceC1ERKS_(
+    const QWindowSystemInterface *other) {
+  return new QWindowSystemInterface(*other);
+}

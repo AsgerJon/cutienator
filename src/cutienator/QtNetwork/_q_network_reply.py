@@ -1230,9 +1230,8 @@ class QNetworkReply(QIODevice):
         bytesReceived, bytesTotal,
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QNetworkReply::writeData(const char *data, qint64
     len)'.
@@ -1242,15 +1241,13 @@ class QNetworkReply(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QNetworkReply::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN13QNetworkReply9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN13QNetworkReply9writeDataEPKcx', data, len(data),
     )
 
   @overload(QSslConfiguration)

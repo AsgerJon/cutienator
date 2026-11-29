@@ -24,6 +24,10 @@
     "ritual_ZNK26QGraphicsSceneIndexPrivate12items_helperERK6QRectFPFbPK13QGraphicsItemS2_N2Qt17ItemSelectionModeERK10QTransformPKvEP5QListIPS3_ESA_S7_NS6_9SortOrderESC_": [
       "nothing", "address", "address", "address", "address", "address",
       "int", "int", "address"
+    ],
+    "ritual_get_26QGraphicsSceneIndexPrivate5scene": ["address", "address"],
+    "ritual_set_26QGraphicsSceneIndexPrivate5scene": [
+      "nothing", "address", "address"
     ]
   }
 }

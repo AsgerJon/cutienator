@@ -8,6 +8,24 @@
     "ritual_ZN10Qt3DRender23QDispatchComputePrivateC1Ev": ["address"],
     "ritual_take_Qt3DRender_QDispatchComputePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupX": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupY": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QDispatchComputePrivate12m_workGroupZ": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QDispatchComputePrivate12m_workGroupZ": [
+      "nothing", "address", "int"
     ]
   }
 }

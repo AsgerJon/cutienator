@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQuickPaintedItem, QSGVisitableNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,8 +56,7 @@ class QSGPainterNode(QSGVisitableNode):
   'setDirty', 'setOpaquePainting', 'setLinearFiltering', 'setMipmapping',
   'setSmoothPainting', 'setFillColor', 'setContentsScale',
   'setFastFBOResizing', 'setTextureSize', 'toImage', 'update', 'texture',
-  'accept'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'accept'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -474,6 +474,19 @@ class QSGPainterNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGPainterNode::QSGPainterNode()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgpainternode.html#QSGPainterNode
+    """
+    #  QSGPainterNode::QSGPainterNode()
+    self._noteCreation(QSGPainterNode, lambda: Rituals.call(
+        'ritual_ZN14QSGPainterNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

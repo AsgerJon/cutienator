@@ -11,6 +11,8 @@
     "ritual_take_QPngHandler": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK11QPngHandler14supportsOptionEN15QImageIOHandler11ImageOptionE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_get_11QPngHandler1d": ["address", "address"],
+    "ritual_set_11QPngHandler1d": ["nothing", "address", "address"]
   }
 }

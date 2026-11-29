@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QList
 
 
@@ -30,8 +36,11 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's BarItemHolder yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's BarItemHolder yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's BarItemHolder that Python
+  can read are attributes, 7 in all: 'position', 'rotation', 'scale',
+  'coord', 'heightValue', 'selectedBar', 'color'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,18 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarItemHolder, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  position = Field()
+  rotation = Field()
+  scale = Field()
+  coord = Field()
+  heightValue = Field()
+  selectedBar = Field()
+  color = Field()
 
   #  Virtual Variables
 
@@ -82,9 +103,177 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @position.GET
+  def _getPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D BarItemHolder::position' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this BarItemHolder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D BarItemHolder::position
+    address = self.uglySide.call('ritual_get_13BarItemHolder8position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @rotation.GET
+  def _getRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion BarItemHolder::rotation' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this BarItemHolder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion BarItemHolder::rotation
+    address = self.uglySide.call('ritual_get_13BarItemHolder8rotation')
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @scale.GET
+  def _getScale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D BarItemHolder::scale' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this BarItemHolder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D BarItemHolder::scale
+    address = self.uglySide.call('ritual_get_13BarItemHolder5scale')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @coord.GET
+  def _getCoord(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint BarItemHolder::coord' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this BarItemHolder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint BarItemHolder::coord
+    address = self.uglySide.call('ritual_get_13BarItemHolder5coord')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @heightValue.GET
+  def _getHeightValue(self) -> float:
+    """
+    Reads Qt's data member 'float BarItemHolder::heightValue'.
+    """
+    #  reads the data member float BarItemHolder::heightValue
+    return self.uglySide.call('ritual_get_13BarItemHolder11heightValue')
+
+  @selectedBar.GET
+  def _getSelectedBar(self) -> bool:
+    """
+    Reads Qt's data member 'bool BarItemHolder::selectedBar'.
+    """
+    #  reads the data member bool BarItemHolder::selectedBar
+    return self.uglySide.call('ritual_get_13BarItemHolder11selectedBar')
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor BarItemHolder::color' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this BarItemHolder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor BarItemHolder::color
+    address = self.uglySide.call('ritual_get_13BarItemHolder5color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @position.SET
+  def _setPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D BarItemHolder::position'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('position', value, QVector3D)
+    #  writes the data member QVector3D BarItemHolder::position
+    self.uglySide.call(
+        'ritual_set_13BarItemHolder8position', self._valueOf(value),
+    )
+
+  @rotation.SET
+  def _setRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion BarItemHolder::rotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('rotation', value, QQuaternion)
+    #  writes the data member QQuaternion BarItemHolder::rotation
+    self.uglySide.call(
+        'ritual_set_13BarItemHolder8rotation', self._valueOf(value),
+    )
+
+  @scale.SET
+  def _setScale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D BarItemHolder::scale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('scale', value, QVector3D)
+    #  writes the data member QVector3D BarItemHolder::scale
+    self.uglySide.call(
+        'ritual_set_13BarItemHolder5scale', self._valueOf(value),
+    )
+
+  @coord.SET
+  def _setCoord(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint BarItemHolder::coord'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('coord', value, QPoint)
+    #  writes the data member QPoint BarItemHolder::coord
+    self.uglySide.call(
+        'ritual_set_13BarItemHolder5coord', self._valueOf(value),
+    )
+
+  @heightValue.SET
+  def _setHeightValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float BarItemHolder::heightValue'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('heightValue', value, int, float)
+    #  writes the data member float BarItemHolder::heightValue
+    self.uglySide.call('ritual_set_13BarItemHolder11heightValue', value)
+
+  @selectedBar.SET
+  def _setSelectedBar(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BarItemHolder::selectedBar'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('selectedBar', value, bool)
+    #  writes the data member bool BarItemHolder::selectedBar
+    self.uglySide.call('ritual_set_13BarItemHolder11selectedBar', value)
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor BarItemHolder::color'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor BarItemHolder::color
+    self.uglySide.call(
+        'ritual_set_13BarItemHolder5color', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +283,53 @@ class BarItemHolder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BarItemHolder:
+    """
+    Gives a new BarItemHolder made by Qt's copy constructor: a C++
+    BarItemHolder of its own, which Python owns, holding what this one holds.
+    """
+    return BarItemHolder(self)
+
+  def __deepcopy__(self, memo: dict) -> BarItemHolder:
+    """As '__copy__': C++ copies a BarItemHolder whole."""
+    return BarItemHolder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'BarItemHolder::BarItemHolder()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/baritemholder.html#BarItemHolder
+    """
+    #  BarItemHolder::BarItemHolder()
+    self._noteCreation(BarItemHolder, lambda: Rituals.call(
+        'ritual_ZN13BarItemHolderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BarItemHolder) -> None:
+    """
+    Notes what was given, for Qt's 'BarItemHolder::BarItemHolder(const
+    BarItemHolder &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/baritemholder.html#BarItemHolder
+
+    Parameters
+    ----------
+
+    other : BarItemHolder
+      Passed on as a value: Qt reads the C++ BarItemHolder, which stays
+      Python's own.
+    """
+    #  BarItemHolder::BarItemHolder(const BarItemHolder &other)
+    self._noteCreation(BarItemHolder, lambda: Rituals.call(
+        'ritual_ZN13BarItemHolderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

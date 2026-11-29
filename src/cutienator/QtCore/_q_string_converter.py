@@ -57,6 +57,8 @@ class QStringConverter(QStringConverterBase):
   - Qt's 'std::optional<Encoding>
     QStringConverter::encodingForHtml(QByteArrayView data)': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member const Interface * QStringConverter::iface':
+    gives 'QStringConverter::Interface', which has no cute class yet.
 
   What to expect
   --------------

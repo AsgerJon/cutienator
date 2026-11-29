@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,10 @@ class QFontEngineMulti(QFontEngine):
   'fallbackFamilyCount', 'fallbackFamilyAt', 'setFallbackFamiliesList',
   'highByte', 'engine', 'ensureEngineAt', 'createMultiFontEngine',
   'ensureFallbackFamiliesQueried', 'shouldLoadFontEngineForCharacter',
-  'loadEngine'. It can be made from Python, in 1 way; see '__init__'.
+  'loadEngine'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QFontEngineMulti that Python can read are attributes,
+  4 in all: 'm_engines', 'm_fallbackFamilies', 'm_script',
+  'm_fallbackFamiliesQueried'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,12 +197,66 @@ class QFontEngineMulti(QFontEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontEngineMulti, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_engines = Field()
+  m_fallbackFamilies = Field()
+  m_script = Field()
+  m_fallbackFamiliesQueried = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engines.GET
+  def _getM_engines(self) -> QList[QFontEngine]:
+    """
+    Reads Qt's data member 'QList<QFontEngine *> QFontEngineMulti::m_engines'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QFontEngineMulti. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QFontEngine *> QFontEngineMulti::m_engines
+    address = self.uglySide.call('ritual_get_16QFontEngineMulti9m_engines')
+    return QList[QFontEngine]._cuteInside(address, self)
+
+  @m_fallbackFamilies.GET
+  def _getM_fallbackFamilies(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFontEngineMulti::m_fallbackFamilies'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QFontEngineMulti. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QFontEngineMulti::m_fallbackFamilies
+    address = self.uglySide.call(
+        'ritual_get_16QFontEngineMulti18m_fallbackFamilies',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_script.GET
+  def _getM_script(self) -> int:
+    """
+    Reads Qt's data member 'int QFontEngineMulti::m_script'.
+    """
+    #  reads the data member const int QFontEngineMulti::m_script
+    return self.uglySide.call('ritual_get_16QFontEngineMulti8m_script')
+
+  @m_fallbackFamiliesQueried.GET
+  def _getM_fallbackFamiliesQueried(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QFontEngineMulti::m_fallbackFamiliesQueried'.
+    """
+    #  reads the data member bool QFontEngineMulti::m_fallbackFamiliesQueried
+    return self.uglySide.call(
+        'ritual_get_16QFontEngineMulti25m_fallbackFamiliesQueried',
+    )
 
   def glyphCount(self) -> int:
     """
@@ -685,6 +744,56 @@ class QFontEngineMulti(QFontEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engines.SET
+  def _setM_engines(self, value: QList[QFontEngine]) -> None:
+    """
+    Writes Qt's data member 'QList<QFontEngine *>
+    QFontEngineMulti::m_engines'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QFontEngine](value)
+    if not isinstance(value, QList[QFontEngine]):
+      raise TypeException('m_engines', value, QList[QFontEngine])
+    #  writes the data member QList<QFontEngine *>
+    #      QFontEngineMulti::m_engines
+    self.uglySide.call(
+        'ritual_set_16QFontEngineMulti9m_engines', self._valueOf(value),
+    )
+
+  @m_fallbackFamilies.SET
+  def _setM_fallbackFamilies(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QFontEngineMulti::m_fallbackFamilies'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_fallbackFamilies', value, QStringList)
+    #  writes the data member QStringList
+    #      QFontEngineMulti::m_fallbackFamilies
+    self.uglySide.call(
+        'ritual_set_16QFontEngineMulti18m_fallbackFamilies',
+        self._valueOf(value),
+    )
+
+  @m_fallbackFamiliesQueried.SET
+  def _setM_fallbackFamiliesQueried(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QFontEngineMulti::m_fallbackFamiliesQueried'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fallbackFamiliesQueried', value, bool)
+    #  writes the data member bool
+    #      QFontEngineMulti::m_fallbackFamiliesQueried
+    self.uglySide.call(
+        'ritual_set_16QFontEngineMulti25m_fallbackFamiliesQueried', value,
+    )
 
   @overload(QStringList)
   def setFallbackFamiliesList(self, fallbackFamilies: QStringList) -> None:

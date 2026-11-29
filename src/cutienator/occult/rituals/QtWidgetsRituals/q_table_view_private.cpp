@@ -2738,3 +2738,223 @@ int ritual_own_ZNK17QTableViewPrivate20accessibleChildIndexERK11QModelIndex(
 
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tableview)
+#if QT_CONFIG(tableview)
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QTableViewPrivate::showGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTableViewPrivate8showGrid(QTableViewPrivate *self) {
+  return self->showGrid;
+}
+
+//  writes the data member bool QTableViewPrivate::showGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate8showGrid(
+    QTableViewPrivate *self,
+    bool value) {
+  self->showGrid = value;
+}
+
+//  reads the data member Qt::PenStyle QTableViewPrivate::gridStyle
+extern "C" Q_DECL_EXPORT
+Qt::PenStyle ritual_get_17QTableViewPrivate9gridStyle(
+    QTableViewPrivate *self) {
+  return self->gridStyle;
+}
+
+//  writes the data member Qt::PenStyle QTableViewPrivate::gridStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate9gridStyle(
+    QTableViewPrivate *self,
+    Qt::PenStyle value) {
+  self->gridStyle = value;
+}
+
+//  reads the data member QList<int> QTableViewPrivate::columnsToUpdate
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QTableViewPrivate15columnsToUpdate(
+    QTableViewPrivate *self) {
+  return &self->columnsToUpdate;
+}
+
+//  writes the data member QList<int> QTableViewPrivate::columnsToUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate15columnsToUpdate(
+    QTableViewPrivate *self,
+    const QList<int> *value) {
+  self->columnsToUpdate = *value;
+}
+
+//  reads the data member QList<int> QTableViewPrivate::rowsToUpdate
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QTableViewPrivate12rowsToUpdate(
+    QTableViewPrivate *self) {
+  return &self->rowsToUpdate;
+}
+
+//  writes the data member QList<int> QTableViewPrivate::rowsToUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate12rowsToUpdate(
+    QTableViewPrivate *self,
+    const QList<int> *value) {
+  self->rowsToUpdate = *value;
+}
+
+//  reads the data member QHeaderView * QTableViewPrivate::horizontalHeader
+extern "C" Q_DECL_EXPORT
+QHeaderView *ritual_get_17QTableViewPrivate16horizontalHeader(
+    QTableViewPrivate *self) {
+  return self->horizontalHeader;
+}
+
+//  writes the data member QHeaderView * QTableViewPrivate::horizontalHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate16horizontalHeader(
+    QTableViewPrivate *self,
+    QHeaderView *value) {
+  self->horizontalHeader = value;
+}
+
+//  reads the data member QHeaderView * QTableViewPrivate::verticalHeader
+extern "C" Q_DECL_EXPORT
+QHeaderView *ritual_get_17QTableViewPrivate14verticalHeader(
+    QTableViewPrivate *self) {
+  return self->verticalHeader;
+}
+
+//  writes the data member QHeaderView * QTableViewPrivate::verticalHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate14verticalHeader(
+    QTableViewPrivate *self,
+    QHeaderView *value) {
+  self->verticalHeader = value;
+}
+
+#if QT_CONFIG(abstractbutton)
+//  reads the data member QTableCornerButton *
+//      QTableViewPrivate::cornerWidget
+extern "C" Q_DECL_EXPORT
+QTableCornerButton *ritual_get_17QTableViewPrivate12cornerWidget(
+    QTableViewPrivate *self) {
+  return self->cornerWidget;
+}
+#endif  // QT_CONFIG(abstractbutton)
+
+#if QT_CONFIG(abstractbutton)
+//  writes the data member QTableCornerButton *
+//      QTableViewPrivate::cornerWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate12cornerWidget(
+    QTableViewPrivate *self,
+    QTableCornerButton *value) {
+  self->cornerWidget = value;
+}
+#endif  // QT_CONFIG(abstractbutton)
+
+#if QT_CONFIG(abstractbutton)
+//  reads the data member QMetaObject::Connection
+//      QTableViewPrivate::cornerWidgetConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_17QTableViewPrivate22cornerWidgetConnection(
+    QTableViewPrivate *self) {
+  return &self->cornerWidgetConnection;
+}
+#endif  // QT_CONFIG(abstractbutton)
+
+#if QT_CONFIG(abstractbutton)
+//  writes the data member QMetaObject::Connection
+//      QTableViewPrivate::cornerWidgetConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate22cornerWidgetConnection(
+    QTableViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->cornerWidgetConnection = *value;
+}
+#endif  // QT_CONFIG(abstractbutton)
+
+//  reads the data member QMetaObject::Connection
+//      QTableViewPrivate::selectionmodelConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_17QTableViewPrivate24selectionmodelConnection(
+    QTableViewPrivate *self) {
+  return &self->selectionmodelConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTableViewPrivate::selectionmodelConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate24selectionmodelConnection(
+    QTableViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->selectionmodelConnection = *value;
+}
+
+//  reads the data member bool QTableViewPrivate::sortingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTableViewPrivate14sortingEnabled(
+    QTableViewPrivate *self) {
+  return self->sortingEnabled;
+}
+
+//  writes the data member bool QTableViewPrivate::sortingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate14sortingEnabled(
+    QTableViewPrivate *self,
+    bool value) {
+  self->sortingEnabled = value;
+}
+
+//  reads the data member bool QTableViewPrivate::geometryRecursionBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTableViewPrivate22geometryRecursionBlock(
+    QTableViewPrivate *self) {
+  return self->geometryRecursionBlock;
+}
+
+//  writes the data member bool QTableViewPrivate::geometryRecursionBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate22geometryRecursionBlock(
+    QTableViewPrivate *self,
+    bool value) {
+  self->geometryRecursionBlock = value;
+}
+
+//  reads the data member QPoint QTableViewPrivate::visualCursor
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_17QTableViewPrivate12visualCursor(
+    QTableViewPrivate *self) {
+  return &self->visualCursor;
+}
+
+//  writes the data member QPoint QTableViewPrivate::visualCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate12visualCursor(
+    QTableViewPrivate *self,
+    const QPoint *value) {
+  self->visualCursor = *value;
+}
+
+//  reads the data member QSpanCollection QTableViewPrivate::spans
+extern "C" Q_DECL_EXPORT
+QSpanCollection *ritual_get_17QTableViewPrivate5spans(
+    QTableViewPrivate *self) {
+  return &self->spans;
+}
+
+//  writes the data member QSpanCollection QTableViewPrivate::spans
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTableViewPrivate5spans(
+    QTableViewPrivate *self,
+    const QSpanCollection *value) {
+  self->spans = *value;
+}
+
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(tableview)

@@ -242,3 +242,67 @@ void ritual_own_ZN13DocumentModel7Foreach6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Foreach::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DocumentModel::Foreach::array
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel7Foreach5array(
+    DocumentModel::Foreach *self) {
+  return new QString(self->array);
+}
+
+//  writes the data member QString DocumentModel::Foreach::array
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel7Foreach5array(
+    DocumentModel::Foreach *self,
+    const QString *value) {
+  self->array = *value;
+}
+
+//  reads the data member QString DocumentModel::Foreach::item
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel7Foreach4item(
+    DocumentModel::Foreach *self) {
+  return new QString(self->item);
+}
+
+//  writes the data member QString DocumentModel::Foreach::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel7Foreach4item(
+    DocumentModel::Foreach *self,
+    const QString *value) {
+  self->item = *value;
+}
+
+//  reads the data member QString DocumentModel::Foreach::index
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel7Foreach5index(
+    DocumentModel::Foreach *self) {
+  return new QString(self->index);
+}
+
+//  writes the data member QString DocumentModel::Foreach::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel7Foreach5index(
+    DocumentModel::Foreach *self,
+    const QString *value) {
+  self->index = *value;
+}
+
+//  reads the data member InstructionSequence DocumentModel::Foreach::block
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Instruction *> *ritual_get_13DocumentModel7Foreach5block(
+    DocumentModel::Foreach *self) {
+  return &self->block;
+}
+
+//  writes the data member InstructionSequence DocumentModel::Foreach::block
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel7Foreach5block(
+    DocumentModel::Foreach *self,
+    const QList<DocumentModel::Instruction *> *value) {
+  self->block = *value;
+}

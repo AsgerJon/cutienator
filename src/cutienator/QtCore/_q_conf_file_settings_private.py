@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QList, QSettingsPrivate, QStringList
+from . import Qt, QList, QSettingsPrivate, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -46,13 +48,22 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
   Python can call so far, 10 names in all: 'remove', 'set', 'children',
   'clear', 'sync', 'flush', 'isWritable', 'fileName', 'getConfFiles',
   'initAccess'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QConfFileSettingsPrivate that Python can read are attributes, 4 in all:
+  'confFiles', 'extension', 'caseSensitivity', 'nextPosition'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'std::optional<QVariant> QConfFileSettingsPrivate::get(const QString
     &key) const': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QSettings::ReadFunc
+    QConfFileSettingsPrivate::readFunc': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member QSettings::WriteFunc
+    QConfFileSettingsPrivate::writeFunc': gives a type Python has no way to
+    take yet.
 
   What has no ritual
   ------------------
@@ -113,12 +124,70 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QConfFileSettingsPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  confFiles = Field()
+  extension = Field()
+  caseSensitivity = Field()
+  nextPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @confFiles.GET
+  def _getConfFiles(self) -> QList[QConfFile]:
+    """
+    Reads Qt's data member 'QList<QConfFile *>
+    QConfFileSettingsPrivate::confFiles' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QConfFileSettingsPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QConfFile *>
+    #      QConfFileSettingsPrivate::confFiles
+    address = self.uglySide.call(
+        'ritual_get_24QConfFileSettingsPrivate9confFiles',
+    )
+    from . import QConfFile
+    return QList[QConfFile]._cuteInside(address, self)
+
+  @extension.GET
+  def _getExtension(self) -> str:
+    """
+    Reads Qt's data member 'QString QConfFileSettingsPrivate::extension'.
+    """
+    #  reads the data member QString QConfFileSettingsPrivate::extension
+    return self.uglySide.call(
+        'ritual_get_24QConfFileSettingsPrivate9extension',
+    )
+
+  @caseSensitivity.GET
+  def _getCaseSensitivity(self) -> Qt.CaseSensitivity:
+    """
+    Reads Qt's data member 'Qt::CaseSensitivity
+    QConfFileSettingsPrivate::caseSensitivity'.
+    """
+    #  reads the data member Qt::CaseSensitivity
+    #      QConfFileSettingsPrivate::caseSensitivity
+    return Qt.CaseSensitivity(self.uglySide.call(
+        'ritual_get_24QConfFileSettingsPrivate15caseSensitivity',
+    ))
+
+  @nextPosition.GET
+  def _getNextPosition(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QConfFileSettingsPrivate::nextPosition'.
+    """
+    #  reads the data member qsizetype QConfFileSettingsPrivate::nextPosition
+    return self.uglySide.call(
+        'ritual_get_24QConfFileSettingsPrivate12nextPosition',
+    )
 
   @overload(str, QSettingsPrivate.ChildSpec)
   def children(
@@ -214,6 +283,69 @@ class QConfFileSettingsPrivate(QSettingsPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @confFiles.SET
+  def _setConfFiles(self, value: QList[QConfFile]) -> None:
+    """
+    Writes Qt's data member 'QList<QConfFile *>
+    QConfFileSettingsPrivate::confFiles'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QConfFile
+    if isinstance(value, (list, tuple)):
+      value = QList[QConfFile](value)
+    if not isinstance(value, QList[QConfFile]):
+      raise TypeException('confFiles', value, QList[QConfFile])
+    #  writes the data member QList<QConfFile *>
+    #      QConfFileSettingsPrivate::confFiles
+    self.uglySide.call(
+        'ritual_set_24QConfFileSettingsPrivate9confFiles',
+        self._valueOf(value),
+    )
+
+  @extension.SET
+  def _setExtension(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QConfFileSettingsPrivate::extension'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('extension', value, str)
+    #  writes the data member QString QConfFileSettingsPrivate::extension
+    self.uglySide.call(
+        'ritual_set_24QConfFileSettingsPrivate9extension', value,
+    )
+
+  @caseSensitivity.SET
+  def _setCaseSensitivity(self, value: Qt.CaseSensitivity) -> None:
+    """
+    Writes Qt's data member 'Qt::CaseSensitivity
+    QConfFileSettingsPrivate::caseSensitivity'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CaseSensitivity):
+      raise TypeException('caseSensitivity', value, Qt.CaseSensitivity)
+    #  writes the data member Qt::CaseSensitivity
+    #      QConfFileSettingsPrivate::caseSensitivity
+    self.uglySide.call(
+        'ritual_set_24QConfFileSettingsPrivate15caseSensitivity',
+        value.value,
+    )
+
+  @nextPosition.SET
+  def _setNextPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QConfFileSettingsPrivate::nextPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nextPosition', value, int)
+    #  writes the data member qsizetype
+    #      QConfFileSettingsPrivate::nextPosition
+    self.uglySide.call(
+        'ritual_set_24QConfFileSettingsPrivate12nextPosition', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

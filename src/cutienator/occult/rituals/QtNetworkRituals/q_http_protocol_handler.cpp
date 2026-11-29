@@ -2498,3 +2498,29 @@ void ritual_ZN20QHttpProtocolHandlerD1Ev(QHttpProtocolHandler *self) {
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QByteArray QHttpProtocolHandler::m_header
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QHttpProtocolHandler8m_header(
+    QHttpProtocolHandler *self) {
+  return &self->m_header;
+}
+
+//  writes the data member QByteArray QHttpProtocolHandler::m_header
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QHttpProtocolHandler8m_header(
+    QHttpProtocolHandler *self,
+    const QByteArray *value) {
+  self->m_header = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

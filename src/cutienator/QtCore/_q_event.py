@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -32,7 +34,10 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   far, 12 names in all: 'type', 'spontaneous', 'setAccepted', 'isAccepted',
   'accept', 'ignore', 'isInputEvent', 'isPointerEvent', 'isSinglePointEvent',
   'registerEventType', 'clone', 'setSpontaneous'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QEvent that Python can
+  read are attributes, 9 in all: 't', 'm_posted', 'm_spont', 'm_accept',
+  'm_unused', 'm_reserved', 'm_inputEvent', 'm_pointerEvent',
+  'm_singlePointEvent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -310,12 +315,98 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QEvent, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  t = Field()
+  m_posted = Field()
+  m_spont = Field()
+  m_accept = Field()
+  m_unused = Field()
+  m_reserved = Field()
+  m_inputEvent = Field()
+  m_pointerEvent = Field()
+  m_singlePointEvent = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @t.GET
+  def _getT(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QEvent::t'.
+    """
+    #  reads the data member quint16 QEvent::t
+    return self.uglySide.call('ritual_get_6QEvent1t')
+
+  @m_posted.GET
+  def _getM_posted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QEvent::m_posted'.
+    """
+    #  reads the data member bool QEvent::m_posted
+    return self.uglySide.call('ritual_get_6QEvent8m_posted')
+
+  @m_spont.GET
+  def _getM_spont(self) -> bool:
+    """
+    Reads Qt's data member 'bool QEvent::m_spont'.
+    """
+    #  reads the data member bool QEvent::m_spont
+    return self.uglySide.call('ritual_get_6QEvent7m_spont')
+
+  @m_accept.GET
+  def _getM_accept(self) -> bool:
+    """
+    Reads Qt's data member 'bool QEvent::m_accept'.
+    """
+    #  reads the data member bool QEvent::m_accept
+    return self.uglySide.call('ritual_get_6QEvent8m_accept')
+
+  @m_unused.GET
+  def _getM_unused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QEvent::m_unused'.
+    """
+    #  reads the data member bool QEvent::m_unused
+    return self.uglySide.call('ritual_get_6QEvent8m_unused')
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QEvent::m_reserved'.
+    """
+    #  reads the data member quint16 QEvent::m_reserved
+    return self.uglySide.call('ritual_get_6QEvent10m_reserved')
+
+  @m_inputEvent.GET
+  def _getM_inputEvent(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QEvent::m_inputEvent'.
+    """
+    #  reads the data member quint16 QEvent::m_inputEvent
+    return self.uglySide.call('ritual_get_6QEvent12m_inputEvent')
+
+  @m_pointerEvent.GET
+  def _getM_pointerEvent(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QEvent::m_pointerEvent'.
+    """
+    #  reads the data member quint16 QEvent::m_pointerEvent
+    return self.uglySide.call('ritual_get_6QEvent14m_pointerEvent')
+
+  @m_singlePointEvent.GET
+  def _getM_singlePointEvent(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QEvent::m_singlePointEvent'.
+    """
+    #  reads the data member quint16 QEvent::m_singlePointEvent
+    return self.uglySide.call('ritual_get_6QEvent18m_singlePointEvent')
 
   def type(self) -> Type:
     """
@@ -401,6 +492,105 @@ class QEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @t.SET
+  def _setT(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QEvent::t'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('t', value, int)
+    #  writes the data member quint16 QEvent::t
+    self.uglySide.call('ritual_set_6QEvent1t', value)
+
+  @m_posted.SET
+  def _setM_posted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QEvent::m_posted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_posted', value, bool)
+    #  writes the data member bool QEvent::m_posted
+    self.uglySide.call('ritual_set_6QEvent8m_posted', value)
+
+  @m_spont.SET
+  def _setM_spont(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QEvent::m_spont'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_spont', value, bool)
+    #  writes the data member bool QEvent::m_spont
+    self.uglySide.call('ritual_set_6QEvent7m_spont', value)
+
+  @m_accept.SET
+  def _setM_accept(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QEvent::m_accept'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_accept', value, bool)
+    #  writes the data member bool QEvent::m_accept
+    self.uglySide.call('ritual_set_6QEvent8m_accept', value)
+
+  @m_unused.SET
+  def _setM_unused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QEvent::m_unused'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_unused', value, bool)
+    #  writes the data member bool QEvent::m_unused
+    self.uglySide.call('ritual_set_6QEvent8m_unused', value)
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QEvent::m_reserved'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member quint16 QEvent::m_reserved
+    self.uglySide.call('ritual_set_6QEvent10m_reserved', value)
+
+  @m_inputEvent.SET
+  def _setM_inputEvent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QEvent::m_inputEvent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_inputEvent', value, int)
+    #  writes the data member quint16 QEvent::m_inputEvent
+    self.uglySide.call('ritual_set_6QEvent12m_inputEvent', value)
+
+  @m_pointerEvent.SET
+  def _setM_pointerEvent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QEvent::m_pointerEvent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pointerEvent', value, int)
+    #  writes the data member quint16 QEvent::m_pointerEvent
+    self.uglySide.call('ritual_set_6QEvent14m_pointerEvent', value)
+
+  @m_singlePointEvent.SET
+  def _setM_singlePointEvent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QEvent::m_singlePointEvent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_singlePointEvent', value, int)
+    #  writes the data member quint16 QEvent::m_singlePointEvent
+    self.uglySide.call('ritual_set_6QEvent18m_singlePointEvent', value)
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

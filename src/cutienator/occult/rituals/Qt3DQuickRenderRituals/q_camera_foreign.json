@@ -8,6 +8,8 @@
     "ritual_ZN14QCameraForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN14QCameraForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN14QCameraForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN14QCameraForeignC1Ev": ["address"],
+    "ritual_ZN14QCameraForeignC1ERKS_": ["address", "address"]
   }
 }

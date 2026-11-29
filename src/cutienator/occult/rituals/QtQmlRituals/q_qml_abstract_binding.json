@@ -78,6 +78,12 @@
     "ritual_own_ZNK19QQmlAbstractBinding10expressionEv": ["text", "address"],
     "ritual_own_ZN19QQmlAbstractBinding21printBindingLoopErrorERK12QQmlProperty": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlAbstractBinding3ref": ["address", "address"],
+    "ritual_set_19QQmlAbstractBinding3ref": ["nothing", "address", "address"],
+    "ritual_get_19QQmlAbstractBinding13m_targetIndex": ["address", "address"],
+    "ritual_set_19QQmlAbstractBinding13m_targetIndex": [
+      "nothing", "address", "address"
     ]
   }
 }

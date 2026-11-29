@@ -209,6 +209,17 @@ class QPlaceRatings(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceRatings:
+    """
+    Gives a new QPlaceRatings made by Qt's copy constructor: a C++
+    QPlaceRatings of its own, which Python owns, holding what this one holds.
+    """
+    return QPlaceRatings(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceRatings:
+    """As '__copy__': C++ copies a QPlaceRatings whole."""
+    return QPlaceRatings(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceRatings) -> bool:
     """

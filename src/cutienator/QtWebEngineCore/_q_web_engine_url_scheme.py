@@ -372,6 +372,18 @@ class QWebEngineUrlScheme(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineUrlScheme:
+    """
+    Gives a new QWebEngineUrlScheme made by Qt's copy constructor: a C++
+    QWebEngineUrlScheme of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWebEngineUrlScheme(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineUrlScheme:
+    """As '__copy__': C++ copies a QWebEngineUrlScheme whole."""
+    return QWebEngineUrlScheme(self)
+
   @overload(THIS)
   def __eq__(self, that: QWebEngineUrlScheme) -> bool:
     """

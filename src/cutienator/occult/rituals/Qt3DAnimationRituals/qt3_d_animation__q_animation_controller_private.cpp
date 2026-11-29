@@ -168,3 +168,162 @@ const Qt3DAnimation::QAnimationController *ritual_ZNK13Qt3DAnimation27QAnimation
     const Qt3DAnimation::QAnimationControllerPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QString
+//      Qt3DAnimation::QAnimationControllerPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation27QAnimationControllerPrivate6m_name(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QAnimationControllerPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate6m_name(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::QAnimationControllerPrivate::m_activeAnimationGroup
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation27QAnimationControllerPrivate22m_activeAnimationGroup(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_activeAnimationGroup;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::QAnimationControllerPrivate::m_activeAnimationGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate22m_activeAnimationGroup(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    int value) {
+  self->m_activeAnimationGroup = value;
+}
+
+//  reads the data member QList<QAnimationGroup *>
+//      Qt3DAnimation::QAnimationControllerPrivate::m_animationGroups
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAnimationGroup *> *ritual_get_13Qt3DAnimation27QAnimationControllerPrivate17m_animationGroups(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return &self->m_animationGroups;
+}
+
+//  writes the data member QList<QAnimationGroup *>
+//      Qt3DAnimation::QAnimationControllerPrivate::m_animationGroups
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate17m_animationGroups(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    const QList<Qt3DAnimation::QAnimationGroup *> *value) {
+  self->m_animationGroups = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_position
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation27QAnimationControllerPrivate10m_position(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_position;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate10m_position(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    float value) {
+  self->m_position = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_scaledPosition
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation27QAnimationControllerPrivate16m_scaledPosition(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_scaledPosition;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_scaledPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate16m_scaledPosition(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    float value) {
+  self->m_scaledPosition = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_positionScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation27QAnimationControllerPrivate15m_positionScale(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_positionScale;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_positionScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate15m_positionScale(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    float value) {
+  self->m_positionScale = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_positionOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation27QAnimationControllerPrivate16m_positionOffset(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_positionOffset;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QAnimationControllerPrivate::m_positionOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate16m_positionOffset(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    float value) {
+  self->m_positionOffset = value;
+}
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DAnimation::QAnimationControllerPrivate::m_entity
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_13Qt3DAnimation27QAnimationControllerPrivate8m_entity(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_entity;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DAnimation::QAnimationControllerPrivate::m_entity
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate8m_entity(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_entity = value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::QAnimationControllerPrivate::m_recursive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation27QAnimationControllerPrivate11m_recursive(
+    Qt3DAnimation::QAnimationControllerPrivate *self) {
+  return self->m_recursive;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::QAnimationControllerPrivate::m_recursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate11m_recursive(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    bool value) {
+  self->m_recursive = value;
+}

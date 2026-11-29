@@ -52,6 +52,9 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSupportedWritingSystems::~QSupportedWritingSystems()': the
     destructor: Python removes its C++ QSupportedWritingSystems by it, and
     has no other use for it.
+  - Qt's 'reads the data member QWritingSystemsPrivate *
+    QSupportedWritingSystems::d': gives 'QWritingSystemsPrivate', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -163,6 +166,18 @@ class QSupportedWritingSystems(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSupportedWritingSystems:
+    """
+    Gives a new QSupportedWritingSystems made by Qt's copy constructor: a C++
+    QSupportedWritingSystems of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSupportedWritingSystems(self)
+
+  def __deepcopy__(self, memo: dict) -> QSupportedWritingSystems:
+    """As '__copy__': C++ copies a QSupportedWritingSystems whole."""
+    return QSupportedWritingSystems(self)
 
   @overload(THIS)
   def __eq__(self, a1: QSupportedWritingSystems) -> bool:

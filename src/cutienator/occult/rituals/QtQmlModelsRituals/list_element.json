@@ -9,6 +9,15 @@
     "ritual_ZN11ListElementD1Ev": ["nothing", "address"],
     "ritual_ZNK11ListElement6getUidEv": ["int", "address"],
     "ritual_ZN11ListElement11objectCacheEv": ["address", "address"],
-    "ritual_drop_ListElement__QList_int": ["nothing", "address"]
+    "ritual_drop_ListElement__QList_int": ["nothing", "address"],
+    "ritual_ZN11ListElementC1ERKS_": ["address", "address"],
+    "ritual_get_11ListElement4next": ["address", "address"],
+    "ritual_set_11ListElement4next": ["nothing", "address", "address"],
+    "ritual_get_11ListElement3uid": ["int", "address"],
+    "ritual_set_11ListElement3uid": ["nothing", "address", "int"],
+    "ritual_get_11ListElement13m_objectCache": ["address", "address"],
+    "ritual_set_11ListElement13m_objectCache": [
+      "nothing", "address", "address"
+    ]
   }
 }

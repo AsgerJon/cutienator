@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -55,7 +56,7 @@ class QSvgStyleSelector(QCss.StyleSelector):
   can call so far, 13 names in all: 'svgNode', 'nodeToStructure',
   'svgStructure', 'nodeNameEquals', 'attributeValue', 'hasAttributes',
   'nodeIds', 'nodeNames', 'isNullNode', 'parentNode', 'previousSiblingNode',
-  'duplicateNode', 'freeNode'. It can be made from Python, in 1 way; see
+  'duplicateNode', 'freeNode'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -517,6 +518,18 @@ class QSvgStyleSelector(QCss.StyleSelector):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgStyleSelector:
+    """
+    Gives a new QSvgStyleSelector made by Qt's copy constructor: a C++
+    QSvgStyleSelector of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgStyleSelector(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgStyleSelector:
+    """As '__copy__': C++ copies a QSvgStyleSelector whole."""
+    return QSvgStyleSelector(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,6 +546,28 @@ class QSvgStyleSelector(QCss.StyleSelector):
     #  QSvgStyleSelector::QSvgStyleSelector()
     self._noteCreation(QSvgStyleSelector, lambda: Rituals.call(
         'ritual_ZN17QSvgStyleSelectorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgStyleSelector) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgStyleSelector::QSvgStyleSelector(const QSvgStyleSelector &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstyleselector.html#QSvgStyleSelector
+
+    Parameters
+    ----------
+
+    other : QSvgStyleSelector
+      Passed on as a value: Qt reads the C++ QSvgStyleSelector, which stays
+      Python's own.
+    """
+    #  QSvgStyleSelector::QSvgStyleSelector(const QSvgStyleSelector &other)
+    self._noteCreation(QSvgStyleSelector, lambda: Rituals.call(
+        'ritual_ZN17QSvgStyleSelectorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

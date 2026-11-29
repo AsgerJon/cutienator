@@ -323,3 +323,41 @@ int ritual_own_ZN8Qt3DCore17QAspectJobManager14waitForAllJobsEv(
     Qt3DCore::QAspectJobManager *self) {
   return self->Qt3DCore::QAspectJobManager::waitForAllJobs();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QThreadPooler *
+//      Qt3DCore::QAspectJobManager::m_threadPooler
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QThreadPooler *ritual_get_8Qt3DCore17QAspectJobManager14m_threadPooler(
+    Qt3DCore::QAspectJobManager *self) {
+  return self->m_threadPooler;
+}
+
+//  writes the data member QThreadPooler *
+//      Qt3DCore::QAspectJobManager::m_threadPooler
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAspectJobManager14m_threadPooler(
+    Qt3DCore::QAspectJobManager *self,
+    Qt3DCore::QThreadPooler *value) {
+  self->m_threadPooler = value;
+}
+
+//  reads the data member QAspectManager *
+//      Qt3DCore::QAspectJobManager::m_aspectManager
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectManager *ritual_get_8Qt3DCore17QAspectJobManager15m_aspectManager(
+    Qt3DCore::QAspectJobManager *self) {
+  return self->m_aspectManager;
+}
+
+//  writes the data member QAspectManager *
+//      Qt3DCore::QAspectJobManager::m_aspectManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAspectJobManager15m_aspectManager(
+    Qt3DCore::QAspectJobManager *self,
+    Qt3DCore::QAspectManager *value) {
+  self->m_aspectManager = value;
+}

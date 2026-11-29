@@ -883,3 +883,313 @@ bool ritual_take_AxisRenderCache(
     void *call) {
   return static_cast<CuteAxisRenderCache *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfont.h>
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/labelitem_p.h>
+
+//  reads the data member QAbstract3DAxis::AxisType AxisRenderCache::m_type
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis::AxisType ritual_get_15AxisRenderCache6m_type(
+    AxisRenderCache *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAbstract3DAxis::AxisType AxisRenderCache::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache6m_type(
+    AxisRenderCache *self,
+    QAbstract3DAxis::AxisType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QString AxisRenderCache::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15AxisRenderCache7m_title(AxisRenderCache *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString AxisRenderCache::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache7m_title(
+    AxisRenderCache *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member QStringList AxisRenderCache::m_labels
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_15AxisRenderCache8m_labels(
+    AxisRenderCache *self) {
+  return &self->m_labels;
+}
+
+//  writes the data member QStringList AxisRenderCache::m_labels
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache8m_labels(
+    AxisRenderCache *self,
+    const QList<QString> *value) {
+  self->m_labels = *value;
+}
+
+//  reads the data member float AxisRenderCache::m_min
+extern "C" Q_DECL_EXPORT
+float ritual_get_15AxisRenderCache5m_min(AxisRenderCache *self) {
+  return self->m_min;
+}
+
+//  writes the data member float AxisRenderCache::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache5m_min(AxisRenderCache *self, float value) {
+  self->m_min = value;
+}
+
+//  reads the data member float AxisRenderCache::m_max
+extern "C" Q_DECL_EXPORT
+float ritual_get_15AxisRenderCache5m_max(AxisRenderCache *self) {
+  return self->m_max;
+}
+
+//  writes the data member float AxisRenderCache::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache5m_max(AxisRenderCache *self, float value) {
+  self->m_max = value;
+}
+
+//  reads the data member int AxisRenderCache::m_segmentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_15AxisRenderCache14m_segmentCount(AxisRenderCache *self) {
+  return self->m_segmentCount;
+}
+
+//  writes the data member int AxisRenderCache::m_segmentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache14m_segmentCount(
+    AxisRenderCache *self,
+    int value) {
+  self->m_segmentCount = value;
+}
+
+//  reads the data member int AxisRenderCache::m_subSegmentCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_15AxisRenderCache17m_subSegmentCount(AxisRenderCache *self) {
+  return self->m_subSegmentCount;
+}
+
+//  writes the data member int AxisRenderCache::m_subSegmentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache17m_subSegmentCount(
+    AxisRenderCache *self,
+    int value) {
+  self->m_subSegmentCount = value;
+}
+
+//  reads the data member QString AxisRenderCache::m_labelFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15AxisRenderCache13m_labelFormat(AxisRenderCache *self) {
+  return new QString(self->m_labelFormat);
+}
+
+//  writes the data member QString AxisRenderCache::m_labelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache13m_labelFormat(
+    AxisRenderCache *self,
+    const QString *value) {
+  self->m_labelFormat = *value;
+}
+
+//  reads the data member bool AxisRenderCache::m_reversed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15AxisRenderCache10m_reversed(AxisRenderCache *self) {
+  return self->m_reversed;
+}
+
+//  writes the data member bool AxisRenderCache::m_reversed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache10m_reversed(
+    AxisRenderCache *self,
+    bool value) {
+  self->m_reversed = value;
+}
+
+//  reads the data member QFont AxisRenderCache::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_15AxisRenderCache6m_font(AxisRenderCache *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont AxisRenderCache::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache6m_font(
+    AxisRenderCache *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QValue3DAxisFormatter *
+//      AxisRenderCache::m_formatter
+extern "C" Q_DECL_EXPORT
+QValue3DAxisFormatter *ritual_get_15AxisRenderCache11m_formatter(
+    AxisRenderCache *self) {
+  return self->m_formatter;
+}
+
+//  writes the data member QValue3DAxisFormatter *
+//      AxisRenderCache::m_formatter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache11m_formatter(
+    AxisRenderCache *self,
+    QValue3DAxisFormatter *value) {
+  self->m_formatter = value;
+}
+
+//  reads the data member Drawer * AxisRenderCache::m_drawer
+extern "C" Q_DECL_EXPORT
+Drawer *ritual_get_15AxisRenderCache8m_drawer(AxisRenderCache *self) {
+  return self->m_drawer;
+}
+
+//  writes the data member Drawer * AxisRenderCache::m_drawer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache8m_drawer(
+    AxisRenderCache *self,
+    Drawer *value) {
+  self->m_drawer = value;
+}
+
+//  reads the data member QList<LabelItem *> AxisRenderCache::m_labelItems
+extern "C" Q_DECL_EXPORT
+QList<LabelItem *> *ritual_get_15AxisRenderCache12m_labelItems(
+    AxisRenderCache *self) {
+  return &self->m_labelItems;
+}
+
+//  writes the data member QList<LabelItem *> AxisRenderCache::m_labelItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache12m_labelItems(
+    AxisRenderCache *self,
+    const QList<LabelItem *> *value) {
+  self->m_labelItems = *value;
+}
+
+//  reads the data member QList<float>
+//      AxisRenderCache::m_adjustedGridLinePositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_15AxisRenderCache27m_adjustedGridLinePositions(
+    AxisRenderCache *self) {
+  return &self->m_adjustedGridLinePositions;
+}
+
+//  writes the data member QList<float>
+//      AxisRenderCache::m_adjustedGridLinePositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache27m_adjustedGridLinePositions(
+    AxisRenderCache *self,
+    const QList<float> *value) {
+  self->m_adjustedGridLinePositions = *value;
+}
+
+//  reads the data member QList<float>
+//      AxisRenderCache::m_adjustedLabelPositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_15AxisRenderCache24m_adjustedLabelPositions(
+    AxisRenderCache *self) {
+  return &self->m_adjustedLabelPositions;
+}
+
+//  writes the data member QList<float>
+//      AxisRenderCache::m_adjustedLabelPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache24m_adjustedLabelPositions(
+    AxisRenderCache *self,
+    const QList<float> *value) {
+  self->m_adjustedLabelPositions = *value;
+}
+
+//  reads the data member bool AxisRenderCache::m_positionsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15AxisRenderCache16m_positionsDirty(AxisRenderCache *self) {
+  return self->m_positionsDirty;
+}
+
+//  writes the data member bool AxisRenderCache::m_positionsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache16m_positionsDirty(
+    AxisRenderCache *self,
+    bool value) {
+  self->m_positionsDirty = value;
+}
+
+//  reads the data member float AxisRenderCache::m_translate
+extern "C" Q_DECL_EXPORT
+float ritual_get_15AxisRenderCache11m_translate(AxisRenderCache *self) {
+  return self->m_translate;
+}
+
+//  writes the data member float AxisRenderCache::m_translate
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache11m_translate(
+    AxisRenderCache *self,
+    float value) {
+  self->m_translate = value;
+}
+
+//  reads the data member float AxisRenderCache::m_scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_15AxisRenderCache7m_scale(AxisRenderCache *self) {
+  return self->m_scale;
+}
+
+//  writes the data member float AxisRenderCache::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache7m_scale(
+    AxisRenderCache *self,
+    float value) {
+  self->m_scale = value;
+}
+
+//  reads the data member float AxisRenderCache::m_labelAutoRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_15AxisRenderCache19m_labelAutoRotation(
+    AxisRenderCache *self) {
+  return self->m_labelAutoRotation;
+}
+
+//  writes the data member float AxisRenderCache::m_labelAutoRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache19m_labelAutoRotation(
+    AxisRenderCache *self,
+    float value) {
+  self->m_labelAutoRotation = value;
+}
+
+//  reads the data member bool AxisRenderCache::m_titleVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15AxisRenderCache14m_titleVisible(AxisRenderCache *self) {
+  return self->m_titleVisible;
+}
+
+//  writes the data member bool AxisRenderCache::m_titleVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache14m_titleVisible(
+    AxisRenderCache *self,
+    bool value) {
+  self->m_titleVisible = value;
+}
+
+//  reads the data member bool AxisRenderCache::m_titleFixed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15AxisRenderCache12m_titleFixed(AxisRenderCache *self) {
+  return self->m_titleFixed;
+}
+
+//  writes the data member bool AxisRenderCache::m_titleFixed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15AxisRenderCache12m_titleFixed(
+    AxisRenderCache *self,
+    bool value) {
+  self->m_titleFixed = value;
+}

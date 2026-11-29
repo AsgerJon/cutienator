@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QLottieImage(QLottieBase):
 
   Every function of Qt's QLottieImage that has a ritual and that Python can
   call so far, 6 names in all: 'clone', 'construct', 'render', 'url', 'size',
-  'image'. It can be made from Python, in 2 ways; see '__init__'.
+  'image'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QLottieImage that Python can read are attributes, 3 in all:
+  'm_url', 'm_size', 'm_image'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +114,56 @@ class QLottieImage(QLottieBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieImage, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_url = Field()
+  m_size = Field()
+  m_image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QLottieImage::m_url' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLottieImage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QLottieImage::m_url
+    address = self.uglySide.call('ritual_get_12QLottieImage5m_url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QLottieImage::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLottieImage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizeF QLottieImage::m_size
+    address = self.uglySide.call('ritual_get_12QLottieImage6m_size')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QLottieImage::m_image' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLottieImage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QImage QLottieImage::m_image
+    address = self.uglySide.call('ritual_get_12QLottieImage7m_image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -192,6 +240,48 @@ class QLottieImage(QLottieBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QLottieImage::m_url'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QLottieImage::m_url
+    self.uglySide.call(
+        'ritual_set_12QLottieImage5m_url', self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QLottieImage::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_size', value, QSizeF)
+    #  writes the data member QSizeF QLottieImage::m_size
+    self.uglySide.call(
+        'ritual_set_12QLottieImage6m_size', self._valueOf(value),
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QLottieImage::m_image'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QLottieImage::m_image
+    self.uglySide.call(
+        'ritual_set_12QLottieImage7m_image', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,6 +289,17 @@ class QLottieImage(QLottieBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieImage:
+    """
+    Gives a new QLottieImage made by Qt's copy constructor: a C++
+    QLottieImage of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieImage(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieImage:
+    """As '__copy__': C++ copies a QLottieImage whole."""
+    return QLottieImage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

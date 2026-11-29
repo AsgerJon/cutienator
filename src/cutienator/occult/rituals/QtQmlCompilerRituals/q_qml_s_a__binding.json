@@ -38,6 +38,11 @@
     ],
     "ritual_ZN6QQmlSA7Binding18operatorEqualsImplERKS0_S2_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QQmlSA__Binding": ["address"],
+    "ritual_list_add_QQmlSA__Binding": ["nothing", "address", "address"],
+    "ritual_list_size_QQmlSA__Binding": ["long long", "address"],
+    "ritual_list_at_QQmlSA__Binding": ["address", "address", "long long"],
+    "ritual_list_drop_QQmlSA__Binding": ["nothing", "address"]
   }
 }

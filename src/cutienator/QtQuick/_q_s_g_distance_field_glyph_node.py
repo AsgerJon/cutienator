@@ -15,12 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QQuickText, QSGDistanceFieldGlyphConsumer, QSGGlyphNode
+from ..QtCore import QList
+from . import QQuickText, QSGDistanceFieldGlyphCache
+from . import QSGDistanceFieldGlyphConsumer, QSGGlyphNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QPointF
   from ..QtGui import QColor, QGlyphRun
@@ -31,6 +35,10 @@ else:
   QColor = WAIT['QColor']
   QGlyphRun = WAIT['QGlyphRun']
   QPointF = WAIT['QPointF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
@@ -48,23 +56,30 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   -----------
 
   Every function of Qt's QSGDistanceFieldGlyphNode that has a ritual and that
-  Python can call so far, 12 names in all: 'baseLine', 'setGlyphs',
+  Python can call so far, 13 names in all: 'baseLine', 'setGlyphs',
   'setColor', 'setPreferredAntialiasingMode', 'setRenderTypeQuality',
-  'setStyle', 'setStyleColor', 'update', 'preprocess', 'recycle', 'cleanup',
-  'updateMaterial'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'setStyle', 'setStyleColor', 'update', 'preprocess', 'invalidateGlyphs',
+  'recycle', 'cleanup', 'updateMaterial'. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSGDistanceFieldGlyphNode that Python can read are
+  attributes, 16 in all: 'm_color', 'm_baseLine', 'm_context', 'm_material',
+  'm_originalPosition', 'm_position', 'm_glyphs', 'm_glyph_cache', 'm_style',
+  'm_styleColor', 'm_antialiasingMode', 'm_boundingRect', 'm_texture',
+  'm_renderTypeQuality', 'm_dirtyGeometry', 'm_dirtyMaterial'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGDistanceFieldGlyphNode::~QSGDistanceFieldGlyphNode()': the
     destructor: Python never removes a C++ QSGDistanceFieldGlyphNode.
-  - Qt's 'void QSGDistanceFieldGlyphNode::invalidateGlyphs(const
-    QList<quint32> &glyphs)': names 'QList<quint32>', which has no cute class
-    yet.
   - Qt's 'void
     QSGDistanceFieldGlyphNode::setGlyphNodeType(DistanceFieldGlyphNodeType
     type)': names the enum
+    'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType', whose class
+    cannot be named here.
+  - Qt's 'reads the data member DistanceFieldGlyphNodeType
+    QSGDistanceFieldGlyphNode::m_glyphNodeType': gives the enum
     'QSGDistanceFieldGlyphNode::DistanceFieldGlyphNodeType', whose class
     cannot be named here.
 
@@ -122,12 +137,249 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDistanceFieldGlyphNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_color = Field()
+  m_baseLine = Field()
+  m_context = Field()
+  m_material = Field()
+  m_originalPosition = Field()
+  m_position = Field()
+  m_glyphs = Field()
+  m_glyph_cache = Field()
+  m_style = Field()
+  m_styleColor = Field()
+  m_antialiasingMode = Field()
+  m_boundingRect = Field()
+  m_texture = Field()
+  m_renderTypeQuality = Field()
+  m_dirtyGeometry = Field()
+  m_dirtyMaterial = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGDistanceFieldGlyphNode::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldGlyphNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QSGDistanceFieldGlyphNode::m_color
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_baseLine.GET
+  def _getM_baseLine(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSGDistanceFieldGlyphNode::m_baseLine' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldGlyphNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QSGDistanceFieldGlyphNode::m_baseLine
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode10m_baseLine',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext *
+    QSGDistanceFieldGlyphNode::m_context'.
+    """
+    #  reads the data member QSGRenderContext *
+    #      QSGDistanceFieldGlyphNode::m_context
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode9m_context',
+    )
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[QSGDistanceFieldTextMaterial]:
+    """
+    Reads Qt's data member 'QSGDistanceFieldTextMaterial *
+    QSGDistanceFieldGlyphNode::m_material'.
+    """
+    #  reads the data member QSGDistanceFieldTextMaterial *
+    #      QSGDistanceFieldGlyphNode::m_material
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode10m_material',
+    )
+    from . import QSGDistanceFieldTextMaterial
+    return QSGDistanceFieldTextMaterial._cuteAt(address)
+
+  @m_originalPosition.GET
+  def _getM_originalPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QSGDistanceFieldGlyphNode::m_originalPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGDistanceFieldGlyphNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QSGDistanceFieldGlyphNode::m_originalPosition
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode18m_originalPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSGDistanceFieldGlyphNode::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldGlyphNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QSGDistanceFieldGlyphNode::m_position
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode10m_position',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_glyphs.GET
+  def _getM_glyphs(self) -> QGlyphRun:
+    """
+    Reads Qt's data member 'QGlyphRun QSGDistanceFieldGlyphNode::m_glyphs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldGlyphNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGlyphRun QSGDistanceFieldGlyphNode::m_glyphs
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode8m_glyphs',
+    )
+    from ..QtGui import QGlyphRun
+    return QGlyphRun._cuteInside(address, self)
+
+  @m_glyph_cache.GET
+  def _getM_glyph_cache(self) -> Optional[QSGDistanceFieldGlyphCache]:
+    """
+    Reads Qt's data member 'QSGDistanceFieldGlyphCache *
+    QSGDistanceFieldGlyphNode::m_glyph_cache'.
+    """
+    #  reads the data member QSGDistanceFieldGlyphCache *
+    #      QSGDistanceFieldGlyphNode::m_glyph_cache
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode13m_glyph_cache',
+    )
+    return QSGDistanceFieldGlyphCache._cuteAt(address)
+
+  @m_style.GET
+  def _getM_style(self) -> QQuickText.TextStyle:
+    """
+    Reads Qt's data member 'QQuickText::TextStyle
+    QSGDistanceFieldGlyphNode::m_style'.
+    """
+    #  reads the data member QQuickText::TextStyle
+    #      QSGDistanceFieldGlyphNode::m_style
+    return QQuickText.TextStyle(self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode7m_style',
+    ))
+
+  @m_styleColor.GET
+  def _getM_styleColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGDistanceFieldGlyphNode::m_styleColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldGlyphNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QSGDistanceFieldGlyphNode::m_styleColor
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode12m_styleColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_antialiasingMode.GET
+  def _getM_antialiasingMode(self) -> QSGGlyphNode.AntialiasingMode:
+    """
+    Reads Qt's data member 'QSGGlyphNode::AntialiasingMode
+    QSGDistanceFieldGlyphNode::m_antialiasingMode'.
+    """
+    #  reads the data member AntialiasingMode
+    #      QSGDistanceFieldGlyphNode::m_antialiasingMode
+    return QSGGlyphNode.AntialiasingMode(self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode18m_antialiasingMode',
+    ))
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGDistanceFieldGlyphNode::m_boundingRect'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDistanceFieldGlyphNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QSGDistanceFieldGlyphNode::m_boundingRect
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode14m_boundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGDistanceFieldGlyphCache.Texture]:
+    """
+    Reads Qt's data member 'const QSGDistanceFieldGlyphCache::Texture *
+    QSGDistanceFieldGlyphNode::m_texture'.
+    """
+    #  reads the data member const QSGDistanceFieldGlyphCache::Texture *
+    #      QSGDistanceFieldGlyphNode::m_texture
+    address = self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode9m_texture',
+    )
+    return QSGDistanceFieldGlyphCache.Texture._cuteAt(address)
+
+  @m_renderTypeQuality.GET
+  def _getM_renderTypeQuality(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGDistanceFieldGlyphNode::m_renderTypeQuality'.
+    """
+    #  reads the data member int
+    #      QSGDistanceFieldGlyphNode::m_renderTypeQuality
+    return self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode19m_renderTypeQuality',
+    )
+
+  @m_dirtyGeometry.GET
+  def _getM_dirtyGeometry(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGDistanceFieldGlyphNode::m_dirtyGeometry'.
+    """
+    #  reads the data member uint QSGDistanceFieldGlyphNode::m_dirtyGeometry
+    return self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode15m_dirtyGeometry',
+    )
+
+  @m_dirtyMaterial.GET
+  def _getM_dirtyMaterial(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGDistanceFieldGlyphNode::m_dirtyMaterial'.
+    """
+    #  reads the data member uint QSGDistanceFieldGlyphNode::m_dirtyMaterial
+    return self.uglySide.call(
+        'ritual_get_25QSGDistanceFieldGlyphNode15m_dirtyMaterial',
+    )
 
   def baseLine(self) -> QPointF:
     """
@@ -153,6 +405,262 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGDistanceFieldGlyphNode::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGDistanceFieldGlyphNode::m_color
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode7m_color',
+        self._valueOf(value),
+    )
+
+  @m_baseLine.SET
+  def _setM_baseLine(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSGDistanceFieldGlyphNode::m_baseLine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_baseLine', value, QPointF)
+    #  writes the data member QPointF QSGDistanceFieldGlyphNode::m_baseLine
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode10m_baseLine',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext *
+    QSGDistanceFieldGlyphNode::m_context'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('m_context', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext *
+    #      QSGDistanceFieldGlyphNode::m_context
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode9m_context',
+        self._addressOf(value),
+    )
+
+  @m_material.SET
+  def _setM_material(self, value: QSGDistanceFieldTextMaterial) -> None:
+    """
+    Writes Qt's data member 'QSGDistanceFieldTextMaterial *
+    QSGDistanceFieldGlyphNode::m_material'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGDistanceFieldTextMaterial
+    if not isinstance(value, (QSGDistanceFieldTextMaterial, NoneType)):
+      raise TypeException(
+          'm_material', value, QSGDistanceFieldTextMaterial, NoneType)
+    #  writes the data member QSGDistanceFieldTextMaterial *
+    #      QSGDistanceFieldGlyphNode::m_material
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode10m_material',
+        self._addressOf(value),
+    )
+
+  @m_originalPosition.SET
+  def _setM_originalPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QSGDistanceFieldGlyphNode::m_originalPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_originalPosition', value, QPointF)
+    #  writes the data member QPointF
+    #      QSGDistanceFieldGlyphNode::m_originalPosition
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode18m_originalPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSGDistanceFieldGlyphNode::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_position', value, QPointF)
+    #  writes the data member QPointF QSGDistanceFieldGlyphNode::m_position
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode10m_position',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_glyphs.SET
+  def _setM_glyphs(self, value: QGlyphRun) -> None:
+    """
+    Writes Qt's data member 'QGlyphRun QSGDistanceFieldGlyphNode::m_glyphs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QGlyphRun
+    if not isinstance(value, QGlyphRun):
+      raise TypeException('m_glyphs', value, QGlyphRun)
+    #  writes the data member QGlyphRun QSGDistanceFieldGlyphNode::m_glyphs
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode8m_glyphs',
+        self._valueOf(value),
+    )
+
+  @m_glyph_cache.SET
+  def _setM_glyph_cache(self, value: QSGDistanceFieldGlyphCache) -> None:
+    """
+    Writes Qt's data member 'QSGDistanceFieldGlyphCache *
+    QSGDistanceFieldGlyphNode::m_glyph_cache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGDistanceFieldGlyphCache, NoneType)):
+      raise TypeException(
+          'm_glyph_cache', value, QSGDistanceFieldGlyphCache, NoneType)
+    #  writes the data member QSGDistanceFieldGlyphCache *
+    #      QSGDistanceFieldGlyphNode::m_glyph_cache
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode13m_glyph_cache',
+        self._addressOf(value),
+    )
+
+  @m_style.SET
+  def _setM_style(self, value: QQuickText.TextStyle) -> None:
+    """
+    Writes Qt's data member 'QQuickText::TextStyle
+    QSGDistanceFieldGlyphNode::m_style'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickText.TextStyle):
+      raise TypeException('m_style', value, QQuickText.TextStyle)
+    #  writes the data member QQuickText::TextStyle
+    #      QSGDistanceFieldGlyphNode::m_style
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode7m_style', value.value,
+    )
+
+  @m_styleColor.SET
+  def _setM_styleColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGDistanceFieldGlyphNode::m_styleColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_styleColor', value, QColor)
+    #  writes the data member QColor QSGDistanceFieldGlyphNode::m_styleColor
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode12m_styleColor',
+        self._valueOf(value),
+    )
+
+  @m_antialiasingMode.SET
+  def _setM_antialiasingMode(
+      self,
+      value: QSGGlyphNode.AntialiasingMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGGlyphNode::AntialiasingMode
+    QSGDistanceFieldGlyphNode::m_antialiasingMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGGlyphNode.AntialiasingMode):
+      raise TypeException(
+          'm_antialiasingMode', value, QSGGlyphNode.AntialiasingMode)
+    #  writes the data member AntialiasingMode
+    #      QSGDistanceFieldGlyphNode::m_antialiasingMode
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode18m_antialiasingMode',
+        value.value,
+    )
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGDistanceFieldGlyphNode::m_boundingRect'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGDistanceFieldGlyphNode::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode14m_boundingRect',
+        self._valueOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGDistanceFieldGlyphCache.Texture) -> None:
+    """
+    Writes Qt's data member 'const QSGDistanceFieldGlyphCache::Texture *
+    QSGDistanceFieldGlyphNode::m_texture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGDistanceFieldGlyphCache.Texture, NoneType)):
+      raise TypeException(
+          'm_texture', value, QSGDistanceFieldGlyphCache.Texture, NoneType)
+    #  writes the data member const QSGDistanceFieldGlyphCache::Texture *
+    #      QSGDistanceFieldGlyphNode::m_texture
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_renderTypeQuality.SET
+  def _setM_renderTypeQuality(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGDistanceFieldGlyphNode::m_renderTypeQuality'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_renderTypeQuality', value, int)
+    #  writes the data member int
+    #      QSGDistanceFieldGlyphNode::m_renderTypeQuality
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode19m_renderTypeQuality', value,
+    )
+
+  @m_dirtyGeometry.SET
+  def _setM_dirtyGeometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGDistanceFieldGlyphNode::m_dirtyGeometry'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyGeometry', value, int)
+    #  writes the data member uint QSGDistanceFieldGlyphNode::m_dirtyGeometry
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyGeometry', value,
+    )
+
+  @m_dirtyMaterial.SET
+  def _setM_dirtyMaterial(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGDistanceFieldGlyphNode::m_dirtyMaterial'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyMaterial', value, int)
+    #  writes the data member uint QSGDistanceFieldGlyphNode::m_dirtyMaterial
+    self.uglySide.call(
+        'ritual_set_25QSGDistanceFieldGlyphNode15m_dirtyMaterial', value,
+    )
 
   @overload(QPointF, QGlyphRun)
   def setGlyphs(self, position: QPointF, glyphs: QGlyphRun) -> None:
@@ -384,6 +892,30 @@ class QSGDistanceFieldGlyphNode(QSGGlyphNode, QSGDistanceFieldGlyphConsumer):
     """
     #  void QSGDistanceFieldGlyphNode::preprocess()
     self.uglySide.call('ritual_ZN25QSGDistanceFieldGlyphNode10preprocessEv')
+
+  @overload(QList['quint32'])
+  def invalidateGlyphs(self, glyphs: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QSGDistanceFieldGlyphNode::invalidateGlyphs(const
+    QList<quint32> &glyphs)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgdistancefieldglyphnode.html#invalidateGlyphs
+
+    Parameters
+    ----------
+
+    glyphs : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSGDistanceFieldGlyphNode::invalidateGlyphs(const QList<quint32>
+    #      &glyphs)
+    self.uglySide.call(
+        'ritual_ZN25QSGDistanceFieldGlyphNode16invalidateGlyphsERK5QListIjE',
+        self._valueOf(glyphs),
+    )
 
   def recycle(self) -> None:
     """

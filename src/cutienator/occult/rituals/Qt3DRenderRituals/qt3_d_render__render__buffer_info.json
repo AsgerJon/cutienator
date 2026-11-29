@@ -6,6 +6,53 @@
   ],
   "sigils": {
     "ritual_ZN10Qt3DRender6Render10BufferInfoC1Ev": ["address"],
-    "ritual_ZN10Qt3DRender6Render10BufferInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render10BufferInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render10BufferInfoC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo4data": ["address", "address"],
+    "ritual_set_10Qt3DRender6Render10BufferInfo4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo4type": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render10BufferInfo4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo8dataSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10BufferInfo8dataSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo5count": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10BufferInfo5count": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo10byteStride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10BufferInfo10byteStride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo10byteOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10BufferInfo10byteOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo14restartEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10BufferInfo14restartEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render10BufferInfo17restartIndexValue": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render10BufferInfo17restartIndexValue": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuick3DPointLight(QQuick3DAbstractLight):
   'linearFade', 'quadraticFade', 'setConstantFade', 'setLinearFade',
   'setQuadraticFade', 'constantFadeChanged', 'linearFadeChanged',
   'quadraticFadeChanged', 'updateSpatialNode'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuick3DPointLight that
+  Python can read are attributes, 3 in all: 'm_constantFade', 'm_linearFade',
+  'm_quadraticFade'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,50 @@ class QQuick3DPointLight(QQuick3DAbstractLight):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DPointLight, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_constantFade = Field()
+  m_linearFade = Field()
+  m_quadraticFade = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_constantFade.GET
+  def _getM_constantFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DPointLight::m_constantFade'.
+    """
+    #  reads the data member float QQuick3DPointLight::m_constantFade
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DPointLight14m_constantFade',
+    )
+
+  @m_linearFade.GET
+  def _getM_linearFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DPointLight::m_linearFade'.
+    """
+    #  reads the data member float QQuick3DPointLight::m_linearFade
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DPointLight12m_linearFade',
+    )
+
+  @m_quadraticFade.GET
+  def _getM_quadraticFade(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DPointLight::m_quadraticFade'.
+    """
+    #  reads the data member float QQuick3DPointLight::m_quadraticFade
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DPointLight15m_quadraticFade',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -213,6 +255,45 @@ class QQuick3DPointLight(QQuick3DAbstractLight):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_constantFade.SET
+  def _setM_constantFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DPointLight::m_constantFade'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_constantFade', value, int, float)
+    #  writes the data member float QQuick3DPointLight::m_constantFade
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPointLight14m_constantFade', value,
+    )
+
+  @m_linearFade.SET
+  def _setM_linearFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DPointLight::m_linearFade'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_linearFade', value, int, float)
+    #  writes the data member float QQuick3DPointLight::m_linearFade
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPointLight12m_linearFade', value,
+    )
+
+  @m_quadraticFade.SET
+  def _setM_quadraticFade(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DPointLight::m_quadraticFade'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_quadraticFade', value, int, float)
+    #  writes the data member float QQuick3DPointLight::m_quadraticFade
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPointLight15m_quadraticFade', value,
+    )
 
   @overload(float)
   def setConstantFade(self, constantFade: float) -> None:

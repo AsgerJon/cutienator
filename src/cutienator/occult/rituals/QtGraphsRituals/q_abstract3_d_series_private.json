@@ -89,6 +89,130 @@
     ],
     "ritual_own_ZN24QAbstract3DSeriesPrivate8setGraphEP16QQuickGraphsItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate15m_changeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate14m_themeTracker": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate14m_themeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate6m_type": ["int", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate17m_itemLabelFormat": [
+      "text", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate17m_itemLabelFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate11m_dataProxy": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate11m_dataProxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate9m_visible": ["bool", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate7m_graph": ["address", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate7m_graph": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate6m_mesh": ["int", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate6m_mesh": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate12m_meshSmooth": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate12m_meshSmooth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate14m_meshRotation": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate14m_meshRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate17m_userDefinedMesh": [
+      "text", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate17m_userDefinedMesh": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate12m_colorStyle": ["int", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate12m_colorStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate11m_baseColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate11m_baseColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate14m_baseGradient": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate14m_baseGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate22m_singleHighlightColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate22m_singleHighlightColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate25m_singleHighlightGradient": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate25m_singleHighlightGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate21m_multiHighlightColor": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate21m_multiHighlightColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate24m_multiHighlightGradient": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate24m_multiHighlightGradient": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate6m_name": ["text", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate11m_itemLabel": ["text", "address"],
+    "ritual_set_24QAbstract3DSeriesPrivate11m_itemLabel": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate16m_itemLabelDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate16m_itemLabelDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate18m_itemLabelVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate18m_itemLabelVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstract3DSeriesPrivate14m_lightingMode": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstract3DSeriesPrivate14m_lightingMode": [
+      "nothing", "address", "bool"
     ]
   }
 }

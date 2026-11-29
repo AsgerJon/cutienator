@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQml import QQmlIncubator
@@ -51,7 +53,10 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
   Every function of Qt's QQmlTableInstanceModelIncubationTask that has a
   ritual and that Python can call so far, 2 names in all: 'statusChanged',
   'setInitialState'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlTableInstanceModelIncubationTask that Python can read are attributes, 2
+  in all: 'modelItemToIncubate', 'tableInstanceModel'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -96,6 +101,13 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTableInstanceModelIncubationTask, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  modelItemToIncubate = Field()
+  tableInstanceModel = Field()
 
   #  Virtual Variables
 
@@ -103,9 +115,77 @@ class QQmlTableInstanceModelIncubationTask(QQDMIncubationTask):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @modelItemToIncubate.GET
+  def _getModelItemToIncubate(self) -> Optional[QQmlDelegateModelItem]:
+    """
+    Reads Qt's data member 'QQmlDelegateModelItem *
+    QQmlTableInstanceModelIncubationTask::modelItemToIncubate'.
+    """
+    #  reads the data member QQmlDelegateModelItem *
+    #      QQmlTableInstanceModelIncubationTask::modelItemToIncubate
+    address = self.uglySide.call(
+        'ritual_get_36QQmlTableInstanceModelIncubationTask19modelItemToIncu'
+        'bate',
+    )
+    from . import QQmlDelegateModelItem
+    return QQmlDelegateModelItem._cuteAt(address)
+
+  @tableInstanceModel.GET
+  def _getTableInstanceModel(self) -> Optional[QQmlTableInstanceModel]:
+    """
+    Reads Qt's data member 'QQmlTableInstanceModel *
+    QQmlTableInstanceModelIncubationTask::tableInstanceModel'.
+    """
+    #  reads the data member QQmlTableInstanceModel *
+    #      QQmlTableInstanceModelIncubationTask::tableInstanceModel
+    address = self.uglySide.call(
+        'ritual_get_36QQmlTableInstanceModelIncubationTask18tableInstanceMo'
+        'del',
+    )
+    from . import QQmlTableInstanceModel
+    return QQmlTableInstanceModel._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modelItemToIncubate.SET
+  def _setModelItemToIncubate(self, value: QQmlDelegateModelItem) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelItem *
+    QQmlTableInstanceModelIncubationTask::modelItemToIncubate'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelItem
+    if not isinstance(value, (QQmlDelegateModelItem, NoneType)):
+      raise TypeException(
+          'modelItemToIncubate', value, QQmlDelegateModelItem, NoneType)
+    #  writes the data member QQmlDelegateModelItem *
+    #      QQmlTableInstanceModelIncubationTask::modelItemToIncubate
+    self.uglySide.call(
+        'ritual_set_36QQmlTableInstanceModelIncubationTask19modelItemToIncu'
+        'bate',
+        self._addressOf(value),
+    )
+
+  @tableInstanceModel.SET
+  def _setTableInstanceModel(self, value: QQmlTableInstanceModel) -> None:
+    """
+    Writes Qt's data member 'QQmlTableInstanceModel *
+    QQmlTableInstanceModelIncubationTask::tableInstanceModel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlTableInstanceModel
+    if not isinstance(value, (QQmlTableInstanceModel, NoneType)):
+      raise TypeException(
+          'tableInstanceModel', value, QQmlTableInstanceModel, NoneType)
+    #  writes the data member QQmlTableInstanceModel *
+    #      QQmlTableInstanceModelIncubationTask::tableInstanceModel
+    self.uglySide.call(
+        'ritual_set_36QQmlTableInstanceModelIncubationTask18tableInstanceMo'
+        'del',
+        self._addressOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)

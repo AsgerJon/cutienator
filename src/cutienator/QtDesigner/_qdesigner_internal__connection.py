@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,7 +68,12 @@ class Connection(qdesigner_internal.CETypes):
   'checkWidgets', 'label', 'setLabel', 'labelRect', 'labelPixmap', 'edit',
   'inserted', 'removed', 'setSource', 'setTarget', 'updateKneeList',
   'trimLine', 'updatePixmap', 'labelDir', 'ground', 'groundRect'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::Connection that Python can read are attributes, 14 in
+  all: 'm_source_pos', 'm_target_pos', 'm_source', 'm_target', 'm_knee_list',
+  'm_arrow_head', 'm_edit', 'm_source_label', 'm_target_label',
+  'm_source_label_pm', 'm_target_label_pm', 'm_source_rect', 'm_target_rect',
+  'm_visible'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +157,242 @@ class Connection(qdesigner_internal.CETypes):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::Connection, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source_pos = Field()
+  m_target_pos = Field()
+  m_source = Field()
+  m_target = Field()
+  m_knee_list = Field()
+  m_arrow_head = Field()
+  m_edit = Field()
+  m_source_label = Field()
+  m_target_label = Field()
+  m_source_label_pm = Field()
+  m_target_label_pm = Field()
+  m_source_rect = Field()
+  m_target_rect = Field()
+  m_visible = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source_pos.GET
+  def _getM_source_pos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::Connection::m_source_pos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::Connection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::Connection::m_source_pos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection12m_source_pos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_target_pos.GET
+  def _getM_target_pos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::Connection::m_target_pos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::Connection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::Connection::m_target_pos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection12m_target_pos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_source.GET
+  def _getM_source(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    qdesigner_internal::Connection::m_source'.
+    """
+    #  reads the data member QObject *
+    #      qdesigner_internal::Connection::m_source
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection8m_source',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    qdesigner_internal::Connection::m_target'.
+    """
+    #  reads the data member QObject *
+    #      qdesigner_internal::Connection::m_target
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection8m_target',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_knee_list.GET
+  def _getM_knee_list(self) -> QList[QPoint]:
+    """
+    Reads Qt's data member 'QList<QPoint>
+    qdesigner_internal::Connection::m_knee_list' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::Connection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QPoint>
+    #      qdesigner_internal::Connection::m_knee_list
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection11m_knee_list',
+    )
+    from ..QtCore import QPoint
+    return QList[QPoint]._cuteInside(address, self)
+
+  @m_arrow_head.GET
+  def _getM_arrow_head(self) -> QPolygonF:
+    """
+    Reads Qt's data member 'QPolygonF
+    qdesigner_internal::Connection::m_arrow_head' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::Connection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPolygonF
+    #      qdesigner_internal::Connection::m_arrow_head
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection12m_arrow_head',
+    )
+    from ..QtGui import QPolygonF
+    return QPolygonF._cuteInside(address, self)
+
+  @m_edit.GET
+  def _getM_edit(self) -> Optional[qdesigner_internal.ConnectionEdit]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ConnectionEdit *
+    qdesigner_internal::Connection::m_edit'.
+    """
+    #  reads the data member ConnectionEdit *
+    #      qdesigner_internal::Connection::m_edit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection6m_edit',
+    )
+    return qdesigner_internal.ConnectionEdit._cuteAt(address)
+
+  @m_source_label.GET
+  def _getM_source_label(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::Connection::m_source_label'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::Connection::m_source_label
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection14m_source_label',
+    )
+
+  @m_target_label.GET
+  def _getM_target_label(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::Connection::m_target_label'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::Connection::m_target_label
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection14m_target_label',
+    )
+
+  @m_source_label_pm.GET
+  def _getM_source_label_pm(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap
+    qdesigner_internal::Connection::m_source_label_pm' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::Connection. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPixmap
+    #      qdesigner_internal::Connection::m_source_label_pm
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection17m_source_label_pm',
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_target_label_pm.GET
+  def _getM_target_label_pm(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap
+    qdesigner_internal::Connection::m_target_label_pm' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::Connection. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPixmap
+    #      qdesigner_internal::Connection::m_target_label_pm
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection17m_target_label_pm',
+    )
+    from ..QtGui import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_source_rect.GET
+  def _getM_source_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    qdesigner_internal::Connection::m_source_rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::Connection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect
+    #      qdesigner_internal::Connection::m_source_rect
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection13m_source_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_target_rect.GET
+  def _getM_target_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    qdesigner_internal::Connection::m_target_rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::Connection. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect
+    #      qdesigner_internal::Connection::m_target_rect
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection13m_target_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::Connection::m_visible'.
+    """
+    #  reads the data member bool qdesigner_internal::Connection::m_visible
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10Connection9m_visible',
+    )
 
   @overload(qdesigner_internal.CETypes.EndPoint.Type)
   def object(
@@ -536,6 +775,238 @@ class Connection(qdesigner_internal.CETypes):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_source_pos.SET
+  def _setM_source_pos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::Connection::m_source_pos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_source_pos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::Connection::m_source_pos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection12m_source_pos',
+        self._valueOf(value),
+    )
+
+  @m_target_pos.SET
+  def _setM_target_pos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::Connection::m_target_pos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_target_pos', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::Connection::m_target_pos
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection12m_target_pos',
+        self._valueOf(value),
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    qdesigner_internal::Connection::m_source'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_source', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      qdesigner_internal::Connection::m_source
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection8m_source',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_target.SET
+  def _setM_target(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    qdesigner_internal::Connection::m_target'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_target', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      qdesigner_internal::Connection::m_target
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection8m_target',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_knee_list.SET
+  def _setM_knee_list(self, value: QList[QPoint]) -> None:
+    """
+    Writes Qt's data member 'QList<QPoint>
+    qdesigner_internal::Connection::m_knee_list'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if isinstance(value, (list, tuple)):
+      value = QList[QPoint](value)
+    if not isinstance(value, QList[QPoint]):
+      raise TypeException('m_knee_list', value, QList[QPoint])
+    #  writes the data member QList<QPoint>
+    #      qdesigner_internal::Connection::m_knee_list
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection11m_knee_list',
+        self._valueOf(value),
+    )
+
+  @m_arrow_head.SET
+  def _setM_arrow_head(self, value: QPolygonF) -> None:
+    """
+    Writes Qt's data member 'QPolygonF
+    qdesigner_internal::Connection::m_arrow_head'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPolygonF
+    if not isinstance(value, QPolygonF):
+      raise TypeException('m_arrow_head', value, QPolygonF)
+    #  writes the data member QPolygonF
+    #      qdesigner_internal::Connection::m_arrow_head
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection12m_arrow_head',
+        self._valueOf(value),
+    )
+
+  @m_edit.SET
+  def _setM_edit(self, value: qdesigner_internal.ConnectionEdit) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ConnectionEdit *
+    qdesigner_internal::Connection::m_edit'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ConnectionEdit, NoneType)):
+      raise TypeException(
+          'm_edit', value, qdesigner_internal.ConnectionEdit, NoneType)
+    #  writes the data member ConnectionEdit *
+    #      qdesigner_internal::Connection::m_edit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection6m_edit',
+        self._addressOf(value),
+    )
+
+  @m_source_label.SET
+  def _setM_source_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::Connection::m_source_label'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_source_label', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::Connection::m_source_label
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection14m_source_label', value,
+    )
+
+  @m_target_label.SET
+  def _setM_target_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::Connection::m_target_label'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_target_label', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::Connection::m_target_label
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection14m_target_label', value,
+    )
+
+  @m_source_label_pm.SET
+  def _setM_source_label_pm(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap
+    qdesigner_internal::Connection::m_source_label_pm'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_source_label_pm', value, QPixmap)
+    #  writes the data member QPixmap
+    #      qdesigner_internal::Connection::m_source_label_pm
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection17m_source_label_pm',
+        self._valueOf(value),
+    )
+
+  @m_target_label_pm.SET
+  def _setM_target_label_pm(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap
+    qdesigner_internal::Connection::m_target_label_pm'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_target_label_pm', value, QPixmap)
+    #  writes the data member QPixmap
+    #      qdesigner_internal::Connection::m_target_label_pm
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection17m_target_label_pm',
+        self._valueOf(value),
+    )
+
+  @m_source_rect.SET
+  def _setM_source_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    qdesigner_internal::Connection::m_source_rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_source_rect', value, QRect)
+    #  writes the data member QRect
+    #      qdesigner_internal::Connection::m_source_rect
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection13m_source_rect',
+        self._valueOf(value),
+    )
+
+  @m_target_rect.SET
+  def _setM_target_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    qdesigner_internal::Connection::m_target_rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_target_rect', value, QRect)
+    #  writes the data member QRect
+    #      qdesigner_internal::Connection::m_target_rect
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection13m_target_rect',
+        self._valueOf(value),
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool qdesigner_internal::Connection::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool qdesigner_internal::Connection::m_visible
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10Connection9m_visible', value,
+    )
+
   @overload(qdesigner_internal.CETypes.EndPoint.Type, QObject, QPoint)
   @overload(qdesigner_internal.CETypes.EndPoint.Type, NoneType, QPoint)
   def setEndPoint(
@@ -689,6 +1160,18 @@ class Connection(qdesigner_internal.CETypes):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Connection:
+    """
+    Gives a new qdesigner_internal::Connection made by Qt's copy constructor:
+    a C++ qdesigner_internal::Connection of its own, which Python owns,
+    holding what this one holds.
+    """
+    return Connection(self)
+
+  def __deepcopy__(self, memo: dict) -> Connection:
+    """As '__copy__': C++ copies a qdesigner_internal::Connection whole."""
+    return Connection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -764,6 +1247,31 @@ class Connection(qdesigner_internal.CETypes):
         '7QObjectS4_',
         self._addressOf(edit), self._addressOf(source, 'QObject'),
         self._addressOf(target, 'QObject'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Connection) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::Connection::Connection(const
+    qdesigner_internal::Connection &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-connection.html#Connection
+
+    Parameters
+    ----------
+
+    other : Connection
+      Passed on as a value: Qt reads the C++ qdesigner_internal::Connection,
+      which stays Python's own.
+    """
+    #  qdesigner_internal::Connection::Connection(const
+    #      qdesigner_internal::Connection &other)
+    self._noteCreation(Connection, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal10ConnectionC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

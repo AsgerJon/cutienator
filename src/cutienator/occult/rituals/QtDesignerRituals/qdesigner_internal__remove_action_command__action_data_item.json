@@ -10,6 +10,21 @@
     ],
     "ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDataItemD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal19RemoveActionCommand14ActionDataItemC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19RemoveActionCommand14ActionDataItem6before": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19RemoveActionCommand14ActionDataItem6before": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19RemoveActionCommand14ActionDataItem6widget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19RemoveActionCommand14ActionDataItem6widget": [
+      "nothing", "address", "address"
     ]
   }
 }

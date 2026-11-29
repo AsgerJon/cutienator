@@ -442,3 +442,201 @@ bool ritual_take_QQuick3DSceneManager(
     void *call) {
   return static_cast<CuteQQuick3DSceneManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/qquick3dobject.h>
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qsgtexture.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrenderextensions.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderuserpass_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuick3DObject *>
+//      QQuick3DSceneManager::dirtyBoundingBoxList
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DObject *> *ritual_get_20QQuick3DSceneManager20dirtyBoundingBoxList(
+    QQuick3DSceneManager *self) {
+  return &self->dirtyBoundingBoxList;
+}
+
+//  writes the data member QList<QQuick3DObject *>
+//      QQuick3DSceneManager::dirtyBoundingBoxList
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager20dirtyBoundingBoxList(
+    QQuick3DSceneManager *self,
+    const QList<QQuick3DObject *> *value) {
+  self->dirtyBoundingBoxList = *value;
+}
+
+//  reads the data member QList<QSSGRenderGraphObject *>
+//      QQuick3DSceneManager::resourceCleanupQueue
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderGraphObject *> *ritual_get_20QQuick3DSceneManager20resourceCleanupQueue(
+    QQuick3DSceneManager *self) {
+  return &self->resourceCleanupQueue;
+}
+
+//  writes the data member QList<QSSGRenderGraphObject *>
+//      QQuick3DSceneManager::resourceCleanupQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager20resourceCleanupQueue(
+    QQuick3DSceneManager *self,
+    const QList<QSSGRenderGraphObject *> *value) {
+  self->resourceCleanupQueue = *value;
+}
+
+//  reads the data member QVector<QSGDynamicTexture *>
+//      QQuick3DSceneManager::qsgDynamicTextures
+extern "C" Q_DECL_EXPORT
+QList<QSGDynamicTexture *> *ritual_get_20QQuick3DSceneManager18qsgDynamicTextures(
+    QQuick3DSceneManager *self) {
+  return &self->qsgDynamicTextures;
+}
+
+//  writes the data member QVector<QSGDynamicTexture *>
+//      QQuick3DSceneManager::qsgDynamicTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager18qsgDynamicTextures(
+    QQuick3DSceneManager *self,
+    const QList<QSGDynamicTexture *> *value) {
+  self->qsgDynamicTextures = *value;
+}
+
+//  reads the data member QList<QSSGRenderExtension *>
+//      QQuick3DSceneManager::autoRegisteredExtensions
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderExtension *> *ritual_get_20QQuick3DSceneManager24autoRegisteredExtensions(
+    QQuick3DSceneManager *self) {
+  return &self->autoRegisteredExtensions;
+}
+
+//  writes the data member QList<QSSGRenderExtension *>
+//      QQuick3DSceneManager::autoRegisteredExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager24autoRegisteredExtensions(
+    QQuick3DSceneManager *self,
+    const QList<QSSGRenderExtension *> *value) {
+  self->autoRegisteredExtensions = *value;
+}
+
+//  reads the data member QList<QSSGRenderUserPass *>
+//      QQuick3DSceneManager::userRenderPasses
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderUserPass *> *ritual_get_20QQuick3DSceneManager16userRenderPasses(
+    QQuick3DSceneManager *self) {
+  return &self->userRenderPasses;
+}
+
+//  writes the data member QList<QSSGRenderUserPass *>
+//      QQuick3DSceneManager::userRenderPasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager16userRenderPasses(
+    QQuick3DSceneManager *self,
+    const QList<QSSGRenderUserPass *> *value) {
+  self->userRenderPasses = *value;
+}
+
+//  reads the data member QQuickWindow * QQuick3DSceneManager::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_20QQuick3DSceneManager8m_window(
+    QQuick3DSceneManager *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuick3DSceneManager::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager8m_window(
+    QQuick3DSceneManager *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member int QQuick3DSceneManager::inputHandlingEnabled
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuick3DSceneManager20inputHandlingEnabled(
+    QQuick3DSceneManager *self) {
+  return self->inputHandlingEnabled;
+}
+
+//  writes the data member int QQuick3DSceneManager::inputHandlingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager20inputHandlingEnabled(
+    QQuick3DSceneManager *self,
+    int value) {
+  self->inputHandlingEnabled = value;
+}
+
+//  reads the data member bool QQuick3DSceneManager::sharedResourceRemoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DSceneManager21sharedResourceRemoved(
+    QQuick3DSceneManager *self) {
+  return self->sharedResourceRemoved;
+}
+
+//  writes the data member bool QQuick3DSceneManager::sharedResourceRemoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager21sharedResourceRemoved(
+    QQuick3DSceneManager *self,
+    bool value) {
+  self->sharedResourceRemoved = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSceneManager::autoRegisteredExtensionsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DSceneManager29autoRegisteredExtensionsDirty(
+    QQuick3DSceneManager *self) {
+  return self->autoRegisteredExtensionsDirty;
+}
+
+//  writes the data member bool
+//      QQuick3DSceneManager::autoRegisteredExtensionsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSceneManager29autoRegisteredExtensionsDirty(
+    QQuick3DSceneManager *self,
+    bool value) {
+  self->autoRegisteredExtensionsDirty = value;
+}
+
+//  QList<QQuick3DSceneManager *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DSceneManager *> *ritual_list_make_QQuick3DSceneManager_ptr() {
+  return new QList<QQuick3DSceneManager *>();
+}
+
+//  void QList<QQuick3DSceneManager *>::append(const QQuick3DSceneManager *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DSceneManager_ptr(
+    QList<QQuick3DSceneManager *> *self,
+    QQuick3DSceneManager *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DSceneManager *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DSceneManager_ptr(
+    const QList<QQuick3DSceneManager *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DSceneManager * &QList<QQuick3DSceneManager *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneManager *ritual_list_at_QQuick3DSceneManager_ptr(
+    const QList<QQuick3DSceneManager *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DSceneManager *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DSceneManager_ptr(
+    QList<QQuick3DSceneManager *> *self) {
+  delete self;
+}

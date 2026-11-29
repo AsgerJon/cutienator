@@ -22,6 +22,12 @@
     "ritual_ZN17QSSGCleanupObject16cleanupResourcesEv": [
       "nothing", "address"
     ],
-    "ritual_take_QSSGCleanupObject": ["bool", "address", "chars", "address"]
+    "ritual_take_QSSGCleanupObject": ["bool", "address", "chars", "address"],
+    "ritual_get_17QSSGCleanupObject22m_resourceCleanupQueue": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGCleanupObject22m_resourceCleanupQueue": [
+      "nothing", "address", "address"
+    ]
   }
 }

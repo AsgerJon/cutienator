@@ -166,6 +166,98 @@
     ],
     "ritual_take_ProceduralSkyTextureData": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData13m_skyTopColor": [
+      "address", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData13m_skyTopColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData17m_skyHorizonColor": [
+      "address", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData17m_skyHorizonColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData10m_skyCurve": ["float", "address"],
+    "ritual_set_24ProceduralSkyTextureData10m_skyCurve": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData11m_skyEnergy": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData11m_skyEnergy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData19m_groundBottomColor": [
+      "address", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData19m_groundBottomColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData20m_groundHorizonColor": [
+      "address", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData20m_groundHorizonColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData13m_groundCurve": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData13m_groundCurve": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData14m_groundEnergy": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData14m_groundEnergy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData10m_sunColor": [
+      "address", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData10m_sunColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24ProceduralSkyTextureData13m_sunLatitude": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData13m_sunLatitude": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData14m_sunLongitude": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData14m_sunLongitude": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData13m_sunAngleMin": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData13m_sunAngleMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData13m_sunAngleMax": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData13m_sunAngleMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData10m_sunCurve": ["float", "address"],
+    "ritual_set_24ProceduralSkyTextureData10m_sunCurve": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData11m_sunEnergy": [
+      "float", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData11m_sunEnergy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24ProceduralSkyTextureData16m_textureQuality": [
+      "int", "address"
+    ],
+    "ritual_set_24ProceduralSkyTextureData16m_textureQuality": [
+      "nothing", "address", "int"
     ]
   }
 }

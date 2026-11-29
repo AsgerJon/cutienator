@@ -15,8 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -26,13 +29,14 @@ from . import AbstractObjectHelper
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from ..QtGui import QColor, QVector3D
+  from ..QtGui import QColor, QVector2D, QVector3D
   from . import Surface3DRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QVector2D = WAIT['QVector2D']
   QVector3D = WAIT['QVector3D']
   Surface3DRenderer = WAIT['Surface3DRenderer']
 
@@ -57,15 +61,21 @@ class SurfaceObject(AbstractObjectHelper):
   -----------
 
   Every function of Qt's SurfaceObject that has a ritual and that Python can
-  call so far, 22 names in all: 'createSmoothIndices',
+  call so far, 23 names in all: 'createSmoothIndices',
   'createCoarseSubSection', 'createSmoothGridlineIndices',
   'createCoarseGridlineIndices', 'uploadBuffers', 'gridElementBuf', 'uvBuf',
   'gridIndexCount', 'vertexAt', 'clear', 'minYValue', 'maxYValue',
   'activateSurfaceTexture', 'setLineColor', 'wireframeColor',
   'createCoarseIndices', 'createNormals', 'createSmoothNormalBodyLine',
   'createSmoothNormalUpperLine', 'createSmoothNormalBodyLineItem',
-  'createSmoothNormalUpperLineItem', 'normal'. It can be made from Python, in
-  1 way; see '__init__'.
+  'createSmoothNormalUpperLineItem', 'normal', 'createBuffers'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  SurfaceObject that Python can read are attributes, 18 in all:
+  'm_surfaceType', 'm_columns', 'm_rows', 'm_gridElementbuffer',
+  'm_gridIndexCount', 'm_vertices', 'm_normals', 'm_axisCacheX',
+  'm_axisCacheY', 'm_axisCacheZ', 'm_renderer', 'm_minY', 'm_maxY',
+  'm_uvTextureBuffer', 'm_returnTextureBuffer', 'm_dataDimension',
+  'm_oldDataDimension', 'm_wireframeColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,16 +88,13 @@ class SurfaceObject(AbstractObjectHelper):
   - Qt's 'void SurfaceObject::coarseUVs(const QSurfaceDataArray &dataArray,
     const QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which
     has no cute class yet.
-  - Qt's 'void SurfaceObject::createBuffers(const QList<QVector3D> &vertices,
-    const QList<QVector2D> &uvs, const QList<QVector3D> &normals, const GLint
-    *indices)': names 'GLint', which has no cute class yet.
   - Qt's 'void SurfaceObject::checkDirections(const QSurfaceDataArray
     &array)': names 'QSurfaceDataArray', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  7 of the 35 functions Qt declares: 7 leans on 'Abstract3DRenderer.
+  7 of the 36 functions Qt declares: 7 leans on 'Abstract3DRenderer.
 
   What to expect
   --------------
@@ -102,10 +109,10 @@ class SurfaceObject(AbstractObjectHelper):
   - A function giving a SurfaceObject back gives a copy the ritual made for
     Python, in a new cute SurfaceObject.
   - Each name of Qt's SurfaceObject that has no cute function yet,
-    'checkDirections', 'coarseUVs', 'createBuffers', 'getNormalizedVertex',
-    'setUpData', 'setUpSmoothData', 'smoothUVs', 'updateCoarseItem',
-    'updateCoarseRow', 'updateSmoothItem', 'updateSmoothRow', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'checkDirections', 'coarseUVs', 'getNormalizedVertex', 'setUpData',
+    'setUpSmoothData', 'smoothUVs', 'updateCoarseItem', 'updateCoarseRow',
+    'updateSmoothItem', 'updateSmoothRow', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside SurfaceObject, each a class in here as in
@@ -168,12 +175,220 @@ class SurfaceObject(AbstractObjectHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SurfaceObject, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_surfaceType = Field()
+  m_columns = Field()
+  m_rows = Field()
+  m_gridElementbuffer = Field()
+  m_gridIndexCount = Field()
+  m_vertices = Field()
+  m_normals = Field()
+  m_axisCacheX = Field()
+  m_axisCacheY = Field()
+  m_axisCacheZ = Field()
+  m_renderer = Field()
+  m_minY = Field()
+  m_maxY = Field()
+  m_uvTextureBuffer = Field()
+  m_returnTextureBuffer = Field()
+  m_dataDimension = Field()
+  m_oldDataDimension = Field()
+  m_wireframeColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceType.GET
+  def _getM_surfaceType(self) -> SurfaceType:
+    """
+    Reads Qt's data member 'SurfaceObject::SurfaceType
+    SurfaceObject::m_surfaceType'.
+    """
+    #  reads the data member SurfaceType SurfaceObject::m_surfaceType
+    return SurfaceObject.SurfaceType(self.uglySide.call(
+        'ritual_get_13SurfaceObject13m_surfaceType',
+    ))
+
+  @m_columns.GET
+  def _getM_columns(self) -> int:
+    """
+    Reads Qt's data member 'int SurfaceObject::m_columns'.
+    """
+    #  reads the data member int SurfaceObject::m_columns
+    return self.uglySide.call('ritual_get_13SurfaceObject9m_columns')
+
+  @m_rows.GET
+  def _getM_rows(self) -> int:
+    """
+    Reads Qt's data member 'int SurfaceObject::m_rows'.
+    """
+    #  reads the data member int SurfaceObject::m_rows
+    return self.uglySide.call('ritual_get_13SurfaceObject6m_rows')
+
+  @m_gridElementbuffer.GET
+  def _getM_gridElementbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint SurfaceObject::m_gridElementbuffer'.
+    """
+    #  reads the data member GLuint SurfaceObject::m_gridElementbuffer
+    return self.uglySide.call(
+        'ritual_get_13SurfaceObject19m_gridElementbuffer',
+    )
+
+  @m_gridIndexCount.GET
+  def _getM_gridIndexCount(self) -> int:
+    """
+    Reads Qt's data member 'GLuint SurfaceObject::m_gridIndexCount'.
+    """
+    #  reads the data member GLuint SurfaceObject::m_gridIndexCount
+    return self.uglySide.call('ritual_get_13SurfaceObject16m_gridIndexCount')
+
+  @m_vertices.GET
+  def _getM_vertices(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D> SurfaceObject::m_vertices' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SurfaceObject. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector3D> SurfaceObject::m_vertices
+    address = self.uglySide.call('ritual_get_13SurfaceObject10m_vertices')
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_normals.GET
+  def _getM_normals(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D> SurfaceObject::m_normals' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SurfaceObject. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QVector3D> SurfaceObject::m_normals
+    address = self.uglySide.call('ritual_get_13SurfaceObject9m_normals')
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_axisCacheX.GET
+  def _getM_axisCacheX(self) -> Optional[AxisRenderCache]:
+    """
+    Reads Qt's data member 'AxisRenderCache & SurfaceObject::m_axisCacheX'.
+    """
+    #  reads the data member AxisRenderCache & SurfaceObject::m_axisCacheX
+    address = self.uglySide.call('ritual_get_13SurfaceObject12m_axisCacheX')
+    from . import AxisRenderCache
+    return AxisRenderCache._cuteAt(address)
+
+  @m_axisCacheY.GET
+  def _getM_axisCacheY(self) -> Optional[AxisRenderCache]:
+    """
+    Reads Qt's data member 'AxisRenderCache & SurfaceObject::m_axisCacheY'.
+    """
+    #  reads the data member AxisRenderCache & SurfaceObject::m_axisCacheY
+    address = self.uglySide.call('ritual_get_13SurfaceObject12m_axisCacheY')
+    from . import AxisRenderCache
+    return AxisRenderCache._cuteAt(address)
+
+  @m_axisCacheZ.GET
+  def _getM_axisCacheZ(self) -> Optional[AxisRenderCache]:
+    """
+    Reads Qt's data member 'AxisRenderCache & SurfaceObject::m_axisCacheZ'.
+    """
+    #  reads the data member AxisRenderCache & SurfaceObject::m_axisCacheZ
+    address = self.uglySide.call('ritual_get_13SurfaceObject12m_axisCacheZ')
+    from . import AxisRenderCache
+    return AxisRenderCache._cuteAt(address)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Surface3DRenderer]:
+    """
+    Reads Qt's data member 'Surface3DRenderer * SurfaceObject::m_renderer'.
+    """
+    #  reads the data member Surface3DRenderer * SurfaceObject::m_renderer
+    address = self.uglySide.call('ritual_get_13SurfaceObject10m_renderer')
+    from . import Surface3DRenderer
+    return Surface3DRenderer._cuteAt(address)
+
+  @m_minY.GET
+  def _getM_minY(self) -> float:
+    """
+    Reads Qt's data member 'float SurfaceObject::m_minY'.
+    """
+    #  reads the data member float SurfaceObject::m_minY
+    return self.uglySide.call('ritual_get_13SurfaceObject6m_minY')
+
+  @m_maxY.GET
+  def _getM_maxY(self) -> float:
+    """
+    Reads Qt's data member 'float SurfaceObject::m_maxY'.
+    """
+    #  reads the data member float SurfaceObject::m_maxY
+    return self.uglySide.call('ritual_get_13SurfaceObject6m_maxY')
+
+  @m_uvTextureBuffer.GET
+  def _getM_uvTextureBuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint SurfaceObject::m_uvTextureBuffer'.
+    """
+    #  reads the data member GLuint SurfaceObject::m_uvTextureBuffer
+    return self.uglySide.call(
+        'ritual_get_13SurfaceObject17m_uvTextureBuffer',
+    )
+
+  @m_returnTextureBuffer.GET
+  def _getM_returnTextureBuffer(self) -> bool:
+    """
+    Reads Qt's data member 'bool SurfaceObject::m_returnTextureBuffer'.
+    """
+    #  reads the data member bool SurfaceObject::m_returnTextureBuffer
+    return self.uglySide.call(
+        'ritual_get_13SurfaceObject21m_returnTextureBuffer',
+    )
+
+  @m_dataDimension.GET
+  def _getM_dataDimension(self) -> DataDimensions:
+    """
+    Reads Qt's data member 'SurfaceObject::DataDimensions
+    SurfaceObject::m_dataDimension'.
+    """
+    #  reads the data member SurfaceObject::DataDimensions
+    #      SurfaceObject::m_dataDimension
+    return SurfaceObject.DataDimensions(self.uglySide.call(
+        'ritual_get_13SurfaceObject15m_dataDimension',
+    ))
+
+  @m_oldDataDimension.GET
+  def _getM_oldDataDimension(self) -> DataDimensions:
+    """
+    Reads Qt's data member 'SurfaceObject::DataDimensions
+    SurfaceObject::m_oldDataDimension'.
+    """
+    #  reads the data member SurfaceObject::DataDimensions
+    #      SurfaceObject::m_oldDataDimension
+    return SurfaceObject.DataDimensions(self.uglySide.call(
+        'ritual_get_13SurfaceObject18m_oldDataDimension',
+    ))
+
+  @m_wireframeColor.GET
+  def _getM_wireframeColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor SurfaceObject::m_wireframeColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this SurfaceObject. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor SurfaceObject::m_wireframeColor
+    address = self.uglySide.call(
+        'ritual_get_13SurfaceObject16m_wireframeColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def minYValue(self) -> float:
     """
@@ -216,6 +431,206 @@ class SurfaceObject(AbstractObjectHelper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_surfaceType.SET
+  def _setM_surfaceType(self, value: SurfaceType) -> None:
+    """
+    Writes Qt's data member 'SurfaceObject::SurfaceType
+    SurfaceObject::m_surfaceType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, SurfaceObject.SurfaceType):
+      raise TypeException('m_surfaceType', value, SurfaceObject.SurfaceType)
+    #  writes the data member SurfaceType SurfaceObject::m_surfaceType
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject13m_surfaceType', value.value,
+    )
+
+  @m_columns.SET
+  def _setM_columns(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int SurfaceObject::m_columns'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_columns', value, int)
+    #  writes the data member int SurfaceObject::m_columns
+    self.uglySide.call('ritual_set_13SurfaceObject9m_columns', value)
+
+  @m_rows.SET
+  def _setM_rows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int SurfaceObject::m_rows'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rows', value, int)
+    #  writes the data member int SurfaceObject::m_rows
+    self.uglySide.call('ritual_set_13SurfaceObject6m_rows', value)
+
+  @m_gridElementbuffer.SET
+  def _setM_gridElementbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint SurfaceObject::m_gridElementbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_gridElementbuffer', value, int)
+    #  writes the data member GLuint SurfaceObject::m_gridElementbuffer
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject19m_gridElementbuffer', value,
+    )
+
+  @m_gridIndexCount.SET
+  def _setM_gridIndexCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint SurfaceObject::m_gridIndexCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_gridIndexCount', value, int)
+    #  writes the data member GLuint SurfaceObject::m_gridIndexCount
+    self.uglySide.call('ritual_set_13SurfaceObject16m_gridIndexCount', value)
+
+  @m_vertices.SET
+  def _setM_vertices(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D> SurfaceObject::m_vertices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_vertices', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D> SurfaceObject::m_vertices
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject10m_vertices', self._valueOf(value),
+    )
+
+  @m_normals.SET
+  def _setM_normals(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D> SurfaceObject::m_normals'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_normals', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D> SurfaceObject::m_normals
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject9m_normals', self._valueOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: Surface3DRenderer) -> None:
+    """
+    Writes Qt's data member 'Surface3DRenderer * SurfaceObject::m_renderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Surface3DRenderer
+    if not isinstance(value, (Surface3DRenderer, NoneType)):
+      raise TypeException('m_renderer', value, Surface3DRenderer, NoneType)
+    #  writes the data member Surface3DRenderer * SurfaceObject::m_renderer
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject10m_renderer', self._addressOf(value),
+    )
+
+  @m_minY.SET
+  def _setM_minY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float SurfaceObject::m_minY'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minY', value, int, float)
+    #  writes the data member float SurfaceObject::m_minY
+    self.uglySide.call('ritual_set_13SurfaceObject6m_minY', value)
+
+  @m_maxY.SET
+  def _setM_maxY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float SurfaceObject::m_maxY'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxY', value, int, float)
+    #  writes the data member float SurfaceObject::m_maxY
+    self.uglySide.call('ritual_set_13SurfaceObject6m_maxY', value)
+
+  @m_uvTextureBuffer.SET
+  def _setM_uvTextureBuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint SurfaceObject::m_uvTextureBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_uvTextureBuffer', value, int)
+    #  writes the data member GLuint SurfaceObject::m_uvTextureBuffer
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject17m_uvTextureBuffer', value,
+    )
+
+  @m_returnTextureBuffer.SET
+  def _setM_returnTextureBuffer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SurfaceObject::m_returnTextureBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_returnTextureBuffer', value, bool)
+    #  writes the data member bool SurfaceObject::m_returnTextureBuffer
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject21m_returnTextureBuffer', value,
+    )
+
+  @m_dataDimension.SET
+  def _setM_dataDimension(self, value: DataDimensions) -> None:
+    """
+    Writes Qt's data member 'SurfaceObject::DataDimensions
+    SurfaceObject::m_dataDimension'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, SurfaceObject.DataDimensions):
+      raise TypeException(
+          'm_dataDimension', value, SurfaceObject.DataDimensions)
+    #  writes the data member SurfaceObject::DataDimensions
+    #      SurfaceObject::m_dataDimension
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject15m_dataDimension', value.value,
+    )
+
+  @m_oldDataDimension.SET
+  def _setM_oldDataDimension(self, value: DataDimensions) -> None:
+    """
+    Writes Qt's data member 'SurfaceObject::DataDimensions
+    SurfaceObject::m_oldDataDimension'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, SurfaceObject.DataDimensions):
+      raise TypeException(
+          'm_oldDataDimension', value, SurfaceObject.DataDimensions)
+    #  writes the data member SurfaceObject::DataDimensions
+    #      SurfaceObject::m_oldDataDimension
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject18m_oldDataDimension', value.value,
+    )
+
+  @m_wireframeColor.SET
+  def _setM_wireframeColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor SurfaceObject::m_wireframeColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_wireframeColor', value, QColor)
+    #  writes the data member QColor SurfaceObject::m_wireframeColor
+    self.uglySide.call(
+        'ritual_set_13SurfaceObject16m_wireframeColor', self._valueOf(value),
+    )
+
   @overload(QColor)
   def setLineColor(self, color: QColor) -> None:
     """
@@ -244,6 +659,17 @@ class SurfaceObject(AbstractObjectHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SurfaceObject:
+    """
+    Gives a new SurfaceObject made by Qt's copy constructor: a C++
+    SurfaceObject of its own, which Python owns, holding what this one holds.
+    """
+    return SurfaceObject(self)
+
+  def __deepcopy__(self, memo: dict) -> SurfaceObject:
+    """As '__copy__': C++ copies a SurfaceObject whole."""
+    return SurfaceObject(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +695,26 @@ class SurfaceObject(AbstractObjectHelper):
     self._noteCreation(SurfaceObject, lambda: Rituals.call(
         'ritual_ZN13SurfaceObjectC1EP17Surface3DRenderer',
         self._addressOf(renderer),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SurfaceObject) -> None:
+    """
+    Notes what was given, for Qt's 'SurfaceObject::SurfaceObject(const
+    SurfaceObject &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/surfaceobject.html#SurfaceObject
+
+    Parameters
+    ----------
+
+    other : SurfaceObject
+      Passed on as a value: Qt reads the C++ SurfaceObject, which stays
+      Python's own.
+    """
+    #  SurfaceObject::SurfaceObject(const SurfaceObject &other)
+    self._noteCreation(SurfaceObject, lambda: Rituals.call(
+        'ritual_ZN13SurfaceObjectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -785,6 +1231,54 @@ class SurfaceObject(AbstractObjectHelper):
     from ..QtGui import QVector3D
     return QVector3D._cuteOwning(address)
 
+  @overload(QList[QVector3D], QList[QVector2D], QList[QVector3D], list)
+  def createBuffers(
+      self,
+      vertices: QList[QVector3D],
+      uvs: QList[QVector2D],
+      normals: QList[QVector3D],
+      indices: list,
+  ) -> None:
+    """
+    Calls Qt's 'void SurfaceObject::createBuffers(const QList<QVector3D>
+    &vertices, const QList<QVector2D> &uvs, const QList<QVector3D> &normals,
+    const GLint *indices)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/surfaceobject.html#createBuffers
+
+    Parameters
+    ----------
+
+    vertices : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    uvs : QList[QVector2D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    normals : QList[QVector3D]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    indices : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void SurfaceObject::createBuffers(const QList<QVector3D> &vertices,
+    #      const QList<QVector2D> &uvs, const QList<QVector3D> &normals,
+    #      const GLint *indices)
+    indices = (ctypes.c_int * len(indices))(*indices)
+    self.uglySide.call(
+        'ritual_ZN13SurfaceObject13createBuffersERK5QListI9QVector3DERKS0_I'
+        '9QVector2DES4_PKi',
+        self._valueOf(vertices), self._valueOf(uvs), self._valueOf(normals),
+        ctypes.addressof(indices),
+    )
+
   @staticmethod
   def checkDirections(*__, **_) -> Never:
     """
@@ -808,20 +1302,6 @@ class SurfaceObject(AbstractObjectHelper):
         "SurfaceObject::coarseUVs(const QSurfaceDataArray &dataArray, const "
         "QSurfaceDataArray &modelArray)': names 'QSurfaceDataArray', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def createBuffers(*__, **_) -> Never:
-    """
-    Qt's 'void SurfaceObject::createBuffers(const QList<QVector3D> &vertices,
-    const QList<QVector2D> &uvs, const QList<QVector3D> &normals, const GLint
-    *indices)': names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'SurfaceObject.createBuffers' has no cute function yet. Qt's 'void "
-        "SurfaceObject::createBuffers(const QList<QVector3D> &vertices, "
-        "const QList<QVector2D> &uvs, const QList<QVector3D> &normals, "
-        "const GLint *indices)': names 'GLint', which has no cute class yet."
-    )
 
   @staticmethod
   def getNormalizedVertex(*__, **_) -> Never:

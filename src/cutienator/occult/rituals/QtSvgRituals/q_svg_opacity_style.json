@@ -18,6 +18,15 @@
     "ritual_ZNK16QSvgOpacityStyle9isDefaultEv": ["bool", "address"],
     "ritual_take_QSvgOpacityStyle": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK16QSvgOpacityStyle4typeEv": ["unsigned char", "address"],
-    "ritual_own_ZNK16QSvgOpacityStyle9isDefaultEv": ["bool", "address"]
+    "ritual_own_ZNK16QSvgOpacityStyle9isDefaultEv": ["bool", "address"],
+    "ritual_ZN16QSvgOpacityStyleC1ERKS_": ["address", "address"],
+    "ritual_get_16QSvgOpacityStyle9m_opacity": ["double", "address"],
+    "ritual_set_16QSvgOpacityStyle9m_opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QSvgOpacityStyle12m_oldOpacity": ["double", "address"],
+    "ritual_set_16QSvgOpacityStyle12m_oldOpacity": [
+      "nothing", "address", "double"
+    ]
   }
 }

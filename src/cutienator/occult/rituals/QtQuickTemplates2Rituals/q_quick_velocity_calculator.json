@@ -15,6 +15,28 @@
     "ritual_ZNK24QQuickVelocityCalculator8velocityEv": [
       "address", "address"
     ],
-    "ritual_ZN24QQuickVelocityCalculatorD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQuickVelocityCalculatorD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQuickVelocityCalculatorC1Ev": ["address"],
+    "ritual_ZN24QQuickVelocityCalculatorC1ERKS_": ["address", "address"],
+    "ritual_get_24QQuickVelocityCalculator8m_point1": ["address", "address"],
+    "ritual_set_24QQuickVelocityCalculator8m_point1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickVelocityCalculator8m_point2": ["address", "address"],
+    "ritual_set_24QQuickVelocityCalculator8m_point2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickVelocityCalculator17m_point1Timestamp": [
+      "long long", "address"
+    ],
+    "ritual_set_24QQuickVelocityCalculator17m_point1Timestamp": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QQuickVelocityCalculator17m_point2Timestamp": [
+      "long long", "address"
+    ],
+    "ritual_set_24QQuickVelocityCalculator17m_point2Timestamp": [
+      "nothing", "address", "long long"
+    ]
   }
 }

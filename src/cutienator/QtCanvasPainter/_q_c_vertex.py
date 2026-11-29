@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QCVertex(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,9 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCVertex yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QCVertex yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QCVertex that Python can read are
+  attributes, 4 in all: 'x', 'y', 'u', 'v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +80,15 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCVertex, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
+  u = Field()
+  v = Field()
 
   #  Virtual Variables
 
@@ -79,9 +96,85 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'float QCVertex::x'.
+    """
+    #  reads the data member float QCVertex::x
+    return self.uglySide.call('ritual_get_8QCVertex1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'float QCVertex::y'.
+    """
+    #  reads the data member float QCVertex::y
+    return self.uglySide.call('ritual_get_8QCVertex1y')
+
+  @u.GET
+  def _getU(self) -> float:
+    """
+    Reads Qt's data member 'float QCVertex::u'.
+    """
+    #  reads the data member float QCVertex::u
+    return self.uglySide.call('ritual_get_8QCVertex1u')
+
+  @v.GET
+  def _getV(self) -> float:
+    """
+    Reads Qt's data member 'float QCVertex::v'.
+    """
+    #  reads the data member float QCVertex::v
+    return self.uglySide.call('ritual_get_8QCVertex1v')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCVertex::x'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member float QCVertex::x
+    self.uglySide.call('ritual_set_8QCVertex1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCVertex::y'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member float QCVertex::y
+    self.uglySide.call('ritual_set_8QCVertex1y', value)
+
+  @u.SET
+  def _setU(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCVertex::u'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('u', value, int, float)
+    #  writes the data member float QCVertex::u
+    self.uglySide.call('ritual_set_8QCVertex1u', value)
+
+  @v.SET
+  def _setV(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCVertex::v'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('v', value, int, float)
+    #  writes the data member float QCVertex::v
+    self.uglySide.call('ritual_set_8QCVertex1v', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +184,53 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCVertex:
+    """
+    Gives a new QCVertex made by Qt's copy constructor: a C++ QCVertex of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QCVertex(self)
+
+  def __deepcopy__(self, memo: dict) -> QCVertex:
+    """As '__copy__': C++ copies a QCVertex whole."""
+    return QCVertex(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCVertex::QCVertex()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcvertex.html#QCVertex
+    """
+    #  QCVertex::QCVertex()
+    self._noteCreation(QCVertex, lambda: Rituals.call(
+        'ritual_ZN8QCVertexC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCVertex) -> None:
+    """
+    Notes what was given, for Qt's 'QCVertex::QCVertex(const QCVertex
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcvertex.html#QCVertex
+
+    Parameters
+    ----------
+
+    other : QCVertex
+      Passed on as a value: Qt reads the C++ QCVertex, which stays Python's
+      own.
+    """
+    #  QCVertex::QCVertex(const QCVertex &other)
+    self._noteCreation(QCVertex, lambda: Rituals.call(
+        'ritual_ZN8QCVertexC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,3 +251,16 @@ class QCVertex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QCVertex>': the list of QCVertex, which 'QList[QCVertex]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QCVertex.
+QList.createKind(
+    QCVertex, 'value',
+    make='ritual_list_make_QCVertex',
+    add='ritual_list_add_QCVertex',
+    size='ritual_list_size_QCVertex',
+    at='ritual_list_at_QCVertex',
+    drop='ritual_list_drop_QCVertex',
+)

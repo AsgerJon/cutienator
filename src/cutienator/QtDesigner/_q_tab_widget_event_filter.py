@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,12 @@ class QTabWidgetEventFilter(QObject):
   'eventFilterOf', 'addTabWidgetContextMenuActions', 'addContextMenuActions',
   'eventFilter', 'formWindow', 'removeCurrentPage', 'addPage',
   'addPageAfter', 'pageFromPosition', 'tabBar'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QTabWidgetEventFilter
+  that Python can read are attributes, 12 in all: 'm_tabWidget',
+  'm_pressPoint', 'm_dropIndicator', 'm_dragIndex', 'm_dragPage',
+  'm_dragLabel', 'm_dragIcon', 'm_mousePressed', 'm_actionDeletePage',
+  'm_actionInsertPage', 'm_actionInsertPageAfter', 'm_pagePromotionTaskMenu';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -257,12 +264,183 @@ class QTabWidgetEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTabWidgetEventFilter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tabWidget = Field()
+  m_pressPoint = Field()
+  m_dropIndicator = Field()
+  m_dragIndex = Field()
+  m_dragPage = Field()
+  m_dragLabel = Field()
+  m_dragIcon = Field()
+  m_mousePressed = Field()
+  m_actionDeletePage = Field()
+  m_actionInsertPage = Field()
+  m_actionInsertPageAfter = Field()
+  m_pagePromotionTaskMenu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tabWidget.GET
+  def _getM_tabWidget(self) -> Optional[QTabWidget]:
+    """
+    Reads Qt's data member 'QTabWidget * QTabWidgetEventFilter::m_tabWidget'.
+    """
+    #  reads the data member QTabWidget * QTabWidgetEventFilter::m_tabWidget
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter11m_tabWidget',
+    )
+    from ..QtWidgets import QTabWidget
+    return QTabWidget._cuteAt(address)
+
+  @m_pressPoint.GET
+  def _getM_pressPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QTabWidgetEventFilter::m_pressPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTabWidgetEventFilter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QTabWidgetEventFilter::m_pressPoint
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter12m_pressPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_dropIndicator.GET
+  def _getM_dropIndicator(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    QTabWidgetEventFilter::m_dropIndicator'.
+    """
+    #  reads the data member QWidget * QTabWidgetEventFilter::m_dropIndicator
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter15m_dropIndicator',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_dragIndex.GET
+  def _getM_dragIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTabWidgetEventFilter::m_dragIndex'.
+    """
+    #  reads the data member int QTabWidgetEventFilter::m_dragIndex
+    return self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter11m_dragIndex',
+    )
+
+  @m_dragPage.GET
+  def _getM_dragPage(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QTabWidgetEventFilter::m_dragPage'.
+    """
+    #  reads the data member QWidget * QTabWidgetEventFilter::m_dragPage
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter10m_dragPage',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_dragLabel.GET
+  def _getM_dragLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString QTabWidgetEventFilter::m_dragLabel'.
+    """
+    #  reads the data member QString QTabWidgetEventFilter::m_dragLabel
+    return self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter11m_dragLabel',
+    )
+
+  @m_dragIcon.GET
+  def _getM_dragIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QTabWidgetEventFilter::m_dragIcon' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTabWidgetEventFilter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QIcon QTabWidgetEventFilter::m_dragIcon
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter10m_dragIcon',
+    )
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @m_mousePressed.GET
+  def _getM_mousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTabWidgetEventFilter::m_mousePressed'.
+    """
+    #  reads the data member bool QTabWidgetEventFilter::m_mousePressed
+    return self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter14m_mousePressed',
+    )
+
+  @m_actionDeletePage.GET
+  def _getM_actionDeletePage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QTabWidgetEventFilter::m_actionDeletePage'.
+    """
+    #  reads the data member QAction *
+    #      QTabWidgetEventFilter::m_actionDeletePage
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter18m_actionDeletePage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionInsertPage.GET
+  def _getM_actionInsertPage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QTabWidgetEventFilter::m_actionInsertPage'.
+    """
+    #  reads the data member QAction *
+    #      QTabWidgetEventFilter::m_actionInsertPage
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter18m_actionInsertPage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionInsertPageAfter.GET
+  def _getM_actionInsertPageAfter(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QTabWidgetEventFilter::m_actionInsertPageAfter'.
+    """
+    #  reads the data member QAction *
+    #      QTabWidgetEventFilter::m_actionInsertPageAfter
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter23m_actionInsertPageAfter',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_pagePromotionTaskMenu.GET
+  def _getM_pagePromotionTaskMenu(
+      self,
+  ) -> Optional[qdesigner_internal.PromotionTaskMenu]:
+    """
+    Reads Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    QTabWidgetEventFilter::m_pagePromotionTaskMenu'.
+    """
+    #  reads the data member qdesigner_internal::PromotionTaskMenu *
+    #      QTabWidgetEventFilter::m_pagePromotionTaskMenu
+    address = self.uglySide.call(
+        'ritual_get_21QTabWidgetEventFilter23m_pagePromotionTaskMenu',
+    )
+    return qdesigner_internal.PromotionTaskMenu._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -360,6 +538,195 @@ class QTabWidgetEventFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tabWidget.SET
+  def _setM_tabWidget(self, value: QTabWidget) -> None:
+    """
+    Writes Qt's data member 'QTabWidget *
+    QTabWidgetEventFilter::m_tabWidget'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTabWidget
+    if not isinstance(value, (QTabWidget, NoneType)):
+      raise TypeException('m_tabWidget', value, QTabWidget, NoneType)
+    #  writes the data member QTabWidget * QTabWidgetEventFilter::m_tabWidget
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter11m_tabWidget',
+        self._addressOf(value),
+    )
+
+  @m_pressPoint.SET
+  def _setM_pressPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QTabWidgetEventFilter::m_pressPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_pressPoint', value, QPoint)
+    #  writes the data member QPoint QTabWidgetEventFilter::m_pressPoint
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter12m_pressPoint',
+        self._valueOf(value),
+    )
+
+  @m_dropIndicator.SET
+  def _setM_dropIndicator(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    QTabWidgetEventFilter::m_dropIndicator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_dropIndicator', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      QTabWidgetEventFilter::m_dropIndicator
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter15m_dropIndicator',
+        self._addressOf(value),
+    )
+
+  @m_dragIndex.SET
+  def _setM_dragIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTabWidgetEventFilter::m_dragIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dragIndex', value, int)
+    #  writes the data member int QTabWidgetEventFilter::m_dragIndex
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter11m_dragIndex', value,
+    )
+
+  @m_dragPage.SET
+  def _setM_dragPage(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QTabWidgetEventFilter::m_dragPage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_dragPage', value, QWidget, NoneType)
+    #  writes the data member QWidget * QTabWidgetEventFilter::m_dragPage
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter10m_dragPage',
+        self._addressOf(value),
+    )
+
+  @m_dragLabel.SET
+  def _setM_dragLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTabWidgetEventFilter::m_dragLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_dragLabel', value, str)
+    #  writes the data member QString QTabWidgetEventFilter::m_dragLabel
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter11m_dragLabel', value,
+    )
+
+  @m_dragIcon.SET
+  def _setM_dragIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QTabWidgetEventFilter::m_dragIcon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('m_dragIcon', value, QIcon)
+    #  writes the data member QIcon QTabWidgetEventFilter::m_dragIcon
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter10m_dragIcon',
+        self._valueOf(value),
+    )
+
+  @m_mousePressed.SET
+  def _setM_mousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTabWidgetEventFilter::m_mousePressed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mousePressed', value, bool)
+    #  writes the data member bool QTabWidgetEventFilter::m_mousePressed
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter14m_mousePressed', value,
+    )
+
+  @m_actionDeletePage.SET
+  def _setM_actionDeletePage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QTabWidgetEventFilter::m_actionDeletePage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionDeletePage', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QTabWidgetEventFilter::m_actionDeletePage
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter18m_actionDeletePage',
+        self._addressOf(value),
+    )
+
+  @m_actionInsertPage.SET
+  def _setM_actionInsertPage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QTabWidgetEventFilter::m_actionInsertPage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionInsertPage', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QTabWidgetEventFilter::m_actionInsertPage
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter18m_actionInsertPage',
+        self._addressOf(value),
+    )
+
+  @m_actionInsertPageAfter.SET
+  def _setM_actionInsertPageAfter(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QTabWidgetEventFilter::m_actionInsertPageAfter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException(
+          'm_actionInsertPageAfter', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QTabWidgetEventFilter::m_actionInsertPageAfter
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter23m_actionInsertPageAfter',
+        self._addressOf(value),
+    )
+
+  @m_pagePromotionTaskMenu.SET
+  def _setM_pagePromotionTaskMenu(
+      self,
+      value: qdesigner_internal.PromotionTaskMenu,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    QTabWidgetEventFilter::m_pagePromotionTaskMenu'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.PromotionTaskMenu, NoneType)):
+      raise TypeException(
+          'm_pagePromotionTaskMenu', value, qdesigner_internal.PromotionTaskMenu, NoneType)
+    #  writes the data member qdesigner_internal::PromotionTaskMenu *
+    #      QTabWidgetEventFilter::m_pagePromotionTaskMenu
+    self.uglySide.call(
+        'ritual_set_21QTabWidgetEventFilter23m_pagePromotionTaskMenu',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

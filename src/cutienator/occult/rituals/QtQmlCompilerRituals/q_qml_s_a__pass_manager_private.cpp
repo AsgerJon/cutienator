@@ -208,3 +208,41 @@ void ritual_drop_QQmlSA_PassManagerPrivate__QSet_QQmlSA_PropertyPass(
     QSet<QQmlSA::PropertyPass *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlJSImportVisitor *
+//      QQmlSA::PassManagerPrivate::m_visitor
+extern "C" Q_DECL_EXPORT
+QQmlJSImportVisitor *ritual_get_6QQmlSA18PassManagerPrivate9m_visitor(
+    QQmlSA::PassManagerPrivate *self) {
+  return self->m_visitor;
+}
+
+//  writes the data member QQmlJSImportVisitor *
+//      QQmlSA::PassManagerPrivate::m_visitor
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA18PassManagerPrivate9m_visitor(
+    QQmlSA::PassManagerPrivate *self,
+    QQmlJSImportVisitor *value) {
+  self->m_visitor = value;
+}
+
+//  reads the data member QQmlJSTypeResolver *
+//      QQmlSA::PassManagerPrivate::m_typeResolver
+extern "C" Q_DECL_EXPORT
+QQmlJSTypeResolver *ritual_get_6QQmlSA18PassManagerPrivate14m_typeResolver(
+    QQmlSA::PassManagerPrivate *self) {
+  return self->m_typeResolver;
+}
+
+//  writes the data member QQmlJSTypeResolver *
+//      QQmlSA::PassManagerPrivate::m_typeResolver
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA18PassManagerPrivate14m_typeResolver(
+    QQmlSA::PassManagerPrivate *self,
+    QQmlJSTypeResolver *value) {
+  self->m_typeResolver = value;
+}

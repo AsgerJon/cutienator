@@ -62,3 +62,38 @@ void ritual_ZN21QQuick3DLightmapBaker13BakingControlD1Ev(
     QQuick3DLightmapBaker::BakingControl *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DLightmapBaker::BakingControl::BakingControl()
+extern "C" Q_DECL_EXPORT
+QQuick3DLightmapBaker::BakingControl *ritual_ZN21QQuick3DLightmapBaker13BakingControlC1Ev() {
+  return new QQuick3DLightmapBaker::BakingControl();
+}
+
+//  QQuick3DLightmapBaker::BakingControl::BakingControl(const
+//      QQuick3DLightmapBaker::BakingControl &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DLightmapBaker::BakingControl *ritual_ZN21QQuick3DLightmapBaker13BakingControlC1ERKS0_(
+    const QQuick3DLightmapBaker::BakingControl *other) {
+  return new QQuick3DLightmapBaker::BakingControl(*other);
+}
+
+//  reads the data member bool
+//      QQuick3DLightmapBaker::BakingControl::cancelFlag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DLightmapBaker13BakingControl10cancelFlag(
+    QQuick3DLightmapBaker::BakingControl *self) {
+  return self->cancelFlag;
+}
+
+//  writes the data member bool
+//      QQuick3DLightmapBaker::BakingControl::cancelFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker13BakingControl10cancelFlag(
+    QQuick3DLightmapBaker::BakingControl *self,
+    bool value) {
+  self->cancelFlag = value;
+}

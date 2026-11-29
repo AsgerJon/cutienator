@@ -1299,3 +1299,159 @@ void ritual_drop_AreaRenderer__AreaRenderer_SeriesStyle(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))
+#include <QtCore/qlist.h>
+
+//  reads the data member QGraphsView * AreaRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+QGraphsView *ritual_get_12AreaRenderer7m_graph(AreaRenderer *self) {
+  return self->m_graph;
+}
+
+//  writes the data member QGraphsView * AreaRenderer::m_graph
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer7m_graph(
+    AreaRenderer *self,
+    QGraphsView *value) {
+  self->m_graph = value;
+}
+
+//  reads the data member qsizetype AreaRenderer::m_currentShapePathIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_12AreaRenderer23m_currentShapePathIndex(
+    AreaRenderer *self) {
+  return self->m_currentShapePathIndex;
+}
+
+//  writes the data member qsizetype AreaRenderer::m_currentShapePathIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer23m_currentShapePathIndex(
+    AreaRenderer *self,
+    qsizetype value) {
+  self->m_currentShapePathIndex = value;
+}
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  reads the data member PaintSnapshot AreaRenderer::m_areaPaintSnapshot
+extern "C" Q_DECL_EXPORT
+QList<AreaRenderer::AreaPaintData> *ritual_get_12AreaRenderer19m_areaPaintSnapshot(
+    AreaRenderer *self) {
+  return &self->m_areaPaintSnapshot;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+#if QT_CONFIG(graphs_2d_high_performance_backend)
+//  writes the data member PaintSnapshot AreaRenderer::m_areaPaintSnapshot
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer19m_areaPaintSnapshot(
+    AreaRenderer *self,
+    const QList<AreaRenderer::AreaPaintData> *value) {
+  self->m_areaPaintSnapshot = *value;
+}
+#endif  // QT_CONFIG(graphs_2d_high_performance_backend)
+
+//  reads the data member qreal AreaRenderer::m_maxVertical
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer13m_maxVertical(AreaRenderer *self) {
+  return self->m_maxVertical;
+}
+
+//  writes the data member qreal AreaRenderer::m_maxVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer13m_maxVertical(
+    AreaRenderer *self,
+    qreal value) {
+  self->m_maxVertical = value;
+}
+
+//  reads the data member qreal AreaRenderer::m_maxHorizontal
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer15m_maxHorizontal(AreaRenderer *self) {
+  return self->m_maxHorizontal;
+}
+
+//  writes the data member qreal AreaRenderer::m_maxHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer15m_maxHorizontal(
+    AreaRenderer *self,
+    qreal value) {
+  self->m_maxHorizontal = value;
+}
+
+//  reads the data member qreal AreaRenderer::m_verticalOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer16m_verticalOffset(AreaRenderer *self) {
+  return self->m_verticalOffset;
+}
+
+//  writes the data member qreal AreaRenderer::m_verticalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer16m_verticalOffset(
+    AreaRenderer *self,
+    qreal value) {
+  self->m_verticalOffset = value;
+}
+
+//  reads the data member qreal AreaRenderer::m_horizontalOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer18m_horizontalOffset(AreaRenderer *self) {
+  return self->m_horizontalOffset;
+}
+
+//  writes the data member qreal AreaRenderer::m_horizontalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer18m_horizontalOffset(
+    AreaRenderer *self,
+    qreal value) {
+  self->m_horizontalOffset = value;
+}
+
+//  reads the data member qreal AreaRenderer::m_areaWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer11m_areaWidth(AreaRenderer *self) {
+  return self->m_areaWidth;
+}
+
+//  writes the data member qreal AreaRenderer::m_areaWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer11m_areaWidth(
+    AreaRenderer *self,
+    qreal value) {
+  self->m_areaWidth = value;
+}
+
+//  reads the data member qreal AreaRenderer::m_areaHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12AreaRenderer12m_areaHeight(AreaRenderer *self) {
+  return self->m_areaHeight;
+}
+
+//  writes the data member qreal AreaRenderer::m_areaHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer12m_areaHeight(
+    AreaRenderer *self,
+    qreal value) {
+  self->m_areaHeight = value;
+}
+
+//  reads the data member QQuickTapHandler * AreaRenderer::m_tapHandler
+extern "C" Q_DECL_EXPORT
+QQuickTapHandler *ritual_get_12AreaRenderer12m_tapHandler(
+    AreaRenderer *self) {
+  return self->m_tapHandler;
+}
+
+//  writes the data member QQuickTapHandler * AreaRenderer::m_tapHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_12AreaRenderer12m_tapHandler(
+    AreaRenderer *self,
+    QQuickTapHandler *value) {
+  self->m_tapHandler = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area))

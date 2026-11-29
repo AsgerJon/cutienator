@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -43,8 +47,10 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHstsHeaderParser that has a ritual and that Python
   can call so far, 3 names in all: 'expirationDate', 'includeSubDomains',
-  'processDirective'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'processDirective'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QHstsHeaderParser that Python can read are
+  attributes, 7 in all: 'header', 'token', 'expiry', 'tokenPos',
+  'maxAgeFound', 'maxAge', 'subDomainsFound'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +61,7 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 2 Qt's library has no name for it, and
+  4 of the 10 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 leans on
   'QHstsHeaderParser.
 
@@ -98,12 +104,97 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHstsHeaderParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  header = Field()
+  token = Field()
+  expiry = Field()
+  tokenPos = Field()
+  maxAgeFound = Field()
+  maxAge = Field()
+  subDomainsFound = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @header.GET
+  def _getHeader(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHstsHeaderParser::header' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHstsHeaderParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QHstsHeaderParser::header
+    address = self.uglySide.call('ritual_get_17QHstsHeaderParser6header')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @token.GET
+  def _getToken(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHstsHeaderParser::token' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHstsHeaderParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QHstsHeaderParser::token
+    address = self.uglySide.call('ritual_get_17QHstsHeaderParser5token')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @expiry.GET
+  def _getExpiry(self) -> QDateTime:
+    """
+    Reads Qt's data member 'QDateTime QHstsHeaderParser::expiry' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHstsHeaderParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDateTime QHstsHeaderParser::expiry
+    address = self.uglySide.call('ritual_get_17QHstsHeaderParser6expiry')
+    from ..QtCore import QDateTime
+    return QDateTime._cuteInside(address, self)
+
+  @tokenPos.GET
+  def _getTokenPos(self) -> int:
+    """
+    Reads Qt's data member 'int QHstsHeaderParser::tokenPos'.
+    """
+    #  reads the data member int QHstsHeaderParser::tokenPos
+    return self.uglySide.call('ritual_get_17QHstsHeaderParser8tokenPos')
+
+  @maxAgeFound.GET
+  def _getMaxAgeFound(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHstsHeaderParser::maxAgeFound'.
+    """
+    #  reads the data member bool QHstsHeaderParser::maxAgeFound
+    return self.uglySide.call('ritual_get_17QHstsHeaderParser11maxAgeFound')
+
+  @maxAge.GET
+  def _getMaxAge(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QHstsHeaderParser::maxAge'.
+    """
+    #  reads the data member qint64 QHstsHeaderParser::maxAge
+    return self.uglySide.call('ritual_get_17QHstsHeaderParser6maxAge')
+
+  @subDomainsFound.GET
+  def _getSubDomainsFound(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHstsHeaderParser::subDomainsFound'.
+    """
+    #  reads the data member bool QHstsHeaderParser::subDomainsFound
+    return self.uglySide.call(
+        'ritual_get_17QHstsHeaderParser15subDomainsFound',
+    )
 
   def expirationDate(self) -> QDateTime:
     """
@@ -141,6 +232,94 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @header.SET
+  def _setHeader(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHstsHeaderParser::header'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('header', value, QByteArray)
+    #  writes the data member QByteArray QHstsHeaderParser::header
+    self.uglySide.call(
+        'ritual_set_17QHstsHeaderParser6header', self._valueOf(value),
+    )
+
+  @token.SET
+  def _setToken(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHstsHeaderParser::token'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('token', value, QByteArray)
+    #  writes the data member QByteArray QHstsHeaderParser::token
+    self.uglySide.call(
+        'ritual_set_17QHstsHeaderParser5token', self._valueOf(value),
+    )
+
+  @expiry.SET
+  def _setExpiry(self, value: QDateTime) -> None:
+    """
+    Writes Qt's data member 'QDateTime QHstsHeaderParser::expiry'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDateTime
+    if not isinstance(value, QDateTime):
+      raise TypeException('expiry', value, QDateTime)
+    #  writes the data member QDateTime QHstsHeaderParser::expiry
+    self.uglySide.call(
+        'ritual_set_17QHstsHeaderParser6expiry', self._valueOf(value),
+    )
+
+  @tokenPos.SET
+  def _setTokenPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHstsHeaderParser::tokenPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tokenPos', value, int)
+    #  writes the data member int QHstsHeaderParser::tokenPos
+    self.uglySide.call('ritual_set_17QHstsHeaderParser8tokenPos', value)
+
+  @maxAgeFound.SET
+  def _setMaxAgeFound(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHstsHeaderParser::maxAgeFound'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('maxAgeFound', value, bool)
+    #  writes the data member bool QHstsHeaderParser::maxAgeFound
+    self.uglySide.call('ritual_set_17QHstsHeaderParser11maxAgeFound', value)
+
+  @maxAge.SET
+  def _setMaxAge(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QHstsHeaderParser::maxAge'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxAge', value, int)
+    #  writes the data member qint64 QHstsHeaderParser::maxAge
+    self.uglySide.call('ritual_set_17QHstsHeaderParser6maxAge', value)
+
+  @subDomainsFound.SET
+  def _setSubDomainsFound(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHstsHeaderParser::subDomainsFound'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('subDomainsFound', value, bool)
+    #  writes the data member bool QHstsHeaderParser::subDomainsFound
+    self.uglySide.call(
+        'ritual_set_17QHstsHeaderParser15subDomainsFound', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,9 +328,57 @@ class QHstsHeaderParser(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHstsHeaderParser:
+    """
+    Gives a new QHstsHeaderParser made by Qt's copy constructor: a C++
+    QHstsHeaderParser of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHstsHeaderParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QHstsHeaderParser:
+    """As '__copy__': C++ copies a QHstsHeaderParser whole."""
+    return QHstsHeaderParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QHstsHeaderParser::QHstsHeaderParser()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhstsheaderparser.html#QHstsHeaderParser
+    """
+    #  QHstsHeaderParser::QHstsHeaderParser()
+    self._noteCreation(QHstsHeaderParser, lambda: Rituals.call(
+        'ritual_ZN17QHstsHeaderParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHstsHeaderParser) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHstsHeaderParser::QHstsHeaderParser(const QHstsHeaderParser &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhstsheaderparser.html#QHstsHeaderParser
+
+    Parameters
+    ----------
+
+    other : QHstsHeaderParser
+      Passed on as a value: Qt reads the C++ QHstsHeaderParser, which stays
+      Python's own.
+    """
+    #  QHstsHeaderParser::QHstsHeaderParser(const QHstsHeaderParser &other)
+    self._noteCreation(QHstsHeaderParser, lambda: Rituals.call(
+        'ritual_ZN17QHstsHeaderParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

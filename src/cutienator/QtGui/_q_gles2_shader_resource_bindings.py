@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,6 +53,9 @@ class QGles2ShaderResourceBindings(QRhiShaderResourceBindings):
   Every function of Qt's QGles2ShaderResourceBindings that has a ritual and
   that Python can call so far, 3 names in all: 'destroy', 'create',
   'updateResources'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QGles2ShaderResourceBindings that Python can read
+  are attributes, 2 in all: 'hasDynamicOffset', 'generation'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +105,13 @@ class QGles2ShaderResourceBindings(QRhiShaderResourceBindings):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGles2ShaderResourceBindings, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  hasDynamicOffset = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -107,9 +119,59 @@ class QGles2ShaderResourceBindings(QRhiShaderResourceBindings):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hasDynamicOffset.GET
+  def _getHasDynamicOffset(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGles2ShaderResourceBindings::hasDynamicOffset'.
+    """
+    #  reads the data member bool
+    #      QGles2ShaderResourceBindings::hasDynamicOffset
+    return self.uglySide.call(
+        'ritual_get_28QGles2ShaderResourceBindings16hasDynamicOffset',
+    )
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QGles2ShaderResourceBindings::generation'.
+    """
+    #  reads the data member uint QGles2ShaderResourceBindings::generation
+    return self.uglySide.call(
+        'ritual_get_28QGles2ShaderResourceBindings10generation',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasDynamicOffset.SET
+  def _setHasDynamicOffset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGles2ShaderResourceBindings::hasDynamicOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasDynamicOffset', value, bool)
+    #  writes the data member bool
+    #      QGles2ShaderResourceBindings::hasDynamicOffset
+    self.uglySide.call(
+        'ritual_set_28QGles2ShaderResourceBindings16hasDynamicOffset', value,
+    )
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGles2ShaderResourceBindings::generation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QGles2ShaderResourceBindings::generation
+    self.uglySide.call(
+        'ritual_set_28QGles2ShaderResourceBindings10generation', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

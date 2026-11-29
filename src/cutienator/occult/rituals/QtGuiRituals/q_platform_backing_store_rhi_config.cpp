@@ -80,3 +80,60 @@ void ritual_ZN30QPlatformBackingStoreRhiConfigD1Ev(
     QPlatformBackingStoreRhiConfig *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformBackingStoreRhiConfig::QPlatformBackingStoreRhiConfig(const
+//      QPlatformBackingStoreRhiConfig &other)
+extern "C" Q_DECL_EXPORT
+QPlatformBackingStoreRhiConfig *ritual_ZN30QPlatformBackingStoreRhiConfigC1ERKS_(
+    const QPlatformBackingStoreRhiConfig *other) {
+  return new QPlatformBackingStoreRhiConfig(*other);
+}
+
+//  reads the data member bool QPlatformBackingStoreRhiConfig::m_enable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QPlatformBackingStoreRhiConfig8m_enable(
+    QPlatformBackingStoreRhiConfig *self) {
+  return self->m_enable;
+}
+
+//  writes the data member bool QPlatformBackingStoreRhiConfig::m_enable
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPlatformBackingStoreRhiConfig8m_enable(
+    QPlatformBackingStoreRhiConfig *self,
+    bool value) {
+  self->m_enable = value;
+}
+
+//  reads the data member Api QPlatformBackingStoreRhiConfig::m_api
+extern "C" Q_DECL_EXPORT
+QPlatformBackingStoreRhiConfig::Api ritual_get_30QPlatformBackingStoreRhiConfig5m_api(
+    QPlatformBackingStoreRhiConfig *self) {
+  return self->m_api;
+}
+
+//  writes the data member Api QPlatformBackingStoreRhiConfig::m_api
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPlatformBackingStoreRhiConfig5m_api(
+    QPlatformBackingStoreRhiConfig *self,
+    QPlatformBackingStoreRhiConfig::Api value) {
+  self->m_api = value;
+}
+
+//  reads the data member bool QPlatformBackingStoreRhiConfig::m_debugLayer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QPlatformBackingStoreRhiConfig12m_debugLayer(
+    QPlatformBackingStoreRhiConfig *self) {
+  return self->m_debugLayer;
+}
+
+//  writes the data member bool QPlatformBackingStoreRhiConfig::m_debugLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QPlatformBackingStoreRhiConfig12m_debugLayer(
+    QPlatformBackingStoreRhiConfig *self,
+    bool value) {
+  self->m_debugLayer = value;
+}

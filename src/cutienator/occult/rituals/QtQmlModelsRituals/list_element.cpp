@@ -379,3 +379,57 @@ void ritual_drop_ListElement__QList_int(QList<int> *self) {
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  ListElement::ListElement(const ListElement &other)
+extern "C" Q_DECL_EXPORT
+ListElement *ritual_ZN11ListElementC1ERKS_(const ListElement *other) {
+  return new ListElement(*other);
+}
+
+//  reads the data member ListElement * ListElement::next
+extern "C" Q_DECL_EXPORT
+ListElement *ritual_get_11ListElement4next(ListElement *self) {
+  return self->next;
+}
+
+//  writes the data member ListElement * ListElement::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_11ListElement4next(ListElement *self, ListElement *value) {
+  self->next = value;
+}
+
+//  reads the data member int ListElement::uid
+extern "C" Q_DECL_EXPORT
+int ritual_get_11ListElement3uid(ListElement *self) {
+  return self->uid;
+}
+
+//  writes the data member int ListElement::uid
+extern "C" Q_DECL_EXPORT
+void ritual_set_11ListElement3uid(ListElement *self, int value) {
+  self->uid = value;
+}
+
+//  reads the data member QObject * ListElement::m_objectCache
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_11ListElement13m_objectCache(ListElement *self) {
+  return self->m_objectCache;
+}
+
+//  writes the data member QObject * ListElement::m_objectCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_11ListElement13m_objectCache(
+    ListElement *self,
+    QObject *value) {
+  self->m_objectCache = value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

@@ -32,6 +32,82 @@
     ],
     "ritual_own_ZN23SurfaceItemModelHandler12resolveModelEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23SurfaceItemModelHandler7m_proxy": ["address", "address"],
+    "ritual_set_23SurfaceItemModelHandler7m_proxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SurfaceItemModelHandler12m_proxyArray": [
+      "address", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler12m_proxyArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SurfaceItemModelHandler10m_xPosRole": ["int", "address"],
+    "ritual_set_23SurfaceItemModelHandler10m_xPosRole": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23SurfaceItemModelHandler10m_yPosRole": ["int", "address"],
+    "ritual_set_23SurfaceItemModelHandler10m_yPosRole": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23SurfaceItemModelHandler10m_zPosRole": ["int", "address"],
+    "ritual_set_23SurfaceItemModelHandler10m_zPosRole": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23SurfaceItemModelHandler13m_xPosPattern": [
+      "address", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler13m_xPosPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SurfaceItemModelHandler13m_yPosPattern": [
+      "address", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler13m_yPosPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SurfaceItemModelHandler13m_zPosPattern": [
+      "address", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler13m_zPosPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23SurfaceItemModelHandler13m_xPosReplace": [
+      "text", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler13m_xPosReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23SurfaceItemModelHandler13m_yPosReplace": [
+      "text", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler13m_yPosReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23SurfaceItemModelHandler13m_zPosReplace": [
+      "text", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler13m_zPosReplace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23SurfaceItemModelHandler17m_haveXPosPattern": [
+      "bool", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler17m_haveXPosPattern": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23SurfaceItemModelHandler17m_haveYPosPattern": [
+      "bool", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler17m_haveYPosPattern": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23SurfaceItemModelHandler17m_haveZPosPattern": [
+      "bool", "address"
+    ],
+    "ritual_set_23SurfaceItemModelHandler17m_haveZPosPattern": [
+      "nothing", "address", "bool"
     ]
   }
 }

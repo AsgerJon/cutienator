@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -65,6 +67,11 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
   'customThemeNamesChanged', 'componentComplete', 'parseThemes',
   'reapplyStyle', 'executeFallbackStyle', 'syncFromQPalette',
   'effectivePalette'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQStyleKitStyle that Python can read are
+  attributes, 9 in all: 'm_completed', 'm_isUpdatingPalette',
+  'm_hasVariations', 'm_paletteProxy', 'm_effectivePalette', 'm_themeName',
+  'm_effectiveThemeName', 'm_availableThemeNames', 'm_customThemeNames'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -186,12 +193,128 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_completed = Field()
+  m_isUpdatingPalette = Field()
+  m_hasVariations = Field()
+  m_paletteProxy = Field()
+  m_effectivePalette = Field()
+  m_themeName = Field()
+  m_effectiveThemeName = Field()
+  m_availableThemeNames = Field()
+  m_customThemeNames = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_completed.GET
+  def _getM_completed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitStyle::m_completed'.
+    """
+    #  reads the data member bool QQStyleKitStyle::m_completed
+    return self.uglySide.call('ritual_get_15QQStyleKitStyle11m_completed')
+
+  @m_isUpdatingPalette.GET
+  def _getM_isUpdatingPalette(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitStyle::m_isUpdatingPalette'.
+    """
+    #  reads the data member bool QQStyleKitStyle::m_isUpdatingPalette
+    return self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle19m_isUpdatingPalette',
+    )
+
+  @m_hasVariations.GET
+  def _getM_hasVariations(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitStyle::m_hasVariations'.
+    """
+    #  reads the data member bool QQStyleKitStyle::m_hasVariations
+    return self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle15m_hasVariations',
+    )
+
+  @m_paletteProxy.GET
+  def _getM_paletteProxy(self) -> Optional[QQuickPalette]:
+    """
+    Reads Qt's data member 'QQuickPalette * QQStyleKitStyle::m_paletteProxy'.
+    """
+    #  reads the data member QQuickPalette * QQStyleKitStyle::m_paletteProxy
+    address = self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle14m_paletteProxy',
+    )
+    from ..QtQuick import QQuickPalette
+    return QQuickPalette._cuteAt(address)
+
+  @m_effectivePalette.GET
+  def _getM_effectivePalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QQStyleKitStyle::m_effectivePalette' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQStyleKitStyle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPalette QQStyleKitStyle::m_effectivePalette
+    address = self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle18m_effectivePalette',
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @m_themeName.GET
+  def _getM_themeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQStyleKitStyle::m_themeName'.
+    """
+    #  reads the data member QString QQStyleKitStyle::m_themeName
+    return self.uglySide.call('ritual_get_15QQStyleKitStyle11m_themeName')
+
+  @m_effectiveThemeName.GET
+  def _getM_effectiveThemeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQStyleKitStyle::m_effectiveThemeName'.
+    """
+    #  reads the data member QString QQStyleKitStyle::m_effectiveThemeName
+    return self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle20m_effectiveThemeName',
+    )
+
+  @m_availableThemeNames.GET
+  def _getM_availableThemeNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQStyleKitStyle::m_availableThemeNames' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQStyleKitStyle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQStyleKitStyle::m_availableThemeNames
+    address = self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle21m_availableThemeNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_customThemeNames.GET
+  def _getM_customThemeNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQStyleKitStyle::m_customThemeNames'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQStyleKitStyle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList QQStyleKitStyle::m_customThemeNames
+    address = self.uglySide.call(
+        'ritual_get_15QQStyleKitStyle18m_customThemeNames',
+    )
+    return QStringList._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -467,6 +590,133 @@ class QQStyleKitStyle(QQStyleKitStyleAndThemeBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_completed.SET
+  def _setM_completed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitStyle::m_completed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_completed', value, bool)
+    #  writes the data member bool QQStyleKitStyle::m_completed
+    self.uglySide.call('ritual_set_15QQStyleKitStyle11m_completed', value)
+
+  @m_isUpdatingPalette.SET
+  def _setM_isUpdatingPalette(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitStyle::m_isUpdatingPalette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isUpdatingPalette', value, bool)
+    #  writes the data member bool QQStyleKitStyle::m_isUpdatingPalette
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle19m_isUpdatingPalette', value,
+    )
+
+  @m_hasVariations.SET
+  def _setM_hasVariations(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitStyle::m_hasVariations'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasVariations', value, bool)
+    #  writes the data member bool QQStyleKitStyle::m_hasVariations
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle15m_hasVariations', value,
+    )
+
+  @m_paletteProxy.SET
+  def _setM_paletteProxy(self, value: QQuickPalette) -> None:
+    """
+    Writes Qt's data member 'QQuickPalette *
+    QQStyleKitStyle::m_paletteProxy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickPalette
+    if not isinstance(value, (QQuickPalette, NoneType)):
+      raise TypeException('m_paletteProxy', value, QQuickPalette, NoneType)
+    #  writes the data member QQuickPalette * QQStyleKitStyle::m_paletteProxy
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle14m_paletteProxy',
+        self._addressOf(value),
+    )
+
+  @m_effectivePalette.SET
+  def _setM_effectivePalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QQStyleKitStyle::m_effectivePalette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('m_effectivePalette', value, QPalette)
+    #  writes the data member QPalette QQStyleKitStyle::m_effectivePalette
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle18m_effectivePalette',
+        self._valueOf(value),
+    )
+
+  @m_themeName.SET
+  def _setM_themeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQStyleKitStyle::m_themeName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_themeName', value, str)
+    #  writes the data member QString QQStyleKitStyle::m_themeName
+    self.uglySide.call('ritual_set_15QQStyleKitStyle11m_themeName', value)
+
+  @m_effectiveThemeName.SET
+  def _setM_effectiveThemeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQStyleKitStyle::m_effectiveThemeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_effectiveThemeName', value, str)
+    #  writes the data member QString QQStyleKitStyle::m_effectiveThemeName
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle20m_effectiveThemeName', value,
+    )
+
+  @m_availableThemeNames.SET
+  def _setM_availableThemeNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQStyleKitStyle::m_availableThemeNames'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_availableThemeNames', value, QStringList)
+    #  writes the data member QStringList
+    #      QQStyleKitStyle::m_availableThemeNames
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle21m_availableThemeNames',
+        self._valueOf(value),
+    )
+
+  @m_customThemeNames.SET
+  def _setM_customThemeNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQStyleKitStyle::m_customThemeNames'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_customThemeNames', value, QStringList)
+    #  writes the data member QStringList QQStyleKitStyle::m_customThemeNames
+    self.uglySide.call(
+        'ritual_set_15QQStyleKitStyle18m_customThemeNames',
+        self._valueOf(value),
+    )
 
   @overload(THIS)
   @overload(NoneType)

@@ -13,3 +13,40 @@ void ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataD1Ev(
     Qt3DAnimation::QBlendedClipAnimatorData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QBlendedClipAnimatorData *ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1Ev() {
+  return new Qt3DAnimation::QBlendedClipAnimatorData();
+}
+
+//  Qt3DAnimation::QBlendedClipAnimatorData::QBlendedClipAnimatorData(const
+//      Qt3DAnimation::QBlendedClipAnimatorData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QBlendedClipAnimatorData *ritual_ZN13Qt3DAnimation24QBlendedClipAnimatorDataC1ERKS0_(
+    const Qt3DAnimation::QBlendedClipAnimatorData *other) {
+  return new Qt3DAnimation::QBlendedClipAnimatorData(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QBlendedClipAnimatorData::blendTreeRootId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation24QBlendedClipAnimatorData15blendTreeRootId(
+    Qt3DAnimation::QBlendedClipAnimatorData *self) {
+  return &self->blendTreeRootId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::QBlendedClipAnimatorData::blendTreeRootId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation24QBlendedClipAnimatorData15blendTreeRootId(
+    Qt3DAnimation::QBlendedClipAnimatorData *self,
+    const Qt3DCore::QNodeId *value) {
+  self->blendTreeRootId = *value;
+}

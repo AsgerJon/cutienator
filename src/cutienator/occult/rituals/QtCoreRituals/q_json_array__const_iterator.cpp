@@ -211,3 +211,14 @@ void ritual_ZN10QJsonArray14const_iteratorD1Ev(
     QJsonArray::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QJsonValueConstRef QJsonArray::const_iterator::item
+extern "C" Q_DECL_EXPORT
+QJsonValueConstRef *ritual_get_10QJsonArray14const_iterator4item(
+    QJsonArray::const_iterator *self) {
+  return &self->item;
+}

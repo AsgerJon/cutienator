@@ -25,3 +25,21 @@ void ritual_ZN8Qt3DCore16AlignedAllocatorD1Ev(
     Qt3DCore::AlignedAllocator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::AlignedAllocator::AlignedAllocator()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::AlignedAllocator *ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev() {
+  return new Qt3DCore::AlignedAllocator();
+}
+
+//  Qt3DCore::AlignedAllocator::AlignedAllocator(const
+//      Qt3DCore::AlignedAllocator &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::AlignedAllocator *ritual_ZN8Qt3DCore16AlignedAllocatorC1ERKS0_(
+    const Qt3DCore::AlignedAllocator *other) {
+  return new Qt3DCore::AlignedAllocator(*other);
+}

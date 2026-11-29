@@ -1092,3 +1092,141 @@ void ritual_own_ZN33QDeclarativeGeoMapCopyrightNotice17mouseReleaseEventEP11QMou
   static_cast<OwnQDeclarativeGeoMapCopyrightNotice *>(self)->OwnQDeclarativeGeoMapCopyrightNotice::mouseReleaseEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextDocument *
+//      QDeclarativeGeoMapCopyrightNotice::m_copyrightsHtml
+extern "C" Q_DECL_EXPORT
+QTextDocument *ritual_get_33QDeclarativeGeoMapCopyrightNotice16m_copyrightsHtml(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return self->m_copyrightsHtml;
+}
+
+//  writes the data member QTextDocument *
+//      QDeclarativeGeoMapCopyrightNotice::m_copyrightsHtml
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice16m_copyrightsHtml(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    QTextDocument *value) {
+  self->m_copyrightsHtml = value;
+}
+
+//  reads the data member QString QDeclarativeGeoMapCopyrightNotice::m_html
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QDeclarativeGeoMapCopyrightNotice6m_html(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return new QString(self->m_html);
+}
+
+//  writes the data member QString QDeclarativeGeoMapCopyrightNotice::m_html
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice6m_html(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    const QString *value) {
+  self->m_html = *value;
+}
+
+//  reads the data member QImage
+//      QDeclarativeGeoMapCopyrightNotice::m_copyrightsImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_33QDeclarativeGeoMapCopyrightNotice17m_copyrightsImage(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return &self->m_copyrightsImage;
+}
+
+//  writes the data member QImage
+//      QDeclarativeGeoMapCopyrightNotice::m_copyrightsImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice17m_copyrightsImage(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    const QImage *value) {
+  self->m_copyrightsImage = *value;
+}
+
+//  reads the data member QString
+//      QDeclarativeGeoMapCopyrightNotice::m_activeAnchor
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QDeclarativeGeoMapCopyrightNotice14m_activeAnchor(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return new QString(self->m_activeAnchor);
+}
+
+//  writes the data member QString
+//      QDeclarativeGeoMapCopyrightNotice::m_activeAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice14m_activeAnchor(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    const QString *value) {
+  self->m_activeAnchor = *value;
+}
+
+//  reads the data member bool
+//      QDeclarativeGeoMapCopyrightNotice::m_copyrightsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisible(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return self->m_copyrightsVisible;
+}
+
+//  writes the data member bool
+//      QDeclarativeGeoMapCopyrightNotice::m_copyrightsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice19m_copyrightsVisible(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    bool value) {
+  self->m_copyrightsVisible = value;
+}
+
+//  reads the data member QColor
+//      QDeclarativeGeoMapCopyrightNotice::m_backgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_33QDeclarativeGeoMapCopyrightNotice17m_backgroundColor(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return &self->m_backgroundColor;
+}
+
+//  writes the data member QColor
+//      QDeclarativeGeoMapCopyrightNotice::m_backgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice17m_backgroundColor(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    const QColor *value) {
+  self->m_backgroundColor = *value;
+}
+
+//  reads the data member QString
+//      QDeclarativeGeoMapCopyrightNotice::m_styleSheet
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QDeclarativeGeoMapCopyrightNotice12m_styleSheet(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return new QString(self->m_styleSheet);
+}
+
+//  writes the data member QString
+//      QDeclarativeGeoMapCopyrightNotice::m_styleSheet
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice12m_styleSheet(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    const QString *value) {
+  self->m_styleSheet = *value;
+}
+
+//  reads the data member bool
+//      QDeclarativeGeoMapCopyrightNotice::m_userDefinedStyleSheet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyleSheet(
+    QDeclarativeGeoMapCopyrightNotice *self) {
+  return self->m_userDefinedStyleSheet;
+}
+
+//  writes the data member bool
+//      QDeclarativeGeoMapCopyrightNotice::m_userDefinedStyleSheet
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QDeclarativeGeoMapCopyrightNotice23m_userDefinedStyleSheet(
+    QDeclarativeGeoMapCopyrightNotice *self,
+    bool value) {
+  self->m_userDefinedStyleSheet = value;
+}

@@ -293,6 +293,10 @@
     ],
     "ritual_drop_QQStyleKitControls__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_18QQStyleKitControls6m_data": ["address", "address"],
+    "ritual_set_18QQStyleKitControls6m_data": [
+      "nothing", "address", "address"
     ]
   }
 }

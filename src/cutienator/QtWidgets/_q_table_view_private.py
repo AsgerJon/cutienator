@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import Qt
+from ..QtCore import Qt, QList, QMetaObject
 from . import QAbstractItemViewPrivate, QSpanCollection, QStyleOptionViewItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -70,12 +72,21 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   'updateSpanInsertedColumns', 'updateSpanRemovedRows',
   'updateSpanRemovedColumns', 'sortIndicatorChanged'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QTableViewPrivate that Python can read are
+  attributes, 12 in all: 'showGrid', 'gridStyle', 'columnsToUpdate',
+  'rowsToUpdate', 'horizontalHeader', 'verticalHeader',
+  'cornerWidgetConnection', 'selectionmodelConnection', 'sortingEnabled',
+  'geometryRecursionBlock', 'visualCursor', 'spans'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const QTableView *QTableViewPrivate::q_func() const': takes in
     Python what 'QTableView *QTableViewPrivate::q_func()' takes.
+  - Qt's 'reads the data member QTableCornerButton *
+    QTableViewPrivate::cornerWidget': gives 'QTableCornerButton', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -135,12 +146,178 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTableViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  showGrid = Field()
+  gridStyle = Field()
+  columnsToUpdate = Field()
+  rowsToUpdate = Field()
+  horizontalHeader = Field()
+  verticalHeader = Field()
+  cornerWidgetConnection = Field()
+  selectionmodelConnection = Field()
+  sortingEnabled = Field()
+  geometryRecursionBlock = Field()
+  visualCursor = Field()
+  spans = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @showGrid.GET
+  def _getShowGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTableViewPrivate::showGrid'.
+    """
+    #  reads the data member bool QTableViewPrivate::showGrid
+    return self.uglySide.call('ritual_get_17QTableViewPrivate8showGrid')
+
+  @gridStyle.GET
+  def _getGridStyle(self) -> Qt.PenStyle:
+    """
+    Reads Qt's data member 'Qt::PenStyle QTableViewPrivate::gridStyle'.
+    """
+    #  reads the data member Qt::PenStyle QTableViewPrivate::gridStyle
+    return Qt.PenStyle(self.uglySide.call(
+        'ritual_get_17QTableViewPrivate9gridStyle',
+    ))
+
+  @columnsToUpdate.GET
+  def _getColumnsToUpdate(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QTableViewPrivate::columnsToUpdate' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTableViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QTableViewPrivate::columnsToUpdate
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate15columnsToUpdate',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @rowsToUpdate.GET
+  def _getRowsToUpdate(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QTableViewPrivate::rowsToUpdate' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTableViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QTableViewPrivate::rowsToUpdate
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate12rowsToUpdate',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @horizontalHeader.GET
+  def _getHorizontalHeader(self) -> Optional[QHeaderView]:
+    """
+    Reads Qt's data member 'QHeaderView *
+    QTableViewPrivate::horizontalHeader'.
+    """
+    #  reads the data member QHeaderView *
+    #      QTableViewPrivate::horizontalHeader
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate16horizontalHeader',
+    )
+    from . import QHeaderView
+    return QHeaderView._cuteAt(address)
+
+  @verticalHeader.GET
+  def _getVerticalHeader(self) -> Optional[QHeaderView]:
+    """
+    Reads Qt's data member 'QHeaderView * QTableViewPrivate::verticalHeader'.
+    """
+    #  reads the data member QHeaderView * QTableViewPrivate::verticalHeader
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate14verticalHeader',
+    )
+    from . import QHeaderView
+    return QHeaderView._cuteAt(address)
+
+  @cornerWidgetConnection.GET
+  def _getCornerWidgetConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTableViewPrivate::cornerWidgetConnection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTableViewPrivate::cornerWidgetConnection
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate22cornerWidgetConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @selectionmodelConnection.GET
+  def _getSelectionmodelConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTableViewPrivate::selectionmodelConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTableViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTableViewPrivate::selectionmodelConnection
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate24selectionmodelConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @sortingEnabled.GET
+  def _getSortingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTableViewPrivate::sortingEnabled'.
+    """
+    #  reads the data member bool QTableViewPrivate::sortingEnabled
+    return self.uglySide.call(
+        'ritual_get_17QTableViewPrivate14sortingEnabled',
+    )
+
+  @geometryRecursionBlock.GET
+  def _getGeometryRecursionBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTableViewPrivate::geometryRecursionBlock'.
+    """
+    #  reads the data member bool QTableViewPrivate::geometryRecursionBlock
+    return self.uglySide.call(
+        'ritual_get_17QTableViewPrivate22geometryRecursionBlock',
+    )
+
+  @visualCursor.GET
+  def _getVisualCursor(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QTableViewPrivate::visualCursor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTableViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QTableViewPrivate::visualCursor
+    address = self.uglySide.call(
+        'ritual_get_17QTableViewPrivate12visualCursor',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @spans.GET
+  def _getSpans(self) -> QSpanCollection:
+    """
+    Reads Qt's data member 'QSpanCollection QTableViewPrivate::spans' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTableViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSpanCollection QTableViewPrivate::spans
+    address = self.uglySide.call('ritual_get_17QTableViewPrivate5spans')
+    return QSpanCollection._cuteInside(address, self)
 
   @overload(QRect, QModelIndex, QModelIndex)
   def intersectedRect(
@@ -881,6 +1058,187 @@ class QTableViewPrivate(QAbstractItemViewPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @showGrid.SET
+  def _setShowGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTableViewPrivate::showGrid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showGrid', value, bool)
+    #  writes the data member bool QTableViewPrivate::showGrid
+    self.uglySide.call('ritual_set_17QTableViewPrivate8showGrid', value)
+
+  @gridStyle.SET
+  def _setGridStyle(self, value: Qt.PenStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenStyle QTableViewPrivate::gridStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenStyle):
+      raise TypeException('gridStyle', value, Qt.PenStyle)
+    #  writes the data member Qt::PenStyle QTableViewPrivate::gridStyle
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate9gridStyle', value.value,
+    )
+
+  @columnsToUpdate.SET
+  def _setColumnsToUpdate(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QTableViewPrivate::columnsToUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('columnsToUpdate', value, QList[int])
+    #  writes the data member QList<int> QTableViewPrivate::columnsToUpdate
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate15columnsToUpdate',
+        self._valueOf(value),
+    )
+
+  @rowsToUpdate.SET
+  def _setRowsToUpdate(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QTableViewPrivate::rowsToUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('rowsToUpdate', value, QList[int])
+    #  writes the data member QList<int> QTableViewPrivate::rowsToUpdate
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate12rowsToUpdate', self._valueOf(value),
+    )
+
+  @horizontalHeader.SET
+  def _setHorizontalHeader(self, value: QHeaderView) -> None:
+    """
+    Writes Qt's data member 'QHeaderView *
+    QTableViewPrivate::horizontalHeader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHeaderView
+    if not isinstance(value, (QHeaderView, NoneType)):
+      raise TypeException('horizontalHeader', value, QHeaderView, NoneType)
+    #  writes the data member QHeaderView *
+    #      QTableViewPrivate::horizontalHeader
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate16horizontalHeader',
+        self._addressOf(value),
+    )
+
+  @verticalHeader.SET
+  def _setVerticalHeader(self, value: QHeaderView) -> None:
+    """
+    Writes Qt's data member 'QHeaderView *
+    QTableViewPrivate::verticalHeader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHeaderView
+    if not isinstance(value, (QHeaderView, NoneType)):
+      raise TypeException('verticalHeader', value, QHeaderView, NoneType)
+    #  writes the data member QHeaderView * QTableViewPrivate::verticalHeader
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate14verticalHeader',
+        self._addressOf(value),
+    )
+
+  @cornerWidgetConnection.SET
+  def _setCornerWidgetConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTableViewPrivate::cornerWidgetConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'cornerWidgetConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTableViewPrivate::cornerWidgetConnection
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate22cornerWidgetConnection',
+        self._valueOf(value),
+    )
+
+  @selectionmodelConnection.SET
+  def _setSelectionmodelConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTableViewPrivate::selectionmodelConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'selectionmodelConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTableViewPrivate::selectionmodelConnection
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate24selectionmodelConnection',
+        self._valueOf(value),
+    )
+
+  @sortingEnabled.SET
+  def _setSortingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTableViewPrivate::sortingEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sortingEnabled', value, bool)
+    #  writes the data member bool QTableViewPrivate::sortingEnabled
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate14sortingEnabled', value,
+    )
+
+  @geometryRecursionBlock.SET
+  def _setGeometryRecursionBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTableViewPrivate::geometryRecursionBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('geometryRecursionBlock', value, bool)
+    #  writes the data member bool QTableViewPrivate::geometryRecursionBlock
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate22geometryRecursionBlock', value,
+    )
+
+  @visualCursor.SET
+  def _setVisualCursor(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QTableViewPrivate::visualCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('visualCursor', value, QPoint)
+    #  writes the data member QPoint QTableViewPrivate::visualCursor
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate12visualCursor', self._valueOf(value),
+    )
+
+  @spans.SET
+  def _setSpans(self, value: QSpanCollection) -> None:
+    """
+    Writes Qt's data member 'QSpanCollection QTableViewPrivate::spans'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSpanCollection):
+      raise TypeException('spans', value, QSpanCollection)
+    #  writes the data member QSpanCollection QTableViewPrivate::spans
+    self.uglySide.call(
+        'ritual_set_17QTableViewPrivate5spans', self._valueOf(value),
+    )
 
   @overload(int, int, int, int)
   def setSpan(

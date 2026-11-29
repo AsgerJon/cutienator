@@ -581,3 +581,47 @@ void ritual_list_drop_QQuickV4ParticleData(
     QList<QQuickV4ParticleData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickV4ParticleData::QQuickV4ParticleData(const QQuickV4ParticleData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickV4ParticleData *ritual_ZN20QQuickV4ParticleDataC1ERKS_(
+    const QQuickV4ParticleData *other) {
+  return new QQuickV4ParticleData(*other);
+}
+
+//  reads the data member QQuickParticleData * QQuickV4ParticleData::datum
+extern "C" Q_DECL_EXPORT
+QQuickParticleData *ritual_get_20QQuickV4ParticleData5datum(
+    QQuickV4ParticleData *self) {
+  return self->datum;
+}
+
+//  writes the data member QQuickParticleData * QQuickV4ParticleData::datum
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickV4ParticleData5datum(
+    QQuickV4ParticleData *self,
+    QQuickParticleData *value) {
+  self->datum = value;
+}
+
+//  reads the data member QQuickParticleSystem *
+//      QQuickV4ParticleData::particleSystem
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystem *ritual_get_20QQuickV4ParticleData14particleSystem(
+    QQuickV4ParticleData *self) {
+  return self->particleSystem;
+}
+
+//  writes the data member QQuickParticleSystem *
+//      QQuickV4ParticleData::particleSystem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickV4ParticleData14particleSystem(
+    QQuickV4ParticleData *self,
+    QQuickParticleSystem *value) {
+  self->particleSystem = value;
+}

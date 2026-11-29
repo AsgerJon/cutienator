@@ -106,3 +106,22 @@ QString *ritual_own_ZNK3QV48Compiler15ControlFlowLoop5labelEv(
     const QV4::Compiler::ControlFlowLoop *self) {
   return new QString(self->QV4::Compiler::ControlFlowLoop::label());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QV4::Compiler::ControlFlowLoop::loopLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV48Compiler15ControlFlowLoop9loopLabel(
+    QV4::Compiler::ControlFlowLoop *self) {
+  return new QString(self->loopLabel);
+}
+
+//  writes the data member QString QV4::Compiler::ControlFlowLoop::loopLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler15ControlFlowLoop9loopLabel(
+    QV4::Compiler::ControlFlowLoop *self,
+    const QString *value) {
+  self->loopLabel = *value;
+}

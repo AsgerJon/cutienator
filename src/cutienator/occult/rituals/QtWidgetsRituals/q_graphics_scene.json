@@ -348,6 +348,11 @@
     ],
     "ritual_own_ZN14QGraphicsScene18focusNextPrevChildEb": [
       "bool", "address", "bool"
-    ]
+    ],
+    "ritual_list_make_QGraphicsScene_ptr": ["address"],
+    "ritual_list_add_QGraphicsScene_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QGraphicsScene_ptr": ["long long", "address"],
+    "ritual_list_at_QGraphicsScene_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QGraphicsScene_ptr": ["nothing", "address"]
   }
 }

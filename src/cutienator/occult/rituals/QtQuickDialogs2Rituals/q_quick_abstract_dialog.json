@@ -150,6 +150,62 @@
     "ritual_own_ZNK20QQuickAbstractDialog10dialogCodeEv": ["int", "address"],
     "ritual_drop_QQuickAbstractDialog__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuickAbstractDialog8m_result": ["int", "address"],
+    "ritual_set_20QQuickAbstractDialog8m_result": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickAbstractDialog14m_parentWindow": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickAbstractDialog14m_parentWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickAbstractDialog7m_title": ["text", "address"],
+    "ritual_set_20QQuickAbstractDialog7m_title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQuickAbstractDialog7m_flags": ["int", "address"],
+    "ritual_set_20QQuickAbstractDialog7m_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickAbstractDialog10m_modality": ["int", "address"],
+    "ritual_set_20QQuickAbstractDialog10m_modality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickAbstractDialog6m_type": ["int", "address"],
+    "ritual_set_20QQuickAbstractDialog6m_type": ["nothing", "address", "int"],
+    "ritual_get_20QQuickAbstractDialog6m_data": ["address", "address"],
+    "ritual_set_20QQuickAbstractDialog6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickAbstractDialog11m_popupType": ["int", "address"],
+    "ritual_set_20QQuickAbstractDialog11m_popupType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickAbstractDialog18m_visibleRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickAbstractDialog18m_visibleRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickAbstractDialog9m_visible": ["bool", "address"],
+    "ritual_set_20QQuickAbstractDialog9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickAbstractDialog10m_complete": ["bool", "address"],
+    "ritual_set_20QQuickAbstractDialog10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickAbstractDialog27m_parentWindowExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickAbstractDialog27m_parentWindowExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickAbstractDialog11m_firstShow": ["bool", "address"],
+    "ritual_set_20QQuickAbstractDialog11m_firstShow": [
+      "nothing", "address", "bool"
     ]
   }
 }

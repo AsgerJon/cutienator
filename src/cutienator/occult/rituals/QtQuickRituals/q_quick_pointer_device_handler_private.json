@@ -19,6 +19,31 @@
     ],
     "ritual_take_QQuickPointerDeviceHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN33QQuickPointerDeviceHandlerPrivateC1Ev": ["address"],
+    "ritual_get_33QQuickPointerDeviceHandlerPrivate15acceptedDevices": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickPointerDeviceHandlerPrivate15acceptedDevices": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QQuickPointerDeviceHandlerPrivate20acceptedPointerTypes": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickPointerDeviceHandlerPrivate20acceptedPointerTypes": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QQuickPointerDeviceHandlerPrivate15acceptedButtons": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickPointerDeviceHandlerPrivate15acceptedButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QQuickPointerDeviceHandlerPrivate17acceptedModifiers": [
+      "int", "address"
+    ],
+    "ritual_set_33QQuickPointerDeviceHandlerPrivate17acceptedModifiers": [
+      "nothing", "address", "int"
     ]
   }
 }

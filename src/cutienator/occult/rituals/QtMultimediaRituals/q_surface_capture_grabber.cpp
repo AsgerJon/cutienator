@@ -405,3 +405,22 @@ void ritual_own_ZN22QSurfaceCaptureGrabber23finalizeGrabbingContextEv(
     QSurfaceCaptureGrabber *self) {
   static_cast<OwnQSurfaceCaptureGrabber *>(self)->OwnQSurfaceCaptureGrabber::finalizeGrabbingContext();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QSurfaceCaptureGrabber::m_rate
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QSurfaceCaptureGrabber6m_rate(
+    QSurfaceCaptureGrabber *self) {
+  return self->m_rate;
+}
+
+//  writes the data member qreal QSurfaceCaptureGrabber::m_rate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSurfaceCaptureGrabber6m_rate(
+    QSurfaceCaptureGrabber *self,
+    qreal value) {
+  self->m_rate = value;
+}

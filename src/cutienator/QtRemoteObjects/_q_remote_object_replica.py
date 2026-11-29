@@ -703,3 +703,16 @@ class QRemoteObjectReplica(QObject):
         "'QRemoteObjectReplica.setProperties' has no cute function yet. "
         "Qt's 'void QRemoteObjectReplica::setProperties(QVariantList "
         "&&a0)': takes a type Python has no way to hand over yet.")
+
+
+#  Qt's 'QList<QRemoteObjectReplica *>': the list of QRemoteObjectReplica,
+#  which 'QList[QRemoteObjectReplica]' gives. It is made here, so that there
+#  is one as soon as there can be a QRemoteObjectReplica.
+QList.createKind(
+    QRemoteObjectReplica, 'address',
+    make='ritual_list_make_QRemoteObjectReplica_ptr',
+    add='ritual_list_add_QRemoteObjectReplica_ptr',
+    size='ritual_list_size_QRemoteObjectReplica_ptr',
+    at='ritual_list_at_QRemoteObjectReplica_ptr',
+    drop='ritual_list_drop_QRemoteObjectReplica_ptr',
+)

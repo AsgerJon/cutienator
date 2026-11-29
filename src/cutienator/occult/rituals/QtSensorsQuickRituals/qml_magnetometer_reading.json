@@ -69,6 +69,10 @@
     ],
     "ritual_drop_QmlMagnetometerReading__QBindable_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_22QmlMagnetometerReading8m_sensor": ["address", "address"],
+    "ritual_set_22QmlMagnetometerReading8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

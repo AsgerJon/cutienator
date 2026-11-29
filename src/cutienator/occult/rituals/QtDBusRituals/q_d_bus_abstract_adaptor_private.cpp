@@ -96,3 +96,41 @@ void ritual_ZN27QDBusAbstractAdaptorPrivate20saveIntrospectionXmlEP20QDBusAbstra
 #endif  // !defined(QT_NO_DBUS)
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  reads the data member QString QDBusAbstractAdaptorPrivate::xml
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QDBusAbstractAdaptorPrivate3xml(
+    QDBusAbstractAdaptorPrivate *self) {
+  return new QString(self->xml);
+}
+
+//  writes the data member QString QDBusAbstractAdaptorPrivate::xml
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDBusAbstractAdaptorPrivate3xml(
+    QDBusAbstractAdaptorPrivate *self,
+    const QString *value) {
+  self->xml = *value;
+}
+
+//  reads the data member bool QDBusAbstractAdaptorPrivate::autoRelaySignals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QDBusAbstractAdaptorPrivate16autoRelaySignals(
+    QDBusAbstractAdaptorPrivate *self) {
+  return self->autoRelaySignals;
+}
+
+//  writes the data member bool QDBusAbstractAdaptorPrivate::autoRelaySignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDBusAbstractAdaptorPrivate16autoRelaySignals(
+    QDBusAbstractAdaptorPrivate *self,
+    bool value) {
+  self->autoRelaySignals = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

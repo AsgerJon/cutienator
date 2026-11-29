@@ -85,6 +85,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
     cute class yet.
+  - Qt's 'reads the data member QUrlPrivate * QUrl::d': gives 'QUrlPrivate',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -1321,6 +1323,17 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QUrl:
+    """
+    Gives a new QUrl made by Qt's copy constructor: a C++ QUrl of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QUrl(self)
+
+  def __deepcopy__(self, memo: dict) -> QUrl:
+    """As '__copy__': C++ copies a QUrl whole."""
+    return QUrl(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QUrl) -> bool:

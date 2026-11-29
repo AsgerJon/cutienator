@@ -42,3 +42,117 @@ void ritual_ZN20QModbusClientPrivate12QueueElementD1Ev(
     QModbusClientPrivate::QueueElement *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QModbusClientPrivate::QueueElement::QueueElement(const
+//      QModbusClientPrivate::QueueElement &other)
+extern "C" Q_DECL_EXPORT
+QModbusClientPrivate::QueueElement *ritual_ZN20QModbusClientPrivate12QueueElementC1ERKS0_(
+    const QModbusClientPrivate::QueueElement *other) {
+  return new QModbusClientPrivate::QueueElement(*other);
+}
+
+//  reads the data member QModbusRequest
+//      QModbusClientPrivate::QueueElement::requestPdu
+extern "C" Q_DECL_EXPORT
+QModbusRequest *ritual_get_20QModbusClientPrivate12QueueElement10requestPdu(
+    QModbusClientPrivate::QueueElement *self) {
+  return &self->requestPdu;
+}
+
+//  writes the data member QModbusRequest
+//      QModbusClientPrivate::QueueElement::requestPdu
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement10requestPdu(
+    QModbusClientPrivate::QueueElement *self,
+    const QModbusRequest *value) {
+  self->requestPdu = *value;
+}
+
+//  reads the data member QModbusDataUnit
+//      QModbusClientPrivate::QueueElement::unit
+extern "C" Q_DECL_EXPORT
+QModbusDataUnit *ritual_get_20QModbusClientPrivate12QueueElement4unit(
+    QModbusClientPrivate::QueueElement *self) {
+  return &self->unit;
+}
+
+//  writes the data member QModbusDataUnit
+//      QModbusClientPrivate::QueueElement::unit
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement4unit(
+    QModbusClientPrivate::QueueElement *self,
+    const QModbusDataUnit *value) {
+  self->unit = *value;
+}
+
+//  reads the data member int
+//      QModbusClientPrivate::QueueElement::numberOfRetries
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QModbusClientPrivate12QueueElement15numberOfRetries(
+    QModbusClientPrivate::QueueElement *self) {
+  return self->numberOfRetries;
+}
+
+//  writes the data member int
+//      QModbusClientPrivate::QueueElement::numberOfRetries
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement15numberOfRetries(
+    QModbusClientPrivate::QueueElement *self,
+    int value) {
+  self->numberOfRetries = value;
+}
+
+//  reads the data member QByteArray QModbusClientPrivate::QueueElement::adu
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QModbusClientPrivate12QueueElement3adu(
+    QModbusClientPrivate::QueueElement *self) {
+  return &self->adu;
+}
+
+//  writes the data member QByteArray QModbusClientPrivate::QueueElement::adu
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement3adu(
+    QModbusClientPrivate::QueueElement *self,
+    const QByteArray *value) {
+  self->adu = *value;
+}
+
+//  reads the data member qint64
+//      QModbusClientPrivate::QueueElement::bytesWritten
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_20QModbusClientPrivate12QueueElement12bytesWritten(
+    QModbusClientPrivate::QueueElement *self) {
+  return self->bytesWritten;
+}
+
+//  writes the data member qint64
+//      QModbusClientPrivate::QueueElement::bytesWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement12bytesWritten(
+    QModbusClientPrivate::QueueElement *self,
+    qint64 value) {
+  self->bytesWritten = value;
+}
+
+//  reads the data member qint32
+//      QModbusClientPrivate::QueueElement::m_timerId
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_20QModbusClientPrivate12QueueElement9m_timerId(
+    QModbusClientPrivate::QueueElement *self) {
+  return self->m_timerId;
+}
+
+//  writes the data member qint32
+//      QModbusClientPrivate::QueueElement::m_timerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QModbusClientPrivate12QueueElement9m_timerId(
+    QModbusClientPrivate::QueueElement *self,
+    qint32 value) {
+  self->m_timerId = value;
+}

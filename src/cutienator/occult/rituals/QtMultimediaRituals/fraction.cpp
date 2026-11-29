@@ -12,3 +12,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8FractionD1Ev(Fraction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Fraction::Fraction()
+extern "C" Q_DECL_EXPORT
+Fraction *ritual_ZN8FractionC1Ev() {
+  return new Fraction();
+}
+
+//  Fraction::Fraction(const Fraction &other)
+extern "C" Q_DECL_EXPORT
+Fraction *ritual_ZN8FractionC1ERKS_(const Fraction *other) {
+  return new Fraction(*other);
+}
+
+//  reads the data member int Fraction::numerator
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Fraction9numerator(Fraction *self) {
+  return self->numerator;
+}
+
+//  writes the data member int Fraction::numerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Fraction9numerator(Fraction *self, int value) {
+  self->numerator = value;
+}
+
+//  reads the data member int Fraction::denominator
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Fraction11denominator(Fraction *self) {
+  return self->denominator;
+}
+
+//  writes the data member int Fraction::denominator
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Fraction11denominator(Fraction *self, int value) {
+  self->denominator = value;
+}

@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QShader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,7 +45,10 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QOpenGLProgramBinaryCache that has a ritual and that
   Python can call so far, 4 names in all: 'load', 'save', 'cacheFileName',
-  'verifyHeader'. It can be made from Python, in 1 way; see '__init__'.
+  'verifyHeader'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QOpenGLProgramBinaryCache that Python can read are
+  attributes, 2 in all: 'm_cacheDir', 'm_cacheWritable'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,9 +91,8 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QOpenGLProgramBinaryCache::ProgramDesc that has a
-    ritual and that Python can call so far, 1 name in all: 'cacheKey'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    ritual and that Python can call so far, 1 name in all: 'cacheKey'. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -95,6 +101,11 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QOpenGLProgramBinaryCache::ProgramDesc by it, and has no other use for
       it.
+    - Qt's 'reads the data member QList<ShaderDesc>
+      QOpenGLProgramBinaryCache::ProgramDesc::shaders': a list of
+      'QOpenGLProgramBinaryCache::ShaderDesc': names
+      'QOpenGLProgramBinaryCache::ShaderDesc', which stands beside this class
+      inside 'QOpenGLProgramBinaryCache' and cannot be named from here.
 
     What to expect
     --------------
@@ -175,9 +186,63 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ProgramDesc:
+      """
+      Gives a new QOpenGLProgramBinaryCache::ProgramDesc made by Qt's copy
+      constructor: a C++ QOpenGLProgramBinaryCache::ProgramDesc of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QOpenGLProgramBinaryCache.ProgramDesc(self)
+
+    def __deepcopy__(self, memo: dict) -> ProgramDesc:
+      """As '__copy__': C++ copies a QOpenGLProgramBinaryCache::ProgramDesc whole."""
+      return QOpenGLProgramBinaryCache.ProgramDesc(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLProgramBinaryCache::ProgramDesc::ProgramDesc()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglprogrambinarycache-programdesc.html
+      """
+      #  QOpenGLProgramBinaryCache::ProgramDesc::ProgramDesc()
+      self._noteCreation(
+          QOpenGLProgramBinaryCache.ProgramDesc, lambda: Rituals.call(
+              'ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QOpenGLProgramBinaryCache.ProgramDesc) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLProgramBinaryCache::ProgramDesc::ProgramDesc(const
+      QOpenGLProgramBinaryCache::ProgramDesc &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglprogrambinarycache-programdesc.html
+
+      Parameters
+      ----------
+
+      other : QOpenGLProgramBinaryCache.ProgramDesc
+        Passed on as a value: Qt reads the C++
+        QOpenGLProgramBinaryCache::ProgramDesc, which stays Python's own.
+      """
+      #  QOpenGLProgramBinaryCache::ProgramDesc::ProgramDesc(const
+      #      QOpenGLProgramBinaryCache::ProgramDesc &other)
+      self._noteCreation(
+          QOpenGLProgramBinaryCache.ProgramDesc, lambda: Rituals.call(
+              'ritual_ZN25QOpenGLProgramBinaryCache11ProgramDescC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -214,7 +279,9 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QOpenGLProgramBinaryCache::ShaderDesc yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QOpenGLProgramBinaryCache::ShaderDesc that Python can read are
+    attributes, 2 in all: 'stage', 'source'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -276,6 +343,14 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QOpenGLProgramBinaryCache::ShaderDesc, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    stage = Field()
+    source = Field()
 
     #  Virtual Variables
 
@@ -283,9 +358,71 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @stage.GET
+    def _getStage(self) -> QShader.Stage:
+      """
+      Reads Qt's data member 'QShader::Stage
+      QOpenGLProgramBinaryCache::ShaderDesc::stage'.
+      """
+      #  reads the data member QShader::Stage
+      #      QOpenGLProgramBinaryCache::ShaderDesc::stage
+      return QShader.Stage(self.uglySide.call(
+          'ritual_get_25QOpenGLProgramBinaryCache10ShaderDesc5stage',
+      ))
+
+    @source.GET
+    def _getSource(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QOpenGLProgramBinaryCache::ShaderDesc::source' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QOpenGLProgramBinaryCache::ShaderDesc. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray
+      #      QOpenGLProgramBinaryCache::ShaderDesc::source
+      address = self.uglySide.call(
+          'ritual_get_25QOpenGLProgramBinaryCache10ShaderDesc6source',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stage.SET
+    def _setStage(self, value: QShader.Stage) -> None:
+      """
+      Writes Qt's data member 'QShader::Stage
+      QOpenGLProgramBinaryCache::ShaderDesc::stage'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QShader.Stage):
+        raise TypeException('stage', value, QShader.Stage)
+      #  writes the data member QShader::Stage
+      #      QOpenGLProgramBinaryCache::ShaderDesc::stage
+      self.uglySide.call(
+          'ritual_set_25QOpenGLProgramBinaryCache10ShaderDesc5stage',
+          value.value,
+      )
+
+    @source.SET
+    def _setSource(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QOpenGLProgramBinaryCache::ShaderDesc::source'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('source', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QOpenGLProgramBinaryCache::ShaderDesc::source
+      self.uglySide.call(
+          'ritual_set_25QOpenGLProgramBinaryCache10ShaderDesc6source',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,6 +431,18 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ShaderDesc:
+      """
+      Gives a new QOpenGLProgramBinaryCache::ShaderDesc made by Qt's copy
+      constructor: a C++ QOpenGLProgramBinaryCache::ShaderDesc of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QOpenGLProgramBinaryCache.ShaderDesc(self)
+
+    def __deepcopy__(self, memo: dict) -> ShaderDesc:
+      """As '__copy__': C++ copies a QOpenGLProgramBinaryCache::ShaderDesc whole."""
+      return QOpenGLProgramBinaryCache.ShaderDesc(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,6 +502,32 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
               stage.value, self._valueOf(source),
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QOpenGLProgramBinaryCache.ShaderDesc) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLProgramBinaryCache::ShaderDesc::ShaderDesc(const
+      QOpenGLProgramBinaryCache::ShaderDesc &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglprogrambinarycache-shaderdesc.html
+
+      Parameters
+      ----------
+
+      other : QOpenGLProgramBinaryCache.ShaderDesc
+        Passed on as a value: Qt reads the C++
+        QOpenGLProgramBinaryCache::ShaderDesc, which stays Python's own.
+      """
+      #  QOpenGLProgramBinaryCache::ShaderDesc::ShaderDesc(const
+      #      QOpenGLProgramBinaryCache::ShaderDesc &other)
+      self._noteCreation(
+          QOpenGLProgramBinaryCache.ShaderDesc, lambda: Rituals.call(
+              'ritual_ZN25QOpenGLProgramBinaryCache10ShaderDescC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -373,6 +548,19 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QOpenGLProgramBinaryCache::ShaderDesc>': the list of
+  #  QOpenGLProgramBinaryCache::ShaderDesc, which 'QList[ShaderDesc]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QOpenGLProgramBinaryCache::ShaderDesc.
+  QList.createKind(
+      ShaderDesc, 'value',
+      make='ritual_list_make_QOpenGLProgramBinaryCache__ShaderDesc',
+      add='ritual_list_add_QOpenGLProgramBinaryCache__ShaderDesc',
+      size='ritual_list_size_QOpenGLProgramBinaryCache__ShaderDesc',
+      at='ritual_list_at_QOpenGLProgramBinaryCache__ShaderDesc',
+      drop='ritual_list_drop_QOpenGLProgramBinaryCache__ShaderDesc',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,12 +578,39 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLProgramBinaryCache, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cacheDir = Field()
+  m_cacheWritable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheDir.GET
+  def _getM_cacheDir(self) -> str:
+    """
+    Reads Qt's data member 'QString QOpenGLProgramBinaryCache::m_cacheDir'.
+    """
+    #  reads the data member QString QOpenGLProgramBinaryCache::m_cacheDir
+    return self.uglySide.call(
+        'ritual_get_25QOpenGLProgramBinaryCache10m_cacheDir',
+    )
+
+  @m_cacheWritable.GET
+  def _getM_cacheWritable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGLProgramBinaryCache::m_cacheWritable'.
+    """
+    #  reads the data member bool QOpenGLProgramBinaryCache::m_cacheWritable
+    return self.uglySide.call(
+        'ritual_get_25QOpenGLProgramBinaryCache15m_cacheWritable',
+    )
 
   @overload(QByteArray)
   def cacheFileName(self, cacheKey: QByteArray) -> str:
@@ -453,6 +668,33 @@ class QOpenGLProgramBinaryCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheDir.SET
+  def _setM_cacheDir(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QOpenGLProgramBinaryCache::m_cacheDir'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_cacheDir', value, str)
+    #  writes the data member QString QOpenGLProgramBinaryCache::m_cacheDir
+    self.uglySide.call(
+        'ritual_set_25QOpenGLProgramBinaryCache10m_cacheDir', value,
+    )
+
+  @m_cacheWritable.SET
+  def _setM_cacheWritable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLProgramBinaryCache::m_cacheWritable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cacheWritable', value, bool)
+    #  writes the data member bool QOpenGLProgramBinaryCache::m_cacheWritable
+    self.uglySide.call(
+        'ritual_set_25QOpenGLProgramBinaryCache15m_cacheWritable', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

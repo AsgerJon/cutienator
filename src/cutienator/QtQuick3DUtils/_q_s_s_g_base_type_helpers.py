@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -39,7 +40,7 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGBaseTypeHelpers that has a ritual and that
   Python can call so far, 1 name in all: 'toString'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -179,6 +180,18 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGBaseTypeHelpers:
+    """
+    Gives a new QSSGBaseTypeHelpers made by Qt's copy constructor: a C++
+    QSSGBaseTypeHelpers of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGBaseTypeHelpers(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBaseTypeHelpers:
+    """As '__copy__': C++ copies a QSSGBaseTypeHelpers whole."""
+    return QSSGBaseTypeHelpers(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +209,29 @@ class QSSGBaseTypeHelpers(CuteMixin, metaclass=MetaCute):
     #  QSSGBaseTypeHelpers::QSSGBaseTypeHelpers()
     self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.call(
         'ritual_ZN19QSSGBaseTypeHelpersC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGBaseTypeHelpers) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGBaseTypeHelpers::QSSGBaseTypeHelpers(const QSSGBaseTypeHelpers
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbasetypehelpers.html#QSSGBaseTypeHelpers
+
+    Parameters
+    ----------
+
+    other : QSSGBaseTypeHelpers
+      Passed on as a value: Qt reads the C++ QSSGBaseTypeHelpers, which stays
+      Python's own.
+    """
+    #  QSSGBaseTypeHelpers::QSSGBaseTypeHelpers(const QSSGBaseTypeHelpers
+    #      &other)
+    self._noteCreation(QSSGBaseTypeHelpers, lambda: Rituals.call(
+        'ritual_ZN19QSSGBaseTypeHelpersC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

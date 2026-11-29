@@ -37,6 +37,19 @@
     ],
     "ritual_own_ZN13QQmlValueType15objectDestroyedEP7QObject": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13QQmlValueTypeC1ERKS_": ["address", "address"],
+    "ritual_get_13QQmlValueType10m_metaType": ["address", "address"],
+    "ritual_set_13QQmlValueType10m_metaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlValueType18m_staticMetaObject": ["address", "address"],
+    "ritual_set_13QQmlValueType18m_staticMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlValueType19m_dynamicMetaObject": ["address", "address"],
+    "ritual_set_13QQmlValueType19m_dynamicMetaObject": [
+      "nothing", "address", "address"
     ]
   }
 }

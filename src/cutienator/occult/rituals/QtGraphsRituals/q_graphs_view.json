@@ -284,6 +284,182 @@
     "ritual_own_ZN11QGraphsView12updatePolishEv": ["nothing", "address"],
     "ritual_drop_QGraphsView__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_11QGraphsView14m_axisRenderer": ["address", "address"],
+    "ritual_set_11QGraphsView14m_axisRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView14m_barsRenderer": ["address", "address"],
+    "ritual_set_11QGraphsView14m_barsRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView15m_pointRenderer": ["address", "address"],
+    "ritual_set_11QGraphsView15m_pointRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView13m_pieRenderer": ["address", "address"],
+    "ritual_set_11QGraphsView13m_pieRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView14m_areaRenderer": ["address", "address"],
+    "ritual_set_11QGraphsView14m_areaRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView16m_customRenderer": ["address", "address"],
+    "ritual_set_11QGraphsView16m_customRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView12m_seriesList": ["address", "address"],
+    "ritual_set_11QGraphsView12m_seriesList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView21m_backgroundRectangle": ["address", "address"],
+    "ritual_set_11QGraphsView21m_backgroundRectangle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView13m_painterItem": ["address", "address"],
+    "ritual_set_11QGraphsView13m_painterItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView7m_axisX": ["address", "address"],
+    "ritual_set_11QGraphsView7m_axisX": ["nothing", "address", "address"],
+    "ritual_get_11QGraphsView7m_axisY": ["address", "address"],
+    "ritual_set_11QGraphsView7m_axisY": ["nothing", "address", "address"],
+    "ritual_get_11QGraphsView13m_orientation": ["int", "address"],
+    "ritual_set_11QGraphsView13m_orientation": ["nothing", "address", "int"],
+    "ritual_get_11QGraphsView7m_theme": ["address", "address"],
+    "ritual_set_11QGraphsView7m_theme": ["nothing", "address", "address"],
+    "ritual_get_11QGraphsView14m_defaultTheme": ["address", "address"],
+    "ritual_set_11QGraphsView14m_defaultTheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView18m_graphSeriesCount": ["long long", "address"],
+    "ritual_set_11QGraphsView18m_graphSeriesCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_11QGraphsView14m_clipPlotArea": ["bool", "address"],
+    "ritual_set_11QGraphsView14m_clipPlotArea": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QGraphsView11m_marginTop": ["double", "address"],
+    "ritual_set_11QGraphsView11m_marginTop": ["nothing", "address", "double"],
+    "ritual_get_11QGraphsView14m_marginBottom": ["double", "address"],
+    "ritual_set_11QGraphsView14m_marginBottom": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView12m_marginLeft": ["double", "address"],
+    "ritual_set_11QGraphsView12m_marginLeft": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView13m_marginRight": ["double", "address"],
+    "ritual_set_11QGraphsView13m_marginRight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView10m_plotArea": ["address", "address"],
+    "ritual_set_11QGraphsView10m_plotArea": ["nothing", "address", "address"],
+    "ritual_get_11QGraphsView12m_x1AxisArea": ["address", "address"],
+    "ritual_set_11QGraphsView12m_x1AxisArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView12m_x2AxisArea": ["address", "address"],
+    "ritual_set_11QGraphsView12m_x2AxisArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView12m_y1AxisArea": ["address", "address"],
+    "ritual_set_11QGraphsView12m_y1AxisArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView12m_y2AxisArea": ["address", "address"],
+    "ritual_set_11QGraphsView12m_y2AxisArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView13m_y1AxisWidth": ["double", "address"],
+    "ritual_set_11QGraphsView13m_y1AxisWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView13m_y2AxisWidth": ["double", "address"],
+    "ritual_set_11QGraphsView13m_y2AxisWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView14m_x1AxisHeight": ["double", "address"],
+    "ritual_set_11QGraphsView14m_x1AxisHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView14m_x2AxisHeight": ["double", "address"],
+    "ritual_set_11QGraphsView14m_x2AxisHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView12m_hoverCount": ["int", "address"],
+    "ritual_set_11QGraphsView12m_hoverCount": ["nothing", "address", "int"],
+    "ritual_get_11QGraphsView16m_axisXSmoothing": ["double", "address"],
+    "ritual_set_11QGraphsView16m_axisXSmoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView16m_axisYSmoothing": ["double", "address"],
+    "ritual_set_11QGraphsView16m_axisYSmoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView15m_gridSmoothing": ["double", "address"],
+    "ritual_set_11QGraphsView15m_gridSmoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView17m_isShadowVisible": ["bool", "address"],
+    "ritual_set_11QGraphsView17m_isShadowVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QGraphsView13m_shadowColor": ["address", "address"],
+    "ritual_set_11QGraphsView13m_shadowColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView16m_shadowBarWidth": ["double", "address"],
+    "ritual_set_11QGraphsView16m_shadowBarWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView15m_shadowXOffset": ["double", "address"],
+    "ritual_set_11QGraphsView15m_shadowXOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView15m_shadowYOffset": ["double", "address"],
+    "ritual_set_11QGraphsView15m_shadowYOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView17m_shadowSmoothing": ["double", "address"],
+    "ritual_set_11QGraphsView17m_shadowSmoothing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView11m_zoomStyle": ["int", "address"],
+    "ritual_set_11QGraphsView11m_zoomStyle": ["nothing", "address", "int"],
+    "ritual_get_11QGraphsView10m_panStyle": ["int", "address"],
+    "ritual_set_11QGraphsView10m_panStyle": ["nothing", "address", "int"],
+    "ritual_get_11QGraphsView17m_zoomSensitivity": ["double", "address"],
+    "ritual_set_11QGraphsView17m_zoomSensitivity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QGraphsView17m_zoomAreaEnabled": ["bool", "address"],
+    "ritual_set_11QGraphsView17m_zoomAreaEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QGraphsView18m_zoomAreaDelegate": ["address", "address"],
+    "ritual_set_11QGraphsView18m_zoomAreaDelegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView14m_zoomAreaItem": ["address", "address"],
+    "ritual_set_11QGraphsView14m_zoomAreaItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView14m_pinchHandler": ["address", "address"],
+    "ritual_set_11QGraphsView14m_pinchHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QGraphsView13m_initialized": ["bool", "address"],
+    "ritual_set_11QGraphsView13m_initialized": ["nothing", "address", "bool"],
+    "ritual_get_11QGraphsView18m_useCanvasPainter": ["bool", "address"],
+    "ritual_set_11QGraphsView18m_useCanvasPainter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QGraphsView21m_dynamicLabelMargins": ["bool", "address"],
+    "ritual_set_11QGraphsView21m_dynamicLabelMargins": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -97,3 +97,325 @@ void ritual_ZN14QTabBarPrivate3Tab14startAnimationEPS_i(
 
 #endif  // QT_CONFIG(tabbar)
 #endif  // QT_CONFIG(tabbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(tabbar)
+#include <QtCore/qrect.h>
+#include <QtGui/qcolor.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QTabBarPrivate::Tab::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTabBarPrivate3Tab4text(QTabBarPrivate::Tab *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QTabBarPrivate::Tab::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab4text(
+    QTabBarPrivate::Tab *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+#if QT_CONFIG(tooltip)
+//  reads the data member QString QTabBarPrivate::Tab::toolTip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTabBarPrivate3Tab7toolTip(QTabBarPrivate::Tab *self) {
+  return new QString(self->toolTip);
+}
+#endif  // QT_CONFIG(tooltip)
+
+#if QT_CONFIG(tooltip)
+//  writes the data member QString QTabBarPrivate::Tab::toolTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab7toolTip(
+    QTabBarPrivate::Tab *self,
+    const QString *value) {
+  self->toolTip = *value;
+}
+#endif  // QT_CONFIG(tooltip)
+
+#if QT_CONFIG(whatsthis)
+//  reads the data member QString QTabBarPrivate::Tab::whatsThis
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTabBarPrivate3Tab9whatsThis(
+    QTabBarPrivate::Tab *self) {
+  return new QString(self->whatsThis);
+}
+#endif  // QT_CONFIG(whatsthis)
+
+#if QT_CONFIG(whatsthis)
+//  writes the data member QString QTabBarPrivate::Tab::whatsThis
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab9whatsThis(
+    QTabBarPrivate::Tab *self,
+    const QString *value) {
+  self->whatsThis = *value;
+}
+#endif  // QT_CONFIG(whatsthis)
+
+#if QT_CONFIG(accessibility)
+//  reads the data member QString QTabBarPrivate::Tab::accessibleName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTabBarPrivate3Tab14accessibleName(
+    QTabBarPrivate::Tab *self) {
+  return new QString(self->accessibleName);
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  writes the data member QString QTabBarPrivate::Tab::accessibleName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab14accessibleName(
+    QTabBarPrivate::Tab *self,
+    const QString *value) {
+  self->accessibleName = *value;
+}
+#endif  // QT_CONFIG(accessibility)
+
+//  reads the data member QIcon QTabBarPrivate::Tab::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_14QTabBarPrivate3Tab4icon(QTabBarPrivate::Tab *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QTabBarPrivate::Tab::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab4icon(
+    QTabBarPrivate::Tab *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QRect QTabBarPrivate::Tab::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QTabBarPrivate3Tab4rect(QTabBarPrivate::Tab *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QTabBarPrivate::Tab::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab4rect(
+    QTabBarPrivate::Tab *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member QRect QTabBarPrivate::Tab::minRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QTabBarPrivate3Tab7minRect(QTabBarPrivate::Tab *self) {
+  return &self->minRect;
+}
+
+//  writes the data member QRect QTabBarPrivate::Tab::minRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab7minRect(
+    QTabBarPrivate::Tab *self,
+    const QRect *value) {
+  self->minRect = *value;
+}
+
+//  reads the data member QRect QTabBarPrivate::Tab::maxRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QTabBarPrivate3Tab7maxRect(QTabBarPrivate::Tab *self) {
+  return &self->maxRect;
+}
+
+//  writes the data member QRect QTabBarPrivate::Tab::maxRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab7maxRect(
+    QTabBarPrivate::Tab *self,
+    const QRect *value) {
+  self->maxRect = *value;
+}
+
+//  reads the data member QColor QTabBarPrivate::Tab::textColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_14QTabBarPrivate3Tab9textColor(
+    QTabBarPrivate::Tab *self) {
+  return &self->textColor;
+}
+
+//  writes the data member QColor QTabBarPrivate::Tab::textColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab9textColor(
+    QTabBarPrivate::Tab *self,
+    const QColor *value) {
+  self->textColor = *value;
+}
+
+//  reads the data member QVariant QTabBarPrivate::Tab::data
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_14QTabBarPrivate3Tab4data(QTabBarPrivate::Tab *self) {
+  return &self->data;
+}
+
+//  writes the data member QVariant QTabBarPrivate::Tab::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab4data(
+    QTabBarPrivate::Tab *self,
+    const QVariant *value) {
+  self->data = *value;
+}
+
+//  reads the data member QWidget * QTabBarPrivate::Tab::leftWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QTabBarPrivate3Tab10leftWidget(
+    QTabBarPrivate::Tab *self) {
+  return self->leftWidget;
+}
+
+//  writes the data member QWidget * QTabBarPrivate::Tab::leftWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab10leftWidget(
+    QTabBarPrivate::Tab *self,
+    QWidget *value) {
+  self->leftWidget = value;
+}
+
+//  reads the data member QWidget * QTabBarPrivate::Tab::rightWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QTabBarPrivate3Tab11rightWidget(
+    QTabBarPrivate::Tab *self) {
+  return self->rightWidget;
+}
+
+//  writes the data member QWidget * QTabBarPrivate::Tab::rightWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab11rightWidget(
+    QTabBarPrivate::Tab *self,
+    QWidget *value) {
+  self->rightWidget = value;
+}
+
+//  reads the data member int QTabBarPrivate::Tab::shortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTabBarPrivate3Tab10shortcutId(QTabBarPrivate::Tab *self) {
+  return self->shortcutId;
+}
+
+//  writes the data member int QTabBarPrivate::Tab::shortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab10shortcutId(
+    QTabBarPrivate::Tab *self,
+    int value) {
+  self->shortcutId = value;
+}
+
+//  reads the data member int QTabBarPrivate::Tab::lastTab
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTabBarPrivate3Tab7lastTab(QTabBarPrivate::Tab *self) {
+  return self->lastTab;
+}
+
+//  writes the data member int QTabBarPrivate::Tab::lastTab
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab7lastTab(
+    QTabBarPrivate::Tab *self,
+    int value) {
+  self->lastTab = value;
+}
+
+//  reads the data member int QTabBarPrivate::Tab::dragOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTabBarPrivate3Tab10dragOffset(QTabBarPrivate::Tab *self) {
+  return self->dragOffset;
+}
+
+//  writes the data member int QTabBarPrivate::Tab::dragOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab10dragOffset(
+    QTabBarPrivate::Tab *self,
+    int value) {
+  self->dragOffset = value;
+}
+
+//  reads the data member uint QTabBarPrivate::Tab::enabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QTabBarPrivate3Tab7enabled(QTabBarPrivate::Tab *self) {
+  return self->enabled;
+}
+
+//  writes the data member uint QTabBarPrivate::Tab::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab7enabled(
+    QTabBarPrivate::Tab *self,
+    uint value) {
+  self->enabled = value;
+}
+
+//  reads the data member uint QTabBarPrivate::Tab::visible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QTabBarPrivate3Tab7visible(QTabBarPrivate::Tab *self) {
+  return self->visible;
+}
+
+//  writes the data member uint QTabBarPrivate::Tab::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab7visible(
+    QTabBarPrivate::Tab *self,
+    uint value) {
+  self->visible = value;
+}
+
+//  reads the data member uint QTabBarPrivate::Tab::measuringMinimum
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QTabBarPrivate3Tab16measuringMinimum(
+    QTabBarPrivate::Tab *self) {
+  return self->measuringMinimum;
+}
+
+//  writes the data member uint QTabBarPrivate::Tab::measuringMinimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab16measuringMinimum(
+    QTabBarPrivate::Tab *self,
+    uint value) {
+  self->measuringMinimum = value;
+}
+
+//  QList<QTabBarPrivate::Tab *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTabBarPrivate::Tab *> *ritual_list_make_QTabBarPrivate__Tab_ptr() {
+  return new QList<QTabBarPrivate::Tab *>();
+}
+
+//  void QList<QTabBarPrivate::Tab *>::append(const QTabBarPrivate::Tab *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTabBarPrivate__Tab_ptr(
+    QList<QTabBarPrivate::Tab *> *self,
+    QTabBarPrivate::Tab *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QTabBarPrivate::Tab *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTabBarPrivate__Tab_ptr(
+    const QList<QTabBarPrivate::Tab *> *self) {
+  return self->size();
+}
+
+//  const QTabBarPrivate::Tab * &QList<QTabBarPrivate::Tab *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QTabBarPrivate::Tab *ritual_list_at_QTabBarPrivate__Tab_ptr(
+    const QList<QTabBarPrivate::Tab *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QTabBarPrivate::Tab *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTabBarPrivate__Tab_ptr(
+    QList<QTabBarPrivate::Tab *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(tabbar)

@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QOpenGLTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,8 +49,17 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   'release', 'isBound', 'allocateStorage', 'allocateMutableStorage',
   'allocateImmutableStorage', 'setWrapMode', 'wrapMode', 'createTextureView',
   'evaluateMipLevels', 'maximumMipLevelCount', 'mipLevelSize',
-  'isUsingImmutableStorage'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isUsingImmutableStorage'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QOpenGLTexturePrivate that Python can
+  read are attributes, 31 in all: 'q_ptr', 'context', 'target',
+  'bindingTarget', 'textureId', 'format', 'formatClass',
+  'requestedMipLevels', 'mipLevels', 'layers', 'faces', 'samples',
+  'fixedSamplePositions', 'baseLevel', 'maxLevel', 'depthStencilMode',
+  'comparisonFunction', 'comparisonMode', 'minFilter', 'magFilter',
+  'maxAnisotropy', 'borderColor', 'minLevelOfDetail', 'maxLevelOfDetail',
+  'levelOfDetailBias', 'textureView', 'autoGenerateMipMaps',
+  'storageAllocated', 'texFuncs', 'functions', 'features'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +84,7 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 28 functions Qt declares: 2 leans on 'QOpenGLTextureHelper; 1
+  4 of the 29 functions Qt declares: 2 leans on 'QOpenGLTextureHelper; 1
   cannot be called and cannot be called through the meta-object and cannot be
   copied; 1 Qt's library has no name for it, and its code in Qt's source does
   not compile apart from its file.
@@ -142,12 +155,379 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLTexturePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  context = Field()
+  target = Field()
+  bindingTarget = Field()
+  textureId = Field()
+  format = Field()
+  formatClass = Field()
+  requestedMipLevels = Field()
+  mipLevels = Field()
+  layers = Field()
+  faces = Field()
+  samples = Field()
+  fixedSamplePositions = Field()
+  baseLevel = Field()
+  maxLevel = Field()
+  depthStencilMode = Field()
+  comparisonFunction = Field()
+  comparisonMode = Field()
+  minFilter = Field()
+  magFilter = Field()
+  maxAnisotropy = Field()
+  borderColor = Field()
+  minLevelOfDetail = Field()
+  maxLevelOfDetail = Field()
+  levelOfDetailBias = Field()
+  textureView = Field()
+  autoGenerateMipMaps = Field()
+  storageAllocated = Field()
+  texFuncs = Field()
+  functions = Field()
+  features = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QOpenGLTexture]:
+    """
+    Reads Qt's data member 'QOpenGLTexture * QOpenGLTexturePrivate::q_ptr'.
+    """
+    #  reads the data member QOpenGLTexture * QOpenGLTexturePrivate::q_ptr
+    address = self.uglySide.call('ritual_get_21QOpenGLTexturePrivate5q_ptr')
+    return QOpenGLTexture._cuteAt(address)
+
+  @context.GET
+  def _getContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext * QOpenGLTexturePrivate::context'.
+    """
+    #  reads the data member QOpenGLContext * QOpenGLTexturePrivate::context
+    address = self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate7context',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @target.GET
+  def _getTarget(self) -> QOpenGLTexture.Target:
+    """
+    Reads Qt's data member 'QOpenGLTexture::Target
+    QOpenGLTexturePrivate::target'.
+    """
+    #  reads the data member QOpenGLTexture::Target
+    #      QOpenGLTexturePrivate::target
+    return QOpenGLTexture.Target(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate6target',
+    ))
+
+  @bindingTarget.GET
+  def _getBindingTarget(self) -> QOpenGLTexture.BindingTarget:
+    """
+    Reads Qt's data member 'QOpenGLTexture::BindingTarget
+    QOpenGLTexturePrivate::bindingTarget'.
+    """
+    #  reads the data member QOpenGLTexture::BindingTarget
+    #      QOpenGLTexturePrivate::bindingTarget
+    return QOpenGLTexture.BindingTarget(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate13bindingTarget',
+    ))
+
+  @textureId.GET
+  def _getTextureId(self) -> int:
+    """
+    Reads Qt's data member 'GLuint QOpenGLTexturePrivate::textureId'.
+    """
+    #  reads the data member GLuint QOpenGLTexturePrivate::textureId
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate9textureId')
+
+  @format.GET
+  def _getFormat(self) -> QOpenGLTexture.TextureFormat:
+    """
+    Reads Qt's data member 'QOpenGLTexture::TextureFormat
+    QOpenGLTexturePrivate::format'.
+    """
+    #  reads the data member QOpenGLTexture::TextureFormat
+    #      QOpenGLTexturePrivate::format
+    return QOpenGLTexture.TextureFormat(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate6format',
+    ))
+
+  @formatClass.GET
+  def _getFormatClass(self) -> QOpenGLTexture.TextureFormatClass:
+    """
+    Reads Qt's data member 'QOpenGLTexture::TextureFormatClass
+    QOpenGLTexturePrivate::formatClass'.
+    """
+    #  reads the data member QOpenGLTexture::TextureFormatClass
+    #      QOpenGLTexturePrivate::formatClass
+    return QOpenGLTexture.TextureFormatClass(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate11formatClass',
+    ))
+
+  @requestedMipLevels.GET
+  def _getRequestedMipLevels(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::requestedMipLevels'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::requestedMipLevels
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate18requestedMipLevels',
+    )
+
+  @mipLevels.GET
+  def _getMipLevels(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::mipLevels'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::mipLevels
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate9mipLevels')
+
+  @layers.GET
+  def _getLayers(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::layers'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::layers
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate6layers')
+
+  @faces.GET
+  def _getFaces(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::faces'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::faces
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate5faces')
+
+  @samples.GET
+  def _getSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::samples'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::samples
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate7samples')
+
+  @fixedSamplePositions.GET
+  def _getFixedSamplePositions(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGLTexturePrivate::fixedSamplePositions'.
+    """
+    #  reads the data member bool QOpenGLTexturePrivate::fixedSamplePositions
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate20fixedSamplePositions',
+    )
+
+  @baseLevel.GET
+  def _getBaseLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::baseLevel'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::baseLevel
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate9baseLevel')
+
+  @maxLevel.GET
+  def _getMaxLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTexturePrivate::maxLevel'.
+    """
+    #  reads the data member int QOpenGLTexturePrivate::maxLevel
+    return self.uglySide.call('ritual_get_21QOpenGLTexturePrivate8maxLevel')
+
+  @depthStencilMode.GET
+  def _getDepthStencilMode(self) -> QOpenGLTexture.DepthStencilMode:
+    """
+    Reads Qt's data member 'QOpenGLTexture::DepthStencilMode
+    QOpenGLTexturePrivate::depthStencilMode'.
+    """
+    #  reads the data member QOpenGLTexture::DepthStencilMode
+    #      QOpenGLTexturePrivate::depthStencilMode
+    return QOpenGLTexture.DepthStencilMode(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate16depthStencilMode',
+    ))
+
+  @comparisonFunction.GET
+  def _getComparisonFunction(self) -> QOpenGLTexture.ComparisonFunction:
+    """
+    Reads Qt's data member 'QOpenGLTexture::ComparisonFunction
+    QOpenGLTexturePrivate::comparisonFunction'.
+    """
+    #  reads the data member QOpenGLTexture::ComparisonFunction
+    #      QOpenGLTexturePrivate::comparisonFunction
+    return QOpenGLTexture.ComparisonFunction(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate18comparisonFunction',
+    ))
+
+  @comparisonMode.GET
+  def _getComparisonMode(self) -> QOpenGLTexture.ComparisonMode:
+    """
+    Reads Qt's data member 'QOpenGLTexture::ComparisonMode
+    QOpenGLTexturePrivate::comparisonMode'.
+    """
+    #  reads the data member QOpenGLTexture::ComparisonMode
+    #      QOpenGLTexturePrivate::comparisonMode
+    return QOpenGLTexture.ComparisonMode(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate14comparisonMode',
+    ))
+
+  @minFilter.GET
+  def _getMinFilter(self) -> QOpenGLTexture.Filter:
+    """
+    Reads Qt's data member 'QOpenGLTexture::Filter
+    QOpenGLTexturePrivate::minFilter'.
+    """
+    #  reads the data member QOpenGLTexture::Filter
+    #      QOpenGLTexturePrivate::minFilter
+    return QOpenGLTexture.Filter(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate9minFilter',
+    ))
+
+  @magFilter.GET
+  def _getMagFilter(self) -> QOpenGLTexture.Filter:
+    """
+    Reads Qt's data member 'QOpenGLTexture::Filter
+    QOpenGLTexturePrivate::magFilter'.
+    """
+    #  reads the data member QOpenGLTexture::Filter
+    #      QOpenGLTexturePrivate::magFilter
+    return QOpenGLTexture.Filter(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate9magFilter',
+    ))
+
+  @maxAnisotropy.GET
+  def _getMaxAnisotropy(self) -> float:
+    """
+    Reads Qt's data member 'float QOpenGLTexturePrivate::maxAnisotropy'.
+    """
+    #  reads the data member float QOpenGLTexturePrivate::maxAnisotropy
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate13maxAnisotropy',
+    )
+
+  @borderColor.GET
+  def _getBorderColor(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QOpenGLTexturePrivate::borderColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLTexturePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantList QOpenGLTexturePrivate::borderColor
+    address = self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate11borderColor',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @minLevelOfDetail.GET
+  def _getMinLevelOfDetail(self) -> float:
+    """
+    Reads Qt's data member 'float QOpenGLTexturePrivate::minLevelOfDetail'.
+    """
+    #  reads the data member float QOpenGLTexturePrivate::minLevelOfDetail
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate16minLevelOfDetail',
+    )
+
+  @maxLevelOfDetail.GET
+  def _getMaxLevelOfDetail(self) -> float:
+    """
+    Reads Qt's data member 'float QOpenGLTexturePrivate::maxLevelOfDetail'.
+    """
+    #  reads the data member float QOpenGLTexturePrivate::maxLevelOfDetail
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate16maxLevelOfDetail',
+    )
+
+  @levelOfDetailBias.GET
+  def _getLevelOfDetailBias(self) -> float:
+    """
+    Reads Qt's data member 'float QOpenGLTexturePrivate::levelOfDetailBias'.
+    """
+    #  reads the data member float QOpenGLTexturePrivate::levelOfDetailBias
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate17levelOfDetailBias',
+    )
+
+  @textureView.GET
+  def _getTextureView(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGLTexturePrivate::textureView'.
+    """
+    #  reads the data member bool QOpenGLTexturePrivate::textureView
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate11textureView',
+    )
+
+  @autoGenerateMipMaps.GET
+  def _getAutoGenerateMipMaps(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGLTexturePrivate::autoGenerateMipMaps'.
+    """
+    #  reads the data member bool QOpenGLTexturePrivate::autoGenerateMipMaps
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate19autoGenerateMipMaps',
+    )
+
+  @storageAllocated.GET
+  def _getStorageAllocated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGLTexturePrivate::storageAllocated'.
+    """
+    #  reads the data member bool QOpenGLTexturePrivate::storageAllocated
+    return self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate16storageAllocated',
+    )
+
+  @texFuncs.GET
+  def _getTexFuncs(self) -> Optional[QOpenGLTextureHelper]:
+    """
+    Reads Qt's data member 'QOpenGLTextureHelper *
+    QOpenGLTexturePrivate::texFuncs'.
+    """
+    #  reads the data member QOpenGLTextureHelper *
+    #      QOpenGLTexturePrivate::texFuncs
+    address = self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate8texFuncs',
+    )
+    from . import QOpenGLTextureHelper
+    return QOpenGLTextureHelper._cuteAt(address)
+
+  @functions.GET
+  def _getFunctions(self) -> Optional[QOpenGLFunctions]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions *
+    QOpenGLTexturePrivate::functions'.
+    """
+    #  reads the data member QOpenGLFunctions *
+    #      QOpenGLTexturePrivate::functions
+    address = self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate9functions',
+    )
+    from ..QtGui import QOpenGLFunctions
+    return QOpenGLFunctions._cuteAt(address)
+
+  @features.GET
+  def _getFeatures(self) -> QOpenGLTexture.Features:
+    """
+    Reads Qt's data member 'QOpenGLTexture::Features
+    QOpenGLTexturePrivate::features'.
+    """
+    #  reads the data member QOpenGLTexture::Features
+    #      QOpenGLTexturePrivate::features
+    return QOpenGLTexture.Features(self.uglySide.call(
+        'ritual_get_21QOpenGLTexturePrivate8features',
+    ))
 
   @overload()
   def isBound(self) -> bool:
@@ -316,6 +696,448 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QOpenGLTexture) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture * QOpenGLTexturePrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QOpenGLTexture, NoneType)):
+      raise TypeException('q_ptr', value, QOpenGLTexture, NoneType)
+    #  writes the data member QOpenGLTexture * QOpenGLTexturePrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate5q_ptr', self._addressOf(value),
+    )
+
+  @context.SET
+  def _setContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QOpenGLTexturePrivate::context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('context', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext * QOpenGLTexturePrivate::context
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate7context', self._addressOf(value),
+    )
+
+  @target.SET
+  def _setTarget(self, value: QOpenGLTexture.Target) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::Target
+    QOpenGLTexturePrivate::target'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.Target):
+      raise TypeException('target', value, QOpenGLTexture.Target)
+    #  writes the data member QOpenGLTexture::Target
+    #      QOpenGLTexturePrivate::target
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate6target', value.value,
+    )
+
+  @bindingTarget.SET
+  def _setBindingTarget(self, value: QOpenGLTexture.BindingTarget) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::BindingTarget
+    QOpenGLTexturePrivate::bindingTarget'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.BindingTarget):
+      raise TypeException(
+          'bindingTarget', value, QOpenGLTexture.BindingTarget)
+    #  writes the data member QOpenGLTexture::BindingTarget
+    #      QOpenGLTexturePrivate::bindingTarget
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate13bindingTarget', value.value,
+    )
+
+  @textureId.SET
+  def _setTextureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint QOpenGLTexturePrivate::textureId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('textureId', value, int)
+    #  writes the data member GLuint QOpenGLTexturePrivate::textureId
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate9textureId', value)
+
+  @format.SET
+  def _setFormat(self, value: QOpenGLTexture.TextureFormat) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::TextureFormat
+    QOpenGLTexturePrivate::format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.TextureFormat):
+      raise TypeException('format', value, QOpenGLTexture.TextureFormat)
+    #  writes the data member QOpenGLTexture::TextureFormat
+    #      QOpenGLTexturePrivate::format
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate6format', value.value,
+    )
+
+  @formatClass.SET
+  def _setFormatClass(
+      self,
+      value: QOpenGLTexture.TextureFormatClass,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::TextureFormatClass
+    QOpenGLTexturePrivate::formatClass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.TextureFormatClass):
+      raise TypeException(
+          'formatClass', value, QOpenGLTexture.TextureFormatClass)
+    #  writes the data member QOpenGLTexture::TextureFormatClass
+    #      QOpenGLTexturePrivate::formatClass
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate11formatClass', value.value,
+    )
+
+  @requestedMipLevels.SET
+  def _setRequestedMipLevels(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::requestedMipLevels'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('requestedMipLevels', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::requestedMipLevels
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate18requestedMipLevels', value,
+    )
+
+  @mipLevels.SET
+  def _setMipLevels(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::mipLevels'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mipLevels', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::mipLevels
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate9mipLevels', value)
+
+  @layers.SET
+  def _setLayers(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::layers'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('layers', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::layers
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate6layers', value)
+
+  @faces.SET
+  def _setFaces(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::faces'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('faces', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::faces
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate5faces', value)
+
+  @samples.SET
+  def _setSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::samples'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('samples', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::samples
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate7samples', value)
+
+  @fixedSamplePositions.SET
+  def _setFixedSamplePositions(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLTexturePrivate::fixedSamplePositions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fixedSamplePositions', value, bool)
+    #  writes the data member bool
+    #      QOpenGLTexturePrivate::fixedSamplePositions
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate20fixedSamplePositions', value,
+    )
+
+  @baseLevel.SET
+  def _setBaseLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::baseLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('baseLevel', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::baseLevel
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate9baseLevel', value)
+
+  @maxLevel.SET
+  def _setMaxLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTexturePrivate::maxLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxLevel', value, int)
+    #  writes the data member int QOpenGLTexturePrivate::maxLevel
+    self.uglySide.call('ritual_set_21QOpenGLTexturePrivate8maxLevel', value)
+
+  @depthStencilMode.SET
+  def _setDepthStencilMode(
+      self,
+      value: QOpenGLTexture.DepthStencilMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::DepthStencilMode
+    QOpenGLTexturePrivate::depthStencilMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.DepthStencilMode):
+      raise TypeException(
+          'depthStencilMode', value, QOpenGLTexture.DepthStencilMode)
+    #  writes the data member QOpenGLTexture::DepthStencilMode
+    #      QOpenGLTexturePrivate::depthStencilMode
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate16depthStencilMode', value.value,
+    )
+
+  @comparisonFunction.SET
+  def _setComparisonFunction(
+      self,
+      value: QOpenGLTexture.ComparisonFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::ComparisonFunction
+    QOpenGLTexturePrivate::comparisonFunction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.ComparisonFunction):
+      raise TypeException(
+          'comparisonFunction', value, QOpenGLTexture.ComparisonFunction)
+    #  writes the data member QOpenGLTexture::ComparisonFunction
+    #      QOpenGLTexturePrivate::comparisonFunction
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate18comparisonFunction',
+        value.value,
+    )
+
+  @comparisonMode.SET
+  def _setComparisonMode(self, value: QOpenGLTexture.ComparisonMode) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::ComparisonMode
+    QOpenGLTexturePrivate::comparisonMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.ComparisonMode):
+      raise TypeException(
+          'comparisonMode', value, QOpenGLTexture.ComparisonMode)
+    #  writes the data member QOpenGLTexture::ComparisonMode
+    #      QOpenGLTexturePrivate::comparisonMode
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate14comparisonMode', value.value,
+    )
+
+  @minFilter.SET
+  def _setMinFilter(self, value: QOpenGLTexture.Filter) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::Filter
+    QOpenGLTexturePrivate::minFilter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.Filter):
+      raise TypeException('minFilter', value, QOpenGLTexture.Filter)
+    #  writes the data member QOpenGLTexture::Filter
+    #      QOpenGLTexturePrivate::minFilter
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate9minFilter', value.value,
+    )
+
+  @magFilter.SET
+  def _setMagFilter(self, value: QOpenGLTexture.Filter) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::Filter
+    QOpenGLTexturePrivate::magFilter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.Filter):
+      raise TypeException('magFilter', value, QOpenGLTexture.Filter)
+    #  writes the data member QOpenGLTexture::Filter
+    #      QOpenGLTexturePrivate::magFilter
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate9magFilter', value.value,
+    )
+
+  @maxAnisotropy.SET
+  def _setMaxAnisotropy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QOpenGLTexturePrivate::maxAnisotropy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxAnisotropy', value, int, float)
+    #  writes the data member float QOpenGLTexturePrivate::maxAnisotropy
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate13maxAnisotropy', value,
+    )
+
+  @borderColor.SET
+  def _setBorderColor(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList
+    QOpenGLTexturePrivate::borderColor'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('borderColor', value, QList[QVariant])
+    #  writes the data member QVariantList QOpenGLTexturePrivate::borderColor
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate11borderColor',
+        self._valueOf(value),
+    )
+
+  @minLevelOfDetail.SET
+  def _setMinLevelOfDetail(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QOpenGLTexturePrivate::minLevelOfDetail'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minLevelOfDetail', value, int, float)
+    #  writes the data member float QOpenGLTexturePrivate::minLevelOfDetail
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate16minLevelOfDetail', value,
+    )
+
+  @maxLevelOfDetail.SET
+  def _setMaxLevelOfDetail(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QOpenGLTexturePrivate::maxLevelOfDetail'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxLevelOfDetail', value, int, float)
+    #  writes the data member float QOpenGLTexturePrivate::maxLevelOfDetail
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate16maxLevelOfDetail', value,
+    )
+
+  @levelOfDetailBias.SET
+  def _setLevelOfDetailBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QOpenGLTexturePrivate::levelOfDetailBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('levelOfDetailBias', value, int, float)
+    #  writes the data member float QOpenGLTexturePrivate::levelOfDetailBias
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate17levelOfDetailBias', value,
+    )
+
+  @textureView.SET
+  def _setTextureView(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpenGLTexturePrivate::textureView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('textureView', value, bool)
+    #  writes the data member bool QOpenGLTexturePrivate::textureView
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate11textureView', value,
+    )
+
+  @autoGenerateMipMaps.SET
+  def _setAutoGenerateMipMaps(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLTexturePrivate::autoGenerateMipMaps'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoGenerateMipMaps', value, bool)
+    #  writes the data member bool QOpenGLTexturePrivate::autoGenerateMipMaps
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate19autoGenerateMipMaps', value,
+    )
+
+  @storageAllocated.SET
+  def _setStorageAllocated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpenGLTexturePrivate::storageAllocated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('storageAllocated', value, bool)
+    #  writes the data member bool QOpenGLTexturePrivate::storageAllocated
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate16storageAllocated', value,
+    )
+
+  @texFuncs.SET
+  def _setTexFuncs(self, value: QOpenGLTextureHelper) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTextureHelper *
+    QOpenGLTexturePrivate::texFuncs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLTextureHelper
+    if not isinstance(value, (QOpenGLTextureHelper, NoneType)):
+      raise TypeException('texFuncs', value, QOpenGLTextureHelper, NoneType)
+    #  writes the data member QOpenGLTextureHelper *
+    #      QOpenGLTexturePrivate::texFuncs
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate8texFuncs',
+        self._addressOf(value),
+    )
+
+  @functions.SET
+  def _setFunctions(self, value: QOpenGLFunctions) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions *
+    QOpenGLTexturePrivate::functions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLFunctions
+    if not isinstance(value, (QOpenGLFunctions, NoneType)):
+      raise TypeException('functions', value, QOpenGLFunctions, NoneType)
+    #  writes the data member QOpenGLFunctions *
+    #      QOpenGLTexturePrivate::functions
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate9functions',
+        self._addressOf(value, 'QOpenGLFunctions'),
+    )
+
+  @features.SET
+  def _setFeatures(self, value: QOpenGLTexture.Features) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTexture::Features
+    QOpenGLTexturePrivate::features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTexture.Features):
+      raise TypeException('features', value, QOpenGLTexture.Features)
+    #  writes the data member QOpenGLTexture::Features
+    #      QOpenGLTexturePrivate::features
+    self.uglySide.call(
+        'ritual_set_21QOpenGLTexturePrivate8features', value.value,
+    )
+
   @overload(QOpenGLTexture.WrapMode)
   def setWrapMode(self, mode: QOpenGLTexture.WrapMode) -> None:
     """
@@ -377,6 +1199,18 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLTexturePrivate:
+    """
+    Gives a new QOpenGLTexturePrivate made by Qt's copy constructor: a C++
+    QOpenGLTexturePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpenGLTexturePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLTexturePrivate:
+    """As '__copy__': C++ copies a QOpenGLTexturePrivate whole."""
+    return QOpenGLTexturePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -411,6 +1245,29 @@ class QOpenGLTexturePrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLTexturePrivate, lambda: Rituals.call(
         'ritual_ZN21QOpenGLTexturePrivateC1EN14QOpenGLTexture6TargetEPS0_',
         textureTarget.value, self._addressOf(qq),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLTexturePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLTexturePrivate::QOpenGLTexturePrivate(const QOpenGLTexturePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltextureprivate.html#QOpenGLTexturePrivate
+
+    Parameters
+    ----------
+
+    other : QOpenGLTexturePrivate
+      Passed on as a value: Qt reads the C++ QOpenGLTexturePrivate, which
+      stays Python's own.
+    """
+    #  QOpenGLTexturePrivate::QOpenGLTexturePrivate(const
+    #      QOpenGLTexturePrivate &other)
+    self._noteCreation(QOpenGLTexturePrivate, lambda: Rituals.call(
+        'ritual_ZN21QOpenGLTexturePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

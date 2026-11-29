@@ -196,3 +196,229 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuickHandlerPoint(QList<QQuickHandlerPoint> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickHandlerPoint::QQuickHandlerPoint(const QQuickHandlerPoint &other)
+extern "C" Q_DECL_EXPORT
+QQuickHandlerPoint *ritual_ZN18QQuickHandlerPointC1ERKS_(
+    const QQuickHandlerPoint *other) {
+  return new QQuickHandlerPoint(*other);
+}
+
+//  reads the data member int QQuickHandlerPoint::m_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickHandlerPoint4m_id(QQuickHandlerPoint *self) {
+  return self->m_id;
+}
+
+//  writes the data member int QQuickHandlerPoint::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint4m_id(
+    QQuickHandlerPoint *self,
+    int value) {
+  self->m_id = value;
+}
+
+//  reads the data member const QPointingDevice *
+//      QQuickHandlerPoint::m_device
+extern "C" Q_DECL_EXPORT
+const QPointingDevice *ritual_get_18QQuickHandlerPoint8m_device(
+    QQuickHandlerPoint *self) {
+  return self->m_device;
+}
+
+//  writes the data member const QPointingDevice *
+//      QQuickHandlerPoint::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint8m_device(
+    QQuickHandlerPoint *self,
+    const QPointingDevice *value) {
+  self->m_device = value;
+}
+
+//  reads the data member QPointingDeviceUniqueId
+//      QQuickHandlerPoint::m_uniqueId
+extern "C" Q_DECL_EXPORT
+QPointingDeviceUniqueId *ritual_get_18QQuickHandlerPoint10m_uniqueId(
+    QQuickHandlerPoint *self) {
+  return &self->m_uniqueId;
+}
+
+//  writes the data member QPointingDeviceUniqueId
+//      QQuickHandlerPoint::m_uniqueId
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint10m_uniqueId(
+    QQuickHandlerPoint *self,
+    const QPointingDeviceUniqueId *value) {
+  self->m_uniqueId = *value;
+}
+
+//  reads the data member Qt::MouseButtons
+//      QQuickHandlerPoint::m_pressedButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickHandlerPoint16m_pressedButtons(
+    QQuickHandlerPoint *self) {
+  return static_cast<int>(self->m_pressedButtons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QQuickHandlerPoint::m_pressedButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint16m_pressedButtons(
+    QQuickHandlerPoint *self,
+    int value) {
+  self->m_pressedButtons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QQuickHandlerPoint::m_pressedModifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickHandlerPoint18m_pressedModifiers(
+    QQuickHandlerPoint *self) {
+  return static_cast<int>(self->m_pressedModifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QQuickHandlerPoint::m_pressedModifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint18m_pressedModifiers(
+    QQuickHandlerPoint *self,
+    int value) {
+  self->m_pressedModifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member QPointF QQuickHandlerPoint::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickHandlerPoint10m_position(
+    QQuickHandlerPoint *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QQuickHandlerPoint::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint10m_position(
+    QQuickHandlerPoint *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QPointF QQuickHandlerPoint::m_scenePosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickHandlerPoint15m_scenePosition(
+    QQuickHandlerPoint *self) {
+  return &self->m_scenePosition;
+}
+
+//  writes the data member QPointF QQuickHandlerPoint::m_scenePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint15m_scenePosition(
+    QQuickHandlerPoint *self,
+    const QPointF *value) {
+  self->m_scenePosition = *value;
+}
+
+//  reads the data member QPointF QQuickHandlerPoint::m_pressPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickHandlerPoint15m_pressPosition(
+    QQuickHandlerPoint *self) {
+  return &self->m_pressPosition;
+}
+
+//  writes the data member QPointF QQuickHandlerPoint::m_pressPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint15m_pressPosition(
+    QQuickHandlerPoint *self,
+    const QPointF *value) {
+  self->m_pressPosition = *value;
+}
+
+//  reads the data member QPointF QQuickHandlerPoint::m_scenePressPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickHandlerPoint20m_scenePressPosition(
+    QQuickHandlerPoint *self) {
+  return &self->m_scenePressPosition;
+}
+
+//  writes the data member QPointF QQuickHandlerPoint::m_scenePressPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint20m_scenePressPosition(
+    QQuickHandlerPoint *self,
+    const QPointF *value) {
+  self->m_scenePressPosition = *value;
+}
+
+//  reads the data member QPointF QQuickHandlerPoint::m_sceneGrabPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickHandlerPoint19m_sceneGrabPosition(
+    QQuickHandlerPoint *self) {
+  return &self->m_sceneGrabPosition;
+}
+
+//  writes the data member QPointF QQuickHandlerPoint::m_sceneGrabPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint19m_sceneGrabPosition(
+    QQuickHandlerPoint *self,
+    const QPointF *value) {
+  self->m_sceneGrabPosition = *value;
+}
+
+//  reads the data member QVector2D QQuickHandlerPoint::m_velocity
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_18QQuickHandlerPoint10m_velocity(
+    QQuickHandlerPoint *self) {
+  return &self->m_velocity;
+}
+
+//  writes the data member QVector2D QQuickHandlerPoint::m_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint10m_velocity(
+    QQuickHandlerPoint *self,
+    const QVector2D *value) {
+  self->m_velocity = *value;
+}
+
+//  reads the data member qreal QQuickHandlerPoint::m_rotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickHandlerPoint10m_rotation(QQuickHandlerPoint *self) {
+  return self->m_rotation;
+}
+
+//  writes the data member qreal QQuickHandlerPoint::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint10m_rotation(
+    QQuickHandlerPoint *self,
+    qreal value) {
+  self->m_rotation = value;
+}
+
+//  reads the data member qreal QQuickHandlerPoint::m_pressure
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickHandlerPoint10m_pressure(QQuickHandlerPoint *self) {
+  return self->m_pressure;
+}
+
+//  writes the data member qreal QQuickHandlerPoint::m_pressure
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint10m_pressure(
+    QQuickHandlerPoint *self,
+    qreal value) {
+  self->m_pressure = value;
+}
+
+//  reads the data member QSizeF QQuickHandlerPoint::m_ellipseDiameters
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_18QQuickHandlerPoint18m_ellipseDiameters(
+    QQuickHandlerPoint *self) {
+  return &self->m_ellipseDiameters;
+}
+
+//  writes the data member QSizeF QQuickHandlerPoint::m_ellipseDiameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHandlerPoint18m_ellipseDiameters(
+    QQuickHandlerPoint *self,
+    const QSizeF *value) {
+  self->m_ellipseDiameters = *value;
+}

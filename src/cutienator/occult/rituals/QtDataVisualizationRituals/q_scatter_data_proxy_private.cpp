@@ -650,3 +650,24 @@ void ritual_own_ZN24QScatterDataProxyPrivate9setSeriesEP17QAbstract3DSeries(
     QAbstract3DSeries *series) {
   self->QScatterDataProxyPrivate::setSeries(series);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QScatterDataArray *
+//      QScatterDataProxyPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+QScatterDataArray *ritual_get_24QScatterDataProxyPrivate11m_dataArray(
+    QScatterDataProxyPrivate *self) {
+  return self->m_dataArray;
+}
+
+//  writes the data member QScatterDataArray *
+//      QScatterDataProxyPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QScatterDataProxyPrivate11m_dataArray(
+    QScatterDataProxyPrivate *self,
+    QScatterDataArray *value) {
+  self->m_dataArray = value;
+}

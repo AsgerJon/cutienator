@@ -31,3 +31,72 @@ void ritual_ZN18QQuickStatePrivate14OperationGuardD1Ev(
     QQuickStatePrivate::OperationGuard *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickStatePrivate::OperationGuard::OperationGuard(const
+//      QQuickStatePrivate::OperationGuard &other)
+extern "C" Q_DECL_EXPORT
+QQuickStatePrivate::OperationGuard *ritual_ZN18QQuickStatePrivate14OperationGuardC1ERKS0_(
+    const QQuickStatePrivate::OperationGuard *other) {
+  return new QQuickStatePrivate::OperationGuard(*other);
+}
+
+//  reads the data member QList<OperationGuard> *
+//      QQuickStatePrivate::OperationGuard::list
+extern "C" Q_DECL_EXPORT
+QList<QQuickStatePrivate::OperationGuard> *ritual_get_18QQuickStatePrivate14OperationGuard4list(
+    QQuickStatePrivate::OperationGuard *self) {
+  return self->list;
+}
+
+//  writes the data member QList<OperationGuard> *
+//      QQuickStatePrivate::OperationGuard::list
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate14OperationGuard4list(
+    QQuickStatePrivate::OperationGuard *self,
+    QList<QQuickStatePrivate::OperationGuard> *value) {
+  self->list = value;
+}
+
+//  QList<QQuickStatePrivate::OperationGuard>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickStatePrivate::OperationGuard> *ritual_list_make_QQuickStatePrivate__OperationGuard() {
+  return new QList<QQuickStatePrivate::OperationGuard>();
+}
+
+//  void QList<QQuickStatePrivate::OperationGuard>::append(const
+//      QQuickStatePrivate::OperationGuard &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickStatePrivate__OperationGuard(
+    QList<QQuickStatePrivate::OperationGuard> *self,
+    const QQuickStatePrivate::OperationGuard *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickStatePrivate::OperationGuard>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickStatePrivate__OperationGuard(
+    const QList<QQuickStatePrivate::OperationGuard> *self) {
+  return self->size();
+}
+
+//  const QQuickStatePrivate::OperationGuard
+//      &QList<QQuickStatePrivate::OperationGuard>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickStatePrivate::OperationGuard *ritual_list_at_QQuickStatePrivate__OperationGuard(
+    const QList<QQuickStatePrivate::OperationGuard> *self,
+    long long index) {
+  return new QQuickStatePrivate::OperationGuard(self->at(index));
+}
+
+//  QList<QQuickStatePrivate::OperationGuard>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickStatePrivate__OperationGuard(
+    QList<QQuickStatePrivate::OperationGuard> *self) {
+  delete self;
+}

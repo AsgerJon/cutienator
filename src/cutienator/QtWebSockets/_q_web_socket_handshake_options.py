@@ -175,6 +175,18 @@ class QWebSocketHandshakeOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebSocketHandshakeOptions:
+    """
+    Gives a new QWebSocketHandshakeOptions made by Qt's copy constructor: a
+    C++ QWebSocketHandshakeOptions of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebSocketHandshakeOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebSocketHandshakeOptions:
+    """As '__copy__': C++ copies a QWebSocketHandshakeOptions whole."""
+    return QWebSocketHandshakeOptions(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QWebSocketHandshakeOptions) -> bool:
     """

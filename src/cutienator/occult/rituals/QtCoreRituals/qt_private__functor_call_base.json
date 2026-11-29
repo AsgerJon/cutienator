@@ -4,6 +4,8 @@
     "QtCore/qobjectdefs_impl.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QtPrivate15FunctorCallBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate15FunctorCallBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate15FunctorCallBaseC1Ev": ["address"],
+    "ritual_ZN9QtPrivate15FunctorCallBaseC1ERKS0_": ["address", "address"]
   }
 }

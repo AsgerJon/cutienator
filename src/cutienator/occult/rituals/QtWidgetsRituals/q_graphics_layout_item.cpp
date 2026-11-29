@@ -492,3 +492,52 @@ bool ritual_own_ZNK19QGraphicsLayoutItem7isEmptyEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qlist.h>
+
+//  QList<QGraphicsLayoutItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsLayoutItem *> *ritual_list_make_QGraphicsLayoutItem_ptr() {
+  return new QList<QGraphicsLayoutItem *>();
+}
+
+//  void QList<QGraphicsLayoutItem *>::append(const QGraphicsLayoutItem *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGraphicsLayoutItem_ptr(
+    QList<QGraphicsLayoutItem *> *self,
+    QGraphicsLayoutItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QGraphicsLayoutItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGraphicsLayoutItem_ptr(
+    const QList<QGraphicsLayoutItem *> *self) {
+  return self->size();
+}
+
+//  const QGraphicsLayoutItem * &QList<QGraphicsLayoutItem *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItem *ritual_list_at_QGraphicsLayoutItem_ptr(
+    const QList<QGraphicsLayoutItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QGraphicsLayoutItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGraphicsLayoutItem_ptr(
+    QList<QGraphicsLayoutItem *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

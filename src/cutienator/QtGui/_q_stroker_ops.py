@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
+from . import QPainterPath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -45,7 +50,9 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   'clipRect', 'setClipRect', 'setCurveThresholdFromTransform',
   'setCurveThreshold', 'curveThreshold', 'emitMoveTo', 'emitLineTo',
   'emitCubicTo', 'processCurrentSubpath'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QStrokerOps that Python can
+  read are attributes, 3 in all: 'm_clip_rect', 'm_curveThreshold',
+  'm_dashThreshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +69,19 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     no cute class yet.
   - Qt's 'void QStrokerOps::strokePath(const QPainterPath &path, void *data,
     const QTransform &matrix)': names 'void', which has no cute class yet.
-  - Qt's 'void QStrokerOps::strokePolygon(const QPointF *points, int
-    pointCount, bool implicit_close, void *data, const QTransform &matrix)':
-    names 'void', which has no cute class yet.
+  - Qt's 'void QStrokerOps::strokePolygon(const QList<QPointF> &points, bool
+    implicit_close, void *data, const QTransform &matrix)': names 'void',
+    which has no cute class yet.
   - Qt's 'void QStrokerOps::strokeEllipse(const QRectF &ellipse, void *data,
     const QTransform &matrix)': names 'void', which has no cute class yet.
+  - Qt's 'reads the data member void * QStrokerOps::m_customData': gives
+    'void', which has no cute class yet.
+  - Qt's 'reads the data member qStrokerMoveToHook QStrokerOps::m_moveTo':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member qStrokerLineToHook QStrokerOps::m_lineTo':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member qStrokerCubicToHook QStrokerOps::m_cubicTo':
+    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -102,8 +117,9 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QStrokerOps::Element that has a ritual and that
     Python can call so far, 3 names in all: 'isMoveTo', 'isLineTo',
-    'isCurveTo'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    'isCurveTo'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QStrokerOps::Element that Python can read are
+    attributes, 3 in all: 'type', 'x', 'y'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -149,12 +165,48 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QStrokerOps::Element, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    type = Field()
+    x = Field()
+    y = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.GET
+    def _getType(self) -> QPainterPath.ElementType:
+      """
+      Reads Qt's data member 'QPainterPath::ElementType
+      QStrokerOps::Element::type'.
+      """
+      #  reads the data member QPainterPath::ElementType
+      #      QStrokerOps::Element::type
+      return QPainterPath.ElementType(self.uglySide.call(
+          'ritual_get_11QStrokerOps7Element4type',
+      ))
+
+    @x.GET
+    def _getX(self) -> float:
+      """
+      Reads Qt's data member 'qfixed QStrokerOps::Element::x'.
+      """
+      #  reads the data member qfixed QStrokerOps::Element::x
+      return self.uglySide.call('ritual_get_11QStrokerOps7Element1x')
+
+    @y.GET
+    def _getY(self) -> float:
+      """
+      Reads Qt's data member 'qfixed QStrokerOps::Element::y'.
+      """
+      #  reads the data member qfixed QStrokerOps::Element::y
+      return self.uglySide.call('ritual_get_11QStrokerOps7Element1y')
 
     def isMoveTo(self) -> bool:
       """
@@ -192,6 +244,43 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.SET
+    def _setType(self, value: QPainterPath.ElementType) -> None:
+      """
+      Writes Qt's data member 'QPainterPath::ElementType
+      QStrokerOps::Element::type'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QPainterPath.ElementType):
+        raise TypeException('type', value, QPainterPath.ElementType)
+      #  writes the data member QPainterPath::ElementType
+      #      QStrokerOps::Element::type
+      self.uglySide.call(
+          'ritual_set_11QStrokerOps7Element4type', value.value,
+      )
+
+    @x.SET
+    def _setX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qfixed QStrokerOps::Element::x'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('x', value, int, float)
+      #  writes the data member qfixed QStrokerOps::Element::x
+      self.uglySide.call('ritual_set_11QStrokerOps7Element1x', value)
+
+    @y.SET
+    def _setY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qfixed QStrokerOps::Element::y'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('y', value, int, float)
+      #  writes the data member qfixed QStrokerOps::Element::y
+      self.uglySide.call('ritual_set_11QStrokerOps7Element1y', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +289,54 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Element:
+      """
+      Gives a new QStrokerOps::Element made by Qt's copy constructor: a C++
+      QStrokerOps::Element of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QStrokerOps.Element(self)
+
+    def __deepcopy__(self, memo: dict) -> Element:
+      """As '__copy__': C++ copies a QStrokerOps::Element whole."""
+      return QStrokerOps.Element(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QStrokerOps::Element::Element()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qstrokerops-element.html#Element
+      """
+      #  QStrokerOps::Element::Element()
+      self._noteCreation(QStrokerOps.Element, lambda: Rituals.call(
+          'ritual_ZN11QStrokerOps7ElementC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QStrokerOps.Element) -> None:
+      """
+      Notes what was given, for Qt's 'QStrokerOps::Element::Element(const
+      QStrokerOps::Element &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qstrokerops-element.html#Element
+
+      Parameters
+      ----------
+
+      other : QStrokerOps.Element
+        Passed on as a value: Qt reads the C++ QStrokerOps::Element, which
+        stays Python's own.
+      """
+      #  QStrokerOps::Element::Element(const QStrokerOps::Element &other)
+      self._noteCreation(QStrokerOps.Element, lambda: Rituals.call(
+          'ritual_ZN11QStrokerOps7ElementC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,12 +407,48 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStrokerOps, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_clip_rect = Field()
+  m_curveThreshold = Field()
+  m_dashThreshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clip_rect.GET
+  def _getM_clip_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QStrokerOps::m_clip_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStrokerOps. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QStrokerOps::m_clip_rect
+    address = self.uglySide.call('ritual_get_11QStrokerOps11m_clip_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_curveThreshold.GET
+  def _getM_curveThreshold(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStrokerOps::m_curveThreshold'.
+    """
+    #  reads the data member qfixed QStrokerOps::m_curveThreshold
+    return self.uglySide.call('ritual_get_11QStrokerOps16m_curveThreshold')
+
+  @m_dashThreshold.GET
+  def _getM_dashThreshold(self) -> float:
+    """
+    Reads Qt's data member 'qfixed QStrokerOps::m_dashThreshold'.
+    """
+    #  reads the data member qfixed QStrokerOps::m_dashThreshold
+    return self.uglySide.call('ritual_get_11QStrokerOps15m_dashThreshold')
 
   def clipRect(self) -> QRectF:
     """
@@ -309,6 +479,42 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clip_rect.SET
+  def _setM_clip_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QStrokerOps::m_clip_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_clip_rect', value, QRectF)
+    #  writes the data member QRectF QStrokerOps::m_clip_rect
+    self.uglySide.call(
+        'ritual_set_11QStrokerOps11m_clip_rect', self._valueOf(value),
+    )
+
+  @m_curveThreshold.SET
+  def _setM_curveThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStrokerOps::m_curveThreshold'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_curveThreshold', value, int, float)
+    #  writes the data member qfixed QStrokerOps::m_curveThreshold
+    self.uglySide.call('ritual_set_11QStrokerOps16m_curveThreshold', value)
+
+  @m_dashThreshold.SET
+  def _setM_dashThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qfixed QStrokerOps::m_dashThreshold'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dashThreshold', value, int, float)
+    #  writes the data member qfixed QStrokerOps::m_dashThreshold
+    self.uglySide.call('ritual_set_11QStrokerOps15m_dashThreshold', value)
 
   @overload(QRectF)
   def setClipRect(self, clip: QRectF) -> None:
@@ -672,12 +878,12 @@ class QStrokerOps(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def strokePolygon(*__, **_) -> Never:
     """
-    Qt's 'void QStrokerOps::strokePolygon(const QPointF *points, int
-    pointCount, bool implicit_close, void *data, const QTransform &matrix)':
-    names 'void', which has no cute class yet.
+    Qt's 'void QStrokerOps::strokePolygon(const QList<QPointF> &points, bool
+    implicit_close, void *data, const QTransform &matrix)': names 'void',
+    which has no cute class yet.
     """
     raise NotImplementedError(
         "'QStrokerOps.strokePolygon' has no cute function yet. Qt's 'void "
-        "QStrokerOps::strokePolygon(const QPointF *points, int pointCount, "
-        "bool implicit_close, void *data, const QTransform &matrix)': names "
+        "QStrokerOps::strokePolygon(const QList<QPointF> &points, bool "
+        "implicit_close, void *data, const QTransform &matrix)': names "
         "'void', which has no cute class yet.")

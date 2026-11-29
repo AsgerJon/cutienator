@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime18CompareGreaterThan4callERKNS_5ValueES4_": [
       "unsigned int", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime18CompareGreaterThanD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime18CompareGreaterThanD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime18CompareGreaterThanC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime18CompareGreaterThanC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

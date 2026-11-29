@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QQuickAnimationGroupPrivate, QQuickItem
 
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QPointF
   from . import QQuickParentAnimation
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickParentAnimationPrivate(QQuickAnimationGroupPrivate):
@@ -41,7 +47,9 @@ class QQuickParentAnimationPrivate(QQuickAnimationGroupPrivate):
   Every function of Qt's QQuickParentAnimationPrivate that has a ritual and
   that Python can call so far, 2 names in all: 'q_func',
   'computeTransformOrigin'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickParentAnimationPrivate that Python can read are attributes, 3 in all:
+  'target', 'newParent', 'via'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +102,57 @@ class QQuickParentAnimationPrivate(QQuickAnimationGroupPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParentAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  target = Field()
+  newParent = Field()
+  via = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.GET
+  def _getTarget(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickParentAnimationPrivate::target'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickParentAnimationPrivate::target
+    address = self.uglySide.call(
+        'ritual_get_28QQuickParentAnimationPrivate6target',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @newParent.GET
+  def _getNewParent(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickParentAnimationPrivate::newParent'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickParentAnimationPrivate::newParent
+    address = self.uglySide.call(
+        'ritual_get_28QQuickParentAnimationPrivate9newParent',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @via.GET
+  def _getVia(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickParentAnimationPrivate::via'.
+    """
+    #  reads the data member QQuickItem * QQuickParentAnimationPrivate::via
+    address = self.uglySide.call(
+        'ritual_get_28QQuickParentAnimationPrivate3via',
+    )
+    return QQuickItem._cuteAt(address)
 
   @overload(QQuickItem.TransformOrigin, float, float)
   def computeTransformOrigin(
@@ -148,6 +201,52 @@ class QQuickParentAnimationPrivate(QQuickAnimationGroupPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.SET
+  def _setTarget(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickParentAnimationPrivate::target'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('target', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickParentAnimationPrivate::target
+    self.uglySide.call(
+        'ritual_set_28QQuickParentAnimationPrivate6target',
+        self._addressOf(value),
+    )
+
+  @newParent.SET
+  def _setNewParent(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickParentAnimationPrivate::newParent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('newParent', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickParentAnimationPrivate::newParent
+    self.uglySide.call(
+        'ritual_set_28QQuickParentAnimationPrivate9newParent',
+        self._addressOf(value),
+    )
+
+  @via.SET
+  def _setVia(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickParentAnimationPrivate::via'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('via', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickParentAnimationPrivate::via
+    self.uglySide.call(
+        'ritual_set_28QQuickParentAnimationPrivate3via',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

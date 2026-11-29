@@ -63,3 +63,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlJS16AotStatsReporterD1Ev(QQmlJS::AotStatsReporter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::AotStatsReporter::AotStatsReporter(const QQmlJS::AotStatsReporter
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::AotStatsReporter *ritual_ZN6QQmlJS16AotStatsReporterC1ERKS0_(
+    const QQmlJS::AotStatsReporter *other) {
+  return new QQmlJS::AotStatsReporter(*other);
+}
+
+//  reads the data member const AotStats &
+//      QQmlJS::AotStatsReporter::m_aotstats
+extern "C" Q_DECL_EXPORT
+QQmlJS::AotStats *ritual_get_6QQmlJS16AotStatsReporter10m_aotstats(
+    QQmlJS::AotStatsReporter *self) {
+  return new QQmlJS::AotStats(self->m_aotstats);
+}
+
+//  reads the data member const QStringList &
+//      QQmlJS::AotStatsReporter::m_emptyModules
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_6QQmlJS16AotStatsReporter14m_emptyModules(
+    QQmlJS::AotStatsReporter *self) {
+  return new QList<QString>(self->m_emptyModules);
+}
+
+//  reads the data member const QStringList &
+//      QQmlJS::AotStatsReporter::m_onlyBytecodeModules
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_6QQmlJS16AotStatsReporter21m_onlyBytecodeModules(
+    QQmlJS::AotStatsReporter *self) {
+  return new QList<QString>(self->m_onlyBytecodeModules);
+}

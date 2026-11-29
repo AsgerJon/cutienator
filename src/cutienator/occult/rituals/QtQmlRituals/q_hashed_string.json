@@ -31,6 +31,10 @@
       "unsigned int", "chars", "int"
     ],
     "ritual_ZNK13QHashedString11computeHashEv": ["nothing", "address"],
-    "ritual_ZN13QHashedStringD1Ev": ["nothing", "address"]
+    "ritual_ZN13QHashedStringD1Ev": ["nothing", "address"],
+    "ritual_get_13QHashedString6m_hash": ["unsigned int", "address"],
+    "ritual_set_13QHashedString6m_hash": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

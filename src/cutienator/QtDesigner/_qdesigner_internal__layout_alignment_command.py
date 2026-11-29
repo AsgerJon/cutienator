@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::LayoutAlignmentCommand that has
   a ritual and that Python can call so far, 5 names in all: 'init', 'redo',
   'undo', 'alignmentOf', 'applyAlignment'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  qdesigner_internal::LayoutAlignmentCommand that Python can read are
+  attributes, 3 in all: 'm_newAlignment', 'm_oldAlignment', 'm_widget'; see
+  the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -183,6 +188,15 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::LayoutAlignmentCommand,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_newAlignment = Field()
+  m_oldAlignment = Field()
+  m_widget = Field()
 
   #  Virtual Variables
 
@@ -190,9 +204,100 @@ class LayoutAlignmentCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_newAlignment.GET
+  def _getM_newAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    qdesigner_internal::LayoutAlignmentCommand::m_newAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      qdesigner_internal::LayoutAlignmentCommand::m_newAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_18qdesigner_internal22LayoutAlignmentCommand14m_newAlig'
+        'nment',
+    ))
+
+  @m_oldAlignment.GET
+  def _getM_oldAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    qdesigner_internal::LayoutAlignmentCommand::m_oldAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      qdesigner_internal::LayoutAlignmentCommand::m_oldAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_18qdesigner_internal22LayoutAlignmentCommand14m_oldAlig'
+        'nment',
+    ))
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::LayoutAlignmentCommand::m_widget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::LayoutAlignmentCommand::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22LayoutAlignmentCommand8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_newAlignment.SET
+  def _setM_newAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    qdesigner_internal::LayoutAlignmentCommand::m_newAlignment'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_newAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      qdesigner_internal::LayoutAlignmentCommand::m_newAlignment
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22LayoutAlignmentCommand14m_newAlig'
+        'nment',
+        value.value,
+    )
+
+  @m_oldAlignment.SET
+  def _setM_oldAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    qdesigner_internal::LayoutAlignmentCommand::m_oldAlignment'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_oldAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      qdesigner_internal::LayoutAlignmentCommand::m_oldAlignment
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22LayoutAlignmentCommand14m_oldAlig'
+        'nment',
+        value.value,
+    )
+
+  @m_widget.SET
+  def _setM_widget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::LayoutAlignmentCommand::m_widget'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_widget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::LayoutAlignmentCommand::m_widget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22LayoutAlignmentCommand8m_widget',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

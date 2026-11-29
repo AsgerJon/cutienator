@@ -11,6 +11,42 @@
     "ritual_ZN11QEdidParser15parseEdidStringEPKh": [
       "text", "address", "address"
     ],
-    "ritual_ZN11QEdidParserD1Ev": ["nothing", "address"]
+    "ritual_ZN11QEdidParserD1Ev": ["nothing", "address"],
+    "ritual_ZN11QEdidParserC1Ev": ["address"],
+    "ritual_ZN11QEdidParserC1ERKS_": ["address", "address"],
+    "ritual_get_11QEdidParser10identifier": ["text", "address"],
+    "ritual_set_11QEdidParser10identifier": ["nothing", "address", "text"],
+    "ritual_get_11QEdidParser12manufacturer": ["text", "address"],
+    "ritual_set_11QEdidParser12manufacturer": ["nothing", "address", "text"],
+    "ritual_get_11QEdidParser5model": ["text", "address"],
+    "ritual_set_11QEdidParser5model": ["nothing", "address", "text"],
+    "ritual_get_11QEdidParser12serialNumber": ["text", "address"],
+    "ritual_set_11QEdidParser12serialNumber": ["nothing", "address", "text"],
+    "ritual_get_11QEdidParser12physicalSize": ["address", "address"],
+    "ritual_set_11QEdidParser12physicalSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QEdidParser5gamma": ["double", "address"],
+    "ritual_set_11QEdidParser5gamma": ["nothing", "address", "double"],
+    "ritual_get_11QEdidParser15redChromaticity": ["address", "address"],
+    "ritual_set_11QEdidParser15redChromaticity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QEdidParser17greenChromaticity": ["address", "address"],
+    "ritual_set_11QEdidParser17greenChromaticity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QEdidParser16blueChromaticity": ["address", "address"],
+    "ritual_set_11QEdidParser16blueChromaticity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QEdidParser17whiteChromaticity": ["address", "address"],
+    "ritual_set_11QEdidParser17whiteChromaticity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QEdidParser4sRgb": ["bool", "address"],
+    "ritual_set_11QEdidParser4sRgb": ["nothing", "address", "bool"],
+    "ritual_get_11QEdidParser9useTables": ["bool", "address"],
+    "ritual_set_11QEdidParser9useTables": ["nothing", "address", "bool"]
   }
 }

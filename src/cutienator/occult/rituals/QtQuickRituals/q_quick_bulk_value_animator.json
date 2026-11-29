@@ -47,6 +47,18 @@
     ],
     "ritual_own_ZNK23QQuickBulkValueAnimator14debugAnimationE6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickBulkValueAnimator9animValue": ["address", "address"],
+    "ritual_set_23QQuickBulkValueAnimator9animValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickBulkValueAnimator10m_duration": ["int", "address"],
+    "ritual_set_23QQuickBulkValueAnimator10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickBulkValueAnimator6easing": ["address", "address"],
+    "ritual_set_23QQuickBulkValueAnimator6easing": [
+      "nothing", "address", "address"
     ]
   }
 }

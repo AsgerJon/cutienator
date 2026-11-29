@@ -10,6 +10,10 @@
     ],
     "ritual_ZN34QAudioDevicePrivateAllMembersEqualD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN34QAudioDevicePrivateAllMembersEqualC1Ev": ["address"],
+    "ritual_ZN34QAudioDevicePrivateAllMembersEqualC1ERKS_": [
+      "address", "address"
     ]
   }
 }

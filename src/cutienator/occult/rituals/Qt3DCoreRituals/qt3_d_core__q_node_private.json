@@ -92,6 +92,56 @@
     "ritual_own_ZN8Qt3DCore12QNodePrivate8setSceneEPNS_6QSceneE": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZN8Qt3DCore12QNodePrivate6updateEv": ["nothing", "address"]
+    "ritual_own_ZN8Qt3DCore12QNodePrivate6updateEv": ["nothing", "address"],
+    "ritual_get_8Qt3DCore12QNodePrivate15m_changeArbiter": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore12QNodePrivate15m_changeArbiter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate10m_typeInfo": ["address", "address"],
+    "ritual_set_8Qt3DCore12QNodePrivate10m_typeInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate7m_scene": ["address", "address"],
+    "ritual_set_8Qt3DCore12QNodePrivate7m_scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate4m_id": ["address", "address"],
+    "ritual_set_8Qt3DCore12QNodePrivate4m_id": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate10m_parentId": ["address", "address"],
+    "ritual_set_8Qt3DCore12QNodePrivate10m_parentId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate20m_blockNotifications": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore12QNodePrivate20m_blockNotifications": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate16m_hasBackendNode": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore12QNodePrivate16m_hasBackendNode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate9m_enabled": ["bool", "address"],
+    "ritual_set_8Qt3DCore12QNodePrivate9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate16m_notifiedParent": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore12QNodePrivate16m_notifiedParent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore12QNodePrivate22m_propertyChangesSetup": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore12QNodePrivate22m_propertyChangesSetup": [
+      "nothing", "address", "bool"
+    ]
   }
 }

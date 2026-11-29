@@ -171,3 +171,127 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QAudioFormatD1Ev(QAudioFormat *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QAudioFormat::QAudioFormat()
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_ZN12QAudioFormatC1Ev() {
+  return new QAudioFormat();
+}
+
+//  QAudioFormat::QAudioFormat(const QAudioFormat &other)
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_ZN12QAudioFormatC1ERKS_(const QAudioFormat *other) {
+  return new QAudioFormat(*other);
+}
+
+//  reads the data member SampleFormat QAudioFormat::m_sampleFormat
+extern "C" Q_DECL_EXPORT
+QAudioFormat::SampleFormat ritual_get_12QAudioFormat14m_sampleFormat(
+    QAudioFormat *self) {
+  return self->m_sampleFormat;
+}
+
+//  writes the data member SampleFormat QAudioFormat::m_sampleFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QAudioFormat14m_sampleFormat(
+    QAudioFormat *self,
+    QAudioFormat::SampleFormat value) {
+  self->m_sampleFormat = value;
+}
+
+//  reads the data member short QAudioFormat::m_channelCount
+extern "C" Q_DECL_EXPORT
+short ritual_get_12QAudioFormat14m_channelCount(QAudioFormat *self) {
+  return self->m_channelCount;
+}
+
+//  writes the data member short QAudioFormat::m_channelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QAudioFormat14m_channelCount(
+    QAudioFormat *self,
+    short value) {
+  self->m_channelCount = value;
+}
+
+//  reads the data member ChannelConfig QAudioFormat::m_channelConfig
+extern "C" Q_DECL_EXPORT
+QAudioFormat::ChannelConfig ritual_get_12QAudioFormat15m_channelConfig(
+    QAudioFormat *self) {
+  return self->m_channelConfig;
+}
+
+//  writes the data member ChannelConfig QAudioFormat::m_channelConfig
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QAudioFormat15m_channelConfig(
+    QAudioFormat *self,
+    QAudioFormat::ChannelConfig value) {
+  self->m_channelConfig = value;
+}
+
+//  reads the data member int QAudioFormat::m_sampleRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QAudioFormat12m_sampleRate(QAudioFormat *self) {
+  return self->m_sampleRate;
+}
+
+//  writes the data member int QAudioFormat::m_sampleRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QAudioFormat12m_sampleRate(QAudioFormat *self, int value) {
+  self->m_sampleRate = value;
+}
+
+//  reads the data member quint64 QAudioFormat::reserved
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_12QAudioFormat8reserved(QAudioFormat *self) {
+  return self->reserved;
+}
+
+//  writes the data member quint64 QAudioFormat::reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QAudioFormat8reserved(QAudioFormat *self, quint64 value) {
+  self->reserved = value;
+}
+
+//  QList<QAudioFormat::SampleFormat>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAudioFormat::SampleFormat> *ritual_list_make_QAudioFormat__SampleFormat() {
+  return new QList<QAudioFormat::SampleFormat>();
+}
+
+//  void QList<QAudioFormat::SampleFormat>::append(const
+//      QAudioFormat::SampleFormat &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAudioFormat__SampleFormat(
+    QList<QAudioFormat::SampleFormat> *self,
+    QAudioFormat::SampleFormat element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QAudioFormat::SampleFormat>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAudioFormat__SampleFormat(
+    const QList<QAudioFormat::SampleFormat> *self) {
+  return self->size();
+}
+
+//  const QAudioFormat::SampleFormat
+//      &QList<QAudioFormat::SampleFormat>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QAudioFormat::SampleFormat ritual_list_at_QAudioFormat__SampleFormat(
+    const QList<QAudioFormat::SampleFormat> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QAudioFormat::SampleFormat>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAudioFormat__SampleFormat(
+    QList<QAudioFormat::SampleFormat> *self) {
+  delete self;
+}

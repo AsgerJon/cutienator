@@ -37,3 +37,18 @@ void ritual_ZN18QnxAudioDeviceInfoD1Ev(QnxAudioDeviceInfo *self) {
 }
 
 #endif  // QT_CONFIG(qnx_io_audio)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qnx_io_audio)
+
+//  QnxAudioDeviceInfo::QnxAudioDeviceInfo(const QnxAudioDeviceInfo &other)
+extern "C" Q_DECL_EXPORT
+QnxAudioDeviceInfo *ritual_ZN18QnxAudioDeviceInfoC1ERKS_(
+    const QnxAudioDeviceInfo *other) {
+  return new QnxAudioDeviceInfo(*other);
+}
+
+#endif  // QT_CONFIG(qnx_io_audio)

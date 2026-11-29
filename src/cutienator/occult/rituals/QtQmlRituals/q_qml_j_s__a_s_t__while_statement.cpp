@@ -266,3 +266,90 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST14WhileStatement18lastSourceLoc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::WhileStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::WhileStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST14WhileStatement10expression(
+    QQmlJS::AST::WhileStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::WhileStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14WhileStatement10expression(
+    QQmlJS::AST::WhileStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member Statement * QQmlJS::AST::WhileStatement::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST14WhileStatement9statement(
+    QQmlJS::AST::WhileStatement *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement * QQmlJS::AST::WhileStatement::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14WhileStatement9statement(
+    QQmlJS::AST::WhileStatement *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::WhileStatement::whileToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14WhileStatement10whileToken(
+    QQmlJS::AST::WhileStatement *self) {
+  return &self->whileToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::WhileStatement::whileToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14WhileStatement10whileToken(
+    QQmlJS::AST::WhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->whileToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::WhileStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14WhileStatement11lparenToken(
+    QQmlJS::AST::WhileStatement *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::WhileStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14WhileStatement11lparenToken(
+    QQmlJS::AST::WhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::WhileStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14WhileStatement11rparenToken(
+    QQmlJS::AST::WhileStatement *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::WhileStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14WhileStatement11rparenToken(
+    QQmlJS::AST::WhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}

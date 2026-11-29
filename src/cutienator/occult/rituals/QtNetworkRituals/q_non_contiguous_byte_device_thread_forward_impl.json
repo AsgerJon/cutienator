@@ -70,6 +70,48 @@
     ],
     "ritual_own_ZNK41QNonContiguousByteDeviceThreadForwardImpl4sizeEv": [
       "long long", "address"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl15wantDataPending": [
+      "bool", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl15wantDataPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl8m_amount": [
+      "long long", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl8m_amount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl11m_dataArray": [
+      "address", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl11m_dataArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl7m_atEnd": [
+      "bool", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl7m_atEnd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl6m_size": [
+      "long long", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl6m_size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_41QNonContiguousByteDeviceThreadForwardImpl5m_pos": [
+      "long long", "address"
+    ],
+    "ritual_set_41QNonContiguousByteDeviceThreadForwardImpl5m_pos": [
+      "nothing", "address", "long long"
     ]
   }
 }

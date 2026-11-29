@@ -19,3 +19,41 @@ void ritual_ZN5Http211PushPromiseD1Ev(Http2::PushPromise *self) {
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  Http2::PushPromise::PushPromise()
+extern "C" Q_DECL_EXPORT
+Http2::PushPromise *ritual_ZN5Http211PushPromiseC1Ev() {
+  return new Http2::PushPromise();
+}
+
+//  Http2::PushPromise::PushPromise(const Http2::PushPromise &other)
+extern "C" Q_DECL_EXPORT
+Http2::PushPromise *ritual_ZN5Http211PushPromiseC1ERKS0_(
+    const Http2::PushPromise *other) {
+  return new Http2::PushPromise(*other);
+}
+
+//  reads the data member quint32 Http2::PushPromise::reservedID
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5Http211PushPromise10reservedID(
+    Http2::PushPromise *self) {
+  return self->reservedID;
+}
+
+//  writes the data member quint32 Http2::PushPromise::reservedID
+extern "C" Q_DECL_EXPORT
+void ritual_set_5Http211PushPromise10reservedID(
+    Http2::PushPromise *self,
+    quint32 value) {
+  self->reservedID = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

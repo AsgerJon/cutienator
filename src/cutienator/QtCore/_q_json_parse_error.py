@@ -9,9 +9,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QJsonParseError(CuteMixin, metaclass=MetaCute):
@@ -27,8 +32,10 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJsonParseError that has a ritual and that Python
-  can call so far, 1 name in all: 'errorString'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'errorString'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QJsonParseError that
+  Python can read are attributes, 2 in all: 'offset', 'error'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +104,40 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJsonParseError, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  error = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'std::conditional_t<6 < 7, int, qint64>
+    QJsonParseError::offset'.
+    """
+    #  reads the data member std::conditional_t<6 < 7, int, qint64>
+    #      QJsonParseError::offset
+    return self.uglySide.call('ritual_get_15QJsonParseError6offset')
+
+  @error.GET
+  def _getError(self) -> ParseError:
+    """
+    Reads Qt's data member 'QJsonParseError::ParseError
+    QJsonParseError::error'.
+    """
+    #  reads the data member ParseError QJsonParseError::error
+    return QJsonParseError.ParseError(self.uglySide.call(
+        'ritual_get_15QJsonParseError5error',
+    ))
 
   def errorString(self) -> str:
     """
@@ -123,6 +158,31 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'std::conditional_t<6 < 7, int, qint64>
+    QJsonParseError::offset'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member std::conditional_t<6 < 7, int, qint64>
+    #      QJsonParseError::offset
+    self.uglySide.call('ritual_set_15QJsonParseError6offset', value)
+
+  @error.SET
+  def _setError(self, value: ParseError) -> None:
+    """
+    Writes Qt's data member 'QJsonParseError::ParseError
+    QJsonParseError::error'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QJsonParseError.ParseError):
+      raise TypeException('error', value, QJsonParseError.ParseError)
+    #  writes the data member ParseError QJsonParseError::error
+    self.uglySide.call('ritual_set_15QJsonParseError5error', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,9 +191,56 @@ class QJsonParseError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QJsonParseError:
+    """
+    Gives a new QJsonParseError made by Qt's copy constructor: a C++
+    QJsonParseError of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QJsonParseError(self)
+
+  def __deepcopy__(self, memo: dict) -> QJsonParseError:
+    """As '__copy__': C++ copies a QJsonParseError whole."""
+    return QJsonParseError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QJsonParseError::QJsonParseError()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsonparseerror.html#QJsonParseError
+    """
+    #  QJsonParseError::QJsonParseError()
+    self._noteCreation(QJsonParseError, lambda: Rituals.call(
+        'ritual_ZN15QJsonParseErrorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QJsonParseError) -> None:
+    """
+    Notes what was given, for Qt's 'QJsonParseError::QJsonParseError(const
+    QJsonParseError &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsonparseerror.html#QJsonParseError
+
+    Parameters
+    ----------
+
+    other : QJsonParseError
+      Passed on as a value: Qt reads the C++ QJsonParseError, which stays
+      Python's own.
+    """
+    #  QJsonParseError::QJsonParseError(const QJsonParseError &other)
+    self._noteCreation(QJsonParseError, lambda: Rituals.call(
+        'ritual_ZN15QJsonParseErrorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

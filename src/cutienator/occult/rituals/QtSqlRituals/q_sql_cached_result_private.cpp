@@ -140,3 +140,79 @@ bool ritual_take_QSqlCachedResultPrivate(
     void *call) {
   return static_cast<CuteQSqlCachedResultPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSqlCachedResultPrivate::QSqlCachedResultPrivate(const
+//      QSqlCachedResultPrivate &other)
+extern "C" Q_DECL_EXPORT
+QSqlCachedResultPrivate *ritual_ZN23QSqlCachedResultPrivateC1ERKS_(
+    const QSqlCachedResultPrivate *other) {
+  return new CuteQSqlCachedResultPrivate(*other);
+}
+
+//  reads the data member QSqlCachedResult::ValueCache
+//      QSqlCachedResultPrivate::cache
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_23QSqlCachedResultPrivate5cache(
+    QSqlCachedResultPrivate *self) {
+  return &self->cache;
+}
+
+//  writes the data member QSqlCachedResult::ValueCache
+//      QSqlCachedResultPrivate::cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSqlCachedResultPrivate5cache(
+    QSqlCachedResultPrivate *self,
+    const QList<QVariant> *value) {
+  self->cache = *value;
+}
+
+//  reads the data member int QSqlCachedResultPrivate::rowCacheEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSqlCachedResultPrivate11rowCacheEnd(
+    QSqlCachedResultPrivate *self) {
+  return self->rowCacheEnd;
+}
+
+//  writes the data member int QSqlCachedResultPrivate::rowCacheEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSqlCachedResultPrivate11rowCacheEnd(
+    QSqlCachedResultPrivate *self,
+    int value) {
+  self->rowCacheEnd = value;
+}
+
+//  reads the data member int QSqlCachedResultPrivate::colCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSqlCachedResultPrivate8colCount(
+    QSqlCachedResultPrivate *self) {
+  return self->colCount;
+}
+
+//  writes the data member int QSqlCachedResultPrivate::colCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSqlCachedResultPrivate8colCount(
+    QSqlCachedResultPrivate *self,
+    int value) {
+  self->colCount = value;
+}
+
+//  reads the data member bool QSqlCachedResultPrivate::atEnd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSqlCachedResultPrivate5atEnd(
+    QSqlCachedResultPrivate *self) {
+  return self->atEnd;
+}
+
+//  writes the data member bool QSqlCachedResultPrivate::atEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSqlCachedResultPrivate5atEnd(
+    QSqlCachedResultPrivate *self,
+    bool value) {
+  self->atEnd = value;
+}

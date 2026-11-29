@@ -14,6 +14,13 @@
     "ritual_ZN5HPack14HuffmanDecoder13setTableEntryENS_11PrefixTableEjNS_16PrefixTableEntryE": [
       "nothing", "address", "address", "unsigned int", "address"
     ],
-    "ritual_ZN5HPack14HuffmanDecoderD1Ev": ["nothing", "address"]
+    "ritual_ZN5HPack14HuffmanDecoderD1Ev": ["nothing", "address"],
+    "ritual_ZN5HPack14HuffmanDecoderC1ERKS0_": ["address", "address"],
+    "ritual_get_5HPack14HuffmanDecoder13minCodeLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack14HuffmanDecoder13minCodeLength": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

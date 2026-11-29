@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QBinaryJsonPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,9 +45,10 @@ class Entry(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonPrivate::Entry that has a ritual and that
   Python can call so far, 8 names in all: 'size', 'usedStorage',
-  'shallowKey', 'shallowLatin1Key', 'key', 'isValid', '__eq__', '__ge__'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'shallowKey', 'shallowLatin1Key', 'key', 'isValid', '__eq__', '__ge__'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QBinaryJsonPrivate::Entry that Python can read are attributes, 1 in
+  all: 'value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +93,32 @@ class Entry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonPrivate::Entry, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.GET
+  def _getValue(self) -> QBinaryJsonPrivate.Value:
+    """
+    Reads Qt's data member 'QBinaryJsonPrivate::Value
+    QBinaryJsonPrivate::Entry::value' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QBinaryJsonPrivate::Entry. It keeps this object alive while it is held.
+    """
+    #  reads the data member Value QBinaryJsonPrivate::Entry::value
+    address = self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate5Entry5value',
+    )
+    return QBinaryJsonPrivate.Value._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -205,6 +230,20 @@ class Entry(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.SET
+  def _setValue(self, value: QBinaryJsonPrivate.Value) -> None:
+    """
+    Writes Qt's data member 'QBinaryJsonPrivate::Value
+    QBinaryJsonPrivate::Entry::value'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QBinaryJsonPrivate.Value):
+      raise TypeException('value', value, QBinaryJsonPrivate.Value)
+    #  writes the data member Value QBinaryJsonPrivate::Entry::value
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate5Entry5value', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -212,6 +251,18 @@ class Entry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Entry:
+    """
+    Gives a new QBinaryJsonPrivate::Entry made by Qt's copy constructor: a
+    C++ QBinaryJsonPrivate::Entry of its own, which Python owns, holding what
+    this one holds.
+    """
+    return Entry(self)
+
+  def __deepcopy__(self, memo: dict) -> Entry:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::Entry whole."""
+    return Entry(self)
 
   @overload(str)
   def __eq__(self, key: str) -> bool:
@@ -274,6 +325,42 @@ class Entry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Entry::Entry()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-entry.html#Entry
+    """
+    #  QBinaryJsonPrivate::Entry::Entry()
+    self._noteCreation(Entry, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5EntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Entry) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Entry::Entry(const
+    QBinaryJsonPrivate::Entry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-entry.html#Entry
+
+    Parameters
+    ----------
+
+    other : Entry
+      Passed on as a value: Qt reads the C++ QBinaryJsonPrivate::Entry, which
+      stays Python's own.
+    """
+    #  QBinaryJsonPrivate::Entry::Entry(const QBinaryJsonPrivate::Entry
+    #      &other)
+    self._noteCreation(Entry, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5EntryC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

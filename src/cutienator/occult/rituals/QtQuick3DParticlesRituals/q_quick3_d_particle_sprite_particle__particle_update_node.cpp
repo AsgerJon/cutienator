@@ -349,3 +349,41 @@ QSSGRenderGraphObject *ritual_own_ZN30QQuick3DParticleSpriteParticle18ParticleUp
   return self->QQuick3DParticleSpriteParticle::ParticleUpdateNode::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DParticleSpriteParticle *
+//      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_particle
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle *ritual_get_30QQuick3DParticleSpriteParticle18ParticleUpdateNode10m_particle(
+    QQuick3DParticleSpriteParticle::ParticleUpdateNode *self) {
+  return self->m_particle;
+}
+
+//  writes the data member QQuick3DParticleSpriteParticle *
+//      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_particle
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18ParticleUpdateNode10m_particle(
+    QQuick3DParticleSpriteParticle::ParticleUpdateNode *self,
+    QQuick3DParticleSpriteParticle *value) {
+  self->m_particle = value;
+}
+
+//  reads the data member bool
+//      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_nodeDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DParticleSpriteParticle18ParticleUpdateNode11m_nodeDirty(
+    QQuick3DParticleSpriteParticle::ParticleUpdateNode *self) {
+  return self->m_nodeDirty;
+}
+
+//  writes the data member bool
+//      QQuick3DParticleSpriteParticle::ParticleUpdateNode::m_nodeDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18ParticleUpdateNode11m_nodeDirty(
+    QQuick3DParticleSpriteParticle::ParticleUpdateNode *self,
+    bool value) {
+  self->m_nodeDirty = value;
+}

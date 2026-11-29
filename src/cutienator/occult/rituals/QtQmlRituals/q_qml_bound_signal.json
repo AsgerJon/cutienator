@@ -19,6 +19,17 @@
     ],
     "ritual_ZN15QQmlBoundSignal11addToObjectEP7QObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN15QQmlBoundSignalC1ERKS_": ["address", "address"],
+    "ritual_get_15QQmlBoundSignal12m_prevSignal": ["address", "address"],
+    "ritual_set_15QQmlBoundSignal12m_prevSignal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlBoundSignal12m_nextSignal": ["address", "address"],
+    "ritual_set_15QQmlBoundSignal12m_nextSignal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQmlBoundSignal9m_enabled": ["bool", "address"],
+    "ritual_set_15QQmlBoundSignal9m_enabled": ["nothing", "address", "bool"]
   }
 }

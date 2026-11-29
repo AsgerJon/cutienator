@@ -129,3 +129,107 @@ bool ritual_take_QWindowsStylePrivate(
 
 #endif  // QT_CONFIG(style_windows)
 #endif  // QT_CONFIG(style_windows)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(style_windows)
+#if QT_CONFIG(style_windows)
+#include <QtGui/qcolor.h>
+
+//  reads the data member bool QWindowsStylePrivate::alt_down
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QWindowsStylePrivate8alt_down(QWindowsStylePrivate *self) {
+  return self->alt_down;
+}
+
+//  writes the data member bool QWindowsStylePrivate::alt_down
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWindowsStylePrivate8alt_down(
+    QWindowsStylePrivate *self,
+    bool value) {
+  self->alt_down = value;
+}
+
+//  reads the data member QColor QWindowsStylePrivate::inactiveCaptionText
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QWindowsStylePrivate19inactiveCaptionText(
+    QWindowsStylePrivate *self) {
+  return &self->inactiveCaptionText;
+}
+
+//  writes the data member QColor QWindowsStylePrivate::inactiveCaptionText
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWindowsStylePrivate19inactiveCaptionText(
+    QWindowsStylePrivate *self,
+    const QColor *value) {
+  self->inactiveCaptionText = *value;
+}
+
+//  reads the data member QColor QWindowsStylePrivate::activeCaptionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QWindowsStylePrivate18activeCaptionColor(
+    QWindowsStylePrivate *self) {
+  return &self->activeCaptionColor;
+}
+
+//  writes the data member QColor QWindowsStylePrivate::activeCaptionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWindowsStylePrivate18activeCaptionColor(
+    QWindowsStylePrivate *self,
+    const QColor *value) {
+  self->activeCaptionColor = *value;
+}
+
+//  reads the data member QColor
+//      QWindowsStylePrivate::activeGradientCaptionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QWindowsStylePrivate26activeGradientCaptionColor(
+    QWindowsStylePrivate *self) {
+  return &self->activeGradientCaptionColor;
+}
+
+//  writes the data member QColor
+//      QWindowsStylePrivate::activeGradientCaptionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWindowsStylePrivate26activeGradientCaptionColor(
+    QWindowsStylePrivate *self,
+    const QColor *value) {
+  self->activeGradientCaptionColor = *value;
+}
+
+//  reads the data member QColor QWindowsStylePrivate::inactiveCaptionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QWindowsStylePrivate20inactiveCaptionColor(
+    QWindowsStylePrivate *self) {
+  return &self->inactiveCaptionColor;
+}
+
+//  writes the data member QColor QWindowsStylePrivate::inactiveCaptionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWindowsStylePrivate20inactiveCaptionColor(
+    QWindowsStylePrivate *self,
+    const QColor *value) {
+  self->inactiveCaptionColor = *value;
+}
+
+//  reads the data member QColor
+//      QWindowsStylePrivate::inactiveGradientCaptionColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QWindowsStylePrivate28inactiveGradientCaptionColor(
+    QWindowsStylePrivate *self) {
+  return &self->inactiveGradientCaptionColor;
+}
+
+//  writes the data member QColor
+//      QWindowsStylePrivate::inactiveGradientCaptionColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWindowsStylePrivate28inactiveGradientCaptionColor(
+    QWindowsStylePrivate *self,
+    const QColor *value) {
+  self->inactiveGradientCaptionColor = *value;
+}
+
+#endif  // QT_CONFIG(style_windows)
+#endif  // QT_CONFIG(style_windows)

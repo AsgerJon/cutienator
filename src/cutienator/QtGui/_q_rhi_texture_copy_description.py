@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,11 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
   'sourceTopLeft', 'setSourceTopLeft', 'destinationLayer',
   'setDestinationLayer', 'destinationLevel', 'setDestinationLevel',
   'destinationTopLeft', 'setDestinationTopLeft'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's
+  QRhiTextureCopyDescription that Python can read are attributes, 7 in all:
+  'm_pixelSize', 'm_sourceLayer', 'm_sourceLevel', 'm_sourceTopLeft',
+  'm_destinationLayer', 'm_destinationLevel', 'm_destinationTopLeft'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +95,115 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiTextureCopyDescription, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_pixelSize = Field()
+  m_sourceLayer = Field()
+  m_sourceLevel = Field()
+  m_sourceTopLeft = Field()
+  m_destinationLayer = Field()
+  m_destinationLevel = Field()
+  m_destinationTopLeft = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixelSize.GET
+  def _getM_pixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QRhiTextureCopyDescription::m_pixelSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiTextureCopyDescription. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QRhiTextureCopyDescription::m_pixelSize
+    address = self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription11m_pixelSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_sourceLayer.GET
+  def _getM_sourceLayer(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTextureCopyDescription::m_sourceLayer'.
+    """
+    #  reads the data member int QRhiTextureCopyDescription::m_sourceLayer
+    return self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription13m_sourceLayer',
+    )
+
+  @m_sourceLevel.GET
+  def _getM_sourceLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiTextureCopyDescription::m_sourceLevel'.
+    """
+    #  reads the data member int QRhiTextureCopyDescription::m_sourceLevel
+    return self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription13m_sourceLevel',
+    )
+
+  @m_sourceTopLeft.GET
+  def _getM_sourceTopLeft(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QRhiTextureCopyDescription::m_sourceTopLeft' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRhiTextureCopyDescription. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QRhiTextureCopyDescription::m_sourceTopLeft
+    address = self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription15m_sourceTopLeft',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_destinationLayer.GET
+  def _getM_destinationLayer(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRhiTextureCopyDescription::m_destinationLayer'.
+    """
+    #  reads the data member int
+    #      QRhiTextureCopyDescription::m_destinationLayer
+    return self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription18m_destinationLayer',
+    )
+
+  @m_destinationLevel.GET
+  def _getM_destinationLevel(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRhiTextureCopyDescription::m_destinationLevel'.
+    """
+    #  reads the data member int
+    #      QRhiTextureCopyDescription::m_destinationLevel
+    return self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription18m_destinationLevel',
+    )
+
+  @m_destinationTopLeft.GET
+  def _getM_destinationTopLeft(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QRhiTextureCopyDescription::m_destinationTopLeft' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRhiTextureCopyDescription. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QRhiTextureCopyDescription::m_destinationTopLeft
+    address = self.uglySide.call(
+        'ritual_get_26QRhiTextureCopyDescription20m_destinationTopLeft',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def pixelSize(self) -> QSize:
     """
@@ -207,6 +317,111 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixelSize.SET
+  def _setM_pixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QRhiTextureCopyDescription::m_pixelSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_pixelSize', value, QSize)
+    #  writes the data member QSize QRhiTextureCopyDescription::m_pixelSize
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription11m_pixelSize',
+        self._valueOf(value),
+    )
+
+  @m_sourceLayer.SET
+  def _setM_sourceLayer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTextureCopyDescription::m_sourceLayer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sourceLayer', value, int)
+    #  writes the data member int QRhiTextureCopyDescription::m_sourceLayer
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription13m_sourceLayer', value,
+    )
+
+  @m_sourceLevel.SET
+  def _setM_sourceLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiTextureCopyDescription::m_sourceLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sourceLevel', value, int)
+    #  writes the data member int QRhiTextureCopyDescription::m_sourceLevel
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription13m_sourceLevel', value,
+    )
+
+  @m_sourceTopLeft.SET
+  def _setM_sourceTopLeft(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QRhiTextureCopyDescription::m_sourceTopLeft'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_sourceTopLeft', value, QPoint)
+    #  writes the data member QPoint
+    #      QRhiTextureCopyDescription::m_sourceTopLeft
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription15m_sourceTopLeft',
+        self._valueOf(value),
+    )
+
+  @m_destinationLayer.SET
+  def _setM_destinationLayer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRhiTextureCopyDescription::m_destinationLayer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_destinationLayer', value, int)
+    #  writes the data member int
+    #      QRhiTextureCopyDescription::m_destinationLayer
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription18m_destinationLayer', value,
+    )
+
+  @m_destinationLevel.SET
+  def _setM_destinationLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRhiTextureCopyDescription::m_destinationLevel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_destinationLevel', value, int)
+    #  writes the data member int
+    #      QRhiTextureCopyDescription::m_destinationLevel
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription18m_destinationLevel', value,
+    )
+
+  @m_destinationTopLeft.SET
+  def _setM_destinationTopLeft(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QRhiTextureCopyDescription::m_destinationTopLeft'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_destinationTopLeft', value, QPoint)
+    #  writes the data member QPoint
+    #      QRhiTextureCopyDescription::m_destinationTopLeft
+    self.uglySide.call(
+        'ritual_set_26QRhiTextureCopyDescription20m_destinationTopLeft',
+        self._valueOf(value),
+    )
 
   @overload(QSize)
   def setPixelSize(self, sz: QSize) -> None:
@@ -363,6 +578,18 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiTextureCopyDescription:
+    """
+    Gives a new QRhiTextureCopyDescription made by Qt's copy constructor: a
+    C++ QRhiTextureCopyDescription of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QRhiTextureCopyDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiTextureCopyDescription:
+    """As '__copy__': C++ copies a QRhiTextureCopyDescription whole."""
+    return QRhiTextureCopyDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -380,6 +607,29 @@ class QRhiTextureCopyDescription(CuteMixin, metaclass=MetaCute):
     #  QRhiTextureCopyDescription::QRhiTextureCopyDescription()
     self._noteCreation(QRhiTextureCopyDescription, lambda: Rituals.call(
         'ritual_ZN26QRhiTextureCopyDescriptionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiTextureCopyDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiTextureCopyDescription::QRhiTextureCopyDescription(const
+    QRhiTextureCopyDescription &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhitexturecopydescription.html
+
+    Parameters
+    ----------
+
+    other : QRhiTextureCopyDescription
+      Passed on as a value: Qt reads the C++ QRhiTextureCopyDescription,
+      which stays Python's own.
+    """
+    #  QRhiTextureCopyDescription::QRhiTextureCopyDescription(const
+    #      QRhiTextureCopyDescription &other)
+    self._noteCreation(QRhiTextureCopyDescription, lambda: Rituals.call(
+        'ritual_ZN26QRhiTextureCopyDescriptionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

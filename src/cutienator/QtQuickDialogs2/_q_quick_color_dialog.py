@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QQuickColorDialog(QQuickAbstractDialog):
   'qmlExtendedNamespace', 'selectedColor', 'setSelectedColor', 'options',
   'setOptions', 'resetOptions', 'selectedColorChanged', 'optionsChanged',
   'useNativeDialog', 'onCreate', 'onShow'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickColorDialog that Python
+  can read are attributes, 1 in all: 'm_selectedColor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +175,33 @@ class QQuickColorDialog(QQuickAbstractDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickColorDialog, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_selectedColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedColor.GET
+  def _getM_selectedColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickColorDialog::m_selectedColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickColorDialog. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickColorDialog::m_selectedColor
+    address = self.uglySide.call(
+        'ritual_get_17QQuickColorDialog15m_selectedColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -253,6 +278,21 @@ class QQuickColorDialog(QQuickAbstractDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selectedColor.SET
+  def _setM_selectedColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickColorDialog::m_selectedColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectedColor', value, QColor)
+    #  writes the data member QColor QQuickColorDialog::m_selectedColor
+    self.uglySide.call(
+        'ritual_set_17QQuickColorDialog15m_selectedColor',
+        self._valueOf(value),
+    )
 
   @overload(QColor)
   def setSelectedColor(self, color: QColor) -> None:

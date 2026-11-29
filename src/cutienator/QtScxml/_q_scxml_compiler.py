@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,8 +48,9 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QScxmlCompiler that has a ritual and that Python can
   call so far, 6 names in all: 'fileName', 'setFileName', 'loader',
-  'setLoader', 'compile', 'errors'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setLoader', 'compile', 'errors'. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QScxmlCompiler that Python can
+  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -239,12 +243,28 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlCompiler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QScxmlCompilerPrivate]:
+    """
+    Reads Qt's data member 'QScxmlCompilerPrivate * QScxmlCompiler::d'.
+    """
+    #  reads the data member QScxmlCompilerPrivate * QScxmlCompiler::d
+    address = self.uglySide.call('ritual_get_14QScxmlCompiler1d')
+    from . import QScxmlCompilerPrivate
+    return QScxmlCompilerPrivate._cuteAt(address)
 
   def fileName(self) -> str:
     """
@@ -299,6 +319,20 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QScxmlCompilerPrivate) -> None:
+    """
+    Writes Qt's data member 'QScxmlCompilerPrivate * QScxmlCompiler::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QScxmlCompilerPrivate
+    if not isinstance(value, (QScxmlCompilerPrivate, NoneType)):
+      raise TypeException('d', value, QScxmlCompilerPrivate, NoneType)
+    #  writes the data member QScxmlCompilerPrivate * QScxmlCompiler::d
+    self.uglySide.call(
+        'ritual_set_14QScxmlCompiler1d', self._addressOf(value),
+    )
+
   @overload(str)
   def setFileName(self, fileName: str) -> None:
     """
@@ -346,6 +380,18 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScxmlCompiler:
+    """
+    Gives a new QScxmlCompiler made by Qt's copy constructor: a C++
+    QScxmlCompiler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScxmlCompiler(self)
+
+  def __deepcopy__(self, memo: dict) -> QScxmlCompiler:
+    """As '__copy__': C++ copies a QScxmlCompiler whole."""
+    return QScxmlCompiler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,6 +417,26 @@ class QScxmlCompiler(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScxmlCompiler, lambda: Rituals.call(
         'ritual_ZN14QScxmlCompilerC1EP16QXmlStreamReader',
         self._addressOf(xmlReader),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScxmlCompiler) -> None:
+    """
+    Notes what was given, for Qt's 'QScxmlCompiler::QScxmlCompiler(const
+    QScxmlCompiler &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlcompiler.html#QScxmlCompiler
+
+    Parameters
+    ----------
+
+    other : QScxmlCompiler
+      Passed on as a value: Qt reads the C++ QScxmlCompiler, which stays
+      Python's own.
+    """
+    #  QScxmlCompiler::QScxmlCompiler(const QScxmlCompiler &other)
+    self._noteCreation(QScxmlCompiler, lambda: Rituals.call(
+        'ritual_ZN14QScxmlCompilerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

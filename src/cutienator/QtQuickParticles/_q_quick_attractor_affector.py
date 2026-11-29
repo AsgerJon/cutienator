@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QQuickAttractorAffector(QQuickParticleAffector):
   'affectedParameterChanged', 'proportionalToDistanceChanged', 'setStrength',
   'setPointX', 'setPointY', 'setAffectedParameter',
   'setProportionalToDistance', 'affectParticle'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickAttractorAffector
+  that Python can read are attributes, 5 in all: 'm_strength', 'm_x', 'm_y',
+  'm_physics', 'm_proportionalToDistance'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +178,72 @@ class QQuickAttractorAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAttractorAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_strength = Field()
+  m_x = Field()
+  m_y = Field()
+  m_physics = Field()
+  m_proportionalToDistance = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_strength.GET
+  def _getM_strength(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAttractorAffector::m_strength'.
+    """
+    #  reads the data member qreal QQuickAttractorAffector::m_strength
+    return self.uglySide.call(
+        'ritual_get_23QQuickAttractorAffector10m_strength',
+    )
+
+  @m_x.GET
+  def _getM_x(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAttractorAffector::m_x'.
+    """
+    #  reads the data member qreal QQuickAttractorAffector::m_x
+    return self.uglySide.call('ritual_get_23QQuickAttractorAffector3m_x')
+
+  @m_y.GET
+  def _getM_y(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickAttractorAffector::m_y'.
+    """
+    #  reads the data member qreal QQuickAttractorAffector::m_y
+    return self.uglySide.call('ritual_get_23QQuickAttractorAffector3m_y')
+
+  @m_physics.GET
+  def _getM_physics(self) -> AffectableParameters:
+    """
+    Reads Qt's data member 'QQuickAttractorAffector::AffectableParameters
+    QQuickAttractorAffector::m_physics'.
+    """
+    #  reads the data member AffectableParameters
+    #      QQuickAttractorAffector::m_physics
+    return QQuickAttractorAffector.AffectableParameters(self.uglySide.call(
+        'ritual_get_23QQuickAttractorAffector9m_physics',
+    ))
+
+  @m_proportionalToDistance.GET
+  def _getM_proportionalToDistance(self) -> Proportion:
+    """
+    Reads Qt's data member 'QQuickAttractorAffector::Proportion
+    QQuickAttractorAffector::m_proportionalToDistance'.
+    """
+    #  reads the data member Proportion
+    #      QQuickAttractorAffector::m_proportionalToDistance
+    return QQuickAttractorAffector.Proportion(self.uglySide.call(
+        'ritual_get_23QQuickAttractorAffector24m_proportionalToDistance',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -281,6 +345,74 @@ class QQuickAttractorAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_strength.SET
+  def _setM_strength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAttractorAffector::m_strength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_strength', value, int, float)
+    #  writes the data member qreal QQuickAttractorAffector::m_strength
+    self.uglySide.call(
+        'ritual_set_23QQuickAttractorAffector10m_strength', value,
+    )
+
+  @m_x.SET
+  def _setM_x(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAttractorAffector::m_x'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x', value, int, float)
+    #  writes the data member qreal QQuickAttractorAffector::m_x
+    self.uglySide.call('ritual_set_23QQuickAttractorAffector3m_x', value)
+
+  @m_y.SET
+  def _setM_y(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickAttractorAffector::m_y'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y', value, int, float)
+    #  writes the data member qreal QQuickAttractorAffector::m_y
+    self.uglySide.call('ritual_set_23QQuickAttractorAffector3m_y', value)
+
+  @m_physics.SET
+  def _setM_physics(self, value: AffectableParameters) -> None:
+    """
+    Writes Qt's data member 'QQuickAttractorAffector::AffectableParameters
+    QQuickAttractorAffector::m_physics'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickAttractorAffector.AffectableParameters):
+      raise TypeException(
+          'm_physics', value, QQuickAttractorAffector.AffectableParameters)
+    #  writes the data member AffectableParameters
+    #      QQuickAttractorAffector::m_physics
+    self.uglySide.call(
+        'ritual_set_23QQuickAttractorAffector9m_physics', value.value,
+    )
+
+  @m_proportionalToDistance.SET
+  def _setM_proportionalToDistance(self, value: Proportion) -> None:
+    """
+    Writes Qt's data member 'QQuickAttractorAffector::Proportion
+    QQuickAttractorAffector::m_proportionalToDistance'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickAttractorAffector.Proportion):
+      raise TypeException(
+          'm_proportionalToDistance', value, QQuickAttractorAffector.Proportion)
+    #  writes the data member Proportion
+    #      QQuickAttractorAffector::m_proportionalToDistance
+    self.uglySide.call(
+        'ritual_set_23QQuickAttractorAffector24m_proportionalToDistance',
+        value.value,
+    )
 
   @overload(float)
   def setStrength(self, arg: float) -> None:

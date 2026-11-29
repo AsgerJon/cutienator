@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QMoveEvent(QEvent):
 
   Every function of Qt's QMoveEvent that has a ritual and that Python can
   call so far, 3 names in all: 'clone', 'pos', 'oldPos'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QMoveEvent that
+  Python can read are attributes, 2 in all: 'm_pos', 'm_oldPos'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +93,43 @@ class QMoveEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMoveEvent, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_pos = Field()
+  m_oldPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pos.GET
+  def _getM_pos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QMoveEvent::m_pos' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QMoveEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QMoveEvent::m_pos
+    address = self.uglySide.call('ritual_get_10QMoveEvent5m_pos')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_oldPos.GET
+  def _getM_oldPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QMoveEvent::m_oldPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QMoveEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint QMoveEvent::m_oldPos
+    address = self.uglySide.call('ritual_get_10QMoveEvent8m_oldPos')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def clone(self) -> Optional[QMoveEvent]:
     """
@@ -153,6 +188,32 @@ class QMoveEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pos.SET
+  def _setM_pos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QMoveEvent::m_pos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_pos', value, QPoint)
+    #  writes the data member QPoint QMoveEvent::m_pos
+    self.uglySide.call('ritual_set_10QMoveEvent5m_pos', self._valueOf(value))
+
+  @m_oldPos.SET
+  def _setM_oldPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QMoveEvent::m_oldPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_oldPos', value, QPoint)
+    #  writes the data member QPoint QMoveEvent::m_oldPos
+    self.uglySide.call(
+        'ritual_set_10QMoveEvent8m_oldPos', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

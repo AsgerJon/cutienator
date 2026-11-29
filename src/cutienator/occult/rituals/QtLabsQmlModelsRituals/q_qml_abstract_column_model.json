@@ -128,6 +128,26 @@
     ],
     "ritual_drop_QQmlAbstractColumnModel__std_optional_QVariantList": [
       "nothing", "address"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel8mColumns": ["address", "address"],
+    "ritual_set_23QQmlAbstractColumnModel8mColumns": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel19mComponentCompleted": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel19mComponentCompleted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel12mColumnCount": ["int", "address"],
+    "ritual_set_23QQmlAbstractColumnModel12mColumnCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQmlAbstractColumnModel10mRoleNames": [
+      "address", "address"
+    ],
+    "ritual_set_23QQmlAbstractColumnModel10mRoleNames": [
+      "nothing", "address", "address"
     ]
   }
 }

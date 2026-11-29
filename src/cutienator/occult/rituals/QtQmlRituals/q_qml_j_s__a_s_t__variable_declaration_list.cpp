@@ -289,3 +289,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST23VariableDeclarationList18last
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::VariableDeclarationList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member PatternElement *
+//      QQmlJS::AST::VariableDeclarationList::declaration
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::PatternElement *ritual_get_6QQmlJS3AST23VariableDeclarationList11declaration(
+    QQmlJS::AST::VariableDeclarationList *self) {
+  return self->declaration;
+}
+
+//  writes the data member PatternElement *
+//      QQmlJS::AST::VariableDeclarationList::declaration
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST23VariableDeclarationList11declaration(
+    QQmlJS::AST::VariableDeclarationList *self,
+    QQmlJS::AST::PatternElement *value) {
+  self->declaration = value;
+}
+
+//  reads the data member VariableDeclarationList *
+//      QQmlJS::AST::VariableDeclarationList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::VariableDeclarationList *ritual_get_6QQmlJS3AST23VariableDeclarationList4next(
+    QQmlJS::AST::VariableDeclarationList *self) {
+  return self->next;
+}
+
+//  writes the data member VariableDeclarationList *
+//      QQmlJS::AST::VariableDeclarationList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST23VariableDeclarationList4next(
+    QQmlJS::AST::VariableDeclarationList *self,
+    QQmlJS::AST::VariableDeclarationList *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::VariableDeclarationList::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST23VariableDeclarationList10commaToken(
+    QQmlJS::AST::VariableDeclarationList *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::VariableDeclarationList::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST23VariableDeclarationList10commaToken(
+    QQmlJS::AST::VariableDeclarationList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}

@@ -34,6 +34,8 @@
     "ritual_drop_QLottieFill__QLottieProperty4D_QVector4D": [
       "nothing", "address"
     ],
-    "ritual_drop_QLottieFill__QLottieProperty_qreal": ["nothing", "address"]
+    "ritual_drop_QLottieFill__QLottieProperty_qreal": ["nothing", "address"],
+    "ritual_get_11QLottieFill10m_fillRule": ["int", "address"],
+    "ritual_set_11QLottieFill10m_fillRule": ["nothing", "address", "int"]
   }
 }

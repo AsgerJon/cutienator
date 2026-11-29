@@ -207,3 +207,50 @@ bool ritual_own_ZNK15QSvgFeComposite19requiresSourceAlphaEv(
     const QSvgFeComposite *self) {
   return self->QSvgFeComposite::requiresSourceAlpha();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QSvgFeComposite::m_input2
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QSvgFeComposite8m_input2(QSvgFeComposite *self) {
+  return new QString(self->m_input2);
+}
+
+//  writes the data member QString QSvgFeComposite::m_input2
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgFeComposite8m_input2(
+    QSvgFeComposite *self,
+    const QString *value) {
+  self->m_input2 = *value;
+}
+
+//  reads the data member Operator QSvgFeComposite::m_operator
+extern "C" Q_DECL_EXPORT
+QSvgFeComposite::Operator ritual_get_15QSvgFeComposite10m_operator(
+    QSvgFeComposite *self) {
+  return self->m_operator;
+}
+
+//  writes the data member Operator QSvgFeComposite::m_operator
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgFeComposite10m_operator(
+    QSvgFeComposite *self,
+    QSvgFeComposite::Operator value) {
+  self->m_operator = value;
+}
+
+//  reads the data member QVector4D QSvgFeComposite::m_k
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_15QSvgFeComposite3m_k(QSvgFeComposite *self) {
+  return &self->m_k;
+}
+
+//  writes the data member QVector4D QSvgFeComposite::m_k
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSvgFeComposite3m_k(
+    QSvgFeComposite *self,
+    const QVector4D *value) {
+  self->m_k = *value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -55,7 +57,9 @@ class QSidebar(QListView):
   so far, 11 names in all: 'metaObject', 'goToUrl', 'sizeHint', 'setUrls',
   'addUrls', 'urls', 'event', 'focusInEvent', 'dragEnterEvent',
   'showContextMenu', 'removeEntry'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QSidebar that Python can read are attributes, 1 in all: 'urlModel';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +117,28 @@ class QSidebar(QListView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSidebar, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  urlModel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @urlModel.GET
+  def _getUrlModel(self) -> Optional[QUrlModel]:
+    """
+    Reads Qt's data member 'QUrlModel * QSidebar::urlModel'.
+    """
+    #  reads the data member QUrlModel * QSidebar::urlModel
+    address = self.uglySide.call('ritual_get_8QSidebar8urlModel')
+    from . import QUrlModel
+    return QUrlModel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -178,6 +198,20 @@ class QSidebar(QListView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @urlModel.SET
+  def _setUrlModel(self, value: QUrlModel) -> None:
+    """
+    Writes Qt's data member 'QUrlModel * QSidebar::urlModel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QUrlModel
+    if not isinstance(value, (QUrlModel, NoneType)):
+      raise TypeException('urlModel', value, QUrlModel, NoneType)
+    #  writes the data member QUrlModel * QSidebar::urlModel
+    self.uglySide.call(
+        'ritual_set_8QSidebar8urlModel', self._addressOf(value),
+    )
 
   @overload(QList[QUrl])
   def setUrls(self, list: QList[QUrl]) -> None:

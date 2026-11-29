@@ -48,3 +48,103 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QStaticTextItemD1Ev(QStaticTextItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+
+//  QStaticTextItem::QStaticTextItem(const QStaticTextItem &other)
+extern "C" Q_DECL_EXPORT
+QStaticTextItem *ritual_ZN15QStaticTextItemC1ERKS_(
+    const QStaticTextItem *other) {
+  return new QStaticTextItem(*other);
+}
+
+//  reads the data member int QStaticTextItem::numGlyphs
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStaticTextItem9numGlyphs(QStaticTextItem *self) {
+  return self->numGlyphs;
+}
+
+//  writes the data member int QStaticTextItem::numGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStaticTextItem9numGlyphs(
+    QStaticTextItem *self,
+    int value) {
+  self->numGlyphs = value;
+}
+
+//  reads the data member QFont QStaticTextItem::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_15QStaticTextItem4font(QStaticTextItem *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QStaticTextItem::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStaticTextItem4font(
+    QStaticTextItem *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QColor QStaticTextItem::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15QStaticTextItem5color(QStaticTextItem *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QStaticTextItem::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStaticTextItem5color(
+    QStaticTextItem *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member char QStaticTextItem::useBackendOptimizations
+extern "C" Q_DECL_EXPORT
+char ritual_get_15QStaticTextItem23useBackendOptimizations(
+    QStaticTextItem *self) {
+  return self->useBackendOptimizations;
+}
+
+//  writes the data member char QStaticTextItem::useBackendOptimizations
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStaticTextItem23useBackendOptimizations(
+    QStaticTextItem *self,
+    char value) {
+  self->useBackendOptimizations = value;
+}
+
+//  reads the data member char QStaticTextItem::userDataNeedsUpdate
+extern "C" Q_DECL_EXPORT
+char ritual_get_15QStaticTextItem19userDataNeedsUpdate(
+    QStaticTextItem *self) {
+  return self->userDataNeedsUpdate;
+}
+
+//  writes the data member char QStaticTextItem::userDataNeedsUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStaticTextItem19userDataNeedsUpdate(
+    QStaticTextItem *self,
+    char value) {
+  self->userDataNeedsUpdate = value;
+}
+
+//  reads the data member char QStaticTextItem::usesRawFont
+extern "C" Q_DECL_EXPORT
+char ritual_get_15QStaticTextItem11usesRawFont(QStaticTextItem *self) {
+  return self->usesRawFont;
+}
+
+//  writes the data member char QStaticTextItem::usesRawFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStaticTextItem11usesRawFont(
+    QStaticTextItem *self,
+    char value) {
+  self->usesRawFont = value;
+}

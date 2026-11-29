@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCCachedPathFillProperties yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QCCachedPathFillProperties yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QCCachedPathFillProperties that Python can read are attributes, 2 in all:
+  'antialias', 'renderHints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +85,13 @@ class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCCachedPathFillProperties, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  antialias = Field()
+  renderHints = Field()
 
   #  Virtual Variables
 
@@ -84,9 +99,55 @@ class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @antialias.GET
+  def _getAntialias(self) -> float:
+    """
+    Reads Qt's data member 'float QCCachedPathFillProperties::antialias'.
+    """
+    #  reads the data member float QCCachedPathFillProperties::antialias
+    return self.uglySide.call(
+        'ritual_get_26QCCachedPathFillProperties9antialias',
+    )
+
+  @renderHints.GET
+  def _getRenderHints(self) -> int:
+    """
+    Reads Qt's data member 'int QCCachedPathFillProperties::renderHints'.
+    """
+    #  reads the data member int QCCachedPathFillProperties::renderHints
+    return self.uglySide.call(
+        'ritual_get_26QCCachedPathFillProperties11renderHints',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @antialias.SET
+  def _setAntialias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QCCachedPathFillProperties::antialias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('antialias', value, int, float)
+    #  writes the data member float QCCachedPathFillProperties::antialias
+    self.uglySide.call(
+        'ritual_set_26QCCachedPathFillProperties9antialias', value,
+    )
+
+  @renderHints.SET
+  def _setRenderHints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCCachedPathFillProperties::renderHints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('renderHints', value, int)
+    #  writes the data member int QCCachedPathFillProperties::renderHints
+    self.uglySide.call(
+        'ritual_set_26QCCachedPathFillProperties11renderHints', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +157,59 @@ class QCCachedPathFillProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCCachedPathFillProperties:
+    """
+    Gives a new QCCachedPathFillProperties made by Qt's copy constructor: a
+    C++ QCCachedPathFillProperties of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QCCachedPathFillProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QCCachedPathFillProperties:
+    """As '__copy__': C++ copies a QCCachedPathFillProperties whole."""
+    return QCCachedPathFillProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCCachedPathFillProperties::QCCachedPathFillProperties()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qccachedpathfillproperties.html
+    """
+    #  QCCachedPathFillProperties::QCCachedPathFillProperties()
+    self._noteCreation(QCCachedPathFillProperties, lambda: Rituals.call(
+        'ritual_ZN26QCCachedPathFillPropertiesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCCachedPathFillProperties) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCCachedPathFillProperties::QCCachedPathFillProperties(const
+    QCCachedPathFillProperties &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qccachedpathfillproperties.html
+
+    Parameters
+    ----------
+
+    other : QCCachedPathFillProperties
+      Passed on as a value: Qt reads the C++ QCCachedPathFillProperties,
+      which stays Python's own.
+    """
+    #  QCCachedPathFillProperties::QCCachedPathFillProperties(const
+    #      QCCachedPathFillProperties &other)
+    self._noteCreation(QCCachedPathFillProperties, lambda: Rituals.call(
+        'ritual_ZN26QCCachedPathFillPropertiesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -38,6 +38,16 @@
     ],
     "ritual_ZN24QPlatformVideoFrameInput14encoderUpdatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QPlatformVideoFrameInput18m_encoderInterface": [
+      "address", "address"
+    ],
+    "ritual_set_24QPlatformVideoFrameInput18m_encoderInterface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QPlatformVideoFrameInput8m_format": ["address", "address"],
+    "ritual_set_24QPlatformVideoFrameInput8m_format": [
+      "nothing", "address", "address"
     ]
   }
 }

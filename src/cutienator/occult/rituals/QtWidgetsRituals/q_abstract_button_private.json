@@ -45,6 +45,90 @@
     ],
     "ritual_own_ZNK22QAbstractButtonPrivate16styleButtonStateE6QFlagsIN6QStyle9StateFlagEE": [
       "int", "address", "int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate4text": ["text", "address"],
+    "ritual_set_22QAbstractButtonPrivate4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QAbstractButtonPrivate4icon": ["address", "address"],
+    "ritual_set_22QAbstractButtonPrivate4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractButtonPrivate8iconSize": ["address", "address"],
+    "ritual_set_22QAbstractButtonPrivate8iconSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractButtonPrivate8shortcut": ["address", "address"],
+    "ritual_set_22QAbstractButtonPrivate8shortcut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractButtonPrivate10shortcutId": ["int", "address"],
+    "ritual_set_22QAbstractButtonPrivate10shortcutId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate9checkable": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate9checkable": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate7checked": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate7checked": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate10autoRepeat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate10autoRepeat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate13autoExclusive": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate13autoExclusive": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate4down": ["unsigned int", "address"],
+    "ritual_set_22QAbstractButtonPrivate4down": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate12blockRefresh": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate12blockRefresh": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate7pressed": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate7pressed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate5group": ["address", "address"],
+    "ritual_set_22QAbstractButtonPrivate5group": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractButtonPrivate15autoRepeatDelay": [
+      "int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate15autoRepeatDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate18autoRepeatInterval": [
+      "int", "address"
+    ],
+    "ritual_set_22QAbstractButtonPrivate18autoRepeatInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate11controlType": ["int", "address"],
+    "ritual_set_22QAbstractButtonPrivate11controlType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QAbstractButtonPrivate8sizeHint": ["address", "address"],
+    "ritual_set_22QAbstractButtonPrivate8sizeHint": [
+      "nothing", "address", "address"
     ]
   }
 }

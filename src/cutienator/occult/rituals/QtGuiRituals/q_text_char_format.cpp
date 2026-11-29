@@ -600,3 +600,14 @@ void ritual_drop_QTextCharFormat__QMap_QFont_Tag_float(
     QMap<QFont::Tag, float> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextCharFormat::QTextCharFormat(const QTextCharFormat &other)
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_ZN15QTextCharFormatC1ERKS_(
+    const QTextCharFormat *other) {
+  return new QTextCharFormat(*other);
+}

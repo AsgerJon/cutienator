@@ -176,6 +176,60 @@
     ],
     "ritual_drop_QDeclarativeSearchResultModel__QQmlListProperty_QDeclarativeCategory": [
       "nothing", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel12m_categories": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel12m_categories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel17m_visibilityScope": [
+      "int", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel17m_visibilityScope": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel9m_results": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel9m_results": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel15m_resultsBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel15m_resultsBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel8m_places": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel8m_places": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel7m_icons": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel7m_icons": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel17m_favoritesPlugin": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel17m_favoritesPlugin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel17m_matchParameters": [
+      "address", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel17m_matchParameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QDeclarativeSearchResultModel13m_incremental": [
+      "bool", "address"
+    ],
+    "ritual_set_29QDeclarativeSearchResultModel13m_incremental": [
+      "nothing", "address", "bool"
     ]
   }
 }

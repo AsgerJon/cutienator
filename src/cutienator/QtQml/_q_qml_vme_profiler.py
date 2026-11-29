@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +56,9 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
 
   Every function of Qt's QQmlVmeProfiler that has a ritual and that Python
   can call so far, 3 names in all: 'init', 'pop', 'push'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QQmlVmeProfiler
+  that Python can read are attributes, 1 in all: 'profiler'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,12 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlVmeProfiler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  profiler = Field()
 
   #  Virtual Variables
 
@@ -104,9 +115,33 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @profiler.GET
+  def _getProfiler(self) -> Optional[QQmlProfiler]:
+    """
+    Reads Qt's data member 'QQmlProfiler * QQmlVmeProfiler::profiler'.
+    """
+    #  reads the data member QQmlProfiler * QQmlVmeProfiler::profiler
+    address = self.uglySide.call('ritual_get_15QQmlVmeProfiler8profiler')
+    from . import QQmlProfiler
+    return QQmlProfiler._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @profiler.SET
+  def _setProfiler(self, value: QQmlProfiler) -> None:
+    """
+    Writes Qt's data member 'QQmlProfiler * QQmlVmeProfiler::profiler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlProfiler
+    if not isinstance(value, (QQmlProfiler, NoneType)):
+      raise TypeException('profiler', value, QQmlProfiler, NoneType)
+    #  writes the data member QQmlProfiler * QQmlVmeProfiler::profiler
+    self.uglySide.call(
+        'ritual_set_15QQmlVmeProfiler8profiler', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +150,18 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlVmeProfiler:
+    """
+    Gives a new QQmlVmeProfiler made by Qt's copy constructor: a C++
+    QQmlVmeProfiler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlVmeProfiler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlVmeProfiler:
+    """As '__copy__': C++ copies a QQmlVmeProfiler whole."""
+    return QQmlVmeProfiler(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +179,27 @@ class QQmlVmeProfiler(QQmlProfilerDefinitions):
     #  QQmlVmeProfiler::QQmlVmeProfiler()
     self._noteCreation(QQmlVmeProfiler, lambda: Rituals.call(
         'ritual_ZN15QQmlVmeProfilerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlVmeProfiler) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlVmeProfiler::QQmlVmeProfiler(const
+    QQmlVmeProfiler &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlvmeprofiler.html#QQmlVmeProfiler
+
+    Parameters
+    ----------
+
+    other : QQmlVmeProfiler
+      Passed on as a value: Qt reads the C++ QQmlVmeProfiler, which stays
+      Python's own.
+    """
+    #  QQmlVmeProfiler::QQmlVmeProfiler(const QQmlVmeProfiler &other)
+    self._noteCreation(QQmlVmeProfiler, lambda: Rituals.call(
+        'ritual_ZN15QQmlVmeProfilerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

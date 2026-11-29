@@ -18,6 +18,10 @@
     "ritual_ZNK25QProtobufRepeatedIterator7hasNextEv": ["bool", "address"],
     "ritual_ZN25QProtobufRepeatedIterator4nextEv": ["address", "address"],
     "ritual_ZN25QProtobufRepeatedIterator7addNextEv": ["address", "address"],
-    "ritual_ZN25QProtobufRepeatedIterator4pushEv": ["nothing", "address"]
+    "ritual_ZN25QProtobufRepeatedIterator4pushEv": ["nothing", "address"],
+    "ritual_get_25QProtobufRepeatedIterator6m_impl": ["address", "address"],
+    "ritual_set_25QProtobufRepeatedIterator6m_impl": [
+      "nothing", "address", "address"
+    ]
   }
 }

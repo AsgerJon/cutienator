@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -48,7 +49,7 @@ class QSSGSubRenderPass(QSSGCommand):
 
   Every function of Qt's QSSGSubRenderPass that has a ritual and that Python
   can call so far, 1 name in all: 'addDebug'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +58,9 @@ class QSSGSubRenderPass(QSSGCommand):
     names the enum 'QSSGResourceId', whose class cannot be named here.
   - Qt's 'QSSGSubRenderPass::~QSSGSubRenderPass()': the destructor: Python
     removes its C++ QSSGSubRenderPass by it, and has no other use for it.
+  - Qt's 'reads the data member QSSGResourceId
+    QSSGSubRenderPass::m_userPassId': gives the enum 'QSSGResourceId', whose
+    class cannot be named here.
 
   What to expect
   --------------
@@ -116,6 +120,18 @@ class QSSGSubRenderPass(QSSGCommand):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGSubRenderPass:
+    """
+    Gives a new QSSGSubRenderPass made by Qt's copy constructor: a C++
+    QSSGSubRenderPass of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGSubRenderPass(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGSubRenderPass:
+    """As '__copy__': C++ copies a QSSGSubRenderPass whole."""
+    return QSSGSubRenderPass(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +148,28 @@ class QSSGSubRenderPass(QSSGCommand):
     #  QSSGSubRenderPass::QSSGSubRenderPass()
     self._noteCreation(QSSGSubRenderPass, lambda: Rituals.call(
         'ritual_ZN17QSSGSubRenderPassC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGSubRenderPass) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGSubRenderPass::QSSGSubRenderPass(const QSSGSubRenderPass &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgsubrenderpass.html#QSSGSubRenderPass
+
+    Parameters
+    ----------
+
+    other : QSSGSubRenderPass
+      Passed on as a value: Qt reads the C++ QSSGSubRenderPass, which stays
+      Python's own.
+    """
+    #  QSSGSubRenderPass::QSSGSubRenderPass(const QSSGSubRenderPass &other)
+    self._noteCreation(QSSGSubRenderPass, lambda: Rituals.call(
+        'ritual_ZN17QSSGSubRenderPassC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

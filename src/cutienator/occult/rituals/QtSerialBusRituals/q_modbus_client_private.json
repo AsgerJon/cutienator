@@ -47,6 +47,19 @@
     "ritual_own_ZN20QModbusClientPrivate14enqueueRequestERK14QModbusRequestiRK15QModbusDataUnitN12QModbusReply9ReplyTypeE": [
       "address", "address", "address", "int", "address", "int"
     ],
-    "ritual_own_ZNK20QModbusClientPrivate6isOpenEv": ["bool", "address"]
+    "ritual_own_ZNK20QModbusClientPrivate6isOpenEv": ["bool", "address"],
+    "ritual_ZN20QModbusClientPrivateC1Ev": ["address"],
+    "ritual_get_20QModbusClientPrivate17m_numberOfRetries": [
+      "int", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate17m_numberOfRetries": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QModbusClientPrivate25m_responseTimeoutDuration": [
+      "int", "address"
+    ],
+    "ritual_set_20QModbusClientPrivate25m_responseTimeoutDuration": [
+      "nothing", "address", "int"
+    ]
   }
 }

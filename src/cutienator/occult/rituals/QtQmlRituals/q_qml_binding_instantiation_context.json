@@ -15,6 +15,39 @@
     "ritual_ZNK31QQmlBindingInstantiationContext26instantiatingPropertyCacheEv": [
       "address", "address"
     ],
-    "ritual_ZN31QQmlBindingInstantiationContextD1Ev": ["nothing", "address"]
+    "ritual_ZN31QQmlBindingInstantiationContextD1Ev": ["nothing", "address"],
+    "ritual_ZN31QQmlBindingInstantiationContextC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QQmlBindingInstantiationContext22referencingObjectIndex": [
+      "int", "address"
+    ],
+    "ritual_set_31QQmlBindingInstantiationContext22referencingObjectIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QQmlBindingInstantiationContext20instantiatingBinding": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlBindingInstantiationContext20instantiatingBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlBindingInstantiationContext25instantiatingPropertyName": [
+      "text", "address"
+    ],
+    "ritual_set_31QQmlBindingInstantiationContext25instantiatingPropertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_31QQmlBindingInstantiationContext30referencingObjectPropertyCache": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlBindingInstantiationContext30referencingObjectPropertyCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlBindingInstantiationContext21instantiatingProperty": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlBindingInstantiationContext21instantiatingProperty": [
+      "nothing", "address", "address"
+    ]
   }
 }

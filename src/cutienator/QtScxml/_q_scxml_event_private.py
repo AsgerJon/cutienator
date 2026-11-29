@@ -14,21 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QScxmlEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray
-  from . import QScxmlEvent
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QScxmlEvent = WAIT['QScxmlEvent']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -49,7 +47,10 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QScxmlEventPrivate that has a ritual and that Python
   can call so far, 1 name in all: 'debugString'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QScxmlEventPrivate that
+  Python can read are attributes, 8 in all: 'name', 'eventType', 'data',
+  'sendid', 'origin', 'originType', 'invokeId', 'delayInMiliSecs'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +126,19 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlEventPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  eventType = Field()
+  data = Field()
+  sendid = Field()
+  origin = Field()
+  originType = Field()
+  invokeId = Field()
+  delayInMiliSecs = Field()
 
   #  Virtual Variables
 
@@ -132,9 +146,181 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventPrivate::name'.
+    """
+    #  reads the data member QString QScxmlEventPrivate::name
+    return self.uglySide.call('ritual_get_18QScxmlEventPrivate4name')
+
+  @eventType.GET
+  def _getEventType(self) -> QScxmlEvent.EventType:
+    """
+    Reads Qt's data member 'QScxmlEvent::EventType
+    QScxmlEventPrivate::eventType'.
+    """
+    #  reads the data member QScxmlEvent::EventType
+    #      QScxmlEventPrivate::eventType
+    return QScxmlEvent.EventType(self.uglySide.call(
+        'ritual_get_18QScxmlEventPrivate9eventType',
+    ))
+
+  @data.GET
+  def _getData(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QScxmlEventPrivate::data' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QScxmlEventPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QScxmlEventPrivate::data
+    address = self.uglySide.call('ritual_get_18QScxmlEventPrivate4data')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @sendid.GET
+  def _getSendid(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventPrivate::sendid'.
+    """
+    #  reads the data member QString QScxmlEventPrivate::sendid
+    return self.uglySide.call('ritual_get_18QScxmlEventPrivate6sendid')
+
+  @origin.GET
+  def _getOrigin(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventPrivate::origin'.
+    """
+    #  reads the data member QString QScxmlEventPrivate::origin
+    return self.uglySide.call('ritual_get_18QScxmlEventPrivate6origin')
+
+  @originType.GET
+  def _getOriginType(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventPrivate::originType'.
+    """
+    #  reads the data member QString QScxmlEventPrivate::originType
+    return self.uglySide.call('ritual_get_18QScxmlEventPrivate10originType')
+
+  @invokeId.GET
+  def _getInvokeId(self) -> str:
+    """
+    Reads Qt's data member 'QString QScxmlEventPrivate::invokeId'.
+    """
+    #  reads the data member QString QScxmlEventPrivate::invokeId
+    return self.uglySide.call('ritual_get_18QScxmlEventPrivate8invokeId')
+
+  @delayInMiliSecs.GET
+  def _getDelayInMiliSecs(self) -> int:
+    """
+    Reads Qt's data member 'int QScxmlEventPrivate::delayInMiliSecs'.
+    """
+    #  reads the data member int QScxmlEventPrivate::delayInMiliSecs
+    return self.uglySide.call(
+        'ritual_get_18QScxmlEventPrivate15delayInMiliSecs',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventPrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QScxmlEventPrivate::name
+    self.uglySide.call('ritual_set_18QScxmlEventPrivate4name', value)
+
+  @eventType.SET
+  def _setEventType(self, value: QScxmlEvent.EventType) -> None:
+    """
+    Writes Qt's data member 'QScxmlEvent::EventType
+    QScxmlEventPrivate::eventType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QScxmlEvent.EventType):
+      raise TypeException('eventType', value, QScxmlEvent.EventType)
+    #  writes the data member QScxmlEvent::EventType
+    #      QScxmlEventPrivate::eventType
+    self.uglySide.call(
+        'ritual_set_18QScxmlEventPrivate9eventType', value.value,
+    )
+
+  @data.SET
+  def _setData(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QScxmlEventPrivate::data'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('data', value, QVariant)
+    #  writes the data member QVariant QScxmlEventPrivate::data
+    self.uglySide.call(
+        'ritual_set_18QScxmlEventPrivate4data', self._valueOf(value),
+    )
+
+  @sendid.SET
+  def _setSendid(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventPrivate::sendid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('sendid', value, str)
+    #  writes the data member QString QScxmlEventPrivate::sendid
+    self.uglySide.call('ritual_set_18QScxmlEventPrivate6sendid', value)
+
+  @origin.SET
+  def _setOrigin(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventPrivate::origin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('origin', value, str)
+    #  writes the data member QString QScxmlEventPrivate::origin
+    self.uglySide.call('ritual_set_18QScxmlEventPrivate6origin', value)
+
+  @originType.SET
+  def _setOriginType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventPrivate::originType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('originType', value, str)
+    #  writes the data member QString QScxmlEventPrivate::originType
+    self.uglySide.call('ritual_set_18QScxmlEventPrivate10originType', value)
+
+  @invokeId.SET
+  def _setInvokeId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QScxmlEventPrivate::invokeId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('invokeId', value, str)
+    #  writes the data member QString QScxmlEventPrivate::invokeId
+    self.uglySide.call('ritual_set_18QScxmlEventPrivate8invokeId', value)
+
+  @delayInMiliSecs.SET
+  def _setDelayInMiliSecs(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QScxmlEventPrivate::delayInMiliSecs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('delayInMiliSecs', value, int)
+    #  writes the data member int QScxmlEventPrivate::delayInMiliSecs
+    self.uglySide.call(
+        'ritual_set_18QScxmlEventPrivate15delayInMiliSecs', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +329,18 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QScxmlEventPrivate:
+    """
+    Gives a new QScxmlEventPrivate made by Qt's copy constructor: a C++
+    QScxmlEventPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QScxmlEventPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QScxmlEventPrivate:
+    """As '__copy__': C++ copies a QScxmlEventPrivate whole."""
+    return QScxmlEventPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +359,29 @@ class QScxmlEventPrivate(CuteMixin, metaclass=MetaCute):
     #  QScxmlEventPrivate::QScxmlEventPrivate()
     self._noteCreation(QScxmlEventPrivate, lambda: Rituals.call(
         'ritual_ZN18QScxmlEventPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScxmlEventPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlEventPrivate::QScxmlEventPrivate(const QScxmlEventPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmleventprivate.html#QScxmlEventPrivate
+
+    Parameters
+    ----------
+
+    other : QScxmlEventPrivate
+      Passed on as a value: Qt reads the C++ QScxmlEventPrivate, which stays
+      Python's own.
+    """
+    #  QScxmlEventPrivate::QScxmlEventPrivate(const QScxmlEventPrivate
+    #      &other)
+    self._noteCreation(QScxmlEventPrivate, lambda: Rituals.call(
+        'ritual_ZN18QScxmlEventPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

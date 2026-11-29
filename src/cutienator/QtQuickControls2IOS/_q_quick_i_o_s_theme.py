@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,8 +48,8 @@ class QQuickIOSTheme(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickIOSTheme that has a ritual and that Python can
-  call so far, 1 name in all: 'initialize'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  call so far, 1 name in all: 'initialize'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,9 +134,54 @@ class QQuickIOSTheme(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickIOSTheme:
+    """
+    Gives a new QQuickIOSTheme made by Qt's copy constructor: a C++
+    QQuickIOSTheme of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickIOSTheme(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickIOSTheme:
+    """As '__copy__': C++ copies a QQuickIOSTheme whole."""
+    return QQuickIOSTheme(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickIOSTheme::QQuickIOSTheme()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickiostheme.html#QQuickIOSTheme
+    """
+    #  QQuickIOSTheme::QQuickIOSTheme()
+    self._noteCreation(QQuickIOSTheme, lambda: Rituals.call(
+        'ritual_ZN14QQuickIOSThemeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickIOSTheme) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickIOSTheme::QQuickIOSTheme(const
+    QQuickIOSTheme &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickiostheme.html#QQuickIOSTheme
+
+    Parameters
+    ----------
+
+    other : QQuickIOSTheme
+      Passed on as a value: Qt reads the C++ QQuickIOSTheme, which stays
+      Python's own.
+    """
+    #  QQuickIOSTheme::QQuickIOSTheme(const QQuickIOSTheme &other)
+    self._noteCreation(QQuickIOSTheme, lambda: Rituals.call(
+        'ritual_ZN14QQuickIOSThemeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

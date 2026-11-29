@@ -15,3 +15,37 @@ bool ritual_ZN3QV422PersistentValueStorage8IteratorneERKS1_(
     const QV4::PersistentValueStorage::Iterator *other) {
   return self->operator!=(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QV4::PersistentValueStorage::Iterator::p
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV422PersistentValueStorage8Iterator1p(
+    QV4::PersistentValueStorage::Iterator *self) {
+  return self->p;
+}
+
+//  writes the data member void * QV4::PersistentValueStorage::Iterator::p
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV422PersistentValueStorage8Iterator1p(
+    QV4::PersistentValueStorage::Iterator *self,
+    void *value) {
+  self->p = value;
+}
+
+//  reads the data member int QV4::PersistentValueStorage::Iterator::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV422PersistentValueStorage8Iterator5index(
+    QV4::PersistentValueStorage::Iterator *self) {
+  return self->index;
+}
+
+//  writes the data member int QV4::PersistentValueStorage::Iterator::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV422PersistentValueStorage8Iterator5index(
+    QV4::PersistentValueStorage::Iterator *self,
+    int value) {
+  self->index = value;
+}

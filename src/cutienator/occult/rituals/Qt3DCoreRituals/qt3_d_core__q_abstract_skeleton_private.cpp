@@ -107,3 +107,79 @@ bool ritual_take_Qt3DCore_QAbstractSkeletonPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_QAbstractSkeletonPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member SkeletonType
+//      Qt3DCore::QAbstractSkeletonPrivate::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAbstractSkeletonPrivate::SkeletonType ritual_get_8Qt3DCore24QAbstractSkeletonPrivate6m_type(
+    Qt3DCore::QAbstractSkeletonPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member SkeletonType
+//      Qt3DCore::QAbstractSkeletonPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24QAbstractSkeletonPrivate6m_type(
+    Qt3DCore::QAbstractSkeletonPrivate *self,
+    Qt3DCore::QAbstractSkeletonPrivate::SkeletonType value) {
+  self->m_type = value;
+}
+
+//  reads the data member int
+//      Qt3DCore::QAbstractSkeletonPrivate::m_jointCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_jointCount(
+    Qt3DCore::QAbstractSkeletonPrivate *self) {
+  return self->m_jointCount;
+}
+
+//  writes the data member int
+//      Qt3DCore::QAbstractSkeletonPrivate::m_jointCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_jointCount(
+    Qt3DCore::QAbstractSkeletonPrivate *self,
+    int value) {
+  self->m_jointCount = value;
+}
+
+//  reads the data member QVector<Sqt>
+//      Qt3DCore::QAbstractSkeletonPrivate::m_localPoses
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::Sqt> *ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_localPoses(
+    Qt3DCore::QAbstractSkeletonPrivate *self) {
+  return &self->m_localPoses;
+}
+
+//  writes the data member QVector<Sqt>
+//      Qt3DCore::QAbstractSkeletonPrivate::m_localPoses
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_localPoses(
+    Qt3DCore::QAbstractSkeletonPrivate *self,
+    const QList<Qt3DCore::Sqt> *value) {
+  self->m_localPoses = *value;
+}
+
+//  reads the data member QVector<QString>
+//      Qt3DCore::QAbstractSkeletonPrivate::m_jointNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_jointNames(
+    Qt3DCore::QAbstractSkeletonPrivate *self) {
+  return &self->m_jointNames;
+}
+
+//  writes the data member QVector<QString>
+//      Qt3DCore::QAbstractSkeletonPrivate::m_jointNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_jointNames(
+    Qt3DCore::QAbstractSkeletonPrivate *self,
+    const QList<QString> *value) {
+  self->m_jointNames = *value;
+}

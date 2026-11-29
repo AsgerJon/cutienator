@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObjectPrivate
+from ..QtCore import Qt, QMap, QObjectPrivate, QStringList
+from . import QQuickDrag
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -63,7 +66,13 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
   'itemGeometryChanged', 'itemParentChanged', 'updatePosition',
   'restartDrag', 'deliverEnterEvent', 'deliverMoveEvent',
   'deliverLeaveEvent', 'deliverEvent', 'startDrag', 'createMimeData',
-  'loadPixmap'. It can be made from Python, in 1 way; see '__init__'.
+  'loadPixmap'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickDragAttachedPrivate that Python can read are
+  attributes, 19 in all: 'dragGrabber', 'attachedItem', 'mimeData',
+  'proposedAction', 'supportedActions', 'active', 'listening', 'inEvent',
+  'executingNativeDrag', 'dragRestarted', 'itemMoved', 'eventQueued',
+  'overrideActions', 'hotSpot', 'imageSource', 'imageSourceSize', 'keys',
+  'externalMimeData', 'dragType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +189,273 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDragAttachedPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dragGrabber = Field()
+  attachedItem = Field()
+  mimeData = Field()
+  proposedAction = Field()
+  supportedActions = Field()
+  active = Field()
+  listening = Field()
+  inEvent = Field()
+  executingNativeDrag = Field()
+  dragRestarted = Field()
+  itemMoved = Field()
+  eventQueued = Field()
+  overrideActions = Field()
+  hotSpot = Field()
+  imageSource = Field()
+  imageSourceSize = Field()
+  keys = Field()
+  externalMimeData = Field()
+  dragType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dragGrabber.GET
+  def _getDragGrabber(self) -> QQuickDragGrabber:
+    """
+    Reads Qt's data member 'QQuickDragGrabber
+    QQuickDragAttachedPrivate::dragGrabber' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickDragAttachedPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickDragGrabber
+    #      QQuickDragAttachedPrivate::dragGrabber
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate11dragGrabber',
+    )
+    from . import QQuickDragGrabber
+    return QQuickDragGrabber._cuteInside(address, self)
+
+  @attachedItem.GET
+  def _getAttachedItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickDragAttachedPrivate::attachedItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickDragAttachedPrivate::attachedItem
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate12attachedItem',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @mimeData.GET
+  def _getMimeData(self) -> Optional[QQuickDragMimeData]:
+    """
+    Reads Qt's data member 'QQuickDragMimeData *
+    QQuickDragAttachedPrivate::mimeData'.
+    """
+    #  reads the data member QQuickDragMimeData *
+    #      QQuickDragAttachedPrivate::mimeData
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate8mimeData',
+    )
+    from . import QQuickDragMimeData
+    return QQuickDragMimeData._cuteAt(address)
+
+  @proposedAction.GET
+  def _getProposedAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction
+    QQuickDragAttachedPrivate::proposedAction'.
+    """
+    #  reads the data member Qt::DropAction
+    #      QQuickDragAttachedPrivate::proposedAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate14proposedAction',
+    ))
+
+  @supportedActions.GET
+  def _getSupportedActions(self) -> Qt.DropActions:
+    """
+    Reads Qt's data member 'Qt::DropActions
+    QQuickDragAttachedPrivate::supportedActions'.
+    """
+    #  reads the data member Qt::DropActions
+    #      QQuickDragAttachedPrivate::supportedActions
+    return Qt.DropActions(self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate16supportedActions',
+    ))
+
+  @active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::active'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::active
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate6active',
+    )
+
+  @listening.GET
+  def _getListening(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::listening'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::listening
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate9listening',
+    )
+
+  @inEvent.GET
+  def _getInEvent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::inEvent'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::inEvent
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate7inEvent',
+    )
+
+  @executingNativeDrag.GET
+  def _getExecutingNativeDrag(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickDragAttachedPrivate::executingNativeDrag'.
+    """
+    #  reads the data member bool
+    #      QQuickDragAttachedPrivate::executingNativeDrag
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate19executingNativeDrag',
+    )
+
+  @dragRestarted.GET
+  def _getDragRestarted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::dragRestarted'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::dragRestarted
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate13dragRestarted',
+    )
+
+  @itemMoved.GET
+  def _getItemMoved(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::itemMoved'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::itemMoved
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate9itemMoved',
+    )
+
+  @eventQueued.GET
+  def _getEventQueued(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::eventQueued'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::eventQueued
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate11eventQueued',
+    )
+
+  @overrideActions.GET
+  def _getOverrideActions(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAttachedPrivate::overrideActions'.
+    """
+    #  reads the data member bool QQuickDragAttachedPrivate::overrideActions
+    return self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate15overrideActions',
+    )
+
+  @hotSpot.GET
+  def _getHotSpot(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickDragAttachedPrivate::hotSpot' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDragAttachedPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickDragAttachedPrivate::hotSpot
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate7hotSpot',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @imageSource.GET
+  def _getImageSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickDragAttachedPrivate::imageSource' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDragAttachedPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickDragAttachedPrivate::imageSource
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate11imageSource',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @imageSourceSize.GET
+  def _getImageSourceSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickDragAttachedPrivate::imageSourceSize'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDragAttachedPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQuickDragAttachedPrivate::imageSourceSize
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate15imageSourceSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @keys.GET
+  def _getKeys(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickDragAttachedPrivate::keys' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickDragAttachedPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QQuickDragAttachedPrivate::keys
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate4keys',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @externalMimeData.GET
+  def _getExternalMimeData(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap
+    QQuickDragAttachedPrivate::externalMimeData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickDragAttachedPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariantMap
+    #      QQuickDragAttachedPrivate::externalMimeData
+    address = self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate16externalMimeData',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @dragType.GET
+  def _getDragType(self) -> QQuickDrag.DragType:
+    """
+    Reads Qt's data member 'QQuickDrag::DragType
+    QQuickDragAttachedPrivate::dragType'.
+    """
+    #  reads the data member QQuickDrag::DragType
+    #      QQuickDragAttachedPrivate::dragType
+    return QQuickDrag.DragType(self.uglySide.call(
+        'ritual_get_25QQuickDragAttachedPrivate8dragType',
+    ))
 
   def createMimeData(self) -> Optional[QMimeData]:
     """
@@ -212,6 +482,292 @@ class QQuickDragAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dragGrabber.SET
+  def _setDragGrabber(self, value: QQuickDragGrabber) -> None:
+    """
+    Writes Qt's data member 'QQuickDragGrabber
+    QQuickDragAttachedPrivate::dragGrabber'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickDragGrabber
+    if not isinstance(value, QQuickDragGrabber):
+      raise TypeException('dragGrabber', value, QQuickDragGrabber)
+    #  writes the data member QQuickDragGrabber
+    #      QQuickDragAttachedPrivate::dragGrabber
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate11dragGrabber',
+        self._valueOf(value),
+    )
+
+  @attachedItem.SET
+  def _setAttachedItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickDragAttachedPrivate::attachedItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('attachedItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickDragAttachedPrivate::attachedItem
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate12attachedItem',
+        self._addressOf(value),
+    )
+
+  @mimeData.SET
+  def _setMimeData(self, value: QQuickDragMimeData) -> None:
+    """
+    Writes Qt's data member 'QQuickDragMimeData *
+    QQuickDragAttachedPrivate::mimeData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickDragMimeData
+    if not isinstance(value, (QQuickDragMimeData, NoneType)):
+      raise TypeException('mimeData', value, QQuickDragMimeData, NoneType)
+    #  writes the data member QQuickDragMimeData *
+    #      QQuickDragAttachedPrivate::mimeData
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate8mimeData',
+        self._addressOf(value),
+    )
+
+  @proposedAction.SET
+  def _setProposedAction(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction
+    QQuickDragAttachedPrivate::proposedAction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('proposedAction', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction
+    #      QQuickDragAttachedPrivate::proposedAction
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate14proposedAction',
+        value.value,
+    )
+
+  @supportedActions.SET
+  def _setSupportedActions(self, value: Qt.DropActions) -> None:
+    """
+    Writes Qt's data member 'Qt::DropActions
+    QQuickDragAttachedPrivate::supportedActions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropActions):
+      raise TypeException('supportedActions', value, Qt.DropActions)
+    #  writes the data member Qt::DropActions
+    #      QQuickDragAttachedPrivate::supportedActions
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate16supportedActions',
+        value.value,
+    )
+
+  @active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAttachedPrivate::active'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('active', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::active
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate6active', value,
+    )
+
+  @listening.SET
+  def _setListening(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAttachedPrivate::listening'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('listening', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::listening
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate9listening', value,
+    )
+
+  @inEvent.SET
+  def _setInEvent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAttachedPrivate::inEvent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inEvent', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::inEvent
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate7inEvent', value,
+    )
+
+  @executingNativeDrag.SET
+  def _setExecutingNativeDrag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickDragAttachedPrivate::executingNativeDrag'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('executingNativeDrag', value, bool)
+    #  writes the data member bool
+    #      QQuickDragAttachedPrivate::executingNativeDrag
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate19executingNativeDrag', value,
+    )
+
+  @dragRestarted.SET
+  def _setDragRestarted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAttachedPrivate::dragRestarted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dragRestarted', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::dragRestarted
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate13dragRestarted', value,
+    )
+
+  @itemMoved.SET
+  def _setItemMoved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAttachedPrivate::itemMoved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('itemMoved', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::itemMoved
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate9itemMoved', value,
+    )
+
+  @eventQueued.SET
+  def _setEventQueued(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAttachedPrivate::eventQueued'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('eventQueued', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::eventQueued
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate11eventQueued', value,
+    )
+
+  @overrideActions.SET
+  def _setOverrideActions(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickDragAttachedPrivate::overrideActions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('overrideActions', value, bool)
+    #  writes the data member bool QQuickDragAttachedPrivate::overrideActions
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate15overrideActions', value,
+    )
+
+  @hotSpot.SET
+  def _setHotSpot(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickDragAttachedPrivate::hotSpot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('hotSpot', value, QPointF)
+    #  writes the data member QPointF QQuickDragAttachedPrivate::hotSpot
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate7hotSpot',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @imageSource.SET
+  def _setImageSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickDragAttachedPrivate::imageSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('imageSource', value, QUrl)
+    #  writes the data member QUrl QQuickDragAttachedPrivate::imageSource
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate11imageSource',
+        self._valueOf(value),
+    )
+
+  @imageSourceSize.SET
+  def _setImageSourceSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QQuickDragAttachedPrivate::imageSourceSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('imageSourceSize', value, QSize)
+    #  writes the data member QSize
+    #      QQuickDragAttachedPrivate::imageSourceSize
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate15imageSourceSize',
+        self._valueOf(value),
+    )
+
+  @keys.SET
+  def _setKeys(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickDragAttachedPrivate::keys'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('keys', value, QStringList)
+    #  writes the data member QStringList QQuickDragAttachedPrivate::keys
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate4keys', self._valueOf(value),
+    )
+
+  @externalMimeData.SET
+  def _setExternalMimeData(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap
+    QQuickDragAttachedPrivate::externalMimeData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('externalMimeData', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap
+    #      QQuickDragAttachedPrivate::externalMimeData
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate16externalMimeData',
+        self._valueOf(value),
+    )
+
+  @dragType.SET
+  def _setDragType(self, value: QQuickDrag.DragType) -> None:
+    """
+    Writes Qt's data member 'QQuickDrag::DragType
+    QQuickDragAttachedPrivate::dragType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickDrag.DragType):
+      raise TypeException('dragType', value, QQuickDrag.DragType)
+    #  writes the data member QQuickDrag::DragType
+    #      QQuickDragAttachedPrivate::dragType
+    self.uglySide.call(
+        'ritual_set_25QQuickDragAttachedPrivate8dragType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

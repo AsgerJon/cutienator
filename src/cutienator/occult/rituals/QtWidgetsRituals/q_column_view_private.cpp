@@ -1899,3 +1899,144 @@ void ritual_own_ZN18QColumnViewPrivate15columnsInsertedERK11QModelIndexii(
 
 #endif  // QT_CONFIG(columnview)
 #endif  // QT_CONFIG(columnview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(columnview)
+#if QT_CONFIG(columnview)
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAbstractItemView *>
+//      QColumnViewPrivate::columns
+extern "C" Q_DECL_EXPORT
+QList<QAbstractItemView *> *ritual_get_18QColumnViewPrivate7columns(
+    QColumnViewPrivate *self) {
+  return &self->columns;
+}
+
+//  writes the data member QList<QAbstractItemView *>
+//      QColumnViewPrivate::columns
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate7columns(
+    QColumnViewPrivate *self,
+    const QList<QAbstractItemView *> *value) {
+  self->columns = *value;
+}
+
+//  reads the data member QList<int> QColumnViewPrivate::columnSizes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_18QColumnViewPrivate11columnSizes(
+    QColumnViewPrivate *self) {
+  return &self->columnSizes;
+}
+
+//  writes the data member QList<int> QColumnViewPrivate::columnSizes
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate11columnSizes(
+    QColumnViewPrivate *self,
+    const QList<int> *value) {
+  self->columnSizes = *value;
+}
+
+//  reads the data member bool QColumnViewPrivate::showResizeGrips
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QColumnViewPrivate15showResizeGrips(
+    QColumnViewPrivate *self) {
+  return self->showResizeGrips;
+}
+
+//  writes the data member bool QColumnViewPrivate::showResizeGrips
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate15showResizeGrips(
+    QColumnViewPrivate *self,
+    bool value) {
+  self->showResizeGrips = value;
+}
+
+//  reads the data member bool QColumnViewPrivate::showPreviewColumn
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QColumnViewPrivate17showPreviewColumn(
+    QColumnViewPrivate *self) {
+  return self->showPreviewColumn;
+}
+
+//  writes the data member bool QColumnViewPrivate::showPreviewColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate17showPreviewColumn(
+    QColumnViewPrivate *self,
+    bool value) {
+  self->showPreviewColumn = value;
+}
+
+//  reads the data member int QColumnViewPrivate::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QColumnViewPrivate6offset(QColumnViewPrivate *self) {
+  return self->offset;
+}
+
+//  writes the data member int QColumnViewPrivate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate6offset(
+    QColumnViewPrivate *self,
+    int value) {
+  self->offset = value;
+}
+
+#if QT_CONFIG(animation)
+//  reads the data member QMetaObject::Connection
+//      QColumnViewPrivate::animationConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_18QColumnViewPrivate19animationConnection(
+    QColumnViewPrivate *self) {
+  return &self->animationConnection;
+}
+#endif  // QT_CONFIG(animation)
+
+#if QT_CONFIG(animation)
+//  writes the data member QMetaObject::Connection
+//      QColumnViewPrivate::animationConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate19animationConnection(
+    QColumnViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->animationConnection = *value;
+}
+#endif  // QT_CONFIG(animation)
+
+//  reads the data member QWidget * QColumnViewPrivate::previewWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18QColumnViewPrivate13previewWidget(
+    QColumnViewPrivate *self) {
+  return self->previewWidget;
+}
+
+//  writes the data member QWidget * QColumnViewPrivate::previewWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate13previewWidget(
+    QColumnViewPrivate *self,
+    QWidget *value) {
+  self->previewWidget = value;
+}
+
+//  reads the data member QAbstractItemView *
+//      QColumnViewPrivate::previewColumn
+extern "C" Q_DECL_EXPORT
+QAbstractItemView *ritual_get_18QColumnViewPrivate13previewColumn(
+    QColumnViewPrivate *self) {
+  return self->previewColumn;
+}
+
+//  writes the data member QAbstractItemView *
+//      QColumnViewPrivate::previewColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColumnViewPrivate13previewColumn(
+    QColumnViewPrivate *self,
+    QAbstractItemView *value) {
+  self->previewColumn = value;
+}
+
+#endif  // QT_CONFIG(columnview)
+#endif  // QT_CONFIG(columnview)

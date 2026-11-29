@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF
@@ -41,8 +45,10 @@ class QQuickVelocityCalculator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickVelocityCalculator that has a ritual and that
   Python can call so far, 4 names in all: 'startMeasuring', 'stopMeasuring',
-  'reset', 'velocity'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'reset', 'velocity'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQuickVelocityCalculator that Python can read are
+  attributes, 4 in all: 'm_point1', 'm_point2', 'm_point1Timestamp',
+  'm_point2Timestamp'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +93,75 @@ class QQuickVelocityCalculator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickVelocityCalculator, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_point1 = Field()
+  m_point2 = Field()
+  m_point1Timestamp = Field()
+  m_point2Timestamp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_point1.GET
+  def _getM_point1(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickVelocityCalculator::m_point1' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickVelocityCalculator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickVelocityCalculator::m_point1
+    address = self.uglySide.call(
+        'ritual_get_24QQuickVelocityCalculator8m_point1',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_point2.GET
+  def _getM_point2(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickVelocityCalculator::m_point2' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickVelocityCalculator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickVelocityCalculator::m_point2
+    address = self.uglySide.call(
+        'ritual_get_24QQuickVelocityCalculator8m_point2',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_point1Timestamp.GET
+  def _getM_point1Timestamp(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QQuickVelocityCalculator::m_point1Timestamp'.
+    """
+    #  reads the data member qint64
+    #      QQuickVelocityCalculator::m_point1Timestamp
+    return self.uglySide.call(
+        'ritual_get_24QQuickVelocityCalculator17m_point1Timestamp',
+    )
+
+  @m_point2Timestamp.GET
+  def _getM_point2Timestamp(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QQuickVelocityCalculator::m_point2Timestamp'.
+    """
+    #  reads the data member qint64
+    #      QQuickVelocityCalculator::m_point2Timestamp
+    return self.uglySide.call(
+        'ritual_get_24QQuickVelocityCalculator17m_point2Timestamp',
+    )
 
   def velocity(self) -> QPointF:
     """
@@ -118,6 +187,66 @@ class QQuickVelocityCalculator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_point1.SET
+  def _setM_point1(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickVelocityCalculator::m_point1'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_point1', value, QPointF)
+    #  writes the data member QPointF QQuickVelocityCalculator::m_point1
+    self.uglySide.call(
+        'ritual_set_24QQuickVelocityCalculator8m_point1',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_point2.SET
+  def _setM_point2(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickVelocityCalculator::m_point2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_point2', value, QPointF)
+    #  writes the data member QPointF QQuickVelocityCalculator::m_point2
+    self.uglySide.call(
+        'ritual_set_24QQuickVelocityCalculator8m_point2',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_point1Timestamp.SET
+  def _setM_point1Timestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QQuickVelocityCalculator::m_point1Timestamp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_point1Timestamp', value, int)
+    #  writes the data member qint64
+    #      QQuickVelocityCalculator::m_point1Timestamp
+    self.uglySide.call(
+        'ritual_set_24QQuickVelocityCalculator17m_point1Timestamp', value,
+    )
+
+  @m_point2Timestamp.SET
+  def _setM_point2Timestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QQuickVelocityCalculator::m_point2Timestamp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_point2Timestamp', value, int)
+    #  writes the data member qint64
+    #      QQuickVelocityCalculator::m_point2Timestamp
+    self.uglySide.call(
+        'ritual_set_24QQuickVelocityCalculator17m_point2Timestamp', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,9 +255,59 @@ class QQuickVelocityCalculator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickVelocityCalculator:
+    """
+    Gives a new QQuickVelocityCalculator made by Qt's copy constructor: a C++
+    QQuickVelocityCalculator of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickVelocityCalculator(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickVelocityCalculator:
+    """As '__copy__': C++ copies a QQuickVelocityCalculator whole."""
+    return QQuickVelocityCalculator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickVelocityCalculator::QQuickVelocityCalculator()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickvelocitycalculator.html
+    """
+    #  QQuickVelocityCalculator::QQuickVelocityCalculator()
+    self._noteCreation(QQuickVelocityCalculator, lambda: Rituals.call(
+        'ritual_ZN24QQuickVelocityCalculatorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickVelocityCalculator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickVelocityCalculator::QQuickVelocityCalculator(const
+    QQuickVelocityCalculator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickvelocitycalculator.html
+
+    Parameters
+    ----------
+
+    other : QQuickVelocityCalculator
+      Passed on as a value: Qt reads the C++ QQuickVelocityCalculator, which
+      stays Python's own.
+    """
+    #  QQuickVelocityCalculator::QQuickVelocityCalculator(const
+    #      QQuickVelocityCalculator &other)
+    self._noteCreation(QQuickVelocityCalculator, lambda: Rituals.call(
+        'ritual_ZN24QQuickVelocityCalculatorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -74,7 +77,7 @@ class QRhiGles2(QRhiImplementation):
   -----------
 
   Every function of Qt's QRhiGles2 that has a ritual and that Python can call
-  so far, 69 names in all: 'create', 'destroy', 'createGraphicsPipeline',
+  so far, 70 names in all: 'create', 'destroy', 'createGraphicsPipeline',
   'createComputePipeline', 'createShaderResourceBindings', 'createBuffer',
   'createRenderBuffer', 'createTexture', 'createSampler',
   'createTextureRenderTarget', 'createShadingRateMap', 'createSwapChain',
@@ -84,19 +87,25 @@ class QRhiGles2(QRhiImplementation):
   'drawIndexed', 'drawIndirect', 'drawIndexedIndirect', 'debugMarkBegin',
   'debugMarkEnd', 'debugMarkMsg', 'beginComputePass', 'endComputePass',
   'setComputePipeline', 'dispatch', 'nativeHandles', 'beginExternal',
-  'endExternal', 'lastCompletedGpuTime', 'supportedShadingRates',
-  'ubufAlignment', 'isYUpInFramebuffer', 'isYUpInNDC',
-  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
-  'isFeatureSupported', 'resourceLimit', 'driverInfo', 'statistics',
-  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
-  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
-  'setPipelineCacheData', 'evaluateFallbackSurface',
+  'endExternal', 'lastCompletedGpuTime', 'supportedSampleCounts',
+  'supportedShadingRates', 'ubufAlignment', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'driverInfo', 'statistics', 'makeThreadLocalNativeContextCurrent',
+  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
+  'pipelineCacheData', 'setPipelineCacheData', 'evaluateFallbackSurface',
   'executeDeferredReleases', 'trackedBufferBarrier', 'trackedImageBarrier',
   'enqueueSubresUpload', 'enqueueResourceUpdates', 'trackedRegisterBuffer',
   'enqueueBarriersForPass', 'glslVersionsToTry', 'linkProgram',
   'sanityCheckVertexFragmentInterface', 'isProgramBinaryDiskCacheEnabled',
   'trySaveToPipelineCache'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QRhiGles2 that Python can read are attributes, 16 in all: 'rhiFlags',
+  'ctx', 'importedContext', 'requestedFormat', 'fallbackSurface',
+  'maybeShareContext', 'needsMakeCurrentDueToSwap', 'f', 'vao',
+  'currentSwapChain', 'supportedSampleCountList', 'nativeHandlesStruct',
+  'driverInfoStruct', 'contextLost', 'frameNo', 'releaseQueue'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,8 +126,6 @@ class QRhiGles2(QRhiImplementation):
     *bindings, QRhiBuffer *indexBuf, quint32 indexOffset,
     QRhiCommandBuffer::IndexFormat indexFormat)': names
     'QRhiCommandBuffer::VertexInput', which has no cute class yet.
-  - Qt's 'QList<int> QRhiGles2::supportedSampleCounts() const': gives a type
-    Python has no way to take yet.
   - Qt's 'void QRhiGles2::bindCombinedSampler(QGles2CommandBuffer *cbD,
     QGles2Texture *texD, QGles2Sampler *samplerD, void *ps, uint
     psGeneration, int glslLocation, int *texUnit, bool
@@ -151,13 +158,63 @@ class QRhiGles2(QRhiImplementation):
     QShader::SeparateToCombinedImageSamplerMapping &mapping,
     QGles2SamplerDescriptionVector *dst)': names
     'QGles2SamplerDescriptionVector', which has no cute class yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum)
+    QRhiGles2::glPolygonMode': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLint, GLenum, GLenum, const void *) QRhiGles2::glTexImage1D': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei)
+    QRhiGles2::glTexStorage1D': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLenum, GLenum, const GLvoid *) QRhiGles2::glTexSubImage1D': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+    GLsizei) QRhiGles2::glCopyTexSubImage1D': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+    GLint, GLsizei, const GLvoid *) QRhiGles2::glCompressedTexImage1D': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLenum, GLsizei, const GLvoid *) QRhiGles2::glCompressedTexSubImage1D':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLuint,
+    GLint) QRhiGles2::glFramebufferTexture1D': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLuint, GLint,
+    GLint, GLsizei) QRhiGles2::glFramebufferTextureMultiviewOVR': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum)
+    QRhiGles2::glQueryCounter': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, quint64 *)
+    QRhiGles2::glGetQueryObjectui64v': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLuint, GLsizei, const
+    GLchar *) QRhiGles2::glObjectLabel': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLenum, GLuint,
+    GLint, GLsizei) QRhiGles2::glFramebufferTexture2DMultisampleEXT': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLuint, GLint,
+    GLsizei, GLint, GLsizei)
+    QRhiGles2::glFramebufferTextureMultisampleMultiviewOVR': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei) QRhiGles2::glRenderbufferStorageMultisampleEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, const void *, GLsizei,
+    GLsizei) QRhiGles2::glMultiDrawArraysIndirect': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, const void *,
+    GLsizei, GLsizei) QRhiGles2::glMultiDrawElementsIndirect': gives a type
+    Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  9 of the 92 functions Qt declares: 7 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 2 leans on
-  'QRhiGles2.
+  11 of the 94 functions Qt declares: 7 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 2 cannot be
+  called and cannot be called through the meta-object and cannot be copied; 2
+  leans on 'QRhiGles2.
 
   What to expect
   --------------
@@ -206,8 +263,29 @@ class QRhiGles2(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiGles2::Caps yet. It can be made from Python, in 1
-    way; see '__init__'.
+    No function of Qt's QRhiGles2::Caps yet. It can be made from Python, in 2
+    ways; see '__init__'. The data members of Qt's QRhiGles2::Caps that
+    Python can read are attributes, 65 in all: 'ctxMajor', 'ctxMinor',
+    'maxTextureSize', 'maxDrawBuffers', 'maxSamples', 'maxTextureArraySize',
+    'maxThreadGroupsPerDimension', 'maxThreadsPerThreadGroup',
+    'maxThreadGroupsX', 'maxThreadGroupsY', 'maxThreadGroupsZ',
+    'maxUniformVectors', 'maxVertexInputs', 'maxVertexOutputs',
+    'msaaRenderBuffer', 'multisampledTexture', 'npotTextureFull', 'gles',
+    'fixedIndexPrimitiveRestart', 'bgraExternalFormat', 'bgraInternalFormat',
+    'r8Format', 'r16Format', 'r32uiFormat', 'floatFormats', 'rgb10Formats',
+    'depthTexture', 'packedDepthStencil', 'needsDepthStencilCombinedAttach',
+    'srgbWriteControl', 'coreProfile', 'vertexArrayObject', 'uniformBuffers',
+    'elementIndexUint', 'depth24', 'rgba8Format', 'instancing', 'baseVertex',
+    'compute', 'textureCompareMode', 'depthClamp', 'properMapBuffer',
+    'nonBaseLevelFramebufferTexture', 'texelFetch', 'intAttributes',
+    'screenSpaceDerivatives', 'programBinary', 'texture3D', 'tessellation',
+    'geometryShader', 'texture1D', 'hasDrawBuffersFunc', 'halfAttributes',
+    'multiView', 'timestamps', 'objectLabel',
+    'glesMultisampleRenderToTexture',
+    'glesMultiviewMultisampleRenderToTexture', 'unpackRowLength',
+    'perRenderTargetBlending', 'sampleVariables', 'drawIndirect',
+    'drawIndirectMulti', 'shaderDrawParameters', 'imageLoadStore'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -251,6 +329,76 @@ class QRhiGles2(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiGles2::Caps, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    ctxMajor = Field()
+    ctxMinor = Field()
+    maxTextureSize = Field()
+    maxDrawBuffers = Field()
+    maxSamples = Field()
+    maxTextureArraySize = Field()
+    maxThreadGroupsPerDimension = Field()
+    maxThreadsPerThreadGroup = Field()
+    maxThreadGroupsX = Field()
+    maxThreadGroupsY = Field()
+    maxThreadGroupsZ = Field()
+    maxUniformVectors = Field()
+    maxVertexInputs = Field()
+    maxVertexOutputs = Field()
+    msaaRenderBuffer = Field()
+    multisampledTexture = Field()
+    npotTextureFull = Field()
+    gles = Field()
+    fixedIndexPrimitiveRestart = Field()
+    bgraExternalFormat = Field()
+    bgraInternalFormat = Field()
+    r8Format = Field()
+    r16Format = Field()
+    r32uiFormat = Field()
+    floatFormats = Field()
+    rgb10Formats = Field()
+    depthTexture = Field()
+    packedDepthStencil = Field()
+    needsDepthStencilCombinedAttach = Field()
+    srgbWriteControl = Field()
+    coreProfile = Field()
+    vertexArrayObject = Field()
+    uniformBuffers = Field()
+    elementIndexUint = Field()
+    depth24 = Field()
+    rgba8Format = Field()
+    instancing = Field()
+    baseVertex = Field()
+    compute = Field()
+    textureCompareMode = Field()
+    depthClamp = Field()
+    properMapBuffer = Field()
+    nonBaseLevelFramebufferTexture = Field()
+    texelFetch = Field()
+    intAttributes = Field()
+    screenSpaceDerivatives = Field()
+    programBinary = Field()
+    texture3D = Field()
+    tessellation = Field()
+    geometryShader = Field()
+    texture1D = Field()
+    hasDrawBuffersFunc = Field()
+    halfAttributes = Field()
+    multiView = Field()
+    timestamps = Field()
+    objectLabel = Field()
+    glesMultisampleRenderToTexture = Field()
+    glesMultiviewMultisampleRenderToTexture = Field()
+    unpackRowLength = Field()
+    perRenderTargetBlending = Field()
+    sampleVariables = Field()
+    drawIndirect = Field()
+    drawIndirectMulti = Field()
+    shaderDrawParameters = Field()
+    imageLoadStore = Field()
 
     #  Virtual Variables
 
@@ -258,9 +406,1408 @@ class QRhiGles2(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @ctxMajor.GET
+    def _getCtxMajor(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::ctxMajor'.
+      """
+      #  reads the data member int QRhiGles2::Caps::ctxMajor
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps8ctxMajor')
+
+    @ctxMinor.GET
+    def _getCtxMinor(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::ctxMinor'.
+      """
+      #  reads the data member int QRhiGles2::Caps::ctxMinor
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps8ctxMinor')
+
+    @maxTextureSize.GET
+    def _getMaxTextureSize(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxTextureSize'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxTextureSize
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps14maxTextureSize')
+
+    @maxDrawBuffers.GET
+    def _getMaxDrawBuffers(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxDrawBuffers'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxDrawBuffers
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps14maxDrawBuffers')
+
+    @maxSamples.GET
+    def _getMaxSamples(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxSamples'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxSamples
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps10maxSamples')
+
+    @maxTextureArraySize.GET
+    def _getMaxTextureArraySize(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxTextureArraySize'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxTextureArraySize
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps19maxTextureArraySize',
+      )
+
+    @maxThreadGroupsPerDimension.GET
+    def _getMaxThreadGroupsPerDimension(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiGles2::Caps::maxThreadGroupsPerDimension'.
+      """
+      #  reads the data member int
+      #      QRhiGles2::Caps::maxThreadGroupsPerDimension
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps27maxThreadGroupsPerDimension',
+      )
+
+    @maxThreadsPerThreadGroup.GET
+    def _getMaxThreadsPerThreadGroup(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxThreadsPerThreadGroup'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxThreadsPerThreadGroup
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps24maxThreadsPerThreadGroup',
+      )
+
+    @maxThreadGroupsX.GET
+    def _getMaxThreadGroupsX(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxThreadGroupsX'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxThreadGroupsX
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16maxThreadGroupsX',
+      )
+
+    @maxThreadGroupsY.GET
+    def _getMaxThreadGroupsY(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxThreadGroupsY'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxThreadGroupsY
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16maxThreadGroupsY',
+      )
+
+    @maxThreadGroupsZ.GET
+    def _getMaxThreadGroupsZ(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxThreadGroupsZ'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxThreadGroupsZ
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16maxThreadGroupsZ',
+      )
+
+    @maxUniformVectors.GET
+    def _getMaxUniformVectors(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxUniformVectors'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxUniformVectors
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps17maxUniformVectors',
+      )
+
+    @maxVertexInputs.GET
+    def _getMaxVertexInputs(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxVertexInputs'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxVertexInputs
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps15maxVertexInputs',
+      )
+
+    @maxVertexOutputs.GET
+    def _getMaxVertexOutputs(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiGles2::Caps::maxVertexOutputs'.
+      """
+      #  reads the data member int QRhiGles2::Caps::maxVertexOutputs
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16maxVertexOutputs',
+      )
+
+    @msaaRenderBuffer.GET
+    def _getMsaaRenderBuffer(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::msaaRenderBuffer'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::msaaRenderBuffer
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16msaaRenderBuffer',
+      )
+
+    @multisampledTexture.GET
+    def _getMultisampledTexture(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::multisampledTexture'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::multisampledTexture
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps19multisampledTexture',
+      )
+
+    @npotTextureFull.GET
+    def _getNpotTextureFull(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::npotTextureFull'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::npotTextureFull
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps15npotTextureFull',
+      )
+
+    @gles.GET
+    def _getGles(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::gles'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::gles
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps4gles')
+
+    @fixedIndexPrimitiveRestart.GET
+    def _getFixedIndexPrimitiveRestart(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QRhiGles2::Caps::fixedIndexPrimitiveRestart'.
+      """
+      #  reads the data member uint
+      #      QRhiGles2::Caps::fixedIndexPrimitiveRestart
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps26fixedIndexPrimitiveRestart',
+      )
+
+    @bgraExternalFormat.GET
+    def _getBgraExternalFormat(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::bgraExternalFormat'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::bgraExternalFormat
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps18bgraExternalFormat',
+      )
+
+    @bgraInternalFormat.GET
+    def _getBgraInternalFormat(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::bgraInternalFormat'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::bgraInternalFormat
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps18bgraInternalFormat',
+      )
+
+    @r8Format.GET
+    def _getR8Format(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::r8Format'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::r8Format
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps8r8Format')
+
+    @r16Format.GET
+    def _getR16Format(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::r16Format'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::r16Format
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps9r16Format')
+
+    @r32uiFormat.GET
+    def _getR32uiFormat(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::r32uiFormat'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::r32uiFormat
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps11r32uiFormat')
+
+    @floatFormats.GET
+    def _getFloatFormats(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::floatFormats'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::floatFormats
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps12floatFormats')
+
+    @rgb10Formats.GET
+    def _getRgb10Formats(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::rgb10Formats'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::rgb10Formats
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps12rgb10Formats')
+
+    @depthTexture.GET
+    def _getDepthTexture(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::depthTexture'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::depthTexture
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps12depthTexture')
+
+    @packedDepthStencil.GET
+    def _getPackedDepthStencil(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::packedDepthStencil'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::packedDepthStencil
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps18packedDepthStencil',
+      )
+
+    @needsDepthStencilCombinedAttach.GET
+    def _getNeedsDepthStencilCombinedAttach(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QRhiGles2::Caps::needsDepthStencilCombinedAttach'.
+      """
+      #  reads the data member uint
+      #      QRhiGles2::Caps::needsDepthStencilCombinedAttach
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps31needsDepthStencilCombinedAttach',
+      )
+
+    @srgbWriteControl.GET
+    def _getSrgbWriteControl(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::srgbWriteControl'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::srgbWriteControl
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16srgbWriteControl',
+      )
+
+    @coreProfile.GET
+    def _getCoreProfile(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::coreProfile'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::coreProfile
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps11coreProfile')
+
+    @vertexArrayObject.GET
+    def _getVertexArrayObject(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::vertexArrayObject'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::vertexArrayObject
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps17vertexArrayObject',
+      )
+
+    @uniformBuffers.GET
+    def _getUniformBuffers(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::uniformBuffers'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::uniformBuffers
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps14uniformBuffers')
+
+    @elementIndexUint.GET
+    def _getElementIndexUint(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::elementIndexUint'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::elementIndexUint
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps16elementIndexUint',
+      )
+
+    @depth24.GET
+    def _getDepth24(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::depth24'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::depth24
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps7depth24')
+
+    @rgba8Format.GET
+    def _getRgba8Format(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::rgba8Format'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::rgba8Format
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps11rgba8Format')
+
+    @instancing.GET
+    def _getInstancing(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::instancing'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::instancing
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps10instancing')
+
+    @baseVertex.GET
+    def _getBaseVertex(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::baseVertex'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::baseVertex
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps10baseVertex')
+
+    @compute.GET
+    def _getCompute(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::compute'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::compute
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps7compute')
+
+    @textureCompareMode.GET
+    def _getTextureCompareMode(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::textureCompareMode'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::textureCompareMode
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps18textureCompareMode',
+      )
+
+    @depthClamp.GET
+    def _getDepthClamp(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::depthClamp'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::depthClamp
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps10depthClamp')
+
+    @properMapBuffer.GET
+    def _getProperMapBuffer(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::properMapBuffer'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::properMapBuffer
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps15properMapBuffer',
+      )
+
+    @nonBaseLevelFramebufferTexture.GET
+    def _getNonBaseLevelFramebufferTexture(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QRhiGles2::Caps::nonBaseLevelFramebufferTexture'.
+      """
+      #  reads the data member uint
+      #      QRhiGles2::Caps::nonBaseLevelFramebufferTexture
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps30nonBaseLevelFramebufferTexture',
+      )
+
+    @texelFetch.GET
+    def _getTexelFetch(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::texelFetch'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::texelFetch
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps10texelFetch')
+
+    @intAttributes.GET
+    def _getIntAttributes(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::intAttributes'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::intAttributes
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps13intAttributes')
+
+    @screenSpaceDerivatives.GET
+    def _getScreenSpaceDerivatives(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::screenSpaceDerivatives'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::screenSpaceDerivatives
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps22screenSpaceDerivatives',
+      )
+
+    @programBinary.GET
+    def _getProgramBinary(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::programBinary'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::programBinary
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps13programBinary')
+
+    @texture3D.GET
+    def _getTexture3D(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::texture3D'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::texture3D
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps9texture3D')
+
+    @tessellation.GET
+    def _getTessellation(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::tessellation'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::tessellation
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps12tessellation')
+
+    @geometryShader.GET
+    def _getGeometryShader(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::geometryShader'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::geometryShader
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps14geometryShader')
+
+    @texture1D.GET
+    def _getTexture1D(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::texture1D'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::texture1D
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps9texture1D')
+
+    @hasDrawBuffersFunc.GET
+    def _getHasDrawBuffersFunc(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::hasDrawBuffersFunc'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::hasDrawBuffersFunc
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps18hasDrawBuffersFunc',
+      )
+
+    @halfAttributes.GET
+    def _getHalfAttributes(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::halfAttributes'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::halfAttributes
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps14halfAttributes')
+
+    @multiView.GET
+    def _getMultiView(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::multiView'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::multiView
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps9multiView')
+
+    @timestamps.GET
+    def _getTimestamps(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::timestamps'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::timestamps
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps10timestamps')
+
+    @objectLabel.GET
+    def _getObjectLabel(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::objectLabel'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::objectLabel
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps11objectLabel')
+
+    @glesMultisampleRenderToTexture.GET
+    def _getGlesMultisampleRenderToTexture(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QRhiGles2::Caps::glesMultisampleRenderToTexture'.
+      """
+      #  reads the data member uint
+      #      QRhiGles2::Caps::glesMultisampleRenderToTexture
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps30glesMultisampleRenderToTexture',
+      )
+
+    @glesMultiviewMultisampleRenderToTexture.GET
+    def _getGlesMultiviewMultisampleRenderToTexture(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QRhiGles2::Caps::glesMultiviewMultisampleRenderToTexture'.
+      """
+      #  reads the data member uint
+      #      QRhiGles2::Caps::glesMultiviewMultisampleRenderToTexture
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps39glesMultiviewMultisampleRenderToText'
+          'ure',
+      )
+
+    @unpackRowLength.GET
+    def _getUnpackRowLength(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::unpackRowLength'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::unpackRowLength
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps15unpackRowLength',
+      )
+
+    @perRenderTargetBlending.GET
+    def _getPerRenderTargetBlending(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::perRenderTargetBlending'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::perRenderTargetBlending
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps23perRenderTargetBlending',
+      )
+
+    @sampleVariables.GET
+    def _getSampleVariables(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::sampleVariables'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::sampleVariables
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps15sampleVariables',
+      )
+
+    @drawIndirect.GET
+    def _getDrawIndirect(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::drawIndirect'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::drawIndirect
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps12drawIndirect')
+
+    @drawIndirectMulti.GET
+    def _getDrawIndirectMulti(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::drawIndirectMulti'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::drawIndirectMulti
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps17drawIndirectMulti',
+      )
+
+    @shaderDrawParameters.GET
+    def _getShaderDrawParameters(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::shaderDrawParameters'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::shaderDrawParameters
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles24Caps20shaderDrawParameters',
+      )
+
+    @imageLoadStore.GET
+    def _getImageLoadStore(self) -> int:
+      """
+      Reads Qt's data member 'uint QRhiGles2::Caps::imageLoadStore'.
+      """
+      #  reads the data member uint QRhiGles2::Caps::imageLoadStore
+      return self.uglySide.call('ritual_get_9QRhiGles24Caps14imageLoadStore')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ctxMajor.SET
+    def _setCtxMajor(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::ctxMajor'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ctxMajor', value, int)
+      #  writes the data member int QRhiGles2::Caps::ctxMajor
+      self.uglySide.call('ritual_set_9QRhiGles24Caps8ctxMajor', value)
+
+    @ctxMinor.SET
+    def _setCtxMinor(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::ctxMinor'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('ctxMinor', value, int)
+      #  writes the data member int QRhiGles2::Caps::ctxMinor
+      self.uglySide.call('ritual_set_9QRhiGles24Caps8ctxMinor', value)
+
+    @maxTextureSize.SET
+    def _setMaxTextureSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxTextureSize'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxTextureSize', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxTextureSize
+      self.uglySide.call('ritual_set_9QRhiGles24Caps14maxTextureSize', value)
+
+    @maxDrawBuffers.SET
+    def _setMaxDrawBuffers(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxDrawBuffers'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxDrawBuffers', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxDrawBuffers
+      self.uglySide.call('ritual_set_9QRhiGles24Caps14maxDrawBuffers', value)
+
+    @maxSamples.SET
+    def _setMaxSamples(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxSamples'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxSamples', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxSamples
+      self.uglySide.call('ritual_set_9QRhiGles24Caps10maxSamples', value)
+
+    @maxTextureArraySize.SET
+    def _setMaxTextureArraySize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxTextureArraySize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxTextureArraySize', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxTextureArraySize
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps19maxTextureArraySize', value,
+      )
+
+    @maxThreadGroupsPerDimension.SET
+    def _setMaxThreadGroupsPerDimension(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiGles2::Caps::maxThreadGroupsPerDimension'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxThreadGroupsPerDimension', value, int)
+      #  writes the data member int
+      #      QRhiGles2::Caps::maxThreadGroupsPerDimension
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps27maxThreadGroupsPerDimension', value,
+      )
+
+    @maxThreadsPerThreadGroup.SET
+    def _setMaxThreadsPerThreadGroup(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiGles2::Caps::maxThreadsPerThreadGroup'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxThreadsPerThreadGroup', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxThreadsPerThreadGroup
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps24maxThreadsPerThreadGroup', value,
+      )
+
+    @maxThreadGroupsX.SET
+    def _setMaxThreadGroupsX(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxThreadGroupsX'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxThreadGroupsX', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxThreadGroupsX
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16maxThreadGroupsX', value,
+      )
+
+    @maxThreadGroupsY.SET
+    def _setMaxThreadGroupsY(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxThreadGroupsY'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxThreadGroupsY', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxThreadGroupsY
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16maxThreadGroupsY', value,
+      )
+
+    @maxThreadGroupsZ.SET
+    def _setMaxThreadGroupsZ(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxThreadGroupsZ'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxThreadGroupsZ', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxThreadGroupsZ
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16maxThreadGroupsZ', value,
+      )
+
+    @maxUniformVectors.SET
+    def _setMaxUniformVectors(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxUniformVectors'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxUniformVectors', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxUniformVectors
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps17maxUniformVectors', value,
+      )
+
+    @maxVertexInputs.SET
+    def _setMaxVertexInputs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxVertexInputs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxVertexInputs', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxVertexInputs
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps15maxVertexInputs', value,
+      )
+
+    @maxVertexOutputs.SET
+    def _setMaxVertexOutputs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiGles2::Caps::maxVertexOutputs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maxVertexOutputs', value, int)
+      #  writes the data member int QRhiGles2::Caps::maxVertexOutputs
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16maxVertexOutputs', value,
+      )
+
+    @msaaRenderBuffer.SET
+    def _setMsaaRenderBuffer(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::msaaRenderBuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('msaaRenderBuffer', value, int)
+      #  writes the data member uint QRhiGles2::Caps::msaaRenderBuffer
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16msaaRenderBuffer', value,
+      )
+
+    @multisampledTexture.SET
+    def _setMultisampledTexture(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::multisampledTexture'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('multisampledTexture', value, int)
+      #  writes the data member uint QRhiGles2::Caps::multisampledTexture
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps19multisampledTexture', value,
+      )
+
+    @npotTextureFull.SET
+    def _setNpotTextureFull(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::npotTextureFull'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('npotTextureFull', value, int)
+      #  writes the data member uint QRhiGles2::Caps::npotTextureFull
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps15npotTextureFull', value,
+      )
+
+    @gles.SET
+    def _setGles(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::gles'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('gles', value, int)
+      #  writes the data member uint QRhiGles2::Caps::gles
+      self.uglySide.call('ritual_set_9QRhiGles24Caps4gles', value)
+
+    @fixedIndexPrimitiveRestart.SET
+    def _setFixedIndexPrimitiveRestart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QRhiGles2::Caps::fixedIndexPrimitiveRestart'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('fixedIndexPrimitiveRestart', value, int)
+      #  writes the data member uint
+      #      QRhiGles2::Caps::fixedIndexPrimitiveRestart
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps26fixedIndexPrimitiveRestart', value,
+      )
+
+    @bgraExternalFormat.SET
+    def _setBgraExternalFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::bgraExternalFormat'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bgraExternalFormat', value, int)
+      #  writes the data member uint QRhiGles2::Caps::bgraExternalFormat
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps18bgraExternalFormat', value,
+      )
+
+    @bgraInternalFormat.SET
+    def _setBgraInternalFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::bgraInternalFormat'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bgraInternalFormat', value, int)
+      #  writes the data member uint QRhiGles2::Caps::bgraInternalFormat
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps18bgraInternalFormat', value,
+      )
+
+    @r8Format.SET
+    def _setR8Format(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::r8Format'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('r8Format', value, int)
+      #  writes the data member uint QRhiGles2::Caps::r8Format
+      self.uglySide.call('ritual_set_9QRhiGles24Caps8r8Format', value)
+
+    @r16Format.SET
+    def _setR16Format(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::r16Format'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('r16Format', value, int)
+      #  writes the data member uint QRhiGles2::Caps::r16Format
+      self.uglySide.call('ritual_set_9QRhiGles24Caps9r16Format', value)
+
+    @r32uiFormat.SET
+    def _setR32uiFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::r32uiFormat'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('r32uiFormat', value, int)
+      #  writes the data member uint QRhiGles2::Caps::r32uiFormat
+      self.uglySide.call('ritual_set_9QRhiGles24Caps11r32uiFormat', value)
+
+    @floatFormats.SET
+    def _setFloatFormats(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::floatFormats'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('floatFormats', value, int)
+      #  writes the data member uint QRhiGles2::Caps::floatFormats
+      self.uglySide.call('ritual_set_9QRhiGles24Caps12floatFormats', value)
+
+    @rgb10Formats.SET
+    def _setRgb10Formats(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::rgb10Formats'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rgb10Formats', value, int)
+      #  writes the data member uint QRhiGles2::Caps::rgb10Formats
+      self.uglySide.call('ritual_set_9QRhiGles24Caps12rgb10Formats', value)
+
+    @depthTexture.SET
+    def _setDepthTexture(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::depthTexture'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('depthTexture', value, int)
+      #  writes the data member uint QRhiGles2::Caps::depthTexture
+      self.uglySide.call('ritual_set_9QRhiGles24Caps12depthTexture', value)
+
+    @packedDepthStencil.SET
+    def _setPackedDepthStencil(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::packedDepthStencil'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('packedDepthStencil', value, int)
+      #  writes the data member uint QRhiGles2::Caps::packedDepthStencil
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps18packedDepthStencil', value,
+      )
+
+    @needsDepthStencilCombinedAttach.SET
+    def _setNeedsDepthStencilCombinedAttach(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QRhiGles2::Caps::needsDepthStencilCombinedAttach'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('needsDepthStencilCombinedAttach', value, int)
+      #  writes the data member uint
+      #      QRhiGles2::Caps::needsDepthStencilCombinedAttach
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps31needsDepthStencilCombinedAttach',
+          value,
+      )
+
+    @srgbWriteControl.SET
+    def _setSrgbWriteControl(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::srgbWriteControl'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('srgbWriteControl', value, int)
+      #  writes the data member uint QRhiGles2::Caps::srgbWriteControl
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16srgbWriteControl', value,
+      )
+
+    @coreProfile.SET
+    def _setCoreProfile(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::coreProfile'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('coreProfile', value, int)
+      #  writes the data member uint QRhiGles2::Caps::coreProfile
+      self.uglySide.call('ritual_set_9QRhiGles24Caps11coreProfile', value)
+
+    @vertexArrayObject.SET
+    def _setVertexArrayObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::vertexArrayObject'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('vertexArrayObject', value, int)
+      #  writes the data member uint QRhiGles2::Caps::vertexArrayObject
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps17vertexArrayObject', value,
+      )
+
+    @uniformBuffers.SET
+    def _setUniformBuffers(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::uniformBuffers'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('uniformBuffers', value, int)
+      #  writes the data member uint QRhiGles2::Caps::uniformBuffers
+      self.uglySide.call('ritual_set_9QRhiGles24Caps14uniformBuffers', value)
+
+    @elementIndexUint.SET
+    def _setElementIndexUint(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::elementIndexUint'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('elementIndexUint', value, int)
+      #  writes the data member uint QRhiGles2::Caps::elementIndexUint
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps16elementIndexUint', value,
+      )
+
+    @depth24.SET
+    def _setDepth24(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::depth24'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('depth24', value, int)
+      #  writes the data member uint QRhiGles2::Caps::depth24
+      self.uglySide.call('ritual_set_9QRhiGles24Caps7depth24', value)
+
+    @rgba8Format.SET
+    def _setRgba8Format(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::rgba8Format'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rgba8Format', value, int)
+      #  writes the data member uint QRhiGles2::Caps::rgba8Format
+      self.uglySide.call('ritual_set_9QRhiGles24Caps11rgba8Format', value)
+
+    @instancing.SET
+    def _setInstancing(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::instancing'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('instancing', value, int)
+      #  writes the data member uint QRhiGles2::Caps::instancing
+      self.uglySide.call('ritual_set_9QRhiGles24Caps10instancing', value)
+
+    @baseVertex.SET
+    def _setBaseVertex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::baseVertex'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('baseVertex', value, int)
+      #  writes the data member uint QRhiGles2::Caps::baseVertex
+      self.uglySide.call('ritual_set_9QRhiGles24Caps10baseVertex', value)
+
+    @compute.SET
+    def _setCompute(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::compute'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('compute', value, int)
+      #  writes the data member uint QRhiGles2::Caps::compute
+      self.uglySide.call('ritual_set_9QRhiGles24Caps7compute', value)
+
+    @textureCompareMode.SET
+    def _setTextureCompareMode(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::textureCompareMode'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('textureCompareMode', value, int)
+      #  writes the data member uint QRhiGles2::Caps::textureCompareMode
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps18textureCompareMode', value,
+      )
+
+    @depthClamp.SET
+    def _setDepthClamp(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::depthClamp'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('depthClamp', value, int)
+      #  writes the data member uint QRhiGles2::Caps::depthClamp
+      self.uglySide.call('ritual_set_9QRhiGles24Caps10depthClamp', value)
+
+    @properMapBuffer.SET
+    def _setProperMapBuffer(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::properMapBuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('properMapBuffer', value, int)
+      #  writes the data member uint QRhiGles2::Caps::properMapBuffer
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps15properMapBuffer', value,
+      )
+
+    @nonBaseLevelFramebufferTexture.SET
+    def _setNonBaseLevelFramebufferTexture(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QRhiGles2::Caps::nonBaseLevelFramebufferTexture'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('nonBaseLevelFramebufferTexture', value, int)
+      #  writes the data member uint
+      #      QRhiGles2::Caps::nonBaseLevelFramebufferTexture
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps30nonBaseLevelFramebufferTexture',
+          value,
+      )
+
+    @texelFetch.SET
+    def _setTexelFetch(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::texelFetch'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('texelFetch', value, int)
+      #  writes the data member uint QRhiGles2::Caps::texelFetch
+      self.uglySide.call('ritual_set_9QRhiGles24Caps10texelFetch', value)
+
+    @intAttributes.SET
+    def _setIntAttributes(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::intAttributes'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('intAttributes', value, int)
+      #  writes the data member uint QRhiGles2::Caps::intAttributes
+      self.uglySide.call('ritual_set_9QRhiGles24Caps13intAttributes', value)
+
+    @screenSpaceDerivatives.SET
+    def _setScreenSpaceDerivatives(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::screenSpaceDerivatives'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('screenSpaceDerivatives', value, int)
+      #  writes the data member uint QRhiGles2::Caps::screenSpaceDerivatives
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps22screenSpaceDerivatives', value,
+      )
+
+    @programBinary.SET
+    def _setProgramBinary(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::programBinary'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('programBinary', value, int)
+      #  writes the data member uint QRhiGles2::Caps::programBinary
+      self.uglySide.call('ritual_set_9QRhiGles24Caps13programBinary', value)
+
+    @texture3D.SET
+    def _setTexture3D(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::texture3D'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('texture3D', value, int)
+      #  writes the data member uint QRhiGles2::Caps::texture3D
+      self.uglySide.call('ritual_set_9QRhiGles24Caps9texture3D', value)
+
+    @tessellation.SET
+    def _setTessellation(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::tessellation'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('tessellation', value, int)
+      #  writes the data member uint QRhiGles2::Caps::tessellation
+      self.uglySide.call('ritual_set_9QRhiGles24Caps12tessellation', value)
+
+    @geometryShader.SET
+    def _setGeometryShader(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::geometryShader'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('geometryShader', value, int)
+      #  writes the data member uint QRhiGles2::Caps::geometryShader
+      self.uglySide.call('ritual_set_9QRhiGles24Caps14geometryShader', value)
+
+    @texture1D.SET
+    def _setTexture1D(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::texture1D'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('texture1D', value, int)
+      #  writes the data member uint QRhiGles2::Caps::texture1D
+      self.uglySide.call('ritual_set_9QRhiGles24Caps9texture1D', value)
+
+    @hasDrawBuffersFunc.SET
+    def _setHasDrawBuffersFunc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::hasDrawBuffersFunc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hasDrawBuffersFunc', value, int)
+      #  writes the data member uint QRhiGles2::Caps::hasDrawBuffersFunc
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps18hasDrawBuffersFunc', value,
+      )
+
+    @halfAttributes.SET
+    def _setHalfAttributes(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::halfAttributes'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('halfAttributes', value, int)
+      #  writes the data member uint QRhiGles2::Caps::halfAttributes
+      self.uglySide.call('ritual_set_9QRhiGles24Caps14halfAttributes', value)
+
+    @multiView.SET
+    def _setMultiView(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::multiView'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('multiView', value, int)
+      #  writes the data member uint QRhiGles2::Caps::multiView
+      self.uglySide.call('ritual_set_9QRhiGles24Caps9multiView', value)
+
+    @timestamps.SET
+    def _setTimestamps(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::timestamps'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('timestamps', value, int)
+      #  writes the data member uint QRhiGles2::Caps::timestamps
+      self.uglySide.call('ritual_set_9QRhiGles24Caps10timestamps', value)
+
+    @objectLabel.SET
+    def _setObjectLabel(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::objectLabel'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('objectLabel', value, int)
+      #  writes the data member uint QRhiGles2::Caps::objectLabel
+      self.uglySide.call('ritual_set_9QRhiGles24Caps11objectLabel', value)
+
+    @glesMultisampleRenderToTexture.SET
+    def _setGlesMultisampleRenderToTexture(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QRhiGles2::Caps::glesMultisampleRenderToTexture'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('glesMultisampleRenderToTexture', value, int)
+      #  writes the data member uint
+      #      QRhiGles2::Caps::glesMultisampleRenderToTexture
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps30glesMultisampleRenderToTexture',
+          value,
+      )
+
+    @glesMultiviewMultisampleRenderToTexture.SET
+    def _setGlesMultiviewMultisampleRenderToTexture(
+        self,
+        value: int,
+    ) -> None:
+      """
+      Writes Qt's data member 'uint
+      QRhiGles2::Caps::glesMultiviewMultisampleRenderToTexture'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException(
+            'glesMultiviewMultisampleRenderToTexture', value, int)
+      #  writes the data member uint
+      #      QRhiGles2::Caps::glesMultiviewMultisampleRenderToTexture
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps39glesMultiviewMultisampleRenderToText'
+          'ure',
+          value,
+      )
+
+    @unpackRowLength.SET
+    def _setUnpackRowLength(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::unpackRowLength'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('unpackRowLength', value, int)
+      #  writes the data member uint QRhiGles2::Caps::unpackRowLength
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps15unpackRowLength', value,
+      )
+
+    @perRenderTargetBlending.SET
+    def _setPerRenderTargetBlending(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QRhiGles2::Caps::perRenderTargetBlending'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('perRenderTargetBlending', value, int)
+      #  writes the data member uint QRhiGles2::Caps::perRenderTargetBlending
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps23perRenderTargetBlending', value,
+      )
+
+    @sampleVariables.SET
+    def _setSampleVariables(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::sampleVariables'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sampleVariables', value, int)
+      #  writes the data member uint QRhiGles2::Caps::sampleVariables
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps15sampleVariables', value,
+      )
+
+    @drawIndirect.SET
+    def _setDrawIndirect(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::drawIndirect'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('drawIndirect', value, int)
+      #  writes the data member uint QRhiGles2::Caps::drawIndirect
+      self.uglySide.call('ritual_set_9QRhiGles24Caps12drawIndirect', value)
+
+    @drawIndirectMulti.SET
+    def _setDrawIndirectMulti(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::drawIndirectMulti'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('drawIndirectMulti', value, int)
+      #  writes the data member uint QRhiGles2::Caps::drawIndirectMulti
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps17drawIndirectMulti', value,
+      )
+
+    @shaderDrawParameters.SET
+    def _setShaderDrawParameters(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::shaderDrawParameters'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('shaderDrawParameters', value, int)
+      #  writes the data member uint QRhiGles2::Caps::shaderDrawParameters
+      self.uglySide.call(
+          'ritual_set_9QRhiGles24Caps20shaderDrawParameters', value,
+      )
+
+    @imageLoadStore.SET
+    def _setImageLoadStore(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QRhiGles2::Caps::imageLoadStore'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('imageLoadStore', value, int)
+      #  writes the data member uint QRhiGles2::Caps::imageLoadStore
+      self.uglySide.call('ritual_set_9QRhiGles24Caps14imageLoadStore', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +1816,18 @@ class QRhiGles2(QRhiImplementation):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Caps:
+      """
+      Gives a new QRhiGles2::Caps made by Qt's copy constructor: a C++
+      QRhiGles2::Caps of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QRhiGles2.Caps(self)
+
+    def __deepcopy__(self, memo: dict) -> Caps:
+      """As '__copy__': C++ copies a QRhiGles2::Caps whole."""
+      return QRhiGles2.Caps(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,6 +1844,26 @@ class QRhiGles2(QRhiImplementation):
       #  QRhiGles2::Caps::Caps()
       self._noteCreation(QRhiGles2.Caps, lambda: Rituals.call(
           'ritual_ZN9QRhiGles24CapsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiGles2.Caps) -> None:
+      """
+      Notes what was given, for Qt's 'QRhiGles2::Caps::Caps(const
+      QRhiGles2::Caps &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qrhigles2-caps.html#Caps
+
+      Parameters
+      ----------
+
+      other : QRhiGles2.Caps
+        Passed on as a value: Qt reads the C++ QRhiGles2::Caps, which stays
+        Python's own.
+      """
+      #  QRhiGles2::Caps::Caps(const QRhiGles2::Caps &other)
+      self._noteCreation(QRhiGles2.Caps, lambda: Rituals.call(
+          'ritual_ZN9QRhiGles24CapsC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,9 +1899,10 @@ class QRhiGles2(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiGles2::DeferredReleaseEntry yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QRhiGles2::DeferredReleaseEntry yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiGles2::DeferredReleaseEntry that Python can read are attributes, 1 in
+    all: 'type'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -384,6 +1964,13 @@ class QRhiGles2(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiGles2::DeferredReleaseEntry, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
 
     #  Virtual Variables
 
@@ -391,9 +1978,35 @@ class QRhiGles2(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QRhiGles2::DeferredReleaseEntry::Type
+      QRhiGles2::DeferredReleaseEntry::type'.
+      """
+      #  reads the data member Type QRhiGles2::DeferredReleaseEntry::type
+      return QRhiGles2.DeferredReleaseEntry.Type(self.uglySide.call(
+          'ritual_get_9QRhiGles220DeferredReleaseEntry4type',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QRhiGles2::DeferredReleaseEntry::Type
+      QRhiGles2::DeferredReleaseEntry::type'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiGles2.DeferredReleaseEntry.Type):
+        raise TypeException(
+            'type', value, QRhiGles2.DeferredReleaseEntry.Type)
+      #  writes the data member Type QRhiGles2::DeferredReleaseEntry::type
+      self.uglySide.call(
+          'ritual_set_9QRhiGles220DeferredReleaseEntry4type', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -403,9 +2016,63 @@ class QRhiGles2(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DeferredReleaseEntry:
+      """
+      Gives a new QRhiGles2::DeferredReleaseEntry made by Qt's copy
+      constructor: a C++ QRhiGles2::DeferredReleaseEntry of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiGles2.DeferredReleaseEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> DeferredReleaseEntry:
+      """As '__copy__': C++ copies a QRhiGles2::DeferredReleaseEntry whole."""
+      return QRhiGles2.DeferredReleaseEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigles2-deferredreleaseentry.html
+      """
+      #  QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry()
+      self._noteCreation(
+          QRhiGles2.DeferredReleaseEntry, lambda: Rituals.call(
+              'ritual_ZN9QRhiGles220DeferredReleaseEntryC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiGles2.DeferredReleaseEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry(const
+      QRhiGles2::DeferredReleaseEntry &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigles2-deferredreleaseentry.html
+
+      Parameters
+      ----------
+
+      other : QRhiGles2.DeferredReleaseEntry
+        Passed on as a value: Qt reads the C++
+        QRhiGles2::DeferredReleaseEntry, which stays Python's own.
+      """
+      #  QRhiGles2::DeferredReleaseEntry::DeferredReleaseEntry(const
+      #      QRhiGles2::DeferredReleaseEntry &other)
+      self._noteCreation(
+          QRhiGles2.DeferredReleaseEntry, lambda: Rituals.call(
+              'ritual_ZN9QRhiGles220DeferredReleaseEntryC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,6 +2094,19 @@ class QRhiGles2(QRhiImplementation):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QRhiGles2::DeferredReleaseEntry>': the list of
+  #  QRhiGles2::DeferredReleaseEntry, which 'QList[DeferredReleaseEntry]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QRhiGles2::DeferredReleaseEntry.
+  QList.createKind(
+      DeferredReleaseEntry, 'value',
+      make='ritual_list_make_QRhiGles2__DeferredReleaseEntry',
+      add='ritual_list_add_QRhiGles2__DeferredReleaseEntry',
+      size='ritual_list_size_QRhiGles2__DeferredReleaseEntry',
+      at='ritual_list_at_QRhiGles2__DeferredReleaseEntry',
+      drop='ritual_list_drop_QRhiGles2__DeferredReleaseEntry',
+  )
+
   class OffscreenFrame(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QRhiGles2::OffscreenFrame: a plain Python object
@@ -436,7 +2116,9 @@ class QRhiGles2(QRhiImplementation):
     -----------
 
     No function of Qt's QRhiGles2::OffscreenFrame yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QRhiGles2::OffscreenFrame that Python can read are attributes, 1 in all:
+    'active'; see the section 'NAMESPACE'.
 
     What to expect
     --------------
@@ -481,6 +2163,13 @@ class QRhiGles2(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiGles2::OffscreenFrame, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    active = Field()
 
     #  Virtual Variables
 
@@ -488,9 +2177,32 @@ class QRhiGles2(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @active.GET
+    def _getActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool QRhiGles2::OffscreenFrame::active'.
+      """
+      #  reads the data member bool QRhiGles2::OffscreenFrame::active
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles214OffscreenFrame6active',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @active.SET
+    def _setActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QRhiGles2::OffscreenFrame::active'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('active', value, bool)
+      #  writes the data member bool QRhiGles2::OffscreenFrame::active
+      self.uglySide.call(
+          'ritual_set_9QRhiGles214OffscreenFrame6active', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -561,9 +2273,10 @@ class QRhiGles2(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiGles2::PipelineCacheData yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QRhiGles2::PipelineCacheData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiGles2::PipelineCacheData that Python can read are attributes, 2 in
+    all: 'format', 'data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -608,6 +2321,14 @@ class QRhiGles2(QRhiImplementation):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiGles2::PipelineCacheData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    format = Field()
+    data = Field()
 
     #  Virtual Variables
 
@@ -615,9 +2336,63 @@ class QRhiGles2(QRhiImplementation):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @format.GET
+    def _getFormat(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QRhiGles2::PipelineCacheData::format'.
+      """
+      #  reads the data member quint32 QRhiGles2::PipelineCacheData::format
+      return self.uglySide.call(
+          'ritual_get_9QRhiGles217PipelineCacheData6format',
+      )
+
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QRhiGles2::PipelineCacheData::data'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QRhiGles2::PipelineCacheData. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QRhiGles2::PipelineCacheData::data
+      address = self.uglySide.call(
+          'ritual_get_9QRhiGles217PipelineCacheData4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @format.SET
+    def _setFormat(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QRhiGles2::PipelineCacheData::format'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('format', value, int)
+      #  writes the data member quint32 QRhiGles2::PipelineCacheData::format
+      self.uglySide.call(
+          'ritual_set_9QRhiGles217PipelineCacheData6format', value,
+      )
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QRhiGles2::PipelineCacheData::data'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray QRhiGles2::PipelineCacheData::data
+      self.uglySide.call(
+          'ritual_set_9QRhiGles217PipelineCacheData4data',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -627,9 +2402,61 @@ class QRhiGles2(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PipelineCacheData:
+      """
+      Gives a new QRhiGles2::PipelineCacheData made by Qt's copy constructor:
+      a C++ QRhiGles2::PipelineCacheData of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QRhiGles2.PipelineCacheData(self)
+
+    def __deepcopy__(self, memo: dict) -> PipelineCacheData:
+      """As '__copy__': C++ copies a QRhiGles2::PipelineCacheData whole."""
+      return QRhiGles2.PipelineCacheData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGles2::PipelineCacheData::PipelineCacheData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigles2-pipelinecachedata.html
+      """
+      #  QRhiGles2::PipelineCacheData::PipelineCacheData()
+      self._noteCreation(QRhiGles2.PipelineCacheData, lambda: Rituals.call(
+          'ritual_ZN9QRhiGles217PipelineCacheDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiGles2.PipelineCacheData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiGles2::PipelineCacheData::PipelineCacheData(const
+      QRhiGles2::PipelineCacheData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhigles2-pipelinecachedata.html
+
+      Parameters
+      ----------
+
+      other : QRhiGles2.PipelineCacheData
+        Passed on as a value: Qt reads the C++ QRhiGles2::PipelineCacheData,
+        which stays Python's own.
+      """
+      #  QRhiGles2::PipelineCacheData::PipelineCacheData(const
+      #      QRhiGles2::PipelineCacheData &other)
+      self._noteCreation(QRhiGles2.PipelineCacheData, lambda: Rituals.call(
+          'ritual_ZN9QRhiGles217PipelineCacheDataC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -663,8 +2490,8 @@ class QRhiGles2(QRhiImplementation):
     What exists
     -----------
 
-    No function of Qt's QRhiGles2::Scratch yet. None can be made from Python:
-    one comes out of a function of another class that gives one back.
+    No function of Qt's QRhiGles2::Scratch yet. It can be made from Python,
+    in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -703,9 +2530,11 @@ class QRhiGles2(QRhiImplementation):
       What exists
       -----------
 
-      No function of Qt's QRhiGles2::Scratch::SeparateSampler yet. None can
-      be made from Python: one comes out of a function of another class that
-      gives one back.
+      No function of Qt's QRhiGles2::Scratch::SeparateSampler yet. It can be
+      made from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QRhiGles2::Scratch::SeparateSampler that Python can read are
+      attributes, 2 in all: 'sampler', 'binding'; see the section
+      'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -753,6 +2582,14 @@ class QRhiGles2(QRhiImplementation):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QRhiGles2::Scratch::SeparateSampler, each
+      #  read and written by rituals of its own. A member that is a value of
+      #  a class is read in place: what reading it gives stands for the
+      #  member itself, so a change made through it changes this object, as
+      #  in C++. One that cannot be changed has no function writing it, and
+      #  writing it is refused.
+      sampler = Field()
+      binding = Field()
 
       #  Virtual Variables
 
@@ -760,9 +2597,67 @@ class QRhiGles2(QRhiImplementation):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @sampler.GET
+      def _getSampler(self) -> Optional[QGles2Sampler]:
+        """
+        Reads Qt's data member 'QGles2Sampler *
+        QRhiGles2::Scratch::SeparateSampler::sampler'.
+        """
+        #  reads the data member QGles2Sampler *
+        #      QRhiGles2::Scratch::SeparateSampler::sampler
+        address = self.uglySide.call(
+            'ritual_get_9QRhiGles27Scratch15SeparateSampler7sampler',
+        )
+        from . import QGles2Sampler
+        return QGles2Sampler._cuteAt(address)
+
+      @binding.GET
+      def _getBinding(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QRhiGles2::Scratch::SeparateSampler::binding'.
+        """
+        #  reads the data member int
+        #      QRhiGles2::Scratch::SeparateSampler::binding
+        return self.uglySide.call(
+            'ritual_get_9QRhiGles27Scratch15SeparateSampler7binding',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @sampler.SET
+      def _setSampler(self, value: QGles2Sampler) -> None:
+        """
+        Writes Qt's data member 'QGles2Sampler *
+        QRhiGles2::Scratch::SeparateSampler::sampler'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        from . import QGles2Sampler
+        if not isinstance(value, (QGles2Sampler, NoneType)):
+          raise TypeException('sampler', value, QGles2Sampler, NoneType)
+        #  writes the data member QGles2Sampler *
+        #      QRhiGles2::Scratch::SeparateSampler::sampler
+        self.uglySide.call(
+            'ritual_set_9QRhiGles27Scratch15SeparateSampler7sampler',
+            self._addressOf(value),
+        )
+
+      @binding.SET
+      def _setBinding(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QRhiGles2::Scratch::SeparateSampler::binding'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('binding', value, int)
+        #  writes the data member int
+        #      QRhiGles2::Scratch::SeparateSampler::binding
+        self.uglySide.call(
+            'ritual_set_9QRhiGles27Scratch15SeparateSampler7binding', value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -772,9 +2667,63 @@ class QRhiGles2(QRhiImplementation):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> SeparateSampler:
+        """
+        Gives a new QRhiGles2::Scratch::SeparateSampler made by Qt's copy
+        constructor: a C++ QRhiGles2::Scratch::SeparateSampler of its own,
+        which Python owns, holding what this one holds.
+        """
+        return QRhiGles2.Scratch.SeparateSampler(self)
+
+      def __deepcopy__(self, memo: dict) -> SeparateSampler:
+        """As '__copy__': C++ copies a QRhiGles2::Scratch::SeparateSampler whole."""
+        return QRhiGles2.Scratch.SeparateSampler(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiGles2::Scratch::SeparateSampler::SeparateSampler()', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhigles2-scratch-separatesampler.html
+        """
+        #  QRhiGles2::Scratch::SeparateSampler::SeparateSampler()
+        self._noteCreation(
+            QRhiGles2.Scratch.SeparateSampler, lambda: Rituals.call(
+                'ritual_ZN9QRhiGles27Scratch15SeparateSamplerC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(self, other: QRhiGles2.Scratch.SeparateSampler) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiGles2::Scratch::SeparateSampler::SeparateSampler(const
+        QRhiGles2::Scratch::SeparateSampler &other)', which is called at the
+        first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhigles2-scratch-separatesampler.html
+
+        Parameters
+        ----------
+
+        other : QRhiGles2.Scratch.SeparateSampler
+          Passed on as a value: Qt reads the C++
+          QRhiGles2::Scratch::SeparateSampler, which stays Python's own.
+        """
+        #  QRhiGles2::Scratch::SeparateSampler::SeparateSampler(const
+        #      QRhiGles2::Scratch::SeparateSampler &other)
+        self._noteCreation(
+            QRhiGles2.Scratch.SeparateSampler, lambda: Rituals.call(
+                'ritual_ZN9QRhiGles27Scratch15SeparateSamplerC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -810,9 +2759,11 @@ class QRhiGles2(QRhiImplementation):
       What exists
       -----------
 
-      No function of Qt's QRhiGles2::Scratch::SeparateTexture yet. None can
-      be made from Python: one comes out of a function of another class that
-      gives one back.
+      No function of Qt's QRhiGles2::Scratch::SeparateTexture yet. It can be
+      made from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QRhiGles2::Scratch::SeparateTexture that Python can read are
+      attributes, 3 in all: 'texture', 'binding', 'elem'; see the section
+      'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -860,6 +2811,15 @@ class QRhiGles2(QRhiImplementation):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QRhiGles2::Scratch::SeparateTexture, each
+      #  read and written by rituals of its own. A member that is a value of
+      #  a class is read in place: what reading it gives stands for the
+      #  member itself, so a change made through it changes this object, as
+      #  in C++. One that cannot be changed has no function writing it, and
+      #  writing it is refused.
+      texture = Field()
+      binding = Field()
+      elem = Field()
 
       #  Virtual Variables
 
@@ -867,9 +2827,94 @@ class QRhiGles2(QRhiImplementation):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @texture.GET
+      def _getTexture(self) -> Optional[QGles2Texture]:
+        """
+        Reads Qt's data member 'QGles2Texture *
+        QRhiGles2::Scratch::SeparateTexture::texture'.
+        """
+        #  reads the data member QGles2Texture *
+        #      QRhiGles2::Scratch::SeparateTexture::texture
+        address = self.uglySide.call(
+            'ritual_get_9QRhiGles27Scratch15SeparateTexture7texture',
+        )
+        from . import QGles2Texture
+        return QGles2Texture._cuteAt(address)
+
+      @binding.GET
+      def _getBinding(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QRhiGles2::Scratch::SeparateTexture::binding'.
+        """
+        #  reads the data member int
+        #      QRhiGles2::Scratch::SeparateTexture::binding
+        return self.uglySide.call(
+            'ritual_get_9QRhiGles27Scratch15SeparateTexture7binding',
+        )
+
+      @elem.GET
+      def _getElem(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QRhiGles2::Scratch::SeparateTexture::elem'.
+        """
+        #  reads the data member int
+        #      QRhiGles2::Scratch::SeparateTexture::elem
+        return self.uglySide.call(
+            'ritual_get_9QRhiGles27Scratch15SeparateTexture4elem',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @texture.SET
+      def _setTexture(self, value: QGles2Texture) -> None:
+        """
+        Writes Qt's data member 'QGles2Texture *
+        QRhiGles2::Scratch::SeparateTexture::texture'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        from . import QGles2Texture
+        if not isinstance(value, (QGles2Texture, NoneType)):
+          raise TypeException('texture', value, QGles2Texture, NoneType)
+        #  writes the data member QGles2Texture *
+        #      QRhiGles2::Scratch::SeparateTexture::texture
+        self.uglySide.call(
+            'ritual_set_9QRhiGles27Scratch15SeparateTexture7texture',
+            self._addressOf(value),
+        )
+
+      @binding.SET
+      def _setBinding(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QRhiGles2::Scratch::SeparateTexture::binding'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('binding', value, int)
+        #  writes the data member int
+        #      QRhiGles2::Scratch::SeparateTexture::binding
+        self.uglySide.call(
+            'ritual_set_9QRhiGles27Scratch15SeparateTexture7binding', value,
+        )
+
+      @elem.SET
+      def _setElem(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QRhiGles2::Scratch::SeparateTexture::elem'. Anything but what the
+        member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('elem', value, int)
+        #  writes the data member int
+        #      QRhiGles2::Scratch::SeparateTexture::elem
+        self.uglySide.call(
+            'ritual_set_9QRhiGles27Scratch15SeparateTexture4elem', value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -879,9 +2924,63 @@ class QRhiGles2(QRhiImplementation):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> SeparateTexture:
+        """
+        Gives a new QRhiGles2::Scratch::SeparateTexture made by Qt's copy
+        constructor: a C++ QRhiGles2::Scratch::SeparateTexture of its own,
+        which Python owns, holding what this one holds.
+        """
+        return QRhiGles2.Scratch.SeparateTexture(self)
+
+      def __deepcopy__(self, memo: dict) -> SeparateTexture:
+        """As '__copy__': C++ copies a QRhiGles2::Scratch::SeparateTexture whole."""
+        return QRhiGles2.Scratch.SeparateTexture(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiGles2::Scratch::SeparateTexture::SeparateTexture()', which is
+        called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhigles2-scratch-separatetexture.html
+        """
+        #  QRhiGles2::Scratch::SeparateTexture::SeparateTexture()
+        self._noteCreation(
+            QRhiGles2.Scratch.SeparateTexture, lambda: Rituals.call(
+                'ritual_ZN9QRhiGles27Scratch15SeparateTextureC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(self, other: QRhiGles2.Scratch.SeparateTexture) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiGles2::Scratch::SeparateTexture::SeparateTexture(const
+        QRhiGles2::Scratch::SeparateTexture &other)', which is called at the
+        first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhigles2-scratch-separatetexture.html
+
+        Parameters
+        ----------
+
+        other : QRhiGles2.Scratch.SeparateTexture
+          Passed on as a value: Qt reads the C++
+          QRhiGles2::Scratch::SeparateTexture, which stays Python's own.
+        """
+        #  QRhiGles2::Scratch::SeparateTexture::SeparateTexture(const
+        #      QRhiGles2::Scratch::SeparateTexture &other)
+        self._noteCreation(
+            QRhiGles2.Scratch.SeparateTexture, lambda: Rituals.call(
+                'ritual_ZN9QRhiGles27Scratch15SeparateTextureC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -916,9 +3015,10 @@ class QRhiGles2(QRhiImplementation):
       What exists
       -----------
 
-      No function of Qt's QRhiGles2::Scratch::data32_t yet. None can be made
-      from Python: one comes out of a function of another class that gives
-      one back.
+      No function of Qt's QRhiGles2::Scratch::data32_t yet. It can be made
+      from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QRhiGles2::Scratch::data32_t that Python can read are attributes, 2 in
+      all: 'f', 'i'; see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -964,6 +3064,14 @@ class QRhiGles2(QRhiImplementation):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's QRhiGles2::Scratch::data32_t, each read and
+      #  written by rituals of its own. A member that is a value of a class
+      #  is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      f = Field()
+      i = Field()
 
       #  Virtual Variables
 
@@ -971,9 +3079,47 @@ class QRhiGles2(QRhiImplementation):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @f.GET
+      def _getF(self) -> float:
+        """
+        Reads Qt's data member 'float QRhiGles2::Scratch::data32_t::f'.
+        """
+        #  reads the data member float QRhiGles2::Scratch::data32_t::f
+        return self.uglySide.call('ritual_get_9QRhiGles27Scratch8data32_t1f')
+
+      @i.GET
+      def _getI(self) -> int:
+        """
+        Reads Qt's data member 'qint32 QRhiGles2::Scratch::data32_t::i'.
+        """
+        #  reads the data member qint32 QRhiGles2::Scratch::data32_t::i
+        return self.uglySide.call('ritual_get_9QRhiGles27Scratch8data32_t1i')
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @f.SET
+      def _setF(self, value: float) -> None:
+        """
+        Writes Qt's data member 'float QRhiGles2::Scratch::data32_t::f'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, (int, float)):
+          raise TypeException('f', value, int, float)
+        #  writes the data member float QRhiGles2::Scratch::data32_t::f
+        self.uglySide.call('ritual_set_9QRhiGles27Scratch8data32_t1f', value)
+
+      @i.SET
+      def _setI(self, value: int) -> None:
+        """
+        Writes Qt's data member 'qint32 QRhiGles2::Scratch::data32_t::i'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('i', value, int)
+        #  writes the data member qint32 QRhiGles2::Scratch::data32_t::i
+        self.uglySide.call('ritual_set_9QRhiGles27Scratch8data32_t1i', value)
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -983,9 +3129,61 @@ class QRhiGles2(QRhiImplementation):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> data32_t:
+        """
+        Gives a new QRhiGles2::Scratch::data32_t made by Qt's copy
+        constructor: a C++ QRhiGles2::Scratch::data32_t of its own, which
+        Python owns, holding what this one holds.
+        """
+        return QRhiGles2.Scratch.data32_t(self)
+
+      def __deepcopy__(self, memo: dict) -> data32_t:
+        """As '__copy__': C++ copies a QRhiGles2::Scratch::data32_t whole."""
+        return QRhiGles2.Scratch.data32_t(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiGles2::Scratch::data32_t::data32_t()', which is called at the
+        first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhigles2-scratch-data32_t.html#data32_t
+        """
+        #  QRhiGles2::Scratch::data32_t::data32_t()
+        self._noteCreation(QRhiGles2.Scratch.data32_t, lambda: Rituals.call(
+            'ritual_ZN9QRhiGles27Scratch8data32_tC1Ev',
+        ))
+
+      @overload(THIS)
+      def __init__(self, other: QRhiGles2.Scratch.data32_t) -> None:
+        """
+        Notes what was given, for Qt's
+        'QRhiGles2::Scratch::data32_t::data32_t(const
+        QRhiGles2::Scratch::data32_t &other)', which is called at the first
+        use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qrhigles2-scratch-data32_t.html#data32_t
+
+        Parameters
+        ----------
+
+        other : QRhiGles2.Scratch.data32_t
+          Passed on as a value: Qt reads the C++
+          QRhiGles2::Scratch::data32_t, which stays Python's own.
+        """
+        #  QRhiGles2::Scratch::data32_t::data32_t(const
+        #      QRhiGles2::Scratch::data32_t &other)
+        self._noteCreation(QRhiGles2.Scratch.data32_t, lambda: Rituals.call(
+            'ritual_ZN9QRhiGles27Scratch8data32_tC1ERKS1_',
+            self._valueOf(other),
+        ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1048,9 +3246,54 @@ class QRhiGles2(QRhiImplementation):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Scratch:
+      """
+      Gives a new QRhiGles2::Scratch made by Qt's copy constructor: a C++
+      QRhiGles2::Scratch of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QRhiGles2.Scratch(self)
+
+    def __deepcopy__(self, memo: dict) -> Scratch:
+      """As '__copy__': C++ copies a QRhiGles2::Scratch whole."""
+      return QRhiGles2.Scratch(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QRhiGles2::Scratch::Scratch()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qrhigles2-scratch.html#Scratch
+      """
+      #  QRhiGles2::Scratch::Scratch()
+      self._noteCreation(QRhiGles2.Scratch, lambda: Rituals.call(
+          'ritual_ZN9QRhiGles27ScratchC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiGles2.Scratch) -> None:
+      """
+      Notes what was given, for Qt's 'QRhiGles2::Scratch::Scratch(const
+      QRhiGles2::Scratch &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qrhigles2-scratch.html#Scratch
+
+      Parameters
+      ----------
+
+      other : QRhiGles2.Scratch
+        Passed on as a value: Qt reads the C++ QRhiGles2::Scratch, which
+        stays Python's own.
+      """
+      #  QRhiGles2::Scratch::Scratch(const QRhiGles2::Scratch &other)
+      self._noteCreation(QRhiGles2.Scratch, lambda: Rituals.call(
+          'ritual_ZN9QRhiGles27ScratchC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1094,12 +3337,221 @@ class QRhiGles2(QRhiImplementation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiGles2, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  rhiFlags = Field()
+  ctx = Field()
+  importedContext = Field()
+  requestedFormat = Field()
+  fallbackSurface = Field()
+  maybeShareContext = Field()
+  needsMakeCurrentDueToSwap = Field()
+  f = Field()
+  vao = Field()
+  currentSwapChain = Field()
+  supportedSampleCountList = Field()
+  nativeHandlesStruct = Field()
+  driverInfoStruct = Field()
+  contextLost = Field()
+  frameNo = Field()
+  releaseQueue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rhiFlags.GET
+  def _getRhiFlags(self) -> QRhi.Flags:
+    """
+    Reads Qt's data member 'QRhi::Flags QRhiGles2::rhiFlags'.
+    """
+    #  reads the data member QRhi::Flags QRhiGles2::rhiFlags
+    return QRhi.Flags(self.uglySide.call('ritual_get_9QRhiGles28rhiFlags'))
+
+  @ctx.GET
+  def _getCtx(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext * QRhiGles2::ctx'.
+    """
+    #  reads the data member QOpenGLContext * QRhiGles2::ctx
+    address = self.uglySide.call('ritual_get_9QRhiGles23ctx')
+    from . import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @importedContext.GET
+  def _getImportedContext(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGles2::importedContext'.
+    """
+    #  reads the data member bool QRhiGles2::importedContext
+    return self.uglySide.call('ritual_get_9QRhiGles215importedContext')
+
+  @requestedFormat.GET
+  def _getRequestedFormat(self) -> QSurfaceFormat:
+    """
+    Reads Qt's data member 'QSurfaceFormat QRhiGles2::requestedFormat' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiGles2. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSurfaceFormat QRhiGles2::requestedFormat
+    address = self.uglySide.call('ritual_get_9QRhiGles215requestedFormat')
+    from . import QSurfaceFormat
+    return QSurfaceFormat._cuteInside(address, self)
+
+  @fallbackSurface.GET
+  def _getFallbackSurface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface * QRhiGles2::fallbackSurface'.
+    """
+    #  reads the data member QSurface * QRhiGles2::fallbackSurface
+    address = self.uglySide.call('ritual_get_9QRhiGles215fallbackSurface')
+    from . import QSurface
+    return QSurface._cuteAt(address)
+
+  @maybeShareContext.GET
+  def _getMaybeShareContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext * QRhiGles2::maybeShareContext'.
+    """
+    #  reads the data member QOpenGLContext * QRhiGles2::maybeShareContext
+    address = self.uglySide.call('ritual_get_9QRhiGles217maybeShareContext')
+    from . import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @needsMakeCurrentDueToSwap.GET
+  def _getNeedsMakeCurrentDueToSwap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGles2::needsMakeCurrentDueToSwap'.
+    """
+    #  reads the data member bool QRhiGles2::needsMakeCurrentDueToSwap
+    return self.uglySide.call(
+        'ritual_get_9QRhiGles225needsMakeCurrentDueToSwap',
+    )
+
+  @f.GET
+  def _getF(self) -> Optional[QOpenGLExtensions]:
+    """
+    Reads Qt's data member 'QOpenGLExtensions * QRhiGles2::f'.
+    """
+    #  reads the data member QOpenGLExtensions * QRhiGles2::f
+    address = self.uglySide.call('ritual_get_9QRhiGles21f')
+    from . import QOpenGLExtensions
+    return QOpenGLExtensions._cuteAt(address)
+
+  @vao.GET
+  def _getVao(self) -> int:
+    """
+    Reads Qt's data member 'uint QRhiGles2::vao'.
+    """
+    #  reads the data member uint QRhiGles2::vao
+    return self.uglySide.call('ritual_get_9QRhiGles23vao')
+
+  @currentSwapChain.GET
+  def _getCurrentSwapChain(self) -> Optional[QGles2SwapChain]:
+    """
+    Reads Qt's data member 'QGles2SwapChain * QRhiGles2::currentSwapChain'.
+    """
+    #  reads the data member QGles2SwapChain * QRhiGles2::currentSwapChain
+    address = self.uglySide.call('ritual_get_9QRhiGles216currentSwapChain')
+    from . import QGles2SwapChain
+    return QGles2SwapChain._cuteAt(address)
+
+  @supportedSampleCountList.GET
+  def _getSupportedSampleCountList(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QRhiGles2::supportedSampleCountList'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiGles2. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int> QRhiGles2::supportedSampleCountList
+    address = self.uglySide.call(
+        'ritual_get_9QRhiGles224supportedSampleCountList',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @nativeHandlesStruct.GET
+  def _getNativeHandlesStruct(self) -> QRhiGles2NativeHandles:
+    """
+    Reads Qt's data member 'QRhiGles2NativeHandles
+    QRhiGles2::nativeHandlesStruct' in place: what it gives stands for the
+    member itself, and a change made through it changes this QRhiGles2. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiGles2NativeHandles
+    #      QRhiGles2::nativeHandlesStruct
+    address = self.uglySide.call(
+        'ritual_get_9QRhiGles219nativeHandlesStruct',
+    )
+    from . import QRhiGles2NativeHandles
+    return QRhiGles2NativeHandles._cuteInside(address, self)
+
+  @driverInfoStruct.GET
+  def _getDriverInfoStruct(self) -> QRhiDriverInfo:
+    """
+    Reads Qt's data member 'QRhiDriverInfo QRhiGles2::driverInfoStruct' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRhiGles2. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRhiDriverInfo QRhiGles2::driverInfoStruct
+    address = self.uglySide.call('ritual_get_9QRhiGles216driverInfoStruct')
+    from . import QRhiDriverInfo
+    return QRhiDriverInfo._cuteInside(address, self)
+
+  @contextLost.GET
+  def _getContextLost(self) -> bool:
+    """
+    Reads Qt's data member 'bool QRhiGles2::contextLost'.
+    """
+    #  reads the data member bool QRhiGles2::contextLost
+    return self.uglySide.call('ritual_get_9QRhiGles211contextLost')
+
+  @frameNo.GET
+  def _getFrameNo(self) -> int:
+    """
+    Reads Qt's data member 'uint QRhiGles2::frameNo'.
+    """
+    #  reads the data member uint QRhiGles2::frameNo
+    return self.uglySide.call('ritual_get_9QRhiGles27frameNo')
+
+  @releaseQueue.GET
+  def _getReleaseQueue(self) -> QList[DeferredReleaseEntry]:
+    """
+    Reads Qt's data member 'QList<QRhiGles2::DeferredReleaseEntry>
+    QRhiGles2::releaseQueue' in place: what it gives stands for the member
+    itself, and a change made through it changes this QRhiGles2. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<DeferredReleaseEntry>
+    #      QRhiGles2::releaseQueue
+    address = self.uglySide.call('ritual_get_9QRhiGles212releaseQueue')
+    return QList[QRhiGles2.DeferredReleaseEntry]._cuteInside(address, self)
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhiGles2::supportedSampleCounts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhigles2.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhiGles2::supportedSampleCounts() const
+    address = self.uglySide.call(
+        'ritual_ZNK9QRhiGles221supportedSampleCountsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def supportedShadingRates(self, sampleCount: int) -> QList[QSize]:
@@ -1354,6 +3806,222 @@ class QRhiGles2(QRhiImplementation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rhiFlags.SET
+  def _setRhiFlags(self, value: QRhi.Flags) -> None:
+    """
+    Writes Qt's data member 'QRhi::Flags QRhiGles2::rhiFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhi.Flags):
+      raise TypeException('rhiFlags', value, QRhi.Flags)
+    #  writes the data member QRhi::Flags QRhiGles2::rhiFlags
+    self.uglySide.call('ritual_set_9QRhiGles28rhiFlags', value.value)
+
+  @ctx.SET
+  def _setCtx(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext * QRhiGles2::ctx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('ctx', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext * QRhiGles2::ctx
+    self.uglySide.call('ritual_set_9QRhiGles23ctx', self._addressOf(value))
+
+  @importedContext.SET
+  def _setImportedContext(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGles2::importedContext'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('importedContext', value, bool)
+    #  writes the data member bool QRhiGles2::importedContext
+    self.uglySide.call('ritual_set_9QRhiGles215importedContext', value)
+
+  @requestedFormat.SET
+  def _setRequestedFormat(self, value: QSurfaceFormat) -> None:
+    """
+    Writes Qt's data member 'QSurfaceFormat QRhiGles2::requestedFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSurfaceFormat
+    if not isinstance(value, QSurfaceFormat):
+      raise TypeException('requestedFormat', value, QSurfaceFormat)
+    #  writes the data member QSurfaceFormat QRhiGles2::requestedFormat
+    self.uglySide.call(
+        'ritual_set_9QRhiGles215requestedFormat', self._valueOf(value),
+    )
+
+  @fallbackSurface.SET
+  def _setFallbackSurface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface * QRhiGles2::fallbackSurface'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('fallbackSurface', value, QSurface, NoneType)
+    #  writes the data member QSurface * QRhiGles2::fallbackSurface
+    self.uglySide.call(
+        'ritual_set_9QRhiGles215fallbackSurface',
+        self._addressOf(value, 'QSurface'),
+    )
+
+  @maybeShareContext.SET
+  def _setMaybeShareContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext * QRhiGles2::maybeShareContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException(
+          'maybeShareContext', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext * QRhiGles2::maybeShareContext
+    self.uglySide.call(
+        'ritual_set_9QRhiGles217maybeShareContext', self._addressOf(value),
+    )
+
+  @needsMakeCurrentDueToSwap.SET
+  def _setNeedsMakeCurrentDueToSwap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGles2::needsMakeCurrentDueToSwap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needsMakeCurrentDueToSwap', value, bool)
+    #  writes the data member bool QRhiGles2::needsMakeCurrentDueToSwap
+    self.uglySide.call(
+        'ritual_set_9QRhiGles225needsMakeCurrentDueToSwap', value,
+    )
+
+  @f.SET
+  def _setF(self, value: QOpenGLExtensions) -> None:
+    """
+    Writes Qt's data member 'QOpenGLExtensions * QRhiGles2::f'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLExtensions
+    if not isinstance(value, (QOpenGLExtensions, NoneType)):
+      raise TypeException('f', value, QOpenGLExtensions, NoneType)
+    #  writes the data member QOpenGLExtensions * QRhiGles2::f
+    self.uglySide.call('ritual_set_9QRhiGles21f', self._addressOf(value))
+
+  @vao.SET
+  def _setVao(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QRhiGles2::vao'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('vao', value, int)
+    #  writes the data member uint QRhiGles2::vao
+    self.uglySide.call('ritual_set_9QRhiGles23vao', value)
+
+  @currentSwapChain.SET
+  def _setCurrentSwapChain(self, value: QGles2SwapChain) -> None:
+    """
+    Writes Qt's data member 'QGles2SwapChain * QRhiGles2::currentSwapChain'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGles2SwapChain
+    if not isinstance(value, (QGles2SwapChain, NoneType)):
+      raise TypeException(
+          'currentSwapChain', value, QGles2SwapChain, NoneType)
+    #  writes the data member QGles2SwapChain * QRhiGles2::currentSwapChain
+    self.uglySide.call(
+        'ritual_set_9QRhiGles216currentSwapChain', self._addressOf(value),
+    )
+
+  @supportedSampleCountList.SET
+  def _setSupportedSampleCountList(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QRhiGles2::supportedSampleCountList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('supportedSampleCountList', value, QList[int])
+    #  writes the data member QList<int> QRhiGles2::supportedSampleCountList
+    self.uglySide.call(
+        'ritual_set_9QRhiGles224supportedSampleCountList',
+        self._valueOf(value),
+    )
+
+  @nativeHandlesStruct.SET
+  def _setNativeHandlesStruct(self, value: QRhiGles2NativeHandles) -> None:
+    """
+    Writes Qt's data member 'QRhiGles2NativeHandles
+    QRhiGles2::nativeHandlesStruct'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiGles2NativeHandles
+    if not isinstance(value, QRhiGles2NativeHandles):
+      raise TypeException(
+          'nativeHandlesStruct', value, QRhiGles2NativeHandles)
+    #  writes the data member QRhiGles2NativeHandles
+    #      QRhiGles2::nativeHandlesStruct
+    self.uglySide.call(
+        'ritual_set_9QRhiGles219nativeHandlesStruct', self._valueOf(value),
+    )
+
+  @driverInfoStruct.SET
+  def _setDriverInfoStruct(self, value: QRhiDriverInfo) -> None:
+    """
+    Writes Qt's data member 'QRhiDriverInfo QRhiGles2::driverInfoStruct'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiDriverInfo
+    if not isinstance(value, QRhiDriverInfo):
+      raise TypeException('driverInfoStruct', value, QRhiDriverInfo)
+    #  writes the data member QRhiDriverInfo QRhiGles2::driverInfoStruct
+    self.uglySide.call(
+        'ritual_set_9QRhiGles216driverInfoStruct', self._valueOf(value),
+    )
+
+  @contextLost.SET
+  def _setContextLost(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QRhiGles2::contextLost'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('contextLost', value, bool)
+    #  writes the data member bool QRhiGles2::contextLost
+    self.uglySide.call('ritual_set_9QRhiGles211contextLost', value)
+
+  @frameNo.SET
+  def _setFrameNo(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QRhiGles2::frameNo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameNo', value, int)
+    #  writes the data member uint QRhiGles2::frameNo
+    self.uglySide.call('ritual_set_9QRhiGles27frameNo', value)
+
+  @releaseQueue.SET
+  def _setReleaseQueue(self, value: QList[DeferredReleaseEntry]) -> None:
+    """
+    Writes Qt's data member 'QList<QRhiGles2::DeferredReleaseEntry>
+    QRhiGles2::releaseQueue'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QRhiGles2.DeferredReleaseEntry](value)
+    if not isinstance(value, QList[QRhiGles2.DeferredReleaseEntry]):
+      raise TypeException(
+          'releaseQueue', value, QList[QRhiGles2.DeferredReleaseEntry])
+    #  writes the data member QList<DeferredReleaseEntry>
+    #      QRhiGles2::releaseQueue
+    self.uglySide.call(
+        'ritual_set_9QRhiGles212releaseQueue', self._valueOf(value),
+    )
 
   @overload(QRhiCommandBuffer, QRhiGraphicsPipeline)
   @overload(QRhiCommandBuffer, NoneType)
@@ -3371,15 +6039,32 @@ class QRhiGles2(QRhiImplementation):
   @staticmethod
   def commonGlslEsVersion(*__, **_) -> Never:
     """
-    Qt's 'std::optional<QShaderVersion> QRhiGles2::commonGlslEsVersion(const
-    QRhiShaderStage *stages, int stageCount) const': gives a type Python has
-    no way to take yet.
+    - Qt's 'std::optional<QShaderVersion>
+      QRhiGles2::commonGlslEsVersion(const QRhiShaderStage *stages, int
+      stageCount) const': gives a type Python has no way to take yet.
+    - Qt's 'std::optional<QShaderVersion>
+      QRhiGles2::commonGlslEsVersion(const QList<QRhiShaderStage> &stages)
+      const': cannot be called and cannot be called through the meta-object
+      and cannot be copied: no header file has its code, Qt's source does not
+      mark it or its class for use from outside Qt or writes it 'inline' or
+      nowhere, and it is no signal, slot or invokable function giving back
+      nothing, of a class built on QObject, and Qt's source has no code for
+      it that could be told from the rest.
     """
     raise NotImplementedError(
         "'QRhiGles2.commonGlslEsVersion' has no cute function yet. Qt's "
         "'std::optional<QShaderVersion> "
         "QRhiGles2::commonGlslEsVersion(const QRhiShaderStage *stages, int "
-        "stageCount) const': gives a type Python has no way to take yet.")
+        "stageCount) const': gives a type Python has no way to take yet. "
+        "Qt's 'std::optional<QShaderVersion> "
+        "QRhiGles2::commonGlslEsVersion(const QList<QRhiShaderStage> "
+        "&stages) const': cannot be called and cannot be called through the "
+        "meta-object and cannot be copied: no header file has its code, "
+        "Qt's source does not mark it or its class for use from outside Qt "
+        "or writes it 'inline' or nowhere, and it is no signal, slot or "
+        "invokable function giving back nothing, of a class built on "
+        "QObject, and Qt's source has no code for it that could be told "
+        "from the rest.")
 
   @staticmethod
   def compileShader(*__, **_) -> Never:
@@ -3571,16 +6256,39 @@ class QRhiGles2(QRhiImplementation):
   @staticmethod
   def tryLoadFromDiskOrPipelineCache(*__, **_) -> Never:
     """
-    Qt's 'ProgramCacheResult QRhiGles2::tryLoadFromDiskOrPipelineCache(const
-    QRhiShaderStage *stages, int stageCount, GLuint program, const
-    QVector<QShaderDescription::InOutVariable> &inputVars, QByteArray
-    *cacheKey, std::optional<QShaderVersion> commonVersion)': Qt's library
-    has no name for it, and its code in Qt's source does not compile apart
-    from its file: use of undeclared identifier 'isGraphicsStage'.
+    - Qt's 'ProgramCacheResult
+      QRhiGles2::tryLoadFromDiskOrPipelineCache(const QList<QRhiShaderStage>
+      &stages, GLuint program, const
+      QVector<QShaderDescription::InOutVariable> &inputVars, QByteArray
+      *cacheKey, std::optional<QShaderVersion> commonVersion)': cannot be
+      called and cannot be called through the meta-object and cannot be
+      copied: no header file has its code, Qt's source does not mark it or
+      its class for use from outside Qt or writes it 'inline' or nowhere, and
+      it is no signal, slot or invokable function giving back nothing, of a
+      class built on QObject, and Qt's source has no code for it that could
+      be told from the rest.
+    - Qt's 'ProgramCacheResult
+      QRhiGles2::tryLoadFromDiskOrPipelineCache(const QRhiShaderStage
+      *stages, int stageCount, GLuint program, const
+      QVector<QShaderDescription::InOutVariable> &inputVars, QByteArray
+      *cacheKey, std::optional<QShaderVersion> commonVersion)': Qt's library
+      has no name for it, and its code in Qt's source does not compile apart
+      from its file: use of undeclared identifier 'isGraphicsStage'.
     """
     raise NotImplementedError(
         "'QRhiGles2.tryLoadFromDiskOrPipelineCache' has no cute function "
         "yet. Qt's 'ProgramCacheResult "
+        "QRhiGles2::tryLoadFromDiskOrPipelineCache(const "
+        "QList<QRhiShaderStage> &stages, GLuint program, const "
+        "QVector<QShaderDescription::InOutVariable> &inputVars, QByteArray "
+        "*cacheKey, std::optional<QShaderVersion> commonVersion)': cannot "
+        "be called and cannot be called through the meta-object and cannot "
+        "be copied: no header file has its code, Qt's source does not mark "
+        "it or its class for use from outside Qt or writes it 'inline' or "
+        "nowhere, and it is no signal, slot or invokable function giving "
+        "back nothing, of a class built on QObject, and Qt's source has no "
+        "code for it that could be told from the rest. Qt's "
+        "'ProgramCacheResult "
         "QRhiGles2::tryLoadFromDiskOrPipelineCache(const QRhiShaderStage "
         "*stages, int stageCount, GLuint program, const "
         "QVector<QShaderDescription::InOutVariable> &inputVars, QByteArray "

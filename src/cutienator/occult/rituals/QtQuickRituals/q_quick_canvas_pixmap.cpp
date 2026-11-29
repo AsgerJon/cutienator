@@ -158,3 +158,42 @@ QQuickPixmap *ritual_ZNK18QQuickCanvasPixmap6pixmapEv(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  reads the data member QQuickPixmap * QQuickCanvasPixmap::m_pixmap
+extern "C" Q_DECL_EXPORT
+QQuickPixmap *ritual_get_18QQuickCanvasPixmap8m_pixmap(
+    QQuickCanvasPixmap *self) {
+  return self->m_pixmap;
+}
+
+//  writes the data member QQuickPixmap * QQuickCanvasPixmap::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickCanvasPixmap8m_pixmap(
+    QQuickCanvasPixmap *self,
+    QQuickPixmap *value) {
+  self->m_pixmap = value;
+}
+
+//  reads the data member QImage QQuickCanvasPixmap::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_18QQuickCanvasPixmap7m_image(QQuickCanvasPixmap *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QQuickCanvasPixmap::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickCanvasPixmap7m_image(
+    QQuickCanvasPixmap *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
   Every function of Qt's Qt3DCore::QAspectJobManager that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'initialize', 'waitForAllJobs', 'idealThreadCount'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QAspectJobManager that Python can read are attributes, 2 in all:
+  'm_threadPooler', 'm_aspectManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,12 +168,45 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QAspectJobManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_threadPooler = Field()
+  m_aspectManager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_threadPooler.GET
+  def _getM_threadPooler(self) -> Optional[Qt3DCore.QThreadPooler]:
+    """
+    Reads Qt's data member 'Qt3DCore::QThreadPooler *
+    Qt3DCore::QAspectJobManager::m_threadPooler'.
+    """
+    #  reads the data member QThreadPooler *
+    #      Qt3DCore::QAspectJobManager::m_threadPooler
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore17QAspectJobManager14m_threadPooler',
+    )
+    return Qt3DCore.QThreadPooler._cuteAt(address)
+
+  @m_aspectManager.GET
+  def _getM_aspectManager(self) -> Optional[Qt3DCore.QAspectManager]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectManager *
+    Qt3DCore::QAspectJobManager::m_aspectManager'.
+    """
+    #  reads the data member QAspectManager *
+    #      Qt3DCore::QAspectJobManager::m_aspectManager
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore17QAspectJobManager15m_aspectManager',
+    )
+    return Qt3DCore.QAspectManager._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -196,6 +233,40 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_threadPooler.SET
+  def _setM_threadPooler(self, value: Qt3DCore.QThreadPooler) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QThreadPooler *
+    Qt3DCore::QAspectJobManager::m_threadPooler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QThreadPooler, NoneType)):
+      raise TypeException(
+          'm_threadPooler', value, Qt3DCore.QThreadPooler, NoneType)
+    #  writes the data member QThreadPooler *
+    #      Qt3DCore::QAspectJobManager::m_threadPooler
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore17QAspectJobManager14m_threadPooler',
+        self._addressOf(value),
+    )
+
+  @m_aspectManager.SET
+  def _setM_aspectManager(self, value: Qt3DCore.QAspectManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectManager *
+    Qt3DCore::QAspectJobManager::m_aspectManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectManager, NoneType)):
+      raise TypeException(
+          'm_aspectManager', value, Qt3DCore.QAspectManager, NoneType)
+    #  writes the data member QAspectManager *
+    #      Qt3DCore::QAspectJobManager::m_aspectManager
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore17QAspectJobManager15m_aspectManager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

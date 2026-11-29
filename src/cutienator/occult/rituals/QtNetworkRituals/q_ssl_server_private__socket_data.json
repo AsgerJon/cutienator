@@ -11,6 +11,21 @@
     "ritual_ZN17QSslServerPrivate10SocketData17disconnectSignalsEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QSslServerPrivate10SocketDataD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSslServerPrivate10SocketDataD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSslServerPrivate10SocketDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QSslServerPrivate10SocketData19readyReadConnection": [
+      "address", "address"
+    ],
+    "ritual_set_17QSslServerPrivate10SocketData19readyReadConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSslServerPrivate10SocketData19destroyedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_17QSslServerPrivate10SocketData19destroyedConnection": [
+      "nothing", "address", "address"
+    ]
   }
 }

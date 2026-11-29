@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   Every function of Qt's QV4::Heap::VariantAssociationObject that has a
   ritual and that Python can call so far, 3 names in all: 'markObjects',
   'init', 'setVariant'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QV4::Heap::VariantAssociationObject that Python can read are attributes, 1
+  in all: 'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +72,9 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   What has no ritual
   ------------------
 
-  5 of the 10 functions Qt declares: 4 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 a template.
+  6 of the 11 functions Qt declares: 4 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 a template;
+  1 the compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -83,8 +88,8 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
     is as in C++.
   - Python never removes the C++ QV4::Heap::VariantAssociationObject.
   - Each name of Qt's QV4::Heap::VariantAssociationObject that has no cute
-    function yet, 'createElementWrappers', 'detached', 'getElement',
-    'storagePointer', 'toVariant', holds a function that raises
+    function yet, '__init__', 'createElementWrappers', 'detached',
+    'getElement', 'storagePointer', 'toVariant', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -165,6 +170,12 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::VariantAssociationObject, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
@@ -172,9 +183,39 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.GET
+  def _getM_type(self) -> AssociationType:
+    """
+    Reads Qt's data member
+    'QV4::Heap::VariantAssociationObject::AssociationType
+    QV4::Heap::VariantAssociationObject::m_type'.
+    """
+    #  reads the data member AssociationType
+    #      QV4::Heap::VariantAssociationObject::m_type
+    return VariantAssociationObject.AssociationType(self.uglySide.call(
+        'ritual_get_3QV44Heap24VariantAssociationObject6m_type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: AssociationType) -> None:
+    """
+    Writes Qt's data member
+    'QV4::Heap::VariantAssociationObject::AssociationType
+    QV4::Heap::VariantAssociationObject::m_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, VariantAssociationObject.AssociationType):
+      raise TypeException(
+          'm_type', value, VariantAssociationObject.AssociationType)
+    #  writes the data member AssociationType
+    #      QV4::Heap::VariantAssociationObject::m_type
+    self.uglySide.call(
+        'ritual_set_3QV44Heap24VariantAssociationObject6m_type', value.value,
+    )
 
   @overload(QVariant)
   def setVariant(self, variant: QVariant) -> bool:
@@ -211,6 +252,20 @@ class VariantAssociationObject(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssocia
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::VariantAssociationObject::VariantAssociationObject()':
+    the compiler refuses its ritual as it would be written here: call to
+    deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.VariantAssociationObject.__init__' has no cute function "
+        "yet. Qt's "
+        "'QV4::Heap::VariantAssociationObject::VariantAssociationObject()': "
+        "the compiler refuses its ritual as it would be written here: call "
+        "to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -698,3 +698,245 @@ bool ritual_take_SelectionPointer(
     void *call) {
   return static_cast<CuteSelectionPointer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ShaderHelper * SelectionPointer::m_labelShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_16SelectionPointer13m_labelShader(
+    SelectionPointer *self) {
+  return self->m_labelShader;
+}
+
+//  writes the data member ShaderHelper * SelectionPointer::m_labelShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer13m_labelShader(
+    SelectionPointer *self,
+    ShaderHelper *value) {
+  self->m_labelShader = value;
+}
+
+//  reads the data member ShaderHelper * SelectionPointer::m_pointShader
+extern "C" Q_DECL_EXPORT
+ShaderHelper *ritual_get_16SelectionPointer13m_pointShader(
+    SelectionPointer *self) {
+  return self->m_pointShader;
+}
+
+//  writes the data member ShaderHelper * SelectionPointer::m_pointShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer13m_pointShader(
+    SelectionPointer *self,
+    ShaderHelper *value) {
+  self->m_pointShader = value;
+}
+
+//  reads the data member ObjectHelper * SelectionPointer::m_labelObj
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_16SelectionPointer10m_labelObj(
+    SelectionPointer *self) {
+  return self->m_labelObj;
+}
+
+//  writes the data member ObjectHelper * SelectionPointer::m_labelObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer10m_labelObj(
+    SelectionPointer *self,
+    ObjectHelper *value) {
+  self->m_labelObj = value;
+}
+
+//  reads the data member ObjectHelper * SelectionPointer::m_pointObj
+extern "C" Q_DECL_EXPORT
+ObjectHelper *ritual_get_16SelectionPointer10m_pointObj(
+    SelectionPointer *self) {
+  return self->m_pointObj;
+}
+
+//  writes the data member ObjectHelper * SelectionPointer::m_pointObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer10m_pointObj(
+    SelectionPointer *self,
+    ObjectHelper *value) {
+  self->m_pointObj = value;
+}
+
+//  reads the data member TextureHelper * SelectionPointer::m_textureHelper
+extern "C" Q_DECL_EXPORT
+TextureHelper *ritual_get_16SelectionPointer15m_textureHelper(
+    SelectionPointer *self) {
+  return self->m_textureHelper;
+}
+
+//  writes the data member TextureHelper * SelectionPointer::m_textureHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer15m_textureHelper(
+    SelectionPointer *self,
+    TextureHelper *value) {
+  self->m_textureHelper = value;
+}
+
+//  reads the data member Q3DTheme * SelectionPointer::m_cachedTheme
+extern "C" Q_DECL_EXPORT
+Q3DTheme *ritual_get_16SelectionPointer13m_cachedTheme(
+    SelectionPointer *self) {
+  return self->m_cachedTheme;
+}
+
+//  writes the data member Q3DTheme * SelectionPointer::m_cachedTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer13m_cachedTheme(
+    SelectionPointer *self,
+    Q3DTheme *value) {
+  self->m_cachedTheme = value;
+}
+
+//  reads the data member bool SelectionPointer::m_labelBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16SelectionPointer17m_labelBackground(
+    SelectionPointer *self) {
+  return self->m_labelBackground;
+}
+
+//  writes the data member bool SelectionPointer::m_labelBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer17m_labelBackground(
+    SelectionPointer *self,
+    bool value) {
+  self->m_labelBackground = value;
+}
+
+//  reads the data member Drawer * SelectionPointer::m_drawer
+extern "C" Q_DECL_EXPORT
+Drawer *ritual_get_16SelectionPointer8m_drawer(SelectionPointer *self) {
+  return self->m_drawer;
+}
+
+//  writes the data member Drawer * SelectionPointer::m_drawer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer8m_drawer(
+    SelectionPointer *self,
+    Drawer *value) {
+  self->m_drawer = value;
+}
+
+//  reads the data member QRect SelectionPointer::m_mainViewPort
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16SelectionPointer14m_mainViewPort(
+    SelectionPointer *self) {
+  return &self->m_mainViewPort;
+}
+
+//  writes the data member QRect SelectionPointer::m_mainViewPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer14m_mainViewPort(
+    SelectionPointer *self,
+    const QRect *value) {
+  self->m_mainViewPort = *value;
+}
+
+//  reads the data member QVector3D SelectionPointer::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16SelectionPointer10m_position(
+    SelectionPointer *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D SelectionPointer::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer10m_position(
+    SelectionPointer *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member Q3DScene * SelectionPointer::m_cachedScene
+extern "C" Q_DECL_EXPORT
+Q3DScene *ritual_get_16SelectionPointer13m_cachedScene(
+    SelectionPointer *self) {
+  return self->m_cachedScene;
+}
+
+//  writes the data member Q3DScene * SelectionPointer::m_cachedScene
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer13m_cachedScene(
+    SelectionPointer *self,
+    Q3DScene *value) {
+  self->m_cachedScene = value;
+}
+
+//  reads the data member QString SelectionPointer::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16SelectionPointer7m_label(SelectionPointer *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString SelectionPointer::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer7m_label(
+    SelectionPointer *self,
+    const QString *value) {
+  self->m_label = *value;
+}
+
+//  reads the data member bool SelectionPointer::m_cachedIsSlicingActivated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16SelectionPointer26m_cachedIsSlicingActivated(
+    SelectionPointer *self) {
+  return self->m_cachedIsSlicingActivated;
+}
+
+//  writes the data member bool SelectionPointer::m_cachedIsSlicingActivated
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer26m_cachedIsSlicingActivated(
+    SelectionPointer *self,
+    bool value) {
+  self->m_cachedIsSlicingActivated = value;
+}
+
+//  reads the data member GLfloat SelectionPointer::m_autoScaleAdjustment
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_16SelectionPointer21m_autoScaleAdjustment(
+    SelectionPointer *self) {
+  return self->m_autoScaleAdjustment;
+}
+
+//  writes the data member GLfloat SelectionPointer::m_autoScaleAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer21m_autoScaleAdjustment(
+    SelectionPointer *self,
+    GLfloat value) {
+  self->m_autoScaleAdjustment = value;
+}
+
+//  reads the data member QVector4D SelectionPointer::m_highlightColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_16SelectionPointer16m_highlightColor(
+    SelectionPointer *self) {
+  return &self->m_highlightColor;
+}
+
+//  writes the data member QVector4D SelectionPointer::m_highlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer16m_highlightColor(
+    SelectionPointer *self,
+    const QVector4D *value) {
+  self->m_highlightColor = *value;
+}
+
+//  reads the data member QQuaternion SelectionPointer::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_16SelectionPointer10m_rotation(
+    SelectionPointer *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion SelectionPointer::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16SelectionPointer10m_rotation(
+    SelectionPointer *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}

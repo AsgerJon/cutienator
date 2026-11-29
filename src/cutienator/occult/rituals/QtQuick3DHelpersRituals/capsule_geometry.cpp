@@ -623,3 +623,177 @@ void ritual_drop_CapsuleGeometry__CapsuleGeometry_GeometryData(
     CapsuleGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool CapsuleGeometry::m_enableNormals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15CapsuleGeometry15m_enableNormals(CapsuleGeometry *self) {
+  return self->m_enableNormals;
+}
+
+//  writes the data member bool CapsuleGeometry::m_enableNormals
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry15m_enableNormals(
+    CapsuleGeometry *self,
+    bool value) {
+  self->m_enableNormals = value;
+}
+
+//  reads the data member bool CapsuleGeometry::m_enableUV
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15CapsuleGeometry10m_enableUV(CapsuleGeometry *self) {
+  return self->m_enableUV;
+}
+
+//  writes the data member bool CapsuleGeometry::m_enableUV
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry10m_enableUV(
+    CapsuleGeometry *self,
+    bool value) {
+  self->m_enableUV = value;
+}
+
+//  reads the data member int CapsuleGeometry::m_longitudes
+extern "C" Q_DECL_EXPORT
+int ritual_get_15CapsuleGeometry12m_longitudes(CapsuleGeometry *self) {
+  return self->m_longitudes;
+}
+
+//  writes the data member int CapsuleGeometry::m_longitudes
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry12m_longitudes(
+    CapsuleGeometry *self,
+    int value) {
+  self->m_longitudes = value;
+}
+
+//  reads the data member int CapsuleGeometry::m_latitudes
+extern "C" Q_DECL_EXPORT
+int ritual_get_15CapsuleGeometry11m_latitudes(CapsuleGeometry *self) {
+  return self->m_latitudes;
+}
+
+//  writes the data member int CapsuleGeometry::m_latitudes
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry11m_latitudes(
+    CapsuleGeometry *self,
+    int value) {
+  self->m_latitudes = value;
+}
+
+//  reads the data member int CapsuleGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+int ritual_get_15CapsuleGeometry7m_rings(CapsuleGeometry *self) {
+  return self->m_rings;
+}
+
+//  writes the data member int CapsuleGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry7m_rings(CapsuleGeometry *self, int value) {
+  self->m_rings = value;
+}
+
+//  reads the data member float CapsuleGeometry::m_height
+extern "C" Q_DECL_EXPORT
+float ritual_get_15CapsuleGeometry8m_height(CapsuleGeometry *self) {
+  return self->m_height;
+}
+
+//  writes the data member float CapsuleGeometry::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry8m_height(
+    CapsuleGeometry *self,
+    float value) {
+  self->m_height = value;
+}
+
+//  reads the data member float CapsuleGeometry::m_diameter
+extern "C" Q_DECL_EXPORT
+float ritual_get_15CapsuleGeometry10m_diameter(CapsuleGeometry *self) {
+  return self->m_diameter;
+}
+
+//  writes the data member float CapsuleGeometry::m_diameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry10m_diameter(
+    CapsuleGeometry *self,
+    float value) {
+  self->m_diameter = value;
+}
+
+//  reads the data member UVProfile CapsuleGeometry::m_uvProfile
+extern "C" Q_DECL_EXPORT
+CapsuleGeometry::UVProfile ritual_get_15CapsuleGeometry11m_uvProfile(
+    CapsuleGeometry *self) {
+  return self->m_uvProfile;
+}
+
+//  writes the data member UVProfile CapsuleGeometry::m_uvProfile
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry11m_uvProfile(
+    CapsuleGeometry *self,
+    CapsuleGeometry::UVProfile value) {
+  self->m_uvProfile = value;
+}
+
+//  reads the data member bool CapsuleGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15CapsuleGeometry14m_asynchronous(CapsuleGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool CapsuleGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry14m_asynchronous(
+    CapsuleGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status CapsuleGeometry::m_status
+extern "C" Q_DECL_EXPORT
+CapsuleGeometry::Status ritual_get_15CapsuleGeometry8m_status(
+    CapsuleGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status CapsuleGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry8m_status(
+    CapsuleGeometry *self,
+    CapsuleGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool CapsuleGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15CapsuleGeometry25m_geometryUpdateRequested(
+    CapsuleGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool CapsuleGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry25m_geometryUpdateRequested(
+    CapsuleGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool CapsuleGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15CapsuleGeometry20m_pendingAsyncUpdate(
+    CapsuleGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool CapsuleGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_15CapsuleGeometry20m_pendingAsyncUpdate(
+    CapsuleGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

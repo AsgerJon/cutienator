@@ -8,6 +8,35 @@
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN19QQuickGraphsScatter10ChangeItemD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQuickGraphsScatter10ChangeItemD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQuickGraphsScatter10ChangeItemC1Ev": ["address"],
+    "ritual_ZN19QQuickGraphsScatter10ChangeItemC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter10ChangeItem6series": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter10ChangeItem6series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickGraphsScatter10ChangeItem5index": [
+      "long long", "address"
+    ],
+    "ritual_set_19QQuickGraphsScatter10ChangeItem5index": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_list_make_QQuickGraphsScatter__ChangeItem": ["address"],
+    "ritual_list_add_QQuickGraphsScatter__ChangeItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickGraphsScatter__ChangeItem": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickGraphsScatter__ChangeItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickGraphsScatter__ChangeItem": [
+      "nothing", "address"
+    ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -69,7 +71,10 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
   'ensureSubElementReader', 'cleanupSubElements', 'clearAllSubElements',
   'resolvedStateFor', 'clearMetricsCache', 'drawStyledItemContents',
   'drawStyledItemImage', 'getAlignedRectInContainer'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QStyleKitStylePrivate that Python can read are attributes, 6 in all:
+  'qmlEngine', 'style', 'defaultStyle', 'sharedReader', 'subElementReader',
+  'stylePath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,12 +130,93 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleKitStylePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  qmlEngine = Field()
+  style = Field()
+  defaultStyle = Field()
+  sharedReader = Field()
+  subElementReader = Field()
+  stylePath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlEngine.GET
+  def _getQmlEngine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine * QStyleKitStylePrivate::qmlEngine'.
+    """
+    #  reads the data member QQmlEngine * QStyleKitStylePrivate::qmlEngine
+    address = self.uglySide.call(
+        'ritual_get_21QStyleKitStylePrivate9qmlEngine',
+    )
+    from ..QtQml import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @style.GET
+  def _getStyle(self) -> Optional[QQStyleKitStyle]:
+    """
+    Reads Qt's data member 'QQStyleKitStyle * QStyleKitStylePrivate::style'.
+    """
+    #  reads the data member QQStyleKitStyle * QStyleKitStylePrivate::style
+    address = self.uglySide.call('ritual_get_21QStyleKitStylePrivate5style')
+    from . import QQStyleKitStyle
+    return QQStyleKitStyle._cuteAt(address)
+
+  @defaultStyle.GET
+  def _getDefaultStyle(self) -> Optional[QQStyleKitStyle]:
+    """
+    Reads Qt's data member 'QQStyleKitStyle *
+    QStyleKitStylePrivate::defaultStyle'.
+    """
+    #  reads the data member QQStyleKitStyle *
+    #      QStyleKitStylePrivate::defaultStyle
+    address = self.uglySide.call(
+        'ritual_get_21QStyleKitStylePrivate12defaultStyle',
+    )
+    from . import QQStyleKitStyle
+    return QQStyleKitStyle._cuteAt(address)
+
+  @sharedReader.GET
+  def _getSharedReader(self) -> Optional[QQStyleKitReader]:
+    """
+    Reads Qt's data member 'QQStyleKitReader *
+    QStyleKitStylePrivate::sharedReader'.
+    """
+    #  reads the data member QQStyleKitReader *
+    #      QStyleKitStylePrivate::sharedReader
+    address = self.uglySide.call(
+        'ritual_get_21QStyleKitStylePrivate12sharedReader',
+    )
+    return QQStyleKitReader._cuteAt(address)
+
+  @subElementReader.GET
+  def _getSubElementReader(self) -> Optional[QQStyleKitReader]:
+    """
+    Reads Qt's data member 'QQStyleKitReader *
+    QStyleKitStylePrivate::subElementReader'.
+    """
+    #  reads the data member QQStyleKitReader *
+    #      QStyleKitStylePrivate::subElementReader
+    address = self.uglySide.call(
+        'ritual_get_21QStyleKitStylePrivate16subElementReader',
+    )
+    return QQStyleKitReader._cuteAt(address)
+
+  @stylePath.GET
+  def _getStylePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleKitStylePrivate::stylePath'.
+    """
+    #  reads the data member QString QStyleKitStylePrivate::stylePath
+    return self.uglySide.call('ritual_get_21QStyleKitStylePrivate9stylePath')
 
   def effectiveStyle(self) -> Optional[QQStyleKitStyle]:
     """
@@ -301,6 +387,96 @@ class QStyleKitStylePrivate(QCommonStylePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlEngine.SET
+  def _setQmlEngine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine * QStyleKitStylePrivate::qmlEngine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('qmlEngine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine * QStyleKitStylePrivate::qmlEngine
+    self.uglySide.call(
+        'ritual_set_21QStyleKitStylePrivate9qmlEngine',
+        self._addressOf(value),
+    )
+
+  @style.SET
+  def _setStyle(self, value: QQStyleKitStyle) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitStyle * QStyleKitStylePrivate::style'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitStyle
+    if not isinstance(value, (QQStyleKitStyle, NoneType)):
+      raise TypeException('style', value, QQStyleKitStyle, NoneType)
+    #  writes the data member QQStyleKitStyle * QStyleKitStylePrivate::style
+    self.uglySide.call(
+        'ritual_set_21QStyleKitStylePrivate5style', self._addressOf(value),
+    )
+
+  @defaultStyle.SET
+  def _setDefaultStyle(self, value: QQStyleKitStyle) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitStyle *
+    QStyleKitStylePrivate::defaultStyle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQStyleKitStyle
+    if not isinstance(value, (QQStyleKitStyle, NoneType)):
+      raise TypeException('defaultStyle', value, QQStyleKitStyle, NoneType)
+    #  writes the data member QQStyleKitStyle *
+    #      QStyleKitStylePrivate::defaultStyle
+    self.uglySide.call(
+        'ritual_set_21QStyleKitStylePrivate12defaultStyle',
+        self._addressOf(value),
+    )
+
+  @sharedReader.SET
+  def _setSharedReader(self, value: QQStyleKitReader) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitReader *
+    QStyleKitStylePrivate::sharedReader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQStyleKitReader, NoneType)):
+      raise TypeException('sharedReader', value, QQStyleKitReader, NoneType)
+    #  writes the data member QQStyleKitReader *
+    #      QStyleKitStylePrivate::sharedReader
+    self.uglySide.call(
+        'ritual_set_21QStyleKitStylePrivate12sharedReader',
+        self._addressOf(value),
+    )
+
+  @subElementReader.SET
+  def _setSubElementReader(self, value: QQStyleKitReader) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitReader *
+    QStyleKitStylePrivate::subElementReader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQStyleKitReader, NoneType)):
+      raise TypeException(
+          'subElementReader', value, QQStyleKitReader, NoneType)
+    #  writes the data member QQStyleKitReader *
+    #      QStyleKitStylePrivate::subElementReader
+    self.uglySide.call(
+        'ritual_set_21QStyleKitStylePrivate16subElementReader',
+        self._addressOf(value),
+    )
+
+  @stylePath.SET
+  def _setStylePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleKitStylePrivate::stylePath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('stylePath', value, str)
+    #  writes the data member QString QStyleKitStylePrivate::stylePath
+    self.uglySide.call('ritual_set_21QStyleKitStylePrivate9stylePath', value)
 
   @overload(QWidget, QFont)
   @overload(NoneType, QFont)

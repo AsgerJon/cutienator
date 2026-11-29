@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QAbstractDynamicMetaObject, QMetaObject
 
@@ -47,7 +49,9 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   Every function of Qt's QQmlDMObjectDataMetaObject that has a ritual and
   that Python can call so far, 1 name in all: 'createProperty'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQmlDMObjectDataMetaObject that Python
+  can read are attributes, 2 in all: 'm_data', 'm_type'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +66,7 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 leans on 'QQmlDMObjectData.
+  2 of the 5 functions Qt declares: 2 leans on 'QQmlDMObjectData.
 
   What to expect
   --------------
@@ -108,6 +112,13 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDMObjectDataMetaObject, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_data = Field()
+  m_type = Field()
 
   #  Virtual Variables
 
@@ -115,9 +126,72 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_data.GET
+  def _getM_data(self) -> Optional[QQmlDMObjectData]:
+    """
+    Reads Qt's data member 'QQmlDMObjectData *
+    QQmlDMObjectDataMetaObject::m_data'.
+    """
+    #  reads the data member QQmlDMObjectData *
+    #      QQmlDMObjectDataMetaObject::m_data
+    address = self.uglySide.call(
+        'ritual_get_26QQmlDMObjectDataMetaObject6m_data',
+    )
+    from . import QQmlDMObjectData
+    return QQmlDMObjectData._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> Optional[VDMObjectDelegateDataType]:
+    """
+    Reads Qt's data member 'VDMObjectDelegateDataType *
+    QQmlDMObjectDataMetaObject::m_type'.
+    """
+    #  reads the data member VDMObjectDelegateDataType *
+    #      QQmlDMObjectDataMetaObject::m_type
+    address = self.uglySide.call(
+        'ritual_get_26QQmlDMObjectDataMetaObject6m_type',
+    )
+    from . import VDMObjectDelegateDataType
+    return VDMObjectDelegateDataType._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: QQmlDMObjectData) -> None:
+    """
+    Writes Qt's data member 'QQmlDMObjectData *
+    QQmlDMObjectDataMetaObject::m_data'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlDMObjectData
+    if not isinstance(value, (QQmlDMObjectData, NoneType)):
+      raise TypeException('m_data', value, QQmlDMObjectData, NoneType)
+    #  writes the data member QQmlDMObjectData *
+    #      QQmlDMObjectDataMetaObject::m_data
+    self.uglySide.call(
+        'ritual_set_26QQmlDMObjectDataMetaObject6m_data',
+        self._addressOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: VDMObjectDelegateDataType) -> None:
+    """
+    Writes Qt's data member 'VDMObjectDelegateDataType *
+    QQmlDMObjectDataMetaObject::m_type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import VDMObjectDelegateDataType
+    if not isinstance(value, (VDMObjectDelegateDataType, NoneType)):
+      raise TypeException(
+          'm_type', value, VDMObjectDelegateDataType, NoneType)
+    #  writes the data member VDMObjectDelegateDataType *
+    #      QQmlDMObjectDataMetaObject::m_type
+    self.uglySide.call(
+        'ritual_set_26QQmlDMObjectDataMetaObject6m_type',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,17 +208,25 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's
-    'QQmlDMObjectDataMetaObject::QQmlDMObjectDataMetaObject(QQmlDMObjectData
-    *data, VDMObjectDelegateDataType *type)': leans on
-    'QQmlDMObjectData::modelDataChanged()', which Qt's source does not mark
-    for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QQmlDMObjectDataMetaObject::QQmlDMObjectDataMetaObject(
+      QQmlDMObjectData *data, VDMObjectDelegateDataType *type)': leans on
+      'QQmlDMObjectData::modelDataChanged()', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QQmlDMObjectDataMetaObject::QQmlDMObjectDataMetaObject(const
+      QQmlDMObjectDataMetaObject &other)': leans on
+      'QQmlDMObjectData::modelDataChanged()', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQmlDMObjectDataMetaObject.__init__' has no cute function yet. "
         "Qt's "
         "'QQmlDMObjectDataMetaObject::QQmlDMObjectDataMetaObject(QQmlDMObjec"
         "tData *data, VDMObjectDelegateDataType *type)': leans on "
+        "'QQmlDMObjectData::modelDataChanged()', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
+        "'QQmlDMObjectDataMetaObject::QQmlDMObjectDataMetaObject(const "
+        "QQmlDMObjectDataMetaObject &other)': leans on "
         "'QQmlDMObjectData::modelDataChanged()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

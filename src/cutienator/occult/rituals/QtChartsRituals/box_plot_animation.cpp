@@ -288,3 +288,57 @@ bool ritual_take_BoxPlotAnimation(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+#include <QtCore/qeasingcurve.h>
+
+//  reads the data member BoxPlotChartItem * BoxPlotAnimation::m_item
+extern "C" Q_DECL_EXPORT
+BoxPlotChartItem *ritual_get_16BoxPlotAnimation6m_item(
+    BoxPlotAnimation *self) {
+  return self->m_item;
+}
+
+//  writes the data member BoxPlotChartItem * BoxPlotAnimation::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotAnimation6m_item(
+    BoxPlotAnimation *self,
+    BoxPlotChartItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member int BoxPlotAnimation::m_animationDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_16BoxPlotAnimation19m_animationDuration(
+    BoxPlotAnimation *self) {
+  return self->m_animationDuration;
+}
+
+//  writes the data member int BoxPlotAnimation::m_animationDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotAnimation19m_animationDuration(
+    BoxPlotAnimation *self,
+    int value) {
+  self->m_animationDuration = value;
+}
+
+//  reads the data member QEasingCurve BoxPlotAnimation::m_animationCurve
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_16BoxPlotAnimation16m_animationCurve(
+    BoxPlotAnimation *self) {
+  return &self->m_animationCurve;
+}
+
+//  writes the data member QEasingCurve BoxPlotAnimation::m_animationCurve
+extern "C" Q_DECL_EXPORT
+void ritual_set_16BoxPlotAnimation16m_animationCurve(
+    BoxPlotAnimation *self,
+    const QEasingCurve *value) {
+  self->m_animationCurve = *value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

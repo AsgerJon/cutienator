@@ -28,6 +28,10 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN18QQuickPathPolyline11pathChangedEv": ["nothing", "address"],
-    "ritual_ZN18QQuickPathPolyline12startChangedEv": ["nothing", "address"]
+    "ritual_ZN18QQuickPathPolyline12startChangedEv": ["nothing", "address"],
+    "ritual_get_18QQuickPathPolyline6m_path": ["address", "address"],
+    "ritual_set_18QQuickPathPolyline6m_path": [
+      "nothing", "address", "address"
+    ]
   }
 }

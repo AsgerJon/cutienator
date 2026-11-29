@@ -21,9 +21,6 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
 
 class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   """
@@ -41,8 +38,8 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QColorTransferGenericFunction that has a ritual and
   that Python can call so far, 10 names in all: 'hlg', 'pq', 'apply',
   'applyInverse', '__eq__', '__ne__', 'hlgFromLinear', 'hlgToLinear',
-  'pqToLinear', 'pqFromLinear'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'pqToLinear', 'pqFromLinear'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,6 +50,12 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   - Qt's 'QColorTransferGenericFunction::~QColorTransferGenericFunction()':
     the destructor: Python removes its C++ QColorTransferGenericFunction by
     it, and has no other use for it.
+  - Qt's 'reads the data member ConverterPtr
+    QColorTransferGenericFunction::m_toLinear': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member ConverterPtr
+    QColorTransferGenericFunction::m_fromLinear': gives a type Python has no
+    way to take yet.
 
   What to expect
   --------------
@@ -66,9 +69,6 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QColorTransferGenericFunction back gives a copy the
     ritual made for Python, in a new cute QColorTransferGenericFunction.
-  - Each name of Qt's QColorTransferGenericFunction that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,6 +271,18 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QColorTransferGenericFunction:
+    """
+    Gives a new QColorTransferGenericFunction made by Qt's copy constructor:
+    a C++ QColorTransferGenericFunction of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QColorTransferGenericFunction(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorTransferGenericFunction:
+    """As '__copy__': C++ copies a QColorTransferGenericFunction whole."""
+    return QColorTransferGenericFunction(self)
+
   @overload(THIS)
   def __eq__(self, o: QColorTransferGenericFunction) -> bool:
     """
@@ -337,19 +349,29 @@ class QColorTransferGenericFunction(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QColorTransferGenericFunction) -> None:
     """
-    Qt's 'QColorTransferGenericFunction::QColorTransferGenericFunction(
-    ConverterPtr toLinear, ConverterPtr fromLinear)': takes a type Python has
-    no way to hand over yet.
+    Notes what was given, for Qt's
+    'QColorTransferGenericFunction::QColorTransferGenericFunction(const
+    QColorTransferGenericFunction &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcolortransfergenericfunction.html
+
+    Parameters
+    ----------
+
+    other : QColorTransferGenericFunction
+      Passed on as a value: Qt reads the C++ QColorTransferGenericFunction,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QColorTransferGenericFunction.__init__' has no cute function yet. "
-        "Qt's "
-        "'QColorTransferGenericFunction::QColorTransferGenericFunction(Conve"
-        "rterPtr toLinear, ConverterPtr fromLinear)': takes a type Python "
-        "has no way to hand over yet.")
+    #  QColorTransferGenericFunction::QColorTransferGenericFunction(const
+    #      QColorTransferGenericFunction &other)
+    self._noteCreation(QColorTransferGenericFunction, lambda: Rituals.call(
+        'ritual_ZN29QColorTransferGenericFunctionC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

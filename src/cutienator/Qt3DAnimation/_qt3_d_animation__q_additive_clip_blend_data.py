@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,11 @@ class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::QAdditiveClipBlendData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's Qt3DAnimation::QAdditiveClipBlendData yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QAdditiveClipBlendData that Python can read are attributes,
+  3 in all: 'baseClipId', 'additiveClipId', 'additiveFactor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,15 @@ class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAdditiveClipBlendData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  baseClipId = Field()
+  additiveClipId = Field()
+  additiveFactor = Field()
 
   #  Virtual Variables
 
@@ -86,9 +103,101 @@ class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @baseClipId.GET
+  def _getBaseClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QAdditiveClipBlendData::baseClipId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QAdditiveClipBlendData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QAdditiveClipBlendData::baseClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAdditiveClipBlendData10baseClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @additiveClipId.GET
+  def _getAdditiveClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QAdditiveClipBlendData::additiveClipId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QAdditiveClipBlendData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QAdditiveClipBlendData::additiveClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAdditiveClipBlendData14additiveClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @additiveFactor.GET
+  def _getAdditiveFactor(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAdditiveClipBlendData::additiveFactor'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAdditiveClipBlendData::additiveFactor
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAdditiveClipBlendData14additiveFactor',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @baseClipId.SET
+  def _setBaseClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QAdditiveClipBlendData::baseClipId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('baseClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QAdditiveClipBlendData::baseClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAdditiveClipBlendData10baseClipId',
+        self._valueOf(value),
+    )
+
+  @additiveClipId.SET
+  def _setAdditiveClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QAdditiveClipBlendData::additiveClipId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('additiveClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QAdditiveClipBlendData::additiveClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAdditiveClipBlendData14additiveClipId',
+        self._valueOf(value),
+    )
+
+  @additiveFactor.SET
+  def _setAdditiveFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAdditiveClipBlendData::additiveFactor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('additiveFactor', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAdditiveClipBlendData::additiveFactor
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAdditiveClipBlendData14additiveFactor',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +207,61 @@ class QAdditiveClipBlendData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAdditiveClipBlendData:
+    """
+    Gives a new Qt3DAnimation::QAdditiveClipBlendData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QAdditiveClipBlendData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QAdditiveClipBlendData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAdditiveClipBlendData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QAdditiveClipBlendData whole."""
+    return QAdditiveClipBlendData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAdditiveClipBlendData::QAdditiveClipBlendData()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qadditiveclipblenddata.html
+    """
+    #  Qt3DAnimation::QAdditiveClipBlendData::QAdditiveClipBlendData()
+    self._noteCreation(QAdditiveClipBlendData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation22QAdditiveClipBlendDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAdditiveClipBlendData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAdditiveClipBlendData::QAdditiveClipBlendData(const
+    Qt3DAnimation::QAdditiveClipBlendData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qadditiveclipblenddata.html
+
+    Parameters
+    ----------
+
+    other : QAdditiveClipBlendData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::QAdditiveClipBlendData, which stays Python's own.
+    """
+    #  Qt3DAnimation::QAdditiveClipBlendData::QAdditiveClipBlendData(const
+    #      Qt3DAnimation::QAdditiveClipBlendData &other)
+    self._noteCreation(QAdditiveClipBlendData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation22QAdditiveClipBlendDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

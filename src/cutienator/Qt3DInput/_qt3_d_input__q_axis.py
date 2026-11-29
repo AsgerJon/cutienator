@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,9 +39,9 @@ class QAxis(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DInput::QAxis that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'addInput',
-  'removeInput', 'value', 'valueChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'addInput',
+  'removeInput', 'inputs', 'value', 'valueChanged', 'd_func'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +52,6 @@ class QAxis(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QAxis::~QAxis()': the destructor: Python never removes a
     C++ Qt3DInput::QAxis.
-  - Qt's 'QList<QAbstractAxisInput *> Qt3DInput::QAxis::inputs() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const QAxisPrivate *Qt3DInput::QAxis::d_func() const': takes in
     Python what 'QAxisPrivate *Qt3DInput::QAxis::d_func()' takes.
 
@@ -75,9 +74,6 @@ class QAxis(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DInput::QAxis. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QAxis that has no cute function yet,
-    'inputs', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +165,23 @@ class QAxis(Qt3DCore.QNode):
     address = self.uglySide.call('ritual_ZNK9Qt3DInput5QAxis10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def inputs(self) -> QList[Qt3DInput.QAbstractAxisInput]:
+    """
+    Calls Qt's 'QList<QAbstractAxisInput *> Qt3DInput::QAxis::inputs()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qaxis.html#inputs
+
+    Returns
+    -------
+
+    QList[Qt3DInput.QAbstractAxisInput]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAbstractAxisInput *> Qt3DInput::QAxis::inputs() const
+    address = self.uglySide.call('ritual_ZNK9Qt3DInput5QAxis6inputsEv')
+    return QList[Qt3DInput.QAbstractAxisInput]._cuteOwning(address)
 
   def value(self) -> float:
     """
@@ -317,13 +330,15 @@ class QAxis(Qt3DCore.QNode):
     address = self.uglySide.call('ritual_ZN9Qt3DInput5QAxis6d_funcEv')
     return Qt3DInput.QAxisPrivate._cuteAt(address)
 
-  @staticmethod
-  def inputs(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAbstractAxisInput *> Qt3DInput::QAxis::inputs() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QAxis.inputs' has no cute function yet. Qt's "
-        "'QList<QAbstractAxisInput *> Qt3DInput::QAxis::inputs() const': "
-        "gives a type Python has no way to take yet.")
+
+#  Qt's 'QList<Qt3DInput::QAxis *>': the list of Qt3DInput::QAxis, which
+#  'QList[QAxis]' gives. It is made here, so that there is one as soon as
+#  there can be a Qt3DInput::QAxis.
+QList.createKind(
+    QAxis, 'address',
+    make='ritual_list_make_Qt3DInput__QAxis_ptr',
+    add='ritual_list_add_Qt3DInput__QAxis_ptr',
+    size='ritual_list_size_Qt3DInput__QAxis_ptr',
+    at='ritual_list_at_Qt3DInput__QAxis_ptr',
+    drop='ritual_list_drop_Qt3DInput__QAxis_ptr',
+)

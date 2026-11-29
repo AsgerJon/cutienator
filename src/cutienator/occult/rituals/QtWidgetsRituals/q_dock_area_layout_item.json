@@ -22,6 +22,33 @@
     "ritual_ZNK19QDockAreaLayoutItem4skipEv": ["bool", "address"],
     "ritual_ZNK19QDockAreaLayoutItem9expansiveEN2Qt11OrientationE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_get_19QDockAreaLayoutItem10widgetItem": ["address", "address"],
+    "ritual_set_19QDockAreaLayoutItem10widgetItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDockAreaLayoutItem7subinfo": ["address", "address"],
+    "ritual_set_19QDockAreaLayoutItem7subinfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDockAreaLayoutItem15placeHolderItem": [
+      "address", "address"
+    ],
+    "ritual_set_19QDockAreaLayoutItem15placeHolderItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDockAreaLayoutItem3pos": ["int", "address"],
+    "ritual_set_19QDockAreaLayoutItem3pos": ["nothing", "address", "int"],
+    "ritual_get_19QDockAreaLayoutItem4size": ["int", "address"],
+    "ritual_set_19QDockAreaLayoutItem4size": ["nothing", "address", "int"],
+    "ritual_get_19QDockAreaLayoutItem5flags": ["unsigned int", "address"],
+    "ritual_set_19QDockAreaLayoutItem5flags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QDockAreaLayoutItem": ["address"],
+    "ritual_list_add_QDockAreaLayoutItem": ["nothing", "address", "address"],
+    "ritual_list_size_QDockAreaLayoutItem": ["long long", "address"],
+    "ritual_list_at_QDockAreaLayoutItem": ["address", "address", "long long"],
+    "ritual_list_drop_QDockAreaLayoutItem": ["nothing", "address"]
   }
 }

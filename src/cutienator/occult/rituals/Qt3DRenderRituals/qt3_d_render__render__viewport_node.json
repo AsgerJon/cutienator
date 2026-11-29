@@ -44,6 +44,36 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render12ViewportNode16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12ViewportNode6m_xMin": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ViewportNode6m_xMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render12ViewportNode6m_yMin": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ViewportNode6m_yMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render12ViewportNode6m_xMax": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ViewportNode6m_xMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render12ViewportNode6m_yMax": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ViewportNode6m_yMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render12ViewportNode7m_gamma": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12ViewportNode7m_gamma": [
+      "nothing", "address", "float"
     ]
   }
 }

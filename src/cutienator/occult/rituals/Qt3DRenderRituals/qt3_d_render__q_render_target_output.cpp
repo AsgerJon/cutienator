@@ -380,3 +380,88 @@ bool ritual_take_Qt3DRender_QRenderTargetOutput(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderTargetOutput *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint> *ritual_list_make_Qt3DRender__QRenderTargetOutput__AttachmentPoint() {
+  return new QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>();
+}
+
+//  void
+//      QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>::append(const
+//      Qt3DRender::QRenderTargetOutput::AttachmentPoint &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QRenderTargetOutput__AttachmentPoint(
+    QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint> *self,
+    Qt3DRender::QRenderTargetOutput::AttachmentPoint element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QRenderTargetOutput__AttachmentPoint(
+    const QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QRenderTargetOutput::AttachmentPoint
+//      &QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>::at(qsizetyp
+//      e i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput::AttachmentPoint ritual_list_at_Qt3DRender__QRenderTargetOutput__AttachmentPoint(
+    const QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QRenderTargetOutput__AttachmentPoint(
+    QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint> *self) {
+  delete self;
+}
+
+//  QList<Qt3DRender::QRenderTargetOutput *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderTargetOutput *> *ritual_list_make_Qt3DRender__QRenderTargetOutput_ptr() {
+  return new QList<Qt3DRender::QRenderTargetOutput *>();
+}
+
+//  void QList<Qt3DRender::QRenderTargetOutput *>::append(const
+//      Qt3DRender::QRenderTargetOutput * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QRenderTargetOutput_ptr(
+    QList<Qt3DRender::QRenderTargetOutput *> *self,
+    Qt3DRender::QRenderTargetOutput *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QRenderTargetOutput *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QRenderTargetOutput_ptr(
+    const QList<Qt3DRender::QRenderTargetOutput *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QRenderTargetOutput *
+//      &QList<Qt3DRender::QRenderTargetOutput *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput *ritual_list_at_Qt3DRender__QRenderTargetOutput_ptr(
+    const QList<Qt3DRender::QRenderTargetOutput *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QRenderTargetOutput *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QRenderTargetOutput_ptr(
+    QList<Qt3DRender::QRenderTargetOutput *> *self) {
+  delete self;
+}

@@ -13,6 +13,30 @@
     ],
     "ritual_take_QtGraphicsAnchorLayout_ParallelAnchorData": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData9firstEdge": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData9firstEdge": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData10secondEdge": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData10secondEdge": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData18m_firstConstraints": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData18m_firstConstraints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondConstraints": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondConstraints": [
+      "nothing", "address", "address"
     ]
   }
 }

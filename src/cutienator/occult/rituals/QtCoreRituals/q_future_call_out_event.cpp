@@ -148,3 +148,70 @@ QFutureCallOutEvent *ritual_own_ZNK19QFutureCallOutEvent5cloneEv(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  reads the data member CallOutType QFutureCallOutEvent::callOutType
+extern "C" Q_DECL_EXPORT
+QFutureCallOutEvent::CallOutType ritual_get_19QFutureCallOutEvent11callOutType(
+    QFutureCallOutEvent *self) {
+  return self->callOutType;
+}
+
+//  writes the data member CallOutType QFutureCallOutEvent::callOutType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFutureCallOutEvent11callOutType(
+    QFutureCallOutEvent *self,
+    QFutureCallOutEvent::CallOutType value) {
+  self->callOutType = value;
+}
+
+//  reads the data member int QFutureCallOutEvent::index1
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QFutureCallOutEvent6index1(QFutureCallOutEvent *self) {
+  return self->index1;
+}
+
+//  writes the data member int QFutureCallOutEvent::index1
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFutureCallOutEvent6index1(
+    QFutureCallOutEvent *self,
+    int value) {
+  self->index1 = value;
+}
+
+//  reads the data member int QFutureCallOutEvent::index2
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QFutureCallOutEvent6index2(QFutureCallOutEvent *self) {
+  return self->index2;
+}
+
+//  writes the data member int QFutureCallOutEvent::index2
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFutureCallOutEvent6index2(
+    QFutureCallOutEvent *self,
+    int value) {
+  self->index2 = value;
+}
+
+//  reads the data member QString QFutureCallOutEvent::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QFutureCallOutEvent4text(QFutureCallOutEvent *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QFutureCallOutEvent::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFutureCallOutEvent4text(
+    QFutureCallOutEvent *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

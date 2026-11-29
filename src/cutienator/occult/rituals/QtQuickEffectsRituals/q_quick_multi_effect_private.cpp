@@ -1511,3 +1511,625 @@ bool ritual_take_QQuickMultiEffectPrivate(
 }
 
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#include <QtQuick/QtQuick>
+#include <QtQuick/6.12.0/QtQuick/private/qquickshadereffect_p.h>
+#include <QtCore/qsize.h>
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickMultiEffectPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMultiEffectPrivate13m_initialized(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QQuickMultiEffectPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_initialized(
+    QQuickMultiEffectPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member QQuickItem * QQuickMultiEffectPrivate::m_sourceItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_24QQuickMultiEffectPrivate12m_sourceItem(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_sourceItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickMultiEffectPrivate::m_sourceItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate12m_sourceItem(
+    QQuickMultiEffectPrivate *self,
+    QQuickItem *value) {
+  self->m_sourceItem = value;
+}
+
+//  reads the data member QGfxSourceProxyME *
+//      QQuickMultiEffectPrivate::m_shaderSource
+extern "C" Q_DECL_EXPORT
+QGfxSourceProxyME *ritual_get_24QQuickMultiEffectPrivate14m_shaderSource(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shaderSource;
+}
+
+//  writes the data member QGfxSourceProxyME *
+//      QQuickMultiEffectPrivate::m_shaderSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate14m_shaderSource(
+    QQuickMultiEffectPrivate *self,
+    QGfxSourceProxyME *value) {
+  self->m_shaderSource = value;
+}
+
+//  reads the data member QQuickShaderEffect *
+//      QQuickMultiEffectPrivate::m_shaderEffect
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffect *ritual_get_24QQuickMultiEffectPrivate14m_shaderEffect(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shaderEffect;
+}
+
+//  writes the data member QQuickShaderEffect *
+//      QQuickMultiEffectPrivate::m_shaderEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate14m_shaderEffect(
+    QQuickMultiEffectPrivate *self,
+    QQuickShaderEffect *value) {
+  self->m_shaderEffect = value;
+}
+
+//  reads the data member QQuickShaderEffectSource *
+//      QQuickMultiEffectPrivate::m_dummyShaderSource
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffectSource *ritual_get_24QQuickMultiEffectPrivate19m_dummyShaderSource(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_dummyShaderSource;
+}
+
+//  writes the data member QQuickShaderEffectSource *
+//      QQuickMultiEffectPrivate::m_dummyShaderSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate19m_dummyShaderSource(
+    QQuickMultiEffectPrivate *self,
+    QQuickShaderEffectSource *value) {
+  self->m_dummyShaderSource = value;
+}
+
+//  reads the data member QList<QQuickShaderEffect *>
+//      QQuickMultiEffectPrivate::m_blurEffects
+extern "C" Q_DECL_EXPORT
+QList<QQuickShaderEffect *> *ritual_get_24QQuickMultiEffectPrivate13m_blurEffects(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_blurEffects;
+}
+
+//  writes the data member QList<QQuickShaderEffect *>
+//      QQuickMultiEffectPrivate::m_blurEffects
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_blurEffects(
+    QQuickMultiEffectPrivate *self,
+    const QList<QQuickShaderEffect *> *value) {
+  self->m_blurEffects = *value;
+}
+
+//  reads the data member bool QQuickMultiEffectPrivate::m_autoPaddingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMultiEffectPrivate20m_autoPaddingEnabled(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_autoPaddingEnabled;
+}
+
+//  writes the data member bool
+//      QQuickMultiEffectPrivate::m_autoPaddingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate20m_autoPaddingEnabled(
+    QQuickMultiEffectPrivate *self,
+    bool value) {
+  self->m_autoPaddingEnabled = value;
+}
+
+//  reads the data member QRectF QQuickMultiEffectPrivate::m_paddingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QQuickMultiEffectPrivate13m_paddingRect(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_paddingRect;
+}
+
+//  writes the data member QRectF QQuickMultiEffectPrivate::m_paddingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_paddingRect(
+    QQuickMultiEffectPrivate *self,
+    const QRectF *value) {
+  self->m_paddingRect = *value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_brightness
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate12m_brightness(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_brightness;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_brightness
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate12m_brightness(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_brightness = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_contrast
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate10m_contrast(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_contrast;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_contrast
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate10m_contrast(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_contrast = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_saturation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate12m_saturation(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_saturation;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_saturation
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate12m_saturation(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_saturation = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_colorization
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate14m_colorization(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_colorization;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_colorization
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate14m_colorization(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_colorization = value;
+}
+
+//  reads the data member QColor
+//      QQuickMultiEffectPrivate::m_colorizationColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QQuickMultiEffectPrivate19m_colorizationColor(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_colorizationColor;
+}
+
+//  writes the data member QColor
+//      QQuickMultiEffectPrivate::m_colorizationColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate19m_colorizationColor(
+    QQuickMultiEffectPrivate *self,
+    const QColor *value) {
+  self->m_colorizationColor = *value;
+}
+
+//  reads the data member bool QQuickMultiEffectPrivate::m_blurEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMultiEffectPrivate13m_blurEnabled(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_blurEnabled;
+}
+
+//  writes the data member bool QQuickMultiEffectPrivate::m_blurEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_blurEnabled(
+    QQuickMultiEffectPrivate *self,
+    bool value) {
+  self->m_blurEnabled = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_blur
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate6m_blur(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_blur;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_blur
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate6m_blur(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_blur = value;
+}
+
+//  reads the data member int QQuickMultiEffectPrivate::m_blurMax
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickMultiEffectPrivate9m_blurMax(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_blurMax;
+}
+
+//  writes the data member int QQuickMultiEffectPrivate::m_blurMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate9m_blurMax(
+    QQuickMultiEffectPrivate *self,
+    int value) {
+  self->m_blurMax = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_blurMultiplier
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate16m_blurMultiplier(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_blurMultiplier;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_blurMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate16m_blurMultiplier(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_blurMultiplier = value;
+}
+
+//  reads the data member bool QQuickMultiEffectPrivate::m_shadowEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMultiEffectPrivate15m_shadowEnabled(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shadowEnabled;
+}
+
+//  writes the data member bool QQuickMultiEffectPrivate::m_shadowEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate15m_shadowEnabled(
+    QQuickMultiEffectPrivate *self,
+    bool value) {
+  self->m_shadowEnabled = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_shadowOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate15m_shadowOpacity(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shadowOpacity;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_shadowOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate15m_shadowOpacity(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_shadowOpacity = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_shadowBlur
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate12m_shadowBlur(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shadowBlur;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_shadowBlur
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate12m_shadowBlur(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_shadowBlur = value;
+}
+
+//  reads the data member qreal
+//      QQuickMultiEffectPrivate::m_shadowHorizontalOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate24m_shadowHorizontalOffset(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shadowHorizontalOffset;
+}
+
+//  writes the data member qreal
+//      QQuickMultiEffectPrivate::m_shadowHorizontalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate24m_shadowHorizontalOffset(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_shadowHorizontalOffset = value;
+}
+
+//  reads the data member qreal
+//      QQuickMultiEffectPrivate::m_shadowVerticalOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate22m_shadowVerticalOffset(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shadowVerticalOffset;
+}
+
+//  writes the data member qreal
+//      QQuickMultiEffectPrivate::m_shadowVerticalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate22m_shadowVerticalOffset(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_shadowVerticalOffset = value;
+}
+
+//  reads the data member QColor QQuickMultiEffectPrivate::m_shadowColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QQuickMultiEffectPrivate13m_shadowColor(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_shadowColor;
+}
+
+//  writes the data member QColor QQuickMultiEffectPrivate::m_shadowColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_shadowColor(
+    QQuickMultiEffectPrivate *self,
+    const QColor *value) {
+  self->m_shadowColor = *value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_shadowScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate13m_shadowScale(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_shadowScale;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_shadowScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_shadowScale(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_shadowScale = value;
+}
+
+//  reads the data member bool QQuickMultiEffectPrivate::m_maskEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMultiEffectPrivate13m_maskEnabled(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskEnabled;
+}
+
+//  writes the data member bool QQuickMultiEffectPrivate::m_maskEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_maskEnabled(
+    QQuickMultiEffectPrivate *self,
+    bool value) {
+  self->m_maskEnabled = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickMultiEffectPrivate::m_maskSourceItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_24QQuickMultiEffectPrivate16m_maskSourceItem(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskSourceItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickMultiEffectPrivate::m_maskSourceItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate16m_maskSourceItem(
+    QQuickMultiEffectPrivate *self,
+    QQuickItem *value) {
+  self->m_maskSourceItem = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_maskThresholdMin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate18m_maskThresholdMin(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskThresholdMin;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_maskThresholdMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate18m_maskThresholdMin(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_maskThresholdMin = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_maskSpreadAtMin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate17m_maskSpreadAtMin(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskSpreadAtMin;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_maskSpreadAtMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate17m_maskSpreadAtMin(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_maskSpreadAtMin = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_maskThresholdMax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate18m_maskThresholdMax(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskThresholdMax;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_maskThresholdMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate18m_maskThresholdMax(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_maskThresholdMax = value;
+}
+
+//  reads the data member qreal QQuickMultiEffectPrivate::m_maskSpreadAtMax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_24QQuickMultiEffectPrivate17m_maskSpreadAtMax(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskSpreadAtMax;
+}
+
+//  writes the data member qreal QQuickMultiEffectPrivate::m_maskSpreadAtMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate17m_maskSpreadAtMax(
+    QQuickMultiEffectPrivate *self,
+    qreal value) {
+  self->m_maskSpreadAtMax = value;
+}
+
+//  reads the data member bool QQuickMultiEffectPrivate::m_maskInverted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickMultiEffectPrivate14m_maskInverted(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_maskInverted;
+}
+
+//  writes the data member bool QQuickMultiEffectPrivate::m_maskInverted
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate14m_maskInverted(
+    QQuickMultiEffectPrivate *self,
+    bool value) {
+  self->m_maskInverted = value;
+}
+
+//  reads the data member int QQuickMultiEffectPrivate::m_blurLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickMultiEffectPrivate11m_blurLevel(
+    QQuickMultiEffectPrivate *self) {
+  return self->m_blurLevel;
+}
+
+//  writes the data member int QQuickMultiEffectPrivate::m_blurLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate11m_blurLevel(
+    QQuickMultiEffectPrivate *self,
+    int value) {
+  self->m_blurLevel = value;
+}
+
+//  reads the data member QString QQuickMultiEffectPrivate::m_vertShader
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickMultiEffectPrivate12m_vertShader(
+    QQuickMultiEffectPrivate *self) {
+  return new QString(self->m_vertShader);
+}
+
+//  writes the data member QString QQuickMultiEffectPrivate::m_vertShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate12m_vertShader(
+    QQuickMultiEffectPrivate *self,
+    const QString *value) {
+  self->m_vertShader = *value;
+}
+
+//  reads the data member QString QQuickMultiEffectPrivate::m_fragShader
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickMultiEffectPrivate12m_fragShader(
+    QQuickMultiEffectPrivate *self) {
+  return new QString(self->m_fragShader);
+}
+
+//  writes the data member QString QQuickMultiEffectPrivate::m_fragShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate12m_fragShader(
+    QQuickMultiEffectPrivate *self,
+    const QString *value) {
+  self->m_fragShader = *value;
+}
+
+//  reads the data member QSizeF
+//      QQuickMultiEffectPrivate::m_firstBlurItemSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_24QQuickMultiEffectPrivate19m_firstBlurItemSize(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_firstBlurItemSize;
+}
+
+//  writes the data member QSizeF
+//      QQuickMultiEffectPrivate::m_firstBlurItemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate19m_firstBlurItemSize(
+    QQuickMultiEffectPrivate *self,
+    const QSizeF *value) {
+  self->m_firstBlurItemSize = *value;
+}
+
+//  reads the data member QVector4D QQuickMultiEffectPrivate::m_blurWeight1
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_24QQuickMultiEffectPrivate13m_blurWeight1(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_blurWeight1;
+}
+
+//  writes the data member QVector4D QQuickMultiEffectPrivate::m_blurWeight1
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_blurWeight1(
+    QQuickMultiEffectPrivate *self,
+    const QVector4D *value) {
+  self->m_blurWeight1 = *value;
+}
+
+//  reads the data member QVector2D QQuickMultiEffectPrivate::m_blurWeight2
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_24QQuickMultiEffectPrivate13m_blurWeight2(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_blurWeight2;
+}
+
+//  writes the data member QVector2D QQuickMultiEffectPrivate::m_blurWeight2
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate13m_blurWeight2(
+    QQuickMultiEffectPrivate *self,
+    const QVector2D *value) {
+  self->m_blurWeight2 = *value;
+}
+
+//  reads the data member QVector4D
+//      QQuickMultiEffectPrivate::m_shadowBlurWeight1
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_24QQuickMultiEffectPrivate19m_shadowBlurWeight1(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_shadowBlurWeight1;
+}
+
+//  writes the data member QVector4D
+//      QQuickMultiEffectPrivate::m_shadowBlurWeight1
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate19m_shadowBlurWeight1(
+    QQuickMultiEffectPrivate *self,
+    const QVector4D *value) {
+  self->m_shadowBlurWeight1 = *value;
+}
+
+//  reads the data member QVector2D
+//      QQuickMultiEffectPrivate::m_shadowBlurWeight2
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_24QQuickMultiEffectPrivate19m_shadowBlurWeight2(
+    QQuickMultiEffectPrivate *self) {
+  return &self->m_shadowBlurWeight2;
+}
+
+//  writes the data member QVector2D
+//      QQuickMultiEffectPrivate::m_shadowBlurWeight2
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickMultiEffectPrivate19m_shadowBlurWeight2(
+    QQuickMultiEffectPrivate *self,
+    const QVector2D *value) {
+  self->m_shadowBlurWeight2 = *value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)

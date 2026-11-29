@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import QSGTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +56,9 @@ class TextureBase(QSGTexture):
   and that Python can call so far, 6 names in all: 'metaObject',
   'comparisonKey', 'rhiTexture', 'commitTextureOperations', 'isAtlasTexture',
   'atlasSubRect'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QSGRhiAtlasTexture::TextureBase that Python can read are attributes, 2 in
+  all: 'm_allocated_rect', 'm_atlas'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +117,49 @@ class TextureBase(QSGTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiAtlasTexture::TextureBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_allocated_rect = Field()
+  m_atlas = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_allocated_rect.GET
+  def _getM_allocated_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QSGRhiAtlasTexture::TextureBase::m_allocated_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGRhiAtlasTexture::TextureBase. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRect
+    #      QSGRhiAtlasTexture::TextureBase::m_allocated_rect
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture11TextureBase16m_allocated_rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_atlas.GET
+  def _getM_atlas(self) -> Optional[QSGRhiAtlasTexture.AtlasBase]:
+    """
+    Reads Qt's data member 'QSGRhiAtlasTexture::AtlasBase *
+    QSGRhiAtlasTexture::TextureBase::m_atlas'.
+    """
+    #  reads the data member AtlasBase *
+    #      QSGRhiAtlasTexture::TextureBase::m_atlas
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture11TextureBase7m_atlas',
+    )
+    return QSGRhiAtlasTexture.AtlasBase._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -220,6 +262,40 @@ class TextureBase(QSGTexture):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_allocated_rect.SET
+  def _setM_allocated_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QSGRhiAtlasTexture::TextureBase::m_allocated_rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_allocated_rect', value, QRect)
+    #  writes the data member QRect
+    #      QSGRhiAtlasTexture::TextureBase::m_allocated_rect
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture11TextureBase16m_allocated_rect',
+        self._valueOf(value),
+    )
+
+  @m_atlas.SET
+  def _setM_atlas(self, value: QSGRhiAtlasTexture.AtlasBase) -> None:
+    """
+    Writes Qt's data member 'QSGRhiAtlasTexture::AtlasBase *
+    QSGRhiAtlasTexture::TextureBase::m_atlas'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGRhiAtlasTexture.AtlasBase, NoneType)):
+      raise TypeException(
+          'm_atlas', value, QSGRhiAtlasTexture.AtlasBase, NoneType)
+    #  writes the data member AtlasBase *
+    #      QSGRhiAtlasTexture::TextureBase::m_atlas
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture11TextureBase7m_atlas',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,3 +385,17 @@ class TextureBase(QSGTexture):
     self.uglySide.call(
         ritual, self._addressOf(rhi), self._addressOf(resourceUpdates),
     )
+
+
+#  Qt's 'QList<QSGRhiAtlasTexture::TextureBase *>': the list of
+#  QSGRhiAtlasTexture::TextureBase, which 'QList[TextureBase]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  QSGRhiAtlasTexture::TextureBase.
+QList.createKind(
+    TextureBase, 'address',
+    make='ritual_list_make_QSGRhiAtlasTexture__TextureBase_ptr',
+    add='ritual_list_add_QSGRhiAtlasTexture__TextureBase_ptr',
+    size='ritual_list_size_QSGRhiAtlasTexture__TextureBase_ptr',
+    at='ritual_list_at_QSGRhiAtlasTexture__TextureBase_ptr',
+    drop='ritual_list_drop_QSGRhiAtlasTexture__TextureBase_ptr',
+)

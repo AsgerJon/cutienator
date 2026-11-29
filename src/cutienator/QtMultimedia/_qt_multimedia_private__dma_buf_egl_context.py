@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,8 +53,10 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtMultimediaPrivate::DmaBufEglContext that has a
   ritual and that Python can call so far, 3 names in all: 'isValid',
-  'invalidate', 'glContext'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'invalidate', 'glContext'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QtMultimediaPrivate::DmaBufEglContext
+  that Python can read are attributes, 2 in all: 'm_glContext', 'm_valid';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +66,9 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   - Qt's 'QtMultimediaPrivate::DmaBufEglContext::~DmaBufEglContext()': the
     destructor: Python removes its C++ QtMultimediaPrivate::DmaBufEglContext
     by it, and has no other use for it.
+  - Qt's 'reads the data member EGLDisplay
+    QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay': gives 'void', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -102,12 +110,46 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::DmaBufEglContext, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_glContext = Field()
+  m_valid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_glContext.GET
+  def _getM_glContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QtMultimediaPrivate::DmaBufEglContext::m_glContext'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      QtMultimediaPrivate::DmaBufEglContext::m_glContext
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate16DmaBufEglContext11m_glContext',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtMultimediaPrivate::DmaBufEglContext::m_valid'.
+    """
+    #  reads the data member bool
+    #      QtMultimediaPrivate::DmaBufEglContext::m_valid
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate16DmaBufEglContext7m_valid',
+    )
 
   def isValid(self) -> bool:
     """
@@ -148,6 +190,38 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_glContext.SET
+  def _setM_glContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QtMultimediaPrivate::DmaBufEglContext::m_glContext'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('m_glContext', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QtMultimediaPrivate::DmaBufEglContext::m_glContext
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate16DmaBufEglContext11m_glContext',
+        self._addressOf(value),
+    )
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtMultimediaPrivate::DmaBufEglContext::m_valid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool
+    #      QtMultimediaPrivate::DmaBufEglContext::m_valid
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate16DmaBufEglContext7m_valid', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +229,18 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> DmaBufEglContext:
+    """
+    Gives a new QtMultimediaPrivate::DmaBufEglContext made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::DmaBufEglContext of its own,
+    which Python owns, holding what this one holds.
+    """
+    return DmaBufEglContext(self)
+
+  def __deepcopy__(self, memo: dict) -> DmaBufEglContext:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::DmaBufEglContext whole."""
+    return DmaBufEglContext(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +268,31 @@ class DmaBufEglContext(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DmaBufEglContext, lambda: Rituals.call(
         'ritual_ZN19QtMultimediaPrivate16DmaBufEglContextC1EP4QRhi',
         self._addressOf(rhi),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DmaBufEglContext) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::DmaBufEglContext::DmaBufEglContext(const
+    QtMultimediaPrivate::DmaBufEglContext &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-dmabufeglcontext.html
+
+    Parameters
+    ----------
+
+    other : DmaBufEglContext
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::DmaBufEglContext, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::DmaBufEglContext::DmaBufEglContext(const
+    #      QtMultimediaPrivate::DmaBufEglContext &other)
+    self._noteCreation(DmaBufEglContext, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate16DmaBufEglContextC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

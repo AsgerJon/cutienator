@@ -21,6 +21,11 @@
     "ritual_ZN3QV46EncodeD1Ev": ["nothing", "address"],
     "ritual_ZN3QV46EncodeC2INS_4Heap4BaseEEEPT_": ["address", "address"],
     "ritual_ZN3QV46EncodeC2INS_4Heap6ObjectEEEPT_": ["address", "address"],
-    "ritual_ZN3QV46EncodeC2INS_4Heap6StringEEEPT_": ["address", "address"]
+    "ritual_ZN3QV46EncodeC2INS_4Heap6StringEEEPT_": ["address", "address"],
+    "ritual_ZN3QV46EncodeC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV46Encode3val": ["unsigned long long", "address"],
+    "ritual_set_3QV46Encode3val": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

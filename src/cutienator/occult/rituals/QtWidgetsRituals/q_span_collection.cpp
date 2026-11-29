@@ -584,3 +584,26 @@ void ritual_drop_QSpanCollection__QSet_QSpanCollection_Span(
 
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tableview)
+#if QT_CONFIG(tableview)
+
+//  QSpanCollection::QSpanCollection()
+extern "C" Q_DECL_EXPORT
+QSpanCollection *ritual_ZN15QSpanCollectionC1Ev() {
+  return new QSpanCollection();
+}
+
+//  QSpanCollection::QSpanCollection(const QSpanCollection &other)
+extern "C" Q_DECL_EXPORT
+QSpanCollection *ritual_ZN15QSpanCollectionC1ERKS_(
+    const QSpanCollection *other) {
+  return new QSpanCollection(*other);
+}
+
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(tableview)

@@ -274,3 +274,199 @@ void ritual_ZN21QWidgetRepaintManager9markDirtyI7QRegionEEvRKT_P7QWidgetNS_10Upd
       static_cast<QWidgetRepaintManager::UpdateTime>(updateTime),
       static_cast<QWidgetRepaintManager::BufferState>(bufferState));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QWidget * QWidgetRepaintManager::tlw
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_21QWidgetRepaintManager3tlw(
+    QWidgetRepaintManager *self) {
+  return self->tlw;
+}
+
+//  writes the data member QWidget * QWidgetRepaintManager::tlw
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager3tlw(
+    QWidgetRepaintManager *self,
+    QWidget *value) {
+  self->tlw = value;
+}
+
+//  reads the data member QBackingStore * QWidgetRepaintManager::store
+extern "C" Q_DECL_EXPORT
+QBackingStore *ritual_get_21QWidgetRepaintManager5store(
+    QWidgetRepaintManager *self) {
+  return self->store;
+}
+
+//  writes the data member QBackingStore * QWidgetRepaintManager::store
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager5store(
+    QWidgetRepaintManager *self,
+    QBackingStore *value) {
+  self->store = value;
+}
+
+//  reads the data member QRegion QWidgetRepaintManager::dirty
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_21QWidgetRepaintManager5dirty(
+    QWidgetRepaintManager *self) {
+  return &self->dirty;
+}
+
+//  writes the data member QRegion QWidgetRepaintManager::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager5dirty(
+    QWidgetRepaintManager *self,
+    const QRegion *value) {
+  self->dirty = *value;
+}
+
+//  reads the data member QList<QWidget *>
+//      QWidgetRepaintManager::dirtyWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_21QWidgetRepaintManager12dirtyWidgets(
+    QWidgetRepaintManager *self) {
+  return &self->dirtyWidgets;
+}
+
+//  writes the data member QList<QWidget *>
+//      QWidgetRepaintManager::dirtyWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager12dirtyWidgets(
+    QWidgetRepaintManager *self,
+    const QList<QWidget *> *value) {
+  self->dirtyWidgets = *value;
+}
+
+//  reads the data member QList<QWidget *>
+//      QWidgetRepaintManager::dirtyRenderToTextureWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_21QWidgetRepaintManager27dirtyRenderToTextureWidgets(
+    QWidgetRepaintManager *self) {
+  return &self->dirtyRenderToTextureWidgets;
+}
+
+//  writes the data member QList<QWidget *>
+//      QWidgetRepaintManager::dirtyRenderToTextureWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager27dirtyRenderToTextureWidgets(
+    QWidgetRepaintManager *self,
+    const QList<QWidget *> *value) {
+  self->dirtyRenderToTextureWidgets = *value;
+}
+
+//  reads the data member QRegion QWidgetRepaintManager::topLevelNeedsFlush
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_21QWidgetRepaintManager18topLevelNeedsFlush(
+    QWidgetRepaintManager *self) {
+  return &self->topLevelNeedsFlush;
+}
+
+//  writes the data member QRegion QWidgetRepaintManager::topLevelNeedsFlush
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager18topLevelNeedsFlush(
+    QWidgetRepaintManager *self,
+    const QRegion *value) {
+  self->topLevelNeedsFlush = *value;
+}
+
+//  reads the data member QList<QWidget *>
+//      QWidgetRepaintManager::needsFlushWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_21QWidgetRepaintManager17needsFlushWidgets(
+    QWidgetRepaintManager *self) {
+  return &self->needsFlushWidgets;
+}
+
+//  writes the data member QList<QWidget *>
+//      QWidgetRepaintManager::needsFlushWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager17needsFlushWidgets(
+    QWidgetRepaintManager *self,
+    const QList<QWidget *> *value) {
+  self->needsFlushWidgets = *value;
+}
+
+//  reads the data member QList<QWidget *>
+//      QWidgetRepaintManager::staticWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_21QWidgetRepaintManager13staticWidgets(
+    QWidgetRepaintManager *self) {
+  return &self->staticWidgets;
+}
+
+//  writes the data member QList<QWidget *>
+//      QWidgetRepaintManager::staticWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager13staticWidgets(
+    QWidgetRepaintManager *self,
+    const QList<QWidget *> *value) {
+  self->staticWidgets = *value;
+}
+
+//  reads the data member QPlatformTextureListWatcher *
+//      QWidgetRepaintManager::textureListWatcher
+extern "C" Q_DECL_EXPORT
+QPlatformTextureListWatcher *ritual_get_21QWidgetRepaintManager18textureListWatcher(
+    QWidgetRepaintManager *self) {
+  return self->textureListWatcher;
+}
+
+//  writes the data member QPlatformTextureListWatcher *
+//      QWidgetRepaintManager::textureListWatcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager18textureListWatcher(
+    QWidgetRepaintManager *self,
+    QPlatformTextureListWatcher *value) {
+  self->textureListWatcher = value;
+}
+
+//  reads the data member bool QWidgetRepaintManager::updateRequestSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QWidgetRepaintManager17updateRequestSent(
+    QWidgetRepaintManager *self) {
+  return self->updateRequestSent;
+}
+
+//  writes the data member bool QWidgetRepaintManager::updateRequestSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager17updateRequestSent(
+    QWidgetRepaintManager *self,
+    bool value) {
+  self->updateRequestSent = value;
+}
+
+//  reads the data member QElapsedTimer QWidgetRepaintManager::perfTime
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_21QWidgetRepaintManager8perfTime(
+    QWidgetRepaintManager *self) {
+  return &self->perfTime;
+}
+
+//  writes the data member QElapsedTimer QWidgetRepaintManager::perfTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager8perfTime(
+    QWidgetRepaintManager *self,
+    const QElapsedTimer *value) {
+  self->perfTime = *value;
+}
+
+//  reads the data member int QWidgetRepaintManager::perfFrames
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QWidgetRepaintManager10perfFrames(
+    QWidgetRepaintManager *self) {
+  return self->perfFrames;
+}
+
+//  writes the data member int QWidgetRepaintManager::perfFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QWidgetRepaintManager10perfFrames(
+    QWidgetRepaintManager *self,
+    int value) {
+  self->perfFrames = value;
+}

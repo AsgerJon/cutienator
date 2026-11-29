@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,8 +43,10 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's CoapFrame yet. It can be made from Python, in 1 way;
-  see '__init__'.
+  No function of Qt's CoapFrame yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's CoapFrame that Python can read are
+  attributes, 3 in all: 'currentPdu', 'host', 'port'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,14 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CoapFrame, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  currentPdu = Field()
+  host = Field()
+  port = Field()
 
   #  Virtual Variables
 
@@ -90,9 +103,73 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentPdu.GET
+  def _getCurrentPdu(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray CoapFrame::currentPdu' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this CoapFrame. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray CoapFrame::currentPdu
+    address = self.uglySide.call('ritual_get_9CoapFrame10currentPdu')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @host.GET
+  def _getHost(self) -> str:
+    """
+    Reads Qt's data member 'QString CoapFrame::host'.
+    """
+    #  reads the data member QString CoapFrame::host
+    return self.uglySide.call('ritual_get_9CoapFrame4host')
+
+  @port.GET
+  def _getPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 CoapFrame::port'.
+    """
+    #  reads the data member quint16 CoapFrame::port
+    return self.uglySide.call('ritual_get_9CoapFrame4port')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentPdu.SET
+  def _setCurrentPdu(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray CoapFrame::currentPdu'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('currentPdu', value, QByteArray)
+    #  writes the data member QByteArray CoapFrame::currentPdu
+    self.uglySide.call(
+        'ritual_set_9CoapFrame10currentPdu', self._valueOf(value),
+    )
+
+  @host.SET
+  def _setHost(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString CoapFrame::host'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('host', value, str)
+    #  writes the data member QString CoapFrame::host
+    self.uglySide.call('ritual_set_9CoapFrame4host', value)
+
+  @port.SET
+  def _setPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 CoapFrame::port'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('port', value, int)
+    #  writes the data member quint16 CoapFrame::port
+    self.uglySide.call('ritual_set_9CoapFrame4port', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +178,17 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> CoapFrame:
+    """
+    Gives a new CoapFrame made by Qt's copy constructor: a C++ CoapFrame of
+    its own, which Python owns, holding what this one holds.
+    """
+    return CoapFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> CoapFrame:
+    """As '__copy__': C++ copies a CoapFrame whole."""
+    return CoapFrame(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +226,26 @@ class CoapFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CoapFrame, lambda: Rituals.call(
         'ritual_ZN9CoapFrameC1ERK10QByteArrayRK7QStringt',
         self._valueOf(pdu), hostName, portNumber,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CoapFrame) -> None:
+    """
+    Notes what was given, for Qt's 'CoapFrame::CoapFrame(const CoapFrame
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/coapframe.html#CoapFrame
+
+    Parameters
+    ----------
+
+    other : CoapFrame
+      Passed on as a value: Qt reads the C++ CoapFrame, which stays Python's
+      own.
+    """
+    #  CoapFrame::CoapFrame(const CoapFrame &other)
+    self._noteCreation(CoapFrame, lambda: Rituals.call(
+        'ritual_ZN9CoapFrameC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

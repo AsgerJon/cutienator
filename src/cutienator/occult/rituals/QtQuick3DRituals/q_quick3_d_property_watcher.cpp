@@ -272,3 +272,39 @@ void ritual_ZN23QQuick3DPropertyWatcher24onPointerPropertyChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DPropertyChangedTracker *
+//      QQuick3DPropertyWatcher::m_tracker
+extern "C" Q_DECL_EXPORT
+QQuick3DPropertyChangedTracker *ritual_get_23QQuick3DPropertyWatcher9m_tracker(
+    QQuick3DPropertyWatcher *self) {
+  return self->m_tracker;
+}
+
+//  writes the data member QQuick3DPropertyChangedTracker *
+//      QQuick3DPropertyWatcher::m_tracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DPropertyWatcher9m_tracker(
+    QQuick3DPropertyWatcher *self,
+    QQuick3DPropertyChangedTracker *value) {
+  self->m_tracker = value;
+}
+
+//  reads the data member QMetaProperty QQuick3DPropertyWatcher::m_property
+extern "C" Q_DECL_EXPORT
+QMetaProperty *ritual_get_23QQuick3DPropertyWatcher10m_property(
+    QQuick3DPropertyWatcher *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QMetaProperty QQuick3DPropertyWatcher::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DPropertyWatcher10m_property(
+    QQuick3DPropertyWatcher *self,
+    const QMetaProperty *value) {
+  self->m_property = *value;
+}

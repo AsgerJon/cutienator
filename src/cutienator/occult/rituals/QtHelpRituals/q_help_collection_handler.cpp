@@ -2489,3 +2489,67 @@ void ritual_drop_QHelpCollectionHandler__QMultiMap_QString_QUrl(
     QMultiMap<QString, QUrl> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QHelpCollectionHandler::m_collectionFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QHelpCollectionHandler16m_collectionFile(
+    QHelpCollectionHandler *self) {
+  return new QString(self->m_collectionFile);
+}
+
+//  writes the data member QString QHelpCollectionHandler::m_collectionFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler16m_collectionFile(
+    QHelpCollectionHandler *self,
+    const QString *value) {
+  self->m_collectionFile = *value;
+}
+
+//  reads the data member QString QHelpCollectionHandler::m_connectionName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QHelpCollectionHandler16m_connectionName(
+    QHelpCollectionHandler *self) {
+  return new QString(self->m_connectionName);
+}
+
+//  writes the data member QString QHelpCollectionHandler::m_connectionName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler16m_connectionName(
+    QHelpCollectionHandler *self,
+    const QString *value) {
+  self->m_connectionName = *value;
+}
+
+//  reads the data member bool QHelpCollectionHandler::m_vacuumScheduled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QHelpCollectionHandler17m_vacuumScheduled(
+    QHelpCollectionHandler *self) {
+  return self->m_vacuumScheduled;
+}
+
+//  writes the data member bool QHelpCollectionHandler::m_vacuumScheduled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler17m_vacuumScheduled(
+    QHelpCollectionHandler *self,
+    bool value) {
+  self->m_vacuumScheduled = value;
+}
+
+//  reads the data member bool QHelpCollectionHandler::m_readOnly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QHelpCollectionHandler10m_readOnly(
+    QHelpCollectionHandler *self) {
+  return self->m_readOnly;
+}
+
+//  writes the data member bool QHelpCollectionHandler::m_readOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHelpCollectionHandler10m_readOnly(
+    QHelpCollectionHandler *self,
+    bool value) {
+  self->m_readOnly = value;
+}

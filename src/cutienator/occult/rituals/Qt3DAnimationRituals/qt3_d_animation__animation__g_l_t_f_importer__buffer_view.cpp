@@ -92,3 +92,127 @@ void ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewD1Ev(
     Qt3DAnimation::Animation::GLTFImporter::BufferView *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::GLTFImporter::BufferView::BufferView(const
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::BufferView *ritual_ZN13Qt3DAnimation9Animation12GLTFImporter10BufferViewC1ERKS2_(
+    const Qt3DAnimation::Animation::GLTFImporter::BufferView *other) {
+  return new Qt3DAnimation::Animation::GLTFImporter::BufferView(*other);
+}
+
+//  reads the data member quint64
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteOffset
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteOffset(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self) {
+  return self->byteOffset;
+}
+
+//  writes the data member quint64
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteOffset(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self,
+    quint64 value) {
+  self->byteOffset = value;
+}
+
+//  reads the data member quint64
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteLength
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteLength(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self) {
+  return self->byteLength;
+}
+
+//  writes the data member quint64
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::byteLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView10byteLength(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self,
+    quint64 value) {
+  self->byteLength = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::bufferIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView11bufferIndex(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self) {
+  return self->bufferIndex;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::bufferIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView11bufferIndex(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self,
+    int value) {
+  self->bufferIndex = value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::target
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation12GLTFImporter10BufferView6target(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self) {
+  return self->target;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::GLTFImporter::BufferView::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter10BufferView6target(
+    Qt3DAnimation::Animation::GLTFImporter::BufferView *self,
+    int value) {
+  self->target = value;
+}
+
+//  QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__BufferView() {
+  return new QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>();
+}
+
+//  void
+//      QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>::append(con
+//      st Qt3DAnimation::Animation::GLTFImporter::BufferView &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__BufferView(
+    QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *self,
+    const Qt3DAnimation::Animation::GLTFImporter::BufferView *element) {
+  self->append(*element);
+}
+
+//  qsizetype
+//      QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>::size()
+//      const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__BufferView(
+    const QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::GLTFImporter::BufferView
+//      &QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>::at(qsizet
+//      ype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter::BufferView *ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__BufferView(
+    const QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::GLTFImporter::BufferView(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::GLTFImporter::BufferView>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__BufferView(
+    QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *self) {
+  delete self;
+}

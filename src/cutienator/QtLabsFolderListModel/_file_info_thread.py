@@ -16,9 +16,11 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import QList
+from ..QtCore import QDir, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -30,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   FileProperty = WAIT['FileProperty']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class FileInfoThread(CuteMixin, metaclass=MetaCute):
@@ -44,6 +50,12 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
   call so far, 7 names in all: 'metaObject', 'clear', 'removePath',
   'dirChanged', 'updateFile', 'run', 'findChangeRange'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's FileInfoThread that Python can read are
+  attributes, 17 in all: 'scanPending', 'watcher', 'currentFileList',
+  'sortFlags', 'currentPath', 'rootPath', 'nameFilters', 'needUpdate',
+  'showFiles', 'showDirs', 'showDirsFirst', 'showDotAndDotDot', 'showDot',
+  'showDotDot', 'showHidden', 'showOnlyReadable', 'caseSensitive'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +66,9 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
     **a2)': one of Qt's own inner workings.
   - Qt's 'FileInfoThread::~FileInfoThread()': the destructor: Python never
     removes a C++ FileInfoThread.
+  - Qt's 'reads the data member UpdateTypes FileInfoThread::updateTypes':
+    gives the enum 'FileInfoThread::UpdateType', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -110,12 +125,190 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's FileInfoThread, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  scanPending = Field()
+  watcher = Field()
+  currentFileList = Field()
+  sortFlags = Field()
+  currentPath = Field()
+  rootPath = Field()
+  nameFilters = Field()
+  needUpdate = Field()
+  showFiles = Field()
+  showDirs = Field()
+  showDirsFirst = Field()
+  showDotAndDotDot = Field()
+  showDot = Field()
+  showDotDot = Field()
+  showHidden = Field()
+  showOnlyReadable = Field()
+  caseSensitive = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scanPending.GET
+  def _getScanPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::scanPending'.
+    """
+    #  reads the data member bool FileInfoThread::scanPending
+    return self.uglySide.call('ritual_get_14FileInfoThread11scanPending')
+
+  @watcher.GET
+  def _getWatcher(self) -> Optional[QFileSystemWatcher]:
+    """
+    Reads Qt's data member 'QFileSystemWatcher * FileInfoThread::watcher'.
+    """
+    #  reads the data member QFileSystemWatcher * FileInfoThread::watcher
+    address = self.uglySide.call('ritual_get_14FileInfoThread7watcher')
+    from ..QtCore import QFileSystemWatcher
+    return QFileSystemWatcher._cuteAt(address)
+
+  @currentFileList.GET
+  def _getCurrentFileList(self) -> QList[FileProperty]:
+    """
+    Reads Qt's data member 'QList<FileProperty>
+    FileInfoThread::currentFileList' in place: what it gives stands for the
+    member itself, and a change made through it changes this FileInfoThread.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<FileProperty>
+    #      FileInfoThread::currentFileList
+    address = self.uglySide.call(
+        'ritual_get_14FileInfoThread15currentFileList',
+    )
+    from . import FileProperty
+    return QList[FileProperty]._cuteInside(address, self)
+
+  @sortFlags.GET
+  def _getSortFlags(self) -> QDir.SortFlags:
+    """
+    Reads Qt's data member 'QDir::SortFlags FileInfoThread::sortFlags'.
+    """
+    #  reads the data member QDir::SortFlags FileInfoThread::sortFlags
+    return QDir.SortFlags(self.uglySide.call(
+        'ritual_get_14FileInfoThread9sortFlags',
+    ))
+
+  @currentPath.GET
+  def _getCurrentPath(self) -> str:
+    """
+    Reads Qt's data member 'QString FileInfoThread::currentPath'.
+    """
+    #  reads the data member QString FileInfoThread::currentPath
+    return self.uglySide.call('ritual_get_14FileInfoThread11currentPath')
+
+  @rootPath.GET
+  def _getRootPath(self) -> str:
+    """
+    Reads Qt's data member 'QString FileInfoThread::rootPath'.
+    """
+    #  reads the data member QString FileInfoThread::rootPath
+    return self.uglySide.call('ritual_get_14FileInfoThread8rootPath')
+
+  @nameFilters.GET
+  def _getNameFilters(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList FileInfoThread::nameFilters' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this FileInfoThread. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList FileInfoThread::nameFilters
+    address = self.uglySide.call('ritual_get_14FileInfoThread11nameFilters')
+    return QStringList._cuteInside(address, self)
+
+  @needUpdate.GET
+  def _getNeedUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::needUpdate'.
+    """
+    #  reads the data member bool FileInfoThread::needUpdate
+    return self.uglySide.call('ritual_get_14FileInfoThread10needUpdate')
+
+  @showFiles.GET
+  def _getShowFiles(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showFiles'.
+    """
+    #  reads the data member bool FileInfoThread::showFiles
+    return self.uglySide.call('ritual_get_14FileInfoThread9showFiles')
+
+  @showDirs.GET
+  def _getShowDirs(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showDirs'.
+    """
+    #  reads the data member bool FileInfoThread::showDirs
+    return self.uglySide.call('ritual_get_14FileInfoThread8showDirs')
+
+  @showDirsFirst.GET
+  def _getShowDirsFirst(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showDirsFirst'.
+    """
+    #  reads the data member bool FileInfoThread::showDirsFirst
+    return self.uglySide.call('ritual_get_14FileInfoThread13showDirsFirst')
+
+  @showDotAndDotDot.GET
+  def _getShowDotAndDotDot(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showDotAndDotDot'.
+    """
+    #  reads the data member bool FileInfoThread::showDotAndDotDot
+    return self.uglySide.call(
+        'ritual_get_14FileInfoThread16showDotAndDotDot',
+    )
+
+  @showDot.GET
+  def _getShowDot(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showDot'.
+    """
+    #  reads the data member bool FileInfoThread::showDot
+    return self.uglySide.call('ritual_get_14FileInfoThread7showDot')
+
+  @showDotDot.GET
+  def _getShowDotDot(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showDotDot'.
+    """
+    #  reads the data member bool FileInfoThread::showDotDot
+    return self.uglySide.call('ritual_get_14FileInfoThread10showDotDot')
+
+  @showHidden.GET
+  def _getShowHidden(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showHidden'.
+    """
+    #  reads the data member bool FileInfoThread::showHidden
+    return self.uglySide.call('ritual_get_14FileInfoThread10showHidden')
+
+  @showOnlyReadable.GET
+  def _getShowOnlyReadable(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::showOnlyReadable'.
+    """
+    #  reads the data member bool FileInfoThread::showOnlyReadable
+    return self.uglySide.call(
+        'ritual_get_14FileInfoThread16showOnlyReadable',
+    )
+
+  @caseSensitive.GET
+  def _getCaseSensitive(self) -> bool:
+    """
+    Reads Qt's data member 'bool FileInfoThread::caseSensitive'.
+    """
+    #  reads the data member bool FileInfoThread::caseSensitive
+    return self.uglySide.call('ritual_get_14FileInfoThread13caseSensitive')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -138,6 +331,211 @@ class FileInfoThread(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @scanPending.SET
+  def _setScanPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::scanPending'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('scanPending', value, bool)
+    #  writes the data member bool FileInfoThread::scanPending
+    self.uglySide.call('ritual_set_14FileInfoThread11scanPending', value)
+
+  @watcher.SET
+  def _setWatcher(self, value: QFileSystemWatcher) -> None:
+    """
+    Writes Qt's data member 'QFileSystemWatcher * FileInfoThread::watcher'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QFileSystemWatcher
+    if not isinstance(value, (QFileSystemWatcher, NoneType)):
+      raise TypeException('watcher', value, QFileSystemWatcher, NoneType)
+    #  writes the data member QFileSystemWatcher * FileInfoThread::watcher
+    self.uglySide.call(
+        'ritual_set_14FileInfoThread7watcher', self._addressOf(value),
+    )
+
+  @currentFileList.SET
+  def _setCurrentFileList(self, value: QList[FileProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<FileProperty>
+    FileInfoThread::currentFileList'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import FileProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[FileProperty](value)
+    if not isinstance(value, QList[FileProperty]):
+      raise TypeException('currentFileList', value, QList[FileProperty])
+    #  writes the data member QList<FileProperty>
+    #      FileInfoThread::currentFileList
+    self.uglySide.call(
+        'ritual_set_14FileInfoThread15currentFileList', self._valueOf(value),
+    )
+
+  @sortFlags.SET
+  def _setSortFlags(self, value: QDir.SortFlags) -> None:
+    """
+    Writes Qt's data member 'QDir::SortFlags FileInfoThread::sortFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDir.SortFlags):
+      raise TypeException('sortFlags', value, QDir.SortFlags)
+    #  writes the data member QDir::SortFlags FileInfoThread::sortFlags
+    self.uglySide.call('ritual_set_14FileInfoThread9sortFlags', value.value)
+
+  @currentPath.SET
+  def _setCurrentPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString FileInfoThread::currentPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('currentPath', value, str)
+    #  writes the data member QString FileInfoThread::currentPath
+    self.uglySide.call('ritual_set_14FileInfoThread11currentPath', value)
+
+  @rootPath.SET
+  def _setRootPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString FileInfoThread::rootPath'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('rootPath', value, str)
+    #  writes the data member QString FileInfoThread::rootPath
+    self.uglySide.call('ritual_set_14FileInfoThread8rootPath', value)
+
+  @nameFilters.SET
+  def _setNameFilters(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList FileInfoThread::nameFilters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('nameFilters', value, QStringList)
+    #  writes the data member QStringList FileInfoThread::nameFilters
+    self.uglySide.call(
+        'ritual_set_14FileInfoThread11nameFilters', self._valueOf(value),
+    )
+
+  @needUpdate.SET
+  def _setNeedUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::needUpdate'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needUpdate', value, bool)
+    #  writes the data member bool FileInfoThread::needUpdate
+    self.uglySide.call('ritual_set_14FileInfoThread10needUpdate', value)
+
+  @showFiles.SET
+  def _setShowFiles(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showFiles'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showFiles', value, bool)
+    #  writes the data member bool FileInfoThread::showFiles
+    self.uglySide.call('ritual_set_14FileInfoThread9showFiles', value)
+
+  @showDirs.SET
+  def _setShowDirs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showDirs'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDirs', value, bool)
+    #  writes the data member bool FileInfoThread::showDirs
+    self.uglySide.call('ritual_set_14FileInfoThread8showDirs', value)
+
+  @showDirsFirst.SET
+  def _setShowDirsFirst(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showDirsFirst'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDirsFirst', value, bool)
+    #  writes the data member bool FileInfoThread::showDirsFirst
+    self.uglySide.call('ritual_set_14FileInfoThread13showDirsFirst', value)
+
+  @showDotAndDotDot.SET
+  def _setShowDotAndDotDot(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showDotAndDotDot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDotAndDotDot', value, bool)
+    #  writes the data member bool FileInfoThread::showDotAndDotDot
+    self.uglySide.call(
+        'ritual_set_14FileInfoThread16showDotAndDotDot', value,
+    )
+
+  @showDot.SET
+  def _setShowDot(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showDot'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDot', value, bool)
+    #  writes the data member bool FileInfoThread::showDot
+    self.uglySide.call('ritual_set_14FileInfoThread7showDot', value)
+
+  @showDotDot.SET
+  def _setShowDotDot(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showDotDot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDotDot', value, bool)
+    #  writes the data member bool FileInfoThread::showDotDot
+    self.uglySide.call('ritual_set_14FileInfoThread10showDotDot', value)
+
+  @showHidden.SET
+  def _setShowHidden(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showHidden'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showHidden', value, bool)
+    #  writes the data member bool FileInfoThread::showHidden
+    self.uglySide.call('ritual_set_14FileInfoThread10showHidden', value)
+
+  @showOnlyReadable.SET
+  def _setShowOnlyReadable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::showOnlyReadable'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showOnlyReadable', value, bool)
+    #  writes the data member bool FileInfoThread::showOnlyReadable
+    self.uglySide.call(
+        'ritual_set_14FileInfoThread16showOnlyReadable', value,
+    )
+
+  @caseSensitive.SET
+  def _setCaseSensitive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool FileInfoThread::caseSensitive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('caseSensitive', value, bool)
+    #  writes the data member bool FileInfoThread::caseSensitive
+    self.uglySide.call('ritual_set_14FileInfoThread13caseSensitive', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

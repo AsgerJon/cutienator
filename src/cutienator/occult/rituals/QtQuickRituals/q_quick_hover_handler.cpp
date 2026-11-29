@@ -510,3 +510,50 @@ bool ritual_own_ZN18QQuickHoverHandler17wantsPointerEventEP13QPointerEvent(
   return static_cast<OwnQQuickHoverHandler *>(self)->OwnQQuickHoverHandler::wantsPointerEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickHoverHandler::m_hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickHoverHandler9m_hovered(QQuickHoverHandler *self) {
+  return self->m_hovered;
+}
+
+//  writes the data member bool QQuickHoverHandler::m_hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHoverHandler9m_hovered(
+    QQuickHoverHandler *self,
+    bool value) {
+  self->m_hovered = value;
+}
+
+//  reads the data member bool QQuickHoverHandler::m_hoveredTablet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickHoverHandler15m_hoveredTablet(
+    QQuickHoverHandler *self) {
+  return self->m_hoveredTablet;
+}
+
+//  writes the data member bool QQuickHoverHandler::m_hoveredTablet
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHoverHandler15m_hoveredTablet(
+    QQuickHoverHandler *self,
+    bool value) {
+  self->m_hoveredTablet = value;
+}
+
+//  reads the data member bool QQuickHoverHandler::m_blocking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickHoverHandler10m_blocking(QQuickHoverHandler *self) {
+  return self->m_blocking;
+}
+
+//  writes the data member bool QQuickHoverHandler::m_blocking
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickHoverHandler10m_blocking(
+    QQuickHoverHandler *self,
+    bool value) {
+  self->m_blocking = value;
+}

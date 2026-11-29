@@ -34,3 +34,21 @@ void ritual_ZN31QQmlV4ExecutionEnginePtrForeignD1Ev(
     QQmlV4ExecutionEnginePtrForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlV4ExecutionEnginePtrForeign::QQmlV4ExecutionEnginePtrForeign()
+extern "C" Q_DECL_EXPORT
+QQmlV4ExecutionEnginePtrForeign *ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1Ev() {
+  return new QQmlV4ExecutionEnginePtrForeign();
+}
+
+//  QQmlV4ExecutionEnginePtrForeign::QQmlV4ExecutionEnginePtrForeign(const
+//      QQmlV4ExecutionEnginePtrForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlV4ExecutionEnginePtrForeign *ritual_ZN31QQmlV4ExecutionEnginePtrForeignC1ERKS_(
+    const QQmlV4ExecutionEnginePtrForeign *other) {
+  return new QQmlV4ExecutionEnginePtrForeign(*other);
+}

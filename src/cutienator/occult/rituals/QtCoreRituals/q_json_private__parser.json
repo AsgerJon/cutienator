@@ -9,6 +9,21 @@
       "address", "address"
     ],
     "ritual_ZN12QJsonPrivate6Parser6eatBOMEv": ["nothing", "address"],
-    "ritual_ZN12QJsonPrivate6Parser11parseNumberEv": ["address", "address"]
+    "ritual_ZN12QJsonPrivate6Parser11parseNumberEv": ["address", "address"],
+    "ritual_ZN12QJsonPrivate6ParserC1ERKS0_": ["address", "address"],
+    "ritual_get_12QJsonPrivate6Parser4head": ["chars", "address"],
+    "ritual_set_12QJsonPrivate6Parser4head": ["nothing", "address", "chars"],
+    "ritual_get_12QJsonPrivate6Parser4json": ["chars", "address"],
+    "ritual_set_12QJsonPrivate6Parser4json": ["nothing", "address", "chars"],
+    "ritual_get_12QJsonPrivate6Parser3end": ["chars", "address"],
+    "ritual_set_12QJsonPrivate6Parser3end": ["nothing", "address", "chars"],
+    "ritual_get_12QJsonPrivate6Parser12nestingLevel": ["int", "address"],
+    "ritual_set_12QJsonPrivate6Parser12nestingLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QJsonPrivate6Parser9lastError": ["int", "address"],
+    "ritual_set_12QJsonPrivate6Parser9lastError": [
+      "nothing", "address", "int"
+    ]
   }
 }

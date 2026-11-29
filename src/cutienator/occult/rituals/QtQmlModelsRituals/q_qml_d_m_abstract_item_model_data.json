@@ -35,6 +35,16 @@
     ],
     "ritual_ZN27QQmlDMAbstractItemModelData8setValueEiRK8QVariant": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_27QQmlDMAbstractItemModelData6m_type": ["address", "address"],
+    "ritual_set_27QQmlDMAbstractItemModelData6m_type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlDMAbstractItemModelData12m_cachedData": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlDMAbstractItemModelData12m_cachedData": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +52,9 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmltcObjectCreationHelper that has a ritual and
   that Python can call so far, 2 names in all: 'offset', 'set'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmltcObjectCreationHelper that Python can read are attributes, 2 in all:
+  'm_size', 'm_offset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,11 +65,14 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmltcObjectCreationHelper::~QQmltcObjectCreationHelper()': the
     destructor: Python removes its C++ QQmltcObjectCreationHelper by it, and
     has no other use for it.
+  - Qt's 'reads the data member QObject **
+    QQmltcObjectCreationHelper::m_data': gives a type Python has no way to
+    take yet.
 
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 a template.
+  2 of the 8 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -107,12 +113,41 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmltcObjectCreationHelper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_size = Field()
+  m_offset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQmltcObjectCreationHelper::m_size'.
+    """
+    #  reads the data member const qsizetype
+    #      QQmltcObjectCreationHelper::m_size
+    return self.uglySide.call(
+        'ritual_get_26QQmltcObjectCreationHelper6m_size',
+    )
+
+  @m_offset.GET
+  def _getM_offset(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQmltcObjectCreationHelper::m_offset'.
+    """
+    #  reads the data member const qsizetype
+    #      QQmltcObjectCreationHelper::m_offset
+    return self.uglySide.call(
+        'ritual_get_26QQmltcObjectCreationHelper8m_offset',
+    )
 
   def offset(self) -> int:
     """
@@ -137,6 +172,18 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmltcObjectCreationHelper:
+    """
+    Gives a new QQmltcObjectCreationHelper made by Qt's copy constructor: a
+    C++ QQmltcObjectCreationHelper of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQmltcObjectCreationHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmltcObjectCreationHelper:
+    """As '__copy__': C++ copies a QQmltcObjectCreationHelper whole."""
+    return QQmltcObjectCreationHelper(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +220,29 @@ class QQmltcObjectCreationHelper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
         'ritual_ZN26QQmltcObjectCreationHelperC1EPKS_x',
         self._addressOf(base), localOffset,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmltcObjectCreationHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(const
+    QQmltcObjectCreationHelper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltcobjectcreationhelper.html
+
+    Parameters
+    ----------
+
+    other : QQmltcObjectCreationHelper
+      Passed on as a value: Qt reads the C++ QQmltcObjectCreationHelper,
+      which stays Python's own.
+    """
+    #  QQmltcObjectCreationHelper::QQmltcObjectCreationHelper(const
+    #      QQmltcObjectCreationHelper &other)
+    self._noteCreation(QQmltcObjectCreationHelper, lambda: Rituals.call(
+        'ritual_ZN26QQmltcObjectCreationHelperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

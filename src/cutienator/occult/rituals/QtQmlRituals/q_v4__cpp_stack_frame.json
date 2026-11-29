@@ -35,6 +35,7 @@
     "ritual_ZNK3QV413CppStackFrame11callContextEPNS_4Heap16ExecutionContextE": [
       "address", "address", "address"
     ],
-    "ritual_ZN3QV413CppStackFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV413CppStackFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV413CppStackFrameC1ERKS0_": ["address", "address"]
   }
 }

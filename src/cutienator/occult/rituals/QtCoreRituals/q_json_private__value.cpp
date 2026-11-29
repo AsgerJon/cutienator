@@ -69,3 +69,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QJsonPrivate5ValueD1Ev(QJsonPrivate::Value *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJsonPrivate::Value::Value()
+extern "C" Q_DECL_EXPORT
+QJsonPrivate::Value *ritual_ZN12QJsonPrivate5ValueC1Ev() {
+  return new QJsonPrivate::Value();
+}
+
+//  QJsonPrivate::Value::Value(const QJsonPrivate::Value &other)
+extern "C" Q_DECL_EXPORT
+QJsonPrivate::Value *ritual_ZN12QJsonPrivate5ValueC1ERKS0_(
+    const QJsonPrivate::Value *other) {
+  return new QJsonPrivate::Value(*other);
+}

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -39,7 +41,11 @@ class QGraphsLinePrivate(QSharedData):
 
   Every function of Qt's QGraphsLinePrivate that has a ritual and that Python
   can call so far, 1 name in all: 'resetCustomBits'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGraphsLinePrivate that Python can read are attributes, 9 in all:
+  'm_mainColor', 'm_subColor', 'm_mainWidth', 'm_subWidth',
+  'm_labelTextColor', 'm_mainThemeColor', 'm_subThemeColor',
+  'm_labelTextThemeColor', 'm_bits'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,7 +93,10 @@ class QGraphsLinePrivate(QSharedData):
     -----------
 
     No function of Qt's QGraphsLinePrivate::QGraphsLineCustomField yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QGraphsLinePrivate::QGraphsLineCustomField that Python can read are
+    attributes, 3 in all: 'mainColorCustom', 'subColorCustom',
+    'labelTextColorCustom'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -137,6 +146,15 @@ class QGraphsLinePrivate(QSharedData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGraphsLinePrivate::QGraphsLineCustomField,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    mainColorCustom = Field()
+    subColorCustom = Field()
+    labelTextColorCustom = Field()
 
     #  Virtual Variables
 
@@ -144,9 +162,99 @@ class QGraphsLinePrivate(QSharedData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @mainColorCustom.GET
+    def _getMainColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsLinePrivate::QGraphsLineCustomField::mainColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsLinePrivate::QGraphsLineCustomField::mainColorCustom
+      return self.uglySide.call(
+          'ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField15mainCol'
+          'orCustom',
+      )
+
+    @subColorCustom.GET
+    def _getSubColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsLinePrivate::QGraphsLineCustomField::subColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsLinePrivate::QGraphsLineCustomField::subColorCustom
+      return self.uglySide.call(
+          'ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField14subColo'
+          'rCustom',
+      )
+
+    @labelTextColorCustom.GET
+    def _getLabelTextColorCustom(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QGraphsLinePrivate::QGraphsLineCustomField::labelTextColorCustom'.
+      """
+      #  reads the data member bool
+      #      QGraphsLinePrivate::QGraphsLineCustomField::labelTextColorCustom
+      return self.uglySide.call(
+          'ritual_get_18QGraphsLinePrivate22QGraphsLineCustomField20labelTe'
+          'xtColorCustom',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @mainColorCustom.SET
+    def _setMainColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsLinePrivate::QGraphsLineCustomField::mainColorCustom'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('mainColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsLinePrivate::QGraphsLineCustomField::mainColorCustom
+      self.uglySide.call(
+          'ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField15mainCol'
+          'orCustom',
+          value,
+      )
+
+    @subColorCustom.SET
+    def _setSubColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsLinePrivate::QGraphsLineCustomField::subColorCustom'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('subColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsLinePrivate::QGraphsLineCustomField::subColorCustom
+      self.uglySide.call(
+          'ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField14subColo'
+          'rCustom',
+          value,
+      )
+
+    @labelTextColorCustom.SET
+    def _setLabelTextColorCustom(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QGraphsLinePrivate::QGraphsLineCustomField::labelTextColorCustom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('labelTextColorCustom', value, bool)
+      #  writes the data member bool
+      #      QGraphsLinePrivate::QGraphsLineCustomField::labelTextColorCustom
+      self.uglySide.call(
+          'ritual_set_18QGraphsLinePrivate22QGraphsLineCustomField20labelTe'
+          'xtColorCustom',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +263,18 @@ class QGraphsLinePrivate(QSharedData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QGraphsLineCustomField:
+      """
+      Gives a new QGraphsLinePrivate::QGraphsLineCustomField made by Qt's
+      copy constructor: a C++ QGraphsLinePrivate::QGraphsLineCustomField of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QGraphsLinePrivate.QGraphsLineCustomField(self)
+
+    def __deepcopy__(self, memo: dict) -> QGraphsLineCustomField:
+      """As '__copy__': C++ copies a QGraphsLinePrivate::QGraphsLineCustomField whole."""
+      return QGraphsLinePrivate.QGraphsLineCustomField(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +294,37 @@ class QGraphsLinePrivate(QSharedData):
       self._noteCreation(
           QGraphsLinePrivate.QGraphsLineCustomField, lambda: Rituals.call(
               'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGraphsLinePrivate.QGraphsLineCustomField,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphsLinePrivate::QGraphsLineCustomField::QGraphsLineCustomField(
+      const QGraphsLinePrivate::QGraphsLineCustomField &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphslineprivate-qgraphslinecustomfield.html
+
+      Parameters
+      ----------
+
+      other : QGraphsLinePrivate.QGraphsLineCustomField
+        Passed on as a value: Qt reads the C++
+        QGraphsLinePrivate::QGraphsLineCustomField, which stays Python's own.
+      """
+      #  QGraphsLinePrivate::QGraphsLineCustomField::
+      #      QGraphsLineCustomField(const
+      #      QGraphsLinePrivate::QGraphsLineCustomField &other)
+      self._noteCreation(
+          QGraphsLinePrivate.QGraphsLineCustomField, lambda: Rituals.call(
+              'ritual_ZN18QGraphsLinePrivate22QGraphsLineCustomFieldC1ERKS0'
+              '_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +369,20 @@ class QGraphsLinePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphsLinePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_mainColor = Field()
+  m_subColor = Field()
+  m_mainWidth = Field()
+  m_subWidth = Field()
+  m_labelTextColor = Field()
+  m_mainThemeColor = Field()
+  m_subThemeColor = Field()
+  m_labelTextThemeColor = Field()
+  m_bits = Field()
 
   #  Virtual Variables
 
@@ -225,9 +390,256 @@ class QGraphsLinePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mainColor.GET
+  def _getM_mainColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsLinePrivate::m_mainColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGraphsLinePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QGraphsLinePrivate::m_mainColor
+    address = self.uglySide.call(
+        'ritual_get_18QGraphsLinePrivate11m_mainColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_subColor.GET
+  def _getM_subColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsLinePrivate::m_subColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGraphsLinePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QGraphsLinePrivate::m_subColor
+    address = self.uglySide.call(
+        'ritual_get_18QGraphsLinePrivate10m_subColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_mainWidth.GET
+  def _getM_mainWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsLinePrivate::m_mainWidth'.
+    """
+    #  reads the data member qreal QGraphsLinePrivate::m_mainWidth
+    return self.uglySide.call('ritual_get_18QGraphsLinePrivate11m_mainWidth')
+
+  @m_subWidth.GET
+  def _getM_subWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsLinePrivate::m_subWidth'.
+    """
+    #  reads the data member qreal QGraphsLinePrivate::m_subWidth
+    return self.uglySide.call('ritual_get_18QGraphsLinePrivate10m_subWidth')
+
+  @m_labelTextColor.GET
+  def _getM_labelTextColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsLinePrivate::m_labelTextColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphsLinePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QGraphsLinePrivate::m_labelTextColor
+    address = self.uglySide.call(
+        'ritual_get_18QGraphsLinePrivate16m_labelTextColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_mainThemeColor.GET
+  def _getM_mainThemeColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsLinePrivate::m_mainThemeColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphsLinePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QGraphsLinePrivate::m_mainThemeColor
+    address = self.uglySide.call(
+        'ritual_get_18QGraphsLinePrivate16m_mainThemeColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_subThemeColor.GET
+  def _getM_subThemeColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsLinePrivate::m_subThemeColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphsLinePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QGraphsLinePrivate::m_subThemeColor
+    address = self.uglySide.call(
+        'ritual_get_18QGraphsLinePrivate15m_subThemeColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_labelTextThemeColor.GET
+  def _getM_labelTextThemeColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QGraphsLinePrivate::m_labelTextThemeColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphsLinePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QGraphsLinePrivate::m_labelTextThemeColor
+    address = self.uglySide.call(
+        'ritual_get_18QGraphsLinePrivate21m_labelTextThemeColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_bits.GET
+  def _getM_bits(self) -> QGraphsLineCustomField:
+    """
+    Reads Qt's data member 'QGraphsLinePrivate::QGraphsLineCustomField
+    QGraphsLinePrivate::m_bits' in place: what it gives stands for the member
+    itself, and a change made through it changes this QGraphsLinePrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QGraphsLineCustomField
+    #      QGraphsLinePrivate::m_bits
+    address = self.uglySide.call('ritual_get_18QGraphsLinePrivate6m_bits')
+    return QGraphsLinePrivate.QGraphsLineCustomField._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mainColor.SET
+  def _setM_mainColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QGraphsLinePrivate::m_mainColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_mainColor', value, QColor)
+    #  writes the data member QColor QGraphsLinePrivate::m_mainColor
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate11m_mainColor', self._valueOf(value),
+    )
+
+  @m_subColor.SET
+  def _setM_subColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QGraphsLinePrivate::m_subColor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_subColor', value, QColor)
+    #  writes the data member QColor QGraphsLinePrivate::m_subColor
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate10m_subColor', self._valueOf(value),
+    )
+
+  @m_mainWidth.SET
+  def _setM_mainWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsLinePrivate::m_mainWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_mainWidth', value, int, float)
+    #  writes the data member qreal QGraphsLinePrivate::m_mainWidth
+    self.uglySide.call('ritual_set_18QGraphsLinePrivate11m_mainWidth', value)
+
+  @m_subWidth.SET
+  def _setM_subWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsLinePrivate::m_subWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_subWidth', value, int, float)
+    #  writes the data member qreal QGraphsLinePrivate::m_subWidth
+    self.uglySide.call('ritual_set_18QGraphsLinePrivate10m_subWidth', value)
+
+  @m_labelTextColor.SET
+  def _setM_labelTextColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QGraphsLinePrivate::m_labelTextColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_labelTextColor', value, QColor)
+    #  writes the data member QColor QGraphsLinePrivate::m_labelTextColor
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate16m_labelTextColor',
+        self._valueOf(value),
+    )
+
+  @m_mainThemeColor.SET
+  def _setM_mainThemeColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QGraphsLinePrivate::m_mainThemeColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_mainThemeColor', value, QColor)
+    #  writes the data member QColor QGraphsLinePrivate::m_mainThemeColor
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate16m_mainThemeColor',
+        self._valueOf(value),
+    )
+
+  @m_subThemeColor.SET
+  def _setM_subThemeColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QGraphsLinePrivate::m_subThemeColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_subThemeColor', value, QColor)
+    #  writes the data member QColor QGraphsLinePrivate::m_subThemeColor
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate15m_subThemeColor',
+        self._valueOf(value),
+    )
+
+  @m_labelTextThemeColor.SET
+  def _setM_labelTextThemeColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QGraphsLinePrivate::m_labelTextThemeColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_labelTextThemeColor', value, QColor)
+    #  writes the data member QColor
+    #      QGraphsLinePrivate::m_labelTextThemeColor
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate21m_labelTextThemeColor',
+        self._valueOf(value),
+    )
+
+  @m_bits.SET
+  def _setM_bits(self, value: QGraphsLineCustomField) -> None:
+    """
+    Writes Qt's data member 'QGraphsLinePrivate::QGraphsLineCustomField
+    QGraphsLinePrivate::m_bits'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphsLinePrivate.QGraphsLineCustomField):
+      raise TypeException(
+          'm_bits', value, QGraphsLinePrivate.QGraphsLineCustomField)
+    #  writes the data member QGraphsLineCustomField
+    #      QGraphsLinePrivate::m_bits
+    self.uglySide.call(
+        'ritual_set_18QGraphsLinePrivate6m_bits', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -236,6 +648,18 @@ class QGraphsLinePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGraphsLinePrivate:
+    """
+    Gives a new QGraphsLinePrivate made by Qt's copy constructor: a C++
+    QGraphsLinePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGraphsLinePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphsLinePrivate:
+    """As '__copy__': C++ copies a QGraphsLinePrivate whole."""
+    return QGraphsLinePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

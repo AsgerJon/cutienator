@@ -87,3 +87,52 @@ bool ritual_take_QGeoMapPolygonGeometry(
     void *call) {
   return static_cast<CuteQGeoMapPolygonGeometry *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPainterPath QGeoMapPolygonGeometry::srcPath_
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_22QGeoMapPolygonGeometry8srcPath_(
+    QGeoMapPolygonGeometry *self) {
+  return &self->srcPath_;
+}
+
+//  writes the data member QPainterPath QGeoMapPolygonGeometry::srcPath_
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoMapPolygonGeometry8srcPath_(
+    QGeoMapPolygonGeometry *self,
+    const QPainterPath *value) {
+  self->srcPath_ = *value;
+}
+
+//  reads the data member qreal QGeoMapPolygonGeometry::maxCoord_
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QGeoMapPolygonGeometry9maxCoord_(
+    QGeoMapPolygonGeometry *self) {
+  return self->maxCoord_;
+}
+
+//  writes the data member qreal QGeoMapPolygonGeometry::maxCoord_
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoMapPolygonGeometry9maxCoord_(
+    QGeoMapPolygonGeometry *self,
+    qreal value) {
+  self->maxCoord_ = value;
+}
+
+//  reads the data member bool QGeoMapPolygonGeometry::assumeSimple_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGeoMapPolygonGeometry13assumeSimple_(
+    QGeoMapPolygonGeometry *self) {
+  return self->assumeSimple_;
+}
+
+//  writes the data member bool QGeoMapPolygonGeometry::assumeSimple_
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoMapPolygonGeometry13assumeSimple_(
+    QGeoMapPolygonGeometry *self,
+    bool value) {
+  self->assumeSimple_ = value;
+}

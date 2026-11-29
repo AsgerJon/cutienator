@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +46,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
   'msec', 'toString', 'setHMS', 'addSecs', 'secsTo', 'addMSecs', 'msecsTo',
   'fromMSecsSinceStartOfDay', 'msecsSinceStartOfDay', 'currentTime',
   'fromString', 'ds', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', '__rlshift__'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__ge__', '__rlshift__'. It can be made from Python, in 4 ways; see
+  '__init__'. The data members of Qt's QTime that Python can read are
+  attributes, 1 in all: 'mds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -210,12 +213,26 @@ class QTime(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTime, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mds.GET
+  def _getMds(self) -> int:
+    """
+    Reads Qt's data member 'int QTime::mds'.
+    """
+    #  reads the data member int QTime::mds
+    return self.uglySide.call('ritual_get_5QTime3mds')
 
   def isNull(self) -> bool:
     """
@@ -449,6 +466,17 @@ class QTime(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mds.SET
+  def _setMds(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTime::mds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mds', value, int)
+    #  writes the data member int QTime::mds
+    self.uglySide.call('ritual_set_5QTime3mds', value)
+
   @overload(int, int, int)
   @overload(int, int, int, int)
   def setHMS(self, h: int, m: int, s: int, ms: int = 0) -> bool:
@@ -482,6 +510,17 @@ class QTime(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTime:
+    """
+    Gives a new QTime made by Qt's copy constructor: a C++ QTime of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QTime(self)
+
+  def __deepcopy__(self, memo: dict) -> QTime:
+    """As '__copy__': C++ copies a QTime whole."""
+    return QTime(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QTime) -> bool:
@@ -751,6 +790,25 @@ class QTime(CuteMixin, metaclass=MetaCute):
     #  QTime::QTime(int h, int m, int s, int ms)
     self._noteCreation(QTime, lambda: Rituals.call(
         'ritual_ZN5QTimeC1Eiiii', h, m, s, ms,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTime) -> None:
+    """
+    Notes what was given, for Qt's 'QTime::QTime(const QTime &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtime.html#QTime
+
+    Parameters
+    ----------
+
+    other : QTime
+      Passed on as a value: Qt reads the C++ QTime, which stays Python's own.
+    """
+    #  QTime::QTime(const QTime &other)
+    self._noteCreation(QTime, lambda: Rituals.call(
+        'ritual_ZN5QTimeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

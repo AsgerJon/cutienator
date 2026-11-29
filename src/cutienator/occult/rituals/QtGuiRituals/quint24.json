@@ -8,6 +8,7 @@
     "ritual_ZN7quint24C1Ev": ["address"],
     "ritual_ZN7quint24C1Ej": ["address", "unsigned int"],
     "ritual_ZNK7quint24cvjEv": ["unsigned int", "address"],
-    "ritual_ZN7quint24D1Ev": ["nothing", "address"]
+    "ritual_ZN7quint24D1Ev": ["nothing", "address"],
+    "ritual_ZN7quint24C1ERKS_": ["address", "address"]
   }
 }

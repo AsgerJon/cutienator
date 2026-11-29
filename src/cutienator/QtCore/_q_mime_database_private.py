@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +35,10 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QMimeDatabasePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'defaultMimeType', 'shouldCheck',
-  'fallbackParent'. It can be made from Python, in 1 way; see '__init__'.
+  'fallbackParent'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QMimeDatabasePrivate that Python can read are
+  attributes, 2 in all: 'm_defaultMimeType', 'm_lastCheck'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,45 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeDatabasePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_defaultMimeType = Field()
+  m_lastCheck = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_defaultMimeType.GET
+  def _getM_defaultMimeType(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeDatabasePrivate::m_defaultMimeType'.
+    """
+    #  reads the data member const QString
+    #      QMimeDatabasePrivate::m_defaultMimeType
+    return self.uglySide.call(
+        'ritual_get_20QMimeDatabasePrivate17m_defaultMimeType',
+    )
+
+  @m_lastCheck.GET
+  def _getM_lastCheck(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QMimeDatabasePrivate::m_lastCheck'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMimeDatabasePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QMimeDatabasePrivate::m_lastCheck
+    address = self.uglySide.call(
+        'ritual_get_20QMimeDatabasePrivate11m_lastCheck',
+    )
+    from . import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
 
   def defaultMimeType(self) -> str:
     """
@@ -143,6 +181,22 @@ class QMimeDatabasePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastCheck.SET
+  def _setM_lastCheck(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QMimeDatabasePrivate::m_lastCheck'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_lastCheck', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QMimeDatabasePrivate::m_lastCheck
+    self.uglySide.call(
+        'ritual_set_20QMimeDatabasePrivate11m_lastCheck',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -29,6 +29,24 @@
     ],
     "ritual_own_ZN10Qt3DExtras18QSpriteGridPrivate15updateTransformEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DExtras18QSpriteGridPrivate12m_numColumns": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras18QSpriteGridPrivate12m_numColumns": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras18QSpriteGridPrivate9m_numRows": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras18QSpriteGridPrivate9m_numRows": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras18QSpriteGridPrivate10m_cellSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras18QSpriteGridPrivate10m_cellSize": [
+      "nothing", "address", "address"
     ]
   }
 }

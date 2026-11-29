@@ -163,3 +163,116 @@ void ritual_ZNK14QQuickPathText10updatePathEv(const QQuickPathText *self) {
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+#include <QtGui/qpainterpath.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QQuickPathText::_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQuickPathText5_text(QQuickPathText *self) {
+  return new QString(self->_text);
+}
+
+//  writes the data member QString QQuickPathText::_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathText5_text(
+    QQuickPathText *self,
+    const QString *value) {
+  self->_text = *value;
+}
+
+//  reads the data member qreal QQuickPathText::_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QQuickPathText2_x(QQuickPathText *self) {
+  return self->_x;
+}
+
+//  writes the data member qreal QQuickPathText::_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathText2_x(QQuickPathText *self, qreal value) {
+  self->_x = value;
+}
+
+//  reads the data member qreal QQuickPathText::_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QQuickPathText2_y(QQuickPathText *self) {
+  return self->_y;
+}
+
+//  writes the data member qreal QQuickPathText::_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathText2_y(QQuickPathText *self, qreal value) {
+  self->_y = value;
+}
+
+//  reads the data member QFont QQuickPathText::_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_14QQuickPathText5_font(QQuickPathText *self) {
+  return &self->_font;
+}
+
+//  writes the data member QFont QQuickPathText::_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathText5_font(
+    QQuickPathText *self,
+    const QFont *value) {
+  self->_font = *value;
+}
+
+//  reads the data member QPainterPath QQuickPathText::_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_14QQuickPathText5_path(QQuickPathText *self) {
+  return &self->_path;
+}
+
+//  writes the data member QPainterPath QQuickPathText::_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathText5_path(
+    QQuickPathText *self,
+    const QPainterPath *value) {
+  self->_path = *value;
+}
+
+//  QList<QQuickPathText *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickPathText *> *ritual_list_make_QQuickPathText_ptr() {
+  return new QList<QQuickPathText *>();
+}
+
+//  void QList<QQuickPathText *>::append(const QQuickPathText * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickPathText_ptr(
+    QList<QQuickPathText *> *self,
+    QQuickPathText *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickPathText *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickPathText_ptr(
+    const QList<QQuickPathText *> *self) {
+  return self->size();
+}
+
+//  const QQuickPathText * &QList<QQuickPathText *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickPathText *ritual_list_at_QQuickPathText_ptr(
+    const QList<QQuickPathText *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickPathText *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickPathText_ptr(QList<QQuickPathText *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

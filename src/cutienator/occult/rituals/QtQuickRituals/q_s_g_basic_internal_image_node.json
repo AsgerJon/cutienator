@@ -82,6 +82,72 @@
     ],
     "ritual_own_ZN25QSGBasicInternalImageNode10preprocessEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode12m_targetRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode12m_targetRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode17m_innerTargetRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode17m_innerTargetRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode17m_innerSourceRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode17m_innerSourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode15m_subSourceRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode15m_subSourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode14m_antialiasing": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode14m_antialiasing": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode20m_mirrorHorizontally": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode20m_mirrorHorizontally": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode18m_mirrorVertically": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode18m_mirrorVertically": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode15m_dirtyGeometry": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode15m_dirtyGeometry": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode16m_dynamicTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode16m_dynamicTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode20m_dynamicTextureSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode20m_dynamicTextureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSGBasicInternalImageNode23m_dynamicTextureSubRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QSGBasicInternalImageNode23m_dynamicTextureSubRect": [
+      "nothing", "address", "address"
     ]
   }
 }

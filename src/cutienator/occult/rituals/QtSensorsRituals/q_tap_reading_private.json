@@ -6,6 +6,15 @@
   ],
   "sigils": {
     "ritual_ZN18QTapReadingPrivateC1Ev": ["address"],
-    "ritual_ZN18QTapReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QTapReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QTapReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_18QTapReadingPrivate12tapDirection": ["int", "address"],
+    "ritual_set_18QTapReadingPrivate12tapDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QTapReadingPrivate9doubleTap": ["bool", "address"],
+    "ritual_set_18QTapReadingPrivate9doubleTap": [
+      "nothing", "address", "bool"
+    ]
   }
 }

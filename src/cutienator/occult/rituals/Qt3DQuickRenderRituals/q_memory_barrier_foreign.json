@@ -11,6 +11,8 @@
     "ritual_ZN21QMemoryBarrierForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QMemoryBarrierForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QMemoryBarrierForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QMemoryBarrierForeignC1Ev": ["address"],
+    "ritual_ZN21QMemoryBarrierForeignC1ERKS_": ["address", "address"]
   }
 }

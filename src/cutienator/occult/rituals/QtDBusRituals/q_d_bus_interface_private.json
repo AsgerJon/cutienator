@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN21QDBusInterfacePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK21QDBusInterfacePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN21QDBusInterfacePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QDBusInterfacePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_21QDBusInterfacePrivate10metaObject": ["address", "address"],
+    "ritual_set_21QDBusInterfacePrivate10metaObject": [
+      "nothing", "address", "address"
+    ]
   }
 }

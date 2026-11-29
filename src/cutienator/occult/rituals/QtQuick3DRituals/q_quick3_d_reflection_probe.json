@@ -128,6 +128,76 @@
     ],
     "ritual_own_ZN23QQuick3DReflectionProbe10itemChangeEN14QQuick3DObject10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe12m_dirtyFlags": ["int", "address"],
+    "ritual_set_23QQuick3DReflectionProbe12m_dirtyFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe9m_quality": ["int", "address"],
+    "ritual_set_23QQuick3DReflectionProbe9m_quality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe12m_clearColor": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe12m_clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe13m_refreshMode": ["int", "address"],
+    "ritual_set_23QQuick3DReflectionProbe13m_refreshMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe20m_parallaxCorrection": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe20m_parallaxCorrection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe9m_boxSize": ["address", "address"],
+    "ritual_set_23QQuick3DReflectionProbe9m_boxSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe13m_timeSlicing": ["int", "address"],
+    "ritual_set_23QQuick3DReflectionProbe13m_timeSlicing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe11m_debugView": ["bool", "address"],
+    "ritual_set_23QQuick3DReflectionProbe11m_debugView": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe19m_debugViewGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe19m_debugViewGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe16m_debugViewModel": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe16m_debugViewModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe19m_debugViewMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe19m_debugViewMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe11m_boxOffset": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe11m_boxOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe11m_sceneView": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DReflectionProbe11m_sceneView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DReflectionProbe9m_texture": ["address", "address"],
+    "ritual_set_23QQuick3DReflectionProbe9m_texture": [
+      "nothing", "address", "address"
     ]
   }
 }

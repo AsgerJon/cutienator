@@ -198,3 +198,40 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DInput_Input_ActionInput__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<int> Qt3DInput::Input::ActionInput::m_buttons
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_9Qt3DInput5Input11ActionInput9m_buttons(
+    Qt3DInput::Input::ActionInput *self) {
+  return &self->m_buttons;
+}
+
+//  writes the data member QList<int>
+//      Qt3DInput::Input::ActionInput::m_buttons
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11ActionInput9m_buttons(
+    Qt3DInput::Input::ActionInput *self,
+    const QList<int> *value) {
+  self->m_buttons = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::ActionInput::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input11ActionInput14m_sourceDevice(
+    Qt3DInput::Input::ActionInput *self) {
+  return &self->m_sourceDevice;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::ActionInput::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input11ActionInput14m_sourceDevice(
+    Qt3DInput::Input::ActionInput *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_sourceDevice = *value;
+}

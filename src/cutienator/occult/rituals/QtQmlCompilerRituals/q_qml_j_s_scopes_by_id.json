@@ -57,6 +57,32 @@
     ],
     "ritual_drop_QQmlJSScopesById__std_multimap_QQmlJSScope_ConstPtr_QQmlJSScopesById_IdWithScope": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QQmlJSScopesByIdC1Ev": ["address"],
+    "ritual_ZN16QQmlJSScopesByIdC1ERKS_": ["address", "address"],
+    "ritual_get_16QQmlJSScopesById20m_componentsAreBound": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlJSScopesById20m_componentsAreBound": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSScopesById23m_signaturesAreEnforced": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlJSScopesById23m_signaturesAreEnforced": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSScopesById26m_valueTypesAreAddressable": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlJSScopesById26m_valueTypesAreAddressable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQmlJSScopesById25m_valueTypesAreAssertable": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQmlJSScopesById25m_valueTypesAreAssertable": [
+      "nothing", "address", "bool"
     ]
   }
 }

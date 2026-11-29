@@ -14,6 +14,70 @@
     "ritual_ZN27QQuickSpriteSequencePrivateC1Ev": ["address"],
     "ritual_take_QQuickSpriteSequencePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate9m_sprites": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate9m_sprites": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate14m_spriteEngine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate14m_spriteEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate11m_timestamp": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate11m_timestamp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate10m_curFrame": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate10m_curFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate13m_pleaseReset": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate13m_pleaseReset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate9m_running": ["bool", "address"],
+    "ritual_set_27QQuickSpriteSequencePrivate9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate13m_interpolate": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate13m_interpolate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate11m_goalState": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate11m_goalState": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate10m_curState": [
+      "text", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate10m_curState": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate13m_curStateIdx": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate13m_curStateIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickSpriteSequencePrivate11m_sheetSize": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickSpriteSequencePrivate11m_sheetSize": [
+      "nothing", "address", "address"
     ]
   }
 }

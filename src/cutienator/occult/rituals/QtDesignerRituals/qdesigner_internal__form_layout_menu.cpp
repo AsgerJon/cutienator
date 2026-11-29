@@ -78,3 +78,58 @@ void ritual_ZN18qdesigner_internal14FormLayoutMenu10slotAddRowEv(
     qdesigner_internal::FormLayoutMenu *self) {
   self->slotAddRow();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAction *
+//      qdesigner_internal::FormLayoutMenu::m_separator1
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal14FormLayoutMenu12m_separator1(
+    qdesigner_internal::FormLayoutMenu *self) {
+  return self->m_separator1;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::FormLayoutMenu::m_separator1
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator1(
+    qdesigner_internal::FormLayoutMenu *self,
+    QAction *value) {
+  self->m_separator1 = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::FormLayoutMenu::m_populateFormAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal14FormLayoutMenu20m_populateFormAction(
+    qdesigner_internal::FormLayoutMenu *self) {
+  return self->m_populateFormAction;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::FormLayoutMenu::m_populateFormAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14FormLayoutMenu20m_populateFormAction(
+    qdesigner_internal::FormLayoutMenu *self,
+    QAction *value) {
+  self->m_populateFormAction = value;
+}
+
+//  reads the data member QAction *
+//      qdesigner_internal::FormLayoutMenu::m_separator2
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18qdesigner_internal14FormLayoutMenu12m_separator2(
+    qdesigner_internal::FormLayoutMenu *self) {
+  return self->m_separator2;
+}
+
+//  writes the data member QAction *
+//      qdesigner_internal::FormLayoutMenu::m_separator2
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator2(
+    qdesigner_internal::FormLayoutMenu *self,
+    QAction *value) {
+  self->m_separator2 = value;
+}

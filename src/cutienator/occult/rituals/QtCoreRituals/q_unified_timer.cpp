@@ -441,3 +441,274 @@ void ritual_own_ZN13QUnifiedTimer10timerEventEP11QTimerEvent(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QAnimationDriver * QUnifiedTimer::driver
+extern "C" Q_DECL_EXPORT
+QAnimationDriver *ritual_get_13QUnifiedTimer6driver(QUnifiedTimer *self) {
+  return self->driver;
+}
+
+//  writes the data member QAnimationDriver * QUnifiedTimer::driver
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer6driver(
+    QUnifiedTimer *self,
+    QAnimationDriver *value) {
+  self->driver = value;
+}
+
+//  reads the data member QElapsedTimer QUnifiedTimer::time
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_13QUnifiedTimer4time(QUnifiedTimer *self) {
+  return &self->time;
+}
+
+//  writes the data member QElapsedTimer QUnifiedTimer::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer4time(
+    QUnifiedTimer *self,
+    const QElapsedTimer *value) {
+  self->time = *value;
+}
+
+//  reads the data member qint64 QUnifiedTimer::lastTick
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13QUnifiedTimer8lastTick(QUnifiedTimer *self) {
+  return self->lastTick;
+}
+
+//  writes the data member qint64 QUnifiedTimer::lastTick
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer8lastTick(QUnifiedTimer *self, qint64 value) {
+  self->lastTick = value;
+}
+
+//  reads the data member int QUnifiedTimer::timingInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QUnifiedTimer14timingInterval(QUnifiedTimer *self) {
+  return self->timingInterval;
+}
+
+//  writes the data member int QUnifiedTimer::timingInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer14timingInterval(
+    QUnifiedTimer *self,
+    int value) {
+  self->timingInterval = value;
+}
+
+//  reads the data member int QUnifiedTimer::currentAnimationIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QUnifiedTimer19currentAnimationIdx(QUnifiedTimer *self) {
+  return self->currentAnimationIdx;
+}
+
+//  writes the data member int QUnifiedTimer::currentAnimationIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer19currentAnimationIdx(
+    QUnifiedTimer *self,
+    int value) {
+  self->currentAnimationIdx = value;
+}
+
+//  reads the data member bool QUnifiedTimer::insideTick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QUnifiedTimer10insideTick(QUnifiedTimer *self) {
+  return self->insideTick;
+}
+
+//  writes the data member bool QUnifiedTimer::insideTick
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer10insideTick(
+    QUnifiedTimer *self,
+    bool value) {
+  self->insideTick = value;
+}
+
+//  reads the data member bool QUnifiedTimer::insideRestart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QUnifiedTimer13insideRestart(QUnifiedTimer *self) {
+  return self->insideRestart;
+}
+
+//  writes the data member bool QUnifiedTimer::insideRestart
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer13insideRestart(
+    QUnifiedTimer *self,
+    bool value) {
+  self->insideRestart = value;
+}
+
+//  reads the data member bool QUnifiedTimer::consistentTiming
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QUnifiedTimer16consistentTiming(QUnifiedTimer *self) {
+  return self->consistentTiming;
+}
+
+//  writes the data member bool QUnifiedTimer::consistentTiming
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer16consistentTiming(
+    QUnifiedTimer *self,
+    bool value) {
+  self->consistentTiming = value;
+}
+
+//  reads the data member bool QUnifiedTimer::startTimersPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QUnifiedTimer18startTimersPending(QUnifiedTimer *self) {
+  return self->startTimersPending;
+}
+
+//  writes the data member bool QUnifiedTimer::startTimersPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer18startTimersPending(
+    QUnifiedTimer *self,
+    bool value) {
+  self->startTimersPending = value;
+}
+
+//  reads the data member bool QUnifiedTimer::stopTimerPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QUnifiedTimer16stopTimerPending(QUnifiedTimer *self) {
+  return self->stopTimerPending;
+}
+
+//  writes the data member bool QUnifiedTimer::stopTimerPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer16stopTimerPending(
+    QUnifiedTimer *self,
+    bool value) {
+  self->stopTimerPending = value;
+}
+
+//  reads the data member bool QUnifiedTimer::allowNegativeDelta
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QUnifiedTimer18allowNegativeDelta(QUnifiedTimer *self) {
+  return self->allowNegativeDelta;
+}
+
+//  writes the data member bool QUnifiedTimer::allowNegativeDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer18allowNegativeDelta(
+    QUnifiedTimer *self,
+    bool value) {
+  self->allowNegativeDelta = value;
+}
+
+//  reads the data member qreal QUnifiedTimer::speedModifier
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QUnifiedTimer13speedModifier(QUnifiedTimer *self) {
+  return self->speedModifier;
+}
+
+//  writes the data member qreal QUnifiedTimer::speedModifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer13speedModifier(
+    QUnifiedTimer *self,
+    qreal value) {
+  self->speedModifier = value;
+}
+
+//  reads the data member QList<QAbstractAnimationTimer *>
+//      QUnifiedTimer::animationTimers
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationTimer *> *ritual_get_13QUnifiedTimer15animationTimers(
+    QUnifiedTimer *self) {
+  return &self->animationTimers;
+}
+
+//  writes the data member QList<QAbstractAnimationTimer *>
+//      QUnifiedTimer::animationTimers
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer15animationTimers(
+    QUnifiedTimer *self,
+    const QList<QAbstractAnimationTimer *> *value) {
+  self->animationTimers = *value;
+}
+
+//  reads the data member QList<QAbstractAnimationTimer *>
+//      QUnifiedTimer::animationTimersToStart
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationTimer *> *ritual_get_13QUnifiedTimer22animationTimersToStart(
+    QUnifiedTimer *self) {
+  return &self->animationTimersToStart;
+}
+
+//  writes the data member QList<QAbstractAnimationTimer *>
+//      QUnifiedTimer::animationTimersToStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer22animationTimersToStart(
+    QUnifiedTimer *self,
+    const QList<QAbstractAnimationTimer *> *value) {
+  self->animationTimersToStart = *value;
+}
+
+//  reads the data member QList<QAbstractAnimationTimer *>
+//      QUnifiedTimer::pausedAnimationTimers
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationTimer *> *ritual_get_13QUnifiedTimer21pausedAnimationTimers(
+    QUnifiedTimer *self) {
+  return &self->pausedAnimationTimers;
+}
+
+//  writes the data member QList<QAbstractAnimationTimer *>
+//      QUnifiedTimer::pausedAnimationTimers
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer21pausedAnimationTimers(
+    QUnifiedTimer *self,
+    const QList<QAbstractAnimationTimer *> *value) {
+  self->pausedAnimationTimers = *value;
+}
+
+//  reads the data member void (*)(qint64) QUnifiedTimer::profilerCallback
+extern "C" Q_DECL_EXPORT
+void *ritual_get_13QUnifiedTimer16profilerCallback(QUnifiedTimer *self) {
+  return reinterpret_cast<void *>(self->profilerCallback);
+}
+
+//  writes the data member void (*)(qint64) QUnifiedTimer::profilerCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer16profilerCallback(
+    QUnifiedTimer *self,
+    void *value) {
+  self->profilerCallback = reinterpret_cast<void (*)(qint64)>(value);
+}
+
+//  reads the data member qint64 QUnifiedTimer::driverStartTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13QUnifiedTimer15driverStartTime(QUnifiedTimer *self) {
+  return self->driverStartTime;
+}
+
+//  writes the data member qint64 QUnifiedTimer::driverStartTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer15driverStartTime(
+    QUnifiedTimer *self,
+    qint64 value) {
+  self->driverStartTime = value;
+}
+
+//  reads the data member qint64 QUnifiedTimer::temporalDrift
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_13QUnifiedTimer13temporalDrift(QUnifiedTimer *self) {
+  return self->temporalDrift;
+}
+
+//  writes the data member qint64 QUnifiedTimer::temporalDrift
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QUnifiedTimer13temporalDrift(
+    QUnifiedTimer *self,
+    qint64 value) {
+  self->temporalDrift = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

@@ -13,3 +13,38 @@ void ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedD1Ev(
     QV4::Moth::Instr::instr_JumpNotUndefined *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_JumpNotUndefined::instr_JumpNotUndefined()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_JumpNotUndefined *ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1Ev() {
+  return new QV4::Moth::Instr::instr_JumpNotUndefined();
+}
+
+//  QV4::Moth::Instr::instr_JumpNotUndefined::instr_JumpNotUndefined(const
+//      QV4::Moth::Instr::instr_JumpNotUndefined &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_JumpNotUndefined *ritual_ZN3QV44Moth5Instr22instr_JumpNotUndefinedC1ERKS2_(
+    const QV4::Moth::Instr::instr_JumpNotUndefined *other) {
+  return new QV4::Moth::Instr::instr_JumpNotUndefined(*other);
+}
+
+//  reads the data member int
+//      QV4::Moth::Instr::instr_JumpNotUndefined::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr22instr_JumpNotUndefined6offset(
+    QV4::Moth::Instr::instr_JumpNotUndefined *self) {
+  return self->offset;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_JumpNotUndefined::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr22instr_JumpNotUndefined6offset(
+    QV4::Moth::Instr::instr_JumpNotUndefined *self,
+    int value) {
+  self->offset = value;
+}

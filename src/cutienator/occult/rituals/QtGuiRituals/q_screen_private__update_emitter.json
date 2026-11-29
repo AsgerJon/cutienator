@@ -9,6 +9,12 @@
       "address", "address"
     ],
     "ritual_ZN14QScreenPrivate13UpdateEmitterD1Ev": ["nothing", "address"],
-    "ritual_ZN14QScreenPrivate13UpdateEmitterC1EOS0_": ["address", "address"]
+    "ritual_ZN14QScreenPrivate13UpdateEmitterC1EOS0_": ["address", "address"],
+    "ritual_get_14QScreenPrivate13UpdateEmitter12initialState": [
+      "address", "address"
+    ],
+    "ritual_set_14QScreenPrivate13UpdateEmitter12initialState": [
+      "nothing", "address", "address"
+    ]
   }
 }

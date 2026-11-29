@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -40,7 +41,7 @@ class QSSGShaderKeyAlphaMode(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGShaderKeyAlphaMode yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +120,18 @@ class QSSGShaderKeyAlphaMode(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyAlphaMode:
+    """
+    Gives a new QSSGShaderKeyAlphaMode made by Qt's copy constructor: a C++
+    QSSGShaderKeyAlphaMode of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGShaderKeyAlphaMode(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyAlphaMode:
+    """As '__copy__': C++ copies a QSSGShaderKeyAlphaMode whole."""
+    return QSSGShaderKeyAlphaMode(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +156,29 @@ class QSSGShaderKeyAlphaMode(CuteMixin, metaclass=MetaCute):
     #  QSSGShaderKeyAlphaMode::QSSGShaderKeyAlphaMode(const char *inName)
     self._noteCreation(QSSGShaderKeyAlphaMode, lambda: Rituals.call(
         'ritual_ZN22QSSGShaderKeyAlphaModeC1EPKc', self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyAlphaMode) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyAlphaMode::QSSGShaderKeyAlphaMode(const
+    QSSGShaderKeyAlphaMode &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeyalphamode.html#QSSGShaderKeyAlphaMode
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyAlphaMode
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyAlphaMode, which
+      stays Python's own.
+    """
+    #  QSSGShaderKeyAlphaMode::QSSGShaderKeyAlphaMode(const
+    #      QSSGShaderKeyAlphaMode &other)
+    self._noteCreation(QSSGShaderKeyAlphaMode, lambda: Rituals.call(
+        'ritual_ZN22QSSGShaderKeyAlphaModeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

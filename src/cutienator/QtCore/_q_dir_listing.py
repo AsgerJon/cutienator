@@ -50,6 +50,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     has no way to take yet.
   - Qt's 'const_iterator QDirListing::constBegin() const': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member QDirListingPrivate * QDirListing::d': gives
+    'QDirListingPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -122,9 +124,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     'isDir', 'isFile', 'isSymLink', 'exists', 'isHidden', 'isReadable',
     'isWritable', 'isExecutable', 'fileInfo', 'canonicalFilePath',
     'absoluteFilePath', 'absolutePath', 'size', 'birthTime',
-    'metadataChangeTime', 'lastModified', 'lastRead', 'fileTime'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    'metadataChangeTime', 'lastModified', 'lastRead', 'fileTime'. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -132,6 +133,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDirListing::DirEntry::~DirEntry()': the destructor: Python
       removes its C++ QDirListing::DirEntry by it, and has no other use for
       it.
+    - Qt's 'reads the data member QDirListingPrivate *
+      QDirListing::DirEntry::dirListPtr': gives 'QDirListingPrivate', which
+      has no cute class yet.
 
     What to expect
     --------------
@@ -651,9 +655,56 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DirEntry:
+      """
+      Gives a new QDirListing::DirEntry made by Qt's copy constructor: a C++
+      QDirListing::DirEntry of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QDirListing.DirEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> DirEntry:
+      """As '__copy__': C++ copies a QDirListing::DirEntry whole."""
+      return QDirListing.DirEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QDirListing::DirEntry::DirEntry()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdirlisting-direntry.html#DirEntry
+      """
+      #  QDirListing::DirEntry::DirEntry()
+      self._noteCreation(QDirListing.DirEntry, lambda: Rituals.call(
+          'ritual_ZN11QDirListing8DirEntryC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDirListing.DirEntry) -> None:
+      """
+      Notes what was given, for Qt's 'QDirListing::DirEntry::DirEntry(const
+      QDirListing::DirEntry &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdirlisting-direntry.html#DirEntry
+
+      Parameters
+      ----------
+
+      other : QDirListing.DirEntry
+        Passed on as a value: Qt reads the C++ QDirListing::DirEntry, which
+        stays Python's own.
+      """
+      #  QDirListing::DirEntry::DirEntry(const QDirListing::DirEntry &other)
+      self._noteCreation(QDirListing.DirEntry, lambda: Rituals.call(
+          'ritual_ZN11QDirListing8DirEntryC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -711,6 +762,10 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
       operator between other classes, written inside this one.
     - Qt's 'bool operator!=(sentinel a0, const const_iterator &rhs)': an
       operator between other classes, written inside this one.
+    - Qt's 'reads the data member DirEntry
+      QDirListing::const_iterator::dirEntry': names 'QDirListing::DirEntry',
+      which stands beside this class inside 'QDirListing' and cannot be named
+      from here.
 
     What has no ritual
     ------------------
@@ -831,9 +886,8 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDirListing::sentinel that has a ritual and that
-    Python can call so far, 2 names in all: '__eq__', '__ne__'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -896,6 +950,18 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> sentinel:
+      """
+      Gives a new QDirListing::sentinel made by Qt's copy constructor: a C++
+      QDirListing::sentinel of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QDirListing.sentinel(self)
+
+    def __deepcopy__(self, memo: dict) -> sentinel:
+      """As '__copy__': C++ copies a QDirListing::sentinel whole."""
+      return QDirListing.sentinel(self)
 
     @overload(THIS)
     def __eq__(self, a1: QDirListing.sentinel) -> bool:
@@ -960,6 +1026,41 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QDirListing::sentinel::sentinel()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdirlisting-sentinel.html#sentinel
+      """
+      #  QDirListing::sentinel::sentinel()
+      self._noteCreation(QDirListing.sentinel, lambda: Rituals.call(
+          'ritual_ZN11QDirListing8sentinelC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDirListing.sentinel) -> None:
+      """
+      Notes what was given, for Qt's 'QDirListing::sentinel::sentinel(const
+      QDirListing::sentinel &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdirlisting-sentinel.html#sentinel
+
+      Parameters
+      ----------
+
+      other : QDirListing.sentinel
+        Passed on as a value: Qt reads the C++ QDirListing::sentinel, which
+        stays Python's own.
+      """
+      #  QDirListing::sentinel::sentinel(const QDirListing::sentinel &other)
+      self._noteCreation(QDirListing.sentinel, lambda: Rituals.call(
+          'ritual_ZN11QDirListing8sentinelC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

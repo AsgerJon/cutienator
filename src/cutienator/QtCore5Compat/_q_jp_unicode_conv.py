@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -43,7 +46,9 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
   'unicodeToJisx0201', 'unicodeToJisx0201Latin', 'unicodeToJisx0201Kana',
   'unicodeToJisx0208', 'unicodeToJisx0212', 'sjisToUnicode', 'unicodeToSjis',
   'sjisibmvdcToUnicode', 'unicodeToSjisibmvdc', 'cp932ToUnicode',
-  'unicodeToCp932'. It can be made from Python, in 1 way; see '__init__'.
+  'unicodeToCp932'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QJpUnicodeConv that Python can read are
+  attributes, 1 in all: 'rule'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -208,12 +213,26 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJpUnicodeConv, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  rule = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rule.GET
+  def _getRule(self) -> int:
+    """
+    Reads Qt's data member 'int QJpUnicodeConv::rule'.
+    """
+    #  reads the data member int QJpUnicodeConv::rule
+    return self.uglySide.call('ritual_get_14QJpUnicodeConv4rule')
 
   @overload(int, int)
   def asciiToUnicode(self, h: int, l: int) -> int:
@@ -893,6 +912,17 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rule.SET
+  def _setRule(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QJpUnicodeConv::rule'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rule', value, int)
+    #  writes the data member int QJpUnicodeConv::rule
+    self.uglySide.call('ritual_set_14QJpUnicodeConv4rule', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -900,6 +930,18 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QJpUnicodeConv:
+    """
+    Gives a new QJpUnicodeConv made by Qt's copy constructor: a C++
+    QJpUnicodeConv of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QJpUnicodeConv(self)
+
+  def __deepcopy__(self, memo: dict) -> QJpUnicodeConv:
+    """As '__copy__': C++ copies a QJpUnicodeConv whole."""
+    return QJpUnicodeConv(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -922,6 +964,26 @@ class QJpUnicodeConv(CuteMixin, metaclass=MetaCute):
     #  QJpUnicodeConv::QJpUnicodeConv(int r)
     self._noteCreation(QJpUnicodeConv, lambda: Rituals.call(
         'ritual_ZN14QJpUnicodeConvC1Ei', r,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QJpUnicodeConv) -> None:
+    """
+    Notes what was given, for Qt's 'QJpUnicodeConv::QJpUnicodeConv(const
+    QJpUnicodeConv &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjpunicodeconv.html#QJpUnicodeConv
+
+    Parameters
+    ----------
+
+    other : QJpUnicodeConv
+      Passed on as a value: Qt reads the C++ QJpUnicodeConv, which stays
+      Python's own.
+    """
+    #  QJpUnicodeConv::QJpUnicodeConv(const QJpUnicodeConv &other)
+    self._noteCreation(QJpUnicodeConv, lambda: Rituals.call(
+        'ritual_ZN14QJpUnicodeConvC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

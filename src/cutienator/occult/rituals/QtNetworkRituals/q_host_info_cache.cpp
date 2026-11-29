@@ -151,3 +151,15 @@ void ritual_ZN14QHostInfoCache10setEnabledEb(QHostInfoCache *self, bool e) {
   self->setEnabled(e);
 }
 #endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+//  reads the data member const int QHostInfoCache::max_age
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QHostInfoCache7max_age(QHostInfoCache *self) {
+  return self->max_age;
+}
+#endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)

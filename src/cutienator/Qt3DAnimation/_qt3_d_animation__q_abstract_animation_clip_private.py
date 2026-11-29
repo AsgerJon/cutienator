@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class QAbstractAnimationClipPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DAnimation::QAbstractAnimationClipPrivate that
   has a ritual and that Python can call so far, 2 names in all: 'q_func',
-  'setDuration'. It can be made from Python, in 1 way; see '__init__'.
+  'setDuration'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's Qt3DAnimation::QAbstractAnimationClipPrivate that
+  Python can read are attributes, 1 in all: 'm_duration'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,13 @@ class QAbstractAnimationClipPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAbstractAnimationClipPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_duration = Field()
 
   #  Virtual Variables
 
@@ -94,9 +106,39 @@ class QAbstractAnimationClipPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_duration.GET
+  def _getM_duration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAbstractAnimationClipPrivate::m_duration'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAbstractAnimationClipPrivate::m_duration
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation29QAbstractAnimationClipPrivate10m_durat'
+        'ion',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_duration.SET
+  def _setM_duration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAbstractAnimationClipPrivate::m_duration'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_duration', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAbstractAnimationClipPrivate::m_duration
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation29QAbstractAnimationClipPrivate10m_durat'
+        'ion',
+        value,
+    )
 
   @overload(float)
   def setDuration(self, duration: float) -> None:

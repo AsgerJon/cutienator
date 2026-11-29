@@ -16,9 +16,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlTypeLoaderNetworkAccessManagerData(CuteMixin, metaclass=MetaCute):
@@ -31,7 +40,9 @@ class QQmlTypeLoaderNetworkAccessManagerData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlTypeLoaderNetworkAccessManagerData yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlTypeLoaderNetworkAccessManagerData that Python can read are attributes,
+  1 in all: 'networkAccessManagerFactory'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -68,6 +79,13 @@ class QQmlTypeLoaderNetworkAccessManagerData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderNetworkAccessManagerData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  networkAccessManagerFactory = Field()
 
   #  Virtual Variables
 
@@ -75,9 +93,50 @@ class QQmlTypeLoaderNetworkAccessManagerData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @networkAccessManagerFactory.GET
+  def _getNetworkAccessManagerFactory(
+      self,
+  ) -> Optional[QQmlNetworkAccessManagerFactory]:
+    """
+    Reads Qt's data member 'QQmlNetworkAccessManagerFactory *
+    QQmlTypeLoaderNetworkAccessManagerData::networkAccessManagerFactory'.
+    """
+    #  reads the data member QQmlNetworkAccessManagerFactory *
+    #      QQmlTypeLoaderNetworkAccessManagerData::
+    #      networkAccessManagerFactory
+    address = self.uglySide.call(
+        'ritual_get_38QQmlTypeLoaderNetworkAccessManagerData27networkAccess'
+        'ManagerFactory',
+    )
+    from . import QQmlNetworkAccessManagerFactory
+    return QQmlNetworkAccessManagerFactory._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @networkAccessManagerFactory.SET
+  def _setNetworkAccessManagerFactory(
+      self,
+      value: QQmlNetworkAccessManagerFactory,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlNetworkAccessManagerFactory *
+    QQmlTypeLoaderNetworkAccessManagerData::networkAccessManagerFactory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlNetworkAccessManagerFactory
+    if not isinstance(value, (QQmlNetworkAccessManagerFactory, NoneType)):
+      raise TypeException(
+          'networkAccessManagerFactory', value, QQmlNetworkAccessManagerFactory, NoneType)
+    #  writes the data member QQmlNetworkAccessManagerFactory *
+    #      QQmlTypeLoaderNetworkAccessManagerData::
+    #      networkAccessManagerFactory
+    self.uglySide.call(
+        'ritual_set_38QQmlTypeLoaderNetworkAccessManagerData27networkAccess'
+        'ManagerFactory',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

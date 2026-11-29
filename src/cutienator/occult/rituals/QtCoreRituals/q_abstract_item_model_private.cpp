@@ -370,3 +370,28 @@ void ritual_own_ZNK25QAbstractItemModelPrivate24executePendingOperationsEv(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  reads the data member bool QAbstractItemModelPrivate::resetting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractItemModelPrivate9resetting(
+    QAbstractItemModelPrivate *self) {
+  return self->resetting;
+}
+
+//  writes the data member bool QAbstractItemModelPrivate::resetting
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractItemModelPrivate9resetting(
+    QAbstractItemModelPrivate *self,
+    bool value) {
+  self->resetting = value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

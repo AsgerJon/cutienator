@@ -173,6 +173,18 @@ class QOpcUaX509ExtensionKeyUsage(QOpcUaX509Extension):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaX509ExtensionKeyUsage:
+    """
+    Gives a new QOpcUaX509ExtensionKeyUsage made by Qt's copy constructor: a
+    C++ QOpcUaX509ExtensionKeyUsage of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaX509ExtensionKeyUsage(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaX509ExtensionKeyUsage:
+    """As '__copy__': C++ copies a QOpcUaX509ExtensionKeyUsage whole."""
+    return QOpcUaX509ExtensionKeyUsage(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaX509ExtensionKeyUsage) -> bool:
     """

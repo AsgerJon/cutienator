@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN3QV44Heap22IndexedBuiltinFunction4initEPNS_15ExecutionEngineExPFyPKNS_14FunctionObjectEPKNS_5ValueES9_iE": [
       "nothing", "address", "address", "long long", "address"
+    ],
+    "ritual_get_3QV44Heap22IndexedBuiltinFunction5index": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV44Heap22IndexedBuiltinFunction5index": [
+      "nothing", "address", "long long"
     ]
   }
 }

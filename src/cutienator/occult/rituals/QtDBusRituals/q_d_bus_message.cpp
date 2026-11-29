@@ -301,3 +301,25 @@ QDBusMessage *ritual_ZN12QDBusMessageC1ER19QDBusMessagePrivate(
 }
 
 #endif  // !defined(QT_NO_DBUS) && !defined(QT_BOOTSTRAPPED)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS) && !defined(QT_BOOTSTRAPPED)
+
+//  reads the data member QDBusMessagePrivate * QDBusMessage::d_ptr
+extern "C" Q_DECL_EXPORT
+QDBusMessagePrivate *ritual_get_12QDBusMessage5d_ptr(QDBusMessage *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QDBusMessagePrivate * QDBusMessage::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusMessage5d_ptr(
+    QDBusMessage *self,
+    QDBusMessagePrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // !defined(QT_NO_DBUS) && !defined(QT_BOOTSTRAPPED)

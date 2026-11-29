@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class UpdateLevelOfDetailJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DRender::Render::UpdateLevelOfDetailJob that has
   a ritual and that Python can call so far, 6 names in all: 'setManagers',
   'setFrameGraphRoot', 'setRoot', 'run', 'managers', 'root'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::UpdateLevelOfDetailJob that Python can read are
+  attributes, 4 in all: 'm_manager', 'm_frameGraphRoot', 'm_root',
+  'm_filterValue'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +102,77 @@ class UpdateLevelOfDetailJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::UpdateLevelOfDetailJob,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
+  m_frameGraphRoot = Field()
+  m_root = Field()
+  m_filterValue = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob9m_manager',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_frameGraphRoot.GET
+  def _getM_frameGraphRoot(
+      self,
+  ) -> Optional[Qt3DRender.Render.FrameGraphNode]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::FrameGraphNode *
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_frameGraphRoot'.
+    """
+    #  reads the data member FrameGraphNode *
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_frameGraphRoot
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob16m_frameGra'
+        'phRoot',
+    )
+    return Qt3DRender.Render.FrameGraphNode._cuteAt(address)
+
+  @m_root.GET
+  def _getM_root(self) -> Optional[Qt3DRender.Render.Entity]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_root'.
+    """
+    #  reads the data member Entity *
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_root
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob6m_root',
+    )
+    return Qt3DRender.Render.Entity._cuteAt(address)
+
+  @m_filterValue.GET
+  def _getM_filterValue(self) -> float:
+    """
+    Reads Qt's data member 'double
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_filterValue'.
+    """
+    #  reads the data member double
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_filterValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render22UpdateLevelOfDetailJob13m_filterVa'
+        'lue',
+    )
 
   def managers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
     """
@@ -150,6 +220,78 @@ class UpdateLevelOfDetailJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_manager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob9m_manager',
+        self._addressOf(value),
+    )
+
+  @m_frameGraphRoot.SET
+  def _setM_frameGraphRoot(
+      self,
+      value: Qt3DRender.Render.FrameGraphNode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::FrameGraphNode *
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_frameGraphRoot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.FrameGraphNode, NoneType)):
+      raise TypeException(
+          'm_frameGraphRoot', value, Qt3DRender.Render.FrameGraphNode, NoneType)
+    #  writes the data member FrameGraphNode *
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_frameGraphRoot
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob16m_frameGra'
+        'phRoot',
+        self._addressOf(value),
+    )
+
+  @m_root.SET
+  def _setM_root(self, value: Qt3DRender.Render.Entity) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_root'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Entity, NoneType)):
+      raise TypeException(
+          'm_root', value, Qt3DRender.Render.Entity, NoneType)
+    #  writes the data member Entity *
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_root
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob6m_root',
+        self._addressOf(value),
+    )
+
+  @m_filterValue.SET
+  def _setM_filterValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    Qt3DRender::Render::UpdateLevelOfDetailJob::m_filterValue'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_filterValue', value, int, float)
+    #  writes the data member double
+    #      Qt3DRender::Render::UpdateLevelOfDetailJob::m_filterValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render22UpdateLevelOfDetailJob13m_filterVa'
+        'lue',
+        value,
+    )
 
   @overload(WAIT['Qt3DRender.Render.NodeManagers'])
   @overload(NoneType)

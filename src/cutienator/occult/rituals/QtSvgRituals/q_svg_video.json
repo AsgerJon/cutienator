@@ -11,6 +11,7 @@
     ],
     "ritual_ZNK9QSvgVideo4typeEv": ["int", "address"],
     "ritual_take_QSvgVideo": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK9QSvgVideo4typeEv": ["int", "address"]
+    "ritual_own_ZNK9QSvgVideo4typeEv": ["int", "address"],
+    "ritual_ZN9QSvgVideoC1Ev": ["address"]
   }
 }

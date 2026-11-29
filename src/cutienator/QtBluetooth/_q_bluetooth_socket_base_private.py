@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QIODeviceBase, QObject
-from . import QBluetoothServiceInfo, QBluetoothSocket
+from . import QBluetooth, QBluetoothServiceInfo, QBluetoothSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -56,7 +58,11 @@ class QBluetoothSocketBasePrivate(QObject):
   'canReadLine', 'bytesToWrite', 'setSocketDescriptor',
   'connectToServiceHelper', 'connectToService', 'q_func'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QBluetoothSocketBasePrivate that Python can
+  read are attributes, 13 in all: 'socket', 'socketType', 'state',
+  'socketError', 'readNotifier', 'connectWriteNotifier', 'connecting',
+  'discoveryAgent', 'openMode', 'secFlags', 'errorString', 'q_ptr',
+  'lowEnergySocketType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +74,8 @@ class QBluetoothSocketBasePrivate(QObject):
   - Qt's 'QBluetoothSocketBasePrivate::~QBluetoothSocketBasePrivate()': the
     destructor: Python never removes a C++ QBluetoothSocketBasePrivate.
   - Qt's 'qint64 QBluetoothSocketBasePrivate::readData(char *data, qint64
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'const QBluetoothSocket *QBluetoothSocketBasePrivate::q_func()
     const': takes in Python what 'QBluetoothSocket
     *QBluetoothSocketBasePrivate::q_func()' takes.
@@ -254,12 +261,188 @@ class QBluetoothSocketBasePrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothSocketBasePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  socket = Field()
+  socketType = Field()
+  state = Field()
+  socketError = Field()
+  readNotifier = Field()
+  connectWriteNotifier = Field()
+  connecting = Field()
+  discoveryAgent = Field()
+  openMode = Field()
+  secFlags = Field()
+  errorString = Field()
+  q_ptr = Field()
+  lowEnergySocketType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @socket.GET
+  def _getSocket(self) -> int:
+    """
+    Reads Qt's data member 'int QBluetoothSocketBasePrivate::socket'.
+    """
+    #  reads the data member int QBluetoothSocketBasePrivate::socket
+    return self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate6socket',
+    )
+
+  @socketType.GET
+  def _getSocketType(self) -> QBluetoothServiceInfo.Protocol:
+    """
+    Reads Qt's data member 'QBluetoothServiceInfo::Protocol
+    QBluetoothSocketBasePrivate::socketType'.
+    """
+    #  reads the data member QBluetoothServiceInfo::Protocol
+    #      QBluetoothSocketBasePrivate::socketType
+    return QBluetoothServiceInfo.Protocol(self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate10socketType',
+    ))
+
+  @state.GET
+  def _getState(self) -> QBluetoothSocket.SocketState:
+    """
+    Reads Qt's data member 'QBluetoothSocket::SocketState
+    QBluetoothSocketBasePrivate::state'.
+    """
+    #  reads the data member QBluetoothSocket::SocketState
+    #      QBluetoothSocketBasePrivate::state
+    return QBluetoothSocket.SocketState(self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate5state',
+    ))
+
+  @socketError.GET
+  def _getSocketError(self) -> QBluetoothSocket.SocketError:
+    """
+    Reads Qt's data member 'QBluetoothSocket::SocketError
+    QBluetoothSocketBasePrivate::socketError'.
+    """
+    #  reads the data member QBluetoothSocket::SocketError
+    #      QBluetoothSocketBasePrivate::socketError
+    return QBluetoothSocket.SocketError(self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate11socketError',
+    ))
+
+  @readNotifier.GET
+  def _getReadNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QBluetoothSocketBasePrivate::readNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QBluetoothSocketBasePrivate::readNotifier
+    address = self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate12readNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @connectWriteNotifier.GET
+  def _getConnectWriteNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QBluetoothSocketBasePrivate::connectWriteNotifier'.
+    """
+    #  reads the data member QSocketNotifier *
+    #      QBluetoothSocketBasePrivate::connectWriteNotifier
+    address = self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate20connectWriteNotifier',
+    )
+    from ..QtCore import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @connecting.GET
+  def _getConnecting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBluetoothSocketBasePrivate::connecting'.
+    """
+    #  reads the data member bool QBluetoothSocketBasePrivate::connecting
+    return self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate10connecting',
+    )
+
+  @discoveryAgent.GET
+  def _getDiscoveryAgent(self) -> Optional[QBluetoothServiceDiscoveryAgent]:
+    """
+    Reads Qt's data member 'QBluetoothServiceDiscoveryAgent *
+    QBluetoothSocketBasePrivate::discoveryAgent'.
+    """
+    #  reads the data member QBluetoothServiceDiscoveryAgent *
+    #      QBluetoothSocketBasePrivate::discoveryAgent
+    address = self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate14discoveryAgent',
+    )
+    from . import QBluetoothServiceDiscoveryAgent
+    return QBluetoothServiceDiscoveryAgent._cuteAt(address)
+
+  @openMode.GET
+  def _getOpenMode(self) -> QIODeviceBase.OpenMode:
+    """
+    Reads Qt's data member 'QBluetoothSocket::OpenMode
+    QBluetoothSocketBasePrivate::openMode'.
+    """
+    #  reads the data member QBluetoothSocket::OpenMode
+    #      QBluetoothSocketBasePrivate::openMode
+    return QIODeviceBase.OpenMode(self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate8openMode',
+    ))
+
+  @secFlags.GET
+  def _getSecFlags(self) -> QBluetooth.SecurityFlags:
+    """
+    Reads Qt's data member 'QBluetooth::SecurityFlags
+    QBluetoothSocketBasePrivate::secFlags'.
+    """
+    #  reads the data member QBluetooth::SecurityFlags
+    #      QBluetoothSocketBasePrivate::secFlags
+    return QBluetooth.SecurityFlags(self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate8secFlags',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothSocketBasePrivate::errorString'.
+    """
+    #  reads the data member QString QBluetoothSocketBasePrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate11errorString',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QBluetoothSocket]:
+    """
+    Reads Qt's data member 'QBluetoothSocket *
+    QBluetoothSocketBasePrivate::q_ptr'.
+    """
+    #  reads the data member QBluetoothSocket *
+    #      QBluetoothSocketBasePrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate5q_ptr',
+    )
+    return QBluetoothSocket._cuteAt(address)
+
+  @lowEnergySocketType.GET
+  def _getLowEnergySocketType(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QBluetoothSocketBasePrivate::lowEnergySocketType'.
+    """
+    #  reads the data member quint8
+    #      QBluetoothSocketBasePrivate::lowEnergySocketType
+    return self.uglySide.call(
+        'ritual_get_27QBluetoothSocketBasePrivate19lowEnergySocketType',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -427,6 +610,211 @@ class QBluetoothSocketBasePrivate(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @socket.SET
+  def _setSocket(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBluetoothSocketBasePrivate::socket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('socket', value, int)
+    #  writes the data member int QBluetoothSocketBasePrivate::socket
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate6socket', value,
+    )
+
+  @socketType.SET
+  def _setSocketType(self, value: QBluetoothServiceInfo.Protocol) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServiceInfo::Protocol
+    QBluetoothSocketBasePrivate::socketType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothServiceInfo.Protocol):
+      raise TypeException(
+          'socketType', value, QBluetoothServiceInfo.Protocol)
+    #  writes the data member QBluetoothServiceInfo::Protocol
+    #      QBluetoothSocketBasePrivate::socketType
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate10socketType', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QBluetoothSocket.SocketState) -> None:
+    """
+    Writes Qt's data member 'QBluetoothSocket::SocketState
+    QBluetoothSocketBasePrivate::state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothSocket.SocketState):
+      raise TypeException('state', value, QBluetoothSocket.SocketState)
+    #  writes the data member QBluetoothSocket::SocketState
+    #      QBluetoothSocketBasePrivate::state
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate5state', value.value,
+    )
+
+  @socketError.SET
+  def _setSocketError(self, value: QBluetoothSocket.SocketError) -> None:
+    """
+    Writes Qt's data member 'QBluetoothSocket::SocketError
+    QBluetoothSocketBasePrivate::socketError'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothSocket.SocketError):
+      raise TypeException('socketError', value, QBluetoothSocket.SocketError)
+    #  writes the data member QBluetoothSocket::SocketError
+    #      QBluetoothSocketBasePrivate::socketError
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate11socketError', value.value,
+    )
+
+  @readNotifier.SET
+  def _setReadNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QBluetoothSocketBasePrivate::readNotifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('readNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QBluetoothSocketBasePrivate::readNotifier
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate12readNotifier',
+        self._addressOf(value),
+    )
+
+  @connectWriteNotifier.SET
+  def _setConnectWriteNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QBluetoothSocketBasePrivate::connectWriteNotifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException(
+          'connectWriteNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QBluetoothSocketBasePrivate::connectWriteNotifier
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate20connectWriteNotifier',
+        self._addressOf(value),
+    )
+
+  @connecting.SET
+  def _setConnecting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QBluetoothSocketBasePrivate::connecting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('connecting', value, bool)
+    #  writes the data member bool QBluetoothSocketBasePrivate::connecting
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate10connecting', value,
+    )
+
+  @discoveryAgent.SET
+  def _setDiscoveryAgent(
+      self,
+      value: QBluetoothServiceDiscoveryAgent,
+  ) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServiceDiscoveryAgent *
+    QBluetoothSocketBasePrivate::discoveryAgent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothServiceDiscoveryAgent
+    if not isinstance(value, (QBluetoothServiceDiscoveryAgent, NoneType)):
+      raise TypeException(
+          'discoveryAgent', value, QBluetoothServiceDiscoveryAgent, NoneType)
+    #  writes the data member QBluetoothServiceDiscoveryAgent *
+    #      QBluetoothSocketBasePrivate::discoveryAgent
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate14discoveryAgent',
+        self._addressOf(value),
+    )
+
+  @openMode.SET
+  def _setOpenMode(self, value: QIODeviceBase.OpenMode) -> None:
+    """
+    Writes Qt's data member 'QBluetoothSocket::OpenMode
+    QBluetoothSocketBasePrivate::openMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIODeviceBase.OpenMode):
+      raise TypeException('openMode', value, QIODeviceBase.OpenMode)
+    #  writes the data member QBluetoothSocket::OpenMode
+    #      QBluetoothSocketBasePrivate::openMode
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate8openMode', value.value,
+    )
+
+  @secFlags.SET
+  def _setSecFlags(self, value: QBluetooth.SecurityFlags) -> None:
+    """
+    Writes Qt's data member 'QBluetooth::SecurityFlags
+    QBluetoothSocketBasePrivate::secFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetooth.SecurityFlags):
+      raise TypeException('secFlags', value, QBluetooth.SecurityFlags)
+    #  writes the data member QBluetooth::SecurityFlags
+    #      QBluetoothSocketBasePrivate::secFlags
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate8secFlags', value.value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothSocketBasePrivate::errorString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString
+    #      QBluetoothSocketBasePrivate::errorString
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate11errorString', value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QBluetoothSocket) -> None:
+    """
+    Writes Qt's data member 'QBluetoothSocket *
+    QBluetoothSocketBasePrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBluetoothSocket, NoneType)):
+      raise TypeException('q_ptr', value, QBluetoothSocket, NoneType)
+    #  writes the data member QBluetoothSocket *
+    #      QBluetoothSocketBasePrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @lowEnergySocketType.SET
+  def _setLowEnergySocketType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QBluetoothSocketBasePrivate::lowEnergySocketType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lowEnergySocketType', value, int)
+    #  writes the data member quint8
+    #      QBluetoothSocketBasePrivate::lowEnergySocketType
+    self.uglySide.call(
+        'ritual_set_27QBluetoothSocketBasePrivate19lowEnergySocketType',
+        value,
+    )
+
   @overload(int, QBluetoothServiceInfo.Protocol)
   @overload(
       int, QBluetoothServiceInfo.Protocol, QBluetoothSocket.SocketState,
@@ -571,9 +959,8 @@ class QBluetoothSocketBasePrivate(QObject):
     #  void QBluetoothSocketBasePrivate::close()
     self.uglySide.call('ritual_ZN27QBluetoothSocketBasePrivate5closeEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QBluetoothSocketBasePrivate::writeData(const char
     *data, qint64 maxSize)'.
@@ -584,17 +971,15 @@ class QBluetoothSocketBasePrivate(QObject):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QBluetoothSocketBasePrivate::writeData(const char *data, qint64
     #      maxSize)
     return self.uglySide.call(
         'ritual_ZN27QBluetoothSocketBasePrivate9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        data, len(data),
     )
 
   @overload(QBluetoothAddress, int, QIODeviceBase.OpenMode)
@@ -764,9 +1149,11 @@ class QBluetoothSocketBasePrivate(QObject):
   def readData(*__, **_) -> Never:
     """
     Qt's 'qint64 QBluetoothSocketBasePrivate::readData(char *data, qint64
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QBluetoothSocketBasePrivate.readData' has no cute function yet. "
         "Qt's 'qint64 QBluetoothSocketBasePrivate::readData(char *data, "
-        "qint64 maxSize)': names 'char', which has no cute class yet.")
+        "qint64 maxSize)': takes the address of numbers Qt writes, 'char', "
+        "and Python cannot know how many Qt writes there.")

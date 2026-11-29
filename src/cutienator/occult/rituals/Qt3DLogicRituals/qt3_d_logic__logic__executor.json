@@ -23,6 +23,10 @@
     ],
     "ritual_ZN9Qt3DLogic5Logic8Executor24processLogicFrameUpdatesERK5QListIN8Qt3DCore7QNodeIdEEf": [
       "nothing", "address", "address", "float"
+    ],
+    "ritual_get_9Qt3DLogic5Logic8Executor7m_scene": ["address", "address"],
+    "ritual_set_9Qt3DLogic5Logic8Executor7m_scene": [
+      "nothing", "address", "address"
     ]
   }
 }

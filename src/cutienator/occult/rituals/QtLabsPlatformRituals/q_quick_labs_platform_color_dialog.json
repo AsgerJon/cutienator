@@ -58,6 +58,18 @@
     ],
     "ritual_own_ZN29QQuickLabsPlatformColorDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickLabsPlatformColorDialog7m_color": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickLabsPlatformColorDialog7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQuickLabsPlatformColorDialog14m_currentColor": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickLabsPlatformColorDialog14m_currentColor": [
+      "nothing", "address", "address"
     ]
   }
 }

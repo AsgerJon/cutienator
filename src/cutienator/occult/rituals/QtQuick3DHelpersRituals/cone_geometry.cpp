@@ -540,3 +540,128 @@ void ritual_drop_ConeGeometry__ConeGeometry_GeometryData(
     ConeGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float ConeGeometry::m_topRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_12ConeGeometry11m_topRadius(ConeGeometry *self) {
+  return self->m_topRadius;
+}
+
+//  writes the data member float ConeGeometry::m_topRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry11m_topRadius(
+    ConeGeometry *self,
+    float value) {
+  self->m_topRadius = value;
+}
+
+//  reads the data member float ConeGeometry::m_bottomRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_12ConeGeometry14m_bottomRadius(ConeGeometry *self) {
+  return self->m_bottomRadius;
+}
+
+//  writes the data member float ConeGeometry::m_bottomRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry14m_bottomRadius(
+    ConeGeometry *self,
+    float value) {
+  self->m_bottomRadius = value;
+}
+
+//  reads the data member float ConeGeometry::m_length
+extern "C" Q_DECL_EXPORT
+float ritual_get_12ConeGeometry8m_length(ConeGeometry *self) {
+  return self->m_length;
+}
+
+//  writes the data member float ConeGeometry::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry8m_length(ConeGeometry *self, float value) {
+  self->m_length = value;
+}
+
+//  reads the data member int ConeGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+int ritual_get_12ConeGeometry7m_rings(ConeGeometry *self) {
+  return self->m_rings;
+}
+
+//  writes the data member int ConeGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry7m_rings(ConeGeometry *self, int value) {
+  self->m_rings = value;
+}
+
+//  reads the data member int ConeGeometry::m_segments
+extern "C" Q_DECL_EXPORT
+int ritual_get_12ConeGeometry10m_segments(ConeGeometry *self) {
+  return self->m_segments;
+}
+
+//  writes the data member int ConeGeometry::m_segments
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry10m_segments(ConeGeometry *self, int value) {
+  self->m_segments = value;
+}
+
+//  reads the data member bool ConeGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12ConeGeometry14m_asynchronous(ConeGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool ConeGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry14m_asynchronous(
+    ConeGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status ConeGeometry::m_status
+extern "C" Q_DECL_EXPORT
+ConeGeometry::Status ritual_get_12ConeGeometry8m_status(ConeGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status ConeGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry8m_status(
+    ConeGeometry *self,
+    ConeGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool ConeGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12ConeGeometry25m_geometryUpdateRequested(
+    ConeGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool ConeGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry25m_geometryUpdateRequested(
+    ConeGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool ConeGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12ConeGeometry20m_pendingAsyncUpdate(ConeGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool ConeGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ConeGeometry20m_pendingAsyncUpdate(
+    ConeGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

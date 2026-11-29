@@ -474,3 +474,60 @@ bool ritual_take_QtMultimediaPrivate_QPlatformAudioSourceStream(
     void *call) {
   return static_cast<CuteQtMultimediaPrivate_QPlatformAudioSourceStream *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QIODevice *
+//      QtMultimediaPrivate::QPlatformAudioSourceStream::m_device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_19QtMultimediaPrivate26QPlatformAudioSourceStream8m_device(
+    QtMultimediaPrivate::QPlatformAudioSourceStream *self) {
+  return self->m_device;
+}
+
+//  writes the data member QIODevice *
+//      QtMultimediaPrivate::QPlatformAudioSourceStream::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream8m_device(
+    QtMultimediaPrivate::QPlatformAudioSourceStream *self,
+    QIODevice *value) {
+  self->m_device = value;
+}
+
+//  reads the data member QMetaObject::Connection QtMultimediaPrivate::QPlatf
+//      ormAudioSourceStream::m_ringbufferHasDataConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QtMultimediaPrivate26QPlatformAudioSourceStream29m_ringbufferHasDataConnection(
+    QtMultimediaPrivate::QPlatformAudioSourceStream *self) {
+  return &self->m_ringbufferHasDataConnection;
+}
+
+//  writes the data member QMetaObject::Connection QtMultimediaPrivate::QPlat
+//      formAudioSourceStream::m_ringbufferHasDataConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream29m_ringbufferHasDataConnection(
+    QtMultimediaPrivate::QPlatformAudioSourceStream *self,
+    const QMetaObject::Connection *value) {
+  self->m_ringbufferHasDataConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection QtMultimediaPrivate::QPlatf
+//      ormAudioSourceStream::m_ringbufferIsFullConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QtMultimediaPrivate26QPlatformAudioSourceStream28m_ringbufferIsFullConnection(
+    QtMultimediaPrivate::QPlatformAudioSourceStream *self) {
+  return &self->m_ringbufferIsFullConnection;
+}
+
+//  writes the data member QMetaObject::Connection QtMultimediaPrivate::QPlat
+//      formAudioSourceStream::m_ringbufferIsFullConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream28m_ringbufferIsFullConnection(
+    QtMultimediaPrivate::QPlatformAudioSourceStream *self,
+    const QMetaObject::Connection *value) {
+  self->m_ringbufferIsFullConnection = *value;
+}

@@ -14,7 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
@@ -29,8 +42,10 @@ class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRenderImageTexture yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGRenderImageTexture yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QSSGRenderImageTexture
+  that Python can read are attributes, 3 in all: 'm_texture',
+  'm_mipmapCount', 'm_flags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +90,14 @@ class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderImageTexture, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_mipmapCount = Field()
+  m_flags = Field()
 
   #  Virtual Variables
 
@@ -82,9 +105,92 @@ class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSSGRenderImageTexture::m_texture'.
+    """
+    #  reads the data member QRhiTexture * QSSGRenderImageTexture::m_texture
+    address = self.uglySide.call(
+        'ritual_get_22QSSGRenderImageTexture9m_texture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_mipmapCount.GET
+  def _getM_mipmapCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderImageTexture::m_mipmapCount'.
+    """
+    #  reads the data member int QSSGRenderImageTexture::m_mipmapCount
+    return self.uglySide.call(
+        'ritual_get_22QSSGRenderImageTexture13m_mipmapCount',
+    )
+
+  @m_flags.GET
+  def _getM_flags(self) -> QSSGRenderImageTextureFlags:
+    """
+    Reads Qt's data member 'QSSGRenderImageTextureFlags
+    QSSGRenderImageTexture::m_flags' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderImageTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderImageTextureFlags
+    #      QSSGRenderImageTexture::m_flags
+    address = self.uglySide.call(
+        'ritual_get_22QSSGRenderImageTexture7m_flags',
+    )
+    from . import QSSGRenderImageTextureFlags
+    return QSSGRenderImageTextureFlags._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSSGRenderImageTexture::m_texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSSGRenderImageTexture::m_texture
+    self.uglySide.call(
+        'ritual_set_22QSSGRenderImageTexture9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_mipmapCount.SET
+  def _setM_mipmapCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderImageTexture::m_mipmapCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipmapCount', value, int)
+    #  writes the data member int QSSGRenderImageTexture::m_mipmapCount
+    self.uglySide.call(
+        'ritual_set_22QSSGRenderImageTexture13m_mipmapCount', value,
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: QSSGRenderImageTextureFlags) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderImageTextureFlags
+    QSSGRenderImageTexture::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderImageTextureFlags
+    if not isinstance(value, QSSGRenderImageTextureFlags):
+      raise TypeException('m_flags', value, QSSGRenderImageTextureFlags)
+    #  writes the data member QSSGRenderImageTextureFlags
+    #      QSSGRenderImageTexture::m_flags
+    self.uglySide.call(
+        'ritual_set_22QSSGRenderImageTexture7m_flags', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +200,59 @@ class QSSGRenderImageTexture(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRenderImageTexture:
+    """
+    Gives a new QSSGRenderImageTexture made by Qt's copy constructor: a C++
+    QSSGRenderImageTexture of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGRenderImageTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderImageTexture:
+    """As '__copy__': C++ copies a QSSGRenderImageTexture whole."""
+    return QSSGRenderImageTexture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderImageTexture::QSSGRenderImageTexture()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderimagetexture.html#QSSGRenderImageTexture
+    """
+    #  QSSGRenderImageTexture::QSSGRenderImageTexture()
+    self._noteCreation(QSSGRenderImageTexture, lambda: Rituals.call(
+        'ritual_ZN22QSSGRenderImageTextureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderImageTexture) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderImageTexture::QSSGRenderImageTexture(const
+    QSSGRenderImageTexture &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderimagetexture.html#QSSGRenderImageTexture
+
+    Parameters
+    ----------
+
+    other : QSSGRenderImageTexture
+      Passed on as a value: Qt reads the C++ QSSGRenderImageTexture, which
+      stays Python's own.
+    """
+    #  QSSGRenderImageTexture::QSSGRenderImageTexture(const
+    #      QSSGRenderImageTexture &other)
+    self._noteCreation(QSSGRenderImageTexture, lambda: Rituals.call(
+        'ritual_ZN22QSSGRenderImageTextureC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

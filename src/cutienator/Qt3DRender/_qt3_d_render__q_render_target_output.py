@@ -14,6 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -113,6 +114,19 @@ class QRenderTargetOutput(Qt3DCore.QNode):
     DepthStencil = Kee[int](18)
     Left = Kee[int](19)
     Right = Kee[int](20)
+
+  #  Qt's 'QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>': the list
+  #  of Qt3DRender::QRenderTargetOutput::AttachmentPoint, which
+  #  'QList[AttachmentPoint]' gives. It is made here, so that there is one as
+  #  soon as there can be a Qt3DRender::QRenderTargetOutput::AttachmentPoint.
+  QList.createKind(
+      AttachmentPoint, 'enum',
+      make='ritual_list_make_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
+      add='ritual_list_add_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
+      size='ritual_list_size_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
+      at='ritual_list_at_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
+      drop='ritual_list_drop_Qt3DRender__QRenderTargetOutput__AttachmentPoint',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -653,3 +667,17 @@ class QRenderTargetOutput(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender19QRenderTargetOutput6d_funcEv',
     )
     return Qt3DRender.QRenderTargetOutputPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DRender::QRenderTargetOutput *>': the list of
+#  Qt3DRender::QRenderTargetOutput, which 'QList[QRenderTargetOutput]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::QRenderTargetOutput.
+QList.createKind(
+    QRenderTargetOutput, 'address',
+    make='ritual_list_make_Qt3DRender__QRenderTargetOutput_ptr',
+    add='ritual_list_add_Qt3DRender__QRenderTargetOutput_ptr',
+    size='ritual_list_size_Qt3DRender__QRenderTargetOutput_ptr',
+    at='ritual_list_at_Qt3DRender__QRenderTargetOutput_ptr',
+    drop='ritual_list_drop_Qt3DRender__QRenderTargetOutput_ptr',
+)

@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN24QRemoteObjectNodePrivate10SourceInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev": ["address"],
+    "ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate10SourceInfo6device": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate10SourceInfo6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate10SourceInfo8typeName": [
+      "text", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate10SourceInfo8typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QRemoteObjectNodePrivate10SourceInfo15objectSignature": [
+      "address", "address"
+    ],
+    "ritual_set_24QRemoteObjectNodePrivate10SourceInfo15objectSignature": [
+      "nothing", "address", "address"
     ]
   }
 }

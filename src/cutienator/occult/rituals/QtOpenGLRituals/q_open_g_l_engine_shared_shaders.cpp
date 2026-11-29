@@ -68,3 +68,60 @@ void ritual_ZN26QOpenGLEngineSharedShaders18cleanupCustomStageEP24QOpenGLCustomS
     QOpenGLCustomShaderStage *stage) {
   self->cleanupCustomStage(stage);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QOpenGLShaderProgram *
+//      QOpenGLEngineSharedShaders::blitShaderProg
+extern "C" Q_DECL_EXPORT
+QOpenGLShaderProgram *ritual_get_26QOpenGLEngineSharedShaders14blitShaderProg(
+    QOpenGLEngineSharedShaders *self) {
+  return self->blitShaderProg;
+}
+
+//  writes the data member QOpenGLShaderProgram *
+//      QOpenGLEngineSharedShaders::blitShaderProg
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineSharedShaders14blitShaderProg(
+    QOpenGLEngineSharedShaders *self,
+    QOpenGLShaderProgram *value) {
+  self->blitShaderProg = value;
+}
+
+//  reads the data member QOpenGLShaderProgram *
+//      QOpenGLEngineSharedShaders::simpleShaderProg
+extern "C" Q_DECL_EXPORT
+QOpenGLShaderProgram *ritual_get_26QOpenGLEngineSharedShaders16simpleShaderProg(
+    QOpenGLEngineSharedShaders *self) {
+  return self->simpleShaderProg;
+}
+
+//  writes the data member QOpenGLShaderProgram *
+//      QOpenGLEngineSharedShaders::simpleShaderProg
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineSharedShaders16simpleShaderProg(
+    QOpenGLEngineSharedShaders *self,
+    QOpenGLShaderProgram *value) {
+  self->simpleShaderProg = value;
+}
+
+//  reads the data member QList<QOpenGLEngineShaderProg *>
+//      QOpenGLEngineSharedShaders::cachedPrograms
+extern "C" Q_DECL_EXPORT
+QList<QOpenGLEngineShaderProg *> *ritual_get_26QOpenGLEngineSharedShaders14cachedPrograms(
+    QOpenGLEngineSharedShaders *self) {
+  return &self->cachedPrograms;
+}
+
+//  writes the data member QList<QOpenGLEngineShaderProg *>
+//      QOpenGLEngineSharedShaders::cachedPrograms
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineSharedShaders14cachedPrograms(
+    QOpenGLEngineSharedShaders *self,
+    const QList<QOpenGLEngineShaderProg *> *value) {
+  self->cachedPrograms = *value;
+}

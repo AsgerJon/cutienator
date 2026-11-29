@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlPropertyValueInterceptor that has a ritual and
   that Python can call so far, 3 names in all: 'setTarget', 'write',
-  'bindable'. It can be made from Python, in 1 way; see '__init__'.
+  'bindable'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQmlPropertyValueInterceptor that Python can read are
+  attributes, 2 in all: 'm_propertyIndex', 'm_next'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,6 +126,13 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyValueInterceptor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_propertyIndex = Field()
+  m_next = Field()
 
   #  Virtual Variables
 
@@ -128,9 +140,77 @@ class QQmlPropertyValueInterceptor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_propertyIndex.GET
+  def _getM_propertyIndex(self) -> QQmlPropertyIndex:
+    """
+    Reads Qt's data member 'QQmlPropertyIndex
+    QQmlPropertyValueInterceptor::m_propertyIndex' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlPropertyValueInterceptor. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQmlPropertyIndex
+    #      QQmlPropertyValueInterceptor::m_propertyIndex
+    address = self._callAs(
+        'QQmlPropertyValueInterceptor',
+        'ritual_get_28QQmlPropertyValueInterceptor15m_propertyIndex',
+    )
+    from . import QQmlPropertyIndex
+    return QQmlPropertyIndex._cuteInside(address, self)
+
+  @m_next.GET
+  def _getM_next(self) -> Optional[QQmlPropertyValueInterceptor]:
+    """
+    Reads Qt's data member 'QQmlPropertyValueInterceptor *
+    QQmlPropertyValueInterceptor::m_next'.
+    """
+    #  reads the data member QQmlPropertyValueInterceptor *
+    #      QQmlPropertyValueInterceptor::m_next
+    address = self._callAs(
+        'QQmlPropertyValueInterceptor',
+        'ritual_get_28QQmlPropertyValueInterceptor6m_next',
+    )
+    return QQmlPropertyValueInterceptor._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_propertyIndex.SET
+  def _setM_propertyIndex(self, value: QQmlPropertyIndex) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyIndex
+    QQmlPropertyValueInterceptor::m_propertyIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyIndex
+    if not isinstance(value, QQmlPropertyIndex):
+      raise TypeException('m_propertyIndex', value, QQmlPropertyIndex)
+    #  writes the data member QQmlPropertyIndex
+    #      QQmlPropertyValueInterceptor::m_propertyIndex
+    self._callAs(
+        'QQmlPropertyValueInterceptor',
+        'ritual_set_28QQmlPropertyValueInterceptor15m_propertyIndex',
+        self._valueOf(value),
+    )
+
+  @m_next.SET
+  def _setM_next(self, value: QQmlPropertyValueInterceptor) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyValueInterceptor *
+    QQmlPropertyValueInterceptor::m_next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlPropertyValueInterceptor, NoneType)):
+      raise TypeException(
+          'm_next', value, QQmlPropertyValueInterceptor, NoneType)
+    #  writes the data member QQmlPropertyValueInterceptor *
+    #      QQmlPropertyValueInterceptor::m_next
+    self._callAs(
+        'QQmlPropertyValueInterceptor',
+        'ritual_set_28QQmlPropertyValueInterceptor6m_next',
+        self._addressOf(value, 'QQmlPropertyValueInterceptor'),
+    )
 
   @overload(QQmlProperty)
   def setTarget(self, property: QQmlProperty) -> None:

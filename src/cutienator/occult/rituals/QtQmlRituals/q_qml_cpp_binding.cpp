@@ -112,3 +112,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QQmlCppBindingD1Ev(QQmlCppBinding *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlCppBinding::QQmlCppBinding()
+extern "C" Q_DECL_EXPORT
+QQmlCppBinding *ritual_ZN14QQmlCppBindingC1Ev() {
+  return new QQmlCppBinding();
+}
+
+//  QQmlCppBinding::QQmlCppBinding(const QQmlCppBinding &other)
+extern "C" Q_DECL_EXPORT
+QQmlCppBinding *ritual_ZN14QQmlCppBindingC1ERKS_(
+    const QQmlCppBinding *other) {
+  return new QQmlCppBinding(*other);
+}

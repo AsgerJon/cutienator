@@ -14,11 +14,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -40,8 +41,9 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QSortPolicy that has a ritual and that
-  Python can call so far, 3 names in all: 'metaObject', 'tr', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr', 'sortTypes',
+  'sortTypesInt', 'setSortTypes', 'sortTypesChanged', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,20 +54,6 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QSortPolicy::~QSortPolicy()': the destructor: Python
     never removes a C++ Qt3DRender::QSortPolicy.
-  - Qt's 'QList<SortType> Qt3DRender::QSortPolicy::sortTypes() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<SortType>
-    &sortTypes)': names 'QList<Qt3DRender::QSortPolicy::SortType>', which has
-    no cute class yet.
-  - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
-    &sortTypesInt)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const
-    QList<SortType> &sortTypes)': names
-    'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute class yet.
-  - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int>
-    &sortTypes)': names 'QList<int>', which has no cute class yet.
   - Qt's 'const QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func() const':
     takes in Python what 'QSortPolicyPrivate
     *Qt3DRender::QSortPolicy::d_func()' takes.
@@ -89,9 +77,6 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   - Qt tells when it has removed the C++ Qt3DRender::QSortPolicy. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QSortPolicy that has no cute function yet,
-    'setSortTypes', 'sortTypes', 'sortTypesChanged', 'sortTypesInt', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::QSortPolicy, each a class in here
@@ -109,6 +94,19 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     FrontToBack = Kee[int](8)
     Texture = Kee[int](16)
     Uniform = Kee[int](32)
+
+  #  Qt's 'QList<Qt3DRender::QSortPolicy::SortType>': the list of
+  #  Qt3DRender::QSortPolicy::SortType, which 'QList[SortType]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  Qt3DRender::QSortPolicy::SortType.
+  QList.createKind(
+      SortType, 'enum',
+      make='ritual_list_make_Qt3DRender__QSortPolicy__SortType',
+      add='ritual_list_add_Qt3DRender__QSortPolicy__SortType',
+      size='ritual_list_size_Qt3DRender__QSortPolicy__SortType',
+      at='ritual_list_at_Qt3DRender__QSortPolicy__SortType',
+      drop='ritual_list_drop_Qt3DRender__QSortPolicy__SortType',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,9 +203,96 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def sortTypes(self) -> QList[SortType]:
+    """
+    Calls Qt's 'QList<SortType> Qt3DRender::QSortPolicy::sortTypes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#sortTypes
+
+    Returns
+    -------
+
+    QList[SortType]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<SortType> Qt3DRender::QSortPolicy::sortTypes() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QSortPolicy9sortTypesEv',
+    )
+    return QList[QSortPolicy.SortType]._cuteOwning(address)
+
+  def sortTypesInt(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#sortTypesInt
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender11QSortPolicy12sortTypesIntEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QList[SortType])
+  def setSortTypes(self, sortTypes: QList[SortType]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const
+    QList<SortType> &sortTypes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#setSortTypes
+
+    Parameters
+    ----------
+
+    sortTypes : QList[SortType]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::QSortPolicy::setSortTypes(const QList<SortType>
+    #      &sortTypes)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender11QSortPolicy12setSortTypesERK5QListINS0_8Sor'
+        'tTypeEE',
+        self._valueOf(sortTypes),
+    )
+
+  @overload(QList[int])
+  def setSortTypes(self, sortTypesInt: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
+    &sortTypesInt)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#setSortTypes
+
+    Parameters
+    ----------
+
+    sortTypesInt : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
+    #      &sortTypesInt)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender11QSortPolicy12setSortTypesERK5QListIiE',
+        self._valueOf(sortTypesInt),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,6 +386,55 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[SortType])
+  def sortTypesChanged(self, sortTypes: QList[SortType]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const
+    QList<SortType> &sortTypes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#sortTypesChanged
+
+    Parameters
+    ----------
+
+    sortTypes : QList[SortType]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<SortType>
+    #      &sortTypes)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender11QSortPolicy16sortTypesChangedERK5QListINS0_'
+        '8SortTypeEE',
+        self._valueOf(sortTypes),
+    )
+
+  @overload(QList[int])
+  def sortTypesChanged(self, sortTypes: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const
+    QList<int> &sortTypes)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qsortpolicy.html#sortTypesChanged
+
+    Parameters
+    ----------
+
+    sortTypes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int>
+    #      &sortTypes)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender11QSortPolicy16sortTypesChangedERK5QListIiE',
+        self._valueOf(sortTypes),
+    )
+
   def d_func(self) -> Optional[Qt3DRender.QSortPolicyPrivate]:
     """
     Calls Qt's 'QSortPolicyPrivate *Qt3DRender::QSortPolicy::d_func()'.
@@ -319,62 +453,3 @@ class QSortPolicy(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender11QSortPolicy6d_funcEv',
     )
     return Qt3DRender.QSortPolicyPrivate._cuteAt(address)
-
-  @staticmethod
-  def setSortTypes(*__, **_) -> Never:
-    """
-    - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<SortType>
-      &sortTypes)': names 'QList<Qt3DRender::QSortPolicy::SortType>', which
-      has no cute class yet.
-    - Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const QList<int>
-      &sortTypesInt)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QSortPolicy.setSortTypes' has no cute function yet. "
-        "Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const "
-        "QList<SortType> &sortTypes)': names "
-        "'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute "
-        "class yet. Qt's 'void Qt3DRender::QSortPolicy::setSortTypes(const "
-        "QList<int> &sortTypesInt)': names 'QList<int>', which has no cute "
-        "class yet.")
-
-  @staticmethod
-  def sortTypes(*__, **_) -> Never:
-    """
-    Qt's 'QList<SortType> Qt3DRender::QSortPolicy::sortTypes() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QSortPolicy.sortTypes' has no cute function yet. Qt's "
-        "'QList<SortType> Qt3DRender::QSortPolicy::sortTypes() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def sortTypesChanged(*__, **_) -> Never:
-    """
-    - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const
-      QList<SortType> &sortTypes)': names
-      'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute class
-      yet.
-    - Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int>
-      &sortTypes)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QSortPolicy.sortTypesChanged' has no cute function "
-        "yet. Qt's 'void Qt3DRender::QSortPolicy::sortTypesChanged(const "
-        "QList<SortType> &sortTypes)': names "
-        "'QList<Qt3DRender::QSortPolicy::SortType>', which has no cute "
-        "class yet. Qt's 'void "
-        "Qt3DRender::QSortPolicy::sortTypesChanged(const QList<int> "
-        "&sortTypes)': names 'QList<int>', which has no cute class yet.")
-
-  @staticmethod
-  def sortTypesInt(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QSortPolicy.sortTypesInt' has no cute function yet. "
-        "Qt's 'QList<int> Qt3DRender::QSortPolicy::sortTypesInt() const': "
-        "gives a type Python has no way to take yet.")

@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
   '_q_sourceModelColumnsInserted', '_q_sourceModelColumnsRemoved',
   'mapDropCoordinatesToSource', 'scheduleHeaderUpdate',
   'emitHeaderDataChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAbstractProxyModelPrivate that Python
+  can read are attributes, 4 in all: 'sourceHadZeroRows',
+  'sourceHadZeroColumns', 'updateVerticalHeader', 'updateHorizontalHeader';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,12 +136,69 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractProxyModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sourceHadZeroRows = Field()
+  sourceHadZeroColumns = Field()
+  updateVerticalHeader = Field()
+  updateHorizontalHeader = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceHadZeroRows.GET
+  def _getSourceHadZeroRows(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::sourceHadZeroRows'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractProxyModelPrivate::sourceHadZeroRows
+    return self.uglySide.call(
+        'ritual_get_26QAbstractProxyModelPrivate17sourceHadZeroRows',
+    )
+
+  @sourceHadZeroColumns.GET
+  def _getSourceHadZeroColumns(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::sourceHadZeroColumns'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractProxyModelPrivate::sourceHadZeroColumns
+    return self.uglySide.call(
+        'ritual_get_26QAbstractProxyModelPrivate20sourceHadZeroColumns',
+    )
+
+  @updateVerticalHeader.GET
+  def _getUpdateVerticalHeader(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::updateVerticalHeader'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractProxyModelPrivate::updateVerticalHeader
+    return self.uglySide.call(
+        'ritual_get_26QAbstractProxyModelPrivate20updateVerticalHeader',
+    )
+
+  @updateHorizontalHeader.GET
+  def _getUpdateHorizontalHeader(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::updateHorizontalHeader'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractProxyModelPrivate::updateHorizontalHeader
+    return self.uglySide.call(
+        'ritual_get_26QAbstractProxyModelPrivate22updateHorizontalHeader',
+    )
 
   def getModelForwarder(self) -> Optional[QAbstractItemModel]:
     """
@@ -164,6 +226,69 @@ class QAbstractProxyModelPrivate(QAbstractItemModelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceHadZeroRows.SET
+  def _setSourceHadZeroRows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::sourceHadZeroRows'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sourceHadZeroRows', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractProxyModelPrivate::sourceHadZeroRows
+    self.uglySide.call(
+        'ritual_set_26QAbstractProxyModelPrivate17sourceHadZeroRows', value,
+    )
+
+  @sourceHadZeroColumns.SET
+  def _setSourceHadZeroColumns(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::sourceHadZeroColumns'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sourceHadZeroColumns', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractProxyModelPrivate::sourceHadZeroColumns
+    self.uglySide.call(
+        'ritual_set_26QAbstractProxyModelPrivate20sourceHadZeroColumns',
+        value,
+    )
+
+  @updateVerticalHeader.SET
+  def _setUpdateVerticalHeader(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::updateVerticalHeader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('updateVerticalHeader', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractProxyModelPrivate::updateVerticalHeader
+    self.uglySide.call(
+        'ritual_set_26QAbstractProxyModelPrivate20updateVerticalHeader',
+        value,
+    )
+
+  @updateHorizontalHeader.SET
+  def _setUpdateHorizontalHeader(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractProxyModelPrivate::updateHorizontalHeader'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('updateHorizontalHeader', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractProxyModelPrivate::updateHorizontalHeader
+    self.uglySide.call(
+        'ritual_set_26QAbstractProxyModelPrivate22updateHorizontalHeader',
+        value,
+    )
 
   @overload(QAbstractItemModel)
   @overload(NoneType)

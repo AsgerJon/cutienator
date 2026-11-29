@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QRestAccessManagerPrivate(QObjectPrivate):
   Every function of Qt's QRestAccessManagerPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'handleReplyFinished',
   'verifyThreadAffinity', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QRestAccessManagerPrivate that Python
+  can read are attributes, 2 in all: 'qnam', 'deletesRepliesOnFinished'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,9 +104,8 @@ class QRestAccessManagerPrivate(QObjectPrivate):
     What exists
     -----------
 
-    No function of Qt's QRestAccessManagerPrivate::CallerInfo yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QRestAccessManagerPrivate::CallerInfo yet. It can be
+    made from Python, in 1 way; see '__init__'.
 
     What to expect
     --------------
@@ -157,6 +160,22 @@ class QRestAccessManagerPrivate(QObjectPrivate):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRestAccessManagerPrivate::CallerInfo::CallerInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrestaccessmanagerprivate-callerinfo.html
+      """
+      #  QRestAccessManagerPrivate::CallerInfo::CallerInfo()
+      self._noteCreation(
+          QRestAccessManagerPrivate.CallerInfo, lambda: Rituals.call(
+              'ritual_ZN25QRestAccessManagerPrivate10CallerInfoC1Ev',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +213,13 @@ class QRestAccessManagerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRestAccessManagerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qnam = Field()
+  deletesRepliesOnFinished = Field()
 
   #  Virtual Variables
 
@@ -201,9 +227,68 @@ class QRestAccessManagerPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @qnam.GET
+  def _getQnam(self) -> Optional[QNetworkAccessManager]:
+    """
+    Reads Qt's data member 'QNetworkAccessManager *
+    QRestAccessManagerPrivate::qnam'.
+    """
+    #  reads the data member QNetworkAccessManager *
+    #      QRestAccessManagerPrivate::qnam
+    address = self.uglySide.call(
+        'ritual_get_25QRestAccessManagerPrivate4qnam',
+    )
+    from . import QNetworkAccessManager
+    return QNetworkAccessManager._cuteAt(address)
+
+  @deletesRepliesOnFinished.GET
+  def _getDeletesRepliesOnFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QRestAccessManagerPrivate::deletesRepliesOnFinished'.
+    """
+    #  reads the data member bool
+    #      QRestAccessManagerPrivate::deletesRepliesOnFinished
+    return self.uglySide.call(
+        'ritual_get_25QRestAccessManagerPrivate24deletesRepliesOnFinished',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qnam.SET
+  def _setQnam(self, value: QNetworkAccessManager) -> None:
+    """
+    Writes Qt's data member 'QNetworkAccessManager *
+    QRestAccessManagerPrivate::qnam'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QNetworkAccessManager
+    if not isinstance(value, (QNetworkAccessManager, NoneType)):
+      raise TypeException('qnam', value, QNetworkAccessManager, NoneType)
+    #  writes the data member QNetworkAccessManager *
+    #      QRestAccessManagerPrivate::qnam
+    self.uglySide.call(
+        'ritual_set_25QRestAccessManagerPrivate4qnam',
+        self._addressOf(value),
+    )
+
+  @deletesRepliesOnFinished.SET
+  def _setDeletesRepliesOnFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QRestAccessManagerPrivate::deletesRepliesOnFinished'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('deletesRepliesOnFinished', value, bool)
+    #  writes the data member bool
+    #      QRestAccessManagerPrivate::deletesRepliesOnFinished
+    self.uglySide.call(
+        'ritual_set_25QRestAccessManagerPrivate24deletesRepliesOnFinished',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

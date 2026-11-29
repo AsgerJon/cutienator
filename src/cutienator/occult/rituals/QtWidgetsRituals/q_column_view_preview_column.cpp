@@ -224,3 +224,28 @@ void ritual_own_ZN24QColumnViewPreviewColumn12setSelectionERK5QRect6QFlagsIN19QI
 
 #endif  // QT_CONFIG(columnview)
 #endif  // QT_CONFIG(columnview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(columnview)
+#if QT_CONFIG(columnview)
+
+//  reads the data member QWidget * QColumnViewPreviewColumn::previewWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_24QColumnViewPreviewColumn13previewWidget(
+    QColumnViewPreviewColumn *self) {
+  return self->previewWidget;
+}
+
+//  writes the data member QWidget * QColumnViewPreviewColumn::previewWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QColumnViewPreviewColumn13previewWidget(
+    QColumnViewPreviewColumn *self,
+    QWidget *value) {
+  self->previewWidget = value;
+}
+
+#endif  // QT_CONFIG(columnview)
+#endif  // QT_CONFIG(columnview)

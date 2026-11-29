@@ -480,3 +480,41 @@ bool ritual_ZN17QCborStreamReader32_readAndAppendToByteArray_helperER10QByteArra
 
 #endif  // QT_CONFIG(cborstreamreader)
 #endif  // QT_CONFIG(cborstreamreader)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cborstreamreader)
+#if QT_CONFIG(cborstreamreader)
+
+//  reads the data member quint64 QCborStreamReader::value64
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_17QCborStreamReader7value64(QCborStreamReader *self) {
+  return self->value64;
+}
+
+//  writes the data member quint64 QCborStreamReader::value64
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCborStreamReader7value64(
+    QCborStreamReader *self,
+    quint64 value) {
+  self->value64 = value;
+}
+
+//  reads the data member quint8 QCborStreamReader::type_
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_17QCborStreamReader5type_(QCborStreamReader *self) {
+  return self->type_;
+}
+
+//  writes the data member quint8 QCborStreamReader::type_
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCborStreamReader5type_(
+    QCborStreamReader *self,
+    quint8 value) {
+  self->type_ = value;
+}
+
+#endif  // QT_CONFIG(cborstreamreader)
+#endif  // QT_CONFIG(cborstreamreader)

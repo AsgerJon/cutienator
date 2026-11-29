@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlSA::PropertyPrivate that has a ritual and that
   Python can call so far, 7 names in all: 'q_func', 'typeName', 'isValid',
   'isReadonly', 'type', 'property', 'createProperty'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlSA::PropertyPrivate that Python can read are attributes, 2 in all:
+  'm_property', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +171,46 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::PropertyPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_property = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_property.GET
+  def _getM_property(self) -> QQmlJSMetaProperty:
+    """
+    Reads Qt's data member 'QQmlJSMetaProperty
+    QQmlSA::PropertyPrivate::m_property' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlSA::PropertyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSMetaProperty
+    #      QQmlSA::PropertyPrivate::m_property
+    address = self.uglySide.call(
+        'ritual_get_6QQmlSA15PropertyPrivate10m_property',
+    )
+    from . import QQmlJSMetaProperty
+    return QQmlJSMetaProperty._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.Property]:
+    """
+    Reads Qt's data member 'QQmlSA::Property *
+    QQmlSA::PropertyPrivate::q_ptr'.
+    """
+    #  reads the data member QQmlSA::Property *
+    #      QQmlSA::PropertyPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_6QQmlSA15PropertyPrivate5q_ptr')
+    return QQmlSA.Property._cuteAt(address)
 
   def typeName(self) -> str:
     """
@@ -235,6 +273,38 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_property.SET
+  def _setM_property(self, value: QQmlJSMetaProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaProperty
+    QQmlSA::PropertyPrivate::m_property'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaProperty
+    if not isinstance(value, QQmlJSMetaProperty):
+      raise TypeException('m_property', value, QQmlJSMetaProperty)
+    #  writes the data member QQmlJSMetaProperty
+    #      QQmlSA::PropertyPrivate::m_property
+    self.uglySide.call(
+        'ritual_set_6QQmlSA15PropertyPrivate10m_property',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.Property) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::Property *
+    QQmlSA::PropertyPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.Property, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.Property, NoneType)
+    #  writes the data member QQmlSA::Property *
+    #      QQmlSA::PropertyPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA15PropertyPrivate5q_ptr', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +312,18 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PropertyPrivate:
+    """
+    Gives a new QQmlSA::PropertyPrivate made by Qt's copy constructor: a C++
+    QQmlSA::PropertyPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return PropertyPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertyPrivate:
+    """As '__copy__': C++ copies a QQmlSA::PropertyPrivate whole."""
+    return PropertyPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,6 +384,29 @@ class PropertyPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(PropertyPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15PropertyPrivateC1EPNS_8PropertyERKS0_',
         self._addressOf(iface), self._valueOf(other),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertyPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::PropertyPrivate::PropertyPrivate(const QQmlSA::PropertyPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-propertyprivate.html#PropertyPrivate
+
+    Parameters
+    ----------
+
+    other : PropertyPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::PropertyPrivate, which
+      stays Python's own.
+    """
+    #  QQmlSA::PropertyPrivate::PropertyPrivate(const QQmlSA::PropertyPrivate
+    #      &other)
+    self._noteCreation(PropertyPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA15PropertyPrivateC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

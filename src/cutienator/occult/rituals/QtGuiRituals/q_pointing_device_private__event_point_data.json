@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN22QPointingDevicePrivate14EventPointDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QPointingDevicePrivate14EventPointDataC1Ev": ["address"],
+    "ritual_ZN22QPointingDevicePrivate14EventPointDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QPointingDevicePrivate14EventPointData10eventPoint": [
+      "address", "address"
+    ],
+    "ritual_set_22QPointingDevicePrivate14EventPointData10eventPoint": [
+      "nothing", "address", "address"
     ]
   }
 }

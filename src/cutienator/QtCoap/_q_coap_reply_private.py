@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QCoapReplyPrivate(QIODevicePrivate):
   can call so far, 8 names in all: '_q_setRunning', '_q_setContent',
   '_q_setNotified', '_q_setObserveCancelled', '_q_setFinished',
   '_q_setError', 'createCoapReply', 'q_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QCoapReplyPrivate that
+  Python can read are attributes, 7 in all: 'request', 'message',
+  'responseCode', 'error', 'isRunning', 'isFinished', 'isAborted'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,6 +171,18 @@ class QCoapReplyPrivate(QIODevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapReplyPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  request = Field()
+  message = Field()
+  responseCode = Field()
+  error = Field()
+  isRunning = Field()
+  isFinished = Field()
+  isAborted = Field()
 
   #  Virtual Variables
 
@@ -173,9 +190,168 @@ class QCoapReplyPrivate(QIODevicePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @request.GET
+  def _getRequest(self) -> QCoapRequest:
+    """
+    Reads Qt's data member 'QCoapRequest QCoapReplyPrivate::request' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCoapReplyPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QCoapRequest QCoapReplyPrivate::request
+    address = self.uglySide.call('ritual_get_17QCoapReplyPrivate7request')
+    from . import QCoapRequest
+    return QCoapRequest._cuteInside(address, self)
+
+  @message.GET
+  def _getMessage(self) -> QCoapMessage:
+    """
+    Reads Qt's data member 'QCoapMessage QCoapReplyPrivate::message' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCoapReplyPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QCoapMessage QCoapReplyPrivate::message
+    address = self.uglySide.call('ritual_get_17QCoapReplyPrivate7message')
+    from . import QCoapMessage
+    return QCoapMessage._cuteInside(address, self)
+
+  @responseCode.GET
+  def _getResponseCode(self) -> QtCoap.ResponseCode:
+    """
+    Reads Qt's data member 'QtCoap::ResponseCode
+    QCoapReplyPrivate::responseCode'.
+    """
+    #  reads the data member QtCoap::ResponseCode
+    #      QCoapReplyPrivate::responseCode
+    return QtCoap.ResponseCode(self.uglySide.call(
+        'ritual_get_17QCoapReplyPrivate12responseCode',
+    ))
+
+  @error.GET
+  def _getError(self) -> QtCoap.Error:
+    """
+    Reads Qt's data member 'QtCoap::Error QCoapReplyPrivate::error'.
+    """
+    #  reads the data member QtCoap::Error QCoapReplyPrivate::error
+    return QtCoap.Error(self.uglySide.call(
+        'ritual_get_17QCoapReplyPrivate5error',
+    ))
+
+  @isRunning.GET
+  def _getIsRunning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCoapReplyPrivate::isRunning'.
+    """
+    #  reads the data member bool QCoapReplyPrivate::isRunning
+    return self.uglySide.call('ritual_get_17QCoapReplyPrivate9isRunning')
+
+  @isFinished.GET
+  def _getIsFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCoapReplyPrivate::isFinished'.
+    """
+    #  reads the data member bool QCoapReplyPrivate::isFinished
+    return self.uglySide.call('ritual_get_17QCoapReplyPrivate10isFinished')
+
+  @isAborted.GET
+  def _getIsAborted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCoapReplyPrivate::isAborted'.
+    """
+    #  reads the data member bool QCoapReplyPrivate::isAborted
+    return self.uglySide.call('ritual_get_17QCoapReplyPrivate9isAborted')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @request.SET
+  def _setRequest(self, value: QCoapRequest) -> None:
+    """
+    Writes Qt's data member 'QCoapRequest QCoapReplyPrivate::request'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCoapRequest
+    if not isinstance(value, QCoapRequest):
+      raise TypeException('request', value, QCoapRequest)
+    #  writes the data member QCoapRequest QCoapReplyPrivate::request
+    self.uglySide.call(
+        'ritual_set_17QCoapReplyPrivate7request', self._valueOf(value),
+    )
+
+  @message.SET
+  def _setMessage(self, value: QCoapMessage) -> None:
+    """
+    Writes Qt's data member 'QCoapMessage QCoapReplyPrivate::message'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCoapMessage
+    if not isinstance(value, QCoapMessage):
+      raise TypeException('message', value, QCoapMessage)
+    #  writes the data member QCoapMessage QCoapReplyPrivate::message
+    self.uglySide.call(
+        'ritual_set_17QCoapReplyPrivate7message', self._valueOf(value),
+    )
+
+  @responseCode.SET
+  def _setResponseCode(self, value: QtCoap.ResponseCode) -> None:
+    """
+    Writes Qt's data member 'QtCoap::ResponseCode
+    QCoapReplyPrivate::responseCode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtCoap.ResponseCode):
+      raise TypeException('responseCode', value, QtCoap.ResponseCode)
+    #  writes the data member QtCoap::ResponseCode
+    #      QCoapReplyPrivate::responseCode
+    self.uglySide.call(
+        'ritual_set_17QCoapReplyPrivate12responseCode', value.value,
+    )
+
+  @error.SET
+  def _setError(self, value: QtCoap.Error) -> None:
+    """
+    Writes Qt's data member 'QtCoap::Error QCoapReplyPrivate::error'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtCoap.Error):
+      raise TypeException('error', value, QtCoap.Error)
+    #  writes the data member QtCoap::Error QCoapReplyPrivate::error
+    self.uglySide.call('ritual_set_17QCoapReplyPrivate5error', value.value)
+
+  @isRunning.SET
+  def _setIsRunning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCoapReplyPrivate::isRunning'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isRunning', value, bool)
+    #  writes the data member bool QCoapReplyPrivate::isRunning
+    self.uglySide.call('ritual_set_17QCoapReplyPrivate9isRunning', value)
+
+  @isFinished.SET
+  def _setIsFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCoapReplyPrivate::isFinished'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isFinished', value, bool)
+    #  writes the data member bool QCoapReplyPrivate::isFinished
+    self.uglySide.call('ritual_set_17QCoapReplyPrivate10isFinished', value)
+
+  @isAborted.SET
+  def _setIsAborted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCoapReplyPrivate::isAborted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isAborted', value, bool)
+    #  writes the data member bool QCoapReplyPrivate::isAborted
+    self.uglySide.call('ritual_set_17QCoapReplyPrivate9isAborted', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

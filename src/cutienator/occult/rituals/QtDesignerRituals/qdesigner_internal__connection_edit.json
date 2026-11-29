@@ -268,6 +268,66 @@
     ],
     "ritual_own_ZN18qdesigner_internal14ConnectionEdit13endConnectionEP7QWidgetRK6QPoint": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit12m_undo_stack": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit12m_undo_stack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit26m_enable_update_background": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit26m_enable_update_background": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit9m_tmp_con": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit9m_tmp_con": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit10m_con_list": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit10m_con_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit26m_start_connection_on_drag": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit26m_start_connection_on_drag": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit23m_end_point_under_mouse": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit23m_end_point_under_mouse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit16m_drag_end_point": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit16m_drag_end_point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit16m_old_source_pos": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit16m_old_source_pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit16m_old_target_pos": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14ConnectionEdit16m_old_target_pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit16m_inactive_color": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14ConnectionEdit14m_active_color": [
+      "address", "address"
     ]
   }
 }

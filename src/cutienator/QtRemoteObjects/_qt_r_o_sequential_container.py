@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,10 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtROSequentialContainer that has a ritual and that
   Python can call so far, 1 name in all: 'setValueType'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QtROSequentialContainer that Python can read are attributes, 3 in all:
+  'm_valueType', 'm_typeName', 'm_valueTypeName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +100,14 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtROSequentialContainer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_valueType = Field()
+  m_typeName = Field()
+  m_valueTypeName = Field()
 
   #  Virtual Variables
 
@@ -101,9 +115,102 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_valueType.GET
+  def _getM_valueType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QtROSequentialContainer::m_valueType'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtROSequentialContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaType QtROSequentialContainer::m_valueType
+    address = self.uglySide.call(
+        'ritual_get_23QtROSequentialContainer11m_valueType',
+    )
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @m_typeName.GET
+  def _getM_typeName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QtROSequentialContainer::m_typeName'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtROSequentialContainer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QtROSequentialContainer::m_typeName
+    address = self.uglySide.call(
+        'ritual_get_23QtROSequentialContainer10m_typeName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_valueTypeName.GET
+  def _getM_valueTypeName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QtROSequentialContainer::m_valueTypeName' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtROSequentialContainer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QtROSequentialContainer::m_valueTypeName
+    address = self.uglySide.call(
+        'ritual_get_23QtROSequentialContainer15m_valueTypeName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_valueType.SET
+  def _setM_valueType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QtROSequentialContainer::m_valueType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('m_valueType', value, QMetaType)
+    #  writes the data member QMetaType QtROSequentialContainer::m_valueType
+    self.uglySide.call(
+        'ritual_set_23QtROSequentialContainer11m_valueType',
+        self._valueOf(value),
+    )
+
+  @m_typeName.SET
+  def _setM_typeName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QtROSequentialContainer::m_typeName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_typeName', value, QByteArray)
+    #  writes the data member QByteArray QtROSequentialContainer::m_typeName
+    self.uglySide.call(
+        'ritual_set_23QtROSequentialContainer10m_typeName',
+        self._valueOf(value),
+    )
+
+  @m_valueTypeName.SET
+  def _setM_valueTypeName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QtROSequentialContainer::m_valueTypeName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_valueTypeName', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QtROSequentialContainer::m_valueTypeName
+    self.uglySide.call(
+        'ritual_set_23QtROSequentialContainer15m_valueTypeName',
+        self._valueOf(value),
+    )
 
   @overload(QByteArray)
   def setValueType(self, valueTypeName: QByteArray) -> None:
@@ -135,6 +242,18 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QtROSequentialContainer:
+    """
+    Gives a new QtROSequentialContainer made by Qt's copy constructor: a C++
+    QtROSequentialContainer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QtROSequentialContainer(self)
+
+  def __deepcopy__(self, memo: dict) -> QtROSequentialContainer:
+    """As '__copy__': C++ copies a QtROSequentialContainer whole."""
+    return QtROSequentialContainer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +297,29 @@ class QtROSequentialContainer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN23QtROSequentialContainerC1ERKN22QtMetaContainerPrivate8S'
         'equenceE',
         self._valueOf(lst),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QtROSequentialContainer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtROSequentialContainer::QtROSequentialContainer(const
+    QtROSequentialContainer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtrosequentialcontainer.html
+
+    Parameters
+    ----------
+
+    other : QtROSequentialContainer
+      Passed on as a value: Qt reads the C++ QtROSequentialContainer, which
+      stays Python's own.
+    """
+    #  QtROSequentialContainer::QtROSequentialContainer(const
+    #      QtROSequentialContainer &other)
+    self._noteCreation(QtROSequentialContainer, lambda: Rituals.call(
+        'ritual_ZN23QtROSequentialContainerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,3 +25,15 @@ void ritual_ZN21QBluetoothServiceInfo11AlternativeD1Ev(
     QBluetoothServiceInfo::Alternative *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBluetoothServiceInfo::Alternative::Alternative(const
+//      QBluetoothServiceInfo::Alternative &other)
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceInfo::Alternative *ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERKS0_(
+    const QBluetoothServiceInfo::Alternative *other) {
+  return new QBluetoothServiceInfo::Alternative(*other);
+}

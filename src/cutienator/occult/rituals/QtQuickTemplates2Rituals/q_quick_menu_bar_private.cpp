@@ -369,3 +369,77 @@ void ritual_drop_QQuickMenuBarPrivate__QQmlListProperty_QObject(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QQuickMenuBarPrivate::QQuickMenuBarPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickMenuBarPrivate *ritual_ZN20QQuickMenuBarPrivateC1Ev() {
+  return new QQuickMenuBarPrivate();
+}
+
+//  reads the data member bool QQuickMenuBarPrivate::closingCurrentMenu
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickMenuBarPrivate18closingCurrentMenu(
+    QQuickMenuBarPrivate *self) {
+  return self->closingCurrentMenu;
+}
+
+//  writes the data member bool QQuickMenuBarPrivate::closingCurrentMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMenuBarPrivate18closingCurrentMenu(
+    QQuickMenuBarPrivate *self,
+    bool value) {
+  self->closingCurrentMenu = value;
+}
+
+//  reads the data member bool QQuickMenuBarPrivate::altPressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickMenuBarPrivate10altPressed(
+    QQuickMenuBarPrivate *self) {
+  return self->altPressed;
+}
+
+//  writes the data member bool QQuickMenuBarPrivate::altPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMenuBarPrivate10altPressed(
+    QQuickMenuBarPrivate *self,
+    bool value) {
+  self->altPressed = value;
+}
+
+//  reads the data member bool QQuickMenuBarPrivate::currentMenuOpen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickMenuBarPrivate15currentMenuOpen(
+    QQuickMenuBarPrivate *self) {
+  return self->currentMenuOpen;
+}
+
+//  writes the data member bool QQuickMenuBarPrivate::currentMenuOpen
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMenuBarPrivate15currentMenuOpen(
+    QQuickMenuBarPrivate *self,
+    bool value) {
+  self->currentMenuOpen = value;
+}
+
+//  reads the data member QQmlComponent * QQuickMenuBarPrivate::delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_20QQuickMenuBarPrivate8delegate(
+    QQuickMenuBarPrivate *self) {
+  return self->delegate;
+}
+
+//  writes the data member QQmlComponent * QQuickMenuBarPrivate::delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMenuBarPrivate8delegate(
+    QQuickMenuBarPrivate *self,
+    QQmlComponent *value) {
+  self->delegate = value;
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

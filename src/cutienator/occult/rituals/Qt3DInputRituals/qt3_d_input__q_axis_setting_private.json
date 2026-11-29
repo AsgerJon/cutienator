@@ -8,6 +8,24 @@
     "ritual_ZN9Qt3DInput19QAxisSettingPrivateC1Ev": ["address"],
     "ritual_take_Qt3DInput_QAxisSettingPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput19QAxisSettingPrivate16m_deadZoneRadius": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput19QAxisSettingPrivate16m_deadZoneRadius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput19QAxisSettingPrivate6m_axes": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput19QAxisSettingPrivate6m_axes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput19QAxisSettingPrivate8m_smooth": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput19QAxisSettingPrivate8m_smooth": [
+      "nothing", "address", "bool"
     ]
   }
 }

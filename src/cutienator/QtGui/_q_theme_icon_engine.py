@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QIconEngine, QProxyIconEngine
@@ -44,7 +46,9 @@ class QThemeIconEngine(QProxyIconEngine):
   Every function of Qt's QThemeIconEngine that has a ritual and that Python
   can call so far, 5 names in all: 'clone', 'read', 'write', 'proxiedEngine',
   'key'. None can be made from Python: one comes out of a function of another
-  class that gives one back.
+  class that gives one back. The data members of Qt's QThemeIconEngine that
+  Python can read are attributes, 2 in all: 'm_iconName', 'm_themeKey'; see
+  the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -84,12 +88,35 @@ class QThemeIconEngine(QProxyIconEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QThemeIconEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_iconName = Field()
+  m_themeKey = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iconName.GET
+  def _getM_iconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QThemeIconEngine::m_iconName'.
+    """
+    #  reads the data member QString QThemeIconEngine::m_iconName
+    return self.uglySide.call('ritual_get_16QThemeIconEngine10m_iconName')
+
+  @m_themeKey.GET
+  def _getM_themeKey(self) -> int:
+    """
+    Reads Qt's data member 'uint QThemeIconEngine::m_themeKey'.
+    """
+    #  reads the data member uint QThemeIconEngine::m_themeKey
+    return self.uglySide.call('ritual_get_16QThemeIconEngine10m_themeKey')
 
   def clone(self) -> Optional[QIconEngine]:
     """
@@ -169,6 +196,28 @@ class QThemeIconEngine(QProxyIconEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iconName.SET
+  def _setM_iconName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QThemeIconEngine::m_iconName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_iconName', value, str)
+    #  writes the data member QString QThemeIconEngine::m_iconName
+    self.uglySide.call('ritual_set_16QThemeIconEngine10m_iconName', value)
+
+  @m_themeKey.SET
+  def _setM_themeKey(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QThemeIconEngine::m_themeKey'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_themeKey', value, int)
+    #  writes the data member uint QThemeIconEngine::m_themeKey
+    self.uglySide.call('ritual_set_16QThemeIconEngine10m_themeKey', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

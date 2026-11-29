@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlDelegateModelParts(QObject):
@@ -36,6 +43,8 @@ class QQmlDelegateModelParts(QObject):
   Every function of Qt's QQmlDelegateModelParts that has a ritual and that
   Python can call so far, 1 name in all: 'metaObject'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlDelegateModelParts that Python can read are
+  attributes, 2 in all: 'model', 'models'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +101,47 @@ class QQmlDelegateModelParts(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelParts, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
+  models = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlDelegateModel]:
+    """
+    Reads Qt's data member 'QQmlDelegateModel *
+    QQmlDelegateModelParts::model'.
+    """
+    #  reads the data member QQmlDelegateModel *
+    #      QQmlDelegateModelParts::model
+    address = self.uglySide.call('ritual_get_22QQmlDelegateModelParts5model')
+    from . import QQmlDelegateModel
+    return QQmlDelegateModel._cuteAt(address)
+
+  @models.GET
+  def _getModels(self) -> QList[QQmlPartsModel]:
+    """
+    Reads Qt's data member 'QList<QQmlPartsModel *>
+    QQmlDelegateModelParts::models' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlDelegateModelParts. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlPartsModel *>
+    #      QQmlDelegateModelParts::models
+    address = self.uglySide.call(
+        'ritual_get_22QQmlDelegateModelParts6models',
+    )
+    from . import QQmlPartsModel
+    return QList[QQmlPartsModel]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -124,6 +168,40 @@ class QQmlDelegateModelParts(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QQmlDelegateModel) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel *
+    QQmlDelegateModelParts::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModel
+    if not isinstance(value, (QQmlDelegateModel, NoneType)):
+      raise TypeException('model', value, QQmlDelegateModel, NoneType)
+    #  writes the data member QQmlDelegateModel *
+    #      QQmlDelegateModelParts::model
+    self.uglySide.call(
+        'ritual_set_22QQmlDelegateModelParts5model', self._addressOf(value),
+    )
+
+  @models.SET
+  def _setModels(self, value: QList[QQmlPartsModel]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlPartsModel *>
+    QQmlDelegateModelParts::models'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlPartsModel
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlPartsModel](value)
+    if not isinstance(value, QList[QQmlPartsModel]):
+      raise TypeException('models', value, QList[QQmlPartsModel])
+    #  writes the data member QList<QQmlPartsModel *>
+    #      QQmlDelegateModelParts::models
+    self.uglySide.call(
+        'ritual_set_22QQmlDelegateModelParts6models', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

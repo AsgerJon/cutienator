@@ -13,3 +13,41 @@ void ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSamplerDataD1Ev(
     QRhiShaderResourceBinding::Data::TextureAndOrSamplerData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::TextureAndOrSam
+//      plerData()
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data::TextureAndOrSamplerData *ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSamplerDataC1Ev() {
+  return new QRhiShaderResourceBinding::Data::TextureAndOrSamplerData();
+}
+
+//  QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::TextureAndOrSam
+//      plerData(const
+//      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData &other)
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data::TextureAndOrSamplerData *ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSamplerDataC1ERKS1_(
+    const QRhiShaderResourceBinding::Data::TextureAndOrSamplerData *other) {
+  return new QRhiShaderResourceBinding::Data::TextureAndOrSamplerData(
+      *other);
+}
+
+//  reads the data member int
+//      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QRhiShaderResourceBinding4Data23TextureAndOrSamplerData5count(
+    QRhiShaderResourceBinding::Data::TextureAndOrSamplerData *self) {
+  return self->count;
+}
+
+//  writes the data member int
+//      QRhiShaderResourceBinding::Data::TextureAndOrSamplerData::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data23TextureAndOrSamplerData5count(
+    QRhiShaderResourceBinding::Data::TextureAndOrSamplerData *self,
+    int value) {
+  self->count = value;
+}

@@ -135,3 +135,69 @@ bool ritual_take_QMetalRenderBuffer(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QMetalRenderBufferData * QMetalRenderBuffer::d
+extern "C" Q_DECL_EXPORT
+QMetalRenderBufferData *ritual_get_18QMetalRenderBuffer1d(
+    QMetalRenderBuffer *self) {
+  return self->d;
+}
+
+//  writes the data member QMetalRenderBufferData * QMetalRenderBuffer::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetalRenderBuffer1d(
+    QMetalRenderBuffer *self,
+    QMetalRenderBufferData *value) {
+  self->d = value;
+}
+
+//  reads the data member int QMetalRenderBuffer::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetalRenderBuffer7samples(QMetalRenderBuffer *self) {
+  return self->samples;
+}
+
+//  writes the data member int QMetalRenderBuffer::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetalRenderBuffer7samples(
+    QMetalRenderBuffer *self,
+    int value) {
+  self->samples = value;
+}
+
+//  reads the data member uint QMetalRenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QMetalRenderBuffer10generation(QMetalRenderBuffer *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QMetalRenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetalRenderBuffer10generation(
+    QMetalRenderBuffer *self,
+    uint value) {
+  self->generation = value;
+}
+
+//  reads the data member int QMetalRenderBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMetalRenderBuffer19lastActiveFrameSlot(
+    QMetalRenderBuffer *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QMetalRenderBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMetalRenderBuffer19lastActiveFrameSlot(
+    QMetalRenderBuffer *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+#endif  // QT_CONFIG(metal)

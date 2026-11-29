@@ -113,3 +113,28 @@ void ritual_drop_QVideoFrameTextures__QVideoFrameTexturesHandlesUPtr(
     QVideoFrameTexturesHandlesUPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QVideoFrameTextures::QVideoFrameTextures()
+extern "C" Q_DECL_EXPORT
+QVideoFrameTextures *ritual_ZN19QVideoFrameTexturesC1Ev() {
+  return new CuteQVideoFrameTextures();
+}
+
+//  reads the data member QVideoFrame QVideoFrameTextures::m_sourceFrame
+extern "C" Q_DECL_EXPORT
+QVideoFrame *ritual_get_19QVideoFrameTextures13m_sourceFrame(
+    QVideoFrameTextures *self) {
+  return &self->m_sourceFrame;
+}
+
+//  writes the data member QVideoFrame QVideoFrameTextures::m_sourceFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoFrameTextures13m_sourceFrame(
+    QVideoFrameTextures *self,
+    const QVideoFrame *value) {
+  self->m_sourceFrame = *value;
+}

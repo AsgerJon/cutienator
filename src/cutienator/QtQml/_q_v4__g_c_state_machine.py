@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,14 +38,25 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::GCStateMachine that has a ritual and that
   Python can call so far, 5 names in all: 'step', 'inProgress', 'reset',
   'transition', 'handleTimeout'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QV4::GCStateMachine that Python can read are attributes, 3 in all:
+  'state', 'deadline', 'collectTimings'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member std::chrono::microseconds
+    QV4::GCStateMachine::timeLimit': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member MemoryManager * QV4::GCStateMachine::mm':
+    gives 'QV4::MemoryManager', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  5 of the 10 functions Qt declares: 3 not a gap; 1 Qt's library has no name
-  for it, and its code in Qt's source does not compile apart from its file; 1
-  leans on 'QV4.
+  6 of the 11 functions Qt declares: 3 not a gap; 2 leans on 'QV4; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -103,9 +118,10 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::GCStateMachine::GCStateInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QV4::GCStateMachine::GCStateInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::GCStateMachine::GCStateInfo that Python can read are attributes, 1
+    in all: 'breakAfter'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -113,6 +129,9 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     - Qt's 'QV4::GCStateMachine::GCStateInfo::~GCStateInfo()': the
       destructor: Python removes its C++ QV4::GCStateMachine::GCStateInfo by
       it, and has no other use for it.
+    - Qt's 'reads the data member GCState (*)(GCStateMachine *, ExtraData &)
+      QV4::GCStateMachine::GCStateInfo::execute': gives a type Python has no
+      way to take yet.
 
     What to expect
     --------------
@@ -151,6 +170,13 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::GCStateMachine::GCStateInfo, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    breakAfter = Field()
 
     #  Virtual Variables
 
@@ -158,9 +184,36 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @breakAfter.GET
+    def _getBreakAfter(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QV4::GCStateMachine::GCStateInfo::breakAfter'.
+      """
+      #  reads the data member bool
+      #      QV4::GCStateMachine::GCStateInfo::breakAfter
+      return self.uglySide.call(
+          'ritual_get_3QV414GCStateMachine11GCStateInfo10breakAfter',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @breakAfter.SET
+    def _setBreakAfter(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QV4::GCStateMachine::GCStateInfo::breakAfter'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('breakAfter', value, bool)
+      #  writes the data member bool
+      #      QV4::GCStateMachine::GCStateInfo::breakAfter
+      self.uglySide.call(
+          'ritual_set_3QV414GCStateMachine11GCStateInfo10breakAfter', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,9 +223,61 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GCStateInfo:
+      """
+      Gives a new QV4::GCStateMachine::GCStateInfo made by Qt's copy
+      constructor: a C++ QV4::GCStateMachine::GCStateInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GCStateMachine.GCStateInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> GCStateInfo:
+      """As '__copy__': C++ copies a QV4::GCStateMachine::GCStateInfo whole."""
+      return GCStateMachine.GCStateInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::GCStateMachine::GCStateInfo::GCStateInfo()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-gcstatemachine-gcstateinfo.html#GCStateInfo
+      """
+      #  QV4::GCStateMachine::GCStateInfo::GCStateInfo()
+      self._noteCreation(GCStateMachine.GCStateInfo, lambda: Rituals.call(
+          'ritual_ZN3QV414GCStateMachine11GCStateInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: GCStateMachine.GCStateInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::GCStateMachine::GCStateInfo::GCStateInfo(const
+      QV4::GCStateMachine::GCStateInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-gcstatemachine-gcstateinfo.html#GCStateInfo
+
+      Parameters
+      ----------
+
+      other : GCStateMachine.GCStateInfo
+        Passed on as a value: Qt reads the C++
+        QV4::GCStateMachine::GCStateInfo, which stays Python's own.
+      """
+      #  QV4::GCStateMachine::GCStateInfo::GCStateInfo(const
+      #      QV4::GCStateMachine::GCStateInfo &other)
+      self._noteCreation(GCStateMachine.GCStateInfo, lambda: Rituals.call(
+          'ritual_ZN3QV414GCStateMachine11GCStateInfoC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,9 +312,10 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::GCStateMachine::StepTiming yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QV4::GCStateMachine::StepTiming yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::GCStateMachine::StepTiming that Python can read are attributes, 2 in
+    all: 'rolling_sum', 'count'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -255,6 +361,14 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::GCStateMachine::StepTiming, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rolling_sum = Field()
+    count = Field()
 
     #  Virtual Variables
 
@@ -262,9 +376,60 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rolling_sum.GET
+    def _getRolling_sum(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QV4::GCStateMachine::StepTiming::rolling_sum'.
+      """
+      #  reads the data member qint64
+      #      QV4::GCStateMachine::StepTiming::rolling_sum
+      return self.uglySide.call(
+          'ritual_get_3QV414GCStateMachine10StepTiming11rolling_sum',
+      )
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QV4::GCStateMachine::StepTiming::count'.
+      """
+      #  reads the data member qint64 QV4::GCStateMachine::StepTiming::count
+      return self.uglySide.call(
+          'ritual_get_3QV414GCStateMachine10StepTiming5count',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rolling_sum.SET
+    def _setRolling_sum(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QV4::GCStateMachine::StepTiming::rolling_sum'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('rolling_sum', value, int)
+      #  writes the data member qint64
+      #      QV4::GCStateMachine::StepTiming::rolling_sum
+      self.uglySide.call(
+          'ritual_set_3QV414GCStateMachine10StepTiming11rolling_sum', value,
+      )
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QV4::GCStateMachine::StepTiming::count'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member qint64 QV4::GCStateMachine::StepTiming::count
+      self.uglySide.call(
+          'ritual_set_3QV414GCStateMachine10StepTiming5count', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,9 +439,61 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> StepTiming:
+      """
+      Gives a new QV4::GCStateMachine::StepTiming made by Qt's copy
+      constructor: a C++ QV4::GCStateMachine::StepTiming of its own, which
+      Python owns, holding what this one holds.
+      """
+      return GCStateMachine.StepTiming(self)
+
+    def __deepcopy__(self, memo: dict) -> StepTiming:
+      """As '__copy__': C++ copies a QV4::GCStateMachine::StepTiming whole."""
+      return GCStateMachine.StepTiming(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::GCStateMachine::StepTiming::StepTiming()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-gcstatemachine-steptiming.html#StepTiming
+      """
+      #  QV4::GCStateMachine::StepTiming::StepTiming()
+      self._noteCreation(GCStateMachine.StepTiming, lambda: Rituals.call(
+          'ritual_ZN3QV414GCStateMachine10StepTimingC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: GCStateMachine.StepTiming) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::GCStateMachine::StepTiming::StepTiming(const
+      QV4::GCStateMachine::StepTiming &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-gcstatemachine-steptiming.html#StepTiming
+
+      Parameters
+      ----------
+
+      other : GCStateMachine.StepTiming
+        Passed on as a value: Qt reads the C++
+        QV4::GCStateMachine::StepTiming, which stays Python's own.
+      """
+      #  QV4::GCStateMachine::StepTiming::StepTiming(const
+      #      QV4::GCStateMachine::StepTiming &other)
+      self._noteCreation(GCStateMachine.StepTiming, lambda: Rituals.call(
+          'ritual_ZN3QV414GCStateMachine10StepTimingC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -315,6 +532,14 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::GCStateMachine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  state = Field()
+  deadline = Field()
+  collectTimings = Field()
 
   #  Virtual Variables
 
@@ -322,9 +547,82 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @state.GET
+  def _getState(self) -> GCState:
+    """
+    Reads Qt's data member 'QV4::GCStateMachine::GCState
+    QV4::GCStateMachine::state'.
+    """
+    #  reads the data member GCState QV4::GCStateMachine::state
+    return GCStateMachine.GCState(self.uglySide.call(
+        'ritual_get_3QV414GCStateMachine5state',
+    ))
+
+  @deadline.GET
+  def _getDeadline(self) -> QDeadlineTimer:
+    """
+    Reads Qt's data member 'QDeadlineTimer QV4::GCStateMachine::deadline' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::GCStateMachine. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDeadlineTimer QV4::GCStateMachine::deadline
+    address = self.uglySide.call('ritual_get_3QV414GCStateMachine8deadline')
+    from ..QtCore import QDeadlineTimer
+    return QDeadlineTimer._cuteInside(address, self)
+
+  @collectTimings.GET
+  def _getCollectTimings(self) -> bool:
+    """
+    Reads Qt's data member 'bool QV4::GCStateMachine::collectTimings'.
+    """
+    #  reads the data member bool QV4::GCStateMachine::collectTimings
+    return self.uglySide.call(
+        'ritual_get_3QV414GCStateMachine14collectTimings',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: GCState) -> None:
+    """
+    Writes Qt's data member 'QV4::GCStateMachine::GCState
+    QV4::GCStateMachine::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, GCStateMachine.GCState):
+      raise TypeException('state', value, GCStateMachine.GCState)
+    #  writes the data member GCState QV4::GCStateMachine::state
+    self.uglySide.call('ritual_set_3QV414GCStateMachine5state', value.value)
+
+  @deadline.SET
+  def _setDeadline(self, value: QDeadlineTimer) -> None:
+    """
+    Writes Qt's data member 'QDeadlineTimer QV4::GCStateMachine::deadline'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QDeadlineTimer
+    if not isinstance(value, QDeadlineTimer):
+      raise TypeException('deadline', value, QDeadlineTimer)
+    #  writes the data member QDeadlineTimer QV4::GCStateMachine::deadline
+    self.uglySide.call(
+        'ritual_set_3QV414GCStateMachine8deadline', self._valueOf(value),
+    )
+
+  @collectTimings.SET
+  def _setCollectTimings(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QV4::GCStateMachine::collectTimings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('collectTimings', value, bool)
+    #  writes the data member bool QV4::GCStateMachine::collectTimings
+    self.uglySide.call(
+        'ritual_set_3QV414GCStateMachine14collectTimings', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,15 +639,25 @@ class GCStateMachine(CuteMixin, metaclass=MetaCute):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::GCStateMachine::GCStateMachine()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'lcGcStepExecution'.
+    - Qt's 'QV4::GCStateMachine::GCStateMachine()': Qt's library has no name
+      for it, and its code in Qt's source does not compile apart from its
+      file: use of undeclared identifier 'lcGcStepExecution'.
+    - Qt's 'QV4::GCStateMachine::GCStateMachine(const QV4::GCStateMachine
+      &other)': leans on
+      'QV4::PersistentValueStorage::Iterator::Iterator(QV4::
+      PersistentValueStorage::Iterator const&)', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.GCStateMachine.__init__' has no cute function yet. Qt's "
         "'QV4::GCStateMachine::GCStateMachine()': Qt's library has no name "
         "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'lcGcStepExecution'.")
+        "its file: use of undeclared identifier 'lcGcStepExecution'. Qt's "
+        "'QV4::GCStateMachine::GCStateMachine(const QV4::GCStateMachine "
+        "&other)': leans on "
+        "'QV4::PersistentValueStorage::Iterator::Iterator(QV4::PersistentVal"
+        "ueStorage::Iterator const&)', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

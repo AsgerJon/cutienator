@@ -47,3 +47,60 @@ QScxmlInvokableServiceFactoryPrivate *ritual_ZN36QScxmlInvokableServiceFactoryPr
       *names,
       *parameters);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QScxmlExecutableContent::InvokeInfo
+//      QScxmlInvokableServiceFactoryPrivate::invokeInfo
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::InvokeInfo *ritual_get_36QScxmlInvokableServiceFactoryPrivate10invokeInfo(
+    QScxmlInvokableServiceFactoryPrivate *self) {
+  return &self->invokeInfo;
+}
+
+//  writes the data member QScxmlExecutableContent::InvokeInfo
+//      QScxmlInvokableServiceFactoryPrivate::invokeInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QScxmlInvokableServiceFactoryPrivate10invokeInfo(
+    QScxmlInvokableServiceFactoryPrivate *self,
+    const QScxmlExecutableContent::InvokeInfo *value) {
+  self->invokeInfo = *value;
+}
+
+//  reads the data member QList<QScxmlExecutableContent::StringId>
+//      QScxmlInvokableServiceFactoryPrivate::names
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_36QScxmlInvokableServiceFactoryPrivate5names(
+    QScxmlInvokableServiceFactoryPrivate *self) {
+  return &self->names;
+}
+
+//  writes the data member QList<QScxmlExecutableContent::StringId>
+//      QScxmlInvokableServiceFactoryPrivate::names
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QScxmlInvokableServiceFactoryPrivate5names(
+    QScxmlInvokableServiceFactoryPrivate *self,
+    const QList<int> *value) {
+  self->names = *value;
+}
+
+//  reads the data member QList<QScxmlExecutableContent::ParameterInfo>
+//      QScxmlInvokableServiceFactoryPrivate::parameters
+extern "C" Q_DECL_EXPORT
+QList<QScxmlExecutableContent::ParameterInfo> *ritual_get_36QScxmlInvokableServiceFactoryPrivate10parameters(
+    QScxmlInvokableServiceFactoryPrivate *self) {
+  return &self->parameters;
+}
+
+//  writes the data member QList<QScxmlExecutableContent::ParameterInfo>
+//      QScxmlInvokableServiceFactoryPrivate::parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QScxmlInvokableServiceFactoryPrivate10parameters(
+    QScxmlInvokableServiceFactoryPrivate *self,
+    const QList<QScxmlExecutableContent::ParameterInfo> *value) {
+  self->parameters = *value;
+}

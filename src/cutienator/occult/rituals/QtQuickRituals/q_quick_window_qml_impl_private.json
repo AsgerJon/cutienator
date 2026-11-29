@@ -8,6 +8,56 @@
     "ritual_ZN26QQuickWindowQmlImplPrivateC1Ev": ["address"],
     "ritual_take_QQuickWindowQmlImplPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate17componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate17componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate7visible": ["bool", "address"],
+    "ritual_set_26QQuickWindowQmlImplPrivate7visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate20visibleExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate20visibleExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate23visibilityExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate23visibilityExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate14rootItemMarker": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate14rootItemMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate30itemParentWindowChangeListener": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate30itemParentWindowChangeListener": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate12visualParent": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate12visualParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate1z": ["double", "address"],
+    "ritual_set_26QQuickWindowQmlImplPrivate1z": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickWindowQmlImplPrivate10screenInfo": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickWindowQmlImplPrivate10screenInfo": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -62,7 +64,9 @@ class QPlaceManager(QObject):
   'setLocales', 'compatiblePlace', 'matchingPlaces', 'finished',
   'errorOccurred', 'placeAdded', 'placeUpdated', 'placeRemoved',
   'categoryAdded', 'categoryUpdated', 'categoryRemoved', 'dataChanged'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlaceManager that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +164,28 @@ class QPlaceManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceManager, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPlaceManagerEngine]:
+    """
+    Reads Qt's data member 'QPlaceManagerEngine * QPlaceManager::d'.
+    """
+    #  reads the data member QPlaceManagerEngine * QPlaceManager::d
+    address = self.uglySide.call('ritual_get_13QPlaceManager1d')
+    from . import QPlaceManagerEngine
+    return QPlaceManagerEngine._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -542,6 +562,20 @@ class QPlaceManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QPlaceManagerEngine) -> None:
+    """
+    Writes Qt's data member 'QPlaceManagerEngine * QPlaceManager::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceManagerEngine
+    if not isinstance(value, (QPlaceManagerEngine, NoneType)):
+      raise TypeException('d', value, QPlaceManagerEngine, NoneType)
+    #  writes the data member QPlaceManagerEngine * QPlaceManager::d
+    self.uglySide.call(
+        'ritual_set_13QPlaceManager1d', self._addressOf(value),
+    )
 
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:

@@ -110,3 +110,81 @@ void ritual_ZN17DomResourcePixmap19clearAttributeAliasEv(
     DomResourcePixmap *self) {
   self->clearAttributeAlias();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomResourcePixmap::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DomResourcePixmap6m_text(DomResourcePixmap *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString DomResourcePixmap::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomResourcePixmap6m_text(
+    DomResourcePixmap *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QString DomResourcePixmap::m_attr_resource
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DomResourcePixmap15m_attr_resource(
+    DomResourcePixmap *self) {
+  return new QString(self->m_attr_resource);
+}
+
+//  writes the data member QString DomResourcePixmap::m_attr_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomResourcePixmap15m_attr_resource(
+    DomResourcePixmap *self,
+    const QString *value) {
+  self->m_attr_resource = *value;
+}
+
+//  reads the data member bool DomResourcePixmap::m_has_attr_resource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17DomResourcePixmap19m_has_attr_resource(
+    DomResourcePixmap *self) {
+  return self->m_has_attr_resource;
+}
+
+//  writes the data member bool DomResourcePixmap::m_has_attr_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomResourcePixmap19m_has_attr_resource(
+    DomResourcePixmap *self,
+    bool value) {
+  self->m_has_attr_resource = value;
+}
+
+//  reads the data member QString DomResourcePixmap::m_attr_alias
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DomResourcePixmap12m_attr_alias(
+    DomResourcePixmap *self) {
+  return new QString(self->m_attr_alias);
+}
+
+//  writes the data member QString DomResourcePixmap::m_attr_alias
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomResourcePixmap12m_attr_alias(
+    DomResourcePixmap *self,
+    const QString *value) {
+  self->m_attr_alias = *value;
+}
+
+//  reads the data member bool DomResourcePixmap::m_has_attr_alias
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17DomResourcePixmap16m_has_attr_alias(
+    DomResourcePixmap *self) {
+  return self->m_has_attr_alias;
+}
+
+//  writes the data member bool DomResourcePixmap::m_has_attr_alias
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomResourcePixmap16m_has_attr_alias(
+    DomResourcePixmap *self,
+    bool value) {
+  self->m_has_attr_alias = value;
+}

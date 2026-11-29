@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN19QAbstractFileEngine15ExtensionReturnD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QAbstractFileEngine15ExtensionReturnC1Ev": ["address"],
+    "ritual_ZN19QAbstractFileEngine15ExtensionReturnC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

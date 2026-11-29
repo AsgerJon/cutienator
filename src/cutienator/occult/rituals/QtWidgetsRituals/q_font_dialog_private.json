@@ -50,6 +50,130 @@
     ],
     "ritual_own_ZN18QFontDialogPrivate17helperPrepareShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate11familyAccel": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate11familyAccel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate10familyEdit": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate10familyEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate10familyList": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate10familyList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate10styleAccel": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate10styleAccel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate9styleEdit": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate9styleEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate9styleList": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate9styleList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate9sizeAccel": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate9sizeAccel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate8sizeEdit": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate8sizeEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate8sizeList": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate8sizeList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate7effects": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate7effects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate9strikeout": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate9strikeout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate9underline": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate9underline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate5color": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate6sample": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate6sample": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate10sampleEdit": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate10sampleEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate18writingSystemAccel": [
+      "address", "address"
+    ],
+    "ritual_set_18QFontDialogPrivate18writingSystemAccel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate18writingSystemCombo": [
+      "address", "address"
+    ],
+    "ritual_set_18QFontDialogPrivate18writingSystemCombo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate12buttonLayout": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate12buttonLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate13effectsLayout": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate13effectsLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate12sampleLayout": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate12sampleLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate16sampleEditLayout": [
+      "address", "address"
+    ],
+    "ritual_set_18QFontDialogPrivate16sampleEditLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate9buttonBox": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate9buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate6family": ["text", "address"],
+    "ritual_set_18QFontDialogPrivate6family": ["nothing", "address", "text"],
+    "ritual_get_18QFontDialogPrivate13writingSystem": ["int", "address"],
+    "ritual_set_18QFontDialogPrivate13writingSystem": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QFontDialogPrivate5style": ["text", "address"],
+    "ritual_set_18QFontDialogPrivate5style": ["nothing", "address", "text"],
+    "ritual_get_18QFontDialogPrivate4size": ["int", "address"],
+    "ritual_set_18QFontDialogPrivate4size": ["nothing", "address", "int"],
+    "ritual_get_18QFontDialogPrivate14smoothScalable": ["bool", "address"],
+    "ritual_set_18QFontDialogPrivate14smoothScalable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QFontDialogPrivate12selectedFont": ["address", "address"],
+    "ritual_set_18QFontDialogPrivate12selectedFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate25memberToDisconnectOnClose": [
+      "address", "address"
+    ],
+    "ritual_set_18QFontDialogPrivate25memberToDisconnectOnClose": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QFontDialogPrivate20optionsExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_18QFontDialogPrivate20optionsExplicitlySet": [
+      "nothing", "address", "bool"
     ]
   }
 }

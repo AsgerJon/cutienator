@@ -2515,3 +2515,57 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QCPainterEngineD1Ev(QCPainterEngine *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCPainterEngine::QCPainterEngine(const QCPainterEngine &other)
+extern "C" Q_DECL_EXPORT
+QCPainterEngine *ritual_ZN15QCPainterEngineC1ERKS_(
+    const QCPainterEngine *other) {
+  return new QCPainterEngine(*other);
+}
+
+//  reads the data member QCContext QCPainterEngine::ctx
+extern "C" Q_DECL_EXPORT
+QCContext *ritual_get_15QCPainterEngine3ctx(QCPainterEngine *self) {
+  return &self->ctx;
+}
+
+//  writes the data member QCContext QCPainterEngine::ctx
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QCPainterEngine3ctx(
+    QCPainterEngine *self,
+    const QCContext *value) {
+  self->ctx = *value;
+}
+
+//  reads the data member QCState QCPainterEngine::state
+extern "C" Q_DECL_EXPORT
+QCState *ritual_get_15QCPainterEngine5state(QCPainterEngine *self) {
+  return &self->state;
+}
+
+//  writes the data member QCState QCPainterEngine::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QCPainterEngine5state(
+    QCPainterEngine *self,
+    const QCState *value) {
+  self->state = *value;
+}
+
+//  reads the data member QCPainterRhiRenderer * QCPainterEngine::m_renderer
+extern "C" Q_DECL_EXPORT
+QCPainterRhiRenderer *ritual_get_15QCPainterEngine10m_renderer(
+    QCPainterEngine *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QCPainterRhiRenderer * QCPainterEngine::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QCPainterEngine10m_renderer(
+    QCPainterEngine *self,
+    QCPainterRhiRenderer *value) {
+  self->m_renderer = value;
+}

@@ -61,6 +61,10 @@
     "ritual_ZN18QGeoRoutingManagerC1EP24QGeoRoutingManagerEngineP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QGeoRoutingManager": ["bool", "address", "chars", "address"]
+    "ritual_take_QGeoRoutingManager": ["bool", "address", "chars", "address"],
+    "ritual_get_18QGeoRoutingManager5d_ptr": ["address", "address"],
+    "ritual_set_18QGeoRoutingManager5d_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

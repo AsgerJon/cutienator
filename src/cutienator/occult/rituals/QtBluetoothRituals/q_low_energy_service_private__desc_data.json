@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN24QLowEnergyServicePrivate8DescDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QLowEnergyServicePrivate8DescDataC1Ev": ["address"],
+    "ritual_ZN24QLowEnergyServicePrivate8DescDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate8DescData5value": [
+      "address", "address"
+    ],
+    "ritual_set_24QLowEnergyServicePrivate8DescData5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate8DescData4uuid": [
+      "address", "address"
+    ],
+    "ritual_set_24QLowEnergyServicePrivate8DescData4uuid": [
+      "nothing", "address", "address"
     ]
   }
 }

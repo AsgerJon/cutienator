@@ -11,9 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,7 +49,9 @@ class QRhiShaderResourceBindings(QRhiResource):
   that Python can call so far, 8 names in all: 'resourceType',
   'cbeginBindings', 'cendBindings', 'bindingAt', 'bindingCount',
   'isLayoutCompatible', 'create', 'updateResources'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QRhiShaderResourceBindings that Python can read are attributes, 2 in all:
+  'm_layoutDescHash', 'm_layoutDesc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +151,46 @@ class QRhiShaderResourceBindings(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiShaderResourceBindings, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_layoutDescHash = Field()
+  m_layoutDesc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layoutDescHash.GET
+  def _getM_layoutDescHash(self) -> int:
+    """
+    Reads Qt's data member 'size_t
+    QRhiShaderResourceBindings::m_layoutDescHash'.
+    """
+    #  reads the data member size_t
+    #      QRhiShaderResourceBindings::m_layoutDescHash
+    return self.uglySide.call(
+        'ritual_get_26QRhiShaderResourceBindings16m_layoutDescHash',
+    )
+
+  @m_layoutDesc.GET
+  def _getM_layoutDesc(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QVector<quint32>
+    QRhiShaderResourceBindings::m_layoutDesc' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRhiShaderResourceBindings. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<quint32>
+    #      QRhiShaderResourceBindings::m_layoutDesc
+    address = self.uglySide.call(
+        'ritual_get_26QRhiShaderResourceBindings12m_layoutDesc',
+    )
+    return QList['quint32']._cuteInside(address, self)
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -293,6 +332,39 @@ class QRhiShaderResourceBindings(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layoutDescHash.SET
+  def _setM_layoutDescHash(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t
+    QRhiShaderResourceBindings::m_layoutDescHash'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_layoutDescHash', value, int)
+    #  writes the data member size_t
+    #      QRhiShaderResourceBindings::m_layoutDescHash
+    self.uglySide.call(
+        'ritual_set_26QRhiShaderResourceBindings16m_layoutDescHash', value,
+    )
+
+  @m_layoutDesc.SET
+  def _setM_layoutDesc(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QVector<quint32>
+    QRhiShaderResourceBindings::m_layoutDesc'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('m_layoutDesc', value, QList['quint32'])
+    #  writes the data member QVector<quint32>
+    #      QRhiShaderResourceBindings::m_layoutDesc
+    self.uglySide.call(
+        'ritual_set_26QRhiShaderResourceBindings12m_layoutDesc',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

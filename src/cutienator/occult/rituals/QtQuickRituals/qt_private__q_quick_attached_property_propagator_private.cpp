@@ -203,3 +203,52 @@ void ritual_drop_QtPrivate_QQuickAttachedPropertyPropagatorPrivate__QList_QtPriv
     QList<QtPrivate::QQuickAttachedPropertyPropagator *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickattachedpropertypropagator_p.h>
+
+//  QtPrivate::QQuickAttachedPropertyPropagatorPrivate::QQuickAttachedPropert
+//      yPropagatorPrivate()
+extern "C" Q_DECL_EXPORT
+QtPrivate::QQuickAttachedPropertyPropagatorPrivate *ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivateC1Ev() {
+  return new CuteQtPrivate_QQuickAttachedPropertyPropagatorPrivate();
+}
+
+//  reads the data member QList<QQuickAttachedPropertyPropagator *>
+//      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedChildren
+extern "C" Q_DECL_EXPORT
+QList<QtPrivate::QQuickAttachedPropertyPropagator *> *ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16attachedChildren(
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate *self) {
+  return &self->attachedChildren;
+}
+
+//  writes the data member QList<QQuickAttachedPropertyPropagator *>
+//      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16attachedChildren(
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate *self,
+    const QList<QtPrivate::QQuickAttachedPropertyPropagator *> *value) {
+  self->attachedChildren = *value;
+}
+
+//  reads the data member const QMetaObject *
+//      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attacherMetaObjec
+//      t
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18attacherMetaObject(
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate *self) {
+  return self->attacherMetaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attacherMetaObjec
+//      t
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18attacherMetaObject(
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate *self,
+    const QMetaObject *value) {
+  self->attacherMetaObject = value;
+}

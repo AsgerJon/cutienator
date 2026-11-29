@@ -40,6 +40,14 @@
     ],
     "ritual_own_ZN25QQuickFusionBusyIndicator10itemChangeEN10QQuickItem10ItemChangeERKNS0_14ItemChangeDataE": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_25QQuickFusionBusyIndicator9m_running": ["bool", "address"],
+    "ritual_set_25QQuickFusionBusyIndicator9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickFusionBusyIndicator7m_color": ["address", "address"],
+    "ritual_set_25QQuickFusionBusyIndicator7m_color": [
+      "nothing", "address", "address"
     ]
   }
 }

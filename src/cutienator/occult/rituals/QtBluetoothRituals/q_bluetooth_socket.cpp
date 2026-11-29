@@ -877,3 +877,24 @@ qint64 ritual_own_ZN16QBluetoothSocket8readDataEPcx(
       data,
       maxSize);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBluetoothSocketBasePrivate *
+//      QBluetoothSocket::d_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothSocketBasePrivate *ritual_get_16QBluetoothSocket5d_ptr(
+    QBluetoothSocket *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QBluetoothSocketBasePrivate *
+//      QBluetoothSocket::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QBluetoothSocket5d_ptr(
+    QBluetoothSocket *self,
+    QBluetoothSocketBasePrivate *value) {
+  self->d_ptr = value;
+}

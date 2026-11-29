@@ -10,6 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QRhiNativeHandles
 
 
@@ -28,8 +32,8 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
   What exists
   -----------
 
-  No function of Qt's QRhiMetalNativeHandles yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiMetalNativeHandles yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -37,6 +41,11 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
   - Qt's 'QRhiMetalNativeHandles::~QRhiMetalNativeHandles()': the destructor:
     Python removes its C++ QRhiMetalNativeHandles by it, and has no other use
     for it.
+  - Qt's 'reads the data member MTLDevice * QRhiMetalNativeHandles::dev':
+    gives 'MTLDevice', which has no cute class yet.
+  - Qt's 'reads the data member MTLCommandQueue *
+    QRhiMetalNativeHandles::cmdQueue': gives 'MTLCommandQueue', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -93,9 +102,59 @@ class QRhiMetalNativeHandles(QRhiNativeHandles):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiMetalNativeHandles:
+    """
+    Gives a new QRhiMetalNativeHandles made by Qt's copy constructor: a C++
+    QRhiMetalNativeHandles of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiMetalNativeHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiMetalNativeHandles:
+    """As '__copy__': C++ copies a QRhiMetalNativeHandles whole."""
+    return QRhiMetalNativeHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiMetalNativeHandles::QRhiMetalNativeHandles()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetalnativehandles.html#QRhiMetalNativeHandles
+    """
+    #  QRhiMetalNativeHandles::QRhiMetalNativeHandles()
+    self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.call(
+        'ritual_ZN22QRhiMetalNativeHandlesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiMetalNativeHandles) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiMetalNativeHandles::QRhiMetalNativeHandles(const
+    QRhiMetalNativeHandles &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhimetalnativehandles.html#QRhiMetalNativeHandles
+
+    Parameters
+    ----------
+
+    other : QRhiMetalNativeHandles
+      Passed on as a value: Qt reads the C++ QRhiMetalNativeHandles, which
+      stays Python's own.
+    """
+    #  QRhiMetalNativeHandles::QRhiMetalNativeHandles(const
+    #      QRhiMetalNativeHandles &other)
+    self._noteCreation(QRhiMetalNativeHandles, lambda: Rituals.call(
+        'ritual_ZN22QRhiMetalNativeHandlesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

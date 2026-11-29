@@ -1218,6 +1218,17 @@ class QDir(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDir:
+    """
+    Gives a new QDir made by Qt's copy constructor: a C++ QDir of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QDir(self)
+
+  def __deepcopy__(self, memo: dict) -> QDir:
+    """As '__copy__': C++ copies a QDir whole."""
+    return QDir(self)
+
   @overload(int)
   def __getitem__(self, a0: int) -> str:
     """

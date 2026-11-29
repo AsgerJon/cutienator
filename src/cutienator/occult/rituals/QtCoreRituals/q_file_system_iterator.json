@@ -5,5 +5,17 @@
     "Changes made here are lost."
   ],
   "sigils": {
+    "ritual_get_19QFileSystemIterator7dirPath": ["text", "address"],
+    "ritual_set_19QFileSystemIterator7dirPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QFileSystemIterator8dirEntry": ["address", "address"],
+    "ritual_set_19QFileSystemIterator8dirEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QFileSystemIterator9lastError": ["int", "address"],
+    "ritual_set_19QFileSystemIterator9lastError": [
+      "nothing", "address", "int"
+    ]
   }
 }

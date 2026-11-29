@@ -1700,3 +1700,74 @@ bool ritual_own_ZN19QBlitterPaintEngine16drawCachedGlyphsEiPKjPK11QFixedPointP11
 }
 
 #endif  // !defined(QT_NO_BLITTABLE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_BLITTABLE)
+#include <QtCore/qlist.h>
+
+//  void QBlitterPaintEngine::drawRects(const QList<QRect> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine9drawRectsEPK5QRecti(
+    QBlitterPaintEngine *self,
+    const QList<QRect> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QBlitterPaintEngine::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine9drawRectsEPK6QRectFi(
+    QBlitterPaintEngine *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QBlitterPaintEngine::drawPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE(
+    QBlitterPaintEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QBlitterPaintEngine::drawPolygon(const QList<QPoint> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine11drawPolygonEPK6QPointiN12QPaintEngine15PolygonDrawModeE(
+    QBlitterPaintEngine *self,
+    const QList<QPoint> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QBlitterPaintEngine::fillPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine11fillPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE(
+    QBlitterPaintEngine *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->fillPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QBlitterPaintEngine::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK7QPointFi(
+    QBlitterPaintEngine *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QBlitterPaintEngine::drawPoints(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi(
+    QBlitterPaintEngine *self,
+    const QList<QPoint> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+#endif  // !defined(QT_NO_BLITTABLE)

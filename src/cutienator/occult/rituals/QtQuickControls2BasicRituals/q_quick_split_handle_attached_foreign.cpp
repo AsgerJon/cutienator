@@ -33,3 +33,25 @@ void ritual_ZN32QQuickSplitHandleAttachedForeignD1Ev(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  QQuickSplitHandleAttachedForeign::QQuickSplitHandleAttachedForeign()
+extern "C" Q_DECL_EXPORT
+QQuickSplitHandleAttachedForeign *ritual_ZN32QQuickSplitHandleAttachedForeignC1Ev() {
+  return new QQuickSplitHandleAttachedForeign();
+}
+
+//  QQuickSplitHandleAttachedForeign::QQuickSplitHandleAttachedForeign(const
+//      QQuickSplitHandleAttachedForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickSplitHandleAttachedForeign *ritual_ZN32QQuickSplitHandleAttachedForeignC1ERKS_(
+    const QQuickSplitHandleAttachedForeign *other) {
+  return new QQuickSplitHandleAttachedForeign(*other);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

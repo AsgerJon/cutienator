@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAnimationGroupForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QAnimationGroupForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAnimationGroupForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QAnimationGroupForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QAnimationGroupForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QAnimationGroupForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAnimationGroupForeign:
+    """
+    Gives a new QAnimationGroupForeign made by Qt's copy constructor: a C++
+    QAnimationGroupForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QAnimationGroupForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QAnimationGroupForeign:
+    """As '__copy__': C++ copies a QAnimationGroupForeign whole."""
+    return QAnimationGroupForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAnimationGroupForeign::QAnimationGroupForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qanimationgroupforeign.html#QAnimationGroupForeign
+    """
+    #  QAnimationGroupForeign::QAnimationGroupForeign()
+    self._noteCreation(QAnimationGroupForeign, lambda: Rituals.call(
+        'ritual_ZN22QAnimationGroupForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAnimationGroupForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAnimationGroupForeign::QAnimationGroupForeign(const
+    QAnimationGroupForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qanimationgroupforeign.html#QAnimationGroupForeign
+
+    Parameters
+    ----------
+
+    other : QAnimationGroupForeign
+      Passed on as a value: Qt reads the C++ QAnimationGroupForeign, which
+      stays Python's own.
+    """
+    #  QAnimationGroupForeign::QAnimationGroupForeign(const
+    #      QAnimationGroupForeign &other)
+    self._noteCreation(QAnimationGroupForeign, lambda: Rituals.call(
+        'ritual_ZN22QAnimationGroupForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

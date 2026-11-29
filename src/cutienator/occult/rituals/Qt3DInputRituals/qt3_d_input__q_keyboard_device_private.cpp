@@ -254,3 +254,44 @@ bool ritual_take_Qt3DInput_QKeyboardDevicePrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QKeyboardDevicePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QKeyboardHandler *
+//      Qt3DInput::QKeyboardDevicePrivate::m_activeInput
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QKeyboardHandler *ritual_get_9Qt3DInput22QKeyboardDevicePrivate13m_activeInput(
+    Qt3DInput::QKeyboardDevicePrivate *self) {
+  return self->m_activeInput;
+}
+
+//  writes the data member QKeyboardHandler *
+//      Qt3DInput::QKeyboardDevicePrivate::m_activeInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput22QKeyboardDevicePrivate13m_activeInput(
+    Qt3DInput::QKeyboardDevicePrivate *self,
+    Qt3DInput::QKeyboardHandler *value) {
+  self->m_activeInput = value;
+}
+
+//  reads the data member QStringList
+//      Qt3DInput::QKeyboardDevicePrivate::m_keyNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_9Qt3DInput22QKeyboardDevicePrivate10m_keyNames(
+    Qt3DInput::QKeyboardDevicePrivate *self) {
+  return &self->m_keyNames;
+}
+
+//  writes the data member QStringList
+//      Qt3DInput::QKeyboardDevicePrivate::m_keyNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput22QKeyboardDevicePrivate10m_keyNames(
+    Qt3DInput::QKeyboardDevicePrivate *self,
+    const QList<QString> *value) {
+  self->m_keyNames = *value;
+}

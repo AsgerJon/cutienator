@@ -53,6 +53,18 @@
     ],
     "ritual_own_ZN27QQuickContext2DImageTexture19textureForNextFrameEP10QSGTextureP12QQuickWindow": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_27QQuickContext2DImageTexture7m_image": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickContext2DImageTexture7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickContext2DImageTexture14m_displayImage": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickContext2DImageTexture14m_displayImage": [
+      "nothing", "address", "address"
     ]
   }
 }

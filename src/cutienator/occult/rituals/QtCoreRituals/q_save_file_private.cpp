@@ -383,3 +383,87 @@ bool ritual_own_ZN16QSaveFilePrivate14setPermissionsE6QFlagsIN11QFileDevice10Per
 #endif  // QT_CONFIG(temporaryfile)
 
 #endif  // QT_CONFIG(temporaryfile)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(temporaryfile)
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QSaveFilePrivate::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QSaveFilePrivate8fileName(QSaveFilePrivate *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString QSaveFilePrivate::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSaveFilePrivate8fileName(
+    QSaveFilePrivate *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+//  reads the data member QString QSaveFilePrivate::finalFileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QSaveFilePrivate13finalFileName(
+    QSaveFilePrivate *self) {
+  return new QString(self->finalFileName);
+}
+
+//  writes the data member QString QSaveFilePrivate::finalFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSaveFilePrivate13finalFileName(
+    QSaveFilePrivate *self,
+    const QString *value) {
+  self->finalFileName = *value;
+}
+
+//  reads the data member QFileDevice::FileError QSaveFilePrivate::writeError
+extern "C" Q_DECL_EXPORT
+QFileDevice::FileError ritual_get_16QSaveFilePrivate10writeError(
+    QSaveFilePrivate *self) {
+  return self->writeError;
+}
+
+//  writes the data member QFileDevice::FileError
+//      QSaveFilePrivate::writeError
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSaveFilePrivate10writeError(
+    QSaveFilePrivate *self,
+    QFileDevice::FileError value) {
+  self->writeError = value;
+}
+
+//  reads the data member bool QSaveFilePrivate::useTemporaryFile
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSaveFilePrivate16useTemporaryFile(
+    QSaveFilePrivate *self) {
+  return self->useTemporaryFile;
+}
+
+//  writes the data member bool QSaveFilePrivate::useTemporaryFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSaveFilePrivate16useTemporaryFile(
+    QSaveFilePrivate *self,
+    bool value) {
+  self->useTemporaryFile = value;
+}
+
+//  reads the data member bool QSaveFilePrivate::directWriteFallback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSaveFilePrivate19directWriteFallback(
+    QSaveFilePrivate *self) {
+  return self->directWriteFallback;
+}
+
+//  writes the data member bool QSaveFilePrivate::directWriteFallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSaveFilePrivate19directWriteFallback(
+    QSaveFilePrivate *self,
+    bool value) {
+  self->directWriteFallback = value;
+}
+
+#endif  // QT_CONFIG(temporaryfile)

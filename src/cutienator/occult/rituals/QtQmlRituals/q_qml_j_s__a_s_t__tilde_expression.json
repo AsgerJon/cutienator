@@ -28,6 +28,18 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST15TildeExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15TildeExpression10expression": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15TildeExpression10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15TildeExpression10tildeToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15TildeExpression10tildeToken": [
+      "nothing", "address", "address"
     ]
   }
 }

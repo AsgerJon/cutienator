@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Flag(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class Flag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGSceneDesc::Flag yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGSceneDesc::Flag yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QSSGSceneDesc::Flag that
+  Python can read are attributes, 2 in all: 'me', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +82,13 @@ class Flag(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::Flag, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  me = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -81,9 +96,55 @@ class Flag(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @me.GET
+  def _getMe(self) -> QMetaEnum:
+    """
+    Reads Qt's data member 'QMetaEnum QSSGSceneDesc::Flag::me' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGSceneDesc::Flag. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QMetaEnum QSSGSceneDesc::Flag::me
+    address = self.uglySide.call('ritual_get_13QSSGSceneDesc4Flag2me')
+    from ..QtCore import QMetaEnum
+    return QMetaEnum._cuteInside(address, self)
+
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGSceneDesc::Flag::value'.
+    """
+    #  reads the data member int QSSGSceneDesc::Flag::value
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc4Flag5value')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @me.SET
+  def _setMe(self, value: QMetaEnum) -> None:
+    """
+    Writes Qt's data member 'QMetaEnum QSSGSceneDesc::Flag::me'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaEnum
+    if not isinstance(value, QMetaEnum):
+      raise TypeException('me', value, QMetaEnum)
+    #  writes the data member QMetaEnum QSSGSceneDesc::Flag::me
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc4Flag2me', self._valueOf(value),
+    )
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGSceneDesc::Flag::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member int QSSGSceneDesc::Flag::value
+    self.uglySide.call('ritual_set_13QSSGSceneDesc4Flag5value', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +154,54 @@ class Flag(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Flag:
+    """
+    Gives a new QSSGSceneDesc::Flag made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Flag of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Flag(self)
+
+  def __deepcopy__(self, memo: dict) -> Flag:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Flag whole."""
+    return Flag(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Flag::Flag()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-flag.html#Flag
+    """
+    #  QSSGSceneDesc::Flag::Flag()
+    self._noteCreation(Flag, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc4FlagC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Flag) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Flag::Flag(const
+    QSSGSceneDesc::Flag &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-flag.html#Flag
+
+    Parameters
+    ----------
+
+    other : Flag
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Flag, which stays
+      Python's own.
+    """
+    #  QSSGSceneDesc::Flag::Flag(const QSSGSceneDesc::Flag &other)
+    self._noteCreation(Flag, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc4FlagC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum, WAIT
 from ..QtCore import QAbstractListModel, QHash, QStringList
@@ -59,7 +61,9 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
   'classificationFilterChanged', 'classificationStringFilterChanged',
   'handleAnchorAdded', 'handleAnchorRemoved', 'handleAnchorUpdated',
   'matchesAnchorFilter'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DXrSpatialAnchorListModel that Python can read are attributes, 2 in
+  all: 'm_filterMode', 'm_classFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +159,45 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrSpatialAnchorListModel, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_filterMode = Field()
+  m_classFilter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filterMode.GET
+  def _getM_filterMode(self) -> FilterMode:
+    """
+    Reads Qt's data member 'QQuick3DXrSpatialAnchorListModel::FilterMode
+    QQuick3DXrSpatialAnchorListModel::m_filterMode'.
+    """
+    #  reads the data member FilterMode
+    #      QQuick3DXrSpatialAnchorListModel::m_filterMode
+    return QQuick3DXrSpatialAnchorListModel.FilterMode(self.uglySide.call(
+        'ritual_get_32QQuick3DXrSpatialAnchorListModel12m_filterMode',
+    ))
+
+  @m_classFilter.GET
+  def _getM_classFilter(self) -> ClassificationFlags:
+    """
+    Reads Qt's data member
+    'QQuick3DXrSpatialAnchorListModel::ClassificationFlags
+    QQuick3DXrSpatialAnchorListModel::m_classFilter'.
+    """
+    #  reads the data member ClassificationFlags
+    #      QQuick3DXrSpatialAnchorListModel::m_classFilter
+    return QQuick3DXrSpatialAnchorListModel.ClassificationFlags(
+        self.uglySide.call(
+            'ritual_get_32QQuick3DXrSpatialAnchorListModel13m_classFilter',
+        ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -382,6 +419,41 @@ class QQuick3DXrSpatialAnchorListModel(QAbstractListModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filterMode.SET
+  def _setM_filterMode(self, value: FilterMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrSpatialAnchorListModel::FilterMode
+    QQuick3DXrSpatialAnchorListModel::m_filterMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrSpatialAnchorListModel.FilterMode):
+      raise TypeException(
+          'm_filterMode', value, QQuick3DXrSpatialAnchorListModel.FilterMode)
+    #  writes the data member FilterMode
+    #      QQuick3DXrSpatialAnchorListModel::m_filterMode
+    self.uglySide.call(
+        'ritual_set_32QQuick3DXrSpatialAnchorListModel12m_filterMode',
+        value.value,
+    )
+
+  @m_classFilter.SET
+  def _setM_classFilter(self, value: ClassificationFlags) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DXrSpatialAnchorListModel::ClassificationFlags
+    QQuick3DXrSpatialAnchorListModel::m_classFilter'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrSpatialAnchorListModel.ClassificationFlags):
+      raise TypeException(
+          'm_classFilter', value, QQuick3DXrSpatialAnchorListModel.ClassificationFlags)
+    #  writes the data member ClassificationFlags
+    #      QQuick3DXrSpatialAnchorListModel::m_classFilter
+    self.uglySide.call(
+        'ritual_set_32QQuick3DXrSpatialAnchorListModel13m_classFilter',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

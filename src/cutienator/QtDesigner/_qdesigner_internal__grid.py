@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +61,10 @@ class Grid(CuteMixin, metaclass=MetaCute):
   'visible', 'setVisible', 'snapX', 'setSnapX', 'snapY', 'setSnapY',
   'deltaX', 'setDeltaX', 'deltaY', 'setDeltaY', 'paint', 'snapPoint',
   'widgetHandleAdjustX', 'widgetHandleAdjustY', '__eq__', '__ne__',
-  'snapValue'. It can be made from Python, in 1 way; see '__init__'.
+  'snapValue'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's qdesigner_internal::Grid that Python can read are
+  attributes, 5 in all: 'm_visible', 'm_snapX', 'm_snapY', 'm_deltaX',
+  'm_deltaY'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +113,68 @@ class Grid(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::Grid, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_visible = Field()
+  m_snapX = Field()
+  m_snapY = Field()
+  m_deltaX = Field()
+  m_deltaY = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::Grid::m_visible'.
+    """
+    #  reads the data member bool qdesigner_internal::Grid::m_visible
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal4Grid9m_visible',
+    )
+
+  @m_snapX.GET
+  def _getM_snapX(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::Grid::m_snapX'.
+    """
+    #  reads the data member bool qdesigner_internal::Grid::m_snapX
+    return self.uglySide.call('ritual_get_18qdesigner_internal4Grid7m_snapX')
+
+  @m_snapY.GET
+  def _getM_snapY(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::Grid::m_snapY'.
+    """
+    #  reads the data member bool qdesigner_internal::Grid::m_snapY
+    return self.uglySide.call('ritual_get_18qdesigner_internal4Grid7m_snapY')
+
+  @m_deltaX.GET
+  def _getM_deltaX(self) -> int:
+    """
+    Reads Qt's data member 'int qdesigner_internal::Grid::m_deltaX'.
+    """
+    #  reads the data member int qdesigner_internal::Grid::m_deltaX
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal4Grid8m_deltaX',
+    )
+
+  @m_deltaY.GET
+  def _getM_deltaY(self) -> int:
+    """
+    Reads Qt's data member 'int qdesigner_internal::Grid::m_deltaY'.
+    """
+    #  reads the data member int qdesigner_internal::Grid::m_deltaY
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal4Grid8m_deltaY',
+    )
 
   @overload()
   @overload(bool)
@@ -292,6 +353,67 @@ class Grid(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool qdesigner_internal::Grid::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool qdesigner_internal::Grid::m_visible
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal4Grid9m_visible', value,
+    )
+
+  @m_snapX.SET
+  def _setM_snapX(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool qdesigner_internal::Grid::m_snapX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_snapX', value, bool)
+    #  writes the data member bool qdesigner_internal::Grid::m_snapX
+    self.uglySide.call('ritual_set_18qdesigner_internal4Grid7m_snapX', value)
+
+  @m_snapY.SET
+  def _setM_snapY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool qdesigner_internal::Grid::m_snapY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_snapY', value, bool)
+    #  writes the data member bool qdesigner_internal::Grid::m_snapY
+    self.uglySide.call('ritual_set_18qdesigner_internal4Grid7m_snapY', value)
+
+  @m_deltaX.SET
+  def _setM_deltaX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int qdesigner_internal::Grid::m_deltaX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_deltaX', value, int)
+    #  writes the data member int qdesigner_internal::Grid::m_deltaX
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal4Grid8m_deltaX', value,
+    )
+
+  @m_deltaY.SET
+  def _setM_deltaY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int qdesigner_internal::Grid::m_deltaY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_deltaY', value, int)
+    #  writes the data member int qdesigner_internal::Grid::m_deltaY
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal4Grid8m_deltaY', value,
+    )
+
   @overload(bool)
   def setVisible(self, visible: bool) -> None:
     """
@@ -387,6 +509,18 @@ class Grid(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Grid:
+    """
+    Gives a new qdesigner_internal::Grid made by Qt's copy constructor: a C++
+    qdesigner_internal::Grid of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Grid(self)
+
+  def __deepcopy__(self, memo: dict) -> Grid:
+    """As '__copy__': C++ copies a qdesigner_internal::Grid whole."""
+    return Grid(self)
+
   @overload(THIS)
   def __eq__(self, rhs: Grid) -> bool:
     """
@@ -462,6 +596,26 @@ class Grid(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::Grid::Grid()
     self._noteCreation(Grid, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal4GridC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Grid) -> None:
+    """
+    Notes what was given, for Qt's 'qdesigner_internal::Grid::Grid(const
+    qdesigner_internal::Grid &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdesigner_internal-grid.html#Grid
+
+    Parameters
+    ----------
+
+    other : Grid
+      Passed on as a value: Qt reads the C++ qdesigner_internal::Grid, which
+      stays Python's own.
+    """
+    #  qdesigner_internal::Grid::Grid(const qdesigner_internal::Grid &other)
+    self._noteCreation(Grid, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal4GridC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

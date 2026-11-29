@@ -264,3 +264,237 @@ QStaticTextPrivate *ritual_ZN18QStaticTextPrivate3getEPK11QStaticText(
     const QStaticText *q) {
   return QStaticTextPrivate::get(q);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qsize.h>
+#include <QtGui/qtransform.h>
+#include <QtGui/qtextoption.h>
+
+//  reads the data member QAtomicInt QStaticTextPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_18QStaticTextPrivate3ref(QStaticTextPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QStaticTextPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate3ref(
+    QStaticTextPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QString QStaticTextPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QStaticTextPrivate4text(QStaticTextPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QStaticTextPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate4text(
+    QStaticTextPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QFont QStaticTextPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QStaticTextPrivate4font(QStaticTextPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QStaticTextPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate4font(
+    QStaticTextPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member qreal QStaticTextPrivate::textWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QStaticTextPrivate9textWidth(QStaticTextPrivate *self) {
+  return self->textWidth;
+}
+
+//  writes the data member qreal QStaticTextPrivate::textWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate9textWidth(
+    QStaticTextPrivate *self,
+    qreal value) {
+  self->textWidth = value;
+}
+
+//  reads the data member QSizeF QStaticTextPrivate::actualSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_18QStaticTextPrivate10actualSize(
+    QStaticTextPrivate *self) {
+  return &self->actualSize;
+}
+
+//  writes the data member QSizeF QStaticTextPrivate::actualSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate10actualSize(
+    QStaticTextPrivate *self,
+    const QSizeF *value) {
+  self->actualSize = *value;
+}
+
+//  reads the data member QPointF QStaticTextPrivate::position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QStaticTextPrivate8position(QStaticTextPrivate *self) {
+  return &self->position;
+}
+
+//  writes the data member QPointF QStaticTextPrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate8position(
+    QStaticTextPrivate *self,
+    const QPointF *value) {
+  self->position = *value;
+}
+
+//  reads the data member QTransform QStaticTextPrivate::matrix
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_18QStaticTextPrivate6matrix(
+    QStaticTextPrivate *self) {
+  return &self->matrix;
+}
+
+//  writes the data member QTransform QStaticTextPrivate::matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate6matrix(
+    QStaticTextPrivate *self,
+    const QTransform *value) {
+  self->matrix = *value;
+}
+
+//  reads the data member QStaticTextItem * QStaticTextPrivate::items
+extern "C" Q_DECL_EXPORT
+QStaticTextItem *ritual_get_18QStaticTextPrivate5items(
+    QStaticTextPrivate *self) {
+  return self->items;
+}
+
+//  writes the data member QStaticTextItem * QStaticTextPrivate::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate5items(
+    QStaticTextPrivate *self,
+    QStaticTextItem *value) {
+  self->items = value;
+}
+
+//  reads the data member int QStaticTextPrivate::itemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStaticTextPrivate9itemCount(QStaticTextPrivate *self) {
+  return self->itemCount;
+}
+
+//  writes the data member int QStaticTextPrivate::itemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate9itemCount(
+    QStaticTextPrivate *self,
+    int value) {
+  self->itemCount = value;
+}
+
+//  reads the data member QFixedPoint * QStaticTextPrivate::positionPool
+extern "C" Q_DECL_EXPORT
+QFixedPoint *ritual_get_18QStaticTextPrivate12positionPool(
+    QStaticTextPrivate *self) {
+  return self->positionPool;
+}
+
+//  writes the data member QFixedPoint * QStaticTextPrivate::positionPool
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate12positionPool(
+    QStaticTextPrivate *self,
+    QFixedPoint *value) {
+  self->positionPool = value;
+}
+
+//  reads the data member QTextOption QStaticTextPrivate::textOption
+extern "C" Q_DECL_EXPORT
+QTextOption *ritual_get_18QStaticTextPrivate10textOption(
+    QStaticTextPrivate *self) {
+  return &self->textOption;
+}
+
+//  writes the data member QTextOption QStaticTextPrivate::textOption
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate10textOption(
+    QStaticTextPrivate *self,
+    const QTextOption *value) {
+  self->textOption = *value;
+}
+
+//  reads the data member unsigned char QStaticTextPrivate::needsRelayout
+extern "C" Q_DECL_EXPORT
+unsigned char ritual_get_18QStaticTextPrivate13needsRelayout(
+    QStaticTextPrivate *self) {
+  return self->needsRelayout;
+}
+
+//  writes the data member unsigned char QStaticTextPrivate::needsRelayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate13needsRelayout(
+    QStaticTextPrivate *self,
+    unsigned char value) {
+  self->needsRelayout = value;
+}
+
+//  reads the data member unsigned char
+//      QStaticTextPrivate::useBackendOptimizations
+extern "C" Q_DECL_EXPORT
+unsigned char ritual_get_18QStaticTextPrivate23useBackendOptimizations(
+    QStaticTextPrivate *self) {
+  return self->useBackendOptimizations;
+}
+
+//  writes the data member unsigned char
+//      QStaticTextPrivate::useBackendOptimizations
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate23useBackendOptimizations(
+    QStaticTextPrivate *self,
+    unsigned char value) {
+  self->useBackendOptimizations = value;
+}
+
+//  reads the data member unsigned char QStaticTextPrivate::textFormat
+extern "C" Q_DECL_EXPORT
+unsigned char ritual_get_18QStaticTextPrivate10textFormat(
+    QStaticTextPrivate *self) {
+  return self->textFormat;
+}
+
+//  writes the data member unsigned char QStaticTextPrivate::textFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate10textFormat(
+    QStaticTextPrivate *self,
+    unsigned char value) {
+  self->textFormat = value;
+}
+
+//  reads the data member unsigned char
+//      QStaticTextPrivate::untransformedCoordinates
+extern "C" Q_DECL_EXPORT
+unsigned char ritual_get_18QStaticTextPrivate24untransformedCoordinates(
+    QStaticTextPrivate *self) {
+  return self->untransformedCoordinates;
+}
+
+//  writes the data member unsigned char
+//      QStaticTextPrivate::untransformedCoordinates
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStaticTextPrivate24untransformedCoordinates(
+    QStaticTextPrivate *self,
+    unsigned char value) {
+  self->untransformedCoordinates = value;
+}

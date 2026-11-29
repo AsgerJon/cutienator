@@ -11,12 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..QtCore import QList
 
 
 class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
@@ -32,11 +32,11 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMediaTimeRange that has a ritual and that Python
-  can call so far, 16 names in all: 'swap', 'detach', 'earliestTime',
-  'latestTime', 'isEmpty', 'isContinuous', 'contains', 'addInterval',
-  'addTimeRange', 'removeInterval', 'removeTimeRange', '__iadd__',
-  '__isub__', 'clear', '__eq__', '__ne__'. It can be made from Python, in 4
-  ways; see '__init__'.
+  can call so far, 17 names in all: 'swap', 'detach', 'earliestTime',
+  'latestTime', 'intervals', 'isEmpty', 'isContinuous', 'contains',
+  'addInterval', 'addTimeRange', 'removeInterval', 'removeTimeRange',
+  '__iadd__', '__isub__', 'clear', '__eq__', '__ne__'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     &&other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QMediaTimeRange &QMediaTimeRange::operator=(const Interval &a0)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -66,9 +64,6 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMediaTimeRange back gives a copy the ritual made for
     Python, in a new cute QMediaTimeRange.
-  - Each name of Qt's QMediaTimeRange that has no cute function yet,
-    'intervals', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The classes Qt writes inside QMediaTimeRange, each a class in here as in
@@ -90,7 +85,9 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QMediaTimeRange::Interval that has a ritual and
     that Python can call so far, 8 names in all: 'start', 'end', 'contains',
     'isNormal', 'normalized', 'translated', '__eq__', '__ne__'. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QMediaTimeRange::Interval that Python can read are attributes, 2 in all:
+    's', 'e'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -135,12 +132,36 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QMediaTimeRange::Interval, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    s = Field()
+    e = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @s.GET
+    def _getS(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QMediaTimeRange::Interval::s'.
+      """
+      #  reads the data member qint64 QMediaTimeRange::Interval::s
+      return self.uglySide.call('ritual_get_15QMediaTimeRange8Interval1s')
+
+    @e.GET
+    def _getE(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QMediaTimeRange::Interval::e'.
+      """
+      #  reads the data member qint64 QMediaTimeRange::Interval::e
+      return self.uglySide.call('ritual_get_15QMediaTimeRange8Interval1e')
 
     def start(self) -> int:
       """
@@ -248,6 +269,28 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @s.SET
+    def _setS(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QMediaTimeRange::Interval::s'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('s', value, int)
+      #  writes the data member qint64 QMediaTimeRange::Interval::s
+      self.uglySide.call('ritual_set_15QMediaTimeRange8Interval1s', value)
+
+    @e.SET
+    def _setE(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QMediaTimeRange::Interval::e'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('e', value, int)
+      #  writes the data member qint64 QMediaTimeRange::Interval::e
+      self.uglySide.call('ritual_set_15QMediaTimeRange8Interval1e', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +298,18 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Interval:
+      """
+      Gives a new QMediaTimeRange::Interval made by Qt's copy constructor: a
+      C++ QMediaTimeRange::Interval of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QMediaTimeRange.Interval(self)
+
+    def __deepcopy__(self, memo: dict) -> Interval:
+      """As '__copy__': C++ copies a QMediaTimeRange::Interval whole."""
+      return QMediaTimeRange.Interval(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QMediaTimeRange.Interval) -> bool:
@@ -358,6 +413,30 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
           'ritual_ZN15QMediaTimeRange8IntervalC1Exx', start, end,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QMediaTimeRange.Interval) -> None:
+      """
+      Notes what was given, for Qt's
+      'QMediaTimeRange::Interval::Interval(const QMediaTimeRange::Interval
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmediatimerange-interval.html#Interval
+
+      Parameters
+      ----------
+
+      other : QMediaTimeRange.Interval
+        Passed on as a value: Qt reads the C++ QMediaTimeRange::Interval,
+        which stays Python's own.
+      """
+      #  QMediaTimeRange::Interval::Interval(const QMediaTimeRange::Interval
+      #      &other)
+      self._noteCreation(QMediaTimeRange.Interval, lambda: Rituals.call(
+          'ritual_ZN15QMediaTimeRange8IntervalC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,6 +456,19 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QMediaTimeRange::Interval>': the list of
+  #  QMediaTimeRange::Interval, which 'QList[Interval]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QMediaTimeRange::Interval.
+  QList.createKind(
+      Interval, 'value',
+      make='ritual_list_make_QMediaTimeRange__Interval',
+      add='ritual_list_add_QMediaTimeRange__Interval',
+      size='ritual_list_size_QMediaTimeRange__Interval',
+      at='ritual_list_at_QMediaTimeRange__Interval',
+      drop='ritual_list_drop_QMediaTimeRange__Interval',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,6 +523,23 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     #  qint64 QMediaTimeRange::latestTime() const
     return self.uglySide.call('ritual_ZNK15QMediaTimeRange10latestTimeEv')
 
+  def intervals(self) -> QList[Interval]:
+    """
+    Calls Qt's 'QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals()
+    const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmediatimerange.html#intervals
+
+    Returns
+    -------
+
+    QList[Interval]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals() const
+    address = self.uglySide.call('ritual_ZNK15QMediaTimeRange9intervalsEv')
+    return QList[QMediaTimeRange.Interval]._cuteOwning(address)
+
   def isEmpty(self) -> bool:
     """
     Calls Qt's 'bool QMediaTimeRange::isEmpty() const'.
@@ -476,6 +585,18 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMediaTimeRange:
+    """
+    Gives a new QMediaTimeRange made by Qt's copy constructor: a C++
+    QMediaTimeRange of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMediaTimeRange(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaTimeRange:
+    """As '__copy__': C++ copies a QMediaTimeRange whole."""
+    return QMediaTimeRange(self)
 
   @overload(THIS)
   def __iadd__(self, a0: QMediaTimeRange) -> QMediaTimeRange:
@@ -911,14 +1032,3 @@ class QMediaTimeRange(CuteMixin, metaclass=MetaCute):
     """
     #  void QMediaTimeRange::clear()
     self.uglySide.call('ritual_ZN15QMediaTimeRange5clearEv')
-
-  @staticmethod
-  def intervals(*__, **_) -> Never:
-    """
-    Qt's 'QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMediaTimeRange.intervals' has no cute function yet. Qt's "
-        "'QList<QMediaTimeRange::Interval> QMediaTimeRange::intervals() "
-        "const': gives a type Python has no way to take yet.")

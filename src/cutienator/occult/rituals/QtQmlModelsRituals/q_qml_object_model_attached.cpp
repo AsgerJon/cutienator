@@ -407,3 +407,28 @@ bool ritual_take_QQmlObjectModelAttached(
 
 #endif  // QT_CONFIG(qml_object_model)
 #endif  // QT_CONFIG(qml_object_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_object_model)
+#if QT_CONFIG(qml_object_model)
+
+//  reads the data member int QQmlObjectModelAttached::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQmlObjectModelAttached7m_index(
+    QQmlObjectModelAttached *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQmlObjectModelAttached::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlObjectModelAttached7m_index(
+    QQmlObjectModelAttached *self,
+    int value) {
+  self->m_index = value;
+}
+
+#endif  // QT_CONFIG(qml_object_model)
+#endif  // QT_CONFIG(qml_object_model)

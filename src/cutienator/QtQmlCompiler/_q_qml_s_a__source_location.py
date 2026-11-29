@@ -277,6 +277,18 @@ class SourceLocation(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SourceLocation:
+    """
+    Gives a new QQmlSA::SourceLocation made by Qt's copy constructor: a C++
+    QQmlSA::SourceLocation of its own, which Python owns, holding what this
+    one holds.
+    """
+    return SourceLocation(self)
+
+  def __deepcopy__(self, memo: dict) -> SourceLocation:
+    """As '__copy__': C++ copies a QQmlSA::SourceLocation whole."""
+    return SourceLocation(self)
+
   @overload(THIS)
   def __eq__(self, rhs: SourceLocation) -> bool:
     """

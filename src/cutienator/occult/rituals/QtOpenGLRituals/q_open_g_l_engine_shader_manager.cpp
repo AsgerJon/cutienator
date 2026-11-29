@@ -377,3 +377,187 @@ bool ritual_take_QOpenGLEngineShaderManager(
     void *call) {
   return static_cast<CuteQOpenGLEngineShaderManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtransform.h>
+
+//  reads the data member QOpenGLEngineSharedShaders *
+//      QOpenGLEngineShaderManager::sharedShaders
+extern "C" Q_DECL_EXPORT
+QOpenGLEngineSharedShaders *ritual_get_26QOpenGLEngineShaderManager13sharedShaders(
+    QOpenGLEngineShaderManager *self) {
+  return self->sharedShaders;
+}
+
+//  writes the data member QOpenGLEngineSharedShaders *
+//      QOpenGLEngineShaderManager::sharedShaders
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager13sharedShaders(
+    QOpenGLEngineShaderManager *self,
+    QOpenGLEngineSharedShaders *value) {
+  self->sharedShaders = value;
+}
+
+//  reads the data member QOpenGLContext * QOpenGLEngineShaderManager::ctx
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_26QOpenGLEngineShaderManager3ctx(
+    QOpenGLEngineShaderManager *self) {
+  return self->ctx;
+}
+
+//  writes the data member QOpenGLContext * QOpenGLEngineShaderManager::ctx
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager3ctx(
+    QOpenGLEngineShaderManager *self,
+    QOpenGLContext *value) {
+  self->ctx = value;
+}
+
+//  reads the data member bool
+//      QOpenGLEngineShaderManager::shaderProgNeedsChanging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QOpenGLEngineShaderManager23shaderProgNeedsChanging(
+    QOpenGLEngineShaderManager *self) {
+  return self->shaderProgNeedsChanging;
+}
+
+//  writes the data member bool
+//      QOpenGLEngineShaderManager::shaderProgNeedsChanging
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager23shaderProgNeedsChanging(
+    QOpenGLEngineShaderManager *self,
+    bool value) {
+  self->shaderProgNeedsChanging = value;
+}
+
+//  reads the data member bool QOpenGLEngineShaderManager::complexGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QOpenGLEngineShaderManager15complexGeometry(
+    QOpenGLEngineShaderManager *self) {
+  return self->complexGeometry;
+}
+
+//  writes the data member bool QOpenGLEngineShaderManager::complexGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager15complexGeometry(
+    QOpenGLEngineShaderManager *self,
+    bool value) {
+  self->complexGeometry = value;
+}
+
+//  reads the data member QTransform
+//      QOpenGLEngineShaderManager::brushTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_26QOpenGLEngineShaderManager14brushTransform(
+    QOpenGLEngineShaderManager *self) {
+  return &self->brushTransform;
+}
+
+//  writes the data member QTransform
+//      QOpenGLEngineShaderManager::brushTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager14brushTransform(
+    QOpenGLEngineShaderManager *self,
+    const QTransform *value) {
+  self->brushTransform = *value;
+}
+
+//  reads the data member int QOpenGLEngineShaderManager::srcPixelType
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QOpenGLEngineShaderManager12srcPixelType(
+    QOpenGLEngineShaderManager *self) {
+  return self->srcPixelType;
+}
+
+//  writes the data member int QOpenGLEngineShaderManager::srcPixelType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager12srcPixelType(
+    QOpenGLEngineShaderManager *self,
+    int value) {
+  self->srcPixelType = value;
+}
+
+//  reads the data member OpacityMode QOpenGLEngineShaderManager::opacityMode
+extern "C" Q_DECL_EXPORT
+QOpenGLEngineShaderManager::OpacityMode ritual_get_26QOpenGLEngineShaderManager11opacityMode(
+    QOpenGLEngineShaderManager *self) {
+  return self->opacityMode;
+}
+
+//  writes the data member OpacityMode
+//      QOpenGLEngineShaderManager::opacityMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager11opacityMode(
+    QOpenGLEngineShaderManager *self,
+    QOpenGLEngineShaderManager::OpacityMode value) {
+  self->opacityMode = value;
+}
+
+//  reads the data member MaskType QOpenGLEngineShaderManager::maskType
+extern "C" Q_DECL_EXPORT
+QOpenGLEngineShaderManager::MaskType ritual_get_26QOpenGLEngineShaderManager8maskType(
+    QOpenGLEngineShaderManager *self) {
+  return self->maskType;
+}
+
+//  writes the data member MaskType QOpenGLEngineShaderManager::maskType
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager8maskType(
+    QOpenGLEngineShaderManager *self,
+    QOpenGLEngineShaderManager::MaskType value) {
+  self->maskType = value;
+}
+
+//  reads the data member QPainter::CompositionMode
+//      QOpenGLEngineShaderManager::compositionMode
+extern "C" Q_DECL_EXPORT
+QPainter::CompositionMode ritual_get_26QOpenGLEngineShaderManager15compositionMode(
+    QOpenGLEngineShaderManager *self) {
+  return self->compositionMode;
+}
+
+//  writes the data member QPainter::CompositionMode
+//      QOpenGLEngineShaderManager::compositionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager15compositionMode(
+    QOpenGLEngineShaderManager *self,
+    QPainter::CompositionMode value) {
+  self->compositionMode = value;
+}
+
+//  reads the data member QOpenGLCustomShaderStage *
+//      QOpenGLEngineShaderManager::customSrcStage
+extern "C" Q_DECL_EXPORT
+QOpenGLCustomShaderStage *ritual_get_26QOpenGLEngineShaderManager14customSrcStage(
+    QOpenGLEngineShaderManager *self) {
+  return self->customSrcStage;
+}
+
+//  writes the data member QOpenGLCustomShaderStage *
+//      QOpenGLEngineShaderManager::customSrcStage
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager14customSrcStage(
+    QOpenGLEngineShaderManager *self,
+    QOpenGLCustomShaderStage *value) {
+  self->customSrcStage = value;
+}
+
+//  reads the data member QOpenGLEngineShaderProg *
+//      QOpenGLEngineShaderManager::currentShaderProg
+extern "C" Q_DECL_EXPORT
+QOpenGLEngineShaderProg *ritual_get_26QOpenGLEngineShaderManager17currentShaderProg(
+    QOpenGLEngineShaderManager *self) {
+  return self->currentShaderProg;
+}
+
+//  writes the data member QOpenGLEngineShaderProg *
+//      QOpenGLEngineShaderManager::currentShaderProg
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QOpenGLEngineShaderManager17currentShaderProg(
+    QOpenGLEngineShaderManager *self,
+    QOpenGLEngineShaderProg *value) {
+  self->currentShaderProg = value;
+}

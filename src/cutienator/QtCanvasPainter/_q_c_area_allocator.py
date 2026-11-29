@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,18 +48,23 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCAreaAllocator that has a ritual and that Python
   can call so far, 4 names in all: 'allocate', 'deallocate', 'isEmpty',
-  'size'. It can be made from Python, in 1 way; see '__init__'.
+  'size'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QCAreaAllocator that Python can read are attributes, 1 in
+  all: 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCAreaAllocator::~QCAreaAllocator()': the destructor: Python
     removes its C++ QCAreaAllocator by it, and has no other use for it.
+  - Qt's 'reads the data member QCAreaAllocatorNode *
+    QCAreaAllocator::m_root': gives 'QCAreaAllocatorNode', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 9 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 10 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -104,12 +112,30 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCAreaAllocator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QCAreaAllocator::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCAreaAllocator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QCAreaAllocator::m_size
+    address = self.uglySide.call('ritual_get_15QCAreaAllocator6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -141,6 +167,20 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QCAreaAllocator::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QCAreaAllocator::m_size
+    self.uglySide.call(
+        'ritual_set_15QCAreaAllocator6m_size', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +188,18 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCAreaAllocator:
+    """
+    Gives a new QCAreaAllocator made by Qt's copy constructor: a C++
+    QCAreaAllocator of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCAreaAllocator(self)
+
+  def __deepcopy__(self, memo: dict) -> QCAreaAllocator:
+    """As '__copy__': C++ copies a QCAreaAllocator whole."""
+    return QCAreaAllocator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,6 +223,27 @@ class QCAreaAllocator(CuteMixin, metaclass=MetaCute):
     #  QCAreaAllocator::QCAreaAllocator(QSize size)
     self._noteCreation(QCAreaAllocator, lambda: Rituals.call(
         'ritual_ZN15QCAreaAllocatorC1E5QSize', self._valueOf(size),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCAreaAllocator) -> None:
+    """
+    Notes what was given, for Qt's 'QCAreaAllocator::QCAreaAllocator(const
+    QCAreaAllocator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcareaallocator.html#QCAreaAllocator
+
+    Parameters
+    ----------
+
+    other : QCAreaAllocator
+      Passed on as a value: Qt reads the C++ QCAreaAllocator, which stays
+      Python's own.
+    """
+    #  QCAreaAllocator::QCAreaAllocator(const QCAreaAllocator &other)
+    self._noteCreation(QCAreaAllocator, lambda: Rituals.call(
+        'ritual_ZN15QCAreaAllocatorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

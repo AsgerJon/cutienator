@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QEntityForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QEntityForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DCore::Quick::QEntityForeign yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DCore::Quick::QEntityForeign yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +52,7 @@ class QEntityForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -106,9 +109,61 @@ class QEntityForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEntityForeign:
+    """
+    Gives a new Qt3DCore::Quick::QEntityForeign made by Qt's copy
+    constructor: a C++ Qt3DCore::Quick::QEntityForeign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QEntityForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QEntityForeign:
+    """As '__copy__': C++ copies a Qt3DCore::Quick::QEntityForeign whole."""
+    return QEntityForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QEntityForeign::QEntityForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qentityforeign.html#QEntityForeign
+    """
+    #  Qt3DCore::Quick::QEntityForeign::QEntityForeign()
+    self._noteCreation(QEntityForeign, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick14QEntityForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QEntityForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QEntityForeign::QEntityForeign(const
+    Qt3DCore::Quick::QEntityForeign &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qentityforeign.html#QEntityForeign
+
+    Parameters
+    ----------
+
+    other : QEntityForeign
+      Passed on as a value: Qt reads the C++ Qt3DCore::Quick::QEntityForeign,
+      which stays Python's own.
+    """
+    #  Qt3DCore::Quick::QEntityForeign::QEntityForeign(const
+    #      Qt3DCore::Quick::QEntityForeign &other)
+    self._noteCreation(QEntityForeign, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick14QEntityForeignC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

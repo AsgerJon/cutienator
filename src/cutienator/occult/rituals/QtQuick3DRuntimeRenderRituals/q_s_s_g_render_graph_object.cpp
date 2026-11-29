@@ -149,3 +149,44 @@ void ritual_list_drop_QSSGRenderGraphObject_ptr(
     QList<QSSGRenderGraphObject *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Type QSSGRenderGraphObject::type
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject::Type ritual_get_21QSSGRenderGraphObject4type(
+    QSSGRenderGraphObject *self) {
+  return self->type;
+}
+
+//  reads the data member FlagT QSSGRenderGraphObject::flags
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject::FlagT ritual_get_21QSSGRenderGraphObject5flags(
+    QSSGRenderGraphObject *self) {
+  return self->flags;
+}
+
+//  writes the data member FlagT QSSGRenderGraphObject::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderGraphObject5flags(
+    QSSGRenderGraphObject *self,
+    QSSGRenderGraphObject::FlagT value) {
+  self->flags = value;
+}
+
+//  reads the data member qint32 QSSGRenderGraphObject::profilingId
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_21QSSGRenderGraphObject11profilingId(
+    QSSGRenderGraphObject *self) {
+  return self->profilingId;
+}
+
+//  writes the data member qint32 QSSGRenderGraphObject::profilingId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderGraphObject11profilingId(
+    QSSGRenderGraphObject *self,
+    qint32 value) {
+  self->profilingId = value;
+}

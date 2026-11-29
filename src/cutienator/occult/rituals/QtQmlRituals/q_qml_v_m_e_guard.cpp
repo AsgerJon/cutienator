@@ -118,3 +118,70 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK12QQmlVMEGuard4isOKEv(const QQmlVMEGuard *self) {
   return self->isOK();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlVMEGuard::QQmlVMEGuard(const QQmlVMEGuard &other)
+extern "C" Q_DECL_EXPORT
+QQmlVMEGuard *ritual_ZN12QQmlVMEGuardC1ERKS_(const QQmlVMEGuard *other) {
+  return new QQmlVMEGuard(*other);
+}
+
+//  reads the data member size_t QQmlVMEGuard::m_objectCount
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_12QQmlVMEGuard13m_objectCount(QQmlVMEGuard *self) {
+  return self->m_objectCount;
+}
+
+//  writes the data member size_t QQmlVMEGuard::m_objectCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlVMEGuard13m_objectCount(
+    QQmlVMEGuard *self,
+    size_t value) {
+  self->m_objectCount = value;
+}
+
+//  reads the data member QQmlGuard<QObject> * QQmlVMEGuard::m_objects
+extern "C" Q_DECL_EXPORT
+QQmlGuard<QObject> *ritual_get_12QQmlVMEGuard9m_objects(QQmlVMEGuard *self) {
+  return self->m_objects;
+}
+
+//  writes the data member QQmlGuard<QObject> * QQmlVMEGuard::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlVMEGuard9m_objects(
+    QQmlVMEGuard *self,
+    QQmlGuard<QObject> *value) {
+  self->m_objects = value;
+}
+
+//  reads the data member int QQmlVMEGuard::m_contextCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQmlVMEGuard14m_contextCount(QQmlVMEGuard *self) {
+  return self->m_contextCount;
+}
+
+//  writes the data member int QQmlVMEGuard::m_contextCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlVMEGuard14m_contextCount(
+    QQmlVMEGuard *self,
+    int value) {
+  self->m_contextCount = value;
+}
+
+//  reads the data member QQmlGuardedContextData * QQmlVMEGuard::m_contexts
+extern "C" Q_DECL_EXPORT
+QQmlGuardedContextData *ritual_get_12QQmlVMEGuard10m_contexts(
+    QQmlVMEGuard *self) {
+  return self->m_contexts;
+}
+
+//  writes the data member QQmlGuardedContextData * QQmlVMEGuard::m_contexts
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlVMEGuard10m_contexts(
+    QQmlVMEGuard *self,
+    QQmlGuardedContextData *value) {
+  self->m_contexts = value;
+}

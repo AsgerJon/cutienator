@@ -19,3 +19,77 @@ void ritual_ZN16QSGBatchRenderer13BatchRootInfoD1Ev(
     QSGBatchRenderer::BatchRootInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGBatchRenderer::BatchRootInfo::BatchRootInfo(const
+//      QSGBatchRenderer::BatchRootInfo &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::BatchRootInfo *ritual_ZN16QSGBatchRenderer13BatchRootInfoC1ERKS0_(
+    const QSGBatchRenderer::BatchRootInfo *other) {
+  return new QSGBatchRenderer::BatchRootInfo(*other);
+}
+
+//  reads the data member Node * QSGBatchRenderer::BatchRootInfo::parentRoot
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_get_16QSGBatchRenderer13BatchRootInfo10parentRoot(
+    QSGBatchRenderer::BatchRootInfo *self) {
+  return self->parentRoot;
+}
+
+//  writes the data member Node * QSGBatchRenderer::BatchRootInfo::parentRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13BatchRootInfo10parentRoot(
+    QSGBatchRenderer::BatchRootInfo *self,
+    QSGBatchRenderer::Node *value) {
+  self->parentRoot = value;
+}
+
+//  reads the data member int QSGBatchRenderer::BatchRootInfo::lastOrder
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer13BatchRootInfo9lastOrder(
+    QSGBatchRenderer::BatchRootInfo *self) {
+  return self->lastOrder;
+}
+
+//  writes the data member int QSGBatchRenderer::BatchRootInfo::lastOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13BatchRootInfo9lastOrder(
+    QSGBatchRenderer::BatchRootInfo *self,
+    int value) {
+  self->lastOrder = value;
+}
+
+//  reads the data member int QSGBatchRenderer::BatchRootInfo::firstOrder
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer13BatchRootInfo10firstOrder(
+    QSGBatchRenderer::BatchRootInfo *self) {
+  return self->firstOrder;
+}
+
+//  writes the data member int QSGBatchRenderer::BatchRootInfo::firstOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13BatchRootInfo10firstOrder(
+    QSGBatchRenderer::BatchRootInfo *self,
+    int value) {
+  self->firstOrder = value;
+}
+
+//  reads the data member int
+//      QSGBatchRenderer::BatchRootInfo::availableOrders
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer13BatchRootInfo15availableOrders(
+    QSGBatchRenderer::BatchRootInfo *self) {
+  return self->availableOrders;
+}
+
+//  writes the data member int
+//      QSGBatchRenderer::BatchRootInfo::availableOrders
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer13BatchRootInfo15availableOrders(
+    QSGBatchRenderer::BatchRootInfo *self,
+    int value) {
+  self->availableOrders = value;
+}

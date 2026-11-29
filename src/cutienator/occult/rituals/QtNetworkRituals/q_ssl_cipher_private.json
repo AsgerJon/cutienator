@@ -6,6 +6,41 @@
   ],
   "sigils": {
     "ritual_ZN17QSslCipherPrivateC1Ev": ["address"],
-    "ritual_ZN17QSslCipherPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSslCipherPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSslCipherPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_17QSslCipherPrivate6isNull": ["bool", "address"],
+    "ritual_set_17QSslCipherPrivate6isNull": ["nothing", "address", "bool"],
+    "ritual_get_17QSslCipherPrivate4name": ["text", "address"],
+    "ritual_set_17QSslCipherPrivate4name": ["nothing", "address", "text"],
+    "ritual_get_17QSslCipherPrivate13supportedBits": ["int", "address"],
+    "ritual_set_17QSslCipherPrivate13supportedBits": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSslCipherPrivate4bits": ["int", "address"],
+    "ritual_set_17QSslCipherPrivate4bits": ["nothing", "address", "int"],
+    "ritual_get_17QSslCipherPrivate17keyExchangeMethod": ["text", "address"],
+    "ritual_set_17QSslCipherPrivate17keyExchangeMethod": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSslCipherPrivate20authenticationMethod": [
+      "text", "address"
+    ],
+    "ritual_set_17QSslCipherPrivate20authenticationMethod": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSslCipherPrivate16encryptionMethod": ["text", "address"],
+    "ritual_set_17QSslCipherPrivate16encryptionMethod": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSslCipherPrivate10exportable": ["bool", "address"],
+    "ritual_set_17QSslCipherPrivate10exportable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QSslCipherPrivate14protocolString": ["text", "address"],
+    "ritual_set_17QSslCipherPrivate14protocolString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSslCipherPrivate8protocol": ["int", "address"],
+    "ritual_set_17QSslCipherPrivate8protocol": ["nothing", "address", "int"]
   }
 }

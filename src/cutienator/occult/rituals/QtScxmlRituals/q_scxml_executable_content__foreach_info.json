@@ -7,6 +7,47 @@
   "sigils": {
     "ritual_ZN23QScxmlExecutableContent11ForeachInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent11ForeachInfoC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent11ForeachInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent11ForeachInfo5array": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent11ForeachInfo5array": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent11ForeachInfo4item": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent11ForeachInfo4item": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent11ForeachInfo5index": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent11ForeachInfo5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent11ForeachInfo7context": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent11ForeachInfo7context": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QScxmlExecutableContent__ForeachInfo": ["address"],
+    "ritual_list_add_QScxmlExecutableContent__ForeachInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QScxmlExecutableContent__ForeachInfo": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QScxmlExecutableContent__ForeachInfo": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QScxmlExecutableContent__ForeachInfo": [
+      "nothing", "address"
     ]
   }
 }

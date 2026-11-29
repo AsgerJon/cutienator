@@ -37,7 +37,8 @@ class SetPrototype(QV4.WeakSetPrototype):
   What has no ritual
   ------------------
 
-  9 of the 9 functions Qt declares: 9 leans on 'QV4.
+  10 of the 10 functions Qt declares: 9 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -51,9 +52,9 @@ class SetPrototype(QV4.WeakSetPrototype):
     is as in C++.
   - Python never removes the C++ QV4::SetPrototype.
   - Each name of Qt's QV4::SetPrototype that has no cute function yet,
-    'method_clear', 'method_entries', 'method_forEach', 'method_get_size',
-    'method_values', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'method_clear', 'method_entries', 'method_forEach',
+    'method_get_size', 'method_values', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +96,19 @@ class SetPrototype(QV4.WeakSetPrototype):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::SetPrototype::SetPrototype()': the compiler refuses its ritual
+    as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::SetPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.SetPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::SetPrototype::SetPrototype()': the compiler refuses its "
+        "ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::SetPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class DomLocale(CuteMixin, metaclass=MetaCute):
   'attributeLanguage', 'setAttributeLanguage', 'clearAttributeLanguage',
   'hasAttributeCountry', 'attributeCountry', 'setAttributeCountry',
   'clearAttributeCountry'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomLocale that Python can read are
+  attributes, 4 in all: 'm_attr_language', 'm_has_attr_language',
+  'm_attr_country', 'm_has_attr_country'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +88,53 @@ class DomLocale(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomLocale, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_language = Field()
+  m_has_attr_language = Field()
+  m_attr_country = Field()
+  m_has_attr_country = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_language.GET
+  def _getM_attr_language(self) -> str:
+    """
+    Reads Qt's data member 'QString DomLocale::m_attr_language'.
+    """
+    #  reads the data member QString DomLocale::m_attr_language
+    return self.uglySide.call('ritual_get_9DomLocale15m_attr_language')
+
+  @m_has_attr_language.GET
+  def _getM_has_attr_language(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLocale::m_has_attr_language'.
+    """
+    #  reads the data member bool DomLocale::m_has_attr_language
+    return self.uglySide.call('ritual_get_9DomLocale19m_has_attr_language')
+
+  @m_attr_country.GET
+  def _getM_attr_country(self) -> str:
+    """
+    Reads Qt's data member 'QString DomLocale::m_attr_country'.
+    """
+    #  reads the data member QString DomLocale::m_attr_country
+    return self.uglySide.call('ritual_get_9DomLocale14m_attr_country')
+
+  @m_has_attr_country.GET
+  def _getM_has_attr_country(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomLocale::m_has_attr_country'.
+    """
+    #  reads the data member bool DomLocale::m_has_attr_country
+    return self.uglySide.call('ritual_get_9DomLocale18m_has_attr_country')
 
   def hasAttributeLanguage(self) -> bool:
     """
@@ -143,6 +188,50 @@ class DomLocale(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_language.SET
+  def _setM_attr_language(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomLocale::m_attr_language'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_language', value, str)
+    #  writes the data member QString DomLocale::m_attr_language
+    self.uglySide.call('ritual_set_9DomLocale15m_attr_language', value)
+
+  @m_has_attr_language.SET
+  def _setM_has_attr_language(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLocale::m_has_attr_language'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_language', value, bool)
+    #  writes the data member bool DomLocale::m_has_attr_language
+    self.uglySide.call('ritual_set_9DomLocale19m_has_attr_language', value)
+
+  @m_attr_country.SET
+  def _setM_attr_country(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomLocale::m_attr_country'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_country', value, str)
+    #  writes the data member QString DomLocale::m_attr_country
+    self.uglySide.call('ritual_set_9DomLocale14m_attr_country', value)
+
+  @m_has_attr_country.SET
+  def _setM_has_attr_country(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomLocale::m_has_attr_country'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_country', value, bool)
+    #  writes the data member bool DomLocale::m_has_attr_country
+    self.uglySide.call('ritual_set_9DomLocale18m_has_attr_country', value)
 
   @overload(str)
   def setAttributeLanguage(self, a: str) -> None:

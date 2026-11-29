@@ -22,6 +22,21 @@
     "ritual_list_add_QQuickStackViewArg": ["nothing", "address", "address"],
     "ritual_list_size_QQuickStackViewArg": ["long long", "address"],
     "ritual_list_at_QQuickStackViewArg": ["address", "address", "long long"],
-    "ritual_list_drop_QQuickStackViewArg": ["nothing", "address"]
+    "ritual_list_drop_QQuickStackViewArg": ["nothing", "address"],
+    "ritual_ZN18QQuickStackViewArgC1ERKS_": ["address", "address"],
+    "ritual_get_18QQuickStackViewArg5mItem": ["address", "address"],
+    "ritual_set_18QQuickStackViewArg5mItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStackViewArg10mComponent": ["address", "address"],
+    "ritual_set_18QQuickStackViewArg10mComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickStackViewArg4mUrl": ["address", "address"],
+    "ritual_set_18QQuickStackViewArg4mUrl": ["nothing", "address", "address"],
+    "ritual_get_18QQuickStackViewArg11mProperties": ["address", "address"],
+    "ritual_set_18QQuickStackViewArg11mProperties": [
+      "nothing", "address", "address"
+    ]
   }
 }

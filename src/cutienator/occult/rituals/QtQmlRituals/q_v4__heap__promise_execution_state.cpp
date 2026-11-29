@@ -56,3 +56,39 @@ QV4::Heap::PromiseExecutionStateData *ritual_cast_QV4_Heap_PromiseExecutionState
     QV4::Heap::PromiseExecutionState *self) {
   return static_cast<QV4::Heap::PromiseExecutionStateData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QV4::Heap::PromiseExecutionState::index
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap21PromiseExecutionState5index(
+    QV4::Heap::PromiseExecutionState *self) {
+  return self->index;
+}
+
+//  writes the data member uint QV4::Heap::PromiseExecutionState::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap21PromiseExecutionState5index(
+    QV4::Heap::PromiseExecutionState *self,
+    uint value) {
+  self->index = value;
+}
+
+//  reads the data member uint
+//      QV4::Heap::PromiseExecutionState::remainingElementCount
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap21PromiseExecutionState21remainingElementCount(
+    QV4::Heap::PromiseExecutionState *self) {
+  return self->remainingElementCount;
+}
+
+//  writes the data member uint
+//      QV4::Heap::PromiseExecutionState::remainingElementCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap21PromiseExecutionState21remainingElementCount(
+    QV4::Heap::PromiseExecutionState *self,
+    uint value) {
+  self->remainingElementCount = value;
+}

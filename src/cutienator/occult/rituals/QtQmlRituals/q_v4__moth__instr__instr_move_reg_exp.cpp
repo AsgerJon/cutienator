@@ -13,3 +13,51 @@ void ritual_ZN3QV44Moth5Instr16instr_MoveRegExpD1Ev(
     QV4::Moth::Instr::instr_MoveRegExp *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_MoveRegExp *ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1Ev() {
+  return new QV4::Moth::Instr::instr_MoveRegExp();
+}
+
+//  QV4::Moth::Instr::instr_MoveRegExp::instr_MoveRegExp(const
+//      QV4::Moth::Instr::instr_MoveRegExp &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_MoveRegExp *ritual_ZN3QV44Moth5Instr16instr_MoveRegExpC1ERKS2_(
+    const QV4::Moth::Instr::instr_MoveRegExp *other) {
+  return new QV4::Moth::Instr::instr_MoveRegExp(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_MoveRegExp::regExpId
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr16instr_MoveRegExp8regExpId(
+    QV4::Moth::Instr::instr_MoveRegExp *self) {
+  return self->regExpId;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_MoveRegExp::regExpId
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr16instr_MoveRegExp8regExpId(
+    QV4::Moth::Instr::instr_MoveRegExp *self,
+    int value) {
+  self->regExpId = value;
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_MoveRegExp::destReg
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr16instr_MoveRegExp7destReg(
+    QV4::Moth::Instr::instr_MoveRegExp *self) {
+  return self->destReg;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_MoveRegExp::destReg
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr16instr_MoveRegExp7destReg(
+    QV4::Moth::Instr::instr_MoveRegExp *self,
+    int value) {
+  self->destReg = value;
+}

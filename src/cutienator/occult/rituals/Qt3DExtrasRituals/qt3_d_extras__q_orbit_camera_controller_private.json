@@ -11,6 +11,54 @@
     "ritual_ZNK10Qt3DExtras29QOrbitCameraControllerPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN10Qt3DExtras29QOrbitCameraControllerPrivateC1Ev": ["address"]
+    "ritual_ZN10Qt3DExtras29QOrbitCameraControllerPrivateC1Ev": ["address"],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate13m_zoomInLimit": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate13m_zoomInLimit": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate10m_upVector": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate10m_upVector": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseXTranslate": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseXTranslate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseYTranslate": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseYTranslate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate12m_inversePan": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate12m_inversePan": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate13m_inverseTilt": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate13m_inverseTilt": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate25m_zoomTranslateViewCenter": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate25m_zoomTranslateViewCenter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

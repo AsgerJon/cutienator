@@ -116,3 +116,39 @@ void ritual_ZN26QQuickShapeConicalGradient12angleChangedEv(
     QQuickShapeConicalGradient *self) {
   self->angleChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPointF QQuickShapeConicalGradient::m_centerPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_26QQuickShapeConicalGradient13m_centerPoint(
+    QQuickShapeConicalGradient *self) {
+  return &self->m_centerPoint;
+}
+
+//  writes the data member QPointF QQuickShapeConicalGradient::m_centerPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeConicalGradient13m_centerPoint(
+    QQuickShapeConicalGradient *self,
+    const QPointF *value) {
+  self->m_centerPoint = *value;
+}
+
+//  reads the data member qreal QQuickShapeConicalGradient::m_angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QQuickShapeConicalGradient7m_angle(
+    QQuickShapeConicalGradient *self) {
+  return self->m_angle;
+}
+
+//  writes the data member qreal QQuickShapeConicalGradient::m_angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickShapeConicalGradient7m_angle(
+    QQuickShapeConicalGradient *self,
+    qreal value) {
+  self->m_angle = value;
+}

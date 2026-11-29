@@ -851,3 +851,251 @@ void ritual_own_ZN22QSGSoftwarePainterNode14setTextureSizeERK5QSize(
     const QSize *size) {
   self->QSGSoftwarePainterNode::setTextureSize(*size);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpixmap.h>
+
+//  reads the data member QQuickPaintedItem::RenderTarget
+//      QSGSoftwarePainterNode::m_preferredRenderTarget
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItem::RenderTarget ritual_get_22QSGSoftwarePainterNode23m_preferredRenderTarget(
+    QSGSoftwarePainterNode *self) {
+  return self->m_preferredRenderTarget;
+}
+
+//  writes the data member QQuickPaintedItem::RenderTarget
+//      QSGSoftwarePainterNode::m_preferredRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode23m_preferredRenderTarget(
+    QSGSoftwarePainterNode *self,
+    QQuickPaintedItem::RenderTarget value) {
+  self->m_preferredRenderTarget = value;
+}
+
+//  reads the data member QQuickPaintedItem * QSGSoftwarePainterNode::m_item
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItem *ritual_get_22QSGSoftwarePainterNode6m_item(
+    QSGSoftwarePainterNode *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickPaintedItem * QSGSoftwarePainterNode::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode6m_item(
+    QSGSoftwarePainterNode *self,
+    QQuickPaintedItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QPixmap QSGSoftwarePainterNode::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_22QSGSoftwarePainterNode8m_pixmap(
+    QSGSoftwarePainterNode *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QSGSoftwarePainterNode::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode8m_pixmap(
+    QSGSoftwarePainterNode *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}
+
+//  reads the data member QSGTexture * QSGSoftwarePainterNode::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_22QSGSoftwarePainterNode9m_texture(
+    QSGSoftwarePainterNode *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture * QSGSoftwarePainterNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode9m_texture(
+    QSGSoftwarePainterNode *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QSize QSGSoftwarePainterNode::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QSGSoftwarePainterNode6m_size(
+    QSGSoftwarePainterNode *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGSoftwarePainterNode::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode6m_size(
+    QSGSoftwarePainterNode *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_dirtyContents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode15m_dirtyContents(
+    QSGSoftwarePainterNode *self) {
+  return self->m_dirtyContents;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_dirtyContents
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode15m_dirtyContents(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_dirtyContents = value;
+}
+
+//  reads the data member QRect QSGSoftwarePainterNode::m_dirtyRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QSGSoftwarePainterNode11m_dirtyRect(
+    QSGSoftwarePainterNode *self) {
+  return &self->m_dirtyRect;
+}
+
+//  writes the data member QRect QSGSoftwarePainterNode::m_dirtyRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode11m_dirtyRect(
+    QSGSoftwarePainterNode *self,
+    const QRect *value) {
+  self->m_dirtyRect = *value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_opaquePainting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode16m_opaquePainting(
+    QSGSoftwarePainterNode *self) {
+  return self->m_opaquePainting;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_opaquePainting
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode16m_opaquePainting(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_opaquePainting = value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_linear_filtering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode18m_linear_filtering(
+    QSGSoftwarePainterNode *self) {
+  return self->m_linear_filtering;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_linear_filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode18m_linear_filtering(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_linear_filtering = value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_mipmapping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode12m_mipmapping(
+    QSGSoftwarePainterNode *self) {
+  return self->m_mipmapping;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_mipmapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode12m_mipmapping(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_mipmapping = value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_smoothPainting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode16m_smoothPainting(
+    QSGSoftwarePainterNode *self) {
+  return self->m_smoothPainting;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_smoothPainting
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode16m_smoothPainting(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_smoothPainting = value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_fastFBOResizing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode17m_fastFBOResizing(
+    QSGSoftwarePainterNode *self) {
+  return self->m_fastFBOResizing;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_fastFBOResizing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode17m_fastFBOResizing(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_fastFBOResizing = value;
+}
+
+//  reads the data member QColor QSGSoftwarePainterNode::m_fillColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QSGSoftwarePainterNode11m_fillColor(
+    QSGSoftwarePainterNode *self) {
+  return &self->m_fillColor;
+}
+
+//  writes the data member QColor QSGSoftwarePainterNode::m_fillColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode11m_fillColor(
+    QSGSoftwarePainterNode *self,
+    const QColor *value) {
+  self->m_fillColor = *value;
+}
+
+//  reads the data member qreal QSGSoftwarePainterNode::m_contentsScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QSGSoftwarePainterNode15m_contentsScale(
+    QSGSoftwarePainterNode *self) {
+  return self->m_contentsScale;
+}
+
+//  writes the data member qreal QSGSoftwarePainterNode::m_contentsScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode15m_contentsScale(
+    QSGSoftwarePainterNode *self,
+    qreal value) {
+  self->m_contentsScale = value;
+}
+
+//  reads the data member QSize QSGSoftwarePainterNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QSGSoftwarePainterNode13m_textureSize(
+    QSGSoftwarePainterNode *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize QSGSoftwarePainterNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode13m_textureSize(
+    QSGSoftwarePainterNode *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member bool QSGSoftwarePainterNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QSGSoftwarePainterNode15m_dirtyGeometry(
+    QSGSoftwarePainterNode *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member bool QSGSoftwarePainterNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGSoftwarePainterNode15m_dirtyGeometry(
+    QSGSoftwarePainterNode *self,
+    bool value) {
+  self->m_dirtyGeometry = value;
+}

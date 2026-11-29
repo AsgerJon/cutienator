@@ -34,6 +34,22 @@
     ],
     "ritual_own_ZNK25QGles2TextureRenderTarget11sampleCountEv": [
       "int", "address"
+    ],
+    "ritual_get_25QGles2TextureRenderTarget1d": ["address", "address"],
+    "ritual_set_25QGles2TextureRenderTarget1d": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGles2TextureRenderTarget11framebuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QGles2TextureRenderTarget11framebuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QGles2TextureRenderTarget28nonMsaaThrowawayDepthTexture": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

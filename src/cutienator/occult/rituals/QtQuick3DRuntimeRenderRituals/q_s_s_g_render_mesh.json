@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN14QSSGRenderMeshC1E18QSSGRenderDrawMode17QSSGRenderWinding": [
       "address", "int", "int"
+    ],
+    "ritual_get_14QSSGRenderMesh7subsets": ["address", "address"],
+    "ritual_set_14QSSGRenderMesh7subsets": ["nothing", "address", "address"],
+    "ritual_get_14QSSGRenderMesh8drawMode": ["int", "address"],
+    "ritual_set_14QSSGRenderMesh8drawMode": ["nothing", "address", "int"],
+    "ritual_get_14QSSGRenderMesh7winding": ["int", "address"],
+    "ritual_set_14QSSGRenderMesh7winding": ["nothing", "address", "int"],
+    "ritual_get_14QSSGRenderMesh16lightmapSizeHint": ["address", "address"],
+    "ritual_set_14QSSGRenderMesh16lightmapSizeHint": [
+      "nothing", "address", "address"
     ]
   }
 }

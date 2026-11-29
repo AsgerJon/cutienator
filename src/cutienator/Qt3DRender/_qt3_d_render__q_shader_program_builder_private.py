@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -31,6 +34,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QShaderProgramBuilderPrivate(Qt3DCore.QNodePrivate):
@@ -48,7 +55,14 @@ class QShaderProgramBuilderPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DRender::QShaderProgramBuilderPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'q_func',
-  'setShaderCode'. It can be made from Python, in 1 way; see '__init__'.
+  'setShaderCode'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's Qt3DRender::QShaderProgramBuilderPrivate that Python
+  can read are attributes, 14 in all: 'm_shaderProgram', 'm_enabledLayers',
+  'm_vertexShaderGraph', 'm_tessControlShaderGraph', 'm_tessEvalShaderGraph',
+  'm_geometryShaderGraph', 'm_fragmentShaderGraph', 'm_computeShaderGraph',
+  'm_vertexShaderCode', 'm_tessControlShaderCode', 'm_tessEvalShaderCode',
+  'm_geometryShaderCode', 'm_fragmentShaderCode', 'm_computeShaderCode'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +107,26 @@ class QShaderProgramBuilderPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QShaderProgramBuilderPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_shaderProgram = Field()
+  m_enabledLayers = Field()
+  m_vertexShaderGraph = Field()
+  m_tessControlShaderGraph = Field()
+  m_tessEvalShaderGraph = Field()
+  m_geometryShaderGraph = Field()
+  m_fragmentShaderGraph = Field()
+  m_computeShaderGraph = Field()
+  m_vertexShaderCode = Field()
+  m_tessControlShaderCode = Field()
+  m_tessEvalShaderCode = Field()
+  m_geometryShaderCode = Field()
+  m_fragmentShaderCode = Field()
+  m_computeShaderCode = Field()
 
   #  Virtual Variables
 
@@ -100,9 +134,509 @@ class QShaderProgramBuilderPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_shaderProgram.GET
+  def _getM_shaderProgram(self) -> Optional[Qt3DRender.QShaderProgram]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DRender::QShaderProgramBuilderPrivate::m_shaderProgram'.
+    """
+    #  reads the data member QShaderProgram *
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_shaderProgram
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate15m_shaderPro'
+        'gram',
+    )
+    return Qt3DRender.QShaderProgram._cuteAt(address)
+
+  @m_enabledLayers.GET
+  def _getM_enabledLayers(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    Qt3DRender::QShaderProgramBuilderPrivate::m_enabledLayers' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_enabledLayers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate15m_enabledLa'
+        'yers',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_vertexShaderGraph.GET
+  def _getM_vertexShaderGraph(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderGraph' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate19m_vertexSha'
+        'derGraph',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_tessControlShaderGraph.GET
+  def _getM_tessControlShaderGraph(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderGraph' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QShaderProgramBuilderPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate24m_tessContr'
+        'olShaderGraph',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_tessEvalShaderGraph.GET
+  def _getM_tessEvalShaderGraph(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderGraph' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QShaderProgramBuilderPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate21m_tessEvalS'
+        'haderGraph',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_geometryShaderGraph.GET
+  def _getM_geometryShaderGraph(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderGraph' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QShaderProgramBuilderPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate21m_geometryS'
+        'haderGraph',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_fragmentShaderGraph.GET
+  def _getM_fragmentShaderGraph(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderGraph' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QShaderProgramBuilderPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate21m_fragmentS'
+        'haderGraph',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_computeShaderGraph.GET
+  def _getM_computeShaderGraph(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderGraph' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_computeSh'
+        'aderGraph',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_vertexShaderCode.GET
+  def _getM_vertexShaderCode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderCode' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderCode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate18m_vertexSha'
+        'derCode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_tessControlShaderCode.GET
+  def _getM_tessControlShaderCode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderCode' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QShaderProgramBuilderPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderCode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate23m_tessContr'
+        'olShaderCode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_tessEvalShaderCode.GET
+  def _getM_tessEvalShaderCode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderCode' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderCode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_tessEvalS'
+        'haderCode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_geometryShaderCode.GET
+  def _getM_geometryShaderCode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderCode' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderCode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_geometryS'
+        'haderCode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_fragmentShaderCode.GET
+  def _getM_fragmentShaderCode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderCode' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderCode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate20m_fragmentS'
+        'haderCode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_computeShaderCode.GET
+  def _getM_computeShaderCode(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderCode' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::QShaderProgramBuilderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderCode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QShaderProgramBuilderPrivate19m_computeSh'
+        'aderCode',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shaderProgram.SET
+  def _setM_shaderProgram(self, value: Qt3DRender.QShaderProgram) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DRender::QShaderProgramBuilderPrivate::m_shaderProgram'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgram, NoneType)):
+      raise TypeException(
+          'm_shaderProgram', value, Qt3DRender.QShaderProgram, NoneType)
+    #  writes the data member QShaderProgram *
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_shaderProgram
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate15m_shaderPro'
+        'gram',
+        self._addressOf(value),
+    )
+
+  @m_enabledLayers.SET
+  def _setM_enabledLayers(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DRender::QShaderProgramBuilderPrivate::m_enabledLayers'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_enabledLayers', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_enabledLayers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate15m_enabledLa'
+        'yers',
+        self._valueOf(value),
+    )
+
+  @m_vertexShaderGraph.SET
+  def _setM_vertexShaderGraph(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderGraph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_vertexShaderGraph', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate19m_vertexSha'
+        'derGraph',
+        self._valueOf(value),
+    )
+
+  @m_tessControlShaderGraph.SET
+  def _setM_tessControlShaderGraph(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderGraph'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_tessControlShaderGraph', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate24m_tessContr'
+        'olShaderGraph',
+        self._valueOf(value),
+    )
+
+  @m_tessEvalShaderGraph.SET
+  def _setM_tessEvalShaderGraph(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderGraph'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_tessEvalShaderGraph', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate21m_tessEvalS'
+        'haderGraph',
+        self._valueOf(value),
+    )
+
+  @m_geometryShaderGraph.SET
+  def _setM_geometryShaderGraph(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderGraph'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_geometryShaderGraph', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate21m_geometryS'
+        'haderGraph',
+        self._valueOf(value),
+    )
+
+  @m_fragmentShaderGraph.SET
+  def _setM_fragmentShaderGraph(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderGraph'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_fragmentShaderGraph', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate21m_fragmentS'
+        'haderGraph',
+        self._valueOf(value),
+    )
+
+  @m_computeShaderGraph.SET
+  def _setM_computeShaderGraph(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderGraph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_computeShaderGraph', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_computeSh'
+        'aderGraph',
+        self._valueOf(value),
+    )
+
+  @m_vertexShaderCode.SET
+  def _setM_vertexShaderCode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_vertexShaderCode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_vertexShaderCode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate18m_vertexSha'
+        'derCode',
+        self._valueOf(value),
+    )
+
+  @m_tessControlShaderCode.SET
+  def _setM_tessControlShaderCode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderCode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_tessControlShaderCode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessControlShaderCode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate23m_tessContr'
+        'olShaderCode',
+        self._valueOf(value),
+    )
+
+  @m_tessEvalShaderCode.SET
+  def _setM_tessEvalShaderCode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_tessEvalShaderCode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_tessEvalShaderCode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_tessEvalS'
+        'haderCode',
+        self._valueOf(value),
+    )
+
+  @m_geometryShaderCode.SET
+  def _setM_geometryShaderCode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_geometryShaderCode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_geometryShaderCode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_geometryS'
+        'haderCode',
+        self._valueOf(value),
+    )
+
+  @m_fragmentShaderCode.SET
+  def _setM_fragmentShaderCode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_fragmentShaderCode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_fragmentShaderCode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate20m_fragmentS'
+        'haderCode',
+        self._valueOf(value),
+    )
+
+  @m_computeShaderCode.SET
+  def _setM_computeShaderCode(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_computeShaderCode', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::QShaderProgramBuilderPrivate::m_computeShaderCode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QShaderProgramBuilderPrivate19m_computeSh'
+        'aderCode',
+        self._valueOf(value),
+    )
 
   @overload(QByteArray, Qt3DRender.QShaderProgram.ShaderType)
   def setShaderCode(

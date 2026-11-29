@@ -259,3 +259,147 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QQuickPinch13activeChangedEv(QQuickPinch *self) {
   self->activeChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItem * QQuickPinch::m_target
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_11QQuickPinch8m_target(QQuickPinch *self) {
+  return self->m_target;
+}
+
+//  writes the data member QQuickItem * QQuickPinch::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch8m_target(
+    QQuickPinch *self,
+    QQuickItem *value) {
+  self->m_target = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_minScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch10m_minScale(QQuickPinch *self) {
+  return self->m_minScale;
+}
+
+//  writes the data member qreal QQuickPinch::m_minScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch10m_minScale(QQuickPinch *self, qreal value) {
+  self->m_minScale = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_maxScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch10m_maxScale(QQuickPinch *self) {
+  return self->m_maxScale;
+}
+
+//  writes the data member qreal QQuickPinch::m_maxScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch10m_maxScale(QQuickPinch *self, qreal value) {
+  self->m_maxScale = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_minRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch13m_minRotation(QQuickPinch *self) {
+  return self->m_minRotation;
+}
+
+//  writes the data member qreal QQuickPinch::m_minRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch13m_minRotation(
+    QQuickPinch *self,
+    qreal value) {
+  self->m_minRotation = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_maxRotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch13m_maxRotation(QQuickPinch *self) {
+  return self->m_maxRotation;
+}
+
+//  writes the data member qreal QQuickPinch::m_maxRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch13m_maxRotation(
+    QQuickPinch *self,
+    qreal value) {
+  self->m_maxRotation = value;
+}
+
+//  reads the data member Axis QQuickPinch::m_axis
+extern "C" Q_DECL_EXPORT
+QQuickPinch::Axis ritual_get_11QQuickPinch6m_axis(QQuickPinch *self) {
+  return self->m_axis;
+}
+
+//  writes the data member Axis QQuickPinch::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch6m_axis(
+    QQuickPinch *self,
+    QQuickPinch::Axis value) {
+  self->m_axis = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_xmin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch6m_xmin(QQuickPinch *self) {
+  return self->m_xmin;
+}
+
+//  writes the data member qreal QQuickPinch::m_xmin
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch6m_xmin(QQuickPinch *self, qreal value) {
+  self->m_xmin = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_xmax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch6m_xmax(QQuickPinch *self) {
+  return self->m_xmax;
+}
+
+//  writes the data member qreal QQuickPinch::m_xmax
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch6m_xmax(QQuickPinch *self, qreal value) {
+  self->m_xmax = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_ymin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch6m_ymin(QQuickPinch *self) {
+  return self->m_ymin;
+}
+
+//  writes the data member qreal QQuickPinch::m_ymin
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch6m_ymin(QQuickPinch *self, qreal value) {
+  self->m_ymin = value;
+}
+
+//  reads the data member qreal QQuickPinch::m_ymax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QQuickPinch6m_ymax(QQuickPinch *self) {
+  return self->m_ymax;
+}
+
+//  writes the data member qreal QQuickPinch::m_ymax
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch6m_ymax(QQuickPinch *self, qreal value) {
+  self->m_ymax = value;
+}
+
+//  reads the data member bool QQuickPinch::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQuickPinch8m_active(QQuickPinch *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool QQuickPinch::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickPinch8m_active(QQuickPinch *self, bool value) {
+  self->m_active = value;
+}

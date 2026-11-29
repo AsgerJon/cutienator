@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QAbstractPhysicsNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -21,6 +24,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QPhysicsMaterial
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractPhysicsBody(QAbstractPhysicsNode):
@@ -39,7 +46,9 @@ class QAbstractPhysicsBody(QAbstractPhysicsNode):
   Python can call so far, 5 names in all: 'metaObject', 'physicsMaterial',
   'simulationEnabled', 'physicsMaterialChanged', 'simulationEnabledChanged'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QAbstractPhysicsBody that
+  Python can read are attributes, 2 in all: 'm_physicsMaterial',
+  'm_simulationEnabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +103,43 @@ class QAbstractPhysicsBody(QAbstractPhysicsNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractPhysicsBody, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_physicsMaterial = Field()
+  m_simulationEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_physicsMaterial.GET
+  def _getM_physicsMaterial(self) -> Optional[QPhysicsMaterial]:
+    """
+    Reads Qt's data member 'QPhysicsMaterial *
+    QAbstractPhysicsBody::m_physicsMaterial'.
+    """
+    #  reads the data member QPhysicsMaterial *
+    #      QAbstractPhysicsBody::m_physicsMaterial
+    address = self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsBody17m_physicsMaterial',
+    )
+    from . import QPhysicsMaterial
+    return QPhysicsMaterial._cuteAt(address)
+
+  @m_simulationEnabled.GET
+  def _getM_simulationEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractPhysicsBody::m_simulationEnabled'.
+    """
+    #  reads the data member bool QAbstractPhysicsBody::m_simulationEnabled
+    return self.uglySide.call(
+        'ritual_get_20QAbstractPhysicsBody19m_simulationEnabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -159,6 +199,37 @@ class QAbstractPhysicsBody(QAbstractPhysicsNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_physicsMaterial.SET
+  def _setM_physicsMaterial(self, value: QPhysicsMaterial) -> None:
+    """
+    Writes Qt's data member 'QPhysicsMaterial *
+    QAbstractPhysicsBody::m_physicsMaterial'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPhysicsMaterial
+    if not isinstance(value, (QPhysicsMaterial, NoneType)):
+      raise TypeException(
+          'm_physicsMaterial', value, QPhysicsMaterial, NoneType)
+    #  writes the data member QPhysicsMaterial *
+    #      QAbstractPhysicsBody::m_physicsMaterial
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsBody17m_physicsMaterial',
+        self._addressOf(value),
+    )
+
+  @m_simulationEnabled.SET
+  def _setM_simulationEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractPhysicsBody::m_simulationEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_simulationEnabled', value, bool)
+    #  writes the data member bool QAbstractPhysicsBody::m_simulationEnabled
+    self.uglySide.call(
+        'ritual_set_20QAbstractPhysicsBody19m_simulationEnabled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -38,7 +40,10 @@ class QWaylandKeymapPrivate(QObjectPrivate):
 
   Every function of Qt's QWaylandKeymapPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QWaylandKeymapPrivate that Python can read are attributes, 5 in all:
+  'm_layout', 'm_variant', 'm_options', 'm_rules', 'm_model'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,6 +81,16 @@ class QWaylandKeymapPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandKeymapPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_layout = Field()
+  m_variant = Field()
+  m_options = Field()
+  m_rules = Field()
+  m_model = Field()
 
   #  Virtual Variables
 
@@ -83,9 +98,104 @@ class QWaylandKeymapPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_layout.GET
+  def _getM_layout(self) -> str:
+    """
+    Reads Qt's data member 'QString QWaylandKeymapPrivate::m_layout'.
+    """
+    #  reads the data member QString QWaylandKeymapPrivate::m_layout
+    return self.uglySide.call('ritual_get_21QWaylandKeymapPrivate8m_layout')
+
+  @m_variant.GET
+  def _getM_variant(self) -> str:
+    """
+    Reads Qt's data member 'QString QWaylandKeymapPrivate::m_variant'.
+    """
+    #  reads the data member QString QWaylandKeymapPrivate::m_variant
+    return self.uglySide.call('ritual_get_21QWaylandKeymapPrivate9m_variant')
+
+  @m_options.GET
+  def _getM_options(self) -> str:
+    """
+    Reads Qt's data member 'QString QWaylandKeymapPrivate::m_options'.
+    """
+    #  reads the data member QString QWaylandKeymapPrivate::m_options
+    return self.uglySide.call('ritual_get_21QWaylandKeymapPrivate9m_options')
+
+  @m_rules.GET
+  def _getM_rules(self) -> str:
+    """
+    Reads Qt's data member 'QString QWaylandKeymapPrivate::m_rules'.
+    """
+    #  reads the data member QString QWaylandKeymapPrivate::m_rules
+    return self.uglySide.call('ritual_get_21QWaylandKeymapPrivate7m_rules')
+
+  @m_model.GET
+  def _getM_model(self) -> str:
+    """
+    Reads Qt's data member 'QString QWaylandKeymapPrivate::m_model'.
+    """
+    #  reads the data member QString QWaylandKeymapPrivate::m_model
+    return self.uglySide.call('ritual_get_21QWaylandKeymapPrivate7m_model')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layout.SET
+  def _setM_layout(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWaylandKeymapPrivate::m_layout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_layout', value, str)
+    #  writes the data member QString QWaylandKeymapPrivate::m_layout
+    self.uglySide.call('ritual_set_21QWaylandKeymapPrivate8m_layout', value)
+
+  @m_variant.SET
+  def _setM_variant(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWaylandKeymapPrivate::m_variant'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_variant', value, str)
+    #  writes the data member QString QWaylandKeymapPrivate::m_variant
+    self.uglySide.call('ritual_set_21QWaylandKeymapPrivate9m_variant', value)
+
+  @m_options.SET
+  def _setM_options(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWaylandKeymapPrivate::m_options'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_options', value, str)
+    #  writes the data member QString QWaylandKeymapPrivate::m_options
+    self.uglySide.call('ritual_set_21QWaylandKeymapPrivate9m_options', value)
+
+  @m_rules.SET
+  def _setM_rules(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWaylandKeymapPrivate::m_rules'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rules', value, str)
+    #  writes the data member QString QWaylandKeymapPrivate::m_rules
+    self.uglySide.call('ritual_set_21QWaylandKeymapPrivate7m_rules', value)
+
+  @m_model.SET
+  def _setM_model(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWaylandKeymapPrivate::m_model'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_model', value, str)
+    #  writes the data member QString QWaylandKeymapPrivate::m_model
+    self.uglySide.call('ritual_set_21QWaylandKeymapPrivate7m_model', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

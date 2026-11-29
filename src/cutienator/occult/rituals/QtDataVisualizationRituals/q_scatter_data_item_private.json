@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN23QScatterDataItemPrivateC1Ev": ["address"],
-    "ritual_ZN23QScatterDataItemPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QScatterDataItemPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN23QScatterDataItemPrivateC1ERKS_": ["address", "address"]
   }
 }

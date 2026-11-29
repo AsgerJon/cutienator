@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQmlLoggingCategory(QQmlLoggingCategoryBase, QQmlParserStatus):
   Python can call so far, 9 names in all: 'metaObject', 'tr',
   'defaultLogLevel', 'setDefaultLogLevel', 'name', 'setName', 'classBegin',
   'componentComplete', 'forceCompletion'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQmlLoggingCategory that
+  Python can read are attributes, 3 in all: 'm_name', 'm_defaultLogLevel',
+  'm_initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,12 +181,55 @@ class QQmlLoggingCategory(QQmlLoggingCategoryBase, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlLoggingCategory, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_defaultLogLevel = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQmlLoggingCategory::m_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlLoggingCategory. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QQmlLoggingCategory::m_name
+    address = self.uglySide.call('ritual_get_19QQmlLoggingCategory6m_name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_defaultLogLevel.GET
+  def _getM_defaultLogLevel(self) -> DefaultLogLevel:
+    """
+    Reads Qt's data member 'QQmlLoggingCategory::DefaultLogLevel
+    QQmlLoggingCategory::m_defaultLogLevel'.
+    """
+    #  reads the data member DefaultLogLevel
+    #      QQmlLoggingCategory::m_defaultLogLevel
+    return QQmlLoggingCategory.DefaultLogLevel(self.uglySide.call(
+        'ritual_get_19QQmlLoggingCategory17m_defaultLogLevel',
+    ))
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlLoggingCategory::m_initialized'.
+    """
+    #  reads the data member bool QQmlLoggingCategory::m_initialized
+    return self.uglySide.call(
+        'ritual_get_19QQmlLoggingCategory13m_initialized',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -244,6 +291,49 @@ class QQmlLoggingCategory(QQmlLoggingCategoryBase, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QQmlLoggingCategory::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray QQmlLoggingCategory::m_name
+    self.uglySide.call(
+        'ritual_set_19QQmlLoggingCategory6m_name', self._valueOf(value),
+    )
+
+  @m_defaultLogLevel.SET
+  def _setM_defaultLogLevel(self, value: DefaultLogLevel) -> None:
+    """
+    Writes Qt's data member 'QQmlLoggingCategory::DefaultLogLevel
+    QQmlLoggingCategory::m_defaultLogLevel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlLoggingCategory.DefaultLogLevel):
+      raise TypeException(
+          'm_defaultLogLevel', value, QQmlLoggingCategory.DefaultLogLevel)
+    #  writes the data member DefaultLogLevel
+    #      QQmlLoggingCategory::m_defaultLogLevel
+    self.uglySide.call(
+        'ritual_set_19QQmlLoggingCategory17m_defaultLogLevel', value.value,
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlLoggingCategory::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QQmlLoggingCategory::m_initialized
+    self.uglySide.call(
+        'ritual_set_19QQmlLoggingCategory13m_initialized', value,
+    )
 
   @overload(DefaultLogLevel)
   def setDefaultLogLevel(self, defaultLogLevel: DefaultLogLevel) -> None:

@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QHelpContentWidget(QTreeView):
   Every function of Qt's QHelpContentWidget that has a ritual and that Python
   can call so far, 6 names in all: 'metaObject', 'tr', 'indexOf',
   'linkActivated', 'showLink', 'searchContentItem'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QHelpContentWidget that Python can read are attributes, 1 in all:
+  'm_syncIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,12 +142,33 @@ class QHelpContentWidget(QTreeView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHelpContentWidget, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_syncIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_syncIndex.GET
+  def _getM_syncIndex(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QHelpContentWidget::m_syncIndex' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHelpContentWidget. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QModelIndex QHelpContentWidget::m_syncIndex
+    address = self.uglySide.call(
+        'ritual_get_18QHelpContentWidget11m_syncIndex',
+    )
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -168,6 +193,20 @@ class QHelpContentWidget(QTreeView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_syncIndex.SET
+  def _setM_syncIndex(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QHelpContentWidget::m_syncIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('m_syncIndex', value, QModelIndex)
+    #  writes the data member QModelIndex QHelpContentWidget::m_syncIndex
+    self.uglySide.call(
+        'ritual_set_18QHelpContentWidget11m_syncIndex', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

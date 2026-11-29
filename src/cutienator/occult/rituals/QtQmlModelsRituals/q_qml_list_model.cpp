@@ -1323,3 +1323,140 @@ bool ritual_own_ZN13QQmlListModel7setDataERK11QModelIndexRK8QVarianti(
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlListModelWorkerAgent * QQmlListModel::m_agent
+extern "C" Q_DECL_EXPORT
+QQmlListModelWorkerAgent *ritual_get_13QQmlListModel7m_agent(
+    QQmlListModel *self) {
+  return self->m_agent;
+}
+
+//  writes the data member QQmlListModelWorkerAgent * QQmlListModel::m_agent
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel7m_agent(
+    QQmlListModel *self,
+    QQmlListModelWorkerAgent *value) {
+  self->m_agent = value;
+}
+
+//  reads the data member QV4::ExecutionEngine * QQmlListModel::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_13QQmlListModel8m_engine(
+    QQmlListModel *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QV4::ExecutionEngine * QQmlListModel::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel8m_engine(
+    QQmlListModel *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member bool QQmlListModel::m_mainThread
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlListModel12m_mainThread(QQmlListModel *self) {
+  return self->m_mainThread;
+}
+
+//  writes the data member bool QQmlListModel::m_mainThread
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel12m_mainThread(
+    QQmlListModel *self,
+    bool value) {
+  self->m_mainThread = value;
+}
+
+//  reads the data member bool QQmlListModel::m_primary
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlListModel9m_primary(QQmlListModel *self) {
+  return self->m_primary;
+}
+
+//  writes the data member bool QQmlListModel::m_primary
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel9m_primary(QQmlListModel *self, bool value) {
+  self->m_primary = value;
+}
+
+//  reads the data member bool QQmlListModel::m_ownAgent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlListModel10m_ownAgent(QQmlListModel *self) {
+  return self->m_ownAgent;
+}
+
+//  writes the data member bool QQmlListModel::m_ownAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel10m_ownAgent(
+    QQmlListModel *self,
+    bool value) {
+  self->m_ownAgent = value;
+}
+
+//  reads the data member bool QQmlListModel::m_dynamicRoles
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QQmlListModel14m_dynamicRoles(QQmlListModel *self) {
+  return self->m_dynamicRoles;
+}
+
+//  writes the data member bool QQmlListModel::m_dynamicRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel14m_dynamicRoles(
+    QQmlListModel *self,
+    bool value) {
+  self->m_dynamicRoles = value;
+}
+
+//  reads the data member ListLayout * QQmlListModel::m_layout
+extern "C" Q_DECL_EXPORT
+ListLayout *ritual_get_13QQmlListModel8m_layout(QQmlListModel *self) {
+  return self->m_layout;
+}
+
+//  writes the data member ListLayout * QQmlListModel::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel8m_layout(
+    QQmlListModel *self,
+    ListLayout *value) {
+  self->m_layout = value;
+}
+
+//  reads the data member ListModel * QQmlListModel::m_listModel
+extern "C" Q_DECL_EXPORT
+ListModel *ritual_get_13QQmlListModel11m_listModel(QQmlListModel *self) {
+  return self->m_listModel;
+}
+
+//  writes the data member ListModel * QQmlListModel::m_listModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel11m_listModel(
+    QQmlListModel *self,
+    ListModel *value) {
+  self->m_listModel = value;
+}
+
+//  reads the data member QList<QString> QQmlListModel::m_roles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13QQmlListModel7m_roles(QQmlListModel *self) {
+  return &self->m_roles;
+}
+
+//  writes the data member QList<QString> QQmlListModel::m_roles
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQmlListModel7m_roles(
+    QQmlListModel *self,
+    const QList<QString> *value) {
+  self->m_roles = *value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

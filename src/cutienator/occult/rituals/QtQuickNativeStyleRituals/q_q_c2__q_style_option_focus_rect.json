@@ -5,5 +5,14 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_ZN4QQC221QStyleOptionFocusRectaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC221QStyleOptionFocusRect15backgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC221QStyleOptionFocusRect15backgroundColor": [
+      "nothing", "address", "address"
+    ]
   }
 }

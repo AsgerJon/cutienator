@@ -128,3 +128,74 @@ void ritual_list_drop_QQuickProfilerData(QList<QQuickProfilerData> *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQuickProfilerData::QQuickProfilerData(const QQuickProfilerData &other)
+extern "C" Q_DECL_EXPORT
+QQuickProfilerData *ritual_ZN18QQuickProfilerDataC1ERKS_(
+    const QQuickProfilerData *other) {
+  return new QQuickProfilerData(*other);
+}
+
+//  reads the data member qint64 QQuickProfilerData::time
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QQuickProfilerData4time(QQuickProfilerData *self) {
+  return self->time;
+}
+
+//  writes the data member qint64 QQuickProfilerData::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickProfilerData4time(
+    QQuickProfilerData *self,
+    qint64 value) {
+  self->time = value;
+}
+
+//  reads the data member int QQuickProfilerData::messageType
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickProfilerData11messageType(QQuickProfilerData *self) {
+  return self->messageType;
+}
+
+//  writes the data member int QQuickProfilerData::messageType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickProfilerData11messageType(
+    QQuickProfilerData *self,
+    int value) {
+  self->messageType = value;
+}
+
+//  reads the data member int QQuickProfilerData::detailType
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickProfilerData10detailType(QQuickProfilerData *self) {
+  return self->detailType;
+}
+
+//  writes the data member int QQuickProfilerData::detailType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickProfilerData10detailType(
+    QQuickProfilerData *self,
+    int value) {
+  self->detailType = value;
+}
+
+//  reads the data member QUrl QQuickProfilerData::detailUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QQuickProfilerData9detailUrl(QQuickProfilerData *self) {
+  return &self->detailUrl;
+}
+
+//  writes the data member QUrl QQuickProfilerData::detailUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickProfilerData9detailUrl(
+    QQuickProfilerData *self,
+    const QUrl *value) {
+  self->detailUrl = *value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

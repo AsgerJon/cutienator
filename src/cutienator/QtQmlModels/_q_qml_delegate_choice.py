@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -52,8 +54,10 @@ class QQmlDelegateChoice(QObject):
   can call so far, 17 names in all: 'metaObject', 'tr', 'roleValue',
   'setRoleValue', 'row', 'setRow', 'column', 'setColumn', 'delegate',
   'setDelegate', 'match', 'roleValueChanged', 'rowChanged', 'indexChanged',
-  'columnChanged', 'delegateChanged', 'changed'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'columnChanged', 'delegateChanged', 'changed'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QQmlDelegateChoice that
+  Python can read are attributes, 4 in all: 'm_value', 'm_row', 'm_column',
+  'm_delegate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,7 +70,7 @@ class QQmlDelegateChoice(QObject):
   What has no ritual
   ------------------
 
-  2 of the 21 functions Qt declares: 2 not a gap.
+  2 of the 22 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -160,12 +164,62 @@ class QQmlDelegateChoice(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateChoice, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_value = Field()
+  m_row = Field()
+  m_column = Field()
+  m_delegate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQmlDelegateChoice::m_value' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlDelegateChoice. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QQmlDelegateChoice::m_value
+    address = self.uglySide.call('ritual_get_18QQmlDelegateChoice7m_value')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_row.GET
+  def _getM_row(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateChoice::m_row'.
+    """
+    #  reads the data member int QQmlDelegateChoice::m_row
+    return self.uglySide.call('ritual_get_18QQmlDelegateChoice5m_row')
+
+  @m_column.GET
+  def _getM_column(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateChoice::m_column'.
+    """
+    #  reads the data member int QQmlDelegateChoice::m_column
+    return self.uglySide.call('ritual_get_18QQmlDelegateChoice8m_column')
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQmlDelegateChoice::m_delegate'.
+    """
+    #  reads the data member QQmlComponent * QQmlDelegateChoice::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_18QQmlDelegateChoice10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -274,6 +328,57 @@ class QQmlDelegateChoice(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_value.SET
+  def _setM_value(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQmlDelegateChoice::m_value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_value', value, QVariant)
+    #  writes the data member QVariant QQmlDelegateChoice::m_value
+    self.uglySide.call(
+        'ritual_set_18QQmlDelegateChoice7m_value', self._valueOf(value),
+    )
+
+  @m_row.SET
+  def _setM_row(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateChoice::m_row'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_row', value, int)
+    #  writes the data member int QQmlDelegateChoice::m_row
+    self.uglySide.call('ritual_set_18QQmlDelegateChoice5m_row', value)
+
+  @m_column.SET
+  def _setM_column(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlDelegateChoice::m_column'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_column', value, int)
+    #  writes the data member int QQmlDelegateChoice::m_column
+    self.uglySide.call('ritual_set_18QQmlDelegateChoice8m_column', value)
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQmlDelegateChoice::m_delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQmlDelegateChoice::m_delegate
+    self.uglySide.call(
+        'ritual_set_18QQmlDelegateChoice10m_delegate',
+        self._addressOf(value),
+    )
+
   @overload(QVariant)
   def setRoleValue(self, roleValue: QVariant) -> None:
     """
@@ -363,6 +468,21 @@ class QQmlDelegateChoice(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDelegateChoice::QQmlDelegateChoice()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechoice.html#QQmlDelegateChoice
+    """
+    #  QQmlDelegateChoice::QQmlDelegateChoice()
+    self._noteCreation(QQmlDelegateChoice, lambda: Rituals.call(
+        'ritual_ZN18QQmlDelegateChoiceC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -440,3 +560,16 @@ class QQmlDelegateChoice(QObject):
     """
     #  void QQmlDelegateChoice::changed()
     self.uglySide.call('ritual_ZN18QQmlDelegateChoice7changedEv')
+
+
+#  Qt's 'QList<QQmlDelegateChoice *>': the list of QQmlDelegateChoice, which
+#  'QList[QQmlDelegateChoice]' gives. It is made here, so that there is one
+#  as soon as there can be a QQmlDelegateChoice.
+QList.createKind(
+    QQmlDelegateChoice, 'address',
+    make='ritual_list_make_QQmlDelegateChoice_ptr',
+    add='ritual_list_add_QQmlDelegateChoice_ptr',
+    size='ritual_list_size_QQmlDelegateChoice_ptr',
+    at='ritual_list_at_QQmlDelegateChoice_ptr',
+    drop='ritual_list_drop_QQmlDelegateChoice_ptr',
+)

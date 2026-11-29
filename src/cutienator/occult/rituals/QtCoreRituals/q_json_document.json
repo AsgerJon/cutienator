@@ -48,6 +48,8 @@
     "ritual_Zls6QDebugRK13QJsonDocument": ["address", "address", "address"],
     "ritual_ZeqRK13QJsonDocumentS1_": ["bool", "address", "address"],
     "ritual_ZneRK13QJsonDocumentS1_": ["bool", "address", "address"],
-    "ritual_ZN13QJsonDocumentC1E10QCborValue": ["address", "address"]
+    "ritual_ZN13QJsonDocumentC1E10QCborValue": ["address", "address"],
+    "ritual_get_13QJsonDocument1d": ["address", "address"],
+    "ritual_set_13QJsonDocument1d": ["nothing", "address", "address"]
   }
 }

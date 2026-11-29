@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -53,6 +53,12 @@ class ReferenceErrorObject(QV4.ErrorObject):
   - Qt's 'Data *QV4::ReferenceErrorObject::d()': gives
     'Heap::ReferenceErrorObject', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -64,6 +70,9 @@ class ReferenceErrorObject(QV4.ErrorObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::ReferenceErrorObject.
+  - Each name of Qt's QV4::ReferenceErrorObject that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +151,20 @@ class ReferenceErrorObject(QV4.ErrorObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::ReferenceErrorObject::ReferenceErrorObject()': the compiler
+    refuses its ritual as it would be written here: call to
+    implicitly-deleted default constructor of 'QV4::ReferenceErrorObject'.
+    """
+    raise NotImplementedError(
+        "'QV4.ReferenceErrorObject.__init__' has no cute function yet. Qt's "
+        "'QV4::ReferenceErrorObject::ReferenceErrorObject()': the compiler "
+        "refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of "
+        "'QV4::ReferenceErrorObject'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

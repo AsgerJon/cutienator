@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -36,7 +37,7 @@ class JSClassMember(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CompiledData::JSClassMember that has a ritual
   and that Python can call so far, 3 names in all: 'set', 'nameOffset',
-  'isAccessor'. It can be made from Python, in 1 way; see '__init__'.
+  'isAccessor'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +127,18 @@ class JSClassMember(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> JSClassMember:
+    """
+    Gives a new QV4::CompiledData::JSClassMember made by Qt's copy
+    constructor: a C++ QV4::CompiledData::JSClassMember of its own, which
+    Python owns, holding what this one holds.
+    """
+    return JSClassMember(self)
+
+  def __deepcopy__(self, memo: dict) -> JSClassMember:
+    """As '__copy__': C++ copies a QV4::CompiledData::JSClassMember whole."""
+    return JSClassMember(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +156,31 @@ class JSClassMember(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::JSClassMember::JSClassMember()
     self._noteCreation(JSClassMember, lambda: Rituals.call(
         'ritual_ZN3QV412CompiledData13JSClassMemberC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JSClassMember) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::JSClassMember::JSClassMember(const
+    QV4::CompiledData::JSClassMember &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-jsclassmember.html#JSClassMember
+
+    Parameters
+    ----------
+
+    other : JSClassMember
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::JSClassMember, which stays Python's own.
+    """
+    #  QV4::CompiledData::JSClassMember::JSClassMember(const
+    #      QV4::CompiledData::JSClassMember &other)
+    self._noteCreation(JSClassMember, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData13JSClassMemberC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

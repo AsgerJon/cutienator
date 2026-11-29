@@ -22,3 +22,96 @@ void ritual_ZN10QRhiVulkan20DeferredReleaseEntryD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtCore/qlist.h>
+
+//  QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry()
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::DeferredReleaseEntry *ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1Ev() {
+  return new QRhiVulkan::DeferredReleaseEntry();
+}
+
+//  QRhiVulkan::DeferredReleaseEntry::DeferredReleaseEntry(const
+//      QRhiVulkan::DeferredReleaseEntry &other)
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::DeferredReleaseEntry *ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1ERKS0_(
+    const QRhiVulkan::DeferredReleaseEntry *other) {
+  return new QRhiVulkan::DeferredReleaseEntry(*other);
+}
+
+//  reads the data member Type QRhiVulkan::DeferredReleaseEntry::type
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::DeferredReleaseEntry::Type ritual_get_10QRhiVulkan20DeferredReleaseEntry4type(
+    QRhiVulkan::DeferredReleaseEntry *self) {
+  return self->type;
+}
+
+//  writes the data member Type QRhiVulkan::DeferredReleaseEntry::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan20DeferredReleaseEntry4type(
+    QRhiVulkan::DeferredReleaseEntry *self,
+    QRhiVulkan::DeferredReleaseEntry::Type value) {
+  self->type = value;
+}
+
+//  reads the data member int
+//      QRhiVulkan::DeferredReleaseEntry::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QRhiVulkan20DeferredReleaseEntry19lastActiveFrameSlot(
+    QRhiVulkan::DeferredReleaseEntry *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int
+//      QRhiVulkan::DeferredReleaseEntry::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QRhiVulkan20DeferredReleaseEntry19lastActiveFrameSlot(
+    QRhiVulkan::DeferredReleaseEntry *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  QList<QRhiVulkan::DeferredReleaseEntry>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiVulkan::DeferredReleaseEntry> *ritual_list_make_QRhiVulkan__DeferredReleaseEntry() {
+  return new QList<QRhiVulkan::DeferredReleaseEntry>();
+}
+
+//  void QList<QRhiVulkan::DeferredReleaseEntry>::append(const
+//      QRhiVulkan::DeferredReleaseEntry &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiVulkan__DeferredReleaseEntry(
+    QList<QRhiVulkan::DeferredReleaseEntry> *self,
+    const QRhiVulkan::DeferredReleaseEntry *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRhiVulkan::DeferredReleaseEntry>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiVulkan__DeferredReleaseEntry(
+    const QList<QRhiVulkan::DeferredReleaseEntry> *self) {
+  return self->size();
+}
+
+//  const QRhiVulkan::DeferredReleaseEntry
+//      &QList<QRhiVulkan::DeferredReleaseEntry>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiVulkan::DeferredReleaseEntry *ritual_list_at_QRhiVulkan__DeferredReleaseEntry(
+    const QList<QRhiVulkan::DeferredReleaseEntry> *self,
+    long long index) {
+  return new QRhiVulkan::DeferredReleaseEntry(self->at(index));
+}
+
+//  QList<QRhiVulkan::DeferredReleaseEntry>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiVulkan__DeferredReleaseEntry(
+    QList<QRhiVulkan::DeferredReleaseEntry> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(vulkan)

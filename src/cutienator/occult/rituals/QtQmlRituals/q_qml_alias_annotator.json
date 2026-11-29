@@ -11,6 +11,9 @@
     "ritual_ZN18QQmlAliasAnnotator25annotateBindingsToAliasesEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QQmlAliasAnnotatorD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlAliasAnnotatorD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlAliasAnnotatorC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlAliasAnnotator10qmlObjects": ["address", "address"],
+    "ritual_get_18QQmlAliasAnnotator14propertyCaches": ["address", "address"]
   }
 }

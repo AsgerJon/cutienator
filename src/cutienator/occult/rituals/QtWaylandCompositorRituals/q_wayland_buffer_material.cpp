@@ -225,3 +225,38 @@ bool ritual_take_QWaylandBufferMaterial(
 
 #endif  // QT_CONFIG(opengl)
 #endif  // QT_CONFIG(wayland_compositor_quick) && __has_include(<wayland-server-core.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(opengl)
+
+//  reads the data member const QWaylandBufferRef::BufferFormatEgl
+//      QWaylandBufferMaterial::m_format
+extern "C" Q_DECL_EXPORT
+QWaylandBufferRef::BufferFormatEgl ritual_get_22QWaylandBufferMaterial8m_format(
+    QWaylandBufferMaterial *self) {
+  return self->m_format;
+}
+
+//  reads the data member QWaylandBufferRef
+//      QWaylandBufferMaterial::m_bufferRef
+extern "C" Q_DECL_EXPORT
+QWaylandBufferRef *ritual_get_22QWaylandBufferMaterial11m_bufferRef(
+    QWaylandBufferMaterial *self) {
+  return &self->m_bufferRef;
+}
+
+//  writes the data member QWaylandBufferRef
+//      QWaylandBufferMaterial::m_bufferRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QWaylandBufferMaterial11m_bufferRef(
+    QWaylandBufferMaterial *self,
+    const QWaylandBufferRef *value) {
+  self->m_bufferRef = *value;
+}
+
+#endif  // QT_CONFIG(opengl)
+#endif  // QT_CONFIG(wayland_compositor_quick)

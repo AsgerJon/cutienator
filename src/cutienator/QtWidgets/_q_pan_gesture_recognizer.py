@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from . import QGestureRecognizer
@@ -55,7 +56,9 @@ class QPanGestureRecognizer(QGestureRecognizer):
   Every function of Qt's QPanGestureRecognizer that has a ritual and that
   Python can call so far, 3 names in all: 'create', 'recognize', 'reset'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QPanGestureRecognizer that
+  Python can read are attributes, 1 in all: 'm_pointCount'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +70,7 @@ class QPanGestureRecognizer(QGestureRecognizer):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'QPanGestureRecognizer.
+  2 of the 6 functions Qt declares: 2 leans on 'QPanGestureRecognizer.
 
   What to expect
   --------------
@@ -108,12 +111,28 @@ class QPanGestureRecognizer(QGestureRecognizer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPanGestureRecognizer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pointCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pointCount.GET
+  def _getM_pointCount(self) -> int:
+    """
+    Reads Qt's data member 'int QPanGestureRecognizer::m_pointCount'.
+    """
+    #  reads the data member const int QPanGestureRecognizer::m_pointCount
+    return self.uglySide.call(
+        'ritual_get_21QPanGestureRecognizer12m_pointCount',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,17 +153,27 @@ class QPanGestureRecognizer(QGestureRecognizer):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)':
-    leans on 'QPanGestureRecognizer::recognize(QGesture*, QObject*,
-    QEvent*)', which Qt's source does not mark for use from outside Qt and
-    has no code for that could be taken.
+    - Qt's 'QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)':
+      leans on 'QPanGestureRecognizer::recognize(QGesture*, QObject*,
+      QEvent*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
+    - Qt's 'QPanGestureRecognizer::QPanGestureRecognizer(const
+      QPanGestureRecognizer &other)': leans on
+      'QPanGestureRecognizer::recognize(QGesture*, QObject*, QEvent*)', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     """
     raise NotImplementedError(
         "'QPanGestureRecognizer.__init__' has no cute function yet. Qt's "
         "'QPanGestureRecognizer::QPanGestureRecognizer(int pointCount)': "
         "leans on 'QPanGestureRecognizer::recognize(QGesture*, QObject*, "
         "QEvent*)', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "and has no code for that could be taken. Qt's "
+        "'QPanGestureRecognizer::QPanGestureRecognizer(const "
+        "QPanGestureRecognizer &other)': leans on "
+        "'QPanGestureRecognizer::recognize(QGesture*, QObject*, QEvent*)', "
+        "which Qt's source does not mark for use from outside Qt and has no "
+        "code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

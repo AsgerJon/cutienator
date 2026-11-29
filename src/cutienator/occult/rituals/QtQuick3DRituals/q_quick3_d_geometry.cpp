@@ -666,3 +666,45 @@ void ritual_own_ZN16QQuick3DGeometry12markAllDirtyEv(
     QQuick3DGeometry *self) {
   static_cast<OwnQQuick3DGeometry *>(self)->OwnQQuick3DGeometry::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DGeometry *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DGeometry *> *ritual_list_make_QQuick3DGeometry_ptr() {
+  return new QList<QQuick3DGeometry *>();
+}
+
+//  void QList<QQuick3DGeometry *>::append(const QQuick3DGeometry * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DGeometry_ptr(
+    QList<QQuick3DGeometry *> *self,
+    QQuick3DGeometry *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DGeometry *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DGeometry_ptr(
+    const QList<QQuick3DGeometry *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DGeometry * &QList<QQuick3DGeometry *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry *ritual_list_at_QQuick3DGeometry_ptr(
+    const QList<QQuick3DGeometry *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DGeometry *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DGeometry_ptr(QList<QQuick3DGeometry *> *self) {
+  delete self;
+}

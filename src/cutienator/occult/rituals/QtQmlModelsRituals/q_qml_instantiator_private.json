@@ -32,6 +32,40 @@
     ],
     "ritual_ZN23QQmlInstantiatorPrivate15disconnectModelEP16QQmlInstantiatorP24QQmlDelegateModelPointer": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate8delegate": ["address", "address"],
+    "ritual_set_23QQmlInstantiatorPrivate8delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate14requestedIndex": [
+      "int", "address"
+    ],
+    "ritual_set_23QQmlInstantiatorPrivate14requestedIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate17componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQmlInstantiatorPrivate17componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate6active": ["bool", "address"],
+    "ritual_set_23QQmlInstantiatorPrivate6active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate5async": ["bool", "address"],
+    "ritual_set_23QQmlInstantiatorPrivate5async": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate8ownModel": ["bool", "address"],
+    "ritual_set_23QQmlInstantiatorPrivate8ownModel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQmlInstantiatorPrivate19delegateModelAccess": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_23QQmlInstantiatorPrivate19delegateModelAccess": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

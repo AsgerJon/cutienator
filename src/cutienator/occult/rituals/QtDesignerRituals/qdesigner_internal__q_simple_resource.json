@@ -49,6 +49,12 @@
     ],
     "ritual_take_qdesigner_internal_QSimpleResource": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal15QSimpleResource6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal15QSimpleResource6m_core": [
+      "nothing", "address", "address"
     ]
   }
 }

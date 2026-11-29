@@ -20,3 +20,21 @@ void ritual_ZN25QAdditiveClipBlendForeignD1Ev(
     QAdditiveClipBlendForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAdditiveClipBlendForeign::QAdditiveClipBlendForeign()
+extern "C" Q_DECL_EXPORT
+QAdditiveClipBlendForeign *ritual_ZN25QAdditiveClipBlendForeignC1Ev() {
+  return new QAdditiveClipBlendForeign();
+}
+
+//  QAdditiveClipBlendForeign::QAdditiveClipBlendForeign(const
+//      QAdditiveClipBlendForeign &other)
+extern "C" Q_DECL_EXPORT
+QAdditiveClipBlendForeign *ritual_ZN25QAdditiveClipBlendForeignC1ERKS_(
+    const QAdditiveClipBlendForeign *other) {
+  return new QAdditiveClipBlendForeign(*other);
+}

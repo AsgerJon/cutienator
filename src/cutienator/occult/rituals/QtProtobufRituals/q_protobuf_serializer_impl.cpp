@@ -126,3 +126,54 @@ void ritual_ZN23QProtobufSerializerImpl26serializeMessageFieldBeginEv(
     QProtobufSerializerImpl *self) {
   self->serializeMessageFieldBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QProtobufSerializerPrivate *
+//      QProtobufSerializerImpl::m_parent
+extern "C" Q_DECL_EXPORT
+QProtobufSerializerPrivate *ritual_get_23QProtobufSerializerImpl8m_parent(
+    QProtobufSerializerImpl *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QProtobufSerializerPrivate *
+//      QProtobufSerializerImpl::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProtobufSerializerImpl8m_parent(
+    QProtobufSerializerImpl *self,
+    QProtobufSerializerPrivate *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member QByteArray QProtobufSerializerImpl::m_result
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_23QProtobufSerializerImpl8m_result(
+    QProtobufSerializerImpl *self) {
+  return &self->m_result;
+}
+
+//  writes the data member QByteArray QProtobufSerializerImpl::m_result
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProtobufSerializerImpl8m_result(
+    QProtobufSerializerImpl *self,
+    const QByteArray *value) {
+  self->m_result = *value;
+}
+
+//  reads the data member QList<QByteArray> QProtobufSerializerImpl::m_state
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_23QProtobufSerializerImpl7m_state(
+    QProtobufSerializerImpl *self) {
+  return &self->m_state;
+}
+
+//  writes the data member QList<QByteArray> QProtobufSerializerImpl::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProtobufSerializerImpl7m_state(
+    QProtobufSerializerImpl *self,
+    const QList<QByteArray> *value) {
+  self->m_state = *value;
+}

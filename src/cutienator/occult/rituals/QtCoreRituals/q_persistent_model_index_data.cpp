@@ -155,3 +155,52 @@ void ritual_list_drop_QPersistentModelIndexData_ptr(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+#include <QtCore/qatomic.h>
+
+//  QPersistentModelIndexData::QPersistentModelIndexData(const
+//      QPersistentModelIndexData &other)
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndexData *ritual_ZN25QPersistentModelIndexDataC1ERKS_(
+    const QPersistentModelIndexData *other) {
+  return new QPersistentModelIndexData(*other);
+}
+
+//  reads the data member QModelIndex QPersistentModelIndexData::index
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_25QPersistentModelIndexData5index(
+    QPersistentModelIndexData *self) {
+  return &self->index;
+}
+
+//  writes the data member QModelIndex QPersistentModelIndexData::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPersistentModelIndexData5index(
+    QPersistentModelIndexData *self,
+    const QModelIndex *value) {
+  self->index = *value;
+}
+
+//  reads the data member QAtomicInt QPersistentModelIndexData::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_25QPersistentModelIndexData3ref(
+    QPersistentModelIndexData *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QPersistentModelIndexData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPersistentModelIndexData3ref(
+    QPersistentModelIndexData *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

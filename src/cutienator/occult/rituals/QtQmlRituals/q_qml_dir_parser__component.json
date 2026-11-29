@@ -9,6 +9,27 @@
     "ritual_ZN13QQmlDirParser9ComponentC1ERK7QStringS3_13QTypeRevision": [
       "address", "text", "text", "address"
     ],
-    "ritual_ZN13QQmlDirParser9ComponentD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlDirParser9ComponentD1Ev": ["nothing", "address"],
+    "ritual_ZN13QQmlDirParser9ComponentC1ERKS0_": ["address", "address"],
+    "ritual_get_13QQmlDirParser9Component8typeName": ["text", "address"],
+    "ritual_set_13QQmlDirParser9Component8typeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser9Component8fileName": ["text", "address"],
+    "ritual_set_13QQmlDirParser9Component8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser9Component7version": ["address", "address"],
+    "ritual_set_13QQmlDirParser9Component7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlDirParser9Component8internal": ["bool", "address"],
+    "ritual_set_13QQmlDirParser9Component8internal": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQmlDirParser9Component9singleton": ["bool", "address"],
+    "ritual_set_13QQmlDirParser9Component9singleton": [
+      "nothing", "address", "bool"
+    ]
   }
 }

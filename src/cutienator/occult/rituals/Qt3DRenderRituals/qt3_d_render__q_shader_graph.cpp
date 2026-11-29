@@ -99,3 +99,53 @@ void ritual_drop_Qt3DRender_QShaderGraph__QList_Qt3DRender_QShaderGraph_Statemen
     QList<Qt3DRender::QShaderGraph::Statement> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QShaderGraph::QShaderGraph()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderGraph *ritual_ZN10Qt3DRender12QShaderGraphC1Ev() {
+  return new Qt3DRender::QShaderGraph();
+}
+
+//  Qt3DRender::QShaderGraph::QShaderGraph(const Qt3DRender::QShaderGraph
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderGraph *ritual_ZN10Qt3DRender12QShaderGraphC1ERKS0_(
+    const Qt3DRender::QShaderGraph *other) {
+  return new Qt3DRender::QShaderGraph(*other);
+}
+
+//  reads the data member QList<QShaderNode>
+//      Qt3DRender::QShaderGraph::m_nodes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QShaderNode> *ritual_get_10Qt3DRender12QShaderGraph7m_nodes(
+    Qt3DRender::QShaderGraph *self) {
+  return &self->m_nodes;
+}
+
+//  writes the data member QList<QShaderNode>
+//      Qt3DRender::QShaderGraph::m_nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender12QShaderGraph7m_nodes(
+    Qt3DRender::QShaderGraph *self,
+    const QList<Qt3DRender::QShaderNode> *value) {
+  self->m_nodes = *value;
+}
+
+//  reads the data member QList<Edge> Qt3DRender::QShaderGraph::m_edges
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QShaderGraph::Edge> *ritual_get_10Qt3DRender12QShaderGraph7m_edges(
+    Qt3DRender::QShaderGraph *self) {
+  return &self->m_edges;
+}
+
+//  writes the data member QList<Edge> Qt3DRender::QShaderGraph::m_edges
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender12QShaderGraph7m_edges(
+    Qt3DRender::QShaderGraph *self,
+    const QList<Qt3DRender::QShaderGraph::Edge> *value) {
+  self->m_edges = *value;
+}

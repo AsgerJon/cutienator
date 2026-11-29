@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QNullTexture(QRhiTexture):
 
   Every function of Qt's QNullTexture that has a ritual and that Python can
   call so far, 3 names in all: 'destroy', 'create', 'createFrom'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QNullTexture that Python can read are attributes, 2 in all: 'valid',
+  'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +97,13 @@ class QNullTexture(QRhiTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNullTexture, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  valid = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -100,9 +111,47 @@ class QNullTexture(QRhiTexture):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @valid.GET
+  def _getValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNullTexture::valid'.
+    """
+    #  reads the data member bool QNullTexture::valid
+    return self.uglySide.call('ritual_get_12QNullTexture5valid')
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QNullTexture::generation'.
+    """
+    #  reads the data member uint QNullTexture::generation
+    return self.uglySide.call('ritual_get_12QNullTexture10generation')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @valid.SET
+  def _setValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNullTexture::valid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('valid', value, bool)
+    #  writes the data member bool QNullTexture::valid
+    self.uglySide.call('ritual_set_12QNullTexture5valid', value)
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QNullTexture::generation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QNullTexture::generation
+    self.uglySide.call('ritual_set_12QNullTexture10generation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

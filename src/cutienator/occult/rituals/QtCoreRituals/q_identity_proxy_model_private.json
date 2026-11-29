@@ -67,6 +67,30 @@
     ],
     "ritual_take_QIdentityProxyModelPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QIdentityProxyModelPrivate29layoutChangePersistentIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QIdentityProxyModelPrivate29layoutChangePersistentIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QIdentityProxyModelPrivate12proxyIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_26QIdentityProxyModelPrivate12proxyIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QIdentityProxyModelPrivate21m_handleLayoutChanges": [
+      "bool", "address"
+    ],
+    "ritual_set_26QIdentityProxyModelPrivate21m_handleLayoutChanges": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QIdentityProxyModelPrivate19m_handleDataChanges": [
+      "bool", "address"
+    ],
+    "ritual_set_26QIdentityProxyModelPrivate19m_handleDataChanges": [
+      "nothing", "address", "bool"
     ]
   }
 }

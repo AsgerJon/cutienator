@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,8 +48,8 @@ class QQuickImagineTheme(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickImagineTheme that has a ritual and that Python
-  can call so far, 1 name in all: 'initialize'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'initialize'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,9 +134,59 @@ class QQuickImagineTheme(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickImagineTheme:
+    """
+    Gives a new QQuickImagineTheme made by Qt's copy constructor: a C++
+    QQuickImagineTheme of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickImagineTheme(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickImagineTheme:
+    """As '__copy__': C++ copies a QQuickImagineTheme whole."""
+    return QQuickImagineTheme(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickImagineTheme::QQuickImagineTheme()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimaginetheme.html#QQuickImagineTheme
+    """
+    #  QQuickImagineTheme::QQuickImagineTheme()
+    self._noteCreation(QQuickImagineTheme, lambda: Rituals.call(
+        'ritual_ZN18QQuickImagineThemeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickImagineTheme) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickImagineTheme::QQuickImagineTheme(const QQuickImagineTheme
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickimaginetheme.html#QQuickImagineTheme
+
+    Parameters
+    ----------
+
+    other : QQuickImagineTheme
+      Passed on as a value: Qt reads the C++ QQuickImagineTheme, which stays
+      Python's own.
+    """
+    #  QQuickImagineTheme::QQuickImagineTheme(const QQuickImagineTheme
+    #      &other)
+    self._noteCreation(QQuickImagineTheme, lambda: Rituals.call(
+        'ritual_ZN18QQuickImagineThemeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

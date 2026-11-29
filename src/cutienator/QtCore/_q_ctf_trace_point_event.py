@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QCtfTracePointEvent yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QCtfTracePointEvent that
+  Python can read are attributes, 5 in all: 'provider', 'eventName',
+  'metadata', 'size', 'variableSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,6 +53,9 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCtfTracePointEvent::~QCtfTracePointEvent()': the destructor:
     Python removes its C++ QCtfTracePointEvent by it, and has no other use
     for it.
+  - Qt's 'reads the data member QCtfTracePointPrivate *
+    QCtfTracePointEvent::d': gives 'QCtfTracePointPrivate', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -86,12 +93,68 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCtfTracePointEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  provider = Field()
+  eventName = Field()
+  metadata = Field()
+  size = Field()
+  variableSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @provider.GET
+  def _getProvider(self) -> QCtfTracePointProvider:
+    """
+    Reads Qt's data member 'const QCtfTracePointProvider &
+    QCtfTracePointEvent::provider'.
+    """
+    #  reads the data member const QCtfTracePointProvider &
+    #      QCtfTracePointEvent::provider
+    address = self.uglySide.call('ritual_get_19QCtfTracePointEvent8provider')
+    from . import QCtfTracePointProvider
+    return QCtfTracePointProvider._cuteOwning(address)
+
+  @eventName.GET
+  def _getEventName(self) -> str:
+    """
+    Reads Qt's data member 'QString QCtfTracePointEvent::eventName'.
+    """
+    #  reads the data member const QString QCtfTracePointEvent::eventName
+    return self.uglySide.call('ritual_get_19QCtfTracePointEvent9eventName')
+
+  @metadata.GET
+  def _getMetadata(self) -> str:
+    """
+    Reads Qt's data member 'QString QCtfTracePointEvent::metadata'.
+    """
+    #  reads the data member const QString QCtfTracePointEvent::metadata
+    return self.uglySide.call('ritual_get_19QCtfTracePointEvent8metadata')
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QCtfTracePointEvent::size'.
+    """
+    #  reads the data member const int QCtfTracePointEvent::size
+    return self.uglySide.call('ritual_get_19QCtfTracePointEvent4size')
+
+  @variableSize.GET
+  def _getVariableSize(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCtfTracePointEvent::variableSize'.
+    """
+    #  reads the data member const bool QCtfTracePointEvent::variableSize
+    return self.uglySide.call(
+        'ritual_get_19QCtfTracePointEvent12variableSize',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +167,18 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCtfTracePointEvent:
+    """
+    Gives a new QCtfTracePointEvent made by Qt's copy constructor: a C++
+    QCtfTracePointEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCtfTracePointEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QCtfTracePointEvent:
+    """As '__copy__': C++ copies a QCtfTracePointEvent whole."""
+    return QCtfTracePointEvent(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +228,29 @@ class QCtfTracePointEvent(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QCtfTracePointEventC1ERK22QCtfTracePointProviderRK7QStr'
         'ingS5_ib',
         self._valueOf(provider), name, metadata, size, variableSize,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCtfTracePointEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCtfTracePointEvent::QCtfTracePointEvent(const QCtfTracePointEvent
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qctftracepointevent.html#QCtfTracePointEvent
+
+    Parameters
+    ----------
+
+    other : QCtfTracePointEvent
+      Passed on as a value: Qt reads the C++ QCtfTracePointEvent, which stays
+      Python's own.
+    """
+    #  QCtfTracePointEvent::QCtfTracePointEvent(const QCtfTracePointEvent
+    #      &other)
+    self._noteCreation(QCtfTracePointEvent, lambda: Rituals.call(
+        'ritual_ZN19QCtfTracePointEventC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

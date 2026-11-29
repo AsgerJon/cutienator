@@ -12,15 +12,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QLowEnergyController
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QBluetoothAddress
 
 
@@ -38,10 +39,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLowEnergyAdvertisingParameters that has a ritual
-  and that Python can call so far, 10 names in all: '__eq__', '__ne__',
-  'setMode', 'mode', 'filterPolicy', 'setInterval', 'minimumInterval',
-  'maximumInterval', 'swap', 'equals'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  and that Python can call so far, 12 names in all: '__eq__', '__ne__',
+  'setMode', 'mode', 'setWhiteList', 'whiteList', 'filterPolicy',
+  'setInterval', 'minimumInterval', 'maximumInterval', 'swap', 'equals'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +55,6 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     &QLowEnergyAdvertisingParameters::operator=(const
     QLowEnergyAdvertisingParameters &other)': assignment: Python binds a name
     and has no operator for it.
-  - Qt's 'void QLowEnergyAdvertisingParameters::setWhiteList(const
-    QList<AddressInfo> &whiteList, FilterPolicy policy)': names
-    'QList<QLowEnergyAdvertisingParameters::AddressInfo>', which has no cute
-    class yet.
-  - Qt's 'QList<AddressInfo> QLowEnergyAdvertisingParameters::whiteList()
-    const': gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -73,9 +68,6 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QLowEnergyAdvertisingParameters back gives a copy the
     ritual made for Python, in a new cute QLowEnergyAdvertisingParameters.
-  - Each name of Qt's QLowEnergyAdvertisingParameters that has no cute
-    function yet, 'setWhiteList', 'whiteList', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QLowEnergyAdvertisingParameters, each a class
@@ -122,8 +114,10 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QLowEnergyAdvertisingParameters::AddressInfo that
     has a ritual and that Python can call so far, 3 names in all: '__eq__',
-    '__ne__', 'equals'. It can be made from Python, in 2 ways; see
-    '__init__'.
+    '__ne__', 'equals'. It can be made from Python, in 3 ways; see
+    '__init__'. The data members of Qt's
+    QLowEnergyAdvertisingParameters::AddressInfo that Python can read are
+    attributes, 2 in all: 'address', 'type'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -213,6 +207,14 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QLowEnergyAdvertisingParameters::AddressInfo,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    address = Field()
+    type = Field()
 
     #  Virtual Variables
 
@@ -220,9 +222,77 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @address.GET
+    def _getAddress(self) -> QBluetoothAddress:
+      """
+      Reads Qt's data member 'QBluetoothAddress
+      QLowEnergyAdvertisingParameters::AddressInfo::address' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QLowEnergyAdvertisingParameters::AddressInfo. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QBluetoothAddress
+      #      QLowEnergyAdvertisingParameters::AddressInfo::address
+      address = self.uglySide.call(
+          'ritual_get_31QLowEnergyAdvertisingParameters11AddressInfo7addres'
+          's',
+      )
+      from . import QBluetoothAddress
+      return QBluetoothAddress._cuteInside(address, self)
+
+    @type.GET
+    def _getType(self) -> QLowEnergyController.RemoteAddressType:
+      """
+      Reads Qt's data member 'QLowEnergyController::RemoteAddressType
+      QLowEnergyAdvertisingParameters::AddressInfo::type'.
+      """
+      #  reads the data member QLowEnergyController::RemoteAddressType
+      #      QLowEnergyAdvertisingParameters::AddressInfo::type
+      return QLowEnergyController.RemoteAddressType(self.uglySide.call(
+          'ritual_get_31QLowEnergyAdvertisingParameters11AddressInfo4type',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @address.SET
+    def _setAddress(self, value: QBluetoothAddress) -> None:
+      """
+      Writes Qt's data member 'QBluetoothAddress
+      QLowEnergyAdvertisingParameters::AddressInfo::address'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from . import QBluetoothAddress
+      if not isinstance(value, QBluetoothAddress):
+        raise TypeException('address', value, QBluetoothAddress)
+      #  writes the data member QBluetoothAddress
+      #      QLowEnergyAdvertisingParameters::AddressInfo::address
+      self.uglySide.call(
+          'ritual_set_31QLowEnergyAdvertisingParameters11AddressInfo7addres'
+          's',
+          self._valueOf(value),
+      )
+
+    @type.SET
+    def _setType(
+        self,
+        value: QLowEnergyController.RemoteAddressType,
+    ) -> None:
+      """
+      Writes Qt's data member 'QLowEnergyController::RemoteAddressType
+      QLowEnergyAdvertisingParameters::AddressInfo::type'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QLowEnergyController.RemoteAddressType):
+        raise TypeException(
+            'type', value, QLowEnergyController.RemoteAddressType)
+      #  writes the data member QLowEnergyController::RemoteAddressType
+      #      QLowEnergyAdvertisingParameters::AddressInfo::type
+      self.uglySide.call(
+          'ritual_set_31QLowEnergyAdvertisingParameters11AddressInfo4type',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +301,18 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AddressInfo:
+      """
+      Gives a new QLowEnergyAdvertisingParameters::AddressInfo made by Qt's
+      copy constructor: a C++ QLowEnergyAdvertisingParameters::AddressInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QLowEnergyAdvertisingParameters.AddressInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> AddressInfo:
+      """As '__copy__': C++ copies a QLowEnergyAdvertisingParameters::AddressInfo whole."""
+      return QLowEnergyAdvertisingParameters.AddressInfo(self)
 
     @overload(THIS)
     def __eq__(self, b: QLowEnergyAdvertisingParameters.AddressInfo) -> bool:
@@ -352,6 +434,37 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
               'ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoC1Ev',
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QLowEnergyAdvertisingParameters.AddressInfo,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
+      QLowEnergyAdvertisingParameters::AddressInfo &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlowenergyadvertisingparameters-addressinfo.html
+
+      Parameters
+      ----------
+
+      other : QLowEnergyAdvertisingParameters.AddressInfo
+        Passed on as a value: Qt reads the C++
+        QLowEnergyAdvertisingParameters::AddressInfo, which stays Python's
+        own.
+      """
+      #  QLowEnergyAdvertisingParameters::AddressInfo::AddressInfo(const
+      #      QLowEnergyAdvertisingParameters::AddressInfo &other)
+      self._noteCreation(
+          QLowEnergyAdvertisingParameters.AddressInfo, lambda: Rituals.call(
+              'ritual_ZN31QLowEnergyAdvertisingParameters11AddressInfoC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,6 +484,19 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QLowEnergyAdvertisingParameters::AddressInfo>': the list of
+  #  QLowEnergyAdvertisingParameters::AddressInfo, which 'QList[AddressInfo]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QLowEnergyAdvertisingParameters::AddressInfo.
+  QList.createKind(
+      AddressInfo, 'value',
+      make='ritual_list_make_QLowEnergyAdvertisingParameters__AddressInfo',
+      add='ritual_list_add_QLowEnergyAdvertisingParameters__AddressInfo',
+      size='ritual_list_size_QLowEnergyAdvertisingParameters__AddressInfo',
+      at='ritual_list_at_QLowEnergyAdvertisingParameters__AddressInfo',
+      drop='ritual_list_drop_QLowEnergyAdvertisingParameters__AddressInfo',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,6 +579,26 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK31QLowEnergyAdvertisingParameters4modeEv',
     ))
 
+  def whiteList(self) -> QList[AddressInfo]:
+    """
+    Calls Qt's 'QList<AddressInfo>
+    QLowEnergyAdvertisingParameters::whiteList() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergyadvertisingparameters.html#whiteList
+
+    Returns
+    -------
+
+    QList[AddressInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<AddressInfo> QLowEnergyAdvertisingParameters::whiteList() const
+    address = self.uglySide.call(
+        'ritual_ZNK31QLowEnergyAdvertisingParameters9whiteListEv',
+    )
+    return QList[QLowEnergyAdvertisingParameters.AddressInfo]._cuteOwning(address)
+
   def filterPolicy(self) -> FilterPolicy:
     """
     Calls Qt's 'FilterPolicy QLowEnergyAdvertisingParameters::filterPolicy()
@@ -524,6 +670,38 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
         mode.value,
     )
 
+  @overload(QList[AddressInfo], FilterPolicy)
+  def setWhiteList(
+      self,
+      whiteList: QList[AddressInfo],
+      policy: FilterPolicy,
+  ) -> None:
+    """
+    Calls Qt's 'void QLowEnergyAdvertisingParameters::setWhiteList(const
+    QList<AddressInfo> &whiteList, FilterPolicy policy)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlowenergyadvertisingparameters.html#setWhiteList
+
+    Parameters
+    ----------
+
+    whiteList : QList[AddressInfo]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    policy : FilterPolicy
+      Passed on as its number.
+    """
+    #  void QLowEnergyAdvertisingParameters::setWhiteList(const
+    #      QList<AddressInfo> &whiteList, FilterPolicy policy)
+    self.uglySide.call(
+        'ritual_ZN31QLowEnergyAdvertisingParameters12setWhiteListERK5QListI'
+        'NS_11AddressInfoEENS_12FilterPolicyE',
+        self._valueOf(whiteList), policy.value,
+    )
+
   @overload(int, int)
   def setInterval(self, minimum: int, maximum: int) -> None:
     """
@@ -556,6 +734,18 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLowEnergyAdvertisingParameters:
+    """
+    Gives a new QLowEnergyAdvertisingParameters made by Qt's copy
+    constructor: a C++ QLowEnergyAdvertisingParameters of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QLowEnergyAdvertisingParameters(self)
+
+  def __deepcopy__(self, memo: dict) -> QLowEnergyAdvertisingParameters:
+    """As '__copy__': C++ copies a QLowEnergyAdvertisingParameters whole."""
+    return QLowEnergyAdvertisingParameters(self)
 
   @overload(THIS)
   def __eq__(self, b: QLowEnergyAdvertisingParameters) -> bool:
@@ -708,31 +898,3 @@ class QLowEnergyAdvertisingParameters(CuteMixin, metaclass=MetaCute):
         'ritual_ZN31QLowEnergyAdvertisingParameters4swapERS_',
         self._addressOf(other),
     )
-
-  @staticmethod
-  def setWhiteList(*__, **_) -> Never:
-    """
-    Qt's 'void QLowEnergyAdvertisingParameters::setWhiteList(const
-    QList<AddressInfo> &whiteList, FilterPolicy policy)': names
-    'QList<QLowEnergyAdvertisingParameters::AddressInfo>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyAdvertisingParameters.setWhiteList' has no cute "
-        "function yet. Qt's 'void "
-        "QLowEnergyAdvertisingParameters::setWhiteList(const "
-        "QList<AddressInfo> &whiteList, FilterPolicy policy)': names "
-        "'QList<QLowEnergyAdvertisingParameters::AddressInfo>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def whiteList(*__, **_) -> Never:
-    """
-    Qt's 'QList<AddressInfo> QLowEnergyAdvertisingParameters::whiteList()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QLowEnergyAdvertisingParameters.whiteList' has no cute function "
-        "yet. Qt's 'QList<AddressInfo> "
-        "QLowEnergyAdvertisingParameters::whiteList() const': gives a type "
-        "Python has no way to take yet.")

@@ -11,6 +11,12 @@
     "ritual_ZNK14QSSGApplyValue8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QSSGApplyValueD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSSGApplyValueD1Ev": ["nothing", "address"],
+    "ritual_get_14QSSGApplyValue14m_propertyName": ["address", "address"],
+    "ritual_set_14QSSGApplyValue14m_propertyName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSSGApplyValue7m_value": ["address", "address"],
+    "ritual_set_14QSSGApplyValue7m_value": ["nothing", "address", "address"]
   }
 }

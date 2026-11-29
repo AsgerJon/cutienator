@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QQuickControlPrivate
 
@@ -54,8 +57,10 @@ class QQuickPanePrivate(QQuickControlPrivate):
   'getFirstChild', 'getContentItem', 'getContentWidth', 'getContentHeight',
   'itemImplicitWidthChanged', 'itemImplicitHeightChanged', 'itemDestroyed',
   'contentChildrenChange', 'updateContentWidth', 'updateContentHeight',
-  'handlePress'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'handlePress'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickPanePrivate that Python can read are attributes,
+  5 in all: 'hasContentWidth', 'hasContentHeight', 'contentWidth',
+  'contentHeight', 'firstChild'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +139,72 @@ class QQuickPanePrivate(QQuickControlPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPanePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hasContentWidth = Field()
+  hasContentHeight = Field()
+  contentWidth = Field()
+  contentHeight = Field()
+  firstChild = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasContentWidth.GET
+  def _getHasContentWidth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPanePrivate::hasContentWidth'.
+    """
+    #  reads the data member bool QQuickPanePrivate::hasContentWidth
+    return self.uglySide.call(
+        'ritual_get_17QQuickPanePrivate15hasContentWidth',
+    )
+
+  @hasContentHeight.GET
+  def _getHasContentHeight(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPanePrivate::hasContentHeight'.
+    """
+    #  reads the data member bool QQuickPanePrivate::hasContentHeight
+    return self.uglySide.call(
+        'ritual_get_17QQuickPanePrivate16hasContentHeight',
+    )
+
+  @contentWidth.GET
+  def _getContentWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPanePrivate::contentWidth'.
+    """
+    #  reads the data member qreal QQuickPanePrivate::contentWidth
+    return self.uglySide.call('ritual_get_17QQuickPanePrivate12contentWidth')
+
+  @contentHeight.GET
+  def _getContentHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPanePrivate::contentHeight'.
+    """
+    #  reads the data member qreal QQuickPanePrivate::contentHeight
+    return self.uglySide.call(
+        'ritual_get_17QQuickPanePrivate13contentHeight',
+    )
+
+  @firstChild.GET
+  def _getFirstChild(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickPanePrivate::firstChild'.
+    """
+    #  reads the data member QQuickItem * QQuickPanePrivate::firstChild
+    address = self.uglySide.call(
+        'ritual_get_17QQuickPanePrivate10firstChild',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def contentChildItems(self) -> QList[QQuickItem]:
     """
@@ -214,6 +279,70 @@ class QQuickPanePrivate(QQuickControlPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hasContentWidth.SET
+  def _setHasContentWidth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPanePrivate::hasContentWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasContentWidth', value, bool)
+    #  writes the data member bool QQuickPanePrivate::hasContentWidth
+    self.uglySide.call(
+        'ritual_set_17QQuickPanePrivate15hasContentWidth', value,
+    )
+
+  @hasContentHeight.SET
+  def _setHasContentHeight(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPanePrivate::hasContentHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasContentHeight', value, bool)
+    #  writes the data member bool QQuickPanePrivate::hasContentHeight
+    self.uglySide.call(
+        'ritual_set_17QQuickPanePrivate16hasContentHeight', value,
+    )
+
+  @contentWidth.SET
+  def _setContentWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPanePrivate::contentWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('contentWidth', value, int, float)
+    #  writes the data member qreal QQuickPanePrivate::contentWidth
+    self.uglySide.call('ritual_set_17QQuickPanePrivate12contentWidth', value)
+
+  @contentHeight.SET
+  def _setContentHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPanePrivate::contentHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('contentHeight', value, int, float)
+    #  writes the data member qreal QQuickPanePrivate::contentHeight
+    self.uglySide.call(
+        'ritual_set_17QQuickPanePrivate13contentHeight', value,
+    )
+
+  @firstChild.SET
+  def _setFirstChild(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickPanePrivate::firstChild'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('firstChild', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickPanePrivate::firstChild
+    self.uglySide.call(
+        'ritual_set_17QQuickPanePrivate10firstChild', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +354,20 @@ class QQuickPanePrivate(QQuickControlPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickPanePrivate::QQuickPanePrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpaneprivate.html#QQuickPanePrivate
+    """
+    #  QQuickPanePrivate::QQuickPanePrivate()
+    self._noteCreation(QQuickPanePrivate, lambda: Rituals.call(
+        'ritual_ZN17QQuickPanePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

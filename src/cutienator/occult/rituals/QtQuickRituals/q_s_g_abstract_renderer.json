@@ -97,6 +97,15 @@
     ],
     "ritual_own_ZN19QSGAbstractRenderer17renderSceneInlineEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QSGAbstractRenderer_ptr": ["address"],
+    "ritual_list_add_QSGAbstractRenderer_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGAbstractRenderer_ptr": ["long long", "address"],
+    "ritual_list_at_QSGAbstractRenderer_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGAbstractRenderer_ptr": ["nothing", "address"]
   }
 }

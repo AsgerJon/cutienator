@@ -146,3 +146,33 @@ QTextTableCell *ritual_ZN14QTextTableCellC1EPK10QTextTablei(
     int f) {
   return new QTextTableCell(t, f);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QTextTable * QTextTableCell::table
+extern "C" Q_DECL_EXPORT
+const QTextTable *ritual_get_14QTextTableCell5table(QTextTableCell *self) {
+  return self->table;
+}
+
+//  writes the data member const QTextTable * QTextTableCell::table
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextTableCell5table(
+    QTextTableCell *self,
+    const QTextTable *value) {
+  self->table = value;
+}
+
+//  reads the data member int QTextTableCell::fragment
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTextTableCell8fragment(QTextTableCell *self) {
+  return self->fragment;
+}
+
+//  writes the data member int QTextTableCell::fragment
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextTableCell8fragment(QTextTableCell *self, int value) {
+  self->fragment = value;
+}

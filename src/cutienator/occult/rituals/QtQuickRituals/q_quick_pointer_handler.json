@@ -190,6 +190,15 @@
     ],
     "ritual_own_ZN20QQuickPointerHandler21approveGrabTransitionEP13QPointerEventRK11QEventPointP7QObject": [
       "bool", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QQuickPointerHandler_ptr": ["address"],
+    "ritual_list_add_QQuickPointerHandler_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickPointerHandler_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickPointerHandler_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickPointerHandler_ptr": ["nothing", "address"]
   }
 }

@@ -20,6 +20,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render14AttachmentPackD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render14AttachmentPackC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

@@ -79,3 +79,49 @@ void ritual_ZN25QGeoProjectionWebMercator6Line2DD1Ev(
     QGeoProjectionWebMercator::Line2D *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoProjectionWebMercator::Line2D::Line2D(const
+//      QGeoProjectionWebMercator::Line2D &other)
+extern "C" Q_DECL_EXPORT
+QGeoProjectionWebMercator::Line2D *ritual_ZN25QGeoProjectionWebMercator6Line2DC1ERKS0_(
+    const QGeoProjectionWebMercator::Line2D *other) {
+  return new QGeoProjectionWebMercator::Line2D(*other);
+}
+
+//  reads the data member QDoubleVector2D
+//      QGeoProjectionWebMercator::Line2D::m_point
+extern "C" Q_DECL_EXPORT
+QDoubleVector2D *ritual_get_25QGeoProjectionWebMercator6Line2D7m_point(
+    QGeoProjectionWebMercator::Line2D *self) {
+  return &self->m_point;
+}
+
+//  writes the data member QDoubleVector2D
+//      QGeoProjectionWebMercator::Line2D::m_point
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator6Line2D7m_point(
+    QGeoProjectionWebMercator::Line2D *self,
+    const QDoubleVector2D *value) {
+  self->m_point = *value;
+}
+
+//  reads the data member QDoubleVector2D
+//      QGeoProjectionWebMercator::Line2D::m_direction
+extern "C" Q_DECL_EXPORT
+QDoubleVector2D *ritual_get_25QGeoProjectionWebMercator6Line2D11m_direction(
+    QGeoProjectionWebMercator::Line2D *self) {
+  return &self->m_direction;
+}
+
+//  writes the data member QDoubleVector2D
+//      QGeoProjectionWebMercator::Line2D::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QGeoProjectionWebMercator6Line2D11m_direction(
+    QGeoProjectionWebMercator::Line2D *self,
+    const QDoubleVector2D *value) {
+  self->m_direction = *value;
+}

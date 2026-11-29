@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,13 +49,17 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   can call so far, 9 names in all: 'isEmpty', 'isValid', 'status',
   'registerDependency', 'bindingData', 'reinitAfterThreadMove', 'clear',
   'registerDependency_helper', 'bindingData_helper'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QBindingStorage
+  that Python can read are attributes, 1 in all: 'bindingStatus'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QBindingStorage::~QBindingStorage()': the destructor: Python
     removes its C++ QBindingStorage by it, and has no other use for it.
+  - Qt's 'reads the data member QBindingStorageData * QBindingStorage::d':
+    gives 'QBindingStorageData', which has no cute class yet.
 
   What to expect
   --------------
@@ -90,12 +97,30 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBindingStorage, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  bindingStatus = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @bindingStatus.GET
+  def _getBindingStatus(self) -> Optional[QBindingStatus]:
+    """
+    Reads Qt's data member 'QBindingStatus * QBindingStorage::bindingStatus'.
+    """
+    #  reads the data member QBindingStatus * QBindingStorage::bindingStatus
+    address = self.uglySide.call(
+        'ritual_get_15QBindingStorage13bindingStatus',
+    )
+    from . import QBindingStatus
+    return QBindingStatus._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -299,6 +324,22 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @bindingStatus.SET
+  def _setBindingStatus(self, value: QBindingStatus) -> None:
+    """
+    Writes Qt's data member 'QBindingStatus *
+    QBindingStorage::bindingStatus'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBindingStatus
+    if not isinstance(value, (QBindingStatus, NoneType)):
+      raise TypeException('bindingStatus', value, QBindingStatus, NoneType)
+    #  writes the data member QBindingStatus * QBindingStorage::bindingStatus
+    self.uglySide.call(
+        'ritual_set_15QBindingStorage13bindingStatus',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -306,6 +347,18 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBindingStorage:
+    """
+    Gives a new QBindingStorage made by Qt's copy constructor: a C++
+    QBindingStorage of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QBindingStorage(self)
+
+  def __deepcopy__(self, memo: dict) -> QBindingStorage:
+    """As '__copy__': C++ copies a QBindingStorage whole."""
+    return QBindingStorage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,6 +376,27 @@ class QBindingStorage(CuteMixin, metaclass=MetaCute):
     #  QBindingStorage::QBindingStorage()
     self._noteCreation(QBindingStorage, lambda: Rituals.call(
         'ritual_ZN15QBindingStorageC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBindingStorage) -> None:
+    """
+    Notes what was given, for Qt's 'QBindingStorage::QBindingStorage(const
+    QBindingStorage &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbindingstorage.html#QBindingStorage
+
+    Parameters
+    ----------
+
+    other : QBindingStorage
+      Passed on as a value: Qt reads the C++ QBindingStorage, which stays
+      Python's own.
+    """
+    #  QBindingStorage::QBindingStorage(const QBindingStorage &other)
+    self._noteCreation(QBindingStorage, lambda: Rituals.call(
+        'ritual_ZN15QBindingStorageC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

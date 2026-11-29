@@ -8,6 +8,15 @@
     "ritual_ZN3QV44Heap23ReferenceObjectEndpointC1EPNS0_15ReferenceObjectE": [
       "address", "address"
     ],
-    "ritual_ZN3QV44Heap23ReferenceObjectEndpointD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap23ReferenceObjectEndpointD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap23ReferenceObjectEndpointC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Heap23ReferenceObjectEndpoint9reference": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap23ReferenceObjectEndpoint9reference": [
+      "nothing", "address", "address"
+    ]
   }
 }

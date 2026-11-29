@@ -53,7 +53,7 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on
+  2 of the 4 functions Qt declares: 2 leans on
   'QNmeaSatelliteInfoSourcePrivate.
 
   What to expect
@@ -126,17 +126,27 @@ class QNmeaSatelliteRealTimeReader(QNmeaSatelliteReader):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(
-    QNmeaSatelliteInfoSourcePrivate *sourcePrivate)': leans on
-    'QNmeaSatelliteInfoSourcePrivate::processNmeaData(
-    QNmeaSatelliteInfoUpdate&)', which Qt's source does not mark for use from
-    outside Qt and has no code for that could be taken.
+    - Qt's 'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(
+      QNmeaSatelliteInfoSourcePrivate *sourcePrivate)': leans on
+      'QNmeaSatelliteInfoSourcePrivate::processNmeaData(
+      QNmeaSatelliteInfoUpdate&)', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
+    - Qt's 'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const
+      QNmeaSatelliteRealTimeReader &other)': leans on
+      'QNmeaSatelliteInfoSourcePrivate::processNmeaData(
+      QNmeaSatelliteInfoUpdate&)', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QNmeaSatelliteRealTimeReader.__init__' has no cute function yet. "
         "Qt's "
         "'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(QNmeaSa"
         "telliteInfoSourcePrivate *sourcePrivate)': leans on "
+        "'QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInf"
+        "oUpdate&)', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken. Qt's "
+        "'QNmeaSatelliteRealTimeReader::QNmeaSatelliteRealTimeReader(const "
+        "QNmeaSatelliteRealTimeReader &other)': leans on "
         "'QNmeaSatelliteInfoSourcePrivate::processNmeaData(QNmeaSatelliteInf"
         "oUpdate&)', which Qt's source does not mark for use from outside "
         "Qt and has no code for that could be taken.")

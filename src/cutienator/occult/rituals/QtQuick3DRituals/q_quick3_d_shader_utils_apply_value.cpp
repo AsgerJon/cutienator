@@ -400,3 +400,41 @@ QSSGCommand *ritual_own_ZN29QQuick3DShaderUtilsApplyValue12cloneCommandEv(
     QQuick3DShaderUtilsApplyValue *self) {
   return self->QQuick3DShaderUtilsApplyValue::cloneCommand();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member QSSGApplyValue
+//      QQuick3DShaderUtilsApplyValue::command
+extern "C" Q_DECL_EXPORT
+QSSGApplyValue *ritual_get_29QQuick3DShaderUtilsApplyValue7command(
+    QQuick3DShaderUtilsApplyValue *self) {
+  return &self->command;
+}
+
+//  writes the data member QSSGApplyValue
+//      QQuick3DShaderUtilsApplyValue::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DShaderUtilsApplyValue7command(
+    QQuick3DShaderUtilsApplyValue *self,
+    const QSSGApplyValue *value) {
+  self->command = *value;
+}
+
+//  reads the data member QVariant & QQuick3DShaderUtilsApplyValue::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_29QQuick3DShaderUtilsApplyValue5value(
+    QQuick3DShaderUtilsApplyValue *self) {
+  return &(self->value);
+}
+
+//  reads the data member QByteArray & QQuick3DShaderUtilsApplyValue::target
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_29QQuick3DShaderUtilsApplyValue6target(
+    QQuick3DShaderUtilsApplyValue *self) {
+  return &(self->target);
+}

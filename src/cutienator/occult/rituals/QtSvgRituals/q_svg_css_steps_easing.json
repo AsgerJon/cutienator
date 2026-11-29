@@ -21,6 +21,16 @@
     ],
     "ritual_own_ZNK18QSvgCssStepsEasing8progressEd": [
       "double", "address", "double"
+    ],
+    "ritual_get_18QSvgCssStepsEasing7m_stops": ["unsigned int", "address"],
+    "ritual_set_18QSvgCssStepsEasing7m_stops": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QSvgCssStepsEasing14m_stepPosition": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QSvgCssStepsEasing14m_stepPosition": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

@@ -47,6 +47,48 @@
     ],
     "ritual_own_ZN25QStackedWidgetEventFilter8gotoPageEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter20m_actionPreviousPage": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter20m_actionPreviousPage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter16m_actionNextPage": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter16m_actionNextPage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter18m_actionDeletePage": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter18m_actionDeletePage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter18m_actionInsertPage": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter18m_actionInsertPage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter23m_actionInsertPageAfter": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter23m_actionInsertPageAfter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter23m_actionChangePageOrder": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter23m_actionChangePageOrder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QStackedWidgetEventFilter23m_pagePromotionTaskMenu": [
+      "address", "address"
+    ],
+    "ritual_set_25QStackedWidgetEventFilter23m_pagePromotionTaskMenu": [
+      "nothing", "address", "address"
     ]
   }
 }

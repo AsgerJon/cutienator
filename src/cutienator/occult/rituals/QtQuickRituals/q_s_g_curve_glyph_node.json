@@ -49,6 +49,50 @@
       "nothing", "address", "address"
     ],
     "ritual_own_ZNK17QSGCurveGlyphNode8baseLineEv": ["address", "address"],
-    "ritual_own_ZN17QSGCurveGlyphNode7recycleEv": ["nothing", "address"]
+    "ritual_own_ZN17QSGCurveGlyphNode7recycleEv": ["nothing", "address"],
+    "ritual_get_17QSGCurveGlyphNode9m_context": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode7m_color": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode15m_dirtyGeometry": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17QSGCurveGlyphNode15m_dirtyGeometry": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17QSGCurveGlyphNode10m_fontSize": ["double", "address"],
+    "ritual_set_17QSGCurveGlyphNode10m_fontSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QSGCurveGlyphNode8m_glyphs": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode8m_glyphs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode7m_style": ["int", "address"],
+    "ritual_set_17QSGCurveGlyphNode7m_style": ["nothing", "address", "int"],
+    "ritual_get_17QSGCurveGlyphNode12m_styleColor": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode12m_styleColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode10m_baseLine": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode10m_baseLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode10m_position": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode11m_glyphNode": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode11m_glyphNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSGCurveGlyphNode11m_styleNode": ["address", "address"],
+    "ritual_set_17QSGCurveGlyphNode11m_styleNode": [
+      "nothing", "address", "address"
+    ]
   }
 }

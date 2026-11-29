@@ -119,6 +119,144 @@
       "address", "address"
     ],
     "ritual_own_ZN21QSGDefaultPainterNode6updateEv": ["nothing", "address"],
-    "ritual_own_ZNK21QSGDefaultPainterNode7textureEv": ["address", "address"]
+    "ritual_own_ZNK21QSGDefaultPainterNode7textureEv": ["address", "address"],
+    "ritual_get_21QSGDefaultPainterNode9m_context": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode23m_preferredRenderTarget": [
+      "int", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode23m_preferredRenderTarget": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSGDefaultPainterNode20m_actualRenderTarget": [
+      "int", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode20m_actualRenderTarget": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSGDefaultPainterNode6m_item": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode7m_image": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode9m_texture": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode5m_fbo": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode5m_fbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode17m_multisampledFbo": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode17m_multisampledFbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode11m_gl_device": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode11m_gl_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode16m_wrapperTexture": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode16m_wrapperTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode9m_fboSize": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode9m_fboSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode6m_size": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode13m_textureSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode13m_textureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode11m_dirtyRect": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode11m_dirtyRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode11m_fillColor": ["address", "address"],
+    "ritual_set_21QSGDefaultPainterNode11m_fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGDefaultPainterNode15m_contentsScale": [
+      "double", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode15m_contentsScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QSGDefaultPainterNode15m_dirtyContents": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode15m_dirtyContents": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode16m_opaquePainting": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode16m_opaquePainting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode18m_linear_filtering": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode18m_linear_filtering": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode12m_mipmapping": ["bool", "address"],
+    "ritual_set_21QSGDefaultPainterNode12m_mipmapping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode16m_smoothPainting": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode16m_smoothPainting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode19m_extensionsChecked": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode19m_extensionsChecked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode24m_multisamplingSupported": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode24m_multisamplingSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode17m_fastFBOResizing": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode17m_fastFBOResizing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode15m_dirtyGeometry": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode15m_dirtyGeometry": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode19m_dirtyRenderTarget": [
+      "bool", "address"
+    ],
+    "ritual_set_21QSGDefaultPainterNode19m_dirtyRenderTarget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QSGDefaultPainterNode14m_dirtyTexture": ["bool", "address"],
+    "ritual_set_21QSGDefaultPainterNode14m_dirtyTexture": [
+      "nothing", "address", "bool"
+    ]
   }
 }

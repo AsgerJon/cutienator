@@ -150,3 +150,75 @@ bool ritual_take_QQuickAnchorAnimationPrivate(
     void *call) {
   return static_cast<CuteQQuickAnchorAnimationPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qeasingcurve.h>
+#include <QtQuick/qquickitem.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVariantAnimation::Interpolator
+//      QQuickAnchorAnimationPrivate::interpolator
+extern "C" Q_DECL_EXPORT
+void *ritual_get_28QQuickAnchorAnimationPrivate12interpolator(
+    QQuickAnchorAnimationPrivate *self) {
+  return reinterpret_cast<void *>(self->interpolator);
+}
+
+//  writes the data member QVariantAnimation::Interpolator
+//      QQuickAnchorAnimationPrivate::interpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickAnchorAnimationPrivate12interpolator(
+    QQuickAnchorAnimationPrivate *self,
+    void *value) {
+  self->interpolator = reinterpret_cast<QVariantAnimation::Interpolator>(value);
+}
+
+//  reads the data member int QQuickAnchorAnimationPrivate::duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickAnchorAnimationPrivate8duration(
+    QQuickAnchorAnimationPrivate *self) {
+  return self->duration;
+}
+
+//  writes the data member int QQuickAnchorAnimationPrivate::duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickAnchorAnimationPrivate8duration(
+    QQuickAnchorAnimationPrivate *self,
+    int value) {
+  self->duration = value;
+}
+
+//  reads the data member QEasingCurve QQuickAnchorAnimationPrivate::easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_28QQuickAnchorAnimationPrivate6easing(
+    QQuickAnchorAnimationPrivate *self) {
+  return &self->easing;
+}
+
+//  writes the data member QEasingCurve QQuickAnchorAnimationPrivate::easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickAnchorAnimationPrivate6easing(
+    QQuickAnchorAnimationPrivate *self,
+    const QEasingCurve *value) {
+  self->easing = *value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickAnchorAnimationPrivate::targets
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_28QQuickAnchorAnimationPrivate7targets(
+    QQuickAnchorAnimationPrivate *self) {
+  return &self->targets;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickAnchorAnimationPrivate::targets
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickAnchorAnimationPrivate7targets(
+    QQuickAnchorAnimationPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->targets = *value;
+}

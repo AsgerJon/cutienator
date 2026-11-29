@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -55,6 +57,8 @@ class QGeoTiledMapReply(QObject):
   'mapImageFormat', 'abort', 'finished', 'aborted', 'errorOccurred',
   'setError', 'setFinished', 'setCached', 'setMapImageData',
   'setMapImageFormat'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QGeoTiledMapReply that Python can read are
+  attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,12 +188,30 @@ class QGeoTiledMapReply(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTiledMapReply, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QGeoTiledMapReplyPrivate]:
+    """
+    Reads Qt's data member 'QGeoTiledMapReplyPrivate *
+    QGeoTiledMapReply::d_ptr'.
+    """
+    #  reads the data member QGeoTiledMapReplyPrivate *
+    #      QGeoTiledMapReply::d_ptr
+    address = self.uglySide.call('ritual_get_17QGeoTiledMapReply5d_ptr')
+    from . import QGeoTiledMapReplyPrivate
+    return QGeoTiledMapReplyPrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -320,6 +342,22 @@ class QGeoTiledMapReply(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QGeoTiledMapReplyPrivate) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMapReplyPrivate *
+    QGeoTiledMapReply::d_ptr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QGeoTiledMapReplyPrivate
+    if not isinstance(value, (QGeoTiledMapReplyPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QGeoTiledMapReplyPrivate, NoneType)
+    #  writes the data member QGeoTiledMapReplyPrivate *
+    #      QGeoTiledMapReply::d_ptr
+    self.uglySide.call(
+        'ritual_set_17QGeoTiledMapReply5d_ptr', self._addressOf(value),
+    )
 
   @overload(Error, str)
   def setError(self, error: Error, errorString: str) -> None:

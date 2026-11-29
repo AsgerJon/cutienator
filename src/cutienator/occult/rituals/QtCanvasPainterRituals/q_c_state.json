@@ -5,6 +5,77 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN7QCStateD1Ev": ["nothing", "address"]
+    "ritual_ZN7QCStateD1Ev": ["nothing", "address"],
+    "ritual_ZN7QCStateC1Ev": ["address"],
+    "ritual_ZN7QCStateC1ERKS_": ["address", "address"],
+    "ritual_get_7QCState9transform": ["address", "address"],
+    "ritual_set_7QCState9transform": ["nothing", "address", "address"],
+    "ritual_get_7QCState14brushTransform": ["address", "address"],
+    "ritual_set_7QCState14brushTransform": ["nothing", "address", "address"],
+    "ritual_get_7QCState4font": ["address", "address"],
+    "ritual_set_7QCState4font": ["nothing", "address", "address"],
+    "ritual_get_7QCState4clip": ["address", "address"],
+    "ritual_set_7QCState4clip": ["nothing", "address", "address"],
+    "ritual_get_7QCState4fill": ["address", "address"],
+    "ritual_set_7QCState4fill": ["nothing", "address", "address"],
+    "ritual_get_7QCState6stroke": ["address", "address"],
+    "ritual_set_7QCState6stroke": ["nothing", "address", "address"],
+    "ritual_get_7QCState10customFill": ["address", "address"],
+    "ritual_set_7QCState10customFill": ["nothing", "address", "address"],
+    "ritual_get_7QCState12customStroke": ["address", "address"],
+    "ritual_set_7QCState12customStroke": ["nothing", "address", "address"],
+    "ritual_get_7QCState11strokeWidth": ["float", "address"],
+    "ritual_set_7QCState11strokeWidth": ["nothing", "address", "float"],
+    "ritual_get_7QCState9antialias": ["float", "address"],
+    "ritual_set_7QCState9antialias": ["nothing", "address", "float"],
+    "ritual_get_7QCState10miterLimit": ["float", "address"],
+    "ritual_set_7QCState10miterLimit": ["nothing", "address", "float"],
+    "ritual_get_7QCState5alpha": ["float", "address"],
+    "ritual_set_7QCState5alpha": ["nothing", "address", "float"],
+    "ritual_get_7QCState10brightness": ["float", "address"],
+    "ritual_set_7QCState10brightness": ["nothing", "address", "float"],
+    "ritual_get_7QCState8contrast": ["float", "address"],
+    "ritual_set_7QCState8contrast": ["nothing", "address", "float"],
+    "ritual_get_7QCState10saturation": ["float", "address"],
+    "ritual_set_7QCState10saturation": ["nothing", "address", "float"],
+    "ritual_get_7QCState14textLineHeight": ["float", "address"],
+    "ritual_set_7QCState14textLineHeight": ["nothing", "address", "float"],
+    "ritual_get_7QCState13textAntialias": ["float", "address"],
+    "ritual_set_7QCState13textAntialias": ["nothing", "address", "float"],
+    "ritual_get_7QCState18compositeOperation": ["unsigned char", "address"],
+    "ritual_set_7QCState18compositeOperation": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_7QCState8lineJoin": ["unsigned char", "address"],
+    "ritual_set_7QCState8lineJoin": ["nothing", "address", "unsigned char"],
+    "ritual_get_7QCState7lineCap": ["unsigned char", "address"],
+    "ritual_set_7QCState7lineCap": ["nothing", "address", "unsigned char"],
+    "ritual_get_7QCState7winding": ["unsigned char", "address"],
+    "ritual_set_7QCState7winding": ["nothing", "address", "unsigned char"],
+    "ritual_get_7QCState12textWrapMode": ["unsigned char", "address"],
+    "ritual_set_7QCState12textWrapMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_7QCState13textAlignment": ["unsigned char", "address"],
+    "ritual_set_7QCState13textAlignment": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_7QCState12textBaseline": ["unsigned char", "address"],
+    "ritual_set_7QCState12textBaseline": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_7QCState13textDirection": ["unsigned char", "address"],
+    "ritual_set_7QCState13textDirection": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_7QCState8fillRule": ["unsigned char", "address"],
+    "ritual_set_7QCState8fillRule": ["nothing", "address", "unsigned char"],
+    "ritual_get_7QCState11blendEnable": ["bool", "address"],
+    "ritual_set_7QCState11blendEnable": ["nothing", "address", "bool"],
+    "ritual_list_make_QCState": ["address"],
+    "ritual_list_add_QCState": ["nothing", "address", "address"],
+    "ritual_list_size_QCState": ["long long", "address"],
+    "ritual_list_at_QCState": ["address", "address", "long long"],
+    "ritual_list_drop_QCState": ["nothing", "address"]
   }
 }

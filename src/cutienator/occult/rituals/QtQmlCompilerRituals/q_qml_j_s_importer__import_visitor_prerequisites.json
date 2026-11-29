@@ -10,6 +10,27 @@
     ],
     "ritual_ZN14QQmlJSImporter26ImportVisitorPrerequisitesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QQmlJSImporter26ImportVisitorPrerequisitesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter26ImportVisitorPrerequisites8m_logger": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites8m_logger": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlJSImporter26ImportVisitorPrerequisites25m_implicitImportDirectory": [
+      "text", "address"
+    ],
+    "ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites25m_implicitImportDirectory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QQmlJSImporter26ImportVisitorPrerequisites13m_qmldirFiles": [
+      "address", "address"
+    ],
+    "ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites13m_qmldirFiles": [
+      "nothing", "address", "address"
     ]
   }
 }

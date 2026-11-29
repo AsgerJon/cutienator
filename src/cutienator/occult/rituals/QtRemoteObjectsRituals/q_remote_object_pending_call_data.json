@@ -8,6 +8,26 @@
     "ritual_ZN28QRemoteObjectPendingCallDataC1EiP34QRemoteObjectReplicaImplementation": [
       "address", "int", "address"
     ],
-    "ritual_ZN28QRemoteObjectPendingCallDataD1Ev": ["nothing", "address"]
+    "ritual_ZN28QRemoteObjectPendingCallDataD1Ev": ["nothing", "address"],
+    "ritual_get_28QRemoteObjectPendingCallData7replica": [
+      "address", "address"
+    ],
+    "ritual_set_28QRemoteObjectPendingCallData7replica": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QRemoteObjectPendingCallData8serialId": ["int", "address"],
+    "ritual_set_28QRemoteObjectPendingCallData8serialId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QRemoteObjectPendingCallData11returnValue": [
+      "address", "address"
+    ],
+    "ritual_set_28QRemoteObjectPendingCallData11returnValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QRemoteObjectPendingCallData5error": ["int", "address"],
+    "ritual_set_28QRemoteObjectPendingCallData5error": [
+      "nothing", "address", "int"
+    ]
   }
 }

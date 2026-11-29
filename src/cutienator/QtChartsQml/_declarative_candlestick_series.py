@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQml import QQmlParserStatus
@@ -63,7 +65,9 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
   'released', 'doubleClicked', 'brushFilenameChanged', 'onClicked',
   'onHovered', 'onPressed', 'onReleased', 'onDoubleClicked',
   'handleBrushChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  DeclarativeCandlestickSeries that Python can read are attributes, 3 in all:
+  'm_axes', 'm_brushFilename', 'm_brushImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +137,63 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeCandlestickSeries, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_axes = Field()
+  m_brushFilename = Field()
+  m_brushImage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axes.GET
+  def _getM_axes(self) -> Optional[DeclarativeAxes]:
+    """
+    Reads Qt's data member 'DeclarativeAxes *
+    DeclarativeCandlestickSeries::m_axes'.
+    """
+    #  reads the data member DeclarativeAxes *
+    #      DeclarativeCandlestickSeries::m_axes
+    address = self.uglySide.call(
+        'ritual_get_28DeclarativeCandlestickSeries6m_axes',
+    )
+    from . import DeclarativeAxes
+    return DeclarativeAxes._cuteAt(address)
+
+  @m_brushFilename.GET
+  def _getM_brushFilename(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    DeclarativeCandlestickSeries::m_brushFilename'.
+    """
+    #  reads the data member QString
+    #      DeclarativeCandlestickSeries::m_brushFilename
+    return self.uglySide.call(
+        'ritual_get_28DeclarativeCandlestickSeries15m_brushFilename',
+    )
+
+  @m_brushImage.GET
+  def _getM_brushImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    DeclarativeCandlestickSeries::m_brushImage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    DeclarativeCandlestickSeries. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage
+    #      DeclarativeCandlestickSeries::m_brushImage
+    address = self.uglySide.call(
+        'ritual_get_28DeclarativeCandlestickSeries12m_brushImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -183,6 +238,55 @@ class DeclarativeCandlestickSeries(QCandlestickSeries, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axes.SET
+  def _setM_axes(self, value: DeclarativeAxes) -> None:
+    """
+    Writes Qt's data member 'DeclarativeAxes *
+    DeclarativeCandlestickSeries::m_axes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import DeclarativeAxes
+    if not isinstance(value, (DeclarativeAxes, NoneType)):
+      raise TypeException('m_axes', value, DeclarativeAxes, NoneType)
+    #  writes the data member DeclarativeAxes *
+    #      DeclarativeCandlestickSeries::m_axes
+    self.uglySide.call(
+        'ritual_set_28DeclarativeCandlestickSeries6m_axes',
+        self._addressOf(value),
+    )
+
+  @m_brushFilename.SET
+  def _setM_brushFilename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    DeclarativeCandlestickSeries::m_brushFilename'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_brushFilename', value, str)
+    #  writes the data member QString
+    #      DeclarativeCandlestickSeries::m_brushFilename
+    self.uglySide.call(
+        'ritual_set_28DeclarativeCandlestickSeries15m_brushFilename', value,
+    )
+
+  @m_brushImage.SET
+  def _setM_brushImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    DeclarativeCandlestickSeries::m_brushImage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_brushImage', value, QImage)
+    #  writes the data member QImage
+    #      DeclarativeCandlestickSeries::m_brushImage
+    self.uglySide.call(
+        'ritual_set_28DeclarativeCandlestickSeries12m_brushImage',
+        self._valueOf(value),
+    )
 
   @overload(QAbstractAxis)
   @overload(NoneType)

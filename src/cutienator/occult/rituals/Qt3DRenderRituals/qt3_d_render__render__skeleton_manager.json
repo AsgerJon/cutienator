@@ -13,6 +13,7 @@
     ],
     "ritual_drop_Qt3DRender_Render_SkeletonManager__QList_Qt3DRender_Render_HSkeleton": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender6Render15SkeletonManagerC1Ev": ["address"]
   }
 }

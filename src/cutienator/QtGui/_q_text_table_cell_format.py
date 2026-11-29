@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -55,7 +56,7 @@ class QTextTableCellFormat(QTextCharFormat):
   'setTopBorderBrush', 'topBorderBrush', 'setBottomBorderBrush',
   'bottomBorderBrush', 'setLeftBorderBrush', 'leftBorderBrush',
   'setRightBorderBrush', 'rightBorderBrush', 'setBorderBrush', '__rlshift__'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -814,6 +815,18 @@ class QTextTableCellFormat(QTextCharFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextTableCellFormat:
+    """
+    Gives a new QTextTableCellFormat made by Qt's copy constructor: a C++
+    QTextTableCellFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextTableCellFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextTableCellFormat:
+    """As '__copy__': C++ copies a QTextTableCellFormat whole."""
+    return QTextTableCellFormat(self)
+
   @overload(QDataStream)
   def __rlshift__(self, a0: QDataStream) -> Optional[QDataStream]:
     """
@@ -872,6 +885,29 @@ class QTextTableCellFormat(QTextCharFormat):
     #  QTextTableCellFormat::QTextTableCellFormat()
     self._noteCreation(QTextTableCellFormat, lambda: Rituals.call(
         'ritual_ZN20QTextTableCellFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextTableCellFormat) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextTableCellFormat::QTextTableCellFormat(const QTextTableCellFormat
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexttablecellformat.html#QTextTableCellFormat
+
+    Parameters
+    ----------
+
+    other : QTextTableCellFormat
+      Passed on as a value: Qt reads the C++ QTextTableCellFormat, which
+      stays Python's own.
+    """
+    #  QTextTableCellFormat::QTextTableCellFormat(const QTextTableCellFormat
+    #      &other)
+    self._noteCreation(QTextTableCellFormat, lambda: Rituals.call(
+        'ritual_ZN20QTextTableCellFormatC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QTextFormat)

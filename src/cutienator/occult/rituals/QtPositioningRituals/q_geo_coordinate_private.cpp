@@ -52,3 +52,49 @@ const QGeoCoordinatePrivate *ritual_ZN21QGeoCoordinatePrivate3getEPK14QGeoCoordi
     const QGeoCoordinate *c) {
   return QGeoCoordinatePrivate::get(c);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member double QGeoCoordinatePrivate::lat
+extern "C" Q_DECL_EXPORT
+double ritual_get_21QGeoCoordinatePrivate3lat(QGeoCoordinatePrivate *self) {
+  return self->lat;
+}
+
+//  writes the data member double QGeoCoordinatePrivate::lat
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoCoordinatePrivate3lat(
+    QGeoCoordinatePrivate *self,
+    double value) {
+  self->lat = value;
+}
+
+//  reads the data member double QGeoCoordinatePrivate::lng
+extern "C" Q_DECL_EXPORT
+double ritual_get_21QGeoCoordinatePrivate3lng(QGeoCoordinatePrivate *self) {
+  return self->lng;
+}
+
+//  writes the data member double QGeoCoordinatePrivate::lng
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoCoordinatePrivate3lng(
+    QGeoCoordinatePrivate *self,
+    double value) {
+  self->lng = value;
+}
+
+//  reads the data member double QGeoCoordinatePrivate::alt
+extern "C" Q_DECL_EXPORT
+double ritual_get_21QGeoCoordinatePrivate3alt(QGeoCoordinatePrivate *self) {
+  return self->alt;
+}
+
+//  writes the data member double QGeoCoordinatePrivate::alt
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGeoCoordinatePrivate3alt(
+    QGeoCoordinatePrivate *self,
+    double value) {
+  self->alt = value;
+}

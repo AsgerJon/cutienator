@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,8 +45,7 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDesktopServices that has a ritual and that Python
   can call so far, 3 names in all: 'openUrl', 'setUrlHandler',
-  'unsetUrlHandler'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'unsetUrlHandler'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,9 +187,56 @@ class QDesktopServices(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDesktopServices:
+    """
+    Gives a new QDesktopServices made by Qt's copy constructor: a C++
+    QDesktopServices of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDesktopServices(self)
+
+  def __deepcopy__(self, memo: dict) -> QDesktopServices:
+    """As '__copy__': C++ copies a QDesktopServices whole."""
+    return QDesktopServices(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QDesktopServices::QDesktopServices()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopservices.html#QDesktopServices
+    """
+    #  QDesktopServices::QDesktopServices()
+    self._noteCreation(QDesktopServices, lambda: Rituals.call(
+        'ritual_ZN16QDesktopServicesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDesktopServices) -> None:
+    """
+    Notes what was given, for Qt's 'QDesktopServices::QDesktopServices(const
+    QDesktopServices &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesktopservices.html#QDesktopServices
+
+    Parameters
+    ----------
+
+    other : QDesktopServices
+      Passed on as a value: Qt reads the C++ QDesktopServices, which stays
+      Python's own.
+    """
+    #  QDesktopServices::QDesktopServices(const QDesktopServices &other)
+    self._noteCreation(QDesktopServices, lambda: Rituals.call(
+        'ritual_ZN16QDesktopServicesC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -108,3 +108,26 @@ void ritual_ZN15QHelpIndexModelD1Ev(QHelpIndexModel *self) {
 }
 
 #endif  // QT_CONFIG(fullqthelp)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fullqthelp)
+
+//  reads the data member QHelpIndexModelPrivate * QHelpIndexModel::d
+extern "C" Q_DECL_EXPORT
+QHelpIndexModelPrivate *ritual_get_15QHelpIndexModel1d(
+    QHelpIndexModel *self) {
+  return self->d;
+}
+
+//  writes the data member QHelpIndexModelPrivate * QHelpIndexModel::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QHelpIndexModel1d(
+    QHelpIndexModel *self,
+    QHelpIndexModelPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(fullqthelp)

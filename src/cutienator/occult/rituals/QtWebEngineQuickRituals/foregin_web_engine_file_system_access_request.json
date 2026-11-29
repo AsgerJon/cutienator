@@ -10,6 +10,10 @@
     ],
     "ritual_ZN39ForeginWebEngineFileSystemAccessRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN39ForeginWebEngineFileSystemAccessRequestC1Ev": ["address"],
+    "ritual_ZN39ForeginWebEngineFileSystemAccessRequestC1ERKS_": [
+      "address", "address"
     ]
   }
 }

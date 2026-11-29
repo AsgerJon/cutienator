@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QItemSelectionModel
+from ..QtCore import Qt, QItemSelectionModel, QList
 from . import QAbstractItemView, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,7 +59,7 @@ class QHeaderView(QAbstractItemView):
   -----------
 
   Every function of Qt's QHeaderView that has a ritual and that Python can
-  call so far, 109 names in all: 'metaObject', 'tr', 'setModel',
+  call so far, 110 names in all: 'metaObject', 'tr', 'setModel',
   'orientation', 'offset', 'length', 'sizeHint', 'setVisible',
   'sectionSizeHint', 'visualIndexAt', 'logicalIndexAt', 'sectionSize',
   'sectionPosition', 'sectionViewportPosition', 'moveSection',
@@ -89,8 +89,8 @@ class QHeaderView(QAbstractItemView):
   'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent', 'viewportEvent', 'paintSection',
   'sectionSizeFromContents', 'horizontalOffset', 'verticalOffset',
-  'updateGeometries', 'scrollContentsBy', 'rowsInserted', 'visualRect',
-  'scrollTo', 'indexAt', 'isIndexHidden', 'setSelection',
+  'updateGeometries', 'scrollContentsBy', 'dataChanged', 'rowsInserted',
+  'visualRect', 'scrollTo', 'indexAt', 'isIndexHidden', 'setSelection',
   'visualRegionForSelection', 'initStyleOptionForIndex', 'initStyleOption',
   'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
@@ -103,9 +103,6 @@ class QHeaderView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHeaderView::~QHeaderView()': the destructor: Python never removes
     a C++ QHeaderView.
-  - Qt's 'void QHeaderView::dataChanged(const QModelIndex &topLeft, const
-    QModelIndex &bottomRight, const QList<int> &roles)': names 'QList<int>',
-    which has no cute class yet.
   - Qt's 'QModelIndex QHeaderView::moveCursor(CursorAction a0,
     Qt::KeyboardModifiers a1)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -2371,6 +2368,43 @@ class QHeaderView(QAbstractItemView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN11QHeaderView16scrollContentsByEii'
     self.uglySide.call(ritual, dx, dy)
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QHeaderView::dataChanged(const QModelIndex &topLeft,
+    const QModelIndex &bottomRight, const QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qheaderview.html#dataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QHeaderView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN11QHeaderView11dataChangedERK11QModelIndexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
 
   @overload(QModelIndex, int, int)
   def rowsInserted(self, parent: QModelIndex, start: int, end: int) -> None:

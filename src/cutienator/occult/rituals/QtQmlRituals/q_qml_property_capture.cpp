@@ -85,3 +85,79 @@ void ritual_ZN19QQmlPropertyCapture26captureNonBindablePropertyEP7QObjectiib(
     bool doNotify) {
   self->captureNonBindableProperty(o, n, c, doNotify);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyCapture::QQmlPropertyCapture(const QQmlPropertyCapture
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCapture *ritual_ZN19QQmlPropertyCaptureC1ERKS_(
+    const QQmlPropertyCapture *other) {
+  return new QQmlPropertyCapture(*other);
+}
+
+//  reads the data member QQmlEngine * QQmlPropertyCapture::engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_19QQmlPropertyCapture6engine(
+    QQmlPropertyCapture *self) {
+  return self->engine;
+}
+
+//  writes the data member QQmlEngine * QQmlPropertyCapture::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyCapture6engine(
+    QQmlPropertyCapture *self,
+    QQmlEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression *
+//      QQmlPropertyCapture::expression
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression *ritual_get_19QQmlPropertyCapture10expression(
+    QQmlPropertyCapture *self) {
+  return self->expression;
+}
+
+//  writes the data member QQmlJavaScriptExpression *
+//      QQmlPropertyCapture::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyCapture10expression(
+    QQmlPropertyCapture *self,
+    QQmlJavaScriptExpression *value) {
+  self->expression = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression::DeleteWatcher *
+//      QQmlPropertyCapture::watcher
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression::DeleteWatcher *ritual_get_19QQmlPropertyCapture7watcher(
+    QQmlPropertyCapture *self) {
+  return self->watcher;
+}
+
+//  writes the data member QQmlJavaScriptExpression::DeleteWatcher *
+//      QQmlPropertyCapture::watcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyCapture7watcher(
+    QQmlPropertyCapture *self,
+    QQmlJavaScriptExpression::DeleteWatcher *value) {
+  self->watcher = value;
+}
+
+//  reads the data member QStringList * QQmlPropertyCapture::errorString
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_get_19QQmlPropertyCapture11errorString(
+    QQmlPropertyCapture *self) {
+  return self->errorString;
+}
+
+//  writes the data member QStringList * QQmlPropertyCapture::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlPropertyCapture11errorString(
+    QQmlPropertyCapture *self,
+    QStringList *value) {
+  self->errorString = value;
+}

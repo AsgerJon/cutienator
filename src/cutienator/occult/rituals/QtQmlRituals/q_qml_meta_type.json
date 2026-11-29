@@ -259,6 +259,8 @@
     ],
     "ritual_ZN12QQmlMetaType26removeFromInlineComponentsI5QHashI4QUrlPK15QQmlTypePrivateEEEvRT_S5_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN12QQmlMetaTypeC1Ev": ["address"],
+    "ritual_ZN12QQmlMetaTypeC1ERKS_": ["address", "address"]
   }
 }

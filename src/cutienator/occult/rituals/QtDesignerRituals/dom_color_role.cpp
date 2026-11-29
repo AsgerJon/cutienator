@@ -133,3 +133,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomColorRole_ptr(QList<DomColorRole *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomColorRole::m_attr_role
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12DomColorRole11m_attr_role(DomColorRole *self) {
+  return new QString(self->m_attr_role);
+}
+
+//  writes the data member QString DomColorRole::m_attr_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomColorRole11m_attr_role(
+    DomColorRole *self,
+    const QString *value) {
+  self->m_attr_role = *value;
+}
+
+//  reads the data member bool DomColorRole::m_has_attr_role
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12DomColorRole15m_has_attr_role(DomColorRole *self) {
+  return self->m_has_attr_role;
+}
+
+//  writes the data member bool DomColorRole::m_has_attr_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomColorRole15m_has_attr_role(
+    DomColorRole *self,
+    bool value) {
+  self->m_has_attr_role = value;
+}
+
+//  reads the data member uint DomColorRole::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12DomColorRole10m_children(DomColorRole *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomColorRole::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomColorRole10m_children(DomColorRole *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member DomBrush * DomColorRole::m_brush
+extern "C" Q_DECL_EXPORT
+DomBrush *ritual_get_12DomColorRole7m_brush(DomColorRole *self) {
+  return self->m_brush;
+}
+
+//  writes the data member DomBrush * DomColorRole::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomColorRole7m_brush(DomColorRole *self, DomBrush *value) {
+  self->m_brush = value;
+}

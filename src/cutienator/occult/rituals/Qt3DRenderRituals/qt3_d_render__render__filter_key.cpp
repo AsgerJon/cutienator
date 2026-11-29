@@ -129,3 +129,37 @@ void ritual_own_ZN10Qt3DRender6Render9FilterKey16syncFromFrontEndEPKN8Qt3DCore5Q
     bool firstTime) {
   self->Qt3DRender::Render::FilterKey::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVariant Qt3DRender::Render::FilterKey::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_10Qt3DRender6Render9FilterKey7m_value(
+    Qt3DRender::Render::FilterKey *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant Qt3DRender::Render::FilterKey::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9FilterKey7m_value(
+    Qt3DRender::Render::FilterKey *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QString Qt3DRender::Render::FilterKey::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender6Render9FilterKey6m_name(
+    Qt3DRender::Render::FilterKey *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString Qt3DRender::Render::FilterKey::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9FilterKey6m_name(
+    Qt3DRender::Render::FilterKey *self,
+    const QString *value) {
+  self->m_name = *value;
+}

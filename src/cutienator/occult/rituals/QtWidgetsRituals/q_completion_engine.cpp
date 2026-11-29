@@ -370,3 +370,116 @@ void ritual_own_ZN17QCompletionEngine14filterOnDemandEi(
 
 #endif  // QT_CONFIG(completer)
 #endif  // QT_CONFIG(completer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(completer)
+#if QT_CONFIG(completer)
+
+//  reads the data member QMatchData QCompletionEngine::curMatch
+extern "C" Q_DECL_EXPORT
+QMatchData *ritual_get_17QCompletionEngine8curMatch(
+    QCompletionEngine *self) {
+  return &self->curMatch;
+}
+
+//  writes the data member QMatchData QCompletionEngine::curMatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine8curMatch(
+    QCompletionEngine *self,
+    const QMatchData *value) {
+  self->curMatch = *value;
+}
+
+//  reads the data member QMatchData QCompletionEngine::historyMatch
+extern "C" Q_DECL_EXPORT
+QMatchData *ritual_get_17QCompletionEngine12historyMatch(
+    QCompletionEngine *self) {
+  return &self->historyMatch;
+}
+
+//  writes the data member QMatchData QCompletionEngine::historyMatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine12historyMatch(
+    QCompletionEngine *self,
+    const QMatchData *value) {
+  self->historyMatch = *value;
+}
+
+//  reads the data member QCompleterPrivate * QCompletionEngine::c
+extern "C" Q_DECL_EXPORT
+QCompleterPrivate *ritual_get_17QCompletionEngine1c(
+    QCompletionEngine *self) {
+  return self->c;
+}
+
+//  writes the data member QCompleterPrivate * QCompletionEngine::c
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine1c(
+    QCompletionEngine *self,
+    QCompleterPrivate *value) {
+  self->c = value;
+}
+
+//  reads the data member QStringList QCompletionEngine::curParts
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QCompletionEngine8curParts(
+    QCompletionEngine *self) {
+  return &self->curParts;
+}
+
+//  writes the data member QStringList QCompletionEngine::curParts
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine8curParts(
+    QCompletionEngine *self,
+    const QList<QString> *value) {
+  self->curParts = *value;
+}
+
+//  reads the data member QModelIndex QCompletionEngine::curParent
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_17QCompletionEngine9curParent(
+    QCompletionEngine *self) {
+  return &self->curParent;
+}
+
+//  writes the data member QModelIndex QCompletionEngine::curParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine9curParent(
+    QCompletionEngine *self,
+    const QModelIndex *value) {
+  self->curParent = *value;
+}
+
+//  reads the data member int QCompletionEngine::curRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QCompletionEngine6curRow(QCompletionEngine *self) {
+  return self->curRow;
+}
+
+//  writes the data member int QCompletionEngine::curRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine6curRow(
+    QCompletionEngine *self,
+    int value) {
+  self->curRow = value;
+}
+
+//  reads the data member int QCompletionEngine::cost
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QCompletionEngine4cost(QCompletionEngine *self) {
+  return self->cost;
+}
+
+//  writes the data member int QCompletionEngine::cost
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QCompletionEngine4cost(
+    QCompletionEngine *self,
+    int value) {
+  self->cost = value;
+}
+
+#endif  // QT_CONFIG(completer)
+#endif  // QT_CONFIG(completer)

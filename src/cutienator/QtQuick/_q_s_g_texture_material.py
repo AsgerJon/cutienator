@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..occult import Rituals
 from . import QSGOpaqueTextureMaterial, QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,9 +33,8 @@ class QSGTextureMaterial(QSGOpaqueTextureMaterial):
   -----------
 
   Every function of Qt's QSGTextureMaterial that has a ritual and that Python
-  can call so far, 2 names in all: 'type', 'createShader'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  can call so far, 2 names in all: 'type', 'createShader'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -154,6 +154,21 @@ class QSGTextureMaterial(QSGOpaqueTextureMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGTextureMaterial::QSGTextureMaterial()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgtexturematerial.html#QSGTextureMaterial
+    """
+    #  QSGTextureMaterial::QSGTextureMaterial()
+    self._noteCreation(QSGTextureMaterial, lambda: Rituals.call(
+        'ritual_ZN18QSGTextureMaterialC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

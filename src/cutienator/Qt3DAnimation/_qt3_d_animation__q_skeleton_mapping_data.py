@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::QSkeletonMappingData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's Qt3DAnimation::QSkeletonMappingData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::QSkeletonMappingData that Python can read are attributes, 1
+  in all: 'skeletonId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +86,12 @@ class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QSkeletonMappingData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  skeletonId = Field()
 
   #  Virtual Variables
 
@@ -86,9 +99,41 @@ class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @skeletonId.GET
+  def _getSkeletonId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QSkeletonMappingData::skeletonId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::QSkeletonMappingData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QSkeletonMappingData::skeletonId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation20QSkeletonMappingData10skeletonId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @skeletonId.SET
+  def _setSkeletonId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::QSkeletonMappingData::skeletonId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('skeletonId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::QSkeletonMappingData::skeletonId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation20QSkeletonMappingData10skeletonId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +143,61 @@ class QSkeletonMappingData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSkeletonMappingData:
+    """
+    Gives a new Qt3DAnimation::QSkeletonMappingData made by Qt's copy
+    constructor: a C++ Qt3DAnimation::QSkeletonMappingData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSkeletonMappingData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSkeletonMappingData:
+    """As '__copy__': C++ copies a Qt3DAnimation::QSkeletonMappingData whole."""
+    return QSkeletonMappingData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QSkeletonMappingData::QSkeletonMappingData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qskeletonmappingdata.html
+    """
+    #  Qt3DAnimation::QSkeletonMappingData::QSkeletonMappingData()
+    self._noteCreation(QSkeletonMappingData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation20QSkeletonMappingDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSkeletonMappingData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QSkeletonMappingData::QSkeletonMappingData(const
+    Qt3DAnimation::QSkeletonMappingData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qskeletonmappingdata.html
+
+    Parameters
+    ----------
+
+    other : QSkeletonMappingData
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::QSkeletonMappingData, which stays Python's own.
+    """
+    #  Qt3DAnimation::QSkeletonMappingData::QSkeletonMappingData(const
+    #      Qt3DAnimation::QSkeletonMappingData &other)
+    self._noteCreation(QSkeletonMappingData, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation20QSkeletonMappingDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

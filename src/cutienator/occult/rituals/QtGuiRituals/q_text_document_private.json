@@ -239,6 +239,185 @@
     ],
     "ritual_ZN20QTextDocumentPrivate20mergeCachedResourcesEPKS_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate16wasUndoAvailable": [
+      "bool", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate16wasUndoAvailable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate16wasRedoAvailable": [
+      "bool", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate16wasRedoAvailable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate4text": ["text", "address"],
+    "ritual_set_20QTextDocumentPrivate4text": ["nothing", "address", "text"],
+    "ritual_get_20QTextDocumentPrivate25unreachableCharacterCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate25unreachableCharacterCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QTextDocumentPrivate9undoStack": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate9undoStack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate11undoEnabled": ["bool", "address"],
+    "ritual_set_20QTextDocumentPrivate11undoEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate9undoState": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate9undoState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate8revision": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate8revision": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate13modifiedState": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate13modifiedState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate8modified": ["bool", "address"],
+    "ritual_set_20QTextDocumentPrivate8modified": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate9editBlock": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate9editBlock": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate23editBlockCursorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate23editBlockCursorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate13docChangeFrom": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate13docChangeFrom": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate18docChangeOldLength": [
+      "int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate18docChangeOldLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate15docChangeLength": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate15docChangeLength": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate11framesDirty": ["bool", "address"],
+    "ritual_set_20QTextDocumentPrivate11framesDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate7rtFrame": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate7rtFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate4lout": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate4lout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate27initialBlockCharFormatIndex": [
+      "int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate27initialBlockCharFormatIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate7objects": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate7objects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate17defaultStyleSheet": [
+      "text", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate17defaultStyleSheet": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QTextDocumentPrivate14lastBlockCount": ["int", "address"],
+    "ritual_set_20QTextDocumentPrivate14lastBlockCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate16inContentsChange": [
+      "bool", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate16inContentsChange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate13layoutEnabled": ["bool", "address"],
+    "ritual_set_20QTextDocumentPrivate13layoutEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QTextDocumentPrivate17defaultTextOption": [
+      "address", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate17defaultTextOption": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate22defaultCursorMoveStyle": [
+      "int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate22defaultCursorMoveStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate23parsedDefaultStyleSheet": [
+      "address", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate23parsedDefaultStyleSheet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate17maximumBlockCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate17maximumBlockCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QTextDocumentPrivate28needsEnsureMaximumBlockCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate28needsEnsureMaximumBlockCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QTextDocumentPrivate21blockCursorAdjustment": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate21blockCursorAdjustment": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QTextDocumentPrivate8pageSize": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate8pageSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QTextDocumentPrivate5title": ["text", "address"],
+    "ritual_set_20QTextDocumentPrivate5title": ["nothing", "address", "text"],
+    "ritual_get_20QTextDocumentPrivate3url": ["text", "address"],
+    "ritual_set_20QTextDocumentPrivate3url": ["nothing", "address", "text"],
+    "ritual_get_20QTextDocumentPrivate8cssMedia": ["text", "address"],
+    "ritual_set_20QTextDocumentPrivate8cssMedia": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QTextDocumentPrivate11frontMatter": ["text", "address"],
+    "ritual_set_20QTextDocumentPrivate11frontMatter": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QTextDocumentPrivate11indentWidth": ["double", "address"],
+    "ritual_set_20QTextDocumentPrivate11indentWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QTextDocumentPrivate14documentMargin": [
+      "double", "address"
+    ],
+    "ritual_set_20QTextDocumentPrivate14documentMargin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QTextDocumentPrivate7baseUrl": ["address", "address"],
+    "ritual_set_20QTextDocumentPrivate7baseUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator": [
+      "nothing", "address"
     ]
   }
 }

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -37,7 +40,9 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QTickClock that has a ritual and that
   Python can call so far, 2 names in all: 'setTickFrequency', 'reset'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QTickClock that Python can read are attributes, 3 in all:
+  'm_timer', 'm_tickInterval', 'm_time'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +53,7 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 leans on 'Qt3DCore.
+  2 of the 7 functions Qt declares: 2 leans on 'Qt3DCore.
 
   What to expect
   --------------
@@ -89,6 +94,14 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QTickClock, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_timer = Field()
+  m_tickInterval = Field()
+  m_time = Field()
 
   #  Virtual Variables
 
@@ -96,9 +109,78 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_timer.GET
+  def _getM_timer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer Qt3DCore::QTickClock::m_timer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::QTickClock. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer Qt3DCore::QTickClock::m_timer
+    address = self.uglySide.call('ritual_get_8Qt3DCore10QTickClock7m_timer')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_tickInterval.GET
+  def _getM_tickInterval(self) -> int:
+    """
+    Reads Qt's data member 'qint64 Qt3DCore::QTickClock::m_tickInterval'.
+    """
+    #  reads the data member qint64 Qt3DCore::QTickClock::m_tickInterval
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore10QTickClock14m_tickInterval',
+    )
+
+  @m_time.GET
+  def _getM_time(self) -> int:
+    """
+    Reads Qt's data member 'qint64 Qt3DCore::QTickClock::m_time'.
+    """
+    #  reads the data member qint64 Qt3DCore::QTickClock::m_time
+    return self.uglySide.call('ritual_get_8Qt3DCore10QTickClock6m_time')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timer.SET
+  def _setM_timer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer Qt3DCore::QTickClock::m_timer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer Qt3DCore::QTickClock::m_timer
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore10QTickClock7m_timer', self._valueOf(value),
+    )
+
+  @m_tickInterval.SET
+  def _setM_tickInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 Qt3DCore::QTickClock::m_tickInterval'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tickInterval', value, int)
+    #  writes the data member qint64 Qt3DCore::QTickClock::m_tickInterval
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore10QTickClock14m_tickInterval', value,
+    )
+
+  @m_time.SET
+  def _setM_time(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 Qt3DCore::QTickClock::m_time'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_time', value, int)
+    #  writes the data member qint64 Qt3DCore::QTickClock::m_time
+    self.uglySide.call('ritual_set_8Qt3DCore10QTickClock6m_time', value)
 
   @overload(float)
   def setTickFrequency(self, frequency: float) -> None:
@@ -128,6 +210,18 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTickClock:
+    """
+    Gives a new Qt3DCore::QTickClock made by Qt's copy constructor: a C++
+    Qt3DCore::QTickClock of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTickClock(self)
+
+  def __deepcopy__(self, memo: dict) -> QTickClock:
+    """As '__copy__': C++ copies a Qt3DCore::QTickClock whole."""
+    return QTickClock(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +238,27 @@ class QTickClock(CuteMixin, metaclass=MetaCute):
     #  Qt3DCore::QTickClock::QTickClock()
     self._noteCreation(QTickClock, lambda: Rituals.call(
         'ritual_ZN8Qt3DCore10QTickClockC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTickClock) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::QTickClock::QTickClock(const
+    Qt3DCore::QTickClock &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qtickclock.html#QTickClock
+
+    Parameters
+    ----------
+
+    other : QTickClock
+      Passed on as a value: Qt reads the C++ Qt3DCore::QTickClock, which
+      stays Python's own.
+    """
+    #  Qt3DCore::QTickClock::QTickClock(const Qt3DCore::QTickClock &other)
+    self._noteCreation(QTickClock, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore10QTickClockC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

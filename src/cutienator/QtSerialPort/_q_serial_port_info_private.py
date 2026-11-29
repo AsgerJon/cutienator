@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +38,12 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSerialPortInfoPrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSerialPortInfoPrivate yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QSerialPortInfoPrivate
+  that Python can read are attributes, 9 in all: 'portName', 'device',
+  'description', 'manufacturer', 'serialNumber', 'vendorIdentifier',
+  'productIdentifier', 'hasVendorIdentifier', 'hasProductIdentifier'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +55,7 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 cannot be called and cannot be called
+  2 of the 5 functions Qt declares: 2 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -87,6 +97,20 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSerialPortInfoPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  portName = Field()
+  device = Field()
+  description = Field()
+  manufacturer = Field()
+  serialNumber = Field()
+  vendorIdentifier = Field()
+  productIdentifier = Field()
+  hasVendorIdentifier = Field()
+  hasProductIdentifier = Field()
 
   #  Virtual Variables
 
@@ -94,9 +118,222 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @portName.GET
+  def _getPortName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortInfoPrivate::portName'.
+    """
+    #  reads the data member QString QSerialPortInfoPrivate::portName
+    return self.uglySide.call('ritual_get_22QSerialPortInfoPrivate8portName')
+
+  @device.GET
+  def _getDevice(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortInfoPrivate::device'.
+    """
+    #  reads the data member QString QSerialPortInfoPrivate::device
+    return self.uglySide.call('ritual_get_22QSerialPortInfoPrivate6device')
+
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortInfoPrivate::description'.
+    """
+    #  reads the data member QString QSerialPortInfoPrivate::description
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate11description',
+    )
+
+  @manufacturer.GET
+  def _getManufacturer(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortInfoPrivate::manufacturer'.
+    """
+    #  reads the data member QString QSerialPortInfoPrivate::manufacturer
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate12manufacturer',
+    )
+
+  @serialNumber.GET
+  def _getSerialNumber(self) -> str:
+    """
+    Reads Qt's data member 'QString QSerialPortInfoPrivate::serialNumber'.
+    """
+    #  reads the data member QString QSerialPortInfoPrivate::serialNumber
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate12serialNumber',
+    )
+
+  @vendorIdentifier.GET
+  def _getVendorIdentifier(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QSerialPortInfoPrivate::vendorIdentifier'.
+    """
+    #  reads the data member quint16 QSerialPortInfoPrivate::vendorIdentifier
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate16vendorIdentifier',
+    )
+
+  @productIdentifier.GET
+  def _getProductIdentifier(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QSerialPortInfoPrivate::productIdentifier'.
+    """
+    #  reads the data member quint16
+    #      QSerialPortInfoPrivate::productIdentifier
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate17productIdentifier',
+    )
+
+  @hasVendorIdentifier.GET
+  def _getHasVendorIdentifier(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSerialPortInfoPrivate::hasVendorIdentifier'.
+    """
+    #  reads the data member bool QSerialPortInfoPrivate::hasVendorIdentifier
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate19hasVendorIdentifier',
+    )
+
+  @hasProductIdentifier.GET
+  def _getHasProductIdentifier(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSerialPortInfoPrivate::hasProductIdentifier'.
+    """
+    #  reads the data member bool
+    #      QSerialPortInfoPrivate::hasProductIdentifier
+    return self.uglySide.call(
+        'ritual_get_22QSerialPortInfoPrivate20hasProductIdentifier',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @portName.SET
+  def _setPortName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortInfoPrivate::portName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('portName', value, str)
+    #  writes the data member QString QSerialPortInfoPrivate::portName
+    self.uglySide.call('ritual_set_22QSerialPortInfoPrivate8portName', value)
+
+  @device.SET
+  def _setDevice(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortInfoPrivate::device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('device', value, str)
+    #  writes the data member QString QSerialPortInfoPrivate::device
+    self.uglySide.call('ritual_set_22QSerialPortInfoPrivate6device', value)
+
+  @description.SET
+  def _setDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortInfoPrivate::description'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description', value, str)
+    #  writes the data member QString QSerialPortInfoPrivate::description
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate11description', value,
+    )
+
+  @manufacturer.SET
+  def _setManufacturer(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortInfoPrivate::manufacturer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('manufacturer', value, str)
+    #  writes the data member QString QSerialPortInfoPrivate::manufacturer
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate12manufacturer', value,
+    )
+
+  @serialNumber.SET
+  def _setSerialNumber(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSerialPortInfoPrivate::serialNumber'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('serialNumber', value, str)
+    #  writes the data member QString QSerialPortInfoPrivate::serialNumber
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate12serialNumber', value,
+    )
+
+  @vendorIdentifier.SET
+  def _setVendorIdentifier(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QSerialPortInfoPrivate::vendorIdentifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('vendorIdentifier', value, int)
+    #  writes the data member quint16
+    #      QSerialPortInfoPrivate::vendorIdentifier
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate16vendorIdentifier', value,
+    )
+
+  @productIdentifier.SET
+  def _setProductIdentifier(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QSerialPortInfoPrivate::productIdentifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('productIdentifier', value, int)
+    #  writes the data member quint16
+    #      QSerialPortInfoPrivate::productIdentifier
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate17productIdentifier', value,
+    )
+
+  @hasVendorIdentifier.SET
+  def _setHasVendorIdentifier(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSerialPortInfoPrivate::hasVendorIdentifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasVendorIdentifier', value, bool)
+    #  writes the data member bool
+    #      QSerialPortInfoPrivate::hasVendorIdentifier
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate19hasVendorIdentifier', value,
+    )
+
+  @hasProductIdentifier.SET
+  def _setHasProductIdentifier(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSerialPortInfoPrivate::hasProductIdentifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasProductIdentifier', value, bool)
+    #  writes the data member bool
+    #      QSerialPortInfoPrivate::hasProductIdentifier
+    self.uglySide.call(
+        'ritual_set_22QSerialPortInfoPrivate20hasProductIdentifier', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,9 +343,59 @@ class QSerialPortInfoPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSerialPortInfoPrivate:
+    """
+    Gives a new QSerialPortInfoPrivate made by Qt's copy constructor: a C++
+    QSerialPortInfoPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSerialPortInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSerialPortInfoPrivate:
+    """As '__copy__': C++ copies a QSerialPortInfoPrivate whole."""
+    return QSerialPortInfoPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSerialPortInfoPrivate::QSerialPortInfoPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialportinfoprivate.html#QSerialPortInfoPrivate
+    """
+    #  QSerialPortInfoPrivate::QSerialPortInfoPrivate()
+    self._noteCreation(QSerialPortInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN22QSerialPortInfoPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSerialPortInfoPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSerialPortInfoPrivate::QSerialPortInfoPrivate(const
+    QSerialPortInfoPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qserialportinfoprivate.html#QSerialPortInfoPrivate
+
+    Parameters
+    ----------
+
+    other : QSerialPortInfoPrivate
+      Passed on as a value: Qt reads the C++ QSerialPortInfoPrivate, which
+      stays Python's own.
+    """
+    #  QSerialPortInfoPrivate::QSerialPortInfoPrivate(const
+    #      QSerialPortInfoPrivate &other)
+    self._noteCreation(QSerialPortInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN22QSerialPortInfoPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

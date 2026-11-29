@@ -47,6 +47,12 @@
     ],
     "ritual_own_ZN38QQuick3DShaderUtilsRenderPassAddDefine12cloneCommandEv": [
       "address", "address"
+    ],
+    "ritual_get_38QQuick3DShaderUtilsRenderPassAddDefine7command": [
+      "address", "address"
+    ],
+    "ritual_set_38QQuick3DShaderUtilsRenderPassAddDefine7command": [
+      "nothing", "address", "address"
     ]
   }
 }

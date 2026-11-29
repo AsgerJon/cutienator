@@ -16,6 +16,33 @@
     ],
     "ritual_own_ZN13DocumentModel11DataElement6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DocumentModel11DataElement2id": ["text", "address"],
+    "ritual_set_13DocumentModel11DataElement2id": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel11DataElement3src": ["text", "address"],
+    "ritual_set_13DocumentModel11DataElement3src": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel11DataElement4expr": ["text", "address"],
+    "ritual_set_13DocumentModel11DataElement4expr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel11DataElement7content": ["text", "address"],
+    "ritual_set_13DocumentModel11DataElement7content": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_DocumentModel__DataElement_ptr": ["address"],
+    "ritual_list_add_DocumentModel__DataElement_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DocumentModel__DataElement_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_DocumentModel__DataElement_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DocumentModel__DataElement_ptr": ["nothing", "address"]
   }
 }

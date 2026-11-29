@@ -4,6 +4,74 @@
     "QtWidgets/qwidget.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QWidgetDataD1Ev": ["nothing", "address"]
+    "ritual_ZN11QWidgetDataD1Ev": ["nothing", "address"],
+    "ritual_ZN11QWidgetDataC1Ev": ["address"],
+    "ritual_ZN11QWidgetDataC1ERKS_": ["address", "address"],
+    "ritual_get_11QWidgetData5winid": ["unsigned long long", "address"],
+    "ritual_set_11QWidgetData5winid": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QWidgetData17widget_attributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QWidgetData17widget_attributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData12window_flags": ["int", "address"],
+    "ritual_set_11QWidgetData12window_flags": ["nothing", "address", "int"],
+    "ritual_get_11QWidgetData12window_state": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData12window_state": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData12focus_policy": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData12focus_policy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData15sizehint_forced": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData15sizehint_forced": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData10is_closing": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData10is_closing": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData7in_show": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData7in_show": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData19in_set_window_state": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QWidgetData19in_set_window_state": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData12fstrut_dirty": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData12fstrut_dirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData19context_menu_policy": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QWidgetData19context_menu_policy": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData15window_modality": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData15window_modality": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData13in_destructor": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData13in_destructor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QWidgetData6unused": ["unsigned int", "address"],
+    "ritual_set_11QWidgetData6unused": ["nothing", "address", "unsigned int"],
+    "ritual_get_11QWidgetData5crect": ["address", "address"],
+    "ritual_set_11QWidgetData5crect": ["nothing", "address", "address"],
+    "ritual_get_11QWidgetData3pal": ["address", "address"],
+    "ritual_set_11QWidgetData3pal": ["nothing", "address", "address"],
+    "ritual_get_11QWidgetData3fnt": ["address", "address"],
+    "ritual_set_11QWidgetData3fnt": ["nothing", "address", "address"],
+    "ritual_get_11QWidgetData5wrect": ["address", "address"],
+    "ritual_set_11QWidgetData5wrect": ["nothing", "address", "address"]
   }
 }

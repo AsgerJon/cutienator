@@ -319,3 +319,21 @@ void ritual_own_ZN28QQuick3DObjectChangeListener17itemParentChangedEP14QQuick3DO
     QQuick3DObject *a1) {
   self->QQuick3DObjectChangeListener::itemParentChanged(a0, a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DObjectChangeListener::QQuick3DObjectChangeListener()
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectChangeListener *ritual_ZN28QQuick3DObjectChangeListenerC1Ev() {
+  return new CuteQQuick3DObjectChangeListener();
+}
+
+//  QQuick3DObjectChangeListener::QQuick3DObjectChangeListener(const
+//      QQuick3DObjectChangeListener &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DObjectChangeListener *ritual_ZN28QQuick3DObjectChangeListenerC1ERKS_(
+    const QQuick3DObjectChangeListener *other) {
+  return new CuteQQuick3DObjectChangeListener(*other);
+}

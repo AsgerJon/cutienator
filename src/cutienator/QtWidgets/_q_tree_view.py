@@ -63,7 +63,7 @@ class QTreeView(QAbstractItemView):
   -----------
 
   Every function of Qt's QTreeView that has a ritual and that Python can call
-  so far, 104 names in all: 'metaObject', 'tr', 'setModel', 'setRootIndex',
+  so far, 105 names in all: 'metaObject', 'tr', 'setModel', 'setRootIndex',
   'setSelectionModel', 'header', 'setHeader', 'autoExpandDelay',
   'setAutoExpandDelay', 'indentation', 'setIndentation', 'resetIndentation',
   'rootIsDecorated', 'setRootIsDecorated', 'uniformRowHeights',
@@ -77,18 +77,18 @@ class QTreeView(QAbstractItemView):
   'allColumnsShowFocus', 'setWordWrap', 'wordWrap', 'setTreePosition',
   'treePosition', 'keyboardSearch', 'visualRect', 'itemDecorationRect',
   'scrollTo', 'indexAt', 'indexAbove', 'indexBelow', 'doItemsLayout',
-  'reset', 'selectAll', 'expanded', 'collapsed', 'hideColumn', 'showColumn',
-  'expand', 'collapse', 'resizeColumnToContents', 'sortByColumn',
-  'expandAll', 'expandRecursively', 'collapseAll', 'expandToDepth',
-  'columnResized', 'columnCountChanged', 'columnMoved', 'reexpand',
-  'rowsRemoved', 'verticalScrollbarValueChanged', 'scrollContentsBy',
-  'rowsInserted', 'rowsAboutToBeRemoved', 'horizontalOffset',
-  'verticalOffset', 'setSelection', 'visualRegionForSelection',
-  'selectedIndexes', 'changeEvent', 'timerEvent', 'paintEvent', 'drawTree',
-  'drawRow', 'drawBranches', 'mousePressEvent', 'mouseReleaseEvent',
-  'mouseDoubleClickEvent', 'mouseMoveEvent', 'keyPressEvent',
-  'dragMoveEvent', 'viewportEvent', 'updateGeometries', 'viewportSizeHint',
-  'sizeHintForColumn', 'indexRowSizeHint', 'rowHeight',
+  'reset', 'dataChanged', 'selectAll', 'expanded', 'collapsed', 'hideColumn',
+  'showColumn', 'expand', 'collapse', 'resizeColumnToContents',
+  'sortByColumn', 'expandAll', 'expandRecursively', 'collapseAll',
+  'expandToDepth', 'columnResized', 'columnCountChanged', 'columnMoved',
+  'reexpand', 'rowsRemoved', 'verticalScrollbarValueChanged',
+  'scrollContentsBy', 'rowsInserted', 'rowsAboutToBeRemoved',
+  'horizontalOffset', 'verticalOffset', 'setSelection',
+  'visualRegionForSelection', 'selectedIndexes', 'changeEvent', 'timerEvent',
+  'paintEvent', 'drawTree', 'drawRow', 'drawBranches', 'mousePressEvent',
+  'mouseReleaseEvent', 'mouseDoubleClickEvent', 'mouseMoveEvent',
+  'keyPressEvent', 'dragMoveEvent', 'viewportEvent', 'updateGeometries',
+  'viewportSizeHint', 'sizeHintForColumn', 'indexRowSizeHint', 'rowHeight',
   'horizontalScrollbarAction', 'isIndexHidden', 'selectionChanged',
   'currentChanged', 'visualIndex', 'd_func'. It can be made from Python, in 2
   ways; see '__init__'.
@@ -102,9 +102,6 @@ class QTreeView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTreeView::~QTreeView()': the destructor: Python never removes a
     C++ QTreeView.
-  - Qt's 'void QTreeView::dataChanged(const QModelIndex &topLeft, const
-    QModelIndex &bottomRight, const QList<int> &roles)': names 'QList<int>',
-    which has no cute class yet.
   - Qt's 'QModelIndex QTreeView::moveCursor(CursorAction cursorAction,
     Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -1484,6 +1481,43 @@ class QTreeView(QAbstractItemView):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QTreeView5resetEv'
     self.uglySide.call(ritual)
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QTreeView::dataChanged(const QModelIndex &topLeft, const
+    QModelIndex &bottomRight, const QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtreeview.html#dataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTreeView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN9QTreeView11dataChangedERK11QModelIndexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
 
   def selectAll(self) -> None:
     """

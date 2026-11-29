@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,11 +59,18 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   -----------
 
   Every function of Qt's QSvgStrokeStyle that has a ritual and that Python
-  can call so far, 17 names in all: 'apply', 'revert', 'type', 'setStroke',
-  'setDashArrayNone', 'setDashOffset', 'setLineCap', 'setLineJoin',
-  'setMiterLimit', 'setOpacity', 'setWidth', 'width', 'setVectorEffect',
-  'paintServer', 'setPaintStyleId', 'paintStyleId', 'stroke'. It can be made
-  from Python, in 1 way; see '__init__'.
+  can call so far, 18 names in all: 'apply', 'revert', 'type', 'setStroke',
+  'setDashArray', 'setDashArrayNone', 'setDashOffset', 'setLineCap',
+  'setLineJoin', 'setMiterLimit', 'setOpacity', 'setWidth', 'width',
+  'setVectorEffect', 'paintServer', 'setPaintStyleId', 'paintStyleId',
+  'stroke'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QSvgStrokeStyle that Python can read are attributes, 18 in
+  all: 'm_stroke', 'm_oldStroke', 'm_strokeOpacity', 'm_oldStrokeOpacity',
+  'm_strokeDashOffset', 'm_oldStrokeDashOffset', 'm_paintStyleId',
+  'm_vectorEffect', 'm_oldVectorEffect', 'm_strokeSet',
+  'm_strokeDashArraySet', 'm_strokeDashOffsetSet', 'm_strokeLineCapSet',
+  'm_strokeLineJoinSet', 'm_strokeMiterLimitSet', 'm_strokeOpacitySet',
+  'm_strokeWidthSet', 'm_vectorEffectSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +79,6 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     removes its C++ QSvgStrokeStyle by it, and has no other use for it.
   - Qt's 'void QSvgStrokeStyle::setPaintServer(QSvgPaintServerSharedPtr
     paintServer)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QSvgStrokeStyle::setDashArray(const QList<qreal> &dashes)':
-    names 'QList<qreal>', which has no cute class yet.
 
   What to expect
   --------------
@@ -85,8 +93,8 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   - A function giving a QSvgStrokeStyle back gives a copy the ritual made for
     Python, in a new cute QSvgStrokeStyle.
   - Each name of Qt's QSvgStrokeStyle that has no cute function yet,
-    'setDashArray', 'setPaintServer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setPaintServer', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,12 +124,214 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgStrokeStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_stroke = Field()
+  m_oldStroke = Field()
+  m_strokeOpacity = Field()
+  m_oldStrokeOpacity = Field()
+  m_strokeDashOffset = Field()
+  m_oldStrokeDashOffset = Field()
+  m_paintStyleId = Field()
+  m_vectorEffect = Field()
+  m_oldVectorEffect = Field()
+  m_strokeSet = Field()
+  m_strokeDashArraySet = Field()
+  m_strokeDashOffsetSet = Field()
+  m_strokeLineCapSet = Field()
+  m_strokeLineJoinSet = Field()
+  m_strokeMiterLimitSet = Field()
+  m_strokeOpacitySet = Field()
+  m_strokeWidthSet = Field()
+  m_vectorEffectSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stroke.GET
+  def _getM_stroke(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QSvgStrokeStyle::m_stroke' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgStrokeStyle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QSvgStrokeStyle::m_stroke
+    address = self.uglySide.call('ritual_get_15QSvgStrokeStyle8m_stroke')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_oldStroke.GET
+  def _getM_oldStroke(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QSvgStrokeStyle::m_oldStroke' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSvgStrokeStyle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPen QSvgStrokeStyle::m_oldStroke
+    address = self.uglySide.call('ritual_get_15QSvgStrokeStyle11m_oldStroke')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_strokeOpacity.GET
+  def _getM_strokeOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStrokeStyle::m_strokeOpacity'.
+    """
+    #  reads the data member qreal QSvgStrokeStyle::m_strokeOpacity
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle15m_strokeOpacity',
+    )
+
+  @m_oldStrokeOpacity.GET
+  def _getM_oldStrokeOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStrokeStyle::m_oldStrokeOpacity'.
+    """
+    #  reads the data member qreal QSvgStrokeStyle::m_oldStrokeOpacity
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle18m_oldStrokeOpacity',
+    )
+
+  @m_strokeDashOffset.GET
+  def _getM_strokeDashOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStrokeStyle::m_strokeDashOffset'.
+    """
+    #  reads the data member qreal QSvgStrokeStyle::m_strokeDashOffset
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle18m_strokeDashOffset',
+    )
+
+  @m_oldStrokeDashOffset.GET
+  def _getM_oldStrokeDashOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgStrokeStyle::m_oldStrokeDashOffset'.
+    """
+    #  reads the data member qreal QSvgStrokeStyle::m_oldStrokeDashOffset
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle21m_oldStrokeDashOffset',
+    )
+
+  @m_paintStyleId.GET
+  def _getM_paintStyleId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgStrokeStyle::m_paintStyleId'.
+    """
+    #  reads the data member QString QSvgStrokeStyle::m_paintStyleId
+    return self.uglySide.call('ritual_get_15QSvgStrokeStyle14m_paintStyleId')
+
+  @m_vectorEffect.GET
+  def _getM_vectorEffect(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_vectorEffect'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_vectorEffect
+    return self.uglySide.call('ritual_get_15QSvgStrokeStyle14m_vectorEffect')
+
+  @m_oldVectorEffect.GET
+  def _getM_oldVectorEffect(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_oldVectorEffect'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_oldVectorEffect
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle17m_oldVectorEffect',
+    )
+
+  @m_strokeSet.GET
+  def _getM_strokeSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeSet
+    return self.uglySide.call('ritual_get_15QSvgStrokeStyle11m_strokeSet')
+
+  @m_strokeDashArraySet.GET
+  def _getM_strokeDashArraySet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeDashArraySet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeDashArraySet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle20m_strokeDashArraySet',
+    )
+
+  @m_strokeDashOffsetSet.GET
+  def _getM_strokeDashOffsetSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeDashOffsetSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeDashOffsetSet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle21m_strokeDashOffsetSet',
+    )
+
+  @m_strokeLineCapSet.GET
+  def _getM_strokeLineCapSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeLineCapSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeLineCapSet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle18m_strokeLineCapSet',
+    )
+
+  @m_strokeLineJoinSet.GET
+  def _getM_strokeLineJoinSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeLineJoinSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeLineJoinSet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle19m_strokeLineJoinSet',
+    )
+
+  @m_strokeMiterLimitSet.GET
+  def _getM_strokeMiterLimitSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeMiterLimitSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeMiterLimitSet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle21m_strokeMiterLimitSet',
+    )
+
+  @m_strokeOpacitySet.GET
+  def _getM_strokeOpacitySet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeOpacitySet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeOpacitySet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle18m_strokeOpacitySet',
+    )
+
+  @m_strokeWidthSet.GET
+  def _getM_strokeWidthSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_strokeWidthSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_strokeWidthSet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle16m_strokeWidthSet',
+    )
+
+  @m_vectorEffectSet.GET
+  def _getM_vectorEffectSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgStrokeStyle::m_vectorEffectSet'.
+    """
+    #  reads the data member uint QSvgStrokeStyle::m_vectorEffectSet
+    return self.uglySide.call(
+        'ritual_get_15QSvgStrokeStyle17m_vectorEffectSet',
+    )
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -199,6 +409,236 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_stroke.SET
+  def _setM_stroke(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QSvgStrokeStyle::m_stroke'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_stroke', value, QPen)
+    #  writes the data member QPen QSvgStrokeStyle::m_stroke
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle8m_stroke', self._valueOf(value),
+    )
+
+  @m_oldStroke.SET
+  def _setM_oldStroke(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QSvgStrokeStyle::m_oldStroke'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_oldStroke', value, QPen)
+    #  writes the data member QPen QSvgStrokeStyle::m_oldStroke
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle11m_oldStroke', self._valueOf(value),
+    )
+
+  @m_strokeOpacity.SET
+  def _setM_strokeOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStrokeStyle::m_strokeOpacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_strokeOpacity', value, int, float)
+    #  writes the data member qreal QSvgStrokeStyle::m_strokeOpacity
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle15m_strokeOpacity', value,
+    )
+
+  @m_oldStrokeOpacity.SET
+  def _setM_oldStrokeOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStrokeStyle::m_oldStrokeOpacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_oldStrokeOpacity', value, int, float)
+    #  writes the data member qreal QSvgStrokeStyle::m_oldStrokeOpacity
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle18m_oldStrokeOpacity', value,
+    )
+
+  @m_strokeDashOffset.SET
+  def _setM_strokeDashOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStrokeStyle::m_strokeDashOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_strokeDashOffset', value, int, float)
+    #  writes the data member qreal QSvgStrokeStyle::m_strokeDashOffset
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle18m_strokeDashOffset', value,
+    )
+
+  @m_oldStrokeDashOffset.SET
+  def _setM_oldStrokeDashOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgStrokeStyle::m_oldStrokeDashOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_oldStrokeDashOffset', value, int, float)
+    #  writes the data member qreal QSvgStrokeStyle::m_oldStrokeDashOffset
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle21m_oldStrokeDashOffset', value,
+    )
+
+  @m_paintStyleId.SET
+  def _setM_paintStyleId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgStrokeStyle::m_paintStyleId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_paintStyleId', value, str)
+    #  writes the data member QString QSvgStrokeStyle::m_paintStyleId
+    self.uglySide.call('ritual_set_15QSvgStrokeStyle14m_paintStyleId', value)
+
+  @m_vectorEffect.SET
+  def _setM_vectorEffect(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_vectorEffect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vectorEffect', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_vectorEffect
+    self.uglySide.call('ritual_set_15QSvgStrokeStyle14m_vectorEffect', value)
+
+  @m_oldVectorEffect.SET
+  def _setM_oldVectorEffect(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_oldVectorEffect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_oldVectorEffect', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_oldVectorEffect
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle17m_oldVectorEffect', value,
+    )
+
+  @m_strokeSet.SET
+  def _setM_strokeSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeSet
+    self.uglySide.call('ritual_set_15QSvgStrokeStyle11m_strokeSet', value)
+
+  @m_strokeDashArraySet.SET
+  def _setM_strokeDashArraySet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeDashArraySet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeDashArraySet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeDashArraySet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle20m_strokeDashArraySet', value,
+    )
+
+  @m_strokeDashOffsetSet.SET
+  def _setM_strokeDashOffsetSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeDashOffsetSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeDashOffsetSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeDashOffsetSet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle21m_strokeDashOffsetSet', value,
+    )
+
+  @m_strokeLineCapSet.SET
+  def _setM_strokeLineCapSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeLineCapSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeLineCapSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeLineCapSet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle18m_strokeLineCapSet', value,
+    )
+
+  @m_strokeLineJoinSet.SET
+  def _setM_strokeLineJoinSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeLineJoinSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeLineJoinSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeLineJoinSet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle19m_strokeLineJoinSet', value,
+    )
+
+  @m_strokeMiterLimitSet.SET
+  def _setM_strokeMiterLimitSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeMiterLimitSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeMiterLimitSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeMiterLimitSet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle21m_strokeMiterLimitSet', value,
+    )
+
+  @m_strokeOpacitySet.SET
+  def _setM_strokeOpacitySet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeOpacitySet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeOpacitySet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeOpacitySet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle18m_strokeOpacitySet', value,
+    )
+
+  @m_strokeWidthSet.SET
+  def _setM_strokeWidthSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_strokeWidthSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_strokeWidthSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_strokeWidthSet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle16m_strokeWidthSet', value,
+    )
+
+  @m_vectorEffectSet.SET
+  def _setM_vectorEffectSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgStrokeStyle::m_vectorEffectSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vectorEffectSet', value, int)
+    #  writes the data member uint QSvgStrokeStyle::m_vectorEffectSet
+    self.uglySide.call(
+        'ritual_set_15QSvgStrokeStyle17m_vectorEffectSet', value,
+    )
+
   @overload(QBrush)
   def setStroke(self, brush: QBrush) -> None:
     """
@@ -216,6 +656,28 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     #  void QSvgStrokeStyle::setStroke(QBrush brush)
     self.uglySide.call(
         'ritual_ZN15QSvgStrokeStyle9setStrokeE6QBrush', self._valueOf(brush),
+    )
+
+  @overload(QList[float])
+  def setDashArray(self, dashes: QList[float]) -> None:
+    """
+    Calls Qt's 'void QSvgStrokeStyle::setDashArray(const QList<qreal>
+    &dashes)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgstrokestyle.html#setDashArray
+
+    Parameters
+    ----------
+
+    dashes : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSvgStrokeStyle::setDashArray(const QList<qreal> &dashes)
+    self.uglySide.call(
+        'ritual_ZN15QSvgStrokeStyle12setDashArrayERK5QListIdE',
+        self._valueOf(dashes),
     )
 
   def setDashArrayNone(self) -> None:
@@ -377,6 +839,18 @@ class QSvgStrokeStyle(QSvgStyleProperty):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgStrokeStyle:
+    """
+    Gives a new QSvgStrokeStyle made by Qt's copy constructor: a C++
+    QSvgStrokeStyle of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgStrokeStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgStrokeStyle:
+    """As '__copy__': C++ copies a QSvgStrokeStyle whole."""
+    return QSvgStrokeStyle(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -393,6 +867,27 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     #  QSvgStrokeStyle::QSvgStrokeStyle()
     self._noteCreation(QSvgStrokeStyle, lambda: Rituals.call(
         'ritual_ZN15QSvgStrokeStyleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgStrokeStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgStrokeStyle::QSvgStrokeStyle(const
+    QSvgStrokeStyle &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgstrokestyle.html#QSvgStrokeStyle
+
+    Parameters
+    ----------
+
+    other : QSvgStrokeStyle
+      Passed on as a value: Qt reads the C++ QSvgStrokeStyle, which stays
+      Python's own.
+    """
+    #  QSvgStrokeStyle::QSvgStrokeStyle(const QSvgStrokeStyle &other)
+    self._noteCreation(QSvgStrokeStyle, lambda: Rituals.call(
+        'ritual_ZN15QSvgStrokeStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -488,17 +983,6 @@ class QSvgStrokeStyle(QSvgStyleProperty):
     """
     #  qreal QSvgStrokeStyle::width()
     return self.uglySide.call('ritual_ZN15QSvgStrokeStyle5widthEv')
-
-  @staticmethod
-  def setDashArray(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgStrokeStyle::setDashArray(const QList<qreal> &dashes)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSvgStrokeStyle.setDashArray' has no cute function yet. Qt's "
-        "'void QSvgStrokeStyle::setDashArray(const QList<qreal> &dashes)': "
-        "names 'QList<qreal>', which has no cute class yet.")
 
   @staticmethod
   def setPaintServer(*__, **_) -> Never:

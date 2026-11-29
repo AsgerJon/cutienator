@@ -84,6 +84,24 @@
       "unsigned char", "address", "address"
     ],
     "ritual_Zls6QDebugRK9QQuadPath": ["address", "address", "address"],
-    "ritual_ZN9QQuadPathD1Ev": ["nothing", "address"]
+    "ritual_ZN9QQuadPathD1Ev": ["nothing", "address"],
+    "ritual_ZN9QQuadPathC1Ev": ["address"],
+    "ritual_ZN9QQuadPathC1ERKS_": ["address", "address"],
+    "ritual_get_9QQuadPath10m_elements": ["address", "address"],
+    "ritual_set_9QQuadPath10m_elements": ["nothing", "address", "address"],
+    "ritual_get_9QQuadPath15m_childElements": ["address", "address"],
+    "ritual_set_9QQuadPath15m_childElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QQuadPath14m_currentPoint": ["address", "address"],
+    "ritual_set_9QQuadPath14m_currentPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QQuadPath16m_subPathToStart": ["bool", "address"],
+    "ritual_set_9QQuadPath16m_subPathToStart": ["nothing", "address", "bool"],
+    "ritual_get_9QQuadPath13m_windingFill": ["bool", "address"],
+    "ritual_set_9QQuadPath13m_windingFill": ["nothing", "address", "bool"],
+    "ritual_get_9QQuadPath7m_hints": ["int", "address"],
+    "ritual_set_9QQuadPath7m_hints": ["nothing", "address", "int"]
   }
 }

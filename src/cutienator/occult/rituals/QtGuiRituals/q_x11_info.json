@@ -28,6 +28,7 @@
       "bool", "address", "address", "int", "int"
     ],
     "ritual_ZN8QX11InfoC1Ev": ["address"],
-    "ritual_ZN8QX11InfoD1Ev": ["nothing", "address"]
+    "ritual_ZN8QX11InfoD1Ev": ["nothing", "address"],
+    "ritual_ZN8QX11InfoC1ERKS_": ["address", "address"]
   }
 }

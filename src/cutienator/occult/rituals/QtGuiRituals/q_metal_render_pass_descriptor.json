@@ -22,6 +22,34 @@
     ],
     "ritual_drop_QMetalRenderPassDescriptor__QVector_quint32": [
       "nothing", "address"
+    ],
+    "ritual_get_26QMetalRenderPassDescriptor20colorAttachmentCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QMetalRenderPassDescriptor20colorAttachmentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QMetalRenderPassDescriptor15hasDepthStencil": [
+      "bool", "address"
+    ],
+    "ritual_set_26QMetalRenderPassDescriptor15hasDepthStencil": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QMetalRenderPassDescriptor8dsFormat": ["int", "address"],
+    "ritual_set_26QMetalRenderPassDescriptor8dsFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QMetalRenderPassDescriptor17hasShadingRateMap": [
+      "bool", "address"
+    ],
+    "ritual_set_26QMetalRenderPassDescriptor17hasShadingRateMap": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QMetalRenderPassDescriptor20serializedFormatData": [
+      "address", "address"
+    ],
+    "ritual_set_26QMetalRenderPassDescriptor20serializedFormatData": [
+      "nothing", "address", "address"
     ]
   }
 }

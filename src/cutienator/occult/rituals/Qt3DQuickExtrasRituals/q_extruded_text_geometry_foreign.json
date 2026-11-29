@@ -8,6 +8,8 @@
     "ritual_ZN28QExtrudedTextGeometryForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QExtrudedTextGeometryForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QExtrudedTextGeometryForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QExtrudedTextGeometryForeignC1Ev": ["address"],
+    "ritual_ZN28QExtrudedTextGeometryForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +48,9 @@ class Date(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::Date that has a ritual and that Python can call
   so far, 6 names in all: 'init', 'toQDate', 'toQTime', 'toQDateTime',
-  'toVariant', 'encode'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'toVariant', 'encode'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::Date that Python can read are
+  attributes, 1 in all: 'storage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +65,7 @@ class Date(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 2 a template; 1 Qt's library has no name
+  3 of the 19 functions Qt declares: 2 a template; 1 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -140,12 +143,26 @@ class Date(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Date, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  storage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @storage.GET
+  def _getStorage(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QV4::Date::storage'.
+    """
+    #  reads the data member quint64 QV4::Date::storage
+    return self.uglySide.call('ritual_get_3QV44Date7storage')
 
   def toQDate(self) -> QDate:
     """
@@ -219,6 +236,17 @@ class Date(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @storage.SET
+  def _setStorage(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QV4::Date::storage'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('storage', value, int)
+    #  writes the data member quint64 QV4::Date::storage
+    self.uglySide.call('ritual_set_3QV44Date7storage', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,9 +255,51 @@ class Date(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Date:
+    """
+    Gives a new QV4::Date made by Qt's copy constructor: a C++ QV4::Date of
+    its own, which Python owns, holding what this one holds.
+    """
+    return Date(self)
+
+  def __deepcopy__(self, memo: dict) -> Date:
+    """As '__copy__': C++ copies a QV4::Date whole."""
+    return Date(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Date::Date()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-date.html#Date
+    """
+    #  QV4::Date::Date()
+    self._noteCreation(Date, lambda: Rituals.call('ritual_ZN3QV44DateC1Ev'))
+
+  @overload(THIS)
+  def __init__(self, other: Date) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Date::Date(const QV4::Date &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-date.html#Date
+
+    Parameters
+    ----------
+
+    other : Date
+      Passed on as a value: Qt reads the C++ QV4::Date, which stays Python's
+      own.
+    """
+    #  QV4::Date::Date(const QV4::Date &other)
+    self._noteCreation(Date, lambda: Rituals.call(
+        'ritual_ZN3QV44DateC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1881,3 +1881,22 @@ void ritual_drop_QQStyleKitControls__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QObject *> QQStyleKitControls::m_data
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_18QQStyleKitControls6m_data(
+    QQStyleKitControls *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QObject *> QQStyleKitControls::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQStyleKitControls6m_data(
+    QQStyleKitControls *self,
+    const QList<QObject *> *value) {
+  self->m_data = *value;
+}

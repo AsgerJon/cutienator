@@ -10,6 +10,14 @@
     "ritual_ZN20QQuick3DSGRenderNode16releaseResourcesEv": [
       "nothing", "address"
     ],
-    "ritual_ZNK20QQuick3DSGRenderNode5flagsEv": ["int", "address"]
+    "ritual_ZNK20QQuick3DSGRenderNode5flagsEv": ["int", "address"],
+    "ritual_get_20QQuick3DSGRenderNode6window": ["address", "address"],
+    "ritual_set_20QQuick3DSGRenderNode6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSGRenderNode8renderer": ["address", "address"],
+    "ritual_set_20QQuick3DSGRenderNode8renderer": [
+      "nothing", "address", "address"
+    ]
   }
 }

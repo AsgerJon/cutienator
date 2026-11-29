@@ -351,3 +351,305 @@ bool ritual_take_Q3DScenePrivate(
     void *call) {
   return static_cast<CuteQ3DScenePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  reads the data member Q3DScene * Q3DScenePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Q3DScene *ritual_get_15Q3DScenePrivate5q_ptr(Q3DScenePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Q3DScene * Q3DScenePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate5q_ptr(
+    Q3DScenePrivate *self,
+    Q3DScene *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member Q3DSceneChangeBitField
+//      Q3DScenePrivate::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Q3DSceneChangeBitField *ritual_get_15Q3DScenePrivate15m_changeTracker(
+    Q3DScenePrivate *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Q3DSceneChangeBitField
+//      Q3DScenePrivate::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate15m_changeTracker(
+    Q3DScenePrivate *self,
+    const Q3DSceneChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_viewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate10m_viewport(Q3DScenePrivate *self) {
+  return &self->m_viewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate10m_viewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_viewport = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_primarySubViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate20m_primarySubViewport(
+    Q3DScenePrivate *self) {
+  return &self->m_primarySubViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_primarySubViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate20m_primarySubViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_primarySubViewport = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_secondarySubViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate22m_secondarySubViewport(
+    Q3DScenePrivate *self) {
+  return &self->m_secondarySubViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_secondarySubViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate22m_secondarySubViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_secondarySubViewport = *value;
+}
+
+//  reads the data member bool Q3DScenePrivate::m_isSecondarySubviewOnTop
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DScenePrivate25m_isSecondarySubviewOnTop(
+    Q3DScenePrivate *self) {
+  return self->m_isSecondarySubviewOnTop;
+}
+
+//  writes the data member bool Q3DScenePrivate::m_isSecondarySubviewOnTop
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate25m_isSecondarySubviewOnTop(
+    Q3DScenePrivate *self,
+    bool value) {
+  self->m_isSecondarySubviewOnTop = value;
+}
+
+//  reads the data member float Q3DScenePrivate::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_15Q3DScenePrivate18m_devicePixelRatio(
+    Q3DScenePrivate *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member float Q3DScenePrivate::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate18m_devicePixelRatio(
+    Q3DScenePrivate *self,
+    float value) {
+  self->m_devicePixelRatio = value;
+}
+
+//  reads the data member Q3DCamera * Q3DScenePrivate::m_camera
+extern "C" Q_DECL_EXPORT
+Q3DCamera *ritual_get_15Q3DScenePrivate8m_camera(Q3DScenePrivate *self) {
+  return self->m_camera;
+}
+
+//  writes the data member Q3DCamera * Q3DScenePrivate::m_camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate8m_camera(
+    Q3DScenePrivate *self,
+    Q3DCamera *value) {
+  self->m_camera = value;
+}
+
+//  reads the data member Q3DLight * Q3DScenePrivate::m_light
+extern "C" Q_DECL_EXPORT
+Q3DLight *ritual_get_15Q3DScenePrivate7m_light(Q3DScenePrivate *self) {
+  return self->m_light;
+}
+
+//  writes the data member Q3DLight * Q3DScenePrivate::m_light
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate7m_light(
+    Q3DScenePrivate *self,
+    Q3DLight *value) {
+  self->m_light = value;
+}
+
+//  reads the data member bool Q3DScenePrivate::m_isUnderSideCameraEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DScenePrivate26m_isUnderSideCameraEnabled(
+    Q3DScenePrivate *self) {
+  return self->m_isUnderSideCameraEnabled;
+}
+
+//  writes the data member bool Q3DScenePrivate::m_isUnderSideCameraEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate26m_isUnderSideCameraEnabled(
+    Q3DScenePrivate *self,
+    bool value) {
+  self->m_isUnderSideCameraEnabled = value;
+}
+
+//  reads the data member bool Q3DScenePrivate::m_isSlicingActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DScenePrivate17m_isSlicingActive(Q3DScenePrivate *self) {
+  return self->m_isSlicingActive;
+}
+
+//  writes the data member bool Q3DScenePrivate::m_isSlicingActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate17m_isSlicingActive(
+    Q3DScenePrivate *self,
+    bool value) {
+  self->m_isSlicingActive = value;
+}
+
+//  reads the data member QPoint Q3DScenePrivate::m_selectionQueryPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_15Q3DScenePrivate24m_selectionQueryPosition(
+    Q3DScenePrivate *self) {
+  return &self->m_selectionQueryPosition;
+}
+
+//  writes the data member QPoint Q3DScenePrivate::m_selectionQueryPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate24m_selectionQueryPosition(
+    Q3DScenePrivate *self,
+    const QPoint *value) {
+  self->m_selectionQueryPosition = *value;
+}
+
+//  reads the data member QPoint
+//      Q3DScenePrivate::m_graphPositionQueryPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_15Q3DScenePrivate28m_graphPositionQueryPosition(
+    Q3DScenePrivate *self) {
+  return &self->m_graphPositionQueryPosition;
+}
+
+//  writes the data member QPoint
+//      Q3DScenePrivate::m_graphPositionQueryPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate28m_graphPositionQueryPosition(
+    Q3DScenePrivate *self,
+    const QPoint *value) {
+  self->m_graphPositionQueryPosition = *value;
+}
+
+//  reads the data member QSize Q3DScenePrivate::m_windowSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15Q3DScenePrivate12m_windowSize(Q3DScenePrivate *self) {
+  return &self->m_windowSize;
+}
+
+//  writes the data member QSize Q3DScenePrivate::m_windowSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate12m_windowSize(
+    Q3DScenePrivate *self,
+    const QSize *value) {
+  self->m_windowSize = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_glViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate12m_glViewport(Q3DScenePrivate *self) {
+  return &self->m_glViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_glViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate12m_glViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_glViewport = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_glPrimarySubViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate22m_glPrimarySubViewport(
+    Q3DScenePrivate *self) {
+  return &self->m_glPrimarySubViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_glPrimarySubViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate22m_glPrimarySubViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_glPrimarySubViewport = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_glSecondarySubViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate24m_glSecondarySubViewport(
+    Q3DScenePrivate *self) {
+  return &self->m_glSecondarySubViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_glSecondarySubViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate24m_glSecondarySubViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_glSecondarySubViewport = *value;
+}
+
+//  reads the data member bool Q3DScenePrivate::m_sceneDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DScenePrivate12m_sceneDirty(Q3DScenePrivate *self) {
+  return self->m_sceneDirty;
+}
+
+//  writes the data member bool Q3DScenePrivate::m_sceneDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate12m_sceneDirty(
+    Q3DScenePrivate *self,
+    bool value) {
+  self->m_sceneDirty = value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_defaultSmallViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate22m_defaultSmallViewport(
+    Q3DScenePrivate *self) {
+  return &self->m_defaultSmallViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_defaultSmallViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate22m_defaultSmallViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_defaultSmallViewport = *value;
+}
+
+//  reads the data member QRect Q3DScenePrivate::m_defaultLargeViewport
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15Q3DScenePrivate22m_defaultLargeViewport(
+    Q3DScenePrivate *self) {
+  return &self->m_defaultLargeViewport;
+}
+
+//  writes the data member QRect Q3DScenePrivate::m_defaultLargeViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DScenePrivate22m_defaultLargeViewport(
+    Q3DScenePrivate *self,
+    const QRect *value) {
+  self->m_defaultLargeViewport = *value;
+}

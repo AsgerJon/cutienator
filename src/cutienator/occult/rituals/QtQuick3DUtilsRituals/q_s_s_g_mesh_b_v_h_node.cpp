@@ -12,3 +12,91 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QSSGMeshBVHNodeD1Ev(QSSGMeshBVHNode *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgbounds3_p.h>
+
+//  QSSGMeshBVHNode::QSSGMeshBVHNode()
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVHNode *ritual_ZN15QSSGMeshBVHNodeC1Ev() {
+  return new QSSGMeshBVHNode();
+}
+
+//  QSSGMeshBVHNode::QSSGMeshBVHNode(const QSSGMeshBVHNode &other)
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVHNode *ritual_ZN15QSSGMeshBVHNodeC1ERKS_(
+    const QSSGMeshBVHNode *other) {
+  return new QSSGMeshBVHNode(*other);
+}
+
+//  reads the data member Handle QSSGMeshBVHNode::left
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVHNode::Handle *ritual_get_15QSSGMeshBVHNode4left(
+    QSSGMeshBVHNode *self) {
+  return &self->left;
+}
+
+//  writes the data member Handle QSSGMeshBVHNode::left
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGMeshBVHNode4left(
+    QSSGMeshBVHNode *self,
+    const QSSGMeshBVHNode::Handle *value) {
+  self->left = *value;
+}
+
+//  reads the data member Handle QSSGMeshBVHNode::right
+extern "C" Q_DECL_EXPORT
+QSSGMeshBVHNode::Handle *ritual_get_15QSSGMeshBVHNode5right(
+    QSSGMeshBVHNode *self) {
+  return &self->right;
+}
+
+//  writes the data member Handle QSSGMeshBVHNode::right
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGMeshBVHNode5right(
+    QSSGMeshBVHNode *self,
+    const QSSGMeshBVHNode::Handle *value) {
+  self->right = *value;
+}
+
+//  reads the data member QSSGBounds3 QSSGMeshBVHNode::boundingData
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_get_15QSSGMeshBVHNode12boundingData(
+    QSSGMeshBVHNode *self) {
+  return &self->boundingData;
+}
+
+//  writes the data member QSSGBounds3 QSSGMeshBVHNode::boundingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGMeshBVHNode12boundingData(
+    QSSGMeshBVHNode *self,
+    const QSSGBounds3 *value) {
+  self->boundingData = *value;
+}
+
+//  reads the data member int QSSGMeshBVHNode::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSSGMeshBVHNode6offset(QSSGMeshBVHNode *self) {
+  return self->offset;
+}
+
+//  writes the data member int QSSGMeshBVHNode::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGMeshBVHNode6offset(QSSGMeshBVHNode *self, int value) {
+  self->offset = value;
+}
+
+//  reads the data member int QSSGMeshBVHNode::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSSGMeshBVHNode5count(QSSGMeshBVHNode *self) {
+  return self->count;
+}
+
+//  writes the data member int QSSGMeshBVHNode::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGMeshBVHNode5count(QSSGMeshBVHNode *self, int value) {
+  self->count = value;
+}

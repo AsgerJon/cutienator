@@ -66,6 +66,8 @@
     "ritual_list_add_QKeySequence": ["nothing", "address", "address"],
     "ritual_list_size_QKeySequence": ["long long", "address"],
     "ritual_list_at_QKeySequence": ["address", "address", "long long"],
-    "ritual_list_drop_QKeySequence": ["nothing", "address"]
+    "ritual_list_drop_QKeySequence": ["nothing", "address"],
+    "ritual_get_12QKeySequence1d": ["address", "address"],
+    "ritual_set_12QKeySequence1d": ["nothing", "address", "address"]
   }
 }

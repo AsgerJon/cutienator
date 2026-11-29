@@ -10,6 +10,20 @@
     ],
     "ritual_ZN18QMessageLogContext15copyContextFromERKS_": [
       "address", "address", "address"
+    ],
+    "ritual_get_18QMessageLogContext7version": ["int", "address"],
+    "ritual_set_18QMessageLogContext7version": ["nothing", "address", "int"],
+    "ritual_get_18QMessageLogContext4line": ["int", "address"],
+    "ritual_set_18QMessageLogContext4line": ["nothing", "address", "int"],
+    "ritual_get_18QMessageLogContext4file": ["chars", "address"],
+    "ritual_set_18QMessageLogContext4file": ["nothing", "address", "chars"],
+    "ritual_get_18QMessageLogContext8function": ["chars", "address"],
+    "ritual_set_18QMessageLogContext8function": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_18QMessageLogContext8category": ["chars", "address"],
+    "ritual_set_18QMessageLogContext8category": [
+      "nothing", "address", "chars"
     ]
   }
 }

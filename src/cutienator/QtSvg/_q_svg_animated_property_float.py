@@ -15,12 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSvgAbstractAnimatedProperty
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
@@ -36,18 +36,16 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
   -----------
 
   Every function of Qt's QSvgAnimatedPropertyFloat that has a ritual and that
-  Python can call so far, 2 names in all: 'appendValue', 'interpolate'. It
-  can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'setValues', 'appendValue',
+  'values', 'interpolate'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QSvgAnimatedPropertyFloat that Python
+  can read are attributes, 1 in all: 'm_values'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgAnimatedPropertyFloat::~QSvgAnimatedPropertyFloat()': the
     destructor: Python never removes a C++ QSvgAnimatedPropertyFloat.
-  - Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal>
-    &values)': names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'QList<qreal> QSvgAnimatedPropertyFloat::values() const': gives a
-    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -60,9 +58,6 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgAnimatedPropertyFloat.
-  - Each name of Qt's QSvgAnimatedPropertyFloat that has no cute function
-    yet, 'setValues', 'values', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,6 +88,12 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAnimatedPropertyFloat, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_values = Field()
 
   #  Virtual Variables
 
@@ -100,9 +101,83 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_values.GET
+  def _getM_values(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QSvgAnimatedPropertyFloat::m_values'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgAnimatedPropertyFloat. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<qreal> QSvgAnimatedPropertyFloat::m_values
+    address = self.uglySide.call(
+        'ritual_get_25QSvgAnimatedPropertyFloat8m_values',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  def values(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QSvgAnimatedPropertyFloat::values() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvganimatedpropertyfloat.html#values
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QSvgAnimatedPropertyFloat::values() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QSvgAnimatedPropertyFloat6valuesEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_values.SET
+  def _setM_values(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    QSvgAnimatedPropertyFloat::m_values'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_values', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      QSvgAnimatedPropertyFloat::m_values
+    self.uglySide.call(
+        'ritual_set_25QSvgAnimatedPropertyFloat8m_values',
+        self._valueOf(value),
+    )
+
+  @overload(QList[float])
+  def setValues(self, values: QList[float]) -> None:
+    """
+    Calls Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal>
+    &values)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvganimatedpropertyfloat.html#setValues
+
+    Parameters
+    ----------
+
+    values : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSvgAnimatedPropertyFloat::setValues(const QList<qreal> &values)
+    self.uglySide.call(
+        'ritual_ZN25QSvgAnimatedPropertyFloat9setValuesERK5QListIdE',
+        self._valueOf(values),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,25 +276,3 @@ class QSvgAnimatedPropertyFloat(QSvgAbstractAnimatedProperty):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZNK25QSvgAnimatedPropertyFloat11interpolateEjd'
     self.uglySide.call(ritual, index, t)
-
-  @staticmethod
-  def setValues(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal>
-    &values)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSvgAnimatedPropertyFloat.setValues' has no cute function yet. "
-        "Qt's 'void QSvgAnimatedPropertyFloat::setValues(const QList<qreal> "
-        "&values)': names 'QList<qreal>', which has no cute class yet.")
-
-  @staticmethod
-  def values(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QSvgAnimatedPropertyFloat::values() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgAnimatedPropertyFloat.values' has no cute function yet. Qt's "
-        "'QList<qreal> QSvgAnimatedPropertyFloat::values() const': gives a "
-        "type Python has no way to take yet.")

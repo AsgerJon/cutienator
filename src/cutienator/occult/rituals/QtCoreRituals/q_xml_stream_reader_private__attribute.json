@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN23QXmlStreamReaderPrivate9AttributeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate9AttributeC1Ev": ["address"],
+    "ritual_ZN23QXmlStreamReaderPrivate9AttributeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate9Attribute3key": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate9Attribute3key": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate9Attribute5value": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate9Attribute5value": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -532,3 +532,96 @@ void ritual_own_ZN36QWaylandQuickShellSurfaceItemPrivate5lowerEv(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  reads the data member QWaylandQuickShellIntegration *
+//      QWaylandQuickShellSurfaceItemPrivate::m_shellIntegration
+extern "C" Q_DECL_EXPORT
+QWaylandQuickShellIntegration *ritual_get_36QWaylandQuickShellSurfaceItemPrivate18m_shellIntegration(
+    QWaylandQuickShellSurfaceItemPrivate *self) {
+  return self->m_shellIntegration;
+}
+
+//  writes the data member QWaylandQuickShellIntegration *
+//      QWaylandQuickShellSurfaceItemPrivate::m_shellIntegration
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QWaylandQuickShellSurfaceItemPrivate18m_shellIntegration(
+    QWaylandQuickShellSurfaceItemPrivate *self,
+    QWaylandQuickShellIntegration *value) {
+  self->m_shellIntegration = value;
+}
+
+//  reads the data member QQuickItem *
+//      QWaylandQuickShellSurfaceItemPrivate::m_moveItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_36QWaylandQuickShellSurfaceItemPrivate10m_moveItem(
+    QWaylandQuickShellSurfaceItemPrivate *self) {
+  return self->m_moveItem;
+}
+
+//  writes the data member QQuickItem *
+//      QWaylandQuickShellSurfaceItemPrivate::m_moveItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QWaylandQuickShellSurfaceItemPrivate10m_moveItem(
+    QWaylandQuickShellSurfaceItemPrivate *self,
+    QQuickItem *value) {
+  self->m_moveItem = value;
+}
+
+//  reads the data member bool
+//      QWaylandQuickShellSurfaceItemPrivate::m_autoCreatePopupItems
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QWaylandQuickShellSurfaceItemPrivate22m_autoCreatePopupItems(
+    QWaylandQuickShellSurfaceItemPrivate *self) {
+  return self->m_autoCreatePopupItems;
+}
+
+//  writes the data member bool
+//      QWaylandQuickShellSurfaceItemPrivate::m_autoCreatePopupItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QWaylandQuickShellSurfaceItemPrivate22m_autoCreatePopupItems(
+    QWaylandQuickShellSurfaceItemPrivate *self,
+    bool value) {
+  self->m_autoCreatePopupItems = value;
+}
+
+//  reads the data member bool
+//      QWaylandQuickShellSurfaceItemPrivate::staysOnTop
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QWaylandQuickShellSurfaceItemPrivate10staysOnTop(
+    QWaylandQuickShellSurfaceItemPrivate *self) {
+  return self->staysOnTop;
+}
+
+//  writes the data member bool
+//      QWaylandQuickShellSurfaceItemPrivate::staysOnTop
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QWaylandQuickShellSurfaceItemPrivate10staysOnTop(
+    QWaylandQuickShellSurfaceItemPrivate *self,
+    bool value) {
+  self->staysOnTop = value;
+}
+
+//  reads the data member bool
+//      QWaylandQuickShellSurfaceItemPrivate::staysOnBottom
+extern "C" Q_DECL_EXPORT
+bool ritual_get_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom(
+    QWaylandQuickShellSurfaceItemPrivate *self) {
+  return self->staysOnBottom;
+}
+
+//  writes the data member bool
+//      QWaylandQuickShellSurfaceItemPrivate::staysOnBottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom(
+    QWaylandQuickShellSurfaceItemPrivate *self,
+    bool value) {
+  self->staysOnBottom = value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

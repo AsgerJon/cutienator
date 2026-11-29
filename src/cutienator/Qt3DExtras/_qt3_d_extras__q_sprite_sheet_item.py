@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
@@ -440,3 +441,17 @@ class QSpriteSheetItem(Qt3DCore.QNode):
         'ritual_ZN10Qt3DExtras16QSpriteSheetItem6d_funcEv',
     )
     return Qt3DExtras.QSpriteSheetItemPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DExtras::QSpriteSheetItem *>': the list of
+#  Qt3DExtras::QSpriteSheetItem, which 'QList[QSpriteSheetItem]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DExtras::QSpriteSheetItem.
+QList.createKind(
+    QSpriteSheetItem, 'address',
+    make='ritual_list_make_Qt3DExtras__QSpriteSheetItem_ptr',
+    add='ritual_list_add_Qt3DExtras__QSpriteSheetItem_ptr',
+    size='ritual_list_size_Qt3DExtras__QSpriteSheetItem_ptr',
+    at='ritual_list_at_Qt3DExtras__QSpriteSheetItem_ptr',
+    drop='ritual_list_drop_Qt3DExtras__QSpriteSheetItem_ptr',
+)

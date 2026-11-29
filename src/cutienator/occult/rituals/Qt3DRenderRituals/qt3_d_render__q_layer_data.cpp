@@ -12,3 +12,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10Qt3DRender10QLayerDataD1Ev(Qt3DRender::QLayerData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QLayerData::QLayerData()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLayerData *ritual_ZN10Qt3DRender10QLayerDataC1Ev() {
+  return new Qt3DRender::QLayerData();
+}
+
+//  Qt3DRender::QLayerData::QLayerData(const Qt3DRender::QLayerData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLayerData *ritual_ZN10Qt3DRender10QLayerDataC1ERKS0_(
+    const Qt3DRender::QLayerData *other) {
+  return new Qt3DRender::QLayerData(*other);
+}
+
+//  reads the data member bool Qt3DRender::QLayerData::m_recursive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender10QLayerData11m_recursive(
+    Qt3DRender::QLayerData *self) {
+  return self->m_recursive;
+}
+
+//  writes the data member bool Qt3DRender::QLayerData::m_recursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender10QLayerData11m_recursive(
+    Qt3DRender::QLayerData *self,
+    bool value) {
+  self->m_recursive = value;
+}

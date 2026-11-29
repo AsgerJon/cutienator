@@ -33,6 +33,26 @@
     "ritual_own_ZN13QQuick3DJoint17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],
-    "ritual_own_ZN13QQuick3DJoint12markAllDirtyEv": ["nothing", "address"]
+    "ritual_own_ZN13QQuick3DJoint12markAllDirtyEv": ["nothing", "address"],
+    "ritual_get_13QQuick3DJoint12m_indexDirty": ["bool", "address"],
+    "ritual_set_13QQuick3DJoint12m_indexDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DJoint19m_skeletonRootDirty": ["bool", "address"],
+    "ritual_set_13QQuick3DJoint19m_skeletonRootDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DJoint7m_index": ["int", "address"],
+    "ritual_set_13QQuick3DJoint7m_index": ["nothing", "address", "int"],
+    "ritual_get_13QQuick3DJoint14m_skeletonRoot": ["address", "address"],
+    "ritual_set_13QQuick3DJoint14m_skeletonRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DJoint20m_skeletonConnection": [
+      "address", "address"
+    ],
+    "ritual_set_13QQuick3DJoint20m_skeletonConnection": [
+      "nothing", "address", "address"
+    ]
   }
 }

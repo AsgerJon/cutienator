@@ -16,6 +16,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -41,7 +42,7 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
   Every function of Qt's qdesigner_internal::DesignerMetaEnum that has a
   ritual and that Python can call so far, 3 names in all:
   'messageToStringFailed', 'messageParseFailed', 'parseEnum'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +54,7 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 the compiler refuses its ritual as it
+  1 of the 8 functions Qt declares: 1 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -207,6 +208,18 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DesignerMetaEnum:
+    """
+    Gives a new qdesigner_internal::DesignerMetaEnum made by Qt's copy
+    constructor: a C++ qdesigner_internal::DesignerMetaEnum of its own, which
+    Python owns, holding what this one holds.
+    """
+    return DesignerMetaEnum(self)
+
+  def __deepcopy__(self, memo: dict) -> DesignerMetaEnum:
+    """As '__copy__': C++ copies a qdesigner_internal::DesignerMetaEnum whole."""
+    return DesignerMetaEnum(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +267,31 @@ class DesignerMetaEnum(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::DesignerMetaEnum::DesignerMetaEnum()
     self._noteCreation(DesignerMetaEnum, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal16DesignerMetaEnumC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DesignerMetaEnum) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::DesignerMetaEnum::DesignerMetaEnum(const
+    qdesigner_internal::DesignerMetaEnum &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-designermetaenum.html
+
+    Parameters
+    ----------
+
+    other : DesignerMetaEnum
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::DesignerMetaEnum, which stays Python's own.
+    """
+    #  qdesigner_internal::DesignerMetaEnum::DesignerMetaEnum(const
+    #      qdesigner_internal::DesignerMetaEnum &other)
+    self._noteCreation(DesignerMetaEnum, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal16DesignerMetaEnumC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

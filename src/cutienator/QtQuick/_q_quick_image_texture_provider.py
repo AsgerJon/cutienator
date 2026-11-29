@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickImageTextureProvider(QSGTextureProvider):
   Every function of Qt's QQuickImageTextureProvider that has a ritual and
   that Python can call so far, 4 names in all: 'metaObject', 'tr',
   'updateTexture', 'texture'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickImageTextureProvider that Python
+  can read are attributes, 3 in all: 'm_texture', 'm_smooth', 'm_mipmap'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +153,54 @@ class QQuickImageTextureProvider(QSGTextureProvider):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImageTextureProvider, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_smooth = Field()
+  m_mipmap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QSGTexture *
+    QQuickImageTextureProvider::m_texture'.
+    """
+    #  reads the data member QSGTexture *
+    #      QQuickImageTextureProvider::m_texture
+    address = self.uglySide.call(
+        'ritual_get_26QQuickImageTextureProvider9m_texture',
+    )
+    from . import QSGTexture
+    return QSGTexture._cuteAt(address)
+
+  @m_smooth.GET
+  def _getM_smooth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageTextureProvider::m_smooth'.
+    """
+    #  reads the data member bool QQuickImageTextureProvider::m_smooth
+    return self.uglySide.call(
+        'ritual_get_26QQuickImageTextureProvider8m_smooth',
+    )
+
+  @m_mipmap.GET
+  def _getM_mipmap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageTextureProvider::m_mipmap'.
+    """
+    #  reads the data member bool QQuickImageTextureProvider::m_mipmap
+    return self.uglySide.call(
+        'ritual_get_26QQuickImageTextureProvider8m_mipmap',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -203,6 +249,49 @@ class QQuickImageTextureProvider(QSGTextureProvider):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGTexture) -> None:
+    """
+    Writes Qt's data member 'QSGTexture *
+    QQuickImageTextureProvider::m_texture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGTexture
+    if not isinstance(value, (QSGTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGTexture, NoneType)
+    #  writes the data member QSGTexture *
+    #      QQuickImageTextureProvider::m_texture
+    self.uglySide.call(
+        'ritual_set_26QQuickImageTextureProvider9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_smooth.SET
+  def _setM_smooth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageTextureProvider::m_smooth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_smooth', value, bool)
+    #  writes the data member bool QQuickImageTextureProvider::m_smooth
+    self.uglySide.call(
+        'ritual_set_26QQuickImageTextureProvider8m_smooth', value,
+    )
+
+  @m_mipmap.SET
+  def _setM_mipmap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageTextureProvider::m_mipmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mipmap', value, bool)
+    #  writes the data member bool QQuickImageTextureProvider::m_mipmap
+    self.uglySide.call(
+        'ritual_set_26QQuickImageTextureProvider8m_mipmap', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

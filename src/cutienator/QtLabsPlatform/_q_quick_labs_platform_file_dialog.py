@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -64,6 +66,9 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   'rejectLabelChanged', 'useNativeDialog', 'onCreate', 'onShow', 'onHide',
   'accept', 'addDefaultSuffix', 'addDefaultSuffixes'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickLabsPlatformFileDialog that Python can read
+  are attributes, 4 in all: 'm_fileMode', 'm_files', 'm_firstShow',
+  'm_selectedNameFilter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,12 +169,76 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformFileDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fileMode = Field()
+  m_files = Field()
+  m_firstShow = Field()
+  m_selectedNameFilter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileMode.GET
+  def _getM_fileMode(self) -> FileMode:
+    """
+    Reads Qt's data member 'QQuickLabsPlatformFileDialog::FileMode
+    QQuickLabsPlatformFileDialog::m_fileMode'.
+    """
+    #  reads the data member FileMode
+    #      QQuickLabsPlatformFileDialog::m_fileMode
+    return QQuickLabsPlatformFileDialog.FileMode(self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFileDialog10m_fileMode',
+    ))
+
+  @m_files.GET
+  def _getM_files(self) -> QList[QUrl]:
+    """
+    Reads Qt's data member 'QList<QUrl>
+    QQuickLabsPlatformFileDialog::m_files' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickLabsPlatformFileDialog. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QUrl>
+    #      QQuickLabsPlatformFileDialog::m_files
+    address = self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFileDialog7m_files',
+    )
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteInside(address, self)
+
+  @m_firstShow.GET
+  def _getM_firstShow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformFileDialog::m_firstShow'.
+    """
+    #  reads the data member bool QQuickLabsPlatformFileDialog::m_firstShow
+    return self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFileDialog11m_firstShow',
+    )
+
+  @m_selectedNameFilter.GET
+  def _getM_selectedNameFilter(
+      self,
+  ) -> Optional[QQuickLabsPlatformFileNameFilter]:
+    """
+    Reads Qt's data member 'QQuickLabsPlatformFileNameFilter *
+    QQuickLabsPlatformFileDialog::m_selectedNameFilter'.
+    """
+    #  reads the data member QQuickLabsPlatformFileNameFilter *
+    #      QQuickLabsPlatformFileDialog::m_selectedNameFilter
+    address = self.uglySide.call(
+        'ritual_get_28QQuickLabsPlatformFileDialog20m_selectedNameFilter',
+    )
+    from . import QQuickLabsPlatformFileNameFilter
+    return QQuickLabsPlatformFileNameFilter._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -488,6 +557,75 @@ class QQuickLabsPlatformFileDialog(QQuickLabsPlatformDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileMode.SET
+  def _setM_fileMode(self, value: FileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickLabsPlatformFileDialog::FileMode
+    QQuickLabsPlatformFileDialog::m_fileMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickLabsPlatformFileDialog.FileMode):
+      raise TypeException(
+          'm_fileMode', value, QQuickLabsPlatformFileDialog.FileMode)
+    #  writes the data member FileMode
+    #      QQuickLabsPlatformFileDialog::m_fileMode
+    self.uglySide.call(
+        'ritual_set_28QQuickLabsPlatformFileDialog10m_fileMode', value.value,
+    )
+
+  @m_files.SET
+  def _setM_files(self, value: QList[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrl>
+    QQuickLabsPlatformFileDialog::m_files'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrl](value)
+    if not isinstance(value, QList[QUrl]):
+      raise TypeException('m_files', value, QList[QUrl])
+    #  writes the data member QList<QUrl>
+    #      QQuickLabsPlatformFileDialog::m_files
+    self.uglySide.call(
+        'ritual_set_28QQuickLabsPlatformFileDialog7m_files',
+        self._valueOf(value),
+    )
+
+  @m_firstShow.SET
+  def _setM_firstShow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLabsPlatformFileDialog::m_firstShow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_firstShow', value, bool)
+    #  writes the data member bool QQuickLabsPlatformFileDialog::m_firstShow
+    self.uglySide.call(
+        'ritual_set_28QQuickLabsPlatformFileDialog11m_firstShow', value,
+    )
+
+  @m_selectedNameFilter.SET
+  def _setM_selectedNameFilter(
+      self,
+      value: QQuickLabsPlatformFileNameFilter,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickLabsPlatformFileNameFilter *
+    QQuickLabsPlatformFileDialog::m_selectedNameFilter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickLabsPlatformFileNameFilter
+    if not isinstance(value, (QQuickLabsPlatformFileNameFilter, NoneType)):
+      raise TypeException(
+          'm_selectedNameFilter', value, QQuickLabsPlatformFileNameFilter, NoneType)
+    #  writes the data member QQuickLabsPlatformFileNameFilter *
+    #      QQuickLabsPlatformFileDialog::m_selectedNameFilter
+    self.uglySide.call(
+        'ritual_set_28QQuickLabsPlatformFileDialog20m_selectedNameFilter',
+        self._addressOf(value),
+    )
 
   @overload(QUrl)
   def setCurrentFile(self, file: QUrl) -> None:

@@ -89,13 +89,19 @@ class QSslSocket(QTcpSocket):
   - Qt's 'QSslSocket::~QSslSocket()': the destructor: Python never removes a
     C++ QSslSocket.
   - Qt's 'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
+    which no class declares, so no class has the rituals of its list.
   - Qt's 'QList<QSsl::ImplementedClass> QSslSocket::implementedClasses(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum
+    'QSsl::ImplementedClass', which no class declares, so no class has the
+    rituals of its list.
   - Qt's 'QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const
-    QString &backendName)': gives a type Python has no way to take yet.
-  - Qt's 'qint64 QSslSocket::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+    QString &backendName)': gives a list of the enum
+    'QSsl::SupportedFeature', which no class declares, so no class has the
+    rituals of its list.
+  - Qt's 'qint64 QSslSocket::readData(char *data, qint64 maxlen)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'const QSslSocketPrivate *QSslSocket::d_func() const': takes in
     Python what 'QSslSocketPrivate *QSslSocket::d_func()' takes.
 
@@ -1819,9 +1825,8 @@ class QSslSocket(QTcpSocket):
       ritual = 'ritual_own_ZN10QSslSocket8skipDataEx'
     return self.uglySide.call(ritual, maxSize)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QSslSocket::writeData(const char *data, qint64 len)'.
 
@@ -1830,15 +1835,13 @@ class QSslSocket(QTcpSocket):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QSslSocket::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN10QSslSocket9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN10QSslSocket9writeDataEPKcx', data, len(data),
     )
 
   def d_func(self) -> Optional[QSslSocketPrivate]:
@@ -1863,34 +1866,42 @@ class QSslSocket(QTcpSocket):
   def implementedClasses(*__, **_) -> Never:
     """
     Qt's 'QList<QSsl::ImplementedClass> QSslSocket::implementedClasses(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum
+    'QSsl::ImplementedClass', which no class declares, so no class has the
+    rituals of its list.
     """
     raise NotImplementedError(
         "'QSslSocket.implementedClasses' has no cute function yet. Qt's "
         "'QList<QSsl::ImplementedClass> "
         "QSslSocket::implementedClasses(const QString &backendName)': gives "
-        "a type Python has no way to take yet.")
+        "a list of the enum 'QSsl::ImplementedClass', which no class "
+        "declares, so no class has the rituals of its list.")
 
   @staticmethod
   def supportedFeatures(*__, **_) -> Never:
     """
     Qt's 'QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum
+    'QSsl::SupportedFeature', which no class declares, so no class has the
+    rituals of its list.
     """
     raise NotImplementedError(
         "'QSslSocket.supportedFeatures' has no cute function yet. Qt's "
         "'QList<QSsl::SupportedFeature> QSslSocket::supportedFeatures(const "
-        "QString &backendName)': gives a type Python has no way to take yet."
-    )
+        "QString &backendName)': gives a list of the enum "
+        "'QSsl::SupportedFeature', which no class declares, so no class has "
+        "the rituals of its list.")
 
   @staticmethod
   def supportedProtocols(*__, **_) -> Never:
     """
     Qt's 'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const
-    QString &backendName)': gives a type Python has no way to take yet.
+    QString &backendName)': gives a list of the enum 'QSsl::SslProtocol',
+    which no class declares, so no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QSslSocket.supportedProtocols' has no cute function yet. Qt's "
         "'QList<QSsl::SslProtocol> QSslSocket::supportedProtocols(const "
-        "QString &backendName)': gives a type Python has no way to take yet."
-    )
+        "QString &backendName)': gives a list of the enum "
+        "'QSsl::SslProtocol', which no class declares, so no class has the "
+        "rituals of its list.")

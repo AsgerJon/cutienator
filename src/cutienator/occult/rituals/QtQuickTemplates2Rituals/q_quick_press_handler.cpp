@@ -187,3 +187,103 @@ bool ritual_ZN18QQuickPressHandler17isSignalConnectedEP10QQuickItemPKcRi(
       signalName,
       *signalIndex);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  QQuickPressHandler::QQuickPressHandler()
+extern "C" Q_DECL_EXPORT
+QQuickPressHandler *ritual_ZN18QQuickPressHandlerC1Ev() {
+  return new QQuickPressHandler();
+}
+
+//  reads the data member QQuickItem * QQuickPressHandler::control
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_18QQuickPressHandler7control(
+    QQuickPressHandler *self) {
+  return self->control;
+}
+
+//  writes the data member QQuickItem * QQuickPressHandler::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPressHandler7control(
+    QQuickPressHandler *self,
+    QQuickItem *value) {
+  self->control = value;
+}
+
+//  reads the data member QPointF QQuickPressHandler::pressPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QQuickPressHandler8pressPos(QQuickPressHandler *self) {
+  return &self->pressPos;
+}
+
+//  writes the data member QPointF QQuickPressHandler::pressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPressHandler8pressPos(
+    QQuickPressHandler *self,
+    const QPointF *value) {
+  self->pressPos = *value;
+}
+
+//  reads the data member bool QQuickPressHandler::longPress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickPressHandler9longPress(QQuickPressHandler *self) {
+  return self->longPress;
+}
+
+//  writes the data member bool QQuickPressHandler::longPress
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPressHandler9longPress(
+    QQuickPressHandler *self,
+    bool value) {
+  self->longPress = value;
+}
+
+//  reads the data member int QQuickPressHandler::pressAndHoldSignalIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickPressHandler23pressAndHoldSignalIndex(
+    QQuickPressHandler *self) {
+  return self->pressAndHoldSignalIndex;
+}
+
+//  writes the data member int QQuickPressHandler::pressAndHoldSignalIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPressHandler23pressAndHoldSignalIndex(
+    QQuickPressHandler *self,
+    int value) {
+  self->pressAndHoldSignalIndex = value;
+}
+
+//  reads the data member int QQuickPressHandler::pressedSignalIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickPressHandler18pressedSignalIndex(
+    QQuickPressHandler *self) {
+  return self->pressedSignalIndex;
+}
+
+//  writes the data member int QQuickPressHandler::pressedSignalIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPressHandler18pressedSignalIndex(
+    QQuickPressHandler *self,
+    int value) {
+  self->pressedSignalIndex = value;
+}
+
+//  reads the data member int QQuickPressHandler::releasedSignalIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickPressHandler19releasedSignalIndex(
+    QQuickPressHandler *self) {
+  return self->releasedSignalIndex;
+}
+
+//  writes the data member int QQuickPressHandler::releasedSignalIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPressHandler19releasedSignalIndex(
+    QQuickPressHandler *self,
+    int value) {
+  self->releasedSignalIndex = value;
+}

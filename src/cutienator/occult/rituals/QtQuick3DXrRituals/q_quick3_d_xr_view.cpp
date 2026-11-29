@@ -716,3 +716,81 @@ bool ritual_take_QQuick3DXrView(
     void *call) {
   return static_cast<CuteQQuick3DXrView *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxritem_p.h>
+
+//  reads the data member bool QQuick3DXrView::m_quitOnSessionEnd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DXrView18m_quitOnSessionEnd(QQuick3DXrView *self) {
+  return self->m_quitOnSessionEnd;
+}
+
+//  writes the data member bool QQuick3DXrView::m_quitOnSessionEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DXrView18m_quitOnSessionEnd(
+    QQuick3DXrView *self,
+    bool value) {
+  self->m_quitOnSessionEnd = value;
+}
+
+//  reads the data member bool QQuick3DXrView::m_inDestructor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DXrView14m_inDestructor(QQuick3DXrView *self) {
+  return self->m_inDestructor;
+}
+
+//  writes the data member bool QQuick3DXrView::m_inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DXrView14m_inDestructor(
+    QQuick3DXrView *self,
+    bool value) {
+  self->m_inDestructor = value;
+}
+
+//  reads the data member bool QQuick3DXrView::m_isInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DXrView15m_isInitialized(QQuick3DXrView *self) {
+  return self->m_isInitialized;
+}
+
+//  writes the data member bool QQuick3DXrView::m_isInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DXrView15m_isInitialized(
+    QQuick3DXrView *self,
+    bool value) {
+  self->m_isInitialized = value;
+}
+
+//  reads the data member QList<QQuick3DXrItem *> QQuick3DXrView::m_xrItems
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DXrItem *> *ritual_get_14QQuick3DXrView9m_xrItems(
+    QQuick3DXrView *self) {
+  return &self->m_xrItems;
+}
+
+//  writes the data member QList<QQuick3DXrItem *> QQuick3DXrView::m_xrItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DXrView9m_xrItems(
+    QQuick3DXrView *self,
+    const QList<QQuick3DXrItem *> *value) {
+  self->m_xrItems = *value;
+}
+
+//  reads the data member QQuick3DXrOrigin * QQuick3DXrView::m_xrOrigin
+extern "C" Q_DECL_EXPORT
+QQuick3DXrOrigin *ritual_get_14QQuick3DXrView10m_xrOrigin(
+    QQuick3DXrView *self) {
+  return self->m_xrOrigin;
+}
+
+//  writes the data member QQuick3DXrOrigin * QQuick3DXrView::m_xrOrigin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DXrView10m_xrOrigin(
+    QQuick3DXrView *self,
+    QQuick3DXrOrigin *value) {
+  self->m_xrOrigin = value;
+}

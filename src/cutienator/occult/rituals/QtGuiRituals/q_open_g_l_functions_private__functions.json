@@ -6,6 +6,871 @@
   "sigils": {
     "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1Ev": ["address"],
+    "ritual_ZN23QOpenGLFunctionsPrivate9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11BindTexture": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11BindTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9BlendFunc": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9BlendFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions5Clear": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions5Clear": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10ClearColor": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10ClearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11ClearDepthf": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11ClearDepthf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12ClearStencil": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12ClearStencil": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9ColorMask": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9ColorMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14CopyTexImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14CopyTexImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17CopyTexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17CopyTexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions8CullFace": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions8CullFace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14DeleteTextures": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14DeleteTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9DepthFunc": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9DepthFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9DepthMask": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9DepthMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11DepthRangef": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11DepthRangef": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions7Disable": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions7Disable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10DrawArrays": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10DrawArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12DrawElements": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12DrawElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions6Enable": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions6Enable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions6Finish": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions6Finish": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions5Flush": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions5Flush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9FrontFace": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9FrontFace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11GenTextures": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11GenTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11GetBooleanv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11GetBooleanv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions8GetError": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions8GetError": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9GetFloatv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9GetFloatv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11GetIntegerv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11GetIntegerv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9GetString": [
+      "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17GetTexParameterfv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17GetTexParameterfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17GetTexParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17GetTexParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions4Hint": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions4Hint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9IsEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9IsEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9IsTexture": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9IsTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9LineWidth": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9LineWidth": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11PixelStorei": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11PixelStorei": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13PolygonOffset": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13PolygonOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10ReadPixels": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10ReadPixels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions7Scissor": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions7Scissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11StencilFunc": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11StencilFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11StencilMask": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11StencilMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9StencilOp": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9StencilOp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10TexImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10TexImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13TexParameterf": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13TexParameterf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14TexParameterfv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14TexParameterfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13TexParameteri": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13TexParameteri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14TexParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14TexParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13TexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13TexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions8Viewport": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions8Viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13ActiveTexture": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13ActiveTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12AttachShader": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12AttachShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions18BindAttribLocation": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions18BindAttribLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10BindBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10BindBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15BindFramebuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15BindFramebuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16BindRenderbuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16BindRenderbuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10BlendColor": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10BlendColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13BlendEquation": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13BlendEquation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions21BlendEquationSeparate": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions21BlendEquationSeparate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17BlendFuncSeparate": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17BlendFuncSeparate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10BufferData": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10BufferData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13BufferSubData": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13BufferSubData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions22CheckFramebufferStatus": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions22CheckFramebufferStatus": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13CompileShader": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13CompileShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions20CompressedTexImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions20CompressedTexImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions23CompressedTexSubImage2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions23CompressedTexSubImage2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13CreateProgram": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13CreateProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12CreateShader": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12CreateShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13DeleteBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13DeleteBuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions18DeleteFramebuffers": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions18DeleteFramebuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13DeleteProgram": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13DeleteProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions19DeleteRenderbuffers": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions19DeleteRenderbuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12DeleteShader": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12DeleteShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12DetachShader": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12DetachShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions24DisableVertexAttribArray": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions24DisableVertexAttribArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions23EnableVertexAttribArray": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions23EnableVertexAttribArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions23FramebufferRenderbuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions23FramebufferRenderbuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions20FramebufferTexture2D": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions20FramebufferTexture2D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10GenBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10GenBuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14GenerateMipmap": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14GenerateMipmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15GenFramebuffers": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15GenFramebuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16GenRenderbuffers": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16GenRenderbuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15GetActiveAttrib": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15GetActiveAttrib": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16GetActiveUniform": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16GetActiveUniform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions18GetAttachedShaders": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions18GetAttachedShaders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17GetAttribLocation": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17GetAttribLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions20GetBufferParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions20GetBufferParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions35GetFramebufferAttachmentParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions35GetFramebufferAttachmentParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12GetProgramiv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12GetProgramiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17GetProgramInfoLog": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17GetProgramInfoLog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions26GetRenderbufferParameteriv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions26GetRenderbufferParameteriv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11GetShaderiv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11GetShaderiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16GetShaderInfoLog": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16GetShaderInfoLog": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions24GetShaderPrecisionFormat": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions24GetShaderPrecisionFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15GetShaderSource": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15GetShaderSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12GetUniformfv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12GetUniformfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12GetUniformiv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12GetUniformiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions18GetUniformLocation": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions18GetUniformLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17GetVertexAttribfv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17GetVertexAttribfv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17GetVertexAttribiv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17GetVertexAttribiv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions23GetVertexAttribPointerv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions23GetVertexAttribPointerv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions8IsBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions8IsBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions13IsFramebuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions13IsFramebuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9IsProgram": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9IsProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14IsRenderbuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14IsRenderbuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions8IsShader": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions8IsShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions11LinkProgram": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions11LinkProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions21ReleaseShaderCompiler": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions21ReleaseShaderCompiler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions19RenderbufferStorage": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions19RenderbufferStorage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14SampleCoverage": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14SampleCoverage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12ShaderBinary": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12ShaderBinary": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions12ShaderSource": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions12ShaderSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions19StencilFuncSeparate": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions19StencilFuncSeparate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions19StencilMaskSeparate": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions19StencilMaskSeparate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions17StencilOpSeparate": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions17StencilOpSeparate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform1f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform1f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform1fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform1fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform1i": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform1i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform1iv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform1iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform2f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform2f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform2fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform2i": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform2i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform2iv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform2iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform3f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform3f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform3fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform3i": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform3i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform3iv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform3iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform4f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform4f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform4fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions9Uniform4i": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions9Uniform4i": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10Uniform4iv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10Uniform4iv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16UniformMatrix2fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16UniformMatrix2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16UniformMatrix3fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16UniformMatrix3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions16UniformMatrix4fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions16UniformMatrix4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10UseProgram": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10UseProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15ValidateProgram": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15ValidateProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14VertexAttrib1f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14VertexAttrib1f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15VertexAttrib1fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15VertexAttrib1fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14VertexAttrib2f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14VertexAttrib2f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15VertexAttrib2fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15VertexAttrib2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14VertexAttrib3f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14VertexAttrib3f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15VertexAttrib3fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15VertexAttrib3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions14VertexAttrib4f": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions14VertexAttrib4f": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions15VertexAttrib4fv": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions15VertexAttrib4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions19VertexAttribPointer": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions19VertexAttribPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10ClearDepth": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10ClearDepth": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOpenGLFunctionsPrivate9Functions10DepthRange": [
+      "address", "address"
+    ],
+    "ritual_set_23QOpenGLFunctionsPrivate9Functions10DepthRange": [
+      "nothing", "address", "address"
     ]
   }
 }

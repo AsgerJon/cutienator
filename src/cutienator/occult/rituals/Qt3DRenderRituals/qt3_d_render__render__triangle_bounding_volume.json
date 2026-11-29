@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render22TriangleBoundingVolumeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22TriangleBoundingVolume4m_id": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22TriangleBoundingVolume4m_id": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_a": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_a": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_b": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_b": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render22TriangleBoundingVolume3m_c": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render22TriangleBoundingVolume3m_c": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -794,3 +794,39 @@ bool ritual_ZN32QSGSoftwareRenderableNodeUpdater20updateRenderableNodeI12QSGGlyp
   return self->updateRenderableNode<QSGGlyphNode>(
       static_cast<QSGSoftwareRenderableNode::NodeType>(type), node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGAbstractSoftwareRenderer *
+//      QSGSoftwareRenderableNodeUpdater::m_renderer
+extern "C" Q_DECL_EXPORT
+QSGAbstractSoftwareRenderer *ritual_get_32QSGSoftwareRenderableNodeUpdater10m_renderer(
+    QSGSoftwareRenderableNodeUpdater *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QSGAbstractSoftwareRenderer *
+//      QSGSoftwareRenderableNodeUpdater::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSGSoftwareRenderableNodeUpdater10m_renderer(
+    QSGSoftwareRenderableNodeUpdater *self,
+    QSGAbstractSoftwareRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member bool QSGSoftwareRenderableNodeUpdater::m_hasClip
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QSGSoftwareRenderableNodeUpdater9m_hasClip(
+    QSGSoftwareRenderableNodeUpdater *self) {
+  return self->m_hasClip;
+}
+
+//  writes the data member bool QSGSoftwareRenderableNodeUpdater::m_hasClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSGSoftwareRenderableNodeUpdater9m_hasClip(
+    QSGSoftwareRenderableNodeUpdater *self,
+    bool value) {
+  self->m_hasClip = value;
+}

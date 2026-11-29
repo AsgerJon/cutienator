@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QAbstractAnimationPrivate
+from . import QAbstractAnimationPrivate, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +52,9 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   Python can call so far, 6 names in all: 'q_func', 'animationInsertedAt',
   'animationRemoved', 'clear', 'disconnectUncontrolledAnimation',
   'connectUncontrolledAnimation'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QAnimationGroupPrivate that Python can read are attributes, 1 in all:
+  'animations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,6 +125,12 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAnimationGroupPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  animations = Field()
 
   #  Virtual Variables
 
@@ -128,9 +138,44 @@ class QAnimationGroupPrivate(QAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @animations.GET
+  def _getAnimations(self) -> QList[QAbstractAnimation]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationGroupPrivate::animations' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QAnimationGroupPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimation *>
+    #      QAnimationGroupPrivate::animations
+    address = self.uglySide.call(
+        'ritual_get_22QAnimationGroupPrivate10animations',
+    )
+    from . import QAbstractAnimation
+    return QList[QAbstractAnimation]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animations.SET
+  def _setAnimations(self, value: QList[QAbstractAnimation]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationGroupPrivate::animations'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstractAnimation
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimation](value)
+    if not isinstance(value, QList[QAbstractAnimation]):
+      raise TypeException('animations', value, QList[QAbstractAnimation])
+    #  writes the data member QList<QAbstractAnimation *>
+    #      QAnimationGroupPrivate::animations
+    self.uglySide.call(
+        'ritual_set_22QAnimationGroupPrivate10animations',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1960,3 +1960,1114 @@ void ritual_own_ZN30QQuick3DSpecularGlossyMaterial10itemChangeEN14QQuick3DObject
       a0,
       *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Lighting QQuick3DSpecularGlossyMaterial::m_lighting
+extern "C" Q_DECL_EXPORT
+QQuick3DSpecularGlossyMaterial::Lighting ritual_get_30QQuick3DSpecularGlossyMaterial10m_lighting(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_lighting;
+}
+
+//  writes the data member Lighting
+//      QQuick3DSpecularGlossyMaterial::m_lighting
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial10m_lighting(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DSpecularGlossyMaterial::Lighting value) {
+  self->m_lighting = value;
+}
+
+//  reads the data member BlendMode
+//      QQuick3DSpecularGlossyMaterial::m_blendMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSpecularGlossyMaterial::BlendMode ritual_get_30QQuick3DSpecularGlossyMaterial11m_blendMode(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_blendMode;
+}
+
+//  writes the data member BlendMode
+//      QQuick3DSpecularGlossyMaterial::m_blendMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_blendMode(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DSpecularGlossyMaterial::BlendMode value) {
+  self->m_blendMode = value;
+}
+
+//  reads the data member AlphaMode
+//      QQuick3DSpecularGlossyMaterial::m_alphaMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSpecularGlossyMaterial::AlphaMode ritual_get_30QQuick3DSpecularGlossyMaterial11m_alphaMode(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_alphaMode;
+}
+
+//  writes the data member AlphaMode
+//      QQuick3DSpecularGlossyMaterial::m_alphaMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_alphaMode(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DSpecularGlossyMaterial::AlphaMode value) {
+  self->m_alphaMode = value;
+}
+
+//  reads the data member QColor QQuick3DSpecularGlossyMaterial::m_albedo
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_30QQuick3DSpecularGlossyMaterial8m_albedo(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return &self->m_albedo;
+}
+
+//  writes the data member QColor QQuick3DSpecularGlossyMaterial::m_albedo
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial8m_albedo(
+    QQuick3DSpecularGlossyMaterial *self,
+    const QColor *value) {
+  self->m_albedo = *value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_albedoMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial11m_albedoMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_albedoMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_albedoMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_albedoMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_albedoMap = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_albedoSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial28m_albedoSingleChannelEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_albedoSingleChannelEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_albedoSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial28m_albedoSingleChannelEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_albedoSingleChannelEnabled = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_albedoChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial15m_albedoChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_albedoChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_albedoChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial15m_albedoChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_albedoChannel = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_specularSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial30m_specularSingleChannelEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_specularSingleChannelEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_specularSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial30m_specularSingleChannelEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_specularSingleChannelEnabled = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_specularChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial17m_specularChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_specularChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_specularChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_specularChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_specularChannel = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_emissiveSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial30m_emissiveSingleChannelEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_emissiveSingleChannelEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_emissiveSingleChannelEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial30m_emissiveSingleChannelEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_emissiveSingleChannelEnabled = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_emissiveChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial17m_emissiveChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_emissiveChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_emissiveChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_emissiveChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_emissiveChannel = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DSpecularGlossyMaterial::m_emissiveFactor
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_30QQuick3DSpecularGlossyMaterial16m_emissiveFactor(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return &self->m_emissiveFactor;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DSpecularGlossyMaterial::m_emissiveFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial16m_emissiveFactor(
+    QQuick3DSpecularGlossyMaterial *self,
+    const QVector3D *value) {
+  self->m_emissiveFactor = *value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_emissiveMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial13m_emissiveMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_emissiveMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_emissiveMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial13m_emissiveMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_emissiveMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_glossinessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial15m_glossinessMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_glossinessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_glossinessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial15m_glossinessMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_glossinessMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_opacityMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial12m_opacityMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_opacityMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_opacityMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial12m_opacityMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_opacityMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_normalMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial11m_normalMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_normalMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_normalMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_normalMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_normalMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_specularMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial13m_specularMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_specularMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_specularMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial13m_specularMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_specularMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_occlusionMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial14m_occlusionMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_occlusionMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_occlusionMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial14m_occlusionMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_occlusionMap = value;
+}
+
+//  reads the data member float QQuick3DSpecularGlossyMaterial::m_glossiness
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial12m_glossiness(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_glossiness;
+}
+
+//  writes the data member float QQuick3DSpecularGlossyMaterial::m_glossiness
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial12m_glossiness(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_glossiness = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_invertOpacityMapValue
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial23m_invertOpacityMapValue(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_invertOpacityMapValue;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_invertOpacityMapValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial23m_invertOpacityMapValue(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_invertOpacityMapValue = value;
+}
+
+//  reads the data member float QQuick3DSpecularGlossyMaterial::m_opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial9m_opacity(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member float QQuick3DSpecularGlossyMaterial::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial9m_opacity(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member QColor QQuick3DSpecularGlossyMaterial::m_specular
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_30QQuick3DSpecularGlossyMaterial10m_specular(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return &self->m_specular;
+}
+
+//  writes the data member QColor QQuick3DSpecularGlossyMaterial::m_specular
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial10m_specular(
+    QQuick3DSpecularGlossyMaterial *self,
+    const QColor *value) {
+  self->m_specular = *value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_normalStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial16m_normalStrength(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_normalStrength;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_normalStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial16m_normalStrength(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_normalStrength = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_occlusionAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial17m_occlusionAmount(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_occlusionAmount;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_occlusionAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_occlusionAmount(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_occlusionAmount = value;
+}
+
+//  reads the data member float QQuick3DSpecularGlossyMaterial::m_alphaCutoff
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial13m_alphaCutoff(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_alphaCutoff;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_alphaCutoff
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial13m_alphaCutoff(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_alphaCutoff = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_glossinessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial19m_glossinessChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_glossinessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_glossinessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial19m_glossinessChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_glossinessChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_opacityChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial16m_opacityChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_opacityChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_opacityChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial16m_opacityChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_opacityChannel = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_occlusionChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial18m_occlusionChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_occlusionChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_occlusionChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial18m_occlusionChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_occlusionChannel = value;
+}
+
+//  reads the data member float QQuick3DSpecularGlossyMaterial::m_pointSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial11m_pointSize(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_pointSize;
+}
+
+//  writes the data member float QQuick3DSpecularGlossyMaterial::m_pointSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_pointSize(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_pointSize = value;
+}
+
+//  reads the data member float QQuick3DSpecularGlossyMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial11m_lineWidth(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_lineWidth;
+}
+
+//  writes the data member float QQuick3DSpecularGlossyMaterial::m_lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_lineWidth(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_lineWidth = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_heightMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial11m_heightMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_heightMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_heightMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial11m_heightMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_heightMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_heightChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial15m_heightChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_heightChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_heightChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial15m_heightChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_heightChannel = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_heightAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial14m_heightAmount(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_heightAmount;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_heightAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial14m_heightAmount(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_heightAmount = value;
+}
+
+//  reads the data member int
+//      QQuick3DSpecularGlossyMaterial::m_minHeightMapSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DSpecularGlossyMaterial21m_minHeightMapSamples(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_minHeightMapSamples;
+}
+
+//  writes the data member int
+//      QQuick3DSpecularGlossyMaterial::m_minHeightMapSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial21m_minHeightMapSamples(
+    QQuick3DSpecularGlossyMaterial *self,
+    int value) {
+  self->m_minHeightMapSamples = value;
+}
+
+//  reads the data member int
+//      QQuick3DSpecularGlossyMaterial::m_maxHeightMapSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DSpecularGlossyMaterial21m_maxHeightMapSamples(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_maxHeightMapSamples;
+}
+
+//  writes the data member int
+//      QQuick3DSpecularGlossyMaterial::m_maxHeightMapSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial21m_maxHeightMapSamples(
+    QQuick3DSpecularGlossyMaterial *self,
+    int value) {
+  self->m_maxHeightMapSamples = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial17m_clearcoatAmount(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatAmount;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_clearcoatAmount(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_clearcoatAmount = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial14m_clearcoatMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial14m_clearcoatMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_clearcoatMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial18m_clearcoatChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial18m_clearcoatChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_clearcoatChannel = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatRoughnessAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial26m_clearcoatRoughnessAmount(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatRoughnessAmount;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatRoughnessAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial26m_clearcoatRoughnessAmount(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_clearcoatRoughnessAmount = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatRoughnessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial27m_clearcoatRoughnessChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatRoughnessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatRoughnessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial27m_clearcoatRoughnessChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_clearcoatRoughnessChannel = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatRoughnessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial23m_clearcoatRoughnessMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatRoughnessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatRoughnessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial23m_clearcoatRoughnessMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_clearcoatRoughnessMap = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatNormalMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial20m_clearcoatNormalMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatNormalMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatNormalMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial20m_clearcoatNormalMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_clearcoatNormalMap = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatNormalStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial25m_clearcoatNormalStrength(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatNormalStrength;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatNormalStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial25m_clearcoatNormalStrength(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_clearcoatNormalStrength = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_transmissionFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial20m_transmissionFactor(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_transmissionFactor;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_transmissionFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial20m_transmissionFactor(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_transmissionFactor = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_transmissionMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial17m_transmissionMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_transmissionMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_transmissionMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_transmissionMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_transmissionMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_transmissionChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial21m_transmissionChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_transmissionChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_transmissionChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial21m_transmissionChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_transmissionChannel = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_thicknessFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial17m_thicknessFactor(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_thicknessFactor;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_thicknessFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_thicknessFactor(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_thicknessFactor = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_thicknessMap
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DSpecularGlossyMaterial14m_thicknessMap(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_thicknessMap;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSpecularGlossyMaterial::m_thicknessMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial14m_thicknessMap(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_thicknessMap = value;
+}
+
+//  reads the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_thicknessChannel
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::TextureChannelMapping ritual_get_30QQuick3DSpecularGlossyMaterial18m_thicknessChannel(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_thicknessChannel;
+}
+
+//  writes the data member TextureChannelMapping
+//      QQuick3DSpecularGlossyMaterial::m_thicknessChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial18m_thicknessChannel(
+    QQuick3DSpecularGlossyMaterial *self,
+    QQuick3DMaterial::TextureChannelMapping value) {
+  self->m_thicknessChannel = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_attenuationDistance
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial21m_attenuationDistance(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_attenuationDistance;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_attenuationDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial21m_attenuationDistance(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_attenuationDistance = value;
+}
+
+//  reads the data member QColor
+//      QQuick3DSpecularGlossyMaterial::m_attenuationColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_30QQuick3DSpecularGlossyMaterial18m_attenuationColor(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return &self->m_attenuationColor;
+}
+
+//  writes the data member QColor
+//      QQuick3DSpecularGlossyMaterial::m_attenuationColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial18m_attenuationColor(
+    QQuick3DSpecularGlossyMaterial *self,
+    const QColor *value) {
+  self->m_attenuationColor = *value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_fresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial25m_fresnelScaleBiasEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_fresnelScaleBiasEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_fresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial25m_fresnelScaleBiasEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_fresnelScaleBiasEnabled = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_fresnelScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial14m_fresnelScale(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_fresnelScale;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_fresnelScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial14m_fresnelScale(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_fresnelScale = value;
+}
+
+//  reads the data member float QQuick3DSpecularGlossyMaterial::m_fresnelBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial13m_fresnelBias(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_fresnelBias;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_fresnelBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial13m_fresnelBias(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_fresnelBias = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_fresnelPower
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial14m_fresnelPower(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_fresnelPower;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_fresnelPower
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial14m_fresnelPower(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_fresnelPower = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial34m_clearcoatFresnelScaleBiasEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatFresnelScaleBiasEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelScaleBiasEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial34m_clearcoatFresnelScaleBiasEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_clearcoatFresnelScaleBiasEnabled = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial23m_clearcoatFresnelScale(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatFresnelScale;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial23m_clearcoatFresnelScale(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_clearcoatFresnelScale = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial22m_clearcoatFresnelBias(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatFresnelBias;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial22m_clearcoatFresnelBias(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_clearcoatFresnelBias = value;
+}
+
+//  reads the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelPower
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DSpecularGlossyMaterial23m_clearcoatFresnelPower(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_clearcoatFresnelPower;
+}
+
+//  writes the data member float
+//      QQuick3DSpecularGlossyMaterial::m_clearcoatFresnelPower
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial23m_clearcoatFresnelPower(
+    QQuick3DSpecularGlossyMaterial *self,
+    float value) {
+  self->m_clearcoatFresnelPower = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial21m_vertexColorsEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_vertexColorsEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial21m_vertexColorsEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_vertexColorsEnabled = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorsMaskEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DSpecularGlossyMaterial25m_vertexColorsMaskEnabled(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_vertexColorsMaskEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorsMaskEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial25m_vertexColorsMaskEnabled(
+    QQuick3DSpecularGlossyMaterial *self,
+    bool value) {
+  self->m_vertexColorsMaskEnabled = value;
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorRedMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DSpecularGlossyMaterial20m_vertexColorRedMask(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return static_cast<int>(self->m_vertexColorRedMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorRedMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial20m_vertexColorRedMask(
+    QQuick3DSpecularGlossyMaterial *self,
+    int value) {
+  self->m_vertexColorRedMask = QFlags<QQuick3DSpecularGlossyMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorGreenMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DSpecularGlossyMaterial22m_vertexColorGreenMask(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return static_cast<int>(self->m_vertexColorGreenMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorGreenMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial22m_vertexColorGreenMask(
+    QQuick3DSpecularGlossyMaterial *self,
+    int value) {
+  self->m_vertexColorGreenMask = QFlags<QQuick3DSpecularGlossyMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorBlueMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DSpecularGlossyMaterial21m_vertexColorBlueMask(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return static_cast<int>(self->m_vertexColorBlueMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorBlueMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial21m_vertexColorBlueMask(
+    QQuick3DSpecularGlossyMaterial *self,
+    int value) {
+  self->m_vertexColorBlueMask = QFlags<QQuick3DSpecularGlossyMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorAlphaMask
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DSpecularGlossyMaterial22m_vertexColorAlphaMask(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return static_cast<int>(self->m_vertexColorAlphaMask.toInt());
+}
+
+//  writes the data member VertexColorMaskFlags
+//      QQuick3DSpecularGlossyMaterial::m_vertexColorAlphaMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial22m_vertexColorAlphaMask(
+    QQuick3DSpecularGlossyMaterial *self,
+    int value) {
+  self->m_vertexColorAlphaMask = QFlags<QQuick3DSpecularGlossyMaterial::VertexColorMask>::fromInt(value);
+}
+
+//  reads the data member quint32
+//      QQuick3DSpecularGlossyMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QQuick3DSpecularGlossyMaterial17m_dirtyAttributes(
+    QQuick3DSpecularGlossyMaterial *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32
+//      QQuick3DSpecularGlossyMaterial::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DSpecularGlossyMaterial17m_dirtyAttributes(
+    QQuick3DSpecularGlossyMaterial *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}

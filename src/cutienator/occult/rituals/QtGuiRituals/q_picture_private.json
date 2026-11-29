@@ -7,6 +7,50 @@
   "sigils": {
     "ritual_ZN15QPicturePrivateC1Ev": ["address"],
     "ritual_ZN15QPicturePrivateC1ERKS_": ["address", "address"],
-    "ritual_ZN15QPicturePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPicturePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_15QPicturePrivate3ref": ["address", "address"],
+    "ritual_set_15QPicturePrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_15QPicturePrivate9pictbData": ["address", "address"],
+    "ritual_set_15QPicturePrivate9pictbData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPicturePrivate5trecs": ["int", "address"],
+    "ritual_set_15QPicturePrivate5trecs": ["nothing", "address", "int"],
+    "ritual_get_15QPicturePrivate8formatOk": ["bool", "address"],
+    "ritual_set_15QPicturePrivate8formatOk": ["nothing", "address", "bool"],
+    "ritual_get_15QPicturePrivate11formatMajor": ["int", "address"],
+    "ritual_set_15QPicturePrivate11formatMajor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPicturePrivate11formatMinor": ["int", "address"],
+    "ritual_set_15QPicturePrivate11formatMinor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPicturePrivate5brect": ["address", "address"],
+    "ritual_set_15QPicturePrivate5brect": ["nothing", "address", "address"],
+    "ritual_get_15QPicturePrivate13override_rect": ["address", "address"],
+    "ritual_set_15QPicturePrivate13override_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPicturePrivate14in_memory_only": ["bool", "address"],
+    "ritual_set_15QPicturePrivate14in_memory_only": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QPicturePrivate10image_list": ["address", "address"],
+    "ritual_set_15QPicturePrivate10image_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPicturePrivate11pixmap_list": ["address", "address"],
+    "ritual_set_15QPicturePrivate11pixmap_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPicturePrivate10brush_list": ["address", "address"],
+    "ritual_set_15QPicturePrivate10brush_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPicturePrivate8pen_list": ["address", "address"],
+    "ritual_set_15QPicturePrivate8pen_list": [
+      "nothing", "address", "address"
+    ]
   }
 }

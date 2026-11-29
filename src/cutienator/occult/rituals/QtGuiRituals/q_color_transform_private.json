@@ -12,6 +12,14 @@
     "ritual_ZNK22QColorTransformPrivate8pcsAdaptEP12QColorVectorx": [
       "nothing", "address", "address", "long long"
     ],
-    "ritual_ZN22QColorTransformPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN22QColorTransformPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN22QColorTransformPrivateC1Ev": ["address"],
+    "ritual_ZN22QColorTransformPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QColorTransformPrivate11colorMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_22QColorTransformPrivate11colorMatrix": [
+      "nothing", "address", "address"
+    ]
   }
 }

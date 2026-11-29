@@ -13,3 +13,38 @@ void ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterD1Ev(
     QV4::Moth::Instr::instr_CreateRestParameter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_CreateRestParameter::instr_CreateRestParameter()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CreateRestParameter *ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1Ev() {
+  return new QV4::Moth::Instr::instr_CreateRestParameter();
+}
+
+//  QV4::Moth::Instr::instr_CreateRestParameter::instr_CreateRestParameter(co
+//      nst QV4::Moth::Instr::instr_CreateRestParameter &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CreateRestParameter *ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1ERKS2_(
+    const QV4::Moth::Instr::instr_CreateRestParameter *other) {
+  return new QV4::Moth::Instr::instr_CreateRestParameter(*other);
+}
+
+//  reads the data member int
+//      QV4::Moth::Instr::instr_CreateRestParameter::argIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr25instr_CreateRestParameter8argIndex(
+    QV4::Moth::Instr::instr_CreateRestParameter *self) {
+  return self->argIndex;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_CreateRestParameter::argIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr25instr_CreateRestParameter8argIndex(
+    QV4::Moth::Instr::instr_CreateRestParameter *self,
+    int value) {
+  self->argIndex = value;
+}

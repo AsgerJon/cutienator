@@ -126,3 +126,102 @@ void ritual_ZN21QSqlTableModelPrivate11ModifiedRowD1Ev(
 
 #endif  // QT_CONFIG(sqlmodel)
 #endif  // QT_CONFIG(sqlmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sqlmodel)
+#if QT_CONFIG(sqlmodel)
+
+//  QSqlTableModelPrivate::ModifiedRow::ModifiedRow(const
+//      QSqlTableModelPrivate::ModifiedRow &other)
+extern "C" Q_DECL_EXPORT
+QSqlTableModelPrivate::ModifiedRow *ritual_ZN21QSqlTableModelPrivate11ModifiedRowC1ERKS0_(
+    const QSqlTableModelPrivate::ModifiedRow *other) {
+  return new QSqlTableModelPrivate::ModifiedRow(*other);
+}
+
+//  reads the data member Op QSqlTableModelPrivate::ModifiedRow::m_op
+extern "C" Q_DECL_EXPORT
+QSqlTableModelPrivate::Op ritual_get_21QSqlTableModelPrivate11ModifiedRow4m_op(
+    QSqlTableModelPrivate::ModifiedRow *self) {
+  return self->m_op;
+}
+
+//  writes the data member Op QSqlTableModelPrivate::ModifiedRow::m_op
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate11ModifiedRow4m_op(
+    QSqlTableModelPrivate::ModifiedRow *self,
+    QSqlTableModelPrivate::Op value) {
+  self->m_op = value;
+}
+
+//  reads the data member QSqlRecord
+//      QSqlTableModelPrivate::ModifiedRow::m_rec
+extern "C" Q_DECL_EXPORT
+QSqlRecord *ritual_get_21QSqlTableModelPrivate11ModifiedRow5m_rec(
+    QSqlTableModelPrivate::ModifiedRow *self) {
+  return &self->m_rec;
+}
+
+//  writes the data member QSqlRecord
+//      QSqlTableModelPrivate::ModifiedRow::m_rec
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate11ModifiedRow5m_rec(
+    QSqlTableModelPrivate::ModifiedRow *self,
+    const QSqlRecord *value) {
+  self->m_rec = *value;
+}
+
+//  reads the data member QSqlRecord
+//      QSqlTableModelPrivate::ModifiedRow::m_db_values
+extern "C" Q_DECL_EXPORT
+QSqlRecord *ritual_get_21QSqlTableModelPrivate11ModifiedRow11m_db_values(
+    QSqlTableModelPrivate::ModifiedRow *self) {
+  return &self->m_db_values;
+}
+
+//  writes the data member QSqlRecord
+//      QSqlTableModelPrivate::ModifiedRow::m_db_values
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate11ModifiedRow11m_db_values(
+    QSqlTableModelPrivate::ModifiedRow *self,
+    const QSqlRecord *value) {
+  self->m_db_values = *value;
+}
+
+//  reads the data member bool
+//      QSqlTableModelPrivate::ModifiedRow::m_submitted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSqlTableModelPrivate11ModifiedRow11m_submitted(
+    QSqlTableModelPrivate::ModifiedRow *self) {
+  return self->m_submitted;
+}
+
+//  writes the data member bool
+//      QSqlTableModelPrivate::ModifiedRow::m_submitted
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate11ModifiedRow11m_submitted(
+    QSqlTableModelPrivate::ModifiedRow *self,
+    bool value) {
+  self->m_submitted = value;
+}
+
+//  reads the data member bool QSqlTableModelPrivate::ModifiedRow::m_insert
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSqlTableModelPrivate11ModifiedRow8m_insert(
+    QSqlTableModelPrivate::ModifiedRow *self) {
+  return self->m_insert;
+}
+
+//  writes the data member bool QSqlTableModelPrivate::ModifiedRow::m_insert
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate11ModifiedRow8m_insert(
+    QSqlTableModelPrivate::ModifiedRow *self,
+    bool value) {
+  self->m_insert = value;
+}
+
+#endif  // QT_CONFIG(sqlmodel)
+#endif  // QT_CONFIG(sqlmodel)

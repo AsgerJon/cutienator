@@ -70,3 +70,17 @@ bool ritual_take_QQmlNetworkAccessManagerFactory(
 }
 
 #endif  // QT_CONFIG(qml_network)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_network)
+
+//  QQmlNetworkAccessManagerFactory::QQmlNetworkAccessManagerFactory()
+extern "C" Q_DECL_EXPORT
+QQmlNetworkAccessManagerFactory *ritual_ZN31QQmlNetworkAccessManagerFactoryC1Ev() {
+  return new CuteQQmlNetworkAccessManagerFactory();
+}
+
+#endif  // QT_CONFIG(qml_network)

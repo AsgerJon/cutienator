@@ -26,6 +26,30 @@
     ],
     "ritual_drop_QQuick3DPropertyChangedTracker__std_optional_QQuick3DPropertyChangedTracker_UniformProperty": [
       "nothing", "address"
+    ],
+    "ritual_get_30QQuick3DPropertyChangedTracker7m_owner": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DPropertyChangedTracker7m_owner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DPropertyChangedTracker16m_superClassName": [
+      "chars", "address"
+    ],
+    "ritual_set_30QQuick3DPropertyChangedTracker16m_superClassName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_30QQuick3DPropertyChangedTracker14m_propertyList": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DPropertyChangedTracker14m_propertyList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DPropertyChangedTracker11m_extracted": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DPropertyChangedTracker11m_extracted": [
+      "nothing", "address", "bool"
     ]
   }
 }

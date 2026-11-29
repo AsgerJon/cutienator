@@ -73,3 +73,31 @@ void ritual_ZNK12QDBusContext14sendErrorReplyEN10QDBusError9ErrorTypeERK7QString
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusContext::QDBusContext(const QDBusContext &other)
+extern "C" Q_DECL_EXPORT
+QDBusContext *ritual_ZN12QDBusContextC1ERKS_(const QDBusContext *other) {
+  return new QDBusContext(*other);
+}
+
+//  reads the data member QDBusContextPrivate * QDBusContext::d_ptr
+extern "C" Q_DECL_EXPORT
+QDBusContextPrivate *ritual_get_12QDBusContext5d_ptr(QDBusContext *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QDBusContextPrivate * QDBusContext::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QDBusContext5d_ptr(
+    QDBusContext *self,
+    QDBusContextPrivate *value) {
+  self->d_ptr = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

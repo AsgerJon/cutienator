@@ -240,3 +240,52 @@ QCapturableWindow * ritual_ZNK23QPlatformSurfaceCapture6sourceI17QCapturableWind
   return new QCapturableWindow(
       self->source<QCapturableWindow>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QPlatformSurfaceCapture::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPlatformSurfaceCapture8m_active(
+    QPlatformSurfaceCapture *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool QPlatformSurfaceCapture::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSurfaceCapture8m_active(
+    QPlatformSurfaceCapture *self,
+    bool value) {
+  self->m_active = value;
+}
+
+//  reads the data member bool QPlatformSurfaceCapture::m_ignoreCursor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPlatformSurfaceCapture14m_ignoreCursor(
+    QPlatformSurfaceCapture *self) {
+  return self->m_ignoreCursor;
+}
+
+//  writes the data member bool QPlatformSurfaceCapture::m_ignoreCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSurfaceCapture14m_ignoreCursor(
+    QPlatformSurfaceCapture *self,
+    bool value) {
+  self->m_ignoreCursor = value;
+}
+
+//  reads the data member bool QPlatformSurfaceCapture::m_ignoreDropShadow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPlatformSurfaceCapture18m_ignoreDropShadow(
+    QPlatformSurfaceCapture *self) {
+  return self->m_ignoreDropShadow;
+}
+
+//  writes the data member bool QPlatformSurfaceCapture::m_ignoreDropShadow
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSurfaceCapture18m_ignoreDropShadow(
+    QPlatformSurfaceCapture *self,
+    bool value) {
+  self->m_ignoreDropShadow = value;
+}

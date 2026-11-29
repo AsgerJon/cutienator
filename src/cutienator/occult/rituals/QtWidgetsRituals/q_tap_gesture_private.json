@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN18QTapGesturePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK18QTapGesturePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN18QTapGesturePrivateC1Ev": ["address"]
+    "ritual_ZN18QTapGesturePrivateC1Ev": ["address"],
+    "ritual_get_18QTapGesturePrivate8position": ["address", "address"],
+    "ritual_set_18QTapGesturePrivate8position": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -16,14 +16,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRenderPassPrivate(Qt3DCore.QNodePrivate):
@@ -40,7 +47,10 @@ class QRenderPassPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DRender::QRenderPassPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderPassPrivate that Python can read are attributes, 4 in
+  all: 'm_filterKeyList', 'm_renderStates', 'm_parameters', 'm_shader'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +94,15 @@ class QRenderPassPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderPassPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_filterKeyList = Field()
+  m_renderStates = Field()
+  m_parameters = Field()
+  m_shader = Field()
 
   #  Virtual Variables
 
@@ -91,9 +110,147 @@ class QRenderPassPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_filterKeyList.GET
+  def _getM_filterKeyList(self) -> QList[Qt3DRender.QFilterKey]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QFilterKey *>
+    Qt3DRender::QRenderPassPrivate::m_filterKeyList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QRenderPassPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QFilterKey *>
+    #      Qt3DRender::QRenderPassPrivate::m_filterKeyList
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QRenderPassPrivate15m_filterKeyList',
+    )
+    return QList[Qt3DRender.QFilterKey]._cuteInside(address, self)
+
+  @m_renderStates.GET
+  def _getM_renderStates(self) -> QList[Qt3DRender.QRenderState]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QRenderState *>
+    Qt3DRender::QRenderPassPrivate::m_renderStates' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QRenderPassPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QRenderState *>
+    #      Qt3DRender::QRenderPassPrivate::m_renderStates
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QRenderPassPrivate14m_renderStates',
+    )
+    return QList[Qt3DRender.QRenderState]._cuteInside(address, self)
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QParameter *>
+    Qt3DRender::QRenderPassPrivate::m_parameters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QRenderPassPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QParameter *>
+    #      Qt3DRender::QRenderPassPrivate::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QRenderPassPrivate12m_parameters',
+    )
+    return QList[Qt3DRender.QParameter]._cuteInside(address, self)
+
+  @m_shader.GET
+  def _getM_shader(self) -> Optional[Qt3DRender.QShaderProgram]:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DRender::QRenderPassPrivate::m_shader'.
+    """
+    #  reads the data member QShaderProgram *
+    #      Qt3DRender::QRenderPassPrivate::m_shader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QRenderPassPrivate8m_shader',
+    )
+    return Qt3DRender.QShaderProgram._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filterKeyList.SET
+  def _setM_filterKeyList(self, value: QList[Qt3DRender.QFilterKey]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QFilterKey *>
+    Qt3DRender::QRenderPassPrivate::m_filterKeyList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QFilterKey](value)
+    if not isinstance(value, QList[Qt3DRender.QFilterKey]):
+      raise TypeException(
+          'm_filterKeyList', value, QList[Qt3DRender.QFilterKey])
+    #  writes the data member QList<QFilterKey *>
+    #      Qt3DRender::QRenderPassPrivate::m_filterKeyList
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QRenderPassPrivate15m_filterKeyList',
+        self._valueOf(value),
+    )
+
+  @m_renderStates.SET
+  def _setM_renderStates(
+      self,
+      value: QList[Qt3DRender.QRenderState],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QRenderState *>
+    Qt3DRender::QRenderPassPrivate::m_renderStates'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QRenderState](value)
+    if not isinstance(value, QList[Qt3DRender.QRenderState]):
+      raise TypeException(
+          'm_renderStates', value, QList[Qt3DRender.QRenderState])
+    #  writes the data member QList<QRenderState *>
+    #      Qt3DRender::QRenderPassPrivate::m_renderStates
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QRenderPassPrivate14m_renderStates',
+        self._valueOf(value),
+    )
+
+  @m_parameters.SET
+  def _setM_parameters(self, value: QList[Qt3DRender.QParameter]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QParameter *>
+    Qt3DRender::QRenderPassPrivate::m_parameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QParameter](value)
+    if not isinstance(value, QList[Qt3DRender.QParameter]):
+      raise TypeException(
+          'm_parameters', value, QList[Qt3DRender.QParameter])
+    #  writes the data member QList<QParameter *>
+    #      Qt3DRender::QRenderPassPrivate::m_parameters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QRenderPassPrivate12m_parameters',
+        self._valueOf(value),
+    )
+
+  @m_shader.SET
+  def _setM_shader(self, value: Qt3DRender.QShaderProgram) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderProgram *
+    Qt3DRender::QRenderPassPrivate::m_shader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QShaderProgram, NoneType)):
+      raise TypeException(
+          'm_shader', value, Qt3DRender.QShaderProgram, NoneType)
+    #  writes the data member QShaderProgram *
+    #      Qt3DRender::QRenderPassPrivate::m_shader
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QRenderPassPrivate8m_shader',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

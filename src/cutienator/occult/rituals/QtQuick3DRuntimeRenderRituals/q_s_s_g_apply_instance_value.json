@@ -13,6 +13,24 @@
     "ritual_ZNK22QSSGApplyInstanceValue8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN22QSSGApplyInstanceValueD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSSGApplyInstanceValueD1Ev": ["nothing", "address"],
+    "ritual_get_22QSSGApplyInstanceValue14m_propertyName": [
+      "address", "address"
+    ],
+    "ritual_set_22QSSGApplyInstanceValue14m_propertyName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSSGApplyInstanceValue11m_valueType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QSSGApplyInstanceValue11m_valueType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QSSGApplyInstanceValue13m_valueOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QSSGApplyInstanceValue13m_valueOffset": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

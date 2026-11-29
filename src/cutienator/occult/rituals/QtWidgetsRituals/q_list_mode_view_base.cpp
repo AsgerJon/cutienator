@@ -1436,3 +1436,112 @@ void ritual_own_ZN17QListModeViewBase23updateVerticalScrollBarERK5QSize(
 
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+
+#if QT_CONFIG(draganddrop)
+//  QListModeViewBase::QListModeViewBase(const QListModeViewBase &other)
+extern "C" Q_DECL_EXPORT
+QListModeViewBase *ritual_ZN17QListModeViewBaseC1ERKS_(
+    const QListModeViewBase *other) {
+  return new QListModeViewBase(*other);
+}
+#endif  // QT_CONFIG(draganddrop)
+
+//  reads the data member QList<int> QListModeViewBase::flowPositions
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QListModeViewBase13flowPositions(
+    QListModeViewBase *self) {
+  return &self->flowPositions;
+}
+
+//  writes the data member QList<int> QListModeViewBase::flowPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QListModeViewBase13flowPositions(
+    QListModeViewBase *self,
+    const QList<int> *value) {
+  self->flowPositions = *value;
+}
+
+//  reads the data member QList<int> QListModeViewBase::segmentPositions
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QListModeViewBase16segmentPositions(
+    QListModeViewBase *self) {
+  return &self->segmentPositions;
+}
+
+//  writes the data member QList<int> QListModeViewBase::segmentPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QListModeViewBase16segmentPositions(
+    QListModeViewBase *self,
+    const QList<int> *value) {
+  self->segmentPositions = *value;
+}
+
+//  reads the data member QList<int> QListModeViewBase::segmentStartRows
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QListModeViewBase16segmentStartRows(
+    QListModeViewBase *self) {
+  return &self->segmentStartRows;
+}
+
+//  writes the data member QList<int> QListModeViewBase::segmentStartRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QListModeViewBase16segmentStartRows(
+    QListModeViewBase *self,
+    const QList<int> *value) {
+  self->segmentStartRows = *value;
+}
+
+//  reads the data member QList<int> QListModeViewBase::segmentExtents
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QListModeViewBase14segmentExtents(
+    QListModeViewBase *self) {
+  return &self->segmentExtents;
+}
+
+//  writes the data member QList<int> QListModeViewBase::segmentExtents
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QListModeViewBase14segmentExtents(
+    QListModeViewBase *self,
+    const QList<int> *value) {
+  self->segmentExtents = *value;
+}
+
+//  reads the data member QList<int> QListModeViewBase::scrollValueMap
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QListModeViewBase14scrollValueMap(
+    QListModeViewBase *self) {
+  return &self->scrollValueMap;
+}
+
+//  writes the data member QList<int> QListModeViewBase::scrollValueMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QListModeViewBase14scrollValueMap(
+    QListModeViewBase *self,
+    const QList<int> *value) {
+  self->scrollValueMap = *value;
+}
+
+//  reads the data member int QListModeViewBase::batchSavedPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QListModeViewBase18batchSavedPosition(
+    QListModeViewBase *self) {
+  return self->batchSavedPosition;
+}
+
+//  writes the data member int QListModeViewBase::batchSavedPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QListModeViewBase18batchSavedPosition(
+    QListModeViewBase *self,
+    int value) {
+  self->batchSavedPosition = value;
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)

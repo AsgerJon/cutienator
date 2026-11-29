@@ -29,6 +29,126 @@
     ],
     "ritual_drop_Qt3DRender_QAbstractTexturePrivate__Qt3DRender_QTextureGeneratorPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate8m_target": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate8m_target": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate8m_format": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate8m_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate7m_width": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate7m_width": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate8m_height": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate8m_height": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate7m_depth": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate7m_depth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate12m_autoMipMap": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate12m_autoMipMap": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate11m_minFilter": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate11m_minFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate11m_magFilter": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate11m_magFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate19m_maximumAnisotropy": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate19m_maximumAnisotropy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate20m_comparisonFunction": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate20m_comparisonFunction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate16m_comparisonMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate16m_comparisonMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate15m_textureImages": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate15m_textureImages": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate8m_layers": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate8m_layers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate9m_samples": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate9m_samples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate14m_mipmapLevels": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate14m_mipmapLevels": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate17m_sharedTextureId": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate17m_sharedTextureId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate12m_handleType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate12m_handleType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate8m_handle": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate8m_handle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QAbstractTexturePrivate20m_pendingDataUpdates": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QAbstractTexturePrivate20m_pendingDataUpdates": [
+      "nothing", "address", "address"
     ]
   }
 }

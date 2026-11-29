@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,7 +42,10 @@ class QAnimationGroupPrivate(QObjectPrivate):
 
   Every function of Qt's Qt3DAnimation::QAnimationGroupPrivate that has a
   ritual and that Python can call so far, 2 names in all: 'updatePosition',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DAnimation::QAnimationGroupPrivate that Python can read
+  are attributes, 4 in all: 'm_name', 'm_animations', 'm_position',
+  'm_duration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +85,16 @@ class QAnimationGroupPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::QAnimationGroupPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_name = Field()
+  m_animations = Field()
+  m_position = Field()
+  m_duration = Field()
 
   #  Virtual Variables
 
@@ -87,9 +102,130 @@ class QAnimationGroupPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DAnimation::QAnimationGroupPrivate::m_name'.
+    """
+    #  reads the data member QString
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_name
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAnimationGroupPrivate6m_name',
+    )
+
+  @m_animations.GET
+  def _getM_animations(self) -> QList[Qt3DAnimation.QAbstractAnimation]:
+    """
+    Reads Qt's data member 'QList<Qt3DAnimation::QAbstractAnimation *>
+    Qt3DAnimation::QAnimationGroupPrivate::m_animations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::QAnimationGroupPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<Qt3DAnimation::QAbstractAnimation *>
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_animations
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAnimationGroupPrivate12m_animations',
+    )
+    return QList[Qt3DAnimation.QAbstractAnimation]._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAnimationGroupPrivate::m_position'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_position
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAnimationGroupPrivate10m_position',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::QAnimationGroupPrivate::m_duration'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_duration
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation22QAnimationGroupPrivate10m_duration',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DAnimation::QAnimationGroupPrivate::m_name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_name
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAnimationGroupPrivate6m_name', value,
+    )
+
+  @m_animations.SET
+  def _setM_animations(
+      self,
+      value: QList[Qt3DAnimation.QAbstractAnimation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DAnimation::QAbstractAnimation *>
+    Qt3DAnimation::QAnimationGroupPrivate::m_animations'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.QAbstractAnimation](value)
+    if not isinstance(value, QList[Qt3DAnimation.QAbstractAnimation]):
+      raise TypeException(
+          'm_animations', value, QList[Qt3DAnimation.QAbstractAnimation])
+    #  writes the data member QList<Qt3DAnimation::QAbstractAnimation *>
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_animations
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAnimationGroupPrivate12m_animations',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAnimationGroupPrivate::m_position'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_position', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_position
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAnimationGroupPrivate10m_position',
+        value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::QAnimationGroupPrivate::m_duration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_duration', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::QAnimationGroupPrivate::m_duration
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation22QAnimationGroupPrivate10m_duration',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

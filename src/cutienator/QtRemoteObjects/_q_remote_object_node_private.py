@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from ..QtCore import QHash, QObjectPrivate
+from ..occult import Rituals
+from ..QtCore import QHash, QList, QObjectPrivate
 from . import QRemoteObjectNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,6 +61,10 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   'setLastError', 'connectReplica', 'hasInstance', 'onShouldReconnect',
   'handleNewAcquire', 'checkSignatures', 'q_func'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QRemoteObjectNodePrivate that Python can read are
+  attributes, 11 in all: 'registryAddress', 'registry', 'retryInterval',
+  'lastError', 'rxName', 'rxObjects', 'rxArgs', 'rxValue', 'persistedStore',
+  'm_heartbeatInterval', 'dynamicTypeManager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,9 +126,11 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     What exists
     -----------
 
-    No function of Qt's QRemoteObjectNodePrivate::SourceInfo yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRemoteObjectNodePrivate::SourceInfo yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRemoteObjectNodePrivate::SourceInfo that Python can read are attributes,
+    3 in all: 'device', 'typeName', 'objectSignature'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -167,6 +177,15 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRemoteObjectNodePrivate::SourceInfo, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    device = Field()
+    typeName = Field()
+    objectSignature = Field()
 
     #  Virtual Variables
 
@@ -174,9 +193,104 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @device.GET
+    def _getDevice(self) -> Optional[QtROIoDeviceBase]:
+      """
+      Reads Qt's data member 'QtROIoDeviceBase *
+      QRemoteObjectNodePrivate::SourceInfo::device'.
+      """
+      #  reads the data member QtROIoDeviceBase *
+      #      QRemoteObjectNodePrivate::SourceInfo::device
+      address = self.uglySide.call(
+          'ritual_get_24QRemoteObjectNodePrivate10SourceInfo6device',
+      )
+      from . import QtROIoDeviceBase
+      return QtROIoDeviceBase._cuteAt(address)
+
+    @typeName.GET
+    def _getTypeName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QRemoteObjectNodePrivate::SourceInfo::typeName'.
+      """
+      #  reads the data member QString
+      #      QRemoteObjectNodePrivate::SourceInfo::typeName
+      return self.uglySide.call(
+          'ritual_get_24QRemoteObjectNodePrivate10SourceInfo8typeName',
+      )
+
+    @objectSignature.GET
+    def _getObjectSignature(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QRemoteObjectNodePrivate::SourceInfo::objectSignature' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QRemoteObjectNodePrivate::SourceInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QRemoteObjectNodePrivate::SourceInfo::objectSignature
+      address = self.uglySide.call(
+          'ritual_get_24QRemoteObjectNodePrivate10SourceInfo15objectSignatu'
+          're',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @device.SET
+    def _setDevice(self, value: QtROIoDeviceBase) -> None:
+      """
+      Writes Qt's data member 'QtROIoDeviceBase *
+      QRemoteObjectNodePrivate::SourceInfo::device'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QtROIoDeviceBase
+      if not isinstance(value, (QtROIoDeviceBase, NoneType)):
+        raise TypeException('device', value, QtROIoDeviceBase, NoneType)
+      #  writes the data member QtROIoDeviceBase *
+      #      QRemoteObjectNodePrivate::SourceInfo::device
+      self.uglySide.call(
+          'ritual_set_24QRemoteObjectNodePrivate10SourceInfo6device',
+          self._addressOf(value),
+      )
+
+    @typeName.SET
+    def _setTypeName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QRemoteObjectNodePrivate::SourceInfo::typeName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('typeName', value, str)
+      #  writes the data member QString
+      #      QRemoteObjectNodePrivate::SourceInfo::typeName
+      self.uglySide.call(
+          'ritual_set_24QRemoteObjectNodePrivate10SourceInfo8typeName',
+          value,
+      )
+
+    @objectSignature.SET
+    def _setObjectSignature(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QRemoteObjectNodePrivate::SourceInfo::objectSignature'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('objectSignature', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QRemoteObjectNodePrivate::SourceInfo::objectSignature
+      self.uglySide.call(
+          'ritual_set_24QRemoteObjectNodePrivate10SourceInfo15objectSignatu'
+          're',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,9 +300,63 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SourceInfo:
+      """
+      Gives a new QRemoteObjectNodePrivate::SourceInfo made by Qt's copy
+      constructor: a C++ QRemoteObjectNodePrivate::SourceInfo of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRemoteObjectNodePrivate.SourceInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> SourceInfo:
+      """As '__copy__': C++ copies a QRemoteObjectNodePrivate::SourceInfo whole."""
+      return QRemoteObjectNodePrivate.SourceInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRemoteObjectNodePrivate::SourceInfo::SourceInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qremoteobjectnodeprivate-sourceinfo.html
+      """
+      #  QRemoteObjectNodePrivate::SourceInfo::SourceInfo()
+      self._noteCreation(
+          QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.call(
+              'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRemoteObjectNodePrivate.SourceInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRemoteObjectNodePrivate::SourceInfo::SourceInfo(const
+      QRemoteObjectNodePrivate::SourceInfo &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qremoteobjectnodeprivate-sourceinfo.html
+
+      Parameters
+      ----------
+
+      other : QRemoteObjectNodePrivate.SourceInfo
+        Passed on as a value: Qt reads the C++
+        QRemoteObjectNodePrivate::SourceInfo, which stays Python's own.
+      """
+      #  QRemoteObjectNodePrivate::SourceInfo::SourceInfo(const
+      #      QRemoteObjectNodePrivate::SourceInfo &other)
+      self._noteCreation(
+          QRemoteObjectNodePrivate.SourceInfo, lambda: Rituals.call(
+              'ritual_ZN24QRemoteObjectNodePrivate10SourceInfoC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,12 +430,176 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectNodePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  registryAddress = Field()
+  registry = Field()
+  retryInterval = Field()
+  lastError = Field()
+  rxName = Field()
+  rxObjects = Field()
+  rxArgs = Field()
+  rxValue = Field()
+  persistedStore = Field()
+  m_heartbeatInterval = Field()
+  dynamicTypeManager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @registryAddress.GET
+  def _getRegistryAddress(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QRemoteObjectNodePrivate::registryAddress'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QRemoteObjectNodePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QRemoteObjectNodePrivate::registryAddress
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate15registryAddress',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @registry.GET
+  def _getRegistry(self) -> Optional[QRemoteObjectRegistry]:
+    """
+    Reads Qt's data member 'QRemoteObjectRegistry *
+    QRemoteObjectNodePrivate::registry'.
+    """
+    #  reads the data member QRemoteObjectRegistry *
+    #      QRemoteObjectNodePrivate::registry
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate8registry',
+    )
+    from . import QRemoteObjectRegistry
+    return QRemoteObjectRegistry._cuteAt(address)
+
+  @retryInterval.GET
+  def _getRetryInterval(self) -> int:
+    """
+    Reads Qt's data member 'int QRemoteObjectNodePrivate::retryInterval'.
+    """
+    #  reads the data member int QRemoteObjectNodePrivate::retryInterval
+    return self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate13retryInterval',
+    )
+
+  @lastError.GET
+  def _getLastError(self) -> QRemoteObjectNode.ErrorCode:
+    """
+    Reads Qt's data member 'QRemoteObjectNode::ErrorCode
+    QRemoteObjectNodePrivate::lastError'.
+    """
+    #  reads the data member QRemoteObjectNode::ErrorCode
+    #      QRemoteObjectNodePrivate::lastError
+    return QRemoteObjectNode.ErrorCode(self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate9lastError',
+    ))
+
+  @rxName.GET
+  def _getRxName(self) -> str:
+    """
+    Reads Qt's data member 'QString QRemoteObjectNodePrivate::rxName'.
+    """
+    #  reads the data member QString QRemoteObjectNodePrivate::rxName
+    return self.uglySide.call('ritual_get_24QRemoteObjectNodePrivate6rxName')
+
+  @rxObjects.GET
+  def _getRxObjects(self) -> QList[QRemoteObjectPackets.ObjectInfo]:
+    """
+    Reads Qt's data member 'QRemoteObjectPackets::ObjectInfoList
+    QRemoteObjectNodePrivate::rxObjects' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRemoteObjectNodePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRemoteObjectPackets::ObjectInfoList
+    #      QRemoteObjectNodePrivate::rxObjects
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate9rxObjects',
+    )
+    return QList[QRemoteObjectPackets.ObjectInfo]._cuteInside(address, self)
+
+  @rxArgs.GET
+  def _getRxArgs(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QRemoteObjectNodePrivate::rxArgs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRemoteObjectNodePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariantList QRemoteObjectNodePrivate::rxArgs
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate6rxArgs',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @rxValue.GET
+  def _getRxValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QRemoteObjectNodePrivate::rxValue' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRemoteObjectNodePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QRemoteObjectNodePrivate::rxValue
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate7rxValue',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @persistedStore.GET
+  def _getPersistedStore(
+      self,
+  ) -> Optional[QRemoteObjectAbstractPersistedStore]:
+    """
+    Reads Qt's data member 'QRemoteObjectAbstractPersistedStore *
+    QRemoteObjectNodePrivate::persistedStore'.
+    """
+    #  reads the data member QRemoteObjectAbstractPersistedStore *
+    #      QRemoteObjectNodePrivate::persistedStore
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate14persistedStore',
+    )
+    from . import QRemoteObjectAbstractPersistedStore
+    return QRemoteObjectAbstractPersistedStore._cuteAt(address)
+
+  @m_heartbeatInterval.GET
+  def _getM_heartbeatInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRemoteObjectNodePrivate::m_heartbeatInterval'.
+    """
+    #  reads the data member int
+    #      QRemoteObjectNodePrivate::m_heartbeatInterval
+    return self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate19m_heartbeatInterval',
+    )
+
+  @dynamicTypeManager.GET
+  def _getDynamicTypeManager(self) -> QRemoteObjectMetaObjectManager:
+    """
+    Reads Qt's data member 'QRemoteObjectMetaObjectManager
+    QRemoteObjectNodePrivate::dynamicTypeManager' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectNodePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRemoteObjectMetaObjectManager
+    #      QRemoteObjectNodePrivate::dynamicTypeManager
+    address = self.uglySide.call(
+        'ritual_get_24QRemoteObjectNodePrivate18dynamicTypeManager',
+    )
+    from . import QRemoteObjectMetaObjectManager
+    return QRemoteObjectMetaObjectManager._cuteInside(address, self)
 
   def remoteObjectAddresses(
       self,
@@ -296,6 +628,187 @@ class QRemoteObjectNodePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @registryAddress.SET
+  def _setRegistryAddress(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QRemoteObjectNodePrivate::registryAddress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('registryAddress', value, QUrl)
+    #  writes the data member QUrl QRemoteObjectNodePrivate::registryAddress
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate15registryAddress',
+        self._valueOf(value),
+    )
+
+  @registry.SET
+  def _setRegistry(self, value: QRemoteObjectRegistry) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectRegistry *
+    QRemoteObjectNodePrivate::registry'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectRegistry
+    if not isinstance(value, (QRemoteObjectRegistry, NoneType)):
+      raise TypeException('registry', value, QRemoteObjectRegistry, NoneType)
+    #  writes the data member QRemoteObjectRegistry *
+    #      QRemoteObjectNodePrivate::registry
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate8registry',
+        self._addressOf(value),
+    )
+
+  @retryInterval.SET
+  def _setRetryInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRemoteObjectNodePrivate::retryInterval'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('retryInterval', value, int)
+    #  writes the data member int QRemoteObjectNodePrivate::retryInterval
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate13retryInterval', value,
+    )
+
+  @lastError.SET
+  def _setLastError(self, value: QRemoteObjectNode.ErrorCode) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectNode::ErrorCode
+    QRemoteObjectNodePrivate::lastError'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRemoteObjectNode.ErrorCode):
+      raise TypeException('lastError', value, QRemoteObjectNode.ErrorCode)
+    #  writes the data member QRemoteObjectNode::ErrorCode
+    #      QRemoteObjectNodePrivate::lastError
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate9lastError', value.value,
+    )
+
+  @rxName.SET
+  def _setRxName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QRemoteObjectNodePrivate::rxName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('rxName', value, str)
+    #  writes the data member QString QRemoteObjectNodePrivate::rxName
+    self.uglySide.call('ritual_set_24QRemoteObjectNodePrivate6rxName', value)
+
+  @rxObjects.SET
+  def _setRxObjects(
+      self,
+      value: QList[QRemoteObjectPackets.ObjectInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectPackets::ObjectInfoList
+    QRemoteObjectNodePrivate::rxObjects'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QRemoteObjectPackets.ObjectInfo](value)
+    if not isinstance(value, QList[QRemoteObjectPackets.ObjectInfo]):
+      raise TypeException(
+          'rxObjects', value, QList[QRemoteObjectPackets.ObjectInfo])
+    #  writes the data member QRemoteObjectPackets::ObjectInfoList
+    #      QRemoteObjectNodePrivate::rxObjects
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate9rxObjects',
+        self._valueOf(value),
+    )
+
+  @rxArgs.SET
+  def _setRxArgs(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QRemoteObjectNodePrivate::rxArgs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('rxArgs', value, QList[QVariant])
+    #  writes the data member QVariantList QRemoteObjectNodePrivate::rxArgs
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate6rxArgs', self._valueOf(value),
+    )
+
+  @rxValue.SET
+  def _setRxValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QRemoteObjectNodePrivate::rxValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('rxValue', value, QVariant)
+    #  writes the data member QVariant QRemoteObjectNodePrivate::rxValue
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate7rxValue',
+        self._valueOf(value),
+    )
+
+  @persistedStore.SET
+  def _setPersistedStore(
+      self,
+      value: QRemoteObjectAbstractPersistedStore,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectAbstractPersistedStore *
+    QRemoteObjectNodePrivate::persistedStore'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectAbstractPersistedStore
+    if not isinstance(value, (QRemoteObjectAbstractPersistedStore, NoneType)):
+      raise TypeException(
+          'persistedStore', value, QRemoteObjectAbstractPersistedStore, NoneType)
+    #  writes the data member QRemoteObjectAbstractPersistedStore *
+    #      QRemoteObjectNodePrivate::persistedStore
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate14persistedStore',
+        self._addressOf(value),
+    )
+
+  @m_heartbeatInterval.SET
+  def _setM_heartbeatInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRemoteObjectNodePrivate::m_heartbeatInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_heartbeatInterval', value, int)
+    #  writes the data member int
+    #      QRemoteObjectNodePrivate::m_heartbeatInterval
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate19m_heartbeatInterval', value,
+    )
+
+  @dynamicTypeManager.SET
+  def _setDynamicTypeManager(
+      self,
+      value: QRemoteObjectMetaObjectManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectMetaObjectManager
+    QRemoteObjectNodePrivate::dynamicTypeManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectMetaObjectManager
+    if not isinstance(value, QRemoteObjectMetaObjectManager):
+      raise TypeException(
+          'dynamicTypeManager', value, QRemoteObjectMetaObjectManager)
+    #  writes the data member QRemoteObjectMetaObjectManager
+    #      QRemoteObjectNodePrivate::dynamicTypeManager
+    self.uglySide.call(
+        'ritual_set_24QRemoteObjectNodePrivate18dynamicTypeManager',
+        self._valueOf(value),
+    )
 
   @overload(QRemoteObjectNode.ErrorCode)
   def setLastError(self, errorCode: QRemoteObjectNode.ErrorCode) -> None:

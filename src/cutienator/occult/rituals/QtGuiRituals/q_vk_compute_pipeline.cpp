@@ -153,3 +153,70 @@ void ritual_own_ZN18QVkComputePipeline7destroyEv(QVkComputePipeline *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member VkPipelineLayout QVkComputePipeline::layout
+extern "C" Q_DECL_EXPORT
+VkPipelineLayout ritual_get_18QVkComputePipeline6layout(
+    QVkComputePipeline *self) {
+  return self->layout;
+}
+
+//  writes the data member VkPipelineLayout QVkComputePipeline::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVkComputePipeline6layout(
+    QVkComputePipeline *self,
+    VkPipelineLayout value) {
+  self->layout = value;
+}
+
+//  reads the data member VkPipeline QVkComputePipeline::pipeline
+extern "C" Q_DECL_EXPORT
+VkPipeline ritual_get_18QVkComputePipeline8pipeline(
+    QVkComputePipeline *self) {
+  return self->pipeline;
+}
+
+//  writes the data member VkPipeline QVkComputePipeline::pipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVkComputePipeline8pipeline(
+    QVkComputePipeline *self,
+    VkPipeline value) {
+  self->pipeline = value;
+}
+
+//  reads the data member int QVkComputePipeline::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QVkComputePipeline19lastActiveFrameSlot(
+    QVkComputePipeline *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkComputePipeline::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVkComputePipeline19lastActiveFrameSlot(
+    QVkComputePipeline *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  reads the data member uint QVkComputePipeline::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QVkComputePipeline10generation(QVkComputePipeline *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QVkComputePipeline::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QVkComputePipeline10generation(
+    QVkComputePipeline *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

@@ -4,6 +4,8 @@
     "QtCore/qpropertyprivate.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QUntypedPropertyDataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QUntypedPropertyDataD1Ev": ["nothing", "address"],
+    "ritual_ZN20QUntypedPropertyDataC1Ev": ["address"],
+    "ritual_ZN20QUntypedPropertyDataC1ERKS_": ["address", "address"]
   }
 }

@@ -349,3 +349,347 @@ bool ritual_take_Qt3DExtras_QGoochMaterialPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QGoochMaterialPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QGoochMaterialPrivate::m_effect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras21QGoochMaterialPrivate8m_effect(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_effect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QGoochMaterialPrivate::m_effect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate8m_effect(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_effect = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_diffuseParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate18m_diffuseParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_diffuseParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_diffuseParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate18m_diffuseParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_diffuseParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_specularParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate19m_specularParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_specularParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_specularParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate19m_specularParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_specularParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_coolParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_coolParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_coolParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_coolParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_coolParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_coolParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_warmParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_warmParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_warmParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_warmParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_warmParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_warmParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_alphaParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate16m_alphaParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_alphaParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_alphaParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate16m_alphaParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_alphaParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_betaParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_betaParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_betaParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_betaParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_betaParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_betaParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_shininessParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras21QGoochMaterialPrivate20m_shininessParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_shininessParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QGoochMaterialPrivate::m_shininessParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate20m_shininessParameter(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_shininessParameter = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras21QGoochMaterialPrivate14m_gl3Technique(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_gl3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate14m_gl3Technique(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_gl3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras21QGoochMaterialPrivate14m_gl2Technique(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_gl2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate14m_gl2Technique(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_gl2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_es2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras21QGoochMaterialPrivate14m_es2Technique(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_es2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_es2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate14m_es2Technique(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_es2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_rhiTechnique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras21QGoochMaterialPrivate14m_rhiTechnique(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_rhiTechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QGoochMaterialPrivate::m_rhiTechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate14m_rhiTechnique(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_rhiTechnique = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_gl3RenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_gl3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_gl3RenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_gl3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_gl2RenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_gl2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_gl2RenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_gl2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_es2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_es2RenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_es2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_es2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_es2RenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_es2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_rhiRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras21QGoochMaterialPrivate15m_rhiRenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_rhiRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QGoochMaterialPrivate::m_rhiRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate15m_rhiRenderPass(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_rhiRenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras21QGoochMaterialPrivate11m_gl3Shader(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_gl3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate11m_gl3Shader(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_gl3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl2ES2Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras21QGoochMaterialPrivate14m_gl2ES2Shader(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_gl2ES2Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QGoochMaterialPrivate::m_gl2ES2Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate14m_gl2ES2Shader(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_gl2ES2Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QGoochMaterialPrivate::m_rhiShader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras21QGoochMaterialPrivate11m_rhiShader(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_rhiShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QGoochMaterialPrivate::m_rhiShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate11m_rhiShader(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_rhiShader = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QGoochMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras21QGoochMaterialPrivate11m_filterKey(
+    Qt3DExtras::QGoochMaterialPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QGoochMaterialPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QGoochMaterialPrivate11m_filterKey(
+    Qt3DExtras::QGoochMaterialPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}

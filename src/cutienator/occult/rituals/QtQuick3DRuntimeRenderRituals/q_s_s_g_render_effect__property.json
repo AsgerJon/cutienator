@@ -9,6 +9,29 @@
     "ritual_ZN16QSSGRenderEffect8PropertyC1ERK10QByteArrayS3_RK8QVariantN21QSSGRenderShaderValue4TypeEi": [
       "address", "address", "address", "address", "unsigned int", "int"
     ],
-    "ritual_ZN16QSSGRenderEffect8PropertyD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderEffect8PropertyD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGRenderEffect8PropertyC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSSGRenderEffect8Property4name": ["address", "address"],
+    "ritual_set_16QSSGRenderEffect8Property4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect8Property8typeName": ["address", "address"],
+    "ritual_set_16QSSGRenderEffect8Property8typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect8Property5value": ["address", "address"],
+    "ritual_set_16QSSGRenderEffect8Property5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect8Property14shaderDataType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect8Property14shaderDataType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSSGRenderEffect8Property3pid": ["int", "address"],
+    "ritual_set_16QSSGRenderEffect8Property3pid": [
+      "nothing", "address", "int"
+    ]
   }
 }

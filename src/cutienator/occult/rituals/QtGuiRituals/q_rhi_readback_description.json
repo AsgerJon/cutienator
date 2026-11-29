@@ -25,6 +25,23 @@
     "ritual_ZN23QRhiReadbackDescription7setRectERK5QRect": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN23QRhiReadbackDescriptionD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRhiReadbackDescriptionD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRhiReadbackDescriptionC1ERKS_": ["address", "address"],
+    "ritual_get_23QRhiReadbackDescription9m_texture": ["address", "address"],
+    "ritual_set_23QRhiReadbackDescription9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRhiReadbackDescription7m_layer": ["int", "address"],
+    "ritual_set_23QRhiReadbackDescription7m_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QRhiReadbackDescription7m_level": ["int", "address"],
+    "ritual_set_23QRhiReadbackDescription7m_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QRhiReadbackDescription6m_rect": ["address", "address"],
+    "ritual_set_23QRhiReadbackDescription6m_rect": [
+      "nothing", "address", "address"
+    ]
   }
 }

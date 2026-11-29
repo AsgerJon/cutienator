@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QMediaRecorder
@@ -54,7 +56,10 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   'setOutputDevice', 'updateAutoStop', 'stateChanged', 'durationChanged',
   'actualLocationChanged', 'updateError', 'metaDataChanged', 'mediaRecorder',
   'findActualLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QPlatformMediaRecorder that Python can read are attributes, 5 in all: 'q',
+  'm_actualLocation', 'm_outputLocation', 'm_duration', 'm_state'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +185,83 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMediaRecorder, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q = Field()
+  m_actualLocation = Field()
+  m_outputLocation = Field()
+  m_duration = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.GET
+  def _getQ(self) -> Optional[QMediaRecorder]:
+    """
+    Reads Qt's data member 'QMediaRecorder * QPlatformMediaRecorder::q'.
+    """
+    #  reads the data member QMediaRecorder * QPlatformMediaRecorder::q
+    address = self.uglySide.call('ritual_get_22QPlatformMediaRecorder1q')
+    return QMediaRecorder._cuteAt(address)
+
+  @m_actualLocation.GET
+  def _getM_actualLocation(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QPlatformMediaRecorder::m_actualLocation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformMediaRecorder. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QPlatformMediaRecorder::m_actualLocation
+    address = self.uglySide.call(
+        'ritual_get_22QPlatformMediaRecorder16m_actualLocation',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_outputLocation.GET
+  def _getM_outputLocation(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QPlatformMediaRecorder::m_outputLocation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformMediaRecorder. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QPlatformMediaRecorder::m_outputLocation
+    address = self.uglySide.call(
+        'ritual_get_22QPlatformMediaRecorder16m_outputLocation',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QPlatformMediaRecorder::m_duration'.
+    """
+    #  reads the data member qint64 QPlatformMediaRecorder::m_duration
+    return self.uglySide.call(
+        'ritual_get_22QPlatformMediaRecorder10m_duration',
+    )
+
+  @m_state.GET
+  def _getM_state(self) -> QMediaRecorder.RecorderState:
+    """
+    Reads Qt's data member 'QMediaRecorder::RecorderState
+    QPlatformMediaRecorder::m_state'.
+    """
+    #  reads the data member QMediaRecorder::RecorderState
+    #      QPlatformMediaRecorder::m_state
+    return QMediaRecorder.RecorderState(self.uglySide.call(
+        'ritual_get_22QPlatformMediaRecorder7m_state',
+    ))
 
   @overload(QUrl)
   def isLocationWritable(self, location: QUrl) -> bool:
@@ -395,6 +471,77 @@ class QPlatformMediaRecorder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q.SET
+  def _setQ(self, value: QMediaRecorder) -> None:
+    """
+    Writes Qt's data member 'QMediaRecorder * QPlatformMediaRecorder::q'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMediaRecorder, NoneType)):
+      raise TypeException('q', value, QMediaRecorder, NoneType)
+    #  writes the data member QMediaRecorder * QPlatformMediaRecorder::q
+    self.uglySide.call(
+        'ritual_set_22QPlatformMediaRecorder1q', self._addressOf(value),
+    )
+
+  @m_actualLocation.SET
+  def _setM_actualLocation(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QPlatformMediaRecorder::m_actualLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_actualLocation', value, QUrl)
+    #  writes the data member QUrl QPlatformMediaRecorder::m_actualLocation
+    self.uglySide.call(
+        'ritual_set_22QPlatformMediaRecorder16m_actualLocation',
+        self._valueOf(value),
+    )
+
+  @m_outputLocation.SET
+  def _setM_outputLocation(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QPlatformMediaRecorder::m_outputLocation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_outputLocation', value, QUrl)
+    #  writes the data member QUrl QPlatformMediaRecorder::m_outputLocation
+    self.uglySide.call(
+        'ritual_set_22QPlatformMediaRecorder16m_outputLocation',
+        self._valueOf(value),
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QPlatformMediaRecorder::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member qint64 QPlatformMediaRecorder::m_duration
+    self.uglySide.call(
+        'ritual_set_22QPlatformMediaRecorder10m_duration', value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QMediaRecorder.RecorderState) -> None:
+    """
+    Writes Qt's data member 'QMediaRecorder::RecorderState
+    QPlatformMediaRecorder::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaRecorder.RecorderState):
+      raise TypeException('m_state', value, QMediaRecorder.RecorderState)
+    #  writes the data member QMediaRecorder::RecorderState
+    #      QPlatformMediaRecorder::m_state
+    self.uglySide.call(
+        'ritual_set_22QPlatformMediaRecorder7m_state', value.value,
+    )
 
   @overload(QMediaMetaData)
   def setMetaData(self, metaData: QMediaMetaData) -> None:

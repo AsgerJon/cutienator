@@ -179,3 +179,26 @@ void ritual_own_ZN10Qt3DExtras19QSpriteSheetPrivate15updateTransformEv(
     Qt3DExtras::QSpriteSheetPrivate *self) {
   self->Qt3DExtras::QSpriteSheetPrivate::updateTransform();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QSpriteSheetItem *>
+//      Qt3DExtras::QSpriteSheetPrivate::m_sprites
+extern "C" Q_DECL_EXPORT
+QList<Qt3DExtras::QSpriteSheetItem *> *ritual_get_10Qt3DExtras19QSpriteSheetPrivate9m_sprites(
+    Qt3DExtras::QSpriteSheetPrivate *self) {
+  return &self->m_sprites;
+}
+
+//  writes the data member QList<QSpriteSheetItem *>
+//      Qt3DExtras::QSpriteSheetPrivate::m_sprites
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras19QSpriteSheetPrivate9m_sprites(
+    Qt3DExtras::QSpriteSheetPrivate *self,
+    const QList<Qt3DExtras::QSpriteSheetItem *> *value) {
+  self->m_sprites = *value;
+}

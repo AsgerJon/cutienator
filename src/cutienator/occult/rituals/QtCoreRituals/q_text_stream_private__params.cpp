@@ -61,3 +61,135 @@ void ritual_ZN18QTextStreamPrivate6ParamsD1Ev(
     QTextStreamPrivate::Params *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qchar.h>
+
+//  QTextStreamPrivate::Params::Params()
+extern "C" Q_DECL_EXPORT
+QTextStreamPrivate::Params *ritual_ZN18QTextStreamPrivate6ParamsC1Ev() {
+  return new QTextStreamPrivate::Params();
+}
+
+//  QTextStreamPrivate::Params::Params(const QTextStreamPrivate::Params
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTextStreamPrivate::Params *ritual_ZN18QTextStreamPrivate6ParamsC1ERKS0_(
+    const QTextStreamPrivate::Params *other) {
+  return new QTextStreamPrivate::Params(*other);
+}
+
+//  reads the data member int QTextStreamPrivate::Params::realNumberPrecision
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextStreamPrivate6Params19realNumberPrecision(
+    QTextStreamPrivate::Params *self) {
+  return self->realNumberPrecision;
+}
+
+//  writes the data member int
+//      QTextStreamPrivate::Params::realNumberPrecision
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params19realNumberPrecision(
+    QTextStreamPrivate::Params *self,
+    int value) {
+  self->realNumberPrecision = value;
+}
+
+//  reads the data member int QTextStreamPrivate::Params::integerBase
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextStreamPrivate6Params11integerBase(
+    QTextStreamPrivate::Params *self) {
+  return self->integerBase;
+}
+
+//  writes the data member int QTextStreamPrivate::Params::integerBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params11integerBase(
+    QTextStreamPrivate::Params *self,
+    int value) {
+  self->integerBase = value;
+}
+
+//  reads the data member int QTextStreamPrivate::Params::fieldWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextStreamPrivate6Params10fieldWidth(
+    QTextStreamPrivate::Params *self) {
+  return self->fieldWidth;
+}
+
+//  writes the data member int QTextStreamPrivate::Params::fieldWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params10fieldWidth(
+    QTextStreamPrivate::Params *self,
+    int value) {
+  self->fieldWidth = value;
+}
+
+//  reads the data member QChar QTextStreamPrivate::Params::padChar
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_18QTextStreamPrivate6Params7padChar(
+    QTextStreamPrivate::Params *self) {
+  return &self->padChar;
+}
+
+//  writes the data member QChar QTextStreamPrivate::Params::padChar
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params7padChar(
+    QTextStreamPrivate::Params *self,
+    const QChar *value) {
+  self->padChar = *value;
+}
+
+//  reads the data member QTextStream::FieldAlignment
+//      QTextStreamPrivate::Params::fieldAlignment
+extern "C" Q_DECL_EXPORT
+QTextStream::FieldAlignment ritual_get_18QTextStreamPrivate6Params14fieldAlignment(
+    QTextStreamPrivate::Params *self) {
+  return self->fieldAlignment;
+}
+
+//  writes the data member QTextStream::FieldAlignment
+//      QTextStreamPrivate::Params::fieldAlignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params14fieldAlignment(
+    QTextStreamPrivate::Params *self,
+    QTextStream::FieldAlignment value) {
+  self->fieldAlignment = value;
+}
+
+//  reads the data member QTextStream::RealNumberNotation
+//      QTextStreamPrivate::Params::realNumberNotation
+extern "C" Q_DECL_EXPORT
+QTextStream::RealNumberNotation ritual_get_18QTextStreamPrivate6Params18realNumberNotation(
+    QTextStreamPrivate::Params *self) {
+  return self->realNumberNotation;
+}
+
+//  writes the data member QTextStream::RealNumberNotation
+//      QTextStreamPrivate::Params::realNumberNotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params18realNumberNotation(
+    QTextStreamPrivate::Params *self,
+    QTextStream::RealNumberNotation value) {
+  self->realNumberNotation = value;
+}
+
+//  reads the data member QTextStream::NumberFlags
+//      QTextStreamPrivate::Params::numberFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTextStreamPrivate6Params11numberFlags(
+    QTextStreamPrivate::Params *self) {
+  return static_cast<int>(self->numberFlags.toInt());
+}
+
+//  writes the data member QTextStream::NumberFlags
+//      QTextStreamPrivate::Params::numberFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTextStreamPrivate6Params11numberFlags(
+    QTextStreamPrivate::Params *self,
+    int value) {
+  self->numberFlags = QFlags<QTextStream::NumberFlag>::fromInt(value);
+}

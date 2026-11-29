@@ -268,3 +268,73 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST14BreakStatement18lastSourceLoc
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::BreakStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::BreakStatement::label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST14BreakStatement5label(
+    QQmlJS::AST::BreakStatement *self) {
+  return new QString(self->label.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::BreakStatement::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14BreakStatement5label(
+    QQmlJS::AST::BreakStatement *self,
+    const QString *value) {
+  self->label = QStringView(*value);
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::BreakStatement::breakToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14BreakStatement10breakToken(
+    QQmlJS::AST::BreakStatement *self) {
+  return &self->breakToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::BreakStatement::breakToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14BreakStatement10breakToken(
+    QQmlJS::AST::BreakStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->breakToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::BreakStatement::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14BreakStatement15identifierToken(
+    QQmlJS::AST::BreakStatement *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::BreakStatement::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14BreakStatement15identifierToken(
+    QQmlJS::AST::BreakStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::BreakStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST14BreakStatement14semicolonToken(
+    QQmlJS::AST::BreakStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::BreakStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST14BreakStatement14semicolonToken(
+    QQmlJS::AST::BreakStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

@@ -1050,6 +1050,31 @@
     ],
     "ritual_ZN19QQmlJSCodeGenerator6rejectI7QStringEET_RKS1_": [
       "text", "address", "text"
+    ],
+    "ritual_get_19QQmlJSCodeGenerator6m_body": ["text", "address"],
+    "ritual_set_19QQmlJSCodeGenerator6m_body": ["nothing", "address", "text"],
+    "ritual_get_19QQmlJSCodeGenerator9m_context": ["address", "address"],
+    "ritual_set_19QQmlJSCodeGenerator9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSCodeGenerator20m_skipUntilNextLabel": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQmlJSCodeGenerator20m_skipUntilNextLabel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QQmlJSCodeGenerator10m_includes": ["address", "address"],
+    "ritual_set_19QQmlJSCodeGenerator10m_includes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSCodeGenerator26m_lookupSignaturesRecorder": [
+      "address", "address"
+    ],
+    "ritual_get_19QQmlJSCodeGenerator17m_noAotValidation": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQmlJSCodeGenerator17m_noAotValidation": [
+      "nothing", "address", "bool"
     ]
   }
 }

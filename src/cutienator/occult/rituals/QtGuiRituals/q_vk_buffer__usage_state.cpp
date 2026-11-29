@@ -21,3 +21,54 @@ void ritual_ZN9QVkBuffer10UsageStateD1Ev(QVkBuffer::UsageState *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkBuffer::UsageState::UsageState()
+extern "C" Q_DECL_EXPORT
+QVkBuffer::UsageState *ritual_ZN9QVkBuffer10UsageStateC1Ev() {
+  return new QVkBuffer::UsageState();
+}
+
+//  QVkBuffer::UsageState::UsageState(const QVkBuffer::UsageState &other)
+extern "C" Q_DECL_EXPORT
+QVkBuffer::UsageState *ritual_ZN9QVkBuffer10UsageStateC1ERKS0_(
+    const QVkBuffer::UsageState *other) {
+  return new QVkBuffer::UsageState(*other);
+}
+
+//  reads the data member VkAccessFlags QVkBuffer::UsageState::access
+extern "C" Q_DECL_EXPORT
+VkAccessFlags ritual_get_9QVkBuffer10UsageState6access(
+    QVkBuffer::UsageState *self) {
+  return self->access;
+}
+
+//  writes the data member VkAccessFlags QVkBuffer::UsageState::access
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QVkBuffer10UsageState6access(
+    QVkBuffer::UsageState *self,
+    VkAccessFlags value) {
+  self->access = value;
+}
+
+//  reads the data member VkPipelineStageFlags QVkBuffer::UsageState::stage
+extern "C" Q_DECL_EXPORT
+VkPipelineStageFlags ritual_get_9QVkBuffer10UsageState5stage(
+    QVkBuffer::UsageState *self) {
+  return self->stage;
+}
+
+//  writes the data member VkPipelineStageFlags QVkBuffer::UsageState::stage
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QVkBuffer10UsageState5stage(
+    QVkBuffer::UsageState *self,
+    VkPipelineStageFlags value) {
+  self->stage = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

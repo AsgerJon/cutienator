@@ -14,6 +14,23 @@
     "ritual_ZNK12QPainterPath7ElementneERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN12QPainterPath7ElementD1Ev": ["nothing", "address"]
+    "ritual_ZN12QPainterPath7ElementD1Ev": ["nothing", "address"],
+    "ritual_ZN12QPainterPath7ElementC1Ev": ["address"],
+    "ritual_ZN12QPainterPath7ElementC1ERKS0_": ["address", "address"],
+    "ritual_get_12QPainterPath7Element1x": ["double", "address"],
+    "ritual_set_12QPainterPath7Element1x": ["nothing", "address", "double"],
+    "ritual_get_12QPainterPath7Element1y": ["double", "address"],
+    "ritual_set_12QPainterPath7Element1y": ["nothing", "address", "double"],
+    "ritual_get_12QPainterPath7Element4type": ["int", "address"],
+    "ritual_set_12QPainterPath7Element4type": ["nothing", "address", "int"],
+    "ritual_list_make_QPainterPath__Element": ["address"],
+    "ritual_list_add_QPainterPath__Element": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QPainterPath__Element": ["long long", "address"],
+    "ritual_list_at_QPainterPath__Element": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QPainterPath__Element": ["nothing", "address"]
   }
 }

@@ -6,6 +6,11 @@
   ],
   "sigils": {
     "ritual_ZN18QTextObjectHandlerC1Ev": ["address"],
-    "ritual_ZN18QTextObjectHandlerD1Ev": ["nothing", "address"]
+    "ritual_ZN18QTextObjectHandlerD1Ev": ["nothing", "address"],
+    "ritual_ZN18QTextObjectHandlerC1ERKS_": ["address", "address"],
+    "ritual_get_18QTextObjectHandler5iface": ["address", "address"],
+    "ritual_set_18QTextObjectHandler5iface": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -40,6 +40,30 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render26FilterProximityDistanceJob10isRequiredEv": [
       "bool", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob20m_proximityFilterIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob20m_proximityFilterIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob14m_targetEntity": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob14m_targetEntity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render26FilterProximityDistanceJob26m_distanceThresholdSquared": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render26FilterProximityDistanceJob26m_distanceThresholdSquared": [
+      "nothing", "address", "float"
     ]
   }
 }

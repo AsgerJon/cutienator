@@ -48,6 +48,28 @@
     "ritual_own_ZN22QHttpMultiPartIODevice5resetEv": ["bool", "address"],
     "ritual_own_ZN22QHttpMultiPartIODevice8readDataEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_get_22QHttpMultiPartIODevice9multiPart": ["address", "address"],
+    "ritual_set_22QHttpMultiPartIODevice9multiPart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QHttpMultiPartIODevice11readPointer": [
+      "long long", "address"
+    ],
+    "ritual_set_22QHttpMultiPartIODevice11readPointer": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QHttpMultiPartIODevice11partOffsets": [
+      "address", "address"
+    ],
+    "ritual_set_22QHttpMultiPartIODevice11partOffsets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QHttpMultiPartIODevice10deviceSize": [
+      "long long", "address"
+    ],
+    "ritual_set_22QHttpMultiPartIODevice10deviceSize": [
+      "nothing", "address", "long long"
     ]
   }
 }

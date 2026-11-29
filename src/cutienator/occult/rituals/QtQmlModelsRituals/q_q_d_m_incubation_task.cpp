@@ -423,3 +423,84 @@ void ritual_own_ZN18QQDMIncubationTask15setInitialStateEP7QObject(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlDelegateModelItem *
+//      QQDMIncubationTask::incubating
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItem *ritual_get_18QQDMIncubationTask10incubating(
+    QQDMIncubationTask *self) {
+  return self->incubating;
+}
+
+//  writes the data member QQmlDelegateModelItem *
+//      QQDMIncubationTask::incubating
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQDMIncubationTask10incubating(
+    QQDMIncubationTask *self,
+    QQmlDelegateModelItem *value) {
+  self->incubating = value;
+}
+
+//  reads the data member QQmlDelegateModelPrivate * QQDMIncubationTask::vdm
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelPrivate *ritual_get_18QQDMIncubationTask3vdm(
+    QQDMIncubationTask *self) {
+  return self->vdm;
+}
+
+//  writes the data member QQmlDelegateModelPrivate * QQDMIncubationTask::vdm
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQDMIncubationTask3vdm(
+    QQDMIncubationTask *self,
+    QQmlDelegateModelPrivate *value) {
+  self->vdm = value;
+}
+
+//  QList<QQDMIncubationTask *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQDMIncubationTask *> *ritual_list_make_QQDMIncubationTask_ptr() {
+  return new QList<QQDMIncubationTask *>();
+}
+
+//  void QList<QQDMIncubationTask *>::append(const QQDMIncubationTask *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQDMIncubationTask_ptr(
+    QList<QQDMIncubationTask *> *self,
+    QQDMIncubationTask *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQDMIncubationTask *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQDMIncubationTask_ptr(
+    const QList<QQDMIncubationTask *> *self) {
+  return self->size();
+}
+
+//  const QQDMIncubationTask * &QList<QQDMIncubationTask *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQDMIncubationTask *ritual_list_at_QQDMIncubationTask_ptr(
+    const QList<QQDMIncubationTask *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQDMIncubationTask *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQDMIncubationTask_ptr(
+    QList<QQDMIncubationTask *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

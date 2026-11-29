@@ -709,3 +709,99 @@ void ritual_own_ZN23QSurface3DSeriesPrivate15createItemLabelEv(
     QSurface3DSeriesPrivate *self) {
   self->QSurface3DSeriesPrivate::createItemLabel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPoint QSurface3DSeriesPrivate::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_23QSurface3DSeriesPrivate15m_selectedPoint(
+    QSurface3DSeriesPrivate *self) {
+  return &self->m_selectedPoint;
+}
+
+//  writes the data member QPoint QSurface3DSeriesPrivate::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSurface3DSeriesPrivate15m_selectedPoint(
+    QSurface3DSeriesPrivate *self,
+    const QPoint *value) {
+  self->m_selectedPoint = *value;
+}
+
+//  reads the data member bool QSurface3DSeriesPrivate::m_flatShadingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSurface3DSeriesPrivate20m_flatShadingEnabled(
+    QSurface3DSeriesPrivate *self) {
+  return self->m_flatShadingEnabled;
+}
+
+//  writes the data member bool QSurface3DSeriesPrivate::m_flatShadingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSurface3DSeriesPrivate20m_flatShadingEnabled(
+    QSurface3DSeriesPrivate *self,
+    bool value) {
+  self->m_flatShadingEnabled = value;
+}
+
+//  reads the data member QSurface3DSeries::DrawFlags
+//      QSurface3DSeriesPrivate::m_drawMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QSurface3DSeriesPrivate10m_drawMode(
+    QSurface3DSeriesPrivate *self) {
+  return static_cast<int>(self->m_drawMode.toInt());
+}
+
+//  writes the data member QSurface3DSeries::DrawFlags
+//      QSurface3DSeriesPrivate::m_drawMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSurface3DSeriesPrivate10m_drawMode(
+    QSurface3DSeriesPrivate *self,
+    int value) {
+  self->m_drawMode = QFlags<QSurface3DSeries::DrawFlag>::fromInt(value);
+}
+
+//  reads the data member QImage QSurface3DSeriesPrivate::m_texture
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_23QSurface3DSeriesPrivate9m_texture(
+    QSurface3DSeriesPrivate *self) {
+  return &self->m_texture;
+}
+
+//  writes the data member QImage QSurface3DSeriesPrivate::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSurface3DSeriesPrivate9m_texture(
+    QSurface3DSeriesPrivate *self,
+    const QImage *value) {
+  self->m_texture = *value;
+}
+
+//  reads the data member QString QSurface3DSeriesPrivate::m_textureFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QSurface3DSeriesPrivate13m_textureFile(
+    QSurface3DSeriesPrivate *self) {
+  return new QString(self->m_textureFile);
+}
+
+//  writes the data member QString QSurface3DSeriesPrivate::m_textureFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSurface3DSeriesPrivate13m_textureFile(
+    QSurface3DSeriesPrivate *self,
+    const QString *value) {
+  self->m_textureFile = *value;
+}
+
+//  reads the data member QColor QSurface3DSeriesPrivate::m_wireframeColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_23QSurface3DSeriesPrivate16m_wireframeColor(
+    QSurface3DSeriesPrivate *self) {
+  return &self->m_wireframeColor;
+}
+
+//  writes the data member QColor QSurface3DSeriesPrivate::m_wireframeColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSurface3DSeriesPrivate16m_wireframeColor(
+    QSurface3DSeriesPrivate *self,
+    const QColor *value) {
+  self->m_wireframeColor = *value;
+}

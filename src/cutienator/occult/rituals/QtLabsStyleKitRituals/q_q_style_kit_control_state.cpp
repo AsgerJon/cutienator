@@ -214,3 +214,22 @@ void ritual_ZN22QQStyleKitControlState15verticalChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQSK::State QQStyleKitControlState::m_nestedState
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQStyleKitControlState13m_nestedState(
+    QQStyleKitControlState *self) {
+  return static_cast<int>(self->m_nestedState.toInt());
+}
+
+//  writes the data member QQSK::State QQStyleKitControlState::m_nestedState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQStyleKitControlState13m_nestedState(
+    QQStyleKitControlState *self,
+    int value) {
+  self->m_nestedState = QFlags<QQSK::StateFlag>::fromInt(value);
+}

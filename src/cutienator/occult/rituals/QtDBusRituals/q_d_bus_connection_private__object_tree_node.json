@@ -20,6 +20,33 @@
     ],
     "ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QDBusConnectionPrivate14ObjectTreeNode4name": [
+      "text", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate14ObjectTreeNode4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate14ObjectTreeNode13interfaceName": [
+      "text", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate14ObjectTreeNode13interfaceName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QDBusConnectionPrivate14ObjectTreeNode5flags": [
+      "int", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate14ObjectTreeNode5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QDBusConnectionPrivate14ObjectTreeNode8children": [
+      "address", "address"
+    ],
+    "ritual_set_22QDBusConnectionPrivate14ObjectTreeNode8children": [
+      "nothing", "address", "address"
     ]
   }
 }

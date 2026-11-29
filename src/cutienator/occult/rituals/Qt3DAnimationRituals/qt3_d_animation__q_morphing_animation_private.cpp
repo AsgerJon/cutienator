@@ -199,3 +199,251 @@ const Qt3DAnimation::QMorphingAnimation *ritual_ZNK13Qt3DAnimation25QMorphingAni
     const Qt3DAnimation::QMorphingAnimationPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <Qt3DAnimation/qmorphtarget.h>
+#include <QtCore/qeasingcurve.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member float
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_minposition
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate13m_minposition(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_minposition;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_minposition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate13m_minposition(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    float value) {
+  self->m_minposition = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_maxposition
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate13m_maxposition(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_maxposition;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_maxposition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate13m_maxposition(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    float value) {
+  self->m_maxposition = value;
+}
+
+//  reads the data member QVector<float>
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_targetPositions
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate17m_targetPositions(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return &self->m_targetPositions;
+}
+
+//  writes the data member QVector<float>
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_targetPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate17m_targetPositions(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QList<float> *value) {
+  self->m_targetPositions = *value;
+}
+
+//  reads the data member QVector<float>
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_morphKey
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate10m_morphKey(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return &self->m_morphKey;
+}
+
+//  writes the data member QVector<float>
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_morphKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate10m_morphKey(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QList<float> *value) {
+  self->m_morphKey = *value;
+}
+
+//  reads the data member QStringList
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_attributeNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate16m_attributeNames(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return &self->m_attributeNames;
+}
+
+//  writes the data member QStringList
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_attributeNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate16m_attributeNames(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QList<QString> *value) {
+  self->m_attributeNames = *value;
+}
+
+//  reads the data member QVector<Qt3DAnimation::QMorphTarget *>
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_morphTargets
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QMorphTarget *> *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate14m_morphTargets(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return &self->m_morphTargets;
+}
+
+//  writes the data member QVector<Qt3DAnimation::QMorphTarget *>
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_morphTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate14m_morphTargets(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QList<Qt3DAnimation::QMorphTarget *> *value) {
+  self->m_morphTargets = *value;
+}
+
+//  reads the data member QMorphTarget *
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_flattened
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QMorphTarget *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate11m_flattened(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_flattened;
+}
+
+//  writes the data member QMorphTarget *
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_flattened
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate11m_flattened(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    Qt3DAnimation::QMorphTarget *value) {
+  self->m_flattened = value;
+}
+
+//  reads the data member QMorphingAnimation::Method
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_method
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QMorphingAnimation::Method ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate8m_method(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_method;
+}
+
+//  writes the data member QMorphingAnimation::Method
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_method
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate8m_method(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    Qt3DAnimation::QMorphingAnimation::Method value) {
+  self->m_method = value;
+}
+
+//  reads the data member QEasingCurve
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate8m_easing(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return &self->m_easing;
+}
+
+//  writes the data member QEasingCurve
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate8m_easing(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QEasingCurve *value) {
+  self->m_easing = *value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_interpolator
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate14m_interpolator(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_interpolator;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_interpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate14m_interpolator(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    float value) {
+  self->m_interpolator = value;
+}
+
+//  reads the data member Qt3DRender::QGeometryRenderer *
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_target
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QGeometryRenderer *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate8m_target(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_target;
+}
+
+//  writes the data member Qt3DRender::QGeometryRenderer *
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate8m_target(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    Qt3DRender::QGeometryRenderer *value) {
+  self->m_target = value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_targetName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate12m_targetName(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return new QString(self->m_targetName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_targetName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate12m_targetName(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QString *value) {
+  self->m_targetName = *value;
+}
+
+//  reads the data member QMorphTarget *
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_currentTarget
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QMorphTarget *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate15m_currentTarget(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return self->m_currentTarget;
+}
+
+//  writes the data member QMorphTarget *
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_currentTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate15m_currentTarget(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    Qt3DAnimation::QMorphTarget *value) {
+  self->m_currentTarget = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_positionConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_13Qt3DAnimation25QMorphingAnimationPrivate20m_positionConnection(
+    Qt3DAnimation::QMorphingAnimationPrivate *self) {
+  return &self->m_positionConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DAnimation::QMorphingAnimationPrivate::m_positionConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation25QMorphingAnimationPrivate20m_positionConnection(
+    Qt3DAnimation::QMorphingAnimationPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_positionConnection = *value;
+}

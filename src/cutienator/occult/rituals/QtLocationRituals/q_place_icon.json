@@ -23,6 +23,11 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK10QPlaceIcon7isEmptyEv": ["bool", "address"],
-    "ritual_ZNK10QPlaceIcon7isEqualERKS_": ["bool", "address", "address"]
+    "ritual_ZNK10QPlaceIcon7isEqualERKS_": ["bool", "address", "address"],
+    "ritual_list_make_QPlaceIcon": ["address"],
+    "ritual_list_add_QPlaceIcon": ["nothing", "address", "address"],
+    "ritual_list_size_QPlaceIcon": ["long long", "address"],
+    "ritual_list_at_QPlaceIcon": ["address", "address", "long long"],
+    "ritual_list_drop_QPlaceIcon": ["nothing", "address"]
   }
 }

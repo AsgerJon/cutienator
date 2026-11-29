@@ -82,3 +82,125 @@ bool ritual_take_Qt3DCore_QJointPrivate(
     void *call) {
   return static_cast<CuteQt3DCore_QJointPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+#include <Qt3DCore/qjoint.h>
+#include <QtGui/qquaternion.h>
+#include <QtGui/qvectornd.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QMatrix4x4
+//      Qt3DCore::QJointPrivate::m_inverseBindMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_8Qt3DCore13QJointPrivate19m_inverseBindMatrix(
+    Qt3DCore::QJointPrivate *self) {
+  return &self->m_inverseBindMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      Qt3DCore::QJointPrivate::m_inverseBindMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate19m_inverseBindMatrix(
+    Qt3DCore::QJointPrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_inverseBindMatrix = *value;
+}
+
+//  reads the data member QList<QJoint *>
+//      Qt3DCore::QJointPrivate::m_childJoints
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QJoint *> *ritual_get_8Qt3DCore13QJointPrivate13m_childJoints(
+    Qt3DCore::QJointPrivate *self) {
+  return &self->m_childJoints;
+}
+
+//  writes the data member QList<QJoint *>
+//      Qt3DCore::QJointPrivate::m_childJoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate13m_childJoints(
+    Qt3DCore::QJointPrivate *self,
+    const QList<Qt3DCore::QJoint *> *value) {
+  self->m_childJoints = *value;
+}
+
+//  reads the data member QQuaternion Qt3DCore::QJointPrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_8Qt3DCore13QJointPrivate10m_rotation(
+    Qt3DCore::QJointPrivate *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion Qt3DCore::QJointPrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate10m_rotation(
+    Qt3DCore::QJointPrivate *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member QVector3D Qt3DCore::QJointPrivate::m_translation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore13QJointPrivate13m_translation(
+    Qt3DCore::QJointPrivate *self) {
+  return &self->m_translation;
+}
+
+//  writes the data member QVector3D Qt3DCore::QJointPrivate::m_translation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate13m_translation(
+    Qt3DCore::QJointPrivate *self,
+    const QVector3D *value) {
+  self->m_translation = *value;
+}
+
+//  reads the data member QVector3D Qt3DCore::QJointPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore13QJointPrivate7m_scale(
+    Qt3DCore::QJointPrivate *self) {
+  return &self->m_scale;
+}
+
+//  writes the data member QVector3D Qt3DCore::QJointPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate7m_scale(
+    Qt3DCore::QJointPrivate *self,
+    const QVector3D *value) {
+  self->m_scale = *value;
+}
+
+//  reads the data member QString Qt3DCore::QJointPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8Qt3DCore13QJointPrivate6m_name(
+    Qt3DCore::QJointPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString Qt3DCore::QJointPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate6m_name(
+    Qt3DCore::QJointPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QJointPrivate::m_eulerRotationAngles
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore13QJointPrivate21m_eulerRotationAngles(
+    Qt3DCore::QJointPrivate *self) {
+  return &self->m_eulerRotationAngles;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QJointPrivate::m_eulerRotationAngles
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QJointPrivate21m_eulerRotationAngles(
+    Qt3DCore::QJointPrivate *self,
+    const QVector3D *value) {
+  self->m_eulerRotationAngles = *value;
+}

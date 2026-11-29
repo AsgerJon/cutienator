@@ -5,6 +5,12 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN7QShader16NativeShaderInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN7QShader16NativeShaderInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN7QShader16NativeShaderInfoC1Ev": ["address"],
+    "ritual_ZN7QShader16NativeShaderInfoC1ERKS0_": ["address", "address"],
+    "ritual_get_7QShader16NativeShaderInfo5flags": ["int", "address"],
+    "ritual_set_7QShader16NativeShaderInfo5flags": [
+      "nothing", "address", "int"
+    ]
   }
 }

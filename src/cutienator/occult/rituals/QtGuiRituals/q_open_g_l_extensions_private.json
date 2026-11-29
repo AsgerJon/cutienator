@@ -5,6 +5,35 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN24QOpenGLExtensionsPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QOpenGLExtensionsPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QOpenGLExtensionsPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QOpenGLExtensionsPrivate9MapBuffer": ["address", "address"],
+    "ritual_set_24QOpenGLExtensionsPrivate9MapBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLExtensionsPrivate16GetBufferSubData": [
+      "address", "address"
+    ],
+    "ritual_set_24QOpenGLExtensionsPrivate16GetBufferSubData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLExtensionsPrivate18DiscardFramebuffer": [
+      "address", "address"
+    ],
+    "ritual_set_24QOpenGLExtensionsPrivate18DiscardFramebuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLExtensionsPrivate18flushVendorChecked": [
+      "bool", "address"
+    ],
+    "ritual_set_24QOpenGLExtensionsPrivate18flushVendorChecked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QOpenGLExtensionsPrivate31flushIsSufficientToSyncContexts": [
+      "bool", "address"
+    ],
+    "ritual_set_24QOpenGLExtensionsPrivate31flushIsSufficientToSyncContexts": [
+      "nothing", "address", "bool"
+    ]
   }
 }

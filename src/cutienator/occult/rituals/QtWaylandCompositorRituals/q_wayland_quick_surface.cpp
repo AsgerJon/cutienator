@@ -339,3 +339,30 @@ void ritual_drop_QWaylandQuickSurface__QQmlListProperty_QObject(
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QObject *> QWaylandQuickSurface::m_children
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_20QWaylandQuickSurface10m_children(
+    QWaylandQuickSurface *self) {
+  return &self->m_children;
+}
+
+//  writes the data member QList<QObject *> QWaylandQuickSurface::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWaylandQuickSurface10m_children(
+    QWaylandQuickSurface *self,
+    const QList<QObject *> *value) {
+  self->m_children = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)
+#endif  // QT_CONFIG(wayland_compositor_quick)

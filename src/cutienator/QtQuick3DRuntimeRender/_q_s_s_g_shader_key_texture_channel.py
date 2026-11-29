@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -43,7 +44,7 @@ class QSSGShaderKeyTextureChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSSGShaderKeyTextureChannel yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -139,6 +140,18 @@ class QSSGShaderKeyTextureChannel(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyTextureChannel:
+    """
+    Gives a new QSSGShaderKeyTextureChannel made by Qt's copy constructor: a
+    C++ QSSGShaderKeyTextureChannel of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGShaderKeyTextureChannel(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyTextureChannel:
+    """As '__copy__': C++ copies a QSSGShaderKeyTextureChannel whole."""
+    return QSSGShaderKeyTextureChannel(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +178,30 @@ class QSSGShaderKeyTextureChannel(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSSGShaderKeyTextureChannel, lambda: Rituals.call(
         'ritual_ZN27QSSGShaderKeyTextureChannelC1EPKc',
         self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyTextureChannel) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyTextureChannel::QSSGShaderKeyTextureChannel(const
+    QSSGShaderKeyTextureChannel &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeytexturechannel.html
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyTextureChannel
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyTextureChannel,
+      which stays Python's own.
+    """
+    #  QSSGShaderKeyTextureChannel::QSSGShaderKeyTextureChannel(const
+    #      QSSGShaderKeyTextureChannel &other)
+    self._noteCreation(QSSGShaderKeyTextureChannel, lambda: Rituals.call(
+        'ritual_ZN27QSSGShaderKeyTextureChannelC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

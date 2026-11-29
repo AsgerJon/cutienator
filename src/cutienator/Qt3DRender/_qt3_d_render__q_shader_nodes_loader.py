@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +55,10 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::QShaderNodesLoader that has a ritual and
   that Python can call so far, 4 names in all: 'status', 'device',
-  'setDevice', 'load'. It can be made from Python, in 1 way; see '__init__'.
+  'setDevice', 'load'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt3DRender::QShaderNodesLoader that Python can
+  read are attributes, 2 in all: 'm_status', 'm_device'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +123,44 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QShaderNodesLoader, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_status = Field()
+  m_device = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QShaderNodesLoader::Status
+    Qt3DRender::QShaderNodesLoader::m_status'.
+    """
+    #  reads the data member Status Qt3DRender::QShaderNodesLoader::m_status
+    return QShaderNodesLoader.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender18QShaderNodesLoader8m_status',
+    ))
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice *
+    Qt3DRender::QShaderNodesLoader::m_device'.
+    """
+    #  reads the data member QIODevice *
+    #      Qt3DRender::QShaderNodesLoader::m_device
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QShaderNodesLoader8m_device',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   def status(self) -> Status:
     """
@@ -168,6 +206,37 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QShaderNodesLoader::Status
+    Qt3DRender::QShaderNodesLoader::m_status'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QShaderNodesLoader.Status):
+      raise TypeException('m_status', value, QShaderNodesLoader.Status)
+    #  writes the data member Status Qt3DRender::QShaderNodesLoader::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QShaderNodesLoader8m_status', value.value,
+    )
+
+  @m_device.SET
+  def _setM_device(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice *
+    Qt3DRender::QShaderNodesLoader::m_device'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice *
+    #      Qt3DRender::QShaderNodesLoader::m_device
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QShaderNodesLoader8m_device',
+        self._addressOf(value),
+    )
+
   @overload(QIODevice)
   @overload(NoneType)
   def setDevice(self, device: Optional[QIODevice]) -> None:
@@ -199,6 +268,18 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShaderNodesLoader:
+    """
+    Gives a new Qt3DRender::QShaderNodesLoader made by Qt's copy constructor:
+    a C++ Qt3DRender::QShaderNodesLoader of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QShaderNodesLoader(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderNodesLoader:
+    """As '__copy__': C++ copies a Qt3DRender::QShaderNodesLoader whole."""
+    return QShaderNodesLoader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +297,31 @@ class QShaderNodesLoader(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::QShaderNodesLoader::QShaderNodesLoader()
     self._noteCreation(QShaderNodesLoader, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderNodesLoader) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QShaderNodesLoader::QShaderNodesLoader(const
+    Qt3DRender::QShaderNodesLoader &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qshadernodesloader.html
+
+    Parameters
+    ----------
+
+    other : QShaderNodesLoader
+      Passed on as a value: Qt reads the C++ Qt3DRender::QShaderNodesLoader,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QShaderNodesLoader::QShaderNodesLoader(const
+    #      Qt3DRender::QShaderNodesLoader &other)
+    self._noteCreation(QShaderNodesLoader, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender18QShaderNodesLoaderC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

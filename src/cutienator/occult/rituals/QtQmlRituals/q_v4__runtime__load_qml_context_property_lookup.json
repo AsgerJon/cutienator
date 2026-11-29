@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookupD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookupC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime28LoadQmlContextPropertyLookupC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

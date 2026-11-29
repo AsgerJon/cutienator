@@ -12,10 +12,14 @@ QVectorPath binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,14 +55,16 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   'hasWindingFill', 'makeCacheable', 'hints', 'isEmpty', 'elementCount',
   'convertToPainterPath', 'polygonFlags', 'lookupCacheData', 'isRect'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QVectorPath that Python can read
+  are attributes, 4 in all: 'm_count', 'm_hints', 'm_cp_rect', 'm_cache'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVectorPath::QVectorPath(const qreal *points, int count, const
-    QPainterPath::ElementType *elements, uint hints)': names 'qreal', which
-    has no cute class yet.
+    QPainterPath::ElementType *elements, uint hints)': names
+    'QPainterPath::ElementType', which has no cute class yet.
   - Qt's 'QVectorPath::~QVectorPath()': the destructor: Python never removes
     a C++ QVectorPath.
   - Qt's 'const QPainterPath::ElementType *QVectorPath::elements() const':
@@ -68,6 +74,11 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   - Qt's 'CacheEntry *QVectorPath::addCacheData(QPaintEngineEx *engine, void
     *data, qvectorpath_cache_cleanup cleanup) const': names 'void', which has
     no cute class yet.
+  - Qt's 'reads the data member const QPainterPath::ElementType *
+    QVectorPath::m_elements': gives 'QPainterPath::ElementType', which has no
+    cute class yet.
+  - Qt's 'reads the data member const qreal * QVectorPath::m_points': gives
+    'double', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -134,8 +145,10 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QVectorPath::CacheEntry yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QVectorPath::CacheEntry yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVectorPath::CacheEntry that Python can read are attributes, 2 in all:
+    'engine', 'next'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -143,6 +156,11 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     - Qt's 'QVectorPath::CacheEntry::~CacheEntry()': the destructor: Python
       removes its C++ QVectorPath::CacheEntry by it, and has no other use for
       it.
+    - Qt's 'reads the data member void * QVectorPath::CacheEntry::data':
+      gives 'void', which has no cute class yet.
+    - Qt's 'reads the data member qvectorpath_cache_cleanup
+      QVectorPath::CacheEntry::cleanup': gives a type Python has no way to
+      take yet.
 
     What to expect
     --------------
@@ -180,6 +198,14 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVectorPath::CacheEntry, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    engine = Field()
+    next = Field()
 
     #  Virtual Variables
 
@@ -187,9 +213,67 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @engine.GET
+    def _getEngine(self) -> Optional[QPaintEngineEx]:
+      """
+      Reads Qt's data member 'QPaintEngineEx *
+      QVectorPath::CacheEntry::engine'.
+      """
+      #  reads the data member QPaintEngineEx *
+      #      QVectorPath::CacheEntry::engine
+      address = self.uglySide.call(
+          'ritual_get_11QVectorPath10CacheEntry6engine',
+      )
+      from . import QPaintEngineEx
+      return QPaintEngineEx._cuteAt(address)
+
+    @next.GET
+    def _getNext(self) -> Optional[QVectorPath.CacheEntry]:
+      """
+      Reads Qt's data member 'QVectorPath::CacheEntry *
+      QVectorPath::CacheEntry::next'.
+      """
+      #  reads the data member CacheEntry * QVectorPath::CacheEntry::next
+      address = self.uglySide.call(
+          'ritual_get_11QVectorPath10CacheEntry4next',
+      )
+      return QVectorPath.CacheEntry._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @engine.SET
+    def _setEngine(self, value: QPaintEngineEx) -> None:
+      """
+      Writes Qt's data member 'QPaintEngineEx *
+      QVectorPath::CacheEntry::engine'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from . import QPaintEngineEx
+      if not isinstance(value, (QPaintEngineEx, NoneType)):
+        raise TypeException('engine', value, QPaintEngineEx, NoneType)
+      #  writes the data member QPaintEngineEx *
+      #      QVectorPath::CacheEntry::engine
+      self.uglySide.call(
+          'ritual_set_11QVectorPath10CacheEntry6engine',
+          self._addressOf(value),
+      )
+
+    @next.SET
+    def _setNext(self, value: QVectorPath.CacheEntry) -> None:
+      """
+      Writes Qt's data member 'QVectorPath::CacheEntry *
+      QVectorPath::CacheEntry::next'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, (QVectorPath.CacheEntry, NoneType)):
+        raise TypeException('next', value, QVectorPath.CacheEntry, NoneType)
+      #  writes the data member CacheEntry * QVectorPath::CacheEntry::next
+      self.uglySide.call(
+          'ritual_set_11QVectorPath10CacheEntry4next',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,9 +283,58 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CacheEntry:
+      """
+      Gives a new QVectorPath::CacheEntry made by Qt's copy constructor: a
+      C++ QVectorPath::CacheEntry of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QVectorPath.CacheEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> CacheEntry:
+      """As '__copy__': C++ copies a QVectorPath::CacheEntry whole."""
+      return QVectorPath.CacheEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QVectorPath::CacheEntry::CacheEntry()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvectorpath-cacheentry.html#CacheEntry
+      """
+      #  QVectorPath::CacheEntry::CacheEntry()
+      self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.call(
+          'ritual_ZN11QVectorPath10CacheEntryC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVectorPath.CacheEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVectorPath::CacheEntry::CacheEntry(const QVectorPath::CacheEntry
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvectorpath-cacheentry.html#CacheEntry
+
+      Parameters
+      ----------
+
+      other : QVectorPath.CacheEntry
+        Passed on as a value: Qt reads the C++ QVectorPath::CacheEntry, which
+        stays Python's own.
+      """
+      #  QVectorPath::CacheEntry::CacheEntry(const QVectorPath::CacheEntry
+      #      &other)
+      self._noteCreation(QVectorPath.CacheEntry, lambda: Rituals.call(
+          'ritual_ZN11QVectorPath10CacheEntryC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,12 +395,58 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVectorPath, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_count = Field()
+  m_hints = Field()
+  m_cp_rect = Field()
+  m_cache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QVectorPath::m_count'.
+    """
+    #  reads the data member const int QVectorPath::m_count
+    return self.uglySide.call('ritual_get_11QVectorPath7m_count')
+
+  @m_hints.GET
+  def _getM_hints(self) -> int:
+    """
+    Reads Qt's data member 'uint QVectorPath::m_hints'.
+    """
+    #  reads the data member uint QVectorPath::m_hints
+    return self.uglySide.call('ritual_get_11QVectorPath7m_hints')
+
+  @m_cp_rect.GET
+  def _getM_cp_rect(self) -> QRealRect:
+    """
+    Reads Qt's data member 'QRealRect QVectorPath::m_cp_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QVectorPath. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRealRect QVectorPath::m_cp_rect
+    address = self.uglySide.call('ritual_get_11QVectorPath9m_cp_rect')
+    from . import QRealRect
+    return QRealRect._cuteInside(address, self)
+
+  @m_cache.GET
+  def _getM_cache(self) -> Optional[CacheEntry]:
+    """
+    Reads Qt's data member 'QVectorPath::CacheEntry * QVectorPath::m_cache'.
+    """
+    #  reads the data member CacheEntry * QVectorPath::m_cache
+    address = self.uglySide.call('ritual_get_11QVectorPath7m_cache')
+    return QVectorPath.CacheEntry._cuteAt(address)
 
   def controlPointRect(self) -> QRectF:
     """
@@ -454,6 +633,44 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_hints.SET
+  def _setM_hints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QVectorPath::m_hints'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hints', value, int)
+    #  writes the data member uint QVectorPath::m_hints
+    self.uglySide.call('ritual_set_11QVectorPath7m_hints', value)
+
+  @m_cp_rect.SET
+  def _setM_cp_rect(self, value: QRealRect) -> None:
+    """
+    Writes Qt's data member 'QRealRect QVectorPath::m_cp_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRealRect
+    if not isinstance(value, QRealRect):
+      raise TypeException('m_cp_rect', value, QRealRect)
+    #  writes the data member QRealRect QVectorPath::m_cp_rect
+    self.uglySide.call(
+        'ritual_set_11QVectorPath9m_cp_rect', self._valueOf(value),
+    )
+
+  @m_cache.SET
+  def _setM_cache(self, value: CacheEntry) -> None:
+    """
+    Writes Qt's data member 'QVectorPath::CacheEntry * QVectorPath::m_cache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QVectorPath.CacheEntry, NoneType)):
+      raise TypeException('m_cache', value, QVectorPath.CacheEntry, NoneType)
+    #  writes the data member CacheEntry * QVectorPath::m_cache
+    self.uglySide.call(
+        'ritual_set_11QVectorPath7m_cache', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -470,14 +687,14 @@ class QVectorPath(CuteMixin, metaclass=MetaCute):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QVectorPath::QVectorPath(const qreal *points, int count, const
-    QPainterPath::ElementType *elements, uint hints)': names 'qreal', which
-    has no cute class yet.
+    QPainterPath::ElementType *elements, uint hints)': names
+    'QPainterPath::ElementType', which has no cute class yet.
     """
     raise NotImplementedError(
         "'QVectorPath.__init__' has no cute function yet. Qt's "
         "'QVectorPath::QVectorPath(const qreal *points, int count, const "
-        "QPainterPath::ElementType *elements, uint hints)': names 'qreal', "
-        "which has no cute class yet.")
+        "QPainterPath::ElementType *elements, uint hints)': names "
+        "'QPainterPath::ElementType', which has no cute class yet.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -123,3 +123,40 @@ QAccessibleInterface *ritual_own_ZNK16QAccessibleEvent19accessibleInterfaceEv(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QAccessible::Event QAccessibleEvent::m_type
+extern "C" Q_DECL_EXPORT
+QAccessible::Event ritual_get_16QAccessibleEvent6m_type(
+    QAccessibleEvent *self) {
+  return self->m_type;
+}
+
+//  writes the data member QAccessible::Event QAccessibleEvent::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QAccessibleEvent6m_type(
+    QAccessibleEvent *self,
+    QAccessible::Event value) {
+  self->m_type = value;
+}
+
+//  reads the data member QObject * QAccessibleEvent::m_object
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_16QAccessibleEvent8m_object(QAccessibleEvent *self) {
+  return self->m_object;
+}
+
+//  writes the data member QObject * QAccessibleEvent::m_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QAccessibleEvent8m_object(
+    QAccessibleEvent *self,
+    QObject *value) {
+  self->m_object = value;
+}
+
+#endif  // QT_CONFIG(accessibility)

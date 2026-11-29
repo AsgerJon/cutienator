@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QObject
+from ..QtCore import QHash, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +52,9 @@ class ProxyInfo(QObject):
   Every function of Qt's ProxyInfo that has a ritual and that Python can call
   so far, 2 names in all: 'metaObject', 'disableAndDeleteObject'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's ProxyInfo that Python can read are
+  attributes, 3 in all: 'proxyNode', 'parentNode', 'proxiedReplicas'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +130,54 @@ class ProxyInfo(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ProxyInfo, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  proxyNode = Field()
+  parentNode = Field()
+  proxiedReplicas = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyNode.GET
+  def _getProxyNode(self) -> Optional[QRemoteObjectNode]:
+    """
+    Reads Qt's data member 'QRemoteObjectNode * ProxyInfo::proxyNode'.
+    """
+    #  reads the data member QRemoteObjectNode * ProxyInfo::proxyNode
+    address = self.uglySide.call('ritual_get_9ProxyInfo9proxyNode')
+    from . import QRemoteObjectNode
+    return QRemoteObjectNode._cuteAt(address)
+
+  @parentNode.GET
+  def _getParentNode(self) -> Optional[QRemoteObjectHostBase]:
+    """
+    Reads Qt's data member 'QRemoteObjectHostBase * ProxyInfo::parentNode'.
+    """
+    #  reads the data member QRemoteObjectHostBase * ProxyInfo::parentNode
+    address = self.uglySide.call('ritual_get_9ProxyInfo10parentNode')
+    from . import QRemoteObjectHostBase
+    return QRemoteObjectHostBase._cuteAt(address)
+
+  @proxiedReplicas.GET
+  def _getProxiedReplicas(self) -> QHash[str, ProxyReplicaInfo]:
+    """
+    Reads Qt's data member 'QHash<QString, ProxyReplicaInfo *>
+    ProxyInfo::proxiedReplicas' in place: what it gives stands for the member
+    itself, and a change made through it changes this ProxyInfo. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, ProxyReplicaInfo *>
+    #      ProxyInfo::proxiedReplicas
+    address = self.uglySide.call('ritual_get_9ProxyInfo15proxiedReplicas')
+    from . import ProxyReplicaInfo
+    return QHash[str, ProxyReplicaInfo]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -154,6 +200,54 @@ class ProxyInfo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyNode.SET
+  def _setProxyNode(self, value: QRemoteObjectNode) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectNode * ProxyInfo::proxyNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectNode
+    if not isinstance(value, (QRemoteObjectNode, NoneType)):
+      raise TypeException('proxyNode', value, QRemoteObjectNode, NoneType)
+    #  writes the data member QRemoteObjectNode * ProxyInfo::proxyNode
+    self.uglySide.call(
+        'ritual_set_9ProxyInfo9proxyNode', self._addressOf(value),
+    )
+
+  @parentNode.SET
+  def _setParentNode(self, value: QRemoteObjectHostBase) -> None:
+    """
+    Writes Qt's data member 'QRemoteObjectHostBase * ProxyInfo::parentNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectHostBase
+    if not isinstance(value, (QRemoteObjectHostBase, NoneType)):
+      raise TypeException(
+          'parentNode', value, QRemoteObjectHostBase, NoneType)
+    #  writes the data member QRemoteObjectHostBase * ProxyInfo::parentNode
+    self.uglySide.call(
+        'ritual_set_9ProxyInfo10parentNode', self._addressOf(value),
+    )
+
+  @proxiedReplicas.SET
+  def _setProxiedReplicas(self, value: QHash[str, ProxyReplicaInfo]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, ProxyReplicaInfo *>
+    ProxyInfo::proxiedReplicas'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ProxyReplicaInfo
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, ProxyReplicaInfo](value)
+    if not isinstance(value, QHash[str, ProxyReplicaInfo]):
+      raise TypeException(
+          'proxiedReplicas', value, QHash[str, ProxyReplicaInfo])
+    #  writes the data member QHash<QString, ProxyReplicaInfo *>
+    #      ProxyInfo::proxiedReplicas
+    self.uglySide.call(
+        'ritual_set_9ProxyInfo15proxiedReplicas', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

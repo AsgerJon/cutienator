@@ -15,18 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import Qt, QList, QObject
+from . import QLegend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QMetaObject, QPointF
   from ..QtWidgets import QGraphicsItemGroup
-  from . import ChartPresenter, QAbstractSeries, QChart, QLegend
-  from . import QLegendMarker
+  from . import ChartPresenter, QAbstractSeries, QChart, QLegendMarker
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -34,7 +36,6 @@ else:
   ChartPresenter = WAIT['ChartPresenter']
   QAbstractSeries = WAIT['QtCharts:QAbstractSeries']
   QChart = WAIT['QChart']
-  QLegend = WAIT['QLegend']
   QLegendMarker = WAIT['QLegendMarker']
   QPointF = WAIT['QPointF']
 
@@ -60,7 +61,13 @@ class QLegendPrivate(QObject):
   'handleSeriesAdded', 'handleSeriesRemoved', 'handleSeriesVisibleChanged',
   'handleCountChanged', 'insertMarkerHelper', 'addMarkers',
   'removeMarkerHelper', 'removeMarkers', 'decorateMarker', 'decorateMarkers',
-  'updateToolTips'. It can be made from Python, in 1 way; see '__init__'.
+  'updateToolTips'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QLegendPrivate that Python can read are attributes, 20
+  in all: 'q_ptr', 'm_presenter', 'm_layout', 'm_resizer', 'm_chart',
+  'm_items', 'm_alignment', 'm_brush', 'm_pen', 'm_font', 'm_labelBrush',
+  'm_diameter', 'm_attachedToChart', 'm_backgroundVisible',
+  'm_reverseMarkers', 'm_showToolTips', 'm_interactive', 'm_markerShape',
+  'm_markers', 'm_series'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -189,12 +196,249 @@ class QLegendPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLegendPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_presenter = Field()
+  m_layout = Field()
+  m_resizer = Field()
+  m_chart = Field()
+  m_items = Field()
+  m_alignment = Field()
+  m_brush = Field()
+  m_pen = Field()
+  m_font = Field()
+  m_labelBrush = Field()
+  m_diameter = Field()
+  m_attachedToChart = Field()
+  m_backgroundVisible = Field()
+  m_reverseMarkers = Field()
+  m_showToolTips = Field()
+  m_interactive = Field()
+  m_markerShape = Field()
+  m_markers = Field()
+  m_series = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QLegend]:
+    """
+    Reads Qt's data member 'QLegend * QLegendPrivate::q_ptr'.
+    """
+    #  reads the data member QLegend * QLegendPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_14QLegendPrivate5q_ptr')
+    return QLegend._cuteAt(address)
+
+  @m_presenter.GET
+  def _getM_presenter(self) -> Optional[ChartPresenter]:
+    """
+    Reads Qt's data member 'ChartPresenter * QLegendPrivate::m_presenter'.
+    """
+    #  reads the data member ChartPresenter * QLegendPrivate::m_presenter
+    address = self.uglySide.call('ritual_get_14QLegendPrivate11m_presenter')
+    from . import ChartPresenter
+    return ChartPresenter._cuteAt(address)
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[LegendLayout]:
+    """
+    Reads Qt's data member 'LegendLayout * QLegendPrivate::m_layout'.
+    """
+    #  reads the data member LegendLayout * QLegendPrivate::m_layout
+    address = self.uglySide.call('ritual_get_14QLegendPrivate8m_layout')
+    from . import LegendLayout
+    return LegendLayout._cuteAt(address)
+
+  @m_resizer.GET
+  def _getM_resizer(self) -> Optional[LegendMoveResizeHandler]:
+    """
+    Reads Qt's data member 'LegendMoveResizeHandler *
+    QLegendPrivate::m_resizer'.
+    """
+    #  reads the data member LegendMoveResizeHandler *
+    #      QLegendPrivate::m_resizer
+    address = self.uglySide.call('ritual_get_14QLegendPrivate9m_resizer')
+    from . import LegendMoveResizeHandler
+    return LegendMoveResizeHandler._cuteAt(address)
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * QLegendPrivate::m_chart'.
+    """
+    #  reads the data member QChart * QLegendPrivate::m_chart
+    address = self.uglySide.call('ritual_get_14QLegendPrivate7m_chart')
+    from . import QChart
+    return QChart._cuteAt(address)
+
+  @m_items.GET
+  def _getM_items(self) -> Optional[QGraphicsItemGroup]:
+    """
+    Reads Qt's data member 'QGraphicsItemGroup * QLegendPrivate::m_items'.
+    """
+    #  reads the data member QGraphicsItemGroup * QLegendPrivate::m_items
+    address = self.uglySide.call('ritual_get_14QLegendPrivate7m_items')
+    from ..QtWidgets import QGraphicsItemGroup
+    return QGraphicsItemGroup._cuteAt(address)
+
+  @m_alignment.GET
+  def _getM_alignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QLegendPrivate::m_alignment'.
+    """
+    #  reads the data member Qt::Alignment QLegendPrivate::m_alignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_14QLegendPrivate11m_alignment',
+    ))
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QLegendPrivate::m_brush' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLegendPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QLegendPrivate::m_brush
+    address = self.uglySide.call('ritual_get_14QLegendPrivate7m_brush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QLegendPrivate::m_pen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLegendPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QLegendPrivate::m_pen
+    address = self.uglySide.call('ritual_get_14QLegendPrivate5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QLegendPrivate::m_font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLegendPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QLegendPrivate::m_font
+    address = self.uglySide.call('ritual_get_14QLegendPrivate6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_labelBrush.GET
+  def _getM_labelBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QLegendPrivate::m_labelBrush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QLegendPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QLegendPrivate::m_labelBrush
+    address = self.uglySide.call('ritual_get_14QLegendPrivate12m_labelBrush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_diameter.GET
+  def _getM_diameter(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLegendPrivate::m_diameter'.
+    """
+    #  reads the data member qreal QLegendPrivate::m_diameter
+    return self.uglySide.call('ritual_get_14QLegendPrivate10m_diameter')
+
+  @m_attachedToChart.GET
+  def _getM_attachedToChart(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendPrivate::m_attachedToChart'.
+    """
+    #  reads the data member bool QLegendPrivate::m_attachedToChart
+    return self.uglySide.call(
+        'ritual_get_14QLegendPrivate17m_attachedToChart',
+    )
+
+  @m_backgroundVisible.GET
+  def _getM_backgroundVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendPrivate::m_backgroundVisible'.
+    """
+    #  reads the data member bool QLegendPrivate::m_backgroundVisible
+    return self.uglySide.call(
+        'ritual_get_14QLegendPrivate19m_backgroundVisible',
+    )
+
+  @m_reverseMarkers.GET
+  def _getM_reverseMarkers(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendPrivate::m_reverseMarkers'.
+    """
+    #  reads the data member bool QLegendPrivate::m_reverseMarkers
+    return self.uglySide.call(
+        'ritual_get_14QLegendPrivate16m_reverseMarkers',
+    )
+
+  @m_showToolTips.GET
+  def _getM_showToolTips(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendPrivate::m_showToolTips'.
+    """
+    #  reads the data member bool QLegendPrivate::m_showToolTips
+    return self.uglySide.call('ritual_get_14QLegendPrivate14m_showToolTips')
+
+  @m_interactive.GET
+  def _getM_interactive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLegendPrivate::m_interactive'.
+    """
+    #  reads the data member bool QLegendPrivate::m_interactive
+    return self.uglySide.call('ritual_get_14QLegendPrivate13m_interactive')
+
+  @m_markerShape.GET
+  def _getM_markerShape(self) -> QLegend.MarkerShape:
+    """
+    Reads Qt's data member 'QLegend::MarkerShape
+    QLegendPrivate::m_markerShape'.
+    """
+    #  reads the data member QLegend::MarkerShape
+    #      QLegendPrivate::m_markerShape
+    return QLegend.MarkerShape(self.uglySide.call(
+        'ritual_get_14QLegendPrivate13m_markerShape',
+    ))
+
+  @m_markers.GET
+  def _getM_markers(self) -> QList[QLegendMarker]:
+    """
+    Reads Qt's data member 'QList<QLegendMarker *> QLegendPrivate::m_markers'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QLegendPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QLegendMarker *> QLegendPrivate::m_markers
+    address = self.uglySide.call('ritual_get_14QLegendPrivate9m_markers')
+    from . import QLegendMarker
+    return QList[QLegendMarker]._cuteInside(address, self)
+
+  @m_series.GET
+  def _getM_series(self) -> QList[QAbstractSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstractSeries *>
+    QLegendPrivate::m_series' in place: what it gives stands for the member
+    itself, and a change made through it changes this QLegendPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractSeries *>
+    #      QLegendPrivate::m_series
+    address = self.uglySide.call('ritual_get_14QLegendPrivate8m_series')
+    from . import QAbstractSeries
+    return QList[QAbstractSeries]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -243,6 +487,284 @@ class QLegendPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QLegend) -> None:
+    """
+    Writes Qt's data member 'QLegend * QLegendPrivate::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QLegend, NoneType)):
+      raise TypeException('q_ptr', value, QLegend, NoneType)
+    #  writes the data member QLegend * QLegendPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_presenter.SET
+  def _setM_presenter(self, value: ChartPresenter) -> None:
+    """
+    Writes Qt's data member 'ChartPresenter * QLegendPrivate::m_presenter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartPresenter
+    if not isinstance(value, (ChartPresenter, NoneType)):
+      raise TypeException('m_presenter', value, ChartPresenter, NoneType)
+    #  writes the data member ChartPresenter * QLegendPrivate::m_presenter
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate11m_presenter', self._addressOf(value),
+    )
+
+  @m_layout.SET
+  def _setM_layout(self, value: LegendLayout) -> None:
+    """
+    Writes Qt's data member 'LegendLayout * QLegendPrivate::m_layout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import LegendLayout
+    if not isinstance(value, (LegendLayout, NoneType)):
+      raise TypeException('m_layout', value, LegendLayout, NoneType)
+    #  writes the data member LegendLayout * QLegendPrivate::m_layout
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate8m_layout', self._addressOf(value),
+    )
+
+  @m_resizer.SET
+  def _setM_resizer(self, value: LegendMoveResizeHandler) -> None:
+    """
+    Writes Qt's data member 'LegendMoveResizeHandler *
+    QLegendPrivate::m_resizer'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import LegendMoveResizeHandler
+    if not isinstance(value, (LegendMoveResizeHandler, NoneType)):
+      raise TypeException(
+          'm_resizer', value, LegendMoveResizeHandler, NoneType)
+    #  writes the data member LegendMoveResizeHandler *
+    #      QLegendPrivate::m_resizer
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate9m_resizer', self._addressOf(value),
+    )
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * QLegendPrivate::m_chart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QChart
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * QLegendPrivate::m_chart
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate7m_chart', self._addressOf(value),
+    )
+
+  @m_items.SET
+  def _setM_items(self, value: QGraphicsItemGroup) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItemGroup * QLegendPrivate::m_items'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsItemGroup
+    if not isinstance(value, (QGraphicsItemGroup, NoneType)):
+      raise TypeException('m_items', value, QGraphicsItemGroup, NoneType)
+    #  writes the data member QGraphicsItemGroup * QLegendPrivate::m_items
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate7m_items', self._addressOf(value),
+    )
+
+  @m_alignment.SET
+  def _setM_alignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment QLegendPrivate::m_alignment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('m_alignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QLegendPrivate::m_alignment
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate11m_alignment', value.value,
+    )
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QLegendPrivate::m_brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush QLegendPrivate::m_brush
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate7m_brush', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QLegendPrivate::m_pen'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen QLegendPrivate::m_pen
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate5m_pen', self._valueOf(value),
+    )
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QLegendPrivate::m_font'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont QLegendPrivate::m_font
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate6m_font', self._valueOf(value),
+    )
+
+  @m_labelBrush.SET
+  def _setM_labelBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QLegendPrivate::m_labelBrush'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_labelBrush', value, QBrush)
+    #  writes the data member QBrush QLegendPrivate::m_labelBrush
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate12m_labelBrush', self._valueOf(value),
+    )
+
+  @m_diameter.SET
+  def _setM_diameter(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLegendPrivate::m_diameter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_diameter', value, int, float)
+    #  writes the data member qreal QLegendPrivate::m_diameter
+    self.uglySide.call('ritual_set_14QLegendPrivate10m_diameter', value)
+
+  @m_attachedToChart.SET
+  def _setM_attachedToChart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendPrivate::m_attachedToChart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_attachedToChart', value, bool)
+    #  writes the data member bool QLegendPrivate::m_attachedToChart
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate17m_attachedToChart', value,
+    )
+
+  @m_backgroundVisible.SET
+  def _setM_backgroundVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendPrivate::m_backgroundVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_backgroundVisible', value, bool)
+    #  writes the data member bool QLegendPrivate::m_backgroundVisible
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate19m_backgroundVisible', value,
+    )
+
+  @m_reverseMarkers.SET
+  def _setM_reverseMarkers(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendPrivate::m_reverseMarkers'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reverseMarkers', value, bool)
+    #  writes the data member bool QLegendPrivate::m_reverseMarkers
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate16m_reverseMarkers', value,
+    )
+
+  @m_showToolTips.SET
+  def _setM_showToolTips(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendPrivate::m_showToolTips'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_showToolTips', value, bool)
+    #  writes the data member bool QLegendPrivate::m_showToolTips
+    self.uglySide.call('ritual_set_14QLegendPrivate14m_showToolTips', value)
+
+  @m_interactive.SET
+  def _setM_interactive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLegendPrivate::m_interactive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_interactive', value, bool)
+    #  writes the data member bool QLegendPrivate::m_interactive
+    self.uglySide.call('ritual_set_14QLegendPrivate13m_interactive', value)
+
+  @m_markerShape.SET
+  def _setM_markerShape(self, value: QLegend.MarkerShape) -> None:
+    """
+    Writes Qt's data member 'QLegend::MarkerShape
+    QLegendPrivate::m_markerShape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLegend.MarkerShape):
+      raise TypeException('m_markerShape', value, QLegend.MarkerShape)
+    #  writes the data member QLegend::MarkerShape
+    #      QLegendPrivate::m_markerShape
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate13m_markerShape', value.value,
+    )
+
+  @m_markers.SET
+  def _setM_markers(self, value: QList[QLegendMarker]) -> None:
+    """
+    Writes Qt's data member 'QList<QLegendMarker *>
+    QLegendPrivate::m_markers'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QLegendMarker
+    if isinstance(value, (list, tuple)):
+      value = QList[QLegendMarker](value)
+    if not isinstance(value, QList[QLegendMarker]):
+      raise TypeException('m_markers', value, QList[QLegendMarker])
+    #  writes the data member QList<QLegendMarker *>
+    #      QLegendPrivate::m_markers
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate9m_markers', self._valueOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QList[QAbstractSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractSeries *>
+    QLegendPrivate::m_series'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QAbstractSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractSeries](value)
+    if not isinstance(value, QList[QAbstractSeries]):
+      raise TypeException('m_series', value, QList[QAbstractSeries])
+    #  writes the data member QList<QAbstractSeries *>
+    #      QLegendPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_14QLegendPrivate8m_series', self._valueOf(value),
+    )
 
   @overload(QPointF)
   def setOffset(self, offset: QPointF) -> None:

@@ -17,3 +17,71 @@ void ritual_ZN11BMP_FILEHDRD1Ev(BMP_FILEHDR *self) {
 }
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_BMP)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_IMAGEFORMAT_BMP)
+
+//  BMP_FILEHDR::BMP_FILEHDR()
+extern "C" Q_DECL_EXPORT
+BMP_FILEHDR *ritual_ZN11BMP_FILEHDRC1Ev() {
+  return new BMP_FILEHDR();
+}
+
+//  BMP_FILEHDR::BMP_FILEHDR(const BMP_FILEHDR &other)
+extern "C" Q_DECL_EXPORT
+BMP_FILEHDR *ritual_ZN11BMP_FILEHDRC1ERKS_(const BMP_FILEHDR *other) {
+  return new BMP_FILEHDR(*other);
+}
+
+//  reads the data member qint32 BMP_FILEHDR::bfSize
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_11BMP_FILEHDR6bfSize(BMP_FILEHDR *self) {
+  return self->bfSize;
+}
+
+//  writes the data member qint32 BMP_FILEHDR::bfSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BMP_FILEHDR6bfSize(BMP_FILEHDR *self, qint32 value) {
+  self->bfSize = value;
+}
+
+//  reads the data member qint16 BMP_FILEHDR::bfReserved1
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_11BMP_FILEHDR11bfReserved1(BMP_FILEHDR *self) {
+  return self->bfReserved1;
+}
+
+//  writes the data member qint16 BMP_FILEHDR::bfReserved1
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BMP_FILEHDR11bfReserved1(BMP_FILEHDR *self, qint16 value) {
+  self->bfReserved1 = value;
+}
+
+//  reads the data member qint16 BMP_FILEHDR::bfReserved2
+extern "C" Q_DECL_EXPORT
+qint16 ritual_get_11BMP_FILEHDR11bfReserved2(BMP_FILEHDR *self) {
+  return self->bfReserved2;
+}
+
+//  writes the data member qint16 BMP_FILEHDR::bfReserved2
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BMP_FILEHDR11bfReserved2(BMP_FILEHDR *self, qint16 value) {
+  self->bfReserved2 = value;
+}
+
+//  reads the data member qint32 BMP_FILEHDR::bfOffBits
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_11BMP_FILEHDR9bfOffBits(BMP_FILEHDR *self) {
+  return self->bfOffBits;
+}
+
+//  writes the data member qint32 BMP_FILEHDR::bfOffBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_11BMP_FILEHDR9bfOffBits(BMP_FILEHDR *self, qint32 value) {
+  self->bfOffBits = value;
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_BMP)

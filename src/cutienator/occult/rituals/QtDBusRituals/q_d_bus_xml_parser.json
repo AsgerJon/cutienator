@@ -16,6 +16,18 @@
     ],
     "ritual_drop_QDBusXmlParser__QSharedDataPointer_QDBusIntrospection_Object": [
       "nothing", "address"
+    ],
+    "ritual_get_14QDBusXmlParser9m_service": ["text", "address"],
+    "ritual_set_14QDBusXmlParser9m_service": ["nothing", "address", "text"],
+    "ritual_get_14QDBusXmlParser6m_path": ["text", "address"],
+    "ritual_set_14QDBusXmlParser6m_path": ["nothing", "address", "text"],
+    "ritual_get_14QDBusXmlParser17m_currentLocation": ["address", "address"],
+    "ritual_set_14QDBusXmlParser17m_currentLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QDBusXmlParser10m_reporter": ["address", "address"],
+    "ritual_set_14QDBusXmlParser10m_reporter": [
+      "nothing", "address", "address"
     ]
   }
 }

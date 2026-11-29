@@ -27,3 +27,51 @@ void ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEventD1Ev
     QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::ScreenLogic
+//      alDotsPerInchEvent(const
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *ritual_ZN29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *other) {
+  return new QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent(
+      *other);
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiX(
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self) {
+  return self->dpiX;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiX
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiX(
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self,
+    qreal value) {
+  self->dpiX = value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiY(
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self) {
+  return self->dpiY;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent::dpiY
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate29ScreenLogicalDotsPerInchEvent4dpiY(
+    QWindowSystemInterfacePrivate::ScreenLogicalDotsPerInchEvent *self,
+    qreal value) {
+  self->dpiY = value;
+}

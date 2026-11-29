@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -36,7 +39,10 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DInput::Input::MovingAverage that has a ritual
   and that Python can call so far, 2 names in all: 'addSample', 'average'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DInput::Input::MovingAverage that Python can read are attributes, 4
+  in all: 'm_maxSampleCount', 'm_sampleCount', 'm_currentSample', 'm_total';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +94,67 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::MovingAverage, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_maxSampleCount = Field()
+  m_sampleCount = Field()
+  m_currentSample = Field()
+  m_total = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_maxSampleCount.GET
+  def _getM_maxSampleCount(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    Qt3DInput::Input::MovingAverage::m_maxSampleCount'.
+    """
+    #  reads the data member unsigned int
+    #      Qt3DInput::Input::MovingAverage::m_maxSampleCount
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13MovingAverage16m_maxSampleCount',
+    )
+
+  @m_sampleCount.GET
+  def _getM_sampleCount(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    Qt3DInput::Input::MovingAverage::m_sampleCount'.
+    """
+    #  reads the data member unsigned int
+    #      Qt3DInput::Input::MovingAverage::m_sampleCount
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13MovingAverage13m_sampleCount',
+    )
+
+  @m_currentSample.GET
+  def _getM_currentSample(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    Qt3DInput::Input::MovingAverage::m_currentSample'.
+    """
+    #  reads the data member unsigned int
+    #      Qt3DInput::Input::MovingAverage::m_currentSample
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13MovingAverage15m_currentSample',
+    )
+
+  @m_total.GET
+  def _getM_total(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DInput::Input::MovingAverage::m_total'.
+    """
+    #  reads the data member float Qt3DInput::Input::MovingAverage::m_total
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13MovingAverage7m_total',
+    )
 
   def average(self) -> float:
     """
@@ -111,6 +172,65 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_maxSampleCount.SET
+  def _setM_maxSampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    Qt3DInput::Input::MovingAverage::m_maxSampleCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxSampleCount', value, int)
+    #  writes the data member unsigned int
+    #      Qt3DInput::Input::MovingAverage::m_maxSampleCount
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13MovingAverage16m_maxSampleCount',
+        value,
+    )
+
+  @m_sampleCount.SET
+  def _setM_sampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    Qt3DInput::Input::MovingAverage::m_sampleCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sampleCount', value, int)
+    #  writes the data member unsigned int
+    #      Qt3DInput::Input::MovingAverage::m_sampleCount
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13MovingAverage13m_sampleCount', value,
+    )
+
+  @m_currentSample.SET
+  def _setM_currentSample(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    Qt3DInput::Input::MovingAverage::m_currentSample'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentSample', value, int)
+    #  writes the data member unsigned int
+    #      Qt3DInput::Input::MovingAverage::m_currentSample
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13MovingAverage15m_currentSample', value,
+    )
+
+  @m_total.SET
+  def _setM_total(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DInput::Input::MovingAverage::m_total'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_total', value, int, float)
+    #  writes the data member float Qt3DInput::Input::MovingAverage::m_total
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13MovingAverage7m_total', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +238,18 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> MovingAverage:
+    """
+    Gives a new Qt3DInput::Input::MovingAverage made by Qt's copy
+    constructor: a C++ Qt3DInput::Input::MovingAverage of its own, which
+    Python owns, holding what this one holds.
+    """
+    return MovingAverage(self)
+
+  def __deepcopy__(self, memo: dict) -> MovingAverage:
+    """As '__copy__': C++ copies a Qt3DInput::Input::MovingAverage whole."""
+    return MovingAverage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +275,31 @@ class MovingAverage(CuteMixin, metaclass=MetaCute):
     #  Qt3DInput::Input::MovingAverage::MovingAverage(unsigned int samples)
     self._noteCreation(MovingAverage, lambda: Rituals.call(
         'ritual_ZN9Qt3DInput5Input13MovingAverageC1Ej', samples,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MovingAverage) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::MovingAverage::MovingAverage(const
+    Qt3DInput::Input::MovingAverage &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-movingaverage.html#MovingAverage
+
+    Parameters
+    ----------
+
+    other : MovingAverage
+      Passed on as a value: Qt reads the C++ Qt3DInput::Input::MovingAverage,
+      which stays Python's own.
+    """
+    #  Qt3DInput::Input::MovingAverage::MovingAverage(const
+    #      Qt3DInput::Input::MovingAverage &other)
+    self._noteCreation(MovingAverage, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input13MovingAverageC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

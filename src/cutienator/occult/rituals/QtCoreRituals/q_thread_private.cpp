@@ -297,3 +297,178 @@ void ritual_ZN14QThreadPrivate42removeObjectWithPendingBindingStatusChangeEP7QOb
 #endif  // QT_CONFIG(thread)
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+#include <QtCore/qatomic.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QAtomicInt QThreadPrivate::quitLockRef
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QThreadPrivate11quitLockRef(QThreadPrivate *self) {
+  return &self->quitLockRef;
+}
+
+//  writes the data member QAtomicInt QThreadPrivate::quitLockRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate11quitLockRef(
+    QThreadPrivate *self,
+    const QAtomicInt *value) {
+  self->quitLockRef = *value;
+}
+
+//  reads the data member State QThreadPrivate::threadState
+extern "C" Q_DECL_EXPORT
+QThreadPrivate::State ritual_get_14QThreadPrivate11threadState(
+    QThreadPrivate *self) {
+  return self->threadState;
+}
+
+//  writes the data member State QThreadPrivate::threadState
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate11threadState(
+    QThreadPrivate *self,
+    QThreadPrivate::State value) {
+  self->threadState = value;
+}
+
+//  reads the data member bool QThreadPrivate::exited
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QThreadPrivate6exited(QThreadPrivate *self) {
+  return self->exited;
+}
+
+//  writes the data member bool QThreadPrivate::exited
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate6exited(QThreadPrivate *self, bool value) {
+  self->exited = value;
+}
+
+#if defined(Q_OS_UNIX)
+//  reads the data member bool QThreadPrivate::terminated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QThreadPrivate10terminated(QThreadPrivate *self) {
+  return self->terminated;
+}
+#endif  // defined(Q_OS_UNIX)
+
+#if defined(Q_OS_UNIX)
+//  writes the data member bool QThreadPrivate::terminated
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate10terminated(
+    QThreadPrivate *self,
+    bool value) {
+  self->terminated = value;
+}
+#endif  // defined(Q_OS_UNIX)
+
+//  reads the data member int QThreadPrivate::waiters
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QThreadPrivate7waiters(QThreadPrivate *self) {
+  return self->waiters;
+}
+
+//  writes the data member int QThreadPrivate::waiters
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate7waiters(QThreadPrivate *self, int value) {
+  self->waiters = value;
+}
+
+//  reads the data member int QThreadPrivate::returnCode
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QThreadPrivate10returnCode(QThreadPrivate *self) {
+  return self->returnCode;
+}
+
+//  writes the data member int QThreadPrivate::returnCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate10returnCode(
+    QThreadPrivate *self,
+    int value) {
+  self->returnCode = value;
+}
+
+//  reads the data member uint QThreadPrivate::stackSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QThreadPrivate9stackSize(QThreadPrivate *self) {
+  return self->stackSize;
+}
+
+//  writes the data member uint QThreadPrivate::stackSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate9stackSize(
+    QThreadPrivate *self,
+    uint value) {
+  self->stackSize = value;
+}
+
+//  reads the data member std::underlying_type_t<QThread::Priority>
+//      QThreadPrivate::priority
+extern "C" Q_DECL_EXPORT
+std::underlying_type_t<QThread::Priority> ritual_get_14QThreadPrivate8priority(
+    QThreadPrivate *self) {
+  return self->priority;
+}
+
+//  writes the data member std::underlying_type_t<QThread::Priority>
+//      QThreadPrivate::priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate8priority(
+    QThreadPrivate *self,
+    std::underlying_type_t<QThread::Priority> value) {
+  self->priority = value;
+}
+
+//  reads the data member QThread::QualityOfService
+//      QThreadPrivate::serviceLevel
+extern "C" Q_DECL_EXPORT
+QThread::QualityOfService ritual_get_14QThreadPrivate12serviceLevel(
+    QThreadPrivate *self) {
+  return self->serviceLevel;
+}
+
+//  writes the data member QThread::QualityOfService
+//      QThreadPrivate::serviceLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate12serviceLevel(
+    QThreadPrivate *self,
+    QThread::QualityOfService value) {
+  self->serviceLevel = value;
+}
+
+//  reads the data member QThreadData * QThreadPrivate::data
+extern "C" Q_DECL_EXPORT
+QThreadData *ritual_get_14QThreadPrivate4data(QThreadPrivate *self) {
+  return self->data;
+}
+
+//  writes the data member QThreadData * QThreadPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate4data(
+    QThreadPrivate *self,
+    QThreadData *value) {
+  self->data = value;
+}
+
+#if !(defined(Q_OS_INTEGRITY))
+//  reads the data member QString QThreadPrivate::objectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QThreadPrivate10objectName(QThreadPrivate *self) {
+  return new QString(self->objectName);
+}
+#endif  // !(defined(Q_OS_INTEGRITY))
+
+#if !(defined(Q_OS_INTEGRITY))
+//  writes the data member QString QThreadPrivate::objectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QThreadPrivate10objectName(
+    QThreadPrivate *self,
+    const QString *value) {
+  self->objectName = *value;
+}
+#endif  // !(defined(Q_OS_INTEGRITY))
+
+#endif  // QT_CONFIG(thread)

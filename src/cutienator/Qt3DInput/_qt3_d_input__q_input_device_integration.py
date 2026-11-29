@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import QList, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -46,10 +46,10 @@ class QInputDeviceIntegration(QObject):
   -----------
 
   Every function of Qt's Qt3DInput::QInputDeviceIntegration that has a ritual
-  and that Python can call so far, 8 names in all: 'metaObject', 'tr',
-  'initialize', 'createPhysicalDevice', 'physicalDevice', 'deviceNames',
-  'inputAspect', 'onInitialize'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  and that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  'initialize', 'createPhysicalDevice', 'physicalDevices', 'physicalDevice',
+  'deviceNames', 'inputAspect', 'onInitialize'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +65,6 @@ class QInputDeviceIntegration(QObject):
     class yet.
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DInput::QInputDeviceIntegration::jobsToExecute(qint64 time)': gives a
-    type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::QInputDeviceIntegration::physicalDevices() const': gives a
     type Python has no way to take yet.
   - Qt's 'QInputDeviceIntegrationPrivate
     *Qt3DInput::QInputDeviceIntegration::d_func()': gives
@@ -98,9 +95,8 @@ class QInputDeviceIntegration(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DInput::QInputDeviceIntegration that has no cute
-    function yet, '__init__', 'jobsToExecute', 'physicalDevices',
-    'registerBackendType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'jobsToExecute', 'registerBackendType', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,6 +240,27 @@ class QInputDeviceIntegration(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def physicalDevices(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::QInputDeviceIntegration::physicalDevices() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qinputdeviceintegration.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::QInputDeviceIntegration::physicalDevices() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput23QInputDeviceIntegration15physicalDevicesEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def physicalDevice(
@@ -471,19 +488,6 @@ class QInputDeviceIntegration(QObject):
         "gives a type Python has no way to take yet.")
 
   @staticmethod
-  def physicalDevices(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::QInputDeviceIntegration::physicalDevices() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QInputDeviceIntegration.physicalDevices' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DInput::QInputDeviceIntegration::physicalDevices() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
   def registerBackendType(*__, **_) -> Never:
     """
     - Qt's 'void
@@ -503,3 +507,17 @@ class QInputDeviceIntegration(QObject):
         "cute class yet. Qt's "
         "'Qt3DInput::QInputDeviceIntegration::registerBackendType': a "
         "template: a pattern and no single function.")
+
+
+#  Qt's 'QList<Qt3DInput::QInputDeviceIntegration *>': the list of
+#  Qt3DInput::QInputDeviceIntegration, which 'QList[QInputDeviceIntegration]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  Qt3DInput::QInputDeviceIntegration.
+QList.createKind(
+    QInputDeviceIntegration, 'address',
+    make='ritual_list_make_Qt3DInput__QInputDeviceIntegration_ptr',
+    add='ritual_list_add_Qt3DInput__QInputDeviceIntegration_ptr',
+    size='ritual_list_size_Qt3DInput__QInputDeviceIntegration_ptr',
+    at='ritual_list_at_Qt3DInput__QInputDeviceIntegration_ptr',
+    drop='ritual_list_drop_Qt3DInput__QInputDeviceIntegration_ptr',
+)

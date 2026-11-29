@@ -20,3 +20,21 @@ void ritual_ZN34QDeclarativePluginParameterForeignD1Ev(
     QDeclarativePluginParameterForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDeclarativePluginParameterForeign::QDeclarativePluginParameterForeign()
+extern "C" Q_DECL_EXPORT
+QDeclarativePluginParameterForeign *ritual_ZN34QDeclarativePluginParameterForeignC1Ev() {
+  return new QDeclarativePluginParameterForeign();
+}
+
+//  QDeclarativePluginParameterForeign::QDeclarativePluginParameterForeign(co
+//      nst QDeclarativePluginParameterForeign &other)
+extern "C" Q_DECL_EXPORT
+QDeclarativePluginParameterForeign *ritual_ZN34QDeclarativePluginParameterForeignC1ERKS_(
+    const QDeclarativePluginParameterForeign *other) {
+  return new QDeclarativePluginParameterForeign(*other);
+}

@@ -220,3 +220,114 @@ void ritual_ZN18QQuickPathAngleArc18moveToStartChangedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member qreal QQuickPathAngleArc::_centerX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPathAngleArc8_centerX(QQuickPathAngleArc *self) {
+  return self->_centerX;
+}
+
+//  writes the data member qreal QQuickPathAngleArc::_centerX
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc8_centerX(
+    QQuickPathAngleArc *self,
+    qreal value) {
+  self->_centerX = value;
+}
+
+//  reads the data member qreal QQuickPathAngleArc::_centerY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPathAngleArc8_centerY(QQuickPathAngleArc *self) {
+  return self->_centerY;
+}
+
+//  writes the data member qreal QQuickPathAngleArc::_centerY
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc8_centerY(
+    QQuickPathAngleArc *self,
+    qreal value) {
+  self->_centerY = value;
+}
+
+//  reads the data member qreal QQuickPathAngleArc::_radiusX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPathAngleArc8_radiusX(QQuickPathAngleArc *self) {
+  return self->_radiusX;
+}
+
+//  writes the data member qreal QQuickPathAngleArc::_radiusX
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc8_radiusX(
+    QQuickPathAngleArc *self,
+    qreal value) {
+  self->_radiusX = value;
+}
+
+//  reads the data member qreal QQuickPathAngleArc::_radiusY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPathAngleArc8_radiusY(QQuickPathAngleArc *self) {
+  return self->_radiusY;
+}
+
+//  writes the data member qreal QQuickPathAngleArc::_radiusY
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc8_radiusY(
+    QQuickPathAngleArc *self,
+    qreal value) {
+  self->_radiusY = value;
+}
+
+//  reads the data member qreal QQuickPathAngleArc::_startAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPathAngleArc11_startAngle(
+    QQuickPathAngleArc *self) {
+  return self->_startAngle;
+}
+
+//  writes the data member qreal QQuickPathAngleArc::_startAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc11_startAngle(
+    QQuickPathAngleArc *self,
+    qreal value) {
+  self->_startAngle = value;
+}
+
+//  reads the data member qreal QQuickPathAngleArc::_sweepAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickPathAngleArc11_sweepAngle(
+    QQuickPathAngleArc *self) {
+  return self->_sweepAngle;
+}
+
+//  writes the data member qreal QQuickPathAngleArc::_sweepAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc11_sweepAngle(
+    QQuickPathAngleArc *self,
+    qreal value) {
+  self->_sweepAngle = value;
+}
+
+//  reads the data member bool QQuickPathAngleArc::_moveToStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickPathAngleArc12_moveToStart(
+    QQuickPathAngleArc *self) {
+  return self->_moveToStart;
+}
+
+//  writes the data member bool QQuickPathAngleArc::_moveToStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathAngleArc12_moveToStart(
+    QQuickPathAngleArc *self,
+    bool value) {
+  self->_moveToStart = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

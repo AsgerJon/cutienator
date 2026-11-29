@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuick3DXrCamera(QQuick3DNode):
   can call so far, 10 names in all: 'metaObject', 'tr', 'clipNear',
   'clipFar', 'setClipNear', 'setClipFar', 'clipNearChanged',
   'clipFarChanged', 'itemChange', 'syncCameraSettings'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QQuick3DXrCamera
+  that Python can read are attributes, 2 in all: 'm_clipNear', 'm_clipFar';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +153,35 @@ class QQuick3DXrCamera(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrCamera, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_clipNear = Field()
+  m_clipFar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipNear.GET
+  def _getM_clipNear(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrCamera::m_clipNear'.
+    """
+    #  reads the data member float QQuick3DXrCamera::m_clipNear
+    return self.uglySide.call('ritual_get_16QQuick3DXrCamera10m_clipNear')
+
+  @m_clipFar.GET
+  def _getM_clipFar(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrCamera::m_clipFar'.
+    """
+    #  reads the data member float QQuick3DXrCamera::m_clipFar
+    return self.uglySide.call('ritual_get_16QQuick3DXrCamera9m_clipFar')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -197,6 +224,28 @@ class QQuick3DXrCamera(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipNear.SET
+  def _setM_clipNear(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrCamera::m_clipNear'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipNear', value, int, float)
+    #  writes the data member float QQuick3DXrCamera::m_clipNear
+    self.uglySide.call('ritual_set_16QQuick3DXrCamera10m_clipNear', value)
+
+  @m_clipFar.SET
+  def _setM_clipFar(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrCamera::m_clipFar'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipFar', value, int, float)
+    #  writes the data member float QQuick3DXrCamera::m_clipFar
+    self.uglySide.call('ritual_set_16QQuick3DXrCamera9m_clipFar', value)
 
   @overload(float)
   def setClipNear(self, clipNear: float) -> None:

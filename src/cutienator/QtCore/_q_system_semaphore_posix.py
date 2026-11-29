@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,8 +52,10 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSystemSemaphorePosix that has a ritual and that
   Python can call so far, 5 names in all: 'supports', 'runtimeSupportCheck',
-  'handle', 'cleanHandle', 'modifySemaphore'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'handle', 'cleanHandle', 'modifySemaphore'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QSystemSemaphorePosix that
+  Python can read are attributes, 1 in all: 'createdSemaphore'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +63,8 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSystemSemaphorePosix::~QSystemSemaphorePosix()': the destructor:
     Python removes its C++ QSystemSemaphorePosix by it, and has no other use
     for it.
+  - Qt's 'reads the data member sem_t * QSystemSemaphorePosix::semaphore':
+    gives 'sem_t', which has no cute class yet.
 
   What to expect
   --------------
@@ -130,6 +137,12 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSystemSemaphorePosix, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  createdSemaphore = Field()
 
   #  Virtual Variables
 
@@ -137,9 +150,32 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @createdSemaphore.GET
+  def _getCreatedSemaphore(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSystemSemaphorePosix::createdSemaphore'.
+    """
+    #  reads the data member bool QSystemSemaphorePosix::createdSemaphore
+    return self.uglySide.call(
+        'ritual_get_21QSystemSemaphorePosix16createdSemaphore',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @createdSemaphore.SET
+  def _setCreatedSemaphore(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSystemSemaphorePosix::createdSemaphore'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('createdSemaphore', value, bool)
+    #  writes the data member bool QSystemSemaphorePosix::createdSemaphore
+    self.uglySide.call(
+        'ritual_set_21QSystemSemaphorePosix16createdSemaphore', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,9 +185,59 @@ class QSystemSemaphorePosix(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSystemSemaphorePosix:
+    """
+    Gives a new QSystemSemaphorePosix made by Qt's copy constructor: a C++
+    QSystemSemaphorePosix of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSystemSemaphorePosix(self)
+
+  def __deepcopy__(self, memo: dict) -> QSystemSemaphorePosix:
+    """As '__copy__': C++ copies a QSystemSemaphorePosix whole."""
+    return QSystemSemaphorePosix(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSystemSemaphorePosix::QSystemSemaphorePosix()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsystemsemaphoreposix.html#QSystemSemaphorePosix
+    """
+    #  QSystemSemaphorePosix::QSystemSemaphorePosix()
+    self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.call(
+        'ritual_ZN21QSystemSemaphorePosixC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSystemSemaphorePosix) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSystemSemaphorePosix::QSystemSemaphorePosix(const QSystemSemaphorePosix
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsystemsemaphoreposix.html#QSystemSemaphorePosix
+
+    Parameters
+    ----------
+
+    other : QSystemSemaphorePosix
+      Passed on as a value: Qt reads the C++ QSystemSemaphorePosix, which
+      stays Python's own.
+    """
+    #  QSystemSemaphorePosix::QSystemSemaphorePosix(const
+    #      QSystemSemaphorePosix &other)
+    self._noteCreation(QSystemSemaphorePosix, lambda: Rituals.call(
+        'ritual_ZN21QSystemSemaphorePosixC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

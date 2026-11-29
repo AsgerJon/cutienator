@@ -56,3 +56,57 @@ void ritual_list_drop_QItemViewPaintPair(QList<QItemViewPaintPair> *self) {
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#include <QtCore/qrect.h>
+#include <QtCore/qabstractitemmodel.h>
+
+//  QItemViewPaintPair::QItemViewPaintPair()
+extern "C" Q_DECL_EXPORT
+QItemViewPaintPair *ritual_ZN18QItemViewPaintPairC1Ev() {
+  return new QItemViewPaintPair();
+}
+
+//  QItemViewPaintPair::QItemViewPaintPair(const QItemViewPaintPair &other)
+extern "C" Q_DECL_EXPORT
+QItemViewPaintPair *ritual_ZN18QItemViewPaintPairC1ERKS_(
+    const QItemViewPaintPair *other) {
+  return new QItemViewPaintPair(*other);
+}
+
+//  reads the data member QRect QItemViewPaintPair::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18QItemViewPaintPair4rect(QItemViewPaintPair *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QItemViewPaintPair::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QItemViewPaintPair4rect(
+    QItemViewPaintPair *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member QModelIndex QItemViewPaintPair::index
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_18QItemViewPaintPair5index(
+    QItemViewPaintPair *self) {
+  return &self->index;
+}
+
+//  writes the data member QModelIndex QItemViewPaintPair::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QItemViewPaintPair5index(
+    QItemViewPaintPair *self,
+    const QModelIndex *value) {
+  self->index = *value;
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

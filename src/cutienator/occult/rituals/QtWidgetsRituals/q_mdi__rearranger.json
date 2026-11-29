@@ -10,6 +10,13 @@
     ],
     "ritual_ZNK4QMdi10Rearranger4typeEv": ["int", "address"],
     "ritual_ZN4QMdi10RearrangerD1Ev": ["nothing", "address"],
-    "ritual_take_QMdi_Rearranger": ["bool", "address", "chars", "address"]
+    "ritual_take_QMdi_Rearranger": ["bool", "address", "chars", "address"],
+    "ritual_list_make_QMdi__Rearranger_ptr": ["address"],
+    "ritual_list_add_QMdi__Rearranger_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QMdi__Rearranger_ptr": ["long long", "address"],
+    "ritual_list_at_QMdi__Rearranger_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QMdi__Rearranger_ptr": ["nothing", "address"]
   }
 }

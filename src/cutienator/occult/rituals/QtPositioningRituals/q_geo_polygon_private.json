@@ -54,6 +54,18 @@
     "ritual_own_ZNK18QGeoPolygonPrivate4hashEm": [
       "size_t", "address", "size_t"
     ],
-    "ritual_own_ZN18QGeoPolygonPrivate9markDirtyEv": ["nothing", "address"]
+    "ritual_own_ZN18QGeoPolygonPrivate9markDirtyEv": ["nothing", "address"],
+    "ritual_get_18QGeoPolygonPrivate16m_clipperWrapper": [
+      "address", "address"
+    ],
+    "ritual_set_18QGeoPolygonPrivate16m_clipperWrapper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGeoPolygonPrivate18m_leftBoundWrapped": [
+      "double", "address"
+    ],
+    "ritual_set_18QGeoPolygonPrivate18m_leftBoundWrapped": [
+      "nothing", "address", "double"
+    ]
   }
 }

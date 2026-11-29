@@ -20,3 +20,21 @@ void ritual_ZN26QRenderTargetOutputForeignD1Ev(
     QRenderTargetOutputForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRenderTargetOutputForeign::QRenderTargetOutputForeign()
+extern "C" Q_DECL_EXPORT
+QRenderTargetOutputForeign *ritual_ZN26QRenderTargetOutputForeignC1Ev() {
+  return new QRenderTargetOutputForeign();
+}
+
+//  QRenderTargetOutputForeign::QRenderTargetOutputForeign(const
+//      QRenderTargetOutputForeign &other)
+extern "C" Q_DECL_EXPORT
+QRenderTargetOutputForeign *ritual_ZN26QRenderTargetOutputForeignC1ERKS_(
+    const QRenderTargetOutputForeign *other) {
+  return new QRenderTargetOutputForeign(*other);
+}

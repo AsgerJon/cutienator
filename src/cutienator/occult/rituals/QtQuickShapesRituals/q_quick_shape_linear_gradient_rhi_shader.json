@@ -11,6 +11,24 @@
     ],
     "ritual_ZN34QQuickShapeLinearGradientRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_": [
       "nothing", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeLinearGradientRhiShader15m_fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeLinearGradientRhiShader15m_fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeLinearGradientRhiShader7m_gradA": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeLinearGradientRhiShader7m_gradA": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickShapeLinearGradientRhiShader7m_gradB": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickShapeLinearGradientRhiShader7m_gradB": [
+      "nothing", "address", "address"
     ]
   }
 }

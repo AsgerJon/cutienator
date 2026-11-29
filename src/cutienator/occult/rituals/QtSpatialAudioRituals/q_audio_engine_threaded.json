@@ -23,6 +23,10 @@
     ],
     "ritual_ZN20QAudioEngineThreaded17updateRoomEffectsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QAudioEngineThreaded8m_device": ["address", "address"],
+    "ritual_set_20QAudioEngineThreaded8m_device": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuickStackLayoutAttached(QObject):
   Python can call so far, 11 names in all: 'metaObject', 'tr', 'index',
   'setIndex', 'isCurrentItem', 'setIsCurrentItem', 'layout', 'setLayout',
   'indexChanged', 'isCurrentItemChanged', 'layoutChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickStackLayoutAttached that Python can read are attributes, 3 in all:
+  'm_index', 'm_isCurrentItem', 'm_layout'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +153,54 @@ class QQuickStackLayoutAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStackLayoutAttached, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_isCurrentItem = Field()
+  m_layout = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStackLayoutAttached::m_index'.
+    """
+    #  reads the data member int QQuickStackLayoutAttached::m_index
+    return self.uglySide.call(
+        'ritual_get_25QQuickStackLayoutAttached7m_index',
+    )
+
+  @m_isCurrentItem.GET
+  def _getM_isCurrentItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStackLayoutAttached::m_isCurrentItem'.
+    """
+    #  reads the data member bool QQuickStackLayoutAttached::m_isCurrentItem
+    return self.uglySide.call(
+        'ritual_get_25QQuickStackLayoutAttached15m_isCurrentItem',
+    )
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[QQuickStackLayout]:
+    """
+    Reads Qt's data member 'QQuickStackLayout *
+    QQuickStackLayoutAttached::m_layout'.
+    """
+    #  reads the data member QQuickStackLayout *
+    #      QQuickStackLayoutAttached::m_layout
+    address = self.uglySide.call(
+        'ritual_get_25QQuickStackLayoutAttached8m_layout',
+    )
+    from . import QQuickStackLayout
+    return QQuickStackLayout._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -227,6 +273,50 @@ class QQuickStackLayoutAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStackLayoutAttached::m_index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQuickStackLayoutAttached::m_index
+    self.uglySide.call(
+        'ritual_set_25QQuickStackLayoutAttached7m_index', value,
+    )
+
+  @m_isCurrentItem.SET
+  def _setM_isCurrentItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickStackLayoutAttached::m_isCurrentItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isCurrentItem', value, bool)
+    #  writes the data member bool QQuickStackLayoutAttached::m_isCurrentItem
+    self.uglySide.call(
+        'ritual_set_25QQuickStackLayoutAttached15m_isCurrentItem', value,
+    )
+
+  @m_layout.SET
+  def _setM_layout(self, value: QQuickStackLayout) -> None:
+    """
+    Writes Qt's data member 'QQuickStackLayout *
+    QQuickStackLayoutAttached::m_layout'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickStackLayout
+    if not isinstance(value, (QQuickStackLayout, NoneType)):
+      raise TypeException('m_layout', value, QQuickStackLayout, NoneType)
+    #  writes the data member QQuickStackLayout *
+    #      QQuickStackLayoutAttached::m_layout
+    self.uglySide.call(
+        'ritual_set_25QQuickStackLayoutAttached8m_layout',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setIndex(self, index: int) -> None:

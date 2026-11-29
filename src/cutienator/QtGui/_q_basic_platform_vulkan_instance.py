@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   that Python can call so far, 8 names in all: 'supportedApiVersion',
   'isValid', 'enabledLayers', 'enabledExtensions', 'loadVulkanLibrary',
   'init', 'initInstance', 'setupDebugOutput'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  QBasicPlatformVulkanInstance that Python can read are attributes, 4 in all:
+  'm_ownsVkInst', 'm_supportedApiVersion', 'm_enabledLayers',
+  'm_enabledExtensions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,36 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   - Qt's 'QList<QVulkanInstance::DebugUtilsFilter>
     QBasicPlatformVulkanInstance::debugUtilsFilters() const': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member VkInstance
+    QBasicPlatformVulkanInstance::m_vkInst': gives 'VkInstance', which has no
+    cute class yet.
+  - Qt's 'reads the data member PFN_vkGetInstanceProcAddr
+    QBasicPlatformVulkanInstance::m_vkGetInstanceProcAddr': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member PFN_vkGetPhysicalDeviceSurfaceSupportKHR
+    QBasicPlatformVulkanInstance::m_getPhysDevSurfaceSupport': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member PFN_vkDestroySurfaceKHR
+    QBasicPlatformVulkanInstance::m_destroySurface': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member PFN_vkCreateInstance
+    QBasicPlatformVulkanInstance::m_vkCreateInstance': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member PFN_vkEnumerateInstanceLayerProperties
+    QBasicPlatformVulkanInstance::m_vkEnumerateInstanceLayerProperties':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member PFN_vkEnumerateInstanceExtensionProperties
+    QBasicPlatformVulkanInstance::m_vkEnumerateInstanceExtensionProperties':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member PFN_vkDestroyInstance
+    QBasicPlatformVulkanInstance::m_vkDestroyInstance': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member VkDebugUtilsMessengerEXT
+    QBasicPlatformVulkanInstance::m_debugMessenger': gives
+    'VkDebugUtilsMessengerEXT', which has no cute class yet.
+  - Qt's 'reads the data member PFN_vkDestroyDebugUtilsMessengerEXT
+    QBasicPlatformVulkanInstance::m_vkDestroyDebugUtilsMessengerEXT': gives a
+    type Python has no way to take yet.
 
   What to expect
   --------------
@@ -133,12 +168,82 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBasicPlatformVulkanInstance, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_ownsVkInst = Field()
+  m_supportedApiVersion = Field()
+  m_enabledLayers = Field()
+  m_enabledExtensions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ownsVkInst.GET
+  def _getM_ownsVkInst(self) -> bool:
+    """
+    Reads Qt's data member 'bool QBasicPlatformVulkanInstance::m_ownsVkInst'.
+    """
+    #  reads the data member bool QBasicPlatformVulkanInstance::m_ownsVkInst
+    return self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance12m_ownsVkInst',
+    )
+
+  @m_supportedApiVersion.GET
+  def _getM_supportedApiVersion(self) -> QVersionNumber:
+    """
+    Reads Qt's data member 'QVersionNumber
+    QBasicPlatformVulkanInstance::m_supportedApiVersion' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBasicPlatformVulkanInstance. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVersionNumber
+    #      QBasicPlatformVulkanInstance::m_supportedApiVersion
+    address = self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance21m_supportedApiVersion',
+    )
+    from ..QtCore import QVersionNumber
+    return QVersionNumber._cuteInside(address, self)
+
+  @m_enabledLayers.GET
+  def _getM_enabledLayers(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArrayList
+    QBasicPlatformVulkanInstance::m_enabledLayers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QBasicPlatformVulkanInstance. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArrayList
+    #      QBasicPlatformVulkanInstance::m_enabledLayers
+    address = self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance15m_enabledLayers',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @m_enabledExtensions.GET
+  def _getM_enabledExtensions(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArrayList
+    QBasicPlatformVulkanInstance::m_enabledExtensions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBasicPlatformVulkanInstance. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArrayList
+    #      QBasicPlatformVulkanInstance::m_enabledExtensions
+    address = self.uglySide.call(
+        'ritual_get_28QBasicPlatformVulkanInstance19m_enabledExtensions',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
 
   def supportedApiVersion(self) -> QVersionNumber:
     """
@@ -224,6 +329,75 @@ class QBasicPlatformVulkanInstance(QPlatformVulkanInstance):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_ownsVkInst.SET
+  def _setM_ownsVkInst(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBasicPlatformVulkanInstance::m_ownsVkInst'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ownsVkInst', value, bool)
+    #  writes the data member bool QBasicPlatformVulkanInstance::m_ownsVkInst
+    self.uglySide.call(
+        'ritual_set_28QBasicPlatformVulkanInstance12m_ownsVkInst', value,
+    )
+
+  @m_supportedApiVersion.SET
+  def _setM_supportedApiVersion(self, value: QVersionNumber) -> None:
+    """
+    Writes Qt's data member 'QVersionNumber
+    QBasicPlatformVulkanInstance::m_supportedApiVersion'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVersionNumber
+    if not isinstance(value, QVersionNumber):
+      raise TypeException('m_supportedApiVersion', value, QVersionNumber)
+    #  writes the data member QVersionNumber
+    #      QBasicPlatformVulkanInstance::m_supportedApiVersion
+    self.uglySide.call(
+        'ritual_set_28QBasicPlatformVulkanInstance21m_supportedApiVersion',
+        self._valueOf(value),
+    )
+
+  @m_enabledLayers.SET
+  def _setM_enabledLayers(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QByteArrayList
+    QBasicPlatformVulkanInstance::m_enabledLayers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_enabledLayers', value, QList[QByteArray])
+    #  writes the data member QByteArrayList
+    #      QBasicPlatformVulkanInstance::m_enabledLayers
+    self.uglySide.call(
+        'ritual_set_28QBasicPlatformVulkanInstance15m_enabledLayers',
+        self._valueOf(value),
+    )
+
+  @m_enabledExtensions.SET
+  def _setM_enabledExtensions(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QByteArrayList
+    QBasicPlatformVulkanInstance::m_enabledExtensions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_enabledExtensions', value, QList[QByteArray])
+    #  writes the data member QByteArrayList
+    #      QBasicPlatformVulkanInstance::m_enabledExtensions
+    self.uglySide.call(
+        'ritual_set_28QBasicPlatformVulkanInstance19m_enabledExtensions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

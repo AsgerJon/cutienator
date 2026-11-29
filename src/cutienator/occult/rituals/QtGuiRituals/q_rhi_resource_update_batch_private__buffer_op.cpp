@@ -184,3 +184,122 @@ void ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpD1Ev(
     QRhiResourceUpdateBatchPrivate::BufferOp *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiResourceUpdateBatchPrivate::BufferOp::BufferOp()
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate::BufferOp *ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1Ev() {
+  return new QRhiResourceUpdateBatchPrivate::BufferOp();
+}
+
+//  QRhiResourceUpdateBatchPrivate::BufferOp::BufferOp(const
+//      QRhiResourceUpdateBatchPrivate::BufferOp &other)
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate::BufferOp *ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1ERKS0_(
+    const QRhiResourceUpdateBatchPrivate::BufferOp *other) {
+  return new QRhiResourceUpdateBatchPrivate::BufferOp(*other);
+}
+
+//  reads the data member Type QRhiResourceUpdateBatchPrivate::BufferOp::type
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatchPrivate::BufferOp::Type ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp4type(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self) {
+  return self->type;
+}
+
+//  writes the data member Type
+//      QRhiResourceUpdateBatchPrivate::BufferOp::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp4type(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self,
+    QRhiResourceUpdateBatchPrivate::BufferOp::Type value) {
+  self->type = value;
+}
+
+//  reads the data member QRhiBuffer *
+//      QRhiResourceUpdateBatchPrivate::BufferOp::buf
+extern "C" Q_DECL_EXPORT
+QRhiBuffer *ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp3buf(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self) {
+  return self->buf;
+}
+
+//  writes the data member QRhiBuffer *
+//      QRhiResourceUpdateBatchPrivate::BufferOp::buf
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp3buf(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self,
+    QRhiBuffer *value) {
+  self->buf = value;
+}
+
+//  reads the data member quint32
+//      QRhiResourceUpdateBatchPrivate::BufferOp::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp6offset(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32
+//      QRhiResourceUpdateBatchPrivate::BufferOp::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6offset(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member QRhiBufferData
+//      QRhiResourceUpdateBatchPrivate::BufferOp::data
+extern "C" Q_DECL_EXPORT
+QRhiBufferData *ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp4data(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self) {
+  return &self->data;
+}
+
+//  writes the data member QRhiBufferData
+//      QRhiResourceUpdateBatchPrivate::BufferOp::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp4data(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self,
+    const QRhiBufferData *value) {
+  self->data = *value;
+}
+
+//  reads the data member quint32
+//      QRhiResourceUpdateBatchPrivate::BufferOp::readSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp8readSize(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self) {
+  return self->readSize;
+}
+
+//  writes the data member quint32
+//      QRhiResourceUpdateBatchPrivate::BufferOp::readSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp8readSize(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self,
+    quint32 value) {
+  self->readSize = value;
+}
+
+//  reads the data member QRhiReadbackResult *
+//      QRhiResourceUpdateBatchPrivate::BufferOp::result
+extern "C" Q_DECL_EXPORT
+QRhiReadbackResult *ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp6result(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self) {
+  return self->result;
+}
+
+//  writes the data member QRhiReadbackResult *
+//      QRhiResourceUpdateBatchPrivate::BufferOp::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6result(
+    QRhiResourceUpdateBatchPrivate::BufferOp *self,
+    QRhiReadbackResult *value) {
+  self->result = value;
+}

@@ -15,6 +15,98 @@
     ],
     "ritual_ZNK15QSSGRenderImage24isImageTransformIdentityEv": [
       "bool", "address"
+    ],
+    "ritual_get_15QSSGRenderImage8m_parent": ["address", "address"],
+    "ritual_set_15QSSGRenderImage8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage11m_imagePath": ["address", "address"],
+    "ritual_set_15QSSGRenderImage11m_imagePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage12m_qsgTexture": ["address", "address"],
+    "ritual_set_15QSSGRenderImage12m_qsgTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage16m_rawTextureData": ["address", "address"],
+    "ritual_set_15QSSGRenderImage16m_rawTextureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage18m_extensionsSource": [
+      "address", "address"
+    ],
+    "ritual_set_15QSSGRenderImage18m_extensionsSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage7m_flags": ["int", "address"],
+    "ritual_set_15QSSGRenderImage7m_flags": ["nothing", "address", "int"],
+    "ritual_get_15QSSGRenderImage7m_scale": ["address", "address"],
+    "ritual_set_15QSSGRenderImage7m_scale": ["nothing", "address", "address"],
+    "ritual_get_15QSSGRenderImage7m_pivot": ["address", "address"],
+    "ritual_set_15QSSGRenderImage7m_pivot": ["nothing", "address", "address"],
+    "ritual_get_15QSSGRenderImage10m_position": ["address", "address"],
+    "ritual_set_15QSSGRenderImage10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage10m_rotation": ["float", "address"],
+    "ritual_set_15QSSGRenderImage10m_rotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QSSGRenderImage7m_flipU": ["bool", "address"],
+    "ritual_set_15QSSGRenderImage7m_flipU": ["nothing", "address", "bool"],
+    "ritual_get_15QSSGRenderImage7m_flipV": ["bool", "address"],
+    "ritual_set_15QSSGRenderImage7m_flipV": ["nothing", "address", "bool"],
+    "ritual_get_15QSSGRenderImage9m_indexUV": ["int", "address"],
+    "ritual_set_15QSSGRenderImage9m_indexUV": ["nothing", "address", "int"],
+    "ritual_get_15QSSGRenderImage13m_mappingMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderImage13m_mappingMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderImage22m_horizontalTilingMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderImage22m_horizontalTilingMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderImage20m_verticalTilingMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderImage20m_verticalTilingMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderImage17m_depthTilingMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QSSGRenderImage17m_depthTilingMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QSSGRenderImage15m_magFilterType": ["int", "address"],
+    "ritual_set_15QSSGRenderImage15m_magFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderImage15m_minFilterType": ["int", "address"],
+    "ritual_set_15QSSGRenderImage15m_minFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderImage15m_mipFilterType": ["int", "address"],
+    "ritual_set_15QSSGRenderImage15m_mipFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSSGRenderImage8m_format": ["address", "address"],
+    "ritual_set_15QSSGRenderImage8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGRenderImage17m_generateMipmaps": ["bool", "address"],
+    "ritual_set_15QSSGRenderImage17m_generateMipmaps": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QSSGRenderImage18m_textureTransform": [
+      "address", "address"
+    ],
+    "ritual_set_15QSSGRenderImage18m_textureTransform": [
+      "nothing", "address", "address"
     ]
   }
 }

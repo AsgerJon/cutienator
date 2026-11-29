@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DLogic
 
@@ -41,7 +44,9 @@ class Manager(CuteMixin, metaclass=MetaCute):
   Python can call so far, 8 names in all: 'setLogicAspect', 'setExecutor',
   'logicHandlerManager', 'appendHandler', 'removeHandler', 'hasFrameActions',
   'triggerLogicFrameUpdates', 'setDeltaTime'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's Qt3DLogic::Logic::Manager
+  that Python can read are attributes, 4 in all: 'm_logicComponentIds',
+  'm_logicAspect', 'm_executor', 'm_dt'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +84,69 @@ class Manager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DLogic::Logic::Manager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_logicComponentIds = Field()
+  m_logicAspect = Field()
+  m_executor = Field()
+  m_dt = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logicComponentIds.GET
+  def _getM_logicComponentIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DLogic::Logic::Manager::m_logicComponentIds' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DLogic::Logic::Manager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DLogic::Logic::Manager::m_logicComponentIds
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DLogic5Logic7Manager19m_logicComponentIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_logicAspect.GET
+  def _getM_logicAspect(self) -> Optional[Qt3DLogic.QLogicAspect]:
+    """
+    Reads Qt's data member 'Qt3DLogic::QLogicAspect *
+    Qt3DLogic::Logic::Manager::m_logicAspect'.
+    """
+    #  reads the data member QLogicAspect *
+    #      Qt3DLogic::Logic::Manager::m_logicAspect
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DLogic5Logic7Manager13m_logicAspect',
+    )
+    return Qt3DLogic.QLogicAspect._cuteAt(address)
+
+  @m_executor.GET
+  def _getM_executor(self) -> Optional[Qt3DLogic.Logic.Executor]:
+    """
+    Reads Qt's data member 'Qt3DLogic::Logic::Executor *
+    Qt3DLogic::Logic::Manager::m_executor'.
+    """
+    #  reads the data member Executor * Qt3DLogic::Logic::Manager::m_executor
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DLogic5Logic7Manager10m_executor',
+    )
+    return Qt3DLogic.Logic.Executor._cuteAt(address)
+
+  @m_dt.GET
+  def _getM_dt(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DLogic::Logic::Manager::m_dt'.
+    """
+    #  reads the data member float Qt3DLogic::Logic::Manager::m_dt
+    return self.uglySide.call('ritual_get_9Qt3DLogic5Logic7Manager4m_dt')
 
   def logicHandlerManager(self) -> Optional[Qt3DLogic.Logic.HandlerManager]:
     """
@@ -122,6 +184,70 @@ class Manager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logicComponentIds.SET
+  def _setM_logicComponentIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DLogic::Logic::Manager::m_logicComponentIds'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_logicComponentIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DLogic::Logic::Manager::m_logicComponentIds
+    self.uglySide.call(
+        'ritual_set_9Qt3DLogic5Logic7Manager19m_logicComponentIds',
+        self._valueOf(value),
+    )
+
+  @m_logicAspect.SET
+  def _setM_logicAspect(self, value: Qt3DLogic.QLogicAspect) -> None:
+    """
+    Writes Qt's data member 'Qt3DLogic::QLogicAspect *
+    Qt3DLogic::Logic::Manager::m_logicAspect'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DLogic.QLogicAspect, NoneType)):
+      raise TypeException(
+          'm_logicAspect', value, Qt3DLogic.QLogicAspect, NoneType)
+    #  writes the data member QLogicAspect *
+    #      Qt3DLogic::Logic::Manager::m_logicAspect
+    self.uglySide.call(
+        'ritual_set_9Qt3DLogic5Logic7Manager13m_logicAspect',
+        self._addressOf(value),
+    )
+
+  @m_executor.SET
+  def _setM_executor(self, value: Qt3DLogic.Logic.Executor) -> None:
+    """
+    Writes Qt's data member 'Qt3DLogic::Logic::Executor *
+    Qt3DLogic::Logic::Manager::m_executor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DLogic.Logic.Executor, NoneType)):
+      raise TypeException(
+          'm_executor', value, Qt3DLogic.Logic.Executor, NoneType)
+    #  writes the data member Executor *
+    #      Qt3DLogic::Logic::Manager::m_executor
+    self.uglySide.call(
+        'ritual_set_9Qt3DLogic5Logic7Manager10m_executor',
+        self._addressOf(value),
+    )
+
+  @m_dt.SET
+  def _setM_dt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DLogic::Logic::Manager::m_dt'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dt', value, int, float)
+    #  writes the data member float Qt3DLogic::Logic::Manager::m_dt
+    self.uglySide.call('ritual_set_9Qt3DLogic5Logic7Manager4m_dt', value)
 
   @overload(WAIT['Qt3DLogic.QLogicAspect'])
   @overload(NoneType)

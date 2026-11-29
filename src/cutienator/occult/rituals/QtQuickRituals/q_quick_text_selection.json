@@ -88,6 +88,26 @@
     ],
     "ritual_own_ZN19QQuickTextSelection17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QQuickTextSelection8m_cursor": ["address", "address"],
+    "ritual_set_19QQuickTextSelection8m_cursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickTextSelection12m_charFormat": ["address", "address"],
+    "ritual_set_19QQuickTextSelection12m_charFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickTextSelection13m_blockFormat": ["address", "address"],
+    "ritual_set_19QQuickTextSelection13m_blockFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickTextSelection5m_doc": ["address", "address"],
+    "ritual_set_19QQuickTextSelection5m_doc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickTextSelection9m_control": ["address", "address"],
+    "ritual_set_19QQuickTextSelection9m_control": [
+      "nothing", "address", "address"
     ]
   }
 }

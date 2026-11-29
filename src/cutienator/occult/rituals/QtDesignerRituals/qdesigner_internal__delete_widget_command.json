@@ -28,6 +28,78 @@
     ],
     "ritual_own_ZN18qdesigner_internal19DeleteWidgetCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand10m_geometry": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand10m_geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand12m_layoutType": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand12m_layoutType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand14m_layoutHelper": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand14m_layoutHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand7m_flags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand7m_flags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand16m_layoutPosition": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand16m_layoutPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand15m_splitterIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand15m_splitterIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand18m_layoutSimplified": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand18m_layoutSimplified": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand10m_formItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand10m_formItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand15m_tabOrderIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand15m_tabOrderIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand18m_widgetOrderIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand18m_widgetOrderIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand13m_zOrderIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand13m_zOrderIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal19DeleteWidgetCommand14m_manageHelper": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal19DeleteWidgetCommand14m_manageHelper": [
+      "nothing", "address", "address"
     ]
   }
 }

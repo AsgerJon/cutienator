@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -38,7 +40,10 @@ class QGesturePrivate(QObjectPrivate):
 
   Every function of Qt's QGesturePrivate that has a ritual and that Python
   can call so far, 1 name in all: 'q_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QGesturePrivate that Python
+  can read are attributes, 6 in all: 'gestureType', 'state', 'hotSpot',
+  'sceneHotSpot', 'isHotSpotSet', 'gestureCancelPolicy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,6 +81,17 @@ class QGesturePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGesturePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  gestureType = Field()
+  state = Field()
+  hotSpot = Field()
+  sceneHotSpot = Field()
+  isHotSpotSet = Field()
+  gestureCancelPolicy = Field()
 
   #  Virtual Variables
 
@@ -83,9 +99,153 @@ class QGesturePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @gestureType.GET
+  def _getGestureType(self) -> Qt.GestureType:
+    """
+    Reads Qt's data member 'Qt::GestureType QGesturePrivate::gestureType'.
+    """
+    #  reads the data member Qt::GestureType QGesturePrivate::gestureType
+    return Qt.GestureType(self.uglySide.call(
+        'ritual_get_15QGesturePrivate11gestureType',
+    ))
+
+  @state.GET
+  def _getState(self) -> Qt.GestureState:
+    """
+    Reads Qt's data member 'Qt::GestureState QGesturePrivate::state'.
+    """
+    #  reads the data member Qt::GestureState QGesturePrivate::state
+    return Qt.GestureState(self.uglySide.call(
+        'ritual_get_15QGesturePrivate5state',
+    ))
+
+  @hotSpot.GET
+  def _getHotSpot(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QGesturePrivate::hotSpot' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGesturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QGesturePrivate::hotSpot
+    address = self.uglySide.call('ritual_get_15QGesturePrivate7hotSpot')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @sceneHotSpot.GET
+  def _getSceneHotSpot(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QGesturePrivate::sceneHotSpot' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGesturePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QGesturePrivate::sceneHotSpot
+    address = self.uglySide.call(
+        'ritual_get_15QGesturePrivate12sceneHotSpot',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @isHotSpotSet.GET
+  def _getIsHotSpotSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QGesturePrivate::isHotSpotSet'.
+    """
+    #  reads the data member uint QGesturePrivate::isHotSpotSet
+    return self.uglySide.call('ritual_get_15QGesturePrivate12isHotSpotSet')
+
+  @gestureCancelPolicy.GET
+  def _getGestureCancelPolicy(self) -> int:
+    """
+    Reads Qt's data member 'uint QGesturePrivate::gestureCancelPolicy'.
+    """
+    #  reads the data member uint QGesturePrivate::gestureCancelPolicy
+    return self.uglySide.call(
+        'ritual_get_15QGesturePrivate19gestureCancelPolicy',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @gestureType.SET
+  def _setGestureType(self, value: Qt.GestureType) -> None:
+    """
+    Writes Qt's data member 'Qt::GestureType QGesturePrivate::gestureType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.GestureType):
+      raise TypeException('gestureType', value, Qt.GestureType)
+    #  writes the data member Qt::GestureType QGesturePrivate::gestureType
+    self.uglySide.call(
+        'ritual_set_15QGesturePrivate11gestureType', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: Qt.GestureState) -> None:
+    """
+    Writes Qt's data member 'Qt::GestureState QGesturePrivate::state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.GestureState):
+      raise TypeException('state', value, Qt.GestureState)
+    #  writes the data member Qt::GestureState QGesturePrivate::state
+    self.uglySide.call('ritual_set_15QGesturePrivate5state', value.value)
+
+  @hotSpot.SET
+  def _setHotSpot(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QGesturePrivate::hotSpot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('hotSpot', value, QPointF)
+    #  writes the data member QPointF QGesturePrivate::hotSpot
+    self.uglySide.call(
+        'ritual_set_15QGesturePrivate7hotSpot',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @sceneHotSpot.SET
+  def _setSceneHotSpot(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QGesturePrivate::sceneHotSpot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('sceneHotSpot', value, QPointF)
+    #  writes the data member QPointF QGesturePrivate::sceneHotSpot
+    self.uglySide.call(
+        'ritual_set_15QGesturePrivate12sceneHotSpot',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @isHotSpotSet.SET
+  def _setIsHotSpotSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGesturePrivate::isHotSpotSet'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isHotSpotSet', value, int)
+    #  writes the data member uint QGesturePrivate::isHotSpotSet
+    self.uglySide.call('ritual_set_15QGesturePrivate12isHotSpotSet', value)
+
+  @gestureCancelPolicy.SET
+  def _setGestureCancelPolicy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGesturePrivate::gestureCancelPolicy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('gestureCancelPolicy', value, int)
+    #  writes the data member uint QGesturePrivate::gestureCancelPolicy
+    self.uglySide.call(
+        'ritual_set_15QGesturePrivate19gestureCancelPolicy', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -126,6 +126,56 @@
     "ritual_list_drop_QDBusPlatformMenuItem_ptr": ["nothing", "address"],
     "ritual_drop_QDBusPlatformMenuItem__QList_const_QDBusPlatformMenuItem": [
       "nothing", "address"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem6m_text": ["text", "address"],
+    "ritual_set_21QDBusPlatformMenuItem6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem6m_icon": ["address", "address"],
+    "ritual_set_21QDBusPlatformMenuItem6m_icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem9m_subMenu": ["address", "address"],
+    "ritual_set_21QDBusPlatformMenuItem9m_subMenu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem6m_role": ["int", "address"],
+    "ritual_set_21QDBusPlatformMenuItem6m_role": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem11m_isEnabled": ["bool", "address"],
+    "ritual_set_21QDBusPlatformMenuItem11m_isEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem11m_isVisible": ["bool", "address"],
+    "ritual_set_21QDBusPlatformMenuItem11m_isVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem13m_isSeparator": ["bool", "address"],
+    "ritual_set_21QDBusPlatformMenuItem13m_isSeparator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem13m_isCheckable": ["bool", "address"],
+    "ritual_set_21QDBusPlatformMenuItem13m_isCheckable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem11m_isChecked": ["bool", "address"],
+    "ritual_set_21QDBusPlatformMenuItem11m_isChecked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem19m_hasExclusiveGroup": [
+      "bool", "address"
+    ],
+    "ritual_set_21QDBusPlatformMenuItem19m_hasExclusiveGroup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem8m_dbusID": ["short", "address"],
+    "ritual_set_21QDBusPlatformMenuItem8m_dbusID": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_21QDBusPlatformMenuItem10m_shortcut": ["address", "address"],
+    "ritual_set_21QDBusPlatformMenuItem10m_shortcut": [
+      "nothing", "address", "address"
     ]
   }
 }

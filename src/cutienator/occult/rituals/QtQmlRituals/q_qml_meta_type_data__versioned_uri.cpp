@@ -77,3 +77,46 @@ void ritual_ZN16QQmlMetaTypeData12VersionedUriD1Ev(
     QQmlMetaTypeData::VersionedUri *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlMetaTypeData::VersionedUri::VersionedUri(const
+//      QQmlMetaTypeData::VersionedUri &other)
+extern "C" Q_DECL_EXPORT
+QQmlMetaTypeData::VersionedUri *ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKS0_(
+    const QQmlMetaTypeData::VersionedUri *other) {
+  return new QQmlMetaTypeData::VersionedUri(*other);
+}
+
+//  reads the data member QString QQmlMetaTypeData::VersionedUri::uri
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QQmlMetaTypeData12VersionedUri3uri(
+    QQmlMetaTypeData::VersionedUri *self) {
+  return new QString(self->uri);
+}
+
+//  writes the data member QString QQmlMetaTypeData::VersionedUri::uri
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData12VersionedUri3uri(
+    QQmlMetaTypeData::VersionedUri *self,
+    const QString *value) {
+  self->uri = *value;
+}
+
+//  reads the data member quint8 QQmlMetaTypeData::VersionedUri::majorVersion
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_16QQmlMetaTypeData12VersionedUri12majorVersion(
+    QQmlMetaTypeData::VersionedUri *self) {
+  return self->majorVersion;
+}
+
+//  writes the data member quint8
+//      QQmlMetaTypeData::VersionedUri::majorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData12VersionedUri12majorVersion(
+    QQmlMetaTypeData::VersionedUri *self,
+    quint8 value) {
+  self->majorVersion = value;
+}

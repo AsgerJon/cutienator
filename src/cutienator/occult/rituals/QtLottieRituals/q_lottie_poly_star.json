@@ -49,6 +49,14 @@
     ],
     "ritual_own_ZNK15QLottiePolyStar11acceptsTrimEv": ["bool", "address"],
     "ritual_own_ZNK15QLottiePolyStar10isAnimatedEv": ["bool", "address"],
-    "ritual_own_ZNK15QLottiePolyStar12fallbackPathEv": ["address", "address"]
+    "ritual_own_ZNK15QLottiePolyStar12fallbackPathEv": ["address", "address"],
+    "ritual_get_15QLottiePolyStar10m_position": ["address", "address"],
+    "ritual_set_15QLottiePolyStar10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QLottiePolyStar13m_polygonMode": ["bool", "address"],
+    "ritual_set_15QLottiePolyStar13m_polygonMode": [
+      "nothing", "address", "bool"
+    ]
   }
 }

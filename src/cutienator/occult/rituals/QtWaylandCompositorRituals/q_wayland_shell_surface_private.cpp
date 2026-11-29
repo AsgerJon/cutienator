@@ -21,3 +21,28 @@ const QWaylandShellSurface *ritual_ZNK27QWaylandShellSurfacePrivate6q_funcEv(
     const QWaylandShellSurfacePrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWaylandShellSurfacePrivate::QWaylandShellSurfacePrivate()
+extern "C" Q_DECL_EXPORT
+QWaylandShellSurfacePrivate *ritual_ZN27QWaylandShellSurfacePrivateC1Ev() {
+  return new QWaylandShellSurfacePrivate();
+}
+
+//  reads the data member bool QWaylandShellSurfacePrivate::modal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QWaylandShellSurfacePrivate5modal(
+    QWaylandShellSurfacePrivate *self) {
+  return self->modal;
+}
+
+//  writes the data member bool QWaylandShellSurfacePrivate::modal
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QWaylandShellSurfacePrivate5modal(
+    QWaylandShellSurfacePrivate *self,
+    bool value) {
+  self->modal = value;
+}

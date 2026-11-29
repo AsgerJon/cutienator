@@ -13,3 +13,55 @@ void ritual_ZN32QQmlPropertyCacheMethodArgumentsD1Ev(
     QQmlPropertyCacheMethodArguments *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyCacheMethodArguments::QQmlPropertyCacheMethodArguments()
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCacheMethodArguments *ritual_ZN32QQmlPropertyCacheMethodArgumentsC1Ev() {
+  return new QQmlPropertyCacheMethodArguments();
+}
+
+//  QQmlPropertyCacheMethodArguments::QQmlPropertyCacheMethodArguments(const
+//      QQmlPropertyCacheMethodArguments &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCacheMethodArguments *ritual_ZN32QQmlPropertyCacheMethodArgumentsC1ERKS_(
+    const QQmlPropertyCacheMethodArguments *other) {
+  return new QQmlPropertyCacheMethodArguments(*other);
+}
+
+//  reads the data member QQmlPropertyCacheMethodArguments *
+//      QQmlPropertyCacheMethodArguments::next
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCacheMethodArguments *ritual_get_32QQmlPropertyCacheMethodArguments4next(
+    QQmlPropertyCacheMethodArguments *self) {
+  return self->next;
+}
+
+//  writes the data member QQmlPropertyCacheMethodArguments *
+//      QQmlPropertyCacheMethodArguments::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQmlPropertyCacheMethodArguments4next(
+    QQmlPropertyCacheMethodArguments *self,
+    QQmlPropertyCacheMethodArguments *value) {
+  self->next = value;
+}
+
+//  reads the data member QList<QByteArray> *
+//      QQmlPropertyCacheMethodArguments::names
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_32QQmlPropertyCacheMethodArguments5names(
+    QQmlPropertyCacheMethodArguments *self) {
+  return self->names;
+}
+
+//  writes the data member QList<QByteArray> *
+//      QQmlPropertyCacheMethodArguments::names
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQmlPropertyCacheMethodArguments5names(
+    QQmlPropertyCacheMethodArguments *self,
+    QList<QByteArray> *value) {
+  self->names = value;
+}

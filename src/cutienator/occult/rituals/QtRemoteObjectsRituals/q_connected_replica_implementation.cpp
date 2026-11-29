@@ -503,3 +503,94 @@ void ritual_drop_QConnectedReplicaImplementation__QList_int(
     QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QList<QRemoteObjectReplica *>
+//      QConnectedReplicaImplementation::m_parentsNeedingConnect
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectReplica *> *ritual_get_31QConnectedReplicaImplementation23m_parentsNeedingConnect(
+    QConnectedReplicaImplementation *self) {
+  return &self->m_parentsNeedingConnect;
+}
+
+//  writes the data member QList<QRemoteObjectReplica *>
+//      QConnectedReplicaImplementation::m_parentsNeedingConnect
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QConnectedReplicaImplementation23m_parentsNeedingConnect(
+    QConnectedReplicaImplementation *self,
+    const QList<QRemoteObjectReplica *> *value) {
+  self->m_parentsNeedingConnect = *value;
+}
+
+//  reads the data member QVariantList
+//      QConnectedReplicaImplementation::m_propertyStorage
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_31QConnectedReplicaImplementation17m_propertyStorage(
+    QConnectedReplicaImplementation *self) {
+  return &self->m_propertyStorage;
+}
+
+//  writes the data member QVariantList
+//      QConnectedReplicaImplementation::m_propertyStorage
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QConnectedReplicaImplementation17m_propertyStorage(
+    QConnectedReplicaImplementation *self,
+    const QList<QVariant> *value) {
+  self->m_propertyStorage = *value;
+}
+
+//  reads the data member QList<int>
+//      QConnectedReplicaImplementation::m_childIndices
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_31QConnectedReplicaImplementation14m_childIndices(
+    QConnectedReplicaImplementation *self) {
+  return &self->m_childIndices;
+}
+
+//  writes the data member QList<int>
+//      QConnectedReplicaImplementation::m_childIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QConnectedReplicaImplementation14m_childIndices(
+    QConnectedReplicaImplementation *self,
+    const QList<int> *value) {
+  self->m_childIndices = *value;
+}
+
+//  reads the data member int QConnectedReplicaImplementation::m_curSerialId
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QConnectedReplicaImplementation13m_curSerialId(
+    QConnectedReplicaImplementation *self) {
+  return self->m_curSerialId;
+}
+
+//  writes the data member int QConnectedReplicaImplementation::m_curSerialId
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QConnectedReplicaImplementation13m_curSerialId(
+    QConnectedReplicaImplementation *self,
+    int value) {
+  self->m_curSerialId = value;
+}
+
+//  reads the data member QHash<int, QRemoteObjectPendingCall>
+//      QConnectedReplicaImplementation::m_pendingCalls
+extern "C" Q_DECL_EXPORT
+QHash<int, QRemoteObjectPendingCall> *ritual_get_31QConnectedReplicaImplementation14m_pendingCalls(
+    QConnectedReplicaImplementation *self) {
+  return &self->m_pendingCalls;
+}
+
+//  writes the data member QHash<int, QRemoteObjectPendingCall>
+//      QConnectedReplicaImplementation::m_pendingCalls
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QConnectedReplicaImplementation14m_pendingCalls(
+    QConnectedReplicaImplementation *self,
+    const QHash<int, QRemoteObjectPendingCall> *value) {
+  self->m_pendingCalls = *value;
+}

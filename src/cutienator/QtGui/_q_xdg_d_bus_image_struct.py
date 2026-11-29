@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +37,9 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QXdgDBusImageStruct yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QXdgDBusImageStruct that
+  Python can read are attributes, 3 in all: 'width', 'height', 'data'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +84,14 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXdgDBusImageStruct, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -86,9 +99,74 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QXdgDBusImageStruct::width'.
+    """
+    #  reads the data member int QXdgDBusImageStruct::width
+    return self.uglySide.call('ritual_get_19QXdgDBusImageStruct5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QXdgDBusImageStruct::height'.
+    """
+    #  reads the data member int QXdgDBusImageStruct::height
+    return self.uglySide.call('ritual_get_19QXdgDBusImageStruct6height')
+
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QXdgDBusImageStruct::data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QXdgDBusImageStruct. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QXdgDBusImageStruct::data
+    address = self.uglySide.call('ritual_get_19QXdgDBusImageStruct4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXdgDBusImageStruct::width'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QXdgDBusImageStruct::width
+    self.uglySide.call('ritual_set_19QXdgDBusImageStruct5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXdgDBusImageStruct::height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QXdgDBusImageStruct::height
+    self.uglySide.call('ritual_set_19QXdgDBusImageStruct6height', value)
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QXdgDBusImageStruct::data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QXdgDBusImageStruct::data
+    self.uglySide.call(
+        'ritual_set_19QXdgDBusImageStruct4data', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +175,18 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QXdgDBusImageStruct:
+    """
+    Gives a new QXdgDBusImageStruct made by Qt's copy constructor: a C++
+    QXdgDBusImageStruct of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QXdgDBusImageStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> QXdgDBusImageStruct:
+    """As '__copy__': C++ copies a QXdgDBusImageStruct whole."""
+    return QXdgDBusImageStruct(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,6 +229,29 @@ class QXdgDBusImageStruct(CuteMixin, metaclass=MetaCute):
     #  QXdgDBusImageStruct::QXdgDBusImageStruct(int w, int h)
     self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.call(
         'ritual_ZN19QXdgDBusImageStructC1Eii', w, h,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QXdgDBusImageStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QXdgDBusImageStruct::QXdgDBusImageStruct(const QXdgDBusImageStruct
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qxdgdbusimagestruct.html#QXdgDBusImageStruct
+
+    Parameters
+    ----------
+
+    other : QXdgDBusImageStruct
+      Passed on as a value: Qt reads the C++ QXdgDBusImageStruct, which stays
+      Python's own.
+    """
+    #  QXdgDBusImageStruct::QXdgDBusImageStruct(const QXdgDBusImageStruct
+    #      &other)
+    self._noteCreation(QXdgDBusImageStruct, lambda: Rituals.call(
+        'ritual_ZN19QXdgDBusImageStructC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -420,3 +420,92 @@ bool ritual_take_QDeclarativeGeoServiceProviderRequirements(
     void *call) {
   return static_cast<CuteQDeclarativeGeoServiceProviderRequirements *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDeclarativeGeoServiceProvider::MappingFeatures
+//      QDeclarativeGeoServiceProviderRequirements::mapping_
+extern "C" Q_DECL_EXPORT
+int ritual_get_42QDeclarativeGeoServiceProviderRequirements8mapping_(
+    QDeclarativeGeoServiceProviderRequirements *self) {
+  return static_cast<int>(self->mapping_.toInt());
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider::MappingFeatures
+//      QDeclarativeGeoServiceProviderRequirements::mapping_
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QDeclarativeGeoServiceProviderRequirements8mapping_(
+    QDeclarativeGeoServiceProviderRequirements *self,
+    int value) {
+  self->mapping_ = QFlags<QDeclarativeGeoServiceProvider::MappingFeature>::fromInt(value);
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider::RoutingFeatures
+//      QDeclarativeGeoServiceProviderRequirements::routing_
+extern "C" Q_DECL_EXPORT
+int ritual_get_42QDeclarativeGeoServiceProviderRequirements8routing_(
+    QDeclarativeGeoServiceProviderRequirements *self) {
+  return static_cast<int>(self->routing_.toInt());
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider::RoutingFeatures
+//      QDeclarativeGeoServiceProviderRequirements::routing_
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QDeclarativeGeoServiceProviderRequirements8routing_(
+    QDeclarativeGeoServiceProviderRequirements *self,
+    int value) {
+  self->routing_ = QFlags<QDeclarativeGeoServiceProvider::RoutingFeature>::fromInt(value);
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider::GeocodingFeatures
+//      QDeclarativeGeoServiceProviderRequirements::geocoding_
+extern "C" Q_DECL_EXPORT
+int ritual_get_42QDeclarativeGeoServiceProviderRequirements10geocoding_(
+    QDeclarativeGeoServiceProviderRequirements *self) {
+  return static_cast<int>(self->geocoding_.toInt());
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider::GeocodingFeatures
+//      QDeclarativeGeoServiceProviderRequirements::geocoding_
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QDeclarativeGeoServiceProviderRequirements10geocoding_(
+    QDeclarativeGeoServiceProviderRequirements *self,
+    int value) {
+  self->geocoding_ = QFlags<QDeclarativeGeoServiceProvider::GeocodingFeature>::fromInt(value);
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider::PlacesFeatures
+//      QDeclarativeGeoServiceProviderRequirements::places_
+extern "C" Q_DECL_EXPORT
+int ritual_get_42QDeclarativeGeoServiceProviderRequirements7places_(
+    QDeclarativeGeoServiceProviderRequirements *self) {
+  return static_cast<int>(self->places_.toInt());
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider::PlacesFeatures
+//      QDeclarativeGeoServiceProviderRequirements::places_
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QDeclarativeGeoServiceProviderRequirements7places_(
+    QDeclarativeGeoServiceProviderRequirements *self,
+    int value) {
+  self->places_ = QFlags<QDeclarativeGeoServiceProvider::PlacesFeature>::fromInt(value);
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider::NavigationFeatures
+//      QDeclarativeGeoServiceProviderRequirements::navigation_
+extern "C" Q_DECL_EXPORT
+int ritual_get_42QDeclarativeGeoServiceProviderRequirements11navigation_(
+    QDeclarativeGeoServiceProviderRequirements *self) {
+  return static_cast<int>(self->navigation_.toInt());
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider::NavigationFeatures
+//      QDeclarativeGeoServiceProviderRequirements::navigation_
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QDeclarativeGeoServiceProviderRequirements11navigation_(
+    QDeclarativeGeoServiceProviderRequirements *self,
+    int value) {
+  self->navigation_ = QFlags<QDeclarativeGeoServiceProvider::NavigationFeature>::fromInt(value);
+}

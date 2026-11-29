@@ -7,6 +7,20 @@
   "sigils": {
     "ritual_ZN4QCss6SymbolC1Ev": ["address"],
     "ritual_ZNK4QCss6Symbol5lexemEv": ["text", "address"],
-    "ritual_ZN4QCss6SymbolD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss6SymbolD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss6SymbolC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss6Symbol5token": ["int", "address"],
+    "ritual_set_4QCss6Symbol5token": ["nothing", "address", "int"],
+    "ritual_get_4QCss6Symbol4text": ["text", "address"],
+    "ritual_set_4QCss6Symbol4text": ["nothing", "address", "text"],
+    "ritual_get_4QCss6Symbol5start": ["int", "address"],
+    "ritual_set_4QCss6Symbol5start": ["nothing", "address", "int"],
+    "ritual_get_4QCss6Symbol3len": ["int", "address"],
+    "ritual_set_4QCss6Symbol3len": ["nothing", "address", "int"],
+    "ritual_list_make_QCss__Symbol": ["address"],
+    "ritual_list_add_QCss__Symbol": ["nothing", "address", "address"],
+    "ritual_list_size_QCss__Symbol": ["long long", "address"],
+    "ritual_list_at_QCss__Symbol": ["address", "address", "long long"],
+    "ritual_list_drop_QCss__Symbol": ["nothing", "address"]
   }
 }

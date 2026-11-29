@@ -130,6 +130,19 @@
     ],
     "ritual_drop_QQmlTableModelColumn__QHash_int_QString": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_20QQmlTableModelColumn8mGetters": ["address", "address"],
+    "ritual_set_20QQmlTableModelColumn8mGetters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlTableModelColumn_ptr": ["address"],
+    "ritual_list_add_QQmlTableModelColumn_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlTableModelColumn_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlTableModelColumn_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlTableModelColumn_ptr": ["nothing", "address"]
   }
 }

@@ -72,6 +72,60 @@
     ],
     "ritual_take_QLottieRasterRenderer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer9m_painter": ["address", "address"],
+    "ritual_set_21QLottieRasterRenderer9m_painter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer12m_renderPath": [
+      "address", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer12m_renderPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer12m_unitedPath": [
+      "address", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer12m_unitedPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer12m_fillEffect": [
+      "address", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer12m_fillEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer19m_repeaterTransform": [
+      "address", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer19m_repeaterTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer13m_repeatCount": ["int", "address"],
+    "ritual_set_21QLottieRasterRenderer13m_repeatCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QLottieRasterRenderer14m_repeatOffset": [
+      "double", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer14m_repeatOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QLottieRasterRenderer20m_buildingClipRegion": [
+      "bool", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer20m_buildingClipRegion": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QLottieRasterRenderer10m_clipPath": ["address", "address"],
+    "ritual_set_21QLottieRasterRenderer10m_clipPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QLottieRasterRenderer22m_inverseFillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_21QLottieRasterRenderer22m_inverseFillTransform": [
+      "nothing", "address", "address"
     ]
   }
 }

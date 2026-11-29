@@ -27,6 +27,25 @@
     ],
     "ritual_ZneRK19QColorTransferTableS1_": ["bool", "address", "address"],
     "ritual_ZeqRK19QColorTransferTableS1_": ["bool", "address", "address"],
-    "ritual_ZN19QColorTransferTableD1Ev": ["nothing", "address"]
+    "ritual_ZN19QColorTransferTableD1Ev": ["nothing", "address"],
+    "ritual_ZN19QColorTransferTableC1ERKS_": ["address", "address"],
+    "ritual_get_19QColorTransferTable6m_type": ["unsigned char", "address"],
+    "ritual_set_19QColorTransferTable6m_type": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QColorTransferTable11m_tableSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QColorTransferTable11m_tableSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QColorTransferTable8m_table8": ["address", "address"],
+    "ritual_set_19QColorTransferTable8m_table8": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QColorTransferTable9m_table16": ["address", "address"],
+    "ritual_set_19QColorTransferTable9m_table16": [
+      "nothing", "address", "address"
+    ]
   }
 }

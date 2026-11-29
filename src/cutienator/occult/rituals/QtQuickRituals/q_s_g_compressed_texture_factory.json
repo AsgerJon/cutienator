@@ -31,6 +31,12 @@
     ],
     "ritual_own_ZNK27QSGCompressedTextureFactory11textureSizeEv": [
       "address", "address"
+    ],
+    "ritual_get_27QSGCompressedTextureFactory13m_textureData": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGCompressedTextureFactory13m_textureData": [
+      "nothing", "address", "address"
     ]
   }
 }

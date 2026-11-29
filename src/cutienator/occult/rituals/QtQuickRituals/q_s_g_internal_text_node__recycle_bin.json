@@ -15,6 +15,24 @@
     ],
     "ritual_ZN19QSGInternalTextNode10RecycleBin20peekNextReusableNodeENS0_8NodeTypeE": [
       "address", "address", "unsigned char"
+    ],
+    "ritual_get_19QSGInternalTextNode10RecycleBin11reusedNodes": [
+      "long long", "address"
+    ],
+    "ritual_set_19QSGInternalTextNode10RecycleBin11reusedNodes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QSGInternalTextNode10RecycleBin12reuseStopped": [
+      "bool", "address"
+    ],
+    "ritual_set_19QSGInternalTextNode10RecycleBin12reuseStopped": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QSGInternalTextNode10RecycleBin14unusedTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19QSGInternalTextNode10RecycleBin14unusedTextures": [
+      "nothing", "address", "address"
     ]
   }
 }

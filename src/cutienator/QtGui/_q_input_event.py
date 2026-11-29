@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import Qt, QEvent
@@ -38,7 +40,9 @@ class QInputEvent(QEvent):
   Every function of Qt's QInputEvent that has a ritual and that Python can
   call so far, 7 names in all: 'clone', 'device', 'deviceType', 'modifiers',
   'setModifiers', 'timestamp', 'setTimestamp'. It can be made from Python, in
-  2 ways; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QInputEvent that Python
+  can read are attributes, 4 in all: 'm_dev', 'm_timeStamp', 'm_modState',
+  'm_reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,56 @@ class QInputEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QInputEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_dev = Field()
+  m_timeStamp = Field()
+  m_modState = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dev.GET
+  def _getM_dev(self) -> Optional[QInputDevice]:
+    """
+    Reads Qt's data member 'const QInputDevice * QInputEvent::m_dev'.
+    """
+    #  reads the data member const QInputDevice * QInputEvent::m_dev
+    address = self.uglySide.call('ritual_get_11QInputEvent5m_dev')
+    return QInputDevice._cuteAt(address)
+
+  @m_timeStamp.GET
+  def _getM_timeStamp(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QInputEvent::m_timeStamp'.
+    """
+    #  reads the data member quint64 QInputEvent::m_timeStamp
+    return self.uglySide.call('ritual_get_11QInputEvent11m_timeStamp')
+
+  @m_modState.GET
+  def _getM_modState(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers QInputEvent::m_modState'.
+    """
+    #  reads the data member Qt::KeyboardModifiers QInputEvent::m_modState
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_11QInputEvent10m_modState',
+    ))
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QInputEvent::m_reserved'.
+    """
+    #  reads the data member quint32 QInputEvent::m_reserved
+    return self.uglySide.call('ritual_get_11QInputEvent10m_reserved')
 
   def clone(self) -> Optional[QInputEvent]:
     """
@@ -200,6 +248,52 @@ class QInputEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dev.SET
+  def _setM_dev(self, value: QInputDevice) -> None:
+    """
+    Writes Qt's data member 'const QInputDevice * QInputEvent::m_dev'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QInputDevice, NoneType)):
+      raise TypeException('m_dev', value, QInputDevice, NoneType)
+    #  writes the data member const QInputDevice * QInputEvent::m_dev
+    self.uglySide.call(
+        'ritual_set_11QInputEvent5m_dev', self._addressOf(value),
+    )
+
+  @m_timeStamp.SET
+  def _setM_timeStamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QInputEvent::m_timeStamp'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeStamp', value, int)
+    #  writes the data member quint64 QInputEvent::m_timeStamp
+    self.uglySide.call('ritual_set_11QInputEvent11m_timeStamp', value)
+
+  @m_modState.SET
+  def _setM_modState(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers QInputEvent::m_modState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('m_modState', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers QInputEvent::m_modState
+    self.uglySide.call('ritual_set_11QInputEvent10m_modState', value.value)
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QInputEvent::m_reserved'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member quint32 QInputEvent::m_reserved
+    self.uglySide.call('ritual_set_11QInputEvent10m_reserved', value)
 
   @overload(Qt.KeyboardModifiers)
   def setModifiers(self, modifiers: Qt.KeyboardModifiers) -> None:

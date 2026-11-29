@@ -61,3 +61,51 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSSGShaderCacheKeyD1Ev(QSSGShaderCacheKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGShaderCacheKey::m_key
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QSSGShaderCacheKey5m_key(QSSGShaderCacheKey *self) {
+  return &self->m_key;
+}
+
+//  writes the data member QByteArray QSSGShaderCacheKey::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShaderCacheKey5m_key(
+    QSSGShaderCacheKey *self,
+    const QByteArray *value) {
+  self->m_key = *value;
+}
+
+//  reads the data member QSSGShaderFeatures QSSGShaderCacheKey::m_features
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_get_18QSSGShaderCacheKey10m_features(
+    QSSGShaderCacheKey *self) {
+  return &self->m_features;
+}
+
+//  writes the data member QSSGShaderFeatures QSSGShaderCacheKey::m_features
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShaderCacheKey10m_features(
+    QSSGShaderCacheKey *self,
+    const QSSGShaderFeatures *value) {
+  self->m_features = *value;
+}
+
+//  reads the data member size_t QSSGShaderCacheKey::m_hashCode
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_18QSSGShaderCacheKey10m_hashCode(
+    QSSGShaderCacheKey *self) {
+  return self->m_hashCode;
+}
+
+//  writes the data member size_t QSSGShaderCacheKey::m_hashCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShaderCacheKey10m_hashCode(
+    QSSGShaderCacheKey *self,
+    size_t value) {
+  self->m_hashCode = value;
+}

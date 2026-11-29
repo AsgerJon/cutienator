@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import Qt
 from . import QListViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +40,9 @@ class QListWidgetPrivate(QListViewPrivate):
   Every function of Qt's QListWidgetPrivate that has a ritual and that Python
   can call so far, 3 names in all: 'q_func', 'clearConnections', 'sort'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QListWidgetPrivate that Python can
+  read are attributes, 2 in all: 'sortOrder', 'sortingEnabled'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +96,13 @@ class QListWidgetPrivate(QListViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QListWidgetPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  sortOrder = Field()
+  sortingEnabled = Field()
 
   #  Virtual Variables
 
@@ -97,9 +110,55 @@ class QListWidgetPrivate(QListViewPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sortOrder.GET
+  def _getSortOrder(self) -> Qt.SortOrder:
+    """
+    Reads Qt's data member 'Qt::SortOrder QListWidgetPrivate::sortOrder'.
+    """
+    #  reads the data member Qt::SortOrder QListWidgetPrivate::sortOrder
+    return Qt.SortOrder(self.uglySide.call(
+        'ritual_get_18QListWidgetPrivate9sortOrder',
+    ))
+
+  @sortingEnabled.GET
+  def _getSortingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QListWidgetPrivate::sortingEnabled'.
+    """
+    #  reads the data member bool QListWidgetPrivate::sortingEnabled
+    return self.uglySide.call(
+        'ritual_get_18QListWidgetPrivate14sortingEnabled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sortOrder.SET
+  def _setSortOrder(self, value: Qt.SortOrder) -> None:
+    """
+    Writes Qt's data member 'Qt::SortOrder QListWidgetPrivate::sortOrder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SortOrder):
+      raise TypeException('sortOrder', value, Qt.SortOrder)
+    #  writes the data member Qt::SortOrder QListWidgetPrivate::sortOrder
+    self.uglySide.call(
+        'ritual_set_18QListWidgetPrivate9sortOrder', value.value,
+    )
+
+  @sortingEnabled.SET
+  def _setSortingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QListWidgetPrivate::sortingEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sortingEnabled', value, bool)
+    #  writes the data member bool QListWidgetPrivate::sortingEnabled
+    self.uglySide.call(
+        'ritual_set_18QListWidgetPrivate14sortingEnabled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

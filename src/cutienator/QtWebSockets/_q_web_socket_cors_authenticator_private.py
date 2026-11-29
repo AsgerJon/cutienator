@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,7 +38,9 @@ class QWebSocketCorsAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QWebSocketCorsAuthenticatorPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebSocketCorsAuthenticatorPrivate that Python can read are attributes, 2
+  in all: 'm_origin', 'm_isAllowed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,13 @@ class QWebSocketCorsAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketCorsAuthenticatorPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_origin = Field()
+  m_isAllowed = Field()
 
   #  Virtual Variables
 
@@ -89,9 +101,64 @@ class QWebSocketCorsAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_origin.GET
+  def _getM_origin(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QWebSocketCorsAuthenticatorPrivate::m_origin'.
+    """
+    #  reads the data member QString
+    #      QWebSocketCorsAuthenticatorPrivate::m_origin
+    return self.uglySide.call(
+        'ritual_get_34QWebSocketCorsAuthenticatorPrivate8m_origin',
+    )
+
+  @m_isAllowed.GET
+  def _getM_isAllowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWebSocketCorsAuthenticatorPrivate::m_isAllowed'.
+    """
+    #  reads the data member bool
+    #      QWebSocketCorsAuthenticatorPrivate::m_isAllowed
+    return self.uglySide.call(
+        'ritual_get_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_origin.SET
+  def _setM_origin(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWebSocketCorsAuthenticatorPrivate::m_origin'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_origin', value, str)
+    #  writes the data member QString
+    #      QWebSocketCorsAuthenticatorPrivate::m_origin
+    self.uglySide.call(
+        'ritual_set_34QWebSocketCorsAuthenticatorPrivate8m_origin', value,
+    )
+
+  @m_isAllowed.SET
+  def _setM_isAllowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWebSocketCorsAuthenticatorPrivate::m_isAllowed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isAllowed', value, bool)
+    #  writes the data member bool
+    #      QWebSocketCorsAuthenticatorPrivate::m_isAllowed
+    self.uglySide.call(
+        'ritual_set_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +167,18 @@ class QWebSocketCorsAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QWebSocketCorsAuthenticatorPrivate:
+    """
+    Gives a new QWebSocketCorsAuthenticatorPrivate made by Qt's copy
+    constructor: a C++ QWebSocketCorsAuthenticatorPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QWebSocketCorsAuthenticatorPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebSocketCorsAuthenticatorPrivate:
+    """As '__copy__': C++ copies a QWebSocketCorsAuthenticatorPrivate whole."""
+    return QWebSocketCorsAuthenticatorPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +210,33 @@ class QWebSocketCorsAuthenticatorPrivate(CuteMixin, metaclass=MetaCute):
         QWebSocketCorsAuthenticatorPrivate, lambda: Rituals.call(
             'ritual_ZN34QWebSocketCorsAuthenticatorPrivateC1ERK7QStringb',
             origin, allowed,
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebSocketCorsAuthenticatorPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebSocketCorsAuthenticatorPrivate::QWebSocketCorsAuthenticatorPrivate(
+    const QWebSocketCorsAuthenticatorPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsocketcorsauthenticatorprivate.html
+
+    Parameters
+    ----------
+
+    other : QWebSocketCorsAuthenticatorPrivate
+      Passed on as a value: Qt reads the C++
+      QWebSocketCorsAuthenticatorPrivate, which stays Python's own.
+    """
+    #  QWebSocketCorsAuthenticatorPrivate::
+    #      QWebSocketCorsAuthenticatorPrivate(const
+    #      QWebSocketCorsAuthenticatorPrivate &other)
+    self._noteCreation(
+        QWebSocketCorsAuthenticatorPrivate, lambda: Rituals.call(
+            'ritual_ZN34QWebSocketCorsAuthenticatorPrivateC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

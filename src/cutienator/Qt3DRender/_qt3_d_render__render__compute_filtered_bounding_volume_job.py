@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class ComputeFilteredBoundingVolumeJob(Qt3DCore.QAspectJob):
   Every function of Qt's Qt3DRender::Render::ComputeFilteredBoundingVolumeJob
   that has a ritual and that Python can call so far, 5 names in all:
   'setRoot', 'setManagers', 'ignoreSubTree', 'run', 'finished'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ComputeFilteredBoundingVolumeJob that Python can read
+  are attributes, 3 in all: 'm_root', 'm_ignoreSubTree', 'm_manager'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -103,6 +108,15 @@ class ComputeFilteredBoundingVolumeJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DRender::Render::ComputeFilteredBoundingVolumeJob, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_root = Field()
+  m_ignoreSubTree = Field()
+  m_manager = Field()
 
   #  Virtual Variables
 
@@ -110,9 +124,107 @@ class ComputeFilteredBoundingVolumeJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_root.GET
+  def _getM_root(self) -> Optional[Qt3DRender.Render.Entity]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_root'.
+    """
+    #  reads the data member Entity *
+    #      Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_root
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob6m'
+        '_root',
+    )
+    return Qt3DRender.Render.Entity._cuteAt(address)
+
+  @m_ignoreSubTree.GET
+  def _getM_ignoreSubTree(self) -> Optional[Qt3DRender.Render.Entity]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_ignoreSubTree'.
+    """
+    #  reads the data member Entity *
+    #      Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::
+    #      m_ignoreSubTree
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob15'
+        'm_ignoreSubTree',
+    )
+    return Qt3DRender.Render.Entity._cuteAt(address)
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob9m'
+        '_manager',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_root.SET
+  def _setM_root(self, value: Qt3DRender.Render.Entity) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_root'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Entity, NoneType)):
+      raise TypeException(
+          'm_root', value, Qt3DRender.Render.Entity, NoneType)
+    #  writes the data member Entity *
+    #      Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_root
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob6m'
+        '_root',
+        self._addressOf(value),
+    )
+
+  @m_ignoreSubTree.SET
+  def _setM_ignoreSubTree(self, value: Qt3DRender.Render.Entity) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Entity *
+    Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_ignoreSubTree'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.Entity, NoneType)):
+      raise TypeException(
+          'm_ignoreSubTree', value, Qt3DRender.Render.Entity, NoneType)
+    #  writes the data member Entity *
+    #      Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::
+    #      m_ignoreSubTree
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob15'
+        'm_ignoreSubTree',
+        self._addressOf(value),
+    )
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_manager'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::ComputeFilteredBoundingVolumeJob::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render32ComputeFilteredBoundingVolumeJob9m'
+        '_manager',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.Entity'])
   @overload(NoneType)

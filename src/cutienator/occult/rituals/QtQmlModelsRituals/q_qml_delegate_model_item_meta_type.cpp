@@ -99,3 +99,62 @@ void ritual_ZNK29QQmlDelegateModelItemMetaType16emitModelChangedEv(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QV4::ExecutionEngine *const
+//      QQmlDelegateModelItemMetaType::v4Engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_29QQmlDelegateModelItemMetaType8v4Engine(
+    QQmlDelegateModelItemMetaType *self) {
+  return self->v4Engine;
+}
+
+//  reads the data member const QStringList
+//      QQmlDelegateModelItemMetaType::groupNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_29QQmlDelegateModelItemMetaType10groupNames(
+    QQmlDelegateModelItemMetaType *self) {
+  return new QList<QString>(self->groupNames);
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQmlDelegateModelItemMetaType::modelItemProto
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_29QQmlDelegateModelItemMetaType14modelItemProto(
+    QQmlDelegateModelItemMetaType *self) {
+  return &self->modelItemProto;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQmlDelegateModelItemMetaType::modelItemProto
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelItemMetaType14modelItemProto(
+    QQmlDelegateModelItemMetaType *self,
+    const QV4::PersistentValue *value) {
+  self->modelItemProto = *value;
+}
+
+//  reads the data member ModelKind QQmlDelegateModelItemMetaType::modelKind
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItemMetaType::ModelKind ritual_get_29QQmlDelegateModelItemMetaType9modelKind(
+    QQmlDelegateModelItemMetaType *self) {
+  return self->modelKind;
+}
+
+//  writes the data member ModelKind QQmlDelegateModelItemMetaType::modelKind
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelItemMetaType9modelKind(
+    QQmlDelegateModelItemMetaType *self,
+    QQmlDelegateModelItemMetaType::ModelKind value) {
+  self->modelKind = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

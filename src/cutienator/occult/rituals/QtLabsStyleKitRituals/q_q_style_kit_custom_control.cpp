@@ -94,3 +94,22 @@ void ritual_ZN23QQStyleKitCustomControl18controlTypeChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQStyleKitCustomControl::m_controlType
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQStyleKitCustomControl13m_controlType(
+    QQStyleKitCustomControl *self) {
+  return self->m_controlType;
+}
+
+//  writes the data member int QQStyleKitCustomControl::m_controlType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQStyleKitCustomControl13m_controlType(
+    QQStyleKitCustomControl *self,
+    int value) {
+  self->m_controlType = value;
+}

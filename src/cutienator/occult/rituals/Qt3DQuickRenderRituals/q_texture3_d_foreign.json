@@ -11,6 +11,8 @@
     "ritual_ZN17QTexture3DForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QTexture3DForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QTexture3DForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QTexture3DForeignC1Ev": ["address"],
+    "ritual_ZN17QTexture3DForeignC1ERKS_": ["address", "address"]
   }
 }

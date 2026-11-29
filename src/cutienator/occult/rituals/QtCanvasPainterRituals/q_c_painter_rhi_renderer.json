@@ -16,6 +16,58 @@
     ],
     "ritual_ZN20QCPainterRhiRenderer17textureFormatInfoEN11QRhiTexture6FormatE5QSizePjS3_S3_": [
       "nothing", "int", "address", "address", "address", "address"
+    ],
+    "ritual_get_20QCPainterRhiRenderer3ctx": ["address", "address"],
+    "ritual_set_20QCPainterRhiRenderer3ctx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCPainterRhiRenderer6rhiCtx": ["address", "address"],
+    "ritual_set_20QCPainterRhiRenderer6rhiCtx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCPainterRhiRenderer9m_painter": ["address", "address"],
+    "ritual_set_20QCPainterRhiRenderer9m_painter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCPainterRhiRenderer3m_e": ["address", "address"],
+    "ritual_set_20QCPainterRhiRenderer3m_e": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCPainterRhiRenderer10m_canvases": ["address", "address"],
+    "ritual_set_20QCPainterRhiRenderer10m_canvases": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCPainterRhiRenderer20logFillDrawCallCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QCPainterRhiRenderer20logFillDrawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCPainterRhiRenderer22logStrokeDrawCallCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QCPainterRhiRenderer22logStrokeDrawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCPainterRhiRenderer20logTextDrawCallCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QCPainterRhiRenderer20logTextDrawCallCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCPainterRhiRenderer15logFillTriCount": ["int", "address"],
+    "ritual_set_20QCPainterRhiRenderer15logFillTriCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCPainterRhiRenderer17logStrokeTriCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QCPainterRhiRenderer17logStrokeTriCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCPainterRhiRenderer15logTextTriCount": ["int", "address"],
+    "ritual_set_20QCPainterRhiRenderer15logTextTriCount": [
+      "nothing", "address", "int"
     ]
   }
 }

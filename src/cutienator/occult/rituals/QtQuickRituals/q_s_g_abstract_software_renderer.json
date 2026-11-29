@@ -80,6 +80,54 @@
     ],
     "ritual_own_ZN27QSGAbstractSoftwareRenderer11nodeChangedEP7QSGNode6QFlagsINS0_13DirtyStateBitEE": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer17m_renderableNodes": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer17m_renderableNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer12m_background": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer12m_background": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer13m_dirtyRegion": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer13m_dirtyRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer16m_obscuredRegion": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer16m_obscuredRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer18m_devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer18m_devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer10m_isOpaque": [
+      "bool", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer10m_isOpaque": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer19m_clearColorEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer19m_clearColorEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QSGAbstractSoftwareRenderer13m_nodeUpdater": [
+      "address", "address"
+    ],
+    "ritual_set_27QSGAbstractSoftwareRenderer13m_nodeUpdater": [
+      "nothing", "address", "address"
     ]
   }
 }

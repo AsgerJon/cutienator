@@ -163,3 +163,157 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQuickStatePrivate8completeEv(QQuickStatePrivate *self) {
   self->complete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QQuickStatePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQuickStatePrivate4name(QQuickStatePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QQuickStatePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate4name(
+    QQuickStatePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member bool QQuickStatePrivate::when
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStatePrivate4when(QQuickStatePrivate *self) {
+  return self->when;
+}
+
+//  writes the data member bool QQuickStatePrivate::when
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate4when(
+    QQuickStatePrivate *self,
+    bool value) {
+  self->when = value;
+}
+
+//  reads the data member bool QQuickStatePrivate::whenKnown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStatePrivate9whenKnown(QQuickStatePrivate *self) {
+  return self->whenKnown;
+}
+
+//  writes the data member bool QQuickStatePrivate::whenKnown
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate9whenKnown(
+    QQuickStatePrivate *self,
+    bool value) {
+  self->whenKnown = value;
+}
+
+//  reads the data member bool QQuickStatePrivate::named
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStatePrivate5named(QQuickStatePrivate *self) {
+  return self->named;
+}
+
+//  writes the data member bool QQuickStatePrivate::named
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate5named(
+    QQuickStatePrivate *self,
+    bool value) {
+  self->named = value;
+}
+
+//  reads the data member QList<OperationGuard>
+//      QQuickStatePrivate::operations
+extern "C" Q_DECL_EXPORT
+QList<QQuickStatePrivate::OperationGuard> *ritual_get_18QQuickStatePrivate10operations(
+    QQuickStatePrivate *self) {
+  return &self->operations;
+}
+
+//  writes the data member QList<OperationGuard>
+//      QQuickStatePrivate::operations
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate10operations(
+    QQuickStatePrivate *self,
+    const QList<QQuickStatePrivate::OperationGuard> *value) {
+  self->operations = *value;
+}
+
+//  reads the data member SimpleActionList QQuickStatePrivate::revertList
+extern "C" Q_DECL_EXPORT
+QList<QQuickSimpleAction> *ritual_get_18QQuickStatePrivate10revertList(
+    QQuickStatePrivate *self) {
+  return &self->revertList;
+}
+
+//  writes the data member SimpleActionList QQuickStatePrivate::revertList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate10revertList(
+    QQuickStatePrivate *self,
+    const QList<QQuickSimpleAction> *value) {
+  self->revertList = *value;
+}
+
+//  reads the data member QList<QQuickRevertAction>
+//      QQuickStatePrivate::reverting
+extern "C" Q_DECL_EXPORT
+QList<QQuickRevertAction> *ritual_get_18QQuickStatePrivate9reverting(
+    QQuickStatePrivate *self) {
+  return &self->reverting;
+}
+
+//  writes the data member QList<QQuickRevertAction>
+//      QQuickStatePrivate::reverting
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate9reverting(
+    QQuickStatePrivate *self,
+    const QList<QQuickRevertAction> *value) {
+  self->reverting = *value;
+}
+
+//  reads the data member QString QQuickStatePrivate::extends
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQuickStatePrivate7extends(QQuickStatePrivate *self) {
+  return new QString(self->extends);
+}
+
+//  writes the data member QString QQuickStatePrivate::extends
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate7extends(
+    QQuickStatePrivate *self,
+    const QString *value) {
+  self->extends = *value;
+}
+
+//  reads the data member bool QQuickStatePrivate::inState
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickStatePrivate7inState(QQuickStatePrivate *self) {
+  return self->inState;
+}
+
+//  writes the data member bool QQuickStatePrivate::inState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate7inState(
+    QQuickStatePrivate *self,
+    bool value) {
+  self->inState = value;
+}
+
+//  reads the data member QQuickStateGroup * QQuickStatePrivate::group
+extern "C" Q_DECL_EXPORT
+QQuickStateGroup *ritual_get_18QQuickStatePrivate5group(
+    QQuickStatePrivate *self) {
+  return self->group;
+}
+
+//  writes the data member QQuickStateGroup * QQuickStatePrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStatePrivate5group(
+    QQuickStatePrivate *self,
+    QQuickStateGroup *value) {
+  self->group = value;
+}

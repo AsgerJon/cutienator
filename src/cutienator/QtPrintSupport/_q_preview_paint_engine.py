@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..QtGui import QPaintDevice, QPaintEngine
 from . import QPrintEngine, QPrinter
 
@@ -392,6 +393,38 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
       ritual = 'ritual_own_ZN19QPreviewPaintEngine8drawPathERK12QPainterPath'
     self.uglySide.call(ritual, self._valueOf(path))
 
+  @overload(QList[QPointF], QPaintEngine.PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPointF],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QPreviewPaintEngine::drawPolygon(const QList<QPointF>
+    &points, PolygonDrawMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpreviewpaintengine.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QPreviewPaintEngine::drawPolygon(const QList<QPointF> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12Q'
+        'PaintEngine15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
+
   @overload(QPointF, int, QPaintEngine.PolygonDrawMode)
   @overload(NoneType, int, QPaintEngine.PolygonDrawMode)
   def drawPolygon(
@@ -422,15 +455,10 @@ class QPreviewPaintEngine(QPaintEngine, QPrintEngine):
     """
     #  void QPreviewPaintEngine::drawPolygon(const QPointF *points, int
     #      pointCount, PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12QPaintEn'
-        'gine15PolygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12QP'
-          'aintEngine15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        'ritual_own_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12QPai'
+        'ntEngine15PolygonDrawModeE',
+        self._addressOf(points, 'QPointF'), pointCount, mode.value,
     )
 
   @overload(QPointF, QTextItem)

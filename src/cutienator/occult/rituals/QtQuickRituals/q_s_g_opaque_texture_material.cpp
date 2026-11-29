@@ -229,3 +229,112 @@ int ritual_own_ZNK24QSGOpaqueTextureMaterial7compareEPK11QSGMaterial(
     const QSGMaterial *other) {
   return self->QSGOpaqueTextureMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGTexture * QSGOpaqueTextureMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_24QSGOpaqueTextureMaterial9m_texture(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture * QSGOpaqueTextureMaterial::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial9m_texture(
+    QSGOpaqueTextureMaterial *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member uint QSGOpaqueTextureMaterial::m_filtering
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QSGOpaqueTextureMaterial11m_filtering(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_filtering;
+}
+
+//  writes the data member uint QSGOpaqueTextureMaterial::m_filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial11m_filtering(
+    QSGOpaqueTextureMaterial *self,
+    uint value) {
+  self->m_filtering = value;
+}
+
+//  reads the data member uint QSGOpaqueTextureMaterial::m_mipmap_filtering
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QSGOpaqueTextureMaterial18m_mipmap_filtering(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_mipmap_filtering;
+}
+
+//  writes the data member uint QSGOpaqueTextureMaterial::m_mipmap_filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial18m_mipmap_filtering(
+    QSGOpaqueTextureMaterial *self,
+    uint value) {
+  self->m_mipmap_filtering = value;
+}
+
+//  reads the data member uint QSGOpaqueTextureMaterial::m_horizontal_wrap
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QSGOpaqueTextureMaterial17m_horizontal_wrap(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_horizontal_wrap;
+}
+
+//  writes the data member uint QSGOpaqueTextureMaterial::m_horizontal_wrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial17m_horizontal_wrap(
+    QSGOpaqueTextureMaterial *self,
+    uint value) {
+  self->m_horizontal_wrap = value;
+}
+
+//  reads the data member uint QSGOpaqueTextureMaterial::m_vertical_wrap
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QSGOpaqueTextureMaterial15m_vertical_wrap(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_vertical_wrap;
+}
+
+//  writes the data member uint QSGOpaqueTextureMaterial::m_vertical_wrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial15m_vertical_wrap(
+    QSGOpaqueTextureMaterial *self,
+    uint value) {
+  self->m_vertical_wrap = value;
+}
+
+//  reads the data member uint QSGOpaqueTextureMaterial::m_anisotropy_level
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QSGOpaqueTextureMaterial18m_anisotropy_level(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_anisotropy_level;
+}
+
+//  writes the data member uint QSGOpaqueTextureMaterial::m_anisotropy_level
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial18m_anisotropy_level(
+    QSGOpaqueTextureMaterial *self,
+    uint value) {
+  self->m_anisotropy_level = value;
+}
+
+//  reads the data member uint QSGOpaqueTextureMaterial::m_reserved
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QSGOpaqueTextureMaterial10m_reserved(
+    QSGOpaqueTextureMaterial *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member uint QSGOpaqueTextureMaterial::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGOpaqueTextureMaterial10m_reserved(
+    QSGOpaqueTextureMaterial *self,
+    uint value) {
+  self->m_reserved = value;
+}

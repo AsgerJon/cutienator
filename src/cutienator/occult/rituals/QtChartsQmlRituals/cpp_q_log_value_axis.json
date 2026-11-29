@@ -8,6 +8,8 @@
     "ritual_ZN16CppQLogValueAxis20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16CppQLogValueAxisD1Ev": ["nothing", "address"]
+    "ritual_ZN16CppQLogValueAxisD1Ev": ["nothing", "address"],
+    "ritual_ZN16CppQLogValueAxisC1Ev": ["address"],
+    "ritual_ZN16CppQLogValueAxisC1ERKS_": ["address", "address"]
   }
 }

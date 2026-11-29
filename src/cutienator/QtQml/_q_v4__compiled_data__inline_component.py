@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class InlineComponent(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class InlineComponent(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::InlineComponent yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::CompiledData::InlineComponent yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::InlineComponent that Python can read are attributes, 1
+  in all: 'location'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +86,12 @@ class InlineComponent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::InlineComponent, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  location = Field()
 
   #  Virtual Variables
 
@@ -86,9 +99,41 @@ class InlineComponent(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::InlineComponent::location' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::CompiledData::InlineComponent. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Location
+    #      QV4::CompiledData::InlineComponent::location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData15InlineComponent8location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::InlineComponent::location'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member Location
+    #      QV4::CompiledData::InlineComponent::location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData15InlineComponent8location',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +143,61 @@ class InlineComponent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> InlineComponent:
+    """
+    Gives a new QV4::CompiledData::InlineComponent made by Qt's copy
+    constructor: a C++ QV4::CompiledData::InlineComponent of its own, which
+    Python owns, holding what this one holds.
+    """
+    return InlineComponent(self)
+
+  def __deepcopy__(self, memo: dict) -> InlineComponent:
+    """As '__copy__': C++ copies a QV4::CompiledData::InlineComponent whole."""
+    return InlineComponent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::InlineComponent::InlineComponent()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-inlinecomponent.html
+    """
+    #  QV4::CompiledData::InlineComponent::InlineComponent()
+    self._noteCreation(InlineComponent, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData15InlineComponentC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: InlineComponent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::InlineComponent::InlineComponent(const
+    QV4::CompiledData::InlineComponent &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-inlinecomponent.html
+
+    Parameters
+    ----------
+
+    other : InlineComponent
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::InlineComponent, which stays Python's own.
+    """
+    #  QV4::CompiledData::InlineComponent::InlineComponent(const
+    #      QV4::CompiledData::InlineComponent &other)
+    self._noteCreation(InlineComponent, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData15InlineComponentC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,6 +10,74 @@
     "ritual_ZN14QSensorPrivateC1Ev": ["address"],
     "ritual_ZN14QSensorPrivate4initERK10QByteArray": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QSensorPrivate10identifier": ["address", "address"],
+    "ritual_set_14QSensorPrivate10identifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSensorPrivate4type": ["address", "address"],
+    "ritual_set_14QSensorPrivate4type": ["nothing", "address", "address"],
+    "ritual_get_14QSensorPrivate11description": ["text", "address"],
+    "ritual_set_14QSensorPrivate11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QSensorPrivate12outputRanges": ["address", "address"],
+    "ritual_set_14QSensorPrivate12outputRanges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSensorPrivate11outputRange": ["int", "address"],
+    "ritual_set_14QSensorPrivate11outputRange": ["nothing", "address", "int"],
+    "ritual_get_14QSensorPrivate8dataRate": ["int", "address"],
+    "ritual_set_14QSensorPrivate8dataRate": ["nothing", "address", "int"],
+    "ritual_get_14QSensorPrivate7backend": ["address", "address"],
+    "ritual_set_14QSensorPrivate7backend": ["nothing", "address", "address"],
+    "ritual_get_14QSensorPrivate7filters": ["address", "address"],
+    "ritual_set_14QSensorPrivate7filters": ["nothing", "address", "address"],
+    "ritual_get_14QSensorPrivate6active": ["bool", "address"],
+    "ritual_set_14QSensorPrivate6active": ["nothing", "address", "bool"],
+    "ritual_get_14QSensorPrivate4busy": ["bool", "address"],
+    "ritual_set_14QSensorPrivate4busy": ["nothing", "address", "bool"],
+    "ritual_get_14QSensorPrivate14device_reading": ["address", "address"],
+    "ritual_set_14QSensorPrivate14device_reading": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSensorPrivate14filter_reading": ["address", "address"],
+    "ritual_set_14QSensorPrivate14filter_reading": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSensorPrivate13cache_reading": ["address", "address"],
+    "ritual_set_14QSensorPrivate13cache_reading": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QSensorPrivate5error": ["int", "address"],
+    "ritual_set_14QSensorPrivate5error": ["nothing", "address", "int"],
+    "ritual_get_14QSensorPrivate8alwaysOn": ["bool", "address"],
+    "ritual_set_14QSensorPrivate8alwaysOn": ["nothing", "address", "bool"],
+    "ritual_get_14QSensorPrivate14skipDuplicates": ["bool", "address"],
+    "ritual_set_14QSensorPrivate14skipDuplicates": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QSensorPrivate19axesOrientationMode": ["int", "address"],
+    "ritual_set_14QSensorPrivate19axesOrientationMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QSensorPrivate18currentOrientation": ["int", "address"],
+    "ritual_set_14QSensorPrivate18currentOrientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QSensorPrivate15userOrientation": ["int", "address"],
+    "ritual_set_14QSensorPrivate15userOrientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QSensorPrivate10bufferSize": ["int", "address"],
+    "ritual_set_14QSensorPrivate10bufferSize": ["nothing", "address", "int"],
+    "ritual_get_14QSensorPrivate13maxBufferSize": ["int", "address"],
+    "ritual_set_14QSensorPrivate13maxBufferSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QSensorPrivate19efficientBufferSize": ["int", "address"],
+    "ritual_set_14QSensorPrivate19efficientBufferSize": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -1108,3 +1108,22 @@ QSSGRenderGraphObject *ritual_own_ZN20QQuick3DSpatialSound17updateSpatialNodeEP2
   return static_cast<OwnQQuick3DSpatialSound *>(self)->OwnQQuick3DSpatialSound::updateSpatialNode(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSpatialSound * QQuick3DSpatialSound::m_sound
+extern "C" Q_DECL_EXPORT
+QSpatialSound *ritual_get_20QQuick3DSpatialSound7m_sound(
+    QQuick3DSpatialSound *self) {
+  return self->m_sound;
+}
+
+//  writes the data member QSpatialSound * QQuick3DSpatialSound::m_sound
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DSpatialSound7m_sound(
+    QQuick3DSpatialSound *self,
+    QSpatialSound *value) {
+  self->m_sound = value;
+}

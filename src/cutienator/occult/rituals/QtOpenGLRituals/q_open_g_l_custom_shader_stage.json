@@ -33,6 +33,10 @@
     ],
     "ritual_own_ZN24QOpenGLCustomShaderStage11setUniformsEP20QOpenGLShaderProgram": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLCustomShaderStage5d_ptr": ["address", "address"],
+    "ritual_set_24QOpenGLCustomShaderStage5d_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

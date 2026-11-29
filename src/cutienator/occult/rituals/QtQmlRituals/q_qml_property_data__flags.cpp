@@ -210,3 +210,290 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QQmlPropertyData5FlagsD1Ev(QQmlPropertyData::Flags *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyData::Flags::Flags(const QQmlPropertyData::Flags &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyData::Flags *ritual_ZN16QQmlPropertyData5FlagsC1ERKS0_(
+    const QQmlPropertyData::Flags *other) {
+  return new QQmlPropertyData::Flags(*other);
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::otherBits
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags9otherBits(
+    QQmlPropertyData::Flags *self) {
+  return self->otherBits;
+}
+
+//  writes the data member unsigned int QQmlPropertyData::Flags::otherBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags9otherBits(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->otherBits = value;
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::isConst
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags7isConst(
+    QQmlPropertyData::Flags *self) {
+  return self->isConst;
+}
+
+//  writes the data member unsigned int QQmlPropertyData::Flags::isConst
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags7isConst(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isConst = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isDeepAliasORisVMEFunction
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags26isDeepAliasORisVMEFunction(
+    QQmlPropertyData::Flags *self) {
+  return self->isDeepAliasORisVMEFunction;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isDeepAliasORisVMEFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags26isDeepAliasORisVMEFunction(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isDeepAliasORisVMEFunction = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isWritableORhasArguments
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags24isWritableORhasArguments(
+    QQmlPropertyData::Flags *self) {
+  return self->isWritableORhasArguments;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isWritableORhasArguments
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags24isWritableORhasArguments(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isWritableORhasArguments = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isResettableORisSignal
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags22isResettableORisSignal(
+    QQmlPropertyData::Flags *self) {
+  return self->isResettableORisSignal;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isResettableORisSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags22isResettableORisSignal(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isResettableORisSignal = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isAliasORisVMESignal
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags20isAliasORisVMESignal(
+    QQmlPropertyData::Flags *self) {
+  return self->isAliasORisVMESignal;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isAliasORisVMESignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags20isAliasORisVMESignal(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isAliasORisVMESignal = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isFinalORisV4Function
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags21isFinalORisV4Function(
+    QQmlPropertyData::Flags *self) {
+  return self->isFinalORisV4Function;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isFinalORisV4Function
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags21isFinalORisV4Function(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isFinalORisV4Function = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isSignalHandler
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags15isSignalHandler(
+    QQmlPropertyData::Flags *self) {
+  return self->isSignalHandler;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isSignalHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags15isSignalHandler(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isSignalHandler = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isOverridableSignal
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags19isOverridableSignal(
+    QQmlPropertyData::Flags *self) {
+  return self->isOverridableSignal;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isOverridableSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags19isOverridableSignal(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isOverridableSignal = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isRequiredORisCloned
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags20isRequiredORisCloned(
+    QQmlPropertyData::Flags *self) {
+  return self->isRequiredORisCloned;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isRequiredORisCloned
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags20isRequiredORisCloned(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isRequiredORisCloned = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::isConstructorORisBindable
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags25isConstructorORisBindable(
+    QQmlPropertyData::Flags *self) {
+  return self->isConstructorORisBindable;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::isConstructorORisBindable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags25isConstructorORisBindable(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isConstructorORisBindable = value;
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::isVirtual
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags9isVirtual(
+    QQmlPropertyData::Flags *self) {
+  return self->isVirtual;
+}
+
+//  writes the data member unsigned int QQmlPropertyData::Flags::isVirtual
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags9isVirtual(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isVirtual = value;
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::doesOverride
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags12doesOverride(
+    QQmlPropertyData::Flags *self) {
+  return self->doesOverride;
+}
+
+//  writes the data member unsigned int QQmlPropertyData::Flags::doesOverride
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags12doesOverride(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->doesOverride = value;
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::isOverridden
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags12isOverridden(
+    QQmlPropertyData::Flags *self) {
+  return self->isOverridden;
+}
+
+//  writes the data member unsigned int QQmlPropertyData::Flags::isOverridden
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags12isOverridden(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->isOverridden = value;
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::hasMetaObject
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags13hasMetaObject(
+    QQmlPropertyData::Flags *self) {
+  return self->hasMetaObject;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::hasMetaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags13hasMetaObject(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->hasMetaObject = value;
+}
+
+//  reads the data member unsigned int QQmlPropertyData::Flags::type
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags4type(
+    QQmlPropertyData::Flags *self) {
+  return self->type;
+}
+
+//  writes the data member unsigned int QQmlPropertyData::Flags::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags4type(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->type = value;
+}
+
+//  reads the data member unsigned int
+//      QQmlPropertyData::Flags::overrideIndexIsProperty
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_16QQmlPropertyData5Flags23overrideIndexIsProperty(
+    QQmlPropertyData::Flags *self) {
+  return self->overrideIndexIsProperty;
+}
+
+//  writes the data member unsigned int
+//      QQmlPropertyData::Flags::overrideIndexIsProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlPropertyData5Flags23overrideIndexIsProperty(
+    QQmlPropertyData::Flags *self,
+    unsigned int value) {
+  self->overrideIndexIsProperty = value;
+}

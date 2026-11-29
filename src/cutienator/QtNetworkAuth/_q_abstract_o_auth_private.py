@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   Python can call so far, 7 names in all: 'q_func', 'networkAccessManager',
   'setStatus', 'generateRandomBase64String', 'setExtraTokens',
   'convertParameters', 'addContentTypeHeaders'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QAbstractOAuthPrivate
+  that Python can read are attributes, 6 in all: 'clientIdentifier', 'token',
+  'authorizationUrl', 'extraTokens', 'status', 'contentType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,6 +137,17 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractOAuthPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clientIdentifier = Field()
+  token = Field()
+  authorizationUrl = Field()
+  extraTokens = Field()
+  status = Field()
+  contentType = Field()
 
   #  Virtual Variables
 
@@ -139,9 +155,168 @@ class QAbstractOAuthPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @clientIdentifier.GET
+  def _getClientIdentifier(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuthPrivate::clientIdentifier'.
+    """
+    #  reads the data member QString QAbstractOAuthPrivate::clientIdentifier
+    return self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate16clientIdentifier',
+    )
+
+  @token.GET
+  def _getToken(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractOAuthPrivate::token'.
+    """
+    #  reads the data member QString QAbstractOAuthPrivate::token
+    return self.uglySide.call('ritual_get_21QAbstractOAuthPrivate5token')
+
+  @authorizationUrl.GET
+  def _getAuthorizationUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QAbstractOAuthPrivate::authorizationUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractOAuthPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl QAbstractOAuthPrivate::authorizationUrl
+    address = self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate16authorizationUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @extraTokens.GET
+  def _getExtraTokens(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QAbstractOAuthPrivate::extraTokens'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractOAuthPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantMap QAbstractOAuthPrivate::extraTokens
+    address = self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate11extraTokens',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @status.GET
+  def _getStatus(self) -> QAbstractOAuth.Status:
+    """
+    Reads Qt's data member 'QAbstractOAuth::Status
+    QAbstractOAuthPrivate::status'.
+    """
+    #  reads the data member QAbstractOAuth::Status
+    #      QAbstractOAuthPrivate::status
+    return QAbstractOAuth.Status(self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate6status',
+    ))
+
+  @contentType.GET
+  def _getContentType(self) -> QAbstractOAuth.ContentType:
+    """
+    Reads Qt's data member 'QAbstractOAuth::ContentType
+    QAbstractOAuthPrivate::contentType'.
+    """
+    #  reads the data member QAbstractOAuth::ContentType
+    #      QAbstractOAuthPrivate::contentType
+    return QAbstractOAuth.ContentType(self.uglySide.call(
+        'ritual_get_21QAbstractOAuthPrivate11contentType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clientIdentifier.SET
+  def _setClientIdentifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstractOAuthPrivate::clientIdentifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('clientIdentifier', value, str)
+    #  writes the data member QString QAbstractOAuthPrivate::clientIdentifier
+    self.uglySide.call(
+        'ritual_set_21QAbstractOAuthPrivate16clientIdentifier', value,
+    )
+
+  @token.SET
+  def _setToken(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractOAuthPrivate::token'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('token', value, str)
+    #  writes the data member QString QAbstractOAuthPrivate::token
+    self.uglySide.call('ritual_set_21QAbstractOAuthPrivate5token', value)
+
+  @authorizationUrl.SET
+  def _setAuthorizationUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QAbstractOAuthPrivate::authorizationUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('authorizationUrl', value, QUrl)
+    #  writes the data member QUrl QAbstractOAuthPrivate::authorizationUrl
+    self.uglySide.call(
+        'ritual_set_21QAbstractOAuthPrivate16authorizationUrl',
+        self._valueOf(value),
+    )
+
+  @extraTokens.SET
+  def _setExtraTokens(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QAbstractOAuthPrivate::extraTokens'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('extraTokens', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QAbstractOAuthPrivate::extraTokens
+    self.uglySide.call(
+        'ritual_set_21QAbstractOAuthPrivate11extraTokens',
+        self._valueOf(value),
+    )
+
+  @status.SET
+  def _setStatus(self, value: QAbstractOAuth.Status) -> None:
+    """
+    Writes Qt's data member 'QAbstractOAuth::Status
+    QAbstractOAuthPrivate::status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractOAuth.Status):
+      raise TypeException('status', value, QAbstractOAuth.Status)
+    #  writes the data member QAbstractOAuth::Status
+    #      QAbstractOAuthPrivate::status
+    self.uglySide.call(
+        'ritual_set_21QAbstractOAuthPrivate6status', value.value,
+    )
+
+  @contentType.SET
+  def _setContentType(self, value: QAbstractOAuth.ContentType) -> None:
+    """
+    Writes Qt's data member 'QAbstractOAuth::ContentType
+    QAbstractOAuthPrivate::contentType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractOAuth.ContentType):
+      raise TypeException('contentType', value, QAbstractOAuth.ContentType)
+    #  writes the data member QAbstractOAuth::ContentType
+    #      QAbstractOAuthPrivate::contentType
+    self.uglySide.call(
+        'ritual_set_21QAbstractOAuthPrivate11contentType', value.value,
+    )
 
   @overload(QAbstractOAuth.Status)
   def setStatus(self, status: QAbstractOAuth.Status) -> None:

@@ -447,3 +447,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextFormat(QList<QTextFormat> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint32 QTextFormat::format_type
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_11QTextFormat11format_type(QTextFormat *self) {
+  return self->format_type;
+}
+
+//  writes the data member qint32 QTextFormat::format_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextFormat11format_type(QTextFormat *self, qint32 value) {
+  self->format_type = value;
+}

@@ -10,6 +10,15 @@
     ],
     "ritual_ZN20QVectorPathConverter15QVectorPathDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QVectorPathConverter15QVectorPathDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QVectorPathConverter15QVectorPathData5flags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVectorPathConverter15QVectorPathData5flags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -614,3 +614,117 @@ bool ritual_own_ZNK21QPlatformAudioDecoder10canReadQrcEv(
     const QPlatformAudioDecoder *self) {
   return self->QPlatformAudioDecoder::canReadQrc();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAudioDecoder * QPlatformAudioDecoder::q
+extern "C" Q_DECL_EXPORT
+QAudioDecoder *ritual_get_21QPlatformAudioDecoder1q(
+    QPlatformAudioDecoder *self) {
+  return self->q;
+}
+
+//  writes the data member QAudioDecoder * QPlatformAudioDecoder::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder1q(
+    QPlatformAudioDecoder *self,
+    QAudioDecoder *value) {
+  self->q = value;
+}
+
+//  reads the data member std::chrono::milliseconds
+//      QPlatformAudioDecoder::m_duration
+extern "C" Q_DECL_EXPORT
+long long ritual_get_21QPlatformAudioDecoder10m_duration(
+    QPlatformAudioDecoder *self) {
+  return static_cast<long long>(self->m_duration.count());
+}
+
+//  writes the data member std::chrono::milliseconds
+//      QPlatformAudioDecoder::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder10m_duration(
+    QPlatformAudioDecoder *self,
+    long long value) {
+  self->m_duration = std::chrono::milliseconds(value);
+}
+
+//  reads the data member std::chrono::milliseconds
+//      QPlatformAudioDecoder::m_position
+extern "C" Q_DECL_EXPORT
+long long ritual_get_21QPlatformAudioDecoder10m_position(
+    QPlatformAudioDecoder *self) {
+  return static_cast<long long>(self->m_position.count());
+}
+
+//  writes the data member std::chrono::milliseconds
+//      QPlatformAudioDecoder::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder10m_position(
+    QPlatformAudioDecoder *self,
+    long long value) {
+  self->m_position = std::chrono::milliseconds(value);
+}
+
+//  reads the data member QAudioDecoder::Error QPlatformAudioDecoder::m_error
+extern "C" Q_DECL_EXPORT
+QAudioDecoder::Error ritual_get_21QPlatformAudioDecoder7m_error(
+    QPlatformAudioDecoder *self) {
+  return self->m_error;
+}
+
+//  writes the data member QAudioDecoder::Error
+//      QPlatformAudioDecoder::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder7m_error(
+    QPlatformAudioDecoder *self,
+    QAudioDecoder::Error value) {
+  self->m_error = value;
+}
+
+//  reads the data member QString QPlatformAudioDecoder::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QPlatformAudioDecoder13m_errorString(
+    QPlatformAudioDecoder *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QPlatformAudioDecoder::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder13m_errorString(
+    QPlatformAudioDecoder *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member bool QPlatformAudioDecoder::m_isDecoding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QPlatformAudioDecoder12m_isDecoding(
+    QPlatformAudioDecoder *self) {
+  return self->m_isDecoding;
+}
+
+//  writes the data member bool QPlatformAudioDecoder::m_isDecoding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder12m_isDecoding(
+    QPlatformAudioDecoder *self,
+    bool value) {
+  self->m_isDecoding = value;
+}
+
+//  reads the data member bool QPlatformAudioDecoder::m_bufferAvailable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QPlatformAudioDecoder17m_bufferAvailable(
+    QPlatformAudioDecoder *self) {
+  return self->m_bufferAvailable;
+}
+
+//  writes the data member bool QPlatformAudioDecoder::m_bufferAvailable
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformAudioDecoder17m_bufferAvailable(
+    QPlatformAudioDecoder *self,
+    bool value) {
+  self->m_bufferAvailable = value;
+}

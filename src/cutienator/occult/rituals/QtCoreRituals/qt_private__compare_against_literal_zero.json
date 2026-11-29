@@ -6,6 +6,9 @@
   "sigils": {
     "ritual_ZN9QtPrivate25CompareAgainstLiteralZeroD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate25CompareAgainstLiteralZeroC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

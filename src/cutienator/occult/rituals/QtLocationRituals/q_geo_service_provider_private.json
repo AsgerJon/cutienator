@@ -10,6 +10,122 @@
     "ritual_ZN26QGeoServiceProviderPrivate6unloadEv": ["nothing", "address"],
     "ritual_drop_QGeoServiceProviderPrivate__QMultiHash_QString_QCborMap": [
       "nothing", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate7factory": ["address", "address"],
+    "ritual_set_26QGeoServiceProviderPrivate7factory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate8metaData": [
+      "address", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate8metaData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate12parameterMap": [
+      "address", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate12parameterMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate19cleanedParameterMap": [
+      "address", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate19cleanedParameterMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate12experimental": [
+      "bool", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate12experimental": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate9qmlEngine": [
+      "address", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate9qmlEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate12geocodeError": [
+      "int", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate12geocodeError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate12routingError": [
+      "int", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate12routingError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate12mappingError": [
+      "int", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate12mappingError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate10placeError": ["int", "address"],
+    "ritual_set_26QGeoServiceProviderPrivate10placeError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate15navigationError": [
+      "int", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate15navigationError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate18geocodeErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate18geocodeErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate18routingErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate18routingErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate18mappingErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate18mappingErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate16placeErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate16placeErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate21navigationErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate21navigationErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate5error": ["int", "address"],
+    "ritual_set_26QGeoServiceProviderPrivate5error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate12providerName": [
+      "text", "address"
+    ],
+    "ritual_set_26QGeoServiceProviderPrivate12providerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate6locale": ["address", "address"],
+    "ritual_set_26QGeoServiceProviderPrivate6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QGeoServiceProviderPrivate9localeSet": ["bool", "address"],
+    "ritual_set_26QGeoServiceProviderPrivate9localeSet": [
+      "nothing", "address", "bool"
     ]
   }
 }

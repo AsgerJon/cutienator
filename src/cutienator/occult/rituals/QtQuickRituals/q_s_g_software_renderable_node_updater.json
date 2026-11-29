@@ -100,6 +100,18 @@
     ],
     "ritual_ZN32QSGSoftwareRenderableNodeUpdater20updateRenderableNodeI12QSGGlyphNodeEEbN25QSGSoftwareRenderableNode8NodeTypeEPT_": [
       "bool", "address", "int", "address"
+    ],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSGSoftwareRenderableNodeUpdater9m_hasClip": [
+      "bool", "address"
+    ],
+    "ritual_set_32QSGSoftwareRenderableNodeUpdater9m_hasClip": [
+      "nothing", "address", "bool"
     ]
   }
 }

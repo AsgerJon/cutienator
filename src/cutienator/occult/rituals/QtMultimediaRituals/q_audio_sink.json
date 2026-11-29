@@ -57,6 +57,8 @@
     "ritual_ZN10QAudioSink12startABIImplEOSt7variantIJSt8functionIFv5QSpanIfLm18446744073709551615EEEES1_IFvS2_IhLm18446744073709551615EEEES1_IFvS2_IsLm18446744073709551615EEEES1_IFvS2_IiLm18446744073709551615EEEEEE": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QAudioSink": ["bool", "address", "chars", "address"]
+    "ritual_take_QAudioSink": ["bool", "address", "chars", "address"],
+    "ritual_get_10QAudioSink1d": ["address", "address"],
+    "ritual_set_10QAudioSink1d": ["nothing", "address", "address"]
   }
 }

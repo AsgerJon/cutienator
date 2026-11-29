@@ -11,6 +11,39 @@
     "ritual_ZN24QGeoTiledMapReplyPrivateC1EN17QGeoTiledMapReply5ErrorERK7QString": [
       "address", "int", "text"
     ],
-    "ritual_ZN24QGeoTiledMapReplyPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QGeoTiledMapReplyPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QGeoTiledMapReplyPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QGeoTiledMapReplyPrivate5error": ["int", "address"],
+    "ritual_set_24QGeoTiledMapReplyPrivate5error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoTiledMapReplyPrivate11errorString": ["text", "address"],
+    "ritual_set_24QGeoTiledMapReplyPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QGeoTiledMapReplyPrivate10isFinished": ["bool", "address"],
+    "ritual_set_24QGeoTiledMapReplyPrivate10isFinished": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QGeoTiledMapReplyPrivate8isCached": ["bool", "address"],
+    "ritual_set_24QGeoTiledMapReplyPrivate8isCached": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QGeoTiledMapReplyPrivate4spec": ["address", "address"],
+    "ritual_set_24QGeoTiledMapReplyPrivate4spec": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapReplyPrivate12mapImageData": [
+      "address", "address"
+    ],
+    "ritual_set_24QGeoTiledMapReplyPrivate12mapImageData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QGeoTiledMapReplyPrivate14mapImageFormat": [
+      "text", "address"
+    ],
+    "ritual_set_24QGeoTiledMapReplyPrivate14mapImageFormat": [
+      "nothing", "address", "text"
+    ]
   }
 }

@@ -104,6 +104,9 @@
     "ritual_list_drop_QQmlJSRegisterContent": ["nothing", "address"],
     "ritual_drop_QQmlJSRegisterContent__QQmlJSScope_ConstPtr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN21QQmlJSRegisterContentC1ERKS_": ["address", "address"],
+    "ritual_get_21QQmlJSRegisterContent1d": ["address", "address"],
+    "ritual_set_21QQmlJSRegisterContent1d": ["nothing", "address", "address"]
   }
 }

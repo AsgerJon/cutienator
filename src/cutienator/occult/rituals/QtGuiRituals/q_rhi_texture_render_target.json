@@ -30,6 +30,14 @@
     ],
     "ritual_own_ZNK23QRhiTextureRenderTarget12resourceTypeEv": [
       "int", "address"
+    ],
+    "ritual_get_23QRhiTextureRenderTarget6m_desc": ["address", "address"],
+    "ritual_set_23QRhiTextureRenderTarget6m_desc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QRhiTextureRenderTarget7m_flags": ["int", "address"],
+    "ritual_set_23QRhiTextureRenderTarget7m_flags": [
+      "nothing", "address", "int"
     ]
   }
 }

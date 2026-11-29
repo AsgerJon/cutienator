@@ -73,3 +73,21 @@ void ritual_own_ZN10Qt3DRender6Render10DepthRange16updatePropertiesEPKNS_12QRend
     const Qt3DRender::QRenderState *node) {
   self->Qt3DRender::Render::DepthRange::updateProperties(node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::DepthRange::DepthRange()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::DepthRange *ritual_ZN10Qt3DRender6Render10DepthRangeC1Ev() {
+  return new CuteQt3DRender_Render_DepthRange();
+}
+
+//  Qt3DRender::Render::DepthRange::DepthRange(const
+//      Qt3DRender::Render::DepthRange &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::DepthRange *ritual_ZN10Qt3DRender6Render10DepthRangeC1ERKS1_(
+    const Qt3DRender::Render::DepthRange *other) {
+  return new CuteQt3DRender_Render_DepthRange(*other);
+}

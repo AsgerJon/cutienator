@@ -70,6 +70,45 @@
     ],
     "ritual_own_ZNK28QQuickDialogButtonBoxPrivate16getContentHeightEv": [
       "double", "address"
+    ],
+    "ritual_ZN28QQuickDialogButtonBoxPrivateC1Ev": ["address"],
+    "ritual_get_28QQuickDialogButtonBoxPrivate9alignment": ["int", "address"],
+    "ritual_set_28QQuickDialogButtonBoxPrivate9alignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickDialogButtonBoxPrivate8position": ["int", "address"],
+    "ritual_set_28QQuickDialogButtonBoxPrivate8position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickDialogButtonBoxPrivate15standardButtons": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuickDialogButtonBoxPrivate15standardButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickDialogButtonBoxPrivate21defaultStandardButton": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuickDialogButtonBoxPrivate21defaultStandardButton": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickDialogButtonBoxPrivate12buttonLayout": [
+      "int", "address"
+    ],
+    "ritual_set_28QQuickDialogButtonBoxPrivate12buttonLayout": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickDialogButtonBoxPrivate13defaultButton": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickDialogButtonBoxPrivate13defaultButton": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickDialogButtonBoxPrivate8delegate": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickDialogButtonBoxPrivate8delegate": [
+      "nothing", "address", "address"
     ]
   }
 }

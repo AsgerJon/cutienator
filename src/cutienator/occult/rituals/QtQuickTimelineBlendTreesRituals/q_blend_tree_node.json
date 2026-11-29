@@ -30,6 +30,10 @@
     ],
     "ritual_ZN14QBlendTreeNode22handleFrameDataChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_14QBlendTreeNode15m_outputEnabled": ["bool", "address"],
+    "ritual_set_14QBlendTreeNode15m_outputEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

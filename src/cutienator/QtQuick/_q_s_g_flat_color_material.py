@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,6 +47,8 @@ class QSGFlatColorMaterial(QSGMaterial):
   Every function of Qt's QSGFlatColorMaterial that has a ritual and that
   Python can call so far, 5 names in all: 'type', 'createShader', 'setColor',
   'color', 'compare'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSGFlatColorMaterial that Python can read are
+  attributes, 1 in all: 'm_color'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -76,12 +80,31 @@ class QSGFlatColorMaterial(QSGMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGFlatColorMaterial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGFlatColorMaterial::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGFlatColorMaterial. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSGFlatColorMaterial::m_color
+    address = self.uglySide.call('ritual_get_20QSGFlatColorMaterial7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -186,6 +209,20 @@ class QSGFlatColorMaterial(QSGMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGFlatColorMaterial::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGFlatColorMaterial::m_color
+    self.uglySide.call(
+        'ritual_set_20QSGFlatColorMaterial7m_color', self._valueOf(value),
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

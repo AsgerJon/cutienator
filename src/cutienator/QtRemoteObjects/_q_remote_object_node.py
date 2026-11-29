@@ -23,6 +23,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QTimerEvent, QUrl
   from ..QtCore import QVariant
+  from . import QAbstractItemModelReplica
   from . import QRemoteObjectAbstractPersistedStore
   from . import QRemoteObjectDynamicReplica, QRemoteObjectNodePrivate
   from . import QRemoteObjectRegistry, QRemoteObjectReplica
@@ -56,14 +57,14 @@ class QRemoteObjectNode(QObject):
   -----------
 
   Every function of Qt's QRemoteObjectNode that has a ritual and that Python
-  can call so far, 25 names in all: 'metaObject', 'tr', 'connectToNode',
+  can call so far, 26 names in all: 'metaObject', 'tr', 'connectToNode',
   'addClientSideConnection', 'setName', 'instances', 'acquireDynamic',
-  'registryUrl', 'setRegistryUrl', 'waitForRegistry', 'registry',
-  'persistedStore', 'setPersistedStore', 'lastError', 'heartbeatInterval',
-  'setHeartbeatInterval', 'registryUrlChanged', 'persistedStoreChanged',
-  'error', 'heartbeatIntervalChanged', 'timerEvent', 'initializeReplica',
-  'persistProperties', 'retrieveProperties', 'd_func'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'acquireModel', 'registryUrl', 'setRegistryUrl', 'waitForRegistry',
+  'registry', 'persistedStore', 'setPersistedStore', 'lastError',
+  'heartbeatInterval', 'setHeartbeatInterval', 'registryUrlChanged',
+  'persistedStoreChanged', 'error', 'heartbeatIntervalChanged', 'timerEvent',
+  'initializeReplica', 'persistProperties', 'retrieveProperties', 'd_func'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +75,6 @@ class QRemoteObjectNode(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectNode::~QRemoteObjectNode()': the destructor: Python
     never removes a C++ QRemoteObjectNode.
-  - Qt's 'QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const
-    QString &name, QtRemoteObjects::InitialAction action, const QList<int>
-    &rolesHint)': names 'QList<int>', which has no cute class yet.
   - Qt's 'void QRemoteObjectNode::registerExternalSchema(const QString
     &schema, RemoteObjectSchemaHandler handler)': takes a type Python has no
     way to hand over yet.
@@ -110,7 +108,7 @@ class QRemoteObjectNode(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QRemoteObjectNode that has no cute function yet,
-    'acquire', 'acquireModel', 'registerExternalSchema', 'remoteObjectAdded',
+    'acquire', 'registerExternalSchema', 'remoteObjectAdded',
     'remoteObjectRemoved', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
@@ -666,6 +664,53 @@ class QRemoteObjectNode(QObject):
     from . import QRemoteObjectDynamicReplica
     return QRemoteObjectDynamicReplica._cuteAt(address)
 
+  @overload(str, QtRemoteObjects.InitialAction, QList[int])
+  def acquireModel(
+      self,
+      name: str,
+      action: QtRemoteObjects.InitialAction,
+      rolesHint: QList[int],
+  ) -> Optional[QAbstractItemModelReplica]:
+    """
+    Calls Qt's 'QAbstractItemModelReplica
+    *QRemoteObjectNode::acquireModel(const QString &name,
+    QtRemoteObjects::InitialAction action, const QList<int> &rolesHint)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectnode.html#acquireModel
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    action : QtRemoteObjects.InitialAction
+      Passed on as its number.
+
+    rolesHint : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QAbstractItemModelReplica]
+      The cute object standing for what Qt gave back. None when Qt gave back
+      no object.
+    """
+    #  QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const
+    #      QString &name, QtRemoteObjects::InitialAction action, const
+    #      QList<int> &rolesHint)
+    address = self.uglySide.call(
+        'ritual_ZN17QRemoteObjectNode12acquireModelERK7QStringN15QtRemoteOb'
+        'jects13InitialActionERK5QListIiE',
+        name, action.value, self._valueOf(rolesHint),
+    )
+    from . import QAbstractItemModelReplica
+    return QAbstractItemModelReplica._cuteAt(address)
+
   @overload()
   @overload(int)
   def waitForRegistry(self, timeout: int = 30000) -> bool:
@@ -937,20 +982,6 @@ class QRemoteObjectNode(QObject):
         "'QRemoteObjectNode.acquire' has no cute function yet. Qt's "
         "'QRemoteObjectNode::acquire': a template: a pattern and no single "
         "function.")
-
-  @staticmethod
-  def acquireModel(*__, **_) -> Never:
-    """
-    Qt's 'QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const
-    QString &name, QtRemoteObjects::InitialAction action, const QList<int>
-    &rolesHint)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRemoteObjectNode.acquireModel' has no cute function yet. Qt's "
-        "'QAbstractItemModelReplica *QRemoteObjectNode::acquireModel(const "
-        "QString &name, QtRemoteObjects::InitialAction action, const "
-        "QList<int> &rolesHint)': names 'QList<int>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def registerExternalSchema(*__, **_) -> Never:

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,6 +47,9 @@ class QAutoResetEventPipe(QObject):
   Every function of Qt's QtPrivate::QAutoResetEventPipe that has a ritual and
   that Python can call so far, 5 names in all: 'metaObject', 'tr', 'isValid',
   'set', 'activated'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QtPrivate::QAutoResetEventPipe that Python can
+  read are attributes, 2 in all: 'm_fdProducer', 'm_fdConsumer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +147,41 @@ class QAutoResetEventPipe(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::QAutoResetEventPipe, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fdProducer = Field()
+  m_fdConsumer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fdProducer.GET
+  def _getM_fdProducer(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtPrivate::QAutoResetEventPipe::m_fdProducer'.
+    """
+    #  reads the data member int QtPrivate::QAutoResetEventPipe::m_fdProducer
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate19QAutoResetEventPipe12m_fdProducer',
+    )
+
+  @m_fdConsumer.GET
+  def _getM_fdConsumer(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtPrivate::QAutoResetEventPipe::m_fdConsumer'.
+    """
+    #  reads the data member int QtPrivate::QAutoResetEventPipe::m_fdConsumer
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate19QAutoResetEventPipe12m_fdConsumer',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -186,6 +220,36 @@ class QAutoResetEventPipe(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fdProducer.SET
+  def _setM_fdProducer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtPrivate::QAutoResetEventPipe::m_fdProducer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fdProducer', value, int)
+    #  writes the data member int
+    #      QtPrivate::QAutoResetEventPipe::m_fdProducer
+    self.uglySide.call(
+        'ritual_set_9QtPrivate19QAutoResetEventPipe12m_fdProducer', value,
+    )
+
+  @m_fdConsumer.SET
+  def _setM_fdConsumer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtPrivate::QAutoResetEventPipe::m_fdConsumer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fdConsumer', value, int)
+    #  writes the data member int
+    #      QtPrivate::QAutoResetEventPipe::m_fdConsumer
+    self.uglySide.call(
+        'ritual_set_9QtPrivate19QAutoResetEventPipe12m_fdConsumer', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

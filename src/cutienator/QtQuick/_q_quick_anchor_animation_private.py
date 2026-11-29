@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickAbstractAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,7 +43,9 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
 
   Every function of Qt's QQuickAnchorAnimationPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickAnchorAnimationPrivate that Python can read are attributes, 3 in all:
+  'duration', 'easing', 'targets'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,6 +53,9 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   - Qt's 'const QQuickAnchorAnimation *QQuickAnchorAnimationPrivate::q_func()
     const': takes in Python what 'QQuickAnchorAnimation
     *QQuickAnchorAnimationPrivate::q_func()' takes.
+  - Qt's 'reads the data member QVariantAnimation::Interpolator
+    QQuickAnchorAnimationPrivate::interpolator': gives a type Python has no
+    way to take yet.
 
   What to expect
   --------------
@@ -84,6 +92,14 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnchorAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  duration = Field()
+  easing = Field()
+  targets = Field()
 
   #  Virtual Variables
 
@@ -91,9 +107,102 @@ class QQuickAnchorAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @duration.GET
+  def _getDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAnchorAnimationPrivate::duration'.
+    """
+    #  reads the data member int QQuickAnchorAnimationPrivate::duration
+    return self.uglySide.call(
+        'ritual_get_28QQuickAnchorAnimationPrivate8duration',
+    )
+
+  @easing.GET
+  def _getEasing(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve
+    QQuickAnchorAnimationPrivate::easing' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickAnchorAnimationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QEasingCurve
+    #      QQuickAnchorAnimationPrivate::easing
+    address = self.uglySide.call(
+        'ritual_get_28QQuickAnchorAnimationPrivate6easing',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
+
+  @targets.GET
+  def _getTargets(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QQuickAnchorAnimationPrivate::targets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickAnchorAnimationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QQuickAnchorAnimationPrivate::targets
+    address = self.uglySide.call(
+        'ritual_get_28QQuickAnchorAnimationPrivate7targets',
+    )
+    from . import QQuickItem
+    return QList[QQuickItem]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @duration.SET
+  def _setDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAnchorAnimationPrivate::duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('duration', value, int)
+    #  writes the data member int QQuickAnchorAnimationPrivate::duration
+    self.uglySide.call(
+        'ritual_set_28QQuickAnchorAnimationPrivate8duration', value,
+    )
+
+  @easing.SET
+  def _setEasing(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve
+    QQuickAnchorAnimationPrivate::easing'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('easing', value, QEasingCurve)
+    #  writes the data member QEasingCurve
+    #      QQuickAnchorAnimationPrivate::easing
+    self.uglySide.call(
+        'ritual_set_28QQuickAnchorAnimationPrivate6easing',
+        self._valueOf(value),
+    )
+
+  @targets.SET
+  def _setTargets(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QQuickAnchorAnimationPrivate::targets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('targets', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QQuickAnchorAnimationPrivate::targets
+    self.uglySide.call(
+        'ritual_set_28QQuickAnchorAnimationPrivate7targets',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

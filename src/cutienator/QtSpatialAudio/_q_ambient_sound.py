@@ -64,6 +64,8 @@ class QAmbientSound(QObject):
     'QAmbientSoundPrivate', which has no cute class yet.
   - Qt's 'const QAmbientSoundPrivate *QAmbientSound::d_func() const': gives
     'QAmbientSoundPrivate', which has no cute class yet.
+  - Qt's 'reads the data member void * QAmbientSound::unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

@@ -71,6 +71,146 @@
     ],
     "ritual_cast_QHttpNetworkReplyPrivate_QHttpNetworkHeaderPrivate": [
       "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate7request": ["address", "address"],
+    "ritual_set_24QHttpNetworkReplyPrivate7request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate3ssl": ["bool", "address"],
+    "ritual_set_24QHttpNetworkReplyPrivate3ssl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate11errorString": ["text", "address"],
+    "ritual_set_24QHttpNetworkReplyPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate10bodyLength": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate10bodyLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate11contentRead": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate11contentRead": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate13totalProgress": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate13totalProgress": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate8fragment": ["address", "address"],
+    "ritual_set_24QHttpNetworkReplyPrivate8fragment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate23chunkedTransferEncoding": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate23chunkedTransferEncoding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate22connectionCloseEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate22connectionCloseEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate27forceConnectionCloseEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate27forceConnectionCloseEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate13lastChunkRead": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate13lastChunkRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate16currentChunkSize": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate16currentChunkSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate16currentChunkRead": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate16currentChunkRead": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate17readBufferMaxSize": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate17readBufferMaxSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate19totallyUploadedData": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate19totallyUploadedData": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate20removedContentLength": [
+      "long long", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate20removedContentLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate13httpErrorCode": [
+      "int", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate13httpErrorCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate14autoDecompress": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate14autoDecompress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate12responseData": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate12responseData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate17requestIsPrepared": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate17requestIsPrepared": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate14pipeliningUsed": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate14pipeliningUsed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate6h2Used": ["bool", "address"],
+    "ritual_set_24QHttpNetworkReplyPrivate6h2Used": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate17downstreamLimited": [
+      "bool", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate17downstreamLimited": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate26userProvidedDownloadBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate26userProvidedDownloadBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QHttpNetworkReplyPrivate11redirectUrl": [
+      "address", "address"
+    ],
+    "ritual_set_24QHttpNetworkReplyPrivate11redirectUrl": [
+      "nothing", "address", "address"
     ]
   }
 }

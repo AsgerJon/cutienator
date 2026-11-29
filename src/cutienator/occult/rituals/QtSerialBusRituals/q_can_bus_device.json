@@ -105,6 +105,19 @@
     "ritual_own_ZNK13QCanBusDevice10deviceInfoEv": ["address", "address"],
     "ritual_drop_QCanBusDevice__QList_QCanBusDevice_ConfigurationKey": [
       "nothing", "address"
+    ],
+    "ritual_list_make_QCanBusDevice__ConfigurationKey": ["address"],
+    "ritual_list_add_QCanBusDevice__ConfigurationKey": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QCanBusDevice__ConfigurationKey": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QCanBusDevice__ConfigurationKey": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QCanBusDevice__ConfigurationKey": [
+      "nothing", "address"
     ]
   }
 }

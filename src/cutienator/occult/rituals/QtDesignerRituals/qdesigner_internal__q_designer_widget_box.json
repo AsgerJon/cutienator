@@ -37,6 +37,12 @@
     ],
     "ritual_ZN18qdesigner_internal18QDesignerWidgetBox7xmlToUiERK7QStringS3_b": [
       "address", "text", "text", "bool"
+    ],
+    "ritual_get_18qdesigner_internal18QDesignerWidgetBox10m_loadMode": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal18QDesignerWidgetBox10m_loadMode": [
+      "nothing", "address", "int"
     ]
   }
 }

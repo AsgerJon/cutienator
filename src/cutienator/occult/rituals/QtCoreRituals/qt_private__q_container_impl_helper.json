@@ -7,6 +7,10 @@
     "ritual_ZN9QtPrivate20QContainerImplHelper3midExPxS1_": [
       "int", "long long", "address", "address"
     ],
-    "ritual_ZN9QtPrivate20QContainerImplHelperD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate20QContainerImplHelperD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate20QContainerImplHelperC1Ev": ["address"],
+    "ritual_ZN9QtPrivate20QContainerImplHelperC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

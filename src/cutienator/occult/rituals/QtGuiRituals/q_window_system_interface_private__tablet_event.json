@@ -15,6 +15,63 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate11TabletEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate11TabletEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent7buttons": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent7buttons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5local": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5local": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent6global": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent6global": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent8pressure": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent8pressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5xTilt": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5xTilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5yTilt": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5yTilt": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent18tangentialPressure": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent18tangentialPressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent8rotation": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate11TabletEvent1z": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate11TabletEvent1z": [
+      "nothing", "address", "double"
     ]
   }
 }

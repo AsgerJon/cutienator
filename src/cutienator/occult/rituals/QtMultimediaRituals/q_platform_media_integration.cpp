@@ -815,3 +815,15 @@ void ritual_drop_QPlatformMediaIntegration__q23_expected_QCapturableWindow_QStri
     q23::expected<QCapturableWindow, QString> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QLatin1String
+//      QPlatformMediaIntegration::m_backendName
+extern "C" Q_DECL_EXPORT
+QLatin1String *ritual_get_25QPlatformMediaIntegration13m_backendName(
+    QPlatformMediaIntegration *self) {
+  return new QLatin1String(self->m_backendName);
+}

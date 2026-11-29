@@ -56,3 +56,51 @@ void ritual_ZN26QUiTranslatableStringValueD1Ev(
     QUiTranslatableStringValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUiTranslatableStringValue::QUiTranslatableStringValue()
+extern "C" Q_DECL_EXPORT
+QUiTranslatableStringValue *ritual_ZN26QUiTranslatableStringValueC1Ev() {
+  return new QUiTranslatableStringValue();
+}
+
+//  QUiTranslatableStringValue::QUiTranslatableStringValue(const
+//      QUiTranslatableStringValue &other)
+extern "C" Q_DECL_EXPORT
+QUiTranslatableStringValue *ritual_ZN26QUiTranslatableStringValueC1ERKS_(
+    const QUiTranslatableStringValue *other) {
+  return new QUiTranslatableStringValue(*other);
+}
+
+//  reads the data member QByteArray QUiTranslatableStringValue::m_value
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QUiTranslatableStringValue7m_value(
+    QUiTranslatableStringValue *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QByteArray QUiTranslatableStringValue::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QUiTranslatableStringValue7m_value(
+    QUiTranslatableStringValue *self,
+    const QByteArray *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QByteArray QUiTranslatableStringValue::m_qualifier
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QUiTranslatableStringValue11m_qualifier(
+    QUiTranslatableStringValue *self) {
+  return &self->m_qualifier;
+}
+
+//  writes the data member QByteArray QUiTranslatableStringValue::m_qualifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QUiTranslatableStringValue11m_qualifier(
+    QUiTranslatableStringValue *self,
+    const QByteArray *value) {
+  self->m_qualifier = *value;
+}

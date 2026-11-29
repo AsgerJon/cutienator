@@ -19,6 +19,60 @@
     ],
     "ritual_take_Qt3DExtras_QExtrudedTextGeometryPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_text": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_font": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate7m_depth": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate7m_depth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_edgeSplitAngle": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_edgeSplitAngle": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate19m_positionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate19m_positionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate17m_normalAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate17m_normalAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_indexAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate16m_indexAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate14m_vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras28QExtrudedTextGeometryPrivate13m_indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras28QExtrudedTextGeometryPrivate13m_indexBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

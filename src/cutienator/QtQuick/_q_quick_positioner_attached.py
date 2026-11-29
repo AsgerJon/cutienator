@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,7 +40,9 @@ class QQuickPositionerAttached(QObject):
   Python can call so far, 7 names in all: 'metaObject', 'index',
   'isFirstItem', 'isLastItem', 'indexChanged', 'isFirstItemChanged',
   'isLastItemChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickPositionerAttached that Python can read are attributes, 3 in all:
+  'm_index', 'm_isFirstItem', 'm_isLastItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +96,50 @@ class QQuickPositionerAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPositionerAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_index = Field()
+  m_isFirstItem = Field()
+  m_isLastItem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPositionerAttached::m_index'.
+    """
+    #  reads the data member int QQuickPositionerAttached::m_index
+    return self.uglySide.call(
+        'ritual_get_24QQuickPositionerAttached7m_index',
+    )
+
+  @m_isFirstItem.GET
+  def _getM_isFirstItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPositionerAttached::m_isFirstItem'.
+    """
+    #  reads the data member bool QQuickPositionerAttached::m_isFirstItem
+    return self.uglySide.call(
+        'ritual_get_24QQuickPositionerAttached13m_isFirstItem',
+    )
+
+  @m_isLastItem.GET
+  def _getM_isLastItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPositionerAttached::m_isLastItem'.
+    """
+    #  reads the data member bool QQuickPositionerAttached::m_isLastItem
+    return self.uglySide.call(
+        'ritual_get_24QQuickPositionerAttached12m_isLastItem',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -157,6 +200,45 @@ class QQuickPositionerAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPositionerAttached::m_index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQuickPositionerAttached::m_index
+    self.uglySide.call(
+        'ritual_set_24QQuickPositionerAttached7m_index', value,
+    )
+
+  @m_isFirstItem.SET
+  def _setM_isFirstItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPositionerAttached::m_isFirstItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFirstItem', value, bool)
+    #  writes the data member bool QQuickPositionerAttached::m_isFirstItem
+    self.uglySide.call(
+        'ritual_set_24QQuickPositionerAttached13m_isFirstItem', value,
+    )
+
+  @m_isLastItem.SET
+  def _setM_isLastItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPositionerAttached::m_isLastItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isLastItem', value, bool)
+    #  writes the data member bool QQuickPositionerAttached::m_isLastItem
+    self.uglySide.call(
+        'ritual_set_24QQuickPositionerAttached12m_isLastItem', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

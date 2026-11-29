@@ -218,3 +218,52 @@ QSSGRenderGraphObject *ritual_own_ZN14QQuick3DCamera17updateSpatialNodeEP21QSSGR
   return static_cast<OwnQQuick3DCamera *>(self)->OwnQQuick3DCamera::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuick3DCamera::m_frustumCullingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuick3DCamera23m_frustumCullingEnabled(
+    QQuick3DCamera *self) {
+  return self->m_frustumCullingEnabled;
+}
+
+//  writes the data member bool QQuick3DCamera::m_frustumCullingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DCamera23m_frustumCullingEnabled(
+    QQuick3DCamera *self,
+    bool value) {
+  self->m_frustumCullingEnabled = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DCamera::m_lookAtNode
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_14QQuick3DCamera12m_lookAtNode(
+    QQuick3DCamera *self) {
+  return self->m_lookAtNode;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DCamera::m_lookAtNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DCamera12m_lookAtNode(
+    QQuick3DCamera *self,
+    QQuick3DNode *value) {
+  self->m_lookAtNode = value;
+}
+
+//  reads the data member float QQuick3DCamera::m_levelOfDetailBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_14QQuick3DCamera19m_levelOfDetailBias(
+    QQuick3DCamera *self) {
+  return self->m_levelOfDetailBias;
+}
+
+//  writes the data member float QQuick3DCamera::m_levelOfDetailBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuick3DCamera19m_levelOfDetailBias(
+    QQuick3DCamera *self,
+    float value) {
+  self->m_levelOfDetailBias = value;
+}

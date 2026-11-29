@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   'coordinateAt', 'containsCoordinate', 'translate', 'setPath', 'clearPath',
   'addCoordinate', 'insertCoordinate', 'replaceCoordinate',
   'removeCoordinate', 'markDirty', 'ensureBoundingBoxUpdated'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QGeoPathPrivateBase that Python can read are attributes, 2 in all:
+  'm_path', 'm_bbox'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -192,12 +196,46 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoPathPrivateBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_path = Field()
+  m_bbox = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> QList[QGeoCoordinate]:
+    """
+    Reads Qt's data member 'QList<QGeoCoordinate>
+    QGeoPathPrivateBase::m_path' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoPathPrivateBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoCoordinate>
+    #      QGeoPathPrivateBase::m_path
+    address = self.uglySide.call('ritual_get_19QGeoPathPrivateBase6m_path')
+    from . import QGeoCoordinate
+    return QList[QGeoCoordinate]._cuteInside(address, self)
+
+  @m_bbox.GET
+  def _getM_bbox(self) -> QGeoRectangle:
+    """
+    Reads Qt's data member 'QGeoRectangle QGeoPathPrivateBase::m_bbox' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoPathPrivateBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoRectangle QGeoPathPrivateBase::m_bbox
+    address = self.uglySide.call('ritual_get_19QGeoPathPrivateBase6m_bbox')
+    from . import QGeoRectangle
+    return QGeoRectangle._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -398,6 +436,38 @@ class QGeoPathPrivateBase(QGeoShapePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.SET
+  def _setM_path(self, value: QList[QGeoCoordinate]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoCoordinate>
+    QGeoPathPrivateBase::m_path'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoCoordinate
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoCoordinate](value)
+    if not isinstance(value, QList[QGeoCoordinate]):
+      raise TypeException('m_path', value, QList[QGeoCoordinate])
+    #  writes the data member QList<QGeoCoordinate>
+    #      QGeoPathPrivateBase::m_path
+    self.uglySide.call(
+        'ritual_set_19QGeoPathPrivateBase6m_path', self._valueOf(value),
+    )
+
+  @m_bbox.SET
+  def _setM_bbox(self, value: QGeoRectangle) -> None:
+    """
+    Writes Qt's data member 'QGeoRectangle QGeoPathPrivateBase::m_bbox'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoRectangle
+    if not isinstance(value, QGeoRectangle):
+      raise TypeException('m_bbox', value, QGeoRectangle)
+    #  writes the data member QGeoRectangle QGeoPathPrivateBase::m_bbox
+    self.uglySide.call(
+        'ritual_set_19QGeoPathPrivateBase6m_bbox', self._valueOf(value),
+    )
 
   @overload(QList[QGeoCoordinate])
   def setPath(self, path: QList[QGeoCoordinate]) -> None:

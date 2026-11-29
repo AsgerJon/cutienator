@@ -148,3 +148,65 @@ QSvgPaintServer::Type ritual_own_ZNK17QSvgGradientPaint4typeEv(
     const QSvgGradientPaint *self) {
   return self->QSvgGradientPaint::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTransform QSvgGradientPaint::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_17QSvgGradientPaint11m_transform(
+    QSvgGradientPaint *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QSvgGradientPaint::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgGradientPaint11m_transform(
+    QSvgGradientPaint *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}
+
+//  reads the data member QSvgDocument * QSvgGradientPaint::m_doc
+extern "C" Q_DECL_EXPORT
+QSvgDocument *ritual_get_17QSvgGradientPaint5m_doc(QSvgGradientPaint *self) {
+  return self->m_doc;
+}
+
+//  writes the data member QSvgDocument * QSvgGradientPaint::m_doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgGradientPaint5m_doc(
+    QSvgGradientPaint *self,
+    QSvgDocument *value) {
+  self->m_doc = value;
+}
+
+//  reads the data member QString QSvgGradientPaint::m_link
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSvgGradientPaint6m_link(QSvgGradientPaint *self) {
+  return new QString(self->m_link);
+}
+
+//  writes the data member QString QSvgGradientPaint::m_link
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgGradientPaint6m_link(
+    QSvgGradientPaint *self,
+    const QString *value) {
+  self->m_link = *value;
+}
+
+//  reads the data member bool QSvgGradientPaint::m_gradientStopsSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSvgGradientPaint18m_gradientStopsSet(
+    QSvgGradientPaint *self) {
+  return self->m_gradientStopsSet;
+}
+
+//  writes the data member bool QSvgGradientPaint::m_gradientStopsSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSvgGradientPaint18m_gradientStopsSet(
+    QSvgGradientPaint *self,
+    bool value) {
+  self->m_gradientStopsSet = value;
+}

@@ -39,6 +39,31 @@
     "ritual_ZN19QSSGRenderShadowMap12addShadowMapEj5QSize5QListIN18QSSGShadowMapEntry10AtlasEntryEEjN11QRhiTexture6FormatEbRK7QString": [
       "address", "address", "unsigned int", "address", "address",
       "unsigned int", "int", "bool", "text"
+    ],
+    "ritual_get_19QSSGRenderShadowMap9m_context": ["address", "address"],
+    "ritual_get_19QSSGRenderShadowMap15m_shadowMapList": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRenderShadowMap15m_shadowMapList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRenderShadowMap26m_layerDepthStencilBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRenderShadowMap26m_layerDepthStencilBuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRenderShadowMap20m_layerRenderTargets": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRenderShadowMap20m_layerRenderTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRenderShadowMap28m_layerRenderPassDescriptors": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRenderShadowMap28m_layerRenderPassDescriptors": [
+      "nothing", "address", "address"
     ]
   }
 }

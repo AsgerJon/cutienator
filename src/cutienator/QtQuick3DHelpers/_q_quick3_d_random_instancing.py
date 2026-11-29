@@ -16,7 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +61,11 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
   'scaleChanged', 'rotationChanged', 'colorChanged', 'customDataChanged',
   'colorModelChanged', 'gridSpacingChanged', 'handleChange',
   'generateInstanceTable'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuick3DRandomInstancing that Python
+  can read are attributes, 12 in all: 'm_randomCount', 'm_randomSeed',
+  'm_dirty', 'm_gridMode', 'm_instanceData', 'm_position', 'm_scale',
+  'm_rotation', 'm_color', 'm_customData', 'm_colorModel', 'm_gridSpacing';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,12 +179,183 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRandomInstancing, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_randomCount = Field()
+  m_randomSeed = Field()
+  m_dirty = Field()
+  m_gridMode = Field()
+  m_instanceData = Field()
+  m_position = Field()
+  m_scale = Field()
+  m_rotation = Field()
+  m_color = Field()
+  m_customData = Field()
+  m_colorModel = Field()
+  m_gridSpacing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_randomCount.GET
+  def _getM_randomCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DRandomInstancing::m_randomCount'.
+    """
+    #  reads the data member int QQuick3DRandomInstancing::m_randomCount
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing13m_randomCount',
+    )
+
+  @m_randomSeed.GET
+  def _getM_randomSeed(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DRandomInstancing::m_randomSeed'.
+    """
+    #  reads the data member int QQuick3DRandomInstancing::m_randomSeed
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing12m_randomSeed',
+    )
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRandomInstancing::m_dirty'.
+    """
+    #  reads the data member bool QQuick3DRandomInstancing::m_dirty
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing7m_dirty',
+    )
+
+  @m_gridMode.GET
+  def _getM_gridMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DRandomInstancing::m_gridMode'.
+    """
+    #  reads the data member bool QQuick3DRandomInstancing::m_gridMode
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing10m_gridMode',
+    )
+
+  @m_instanceData.GET
+  def _getM_instanceData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QQuick3DRandomInstancing::m_instanceData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DRandomInstancing. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QQuick3DRandomInstancing::m_instanceData
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing14m_instanceData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> Optional[QQuick3DInstanceRange]:
+    """
+    Reads Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_position'.
+    """
+    #  reads the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_position
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing10m_position',
+    )
+    from . import QQuick3DInstanceRange
+    return QQuick3DInstanceRange._cuteAt(address)
+
+  @m_scale.GET
+  def _getM_scale(self) -> Optional[QQuick3DInstanceRange]:
+    """
+    Reads Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_scale'.
+    """
+    #  reads the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_scale
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing7m_scale',
+    )
+    from . import QQuick3DInstanceRange
+    return QQuick3DInstanceRange._cuteAt(address)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> Optional[QQuick3DInstanceRange]:
+    """
+    Reads Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_rotation'.
+    """
+    #  reads the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_rotation
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing10m_rotation',
+    )
+    from . import QQuick3DInstanceRange
+    return QQuick3DInstanceRange._cuteAt(address)
+
+  @m_color.GET
+  def _getM_color(self) -> Optional[QQuick3DInstanceRange]:
+    """
+    Reads Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_color'.
+    """
+    #  reads the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_color
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing7m_color',
+    )
+    from . import QQuick3DInstanceRange
+    return QQuick3DInstanceRange._cuteAt(address)
+
+  @m_customData.GET
+  def _getM_customData(self) -> Optional[QQuick3DInstanceRange]:
+    """
+    Reads Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_customData'.
+    """
+    #  reads the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_customData
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing12m_customData',
+    )
+    from . import QQuick3DInstanceRange
+    return QQuick3DInstanceRange._cuteAt(address)
+
+  @m_colorModel.GET
+  def _getM_colorModel(self) -> ColorModel:
+    """
+    Reads Qt's data member 'QQuick3DRandomInstancing::ColorModel
+    QQuick3DRandomInstancing::m_colorModel'.
+    """
+    #  reads the data member ColorModel
+    #      QQuick3DRandomInstancing::m_colorModel
+    return QQuick3DRandomInstancing.ColorModel(self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing12m_colorModel',
+    ))
+
+  @m_gridSpacing.GET
+  def _getM_gridSpacing(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DRandomInstancing::m_gridSpacing' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DRandomInstancing. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DRandomInstancing::m_gridSpacing
+    address = self.uglySide.call(
+        'ritual_get_24QQuick3DRandomInstancing13m_gridSpacing',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -379,6 +556,196 @@ class QQuick3DRandomInstancing(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_randomCount.SET
+  def _setM_randomCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DRandomInstancing::m_randomCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_randomCount', value, int)
+    #  writes the data member int QQuick3DRandomInstancing::m_randomCount
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing13m_randomCount', value,
+    )
+
+  @m_randomSeed.SET
+  def _setM_randomSeed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DRandomInstancing::m_randomSeed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_randomSeed', value, int)
+    #  writes the data member int QQuick3DRandomInstancing::m_randomSeed
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing12m_randomSeed', value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRandomInstancing::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool QQuick3DRandomInstancing::m_dirty
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing7m_dirty', value,
+    )
+
+  @m_gridMode.SET
+  def _setM_gridMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DRandomInstancing::m_gridMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridMode', value, bool)
+    #  writes the data member bool QQuick3DRandomInstancing::m_gridMode
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing10m_gridMode', value,
+    )
+
+  @m_instanceData.SET
+  def _setM_instanceData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQuick3DRandomInstancing::m_instanceData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_instanceData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQuick3DRandomInstancing::m_instanceData
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing14m_instanceData',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QQuick3DInstanceRange) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_position'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DInstanceRange
+    if not isinstance(value, (QQuick3DInstanceRange, NoneType)):
+      raise TypeException(
+          'm_position', value, QQuick3DInstanceRange, NoneType)
+    #  writes the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_position
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing10m_position',
+        self._addressOf(value),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: QQuick3DInstanceRange) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_scale'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DInstanceRange
+    if not isinstance(value, (QQuick3DInstanceRange, NoneType)):
+      raise TypeException('m_scale', value, QQuick3DInstanceRange, NoneType)
+    #  writes the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_scale
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing7m_scale',
+        self._addressOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuick3DInstanceRange) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_rotation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DInstanceRange
+    if not isinstance(value, (QQuick3DInstanceRange, NoneType)):
+      raise TypeException(
+          'm_rotation', value, QQuick3DInstanceRange, NoneType)
+    #  writes the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_rotation
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing10m_rotation',
+        self._addressOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QQuick3DInstanceRange) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_color'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DInstanceRange
+    if not isinstance(value, (QQuick3DInstanceRange, NoneType)):
+      raise TypeException('m_color', value, QQuick3DInstanceRange, NoneType)
+    #  writes the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_color
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing7m_color',
+        self._addressOf(value),
+    )
+
+  @m_customData.SET
+  def _setM_customData(self, value: QQuick3DInstanceRange) -> None:
+    """
+    Writes Qt's data member 'QQuick3DInstanceRange *
+    QQuick3DRandomInstancing::m_customData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DInstanceRange
+    if not isinstance(value, (QQuick3DInstanceRange, NoneType)):
+      raise TypeException(
+          'm_customData', value, QQuick3DInstanceRange, NoneType)
+    #  writes the data member QQuick3DInstanceRange *
+    #      QQuick3DRandomInstancing::m_customData
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing12m_customData',
+        self._addressOf(value),
+    )
+
+  @m_colorModel.SET
+  def _setM_colorModel(self, value: ColorModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRandomInstancing::ColorModel
+    QQuick3DRandomInstancing::m_colorModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRandomInstancing.ColorModel):
+      raise TypeException(
+          'm_colorModel', value, QQuick3DRandomInstancing.ColorModel)
+    #  writes the data member ColorModel
+    #      QQuick3DRandomInstancing::m_colorModel
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing12m_colorModel', value.value,
+    )
+
+  @m_gridSpacing.SET
+  def _setM_gridSpacing(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DRandomInstancing::m_gridSpacing'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_gridSpacing', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DRandomInstancing::m_gridSpacing
+    self.uglySide.call(
+        'ritual_set_24QQuick3DRandomInstancing13m_gridSpacing',
+        self._valueOf(value),
+    )
 
   @overload(QVector3D)
   def setGridSpacing(self, newGridSpacing: QVector3D) -> None:

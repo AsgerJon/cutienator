@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,6 +56,8 @@ class QSvgImage(QSvgNode):
   Every function of Qt's QSvgImage that has a ritual and that Python can call
   so far, 6 names in all: 'drawCommand', 'type', 'internalBounds', 'rect',
   'image', 'filename'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSvgImage that Python can read are attributes, 3
+  in all: 'm_filename', 'm_image', 'm_bounds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +99,52 @@ class QSvgImage(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgImage, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_filename = Field()
+  m_image = Field()
+  m_bounds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filename.GET
+  def _getM_filename(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgImage::m_filename'.
+    """
+    #  reads the data member QString QSvgImage::m_filename
+    return self.uglySide.call('ritual_get_9QSvgImage10m_filename')
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QSvgImage::m_image' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgImage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QImage QSvgImage::m_image
+    address = self.uglySide.call('ritual_get_9QSvgImage7m_image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgImage::m_bounds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgImage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgImage::m_bounds
+    address = self.uglySide.call('ritual_get_9QSvgImage8m_bounds')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def type(self) -> QSvgNode.Type:
     """
@@ -213,6 +257,43 @@ class QSvgImage(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filename.SET
+  def _setM_filename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgImage::m_filename'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filename', value, str)
+    #  writes the data member QString QSvgImage::m_filename
+    self.uglySide.call('ritual_set_9QSvgImage10m_filename', value)
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QSvgImage::m_image'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QSvgImage::m_image
+    self.uglySide.call('ritual_set_9QSvgImage7m_image', self._valueOf(value))
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgImage::m_bounds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_bounds', value, QRectF)
+    #  writes the data member QRectF QSvgImage::m_bounds
+    self.uglySide.call(
+        'ritual_set_9QSvgImage8m_bounds', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

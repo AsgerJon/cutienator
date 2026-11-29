@@ -8,6 +8,8 @@
     "ritual_ZN19QNoDepthMaskForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QNoDepthMaskForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QNoDepthMaskForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QNoDepthMaskForeignC1Ev": ["address"],
+    "ritual_ZN19QNoDepthMaskForeignC1ERKS_": ["address", "address"]
   }
 }

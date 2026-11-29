@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickTheme that has a ritual and that Python can
   call so far, 8 names in all: 'instance', 'font', 'palette', 'setFont',
   'setPalette', 'setUsePlatformPalette', 'usePlatformPalette', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTheme that Python can read are attributes, 1 in all:
+  'preferPlatformTheme'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -189,6 +193,12 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTheme, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  preferPlatformTheme = Field()
 
   #  Virtual Variables
 
@@ -196,9 +206,32 @@ class QQuickTheme(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @preferPlatformTheme.GET
+  def _getPreferPlatformTheme(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTheme::preferPlatformTheme'.
+    """
+    #  reads the data member bool QQuickTheme::preferPlatformTheme
+    return self.uglySide.call(
+        'ritual_get_11QQuickTheme19preferPlatformTheme',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @preferPlatformTheme.SET
+  def _setPreferPlatformTheme(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTheme::preferPlatformTheme'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('preferPlatformTheme', value, bool)
+    #  writes the data member bool QQuickTheme::preferPlatformTheme
+    self.uglySide.call(
+        'ritual_set_11QQuickTheme19preferPlatformTheme', value,
+    )
 
   @overload(Scope, QFont)
   def setFont(self, scope: Scope, font: QFont) -> None:

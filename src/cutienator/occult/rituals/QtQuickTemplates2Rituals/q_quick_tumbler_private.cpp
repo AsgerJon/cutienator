@@ -1041,3 +1041,262 @@ void ritual_own_ZN20QQuickTumblerPrivate19itemGeometryChangedEP10QQuickItem20QQu
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)
+#include <QtCore/qvariant.h>
+
+//  QQuickTumblerPrivate::QQuickTumblerPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickTumblerPrivate *ritual_ZN20QQuickTumblerPrivateC1Ev() {
+  return new CuteQQuickTumblerPrivate();
+}
+
+//  reads the data member QVariant QQuickTumblerPrivate::model
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_20QQuickTumblerPrivate5model(
+    QQuickTumblerPrivate *self) {
+  return &self->model;
+}
+
+//  writes the data member QVariant QQuickTumblerPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate5model(
+    QQuickTumblerPrivate *self,
+    const QVariant *value) {
+  self->model = *value;
+}
+
+//  reads the data member QQmlComponent * QQuickTumblerPrivate::delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_20QQuickTumblerPrivate8delegate(
+    QQuickTumblerPrivate *self) {
+  return self->delegate;
+}
+
+//  writes the data member QQmlComponent * QQuickTumblerPrivate::delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate8delegate(
+    QQuickTumblerPrivate *self,
+    QQmlComponent *value) {
+  self->delegate = value;
+}
+
+//  reads the data member int QQuickTumblerPrivate::visibleItemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTumblerPrivate16visibleItemCount(
+    QQuickTumblerPrivate *self) {
+  return self->visibleItemCount;
+}
+
+//  writes the data member int QQuickTumblerPrivate::visibleItemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate16visibleItemCount(
+    QQuickTumblerPrivate *self,
+    int value) {
+  self->visibleItemCount = value;
+}
+
+//  reads the data member bool QQuickTumblerPrivate::wrap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTumblerPrivate4wrap(QQuickTumblerPrivate *self) {
+  return self->wrap;
+}
+
+//  writes the data member bool QQuickTumblerPrivate::wrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate4wrap(
+    QQuickTumblerPrivate *self,
+    bool value) {
+  self->wrap = value;
+}
+
+//  reads the data member bool QQuickTumblerPrivate::explicitWrap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTumblerPrivate12explicitWrap(
+    QQuickTumblerPrivate *self) {
+  return self->explicitWrap;
+}
+
+//  writes the data member bool QQuickTumblerPrivate::explicitWrap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate12explicitWrap(
+    QQuickTumblerPrivate *self,
+    bool value) {
+  self->explicitWrap = value;
+}
+
+//  reads the data member qreal QQuickTumblerPrivate::flickDeceleration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickTumblerPrivate17flickDeceleration(
+    QQuickTumblerPrivate *self) {
+  return self->flickDeceleration;
+}
+
+//  writes the data member qreal QQuickTumblerPrivate::flickDeceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate17flickDeceleration(
+    QQuickTumblerPrivate *self,
+    qreal value) {
+  self->flickDeceleration = value;
+}
+
+//  reads the data member bool QQuickTumblerPrivate::modelBeingSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTumblerPrivate13modelBeingSet(
+    QQuickTumblerPrivate *self) {
+  return self->modelBeingSet;
+}
+
+//  writes the data member bool QQuickTumblerPrivate::modelBeingSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate13modelBeingSet(
+    QQuickTumblerPrivate *self,
+    bool value) {
+  self->modelBeingSet = value;
+}
+
+//  reads the data member bool
+//      QQuickTumblerPrivate::currentIndexSetDuringModelChange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTumblerPrivate32currentIndexSetDuringModelChange(
+    QQuickTumblerPrivate *self) {
+  return self->currentIndexSetDuringModelChange;
+}
+
+//  writes the data member bool
+//      QQuickTumblerPrivate::currentIndexSetDuringModelChange
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate32currentIndexSetDuringModelChange(
+    QQuickTumblerPrivate *self,
+    bool value) {
+  self->currentIndexSetDuringModelChange = value;
+}
+
+//  reads the data member QQuickItem * QQuickTumblerPrivate::view
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickTumblerPrivate4view(
+    QQuickTumblerPrivate *self) {
+  return self->view;
+}
+
+//  writes the data member QQuickItem * QQuickTumblerPrivate::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate4view(
+    QQuickTumblerPrivate *self,
+    QQuickItem *value) {
+  self->view = value;
+}
+
+//  reads the data member QQuickItem * QQuickTumblerPrivate::viewContentItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickTumblerPrivate15viewContentItem(
+    QQuickTumblerPrivate *self) {
+  return self->viewContentItem;
+}
+
+//  writes the data member QQuickItem * QQuickTumblerPrivate::viewContentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate15viewContentItem(
+    QQuickTumblerPrivate *self,
+    QQuickItem *value) {
+  self->viewContentItem = value;
+}
+
+//  reads the data member ContentItemType
+//      QQuickTumblerPrivate::viewContentItemType
+extern "C" Q_DECL_EXPORT
+QQuickTumblerPrivate::ContentItemType ritual_get_20QQuickTumblerPrivate19viewContentItemType(
+    QQuickTumblerPrivate *self) {
+  return self->viewContentItemType;
+}
+
+//  writes the data member ContentItemType
+//      QQuickTumblerPrivate::viewContentItemType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate19viewContentItemType(
+    QQuickTumblerPrivate *self,
+    QQuickTumblerPrivate::ContentItemType value) {
+  self->viewContentItemType = value;
+}
+
+//  reads the data member int QQuickTumblerPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTumblerPrivate12currentIndex(
+    QQuickTumblerPrivate *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member int QQuickTumblerPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate12currentIndex(
+    QQuickTumblerPrivate *self,
+    int value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member int QQuickTumblerPrivate::pendingCurrentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTumblerPrivate19pendingCurrentIndex(
+    QQuickTumblerPrivate *self) {
+  return self->pendingCurrentIndex;
+}
+
+//  writes the data member int QQuickTumblerPrivate::pendingCurrentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate19pendingCurrentIndex(
+    QQuickTumblerPrivate *self,
+    int value) {
+  self->pendingCurrentIndex = value;
+}
+
+//  reads the data member bool
+//      QQuickTumblerPrivate::ignoreCurrentIndexChanges
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTumblerPrivate25ignoreCurrentIndexChanges(
+    QQuickTumblerPrivate *self) {
+  return self->ignoreCurrentIndexChanges;
+}
+
+//  writes the data member bool
+//      QQuickTumblerPrivate::ignoreCurrentIndexChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate25ignoreCurrentIndexChanges(
+    QQuickTumblerPrivate *self,
+    bool value) {
+  self->ignoreCurrentIndexChanges = value;
+}
+
+//  reads the data member int QQuickTumblerPrivate::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTumblerPrivate5count(QQuickTumblerPrivate *self) {
+  return self->count;
+}
+
+//  writes the data member int QQuickTumblerPrivate::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate5count(
+    QQuickTumblerPrivate *self,
+    int value) {
+  self->count = value;
+}
+
+//  reads the data member bool QQuickTumblerPrivate::ignoreSignals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickTumblerPrivate13ignoreSignals(
+    QQuickTumblerPrivate *self) {
+  return self->ignoreSignals;
+}
+
+//  writes the data member bool QQuickTumblerPrivate::ignoreSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTumblerPrivate13ignoreSignals(
+    QQuickTumblerPrivate *self,
+    bool value) {
+  self->ignoreSignals = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_pathview)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickNativeIconLoader(QQuickPixmap):
   Every function of Qt's QQuickNativeIconLoader that has a ritual and that
   Python can call so far, 6 names in all: 'isEnabled', 'setEnabled',
   'toQIcon', 'icon', 'setIcon', 'loadIcon'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickNativeIconLoader that
+  Python can read are attributes, 4 in all: 'm_parent', 'm_slot',
+  'm_enabled', 'm_icon'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -84,12 +88,66 @@ class QQuickNativeIconLoader(QQuickPixmap):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickNativeIconLoader, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_parent = Field()
+  m_slot = Field()
+  m_enabled = Field()
+  m_icon = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQuickNativeIconLoader::m_parent'.
+    """
+    #  reads the data member QObject * QQuickNativeIconLoader::m_parent
+    address = self.uglySide.call(
+        'ritual_get_22QQuickNativeIconLoader8m_parent',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_slot.GET
+  def _getM_slot(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickNativeIconLoader::m_slot'.
+    """
+    #  reads the data member int QQuickNativeIconLoader::m_slot
+    return self.uglySide.call('ritual_get_22QQuickNativeIconLoader6m_slot')
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickNativeIconLoader::m_enabled'.
+    """
+    #  reads the data member bool QQuickNativeIconLoader::m_enabled
+    return self.uglySide.call(
+        'ritual_get_22QQuickNativeIconLoader9m_enabled',
+    )
+
+  @m_icon.GET
+  def _getM_icon(self) -> QQuickIcon:
+    """
+    Reads Qt's data member 'QQuickIcon QQuickNativeIconLoader::m_icon' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickNativeIconLoader. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QQuickIcon QQuickNativeIconLoader::m_icon
+    address = self.uglySide.call(
+        'ritual_get_22QQuickNativeIconLoader6m_icon',
+    )
+    from . import QQuickIcon
+    return QQuickIcon._cuteInside(address, self)
 
   def isEnabled(self) -> bool:
     """
@@ -143,6 +201,59 @@ class QQuickNativeIconLoader(QQuickPixmap):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.SET
+  def _setM_parent(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQuickNativeIconLoader::m_parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_parent', value, QObject, NoneType)
+    #  writes the data member QObject * QQuickNativeIconLoader::m_parent
+    self.uglySide.call(
+        'ritual_set_22QQuickNativeIconLoader8m_parent',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_slot.SET
+  def _setM_slot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickNativeIconLoader::m_slot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_slot', value, int)
+    #  writes the data member int QQuickNativeIconLoader::m_slot
+    self.uglySide.call('ritual_set_22QQuickNativeIconLoader6m_slot', value)
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickNativeIconLoader::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickNativeIconLoader::m_enabled
+    self.uglySide.call(
+        'ritual_set_22QQuickNativeIconLoader9m_enabled', value,
+    )
+
+  @m_icon.SET
+  def _setM_icon(self, value: QQuickIcon) -> None:
+    """
+    Writes Qt's data member 'QQuickIcon QQuickNativeIconLoader::m_icon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickIcon
+    if not isinstance(value, QQuickIcon):
+      raise TypeException('m_icon', value, QQuickIcon)
+    #  writes the data member QQuickIcon QQuickNativeIconLoader::m_icon
+    self.uglySide.call(
+        'ritual_set_22QQuickNativeIconLoader6m_icon', self._valueOf(value),
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,9 @@ class QPhysicsCommandSetMassAndInertiaTensor(QPhysicsCommand):
 
   No function of Qt's QPhysicsCommandSetMassAndInertiaTensor yet. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QPhysicsCommandSetMassAndInertiaTensor
+  that Python can read are attributes, 2 in all: 'mass', 'inertia'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,14 @@ class QPhysicsCommandSetMassAndInertiaTensor(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandSetMassAndInertiaTensor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  mass = Field()
+  inertia = Field()
 
   #  Virtual Variables
 
@@ -94,9 +107,70 @@ class QPhysicsCommandSetMassAndInertiaTensor(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mass.GET
+  def _getMass(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QPhysicsCommandSetMassAndInertiaTensor::mass'.
+    """
+    #  reads the data member float
+    #      QPhysicsCommandSetMassAndInertiaTensor::mass
+    return self.uglySide.call(
+        'ritual_get_38QPhysicsCommandSetMassAndInertiaTensor4mass',
+    )
+
+  @inertia.GET
+  def _getInertia(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QPhysicsCommandSetMassAndInertiaTensor::inertia' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPhysicsCommandSetMassAndInertiaTensor. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      QPhysicsCommandSetMassAndInertiaTensor::inertia
+    address = self.uglySide.call(
+        'ritual_get_38QPhysicsCommandSetMassAndInertiaTensor7inertia',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mass.SET
+  def _setMass(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QPhysicsCommandSetMassAndInertiaTensor::mass'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('mass', value, int, float)
+    #  writes the data member float
+    #      QPhysicsCommandSetMassAndInertiaTensor::mass
+    self.uglySide.call(
+        'ritual_set_38QPhysicsCommandSetMassAndInertiaTensor4mass', value,
+    )
+
+  @inertia.SET
+  def _setInertia(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QPhysicsCommandSetMassAndInertiaTensor::inertia'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('inertia', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QPhysicsCommandSetMassAndInertiaTensor::inertia
+    self.uglySide.call(
+        'ritual_set_38QPhysicsCommandSetMassAndInertiaTensor7inertia',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

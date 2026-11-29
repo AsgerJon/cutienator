@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,10 @@ class AxisAccumulatorJob(Qt3DCore.QAspectJob):
 
   Every function of Qt's Qt3DInput::Input::AxisAccumulatorJob that has a
   ritual and that Python can call so far, 2 names in all: 'setDeltaTime',
-  'run'. It can be made from Python, in 1 way; see '__init__'.
+  'run'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DInput::Input::AxisAccumulatorJob that Python can read
+  are attributes, 3 in all: 'm_axisAccumulatorManager', 'm_axisManager',
+  'm_dt'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -82,6 +87,14 @@ class AxisAccumulatorJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::AxisAccumulatorJob, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_axisAccumulatorManager = Field()
+  m_axisManager = Field()
+  m_dt = Field()
 
   #  Virtual Variables
 
@@ -89,9 +102,102 @@ class AxisAccumulatorJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_axisAccumulatorManager.GET
+  def _getM_axisAccumulatorManager(
+      self,
+  ) -> Optional[Qt3DInput.Input.AxisAccumulatorManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::AxisAccumulatorManager *
+    Qt3DInput::Input::AxisAccumulatorJob::m_axisAccumulatorManager'.
+    """
+    #  reads the data member AxisAccumulatorManager *
+    #      Qt3DInput::Input::AxisAccumulatorJob::m_axisAccumulatorManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input18AxisAccumulatorJob24m_axisAccumulator'
+        'Manager',
+    )
+    return Qt3DInput.Input.AxisAccumulatorManager._cuteAt(address)
+
+  @m_axisManager.GET
+  def _getM_axisManager(self) -> Optional[Qt3DInput.Input.AxisManager]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::AxisManager *
+    Qt3DInput::Input::AxisAccumulatorJob::m_axisManager'.
+    """
+    #  reads the data member AxisManager *
+    #      Qt3DInput::Input::AxisAccumulatorJob::m_axisManager
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input18AxisAccumulatorJob13m_axisManager',
+    )
+    return Qt3DInput.Input.AxisManager._cuteAt(address)
+
+  @m_dt.GET
+  def _getM_dt(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulatorJob::m_dt'.
+    """
+    #  reads the data member float Qt3DInput::Input::AxisAccumulatorJob::m_dt
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input18AxisAccumulatorJob4m_dt',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisAccumulatorManager.SET
+  def _setM_axisAccumulatorManager(
+      self,
+      value: Qt3DInput.Input.AxisAccumulatorManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::AxisAccumulatorManager *
+    Qt3DInput::Input::AxisAccumulatorJob::m_axisAccumulatorManager'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.AxisAccumulatorManager, NoneType)):
+      raise TypeException(
+          'm_axisAccumulatorManager', value, Qt3DInput.Input.AxisAccumulatorManager, NoneType)
+    #  writes the data member AxisAccumulatorManager *
+    #      Qt3DInput::Input::AxisAccumulatorJob::m_axisAccumulatorManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input18AxisAccumulatorJob24m_axisAccumulator'
+        'Manager',
+        self._addressOf(value),
+    )
+
+  @m_axisManager.SET
+  def _setM_axisManager(self, value: Qt3DInput.Input.AxisManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::AxisManager *
+    Qt3DInput::Input::AxisAccumulatorJob::m_axisManager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.AxisManager, NoneType)):
+      raise TypeException(
+          'm_axisManager', value, Qt3DInput.Input.AxisManager, NoneType)
+    #  writes the data member AxisManager *
+    #      Qt3DInput::Input::AxisAccumulatorJob::m_axisManager
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input18AxisAccumulatorJob13m_axisManager',
+        self._addressOf(value),
+    )
+
+  @m_dt.SET
+  def _setM_dt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulatorJob::m_dt'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dt', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::Input::AxisAccumulatorJob::m_dt
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input18AxisAccumulatorJob4m_dt', value,
+    )
 
   @overload(float)
   def setDeltaTime(self, dt: float) -> None:

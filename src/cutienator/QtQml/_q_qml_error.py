@@ -65,6 +65,8 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
     'QtMsgType', whose class cannot be named here.
   - Qt's 'void QQmlError::setMessageType(QtMsgType messageType)': names the
     enum 'QtMsgType', whose class cannot be named here.
+  - Qt's 'reads the data member QQmlErrorPrivate * QQmlError::d': gives
+    'QQmlErrorPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -302,6 +304,17 @@ class QQmlError(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlError:
+    """
+    Gives a new QQmlError made by Qt's copy constructor: a C++ QQmlError of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQmlError(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlError:
+    """As '__copy__': C++ copies a QQmlError whole."""
+    return QQmlError(self)
 
   @overload(THIS)
   def __eq__(self, b: QQmlError) -> bool:

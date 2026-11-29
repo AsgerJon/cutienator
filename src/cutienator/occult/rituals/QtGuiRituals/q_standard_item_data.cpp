@@ -50,3 +50,84 @@ void ritual_ZN17QStandardItemDataD1Ev(QStandardItemData *self) {
 
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(standarditemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+#include <QtCore/qlist.h>
+
+//  QStandardItemData::QStandardItemData(const QStandardItemData &other)
+extern "C" Q_DECL_EXPORT
+QStandardItemData *ritual_ZN17QStandardItemDataC1ERKS_(
+    const QStandardItemData *other) {
+  return new QStandardItemData(*other);
+}
+
+//  reads the data member int QStandardItemData::role
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QStandardItemData4role(QStandardItemData *self) {
+  return self->role;
+}
+
+//  writes the data member int QStandardItemData::role
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QStandardItemData4role(
+    QStandardItemData *self,
+    int value) {
+  self->role = value;
+}
+
+//  reads the data member QVariant QStandardItemData::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_17QStandardItemData5value(QStandardItemData *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant QStandardItemData::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QStandardItemData5value(
+    QStandardItemData *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  QList<QStandardItemData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QStandardItemData> *ritual_list_make_QStandardItemData() {
+  return new QList<QStandardItemData>();
+}
+
+//  void QList<QStandardItemData>::append(const QStandardItemData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QStandardItemData(
+    QList<QStandardItemData> *self,
+    const QStandardItemData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QStandardItemData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QStandardItemData(
+    const QList<QStandardItemData> *self) {
+  return self->size();
+}
+
+//  const QStandardItemData &QList<QStandardItemData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QStandardItemData *ritual_list_at_QStandardItemData(
+    const QList<QStandardItemData> *self,
+    long long index) {
+  return new QStandardItemData(self->at(index));
+}
+
+//  QList<QStandardItemData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QStandardItemData(QList<QStandardItemData> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(standarditemmodel)
+#endif  // QT_CONFIG(standarditemmodel)

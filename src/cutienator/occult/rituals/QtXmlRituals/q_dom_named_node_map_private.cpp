@@ -392,3 +392,81 @@ QDomNamedNodeMapPrivate *ritual_ZN23QDomNamedNodeMapPrivate5cloneEP15QDomNodePri
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  QDomNamedNodeMapPrivate::QDomNamedNodeMapPrivate(const
+//      QDomNamedNodeMapPrivate &other)
+extern "C" Q_DECL_EXPORT
+QDomNamedNodeMapPrivate *ritual_ZN23QDomNamedNodeMapPrivateC1ERKS_(
+    const QDomNamedNodeMapPrivate *other) {
+  return new QDomNamedNodeMapPrivate(*other);
+}
+
+//  reads the data member QAtomicInt QDomNamedNodeMapPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_23QDomNamedNodeMapPrivate3ref(
+    QDomNamedNodeMapPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QDomNamedNodeMapPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomNamedNodeMapPrivate3ref(
+    QDomNamedNodeMapPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNamedNodeMapPrivate::parent
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_23QDomNamedNodeMapPrivate6parent(
+    QDomNamedNodeMapPrivate *self) {
+  return self->parent;
+}
+
+//  writes the data member QDomNodePrivate * QDomNamedNodeMapPrivate::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomNamedNodeMapPrivate6parent(
+    QDomNamedNodeMapPrivate *self,
+    QDomNodePrivate *value) {
+  self->parent = value;
+}
+
+//  reads the data member bool QDomNamedNodeMapPrivate::readonly
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QDomNamedNodeMapPrivate8readonly(
+    QDomNamedNodeMapPrivate *self) {
+  return self->readonly;
+}
+
+//  writes the data member bool QDomNamedNodeMapPrivate::readonly
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomNamedNodeMapPrivate8readonly(
+    QDomNamedNodeMapPrivate *self,
+    bool value) {
+  self->readonly = value;
+}
+
+//  reads the data member bool QDomNamedNodeMapPrivate::appendToParent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QDomNamedNodeMapPrivate14appendToParent(
+    QDomNamedNodeMapPrivate *self) {
+  return self->appendToParent;
+}
+
+//  writes the data member bool QDomNamedNodeMapPrivate::appendToParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QDomNamedNodeMapPrivate14appendToParent(
+    QDomNamedNodeMapPrivate *self,
+    bool value) {
+  self->appendToParent = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

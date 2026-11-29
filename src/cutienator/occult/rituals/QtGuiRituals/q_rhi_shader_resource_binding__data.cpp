@@ -19,3 +19,70 @@ void ritual_ZN25QRhiShaderResourceBinding4DataD1Ev(
     QRhiShaderResourceBinding::Data *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiShaderResourceBinding::Data::Data()
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data *ritual_ZN25QRhiShaderResourceBinding4DataC1Ev() {
+  return new QRhiShaderResourceBinding::Data();
+}
+
+//  QRhiShaderResourceBinding::Data::Data(const
+//      QRhiShaderResourceBinding::Data &other)
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data *ritual_ZN25QRhiShaderResourceBinding4DataC1ERKS0_(
+    const QRhiShaderResourceBinding::Data *other) {
+  return new QRhiShaderResourceBinding::Data(*other);
+}
+
+//  reads the data member int QRhiShaderResourceBinding::Data::binding
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QRhiShaderResourceBinding4Data7binding(
+    QRhiShaderResourceBinding::Data *self) {
+  return self->binding;
+}
+
+//  writes the data member int QRhiShaderResourceBinding::Data::binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data7binding(
+    QRhiShaderResourceBinding::Data *self,
+    int value) {
+  self->binding = value;
+}
+
+//  reads the data member QRhiShaderResourceBinding::StageFlags
+//      QRhiShaderResourceBinding::Data::stage
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QRhiShaderResourceBinding4Data5stage(
+    QRhiShaderResourceBinding::Data *self) {
+  return static_cast<int>(self->stage.toInt());
+}
+
+//  writes the data member QRhiShaderResourceBinding::StageFlags
+//      QRhiShaderResourceBinding::Data::stage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data5stage(
+    QRhiShaderResourceBinding::Data *self,
+    int value) {
+  self->stage = QFlags<QRhiShaderResourceBinding::StageFlag>::fromInt(value);
+}
+
+//  reads the data member QRhiShaderResourceBinding::Type
+//      QRhiShaderResourceBinding::Data::type
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Type ritual_get_25QRhiShaderResourceBinding4Data4type(
+    QRhiShaderResourceBinding::Data *self) {
+  return self->type;
+}
+
+//  writes the data member QRhiShaderResourceBinding::Type
+//      QRhiShaderResourceBinding::Data::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding4Data4type(
+    QRhiShaderResourceBinding::Data *self,
+    QRhiShaderResourceBinding::Type value) {
+  self->type = value;
+}

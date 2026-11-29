@@ -2308,3 +2308,245 @@ void ritual_own_ZN8AxisGrid14geometryChangeERK6QRectFS2_(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  reads the data member qreal AxisGrid::m_smoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid11m_smoothing(AxisGrid *self) {
+  return self->m_smoothing;
+}
+
+//  writes the data member qreal AxisGrid::m_smoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid11m_smoothing(AxisGrid *self, qreal value) {
+  self->m_smoothing = value;
+}
+
+//  reads the data member QVector3D AxisGrid::m_iResolution
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8AxisGrid13m_iResolution(AxisGrid *self) {
+  return &self->m_iResolution;
+}
+
+//  writes the data member QVector3D AxisGrid::m_iResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid13m_iResolution(
+    AxisGrid *self,
+    const QVector3D *value) {
+  self->m_iResolution = *value;
+}
+
+//  reads the data member int AxisGrid::m_origo
+extern "C" Q_DECL_EXPORT
+int ritual_get_8AxisGrid7m_origo(AxisGrid *self) {
+  return self->m_origo;
+}
+
+//  writes the data member int AxisGrid::m_origo
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid7m_origo(AxisGrid *self, int value) {
+  self->m_origo = value;
+}
+
+//  reads the data member QVector4D AxisGrid::m_gridVisibility
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_8AxisGrid16m_gridVisibility(AxisGrid *self) {
+  return &self->m_gridVisibility;
+}
+
+//  writes the data member QVector4D AxisGrid::m_gridVisibility
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid16m_gridVisibility(
+    AxisGrid *self,
+    const QVector4D *value) {
+  self->m_gridVisibility = *value;
+}
+
+//  reads the data member qreal AxisGrid::m_gridWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid11m_gridWidth(AxisGrid *self) {
+  return self->m_gridWidth;
+}
+
+//  writes the data member qreal AxisGrid::m_gridWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid11m_gridWidth(AxisGrid *self, qreal value) {
+  self->m_gridWidth = value;
+}
+
+//  reads the data member qreal AxisGrid::m_gridHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid12m_gridHeight(AxisGrid *self) {
+  return self->m_gridHeight;
+}
+
+//  writes the data member qreal AxisGrid::m_gridHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid12m_gridHeight(AxisGrid *self, qreal value) {
+  self->m_gridHeight = value;
+}
+
+//  reads the data member QPointF AxisGrid::m_gridMovement
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_8AxisGrid14m_gridMovement(AxisGrid *self) {
+  return &self->m_gridMovement;
+}
+
+//  writes the data member QPointF AxisGrid::m_gridMovement
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid14m_gridMovement(
+    AxisGrid *self,
+    const QPointF *value) {
+  self->m_gridMovement = *value;
+}
+
+//  reads the data member QColor AxisGrid::m_subGridColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_8AxisGrid14m_subGridColor(AxisGrid *self) {
+  return &self->m_subGridColor;
+}
+
+//  writes the data member QColor AxisGrid::m_subGridColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid14m_subGridColor(
+    AxisGrid *self,
+    const QColor *value) {
+  self->m_subGridColor = *value;
+}
+
+//  reads the data member QColor AxisGrid::m_gridColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_8AxisGrid11m_gridColor(AxisGrid *self) {
+  return &self->m_gridColor;
+}
+
+//  writes the data member QColor AxisGrid::m_gridColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid11m_gridColor(AxisGrid *self, const QColor *value) {
+  self->m_gridColor = *value;
+}
+
+//  reads the data member QColor AxisGrid::m_plotAreaBackgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_8AxisGrid25m_plotAreaBackgroundColor(AxisGrid *self) {
+  return &self->m_plotAreaBackgroundColor;
+}
+
+//  writes the data member QColor AxisGrid::m_plotAreaBackgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid25m_plotAreaBackgroundColor(
+    AxisGrid *self,
+    const QColor *value) {
+  self->m_plotAreaBackgroundColor = *value;
+}
+
+//  reads the data member qreal AxisGrid::m_subGridLineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid18m_subGridLineWidth(AxisGrid *self) {
+  return self->m_subGridLineWidth;
+}
+
+//  writes the data member qreal AxisGrid::m_subGridLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid18m_subGridLineWidth(AxisGrid *self, qreal value) {
+  self->m_subGridLineWidth = value;
+}
+
+//  reads the data member qreal AxisGrid::m_gridLineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid15m_gridLineWidth(AxisGrid *self) {
+  return self->m_gridLineWidth;
+}
+
+//  writes the data member qreal AxisGrid::m_gridLineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid15m_gridLineWidth(AxisGrid *self, qreal value) {
+  self->m_gridLineWidth = value;
+}
+
+//  reads the data member qreal AxisGrid::m_verticalSubGridScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid22m_verticalSubGridScale(AxisGrid *self) {
+  return self->m_verticalSubGridScale;
+}
+
+//  writes the data member qreal AxisGrid::m_verticalSubGridScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid22m_verticalSubGridScale(
+    AxisGrid *self,
+    qreal value) {
+  self->m_verticalSubGridScale = value;
+}
+
+//  reads the data member qreal AxisGrid::m_horizontalSubGridScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid24m_horizontalSubGridScale(AxisGrid *self) {
+  return self->m_horizontalSubGridScale;
+}
+
+//  writes the data member qreal AxisGrid::m_horizontalSubGridScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid24m_horizontalSubGridScale(
+    AxisGrid *self,
+    qreal value) {
+  self->m_horizontalSubGridScale = value;
+}
+
+//  reads the data member bool AxisGrid::m_isVerticalLogarithmic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8AxisGrid23m_isVerticalLogarithmic(AxisGrid *self) {
+  return self->m_isVerticalLogarithmic;
+}
+
+//  writes the data member bool AxisGrid::m_isVerticalLogarithmic
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid23m_isVerticalLogarithmic(
+    AxisGrid *self,
+    bool value) {
+  self->m_isVerticalLogarithmic = value;
+}
+
+//  reads the data member bool AxisGrid::m_isHorizontalLogarithmic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8AxisGrid25m_isHorizontalLogarithmic(AxisGrid *self) {
+  return self->m_isHorizontalLogarithmic;
+}
+
+//  writes the data member bool AxisGrid::m_isHorizontalLogarithmic
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid25m_isHorizontalLogarithmic(
+    AxisGrid *self,
+    bool value) {
+  self->m_isHorizontalLogarithmic = value;
+}
+
+//  reads the data member qreal AxisGrid::m_verticalBase
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid14m_verticalBase(AxisGrid *self) {
+  return self->m_verticalBase;
+}
+
+//  writes the data member qreal AxisGrid::m_verticalBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid14m_verticalBase(AxisGrid *self, qreal value) {
+  self->m_verticalBase = value;
+}
+
+//  reads the data member qreal AxisGrid::m_horizontalBase
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisGrid16m_horizontalBase(AxisGrid *self) {
+  return self->m_horizontalBase;
+}
+
+//  writes the data member qreal AxisGrid::m_horizontalBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisGrid16m_horizontalBase(AxisGrid *self, qreal value) {
+  self->m_horizontalBase = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

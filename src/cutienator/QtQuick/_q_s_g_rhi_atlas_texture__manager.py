@@ -15,12 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Manager(QObject):
@@ -37,7 +45,9 @@ class Manager(QObject):
   Every function of Qt's QSGRhiAtlasTexture::Manager that has a ritual and
   that Python can call so far, 2 names in all: 'metaObject', 'invalidate'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QSGRhiAtlasTexture::Manager
+  that Python can read are attributes, 5 in all: 'm_rc', 'm_rhi', 'm_atlas',
+  'm_atlas_size', 'm_atlas_size_limit'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +107,87 @@ class Manager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGRhiAtlasTexture::Manager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rc = Field()
+  m_rhi = Field()
+  m_atlas = Field()
+  m_atlas_size = Field()
+  m_atlas_size_limit = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.GET
+  def _getM_rc(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiAtlasTexture::Manager::m_rc'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGRhiAtlasTexture::Manager::m_rc
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Manager4m_rc',
+    )
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGRhiAtlasTexture::Manager::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGRhiAtlasTexture::Manager::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Manager5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_atlas.GET
+  def _getM_atlas(self) -> Optional[QSGRhiAtlasTexture.Atlas]:
+    """
+    Reads Qt's data member 'QSGRhiAtlasTexture::Atlas *
+    QSGRhiAtlasTexture::Manager::m_atlas'.
+    """
+    #  reads the data member Atlas * QSGRhiAtlasTexture::Manager::m_atlas
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Manager7m_atlas',
+    )
+    return QSGRhiAtlasTexture.Atlas._cuteAt(address)
+
+  @m_atlas_size.GET
+  def _getM_atlas_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGRhiAtlasTexture::Manager::m_atlas_size'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGRhiAtlasTexture::Manager. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QSGRhiAtlasTexture::Manager::m_atlas_size
+    address = self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Manager12m_atlas_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_atlas_size_limit.GET
+  def _getM_atlas_size_limit(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSGRhiAtlasTexture::Manager::m_atlas_size_limit'.
+    """
+    #  reads the data member int
+    #      QSGRhiAtlasTexture::Manager::m_atlas_size_limit
+    return self.uglySide.call(
+        'ritual_get_18QSGRhiAtlasTexture7Manager18m_atlas_size_limit',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -129,6 +214,85 @@ class Manager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.SET
+  def _setM_rc(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGRhiAtlasTexture::Manager::m_rc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException('m_rc', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGRhiAtlasTexture::Manager::m_rc
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Manager4m_rc',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGRhiAtlasTexture::Manager::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGRhiAtlasTexture::Manager::m_rhi
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Manager5m_rhi',
+        self._addressOf(value),
+    )
+
+  @m_atlas.SET
+  def _setM_atlas(self, value: QSGRhiAtlasTexture.Atlas) -> None:
+    """
+    Writes Qt's data member 'QSGRhiAtlasTexture::Atlas *
+    QSGRhiAtlasTexture::Manager::m_atlas'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGRhiAtlasTexture.Atlas, NoneType)):
+      raise TypeException(
+          'm_atlas', value, QSGRhiAtlasTexture.Atlas, NoneType)
+    #  writes the data member Atlas * QSGRhiAtlasTexture::Manager::m_atlas
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Manager7m_atlas',
+        self._addressOf(value),
+    )
+
+  @m_atlas_size.SET
+  def _setM_atlas_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QSGRhiAtlasTexture::Manager::m_atlas_size'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_atlas_size', value, QSize)
+    #  writes the data member QSize QSGRhiAtlasTexture::Manager::m_atlas_size
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Manager12m_atlas_size',
+        self._valueOf(value),
+    )
+
+  @m_atlas_size_limit.SET
+  def _setM_atlas_size_limit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSGRhiAtlasTexture::Manager::m_atlas_size_limit'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_atlas_size_limit', value, int)
+    #  writes the data member int
+    #      QSGRhiAtlasTexture::Manager::m_atlas_size_limit
+    self.uglySide.call(
+        'ritual_set_18QSGRhiAtlasTexture7Manager18m_atlas_size_limit', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

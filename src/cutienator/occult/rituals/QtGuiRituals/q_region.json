@@ -94,6 +94,8 @@
     "ritual_drop_QRegion__QRegion_const_reverse_iterator": [
       "nothing", "address"
     ],
-    "ritual_drop_QRegion__QSpan_const_QRect": ["nothing", "address"]
+    "ritual_drop_QRegion__QSpan_const_QRect": ["nothing", "address"],
+    "ritual_get_7QRegion1d": ["address", "address"],
+    "ritual_set_7QRegion1d": ["nothing", "address", "address"]
   }
 }

@@ -14,6 +14,76 @@
     "ritual_ZN27QQuickAnimatedSpritePrivateC1Ev": ["address"],
     "ritual_take_QQuickAnimatedSpritePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate8m_sprite": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate8m_sprite": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate14m_spriteEngine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate14m_spriteEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate11m_timestamp": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate11m_timestamp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate10m_curFrame": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate10m_curFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate13m_pleaseReset": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate13m_pleaseReset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate9m_running": ["bool", "address"],
+    "ritual_set_27QQuickAnimatedSpritePrivate9m_running": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate8m_paused": ["bool", "address"],
+    "ritual_set_27QQuickAnimatedSpritePrivate8m_paused": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate13m_interpolate": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate13m_interpolate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate11m_sheetSize": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate11m_sheetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate7m_loops": ["int", "address"],
+    "ritual_set_27QQuickAnimatedSpritePrivate7m_loops": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate9m_curLoop": ["int", "address"],
+    "ritual_set_27QQuickAnimatedSpritePrivate9m_curLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate13m_pauseOffset": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate13m_pauseOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAnimatedSpritePrivate16m_finishBehavior": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAnimatedSpritePrivate16m_finishBehavior": [
+      "nothing", "address", "int"
     ]
   }
 }

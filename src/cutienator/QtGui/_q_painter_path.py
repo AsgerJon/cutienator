@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -33,6 +35,10 @@ else:
   QRectF = WAIT['QRectF']
   QRegion = WAIT['QRegion']
   QTransform = WAIT['QTransform']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPainterPath(CuteMixin, metaclass=MetaCute):
@@ -62,7 +68,9 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   '__add__', '__sub__', '__iand__', '__ior__', '__iadd__', '__isub__',
   'ensureData', 'ensureData_helper', 'setDirty', 'computeBoundingRect',
   'computeControlPointRect', 'd_func', '__rlshift__'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's QPainterPath
+  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +114,19 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     CurveToElement = Kee[int](2)
     CurveToDataElement = Kee[int](3)
 
+  #  Qt's 'QList<QPainterPath::ElementType>': the list of
+  #  QPainterPath::ElementType, which 'QList[ElementType]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QPainterPath::ElementType.
+  QList.createKind(
+      ElementType, 'enum',
+      make='ritual_list_make_QPainterPath__ElementType',
+      add='ritual_list_add_QPainterPath__ElementType',
+      size='ritual_list_size_QPainterPath__ElementType',
+      at='ritual_list_at_QPainterPath__ElementType',
+      drop='ritual_list_drop_QPainterPath__ElementType',
+  )
+
   #  The classes Qt writes inside QPainterPath, each a class in here as in
   #  C++.
 
@@ -123,8 +144,10 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QPainterPath::Element that has a ritual and that
     Python can call so far, 5 names in all: 'isMoveTo', 'isLineTo',
-    'isCurveTo', '__eq__', '__ne__'. None can be made from Python: one comes
-    out of a function of another class that gives one back.
+    'isCurveTo', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
+    see '__init__'. The data members of Qt's QPainterPath::Element that
+    Python can read are attributes, 2 in all: 'x', 'y'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -134,6 +157,9 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     - Qt's 'QPainterPath::Element::~Element()': the destructor: Python
       removes its C++ QPainterPath::Element by it, and has no other use for
       it.
+    - Qt's 'reads the data member ElementType QPainterPath::Element::type':
+      gives the enum 'QPainterPath::ElementType', whose class cannot be named
+      here.
 
     What to expect
     --------------
@@ -171,12 +197,35 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPainterPath::Element, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    x = Field()
+    y = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.GET
+    def _getX(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainterPath::Element::x'.
+      """
+      #  reads the data member qreal QPainterPath::Element::x
+      return self.uglySide.call('ritual_get_12QPainterPath7Element1x')
+
+    @y.GET
+    def _getY(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPainterPath::Element::y'.
+      """
+      #  reads the data member qreal QPainterPath::Element::y
+      return self.uglySide.call('ritual_get_12QPainterPath7Element1y')
 
     def isMoveTo(self) -> bool:
       """
@@ -218,6 +267,28 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @x.SET
+    def _setX(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainterPath::Element::x'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('x', value, int, float)
+      #  writes the data member qreal QPainterPath::Element::x
+      self.uglySide.call('ritual_set_12QPainterPath7Element1x', value)
+
+    @y.SET
+    def _setY(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPainterPath::Element::y'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('y', value, int, float)
+      #  writes the data member qreal QPainterPath::Element::y
+      self.uglySide.call('ritual_set_12QPainterPath7Element1y', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +296,18 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Element:
+      """
+      Gives a new QPainterPath::Element made by Qt's copy constructor: a C++
+      QPainterPath::Element of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QPainterPath.Element(self)
+
+    def __deepcopy__(self, memo: dict) -> Element:
+      """As '__copy__': C++ copies a QPainterPath::Element whole."""
+      return QPainterPath.Element(self)
 
     @overload(THIS)
     def __eq__(self, e: QPainterPath.Element) -> bool:
@@ -290,6 +373,41 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QPainterPath::Element::Element()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpainterpath-element.html#Element
+      """
+      #  QPainterPath::Element::Element()
+      self._noteCreation(QPainterPath.Element, lambda: Rituals.call(
+          'ritual_ZN12QPainterPath7ElementC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPainterPath.Element) -> None:
+      """
+      Notes what was given, for Qt's 'QPainterPath::Element::Element(const
+      QPainterPath::Element &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpainterpath-element.html#Element
+
+      Parameters
+      ----------
+
+      other : QPainterPath.Element
+        Passed on as a value: Qt reads the C++ QPainterPath::Element, which
+        stays Python's own.
+      """
+      #  QPainterPath::Element::Element(const QPainterPath::Element &other)
+      self._noteCreation(QPainterPath.Element, lambda: Rituals.call(
+          'ritual_ZN12QPainterPath7ElementC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,6 +427,18 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPainterPath::Element>': the list of QPainterPath::Element,
+  #  which 'QList[Element]' gives. It is made here, so that there is one as
+  #  soon as there can be a QPainterPath::Element.
+  QList.createKind(
+      Element, 'value',
+      make='ritual_list_make_QPainterPath__Element',
+      add='ritual_list_add_QPainterPath__Element',
+      size='ritual_list_size_QPainterPath__Element',
+      at='ritual_list_at_QPainterPath__Element',
+      drop='ritual_list_drop_QPainterPath__Element',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,12 +461,28 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPainterPath, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QPainterPathPrivate]:
+    """
+    Reads Qt's data member 'QPainterPathPrivate * QPainterPath::d_ptr'.
+    """
+    #  reads the data member QPainterPathPrivate * QPainterPath::d_ptr
+    address = self.uglySide.call('ritual_get_12QPainterPath5d_ptr')
+    from . import QPainterPathPrivate
+    return QPainterPathPrivate._cuteAt(address)
 
   def capacity(self) -> int:
     """
@@ -998,6 +1144,20 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d_ptr.SET
+  def _setD_ptr(self, value: QPainterPathPrivate) -> None:
+    """
+    Writes Qt's data member 'QPainterPathPrivate * QPainterPath::d_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPainterPathPrivate
+    if not isinstance(value, (QPainterPathPrivate, NoneType)):
+      raise TypeException('d_ptr', value, QPainterPathPrivate, NoneType)
+    #  writes the data member QPainterPathPrivate * QPainterPath::d_ptr
+    self.uglySide.call(
+        'ritual_set_12QPainterPath5d_ptr', self._addressOf(value),
+    )
+
   @overload(Qt.FillRule)
   def setFillRule(self, fillRule: Qt.FillRule) -> None:
     """
@@ -1085,6 +1245,17 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPainterPath:
+    """
+    Gives a new QPainterPath made by Qt's copy constructor: a C++
+    QPainterPath of its own, which Python owns, holding what this one holds.
+    """
+    return QPainterPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QPainterPath:
+    """As '__copy__': C++ copies a QPainterPath whole."""
+    return QPainterPath(self)
 
   @overload(THIS)
   def __eq__(self, other: QPainterPath) -> bool:

@@ -261,3 +261,19 @@ QByteArray *ritual_own_ZNK10QUtf8Codec18convertFromUnicodeEPK5QChariPN20QStringC
 #endif  // QT_CONFIG(textcodec)
 
 #endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+//  QUtf8Codec::QUtf8Codec()
+extern "C" Q_DECL_EXPORT
+QUtf8Codec *ritual_ZN10QUtf8CodecC1Ev() {
+  return new CuteQUtf8Codec();
+}
+#endif  // QT_CONFIG(textcodec)
+
+#endif  // QT_CONFIG(textcodec)

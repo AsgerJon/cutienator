@@ -27,6 +27,20 @@
       "nothing", "address", "int"
     ],
     "ritual_ZeqRK10QQmlSslKeyS1_": ["bool", "address", "address"],
-    "ritual_ZN10QQmlSslKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN10QQmlSslKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN10QQmlSslKeyC1Ev": ["address"],
+    "ritual_ZN10QQmlSslKeyC1ERKS_": ["address", "address"],
+    "ritual_get_10QQmlSslKey9m_keyFile": ["text", "address"],
+    "ritual_set_10QQmlSslKey9m_keyFile": ["nothing", "address", "text"],
+    "ritual_get_10QQmlSslKey15m_keyPassPhrase": ["address", "address"],
+    "ritual_set_10QQmlSslKey15m_keyPassPhrase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QQmlSslKey14m_keyAlgorithm": ["int", "address"],
+    "ritual_set_10QQmlSslKey14m_keyAlgorithm": ["nothing", "address", "int"],
+    "ritual_get_10QQmlSslKey11m_keyFormat": ["int", "address"],
+    "ritual_set_10QQmlSslKey11m_keyFormat": ["nothing", "address", "int"],
+    "ritual_get_10QQmlSslKey9m_keyType": ["int", "address"],
+    "ritual_set_10QQmlSslKey9m_keyType": ["nothing", "address", "int"]
   }
 }

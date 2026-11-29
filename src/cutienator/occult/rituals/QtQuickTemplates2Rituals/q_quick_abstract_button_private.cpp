@@ -1141,3 +1141,471 @@ void ritual_own_ZN27QQuickAbstractButtonPrivate13itemDestroyedEP10QQuickItem(
     QQuickItem *item) {
   self->QQuickAbstractButtonPrivate::itemDestroyed(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qkeysequence.h>
+#include <QtQuickTemplates2/6.12.0/QtQuickTemplates2/private/qquickicon_p.h>
+
+//  QQuickAbstractButtonPrivate::QQuickAbstractButtonPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickAbstractButtonPrivate *ritual_ZN27QQuickAbstractButtonPrivateC1Ev() {
+  return new CuteQQuickAbstractButtonPrivate();
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::explicitText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate12explicitText(
+    QQuickAbstractButtonPrivate *self) {
+  return self->explicitText;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::explicitText
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate12explicitText(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->explicitText = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::down
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate4down(
+    QQuickAbstractButtonPrivate *self) {
+  return self->down;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::down
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate4down(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->down = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::explicitDown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate12explicitDown(
+    QQuickAbstractButtonPrivate *self) {
+  return self->explicitDown;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::explicitDown
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate12explicitDown(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->explicitDown = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate7pressed(
+    QQuickAbstractButtonPrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate7pressed(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->pressed = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::keepPressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate11keepPressed(
+    QQuickAbstractButtonPrivate *self) {
+  return self->keepPressed;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::keepPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate11keepPressed(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->keepPressed = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::checked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate7checked(
+    QQuickAbstractButtonPrivate *self) {
+  return self->checked;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::checked
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate7checked(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->checked = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::checkable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate9checkable(
+    QQuickAbstractButtonPrivate *self) {
+  return self->checkable;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::checkable
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate9checkable(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->checkable = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::autoExclusive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate13autoExclusive(
+    QQuickAbstractButtonPrivate *self) {
+  return self->autoExclusive;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::autoExclusive
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate13autoExclusive(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->autoExclusive = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::autoRepeat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate10autoRepeat(
+    QQuickAbstractButtonPrivate *self) {
+  return self->autoRepeat;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::autoRepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate10autoRepeat(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->autoRepeat = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::wasHeld
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate7wasHeld(
+    QQuickAbstractButtonPrivate *self) {
+  return self->wasHeld;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::wasHeld
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate7wasHeld(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->wasHeld = value;
+}
+
+//  reads the data member bool QQuickAbstractButtonPrivate::wasDoubleClick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate14wasDoubleClick(
+    QQuickAbstractButtonPrivate *self) {
+  return self->wasDoubleClick;
+}
+
+//  writes the data member bool QQuickAbstractButtonPrivate::wasDoubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate14wasDoubleClick(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->wasDoubleClick = value;
+}
+
+//  reads the data member bool
+//      QQuickAbstractButtonPrivate::wasEnabledBeforeTrigger
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickAbstractButtonPrivate23wasEnabledBeforeTrigger(
+    QQuickAbstractButtonPrivate *self) {
+  return self->wasEnabledBeforeTrigger;
+}
+
+//  writes the data member bool
+//      QQuickAbstractButtonPrivate::wasEnabledBeforeTrigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate23wasEnabledBeforeTrigger(
+    QQuickAbstractButtonPrivate *self,
+    bool value) {
+  self->wasEnabledBeforeTrigger = value;
+}
+
+//  reads the data member int QQuickAbstractButtonPrivate::holdTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate9holdTimer(
+    QQuickAbstractButtonPrivate *self) {
+  return self->holdTimer;
+}
+
+//  writes the data member int QQuickAbstractButtonPrivate::holdTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate9holdTimer(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->holdTimer = value;
+}
+
+//  reads the data member int QQuickAbstractButtonPrivate::delayTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate10delayTimer(
+    QQuickAbstractButtonPrivate *self) {
+  return self->delayTimer;
+}
+
+//  writes the data member int QQuickAbstractButtonPrivate::delayTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate10delayTimer(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->delayTimer = value;
+}
+
+//  reads the data member int QQuickAbstractButtonPrivate::repeatTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate11repeatTimer(
+    QQuickAbstractButtonPrivate *self) {
+  return self->repeatTimer;
+}
+
+//  writes the data member int QQuickAbstractButtonPrivate::repeatTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate11repeatTimer(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->repeatTimer = value;
+}
+
+//  reads the data member int QQuickAbstractButtonPrivate::repeatDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate11repeatDelay(
+    QQuickAbstractButtonPrivate *self) {
+  return self->repeatDelay;
+}
+
+//  writes the data member int QQuickAbstractButtonPrivate::repeatDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate11repeatDelay(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->repeatDelay = value;
+}
+
+//  reads the data member int QQuickAbstractButtonPrivate::repeatInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate14repeatInterval(
+    QQuickAbstractButtonPrivate *self) {
+  return self->repeatInterval;
+}
+
+//  writes the data member int QQuickAbstractButtonPrivate::repeatInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate14repeatInterval(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->repeatInterval = value;
+}
+
+//  reads the data member int QQuickAbstractButtonPrivate::animateTimer
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate12animateTimer(
+    QQuickAbstractButtonPrivate *self) {
+  return self->animateTimer;
+}
+
+//  writes the data member int QQuickAbstractButtonPrivate::animateTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate12animateTimer(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->animateTimer = value;
+}
+
+#if QT_CONFIG(shortcut)
+//  reads the data member int QQuickAbstractButtonPrivate::shortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate10shortcutId(
+    QQuickAbstractButtonPrivate *self) {
+  return self->shortcutId;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member int QQuickAbstractButtonPrivate::shortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate10shortcutId(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->shortcutId = value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  reads the data member QKeySequence QQuickAbstractButtonPrivate::shortcut
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_27QQuickAbstractButtonPrivate8shortcut(
+    QQuickAbstractButtonPrivate *self) {
+  return &self->shortcut;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member QKeySequence QQuickAbstractButtonPrivate::shortcut
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate8shortcut(
+    QQuickAbstractButtonPrivate *self,
+    const QKeySequence *value) {
+  self->shortcut = *value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  reads the data member qreal
+//      QQuickAbstractButtonPrivate::lastTouchReleaseTimestamp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QQuickAbstractButtonPrivate25lastTouchReleaseTimestamp(
+    QQuickAbstractButtonPrivate *self) {
+  return self->lastTouchReleaseTimestamp;
+}
+
+//  writes the data member qreal
+//      QQuickAbstractButtonPrivate::lastTouchReleaseTimestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate25lastTouchReleaseTimestamp(
+    QQuickAbstractButtonPrivate *self,
+    qreal value) {
+  self->lastTouchReleaseTimestamp = value;
+}
+
+//  reads the data member QString QQuickAbstractButtonPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickAbstractButtonPrivate4text(
+    QQuickAbstractButtonPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QQuickAbstractButtonPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate4text(
+    QQuickAbstractButtonPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QQuickIcon QQuickAbstractButtonPrivate::icon
+extern "C" Q_DECL_EXPORT
+QQuickIcon *ritual_get_27QQuickAbstractButtonPrivate4icon(
+    QQuickAbstractButtonPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QQuickIcon QQuickAbstractButtonPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate4icon(
+    QQuickAbstractButtonPrivate *self,
+    const QQuickIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QQuickIcon
+//      QQuickAbstractButtonPrivate::effectiveIcon
+extern "C" Q_DECL_EXPORT
+QQuickIcon *ritual_get_27QQuickAbstractButtonPrivate13effectiveIcon(
+    QQuickAbstractButtonPrivate *self) {
+  return &self->effectiveIcon;
+}
+
+//  writes the data member QQuickIcon
+//      QQuickAbstractButtonPrivate::effectiveIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate13effectiveIcon(
+    QQuickAbstractButtonPrivate *self,
+    const QQuickIcon *value) {
+  self->effectiveIcon = *value;
+}
+
+//  reads the data member QPointF QQuickAbstractButtonPrivate::pressPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_27QQuickAbstractButtonPrivate10pressPoint(
+    QQuickAbstractButtonPrivate *self) {
+  return &self->pressPoint;
+}
+
+//  writes the data member QPointF QQuickAbstractButtonPrivate::pressPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate10pressPoint(
+    QQuickAbstractButtonPrivate *self,
+    const QPointF *value) {
+  self->pressPoint = *value;
+}
+
+//  reads the data member QPointF QQuickAbstractButtonPrivate::movePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_27QQuickAbstractButtonPrivate9movePoint(
+    QQuickAbstractButtonPrivate *self) {
+  return &self->movePoint;
+}
+
+//  writes the data member QPointF QQuickAbstractButtonPrivate::movePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate9movePoint(
+    QQuickAbstractButtonPrivate *self,
+    const QPointF *value) {
+  self->movePoint = *value;
+}
+
+//  reads the data member Qt::MouseButtons
+//      QQuickAbstractButtonPrivate::pressButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickAbstractButtonPrivate12pressButtons(
+    QQuickAbstractButtonPrivate *self) {
+  return static_cast<int>(self->pressButtons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QQuickAbstractButtonPrivate::pressButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate12pressButtons(
+    QQuickAbstractButtonPrivate *self,
+    int value) {
+  self->pressButtons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member QQuickAbstractButton::Display
+//      QQuickAbstractButtonPrivate::display
+extern "C" Q_DECL_EXPORT
+QQuickAbstractButton::Display ritual_get_27QQuickAbstractButtonPrivate7display(
+    QQuickAbstractButtonPrivate *self) {
+  return self->display;
+}
+
+//  writes the data member QQuickAbstractButton::Display
+//      QQuickAbstractButtonPrivate::display
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate7display(
+    QQuickAbstractButtonPrivate *self,
+    QQuickAbstractButton::Display value) {
+  self->display = value;
+}
+
+//  reads the data member QQuickButtonGroup *
+//      QQuickAbstractButtonPrivate::group
+extern "C" Q_DECL_EXPORT
+QQuickButtonGroup *ritual_get_27QQuickAbstractButtonPrivate5group(
+    QQuickAbstractButtonPrivate *self) {
+  return self->group;
+}
+
+//  writes the data member QQuickButtonGroup *
+//      QQuickAbstractButtonPrivate::group
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickAbstractButtonPrivate5group(
+    QQuickAbstractButtonPrivate *self,
+    QQuickButtonGroup *value) {
+  self->group = value;
+}

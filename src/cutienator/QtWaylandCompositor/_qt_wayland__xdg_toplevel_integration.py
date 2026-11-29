@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt, QObject
@@ -64,7 +66,9 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   'handleFullscreenSizeChanged', 'filterPointerMoveEvent',
   'filterMouseMoveEvent', 'filterPointerReleaseEvent',
   'filterTouchUpdateEvent'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QtWayland::XdgToplevelIntegration that Python can read are attributes, 3 in
+  all: 'm_item', 'm_xdgSurface', 'm_toplevel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +78,10 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   - Qt's 'int
     QtWayland::XdgToplevelIntegration::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member GrabberState
+    QtWayland::XdgToplevelIntegration::grabberState': gives the enum
+    'QtWayland::XdgToplevelIntegration::GrabberState', whose class cannot be
+    named here.
 
   What has no ritual
   ------------------
@@ -116,12 +124,62 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWayland::XdgToplevelIntegration, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_xdgSurface = Field()
+  m_toplevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QWaylandQuickShellSurfaceItem]:
+    """
+    Reads Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::XdgToplevelIntegration::m_item'.
+    """
+    #  reads the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::XdgToplevelIntegration::m_item
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland22XdgToplevelIntegration6m_item',
+    )
+    from . import QWaylandQuickShellSurfaceItem
+    return QWaylandQuickShellSurfaceItem._cuteAt(address)
+
+  @m_xdgSurface.GET
+  def _getM_xdgSurface(self) -> Optional[QWaylandXdgSurface]:
+    """
+    Reads Qt's data member 'QWaylandXdgSurface *
+    QtWayland::XdgToplevelIntegration::m_xdgSurface'.
+    """
+    #  reads the data member QWaylandXdgSurface *
+    #      QtWayland::XdgToplevelIntegration::m_xdgSurface
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland22XdgToplevelIntegration12m_xdgSurface',
+    )
+    from . import QWaylandXdgSurface
+    return QWaylandXdgSurface._cuteAt(address)
+
+  @m_toplevel.GET
+  def _getM_toplevel(self) -> Optional[QWaylandXdgToplevel]:
+    """
+    Reads Qt's data member 'QWaylandXdgToplevel *
+    QtWayland::XdgToplevelIntegration::m_toplevel'.
+    """
+    #  reads the data member QWaylandXdgToplevel *
+    #      QtWayland::XdgToplevelIntegration::m_toplevel
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland22XdgToplevelIntegration10m_toplevel',
+    )
+    from . import QWaylandXdgToplevel
+    return QWaylandXdgToplevel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -149,6 +207,59 @@ class XdgToplevelIntegration(QWaylandQuickShellIntegration):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QWaylandQuickShellSurfaceItem) -> None:
+    """
+    Writes Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::XdgToplevelIntegration::m_item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandQuickShellSurfaceItem
+    if not isinstance(value, (QWaylandQuickShellSurfaceItem, NoneType)):
+      raise TypeException(
+          'm_item', value, QWaylandQuickShellSurfaceItem, NoneType)
+    #  writes the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::XdgToplevelIntegration::m_item
+    self.uglySide.call(
+        'ritual_set_9QtWayland22XdgToplevelIntegration6m_item',
+        self._addressOf(value),
+    )
+
+  @m_xdgSurface.SET
+  def _setM_xdgSurface(self, value: QWaylandXdgSurface) -> None:
+    """
+    Writes Qt's data member 'QWaylandXdgSurface *
+    QtWayland::XdgToplevelIntegration::m_xdgSurface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandXdgSurface
+    if not isinstance(value, (QWaylandXdgSurface, NoneType)):
+      raise TypeException(
+          'm_xdgSurface', value, QWaylandXdgSurface, NoneType)
+    #  writes the data member QWaylandXdgSurface *
+    #      QtWayland::XdgToplevelIntegration::m_xdgSurface
+    self.uglySide.call(
+        'ritual_set_9QtWayland22XdgToplevelIntegration12m_xdgSurface',
+        self._addressOf(value),
+    )
+
+  @m_toplevel.SET
+  def _setM_toplevel(self, value: QWaylandXdgToplevel) -> None:
+    """
+    Writes Qt's data member 'QWaylandXdgToplevel *
+    QtWayland::XdgToplevelIntegration::m_toplevel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandXdgToplevel
+    if not isinstance(value, (QWaylandXdgToplevel, NoneType)):
+      raise TypeException('m_toplevel', value, QWaylandXdgToplevel, NoneType)
+    #  writes the data member QWaylandXdgToplevel *
+    #      QtWayland::XdgToplevelIntegration::m_toplevel
+    self.uglySide.call(
+        'ritual_set_9QtWayland22XdgToplevelIntegration10m_toplevel',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -184,3 +184,68 @@ void ritual_own_ZN18qdesigner_internal21SimplifyLayoutCommand4undoEv(
     qdesigner_internal::SimplifyLayoutCommand *self) {
   self->qdesigner_internal::SimplifyLayoutCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member const QRect
+//      qdesigner_internal::SimplifyLayoutCommand::m_area
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal21SimplifyLayoutCommand6m_area(
+    qdesigner_internal::SimplifyLayoutCommand *self) {
+  return new QRect(self->m_area);
+}
+
+//  reads the data member QWidget *
+//      qdesigner_internal::SimplifyLayoutCommand::m_layoutBase
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_18qdesigner_internal21SimplifyLayoutCommand12m_layoutBase(
+    qdesigner_internal::SimplifyLayoutCommand *self) {
+  return self->m_layoutBase;
+}
+
+//  writes the data member QWidget *
+//      qdesigner_internal::SimplifyLayoutCommand::m_layoutBase
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21SimplifyLayoutCommand12m_layoutBase(
+    qdesigner_internal::SimplifyLayoutCommand *self,
+    QWidget *value) {
+  self->m_layoutBase = value;
+}
+
+//  reads the data member LayoutHelper *
+//      qdesigner_internal::SimplifyLayoutCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutHelper *ritual_get_18qdesigner_internal21SimplifyLayoutCommand14m_layoutHelper(
+    qdesigner_internal::SimplifyLayoutCommand *self) {
+  return self->m_layoutHelper;
+}
+
+//  writes the data member LayoutHelper *
+//      qdesigner_internal::SimplifyLayoutCommand::m_layoutHelper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21SimplifyLayoutCommand14m_layoutHelper(
+    qdesigner_internal::SimplifyLayoutCommand *self,
+    qdesigner_internal::LayoutHelper *value) {
+  self->m_layoutHelper = value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::SimplifyLayoutCommand::m_layoutSimplified
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal21SimplifyLayoutCommand18m_layoutSimplified(
+    qdesigner_internal::SimplifyLayoutCommand *self) {
+  return self->m_layoutSimplified;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::SimplifyLayoutCommand::m_layoutSimplified
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21SimplifyLayoutCommand18m_layoutSimplified(
+    qdesigner_internal::SimplifyLayoutCommand *self,
+    bool value) {
+  self->m_layoutSimplified = value;
+}

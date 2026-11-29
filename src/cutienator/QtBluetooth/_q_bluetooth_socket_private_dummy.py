@@ -23,7 +23,7 @@ from . import QBluetoothServiceInfo, QBluetoothSocket
 from . import QBluetoothSocketBasePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Never
 
   from . import QBluetoothAddress, QBluetoothUuid
 else:
@@ -32,10 +32,6 @@ else:
   #  see 'WAIT'.
   QBluetoothAddress = WAIT['QBluetoothAddress']
   QBluetoothUuid = WAIT['QBluetoothUuid']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QBluetoothSocketPrivateDummy(QBluetoothSocketBasePrivate):
@@ -62,7 +58,8 @@ class QBluetoothSocketPrivateDummy(QBluetoothSocketBasePrivate):
   ------------------------------------------
 
   - Qt's 'qint64 QBluetoothSocketPrivateDummy::readData(char *data, qint64
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -548,9 +545,8 @@ class QBluetoothSocketPrivateDummy(QBluetoothSocketBasePrivate):
     #  void QBluetoothSocketPrivateDummy::close()
     self.uglySide.call('ritual_ZN28QBluetoothSocketPrivateDummy5closeEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QBluetoothSocketPrivateDummy::writeData(const char
     *data, qint64 maxSize)'.
@@ -561,15 +557,13 @@ class QBluetoothSocketPrivateDummy(QBluetoothSocketBasePrivate):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QBluetoothSocketPrivateDummy::writeData(const char *data,
     #      qint64 maxSize)
     return self.uglySide.call(
         'ritual_ZN28QBluetoothSocketPrivateDummy9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        data, len(data),
     )

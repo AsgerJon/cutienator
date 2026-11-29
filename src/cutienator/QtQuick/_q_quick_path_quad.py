@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QQuickPathQuad(QQuickCurve):
   'setRelativeControlY', 'hasRelativeControlY', 'addToPath',
   'controlXChanged', 'controlYChanged', 'relativeControlXChanged',
   'relativeControlYChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickPathQuad that Python can read
+  are attributes, 2 in all: '_controlX', '_controlY'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,35 @@ class QQuickPathQuad(QQuickCurve):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathQuad, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _controlX = Field()
+  _controlY = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_controlX.GET
+  def _getControlX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathQuad::_controlX'.
+    """
+    #  reads the data member qreal QQuickPathQuad::_controlX
+    return self.uglySide.call('ritual_get_14QQuickPathQuad9_controlX')
+
+  @_controlY.GET
+  def _getControlY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathQuad::_controlY'.
+    """
+    #  reads the data member qreal QQuickPathQuad::_controlY
+    return self.uglySide.call('ritual_get_14QQuickPathQuad9_controlY')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -224,6 +251,28 @@ class QQuickPathQuad(QQuickCurve):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_controlX.SET
+  def _setControlX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathQuad::_controlX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_controlX', value, int, float)
+    #  writes the data member qreal QQuickPathQuad::_controlX
+    self.uglySide.call('ritual_set_14QQuickPathQuad9_controlX', value)
+
+  @_controlY.SET
+  def _setControlY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathQuad::_controlY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_controlY', value, int, float)
+    #  writes the data member qreal QQuickPathQuad::_controlY
+    self.uglySide.call('ritual_set_14QQuickPathQuad9_controlY', value)
 
   @overload(float)
   def setControlX(self, x: float) -> None:

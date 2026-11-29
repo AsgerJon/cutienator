@@ -15,6 +15,68 @@
     "ritual_ZN26QPlaceSearchRequestPrivate3getER19QPlaceSearchRequest": [
       "address", "address"
     ],
-    "ritual_ZN26QPlaceSearchRequestPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QPlaceSearchRequestPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QPlaceSearchRequestPrivateC1Ev": ["address"],
+    "ritual_ZN26QPlaceSearchRequestPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QPlaceSearchRequestPrivate10searchTerm": [
+      "text", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate10searchTerm": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate10categories": [
+      "address", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate10categories": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate10searchArea": [
+      "address", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate10searchArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate16recommendationId": [
+      "text", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate16recommendationId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate15visibilityScope": [
+      "int", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate15visibilityScope": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate13relevanceHint": [
+      "int", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate13relevanceHint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate15routeSearchArea": [
+      "address", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate15routeSearchArea": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate5limit": ["int", "address"],
+    "ritual_set_26QPlaceSearchRequestPrivate5limit": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate13searchContext": [
+      "address", "address"
+    ],
+    "ritual_set_26QPlaceSearchRequestPrivate13searchContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate7related": ["bool", "address"],
+    "ritual_set_26QPlaceSearchRequestPrivate7related": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QPlaceSearchRequestPrivate4page": ["int", "address"],
+    "ritual_set_26QPlaceSearchRequestPrivate4page": [
+      "nothing", "address", "int"
+    ]
   }
 }

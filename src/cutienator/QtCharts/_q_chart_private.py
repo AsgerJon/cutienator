@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +54,10 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QChartPrivate that has a ritual and that Python can
   call so far, 9 names in all: 'defaultPen', 'defaultBrush', 'defaultFont',
   'init', 'zoomIn', 'zoomOut', 'zoomReset', 'isZoomed', 'scroll'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QChartPrivate that Python can read are attributes, 6 in all: 'q_ptr',
+  'm_legend', 'm_dataset', 'm_presenter', 'm_themeManager', 'm_type'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,6 +158,17 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QChartPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_legend = Field()
+  m_dataset = Field()
+  m_presenter = Field()
+  m_themeManager = Field()
+  m_type = Field()
 
   #  Virtual Variables
 
@@ -159,9 +176,155 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * QChartPrivate::q_ptr'.
+    """
+    #  reads the data member QChart * QChartPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_13QChartPrivate5q_ptr')
+    return QChart._cuteAt(address)
+
+  @m_legend.GET
+  def _getM_legend(self) -> Optional[QLegend]:
+    """
+    Reads Qt's data member 'QLegend * QChartPrivate::m_legend'.
+    """
+    #  reads the data member QLegend * QChartPrivate::m_legend
+    address = self.uglySide.call('ritual_get_13QChartPrivate8m_legend')
+    from . import QLegend
+    return QLegend._cuteAt(address)
+
+  @m_dataset.GET
+  def _getM_dataset(self) -> Optional[ChartDataSet]:
+    """
+    Reads Qt's data member 'ChartDataSet * QChartPrivate::m_dataset'.
+    """
+    #  reads the data member ChartDataSet * QChartPrivate::m_dataset
+    address = self.uglySide.call('ritual_get_13QChartPrivate9m_dataset')
+    from . import ChartDataSet
+    return ChartDataSet._cuteAt(address)
+
+  @m_presenter.GET
+  def _getM_presenter(self) -> Optional[ChartPresenter]:
+    """
+    Reads Qt's data member 'ChartPresenter * QChartPrivate::m_presenter'.
+    """
+    #  reads the data member ChartPresenter * QChartPrivate::m_presenter
+    address = self.uglySide.call('ritual_get_13QChartPrivate11m_presenter')
+    from . import ChartPresenter
+    return ChartPresenter._cuteAt(address)
+
+  @m_themeManager.GET
+  def _getM_themeManager(self) -> Optional[ChartThemeManager]:
+    """
+    Reads Qt's data member 'ChartThemeManager *
+    QChartPrivate::m_themeManager'.
+    """
+    #  reads the data member ChartThemeManager *
+    #      QChartPrivate::m_themeManager
+    address = self.uglySide.call(
+        'ritual_get_13QChartPrivate14m_themeManager',
+    )
+    from . import ChartThemeManager
+    return ChartThemeManager._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> QChart.ChartType:
+    """
+    Reads Qt's data member 'QChart::ChartType QChartPrivate::m_type'.
+    """
+    #  reads the data member QChart::ChartType QChartPrivate::m_type
+    return QChart.ChartType(self.uglySide.call(
+        'ritual_get_13QChartPrivate6m_type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * QChartPrivate::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('q_ptr', value, QChart, NoneType)
+    #  writes the data member QChart * QChartPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_13QChartPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_legend.SET
+  def _setM_legend(self, value: QLegend) -> None:
+    """
+    Writes Qt's data member 'QLegend * QChartPrivate::m_legend'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QLegend
+    if not isinstance(value, (QLegend, NoneType)):
+      raise TypeException('m_legend', value, QLegend, NoneType)
+    #  writes the data member QLegend * QChartPrivate::m_legend
+    self.uglySide.call(
+        'ritual_set_13QChartPrivate8m_legend', self._addressOf(value),
+    )
+
+  @m_dataset.SET
+  def _setM_dataset(self, value: ChartDataSet) -> None:
+    """
+    Writes Qt's data member 'ChartDataSet * QChartPrivate::m_dataset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartDataSet
+    if not isinstance(value, (ChartDataSet, NoneType)):
+      raise TypeException('m_dataset', value, ChartDataSet, NoneType)
+    #  writes the data member ChartDataSet * QChartPrivate::m_dataset
+    self.uglySide.call(
+        'ritual_set_13QChartPrivate9m_dataset', self._addressOf(value),
+    )
+
+  @m_presenter.SET
+  def _setM_presenter(self, value: ChartPresenter) -> None:
+    """
+    Writes Qt's data member 'ChartPresenter * QChartPrivate::m_presenter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartPresenter
+    if not isinstance(value, (ChartPresenter, NoneType)):
+      raise TypeException('m_presenter', value, ChartPresenter, NoneType)
+    #  writes the data member ChartPresenter * QChartPrivate::m_presenter
+    self.uglySide.call(
+        'ritual_set_13QChartPrivate11m_presenter', self._addressOf(value),
+    )
+
+  @m_themeManager.SET
+  def _setM_themeManager(self, value: ChartThemeManager) -> None:
+    """
+    Writes Qt's data member 'ChartThemeManager *
+    QChartPrivate::m_themeManager'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ChartThemeManager
+    if not isinstance(value, (ChartThemeManager, NoneType)):
+      raise TypeException(
+          'm_themeManager', value, ChartThemeManager, NoneType)
+    #  writes the data member ChartThemeManager *
+    #      QChartPrivate::m_themeManager
+    self.uglySide.call(
+        'ritual_set_13QChartPrivate14m_themeManager', self._addressOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: QChart.ChartType) -> None:
+    """
+    Writes Qt's data member 'QChart::ChartType QChartPrivate::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QChart.ChartType):
+      raise TypeException('m_type', value, QChart.ChartType)
+    #  writes the data member QChart::ChartType QChartPrivate::m_type
+    self.uglySide.call('ritual_set_13QChartPrivate6m_type', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +333,17 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QChartPrivate:
+    """
+    Gives a new QChartPrivate made by Qt's copy constructor: a C++
+    QChartPrivate of its own, which Python owns, holding what this one holds.
+    """
+    return QChartPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QChartPrivate:
+    """As '__copy__': C++ copies a QChartPrivate whole."""
+    return QChartPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,6 +372,26 @@ class QChartPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QChartPrivate, lambda: Rituals.call(
         'ritual_ZN13QChartPrivateC1EP6QChartNS0_9ChartTypeE',
         self._addressOf(q), type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QChartPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QChartPrivate::QChartPrivate(const
+    QChartPrivate &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qchartprivate.html#QChartPrivate
+
+    Parameters
+    ----------
+
+    other : QChartPrivate
+      Passed on as a value: Qt reads the C++ QChartPrivate, which stays
+      Python's own.
+    """
+    #  QChartPrivate::QChartPrivate(const QChartPrivate &other)
+    self._noteCreation(QChartPrivate, lambda: Rituals.call(
+        'ritual_ZN13QChartPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

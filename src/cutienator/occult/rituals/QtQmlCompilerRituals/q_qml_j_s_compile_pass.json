@@ -841,6 +841,28 @@
     ],
     "ritual_own_ZN17QQmlJSCompilePass18generate_YieldStarEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass17m_jsUnitGenerator": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlJSCompilePass17m_jsUnitGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass14m_typeResolver": ["address", "address"],
+    "ritual_set_17QQmlJSCompilePass14m_typeResolver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass6m_pool": ["address", "address"],
+    "ritual_set_17QQmlJSCompilePass6m_pool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass8m_logger": ["address", "address"],
+    "ritual_set_17QQmlJSCompilePass8m_logger": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSCompilePass10m_function": ["address", "address"],
+    "ritual_set_17QQmlJSCompilePass10m_function": [
+      "nothing", "address", "address"
     ]
   }
 }

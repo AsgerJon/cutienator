@@ -32,6 +32,14 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST11CaseClauses18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST11CaseClauses6clause": ["address", "address"],
+    "ritual_set_6QQmlJS3AST11CaseClauses6clause": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST11CaseClauses4next": ["address", "address"],
+    "ritual_set_6QQmlJS3AST11CaseClauses4next": [
+      "nothing", "address", "address"
     ]
   }
 }

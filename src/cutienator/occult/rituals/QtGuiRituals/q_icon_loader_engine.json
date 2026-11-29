@@ -46,6 +46,11 @@
     "ritual_own_ZN17QIconLoaderEngine12scaledPixmapERK5QSizeN5QIcon4ModeENS3_5StateEd": [
       "address", "address", "address", "int", "int", "double"
     ],
-    "ritual_own_ZNK17QIconLoaderEngine3keyEv": ["text", "address"]
+    "ritual_own_ZNK17QIconLoaderEngine3keyEv": ["text", "address"],
+    "ritual_get_17QIconLoaderEngine10m_iconName": ["text", "address"],
+    "ritual_set_17QIconLoaderEngine10m_iconName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QIconLoaderEngine6m_info": ["address", "address"]
   }
 }

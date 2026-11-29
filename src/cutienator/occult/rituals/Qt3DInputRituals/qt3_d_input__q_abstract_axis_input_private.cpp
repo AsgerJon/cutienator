@@ -68,3 +68,24 @@ bool ritual_take_Qt3DInput_QAbstractAxisInputPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QAbstractAxisInputPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractPhysicalDevice *
+//      Qt3DInput::QAbstractAxisInputPrivate::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractPhysicalDevice *ritual_get_9Qt3DInput25QAbstractAxisInputPrivate14m_sourceDevice(
+    Qt3DInput::QAbstractAxisInputPrivate *self) {
+  return self->m_sourceDevice;
+}
+
+//  writes the data member QAbstractPhysicalDevice *
+//      Qt3DInput::QAbstractAxisInputPrivate::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput25QAbstractAxisInputPrivate14m_sourceDevice(
+    Qt3DInput::QAbstractAxisInputPrivate *self,
+    Qt3DInput::QAbstractPhysicalDevice *value) {
+  self->m_sourceDevice = value;
+}

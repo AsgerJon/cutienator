@@ -5,6 +5,12 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN24QQmlTypeLoaderSharedDataC1Ev": ["address"]
+    "ritual_ZN24QQmlTypeLoaderSharedDataC1Ev": ["address"],
+    "ritual_get_24QQmlTypeLoaderSharedData22typeCacheTrimThreshold": [
+      "int", "address"
+    ],
+    "ritual_set_24QQmlTypeLoaderSharedData22typeCacheTrimThreshold": [
+      "nothing", "address", "int"
+    ]
   }
 }

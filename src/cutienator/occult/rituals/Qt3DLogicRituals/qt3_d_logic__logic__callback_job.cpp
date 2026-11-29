@@ -170,3 +170,24 @@ void ritual_own_ZN9Qt3DLogic5Logic11CallbackJob9postFrameEPN8Qt3DCore13QAspectEn
     Qt3DCore::QAspectEngine *aspectEngine) {
   self->Qt3DLogic::Logic::CallbackJob::postFrame(aspectEngine);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Manager *
+//      Qt3DLogic::Logic::CallbackJob::m_logicManager
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::Logic::Manager *ritual_get_9Qt3DLogic5Logic11CallbackJob14m_logicManager(
+    Qt3DLogic::Logic::CallbackJob *self) {
+  return self->m_logicManager;
+}
+
+//  writes the data member Manager *
+//      Qt3DLogic::Logic::CallbackJob::m_logicManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DLogic5Logic11CallbackJob14m_logicManager(
+    Qt3DLogic::Logic::CallbackJob *self,
+    Qt3DLogic::Logic::Manager *value) {
+  self->m_logicManager = value;
+}

@@ -196,3 +196,86 @@ bool ritual_own_ZN23QQuickAttractorAffector14affectParticleEP18QQuickParticleDat
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickAttractorAffector::m_strength
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QQuickAttractorAffector10m_strength(
+    QQuickAttractorAffector *self) {
+  return self->m_strength;
+}
+
+//  writes the data member qreal QQuickAttractorAffector::m_strength
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickAttractorAffector10m_strength(
+    QQuickAttractorAffector *self,
+    qreal value) {
+  self->m_strength = value;
+}
+
+//  reads the data member qreal QQuickAttractorAffector::m_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QQuickAttractorAffector3m_x(
+    QQuickAttractorAffector *self) {
+  return self->m_x;
+}
+
+//  writes the data member qreal QQuickAttractorAffector::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickAttractorAffector3m_x(
+    QQuickAttractorAffector *self,
+    qreal value) {
+  self->m_x = value;
+}
+
+//  reads the data member qreal QQuickAttractorAffector::m_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QQuickAttractorAffector3m_y(
+    QQuickAttractorAffector *self) {
+  return self->m_y;
+}
+
+//  writes the data member qreal QQuickAttractorAffector::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickAttractorAffector3m_y(
+    QQuickAttractorAffector *self,
+    qreal value) {
+  self->m_y = value;
+}
+
+//  reads the data member AffectableParameters
+//      QQuickAttractorAffector::m_physics
+extern "C" Q_DECL_EXPORT
+QQuickAttractorAffector::AffectableParameters ritual_get_23QQuickAttractorAffector9m_physics(
+    QQuickAttractorAffector *self) {
+  return self->m_physics;
+}
+
+//  writes the data member AffectableParameters
+//      QQuickAttractorAffector::m_physics
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickAttractorAffector9m_physics(
+    QQuickAttractorAffector *self,
+    QQuickAttractorAffector::AffectableParameters value) {
+  self->m_physics = value;
+}
+
+//  reads the data member Proportion
+//      QQuickAttractorAffector::m_proportionalToDistance
+extern "C" Q_DECL_EXPORT
+QQuickAttractorAffector::Proportion ritual_get_23QQuickAttractorAffector24m_proportionalToDistance(
+    QQuickAttractorAffector *self) {
+  return self->m_proportionalToDistance;
+}
+
+//  writes the data member Proportion
+//      QQuickAttractorAffector::m_proportionalToDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickAttractorAffector24m_proportionalToDistance(
+    QQuickAttractorAffector *self,
+    QQuickAttractorAffector::Proportion value) {
+  self->m_proportionalToDistance = value;
+}

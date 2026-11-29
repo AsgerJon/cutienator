@@ -14,11 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,7 +54,9 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's MouseEventResponse yet. It can be made from Python, in
-  2 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's MouseEventResponse that
+  Python can read are attributes, 3 in all: 'type', 'point', 'series'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +117,14 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's MouseEventResponse, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
+  point = Field()
+  series = Field()
 
   #  Virtual Variables
 
@@ -118,9 +132,83 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> MouseEventType:
+    """
+    Reads Qt's data member 'MouseEventResponse::MouseEventType
+    MouseEventResponse::type'.
+    """
+    #  reads the data member MouseEventType MouseEventResponse::type
+    return MouseEventResponse.MouseEventType(self.uglySide.call(
+        'ritual_get_18MouseEventResponse4type',
+    ))
+
+  @point.GET
+  def _getPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint MouseEventResponse::point' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this MouseEventResponse. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint MouseEventResponse::point
+    address = self.uglySide.call('ritual_get_18MouseEventResponse5point')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @series.GET
+  def _getSeries(self) -> Optional[QXYSeries]:
+    """
+    Reads Qt's data member 'const QXYSeries * MouseEventResponse::series'.
+    """
+    #  reads the data member const QXYSeries * MouseEventResponse::series
+    address = self.uglySide.call('ritual_get_18MouseEventResponse6series')
+    from ..QtCharts import QXYSeries
+    return QXYSeries._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: MouseEventType) -> None:
+    """
+    Writes Qt's data member 'MouseEventResponse::MouseEventType
+    MouseEventResponse::type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, MouseEventResponse.MouseEventType):
+      raise TypeException('type', value, MouseEventResponse.MouseEventType)
+    #  writes the data member MouseEventType MouseEventResponse::type
+    self.uglySide.call('ritual_set_18MouseEventResponse4type', value.value)
+
+  @point.SET
+  def _setPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint MouseEventResponse::point'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('point', value, QPoint)
+    #  writes the data member QPoint MouseEventResponse::point
+    self.uglySide.call(
+        'ritual_set_18MouseEventResponse5point', self._valueOf(value),
+    )
+
+  @series.SET
+  def _setSeries(self, value: QXYSeries) -> None:
+    """
+    Writes Qt's data member 'const QXYSeries * MouseEventResponse::series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCharts import QXYSeries
+    if not isinstance(value, (QXYSeries, NoneType)):
+      raise TypeException('series', value, QXYSeries, NoneType)
+    #  writes the data member const QXYSeries * MouseEventResponse::series
+    self.uglySide.call(
+        'ritual_set_18MouseEventResponse6series', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +217,18 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> MouseEventResponse:
+    """
+    Gives a new MouseEventResponse made by Qt's copy constructor: a C++
+    MouseEventResponse of its own, which Python owns, holding what this one
+    holds.
+    """
+    return MouseEventResponse(self)
+
+  def __deepcopy__(self, memo: dict) -> MouseEventResponse:
+    """As '__copy__': C++ copies a MouseEventResponse whole."""
+    return MouseEventResponse(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +287,29 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
         t.value, self._valueOf(p), self._addressOf(s),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: MouseEventResponse) -> None:
+    """
+    Notes what was given, for Qt's
+    'MouseEventResponse::MouseEventResponse(const MouseEventResponse
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/mouseeventresponse.html#MouseEventResponse
+
+    Parameters
+    ----------
+
+    other : MouseEventResponse
+      Passed on as a value: Qt reads the C++ MouseEventResponse, which stays
+      Python's own.
+    """
+    #  MouseEventResponse::MouseEventResponse(const MouseEventResponse
+    #      &other)
+    self._noteCreation(MouseEventResponse, lambda: Rituals.call(
+        'ritual_ZN18MouseEventResponseC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,3 +329,16 @@ class MouseEventResponse(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<MouseEventResponse>': the list of MouseEventResponse, which
+#  'QList[MouseEventResponse]' gives. It is made here, so that there is one
+#  as soon as there can be a MouseEventResponse.
+QList.createKind(
+    MouseEventResponse, 'value',
+    make='ritual_list_make_MouseEventResponse',
+    add='ritual_list_add_MouseEventResponse',
+    size='ritual_list_size_MouseEventResponse',
+    at='ritual_list_at_MouseEventResponse',
+    drop='ritual_list_drop_MouseEventResponse',
+)

@@ -18,6 +18,22 @@
     ],
     "ritual_drop_QDrWavAudioDecoder__QDrWavAudioDecoder_QDrWavDecodeResult": [
       "nothing", "address"
+    ],
+    "ritual_get_18QDrWavAudioDecoder8m_source": ["address", "address"],
+    "ritual_set_18QDrWavAudioDecoder8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDrWavAudioDecoder14m_sourceDevice": ["address", "address"],
+    "ritual_set_18QDrWavAudioDecoder14m_sourceDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDrWavAudioDecoder13m_audioFormat": ["address", "address"],
+    "ritual_set_18QDrWavAudioDecoder13m_audioFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QDrWavAudioDecoder8m_buffer": ["address", "address"],
+    "ritual_set_18QDrWavAudioDecoder8m_buffer": [
+      "nothing", "address", "address"
     ]
   }
 }

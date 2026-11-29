@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -34,7 +37,9 @@ class QStyleOptionTabV4(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionTabV4 yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionTabV4 that Python can read are attributes, 1 in all:
+  'tabIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,12 @@ class QStyleOptionTabV4(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionTabV4, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tabIndex = Field()
 
   #  Virtual Variables
 
@@ -97,9 +108,28 @@ class QStyleOptionTabV4(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tabIndex.GET
+  def _getTabIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQC2::QStyleOptionTabV4::tabIndex'.
+    """
+    #  reads the data member int QQC2::QStyleOptionTabV4::tabIndex
+    return self.uglySide.call('ritual_get_4QQC217QStyleOptionTabV48tabIndex')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tabIndex.SET
+  def _setTabIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQC2::QStyleOptionTabV4::tabIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tabIndex', value, int)
+    #  writes the data member int QQC2::QStyleOptionTabV4::tabIndex
+    self.uglySide.call('ritual_set_4QQC217QStyleOptionTabV48tabIndex', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +138,18 @@ class QStyleOptionTabV4(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionTabV4:
+    """
+    Gives a new QQC2::QStyleOptionTabV4 made by Qt's copy constructor: a C++
+    QQC2::QStyleOptionTabV4 of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionTabV4(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionTabV4:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionTabV4 whole."""
+    return QStyleOptionTabV4(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +168,29 @@ class QStyleOptionTabV4(CuteMixin, metaclass=MetaCute):
     #  QQC2::QStyleOptionTabV4::QStyleOptionTabV4()
     self._noteCreation(QStyleOptionTabV4, lambda: Rituals.call(
         'ritual_ZN4QQC217QStyleOptionTabV4C1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStyleOptionTabV4) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQC2::QStyleOptionTabV4::QStyleOptionTabV4(const QQC2::QStyleOptionTabV4
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqc2-qstyleoptiontabv4.html#QStyleOptionTabV4
+
+    Parameters
+    ----------
+
+    other : QStyleOptionTabV4
+      Passed on as a value: Qt reads the C++ QQC2::QStyleOptionTabV4, which
+      stays Python's own.
+    """
+    #  QQC2::QStyleOptionTabV4::QStyleOptionTabV4(const
+    #      QQC2::QStyleOptionTabV4 &other)
+    self._noteCreation(QStyleOptionTabV4, lambda: Rituals.call(
+        'ritual_ZN4QQC217QStyleOptionTabV4C1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

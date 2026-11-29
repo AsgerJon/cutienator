@@ -35,6 +35,43 @@
     ],
     "ritual_ZNK13QSvgFillStyle12paintStyleIdEv": ["text", "address"],
     "ritual_take_QSvgFillStyle": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK13QSvgFillStyle4typeEv": ["unsigned char", "address"]
+    "ritual_own_ZNK13QSvgFillStyle4typeEv": ["unsigned char", "address"],
+    "ritual_ZN13QSvgFillStyleC1ERKS_": ["address", "address"],
+    "ritual_get_13QSvgFillStyle6m_fill": ["address", "address"],
+    "ritual_set_13QSvgFillStyle6m_fill": ["nothing", "address", "address"],
+    "ritual_get_13QSvgFillStyle9m_oldFill": ["address", "address"],
+    "ritual_set_13QSvgFillStyle9m_oldFill": ["nothing", "address", "address"],
+    "ritual_get_13QSvgFillStyle10m_fillRule": ["int", "address"],
+    "ritual_set_13QSvgFillStyle10m_fillRule": ["nothing", "address", "int"],
+    "ritual_get_13QSvgFillStyle13m_oldFillRule": ["int", "address"],
+    "ritual_set_13QSvgFillStyle13m_oldFillRule": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QSvgFillStyle13m_fillOpacity": ["double", "address"],
+    "ritual_set_13QSvgFillStyle13m_fillOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13QSvgFillStyle16m_oldFillOpacity": ["double", "address"],
+    "ritual_set_13QSvgFillStyle16m_oldFillOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13QSvgFillStyle14m_paintStyleId": ["text", "address"],
+    "ritual_set_13QSvgFillStyle14m_paintStyleId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QSvgFillStyle13m_fillRuleSet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFillStyle13m_fillRuleSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFillStyle16m_fillOpacitySet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QSvgFillStyle16m_fillOpacitySet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QSvgFillStyle9m_fillSet": ["unsigned int", "address"],
+    "ritual_set_13QSvgFillStyle9m_fillSet": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

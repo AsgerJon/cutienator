@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,8 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DocumentModel::StateContainer that has a ritual and
   that Python can call so far, 4 names in all: 'add', 'asAbstractState',
   'asState', 'asScxml'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DocumentModel::StateContainer that Python can read
+  are attributes, 1 in all: 'parent'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,6 +116,12 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::StateContainer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  parent = Field()
 
   #  Virtual Variables
 
@@ -119,9 +129,38 @@ class StateContainer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parent.GET
+  def _getParent(self) -> Optional[StateContainer]:
+    """
+    Reads Qt's data member 'DocumentModel::StateContainer *
+    DocumentModel::StateContainer::parent'.
+    """
+    #  reads the data member StateContainer *
+    #      DocumentModel::StateContainer::parent
+    address = self.uglySide.call(
+        'ritual_get_13DocumentModel14StateContainer6parent',
+    )
+    return StateContainer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parent.SET
+  def _setParent(self, value: StateContainer) -> None:
+    """
+    Writes Qt's data member 'DocumentModel::StateContainer *
+    DocumentModel::StateContainer::parent'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (StateContainer, NoneType)):
+      raise TypeException('parent', value, StateContainer, NoneType)
+    #  writes the data member StateContainer *
+    #      DocumentModel::StateContainer::parent
+    self.uglySide.call(
+        'ritual_set_13DocumentModel14StateContainer6parent',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

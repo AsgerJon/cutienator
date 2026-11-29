@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,13 +41,22 @@ class QVkTexture(QRhiTexture):
   Every function of Qt's QVkTexture that has a ritual and that Python can
   call so far, 5 names in all: 'destroy', 'create', 'createFrom',
   'nativeTexture', 'setNativeLayout'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QVkTexture that Python can read are attributes, 5 in all: 'owns',
+  'usageState', 'mipLevelCount', 'lastActiveFrameSlot', 'generation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QVkTexture::~QVkTexture()': the destructor: Python never removes a
     C++ QVkTexture.
+  - Qt's 'reads the data member VkImage QVkTexture::image': gives 'VkImage',
+    which has no cute class yet.
+  - Qt's 'reads the data member VkImageView QVkTexture::imageView': gives
+    'VkImageView', which has no cute class yet.
+  - Qt's 'reads the data member QVkAlloc QVkTexture::imageAlloc': gives
+    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -81,8 +94,10 @@ class QVkTexture(QRhiTexture):
     What exists
     -----------
 
-    No function of Qt's QVkTexture::UsageState yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QVkTexture::UsageState yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVkTexture::UsageState that Python can read are attributes, 2 in all:
+    'access', 'stage'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -127,6 +142,13 @@ class QVkTexture(QRhiTexture):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVkTexture::UsageState, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    access = Field()
+    stage = Field()
 
     #  Virtual Variables
 
@@ -134,9 +156,51 @@ class QVkTexture(QRhiTexture):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @access.GET
+    def _getAccess(self) -> int:
+      """
+      Reads Qt's data member 'VkAccessFlags QVkTexture::UsageState::access'.
+      """
+      #  reads the data member VkAccessFlags QVkTexture::UsageState::access
+      return self.uglySide.call('ritual_get_10QVkTexture10UsageState6access')
+
+    @stage.GET
+    def _getStage(self) -> int:
+      """
+      Reads Qt's data member 'VkPipelineStageFlags
+      QVkTexture::UsageState::stage'.
+      """
+      #  reads the data member VkPipelineStageFlags
+      #      QVkTexture::UsageState::stage
+      return self.uglySide.call('ritual_get_10QVkTexture10UsageState5stage')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @access.SET
+    def _setAccess(self, value: int) -> None:
+      """
+      Writes Qt's data member 'VkAccessFlags QVkTexture::UsageState::access'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('access', value, int)
+      #  writes the data member VkAccessFlags QVkTexture::UsageState::access
+      self.uglySide.call('ritual_set_10QVkTexture10UsageState6access', value)
+
+    @stage.SET
+    def _setStage(self, value: int) -> None:
+      """
+      Writes Qt's data member 'VkPipelineStageFlags
+      QVkTexture::UsageState::stage'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stage', value, int)
+      #  writes the data member VkPipelineStageFlags
+      #      QVkTexture::UsageState::stage
+      self.uglySide.call('ritual_set_10QVkTexture10UsageState5stage', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,9 +210,58 @@ class QVkTexture(QRhiTexture):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UsageState:
+      """
+      Gives a new QVkTexture::UsageState made by Qt's copy constructor: a C++
+      QVkTexture::UsageState of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QVkTexture.UsageState(self)
+
+    def __deepcopy__(self, memo: dict) -> UsageState:
+      """As '__copy__': C++ copies a QVkTexture::UsageState whole."""
+      return QVkTexture.UsageState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QVkTexture::UsageState::UsageState()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvktexture-usagestate.html#UsageState
+      """
+      #  QVkTexture::UsageState::UsageState()
+      self._noteCreation(QVkTexture.UsageState, lambda: Rituals.call(
+          'ritual_ZN10QVkTexture10UsageStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVkTexture.UsageState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkTexture::UsageState::UsageState(const QVkTexture::UsageState
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvktexture-usagestate.html#UsageState
+
+      Parameters
+      ----------
+
+      other : QVkTexture.UsageState
+        Passed on as a value: Qt reads the C++ QVkTexture::UsageState, which
+        stays Python's own.
+      """
+      #  QVkTexture::UsageState::UsageState(const QVkTexture::UsageState
+      #      &other)
+      self._noteCreation(QVkTexture.UsageState, lambda: Rituals.call(
+          'ritual_ZN10QVkTexture10UsageStateC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,6 +305,16 @@ class QVkTexture(QRhiTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkTexture, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  owns = Field()
+  usageState = Field()
+  mipLevelCount = Field()
+  lastActiveFrameSlot = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -199,9 +322,110 @@ class QVkTexture(QRhiTexture):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @owns.GET
+  def _getOwns(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVkTexture::owns'.
+    """
+    #  reads the data member bool QVkTexture::owns
+    return self.uglySide.call('ritual_get_10QVkTexture4owns')
+
+  @usageState.GET
+  def _getUsageState(self) -> UsageState:
+    """
+    Reads Qt's data member 'QVkTexture::UsageState QVkTexture::usageState' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVkTexture. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member UsageState QVkTexture::usageState
+    address = self.uglySide.call('ritual_get_10QVkTexture10usageState')
+    return QVkTexture.UsageState._cuteInside(address, self)
+
+  @mipLevelCount.GET
+  def _getMipLevelCount(self) -> int:
+    """
+    Reads Qt's data member 'uint QVkTexture::mipLevelCount'.
+    """
+    #  reads the data member uint QVkTexture::mipLevelCount
+    return self.uglySide.call('ritual_get_10QVkTexture13mipLevelCount')
+
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QVkTexture::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QVkTexture::lastActiveFrameSlot
+    return self.uglySide.call('ritual_get_10QVkTexture19lastActiveFrameSlot')
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QVkTexture::generation'.
+    """
+    #  reads the data member uint QVkTexture::generation
+    return self.uglySide.call('ritual_get_10QVkTexture10generation')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @owns.SET
+  def _setOwns(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVkTexture::owns'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('owns', value, bool)
+    #  writes the data member bool QVkTexture::owns
+    self.uglySide.call('ritual_set_10QVkTexture4owns', value)
+
+  @usageState.SET
+  def _setUsageState(self, value: UsageState) -> None:
+    """
+    Writes Qt's data member 'QVkTexture::UsageState QVkTexture::usageState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QVkTexture.UsageState):
+      raise TypeException('usageState', value, QVkTexture.UsageState)
+    #  writes the data member UsageState QVkTexture::usageState
+    self.uglySide.call(
+        'ritual_set_10QVkTexture10usageState', self._valueOf(value),
+    )
+
+  @mipLevelCount.SET
+  def _setMipLevelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QVkTexture::mipLevelCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mipLevelCount', value, int)
+    #  writes the data member uint QVkTexture::mipLevelCount
+    self.uglySide.call('ritual_set_10QVkTexture13mipLevelCount', value)
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkTexture::lastActiveFrameSlot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QVkTexture::lastActiveFrameSlot
+    self.uglySide.call('ritual_set_10QVkTexture19lastActiveFrameSlot', value)
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QVkTexture::generation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QVkTexture::generation
+    self.uglySide.call('ritual_set_10QVkTexture10generation', value)
 
   @overload(int)
   def setNativeLayout(self, layout: int) -> None:

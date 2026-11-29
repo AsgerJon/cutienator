@@ -36,6 +36,34 @@
     ],
     "ritual_own_ZN28QQuickColorDialogImplPrivate11handleClickEP20QQuickAbstractButton": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickColorDialogImplPrivate6m_hsva": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickColorDialogImplPrivate6m_hsva": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickColorDialogImplPrivate25m_eyeDropperPreviousColor": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickColorDialogImplPrivate25m_eyeDropperPreviousColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickColorDialogImplPrivate16m_eyeDropperMode": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickColorDialogImplPrivate16m_eyeDropperMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickColorDialogImplPrivate11m_showAlpha": [
+      "bool", "address"
+    ],
+    "ritual_set_28QQuickColorDialogImplPrivate11m_showAlpha": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QQuickColorDialogImplPrivate5m_hsl": ["bool", "address"],
+    "ritual_set_28QQuickColorDialogImplPrivate5m_hsl": [
+      "nothing", "address", "bool"
     ]
   }
 }

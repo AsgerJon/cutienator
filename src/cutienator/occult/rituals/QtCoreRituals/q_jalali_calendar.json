@@ -43,6 +43,7 @@
     ],
     "ritual_own_ZNK15QJalaliCalendar15localeMonthDataEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN15QJalaliCalendarC1Ev": ["address"]
   }
 }

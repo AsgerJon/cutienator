@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,11 @@ class QQuick3DLightmapBaker(QObject):
   Every function of Qt's QQuick3DLightmapBaker that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr', 'bake',
   'denoise', 'onLmCancelButtonClicked', 'onLmWindowClosing', 'updateView'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DLightmapBaker that Python can read are attributes, 7 in all:
+  'm_bakingRequested', 'm_denoisingRequested', 'm_currentlyBaking',
+  'm_bakingControl', 'm_view', 'm_lmWindow', 'm_windowCancelRequested'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,8 +134,10 @@ class QQuick3DLightmapBaker(QObject):
 
     Every function of Qt's QQuick3DLightmapBaker::BakingControl that has a
     ritual and that Python can call so far, 3 names in all: 'reset',
-    'requestCancel', 'isCancelled'. None can be made from Python: one comes
-    out of a function of another class that gives one back.
+    'requestCancel', 'isCancelled'. It can be made from Python, in 2 ways;
+    see '__init__'. The data members of Qt's
+    QQuick3DLightmapBaker::BakingControl that Python can read are attributes,
+    1 in all: 'cancelFlag'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -175,12 +184,31 @@ class QQuick3DLightmapBaker(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DLightmapBaker::BakingControl, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    cancelFlag = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @cancelFlag.GET
+    def _getCancelFlag(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DLightmapBaker::BakingControl::cancelFlag'.
+      """
+      #  reads the data member bool
+      #      QQuick3DLightmapBaker::BakingControl::cancelFlag
+      return self.uglySide.call(
+          'ritual_get_21QQuick3DLightmapBaker13BakingControl10cancelFlag',
+      )
 
     def isCancelled(self) -> bool:
       """
@@ -199,6 +227,22 @@ class QQuick3DLightmapBaker(QObject):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @cancelFlag.SET
+    def _setCancelFlag(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DLightmapBaker::BakingControl::cancelFlag'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('cancelFlag', value, bool)
+      #  writes the data member bool
+      #      QQuick3DLightmapBaker::BakingControl::cancelFlag
+      self.uglySide.call(
+          'ritual_set_21QQuick3DLightmapBaker13BakingControl10cancelFlag',
+          value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,9 +251,63 @@ class QQuick3DLightmapBaker(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BakingControl:
+      """
+      Gives a new QQuick3DLightmapBaker::BakingControl made by Qt's copy
+      constructor: a C++ QQuick3DLightmapBaker::BakingControl of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DLightmapBaker.BakingControl(self)
+
+    def __deepcopy__(self, memo: dict) -> BakingControl:
+      """As '__copy__': C++ copies a QQuick3DLightmapBaker::BakingControl whole."""
+      return QQuick3DLightmapBaker.BakingControl(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DLightmapBaker::BakingControl::BakingControl()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dlightmapbaker-bakingcontrol.html
+      """
+      #  QQuick3DLightmapBaker::BakingControl::BakingControl()
+      self._noteCreation(
+          QQuick3DLightmapBaker.BakingControl, lambda: Rituals.call(
+              'ritual_ZN21QQuick3DLightmapBaker13BakingControlC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DLightmapBaker.BakingControl) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DLightmapBaker::BakingControl::BakingControl(const
+      QQuick3DLightmapBaker::BakingControl &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dlightmapbaker-bakingcontrol.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DLightmapBaker.BakingControl
+        Passed on as a value: Qt reads the C++
+        QQuick3DLightmapBaker::BakingControl, which stays Python's own.
+      """
+      #  QQuick3DLightmapBaker::BakingControl::BakingControl(const
+      #      QQuick3DLightmapBaker::BakingControl &other)
+      self._noteCreation(
+          QQuick3DLightmapBaker.BakingControl, lambda: Rituals.call(
+              'ritual_ZN21QQuick3DLightmapBaker13BakingControlC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,12 +419,103 @@ class QQuick3DLightmapBaker(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DLightmapBaker, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_bakingRequested = Field()
+  m_denoisingRequested = Field()
+  m_currentlyBaking = Field()
+  m_bakingControl = Field()
+  m_view = Field()
+  m_lmWindow = Field()
+  m_windowCancelRequested = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bakingRequested.GET
+  def _getM_bakingRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLightmapBaker::m_bakingRequested'.
+    """
+    #  reads the data member bool QQuick3DLightmapBaker::m_bakingRequested
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DLightmapBaker17m_bakingRequested',
+    )
+
+  @m_denoisingRequested.GET
+  def _getM_denoisingRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DLightmapBaker::m_denoisingRequested'.
+    """
+    #  reads the data member bool QQuick3DLightmapBaker::m_denoisingRequested
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DLightmapBaker20m_denoisingRequested',
+    )
+
+  @m_currentlyBaking.GET
+  def _getM_currentlyBaking(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLightmapBaker::m_currentlyBaking'.
+    """
+    #  reads the data member bool QQuick3DLightmapBaker::m_currentlyBaking
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DLightmapBaker17m_currentlyBaking',
+    )
+
+  @m_bakingControl.GET
+  def _getM_bakingControl(self) -> Optional[BakingControl]:
+    """
+    Reads Qt's data member 'QQuick3DLightmapBaker::BakingControl *
+    QQuick3DLightmapBaker::m_bakingControl'.
+    """
+    #  reads the data member BakingControl *
+    #      QQuick3DLightmapBaker::m_bakingControl
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DLightmapBaker15m_bakingControl',
+    )
+    return QQuick3DLightmapBaker.BakingControl._cuteAt(address)
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QQuick3DViewport]:
+    """
+    Reads Qt's data member 'QQuick3DViewport *
+    QQuick3DLightmapBaker::m_view'.
+    """
+    #  reads the data member QQuick3DViewport * QQuick3DLightmapBaker::m_view
+    address = self.uglySide.call('ritual_get_21QQuick3DLightmapBaker6m_view')
+    from . import QQuick3DViewport
+    return QQuick3DViewport._cuteAt(address)
+
+  @m_lmWindow.GET
+  def _getM_lmWindow(self) -> Optional[QQuickView]:
+    """
+    Reads Qt's data member 'QQuickView * QQuick3DLightmapBaker::m_lmWindow'.
+    """
+    #  reads the data member QQuickView * QQuick3DLightmapBaker::m_lmWindow
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DLightmapBaker10m_lmWindow',
+    )
+    from ..QtQuick import QQuickView
+    return QQuickView._cuteAt(address)
+
+  @m_windowCancelRequested.GET
+  def _getM_windowCancelRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DLightmapBaker::m_windowCancelRequested'.
+    """
+    #  reads the data member bool
+    #      QQuick3DLightmapBaker::m_windowCancelRequested
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DLightmapBaker23m_windowCancelRequested',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -353,6 +542,110 @@ class QQuick3DLightmapBaker(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bakingRequested.SET
+  def _setM_bakingRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLightmapBaker::m_bakingRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bakingRequested', value, bool)
+    #  writes the data member bool QQuick3DLightmapBaker::m_bakingRequested
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker17m_bakingRequested', value,
+    )
+
+  @m_denoisingRequested.SET
+  def _setM_denoisingRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DLightmapBaker::m_denoisingRequested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_denoisingRequested', value, bool)
+    #  writes the data member bool
+    #      QQuick3DLightmapBaker::m_denoisingRequested
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker20m_denoisingRequested', value,
+    )
+
+  @m_currentlyBaking.SET
+  def _setM_currentlyBaking(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLightmapBaker::m_currentlyBaking'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_currentlyBaking', value, bool)
+    #  writes the data member bool QQuick3DLightmapBaker::m_currentlyBaking
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker17m_currentlyBaking', value,
+    )
+
+  @m_bakingControl.SET
+  def _setM_bakingControl(self, value: BakingControl) -> None:
+    """
+    Writes Qt's data member 'QQuick3DLightmapBaker::BakingControl *
+    QQuick3DLightmapBaker::m_bakingControl'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DLightmapBaker.BakingControl, NoneType)):
+      raise TypeException(
+          'm_bakingControl', value, QQuick3DLightmapBaker.BakingControl, NoneType)
+    #  writes the data member BakingControl *
+    #      QQuick3DLightmapBaker::m_bakingControl
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker15m_bakingControl',
+        self._addressOf(value),
+    )
+
+  @m_view.SET
+  def _setM_view(self, value: QQuick3DViewport) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport *
+    QQuick3DLightmapBaker::m_view'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DViewport
+    if not isinstance(value, (QQuick3DViewport, NoneType)):
+      raise TypeException('m_view', value, QQuick3DViewport, NoneType)
+    #  writes the data member QQuick3DViewport *
+    #      QQuick3DLightmapBaker::m_view
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker6m_view', self._addressOf(value),
+    )
+
+  @m_lmWindow.SET
+  def _setM_lmWindow(self, value: QQuickView) -> None:
+    """
+    Writes Qt's data member 'QQuickView * QQuick3DLightmapBaker::m_lmWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickView
+    if not isinstance(value, (QQuickView, NoneType)):
+      raise TypeException('m_lmWindow', value, QQuickView, NoneType)
+    #  writes the data member QQuickView * QQuick3DLightmapBaker::m_lmWindow
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker10m_lmWindow',
+        self._addressOf(value),
+    )
+
+  @m_windowCancelRequested.SET
+  def _setM_windowCancelRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DLightmapBaker::m_windowCancelRequested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_windowCancelRequested', value, bool)
+    #  writes the data member bool
+    #      QQuick3DLightmapBaker::m_windowCancelRequested
+    self.uglySide.call(
+        'ritual_set_21QQuick3DLightmapBaker23m_windowCancelRequested', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

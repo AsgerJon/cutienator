@@ -38,23 +38,19 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAccessibleTableInterface that has a ritual and that
-  Python can call so far, 18 names in all: 'caption', 'summary', 'cellAt',
+  Python can call so far, 20 names in all: 'caption', 'summary', 'cellAt',
   'selectedCellCount', 'selectedCells', 'columnDescription',
   'rowDescription', 'selectedColumnCount', 'selectedRowCount', 'columnCount',
-  'rowCount', 'isColumnSelected', 'isRowSelected', 'selectRow',
-  'selectColumn', 'unselectRow', 'unselectColumn', 'modelChange'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'rowCount', 'selectedColumns', 'selectedRows', 'isColumnSelected',
+  'isRowSelected', 'selectRow', 'selectColumn', 'unselectRow',
+  'unselectColumn', 'modelChange'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleTableInterface::~QAccessibleTableInterface()': the
     destructor: Python never removes a C++ QAccessibleTableInterface.
-  - Qt's 'QList<int> QAccessibleTableInterface::selectedColumns() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<int> QAccessibleTableInterface::selectedRows() const': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -75,8 +71,8 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QAccessibleTableInterface.
   - Each name of Qt's QAccessibleTableInterface that has no cute function
-    yet, '__init__', 'selectedColumns', 'selectedRows', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -452,6 +448,45 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK25QAccessibleTableInterface8rowCountEv',
     )
 
+  def selectedColumns(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAccessibleTableInterface::selectedColumns()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectedColumns
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAccessibleTableInterface::selectedColumns() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleTableInterface15selectedColumnsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
+  def selectedRows(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAccessibleTableInterface::selectedRows() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletableinterface.html#selectedRows
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAccessibleTableInterface::selectedRows() const
+    address = self.uglySide.call(
+        'ritual_ZNK25QAccessibleTableInterface12selectedRowsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   @overload(int)
   def isColumnSelected(self, column: int) -> bool:
     """
@@ -645,25 +680,3 @@ class QAccessibleTableInterface(CuteMixin, metaclass=MetaCute):
         'bleModelChangeEvent',
         self._addressOf(event),
     )
-
-  @staticmethod
-  def selectedColumns(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QAccessibleTableInterface::selectedColumns() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTableInterface.selectedColumns' has no cute function "
-        "yet. Qt's 'QList<int> QAccessibleTableInterface::selectedColumns() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def selectedRows(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QAccessibleTableInterface::selectedRows() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAccessibleTableInterface.selectedRows' has no cute function yet. "
-        "Qt's 'QList<int> QAccessibleTableInterface::selectedRows() const': "
-        "gives a type Python has no way to take yet.")

@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtGui import QAccessible, QAccessibleEditableTextInterface
@@ -35,6 +37,10 @@ else:
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface, QAccessibleTextInterface, QAccessibleEditableTextInterface):
@@ -66,7 +72,9 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   'setCursorPosition', 'setSelection', 'characterCount', 'scrollToSubstring',
   'deleteText', 'insertText', 'replaceText', 'abstractSpinBox',
   'lineEditIface'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QAccessibleAbstractSpinBox that Python can read are attributes, 1 in all:
+  'lineEdit'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +142,32 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleAbstractSpinBox, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lineEdit = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lineEdit.GET
+  def _getLineEdit(self) -> Optional[QAccessibleLineEdit]:
+    """
+    Reads Qt's data member 'QAccessibleLineEdit *
+    QAccessibleAbstractSpinBox::lineEdit'.
+    """
+    #  reads the data member QAccessibleLineEdit *
+    #      QAccessibleAbstractSpinBox::lineEdit
+    address = self.uglySide.call(
+        'ritual_get_26QAccessibleAbstractSpinBox8lineEdit',
+    )
+    from . import QAccessibleLineEdit
+    return QAccessibleLineEdit._cuteAt(address)
 
   def state(self) -> QAccessible.State:
     """
@@ -612,6 +640,23 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lineEdit.SET
+  def _setLineEdit(self, value: QAccessibleLineEdit) -> None:
+    """
+    Writes Qt's data member 'QAccessibleLineEdit *
+    QAccessibleAbstractSpinBox::lineEdit'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAccessibleLineEdit
+    if not isinstance(value, (QAccessibleLineEdit, NoneType)):
+      raise TypeException('lineEdit', value, QAccessibleLineEdit, NoneType)
+    #  writes the data member QAccessibleLineEdit *
+    #      QAccessibleAbstractSpinBox::lineEdit
+    self.uglySide.call(
+        'ritual_set_26QAccessibleAbstractSpinBox8lineEdit',
+        self._addressOf(value),
+    )
 
   @overload(QVariant)
   def setCurrentValue(self, value: QVariant) -> None:

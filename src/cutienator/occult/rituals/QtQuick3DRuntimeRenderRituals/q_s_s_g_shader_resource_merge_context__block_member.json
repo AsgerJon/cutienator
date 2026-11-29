@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1Ev": ["address"],
+    "ritual_ZN30QSSGShaderResourceMergeContext11BlockMemberC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext11BlockMember4type": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext11BlockMember4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext11BlockMember4name": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext11BlockMember4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext11BlockMember13conditionType": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext11BlockMember13conditionType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext11BlockMember13conditionName": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext11BlockMember13conditionName": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -48,6 +48,9 @@ class QQuickAsyncImageProvider(QQuickImageProvider):
 
   - Qt's 'QQuickAsyncImageProvider::~QQuickAsyncImageProvider()': the
     destructor: Python never removes a C++ QQuickAsyncImageProvider.
+  - Qt's 'reads the data member QQuickAsyncImageProviderPrivate *
+    QQuickAsyncImageProvider::d': gives 'QQuickAsyncImageProviderPrivate',
+    which has no cute class yet.
 
   What to expect
   --------------

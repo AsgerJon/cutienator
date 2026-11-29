@@ -98,6 +98,35 @@
     ],
     "ritual_drop_QQuick3DParticleAffector__QQmlListProperty_QQuick3DParticle": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_24QQuick3DParticleAffector11m_particles": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DParticleAffector11m_particles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DParticleAffector20m_systemSharedParent": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DParticleAffector20m_systemSharedParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DParticleAffector8m_system": ["address", "address"],
+    "ritual_set_24QQuick3DParticleAffector8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DParticleAffector9m_enabled": ["bool", "address"],
+    "ritual_set_24QQuick3DParticleAffector9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQuick3DParticleAffector_ptr": ["address"],
+    "ritual_list_add_QQuick3DParticleAffector_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleAffector_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DParticleAffector_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleAffector_ptr": ["nothing", "address"]
   }
 }

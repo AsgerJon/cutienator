@@ -23,6 +23,106 @@
     ],
     "ritual_own_ZN30QQuickPropertyAnimationPrivate27animationCurrentLoopChangedEP21QAbstractAnimationJob": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate4from": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate4from": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate2to": ["address", "address"],
+    "ritual_set_30QQuickPropertyAnimationPrivate2to": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate6target": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate12propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate10properties": [
+      "text", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate10properties": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate7exclude": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate7exclude": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate17defaultProperties": [
+      "text", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate17defaultProperties": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate13fromIsDefined": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate13fromIsDefined": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate11toIsDefined": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate11toIsDefined": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate18ourPropertiesDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate18ourPropertiesDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate25defaultToInterpolatorType": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate25defaultToInterpolatorType": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate16interpolatorType": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate16interpolatorType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate12interpolator": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate12interpolator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate20extendedInterpolator": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate20extendedInterpolator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate8duration": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate8duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate6easing": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate6easing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickPropertyAnimationPrivate7actions": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickPropertyAnimationPrivate7actions": [
+      "nothing", "address", "address"
     ]
   }
 }

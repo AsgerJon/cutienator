@@ -174,3 +174,58 @@ void ritual_ZN11QScxmlEvent15setErrorMessageERK7QString(
     const QString *message) {
   self->setErrorMessage(*message);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QScxmlEventPrivate * QScxmlEvent::d
+extern "C" Q_DECL_EXPORT
+QScxmlEventPrivate *ritual_get_11QScxmlEvent1d(QScxmlEvent *self) {
+  return self->d;
+}
+
+//  writes the data member QScxmlEventPrivate * QScxmlEvent::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QScxmlEvent1d(
+    QScxmlEvent *self,
+    QScxmlEventPrivate *value) {
+  self->d = value;
+}
+
+//  QList<QScxmlEvent *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QScxmlEvent *> *ritual_list_make_QScxmlEvent_ptr() {
+  return new QList<QScxmlEvent *>();
+}
+
+//  void QList<QScxmlEvent *>::append(const QScxmlEvent * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QScxmlEvent_ptr(
+    QList<QScxmlEvent *> *self,
+    QScxmlEvent *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QScxmlEvent *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QScxmlEvent_ptr(
+    const QList<QScxmlEvent *> *self) {
+  return self->size();
+}
+
+//  const QScxmlEvent * &QList<QScxmlEvent *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QScxmlEvent *ritual_list_at_QScxmlEvent_ptr(
+    const QList<QScxmlEvent *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QScxmlEvent *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QScxmlEvent_ptr(QList<QScxmlEvent *> *self) {
+  delete self;
+}

@@ -335,3 +335,139 @@ bool ritual_take_QQuickNativeMenuItem(
     void *call) {
   return static_cast<CuteQQuickNativeMenuItem *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickMenu * QQuickNativeMenuItem::m_parentMenu
+extern "C" Q_DECL_EXPORT
+QQuickMenu *ritual_get_20QQuickNativeMenuItem12m_parentMenu(
+    QQuickNativeMenuItem *self) {
+  return self->m_parentMenu;
+}
+
+//  writes the data member QQuickMenu * QQuickNativeMenuItem::m_parentMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickNativeMenuItem12m_parentMenu(
+    QQuickNativeMenuItem *self,
+    QQuickMenu *value) {
+  self->m_parentMenu = value;
+}
+
+//  reads the data member QQuickItem * QQuickNativeMenuItem::m_nonNativeItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickNativeMenuItem15m_nonNativeItem(
+    QQuickNativeMenuItem *self) {
+  return self->m_nonNativeItem;
+}
+
+//  writes the data member QQuickItem * QQuickNativeMenuItem::m_nonNativeItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickNativeMenuItem15m_nonNativeItem(
+    QQuickNativeMenuItem *self,
+    QQuickItem *value) {
+  self->m_nonNativeItem = value;
+}
+
+//  reads the data member Type QQuickNativeMenuItem::m_type
+extern "C" Q_DECL_EXPORT
+QQuickNativeMenuItem::Type ritual_get_20QQuickNativeMenuItem6m_type(
+    QQuickNativeMenuItem *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QQuickNativeMenuItem::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickNativeMenuItem6m_type(
+    QQuickNativeMenuItem *self,
+    QQuickNativeMenuItem::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QQuickNativeIconLoader *
+//      QQuickNativeMenuItem::m_iconLoader
+extern "C" Q_DECL_EXPORT
+QQuickNativeIconLoader *ritual_get_20QQuickNativeMenuItem12m_iconLoader(
+    QQuickNativeMenuItem *self) {
+  return self->m_iconLoader;
+}
+
+//  writes the data member QQuickNativeIconLoader *
+//      QQuickNativeMenuItem::m_iconLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickNativeMenuItem12m_iconLoader(
+    QQuickNativeMenuItem *self,
+    QQuickNativeIconLoader *value) {
+  self->m_iconLoader = value;
+}
+
+//  reads the data member int QQuickNativeMenuItem::m_shortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickNativeMenuItem12m_shortcutId(
+    QQuickNativeMenuItem *self) {
+  return self->m_shortcutId;
+}
+
+//  writes the data member int QQuickNativeMenuItem::m_shortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickNativeMenuItem12m_shortcutId(
+    QQuickNativeMenuItem *self,
+    int value) {
+  self->m_shortcutId = value;
+}
+
+//  reads the data member bool QQuickNativeMenuItem::m_syncing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickNativeMenuItem9m_syncing(
+    QQuickNativeMenuItem *self) {
+  return self->m_syncing;
+}
+
+//  writes the data member bool QQuickNativeMenuItem::m_syncing
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickNativeMenuItem9m_syncing(
+    QQuickNativeMenuItem *self,
+    bool value) {
+  self->m_syncing = value;
+}
+
+//  QList<QQuickNativeMenuItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickNativeMenuItem *> *ritual_list_make_QQuickNativeMenuItem_ptr() {
+  return new QList<QQuickNativeMenuItem *>();
+}
+
+//  void QList<QQuickNativeMenuItem *>::append(const QQuickNativeMenuItem *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickNativeMenuItem_ptr(
+    QList<QQuickNativeMenuItem *> *self,
+    QQuickNativeMenuItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickNativeMenuItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickNativeMenuItem_ptr(
+    const QList<QQuickNativeMenuItem *> *self) {
+  return self->size();
+}
+
+//  const QQuickNativeMenuItem * &QList<QQuickNativeMenuItem *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuickNativeMenuItem *ritual_list_at_QQuickNativeMenuItem_ptr(
+    const QList<QQuickNativeMenuItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickNativeMenuItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickNativeMenuItem_ptr(
+    QList<QQuickNativeMenuItem *> *self) {
+  delete self;
+}

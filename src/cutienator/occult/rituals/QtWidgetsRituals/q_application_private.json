@@ -183,6 +183,30 @@
     ],
     "ritual_own_ZNK19QApplicationPrivate21applyQIconStyleHelperEN5QIcon4ModeERK7QPixmap": [
       "address", "address", "int", "address"
+    ],
+    "ritual_get_19QApplicationPrivate10scene_list": ["address", "address"],
+    "ritual_set_19QApplicationPrivate10scene_list": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QApplicationPrivate10toolTipPos": ["address", "address"],
+    "ritual_set_19QApplicationPrivate10toolTipPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QApplicationPrivate16toolTipGlobalPos": [
+      "address", "address"
+    ],
+    "ritual_set_19QApplicationPrivate16toolTipGlobalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QApplicationPrivate14gestureManager": [
+      "address", "address"
+    ],
+    "ritual_set_19QApplicationPrivate14gestureManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QApplicationPrivate13gestureWidget": ["address", "address"],
+    "ritual_set_19QApplicationPrivate13gestureWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +48,11 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::LoggerCategoryPrivate that has a ritual and
   that Python can call so far, 11 names in all: 'id', 'name', 'settingsName',
   'description', 'isEssential', 'severity', 'setSeverity', 'hasChanged',
-  'get', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'get', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QQmlJS::LoggerCategoryPrivate that
+  Python can read are attributes, 6 in all: 'm_name', 'm_settingsName',
+  'm_description', 'm_severity', 'm_isEssential', 'm_changed'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +64,7 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 16 functions Qt declares: 1 not a gap.
+  1 of the 17 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -132,12 +137,91 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::LoggerCategoryPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_settingsName = Field()
+  m_description = Field()
+  m_severity = Field()
+  m_isEssential = Field()
+  m_changed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::LoggerCategoryPrivate::m_name'.
+    """
+    #  reads the data member QString QQmlJS::LoggerCategoryPrivate::m_name
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS21LoggerCategoryPrivate6m_name',
+    )
+
+  @m_settingsName.GET
+  def _getM_settingsName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJS::LoggerCategoryPrivate::m_settingsName'.
+    """
+    #  reads the data member QString
+    #      QQmlJS::LoggerCategoryPrivate::m_settingsName
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS21LoggerCategoryPrivate14m_settingsName',
+    )
+
+  @m_description.GET
+  def _getM_description(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJS::LoggerCategoryPrivate::m_description'.
+    """
+    #  reads the data member QString
+    #      QQmlJS::LoggerCategoryPrivate::m_description
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS21LoggerCategoryPrivate13m_description',
+    )
+
+  @m_severity.GET
+  def _getM_severity(self) -> QQmlSA.WarningSeverity:
+    """
+    Reads Qt's data member 'QQmlJS::WarningSeverity
+    QQmlJS::LoggerCategoryPrivate::m_severity'.
+    """
+    #  reads the data member WarningSeverity
+    #      QQmlJS::LoggerCategoryPrivate::m_severity
+    return QQmlSA.WarningSeverity(self.uglySide.call(
+        'ritual_get_6QQmlJS21LoggerCategoryPrivate10m_severity',
+    ))
+
+  @m_isEssential.GET
+  def _getM_isEssential(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::LoggerCategoryPrivate::m_isEssential'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::LoggerCategoryPrivate::m_isEssential
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS21LoggerCategoryPrivate13m_isEssential',
+    )
+
+  @m_changed.GET
+  def _getM_changed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJS::LoggerCategoryPrivate::m_changed'.
+    """
+    #  reads the data member bool QQmlJS::LoggerCategoryPrivate::m_changed
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS21LoggerCategoryPrivate9m_changed',
+    )
 
   def id(self) -> QQmlSA.LoggerWarningId:
     """
@@ -262,6 +346,92 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::LoggerCategoryPrivate::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQmlJS::LoggerCategoryPrivate::m_name
+    self.uglySide.call(
+        'ritual_set_6QQmlJS21LoggerCategoryPrivate6m_name', value,
+    )
+
+  @m_settingsName.SET
+  def _setM_settingsName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJS::LoggerCategoryPrivate::m_settingsName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_settingsName', value, str)
+    #  writes the data member QString
+    #      QQmlJS::LoggerCategoryPrivate::m_settingsName
+    self.uglySide.call(
+        'ritual_set_6QQmlJS21LoggerCategoryPrivate14m_settingsName', value,
+    )
+
+  @m_description.SET
+  def _setM_description(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJS::LoggerCategoryPrivate::m_description'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_description', value, str)
+    #  writes the data member QString
+    #      QQmlJS::LoggerCategoryPrivate::m_description
+    self.uglySide.call(
+        'ritual_set_6QQmlJS21LoggerCategoryPrivate13m_description', value,
+    )
+
+  @m_severity.SET
+  def _setM_severity(self, value: QQmlSA.WarningSeverity) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::WarningSeverity
+    QQmlJS::LoggerCategoryPrivate::m_severity'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlSA.WarningSeverity):
+      raise TypeException('m_severity', value, QQmlSA.WarningSeverity)
+    #  writes the data member WarningSeverity
+    #      QQmlJS::LoggerCategoryPrivate::m_severity
+    self.uglySide.call(
+        'ritual_set_6QQmlJS21LoggerCategoryPrivate10m_severity', value.value,
+    )
+
+  @m_isEssential.SET
+  def _setM_isEssential(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::LoggerCategoryPrivate::m_isEssential'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isEssential', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::LoggerCategoryPrivate::m_isEssential
+    self.uglySide.call(
+        'ritual_set_6QQmlJS21LoggerCategoryPrivate13m_isEssential', value,
+    )
+
+  @m_changed.SET
+  def _setM_changed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJS::LoggerCategoryPrivate::m_changed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_changed', value, bool)
+    #  writes the data member bool QQmlJS::LoggerCategoryPrivate::m_changed
+    self.uglySide.call(
+        'ritual_set_6QQmlJS21LoggerCategoryPrivate9m_changed', value,
+    )
+
   @overload(QQmlSA.WarningSeverity)
   def setSeverity(self, severity: QQmlSA.WarningSeverity) -> None:
     """
@@ -291,6 +461,18 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> LoggerCategoryPrivate:
+    """
+    Gives a new QQmlJS::LoggerCategoryPrivate made by Qt's copy constructor:
+    a C++ QQmlJS::LoggerCategoryPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return LoggerCategoryPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> LoggerCategoryPrivate:
+    """As '__copy__': C++ copies a QQmlJS::LoggerCategoryPrivate whole."""
+    return LoggerCategoryPrivate(self)
 
   @overload(THIS)
   def __eq__(self, rhs: LoggerCategoryPrivate) -> bool:
@@ -447,6 +629,30 @@ class LoggerCategoryPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERK7QStringS3_S3_N6QQmlSA'
         '15WarningSeverityENS_14LoggerCategory12EssentialityE',
         name, settingsName, description, severity.value, essentiality.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LoggerCategoryPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJS::LoggerCategoryPrivate::LoggerCategoryPrivate(const
+    QQmlJS::LoggerCategoryPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljs-loggercategoryprivate.html
+
+    Parameters
+    ----------
+
+    other : LoggerCategoryPrivate
+      Passed on as a value: Qt reads the C++ QQmlJS::LoggerCategoryPrivate,
+      which stays Python's own.
+    """
+    #  QQmlJS::LoggerCategoryPrivate::LoggerCategoryPrivate(const
+    #      QQmlJS::LoggerCategoryPrivate &other)
+    self._noteCreation(LoggerCategoryPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS21LoggerCategoryPrivateC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

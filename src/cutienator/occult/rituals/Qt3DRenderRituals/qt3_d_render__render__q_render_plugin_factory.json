@@ -11,6 +11,10 @@
     ],
     "ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

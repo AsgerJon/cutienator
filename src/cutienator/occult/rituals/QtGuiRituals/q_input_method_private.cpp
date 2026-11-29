@@ -93,3 +93,57 @@ bool ritual_ZN19QInputMethodPrivate24objectAcceptsInputMethodEP7QObject(
     QObject *object) {
   return QInputMethodPrivate::objectAcceptsInputMethod(object);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qtransform.h>
+#include <QtCore/qrect.h>
+
+//  reads the data member QTransform QInputMethodPrivate::inputItemTransform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_19QInputMethodPrivate18inputItemTransform(
+    QInputMethodPrivate *self) {
+  return &self->inputItemTransform;
+}
+
+//  writes the data member QTransform QInputMethodPrivate::inputItemTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputMethodPrivate18inputItemTransform(
+    QInputMethodPrivate *self,
+    const QTransform *value) {
+  self->inputItemTransform = *value;
+}
+
+//  reads the data member QRectF QInputMethodPrivate::inputRectangle
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QInputMethodPrivate14inputRectangle(
+    QInputMethodPrivate *self) {
+  return &self->inputRectangle;
+}
+
+//  writes the data member QRectF QInputMethodPrivate::inputRectangle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputMethodPrivate14inputRectangle(
+    QInputMethodPrivate *self,
+    const QRectF *value) {
+  self->inputRectangle = *value;
+}
+
+//  reads the data member QPlatformInputContext *
+//      QInputMethodPrivate::testContext
+extern "C" Q_DECL_EXPORT
+QPlatformInputContext *ritual_get_19QInputMethodPrivate11testContext(
+    QInputMethodPrivate *self) {
+  return self->testContext;
+}
+
+//  writes the data member QPlatformInputContext *
+//      QInputMethodPrivate::testContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputMethodPrivate11testContext(
+    QInputMethodPrivate *self,
+    QPlatformInputContext *value) {
+  self->testContext = value;
+}

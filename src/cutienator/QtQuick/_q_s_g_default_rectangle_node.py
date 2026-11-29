@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QSGDefaultRectangleNode(QSGRectangleNode):
 
   Every function of Qt's QSGDefaultRectangleNode that has a ritual and that
   Python can call so far, 4 names in all: 'setRect', 'rect', 'setColor',
-  'color'. It can be made from Python, in 1 way; see '__init__'.
+  'color'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QSGDefaultRectangleNode that Python can read are
+  attributes, 1 in all: 'm_color'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -76,12 +80,33 @@ class QSGDefaultRectangleNode(QSGRectangleNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultRectangleNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGDefaultRectangleNode::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultRectangleNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QSGDefaultRectangleNode::m_color
+    address = self.uglySide.call(
+        'ritual_get_23QSGDefaultRectangleNode7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def rect(self) -> QRectF:
     """
@@ -126,6 +151,20 @@ class QSGDefaultRectangleNode(QSGRectangleNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGDefaultRectangleNode::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGDefaultRectangleNode::m_color
+    self.uglySide.call(
+        'ritual_set_23QSGDefaultRectangleNode7m_color', self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

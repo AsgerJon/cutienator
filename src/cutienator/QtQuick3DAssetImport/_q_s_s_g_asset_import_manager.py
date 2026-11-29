@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QHash, QList, QObject
+from ..QtCore import QHash, QList, QMap, QObject
 from ..QtQuick3DAssetUtils import QSSGSceneDesc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +57,9 @@ class QSSGAssetImportManager(QObject):
   Every function of Qt's QSSGAssetImportManager that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'importFile',
   'getOptionsForFile', 'getAllOptions', 'getImporterPluginInfos'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGAssetImportManager that Python can read are attributes, 2 in all:
+  'm_assetImporters', 'm_extensionsMap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +178,51 @@ class QSSGAssetImportManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGAssetImportManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_assetImporters = Field()
+  m_extensionsMap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assetImporters.GET
+  def _getM_assetImporters(self) -> QList[QSSGAssetImporter]:
+    """
+    Reads Qt's data member 'QVector<QSSGAssetImporter *>
+    QSSGAssetImportManager::m_assetImporters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGAssetImportManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGAssetImporter *>
+    #      QSSGAssetImportManager::m_assetImporters
+    address = self.uglySide.call(
+        'ritual_get_22QSSGAssetImportManager16m_assetImporters',
+    )
+    from . import QSSGAssetImporter
+    return QList[QSSGAssetImporter]._cuteInside(address, self)
+
+  @m_extensionsMap.GET
+  def _getM_extensionsMap(self) -> QMap[str, QSSGAssetImporter]:
+    """
+    Reads Qt's data member 'QMap<QString, QSSGAssetImporter *>
+    QSSGAssetImportManager::m_extensionsMap' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGAssetImportManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QSSGAssetImporter *>
+    #      QSSGAssetImportManager::m_extensionsMap
+    address = self.uglySide.call(
+        'ritual_get_22QSSGAssetImportManager15m_extensionsMap',
+    )
+    from . import QSSGAssetImporter
+    return QMap[str, QSSGAssetImporter]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -249,6 +292,46 @@ class QSSGAssetImportManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assetImporters.SET
+  def _setM_assetImporters(self, value: QList[QSSGAssetImporter]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGAssetImporter *>
+    QSSGAssetImportManager::m_assetImporters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGAssetImporter
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGAssetImporter](value)
+    if not isinstance(value, QList[QSSGAssetImporter]):
+      raise TypeException(
+          'm_assetImporters', value, QList[QSSGAssetImporter])
+    #  writes the data member QVector<QSSGAssetImporter *>
+    #      QSSGAssetImportManager::m_assetImporters
+    self.uglySide.call(
+        'ritual_set_22QSSGAssetImportManager16m_assetImporters',
+        self._valueOf(value),
+    )
+
+  @m_extensionsMap.SET
+  def _setM_extensionsMap(self, value: QMap[str, QSSGAssetImporter]) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QSSGAssetImporter *>
+    QSSGAssetImportManager::m_extensionsMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGAssetImporter
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QSSGAssetImporter](value)
+    if not isinstance(value, QMap[str, QSSGAssetImporter]):
+      raise TypeException(
+          'm_extensionsMap', value, QMap[str, QSSGAssetImporter])
+    #  writes the data member QMap<QString, QSSGAssetImporter *>
+    #      QSSGAssetImportManager::m_extensionsMap
+    self.uglySide.call(
+        'ritual_set_22QSSGAssetImportManager15m_extensionsMap',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

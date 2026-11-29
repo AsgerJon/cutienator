@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -48,9 +49,8 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGRenderDataHelpers that has a ritual and that
-  Python can call so far, 1 name in all: 'updateGlobalNodeState'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 1 name in all: 'updateGlobalNodeState'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +75,7 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 1 forbidden; 1 a template; 1 Qt's library
+  3 of the 8 functions Qt declares: 1 forbidden; 1 a template; 1 Qt's library
   has no name for it, and its code in Qt's source does not compile apart from
   its file.
 
@@ -204,9 +204,44 @@ class QSSGRenderDataHelpers(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRenderDataHelpers:
+    """
+    Gives a new QSSGRenderDataHelpers made by Qt's copy constructor: a C++
+    QSSGRenderDataHelpers of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGRenderDataHelpers(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderDataHelpers:
+    """As '__copy__': C++ copies a QSSGRenderDataHelpers whole."""
+    return QSSGRenderDataHelpers(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderDataHelpers) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRenderDataHelpers::QSSGRenderDataHelpers(const QSSGRenderDataHelpers
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrenderdatahelpers.html#QSSGRenderDataHelpers
+
+    Parameters
+    ----------
+
+    other : QSSGRenderDataHelpers
+      Passed on as a value: Qt reads the C++ QSSGRenderDataHelpers, which
+      stays Python's own.
+    """
+    #  QSSGRenderDataHelpers::QSSGRenderDataHelpers(const
+    #      QSSGRenderDataHelpers &other)
+    self._noteCreation(QSSGRenderDataHelpers, lambda: Rituals.call(
+        'ritual_ZN21QSSGRenderDataHelpersC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

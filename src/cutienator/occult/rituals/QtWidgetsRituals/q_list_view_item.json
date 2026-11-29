@@ -20,6 +20,26 @@
     "ritual_ZNK13QListViewItem5widthEv": ["int", "address"],
     "ritual_ZNK13QListViewItem6heightEv": ["int", "address"],
     "ritual_ZNK13QListViewItem4rectEv": ["address", "address"],
-    "ritual_ZN13QListViewItemD1Ev": ["nothing", "address"]
+    "ritual_ZN13QListViewItemD1Ev": ["nothing", "address"],
+    "ritual_ZN13QListViewItemC1ERKS_": ["address", "address"],
+    "ritual_get_13QListViewItem1x": ["int", "address"],
+    "ritual_set_13QListViewItem1x": ["nothing", "address", "int"],
+    "ritual_get_13QListViewItem1y": ["int", "address"],
+    "ritual_set_13QListViewItem1y": ["nothing", "address", "int"],
+    "ritual_get_13QListViewItem1w": ["short", "address"],
+    "ritual_set_13QListViewItem1w": ["nothing", "address", "short"],
+    "ritual_get_13QListViewItem1h": ["short", "address"],
+    "ritual_set_13QListViewItem1h": ["nothing", "address", "short"],
+    "ritual_get_13QListViewItem9indexHint": ["int", "address"],
+    "ritual_set_13QListViewItem9indexHint": ["nothing", "address", "int"],
+    "ritual_get_13QListViewItem7visited": ["unsigned int", "address"],
+    "ritual_set_13QListViewItem7visited": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QListViewItem": ["address"],
+    "ritual_list_add_QListViewItem": ["nothing", "address", "address"],
+    "ritual_list_size_QListViewItem": ["long long", "address"],
+    "ritual_list_at_QListViewItem": ["address", "address", "long long"],
+    "ritual_list_drop_QListViewItem": ["nothing", "address"]
   }
 }

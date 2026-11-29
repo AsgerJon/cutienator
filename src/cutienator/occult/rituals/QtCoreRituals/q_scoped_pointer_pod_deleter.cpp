@@ -22,3 +22,21 @@ void ritual_ZN24QScopedPointerPodDeleterD1Ev(
     QScopedPointerPodDeleter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScopedPointerPodDeleter::QScopedPointerPodDeleter()
+extern "C" Q_DECL_EXPORT
+QScopedPointerPodDeleter *ritual_ZN24QScopedPointerPodDeleterC1Ev() {
+  return new QScopedPointerPodDeleter();
+}
+
+//  QScopedPointerPodDeleter::QScopedPointerPodDeleter(const
+//      QScopedPointerPodDeleter &other)
+extern "C" Q_DECL_EXPORT
+QScopedPointerPodDeleter *ritual_ZN24QScopedPointerPodDeleterC1ERKS_(
+    const QScopedPointerPodDeleter *other) {
+  return new QScopedPointerPodDeleter(*other);
+}

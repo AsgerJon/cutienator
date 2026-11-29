@@ -387,6 +387,18 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasImagePattern:
+    """
+    Gives a new QCanvasImagePattern made by Qt's copy constructor: a C++
+    QCanvasImagePattern of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasImagePattern(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasImagePattern:
+    """As '__copy__': C++ copies a QCanvasImagePattern whole."""
+    return QCanvasImagePattern(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCanvasImagePattern) -> bool:
     """

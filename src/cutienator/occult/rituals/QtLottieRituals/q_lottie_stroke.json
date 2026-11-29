@@ -42,6 +42,28 @@
     ],
     "ritual_drop_QLottieStroke__QLottieProperty_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_13QLottieStroke10m_capStyle": ["int", "address"],
+    "ritual_set_13QLottieStroke10m_capStyle": ["nothing", "address", "int"],
+    "ritual_get_13QLottieStroke11m_joinStyle": ["int", "address"],
+    "ritual_set_13QLottieStroke11m_joinStyle": ["nothing", "address", "int"],
+    "ritual_get_13QLottieStroke12m_miterLimit": ["double", "address"],
+    "ritual_set_13QLottieStroke12m_miterLimit": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13QLottieStroke20m_currentDashPattern": [
+      "address", "address"
+    ],
+    "ritual_set_13QLottieStroke20m_currentDashPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QLottieStroke10m_isDashed": ["bool", "address"],
+    "ritual_set_13QLottieStroke10m_isDashed": ["nothing", "address", "bool"],
+    "ritual_get_13QLottieStroke23m_isDashPatternAnimated": [
+      "bool", "address"
+    ],
+    "ritual_set_13QLottieStroke23m_isDashPatternAnimated": [
+      "nothing", "address", "bool"
     ]
   }
 }

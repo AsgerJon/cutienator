@@ -30,3 +30,60 @@ void ritual_ZN11QQuaternion4AxisD1Ev(QQuaternion::Axis *self) {
 }
 
 #endif  // !defined(QT_NO_QUATERNION)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_QUATERNION)
+
+//  QQuaternion::Axis::Axis()
+extern "C" Q_DECL_EXPORT
+QQuaternion::Axis *ritual_ZN11QQuaternion4AxisC1Ev() {
+  return new QQuaternion::Axis();
+}
+
+//  QQuaternion::Axis::Axis(const QQuaternion::Axis &other)
+extern "C" Q_DECL_EXPORT
+QQuaternion::Axis *ritual_ZN11QQuaternion4AxisC1ERKS0_(
+    const QQuaternion::Axis *other) {
+  return new QQuaternion::Axis(*other);
+}
+
+//  reads the data member float QQuaternion::Axis::x
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion4Axis1x(QQuaternion::Axis *self) {
+  return self->x;
+}
+
+//  writes the data member float QQuaternion::Axis::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion4Axis1x(QQuaternion::Axis *self, float value) {
+  self->x = value;
+}
+
+//  reads the data member float QQuaternion::Axis::y
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion4Axis1y(QQuaternion::Axis *self) {
+  return self->y;
+}
+
+//  writes the data member float QQuaternion::Axis::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion4Axis1y(QQuaternion::Axis *self, float value) {
+  self->y = value;
+}
+
+//  reads the data member float QQuaternion::Axis::z
+extern "C" Q_DECL_EXPORT
+float ritual_get_11QQuaternion4Axis1z(QQuaternion::Axis *self) {
+  return self->z;
+}
+
+//  writes the data member float QQuaternion::Axis::z
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuaternion4Axis1z(QQuaternion::Axis *self, float value) {
+  self->z = value;
+}
+
+#endif  // !defined(QT_NO_QUATERNION)

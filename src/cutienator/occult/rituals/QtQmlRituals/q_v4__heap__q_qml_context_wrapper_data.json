@@ -5,6 +5,10 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap22QQmlContextWrapperDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap22QQmlContextWrapperDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap22QQmlContextWrapperDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap22QQmlContextWrapperDataC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

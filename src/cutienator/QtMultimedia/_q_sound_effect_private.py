@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -22,7 +24,7 @@ from ..QtCore import QObjectPrivate
 from . import QSoundEffect
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
   from . import QAudioDevice, QSampleCache
@@ -55,7 +57,16 @@ class QSoundEffectPrivate(QObjectPrivate):
   'resolveAndSetSource', 'url', 'status', 'loopCount', 'setLoopCount',
   'loopsRemaining', 'volume', 'setVolume', 'muted', 'setMuted', 'play',
   'stop', 'playing', 'get', 'setSource'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSoundEffectPrivate that Python can read are attributes, 1
+  in all: 'm_unresolvedUrl'; see the section 'NAMESPACE'.
+
+  What has no ritual
+  ------------------
+
+  1 of the 18 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
 
   What to expect
   --------------
@@ -68,6 +79,9 @@ class QSoundEffectPrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSoundEffectPrivate.
+  - Each name of Qt's QSoundEffectPrivate that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,12 +222,34 @@ class QSoundEffectPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSoundEffectPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_unresolvedUrl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unresolvedUrl.GET
+  def _getM_unresolvedUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QSoundEffectPrivate::m_unresolvedUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSoundEffectPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl QSoundEffectPrivate::m_unresolvedUrl
+    address = self._callAs(
+        'QSoundEffectPrivate',
+        'ritual_get_19QSoundEffectPrivate15m_unresolvedUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def audioDevice(self) -> QAudioDevice:
     """
@@ -335,6 +371,22 @@ class QSoundEffectPrivate(QObjectPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_unresolvedUrl.SET
+  def _setM_unresolvedUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QSoundEffectPrivate::m_unresolvedUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_unresolvedUrl', value, QUrl)
+    #  writes the data member QUrl QSoundEffectPrivate::m_unresolvedUrl
+    self._callAs(
+        'QSoundEffectPrivate',
+        'ritual_set_19QSoundEffectPrivate15m_unresolvedUrl',
+        self._valueOf(value),
+    )
+
   @overload(QAudioDevice)
   def setAudioDevice(self, device: QAudioDevice) -> bool:
     """
@@ -453,6 +505,19 @@ class QSoundEffectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSoundEffectPrivate::QSoundEffectPrivate()': the class is abstract,
+    so C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSoundEffectPrivate.__init__' has no cute function yet. Qt's "
+        "'QSoundEffectPrivate::QSoundEffectPrivate()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

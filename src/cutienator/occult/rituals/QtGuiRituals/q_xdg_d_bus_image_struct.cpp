@@ -68,3 +68,65 @@ void ritual_list_drop_QXdgDBusImageStruct(QList<QXdgDBusImageStruct> *self) {
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(systemtrayicon)
+#include <QtCore/qbytearray.h>
+
+//  QXdgDBusImageStruct::QXdgDBusImageStruct(const QXdgDBusImageStruct
+//      &other)
+extern "C" Q_DECL_EXPORT
+QXdgDBusImageStruct *ritual_ZN19QXdgDBusImageStructC1ERKS_(
+    const QXdgDBusImageStruct *other) {
+  return new QXdgDBusImageStruct(*other);
+}
+
+//  reads the data member int QXdgDBusImageStruct::width
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QXdgDBusImageStruct5width(QXdgDBusImageStruct *self) {
+  return self->width;
+}
+
+//  writes the data member int QXdgDBusImageStruct::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QXdgDBusImageStruct5width(
+    QXdgDBusImageStruct *self,
+    int value) {
+  self->width = value;
+}
+
+//  reads the data member int QXdgDBusImageStruct::height
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QXdgDBusImageStruct6height(QXdgDBusImageStruct *self) {
+  return self->height;
+}
+
+//  writes the data member int QXdgDBusImageStruct::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QXdgDBusImageStruct6height(
+    QXdgDBusImageStruct *self,
+    int value) {
+  self->height = value;
+}
+
+//  reads the data member QByteArray QXdgDBusImageStruct::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QXdgDBusImageStruct4data(
+    QXdgDBusImageStruct *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QXdgDBusImageStruct::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QXdgDBusImageStruct4data(
+    QXdgDBusImageStruct *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

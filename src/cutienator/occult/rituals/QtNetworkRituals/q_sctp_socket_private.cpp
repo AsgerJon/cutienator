@@ -602,3 +602,43 @@ void ritual_own_ZN18QSctpSocketPrivate22configureCreatedSocketEv(
 
 #endif  // !defined(QT_NO_SCTP)
 #endif  // QT_CONFIG(sctp)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sctp)
+#if !defined(QT_NO_SCTP)
+
+//  reads the data member QByteArray QSctpSocketPrivate::incomingDatagram
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QSctpSocketPrivate16incomingDatagram(
+    QSctpSocketPrivate *self) {
+  return &self->incomingDatagram;
+}
+
+//  writes the data member QByteArray QSctpSocketPrivate::incomingDatagram
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSctpSocketPrivate16incomingDatagram(
+    QSctpSocketPrivate *self,
+    const QByteArray *value) {
+  self->incomingDatagram = *value;
+}
+
+//  reads the data member int QSctpSocketPrivate::maximumChannelCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSctpSocketPrivate19maximumChannelCount(
+    QSctpSocketPrivate *self) {
+  return self->maximumChannelCount;
+}
+
+//  writes the data member int QSctpSocketPrivate::maximumChannelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSctpSocketPrivate19maximumChannelCount(
+    QSctpSocketPrivate *self,
+    int value) {
+  self->maximumChannelCount = value;
+}
+
+#endif  // !defined(QT_NO_SCTP)
+#endif  // QT_CONFIG(sctp)

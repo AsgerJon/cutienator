@@ -273,6 +273,332 @@
     ],
     "ritual_own_ZNK24QAbstractItemViewPrivate10visualRectERK11QModelIndex": [
       "address", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate5model": ["address", "address"],
+    "ritual_set_24QAbstractItemViewPrivate5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate21ctrlDragSelectionFlag": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate21ctrlDragSelectionFlag": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate23noSelectionOnMousePress": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate23noSelectionOnMousePress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate13selectionMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate13selectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17selectionBehavior": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17selectionBehavior": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate25currentlyCommittingEditor": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate25currentlyCommittingEditor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15lastEditedIndex": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15lastEditedIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17pressClosedEditor": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17pressClosedEditor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15waitForIMCommit": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15waitForIMCommit": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12enteredIndex": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate12enteredIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12pressedIndex": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate12pressedIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate26currentSelectionStartIndex": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate26currentSelectionStartIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate16pressedModifiers": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate16pressedModifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15pressedPosition": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15pressedPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15draggedPosition": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15draggedPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate22pressedAlreadySelected": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate22pressedAlreadySelected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate22releaseFromDoubleClick": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate22releaseFromDoubleClick": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate21viewportEnteredNeeded": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate21viewportEnteredNeeded": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate5state": ["int", "address"],
+    "ritual_set_24QAbstractItemViewPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate20stateBeforeAnimation": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate20stateBeforeAnimation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12editTriggers": ["int", "address"],
+    "ritual_set_24QAbstractItemViewPrivate12editTriggers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate11lastTrigger": ["int", "address"],
+    "ritual_set_24QAbstractItemViewPrivate11lastTrigger": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate4root": ["address", "address"],
+    "ritual_set_24QAbstractItemViewPrivate4root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate5hover": ["address", "address"],
+    "ritual_set_24QAbstractItemViewPrivate5hover": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate16tabKeyNavigation": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate16tabKeyNavigation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17showDropIndicator": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17showDropIndicator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17dropIndicatorRect": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17dropIndicatorRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate11dragEnabled": ["bool", "address"],
+    "ritual_set_24QAbstractItemViewPrivate11dragEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12dragDropMode": ["int", "address"],
+    "ritual_set_24QAbstractItemViewPrivate12dragDropMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate9overwrite": ["bool", "address"],
+    "ritual_set_24QAbstractItemViewPrivate9overwrite": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate14dropEventMoved": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate14dropEventMoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate21dropIndicatorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate21dropIndicatorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17defaultDropAction": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17defaultDropAction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate13keyboardInput": [
+      "text", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate13keyboardInput": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17keyboardInputTime": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17keyboardInputTime": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate19keyboardSearchFlags": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate19keyboardSearchFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate10autoScroll": ["bool", "address"],
+    "ritual_set_24QAbstractItemViewPrivate10autoScroll": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate16autoScrollMargin": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate16autoScrollMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15autoScrollCount": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15autoScrollCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate27shouldScrollToCurrentOnShow": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate27shouldScrollToCurrentOnShow": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate20shouldClearStatusTip": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate20shouldClearStatusTip": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17alternatingColors": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17alternatingColors": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate8iconSize": ["address", "address"],
+    "ritual_set_24QAbstractItemViewPrivate8iconSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate13textElideMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate13textElideMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12updateRegion": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate12updateRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17scrollDelayOffset": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17scrollDelayOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate18verticalScrollMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate18verticalScrollMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate20horizontalScrollMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate20horizontalScrollMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12oldSelection": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate12oldSelection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate10oldCurrent": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate10oldCurrent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15currentIndexSet": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15currentIndexSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate12wrapItemText": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate12wrapItemText": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate20delayedPendingLayout": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate20delayedPendingLayout": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate21moveCursorUpdatedView": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate21moveCursorUpdatedView": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate21verticalScrollModeSet": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate21verticalScrollModeSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate23horizontalScrollModeSet": [
+      "bool", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate23horizontalScrollModeSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate15updateThreshold": [
+      "int", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate15updateThreshold": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QAbstractItemViewPrivate17scollerConnection": [
+      "address", "address"
+    ],
+    "ritual_set_24QAbstractItemViewPrivate17scollerConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

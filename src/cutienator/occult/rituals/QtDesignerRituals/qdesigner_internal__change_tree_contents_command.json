@@ -22,6 +22,24 @@
     ],
     "ritual_own_ZN18qdesigner_internal25ChangeTreeContentsCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeTreeContentsCommand10m_oldState": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeTreeContentsCommand10m_oldState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeTreeContentsCommand10m_newState": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeTreeContentsCommand10m_newState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal25ChangeTreeContentsCommand11m_iconCache": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal25ChangeTreeContentsCommand11m_iconCache": [
+      "nothing", "address", "address"
     ]
   }
 }

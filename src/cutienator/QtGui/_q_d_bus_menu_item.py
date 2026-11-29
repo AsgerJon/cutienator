@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,7 +52,9 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDBusMenuItem that has a ritual and that Python can
   call so far, 1 name in all: 'convertMnemonic'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QDBusMenuItem that
+  Python can read are attributes, 2 in all: 'm_id', 'm_properties'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +67,7 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 1 leans on 'operator<<(QDebug,
+  2 of the 8 functions Qt declares: 1 leans on 'operator<<(QDebug,
   QDBusMenuItem const&)', which Qt's source does not mark for use from
   outside Qt and has no code for that could be taken; 1 leans on
   'QDBusPlatformMenuItem.
@@ -138,6 +143,13 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMenuItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_id = Field()
+  m_properties = Field()
 
   #  Virtual Variables
 
@@ -145,9 +157,57 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'int QDBusMenuItem::m_id'.
+    """
+    #  reads the data member int QDBusMenuItem::m_id
+    return self.uglySide.call('ritual_get_13QDBusMenuItem4m_id')
+
+  @m_properties.GET
+  def _getM_properties(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QDBusMenuItem::m_properties' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusMenuItem. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVariantMap QDBusMenuItem::m_properties
+    address = self.uglySide.call('ritual_get_13QDBusMenuItem12m_properties')
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.SET
+  def _setM_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDBusMenuItem::m_id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_id', value, int)
+    #  writes the data member int QDBusMenuItem::m_id
+    self.uglySide.call('ritual_set_13QDBusMenuItem4m_id', value)
+
+  @m_properties.SET
+  def _setM_properties(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QDBusMenuItem::m_properties'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('m_properties', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QDBusMenuItem::m_properties
+    self.uglySide.call(
+        'ritual_set_13QDBusMenuItem12m_properties', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +216,17 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDBusMenuItem:
+    """
+    Gives a new QDBusMenuItem made by Qt's copy constructor: a C++
+    QDBusMenuItem of its own, which Python owns, holding what this one holds.
+    """
+    return QDBusMenuItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusMenuItem:
+    """As '__copy__': C++ copies a QDBusMenuItem whole."""
+    return QDBusMenuItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +265,26 @@ class QDBusMenuItem(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDBusMenuItem, lambda: Rituals.call(
         'ritual_ZN13QDBusMenuItemC1EPK21QDBusPlatformMenuItem',
         self._addressOf(item),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusMenuItem) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusMenuItem::QDBusMenuItem(const
+    QDBusMenuItem &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdbusmenuitem.html#QDBusMenuItem
+
+    Parameters
+    ----------
+
+    other : QDBusMenuItem
+      Passed on as a value: Qt reads the C++ QDBusMenuItem, which stays
+      Python's own.
+    """
+    #  QDBusMenuItem::QDBusMenuItem(const QDBusMenuItem &other)
+    self._noteCreation(QDBusMenuItem, lambda: Rituals.call(
+        'ritual_ZN13QDBusMenuItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

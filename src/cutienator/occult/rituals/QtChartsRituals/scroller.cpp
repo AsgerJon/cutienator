@@ -152,3 +152,119 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_Scroller(Scroller *self, const char *key, void *call) {
   return static_cast<CuteScroller *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QElapsedTimer Scroller::m_timeStamp
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_8Scroller11m_timeStamp(Scroller *self) {
+  return &self->m_timeStamp;
+}
+
+//  writes the data member QElapsedTimer Scroller::m_timeStamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller11m_timeStamp(
+    Scroller *self,
+    const QElapsedTimer *value) {
+  self->m_timeStamp = *value;
+}
+
+//  reads the data member QPointF Scroller::m_speed
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_8Scroller7m_speed(Scroller *self) {
+  return &self->m_speed;
+}
+
+//  writes the data member QPointF Scroller::m_speed
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller7m_speed(Scroller *self, const QPointF *value) {
+  self->m_speed = *value;
+}
+
+//  reads the data member QPointF Scroller::m_fraction
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_8Scroller10m_fraction(Scroller *self) {
+  return &self->m_fraction;
+}
+
+//  writes the data member QPointF Scroller::m_fraction
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller10m_fraction(Scroller *self, const QPointF *value) {
+  self->m_fraction = *value;
+}
+
+//  reads the data member int Scroller::m_timeTresholdMin
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Scroller17m_timeTresholdMin(Scroller *self) {
+  return self->m_timeTresholdMin;
+}
+
+//  writes the data member int Scroller::m_timeTresholdMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller17m_timeTresholdMin(Scroller *self, int value) {
+  self->m_timeTresholdMin = value;
+}
+
+//  reads the data member int Scroller::m_timeTresholdMax
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Scroller17m_timeTresholdMax(Scroller *self) {
+  return self->m_timeTresholdMax;
+}
+
+//  writes the data member int Scroller::m_timeTresholdMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller17m_timeTresholdMax(Scroller *self, int value) {
+  self->m_timeTresholdMax = value;
+}
+
+//  reads the data member State Scroller::m_state
+extern "C" Q_DECL_EXPORT
+Scroller::State ritual_get_8Scroller7m_state(Scroller *self) {
+  return self->m_state;
+}
+
+//  writes the data member State Scroller::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller7m_state(Scroller *self, Scroller::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member QPointF Scroller::m_pressPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_8Scroller10m_pressPos(Scroller *self) {
+  return &self->m_pressPos;
+}
+
+//  writes the data member QPointF Scroller::m_pressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller10m_pressPos(Scroller *self, const QPointF *value) {
+  self->m_pressPos = *value;
+}
+
+//  reads the data member QPointF Scroller::m_lastPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_8Scroller9m_lastPos(Scroller *self) {
+  return &self->m_lastPos;
+}
+
+//  writes the data member QPointF Scroller::m_lastPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller9m_lastPos(Scroller *self, const QPointF *value) {
+  self->m_lastPos = *value;
+}
+
+//  reads the data member qreal Scroller::m_treshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8Scroller10m_treshold(Scroller *self) {
+  return self->m_treshold;
+}
+
+//  writes the data member qreal Scroller::m_treshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Scroller10m_treshold(Scroller *self, qreal value) {
+  self->m_treshold = value;
+}

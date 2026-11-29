@@ -6,6 +6,10 @@
   ],
   "sigils": {
     "ritual_ZN25QGeoMappingManagerPrivateC1Ev": ["address"],
-    "ritual_ZN25QGeoMappingManagerPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN25QGeoMappingManagerPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_25QGeoMappingManagerPrivate6engine": ["address", "address"],
+    "ritual_set_25QGeoMappingManagerPrivate6engine": [
+      "nothing", "address", "address"
+    ]
   }
 }

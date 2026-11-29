@@ -29,6 +29,18 @@
     ],
     "ritual_take_QSGBatchRenderer_ShaderManager": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13ShaderManager31srbLayoutDescSerializeWorkspace": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13ShaderManager31srbLayoutDescSerializeWorkspace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13ShaderManager7context": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13ShaderManager7context": [
+      "nothing", "address", "address"
     ]
   }
 }

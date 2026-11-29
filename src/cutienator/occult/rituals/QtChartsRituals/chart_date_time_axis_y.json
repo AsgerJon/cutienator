@@ -43,6 +43,10 @@
     "ritual_own_ZN18ChartDateTimeAxisY14updateGeometryEv": [
       "nothing", "address"
     ],
-    "ritual_drop_ChartDateTimeAxisY__QList_qreal": ["nothing", "address"]
+    "ritual_drop_ChartDateTimeAxisY__QList_qreal": ["nothing", "address"],
+    "ritual_get_18ChartDateTimeAxisY6m_axis": ["address", "address"],
+    "ritual_set_18ChartDateTimeAxisY6m_axis": [
+      "nothing", "address", "address"
+    ]
   }
 }

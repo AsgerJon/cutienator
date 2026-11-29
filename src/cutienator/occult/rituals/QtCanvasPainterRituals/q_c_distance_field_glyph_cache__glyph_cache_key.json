@@ -7,6 +7,69 @@
   "sigils": {
     "ritual_ZN25QCDistanceFieldGlyphCache13GlyphCacheKeyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QCDistanceFieldGlyphCache13GlyphCacheKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey7fontKey": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey7fontKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey4text": [
+      "text", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey9textAlign": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey9textAlign": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey8wrapMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey8wrapMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey13textDirection": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey13textDirection": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey9pixelSize": [
+      "float", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey9pixelSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey9lineWidth": [
+      "float", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey9lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey10lineHeight": [
+      "float", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey10lineHeight": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey13letterSpacing": [
+      "float", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey13letterSpacing": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache13GlyphCacheKey11wordSpacing": [
+      "float", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey11wordSpacing": [
+      "nothing", "address", "float"
     ]
   }
 }

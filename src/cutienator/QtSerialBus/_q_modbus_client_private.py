@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,8 +57,10 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   'createWriteRequest', 'createRWRequest', 'processResponse',
   'processReadCoilsResponse', 'collateBits', 'collateBytes',
   'collateSingleValue', 'collateMultipleValues', 'enqueueRequest', 'isOpen',
-  'processQueueElement'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'processQueueElement'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QModbusClientPrivate that Python can
+  read are attributes, 2 in all: 'm_numberOfRetries',
+  'm_responseTimeoutDuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +71,7 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   What has no ritual
   ------------------
 
-  9 of the 23 functions Qt declares: 9 Qt's library has no name for it, and
+  9 of the 24 functions Qt declares: 9 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -111,7 +115,10 @@ class QModbusClientPrivate(QModbusDevicePrivate):
 
     Every function of Qt's QModbusClientPrivate::QueueElement that has a
     ritual and that Python can call so far, 1 name in all: '__eq__'. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QModbusClientPrivate::QueueElement that Python can read are attributes, 6
+    in all: 'requestPdu', 'unit', 'numberOfRetries', 'adu', 'bytesWritten',
+    'm_timerId'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -165,6 +172,18 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QModbusClientPrivate::QueueElement, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    requestPdu = Field()
+    unit = Field()
+    numberOfRetries = Field()
+    adu = Field()
+    bytesWritten = Field()
+    m_timerId = Field()
 
     #  Virtual Variables
 
@@ -172,9 +191,194 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @requestPdu.GET
+    def _getRequestPdu(self) -> QModbusRequest:
+      """
+      Reads Qt's data member 'QModbusRequest
+      QModbusClientPrivate::QueueElement::requestPdu' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QModbusClientPrivate::QueueElement. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QModbusRequest
+      #      QModbusClientPrivate::QueueElement::requestPdu
+      address = self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement10requestPdu',
+      )
+      from . import QModbusRequest
+      return QModbusRequest._cuteInside(address, self)
+
+    @unit.GET
+    def _getUnit(self) -> QModbusDataUnit:
+      """
+      Reads Qt's data member 'QModbusDataUnit
+      QModbusClientPrivate::QueueElement::unit' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QModbusClientPrivate::QueueElement. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QModbusDataUnit
+      #      QModbusClientPrivate::QueueElement::unit
+      address = self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement4unit',
+      )
+      from . import QModbusDataUnit
+      return QModbusDataUnit._cuteInside(address, self)
+
+    @numberOfRetries.GET
+    def _getNumberOfRetries(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QModbusClientPrivate::QueueElement::numberOfRetries'.
+      """
+      #  reads the data member int
+      #      QModbusClientPrivate::QueueElement::numberOfRetries
+      return self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement15numberOfRetries',
+      )
+
+    @adu.GET
+    def _getAdu(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QModbusClientPrivate::QueueElement::adu' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QModbusClientPrivate::QueueElement. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QModbusClientPrivate::QueueElement::adu
+      address = self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement3adu',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @bytesWritten.GET
+    def _getBytesWritten(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QModbusClientPrivate::QueueElement::bytesWritten'.
+      """
+      #  reads the data member qint64
+      #      QModbusClientPrivate::QueueElement::bytesWritten
+      return self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement12bytesWritten',
+      )
+
+    @m_timerId.GET
+    def _getM_timerId(self) -> int:
+      """
+      Reads Qt's data member 'qint32
+      QModbusClientPrivate::QueueElement::m_timerId'.
+      """
+      #  reads the data member qint32
+      #      QModbusClientPrivate::QueueElement::m_timerId
+      return self.uglySide.call(
+          'ritual_get_20QModbusClientPrivate12QueueElement9m_timerId',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @requestPdu.SET
+    def _setRequestPdu(self, value: QModbusRequest) -> None:
+      """
+      Writes Qt's data member 'QModbusRequest
+      QModbusClientPrivate::QueueElement::requestPdu'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QModbusRequest
+      if not isinstance(value, QModbusRequest):
+        raise TypeException('requestPdu', value, QModbusRequest)
+      #  writes the data member QModbusRequest
+      #      QModbusClientPrivate::QueueElement::requestPdu
+      self.uglySide.call(
+          'ritual_set_20QModbusClientPrivate12QueueElement10requestPdu',
+          self._valueOf(value),
+      )
+
+    @unit.SET
+    def _setUnit(self, value: QModbusDataUnit) -> None:
+      """
+      Writes Qt's data member 'QModbusDataUnit
+      QModbusClientPrivate::QueueElement::unit'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QModbusDataUnit
+      if not isinstance(value, QModbusDataUnit):
+        raise TypeException('unit', value, QModbusDataUnit)
+      #  writes the data member QModbusDataUnit
+      #      QModbusClientPrivate::QueueElement::unit
+      self.uglySide.call(
+          'ritual_set_20QModbusClientPrivate12QueueElement4unit',
+          self._valueOf(value),
+      )
+
+    @numberOfRetries.SET
+    def _setNumberOfRetries(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QModbusClientPrivate::QueueElement::numberOfRetries'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('numberOfRetries', value, int)
+      #  writes the data member int
+      #      QModbusClientPrivate::QueueElement::numberOfRetries
+      self.uglySide.call(
+          'ritual_set_20QModbusClientPrivate12QueueElement15numberOfRetries',
+          value,
+      )
+
+    @adu.SET
+    def _setAdu(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QModbusClientPrivate::QueueElement::adu'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('adu', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QModbusClientPrivate::QueueElement::adu
+      self.uglySide.call(
+          'ritual_set_20QModbusClientPrivate12QueueElement3adu',
+          self._valueOf(value),
+      )
+
+    @bytesWritten.SET
+    def _setBytesWritten(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QModbusClientPrivate::QueueElement::bytesWritten'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bytesWritten', value, int)
+      #  writes the data member qint64
+      #      QModbusClientPrivate::QueueElement::bytesWritten
+      self.uglySide.call(
+          'ritual_set_20QModbusClientPrivate12QueueElement12bytesWritten',
+          value,
+      )
+
+    @m_timerId.SET
+    def _setM_timerId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint32
+      QModbusClientPrivate::QueueElement::m_timerId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_timerId', value, int)
+      #  writes the data member qint32
+      #      QModbusClientPrivate::QueueElement::m_timerId
+      self.uglySide.call(
+          'ritual_set_20QModbusClientPrivate12QueueElement9m_timerId', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +387,18 @@ class QModbusClientPrivate(QModbusDevicePrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> QueueElement:
+      """
+      Gives a new QModbusClientPrivate::QueueElement made by Qt's copy
+      constructor: a C++ QModbusClientPrivate::QueueElement of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QModbusClientPrivate.QueueElement(self)
+
+    def __deepcopy__(self, memo: dict) -> QueueElement:
+      """As '__copy__': C++ copies a QModbusClientPrivate::QueueElement whole."""
+      return QModbusClientPrivate.QueueElement(self)
 
     @overload(THIS)
     def __eq__(self, other: QModbusClientPrivate.QueueElement) -> bool:
@@ -289,6 +505,32 @@ class QModbusClientPrivate(QModbusDevicePrivate):
               timeout,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QModbusClientPrivate.QueueElement) -> None:
+      """
+      Notes what was given, for Qt's
+      'QModbusClientPrivate::QueueElement::QueueElement(const
+      QModbusClientPrivate::QueueElement &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qmodbusclientprivate-queueelement.html
+
+      Parameters
+      ----------
+
+      other : QModbusClientPrivate.QueueElement
+        Passed on as a value: Qt reads the C++
+        QModbusClientPrivate::QueueElement, which stays Python's own.
+      """
+      #  QModbusClientPrivate::QueueElement::QueueElement(const
+      #      QModbusClientPrivate::QueueElement &other)
+      self._noteCreation(
+          QModbusClientPrivate.QueueElement, lambda: Rituals.call(
+              'ritual_ZN20QModbusClientPrivate12QueueElementC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -354,12 +596,41 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusClientPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_numberOfRetries = Field()
+  m_responseTimeoutDuration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_numberOfRetries.GET
+  def _getM_numberOfRetries(self) -> int:
+    """
+    Reads Qt's data member 'int QModbusClientPrivate::m_numberOfRetries'.
+    """
+    #  reads the data member int QModbusClientPrivate::m_numberOfRetries
+    return self.uglySide.call(
+        'ritual_get_20QModbusClientPrivate17m_numberOfRetries',
+    )
+
+  @m_responseTimeoutDuration.GET
+  def _getM_responseTimeoutDuration(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QModbusClientPrivate::m_responseTimeoutDuration'.
+    """
+    #  reads the data member int
+    #      QModbusClientPrivate::m_responseTimeoutDuration
+    return self.uglySide.call(
+        'ritual_get_20QModbusClientPrivate25m_responseTimeoutDuration',
+    )
 
   @overload(QModbusDataUnit)
   def createReadRequest(self, data: QModbusDataUnit) -> QModbusRequest:
@@ -481,6 +752,35 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_numberOfRetries.SET
+  def _setM_numberOfRetries(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModbusClientPrivate::m_numberOfRetries'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numberOfRetries', value, int)
+    #  writes the data member int QModbusClientPrivate::m_numberOfRetries
+    self.uglySide.call(
+        'ritual_set_20QModbusClientPrivate17m_numberOfRetries', value,
+    )
+
+  @m_responseTimeoutDuration.SET
+  def _setM_responseTimeoutDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QModbusClientPrivate::m_responseTimeoutDuration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_responseTimeoutDuration', value, int)
+    #  writes the data member int
+    #      QModbusClientPrivate::m_responseTimeoutDuration
+    self.uglySide.call(
+        'ritual_set_20QModbusClientPrivate25m_responseTimeoutDuration',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -492,6 +792,21 @@ class QModbusClientPrivate(QModbusDevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModbusClientPrivate::QModbusClientPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodbusclientprivate.html#QModbusClientPrivate
+    """
+    #  QModbusClientPrivate::QModbusClientPrivate()
+    self._noteCreation(QModbusClientPrivate, lambda: Rituals.call(
+        'ritual_ZN20QModbusClientPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

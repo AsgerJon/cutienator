@@ -11,6 +11,27 @@
     ],
     "ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QGeoCameraTilesPrivate16ClippedFootprintC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint4left": [
+      "address", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint4left": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint3mid": [
+      "address", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint3mid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGeoCameraTilesPrivate16ClippedFootprint5right": [
+      "address", "address"
+    ],
+    "ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint5right": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -37,3 +37,78 @@ void ritual_ZN24QSSGRenderCustomMaterial8PropertyD1Ev(
     QSSGRenderCustomMaterial::Property *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderCustomMaterial::Property::Property(const
+//      QSSGRenderCustomMaterial::Property &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderCustomMaterial::Property *ritual_ZN24QSSGRenderCustomMaterial8PropertyC1ERKS0_(
+    const QSSGRenderCustomMaterial::Property *other) {
+  return new QSSGRenderCustomMaterial::Property(*other);
+}
+
+//  reads the data member QByteArray QSSGRenderCustomMaterial::Property::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGRenderCustomMaterial8Property4name(
+    QSSGRenderCustomMaterial::Property *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderCustomMaterial::Property::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderCustomMaterial8Property4name(
+    QSSGRenderCustomMaterial::Property *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member QVariant QSSGRenderCustomMaterial::Property::value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_24QSSGRenderCustomMaterial8Property5value(
+    QSSGRenderCustomMaterial::Property *self) {
+  return &self->value;
+}
+
+//  writes the data member QVariant QSSGRenderCustomMaterial::Property::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderCustomMaterial8Property5value(
+    QSSGRenderCustomMaterial::Property *self,
+    const QVariant *value) {
+  self->value = *value;
+}
+
+//  reads the data member QSSGRenderShaderValue::Type
+//      QSSGRenderCustomMaterial::Property::shaderDataType
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderValue::Type ritual_get_24QSSGRenderCustomMaterial8Property14shaderDataType(
+    QSSGRenderCustomMaterial::Property *self) {
+  return self->shaderDataType;
+}
+
+//  writes the data member QSSGRenderShaderValue::Type
+//      QSSGRenderCustomMaterial::Property::shaderDataType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderCustomMaterial8Property14shaderDataType(
+    QSSGRenderCustomMaterial::Property *self,
+    QSSGRenderShaderValue::Type value) {
+  self->shaderDataType = value;
+}
+
+//  reads the data member int QSSGRenderCustomMaterial::Property::pid
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QSSGRenderCustomMaterial8Property3pid(
+    QSSGRenderCustomMaterial::Property *self) {
+  return self->pid;
+}
+
+//  writes the data member int QSSGRenderCustomMaterial::Property::pid
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderCustomMaterial8Property3pid(
+    QSSGRenderCustomMaterial::Property *self,
+    int value) {
+  self->pid = value;
+}

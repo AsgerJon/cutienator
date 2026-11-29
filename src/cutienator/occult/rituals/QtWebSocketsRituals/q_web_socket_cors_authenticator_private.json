@@ -10,6 +10,21 @@
     ],
     "ritual_ZN34QWebSocketCorsAuthenticatorPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN34QWebSocketCorsAuthenticatorPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_34QWebSocketCorsAuthenticatorPrivate8m_origin": [
+      "text", "address"
+    ],
+    "ritual_set_34QWebSocketCorsAuthenticatorPrivate8m_origin": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed": [
+      "nothing", "address", "bool"
     ]
   }
 }

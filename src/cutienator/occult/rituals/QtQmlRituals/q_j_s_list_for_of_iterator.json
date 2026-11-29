@@ -11,6 +11,12 @@
     ],
     "ritual_ZN20QJSListForOfIterator4nextI16QQmlListPropertyI7QObjectEPS2_EET0_RK7QJSListIT_S5_E": [
       "address", "address", "address"
+    ],
+    "ritual_ZN20QJSListForOfIteratorC1Ev": ["address"],
+    "ritual_ZN20QJSListForOfIteratorC1ERKS_": ["address", "address"],
+    "ritual_get_20QJSListForOfIterator7m_index": ["long long", "address"],
+    "ritual_set_20QJSListForOfIterator7m_index": [
+      "nothing", "address", "long long"
     ]
   }
 }

@@ -162,6 +162,17 @@
     ],
     "ritual_drop_QHttpHeaders__QMultiHash_QByteArray_QByteArray": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QHttpHeaders__WellKnownHeader": ["address"],
+    "ritual_list_add_QHttpHeaders__WellKnownHeader": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QHttpHeaders__WellKnownHeader": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QHttpHeaders__WellKnownHeader": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QHttpHeaders__WellKnownHeader": ["nothing", "address"]
   }
 }

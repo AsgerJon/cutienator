@@ -9,6 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from . import QArrayData
 
 
@@ -23,8 +26,8 @@ class AlignedQArrayData(QArrayData):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::AlignedQArrayData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QtPrivate::AlignedQArrayData yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -78,6 +81,21 @@ class AlignedQArrayData(QArrayData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::AlignedQArrayData::AlignedQArrayData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-alignedqarraydata.html#AlignedQArrayData
+    """
+    #  QtPrivate::AlignedQArrayData::AlignedQArrayData()
+    self._noteCreation(AlignedQArrayData, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate17AlignedQArrayDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

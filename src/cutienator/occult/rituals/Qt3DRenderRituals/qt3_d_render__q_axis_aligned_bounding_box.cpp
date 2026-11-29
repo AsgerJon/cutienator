@@ -162,3 +162,49 @@ void ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxD1Ev(
     Qt3DRender::QAxisAlignedBoundingBox *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::QAxisAlignedBoundingBox::QAxisAlignedBoundingBox(const
+//      Qt3DRender::QAxisAlignedBoundingBox &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAxisAlignedBoundingBox *ritual_ZN10Qt3DRender23QAxisAlignedBoundingBoxC1ERKS0_(
+    const Qt3DRender::QAxisAlignedBoundingBox *other) {
+  return new Qt3DRender::QAxisAlignedBoundingBox(*other);
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::QAxisAlignedBoundingBox::m_center
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender23QAxisAlignedBoundingBox8m_center(
+    Qt3DRender::QAxisAlignedBoundingBox *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::QAxisAlignedBoundingBox::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QAxisAlignedBoundingBox8m_center(
+    Qt3DRender::QAxisAlignedBoundingBox *self,
+    const QVector3D *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::QAxisAlignedBoundingBox::m_radii
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender23QAxisAlignedBoundingBox7m_radii(
+    Qt3DRender::QAxisAlignedBoundingBox *self) {
+  return &self->m_radii;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::QAxisAlignedBoundingBox::m_radii
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QAxisAlignedBoundingBox7m_radii(
+    Qt3DRender::QAxisAlignedBoundingBox *self,
+    const QVector3D *value) {
+  self->m_radii = *value;
+}

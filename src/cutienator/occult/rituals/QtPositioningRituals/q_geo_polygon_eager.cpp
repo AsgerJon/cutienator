@@ -43,3 +43,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QGeoPolygonEagerD1Ev(QGeoPolygonEager *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoPolygonEager::QGeoPolygonEager(const QGeoPolygonEager &other)
+extern "C" Q_DECL_EXPORT
+QGeoPolygonEager *ritual_ZN16QGeoPolygonEagerC1ERKS_(
+    const QGeoPolygonEager *other) {
+  return new QGeoPolygonEager(*other);
+}

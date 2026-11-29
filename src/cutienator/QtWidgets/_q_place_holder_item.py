@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +49,10 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPlaceHolderItem yet. It can be made from Python, in 2
-  ways; see '__init__'.
+  No function of Qt's QPlaceHolderItem yet. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QPlaceHolderItem that Python
+  can read are attributes, 4 in all: 'objectName', 'hidden', 'window',
+  'topLevelRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +96,15 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceHolderItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  objectName = Field()
+  hidden = Field()
+  window = Field()
+  topLevelRect = Field()
 
   #  Virtual Variables
 
@@ -98,9 +112,95 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @objectName.GET
+  def _getObjectName(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceHolderItem::objectName'.
+    """
+    #  reads the data member QString QPlaceHolderItem::objectName
+    return self.uglySide.call('ritual_get_16QPlaceHolderItem10objectName')
+
+  @hidden.GET
+  def _getHidden(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlaceHolderItem::hidden'.
+    """
+    #  reads the data member bool QPlaceHolderItem::hidden
+    return self.uglySide.call('ritual_get_16QPlaceHolderItem6hidden')
+
+  @window.GET
+  def _getWindow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlaceHolderItem::window'.
+    """
+    #  reads the data member bool QPlaceHolderItem::window
+    return self.uglySide.call('ritual_get_16QPlaceHolderItem6window')
+
+  @topLevelRect.GET
+  def _getTopLevelRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPlaceHolderItem::topLevelRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPlaceHolderItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QPlaceHolderItem::topLevelRect
+    address = self.uglySide.call(
+        'ritual_get_16QPlaceHolderItem12topLevelRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @objectName.SET
+  def _setObjectName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceHolderItem::objectName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('objectName', value, str)
+    #  writes the data member QString QPlaceHolderItem::objectName
+    self.uglySide.call('ritual_set_16QPlaceHolderItem10objectName', value)
+
+  @hidden.SET
+  def _setHidden(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlaceHolderItem::hidden'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hidden', value, bool)
+    #  writes the data member bool QPlaceHolderItem::hidden
+    self.uglySide.call('ritual_set_16QPlaceHolderItem6hidden', value)
+
+  @window.SET
+  def _setWindow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlaceHolderItem::window'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('window', value, bool)
+    #  writes the data member bool QPlaceHolderItem::window
+    self.uglySide.call('ritual_set_16QPlaceHolderItem6window', value)
+
+  @topLevelRect.SET
+  def _setTopLevelRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPlaceHolderItem::topLevelRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('topLevelRect', value, QRect)
+    #  writes the data member QRect QPlaceHolderItem::topLevelRect
+    self.uglySide.call(
+        'ritual_set_16QPlaceHolderItem12topLevelRect', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,6 +209,18 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceHolderItem:
+    """
+    Gives a new QPlaceHolderItem made by Qt's copy constructor: a C++
+    QPlaceHolderItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceHolderItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceHolderItem:
+    """As '__copy__': C++ copies a QPlaceHolderItem whole."""
+    return QPlaceHolderItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +261,27 @@ class QPlaceHolderItem(CuteMixin, metaclass=MetaCute):
     #  QPlaceHolderItem::QPlaceHolderItem(QWidget *w)
     self._noteCreation(QPlaceHolderItem, lambda: Rituals.call(
         'ritual_ZN16QPlaceHolderItemC1EP7QWidget', self._addressOf(w),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceHolderItem) -> None:
+    """
+    Notes what was given, for Qt's 'QPlaceHolderItem::QPlaceHolderItem(const
+    QPlaceHolderItem &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceholderitem.html#QPlaceHolderItem
+
+    Parameters
+    ----------
+
+    other : QPlaceHolderItem
+      Passed on as a value: Qt reads the C++ QPlaceHolderItem, which stays
+      Python's own.
+    """
+    #  QPlaceHolderItem::QPlaceHolderItem(const QPlaceHolderItem &other)
+    self._noteCreation(QPlaceHolderItem, lambda: Rituals.call(
+        'ritual_ZN16QPlaceHolderItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

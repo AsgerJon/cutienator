@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QV4
@@ -47,7 +49,9 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
   Python can call so far, 11 names in all: 'metaObject', 'list', 'id',
   'isValid', 'append', 'replace', 'at', 'size', 'clear', 'removeLast',
   'activateSignal'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QQmlVMEResolvedList that Python can read are attributes, 3 in all:
+  'm_metaObject', 'm_list', 'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +99,51 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlVMEResolvedList, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_metaObject = Field()
+  m_list = Field()
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_metaObject.GET
+  def _getM_metaObject(self) -> Optional[QQmlVMEMetaObject]:
+    """
+    Reads Qt's data member 'QQmlVMEMetaObject *
+    QQmlVMEResolvedList::m_metaObject'.
+    """
+    #  reads the data member QQmlVMEMetaObject *
+    #      QQmlVMEResolvedList::m_metaObject
+    address = self.uglySide.call(
+        'ritual_get_19QQmlVMEResolvedList12m_metaObject',
+    )
+    from . import QQmlVMEMetaObject
+    return QQmlVMEMetaObject._cuteAt(address)
+
+  @m_list.GET
+  def _getM_list(self) -> Optional[QV4.Heap.Object]:
+    """
+    Reads Qt's data member 'QV4::Heap::Object * QQmlVMEResolvedList::m_list'.
+    """
+    #  reads the data member QV4::Heap::Object * QQmlVMEResolvedList::m_list
+    address = self.uglySide.call('ritual_get_19QQmlVMEResolvedList6m_list')
+    return QV4.Heap.Object._cuteAt(address)
+
+  @m_id.GET
+  def _getM_id(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QQmlVMEResolvedList::m_id'.
+    """
+    #  reads the data member quintptr QQmlVMEResolvedList::m_id
+    return self.uglySide.call('ritual_get_19QQmlVMEResolvedList4m_id')
 
   def metaObject(self) -> Optional[QQmlVMEMetaObject]:
     """
@@ -195,6 +238,48 @@ class QQmlVMEResolvedList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_metaObject.SET
+  def _setM_metaObject(self, value: QQmlVMEMetaObject) -> None:
+    """
+    Writes Qt's data member 'QQmlVMEMetaObject *
+    QQmlVMEResolvedList::m_metaObject'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlVMEMetaObject
+    if not isinstance(value, (QQmlVMEMetaObject, NoneType)):
+      raise TypeException('m_metaObject', value, QQmlVMEMetaObject, NoneType)
+    #  writes the data member QQmlVMEMetaObject *
+    #      QQmlVMEResolvedList::m_metaObject
+    self.uglySide.call(
+        'ritual_set_19QQmlVMEResolvedList12m_metaObject',
+        self._addressOf(value),
+    )
+
+  @m_list.SET
+  def _setM_list(self, value: QV4.Heap.Object) -> None:
+    """
+    Writes Qt's data member 'QV4::Heap::Object *
+    QQmlVMEResolvedList::m_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Heap.Object, NoneType)):
+      raise TypeException('m_list', value, QV4.Heap.Object, NoneType)
+    #  writes the data member QV4::Heap::Object * QQmlVMEResolvedList::m_list
+    self.uglySide.call(
+        'ritual_set_19QQmlVMEResolvedList6m_list', self._addressOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QQmlVMEResolvedList::m_id'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_id', value, int)
+    #  writes the data member quintptr QQmlVMEResolvedList::m_id
+    self.uglySide.call('ritual_set_19QQmlVMEResolvedList4m_id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

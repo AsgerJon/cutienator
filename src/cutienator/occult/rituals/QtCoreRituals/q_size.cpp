@@ -270,3 +270,13 @@ int *ritual_ZN5QSize7rheightEv(
     QSize *self) {
   return &(self->rheight());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSize::QSize(const QSize &other)
+extern "C" Q_DECL_EXPORT
+QSize *ritual_ZN5QSizeC1ERKS_(const QSize *other) {
+  return new QSize(*other);
+}

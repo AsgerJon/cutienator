@@ -127,3 +127,38 @@ void ritual_drop_QLottieSpatialProperty__EasingSegment_QPointF(
     EasingSegment<QPointF> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLottieSpatialProperty::QLottieSpatialProperty()
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_ZN22QLottieSpatialPropertyC1Ev() {
+  return new QLottieSpatialProperty();
+}
+
+//  QLottieSpatialProperty::QLottieSpatialProperty(const
+//      QLottieSpatialProperty &other)
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_ZN22QLottieSpatialPropertyC1ERKS_(
+    const QLottieSpatialProperty *other) {
+  return new QLottieSpatialProperty(*other);
+}
+
+//  reads the data member QList<QPainterPath>
+//      QLottieSpatialProperty::m_subPaths
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath> *ritual_get_22QLottieSpatialProperty10m_subPaths(
+    QLottieSpatialProperty *self) {
+  return &self->m_subPaths;
+}
+
+//  writes the data member QList<QPainterPath>
+//      QLottieSpatialProperty::m_subPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QLottieSpatialProperty10m_subPaths(
+    QLottieSpatialProperty *self,
+    const QList<QPainterPath> *value) {
+  self->m_subPaths = *value;
+}

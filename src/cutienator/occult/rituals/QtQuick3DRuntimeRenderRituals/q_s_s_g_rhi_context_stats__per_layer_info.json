@@ -8,6 +8,27 @@
     "ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1Ev": ["address"],
     "ritual_ZN19QSSGRhiContextStats12PerLayerInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats12PerLayerInfo12renderPasses": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats12PerLayerInfo12renderPasses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats12PerLayerInfo18externalRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats12PerLayerInfo18externalRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats12PerLayerInfo22currentRenderPassIndex": [
+      "int", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats12PerLayerInfo22currentRenderPassIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

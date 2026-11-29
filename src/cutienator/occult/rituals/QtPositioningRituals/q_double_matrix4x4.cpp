@@ -619,3 +619,28 @@ double *ritual_ZN16QDoubleMatrix4x44dataEv(
     QDoubleMatrix4x4 *self) {
   return self->data();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDoubleMatrix4x4::QDoubleMatrix4x4(const QDoubleMatrix4x4 &other)
+extern "C" Q_DECL_EXPORT
+QDoubleMatrix4x4 *ritual_ZN16QDoubleMatrix4x4C1ERKS_(
+    const QDoubleMatrix4x4 *other) {
+  return new QDoubleMatrix4x4(*other);
+}
+
+//  reads the data member int QDoubleMatrix4x4::flagBits
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QDoubleMatrix4x48flagBits(QDoubleMatrix4x4 *self) {
+  return self->flagBits;
+}
+
+//  writes the data member int QDoubleMatrix4x4::flagBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDoubleMatrix4x48flagBits(
+    QDoubleMatrix4x4 *self,
+    int value) {
+  self->flagBits = value;
+}

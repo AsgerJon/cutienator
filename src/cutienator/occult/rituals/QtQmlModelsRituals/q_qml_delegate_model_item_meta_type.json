@@ -32,6 +32,24 @@
     ],
     "ritual_ZNK29QQmlDelegateModelItemMetaType16emitModelChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQmlDelegateModelItemMetaType8v4Engine": [
+      "address", "address"
+    ],
+    "ritual_get_29QQmlDelegateModelItemMetaType10groupNames": [
+      "address", "address"
+    ],
+    "ritual_get_29QQmlDelegateModelItemMetaType14modelItemProto": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlDelegateModelItemMetaType14modelItemProto": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QQmlDelegateModelItemMetaType9modelKind": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_29QQmlDelegateModelItemMetaType9modelKind": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

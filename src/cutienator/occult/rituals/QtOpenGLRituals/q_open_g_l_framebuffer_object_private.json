@@ -12,6 +12,69 @@
     ],
     "ritual_ZNK31QOpenGLFramebufferObjectPrivate3fboEv": [
       "unsigned int", "address"
+    ],
+    "ritual_ZN31QOpenGLFramebufferObjectPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate9fbo_guard": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate9fbo_guard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate18depth_buffer_guard": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate18depth_buffer_guard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate20stencil_buffer_guard": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate20stencil_buffer_guard": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate6target": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate6target": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate6dsSize": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate6dsSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate6format": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate6format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate16requestedSamples": [
+      "int", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate16requestedSamples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate5valid": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate5valid": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate14fbo_attachment": [
+      "int", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate14fbo_attachment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QOpenGLFramebufferObjectPrivate5funcs": [
+      "address", "address"
+    ],
+    "ritual_set_31QOpenGLFramebufferObjectPrivate5funcs": [
+      "nothing", "address", "address"
     ]
   }
 }

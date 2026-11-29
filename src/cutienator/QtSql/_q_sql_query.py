@@ -71,6 +71,8 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QSqlQuery::~QSqlQuery()': the destructor: Python removes its C++
     QSqlQuery by it, and has no other use for it.
+  - Qt's 'reads the data member QSqlQueryPrivate * QSqlQuery::d': gives
+    'QSqlQueryPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -607,6 +609,17 @@ class QSqlQuery(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSqlQuery:
+    """
+    Gives a new QSqlQuery made by Qt's copy constructor: a C++ QSqlQuery of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSqlQuery(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlQuery:
+    """As '__copy__': C++ copies a QSqlQuery whole."""
+    return QSqlQuery(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

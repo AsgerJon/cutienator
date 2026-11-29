@@ -309,3 +309,97 @@ QRhiTexture::Format ritual_own_ZNK15QVkRenderBuffer13backingFormatEv(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member VkDeviceMemory QVkRenderBuffer::memory
+extern "C" Q_DECL_EXPORT
+VkDeviceMemory ritual_get_15QVkRenderBuffer6memory(QVkRenderBuffer *self) {
+  return self->memory;
+}
+
+//  writes the data member VkDeviceMemory QVkRenderBuffer::memory
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QVkRenderBuffer6memory(
+    QVkRenderBuffer *self,
+    VkDeviceMemory value) {
+  self->memory = value;
+}
+
+//  reads the data member VkImage QVkRenderBuffer::image
+extern "C" Q_DECL_EXPORT
+VkImage ritual_get_15QVkRenderBuffer5image(QVkRenderBuffer *self) {
+  return self->image;
+}
+
+//  writes the data member VkImage QVkRenderBuffer::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QVkRenderBuffer5image(
+    QVkRenderBuffer *self,
+    VkImage value) {
+  self->image = value;
+}
+
+//  reads the data member VkImageView QVkRenderBuffer::imageView
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_15QVkRenderBuffer9imageView(QVkRenderBuffer *self) {
+  return self->imageView;
+}
+
+//  writes the data member VkImageView QVkRenderBuffer::imageView
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QVkRenderBuffer9imageView(
+    QVkRenderBuffer *self,
+    VkImageView value) {
+  self->imageView = value;
+}
+
+//  reads the data member QVkTexture * QVkRenderBuffer::backingTexture
+extern "C" Q_DECL_EXPORT
+QVkTexture *ritual_get_15QVkRenderBuffer14backingTexture(
+    QVkRenderBuffer *self) {
+  return self->backingTexture;
+}
+
+//  writes the data member QVkTexture * QVkRenderBuffer::backingTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QVkRenderBuffer14backingTexture(
+    QVkRenderBuffer *self,
+    QVkTexture *value) {
+  self->backingTexture = value;
+}
+
+//  reads the data member int QVkRenderBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QVkRenderBuffer19lastActiveFrameSlot(
+    QVkRenderBuffer *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkRenderBuffer::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QVkRenderBuffer19lastActiveFrameSlot(
+    QVkRenderBuffer *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  reads the data member uint QVkRenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QVkRenderBuffer10generation(QVkRenderBuffer *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QVkRenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QVkRenderBuffer10generation(
+    QVkRenderBuffer *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

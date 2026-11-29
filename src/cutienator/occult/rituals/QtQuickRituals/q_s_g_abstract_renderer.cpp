@@ -543,3 +543,47 @@ void ritual_own_ZN19QSGAbstractRenderer17renderSceneInlineEv(
     QSGAbstractRenderer *self) {
   self->QSGAbstractRenderer::renderSceneInline();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSGAbstractRenderer *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGAbstractRenderer *> *ritual_list_make_QSGAbstractRenderer_ptr() {
+  return new QList<QSGAbstractRenderer *>();
+}
+
+//  void QList<QSGAbstractRenderer *>::append(const QSGAbstractRenderer *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGAbstractRenderer_ptr(
+    QList<QSGAbstractRenderer *> *self,
+    QSGAbstractRenderer *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGAbstractRenderer *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGAbstractRenderer_ptr(
+    const QList<QSGAbstractRenderer *> *self) {
+  return self->size();
+}
+
+//  const QSGAbstractRenderer * &QList<QSGAbstractRenderer *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QSGAbstractRenderer *ritual_list_at_QSGAbstractRenderer_ptr(
+    const QList<QSGAbstractRenderer *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGAbstractRenderer *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGAbstractRenderer_ptr(
+    QList<QSGAbstractRenderer *> *self) {
+  delete self;
+}

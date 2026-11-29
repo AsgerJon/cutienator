@@ -10,6 +10,8 @@
     ],
     "ritual_ZN11QNmeaReaderD1Ev": ["nothing", "address"],
     "ritual_ZN11QNmeaReader17readAvailableDataEv": ["nothing", "address"],
-    "ritual_take_QNmeaReader": ["bool", "address", "chars", "address"]
+    "ritual_take_QNmeaReader": ["bool", "address", "chars", "address"],
+    "ritual_get_11QNmeaReader7m_proxy": ["address", "address"],
+    "ritual_set_11QNmeaReader7m_proxy": ["nothing", "address", "address"]
   }
 }

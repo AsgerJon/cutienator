@@ -78,3 +78,97 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QThreadData11clearEventsEv(QThreadData *self) {
   self->clearEvents();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QThreadData::_ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_11QThreadData4_ref(QThreadData *self) {
+  return &self->_ref;
+}
+
+//  writes the data member QAtomicInt QThreadData::_ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData4_ref(
+    QThreadData *self,
+    const QAtomicInt *value) {
+  self->_ref = *value;
+}
+
+//  reads the data member int QThreadData::loopLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QThreadData9loopLevel(QThreadData *self) {
+  return self->loopLevel;
+}
+
+//  writes the data member int QThreadData::loopLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData9loopLevel(QThreadData *self, int value) {
+  self->loopLevel = value;
+}
+
+//  reads the data member int QThreadData::scopeLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QThreadData10scopeLevel(QThreadData *self) {
+  return self->scopeLevel;
+}
+
+//  writes the data member int QThreadData::scopeLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData10scopeLevel(QThreadData *self, int value) {
+  self->scopeLevel = value;
+}
+
+//  reads the data member bool QThreadData::quitNow
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QThreadData7quitNow(QThreadData *self) {
+  return self->quitNow;
+}
+
+//  writes the data member bool QThreadData::quitNow
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData7quitNow(QThreadData *self, bool value) {
+  self->quitNow = value;
+}
+
+//  reads the data member bool QThreadData::canWait
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QThreadData7canWait(QThreadData *self) {
+  return self->canWait;
+}
+
+//  writes the data member bool QThreadData::canWait
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData7canWait(QThreadData *self, bool value) {
+  self->canWait = value;
+}
+
+//  reads the data member bool QThreadData::isAdopted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QThreadData9isAdopted(QThreadData *self) {
+  return self->isAdopted;
+}
+
+//  writes the data member bool QThreadData::isAdopted
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData9isAdopted(QThreadData *self, bool value) {
+  self->isAdopted = value;
+}
+
+//  reads the data member bool QThreadData::requiresCoreApplication
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QThreadData23requiresCoreApplication(QThreadData *self) {
+  return self->requiresCoreApplication;
+}
+
+//  writes the data member bool QThreadData::requiresCoreApplication
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadData23requiresCoreApplication(
+    QThreadData *self,
+    bool value) {
+  self->requiresCoreApplication = value;
+}

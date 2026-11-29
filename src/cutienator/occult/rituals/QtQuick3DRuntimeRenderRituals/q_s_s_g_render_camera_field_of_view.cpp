@@ -139,3 +139,54 @@ QSSGRenderCameraFieldOfView * ritual_ZN27QSSGRenderCameraFieldOfView11fromRadian
   return new QSSGRenderCameraFieldOfView(
       QSSGRenderCameraFieldOfView::fromRadians<QSSGRenderCameraFieldOfView::Orientation::Horizontal>(fov));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QSSGRenderCameraFieldOfView::fovDegrees
+extern "C" Q_DECL_EXPORT
+float ritual_get_27QSSGRenderCameraFieldOfView10fovDegrees(
+    QSSGRenderCameraFieldOfView *self) {
+  return self->fovDegrees;
+}
+
+//  writes the data member float QSSGRenderCameraFieldOfView::fovDegrees
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderCameraFieldOfView10fovDegrees(
+    QSSGRenderCameraFieldOfView *self,
+    float value) {
+  self->fovDegrees = value;
+}
+
+//  reads the data member float QSSGRenderCameraFieldOfView::fovRadians
+extern "C" Q_DECL_EXPORT
+float ritual_get_27QSSGRenderCameraFieldOfView10fovRadians(
+    QSSGRenderCameraFieldOfView *self) {
+  return self->fovRadians;
+}
+
+//  writes the data member float QSSGRenderCameraFieldOfView::fovRadians
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderCameraFieldOfView10fovRadians(
+    QSSGRenderCameraFieldOfView *self,
+    float value) {
+  self->fovRadians = value;
+}
+
+//  reads the data member Orientation
+//      QSSGRenderCameraFieldOfView::fovOrientation
+extern "C" Q_DECL_EXPORT
+QSSGRenderCameraFieldOfView::Orientation ritual_get_27QSSGRenderCameraFieldOfView14fovOrientation(
+    QSSGRenderCameraFieldOfView *self) {
+  return self->fovOrientation;
+}
+
+//  writes the data member Orientation
+//      QSSGRenderCameraFieldOfView::fovOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSSGRenderCameraFieldOfView14fovOrientation(
+    QSSGRenderCameraFieldOfView *self,
+    QSSGRenderCameraFieldOfView::Orientation value) {
+  self->fovOrientation = value;
+}

@@ -20,3 +20,21 @@ void ritual_ZN25QPlaneGeometryViewForeignD1Ev(
     QPlaneGeometryViewForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlaneGeometryViewForeign::QPlaneGeometryViewForeign()
+extern "C" Q_DECL_EXPORT
+QPlaneGeometryViewForeign *ritual_ZN25QPlaneGeometryViewForeignC1Ev() {
+  return new QPlaneGeometryViewForeign();
+}
+
+//  QPlaneGeometryViewForeign::QPlaneGeometryViewForeign(const
+//      QPlaneGeometryViewForeign &other)
+extern "C" Q_DECL_EXPORT
+QPlaneGeometryViewForeign *ritual_ZN25QPlaneGeometryViewForeignC1ERKS_(
+    const QPlaneGeometryViewForeign *other) {
+  return new QPlaneGeometryViewForeign(*other);
+}

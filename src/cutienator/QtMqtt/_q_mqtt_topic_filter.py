@@ -222,6 +222,18 @@ class QMqttTopicFilter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttTopicFilter:
+    """
+    Gives a new QMqttTopicFilter made by Qt's copy constructor: a C++
+    QMqttTopicFilter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMqttTopicFilter(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttTopicFilter:
+    """As '__copy__': C++ copies a QMqttTopicFilter whole."""
+    return QMqttTopicFilter(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QMqttTopicFilter) -> bool:
     """

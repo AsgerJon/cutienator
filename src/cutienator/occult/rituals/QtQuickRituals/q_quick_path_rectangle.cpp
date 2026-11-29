@@ -476,3 +476,56 @@ void ritual_ZN19QQuickPathRectangle22emitCornerBevelChangedEN2Qt6CornerE(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member qreal QQuickPathRectangle::_width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickPathRectangle6_width(QQuickPathRectangle *self) {
+  return self->_width;
+}
+
+//  writes the data member qreal QQuickPathRectangle::_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickPathRectangle6_width(
+    QQuickPathRectangle *self,
+    qreal value) {
+  self->_width = value;
+}
+
+//  reads the data member qreal QQuickPathRectangle::_height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickPathRectangle7_height(QQuickPathRectangle *self) {
+  return self->_height;
+}
+
+//  writes the data member qreal QQuickPathRectangle::_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickPathRectangle7_height(
+    QQuickPathRectangle *self,
+    qreal value) {
+  self->_height = value;
+}
+
+//  reads the data member qreal QQuickPathRectangle::_strokeAdjustment
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickPathRectangle17_strokeAdjustment(
+    QQuickPathRectangle *self) {
+  return self->_strokeAdjustment;
+}
+
+//  writes the data member qreal QQuickPathRectangle::_strokeAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickPathRectangle17_strokeAdjustment(
+    QQuickPathRectangle *self,
+    qreal value) {
+  self->_strokeAdjustment = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

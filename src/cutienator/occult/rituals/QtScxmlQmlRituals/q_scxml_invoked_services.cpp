@@ -192,3 +192,45 @@ void ritual_drop_QScxmlInvokedServices__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QMetaObject::Connection
+//      QScxmlInvokedServices::m_serviceConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_21QScxmlInvokedServices19m_serviceConnection(
+    QScxmlInvokedServices *self) {
+  return &self->m_serviceConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QScxmlInvokedServices::m_serviceConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlInvokedServices19m_serviceConnection(
+    QScxmlInvokedServices *self,
+    const QMetaObject::Connection *value) {
+  self->m_serviceConnection = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QScxmlInvokedServices::m_qmlChildren
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_21QScxmlInvokedServices13m_qmlChildren(
+    QScxmlInvokedServices *self) {
+  return &self->m_qmlChildren;
+}
+
+//  writes the data member QList<QObject *>
+//      QScxmlInvokedServices::m_qmlChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlInvokedServices13m_qmlChildren(
+    QScxmlInvokedServices *self,
+    const QList<QObject *> *value) {
+  self->m_qmlChildren = *value;
+}

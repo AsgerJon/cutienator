@@ -314,3 +314,188 @@ bool ritual_take_ScatterSeriesRenderCache(
     void *call) {
   return static_cast<CuteScatterSeriesRenderCache *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtDataVisualization/6.12.0/QtDataVisualization/private/scatterrenderitem_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member ScatterRenderItemArray
+//      ScatterSeriesRenderCache::m_renderArray
+extern "C" Q_DECL_EXPORT
+QList<ScatterRenderItem> *ritual_get_24ScatterSeriesRenderCache13m_renderArray(
+    ScatterSeriesRenderCache *self) {
+  return &self->m_renderArray;
+}
+
+//  writes the data member ScatterRenderItemArray
+//      ScatterSeriesRenderCache::m_renderArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache13m_renderArray(
+    ScatterSeriesRenderCache *self,
+    const QList<ScatterRenderItem> *value) {
+  self->m_renderArray = *value;
+}
+
+//  reads the data member float ScatterSeriesRenderCache::m_itemSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_24ScatterSeriesRenderCache10m_itemSize(
+    ScatterSeriesRenderCache *self) {
+  return self->m_itemSize;
+}
+
+//  writes the data member float ScatterSeriesRenderCache::m_itemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache10m_itemSize(
+    ScatterSeriesRenderCache *self,
+    float value) {
+  self->m_itemSize = value;
+}
+
+//  reads the data member int
+//      ScatterSeriesRenderCache::m_selectionIndexOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_24ScatterSeriesRenderCache22m_selectionIndexOffset(
+    ScatterSeriesRenderCache *self) {
+  return self->m_selectionIndexOffset;
+}
+
+//  writes the data member int
+//      ScatterSeriesRenderCache::m_selectionIndexOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache22m_selectionIndexOffset(
+    ScatterSeriesRenderCache *self,
+    int value) {
+  self->m_selectionIndexOffset = value;
+}
+
+//  reads the data member bool ScatterSeriesRenderCache::m_staticBufferDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24ScatterSeriesRenderCache19m_staticBufferDirty(
+    ScatterSeriesRenderCache *self) {
+  return self->m_staticBufferDirty;
+}
+
+//  writes the data member bool ScatterSeriesRenderCache::m_staticBufferDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache19m_staticBufferDirty(
+    ScatterSeriesRenderCache *self,
+    bool value) {
+  self->m_staticBufferDirty = value;
+}
+
+//  reads the data member int ScatterSeriesRenderCache::m_oldRenderArraySize
+extern "C" Q_DECL_EXPORT
+int ritual_get_24ScatterSeriesRenderCache20m_oldRenderArraySize(
+    ScatterSeriesRenderCache *self) {
+  return self->m_oldRenderArraySize;
+}
+
+//  writes the data member int ScatterSeriesRenderCache::m_oldRenderArraySize
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache20m_oldRenderArraySize(
+    ScatterSeriesRenderCache *self,
+    int value) {
+  self->m_oldRenderArraySize = value;
+}
+
+//  reads the data member QString ScatterSeriesRenderCache::m_oldMeshFileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24ScatterSeriesRenderCache17m_oldMeshFileName(
+    ScatterSeriesRenderCache *self) {
+  return new QString(self->m_oldMeshFileName);
+}
+
+//  writes the data member QString
+//      ScatterSeriesRenderCache::m_oldMeshFileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache17m_oldMeshFileName(
+    ScatterSeriesRenderCache *self,
+    const QString *value) {
+  self->m_oldMeshFileName = *value;
+}
+
+//  reads the data member ScatterObjectBufferHelper *
+//      ScatterSeriesRenderCache::m_scatterBufferObj
+extern "C" Q_DECL_EXPORT
+ScatterObjectBufferHelper *ritual_get_24ScatterSeriesRenderCache18m_scatterBufferObj(
+    ScatterSeriesRenderCache *self) {
+  return self->m_scatterBufferObj;
+}
+
+//  writes the data member ScatterObjectBufferHelper *
+//      ScatterSeriesRenderCache::m_scatterBufferObj
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache18m_scatterBufferObj(
+    ScatterSeriesRenderCache *self,
+    ScatterObjectBufferHelper *value) {
+  self->m_scatterBufferObj = value;
+}
+
+//  reads the data member ScatterPointBufferHelper *
+//      ScatterSeriesRenderCache::m_scatterBufferPoints
+extern "C" Q_DECL_EXPORT
+ScatterPointBufferHelper *ritual_get_24ScatterSeriesRenderCache21m_scatterBufferPoints(
+    ScatterSeriesRenderCache *self) {
+  return self->m_scatterBufferPoints;
+}
+
+//  writes the data member ScatterPointBufferHelper *
+//      ScatterSeriesRenderCache::m_scatterBufferPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache21m_scatterBufferPoints(
+    ScatterSeriesRenderCache *self,
+    ScatterPointBufferHelper *value) {
+  self->m_scatterBufferPoints = value;
+}
+
+//  reads the data member QList<int>
+//      ScatterSeriesRenderCache::m_updateIndices
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_24ScatterSeriesRenderCache15m_updateIndices(
+    ScatterSeriesRenderCache *self) {
+  return &self->m_updateIndices;
+}
+
+//  writes the data member QList<int>
+//      ScatterSeriesRenderCache::m_updateIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache15m_updateIndices(
+    ScatterSeriesRenderCache *self,
+    const QList<int> *value) {
+  self->m_updateIndices = *value;
+}
+
+//  reads the data member QList<int>
+//      ScatterSeriesRenderCache::m_bufferIndices
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_24ScatterSeriesRenderCache15m_bufferIndices(
+    ScatterSeriesRenderCache *self) {
+  return &self->m_bufferIndices;
+}
+
+//  writes the data member QList<int>
+//      ScatterSeriesRenderCache::m_bufferIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache15m_bufferIndices(
+    ScatterSeriesRenderCache *self,
+    const QList<int> *value) {
+  self->m_bufferIndices = *value;
+}
+
+//  reads the data member bool ScatterSeriesRenderCache::m_visibilityChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24ScatterSeriesRenderCache19m_visibilityChanged(
+    ScatterSeriesRenderCache *self) {
+  return self->m_visibilityChanged;
+}
+
+//  writes the data member bool ScatterSeriesRenderCache::m_visibilityChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_24ScatterSeriesRenderCache19m_visibilityChanged(
+    ScatterSeriesRenderCache *self,
+    bool value) {
+  self->m_visibilityChanged = value;
+}

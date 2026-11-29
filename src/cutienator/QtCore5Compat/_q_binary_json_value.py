@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonValue that has a ritual and that Python
   can call so far, 4 names in all: 'type', 'toBool', 'toDouble', 'toString'.
-  It can be made from Python, in 7 ways; see '__init__'.
+  It can be made from Python, in 7 ways; see '__init__'. The data members of
+  Qt's QBinaryJsonValue that Python can read are attributes, 3 in all:
+  'stringData', 'd', 't'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,49 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  stringData = Field()
+  d = Field()
+  t = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stringData.GET
+  def _getStringData(self) -> str:
+    """
+    Reads Qt's data member 'QString QBinaryJsonValue::stringData'.
+    """
+    #  reads the data member QString QBinaryJsonValue::stringData
+    return self.uglySide.call('ritual_get_16QBinaryJsonValue10stringData')
+
+  @d.GET
+  def _getD(self) -> Optional[QBinaryJsonPrivate.MutableData]:
+    """
+    Reads Qt's data member 'QBinaryJsonPrivate::MutableData *
+    QBinaryJsonValue::d'.
+    """
+    #  reads the data member QBinaryJsonPrivate::MutableData *
+    #      QBinaryJsonValue::d
+    address = self.uglySide.call('ritual_get_16QBinaryJsonValue1d')
+    return QBinaryJsonPrivate.MutableData._cuteAt(address)
+
+  @t.GET
+  def _getT(self) -> QJsonValue.Type:
+    """
+    Reads Qt's data member 'QJsonValue::Type QBinaryJsonValue::t'.
+    """
+    #  reads the data member QJsonValue::Type QBinaryJsonValue::t
+    return QJsonValue.Type(self.uglySide.call(
+        'ritual_get_16QBinaryJsonValue1t',
+    ))
 
   def type(self) -> QJsonValue.Type:
     """
@@ -167,6 +208,44 @@ class QBinaryJsonValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stringData.SET
+  def _setStringData(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QBinaryJsonValue::stringData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('stringData', value, str)
+    #  writes the data member QString QBinaryJsonValue::stringData
+    self.uglySide.call('ritual_set_16QBinaryJsonValue10stringData', value)
+
+  @d.SET
+  def _setD(self, value: QBinaryJsonPrivate.MutableData) -> None:
+    """
+    Writes Qt's data member 'QBinaryJsonPrivate::MutableData *
+    QBinaryJsonValue::d'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.MutableData, NoneType)):
+      raise TypeException(
+          'd', value, QBinaryJsonPrivate.MutableData, NoneType)
+    #  writes the data member QBinaryJsonPrivate::MutableData *
+    #      QBinaryJsonValue::d
+    self.uglySide.call(
+        'ritual_set_16QBinaryJsonValue1d', self._addressOf(value),
+    )
+
+  @t.SET
+  def _setT(self, value: QJsonValue.Type) -> None:
+    """
+    Writes Qt's data member 'QJsonValue::Type QBinaryJsonValue::t'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QJsonValue.Type):
+      raise TypeException('t', value, QJsonValue.Type)
+    #  writes the data member QJsonValue::Type QBinaryJsonValue::t
+    self.uglySide.call('ritual_set_16QBinaryJsonValue1t', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

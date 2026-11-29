@@ -14,6 +14,18 @@
     "ritual_ZN34QWaylandCompositorExtensionPrivateC1Ev": ["address"],
     "ritual_ZN34QWaylandCompositorExtensionPrivate3getEP27QWaylandCompositorExtension": [
       "address", "address"
+    ],
+    "ritual_get_34QWaylandCompositorExtensionPrivate19extension_container": [
+      "address", "address"
+    ],
+    "ritual_set_34QWaylandCompositorExtensionPrivate19extension_container": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QWaylandCompositorExtensionPrivate11initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_34QWaylandCompositorExtensionPrivate11initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

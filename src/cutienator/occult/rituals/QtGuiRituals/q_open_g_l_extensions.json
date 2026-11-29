@@ -30,6 +30,7 @@
     "ritual_ZNK17QOpenGLExtensions1dEv": ["address", "address"],
     "ritual_ZN17QOpenGLExtensions13isInitializedEPK23QOpenGLFunctionsPrivate": [
       "bool", "address"
-    ]
+    ],
+    "ritual_ZN17QOpenGLExtensionsC1ERKS_": ["address", "address"]
   }
 }

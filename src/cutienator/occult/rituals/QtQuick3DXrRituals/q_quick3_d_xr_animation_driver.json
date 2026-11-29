@@ -22,6 +22,16 @@
     ],
     "ritual_own_ZN25QQuick3DXrAnimationDriver5startEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QQuick3DXrAnimationDriver6m_step": ["int", "address"],
+    "ritual_set_25QQuick3DXrAnimationDriver6m_step": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuick3DXrAnimationDriver9m_elapsed": [
+      "long long", "address"
+    ],
+    "ritual_set_25QQuick3DXrAnimationDriver9m_elapsed": [
+      "nothing", "address", "long long"
     ]
   }
 }

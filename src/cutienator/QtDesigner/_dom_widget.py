@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,7 +63,12 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
   'elementAction', 'setElementAction', 'elementActionGroup',
   'setElementActionGroup', 'elementAddAction', 'setElementAddAction',
   'elementZOrder', 'setElementZOrder'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's DomWidget that Python can read are
+  attributes, 19 in all: 'm_attr_class', 'm_has_attr_class', 'm_attr_name',
+  'm_has_attr_name', 'm_attr_native', 'm_has_attr_native', 'm_children',
+  'm_class', 'm_property', 'm_attribute', 'm_row', 'm_column', 'm_item',
+  'm_layout', 'm_widget', 'm_action', 'm_actionGroup', 'm_addAction',
+  'm_zOrder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +110,237 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomWidget, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_class = Field()
+  m_has_attr_class = Field()
+  m_attr_name = Field()
+  m_has_attr_name = Field()
+  m_attr_native = Field()
+  m_has_attr_native = Field()
+  m_children = Field()
+  m_class = Field()
+  m_property = Field()
+  m_attribute = Field()
+  m_row = Field()
+  m_column = Field()
+  m_item = Field()
+  m_layout = Field()
+  m_widget = Field()
+  m_action = Field()
+  m_actionGroup = Field()
+  m_addAction = Field()
+  m_zOrder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_class.GET
+  def _getM_attr_class(self) -> str:
+    """
+    Reads Qt's data member 'QString DomWidget::m_attr_class'.
+    """
+    #  reads the data member QString DomWidget::m_attr_class
+    return self.uglySide.call('ritual_get_9DomWidget12m_attr_class')
+
+  @m_has_attr_class.GET
+  def _getM_has_attr_class(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomWidget::m_has_attr_class'.
+    """
+    #  reads the data member bool DomWidget::m_has_attr_class
+    return self.uglySide.call('ritual_get_9DomWidget16m_has_attr_class')
+
+  @m_attr_name.GET
+  def _getM_attr_name(self) -> str:
+    """
+    Reads Qt's data member 'QString DomWidget::m_attr_name'.
+    """
+    #  reads the data member QString DomWidget::m_attr_name
+    return self.uglySide.call('ritual_get_9DomWidget11m_attr_name')
+
+  @m_has_attr_name.GET
+  def _getM_has_attr_name(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomWidget::m_has_attr_name'.
+    """
+    #  reads the data member bool DomWidget::m_has_attr_name
+    return self.uglySide.call('ritual_get_9DomWidget15m_has_attr_name')
+
+  @m_attr_native.GET
+  def _getM_attr_native(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomWidget::m_attr_native'.
+    """
+    #  reads the data member bool DomWidget::m_attr_native
+    return self.uglySide.call('ritual_get_9DomWidget13m_attr_native')
+
+  @m_has_attr_native.GET
+  def _getM_has_attr_native(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomWidget::m_has_attr_native'.
+    """
+    #  reads the data member bool DomWidget::m_has_attr_native
+    return self.uglySide.call('ritual_get_9DomWidget17m_has_attr_native')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomWidget::m_children'.
+    """
+    #  reads the data member uint DomWidget::m_children
+    return self.uglySide.call('ritual_get_9DomWidget10m_children')
+
+  @m_class.GET
+  def _getM_class(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DomWidget::m_class' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList DomWidget::m_class
+    address = self.uglySide.call('ritual_get_9DomWidget7m_class')
+    return QStringList._cuteInside(address, self)
+
+  @m_property.GET
+  def _getM_property(self) -> QList[DomProperty]:
+    """
+    Reads Qt's data member 'QList<DomProperty *> DomWidget::m_property' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomWidget. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<DomProperty *> DomWidget::m_property
+    address = self.uglySide.call('ritual_get_9DomWidget10m_property')
+    from . import DomProperty
+    return QList[DomProperty]._cuteInside(address, self)
+
+  @m_attribute.GET
+  def _getM_attribute(self) -> QList[DomProperty]:
+    """
+    Reads Qt's data member 'QList<DomProperty *> DomWidget::m_attribute' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomWidget. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<DomProperty *> DomWidget::m_attribute
+    address = self.uglySide.call('ritual_get_9DomWidget11m_attribute')
+    from . import DomProperty
+    return QList[DomProperty]._cuteInside(address, self)
+
+  @m_row.GET
+  def _getM_row(self) -> QList[DomRow]:
+    """
+    Reads Qt's data member 'QList<DomRow *> DomWidget::m_row' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomRow *> DomWidget::m_row
+    address = self.uglySide.call('ritual_get_9DomWidget5m_row')
+    from . import DomRow
+    return QList[DomRow]._cuteInside(address, self)
+
+  @m_column.GET
+  def _getM_column(self) -> QList[DomColumn]:
+    """
+    Reads Qt's data member 'QList<DomColumn *> DomWidget::m_column' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomColumn *> DomWidget::m_column
+    address = self.uglySide.call('ritual_get_9DomWidget8m_column')
+    from . import DomColumn
+    return QList[DomColumn]._cuteInside(address, self)
+
+  @m_item.GET
+  def _getM_item(self) -> QList[DomItem]:
+    """
+    Reads Qt's data member 'QList<DomItem *> DomWidget::m_item' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomItem *> DomWidget::m_item
+    address = self.uglySide.call('ritual_get_9DomWidget6m_item')
+    from . import DomItem
+    return QList[DomItem]._cuteInside(address, self)
+
+  @m_layout.GET
+  def _getM_layout(self) -> QList[DomLayout]:
+    """
+    Reads Qt's data member 'QList<DomLayout *> DomWidget::m_layout' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomLayout *> DomWidget::m_layout
+    address = self.uglySide.call('ritual_get_9DomWidget8m_layout')
+    from . import DomLayout
+    return QList[DomLayout]._cuteInside(address, self)
+
+  @m_widget.GET
+  def _getM_widget(self) -> QList[DomWidget]:
+    """
+    Reads Qt's data member 'QList<DomWidget *> DomWidget::m_widget' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomWidget *> DomWidget::m_widget
+    address = self.uglySide.call('ritual_get_9DomWidget8m_widget')
+    return QList[DomWidget]._cuteInside(address, self)
+
+  @m_action.GET
+  def _getM_action(self) -> QList[DomAction]:
+    """
+    Reads Qt's data member 'QList<DomAction *> DomWidget::m_action' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomAction *> DomWidget::m_action
+    address = self.uglySide.call('ritual_get_9DomWidget8m_action')
+    from . import DomAction
+    return QList[DomAction]._cuteInside(address, self)
+
+  @m_actionGroup.GET
+  def _getM_actionGroup(self) -> QList[DomActionGroup]:
+    """
+    Reads Qt's data member 'QList<DomActionGroup *> DomWidget::m_actionGroup'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DomWidget. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<DomActionGroup *> DomWidget::m_actionGroup
+    address = self.uglySide.call('ritual_get_9DomWidget13m_actionGroup')
+    from . import DomActionGroup
+    return QList[DomActionGroup]._cuteInside(address, self)
+
+  @m_addAction.GET
+  def _getM_addAction(self) -> QList[DomActionRef]:
+    """
+    Reads Qt's data member 'QList<DomActionRef *> DomWidget::m_addAction' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomWidget. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<DomActionRef *> DomWidget::m_addAction
+    address = self.uglySide.call('ritual_get_9DomWidget11m_addAction')
+    from . import DomActionRef
+    return QList[DomActionRef]._cuteInside(address, self)
+
+  @m_zOrder.GET
+  def _getM_zOrder(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DomWidget::m_zOrder' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this DomWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList DomWidget::m_zOrder
+    address = self.uglySide.call('ritual_get_9DomWidget8m_zOrder')
+    return QStringList._cuteInside(address, self)
 
   def hasAttributeClass(self) -> bool:
     """
@@ -383,6 +615,268 @@ class DomWidget(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_class.SET
+  def _setM_attr_class(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomWidget::m_attr_class'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_class', value, str)
+    #  writes the data member QString DomWidget::m_attr_class
+    self.uglySide.call('ritual_set_9DomWidget12m_attr_class', value)
+
+  @m_has_attr_class.SET
+  def _setM_has_attr_class(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomWidget::m_has_attr_class'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_class', value, bool)
+    #  writes the data member bool DomWidget::m_has_attr_class
+    self.uglySide.call('ritual_set_9DomWidget16m_has_attr_class', value)
+
+  @m_attr_name.SET
+  def _setM_attr_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomWidget::m_attr_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_name', value, str)
+    #  writes the data member QString DomWidget::m_attr_name
+    self.uglySide.call('ritual_set_9DomWidget11m_attr_name', value)
+
+  @m_has_attr_name.SET
+  def _setM_has_attr_name(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomWidget::m_has_attr_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_name', value, bool)
+    #  writes the data member bool DomWidget::m_has_attr_name
+    self.uglySide.call('ritual_set_9DomWidget15m_has_attr_name', value)
+
+  @m_attr_native.SET
+  def _setM_attr_native(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomWidget::m_attr_native'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_attr_native', value, bool)
+    #  writes the data member bool DomWidget::m_attr_native
+    self.uglySide.call('ritual_set_9DomWidget13m_attr_native', value)
+
+  @m_has_attr_native.SET
+  def _setM_has_attr_native(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomWidget::m_has_attr_native'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_native', value, bool)
+    #  writes the data member bool DomWidget::m_has_attr_native
+    self.uglySide.call('ritual_set_9DomWidget17m_has_attr_native', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomWidget::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomWidget::m_children
+    self.uglySide.call('ritual_set_9DomWidget10m_children', value)
+
+  @m_class.SET
+  def _setM_class(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DomWidget::m_class'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_class', value, QStringList)
+    #  writes the data member QStringList DomWidget::m_class
+    self.uglySide.call('ritual_set_9DomWidget7m_class', self._valueOf(value))
+
+  @m_property.SET
+  def _setM_property(self, value: QList[DomProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<DomProperty *> DomWidget::m_property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[DomProperty](value)
+    if not isinstance(value, QList[DomProperty]):
+      raise TypeException('m_property', value, QList[DomProperty])
+    #  writes the data member QList<DomProperty *> DomWidget::m_property
+    self.uglySide.call(
+        'ritual_set_9DomWidget10m_property', self._valueOf(value),
+    )
+
+  @m_attribute.SET
+  def _setM_attribute(self, value: QList[DomProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<DomProperty *> DomWidget::m_attribute'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[DomProperty](value)
+    if not isinstance(value, QList[DomProperty]):
+      raise TypeException('m_attribute', value, QList[DomProperty])
+    #  writes the data member QList<DomProperty *> DomWidget::m_attribute
+    self.uglySide.call(
+        'ritual_set_9DomWidget11m_attribute', self._valueOf(value),
+    )
+
+  @m_row.SET
+  def _setM_row(self, value: QList[DomRow]) -> None:
+    """
+    Writes Qt's data member 'QList<DomRow *> DomWidget::m_row'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomRow
+    if isinstance(value, (list, tuple)):
+      value = QList[DomRow](value)
+    if not isinstance(value, QList[DomRow]):
+      raise TypeException('m_row', value, QList[DomRow])
+    #  writes the data member QList<DomRow *> DomWidget::m_row
+    self.uglySide.call('ritual_set_9DomWidget5m_row', self._valueOf(value))
+
+  @m_column.SET
+  def _setM_column(self, value: QList[DomColumn]) -> None:
+    """
+    Writes Qt's data member 'QList<DomColumn *> DomWidget::m_column'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColumn
+    if isinstance(value, (list, tuple)):
+      value = QList[DomColumn](value)
+    if not isinstance(value, QList[DomColumn]):
+      raise TypeException('m_column', value, QList[DomColumn])
+    #  writes the data member QList<DomColumn *> DomWidget::m_column
+    self.uglySide.call(
+        'ritual_set_9DomWidget8m_column', self._valueOf(value),
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QList[DomItem]) -> None:
+    """
+    Writes Qt's data member 'QList<DomItem *> DomWidget::m_item'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomItem
+    if isinstance(value, (list, tuple)):
+      value = QList[DomItem](value)
+    if not isinstance(value, QList[DomItem]):
+      raise TypeException('m_item', value, QList[DomItem])
+    #  writes the data member QList<DomItem *> DomWidget::m_item
+    self.uglySide.call('ritual_set_9DomWidget6m_item', self._valueOf(value))
+
+  @m_layout.SET
+  def _setM_layout(self, value: QList[DomLayout]) -> None:
+    """
+    Writes Qt's data member 'QList<DomLayout *> DomWidget::m_layout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomLayout
+    if isinstance(value, (list, tuple)):
+      value = QList[DomLayout](value)
+    if not isinstance(value, QList[DomLayout]):
+      raise TypeException('m_layout', value, QList[DomLayout])
+    #  writes the data member QList<DomLayout *> DomWidget::m_layout
+    self.uglySide.call(
+        'ritual_set_9DomWidget8m_layout', self._valueOf(value),
+    )
+
+  @m_widget.SET
+  def _setM_widget(self, value: QList[DomWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<DomWidget *> DomWidget::m_widget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DomWidget](value)
+    if not isinstance(value, QList[DomWidget]):
+      raise TypeException('m_widget', value, QList[DomWidget])
+    #  writes the data member QList<DomWidget *> DomWidget::m_widget
+    self.uglySide.call(
+        'ritual_set_9DomWidget8m_widget', self._valueOf(value),
+    )
+
+  @m_action.SET
+  def _setM_action(self, value: QList[DomAction]) -> None:
+    """
+    Writes Qt's data member 'QList<DomAction *> DomWidget::m_action'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomAction
+    if isinstance(value, (list, tuple)):
+      value = QList[DomAction](value)
+    if not isinstance(value, QList[DomAction]):
+      raise TypeException('m_action', value, QList[DomAction])
+    #  writes the data member QList<DomAction *> DomWidget::m_action
+    self.uglySide.call(
+        'ritual_set_9DomWidget8m_action', self._valueOf(value),
+    )
+
+  @m_actionGroup.SET
+  def _setM_actionGroup(self, value: QList[DomActionGroup]) -> None:
+    """
+    Writes Qt's data member 'QList<DomActionGroup *>
+    DomWidget::m_actionGroup'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import DomActionGroup
+    if isinstance(value, (list, tuple)):
+      value = QList[DomActionGroup](value)
+    if not isinstance(value, QList[DomActionGroup]):
+      raise TypeException('m_actionGroup', value, QList[DomActionGroup])
+    #  writes the data member QList<DomActionGroup *>
+    #      DomWidget::m_actionGroup
+    self.uglySide.call(
+        'ritual_set_9DomWidget13m_actionGroup', self._valueOf(value),
+    )
+
+  @m_addAction.SET
+  def _setM_addAction(self, value: QList[DomActionRef]) -> None:
+    """
+    Writes Qt's data member 'QList<DomActionRef *> DomWidget::m_addAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomActionRef
+    if isinstance(value, (list, tuple)):
+      value = QList[DomActionRef](value)
+    if not isinstance(value, QList[DomActionRef]):
+      raise TypeException('m_addAction', value, QList[DomActionRef])
+    #  writes the data member QList<DomActionRef *> DomWidget::m_addAction
+    self.uglySide.call(
+        'ritual_set_9DomWidget11m_addAction', self._valueOf(value),
+    )
+
+  @m_zOrder.SET
+  def _setM_zOrder(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DomWidget::m_zOrder'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_zOrder', value, QStringList)
+    #  writes the data member QStringList DomWidget::m_zOrder
+    self.uglySide.call(
+        'ritual_set_9DomWidget8m_zOrder', self._valueOf(value),
+    )
 
   @overload(str)
   def setAttributeClass(self, a: str) -> None:

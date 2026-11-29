@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZN11TriggerListC1EP24QQmlJavaScriptExpression": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_11TriggerList4next": ["address", "address"],
+    "ritual_set_11TriggerList4next": ["nothing", "address", "address"]
   }
 }

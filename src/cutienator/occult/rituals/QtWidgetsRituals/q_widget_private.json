@@ -524,6 +524,246 @@
     "ritual_drop_QWidgetPrivate__std_string": ["nothing", "address"],
     "ritual_ZN14QWidgetPrivate22invalidateBackingStoreI5QRectEEvRKT_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate10focus_next": ["address", "address"],
+    "ritual_set_14QWidgetPrivate10focus_next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate10focus_prev": ["address", "address"],
+    "ritual_set_14QWidgetPrivate10focus_prev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate11focus_child": ["address", "address"],
+    "ritual_set_14QWidgetPrivate11focus_child": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate6layout": ["address", "address"],
+    "ritual_set_14QWidgetPrivate6layout": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate10needsFlush": ["address", "address"],
+    "ritual_set_14QWidgetPrivate10needsFlush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate11redirectDev": ["address", "address"],
+    "ritual_set_14QWidgetPrivate11redirectDev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate10widgetItem": ["address", "address"],
+    "ritual_set_14QWidgetPrivate10widgetItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate16extraPaintEngine": ["address", "address"],
+    "ritual_set_14QWidgetPrivate16extraPaintEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate8polished": ["address", "address"],
+    "ritual_set_14QWidgetPrivate8polished": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate14graphicsEffect": ["address", "address"],
+    "ritual_set_14QWidgetPrivate14graphicsEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate7imHints": ["int", "address"],
+    "ritual_set_14QWidgetPrivate7imHints": ["nothing", "address", "int"],
+    "ritual_get_14QWidgetPrivate14opaqueChildren": ["address", "address"],
+    "ritual_set_14QWidgetPrivate14opaqueChildren": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate5dirty": ["address", "address"],
+    "ritual_set_14QWidgetPrivate5dirty": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate7toolTip": ["text", "address"],
+    "ritual_set_14QWidgetPrivate7toolTip": ["nothing", "address", "text"],
+    "ritual_get_14QWidgetPrivate15toolTipDuration": ["int", "address"],
+    "ritual_set_14QWidgetPrivate15toolTipDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QWidgetPrivate9statusTip": ["text", "address"],
+    "ritual_set_14QWidgetPrivate9statusTip": ["nothing", "address", "text"],
+    "ritual_get_14QWidgetPrivate9whatsThis": ["text", "address"],
+    "ritual_set_14QWidgetPrivate9whatsThis": ["nothing", "address", "text"],
+    "ritual_get_14QWidgetPrivate14accessibleName": ["text", "address"],
+    "ritual_set_14QWidgetPrivate14accessibleName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QWidgetPrivate21accessibleDescription": ["text", "address"],
+    "ritual_set_14QWidgetPrivate21accessibleDescription": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QWidgetPrivate20accessibleIdentifier": ["text", "address"],
+    "ritual_set_14QWidgetPrivate20accessibleIdentifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QWidgetPrivate21directFontResolveMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate21directFontResolveMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate24inheritedFontResolveMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate24inheritedFontResolveMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate24directPaletteResolveMask": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_14QWidgetPrivate24directPaletteResolveMask": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_14QWidgetPrivate27inheritedPaletteResolveMask": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_14QWidgetPrivate27inheritedPaletteResolveMask": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_14QWidgetPrivate10leftmargin": ["short", "address"],
+    "ritual_set_14QWidgetPrivate10leftmargin": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_14QWidgetPrivate9topmargin": ["short", "address"],
+    "ritual_set_14QWidgetPrivate9topmargin": ["nothing", "address", "short"],
+    "ritual_get_14QWidgetPrivate11rightmargin": ["short", "address"],
+    "ritual_set_14QWidgetPrivate11rightmargin": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_14QWidgetPrivate12bottommargin": ["short", "address"],
+    "ritual_set_14QWidgetPrivate12bottommargin": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_14QWidgetPrivate20leftLayoutItemMargin": [
+      "signed char", "address"
+    ],
+    "ritual_set_14QWidgetPrivate20leftLayoutItemMargin": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_14QWidgetPrivate19topLayoutItemMargin": [
+      "signed char", "address"
+    ],
+    "ritual_set_14QWidgetPrivate19topLayoutItemMargin": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_14QWidgetPrivate21rightLayoutItemMargin": [
+      "signed char", "address"
+    ],
+    "ritual_set_14QWidgetPrivate21rightLayoutItemMargin": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_14QWidgetPrivate22bottomLayoutItemMargin": [
+      "signed char", "address"
+    ],
+    "ritual_set_14QWidgetPrivate22bottomLayoutItemMargin": [
+      "nothing", "address", "signed char"
+    ],
+    "ritual_get_14QWidgetPrivate2hd": ["address", "address"],
+    "ritual_set_14QWidgetPrivate2hd": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate4data": ["address", "address"],
+    "ritual_set_14QWidgetPrivate4data": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate11size_policy": ["address", "address"],
+    "ritual_set_14QWidgetPrivate11size_policy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate6locale": ["address", "address"],
+    "ritual_set_14QWidgetPrivate6locale": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate14redirectOffset": ["address", "address"],
+    "ritual_set_14QWidgetPrivate14redirectOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QWidgetPrivate7actions": ["address", "address"],
+    "ritual_set_14QWidgetPrivate7actions": ["nothing", "address", "address"],
+    "ritual_get_14QWidgetPrivate7fg_role": ["int", "address"],
+    "ritual_set_14QWidgetPrivate7fg_role": ["nothing", "address", "int"],
+    "ritual_get_14QWidgetPrivate7bg_role": ["int", "address"],
+    "ritual_set_14QWidgetPrivate7bg_role": ["nothing", "address", "int"],
+    "ritual_get_14QWidgetPrivate19dirtyOpaqueChildren": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate19dirtyOpaqueChildren": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate8isOpaque": ["unsigned int", "address"],
+    "ritual_set_14QWidgetPrivate8isOpaque": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate27retainSizeWhenHiddenChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate27retainSizeWhenHiddenChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate11inDirtyList": ["unsigned int", "address"],
+    "ritual_set_14QWidgetPrivate11inDirtyList": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate10isScrolled": ["unsigned int", "address"],
+    "ritual_set_14QWidgetPrivate10isScrolled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate7isMoved": ["unsigned int", "address"],
+    "ritual_set_14QWidgetPrivate7isMoved": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate27usesDoubleBufferedGLContext": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate27usesDoubleBufferedGLContext": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate20mustHaveWindowHandle": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate20mustHaveWindowHandle": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate15renderToTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate15renderToTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate16textureChildSeen": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate16textureChildSeen": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate24inheritsInputMethodHints": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate24inheritsInputMethodHints": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate26renderToTextureReallyDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate26renderToTextureReallyDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate12usesRhiFlush": ["unsigned int", "address"],
+    "ritual_set_14QWidgetPrivate12usesRhiFlush": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate22childrenHiddenByWState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate22childrenHiddenByWState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate21childrenShownByExpose": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate21childrenShownByExpose": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate23dontSetExplicitShowHide": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate23dontSetExplicitShowHide": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QWidgetPrivate26inheritStyleRecursionGuard": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_14QWidgetPrivate26inheritStyleRecursionGuard": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

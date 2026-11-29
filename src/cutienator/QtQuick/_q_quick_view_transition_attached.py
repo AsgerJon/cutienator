@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -36,10 +39,13 @@ class QQuickViewTransitionAttached(QObject):
   -----------
 
   Every function of Qt's QQuickViewTransitionAttached that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'index', 'item',
-  'destination', 'indexChanged', 'itemChanged', 'destinationChanged',
-  'targetIndexesChanged', 'targetItemsChanged'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  that Python can call so far, 10 names in all: 'metaObject', 'index',
+  'item', 'destination', 'targetIndexes', 'indexChanged', 'itemChanged',
+  'destinationChanged', 'targetIndexesChanged', 'targetItemsChanged'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back. The data members of Qt's QQuickViewTransitionAttached that
+  Python can read are attributes, 4 in all: 'm_destination',
+  'm_targetIndexes', 'm_targetItems', 'm_index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +58,6 @@ class QQuickViewTransitionAttached(QObject):
     of Qt's own inner workings.
   - Qt's 'void QQuickViewTransitionAttached::qt_qmlMarker_attached()': one of
     Qt's own inner workings.
-  - Qt's 'QList<int> QQuickViewTransitionAttached::targetIndexes() const':
-    gives a type Python has no way to take yet.
   - Qt's 'QQmlListProperty<QObject>
     QQuickViewTransitionAttached::targetItems()': gives a type Python has no
     way to take yet.
@@ -81,9 +85,8 @@ class QQuickViewTransitionAttached(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuickViewTransitionAttached that has no cute function
-    yet, '__init__', 'qmlAttachedProperties', 'targetIndexes', 'targetItems',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    yet, '__init__', 'qmlAttachedProperties', 'targetItems', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,12 +106,80 @@ class QQuickViewTransitionAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickViewTransitionAttached, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_destination = Field()
+  m_targetIndexes = Field()
+  m_targetItems = Field()
+  m_index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_destination.GET
+  def _getM_destination(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickViewTransitionAttached::m_destination' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickViewTransitionAttached. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      QQuickViewTransitionAttached::m_destination
+    address = self.uglySide.call(
+        'ritual_get_28QQuickViewTransitionAttached13m_destination',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_targetIndexes.GET
+  def _getM_targetIndexes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQuickViewTransitionAttached::m_targetIndexes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickViewTransitionAttached. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      QQuickViewTransitionAttached::m_targetIndexes
+    address = self.uglySide.call(
+        'ritual_get_28QQuickViewTransitionAttached15m_targetIndexes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_targetItems.GET
+  def _getM_targetItems(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickViewTransitionAttached::m_targetItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickViewTransitionAttached. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickViewTransitionAttached::m_targetItems
+    address = self.uglySide.call(
+        'ritual_get_28QQuickViewTransitionAttached13m_targetItems',
+    )
+    return QList[QObject]._cuteInside(address, self)
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickViewTransitionAttached::m_index'.
+    """
+    #  reads the data member int QQuickViewTransitionAttached::m_index
+    return self.uglySide.call(
+        'ritual_get_28QQuickViewTransitionAttached7m_index',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -185,9 +256,95 @@ class QQuickViewTransitionAttached(QObject):
     from ..QtCore import QPointF
     return QPointF._cuteOwning(address)
 
+  def targetIndexes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QQuickViewTransitionAttached::targetIndexes()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickviewtransitionattached.html#targetIndexes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QQuickViewTransitionAttached::targetIndexes() const
+    address = self.uglySide.call(
+        'ritual_ZNK28QQuickViewTransitionAttached13targetIndexesEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_destination.SET
+  def _setM_destination(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickViewTransitionAttached::m_destination'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_destination', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickViewTransitionAttached::m_destination
+    self.uglySide.call(
+        'ritual_set_28QQuickViewTransitionAttached13m_destination',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_targetIndexes.SET
+  def _setM_targetIndexes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickViewTransitionAttached::m_targetIndexes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_targetIndexes', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQuickViewTransitionAttached::m_targetIndexes
+    self.uglySide.call(
+        'ritual_set_28QQuickViewTransitionAttached15m_targetIndexes',
+        self._valueOf(value),
+    )
+
+  @m_targetItems.SET
+  def _setM_targetItems(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickViewTransitionAttached::m_targetItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_targetItems', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickViewTransitionAttached::m_targetItems
+    self.uglySide.call(
+        'ritual_set_28QQuickViewTransitionAttached13m_targetItems',
+        self._valueOf(value),
+    )
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickViewTransitionAttached::m_index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQuickViewTransitionAttached::m_index
+    self.uglySide.call(
+        'ritual_set_28QQuickViewTransitionAttached7m_index', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,18 +469,6 @@ class QQuickViewTransitionAttached(QObject):
         "*a0)': leans on 'vtable for QQuickViewTransitionAttached', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")
-
-  @staticmethod
-  def targetIndexes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QQuickViewTransitionAttached::targetIndexes() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickViewTransitionAttached.targetIndexes' has no cute function "
-        "yet. Qt's 'QList<int> "
-        "QQuickViewTransitionAttached::targetIndexes() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def targetItems(*__, **_) -> Never:

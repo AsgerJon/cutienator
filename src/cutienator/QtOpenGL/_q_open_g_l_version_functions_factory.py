@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -46,8 +47,8 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLVersionFunctionsFactory that has a ritual and
-  that Python can call so far, 1 name in all: 'get'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  that Python can call so far, 1 name in all: 'get'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +60,7 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 a template.
+  1 of the 5 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -165,9 +166,61 @@ class QOpenGLVersionFunctionsFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLVersionFunctionsFactory:
+    """
+    Gives a new QOpenGLVersionFunctionsFactory made by Qt's copy constructor:
+    a C++ QOpenGLVersionFunctionsFactory of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QOpenGLVersionFunctionsFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLVersionFunctionsFactory:
+    """As '__copy__': C++ copies a QOpenGLVersionFunctionsFactory whole."""
+    return QOpenGLVersionFunctionsFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglversionfunctionsfactory.html
+    """
+    #  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory()
+    self._noteCreation(QOpenGLVersionFunctionsFactory, lambda: Rituals.call(
+        'ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLVersionFunctionsFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory(const
+    QOpenGLVersionFunctionsFactory &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglversionfunctionsfactory.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLVersionFunctionsFactory
+      Passed on as a value: Qt reads the C++ QOpenGLVersionFunctionsFactory,
+      which stays Python's own.
+    """
+    #  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory(const
+    #      QOpenGLVersionFunctionsFactory &other)
+    self._noteCreation(QOpenGLVersionFunctionsFactory, lambda: Rituals.call(
+        'ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

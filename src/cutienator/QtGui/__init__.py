@@ -718,9 +718,14 @@ __all__ = (
     'QDBusMenuEventList',
     'QDBusMenuItemKeysList',
     'QSpiAccessibleCacheArray',
+    'HandlerHash',
     'QXdgDBusImageVector',
+    'QScriptItemArray',
+    'QSpiObjectReferenceArray',
+    'QScriptLineArray',
     'QWindowList',
     'QDBusMenuItemList',
+    'QDBusMenuLayoutItemList',
     'QCss',
     'QGuiSvg',
     'QImageReaderWriterHelpers',
@@ -1435,9 +1440,14 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_d_bus_menu_event import QDBusMenuEventList
   from ._q_d_bus_menu_item_keys import QDBusMenuItemKeysList
   from ._q_spi_accessible_cache_item import QSpiAccessibleCacheArray
+  from ._q_text_object_handler import HandlerHash
   from ._q_xdg_d_bus_image_struct import QXdgDBusImageVector
+  from ._q_script_item import QScriptItemArray
+  from ._q_spi_object_reference import QSpiObjectReferenceArray
+  from ._q_script_line import QScriptLineArray
   from ._q_window import QWindowList
   from ._q_d_bus_menu_item import QDBusMenuItemList
+  from ._q_d_bus_menu_layout_item import QDBusMenuLayoutItemList
   from . import QCss
   from . import QGuiSvg
   from . import QImageReaderWriterHelpers
@@ -2151,9 +2161,14 @@ else:
       'QDBusMenuEventList': '_q_d_bus_menu_event',
       'QDBusMenuItemKeysList': '_q_d_bus_menu_item_keys',
       'QSpiAccessibleCacheArray': '_q_spi_accessible_cache_item',
+      'HandlerHash': '_q_text_object_handler',
       'QXdgDBusImageVector': '_q_xdg_d_bus_image_struct',
+      'QScriptItemArray': '_q_script_item',
+      'QSpiObjectReferenceArray': '_q_spi_object_reference',
+      'QScriptLineArray': '_q_script_line',
       'QWindowList': '_q_window',
       'QDBusMenuItemList': '_q_d_bus_menu_item',
+      'QDBusMenuLayoutItemList': '_q_d_bus_menu_layout_item',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QCss', 'QGuiSvg', 'QImageReaderWriterHelpers', 'QImageScale', 'QNativeInterface', 'QPdf', 'QTest',)
@@ -2162,7 +2177,7 @@ else:
   def __getattr__(name: str) -> Any:
     """
     Brings in a class of this part the first time it is asked for,
-    as by 'from cutienator.QtGui import QDBusMenuItemList'. Python calls
+    as by 'from cutienator.QtGui import QDBusMenuLayoutItemList'. Python calls
     this for a name the package does not hold yet. The file of the
     class is brought in, which brings in the files that class needs
     and no others, and the class is kept here for the next time.

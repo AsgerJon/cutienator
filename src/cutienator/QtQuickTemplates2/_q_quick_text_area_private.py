@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -70,7 +73,11 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
   'accessibilityActiveChanged', 'cancelBackground', 'executeBackground',
   'itemImplicitWidthChanged', 'itemImplicitHeightChanged', 'itemDestroyed',
   'defaultPalette', 'setLastFocusChangeReason'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickTextAreaPrivate that Python can read are attributes,
+  7 in all: 'hovered', 'explicitHoverEnabled', 'initialized',
+  'resizingBackground', 'placeholder', 'placeholderColor', 'flickable'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,9 +126,13 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
     What exists
     -----------
 
-    No function of Qt's QQuickTextAreaPrivate::ExtraData yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQuickTextAreaPrivate::ExtraData yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickTextAreaPrivate::ExtraData that Python can read are attributes, 11
+    in all: 'hasTopInset', 'hasLeftInset', 'hasRightInset', 'hasBottomInset',
+    'hasBackgroundWidth', 'hasBackgroundHeight', 'topInset', 'leftInset',
+    'rightInset', 'bottomInset', 'requestedFont'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -167,6 +178,23 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickTextAreaPrivate::ExtraData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    hasTopInset = Field()
+    hasLeftInset = Field()
+    hasRightInset = Field()
+    hasBottomInset = Field()
+    hasBackgroundWidth = Field()
+    hasBackgroundHeight = Field()
+    topInset = Field()
+    leftInset = Field()
+    rightInset = Field()
+    bottomInset = Field()
+    requestedFont = Field()
 
     #  Virtual Variables
 
@@ -174,9 +202,320 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hasTopInset.GET
+    def _getHasTopInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasTopInset'.
+      """
+      #  reads the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasTopInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData11hasTopInset',
+      )
+
+    @hasLeftInset.GET
+    def _getHasLeftInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasLeftInset'.
+      """
+      #  reads the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasLeftInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData12hasLeftInset',
+      )
+
+    @hasRightInset.GET
+    def _getHasRightInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasRightInset'.
+      """
+      #  reads the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasRightInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData13hasRightInset',
+      )
+
+    @hasBottomInset.GET
+    def _getHasBottomInset(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasBottomInset'.
+      """
+      #  reads the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasBottomInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData14hasBottomInset',
+      )
+
+    @hasBackgroundWidth.GET
+    def _getHasBackgroundWidth(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasBackgroundWidth'.
+      """
+      #  reads the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasBackgroundWidth
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData18hasBackgroundWidth',
+      )
+
+    @hasBackgroundHeight.GET
+    def _getHasBackgroundHeight(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasBackgroundHeight'.
+      """
+      #  reads the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasBackgroundHeight
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData19hasBackgroundHeigh'
+          't',
+      )
+
+    @topInset.GET
+    def _getTopInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::topInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::topInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData8topInset',
+      )
+
+    @leftInset.GET
+    def _getLeftInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::leftInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::leftInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData9leftInset',
+      )
+
+    @rightInset.GET
+    def _getRightInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::rightInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::rightInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData10rightInset',
+      )
+
+    @bottomInset.GET
+    def _getBottomInset(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::bottomInset'.
+      """
+      #  reads the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::bottomInset
+      return self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData11bottomInset',
+      )
+
+    @requestedFont.GET
+    def _getRequestedFont(self) -> QFont:
+      """
+      Reads Qt's data member 'QFont
+      QQuickTextAreaPrivate::ExtraData::requestedFont' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickTextAreaPrivate::ExtraData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QFont
+      #      QQuickTextAreaPrivate::ExtraData::requestedFont
+      address = self.uglySide.call(
+          'ritual_get_21QQuickTextAreaPrivate9ExtraData13requestedFont',
+      )
+      from ..QtGui import QFont
+      return QFont._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hasTopInset.SET
+    def _setHasTopInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasTopInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasTopInset', value, bool)
+      #  writes the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasTopInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData11hasTopInset', value,
+      )
+
+    @hasLeftInset.SET
+    def _setHasLeftInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasLeftInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasLeftInset', value, bool)
+      #  writes the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasLeftInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData12hasLeftInset',
+          value,
+      )
+
+    @hasRightInset.SET
+    def _setHasRightInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasRightInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasRightInset', value, bool)
+      #  writes the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasRightInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData13hasRightInset',
+          value,
+      )
+
+    @hasBottomInset.SET
+    def _setHasBottomInset(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasBottomInset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBottomInset', value, bool)
+      #  writes the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasBottomInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData14hasBottomInset',
+          value,
+      )
+
+    @hasBackgroundWidth.SET
+    def _setHasBackgroundWidth(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasBackgroundWidth'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBackgroundWidth', value, bool)
+      #  writes the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasBackgroundWidth
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData18hasBackgroundWidth',
+          value,
+      )
+
+    @hasBackgroundHeight.SET
+    def _setHasBackgroundHeight(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickTextAreaPrivate::ExtraData::hasBackgroundHeight'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('hasBackgroundHeight', value, bool)
+      #  writes the data member bool
+      #      QQuickTextAreaPrivate::ExtraData::hasBackgroundHeight
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData19hasBackgroundHeigh'
+          't',
+          value,
+      )
+
+    @topInset.SET
+    def _setTopInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::topInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('topInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::topInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData8topInset', value,
+      )
+
+    @leftInset.SET
+    def _setLeftInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::leftInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('leftInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::leftInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData9leftInset', value,
+      )
+
+    @rightInset.SET
+    def _setRightInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::rightInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rightInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::rightInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData10rightInset', value,
+      )
+
+    @bottomInset.SET
+    def _setBottomInset(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickTextAreaPrivate::ExtraData::bottomInset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottomInset', value, int, float)
+      #  writes the data member qreal
+      #      QQuickTextAreaPrivate::ExtraData::bottomInset
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData11bottomInset', value,
+      )
+
+    @requestedFont.SET
+    def _setRequestedFont(self, value: QFont) -> None:
+      """
+      Writes Qt's data member 'QFont
+      QQuickTextAreaPrivate::ExtraData::requestedFont'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QFont
+      if not isinstance(value, QFont):
+        raise TypeException('requestedFont', value, QFont)
+      #  writes the data member QFont
+      #      QQuickTextAreaPrivate::ExtraData::requestedFont
+      self.uglySide.call(
+          'ritual_set_21QQuickTextAreaPrivate9ExtraData13requestedFont',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,9 +525,63 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuickTextAreaPrivate::ExtraData made by Qt's copy
+      constructor: a C++ QQuickTextAreaPrivate::ExtraData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickTextAreaPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuickTextAreaPrivate::ExtraData whole."""
+      return QQuickTextAreaPrivate.ExtraData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextAreaPrivate::ExtraData::ExtraData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextareaprivate-extradata.html#ExtraData
+      """
+      #  QQuickTextAreaPrivate::ExtraData::ExtraData()
+      self._noteCreation(
+          QQuickTextAreaPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickTextAreaPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickTextAreaPrivate::ExtraData::ExtraData(const
+      QQuickTextAreaPrivate::ExtraData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquicktextareaprivate-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QQuickTextAreaPrivate.ExtraData
+        Passed on as a value: Qt reads the C++
+        QQuickTextAreaPrivate::ExtraData, which stays Python's own.
+      """
+      #  QQuickTextAreaPrivate::ExtraData::ExtraData(const
+      #      QQuickTextAreaPrivate::ExtraData &other)
+      self._noteCreation(
+          QQuickTextAreaPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN21QQuickTextAreaPrivate9ExtraDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,12 +702,102 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextAreaPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  hovered = Field()
+  explicitHoverEnabled = Field()
+  initialized = Field()
+  resizingBackground = Field()
+  placeholder = Field()
+  placeholderColor = Field()
+  flickable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hovered.GET
+  def _getHovered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextAreaPrivate::hovered'.
+    """
+    #  reads the data member bool QQuickTextAreaPrivate::hovered
+    return self.uglySide.call('ritual_get_21QQuickTextAreaPrivate7hovered')
+
+  @explicitHoverEnabled.GET
+  def _getExplicitHoverEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTextAreaPrivate::explicitHoverEnabled'.
+    """
+    #  reads the data member bool QQuickTextAreaPrivate::explicitHoverEnabled
+    return self.uglySide.call(
+        'ritual_get_21QQuickTextAreaPrivate20explicitHoverEnabled',
+    )
+
+  @initialized.GET
+  def _getInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextAreaPrivate::initialized'.
+    """
+    #  reads the data member bool QQuickTextAreaPrivate::initialized
+    return self.uglySide.call(
+        'ritual_get_21QQuickTextAreaPrivate11initialized',
+    )
+
+  @resizingBackground.GET
+  def _getResizingBackground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTextAreaPrivate::resizingBackground'.
+    """
+    #  reads the data member bool QQuickTextAreaPrivate::resizingBackground
+    return self.uglySide.call(
+        'ritual_get_21QQuickTextAreaPrivate18resizingBackground',
+    )
+
+  @placeholder.GET
+  def _getPlaceholder(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTextAreaPrivate::placeholder'.
+    """
+    #  reads the data member QString QQuickTextAreaPrivate::placeholder
+    return self.uglySide.call(
+        'ritual_get_21QQuickTextAreaPrivate11placeholder',
+    )
+
+  @placeholderColor.GET
+  def _getPlaceholderColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickTextAreaPrivate::placeholderColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTextAreaPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuickTextAreaPrivate::placeholderColor
+    address = self.uglySide.call(
+        'ritual_get_21QQuickTextAreaPrivate16placeholderColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @flickable.GET
+  def _getFlickable(self) -> Optional[QQuickFlickable]:
+    """
+    Reads Qt's data member 'QQuickFlickable *
+    QQuickTextAreaPrivate::flickable'.
+    """
+    #  reads the data member QQuickFlickable *
+    #      QQuickTextAreaPrivate::flickable
+    address = self.uglySide.call(
+        'ritual_get_21QQuickTextAreaPrivate9flickable',
+    )
+    from ..QtQuick import QQuickFlickable
+    return QQuickFlickable._cuteAt(address)
 
   def getInset(self) -> QMarginsF:
     """
@@ -434,6 +917,103 @@ class QQuickTextAreaPrivate(QQuickTextEditPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hovered.SET
+  def _setHovered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextAreaPrivate::hovered'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hovered', value, bool)
+    #  writes the data member bool QQuickTextAreaPrivate::hovered
+    self.uglySide.call('ritual_set_21QQuickTextAreaPrivate7hovered', value)
+
+  @explicitHoverEnabled.SET
+  def _setExplicitHoverEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTextAreaPrivate::explicitHoverEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitHoverEnabled', value, bool)
+    #  writes the data member bool
+    #      QQuickTextAreaPrivate::explicitHoverEnabled
+    self.uglySide.call(
+        'ritual_set_21QQuickTextAreaPrivate20explicitHoverEnabled', value,
+    )
+
+  @initialized.SET
+  def _setInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextAreaPrivate::initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('initialized', value, bool)
+    #  writes the data member bool QQuickTextAreaPrivate::initialized
+    self.uglySide.call(
+        'ritual_set_21QQuickTextAreaPrivate11initialized', value,
+    )
+
+  @resizingBackground.SET
+  def _setResizingBackground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTextAreaPrivate::resizingBackground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizingBackground', value, bool)
+    #  writes the data member bool QQuickTextAreaPrivate::resizingBackground
+    self.uglySide.call(
+        'ritual_set_21QQuickTextAreaPrivate18resizingBackground', value,
+    )
+
+  @placeholder.SET
+  def _setPlaceholder(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTextAreaPrivate::placeholder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('placeholder', value, str)
+    #  writes the data member QString QQuickTextAreaPrivate::placeholder
+    self.uglySide.call(
+        'ritual_set_21QQuickTextAreaPrivate11placeholder', value,
+    )
+
+  @placeholderColor.SET
+  def _setPlaceholderColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickTextAreaPrivate::placeholderColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('placeholderColor', value, QColor)
+    #  writes the data member QColor QQuickTextAreaPrivate::placeholderColor
+    self.uglySide.call(
+        'ritual_set_21QQuickTextAreaPrivate16placeholderColor',
+        self._valueOf(value),
+    )
+
+  @flickable.SET
+  def _setFlickable(self, value: QQuickFlickable) -> None:
+    """
+    Writes Qt's data member 'QQuickFlickable *
+    QQuickTextAreaPrivate::flickable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickFlickable
+    if not isinstance(value, (QQuickFlickable, NoneType)):
+      raise TypeException('flickable', value, QQuickFlickable, NoneType)
+    #  writes the data member QQuickFlickable *
+    #      QQuickTextAreaPrivate::flickable
+    self.uglySide.call(
+        'ritual_set_21QQuickTextAreaPrivate9flickable',
+        self._addressOf(value),
+    )
 
   @overload(float)
   @overload(float, bool)

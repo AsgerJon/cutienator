@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QModelIndexListForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QModelIndexListForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QModelIndexListForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QModelIndexListForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QModelIndexListForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,59 @@ class QModelIndexListForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QModelIndexListForeign:
+    """
+    Gives a new QModelIndexListForeign made by Qt's copy constructor: a C++
+    QModelIndexListForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QModelIndexListForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QModelIndexListForeign:
+    """As '__copy__': C++ copies a QModelIndexListForeign whole."""
+    return QModelIndexListForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModelIndexListForeign::QModelIndexListForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodelindexlistforeign.html#QModelIndexListForeign
+    """
+    #  QModelIndexListForeign::QModelIndexListForeign()
+    self._noteCreation(QModelIndexListForeign, lambda: Rituals.call(
+        'ritual_ZN22QModelIndexListForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QModelIndexListForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QModelIndexListForeign::QModelIndexListForeign(const
+    QModelIndexListForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmodelindexlistforeign.html#QModelIndexListForeign
+
+    Parameters
+    ----------
+
+    other : QModelIndexListForeign
+      Passed on as a value: Qt reads the C++ QModelIndexListForeign, which
+      stays Python's own.
+    """
+    #  QModelIndexListForeign::QModelIndexListForeign(const
+    #      QModelIndexListForeign &other)
+    self._noteCreation(QModelIndexListForeign, lambda: Rituals.call(
+        'ritual_ZN22QModelIndexListForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

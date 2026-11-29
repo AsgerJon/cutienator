@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,8 +62,11 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextOdfWriter that has a ritual and that Python can
   call so far, 8 names in all: 'writeAll', 'setCreateArchive',
   'createArchive', 'writeBlock', 'writeTableFormat', 'writeTableCellFormat',
-  'writeFrame', 'mergeFormats'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'writeFrame', 'mergeFormats'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QTextOdfWriter that Python can read
+  are attributes, 12 in all: 'officeNS', 'textNS', 'styleNS', 'foNS',
+  'tableNS', 'drawNS', 'xlinkNS', 'svgNS', 'defaultImageResolution',
+  'm_document', 'm_device', 'm_createArchive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,11 +76,14 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'QTextOdfWriter::~QTextOdfWriter()': the destructor: Python removes
     its C++ QTextOdfWriter by it, and has no other use for it.
+  - Qt's 'reads the data member QOutputStrategy *
+    QTextOdfWriter::m_strategy': gives 'QOutputStrategy', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
 
-  6 of the 17 functions Qt declares: 6 Qt's library has no name for it, and
+  6 of the 18 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -158,12 +167,132 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextOdfWriter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  officeNS = Field()
+  textNS = Field()
+  styleNS = Field()
+  foNS = Field()
+  tableNS = Field()
+  drawNS = Field()
+  xlinkNS = Field()
+  svgNS = Field()
+  defaultImageResolution = Field()
+  m_document = Field()
+  m_device = Field()
+  m_createArchive = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @officeNS.GET
+  def _getOfficeNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::officeNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::officeNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter8officeNS')
+
+  @textNS.GET
+  def _getTextNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::textNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::textNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter6textNS')
+
+  @styleNS.GET
+  def _getStyleNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::styleNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::styleNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter7styleNS')
+
+  @foNS.GET
+  def _getFoNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::foNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::foNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter4foNS')
+
+  @tableNS.GET
+  def _getTableNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::tableNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::tableNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter7tableNS')
+
+  @drawNS.GET
+  def _getDrawNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::drawNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::drawNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter6drawNS')
+
+  @xlinkNS.GET
+  def _getXlinkNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::xlinkNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::xlinkNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter7xlinkNS')
+
+  @svgNS.GET
+  def _getSvgNS(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextOdfWriter::svgNS'.
+    """
+    #  reads the data member const QString QTextOdfWriter::svgNS
+    return self.uglySide.call('ritual_get_14QTextOdfWriter5svgNS')
+
+  @defaultImageResolution.GET
+  def _getDefaultImageResolution(self) -> int:
+    """
+    Reads Qt's data member 'int QTextOdfWriter::defaultImageResolution'.
+    """
+    #  reads the data member const int QTextOdfWriter::defaultImageResolution
+    return self.uglySide.call(
+        'ritual_get_14QTextOdfWriter22defaultImageResolution',
+    )
+
+  @m_document.GET
+  def _getM_document(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'const QTextDocument *
+    QTextOdfWriter::m_document'.
+    """
+    #  reads the data member const QTextDocument * QTextOdfWriter::m_document
+    address = self.uglySide.call('ritual_get_14QTextOdfWriter10m_document')
+    from . import QTextDocument
+    return QTextDocument._cuteAt(address)
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QTextOdfWriter::m_device'.
+    """
+    #  reads the data member QIODevice * QTextOdfWriter::m_device
+    address = self.uglySide.call('ritual_get_14QTextOdfWriter8m_device')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_createArchive.GET
+  def _getM_createArchive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextOdfWriter::m_createArchive'.
+    """
+    #  reads the data member bool QTextOdfWriter::m_createArchive
+    return self.uglySide.call('ritual_get_14QTextOdfWriter15m_createArchive')
 
   def createArchive(self) -> bool:
     """
@@ -177,6 +306,47 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_document.SET
+  def _setM_document(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'const QTextDocument *
+    QTextOdfWriter::m_document'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('m_document', value, QTextDocument, NoneType)
+    #  writes the data member const QTextDocument *
+    #      QTextOdfWriter::m_document
+    self.uglySide.call(
+        'ritual_set_14QTextOdfWriter10m_document', self._addressOf(value),
+    )
+
+  @m_device.SET
+  def _setM_device(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QTextOdfWriter::m_device'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QTextOdfWriter::m_device
+    self.uglySide.call(
+        'ritual_set_14QTextOdfWriter8m_device', self._addressOf(value),
+    )
+
+  @m_createArchive.SET
+  def _setM_createArchive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextOdfWriter::m_createArchive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_createArchive', value, bool)
+    #  writes the data member bool QTextOdfWriter::m_createArchive
+    self.uglySide.call('ritual_set_14QTextOdfWriter15m_createArchive', value)
 
   @overload(bool)
   def setCreateArchive(self, on: bool) -> None:
@@ -202,6 +372,18 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextOdfWriter:
+    """
+    Gives a new QTextOdfWriter made by Qt's copy constructor: a C++
+    QTextOdfWriter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextOdfWriter(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextOdfWriter:
+    """As '__copy__': C++ copies a QTextOdfWriter whole."""
+    return QTextOdfWriter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,6 +419,26 @@ class QTextOdfWriter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextOdfWriter, lambda: Rituals.call(
         'ritual_ZN14QTextOdfWriterC1ERK13QTextDocumentP9QIODevice',
         self._addressOf(document), self._addressOf(device),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextOdfWriter) -> None:
+    """
+    Notes what was given, for Qt's 'QTextOdfWriter::QTextOdfWriter(const
+    QTextOdfWriter &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextodfwriter.html#QTextOdfWriter
+
+    Parameters
+    ----------
+
+    other : QTextOdfWriter
+      Passed on as a value: Qt reads the C++ QTextOdfWriter, which stays
+      Python's own.
+    """
+    #  QTextOdfWriter::QTextOdfWriter(const QTextOdfWriter &other)
+    self._noteCreation(QTextOdfWriter, lambda: Rituals.call(
+        'ritual_ZN14QTextOdfWriterC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,18 @@
     "ritual_ZNK22QQuickTimeLineCallback14callbackObjectEv": [
       "address", "address"
     ],
-    "ritual_ZN22QQuickTimeLineCallbackD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickTimeLineCallbackD1Ev": ["nothing", "address"],
+    "ritual_get_22QQuickTimeLineCallback2d0": ["address", "address"],
+    "ritual_set_22QQuickTimeLineCallback2d0": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTimeLineCallback2d1": ["address", "address"],
+    "ritual_set_22QQuickTimeLineCallback2d1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTimeLineCallback2d2": ["address", "address"],
+    "ritual_set_22QQuickTimeLineCallback2d2": [
+      "nothing", "address", "address"
+    ]
   }
 }

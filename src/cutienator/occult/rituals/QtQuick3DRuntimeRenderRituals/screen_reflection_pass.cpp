@@ -100,3 +100,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20ScreenReflectionPassD1Ev(ScreenReflectionPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSSGRenderableObjectList
+//      ScreenReflectionPass::sortedScreenTextureObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_20ScreenReflectionPass26sortedScreenTextureObjects(
+    ScreenReflectionPass *self) {
+  return &self->sortedScreenTextureObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      ScreenReflectionPass::sortedScreenTextureObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ScreenReflectionPass26sortedScreenTextureObjects(
+    ScreenReflectionPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->sortedScreenTextureObjects = *value;
+}
+
+//  reads the data member const QSSGRhiRenderableTexture *
+//      ScreenReflectionPass::rhiScreenTexture
+extern "C" Q_DECL_EXPORT
+const QSSGRhiRenderableTexture *ritual_get_20ScreenReflectionPass16rhiScreenTexture(
+    ScreenReflectionPass *self) {
+  return self->rhiScreenTexture;
+}
+
+//  writes the data member const QSSGRhiRenderableTexture *
+//      ScreenReflectionPass::rhiScreenTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ScreenReflectionPass16rhiScreenTexture(
+    ScreenReflectionPass *self,
+    const QSSGRhiRenderableTexture *value) {
+  self->rhiScreenTexture = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState
+//      ScreenReflectionPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_20ScreenReflectionPass2ps(
+    ScreenReflectionPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState
+//      ScreenReflectionPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ScreenReflectionPass2ps(
+    ScreenReflectionPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlQByteArrayListForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQmlQByteArrayListForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlQByteArrayListForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlQByteArrayListForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QQmlQByteArrayListForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,59 @@ class QQmlQByteArrayListForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlQByteArrayListForeign:
+    """
+    Gives a new QQmlQByteArrayListForeign made by Qt's copy constructor: a
+    C++ QQmlQByteArrayListForeign of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QQmlQByteArrayListForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlQByteArrayListForeign:
+    """As '__copy__': C++ copies a QQmlQByteArrayListForeign whole."""
+    return QQmlQByteArrayListForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQByteArrayListForeign::QQmlQByteArrayListForeign()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlqbytearraylistforeign.html
+    """
+    #  QQmlQByteArrayListForeign::QQmlQByteArrayListForeign()
+    self._noteCreation(QQmlQByteArrayListForeign, lambda: Rituals.call(
+        'ritual_ZN25QQmlQByteArrayListForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlQByteArrayListForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlQByteArrayListForeign::QQmlQByteArrayListForeign(const
+    QQmlQByteArrayListForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlqbytearraylistforeign.html
+
+    Parameters
+    ----------
+
+    other : QQmlQByteArrayListForeign
+      Passed on as a value: Qt reads the C++ QQmlQByteArrayListForeign, which
+      stays Python's own.
+    """
+    #  QQmlQByteArrayListForeign::QQmlQByteArrayListForeign(const
+    #      QQmlQByteArrayListForeign &other)
+    self._noteCreation(QQmlQByteArrayListForeign, lambda: Rituals.call(
+        'ritual_ZN25QQmlQByteArrayListForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

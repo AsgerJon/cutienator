@@ -85,3 +85,36 @@ void ritual_ZN9QtPrivate18QModelIndexWrapperD1Ev(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  QtPrivate::QModelIndexWrapper::QModelIndexWrapper(const
+//      QtPrivate::QModelIndexWrapper &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QModelIndexWrapper *ritual_ZN9QtPrivate18QModelIndexWrapperC1ERKS0_(
+    const QtPrivate::QModelIndexWrapper *other) {
+  return new QtPrivate::QModelIndexWrapper(*other);
+}
+
+//  reads the data member QModelIndex QtPrivate::QModelIndexWrapper::index
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_9QtPrivate18QModelIndexWrapper5index(
+    QtPrivate::QModelIndexWrapper *self) {
+  return &self->index;
+}
+
+//  writes the data member QModelIndex QtPrivate::QModelIndexWrapper::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate18QModelIndexWrapper5index(
+    QtPrivate::QModelIndexWrapper *self,
+    const QModelIndex *value) {
+  self->index = *value;
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

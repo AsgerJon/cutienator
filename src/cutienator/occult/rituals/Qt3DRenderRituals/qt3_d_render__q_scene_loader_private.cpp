@@ -109,3 +109,58 @@ bool ritual_take_Qt3DRender_QSceneLoaderPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QSceneLoaderPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl Qt3DRender::QSceneLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender19QSceneLoaderPrivate8m_source(
+    Qt3DRender::QSceneLoaderPrivate *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::QSceneLoaderPrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QSceneLoaderPrivate8m_source(
+    Qt3DRender::QSceneLoaderPrivate *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QSceneLoader::Status
+//      Qt3DRender::QSceneLoaderPrivate::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSceneLoader::Status ritual_get_10Qt3DRender19QSceneLoaderPrivate8m_status(
+    Qt3DRender::QSceneLoaderPrivate *self) {
+  return self->m_status;
+}
+
+//  writes the data member QSceneLoader::Status
+//      Qt3DRender::QSceneLoaderPrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QSceneLoaderPrivate8m_status(
+    Qt3DRender::QSceneLoaderPrivate *self,
+    Qt3DRender::QSceneLoader::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DRender::QSceneLoaderPrivate::m_subTreeRoot
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_10Qt3DRender19QSceneLoaderPrivate13m_subTreeRoot(
+    Qt3DRender::QSceneLoaderPrivate *self) {
+  return self->m_subTreeRoot;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DRender::QSceneLoaderPrivate::m_subTreeRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QSceneLoaderPrivate13m_subTreeRoot(
+    Qt3DRender::QSceneLoaderPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_subTreeRoot = value;
+}

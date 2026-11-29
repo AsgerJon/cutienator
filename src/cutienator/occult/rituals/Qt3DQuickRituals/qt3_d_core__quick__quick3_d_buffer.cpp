@@ -113,3 +113,41 @@ QByteArray *ritual_ZN8Qt3DCore5Quick13Quick3DBuffer16convertToRawDataERK8QJSValu
     const QJSValue *jsValue) {
   return new QByteArray(self->convertToRawData(*jsValue));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlEngine *
+//      Qt3DCore::Quick::Quick3DBuffer::m_engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_8Qt3DCore5Quick13Quick3DBuffer8m_engine(
+    Qt3DCore::Quick::Quick3DBuffer *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QQmlEngine *
+//      Qt3DCore::Quick::Quick3DBuffer::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick13Quick3DBuffer8m_engine(
+    Qt3DCore::Quick::Quick3DBuffer *self,
+    QQmlEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member QV4::ExecutionEngine *
+//      Qt3DCore::Quick::Quick3DBuffer::m_v4engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_8Qt3DCore5Quick13Quick3DBuffer10m_v4engine(
+    Qt3DCore::Quick::Quick3DBuffer *self) {
+  return self->m_v4engine;
+}
+
+//  writes the data member QV4::ExecutionEngine *
+//      Qt3DCore::Quick::Quick3DBuffer::m_v4engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick13Quick3DBuffer10m_v4engine(
+    Qt3DCore::Quick::Quick3DBuffer *self,
+    QV4::ExecutionEngine *value) {
+  self->m_v4engine = value;
+}

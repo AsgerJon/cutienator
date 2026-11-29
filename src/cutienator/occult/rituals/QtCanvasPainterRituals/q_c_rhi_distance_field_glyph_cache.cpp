@@ -656,3 +656,206 @@ bool ritual_ZN28QCRhiDistanceFieldGlyphCache17ensureUpdateBatchEv(
     QCRhiDistanceFieldGlyphCache *self) {
   return self->ensureUpdateBatch();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+#include <QtGui/qglyphrun.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QRhi * QCRhiDistanceFieldGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_28QCRhiDistanceFieldGlyphCache5m_rhi(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QCRhiDistanceFieldGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache5m_rhi(
+    QCRhiDistanceFieldGlyphCache *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QCAreaAllocator *
+//      QCRhiDistanceFieldGlyphCache::m_areaAllocator
+extern "C" Q_DECL_EXPORT
+QCAreaAllocator *ritual_get_28QCRhiDistanceFieldGlyphCache15m_areaAllocator(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_areaAllocator;
+}
+
+//  writes the data member QCAreaAllocator *
+//      QCRhiDistanceFieldGlyphCache::m_areaAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache15m_areaAllocator(
+    QCRhiDistanceFieldGlyphCache *self,
+    QCAreaAllocator *value) {
+  self->m_areaAllocator = value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QCRhiDistanceFieldGlyphCache::m_batch
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_28QCRhiDistanceFieldGlyphCache7m_batch(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_batch;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QCRhiDistanceFieldGlyphCache::m_batch
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache7m_batch(
+    QCRhiDistanceFieldGlyphCache *self,
+    QRhiResourceUpdateBatch *value) {
+  self->m_batch = value;
+}
+
+//  reads the data member QPointF QCRhiDistanceFieldGlyphCache::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_28QCRhiDistanceFieldGlyphCache10m_position(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QCRhiDistanceFieldGlyphCache::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache10m_position(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QGlyphRun QCRhiDistanceFieldGlyphCache::m_glyphs
+extern "C" Q_DECL_EXPORT
+QGlyphRun *ritual_get_28QCRhiDistanceFieldGlyphCache8m_glyphs(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_glyphs;
+}
+
+//  writes the data member QGlyphRun QCRhiDistanceFieldGlyphCache::m_glyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8m_glyphs(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QGlyphRun *value) {
+  self->m_glyphs = *value;
+}
+
+//  reads the data member QRawFont
+//      QCRhiDistanceFieldGlyphCache::m_referenceFont
+extern "C" Q_DECL_EXPORT
+QRawFont *ritual_get_28QCRhiDistanceFieldGlyphCache15m_referenceFont(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_referenceFont;
+}
+
+//  writes the data member QRawFont
+//      QCRhiDistanceFieldGlyphCache::m_referenceFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache15m_referenceFont(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QRawFont *value) {
+  self->m_referenceFont = *value;
+}
+
+//  reads the data member int QCRhiDistanceFieldGlyphCache::m_maxTextureSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QCRhiDistanceFieldGlyphCache16m_maxTextureSize(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_maxTextureSize;
+}
+
+//  writes the data member int QCRhiDistanceFieldGlyphCache::m_maxTextureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache16m_maxTextureSize(
+    QCRhiDistanceFieldGlyphCache *self,
+    int value) {
+  self->m_maxTextureSize = value;
+}
+
+//  reads the data member int QCRhiDistanceFieldGlyphCache::m_maxTextureCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QCRhiDistanceFieldGlyphCache17m_maxTextureCount(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_maxTextureCount;
+}
+
+//  writes the data member int
+//      QCRhiDistanceFieldGlyphCache::m_maxTextureCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache17m_maxTextureCount(
+    QCRhiDistanceFieldGlyphCache *self,
+    int value) {
+  self->m_maxTextureCount = value;
+}
+
+//  reads the data member QList<TextureInfo>
+//      QCRhiDistanceFieldGlyphCache::m_textures
+extern "C" Q_DECL_EXPORT
+QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *ritual_get_28QCRhiDistanceFieldGlyphCache10m_textures(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_textures;
+}
+
+//  writes the data member QList<TextureInfo>
+//      QCRhiDistanceFieldGlyphCache::m_textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache10m_textures(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *value) {
+  self->m_textures = *value;
+}
+
+//  reads the data member TexCoord
+//      QCRhiDistanceFieldGlyphCache::m_solidTileTexCoord
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::TexCoord *ritual_get_28QCRhiDistanceFieldGlyphCache19m_solidTileTexCoord(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return &self->m_solidTileTexCoord;
+}
+
+//  writes the data member TexCoord
+//      QCRhiDistanceFieldGlyphCache::m_solidTileTexCoord
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache19m_solidTileTexCoord(
+    QCRhiDistanceFieldGlyphCache *self,
+    const QCRhiDistanceFieldGlyphCache::TexCoord *value) {
+  self->m_solidTileTexCoord = *value;
+}
+
+//  reads the data member TextureInfo *
+//      QCRhiDistanceFieldGlyphCache::m_solidTileTexture
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::TextureInfo *ritual_get_28QCRhiDistanceFieldGlyphCache18m_solidTileTexture(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_solidTileTexture;
+}
+
+//  writes the data member TextureInfo *
+//      QCRhiDistanceFieldGlyphCache::m_solidTileTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache18m_solidTileTexture(
+    QCRhiDistanceFieldGlyphCache *self,
+    QCRhiDistanceFieldGlyphCache::TextureInfo *value) {
+  self->m_solidTileTexture = value;
+}
+
+//  reads the data member bool
+//      QCRhiDistanceFieldGlyphCache::m_solidTileUploadPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QCRhiDistanceFieldGlyphCache24m_solidTileUploadPending(
+    QCRhiDistanceFieldGlyphCache *self) {
+  return self->m_solidTileUploadPending;
+}
+
+//  writes the data member bool
+//      QCRhiDistanceFieldGlyphCache::m_solidTileUploadPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache24m_solidTileUploadPending(
+    QCRhiDistanceFieldGlyphCache *self,
+    bool value) {
+  self->m_solidTileUploadPending = value;
+}

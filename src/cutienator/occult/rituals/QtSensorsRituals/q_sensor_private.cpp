@@ -62,3 +62,316 @@ void ritual_ZN14QSensorPrivate4initERK10QByteArray(
     const QByteArray *sensorType) {
   self->init(*sensorType);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QByteArray QSensorPrivate::identifier
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QSensorPrivate10identifier(QSensorPrivate *self) {
+  return &self->identifier;
+}
+
+//  writes the data member QByteArray QSensorPrivate::identifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate10identifier(
+    QSensorPrivate *self,
+    const QByteArray *value) {
+  self->identifier = *value;
+}
+
+//  reads the data member QByteArray QSensorPrivate::type
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QSensorPrivate4type(QSensorPrivate *self) {
+  return &self->type;
+}
+
+//  writes the data member QByteArray QSensorPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate4type(
+    QSensorPrivate *self,
+    const QByteArray *value) {
+  self->type = *value;
+}
+
+//  reads the data member QString QSensorPrivate::description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QSensorPrivate11description(QSensorPrivate *self) {
+  return new QString(self->description);
+}
+
+//  writes the data member QString QSensorPrivate::description
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate11description(
+    QSensorPrivate *self,
+    const QString *value) {
+  self->description = *value;
+}
+
+//  reads the data member qoutputrangelist QSensorPrivate::outputRanges
+extern "C" Q_DECL_EXPORT
+QList<qoutputrange> *ritual_get_14QSensorPrivate12outputRanges(
+    QSensorPrivate *self) {
+  return &self->outputRanges;
+}
+
+//  writes the data member qoutputrangelist QSensorPrivate::outputRanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate12outputRanges(
+    QSensorPrivate *self,
+    const QList<qoutputrange> *value) {
+  self->outputRanges = *value;
+}
+
+//  reads the data member int QSensorPrivate::outputRange
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate11outputRange(QSensorPrivate *self) {
+  return self->outputRange;
+}
+
+//  writes the data member int QSensorPrivate::outputRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate11outputRange(
+    QSensorPrivate *self,
+    int value) {
+  self->outputRange = value;
+}
+
+//  reads the data member int QSensorPrivate::dataRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate8dataRate(QSensorPrivate *self) {
+  return self->dataRate;
+}
+
+//  writes the data member int QSensorPrivate::dataRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate8dataRate(QSensorPrivate *self, int value) {
+  self->dataRate = value;
+}
+
+//  reads the data member QSensorBackend * QSensorPrivate::backend
+extern "C" Q_DECL_EXPORT
+QSensorBackend *ritual_get_14QSensorPrivate7backend(QSensorPrivate *self) {
+  return self->backend;
+}
+
+//  writes the data member QSensorBackend * QSensorPrivate::backend
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate7backend(
+    QSensorPrivate *self,
+    QSensorBackend *value) {
+  self->backend = value;
+}
+
+//  reads the data member QFilterList QSensorPrivate::filters
+extern "C" Q_DECL_EXPORT
+QList<QSensorFilter *> *ritual_get_14QSensorPrivate7filters(
+    QSensorPrivate *self) {
+  return &self->filters;
+}
+
+//  writes the data member QFilterList QSensorPrivate::filters
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate7filters(
+    QSensorPrivate *self,
+    const QList<QSensorFilter *> *value) {
+  self->filters = *value;
+}
+
+//  reads the data member bool QSensorPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QSensorPrivate6active(QSensorPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QSensorPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate6active(QSensorPrivate *self, bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QSensorPrivate::busy
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QSensorPrivate4busy(QSensorPrivate *self) {
+  return self->busy;
+}
+
+//  writes the data member bool QSensorPrivate::busy
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate4busy(QSensorPrivate *self, bool value) {
+  self->busy = value;
+}
+
+//  reads the data member QSensorReading * QSensorPrivate::device_reading
+extern "C" Q_DECL_EXPORT
+QSensorReading *ritual_get_14QSensorPrivate14device_reading(
+    QSensorPrivate *self) {
+  return self->device_reading;
+}
+
+//  writes the data member QSensorReading * QSensorPrivate::device_reading
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate14device_reading(
+    QSensorPrivate *self,
+    QSensorReading *value) {
+  self->device_reading = value;
+}
+
+//  reads the data member QSensorReading * QSensorPrivate::filter_reading
+extern "C" Q_DECL_EXPORT
+QSensorReading *ritual_get_14QSensorPrivate14filter_reading(
+    QSensorPrivate *self) {
+  return self->filter_reading;
+}
+
+//  writes the data member QSensorReading * QSensorPrivate::filter_reading
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate14filter_reading(
+    QSensorPrivate *self,
+    QSensorReading *value) {
+  self->filter_reading = value;
+}
+
+//  reads the data member QSensorReading * QSensorPrivate::cache_reading
+extern "C" Q_DECL_EXPORT
+QSensorReading *ritual_get_14QSensorPrivate13cache_reading(
+    QSensorPrivate *self) {
+  return self->cache_reading;
+}
+
+//  writes the data member QSensorReading * QSensorPrivate::cache_reading
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate13cache_reading(
+    QSensorPrivate *self,
+    QSensorReading *value) {
+  self->cache_reading = value;
+}
+
+//  reads the data member int QSensorPrivate::error
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate5error(QSensorPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member int QSensorPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate5error(QSensorPrivate *self, int value) {
+  self->error = value;
+}
+
+//  reads the data member bool QSensorPrivate::alwaysOn
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QSensorPrivate8alwaysOn(QSensorPrivate *self) {
+  return self->alwaysOn;
+}
+
+//  writes the data member bool QSensorPrivate::alwaysOn
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate8alwaysOn(QSensorPrivate *self, bool value) {
+  self->alwaysOn = value;
+}
+
+//  reads the data member bool QSensorPrivate::skipDuplicates
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QSensorPrivate14skipDuplicates(QSensorPrivate *self) {
+  return self->skipDuplicates;
+}
+
+//  writes the data member bool QSensorPrivate::skipDuplicates
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate14skipDuplicates(
+    QSensorPrivate *self,
+    bool value) {
+  self->skipDuplicates = value;
+}
+
+//  reads the data member QSensor::AxesOrientationMode
+//      QSensorPrivate::axesOrientationMode
+extern "C" Q_DECL_EXPORT
+QSensor::AxesOrientationMode ritual_get_14QSensorPrivate19axesOrientationMode(
+    QSensorPrivate *self) {
+  return self->axesOrientationMode;
+}
+
+//  writes the data member QSensor::AxesOrientationMode
+//      QSensorPrivate::axesOrientationMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate19axesOrientationMode(
+    QSensorPrivate *self,
+    QSensor::AxesOrientationMode value) {
+  self->axesOrientationMode = value;
+}
+
+//  reads the data member int QSensorPrivate::currentOrientation
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate18currentOrientation(QSensorPrivate *self) {
+  return self->currentOrientation;
+}
+
+//  writes the data member int QSensorPrivate::currentOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate18currentOrientation(
+    QSensorPrivate *self,
+    int value) {
+  self->currentOrientation = value;
+}
+
+//  reads the data member int QSensorPrivate::userOrientation
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate15userOrientation(QSensorPrivate *self) {
+  return self->userOrientation;
+}
+
+//  writes the data member int QSensorPrivate::userOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate15userOrientation(
+    QSensorPrivate *self,
+    int value) {
+  self->userOrientation = value;
+}
+
+//  reads the data member int QSensorPrivate::bufferSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate10bufferSize(QSensorPrivate *self) {
+  return self->bufferSize;
+}
+
+//  writes the data member int QSensorPrivate::bufferSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate10bufferSize(
+    QSensorPrivate *self,
+    int value) {
+  self->bufferSize = value;
+}
+
+//  reads the data member int QSensorPrivate::maxBufferSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate13maxBufferSize(QSensorPrivate *self) {
+  return self->maxBufferSize;
+}
+
+//  writes the data member int QSensorPrivate::maxBufferSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate13maxBufferSize(
+    QSensorPrivate *self,
+    int value) {
+  self->maxBufferSize = value;
+}
+
+//  reads the data member int QSensorPrivate::efficientBufferSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QSensorPrivate19efficientBufferSize(QSensorPrivate *self) {
+  return self->efficientBufferSize;
+}
+
+//  writes the data member int QSensorPrivate::efficientBufferSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSensorPrivate19efficientBufferSize(
+    QSensorPrivate *self,
+    int value) {
+  self->efficientBufferSize = value;
+}

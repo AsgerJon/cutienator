@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -68,7 +70,11 @@ class QQuickShaderEffectSource(QQuickItem):
   'samplesChanged', 'scheduledUpdateCompleted', 'sourceItemDestroyed',
   'invalidateSceneGraph', 'releaseResources', 'updatePaintNode',
   'itemGeometryChanged', 'itemChange', 'ensureTexture'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickShaderEffectSource that Python can read are attributes, 13 in all:
+  'm_texture', 'm_wrapMode', 'm_sourceItem', 'm_sourceRect', 'm_textureSize',
+  'm_format', 'm_samples', 'm_live', 'm_hideSource', 'm_mipmap',
+  'm_recursive', 'm_grab', 'm_textureMirroring'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +85,9 @@ class QQuickShaderEffectSource(QQuickItem):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickShaderEffectSource::~QQuickShaderEffectSource()': the
     destructor: Python never removes a C++ QQuickShaderEffectSource.
+  - Qt's 'reads the data member QQuickShaderEffectSourceTextureProvider *
+    QQuickShaderEffectSource::m_provider': gives
+    'QQuickShaderEffectSourceTextureProvider', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -228,12 +237,175 @@ class QQuickShaderEffectSource(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShaderEffectSource, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_wrapMode = Field()
+  m_sourceItem = Field()
+  m_sourceRect = Field()
+  m_textureSize = Field()
+  m_format = Field()
+  m_samples = Field()
+  m_live = Field()
+  m_hideSource = Field()
+  m_mipmap = Field()
+  m_recursive = Field()
+  m_grab = Field()
+  m_textureMirroring = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGLayer]:
+    """
+    Reads Qt's data member 'QSGLayer * QQuickShaderEffectSource::m_texture'.
+    """
+    #  reads the data member QSGLayer * QQuickShaderEffectSource::m_texture
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource9m_texture',
+    )
+    from . import QSGLayer
+    return QSGLayer._cuteAt(address)
+
+  @m_wrapMode.GET
+  def _getM_wrapMode(self) -> WrapMode:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource::WrapMode
+    QQuickShaderEffectSource::m_wrapMode'.
+    """
+    #  reads the data member WrapMode QQuickShaderEffectSource::m_wrapMode
+    return QQuickShaderEffectSource.WrapMode(self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource10m_wrapMode',
+    ))
+
+  @m_sourceItem.GET
+  def _getM_sourceItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickShaderEffectSource::m_sourceItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickShaderEffectSource::m_sourceItem
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource12m_sourceItem',
+    )
+    return QQuickItem._cuteAt(address)
+
+  @m_sourceRect.GET
+  def _getM_sourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickShaderEffectSource::m_sourceRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShaderEffectSource. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QQuickShaderEffectSource::m_sourceRect
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource12m_sourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_textureSize.GET
+  def _getM_textureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickShaderEffectSource::m_textureSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickShaderEffectSource. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQuickShaderEffectSource::m_textureSize
+    address = self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource13m_textureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'QQuickShaderEffectSource::Format
+    QQuickShaderEffectSource::m_format'.
+    """
+    #  reads the data member Format QQuickShaderEffectSource::m_format
+    return QQuickShaderEffectSource.Format(self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource8m_format',
+    ))
+
+  @m_samples.GET
+  def _getM_samples(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickShaderEffectSource::m_samples'.
+    """
+    #  reads the data member int QQuickShaderEffectSource::m_samples
+    return self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource9m_samples',
+    )
+
+  @m_live.GET
+  def _getM_live(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickShaderEffectSource::m_live'.
+    """
+    #  reads the data member uint QQuickShaderEffectSource::m_live
+    return self.uglySide.call('ritual_get_24QQuickShaderEffectSource6m_live')
+
+  @m_hideSource.GET
+  def _getM_hideSource(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickShaderEffectSource::m_hideSource'.
+    """
+    #  reads the data member uint QQuickShaderEffectSource::m_hideSource
+    return self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource12m_hideSource',
+    )
+
+  @m_mipmap.GET
+  def _getM_mipmap(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickShaderEffectSource::m_mipmap'.
+    """
+    #  reads the data member uint QQuickShaderEffectSource::m_mipmap
+    return self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource8m_mipmap',
+    )
+
+  @m_recursive.GET
+  def _getM_recursive(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickShaderEffectSource::m_recursive'.
+    """
+    #  reads the data member uint QQuickShaderEffectSource::m_recursive
+    return self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource11m_recursive',
+    )
+
+  @m_grab.GET
+  def _getM_grab(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickShaderEffectSource::m_grab'.
+    """
+    #  reads the data member uint QQuickShaderEffectSource::m_grab
+    return self.uglySide.call('ritual_get_24QQuickShaderEffectSource6m_grab')
+
+  @m_textureMirroring.GET
+  def _getM_textureMirroring(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QQuickShaderEffectSource::m_textureMirroring'.
+    """
+    #  reads the data member uint
+    #      QQuickShaderEffectSource::m_textureMirroring
+    return self.uglySide.call(
+        'ritual_get_24QQuickShaderEffectSource18m_textureMirroring',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -473,6 +645,185 @@ class QQuickShaderEffectSource(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGLayer) -> None:
+    """
+    Writes Qt's data member 'QSGLayer * QQuickShaderEffectSource::m_texture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSGLayer
+    if not isinstance(value, (QSGLayer, NoneType)):
+      raise TypeException('m_texture', value, QSGLayer, NoneType)
+    #  writes the data member QSGLayer * QQuickShaderEffectSource::m_texture
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource9m_texture',
+        self._addressOf(value),
+    )
+
+  @m_wrapMode.SET
+  def _setM_wrapMode(self, value: WrapMode) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource::WrapMode
+    QQuickShaderEffectSource::m_wrapMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffectSource.WrapMode):
+      raise TypeException(
+          'm_wrapMode', value, QQuickShaderEffectSource.WrapMode)
+    #  writes the data member WrapMode QQuickShaderEffectSource::m_wrapMode
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource10m_wrapMode', value.value,
+    )
+
+  @m_sourceItem.SET
+  def _setM_sourceItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickShaderEffectSource::m_sourceItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_sourceItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickShaderEffectSource::m_sourceItem
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource12m_sourceItem',
+        self._addressOf(value),
+    )
+
+  @m_sourceRect.SET
+  def _setM_sourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickShaderEffectSource::m_sourceRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_sourceRect', value, QRectF)
+    #  writes the data member QRectF QQuickShaderEffectSource::m_sourceRect
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource12m_sourceRect',
+        self._valueOf(value),
+    )
+
+  @m_textureSize.SET
+  def _setM_textureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickShaderEffectSource::m_textureSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_textureSize', value, QSize)
+    #  writes the data member QSize QQuickShaderEffectSource::m_textureSize
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource13m_textureSize',
+        self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'QQuickShaderEffectSource::Format
+    QQuickShaderEffectSource::m_format'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickShaderEffectSource.Format):
+      raise TypeException('m_format', value, QQuickShaderEffectSource.Format)
+    #  writes the data member Format QQuickShaderEffectSource::m_format
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource8m_format', value.value,
+    )
+
+  @m_samples.SET
+  def _setM_samples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickShaderEffectSource::m_samples'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_samples', value, int)
+    #  writes the data member int QQuickShaderEffectSource::m_samples
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource9m_samples', value,
+    )
+
+  @m_live.SET
+  def _setM_live(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickShaderEffectSource::m_live'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_live', value, int)
+    #  writes the data member uint QQuickShaderEffectSource::m_live
+    self.uglySide.call('ritual_set_24QQuickShaderEffectSource6m_live', value)
+
+  @m_hideSource.SET
+  def _setM_hideSource(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickShaderEffectSource::m_hideSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hideSource', value, int)
+    #  writes the data member uint QQuickShaderEffectSource::m_hideSource
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource12m_hideSource', value,
+    )
+
+  @m_mipmap.SET
+  def _setM_mipmap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickShaderEffectSource::m_mipmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_mipmap', value, int)
+    #  writes the data member uint QQuickShaderEffectSource::m_mipmap
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource8m_mipmap', value,
+    )
+
+  @m_recursive.SET
+  def _setM_recursive(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickShaderEffectSource::m_recursive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_recursive', value, int)
+    #  writes the data member uint QQuickShaderEffectSource::m_recursive
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource11m_recursive', value,
+    )
+
+  @m_grab.SET
+  def _setM_grab(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickShaderEffectSource::m_grab'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_grab', value, int)
+    #  writes the data member uint QQuickShaderEffectSource::m_grab
+    self.uglySide.call('ritual_set_24QQuickShaderEffectSource6m_grab', value)
+
+  @m_textureMirroring.SET
+  def _setM_textureMirroring(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickShaderEffectSource::m_textureMirroring'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureMirroring', value, int)
+    #  writes the data member uint
+    #      QQuickShaderEffectSource::m_textureMirroring
+    self.uglySide.call(
+        'ritual_set_24QQuickShaderEffectSource18m_textureMirroring', value,
+    )
 
   @overload(WrapMode)
   def setWrapMode(self, mode: WrapMode) -> None:

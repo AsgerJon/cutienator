@@ -742,3 +742,62 @@ void ritual_own_ZN22QDockWidgetGroupWindow10paintEventEP11QPaintEvent(
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(dockwidget)
+#include <QtCore/qrect.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QRect QDockWidgetGroupWindow::currentGapRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QDockWidgetGroupWindow14currentGapRect(
+    QDockWidgetGroupWindow *self) {
+  return &self->currentGapRect;
+}
+
+//  writes the data member QRect QDockWidgetGroupWindow::currentGapRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDockWidgetGroupWindow14currentGapRect(
+    QDockWidgetGroupWindow *self,
+    const QRect *value) {
+  self->currentGapRect = *value;
+}
+
+//  reads the data member QList<int> QDockWidgetGroupWindow::currentGapPos
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QDockWidgetGroupWindow13currentGapPos(
+    QDockWidgetGroupWindow *self) {
+  return &self->currentGapPos;
+}
+
+//  writes the data member QList<int> QDockWidgetGroupWindow::currentGapPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDockWidgetGroupWindow13currentGapPos(
+    QDockWidgetGroupWindow *self,
+    const QList<int> *value) {
+  self->currentGapPos = *value;
+}
+
+//  reads the data member QSize QDockWidgetGroupWindow::m_removedFrameSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QDockWidgetGroupWindow18m_removedFrameSize(
+    QDockWidgetGroupWindow *self) {
+  return &self->m_removedFrameSize;
+}
+
+//  writes the data member QSize QDockWidgetGroupWindow::m_removedFrameSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDockWidgetGroupWindow18m_removedFrameSize(
+    QDockWidgetGroupWindow *self,
+    const QSize *value) {
+  self->m_removedFrameSize = *value;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

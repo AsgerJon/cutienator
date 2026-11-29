@@ -56,3 +56,89 @@ void ritual_ZN24QSSGRenderShaderMetadata11InputOutputD1Ev(
     QSSGRenderShaderMetadata::InputOutput *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QSSGRenderShaderMetadata::InputOutput::InputOutput()
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderMetadata::InputOutput *ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1Ev() {
+  return new QSSGRenderShaderMetadata::InputOutput();
+}
+
+//  QSSGRenderShaderMetadata::InputOutput::InputOutput(const
+//      QSSGRenderShaderMetadata::InputOutput &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderShaderMetadata::InputOutput *ritual_ZN24QSSGRenderShaderMetadata11InputOutputC1ERKS0_(
+    const QSSGRenderShaderMetadata::InputOutput *other) {
+  return new QSSGRenderShaderMetadata::InputOutput(*other);
+}
+
+//  reads the data member QByteArray
+//      QSSGRenderShaderMetadata::InputOutput::type
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGRenderShaderMetadata11InputOutput4type(
+    QSSGRenderShaderMetadata::InputOutput *self) {
+  return &self->type;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderShaderMetadata::InputOutput::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderShaderMetadata11InputOutput4type(
+    QSSGRenderShaderMetadata::InputOutput *self,
+    const QByteArray *value) {
+  self->type = *value;
+}
+
+//  reads the data member QSSGShaderGeneratorStage
+//      QSSGRenderShaderMetadata::InputOutput::stage
+extern "C" Q_DECL_EXPORT
+QSSGShaderGeneratorStage ritual_get_24QSSGRenderShaderMetadata11InputOutput5stage(
+    QSSGRenderShaderMetadata::InputOutput *self) {
+  return self->stage;
+}
+
+//  writes the data member QSSGShaderGeneratorStage
+//      QSSGRenderShaderMetadata::InputOutput::stage
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderShaderMetadata11InputOutput5stage(
+    QSSGRenderShaderMetadata::InputOutput *self,
+    QSSGShaderGeneratorStage value) {
+  self->stage = value;
+}
+
+//  reads the data member QByteArray
+//      QSSGRenderShaderMetadata::InputOutput::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGRenderShaderMetadata11InputOutput4name(
+    QSSGRenderShaderMetadata::InputOutput *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderShaderMetadata::InputOutput::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderShaderMetadata11InputOutput4name(
+    QSSGRenderShaderMetadata::InputOutput *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member bool QSSGRenderShaderMetadata::InputOutput::flat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QSSGRenderShaderMetadata11InputOutput4flat(
+    QSSGRenderShaderMetadata::InputOutput *self) {
+  return self->flat;
+}
+
+//  writes the data member bool QSSGRenderShaderMetadata::InputOutput::flat
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderShaderMetadata11InputOutput4flat(
+    QSSGRenderShaderMetadata::InputOutput *self,
+    bool value) {
+  self->flat = value;
+}

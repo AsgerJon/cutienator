@@ -11,6 +11,21 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate10TouchEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate10TouchEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10TouchEvent6points": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10TouchEvent6points": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10TouchEvent9touchType": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10TouchEvent9touchType": [
+      "nothing", "address", "int"
     ]
   }
 }

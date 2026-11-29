@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt, QAbstractTableModel, QList, QMap, QStringList
@@ -50,7 +52,7 @@ class QTableModel(QAbstractTableModel):
   -----------
 
   Every function of Qt's QTableModel that has a ritual and that Python can
-  call so far, 46 names in all: 'metaObject', 'view', 'insertRows',
+  call so far, 47 names in all: 'metaObject', 'view', 'insertRows',
   'insertColumns', 'removeRows', 'removeColumns', 'moveRows', 'setItem',
   'takeItem', 'item', 'removeItem', 'setHorizontalHeaderItem',
   'setVerticalHeaderItem', 'takeHorizontalHeaderItem',
@@ -59,10 +61,13 @@ class QTableModel(QAbstractTableModel):
   'data', 'setData', 'setItemData', 'clearItemData', 'itemData',
   'headerData', 'setHeaderData', 'flags', 'sort', 'ensureSorted',
   'columnItems', 'isValid', 'tableIndex', 'clear', 'clearContents',
-  'createItem', 'itemPrototype', 'setItemPrototype', 'mimeTypes', 'mimeData',
-  'dropMimeData', 'supportedDropActions', 'supportedDragActions',
-  'internalMimeData'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'itemChanged', 'createItem', 'itemPrototype', 'setItemPrototype',
+  'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions',
+  'supportedDragActions', 'internalMimeData'. None can be made from Python:
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QTableModel that Python can read are attributes, 5 in all:
+  'prototype', 'tableItems', 'verticalHeaderItems', 'horizontalHeaderItems',
+  'cachedIndexes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,8 +92,6 @@ class QTableModel(QAbstractTableModel):
     *>::iterator &begin, const QList<QTableWidgetItem *>::iterator &end,
     Qt::SortOrder order, QTableWidgetItem *item)': names
     'QList<QTableWidgetItem *>::iterator', which has no cute class yet.
-  - Qt's 'void QTableModel::itemChanged(QTableWidgetItem *item, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -110,9 +113,9 @@ class QTableModel(QAbstractTableModel):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QTableModel that has no cute function yet, '__init__',
-    'itemChanged', 'itemGreaterThan', 'itemLessThan',
-    'sortedInsertionIterator', 'updateRowIndexes', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'itemGreaterThan', 'itemLessThan', 'sortedInsertionIterator',
+    'updateRowIndexes', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,12 +140,91 @@ class QTableModel(QAbstractTableModel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTableModel, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  prototype = Field()
+  tableItems = Field()
+  verticalHeaderItems = Field()
+  horizontalHeaderItems = Field()
+  cachedIndexes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @prototype.GET
+  def _getPrototype(self) -> Optional[QTableWidgetItem]:
+    """
+    Reads Qt's data member 'const QTableWidgetItem * QTableModel::prototype'.
+    """
+    #  reads the data member const QTableWidgetItem * QTableModel::prototype
+    address = self.uglySide.call('ritual_get_11QTableModel9prototype')
+    from . import QTableWidgetItem
+    return QTableWidgetItem._cuteAt(address)
+
+  @tableItems.GET
+  def _getTableItems(self) -> QList[QTableWidgetItem]:
+    """
+    Reads Qt's data member 'QList<QTableWidgetItem *>
+    QTableModel::tableItems' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTableModel. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QTableWidgetItem *>
+    #      QTableModel::tableItems
+    address = self.uglySide.call('ritual_get_11QTableModel10tableItems')
+    from . import QTableWidgetItem
+    return QList[QTableWidgetItem]._cuteInside(address, self)
+
+  @verticalHeaderItems.GET
+  def _getVerticalHeaderItems(self) -> QList[QTableWidgetItem]:
+    """
+    Reads Qt's data member 'QList<QTableWidgetItem *>
+    QTableModel::verticalHeaderItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this QTableModel. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTableWidgetItem *>
+    #      QTableModel::verticalHeaderItems
+    address = self.uglySide.call(
+        'ritual_get_11QTableModel19verticalHeaderItems',
+    )
+    from . import QTableWidgetItem
+    return QList[QTableWidgetItem]._cuteInside(address, self)
+
+  @horizontalHeaderItems.GET
+  def _getHorizontalHeaderItems(self) -> QList[QTableWidgetItem]:
+    """
+    Reads Qt's data member 'QList<QTableWidgetItem *>
+    QTableModel::horizontalHeaderItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this QTableModel.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTableWidgetItem *>
+    #      QTableModel::horizontalHeaderItems
+    address = self.uglySide.call(
+        'ritual_get_11QTableModel21horizontalHeaderItems',
+    )
+    from . import QTableWidgetItem
+    return QList[QTableWidgetItem]._cuteInside(address, self)
+
+  @cachedIndexes.GET
+  def _getCachedIndexes(self) -> QList[QModelIndex]:
+    """
+    Reads Qt's data member 'QModelIndexList QTableModel::cachedIndexes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTableModel. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QModelIndexList QTableModel::cachedIndexes
+    address = self.uglySide.call('ritual_get_11QTableModel13cachedIndexes')
+    from ..QtCore import QModelIndex
+    return QList[QModelIndex]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -709,6 +791,98 @@ class QTableModel(QAbstractTableModel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @prototype.SET
+  def _setPrototype(self, value: QTableWidgetItem) -> None:
+    """
+    Writes Qt's data member 'const QTableWidgetItem *
+    QTableModel::prototype'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QTableWidgetItem
+    if not isinstance(value, (QTableWidgetItem, NoneType)):
+      raise TypeException('prototype', value, QTableWidgetItem, NoneType)
+    #  writes the data member const QTableWidgetItem * QTableModel::prototype
+    self.uglySide.call(
+        'ritual_set_11QTableModel9prototype', self._addressOf(value),
+    )
+
+  @tableItems.SET
+  def _setTableItems(self, value: QList[QTableWidgetItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QTableWidgetItem *>
+    QTableModel::tableItems'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QTableWidgetItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QTableWidgetItem](value)
+    if not isinstance(value, QList[QTableWidgetItem]):
+      raise TypeException('tableItems', value, QList[QTableWidgetItem])
+    #  writes the data member QList<QTableWidgetItem *>
+    #      QTableModel::tableItems
+    self.uglySide.call(
+        'ritual_set_11QTableModel10tableItems', self._valueOf(value),
+    )
+
+  @verticalHeaderItems.SET
+  def _setVerticalHeaderItems(self, value: QList[QTableWidgetItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QTableWidgetItem *>
+    QTableModel::verticalHeaderItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTableWidgetItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QTableWidgetItem](value)
+    if not isinstance(value, QList[QTableWidgetItem]):
+      raise TypeException(
+          'verticalHeaderItems', value, QList[QTableWidgetItem])
+    #  writes the data member QList<QTableWidgetItem *>
+    #      QTableModel::verticalHeaderItems
+    self.uglySide.call(
+        'ritual_set_11QTableModel19verticalHeaderItems',
+        self._valueOf(value),
+    )
+
+  @horizontalHeaderItems.SET
+  def _setHorizontalHeaderItems(
+      self,
+      value: QList[QTableWidgetItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QTableWidgetItem *>
+    QTableModel::horizontalHeaderItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTableWidgetItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QTableWidgetItem](value)
+    if not isinstance(value, QList[QTableWidgetItem]):
+      raise TypeException(
+          'horizontalHeaderItems', value, QList[QTableWidgetItem])
+    #  writes the data member QList<QTableWidgetItem *>
+    #      QTableModel::horizontalHeaderItems
+    self.uglySide.call(
+        'ritual_set_11QTableModel21horizontalHeaderItems',
+        self._valueOf(value),
+    )
+
+  @cachedIndexes.SET
+  def _setCachedIndexes(self, value: QList[QModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QModelIndexList QTableModel::cachedIndexes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if isinstance(value, (list, tuple)):
+      value = QList[QModelIndex](value)
+    if not isinstance(value, QList[QModelIndex]):
+      raise TypeException('cachedIndexes', value, QList[QModelIndex])
+    #  writes the data member QModelIndexList QTableModel::cachedIndexes
+    self.uglySide.call(
+        'ritual_set_11QTableModel13cachedIndexes', self._valueOf(value),
+    )
 
   @overload(int, int, QTableWidgetItem)
   @overload(int, int, NoneType)
@@ -1488,6 +1662,38 @@ class QTableModel(QAbstractTableModel):
     #  void QTableModel::clearContents()
     self.uglySide.call('ritual_ZN11QTableModel13clearContentsEv')
 
+  @overload(QTableWidgetItem, QList[int])
+  @overload(NoneType, QList[int])
+  def itemChanged(
+      self,
+      item: Optional[QTableWidgetItem],
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QTableModel::itemChanged(QTableWidgetItem *item, const
+    QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtablemodel.html#itemChanged
+
+    Parameters
+    ----------
+
+    item : Optional[QTableWidgetItem]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QTableModel::itemChanged(QTableWidgetItem *item, const QList<int>
+    #      &roles)
+    self.uglySide.call(
+        'ritual_ZN11QTableModel11itemChangedEP16QTableWidgetItemRK5QListIiE',
+        self._addressOf(item), self._valueOf(roles),
+    )
+
   @overload(QMimeData, Qt.DropAction, int, int, QModelIndex)
   @overload(NoneType, Qt.DropAction, int, int, QModelIndex)
   def dropMimeData(
@@ -1538,17 +1744,6 @@ class QTableModel(QAbstractTableModel):
         self._addressOf(data), action.value, row, column,
         self._valueOf(parent),
     )
-
-  @staticmethod
-  def itemChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QTableModel::itemChanged(QTableWidgetItem *item, const
-    QList<int> &roles)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QTableModel.itemChanged' has no cute function yet. Qt's 'void "
-        "QTableModel::itemChanged(QTableWidgetItem *item, const QList<int> "
-        "&roles)': names 'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def itemGreaterThan(*__, **_) -> Never:

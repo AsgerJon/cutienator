@@ -14,13 +14,17 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
   from . import QHstsPolicy
@@ -29,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QHstsCache(CuteMixin, metaclass=MetaCute):
@@ -44,9 +52,10 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHstsCache that has a ritual and that Python can
-  call so far, 3 names in all: 'isKnownHost', 'clear', 'policies'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 3 names in all: 'isKnownHost', 'clear', 'policies'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QHstsCache that Python can read are attributes, 1 in all: 'hstsStore'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +66,7 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 9 functions Qt declares: 4 leans on 'QHstsCache; 1 Qt's library
+  5 of the 11 functions Qt declares: 4 leans on 'QHstsCache; 1 Qt's library
   has no name for it, and its code in Qt's source does not compile apart from
   its file.
 
@@ -98,12 +107,28 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHstsCache, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  hstsStore = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hstsStore.GET
+  def _getHstsStore(self) -> Optional[QHstsStore]:
+    """
+    Reads Qt's data member 'QHstsStore * QHstsCache::hstsStore'.
+    """
+    #  reads the data member QHstsStore * QHstsCache::hstsStore
+    address = self.uglySide.call('ritual_get_10QHstsCache9hstsStore')
+    from . import QHstsStore
+    return QHstsStore._cuteAt(address)
 
   @overload(QUrl)
   def isKnownHost(self, url: QUrl) -> bool:
@@ -144,6 +169,20 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hstsStore.SET
+  def _setHstsStore(self, value: QHstsStore) -> None:
+    """
+    Writes Qt's data member 'QHstsStore * QHstsCache::hstsStore'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHstsStore
+    if not isinstance(value, (QHstsStore, NoneType)):
+      raise TypeException('hstsStore', value, QHstsStore, NoneType)
+    #  writes the data member QHstsStore * QHstsCache::hstsStore
+    self.uglySide.call(
+        'ritual_set_10QHstsCache9hstsStore', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,9 +191,53 @@ class QHstsCache(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHstsCache:
+    """
+    Gives a new QHstsCache made by Qt's copy constructor: a C++ QHstsCache of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QHstsCache(self)
+
+  def __deepcopy__(self, memo: dict) -> QHstsCache:
+    """As '__copy__': C++ copies a QHstsCache whole."""
+    return QHstsCache(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QHstsCache::QHstsCache()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhstscache.html#QHstsCache
+    """
+    #  QHstsCache::QHstsCache()
+    self._noteCreation(QHstsCache, lambda: Rituals.call(
+        'ritual_ZN10QHstsCacheC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHstsCache) -> None:
+    """
+    Notes what was given, for Qt's 'QHstsCache::QHstsCache(const QHstsCache
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhstscache.html#QHstsCache
+
+    Parameters
+    ----------
+
+    other : QHstsCache
+      Passed on as a value: Qt reads the C++ QHstsCache, which stays Python's
+      own.
+    """
+    #  QHstsCache::QHstsCache(const QHstsCache &other)
+    self._noteCreation(QHstsCache, lambda: Rituals.call(
+        'ritual_ZN10QHstsCacheC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

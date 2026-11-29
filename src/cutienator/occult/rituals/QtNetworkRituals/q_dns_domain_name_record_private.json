@@ -6,6 +6,11 @@
   ],
   "sigils": {
     "ritual_ZN27QDnsDomainNameRecordPrivateC1Ev": ["address"],
-    "ritual_ZN27QDnsDomainNameRecordPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QDnsDomainNameRecordPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN27QDnsDomainNameRecordPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_27QDnsDomainNameRecordPrivate5value": ["text", "address"],
+    "ritual_set_27QDnsDomainNameRecordPrivate5value": [
+      "nothing", "address", "text"
+    ]
   }
 }

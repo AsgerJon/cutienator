@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -47,9 +49,10 @@ class QStylePrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QStylePrivate that has a ritual and that Python can
-  call so far, 3 names in all: 'q_func', 'get', 'useFullScreenForPopup'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  call so far, 3 names in all: 'q_func', 'get', 'useFullScreenForPopup'. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QStylePrivate that Python can read are attributes, 2 in all: 'proxyStyle',
+  'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,6 +132,13 @@ class QStylePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStylePrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  proxyStyle = Field()
+  name = Field()
 
   #  Virtual Variables
 
@@ -136,9 +146,52 @@ class QStylePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @proxyStyle.GET
+  def _getProxyStyle(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QStyle * QStylePrivate::proxyStyle'.
+    """
+    #  reads the data member QStyle * QStylePrivate::proxyStyle
+    address = self.uglySide.call('ritual_get_13QStylePrivate10proxyStyle')
+    from . import QStyle
+    return QStyle._cuteAt(address)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QStylePrivate::name'.
+    """
+    #  reads the data member QString QStylePrivate::name
+    return self.uglySide.call('ritual_get_13QStylePrivate4name')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyStyle.SET
+  def _setProxyStyle(self, value: QStyle) -> None:
+    """
+    Writes Qt's data member 'QStyle * QStylePrivate::proxyStyle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStyle
+    if not isinstance(value, (QStyle, NoneType)):
+      raise TypeException('proxyStyle', value, QStyle, NoneType)
+    #  writes the data member QStyle * QStylePrivate::proxyStyle
+    self.uglySide.call(
+        'ritual_set_13QStylePrivate10proxyStyle', self._addressOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStylePrivate::name'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QStylePrivate::name
+    self.uglySide.call('ritual_set_13QStylePrivate4name', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +204,19 @@ class QStylePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QStylePrivate::QStylePrivate()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qstyleprivate.html#QStylePrivate
+    """
+    #  QStylePrivate::QStylePrivate()
+    self._noteCreation(QStylePrivate, lambda: Rituals.call(
+        'ritual_ZN13QStylePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

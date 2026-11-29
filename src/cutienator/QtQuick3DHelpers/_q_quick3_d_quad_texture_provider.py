@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtQuick3D import QQuick3DPropertyChangedTracker, QQuick3DTextureData
@@ -51,7 +53,10 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
   'fragmentShaderChanged', 'fragmentShaderCodeChanged', 'widthChanged',
   'heightChanged', 'formatChanged', 'updateSpatialNode',
   'markTrackedPropertyDirty'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QQuick3DQuadTextureProvider that Python can read are attributes, 6 in all:
+  'm_fragmentShader', 'm_fragmentShaderCode', 'm_width', 'm_height',
+  'm_format', 'm_dirtyFlag'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,94 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DQuadTextureProvider, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_fragmentShader = Field()
+  m_fragmentShaderCode = Field()
+  m_width = Field()
+  m_height = Field()
+  m_format = Field()
+  m_dirtyFlag = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fragmentShader.GET
+  def _getM_fragmentShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QQuick3DQuadTextureProvider::m_fragmentShader' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DQuadTextureProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      QQuick3DQuadTextureProvider::m_fragmentShader
+    address = self.uglySide.call(
+        'ritual_get_27QQuick3DQuadTextureProvider16m_fragmentShader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_fragmentShaderCode.GET
+  def _getM_fragmentShaderCode(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuick3DQuadTextureProvider::m_fragmentShaderCode'.
+    """
+    #  reads the data member QString
+    #      QQuick3DQuadTextureProvider::m_fragmentShaderCode
+    return self.uglySide.call(
+        'ritual_get_27QQuick3DQuadTextureProvider20m_fragmentShaderCode',
+    )
+
+  @m_width.GET
+  def _getM_width(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DQuadTextureProvider::m_width'.
+    """
+    #  reads the data member int QQuick3DQuadTextureProvider::m_width
+    return self.uglySide.call(
+        'ritual_get_27QQuick3DQuadTextureProvider7m_width',
+    )
+
+  @m_height.GET
+  def _getM_height(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DQuadTextureProvider::m_height'.
+    """
+    #  reads the data member int QQuick3DQuadTextureProvider::m_height
+    return self.uglySide.call(
+        'ritual_get_27QQuick3DQuadTextureProvider8m_height',
+    )
+
+  @m_format.GET
+  def _getM_format(self) -> QQuick3DTextureData.Format:
+    """
+    Reads Qt's data member 'QQuick3DTextureData::Format
+    QQuick3DQuadTextureProvider::m_format'.
+    """
+    #  reads the data member QQuick3DTextureData::Format
+    #      QQuick3DQuadTextureProvider::m_format
+    return QQuick3DTextureData.Format(self.uglySide.call(
+        'ritual_get_27QQuick3DQuadTextureProvider8m_format',
+    ))
+
+  @m_dirtyFlag.GET
+  def _getM_dirtyFlag(self) -> int:
+    """
+    Reads Qt's data member 'QQuick3DQuadTextureProvider::DirtyT
+    QQuick3DQuadTextureProvider::m_dirtyFlag'.
+    """
+    #  reads the data member DirtyT QQuick3DQuadTextureProvider::m_dirtyFlag
+    return self.uglySide.call(
+        'ritual_get_27QQuick3DQuadTextureProvider11m_dirtyFlag',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -231,6 +318,94 @@ class QQuick3DQuadTextureProvider(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fragmentShader.SET
+  def _setM_fragmentShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuick3DQuadTextureProvider::m_fragmentShader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_fragmentShader', value, QUrl)
+    #  writes the data member QUrl
+    #      QQuick3DQuadTextureProvider::m_fragmentShader
+    self.uglySide.call(
+        'ritual_set_27QQuick3DQuadTextureProvider16m_fragmentShader',
+        self._valueOf(value),
+    )
+
+  @m_fragmentShaderCode.SET
+  def _setM_fragmentShaderCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuick3DQuadTextureProvider::m_fragmentShaderCode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fragmentShaderCode', value, str)
+    #  writes the data member QString
+    #      QQuick3DQuadTextureProvider::m_fragmentShaderCode
+    self.uglySide.call(
+        'ritual_set_27QQuick3DQuadTextureProvider20m_fragmentShaderCode',
+        value,
+    )
+
+  @m_width.SET
+  def _setM_width(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DQuadTextureProvider::m_width'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_width', value, int)
+    #  writes the data member int QQuick3DQuadTextureProvider::m_width
+    self.uglySide.call(
+        'ritual_set_27QQuick3DQuadTextureProvider7m_width', value,
+    )
+
+  @m_height.SET
+  def _setM_height(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DQuadTextureProvider::m_height'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_height', value, int)
+    #  writes the data member int QQuick3DQuadTextureProvider::m_height
+    self.uglySide.call(
+        'ritual_set_27QQuick3DQuadTextureProvider8m_height', value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QQuick3DTextureData.Format) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTextureData::Format
+    QQuick3DQuadTextureProvider::m_format'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTextureData.Format):
+      raise TypeException('m_format', value, QQuick3DTextureData.Format)
+    #  writes the data member QQuick3DTextureData::Format
+    #      QQuick3DQuadTextureProvider::m_format
+    self.uglySide.call(
+        'ritual_set_27QQuick3DQuadTextureProvider8m_format', value.value,
+    )
+
+  @m_dirtyFlag.SET
+  def _setM_dirtyFlag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuick3DQuadTextureProvider::DirtyT
+    QQuick3DQuadTextureProvider::m_dirtyFlag'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyFlag', value, int)
+    #  writes the data member DirtyT QQuick3DQuadTextureProvider::m_dirtyFlag
+    self.uglySide.call(
+        'ritual_set_27QQuick3DQuadTextureProvider11m_dirtyFlag', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

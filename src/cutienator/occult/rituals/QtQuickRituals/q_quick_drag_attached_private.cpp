@@ -560,3 +560,320 @@ void ritual_own_ZN25QQuickDragAttachedPrivate17itemParentChangedEP10QQuickItemS1
 }
 
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_draganddrop)
+#include <QtCore/qpoint.h>
+#include <QtCore/qurl.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QQuickDragGrabber
+//      QQuickDragAttachedPrivate::dragGrabber
+extern "C" Q_DECL_EXPORT
+QQuickDragGrabber *ritual_get_25QQuickDragAttachedPrivate11dragGrabber(
+    QQuickDragAttachedPrivate *self) {
+  return &self->dragGrabber;
+}
+
+//  writes the data member QQuickDragGrabber
+//      QQuickDragAttachedPrivate::dragGrabber
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate11dragGrabber(
+    QQuickDragAttachedPrivate *self,
+    const QQuickDragGrabber *value) {
+  self->dragGrabber = *value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickDragAttachedPrivate::attachedItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_25QQuickDragAttachedPrivate12attachedItem(
+    QQuickDragAttachedPrivate *self) {
+  return self->attachedItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickDragAttachedPrivate::attachedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate12attachedItem(
+    QQuickDragAttachedPrivate *self,
+    QQuickItem *value) {
+  self->attachedItem = value;
+}
+
+//  reads the data member QQuickDragMimeData *
+//      QQuickDragAttachedPrivate::mimeData
+extern "C" Q_DECL_EXPORT
+QQuickDragMimeData *ritual_get_25QQuickDragAttachedPrivate8mimeData(
+    QQuickDragAttachedPrivate *self) {
+  return self->mimeData;
+}
+
+//  writes the data member QQuickDragMimeData *
+//      QQuickDragAttachedPrivate::mimeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate8mimeData(
+    QQuickDragAttachedPrivate *self,
+    QQuickDragMimeData *value) {
+  self->mimeData = value;
+}
+
+//  reads the data member Qt::DropAction
+//      QQuickDragAttachedPrivate::proposedAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_25QQuickDragAttachedPrivate14proposedAction(
+    QQuickDragAttachedPrivate *self) {
+  return self->proposedAction;
+}
+
+//  writes the data member Qt::DropAction
+//      QQuickDragAttachedPrivate::proposedAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate14proposedAction(
+    QQuickDragAttachedPrivate *self,
+    Qt::DropAction value) {
+  self->proposedAction = value;
+}
+
+//  reads the data member Qt::DropActions
+//      QQuickDragAttachedPrivate::supportedActions
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuickDragAttachedPrivate16supportedActions(
+    QQuickDragAttachedPrivate *self) {
+  return static_cast<int>(self->supportedActions.toInt());
+}
+
+//  writes the data member Qt::DropActions
+//      QQuickDragAttachedPrivate::supportedActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate16supportedActions(
+    QQuickDragAttachedPrivate *self,
+    int value) {
+  self->supportedActions = QFlags<Qt::DropAction>::fromInt(value);
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate6active(
+    QQuickDragAttachedPrivate *self) {
+  return self->active;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate6active(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->active = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::listening
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate9listening(
+    QQuickDragAttachedPrivate *self) {
+  return self->listening;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::listening
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate9listening(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->listening = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::inEvent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate7inEvent(
+    QQuickDragAttachedPrivate *self) {
+  return self->inEvent;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::inEvent
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate7inEvent(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->inEvent = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::executingNativeDrag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate19executingNativeDrag(
+    QQuickDragAttachedPrivate *self) {
+  return self->executingNativeDrag;
+}
+
+//  writes the data member bool
+//      QQuickDragAttachedPrivate::executingNativeDrag
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate19executingNativeDrag(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->executingNativeDrag = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::dragRestarted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate13dragRestarted(
+    QQuickDragAttachedPrivate *self) {
+  return self->dragRestarted;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::dragRestarted
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate13dragRestarted(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->dragRestarted = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::itemMoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate9itemMoved(
+    QQuickDragAttachedPrivate *self) {
+  return self->itemMoved;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::itemMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate9itemMoved(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->itemMoved = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::eventQueued
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate11eventQueued(
+    QQuickDragAttachedPrivate *self) {
+  return self->eventQueued;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::eventQueued
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate11eventQueued(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->eventQueued = value;
+}
+
+//  reads the data member bool QQuickDragAttachedPrivate::overrideActions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickDragAttachedPrivate15overrideActions(
+    QQuickDragAttachedPrivate *self) {
+  return self->overrideActions;
+}
+
+//  writes the data member bool QQuickDragAttachedPrivate::overrideActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate15overrideActions(
+    QQuickDragAttachedPrivate *self,
+    bool value) {
+  self->overrideActions = value;
+}
+
+//  reads the data member QPointF QQuickDragAttachedPrivate::hotSpot
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QQuickDragAttachedPrivate7hotSpot(
+    QQuickDragAttachedPrivate *self) {
+  return &self->hotSpot;
+}
+
+//  writes the data member QPointF QQuickDragAttachedPrivate::hotSpot
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate7hotSpot(
+    QQuickDragAttachedPrivate *self,
+    const QPointF *value) {
+  self->hotSpot = *value;
+}
+
+//  reads the data member QUrl QQuickDragAttachedPrivate::imageSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QQuickDragAttachedPrivate11imageSource(
+    QQuickDragAttachedPrivate *self) {
+  return &self->imageSource;
+}
+
+//  writes the data member QUrl QQuickDragAttachedPrivate::imageSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate11imageSource(
+    QQuickDragAttachedPrivate *self,
+    const QUrl *value) {
+  self->imageSource = *value;
+}
+
+//  reads the data member QSize QQuickDragAttachedPrivate::imageSourceSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QQuickDragAttachedPrivate15imageSourceSize(
+    QQuickDragAttachedPrivate *self) {
+  return &self->imageSourceSize;
+}
+
+//  writes the data member QSize QQuickDragAttachedPrivate::imageSourceSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate15imageSourceSize(
+    QQuickDragAttachedPrivate *self,
+    const QSize *value) {
+  self->imageSourceSize = *value;
+}
+
+//  reads the data member QStringList QQuickDragAttachedPrivate::keys
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_25QQuickDragAttachedPrivate4keys(
+    QQuickDragAttachedPrivate *self) {
+  return &self->keys;
+}
+
+//  writes the data member QStringList QQuickDragAttachedPrivate::keys
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate4keys(
+    QQuickDragAttachedPrivate *self,
+    const QList<QString> *value) {
+  self->keys = *value;
+}
+
+//  reads the data member QVariantMap
+//      QQuickDragAttachedPrivate::externalMimeData
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_25QQuickDragAttachedPrivate16externalMimeData(
+    QQuickDragAttachedPrivate *self) {
+  return &self->externalMimeData;
+}
+
+//  writes the data member QVariantMap
+//      QQuickDragAttachedPrivate::externalMimeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate16externalMimeData(
+    QQuickDragAttachedPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->externalMimeData = *value;
+}
+
+//  reads the data member QQuickDrag::DragType
+//      QQuickDragAttachedPrivate::dragType
+extern "C" Q_DECL_EXPORT
+QQuickDrag::DragType ritual_get_25QQuickDragAttachedPrivate8dragType(
+    QQuickDragAttachedPrivate *self) {
+  return self->dragType;
+}
+
+//  writes the data member QQuickDrag::DragType
+//      QQuickDragAttachedPrivate::dragType
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickDragAttachedPrivate8dragType(
+    QQuickDragAttachedPrivate *self,
+    QQuickDrag::DragType value) {
+  self->dragType = value;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)

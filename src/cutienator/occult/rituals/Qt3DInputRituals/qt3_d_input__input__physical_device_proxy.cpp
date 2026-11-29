@@ -187,3 +187,58 @@ void ritual_own_ZN9Qt3DInput5Input19PhysicalDeviceProxy16syncFromFrontEndEPKN8Qt
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      Qt3DInput::Input::PhysicalDeviceProxy::m_deviceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9Qt3DInput5Input19PhysicalDeviceProxy12m_deviceName(
+    Qt3DInput::Input::PhysicalDeviceProxy *self) {
+  return new QString(self->m_deviceName);
+}
+
+//  writes the data member QString
+//      Qt3DInput::Input::PhysicalDeviceProxy::m_deviceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy12m_deviceName(
+    Qt3DInput::Input::PhysicalDeviceProxy *self,
+    const QString *value) {
+  self->m_deviceName = *value;
+}
+
+//  reads the data member PhysicalDeviceProxyManager *
+//      Qt3DInput::Input::PhysicalDeviceProxy::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::PhysicalDeviceProxyManager *ritual_get_9Qt3DInput5Input19PhysicalDeviceProxy9m_manager(
+    Qt3DInput::Input::PhysicalDeviceProxy *self) {
+  return self->m_manager;
+}
+
+//  writes the data member PhysicalDeviceProxyManager *
+//      Qt3DInput::Input::PhysicalDeviceProxy::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy9m_manager(
+    Qt3DInput::Input::PhysicalDeviceProxy *self,
+    Qt3DInput::Input::PhysicalDeviceProxyManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::PhysicalDeviceProxy::m_physicalDeviceId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input19PhysicalDeviceProxy18m_physicalDeviceId(
+    Qt3DInput::Input::PhysicalDeviceProxy *self) {
+  return &self->m_physicalDeviceId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::PhysicalDeviceProxy::m_physicalDeviceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy18m_physicalDeviceId(
+    Qt3DInput::Input::PhysicalDeviceProxy *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_physicalDeviceId = *value;
+}

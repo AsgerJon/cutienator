@@ -14,8 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
-from ..QtCore import QList
+from ..occult import Rituals
+from ..QtCore import QList, QStringList
 
 
 class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
@@ -30,8 +36,10 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QDBusMenuItemKeys yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QDBusMenuItemKeys yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QDBusMenuItemKeys that
+  Python can read are attributes, 2 in all: 'id', 'properties'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,13 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusMenuItemKeys, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
+  properties = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,57 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QDBusMenuItemKeys::id'.
+    """
+    #  reads the data member int QDBusMenuItemKeys::id
+    return self.uglySide.call('ritual_get_17QDBusMenuItemKeys2id')
+
+  @properties.GET
+  def _getProperties(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QDBusMenuItemKeys::properties' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusMenuItemKeys. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QDBusMenuItemKeys::properties
+    address = self.uglySide.call(
+        'ritual_get_17QDBusMenuItemKeys10properties',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDBusMenuItemKeys::id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QDBusMenuItemKeys::id
+    self.uglySide.call('ritual_set_17QDBusMenuItemKeys2id', value)
+
+  @properties.SET
+  def _setProperties(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QDBusMenuItemKeys::properties'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('properties', value, QStringList)
+    #  writes the data member QStringList QDBusMenuItemKeys::properties
+    self.uglySide.call(
+        'ritual_set_17QDBusMenuItemKeys10properties', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +157,57 @@ class QDBusMenuItemKeys(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusMenuItemKeys:
+    """
+    Gives a new QDBusMenuItemKeys made by Qt's copy constructor: a C++
+    QDBusMenuItemKeys of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusMenuItemKeys(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusMenuItemKeys:
+    """As '__copy__': C++ copies a QDBusMenuItemKeys whole."""
+    return QDBusMenuItemKeys(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusMenuItemKeys::QDBusMenuItemKeys()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuitemkeys.html#QDBusMenuItemKeys
+    """
+    #  QDBusMenuItemKeys::QDBusMenuItemKeys()
+    self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.call(
+        'ritual_ZN17QDBusMenuItemKeysC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusMenuItemKeys) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusMenuItemKeys::QDBusMenuItemKeys(const QDBusMenuItemKeys &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusmenuitemkeys.html#QDBusMenuItemKeys
+
+    Parameters
+    ----------
+
+    other : QDBusMenuItemKeys
+      Passed on as a value: Qt reads the C++ QDBusMenuItemKeys, which stays
+      Python's own.
+    """
+    #  QDBusMenuItemKeys::QDBusMenuItemKeys(const QDBusMenuItemKeys &other)
+    self._noteCreation(QDBusMenuItemKeys, lambda: Rituals.call(
+        'ritual_ZN17QDBusMenuItemKeysC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,13 @@
     "ritual_ZN14QSettingsGroup13setArrayIndexEx": [
       "nothing", "address", "long long"
     ],
-    "ritual_ZN14QSettingsGroupD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSettingsGroupD1Ev": ["nothing", "address"],
+    "ritual_ZN14QSettingsGroupC1ERKS_": ["address", "address"],
+    "ritual_get_14QSettingsGroup3str": ["text", "address"],
+    "ritual_set_14QSettingsGroup3str": ["nothing", "address", "text"],
+    "ritual_get_14QSettingsGroup3num": ["long long", "address"],
+    "ritual_set_14QSettingsGroup3num": ["nothing", "address", "long long"],
+    "ritual_get_14QSettingsGroup6maxNum": ["long long", "address"],
+    "ritual_set_14QSettingsGroup6maxNum": ["nothing", "address", "long long"]
   }
 }

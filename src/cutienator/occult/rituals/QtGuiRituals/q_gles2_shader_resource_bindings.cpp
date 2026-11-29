@@ -365,3 +365,42 @@ void ritual_own_ZN28QGles2ShaderResourceBindings15updateResourcesE6QFlagsIN26QRh
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member bool QGles2ShaderResourceBindings::hasDynamicOffset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QGles2ShaderResourceBindings16hasDynamicOffset(
+    QGles2ShaderResourceBindings *self) {
+  return self->hasDynamicOffset;
+}
+
+//  writes the data member bool
+//      QGles2ShaderResourceBindings::hasDynamicOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGles2ShaderResourceBindings16hasDynamicOffset(
+    QGles2ShaderResourceBindings *self,
+    bool value) {
+  self->hasDynamicOffset = value;
+}
+
+//  reads the data member uint QGles2ShaderResourceBindings::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_28QGles2ShaderResourceBindings10generation(
+    QGles2ShaderResourceBindings *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QGles2ShaderResourceBindings::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QGles2ShaderResourceBindings10generation(
+    QGles2ShaderResourceBindings *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(opengl)

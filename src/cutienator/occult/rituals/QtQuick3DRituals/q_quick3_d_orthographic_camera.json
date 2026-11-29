@@ -59,6 +59,28 @@
     ],
     "ritual_own_ZN26QQuick3DOrthographicCamera17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_26QQuick3DOrthographicCamera10m_clipNear": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuick3DOrthographicCamera10m_clipNear": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuick3DOrthographicCamera9m_clipFar": ["float", "address"],
+    "ritual_set_26QQuick3DOrthographicCamera9m_clipFar": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuick3DOrthographicCamera25m_horizontalMagnification": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuick3DOrthographicCamera25m_horizontalMagnification": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QQuick3DOrthographicCamera23m_verticalMagnification": [
+      "float", "address"
+    ],
+    "ritual_set_26QQuick3DOrthographicCamera23m_verticalMagnification": [
+      "nothing", "address", "float"
     ]
   }
 }

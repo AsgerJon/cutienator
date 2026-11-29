@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QSharedData
+from ..QtCore import QSharedData, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,9 +45,8 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusIntrospection that has a ritual and that Python
-  can call so far, 2 names in all: 'parseInterface', 'parseObject'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 2 names in all: 'parseInterface', 'parseObject'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +60,7 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 not a gap.
+  1 of the 6 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -95,9 +96,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDBusIntrospection::Annotation that has a ritual
-    and that Python can call so far, 1 name in all: '__eq__'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    and that Python can call so far, 1 name in all: '__eq__'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Annotation that Python can read are attributes, 2 in
+    all: 'name', 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -105,6 +107,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Annotation::~Annotation()': the destructor:
       Python removes its C++ QDBusIntrospection::Annotation by it, and has no
       other use for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Annotation::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
 
     What to expect
     --------------
@@ -143,6 +149,14 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Annotation, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    value = Field()
 
     #  Virtual Variables
 
@@ -150,9 +164,56 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Annotation::name'.
+      """
+      #  reads the data member QString QDBusIntrospection::Annotation::name
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection10Annotation4name',
+      )
+
+    @value.GET
+    def _getValue(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Annotation::value'.
+      """
+      #  reads the data member QString QDBusIntrospection::Annotation::value
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection10Annotation5value',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Annotation::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QDBusIntrospection::Annotation::name
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection10Annotation4name', value,
+      )
+
+    @value.SET
+    def _setValue(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusIntrospection::Annotation::value'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('value', value, str)
+      #  writes the data member QString QDBusIntrospection::Annotation::value
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection10Annotation5value', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +222,18 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Annotation:
+      """
+      Gives a new QDBusIntrospection::Annotation made by Qt's copy
+      constructor: a C++ QDBusIntrospection::Annotation of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDBusIntrospection.Annotation(self)
+
+    def __deepcopy__(self, memo: dict) -> Annotation:
+      """As '__copy__': C++ copies a QDBusIntrospection::Annotation whole."""
+      return QDBusIntrospection.Annotation(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusIntrospection.Annotation) -> bool:
@@ -198,6 +271,46 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Annotation::Annotation()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-annotation.html#Annotation
+      """
+      #  QDBusIntrospection::Annotation::Annotation()
+      self._noteCreation(QDBusIntrospection.Annotation, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection10AnnotationC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Annotation) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Annotation::Annotation(const
+      QDBusIntrospection::Annotation &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-annotation.html#Annotation
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Annotation
+        Passed on as a value: Qt reads the C++
+        QDBusIntrospection::Annotation, which stays Python's own.
+      """
+      #  QDBusIntrospection::Annotation::Annotation(const
+      #      QDBusIntrospection::Annotation &other)
+      self._noteCreation(QDBusIntrospection.Annotation, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection10AnnotationC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,9 +345,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDBusIntrospection::Argument that has a ritual and
-    that Python can call so far, 1 name in all: '__eq__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__eq__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Argument that Python can read are attributes, 2 in
+    all: 'type', 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -242,6 +356,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Argument::~Argument()': the destructor:
       Python removes its C++ QDBusIntrospection::Argument by it, and has no
       other use for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Argument::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
 
     What to expect
     --------------
@@ -279,6 +397,14 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Argument, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
+    name = Field()
 
     #  Virtual Variables
 
@@ -286,9 +412,55 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Argument::type'.
+      """
+      #  reads the data member QString QDBusIntrospection::Argument::type
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection8Argument4type',
+      )
+
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Argument::name'.
+      """
+      #  reads the data member QString QDBusIntrospection::Argument::name
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection8Argument4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Argument::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('type', value, str)
+      #  writes the data member QString QDBusIntrospection::Argument::type
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection8Argument4type', value,
+      )
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Argument::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QDBusIntrospection::Argument::name
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection8Argument4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +469,18 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Argument:
+      """
+      Gives a new QDBusIntrospection::Argument made by Qt's copy constructor:
+      a C++ QDBusIntrospection::Argument of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QDBusIntrospection.Argument(self)
+
+    def __deepcopy__(self, memo: dict) -> Argument:
+      """As '__copy__': C++ copies a QDBusIntrospection::Argument whole."""
+      return QDBusIntrospection.Argument(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusIntrospection.Argument) -> bool:
@@ -333,6 +517,46 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Argument::Argument()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-argument.html#Argument
+      """
+      #  QDBusIntrospection::Argument::Argument()
+      self._noteCreation(QDBusIntrospection.Argument, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection8ArgumentC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Argument) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Argument::Argument(const
+      QDBusIntrospection::Argument &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-argument.html#Argument
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Argument
+        Passed on as a value: Qt reads the C++ QDBusIntrospection::Argument,
+        which stays Python's own.
+      """
+      #  QDBusIntrospection::Argument::Argument(const
+      #      QDBusIntrospection::Argument &other)
+      self._noteCreation(QDBusIntrospection.Argument, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection8ArgumentC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -533,9 +757,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDBusIntrospection::Interface that has a ritual
-    and that Python can call so far, 1 name in all: '__eq__'. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    and that Python can call so far, 1 name in all: '__eq__'. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Interface that Python can read are attributes, 2 in
+    all: 'name', 'introspection'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -543,6 +768,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Interface::~Interface()': the destructor:
       Python removes its C++ QDBusIntrospection::Interface by it, and has no
       other use for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Interface::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
 
     What to expect
     --------------
@@ -580,6 +809,14 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Interface, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    introspection = Field()
 
     #  Virtual Variables
 
@@ -587,9 +824,59 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Interface::name'.
+      """
+      #  reads the data member QString QDBusIntrospection::Interface::name
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection9Interface4name',
+      )
+
+    @introspection.GET
+    def _getIntrospection(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QDBusIntrospection::Interface::introspection'.
+      """
+      #  reads the data member QString
+      #      QDBusIntrospection::Interface::introspection
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection9Interface13introspection',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Interface::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QDBusIntrospection::Interface::name
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection9Interface4name', value,
+      )
+
+    @introspection.SET
+    def _setIntrospection(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QDBusIntrospection::Interface::introspection'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('introspection', value, str)
+      #  writes the data member QString
+      #      QDBusIntrospection::Interface::introspection
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection9Interface13introspection', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -598,6 +885,18 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Interface:
+      """
+      Gives a new QDBusIntrospection::Interface made by Qt's copy
+      constructor: a C++ QDBusIntrospection::Interface of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDBusIntrospection.Interface(self)
+
+    def __deepcopy__(self, memo: dict) -> Interface:
+      """As '__copy__': C++ copies a QDBusIntrospection::Interface whole."""
+      return QDBusIntrospection.Interface(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusIntrospection.Interface) -> bool:
@@ -635,6 +934,46 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Interface::Interface()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-interface.html#Interface
+      """
+      #  QDBusIntrospection::Interface::Interface()
+      self._noteCreation(QDBusIntrospection.Interface, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection9InterfaceC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Interface) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Interface::Interface(const
+      QDBusIntrospection::Interface &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-interface.html#Interface
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Interface
+        Passed on as a value: Qt reads the C++ QDBusIntrospection::Interface,
+        which stays Python's own.
+      """
+      #  QDBusIntrospection::Interface::Interface(const
+      #      QDBusIntrospection::Interface &other)
+      self._noteCreation(QDBusIntrospection.Interface, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection9InterfaceC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -669,9 +1008,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDBusIntrospection::Method that has a ritual and
-    that Python can call so far, 1 name in all: '__eq__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__eq__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Method that Python can read are attributes, 1 in all:
+    'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -679,6 +1019,20 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Method::~Method()': the destructor: Python
       removes its C++ QDBusIntrospection::Method by it, and has no other use
       for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Method::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
+    - Qt's 'reads the data member Arguments
+      QDBusIntrospection::Method::inputArgs': a list of
+      'QDBusIntrospection::Argument': names 'QDBusIntrospection::Argument',
+      which stands beside this class inside 'QDBusIntrospection' and cannot
+      be named from here.
+    - Qt's 'reads the data member Arguments
+      QDBusIntrospection::Method::outputArgs': a list of
+      'QDBusIntrospection::Argument': names 'QDBusIntrospection::Argument',
+      which stands beside this class inside 'QDBusIntrospection' and cannot
+      be named from here.
 
     What to expect
     --------------
@@ -716,6 +1070,13 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Method, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -723,9 +1084,32 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Method::name'.
+      """
+      #  reads the data member QString QDBusIntrospection::Method::name
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection6Method4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Method::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QDBusIntrospection::Method::name
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection6Method4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -734,6 +1118,18 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Method:
+      """
+      Gives a new QDBusIntrospection::Method made by Qt's copy constructor: a
+      C++ QDBusIntrospection::Method of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QDBusIntrospection.Method(self)
+
+    def __deepcopy__(self, memo: dict) -> Method:
+      """As '__copy__': C++ copies a QDBusIntrospection::Method whole."""
+      return QDBusIntrospection.Method(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusIntrospection.Method) -> bool:
@@ -771,6 +1167,44 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QDBusIntrospection::Method::Method()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-method.html#Method
+      """
+      #  QDBusIntrospection::Method::Method()
+      self._noteCreation(QDBusIntrospection.Method, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection6MethodC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Method) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Method::Method(const QDBusIntrospection::Method
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-method.html#Method
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Method
+        Passed on as a value: Qt reads the C++ QDBusIntrospection::Method,
+        which stays Python's own.
+      """
+      #  QDBusIntrospection::Method::Method(const QDBusIntrospection::Method
+      #      &other)
+      self._noteCreation(QDBusIntrospection.Method, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection6MethodC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -807,8 +1241,11 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QDBusIntrospection::Object yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QDBusIntrospection::Object yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Object that Python can read are attributes, 4 in all:
+    'service', 'path', 'interfaces', 'childObjects'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -816,6 +1253,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Object::~Object()': the destructor: Python
       removes its C++ QDBusIntrospection::Object by it, and has no other use
       for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Object::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
 
     What to expect
     --------------
@@ -853,6 +1294,16 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Object, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    service = Field()
+    path = Field()
+    interfaces = Field()
+    childObjects = Field()
 
     #  Virtual Variables
 
@@ -860,9 +1311,123 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @service.GET
+    def _getService(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Object::service'.
+      """
+      #  reads the data member QString QDBusIntrospection::Object::service
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection6Object7service',
+      )
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Object::path'.
+      """
+      #  reads the data member QString QDBusIntrospection::Object::path
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection6Object4path',
+      )
+
+    @interfaces.GET
+    def _getInterfaces(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QDBusIntrospection::Object::interfaces' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QDBusIntrospection::Object. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QStringList
+      #      QDBusIntrospection::Object::interfaces
+      address = self.uglySide.call(
+          'ritual_get_18QDBusIntrospection6Object10interfaces',
+      )
+      return QStringList._cuteInside(address, self)
+
+    @childObjects.GET
+    def _getChildObjects(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList
+      QDBusIntrospection::Object::childObjects' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QDBusIntrospection::Object. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QStringList
+      #      QDBusIntrospection::Object::childObjects
+      address = self.uglySide.call(
+          'ritual_get_18QDBusIntrospection6Object12childObjects',
+      )
+      return QStringList._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @service.SET
+    def _setService(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Object::service'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('service', value, str)
+      #  writes the data member QString QDBusIntrospection::Object::service
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection6Object7service', value,
+      )
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Object::path'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString QDBusIntrospection::Object::path
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection6Object4path', value,
+      )
+
+    @interfaces.SET
+    def _setInterfaces(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QDBusIntrospection::Object::interfaces'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('interfaces', value, QStringList)
+      #  writes the data member QStringList
+      #      QDBusIntrospection::Object::interfaces
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection6Object10interfaces',
+          self._valueOf(value),
+      )
+
+    @childObjects.SET
+    def _setChildObjects(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList
+      QDBusIntrospection::Object::childObjects'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('childObjects', value, QStringList)
+      #  writes the data member QStringList
+      #      QDBusIntrospection::Object::childObjects
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection6Object12childObjects',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -872,9 +1437,59 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Object:
+      """
+      Gives a new QDBusIntrospection::Object made by Qt's copy constructor: a
+      C++ QDBusIntrospection::Object of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QDBusIntrospection.Object(self)
+
+    def __deepcopy__(self, memo: dict) -> Object:
+      """As '__copy__': C++ copies a QDBusIntrospection::Object whole."""
+      return QDBusIntrospection.Object(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QDBusIntrospection::Object::Object()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-object.html#Object
+      """
+      #  QDBusIntrospection::Object::Object()
+      self._noteCreation(QDBusIntrospection.Object, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection6ObjectC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Object) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Object::Object(const QDBusIntrospection::Object
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-object.html#Object
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Object
+        Passed on as a value: Qt reads the C++ QDBusIntrospection::Object,
+        which stays Python's own.
+      """
+      #  QDBusIntrospection::Object::Object(const QDBusIntrospection::Object
+      #      &other)
+      self._noteCreation(QDBusIntrospection.Object, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection6ObjectC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -910,9 +1525,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDBusIntrospection::Property that has a ritual and
-    that Python can call so far, 1 name in all: '__eq__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__eq__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Property that Python can read are attributes, 3 in
+    all: 'name', 'type', 'access'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -920,6 +1536,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Property::~Property()': the destructor:
       Python removes its C++ QDBusIntrospection::Property by it, and has no
       other use for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Property::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
 
     What to expect
     --------------
@@ -971,6 +1591,15 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Property, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    type = Field()
+    access = Field()
 
     #  Virtual Variables
 
@@ -978,9 +1607,81 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Property::name'.
+      """
+      #  reads the data member QString QDBusIntrospection::Property::name
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection8Property4name',
+      )
+
+    @type.GET
+    def _getType(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Property::type'.
+      """
+      #  reads the data member QString QDBusIntrospection::Property::type
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection8Property4type',
+      )
+
+    @access.GET
+    def _getAccess(self) -> Access:
+      """
+      Reads Qt's data member 'QDBusIntrospection::Property::Access
+      QDBusIntrospection::Property::access'.
+      """
+      #  reads the data member Access QDBusIntrospection::Property::access
+      return QDBusIntrospection.Property.Access(self.uglySide.call(
+          'ritual_get_18QDBusIntrospection8Property6access',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Property::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QDBusIntrospection::Property::name
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection8Property4name', value,
+      )
+
+    @type.SET
+    def _setType(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Property::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('type', value, str)
+      #  writes the data member QString QDBusIntrospection::Property::type
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection8Property4type', value,
+      )
+
+    @access.SET
+    def _setAccess(self, value: Access) -> None:
+      """
+      Writes Qt's data member 'QDBusIntrospection::Property::Access
+      QDBusIntrospection::Property::access'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QDBusIntrospection.Property.Access):
+        raise TypeException(
+            'access', value, QDBusIntrospection.Property.Access)
+      #  writes the data member Access QDBusIntrospection::Property::access
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection8Property6access', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -989,6 +1690,18 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Property:
+      """
+      Gives a new QDBusIntrospection::Property made by Qt's copy constructor:
+      a C++ QDBusIntrospection::Property of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QDBusIntrospection.Property(self)
+
+    def __deepcopy__(self, memo: dict) -> Property:
+      """As '__copy__': C++ copies a QDBusIntrospection::Property whole."""
+      return QDBusIntrospection.Property(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusIntrospection.Property) -> bool:
@@ -1026,6 +1739,46 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Property::Property()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-property.html#Property
+      """
+      #  QDBusIntrospection::Property::Property()
+      self._noteCreation(QDBusIntrospection.Property, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection8PropertyC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Property) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Property::Property(const
+      QDBusIntrospection::Property &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-property.html#Property
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Property
+        Passed on as a value: Qt reads the C++ QDBusIntrospection::Property,
+        which stays Python's own.
+      """
+      #  QDBusIntrospection::Property::Property(const
+      #      QDBusIntrospection::Property &other)
+      self._noteCreation(QDBusIntrospection.Property, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection8PropertyC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1060,9 +1813,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QDBusIntrospection::Signal that has a ritual and
-    that Python can call so far, 1 name in all: '__eq__'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    that Python can call so far, 1 name in all: '__eq__'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::Signal that Python can read are attributes, 1 in all:
+    'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1070,6 +1824,15 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDBusIntrospection::Signal::~Signal()': the destructor: Python
       removes its C++ QDBusIntrospection::Signal by it, and has no other use
       for it.
+    - Qt's 'reads the data member SourceLocation
+      QDBusIntrospection::Signal::location': names
+      'QDBusIntrospection::SourceLocation', which stands beside this class
+      inside 'QDBusIntrospection' and cannot be named from here.
+    - Qt's 'reads the data member Arguments
+      QDBusIntrospection::Signal::outputArgs': a list of
+      'QDBusIntrospection::Argument': names 'QDBusIntrospection::Argument',
+      which stands beside this class inside 'QDBusIntrospection' and cannot
+      be named from here.
 
     What to expect
     --------------
@@ -1107,6 +1870,13 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::Signal, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -1114,9 +1884,32 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QDBusIntrospection::Signal::name'.
+      """
+      #  reads the data member QString QDBusIntrospection::Signal::name
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection6Signal4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QDBusIntrospection::Signal::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QDBusIntrospection::Signal::name
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection6Signal4name', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1125,6 +1918,18 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Signal:
+      """
+      Gives a new QDBusIntrospection::Signal made by Qt's copy constructor: a
+      C++ QDBusIntrospection::Signal of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QDBusIntrospection.Signal(self)
+
+    def __deepcopy__(self, memo: dict) -> Signal:
+      """As '__copy__': C++ copies a QDBusIntrospection::Signal whole."""
+      return QDBusIntrospection.Signal(self)
 
     @overload(THIS)
     def __eq__(self, other: QDBusIntrospection.Signal) -> bool:
@@ -1162,6 +1967,44 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QDBusIntrospection::Signal::Signal()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-signal.html#Signal
+      """
+      #  QDBusIntrospection::Signal::Signal()
+      self._noteCreation(QDBusIntrospection.Signal, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection6SignalC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.Signal) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::Signal::Signal(const QDBusIntrospection::Signal
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-signal.html#Signal
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.Signal
+        Passed on as a value: Qt reads the C++ QDBusIntrospection::Signal,
+        which stays Python's own.
+      """
+      #  QDBusIntrospection::Signal::Signal(const QDBusIntrospection::Signal
+      #      &other)
+      self._noteCreation(QDBusIntrospection.Signal, lambda: Rituals.call(
+          'ritual_ZN18QDBusIntrospection6SignalC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1195,9 +2038,10 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QDBusIntrospection::SourceLocation yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QDBusIntrospection::SourceLocation yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusIntrospection::SourceLocation that Python can read are attributes, 2
+    in all: 'lineNumber', 'columnNumber'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1243,6 +2087,14 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusIntrospection::SourceLocation, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    lineNumber = Field()
+    columnNumber = Field()
 
     #  Virtual Variables
 
@@ -1250,9 +2102,65 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lineNumber.GET
+    def _getLineNumber(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QDBusIntrospection::SourceLocation::lineNumber'.
+      """
+      #  reads the data member qint64
+      #      QDBusIntrospection::SourceLocation::lineNumber
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection14SourceLocation10lineNumber',
+      )
+
+    @columnNumber.GET
+    def _getColumnNumber(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QDBusIntrospection::SourceLocation::columnNumber'.
+      """
+      #  reads the data member qint64
+      #      QDBusIntrospection::SourceLocation::columnNumber
+      return self.uglySide.call(
+          'ritual_get_18QDBusIntrospection14SourceLocation12columnNumber',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lineNumber.SET
+    def _setLineNumber(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QDBusIntrospection::SourceLocation::lineNumber'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('lineNumber', value, int)
+      #  writes the data member qint64
+      #      QDBusIntrospection::SourceLocation::lineNumber
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection14SourceLocation10lineNumber',
+          value,
+      )
+
+    @columnNumber.SET
+    def _setColumnNumber(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QDBusIntrospection::SourceLocation::columnNumber'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('columnNumber', value, int)
+      #  writes the data member qint64
+      #      QDBusIntrospection::SourceLocation::columnNumber
+      self.uglySide.call(
+          'ritual_set_18QDBusIntrospection14SourceLocation12columnNumber',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1262,9 +2170,63 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SourceLocation:
+      """
+      Gives a new QDBusIntrospection::SourceLocation made by Qt's copy
+      constructor: a C++ QDBusIntrospection::SourceLocation of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDBusIntrospection.SourceLocation(self)
+
+    def __deepcopy__(self, memo: dict) -> SourceLocation:
+      """As '__copy__': C++ copies a QDBusIntrospection::SourceLocation whole."""
+      return QDBusIntrospection.SourceLocation(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::SourceLocation::SourceLocation()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-sourcelocation.html
+      """
+      #  QDBusIntrospection::SourceLocation::SourceLocation()
+      self._noteCreation(
+          QDBusIntrospection.SourceLocation, lambda: Rituals.call(
+              'ritual_ZN18QDBusIntrospection14SourceLocationC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusIntrospection.SourceLocation) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusIntrospection::SourceLocation::SourceLocation(const
+      QDBusIntrospection::SourceLocation &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusintrospection-sourcelocation.html
+
+      Parameters
+      ----------
+
+      other : QDBusIntrospection.SourceLocation
+        Passed on as a value: Qt reads the C++
+        QDBusIntrospection::SourceLocation, which stays Python's own.
+      """
+      #  QDBusIntrospection::SourceLocation::SourceLocation(const
+      #      QDBusIntrospection::SourceLocation &other)
+      self._noteCreation(
+          QDBusIntrospection.SourceLocation, lambda: Rituals.call(
+              'ritual_ZN18QDBusIntrospection14SourceLocationC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1423,9 +2385,44 @@ class QDBusIntrospection(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusIntrospection:
+    """
+    Gives a new QDBusIntrospection made by Qt's copy constructor: a C++
+    QDBusIntrospection of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusIntrospection(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusIntrospection:
+    """As '__copy__': C++ copies a QDBusIntrospection whole."""
+    return QDBusIntrospection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QDBusIntrospection) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDBusIntrospection::QDBusIntrospection(const QDBusIntrospection
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbusintrospection.html#QDBusIntrospection
+
+    Parameters
+    ----------
+
+    other : QDBusIntrospection
+      Passed on as a value: Qt reads the C++ QDBusIntrospection, which stays
+      Python's own.
+    """
+    #  QDBusIntrospection::QDBusIntrospection(const QDBusIntrospection
+    #      &other)
+    self._noteCreation(QDBusIntrospection, lambda: Rituals.call(
+        'ritual_ZN18QDBusIntrospectionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

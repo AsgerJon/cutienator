@@ -40,3 +40,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QSSGAllocateBufferFlagsD1Ev(QSSGAllocateBufferFlags *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGAllocateBufferFlags::QSSGAllocateBufferFlags(const
+//      QSSGAllocateBufferFlags &other)
+extern "C" Q_DECL_EXPORT
+QSSGAllocateBufferFlags *ritual_ZN23QSSGAllocateBufferFlagsC1ERKS_(
+    const QSSGAllocateBufferFlags *other) {
+  return new QSSGAllocateBufferFlags(*other);
+}

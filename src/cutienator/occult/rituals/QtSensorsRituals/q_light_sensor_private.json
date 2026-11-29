@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QLightSensorPrivateC1Ev": ["address"]
+    "ritual_ZN19QLightSensorPrivateC1Ev": ["address"],
+    "ritual_get_19QLightSensorPrivate11fieldOfView": ["double", "address"],
+    "ritual_set_19QLightSensorPrivate11fieldOfView": [
+      "nothing", "address", "double"
+    ]
   }
 }

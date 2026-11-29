@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QViewportForeignD1Ev(QViewportForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QViewportForeign::QViewportForeign()
+extern "C" Q_DECL_EXPORT
+QViewportForeign *ritual_ZN16QViewportForeignC1Ev() {
+  return new QViewportForeign();
+}
+
+//  QViewportForeign::QViewportForeign(const QViewportForeign &other)
+extern "C" Q_DECL_EXPORT
+QViewportForeign *ritual_ZN16QViewportForeignC1ERKS_(
+    const QViewportForeign *other) {
+  return new QViewportForeign(*other);
+}

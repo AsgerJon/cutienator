@@ -250,3 +250,101 @@ QUrlQuery *ritual_ZN21QAbstractOAuthPrivate11createQueryERK9QMultiMapI7QString8Q
     const QMultiMap<QString, QVariant> *parameters) {
   return new QUrlQuery(QAbstractOAuthPrivate::createQuery(*parameters));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QAbstractOAuthPrivate::clientIdentifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAbstractOAuthPrivate16clientIdentifier(
+    QAbstractOAuthPrivate *self) {
+  return new QString(self->clientIdentifier);
+}
+
+//  writes the data member QString QAbstractOAuthPrivate::clientIdentifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractOAuthPrivate16clientIdentifier(
+    QAbstractOAuthPrivate *self,
+    const QString *value) {
+  self->clientIdentifier = *value;
+}
+
+//  reads the data member QString QAbstractOAuthPrivate::token
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAbstractOAuthPrivate5token(
+    QAbstractOAuthPrivate *self) {
+  return new QString(self->token);
+}
+
+//  writes the data member QString QAbstractOAuthPrivate::token
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractOAuthPrivate5token(
+    QAbstractOAuthPrivate *self,
+    const QString *value) {
+  self->token = *value;
+}
+
+//  reads the data member QUrl QAbstractOAuthPrivate::authorizationUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_21QAbstractOAuthPrivate16authorizationUrl(
+    QAbstractOAuthPrivate *self) {
+  return &self->authorizationUrl;
+}
+
+//  writes the data member QUrl QAbstractOAuthPrivate::authorizationUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractOAuthPrivate16authorizationUrl(
+    QAbstractOAuthPrivate *self,
+    const QUrl *value) {
+  self->authorizationUrl = *value;
+}
+
+//  reads the data member QVariantMap QAbstractOAuthPrivate::extraTokens
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_21QAbstractOAuthPrivate11extraTokens(
+    QAbstractOAuthPrivate *self) {
+  return &self->extraTokens;
+}
+
+//  writes the data member QVariantMap QAbstractOAuthPrivate::extraTokens
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractOAuthPrivate11extraTokens(
+    QAbstractOAuthPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->extraTokens = *value;
+}
+
+//  reads the data member QAbstractOAuth::Status
+//      QAbstractOAuthPrivate::status
+extern "C" Q_DECL_EXPORT
+QAbstractOAuth::Status ritual_get_21QAbstractOAuthPrivate6status(
+    QAbstractOAuthPrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QAbstractOAuth::Status
+//      QAbstractOAuthPrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractOAuthPrivate6status(
+    QAbstractOAuthPrivate *self,
+    QAbstractOAuth::Status value) {
+  self->status = value;
+}
+
+//  reads the data member QAbstractOAuth::ContentType
+//      QAbstractOAuthPrivate::contentType
+extern "C" Q_DECL_EXPORT
+QAbstractOAuth::ContentType ritual_get_21QAbstractOAuthPrivate11contentType(
+    QAbstractOAuthPrivate *self) {
+  return self->contentType;
+}
+
+//  writes the data member QAbstractOAuth::ContentType
+//      QAbstractOAuthPrivate::contentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAbstractOAuthPrivate11contentType(
+    QAbstractOAuthPrivate *self,
+    QAbstractOAuth::ContentType value) {
+  self->contentType = value;
+}

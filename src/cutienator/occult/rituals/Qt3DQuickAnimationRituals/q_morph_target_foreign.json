@@ -11,6 +11,8 @@
     "ritual_ZN19QMorphTargetForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QMorphTargetForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QMorphTargetForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QMorphTargetForeignC1Ev": ["address"],
+    "ritual_ZN19QMorphTargetForeignC1ERKS_": ["address", "address"]
   }
 }

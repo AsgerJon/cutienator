@@ -332,3 +332,190 @@ bool ritual_take_Qt3DExtras_QPlaneGeometryPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QPlaneGeometryPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member float Qt3DExtras::QPlaneGeometryPrivate::m_width
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras21QPlaneGeometryPrivate7m_width(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_width;
+}
+
+//  writes the data member float Qt3DExtras::QPlaneGeometryPrivate::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate7m_width(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    float value) {
+  self->m_width = value;
+}
+
+//  reads the data member float Qt3DExtras::QPlaneGeometryPrivate::m_height
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras21QPlaneGeometryPrivate8m_height(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_height;
+}
+
+//  writes the data member float Qt3DExtras::QPlaneGeometryPrivate::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate8m_height(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    float value) {
+  self->m_height = value;
+}
+
+//  reads the data member QSize
+//      Qt3DExtras::QPlaneGeometryPrivate::m_meshResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate16m_meshResolution(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return &self->m_meshResolution;
+}
+
+//  writes the data member QSize
+//      Qt3DExtras::QPlaneGeometryPrivate::m_meshResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate16m_meshResolution(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    const QSize *value) {
+  self->m_meshResolution = *value;
+}
+
+//  reads the data member bool Qt3DExtras::QPlaneGeometryPrivate::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras21QPlaneGeometryPrivate10m_mirrored(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool Qt3DExtras::QPlaneGeometryPrivate::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate10m_mirrored(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    bool value) {
+  self->m_mirrored = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_positionAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate19m_positionAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_positionAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_positionAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate19m_positionAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_positionAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_normalAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate17m_normalAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_normalAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_normalAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate17m_normalAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_normalAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_texCoordAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate19m_texCoordAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_texCoordAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_texCoordAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate19m_texCoordAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_texCoordAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_tangentAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate18m_tangentAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_tangentAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_tangentAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate18m_tangentAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_tangentAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_indexAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAttribute *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate16m_indexAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_indexAttribute;
+}
+
+//  writes the data member Qt3DCore::QAttribute *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_indexAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate16m_indexAttribute(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QAttribute *value) {
+  self->m_indexAttribute = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate14m_vertexBuffer(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_vertexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate14m_vertexBuffer(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_vertexBuffer = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer *ritual_get_10Qt3DExtras21QPlaneGeometryPrivate13m_indexBuffer(
+    Qt3DExtras::QPlaneGeometryPrivate *self) {
+  return self->m_indexBuffer;
+}
+
+//  writes the data member Qt3DCore::QBuffer *
+//      Qt3DExtras::QPlaneGeometryPrivate::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras21QPlaneGeometryPrivate13m_indexBuffer(
+    Qt3DExtras::QPlaneGeometryPrivate *self,
+    Qt3DCore::QBuffer *value) {
+  self->m_indexBuffer = value;
+}

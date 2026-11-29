@@ -21,6 +21,9 @@
     ],
     "ritual_drop_QtMetaContainerPrivate_SequentialConstIterator__QtMetaContainerPrivate_SequentialConstIterator_pointer": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QtMetaContainerPrivate23SequentialConstIteratorC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

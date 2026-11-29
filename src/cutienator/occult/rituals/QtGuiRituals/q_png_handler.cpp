@@ -351,3 +351,27 @@ bool ritual_own_ZNK11QPngHandler14supportsOptionEN15QImageIOHandler11ImageOption
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
 #endif  // QT_CONFIG(png)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(png)
+#if !defined(QT_NO_IMAGEFORMAT_PNG)
+
+//  reads the data member QPngHandlerPrivate * QPngHandler::d
+extern "C" Q_DECL_EXPORT
+QPngHandlerPrivate *ritual_get_11QPngHandler1d(QPngHandler *self) {
+  return self->d;
+}
+
+//  writes the data member QPngHandlerPrivate * QPngHandler::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPngHandler1d(
+    QPngHandler *self,
+    QPngHandlerPrivate *value) {
+  self->d = value;
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_PNG)
+#endif  // QT_CONFIG(png)

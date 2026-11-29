@@ -541,3 +541,94 @@ void ritual_own_ZN20QLogValueAxisPrivate8setRangeERK8QVariantS2_(
       *min,
       *max);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QLogValueAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate5m_min(QLogValueAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate5m_min(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_min = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate5m_max(QLogValueAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate5m_max(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_max = value;
+}
+
+//  reads the data member qreal QLogValueAxisPrivate::m_base
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QLogValueAxisPrivate6m_base(QLogValueAxisPrivate *self) {
+  return self->m_base;
+}
+
+//  writes the data member qreal QLogValueAxisPrivate::m_base
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate6m_base(
+    QLogValueAxisPrivate *self,
+    qreal value) {
+  self->m_base = value;
+}
+
+//  reads the data member int QLogValueAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QLogValueAxisPrivate11m_tickCount(
+    QLogValueAxisPrivate *self) {
+  return self->m_tickCount;
+}
+
+//  writes the data member int QLogValueAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate11m_tickCount(
+    QLogValueAxisPrivate *self,
+    int value) {
+  self->m_tickCount = value;
+}
+
+//  reads the data member int QLogValueAxisPrivate::m_minorTickCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QLogValueAxisPrivate16m_minorTickCount(
+    QLogValueAxisPrivate *self) {
+  return self->m_minorTickCount;
+}
+
+//  writes the data member int QLogValueAxisPrivate::m_minorTickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate16m_minorTickCount(
+    QLogValueAxisPrivate *self,
+    int value) {
+  self->m_minorTickCount = value;
+}
+
+//  reads the data member QString QLogValueAxisPrivate::m_labelFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QLogValueAxisPrivate13m_labelFormat(
+    QLogValueAxisPrivate *self) {
+  return new QString(self->m_labelFormat);
+}
+
+//  writes the data member QString QLogValueAxisPrivate::m_labelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLogValueAxisPrivate13m_labelFormat(
+    QLogValueAxisPrivate *self,
+    const QString *value) {
+  self->m_labelFormat = *value;
+}

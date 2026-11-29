@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -38,7 +40,8 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   call so far, 10 names in all: 'swap', 'networkReply', 'readBody',
   'readText', 'isSuccess', 'httpStatus', 'isHttpStatusSuccess', 'hasError',
   'error', 'errorString'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QRestReply that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +94,28 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRestReply, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QRestReplyPrivate]:
+    """
+    Reads Qt's data member 'QRestReplyPrivate * QRestReply::d'.
+    """
+    #  reads the data member QRestReplyPrivate * QRestReply::d
+    address = self.uglySide.call('ritual_get_10QRestReply1d')
+    from . import QRestReplyPrivate
+    return QRestReplyPrivate._cuteAt(address)
 
   def networkReply(self) -> Optional[QNetworkReply]:
     """
@@ -191,6 +210,18 @@ class QRestReply(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QRestReplyPrivate) -> None:
+    """
+    Writes Qt's data member 'QRestReplyPrivate * QRestReply::d'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QRestReplyPrivate
+    if not isinstance(value, (QRestReplyPrivate, NoneType)):
+      raise TypeException('d', value, QRestReplyPrivate, NoneType)
+    #  writes the data member QRestReplyPrivate * QRestReply::d
+    self.uglySide.call('ritual_set_10QRestReply1d', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

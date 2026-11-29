@@ -55,3 +55,43 @@ bool ritual_take_QGeoMapPolylineGeometry(
     void *call) {
   return static_cast<CuteQGeoMapPolylineGeometry *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeoMapPolylineGeometry::QGeoMapPolylineGeometry()
+extern "C" Q_DECL_EXPORT
+QGeoMapPolylineGeometry *ritual_ZN23QGeoMapPolylineGeometryC1Ev() {
+  return new CuteQGeoMapPolylineGeometry();
+}
+
+//  reads the data member QPainterPath QGeoMapPolylineGeometry::srcPath_
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_23QGeoMapPolylineGeometry8srcPath_(
+    QGeoMapPolylineGeometry *self) {
+  return &self->srcPath_;
+}
+
+//  writes the data member QPainterPath QGeoMapPolylineGeometry::srcPath_
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoMapPolylineGeometry8srcPath_(
+    QGeoMapPolylineGeometry *self,
+    const QPainterPath *value) {
+  self->srcPath_ = *value;
+}
+
+//  reads the data member qreal QGeoMapPolylineGeometry::maxCoord_
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QGeoMapPolylineGeometry9maxCoord_(
+    QGeoMapPolylineGeometry *self) {
+  return self->maxCoord_;
+}
+
+//  writes the data member qreal QGeoMapPolylineGeometry::maxCoord_
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QGeoMapPolylineGeometry9maxCoord_(
+    QGeoMapPolylineGeometry *self,
+    qreal value) {
+  self->maxCoord_ = value;
+}

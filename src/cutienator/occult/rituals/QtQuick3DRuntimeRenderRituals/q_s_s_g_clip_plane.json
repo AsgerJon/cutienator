@@ -21,6 +21,14 @@
       "bool", "address", "address"
     ],
     "ritual_ZN13QSSGClipPlane18calculateBBoxEdgesEv": ["nothing", "address"],
-    "ritual_ZN13QSSGClipPlaneD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGClipPlaneD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGClipPlaneC1Ev": ["address"],
+    "ritual_ZN13QSSGClipPlaneC1ERKS_": ["address", "address"],
+    "ritual_get_13QSSGClipPlane6normal": ["address", "address"],
+    "ritual_set_13QSSGClipPlane6normal": ["nothing", "address", "address"],
+    "ritual_get_13QSSGClipPlane1d": ["float", "address"],
+    "ritual_set_13QSSGClipPlane1d": ["nothing", "address", "float"],
+    "ritual_get_13QSSGClipPlane6mEdges": ["address", "address"],
+    "ritual_set_13QSSGClipPlane6mEdges": ["nothing", "address", "address"]
   }
 }

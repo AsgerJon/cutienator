@@ -82,3 +82,67 @@ bool ritual_take_Qt3DRender_QScissorTestPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QScissorTestPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int Qt3DRender::QScissorTestPrivate::m_left
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender19QScissorTestPrivate6m_left(
+    Qt3DRender::QScissorTestPrivate *self) {
+  return self->m_left;
+}
+
+//  writes the data member int Qt3DRender::QScissorTestPrivate::m_left
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QScissorTestPrivate6m_left(
+    Qt3DRender::QScissorTestPrivate *self,
+    int value) {
+  self->m_left = value;
+}
+
+//  reads the data member int Qt3DRender::QScissorTestPrivate::m_bottom
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender19QScissorTestPrivate8m_bottom(
+    Qt3DRender::QScissorTestPrivate *self) {
+  return self->m_bottom;
+}
+
+//  writes the data member int Qt3DRender::QScissorTestPrivate::m_bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QScissorTestPrivate8m_bottom(
+    Qt3DRender::QScissorTestPrivate *self,
+    int value) {
+  self->m_bottom = value;
+}
+
+//  reads the data member int Qt3DRender::QScissorTestPrivate::m_width
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender19QScissorTestPrivate7m_width(
+    Qt3DRender::QScissorTestPrivate *self) {
+  return self->m_width;
+}
+
+//  writes the data member int Qt3DRender::QScissorTestPrivate::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QScissorTestPrivate7m_width(
+    Qt3DRender::QScissorTestPrivate *self,
+    int value) {
+  self->m_width = value;
+}
+
+//  reads the data member int Qt3DRender::QScissorTestPrivate::m_height
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender19QScissorTestPrivate8m_height(
+    Qt3DRender::QScissorTestPrivate *self) {
+  return self->m_height;
+}
+
+//  writes the data member int Qt3DRender::QScissorTestPrivate::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19QScissorTestPrivate8m_height(
+    Qt3DRender::QScissorTestPrivate *self,
+    int value) {
+  self->m_height = value;
+}

@@ -52,7 +52,7 @@ class QRemoteObjectPendingCallWatcherHelper(QObject):
   What has no ritual
   ------------------
 
-  5 of the 9 functions Qt declares: 3 leans on
+  6 of the 10 functions Qt declares: 4 leans on
   'QRemoteObjectPendingCallWatcherHelper; 2 not a gap.
 
   What to expect
@@ -71,8 +71,8 @@ class QRemoteObjectPendingCallWatcherHelper(QObject):
     every use of it as an argument, then raises 'RuntimeError', and nothing
     reaches C++.
   - Each name of Qt's QRemoteObjectPendingCallWatcherHelper that has no cute
-    function yet, 'add', 'emitSignals', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '__init__', 'add', 'emitSignals', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +142,24 @@ class QRemoteObjectPendingCallWatcherHelper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QRemoteObjectPendingCallWatcherHelper::
+    QRemoteObjectPendingCallWatcherHelper()': leans on
+    'QRemoteObjectPendingCallWatcherHelper::qt_metacall(QMetaObject::Call,
+    int, void**)', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QRemoteObjectPendingCallWatcherHelper.__init__' has no cute "
+        "function yet. Qt's "
+        "'QRemoteObjectPendingCallWatcherHelper::QRemoteObjectPendingCallWat"
+        "cherHelper()': leans on "
+        "'QRemoteObjectPendingCallWatcherHelper::qt_metacall(QMetaObject::Ca"
+        "ll, int, void**)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

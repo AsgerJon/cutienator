@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN25QQmlListMetaTypeInterfaceC1E10QByteArrayPKN9QtPrivate18QMetaTypeInterfaceE": [
       "address", "address", "address"
+    ],
+    "ritual_get_25QQmlListMetaTypeInterface4name": ["address", "address"],
+    "ritual_set_25QQmlListMetaTypeInterface4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlListMetaTypeInterface9valueType": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlListMetaTypeInterface9valueType": [
+      "nothing", "address", "address"
     ]
   }
 }

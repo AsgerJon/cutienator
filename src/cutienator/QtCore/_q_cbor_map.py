@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -234,7 +236,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     '__iadd__', '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
     'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
     '__le__', '__ge__'. It can be made from Python, in 4 ways; see
-    '__init__'.
+    '__init__'. The data members of Qt's QCborMap::ConstIterator that Python
+    can read are attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -382,12 +385,35 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCborMap::ConstIterator, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    item = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> QCborValueConstRef:
+      """
+      Reads Qt's data member 'QCborValueConstRef
+      QCborMap::ConstIterator::item' in place: what it gives stands for the
+      member itself, and a change made through it changes this
+      QCborMap::ConstIterator. It keeps this object alive while it is held.
+      """
+      #  reads the data member QCborValueConstRef
+      #      QCborMap::ConstIterator::item
+      address = self.uglySide.call(
+          'ritual_get_8QCborMap13ConstIterator4item',
+      )
+      from . import QCborValueConstRef
+      return QCborValueConstRef._cuteInside(address, self)
 
     def key(self) -> QCborValue:
       """
@@ -462,6 +488,18 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ConstIterator:
+      """
+      Gives a new QCborMap::ConstIterator made by Qt's copy constructor: a
+      C++ QCborMap::ConstIterator of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QCborMap.ConstIterator(self)
+
+    def __deepcopy__(self, memo: dict) -> ConstIterator:
+      """As '__copy__': C++ copies a QCborMap::ConstIterator whole."""
+      return QCborMap.ConstIterator(self)
 
     @overload(int)
     def __iadd__(self, j: int) -> QCborMap.ConstIterator:
@@ -929,7 +967,8 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     '__iadd__', '__isub__', '__add__', '__sub__', 'comparesEqual_helper',
     'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__',
     '__le__', '__ge__'. It can be made from Python, in 3 ways; see
-    '__init__'.
+    '__init__'. The data members of Qt's QCborMap::Iterator that Python can
+    read are attributes, 1 in all: 'item'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1112,12 +1151,31 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCborMap::Iterator, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    item = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> QCborValueRef:
+      """
+      Reads Qt's data member 'QCborValueRef QCborMap::Iterator::item' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QCborMap::Iterator. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QCborValueRef QCborMap::Iterator::item
+      address = self.uglySide.call('ritual_get_8QCborMap8Iterator4item')
+      from . import QCborValueRef
+      return QCborValueRef._cuteInside(address, self)
 
     def key(self) -> QCborValue:
       """
@@ -1176,6 +1234,20 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @item.SET
+    def _setItem(self, value: QCborValueRef) -> None:
+      """
+      Writes Qt's data member 'QCborValueRef QCborMap::Iterator::item'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QCborValueRef
+      if not isinstance(value, QCborValueRef):
+        raise TypeException('item', value, QCborValueRef)
+      #  writes the data member QCborValueRef QCborMap::Iterator::item
+      self.uglySide.call(
+          'ritual_set_8QCborMap8Iterator4item', self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1183,6 +1255,18 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Iterator:
+      """
+      Gives a new QCborMap::Iterator made by Qt's copy constructor: a C++
+      QCborMap::Iterator of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QCborMap.Iterator(self)
+
+    def __deepcopy__(self, memo: dict) -> Iterator:
+      """As '__copy__': C++ copies a QCborMap::Iterator whole."""
+      return QCborMap.Iterator(self)
 
     @overload(int)
     def __iadd__(self, j: int) -> QCborMap.Iterator:
@@ -2147,6 +2231,17 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCborMap:
+    """
+    Gives a new QCborMap made by Qt's copy constructor: a C++ QCborMap of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QCborMap(self)
+
+  def __deepcopy__(self, memo: dict) -> QCborMap:
+    """As '__copy__': C++ copies a QCborMap whole."""
+    return QCborMap(self)
 
   @overload(int)
   def __getitem__(self, key: int) -> QCborValue:

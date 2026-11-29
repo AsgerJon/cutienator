@@ -67,3 +67,92 @@ long long ritual_ZN16QLockFilePrivate17getLockFileHandleEP9QLockFile(
   return static_cast<long long>(QLockFilePrivate::getLockFileHandle(f));
 #endif  // defined(Q_OS_WIN)
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLockFilePrivate::QLockFilePrivate(const QLockFilePrivate &other)
+extern "C" Q_DECL_EXPORT
+QLockFilePrivate *ritual_ZN16QLockFilePrivateC1ERKS_(
+    const QLockFilePrivate *other) {
+  return new QLockFilePrivate(*other);
+}
+
+//  reads the data member QString QLockFilePrivate::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QLockFilePrivate8fileName(QLockFilePrivate *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString QLockFilePrivate::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLockFilePrivate8fileName(
+    QLockFilePrivate *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member int QLockFilePrivate::fileHandle
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLockFilePrivate10fileHandle(QLockFilePrivate *self) {
+  return self->fileHandle;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member int QLockFilePrivate::fileHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLockFilePrivate10fileHandle(
+    QLockFilePrivate *self,
+    int value) {
+  self->fileHandle = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+//  reads the data member std::chrono::milliseconds
+//      QLockFilePrivate::staleLockTime
+extern "C" Q_DECL_EXPORT
+long long ritual_get_16QLockFilePrivate13staleLockTime(
+    QLockFilePrivate *self) {
+  return static_cast<long long>(self->staleLockTime.count());
+}
+
+//  writes the data member std::chrono::milliseconds
+//      QLockFilePrivate::staleLockTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLockFilePrivate13staleLockTime(
+    QLockFilePrivate *self,
+    long long value) {
+  self->staleLockTime = std::chrono::milliseconds(value);
+}
+
+//  reads the data member QLockFile::LockError QLockFilePrivate::lockError
+extern "C" Q_DECL_EXPORT
+QLockFile::LockError ritual_get_16QLockFilePrivate9lockError(
+    QLockFilePrivate *self) {
+  return self->lockError;
+}
+
+//  writes the data member QLockFile::LockError QLockFilePrivate::lockError
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLockFilePrivate9lockError(
+    QLockFilePrivate *self,
+    QLockFile::LockError value) {
+  self->lockError = value;
+}
+
+//  reads the data member bool QLockFilePrivate::isLocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QLockFilePrivate8isLocked(QLockFilePrivate *self) {
+  return self->isLocked;
+}
+
+//  writes the data member bool QLockFilePrivate::isLocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLockFilePrivate8isLocked(
+    QLockFilePrivate *self,
+    bool value) {
+  self->isLocked = value;
+}

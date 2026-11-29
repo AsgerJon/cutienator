@@ -13,3 +13,36 @@ void ritual_ZN3QV44Moth5Instr16instr_BitOrConstD1Ev(
     QV4::Moth::Instr::instr_BitOrConst *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_BitOrConst *ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1Ev() {
+  return new QV4::Moth::Instr::instr_BitOrConst();
+}
+
+//  QV4::Moth::Instr::instr_BitOrConst::instr_BitOrConst(const
+//      QV4::Moth::Instr::instr_BitOrConst &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_BitOrConst *ritual_ZN3QV44Moth5Instr16instr_BitOrConstC1ERKS2_(
+    const QV4::Moth::Instr::instr_BitOrConst *other) {
+  return new QV4::Moth::Instr::instr_BitOrConst(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_BitOrConst::rhs
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr16instr_BitOrConst3rhs(
+    QV4::Moth::Instr::instr_BitOrConst *self) {
+  return self->rhs;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_BitOrConst::rhs
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr16instr_BitOrConst3rhs(
+    QV4::Moth::Instr::instr_BitOrConst *self,
+    int value) {
+  self->rhs = value;
+}

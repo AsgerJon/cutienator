@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 
@@ -36,9 +39,10 @@ class QPlaceSupplierPrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlaceSupplierPrivate that has a ritual and that
-  Python can call so far, 2 names in all: '__eq__', 'isEmpty'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 2 names in all: '__eq__', 'isEmpty'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceSupplierPrivate that Python can read are attributes, 4 in all:
+  'name', 'supplierId', 'url', 'icon'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,65 @@ class QPlaceSupplierPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceSupplierPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  supplierId = Field()
+  url = Field()
+  icon = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceSupplierPrivate::name'.
+    """
+    #  reads the data member QString QPlaceSupplierPrivate::name
+    return self.uglySide.call('ritual_get_21QPlaceSupplierPrivate4name')
+
+  @supplierId.GET
+  def _getSupplierId(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceSupplierPrivate::supplierId'.
+    """
+    #  reads the data member QString QPlaceSupplierPrivate::supplierId
+    return self.uglySide.call(
+        'ritual_get_21QPlaceSupplierPrivate10supplierId',
+    )
+
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QPlaceSupplierPrivate::url' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPlaceSupplierPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QPlaceSupplierPrivate::url
+    address = self.uglySide.call('ritual_get_21QPlaceSupplierPrivate3url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @icon.GET
+  def _getIcon(self) -> QPlaceIcon:
+    """
+    Reads Qt's data member 'QPlaceIcon QPlaceSupplierPrivate::icon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPlaceSupplierPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPlaceIcon QPlaceSupplierPrivate::icon
+    address = self.uglySide.call('ritual_get_21QPlaceSupplierPrivate4icon')
+    from . import QPlaceIcon
+    return QPlaceIcon._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -103,6 +160,58 @@ class QPlaceSupplierPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceSupplierPrivate::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QPlaceSupplierPrivate::name
+    self.uglySide.call('ritual_set_21QPlaceSupplierPrivate4name', value)
+
+  @supplierId.SET
+  def _setSupplierId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceSupplierPrivate::supplierId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('supplierId', value, str)
+    #  writes the data member QString QPlaceSupplierPrivate::supplierId
+    self.uglySide.call(
+        'ritual_set_21QPlaceSupplierPrivate10supplierId', value,
+    )
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QPlaceSupplierPrivate::url'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QPlaceSupplierPrivate::url
+    self.uglySide.call(
+        'ritual_set_21QPlaceSupplierPrivate3url', self._valueOf(value),
+    )
+
+  @icon.SET
+  def _setIcon(self, value: QPlaceIcon) -> None:
+    """
+    Writes Qt's data member 'QPlaceIcon QPlaceSupplierPrivate::icon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceIcon
+    if not isinstance(value, QPlaceIcon):
+      raise TypeException('icon', value, QPlaceIcon)
+    #  writes the data member QPlaceIcon QPlaceSupplierPrivate::icon
+    self.uglySide.call(
+        'ritual_set_21QPlaceSupplierPrivate4icon', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +219,18 @@ class QPlaceSupplierPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceSupplierPrivate:
+    """
+    Gives a new QPlaceSupplierPrivate made by Qt's copy constructor: a C++
+    QPlaceSupplierPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlaceSupplierPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceSupplierPrivate:
+    """As '__copy__': C++ copies a QPlaceSupplierPrivate whole."""
+    return QPlaceSupplierPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QPlaceSupplierPrivate) -> bool:
@@ -145,6 +266,44 @@ class QPlaceSupplierPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceSupplierPrivate::QPlaceSupplierPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacesupplierprivate.html#QPlaceSupplierPrivate
+    """
+    #  QPlaceSupplierPrivate::QPlaceSupplierPrivate()
+    self._noteCreation(QPlaceSupplierPrivate, lambda: Rituals.call(
+        'ritual_ZN21QPlaceSupplierPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceSupplierPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceSupplierPrivate::QPlaceSupplierPrivate(const QPlaceSupplierPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacesupplierprivate.html#QPlaceSupplierPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceSupplierPrivate
+      Passed on as a value: Qt reads the C++ QPlaceSupplierPrivate, which
+      stays Python's own.
+    """
+    #  QPlaceSupplierPrivate::QPlaceSupplierPrivate(const
+    #      QPlaceSupplierPrivate &other)
+    self._noteCreation(QPlaceSupplierPrivate, lambda: Rituals.call(
+        'ritual_ZN21QPlaceSupplierPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

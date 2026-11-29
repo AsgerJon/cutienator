@@ -638,3 +638,204 @@ void ritual_own_ZN16QQStyleKitReader17componentCompleteEv(
     QQStyleKitReader *self) {
   static_cast<OwnQQStyleKitReader *>(self)->OwnQQStyleKitReader::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitExtendableControlType
+//      QQStyleKitReader::m_type
+extern "C" Q_DECL_EXPORT
+QQStyleKitExtendableControlType ritual_get_16QQStyleKitReader6m_type(
+    QQStyleKitReader *self) {
+  return self->m_type;
+}
+
+//  writes the data member QQStyleKitExtendableControlType
+//      QQStyleKitReader::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader6m_type(
+    QQStyleKitReader *self,
+    QQStyleKitExtendableControlType value) {
+  self->m_type = value;
+}
+
+//  reads the data member bool QQStyleKitReader::m_dontEmitChangedSignals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitReader24m_dontEmitChangedSignals(
+    QQStyleKitReader *self) {
+  return self->m_dontEmitChangedSignals;
+}
+
+//  writes the data member bool QQStyleKitReader::m_dontEmitChangedSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader24m_dontEmitChangedSignals(
+    QQStyleKitReader *self,
+    bool value) {
+  self->m_dontEmitChangedSignals = value;
+}
+
+//  reads the data member bool QQStyleKitReader::m_effectiveVariationsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitReader26m_effectiveVariationsDirty(
+    QQStyleKitReader *self) {
+  return self->m_effectiveVariationsDirty;
+}
+
+//  writes the data member bool QQStyleKitReader::m_effectiveVariationsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader26m_effectiveVariationsDirty(
+    QQStyleKitReader *self,
+    bool value) {
+  self->m_effectiveVariationsDirty = value;
+}
+
+//  reads the data member bool QQStyleKitReader::m_transitionsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitReader20m_transitionsEnabled(
+    QQStyleKitReader *self) {
+  return self->m_transitionsEnabled;
+}
+
+//  writes the data member bool QQStyleKitReader::m_transitionsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader20m_transitionsEnabled(
+    QQStyleKitReader *self,
+    bool value) {
+  self->m_transitionsEnabled = value;
+}
+
+//  reads the data member bool QQStyleKitReader::m_completed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitReader11m_completed(QQStyleKitReader *self) {
+  return self->m_completed;
+}
+
+//  writes the data member bool QQStyleKitReader::m_completed
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader11m_completed(
+    QQStyleKitReader *self,
+    bool value) {
+  self->m_completed = value;
+}
+
+//  reads the data member QPalette QQStyleKitReader::m_effectivePalette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_16QQStyleKitReader18m_effectivePalette(
+    QQStyleKitReader *self) {
+  return &self->m_effectivePalette;
+}
+
+//  writes the data member QPalette QQStyleKitReader::m_effectivePalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader18m_effectivePalette(
+    QQStyleKitReader *self,
+    const QPalette *value) {
+  self->m_effectivePalette = *value;
+}
+
+//  reads the data member QFont QQStyleKitReader::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_16QQStyleKitReader6m_font(QQStyleKitReader *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QQStyleKitReader::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader6m_font(
+    QQStyleKitReader *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member bool QQStyleKitReader::m_fontDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQStyleKitReader11m_fontDirty(QQStyleKitReader *self) {
+  return self->m_fontDirty;
+}
+
+//  writes the data member bool QQStyleKitReader::m_fontDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader11m_fontDirty(
+    QQStyleKitReader *self,
+    bool value) {
+  self->m_fontDirty = value;
+}
+
+//  reads the data member quint64
+//      QQStyleKitReader::m_lastTextFontOverridesSignature
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_16QQStyleKitReader32m_lastTextFontOverridesSignature(
+    QQStyleKitReader *self) {
+  return self->m_lastTextFontOverridesSignature;
+}
+
+//  writes the data member quint64
+//      QQStyleKitReader::m_lastTextFontOverridesSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader32m_lastTextFontOverridesSignature(
+    QQStyleKitReader *self,
+    quint64 value) {
+  self->m_lastTextFontOverridesSignature = value;
+}
+
+//  reads the data member AlternateState QQStyleKitReader::m_alternateState
+extern "C" Q_DECL_EXPORT
+QQStyleKitReader::AlternateState ritual_get_16QQStyleKitReader16m_alternateState(
+    QQStyleKitReader *self) {
+  return self->m_alternateState;
+}
+
+//  writes the data member AlternateState QQStyleKitReader::m_alternateState
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader16m_alternateState(
+    QQStyleKitReader *self,
+    QQStyleKitReader::AlternateState value) {
+  self->m_alternateState = value;
+}
+
+//  reads the data member QQSK::State QQStyleKitReader::m_state
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQStyleKitReader7m_state(QQStyleKitReader *self) {
+  return static_cast<int>(self->m_state.toInt());
+}
+
+//  writes the data member QQSK::State QQStyleKitReader::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader7m_state(
+    QQStyleKitReader *self,
+    int value) {
+  self->m_state = QFlags<QQSK::StateFlag>::fromInt(value);
+}
+
+//  reads the data member QQuickStateGroup * QQStyleKitReader::m_stateGroup
+extern "C" Q_DECL_EXPORT
+QQuickStateGroup *ritual_get_16QQStyleKitReader12m_stateGroup(
+    QQStyleKitReader *self) {
+  return self->m_stateGroup;
+}
+
+//  writes the data member QQuickStateGroup * QQStyleKitReader::m_stateGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader12m_stateGroup(
+    QQStyleKitReader *self,
+    QQuickStateGroup *value) {
+  self->m_stateGroup = value;
+}
+
+//  reads the data member QQSK::Delegates
+//      QQStyleKitReader::m_trackedDelegates
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQStyleKitReader18m_trackedDelegates(
+    QQStyleKitReader *self) {
+  return static_cast<int>(self->m_trackedDelegates.toInt());
+}
+
+//  writes the data member QQSK::Delegates
+//      QQStyleKitReader::m_trackedDelegates
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQStyleKitReader18m_trackedDelegates(
+    QQStyleKitReader *self,
+    int value) {
+  self->m_trackedDelegates = QFlags<QQSK::Delegate>::fromInt(value);
+}

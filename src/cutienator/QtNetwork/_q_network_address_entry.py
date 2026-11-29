@@ -435,6 +435,18 @@ class QNetworkAddressEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkAddressEntry:
+    """
+    Gives a new QNetworkAddressEntry made by Qt's copy constructor: a C++
+    QNetworkAddressEntry of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNetworkAddressEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkAddressEntry:
+    """As '__copy__': C++ copies a QNetworkAddressEntry whole."""
+    return QNetworkAddressEntry(self)
+
   @overload(THIS)
   def __eq__(self, other: QNetworkAddressEntry) -> bool:
     """

@@ -1852,3 +1852,96 @@ void ritual_drop_QMainWindowLayoutState__QList_int(QList<int> *self) {
 
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+#include <QtCore/qrect.h>
+#include <QtWidgets/6.12.0/QtWidgets/private/qtoolbararealayout_p.h>
+#include <QtWidgets/6.12.0/QtWidgets/private/qdockarealayout_p.h>
+
+//  QMainWindowLayoutState::QMainWindowLayoutState(const
+//      QMainWindowLayoutState &other)
+extern "C" Q_DECL_EXPORT
+QMainWindowLayoutState *ritual_ZN22QMainWindowLayoutStateC1ERKS_(
+    const QMainWindowLayoutState *other) {
+  return new QMainWindowLayoutState(*other);
+}
+
+//  reads the data member QRect QMainWindowLayoutState::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QMainWindowLayoutState4rect(
+    QMainWindowLayoutState *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QMainWindowLayoutState::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMainWindowLayoutState4rect(
+    QMainWindowLayoutState *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member QMainWindow * QMainWindowLayoutState::mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_22QMainWindowLayoutState10mainWindow(
+    QMainWindowLayoutState *self) {
+  return self->mainWindow;
+}
+
+//  writes the data member QMainWindow * QMainWindowLayoutState::mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMainWindowLayoutState10mainWindow(
+    QMainWindowLayoutState *self,
+    QMainWindow *value) {
+  self->mainWindow = value;
+}
+
+#if QT_CONFIG(toolbar)
+//  reads the data member QToolBarAreaLayout
+//      QMainWindowLayoutState::toolBarAreaLayout
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayout *ritual_get_22QMainWindowLayoutState17toolBarAreaLayout(
+    QMainWindowLayoutState *self) {
+  return &self->toolBarAreaLayout;
+}
+#endif  // QT_CONFIG(toolbar)
+
+#if QT_CONFIG(toolbar)
+//  writes the data member QToolBarAreaLayout
+//      QMainWindowLayoutState::toolBarAreaLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMainWindowLayoutState17toolBarAreaLayout(
+    QMainWindowLayoutState *self,
+    const QToolBarAreaLayout *value) {
+  self->toolBarAreaLayout = *value;
+}
+#endif  // QT_CONFIG(toolbar)
+
+#if QT_CONFIG(dockwidget)
+//  reads the data member QDockAreaLayout
+//      QMainWindowLayoutState::dockAreaLayout
+extern "C" Q_DECL_EXPORT
+QDockAreaLayout *ritual_get_22QMainWindowLayoutState14dockAreaLayout(
+    QMainWindowLayoutState *self) {
+  return &self->dockAreaLayout;
+}
+#endif  // QT_CONFIG(dockwidget)
+
+#if QT_CONFIG(dockwidget)
+//  writes the data member QDockAreaLayout
+//      QMainWindowLayoutState::dockAreaLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QMainWindowLayoutState14dockAreaLayout(
+    QMainWindowLayoutState *self,
+    const QDockAreaLayout *value) {
+  self->dockAreaLayout = *value;
+}
+#endif  // QT_CONFIG(dockwidget)
+
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

@@ -76,3 +76,19 @@ void ritual_ZN26QQuickDesignerCustomParserD1Ev(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_designer)
+
+//  QQuickDesignerCustomParser::QQuickDesignerCustomParser(const
+//      QQuickDesignerCustomParser &other)
+extern "C" Q_DECL_EXPORT
+QQuickDesignerCustomParser *ritual_ZN26QQuickDesignerCustomParserC1ERKS_(
+    const QQuickDesignerCustomParser *other) {
+  return new QQuickDesignerCustomParser(*other);
+}
+
+#endif  // QT_CONFIG(quick_designer)

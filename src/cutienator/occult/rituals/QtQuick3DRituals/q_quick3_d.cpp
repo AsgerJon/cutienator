@@ -14,3 +14,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QQuick3DD1Ev(QQuick3D *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3D::QQuick3D()
+extern "C" Q_DECL_EXPORT
+QQuick3D *ritual_ZN8QQuick3DC1Ev() {
+  return new QQuick3D();
+}
+
+//  QQuick3D::QQuick3D(const QQuick3D &other)
+extern "C" Q_DECL_EXPORT
+QQuick3D *ritual_ZN8QQuick3DC1ERKS_(const QQuick3D *other) {
+  return new QQuick3D(*other);
+}

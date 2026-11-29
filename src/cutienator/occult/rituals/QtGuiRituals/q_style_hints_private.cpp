@@ -144,3 +144,276 @@ QStyleHintsPrivate *ritual_ZN18QStyleHintsPrivate3getEP11QStyleHints(
     QStyleHints *q) {
   return QStyleHintsPrivate::get(q);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStyleHintsPrivate::QStyleHintsPrivate()
+extern "C" Q_DECL_EXPORT
+QStyleHintsPrivate *ritual_ZN18QStyleHintsPrivateC1Ev() {
+  return new QStyleHintsPrivate();
+}
+
+//  reads the data member int QStyleHintsPrivate::m_mouseDoubleClickInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate26m_mouseDoubleClickInterval(
+    QStyleHintsPrivate *self) {
+  return self->m_mouseDoubleClickInterval;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_mouseDoubleClickInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate26m_mouseDoubleClickInterval(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_mouseDoubleClickInterval = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_mousePressAndHoldInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate27m_mousePressAndHoldInterval(
+    QStyleHintsPrivate *self) {
+  return self->m_mousePressAndHoldInterval;
+}
+
+//  writes the data member int
+//      QStyleHintsPrivate::m_mousePressAndHoldInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate27m_mousePressAndHoldInterval(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_mousePressAndHoldInterval = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_startDragDistance
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate19m_startDragDistance(
+    QStyleHintsPrivate *self) {
+  return self->m_startDragDistance;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_startDragDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate19m_startDragDistance(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_startDragDistance = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_startDragTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate15m_startDragTime(
+    QStyleHintsPrivate *self) {
+  return self->m_startDragTime;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_startDragTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate15m_startDragTime(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_startDragTime = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_keyboardInputInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate23m_keyboardInputInterval(
+    QStyleHintsPrivate *self) {
+  return self->m_keyboardInputInterval;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_keyboardInputInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate23m_keyboardInputInterval(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_keyboardInputInterval = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_cursorFlashTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate17m_cursorFlashTime(
+    QStyleHintsPrivate *self) {
+  return self->m_cursorFlashTime;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_cursorFlashTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate17m_cursorFlashTime(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_cursorFlashTime = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_tabFocusBehavior
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate18m_tabFocusBehavior(
+    QStyleHintsPrivate *self) {
+  return self->m_tabFocusBehavior;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_tabFocusBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate18m_tabFocusBehavior(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_tabFocusBehavior = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_uiEffects
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate11m_uiEffects(QStyleHintsPrivate *self) {
+  return self->m_uiEffects;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_uiEffects
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate11m_uiEffects(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_uiEffects = value;
+}
+
+//  reads the data member int
+//      QStyleHintsPrivate::m_showShortcutsInContextMenus
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate29m_showShortcutsInContextMenus(
+    QStyleHintsPrivate *self) {
+  return self->m_showShortcutsInContextMenus;
+}
+
+//  writes the data member int
+//      QStyleHintsPrivate::m_showShortcutsInContextMenus
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate29m_showShortcutsInContextMenus(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_showShortcutsInContextMenus = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_contextMenuTrigger
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate20m_contextMenuTrigger(
+    QStyleHintsPrivate *self) {
+  return self->m_contextMenuTrigger;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_contextMenuTrigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate20m_contextMenuTrigger(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_contextMenuTrigger = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_wheelScrollLines
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate18m_wheelScrollLines(
+    QStyleHintsPrivate *self) {
+  return self->m_wheelScrollLines;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_wheelScrollLines
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate18m_wheelScrollLines(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_wheelScrollLines = value;
+}
+
+//  reads the data member int
+//      QStyleHintsPrivate::m_mouseQuickSelectionThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate30m_mouseQuickSelectionThreshold(
+    QStyleHintsPrivate *self) {
+  return self->m_mouseQuickSelectionThreshold;
+}
+
+//  writes the data member int
+//      QStyleHintsPrivate::m_mouseQuickSelectionThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate30m_mouseQuickSelectionThreshold(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_mouseQuickSelectionThreshold = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_mouseDoubleClickDistance
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate26m_mouseDoubleClickDistance(
+    QStyleHintsPrivate *self) {
+  return self->m_mouseDoubleClickDistance;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_mouseDoubleClickDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate26m_mouseDoubleClickDistance(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_mouseDoubleClickDistance = value;
+}
+
+//  reads the data member int QStyleHintsPrivate::m_touchDoubleTapDistance
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QStyleHintsPrivate24m_touchDoubleTapDistance(
+    QStyleHintsPrivate *self) {
+  return self->m_touchDoubleTapDistance;
+}
+
+//  writes the data member int QStyleHintsPrivate::m_touchDoubleTapDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate24m_touchDoubleTapDistance(
+    QStyleHintsPrivate *self,
+    int value) {
+  self->m_touchDoubleTapDistance = value;
+}
+
+//  reads the data member std::chrono::milliseconds
+//      QStyleHintsPrivate::m_toolTipWakeUpDelay
+extern "C" Q_DECL_EXPORT
+long long ritual_get_18QStyleHintsPrivate20m_toolTipWakeUpDelay(
+    QStyleHintsPrivate *self) {
+  return static_cast<long long>(self->m_toolTipWakeUpDelay.count());
+}
+
+//  writes the data member std::chrono::milliseconds
+//      QStyleHintsPrivate::m_toolTipWakeUpDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate20m_toolTipWakeUpDelay(
+    QStyleHintsPrivate *self,
+    long long value) {
+  self->m_toolTipWakeUpDelay = std::chrono::milliseconds(value);
+}
+
+//  reads the data member Qt::ColorScheme QStyleHintsPrivate::m_colorScheme
+extern "C" Q_DECL_EXPORT
+Qt::ColorScheme ritual_get_18QStyleHintsPrivate13m_colorScheme(
+    QStyleHintsPrivate *self) {
+  return self->m_colorScheme;
+}
+
+//  writes the data member Qt::ColorScheme QStyleHintsPrivate::m_colorScheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate13m_colorScheme(
+    QStyleHintsPrivate *self,
+    Qt::ColorScheme value) {
+  self->m_colorScheme = value;
+}
+
+//  reads the data member QAccessibilityHints *
+//      QStyleHintsPrivate::m_accessibilityHints
+extern "C" Q_DECL_EXPORT
+QAccessibilityHints *ritual_get_18QStyleHintsPrivate20m_accessibilityHints(
+    QStyleHintsPrivate *self) {
+  return self->m_accessibilityHints;
+}
+
+//  writes the data member QAccessibilityHints *
+//      QStyleHintsPrivate::m_accessibilityHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QStyleHintsPrivate20m_accessibilityHints(
+    QStyleHintsPrivate *self,
+    QAccessibilityHints *value) {
+  self->m_accessibilityHints = value;
+}

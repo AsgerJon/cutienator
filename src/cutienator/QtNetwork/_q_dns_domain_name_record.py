@@ -143,6 +143,18 @@ class QDnsDomainNameRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsDomainNameRecord:
+    """
+    Gives a new QDnsDomainNameRecord made by Qt's copy constructor: a C++
+    QDnsDomainNameRecord of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDnsDomainNameRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsDomainNameRecord:
+    """As '__copy__': C++ copies a QDnsDomainNameRecord whole."""
+    return QDnsDomainNameRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

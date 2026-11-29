@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,13 +42,16 @@ class MutableData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBinaryJsonPrivate::MutableData that has a ritual
   and that Python can call so far, 2 names in all: 'clone', 'compact'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QBinaryJsonPrivate::MutableData that Python can read are attributes, 3 in
+  all: 'ref', 'alloc', 'compactionCounter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QBinaryJsonPrivate::MutableData::MutableData(char *raw, uint a)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'QBinaryJsonPrivate::MutableData::~MutableData()': the destructor:
     Python never removes a C++ QBinaryJsonPrivate::MutableData.
   - Qt's 'char *QBinaryJsonPrivate::MutableData::takeRawData(uint *size)':
@@ -90,6 +95,14 @@ class MutableData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonPrivate::MutableData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  ref = Field()
+  alloc = Field()
+  compactionCounter = Field()
 
   #  Virtual Variables
 
@@ -97,9 +110,91 @@ class MutableData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QBinaryJsonPrivate::MutableData::ref'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QBinaryJsonPrivate::MutableData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QBinaryJsonPrivate::MutableData::ref
+    address = self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate11MutableData3ref',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @alloc.GET
+  def _getAlloc(self) -> int:
+    """
+    Reads Qt's data member 'uint QBinaryJsonPrivate::MutableData::alloc'.
+    """
+    #  reads the data member uint QBinaryJsonPrivate::MutableData::alloc
+    return self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate11MutableData5alloc',
+    )
+
+  @compactionCounter.GET
+  def _getCompactionCounter(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QBinaryJsonPrivate::MutableData::compactionCounter'.
+    """
+    #  reads the data member uint
+    #      QBinaryJsonPrivate::MutableData::compactionCounter
+    return self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate11MutableData17compactionCounter',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QBinaryJsonPrivate::MutableData::ref'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QBinaryJsonPrivate::MutableData::ref
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate11MutableData3ref',
+        self._valueOf(value),
+    )
+
+  @alloc.SET
+  def _setAlloc(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QBinaryJsonPrivate::MutableData::alloc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('alloc', value, int)
+    #  writes the data member uint QBinaryJsonPrivate::MutableData::alloc
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate11MutableData5alloc', value,
+    )
+
+  @compactionCounter.SET
+  def _setCompactionCounter(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QBinaryJsonPrivate::MutableData::compactionCounter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('compactionCounter', value, int)
+    #  writes the data member uint
+    #      QBinaryJsonPrivate::MutableData::compactionCounter
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate11MutableData17compactionCounter',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QStencilTestForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QStencilTestForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QStencilTestForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QStencilTestForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QStencilTestForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QStencilTestForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStencilTestForeign:
+    """
+    Gives a new QStencilTestForeign made by Qt's copy constructor: a C++
+    QStencilTestForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStencilTestForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QStencilTestForeign:
+    """As '__copy__': C++ copies a QStencilTestForeign whole."""
+    return QStencilTestForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStencilTestForeign::QStencilTestForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstenciltestforeign.html#QStencilTestForeign
+    """
+    #  QStencilTestForeign::QStencilTestForeign()
+    self._noteCreation(QStencilTestForeign, lambda: Rituals.call(
+        'ritual_ZN19QStencilTestForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStencilTestForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStencilTestForeign::QStencilTestForeign(const QStencilTestForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstenciltestforeign.html#QStencilTestForeign
+
+    Parameters
+    ----------
+
+    other : QStencilTestForeign
+      Passed on as a value: Qt reads the C++ QStencilTestForeign, which stays
+      Python's own.
+    """
+    #  QStencilTestForeign::QStencilTestForeign(const QStencilTestForeign
+    #      &other)
+    self._noteCreation(QStencilTestForeign, lambda: Rituals.call(
+        'ritual_ZN19QStencilTestForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

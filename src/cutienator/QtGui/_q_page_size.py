@@ -879,6 +879,17 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPageSize:
+    """
+    Gives a new QPageSize made by Qt's copy constructor: a C++ QPageSize of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPageSize(self)
+
+  def __deepcopy__(self, memo: dict) -> QPageSize:
+    """As '__copy__': C++ copies a QPageSize whole."""
+    return QPageSize(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPageSize) -> bool:
     """

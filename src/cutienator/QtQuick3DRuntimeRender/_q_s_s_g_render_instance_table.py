@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,11 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
   'setHasTransparency', 'setDepthSorting', 'isDepthSortingEnabled',
   'getTransform', 'setShadowBoundsMinimum', 'setShadowBoundsMaximum',
   'getShadowBoundsMinimum', 'getShadowBoundsMaximum'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderInstanceTable that Python can read are attributes, 8 in all:
+  'instanceCount', 'instanceSerial', 'instanceStride', 'transparency',
+  'depthSorting', 'shadowBoundsMinimum', 'shadowBoundsMaximum', 'table'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +98,122 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderInstanceTable, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  instanceCount = Field()
+  instanceSerial = Field()
+  instanceStride = Field()
+  transparency = Field()
+  depthSorting = Field()
+  shadowBoundsMinimum = Field()
+  shadowBoundsMaximum = Field()
+  table = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @instanceCount.GET
+  def _getInstanceCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderInstanceTable::instanceCount'.
+    """
+    #  reads the data member int QSSGRenderInstanceTable::instanceCount
+    return self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable13instanceCount',
+    )
+
+  @instanceSerial.GET
+  def _getInstanceSerial(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderInstanceTable::instanceSerial'.
+    """
+    #  reads the data member int QSSGRenderInstanceTable::instanceSerial
+    return self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable14instanceSerial',
+    )
+
+  @instanceStride.GET
+  def _getInstanceStride(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderInstanceTable::instanceStride'.
+    """
+    #  reads the data member int QSSGRenderInstanceTable::instanceStride
+    return self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable14instanceStride',
+    )
+
+  @transparency.GET
+  def _getTransparency(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderInstanceTable::transparency'.
+    """
+    #  reads the data member bool QSSGRenderInstanceTable::transparency
+    return self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable12transparency',
+    )
+
+  @depthSorting.GET
+  def _getDepthSorting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderInstanceTable::depthSorting'.
+    """
+    #  reads the data member bool QSSGRenderInstanceTable::depthSorting
+    return self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable12depthSorting',
+    )
+
+  @shadowBoundsMinimum.GET
+  def _getShadowBoundsMinimum(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QSSGRenderInstanceTable::shadowBoundsMinimum' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderInstanceTable. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QSSGRenderInstanceTable::shadowBoundsMinimum
+    address = self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable19shadowBoundsMinimum',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @shadowBoundsMaximum.GET
+  def _getShadowBoundsMaximum(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QSSGRenderInstanceTable::shadowBoundsMaximum' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGRenderInstanceTable. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QSSGRenderInstanceTable::shadowBoundsMaximum
+    address = self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable19shadowBoundsMaximum',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @table.GET
+  def _getTable(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGRenderInstanceTable::table' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderInstanceTable. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGRenderInstanceTable::table
+    address = self.uglySide.call(
+        'ritual_get_23QSSGRenderInstanceTable5table',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def count(self) -> int:
     """
@@ -213,6 +329,119 @@ class QSSGRenderInstanceTable(QSSGRenderGraphObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @instanceCount.SET
+  def _setInstanceCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderInstanceTable::instanceCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('instanceCount', value, int)
+    #  writes the data member int QSSGRenderInstanceTable::instanceCount
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable13instanceCount', value,
+    )
+
+  @instanceSerial.SET
+  def _setInstanceSerial(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderInstanceTable::instanceSerial'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('instanceSerial', value, int)
+    #  writes the data member int QSSGRenderInstanceTable::instanceSerial
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable14instanceSerial', value,
+    )
+
+  @instanceStride.SET
+  def _setInstanceStride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderInstanceTable::instanceStride'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('instanceStride', value, int)
+    #  writes the data member int QSSGRenderInstanceTable::instanceStride
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable14instanceStride', value,
+    )
+
+  @transparency.SET
+  def _setTransparency(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderInstanceTable::transparency'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('transparency', value, bool)
+    #  writes the data member bool QSSGRenderInstanceTable::transparency
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable12transparency', value,
+    )
+
+  @depthSorting.SET
+  def _setDepthSorting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderInstanceTable::depthSorting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('depthSorting', value, bool)
+    #  writes the data member bool QSSGRenderInstanceTable::depthSorting
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable12depthSorting', value,
+    )
+
+  @shadowBoundsMinimum.SET
+  def _setShadowBoundsMinimum(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QSSGRenderInstanceTable::shadowBoundsMinimum'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('shadowBoundsMinimum', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QSSGRenderInstanceTable::shadowBoundsMinimum
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable19shadowBoundsMinimum',
+        self._valueOf(value),
+    )
+
+  @shadowBoundsMaximum.SET
+  def _setShadowBoundsMaximum(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QSSGRenderInstanceTable::shadowBoundsMaximum'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('shadowBoundsMaximum', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QSSGRenderInstanceTable::shadowBoundsMaximum
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable19shadowBoundsMaximum',
+        self._valueOf(value),
+    )
+
+  @table.SET
+  def _setTable(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGRenderInstanceTable::table'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('table', value, QByteArray)
+    #  writes the data member QByteArray QSSGRenderInstanceTable::table
+    self.uglySide.call(
+        'ritual_set_23QSSGRenderInstanceTable5table', self._valueOf(value),
+    )
 
   @overload(QByteArray, int, int)
   def setData(self, data: QByteArray, count: int, stride: int) -> None:

@@ -39,6 +39,12 @@
     ],
     "ritual_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlAdaptorModel9Accessors13propertyCache": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlAdaptorModel9Accessors13propertyCache": [
+      "nothing", "address", "address"
     ]
   }
 }

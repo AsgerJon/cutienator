@@ -437,3 +437,19 @@ extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK11QWidgetItem12controlTypesEv(const QWidgetItem *self) {
   return static_cast<int>(self->QWidgetItem::controlTypes().toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidget * QWidgetItem::wid
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_11QWidgetItem3wid(QWidgetItem *self) {
+  return self->wid;
+}
+
+//  writes the data member QWidget * QWidgetItem::wid
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QWidgetItem3wid(QWidgetItem *self, QWidget *value) {
+  self->wid = value;
+}

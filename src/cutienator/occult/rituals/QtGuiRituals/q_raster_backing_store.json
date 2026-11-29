@@ -35,6 +35,17 @@
       "address", "address"
     ],
     "ritual_own_ZNK19QRasterBackingStore7toImageEv": ["address", "address"],
-    "ritual_own_ZNK19QRasterBackingStore6formatEv": ["int", "address"]
+    "ritual_own_ZNK19QRasterBackingStore6formatEv": ["int", "address"],
+    "ritual_ZN19QRasterBackingStoreC1ERKS_": ["address", "address"],
+    "ritual_get_19QRasterBackingStore7m_image": ["address", "address"],
+    "ritual_set_19QRasterBackingStore7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRasterBackingStore15m_requestedSize": [
+      "address", "address"
+    ],
+    "ritual_set_19QRasterBackingStore15m_requestedSize": [
+      "nothing", "address", "address"
+    ]
   }
 }

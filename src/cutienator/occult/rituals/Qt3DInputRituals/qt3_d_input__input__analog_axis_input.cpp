@@ -197,3 +197,22 @@ float ritual_own_ZN9Qt3DInput5Input15AnalogAxisInput7processEPNS0_12InputHandler
       inputHandler,
       currentTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int Qt3DInput::Input::AnalogAxisInput::m_axis
+extern "C" Q_DECL_EXPORT
+int ritual_get_9Qt3DInput5Input15AnalogAxisInput6m_axis(
+    Qt3DInput::Input::AnalogAxisInput *self) {
+  return self->m_axis;
+}
+
+//  writes the data member int Qt3DInput::Input::AnalogAxisInput::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input15AnalogAxisInput6m_axis(
+    Qt3DInput::Input::AnalogAxisInput *self,
+    int value) {
+  self->m_axis = value;
+}

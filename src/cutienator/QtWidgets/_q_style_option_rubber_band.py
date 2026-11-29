@@ -11,11 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
-from . import QStyleOption
+from . import QRubberBand, QStyleOption
 
 
 class QStyleOptionRubberBand(QStyleOption):
@@ -34,7 +36,9 @@ class QStyleOptionRubberBand(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionRubberBand yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionRubberBand
+  that Python can read are attributes, 2 in all: 'shape', 'opaque'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +111,13 @@ class QStyleOptionRubberBand(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionRubberBand, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  shape = Field()
+  opaque = Field()
 
   #  Virtual Variables
 
@@ -114,9 +125,54 @@ class QStyleOptionRubberBand(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @shape.GET
+  def _getShape(self) -> QRubberBand.Shape:
+    """
+    Reads Qt's data member 'QRubberBand::Shape
+    QStyleOptionRubberBand::shape'.
+    """
+    #  reads the data member QRubberBand::Shape QStyleOptionRubberBand::shape
+    return QRubberBand.Shape(self.uglySide.call(
+        'ritual_get_22QStyleOptionRubberBand5shape',
+    ))
+
+  @opaque.GET
+  def _getOpaque(self) -> bool:
+    """
+    Reads Qt's data member 'bool QStyleOptionRubberBand::opaque'.
+    """
+    #  reads the data member bool QStyleOptionRubberBand::opaque
+    return self.uglySide.call('ritual_get_22QStyleOptionRubberBand6opaque')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @shape.SET
+  def _setShape(self, value: QRubberBand.Shape) -> None:
+    """
+    Writes Qt's data member 'QRubberBand::Shape
+    QStyleOptionRubberBand::shape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QRubberBand.Shape):
+      raise TypeException('shape', value, QRubberBand.Shape)
+    #  writes the data member QRubberBand::Shape
+    #      QStyleOptionRubberBand::shape
+    self.uglySide.call(
+        'ritual_set_22QStyleOptionRubberBand5shape', value.value,
+    )
+
+  @opaque.SET
+  def _setOpaque(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QStyleOptionRubberBand::opaque'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('opaque', value, bool)
+    #  writes the data member bool QStyleOptionRubberBand::opaque
+    self.uglySide.call('ritual_set_22QStyleOptionRubberBand6opaque', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +181,18 @@ class QStyleOptionRubberBand(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionRubberBand:
+    """
+    Gives a new QStyleOptionRubberBand made by Qt's copy constructor: a C++
+    QStyleOptionRubberBand of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionRubberBand(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionRubberBand:
+    """As '__copy__': C++ copies a QStyleOptionRubberBand whole."""
+    return QStyleOptionRubberBand(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

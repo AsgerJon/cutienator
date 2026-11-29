@@ -1027,6 +1027,14 @@ QtCore QAssociativeConstIterator q_associative_const_iterator EDITED the ritual 
 # the official Linux kit: 137 of 138 files pass; the one is mended here.
 QtWebEngineWidgets QWebEngineViewAccessible q_web_engine_view_accessible EDITED the constructor's ritual and the copy of the constructor are taken out: making one needs the class's table of virtual functions, which Qt's library does not offer, and isValid and child call WebEngine's Chromium side, whose headers Qt does not install, so they cannot be copied
 
+# A ritual file written by hand on 2026-11-29 (phase 2 of
+# tmp/gaps_20261129.md): the rituals of Qt's lists of numbers, as
+# 'QList<int>', which no class holds, so no class's ritual file has them;
+# one kind for each number that is one type on every system, as
+# 'ListExpert.getNumberKinds' of the generator names them:
+QtCore QList<number> q_list_of_numbers EDITED make, add, size, at and drop of the lists of int, qreal, float, quint32, qint64, quint64, qsizetype, qint16, quint16, quint8, qint8 and bool
+
+
 # Cute class files edited by hand, 2026-11-28 and after (his order: "Fix getInt
 # and getText and QImage.bits"). 'ClassGenerator' writes a function
 # raising NotImplementedError for each function of Qt that hands Qt a
@@ -1035,6 +1043,6 @@ QtWebEngineWidgets QWebEngineViewAccessible q_web_engine_view_accessible EDITED 
 # written by hand in the cute class file instead, which says so in its
 # first lines; rerunning 'ClassGenerator' must keep them. One to a line:
 #   PART CLASS FILE_STEM EDITED FUNCTIONS REASON
-QtCore QByteArray _q_byte_array EDITED __bytes__,__init__(bytes) every byte of the array, zero bytes too, read from the address 'data' gives for 'size' bytes; an array made of a Python 'bytes' by 'QByteArray(const char *, qsizetype)' (2026-11-29, gap 9 of tmp/gaps_20261129.md)
+QtCore QByteArray _q_byte_array EDITED __bytes__ every byte of the array, zero bytes too, read from the address 'data' gives for 'size' bytes (2026-11-29, gap 9 of tmp/gaps_20261129.md; '__init__(bytes)' is generated since phase 2, from 'const char *' with its size)
 QtGui QImage _q_image EDITED bits calls 'uchar *QImage::bits()' and gives its sizeInBytes bytes as a writable memoryview, which holds the image
 QtMultimedia QAudioBuffer _q_audio_buffer EDITED data calls 'void *QAudioBuffer::data()' and gives its byteCount bytes as a writable memoryview, which holds the buffer

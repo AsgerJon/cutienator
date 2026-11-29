@@ -10,6 +10,27 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation15BezierEvaluatorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation15BezierEvaluatorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15BezierEvaluator7m_time0": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation15BezierEvaluator7m_time0": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15BezierEvaluator7m_time1": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation15BezierEvaluator7m_time1": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15BezierEvaluator11m_keyframe0": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation15BezierEvaluator11m_keyframe1": [
+      "address", "address"
     ]
   }
 }

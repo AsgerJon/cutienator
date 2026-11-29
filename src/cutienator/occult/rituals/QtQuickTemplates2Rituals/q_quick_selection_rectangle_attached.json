@@ -37,6 +37,12 @@
     ],
     "ritual_ZN32QQuickSelectionRectangleAttached15draggingChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_32QQuickSelectionRectangleAttached10m_dragging": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickSelectionRectangleAttached10m_dragging": [
+      "nothing", "address", "bool"
     ]
   }
 }

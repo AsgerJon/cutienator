@@ -19,3 +19,89 @@ void ritual_ZN21QXdgDBusToolTipStructD1Ev(QXdgDBusToolTipStruct *self) {
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(systemtrayicon)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QXdgDBusToolTipStruct::QXdgDBusToolTipStruct()
+extern "C" Q_DECL_EXPORT
+QXdgDBusToolTipStruct *ritual_ZN21QXdgDBusToolTipStructC1Ev() {
+  return new QXdgDBusToolTipStruct();
+}
+
+//  QXdgDBusToolTipStruct::QXdgDBusToolTipStruct(const QXdgDBusToolTipStruct
+//      &other)
+extern "C" Q_DECL_EXPORT
+QXdgDBusToolTipStruct *ritual_ZN21QXdgDBusToolTipStructC1ERKS_(
+    const QXdgDBusToolTipStruct *other) {
+  return new QXdgDBusToolTipStruct(*other);
+}
+
+//  reads the data member QString QXdgDBusToolTipStruct::icon
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QXdgDBusToolTipStruct4icon(
+    QXdgDBusToolTipStruct *self) {
+  return new QString(self->icon);
+}
+
+//  writes the data member QString QXdgDBusToolTipStruct::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXdgDBusToolTipStruct4icon(
+    QXdgDBusToolTipStruct *self,
+    const QString *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QXdgDBusImageVector QXdgDBusToolTipStruct::image
+extern "C" Q_DECL_EXPORT
+QList<QXdgDBusImageStruct> *ritual_get_21QXdgDBusToolTipStruct5image(
+    QXdgDBusToolTipStruct *self) {
+  return &self->image;
+}
+
+//  writes the data member QXdgDBusImageVector QXdgDBusToolTipStruct::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXdgDBusToolTipStruct5image(
+    QXdgDBusToolTipStruct *self,
+    const QList<QXdgDBusImageStruct> *value) {
+  self->image = *value;
+}
+
+//  reads the data member QString QXdgDBusToolTipStruct::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QXdgDBusToolTipStruct5title(
+    QXdgDBusToolTipStruct *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QXdgDBusToolTipStruct::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXdgDBusToolTipStruct5title(
+    QXdgDBusToolTipStruct *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QString QXdgDBusToolTipStruct::subTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QXdgDBusToolTipStruct8subTitle(
+    QXdgDBusToolTipStruct *self) {
+  return new QString(self->subTitle);
+}
+
+//  writes the data member QString QXdgDBusToolTipStruct::subTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXdgDBusToolTipStruct8subTitle(
+    QXdgDBusToolTipStruct *self,
+    const QString *value) {
+  self->subTitle = *value;
+}
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

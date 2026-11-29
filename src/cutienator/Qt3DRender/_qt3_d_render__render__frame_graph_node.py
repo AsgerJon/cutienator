@@ -16,15 +16,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,10 +47,13 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::FrameGraphNode that has a ritual
-  and that Python can call so far, 8 names in all: 'nodeType',
-  'setFrameGraphManager', 'manager', 'setParentId', 'parentId', 'parent',
-  'cleanup', 'syncFromFrontEnd'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  and that Python can call so far, 10 names in all: 'nodeType',
+  'setFrameGraphManager', 'manager', 'setParentId', 'parentId',
+  'childrenIds', 'parent', 'children', 'cleanup', 'syncFromFrontEnd'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::FrameGraphNode that Python can read are attributes, 4
+  in all: 'm_nodeType', 'm_parentId', 'm_childrenIds', 'm_manager'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +61,6 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
   - Qt's 'Qt3DRender::Render::FrameGraphNode::~FrameGraphNode()': the
     destructor: Python never removes a C++
     Qt3DRender::Render::FrameGraphNode.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::FrameGraphNode::childrenIds() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QList<FrameGraphNode *>
-    Qt3DRender::Render::FrameGraphNode::children() const': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -73,9 +73,6 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::FrameGraphNode.
-  - Each name of Qt's Qt3DRender::Render::FrameGraphNode that has no cute
-    function yet, 'children', 'childrenIds', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::FrameGraphNode, each a
@@ -145,12 +142,79 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::FrameGraphNode, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_nodeType = Field()
+  m_parentId = Field()
+  m_childrenIds = Field()
+  m_manager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodeType.GET
+  def _getM_nodeType(self) -> FrameGraphNodeType:
+    """
+    Reads Qt's data member
+    'Qt3DRender::Render::FrameGraphNode::FrameGraphNodeType
+    Qt3DRender::Render::FrameGraphNode::m_nodeType'.
+    """
+    #  reads the data member FrameGraphNodeType
+    #      Qt3DRender::Render::FrameGraphNode::m_nodeType
+    return FrameGraphNode.FrameGraphNodeType(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14FrameGraphNode10m_nodeType',
+    ))
+
+  @m_parentId.GET
+  def _getM_parentId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::FrameGraphNode::m_parentId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::FrameGraphNode. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::FrameGraphNode::m_parentId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14FrameGraphNode10m_parentId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_childrenIds.GET
+  def _getM_childrenIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::FrameGraphNode::m_childrenIds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::FrameGraphNode. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::FrameGraphNode::m_childrenIds
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14FrameGraphNode13m_childrenIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.FrameGraphManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::FrameGraphManager *
+    Qt3DRender::Render::FrameGraphNode::m_manager'.
+    """
+    #  reads the data member FrameGraphManager *
+    #      Qt3DRender::Render::FrameGraphNode::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14FrameGraphNode9m_manager',
+    )
+    return Qt3DRender.Render.FrameGraphManager._cuteAt(address)
 
   def nodeType(self) -> FrameGraphNodeType:
     """
@@ -216,6 +280,27 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     )
     return Qt3DCore.QNodeId._cuteOwning(address)
 
+  def childrenIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::FrameGraphNode::childrenIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-framegraphnode.html#childrenIds
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::FrameGraphNode::childrenIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render14FrameGraphNode11childrenIdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   def parent(self) -> Optional[FrameGraphNode]:
     """
     Calls Qt's 'FrameGraphNode *Qt3DRender::Render::FrameGraphNode::parent()
@@ -237,9 +322,102 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
     )
     return FrameGraphNode._cuteAt(address)
 
+  def children(self) -> QList[FrameGraphNode]:
+    """
+    Calls Qt's 'QList<FrameGraphNode *>
+    Qt3DRender::Render::FrameGraphNode::children() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-framegraphnode.html#children
+
+    Returns
+    -------
+
+    QList[FrameGraphNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<FrameGraphNode *> Qt3DRender::Render::FrameGraphNode::children()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render14FrameGraphNode8childrenEv',
+    )
+    return QList[FrameGraphNode]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodeType.SET
+  def _setM_nodeType(self, value: FrameGraphNodeType) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::Render::FrameGraphNode::FrameGraphNodeType
+    Qt3DRender::Render::FrameGraphNode::m_nodeType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, FrameGraphNode.FrameGraphNodeType):
+      raise TypeException(
+          'm_nodeType', value, FrameGraphNode.FrameGraphNodeType)
+    #  writes the data member FrameGraphNodeType
+    #      Qt3DRender::Render::FrameGraphNode::m_nodeType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14FrameGraphNode10m_nodeType',
+        value.value,
+    )
+
+  @m_parentId.SET
+  def _setM_parentId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::FrameGraphNode::m_parentId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_parentId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::FrameGraphNode::m_parentId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14FrameGraphNode10m_parentId',
+        self._valueOf(value),
+    )
+
+  @m_childrenIds.SET
+  def _setM_childrenIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::FrameGraphNode::m_childrenIds'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_childrenIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::FrameGraphNode::m_childrenIds
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14FrameGraphNode13m_childrenIds',
+        self._valueOf(value),
+    )
+
+  @m_manager.SET
+  def _setM_manager(
+      self,
+      value: Qt3DRender.Render.FrameGraphManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::FrameGraphManager *
+    Qt3DRender::Render::FrameGraphNode::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.FrameGraphManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.FrameGraphManager, NoneType)
+    #  writes the data member FrameGraphManager *
+    #      Qt3DRender::Render::FrameGraphNode::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14FrameGraphNode9m_manager',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.FrameGraphManager'])
   @overload(NoneType)
@@ -423,28 +601,16 @@ class FrameGraphNode(Qt3DRender.Render.BackendNode):
           'ndEPKN8Qt3DCore5QNodeEb')
     self.uglySide.call(ritual, self._addressOf(frontEnd), firstTime)
 
-  @staticmethod
-  def children(*__, **_) -> Never:
-    """
-    Qt's 'QList<FrameGraphNode *>
-    Qt3DRender::Render::FrameGraphNode::children() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.FrameGraphNode.children' has no cute function "
-        "yet. Qt's 'QList<FrameGraphNode *> "
-        "Qt3DRender::Render::FrameGraphNode::children() const': gives a "
-        "type Python has no way to take yet.")
 
-  @staticmethod
-  def childrenIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::FrameGraphNode::childrenIds() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.FrameGraphNode.childrenIds' has no cute "
-        "function yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::FrameGraphNode::childrenIds() const': gives a "
-        "type Python has no way to take yet.")
+#  Qt's 'QList<Qt3DRender::Render::FrameGraphNode *>': the list of
+#  Qt3DRender::Render::FrameGraphNode, which 'QList[FrameGraphNode]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::Render::FrameGraphNode.
+QList.createKind(
+    FrameGraphNode, 'address',
+    make='ritual_list_make_Qt3DRender__Render__FrameGraphNode_ptr',
+    add='ritual_list_add_Qt3DRender__Render__FrameGraphNode_ptr',
+    size='ritual_list_size_Qt3DRender__Render__FrameGraphNode_ptr',
+    at='ritual_list_at_Qt3DRender__Render__FrameGraphNode_ptr',
+    drop='ritual_list_drop_Qt3DRender__Render__FrameGraphNode_ptr',
+)

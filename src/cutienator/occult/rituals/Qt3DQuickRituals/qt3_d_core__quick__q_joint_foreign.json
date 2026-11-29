@@ -11,6 +11,8 @@
     "ritual_ZN8Qt3DCore5Quick13QJointForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN8Qt3DCore5Quick13QJointForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore5Quick13QJointForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore5Quick13QJointForeignC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore5Quick13QJointForeignC1ERKS1_": ["address", "address"]
   }
 }

@@ -399,3 +399,14 @@ QJSPrimitiveValue * ritual_ZNK17QJSPrimitiveValue2toILNS_4TypeE5EEES_v(
   return new QJSPrimitiveValue(
       self->to<QJSPrimitiveValue::String>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSPrimitiveValue::QJSPrimitiveValue(const QJSPrimitiveValue &other)
+extern "C" Q_DECL_EXPORT
+QJSPrimitiveValue *ritual_ZN17QJSPrimitiveValueC1ERKS_(
+    const QJSPrimitiveValue *other) {
+  return new QJSPrimitiveValue(*other);
+}

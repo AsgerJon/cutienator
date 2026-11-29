@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -55,7 +56,7 @@ class QRhiBackingStore(QRasterBackingStore):
 
   Every function of Qt's QRhiBackingStore that has a ritual and that Python
   can call so far, 2 names in all: 'flush', 'format'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,6 +150,18 @@ class QRhiBackingStore(QRasterBackingStore):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiBackingStore:
+    """
+    Gives a new QRhiBackingStore made by Qt's copy constructor: a C++
+    QRhiBackingStore of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiBackingStore(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiBackingStore:
+    """As '__copy__': C++ copies a QRhiBackingStore whole."""
+    return QRhiBackingStore(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +187,27 @@ class QRhiBackingStore(QRasterBackingStore):
     #  QRhiBackingStore::QRhiBackingStore(QWindow *window)
     self._noteCreation(QRhiBackingStore, lambda: Rituals.call(
         'ritual_ZN16QRhiBackingStoreC1EP7QWindow', self._addressOf(window),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiBackingStore) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiBackingStore::QRhiBackingStore(const
+    QRhiBackingStore &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhibackingstore.html#QRhiBackingStore
+
+    Parameters
+    ----------
+
+    other : QRhiBackingStore
+      Passed on as a value: Qt reads the C++ QRhiBackingStore, which stays
+      Python's own.
+    """
+    #  QRhiBackingStore::QRhiBackingStore(const QRhiBackingStore &other)
+    self._noteCreation(QRhiBackingStore, lambda: Rituals.call(
+        'ritual_ZN16QRhiBackingStoreC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

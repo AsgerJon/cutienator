@@ -64,6 +64,58 @@
     "ritual_ZNK16QQuickPinchEvent8acceptedEv": ["bool", "address"],
     "ritual_ZN16QQuickPinchEvent11setAcceptedEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickPinchEvent8m_center": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent8m_center": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent13m_startCenter": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent13m_startCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent12m_lastCenter": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent12m_lastCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent7m_scale": ["double", "address"],
+    "ritual_set_16QQuickPinchEvent7m_scale": ["nothing", "address", "double"],
+    "ritual_get_16QQuickPinchEvent11m_lastScale": ["double", "address"],
+    "ritual_set_16QQuickPinchEvent11m_lastScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickPinchEvent7m_angle": ["double", "address"],
+    "ritual_set_16QQuickPinchEvent7m_angle": ["nothing", "address", "double"],
+    "ritual_get_16QQuickPinchEvent11m_lastAngle": ["double", "address"],
+    "ritual_set_16QQuickPinchEvent11m_lastAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickPinchEvent10m_rotation": ["double", "address"],
+    "ritual_set_16QQuickPinchEvent10m_rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QQuickPinchEvent8m_point1": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent8m_point1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent8m_point2": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent8m_point2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent13m_startPoint1": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent13m_startPoint1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent13m_startPoint2": ["address", "address"],
+    "ritual_set_16QQuickPinchEvent13m_startPoint2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickPinchEvent12m_pointCount": ["int", "address"],
+    "ritual_set_16QQuickPinchEvent12m_pointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickPinchEvent10m_accepted": ["bool", "address"],
+    "ritual_set_16QQuickPinchEvent10m_accepted": [
+      "nothing", "address", "bool"
     ]
   }
 }

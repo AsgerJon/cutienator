@@ -15,12 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QFutureInterfaceBase
+from . import QFutureInterfaceBase, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,13 +54,23 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   'internal_resultCount', 'internal_isResultReadyAt',
   'internal_waitForNextResult', 'internal_setThrottled', 'sendCallOut',
   'sendCallOuts', 'connectOutputInterface', 'disconnectOutputInterface',
-  'setState'. It can be made from Python, in 1 way; see '__init__'.
+  'setState'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QFutureInterfaceBasePrivate that Python can read are
+  attributes, 15 in all: 'outputConnections', 'progressTime', 'runnable',
+  'm_pool', 'continuationData', 'nonConcludedParent', 'refCount', 'state',
+  'm_progressValue', 'm_expectedResultCount', 'launchAsync', 'isValid',
+  'hasException', 'addResultsIfCanceled', 'continuationExecuted'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QFutureInterfaceBasePrivate::~QFutureInterfaceBasePrivate()': the
     destructor: Python never removes a C++ QFutureInterfaceBasePrivate.
+  - Qt's 'reads the data member QFutureInterfaceBase::ContinuationType
+    QFutureInterfaceBasePrivate::continuationType': gives the enum
+    'QFutureInterfaceBase::ContinuationType', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -122,7 +135,9 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
 
     No function of Qt's QFutureInterfaceBasePrivate::Data yet. None can be
     made from Python: one comes out of a function of another class that gives
-    one back.
+    one back. The data members of Qt's QFutureInterfaceBasePrivate::Data that
+    Python can read are attributes, 2 in all: 'm_results',
+    'm_exceptionStore'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -132,6 +147,12 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       class yet.
     - Qt's 'QFutureInterfaceBasePrivate::Data::~Data()': the destructor:
       Python never removes a C++ QFutureInterfaceBasePrivate::Data.
+
+    What has no ritual
+    ------------------
+
+    1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+    would be written here.
 
     What to expect
     --------------
@@ -145,7 +166,7 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - Python never removes the C++ QFutureInterfaceBasePrivate::Data.
     - Each name of Qt's QFutureInterfaceBasePrivate::Data that has no cute
-      function yet, 'setException', holds a function that raises
+      function yet, '__init__', 'setException', holds a function that raises
       'NotImplementedError', and its docstring says why.
     """
 
@@ -166,6 +187,14 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFutureInterfaceBasePrivate::Data, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_results = Field()
+    m_exceptionStore = Field()
 
     #  Virtual Variables
 
@@ -173,9 +202,74 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_results.GET
+    def _getM_results(self) -> QtPrivate.ResultStoreBase:
+      """
+      Reads Qt's data member 'QtPrivate::ResultStoreBase
+      QFutureInterfaceBasePrivate::Data::m_results' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QFutureInterfaceBasePrivate::Data. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QtPrivate::ResultStoreBase
+      #      QFutureInterfaceBasePrivate::Data::m_results
+      address = self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate4Data9m_results',
+      )
+      return QtPrivate.ResultStoreBase._cuteInside(address, self)
+
+    @m_exceptionStore.GET
+    def _getM_exceptionStore(self) -> QtPrivate.ExceptionStore:
+      """
+      Reads Qt's data member 'QtPrivate::ExceptionStore
+      QFutureInterfaceBasePrivate::Data::m_exceptionStore' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QFutureInterfaceBasePrivate::Data. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QtPrivate::ExceptionStore
+      #      QFutureInterfaceBasePrivate::Data::m_exceptionStore
+      address = self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate4Data16m_exceptionStore',
+      )
+      return QtPrivate.ExceptionStore._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_results.SET
+    def _setM_results(self, value: QtPrivate.ResultStoreBase) -> None:
+      """
+      Writes Qt's data member 'QtPrivate::ResultStoreBase
+      QFutureInterfaceBasePrivate::Data::m_results'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.ResultStoreBase):
+        raise TypeException('m_results', value, QtPrivate.ResultStoreBase)
+      #  writes the data member QtPrivate::ResultStoreBase
+      #      QFutureInterfaceBasePrivate::Data::m_results
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate4Data9m_results',
+          self._valueOf(value),
+      )
+
+    @m_exceptionStore.SET
+    def _setM_exceptionStore(self, value: QtPrivate.ExceptionStore) -> None:
+      """
+      Writes Qt's data member 'QtPrivate::ExceptionStore
+      QFutureInterfaceBasePrivate::Data::m_exceptionStore'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.ExceptionStore):
+        raise TypeException(
+            'm_exceptionStore', value, QtPrivate.ExceptionStore)
+      #  writes the data member QtPrivate::ExceptionStore
+      #      QFutureInterfaceBasePrivate::Data::m_exceptionStore
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate4Data16m_exceptionStore',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +282,20 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @staticmethod
+    def __init__(*__, **_) -> Never:
+      """
+      Qt's 'QFutureInterfaceBasePrivate::Data::Data()': the compiler refuses
+      its ritual as it would be written here: call to implicitly-deleted
+      default constructor of 'QFutureInterfaceBasePrivate::Data'.
+      """
+      raise NotImplementedError(
+          "'QFutureInterfaceBasePrivate.Data.__init__' has no cute function "
+          "yet. Qt's 'QFutureInterfaceBasePrivate::Data::Data()': the "
+          "compiler refuses its ritual as it would be written here: call to "
+          "implicitly-deleted default constructor of "
+          "'QFutureInterfaceBasePrivate::Data'.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,9 +345,11 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QFutureInterfaceBasePrivate::ProgressData yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QFutureInterfaceBasePrivate::ProgressData yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QFutureInterfaceBasePrivate::ProgressData that Python can read are
+    attributes, 3 in all: 'minimum', 'maximum', 'text'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -288,6 +398,15 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFutureInterfaceBasePrivate::ProgressData,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    minimum = Field()
+    maximum = Field()
+    text = Field()
 
     #  Virtual Variables
 
@@ -295,9 +414,93 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @minimum.GET
+    def _getMinimum(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QFutureInterfaceBasePrivate::ProgressData::minimum'.
+      """
+      #  reads the data member int
+      #      QFutureInterfaceBasePrivate::ProgressData::minimum
+      return self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate12ProgressData7minimum',
+      )
+
+    @maximum.GET
+    def _getMaximum(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QFutureInterfaceBasePrivate::ProgressData::maximum'.
+      """
+      #  reads the data member int
+      #      QFutureInterfaceBasePrivate::ProgressData::maximum
+      return self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate12ProgressData7maximum',
+      )
+
+    @text.GET
+    def _getText(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QFutureInterfaceBasePrivate::ProgressData::text'.
+      """
+      #  reads the data member QString
+      #      QFutureInterfaceBasePrivate::ProgressData::text
+      return self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate12ProgressData4text',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @minimum.SET
+    def _setMinimum(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QFutureInterfaceBasePrivate::ProgressData::minimum'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('minimum', value, int)
+      #  writes the data member int
+      #      QFutureInterfaceBasePrivate::ProgressData::minimum
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate12ProgressData7minimum',
+          value,
+      )
+
+    @maximum.SET
+    def _setMaximum(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QFutureInterfaceBasePrivate::ProgressData::maximum'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maximum', value, int)
+      #  writes the data member int
+      #      QFutureInterfaceBasePrivate::ProgressData::maximum
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate12ProgressData7maximum',
+          value,
+      )
+
+    @text.SET
+    def _setText(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QFutureInterfaceBasePrivate::ProgressData::text'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('text', value, str)
+      #  writes the data member QString
+      #      QFutureInterfaceBasePrivate::ProgressData::text
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate12ProgressData4text',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,9 +510,66 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ProgressData:
+      """
+      Gives a new QFutureInterfaceBasePrivate::ProgressData made by Qt's copy
+      constructor: a C++ QFutureInterfaceBasePrivate::ProgressData of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QFutureInterfaceBasePrivate.ProgressData(self)
+
+    def __deepcopy__(self, memo: dict) -> ProgressData:
+      """As '__copy__': C++ copies a QFutureInterfaceBasePrivate::ProgressData whole."""
+      return QFutureInterfaceBasePrivate.ProgressData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFutureInterfaceBasePrivate::ProgressData::ProgressData()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfutureinterfacebaseprivate-progressdata.html
+      """
+      #  QFutureInterfaceBasePrivate::ProgressData::ProgressData()
+      self._noteCreation(
+          QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.call(
+              'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QFutureInterfaceBasePrivate.ProgressData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFutureInterfaceBasePrivate::ProgressData::ProgressData(const
+      QFutureInterfaceBasePrivate::ProgressData &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfutureinterfacebaseprivate-progressdata.html
+
+      Parameters
+      ----------
+
+      other : QFutureInterfaceBasePrivate.ProgressData
+        Passed on as a value: Qt reads the C++
+        QFutureInterfaceBasePrivate::ProgressData, which stays Python's own.
+      """
+      #  QFutureInterfaceBasePrivate::ProgressData::ProgressData(const
+      #      QFutureInterfaceBasePrivate::ProgressData &other)
+      self._noteCreation(
+          QFutureInterfaceBasePrivate.ProgressData, lambda: Rituals.call(
+              'ritual_ZN27QFutureInterfaceBasePrivate12ProgressDataC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,8 +607,11 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QFutureInterfaceBasePrivate::RefCount that has a
     ritual and that Python can call so far, 6 names in all: 'ref', 'deref',
-    'load', 'refT', 'derefT', 'loadT'. It can be made from Python, in 1 way;
-    see '__init__'.
+    'load', 'refT', 'derefT', 'loadT'. It can be made from Python, in 2 ways;
+    see '__init__'. The data members of Qt's
+    QFutureInterfaceBasePrivate::RefCount that Python can read are
+    attributes, 2 in all: 'm_refCount', 'm_refCountT'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -403,12 +666,54 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QFutureInterfaceBasePrivate::RefCount, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    m_refCount = Field()
+    m_refCountT = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_refCount.GET
+    def _getM_refCount(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt
+      QFutureInterfaceBasePrivate::RefCount::m_refCount' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QFutureInterfaceBasePrivate::RefCount. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QAtomicInt
+      #      QFutureInterfaceBasePrivate::RefCount::m_refCount
+      address = self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate8RefCount10m_refCount',
+      )
+      from . import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
+
+    @m_refCountT.GET
+    def _getM_refCountT(self) -> QAtomicInt:
+      """
+      Reads Qt's data member 'QAtomicInt
+      QFutureInterfaceBasePrivate::RefCount::m_refCountT' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QFutureInterfaceBasePrivate::RefCount. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QAtomicInt
+      #      QFutureInterfaceBasePrivate::RefCount::m_refCountT
+      address = self.uglySide.call(
+          'ritual_get_27QFutureInterfaceBasePrivate8RefCount11m_refCountT',
+      )
+      from . import QAtomicInt
+      return QAtomicInt._cuteInside(address, self)
 
     def load(self) -> int:
       """
@@ -438,6 +743,40 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_refCount.SET
+    def _setM_refCount(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt
+      QFutureInterfaceBasePrivate::RefCount::m_refCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('m_refCount', value, QAtomicInt)
+      #  writes the data member QAtomicInt
+      #      QFutureInterfaceBasePrivate::RefCount::m_refCount
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate8RefCount10m_refCount',
+          self._valueOf(value),
+      )
+
+    @m_refCountT.SET
+    def _setM_refCountT(self, value: QAtomicInt) -> None:
+      """
+      Writes Qt's data member 'QAtomicInt
+      QFutureInterfaceBasePrivate::RefCount::m_refCountT'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QAtomicInt
+      if not isinstance(value, QAtomicInt):
+        raise TypeException('m_refCountT', value, QAtomicInt)
+      #  writes the data member QAtomicInt
+      #      QFutureInterfaceBasePrivate::RefCount::m_refCountT
+      self.uglySide.call(
+          'ritual_set_27QFutureInterfaceBasePrivate8RefCount11m_refCountT',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,6 +784,18 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RefCount:
+      """
+      Gives a new QFutureInterfaceBasePrivate::RefCount made by Qt's copy
+      constructor: a C++ QFutureInterfaceBasePrivate::RefCount of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QFutureInterfaceBasePrivate.RefCount(self)
+
+    def __deepcopy__(self, memo: dict) -> RefCount:
+      """As '__copy__': C++ copies a QFutureInterfaceBasePrivate::RefCount whole."""
+      return QFutureInterfaceBasePrivate.RefCount(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -475,6 +826,32 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
       self._noteCreation(
           QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.call(
               'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1Eii', r, rt,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QFutureInterfaceBasePrivate.RefCount) -> None:
+      """
+      Notes what was given, for Qt's
+      'QFutureInterfaceBasePrivate::RefCount::RefCount(const
+      QFutureInterfaceBasePrivate::RefCount &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qfutureinterfacebaseprivate-refcount.html
+
+      Parameters
+      ----------
+
+      other : QFutureInterfaceBasePrivate.RefCount
+        Passed on as a value: Qt reads the C++
+        QFutureInterfaceBasePrivate::RefCount, which stays Python's own.
+      """
+      #  QFutureInterfaceBasePrivate::RefCount::RefCount(const
+      #      QFutureInterfaceBasePrivate::RefCount &other)
+      self._noteCreation(
+          QFutureInterfaceBasePrivate.RefCount, lambda: Rituals.call(
+              'ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -569,12 +946,224 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFutureInterfaceBasePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  outputConnections = Field()
+  progressTime = Field()
+  runnable = Field()
+  m_pool = Field()
+  continuationData = Field()
+  nonConcludedParent = Field()
+  refCount = Field()
+  state = Field()
+  m_progressValue = Field()
+  m_expectedResultCount = Field()
+  launchAsync = Field()
+  isValid = Field()
+  hasException = Field()
+  addResultsIfCanceled = Field()
+  continuationExecuted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @outputConnections.GET
+  def _getOutputConnections(self) -> QList[QFutureCallOutInterface]:
+    """
+    Reads Qt's data member 'QList<QFutureCallOutInterface *>
+    QFutureInterfaceBasePrivate::outputConnections' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFutureInterfaceBasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QFutureCallOutInterface *>
+    #      QFutureInterfaceBasePrivate::outputConnections
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate17outputConnections',
+    )
+    from . import QFutureCallOutInterface
+    return QList[QFutureCallOutInterface]._cuteInside(address, self)
+
+  @progressTime.GET
+  def _getProgressTime(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QFutureInterfaceBasePrivate::progressTime' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QFutureInterfaceBasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QFutureInterfaceBasePrivate::progressTime
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate12progressTime',
+    )
+    from . import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @runnable.GET
+  def _getRunnable(self) -> Optional[QRunnable]:
+    """
+    Reads Qt's data member 'QRunnable *
+    QFutureInterfaceBasePrivate::runnable'.
+    """
+    #  reads the data member QRunnable *
+    #      QFutureInterfaceBasePrivate::runnable
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate8runnable',
+    )
+    from . import QRunnable
+    return QRunnable._cuteAt(address)
+
+  @m_pool.GET
+  def _getM_pool(self) -> Optional[QThreadPool]:
+    """
+    Reads Qt's data member 'QThreadPool *
+    QFutureInterfaceBasePrivate::m_pool'.
+    """
+    #  reads the data member QThreadPool *
+    #      QFutureInterfaceBasePrivate::m_pool
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate6m_pool',
+    )
+    from . import QThreadPool
+    return QThreadPool._cuteAt(address)
+
+  @continuationData.GET
+  def _getContinuationData(self) -> Optional[QFutureInterfaceBasePrivate]:
+    """
+    Reads Qt's data member 'QFutureInterfaceBasePrivate *
+    QFutureInterfaceBasePrivate::continuationData'.
+    """
+    #  reads the data member QFutureInterfaceBasePrivate *
+    #      QFutureInterfaceBasePrivate::continuationData
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate16continuationData',
+    )
+    return QFutureInterfaceBasePrivate._cuteAt(address)
+
+  @nonConcludedParent.GET
+  def _getNonConcludedParent(self) -> Optional[QFutureInterfaceBasePrivate]:
+    """
+    Reads Qt's data member 'QFutureInterfaceBasePrivate *
+    QFutureInterfaceBasePrivate::nonConcludedParent'.
+    """
+    #  reads the data member QFutureInterfaceBasePrivate *
+    #      QFutureInterfaceBasePrivate::nonConcludedParent
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate18nonConcludedParent',
+    )
+    return QFutureInterfaceBasePrivate._cuteAt(address)
+
+  @refCount.GET
+  def _getRefCount(self) -> RefCount:
+    """
+    Reads Qt's data member 'QFutureInterfaceBasePrivate::RefCount
+    QFutureInterfaceBasePrivate::refCount' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QFutureInterfaceBasePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member RefCount QFutureInterfaceBasePrivate::refCount
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate8refCount',
+    )
+    return QFutureInterfaceBasePrivate.RefCount._cuteInside(address, self)
+
+  @state.GET
+  def _getState(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QFutureInterfaceBasePrivate::state' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFutureInterfaceBasePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt QFutureInterfaceBasePrivate::state
+    address = self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate5state',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @m_progressValue.GET
+  def _getM_progressValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QFutureInterfaceBasePrivate::m_progressValue'.
+    """
+    #  reads the data member int QFutureInterfaceBasePrivate::m_progressValue
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate15m_progressValue',
+    )
+
+  @m_expectedResultCount.GET
+  def _getM_expectedResultCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QFutureInterfaceBasePrivate::m_expectedResultCount'.
+    """
+    #  reads the data member int
+    #      QFutureInterfaceBasePrivate::m_expectedResultCount
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate21m_expectedResultCount',
+    )
+
+  @launchAsync.GET
+  def _getLaunchAsync(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFutureInterfaceBasePrivate::launchAsync'.
+    """
+    #  reads the data member bool QFutureInterfaceBasePrivate::launchAsync
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate11launchAsync',
+    )
+
+  @isValid.GET
+  def _getIsValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFutureInterfaceBasePrivate::isValid'.
+    """
+    #  reads the data member bool QFutureInterfaceBasePrivate::isValid
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate7isValid',
+    )
+
+  @hasException.GET
+  def _getHasException(self) -> bool:
+    """
+    Reads Qt's data member 'bool QFutureInterfaceBasePrivate::hasException'.
+    """
+    #  reads the data member bool QFutureInterfaceBasePrivate::hasException
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate12hasException',
+    )
+
+  @addResultsIfCanceled.GET
+  def _getAddResultsIfCanceled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QFutureInterfaceBasePrivate::addResultsIfCanceled'.
+    """
+    #  reads the data member bool
+    #      QFutureInterfaceBasePrivate::addResultsIfCanceled
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate20addResultsIfCanceled',
+    )
+
+  @continuationExecuted.GET
+  def _getContinuationExecuted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QFutureInterfaceBasePrivate::continuationExecuted'.
+    """
+    #  reads the data member bool
+    #      QFutureInterfaceBasePrivate::continuationExecuted
+    return self.uglySide.call(
+        'ritual_get_27QFutureInterfaceBasePrivate20continuationExecuted',
+    )
 
   def pool(self) -> Optional[QThreadPool]:
     """
@@ -636,6 +1225,250 @@ class QFutureInterfaceBasePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @outputConnections.SET
+  def _setOutputConnections(
+      self,
+      value: QList[QFutureCallOutInterface],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QFutureCallOutInterface *>
+    QFutureInterfaceBasePrivate::outputConnections'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QFutureCallOutInterface
+    if isinstance(value, (list, tuple)):
+      value = QList[QFutureCallOutInterface](value)
+    if not isinstance(value, QList[QFutureCallOutInterface]):
+      raise TypeException(
+          'outputConnections', value, QList[QFutureCallOutInterface])
+    #  writes the data member QList<QFutureCallOutInterface *>
+    #      QFutureInterfaceBasePrivate::outputConnections
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate17outputConnections',
+        self._valueOf(value),
+    )
+
+  @progressTime.SET
+  def _setProgressTime(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QFutureInterfaceBasePrivate::progressTime'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('progressTime', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QFutureInterfaceBasePrivate::progressTime
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate12progressTime',
+        self._valueOf(value),
+    )
+
+  @runnable.SET
+  def _setRunnable(self, value: QRunnable) -> None:
+    """
+    Writes Qt's data member 'QRunnable *
+    QFutureInterfaceBasePrivate::runnable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRunnable
+    if not isinstance(value, (QRunnable, NoneType)):
+      raise TypeException('runnable', value, QRunnable, NoneType)
+    #  writes the data member QRunnable *
+    #      QFutureInterfaceBasePrivate::runnable
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate8runnable',
+        self._addressOf(value, 'QRunnable'),
+    )
+
+  @m_pool.SET
+  def _setM_pool(self, value: QThreadPool) -> None:
+    """
+    Writes Qt's data member 'QThreadPool *
+    QFutureInterfaceBasePrivate::m_pool'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QThreadPool
+    if not isinstance(value, (QThreadPool, NoneType)):
+      raise TypeException('m_pool', value, QThreadPool, NoneType)
+    #  writes the data member QThreadPool *
+    #      QFutureInterfaceBasePrivate::m_pool
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate6m_pool',
+        self._addressOf(value),
+    )
+
+  @continuationData.SET
+  def _setContinuationData(self, value: QFutureInterfaceBasePrivate) -> None:
+    """
+    Writes Qt's data member 'QFutureInterfaceBasePrivate *
+    QFutureInterfaceBasePrivate::continuationData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QFutureInterfaceBasePrivate, NoneType)):
+      raise TypeException(
+          'continuationData', value, QFutureInterfaceBasePrivate, NoneType)
+    #  writes the data member QFutureInterfaceBasePrivate *
+    #      QFutureInterfaceBasePrivate::continuationData
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate16continuationData',
+        self._addressOf(value),
+    )
+
+  @nonConcludedParent.SET
+  def _setNonConcludedParent(
+      self,
+      value: QFutureInterfaceBasePrivate,
+  ) -> None:
+    """
+    Writes Qt's data member 'QFutureInterfaceBasePrivate *
+    QFutureInterfaceBasePrivate::nonConcludedParent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QFutureInterfaceBasePrivate, NoneType)):
+      raise TypeException(
+          'nonConcludedParent', value, QFutureInterfaceBasePrivate, NoneType)
+    #  writes the data member QFutureInterfaceBasePrivate *
+    #      QFutureInterfaceBasePrivate::nonConcludedParent
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate18nonConcludedParent',
+        self._addressOf(value),
+    )
+
+  @refCount.SET
+  def _setRefCount(self, value: RefCount) -> None:
+    """
+    Writes Qt's data member 'QFutureInterfaceBasePrivate::RefCount
+    QFutureInterfaceBasePrivate::refCount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFutureInterfaceBasePrivate.RefCount):
+      raise TypeException(
+          'refCount', value, QFutureInterfaceBasePrivate.RefCount)
+    #  writes the data member RefCount QFutureInterfaceBasePrivate::refCount
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate8refCount',
+        self._valueOf(value),
+    )
+
+  @state.SET
+  def _setState(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QFutureInterfaceBasePrivate::state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('state', value, QAtomicInt)
+    #  writes the data member QAtomicInt QFutureInterfaceBasePrivate::state
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate5state',
+        self._valueOf(value),
+    )
+
+  @m_progressValue.SET
+  def _setM_progressValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QFutureInterfaceBasePrivate::m_progressValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_progressValue', value, int)
+    #  writes the data member int
+    #      QFutureInterfaceBasePrivate::m_progressValue
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate15m_progressValue', value,
+    )
+
+  @m_expectedResultCount.SET
+  def _setM_expectedResultCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QFutureInterfaceBasePrivate::m_expectedResultCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_expectedResultCount', value, int)
+    #  writes the data member int
+    #      QFutureInterfaceBasePrivate::m_expectedResultCount
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate21m_expectedResultCount',
+        value,
+    )
+
+  @launchAsync.SET
+  def _setLaunchAsync(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFutureInterfaceBasePrivate::launchAsync'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('launchAsync', value, bool)
+    #  writes the data member bool QFutureInterfaceBasePrivate::launchAsync
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate11launchAsync', value,
+    )
+
+  @isValid.SET
+  def _setIsValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFutureInterfaceBasePrivate::isValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isValid', value, bool)
+    #  writes the data member bool QFutureInterfaceBasePrivate::isValid
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate7isValid', value,
+    )
+
+  @hasException.SET
+  def _setHasException(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QFutureInterfaceBasePrivate::hasException'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasException', value, bool)
+    #  writes the data member bool QFutureInterfaceBasePrivate::hasException
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate12hasException', value,
+    )
+
+  @addResultsIfCanceled.SET
+  def _setAddResultsIfCanceled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QFutureInterfaceBasePrivate::addResultsIfCanceled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('addResultsIfCanceled', value, bool)
+    #  writes the data member bool
+    #      QFutureInterfaceBasePrivate::addResultsIfCanceled
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate20addResultsIfCanceled',
+        value,
+    )
+
+  @continuationExecuted.SET
+  def _setContinuationExecuted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QFutureInterfaceBasePrivate::continuationExecuted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('continuationExecuted', value, bool)
+    #  writes the data member bool
+    #      QFutureInterfaceBasePrivate::continuationExecuted
+    self.uglySide.call(
+        'ritual_set_27QFutureInterfaceBasePrivate20continuationExecuted',
+        value,
+    )
 
   @overload(QFutureInterfaceBase.State)
   def setState(self, state: QFutureInterfaceBase.State) -> None:

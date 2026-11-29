@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from . import QObject
+from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -44,7 +46,9 @@ class QAbstractAnimationTimer(QObject):
   Every function of Qt's QAbstractAnimationTimer that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr',
   'updateAnimationsTime', 'restartAnimationTimer', 'runningAnimationCount'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QAbstractAnimationTimer that Python can read are attributes, 3 in all:
+  'isRegistered', 'isPaused', 'pauseDuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +171,50 @@ class QAbstractAnimationTimer(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractAnimationTimer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  isRegistered = Field()
+  isPaused = Field()
+  pauseDuration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isRegistered.GET
+  def _getIsRegistered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationTimer::isRegistered'.
+    """
+    #  reads the data member bool QAbstractAnimationTimer::isRegistered
+    return self.uglySide.call(
+        'ritual_get_23QAbstractAnimationTimer12isRegistered',
+    )
+
+  @isPaused.GET
+  def _getIsPaused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstractAnimationTimer::isPaused'.
+    """
+    #  reads the data member bool QAbstractAnimationTimer::isPaused
+    return self.uglySide.call(
+        'ritual_get_23QAbstractAnimationTimer8isPaused',
+    )
+
+  @pauseDuration.GET
+  def _getPauseDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractAnimationTimer::pauseDuration'.
+    """
+    #  reads the data member int QAbstractAnimationTimer::pauseDuration
+    return self.uglySide.call(
+        'ritual_get_23QAbstractAnimationTimer13pauseDuration',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -212,6 +254,45 @@ class QAbstractAnimationTimer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isRegistered.SET
+  def _setIsRegistered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAnimationTimer::isRegistered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isRegistered', value, bool)
+    #  writes the data member bool QAbstractAnimationTimer::isRegistered
+    self.uglySide.call(
+        'ritual_set_23QAbstractAnimationTimer12isRegistered', value,
+    )
+
+  @isPaused.SET
+  def _setIsPaused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstractAnimationTimer::isPaused'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isPaused', value, bool)
+    #  writes the data member bool QAbstractAnimationTimer::isPaused
+    self.uglySide.call(
+        'ritual_set_23QAbstractAnimationTimer8isPaused', value,
+    )
+
+  @pauseDuration.SET
+  def _setPauseDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractAnimationTimer::pauseDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pauseDuration', value, int)
+    #  writes the data member int QAbstractAnimationTimer::pauseDuration
+    self.uglySide.call(
+        'ritual_set_23QAbstractAnimationTimer13pauseDuration', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,3 +372,17 @@ class QAbstractAnimationTimer(QObject):
     self.uglySide.call(
         'ritual_ZN23QAbstractAnimationTimer21restartAnimationTimerEv',
     )
+
+
+#  Qt's 'QList<QAbstractAnimationTimer *>': the list of
+#  QAbstractAnimationTimer, which 'QList[QAbstractAnimationTimer]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QAbstractAnimationTimer.
+QList.createKind(
+    QAbstractAnimationTimer, 'address',
+    make='ritual_list_make_QAbstractAnimationTimer_ptr',
+    add='ritual_list_add_QAbstractAnimationTimer_ptr',
+    size='ritual_list_size_QAbstractAnimationTimer_ptr',
+    at='ritual_list_at_QAbstractAnimationTimer_ptr',
+    drop='ritual_list_drop_QAbstractAnimationTimer_ptr',
+)

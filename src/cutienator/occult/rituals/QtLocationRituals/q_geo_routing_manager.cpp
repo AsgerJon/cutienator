@@ -366,3 +366,24 @@ bool ritual_take_QGeoRoutingManager(
     void *call) {
   return static_cast<CuteQGeoRoutingManager *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoRoutingManagerPrivate *
+//      QGeoRoutingManager::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoRoutingManagerPrivate *ritual_get_18QGeoRoutingManager5d_ptr(
+    QGeoRoutingManager *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoRoutingManagerPrivate *
+//      QGeoRoutingManager::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoRoutingManager5d_ptr(
+    QGeoRoutingManager *self,
+    QGeoRoutingManagerPrivate *value) {
+  self->d_ptr = value;
+}

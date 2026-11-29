@@ -16,6 +16,118 @@
     "ritual_ZN24QSSGRenderCustomMaterial14setAlwaysDirtyEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK24QSSGRenderCustomMaterial7isDirtyEv": ["bool", "address"]
+    "ritual_ZNK24QSSGRenderCustomMaterial7isDirtyEv": ["bool", "address"],
+    "ritual_get_24QSSGRenderCustomMaterial22m_customShaderPresence": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial22m_customShaderPresence": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial19m_textureProperties": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial19m_textureProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial12m_properties": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial12m_properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial10m_iblProbe": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial10m_iblProbe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial13m_emissiveMap": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial13m_emissiveMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial10m_cullMode": ["int", "address"],
+    "ritual_set_24QSSGRenderCustomMaterial10m_cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15m_depthDrawMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15m_depthDrawMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial13m_renderFlags": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial13m_renderFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial10m_srcBlend": ["int", "address"],
+    "ritual_set_24QSSGRenderCustomMaterial10m_srcBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial10m_dstBlend": ["int", "address"],
+    "ritual_set_24QSSGRenderCustomMaterial10m_dstBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15m_srcAlphaBlend": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15m_srcAlphaBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15m_dstAlphaBlend": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15m_dstAlphaBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial11m_lineWidth": [
+      "float", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial11m_lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial13m_nextSibling": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial13m_nextSibling": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial13m_shadingMode": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial13m_shadingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial7m_flags": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial7m_flags": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial25incompleteBuildTimeObject": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial25incompleteBuildTimeObject": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial21m_usesSharedVariables": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial21m_usesSharedVariables": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial7adapter": ["address", "address"],
+    "ritual_set_24QSSGRenderCustomMaterial7adapter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15debugObjectName": [
+      "text", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15debugObjectName": [
+      "nothing", "address", "text"
+    ]
   }
 }

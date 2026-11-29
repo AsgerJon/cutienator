@@ -175,6 +175,18 @@ class QOpcUaQualifiedName(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaQualifiedName:
+    """
+    Gives a new QOpcUaQualifiedName made by Qt's copy constructor: a C++
+    QOpcUaQualifiedName of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaQualifiedName(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaQualifiedName:
+    """As '__copy__': C++ copies a QOpcUaQualifiedName whole."""
+    return QOpcUaQualifiedName(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaQualifiedName) -> bool:
     """

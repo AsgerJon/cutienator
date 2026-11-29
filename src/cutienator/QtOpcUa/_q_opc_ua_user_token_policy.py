@@ -80,6 +80,19 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
     Certificate = Kee[int](2)
     IssuedToken = Kee[int](3)
 
+  #  Qt's 'QList<QOpcUaUserTokenPolicy::TokenType>': the list of
+  #  QOpcUaUserTokenPolicy::TokenType, which 'QList[TokenType]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QOpcUaUserTokenPolicy::TokenType.
+  QList.createKind(
+      TokenType, 'enum',
+      make='ritual_list_make_QOpcUaUserTokenPolicy__TokenType',
+      add='ritual_list_add_QOpcUaUserTokenPolicy__TokenType',
+      size='ritual_list_size_QOpcUaUserTokenPolicy__TokenType',
+      at='ritual_list_at_QOpcUaUserTokenPolicy__TokenType',
+      drop='ritual_list_drop_QOpcUaUserTokenPolicy__TokenType',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,6 +333,18 @@ class QOpcUaUserTokenPolicy(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaUserTokenPolicy:
+    """
+    Gives a new QOpcUaUserTokenPolicy made by Qt's copy constructor: a C++
+    QOpcUaUserTokenPolicy of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaUserTokenPolicy(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaUserTokenPolicy:
+    """As '__copy__': C++ copies a QOpcUaUserTokenPolicy whole."""
+    return QOpcUaUserTokenPolicy(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaUserTokenPolicy) -> bool:

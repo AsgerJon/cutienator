@@ -18,3 +18,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QSSGRenderJointD1Ev(QSSGRenderJoint *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QSSGRenderJoint::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QSSGRenderJoint5index(QSSGRenderJoint *self) {
+  return self->index;
+}
+
+//  writes the data member int QSSGRenderJoint::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGRenderJoint5index(QSSGRenderJoint *self, int value) {
+  self->index = value;
+}
+
+//  reads the data member QSSGRenderSkeleton * QSSGRenderJoint::skeletonRoot
+extern "C" Q_DECL_EXPORT
+QSSGRenderSkeleton *ritual_get_15QSSGRenderJoint12skeletonRoot(
+    QSSGRenderJoint *self) {
+  return self->skeletonRoot;
+}
+
+//  writes the data member QSSGRenderSkeleton * QSSGRenderJoint::skeletonRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGRenderJoint12skeletonRoot(
+    QSSGRenderJoint *self,
+    QSSGRenderSkeleton *value) {
+  self->skeletonRoot = value;
+}

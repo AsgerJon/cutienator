@@ -508,3 +508,338 @@ void ritual_drop_QQmlJSMetaProperty__QSharedPointer_const_QQmlJSScope(
     QSharedPointer<const QQmlJSScope> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSMetaProperty::QQmlJSMetaProperty(const QQmlJSMetaProperty &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaProperty *ritual_ZN18QQmlJSMetaPropertyC1ERKS_(
+    const QQmlJSMetaProperty *other) {
+  return new QQmlJSMetaProperty(*other);
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_propertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty14m_propertyName(
+    QQmlJSMetaProperty *self) {
+  return new QString(self->m_propertyName);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty14m_propertyName(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_propertyName = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty10m_typeName(
+    QQmlJSMetaProperty *self) {
+  return new QString(self->m_typeName);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty10m_typeName(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_typeName = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_read
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty6m_read(QQmlJSMetaProperty *self) {
+  return new QString(self->m_read);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_read
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty6m_read(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_read = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_write
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty7m_write(QQmlJSMetaProperty *self) {
+  return new QString(self->m_write);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_write
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty7m_write(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_write = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_reset
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty7m_reset(QQmlJSMetaProperty *self) {
+  return new QString(self->m_reset);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_reset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty7m_reset(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_reset = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_bindable
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty10m_bindable(
+    QQmlJSMetaProperty *self) {
+  return new QString(self->m_bindable);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_bindable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty10m_bindable(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_bindable = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_notify
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty8m_notify(QQmlJSMetaProperty *self) {
+  return new QString(self->m_notify);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_notify
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty8m_notify(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_notify = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_privateClass
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty14m_privateClass(
+    QQmlJSMetaProperty *self) {
+  return new QString(self->m_privateClass);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_privateClass
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty14m_privateClass(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_privateClass = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_aliasExpr
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty11m_aliasExpr(
+    QQmlJSMetaProperty *self) {
+  return new QString(self->m_aliasExpr);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_aliasExpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty11m_aliasExpr(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_aliasExpr = *value;
+}
+
+//  reads the data member QString QQmlJSMetaProperty::m_aliasTargetName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSMetaProperty17m_aliasTargetName(
+    QQmlJSMetaProperty *self) {
+  return new QString(self->m_aliasTargetName);
+}
+
+//  writes the data member QString QQmlJSMetaProperty::m_aliasTargetName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty17m_aliasTargetName(
+    QQmlJSMetaProperty *self,
+    const QString *value) {
+  self->m_aliasTargetName = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSMetaProperty::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_18QQmlJSMetaProperty16m_sourceLocation(
+    QQmlJSMetaProperty *self) {
+  return &self->m_sourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSMetaProperty::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty16m_sourceLocation(
+    QQmlJSMetaProperty *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_sourceLocation = *value;
+}
+
+//  reads the data member QList<QQmlJSAnnotation>
+//      QQmlJSMetaProperty::m_annotations
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSAnnotation> *ritual_get_18QQmlJSMetaProperty13m_annotations(
+    QQmlJSMetaProperty *self) {
+  return &self->m_annotations;
+}
+
+//  writes the data member QList<QQmlJSAnnotation>
+//      QQmlJSMetaProperty::m_annotations
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty13m_annotations(
+    QQmlJSMetaProperty *self,
+    const QList<QQmlJSAnnotation> *value) {
+  self->m_annotations = *value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isList
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty8m_isList(QQmlJSMetaProperty *self) {
+  return self->m_isList;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty8m_isList(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isList = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isWritable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty12m_isWritable(
+    QQmlJSMetaProperty *self) {
+  return self->m_isWritable;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isWritable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty12m_isWritable(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isWritable = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isPointer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty11m_isPointer(QQmlJSMetaProperty *self) {
+  return self->m_isPointer;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty11m_isPointer(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isPointer = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isTypeConstant
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty16m_isTypeConstant(
+    QQmlJSMetaProperty *self) {
+  return self->m_isTypeConstant;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isTypeConstant
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty16m_isTypeConstant(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isTypeConstant = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isFinal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty9m_isFinal(QQmlJSMetaProperty *self) {
+  return self->m_isFinal;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isFinal
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty9m_isFinal(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isFinal = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isVirtual
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty11m_isVirtual(QQmlJSMetaProperty *self) {
+  return self->m_isVirtual;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isVirtual
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty11m_isVirtual(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isVirtual = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isOverride
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty12m_isOverride(
+    QQmlJSMetaProperty *self) {
+  return self->m_isOverride;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isOverride
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty12m_isOverride(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isOverride = value;
+}
+
+//  reads the data member bool QQmlJSMetaProperty::m_isPropertyConstant
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlJSMetaProperty20m_isPropertyConstant(
+    QQmlJSMetaProperty *self) {
+  return self->m_isPropertyConstant;
+}
+
+//  writes the data member bool QQmlJSMetaProperty::m_isPropertyConstant
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty20m_isPropertyConstant(
+    QQmlJSMetaProperty *self,
+    bool value) {
+  self->m_isPropertyConstant = value;
+}
+
+//  reads the data member int QQmlJSMetaProperty::m_revision
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlJSMetaProperty10m_revision(QQmlJSMetaProperty *self) {
+  return self->m_revision;
+}
+
+//  writes the data member int QQmlJSMetaProperty::m_revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty10m_revision(
+    QQmlJSMetaProperty *self,
+    int value) {
+  self->m_revision = value;
+}
+
+//  reads the data member int QQmlJSMetaProperty::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlJSMetaProperty7m_index(QQmlJSMetaProperty *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQmlJSMetaProperty::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSMetaProperty7m_index(
+    QQmlJSMetaProperty *self,
+    int value) {
+  self->m_index = value;
+}

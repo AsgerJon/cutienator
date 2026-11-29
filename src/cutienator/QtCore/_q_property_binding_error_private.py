@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QSharedData
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from . import QPropertyBindingError, QSharedData
 
 
 class QPropertyBindingErrorPrivate(QSharedData):
@@ -34,8 +40,10 @@ class QPropertyBindingErrorPrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QPropertyBindingErrorPrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QPropertyBindingErrorPrivate yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPropertyBindingErrorPrivate that Python can read are attributes, 2 in all:
+  'type', 'description'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +88,13 @@ class QPropertyBindingErrorPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPropertyBindingErrorPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
+  description = Field()
 
   #  Virtual Variables
 
@@ -87,9 +102,63 @@ class QPropertyBindingErrorPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> QPropertyBindingError.Type:
+    """
+    Reads Qt's data member 'QPropertyBindingError::Type
+    QPropertyBindingErrorPrivate::type'.
+    """
+    #  reads the data member QPropertyBindingError::Type
+    #      QPropertyBindingErrorPrivate::type
+    return QPropertyBindingError.Type(self.uglySide.call(
+        'ritual_get_28QPropertyBindingErrorPrivate4type',
+    ))
+
+  @description.GET
+  def _getDescription(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QPropertyBindingErrorPrivate::description'.
+    """
+    #  reads the data member QString
+    #      QPropertyBindingErrorPrivate::description
+    return self.uglySide.call(
+        'ritual_get_28QPropertyBindingErrorPrivate11description',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QPropertyBindingError.Type) -> None:
+    """
+    Writes Qt's data member 'QPropertyBindingError::Type
+    QPropertyBindingErrorPrivate::type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPropertyBindingError.Type):
+      raise TypeException('type', value, QPropertyBindingError.Type)
+    #  writes the data member QPropertyBindingError::Type
+    #      QPropertyBindingErrorPrivate::type
+    self.uglySide.call(
+        'ritual_set_28QPropertyBindingErrorPrivate4type', value.value,
+    )
+
+  @description.SET
+  def _setDescription(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QPropertyBindingErrorPrivate::description'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description', value, str)
+    #  writes the data member QString
+    #      QPropertyBindingErrorPrivate::description
+    self.uglySide.call(
+        'ritual_set_28QPropertyBindingErrorPrivate11description', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,9 +168,60 @@ class QPropertyBindingErrorPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPropertyBindingErrorPrivate:
+    """
+    Gives a new QPropertyBindingErrorPrivate made by Qt's copy constructor: a
+    C++ QPropertyBindingErrorPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QPropertyBindingErrorPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyBindingErrorPrivate:
+    """As '__copy__': C++ copies a QPropertyBindingErrorPrivate whole."""
+    return QPropertyBindingErrorPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyBindingErrorPrivate::QPropertyBindingErrorPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingerrorprivate.html
+    """
+    #  QPropertyBindingErrorPrivate::QPropertyBindingErrorPrivate()
+    self._noteCreation(QPropertyBindingErrorPrivate, lambda: Rituals.call(
+        'ritual_ZN28QPropertyBindingErrorPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPropertyBindingErrorPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyBindingErrorPrivate::QPropertyBindingErrorPrivate(const
+    QPropertyBindingErrorPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertybindingerrorprivate.html
+
+    Parameters
+    ----------
+
+    other : QPropertyBindingErrorPrivate
+      Passed on as a value: Qt reads the C++ QPropertyBindingErrorPrivate,
+      which stays Python's own.
+    """
+    #  QPropertyBindingErrorPrivate::QPropertyBindingErrorPrivate(const
+    #      QPropertyBindingErrorPrivate &other)
+    self._noteCreation(QPropertyBindingErrorPrivate, lambda: Rituals.call(
+        'ritual_ZN28QPropertyBindingErrorPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

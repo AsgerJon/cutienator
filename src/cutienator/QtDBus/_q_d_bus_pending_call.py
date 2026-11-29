@@ -256,6 +256,18 @@ class QDBusPendingCall(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusPendingCall:
+    """
+    Gives a new QDBusPendingCall made by Qt's copy constructor: a C++
+    QDBusPendingCall of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusPendingCall(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusPendingCall:
+    """As '__copy__': C++ copies a QDBusPendingCall whole."""
+    return QDBusPendingCall(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate19QAudioDeviceDerivedC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

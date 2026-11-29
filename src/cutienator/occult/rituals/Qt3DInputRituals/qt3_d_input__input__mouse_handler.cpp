@@ -195,3 +195,41 @@ void ritual_own_ZN9Qt3DInput5Input12MouseHandler16syncFromFrontEndEPKN8Qt3DCore5
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::MouseHandler::m_mouseDevice
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input12MouseHandler13m_mouseDevice(
+    Qt3DInput::Input::MouseHandler *self) {
+  return &self->m_mouseDevice;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::MouseHandler::m_mouseDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12MouseHandler13m_mouseDevice(
+    Qt3DInput::Input::MouseHandler *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_mouseDevice = *value;
+}
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::MouseHandler::m_inputHandler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input12MouseHandler14m_inputHandler(
+    Qt3DInput::Input::MouseHandler *self) {
+  return self->m_inputHandler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::MouseHandler::m_inputHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input12MouseHandler14m_inputHandler(
+    Qt3DInput::Input::MouseHandler *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_inputHandler = value;
+}

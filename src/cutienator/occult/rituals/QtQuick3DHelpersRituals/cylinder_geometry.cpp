@@ -524,3 +524,122 @@ void ritual_drop_CylinderGeometry__CylinderGeometry_GeometryData(
     CylinderGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float CylinderGeometry::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_16CylinderGeometry8m_radius(CylinderGeometry *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float CylinderGeometry::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry8m_radius(
+    CylinderGeometry *self,
+    float value) {
+  self->m_radius = value;
+}
+
+//  reads the data member float CylinderGeometry::m_length
+extern "C" Q_DECL_EXPORT
+float ritual_get_16CylinderGeometry8m_length(CylinderGeometry *self) {
+  return self->m_length;
+}
+
+//  writes the data member float CylinderGeometry::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry8m_length(
+    CylinderGeometry *self,
+    float value) {
+  self->m_length = value;
+}
+
+//  reads the data member int CylinderGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CylinderGeometry7m_rings(CylinderGeometry *self) {
+  return self->m_rings;
+}
+
+//  writes the data member int CylinderGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry7m_rings(
+    CylinderGeometry *self,
+    int value) {
+  self->m_rings = value;
+}
+
+//  reads the data member int CylinderGeometry::m_segments
+extern "C" Q_DECL_EXPORT
+int ritual_get_16CylinderGeometry10m_segments(CylinderGeometry *self) {
+  return self->m_segments;
+}
+
+//  writes the data member int CylinderGeometry::m_segments
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry10m_segments(
+    CylinderGeometry *self,
+    int value) {
+  self->m_segments = value;
+}
+
+//  reads the data member bool CylinderGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CylinderGeometry14m_asynchronous(CylinderGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool CylinderGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry14m_asynchronous(
+    CylinderGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status CylinderGeometry::m_status
+extern "C" Q_DECL_EXPORT
+CylinderGeometry::Status ritual_get_16CylinderGeometry8m_status(
+    CylinderGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status CylinderGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry8m_status(
+    CylinderGeometry *self,
+    CylinderGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool CylinderGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CylinderGeometry25m_geometryUpdateRequested(
+    CylinderGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool CylinderGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry25m_geometryUpdateRequested(
+    CylinderGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool CylinderGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16CylinderGeometry20m_pendingAsyncUpdate(
+    CylinderGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool CylinderGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16CylinderGeometry20m_pendingAsyncUpdate(
+    CylinderGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

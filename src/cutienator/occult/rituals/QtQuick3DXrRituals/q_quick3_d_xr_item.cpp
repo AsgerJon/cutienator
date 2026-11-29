@@ -762,3 +762,44 @@ bool ritual_take_QQuick3DXrItem(
     void *call) {
   return static_cast<CuteQQuick3DXrItem *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuick3DXrItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DXrItem *> *ritual_list_make_QQuick3DXrItem_ptr() {
+  return new QList<QQuick3DXrItem *>();
+}
+
+//  void QList<QQuick3DXrItem *>::append(const QQuick3DXrItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DXrItem_ptr(
+    QList<QQuick3DXrItem *> *self,
+    QQuick3DXrItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DXrItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DXrItem_ptr(
+    const QList<QQuick3DXrItem *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DXrItem * &QList<QQuick3DXrItem *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DXrItem *ritual_list_at_QQuick3DXrItem_ptr(
+    const QList<QQuick3DXrItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DXrItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DXrItem_ptr(QList<QQuick3DXrItem *> *self) {
+  delete self;
+}

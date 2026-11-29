@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ListView(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class ListView(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGSceneDesc::ListView yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGSceneDesc::ListView yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGSceneDesc::ListView that Python can read are attributes, 2 in all:
+  'mt', 'count'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -38,6 +46,8 @@ class ListView(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSSGSceneDesc::ListView::~ListView()': the destructor: Python
     removes its C++ QSSGSceneDesc::ListView by it, and has no other use for
     it.
+  - Qt's 'reads the data member void * QSSGSceneDesc::ListView::data': gives
+    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -75,6 +85,13 @@ class ListView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::ListView, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mt = Field()
+  count = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,55 @@ class ListView(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mt.GET
+  def _getMt(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QSSGSceneDesc::ListView::mt' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGSceneDesc::ListView. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QMetaType QSSGSceneDesc::ListView::mt
+    address = self.uglySide.call('ritual_get_13QSSGSceneDesc8ListView2mt')
+    from ..QtCore import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSSGSceneDesc::ListView::count'.
+    """
+    #  reads the data member qsizetype QSSGSceneDesc::ListView::count
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc8ListView5count')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mt.SET
+  def _setMt(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QSSGSceneDesc::ListView::mt'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('mt', value, QMetaType)
+    #  writes the data member QMetaType QSSGSceneDesc::ListView::mt
+    self.uglySide.call(
+        'ritual_set_13QSSGSceneDesc8ListView2mt', self._valueOf(value),
+    )
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSSGSceneDesc::ListView::count'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member qsizetype QSSGSceneDesc::ListView::count
+    self.uglySide.call('ritual_set_13QSSGSceneDesc8ListView5count', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +157,57 @@ class ListView(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ListView:
+    """
+    Gives a new QSSGSceneDesc::ListView made by Qt's copy constructor: a C++
+    QSSGSceneDesc::ListView of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ListView(self)
+
+  def __deepcopy__(self, memo: dict) -> ListView:
+    """As '__copy__': C++ copies a QSSGSceneDesc::ListView whole."""
+    return ListView(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::ListView::ListView()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-listview.html#ListView
+    """
+    #  QSSGSceneDesc::ListView::ListView()
+    self._noteCreation(ListView, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8ListViewC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ListView) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::ListView::ListView(const
+    QSSGSceneDesc::ListView &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-listview.html#ListView
+
+    Parameters
+    ----------
+
+    other : ListView
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::ListView, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::ListView::ListView(const QSSGSceneDesc::ListView
+    #      &other)
+    self._noteCreation(ListView, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8ListViewC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

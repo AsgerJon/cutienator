@@ -346,3 +346,133 @@ void ritual_drop_QQmlJSAotCompiler__std_optional_QList_QQmlJS_DiagnosticMessage(
     std::optional<QList<QQmlJS::DiagnosticMessage>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Flags QQmlJSAotCompiler::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlJSAotCompiler7m_flags(QQmlJSAotCompiler *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QQmlJSAotCompiler::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler7m_flags(
+    QQmlJSAotCompiler *self,
+    int value) {
+  self->m_flags = QFlags<QQmlJSAotCompiler::Flag>::fromInt(value);
+}
+
+//  reads the data member const QString QQmlJSAotCompiler::m_resourcePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQmlJSAotCompiler14m_resourcePath(
+    QQmlJSAotCompiler *self) {
+  return new QString(self->m_resourcePath);
+}
+
+//  reads the data member const QStringList QQmlJSAotCompiler::m_qmldirFiles
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QQmlJSAotCompiler13m_qmldirFiles(
+    QQmlJSAotCompiler *self) {
+  return new QList<QString>(self->m_qmldirFiles);
+}
+
+//  reads the data member const QmlIR::Document *
+//      QQmlJSAotCompiler::m_document
+extern "C" Q_DECL_EXPORT
+const QmlIR::Document *ritual_get_17QQmlJSAotCompiler10m_document(
+    QQmlJSAotCompiler *self) {
+  return self->m_document;
+}
+
+//  writes the data member const QmlIR::Document *
+//      QQmlJSAotCompiler::m_document
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler10m_document(
+    QQmlJSAotCompiler *self,
+    const QmlIR::Document *value) {
+  self->m_document = value;
+}
+
+//  reads the data member const QmlIR::Object *
+//      QQmlJSAotCompiler::m_currentObject
+extern "C" Q_DECL_EXPORT
+const QmlIR::Object *ritual_get_17QQmlJSAotCompiler15m_currentObject(
+    QQmlJSAotCompiler *self) {
+  return self->m_currentObject;
+}
+
+//  writes the data member const QmlIR::Object *
+//      QQmlJSAotCompiler::m_currentObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler15m_currentObject(
+    QQmlJSAotCompiler *self,
+    const QmlIR::Object *value) {
+  self->m_currentObject = value;
+}
+
+//  reads the data member const QmlIR::Object *
+//      QQmlJSAotCompiler::m_currentScope
+extern "C" Q_DECL_EXPORT
+const QmlIR::Object *ritual_get_17QQmlJSAotCompiler14m_currentScope(
+    QQmlJSAotCompiler *self) {
+  return self->m_currentScope;
+}
+
+//  writes the data member const QmlIR::Object *
+//      QQmlJSAotCompiler::m_currentScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler14m_currentScope(
+    QQmlJSAotCompiler *self,
+    const QmlIR::Object *value) {
+  self->m_currentScope = value;
+}
+
+//  reads the data member const QV4::Compiler::JSUnitGenerator *
+//      QQmlJSAotCompiler::m_unitGenerator
+extern "C" Q_DECL_EXPORT
+const QV4::Compiler::JSUnitGenerator *ritual_get_17QQmlJSAotCompiler15m_unitGenerator(
+    QQmlJSAotCompiler *self) {
+  return self->m_unitGenerator;
+}
+
+//  writes the data member const QV4::Compiler::JSUnitGenerator *
+//      QQmlJSAotCompiler::m_unitGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler15m_unitGenerator(
+    QQmlJSAotCompiler *self,
+    const QV4::Compiler::JSUnitGenerator *value) {
+  self->m_unitGenerator = value;
+}
+
+//  reads the data member QQmlJSImporter * QQmlJSAotCompiler::m_importer
+extern "C" Q_DECL_EXPORT
+QQmlJSImporter *ritual_get_17QQmlJSAotCompiler10m_importer(
+    QQmlJSAotCompiler *self) {
+  return self->m_importer;
+}
+
+//  writes the data member QQmlJSImporter * QQmlJSAotCompiler::m_importer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler10m_importer(
+    QQmlJSAotCompiler *self,
+    QQmlJSImporter *value) {
+  self->m_importer = value;
+}
+
+//  reads the data member QQmlJSLogger * QQmlJSAotCompiler::m_logger
+extern "C" Q_DECL_EXPORT
+QQmlJSLogger *ritual_get_17QQmlJSAotCompiler8m_logger(
+    QQmlJSAotCompiler *self) {
+  return self->m_logger;
+}
+
+//  writes the data member QQmlJSLogger * QQmlJSAotCompiler::m_logger
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlJSAotCompiler8m_logger(
+    QQmlJSAotCompiler *self,
+    QQmlJSLogger *value) {
+  self->m_logger = value;
+}

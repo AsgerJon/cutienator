@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +49,10 @@ class Object(CuteMixin, metaclass=MetaCute):
   'enumCount', 'signalCount', 'functionCount', 'inlineComponentCount',
   'bindingsBegin', 'bindingsEnd', 'bindingCount', 'propertiesBegin',
   'propertiesEnd', 'aliasesBegin', 'aliasesEnd',
-  'namedObjectsInComponentCount'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'namedObjectsInComponentCount'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::CompiledData::Object that Python
+  can read are attributes, 2 in all: 'location', 'locationOfIdProperty'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -210,12 +215,48 @@ class Object(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::Object, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  location = Field()
+  locationOfIdProperty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Object::location' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::CompiledData::Object. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location QV4::CompiledData::Object::location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData6Object8location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @locationOfIdProperty.GET
+  def _getLocationOfIdProperty(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Object::locationOfIdProperty' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::CompiledData::Object. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location
+    #      QV4::CompiledData::Object::locationOfIdProperty
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData6Object20locationOfIdProperty',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
 
   def flags(self) -> Flags:
     """
@@ -738,6 +779,41 @@ class Object(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Object::location'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member Location QV4::CompiledData::Object::location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData6Object8location',
+        self._valueOf(value),
+    )
+
+  @locationOfIdProperty.SET
+  def _setLocationOfIdProperty(
+      self,
+      value: QV4.CompiledData.Location,
+  ) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Object::locationOfIdProperty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException(
+          'locationOfIdProperty', value, QV4.CompiledData.Location)
+    #  writes the data member Location
+    #      QV4::CompiledData::Object::locationOfIdProperty
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData6Object20locationOfIdProperty',
+        self._valueOf(value),
+    )
+
   @overload(Flag)
   def setFlag(self, flag: Flag) -> None:
     """
@@ -827,9 +903,57 @@ class Object(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Object:
+    """
+    Gives a new QV4::CompiledData::Object made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Object of its own, which Python owns, holding what
+    this one holds.
+    """
+    return Object(self)
+
+  def __deepcopy__(self, memo: dict) -> Object:
+    """As '__copy__': C++ copies a QV4::CompiledData::Object whole."""
+    return Object(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Object::Object()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-object.html#Object
+    """
+    #  QV4::CompiledData::Object::Object()
+    self._noteCreation(Object, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData6ObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Object) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Object::Object(const
+    QV4::CompiledData::Object &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-object.html#Object
+
+    Parameters
+    ----------
+
+    other : Object
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Object, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::Object::Object(const QV4::CompiledData::Object
+    #      &other)
+    self._noteCreation(Object, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData6ObjectC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

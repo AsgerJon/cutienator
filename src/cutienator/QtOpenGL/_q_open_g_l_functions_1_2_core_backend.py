@@ -9,6 +9,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
@@ -35,9 +38,8 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
   -----------
 
   Every function of Qt's QOpenGLFunctions_1_2_CoreBackend that has a ritual
-  and that Python can call so far, 1 name in all: 'versionStatus'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 1 name in all: 'versionStatus'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +52,7 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
+  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QOpenGLFunctions_1_2_CoreBackend.
 
@@ -68,8 +70,8 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
     the ritual made for Python, in a new cute
     QOpenGLFunctions_1_2_CoreBackend.
   - Each name of Qt's QOpenGLFunctions_1_2_CoreBackend that has no cute
-    function yet, '__init__', 'init', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, 'init', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   #  The classes Qt writes inside QOpenGLFunctions_1_2_CoreBackend, each a
@@ -89,9 +91,8 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
     What exists
     -----------
 
-    No function of Qt's QOpenGLFunctions_1_2_CoreBackend::Functions yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QOpenGLFunctions_1_2_CoreBackend::Functions yet. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -100,6 +101,28 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
       destructor: Python removes its C++
       QOpenGLFunctions_1_2_CoreBackend::Functions by it, and has no other use
       for it.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      GLint, GLint, GLint, GLsizei, GLsizei)
+      QOpenGLFunctions_1_2_CoreBackend::Functions::CopyTexSubImage3D': gives
+      a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+      GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_CoreBackend::Functions::TexSubImage3D': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+      GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_CoreBackend::Functions::TexImage3D': gives a type
+      Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum, GLuint, GLuint, GLsizei,
+      GLenum, const GLvoid *)
+      QOpenGLFunctions_1_2_CoreBackend::Functions::DrawRangeElements': gives
+      a type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLenum)
+      QOpenGLFunctions_1_2_CoreBackend::Functions::BlendEquation': gives a
+      type Python has no way to take yet.
+    - Qt's 'reads the data member void (*)(GLfloat, GLfloat, GLfloat,
+      GLfloat) QOpenGLFunctions_1_2_CoreBackend::Functions::BlendColor':
+      gives a type Python has no way to take yet.
 
     What to expect
     --------------
@@ -159,9 +182,68 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Functions:
+      """
+      Gives a new QOpenGLFunctions_1_2_CoreBackend::Functions made by Qt's
+      copy constructor: a C++ QOpenGLFunctions_1_2_CoreBackend::Functions of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QOpenGLFunctions_1_2_CoreBackend.Functions(self)
+
+    def __deepcopy__(self, memo: dict) -> Functions:
+      """As '__copy__': C++ copies a QOpenGLFunctions_1_2_CoreBackend::Functions whole."""
+      return QOpenGLFunctions_1_2_CoreBackend.Functions(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLFunctions_1_2_CoreBackend::Functions::Functions()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglfunctions_1_2_corebackend-functions.html
+      """
+      #  QOpenGLFunctions_1_2_CoreBackend::Functions::Functions()
+      self._noteCreation(
+          QOpenGLFunctions_1_2_CoreBackend.Functions, lambda: Rituals.call(
+              'ritual_ZN32QOpenGLFunctions_1_2_CoreBackend9FunctionsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QOpenGLFunctions_1_2_CoreBackend.Functions,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QOpenGLFunctions_1_2_CoreBackend::Functions::Functions(const
+      QOpenGLFunctions_1_2_CoreBackend::Functions &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qopenglfunctions_1_2_corebackend-functions.html
+
+      Parameters
+      ----------
+
+      other : QOpenGLFunctions_1_2_CoreBackend.Functions
+        Passed on as a value: Qt reads the C++
+        QOpenGLFunctions_1_2_CoreBackend::Functions, which stays Python's
+        own.
+      """
+      #  QOpenGLFunctions_1_2_CoreBackend::Functions::Functions(const
+      #      QOpenGLFunctions_1_2_CoreBackend::Functions &other)
+      self._noteCreation(
+          QOpenGLFunctions_1_2_CoreBackend.Functions, lambda: Rituals.call(
+              'ritual_ZN32QOpenGLFunctions_1_2_CoreBackend9FunctionsC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,26 +327,48 @@ class QOpenGLFunctions_1_2_CoreBackend(QOpenGLVersionFunctionsBackend):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLFunctions_1_2_CoreBackend:
+    """
+    Gives a new QOpenGLFunctions_1_2_CoreBackend made by Qt's copy
+    constructor: a C++ QOpenGLFunctions_1_2_CoreBackend of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpenGLFunctions_1_2_CoreBackend(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLFunctions_1_2_CoreBackend:
+    """As '__copy__': C++ copies a QOpenGLFunctions_1_2_CoreBackend whole."""
+    return QOpenGLFunctions_1_2_CoreBackend(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QOpenGLFunctions_1_2_CoreBackend) -> None:
     """
-    Qt's 'QOpenGLFunctions_1_2_CoreBackend::QOpenGLFunctions_1_2_CoreBackend(
-    QOpenGLContext *c)': leans on 'QOpenGLFunctions_1_2_CoreBackend::init()',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    Notes what was given, for Qt's
+    'QOpenGLFunctions_1_2_CoreBackend::QOpenGLFunctions_1_2_CoreBackend(const
+    QOpenGLFunctions_1_2_CoreBackend &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglfunctions_1_2_corebackend.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLFunctions_1_2_CoreBackend
+      Passed on as a value: Qt reads the C++
+      QOpenGLFunctions_1_2_CoreBackend, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QOpenGLFunctions_1_2_CoreBackend.__init__' has no cute function "
-        "yet. Qt's "
-        "'QOpenGLFunctions_1_2_CoreBackend::QOpenGLFunctions_1_2_CoreBackend"
-        "(QOpenGLContext *c)': leans on "
-        "'QOpenGLFunctions_1_2_CoreBackend::init()', which Qt's source does "
-        "not mark for use from outside Qt and has no code for that could be "
-        "taken.")
+    #  QOpenGLFunctions_1_2_CoreBackend::
+    #      QOpenGLFunctions_1_2_CoreBackend(const
+    #      QOpenGLFunctions_1_2_CoreBackend &other)
+    self._noteCreation(
+        QOpenGLFunctions_1_2_CoreBackend, lambda: Rituals.call(
+            'ritual_ZN32QOpenGLFunctions_1_2_CoreBackendC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

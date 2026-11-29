@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18CppQHXYModelMapperD1Ev(CppQHXYModelMapper *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQHXYModelMapper::CppQHXYModelMapper()
+extern "C" Q_DECL_EXPORT
+CppQHXYModelMapper *ritual_ZN18CppQHXYModelMapperC1Ev() {
+  return new CppQHXYModelMapper();
+}
+
+//  CppQHXYModelMapper::CppQHXYModelMapper(const CppQHXYModelMapper &other)
+extern "C" Q_DECL_EXPORT
+CppQHXYModelMapper *ritual_ZN18CppQHXYModelMapperC1ERKS_(
+    const CppQHXYModelMapper *other) {
+  return new CppQHXYModelMapper(*other);
+}

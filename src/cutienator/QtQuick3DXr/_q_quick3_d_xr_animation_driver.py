@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QAnimationDriver
@@ -34,7 +36,9 @@ class QQuick3DXrAnimationDriver(QAnimationDriver):
 
   Every function of Qt's QQuick3DXrAnimationDriver that has a ritual and that
   Python can call so far, 4 names in all: 'advance', 'elapsed', 'setStep',
-  'start'. It can be made from Python, in 1 way; see '__init__'.
+  'start'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuick3DXrAnimationDriver that Python can read are
+  attributes, 2 in all: 'm_step', 'm_elapsed'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -69,12 +73,39 @@ class QQuick3DXrAnimationDriver(QAnimationDriver):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrAnimationDriver, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_step = Field()
+  m_elapsed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_step.GET
+  def _getM_step(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DXrAnimationDriver::m_step'.
+    """
+    #  reads the data member int QQuick3DXrAnimationDriver::m_step
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DXrAnimationDriver6m_step',
+    )
+
+  @m_elapsed.GET
+  def _getM_elapsed(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuick3DXrAnimationDriver::m_elapsed'.
+    """
+    #  reads the data member qint64 QQuick3DXrAnimationDriver::m_elapsed
+    return self.uglySide.call(
+        'ritual_get_25QQuick3DXrAnimationDriver9m_elapsed',
+    )
 
   def elapsed(self) -> int:
     """
@@ -92,6 +123,32 @@ class QQuick3DXrAnimationDriver(QAnimationDriver):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_step.SET
+  def _setM_step(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DXrAnimationDriver::m_step'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_step', value, int)
+    #  writes the data member int QQuick3DXrAnimationDriver::m_step
+    self.uglySide.call(
+        'ritual_set_25QQuick3DXrAnimationDriver6m_step', value,
+    )
+
+  @m_elapsed.SET
+  def _setM_elapsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuick3DXrAnimationDriver::m_elapsed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_elapsed', value, int)
+    #  writes the data member qint64 QQuick3DXrAnimationDriver::m_elapsed
+    self.uglySide.call(
+        'ritual_set_25QQuick3DXrAnimationDriver9m_elapsed', value,
+    )
 
   @overload(int)
   def setStep(self, stepSize: int) -> None:

@@ -22,3 +22,21 @@ void ritual_ZN15QPainterPrivate22QPaintEngineDestructorD1Ev(
     QPainterPrivate::QPaintEngineDestructor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPainterPrivate::QPaintEngineDestructor::QPaintEngineDestructor()
+extern "C" Q_DECL_EXPORT
+QPainterPrivate::QPaintEngineDestructor *ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1Ev() {
+  return new QPainterPrivate::QPaintEngineDestructor();
+}
+
+//  QPainterPrivate::QPaintEngineDestructor::QPaintEngineDestructor(const
+//      QPainterPrivate::QPaintEngineDestructor &other)
+extern "C" Q_DECL_EXPORT
+QPainterPrivate::QPaintEngineDestructor *ritual_ZN15QPainterPrivate22QPaintEngineDestructorC1ERKS0_(
+    const QPainterPrivate::QPaintEngineDestructor *other) {
+  return new QPainterPrivate::QPaintEngineDestructor(*other);
+}

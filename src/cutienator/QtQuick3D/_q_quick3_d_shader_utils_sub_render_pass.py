@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQuick3DShaderUtilsSubRenderPass(QQuick3DShaderUtilsRenderCommand):
   and that Python can call so far, 9 names in all: 'metaObject', 'tr',
   'renderPass', 'setRenderPass', 'cloneCommand', 'renderPassChanged',
   'updateSpatialNode', 'itemChange', 'updateSceneManager'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DShaderUtilsSubRenderPass that Python can read are attributes, 2 in
+  all: 'm_renderPass', 'm_hasWarnedAboutInvalidId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +163,46 @@ class QQuick3DShaderUtilsSubRenderPass(QQuick3DShaderUtilsRenderCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsSubRenderPass, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderPass = Field()
+  m_hasWarnedAboutInvalidId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderPass.GET
+  def _getM_renderPass(self) -> Optional[QQuick3DRenderPass]:
+    """
+    Reads Qt's data member 'QQuick3DRenderPass *
+    QQuick3DShaderUtilsSubRenderPass::m_renderPass'.
+    """
+    #  reads the data member QQuick3DRenderPass *
+    #      QQuick3DShaderUtilsSubRenderPass::m_renderPass
+    address = self.uglySide.call(
+        'ritual_get_32QQuick3DShaderUtilsSubRenderPass12m_renderPass',
+    )
+    from . import QQuick3DRenderPass
+    return QQuick3DRenderPass._cuteAt(address)
+
+  @m_hasWarnedAboutInvalidId.GET
+  def _getM_hasWarnedAboutInvalidId(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DShaderUtilsSubRenderPass::m_hasWarnedAboutInvalidId'.
+    """
+    #  reads the data member bool
+    #      QQuick3DShaderUtilsSubRenderPass::m_hasWarnedAboutInvalidId
+    return self.uglySide.call(
+        'ritual_get_32QQuick3DShaderUtilsSubRenderPass25m_hasWarnedAboutInv'
+        'alidId',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +253,41 @@ class QQuick3DShaderUtilsSubRenderPass(QQuick3DShaderUtilsRenderCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderPass.SET
+  def _setM_renderPass(self, value: QQuick3DRenderPass) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPass *
+    QQuick3DShaderUtilsSubRenderPass::m_renderPass'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DRenderPass
+    if not isinstance(value, (QQuick3DRenderPass, NoneType)):
+      raise TypeException(
+          'm_renderPass', value, QQuick3DRenderPass, NoneType)
+    #  writes the data member QQuick3DRenderPass *
+    #      QQuick3DShaderUtilsSubRenderPass::m_renderPass
+    self.uglySide.call(
+        'ritual_set_32QQuick3DShaderUtilsSubRenderPass12m_renderPass',
+        self._addressOf(value),
+    )
+
+  @m_hasWarnedAboutInvalidId.SET
+  def _setM_hasWarnedAboutInvalidId(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DShaderUtilsSubRenderPass::m_hasWarnedAboutInvalidId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasWarnedAboutInvalidId', value, bool)
+    #  writes the data member bool
+    #      QQuick3DShaderUtilsSubRenderPass::m_hasWarnedAboutInvalidId
+    self.uglySide.call(
+        'ritual_set_32QQuick3DShaderUtilsSubRenderPass25m_hasWarnedAboutInv'
+        'alidId',
+        value,
+    )
 
   @overload(QQuick3DRenderPass)
   @overload(NoneType)

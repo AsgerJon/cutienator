@@ -15,15 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList, QStringList
 from ..QtWidgets import QGraphicsItem
 from . import VerticalAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QSizeF
   from . import QBarCategoryAxis
@@ -51,9 +53,12 @@ class ChartBarCategoryAxisY(VerticalAxis):
   -----------
 
   Every function of Qt's ChartBarCategoryAxisY that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'sizeHint',
-  'updateGeometry', 'handleCategoriesChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  Python can call so far, 7 names in all: 'metaObject', 'tr', 'sizeHint',
+  'calculateLayout', 'updateGeometry', 'createCategoryLabels',
+  'handleCategoriesChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's ChartBarCategoryAxisY that Python can
+  read are attributes, 1 in all: 'm_categoriesAxis'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,11 +69,6 @@ class ChartBarCategoryAxisY(VerticalAxis):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'ChartBarCategoryAxisY::~ChartBarCategoryAxisY()': the destructor:
     Python never removes a C++ ChartBarCategoryAxisY.
-  - Qt's 'QList<qreal> ChartBarCategoryAxisY::calculateLayout() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QStringList ChartBarCategoryAxisY::createCategoryLabels(const
-    QList<qreal> &layout) const': names 'QList<qreal>', which has no cute
-    class yet.
 
   What has no ritual
   ------------------
@@ -89,9 +89,6 @@ class ChartBarCategoryAxisY(VerticalAxis):
   - Qt tells when it has removed the C++ ChartBarCategoryAxisY. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's ChartBarCategoryAxisY that has no cute function yet,
-    'createCategoryLabels', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,12 +162,32 @@ class ChartBarCategoryAxisY(VerticalAxis):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartBarCategoryAxisY, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_categoriesAxis = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categoriesAxis.GET
+  def _getM_categoriesAxis(self) -> Optional[QBarCategoryAxis]:
+    """
+    Reads Qt's data member 'QBarCategoryAxis *
+    ChartBarCategoryAxisY::m_categoriesAxis'.
+    """
+    #  reads the data member QBarCategoryAxis *
+    #      ChartBarCategoryAxisY::m_categoriesAxis
+    address = self.uglySide.call(
+        'ritual_get_21ChartBarCategoryAxisY16m_categoriesAxis',
+    )
+    from . import QBarCategoryAxis
+    return QBarCategoryAxis._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -233,9 +250,78 @@ class ChartBarCategoryAxisY(VerticalAxis):
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
+  def calculateLayout(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> ChartBarCategoryAxisY::calculateLayout() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartbarcategoryaxisy.html#calculateLayout
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> ChartBarCategoryAxisY::calculateLayout() const
+    address = self.uglySide.call(
+        'ritual_ZNK21ChartBarCategoryAxisY15calculateLayoutEv',
+    )
+    return QList[float]._cuteOwning(address)
+
+  @overload(QList[float])
+  def createCategoryLabels(self, layout: QList[float]) -> QStringList:
+    """
+    Calls Qt's 'QStringList ChartBarCategoryAxisY::createCategoryLabels(const
+    QList<qreal> &layout) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/chartbarcategoryaxisy.html#createCategoryLabels
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QStringList
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QStringList ChartBarCategoryAxisY::createCategoryLabels(const
+    #      QList<qreal> &layout) const
+    address = self.uglySide.call(
+        'ritual_ZNK21ChartBarCategoryAxisY20createCategoryLabelsERK5QListId'
+        'E',
+        self._valueOf(layout),
+    )
+    return QStringList._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categoriesAxis.SET
+  def _setM_categoriesAxis(self, value: QBarCategoryAxis) -> None:
+    """
+    Writes Qt's data member 'QBarCategoryAxis *
+    ChartBarCategoryAxisY::m_categoriesAxis'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBarCategoryAxis
+    if not isinstance(value, (QBarCategoryAxis, NoneType)):
+      raise TypeException(
+          'm_categoriesAxis', value, QBarCategoryAxis, NoneType)
+    #  writes the data member QBarCategoryAxis *
+    #      ChartBarCategoryAxisY::m_categoriesAxis
+    self.uglySide.call(
+        'ritual_set_21ChartBarCategoryAxisY16m_categoriesAxis',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,18 +416,4 @@ class ChartBarCategoryAxisY(VerticalAxis):
     #  void ChartBarCategoryAxisY::handleCategoriesChanged()
     self.uglySide.call(
         'ritual_ZN21ChartBarCategoryAxisY23handleCategoriesChangedEv',
-    )
-
-  @staticmethod
-  def createCategoryLabels(*__, **_) -> Never:
-    """
-    Qt's 'QStringList ChartBarCategoryAxisY::createCategoryLabels(const
-    QList<qreal> &layout) const': names 'QList<qreal>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'ChartBarCategoryAxisY.createCategoryLabels' has no cute function "
-        "yet. Qt's 'QStringList "
-        "ChartBarCategoryAxisY::createCategoryLabels(const QList<qreal> "
-        "&layout) const': names 'QList<qreal>', which has no cute class yet."
     )

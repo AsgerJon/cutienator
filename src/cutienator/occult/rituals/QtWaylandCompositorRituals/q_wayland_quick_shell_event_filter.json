@@ -38,6 +38,18 @@
     ],
     "ritual_own_ZN29QWaylandQuickShellEventFilter11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_29QWaylandQuickShellEventFilter20eventFilterInstalled": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWaylandQuickShellEventFilter20eventFilterInstalled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QWaylandQuickShellEventFilter14waitForRelease": [
+      "bool", "address"
+    ],
+    "ritual_set_29QWaylandQuickShellEventFilter14waitForRelease": [
+      "nothing", "address", "bool"
     ]
   }
 }

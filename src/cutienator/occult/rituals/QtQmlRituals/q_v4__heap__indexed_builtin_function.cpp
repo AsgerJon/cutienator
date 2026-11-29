@@ -17,3 +17,22 @@ void ritual_ZN3QV44Heap22IndexedBuiltinFunction4initEPNS_15ExecutionEngineExPFyP
     void *call) {
   self->init(engine, index, reinterpret_cast<QV4::VTable::Call>(call));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qsizetype QV4::Heap::IndexedBuiltinFunction::index
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_3QV44Heap22IndexedBuiltinFunction5index(
+    QV4::Heap::IndexedBuiltinFunction *self) {
+  return self->index;
+}
+
+//  writes the data member qsizetype QV4::Heap::IndexedBuiltinFunction::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap22IndexedBuiltinFunction5index(
+    QV4::Heap::IndexedBuiltinFunction *self,
+    qsizetype value) {
+  self->index = value;
+}

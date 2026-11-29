@@ -36,7 +36,7 @@ class QMargins(CuteMixin, metaclass=MetaCute):
   'setLeft', 'setTop', 'setRight', 'setBottom', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', 'toMarginsF', '__add__', '__sub__', '__radd__',
   '__mul__', '__rmul__', '__truediv__', '__or__', '__eq__', '__ne__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -225,6 +225,17 @@ class QMargins(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMargins:
+    """
+    Gives a new QMargins made by Qt's copy constructor: a C++ QMargins of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QMargins(self)
+
+  def __deepcopy__(self, memo: dict) -> QMargins:
+    """As '__copy__': C++ copies a QMargins whole."""
+    return QMargins(self)
 
   @overload(THIS)
   def __iadd__(self, margins: QMargins) -> QMargins:
@@ -887,6 +898,26 @@ class QMargins(CuteMixin, metaclass=MetaCute):
     #  QMargins::QMargins(int left, int top, int right, int bottom)
     self._noteCreation(QMargins, lambda: Rituals.call(
         'ritual_ZN8QMarginsC1Eiiii', left, top, right, bottom,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMargins) -> None:
+    """
+    Notes what was given, for Qt's 'QMargins::QMargins(const QMargins
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmargins.html#QMargins
+
+    Parameters
+    ----------
+
+    other : QMargins
+      Passed on as a value: Qt reads the C++ QMargins, which stays Python's
+      own.
+    """
+    #  QMargins::QMargins(const QMargins &other)
+    self._noteCreation(QMargins, lambda: Rituals.call(
+        'ritual_ZN8QMarginsC1ERKS_', self._valueOf(other, 'QMargins'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

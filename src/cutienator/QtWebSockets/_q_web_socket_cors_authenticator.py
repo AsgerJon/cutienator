@@ -164,6 +164,18 @@ class QWebSocketCorsAuthenticator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebSocketCorsAuthenticator:
+    """
+    Gives a new QWebSocketCorsAuthenticator made by Qt's copy constructor: a
+    C++ QWebSocketCorsAuthenticator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebSocketCorsAuthenticator(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebSocketCorsAuthenticator:
+    """As '__copy__': C++ copies a QWebSocketCorsAuthenticator whole."""
+    return QWebSocketCorsAuthenticator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

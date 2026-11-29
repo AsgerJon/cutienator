@@ -32,6 +32,24 @@
     ],
     "ritual_ZN30QTreeWidgetItemIteratorPrivate8previousEPK15QTreeWidgetItem": [
       "address", "address", "address"
+    ],
+    "ritual_get_30QTreeWidgetItemIteratorPrivate14m_currentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_30QTreeWidgetItemIteratorPrivate14m_currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QTreeWidgetItemIteratorPrivate7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_30QTreeWidgetItemIteratorPrivate7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QTreeWidgetItemIteratorPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_30QTreeWidgetItemIteratorPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -31,3 +31,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV412CompiledData5BlockD1Ev(QV4::CompiledData::Block *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Block::Block()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Block *ritual_ZN3QV412CompiledData5BlockC1Ev() {
+  return new QV4::CompiledData::Block();
+}
+
+//  QV4::CompiledData::Block::Block(const QV4::CompiledData::Block &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Block *ritual_ZN3QV412CompiledData5BlockC1ERKS1_(
+    const QV4::CompiledData::Block *other) {
+  return new QV4::CompiledData::Block(*other);
+}

@@ -18,6 +18,7 @@
     ],
     "ritual_take_QPixmapStylePrivate": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN19QPixmapStylePrivateC1Ev": ["address"]
   }
 }

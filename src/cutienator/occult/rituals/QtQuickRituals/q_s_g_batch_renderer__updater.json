@@ -10,6 +10,32 @@
     ],
     "ritual_ZN16QSGBatchRenderer7Updater12updateStatesEP7QSGNode": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer7Updater8renderer": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer7Updater8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer7Updater7m_added": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer7Updater7m_added": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer7Updater17m_transformChange": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer7Updater17m_transformChange": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer7Updater15m_opacityChange": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer7Updater15m_opacityChange": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer7Updater16m_identityMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer7Updater16m_identityMatrix": [
+      "nothing", "address", "address"
     ]
   }
 }

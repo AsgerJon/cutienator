@@ -132,3 +132,32 @@ bool ritual_own_ZN5QTest25QTouchEventWidgetSequence6commitEb(
     bool processEvents) {
   return self->QTest::QTouchEventWidgetSequence::commit(processEvents);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(const
+//      QTest::QTouchEventWidgetSequence &other)
+extern "C" Q_DECL_EXPORT
+QTest::QTouchEventWidgetSequence *ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_(
+    const QTest::QTouchEventWidgetSequence *other) {
+  return new CuteQTest_QTouchEventWidgetSequence(*other);
+}
+
+//  reads the data member QWidget *
+//      QTest::QTouchEventWidgetSequence::targetWidget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_5QTest25QTouchEventWidgetSequence12targetWidget(
+    QTest::QTouchEventWidgetSequence *self) {
+  return self->targetWidget;
+}
+
+//  writes the data member QWidget *
+//      QTest::QTouchEventWidgetSequence::targetWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTest25QTouchEventWidgetSequence12targetWidget(
+    QTest::QTouchEventWidgetSequence *self,
+    QWidget *value) {
+  self->targetWidget = value;
+}

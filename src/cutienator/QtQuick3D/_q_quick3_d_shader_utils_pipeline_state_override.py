@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -81,7 +83,9 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
   'scissorChanged', 'targetBlend0Changed', 'targetBlend1Changed',
   'targetBlend2Changed', 'targetBlend3Changed', 'targetBlend4Changed',
   'targetBlend5Changed', 'targetBlend6Changed', 'targetBlend7Changed',
-  'cloneCommand'. It can be made from Python, in 1 way; see '__init__'.
+  'cloneCommand'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuick3DShaderUtilsPipelineStateOverride that Python
+  can read are attributes, 1 in all: 'command'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -225,12 +229,36 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsPipelineStateOverride, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  command = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.GET
+  def _getCommand(self) -> QSSGPipelineStateOverrideCommand:
+    """
+    Reads Qt's data member 'QSSGPipelineStateOverrideCommand
+    QQuick3DShaderUtilsPipelineStateOverride::command' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DShaderUtilsPipelineStateOverride. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGPipelineStateOverrideCommand
+    #      QQuick3DShaderUtilsPipelineStateOverride::command
+    address = self.uglySide.call(
+        'ritual_get_40QQuick3DShaderUtilsPipelineStateOverride7command',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGPipelineStateOverrideCommand
+    return QSSGPipelineStateOverrideCommand._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -665,6 +693,23 @@ class QQuick3DShaderUtilsPipelineStateOverride(QQuick3DShaderUtilsRenderCommand)
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.SET
+  def _setCommand(self, value: QSSGPipelineStateOverrideCommand) -> None:
+    """
+    Writes Qt's data member 'QSSGPipelineStateOverrideCommand
+    QQuick3DShaderUtilsPipelineStateOverride::command'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGPipelineStateOverrideCommand
+    if not isinstance(value, QSSGPipelineStateOverrideCommand):
+      raise TypeException('command', value, QSSGPipelineStateOverrideCommand)
+    #  writes the data member QSSGPipelineStateOverrideCommand
+    #      QQuick3DShaderUtilsPipelineStateOverride::command
+    self.uglySide.call(
+        'ritual_set_40QQuick3DShaderUtilsPipelineStateOverride7command',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setDepthTestEnabled(self, newDepthTestEnabled: bool) -> None:

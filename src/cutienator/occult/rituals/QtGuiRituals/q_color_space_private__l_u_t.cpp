@@ -42,3 +42,24 @@ const std::shared_ptr<QColorTrcLut> *ritual_ZNK18QColorSpacePrivate3LUTixEi(
     int i) {
   return &(self->operator[](i));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QColorSpacePrivate::LUT::generated
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_18QColorSpacePrivate3LUT9generated(
+    QColorSpacePrivate::LUT *self) {
+  return &self->generated;
+}
+
+//  writes the data member QAtomicInt QColorSpacePrivate::LUT::generated
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate3LUT9generated(
+    QColorSpacePrivate::LUT *self,
+    const QAtomicInt *value) {
+  self->generated = *value;
+}

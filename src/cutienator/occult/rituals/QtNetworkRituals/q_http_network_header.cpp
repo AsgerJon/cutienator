@@ -318,3 +318,19 @@ bool ritual_take_QHttpNetworkHeader(
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+
+//  QHttpNetworkHeader::QHttpNetworkHeader()
+extern "C" Q_DECL_EXPORT
+QHttpNetworkHeader *ritual_ZN18QHttpNetworkHeaderC1Ev() {
+  return new CuteQHttpNetworkHeader();
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

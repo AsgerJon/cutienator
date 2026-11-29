@@ -60,3 +60,30 @@ QDBusMetaObject *ritual_ZN15QDBusMetaObjectC1Ev() {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusMetaObject::QDBusMetaObject(const QDBusMetaObject &other)
+extern "C" Q_DECL_EXPORT
+QDBusMetaObject *ritual_ZN15QDBusMetaObjectC1ERKS_(
+    const QDBusMetaObject *other) {
+  return new QDBusMetaObject(*other);
+}
+
+//  reads the data member bool QDBusMetaObject::cached
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDBusMetaObject6cached(QDBusMetaObject *self) {
+  return self->cached;
+}
+
+//  writes the data member bool QDBusMetaObject::cached
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusMetaObject6cached(QDBusMetaObject *self, bool value) {
+  self->cached = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

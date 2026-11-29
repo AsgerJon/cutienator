@@ -15,6 +15,26 @@
     "ritual_ZneRKN13QQmlDirParser6ImportES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13QQmlDirParser6ImportD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlDirParser6ImportD1Ev": ["nothing", "address"],
+    "ritual_ZN13QQmlDirParser6ImportC1ERKS0_": ["address", "address"],
+    "ritual_get_13QQmlDirParser6Import6module": ["text", "address"],
+    "ritual_set_13QQmlDirParser6Import6module": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser6Import7version": ["address", "address"],
+    "ritual_set_13QQmlDirParser6Import7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlDirParser6Import5flags": ["int", "address"],
+    "ritual_set_13QQmlDirParser6Import5flags": ["nothing", "address", "int"],
+    "ritual_list_make_QQmlDirParser__Import": ["address"],
+    "ritual_list_add_QQmlDirParser__Import": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlDirParser__Import": ["long long", "address"],
+    "ritual_list_at_QQmlDirParser__Import": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlDirParser__Import": ["nothing", "address"]
   }
 }

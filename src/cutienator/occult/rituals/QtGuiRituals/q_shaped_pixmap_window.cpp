@@ -959,3 +959,58 @@ void ritual_own_ZN19QShapedPixmapWindow10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  reads the data member QPixmap QShapedPixmapWindow::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_19QShapedPixmapWindow8m_pixmap(
+    QShapedPixmapWindow *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QShapedPixmapWindow::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QShapedPixmapWindow8m_pixmap(
+    QShapedPixmapWindow *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}
+
+//  reads the data member QPoint QShapedPixmapWindow::m_hotSpot
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QShapedPixmapWindow9m_hotSpot(
+    QShapedPixmapWindow *self) {
+  return &self->m_hotSpot;
+}
+
+//  writes the data member QPoint QShapedPixmapWindow::m_hotSpot
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QShapedPixmapWindow9m_hotSpot(
+    QShapedPixmapWindow *self,
+    const QPoint *value) {
+  self->m_hotSpot = *value;
+}
+
+//  reads the data member bool QShapedPixmapWindow::m_useCompositing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QShapedPixmapWindow16m_useCompositing(
+    QShapedPixmapWindow *self) {
+  return self->m_useCompositing;
+}
+
+//  writes the data member bool QShapedPixmapWindow::m_useCompositing
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QShapedPixmapWindow16m_useCompositing(
+    QShapedPixmapWindow *self,
+    bool value) {
+  self->m_useCompositing = value;
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

@@ -42,9 +42,11 @@ class QStringEncoder(QStringConverter):
   - Qt's 'QStringEncoder::QStringEncoder(const Interface *i)': names
     'QStringConverter::Interface', which has no cute class yet.
   - Qt's 'char *QStringEncoder::appendToBuffer(char *out, QStringView in)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'FinalizeResult QStringEncoder::finalize(char *out, qsizetype
-    maxlen)': names 'char', which has no cute class yet.
+    maxlen)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'FinalizeResult QStringEncoder::finalize()': gives a type Python has
     no way to take yet.
 
@@ -304,12 +306,14 @@ class QStringEncoder(QStringConverter):
   def appendToBuffer(*__, **_) -> Never:
     """
     Qt's 'char *QStringEncoder::appendToBuffer(char *out, QStringView in)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
     """
     raise NotImplementedError(
         "'QStringEncoder.appendToBuffer' has no cute function yet. Qt's "
         "'char *QStringEncoder::appendToBuffer(char *out, QStringView in)': "
-        "names 'char', which has no cute class yet.")
+        "takes the address of numbers Qt writes, 'char', and Python cannot "
+        "know how many Qt writes there.")
 
   @staticmethod
   def encode(*__, **_) -> Never:
@@ -333,13 +337,15 @@ class QStringEncoder(QStringConverter):
   def finalize(*__, **_) -> Never:
     """
     - Qt's 'FinalizeResult QStringEncoder::finalize(char *out, qsizetype
-      maxlen)': names 'char', which has no cute class yet.
+      maxlen)': takes the address of numbers Qt writes, 'char', and Python
+      cannot know how many Qt writes there.
     - Qt's 'FinalizeResult QStringEncoder::finalize()': gives a type Python
       has no way to take yet.
     """
     raise NotImplementedError(
         "'QStringEncoder.finalize' has no cute function yet. Qt's "
         "'FinalizeResult QStringEncoder::finalize(char *out, qsizetype "
-        "maxlen)': names 'char', which has no cute class yet. Qt's "
-        "'FinalizeResult QStringEncoder::finalize()': gives a type Python "
-        "has no way to take yet.")
+        "maxlen)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there. Qt's 'FinalizeResult "
+        "QStringEncoder::finalize()': gives a type Python has no way to "
+        "take yet.")

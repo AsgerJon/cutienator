@@ -10,6 +10,12 @@
     "ritual_ZNK8Qt3DCore16QSkeletonPrivate6q_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QSkeletonPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_8Qt3DCore16QSkeletonPrivate11m_rootJoint": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore16QSkeletonPrivate11m_rootJoint": [
+      "nothing", "address", "address"
     ]
   }
 }

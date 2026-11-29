@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSamplerDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSamplerDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QRhiShaderResourceBinding4Data23TextureAndOrSamplerDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_25QRhiShaderResourceBinding4Data23TextureAndOrSamplerData5count": [
+      "int", "address"
+    ],
+    "ritual_set_25QRhiShaderResourceBinding4Data23TextureAndOrSamplerData5count": [
+      "nothing", "address", "int"
     ]
   }
 }

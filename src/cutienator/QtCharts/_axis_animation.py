@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class AxisAnimation(ChartAnimation):
   Every function of Qt's AxisAnimation that has a ritual and that Python can
   call so far, 4 names in all: 'setAnimationType', 'setAnimationPoint',
   'interpolated', 'updateCurrentValue'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's AxisAnimation that Python can read
+  are attributes, 3 in all: 'm_axis', 'm_type', 'm_point'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +125,52 @@ class AxisAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AxisAnimation, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_axis = Field()
+  m_type = Field()
+  m_point = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.GET
+  def _getM_axis(self) -> Optional[ChartAxisElement]:
+    """
+    Reads Qt's data member 'ChartAxisElement * AxisAnimation::m_axis'.
+    """
+    #  reads the data member ChartAxisElement * AxisAnimation::m_axis
+    address = self.uglySide.call('ritual_get_13AxisAnimation6m_axis')
+    from . import ChartAxisElement
+    return ChartAxisElement._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> Animation:
+    """
+    Reads Qt's data member 'AxisAnimation::Animation AxisAnimation::m_type'.
+    """
+    #  reads the data member Animation AxisAnimation::m_type
+    return AxisAnimation.Animation(self.uglySide.call(
+        'ritual_get_13AxisAnimation6m_type',
+    ))
+
+  @m_point.GET
+  def _getM_point(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF AxisAnimation::m_point' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this AxisAnimation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF AxisAnimation::m_point
+    address = self.uglySide.call('ritual_get_13AxisAnimation7m_point')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   @overload(QVariant, QVariant, float)
   def interpolated(
@@ -175,6 +219,46 @@ class AxisAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.SET
+  def _setM_axis(self, value: ChartAxisElement) -> None:
+    """
+    Writes Qt's data member 'ChartAxisElement * AxisAnimation::m_axis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartAxisElement
+    if not isinstance(value, (ChartAxisElement, NoneType)):
+      raise TypeException('m_axis', value, ChartAxisElement, NoneType)
+    #  writes the data member ChartAxisElement * AxisAnimation::m_axis
+    self.uglySide.call(
+        'ritual_set_13AxisAnimation6m_axis', self._addressOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: Animation) -> None:
+    """
+    Writes Qt's data member 'AxisAnimation::Animation AxisAnimation::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, AxisAnimation.Animation):
+      raise TypeException('m_type', value, AxisAnimation.Animation)
+    #  writes the data member Animation AxisAnimation::m_type
+    self.uglySide.call('ritual_set_13AxisAnimation6m_type', value.value)
+
+  @m_point.SET
+  def _setM_point(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF AxisAnimation::m_point'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_point', value, QPointF)
+    #  writes the data member QPointF AxisAnimation::m_point
+    self.uglySide.call(
+        'ritual_set_13AxisAnimation7m_point',
+        self._valueOf(value, 'QPointF'),
+    )
 
   @overload(Animation)
   def setAnimationType(self, type: Animation) -> None:

@@ -5,6 +5,26 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN7FrustumD1Ev": ["nothing", "address"]
+    "ritual_ZN7FrustumD1Ev": ["nothing", "address"],
+    "ritual_ZN7FrustumC1Ev": ["address"],
+    "ritual_ZN7FrustumC1ERKS_": ["address", "address"],
+    "ritual_get_7Frustum4apex": ["address", "address"],
+    "ritual_set_7Frustum4apex": ["nothing", "address", "address"],
+    "ritual_get_7Frustum11topLeftNear": ["address", "address"],
+    "ritual_set_7Frustum11topLeftNear": ["nothing", "address", "address"],
+    "ritual_get_7Frustum10topLeftFar": ["address", "address"],
+    "ritual_set_7Frustum10topLeftFar": ["nothing", "address", "address"],
+    "ritual_get_7Frustum12topRightNear": ["address", "address"],
+    "ritual_set_7Frustum12topRightNear": ["nothing", "address", "address"],
+    "ritual_get_7Frustum11topRightFar": ["address", "address"],
+    "ritual_set_7Frustum11topRightFar": ["nothing", "address", "address"],
+    "ritual_get_7Frustum14bottomLeftNear": ["address", "address"],
+    "ritual_set_7Frustum14bottomLeftNear": ["nothing", "address", "address"],
+    "ritual_get_7Frustum13bottomLeftFar": ["address", "address"],
+    "ritual_set_7Frustum13bottomLeftFar": ["nothing", "address", "address"],
+    "ritual_get_7Frustum15bottomRightNear": ["address", "address"],
+    "ritual_set_7Frustum15bottomRightNear": ["nothing", "address", "address"],
+    "ritual_get_7Frustum14bottomRightFar": ["address", "address"],
+    "ritual_set_7Frustum14bottomRightFar": ["nothing", "address", "address"]
   }
 }

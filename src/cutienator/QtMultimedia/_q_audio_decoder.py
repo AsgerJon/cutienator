@@ -65,6 +65,8 @@ class QAudioDecoder(QObject):
     removes a C++ QAudioDecoder.
   - Qt's 'const QAudioDecoderPrivate *QAudioDecoder::d_func() const': takes
     in Python what 'QAudioDecoderPrivate *QAudioDecoder::d_func()' takes.
+  - Qt's 'reads the data member void * QAudioDecoder::unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

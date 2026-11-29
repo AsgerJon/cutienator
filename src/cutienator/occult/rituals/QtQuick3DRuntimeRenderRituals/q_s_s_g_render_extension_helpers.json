@@ -8,6 +8,7 @@
     "ritual_ZN26QSSGRenderExtensionHelpers20registerRenderResultERK13QSSGFrameData15QSSGExtensionIdP11QRhiTexture": [
       "nothing", "address", "unsigned long long", "address"
     ],
-    "ritual_ZN26QSSGRenderExtensionHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN26QSSGRenderExtensionHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN26QSSGRenderExtensionHelpersC1ERKS_": ["address", "address"]
   }
 }

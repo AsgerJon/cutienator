@@ -15,12 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import QQuickText, QSGGlyphNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QPointF
   from ..QtGui import QColor, QGlyphRun
@@ -31,6 +34,10 @@ else:
   QColor = WAIT['QColor']
   QGlyphRun = WAIT['QGlyphRun']
   QPointF = WAIT['QPointF']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSGDefaultGlyphNode(QSGGlyphNode):
@@ -49,6 +56,11 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
   'setStyle', 'setStyleColor', 'baseLine', 'update', 'preprocess',
   'setPreferredAntialiasingMode', 'recycle', 'cleanup'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSGDefaultGlyphNode that Python can read are
+  attributes, 11 in all: 'm_context', 'm_nodesToDelete', 'm_dirtyGeometry',
+  'm_recycled', 'm_preferredAntialiasingMode', 'm_glyphs', 'm_position',
+  'm_color', 'm_style', 'm_styleColor', 'm_baseLine'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +70,10 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
   - Qt's 'void QSGDefaultGlyphNode::setGlyphNodeType(DefaultGlyphNodeType
     type)': names the enum 'QSGDefaultGlyphNode::DefaultGlyphNodeType', whose
     class cannot be named here.
+  - Qt's 'reads the data member DefaultGlyphNodeType
+    QSGDefaultGlyphNode::m_glyphNodeType': gives the enum
+    'QSGDefaultGlyphNode::DefaultGlyphNodeType', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -102,12 +118,170 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultGlyphNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_nodesToDelete = Field()
+  m_dirtyGeometry = Field()
+  m_recycled = Field()
+  m_preferredAntialiasingMode = Field()
+  m_glyphs = Field()
+  m_position = Field()
+  m_color = Field()
+  m_style = Field()
+  m_styleColor = Field()
+  m_baseLine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext *
+    QSGDefaultGlyphNode::m_context'.
+    """
+    #  reads the data member QSGRenderContext *
+    #      QSGDefaultGlyphNode::m_context
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode9m_context',
+    )
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @m_nodesToDelete.GET
+  def _getM_nodesToDelete(self) -> QList[QSGNode]:
+    """
+    Reads Qt's data member 'QList<QSGNode *>
+    QSGDefaultGlyphNode::m_nodesToDelete' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSGDefaultGlyphNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSGNode *>
+    #      QSGDefaultGlyphNode::m_nodesToDelete
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode15m_nodesToDelete',
+    )
+    return QList[QSGNode]._cuteInside(address, self)
+
+  @m_dirtyGeometry.GET
+  def _getM_dirtyGeometry(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGDefaultGlyphNode::m_dirtyGeometry'.
+    """
+    #  reads the data member uint QSGDefaultGlyphNode::m_dirtyGeometry
+    return self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode15m_dirtyGeometry',
+    )
+
+  @m_recycled.GET
+  def _getM_recycled(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGDefaultGlyphNode::m_recycled'.
+    """
+    #  reads the data member uint QSGDefaultGlyphNode::m_recycled
+    return self.uglySide.call('ritual_get_19QSGDefaultGlyphNode10m_recycled')
+
+  @m_preferredAntialiasingMode.GET
+  def _getM_preferredAntialiasingMode(self) -> QSGGlyphNode.AntialiasingMode:
+    """
+    Reads Qt's data member 'QSGGlyphNode::AntialiasingMode
+    QSGDefaultGlyphNode::m_preferredAntialiasingMode'.
+    """
+    #  reads the data member AntialiasingMode
+    #      QSGDefaultGlyphNode::m_preferredAntialiasingMode
+    return QSGGlyphNode.AntialiasingMode(self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode27m_preferredAntialiasingMode',
+    ))
+
+  @m_glyphs.GET
+  def _getM_glyphs(self) -> QGlyphRun:
+    """
+    Reads Qt's data member 'QGlyphRun QSGDefaultGlyphNode::m_glyphs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultGlyphNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGlyphRun QSGDefaultGlyphNode::m_glyphs
+    address = self.uglySide.call('ritual_get_19QSGDefaultGlyphNode8m_glyphs')
+    from ..QtGui import QGlyphRun
+    return QGlyphRun._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSGDefaultGlyphNode::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultGlyphNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QSGDefaultGlyphNode::m_position
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode10m_position',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGDefaultGlyphNode::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSGDefaultGlyphNode::m_color
+    address = self.uglySide.call('ritual_get_19QSGDefaultGlyphNode7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_style.GET
+  def _getM_style(self) -> QQuickText.TextStyle:
+    """
+    Reads Qt's data member 'QQuickText::TextStyle
+    QSGDefaultGlyphNode::m_style'.
+    """
+    #  reads the data member QQuickText::TextStyle
+    #      QSGDefaultGlyphNode::m_style
+    return QQuickText.TextStyle(self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode7m_style',
+    ))
+
+  @m_styleColor.GET
+  def _getM_styleColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGDefaultGlyphNode::m_styleColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultGlyphNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSGDefaultGlyphNode::m_styleColor
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode12m_styleColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_baseLine.GET
+  def _getM_baseLine(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSGDefaultGlyphNode::m_baseLine' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultGlyphNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QSGDefaultGlyphNode::m_baseLine
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultGlyphNode10m_baseLine',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def baseLine(self) -> QPointF:
     """
@@ -132,6 +306,172 @@ class QSGDefaultGlyphNode(QSGGlyphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext *
+    QSGDefaultGlyphNode::m_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('m_context', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext *
+    #      QSGDefaultGlyphNode::m_context
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode9m_context', self._addressOf(value),
+    )
+
+  @m_nodesToDelete.SET
+  def _setM_nodesToDelete(self, value: QList[QSGNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QSGNode *>
+    QSGDefaultGlyphNode::m_nodesToDelete'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGNode](value)
+    if not isinstance(value, QList[QSGNode]):
+      raise TypeException('m_nodesToDelete', value, QList[QSGNode])
+    #  writes the data member QList<QSGNode *>
+    #      QSGDefaultGlyphNode::m_nodesToDelete
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode15m_nodesToDelete',
+        self._valueOf(value),
+    )
+
+  @m_dirtyGeometry.SET
+  def _setM_dirtyGeometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGDefaultGlyphNode::m_dirtyGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyGeometry', value, int)
+    #  writes the data member uint QSGDefaultGlyphNode::m_dirtyGeometry
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode15m_dirtyGeometry', value,
+    )
+
+  @m_recycled.SET
+  def _setM_recycled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGDefaultGlyphNode::m_recycled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_recycled', value, int)
+    #  writes the data member uint QSGDefaultGlyphNode::m_recycled
+    self.uglySide.call('ritual_set_19QSGDefaultGlyphNode10m_recycled', value)
+
+  @m_preferredAntialiasingMode.SET
+  def _setM_preferredAntialiasingMode(
+      self,
+      value: QSGGlyphNode.AntialiasingMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGGlyphNode::AntialiasingMode
+    QSGDefaultGlyphNode::m_preferredAntialiasingMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGGlyphNode.AntialiasingMode):
+      raise TypeException(
+          'm_preferredAntialiasingMode', value, QSGGlyphNode.AntialiasingMode)
+    #  writes the data member AntialiasingMode
+    #      QSGDefaultGlyphNode::m_preferredAntialiasingMode
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode27m_preferredAntialiasingMode',
+        value.value,
+    )
+
+  @m_glyphs.SET
+  def _setM_glyphs(self, value: QGlyphRun) -> None:
+    """
+    Writes Qt's data member 'QGlyphRun QSGDefaultGlyphNode::m_glyphs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QGlyphRun
+    if not isinstance(value, QGlyphRun):
+      raise TypeException('m_glyphs', value, QGlyphRun)
+    #  writes the data member QGlyphRun QSGDefaultGlyphNode::m_glyphs
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode8m_glyphs', self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSGDefaultGlyphNode::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_position', value, QPointF)
+    #  writes the data member QPointF QSGDefaultGlyphNode::m_position
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode10m_position',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGDefaultGlyphNode::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGDefaultGlyphNode::m_color
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode7m_color', self._valueOf(value),
+    )
+
+  @m_style.SET
+  def _setM_style(self, value: QQuickText.TextStyle) -> None:
+    """
+    Writes Qt's data member 'QQuickText::TextStyle
+    QSGDefaultGlyphNode::m_style'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickText.TextStyle):
+      raise TypeException('m_style', value, QQuickText.TextStyle)
+    #  writes the data member QQuickText::TextStyle
+    #      QSGDefaultGlyphNode::m_style
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode7m_style', value.value,
+    )
+
+  @m_styleColor.SET
+  def _setM_styleColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGDefaultGlyphNode::m_styleColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_styleColor', value, QColor)
+    #  writes the data member QColor QSGDefaultGlyphNode::m_styleColor
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode12m_styleColor',
+        self._valueOf(value),
+    )
+
+  @m_baseLine.SET
+  def _setM_baseLine(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSGDefaultGlyphNode::m_baseLine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_baseLine', value, QPointF)
+    #  writes the data member QPointF QSGDefaultGlyphNode::m_baseLine
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultGlyphNode10m_baseLine',
+        self._valueOf(value, 'QPointF'),
+    )
 
   @overload(QPointF, QGlyphRun)
   def setGlyphs(self, position: QPointF, glyphs: QGlyphRun) -> None:

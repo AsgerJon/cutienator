@@ -21,3 +21,85 @@ void ritual_ZN10Qt3DRender6Render16CoordinateReaderD1Ev(
     Qt3DRender::Render::CoordinateReader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/bufferutils_p.h>
+
+//  Qt3DRender::Render::CoordinateReader::CoordinateReader(const
+//      Qt3DRender::Render::CoordinateReader &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::CoordinateReader *ritual_ZN10Qt3DRender6Render16CoordinateReaderC1ERKS1_(
+    const Qt3DRender::Render::CoordinateReader *other) {
+  return new Qt3DRender::Render::CoordinateReader(*other);
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::CoordinateReader::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render16CoordinateReader9m_manager(
+    Qt3DRender::Render::CoordinateReader *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::CoordinateReader::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16CoordinateReader9m_manager(
+    Qt3DRender::Render::CoordinateReader *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member Attribute *
+//      Qt3DRender::Render::CoordinateReader::m_attribute
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Attribute *ritual_get_10Qt3DRender6Render16CoordinateReader11m_attribute(
+    Qt3DRender::Render::CoordinateReader *self) {
+  return self->m_attribute;
+}
+
+//  writes the data member Attribute *
+//      Qt3DRender::Render::CoordinateReader::m_attribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16CoordinateReader11m_attribute(
+    Qt3DRender::Render::CoordinateReader *self,
+    Qt3DRender::Render::Attribute *value) {
+  self->m_attribute = value;
+}
+
+//  reads the data member Buffer *
+//      Qt3DRender::Render::CoordinateReader::m_buffer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Buffer *ritual_get_10Qt3DRender6Render16CoordinateReader8m_buffer(
+    Qt3DRender::Render::CoordinateReader *self) {
+  return self->m_buffer;
+}
+
+//  writes the data member Buffer *
+//      Qt3DRender::Render::CoordinateReader::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16CoordinateReader8m_buffer(
+    Qt3DRender::Render::CoordinateReader *self,
+    Qt3DRender::Render::Buffer *value) {
+  self->m_buffer = value;
+}
+
+//  reads the data member BufferInfo
+//      Qt3DRender::Render::CoordinateReader::m_bufferInfo
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::BufferInfo *ritual_get_10Qt3DRender6Render16CoordinateReader12m_bufferInfo(
+    Qt3DRender::Render::CoordinateReader *self) {
+  return &self->m_bufferInfo;
+}
+
+//  writes the data member BufferInfo
+//      Qt3DRender::Render::CoordinateReader::m_bufferInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render16CoordinateReader12m_bufferInfo(
+    Qt3DRender::Render::CoordinateReader *self,
+    const Qt3DRender::Render::BufferInfo *value) {
+  self->m_bufferInfo = *value;
+}

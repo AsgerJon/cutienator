@@ -7,6 +7,42 @@
   "sigils": {
     "ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData4name": [
+      "text", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData11description": [
+      "text", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData4path": [
+      "text", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData4path": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData5error": [
+      "text", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData5error": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData14actionPopupUrl": [
+      "address", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData14actionPopupUrl": [
+      "nothing", "address", "address"
     ]
   }
 }

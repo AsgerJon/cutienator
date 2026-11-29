@@ -16,13 +16,16 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import Qt, QList
 from . import QFramePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QPoint, QSize
   from . import QSplitter, QSplitterLayoutStruct, QWidget
@@ -52,12 +55,15 @@ class QSplitterPrivate(QFramePrivate):
   -----------
 
   Every function of Qt's QSplitterPrivate that has a ritual and that Python
-  can call so far, 19 names in all: 'q_func', 'pick', 'trans', 'init',
+  can call so far, 20 names in all: 'q_func', 'pick', 'trans', 'init',
   'recalc', 'doResize', 'storeSizes', 'getRange', 'addContribution',
   'adjustPos', 'collapsible', 'findWidget', 'insertWidget_helper',
   'insertWidget', 'doMove', 'setGeo', 'findWidgetJustBeforeOrJustAfter',
-  'updateHandles', 'shouldShowWidget'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'updateHandles', 'setSizes_helper', 'shouldShowWidget'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QSplitterPrivate
+  that Python can read are attributes, 9 in all: 'list', 'orient', 'opaque',
+  'firstShow', 'childrenCollapsible', 'compatMode', 'handleWidth',
+  'blockChildAdd', 'opaqueResizeSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +72,6 @@ class QSplitterPrivate(QFramePrivate):
     what 'QSplitter *QSplitterPrivate::q_func()' takes.
   - Qt's 'QSplitterPrivate::~QSplitterPrivate()': the destructor: Python
     never removes a C++ QSplitterPrivate.
-  - Qt's 'void QSplitterPrivate::setSizes_helper(const QList<int> &sizes,
-    bool clampNegativeSize)': names 'QList<int>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -81,9 +84,6 @@ class QSplitterPrivate(QFramePrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSplitterPrivate.
-  - Each name of Qt's QSplitterPrivate that has no cute function yet,
-    'setSizes_helper', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,12 +108,110 @@ class QSplitterPrivate(QFramePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSplitterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  list = Field()
+  orient = Field()
+  opaque = Field()
+  firstShow = Field()
+  childrenCollapsible = Field()
+  compatMode = Field()
+  handleWidth = Field()
+  blockChildAdd = Field()
+  opaqueResizeSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @list.GET
+  def _getList(self) -> QList[QSplitterLayoutStruct]:
+    """
+    Reads Qt's data member 'QList<QSplitterLayoutStruct *>
+    QSplitterPrivate::list' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSplitterPrivate. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSplitterLayoutStruct *>
+    #      QSplitterPrivate::list
+    address = self.uglySide.call('ritual_get_16QSplitterPrivate4list')
+    from . import QSplitterLayoutStruct
+    return QList[QSplitterLayoutStruct]._cuteInside(address, self)
+
+  @orient.GET
+  def _getOrient(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QSplitterPrivate::orient'.
+    """
+    #  reads the data member Qt::Orientation QSplitterPrivate::orient
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_16QSplitterPrivate6orient',
+    ))
+
+  @opaque.GET
+  def _getOpaque(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterPrivate::opaque'.
+    """
+    #  reads the data member bool QSplitterPrivate::opaque
+    return self.uglySide.call('ritual_get_16QSplitterPrivate6opaque')
+
+  @firstShow.GET
+  def _getFirstShow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterPrivate::firstShow'.
+    """
+    #  reads the data member bool QSplitterPrivate::firstShow
+    return self.uglySide.call('ritual_get_16QSplitterPrivate9firstShow')
+
+  @childrenCollapsible.GET
+  def _getChildrenCollapsible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterPrivate::childrenCollapsible'.
+    """
+    #  reads the data member bool QSplitterPrivate::childrenCollapsible
+    return self.uglySide.call(
+        'ritual_get_16QSplitterPrivate19childrenCollapsible',
+    )
+
+  @compatMode.GET
+  def _getCompatMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterPrivate::compatMode'.
+    """
+    #  reads the data member bool QSplitterPrivate::compatMode
+    return self.uglySide.call('ritual_get_16QSplitterPrivate10compatMode')
+
+  @handleWidth.GET
+  def _getHandleWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QSplitterPrivate::handleWidth'.
+    """
+    #  reads the data member int QSplitterPrivate::handleWidth
+    return self.uglySide.call('ritual_get_16QSplitterPrivate11handleWidth')
+
+  @blockChildAdd.GET
+  def _getBlockChildAdd(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterPrivate::blockChildAdd'.
+    """
+    #  reads the data member bool QSplitterPrivate::blockChildAdd
+    return self.uglySide.call('ritual_get_16QSplitterPrivate13blockChildAdd')
+
+  @opaqueResizeSet.GET
+  def _getOpaqueResizeSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSplitterPrivate::opaqueResizeSet'.
+    """
+    #  reads the data member bool QSplitterPrivate::opaqueResizeSet
+    return self.uglySide.call(
+        'ritual_get_16QSplitterPrivate15opaqueResizeSet',
+    )
 
   @overload(QPoint)
   def pick(self, pos: QPoint) -> int:
@@ -373,6 +471,116 @@ class QSplitterPrivate(QFramePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @list.SET
+  def _setList(self, value: QList[QSplitterLayoutStruct]) -> None:
+    """
+    Writes Qt's data member 'QList<QSplitterLayoutStruct *>
+    QSplitterPrivate::list'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSplitterLayoutStruct
+    if isinstance(value, (list, tuple)):
+      value = QList[QSplitterLayoutStruct](value)
+    if not isinstance(value, QList[QSplitterLayoutStruct]):
+      raise TypeException('list', value, QList[QSplitterLayoutStruct])
+    #  writes the data member QList<QSplitterLayoutStruct *>
+    #      QSplitterPrivate::list
+    self.uglySide.call(
+        'ritual_set_16QSplitterPrivate4list', self._valueOf(value),
+    )
+
+  @orient.SET
+  def _setOrient(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation QSplitterPrivate::orient'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orient', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QSplitterPrivate::orient
+    self.uglySide.call('ritual_set_16QSplitterPrivate6orient', value.value)
+
+  @opaque.SET
+  def _setOpaque(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterPrivate::opaque'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('opaque', value, bool)
+    #  writes the data member bool QSplitterPrivate::opaque
+    self.uglySide.call('ritual_set_16QSplitterPrivate6opaque', value)
+
+  @firstShow.SET
+  def _setFirstShow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterPrivate::firstShow'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('firstShow', value, bool)
+    #  writes the data member bool QSplitterPrivate::firstShow
+    self.uglySide.call('ritual_set_16QSplitterPrivate9firstShow', value)
+
+  @childrenCollapsible.SET
+  def _setChildrenCollapsible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterPrivate::childrenCollapsible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('childrenCollapsible', value, bool)
+    #  writes the data member bool QSplitterPrivate::childrenCollapsible
+    self.uglySide.call(
+        'ritual_set_16QSplitterPrivate19childrenCollapsible', value,
+    )
+
+  @compatMode.SET
+  def _setCompatMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterPrivate::compatMode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('compatMode', value, bool)
+    #  writes the data member bool QSplitterPrivate::compatMode
+    self.uglySide.call('ritual_set_16QSplitterPrivate10compatMode', value)
+
+  @handleWidth.SET
+  def _setHandleWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSplitterPrivate::handleWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('handleWidth', value, int)
+    #  writes the data member int QSplitterPrivate::handleWidth
+    self.uglySide.call('ritual_set_16QSplitterPrivate11handleWidth', value)
+
+  @blockChildAdd.SET
+  def _setBlockChildAdd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterPrivate::blockChildAdd'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('blockChildAdd', value, bool)
+    #  writes the data member bool QSplitterPrivate::blockChildAdd
+    self.uglySide.call('ritual_set_16QSplitterPrivate13blockChildAdd', value)
+
+  @opaqueResizeSet.SET
+  def _setOpaqueResizeSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSplitterPrivate::opaqueResizeSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('opaqueResizeSet', value, bool)
+    #  writes the data member bool QSplitterPrivate::opaqueResizeSet
+    self.uglySide.call(
+        'ritual_set_16QSplitterPrivate15opaqueResizeSet', value,
+    )
+
   @overload(QSplitterLayoutStruct, int, int, bool)
   @overload(NoneType, int, int, bool)
   def setGeo(
@@ -409,6 +617,38 @@ class QSplitterPrivate(QFramePrivate):
     self.uglySide.call(
         'ritual_ZN16QSplitterPrivate6setGeoEP21QSplitterLayoutStructiib',
         self._addressOf(s), pos, size, allowCollapse,
+    )
+
+  @overload(QList[int])
+  @overload(QList[int], bool)
+  def setSizes_helper(
+      self,
+      sizes: QList[int],
+      clampNegativeSize: bool = False,
+  ) -> None:
+    """
+    Calls Qt's 'void QSplitterPrivate::setSizes_helper(const QList<int>
+    &sizes, bool clampNegativeSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsplitterprivate.html#setSizes_helper
+
+    Parameters
+    ----------
+
+    sizes : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    clampNegativeSize : bool
+      Passed on as it is. May be left out, as in Qt: it is then False.
+    """
+    #  void QSplitterPrivate::setSizes_helper(const QList<int> &sizes, bool
+    #      clampNegativeSize)
+    self.uglySide.call(
+        'ritual_ZN16QSplitterPrivate15setSizes_helperERK5QListIiEb',
+        self._valueOf(sizes), clampNegativeSize,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -723,16 +963,3 @@ class QSplitterPrivate(QFramePrivate):
     """
     #  void QSplitterPrivate::updateHandles()
     self.uglySide.call('ritual_ZN16QSplitterPrivate13updateHandlesEv')
-
-  @staticmethod
-  def setSizes_helper(*__, **_) -> Never:
-    """
-    Qt's 'void QSplitterPrivate::setSizes_helper(const QList<int> &sizes,
-    bool clampNegativeSize)': names 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QSplitterPrivate.setSizes_helper' has no cute function yet. Qt's "
-        "'void QSplitterPrivate::setSizes_helper(const QList<int> &sizes, "
-        "bool clampNegativeSize)': names 'QList<int>', which has no cute "
-        "class yet.")

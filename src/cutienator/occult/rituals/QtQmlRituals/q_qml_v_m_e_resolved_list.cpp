@@ -219,3 +219,53 @@ void ritual_ZNK19QQmlVMEResolvedList14activateSignalEv(
     const QQmlVMEResolvedList *self) {
   self->activateSignal();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlVMEMetaObject *
+//      QQmlVMEResolvedList::m_metaObject
+extern "C" Q_DECL_EXPORT
+QQmlVMEMetaObject *ritual_get_19QQmlVMEResolvedList12m_metaObject(
+    QQmlVMEResolvedList *self) {
+  return self->m_metaObject;
+}
+
+//  writes the data member QQmlVMEMetaObject *
+//      QQmlVMEResolvedList::m_metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlVMEResolvedList12m_metaObject(
+    QQmlVMEResolvedList *self,
+    QQmlVMEMetaObject *value) {
+  self->m_metaObject = value;
+}
+
+//  reads the data member QV4::Heap::Object * QQmlVMEResolvedList::m_list
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Object *ritual_get_19QQmlVMEResolvedList6m_list(
+    QQmlVMEResolvedList *self) {
+  return self->m_list;
+}
+
+//  writes the data member QV4::Heap::Object * QQmlVMEResolvedList::m_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlVMEResolvedList6m_list(
+    QQmlVMEResolvedList *self,
+    QV4::Heap::Object *value) {
+  self->m_list = value;
+}
+
+//  reads the data member quintptr QQmlVMEResolvedList::m_id
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_19QQmlVMEResolvedList4m_id(QQmlVMEResolvedList *self) {
+  return self->m_id;
+}
+
+//  writes the data member quintptr QQmlVMEResolvedList::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlVMEResolvedList4m_id(
+    QQmlVMEResolvedList *self,
+    quintptr value) {
+  self->m_id = value;
+}

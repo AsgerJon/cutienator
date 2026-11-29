@@ -268,3 +268,126 @@ bool ritual_take_QBluetoothServiceInfoPrivate(
 }
 
 #endif  // !defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtBluetooth/qbluetoothdeviceinfo.h>
+#include <QtBluetooth/qbluetoothaddress.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QBluetoothDeviceInfo
+//      QBluetoothServiceInfoPrivate::deviceInfo
+extern "C" Q_DECL_EXPORT
+QBluetoothDeviceInfo *ritual_get_28QBluetoothServiceInfoPrivate10deviceInfo(
+    QBluetoothServiceInfoPrivate *self) {
+  return &self->deviceInfo;
+}
+
+//  writes the data member QBluetoothDeviceInfo
+//      QBluetoothServiceInfoPrivate::deviceInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate10deviceInfo(
+    QBluetoothServiceInfoPrivate *self,
+    const QBluetoothDeviceInfo *value) {
+  self->deviceInfo = *value;
+}
+
+#if QT_CONFIG(bluez)
+//  reads the data member
+//      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+//      QBluetoothServiceInfoPrivate::service
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgBluezProfileManager1Interface *ritual_get_28QBluetoothServiceInfoPrivate7service(
+    QBluetoothServiceInfoPrivate *self) {
+  return self->service;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member
+//      QtBluetoothPrivate::OrgBluezProfileManager1Interface *
+//      QBluetoothServiceInfoPrivate::service
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate7service(
+    QBluetoothServiceInfoPrivate *self,
+    QtBluetoothPrivate::OrgBluezProfileManager1Interface *value) {
+  self->service = value;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  reads the data member quint32 QBluetoothServiceInfoPrivate::serviceRecord
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_28QBluetoothServiceInfoPrivate13serviceRecord(
+    QBluetoothServiceInfoPrivate *self) {
+  return self->serviceRecord;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member quint32
+//      QBluetoothServiceInfoPrivate::serviceRecord
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate13serviceRecord(
+    QBluetoothServiceInfoPrivate *self,
+    quint32 value) {
+  self->serviceRecord = value;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  reads the data member QBluetoothAddress
+//      QBluetoothServiceInfoPrivate::currentLocalAdapter
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_28QBluetoothServiceInfoPrivate19currentLocalAdapter(
+    QBluetoothServiceInfoPrivate *self) {
+  return &self->currentLocalAdapter;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member QBluetoothAddress
+//      QBluetoothServiceInfoPrivate::currentLocalAdapter
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate19currentLocalAdapter(
+    QBluetoothServiceInfoPrivate *self,
+    const QBluetoothAddress *value) {
+  self->currentLocalAdapter = *value;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  reads the data member QString QBluetoothServiceInfoPrivate::profilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_28QBluetoothServiceInfoPrivate11profilePath(
+    QBluetoothServiceInfoPrivate *self) {
+  return new QString(self->profilePath);
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member QString QBluetoothServiceInfoPrivate::profilePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate11profilePath(
+    QBluetoothServiceInfoPrivate *self,
+    const QString *value) {
+  self->profilePath = *value;
+}
+#endif  // QT_CONFIG(bluez)
+
+//  reads the data member bool QBluetoothServiceInfoPrivate::registered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QBluetoothServiceInfoPrivate10registered(
+    QBluetoothServiceInfoPrivate *self) {
+  return self->registered;
+}
+
+//  writes the data member bool QBluetoothServiceInfoPrivate::registered
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QBluetoothServiceInfoPrivate10registered(
+    QBluetoothServiceInfoPrivate *self,
+    bool value) {
+  self->registered = value;
+}

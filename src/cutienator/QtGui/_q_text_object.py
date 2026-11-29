@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -350,3 +350,19 @@ class QTextObject(QObject):
     address = self.uglySide.call('ritual_ZN11QTextObject6d_funcEv')
     from . import QTextObjectPrivate
     return QTextObjectPrivate._cuteAt(address)
+
+
+#  Qt's 'QMap<int, QTextObject *>': the QMap from a number to QTextObject,
+#  which 'QMap[int, QTextObject]' gives. It is completed here, in the file of
+#  the class of its values.
+QMap.createKind(
+    int, QTextObject, 'address',
+    make='ritual_map_make_QMap_int_QTextObject_ptr',
+    put='ritual_map_put_QMap_int_QTextObject_ptr',
+    size='ritual_map_size_QMap_int_QTextObject_ptr',
+    key='ritual_map_key_QMap_int_QTextObject_ptr',
+    value='ritual_map_value_QMap_int_QTextObject_ptr',
+    has='ritual_map_has_QMap_int_QTextObject_ptr',
+    get='ritual_map_get_QMap_int_QTextObject_ptr',
+    drop='ritual_map_drop_QMap_int_QTextObject_ptr',
+)

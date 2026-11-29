@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class PlainTextEditorDialog(QDialog):
   Every function of Qt's qdesigner_internal::PlainTextEditorDialog that has a
   ritual and that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'showDialog', 'setDefaultFont', 'setText', 'text'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::PlainTextEditorDialog that Python can read are
+  attributes, 2 in all: 'm_editor', 'm_core'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,12 +163,48 @@ class PlainTextEditorDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::PlainTextEditorDialog, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_editor = Field()
+  m_core = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_editor.GET
+  def _getM_editor(self) -> Optional[QPlainTextEdit]:
+    """
+    Reads Qt's data member 'QPlainTextEdit *
+    qdesigner_internal::PlainTextEditorDialog::m_editor'.
+    """
+    #  reads the data member QPlainTextEdit *
+    #      qdesigner_internal::PlainTextEditorDialog::m_editor
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21PlainTextEditorDialog8m_editor',
+    )
+    from ..QtWidgets import QPlainTextEdit
+    return QPlainTextEdit._cuteAt(address)
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::PlainTextEditorDialog::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::PlainTextEditorDialog::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21PlainTextEditorDialog6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -212,6 +252,41 @@ class PlainTextEditorDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_editor.SET
+  def _setM_editor(self, value: QPlainTextEdit) -> None:
+    """
+    Writes Qt's data member 'QPlainTextEdit *
+    qdesigner_internal::PlainTextEditorDialog::m_editor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QPlainTextEdit
+    if not isinstance(value, (QPlainTextEdit, NoneType)):
+      raise TypeException('m_editor', value, QPlainTextEdit, NoneType)
+    #  writes the data member QPlainTextEdit *
+    #      qdesigner_internal::PlainTextEditorDialog::m_editor
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21PlainTextEditorDialog8m_editor',
+        self._addressOf(value),
+    )
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::PlainTextEditorDialog::m_core'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::PlainTextEditorDialog::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21PlainTextEditorDialog6m_core',
+        self._addressOf(value),
+    )
 
   @overload(QFont)
   def setDefaultFont(self, font: QFont) -> None:

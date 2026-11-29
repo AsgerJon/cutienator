@@ -159,3 +159,75 @@ void ritual_ZN26QNativeSocketEnginePrivate17setPortAndAddressEtRK12QHostAddressP
     socklen_t *sockAddrSize) {
   self->setPortAndAddress(port, *address, aa, sockAddrSize);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qintptr
+//      QNativeSocketEnginePrivate::socketDescriptor
+extern "C" Q_DECL_EXPORT
+qintptr ritual_get_26QNativeSocketEnginePrivate16socketDescriptor(
+    QNativeSocketEnginePrivate *self) {
+  return self->socketDescriptor;
+}
+
+//  writes the data member qintptr
+//      QNativeSocketEnginePrivate::socketDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNativeSocketEnginePrivate16socketDescriptor(
+    QNativeSocketEnginePrivate *self,
+    qintptr value) {
+  self->socketDescriptor = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QNativeSocketEnginePrivate::readNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_26QNativeSocketEnginePrivate12readNotifier(
+    QNativeSocketEnginePrivate *self) {
+  return self->readNotifier;
+}
+
+//  writes the data member QSocketNotifier *
+//      QNativeSocketEnginePrivate::readNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNativeSocketEnginePrivate12readNotifier(
+    QNativeSocketEnginePrivate *self,
+    QSocketNotifier *value) {
+  self->readNotifier = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QNativeSocketEnginePrivate::writeNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_26QNativeSocketEnginePrivate13writeNotifier(
+    QNativeSocketEnginePrivate *self) {
+  return self->writeNotifier;
+}
+
+//  writes the data member QSocketNotifier *
+//      QNativeSocketEnginePrivate::writeNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNativeSocketEnginePrivate13writeNotifier(
+    QNativeSocketEnginePrivate *self,
+    QSocketNotifier *value) {
+  self->writeNotifier = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QNativeSocketEnginePrivate::exceptNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_26QNativeSocketEnginePrivate14exceptNotifier(
+    QNativeSocketEnginePrivate *self) {
+  return self->exceptNotifier;
+}
+
+//  writes the data member QSocketNotifier *
+//      QNativeSocketEnginePrivate::exceptNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNativeSocketEnginePrivate14exceptNotifier(
+    QNativeSocketEnginePrivate *self,
+    QSocketNotifier *value) {
+  self->exceptNotifier = value;
+}

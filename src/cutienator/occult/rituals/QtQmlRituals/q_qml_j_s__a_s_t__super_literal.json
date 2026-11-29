@@ -26,6 +26,12 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST12SuperLiteral18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST12SuperLiteral10superToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST12SuperLiteral10superToken": [
+      "nothing", "address", "address"
     ]
   }
 }

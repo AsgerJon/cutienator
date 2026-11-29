@@ -214,3 +214,91 @@ QCborValue *ritual_ZN12QJsonPrivate6Parser11parseNumberEv(
     QJsonPrivate::Parser *self) {
   return new QCborValue(self->parseNumber());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJsonPrivate::Parser::Parser(const QJsonPrivate::Parser &other)
+extern "C" Q_DECL_EXPORT
+QJsonPrivate::Parser *ritual_ZN12QJsonPrivate6ParserC1ERKS0_(
+    const QJsonPrivate::Parser *other) {
+  return new QJsonPrivate::Parser(*other);
+}
+
+//  reads the data member const char * QJsonPrivate::Parser::head
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_12QJsonPrivate6Parser4head(
+    QJsonPrivate::Parser *self) {
+  return self->head;
+}
+
+//  writes the data member const char * QJsonPrivate::Parser::head
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QJsonPrivate6Parser4head(
+    QJsonPrivate::Parser *self,
+    const char *value) {
+  self->head = value;
+}
+
+//  reads the data member const char * QJsonPrivate::Parser::json
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_12QJsonPrivate6Parser4json(
+    QJsonPrivate::Parser *self) {
+  return self->json;
+}
+
+//  writes the data member const char * QJsonPrivate::Parser::json
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QJsonPrivate6Parser4json(
+    QJsonPrivate::Parser *self,
+    const char *value) {
+  self->json = value;
+}
+
+//  reads the data member const char * QJsonPrivate::Parser::end
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_12QJsonPrivate6Parser3end(
+    QJsonPrivate::Parser *self) {
+  return self->end;
+}
+
+//  writes the data member const char * QJsonPrivate::Parser::end
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QJsonPrivate6Parser3end(
+    QJsonPrivate::Parser *self,
+    const char *value) {
+  self->end = value;
+}
+
+//  reads the data member int QJsonPrivate::Parser::nestingLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QJsonPrivate6Parser12nestingLevel(
+    QJsonPrivate::Parser *self) {
+  return self->nestingLevel;
+}
+
+//  writes the data member int QJsonPrivate::Parser::nestingLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QJsonPrivate6Parser12nestingLevel(
+    QJsonPrivate::Parser *self,
+    int value) {
+  self->nestingLevel = value;
+}
+
+//  reads the data member QJsonParseError::ParseError
+//      QJsonPrivate::Parser::lastError
+extern "C" Q_DECL_EXPORT
+QJsonParseError::ParseError ritual_get_12QJsonPrivate6Parser9lastError(
+    QJsonPrivate::Parser *self) {
+  return self->lastError;
+}
+
+//  writes the data member QJsonParseError::ParseError
+//      QJsonPrivate::Parser::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QJsonPrivate6Parser9lastError(
+    QJsonPrivate::Parser *self,
+    QJsonParseError::ParseError value) {
+  self->lastError = value;
+}

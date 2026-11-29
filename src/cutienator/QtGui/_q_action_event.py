@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QActionEvent(QEvent):
 
   Every function of Qt's QActionEvent that has a ritual and that Python can
   call so far, 3 names in all: 'clone', 'action', 'before'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QActionEvent that Python can read are attributes, 2 in all: 'm_action',
+  'm_before'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +98,39 @@ class QActionEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QActionEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_action = Field()
+  m_before = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.GET
+  def _getM_action(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QActionEvent::m_action'.
+    """
+    #  reads the data member QAction * QActionEvent::m_action
+    address = self.uglySide.call('ritual_get_12QActionEvent8m_action')
+    from . import QAction
+    return QAction._cuteAt(address)
+
+  @m_before.GET
+  def _getM_before(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QActionEvent::m_before'.
+    """
+    #  reads the data member QAction * QActionEvent::m_before
+    address = self.uglySide.call('ritual_get_12QActionEvent8m_before')
+    from . import QAction
+    return QAction._cuteAt(address)
 
   def clone(self) -> Optional[QActionEvent]:
     """
@@ -160,6 +191,34 @@ class QActionEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_action.SET
+  def _setM_action(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QActionEvent::m_action'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_action', value, QAction, NoneType)
+    #  writes the data member QAction * QActionEvent::m_action
+    self.uglySide.call(
+        'ritual_set_12QActionEvent8m_action', self._addressOf(value),
+    )
+
+  @m_before.SET
+  def _setM_before(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QActionEvent::m_before'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_before', value, QAction, NoneType)
+    #  writes the data member QAction * QActionEvent::m_before
+    self.uglySide.call(
+        'ritual_set_12QActionEvent8m_before', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

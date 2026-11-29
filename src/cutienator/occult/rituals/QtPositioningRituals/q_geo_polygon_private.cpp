@@ -526,3 +526,39 @@ void ritual_own_ZN18QGeoPolygonPrivate9markDirtyEv(
     QGeoPolygonPrivate *self) {
   self->QGeoPolygonPrivate::markDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/6.12.0/QtPositioning/private/qclipperutils_p.h>
+
+//  reads the data member QClipperUtils QGeoPolygonPrivate::m_clipperWrapper
+extern "C" Q_DECL_EXPORT
+QClipperUtils *ritual_get_18QGeoPolygonPrivate16m_clipperWrapper(
+    QGeoPolygonPrivate *self) {
+  return &self->m_clipperWrapper;
+}
+
+//  writes the data member QClipperUtils QGeoPolygonPrivate::m_clipperWrapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoPolygonPrivate16m_clipperWrapper(
+    QGeoPolygonPrivate *self,
+    const QClipperUtils *value) {
+  self->m_clipperWrapper = *value;
+}
+
+//  reads the data member double QGeoPolygonPrivate::m_leftBoundWrapped
+extern "C" Q_DECL_EXPORT
+double ritual_get_18QGeoPolygonPrivate18m_leftBoundWrapped(
+    QGeoPolygonPrivate *self) {
+  return self->m_leftBoundWrapped;
+}
+
+//  writes the data member double QGeoPolygonPrivate::m_leftBoundWrapped
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGeoPolygonPrivate18m_leftBoundWrapped(
+    QGeoPolygonPrivate *self,
+    double value) {
+  self->m_leftBoundWrapped = value;
+}

@@ -210,6 +210,28 @@
     ],
     "ritual_ZNK11QQmlPrivate18AOTCompiledContext23setImplicitDestructibleI7QStringEEvRKT_": [
       "nothing", "address", "text"
+    ],
+    "ritual_ZN11QQmlPrivate18AOTCompiledContextC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate18AOTCompiledContextC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate18AOTCompiledContext10qmlContext": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate18AOTCompiledContext10qmlContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate18AOTCompiledContext14qmlScopeObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate18AOTCompiledContext14qmlScopeObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate18AOTCompiledContext6engine": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate18AOTCompiledContext6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

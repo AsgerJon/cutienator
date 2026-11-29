@@ -12,10 +12,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,11 +49,16 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QShaderDescription that has a ritual and that Python
-  can call so far, 11 names in all: 'detach', 'isValid', 'serialize',
-  'toJson', 'deserialize', 'tessellationOutputVertexCount',
-  'tessellationMode', 'tessellationWindingOrder', 'tessellationPartitioning',
-  '__rlshift__', '__eq__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  can call so far, 22 names in all: 'detach', 'isValid', 'serialize',
+  'toJson', 'deserialize', 'inputVariables', 'outputVariables',
+  'uniformBlocks', 'pushConstantBlocks', 'storageBlocks',
+  'combinedImageSamplers', 'separateImages', 'separateSamplers',
+  'storageImages', 'inputBuiltinVariables', 'outputBuiltinVariables',
+  'tessellationOutputVertexCount', 'tessellationMode',
+  'tessellationWindingOrder', 'tessellationPartitioning', '__rlshift__',
+  '__eq__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QShaderDescription that Python can read are attributes, 1
+  in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,28 +68,6 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     operator for it.
   - Qt's 'QShaderDescription::~QShaderDescription()': the destructor: Python
     removes its C++ QShaderDescription by it, and has no other use for it.
-  - Qt's 'QList<InOutVariable> QShaderDescription::inputVariables() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<InOutVariable> QShaderDescription::outputVariables() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<UniformBlock> QShaderDescription::uniformBlocks() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<PushConstantBlock> QShaderDescription::pushConstantBlocks()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<StorageBlock> QShaderDescription::storageBlocks() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<InOutVariable> QShaderDescription::combinedImageSamplers()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<InOutVariable> QShaderDescription::separateImages() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<InOutVariable> QShaderDescription::separateSamplers() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<InOutVariable> QShaderDescription::storageImages() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<BuiltinVariable> QShaderDescription::inputBuiltinVariables()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<BuiltinVariable> QShaderDescription::outputBuiltinVariables()
-    const': gives a type Python has no way to take yet.
   - Qt's 'std::array<uint, 3> QShaderDescription::computeShaderLocalSize()
     const': gives a type Python has no way to take yet.
 
@@ -98,12 +84,8 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
   - A function giving a QShaderDescription back gives a copy the ritual made
     for Python, in a new cute QShaderDescription.
   - Each name of Qt's QShaderDescription that has no cute function yet,
-    'combinedImageSamplers', 'computeShaderLocalSize',
-    'inputBuiltinVariables', 'inputVariables', 'outputBuiltinVariables',
-    'outputVariables', 'pushConstantBlocks', 'separateImages',
-    'separateSamplers', 'storageBlocks', 'storageImages', 'uniformBlocks',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'computeShaderLocalSize', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QShaderDescription, each a class in here as
@@ -345,9 +327,12 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShaderDescription::BlockVariable yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QShaderDescription::BlockVariable yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShaderDescription::BlockVariable that Python can read are attributes, 8
+    in all: 'name', 'offset', 'size', 'arrayDims', 'arrayStride',
+    'matrixStride', 'matrixIsRowMajor', 'structMembers'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -355,6 +340,9 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     - Qt's 'QShaderDescription::BlockVariable::~BlockVariable()': the
       destructor: Python removes its C++ QShaderDescription::BlockVariable by
       it, and has no other use for it.
+    - Qt's 'reads the data member VariableType
+      QShaderDescription::BlockVariable::type': gives the enum
+      'QShaderDescription::VariableType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -393,6 +381,20 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShaderDescription::BlockVariable, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    offset = Field()
+    size = Field()
+    arrayDims = Field()
+    arrayStride = Field()
+    matrixStride = Field()
+    matrixIsRowMajor = Field()
+    structMembers = Field()
 
     #  Virtual Variables
 
@@ -400,9 +402,246 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::BlockVariable::name' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QShaderDescription::BlockVariable. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::BlockVariable::name
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QShaderDescription::BlockVariable::offset'.
+      """
+      #  reads the data member int QShaderDescription::BlockVariable::offset
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable6offset',
+      )
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'int QShaderDescription::BlockVariable::size'.
+      """
+      #  reads the data member int QShaderDescription::BlockVariable::size
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable4size',
+      )
+
+    @arrayDims.GET
+    def _getArrayDims(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QShaderDescription::BlockVariable::arrayDims' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::BlockVariable. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<int>
+      #      QShaderDescription::BlockVariable::arrayDims
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable9arrayDims',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    @arrayStride.GET
+    def _getArrayStride(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::BlockVariable::arrayStride'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::BlockVariable::arrayStride
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable11arrayStride',
+      )
+
+    @matrixStride.GET
+    def _getMatrixStride(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::BlockVariable::matrixStride'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::BlockVariable::matrixStride
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable12matrixStride',
+      )
+
+    @matrixIsRowMajor.GET
+    def _getMatrixIsRowMajor(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QShaderDescription::BlockVariable::matrixIsRowMajor'.
+      """
+      #  reads the data member bool
+      #      QShaderDescription::BlockVariable::matrixIsRowMajor
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable16matrixIsRowMajor',
+      )
+
+    @structMembers.GET
+    def _getStructMembers(self) -> QList[QShaderDescription.BlockVariable]:
+      """
+      Reads Qt's data member 'QList<QShaderDescription::BlockVariable>
+      QShaderDescription::BlockVariable::structMembers' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QShaderDescription::BlockVariable. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QList<BlockVariable>
+      #      QShaderDescription::BlockVariable::structMembers
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription13BlockVariable13structMembers',
+      )
+      return QList[QShaderDescription.BlockVariable]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::BlockVariable::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::BlockVariable::name
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable4name',
+          self._valueOf(value),
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::BlockVariable::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QShaderDescription::BlockVariable::offset
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable6offset', value,
+      )
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QShaderDescription::BlockVariable::size'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member int QShaderDescription::BlockVariable::size
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable4size', value,
+      )
+
+    @arrayDims.SET
+    def _setArrayDims(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QShaderDescription::BlockVariable::arrayDims'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('arrayDims', value, QList[int])
+      #  writes the data member QList<int>
+      #      QShaderDescription::BlockVariable::arrayDims
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable9arrayDims',
+          self._valueOf(value),
+      )
+
+    @arrayStride.SET
+    def _setArrayStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::BlockVariable::arrayStride'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('arrayStride', value, int)
+      #  writes the data member int
+      #      QShaderDescription::BlockVariable::arrayStride
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable11arrayStride',
+          value,
+      )
+
+    @matrixStride.SET
+    def _setMatrixStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::BlockVariable::matrixStride'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('matrixStride', value, int)
+      #  writes the data member int
+      #      QShaderDescription::BlockVariable::matrixStride
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable12matrixStride',
+          value,
+      )
+
+    @matrixIsRowMajor.SET
+    def _setMatrixIsRowMajor(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QShaderDescription::BlockVariable::matrixIsRowMajor'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('matrixIsRowMajor', value, bool)
+      #  writes the data member bool
+      #      QShaderDescription::BlockVariable::matrixIsRowMajor
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable16matrixIsRowMajor',
+          value,
+      )
+
+    @structMembers.SET
+    def _setStructMembers(
+        self,
+        value: QList[QShaderDescription.BlockVariable],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QShaderDescription::BlockVariable>
+      QShaderDescription::BlockVariable::structMembers'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QShaderDescription.BlockVariable](value)
+      if not isinstance(value, QList[QShaderDescription.BlockVariable]):
+        raise TypeException(
+            'structMembers', value, QList[QShaderDescription.BlockVariable])
+      #  writes the data member QList<BlockVariable>
+      #      QShaderDescription::BlockVariable::structMembers
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13BlockVariable13structMembers',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -412,9 +651,63 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BlockVariable:
+      """
+      Gives a new QShaderDescription::BlockVariable made by Qt's copy
+      constructor: a C++ QShaderDescription::BlockVariable of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QShaderDescription.BlockVariable(self)
+
+    def __deepcopy__(self, memo: dict) -> BlockVariable:
+      """As '__copy__': C++ copies a QShaderDescription::BlockVariable whole."""
+      return QShaderDescription.BlockVariable(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::BlockVariable::BlockVariable()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-blockvariable.html
+      """
+      #  QShaderDescription::BlockVariable::BlockVariable()
+      self._noteCreation(
+          QShaderDescription.BlockVariable, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription13BlockVariableC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderDescription.BlockVariable) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::BlockVariable::BlockVariable(const
+      QShaderDescription::BlockVariable &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-blockvariable.html
+
+      Parameters
+      ----------
+
+      other : QShaderDescription.BlockVariable
+        Passed on as a value: Qt reads the C++
+        QShaderDescription::BlockVariable, which stays Python's own.
+      """
+      #  QShaderDescription::BlockVariable::BlockVariable(const
+      #      QShaderDescription::BlockVariable &other)
+      self._noteCreation(
+          QShaderDescription.BlockVariable, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription13BlockVariableC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -436,6 +729,19 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QShaderDescription::BlockVariable>': the list of
+  #  QShaderDescription::BlockVariable, which 'QList[BlockVariable]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QShaderDescription::BlockVariable.
+  QList.createKind(
+      BlockVariable, 'value',
+      make='ritual_list_make_QShaderDescription__BlockVariable',
+      add='ritual_list_add_QShaderDescription__BlockVariable',
+      size='ritual_list_size_QShaderDescription__BlockVariable',
+      at='ritual_list_at_QShaderDescription__BlockVariable',
+      drop='ritual_list_drop_QShaderDescription__BlockVariable',
+  )
+
   class BuiltinVariable(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QShaderDescription::BuiltinVariable: a plain Python
@@ -449,9 +755,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShaderDescription::BuiltinVariable yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QShaderDescription::BuiltinVariable yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShaderDescription::BuiltinVariable that Python can read are attributes,
+    1 in all: 'arrayDims'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -459,6 +766,12 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     - Qt's 'QShaderDescription::BuiltinVariable::~BuiltinVariable()': the
       destructor: Python removes its C++ QShaderDescription::BuiltinVariable
       by it, and has no other use for it.
+    - Qt's 'reads the data member BuiltinType
+      QShaderDescription::BuiltinVariable::type': gives the enum
+      'QShaderDescription::BuiltinType', whose class cannot be named here.
+    - Qt's 'reads the data member VariableType
+      QShaderDescription::BuiltinVariable::varType': gives the enum
+      'QShaderDescription::VariableType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -497,6 +810,13 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShaderDescription::BuiltinVariable, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    arrayDims = Field()
 
     #  Virtual Variables
 
@@ -504,9 +824,43 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @arrayDims.GET
+    def _getArrayDims(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QShaderDescription::BuiltinVariable::arrayDims' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::BuiltinVariable. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QList<int>
+      #      QShaderDescription::BuiltinVariable::arrayDims
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription15BuiltinVariable9arrayDims',
+      )
+      return QList[int]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @arrayDims.SET
+    def _setArrayDims(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QShaderDescription::BuiltinVariable::arrayDims'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('arrayDims', value, QList[int])
+      #  writes the data member QList<int>
+      #      QShaderDescription::BuiltinVariable::arrayDims
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription15BuiltinVariable9arrayDims',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,9 +870,63 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BuiltinVariable:
+      """
+      Gives a new QShaderDescription::BuiltinVariable made by Qt's copy
+      constructor: a C++ QShaderDescription::BuiltinVariable of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QShaderDescription.BuiltinVariable(self)
+
+    def __deepcopy__(self, memo: dict) -> BuiltinVariable:
+      """As '__copy__': C++ copies a QShaderDescription::BuiltinVariable whole."""
+      return QShaderDescription.BuiltinVariable(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::BuiltinVariable::BuiltinVariable()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-builtinvariable.html
+      """
+      #  QShaderDescription::BuiltinVariable::BuiltinVariable()
+      self._noteCreation(
+          QShaderDescription.BuiltinVariable, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription15BuiltinVariableC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderDescription.BuiltinVariable) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::BuiltinVariable::BuiltinVariable(const
+      QShaderDescription::BuiltinVariable &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-builtinvariable.html
+
+      Parameters
+      ----------
+
+      other : QShaderDescription.BuiltinVariable
+        Passed on as a value: Qt reads the C++
+        QShaderDescription::BuiltinVariable, which stays Python's own.
+      """
+      #  QShaderDescription::BuiltinVariable::BuiltinVariable(const
+      #      QShaderDescription::BuiltinVariable &other)
+      self._noteCreation(
+          QShaderDescription.BuiltinVariable, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription15BuiltinVariableC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,6 +948,19 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QShaderDescription::BuiltinVariable>': the list of
+  #  QShaderDescription::BuiltinVariable, which 'QList[BuiltinVariable]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QShaderDescription::BuiltinVariable.
+  QList.createKind(
+      BuiltinVariable, 'value',
+      make='ritual_list_make_QShaderDescription__BuiltinVariable',
+      add='ritual_list_add_QShaderDescription__BuiltinVariable',
+      size='ritual_list_size_QShaderDescription__BuiltinVariable',
+      at='ritual_list_at_QShaderDescription__BuiltinVariable',
+      drop='ritual_list_drop_QShaderDescription__BuiltinVariable',
+  )
+
   class InOutVariable(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QShaderDescription::InOutVariable: a plain Python
@@ -553,9 +974,11 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShaderDescription::InOutVariable yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QShaderDescription::InOutVariable yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShaderDescription::InOutVariable that Python can read are attributes, 6
+    in all: 'name', 'location', 'binding', 'descriptorSet', 'arrayDims',
+    'perPatch'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -563,6 +986,20 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     - Qt's 'QShaderDescription::InOutVariable::~InOutVariable()': the
       destructor: Python removes its C++ QShaderDescription::InOutVariable by
       it, and has no other use for it.
+    - Qt's 'reads the data member VariableType
+      QShaderDescription::InOutVariable::type': gives the enum
+      'QShaderDescription::VariableType', whose class cannot be named here.
+    - Qt's 'reads the data member ImageFormat
+      QShaderDescription::InOutVariable::imageFormat': gives the enum
+      'QShaderDescription::ImageFormat', whose class cannot be named here.
+    - Qt's 'reads the data member ImageFlags
+      QShaderDescription::InOutVariable::imageFlags': gives the enum
+      'QShaderDescription::ImageFlag', whose class cannot be named here.
+    - Qt's 'reads the data member QList<BlockVariable>
+      QShaderDescription::InOutVariable::structMembers': a list of
+      'QShaderDescription::BlockVariable': names
+      'QShaderDescription::BlockVariable', which stands beside this class
+      inside 'QShaderDescription' and cannot be named from here.
 
     What to expect
     --------------
@@ -601,6 +1038,18 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShaderDescription::InOutVariable, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    location = Field()
+    binding = Field()
+    descriptorSet = Field()
+    arrayDims = Field()
+    perPatch = Field()
 
     #  Virtual Variables
 
@@ -608,9 +1057,185 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::InOutVariable::name' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QShaderDescription::InOutVariable. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::InOutVariable::name
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription13InOutVariable4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @location.GET
+    def _getLocation(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::InOutVariable::location'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::InOutVariable::location
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13InOutVariable8location',
+      )
+
+    @binding.GET
+    def _getBinding(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::InOutVariable::binding'.
+      """
+      #  reads the data member int QShaderDescription::InOutVariable::binding
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13InOutVariable7binding',
+      )
+
+    @descriptorSet.GET
+    def _getDescriptorSet(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::InOutVariable::descriptorSet'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::InOutVariable::descriptorSet
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13InOutVariable13descriptorSet',
+      )
+
+    @arrayDims.GET
+    def _getArrayDims(self) -> QList[int]:
+      """
+      Reads Qt's data member 'QList<int>
+      QShaderDescription::InOutVariable::arrayDims' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::InOutVariable. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<int>
+      #      QShaderDescription::InOutVariable::arrayDims
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription13InOutVariable9arrayDims',
+      )
+      return QList[int]._cuteInside(address, self)
+
+    @perPatch.GET
+    def _getPerPatch(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QShaderDescription::InOutVariable::perPatch'.
+      """
+      #  reads the data member bool
+      #      QShaderDescription::InOutVariable::perPatch
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription13InOutVariable8perPatch',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::InOutVariable::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::InOutVariable::name
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13InOutVariable4name',
+          self._valueOf(value),
+      )
+
+    @location.SET
+    def _setLocation(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::InOutVariable::location'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('location', value, int)
+      #  writes the data member int
+      #      QShaderDescription::InOutVariable::location
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13InOutVariable8location', value,
+      )
+
+    @binding.SET
+    def _setBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::InOutVariable::binding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('binding', value, int)
+      #  writes the data member int
+      #      QShaderDescription::InOutVariable::binding
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13InOutVariable7binding', value,
+      )
+
+    @descriptorSet.SET
+    def _setDescriptorSet(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::InOutVariable::descriptorSet'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('descriptorSet', value, int)
+      #  writes the data member int
+      #      QShaderDescription::InOutVariable::descriptorSet
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13InOutVariable13descriptorSet',
+          value,
+      )
+
+    @arrayDims.SET
+    def _setArrayDims(self, value: QList[int]) -> None:
+      """
+      Writes Qt's data member 'QList<int>
+      QShaderDescription::InOutVariable::arrayDims'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[int](value)
+      if not isinstance(value, QList[int]):
+        raise TypeException('arrayDims', value, QList[int])
+      #  writes the data member QList<int>
+      #      QShaderDescription::InOutVariable::arrayDims
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13InOutVariable9arrayDims',
+          self._valueOf(value),
+      )
+
+    @perPatch.SET
+    def _setPerPatch(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QShaderDescription::InOutVariable::perPatch'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('perPatch', value, bool)
+      #  writes the data member bool
+      #      QShaderDescription::InOutVariable::perPatch
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription13InOutVariable8perPatch', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -620,9 +1245,63 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InOutVariable:
+      """
+      Gives a new QShaderDescription::InOutVariable made by Qt's copy
+      constructor: a C++ QShaderDescription::InOutVariable of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QShaderDescription.InOutVariable(self)
+
+    def __deepcopy__(self, memo: dict) -> InOutVariable:
+      """As '__copy__': C++ copies a QShaderDescription::InOutVariable whole."""
+      return QShaderDescription.InOutVariable(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::InOutVariable::InOutVariable()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-inoutvariable.html
+      """
+      #  QShaderDescription::InOutVariable::InOutVariable()
+      self._noteCreation(
+          QShaderDescription.InOutVariable, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription13InOutVariableC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderDescription.InOutVariable) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::InOutVariable::InOutVariable(const
+      QShaderDescription::InOutVariable &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-inoutvariable.html
+
+      Parameters
+      ----------
+
+      other : QShaderDescription.InOutVariable
+        Passed on as a value: Qt reads the C++
+        QShaderDescription::InOutVariable, which stays Python's own.
+      """
+      #  QShaderDescription::InOutVariable::InOutVariable(const
+      #      QShaderDescription::InOutVariable &other)
+      self._noteCreation(
+          QShaderDescription.InOutVariable, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription13InOutVariableC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,6 +1323,19 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QShaderDescription::InOutVariable>': the list of
+  #  QShaderDescription::InOutVariable, which 'QList[InOutVariable]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QShaderDescription::InOutVariable.
+  QList.createKind(
+      InOutVariable, 'value',
+      make='ritual_list_make_QShaderDescription__InOutVariable',
+      add='ritual_list_add_QShaderDescription__InOutVariable',
+      size='ritual_list_size_QShaderDescription__InOutVariable',
+      at='ritual_list_at_QShaderDescription__InOutVariable',
+      drop='ritual_list_drop_QShaderDescription__InOutVariable',
+  )
+
   class PushConstantBlock(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QShaderDescription::PushConstantBlock: a plain
@@ -658,9 +1350,10 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShaderDescription::PushConstantBlock yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QShaderDescription::PushConstantBlock yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShaderDescription::PushConstantBlock that Python can read are
+    attributes, 2 in all: 'name', 'size'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -669,6 +1362,11 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QShaderDescription::PushConstantBlock by it, and has no other use for
       it.
+    - Qt's 'reads the data member QList<BlockVariable>
+      QShaderDescription::PushConstantBlock::members': a list of
+      'QShaderDescription::BlockVariable': names
+      'QShaderDescription::BlockVariable', which stands beside this class
+      inside 'QShaderDescription' and cannot be named from here.
 
     What to expect
     --------------
@@ -709,6 +1407,14 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShaderDescription::PushConstantBlock, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    name = Field()
+    size = Field()
 
     #  Virtual Variables
 
@@ -716,9 +1422,70 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::PushConstantBlock::name' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::PushConstantBlock. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::PushConstantBlock::name
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription17PushConstantBlock4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::PushConstantBlock::size'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::PushConstantBlock::size
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription17PushConstantBlock4size',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::PushConstantBlock::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::PushConstantBlock::name
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription17PushConstantBlock4name',
+          self._valueOf(value),
+      )
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::PushConstantBlock::size'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member int
+      #      QShaderDescription::PushConstantBlock::size
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription17PushConstantBlock4size', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,9 +1495,63 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PushConstantBlock:
+      """
+      Gives a new QShaderDescription::PushConstantBlock made by Qt's copy
+      constructor: a C++ QShaderDescription::PushConstantBlock of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QShaderDescription.PushConstantBlock(self)
+
+    def __deepcopy__(self, memo: dict) -> PushConstantBlock:
+      """As '__copy__': C++ copies a QShaderDescription::PushConstantBlock whole."""
+      return QShaderDescription.PushConstantBlock(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::PushConstantBlock::PushConstantBlock()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-pushconstantblock.html
+      """
+      #  QShaderDescription::PushConstantBlock::PushConstantBlock()
+      self._noteCreation(
+          QShaderDescription.PushConstantBlock, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription17PushConstantBlockC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderDescription.PushConstantBlock) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::PushConstantBlock::PushConstantBlock(const
+      QShaderDescription::PushConstantBlock &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-pushconstantblock.html
+
+      Parameters
+      ----------
+
+      other : QShaderDescription.PushConstantBlock
+        Passed on as a value: Qt reads the C++
+        QShaderDescription::PushConstantBlock, which stays Python's own.
+      """
+      #  QShaderDescription::PushConstantBlock::PushConstantBlock(const
+      #      QShaderDescription::PushConstantBlock &other)
+      self._noteCreation(
+          QShaderDescription.PushConstantBlock, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription17PushConstantBlockC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -752,6 +1573,19 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QShaderDescription::PushConstantBlock>': the list of
+  #  QShaderDescription::PushConstantBlock, which 'QList[PushConstantBlock]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QShaderDescription::PushConstantBlock.
+  QList.createKind(
+      PushConstantBlock, 'value',
+      make='ritual_list_make_QShaderDescription__PushConstantBlock',
+      add='ritual_list_add_QShaderDescription__PushConstantBlock',
+      size='ritual_list_size_QShaderDescription__PushConstantBlock',
+      at='ritual_list_at_QShaderDescription__PushConstantBlock',
+      drop='ritual_list_drop_QShaderDescription__PushConstantBlock',
+  )
+
   class StorageBlock(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QShaderDescription::StorageBlock: a plain Python
@@ -765,9 +1599,11 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShaderDescription::StorageBlock yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QShaderDescription::StorageBlock yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShaderDescription::StorageBlock that Python can read are attributes, 6
+    in all: 'blockName', 'instanceName', 'knownSize', 'binding',
+    'descriptorSet', 'runtimeArrayStride'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -775,6 +1611,14 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     - Qt's 'QShaderDescription::StorageBlock::~StorageBlock()': the
       destructor: Python removes its C++ QShaderDescription::StorageBlock by
       it, and has no other use for it.
+    - Qt's 'reads the data member QList<BlockVariable>
+      QShaderDescription::StorageBlock::members': a list of
+      'QShaderDescription::BlockVariable': names
+      'QShaderDescription::BlockVariable', which stands beside this class
+      inside 'QShaderDescription' and cannot be named from here.
+    - Qt's 'reads the data member QualifierFlags
+      QShaderDescription::StorageBlock::qualifierFlags': gives the enum
+      'QShaderDescription::QualifierFlag', whose class cannot be named here.
 
     What to expect
     --------------
@@ -813,6 +1657,18 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShaderDescription::StorageBlock, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    blockName = Field()
+    instanceName = Field()
+    knownSize = Field()
+    binding = Field()
+    descriptorSet = Field()
+    runtimeArrayStride = Field()
 
     #  Virtual Variables
 
@@ -820,9 +1676,186 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @blockName.GET
+    def _getBlockName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::StorageBlock::blockName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::StorageBlock. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::StorageBlock::blockName
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription12StorageBlock9blockName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @instanceName.GET
+    def _getInstanceName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::StorageBlock::instanceName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::StorageBlock. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::StorageBlock::instanceName
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription12StorageBlock12instanceName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @knownSize.GET
+    def _getKnownSize(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::StorageBlock::knownSize'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::StorageBlock::knownSize
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12StorageBlock9knownSize',
+      )
+
+    @binding.GET
+    def _getBinding(self) -> int:
+      """
+      Reads Qt's data member 'int QShaderDescription::StorageBlock::binding'.
+      """
+      #  reads the data member int QShaderDescription::StorageBlock::binding
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12StorageBlock7binding',
+      )
+
+    @descriptorSet.GET
+    def _getDescriptorSet(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::StorageBlock::descriptorSet'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::StorageBlock::descriptorSet
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12StorageBlock13descriptorSet',
+      )
+
+    @runtimeArrayStride.GET
+    def _getRuntimeArrayStride(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::StorageBlock::runtimeArrayStride'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::StorageBlock::runtimeArrayStride
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12StorageBlock18runtimeArrayStrid'
+          'e',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @blockName.SET
+    def _setBlockName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::StorageBlock::blockName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('blockName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::StorageBlock::blockName
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12StorageBlock9blockName',
+          self._valueOf(value),
+      )
+
+    @instanceName.SET
+    def _setInstanceName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::StorageBlock::instanceName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('instanceName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::StorageBlock::instanceName
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12StorageBlock12instanceName',
+          self._valueOf(value),
+      )
+
+    @knownSize.SET
+    def _setKnownSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::StorageBlock::knownSize'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('knownSize', value, int)
+      #  writes the data member int
+      #      QShaderDescription::StorageBlock::knownSize
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12StorageBlock9knownSize', value,
+      )
+
+    @binding.SET
+    def _setBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::StorageBlock::binding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('binding', value, int)
+      #  writes the data member int QShaderDescription::StorageBlock::binding
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12StorageBlock7binding', value,
+      )
+
+    @descriptorSet.SET
+    def _setDescriptorSet(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::StorageBlock::descriptorSet'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('descriptorSet', value, int)
+      #  writes the data member int
+      #      QShaderDescription::StorageBlock::descriptorSet
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12StorageBlock13descriptorSet',
+          value,
+      )
+
+    @runtimeArrayStride.SET
+    def _setRuntimeArrayStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::StorageBlock::runtimeArrayStride'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('runtimeArrayStride', value, int)
+      #  writes the data member int
+      #      QShaderDescription::StorageBlock::runtimeArrayStride
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12StorageBlock18runtimeArrayStrid'
+          'e',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -832,9 +1865,63 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> StorageBlock:
+      """
+      Gives a new QShaderDescription::StorageBlock made by Qt's copy
+      constructor: a C++ QShaderDescription::StorageBlock of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QShaderDescription.StorageBlock(self)
+
+    def __deepcopy__(self, memo: dict) -> StorageBlock:
+      """As '__copy__': C++ copies a QShaderDescription::StorageBlock whole."""
+      return QShaderDescription.StorageBlock(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::StorageBlock::StorageBlock()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-storageblock.html
+      """
+      #  QShaderDescription::StorageBlock::StorageBlock()
+      self._noteCreation(
+          QShaderDescription.StorageBlock, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription12StorageBlockC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderDescription.StorageBlock) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::StorageBlock::StorageBlock(const
+      QShaderDescription::StorageBlock &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-storageblock.html
+
+      Parameters
+      ----------
+
+      other : QShaderDescription.StorageBlock
+        Passed on as a value: Qt reads the C++
+        QShaderDescription::StorageBlock, which stays Python's own.
+      """
+      #  QShaderDescription::StorageBlock::StorageBlock(const
+      #      QShaderDescription::StorageBlock &other)
+      self._noteCreation(
+          QShaderDescription.StorageBlock, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription12StorageBlockC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -856,6 +1943,19 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QShaderDescription::StorageBlock>': the list of
+  #  QShaderDescription::StorageBlock, which 'QList[StorageBlock]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QShaderDescription::StorageBlock.
+  QList.createKind(
+      StorageBlock, 'value',
+      make='ritual_list_make_QShaderDescription__StorageBlock',
+      add='ritual_list_add_QShaderDescription__StorageBlock',
+      size='ritual_list_size_QShaderDescription__StorageBlock',
+      at='ritual_list_at_QShaderDescription__StorageBlock',
+      drop='ritual_list_drop_QShaderDescription__StorageBlock',
+  )
+
   class UniformBlock(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QShaderDescription::UniformBlock: a plain Python
@@ -869,9 +1969,11 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QShaderDescription::UniformBlock yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QShaderDescription::UniformBlock yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QShaderDescription::UniformBlock that Python can read are attributes, 5
+    in all: 'blockName', 'structName', 'size', 'binding', 'descriptorSet';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -879,6 +1981,11 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     - Qt's 'QShaderDescription::UniformBlock::~UniformBlock()': the
       destructor: Python removes its C++ QShaderDescription::UniformBlock by
       it, and has no other use for it.
+    - Qt's 'reads the data member QList<BlockVariable>
+      QShaderDescription::UniformBlock::members': a list of
+      'QShaderDescription::BlockVariable': names
+      'QShaderDescription::BlockVariable', which stands beside this class
+      inside 'QShaderDescription' and cannot be named from here.
 
     What to expect
     --------------
@@ -917,6 +2024,17 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QShaderDescription::UniformBlock, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    blockName = Field()
+    structName = Field()
+    size = Field()
+    binding = Field()
+    descriptorSet = Field()
 
     #  Virtual Variables
 
@@ -924,9 +2042,152 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @blockName.GET
+    def _getBlockName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::UniformBlock::blockName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::UniformBlock. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::UniformBlock::blockName
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription12UniformBlock9blockName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @structName.GET
+    def _getStructName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QShaderDescription::UniformBlock::structName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QShaderDescription::UniformBlock. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QShaderDescription::UniformBlock::structName
+      address = self.uglySide.call(
+          'ritual_get_18QShaderDescription12UniformBlock10structName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'int QShaderDescription::UniformBlock::size'.
+      """
+      #  reads the data member int QShaderDescription::UniformBlock::size
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12UniformBlock4size',
+      )
+
+    @binding.GET
+    def _getBinding(self) -> int:
+      """
+      Reads Qt's data member 'int QShaderDescription::UniformBlock::binding'.
+      """
+      #  reads the data member int QShaderDescription::UniformBlock::binding
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12UniformBlock7binding',
+      )
+
+    @descriptorSet.GET
+    def _getDescriptorSet(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QShaderDescription::UniformBlock::descriptorSet'.
+      """
+      #  reads the data member int
+      #      QShaderDescription::UniformBlock::descriptorSet
+      return self.uglySide.call(
+          'ritual_get_18QShaderDescription12UniformBlock13descriptorSet',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @blockName.SET
+    def _setBlockName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::UniformBlock::blockName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('blockName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::UniformBlock::blockName
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12UniformBlock9blockName',
+          self._valueOf(value),
+      )
+
+    @structName.SET
+    def _setStructName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QShaderDescription::UniformBlock::structName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('structName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QShaderDescription::UniformBlock::structName
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12UniformBlock10structName',
+          self._valueOf(value),
+      )
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QShaderDescription::UniformBlock::size'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member int QShaderDescription::UniformBlock::size
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12UniformBlock4size', value,
+      )
+
+    @binding.SET
+    def _setBinding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::UniformBlock::binding'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('binding', value, int)
+      #  writes the data member int QShaderDescription::UniformBlock::binding
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12UniformBlock7binding', value,
+      )
+
+    @descriptorSet.SET
+    def _setDescriptorSet(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QShaderDescription::UniformBlock::descriptorSet'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('descriptorSet', value, int)
+      #  writes the data member int
+      #      QShaderDescription::UniformBlock::descriptorSet
+      self.uglySide.call(
+          'ritual_set_18QShaderDescription12UniformBlock13descriptorSet',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -936,9 +2197,63 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UniformBlock:
+      """
+      Gives a new QShaderDescription::UniformBlock made by Qt's copy
+      constructor: a C++ QShaderDescription::UniformBlock of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QShaderDescription.UniformBlock(self)
+
+    def __deepcopy__(self, memo: dict) -> UniformBlock:
+      """As '__copy__': C++ copies a QShaderDescription::UniformBlock whole."""
+      return QShaderDescription.UniformBlock(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::UniformBlock::UniformBlock()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-uniformblock.html
+      """
+      #  QShaderDescription::UniformBlock::UniformBlock()
+      self._noteCreation(
+          QShaderDescription.UniformBlock, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription12UniformBlockC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QShaderDescription.UniformBlock) -> None:
+      """
+      Notes what was given, for Qt's
+      'QShaderDescription::UniformBlock::UniformBlock(const
+      QShaderDescription::UniformBlock &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qshaderdescription-uniformblock.html
+
+      Parameters
+      ----------
+
+      other : QShaderDescription.UniformBlock
+        Passed on as a value: Qt reads the C++
+        QShaderDescription::UniformBlock, which stays Python's own.
+      """
+      #  QShaderDescription::UniformBlock::UniformBlock(const
+      #      QShaderDescription::UniformBlock &other)
+      self._noteCreation(
+          QShaderDescription.UniformBlock, lambda: Rituals.call(
+              'ritual_ZN18QShaderDescription12UniformBlockC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -959,6 +2274,19 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QShaderDescription::UniformBlock>': the list of
+  #  QShaderDescription::UniformBlock, which 'QList[UniformBlock]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QShaderDescription::UniformBlock.
+  QList.createKind(
+      UniformBlock, 'value',
+      make='ritual_list_make_QShaderDescription__UniformBlock',
+      add='ritual_list_add_QShaderDescription__UniformBlock',
+      size='ritual_list_size_QShaderDescription__UniformBlock',
+      at='ritual_list_at_QShaderDescription__UniformBlock',
+      drop='ritual_list_drop_QShaderDescription__UniformBlock',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1021,12 +2349,30 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QShaderDescription, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QShaderDescriptionPrivate]:
+    """
+    Reads Qt's data member 'QShaderDescriptionPrivate *
+    QShaderDescription::d'.
+    """
+    #  reads the data member QShaderDescriptionPrivate *
+    #      QShaderDescription::d
+    address = self.uglySide.call('ritual_get_18QShaderDescription1d')
+    from . import QShaderDescriptionPrivate
+    return QShaderDescriptionPrivate._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -1053,6 +2399,229 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK18QShaderDescription6toJsonEv')
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  def inputVariables(self) -> QList[InOutVariable]:
+    """
+    Calls Qt's 'QList<InOutVariable> QShaderDescription::inputVariables()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#inputVariables
+
+    Returns
+    -------
+
+    QList[InOutVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<InOutVariable> QShaderDescription::inputVariables() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription14inputVariablesEv',
+    )
+    return QList[QShaderDescription.InOutVariable]._cuteOwning(address)
+
+  def outputVariables(self) -> QList[InOutVariable]:
+    """
+    Calls Qt's 'QList<InOutVariable> QShaderDescription::outputVariables()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#outputVariables
+
+    Returns
+    -------
+
+    QList[InOutVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<InOutVariable> QShaderDescription::outputVariables() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription15outputVariablesEv',
+    )
+    return QList[QShaderDescription.InOutVariable]._cuteOwning(address)
+
+  def uniformBlocks(self) -> QList[UniformBlock]:
+    """
+    Calls Qt's 'QList<UniformBlock> QShaderDescription::uniformBlocks()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#uniformBlocks
+
+    Returns
+    -------
+
+    QList[UniformBlock]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<UniformBlock> QShaderDescription::uniformBlocks() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription13uniformBlocksEv',
+    )
+    return QList[QShaderDescription.UniformBlock]._cuteOwning(address)
+
+  def pushConstantBlocks(self) -> QList[PushConstantBlock]:
+    """
+    Calls Qt's 'QList<PushConstantBlock>
+    QShaderDescription::pushConstantBlocks() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#pushConstantBlocks
+
+    Returns
+    -------
+
+    QList[PushConstantBlock]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<PushConstantBlock> QShaderDescription::pushConstantBlocks()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription18pushConstantBlocksEv',
+    )
+    return QList[QShaderDescription.PushConstantBlock]._cuteOwning(address)
+
+  def storageBlocks(self) -> QList[StorageBlock]:
+    """
+    Calls Qt's 'QList<StorageBlock> QShaderDescription::storageBlocks()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#storageBlocks
+
+    Returns
+    -------
+
+    QList[StorageBlock]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<StorageBlock> QShaderDescription::storageBlocks() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription13storageBlocksEv',
+    )
+    return QList[QShaderDescription.StorageBlock]._cuteOwning(address)
+
+  def combinedImageSamplers(self) -> QList[InOutVariable]:
+    """
+    Calls Qt's 'QList<InOutVariable>
+    QShaderDescription::combinedImageSamplers() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#combinedImageSamplers
+
+    Returns
+    -------
+
+    QList[InOutVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<InOutVariable> QShaderDescription::combinedImageSamplers() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription21combinedImageSamplersEv',
+    )
+    return QList[QShaderDescription.InOutVariable]._cuteOwning(address)
+
+  def separateImages(self) -> QList[InOutVariable]:
+    """
+    Calls Qt's 'QList<InOutVariable> QShaderDescription::separateImages()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#separateImages
+
+    Returns
+    -------
+
+    QList[InOutVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<InOutVariable> QShaderDescription::separateImages() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription14separateImagesEv',
+    )
+    return QList[QShaderDescription.InOutVariable]._cuteOwning(address)
+
+  def separateSamplers(self) -> QList[InOutVariable]:
+    """
+    Calls Qt's 'QList<InOutVariable> QShaderDescription::separateSamplers()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#separateSamplers
+
+    Returns
+    -------
+
+    QList[InOutVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<InOutVariable> QShaderDescription::separateSamplers() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription16separateSamplersEv',
+    )
+    return QList[QShaderDescription.InOutVariable]._cuteOwning(address)
+
+  def storageImages(self) -> QList[InOutVariable]:
+    """
+    Calls Qt's 'QList<InOutVariable> QShaderDescription::storageImages()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#storageImages
+
+    Returns
+    -------
+
+    QList[InOutVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<InOutVariable> QShaderDescription::storageImages() const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription13storageImagesEv',
+    )
+    return QList[QShaderDescription.InOutVariable]._cuteOwning(address)
+
+  def inputBuiltinVariables(self) -> QList[BuiltinVariable]:
+    """
+    Calls Qt's 'QList<BuiltinVariable>
+    QShaderDescription::inputBuiltinVariables() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#inputBuiltinVariables
+
+    Returns
+    -------
+
+    QList[BuiltinVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<BuiltinVariable> QShaderDescription::inputBuiltinVariables()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription21inputBuiltinVariablesEv',
+    )
+    return QList[QShaderDescription.BuiltinVariable]._cuteOwning(address)
+
+  def outputBuiltinVariables(self) -> QList[BuiltinVariable]:
+    """
+    Calls Qt's 'QList<BuiltinVariable>
+    QShaderDescription::outputBuiltinVariables() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdescription.html#outputBuiltinVariables
+
+    Returns
+    -------
+
+    QList[BuiltinVariable]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<BuiltinVariable> QShaderDescription::outputBuiltinVariables()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK18QShaderDescription22outputBuiltinVariablesEv',
+    )
+    return QList[QShaderDescription.BuiltinVariable]._cuteOwning(address)
 
   def tessellationOutputVertexCount(self) -> int:
     """
@@ -1136,6 +2705,22 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QShaderDescriptionPrivate) -> None:
+    """
+    Writes Qt's data member 'QShaderDescriptionPrivate *
+    QShaderDescription::d'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QShaderDescriptionPrivate
+    if not isinstance(value, (QShaderDescriptionPrivate, NoneType)):
+      raise TypeException('d', value, QShaderDescriptionPrivate, NoneType)
+    #  writes the data member QShaderDescriptionPrivate *
+    #      QShaderDescription::d
+    self.uglySide.call(
+        'ritual_set_18QShaderDescription1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1143,6 +2728,18 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QShaderDescription:
+    """
+    Gives a new QShaderDescription made by Qt's copy constructor: a C++
+    QShaderDescription of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QShaderDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderDescription:
+    """As '__copy__': C++ copies a QShaderDescription whole."""
+    return QShaderDescription(self)
 
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
@@ -1310,18 +2907,6 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
-  def combinedImageSamplers(*__, **_) -> Never:
-    """
-    Qt's 'QList<InOutVariable> QShaderDescription::combinedImageSamplers()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.combinedImageSamplers' has no cute function "
-        "yet. Qt's 'QList<InOutVariable> "
-        "QShaderDescription::combinedImageSamplers() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def computeShaderLocalSize(*__, **_) -> Never:
     """
     Qt's 'std::array<uint, 3> QShaderDescription::computeShaderLocalSize()
@@ -1332,116 +2917,3 @@ class QShaderDescription(CuteMixin, metaclass=MetaCute):
         "yet. Qt's 'std::array<uint, 3> "
         "QShaderDescription::computeShaderLocalSize() const': gives a type "
         "Python has no way to take yet.")
-
-  @staticmethod
-  def inputBuiltinVariables(*__, **_) -> Never:
-    """
-    Qt's 'QList<BuiltinVariable> QShaderDescription::inputBuiltinVariables()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.inputBuiltinVariables' has no cute function "
-        "yet. Qt's 'QList<BuiltinVariable> "
-        "QShaderDescription::inputBuiltinVariables() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def inputVariables(*__, **_) -> Never:
-    """
-    Qt's 'QList<InOutVariable> QShaderDescription::inputVariables() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.inputVariables' has no cute function yet. Qt's "
-        "'QList<InOutVariable> QShaderDescription::inputVariables() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def outputBuiltinVariables(*__, **_) -> Never:
-    """
-    Qt's 'QList<BuiltinVariable> QShaderDescription::outputBuiltinVariables()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.outputBuiltinVariables' has no cute function "
-        "yet. Qt's 'QList<BuiltinVariable> "
-        "QShaderDescription::outputBuiltinVariables() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def outputVariables(*__, **_) -> Never:
-    """
-    Qt's 'QList<InOutVariable> QShaderDescription::outputVariables() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.outputVariables' has no cute function yet. "
-        "Qt's 'QList<InOutVariable> QShaderDescription::outputVariables() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def pushConstantBlocks(*__, **_) -> Never:
-    """
-    Qt's 'QList<PushConstantBlock> QShaderDescription::pushConstantBlocks()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.pushConstantBlocks' has no cute function yet. "
-        "Qt's 'QList<PushConstantBlock> "
-        "QShaderDescription::pushConstantBlocks() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def separateImages(*__, **_) -> Never:
-    """
-    Qt's 'QList<InOutVariable> QShaderDescription::separateImages() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.separateImages' has no cute function yet. Qt's "
-        "'QList<InOutVariable> QShaderDescription::separateImages() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def separateSamplers(*__, **_) -> Never:
-    """
-    Qt's 'QList<InOutVariable> QShaderDescription::separateSamplers() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.separateSamplers' has no cute function yet. "
-        "Qt's 'QList<InOutVariable> QShaderDescription::separateSamplers() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def storageBlocks(*__, **_) -> Never:
-    """
-    Qt's 'QList<StorageBlock> QShaderDescription::storageBlocks() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.storageBlocks' has no cute function yet. Qt's "
-        "'QList<StorageBlock> QShaderDescription::storageBlocks() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def storageImages(*__, **_) -> Never:
-    """
-    Qt's 'QList<InOutVariable> QShaderDescription::storageImages() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.storageImages' has no cute function yet. Qt's "
-        "'QList<InOutVariable> QShaderDescription::storageImages() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def uniformBlocks(*__, **_) -> Never:
-    """
-    Qt's 'QList<UniformBlock> QShaderDescription::uniformBlocks() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QShaderDescription.uniformBlocks' has no cute function yet. Qt's "
-        "'QList<UniformBlock> QShaderDescription::uniformBlocks() const': "
-        "gives a type Python has no way to take yet.")

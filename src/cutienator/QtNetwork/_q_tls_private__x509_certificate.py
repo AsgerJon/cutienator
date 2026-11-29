@@ -62,6 +62,13 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const': gives
     'void', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 28 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -74,8 +81,8 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QTlsPrivate::X509Certificate.
   - Each name of Qt's QTlsPrivate::X509Certificate that has no cute function
-    yet, 'handle', 'subjectAlternativeNames', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'handle', 'subjectAlternativeNames', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -803,6 +810,19 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QTlsPrivate::X509Certificate::X509Certificate()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QTlsPrivate.X509Certificate.__init__' has no cute function yet. "
+        "Qt's 'QTlsPrivate::X509Certificate::X509Certificate()': the class "
+        "is abstract, so C++ cannot make one, and the C++ class of ours "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -295,3 +295,89 @@ bool ritual_own_ZNK29QSGRhiDistanceFieldGlyphCache31screenSpaceDerivativesSuppor
     const QSGRhiDistanceFieldGlyphCache *self) {
   return self->QSGRhiDistanceFieldGlyphCache::screenSpaceDerivativesSupported();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGRhiDistanceFieldGlyphCache::m_rc
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_29QSGRhiDistanceFieldGlyphCache4m_rc(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return self->m_rc;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGRhiDistanceFieldGlyphCache::m_rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache4m_rc(
+    QSGRhiDistanceFieldGlyphCache *self,
+    QSGDefaultRenderContext *value) {
+  self->m_rc = value;
+}
+
+//  reads the data member QRhi * QSGRhiDistanceFieldGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_29QSGRhiDistanceFieldGlyphCache5m_rhi(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGRhiDistanceFieldGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache5m_rhi(
+    QSGRhiDistanceFieldGlyphCache *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member int QSGRhiDistanceFieldGlyphCache::m_maxTextureSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QSGRhiDistanceFieldGlyphCache16m_maxTextureSize(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return self->m_maxTextureSize;
+}
+
+//  writes the data member int
+//      QSGRhiDistanceFieldGlyphCache::m_maxTextureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache16m_maxTextureSize(
+    QSGRhiDistanceFieldGlyphCache *self,
+    int value) {
+  self->m_maxTextureSize = value;
+}
+
+//  reads the data member int
+//      QSGRhiDistanceFieldGlyphCache::m_maxTextureCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QSGRhiDistanceFieldGlyphCache17m_maxTextureCount(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return self->m_maxTextureCount;
+}
+
+//  writes the data member int
+//      QSGRhiDistanceFieldGlyphCache::m_maxTextureCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache17m_maxTextureCount(
+    QSGRhiDistanceFieldGlyphCache *self,
+    int value) {
+  self->m_maxTextureCount = value;
+}
+
+//  reads the data member QSGAreaAllocator *
+//      QSGRhiDistanceFieldGlyphCache::m_areaAllocator
+extern "C" Q_DECL_EXPORT
+QSGAreaAllocator *ritual_get_29QSGRhiDistanceFieldGlyphCache15m_areaAllocator(
+    QSGRhiDistanceFieldGlyphCache *self) {
+  return self->m_areaAllocator;
+}
+
+//  writes the data member QSGAreaAllocator *
+//      QSGRhiDistanceFieldGlyphCache::m_areaAllocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGRhiDistanceFieldGlyphCache15m_areaAllocator(
+    QSGRhiDistanceFieldGlyphCache *self,
+    QSGAreaAllocator *value) {
+  self->m_areaAllocator = value;
+}

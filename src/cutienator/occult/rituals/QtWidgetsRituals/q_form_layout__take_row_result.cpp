@@ -14,3 +14,59 @@ void ritual_ZN11QFormLayout13TakeRowResultD1Ev(
 
 #endif  // QT_CONFIG(formlayout)
 #endif  // QT_CONFIG(formlayout)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(formlayout)
+#if QT_CONFIG(formlayout)
+
+//  QFormLayout::TakeRowResult::TakeRowResult()
+extern "C" Q_DECL_EXPORT
+QFormLayout::TakeRowResult *ritual_ZN11QFormLayout13TakeRowResultC1Ev() {
+  return new QFormLayout::TakeRowResult();
+}
+
+//  QFormLayout::TakeRowResult::TakeRowResult(const
+//      QFormLayout::TakeRowResult &other)
+extern "C" Q_DECL_EXPORT
+QFormLayout::TakeRowResult *ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_(
+    const QFormLayout::TakeRowResult *other) {
+  return new QFormLayout::TakeRowResult(*other);
+}
+
+//  reads the data member QLayoutItem * QFormLayout::TakeRowResult::labelItem
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_11QFormLayout13TakeRowResult9labelItem(
+    QFormLayout::TakeRowResult *self) {
+  return self->labelItem;
+}
+
+//  writes the data member QLayoutItem *
+//      QFormLayout::TakeRowResult::labelItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFormLayout13TakeRowResult9labelItem(
+    QFormLayout::TakeRowResult *self,
+    QLayoutItem *value) {
+  self->labelItem = value;
+}
+
+//  reads the data member QLayoutItem * QFormLayout::TakeRowResult::fieldItem
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_11QFormLayout13TakeRowResult9fieldItem(
+    QFormLayout::TakeRowResult *self) {
+  return self->fieldItem;
+}
+
+//  writes the data member QLayoutItem *
+//      QFormLayout::TakeRowResult::fieldItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFormLayout13TakeRowResult9fieldItem(
+    QFormLayout::TakeRowResult *self,
+    QLayoutItem *value) {
+  self->fieldItem = value;
+}
+
+#endif  // QT_CONFIG(formlayout)
+#endif  // QT_CONFIG(formlayout)

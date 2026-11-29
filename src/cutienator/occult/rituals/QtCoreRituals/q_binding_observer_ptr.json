@@ -18,6 +18,8 @@
     ],
     "ritual_ZN19QBindingObserverPtrD1Ev": ["nothing", "address"],
     "ritual_ZNK19QBindingObserverPtr7bindingEv": ["address", "address"],
-    "ritual_ZN19QBindingObserverPtrptEv": ["address", "address"]
+    "ritual_ZN19QBindingObserverPtrptEv": ["address", "address"],
+    "ritual_get_19QBindingObserverPtr1d": ["address", "address"],
+    "ritual_set_19QBindingObserverPtr1d": ["nothing", "address", "address"]
   }
 }

@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 from ..QtWidgets import QGraphicsItem, QGraphicsLineItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class LineArrowItem(QGraphicsLineItem):
 
   Every function of Qt's LineArrowItem that has a ritual and that Python can
   call so far, 3 names in all: 'mousePressEvent', 'boundingRect', 'shape'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  LineArrowItem that Python can read are attributes, 2 in all: 'm_axis',
+  'm_axisOrientation'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -84,12 +89,40 @@ class LineArrowItem(QGraphicsLineItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LineArrowItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_axis = Field()
+  m_axisOrientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.GET
+  def _getM_axis(self) -> Optional[ChartAxisElement]:
+    """
+    Reads Qt's data member 'ChartAxisElement * LineArrowItem::m_axis'.
+    """
+    #  reads the data member ChartAxisElement * LineArrowItem::m_axis
+    address = self.uglySide.call('ritual_get_13LineArrowItem6m_axis')
+    from . import ChartAxisElement
+    return ChartAxisElement._cuteAt(address)
+
+  @m_axisOrientation.GET
+  def _getM_axisOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    LineArrowItem::m_axisOrientation'.
+    """
+    #  reads the data member Qt::Orientation LineArrowItem::m_axisOrientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_13LineArrowItem17m_axisOrientation',
+    ))
 
   def boundingRect(self) -> QRectF:
     """
@@ -134,6 +167,35 @@ class LineArrowItem(QGraphicsLineItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.SET
+  def _setM_axis(self, value: ChartAxisElement) -> None:
+    """
+    Writes Qt's data member 'ChartAxisElement * LineArrowItem::m_axis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartAxisElement
+    if not isinstance(value, (ChartAxisElement, NoneType)):
+      raise TypeException('m_axis', value, ChartAxisElement, NoneType)
+    #  writes the data member ChartAxisElement * LineArrowItem::m_axis
+    self.uglySide.call(
+        'ritual_set_13LineArrowItem6m_axis', self._addressOf(value),
+    )
+
+  @m_axisOrientation.SET
+  def _setM_axisOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    LineArrowItem::m_axisOrientation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_axisOrientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      LineArrowItem::m_axisOrientation
+    self.uglySide.call(
+        'ritual_set_13LineArrowItem17m_axisOrientation', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

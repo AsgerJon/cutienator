@@ -698,3 +698,47 @@ void ritual_ZN10QDomParserD1Ev(QDomParser *self) {
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  QDomParser::QDomParser(const QDomParser &other)
+extern "C" Q_DECL_EXPORT
+QDomParser *ritual_ZN10QDomParserC1ERKS_(const QDomParser *other) {
+  return new QDomParser(*other);
+}
+
+//  reads the data member QXmlStreamReader * QDomParser::reader
+extern "C" Q_DECL_EXPORT
+QXmlStreamReader *ritual_get_10QDomParser6reader(QDomParser *self) {
+  return self->reader;
+}
+
+//  writes the data member QXmlStreamReader * QDomParser::reader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDomParser6reader(
+    QDomParser *self,
+    QXmlStreamReader *value) {
+  self->reader = value;
+}
+
+//  reads the data member QDomBuilder QDomParser::domBuilder
+extern "C" Q_DECL_EXPORT
+QDomBuilder *ritual_get_10QDomParser10domBuilder(QDomParser *self) {
+  return &self->domBuilder;
+}
+
+//  writes the data member QDomBuilder QDomParser::domBuilder
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QDomParser10domBuilder(
+    QDomParser *self,
+    const QDomBuilder *value) {
+  self->domBuilder = *value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

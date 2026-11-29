@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -78,7 +80,15 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   'updateDebugDraw', 'updateDebugDrawDesignStudio', 'setupDebugMaterials',
   'disableDebugDraw', 'matchOrphanNodes', 'matchOrphanJoints',
   'findPhysicsNodes', 'emitContactCallbacks'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QPhysicsWorld that Python
+  can read are attributes, 25 in all: 'm_joints', 'm_newPhysicsNodes',
+  'm_gravity', 'm_typicalLength', 'm_typicalSpeed', 'm_defaultDensity',
+  'm_minTimestep', 'm_maxTimestep', 'm_running', 'm_forceDebugDraw',
+  'm_hasIndividualDebugDraw', 'm_physicsInitialized', 'm_enableCCD',
+  'm_physx', 'm_viewport', 'm_debugMaterials', 'm_scene', 'm_inDesignStudio',
+  'm_numThreads', 'm_reportKinematicKinematicCollisions',
+  'm_reportStaticKinematicCollisions', 'm_timer', 'm_currTimeStep',
+  'm_frameTimings', 'm_frameFetched'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +109,9 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
     'physx::PxPhysics', which has no cute class yet.
   - Qt's 'physx::PxCooking *QPhysicsWorld::getCooking()': gives
     'physx::PxCooking', which has no cute class yet.
+  - Qt's 'reads the data member FrameAnimator *
+    QPhysicsWorld::m_frameAnimator': gives 'FrameAnimator', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -347,12 +360,295 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsWorld, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_joints = Field()
+  m_newPhysicsNodes = Field()
+  m_gravity = Field()
+  m_typicalLength = Field()
+  m_typicalSpeed = Field()
+  m_defaultDensity = Field()
+  m_minTimestep = Field()
+  m_maxTimestep = Field()
+  m_running = Field()
+  m_forceDebugDraw = Field()
+  m_hasIndividualDebugDraw = Field()
+  m_physicsInitialized = Field()
+  m_enableCCD = Field()
+  m_physx = Field()
+  m_viewport = Field()
+  m_debugMaterials = Field()
+  m_scene = Field()
+  m_inDesignStudio = Field()
+  m_numThreads = Field()
+  m_reportKinematicKinematicCollisions = Field()
+  m_reportStaticKinematicCollisions = Field()
+  m_timer = Field()
+  m_currTimeStep = Field()
+  m_frameTimings = Field()
+  m_frameFetched = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_joints.GET
+  def _getM_joints(self) -> QList[QPhysicsJoint]:
+    """
+    Reads Qt's data member 'QList<QPhysicsJoint *> QPhysicsWorld::m_joints'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsWorld. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QPhysicsJoint *> QPhysicsWorld::m_joints
+    address = self.uglySide.call('ritual_get_13QPhysicsWorld8m_joints')
+    from . import QPhysicsJoint
+    return QList[QPhysicsJoint]._cuteInside(address, self)
+
+  @m_newPhysicsNodes.GET
+  def _getM_newPhysicsNodes(self) -> QList[QAbstractPhysicsNode]:
+    """
+    Reads Qt's data member 'QList<QAbstractPhysicsNode *>
+    QPhysicsWorld::m_newPhysicsNodes' in place: what it gives stands for the
+    member itself, and a change made through it changes this QPhysicsWorld.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractPhysicsNode *>
+    #      QPhysicsWorld::m_newPhysicsNodes
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsWorld17m_newPhysicsNodes',
+    )
+    from . import QAbstractPhysicsNode
+    return QList[QAbstractPhysicsNode]._cuteInside(address, self)
+
+  @m_gravity.GET
+  def _getM_gravity(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsWorld::m_gravity' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPhysicsWorld. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsWorld::m_gravity
+    address = self.uglySide.call('ritual_get_13QPhysicsWorld9m_gravity')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_typicalLength.GET
+  def _getM_typicalLength(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsWorld::m_typicalLength'.
+    """
+    #  reads the data member float QPhysicsWorld::m_typicalLength
+    return self.uglySide.call('ritual_get_13QPhysicsWorld15m_typicalLength')
+
+  @m_typicalSpeed.GET
+  def _getM_typicalSpeed(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsWorld::m_typicalSpeed'.
+    """
+    #  reads the data member float QPhysicsWorld::m_typicalSpeed
+    return self.uglySide.call('ritual_get_13QPhysicsWorld14m_typicalSpeed')
+
+  @m_defaultDensity.GET
+  def _getM_defaultDensity(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsWorld::m_defaultDensity'.
+    """
+    #  reads the data member float QPhysicsWorld::m_defaultDensity
+    return self.uglySide.call('ritual_get_13QPhysicsWorld16m_defaultDensity')
+
+  @m_minTimestep.GET
+  def _getM_minTimestep(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsWorld::m_minTimestep'.
+    """
+    #  reads the data member float QPhysicsWorld::m_minTimestep
+    return self.uglySide.call('ritual_get_13QPhysicsWorld13m_minTimestep')
+
+  @m_maxTimestep.GET
+  def _getM_maxTimestep(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsWorld::m_maxTimestep'.
+    """
+    #  reads the data member float QPhysicsWorld::m_maxTimestep
+    return self.uglySide.call('ritual_get_13QPhysicsWorld13m_maxTimestep')
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_running'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_running
+    return self.uglySide.call('ritual_get_13QPhysicsWorld9m_running')
+
+  @m_forceDebugDraw.GET
+  def _getM_forceDebugDraw(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_forceDebugDraw'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_forceDebugDraw
+    return self.uglySide.call('ritual_get_13QPhysicsWorld16m_forceDebugDraw')
+
+  @m_hasIndividualDebugDraw.GET
+  def _getM_hasIndividualDebugDraw(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_hasIndividualDebugDraw'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_hasIndividualDebugDraw
+    return self.uglySide.call(
+        'ritual_get_13QPhysicsWorld24m_hasIndividualDebugDraw',
+    )
+
+  @m_physicsInitialized.GET
+  def _getM_physicsInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_physicsInitialized'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_physicsInitialized
+    return self.uglySide.call(
+        'ritual_get_13QPhysicsWorld20m_physicsInitialized',
+    )
+
+  @m_enableCCD.GET
+  def _getM_enableCCD(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_enableCCD'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_enableCCD
+    return self.uglySide.call('ritual_get_13QPhysicsWorld11m_enableCCD')
+
+  @m_physx.GET
+  def _getM_physx(self) -> Optional[QPhysXWorld]:
+    """
+    Reads Qt's data member 'QPhysXWorld * QPhysicsWorld::m_physx'.
+    """
+    #  reads the data member QPhysXWorld * QPhysicsWorld::m_physx
+    address = self.uglySide.call('ritual_get_13QPhysicsWorld7m_physx')
+    from . import QPhysXWorld
+    return QPhysXWorld._cuteAt(address)
+
+  @m_viewport.GET
+  def _getM_viewport(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QPhysicsWorld::m_viewport'.
+    """
+    #  reads the data member QQuick3DNode * QPhysicsWorld::m_viewport
+    address = self.uglySide.call('ritual_get_13QPhysicsWorld10m_viewport')
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_debugMaterials.GET
+  def _getM_debugMaterials(self) -> QList[QQuick3DPrincipledMaterial]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DPrincipledMaterial *>
+    QPhysicsWorld::m_debugMaterials' in place: what it gives stands for the
+    member itself, and a change made through it changes this QPhysicsWorld.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DPrincipledMaterial *>
+    #      QPhysicsWorld::m_debugMaterials
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsWorld16m_debugMaterials',
+    )
+    from ..QtQuick3D import QQuick3DPrincipledMaterial
+    return QList[QQuick3DPrincipledMaterial]._cuteInside(address, self)
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * QPhysicsWorld::m_scene'.
+    """
+    #  reads the data member QQuick3DNode * QPhysicsWorld::m_scene
+    address = self.uglySide.call('ritual_get_13QPhysicsWorld7m_scene')
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_inDesignStudio.GET
+  def _getM_inDesignStudio(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_inDesignStudio'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_inDesignStudio
+    return self.uglySide.call('ritual_get_13QPhysicsWorld16m_inDesignStudio')
+
+  @m_numThreads.GET
+  def _getM_numThreads(self) -> int:
+    """
+    Reads Qt's data member 'int QPhysicsWorld::m_numThreads'.
+    """
+    #  reads the data member int QPhysicsWorld::m_numThreads
+    return self.uglySide.call('ritual_get_13QPhysicsWorld12m_numThreads')
+
+  @m_reportKinematicKinematicCollisions.GET
+  def _getM_reportKinematicKinematicCollisions(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPhysicsWorld::m_reportKinematicKinematicCollisions'.
+    """
+    #  reads the data member bool
+    #      QPhysicsWorld::m_reportKinematicKinematicCollisions
+    return self.uglySide.call(
+        'ritual_get_13QPhysicsWorld36m_reportKinematicKinematicCollisions',
+    )
+
+  @m_reportStaticKinematicCollisions.GET
+  def _getM_reportStaticKinematicCollisions(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPhysicsWorld::m_reportStaticKinematicCollisions'.
+    """
+    #  reads the data member bool
+    #      QPhysicsWorld::m_reportStaticKinematicCollisions
+    return self.uglySide.call(
+        'ritual_get_13QPhysicsWorld33m_reportStaticKinematicCollisions',
+    )
+
+  @m_timer.GET
+  def _getM_timer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QPhysicsWorld::m_timer' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPhysicsWorld. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer QPhysicsWorld::m_timer
+    address = self.uglySide.call('ritual_get_13QPhysicsWorld7m_timer')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_currTimeStep.GET
+  def _getM_currTimeStep(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsWorld::m_currTimeStep'.
+    """
+    #  reads the data member float QPhysicsWorld::m_currTimeStep
+    return self.uglySide.call('ritual_get_13QPhysicsWorld14m_currTimeStep')
+
+  @m_frameTimings.GET
+  def _getM_frameTimings(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float> QPhysicsWorld::m_frameTimings' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsWorld. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<float> QPhysicsWorld::m_frameTimings
+    address = self.uglySide.call(
+        'ritual_get_13QPhysicsWorld14m_frameTimings',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_frameFetched.GET
+  def _getM_frameFetched(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPhysicsWorld::m_frameFetched'.
+    """
+    #  reads the data member bool QPhysicsWorld::m_frameFetched
+    return self.uglySide.call('ritual_get_13QPhysicsWorld14m_frameFetched')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -534,6 +830,343 @@ class QPhysicsWorld(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_joints.SET
+  def _setM_joints(self, value: QList[QPhysicsJoint]) -> None:
+    """
+    Writes Qt's data member 'QList<QPhysicsJoint *> QPhysicsWorld::m_joints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPhysicsJoint
+    if isinstance(value, (list, tuple)):
+      value = QList[QPhysicsJoint](value)
+    if not isinstance(value, QList[QPhysicsJoint]):
+      raise TypeException('m_joints', value, QList[QPhysicsJoint])
+    #  writes the data member QList<QPhysicsJoint *> QPhysicsWorld::m_joints
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld8m_joints', self._valueOf(value),
+    )
+
+  @m_newPhysicsNodes.SET
+  def _setM_newPhysicsNodes(
+      self,
+      value: QList[QAbstractPhysicsNode],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractPhysicsNode *>
+    QPhysicsWorld::m_newPhysicsNodes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractPhysicsNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractPhysicsNode](value)
+    if not isinstance(value, QList[QAbstractPhysicsNode]):
+      raise TypeException(
+          'm_newPhysicsNodes', value, QList[QAbstractPhysicsNode])
+    #  writes the data member QList<QAbstractPhysicsNode *>
+    #      QPhysicsWorld::m_newPhysicsNodes
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld17m_newPhysicsNodes',
+        self._valueOf(value),
+    )
+
+  @m_gravity.SET
+  def _setM_gravity(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsWorld::m_gravity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_gravity', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsWorld::m_gravity
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld9m_gravity', self._valueOf(value),
+    )
+
+  @m_typicalLength.SET
+  def _setM_typicalLength(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsWorld::m_typicalLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_typicalLength', value, int, float)
+    #  writes the data member float QPhysicsWorld::m_typicalLength
+    self.uglySide.call('ritual_set_13QPhysicsWorld15m_typicalLength', value)
+
+  @m_typicalSpeed.SET
+  def _setM_typicalSpeed(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsWorld::m_typicalSpeed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_typicalSpeed', value, int, float)
+    #  writes the data member float QPhysicsWorld::m_typicalSpeed
+    self.uglySide.call('ritual_set_13QPhysicsWorld14m_typicalSpeed', value)
+
+  @m_defaultDensity.SET
+  def _setM_defaultDensity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsWorld::m_defaultDensity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_defaultDensity', value, int, float)
+    #  writes the data member float QPhysicsWorld::m_defaultDensity
+    self.uglySide.call('ritual_set_13QPhysicsWorld16m_defaultDensity', value)
+
+  @m_minTimestep.SET
+  def _setM_minTimestep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsWorld::m_minTimestep'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minTimestep', value, int, float)
+    #  writes the data member float QPhysicsWorld::m_minTimestep
+    self.uglySide.call('ritual_set_13QPhysicsWorld13m_minTimestep', value)
+
+  @m_maxTimestep.SET
+  def _setM_maxTimestep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsWorld::m_maxTimestep'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxTimestep', value, int, float)
+    #  writes the data member float QPhysicsWorld::m_maxTimestep
+    self.uglySide.call('ritual_set_13QPhysicsWorld13m_maxTimestep', value)
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_running'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_running
+    self.uglySide.call('ritual_set_13QPhysicsWorld9m_running', value)
+
+  @m_forceDebugDraw.SET
+  def _setM_forceDebugDraw(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_forceDebugDraw'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_forceDebugDraw', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_forceDebugDraw
+    self.uglySide.call('ritual_set_13QPhysicsWorld16m_forceDebugDraw', value)
+
+  @m_hasIndividualDebugDraw.SET
+  def _setM_hasIndividualDebugDraw(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_hasIndividualDebugDraw'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasIndividualDebugDraw', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_hasIndividualDebugDraw
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld24m_hasIndividualDebugDraw', value,
+    )
+
+  @m_physicsInitialized.SET
+  def _setM_physicsInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_physicsInitialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_physicsInitialized', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_physicsInitialized
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld20m_physicsInitialized', value,
+    )
+
+  @m_enableCCD.SET
+  def _setM_enableCCD(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_enableCCD'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enableCCD', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_enableCCD
+    self.uglySide.call('ritual_set_13QPhysicsWorld11m_enableCCD', value)
+
+  @m_physx.SET
+  def _setM_physx(self, value: QPhysXWorld) -> None:
+    """
+    Writes Qt's data member 'QPhysXWorld * QPhysicsWorld::m_physx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPhysXWorld
+    if not isinstance(value, (QPhysXWorld, NoneType)):
+      raise TypeException('m_physx', value, QPhysXWorld, NoneType)
+    #  writes the data member QPhysXWorld * QPhysicsWorld::m_physx
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld7m_physx', self._addressOf(value),
+    )
+
+  @m_viewport.SET
+  def _setM_viewport(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QPhysicsWorld::m_viewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_viewport', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QPhysicsWorld::m_viewport
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld10m_viewport', self._addressOf(value),
+    )
+
+  @m_debugMaterials.SET
+  def _setM_debugMaterials(
+      self,
+      value: QList[QQuick3DPrincipledMaterial],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DPrincipledMaterial *>
+    QPhysicsWorld::m_debugMaterials'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DPrincipledMaterial
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DPrincipledMaterial](value)
+    if not isinstance(value, QList[QQuick3DPrincipledMaterial]):
+      raise TypeException(
+          'm_debugMaterials', value, QList[QQuick3DPrincipledMaterial])
+    #  writes the data member QVector<QQuick3DPrincipledMaterial *>
+    #      QPhysicsWorld::m_debugMaterials
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld16m_debugMaterials', self._valueOf(value),
+    )
+
+  @m_scene.SET
+  def _setM_scene(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * QPhysicsWorld::m_scene'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_scene', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * QPhysicsWorld::m_scene
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld7m_scene', self._addressOf(value),
+    )
+
+  @m_inDesignStudio.SET
+  def _setM_inDesignStudio(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_inDesignStudio'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inDesignStudio', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_inDesignStudio
+    self.uglySide.call('ritual_set_13QPhysicsWorld16m_inDesignStudio', value)
+
+  @m_numThreads.SET
+  def _setM_numThreads(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPhysicsWorld::m_numThreads'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_numThreads', value, int)
+    #  writes the data member int QPhysicsWorld::m_numThreads
+    self.uglySide.call('ritual_set_13QPhysicsWorld12m_numThreads', value)
+
+  @m_reportKinematicKinematicCollisions.SET
+  def _setM_reportKinematicKinematicCollisions(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPhysicsWorld::m_reportKinematicKinematicCollisions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'm_reportKinematicKinematicCollisions', value, bool)
+    #  writes the data member bool
+    #      QPhysicsWorld::m_reportKinematicKinematicCollisions
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld36m_reportKinematicKinematicCollisions',
+        value,
+    )
+
+  @m_reportStaticKinematicCollisions.SET
+  def _setM_reportStaticKinematicCollisions(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPhysicsWorld::m_reportStaticKinematicCollisions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reportStaticKinematicCollisions', value, bool)
+    #  writes the data member bool
+    #      QPhysicsWorld::m_reportStaticKinematicCollisions
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld33m_reportStaticKinematicCollisions',
+        value,
+    )
+
+  @m_timer.SET
+  def _setM_timer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QPhysicsWorld::m_timer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QPhysicsWorld::m_timer
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld7m_timer', self._valueOf(value),
+    )
+
+  @m_currTimeStep.SET
+  def _setM_currTimeStep(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsWorld::m_currTimeStep'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_currTimeStep', value, int, float)
+    #  writes the data member float QPhysicsWorld::m_currTimeStep
+    self.uglySide.call('ritual_set_13QPhysicsWorld14m_currTimeStep', value)
+
+  @m_frameTimings.SET
+  def _setM_frameTimings(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float> QPhysicsWorld::m_frameTimings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_frameTimings', value, QList['float'])
+    #  writes the data member QList<float> QPhysicsWorld::m_frameTimings
+    self.uglySide.call(
+        'ritual_set_13QPhysicsWorld14m_frameTimings', self._valueOf(value),
+    )
+
+  @m_frameFetched.SET
+  def _setM_frameFetched(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPhysicsWorld::m_frameFetched'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_frameFetched', value, bool)
+    #  writes the data member bool QPhysicsWorld::m_frameFetched
+    self.uglySide.call('ritual_set_13QPhysicsWorld14m_frameFetched', value)
 
   def setHasIndividualDebugDraw(self) -> None:
     """

@@ -31,6 +31,24 @@
     ],
     "ritual_own_ZN19QtWebEngineWidgetUI19AutofillPopupWidget15keyReleaseEventEP9QKeyEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget12m_controller": [
+      "address", "address"
+    ],
+    "ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget12m_controller": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget15m_webEngineView": [
+      "address", "address"
+    ],
+    "ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget15m_webEngineView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtWebEngineWidgetUI19AutofillPopupWidget10m_listView": [
+      "address", "address"
+    ],
+    "ritual_set_19QtWebEngineWidgetUI19AutofillPopupWidget10m_listView": [
+      "nothing", "address", "address"
     ]
   }
 }

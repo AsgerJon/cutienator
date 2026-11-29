@@ -20,6 +20,24 @@
     ],
     "ritual_ZN18QBinaryJsonPrivate11MutableData7compactEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18QBinaryJsonPrivate11MutableData3ref": [
+      "address", "address"
+    ],
+    "ritual_set_18QBinaryJsonPrivate11MutableData3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QBinaryJsonPrivate11MutableData5alloc": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QBinaryJsonPrivate11MutableData5alloc": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QBinaryJsonPrivate11MutableData17compactionCounter": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QBinaryJsonPrivate11MutableData17compactionCounter": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

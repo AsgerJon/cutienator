@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -62,7 +64,10 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   'itemImplicitHeightChanged', 'itemDestroyed', 'itemVisibilityChanged',
   'maybeSubscribeToBaseLineOffsetChanges', '_q_dumpLayoutTree',
   'dumpLayoutTreeRecursive', 'updatePolish', 'invalidateSenderItem',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  'd_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickLayout that Python can read are attributes, 2 in all:
+  'm_inUpdatePolish', 'm_polishInsideUpdatePolish'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -355,12 +360,39 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLayout, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_inUpdatePolish = Field()
+  m_polishInsideUpdatePolish = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inUpdatePolish.GET
+  def _getM_inUpdatePolish(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QQuickLayout::m_inUpdatePolish'.
+    """
+    #  reads the data member unsigned int QQuickLayout::m_inUpdatePolish
+    return self.uglySide.call('ritual_get_12QQuickLayout16m_inUpdatePolish')
+
+  @m_polishInsideUpdatePolish.GET
+  def _getM_polishInsideUpdatePolish(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QQuickLayout::m_polishInsideUpdatePolish'.
+    """
+    #  reads the data member unsigned int
+    #      QQuickLayout::m_polishInsideUpdatePolish
+    return self.uglySide.call(
+        'ritual_get_12QQuickLayout26m_polishInsideUpdatePolish',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -505,6 +537,32 @@ class QQuickLayout(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inUpdatePolish.SET
+  def _setM_inUpdatePolish(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QQuickLayout::m_inUpdatePolish'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_inUpdatePolish', value, int)
+    #  writes the data member unsigned int QQuickLayout::m_inUpdatePolish
+    self.uglySide.call('ritual_set_12QQuickLayout16m_inUpdatePolish', value)
+
+  @m_polishInsideUpdatePolish.SET
+  def _setM_polishInsideUpdatePolish(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QQuickLayout::m_polishInsideUpdatePolish'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_polishInsideUpdatePolish', value, int)
+    #  writes the data member unsigned int
+    #      QQuickLayout::m_polishInsideUpdatePolish
+    self.uglySide.call(
+        'ritual_set_12QQuickLayout26m_polishInsideUpdatePolish', value,
+    )
 
   @overload(QQuickItem, Qt.Alignment)
   @overload(NoneType, Qt.Alignment)

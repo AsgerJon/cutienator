@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,11 @@ class QQuickStochasticEngine(QObject):
   'curState', 'state', 'stateIndex', 'stateCount', 'globalGoalChanged',
   'stateChanged', 'setGlobalGoal', 'updateSprites', 'addToUpdateList',
   'nextState', 'goalSeek'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickStochasticEngine that Python can
+  read are attributes, 11 in all: 'm_states', 'm_things', 'm_goals',
+  'm_duration', 'm_startTimes', 'm_advanceTimer', 'm_timeOffset',
+  'm_globalGoal', 'm_maxFrames', 'm_imageStateCount', 'm_addAdvance'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -179,12 +185,166 @@ class QQuickStochasticEngine(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStochasticEngine, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_states = Field()
+  m_things = Field()
+  m_goals = Field()
+  m_duration = Field()
+  m_startTimes = Field()
+  m_advanceTimer = Field()
+  m_timeOffset = Field()
+  m_globalGoal = Field()
+  m_maxFrames = Field()
+  m_imageStateCount = Field()
+  m_addAdvance = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_states.GET
+  def _getM_states(self) -> QList[QQuickStochasticState]:
+    """
+    Reads Qt's data member 'QList<QQuickStochasticState *>
+    QQuickStochasticEngine::m_states' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickStochasticEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickStochasticState *>
+    #      QQuickStochasticEngine::m_states
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine8m_states',
+    )
+    from . import QQuickStochasticState
+    return QList[QQuickStochasticState]._cuteInside(address, self)
+
+  @m_things.GET
+  def _getM_things(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQuickStochasticEngine::m_things' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStochasticEngine. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<int> QQuickStochasticEngine::m_things
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine8m_things',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_goals.GET
+  def _getM_goals(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQuickStochasticEngine::m_goals' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStochasticEngine. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<int> QQuickStochasticEngine::m_goals
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine7m_goals',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_duration.GET
+  def _getM_duration(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQuickStochasticEngine::m_duration' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStochasticEngine. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<int> QQuickStochasticEngine::m_duration
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine10m_duration',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_startTimes.GET
+  def _getM_startTimes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQuickStochasticEngine::m_startTimes'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStochasticEngine. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<int> QQuickStochasticEngine::m_startTimes
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine12m_startTimes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_advanceTimer.GET
+  def _getM_advanceTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QQuickStochasticEngine::m_advanceTimer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickStochasticEngine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QQuickStochasticEngine::m_advanceTimer
+    address = self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine14m_advanceTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_timeOffset.GET
+  def _getM_timeOffset(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickStochasticEngine::m_timeOffset'.
+    """
+    #  reads the data member uint QQuickStochasticEngine::m_timeOffset
+    return self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine12m_timeOffset',
+    )
+
+  @m_globalGoal.GET
+  def _getM_globalGoal(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickStochasticEngine::m_globalGoal'.
+    """
+    #  reads the data member QString QQuickStochasticEngine::m_globalGoal
+    return self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine12m_globalGoal',
+    )
+
+  @m_maxFrames.GET
+  def _getM_maxFrames(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStochasticEngine::m_maxFrames'.
+    """
+    #  reads the data member int QQuickStochasticEngine::m_maxFrames
+    return self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine11m_maxFrames',
+    )
+
+  @m_imageStateCount.GET
+  def _getM_imageStateCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStochasticEngine::m_imageStateCount'.
+    """
+    #  reads the data member int QQuickStochasticEngine::m_imageStateCount
+    return self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine17m_imageStateCount',
+    )
+
+  @m_addAdvance.GET
+  def _getM_addAdvance(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickStochasticEngine::m_addAdvance'.
+    """
+    #  reads the data member bool QQuickStochasticEngine::m_addAdvance
+    return self.uglySide.call(
+        'ritual_get_22QQuickStochasticEngine12m_addAdvance',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -330,6 +490,169 @@ class QQuickStochasticEngine(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_states.SET
+  def _setM_states(self, value: QList[QQuickStochasticState]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickStochasticState *>
+    QQuickStochasticEngine::m_states'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickStochasticState
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickStochasticState](value)
+    if not isinstance(value, QList[QQuickStochasticState]):
+      raise TypeException('m_states', value, QList[QQuickStochasticState])
+    #  writes the data member QList<QQuickStochasticState *>
+    #      QQuickStochasticEngine::m_states
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine8m_states', self._valueOf(value),
+    )
+
+  @m_things.SET
+  def _setM_things(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QQuickStochasticEngine::m_things'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_things', value, QList[int])
+    #  writes the data member QList<int> QQuickStochasticEngine::m_things
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine8m_things', self._valueOf(value),
+    )
+
+  @m_goals.SET
+  def _setM_goals(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QQuickStochasticEngine::m_goals'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_goals', value, QList[int])
+    #  writes the data member QList<int> QQuickStochasticEngine::m_goals
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine7m_goals', self._valueOf(value),
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QQuickStochasticEngine::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_duration', value, QList[int])
+    #  writes the data member QList<int> QQuickStochasticEngine::m_duration
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine10m_duration',
+        self._valueOf(value),
+    )
+
+  @m_startTimes.SET
+  def _setM_startTimes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickStochasticEngine::m_startTimes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_startTimes', value, QList[int])
+    #  writes the data member QList<int> QQuickStochasticEngine::m_startTimes
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine12m_startTimes',
+        self._valueOf(value),
+    )
+
+  @m_advanceTimer.SET
+  def _setM_advanceTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QQuickStochasticEngine::m_advanceTimer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_advanceTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QQuickStochasticEngine::m_advanceTimer
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine14m_advanceTimer',
+        self._valueOf(value),
+    )
+
+  @m_timeOffset.SET
+  def _setM_timeOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickStochasticEngine::m_timeOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeOffset', value, int)
+    #  writes the data member uint QQuickStochasticEngine::m_timeOffset
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine12m_timeOffset', value,
+    )
+
+  @m_globalGoal.SET
+  def _setM_globalGoal(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickStochasticEngine::m_globalGoal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_globalGoal', value, str)
+    #  writes the data member QString QQuickStochasticEngine::m_globalGoal
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine12m_globalGoal', value,
+    )
+
+  @m_maxFrames.SET
+  def _setM_maxFrames(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStochasticEngine::m_maxFrames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxFrames', value, int)
+    #  writes the data member int QQuickStochasticEngine::m_maxFrames
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine11m_maxFrames', value,
+    )
+
+  @m_imageStateCount.SET
+  def _setM_imageStateCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStochasticEngine::m_imageStateCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_imageStateCount', value, int)
+    #  writes the data member int QQuickStochasticEngine::m_imageStateCount
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine17m_imageStateCount', value,
+    )
+
+  @m_addAdvance.SET
+  def _setM_addAdvance(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickStochasticEngine::m_addAdvance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_addAdvance', value, bool)
+    #  writes the data member bool QQuickStochasticEngine::m_addAdvance
+    self.uglySide.call(
+        'ritual_set_22QQuickStochasticEngine12m_addAdvance', value,
+    )
 
   @overload(int)
   def setCount(self, c: int) -> None:

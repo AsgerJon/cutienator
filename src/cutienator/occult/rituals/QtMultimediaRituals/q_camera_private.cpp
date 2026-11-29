@@ -70,3 +70,74 @@ void ritual_ZN14QCameraPrivate4initERK13QCameraDevice(
     const QCameraDevice *device) {
   self->init(*device);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCameraPrivate::QCameraPrivate()
+extern "C" Q_DECL_EXPORT
+QCameraPrivate *ritual_ZN14QCameraPrivateC1Ev() {
+  return new QCameraPrivate();
+}
+
+//  reads the data member QMediaCaptureSession *
+//      QCameraPrivate::captureSession
+extern "C" Q_DECL_EXPORT
+QMediaCaptureSession *ritual_get_14QCameraPrivate14captureSession(
+    QCameraPrivate *self) {
+  return self->captureSession;
+}
+
+//  writes the data member QMediaCaptureSession *
+//      QCameraPrivate::captureSession
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCameraPrivate14captureSession(
+    QCameraPrivate *self,
+    QMediaCaptureSession *value) {
+  self->captureSession = value;
+}
+
+//  reads the data member QPlatformCamera * QCameraPrivate::control
+extern "C" Q_DECL_EXPORT
+QPlatformCamera *ritual_get_14QCameraPrivate7control(QCameraPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QPlatformCamera * QCameraPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCameraPrivate7control(
+    QCameraPrivate *self,
+    QPlatformCamera *value) {
+  self->control = value;
+}
+
+//  reads the data member QCameraDevice QCameraPrivate::cameraDevice
+extern "C" Q_DECL_EXPORT
+QCameraDevice *ritual_get_14QCameraPrivate12cameraDevice(
+    QCameraPrivate *self) {
+  return &self->cameraDevice;
+}
+
+//  writes the data member QCameraDevice QCameraPrivate::cameraDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCameraPrivate12cameraDevice(
+    QCameraPrivate *self,
+    const QCameraDevice *value) {
+  self->cameraDevice = *value;
+}
+
+//  reads the data member QCameraFormat QCameraPrivate::cameraFormat
+extern "C" Q_DECL_EXPORT
+QCameraFormat *ritual_get_14QCameraPrivate12cameraFormat(
+    QCameraPrivate *self) {
+  return &self->cameraFormat;
+}
+
+//  writes the data member QCameraFormat QCameraPrivate::cameraFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QCameraPrivate12cameraFormat(
+    QCameraPrivate *self,
+    const QCameraFormat *value) {
+  self->cameraFormat = *value;
+}

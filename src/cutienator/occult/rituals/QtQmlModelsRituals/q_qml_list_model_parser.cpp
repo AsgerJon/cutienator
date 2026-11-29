@@ -293,3 +293,28 @@ void ritual_ZN19QQmlListModelParserD1Ev(QQmlListModelParser *self) {
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  reads the data member QString QQmlListModelParser::listElementTypeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlListModelParser19listElementTypeName(
+    QQmlListModelParser *self) {
+  return new QString(self->listElementTypeName);
+}
+
+//  writes the data member QString QQmlListModelParser::listElementTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlListModelParser19listElementTypeName(
+    QQmlListModelParser *self,
+    const QString *value) {
+  self->listElementTypeName = *value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

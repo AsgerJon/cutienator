@@ -348,3 +348,95 @@ void ritual_own_ZN17QTextTablePrivate15fragmentRemovedE5QCharj(
     uint fragment) {
   self->QTextTablePrivate::fragmentRemoved(*type, fragment);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<int> QTextTablePrivate::cells
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QTextTablePrivate5cells(QTextTablePrivate *self) {
+  return &self->cells;
+}
+
+//  writes the data member QList<int> QTextTablePrivate::cells
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextTablePrivate5cells(
+    QTextTablePrivate *self,
+    const QList<int> *value) {
+  self->cells = *value;
+}
+
+//  reads the data member QList<int> QTextTablePrivate::cellIndices
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_17QTextTablePrivate11cellIndices(
+    QTextTablePrivate *self) {
+  return &self->cellIndices;
+}
+
+//  writes the data member QList<int> QTextTablePrivate::cellIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextTablePrivate11cellIndices(
+    QTextTablePrivate *self,
+    const QList<int> *value) {
+  self->cellIndices = *value;
+}
+
+//  reads the data member int QTextTablePrivate::nRows
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextTablePrivate5nRows(QTextTablePrivate *self) {
+  return self->nRows;
+}
+
+//  writes the data member int QTextTablePrivate::nRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextTablePrivate5nRows(
+    QTextTablePrivate *self,
+    int value) {
+  self->nRows = value;
+}
+
+//  reads the data member int QTextTablePrivate::nCols
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextTablePrivate5nCols(QTextTablePrivate *self) {
+  return self->nCols;
+}
+
+//  writes the data member int QTextTablePrivate::nCols
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextTablePrivate5nCols(
+    QTextTablePrivate *self,
+    int value) {
+  self->nCols = value;
+}
+
+//  reads the data member bool QTextTablePrivate::dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTextTablePrivate5dirty(QTextTablePrivate *self) {
+  return self->dirty;
+}
+
+//  writes the data member bool QTextTablePrivate::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextTablePrivate5dirty(
+    QTextTablePrivate *self,
+    bool value) {
+  self->dirty = value;
+}
+
+//  reads the data member bool QTextTablePrivate::blockFragmentUpdates
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTextTablePrivate20blockFragmentUpdates(
+    QTextTablePrivate *self) {
+  return self->blockFragmentUpdates;
+}
+
+//  writes the data member bool QTextTablePrivate::blockFragmentUpdates
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextTablePrivate20blockFragmentUpdates(
+    QTextTablePrivate *self,
+    bool value) {
+  self->blockFragmentUpdates = value;
+}

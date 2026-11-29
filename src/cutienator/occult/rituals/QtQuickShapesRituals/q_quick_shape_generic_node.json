@@ -7,6 +7,21 @@
   "sigils": {
     "ritual_take_QQuickShapeGenericNode": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN22QQuickShapeGenericNodeC1Ev": ["address"],
+    "ritual_get_22QQuickShapeGenericNode10m_fillNode": ["address", "address"],
+    "ritual_set_22QQuickShapeGenericNode10m_fillNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickShapeGenericNode12m_strokeNode": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickShapeGenericNode12m_strokeNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickShapeGenericNode6m_next": ["address", "address"],
+    "ritual_set_22QQuickShapeGenericNode6m_next": [
+      "nothing", "address", "address"
     ]
   }
 }

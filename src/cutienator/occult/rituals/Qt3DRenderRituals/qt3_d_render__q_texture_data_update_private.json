@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender25QTextureDataUpdatePrivateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QTextureDataUpdatePrivate3m_x": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QTextureDataUpdatePrivate3m_x": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QTextureDataUpdatePrivate3m_y": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QTextureDataUpdatePrivate3m_y": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QTextureDataUpdatePrivate3m_z": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QTextureDataUpdatePrivate3m_z": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QTextureDataUpdatePrivate7m_layer": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QTextureDataUpdatePrivate7m_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QTextureDataUpdatePrivate10m_mipLevel": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QTextureDataUpdatePrivate10m_mipLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QTextureDataUpdatePrivate6m_face": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QTextureDataUpdatePrivate6m_face": [
+      "nothing", "address", "int"
     ]
   }
 }

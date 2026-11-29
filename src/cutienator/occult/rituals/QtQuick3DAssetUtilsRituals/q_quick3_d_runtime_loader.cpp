@@ -240,3 +240,129 @@ QSSGRenderGraphObject *ritual_own_ZN21QQuick3DRuntimeLoader17updateSpatialNodeEP
   return static_cast<OwnQQuick3DRuntimeLoader *>(self)->OwnQQuick3DRuntimeLoader::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQuick3DRuntimeLoader::m_assetId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuick3DRuntimeLoader9m_assetId(
+    QQuick3DRuntimeLoader *self) {
+  return new QString(self->m_assetId);
+}
+
+//  writes the data member QString QQuick3DRuntimeLoader::m_assetId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader9m_assetId(
+    QQuick3DRuntimeLoader *self,
+    const QString *value) {
+  self->m_assetId = *value;
+}
+
+//  reads the data member QUrl QQuick3DRuntimeLoader::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_21QQuick3DRuntimeLoader8m_source(
+    QQuick3DRuntimeLoader *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuick3DRuntimeLoader::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader8m_source(
+    QQuick3DRuntimeLoader *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member Status QQuick3DRuntimeLoader::m_status
+extern "C" Q_DECL_EXPORT
+QQuick3DRuntimeLoader::Status ritual_get_21QQuick3DRuntimeLoader8m_status(
+    QQuick3DRuntimeLoader *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QQuick3DRuntimeLoader::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader8m_status(
+    QQuick3DRuntimeLoader *self,
+    QQuick3DRuntimeLoader::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QString QQuick3DRuntimeLoader::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuick3DRuntimeLoader13m_errorString(
+    QQuick3DRuntimeLoader *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QQuick3DRuntimeLoader::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader13m_errorString(
+    QQuick3DRuntimeLoader *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member bool QQuick3DRuntimeLoader::m_boundsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DRuntimeLoader13m_boundsDirty(
+    QQuick3DRuntimeLoader *self) {
+  return self->m_boundsDirty;
+}
+
+//  writes the data member bool QQuick3DRuntimeLoader::m_boundsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader13m_boundsDirty(
+    QQuick3DRuntimeLoader *self,
+    bool value) {
+  self->m_boundsDirty = value;
+}
+
+//  reads the data member QQuick3DBounds3 QQuick3DRuntimeLoader::m_bounds
+extern "C" Q_DECL_EXPORT
+QQuick3DBounds3 *ritual_get_21QQuick3DRuntimeLoader8m_bounds(
+    QQuick3DRuntimeLoader *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QQuick3DBounds3 QQuick3DRuntimeLoader::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader8m_bounds(
+    QQuick3DRuntimeLoader *self,
+    const QQuick3DBounds3 *value) {
+  self->m_bounds = *value;
+}
+
+//  reads the data member QQuick3DInstancing *
+//      QQuick3DRuntimeLoader::m_instancing
+extern "C" Q_DECL_EXPORT
+QQuick3DInstancing *ritual_get_21QQuick3DRuntimeLoader12m_instancing(
+    QQuick3DRuntimeLoader *self) {
+  return self->m_instancing;
+}
+
+//  writes the data member QQuick3DInstancing *
+//      QQuick3DRuntimeLoader::m_instancing
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader12m_instancing(
+    QQuick3DRuntimeLoader *self,
+    QQuick3DInstancing *value) {
+  self->m_instancing = value;
+}
+
+//  reads the data member bool QQuick3DRuntimeLoader::m_instancingChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DRuntimeLoader19m_instancingChanged(
+    QQuick3DRuntimeLoader *self) {
+  return self->m_instancingChanged;
+}
+
+//  writes the data member bool QQuick3DRuntimeLoader::m_instancingChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DRuntimeLoader19m_instancingChanged(
+    QQuick3DRuntimeLoader *self,
+    bool value) {
+  self->m_instancingChanged = value;
+}

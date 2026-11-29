@@ -7,13 +7,14 @@ QTranslator binding of the Qt C++
 #  QtCore/qtranslator.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QObject
+from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -55,8 +56,6 @@ class QTranslator(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTranslator::~QTranslator()': the destructor: Python never removes
     a C++ QTranslator.
-  - Qt's 'bool QTranslator::load(const uchar *data, int len, const QString
-    &directory)': names 'uchar', which has no cute class yet.
   - Qt's 'QTranslatorPrivate *QTranslator::d_func()': gives
     'QTranslatorPrivate', which has no cute class yet.
   - Qt's 'const QTranslatorPrivate *QTranslator::d_func() const': gives
@@ -451,3 +450,48 @@ class QTranslator(QObject):
         'ritual_ZN11QTranslator4loadERK7QLocaleRK7QStringS5_S5_S5_',
         self._valueOf(locale), filename, prefix, directory, suffix,
     )
+
+  @overload(list, int)
+  @overload(list, int, str)
+  def load(self, data: list, len: int, directory: str = '') -> bool:
+    """
+    Calls Qt's 'bool QTranslator::load(const uchar *data, int len, const
+    QString &directory)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtranslator.html#load
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+
+    directory : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  bool QTranslator::load(const uchar *data, int len, const QString
+    #      &directory)
+    data = (ctypes.c_ubyte * len(data))(*data)
+    return self.uglySide.call(
+        'ritual_ZN11QTranslator4loadEPKhiRK7QString',
+        ctypes.addressof(data), len, directory,
+    )
+
+
+#  Qt's 'QList<QTranslator *>': the list of QTranslator, which
+#  'QList[QTranslator]' gives. It is made here, so that there is one as soon
+#  as there can be a QTranslator. Qt has a name of its own for it.
+QTranslatorList = QList.createKind(
+    QTranslator, 'address',
+    name='QTranslatorList',
+    make='ritual_list_make_QTranslator_ptr',
+    add='ritual_list_add_QTranslator_ptr',
+    size='ritual_list_size_QTranslator_ptr',
+    at='ritual_list_at_QTranslator_ptr',
+    drop='ritual_list_drop_QTranslator_ptr',
+)

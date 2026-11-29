@@ -30,7 +30,7 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHashDummyValue that has a ritual and that Python
   can call so far, 2 names in all: '__eq__', '__ne__'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +92,18 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHashDummyValue:
+    """
+    Gives a new QHashDummyValue made by Qt's copy constructor: a C++
+    QHashDummyValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHashDummyValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QHashDummyValue:
+    """As '__copy__': C++ copies a QHashDummyValue whole."""
+    return QHashDummyValue(self)
 
   @overload(THIS)
   def __eq__(self, a1: QHashDummyValue) -> bool:
@@ -167,6 +179,27 @@ class QHashDummyValue(CuteMixin, metaclass=MetaCute):
     #  QHashDummyValue::QHashDummyValue()
     self._noteCreation(QHashDummyValue, lambda: Rituals.call(
         'ritual_ZN15QHashDummyValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHashDummyValue) -> None:
+    """
+    Notes what was given, for Qt's 'QHashDummyValue::QHashDummyValue(const
+    QHashDummyValue &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhashdummyvalue.html#QHashDummyValue
+
+    Parameters
+    ----------
+
+    other : QHashDummyValue
+      Passed on as a value: Qt reads the C++ QHashDummyValue, which stays
+      Python's own.
+    """
+    #  QHashDummyValue::QHashDummyValue(const QHashDummyValue &other)
+    self._noteCreation(QHashDummyValue, lambda: Rituals.call(
+        'ritual_ZN15QHashDummyValueC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -187,3 +187,27 @@ void ritual_ZN20QMimeGlobPatternListD1Ev(QMimeGlobPatternList *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  QMimeGlobPatternList::QMimeGlobPatternList()
+extern "C" Q_DECL_EXPORT
+QMimeGlobPatternList *ritual_ZN20QMimeGlobPatternListC1Ev() {
+  return new QMimeGlobPatternList();
+}
+
+//  QMimeGlobPatternList::QMimeGlobPatternList(const QMimeGlobPatternList
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMimeGlobPatternList *ritual_ZN20QMimeGlobPatternListC1ERKS_(
+    const QMimeGlobPatternList *other) {
+  return new QMimeGlobPatternList(*other);
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

@@ -15,22 +15,30 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..QtGui import QFontEngine
 from . import QSGMaterial, QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
+  from ..QtCore import QMargins, QPointF, QRectF
   from ..QtGui import QColor, QTextureGlyphCache, QVector4D
-  from . import QSGMaterialShader, QSGMaterialType, QSGRhiTextureGlyphCache
-  from . import QSGTexture
+  from . import QSGGeometry, QSGMaterialShader, QSGMaterialType
+  from . import QSGRhiTextureGlyphCache, QSGTexture
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QMargins = WAIT['QMargins']
+  QPointF = WAIT['QPointF']
+  QRectF = WAIT['QRectF']
+  QSGGeometry = WAIT['QSGGeometry']
   QVector4D = WAIT['QVector4D']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -50,20 +58,20 @@ class QSGTextMaskMaterial(QSGMaterial):
   -----------
 
   Every function of Qt's QSGTextMaskMaterial that has a ritual and that
-  Python can call so far, 11 names in all: 'type', 'createShader', 'compare',
+  Python can call so far, 12 names in all: 'type', 'createShader', 'compare',
   'setColor', 'color', 'texture', 'ensureUpToDate', 'glyphCache',
-  'rhiGlyphCache', 'init', 'updateCache'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'rhiGlyphCache', 'populate', 'init', 'updateCache'. None can be made from
+  Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QSGTextMaskMaterial that Python can read are
+  attributes, 7 in all: 'm_rc', 'm_texture', 'm_font',
+  'm_retainedFontEngine', 'm_rhi', 'm_color', 'm_size'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSGTextMaskMaterial::~QSGTextMaskMaterial()': the destructor:
     Python never removes a C++ QSGTextMaskMaterial.
-  - Qt's 'void QSGTextMaskMaterial::populate(const QPointF &position, const
-    QList<quint32> &glyphIndexes, const QList<QPointF> &glyphPositions,
-    QSGGeometry *geometry, QRectF *boundingRect, QPointF *baseLine, const
-    QMargins &margins)': names 'QList<quint32>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -82,8 +90,8 @@ class QSGTextMaskMaterial(QSGMaterial):
     is as in C++.
   - Python never removes the C++ QSGTextMaskMaterial.
   - Each name of Qt's QSGTextMaskMaterial that has no cute function yet,
-    '__init__', 'populate', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,12 +116,111 @@ class QSGTextMaskMaterial(QSGMaterial):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGTextMaskMaterial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rc = Field()
+  m_texture = Field()
+  m_font = Field()
+  m_retainedFontEngine = Field()
+  m_rhi = Field()
+  m_color = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rc.GET
+  def _getM_rc(self) -> Optional[QSGDefaultRenderContext]:
+    """
+    Reads Qt's data member 'QSGDefaultRenderContext *
+    QSGTextMaskMaterial::m_rc'.
+    """
+    #  reads the data member QSGDefaultRenderContext *
+    #      QSGTextMaskMaterial::m_rc
+    address = self.uglySide.call('ritual_get_19QSGTextMaskMaterial4m_rc')
+    from . import QSGDefaultRenderContext
+    return QSGDefaultRenderContext._cuteAt(address)
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QSGPlainTexture]:
+    """
+    Reads Qt's data member 'QSGPlainTexture *
+    QSGTextMaskMaterial::m_texture'.
+    """
+    #  reads the data member QSGPlainTexture * QSGTextMaskMaterial::m_texture
+    address = self.uglySide.call(
+        'ritual_get_19QSGTextMaskMaterial9m_texture',
+    )
+    from . import QSGPlainTexture
+    return QSGPlainTexture._cuteAt(address)
+
+  @m_font.GET
+  def _getM_font(self) -> QRawFont:
+    """
+    Reads Qt's data member 'QRawFont QSGTextMaskMaterial::m_font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGTextMaskMaterial. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRawFont QSGTextMaskMaterial::m_font
+    address = self.uglySide.call('ritual_get_19QSGTextMaskMaterial6m_font')
+    from ..QtGui import QRawFont
+    return QRawFont._cuteInside(address, self)
+
+  @m_retainedFontEngine.GET
+  def _getM_retainedFontEngine(self) -> Optional[QFontEngine]:
+    """
+    Reads Qt's data member 'QFontEngine *
+    QSGTextMaskMaterial::m_retainedFontEngine'.
+    """
+    #  reads the data member QFontEngine *
+    #      QSGTextMaskMaterial::m_retainedFontEngine
+    address = self.uglySide.call(
+        'ritual_get_19QSGTextMaskMaterial20m_retainedFontEngine',
+    )
+    return QFontEngine._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QSGTextMaskMaterial::m_rhi'.
+    """
+    #  reads the data member QRhi * QSGTextMaskMaterial::m_rhi
+    address = self.uglySide.call('ritual_get_19QSGTextMaskMaterial5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_color.GET
+  def _getM_color(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QSGTextMaskMaterial::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGTextMaskMaterial. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector4D QSGTextMaskMaterial::m_color
+    address = self.uglySide.call('ritual_get_19QSGTextMaskMaterial7m_color')
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGTextMaskMaterial::m_size' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGTextMaskMaterial. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QSGTextMaskMaterial::m_size
+    address = self.uglySide.call('ritual_get_19QSGTextMaskMaterial6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -277,6 +384,111 @@ class QSGTextMaskMaterial(QSGMaterial):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_rc.SET
+  def _setM_rc(self, value: QSGDefaultRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGDefaultRenderContext *
+    QSGTextMaskMaterial::m_rc'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSGDefaultRenderContext
+    if not isinstance(value, (QSGDefaultRenderContext, NoneType)):
+      raise TypeException('m_rc', value, QSGDefaultRenderContext, NoneType)
+    #  writes the data member QSGDefaultRenderContext *
+    #      QSGTextMaskMaterial::m_rc
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial4m_rc', self._addressOf(value),
+    )
+
+  @m_texture.SET
+  def _setM_texture(self, value: QSGPlainTexture) -> None:
+    """
+    Writes Qt's data member 'QSGPlainTexture *
+    QSGTextMaskMaterial::m_texture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGPlainTexture
+    if not isinstance(value, (QSGPlainTexture, NoneType)):
+      raise TypeException('m_texture', value, QSGPlainTexture, NoneType)
+    #  writes the data member QSGPlainTexture *
+    #      QSGTextMaskMaterial::m_texture
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial9m_texture', self._addressOf(value),
+    )
+
+  @m_font.SET
+  def _setM_font(self, value: QRawFont) -> None:
+    """
+    Writes Qt's data member 'QRawFont QSGTextMaskMaterial::m_font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRawFont
+    if not isinstance(value, QRawFont):
+      raise TypeException('m_font', value, QRawFont)
+    #  writes the data member QRawFont QSGTextMaskMaterial::m_font
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial6m_font', self._valueOf(value),
+    )
+
+  @m_retainedFontEngine.SET
+  def _setM_retainedFontEngine(self, value: QFontEngine) -> None:
+    """
+    Writes Qt's data member 'QFontEngine *
+    QSGTextMaskMaterial::m_retainedFontEngine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QFontEngine, NoneType)):
+      raise TypeException(
+          'm_retainedFontEngine', value, QFontEngine, NoneType)
+    #  writes the data member QFontEngine *
+    #      QSGTextMaskMaterial::m_retainedFontEngine
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial20m_retainedFontEngine',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QSGTextMaskMaterial::m_rhi'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QSGTextMaskMaterial::m_rhi
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial5m_rhi', self._addressOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QSGTextMaskMaterial::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_color', value, QVector4D)
+    #  writes the data member QVector4D QSGTextMaskMaterial::m_color
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial7m_color', self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGTextMaskMaterial::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSGTextMaskMaterial::m_size
+    self.uglySide.call(
+        'ritual_set_19QSGTextMaskMaterial6m_size', self._valueOf(value),
+    )
+
   @overload(QColor)
   def setColor(self, c: QColor) -> None:
     """
@@ -380,6 +592,135 @@ class QSGTextMaskMaterial(QSGMaterial):
         'ritual_ZN19QSGTextMaskMaterial14ensureUpToDateEv',
     )
 
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, QRectF,
+      QPointF,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, QRectF,
+      NoneType,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, NoneType,
+      QPointF,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, NoneType,
+      NoneType,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, QRectF, QPointF,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, QRectF, NoneType,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, NoneType, QPointF,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, NoneType,
+      NoneType,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, QRectF,
+      QPointF, QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, QRectF,
+      NoneType, QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, NoneType,
+      QPointF, QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], QSGGeometry, NoneType,
+      NoneType, QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, QRectF, QPointF,
+      QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, QRectF, NoneType,
+      QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, NoneType, QPointF,
+      QMargins,
+  )
+  @overload(
+      QPointF, QList['quint32'], QList[QPointF], NoneType, NoneType,
+      NoneType, QMargins,
+  )
+  def populate(
+      self,
+      position: QPointF,
+      glyphIndexes: QList['quint32'],
+      glyphPositions: QList[QPointF],
+      geometry: Optional[QSGGeometry],
+      boundingRect: Optional[QRectF],
+      baseLine: Optional[QPointF],
+      margins: Optional[QMargins] = None,
+  ) -> None:
+    """
+    Calls Qt's 'void QSGTextMaskMaterial::populate(const QPointF &position,
+    const QList<quint32> &glyphIndexes, const QList<QPointF> &glyphPositions,
+    QSGGeometry *geometry, QRectF *boundingRect, QPointF *baseLine, const
+    QMargins &margins)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtextmaskmaterial.html#populate
+
+    Parameters
+    ----------
+
+    position : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+
+    glyphIndexes : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    glyphPositions : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    geometry : Optional[QSGGeometry]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    boundingRect : Optional[QRectF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    baseLine : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    margins : Optional[QMargins]
+      Passed on as a value: Qt reads the C++ QMargins, which stays Python's
+      own. May be left out, as in Qt: a new 'QMargins(0, 0, 0, 0)' is then
+      passed on.
+    """
+    #  void QSGTextMaskMaterial::populate(const QPointF &position, const
+    #      QList<quint32> &glyphIndexes, const QList<QPointF>
+    #      &glyphPositions, QSGGeometry *geometry, QRectF *boundingRect,
+    #      QPointF *baseLine, const QMargins &margins)
+    if margins is None:
+      from ..QtCore import QMargins
+      margins = QMargins(0, 0, 0, 0)
+    self.uglySide.call(
+        'ritual_ZN19QSGTextMaskMaterial8populateERK7QPointFRK5QListIjERKS3_'
+        'IS0_EP11QSGGeometryP6QRectFPS0_RK8QMargins',
+        self._valueOf(position, 'QPointF'), self._valueOf(glyphIndexes),
+        self._valueOf(glyphPositions), self._addressOf(geometry),
+        self._addressOf(boundingRect), self._addressOf(baseLine, 'QPointF'),
+        self._valueOf(margins, 'QMargins'),
+    )
+
   @overload(QFontEngine.GlyphFormat)
   def init(self, glyphFormat: QFontEngine.GlyphFormat) -> None:
     """
@@ -422,19 +763,3 @@ class QSGTextMaskMaterial(QSGMaterial):
         'ormatE',
         glyphFormat.value,
     )
-
-  @staticmethod
-  def populate(*__, **_) -> Never:
-    """
-    Qt's 'void QSGTextMaskMaterial::populate(const QPointF &position, const
-    QList<quint32> &glyphIndexes, const QList<QPointF> &glyphPositions,
-    QSGGeometry *geometry, QRectF *boundingRect, QPointF *baseLine, const
-    QMargins &margins)': names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSGTextMaskMaterial.populate' has no cute function yet. Qt's "
-        "'void QSGTextMaskMaterial::populate(const QPointF &position, const "
-        "QList<quint32> &glyphIndexes, const QList<QPointF> "
-        "&glyphPositions, QSGGeometry *geometry, QRectF *boundingRect, "
-        "QPointF *baseLine, const QMargins &margins)': names "
-        "'QList<quint32>', which has no cute class yet.")

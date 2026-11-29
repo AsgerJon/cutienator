@@ -35,6 +35,7 @@
     "ritual_take_QSGSpriteNode": ["bool", "address", "chars", "address"],
     "ritual_own_ZN13QSGSpriteNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13QSGSpriteNodeC1Ev": ["address"]
   }
 }

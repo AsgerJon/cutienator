@@ -239,6 +239,18 @@ class QDomDocumentType(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomDocumentType:
+    """
+    Gives a new QDomDocumentType made by Qt's copy constructor: a C++
+    QDomDocumentType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomDocumentType(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomDocumentType:
+    """As '__copy__': C++ copies a QDomDocumentType whole."""
+    return QDomDocumentType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

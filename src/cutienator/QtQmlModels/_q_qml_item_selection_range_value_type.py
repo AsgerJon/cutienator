@@ -15,9 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,8 +53,9 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 16 names in all: 'toString', 'contains',
   'intersects', 'intersected', 'top', 'left', 'bottom', 'right', 'width',
   'height', 'topLeft', 'bottomRight', 'parent', 'model', 'isValid',
-  'isEmpty'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'isEmpty'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QQmlItemSelectionRangeValueType that Python can read are
+  attributes, 1 in all: 'v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +76,7 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 25 functions Qt declares: 3 not a gap.
+  3 of the 27 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -109,12 +114,35 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlItemSelectionRangeValueType, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  v = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v.GET
+  def _getV(self) -> QItemSelectionRange:
+    """
+    Reads Qt's data member 'QItemSelectionRange
+    QQmlItemSelectionRangeValueType::v' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlItemSelectionRangeValueType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QItemSelectionRange
+    #      QQmlItemSelectionRangeValueType::v
+    address = self.uglySide.call(
+        'ritual_get_31QQmlItemSelectionRangeValueType1v',
+    )
+    from ..QtCore import QItemSelectionRange
+    return QItemSelectionRange._cuteInside(address, self)
 
   def toString(self) -> str:
     """
@@ -439,6 +467,23 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @v.SET
+  def _setV(self, value: QItemSelectionRange) -> None:
+    """
+    Writes Qt's data member 'QItemSelectionRange
+    QQmlItemSelectionRangeValueType::v'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QItemSelectionRange
+    if not isinstance(value, QItemSelectionRange):
+      raise TypeException('v', value, QItemSelectionRange)
+    #  writes the data member QItemSelectionRange
+    #      QQmlItemSelectionRangeValueType::v
+    self.uglySide.call(
+        'ritual_set_31QQmlItemSelectionRangeValueType1v',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,9 +492,61 @@ class QQmlItemSelectionRangeValueType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlItemSelectionRangeValueType:
+    """
+    Gives a new QQmlItemSelectionRangeValueType made by Qt's copy
+    constructor: a C++ QQmlItemSelectionRangeValueType of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlItemSelectionRangeValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlItemSelectionRangeValueType:
+    """As '__copy__': C++ copies a QQmlItemSelectionRangeValueType whole."""
+    return QQmlItemSelectionRangeValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlitemselectionrangevaluetype.html
+    """
+    #  QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType()
+    self._noteCreation(QQmlItemSelectionRangeValueType, lambda: Rituals.call(
+        'ritual_ZN31QQmlItemSelectionRangeValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlItemSelectionRangeValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType(const
+    QQmlItemSelectionRangeValueType &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlitemselectionrangevaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQmlItemSelectionRangeValueType
+      Passed on as a value: Qt reads the C++ QQmlItemSelectionRangeValueType,
+      which stays Python's own.
+    """
+    #  QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType(const
+    #      QQmlItemSelectionRangeValueType &other)
+    self._noteCreation(QQmlItemSelectionRangeValueType, lambda: Rituals.call(
+        'ritual_ZN31QQmlItemSelectionRangeValueTypeC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

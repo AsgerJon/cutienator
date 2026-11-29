@@ -24,6 +24,10 @@
     ],
     "ritual_own_ZN17QLottieShapeLayer5parseERK11QJsonObject": [
       "int", "address", "address"
+    ],
+    "ritual_get_17QLottieShapeLayer13m_appliedTrim": ["address", "address"],
+    "ritual_set_17QLottieShapeLayer13m_appliedTrim": [
+      "nothing", "address", "address"
     ]
   }
 }

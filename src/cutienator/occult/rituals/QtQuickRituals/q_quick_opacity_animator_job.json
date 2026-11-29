@@ -27,6 +27,12 @@
     ],
     "ritual_own_ZN24QQuickOpacityAnimatorJob8postSyncEv": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQuickOpacityAnimatorJob13m_opacityNode": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickOpacityAnimatorJob13m_opacityNode": [
+      "nothing", "address", "address"
     ]
   }
 }

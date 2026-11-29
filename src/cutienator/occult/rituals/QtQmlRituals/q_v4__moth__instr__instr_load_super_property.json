@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr23instr_LoadSuperPropertyC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr23instr_LoadSuperProperty8property": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr23instr_LoadSuperProperty8property": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -239,3 +239,17 @@ bool ritual_take_QQmlEasing(QQmlEasing *self, const char *key, void *call) {
 }
 
 #endif  // QT_CONFIG(easingcurve)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(easingcurve)
+
+//  QQmlEasing::QQmlEasing()
+extern "C" Q_DECL_EXPORT
+QQmlEasing *ritual_ZN10QQmlEasingC1Ev() {
+  return new CuteQQmlEasing();
+}
+
+#endif  // QT_CONFIG(easingcurve)

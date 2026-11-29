@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,8 +54,9 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
   'hsvHue', 'hsvSaturation', 'hsvValue', 'hslHue', 'hslSaturation',
   'hslLightness', 'isValid', 'setR', 'setG', 'setB', 'setA', 'setHsvHue',
   'setHsvSaturation', 'setHsvValue', 'setHslHue', 'setHslSaturation',
-  'setHslLightness'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'setHslLightness'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's Qt3DCore::Quick::QQuick3DColorValueType that
+  Python can read are attributes, 1 in all: 'v'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +76,7 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 33 functions Qt declares: 3 not a gap.
+  3 of the 35 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -145,12 +149,36 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::Quick::QQuick3DColorValueType, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  v = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @v.GET
+  def _getV(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    Qt3DCore::Quick::QQuick3DColorValueType::v' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::Quick::QQuick3DColorValueType. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QColor
+    #      Qt3DCore::Quick::QQuick3DColorValueType::v
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore5Quick22QQuick3DColorValueType1v',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def toString(self) -> str:
     """
@@ -435,6 +463,23 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @v.SET
+  def _setV(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    Qt3DCore::Quick::QQuick3DColorValueType::v'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('v', value, QColor)
+    #  writes the data member QColor
+    #      Qt3DCore::Quick::QQuick3DColorValueType::v
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore5Quick22QQuick3DColorValueType1v',
+        self._valueOf(value),
+    )
+
   @overload(float)
   def setR(self, r: float) -> None:
     """
@@ -655,9 +700,61 @@ class QQuick3DColorValueType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuick3DColorValueType:
+    """
+    Gives a new Qt3DCore::Quick::QQuick3DColorValueType made by Qt's copy
+    constructor: a C++ Qt3DCore::Quick::QQuick3DColorValueType of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QQuick3DColorValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DColorValueType:
+    """As '__copy__': C++ copies a Qt3DCore::Quick::QQuick3DColorValueType whole."""
+    return QQuick3DColorValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dcolorvaluetype.html
+    """
+    #  Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType()
+    self._noteCreation(QQuick3DColorValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DColorValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType(const
+    Qt3DCore::Quick::QQuick3DColorValueType &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-quick-qquick3dcolorvaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQuick3DColorValueType
+      Passed on as a value: Qt reads the C++
+      Qt3DCore::Quick::QQuick3DColorValueType, which stays Python's own.
+    """
+    #  Qt3DCore::Quick::QQuick3DColorValueType::QQuick3DColorValueType(const
+    #      Qt3DCore::Quick::QQuick3DColorValueType &other)
+    self._noteCreation(QQuick3DColorValueType, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore5Quick22QQuick3DColorValueTypeC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

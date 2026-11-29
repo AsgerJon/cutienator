@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import Qt, QList
 
 
 class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's RequestedHeaderData yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's RequestedHeaderData yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's RequestedHeaderData that
+  Python can read are attributes, 3 in all: 'role', 'section', 'orientation';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,14 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RequestedHeaderData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  role = Field()
+  section = Field()
+  orientation = Field()
 
   #  Virtual Variables
 
@@ -82,9 +99,73 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @role.GET
+  def _getRole(self) -> int:
+    """
+    Reads Qt's data member 'int RequestedHeaderData::role'.
+    """
+    #  reads the data member int RequestedHeaderData::role
+    return self.uglySide.call('ritual_get_19RequestedHeaderData4role')
+
+  @section.GET
+  def _getSection(self) -> int:
+    """
+    Reads Qt's data member 'int RequestedHeaderData::section'.
+    """
+    #  reads the data member int RequestedHeaderData::section
+    return self.uglySide.call('ritual_get_19RequestedHeaderData7section')
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    RequestedHeaderData::orientation'.
+    """
+    #  reads the data member Qt::Orientation RequestedHeaderData::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_19RequestedHeaderData11orientation',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @role.SET
+  def _setRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RequestedHeaderData::role'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('role', value, int)
+    #  writes the data member int RequestedHeaderData::role
+    self.uglySide.call('ritual_set_19RequestedHeaderData4role', value)
+
+  @section.SET
+  def _setSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RequestedHeaderData::section'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('section', value, int)
+    #  writes the data member int RequestedHeaderData::section
+    self.uglySide.call('ritual_set_19RequestedHeaderData7section', value)
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    RequestedHeaderData::orientation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      RequestedHeaderData::orientation
+    self.uglySide.call(
+        'ritual_set_19RequestedHeaderData11orientation', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +175,59 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RequestedHeaderData:
+    """
+    Gives a new RequestedHeaderData made by Qt's copy constructor: a C++
+    RequestedHeaderData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return RequestedHeaderData(self)
+
+  def __deepcopy__(self, memo: dict) -> RequestedHeaderData:
+    """As '__copy__': C++ copies a RequestedHeaderData whole."""
+    return RequestedHeaderData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'RequestedHeaderData::RequestedHeaderData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/requestedheaderdata.html#RequestedHeaderData
+    """
+    #  RequestedHeaderData::RequestedHeaderData()
+    self._noteCreation(RequestedHeaderData, lambda: Rituals.call(
+        'ritual_ZN19RequestedHeaderDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RequestedHeaderData) -> None:
+    """
+    Notes what was given, for Qt's
+    'RequestedHeaderData::RequestedHeaderData(const RequestedHeaderData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/requestedheaderdata.html#RequestedHeaderData
+
+    Parameters
+    ----------
+
+    other : RequestedHeaderData
+      Passed on as a value: Qt reads the C++ RequestedHeaderData, which stays
+      Python's own.
+    """
+    #  RequestedHeaderData::RequestedHeaderData(const RequestedHeaderData
+    #      &other)
+    self._noteCreation(RequestedHeaderData, lambda: Rituals.call(
+        'ritual_ZN19RequestedHeaderDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,3 +248,16 @@ class RequestedHeaderData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<RequestedHeaderData>': the list of RequestedHeaderData, which
+#  'QList[RequestedHeaderData]' gives. It is made here, so that there is one
+#  as soon as there can be a RequestedHeaderData.
+QList.createKind(
+    RequestedHeaderData, 'value',
+    make='ritual_list_make_RequestedHeaderData',
+    add='ritual_list_add_RequestedHeaderData',
+    size='ritual_list_size_RequestedHeaderData',
+    at='ritual_list_at_RequestedHeaderData',
+    drop='ritual_list_drop_RequestedHeaderData',
+)

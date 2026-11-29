@@ -10,6 +10,10 @@
     ],
     "ritual_ZN19QtMultimediaPrivate20QCameraFormatForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate20QCameraFormatForeignC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate20QCameraFormatForeignC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

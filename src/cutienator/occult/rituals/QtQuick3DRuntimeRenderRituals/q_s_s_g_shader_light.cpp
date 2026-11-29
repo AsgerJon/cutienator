@@ -20,3 +20,64 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QSSGShaderLightD1Ev(QSSGShaderLight *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QSSGShaderLight::QSSGShaderLight()
+extern "C" Q_DECL_EXPORT
+QSSGShaderLight *ritual_ZN15QSSGShaderLightC1Ev() {
+  return new QSSGShaderLight();
+}
+
+//  QSSGShaderLight::QSSGShaderLight(const QSSGShaderLight &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderLight *ritual_ZN15QSSGShaderLightC1ERKS_(
+    const QSSGShaderLight *other) {
+  return new QSSGShaderLight(*other);
+}
+
+//  reads the data member QSSGRenderLight * QSSGShaderLight::light
+extern "C" Q_DECL_EXPORT
+QSSGRenderLight *ritual_get_15QSSGShaderLight5light(QSSGShaderLight *self) {
+  return self->light;
+}
+
+//  writes the data member QSSGRenderLight * QSSGShaderLight::light
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderLight5light(
+    QSSGShaderLight *self,
+    QSSGRenderLight *value) {
+  self->light = value;
+}
+
+//  reads the data member bool QSSGShaderLight::shadows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QSSGShaderLight7shadows(QSSGShaderLight *self) {
+  return self->shadows;
+}
+
+//  writes the data member bool QSSGShaderLight::shadows
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderLight7shadows(
+    QSSGShaderLight *self,
+    bool value) {
+  self->shadows = value;
+}
+
+//  reads the data member QVector3D QSSGShaderLight::direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_15QSSGShaderLight9direction(QSSGShaderLight *self) {
+  return &self->direction;
+}
+
+//  writes the data member QVector3D QSSGShaderLight::direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGShaderLight9direction(
+    QSSGShaderLight *self,
+    const QVector3D *value) {
+  self->direction = *value;
+}

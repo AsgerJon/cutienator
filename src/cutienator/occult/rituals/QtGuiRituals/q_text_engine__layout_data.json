@@ -12,6 +12,71 @@
     "ritual_ZN11QTextEngine10LayoutDataD1Ev": ["nothing", "address"],
     "ritual_ZN11QTextEngine10LayoutData10reallocateEi": [
       "bool", "address", "int"
+    ],
+    "ritual_ZN11QTextEngine10LayoutDataC1ERKS0_": ["address", "address"],
+    "ritual_get_11QTextEngine10LayoutData5items": ["address", "address"],
+    "ritual_set_11QTextEngine10LayoutData5items": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine10LayoutData9allocated": [
+      "long long", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData9allocated": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_11QTextEngine10LayoutData16available_glyphs": [
+      "long long", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData16available_glyphs": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_11QTextEngine10LayoutData6memory": ["address", "address"],
+    "ritual_set_11QTextEngine10LayoutData6memory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine10LayoutData11glyphLayout": [
+      "address", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData11glyphLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine10LayoutData4used": ["int", "address"],
+    "ritual_set_11QTextEngine10LayoutData4used": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QTextEngine10LayoutData7hasBidi": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData7hasBidi": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine10LayoutData11layoutState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData11layoutState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine10LayoutData15memory_on_stack": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData15memory_on_stack": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine10LayoutData18haveCharAttributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData18haveCharAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine10LayoutData15currentMaxWidth": [
+      "address", "address"
+    ],
+    "ritual_set_11QTextEngine10LayoutData15currentMaxWidth": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine10LayoutData6string": ["text", "address"],
+    "ritual_set_11QTextEngine10LayoutData6string": [
+      "nothing", "address", "text"
     ]
   }
 }

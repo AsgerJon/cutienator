@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGLayerRenderPreparationResultFlags(CuteMixin, metaclass=MetaCute):
@@ -44,8 +46,8 @@ class QSSGLayerRenderPreparationResultFlags(CuteMixin, metaclass=MetaCute):
   'hasCustomBlendMode', 'setHasCustomBlendMode', 'requiresNormalTexture',
   'setRequiresNormalTexture', 'requiresMotionVectorPass',
   'setRequiresMotionVectorPass', 'requiresSkyMaterialPass',
-  'setRequiresSkyMaterialPass'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'setRequiresSkyMaterialPass'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -571,9 +573,65 @@ class QSSGLayerRenderPreparationResultFlags(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGLayerRenderPreparationResultFlags:
+    """
+    Gives a new QSSGLayerRenderPreparationResultFlags made by Qt's copy
+    constructor: a C++ QSSGLayerRenderPreparationResultFlags of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QSSGLayerRenderPreparationResultFlags(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGLayerRenderPreparationResultFlags:
+    """As '__copy__': C++ copies a QSSGLayerRenderPreparationResultFlags whole."""
+    return QSSGLayerRenderPreparationResultFlags(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGLayerRenderPreparationResultFlags::
+    QSSGLayerRenderPreparationResultFlags()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderpreparationresultflags.html
+    """
+    #  QSSGLayerRenderPreparationResultFlags::
+    #      QSSGLayerRenderPreparationResultFlags()
+    self._noteCreation(
+        QSSGLayerRenderPreparationResultFlags, lambda: Rituals.call(
+            'ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGLayerRenderPreparationResultFlags) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGLayerRenderPreparationResultFlags::
+    QSSGLayerRenderPreparationResultFlags(const
+    QSSGLayerRenderPreparationResultFlags &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderpreparationresultflags.html
+
+    Parameters
+    ----------
+
+    other : QSSGLayerRenderPreparationResultFlags
+      Passed on as a value: Qt reads the C++
+      QSSGLayerRenderPreparationResultFlags, which stays Python's own.
+    """
+    #  QSSGLayerRenderPreparationResultFlags::
+    #      QSSGLayerRenderPreparationResultFlags(const
+    #      QSSGLayerRenderPreparationResultFlags &other)
+    self._noteCreation(
+        QSSGLayerRenderPreparationResultFlags, lambda: Rituals.call(
+            'ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

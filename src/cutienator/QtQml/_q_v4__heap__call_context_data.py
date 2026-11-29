@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class CallContextData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class CallContextData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::CallContextData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::Heap::CallContextData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,9 +100,60 @@ class CallContextData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CallContextData:
+    """
+    Gives a new QV4::Heap::CallContextData made by Qt's copy constructor: a
+    C++ QV4::Heap::CallContextData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return CallContextData(self)
+
+  def __deepcopy__(self, memo: dict) -> CallContextData:
+    """As '__copy__': C++ copies a QV4::Heap::CallContextData whole."""
+    return CallContextData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::CallContextData::CallContextData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-callcontextdata.html#CallContextData
+    """
+    #  QV4::Heap::CallContextData::CallContextData()
+    self._noteCreation(CallContextData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap15CallContextDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CallContextData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::CallContextData::CallContextData(const
+    QV4::Heap::CallContextData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-callcontextdata.html#CallContextData
+
+    Parameters
+    ----------
+
+    other : CallContextData
+      Passed on as a value: Qt reads the C++ QV4::Heap::CallContextData,
+      which stays Python's own.
+    """
+    #  QV4::Heap::CallContextData::CallContextData(const
+    #      QV4::Heap::CallContextData &other)
+    self._noteCreation(CallContextData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap15CallContextDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::CallContextData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

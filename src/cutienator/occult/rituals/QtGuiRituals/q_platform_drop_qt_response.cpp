@@ -42,3 +42,53 @@ void ritual_ZN23QPlatformDropQtResponseD1Ev(QPlatformDropQtResponse *self) {
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  QPlatformDropQtResponse::QPlatformDropQtResponse(const
+//      QPlatformDropQtResponse &other)
+extern "C" Q_DECL_EXPORT
+QPlatformDropQtResponse *ritual_ZN23QPlatformDropQtResponseC1ERKS_(
+    const QPlatformDropQtResponse *other) {
+  return new QPlatformDropQtResponse(*other);
+}
+
+//  reads the data member bool QPlatformDropQtResponse::m_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QPlatformDropQtResponse10m_accepted(
+    QPlatformDropQtResponse *self) {
+  return self->m_accepted;
+}
+
+//  writes the data member bool QPlatformDropQtResponse::m_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformDropQtResponse10m_accepted(
+    QPlatformDropQtResponse *self,
+    bool value) {
+  self->m_accepted = value;
+}
+
+//  reads the data member Qt::DropAction
+//      QPlatformDropQtResponse::m_accepted_action
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_23QPlatformDropQtResponse17m_accepted_action(
+    QPlatformDropQtResponse *self) {
+  return self->m_accepted_action;
+}
+
+//  writes the data member Qt::DropAction
+//      QPlatformDropQtResponse::m_accepted_action
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformDropQtResponse17m_accepted_action(
+    QPlatformDropQtResponse *self,
+    Qt::DropAction value) {
+  self->m_accepted_action = value;
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

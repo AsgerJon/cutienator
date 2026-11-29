@@ -76,3 +76,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSSGShaderFeaturesD1Ev(QSSGShaderFeatures *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderFeatures::QSSGShaderFeatures()
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_ZN18QSSGShaderFeaturesC1Ev() {
+  return new QSSGShaderFeatures();
+}
+
+//  QSSGShaderFeatures::QSSGShaderFeatures(const QSSGShaderFeatures &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures *ritual_ZN18QSSGShaderFeaturesC1ERKS_(
+    const QSSGShaderFeatures *other) {
+  return new QSSGShaderFeatures(*other);
+}
+
+//  reads the data member FlagType QSSGShaderFeatures::flags
+extern "C" Q_DECL_EXPORT
+QSSGShaderFeatures::FlagType ritual_get_18QSSGShaderFeatures5flags(
+    QSSGShaderFeatures *self) {
+  return self->flags;
+}
+
+//  writes the data member FlagType QSSGShaderFeatures::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGShaderFeatures5flags(
+    QSSGShaderFeatures *self,
+    QSSGShaderFeatures::FlagType value) {
+  self->flags = value;
+}

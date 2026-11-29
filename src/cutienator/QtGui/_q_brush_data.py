@@ -11,9 +11,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import Qt
 
 
 class QBrushData(CuteMixin, metaclass=MetaCute):
@@ -25,7 +28,9 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QBrushData yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QBrushData that Python can read
+  are attributes, 4 in all: 'ref', 'style', 'color', 'transform'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,6 +73,15 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBrushData, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  ref = Field()
+  style = Field()
+  color = Field()
+  transform = Field()
 
   #  Virtual Variables
 
@@ -75,9 +89,102 @@ class QBrushData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QBrushData::ref' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBrushData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAtomicInt QBrushData::ref
+    address = self.uglySide.call('ritual_get_10QBrushData3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @style.GET
+  def _getStyle(self) -> Qt.BrushStyle:
+    """
+    Reads Qt's data member 'Qt::BrushStyle QBrushData::style'.
+    """
+    #  reads the data member Qt::BrushStyle QBrushData::style
+    return Qt.BrushStyle(self.uglySide.call('ritual_get_10QBrushData5style'))
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QBrushData::color' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QBrushData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QBrushData::color
+    address = self.uglySide.call('ritual_get_10QBrushData5color')
+    from . import QColor
+    return QColor._cuteInside(address, self)
+
+  @transform.GET
+  def _getTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QBrushData::transform' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QBrushData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform QBrushData::transform
+    address = self.uglySide.call('ritual_get_10QBrushData9transform')
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QBrushData::ref'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QBrushData::ref
+    self.uglySide.call('ritual_set_10QBrushData3ref', self._valueOf(value))
+
+  @style.SET
+  def _setStyle(self, value: Qt.BrushStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::BrushStyle QBrushData::style'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.BrushStyle):
+      raise TypeException('style', value, Qt.BrushStyle)
+    #  writes the data member Qt::BrushStyle QBrushData::style
+    self.uglySide.call('ritual_set_10QBrushData5style', value.value)
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QBrushData::color'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QBrushData::color
+    self.uglySide.call('ritual_set_10QBrushData5color', self._valueOf(value))
+
+  @transform.SET
+  def _setTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QBrushData::transform'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('transform', value, QTransform)
+    #  writes the data member QTransform QBrushData::transform
+    self.uglySide.call(
+        'ritual_set_10QBrushData9transform', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

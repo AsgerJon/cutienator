@@ -19,3 +19,78 @@ void ritual_ZN20QRemoteObjectPackets4QAS_D1Ev(
     QRemoteObjectPackets::QAS_ *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QRemoteObjectPackets::QAS_::QAS_(const QRemoteObjectPackets::QAS_ &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectPackets::QAS_ *ritual_ZN20QRemoteObjectPackets4QAS_C1ERKS0_(
+    const QRemoteObjectPackets::QAS_ *other) {
+  return new QRemoteObjectPackets::QAS_(*other);
+}
+
+//  reads the data member QByteArray QRemoteObjectPackets::QAS_::typeName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets4QAS_8typeName(
+    QRemoteObjectPackets::QAS_ *self) {
+  return &self->typeName;
+}
+
+//  writes the data member QByteArray QRemoteObjectPackets::QAS_::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QAS_8typeName(
+    QRemoteObjectPackets::QAS_ *self,
+    const QByteArray *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member QByteArray QRemoteObjectPackets::QAS_::keyTypeName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets4QAS_11keyTypeName(
+    QRemoteObjectPackets::QAS_ *self) {
+  return &self->keyTypeName;
+}
+
+//  writes the data member QByteArray QRemoteObjectPackets::QAS_::keyTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QAS_11keyTypeName(
+    QRemoteObjectPackets::QAS_ *self,
+    const QByteArray *value) {
+  self->keyTypeName = *value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectPackets::QAS_::valueTypeName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets4QAS_13valueTypeName(
+    QRemoteObjectPackets::QAS_ *self) {
+  return &self->valueTypeName;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectPackets::QAS_::valueTypeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QAS_13valueTypeName(
+    QRemoteObjectPackets::QAS_ *self,
+    const QByteArray *value) {
+  self->valueTypeName = *value;
+}
+
+//  reads the data member QByteArray QRemoteObjectPackets::QAS_::values
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QRemoteObjectPackets4QAS_6values(
+    QRemoteObjectPackets::QAS_ *self) {
+  return &self->values;
+}
+
+//  writes the data member QByteArray QRemoteObjectPackets::QAS_::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QRemoteObjectPackets4QAS_6values(
+    QRemoteObjectPackets::QAS_ *self,
+    const QByteArray *value) {
+  self->values = *value;
+}

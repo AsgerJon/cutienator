@@ -156,3 +156,49 @@ int ritual_ZNK13QTypeRevision16toEncodedVersionIiLb1EEET_v(
     const QTypeRevision *self) {
   return self->toEncodedVersion<int>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTypeRevision::QTypeRevision(const QTypeRevision &other)
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_ZN13QTypeRevisionC1ERKS_(const QTypeRevision *other) {
+  return new QTypeRevision(*other);
+}
+
+#if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+//  reads the data member quint8 QTypeRevision::m_minorVersion
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_13QTypeRevision14m_minorVersion(QTypeRevision *self) {
+  return self->m_minorVersion;
+}
+#endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+
+#if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+//  writes the data member quint8 QTypeRevision::m_minorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTypeRevision14m_minorVersion(
+    QTypeRevision *self,
+    quint8 value) {
+  self->m_minorVersion = value;
+}
+#endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+
+#if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+//  reads the data member quint8 QTypeRevision::m_majorVersion
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_13QTypeRevision14m_majorVersion(QTypeRevision *self) {
+  return self->m_majorVersion;
+}
+#endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+
+#if Q_BYTE_ORDER == Q_LITTLE_ENDIAN
+//  writes the data member quint8 QTypeRevision::m_majorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QTypeRevision14m_majorVersion(
+    QTypeRevision *self,
+    quint8 value) {
+  self->m_majorVersion = value;
+}
+#endif  // Q_BYTE_ORDER == Q_LITTLE_ENDIAN

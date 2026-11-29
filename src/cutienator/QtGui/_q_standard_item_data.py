@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
@@ -42,8 +45,10 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStandardItemData that has a ritual and that Python
-  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QStandardItemData that
+  Python can read are attributes, 2 in all: 'role', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,13 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStandardItemData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  role = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -97,9 +109,55 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @role.GET
+  def _getRole(self) -> int:
+    """
+    Reads Qt's data member 'int QStandardItemData::role'.
+    """
+    #  reads the data member int QStandardItemData::role
+    return self.uglySide.call('ritual_get_17QStandardItemData4role')
+
+  @value.GET
+  def _getValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QStandardItemData::value' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStandardItemData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QStandardItemData::value
+    address = self.uglySide.call('ritual_get_17QStandardItemData5value')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @role.SET
+  def _setRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStandardItemData::role'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('role', value, int)
+    #  writes the data member int QStandardItemData::role
+    self.uglySide.call('ritual_set_17QStandardItemData4role', value)
+
+  @value.SET
+  def _setValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QStandardItemData::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('value', value, QVariant)
+    #  writes the data member QVariant QStandardItemData::value
+    self.uglySide.call(
+        'ritual_set_17QStandardItemData5value', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +166,18 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStandardItemData:
+    """
+    Gives a new QStandardItemData made by Qt's copy constructor: a C++
+    QStandardItemData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStandardItemData(self)
+
+  def __deepcopy__(self, memo: dict) -> QStandardItemData:
+    """As '__copy__': C++ copies a QStandardItemData whole."""
+    return QStandardItemData(self)
 
   @overload(THIS)
   def __eq__(self, other: QStandardItemData) -> bool:
@@ -181,6 +251,28 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QStandardItemDataC1EiRK8QVariant', r, self._valueOf(v),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QStandardItemData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStandardItemData::QStandardItemData(const QStandardItemData &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstandarditemdata.html#QStandardItemData
+
+    Parameters
+    ----------
+
+    other : QStandardItemData
+      Passed on as a value: Qt reads the C++ QStandardItemData, which stays
+      Python's own.
+    """
+    #  QStandardItemData::QStandardItemData(const QStandardItemData &other)
+    self._noteCreation(QStandardItemData, lambda: Rituals.call(
+        'ritual_ZN17QStandardItemDataC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,3 +292,16 @@ class QStandardItemData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QStandardItemData>': the list of QStandardItemData, which
+#  'QList[QStandardItemData]' gives. It is made here, so that there is one as
+#  soon as there can be a QStandardItemData.
+QList.createKind(
+    QStandardItemData, 'value',
+    make='ritual_list_make_QStandardItemData',
+    add='ritual_list_add_QStandardItemData',
+    size='ritual_list_size_QStandardItemData',
+    at='ritual_list_at_QStandardItemData',
+    drop='ritual_list_drop_QStandardItemData',
+)

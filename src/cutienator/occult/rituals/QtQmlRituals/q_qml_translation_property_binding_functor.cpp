@@ -37,3 +37,32 @@ void ritual_ZN37QQmlTranslationPropertyBindingFunctorD1Ev(
     QQmlTranslationPropertyBindingFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlTranslationPropertyBindingFunctor::QQmlTranslationPropertyBindingFunc
+//      tor(const QQmlTranslationPropertyBindingFunctor &other)
+extern "C" Q_DECL_EXPORT
+QQmlTranslationPropertyBindingFunctor *ritual_ZN37QQmlTranslationPropertyBindingFunctorC1ERKS_(
+    const QQmlTranslationPropertyBindingFunctor *other) {
+  return new QQmlTranslationPropertyBindingFunctor(*other);
+}
+
+//  reads the data member const QV4::CompiledData::Binding *
+//      QQmlTranslationPropertyBindingFunctor::binding
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Binding *ritual_get_37QQmlTranslationPropertyBindingFunctor7binding(
+    QQmlTranslationPropertyBindingFunctor *self) {
+  return self->binding;
+}
+
+//  writes the data member const QV4::CompiledData::Binding *
+//      QQmlTranslationPropertyBindingFunctor::binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QQmlTranslationPropertyBindingFunctor7binding(
+    QQmlTranslationPropertyBindingFunctor *self,
+    const QV4::CompiledData::Binding *value) {
+  self->binding = value;
+}

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,7 +38,7 @@ class Light(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Light yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +101,18 @@ class Light(QSSGSceneDesc.Node):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Light:
+    """
+    Gives a new QSSGSceneDesc::Light made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Light of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Light(self)
+
+  def __deepcopy__(self, memo: dict) -> Light:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Light whole."""
+    return Light(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +135,26 @@ class Light(QSSGSceneDesc.Node):
     self._noteCreation(Light, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc5LightC1EN21QSSGRenderGraphObject4TypeE',
         rt.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Light) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Light::Light(const
+    QSSGSceneDesc::Light &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgscenedesc-light.html#Light
+
+    Parameters
+    ----------
+
+    other : Light
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Light, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Light::Light(const QSSGSceneDesc::Light &other)
+    self._noteCreation(Light, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc5LightC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

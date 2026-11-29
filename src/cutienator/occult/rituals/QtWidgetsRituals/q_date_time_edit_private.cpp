@@ -2317,3 +2317,210 @@ int ritual_own_ZNK20QDateTimeEditPrivate14cursorPositionEv(
 }
 
 #endif  // QT_CONFIG(datetimeedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeedit)
+
+//  reads the data member QDateTimeEdit::Sections
+//      QDateTimeEditPrivate::sections
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QDateTimeEditPrivate8sections(QDateTimeEditPrivate *self) {
+  return static_cast<int>(self->sections.toInt());
+}
+
+//  writes the data member QDateTimeEdit::Sections
+//      QDateTimeEditPrivate::sections
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate8sections(
+    QDateTimeEditPrivate *self,
+    int value) {
+  self->sections = QFlags<QDateTimeEdit::Section>::fromInt(value);
+}
+
+//  reads the data member bool QDateTimeEditPrivate::cacheGuard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDateTimeEditPrivate10cacheGuard(
+    QDateTimeEditPrivate *self) {
+  return self->cacheGuard;
+}
+
+//  writes the data member bool QDateTimeEditPrivate::cacheGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate10cacheGuard(
+    QDateTimeEditPrivate *self,
+    bool value) {
+  self->cacheGuard = value;
+}
+
+//  reads the data member QString QDateTimeEditPrivate::defaultDateFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDateTimeEditPrivate17defaultDateFormat(
+    QDateTimeEditPrivate *self) {
+  return new QString(self->defaultDateFormat);
+}
+
+//  writes the data member QString QDateTimeEditPrivate::defaultDateFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate17defaultDateFormat(
+    QDateTimeEditPrivate *self,
+    const QString *value) {
+  self->defaultDateFormat = *value;
+}
+
+//  reads the data member QString QDateTimeEditPrivate::defaultTimeFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDateTimeEditPrivate17defaultTimeFormat(
+    QDateTimeEditPrivate *self) {
+  return new QString(self->defaultTimeFormat);
+}
+
+//  writes the data member QString QDateTimeEditPrivate::defaultTimeFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate17defaultTimeFormat(
+    QDateTimeEditPrivate *self,
+    const QString *value) {
+  self->defaultTimeFormat = *value;
+}
+
+//  reads the data member QString QDateTimeEditPrivate::defaultDateTimeFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDateTimeEditPrivate21defaultDateTimeFormat(
+    QDateTimeEditPrivate *self) {
+  return new QString(self->defaultDateTimeFormat);
+}
+
+//  writes the data member QString
+//      QDateTimeEditPrivate::defaultDateTimeFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate21defaultDateTimeFormat(
+    QDateTimeEditPrivate *self,
+    const QString *value) {
+  self->defaultDateTimeFormat = *value;
+}
+
+//  reads the data member QString QDateTimeEditPrivate::unreversedFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDateTimeEditPrivate16unreversedFormat(
+    QDateTimeEditPrivate *self) {
+  return new QString(self->unreversedFormat);
+}
+
+//  writes the data member QString QDateTimeEditPrivate::unreversedFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate16unreversedFormat(
+    QDateTimeEditPrivate *self,
+    const QString *value) {
+  self->unreversedFormat = *value;
+}
+
+//  reads the data member QVariant QDateTimeEditPrivate::conflictGuard
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_20QDateTimeEditPrivate13conflictGuard(
+    QDateTimeEditPrivate *self) {
+  return &self->conflictGuard;
+}
+
+//  writes the data member QVariant QDateTimeEditPrivate::conflictGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate13conflictGuard(
+    QDateTimeEditPrivate *self,
+    const QVariant *value) {
+  self->conflictGuard = *value;
+}
+
+//  reads the data member bool QDateTimeEditPrivate::hasHadFocus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDateTimeEditPrivate11hasHadFocus(
+    QDateTimeEditPrivate *self) {
+  return self->hasHadFocus;
+}
+
+//  writes the data member bool QDateTimeEditPrivate::hasHadFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate11hasHadFocus(
+    QDateTimeEditPrivate *self,
+    bool value) {
+  self->hasHadFocus = value;
+}
+
+//  reads the data member bool QDateTimeEditPrivate::formatExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDateTimeEditPrivate19formatExplicitlySet(
+    QDateTimeEditPrivate *self) {
+  return self->formatExplicitlySet;
+}
+
+//  writes the data member bool QDateTimeEditPrivate::formatExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate19formatExplicitlySet(
+    QDateTimeEditPrivate *self,
+    bool value) {
+  self->formatExplicitlySet = value;
+}
+
+//  reads the data member bool QDateTimeEditPrivate::calendarPopup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDateTimeEditPrivate13calendarPopup(
+    QDateTimeEditPrivate *self) {
+  return self->calendarPopup;
+}
+
+//  writes the data member bool QDateTimeEditPrivate::calendarPopup
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate13calendarPopup(
+    QDateTimeEditPrivate *self,
+    bool value) {
+  self->calendarPopup = value;
+}
+
+//  reads the data member QStyle::StateFlag QDateTimeEditPrivate::arrowState
+extern "C" Q_DECL_EXPORT
+QStyle::StateFlag ritual_get_20QDateTimeEditPrivate10arrowState(
+    QDateTimeEditPrivate *self) {
+  return self->arrowState;
+}
+
+//  writes the data member QStyle::StateFlag QDateTimeEditPrivate::arrowState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate10arrowState(
+    QDateTimeEditPrivate *self,
+    QStyle::StateFlag value) {
+  self->arrowState = value;
+}
+
+//  reads the data member QCalendarPopup *
+//      QDateTimeEditPrivate::monthCalendar
+extern "C" Q_DECL_EXPORT
+QCalendarPopup *ritual_get_20QDateTimeEditPrivate13monthCalendar(
+    QDateTimeEditPrivate *self) {
+  return self->monthCalendar;
+}
+
+//  writes the data member QCalendarPopup *
+//      QDateTimeEditPrivate::monthCalendar
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate13monthCalendar(
+    QDateTimeEditPrivate *self,
+    QCalendarPopup *value) {
+  self->monthCalendar = value;
+}
+
+//  reads the data member QTimeZone QDateTimeEditPrivate::timeZone
+extern "C" Q_DECL_EXPORT
+QTimeZone *ritual_get_20QDateTimeEditPrivate8timeZone(
+    QDateTimeEditPrivate *self) {
+  return &self->timeZone;
+}
+
+//  writes the data member QTimeZone QDateTimeEditPrivate::timeZone
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeEditPrivate8timeZone(
+    QDateTimeEditPrivate *self,
+    const QTimeZone *value) {
+  self->timeZone = *value;
+}
+
+#endif  // QT_CONFIG(datetimeedit)

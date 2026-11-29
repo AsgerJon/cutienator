@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN33QRhiRenderTargetAttachmentTracker5ResIdD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QRhiRenderTargetAttachmentTracker5ResIdC1Ev": ["address"],
+    "ritual_ZN33QRhiRenderTargetAttachmentTracker5ResIdC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_33QRhiRenderTargetAttachmentTracker5ResId2id": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_33QRhiRenderTargetAttachmentTracker5ResId2id": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_33QRhiRenderTargetAttachmentTracker5ResId10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_33QRhiRenderTargetAttachmentTracker5ResId10generation": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

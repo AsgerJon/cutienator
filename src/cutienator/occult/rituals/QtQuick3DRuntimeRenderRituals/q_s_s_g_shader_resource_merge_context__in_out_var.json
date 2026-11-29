@@ -7,6 +7,52 @@
   "sigils": {
     "ritual_ZN30QSSGShaderResourceMergeContext8InOutVarD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1Ev": ["address"],
+    "ritual_ZN30QSSGShaderResourceMergeContext8InOutVarC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar15stageOutputFrom": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar15stageOutputFrom": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar13stagesInputIn": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar13stagesInputIn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar4type": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar4name": [
+      "address", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar8location": [
+      "int", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar8location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar6output": [
+      "bool", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar6output": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QSSGShaderResourceMergeContext8InOutVar4flat": [
+      "bool", "address"
+    ],
+    "ritual_set_30QSSGShaderResourceMergeContext8InOutVar4flat": [
+      "nothing", "address", "bool"
     ]
   }
 }

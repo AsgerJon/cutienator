@@ -109,3 +109,37 @@ void ritual_drop_QWaylandIdleInhibitManagerV1QuickExtension__QQmlListProperty_QO
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QWaylandIdleInhibitManagerV1QuickExtension::QWaylandIdleInhibitManagerV1Q
+//      uickExtension()
+extern "C" Q_DECL_EXPORT
+QWaylandIdleInhibitManagerV1QuickExtension *ritual_ZN42QWaylandIdleInhibitManagerV1QuickExtensionC1Ev() {
+  return new QWaylandIdleInhibitManagerV1QuickExtension();
+}
+
+//  reads the data member QList<QObject *>
+//      QWaylandIdleInhibitManagerV1QuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_42QWaylandIdleInhibitManagerV1QuickExtension9m_objects(
+    QWaylandIdleInhibitManagerV1QuickExtension *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QList<QObject *>
+//      QWaylandIdleInhibitManagerV1QuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_42QWaylandIdleInhibitManagerV1QuickExtension9m_objects(
+    QWaylandIdleInhibitManagerV1QuickExtension *self,
+    const QList<QObject *> *value) {
+  self->m_objects = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

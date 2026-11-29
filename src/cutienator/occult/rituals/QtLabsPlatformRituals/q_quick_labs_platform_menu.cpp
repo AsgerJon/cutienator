@@ -1267,3 +1267,288 @@ void ritual_drop_QQuickLabsPlatformMenu__QQmlListProperty_QQuickLabsPlatformMenu
     QQmlListProperty<QQuickLabsPlatformMenuItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtLabsPlatform/6.12.0/QtLabsPlatform/private/qquicklabsplatformmenuitem_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickLabsPlatformMenu::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickLabsPlatformMenu10m_complete(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenu::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu10m_complete(
+    QQuickLabsPlatformMenu *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformMenu::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickLabsPlatformMenu9m_enabled(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenu::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu9m_enabled(
+    QQuickLabsPlatformMenu *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QQuickLabsPlatformMenu::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickLabsPlatformMenu9m_visible(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuickLabsPlatformMenu::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu9m_visible(
+    QQuickLabsPlatformMenu *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member int QQuickLabsPlatformMenu::m_minimumWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickLabsPlatformMenu14m_minimumWidth(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_minimumWidth;
+}
+
+//  writes the data member int QQuickLabsPlatformMenu::m_minimumWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu14m_minimumWidth(
+    QQuickLabsPlatformMenu *self,
+    int value) {
+  self->m_minimumWidth = value;
+}
+
+//  reads the data member QPlatformMenu::MenuType
+//      QQuickLabsPlatformMenu::m_type
+extern "C" Q_DECL_EXPORT
+QPlatformMenu::MenuType ritual_get_22QQuickLabsPlatformMenu6m_type(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_type;
+}
+
+//  writes the data member QPlatformMenu::MenuType
+//      QQuickLabsPlatformMenu::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu6m_type(
+    QQuickLabsPlatformMenu *self,
+    QPlatformMenu::MenuType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QString QQuickLabsPlatformMenu::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickLabsPlatformMenu7m_title(
+    QQuickLabsPlatformMenu *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString QQuickLabsPlatformMenu::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu7m_title(
+    QQuickLabsPlatformMenu *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member QFont QQuickLabsPlatformMenu::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_22QQuickLabsPlatformMenu6m_font(
+    QQuickLabsPlatformMenu *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont QQuickLabsPlatformMenu::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu6m_font(
+    QQuickLabsPlatformMenu *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member QList<QObject *> QQuickLabsPlatformMenu::m_data
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_22QQuickLabsPlatformMenu6m_data(
+    QQuickLabsPlatformMenu *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QObject *> QQuickLabsPlatformMenu::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu6m_data(
+    QQuickLabsPlatformMenu *self,
+    const QList<QObject *> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QList<QQuickLabsPlatformMenuItem *>
+//      QQuickLabsPlatformMenu::m_items
+extern "C" Q_DECL_EXPORT
+QList<QQuickLabsPlatformMenuItem *> *ritual_get_22QQuickLabsPlatformMenu7m_items(
+    QQuickLabsPlatformMenu *self) {
+  return &self->m_items;
+}
+
+//  writes the data member QList<QQuickLabsPlatformMenuItem *>
+//      QQuickLabsPlatformMenu::m_items
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu7m_items(
+    QQuickLabsPlatformMenu *self,
+    const QList<QQuickLabsPlatformMenuItem *> *value) {
+  self->m_items = *value;
+}
+
+//  reads the data member QQuickLabsPlatformMenuBar *
+//      QQuickLabsPlatformMenu::m_menuBar
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformMenuBar *ritual_get_22QQuickLabsPlatformMenu9m_menuBar(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_menuBar;
+}
+
+//  writes the data member QQuickLabsPlatformMenuBar *
+//      QQuickLabsPlatformMenu::m_menuBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu9m_menuBar(
+    QQuickLabsPlatformMenu *self,
+    QQuickLabsPlatformMenuBar *value) {
+  self->m_menuBar = value;
+}
+
+//  reads the data member QQuickLabsPlatformMenu *
+//      QQuickLabsPlatformMenu::m_parentMenu
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformMenu *ritual_get_22QQuickLabsPlatformMenu12m_parentMenu(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_parentMenu;
+}
+
+//  writes the data member QQuickLabsPlatformMenu *
+//      QQuickLabsPlatformMenu::m_parentMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu12m_parentMenu(
+    QQuickLabsPlatformMenu *self,
+    QQuickLabsPlatformMenu *value) {
+  self->m_parentMenu = value;
+}
+
+//  reads the data member QQuickLabsPlatformSystemTrayIcon *
+//      QQuickLabsPlatformMenu::m_systemTrayIcon
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformSystemTrayIcon *ritual_get_22QQuickLabsPlatformMenu16m_systemTrayIcon(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_systemTrayIcon;
+}
+
+//  writes the data member QQuickLabsPlatformSystemTrayIcon *
+//      QQuickLabsPlatformMenu::m_systemTrayIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu16m_systemTrayIcon(
+    QQuickLabsPlatformMenu *self,
+    QQuickLabsPlatformSystemTrayIcon *value) {
+  self->m_systemTrayIcon = value;
+}
+
+//  reads the data member QQuickLabsPlatformMenuItem *
+//      QQuickLabsPlatformMenu::m_menuItem
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformMenuItem *ritual_get_22QQuickLabsPlatformMenu10m_menuItem(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_menuItem;
+}
+
+//  writes the data member QQuickLabsPlatformMenuItem *
+//      QQuickLabsPlatformMenu::m_menuItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu10m_menuItem(
+    QQuickLabsPlatformMenu *self,
+    QQuickLabsPlatformMenuItem *value) {
+  self->m_menuItem = value;
+}
+
+//  reads the data member QQuickLabsPlatformIconLoader *
+//      QQuickLabsPlatformMenu::m_iconLoader
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformIconLoader *ritual_get_22QQuickLabsPlatformMenu12m_iconLoader(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_iconLoader;
+}
+
+//  writes the data member QQuickLabsPlatformIconLoader *
+//      QQuickLabsPlatformMenu::m_iconLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu12m_iconLoader(
+    QQuickLabsPlatformMenu *self,
+    QQuickLabsPlatformIconLoader *value) {
+  self->m_iconLoader = value;
+}
+
+//  reads the data member QPlatformMenu * QQuickLabsPlatformMenu::m_handle
+extern "C" Q_DECL_EXPORT
+QPlatformMenu *ritual_get_22QQuickLabsPlatformMenu8m_handle(
+    QQuickLabsPlatformMenu *self) {
+  return self->m_handle;
+}
+
+//  writes the data member QPlatformMenu * QQuickLabsPlatformMenu::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickLabsPlatformMenu8m_handle(
+    QQuickLabsPlatformMenu *self,
+    QPlatformMenu *value) {
+  self->m_handle = value;
+}
+
+//  QList<QQuickLabsPlatformMenu *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickLabsPlatformMenu *> *ritual_list_make_QQuickLabsPlatformMenu_ptr() {
+  return new QList<QQuickLabsPlatformMenu *>();
+}
+
+//  void QList<QQuickLabsPlatformMenu *>::append(const QQuickLabsPlatformMenu
+//      * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickLabsPlatformMenu_ptr(
+    QList<QQuickLabsPlatformMenu *> *self,
+    QQuickLabsPlatformMenu *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickLabsPlatformMenu *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickLabsPlatformMenu_ptr(
+    const QList<QQuickLabsPlatformMenu *> *self) {
+  return self->size();
+}
+
+//  const QQuickLabsPlatformMenu * &QList<QQuickLabsPlatformMenu
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickLabsPlatformMenu *ritual_list_at_QQuickLabsPlatformMenu_ptr(
+    const QList<QQuickLabsPlatformMenu *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickLabsPlatformMenu *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickLabsPlatformMenu_ptr(
+    QList<QQuickLabsPlatformMenu *> *self) {
+  delete self;
+}

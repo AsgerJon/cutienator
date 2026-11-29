@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -27,6 +30,10 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QImage = WAIT['QImage']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextureImageData(CuteMixin, metaclass=MetaCute):
@@ -48,8 +55,10 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   'setHeight', 'setDepth', 'setLayers', 'setMipLevels', 'setFaces',
   'alignment', 'setAlignment', 'target', 'format', 'pixelFormat',
   'pixelType', 'setTarget', 'setFormat', 'setPixelFormat', 'setPixelType',
-  'setImage', 'setData', 'data', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setImage', 'setData', 'data', 'd_func'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QTextureImageData that Python can read are attributes, 1 in
+  all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +120,31 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QTextureImageData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[Qt3DRender.QTextureImageDataPrivate]:
+    """
+    Reads Qt's data member 'Qt3DRender::QTextureImageDataPrivate *
+    Qt3DRender::QTextureImageData::d_ptr'.
+    """
+    #  reads the data member QTextureImageDataPrivate *
+    #      Qt3DRender::QTextureImageData::d_ptr
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender17QTextureImageData5d_ptr',
+    )
+    return Qt3DRender.QTextureImageDataPrivate._cuteAt(address)
 
   def isCompressed(self) -> bool:
     """
@@ -348,6 +376,23 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: Qt3DRender.QTextureImageDataPrivate) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QTextureImageDataPrivate *
+    Qt3DRender::QTextureImageData::d_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QTextureImageDataPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, Qt3DRender.QTextureImageDataPrivate, NoneType)
+    #  writes the data member QTextureImageDataPrivate *
+    #      Qt3DRender::QTextureImageData::d_ptr
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QTextureImageData5d_ptr',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setWidth(self, width: int) -> None:
@@ -646,6 +691,18 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextureImageData:
+    """
+    Gives a new Qt3DRender::QTextureImageData made by Qt's copy constructor:
+    a C++ Qt3DRender::QTextureImageData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QTextureImageData(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextureImageData:
+    """As '__copy__': C++ copies a Qt3DRender::QTextureImageData whole."""
+    return QTextureImageData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -688,6 +745,30 @@ class QTextureImageData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10Qt3DRender17QTextureImageDataC1ERNS_24QTextureImageData'
         'PrivateE',
         self._addressOf(dd),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextureImageData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QTextureImageData::QTextureImageData(const
+    Qt3DRender::QTextureImageData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtextureimagedata.html
+
+    Parameters
+    ----------
+
+    other : QTextureImageData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QTextureImageData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QTextureImageData::QTextureImageData(const
+    #      Qt3DRender::QTextureImageData &other)
+    self._noteCreation(QTextureImageData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender17QTextureImageDataC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

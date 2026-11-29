@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -52,6 +54,10 @@ class QWidgetResizeHandler(QObject):
   'isEnabled', 'isButtonDown', 'setExtraHeight', 'setFrameWidth', 'activate',
   'eventFilter', 'mouseMoveEvent', 'isResizing'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QWidgetResizeHandler that Python can read are
+  attributes, 10 in all: 'widget', 'childWidget', 'moveOffset',
+  'invertedMoveOffset', 'fw', 'extrahei', 'range', 'buttonDown', 'active',
+  'enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +69,9 @@ class QWidgetResizeHandler(QObject):
   - Qt's 'void QWidgetResizeHandler::setMouseCursor(MousePosition m)': names
     the enum 'QWidgetResizeHandler::MousePosition', whose class cannot be
     named here.
+  - Qt's 'reads the data member MousePosition QWidgetResizeHandler::mode':
+    gives the enum 'QWidgetResizeHandler::MousePosition', whose class cannot
+    be named here.
 
   What has no ritual
   ------------------
@@ -107,12 +116,129 @@ class QWidgetResizeHandler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetResizeHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  widget = Field()
+  childWidget = Field()
+  moveOffset = Field()
+  invertedMoveOffset = Field()
+  fw = Field()
+  extrahei = Field()
+  range = Field()
+  buttonDown = Field()
+  active = Field()
+  enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetResizeHandler::widget'.
+    """
+    #  reads the data member QWidget * QWidgetResizeHandler::widget
+    address = self.uglySide.call('ritual_get_20QWidgetResizeHandler6widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @childWidget.GET
+  def _getChildWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetResizeHandler::childWidget'.
+    """
+    #  reads the data member QWidget * QWidgetResizeHandler::childWidget
+    address = self.uglySide.call(
+        'ritual_get_20QWidgetResizeHandler11childWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @moveOffset.GET
+  def _getMoveOffset(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QWidgetResizeHandler::moveOffset' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetResizeHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QWidgetResizeHandler::moveOffset
+    address = self.uglySide.call(
+        'ritual_get_20QWidgetResizeHandler10moveOffset',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @invertedMoveOffset.GET
+  def _getInvertedMoveOffset(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QWidgetResizeHandler::invertedMoveOffset'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetResizeHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QWidgetResizeHandler::invertedMoveOffset
+    address = self.uglySide.call(
+        'ritual_get_20QWidgetResizeHandler18invertedMoveOffset',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @fw.GET
+  def _getFw(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetResizeHandler::fw'.
+    """
+    #  reads the data member int QWidgetResizeHandler::fw
+    return self.uglySide.call('ritual_get_20QWidgetResizeHandler2fw')
+
+  @extrahei.GET
+  def _getExtrahei(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetResizeHandler::extrahei'.
+    """
+    #  reads the data member int QWidgetResizeHandler::extrahei
+    return self.uglySide.call('ritual_get_20QWidgetResizeHandler8extrahei')
+
+  @range.GET
+  def _getRange(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetResizeHandler::range'.
+    """
+    #  reads the data member int QWidgetResizeHandler::range
+    return self.uglySide.call('ritual_get_20QWidgetResizeHandler5range')
+
+  @buttonDown.GET
+  def _getButtonDown(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetResizeHandler::buttonDown'.
+    """
+    #  reads the data member uint QWidgetResizeHandler::buttonDown
+    return self.uglySide.call(
+        'ritual_get_20QWidgetResizeHandler10buttonDown',
+    )
+
+  @active.GET
+  def _getActive(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetResizeHandler::active'.
+    """
+    #  reads the data member uint QWidgetResizeHandler::active
+    return self.uglySide.call('ritual_get_20QWidgetResizeHandler6active')
+
+  @enabled.GET
+  def _getEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QWidgetResizeHandler::enabled'.
+    """
+    #  reads the data member uint QWidgetResizeHandler::enabled
+    return self.uglySide.call('ritual_get_20QWidgetResizeHandler7enabled')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -172,6 +298,134 @@ class QWidgetResizeHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @widget.SET
+  def _setWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetResizeHandler::widget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('widget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetResizeHandler::widget
+    self.uglySide.call(
+        'ritual_set_20QWidgetResizeHandler6widget', self._addressOf(value),
+    )
+
+  @childWidget.SET
+  def _setChildWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetResizeHandler::childWidget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('childWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetResizeHandler::childWidget
+    self.uglySide.call(
+        'ritual_set_20QWidgetResizeHandler11childWidget',
+        self._addressOf(value),
+    )
+
+  @moveOffset.SET
+  def _setMoveOffset(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QWidgetResizeHandler::moveOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('moveOffset', value, QPoint)
+    #  writes the data member QPoint QWidgetResizeHandler::moveOffset
+    self.uglySide.call(
+        'ritual_set_20QWidgetResizeHandler10moveOffset',
+        self._valueOf(value),
+    )
+
+  @invertedMoveOffset.SET
+  def _setInvertedMoveOffset(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QWidgetResizeHandler::invertedMoveOffset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('invertedMoveOffset', value, QPoint)
+    #  writes the data member QPoint QWidgetResizeHandler::invertedMoveOffset
+    self.uglySide.call(
+        'ritual_set_20QWidgetResizeHandler18invertedMoveOffset',
+        self._valueOf(value),
+    )
+
+  @fw.SET
+  def _setFw(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetResizeHandler::fw'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fw', value, int)
+    #  writes the data member int QWidgetResizeHandler::fw
+    self.uglySide.call('ritual_set_20QWidgetResizeHandler2fw', value)
+
+  @extrahei.SET
+  def _setExtrahei(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetResizeHandler::extrahei'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('extrahei', value, int)
+    #  writes the data member int QWidgetResizeHandler::extrahei
+    self.uglySide.call('ritual_set_20QWidgetResizeHandler8extrahei', value)
+
+  @range.SET
+  def _setRange(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetResizeHandler::range'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('range', value, int)
+    #  writes the data member int QWidgetResizeHandler::range
+    self.uglySide.call('ritual_set_20QWidgetResizeHandler5range', value)
+
+  @buttonDown.SET
+  def _setButtonDown(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetResizeHandler::buttonDown'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buttonDown', value, int)
+    #  writes the data member uint QWidgetResizeHandler::buttonDown
+    self.uglySide.call(
+        'ritual_set_20QWidgetResizeHandler10buttonDown', value,
+    )
+
+  @active.SET
+  def _setActive(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetResizeHandler::active'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('active', value, int)
+    #  writes the data member uint QWidgetResizeHandler::active
+    self.uglySide.call('ritual_set_20QWidgetResizeHandler6active', value)
+
+  @enabled.SET
+  def _setEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QWidgetResizeHandler::enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('enabled', value, int)
+    #  writes the data member uint QWidgetResizeHandler::enabled
+    self.uglySide.call('ritual_set_20QWidgetResizeHandler7enabled', value)
 
   @overload(bool)
   def setEnabled(self, b: bool) -> None:

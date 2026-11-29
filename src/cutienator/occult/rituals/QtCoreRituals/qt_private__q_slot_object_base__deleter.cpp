@@ -24,3 +24,21 @@ void ritual_ZN9QtPrivate15QSlotObjectBase7DeleterD1Ev(
     QtPrivate::QSlotObjectBase::Deleter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QSlotObjectBase::Deleter::Deleter()
+extern "C" Q_DECL_EXPORT
+QtPrivate::QSlotObjectBase::Deleter *ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev() {
+  return new QtPrivate::QSlotObjectBase::Deleter();
+}
+
+//  QtPrivate::QSlotObjectBase::Deleter::Deleter(const
+//      QtPrivate::QSlotObjectBase::Deleter &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QSlotObjectBase::Deleter *ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1ERKS1_(
+    const QtPrivate::QSlotObjectBase::Deleter *other) {
+  return new QtPrivate::QSlotObjectBase::Deleter(*other);
+}

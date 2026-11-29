@@ -11,6 +11,12 @@
     "ritual_ZNK3QV413PropertyIndexptEv": ["address", "address"],
     "ritual_ZNK3QV413PropertyIndexdeEv": ["address", "address"],
     "ritual_ZNK3QV413PropertyIndex6isNullEv": ["bool", "address"],
-    "ritual_ZN3QV413PropertyIndexD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV413PropertyIndexD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV413PropertyIndexC1Ev": ["address"],
+    "ritual_ZN3QV413PropertyIndexC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV413PropertyIndex4base": ["address", "address"],
+    "ritual_set_3QV413PropertyIndex4base": ["nothing", "address", "address"],
+    "ritual_get_3QV413PropertyIndex4slot": ["address", "address"],
+    "ritual_set_3QV413PropertyIndex4slot": ["nothing", "address", "address"]
   }
 }

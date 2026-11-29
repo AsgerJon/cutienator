@@ -156,3 +156,77 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlSA14BindingPrivateD1Ev(QQmlSA::BindingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::BindingPrivate::BindingPrivate(const QQmlSA::BindingPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::BindingPrivate *ritual_ZN6QQmlSA14BindingPrivateC1ERKS0_(
+    const QQmlSA::BindingPrivate *other) {
+  return new QQmlSA::BindingPrivate(*other);
+}
+
+//  reads the data member QQmlJSMetaPropertyBinding
+//      QQmlSA::BindingPrivate::m_binding
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaPropertyBinding *ritual_get_6QQmlSA14BindingPrivate9m_binding(
+    QQmlSA::BindingPrivate *self) {
+  return &self->m_binding;
+}
+
+//  writes the data member QQmlJSMetaPropertyBinding
+//      QQmlSA::BindingPrivate::m_binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA14BindingPrivate9m_binding(
+    QQmlSA::BindingPrivate *self,
+    const QQmlJSMetaPropertyBinding *value) {
+  self->m_binding = *value;
+}
+
+//  reads the data member Element QQmlSA::BindingPrivate::m_bindingScope
+extern "C" Q_DECL_EXPORT
+QQmlSA::Element *ritual_get_6QQmlSA14BindingPrivate14m_bindingScope(
+    QQmlSA::BindingPrivate *self) {
+  return &self->m_bindingScope;
+}
+
+//  writes the data member Element QQmlSA::BindingPrivate::m_bindingScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA14BindingPrivate14m_bindingScope(
+    QQmlSA::BindingPrivate *self,
+    const QQmlSA::Element *value) {
+  self->m_bindingScope = *value;
+}
+
+//  reads the data member Binding * QQmlSA::BindingPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::Binding *ritual_get_6QQmlSA14BindingPrivate5q_ptr(
+    QQmlSA::BindingPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Binding * QQmlSA::BindingPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA14BindingPrivate5q_ptr(
+    QQmlSA::BindingPrivate *self,
+    QQmlSA::Binding *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member bool QQmlSA::BindingPrivate::m_isAttached
+extern "C" Q_DECL_EXPORT
+bool ritual_get_6QQmlSA14BindingPrivate12m_isAttached(
+    QQmlSA::BindingPrivate *self) {
+  return self->m_isAttached;
+}
+
+//  writes the data member bool QQmlSA::BindingPrivate::m_isAttached
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA14BindingPrivate12m_isAttached(
+    QQmlSA::BindingPrivate *self,
+    bool value) {
+  self->m_isAttached = value;
+}

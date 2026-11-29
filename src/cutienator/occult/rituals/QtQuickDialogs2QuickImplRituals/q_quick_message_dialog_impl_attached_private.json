@@ -10,6 +10,7 @@
     ],
     "ritual_ZNK38QQuickMessageDialogImplAttachedPrivate6q_funcEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN38QQuickMessageDialogImplAttachedPrivateC1Ev": ["address"]
   }
 }

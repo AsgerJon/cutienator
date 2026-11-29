@@ -174,3 +174,289 @@ bool ritual_ZNK38QBluetoothServiceDiscoveryAgentPrivate19isDuplicatedServiceERK2
     const QBluetoothServiceInfo *serviceInfo) {
   return self->isDuplicatedService(*serviceInfo);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtBluetooth/qbluetoothaddress.h>
+#include <QtBluetooth/qbluetoothuuid.h>
+#include <QtCore/qlist.h>
+
+//  QBluetoothServiceDiscoveryAgentPrivate::QBluetoothServiceDiscoveryAgentPr
+//      ivate(const QBluetoothServiceDiscoveryAgentPrivate &other)
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceDiscoveryAgentPrivate *ritual_ZN38QBluetoothServiceDiscoveryAgentPrivateC1ERKS_(
+    const QBluetoothServiceDiscoveryAgentPrivate *other) {
+  return new QBluetoothServiceDiscoveryAgentPrivate(*other);
+}
+
+//  reads the data member QBluetoothServiceDiscoveryAgent::Error
+//      QBluetoothServiceDiscoveryAgentPrivate::error
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceDiscoveryAgent::Error ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5error(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QBluetoothServiceDiscoveryAgent::Error
+//      QBluetoothServiceDiscoveryAgentPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5error(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QBluetoothServiceDiscoveryAgent::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QString
+//      QBluetoothServiceDiscoveryAgentPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate11errorString(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString
+//      QBluetoothServiceDiscoveryAgentPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate11errorString(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QBluetoothAddress
+//      QBluetoothServiceDiscoveryAgentPrivate::deviceAddress
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate13deviceAddress(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return &self->deviceAddress;
+}
+
+//  writes the data member QBluetoothAddress
+//      QBluetoothServiceDiscoveryAgentPrivate::deviceAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate13deviceAddress(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QBluetoothAddress *value) {
+  self->deviceAddress = *value;
+}
+
+//  reads the data member QList<QBluetoothServiceInfo>
+//      QBluetoothServiceDiscoveryAgentPrivate::discoveredServices
+extern "C" Q_DECL_EXPORT
+QList<QBluetoothServiceInfo> *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate18discoveredServices(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return &self->discoveredServices;
+}
+
+//  writes the data member QList<QBluetoothServiceInfo>
+//      QBluetoothServiceDiscoveryAgentPrivate::discoveredServices
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate18discoveredServices(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QList<QBluetoothServiceInfo> *value) {
+  self->discoveredServices = *value;
+}
+
+//  reads the data member QList<QBluetoothDeviceInfo>
+//      QBluetoothServiceDiscoveryAgentPrivate::discoveredDevices
+extern "C" Q_DECL_EXPORT
+QList<QBluetoothDeviceInfo> *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate17discoveredDevices(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return &self->discoveredDevices;
+}
+
+//  writes the data member QList<QBluetoothDeviceInfo>
+//      QBluetoothServiceDiscoveryAgentPrivate::discoveredDevices
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate17discoveredDevices(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QList<QBluetoothDeviceInfo> *value) {
+  self->discoveredDevices = *value;
+}
+
+//  reads the data member QBluetoothAddress
+//      QBluetoothServiceDiscoveryAgentPrivate::m_deviceAdapterAddress
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate22m_deviceAdapterAddress(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return &self->m_deviceAdapterAddress;
+}
+
+//  writes the data member QBluetoothAddress
+//      QBluetoothServiceDiscoveryAgentPrivate::m_deviceAdapterAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate22m_deviceAdapterAddress(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QBluetoothAddress *value) {
+  self->m_deviceAdapterAddress = *value;
+}
+
+//  reads the data member DiscoveryState
+//      QBluetoothServiceDiscoveryAgentPrivate::state
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceDiscoveryAgentPrivate::DiscoveryState ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5state(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member DiscoveryState
+//      QBluetoothServiceDiscoveryAgentPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5state(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QBluetoothServiceDiscoveryAgentPrivate::DiscoveryState value) {
+  self->state = value;
+}
+
+//  reads the data member QList<QBluetoothUuid>
+//      QBluetoothServiceDiscoveryAgentPrivate::uuidFilter
+extern "C" Q_DECL_EXPORT
+QList<QBluetoothUuid> *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate10uuidFilter(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return &self->uuidFilter;
+}
+
+//  writes the data member QList<QBluetoothUuid>
+//      QBluetoothServiceDiscoveryAgentPrivate::uuidFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate10uuidFilter(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QList<QBluetoothUuid> *value) {
+  self->uuidFilter = *value;
+}
+
+//  reads the data member QBluetoothDeviceDiscoveryAgent *
+//      QBluetoothServiceDiscoveryAgentPrivate::deviceDiscoveryAgent
+extern "C" Q_DECL_EXPORT
+QBluetoothDeviceDiscoveryAgent *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate20deviceDiscoveryAgent(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->deviceDiscoveryAgent;
+}
+
+//  writes the data member QBluetoothDeviceDiscoveryAgent *
+//      QBluetoothServiceDiscoveryAgentPrivate::deviceDiscoveryAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate20deviceDiscoveryAgent(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QBluetoothDeviceDiscoveryAgent *value) {
+  self->deviceDiscoveryAgent = value;
+}
+
+//  reads the data member QBluetoothServiceDiscoveryAgent::DiscoveryMode
+//      QBluetoothServiceDiscoveryAgentPrivate::mode
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceDiscoveryAgent::DiscoveryMode ritual_get_38QBluetoothServiceDiscoveryAgentPrivate4mode(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member QBluetoothServiceDiscoveryAgent::DiscoveryMode
+//      QBluetoothServiceDiscoveryAgentPrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate4mode(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QBluetoothServiceDiscoveryAgent::DiscoveryMode value) {
+  self->mode = value;
+}
+
+//  reads the data member bool
+//      QBluetoothServiceDiscoveryAgentPrivate::singleDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_38QBluetoothServiceDiscoveryAgentPrivate12singleDevice(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->singleDevice;
+}
+
+//  writes the data member bool
+//      QBluetoothServiceDiscoveryAgentPrivate::singleDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate12singleDevice(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    bool value) {
+  self->singleDevice = value;
+}
+
+#if QT_CONFIG(bluez)
+//  reads the data member QString
+//      QBluetoothServiceDiscoveryAgentPrivate::foundHostAdapterPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate20foundHostAdapterPath(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return new QString(self->foundHostAdapterPath);
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member QString
+//      QBluetoothServiceDiscoveryAgentPrivate::foundHostAdapterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate20foundHostAdapterPath(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    const QString *value) {
+  self->foundHostAdapterPath = *value;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  reads the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+//      QBluetoothServiceDiscoveryAgentPrivate::manager
+extern "C" Q_DECL_EXPORT
+QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate7manager(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->manager;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member
+//      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+//      QBluetoothServiceDiscoveryAgentPrivate::manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate7manager(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *value) {
+  self->manager = value;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  reads the data member QProcess *
+//      QBluetoothServiceDiscoveryAgentPrivate::sdpScannerProcess
+extern "C" Q_DECL_EXPORT
+QProcess *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate17sdpScannerProcess(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->sdpScannerProcess;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member QProcess *
+//      QBluetoothServiceDiscoveryAgentPrivate::sdpScannerProcess
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate17sdpScannerProcess(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QProcess *value) {
+  self->sdpScannerProcess = value;
+}
+#endif  // QT_CONFIG(bluez)
+
+//  reads the data member QBluetoothServiceDiscoveryAgent *
+//      QBluetoothServiceDiscoveryAgentPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceDiscoveryAgent *ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5q_ptr(
+    QBluetoothServiceDiscoveryAgentPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QBluetoothServiceDiscoveryAgent *
+//      QBluetoothServiceDiscoveryAgentPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5q_ptr(
+    QBluetoothServiceDiscoveryAgentPrivate *self,
+    QBluetoothServiceDiscoveryAgent *value) {
+  self->q_ptr = value;
+}

@@ -29,6 +29,54 @@
     ],
     "ritual_ZNK16QSGBatchRenderer4Node8clipInfoEv": ["address", "address"],
     "ritual_ZNK16QSGBatchRenderer4Node8rootInfoEv": ["address", "address"],
-    "ritual_ZN16QSGBatchRenderer4NodeD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer4NodeD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer4NodeC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer4NodeC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSGBatchRenderer4Node6sgNode": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Node6sgNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node4data": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Node4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node8m_parent": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Node8m_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node7m_child": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Node7m_child": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node6m_next": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Node6m_next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node6m_prev": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer4Node6m_prev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node10dirtyState": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer4Node10dirtyState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node8isOpaque": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer4Node8isOpaque": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node11isBatchRoot": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer4Node11isBatchRoot": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer4Node15becameBatchRoot": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer4Node15becameBatchRoot": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

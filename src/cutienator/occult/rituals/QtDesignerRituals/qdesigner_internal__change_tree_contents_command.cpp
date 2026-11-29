@@ -54,3 +54,58 @@ void ritual_own_ZN18qdesigner_internal25ChangeTreeContentsCommand4undoEv(
     qdesigner_internal::ChangeTreeContentsCommand *self) {
   self->qdesigner_internal::ChangeTreeContentsCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member TreeWidgetContents
+//      qdesigner_internal::ChangeTreeContentsCommand::m_oldState
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TreeWidgetContents *ritual_get_18qdesigner_internal25ChangeTreeContentsCommand10m_oldState(
+    qdesigner_internal::ChangeTreeContentsCommand *self) {
+  return &self->m_oldState;
+}
+
+//  writes the data member TreeWidgetContents
+//      qdesigner_internal::ChangeTreeContentsCommand::m_oldState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeTreeContentsCommand10m_oldState(
+    qdesigner_internal::ChangeTreeContentsCommand *self,
+    const qdesigner_internal::TreeWidgetContents *value) {
+  self->m_oldState = *value;
+}
+
+//  reads the data member TreeWidgetContents
+//      qdesigner_internal::ChangeTreeContentsCommand::m_newState
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TreeWidgetContents *ritual_get_18qdesigner_internal25ChangeTreeContentsCommand10m_newState(
+    qdesigner_internal::ChangeTreeContentsCommand *self) {
+  return &self->m_newState;
+}
+
+//  writes the data member TreeWidgetContents
+//      qdesigner_internal::ChangeTreeContentsCommand::m_newState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeTreeContentsCommand10m_newState(
+    qdesigner_internal::ChangeTreeContentsCommand *self,
+    const qdesigner_internal::TreeWidgetContents *value) {
+  self->m_newState = *value;
+}
+
+//  reads the data member DesignerIconCache *
+//      qdesigner_internal::ChangeTreeContentsCommand::m_iconCache
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerIconCache *ritual_get_18qdesigner_internal25ChangeTreeContentsCommand11m_iconCache(
+    qdesigner_internal::ChangeTreeContentsCommand *self) {
+  return self->m_iconCache;
+}
+
+//  writes the data member DesignerIconCache *
+//      qdesigner_internal::ChangeTreeContentsCommand::m_iconCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal25ChangeTreeContentsCommand11m_iconCache(
+    qdesigner_internal::ChangeTreeContentsCommand *self,
+    qdesigner_internal::DesignerIconCache *value) {
+  self->m_iconCache = value;
+}

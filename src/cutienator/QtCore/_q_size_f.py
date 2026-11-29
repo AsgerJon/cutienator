@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,8 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   'expandedTo', 'boundedTo', 'grownBy', 'shrunkBy', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__',
   '__mul__', '__rmul__', '__truediv__', 'toSize'. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 4 ways; see '__init__'. The data members of Qt's QSizeF that Python can
+  read are attributes, 2 in all: 'wd', 'ht'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +64,7 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 39 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 40 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -107,12 +110,35 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSizeF, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  wd = Field()
+  ht = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @wd.GET
+  def _getWd(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSizeF::wd'.
+    """
+    #  reads the data member qreal QSizeF::wd
+    return self.uglySide.call('ritual_get_6QSizeF2wd')
+
+  @ht.GET
+  def _getHt(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSizeF::ht'.
+    """
+    #  reads the data member qreal QSizeF::ht
+    return self.uglySide.call('ritual_get_6QSizeF2ht')
 
   def isNull(self) -> bool:
     """
@@ -365,6 +391,28 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @wd.SET
+  def _setWd(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSizeF::wd'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('wd', value, int, float)
+    #  writes the data member qreal QSizeF::wd
+    self.uglySide.call('ritual_set_6QSizeF2wd', value)
+
+  @ht.SET
+  def _setHt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSizeF::ht'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('ht', value, int, float)
+    #  writes the data member qreal QSizeF::ht
+    self.uglySide.call('ritual_set_6QSizeF2ht', value)
+
   @overload(float)
   def setWidth(self, w: float) -> None:
     """
@@ -404,6 +452,17 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSizeF:
+    """
+    Gives a new QSizeF made by Qt's copy constructor: a C++ QSizeF of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QSizeF(self)
+
+  def __deepcopy__(self, memo: dict) -> QSizeF:
+    """As '__copy__': C++ copies a QSizeF whole."""
+    return QSizeF(self)
 
   @overload(THIS)
   def __iadd__(self, a0: QSizeF) -> QSizeF:
@@ -835,6 +894,26 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
     #  QSizeF::QSizeF(qreal w, qreal h)
     self._noteCreation(QSizeF, lambda: Rituals.call(
         'ritual_ZN6QSizeFC1Edd', w, h,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSizeF) -> None:
+    """
+    Notes what was given, for Qt's 'QSizeF::QSizeF(const QSizeF &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsizef.html#QSizeF
+
+    Parameters
+    ----------
+
+    other : QSizeF
+      Passed on as a value: Qt reads the C++ QSizeF, which stays Python's
+      own.
+    """
+    #  QSizeF::QSizeF(const QSizeF &other)
+    self._noteCreation(QSizeF, lambda: Rituals.call(
+        'ritual_ZN6QSizeFC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

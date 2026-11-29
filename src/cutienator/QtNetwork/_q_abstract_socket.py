@@ -72,10 +72,12 @@ class QAbstractSocket(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractSocket::~QAbstractSocket()': the destructor: Python never
     removes a C++ QAbstractSocket.
-  - Qt's 'qint64 QAbstractSocket::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QAbstractSocket::readData(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'qint64 QAbstractSocket::readLineData(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'const QAbstractSocketPrivate *QAbstractSocket::d_func() const':
     takes in Python what 'QAbstractSocketPrivate *QAbstractSocket::d_func()'
     takes.
@@ -1480,9 +1482,8 @@ class QAbstractSocket(QIODevice):
       ritual = 'ritual_own_ZN15QAbstractSocket8skipDataEx'
     return self.uglySide.call(ritual, maxSize)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QAbstractSocket::writeData(const char *data, qint64
     len)'.
@@ -1492,16 +1493,13 @@ class QAbstractSocket(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QAbstractSocket::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN15QAbstractSocket9writeDataEPKcx',
-        self._bytesOf(data), len,
+        'ritual_ZN15QAbstractSocket9writeDataEPKcx', data, len(data),
     )
 
   def d_func(self) -> Optional[QAbstractSocketPrivate]:

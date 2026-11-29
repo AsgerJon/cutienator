@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractDeclarativeData
+from ..QtCore import QAbstractDeclarativeData, QList
 from . import QQmlPropertyCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,6 +66,14 @@ class QQmlData(QAbstractDeclarativeData):
   'bitFlagForBit', 'clear', 'createQQmlData', 'createPropertyCache',
   'removeFromContext', 'clearBindings', 'clearSignalHandlers', 'hasBitSet',
   'clearBit', 'setBit'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlData that Python can read are attributes, 24
+  in all: 'ownMemory', 'indestructible', 'explicitIndestructibleSet',
+  'hasTaintedV4Object', 'isQueuedForDeletion', 'rootObjectInCreation',
+  'hasInterceptorMetaObject', 'hasVMEMetaObject', 'hasConstWrapper', 'dummy',
+  'bindingBitsArraySize', 'context', 'outerContext', 'bindings',
+  'signalHandlers', 'nextContextObject', 'lineNumber', 'columnNumber',
+  'jsEngineId', 'deferredData', 'cuObjectIndex', 'jsWrapper',
+  'propertyCache', 'guards'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +93,10 @@ class QQmlData(QAbstractDeclarativeData):
     *QQmlData::attachedProperties() const': gives
     'QHash<QQmlAttachedPropertiesFunc, QObject *>', which has no cute class
     yet.
+  - Qt's 'reads the data member QQmlData ** QQmlData::prevContextObject':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QQmlDataExtended * QQmlData::extendedData':
+    gives 'QQmlDataExtended', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -137,7 +151,9 @@ class QQmlData(QAbstractDeclarativeData):
     -----------
 
     No function of Qt's QQmlData::DeferredData yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QQmlData::DeferredData that Python can read are attributes, 2 in all:
+    'deferredIdx', 'inlineComponentName'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -180,6 +196,13 @@ class QQmlData(QAbstractDeclarativeData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlData::DeferredData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    deferredIdx = Field()
+    inlineComponentName = Field()
 
     #  Virtual Variables
 
@@ -187,9 +210,63 @@ class QQmlData(QAbstractDeclarativeData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @deferredIdx.GET
+    def _getDeferredIdx(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int
+      QQmlData::DeferredData::deferredIdx'.
+      """
+      #  reads the data member unsigned int
+      #      QQmlData::DeferredData::deferredIdx
+      return self.uglySide.call(
+          'ritual_get_8QQmlData12DeferredData11deferredIdx',
+      )
+
+    @inlineComponentName.GET
+    def _getInlineComponentName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlData::DeferredData::inlineComponentName'.
+      """
+      #  reads the data member QString
+      #      QQmlData::DeferredData::inlineComponentName
+      return self.uglySide.call(
+          'ritual_get_8QQmlData12DeferredData19inlineComponentName',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @deferredIdx.SET
+    def _setDeferredIdx(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int
+      QQmlData::DeferredData::deferredIdx'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('deferredIdx', value, int)
+      #  writes the data member unsigned int
+      #      QQmlData::DeferredData::deferredIdx
+      self.uglySide.call(
+          'ritual_set_8QQmlData12DeferredData11deferredIdx', value,
+      )
+
+    @inlineComponentName.SET
+    def _setInlineComponentName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlData::DeferredData::inlineComponentName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('inlineComponentName', value, str)
+      #  writes the data member QString
+      #      QQmlData::DeferredData::inlineComponentName
+      self.uglySide.call(
+          'ritual_set_8QQmlData12DeferredData19inlineComponentName', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,6 +314,19 @@ class QQmlData(QAbstractDeclarativeData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlData::DeferredData *>': the list of
+  #  QQmlData::DeferredData, which 'QList[DeferredData]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQmlData::DeferredData.
+  QList.createKind(
+      DeferredData, 'address',
+      make='ritual_list_make_QQmlData__DeferredData_ptr',
+      add='ritual_list_add_QQmlData__DeferredData_ptr',
+      size='ritual_list_size_QQmlData__DeferredData_ptr',
+      at='ritual_list_at_QQmlData__DeferredData_ptr',
+      drop='ritual_list_drop_QQmlData__DeferredData_ptr',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -876,12 +966,260 @@ class QQmlData(QAbstractDeclarativeData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlData, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  ownMemory = Field()
+  indestructible = Field()
+  explicitIndestructibleSet = Field()
+  hasTaintedV4Object = Field()
+  isQueuedForDeletion = Field()
+  rootObjectInCreation = Field()
+  hasInterceptorMetaObject = Field()
+  hasVMEMetaObject = Field()
+  hasConstWrapper = Field()
+  dummy = Field()
+  bindingBitsArraySize = Field()
+  context = Field()
+  outerContext = Field()
+  bindings = Field()
+  signalHandlers = Field()
+  nextContextObject = Field()
+  lineNumber = Field()
+  columnNumber = Field()
+  jsEngineId = Field()
+  deferredData = Field()
+  cuObjectIndex = Field()
+  jsWrapper = Field()
+  propertyCache = Field()
+  guards = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ownMemory.GET
+  def _getOwnMemory(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::ownMemory'.
+    """
+    #  reads the data member quint32 QQmlData::ownMemory
+    return self.uglySide.call('ritual_get_8QQmlData9ownMemory')
+
+  @indestructible.GET
+  def _getIndestructible(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::indestructible'.
+    """
+    #  reads the data member quint32 QQmlData::indestructible
+    return self.uglySide.call('ritual_get_8QQmlData14indestructible')
+
+  @explicitIndestructibleSet.GET
+  def _getExplicitIndestructibleSet(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::explicitIndestructibleSet'.
+    """
+    #  reads the data member quint32 QQmlData::explicitIndestructibleSet
+    return self.uglySide.call(
+        'ritual_get_8QQmlData25explicitIndestructibleSet',
+    )
+
+  @hasTaintedV4Object.GET
+  def _getHasTaintedV4Object(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::hasTaintedV4Object'.
+    """
+    #  reads the data member quint32 QQmlData::hasTaintedV4Object
+    return self.uglySide.call('ritual_get_8QQmlData18hasTaintedV4Object')
+
+  @isQueuedForDeletion.GET
+  def _getIsQueuedForDeletion(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::isQueuedForDeletion'.
+    """
+    #  reads the data member quint32 QQmlData::isQueuedForDeletion
+    return self.uglySide.call('ritual_get_8QQmlData19isQueuedForDeletion')
+
+  @rootObjectInCreation.GET
+  def _getRootObjectInCreation(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::rootObjectInCreation'.
+    """
+    #  reads the data member quint32 QQmlData::rootObjectInCreation
+    return self.uglySide.call('ritual_get_8QQmlData20rootObjectInCreation')
+
+  @hasInterceptorMetaObject.GET
+  def _getHasInterceptorMetaObject(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::hasInterceptorMetaObject'.
+    """
+    #  reads the data member quint32 QQmlData::hasInterceptorMetaObject
+    return self.uglySide.call(
+        'ritual_get_8QQmlData24hasInterceptorMetaObject',
+    )
+
+  @hasVMEMetaObject.GET
+  def _getHasVMEMetaObject(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::hasVMEMetaObject'.
+    """
+    #  reads the data member quint32 QQmlData::hasVMEMetaObject
+    return self.uglySide.call('ritual_get_8QQmlData16hasVMEMetaObject')
+
+  @hasConstWrapper.GET
+  def _getHasConstWrapper(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::hasConstWrapper'.
+    """
+    #  reads the data member quint32 QQmlData::hasConstWrapper
+    return self.uglySide.call('ritual_get_8QQmlData15hasConstWrapper')
+
+  @dummy.GET
+  def _getDummy(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::dummy'.
+    """
+    #  reads the data member quint32 QQmlData::dummy
+    return self.uglySide.call('ritual_get_8QQmlData5dummy')
+
+  @bindingBitsArraySize.GET
+  def _getBindingBitsArraySize(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::bindingBitsArraySize'.
+    """
+    #  reads the data member quint32 QQmlData::bindingBitsArraySize
+    return self.uglySide.call('ritual_get_8QQmlData20bindingBitsArraySize')
+
+  @context.GET
+  def _getContext(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData * QQmlData::context'.
+    """
+    #  reads the data member QQmlContextData * QQmlData::context
+    address = self.uglySide.call('ritual_get_8QQmlData7context')
+    from . import QQmlContextData
+    return QQmlContextData._cuteAt(address)
+
+  @outerContext.GET
+  def _getOuterContext(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData * QQmlData::outerContext'.
+    """
+    #  reads the data member QQmlContextData * QQmlData::outerContext
+    address = self.uglySide.call('ritual_get_8QQmlData12outerContext')
+    from . import QQmlContextData
+    return QQmlContextData._cuteAt(address)
+
+  @bindings.GET
+  def _getBindings(self) -> Optional[QQmlAbstractBinding]:
+    """
+    Reads Qt's data member 'QQmlAbstractBinding * QQmlData::bindings'.
+    """
+    #  reads the data member QQmlAbstractBinding * QQmlData::bindings
+    address = self.uglySide.call('ritual_get_8QQmlData8bindings')
+    from . import QQmlAbstractBinding
+    return QQmlAbstractBinding._cuteAt(address)
+
+  @signalHandlers.GET
+  def _getSignalHandlers(self) -> Optional[QQmlBoundSignal]:
+    """
+    Reads Qt's data member 'QQmlBoundSignal * QQmlData::signalHandlers'.
+    """
+    #  reads the data member QQmlBoundSignal * QQmlData::signalHandlers
+    address = self.uglySide.call('ritual_get_8QQmlData14signalHandlers')
+    from . import QQmlBoundSignal
+    return QQmlBoundSignal._cuteAt(address)
+
+  @nextContextObject.GET
+  def _getNextContextObject(self) -> Optional[QQmlData]:
+    """
+    Reads Qt's data member 'QQmlData * QQmlData::nextContextObject'.
+    """
+    #  reads the data member QQmlData * QQmlData::nextContextObject
+    address = self.uglySide.call('ritual_get_8QQmlData17nextContextObject')
+    return QQmlData._cuteAt(address)
+
+  @lineNumber.GET
+  def _getLineNumber(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QQmlData::lineNumber'.
+    """
+    #  reads the data member quint16 QQmlData::lineNumber
+    return self.uglySide.call('ritual_get_8QQmlData10lineNumber')
+
+  @columnNumber.GET
+  def _getColumnNumber(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QQmlData::columnNumber'.
+    """
+    #  reads the data member quint16 QQmlData::columnNumber
+    return self.uglySide.call('ritual_get_8QQmlData12columnNumber')
+
+  @jsEngineId.GET
+  def _getJsEngineId(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlData::jsEngineId'.
+    """
+    #  reads the data member quint32 QQmlData::jsEngineId
+    return self.uglySide.call('ritual_get_8QQmlData10jsEngineId')
+
+  @deferredData.GET
+  def _getDeferredData(self) -> QList[DeferredData]:
+    """
+    Reads Qt's data member 'QList<QQmlData::DeferredData *>
+    QQmlData::deferredData' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<DeferredData *> QQmlData::deferredData
+    address = self.uglySide.call('ritual_get_8QQmlData12deferredData')
+    return QList[QQmlData.DeferredData]._cuteInside(address, self)
+
+  @cuObjectIndex.GET
+  def _getCuObjectIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlData::cuObjectIndex'.
+    """
+    #  reads the data member int QQmlData::cuObjectIndex
+    return self.uglySide.call('ritual_get_8QQmlData13cuObjectIndex')
+
+  @jsWrapper.GET
+  def _getJsWrapper(self) -> QV4.WeakValue:
+    """
+    Reads Qt's data member 'QV4::WeakValue QQmlData::jsWrapper' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::WeakValue QQmlData::jsWrapper
+    address = self.uglySide.call('ritual_get_8QQmlData9jsWrapper')
+    return QV4.WeakValue._cuteInside(address, self)
+
+  @propertyCache.GET
+  def _getPropertyCache(self) -> QQmlPropertyCache.ConstPtr:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlData::propertyCache' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyCache::ConstPtr
+    #      QQmlData::propertyCache
+    address = self.uglySide.call('ritual_get_8QQmlData13propertyCache')
+    return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
+
+  @guards.GET
+  def _getGuards(self) -> Optional[QQmlGuardImpl]:
+    """
+    Reads Qt's data member 'QQmlGuardImpl * QQmlData::guards'.
+    """
+    #  reads the data member QQmlGuardImpl * QQmlData::guards
+    address = self.uglySide.call('ritual_get_8QQmlData6guards')
+    from . import QQmlGuardImpl
+    return QQmlGuardImpl._cuteAt(address)
 
   @overload(int)
   def notify(self, index: int) -> Optional[QQmlNotifierEndpoint]:
@@ -988,6 +1326,302 @@ class QQmlData(QAbstractDeclarativeData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ownMemory.SET
+  def _setOwnMemory(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::ownMemory'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ownMemory', value, int)
+    #  writes the data member quint32 QQmlData::ownMemory
+    self.uglySide.call('ritual_set_8QQmlData9ownMemory', value)
+
+  @indestructible.SET
+  def _setIndestructible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::indestructible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indestructible', value, int)
+    #  writes the data member quint32 QQmlData::indestructible
+    self.uglySide.call('ritual_set_8QQmlData14indestructible', value)
+
+  @explicitIndestructibleSet.SET
+  def _setExplicitIndestructibleSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::explicitIndestructibleSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('explicitIndestructibleSet', value, int)
+    #  writes the data member quint32 QQmlData::explicitIndestructibleSet
+    self.uglySide.call(
+        'ritual_set_8QQmlData25explicitIndestructibleSet', value,
+    )
+
+  @hasTaintedV4Object.SET
+  def _setHasTaintedV4Object(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::hasTaintedV4Object'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasTaintedV4Object', value, int)
+    #  writes the data member quint32 QQmlData::hasTaintedV4Object
+    self.uglySide.call('ritual_set_8QQmlData18hasTaintedV4Object', value)
+
+  @isQueuedForDeletion.SET
+  def _setIsQueuedForDeletion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::isQueuedForDeletion'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isQueuedForDeletion', value, int)
+    #  writes the data member quint32 QQmlData::isQueuedForDeletion
+    self.uglySide.call('ritual_set_8QQmlData19isQueuedForDeletion', value)
+
+  @rootObjectInCreation.SET
+  def _setRootObjectInCreation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::rootObjectInCreation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rootObjectInCreation', value, int)
+    #  writes the data member quint32 QQmlData::rootObjectInCreation
+    self.uglySide.call('ritual_set_8QQmlData20rootObjectInCreation', value)
+
+  @hasInterceptorMetaObject.SET
+  def _setHasInterceptorMetaObject(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::hasInterceptorMetaObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasInterceptorMetaObject', value, int)
+    #  writes the data member quint32 QQmlData::hasInterceptorMetaObject
+    self.uglySide.call(
+        'ritual_set_8QQmlData24hasInterceptorMetaObject', value,
+    )
+
+  @hasVMEMetaObject.SET
+  def _setHasVMEMetaObject(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::hasVMEMetaObject'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasVMEMetaObject', value, int)
+    #  writes the data member quint32 QQmlData::hasVMEMetaObject
+    self.uglySide.call('ritual_set_8QQmlData16hasVMEMetaObject', value)
+
+  @hasConstWrapper.SET
+  def _setHasConstWrapper(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::hasConstWrapper'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasConstWrapper', value, int)
+    #  writes the data member quint32 QQmlData::hasConstWrapper
+    self.uglySide.call('ritual_set_8QQmlData15hasConstWrapper', value)
+
+  @dummy.SET
+  def _setDummy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::dummy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dummy', value, int)
+    #  writes the data member quint32 QQmlData::dummy
+    self.uglySide.call('ritual_set_8QQmlData5dummy', value)
+
+  @bindingBitsArraySize.SET
+  def _setBindingBitsArraySize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::bindingBitsArraySize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bindingBitsArraySize', value, int)
+    #  writes the data member quint32 QQmlData::bindingBitsArraySize
+    self.uglySide.call('ritual_set_8QQmlData20bindingBitsArraySize', value)
+
+  @context.SET
+  def _setContext(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData * QQmlData::context'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlContextData
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('context', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData * QQmlData::context
+    self.uglySide.call(
+        'ritual_set_8QQmlData7context', self._addressOf(value),
+    )
+
+  @outerContext.SET
+  def _setOuterContext(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData * QQmlData::outerContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlContextData
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('outerContext', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData * QQmlData::outerContext
+    self.uglySide.call(
+        'ritual_set_8QQmlData12outerContext', self._addressOf(value),
+    )
+
+  @bindings.SET
+  def _setBindings(self, value: QQmlAbstractBinding) -> None:
+    """
+    Writes Qt's data member 'QQmlAbstractBinding * QQmlData::bindings'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlAbstractBinding
+    if not isinstance(value, (QQmlAbstractBinding, NoneType)):
+      raise TypeException('bindings', value, QQmlAbstractBinding, NoneType)
+    #  writes the data member QQmlAbstractBinding * QQmlData::bindings
+    self.uglySide.call(
+        'ritual_set_8QQmlData8bindings',
+        self._addressOf(value, 'QQmlAbstractBinding'),
+    )
+
+  @signalHandlers.SET
+  def _setSignalHandlers(self, value: QQmlBoundSignal) -> None:
+    """
+    Writes Qt's data member 'QQmlBoundSignal * QQmlData::signalHandlers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlBoundSignal
+    if not isinstance(value, (QQmlBoundSignal, NoneType)):
+      raise TypeException('signalHandlers', value, QQmlBoundSignal, NoneType)
+    #  writes the data member QQmlBoundSignal * QQmlData::signalHandlers
+    self.uglySide.call(
+        'ritual_set_8QQmlData14signalHandlers', self._addressOf(value),
+    )
+
+  @nextContextObject.SET
+  def _setNextContextObject(self, value: QQmlData) -> None:
+    """
+    Writes Qt's data member 'QQmlData * QQmlData::nextContextObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlData, NoneType)):
+      raise TypeException('nextContextObject', value, QQmlData, NoneType)
+    #  writes the data member QQmlData * QQmlData::nextContextObject
+    self.uglySide.call(
+        'ritual_set_8QQmlData17nextContextObject', self._addressOf(value),
+    )
+
+  @lineNumber.SET
+  def _setLineNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QQmlData::lineNumber'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineNumber', value, int)
+    #  writes the data member quint16 QQmlData::lineNumber
+    self.uglySide.call('ritual_set_8QQmlData10lineNumber', value)
+
+  @columnNumber.SET
+  def _setColumnNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QQmlData::columnNumber'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('columnNumber', value, int)
+    #  writes the data member quint16 QQmlData::columnNumber
+    self.uglySide.call('ritual_set_8QQmlData12columnNumber', value)
+
+  @jsEngineId.SET
+  def _setJsEngineId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlData::jsEngineId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('jsEngineId', value, int)
+    #  writes the data member quint32 QQmlData::jsEngineId
+    self.uglySide.call('ritual_set_8QQmlData10jsEngineId', value)
+
+  @deferredData.SET
+  def _setDeferredData(self, value: QList[DeferredData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlData::DeferredData *>
+    QQmlData::deferredData'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlData.DeferredData](value)
+    if not isinstance(value, QList[QQmlData.DeferredData]):
+      raise TypeException(
+          'deferredData', value, QList[QQmlData.DeferredData])
+    #  writes the data member QList<DeferredData *> QQmlData::deferredData
+    self.uglySide.call(
+        'ritual_set_8QQmlData12deferredData', self._valueOf(value),
+    )
+
+  @cuObjectIndex.SET
+  def _setCuObjectIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlData::cuObjectIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cuObjectIndex', value, int)
+    #  writes the data member int QQmlData::cuObjectIndex
+    self.uglySide.call('ritual_set_8QQmlData13cuObjectIndex', value)
+
+  @jsWrapper.SET
+  def _setJsWrapper(self, value: QV4.WeakValue) -> None:
+    """
+    Writes Qt's data member 'QV4::WeakValue QQmlData::jsWrapper'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.WeakValue):
+      raise TypeException('jsWrapper', value, QV4.WeakValue)
+    #  writes the data member QV4::WeakValue QQmlData::jsWrapper
+    self.uglySide.call(
+        'ritual_set_8QQmlData9jsWrapper', self._valueOf(value),
+    )
+
+  @propertyCache.SET
+  def _setPropertyCache(self, value: QQmlPropertyCache.ConstPtr) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlData::propertyCache'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyCache.ConstPtr):
+      raise TypeException('propertyCache', value, QQmlPropertyCache.ConstPtr)
+    #  writes the data member QQmlPropertyCache::ConstPtr
+    #      QQmlData::propertyCache
+    self.uglySide.call(
+        'ritual_set_8QQmlData13propertyCache', self._valueOf(value),
+    )
+
+  @guards.SET
+  def _setGuards(self, value: QQmlGuardImpl) -> None:
+    """
+    Writes Qt's data member 'QQmlGuardImpl * QQmlData::guards'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlGuardImpl
+    if not isinstance(value, (QQmlGuardImpl, NoneType)):
+      raise TypeException('guards', value, QQmlGuardImpl, NoneType)
+    #  writes the data member QQmlGuardImpl * QQmlData::guards
+    self.uglySide.call('ritual_set_8QQmlData6guards', self._addressOf(value))
 
   def setImplicitDestructible(self) -> None:
     """

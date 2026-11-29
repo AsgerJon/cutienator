@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
   Every function of Qt's QDateTimeAxisPrivate that has a ritual and that
   Python can call so far, 7 names in all: 'setMin', 'setMax', 'setRange',
   'min', 'max', 'calculateVisualRange', 'q_func'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QDateTimeAxisPrivate
+  that Python can read are attributes, 10 in all: 'm_min', 'm_max',
+  'm_timeZone', 'm_tickCount', 'm_subTickCount', 'm_format', 'm_zoom',
+  'm_pan', 'm_visualMin', 'm_visualMax'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,21 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDateTimeAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_min = Field()
+  m_max = Field()
+  m_timeZone = Field()
+  m_tickCount = Field()
+  m_subTickCount = Field()
+  m_format = Field()
+  m_zoom = Field()
+  m_pan = Field()
+  m_visualMin = Field()
+  m_visualMax = Field()
 
   #  Virtual Variables
 
@@ -101,9 +121,226 @@ class QDateTimeAxisPrivate(QAbstractAxisPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDateTimeAxisPrivate::m_min'.
+    """
+    #  reads the data member qreal QDateTimeAxisPrivate::m_min
+    return self.uglySide.call('ritual_get_20QDateTimeAxisPrivate5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDateTimeAxisPrivate::m_max'.
+    """
+    #  reads the data member qreal QDateTimeAxisPrivate::m_max
+    return self.uglySide.call('ritual_get_20QDateTimeAxisPrivate5m_max')
+
+  @m_timeZone.GET
+  def _getM_timeZone(self) -> QTimeZone:
+    """
+    Reads Qt's data member 'QTimeZone QDateTimeAxisPrivate::m_timeZone' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDateTimeAxisPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTimeZone QDateTimeAxisPrivate::m_timeZone
+    address = self.uglySide.call(
+        'ritual_get_20QDateTimeAxisPrivate10m_timeZone',
+    )
+    from ..QtCore import QTimeZone
+    return QTimeZone._cuteInside(address, self)
+
+  @m_tickCount.GET
+  def _getM_tickCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QDateTimeAxisPrivate::m_tickCount'.
+    """
+    #  reads the data member qsizetype QDateTimeAxisPrivate::m_tickCount
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeAxisPrivate11m_tickCount',
+    )
+
+  @m_subTickCount.GET
+  def _getM_subTickCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QDateTimeAxisPrivate::m_subTickCount'.
+    """
+    #  reads the data member qsizetype QDateTimeAxisPrivate::m_subTickCount
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeAxisPrivate14m_subTickCount',
+    )
+
+  @m_format.GET
+  def _getM_format(self) -> str:
+    """
+    Reads Qt's data member 'QString QDateTimeAxisPrivate::m_format'.
+    """
+    #  reads the data member QString QDateTimeAxisPrivate::m_format
+    return self.uglySide.call('ritual_get_20QDateTimeAxisPrivate8m_format')
+
+  @m_zoom.GET
+  def _getM_zoom(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDateTimeAxisPrivate::m_zoom'.
+    """
+    #  reads the data member qreal QDateTimeAxisPrivate::m_zoom
+    return self.uglySide.call('ritual_get_20QDateTimeAxisPrivate6m_zoom')
+
+  @m_pan.GET
+  def _getM_pan(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDateTimeAxisPrivate::m_pan'.
+    """
+    #  reads the data member qreal QDateTimeAxisPrivate::m_pan
+    return self.uglySide.call('ritual_get_20QDateTimeAxisPrivate5m_pan')
+
+  @m_visualMin.GET
+  def _getM_visualMin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDateTimeAxisPrivate::m_visualMin'.
+    """
+    #  reads the data member qreal QDateTimeAxisPrivate::m_visualMin
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeAxisPrivate11m_visualMin',
+    )
+
+  @m_visualMax.GET
+  def _getM_visualMax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDateTimeAxisPrivate::m_visualMax'.
+    """
+    #  reads the data member qreal QDateTimeAxisPrivate::m_visualMax
+    return self.uglySide.call(
+        'ritual_get_20QDateTimeAxisPrivate11m_visualMax',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDateTimeAxisPrivate::m_min'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member qreal QDateTimeAxisPrivate::m_min
+    self.uglySide.call('ritual_set_20QDateTimeAxisPrivate5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDateTimeAxisPrivate::m_max'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member qreal QDateTimeAxisPrivate::m_max
+    self.uglySide.call('ritual_set_20QDateTimeAxisPrivate5m_max', value)
+
+  @m_timeZone.SET
+  def _setM_timeZone(self, value: QTimeZone) -> None:
+    """
+    Writes Qt's data member 'QTimeZone QDateTimeAxisPrivate::m_timeZone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimeZone
+    if not isinstance(value, QTimeZone):
+      raise TypeException('m_timeZone', value, QTimeZone)
+    #  writes the data member QTimeZone QDateTimeAxisPrivate::m_timeZone
+    self.uglySide.call(
+        'ritual_set_20QDateTimeAxisPrivate10m_timeZone',
+        self._valueOf(value),
+    )
+
+  @m_tickCount.SET
+  def _setM_tickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QDateTimeAxisPrivate::m_tickCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tickCount', value, int)
+    #  writes the data member qsizetype QDateTimeAxisPrivate::m_tickCount
+    self.uglySide.call(
+        'ritual_set_20QDateTimeAxisPrivate11m_tickCount', value,
+    )
+
+  @m_subTickCount.SET
+  def _setM_subTickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QDateTimeAxisPrivate::m_subTickCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_subTickCount', value, int)
+    #  writes the data member qsizetype QDateTimeAxisPrivate::m_subTickCount
+    self.uglySide.call(
+        'ritual_set_20QDateTimeAxisPrivate14m_subTickCount', value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDateTimeAxisPrivate::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_format', value, str)
+    #  writes the data member QString QDateTimeAxisPrivate::m_format
+    self.uglySide.call('ritual_set_20QDateTimeAxisPrivate8m_format', value)
+
+  @m_zoom.SET
+  def _setM_zoom(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDateTimeAxisPrivate::m_zoom'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoom', value, int, float)
+    #  writes the data member qreal QDateTimeAxisPrivate::m_zoom
+    self.uglySide.call('ritual_set_20QDateTimeAxisPrivate6m_zoom', value)
+
+  @m_pan.SET
+  def _setM_pan(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDateTimeAxisPrivate::m_pan'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pan', value, int, float)
+    #  writes the data member qreal QDateTimeAxisPrivate::m_pan
+    self.uglySide.call('ritual_set_20QDateTimeAxisPrivate5m_pan', value)
+
+  @m_visualMin.SET
+  def _setM_visualMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDateTimeAxisPrivate::m_visualMin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_visualMin', value, int, float)
+    #  writes the data member qreal QDateTimeAxisPrivate::m_visualMin
+    self.uglySide.call(
+        'ritual_set_20QDateTimeAxisPrivate11m_visualMin', value,
+    )
+
+  @m_visualMax.SET
+  def _setM_visualMax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDateTimeAxisPrivate::m_visualMax'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_visualMax', value, int, float)
+    #  writes the data member qreal QDateTimeAxisPrivate::m_visualMax
+    self.uglySide.call(
+        'ritual_set_20QDateTimeAxisPrivate11m_visualMax', value,
+    )
 
   @overload(QVariant)
   def setMin(self, min: QVariant) -> None:

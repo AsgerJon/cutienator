@@ -82,3 +82,24 @@ bool ritual_take_Qt3DRender_QSubtreeEnablerPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QSubtreeEnablerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSubtreeEnabler::Enablement
+//      Qt3DRender::QSubtreeEnablerPrivate::m_enablement
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSubtreeEnabler::Enablement ritual_get_10Qt3DRender22QSubtreeEnablerPrivate12m_enablement(
+    Qt3DRender::QSubtreeEnablerPrivate *self) {
+  return self->m_enablement;
+}
+
+//  writes the data member QSubtreeEnabler::Enablement
+//      Qt3DRender::QSubtreeEnablerPrivate::m_enablement
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22QSubtreeEnablerPrivate12m_enablement(
+    Qt3DRender::QSubtreeEnablerPrivate *self,
+    Qt3DRender::QSubtreeEnabler::Enablement value) {
+  self->m_enablement = value;
+}

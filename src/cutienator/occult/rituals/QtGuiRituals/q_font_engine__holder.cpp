@@ -80,3 +80,37 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK11QFontEngine6HolderntEv(const QFontEngine::Holder *self) {
   return self->operator!();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QFontEngine::Holder::ptr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QFontEngine6Holder3ptr(QFontEngine::Holder *self) {
+  return self->ptr;
+}
+
+//  writes the data member void * QFontEngine::Holder::ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine6Holder3ptr(
+    QFontEngine::Holder *self,
+    void *value) {
+  self->ptr = value;
+}
+
+//  reads the data member qt_destroy_func_t QFontEngine::Holder::destroy_func
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QFontEngine6Holder12destroy_func(
+    QFontEngine::Holder *self) {
+  return reinterpret_cast<void *>(self->destroy_func);
+}
+
+//  writes the data member qt_destroy_func_t
+//      QFontEngine::Holder::destroy_func
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QFontEngine6Holder12destroy_func(
+    QFontEngine::Holder *self,
+    void *value) {
+  self->destroy_func = reinterpret_cast<qt_destroy_func_t>(value);
+}

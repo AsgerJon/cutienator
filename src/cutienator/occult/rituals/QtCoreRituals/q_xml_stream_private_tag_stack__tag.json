@@ -5,6 +5,38 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QXmlStreamPrivateTagStack3TagD1Ev": ["nothing", "address"]
+    "ritual_ZN25QXmlStreamPrivateTagStack3TagD1Ev": ["nothing", "address"],
+    "ritual_ZN25QXmlStreamPrivateTagStack3TagC1Ev": ["address"],
+    "ritual_ZN25QXmlStreamPrivateTagStack3TagC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack3Tag4name": ["address", "address"],
+    "ritual_set_25QXmlStreamPrivateTagStack3Tag4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack3Tag13qualifiedName": [
+      "address", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack3Tag13qualifiedName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack3Tag20namespaceDeclaration": [
+      "address", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack3Tag20namespaceDeclaration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack3Tag25tagStackStringStorageSize": [
+      "long long", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack3Tag25tagStackStringStorageSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_25QXmlStreamPrivateTagStack3Tag25namespaceDeclarationsSize": [
+      "long long", "address"
+    ],
+    "ritual_set_25QXmlStreamPrivateTagStack3Tag25namespaceDeclarationsSize": [
+      "nothing", "address", "long long"
+    ]
   }
 }

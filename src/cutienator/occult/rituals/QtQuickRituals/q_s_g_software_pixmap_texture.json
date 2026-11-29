@@ -47,6 +47,10 @@
     ],
     "ritual_own_ZNK24QSGSoftwarePixmapTexture10hasMipmapsEv": [
       "bool", "address"
+    ],
+    "ritual_get_24QSGSoftwarePixmapTexture8m_pixmap": ["address", "address"],
+    "ritual_set_24QSGSoftwarePixmapTexture8m_pixmap": [
+      "nothing", "address", "address"
     ]
   }
 }

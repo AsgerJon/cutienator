@@ -46,7 +46,7 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QItemSelection that has a ritual and that Python can
   call so far, 5 names in all: 'select', 'contains', 'indexes', 'merge',
-  'split'. It can be made from Python, in 1 way; see '__init__'.
+  'split'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -184,6 +184,18 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QItemSelection:
+    """
+    Gives a new QItemSelection made by Qt's copy constructor: a C++
+    QItemSelection of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QItemSelection(self)
+
+  def __deepcopy__(self, memo: dict) -> QItemSelection:
+    """As '__copy__': C++ copies a QItemSelection whole."""
+    return QItemSelection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +225,26 @@ class QItemSelection(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QItemSelection, lambda: Rituals.call(
         'ritual_ZN14QItemSelectionC1ERK11QModelIndexS2_',
         self._valueOf(topLeft), self._valueOf(bottomRight),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QItemSelection) -> None:
+    """
+    Notes what was given, for Qt's 'QItemSelection::QItemSelection(const
+    QItemSelection &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qitemselection.html#QItemSelection
+
+    Parameters
+    ----------
+
+    other : QItemSelection
+      Passed on as a value: Qt reads the C++ QItemSelection, which stays
+      Python's own.
+    """
+    #  QItemSelection::QItemSelection(const QItemSelection &other)
+    self._noteCreation(QItemSelection, lambda: Rituals.call(
+        'ritual_ZN14QItemSelectionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

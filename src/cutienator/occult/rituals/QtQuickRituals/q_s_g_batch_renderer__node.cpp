@@ -100,3 +100,171 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSGBatchRenderer4NodeD1Ev(QSGBatchRenderer::Node *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGBatchRenderer::Node::Node()
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_ZN16QSGBatchRenderer4NodeC1Ev() {
+  return new QSGBatchRenderer::Node();
+}
+
+//  QSGBatchRenderer::Node::Node(const QSGBatchRenderer::Node &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_ZN16QSGBatchRenderer4NodeC1ERKS0_(
+    const QSGBatchRenderer::Node *other) {
+  return new QSGBatchRenderer::Node(*other);
+}
+
+//  reads the data member QSGNode * QSGBatchRenderer::Node::sgNode
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_16QSGBatchRenderer4Node6sgNode(
+    QSGBatchRenderer::Node *self) {
+  return self->sgNode;
+}
+
+//  writes the data member QSGNode * QSGBatchRenderer::Node::sgNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node6sgNode(
+    QSGBatchRenderer::Node *self,
+    QSGNode *value) {
+  self->sgNode = value;
+}
+
+//  reads the data member void * QSGBatchRenderer::Node::data
+extern "C" Q_DECL_EXPORT
+void *ritual_get_16QSGBatchRenderer4Node4data(QSGBatchRenderer::Node *self) {
+  return self->data;
+}
+
+//  writes the data member void * QSGBatchRenderer::Node::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node4data(
+    QSGBatchRenderer::Node *self,
+    void *value) {
+  self->data = value;
+}
+
+//  reads the data member Node * QSGBatchRenderer::Node::m_parent
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_get_16QSGBatchRenderer4Node8m_parent(
+    QSGBatchRenderer::Node *self) {
+  return self->m_parent;
+}
+
+//  writes the data member Node * QSGBatchRenderer::Node::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node8m_parent(
+    QSGBatchRenderer::Node *self,
+    QSGBatchRenderer::Node *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member Node * QSGBatchRenderer::Node::m_child
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_get_16QSGBatchRenderer4Node7m_child(
+    QSGBatchRenderer::Node *self) {
+  return self->m_child;
+}
+
+//  writes the data member Node * QSGBatchRenderer::Node::m_child
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node7m_child(
+    QSGBatchRenderer::Node *self,
+    QSGBatchRenderer::Node *value) {
+  self->m_child = value;
+}
+
+//  reads the data member Node * QSGBatchRenderer::Node::m_next
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_get_16QSGBatchRenderer4Node6m_next(
+    QSGBatchRenderer::Node *self) {
+  return self->m_next;
+}
+
+//  writes the data member Node * QSGBatchRenderer::Node::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node6m_next(
+    QSGBatchRenderer::Node *self,
+    QSGBatchRenderer::Node *value) {
+  self->m_next = value;
+}
+
+//  reads the data member Node * QSGBatchRenderer::Node::m_prev
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::Node *ritual_get_16QSGBatchRenderer4Node6m_prev(
+    QSGBatchRenderer::Node *self) {
+  return self->m_prev;
+}
+
+//  writes the data member Node * QSGBatchRenderer::Node::m_prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node6m_prev(
+    QSGBatchRenderer::Node *self,
+    QSGBatchRenderer::Node *value) {
+  self->m_prev = value;
+}
+
+//  reads the data member QSGNode::DirtyState
+//      QSGBatchRenderer::Node::dirtyState
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSGBatchRenderer4Node10dirtyState(
+    QSGBatchRenderer::Node *self) {
+  return static_cast<int>(self->dirtyState.toInt());
+}
+
+//  writes the data member QSGNode::DirtyState
+//      QSGBatchRenderer::Node::dirtyState
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node10dirtyState(
+    QSGBatchRenderer::Node *self,
+    int value) {
+  self->dirtyState = QFlags<QSGNode::DirtyStateBit>::fromInt(value);
+}
+
+//  reads the data member uint QSGBatchRenderer::Node::isOpaque
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QSGBatchRenderer4Node8isOpaque(
+    QSGBatchRenderer::Node *self) {
+  return self->isOpaque;
+}
+
+//  writes the data member uint QSGBatchRenderer::Node::isOpaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node8isOpaque(
+    QSGBatchRenderer::Node *self,
+    uint value) {
+  self->isOpaque = value;
+}
+
+//  reads the data member uint QSGBatchRenderer::Node::isBatchRoot
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QSGBatchRenderer4Node11isBatchRoot(
+    QSGBatchRenderer::Node *self) {
+  return self->isBatchRoot;
+}
+
+//  writes the data member uint QSGBatchRenderer::Node::isBatchRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node11isBatchRoot(
+    QSGBatchRenderer::Node *self,
+    uint value) {
+  self->isBatchRoot = value;
+}
+
+//  reads the data member uint QSGBatchRenderer::Node::becameBatchRoot
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QSGBatchRenderer4Node15becameBatchRoot(
+    QSGBatchRenderer::Node *self) {
+  return self->becameBatchRoot;
+}
+
+//  writes the data member uint QSGBatchRenderer::Node::becameBatchRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer4Node15becameBatchRoot(
+    QSGBatchRenderer::Node *self,
+    uint value) {
+  self->becameBatchRoot = value;
+}

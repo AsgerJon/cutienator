@@ -39,6 +39,54 @@
     ],
     "ritual_drop_QAuthenticatorPrivate__QHash_QByteArray_QByteArray": [
       "nothing", "address"
+    ],
+    "ritual_get_21QAuthenticatorPrivate4user": ["text", "address"],
+    "ritual_set_21QAuthenticatorPrivate4user": ["nothing", "address", "text"],
+    "ritual_get_21QAuthenticatorPrivate13extractedUser": ["text", "address"],
+    "ritual_set_21QAuthenticatorPrivate13extractedUser": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QAuthenticatorPrivate8password": ["text", "address"],
+    "ritual_set_21QAuthenticatorPrivate8password": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QAuthenticatorPrivate7options": ["address", "address"],
+    "ritual_set_21QAuthenticatorPrivate7options": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAuthenticatorPrivate6method": ["int", "address"],
+    "ritual_set_21QAuthenticatorPrivate6method": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAuthenticatorPrivate5realm": ["text", "address"],
+    "ritual_set_21QAuthenticatorPrivate5realm": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QAuthenticatorPrivate9challenge": ["address", "address"],
+    "ritual_set_21QAuthenticatorPrivate9challenge": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAuthenticatorPrivate9hasFailed": ["bool", "address"],
+    "ritual_set_21QAuthenticatorPrivate9hasFailed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QAuthenticatorPrivate5phase": ["int", "address"],
+    "ritual_set_21QAuthenticatorPrivate5phase": ["nothing", "address", "int"],
+    "ritual_get_21QAuthenticatorPrivate6cnonce": ["address", "address"],
+    "ritual_set_21QAuthenticatorPrivate6cnonce": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QAuthenticatorPrivate10nonceCount": ["int", "address"],
+    "ritual_set_21QAuthenticatorPrivate10nonceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QAuthenticatorPrivate11workstation": ["text", "address"],
+    "ritual_set_21QAuthenticatorPrivate11workstation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QAuthenticatorPrivate10userDomain": ["text", "address"],
+    "ritual_set_21QAuthenticatorPrivate10userDomain": [
+      "nothing", "address", "text"
     ]
   }
 }

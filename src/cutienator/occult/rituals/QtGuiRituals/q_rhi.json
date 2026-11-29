@@ -115,6 +115,8 @@
       "address", "address", "int"
     ],
     "ritual_ZN4QRhiC1Ev": ["address"],
-    "ritual_drop_QRhi__QList_int": ["nothing", "address"]
+    "ritual_drop_QRhi__QList_int": ["nothing", "address"],
+    "ritual_get_4QRhi1d": ["address", "address"],
+    "ritual_set_4QRhi1d": ["nothing", "address", "address"]
   }
 }

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN9QRhiGles214OffscreenFrameC1EP18QRhiImplementation": [
       "address", "address"
+    ],
+    "ritual_get_9QRhiGles214OffscreenFrame6active": ["bool", "address"],
+    "ritual_set_9QRhiGles214OffscreenFrame6active": [
+      "nothing", "address", "bool"
     ]
   }
 }

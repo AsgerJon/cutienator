@@ -11,6 +11,8 @@
     "ritual_ZN18QShaderDataForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QShaderDataForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QShaderDataForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QShaderDataForeignC1Ev": ["address"],
+    "ritual_ZN18QShaderDataForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,8 @@ class QObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
   Python can call so far, 6 names in all: 'q_func', 'setObject',
   'printMultiWarning', 'handleObjectAdded', 'handleObjectRemoved',
   'handleInitialObjects'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QObjectRegistryRefPrivate that Python
+  can read are attributes, 1 in all: 'm_object'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +96,12 @@ class QObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QObjectRegistryRefPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_object = Field()
 
   #  Virtual Variables
 
@@ -100,9 +109,36 @@ class QObjectRegistryRefPrivate(QAbstractObjectRegistryRefPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QObjectRegistryRefPrivate::m_object'.
+    """
+    #  reads the data member QObject * QObjectRegistryRefPrivate::m_object
+    address = self.uglySide.call(
+        'ritual_get_25QObjectRegistryRefPrivate8m_object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.SET
+  def _setM_object(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QObjectRegistryRefPrivate::m_object'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_object', value, QObject, NoneType)
+    #  writes the data member QObject * QObjectRegistryRefPrivate::m_object
+    self.uglySide.call(
+        'ritual_set_25QObjectRegistryRefPrivate8m_object',
+        self._addressOf(value, 'QObject'),
+    )
 
   @overload(QObject)
   @overload(NoneType)

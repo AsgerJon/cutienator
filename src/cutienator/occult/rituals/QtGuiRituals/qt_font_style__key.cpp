@@ -201,3 +201,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QtFontStyle3KeyD1Ev(QtFontStyle::Key *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QtFontStyle::Key::style
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QtFontStyle3Key5style(QtFontStyle::Key *self) {
+  return self->style;
+}
+
+//  writes the data member uint QtFontStyle::Key::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QtFontStyle3Key5style(QtFontStyle::Key *self, uint value) {
+  self->style = value;
+}
+
+//  reads the data member uint QtFontStyle::Key::weight
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QtFontStyle3Key6weight(QtFontStyle::Key *self) {
+  return self->weight;
+}
+
+//  writes the data member uint QtFontStyle::Key::weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QtFontStyle3Key6weight(
+    QtFontStyle::Key *self,
+    uint value) {
+  self->weight = value;
+}
+
+//  reads the data member int QtFontStyle::Key::stretch
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QtFontStyle3Key7stretch(QtFontStyle::Key *self) {
+  return self->stretch;
+}
+
+//  writes the data member int QtFontStyle::Key::stretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QtFontStyle3Key7stretch(
+    QtFontStyle::Key *self,
+    int value) {
+  self->stretch = value;
+}

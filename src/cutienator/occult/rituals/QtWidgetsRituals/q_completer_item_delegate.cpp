@@ -46,3 +46,28 @@ void ritual_own_ZNK22QCompleterItemDelegate5paintEP8QPainterRK20QStyleOptionView
 
 #endif  // QT_CONFIG(completer)
 #endif  // QT_CONFIG(completer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(completer)
+#if QT_CONFIG(completer)
+
+//  reads the data member QAbstractItemView * QCompleterItemDelegate::view
+extern "C" Q_DECL_EXPORT
+QAbstractItemView *ritual_get_22QCompleterItemDelegate4view(
+    QCompleterItemDelegate *self) {
+  return self->view;
+}
+
+//  writes the data member QAbstractItemView * QCompleterItemDelegate::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCompleterItemDelegate4view(
+    QCompleterItemDelegate *self,
+    QAbstractItemView *value) {
+  self->view = value;
+}
+
+#endif  // QT_CONFIG(completer)
+#endif  // QT_CONFIG(completer)

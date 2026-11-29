@@ -233,3 +233,37 @@ void ritual_ZN26QSSGRhiRenderableTextureV210invalidateEv(
     QSSGRhiRenderableTextureV2 *self) {
   self->invalidate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGRhiRenderableTextureV2::rtName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QSSGRhiRenderableTextureV26rtName(
+    QSSGRhiRenderableTextureV2 *self) {
+  return &self->rtName;
+}
+
+//  writes the data member QByteArray QSSGRhiRenderableTextureV2::rtName
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGRhiRenderableTextureV26rtName(
+    QSSGRhiRenderableTextureV2 *self,
+    const QByteArray *value) {
+  self->rtName = *value;
+}
+
+//  reads the data member DirtyT QSSGRhiRenderableTextureV2::dirty
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTextureV2::DirtyT ritual_get_26QSSGRhiRenderableTextureV25dirty(
+    QSSGRhiRenderableTextureV2 *self) {
+  return self->dirty;
+}
+
+//  writes the data member DirtyT QSSGRhiRenderableTextureV2::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGRhiRenderableTextureV25dirty(
+    QSSGRhiRenderableTextureV2 *self,
+    QSSGRhiRenderableTextureV2::DirtyT value) {
+  self->dirty = value;
+}

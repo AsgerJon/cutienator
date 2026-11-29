@@ -8,6 +8,8 @@
     "ritual_ZN26QRenderTargetOutputForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QRenderTargetOutputForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QRenderTargetOutputForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QRenderTargetOutputForeignC1Ev": ["address"],
+    "ritual_ZN26QRenderTargetOutputForeignC1ERKS_": ["address", "address"]
   }
 }

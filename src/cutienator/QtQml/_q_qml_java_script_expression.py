@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +60,10 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
   'clearError', 'clearActiveGuards', 'delayedError',
   'mustCaptureBindableProperty', 'engine', 'hasUnresolvedNames',
   'needsPropertyChangeTrigger', 'allocatePropertyChangeTrigger',
-  'setupFunction'. It can be made from Python, in 1 way; see '__init__'.
+  'setupFunction'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlJavaScriptExpression that Python can read are
+  attributes, 5 in all: 'm_context', 'm_nextExpression', 'm_qmlScope',
+  'm_v4Function', 'qpropertyChangeTriggers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +92,9 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit)': names
     'QQmlRefPointer<QV4::ExecutableCompilationUnit>', which has no cute class
     yet.
+  - Qt's 'reads the data member QQmlJavaScriptExpression **
+    QQmlJavaScriptExpression::m_prevExpression': gives a type Python has no
+    way to take yet.
 
   What has no ritual
   ------------------
@@ -128,7 +137,9 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlJavaScriptExpression::DeleteWatcher that has a
     ritual and that Python can call so far, 1 name in all: 'wasDeleted'. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQmlJavaScriptExpression::DeleteWatcher that Python can read are
+    attributes, 2 in all: '_c', '_s'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -137,6 +148,9 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
       destructor: Python removes its C++
       QQmlJavaScriptExpression::DeleteWatcher by it, and has no other use for
       it.
+    - Qt's 'reads the data member QQmlJavaScriptExpression **
+      QQmlJavaScriptExpression::DeleteWatcher::_w': gives a type Python has
+      no way to take yet.
 
     What to expect
     --------------
@@ -190,12 +204,47 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJavaScriptExpression::DeleteWatcher, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    _c = Field()
+    _s = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @_c.GET
+    def _getC(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QQmlJavaScriptExpression::DeleteWatcher::_c'.
+      """
+      #  reads the data member QObject *
+      #      QQmlJavaScriptExpression::DeleteWatcher::_c
+      address = self.uglySide.call(
+          'ritual_get_24QQmlJavaScriptExpression13DeleteWatcher2_c',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
+    @_s.GET
+    def _getS(self) -> Optional[QQmlJavaScriptExpression]:
+      """
+      Reads Qt's data member 'QQmlJavaScriptExpression *
+      QQmlJavaScriptExpression::DeleteWatcher::_s'.
+      """
+      #  reads the data member QQmlJavaScriptExpression *
+      #      QQmlJavaScriptExpression::DeleteWatcher::_s
+      address = self.uglySide.call(
+          'ritual_get_24QQmlJavaScriptExpression13DeleteWatcher2_s',
+      )
+      return QQmlJavaScriptExpression._cuteAt(address)
 
     def wasDeleted(self) -> bool:
       """
@@ -215,6 +264,39 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @_c.SET
+    def _setC(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QQmlJavaScriptExpression::DeleteWatcher::_c'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('_c', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QQmlJavaScriptExpression::DeleteWatcher::_c
+      self.uglySide.call(
+          'ritual_set_24QQmlJavaScriptExpression13DeleteWatcher2_c',
+          self._addressOf(value, 'QObject'),
+      )
+
+    @_s.SET
+    def _setS(self, value: QQmlJavaScriptExpression) -> None:
+      """
+      Writes Qt's data member 'QQmlJavaScriptExpression *
+      QQmlJavaScriptExpression::DeleteWatcher::_s'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQmlJavaScriptExpression, NoneType)):
+        raise TypeException('_s', value, QQmlJavaScriptExpression, NoneType)
+      #  writes the data member QQmlJavaScriptExpression *
+      #      QQmlJavaScriptExpression::DeleteWatcher::_s
+      self.uglySide.call(
+          'ritual_set_24QQmlJavaScriptExpression13DeleteWatcher2_s',
+          self._addressOf(value, 'QQmlJavaScriptExpression'),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -222,6 +304,18 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DeleteWatcher:
+      """
+      Gives a new QQmlJavaScriptExpression::DeleteWatcher made by Qt's copy
+      constructor: a C++ QQmlJavaScriptExpression::DeleteWatcher of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlJavaScriptExpression.DeleteWatcher(self)
+
+    def __deepcopy__(self, memo: dict) -> DeleteWatcher:
+      """As '__copy__': C++ copies a QQmlJavaScriptExpression::DeleteWatcher whole."""
+      return QQmlJavaScriptExpression.DeleteWatcher(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,6 +345,35 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
           QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.call(
               'ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1EPS_',
               self._addressOf(a0, 'QQmlJavaScriptExpression'),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJavaScriptExpression.DeleteWatcher,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJavaScriptExpression::DeleteWatcher::DeleteWatcher(const
+      QQmlJavaScriptExpression::DeleteWatcher &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljavascriptexpression-deletewatcher.html
+
+      Parameters
+      ----------
+
+      other : QQmlJavaScriptExpression.DeleteWatcher
+        Passed on as a value: Qt reads the C++
+        QQmlJavaScriptExpression::DeleteWatcher, which stays Python's own.
+      """
+      #  QQmlJavaScriptExpression::DeleteWatcher::DeleteWatcher(const
+      #      QQmlJavaScriptExpression::DeleteWatcher &other)
+      self._noteCreation(
+          QQmlJavaScriptExpression.DeleteWatcher, lambda: Rituals.call(
+              'ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,12 +450,96 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJavaScriptExpression, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_nextExpression = Field()
+  m_qmlScope = Field()
+  m_v4Function = Field()
+  qpropertyChangeTriggers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData *
+    QQmlJavaScriptExpression::m_context'.
+    """
+    #  reads the data member QQmlContextData *
+    #      QQmlJavaScriptExpression::m_context
+    address = self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_get_24QQmlJavaScriptExpression9m_context',
+    )
+    from . import QQmlContextData
+    return QQmlContextData._cuteAt(address)
+
+  @m_nextExpression.GET
+  def _getM_nextExpression(self) -> Optional[QQmlJavaScriptExpression]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpression *
+    QQmlJavaScriptExpression::m_nextExpression'.
+    """
+    #  reads the data member QQmlJavaScriptExpression *
+    #      QQmlJavaScriptExpression::m_nextExpression
+    address = self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_get_24QQmlJavaScriptExpression16m_nextExpression',
+    )
+    return QQmlJavaScriptExpression._cuteAt(address)
+
+  @m_qmlScope.GET
+  def _getM_qmlScope(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQmlJavaScriptExpression::m_qmlScope' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJavaScriptExpression. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQmlJavaScriptExpression::m_qmlScope
+    address = self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_get_24QQmlJavaScriptExpression10m_qmlScope',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @m_v4Function.GET
+  def _getM_v4Function(self) -> Optional[QV4.Function]:
+    """
+    Reads Qt's data member 'QV4::Function *
+    QQmlJavaScriptExpression::m_v4Function'.
+    """
+    #  reads the data member QV4::Function *
+    #      QQmlJavaScriptExpression::m_v4Function
+    address = self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_get_24QQmlJavaScriptExpression12m_v4Function',
+    )
+    return QV4.Function._cuteAt(address)
+
+  @qpropertyChangeTriggers.GET
+  def _getQpropertyChangeTriggers(self) -> Optional[TriggerList]:
+    """
+    Reads Qt's data member 'TriggerList *
+    QQmlJavaScriptExpression::qpropertyChangeTriggers'.
+    """
+    #  reads the data member TriggerList *
+    #      QQmlJavaScriptExpression::qpropertyChangeTriggers
+    address = self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_get_24QQmlJavaScriptExpression23qpropertyChangeTriggers',
+    )
+    from . import TriggerList
+    return TriggerList._cuteAt(address)
 
   def expressionIdentifier(self) -> str:
     """
@@ -643,6 +850,95 @@ class QQmlJavaScriptExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData *
+    QQmlJavaScriptExpression::m_context'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlContextData
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('m_context', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData *
+    #      QQmlJavaScriptExpression::m_context
+    self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_set_24QQmlJavaScriptExpression9m_context',
+        self._addressOf(value),
+    )
+
+  @m_nextExpression.SET
+  def _setM_nextExpression(self, value: QQmlJavaScriptExpression) -> None:
+    """
+    Writes Qt's data member 'QQmlJavaScriptExpression *
+    QQmlJavaScriptExpression::m_nextExpression'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJavaScriptExpression, NoneType)):
+      raise TypeException(
+          'm_nextExpression', value, QQmlJavaScriptExpression, NoneType)
+    #  writes the data member QQmlJavaScriptExpression *
+    #      QQmlJavaScriptExpression::m_nextExpression
+    self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_set_24QQmlJavaScriptExpression16m_nextExpression',
+        self._addressOf(value, 'QQmlJavaScriptExpression'),
+    )
+
+  @m_qmlScope.SET
+  def _setM_qmlScope(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQmlJavaScriptExpression::m_qmlScope'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_qmlScope', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQmlJavaScriptExpression::m_qmlScope
+    self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_set_24QQmlJavaScriptExpression10m_qmlScope',
+        self._valueOf(value),
+    )
+
+  @m_v4Function.SET
+  def _setM_v4Function(self, value: QV4.Function) -> None:
+    """
+    Writes Qt's data member 'QV4::Function *
+    QQmlJavaScriptExpression::m_v4Function'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Function, NoneType)):
+      raise TypeException('m_v4Function', value, QV4.Function, NoneType)
+    #  writes the data member QV4::Function *
+    #      QQmlJavaScriptExpression::m_v4Function
+    self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_set_24QQmlJavaScriptExpression12m_v4Function',
+        self._addressOf(value),
+    )
+
+  @qpropertyChangeTriggers.SET
+  def _setQpropertyChangeTriggers(self, value: TriggerList) -> None:
+    """
+    Writes Qt's data member 'TriggerList *
+    QQmlJavaScriptExpression::qpropertyChangeTriggers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import TriggerList
+    if not isinstance(value, (TriggerList, NoneType)):
+      raise TypeException(
+          'qpropertyChangeTriggers', value, TriggerList, NoneType)
+    #  writes the data member TriggerList *
+    #      QQmlJavaScriptExpression::qpropertyChangeTriggers
+    self._callAs(
+        'QQmlJavaScriptExpression',
+        'ritual_set_24QQmlJavaScriptExpression23qpropertyChangeTriggers',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setNotifyOnValueChanged(self, v: bool) -> None:

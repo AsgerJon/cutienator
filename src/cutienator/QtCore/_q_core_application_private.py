@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QObjectPrivate
+from . import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -62,7 +64,11 @@ class QCoreApplicationPrivate(QObjectPrivate):
   'sendPostedEvents', 'checkReceiverThread', 'cleanupThreadData',
   'execCleanup', 'isTranslatorInstalled', 'testAttribute',
   'processCommandLineArguments'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QCoreApplicationPrivate that Python
+  can read are attributes, 8 in all: 'quitLockRef', 'application_type',
+  'in_exec', 'aboutToQuitEmitted', 'threadData_clean', 'translators',
+  'cachedApplicationFilePath', 'qmljs_debug_arguments'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,9 +127,10 @@ class QCoreApplicationPrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QCoreApplicationPrivate::QPostEventListLocker that
-    has a ritual and that Python can call so far, 1 name in all: 'unlock'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    has a ritual and that Python can call so far, 1 name in all: 'unlock'. It
+    can be made from Python, in 1 way; see '__init__'. The data members of
+    Qt's QCoreApplicationPrivate::QPostEventListLocker that Python can read
+    are attributes, 1 in all: 'threadData'; see the section 'NAMESPACE'.
 
     What to expect
     --------------
@@ -156,6 +163,13 @@ class QCoreApplicationPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QCoreApplicationPrivate::QPostEventListLocker, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    threadData = Field()
 
     #  Virtual Variables
 
@@ -163,9 +177,42 @@ class QCoreApplicationPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @threadData.GET
+    def _getThreadData(self) -> Optional[QThreadData]:
+      """
+      Reads Qt's data member 'QThreadData *
+      QCoreApplicationPrivate::QPostEventListLocker::threadData'.
+      """
+      #  reads the data member QThreadData *
+      #      QCoreApplicationPrivate::QPostEventListLocker::threadData
+      address = self.uglySide.call(
+          'ritual_get_23QCoreApplicationPrivate20QPostEventListLocker10thre'
+          'adData',
+      )
+      from . import QThreadData
+      return QThreadData._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @threadData.SET
+    def _setThreadData(self, value: QThreadData) -> None:
+      """
+      Writes Qt's data member 'QThreadData *
+      QCoreApplicationPrivate::QPostEventListLocker::threadData'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QThreadData
+      if not isinstance(value, (QThreadData, NoneType)):
+        raise TypeException('threadData', value, QThreadData, NoneType)
+      #  writes the data member QThreadData *
+      #      QCoreApplicationPrivate::QPostEventListLocker::threadData
+      self.uglySide.call(
+          'ritual_set_23QCoreApplicationPrivate20QPostEventListLocker10thre'
+          'adData',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +225,23 @@ class QCoreApplicationPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCoreApplicationPrivate::QPostEventListLocker::QPostEventListLocker(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcoreapplicationprivate-qposteventlistlocker.html
+      """
+      #  QCoreApplicationPrivate::QPostEventListLocker::
+      #      QPostEventListLocker()
+      self._noteCreation(
+          QCoreApplicationPrivate.QPostEventListLocker, lambda: Rituals.call(
+              'ritual_ZN23QCoreApplicationPrivate20QPostEventListLockerC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -573,12 +637,120 @@ class QCoreApplicationPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoreApplicationPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  quitLockRef = Field()
+  application_type = Field()
+  in_exec = Field()
+  aboutToQuitEmitted = Field()
+  threadData_clean = Field()
+  translators = Field()
+  cachedApplicationFilePath = Field()
+  qmljs_debug_arguments = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @quitLockRef.GET
+  def _getQuitLockRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QCoreApplicationPrivate::quitLockRef'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCoreApplicationPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt QCoreApplicationPrivate::quitLockRef
+    address = self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate11quitLockRef',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @application_type.GET
+  def _getApplication_type(self) -> Type:
+    """
+    Reads Qt's data member 'QCoreApplicationPrivate::Type
+    QCoreApplicationPrivate::application_type'.
+    """
+    #  reads the data member Type QCoreApplicationPrivate::application_type
+    return QCoreApplicationPrivate.Type(self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate16application_type',
+    ))
+
+  @in_exec.GET
+  def _getIn_exec(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCoreApplicationPrivate::in_exec'.
+    """
+    #  reads the data member bool QCoreApplicationPrivate::in_exec
+    return self.uglySide.call('ritual_get_23QCoreApplicationPrivate7in_exec')
+
+  @aboutToQuitEmitted.GET
+  def _getAboutToQuitEmitted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCoreApplicationPrivate::aboutToQuitEmitted'.
+    """
+    #  reads the data member bool QCoreApplicationPrivate::aboutToQuitEmitted
+    return self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate18aboutToQuitEmitted',
+    )
+
+  @threadData_clean.GET
+  def _getThreadData_clean(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCoreApplicationPrivate::threadData_clean'.
+    """
+    #  reads the data member bool QCoreApplicationPrivate::threadData_clean
+    return self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate16threadData_clean',
+    )
+
+  @translators.GET
+  def _getTranslators(self) -> QList[QTranslator]:
+    """
+    Reads Qt's data member 'QTranslatorList
+    QCoreApplicationPrivate::translators' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QCoreApplicationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTranslatorList
+    #      QCoreApplicationPrivate::translators
+    address = self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate11translators',
+    )
+    from . import QTranslator
+    return QList[QTranslator]._cuteInside(address, self)
+
+  @cachedApplicationFilePath.GET
+  def _getCachedApplicationFilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QCoreApplicationPrivate::cachedApplicationFilePath'.
+    """
+    #  reads the data member QString
+    #      QCoreApplicationPrivate::cachedApplicationFilePath
+    return self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate25cachedApplicationFilePath',
+    )
+
+  @qmljs_debug_arguments.GET
+  def _getQmljs_debug_arguments(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QCoreApplicationPrivate::qmljs_debug_arguments'.
+    """
+    #  reads the data member QString
+    #      QCoreApplicationPrivate::qmljs_debug_arguments
+    return self.uglySide.call(
+        'ritual_get_23QCoreApplicationPrivate21qmljs_debug_arguments',
+    )
 
   def appName(self) -> str:
     """
@@ -619,6 +791,127 @@ class QCoreApplicationPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @quitLockRef.SET
+  def _setQuitLockRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QCoreApplicationPrivate::quitLockRef'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('quitLockRef', value, QAtomicInt)
+    #  writes the data member QAtomicInt QCoreApplicationPrivate::quitLockRef
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate11quitLockRef',
+        self._valueOf(value),
+    )
+
+  @application_type.SET
+  def _setApplication_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QCoreApplicationPrivate::Type
+    QCoreApplicationPrivate::application_type'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCoreApplicationPrivate.Type):
+      raise TypeException(
+          'application_type', value, QCoreApplicationPrivate.Type)
+    #  writes the data member Type QCoreApplicationPrivate::application_type
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate16application_type',
+        value.value,
+    )
+
+  @in_exec.SET
+  def _setIn_exec(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCoreApplicationPrivate::in_exec'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('in_exec', value, bool)
+    #  writes the data member bool QCoreApplicationPrivate::in_exec
+    self.uglySide.call('ritual_set_23QCoreApplicationPrivate7in_exec', value)
+
+  @aboutToQuitEmitted.SET
+  def _setAboutToQuitEmitted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCoreApplicationPrivate::aboutToQuitEmitted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('aboutToQuitEmitted', value, bool)
+    #  writes the data member bool
+    #      QCoreApplicationPrivate::aboutToQuitEmitted
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate18aboutToQuitEmitted', value,
+    )
+
+  @threadData_clean.SET
+  def _setThreadData_clean(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCoreApplicationPrivate::threadData_clean'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('threadData_clean', value, bool)
+    #  writes the data member bool QCoreApplicationPrivate::threadData_clean
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate16threadData_clean', value,
+    )
+
+  @translators.SET
+  def _setTranslators(self, value: QList[QTranslator]) -> None:
+    """
+    Writes Qt's data member 'QTranslatorList
+    QCoreApplicationPrivate::translators'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTranslator
+    if isinstance(value, (list, tuple)):
+      value = QList[QTranslator](value)
+    if not isinstance(value, QList[QTranslator]):
+      raise TypeException('translators', value, QList[QTranslator])
+    #  writes the data member QTranslatorList
+    #      QCoreApplicationPrivate::translators
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate11translators',
+        self._valueOf(value),
+    )
+
+  @cachedApplicationFilePath.SET
+  def _setCachedApplicationFilePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QCoreApplicationPrivate::cachedApplicationFilePath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('cachedApplicationFilePath', value, str)
+    #  writes the data member QString
+    #      QCoreApplicationPrivate::cachedApplicationFilePath
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate25cachedApplicationFilePath',
+        value,
+    )
+
+  @qmljs_debug_arguments.SET
+  def _setQmljs_debug_arguments(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QCoreApplicationPrivate::qmljs_debug_arguments'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('qmljs_debug_arguments', value, str)
+    #  writes the data member QString
+    #      QCoreApplicationPrivate::qmljs_debug_arguments
+    self.uglySide.call(
+        'ritual_set_23QCoreApplicationPrivate21qmljs_debug_arguments', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

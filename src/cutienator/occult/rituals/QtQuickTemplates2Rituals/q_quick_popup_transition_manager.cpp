@@ -48,3 +48,24 @@ void ritual_own_ZN28QQuickPopupTransitionManager8finishedEv(
     QQuickPopupTransitionManager *self) {
   static_cast<OwnQQuickPopupTransitionManager *>(self)->OwnQQuickPopupTransitionManager::finished();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickPopupPrivate *
+//      QQuickPopupTransitionManager::popup
+extern "C" Q_DECL_EXPORT
+QQuickPopupPrivate *ritual_get_28QQuickPopupTransitionManager5popup(
+    QQuickPopupTransitionManager *self) {
+  return self->popup;
+}
+
+//  writes the data member QQuickPopupPrivate *
+//      QQuickPopupTransitionManager::popup
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickPopupTransitionManager5popup(
+    QQuickPopupTransitionManager *self,
+    QQuickPopupPrivate *value) {
+  self->popup = value;
+}

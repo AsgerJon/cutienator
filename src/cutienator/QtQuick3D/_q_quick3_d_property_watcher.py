@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuick3DPropertyWatcher(QObject):
@@ -37,6 +44,9 @@ class QQuick3DPropertyWatcher(QObject):
   Python can call so far, 3 names in all: 'metaObject',
   'onValuePropertyChanged', 'onPointerPropertyChanged'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuick3DPropertyWatcher that Python can read are
+  attributes, 2 in all: 'm_tracker', 'm_property'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +98,49 @@ class QQuick3DPropertyWatcher(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DPropertyWatcher, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tracker = Field()
+  m_property = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tracker.GET
+  def _getM_tracker(self) -> Optional[QQuick3DPropertyChangedTracker]:
+    """
+    Reads Qt's data member 'QQuick3DPropertyChangedTracker *
+    QQuick3DPropertyWatcher::m_tracker'.
+    """
+    #  reads the data member QQuick3DPropertyChangedTracker *
+    #      QQuick3DPropertyWatcher::m_tracker
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DPropertyWatcher9m_tracker',
+    )
+    from . import QQuick3DPropertyChangedTracker
+    return QQuick3DPropertyChangedTracker._cuteAt(address)
+
+  @m_property.GET
+  def _getM_property(self) -> QMetaProperty:
+    """
+    Reads Qt's data member 'QMetaProperty
+    QQuick3DPropertyWatcher::m_property' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DPropertyWatcher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaProperty
+    #      QQuick3DPropertyWatcher::m_property
+    address = self.uglySide.call(
+        'ritual_get_23QQuick3DPropertyWatcher10m_property',
+    )
+    from ..QtCore import QMetaProperty
+    return QMetaProperty._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -120,6 +167,41 @@ class QQuick3DPropertyWatcher(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tracker.SET
+  def _setM_tracker(self, value: QQuick3DPropertyChangedTracker) -> None:
+    """
+    Writes Qt's data member 'QQuick3DPropertyChangedTracker *
+    QQuick3DPropertyWatcher::m_tracker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DPropertyChangedTracker
+    if not isinstance(value, (QQuick3DPropertyChangedTracker, NoneType)):
+      raise TypeException(
+          'm_tracker', value, QQuick3DPropertyChangedTracker, NoneType)
+    #  writes the data member QQuick3DPropertyChangedTracker *
+    #      QQuick3DPropertyWatcher::m_tracker
+    self.uglySide.call(
+        'ritual_set_23QQuick3DPropertyWatcher9m_tracker',
+        self._addressOf(value, 'QQuick3DPropertyChangedTracker'),
+    )
+
+  @m_property.SET
+  def _setM_property(self, value: QMetaProperty) -> None:
+    """
+    Writes Qt's data member 'QMetaProperty
+    QQuick3DPropertyWatcher::m_property'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaProperty
+    if not isinstance(value, QMetaProperty):
+      raise TypeException('m_property', value, QMetaProperty)
+    #  writes the data member QMetaProperty
+    #      QQuick3DPropertyWatcher::m_property
+    self.uglySide.call(
+        'ritual_set_23QQuick3DPropertyWatcher10m_property',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

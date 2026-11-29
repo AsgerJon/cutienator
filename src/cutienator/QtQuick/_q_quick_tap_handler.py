@@ -15,18 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QMetaObject
 from ..QtGui import QPointingDevice
 from . import QQuickPointerHandler, QQuickSinglePointHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject, QTimerEvent
+  from ..QtCore import QTimerEvent
   from ..QtGui import QEventPoint, QPointerEvent
   from . import QQuickItem
 else:
@@ -65,7 +67,12 @@ class QQuickTapHandler(QQuickSinglePointHandler):
   'singleTapped', 'doubleTapped', 'longPressed', 'onGrabChanged',
   'timerEvent', 'wantsEventPoint', 'handleEventPoint', 'setPressed',
   'connectPreRenderSignal', 'updateTimeHeld'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuickTapHandler that
+  Python can read are attributes, 12 in all: 'm_lastTapPos',
+  'm_lastTapTimestamp', 'm_holdTimer', 'm_singleTapReleasedPoint',
+  'm_preRenderSignalConnection', 'm_singleTapReleasedButton', 'm_tapCount',
+  'm_longPressThreshold', 'm_gesturePolicy', 'm_exclusiveSignals',
+  'm_pressed', 'm_longPressed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,12 +190,169 @@ class QQuickTapHandler(QQuickSinglePointHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTapHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_lastTapPos = Field()
+  m_lastTapTimestamp = Field()
+  m_holdTimer = Field()
+  m_singleTapReleasedPoint = Field()
+  m_preRenderSignalConnection = Field()
+  m_singleTapReleasedButton = Field()
+  m_tapCount = Field()
+  m_longPressThreshold = Field()
+  m_gesturePolicy = Field()
+  m_exclusiveSignals = Field()
+  m_pressed = Field()
+  m_longPressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastTapPos.GET
+  def _getM_lastTapPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickTapHandler::m_lastTapPos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTapHandler. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QQuickTapHandler::m_lastTapPos
+    address = self.uglySide.call(
+        'ritual_get_16QQuickTapHandler12m_lastTapPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_lastTapTimestamp.GET
+  def _getM_lastTapTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QQuickTapHandler::m_lastTapTimestamp'.
+    """
+    #  reads the data member quint64 QQuickTapHandler::m_lastTapTimestamp
+    return self.uglySide.call(
+        'ritual_get_16QQuickTapHandler18m_lastTapTimestamp',
+    )
+
+  @m_holdTimer.GET
+  def _getM_holdTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQuickTapHandler::m_holdTimer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTapHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QQuickTapHandler::m_holdTimer
+    address = self.uglySide.call(
+        'ritual_get_16QQuickTapHandler11m_holdTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_singleTapReleasedPoint.GET
+  def _getM_singleTapReleasedPoint(self) -> QEventPoint:
+    """
+    Reads Qt's data member 'QEventPoint
+    QQuickTapHandler::m_singleTapReleasedPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTapHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QEventPoint
+    #      QQuickTapHandler::m_singleTapReleasedPoint
+    address = self.uglySide.call(
+        'ritual_get_16QQuickTapHandler24m_singleTapReleasedPoint',
+    )
+    from ..QtGui import QEventPoint
+    return QEventPoint._cuteInside(address, self)
+
+  @m_preRenderSignalConnection.GET
+  def _getM_preRenderSignalConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuickTapHandler::m_preRenderSignalConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickTapHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuickTapHandler::m_preRenderSignalConnection
+    address = self.uglySide.call(
+        'ritual_get_16QQuickTapHandler27m_preRenderSignalConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_singleTapReleasedButton.GET
+  def _getM_singleTapReleasedButton(self) -> Qt.MouseButton:
+    """
+    Reads Qt's data member 'Qt::MouseButton
+    QQuickTapHandler::m_singleTapReleasedButton'.
+    """
+    #  reads the data member Qt::MouseButton
+    #      QQuickTapHandler::m_singleTapReleasedButton
+    return Qt.MouseButton(self.uglySide.call(
+        'ritual_get_16QQuickTapHandler25m_singleTapReleasedButton',
+    ))
+
+  @m_tapCount.GET
+  def _getM_tapCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTapHandler::m_tapCount'.
+    """
+    #  reads the data member int QQuickTapHandler::m_tapCount
+    return self.uglySide.call('ritual_get_16QQuickTapHandler10m_tapCount')
+
+  @m_longPressThreshold.GET
+  def _getM_longPressThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTapHandler::m_longPressThreshold'.
+    """
+    #  reads the data member int QQuickTapHandler::m_longPressThreshold
+    return self.uglySide.call(
+        'ritual_get_16QQuickTapHandler20m_longPressThreshold',
+    )
+
+  @m_gesturePolicy.GET
+  def _getM_gesturePolicy(self) -> GesturePolicy:
+    """
+    Reads Qt's data member 'QQuickTapHandler::GesturePolicy
+    QQuickTapHandler::m_gesturePolicy'.
+    """
+    #  reads the data member GesturePolicy QQuickTapHandler::m_gesturePolicy
+    return QQuickTapHandler.GesturePolicy(self.uglySide.call(
+        'ritual_get_16QQuickTapHandler15m_gesturePolicy',
+    ))
+
+  @m_exclusiveSignals.GET
+  def _getM_exclusiveSignals(self) -> ExclusiveSignals:
+    """
+    Reads Qt's data member 'QQuickTapHandler::ExclusiveSignals
+    QQuickTapHandler::m_exclusiveSignals'.
+    """
+    #  reads the data member ExclusiveSignals
+    #      QQuickTapHandler::m_exclusiveSignals
+    return QQuickTapHandler.ExclusiveSignals(self.uglySide.call(
+        'ritual_get_16QQuickTapHandler18m_exclusiveSignals',
+    ))
+
+  @m_pressed.GET
+  def _getM_pressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTapHandler::m_pressed'.
+    """
+    #  reads the data member bool QQuickTapHandler::m_pressed
+    return self.uglySide.call('ritual_get_16QQuickTapHandler9m_pressed')
+
+  @m_longPressed.GET
+  def _getM_longPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTapHandler::m_longPressed'.
+    """
+    #  reads the data member bool QQuickTapHandler::m_longPressed
+    return self.uglySide.call('ritual_get_16QQuickTapHandler13m_longPressed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -207,7 +371,6 @@ class QQuickTapHandler(QQuickSinglePointHandler):
     address = self.uglySide.call(
         'ritual_ZNK16QQuickTapHandler10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def isPressed(self) -> bool:
@@ -292,6 +455,178 @@ class QQuickTapHandler(QQuickSinglePointHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastTapPos.SET
+  def _setM_lastTapPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickTapHandler::m_lastTapPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastTapPos', value, QPointF)
+    #  writes the data member QPointF QQuickTapHandler::m_lastTapPos
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler12m_lastTapPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_lastTapTimestamp.SET
+  def _setM_lastTapTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QQuickTapHandler::m_lastTapTimestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastTapTimestamp', value, int)
+    #  writes the data member quint64 QQuickTapHandler::m_lastTapTimestamp
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler18m_lastTapTimestamp', value,
+    )
+
+  @m_holdTimer.SET
+  def _setM_holdTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QQuickTapHandler::m_holdTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_holdTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQuickTapHandler::m_holdTimer
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler11m_holdTimer', self._valueOf(value),
+    )
+
+  @m_singleTapReleasedPoint.SET
+  def _setM_singleTapReleasedPoint(self, value: QEventPoint) -> None:
+    """
+    Writes Qt's data member 'QEventPoint
+    QQuickTapHandler::m_singleTapReleasedPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QEventPoint
+    if not isinstance(value, QEventPoint):
+      raise TypeException('m_singleTapReleasedPoint', value, QEventPoint)
+    #  writes the data member QEventPoint
+    #      QQuickTapHandler::m_singleTapReleasedPoint
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler24m_singleTapReleasedPoint',
+        self._valueOf(value),
+    )
+
+  @m_preRenderSignalConnection.SET
+  def _setM_preRenderSignalConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuickTapHandler::m_preRenderSignalConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_preRenderSignalConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuickTapHandler::m_preRenderSignalConnection
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler27m_preRenderSignalConnection',
+        self._valueOf(value),
+    )
+
+  @m_singleTapReleasedButton.SET
+  def _setM_singleTapReleasedButton(self, value: Qt.MouseButton) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButton
+    QQuickTapHandler::m_singleTapReleasedButton'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButton):
+      raise TypeException('m_singleTapReleasedButton', value, Qt.MouseButton)
+    #  writes the data member Qt::MouseButton
+    #      QQuickTapHandler::m_singleTapReleasedButton
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler25m_singleTapReleasedButton',
+        value.value,
+    )
+
+  @m_tapCount.SET
+  def _setM_tapCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTapHandler::m_tapCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tapCount', value, int)
+    #  writes the data member int QQuickTapHandler::m_tapCount
+    self.uglySide.call('ritual_set_16QQuickTapHandler10m_tapCount', value)
+
+  @m_longPressThreshold.SET
+  def _setM_longPressThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTapHandler::m_longPressThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_longPressThreshold', value, int)
+    #  writes the data member int QQuickTapHandler::m_longPressThreshold
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler20m_longPressThreshold', value,
+    )
+
+  @m_gesturePolicy.SET
+  def _setM_gesturePolicy(self, value: GesturePolicy) -> None:
+    """
+    Writes Qt's data member 'QQuickTapHandler::GesturePolicy
+    QQuickTapHandler::m_gesturePolicy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTapHandler.GesturePolicy):
+      raise TypeException(
+          'm_gesturePolicy', value, QQuickTapHandler.GesturePolicy)
+    #  writes the data member GesturePolicy QQuickTapHandler::m_gesturePolicy
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler15m_gesturePolicy', value.value,
+    )
+
+  @m_exclusiveSignals.SET
+  def _setM_exclusiveSignals(self, value: ExclusiveSignals) -> None:
+    """
+    Writes Qt's data member 'QQuickTapHandler::ExclusiveSignals
+    QQuickTapHandler::m_exclusiveSignals'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTapHandler.ExclusiveSignals):
+      raise TypeException(
+          'm_exclusiveSignals', value, QQuickTapHandler.ExclusiveSignals)
+    #  writes the data member ExclusiveSignals
+    #      QQuickTapHandler::m_exclusiveSignals
+    self.uglySide.call(
+        'ritual_set_16QQuickTapHandler18m_exclusiveSignals', value.value,
+    )
+
+  @m_pressed.SET
+  def _setM_pressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTapHandler::m_pressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressed', value, bool)
+    #  writes the data member bool QQuickTapHandler::m_pressed
+    self.uglySide.call('ritual_set_16QQuickTapHandler9m_pressed', value)
+
+  @m_longPressed.SET
+  def _setM_longPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTapHandler::m_longPressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_longPressed', value, bool)
+    #  writes the data member bool QQuickTapHandler::m_longPressed
+    self.uglySide.call('ritual_set_16QQuickTapHandler13m_longPressed', value)
 
   @overload(float)
   def setLongPressThreshold(self, longPressThreshold: float) -> None:

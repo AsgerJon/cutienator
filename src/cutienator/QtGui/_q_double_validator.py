@@ -11,7 +11,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QDoubleValidator(QValidator):
   'setRange', 'setBottom', 'setTop', 'setDecimals', 'setNotation', 'bottom',
   'top', 'decimals', 'notation', 'bottomChanged', 'topChanged',
   'decimalsChanged', 'notationChanged'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QDoubleValidator that Python
+  can read are attributes, 3 in all: 'b', 't', 'dec'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +162,44 @@ class QDoubleValidator(QValidator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDoubleValidator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  b = Field()
+  t = Field()
+  dec = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @b.GET
+  def _getB(self) -> float:
+    """
+    Reads Qt's data member 'double QDoubleValidator::b'.
+    """
+    #  reads the data member double QDoubleValidator::b
+    return self.uglySide.call('ritual_get_16QDoubleValidator1b')
+
+  @t.GET
+  def _getT(self) -> float:
+    """
+    Reads Qt's data member 'double QDoubleValidator::t'.
+    """
+    #  reads the data member double QDoubleValidator::t
+    return self.uglySide.call('ritual_get_16QDoubleValidator1t')
+
+  @dec.GET
+  def _getDec(self) -> int:
+    """
+    Reads Qt's data member 'int QDoubleValidator::dec'.
+    """
+    #  reads the data member int QDoubleValidator::dec
+    return self.uglySide.call('ritual_get_16QDoubleValidator3dec')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -274,6 +310,39 @@ class QDoubleValidator(QValidator):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @b.SET
+  def _setB(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QDoubleValidator::b'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('b', value, int, float)
+    #  writes the data member double QDoubleValidator::b
+    self.uglySide.call('ritual_set_16QDoubleValidator1b', value)
+
+  @t.SET
+  def _setT(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QDoubleValidator::t'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('t', value, int, float)
+    #  writes the data member double QDoubleValidator::t
+    self.uglySide.call('ritual_set_16QDoubleValidator1t', value)
+
+  @dec.SET
+  def _setDec(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDoubleValidator::dec'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dec', value, int)
+    #  writes the data member int QDoubleValidator::dec
+    self.uglySide.call('ritual_set_16QDoubleValidator3dec', value)
 
   @overload(float, float, int)
   def setRange(self, bottom: float, top: float, decimals: int) -> None:

@@ -15,11 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 from ..QtCore import QList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
@@ -32,7 +41,9 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSimplexConstraint that has a ritual and that Python
   can call so far, 3 names in all: 'invert', 'isSatisfied', 'toString'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSimplexConstraint that Python can read are attributes, 3 in all:
+  'constant', 'ratio', 'artificial'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -82,6 +93,14 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSimplexConstraint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  constant = Field()
+  ratio = Field()
+  artificial = Field()
 
   #  Virtual Variables
 
@@ -89,9 +108,83 @@ class QSimplexConstraint(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @constant.GET
+  def _getConstant(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSimplexConstraint::constant'.
+    """
+    #  reads the data member qreal QSimplexConstraint::constant
+    return self.uglySide.call('ritual_get_18QSimplexConstraint8constant')
+
+  @ratio.GET
+  def _getRatio(self) -> Ratio:
+    """
+    Reads Qt's data member 'QSimplexConstraint::Ratio
+    QSimplexConstraint::ratio'.
+    """
+    #  reads the data member Ratio QSimplexConstraint::ratio
+    return QSimplexConstraint.Ratio(self.uglySide.call(
+        'ritual_get_18QSimplexConstraint5ratio',
+    ))
+
+  @artificial.GET
+  def _getArtificial(self) -> Optional[QConcreteSimplexVariable]:
+    """
+    Reads Qt's data member 'QConcreteSimplexVariable *
+    QSimplexConstraint::artificial'.
+    """
+    #  reads the data member QConcreteSimplexVariable *
+    #      QSimplexConstraint::artificial
+    address = self.uglySide.call(
+        'ritual_get_18QSimplexConstraint10artificial',
+    )
+    from . import QConcreteSimplexVariable
+    return QConcreteSimplexVariable._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @constant.SET
+  def _setConstant(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSimplexConstraint::constant'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('constant', value, int, float)
+    #  writes the data member qreal QSimplexConstraint::constant
+    self.uglySide.call('ritual_set_18QSimplexConstraint8constant', value)
+
+  @ratio.SET
+  def _setRatio(self, value: Ratio) -> None:
+    """
+    Writes Qt's data member 'QSimplexConstraint::Ratio
+    QSimplexConstraint::ratio'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QSimplexConstraint.Ratio):
+      raise TypeException('ratio', value, QSimplexConstraint.Ratio)
+    #  writes the data member Ratio QSimplexConstraint::ratio
+    self.uglySide.call('ritual_set_18QSimplexConstraint5ratio', value.value)
+
+  @artificial.SET
+  def _setArtificial(self, value: QConcreteSimplexVariable) -> None:
+    """
+    Writes Qt's data member 'QConcreteSimplexVariable *
+    QSimplexConstraint::artificial'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QConcreteSimplexVariable
+    if not isinstance(value, (QConcreteSimplexVariable, NoneType)):
+      raise TypeException(
+          'artificial', value, QConcreteSimplexVariable, NoneType)
+    #  writes the data member QConcreteSimplexVariable *
+    #      QSimplexConstraint::artificial
+    self.uglySide.call(
+        'ritual_set_18QSimplexConstraint10artificial',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -311,3 +311,66 @@ bool ritual_take_QWindowsFileSystemWatcherEngineThread(
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+#include <QtCore/qlist.h>
+
+//  reads the data member int QWindowsFileSystemWatcherEngineThread::msg
+extern "C" Q_DECL_EXPORT
+int ritual_get_37QWindowsFileSystemWatcherEngineThread3msg(
+    QWindowsFileSystemWatcherEngineThread *self) {
+  return self->msg;
+}
+
+//  writes the data member int QWindowsFileSystemWatcherEngineThread::msg
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QWindowsFileSystemWatcherEngineThread3msg(
+    QWindowsFileSystemWatcherEngineThread *self,
+    int value) {
+  self->msg = value;
+}
+
+//  QList<QWindowsFileSystemWatcherEngineThread *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QWindowsFileSystemWatcherEngineThread *> *ritual_list_make_QWindowsFileSystemWatcherEngineThread_ptr() {
+  return new QList<QWindowsFileSystemWatcherEngineThread *>();
+}
+
+//  void QList<QWindowsFileSystemWatcherEngineThread *>::append(const
+//      QWindowsFileSystemWatcherEngineThread * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QWindowsFileSystemWatcherEngineThread_ptr(
+    QList<QWindowsFileSystemWatcherEngineThread *> *self,
+    QWindowsFileSystemWatcherEngineThread *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QWindowsFileSystemWatcherEngineThread *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QWindowsFileSystemWatcherEngineThread_ptr(
+    const QList<QWindowsFileSystemWatcherEngineThread *> *self) {
+  return self->size();
+}
+
+//  const QWindowsFileSystemWatcherEngineThread *
+//      &QList<QWindowsFileSystemWatcherEngineThread *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QWindowsFileSystemWatcherEngineThread *ritual_list_at_QWindowsFileSystemWatcherEngineThread_ptr(
+    const QList<QWindowsFileSystemWatcherEngineThread *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QWindowsFileSystemWatcherEngineThread *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QWindowsFileSystemWatcherEngineThread_ptr(
+    QList<QWindowsFileSystemWatcherEngineThread *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

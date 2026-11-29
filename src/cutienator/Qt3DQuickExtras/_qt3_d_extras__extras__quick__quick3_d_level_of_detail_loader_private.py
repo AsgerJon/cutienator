@@ -16,14 +16,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class Quick3DLevelOfDetailLoaderPrivate(Qt3DCore.QEntityPrivate):
@@ -43,7 +50,10 @@ class Quick3DLevelOfDetailLoaderPrivate(Qt3DCore.QEntityPrivate):
   Every function of Qt's
   Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate that Python
+  can read are attributes, 3 in all: 'm_sources', 'm_loader', 'm_lod'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +101,15 @@ class Quick3DLevelOfDetailLoaderPrivate(Qt3DCore.QEntityPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sources = Field()
+  m_loader = Field()
+  m_lod = Field()
 
   #  Virtual Variables
 
@@ -98,9 +117,118 @@ class Quick3DLevelOfDetailLoaderPrivate(Qt3DCore.QEntityPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sources.GET
+  def _getM_sources(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_sources'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QVariantList
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
+    #      m_sources
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPr'
+        'ivate9m_sources',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @m_loader.GET
+  def _getM_loader(self) -> Optional[Qt3DCore.Quick.Quick3DEntityLoader]:
+    """
+    Reads Qt's data member 'Qt3DCore::Quick::Quick3DEntityLoader *
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_loader'.
+    """
+    #  reads the data member Qt3DCore::Quick::Quick3DEntityLoader *
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
+    #      m_loader
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPr'
+        'ivate8m_loader',
+    )
+    return Qt3DCore.Quick.Quick3DEntityLoader._cuteAt(address)
+
+  @m_lod.GET
+  def _getM_lod(self) -> Optional[Qt3DRender.QLevelOfDetail]:
+    """
+    Reads Qt's data member 'Qt3DRender::QLevelOfDetail *
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_lod'.
+    """
+    #  reads the data member Qt3DRender::QLevelOfDetail *
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
+    #      m_lod
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPr'
+        'ivate5m_lod',
+    )
+    return Qt3DRender.QLevelOfDetail._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sources.SET
+  def _setM_sources(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_sources'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_sources', value, QList[QVariant])
+    #  writes the data member QVariantList
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
+    #      m_sources
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPr'
+        'ivate9m_sources',
+        self._valueOf(value),
+    )
+
+  @m_loader.SET
+  def _setM_loader(self, value: Qt3DCore.Quick.Quick3DEntityLoader) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::Quick::Quick3DEntityLoader *
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_loader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.Quick.Quick3DEntityLoader, NoneType)):
+      raise TypeException(
+          'm_loader', value, Qt3DCore.Quick.Quick3DEntityLoader, NoneType)
+    #  writes the data member Qt3DCore::Quick::Quick3DEntityLoader *
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
+    #      m_loader
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPr'
+        'ivate8m_loader',
+        self._addressOf(value),
+    )
+
+  @m_lod.SET
+  def _setM_lod(self, value: Qt3DRender.QLevelOfDetail) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QLevelOfDetail *
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::m_lod'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QLevelOfDetail, NoneType)):
+      raise TypeException(
+          'm_lod', value, Qt3DRender.QLevelOfDetail, NoneType)
+    #  writes the data member Qt3DRender::QLevelOfDetail *
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoaderPrivate::
+    #      m_lod
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPr'
+        'ivate5m_lod',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -91,6 +91,9 @@
     ],
     "ritual_own_ZN18QQmlOpenMetaObject15propertyWrittenEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN18QQmlOpenMetaObjectC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlOpenMetaObject1d": ["address", "address"],
+    "ritual_set_18QQmlOpenMetaObject1d": ["nothing", "address", "address"]
   }
 }

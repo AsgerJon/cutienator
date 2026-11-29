@@ -242,3 +242,111 @@ void ritual_ZN16QQmlAdaptorModel19objectDestroyedImplEP13QQmlGuardImpl(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qabstractitemmodel.h>
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmllistaccessor_p.h>
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member Accessors * QQmlAdaptorModel::accessors
+extern "C" Q_DECL_EXPORT
+QQmlAdaptorModel::Accessors *ritual_get_16QQmlAdaptorModel9accessors(
+    QQmlAdaptorModel *self) {
+  return self->accessors;
+}
+
+//  writes the data member Accessors * QQmlAdaptorModel::accessors
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel9accessors(
+    QQmlAdaptorModel *self,
+    QQmlAdaptorModel::Accessors *value) {
+  self->accessors = value;
+}
+
+//  reads the data member QPersistentModelIndex QQmlAdaptorModel::rootIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_16QQmlAdaptorModel9rootIndex(
+    QQmlAdaptorModel *self) {
+  return &self->rootIndex;
+}
+
+//  writes the data member QPersistentModelIndex QQmlAdaptorModel::rootIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel9rootIndex(
+    QQmlAdaptorModel *self,
+    const QPersistentModelIndex *value) {
+  self->rootIndex = *value;
+}
+
+//  reads the data member QQmlListAccessor QQmlAdaptorModel::list
+extern "C" Q_DECL_EXPORT
+QQmlListAccessor *ritual_get_16QQmlAdaptorModel4list(
+    QQmlAdaptorModel *self) {
+  return &self->list;
+}
+
+//  writes the data member QQmlListAccessor QQmlAdaptorModel::list
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel4list(
+    QQmlAdaptorModel *self,
+    const QQmlListAccessor *value) {
+  self->list = *value;
+}
+
+//  reads the data member QV4::PersistentValue
+//      QQmlAdaptorModel::modelStrongReference
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_16QQmlAdaptorModel20modelStrongReference(
+    QQmlAdaptorModel *self) {
+  return &self->modelStrongReference;
+}
+
+//  writes the data member QV4::PersistentValue
+//      QQmlAdaptorModel::modelStrongReference
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel20modelStrongReference(
+    QQmlAdaptorModel *self,
+    const QV4::PersistentValue *value) {
+  self->modelStrongReference = *value;
+}
+
+//  reads the data member QTypeRevision QQmlAdaptorModel::modelItemRevision
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_16QQmlAdaptorModel17modelItemRevision(
+    QQmlAdaptorModel *self) {
+  return &self->modelItemRevision;
+}
+
+//  writes the data member QTypeRevision QQmlAdaptorModel::modelItemRevision
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel17modelItemRevision(
+    QQmlAdaptorModel *self,
+    const QTypeRevision *value) {
+  self->modelItemRevision = *value;
+}
+
+//  reads the data member QQmlDelegateModel::DelegateModelAccess
+//      QQmlAdaptorModel::delegateModelAccess
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel::DelegateModelAccess ritual_get_16QQmlAdaptorModel19delegateModelAccess(
+    QQmlAdaptorModel *self) {
+  return self->delegateModelAccess;
+}
+
+//  writes the data member QQmlDelegateModel::DelegateModelAccess
+//      QQmlAdaptorModel::delegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel19delegateModelAccess(
+    QQmlAdaptorModel *self,
+    QQmlDelegateModel::DelegateModelAccess value) {
+  self->delegateModelAccess = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

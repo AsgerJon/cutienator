@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -51,19 +54,17 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
   -----------
 
   Every function of Qt's Qt3DRender::Render::LoadSceneJob that has a ritual
-  and that Python can call so far, 7 names in all: 'setData',
-  'setNodeManagers', 'nodeManagers', 'source', 'sceneComponentId', 'run',
-  'd_func'. It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 9 names in all: 'setData',
+  'setNodeManagers', 'setSceneImporters', 'nodeManagers', 'sceneImporters',
+  'source', 'sceneComponentId', 'run', 'd_func'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::LoadSceneJob that Python can read are attributes, 5 in
+  all: 'm_source', 'm_data', 'm_sceneComponent', 'm_managers',
+  'm_sceneImporters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void Qt3DRender::Render::LoadSceneJob::setSceneImporters(const
-    QList<QSceneImporter *> sceneImporters)': takes a type Python has no way
-    to hand over yet.
-  - Qt's 'QList<QSceneImporter *>
-    Qt3DRender::Render::LoadSceneJob::sceneImporters() const': gives a type
-    Python has no way to take yet.
   - Qt's 'Qt3DCore::QEntity
     *Qt3DRender::Render::LoadSceneJob::tryLoadScene(QSceneLoader::Status
     &finalStatus, const QStringList &extensions, const std::function<void
@@ -85,9 +86,8 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::LoadSceneJob.
   - Each name of Qt's Qt3DRender::Render::LoadSceneJob that has no cute
-    function yet, 'sceneImporters', 'setSceneImporters', 'tryLoadScene',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, 'tryLoadScene', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,12 +107,99 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::LoadSceneJob, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_data = Field()
+  m_sceneComponent = Field()
+  m_managers = Field()
+  m_sceneImporters = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::Render::LoadSceneJob::m_source'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::LoadSceneJob. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::Render::LoadSceneJob::m_source
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12LoadSceneJob8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    Qt3DRender::Render::LoadSceneJob::m_data' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::LoadSceneJob. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      Qt3DRender::Render::LoadSceneJob::m_data
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12LoadSceneJob6m_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_sceneComponent.GET
+  def _getM_sceneComponent(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::LoadSceneJob::m_sceneComponent' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::LoadSceneJob. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::LoadSceneJob::m_sceneComponent
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12LoadSceneJob16m_sceneComponent',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_managers.GET
+  def _getM_managers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::LoadSceneJob::m_managers'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::LoadSceneJob::m_managers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12LoadSceneJob10m_managers',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_sceneImporters.GET
+  def _getM_sceneImporters(self) -> QList[Qt3DRender.QSceneImporter]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QSceneImporter *>
+    Qt3DRender::Render::LoadSceneJob::m_sceneImporters' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::LoadSceneJob. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QSceneImporter *>
+    #      Qt3DRender::Render::LoadSceneJob::m_sceneImporters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12LoadSceneJob16m_sceneImporters',
+    )
+    return QList[Qt3DRender.QSceneImporter]._cuteInside(address, self)
 
   def nodeManagers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
     """
@@ -134,6 +221,27 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
         'ritual_ZNK10Qt3DRender6Render12LoadSceneJob12nodeManagersEv',
     )
     return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  def sceneImporters(self) -> QList[Qt3DRender.QSceneImporter]:
+    """
+    Calls Qt's 'QList<QSceneImporter *>
+    Qt3DRender::Render::LoadSceneJob::sceneImporters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-loadscenejob.html#sceneImporters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QSceneImporter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QSceneImporter *>
+    #      Qt3DRender::Render::LoadSceneJob::sceneImporters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render12LoadSceneJob14sceneImportersEv',
+    )
+    return QList[Qt3DRender.QSceneImporter]._cuteOwning(address)
 
   def source(self) -> QUrl:
     """
@@ -180,6 +288,94 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::Render::LoadSceneJob::m_source'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl Qt3DRender::Render::LoadSceneJob::m_source
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12LoadSceneJob8m_source',
+        self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    Qt3DRender::Render::LoadSceneJob::m_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray
+    #      Qt3DRender::Render::LoadSceneJob::m_data
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12LoadSceneJob6m_data',
+        self._valueOf(value),
+    )
+
+  @m_sceneComponent.SET
+  def _setM_sceneComponent(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::LoadSceneJob::m_sceneComponent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_sceneComponent', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::LoadSceneJob::m_sceneComponent
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12LoadSceneJob16m_sceneComponent',
+        self._valueOf(value),
+    )
+
+  @m_managers.SET
+  def _setM_managers(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::LoadSceneJob::m_managers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_managers', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::LoadSceneJob::m_managers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12LoadSceneJob10m_managers',
+        self._addressOf(value),
+    )
+
+  @m_sceneImporters.SET
+  def _setM_sceneImporters(
+      self,
+      value: QList[Qt3DRender.QSceneImporter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QSceneImporter *>
+    Qt3DRender::Render::LoadSceneJob::m_sceneImporters'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QSceneImporter](value)
+    if not isinstance(value, QList[Qt3DRender.QSceneImporter]):
+      raise TypeException(
+          'm_sceneImporters', value, QList[Qt3DRender.QSceneImporter])
+    #  writes the data member QList<QSceneImporter *>
+    #      Qt3DRender::Render::LoadSceneJob::m_sceneImporters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12LoadSceneJob16m_sceneImporters',
+        self._valueOf(value),
+    )
 
   @overload(QByteArray)
   def setData(self, data: QByteArray) -> None:
@@ -230,6 +426,35 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
         'ritual_ZN10Qt3DRender6Render12LoadSceneJob15setNodeManagersEPNS0_1'
         '2NodeManagersE',
         self._addressOf(managers),
+    )
+
+  @overload(QList[WAIT['Qt3DRender.QSceneImporter']])
+  def setSceneImporters(
+      self,
+      sceneImporters: QList[Qt3DRender.QSceneImporter],
+  ) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DRender::Render::LoadSceneJob::setSceneImporters(const
+    QList<QSceneImporter *> sceneImporters)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-loadscenejob.html
+
+    Parameters
+    ----------
+
+    sceneImporters : QList[Qt3DRender.QSceneImporter]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::Render::LoadSceneJob::setSceneImporters(const
+    #      QList<QSceneImporter *> sceneImporters)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render12LoadSceneJob17setSceneImportersE5QLi'
+        'stIPNS_14QSceneImporterEE',
+        self._valueOf(sceneImporters),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,33 +550,6 @@ class LoadSceneJob(Qt3DCore.QAspectJob):
         'ritual_ZN10Qt3DRender6Render12LoadSceneJob6d_funcEv',
     )
     return Qt3DRender.Render.LoadSceneJobPrivate._cuteAt(address)
-
-  @staticmethod
-  def sceneImporters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QSceneImporter *>
-    Qt3DRender::Render::LoadSceneJob::sceneImporters() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.LoadSceneJob.sceneImporters' has no cute "
-        "function yet. Qt's 'QList<QSceneImporter *> "
-        "Qt3DRender::Render::LoadSceneJob::sceneImporters() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setSceneImporters(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Render::LoadSceneJob::setSceneImporters(const
-    QList<QSceneImporter *> sceneImporters)': takes a type Python has no way
-    to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.LoadSceneJob.setSceneImporters' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::LoadSceneJob::setSceneImporters(const "
-        "QList<QSceneImporter *> sceneImporters)': takes a type Python has "
-        "no way to hand over yet.")
 
   @staticmethod
   def tryLoadScene(*__, **_) -> Never:

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,7 +40,9 @@ class FunctionCallProfiler(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::Profiling::FunctionCallProfiler yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QV4::Profiling::FunctionCallProfiler that Python can read are attributes, 3
+  in all: 'profiler', 'function', 'startTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +86,14 @@ class FunctionCallProfiler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Profiling::FunctionCallProfiler, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  profiler = Field()
+  function = Field()
+  startTime = Field()
 
   #  Virtual Variables
 
@@ -89,9 +101,95 @@ class FunctionCallProfiler(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @profiler.GET
+  def _getProfiler(self) -> Optional[QV4.Profiling.Profiler]:
+    """
+    Reads Qt's data member 'QV4::Profiling::Profiler *
+    QV4::Profiling::FunctionCallProfiler::profiler'.
+    """
+    #  reads the data member Profiler *
+    #      QV4::Profiling::FunctionCallProfiler::profiler
+    address = self.uglySide.call(
+        'ritual_get_3QV49Profiling20FunctionCallProfiler8profiler',
+    )
+    return QV4.Profiling.Profiler._cuteAt(address)
+
+  @function.GET
+  def _getFunction(self) -> Optional[QV4.Function]:
+    """
+    Reads Qt's data member 'QV4::Function *
+    QV4::Profiling::FunctionCallProfiler::function'.
+    """
+    #  reads the data member Function *
+    #      QV4::Profiling::FunctionCallProfiler::function
+    address = self.uglySide.call(
+        'ritual_get_3QV49Profiling20FunctionCallProfiler8function',
+    )
+    return QV4.Function._cuteAt(address)
+
+  @startTime.GET
+  def _getStartTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QV4::Profiling::FunctionCallProfiler::startTime'.
+    """
+    #  reads the data member qint64
+    #      QV4::Profiling::FunctionCallProfiler::startTime
+    return self.uglySide.call(
+        'ritual_get_3QV49Profiling20FunctionCallProfiler9startTime',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @profiler.SET
+  def _setProfiler(self, value: QV4.Profiling.Profiler) -> None:
+    """
+    Writes Qt's data member 'QV4::Profiling::Profiler *
+    QV4::Profiling::FunctionCallProfiler::profiler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Profiling.Profiler, NoneType)):
+      raise TypeException(
+          'profiler', value, QV4.Profiling.Profiler, NoneType)
+    #  writes the data member Profiler *
+    #      QV4::Profiling::FunctionCallProfiler::profiler
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling20FunctionCallProfiler8profiler',
+        self._addressOf(value),
+    )
+
+  @function.SET
+  def _setFunction(self, value: QV4.Function) -> None:
+    """
+    Writes Qt's data member 'QV4::Function *
+    QV4::Profiling::FunctionCallProfiler::function'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Function, NoneType)):
+      raise TypeException('function', value, QV4.Function, NoneType)
+    #  writes the data member Function *
+    #      QV4::Profiling::FunctionCallProfiler::function
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling20FunctionCallProfiler8function',
+        self._addressOf(value),
+    )
+
+  @startTime.SET
+  def _setStartTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QV4::Profiling::FunctionCallProfiler::startTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startTime', value, int)
+    #  writes the data member qint64
+    #      QV4::Profiling::FunctionCallProfiler::startTime
+    self.uglySide.call(
+        'ritual_set_3QV49Profiling20FunctionCallProfiler9startTime', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

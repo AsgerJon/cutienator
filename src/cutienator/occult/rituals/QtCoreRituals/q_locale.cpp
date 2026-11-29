@@ -1294,3 +1294,42 @@ void ritual_drop_QLocale__QList_QLocale_Country(
     QList<QLocale::Country> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QLocale::Country>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QLocale::Country> *ritual_list_make_QLocale__Country() {
+  return new QList<QLocale::Country>();
+}
+
+//  void QList<QLocale::Country>::append(const QLocale::Country &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QLocale__Country(
+    QList<QLocale::Country> *self,
+    QLocale::Country element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QLocale::Country>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QLocale__Country(
+    const QList<QLocale::Country> *self) {
+  return self->size();
+}
+
+//  const QLocale::Country &QList<QLocale::Country>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QLocale::Country ritual_list_at_QLocale__Country(
+    const QList<QLocale::Country> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QLocale::Country>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QLocale__Country(QList<QLocale::Country> *self) {
+  delete self;
+}

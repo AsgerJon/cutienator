@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -65,7 +67,11 @@ class QGraphsInputHandler(QQuickItem):
   'unsetDefaultPinchHandler', 'setDragButton', 'setPanButton', 'onTapped',
   'onTranslationChanged', 'onGrabChanged', 'onWheel', 'onPinchScaleChanged',
   'mouseMove', 'hoverMoveEvent'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QGraphsInputHandler that Python can read are attributes, 9 in all:
+  'm_dragMode', 'm_pendingPoint', 'm_pinchDiff', 'm_tapHandler',
+  'm_pinchHandler', 'm_wheelHandler', 'm_dragHandler', 'm_panHandler',
+  'm_graphsItem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,12 +130,147 @@ class QGraphsInputHandler(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphsInputHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dragMode = Field()
+  m_pendingPoint = Field()
+  m_pinchDiff = Field()
+  m_tapHandler = Field()
+  m_pinchHandler = Field()
+  m_wheelHandler = Field()
+  m_dragHandler = Field()
+  m_panHandler = Field()
+  m_graphsItem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dragMode.GET
+  def _getM_dragMode(self) -> QtGraphs3D.DragMode:
+    """
+    Reads Qt's data member 'QtGraphs3D::DragMode
+    QGraphsInputHandler::m_dragMode'.
+    """
+    #  reads the data member QtGraphs3D::DragMode
+    #      QGraphsInputHandler::m_dragMode
+    return QtGraphs3D.DragMode(self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler10m_dragMode',
+    ))
+
+  @m_pendingPoint.GET
+  def _getM_pendingPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QGraphsInputHandler::m_pendingPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphsInputHandler. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QGraphsInputHandler::m_pendingPoint
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler14m_pendingPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_pinchDiff.GET
+  def _getM_pinchDiff(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphsInputHandler::m_pinchDiff'.
+    """
+    #  reads the data member qreal QGraphsInputHandler::m_pinchDiff
+    return self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler11m_pinchDiff',
+    )
+
+  @m_tapHandler.GET
+  def _getM_tapHandler(self) -> Optional[QQuickTapHandler]:
+    """
+    Reads Qt's data member 'QQuickTapHandler *
+    QGraphsInputHandler::m_tapHandler'.
+    """
+    #  reads the data member QQuickTapHandler *
+    #      QGraphsInputHandler::m_tapHandler
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler12m_tapHandler',
+    )
+    from ..QtQuick import QQuickTapHandler
+    return QQuickTapHandler._cuteAt(address)
+
+  @m_pinchHandler.GET
+  def _getM_pinchHandler(self) -> Optional[QQuickPinchHandler]:
+    """
+    Reads Qt's data member 'QQuickPinchHandler *
+    QGraphsInputHandler::m_pinchHandler'.
+    """
+    #  reads the data member QQuickPinchHandler *
+    #      QGraphsInputHandler::m_pinchHandler
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler14m_pinchHandler',
+    )
+    from ..QtQuick import QQuickPinchHandler
+    return QQuickPinchHandler._cuteAt(address)
+
+  @m_wheelHandler.GET
+  def _getM_wheelHandler(self) -> Optional[QQuickWheelHandler]:
+    """
+    Reads Qt's data member 'QQuickWheelHandler *
+    QGraphsInputHandler::m_wheelHandler'.
+    """
+    #  reads the data member QQuickWheelHandler *
+    #      QGraphsInputHandler::m_wheelHandler
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler14m_wheelHandler',
+    )
+    from ..QtQuick import QQuickWheelHandler
+    return QQuickWheelHandler._cuteAt(address)
+
+  @m_dragHandler.GET
+  def _getM_dragHandler(self) -> Optional[QQuickDragHandler]:
+    """
+    Reads Qt's data member 'QQuickDragHandler *
+    QGraphsInputHandler::m_dragHandler'.
+    """
+    #  reads the data member QQuickDragHandler *
+    #      QGraphsInputHandler::m_dragHandler
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler13m_dragHandler',
+    )
+    from ..QtQuick import QQuickDragHandler
+    return QQuickDragHandler._cuteAt(address)
+
+  @m_panHandler.GET
+  def _getM_panHandler(self) -> Optional[QQuickDragHandler]:
+    """
+    Reads Qt's data member 'QQuickDragHandler *
+    QGraphsInputHandler::m_panHandler'.
+    """
+    #  reads the data member QQuickDragHandler *
+    #      QGraphsInputHandler::m_panHandler
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler12m_panHandler',
+    )
+    from ..QtQuick import QQuickDragHandler
+    return QQuickDragHandler._cuteAt(address)
+
+  @m_graphsItem.GET
+  def _getM_graphsItem(self) -> Optional[QQuickGraphsItem]:
+    """
+    Reads Qt's data member 'QQuickGraphsItem *
+    QGraphsInputHandler::m_graphsItem'.
+    """
+    #  reads the data member QQuickGraphsItem *
+    #      QGraphsInputHandler::m_graphsItem
+    address = self.uglySide.call(
+        'ritual_get_19QGraphsInputHandler12m_graphsItem',
+    )
+    from . import QQuickGraphsItem
+    return QQuickGraphsItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -155,6 +296,154 @@ class QGraphsInputHandler(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dragMode.SET
+  def _setM_dragMode(self, value: QtGraphs3D.DragMode) -> None:
+    """
+    Writes Qt's data member 'QtGraphs3D::DragMode
+    QGraphsInputHandler::m_dragMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtGraphs3D.DragMode):
+      raise TypeException('m_dragMode', value, QtGraphs3D.DragMode)
+    #  writes the data member QtGraphs3D::DragMode
+    #      QGraphsInputHandler::m_dragMode
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler10m_dragMode', value.value,
+    )
+
+  @m_pendingPoint.SET
+  def _setM_pendingPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QGraphsInputHandler::m_pendingPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_pendingPoint', value, QPoint)
+    #  writes the data member QPoint QGraphsInputHandler::m_pendingPoint
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler14m_pendingPoint',
+        self._valueOf(value),
+    )
+
+  @m_pinchDiff.SET
+  def _setM_pinchDiff(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphsInputHandler::m_pinchDiff'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pinchDiff', value, int, float)
+    #  writes the data member qreal QGraphsInputHandler::m_pinchDiff
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler11m_pinchDiff', value,
+    )
+
+  @m_tapHandler.SET
+  def _setM_tapHandler(self, value: QQuickTapHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickTapHandler *
+    QGraphsInputHandler::m_tapHandler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickTapHandler
+    if not isinstance(value, (QQuickTapHandler, NoneType)):
+      raise TypeException('m_tapHandler', value, QQuickTapHandler, NoneType)
+    #  writes the data member QQuickTapHandler *
+    #      QGraphsInputHandler::m_tapHandler
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler12m_tapHandler',
+        self._addressOf(value),
+    )
+
+  @m_pinchHandler.SET
+  def _setM_pinchHandler(self, value: QQuickPinchHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickPinchHandler *
+    QGraphsInputHandler::m_pinchHandler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickPinchHandler
+    if not isinstance(value, (QQuickPinchHandler, NoneType)):
+      raise TypeException(
+          'm_pinchHandler', value, QQuickPinchHandler, NoneType)
+    #  writes the data member QQuickPinchHandler *
+    #      QGraphsInputHandler::m_pinchHandler
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler14m_pinchHandler',
+        self._addressOf(value),
+    )
+
+  @m_wheelHandler.SET
+  def _setM_wheelHandler(self, value: QQuickWheelHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickWheelHandler *
+    QGraphsInputHandler::m_wheelHandler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWheelHandler
+    if not isinstance(value, (QQuickWheelHandler, NoneType)):
+      raise TypeException(
+          'm_wheelHandler', value, QQuickWheelHandler, NoneType)
+    #  writes the data member QQuickWheelHandler *
+    #      QGraphsInputHandler::m_wheelHandler
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler14m_wheelHandler',
+        self._addressOf(value),
+    )
+
+  @m_dragHandler.SET
+  def _setM_dragHandler(self, value: QQuickDragHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickDragHandler *
+    QGraphsInputHandler::m_dragHandler'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickDragHandler
+    if not isinstance(value, (QQuickDragHandler, NoneType)):
+      raise TypeException(
+          'm_dragHandler', value, QQuickDragHandler, NoneType)
+    #  writes the data member QQuickDragHandler *
+    #      QGraphsInputHandler::m_dragHandler
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler13m_dragHandler',
+        self._addressOf(value),
+    )
+
+  @m_panHandler.SET
+  def _setM_panHandler(self, value: QQuickDragHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickDragHandler *
+    QGraphsInputHandler::m_panHandler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickDragHandler
+    if not isinstance(value, (QQuickDragHandler, NoneType)):
+      raise TypeException('m_panHandler', value, QQuickDragHandler, NoneType)
+    #  writes the data member QQuickDragHandler *
+    #      QGraphsInputHandler::m_panHandler
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler12m_panHandler',
+        self._addressOf(value),
+    )
+
+  @m_graphsItem.SET
+  def _setM_graphsItem(self, value: QQuickGraphsItem) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphsItem *
+    QGraphsInputHandler::m_graphsItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickGraphsItem
+    if not isinstance(value, (QQuickGraphsItem, NoneType)):
+      raise TypeException('m_graphsItem', value, QQuickGraphsItem, NoneType)
+    #  writes the data member QQuickGraphsItem *
+    #      QGraphsInputHandler::m_graphsItem
+    self.uglySide.call(
+        'ritual_set_19QGraphsInputHandler12m_graphsItem',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setZoomEnabled(self, enable: bool) -> None:

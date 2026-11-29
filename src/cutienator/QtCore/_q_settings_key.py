@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -37,7 +38,7 @@ class QSettingsKey(QString):
 
   Every function of Qt's QSettingsKey that has a ritual and that Python can
   call so far, 2 names in all: 'originalCaseKey', 'originalKeyPosition'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +127,17 @@ class QSettingsKey(QString):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSettingsKey:
+    """
+    Gives a new QSettingsKey made by Qt's copy constructor: a C++
+    QSettingsKey of its own, which Python owns, holding what this one holds.
+    """
+    return QSettingsKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QSettingsKey:
+    """As '__copy__': C++ copies a QSettingsKey whole."""
+    return QSettingsKey(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,6 +169,26 @@ class QSettingsKey(QString):
     self._noteCreation(QSettingsKey, lambda: Rituals.call(
         'ritual_ZN12QSettingsKeyC1ERK7QStringN2Qt15CaseSensitivityEx',
         key, cs.value, a2,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSettingsKey) -> None:
+    """
+    Notes what was given, for Qt's 'QSettingsKey::QSettingsKey(const
+    QSettingsKey &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsettingskey.html#QSettingsKey
+
+    Parameters
+    ----------
+
+    other : QSettingsKey
+      Passed on as a value: Qt reads the C++ QSettingsKey, which stays
+      Python's own.
+    """
+    #  QSettingsKey::QSettingsKey(const QSettingsKey &other)
+    self._noteCreation(QSettingsKey, lambda: Rituals.call(
+        'ritual_ZN12QSettingsKeyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

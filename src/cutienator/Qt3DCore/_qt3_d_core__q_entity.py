@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,9 +38,9 @@ class QEntity(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QEntity that has a ritual and that Python
-  can call so far, 7 names in all: 'metaObject', 'tr', 'addComponent',
-  'removeComponent', 'parentEntity', 'onParentChanged', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'components',
+  'addComponent', 'removeComponent', 'parentEntity', 'onParentChanged',
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +51,6 @@ class QEntity(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QEntity::~QEntity()': the destructor: Python never
     removes a C++ Qt3DCore::QEntity.
-  - Qt's 'QComponentVector Qt3DCore::QEntity::components() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QEntityPrivate *Qt3DCore::QEntity::d_func() const': takes in
     Python what 'QEntityPrivate *Qt3DCore::QEntity::d_func()' takes.
 
@@ -76,8 +74,8 @@ class QEntity(Qt3DCore.QNode):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QEntity that has no cute function yet,
-    'components', 'componentsOfType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'componentsOfType', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +167,22 @@ class QEntity(Qt3DCore.QNode):
     address = self.uglySide.call('ritual_ZNK8Qt3DCore7QEntity10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def components(self) -> QList[Qt3DCore.QComponent]:
+    """
+    Calls Qt's 'QComponentVector Qt3DCore::QEntity::components() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qentity.html#components
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QComponent]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QComponentVector Qt3DCore::QEntity::components() const
+    address = self.uglySide.call('ritual_ZNK8Qt3DCore7QEntity10componentsEv')
+    return QList[Qt3DCore.QComponent]._cuteOwning(address)
 
   def parentEntity(self) -> Optional[QEntity]:
     """
@@ -361,17 +375,6 @@ class QEntity(Qt3DCore.QNode):
     return Qt3DCore.QEntityPrivate._cuteAt(address)
 
   @staticmethod
-  def components(*__, **_) -> Never:
-    """
-    Qt's 'QComponentVector Qt3DCore::QEntity::components() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QEntity.components' has no cute function yet. Qt's "
-        "'QComponentVector Qt3DCore::QEntity::components() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
   def componentsOfType(*__, **_) -> Never:
     """
     Qt's 'Qt3DCore::QEntity::componentsOfType': a template: a pattern and no
@@ -381,3 +384,16 @@ class QEntity(Qt3DCore.QNode):
         "'Qt3DCore.QEntity.componentsOfType' has no cute function yet. Qt's "
         "'Qt3DCore::QEntity::componentsOfType': a template: a pattern and "
         "no single function.")
+
+
+#  Qt's 'QList<Qt3DCore::QEntity *>': the list of Qt3DCore::QEntity, which
+#  'QList[QEntity]' gives. It is made here, so that there is one as soon as
+#  there can be a Qt3DCore::QEntity.
+QList.createKind(
+    QEntity, 'address',
+    make='ritual_list_make_Qt3DCore__QEntity_ptr',
+    add='ritual_list_add_Qt3DCore__QEntity_ptr',
+    size='ritual_list_size_Qt3DCore__QEntity_ptr',
+    at='ritual_list_at_Qt3DCore__QEntity_ptr',
+    drop='ritual_list_drop_Qt3DCore__QEntity_ptr',
+)

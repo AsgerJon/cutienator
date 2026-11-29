@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +54,9 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
   'markSourceDirtyAndUpdate', 'onMapSet', 'onLinePropertiesChanged',
   'onGeoGeometryChanged', 'onGeoGeometryUpdated', 'onItemGeometryChanged',
   'updatePolish', 'afterViewportChanged', 'updateMapItemPaintNode',
-  'contains'. It can be made from Python, in 1 way; see '__init__'.
+  'contains'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QDeclarativePolylineMapItemPrivate that Python can read are
+  attributes, 1 in all: 'm_poly'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,12 +180,32 @@ class QDeclarativePolylineMapItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePolylineMapItemPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_poly = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_poly.GET
+  def _getM_poly(self) -> Optional[QDeclarativePolylineMapItem]:
+    """
+    Reads Qt's data member 'QDeclarativePolylineMapItem &
+    QDeclarativePolylineMapItemPrivate::m_poly'.
+    """
+    #  reads the data member QDeclarativePolylineMapItem &
+    #      QDeclarativePolylineMapItemPrivate::m_poly
+    address = self.uglySide.call(
+        'ritual_get_34QDeclarativePolylineMapItemPrivate6m_poly',
+    )
+    from . import QDeclarativePolylineMapItem
+    return QDeclarativePolylineMapItem._cuteAt(address)
 
   @overload(QPointF)
   def contains(self, point: QPointF) -> bool:

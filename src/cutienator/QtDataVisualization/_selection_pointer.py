@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -60,7 +62,12 @@ class SelectionPointer(QObject, QOpenGLFunctions):
   'setPointerObject', 'setLabelObject', 'updateBoundingRect', 'updateScene',
   'updateSliceData', 'setHighlightColor', 'setRotation'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's SelectionPointer that Python can read are
+  attributes, 16 in all: 'm_labelShader', 'm_pointShader', 'm_labelObj',
+  'm_pointObj', 'm_textureHelper', 'm_cachedTheme', 'm_labelBackground',
+  'm_drawer', 'm_mainViewPort', 'm_position', 'm_cachedScene', 'm_label',
+  'm_cachedIsSlicingActivated', 'm_autoScaleAdjustment', 'm_highlightColor',
+  'm_rotation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +137,221 @@ class SelectionPointer(QObject, QOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SelectionPointer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_labelShader = Field()
+  m_pointShader = Field()
+  m_labelObj = Field()
+  m_pointObj = Field()
+  m_textureHelper = Field()
+  m_cachedTheme = Field()
+  m_labelBackground = Field()
+  m_drawer = Field()
+  m_mainViewPort = Field()
+  m_position = Field()
+  m_cachedScene = Field()
+  m_label = Field()
+  m_cachedIsSlicingActivated = Field()
+  m_autoScaleAdjustment = Field()
+  m_highlightColor = Field()
+  m_rotation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_labelShader.GET
+  def _getM_labelShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * SelectionPointer::m_labelShader'.
+    """
+    #  reads the data member ShaderHelper * SelectionPointer::m_labelShader
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer13m_labelShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_pointShader.GET
+  def _getM_pointShader(self) -> Optional[ShaderHelper]:
+    """
+    Reads Qt's data member 'ShaderHelper * SelectionPointer::m_pointShader'.
+    """
+    #  reads the data member ShaderHelper * SelectionPointer::m_pointShader
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer13m_pointShader',
+    )
+    from . import ShaderHelper
+    return ShaderHelper._cuteAt(address)
+
+  @m_labelObj.GET
+  def _getM_labelObj(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper * SelectionPointer::m_labelObj'.
+    """
+    #  reads the data member ObjectHelper * SelectionPointer::m_labelObj
+    address = self.uglySide.call('ritual_get_16SelectionPointer10m_labelObj')
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_pointObj.GET
+  def _getM_pointObj(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper * SelectionPointer::m_pointObj'.
+    """
+    #  reads the data member ObjectHelper * SelectionPointer::m_pointObj
+    address = self.uglySide.call('ritual_get_16SelectionPointer10m_pointObj')
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_textureHelper.GET
+  def _getM_textureHelper(self) -> Optional[TextureHelper]:
+    """
+    Reads Qt's data member 'TextureHelper *
+    SelectionPointer::m_textureHelper'.
+    """
+    #  reads the data member TextureHelper *
+    #      SelectionPointer::m_textureHelper
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer15m_textureHelper',
+    )
+    from . import TextureHelper
+    return TextureHelper._cuteAt(address)
+
+  @m_cachedTheme.GET
+  def _getM_cachedTheme(self) -> Optional[Q3DTheme]:
+    """
+    Reads Qt's data member 'Q3DTheme * SelectionPointer::m_cachedTheme'.
+    """
+    #  reads the data member Q3DTheme * SelectionPointer::m_cachedTheme
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer13m_cachedTheme',
+    )
+    from . import Q3DTheme
+    return Q3DTheme._cuteAt(address)
+
+  @m_labelBackground.GET
+  def _getM_labelBackground(self) -> bool:
+    """
+    Reads Qt's data member 'bool SelectionPointer::m_labelBackground'.
+    """
+    #  reads the data member bool SelectionPointer::m_labelBackground
+    return self.uglySide.call(
+        'ritual_get_16SelectionPointer17m_labelBackground',
+    )
+
+  @m_drawer.GET
+  def _getM_drawer(self) -> Optional[Drawer]:
+    """
+    Reads Qt's data member 'Drawer * SelectionPointer::m_drawer'.
+    """
+    #  reads the data member Drawer * SelectionPointer::m_drawer
+    address = self.uglySide.call('ritual_get_16SelectionPointer8m_drawer')
+    from . import Drawer
+    return Drawer._cuteAt(address)
+
+  @m_mainViewPort.GET
+  def _getM_mainViewPort(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect SelectionPointer::m_mainViewPort' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this SelectionPointer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect SelectionPointer::m_mainViewPort
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer14m_mainViewPort',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D SelectionPointer::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this SelectionPointer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D SelectionPointer::m_position
+    address = self.uglySide.call('ritual_get_16SelectionPointer10m_position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_cachedScene.GET
+  def _getM_cachedScene(self) -> Optional[Q3DScene]:
+    """
+    Reads Qt's data member 'Q3DScene * SelectionPointer::m_cachedScene'.
+    """
+    #  reads the data member Q3DScene * SelectionPointer::m_cachedScene
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer13m_cachedScene',
+    )
+    from . import Q3DScene
+    return Q3DScene._cuteAt(address)
+
+  @m_label.GET
+  def _getM_label(self) -> str:
+    """
+    Reads Qt's data member 'QString SelectionPointer::m_label'.
+    """
+    #  reads the data member QString SelectionPointer::m_label
+    return self.uglySide.call('ritual_get_16SelectionPointer7m_label')
+
+  @m_cachedIsSlicingActivated.GET
+  def _getM_cachedIsSlicingActivated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SelectionPointer::m_cachedIsSlicingActivated'.
+    """
+    #  reads the data member bool
+    #      SelectionPointer::m_cachedIsSlicingActivated
+    return self.uglySide.call(
+        'ritual_get_16SelectionPointer26m_cachedIsSlicingActivated',
+    )
+
+  @m_autoScaleAdjustment.GET
+  def _getM_autoScaleAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat SelectionPointer::m_autoScaleAdjustment'.
+    """
+    #  reads the data member GLfloat SelectionPointer::m_autoScaleAdjustment
+    return self.uglySide.call(
+        'ritual_get_16SelectionPointer21m_autoScaleAdjustment',
+    )
+
+  @m_highlightColor.GET
+  def _getM_highlightColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D SelectionPointer::m_highlightColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SelectionPointer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector4D SelectionPointer::m_highlightColor
+    address = self.uglySide.call(
+        'ritual_get_16SelectionPointer16m_highlightColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion SelectionPointer::m_rotation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SelectionPointer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QQuaternion SelectionPointer::m_rotation
+    address = self.uglySide.call('ritual_get_16SelectionPointer10m_rotation')
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -160,6 +376,236 @@ class SelectionPointer(QObject, QOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_labelShader.SET
+  def _setM_labelShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper * SelectionPointer::m_labelShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_labelShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * SelectionPointer::m_labelShader
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer13m_labelShader',
+        self._addressOf(value),
+    )
+
+  @m_pointShader.SET
+  def _setM_pointShader(self, value: ShaderHelper) -> None:
+    """
+    Writes Qt's data member 'ShaderHelper * SelectionPointer::m_pointShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ShaderHelper
+    if not isinstance(value, (ShaderHelper, NoneType)):
+      raise TypeException('m_pointShader', value, ShaderHelper, NoneType)
+    #  writes the data member ShaderHelper * SelectionPointer::m_pointShader
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer13m_pointShader',
+        self._addressOf(value),
+    )
+
+  @m_labelObj.SET
+  def _setM_labelObj(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper * SelectionPointer::m_labelObj'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_labelObj', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper * SelectionPointer::m_labelObj
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer10m_labelObj', self._addressOf(value),
+    )
+
+  @m_pointObj.SET
+  def _setM_pointObj(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper * SelectionPointer::m_pointObj'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_pointObj', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper * SelectionPointer::m_pointObj
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer10m_pointObj', self._addressOf(value),
+    )
+
+  @m_textureHelper.SET
+  def _setM_textureHelper(self, value: TextureHelper) -> None:
+    """
+    Writes Qt's data member 'TextureHelper *
+    SelectionPointer::m_textureHelper'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import TextureHelper
+    if not isinstance(value, (TextureHelper, NoneType)):
+      raise TypeException('m_textureHelper', value, TextureHelper, NoneType)
+    #  writes the data member TextureHelper *
+    #      SelectionPointer::m_textureHelper
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer15m_textureHelper',
+        self._addressOf(value),
+    )
+
+  @m_cachedTheme.SET
+  def _setM_cachedTheme(self, value: Q3DTheme) -> None:
+    """
+    Writes Qt's data member 'Q3DTheme * SelectionPointer::m_cachedTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DTheme
+    if not isinstance(value, (Q3DTheme, NoneType)):
+      raise TypeException('m_cachedTheme', value, Q3DTheme, NoneType)
+    #  writes the data member Q3DTheme * SelectionPointer::m_cachedTheme
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer13m_cachedTheme',
+        self._addressOf(value),
+    )
+
+  @m_labelBackground.SET
+  def _setM_labelBackground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool SelectionPointer::m_labelBackground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelBackground', value, bool)
+    #  writes the data member bool SelectionPointer::m_labelBackground
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer17m_labelBackground', value,
+    )
+
+  @m_drawer.SET
+  def _setM_drawer(self, value: Drawer) -> None:
+    """
+    Writes Qt's data member 'Drawer * SelectionPointer::m_drawer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import Drawer
+    if not isinstance(value, (Drawer, NoneType)):
+      raise TypeException('m_drawer', value, Drawer, NoneType)
+    #  writes the data member Drawer * SelectionPointer::m_drawer
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer8m_drawer', self._addressOf(value),
+    )
+
+  @m_mainViewPort.SET
+  def _setM_mainViewPort(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect SelectionPointer::m_mainViewPort'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_mainViewPort', value, QRect)
+    #  writes the data member QRect SelectionPointer::m_mainViewPort
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer14m_mainViewPort',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D SelectionPointer::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D SelectionPointer::m_position
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer10m_position', self._valueOf(value),
+    )
+
+  @m_cachedScene.SET
+  def _setM_cachedScene(self, value: Q3DScene) -> None:
+    """
+    Writes Qt's data member 'Q3DScene * SelectionPointer::m_cachedScene'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Q3DScene
+    if not isinstance(value, (Q3DScene, NoneType)):
+      raise TypeException('m_cachedScene', value, Q3DScene, NoneType)
+    #  writes the data member Q3DScene * SelectionPointer::m_cachedScene
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer13m_cachedScene',
+        self._addressOf(value),
+    )
+
+  @m_label.SET
+  def _setM_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString SelectionPointer::m_label'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_label', value, str)
+    #  writes the data member QString SelectionPointer::m_label
+    self.uglySide.call('ritual_set_16SelectionPointer7m_label', value)
+
+  @m_cachedIsSlicingActivated.SET
+  def _setM_cachedIsSlicingActivated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SelectionPointer::m_cachedIsSlicingActivated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cachedIsSlicingActivated', value, bool)
+    #  writes the data member bool
+    #      SelectionPointer::m_cachedIsSlicingActivated
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer26m_cachedIsSlicingActivated', value,
+    )
+
+  @m_autoScaleAdjustment.SET
+  def _setM_autoScaleAdjustment(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat
+    SelectionPointer::m_autoScaleAdjustment'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_autoScaleAdjustment', value, int, float)
+    #  writes the data member GLfloat SelectionPointer::m_autoScaleAdjustment
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer21m_autoScaleAdjustment', value,
+    )
+
+  @m_highlightColor.SET
+  def _setM_highlightColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D SelectionPointer::m_highlightColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_highlightColor', value, QVector4D)
+    #  writes the data member QVector4D SelectionPointer::m_highlightColor
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer16m_highlightColor',
+        self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion SelectionPointer::m_rotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_rotation', value, QQuaternion)
+    #  writes the data member QQuaternion SelectionPointer::m_rotation
+    self.uglySide.call(
+        'ritual_set_16SelectionPointer10m_rotation', self._valueOf(value),
+    )
 
   @overload(QVector3D)
   def setPosition(self, position: QVector3D) -> None:

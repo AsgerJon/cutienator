@@ -12,22 +12,24 @@ QBlitterPaintEngine binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QPaintEngine, QRasterPaintEngine
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QPoint, QPointF, QRect, QRectF
-  from . import QBlittablePlatformPixmap, QBrush, QColor, QImage
-  from . import QPaintDevice, QPainterPath, QPainterState, QPen, QPixmap
-  from . import QSpanData, QStaticTextItem, QTextItem, QVectorPath
+  from . import QBlittablePlatformPixmap, QBrush, QColor, QFixedPoint
+  from . import QFontEngine, QImage, QPaintDevice, QPainterPath
+  from . import QPainterState, QPen, QPixmap, QSpanData, QStaticTextItem
+  from . import QTextItem, QVectorPath
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,6 +37,8 @@ else:
   QBlittablePlatformPixmap = WAIT['QBlittablePlatformPixmap']
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
+  QFixedPoint = WAIT['QFixedPoint']
+  QFontEngine = WAIT['QFontEngine']
   QImage = WAIT['QImage']
   QPaintDevice = WAIT['QPaintDevice']
   QPainterPath = WAIT['QPainterPath']
@@ -67,13 +71,13 @@ class QBlitterPaintEngine(QRasterPaintEngine):
   -----------
 
   Every function of Qt's QBlitterPaintEngine that has a ritual and that
-  Python can call so far, 25 names in all: 'type', 'begin', 'end', 'fill',
+  Python can call so far, 26 names in all: 'type', 'begin', 'end', 'fill',
   'fillRect', 'drawRects', 'drawPixmap', 'setState', 'clipEnabledChanged',
   'penChanged', 'brushChanged', 'opacityChanged', 'compositionModeChanged',
   'renderHintsChanged', 'transformChanged', 'drawPolygon', 'fillPath',
   'fillPolygon', 'drawEllipse', 'drawImage', 'drawTiledPixmap',
-  'drawTextItem', 'drawPoints', 'stroke', 'drawStaticTextItem'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'drawTextItem', 'drawPoints', 'stroke', 'drawStaticTextItem',
+  'drawCachedGlyphs'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,9 +86,6 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     'QBlitterPaintEnginePrivate', which has no cute class yet.
   - Qt's 'const QBlitterPaintEnginePrivate *QBlitterPaintEngine::d_func()
     const': gives 'QBlitterPaintEnginePrivate', which has no cute class yet.
-  - Qt's 'bool QBlitterPaintEngine::drawCachedGlyphs(int numGlyphs, const
-    glyph_t *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)':
-    names 'glyph_t', which has no cute class yet.
 
   What to expect
   --------------
@@ -348,6 +349,50 @@ class QBlitterPaintEngine(QRasterPaintEngine):
           'ritual_own_ZN19QBlitterPaintEngine8fillRectERK6QRectFRK6QColor')
     self.uglySide.call(ritual, self._valueOf(rect), self._valueOf(color))
 
+  @overload(QList[QRect])
+  def drawRects(self, rects: QList[QRect]) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::drawRects(const QList<QRect>
+    &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblitterpaintengine.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRect]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBlitterPaintEngine::drawRects(const QList<QRect> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine9drawRectsEPK5QRecti',
+        self._valueOf(rects),
+    )
+
+  @overload(QList[QRectF])
+  def drawRects(self, rects: QList[QRectF]) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::drawRects(const QList<QRectF>
+    &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblitterpaintengine.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRectF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBlitterPaintEngine::drawRects(const QList<QRectF> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine9drawRectsEPK6QRectFi',
+        self._valueOf(rects),
+    )
+
   @overload(QRect, int)
   @overload(NoneType, int)
   def drawRects(self, rects: Optional[QRect], rectCount: int) -> None:
@@ -368,10 +413,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
       Passed on as it is.
     """
     #  void QBlitterPaintEngine::drawRects(const QRect *rects, int rectCount)
-    ritual = 'ritual_ZN19QBlitterPaintEngine9drawRectsEPK5QRecti'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN19QBlitterPaintEngine9drawRectsEPK5QRecti'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN19QBlitterPaintEngine9drawRectsEPK5QRecti',
+        self._addressOf(rects), rectCount,
+    )
 
   @overload(QRectF, int)
   def drawRects(self, rects: Optional[QRectF], rectCount: int) -> None:
@@ -393,10 +438,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::drawRects(const QRectF *rects, int
     #      rectCount)
-    ritual = 'ritual_ZN19QBlitterPaintEngine9drawRectsEPK6QRectFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN19QBlitterPaintEngine9drawRectsEPK6QRectFi'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN19QBlitterPaintEngine9drawRectsEPK6QRectFi',
+        self._addressOf(rects), rectCount,
+    )
 
   @overload(QPointF, QPixmap)
   def drawPixmap(self, p: QPointF, pm: QPixmap) -> None:
@@ -557,6 +602,70 @@ class QBlitterPaintEngine(QRasterPaintEngine):
       ritual = 'ritual_own_ZN19QBlitterPaintEngine16transformChangedEv'
     self.uglySide.call(ritual)
 
+  @overload(QList[QPointF], QPaintEngine.PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPointF],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::drawPolygon(const QList<QPointF>
+    &points, PolygonDrawMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblitterpaintengine.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QBlitterPaintEngine::drawPolygon(const QList<QPointF> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine11drawPolygonEPK7QPointFiN12Q'
+        'PaintEngine15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
+
+  @overload(QList[QPoint], QPaintEngine.PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPoint],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::drawPolygon(const QList<QPoint>
+    &points, PolygonDrawMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblitterpaintengine.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QBlitterPaintEngine::drawPolygon(const QList<QPoint> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine11drawPolygonEPK6QPointiN12QP'
+        'aintEngine15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
+
   @overload(QPointF, int, QPaintEngine.PolygonDrawMode)
   @overload(NoneType, int, QPaintEngine.PolygonDrawMode)
   def drawPolygon(
@@ -587,15 +696,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::drawPolygon(const QPointF *points, int
     #      pointCount, PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN19QBlitterPaintEngine11drawPolygonEPK7QPointFiN12QPaintEn'
-        'gine15PolygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN19QBlitterPaintEngine11drawPolygonEPK7QPointFiN12QP'
-          'aintEngine15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        'ritual_own_ZN19QBlitterPaintEngine11drawPolygonEPK7QPointFiN12QPai'
+        'ntEngine15PolygonDrawModeE',
+        self._addressOf(points, 'QPointF'), pointCount, mode.value,
     )
 
   @overload(QPoint, int, QPaintEngine.PolygonDrawMode)
@@ -627,15 +731,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::drawPolygon(const QPoint *points, int
     #      pointCount, PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN19QBlitterPaintEngine11drawPolygonEPK6QPointiN12QPaintEng'
-        'ine15PolygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN19QBlitterPaintEngine11drawPolygonEPK6QPointiN12QPa'
-          'intEngine15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points), pointCount, mode.value,
+        'ritual_own_ZN19QBlitterPaintEngine11drawPolygonEPK6QPointiN12QPain'
+        'tEngine15PolygonDrawModeE',
+        self._addressOf(points), pointCount, mode.value,
     )
 
   @overload(QPainterPath, QSpanData)
@@ -675,6 +774,38 @@ class QBlitterPaintEngine(QRasterPaintEngine):
         ritual, self._valueOf(path), self._addressOf(fillData),
     )
 
+  @overload(QList[QPointF], QPaintEngine.PolygonDrawMode)
+  def fillPolygon(
+      self,
+      points: QList[QPointF],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::fillPolygon(const QList<QPointF>
+    &points, PolygonDrawMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblitterpaintengine.html#fillPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QBlitterPaintEngine::fillPolygon(const QList<QPointF> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine11fillPolygonEPK7QPointFiN12Q'
+        'PaintEngine15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
+
   @overload(QPointF, int, QPaintEngine.PolygonDrawMode)
   @overload(NoneType, int, QPaintEngine.PolygonDrawMode)
   def fillPolygon(
@@ -705,15 +836,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::fillPolygon(const QPointF *points, int
     #      pointCount, PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN19QBlitterPaintEngine11fillPolygonEPK7QPointFiN12QPaintEn'
-        'gine15PolygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN19QBlitterPaintEngine11fillPolygonEPK7QPointFiN12QP'
-          'aintEngine15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        'ritual_own_ZN19QBlitterPaintEngine11fillPolygonEPK7QPointFiN12QPai'
+        'ntEngine15PolygonDrawModeE',
+        self._addressOf(points, 'QPointF'), pointCount, mode.value,
     )
 
   @overload(QRectF)
@@ -885,6 +1011,52 @@ class QBlitterPaintEngine(QRasterPaintEngine):
         ritual, self._valueOf(p, 'QPointF'), self._valueOf(textItem),
     )
 
+  @overload(QList[QPointF])
+  def drawPoints(self, points: QList[QPointF]) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::drawPoints(const QList<QPointF>
+    &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblitterpaintengine.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBlitterPaintEngine::drawPoints(const QList<QPointF> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK7QPointFi',
+        self._valueOf(points),
+    )
+
+  @overload(QList[QPoint])
+  def drawPoints(self, points: QList[QPoint]) -> None:
+    """
+    Calls Qt's 'void QBlitterPaintEngine::drawPoints(const QList<QPoint>
+    &points)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblitterpaintengine.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QBlitterPaintEngine::drawPoints(const QList<QPoint> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi',
+        self._valueOf(points),
+    )
+
   @overload(QPointF, int)
   @overload(NoneType, int)
   def drawPoints(self, points: Optional[QPointF], pointCount: int) -> None:
@@ -907,11 +1079,9 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::drawPoints(const QPointF *points, int
     #      pointCount)
-    ritual = 'ritual_ZN19QBlitterPaintEngine10drawPointsEPK7QPointFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN19QBlitterPaintEngine10drawPointsEPK7QPointFi'
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_own_ZN19QBlitterPaintEngine10drawPointsEPK7QPointFi',
+        self._addressOf(points, 'QPointF'), pointCount,
     )
 
   @overload(QPoint, int)
@@ -935,10 +1105,10 @@ class QBlitterPaintEngine(QRasterPaintEngine):
     """
     #  void QBlitterPaintEngine::drawPoints(const QPoint *points, int
     #      pointCount)
-    ritual = 'ritual_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi'
-    self.uglySide.call(ritual, self._addressOf(points), pointCount)
+    self.uglySide.call(
+        'ritual_own_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi',
+        self._addressOf(points), pointCount,
+    )
 
   @overload(QVectorPath, QPen)
   def stroke(self, path: QVectorPath, pen: QPen) -> None:
@@ -991,3 +1161,57 @@ class QBlitterPaintEngine(QRasterPaintEngine):
           'ritual_own_ZN19QBlitterPaintEngine18drawStaticTextItemEP15QStati'
           'cTextItem')
     self.uglySide.call(ritual, self._addressOf(sti))
+
+  @overload(int, list, QFixedPoint, QFontEngine)
+  @overload(int, list, QFixedPoint, NoneType)
+  @overload(int, list, NoneType, QFontEngine)
+  @overload(int, list, NoneType, NoneType)
+  def drawCachedGlyphs(
+      self,
+      numGlyphs: int,
+      glyphs: list,
+      positions: Optional[QFixedPoint],
+      fontEngine: Optional[QFontEngine],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QBlitterPaintEngine::drawCachedGlyphs(int numGlyphs,
+    const glyph_t *glyphs, const QFixedPoint *positions, QFontEngine
+    *fontEngine)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qblitterpaintengine.html#drawCachedGlyphs
+
+    Parameters
+    ----------
+
+    numGlyphs : int
+      Passed on as it is.
+
+    glyphs : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    positions : Optional[QFixedPoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fontEngine : Optional[QFontEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QBlitterPaintEngine::drawCachedGlyphs(int numGlyphs, const
+    #      glyph_t *glyphs, const QFixedPoint *positions, QFontEngine
+    #      *fontEngine)
+    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    ritual = (
+        'ritual_ZN19QBlitterPaintEngine16drawCachedGlyphsEiPKjPK11QFixedPoi'
+        'ntP11QFontEngine')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QBlitterPaintEngine16drawCachedGlyphsEiPKjPK11QFi'
+          'xedPointP11QFontEngine')
+    return self.uglySide.call(
+        ritual,
+        numGlyphs, ctypes.addressof(glyphs), self._addressOf(positions),
+        self._addressOf(fontEngine),
+    )

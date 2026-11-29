@@ -336,3 +336,187 @@ void ritual_own_ZN17QTcpServerPrivate27proxyAuthenticationRequiredERK13QNetworkP
   self->QTcpServerPrivate::proxyAuthenticationRequired(*a0, a1);
 }
 #endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qtcpsocket.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QTcpSocket *>
+//      QTcpServerPrivate::pendingConnections
+extern "C" Q_DECL_EXPORT
+QList<QTcpSocket *> *ritual_get_17QTcpServerPrivate18pendingConnections(
+    QTcpServerPrivate *self) {
+  return &self->pendingConnections;
+}
+
+//  writes the data member QList<QTcpSocket *>
+//      QTcpServerPrivate::pendingConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate18pendingConnections(
+    QTcpServerPrivate *self,
+    const QList<QTcpSocket *> *value) {
+  self->pendingConnections = *value;
+}
+
+//  reads the data member quint16 QTcpServerPrivate::port
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QTcpServerPrivate4port(QTcpServerPrivate *self) {
+  return self->port;
+}
+
+//  writes the data member quint16 QTcpServerPrivate::port
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate4port(
+    QTcpServerPrivate *self,
+    quint16 value) {
+  self->port = value;
+}
+
+//  reads the data member QHostAddress QTcpServerPrivate::address
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_17QTcpServerPrivate7address(
+    QTcpServerPrivate *self) {
+  return &self->address;
+}
+
+//  writes the data member QHostAddress QTcpServerPrivate::address
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate7address(
+    QTcpServerPrivate *self,
+    const QHostAddress *value) {
+  self->address = *value;
+}
+
+//  reads the data member QAbstractSocket::SocketType
+//      QTcpServerPrivate::socketType
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketType ritual_get_17QTcpServerPrivate10socketType(
+    QTcpServerPrivate *self) {
+  return self->socketType;
+}
+
+//  writes the data member QAbstractSocket::SocketType
+//      QTcpServerPrivate::socketType
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate10socketType(
+    QTcpServerPrivate *self,
+    QAbstractSocket::SocketType value) {
+  self->socketType = value;
+}
+
+//  reads the data member QAbstractSocket::SocketState
+//      QTcpServerPrivate::state
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketState ritual_get_17QTcpServerPrivate5state(
+    QTcpServerPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QAbstractSocket::SocketState
+//      QTcpServerPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate5state(
+    QTcpServerPrivate *self,
+    QAbstractSocket::SocketState value) {
+  self->state = value;
+}
+
+//  reads the data member QAbstractSocketEngine *
+//      QTcpServerPrivate::socketEngine
+extern "C" Q_DECL_EXPORT
+QAbstractSocketEngine *ritual_get_17QTcpServerPrivate12socketEngine(
+    QTcpServerPrivate *self) {
+  return self->socketEngine;
+}
+
+//  writes the data member QAbstractSocketEngine *
+//      QTcpServerPrivate::socketEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate12socketEngine(
+    QTcpServerPrivate *self,
+    QAbstractSocketEngine *value) {
+  self->socketEngine = value;
+}
+
+//  reads the data member QAbstractSocket::SocketError
+//      QTcpServerPrivate::serverSocketError
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketError ritual_get_17QTcpServerPrivate17serverSocketError(
+    QTcpServerPrivate *self) {
+  return self->serverSocketError;
+}
+
+//  writes the data member QAbstractSocket::SocketError
+//      QTcpServerPrivate::serverSocketError
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate17serverSocketError(
+    QTcpServerPrivate *self,
+    QAbstractSocket::SocketError value) {
+  self->serverSocketError = value;
+}
+
+//  reads the data member QString QTcpServerPrivate::serverSocketErrorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QTcpServerPrivate23serverSocketErrorString(
+    QTcpServerPrivate *self) {
+  return new QString(self->serverSocketErrorString);
+}
+
+//  writes the data member QString QTcpServerPrivate::serverSocketErrorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate23serverSocketErrorString(
+    QTcpServerPrivate *self,
+    const QString *value) {
+  self->serverSocketErrorString = *value;
+}
+
+//  reads the data member int QTcpServerPrivate::listenBacklog
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTcpServerPrivate13listenBacklog(QTcpServerPrivate *self) {
+  return self->listenBacklog;
+}
+
+//  writes the data member int QTcpServerPrivate::listenBacklog
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate13listenBacklog(
+    QTcpServerPrivate *self,
+    int value) {
+  self->listenBacklog = value;
+}
+
+//  reads the data member int QTcpServerPrivate::maxConnections
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTcpServerPrivate14maxConnections(QTcpServerPrivate *self) {
+  return self->maxConnections;
+}
+
+//  writes the data member int QTcpServerPrivate::maxConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate14maxConnections(
+    QTcpServerPrivate *self,
+    int value) {
+  self->maxConnections = value;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QTcpServerPrivate::proxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_17QTcpServerPrivate5proxy(
+    QTcpServerPrivate *self) {
+  return &self->proxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QTcpServerPrivate::proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTcpServerPrivate5proxy(
+    QTcpServerPrivate *self,
+    const QNetworkProxy *value) {
+  self->proxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)

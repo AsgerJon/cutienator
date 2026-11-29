@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,8 +46,10 @@ class QQuick3DBakedLightmap(QObject):
   Every function of Qt's QQuick3DBakedLightmap that has a ritual and that
   Python can call so far, 12 names in all: 'metaObject', 'tr', 'isEnabled',
   'key', 'loadPrefix', 'setEnabled', 'setKey', 'setLoadPrefix', 'changed',
-  'enabledChanged', 'keyChanged', 'loadPrefixChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'enabledChanged', 'keyChanged', 'loadPrefixChanged'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DBakedLightmap that Python can read are attributes, 3 in all:
+  'm_enabled', 'm_key', 'm_loadPrefix'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +62,7 @@ class QQuick3DBakedLightmap(QObject):
   What has no ritual
   ------------------
 
-  2 of the 16 functions Qt declares: 2 not a gap.
+  2 of the 17 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -136,12 +140,46 @@ class QQuick3DBakedLightmap(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DBakedLightmap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_key = Field()
+  m_loadPrefix = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DBakedLightmap::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DBakedLightmap::m_enabled
+    return self.uglySide.call('ritual_get_21QQuick3DBakedLightmap9m_enabled')
+
+  @m_key.GET
+  def _getM_key(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DBakedLightmap::m_key'.
+    """
+    #  reads the data member QString QQuick3DBakedLightmap::m_key
+    return self.uglySide.call('ritual_get_21QQuick3DBakedLightmap5m_key')
+
+  @m_loadPrefix.GET
+  def _getM_loadPrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DBakedLightmap::m_loadPrefix'.
+    """
+    #  reads the data member QString QQuick3DBakedLightmap::m_loadPrefix
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DBakedLightmap12m_loadPrefix',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -214,6 +252,41 @@ class QQuick3DBakedLightmap(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DBakedLightmap::m_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DBakedLightmap::m_enabled
+    self.uglySide.call('ritual_set_21QQuick3DBakedLightmap9m_enabled', value)
+
+  @m_key.SET
+  def _setM_key(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DBakedLightmap::m_key'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_key', value, str)
+    #  writes the data member QString QQuick3DBakedLightmap::m_key
+    self.uglySide.call('ritual_set_21QQuick3DBakedLightmap5m_key', value)
+
+  @m_loadPrefix.SET
+  def _setM_loadPrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DBakedLightmap::m_loadPrefix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_loadPrefix', value, str)
+    #  writes the data member QString QQuick3DBakedLightmap::m_loadPrefix
+    self.uglySide.call(
+        'ritual_set_21QQuick3DBakedLightmap12m_loadPrefix', value,
+    )
+
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:
     """
@@ -283,6 +356,21 @@ class QQuick3DBakedLightmap(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DBakedLightmap::QQuick3DBakedLightmap()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dbakedlightmap.html#QQuick3DBakedLightmap
+    """
+    #  QQuick3DBakedLightmap::QQuick3DBakedLightmap()
+    self._noteCreation(QQuick3DBakedLightmap, lambda: Rituals.call(
+        'ritual_ZN21QQuick3DBakedLightmapC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

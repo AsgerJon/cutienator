@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class GLXYSeriesDataManager(QObject):
   'cleanup', 'handleSeriesPenChange', 'handleSeriesOpenGLChange',
   'handleSeriesVisibilityChange', 'handleScatterColorChange',
   'handleScatterMarkerSizeChange', 'seriesRemoved'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  GLXYSeriesDataManager that Python can read are attributes, 1 in all:
+  'm_mapDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,12 +168,28 @@ class GLXYSeriesDataManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's GLXYSeriesDataManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_mapDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mapDirty.GET
+  def _getM_mapDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool GLXYSeriesDataManager::m_mapDirty'.
+    """
+    #  reads the data member bool GLXYSeriesDataManager::m_mapDirty
+    return self.uglySide.call(
+        'ritual_get_21GLXYSeriesDataManager10m_mapDirty',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -206,6 +226,19 @@ class GLXYSeriesDataManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mapDirty.SET
+  def _setM_mapDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool GLXYSeriesDataManager::m_mapDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mapDirty', value, bool)
+    #  writes the data member bool GLXYSeriesDataManager::m_mapDirty
+    self.uglySide.call(
+        'ritual_set_21GLXYSeriesDataManager10m_mapDirty', value,
+    )
 
   @overload(QXYSeries, AbstractDomain)
   @overload(QXYSeries, NoneType)

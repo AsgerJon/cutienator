@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,9 @@ class QRenderTarget(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderTarget that has a ritual and that
-  Python can call so far, 5 names in all: 'metaObject', 'tr', 'addOutput',
-  'removeOutput', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 6 names in all: 'metaObject', 'tr', 'addOutput',
+  'removeOutput', 'outputs', 'd_func'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +53,6 @@ class QRenderTarget(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderTarget::~QRenderTarget()': the destructor:
     Python never removes a C++ Qt3DRender::QRenderTarget.
-  - Qt's 'QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QRenderTargetPrivate *Qt3DRender::QRenderTarget::d_func()
     const': takes in Python what 'QRenderTargetPrivate
     *Qt3DRender::QRenderTarget::d_func()' takes.
@@ -77,9 +76,6 @@ class QRenderTarget(Qt3DCore.QComponent):
   - Qt tells when it has removed the C++ Qt3DRender::QRenderTarget. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QRenderTarget that has no cute function
-    yet, 'outputs', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +172,27 @@ class QRenderTarget(Qt3DCore.QComponent):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def outputs(self) -> QList[Qt3DRender.QRenderTargetOutput]:
+    """
+    Calls Qt's 'QList<QRenderTargetOutput *>
+    Qt3DRender::QRenderTarget::outputs() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrendertarget.html#outputs
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRenderTargetOutput]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender13QRenderTarget7outputsEv',
+    )
+    return QList[Qt3DRender.QRenderTargetOutput]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,14 +364,3 @@ class QRenderTarget(Qt3DCore.QComponent):
         'ritual_ZN10Qt3DRender13QRenderTarget6d_funcEv',
     )
     return Qt3DRender.QRenderTargetPrivate._cuteAt(address)
-
-  @staticmethod
-  def outputs(*__, **_) -> Never:
-    """
-    Qt's 'QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderTarget.outputs' has no cute function yet. Qt's "
-        "'QList<QRenderTargetOutput *> Qt3DRender::QRenderTarget::outputs() "
-        "const': gives a type Python has no way to take yet.")

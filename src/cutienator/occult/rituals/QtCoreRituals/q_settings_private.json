@@ -57,6 +57,34 @@
     "ritual_take_QSettingsPrivate": ["bool", "address", "chars", "address"],
     "ritual_drop_QSettingsPrivate__std_optional_QVariant": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_16QSettingsPrivate6format": ["int", "address"],
+    "ritual_set_16QSettingsPrivate6format": ["nothing", "address", "int"],
+    "ritual_get_16QSettingsPrivate5scope": ["int", "address"],
+    "ritual_set_16QSettingsPrivate5scope": ["nothing", "address", "int"],
+    "ritual_get_16QSettingsPrivate16organizationName": ["text", "address"],
+    "ritual_set_16QSettingsPrivate16organizationName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QSettingsPrivate15applicationName": ["text", "address"],
+    "ritual_set_16QSettingsPrivate15applicationName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QSettingsPrivate11groupPrefix": ["text", "address"],
+    "ritual_set_16QSettingsPrivate11groupPrefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QSettingsPrivate9fallbacks": ["bool", "address"],
+    "ritual_set_16QSettingsPrivate9fallbacks": ["nothing", "address", "bool"],
+    "ritual_get_16QSettingsPrivate14pendingChanges": ["bool", "address"],
+    "ritual_set_16QSettingsPrivate14pendingChanges": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSettingsPrivate14atomicSyncOnly": ["bool", "address"],
+    "ritual_set_16QSettingsPrivate14atomicSyncOnly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSettingsPrivate6status": ["int", "address"],
+    "ritual_set_16QSettingsPrivate6status": ["nothing", "address", "int"]
   }
 }

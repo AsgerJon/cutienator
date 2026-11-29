@@ -865,6 +865,17 @@ class QPlace(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlace:
+    """
+    Gives a new QPlace made by Qt's copy constructor: a C++ QPlace of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPlace(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlace:
+    """As '__copy__': C++ copies a QPlace whole."""
+    return QPlace(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlace) -> bool:
     """

@@ -58,6 +58,38 @@
     ],
     "ritual_own_ZN10QBasicDrag9startDragEv": ["nothing", "address"],
     "ritual_own_ZN10QBasicDrag6cancelEv": ["nothing", "address"],
-    "ritual_own_ZN10QBasicDrag7endDragEv": ["nothing", "address"]
+    "ritual_own_ZN10QBasicDrag7endDragEv": ["nothing", "address"],
+    "ritual_get_10QBasicDrag14m_sourceWindow": ["address", "address"],
+    "ritual_set_10QBasicDrag14m_sourceWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QBasicDrag25m_dndHasSetOverrideCursor": ["bool", "address"],
+    "ritual_set_10QBasicDrag25m_dndHasSetOverrideCursor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10QBasicDrag11m_eventLoop": ["address", "address"],
+    "ritual_set_10QBasicDrag11m_eventLoop": ["nothing", "address", "address"],
+    "ritual_get_10QBasicDrag22m_executed_drop_action": ["int", "address"],
+    "ritual_set_10QBasicDrag22m_executed_drop_action": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QBasicDrag10m_can_drop": ["bool", "address"],
+    "ritual_set_10QBasicDrag10m_can_drop": ["nothing", "address", "bool"],
+    "ritual_get_10QBasicDrag18m_dragEndRequested": ["bool", "address"],
+    "ritual_set_10QBasicDrag18m_dragEndRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10QBasicDrag18m_drag_icon_window": ["address", "address"],
+    "ritual_set_10QBasicDrag18m_drag_icon_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QBasicDrag16m_useCompositing": ["bool", "address"],
+    "ritual_set_10QBasicDrag16m_useCompositing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10QBasicDrag8m_screen": ["address", "address"],
+    "ritual_set_10QBasicDrag8m_screen": ["nothing", "address", "address"],
+    "ritual_get_10QBasicDrag9m_lastPos": ["address", "address"],
+    "ritual_set_10QBasicDrag9m_lastPos": ["nothing", "address", "address"]
   }
 }

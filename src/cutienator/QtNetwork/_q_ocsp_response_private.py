@@ -14,6 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 
@@ -32,8 +38,10 @@ class QOcspResponsePrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QOcspResponsePrivate yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QOcspResponsePrivate yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QOcspResponsePrivate
+  that Python can read are attributes, 2 in all: 'signerCert', 'subjectCert';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,6 +49,12 @@ class QOcspResponsePrivate(QSharedData):
   - Qt's 'QOcspResponsePrivate::~QOcspResponsePrivate()': the destructor:
     Python removes its C++ QOcspResponsePrivate by it, and has no other use
     for it.
+  - Qt's 'reads the data member QOcspCertificateStatus
+    QOcspResponsePrivate::certificateStatus': gives the enum
+    'QOcspCertificateStatus', whose class cannot be named here.
+  - Qt's 'reads the data member QOcspRevocationReason
+    QOcspResponsePrivate::revocationReason': gives the enum
+    'QOcspRevocationReason', whose class cannot be named here.
 
   What to expect
   --------------
@@ -78,6 +92,13 @@ class QOcspResponsePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOcspResponsePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  signerCert = Field()
+  subjectCert = Field()
 
   #  Virtual Variables
 
@@ -85,9 +106,74 @@ class QOcspResponsePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @signerCert.GET
+  def _getSignerCert(self) -> QSslCertificate:
+    """
+    Reads Qt's data member 'QSslCertificate QOcspResponsePrivate::signerCert'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOcspResponsePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSslCertificate QOcspResponsePrivate::signerCert
+    address = self.uglySide.call(
+        'ritual_get_20QOcspResponsePrivate10signerCert',
+    )
+    from . import QSslCertificate
+    return QSslCertificate._cuteInside(address, self)
+
+  @subjectCert.GET
+  def _getSubjectCert(self) -> QSslCertificate:
+    """
+    Reads Qt's data member 'QSslCertificate
+    QOcspResponsePrivate::subjectCert' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QOcspResponsePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslCertificate
+    #      QOcspResponsePrivate::subjectCert
+    address = self.uglySide.call(
+        'ritual_get_20QOcspResponsePrivate11subjectCert',
+    )
+    from . import QSslCertificate
+    return QSslCertificate._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @signerCert.SET
+  def _setSignerCert(self, value: QSslCertificate) -> None:
+    """
+    Writes Qt's data member 'QSslCertificate
+    QOcspResponsePrivate::signerCert'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSslCertificate
+    if not isinstance(value, QSslCertificate):
+      raise TypeException('signerCert', value, QSslCertificate)
+    #  writes the data member QSslCertificate
+    #      QOcspResponsePrivate::signerCert
+    self.uglySide.call(
+        'ritual_set_20QOcspResponsePrivate10signerCert',
+        self._valueOf(value),
+    )
+
+  @subjectCert.SET
+  def _setSubjectCert(self, value: QSslCertificate) -> None:
+    """
+    Writes Qt's data member 'QSslCertificate
+    QOcspResponsePrivate::subjectCert'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSslCertificate
+    if not isinstance(value, QSslCertificate):
+      raise TypeException('subjectCert', value, QSslCertificate)
+    #  writes the data member QSslCertificate
+    #      QOcspResponsePrivate::subjectCert
+    self.uglySide.call(
+        'ritual_set_20QOcspResponsePrivate11subjectCert',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +183,59 @@ class QOcspResponsePrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOcspResponsePrivate:
+    """
+    Gives a new QOcspResponsePrivate made by Qt's copy constructor: a C++
+    QOcspResponsePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOcspResponsePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QOcspResponsePrivate:
+    """As '__copy__': C++ copies a QOcspResponsePrivate whole."""
+    return QOcspResponsePrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOcspResponsePrivate::QOcspResponsePrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qocspresponseprivate.html#QOcspResponsePrivate
+    """
+    #  QOcspResponsePrivate::QOcspResponsePrivate()
+    self._noteCreation(QOcspResponsePrivate, lambda: Rituals.call(
+        'ritual_ZN20QOcspResponsePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOcspResponsePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOcspResponsePrivate::QOcspResponsePrivate(const QOcspResponsePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qocspresponseprivate.html#QOcspResponsePrivate
+
+    Parameters
+    ----------
+
+    other : QOcspResponsePrivate
+      Passed on as a value: Qt reads the C++ QOcspResponsePrivate, which
+      stays Python's own.
+    """
+    #  QOcspResponsePrivate::QOcspResponsePrivate(const QOcspResponsePrivate
+    #      &other)
+    self._noteCreation(QOcspResponsePrivate, lambda: Rituals.call(
+        'ritual_ZN20QOcspResponsePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -35,6 +35,24 @@
     ],
     "ritual_take_QQuick3DShaderUtilsTextureInput": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QQuick3DShaderUtilsTextureInput9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuick3DShaderUtilsTextureInput9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuick3DShaderUtilsTextureInput7enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQuick3DShaderUtilsTextureInput7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQuick3DShaderUtilsTextureInput4name": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuick3DShaderUtilsTextureInput4name": [
+      "nothing", "address", "address"
     ]
   }
 }

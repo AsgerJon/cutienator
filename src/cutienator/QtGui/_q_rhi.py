@@ -11,7 +11,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,21 +58,22 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRhi that has a ritual and that Python can call so
-  far, 45 names in all: 'create', 'probe', 'enumerateAdapters', 'backend',
+  far, 46 names in all: 'create', 'probe', 'enumerateAdapters', 'backend',
   'backendName', 'driverInfo', 'thread', 'newGraphicsPipeline',
   'newComputePipeline', 'newShaderResourceBindings', 'newBuffer',
   'newRenderBuffer', 'newTexture', 'newTextureArray', 'newSampler',
   'newShadingRateMap', 'newTextureRenderTarget', 'newSwapChain', 'endFrame',
   'isRecordingFrame', 'currentFrameSlot', 'endOffscreenFrame', 'finish',
-  'nextResourceUpdateBatch', 'ubufAlignment', 'ubufAligned',
-  'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer', 'isYUpInNDC',
-  'isClipDepthZeroToOne', 'clipSpaceCorrMatrix', 'isTextureFormatSupported',
-  'isFeatureSupported', 'resourceLimit', 'nativeHandles',
-  'makeThreadLocalNativeContextCurrent', 'setQueueSubmitParams',
-  'releaseCachedResources', 'isDeviceLost', 'pipelineCacheData',
-  'setPipelineCacheData', 'statistics', 'updateSwapChainProxyData',
-  'supportedShadingRates'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'nextResourceUpdateBatch', 'supportedSampleCounts', 'ubufAlignment',
+  'ubufAligned', 'mipLevelsForSize', 'sizeForMipLevel', 'isYUpInFramebuffer',
+  'isYUpInNDC', 'isClipDepthZeroToOne', 'clipSpaceCorrMatrix',
+  'isTextureFormatSupported', 'isFeatureSupported', 'resourceLimit',
+  'nativeHandles', 'makeThreadLocalNativeContextCurrent',
+  'setQueueSubmitParams', 'releaseCachedResources', 'isDeviceLost',
+  'pipelineCacheData', 'setPipelineCacheData', 'statistics',
+  'updateSwapChainProxyData', 'supportedShadingRates'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's QRhi that Python
+  can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,8 +90,6 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     class cannot be named here.
   - Qt's 'FrameOpResult QRhi::beginOffscreenFrame(QRhiCommandBuffer **cb,
     BeginFrameFlags flags)': takes a type Python has no way to hand over yet.
-  - Qt's 'QList<int> QRhi::supportedSampleCounts() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -107,8 +108,8 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QRhi.
   - Each name of Qt's QRhi that has no cute function yet,
     'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
-    'removeCleanupCallback', 'supportedSampleCounts', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'removeCleanupCallback', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRhi, each a class in here as in C++, and the
@@ -542,12 +543,28 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhi, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QRhiImplementation]:
+    """
+    Reads Qt's data member 'QRhiImplementation * QRhi::d'.
+    """
+    #  reads the data member QRhiImplementation * QRhi::d
+    address = self.uglySide.call('ritual_get_4QRhi1d')
+    from . import QRhiImplementation
+    return QRhiImplementation._cuteAt(address)
 
   def backend(self) -> Implementation:
     """
@@ -663,6 +680,22 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
     #  int QRhi::currentFrameSlot() const
     return self.uglySide.call('ritual_ZNK4QRhi16currentFrameSlotEv')
+
+  def supportedSampleCounts(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QRhi::supportedSampleCounts() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhi.html#supportedSampleCounts
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QRhi::supportedSampleCounts() const
+    address = self.uglySide.call('ritual_ZNK4QRhi21supportedSampleCountsEv')
+    return QList[int]._cuteOwning(address)
 
   def ubufAlignment(self) -> int:
     """
@@ -856,6 +889,18 @@ class QRhi(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QRhiImplementation) -> None:
+    """
+    Writes Qt's data member 'QRhiImplementation * QRhi::d'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QRhiImplementation
+    if not isinstance(value, (QRhiImplementation, NoneType)):
+      raise TypeException('d', value, QRhiImplementation, NoneType)
+    #  writes the data member QRhiImplementation * QRhi::d
+    self.uglySide.call('ritual_set_4QRhi1d', self._addressOf(value))
 
   @overload(QRhiNativeHandles)
   @overload(NoneType)
@@ -1629,14 +1674,3 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         "'QRhi.removeCleanupCallback' has no cute function yet. Qt's 'void "
         "QRhi::removeCleanupCallback(const void *key)': names 'void', which "
         "has no cute class yet.")
-
-  @staticmethod
-  def supportedSampleCounts(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QRhi::supportedSampleCounts() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRhi.supportedSampleCounts' has no cute function yet. Qt's "
-        "'QList<int> QRhi::supportedSampleCounts() const': gives a type "
-        "Python has no way to take yet.")

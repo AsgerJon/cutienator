@@ -167,3 +167,66 @@ void ritual_drop_QQuickFileNameFilter__QSharedPointer_QFileDialogOptions(
     QSharedPointer<QFileDialogOptions> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickFileNameFilter::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickFileNameFilter7m_index(QQuickFileNameFilter *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQuickFileNameFilter::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickFileNameFilter7m_index(
+    QQuickFileNameFilter *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member QString QQuickFileNameFilter::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQuickFileNameFilter6m_name(
+    QQuickFileNameFilter *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickFileNameFilter::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickFileNameFilter6m_name(
+    QQuickFileNameFilter *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QStringList QQuickFileNameFilter::m_extensions
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QQuickFileNameFilter12m_extensions(
+    QQuickFileNameFilter *self) {
+  return &self->m_extensions;
+}
+
+//  writes the data member QStringList QQuickFileNameFilter::m_extensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickFileNameFilter12m_extensions(
+    QQuickFileNameFilter *self,
+    const QList<QString> *value) {
+  self->m_extensions = *value;
+}
+
+//  reads the data member QStringList QQuickFileNameFilter::m_globs
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QQuickFileNameFilter7m_globs(
+    QQuickFileNameFilter *self) {
+  return &self->m_globs;
+}
+
+//  writes the data member QStringList QQuickFileNameFilter::m_globs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickFileNameFilter7m_globs(
+    QQuickFileNameFilter *self,
+    const QList<QString> *value) {
+  self->m_globs = *value;
+}

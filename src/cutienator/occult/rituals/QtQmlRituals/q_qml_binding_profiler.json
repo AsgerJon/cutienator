@@ -8,6 +8,7 @@
     "ritual_ZN19QQmlBindingProfilerC1EP12QQmlProfilerPN3QV48FunctionE": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QQmlBindingProfilerD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQmlBindingProfilerD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQmlBindingProfilerC1ERKS_": ["address", "address"]
   }
 }

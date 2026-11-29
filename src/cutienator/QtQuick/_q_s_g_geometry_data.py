@@ -49,9 +49,8 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSGGeometryData that has a ritual and that Python
   can call so far, 6 names in all: 'data', 'install', 'hasDirtyVertexData',
-  'clearDirtyVertexData', 'hasDirtyIndexData', 'clearDirtyIndexData'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'clearDirtyVertexData', 'hasDirtyIndexData', 'clearDirtyIndexData'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -274,9 +273,56 @@ class QSGGeometryData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSGGeometryData:
+    """
+    Gives a new QSGGeometryData made by Qt's copy constructor: a C++
+    QSGGeometryData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGGeometryData(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGGeometryData:
+    """As '__copy__': C++ copies a QSGGeometryData whole."""
+    return QSGGeometryData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGGeometryData::QSGGeometryData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggeometrydata.html#QSGGeometryData
+    """
+    #  QSGGeometryData::QSGGeometryData()
+    self._noteCreation(QSGGeometryData, lambda: Rituals.call(
+        'ritual_ZN15QSGGeometryDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGGeometryData) -> None:
+    """
+    Notes what was given, for Qt's 'QSGGeometryData::QSGGeometryData(const
+    QSGGeometryData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsggeometrydata.html#QSGGeometryData
+
+    Parameters
+    ----------
+
+    other : QSGGeometryData
+      Passed on as a value: Qt reads the C++ QSGGeometryData, which stays
+      Python's own.
+    """
+    #  QSGGeometryData::QSGGeometryData(const QSGGeometryData &other)
+    self._noteCreation(QSGGeometryData, lambda: Rituals.call(
+        'ritual_ZN15QSGGeometryDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

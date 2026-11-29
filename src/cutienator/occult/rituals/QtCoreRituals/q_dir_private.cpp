@@ -450,3 +450,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QDirPrivateD1Ev(QDirPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
+
+//  reads the data member QStringList QDirPrivate::nameFilters
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_11QDirPrivate11nameFilters(QDirPrivate *self) {
+  return &self->nameFilters;
+}
+
+//  writes the data member QStringList QDirPrivate::nameFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDirPrivate11nameFilters(
+    QDirPrivate *self,
+    const QList<QString> *value) {
+  self->nameFilters = *value;
+}
+
+//  reads the data member QDir::SortFlags QDirPrivate::sort
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QDirPrivate4sort(QDirPrivate *self) {
+  return static_cast<int>(self->sort.toInt());
+}
+
+//  writes the data member QDir::SortFlags QDirPrivate::sort
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDirPrivate4sort(QDirPrivate *self, int value) {
+  self->sort = QFlags<QDir::SortFlag>::fromInt(value);
+}
+
+//  reads the data member QDir::Filters QDirPrivate::filters
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QDirPrivate7filters(QDirPrivate *self) {
+  return static_cast<int>(self->filters.toInt());
+}
+
+//  writes the data member QDir::Filters QDirPrivate::filters
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDirPrivate7filters(QDirPrivate *self, int value) {
+  self->filters = QFlags<QDir::Filter>::fromInt(value);
+}
+
+//  reads the data member QFileSystemEntry QDirPrivate::dirEntry
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_get_11QDirPrivate8dirEntry(QDirPrivate *self) {
+  return &self->dirEntry;
+}
+
+//  writes the data member QFileSystemEntry QDirPrivate::dirEntry
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDirPrivate8dirEntry(
+    QDirPrivate *self,
+    const QFileSystemEntry *value) {
+  self->dirEntry = *value;
+}

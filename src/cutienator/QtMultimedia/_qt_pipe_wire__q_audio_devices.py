@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QObject
@@ -54,7 +56,9 @@ class QAudioDevices(QPlatformAudioDevices):
   Python can call so far, 6 names in all: 'findAudioInputs',
   'findAudioOutputs', 'createAudioSource', 'createAudioSink', 'backendName',
   'hasCallbackApi'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QtPipeWire::QAudioDevices that Python can read are attributes, 2 in all:
+  'm_sourceDeviceList', 'm_sinkDeviceList'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,51 @@ class QAudioDevices(QPlatformAudioDevices):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPipeWire::QAudioDevices, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sourceDeviceList = Field()
+  m_sinkDeviceList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceDeviceList.GET
+  def _getM_sourceDeviceList(self) -> QList[QAudioDevice]:
+    """
+    Reads Qt's data member 'QList<QAudioDevice>
+    QtPipeWire::QAudioDevices::m_sourceDeviceList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtPipeWire::QAudioDevices. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAudioDevice>
+    #      QtPipeWire::QAudioDevices::m_sourceDeviceList
+    address = self.uglySide.call(
+        'ritual_get_10QtPipeWire13QAudioDevices18m_sourceDeviceList',
+    )
+    from . import QAudioDevice
+    return QList[QAudioDevice]._cuteInside(address, self)
+
+  @m_sinkDeviceList.GET
+  def _getM_sinkDeviceList(self) -> QList[QAudioDevice]:
+    """
+    Reads Qt's data member 'QList<QAudioDevice>
+    QtPipeWire::QAudioDevices::m_sinkDeviceList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QtPipeWire::QAudioDevices. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAudioDevice>
+    #      QtPipeWire::QAudioDevices::m_sinkDeviceList
+    address = self.uglySide.call(
+        'ritual_get_10QtPipeWire13QAudioDevices16m_sinkDeviceList',
+    )
+    from . import QAudioDevice
+    return QList[QAudioDevice]._cuteInside(address, self)
 
   def findAudioInputs(self) -> QList[QAudioDevice]:
     """
@@ -197,6 +240,44 @@ class QAudioDevices(QPlatformAudioDevices):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceDeviceList.SET
+  def _setM_sourceDeviceList(self, value: QList[QAudioDevice]) -> None:
+    """
+    Writes Qt's data member 'QList<QAudioDevice>
+    QtPipeWire::QAudioDevices::m_sourceDeviceList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if isinstance(value, (list, tuple)):
+      value = QList[QAudioDevice](value)
+    if not isinstance(value, QList[QAudioDevice]):
+      raise TypeException('m_sourceDeviceList', value, QList[QAudioDevice])
+    #  writes the data member QList<QAudioDevice>
+    #      QtPipeWire::QAudioDevices::m_sourceDeviceList
+    self.uglySide.call(
+        'ritual_set_10QtPipeWire13QAudioDevices18m_sourceDeviceList',
+        self._valueOf(value),
+    )
+
+  @m_sinkDeviceList.SET
+  def _setM_sinkDeviceList(self, value: QList[QAudioDevice]) -> None:
+    """
+    Writes Qt's data member 'QList<QAudioDevice>
+    QtPipeWire::QAudioDevices::m_sinkDeviceList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QAudioDevice
+    if isinstance(value, (list, tuple)):
+      value = QList[QAudioDevice](value)
+    if not isinstance(value, QList[QAudioDevice]):
+      raise TypeException('m_sinkDeviceList', value, QList[QAudioDevice])
+    #  writes the data member QList<QAudioDevice>
+    #      QtPipeWire::QAudioDevices::m_sinkDeviceList
+    self.uglySide.call(
+        'ritual_set_10QtPipeWire13QAudioDevices16m_sinkDeviceList',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

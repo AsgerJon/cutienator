@@ -27,3 +27,21 @@ void ritual_ZN28QAbstractTextureImageForeignD1Ev(
     QAbstractTextureImageForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractTextureImageForeign::QAbstractTextureImageForeign()
+extern "C" Q_DECL_EXPORT
+QAbstractTextureImageForeign *ritual_ZN28QAbstractTextureImageForeignC1Ev() {
+  return new QAbstractTextureImageForeign();
+}
+
+//  QAbstractTextureImageForeign::QAbstractTextureImageForeign(const
+//      QAbstractTextureImageForeign &other)
+extern "C" Q_DECL_EXPORT
+QAbstractTextureImageForeign *ritual_ZN28QAbstractTextureImageForeignC1ERKS_(
+    const QAbstractTextureImageForeign *other) {
+  return new QAbstractTextureImageForeign(*other);
+}

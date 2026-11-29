@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QVariantAnimation
+from ..QtCore import QList, QVariantAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,7 +48,9 @@ class QGraphAnimation(QVariantAnimation):
   can call so far, 9 names in all: 'metaObject', 'animationType',
   'setAnimatingValue', 'animate', 'end', 'interpolated', 'animating',
   'valueUpdated', 'animatingChanged'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QGraphAnimation that Python can read are attributes, 1 in all:
+  'm_animating'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -165,12 +169,29 @@ class QGraphAnimation(QVariantAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_animating = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animating.GET
+  def _getM_animating(self) -> AnimationState:
+    """
+    Reads Qt's data member 'QGraphAnimation::AnimationState
+    QGraphAnimation::m_animating'.
+    """
+    #  reads the data member AnimationState QGraphAnimation::m_animating
+    return QGraphAnimation.AnimationState(self.uglySide.call(
+        'ritual_get_15QGraphAnimation11m_animating',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -254,6 +275,21 @@ class QGraphAnimation(QVariantAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animating.SET
+  def _setM_animating(self, value: AnimationState) -> None:
+    """
+    Writes Qt's data member 'QGraphAnimation::AnimationState
+    QGraphAnimation::m_animating'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphAnimation.AnimationState):
+      raise TypeException(
+          'm_animating', value, QGraphAnimation.AnimationState)
+    #  writes the data member AnimationState QGraphAnimation::m_animating
+    self.uglySide.call(
+        'ritual_set_15QGraphAnimation11m_animating', value.value,
+    )
 
   @overload(QVariant, QVariant)
   def setAnimatingValue(self, start: QVariant, end: QVariant) -> None:
@@ -409,3 +445,16 @@ class QGraphAnimation(QVariantAnimation):
         "leans on 'QGraphAnimation::animatingChanged()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")
+
+
+#  Qt's 'QList<QGraphAnimation *>': the list of QGraphAnimation, which
+#  'QList[QGraphAnimation]' gives. It is made here, so that there is one as
+#  soon as there can be a QGraphAnimation.
+QList.createKind(
+    QGraphAnimation, 'address',
+    make='ritual_list_make_QGraphAnimation_ptr',
+    add='ritual_list_add_QGraphAnimation_ptr',
+    size='ritual_list_size_QGraphAnimation_ptr',
+    at='ritual_list_at_QGraphAnimation_ptr',
+    drop='ritual_list_drop_QGraphAnimation_ptr',
+)

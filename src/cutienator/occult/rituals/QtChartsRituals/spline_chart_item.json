@@ -96,6 +96,92 @@
     "ritual_own_ZN15SplineChartItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent": [
       "nothing", "address", "address"
     ],
-    "ritual_drop_SplineChartItem__QList_qreal": ["nothing", "address"]
+    "ritual_drop_SplineChartItem__QList_qreal": ["nothing", "address"],
+    "ritual_get_15SplineChartItem8m_series": ["address", "address"],
+    "ritual_set_15SplineChartItem8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem6m_path": ["address", "address"],
+    "ritual_set_15SplineChartItem6m_path": ["nothing", "address", "address"],
+    "ritual_get_15SplineChartItem16m_pathPolarRight": ["address", "address"],
+    "ritual_set_15SplineChartItem16m_pathPolarRight": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem15m_pathPolarLeft": ["address", "address"],
+    "ritual_set_15SplineChartItem15m_pathPolarLeft": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem10m_fullPath": ["address", "address"],
+    "ritual_set_15SplineChartItem10m_fullPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem6m_rect": ["address", "address"],
+    "ritual_set_15SplineChartItem6m_rect": ["nothing", "address", "address"],
+    "ritual_get_15SplineChartItem9m_linePen": ["address", "address"],
+    "ritual_set_15SplineChartItem9m_linePen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem10m_pointPen": ["address", "address"],
+    "ritual_set_15SplineChartItem10m_pointPen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem15m_pointsVisible": ["bool", "address"],
+    "ritual_set_15SplineChartItem15m_pointsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15SplineChartItem15m_controlPoints": ["address", "address"],
+    "ritual_set_15SplineChartItem15m_controlPoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem15m_visiblePoints": ["address", "address"],
+    "ritual_set_15SplineChartItem15m_visiblePoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem11m_animation": ["address", "address"],
+    "ritual_set_15SplineChartItem11m_animation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem20m_pointLabelsVisible": ["bool", "address"],
+    "ritual_set_15SplineChartItem20m_pointLabelsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15SplineChartItem12m_markerSize": ["double", "address"],
+    "ritual_set_15SplineChartItem12m_markerSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15SplineChartItem19m_pointLabelsFormat": ["text", "address"],
+    "ritual_set_15SplineChartItem19m_pointLabelsFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15SplineChartItem17m_pointLabelsFont": ["address", "address"],
+    "ritual_set_15SplineChartItem17m_pointLabelsFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem18m_pointLabelsColor": [
+      "address", "address"
+    ],
+    "ritual_set_15SplineChartItem18m_pointLabelsColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem21m_pointLabelsClipping": [
+      "bool", "address"
+    ],
+    "ritual_set_15SplineChartItem21m_pointLabelsClipping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15SplineChartItem14m_lastMousePos": ["address", "address"],
+    "ritual_set_15SplineChartItem14m_lastMousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem23m_lastHoveredMatchedPos": [
+      "address", "address"
+    ],
+    "ritual_set_15SplineChartItem23m_lastHoveredMatchedPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15SplineChartItem14m_mousePressed": ["bool", "address"],
+    "ritual_set_15SplineChartItem14m_mousePressed": [
+      "nothing", "address", "bool"
+    ]
   }
 }

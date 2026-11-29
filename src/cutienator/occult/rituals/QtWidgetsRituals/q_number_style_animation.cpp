@@ -114,3 +114,56 @@ bool ritual_own_ZNK21QNumberStyleAnimation14isUpdateNeededEv(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  reads the data member qreal QNumberStyleAnimation::_start
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QNumberStyleAnimation6_start(
+    QNumberStyleAnimation *self) {
+  return self->_start;
+}
+
+//  writes the data member qreal QNumberStyleAnimation::_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QNumberStyleAnimation6_start(
+    QNumberStyleAnimation *self,
+    qreal value) {
+  self->_start = value;
+}
+
+//  reads the data member qreal QNumberStyleAnimation::_end
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QNumberStyleAnimation4_end(QNumberStyleAnimation *self) {
+  return self->_end;
+}
+
+//  writes the data member qreal QNumberStyleAnimation::_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QNumberStyleAnimation4_end(
+    QNumberStyleAnimation *self,
+    qreal value) {
+  self->_end = value;
+}
+
+//  reads the data member qreal QNumberStyleAnimation::_prev
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QNumberStyleAnimation5_prev(QNumberStyleAnimation *self) {
+  return self->_prev;
+}
+
+//  writes the data member qreal QNumberStyleAnimation::_prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QNumberStyleAnimation5_prev(
+    QNumberStyleAnimation *self,
+    qreal value) {
+  self->_prev = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

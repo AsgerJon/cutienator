@@ -837,3 +837,132 @@ void ritual_ZN18QQuickGraphicsInfo9setWindowEP12QQuickWindow(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member GraphicsApi QQuickGraphicsInfo::m_api
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsInfo::GraphicsApi ritual_get_18QQuickGraphicsInfo5m_api(
+    QQuickGraphicsInfo *self) {
+  return self->m_api;
+}
+
+//  writes the data member GraphicsApi QQuickGraphicsInfo::m_api
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo5m_api(
+    QQuickGraphicsInfo *self,
+    QQuickGraphicsInfo::GraphicsApi value) {
+  self->m_api = value;
+}
+
+//  reads the data member ShaderType QQuickGraphicsInfo::m_shaderType
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsInfo::ShaderType ritual_get_18QQuickGraphicsInfo12m_shaderType(
+    QQuickGraphicsInfo *self) {
+  return self->m_shaderType;
+}
+
+//  writes the data member ShaderType QQuickGraphicsInfo::m_shaderType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo12m_shaderType(
+    QQuickGraphicsInfo *self,
+    QQuickGraphicsInfo::ShaderType value) {
+  self->m_shaderType = value;
+}
+
+//  reads the data member ShaderCompilationType
+//      QQuickGraphicsInfo::m_shaderCompilationType
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsInfo::ShaderCompilationType ritual_get_18QQuickGraphicsInfo23m_shaderCompilationType(
+    QQuickGraphicsInfo *self) {
+  return self->m_shaderCompilationType;
+}
+
+//  writes the data member ShaderCompilationType
+//      QQuickGraphicsInfo::m_shaderCompilationType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo23m_shaderCompilationType(
+    QQuickGraphicsInfo *self,
+    QQuickGraphicsInfo::ShaderCompilationType value) {
+  self->m_shaderCompilationType = value;
+}
+
+//  reads the data member ShaderSourceType
+//      QQuickGraphicsInfo::m_shaderSourceType
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsInfo::ShaderSourceType ritual_get_18QQuickGraphicsInfo18m_shaderSourceType(
+    QQuickGraphicsInfo *self) {
+  return self->m_shaderSourceType;
+}
+
+//  writes the data member ShaderSourceType
+//      QQuickGraphicsInfo::m_shaderSourceType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo18m_shaderSourceType(
+    QQuickGraphicsInfo *self,
+    QQuickGraphicsInfo::ShaderSourceType value) {
+  self->m_shaderSourceType = value;
+}
+
+//  reads the data member int QQuickGraphicsInfo::m_majorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickGraphicsInfo14m_majorVersion(
+    QQuickGraphicsInfo *self) {
+  return self->m_majorVersion;
+}
+
+//  writes the data member int QQuickGraphicsInfo::m_majorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo14m_majorVersion(
+    QQuickGraphicsInfo *self,
+    int value) {
+  self->m_majorVersion = value;
+}
+
+//  reads the data member int QQuickGraphicsInfo::m_minorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickGraphicsInfo14m_minorVersion(
+    QQuickGraphicsInfo *self) {
+  return self->m_minorVersion;
+}
+
+//  writes the data member int QQuickGraphicsInfo::m_minorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo14m_minorVersion(
+    QQuickGraphicsInfo *self,
+    int value) {
+  self->m_minorVersion = value;
+}
+
+//  reads the data member OpenGLContextProfile QQuickGraphicsInfo::m_profile
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsInfo::OpenGLContextProfile ritual_get_18QQuickGraphicsInfo9m_profile(
+    QQuickGraphicsInfo *self) {
+  return self->m_profile;
+}
+
+//  writes the data member OpenGLContextProfile QQuickGraphicsInfo::m_profile
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo9m_profile(
+    QQuickGraphicsInfo *self,
+    QQuickGraphicsInfo::OpenGLContextProfile value) {
+  self->m_profile = value;
+}
+
+//  reads the data member RenderableType QQuickGraphicsInfo::m_renderableType
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsInfo::RenderableType ritual_get_18QQuickGraphicsInfo16m_renderableType(
+    QQuickGraphicsInfo *self) {
+  return self->m_renderableType;
+}
+
+//  writes the data member RenderableType
+//      QQuickGraphicsInfo::m_renderableType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickGraphicsInfo16m_renderableType(
+    QQuickGraphicsInfo *self,
+    QQuickGraphicsInfo::RenderableType value) {
+  self->m_renderableType = value;
+}

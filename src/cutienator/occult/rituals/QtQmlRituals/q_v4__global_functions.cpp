@@ -433,3 +433,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV415GlobalFunctionsD1Ev(QV4::GlobalFunctions *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::GlobalFunctions::GlobalFunctions()
+extern "C" Q_DECL_EXPORT
+QV4::GlobalFunctions *ritual_ZN3QV415GlobalFunctionsC1Ev() {
+  return new QV4::GlobalFunctions();
+}
+
+//  QV4::GlobalFunctions::GlobalFunctions(const QV4::GlobalFunctions &other)
+extern "C" Q_DECL_EXPORT
+QV4::GlobalFunctions *ritual_ZN3QV415GlobalFunctionsC1ERKS0_(
+    const QV4::GlobalFunctions *other) {
+  return new QV4::GlobalFunctions(*other);
+}

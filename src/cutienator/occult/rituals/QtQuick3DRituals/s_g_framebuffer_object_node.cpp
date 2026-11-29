@@ -255,3 +255,101 @@ QSGSimpleTextureNode *ritual_cast_SGFramebufferObjectNode_QSGSimpleTextureNode(
     SGFramebufferObjectNode *self) {
   return static_cast<QSGSimpleTextureNode *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWindow * SGFramebufferObjectNode::window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_23SGFramebufferObjectNode6window(
+    SGFramebufferObjectNode *self) {
+  return self->window;
+}
+
+//  writes the data member QQuickWindow * SGFramebufferObjectNode::window
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SGFramebufferObjectNode6window(
+    SGFramebufferObjectNode *self,
+    QQuickWindow *value) {
+  self->window = value;
+}
+
+//  reads the data member QQuick3DSceneRenderer *
+//      SGFramebufferObjectNode::renderer
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneRenderer *ritual_get_23SGFramebufferObjectNode8renderer(
+    SGFramebufferObjectNode *self) {
+  return self->renderer;
+}
+
+//  writes the data member QQuick3DSceneRenderer *
+//      SGFramebufferObjectNode::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SGFramebufferObjectNode8renderer(
+    SGFramebufferObjectNode *self,
+    QQuick3DSceneRenderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member QQuick3DViewport *
+//      SGFramebufferObjectNode::quickFbo
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_23SGFramebufferObjectNode8quickFbo(
+    SGFramebufferObjectNode *self) {
+  return self->quickFbo;
+}
+
+//  writes the data member QQuick3DViewport *
+//      SGFramebufferObjectNode::quickFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SGFramebufferObjectNode8quickFbo(
+    SGFramebufferObjectNode *self,
+    QQuick3DViewport *value) {
+  self->quickFbo = value;
+}
+
+//  reads the data member bool SGFramebufferObjectNode::renderPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23SGFramebufferObjectNode13renderPending(
+    SGFramebufferObjectNode *self) {
+  return self->renderPending;
+}
+
+//  writes the data member bool SGFramebufferObjectNode::renderPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SGFramebufferObjectNode13renderPending(
+    SGFramebufferObjectNode *self,
+    bool value) {
+  self->renderPending = value;
+}
+
+//  reads the data member bool SGFramebufferObjectNode::invalidatePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23SGFramebufferObjectNode17invalidatePending(
+    SGFramebufferObjectNode *self) {
+  return self->invalidatePending;
+}
+
+//  writes the data member bool SGFramebufferObjectNode::invalidatePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SGFramebufferObjectNode17invalidatePending(
+    SGFramebufferObjectNode *self,
+    bool value) {
+  self->invalidatePending = value;
+}
+
+//  reads the data member qreal SGFramebufferObjectNode::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23SGFramebufferObjectNode16devicePixelRatio(
+    SGFramebufferObjectNode *self) {
+  return self->devicePixelRatio;
+}
+
+//  writes the data member qreal SGFramebufferObjectNode::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_23SGFramebufferObjectNode16devicePixelRatio(
+    SGFramebufferObjectNode *self,
+    qreal value) {
+  self->devicePixelRatio = value;
+}

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN17QTcpSocketPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK17QTcpSocketPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK17QTcpSocketPrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN17QTcpSocketPrivateC1Ev": ["address"]
   }
 }

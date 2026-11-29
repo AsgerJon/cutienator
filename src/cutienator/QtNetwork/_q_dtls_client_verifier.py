@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -107,7 +110,9 @@ class QDtlsClientVerifier(QObject):
     -----------
 
     No function of Qt's QDtlsClientVerifier::GeneratorParameters yet. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QDtlsClientVerifier::GeneratorParameters that Python can read are
+    attributes, 2 in all: 'hash', 'secret'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -163,6 +168,14 @@ class QDtlsClientVerifier(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDtlsClientVerifier::GeneratorParameters,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    hash = Field()
+    secret = Field()
 
     #  Virtual Variables
 
@@ -170,9 +183,71 @@ class QDtlsClientVerifier(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hash.GET
+    def _getHash(self) -> QCryptographicHash.Algorithm:
+      """
+      Reads Qt's data member 'QCryptographicHash::Algorithm
+      QDtlsClientVerifier::GeneratorParameters::hash'.
+      """
+      #  reads the data member QCryptographicHash::Algorithm
+      #      QDtlsClientVerifier::GeneratorParameters::hash
+      return QCryptographicHash.Algorithm(self.uglySide.call(
+          'ritual_get_19QDtlsClientVerifier19GeneratorParameters4hash',
+      ))
+
+    @secret.GET
+    def _getSecret(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QDtlsClientVerifier::GeneratorParameters::secret' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QDtlsClientVerifier::GeneratorParameters. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QDtlsClientVerifier::GeneratorParameters::secret
+      address = self.uglySide.call(
+          'ritual_get_19QDtlsClientVerifier19GeneratorParameters6secret',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hash.SET
+    def _setHash(self, value: QCryptographicHash.Algorithm) -> None:
+      """
+      Writes Qt's data member 'QCryptographicHash::Algorithm
+      QDtlsClientVerifier::GeneratorParameters::hash'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCryptographicHash.Algorithm):
+        raise TypeException('hash', value, QCryptographicHash.Algorithm)
+      #  writes the data member QCryptographicHash::Algorithm
+      #      QDtlsClientVerifier::GeneratorParameters::hash
+      self.uglySide.call(
+          'ritual_set_19QDtlsClientVerifier19GeneratorParameters4hash',
+          value.value,
+      )
+
+    @secret.SET
+    def _setSecret(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QDtlsClientVerifier::GeneratorParameters::secret'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('secret', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QDtlsClientVerifier::GeneratorParameters::secret
+      self.uglySide.call(
+          'ritual_set_19QDtlsClientVerifier19GeneratorParameters6secret',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +256,18 @@ class QDtlsClientVerifier(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> GeneratorParameters:
+      """
+      Gives a new QDtlsClientVerifier::GeneratorParameters made by Qt's copy
+      constructor: a C++ QDtlsClientVerifier::GeneratorParameters of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QDtlsClientVerifier.GeneratorParameters(self)
+
+    def __deepcopy__(self, memo: dict) -> GeneratorParameters:
+      """As '__copy__': C++ copies a QDtlsClientVerifier::GeneratorParameters whole."""
+      return QDtlsClientVerifier.GeneratorParameters(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +321,35 @@ class QDtlsClientVerifier(QObject):
               'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1EN18QCr'
               'yptographicHash9AlgorithmERK10QByteArray',
               a.value, self._valueOf(s),
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QDtlsClientVerifier.GeneratorParameters,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(const
+      QDtlsClientVerifier::GeneratorParameters &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdtlsclientverifier-generatorparameters.html
+
+      Parameters
+      ----------
+
+      other : QDtlsClientVerifier.GeneratorParameters
+        Passed on as a value: Qt reads the C++
+        QDtlsClientVerifier::GeneratorParameters, which stays Python's own.
+      """
+      #  QDtlsClientVerifier::GeneratorParameters::GeneratorParameters(const
+      #      QDtlsClientVerifier::GeneratorParameters &other)
+      self._noteCreation(
+          QDtlsClientVerifier.GeneratorParameters, lambda: Rituals.call(
+              'ritual_ZN19QDtlsClientVerifier19GeneratorParametersC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

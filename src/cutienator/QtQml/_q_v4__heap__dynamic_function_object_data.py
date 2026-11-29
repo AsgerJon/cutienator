@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::DynamicFunctionObjectData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::Heap::DynamicFunctionObjectData yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,6 +45,9 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
     'QV4::Heap::DynamicFunctionObjectData::~DynamicFunctionObjectData()': the
     destructor: Python removes its C++ QV4::Heap::DynamicFunctionObjectData
     by it, and has no other use for it.
+  - Qt's 'reads the data member VTable::Call
+    QV4::Heap::DynamicFunctionObjectData::jsCall': gives a type Python has no
+    way to take yet.
 
   What to expect
   --------------
@@ -99,9 +105,61 @@ class DynamicFunctionObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DynamicFunctionObjectData:
+    """
+    Gives a new QV4::Heap::DynamicFunctionObjectData made by Qt's copy
+    constructor: a C++ QV4::Heap::DynamicFunctionObjectData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return DynamicFunctionObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> DynamicFunctionObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::DynamicFunctionObjectData whole."""
+    return DynamicFunctionObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DynamicFunctionObjectData::DynamicFunctionObjectData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dynamicfunctionobjectdata.html
+    """
+    #  QV4::Heap::DynamicFunctionObjectData::DynamicFunctionObjectData()
+    self._noteCreation(DynamicFunctionObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap25DynamicFunctionObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DynamicFunctionObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DynamicFunctionObjectData::DynamicFunctionObjectData(const
+    QV4::Heap::DynamicFunctionObjectData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dynamicfunctionobjectdata.html
+
+    Parameters
+    ----------
+
+    other : DynamicFunctionObjectData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::DynamicFunctionObjectData, which stays Python's own.
+    """
+    #  QV4::Heap::DynamicFunctionObjectData::DynamicFunctionObjectData(const
+    #      QV4::Heap::DynamicFunctionObjectData &other)
+    self._noteCreation(DynamicFunctionObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap25DynamicFunctionObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::DynamicFunctionObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

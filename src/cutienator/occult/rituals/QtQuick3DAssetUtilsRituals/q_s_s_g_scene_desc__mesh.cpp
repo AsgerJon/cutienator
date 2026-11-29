@@ -21,3 +21,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSSGSceneDesc4MeshD1Ev(QSSGSceneDesc::Mesh *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSceneDesc::Mesh::Mesh(const QSSGSceneDesc::Mesh &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Mesh *ritual_ZN13QSSGSceneDesc4MeshC1ERKS0_(
+    const QSSGSceneDesc::Mesh *other) {
+  return new QSSGSceneDesc::Mesh(*other);
+}
+
+//  reads the data member qsizetype QSSGSceneDesc::Mesh::idx
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13QSSGSceneDesc4Mesh3idx(QSSGSceneDesc::Mesh *self) {
+  return self->idx;
+}
+
+//  writes the data member qsizetype QSSGSceneDesc::Mesh::idx
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc4Mesh3idx(
+    QSSGSceneDesc::Mesh *self,
+    qsizetype value) {
+  self->idx = value;
+}

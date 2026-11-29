@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +47,10 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QNativeIpcKeyPrivate that has a ritual and that
   Python can call so far, 4 names in all: 'legacyKey', 'setLegacyKey',
-  'setNativeAndLegacyKeys', 'makeExtended'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setNativeAndLegacyKeys', 'makeExtended'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QNativeIpcKeyPrivate that
+  Python can read are attributes, 1 in all: 'legacyKey_'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -215,6 +220,12 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNativeIpcKeyPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  legacyKey_ = Field()
 
   #  Virtual Variables
 
@@ -222,9 +233,32 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @legacyKey_.GET
+  def _getLegacyKey_(self) -> str:
+    """
+    Reads Qt's data member 'QString QNativeIpcKeyPrivate::legacyKey_'.
+    """
+    #  reads the data member QString QNativeIpcKeyPrivate::legacyKey_
+    return self.uglySide.call(
+        'ritual_get_20QNativeIpcKeyPrivate10legacyKey_',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @legacyKey_.SET
+  def _setLegacyKey_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QNativeIpcKeyPrivate::legacyKey_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('legacyKey_', value, str)
+    #  writes the data member QString QNativeIpcKeyPrivate::legacyKey_
+    self.uglySide.call(
+        'ritual_set_20QNativeIpcKeyPrivate10legacyKey_', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,9 +268,59 @@ class QNativeIpcKeyPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNativeIpcKeyPrivate:
+    """
+    Gives a new QNativeIpcKeyPrivate made by Qt's copy constructor: a C++
+    QNativeIpcKeyPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNativeIpcKeyPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QNativeIpcKeyPrivate:
+    """As '__copy__': C++ copies a QNativeIpcKeyPrivate whole."""
+    return QNativeIpcKeyPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNativeIpcKeyPrivate::QNativeIpcKeyPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeipckeyprivate.html#QNativeIpcKeyPrivate
+    """
+    #  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate()
+    self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.call(
+        'ritual_ZN20QNativeIpcKeyPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNativeIpcKeyPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNativeIpcKeyPrivate::QNativeIpcKeyPrivate(const QNativeIpcKeyPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeipckeyprivate.html#QNativeIpcKeyPrivate
+
+    Parameters
+    ----------
+
+    other : QNativeIpcKeyPrivate
+      Passed on as a value: Qt reads the C++ QNativeIpcKeyPrivate, which
+      stays Python's own.
+    """
+    #  QNativeIpcKeyPrivate::QNativeIpcKeyPrivate(const QNativeIpcKeyPrivate
+    #      &other)
+    self._noteCreation(QNativeIpcKeyPrivate, lambda: Rituals.call(
+        'ritual_ZN20QNativeIpcKeyPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -56,3 +56,28 @@ bool ritual_ZNK3QV49Profiling8Profiler10SentMarker7isValidEv(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  reads the data member Function *
+//      QV4::Profiling::Profiler::SentMarker::m_function
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_get_3QV49Profiling8Profiler10SentMarker10m_function(
+    QV4::Profiling::Profiler::SentMarker *self) {
+  return self->m_function;
+}
+
+//  writes the data member Function *
+//      QV4::Profiling::Profiler::SentMarker::m_function
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling8Profiler10SentMarker10m_function(
+    QV4::Profiling::Profiler::SentMarker *self,
+    QV4::Function *value) {
+  self->m_function = value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

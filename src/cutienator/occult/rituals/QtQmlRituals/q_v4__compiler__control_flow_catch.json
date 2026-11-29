@@ -14,6 +14,18 @@
     ],
     "ritual_own_ZN3QV48Compiler16ControlFlowCatch14requiresUnwindEv": [
       "bool", "address"
+    ],
+    "ritual_get_3QV48Compiler16ControlFlowCatch15catchExpression": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler16ControlFlowCatch15catchExpression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler16ControlFlowCatch11insideCatch": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler16ControlFlowCatch11insideCatch": [
+      "nothing", "address", "bool"
     ]
   }
 }

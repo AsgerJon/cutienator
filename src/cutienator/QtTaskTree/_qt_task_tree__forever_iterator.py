@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -33,7 +34,7 @@ class ForeverIterator(QtTaskTree.Iterator):
   -----------
 
   No function of Qt's QtTaskTree::ForeverIterator yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +98,18 @@ class ForeverIterator(QtTaskTree.Iterator):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ForeverIterator:
+    """
+    Gives a new QtTaskTree::ForeverIterator made by Qt's copy constructor: a
+    C++ QtTaskTree::ForeverIterator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ForeverIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> ForeverIterator:
+    """As '__copy__': C++ copies a QtTaskTree::ForeverIterator whole."""
+    return ForeverIterator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +127,30 @@ class ForeverIterator(QtTaskTree.Iterator):
     #  QtTaskTree::ForeverIterator::ForeverIterator()
     self._noteCreation(ForeverIterator, lambda: Rituals.call(
         'ritual_ZN10QtTaskTree15ForeverIteratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ForeverIterator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::ForeverIterator::ForeverIterator(const
+    QtTaskTree::ForeverIterator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-foreveriterator.html#ForeverIterator
+
+    Parameters
+    ----------
+
+    other : ForeverIterator
+      Passed on as a value: Qt reads the C++ QtTaskTree::ForeverIterator,
+      which stays Python's own.
+    """
+    #  QtTaskTree::ForeverIterator::ForeverIterator(const
+    #      QtTaskTree::ForeverIterator &other)
+    self._noteCreation(ForeverIterator, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree15ForeverIteratorC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

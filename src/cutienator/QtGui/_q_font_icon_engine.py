@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,8 +61,10 @@ class QFontIconEngine(QIconEngine):
   Every function of Qt's QFontIconEngine that has a ritual and that Python
   can call so far, 12 names in all: 'iconName', 'isNull', 'key', 'clone',
   'availableSizes', 'actualSize', 'pixmap', 'scaledPixmap', 'paint',
-  'string', 'glyph', 'calculateCacheKey'. It can be made from Python, in 1
-  way; see '__init__'.
+  'string', 'glyph', 'calculateCacheKey'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QFontIconEngine that Python
+  can read are attributes, 5 in all: 'm_iconName', 'm_iconFont', 'm_pixmap',
+  'm_pixmapCacheKey', 'm_glyph'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +157,71 @@ class QFontIconEngine(QIconEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontIconEngine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_iconName = Field()
+  m_iconFont = Field()
+  m_pixmap = Field()
+  m_pixmapCacheKey = Field()
+  m_glyph = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iconName.GET
+  def _getM_iconName(self) -> str:
+    """
+    Reads Qt's data member 'QString QFontIconEngine::m_iconName'.
+    """
+    #  reads the data member const QString QFontIconEngine::m_iconName
+    return self.uglySide.call('ritual_get_15QFontIconEngine10m_iconName')
+
+  @m_iconFont.GET
+  def _getM_iconFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QFontIconEngine::m_iconFont'.
+    """
+    #  reads the data member const QFont QFontIconEngine::m_iconFont
+    address = self.uglySide.call('ritual_get_15QFontIconEngine10m_iconFont')
+    from . import QFont
+    return QFont._cuteOwning(address)
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> QPixmap:
+    """
+    Reads Qt's data member 'QPixmap QFontIconEngine::m_pixmap' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QFontIconEngine. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPixmap QFontIconEngine::m_pixmap
+    address = self.uglySide.call('ritual_get_15QFontIconEngine8m_pixmap')
+    from . import QPixmap
+    return QPixmap._cuteInside(address, self)
+
+  @m_pixmapCacheKey.GET
+  def _getM_pixmapCacheKey(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QFontIconEngine::m_pixmapCacheKey'.
+    """
+    #  reads the data member quint64 QFontIconEngine::m_pixmapCacheKey
+    return self.uglySide.call(
+        'ritual_get_15QFontIconEngine16m_pixmapCacheKey',
+    )
+
+  @m_glyph.GET
+  def _getM_glyph(self) -> int:
+    """
+    Reads Qt's data member 'glyph_t QFontIconEngine::m_glyph'.
+    """
+    #  reads the data member glyph_t QFontIconEngine::m_glyph
+    return self.uglySide.call('ritual_get_15QFontIconEngine7m_glyph')
 
   def key(self) -> str:
     """
@@ -231,6 +295,44 @@ class QFontIconEngine(QIconEngine):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: QPixmap) -> None:
+    """
+    Writes Qt's data member 'QPixmap QFontIconEngine::m_pixmap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPixmap
+    if not isinstance(value, QPixmap):
+      raise TypeException('m_pixmap', value, QPixmap)
+    #  writes the data member QPixmap QFontIconEngine::m_pixmap
+    self.uglySide.call(
+        'ritual_set_15QFontIconEngine8m_pixmap', self._valueOf(value),
+    )
+
+  @m_pixmapCacheKey.SET
+  def _setM_pixmapCacheKey(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QFontIconEngine::m_pixmapCacheKey'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pixmapCacheKey', value, int)
+    #  writes the data member quint64 QFontIconEngine::m_pixmapCacheKey
+    self.uglySide.call(
+        'ritual_set_15QFontIconEngine16m_pixmapCacheKey', value,
+    )
+
+  @m_glyph.SET
+  def _setM_glyph(self, value: int) -> None:
+    """
+    Writes Qt's data member 'glyph_t QFontIconEngine::m_glyph'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_glyph', value, int)
+    #  writes the data member glyph_t QFontIconEngine::m_glyph
+    self.uglySide.call('ritual_set_15QFontIconEngine7m_glyph', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +340,18 @@ class QFontIconEngine(QIconEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFontIconEngine:
+    """
+    Gives a new QFontIconEngine made by Qt's copy constructor: a C++
+    QFontIconEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFontIconEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontIconEngine:
+    """As '__copy__': C++ copies a QFontIconEngine whole."""
+    return QFontIconEngine(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -266,6 +380,27 @@ class QFontIconEngine(QIconEngine):
     self._noteCreation(QFontIconEngine, lambda: Rituals.call(
         'ritual_ZN15QFontIconEngineC1ERK7QStringRK5QFont',
         iconName, self._valueOf(font),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFontIconEngine) -> None:
+    """
+    Notes what was given, for Qt's 'QFontIconEngine::QFontIconEngine(const
+    QFontIconEngine &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfonticonengine.html#QFontIconEngine
+
+    Parameters
+    ----------
+
+    other : QFontIconEngine
+      Passed on as a value: Qt reads the C++ QFontIconEngine, which stays
+      Python's own.
+    """
+    #  QFontIconEngine::QFontIconEngine(const QFontIconEngine &other)
+    self._noteCreation(QFontIconEngine, lambda: Rituals.call(
+        'ritual_ZN15QFontIconEngineC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

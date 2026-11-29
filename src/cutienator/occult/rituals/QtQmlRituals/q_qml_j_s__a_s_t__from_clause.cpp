@@ -266,3 +266,56 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST10FromClause18lastSourceLocatio
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::FromClause::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation QQmlJS::AST::FromClause::fromToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST10FromClause9fromToken(
+    QQmlJS::AST::FromClause *self) {
+  return &self->fromToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::FromClause::fromToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10FromClause9fromToken(
+    QQmlJS::AST::FromClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->fromToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::FromClause::moduleSpecifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST10FromClause20moduleSpecifierToken(
+    QQmlJS::AST::FromClause *self) {
+  return &self->moduleSpecifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::FromClause::moduleSpecifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10FromClause20moduleSpecifierToken(
+    QQmlJS::AST::FromClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->moduleSpecifierToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::FromClause::moduleSpecifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST10FromClause15moduleSpecifier(
+    QQmlJS::AST::FromClause *self) {
+  return new QString(self->moduleSpecifier.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::FromClause::moduleSpecifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10FromClause15moduleSpecifier(
+    QQmlJS::AST::FromClause *self,
+    const QString *value) {
+  self->moduleSpecifier = QStringView(*value);
+}

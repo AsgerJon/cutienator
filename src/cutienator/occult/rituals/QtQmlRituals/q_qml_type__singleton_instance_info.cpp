@@ -27,3 +27,42 @@ void ritual_drop_QQmlType_SingletonInstanceInfo__QQmlType_SingletonInstanceInfo_
     QQmlType::SingletonInstanceInfo::Ptr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qurl.h>
+
+//  reads the data member QByteArray
+//      QQmlType::SingletonInstanceInfo::typeName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8QQmlType21SingletonInstanceInfo8typeName(
+    QQmlType::SingletonInstanceInfo *self) {
+  return &self->typeName;
+}
+
+//  writes the data member QByteArray
+//      QQmlType::SingletonInstanceInfo::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlType21SingletonInstanceInfo8typeName(
+    QQmlType::SingletonInstanceInfo *self,
+    const QByteArray *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member QUrl QQmlType::SingletonInstanceInfo::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_8QQmlType21SingletonInstanceInfo3url(
+    QQmlType::SingletonInstanceInfo *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QQmlType::SingletonInstanceInfo::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlType21SingletonInstanceInfo3url(
+    QQmlType::SingletonInstanceInfo *self,
+    const QUrl *value) {
+  self->url = *value;
+}

@@ -97,3 +97,53 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QModbusDeviceIdentification__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QModbusDeviceIdentification::QModbusDeviceIdentification(const
+//      QModbusDeviceIdentification &other)
+extern "C" Q_DECL_EXPORT
+QModbusDeviceIdentification *ritual_ZN27QModbusDeviceIdentificationC1ERKS_(
+    const QModbusDeviceIdentification *other) {
+  return new QModbusDeviceIdentification(*other);
+}
+
+//  reads the data member QMap<int, QByteArray>
+//      QModbusDeviceIdentification::m_objects
+extern "C" Q_DECL_EXPORT
+QMap<int, QByteArray> *ritual_get_27QModbusDeviceIdentification9m_objects(
+    QModbusDeviceIdentification *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QMap<int, QByteArray>
+//      QModbusDeviceIdentification::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QModbusDeviceIdentification9m_objects(
+    QModbusDeviceIdentification *self,
+    const QMap<int, QByteArray> *value) {
+  self->m_objects = *value;
+}
+
+//  reads the data member ConformityLevel
+//      QModbusDeviceIdentification::m_conformityLevel
+extern "C" Q_DECL_EXPORT
+QModbusDeviceIdentification::ConformityLevel ritual_get_27QModbusDeviceIdentification17m_conformityLevel(
+    QModbusDeviceIdentification *self) {
+  return self->m_conformityLevel;
+}
+
+//  writes the data member ConformityLevel
+//      QModbusDeviceIdentification::m_conformityLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QModbusDeviceIdentification17m_conformityLevel(
+    QModbusDeviceIdentification *self,
+    QModbusDeviceIdentification::ConformityLevel value) {
+  self->m_conformityLevel = value;
+}

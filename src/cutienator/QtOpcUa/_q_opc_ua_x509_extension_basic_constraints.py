@@ -171,6 +171,18 @@ class QOpcUaX509ExtensionBasicConstraints(QOpcUaX509Extension):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaX509ExtensionBasicConstraints:
+    """
+    Gives a new QOpcUaX509ExtensionBasicConstraints made by Qt's copy
+    constructor: a C++ QOpcUaX509ExtensionBasicConstraints of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpcUaX509ExtensionBasicConstraints(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaX509ExtensionBasicConstraints:
+    """As '__copy__': C++ copies a QOpcUaX509ExtensionBasicConstraints whole."""
+    return QOpcUaX509ExtensionBasicConstraints(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaX509ExtensionBasicConstraints) -> bool:
     """

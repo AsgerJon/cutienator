@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QFileSelectorPrivate(QObjectPrivate):
   Every function of Qt's QFileSelectorPrivate that has a ritual and that
   Python can call so far, 7 names in all: 'q_func', 'updateSelectors',
   'platformSelectors', 'addStatics', 'removeStatics', 'selectionHelper',
-  'select'. It can be made from Python, in 1 way; see '__init__'.
+  'select'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QFileSelectorPrivate that Python can read are attributes, 1
+  in all: 'extras'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -211,12 +215,30 @@ class QFileSelectorPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileSelectorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  extras = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @extras.GET
+  def _getExtras(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFileSelectorPrivate::extras' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileSelectorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QFileSelectorPrivate::extras
+    address = self.uglySide.call('ritual_get_20QFileSelectorPrivate6extras')
+    return QStringList._cuteInside(address, self)
 
   @overload(str)
   def select(self, filePath: str) -> str:
@@ -246,6 +268,21 @@ class QFileSelectorPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @extras.SET
+  def _setExtras(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QFileSelectorPrivate::extras'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('extras', value, QStringList)
+    #  writes the data member QStringList QFileSelectorPrivate::extras
+    self.uglySide.call(
+        'ritual_set_20QFileSelectorPrivate6extras', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

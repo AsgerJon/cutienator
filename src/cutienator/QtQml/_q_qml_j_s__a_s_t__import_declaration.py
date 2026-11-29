@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,10 @@ class ImportDeclaration(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ImportDeclaration that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::ImportDeclaration that
+  Python can read are attributes, 5 in all: 'importToken',
+  'moduleSpecifierToken', 'moduleSpecifier', 'importClause', 'fromClause';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +92,92 @@ class ImportDeclaration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ImportDeclaration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  importToken = Field()
+  moduleSpecifierToken = Field()
+  moduleSpecifier = Field()
+  importClause = Field()
+  fromClause = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importToken.GET
+  def _getImportToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportDeclaration::importToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ImportDeclaration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ImportDeclaration::importToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ImportDeclaration11importToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @moduleSpecifierToken.GET
+  def _getModuleSpecifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportDeclaration::moduleSpecifierToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ImportDeclaration. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ImportDeclaration::moduleSpecifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ImportDeclaration20moduleSpecifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @moduleSpecifier.GET
+  def _getModuleSpecifier(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::ImportDeclaration::moduleSpecifier'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::ImportDeclaration::moduleSpecifier
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ImportDeclaration15moduleSpecifier',
+    )
+
+  @importClause.GET
+  def _getImportClause(self) -> Optional[QQmlJS.AST.ImportClause]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ImportClause *
+    QQmlJS::AST::ImportDeclaration::importClause'.
+    """
+    #  reads the data member ImportClause *
+    #      QQmlJS::AST::ImportDeclaration::importClause
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ImportDeclaration12importClause',
+    )
+    return QQmlJS.AST.ImportClause._cuteAt(address)
+
+  @fromClause.GET
+  def _getFromClause(self) -> Optional[QQmlJS.AST.FromClause]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::FromClause *
+    QQmlJS::AST::ImportDeclaration::fromClause'.
+    """
+    #  reads the data member FromClause *
+    #      QQmlJS::AST::ImportDeclaration::fromClause
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ImportDeclaration10fromClause',
+    )
+    return QQmlJS.AST.FromClause._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -148,6 +233,88 @@ class ImportDeclaration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importToken.SET
+  def _setImportToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportDeclaration::importToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('importToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ImportDeclaration::importToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ImportDeclaration11importToken',
+        self._valueOf(value),
+    )
+
+  @moduleSpecifierToken.SET
+  def _setModuleSpecifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportDeclaration::moduleSpecifierToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'moduleSpecifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ImportDeclaration::moduleSpecifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ImportDeclaration20moduleSpecifierToken',
+        self._valueOf(value),
+    )
+
+  @moduleSpecifier.SET
+  def _setModuleSpecifier(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::ImportDeclaration::moduleSpecifier'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('moduleSpecifier', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::ImportDeclaration::moduleSpecifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ImportDeclaration15moduleSpecifier', value,
+    )
+
+  @importClause.SET
+  def _setImportClause(self, value: QQmlJS.AST.ImportClause) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ImportClause *
+    QQmlJS::AST::ImportDeclaration::importClause'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ImportClause, NoneType)):
+      raise TypeException(
+          'importClause', value, QQmlJS.AST.ImportClause, NoneType)
+    #  writes the data member ImportClause *
+    #      QQmlJS::AST::ImportDeclaration::importClause
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ImportDeclaration12importClause',
+        self._addressOf(value),
+    )
+
+  @fromClause.SET
+  def _setFromClause(self, value: QQmlJS.AST.FromClause) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::FromClause *
+    QQmlJS::AST::ImportDeclaration::fromClause'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.FromClause, NoneType)):
+      raise TypeException(
+          'fromClause', value, QQmlJS.AST.FromClause, NoneType)
+    #  writes the data member FromClause *
+    #      QQmlJS::AST::ImportDeclaration::fromClause
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ImportDeclaration10fromClause',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

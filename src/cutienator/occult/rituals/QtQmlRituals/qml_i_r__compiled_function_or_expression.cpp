@@ -19,3 +19,123 @@ void ritual_ZN5QmlIR28CompiledFunctionOrExpressionD1Ev(
     QmlIR::CompiledFunctionOrExpression *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QmlIR::CompiledFunctionOrExpression::CompiledFunctionOrExpression(const
+//      QmlIR::CompiledFunctionOrExpression &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::CompiledFunctionOrExpression *ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1ERKS0_(
+    const QmlIR::CompiledFunctionOrExpression *other) {
+  return new QmlIR::CompiledFunctionOrExpression(*other);
+}
+
+//  reads the data member QQmlJS::AST::Node *
+//      QmlIR::CompiledFunctionOrExpression::parentNode
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_5QmlIR28CompiledFunctionOrExpression10parentNode(
+    QmlIR::CompiledFunctionOrExpression *self) {
+  return self->parentNode;
+}
+
+//  writes the data member QQmlJS::AST::Node *
+//      QmlIR::CompiledFunctionOrExpression::parentNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR28CompiledFunctionOrExpression10parentNode(
+    QmlIR::CompiledFunctionOrExpression *self,
+    QQmlJS::AST::Node *value) {
+  self->parentNode = value;
+}
+
+//  reads the data member QQmlJS::AST::Node *
+//      QmlIR::CompiledFunctionOrExpression::node
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_5QmlIR28CompiledFunctionOrExpression4node(
+    QmlIR::CompiledFunctionOrExpression *self) {
+  return self->node;
+}
+
+//  writes the data member QQmlJS::AST::Node *
+//      QmlIR::CompiledFunctionOrExpression::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR28CompiledFunctionOrExpression4node(
+    QmlIR::CompiledFunctionOrExpression *self,
+    QQmlJS::AST::Node *value) {
+  self->node = value;
+}
+
+//  reads the data member quint32
+//      QmlIR::CompiledFunctionOrExpression::nameIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5QmlIR28CompiledFunctionOrExpression9nameIndex(
+    QmlIR::CompiledFunctionOrExpression *self) {
+  return self->nameIndex;
+}
+
+//  writes the data member quint32
+//      QmlIR::CompiledFunctionOrExpression::nameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR28CompiledFunctionOrExpression9nameIndex(
+    QmlIR::CompiledFunctionOrExpression *self,
+    quint32 value) {
+  self->nameIndex = value;
+}
+
+//  reads the data member CompiledFunctionOrExpression *
+//      QmlIR::CompiledFunctionOrExpression::next
+extern "C" Q_DECL_EXPORT
+QmlIR::CompiledFunctionOrExpression *ritual_get_5QmlIR28CompiledFunctionOrExpression4next(
+    QmlIR::CompiledFunctionOrExpression *self) {
+  return self->next;
+}
+
+//  writes the data member CompiledFunctionOrExpression *
+//      QmlIR::CompiledFunctionOrExpression::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR28CompiledFunctionOrExpression4next(
+    QmlIR::CompiledFunctionOrExpression *self,
+    QmlIR::CompiledFunctionOrExpression *value) {
+  self->next = value;
+}
+
+//  QList<QmlIR::CompiledFunctionOrExpression>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::CompiledFunctionOrExpression> *ritual_list_make_QmlIR__CompiledFunctionOrExpression() {
+  return new QList<QmlIR::CompiledFunctionOrExpression>();
+}
+
+//  void QList<QmlIR::CompiledFunctionOrExpression>::append(const
+//      QmlIR::CompiledFunctionOrExpression &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QmlIR__CompiledFunctionOrExpression(
+    QList<QmlIR::CompiledFunctionOrExpression> *self,
+    const QmlIR::CompiledFunctionOrExpression *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QmlIR::CompiledFunctionOrExpression>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QmlIR__CompiledFunctionOrExpression(
+    const QList<QmlIR::CompiledFunctionOrExpression> *self) {
+  return self->size();
+}
+
+//  const QmlIR::CompiledFunctionOrExpression
+//      &QList<QmlIR::CompiledFunctionOrExpression>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QmlIR::CompiledFunctionOrExpression *ritual_list_at_QmlIR__CompiledFunctionOrExpression(
+    const QList<QmlIR::CompiledFunctionOrExpression> *self,
+    long long index) {
+  return new QmlIR::CompiledFunctionOrExpression(self->at(index));
+}
+
+//  QList<QmlIR::CompiledFunctionOrExpression>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QmlIR__CompiledFunctionOrExpression(
+    QList<QmlIR::CompiledFunctionOrExpression> *self) {
+  delete self;
+}

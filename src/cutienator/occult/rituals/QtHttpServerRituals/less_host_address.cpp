@@ -79,3 +79,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15LessHostAddressD1Ev(LessHostAddress *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  LessHostAddress::LessHostAddress()
+extern "C" Q_DECL_EXPORT
+LessHostAddress *ritual_ZN15LessHostAddressC1Ev() {
+  return new LessHostAddress();
+}
+
+//  LessHostAddress::LessHostAddress(const LessHostAddress &other)
+extern "C" Q_DECL_EXPORT
+LessHostAddress *ritual_ZN15LessHostAddressC1ERKS_(
+    const LessHostAddress *other) {
+  return new LessHostAddress(*other);
+}

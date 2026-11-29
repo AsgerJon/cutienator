@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList
 from . import QQmlCompilePass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +59,9 @@ class QQmlCustomParserScriptIndexer(QQmlCompilePass):
   Every function of Qt's QQmlCustomParserScriptIndexer that has a ritual and
   that Python can call so far, 2 names in all:
   'annotateBindingsWithScriptStrings', 'scanObjectRecursively'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlCustomParserScriptIndexer that Python can read are attributes, 2 in
+  all: 'qmlObjects', 'customParsers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +113,46 @@ class QQmlCustomParserScriptIndexer(QQmlCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlCustomParserScriptIndexer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qmlObjects = Field()
+  customParsers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlObjects.GET
+  def _getQmlObjects(self) -> QList[QmlIR.Object]:
+    """
+    Reads Qt's data member 'const QList<QmlIR::Object *> &
+    QQmlCustomParserScriptIndexer::qmlObjects'.
+    """
+    #  reads the data member const QList<QmlIR::Object *> &
+    #      QQmlCustomParserScriptIndexer::qmlObjects
+    address = self.uglySide.call(
+        'ritual_get_29QQmlCustomParserScriptIndexer10qmlObjects',
+    )
+    return QList[QmlIR.Object]._cuteOwning(address)
+
+  @customParsers.GET
+  def _getCustomParsers(self) -> QHash[int, QQmlCustomParser]:
+    """
+    Reads Qt's data member 'const QHash<int, QQmlCustomParser *> &
+    QQmlCustomParserScriptIndexer::customParsers'.
+    """
+    #  reads the data member const QHash<int, QQmlCustomParser *> &
+    #      QQmlCustomParserScriptIndexer::customParsers
+    address = self.uglySide.call(
+        'ritual_get_29QQmlCustomParserScriptIndexer13customParsers',
+    )
+    from . import QQmlCustomParser
+    return QHash[int, QQmlCustomParser]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +165,18 @@ class QQmlCustomParserScriptIndexer(QQmlCompilePass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlCustomParserScriptIndexer:
+    """
+    Gives a new QQmlCustomParserScriptIndexer made by Qt's copy constructor:
+    a C++ QQmlCustomParserScriptIndexer of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlCustomParserScriptIndexer(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlCustomParserScriptIndexer:
+    """As '__copy__': C++ copies a QQmlCustomParserScriptIndexer whole."""
+    return QQmlCustomParserScriptIndexer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +205,30 @@ class QQmlCustomParserScriptIndexer(QQmlCompilePass):
     self._noteCreation(QQmlCustomParserScriptIndexer, lambda: Rituals.call(
         'ritual_ZN29QQmlCustomParserScriptIndexerC1EP16QQmlTypeCompiler',
         self._addressOf(typeCompiler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlCustomParserScriptIndexer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlCustomParserScriptIndexer::QQmlCustomParserScriptIndexer(const
+    QQmlCustomParserScriptIndexer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcustomparserscriptindexer.html
+
+    Parameters
+    ----------
+
+    other : QQmlCustomParserScriptIndexer
+      Passed on as a value: Qt reads the C++ QQmlCustomParserScriptIndexer,
+      which stays Python's own.
+    """
+    #  QQmlCustomParserScriptIndexer::QQmlCustomParserScriptIndexer(const
+    #      QQmlCustomParserScriptIndexer &other)
+    self._noteCreation(QQmlCustomParserScriptIndexer, lambda: Rituals.call(
+        'ritual_ZN29QQmlCustomParserScriptIndexerC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

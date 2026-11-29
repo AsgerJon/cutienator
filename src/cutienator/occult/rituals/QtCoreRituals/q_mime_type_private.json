@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN16QMimeTypePrivateC1Ev": ["address"],
     "ritual_ZN16QMimeTypePrivateC1ERK7QString": ["address", "text"],
-    "ritual_ZN16QMimeTypePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QMimeTypePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN16QMimeTypePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_16QMimeTypePrivate4name": ["text", "address"],
+    "ritual_set_16QMimeTypePrivate4name": ["nothing", "address", "text"]
   }
 }

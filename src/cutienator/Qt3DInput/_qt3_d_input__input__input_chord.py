@@ -16,14 +16,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -43,16 +46,12 @@ class InputChord(Qt3DInput.Input.AbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::Input::InputChord that has a ritual and
-  that Python can call so far, 8 names in all: 'cleanup', 'timeout',
-  'startTime', 'setStartTime', 'reset', 'actionTriggered',
+  that Python can call so far, 9 names in all: 'cleanup', 'chords',
+  'timeout', 'startTime', 'setStartTime', 'reset', 'actionTriggered',
   'syncFromFrontEnd', 'process'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DCore::QNodeId> Qt3DInput::Input::InputChord::chords()
-    const': gives a type Python has no way to take yet.
+  '__init__'. The data members of Qt's Qt3DInput::Input::InputChord that
+  Python can read are attributes, 4 in all: 'm_chords', 'm_inputsToTrigger',
+  'm_timeout', 'm_startTime'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -65,9 +64,6 @@ class InputChord(Qt3DInput.Input.AbstractActionInput):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DInput::Input::InputChord.
-  - Each name of Qt's Qt3DInput::Input::InputChord that has no cute function
-    yet, 'chords', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,12 +83,94 @@ class InputChord(Qt3DInput.Input.AbstractActionInput):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::InputChord, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_chords = Field()
+  m_inputsToTrigger = Field()
+  m_timeout = Field()
+  m_startTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_chords.GET
+  def _getM_chords(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputChord::m_chords' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DInput::Input::InputChord. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputChord::m_chords
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input10InputChord8m_chords',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_inputsToTrigger.GET
+  def _getM_inputsToTrigger(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputChord::m_inputsToTrigger' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::Input::InputChord. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputChord::m_inputsToTrigger
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input10InputChord17m_inputsToTrigger',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_timeout.GET
+  def _getM_timeout(self) -> int:
+    """
+    Reads Qt's data member 'qint64 Qt3DInput::Input::InputChord::m_timeout'.
+    """
+    #  reads the data member qint64 Qt3DInput::Input::InputChord::m_timeout
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input10InputChord9m_timeout',
+    )
+
+  @m_startTime.GET
+  def _getM_startTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DInput::Input::InputChord::m_startTime'.
+    """
+    #  reads the data member qint64 Qt3DInput::Input::InputChord::m_startTime
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input10InputChord11m_startTime',
+    )
+
+  def chords(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputChord::chords() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-inputchord.html#chords
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId> Qt3DInput::Input::InputChord::chords() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput5Input10InputChord6chordsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def timeout(self) -> int:
     """
@@ -121,6 +199,71 @@ class InputChord(Qt3DInput.Input.AbstractActionInput):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_chords.SET
+  def _setM_chords(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputChord::m_chords'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_chords', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputChord::m_chords
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input10InputChord8m_chords',
+        self._valueOf(value),
+    )
+
+  @m_inputsToTrigger.SET
+  def _setM_inputsToTrigger(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputChord::m_inputsToTrigger'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_inputsToTrigger', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputChord::m_inputsToTrigger
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input10InputChord17m_inputsToTrigger',
+        self._valueOf(value),
+    )
+
+  @m_timeout.SET
+  def _setM_timeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 Qt3DInput::Input::InputChord::m_timeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeout', value, int)
+    #  writes the data member qint64 Qt3DInput::Input::InputChord::m_timeout
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input10InputChord9m_timeout', value,
+    )
+
+  @m_startTime.SET
+  def _setM_startTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DInput::Input::InputChord::m_startTime'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startTime', value, int)
+    #  writes the data member qint64
+    #      Qt3DInput::Input::InputChord::m_startTime
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input10InputChord11m_startTime', value,
+    )
 
   @overload(int)
   def setStartTime(self, time: int) -> None:
@@ -304,14 +447,3 @@ class InputChord(Qt3DInput.Input.AbstractActionInput):
     return self.uglySide.call(
         ritual, self._addressOf(inputHandler), currentTime,
     )
-
-  @staticmethod
-  def chords(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId> Qt3DInput::Input::InputChord::chords()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.Input.InputChord.chords' has no cute function yet. Qt's "
-        "'QList<Qt3DCore::QNodeId> Qt3DInput::Input::InputChord::chords() "
-        "const': gives a type Python has no way to take yet.")

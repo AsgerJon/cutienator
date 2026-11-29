@@ -37,6 +37,15 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN15QGraphAnimation16animatingChangedEv": ["nothing", "address"],
-    "ritual_take_QGraphAnimation": ["bool", "address", "chars", "address"]
+    "ritual_take_QGraphAnimation": ["bool", "address", "chars", "address"],
+    "ritual_get_15QGraphAnimation11m_animating": ["int", "address"],
+    "ritual_set_15QGraphAnimation11m_animating": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QGraphAnimation_ptr": ["address"],
+    "ritual_list_add_QGraphAnimation_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QGraphAnimation_ptr": ["long long", "address"],
+    "ritual_list_at_QGraphAnimation_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QGraphAnimation_ptr": ["nothing", "address"]
   }
 }

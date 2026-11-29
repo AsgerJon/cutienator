@@ -11,6 +11,16 @@
     "ritual_ZN22QPropertyChangeTrigger7triggerEP17QPropertyObserverP20QUntypedPropertyData": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK22QPropertyChangeTrigger8propertyEv": ["address", "address"]
+    "ritual_ZNK22QPropertyChangeTrigger8propertyEv": ["address", "address"],
+    "ritual_get_22QPropertyChangeTrigger12m_expression": [
+      "address", "address"
+    ],
+    "ritual_set_22QPropertyChangeTrigger12m_expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPropertyChangeTrigger13propertyIndex": ["int", "address"],
+    "ritual_set_22QPropertyChangeTrigger13propertyIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

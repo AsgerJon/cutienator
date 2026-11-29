@@ -116,3 +116,84 @@ void ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataD1Ev(
     qdesigner_internal::PropertySheetTranslatableData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::PropertySheetTranslatableData::PropertySheetTranslata
+//      bleData(const qdesigner_internal::PropertySheetTranslatableData
+//      &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetTranslatableData *ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataC1ERKS0_(
+    const qdesigner_internal::PropertySheetTranslatableData *other) {
+  return new qdesigner_internal::PropertySheetTranslatableData(*other);
+}
+
+//  reads the data member bool
+//      qdesigner_internal::PropertySheetTranslatableData::m_translatable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal29PropertySheetTranslatableData14m_translatable(
+    qdesigner_internal::PropertySheetTranslatableData *self) {
+  return self->m_translatable;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::PropertySheetTranslatableData::m_translatable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal29PropertySheetTranslatableData14m_translatable(
+    qdesigner_internal::PropertySheetTranslatableData *self,
+    bool value) {
+  self->m_translatable = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PropertySheetTranslatableData::m_disambiguation
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal29PropertySheetTranslatableData16m_disambiguation(
+    qdesigner_internal::PropertySheetTranslatableData *self) {
+  return new QString(self->m_disambiguation);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PropertySheetTranslatableData::m_disambiguation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal29PropertySheetTranslatableData16m_disambiguation(
+    qdesigner_internal::PropertySheetTranslatableData *self,
+    const QString *value) {
+  self->m_disambiguation = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PropertySheetTranslatableData::m_comment
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal29PropertySheetTranslatableData9m_comment(
+    qdesigner_internal::PropertySheetTranslatableData *self) {
+  return new QString(self->m_comment);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PropertySheetTranslatableData::m_comment
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal29PropertySheetTranslatableData9m_comment(
+    qdesigner_internal::PropertySheetTranslatableData *self,
+    const QString *value) {
+  self->m_comment = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::PropertySheetTranslatableData::m_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal29PropertySheetTranslatableData4m_id(
+    qdesigner_internal::PropertySheetTranslatableData *self) {
+  return new QString(self->m_id);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::PropertySheetTranslatableData::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal29PropertySheetTranslatableData4m_id(
+    qdesigner_internal::PropertySheetTranslatableData *self,
+    const QString *value) {
+  self->m_id = *value;
+}

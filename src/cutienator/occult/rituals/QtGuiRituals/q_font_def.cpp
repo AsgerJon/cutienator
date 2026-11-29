@@ -151,3 +151,199 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QFontDefD1Ev(QFontDef *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QFontDef::QFontDef(const QFontDef &other)
+extern "C" Q_DECL_EXPORT
+QFontDef *ritual_ZN8QFontDefC1ERKS_(const QFontDef *other) {
+  return new QFontDef(*other);
+}
+
+//  reads the data member QStringList QFontDef::families
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QFontDef8families(QFontDef *self) {
+  return &self->families;
+}
+
+//  writes the data member QStringList QFontDef::families
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef8families(
+    QFontDef *self,
+    const QList<QString> *value) {
+  self->families = *value;
+}
+
+//  reads the data member QString QFontDef::styleName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QFontDef9styleName(QFontDef *self) {
+  return new QString(self->styleName);
+}
+
+//  writes the data member QString QFontDef::styleName
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef9styleName(QFontDef *self, const QString *value) {
+  self->styleName = *value;
+}
+
+//  reads the data member QStringList QFontDef::fallBackFamilies
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QFontDef16fallBackFamilies(QFontDef *self) {
+  return &self->fallBackFamilies;
+}
+
+//  writes the data member QStringList QFontDef::fallBackFamilies
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef16fallBackFamilies(
+    QFontDef *self,
+    const QList<QString> *value) {
+  self->fallBackFamilies = *value;
+}
+
+//  reads the data member qreal QFontDef::pointSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8QFontDef9pointSize(QFontDef *self) {
+  return self->pointSize;
+}
+
+//  writes the data member qreal QFontDef::pointSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef9pointSize(QFontDef *self, qreal value) {
+  self->pointSize = value;
+}
+
+//  reads the data member qreal QFontDef::pixelSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8QFontDef9pixelSize(QFontDef *self) {
+  return self->pixelSize;
+}
+
+//  writes the data member qreal QFontDef::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef9pixelSize(QFontDef *self, qreal value) {
+  self->pixelSize = value;
+}
+
+//  reads the data member uint QFontDef::styleStrategy
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef13styleStrategy(QFontDef *self) {
+  return self->styleStrategy;
+}
+
+//  writes the data member uint QFontDef::styleStrategy
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef13styleStrategy(QFontDef *self, uint value) {
+  self->styleStrategy = value;
+}
+
+//  reads the data member uint QFontDef::stretch
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef7stretch(QFontDef *self) {
+  return self->stretch;
+}
+
+//  writes the data member uint QFontDef::stretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef7stretch(QFontDef *self, uint value) {
+  self->stretch = value;
+}
+
+//  reads the data member uint QFontDef::style
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef5style(QFontDef *self) {
+  return self->style;
+}
+
+//  writes the data member uint QFontDef::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef5style(QFontDef *self, uint value) {
+  self->style = value;
+}
+
+//  reads the data member uint QFontDef::hintingPreference
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef17hintingPreference(QFontDef *self) {
+  return self->hintingPreference;
+}
+
+//  writes the data member uint QFontDef::hintingPreference
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef17hintingPreference(QFontDef *self, uint value) {
+  self->hintingPreference = value;
+}
+
+//  reads the data member uint QFontDef::styleHint
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef9styleHint(QFontDef *self) {
+  return self->styleHint;
+}
+
+//  writes the data member uint QFontDef::styleHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef9styleHint(QFontDef *self, uint value) {
+  self->styleHint = value;
+}
+
+//  reads the data member uint QFontDef::weight
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef6weight(QFontDef *self) {
+  return self->weight;
+}
+
+//  writes the data member uint QFontDef::weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef6weight(QFontDef *self, uint value) {
+  self->weight = value;
+}
+
+//  reads the data member uint QFontDef::fixedPitch
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef10fixedPitch(QFontDef *self) {
+  return self->fixedPitch;
+}
+
+//  writes the data member uint QFontDef::fixedPitch
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef10fixedPitch(QFontDef *self, uint value) {
+  self->fixedPitch = value;
+}
+
+//  reads the data member uint QFontDef::ignorePitch
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef11ignorePitch(QFontDef *self) {
+  return self->ignorePitch;
+}
+
+//  writes the data member uint QFontDef::ignorePitch
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef11ignorePitch(QFontDef *self, uint value) {
+  self->ignorePitch = value;
+}
+
+//  reads the data member uint QFontDef::fixedPitchComputed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef18fixedPitchComputed(QFontDef *self) {
+  return self->fixedPitchComputed;
+}
+
+//  writes the data member uint QFontDef::fixedPitchComputed
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef18fixedPitchComputed(QFontDef *self, uint value) {
+  self->fixedPitchComputed = value;
+}
+
+//  reads the data member uint QFontDef::reserved
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QFontDef8reserved(QFontDef *self) {
+  return self->reserved;
+}
+
+//  writes the data member uint QFontDef::reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QFontDef8reserved(QFontDef *self, uint value) {
+  self->reserved = value;
+}

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -43,8 +46,11 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
   'signaturesAreEnforced', 'setValueTypesAreAddressable',
   'valueTypesAreAddressable', 'setValueTypesAreAssertable',
   'valueTypesAreAssertable', 'clear', 'existsAnywhereInDocument',
-  'confidence'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'confidence'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QQmlJSScopesById that Python can read are attributes,
+  4 in all: 'm_componentsAreBound', 'm_signaturesAreEnforced',
+  'm_valueTypesAreAddressable', 'm_valueTypesAreAssertable'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +77,7 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 3 a template.
+  3 of the 22 functions Qt declares: 3 a template.
 
   What to expect
   --------------
@@ -140,9 +146,10 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlJSScopesById::IdWithScope yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlJSScopesById::IdWithScope yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlJSScopesById::IdWithScope that Python can read are attributes, 1 in
+    all: 'id'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -187,6 +194,13 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlJSScopesById::IdWithScope, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    id = Field()
 
     #  Virtual Variables
 
@@ -194,9 +208,32 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @id.GET
+    def _getId(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlJSScopesById::IdWithScope::id'.
+      """
+      #  reads the data member QString QQmlJSScopesById::IdWithScope::id
+      return self.uglySide.call(
+          'ritual_get_16QQmlJSScopesById11IdWithScope2id',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @id.SET
+    def _setId(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlJSScopesById::IdWithScope::id'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('id', value, str)
+      #  writes the data member QString QQmlJSScopesById::IdWithScope::id
+      self.uglySide.call(
+          'ritual_set_16QQmlJSScopesById11IdWithScope2id', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,9 +243,61 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IdWithScope:
+      """
+      Gives a new QQmlJSScopesById::IdWithScope made by Qt's copy
+      constructor: a C++ QQmlJSScopesById::IdWithScope of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlJSScopesById.IdWithScope(self)
+
+    def __deepcopy__(self, memo: dict) -> IdWithScope:
+      """As '__copy__': C++ copies a QQmlJSScopesById::IdWithScope whole."""
+      return QQmlJSScopesById.IdWithScope(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScopesById::IdWithScope::IdWithScope()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscopesbyid-idwithscope.html#IdWithScope
+      """
+      #  QQmlJSScopesById::IdWithScope::IdWithScope()
+      self._noteCreation(QQmlJSScopesById.IdWithScope, lambda: Rituals.call(
+          'ritual_ZN16QQmlJSScopesById11IdWithScopeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlJSScopesById.IdWithScope) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSScopesById::IdWithScope::IdWithScope(const
+      QQmlJSScopesById::IdWithScope &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsscopesbyid-idwithscope.html#IdWithScope
+
+      Parameters
+      ----------
+
+      other : QQmlJSScopesById.IdWithScope
+        Passed on as a value: Qt reads the C++ QQmlJSScopesById::IdWithScope,
+        which stays Python's own.
+      """
+      #  QQmlJSScopesById::IdWithScope::IdWithScope(const
+      #      QQmlJSScopesById::IdWithScope &other)
+      self._noteCreation(QQmlJSScopesById.IdWithScope, lambda: Rituals.call(
+          'ritual_ZN16QQmlJSScopesById11IdWithScopeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,12 +379,64 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSScopesById, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_componentsAreBound = Field()
+  m_signaturesAreEnforced = Field()
+  m_valueTypesAreAddressable = Field()
+  m_valueTypesAreAssertable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_componentsAreBound.GET
+  def _getM_componentsAreBound(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSScopesById::m_componentsAreBound'.
+    """
+    #  reads the data member bool QQmlJSScopesById::m_componentsAreBound
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSScopesById20m_componentsAreBound',
+    )
+
+  @m_signaturesAreEnforced.GET
+  def _getM_signaturesAreEnforced(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSScopesById::m_signaturesAreEnforced'.
+    """
+    #  reads the data member bool QQmlJSScopesById::m_signaturesAreEnforced
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSScopesById23m_signaturesAreEnforced',
+    )
+
+  @m_valueTypesAreAddressable.GET
+  def _getM_valueTypesAreAddressable(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJSScopesById::m_valueTypesAreAddressable'.
+    """
+    #  reads the data member bool
+    #      QQmlJSScopesById::m_valueTypesAreAddressable
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSScopesById26m_valueTypesAreAddressable',
+    )
+
+  @m_valueTypesAreAssertable.GET
+  def _getM_valueTypesAreAssertable(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJSScopesById::m_valueTypesAreAssertable'.
+    """
+    #  reads the data member bool QQmlJSScopesById::m_valueTypesAreAssertable
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSScopesById25m_valueTypesAreAssertable',
+    )
 
   def componentsAreBound(self) -> bool:
     """
@@ -370,6 +511,62 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_componentsAreBound.SET
+  def _setM_componentsAreBound(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSScopesById::m_componentsAreBound'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentsAreBound', value, bool)
+    #  writes the data member bool QQmlJSScopesById::m_componentsAreBound
+    self.uglySide.call(
+        'ritual_set_16QQmlJSScopesById20m_componentsAreBound', value,
+    )
+
+  @m_signaturesAreEnforced.SET
+  def _setM_signaturesAreEnforced(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSScopesById::m_signaturesAreEnforced'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_signaturesAreEnforced', value, bool)
+    #  writes the data member bool QQmlJSScopesById::m_signaturesAreEnforced
+    self.uglySide.call(
+        'ritual_set_16QQmlJSScopesById23m_signaturesAreEnforced', value,
+    )
+
+  @m_valueTypesAreAddressable.SET
+  def _setM_valueTypesAreAddressable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJSScopesById::m_valueTypesAreAddressable'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valueTypesAreAddressable', value, bool)
+    #  writes the data member bool
+    #      QQmlJSScopesById::m_valueTypesAreAddressable
+    self.uglySide.call(
+        'ritual_set_16QQmlJSScopesById26m_valueTypesAreAddressable', value,
+    )
+
+  @m_valueTypesAreAssertable.SET
+  def _setM_valueTypesAreAssertable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJSScopesById::m_valueTypesAreAssertable'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valueTypesAreAssertable', value, bool)
+    #  writes the data member bool
+    #      QQmlJSScopesById::m_valueTypesAreAssertable
+    self.uglySide.call(
+        'ritual_set_16QQmlJSScopesById25m_valueTypesAreAssertable', value,
+    )
 
   @overload(bool)
   def setComponentsAreBound(self, bound: bool) -> None:
@@ -460,9 +657,56 @@ class QQmlJSScopesById(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSScopesById:
+    """
+    Gives a new QQmlJSScopesById made by Qt's copy constructor: a C++
+    QQmlJSScopesById of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSScopesById(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSScopesById:
+    """As '__copy__': C++ copies a QQmlJSScopesById whole."""
+    return QQmlJSScopesById(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSScopesById::QQmlJSScopesById()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsscopesbyid.html#QQmlJSScopesById
+    """
+    #  QQmlJSScopesById::QQmlJSScopesById()
+    self._noteCreation(QQmlJSScopesById, lambda: Rituals.call(
+        'ritual_ZN16QQmlJSScopesByIdC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSScopesById) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSScopesById::QQmlJSScopesById(const
+    QQmlJSScopesById &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsscopesbyid.html#QQmlJSScopesById
+
+    Parameters
+    ----------
+
+    other : QQmlJSScopesById
+      Passed on as a value: Qt reads the C++ QQmlJSScopesById, which stays
+      Python's own.
+    """
+    #  QQmlJSScopesById::QQmlJSScopesById(const QQmlJSScopesById &other)
+    self._noteCreation(QQmlJSScopesById, lambda: Rituals.call(
+        'ritual_ZN16QQmlJSScopesByIdC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

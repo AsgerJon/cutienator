@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQmlProtobufFixed64ListForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QQmlProtobufFixed64ListForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlProtobufFixed64ListForeign yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQmlProtobufFixed64ListForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +54,7 @@ class QQmlProtobufFixed64ListForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -108,9 +111,61 @@ class QQmlProtobufFixed64ListForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlProtobufFixed64ListForeign:
+    """
+    Gives a new QQmlProtobufFixed64ListForeign made by Qt's copy constructor:
+    a C++ QQmlProtobufFixed64ListForeign of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlProtobufFixed64ListForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlProtobufFixed64ListForeign:
+    """As '__copy__': C++ copies a QQmlProtobufFixed64ListForeign whole."""
+    return QQmlProtobufFixed64ListForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlProtobufFixed64ListForeign::QQmlProtobufFixed64ListForeign()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprotobuffixed64listforeign.html
+    """
+    #  QQmlProtobufFixed64ListForeign::QQmlProtobufFixed64ListForeign()
+    self._noteCreation(QQmlProtobufFixed64ListForeign, lambda: Rituals.call(
+        'ritual_ZN30QQmlProtobufFixed64ListForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlProtobufFixed64ListForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlProtobufFixed64ListForeign::QQmlProtobufFixed64ListForeign(const
+    QQmlProtobufFixed64ListForeign &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprotobuffixed64listforeign.html
+
+    Parameters
+    ----------
+
+    other : QQmlProtobufFixed64ListForeign
+      Passed on as a value: Qt reads the C++ QQmlProtobufFixed64ListForeign,
+      which stays Python's own.
+    """
+    #  QQmlProtobufFixed64ListForeign::QQmlProtobufFixed64ListForeign(const
+    #      QQmlProtobufFixed64ListForeign &other)
+    self._noteCreation(QQmlProtobufFixed64ListForeign, lambda: Rituals.call(
+        'ritual_ZN30QQmlProtobufFixed64ListForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

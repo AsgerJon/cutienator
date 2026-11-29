@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -32,7 +33,7 @@ class quint24(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's quint24 yet. It can be made from Python, in 2 ways; see
+  No function of Qt's quint24 yet. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -102,6 +103,17 @@ class quint24(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> quint24:
+    """
+    Gives a new quint24 made by Qt's copy constructor: a C++ quint24 of its
+    own, which Python owns, holding what this one holds.
+    """
+    return quint24(self)
+
+  def __deepcopy__(self, memo: dict) -> quint24:
+    """As '__copy__': C++ copies a quint24 whole."""
+    return quint24(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +148,26 @@ class quint24(CuteMixin, metaclass=MetaCute):
     #  quint24::quint24(uint value)
     self._noteCreation(quint24, lambda: Rituals.call(
         'ritual_ZN7quint24C1Ej', value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: quint24) -> None:
+    """
+    Notes what was given, for Qt's 'quint24::quint24(const quint24 &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/quint24.html#quint24
+
+    Parameters
+    ----------
+
+    other : quint24
+      Passed on as a value: Qt reads the C++ quint24, which stays Python's
+      own.
+    """
+    #  quint24::quint24(const quint24 &other)
+    self._noteCreation(quint24, lambda: Rituals.call(
+        'ritual_ZN7quint24C1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QPaintEngine, QPainter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -905,6 +905,48 @@ class QPaintEngineEx(QPaintEngine):
           'izeModeE')
     self.uglySide.call(ritual, self._valueOf(rect), xrad, yrad, mode.value)
 
+  @overload(QList[QRect])
+  def drawRects(self, rects: QList[QRect]) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawRects(const QList<QRect> &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRect]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngineEx::drawRects(const QList<QRect> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx9drawRectsEPK5QRecti',
+        self._valueOf(rects),
+    )
+
+  @overload(QList[QRectF])
+  def drawRects(self, rects: QList[QRectF]) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawRects(const QList<QRectF> &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRectF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngineEx::drawRects(const QList<QRectF> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx9drawRectsEPK6QRectFi',
+        self._valueOf(rects),
+    )
+
   @overload(QRect, int)
   @overload(NoneType, int)
   def drawRects(self, rects: Optional[QRect], rectCount: int) -> None:
@@ -925,10 +967,10 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as it is.
     """
     #  void QPaintEngineEx::drawRects(const QRect *rects, int rectCount)
-    ritual = 'ritual_ZN14QPaintEngineEx9drawRectsEPK5QRecti'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QPaintEngineEx9drawRectsEPK5QRecti'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN14QPaintEngineEx9drawRectsEPK5QRecti',
+        self._addressOf(rects), rectCount,
+    )
 
   @overload(QRectF, int)
   def drawRects(self, rects: Optional[QRectF], rectCount: int) -> None:
@@ -949,10 +991,52 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as it is.
     """
     #  void QPaintEngineEx::drawRects(const QRectF *rects, int rectCount)
-    ritual = 'ritual_ZN14QPaintEngineEx9drawRectsEPK6QRectFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QPaintEngineEx9drawRectsEPK6QRectFi'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN14QPaintEngineEx9drawRectsEPK6QRectFi',
+        self._addressOf(rects), rectCount,
+    )
+
+  @overload(QList[QLine])
+  def drawLines(self, lines: QList[QLine]) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawLines(const QList<QLine> &lines)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawLines
+
+    Parameters
+    ----------
+
+    lines : QList[QLine]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngineEx::drawLines(const QList<QLine> &lines)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx9drawLinesEPK5QLinei',
+        self._valueOf(lines),
+    )
+
+  @overload(QList[QLineF])
+  def drawLines(self, lines: QList[QLineF]) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawLines(const QList<QLineF> &lines)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawLines
+
+    Parameters
+    ----------
+
+    lines : QList[QLineF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngineEx::drawLines(const QList<QLineF> &lines)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx9drawLinesEPK6QLineFi',
+        self._valueOf(lines),
+    )
 
   @overload(QLine, int)
   @overload(NoneType, int)
@@ -974,10 +1058,10 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as it is.
     """
     #  void QPaintEngineEx::drawLines(const QLine *lines, int lineCount)
-    ritual = 'ritual_ZN14QPaintEngineEx9drawLinesEPK5QLinei'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QPaintEngineEx9drawLinesEPK5QLinei'
-    self.uglySide.call(ritual, self._addressOf(lines), lineCount)
+    self.uglySide.call(
+        'ritual_own_ZN14QPaintEngineEx9drawLinesEPK5QLinei',
+        self._addressOf(lines), lineCount,
+    )
 
   @overload(QLineF, int)
   def drawLines(self, lines: Optional[QLineF], lineCount: int) -> None:
@@ -998,10 +1082,10 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as it is.
     """
     #  void QPaintEngineEx::drawLines(const QLineF *lines, int lineCount)
-    ritual = 'ritual_ZN14QPaintEngineEx9drawLinesEPK6QLineFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QPaintEngineEx9drawLinesEPK6QLineFi'
-    self.uglySide.call(ritual, self._addressOf(lines), lineCount)
+    self.uglySide.call(
+        'ritual_own_ZN14QPaintEngineEx9drawLinesEPK6QLineFi',
+        self._addressOf(lines), lineCount,
+    )
 
   @overload(QRectF)
   def drawEllipse(self, r: QRectF) -> None:
@@ -1062,6 +1146,50 @@ class QPaintEngineEx(QPaintEngine):
       ritual = 'ritual_own_ZN14QPaintEngineEx8drawPathERK12QPainterPath'
     self.uglySide.call(ritual, self._valueOf(path))
 
+  @overload(QList[QPointF])
+  def drawPoints(self, points: QList[QPointF]) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawPoints(const QList<QPointF>
+    &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngineEx::drawPoints(const QList<QPointF> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx10drawPointsEPK7QPointFi',
+        self._valueOf(points),
+    )
+
+  @overload(QList[QPoint])
+  def drawPoints(self, points: QList[QPoint]) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawPoints(const QList<QPoint>
+    &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngineEx::drawPoints(const QList<QPoint> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx10drawPointsEPK6QPointi',
+        self._valueOf(points),
+    )
+
   @overload(QPointF, int)
   @overload(NoneType, int)
   def drawPoints(self, points: Optional[QPointF], pointCount: int) -> None:
@@ -1082,11 +1210,9 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as it is.
     """
     #  void QPaintEngineEx::drawPoints(const QPointF *points, int pointCount)
-    ritual = 'ritual_ZN14QPaintEngineEx10drawPointsEPK7QPointFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QPaintEngineEx10drawPointsEPK7QPointFi'
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_own_ZN14QPaintEngineEx10drawPointsEPK7QPointFi',
+        self._addressOf(points, 'QPointF'), pointCount,
     )
 
   @overload(QPoint, int)
@@ -1108,10 +1234,72 @@ class QPaintEngineEx(QPaintEngine):
       Passed on as it is.
     """
     #  void QPaintEngineEx::drawPoints(const QPoint *points, int pointCount)
-    ritual = 'ritual_ZN14QPaintEngineEx10drawPointsEPK6QPointi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QPaintEngineEx10drawPointsEPK6QPointi'
-    self.uglySide.call(ritual, self._addressOf(points), pointCount)
+    self.uglySide.call(
+        'ritual_own_ZN14QPaintEngineEx10drawPointsEPK6QPointi',
+        self._addressOf(points), pointCount,
+    )
+
+  @overload(QList[QPointF], QPaintEngine.PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPointF],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawPolygon(const QList<QPointF>
+    &points, PolygonDrawMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QPaintEngineEx::drawPolygon(const QList<QPointF> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx11drawPolygonEPK7QPointFiN12QPaint'
+        'Engine15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
+
+  @overload(QList[QPoint], QPaintEngine.PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPoint],
+      mode: QPaintEngine.PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawPolygon(const QList<QPoint> &points,
+    PolygonDrawMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengineex.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : QPaintEngine.PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QPaintEngineEx::drawPolygon(const QList<QPoint> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx11drawPolygonEPK6QPointiN12QPaintE'
+        'ngine15PolygonDrawModeE',
+        self._valueOf(points), mode.value,
+    )
 
   @overload(QPointF, int, QPaintEngine.PolygonDrawMode)
   @overload(NoneType, int, QPaintEngine.PolygonDrawMode)
@@ -1142,15 +1330,10 @@ class QPaintEngineEx(QPaintEngine):
     """
     #  void QPaintEngineEx::drawPolygon(const QPointF *points, int
     #      pointCount, PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN14QPaintEngineEx11drawPolygonEPK7QPointFiN12QPaintEngine1'
-        '5PolygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN14QPaintEngineEx11drawPolygonEPK7QPointFiN12QPaintE'
-          'ngine15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        'ritual_own_ZN14QPaintEngineEx11drawPolygonEPK7QPointFiN12QPaintEng'
+        'ine15PolygonDrawModeE',
+        self._addressOf(points, 'QPointF'), pointCount, mode.value,
     )
 
   @overload(QPoint, int, QPaintEngine.PolygonDrawMode)
@@ -1181,15 +1364,10 @@ class QPaintEngineEx(QPaintEngine):
     """
     #  void QPaintEngineEx::drawPolygon(const QPoint *points, int pointCount,
     #      PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN14QPaintEngineEx11drawPolygonEPK6QPointiN12QPaintEngine15'
-        'PolygonDrawModeE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN14QPaintEngineEx11drawPolygonEPK6QPointiN12QPaintEn'
-          'gine15PolygonDrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points), pointCount, mode.value,
+        'ritual_own_ZN14QPaintEngineEx11drawPolygonEPK6QPointiN12QPaintEngi'
+        'ne15PolygonDrawModeE',
+        self._addressOf(points), pointCount, mode.value,
     )
 
   @overload(QRectF, QPixmap, QRectF)
@@ -1359,6 +1537,47 @@ class QPaintEngineEx(QPaintEngine):
     )
 
   @overload(
+      QList[QPainter.PixmapFragment], QPixmap, QPainter.PixmapFragmentHints,
+  )
+  def drawPixmapFragments(
+      self,
+      fragments: QList[QPainter.PixmapFragment],
+      pixmap: QPixmap,
+      hints: QPainter.PixmapFragmentHints,
+  ) -> None:
+    """
+    Calls Qt's 'void QPaintEngineEx::drawPixmapFragments(const
+    QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+    QFlags<QPainter::PixmapFragmentHint> hints)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpaintengineex.html#drawPixmapFragments
+
+    Parameters
+    ----------
+
+    fragments : QList[QPainter.PixmapFragment]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    pixmap : QPixmap
+      Passed on as a value: Qt reads the C++ QPixmap, which stays Python's
+      own.
+
+    hints : QPainter.PixmapFragmentHints
+      Passed on as its number.
+    """
+    #  void QPaintEngineEx::drawPixmapFragments(const
+    #      QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+    #      QFlags<QPainter::PixmapFragmentHint> hints)
+    self.uglySide.call(
+        'ritual_listed_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter'
+        '14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE',
+        self._valueOf(fragments), self._valueOf(pixmap), hints.value,
+    )
+
+  @overload(
       QPainter.PixmapFragment, int, QPixmap, QPainter.PixmapFragmentHints,
   )
   @overload(NoneType, int, QPixmap, QPainter.PixmapFragmentHints)
@@ -1397,15 +1616,9 @@ class QPaintEngineEx(QPaintEngine):
     #  void QPaintEngineEx::drawPixmapFragments(const
     #      QPainter::PixmapFragment *fragments, int fragmentCount, const
     #      QPixmap &pixmap, QFlags<QPainter::PixmapFragmentHint> hints)
-    ritual = (
-        'ritual_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14Pixma'
-        'pFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter1'
-          '4PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE')
     self.uglySide.call(
-        ritual,
+        'ritual_own_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14P'
+        'ixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE',
         self._addressOf(fragments), fragmentCount, self._valueOf(pixmap),
         hints.value,
     )

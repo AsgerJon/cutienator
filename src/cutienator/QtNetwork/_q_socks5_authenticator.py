@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -52,7 +53,7 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSocks5Authenticator that has a ritual and that
   Python can call so far, 5 names in all: 'beginAuthenticate',
   'continueAuthenticate', 'seal', 'unSeal', 'errorString'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,6 +159,18 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSocks5Authenticator:
+    """
+    Gives a new QSocks5Authenticator made by Qt's copy constructor: a C++
+    QSocks5Authenticator of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSocks5Authenticator(self)
+
+  def __deepcopy__(self, memo: dict) -> QSocks5Authenticator:
+    """As '__copy__': C++ copies a QSocks5Authenticator whole."""
+    return QSocks5Authenticator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +188,29 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     #  QSocks5Authenticator::QSocks5Authenticator()
     self._noteCreation(QSocks5Authenticator, lambda: Rituals.call(
         'ritual_ZN20QSocks5AuthenticatorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSocks5Authenticator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSocks5Authenticator::QSocks5Authenticator(const QSocks5Authenticator
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsocks5authenticator.html#QSocks5Authenticator
+
+    Parameters
+    ----------
+
+    other : QSocks5Authenticator
+      Passed on as a value: Qt reads the C++ QSocks5Authenticator, which
+      stays Python's own.
+    """
+    #  QSocks5Authenticator::QSocks5Authenticator(const QSocks5Authenticator
+    #      &other)
+    self._noteCreation(QSocks5Authenticator, lambda: Rituals.call(
+        'ritual_ZN20QSocks5AuthenticatorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

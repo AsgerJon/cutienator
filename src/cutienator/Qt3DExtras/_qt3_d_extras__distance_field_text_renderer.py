@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DExtras
 
@@ -265,3 +266,17 @@ class DistanceFieldTextRenderer(Qt3DCore.QEntity):
         "stractTexture *glyphTexture, const std::vector<float> &vertexData, "
         "const std::vector<quint16> &indexData)': names "
         "'std::vector<float>', which has no cute class yet.")
+
+
+#  Qt's 'QList<Qt3DExtras::DistanceFieldTextRenderer *>': the list of
+#  Qt3DExtras::DistanceFieldTextRenderer, which
+#  'QList[DistanceFieldTextRenderer]' gives. It is made here, so that there
+#  is one as soon as there can be a Qt3DExtras::DistanceFieldTextRenderer.
+QList.createKind(
+    DistanceFieldTextRenderer, 'address',
+    make='ritual_list_make_Qt3DExtras__DistanceFieldTextRenderer_ptr',
+    add='ritual_list_add_Qt3DExtras__DistanceFieldTextRenderer_ptr',
+    size='ritual_list_size_Qt3DExtras__DistanceFieldTextRenderer_ptr',
+    at='ritual_list_at_Qt3DExtras__DistanceFieldTextRenderer_ptr',
+    drop='ritual_list_drop_Qt3DExtras__DistanceFieldTextRenderer_ptr',
+)

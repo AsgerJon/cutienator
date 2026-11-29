@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QAbstractClipBlendNodeForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QAbstractClipBlendNodeForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QAbstractClipBlendNodeForeign yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QAbstractClipBlendNodeForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +52,7 @@ class QAbstractClipBlendNodeForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -106,9 +109,60 @@ class QAbstractClipBlendNodeForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAbstractClipBlendNodeForeign:
+    """
+    Gives a new QAbstractClipBlendNodeForeign made by Qt's copy constructor:
+    a C++ QAbstractClipBlendNodeForeign of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QAbstractClipBlendNodeForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractClipBlendNodeForeign:
+    """As '__copy__': C++ copies a QAbstractClipBlendNodeForeign whole."""
+    return QAbstractClipBlendNodeForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractclipblendnodeforeign.html
+    """
+    #  QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign()
+    self._noteCreation(QAbstractClipBlendNodeForeign, lambda: Rituals.call(
+        'ritual_ZN29QAbstractClipBlendNodeForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractClipBlendNodeForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign(const
+    QAbstractClipBlendNodeForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractclipblendnodeforeign.html
+
+    Parameters
+    ----------
+
+    other : QAbstractClipBlendNodeForeign
+      Passed on as a value: Qt reads the C++ QAbstractClipBlendNodeForeign,
+      which stays Python's own.
+    """
+    #  QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign(const
+    #      QAbstractClipBlendNodeForeign &other)
+    self._noteCreation(QAbstractClipBlendNodeForeign, lambda: Rituals.call(
+        'ritual_ZN29QAbstractClipBlendNodeForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

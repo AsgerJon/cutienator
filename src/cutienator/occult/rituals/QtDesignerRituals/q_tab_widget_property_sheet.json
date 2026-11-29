@@ -35,6 +35,12 @@
     ],
     "ritual_own_ZNK23QTabWidgetPropertySheet9isEnabledEi": [
       "bool", "address", "int"
+    ],
+    "ritual_get_23QTabWidgetPropertySheet11m_tabWidget": [
+      "address", "address"
+    ],
+    "ritual_set_23QTabWidgetPropertySheet11m_tabWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

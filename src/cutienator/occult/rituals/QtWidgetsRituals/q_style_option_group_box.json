@@ -10,6 +10,28 @@
       "address", "address", "address"
     ],
     "ritual_ZN20QStyleOptionGroupBoxC1Ei": ["address", "int"],
-    "ritual_ZN20QStyleOptionGroupBoxD1Ev": ["nothing", "address"]
+    "ritual_ZN20QStyleOptionGroupBoxD1Ev": ["nothing", "address"],
+    "ritual_get_20QStyleOptionGroupBox8features": ["int", "address"],
+    "ritual_set_20QStyleOptionGroupBox8features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionGroupBox4text": ["text", "address"],
+    "ritual_set_20QStyleOptionGroupBox4text": ["nothing", "address", "text"],
+    "ritual_get_20QStyleOptionGroupBox13textAlignment": ["int", "address"],
+    "ritual_set_20QStyleOptionGroupBox13textAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionGroupBox9textColor": ["address", "address"],
+    "ritual_set_20QStyleOptionGroupBox9textColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStyleOptionGroupBox9lineWidth": ["int", "address"],
+    "ritual_set_20QStyleOptionGroupBox9lineWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionGroupBox12midLineWidth": ["int", "address"],
+    "ritual_set_20QStyleOptionGroupBox12midLineWidth": [
+      "nothing", "address", "int"
+    ]
   }
 }

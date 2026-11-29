@@ -107,6 +107,14 @@
     ],
     "ritual_ZN14QQStyleKitFont7markSetEN11QQuickTheme5ScopeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_14QQStyleKitFont9m_setMask": ["unsigned int", "address"],
+    "ritual_set_14QQStyleKitFont9m_setMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QQStyleKitFont10m_fallback": ["address", "address"],
+    "ritual_set_14QQStyleKitFont10m_fallback": [
+      "nothing", "address", "address"
     ]
   }
 }

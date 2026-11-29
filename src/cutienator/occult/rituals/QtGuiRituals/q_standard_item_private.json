@@ -48,6 +48,37 @@
     "ritual_ZN20QStandardItemPrivateD1Ev": ["nothing", "address"],
     "ritual_drop_QStandardItemPrivate__std_pair_int_int": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QStandardItemPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_20QStandardItemPrivate5model": ["address", "address"],
+    "ritual_set_20QStandardItemPrivate5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStandardItemPrivate6parent": ["address", "address"],
+    "ritual_set_20QStandardItemPrivate6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStandardItemPrivate6values": ["address", "address"],
+    "ritual_set_20QStandardItemPrivate6values": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStandardItemPrivate8children": ["address", "address"],
+    "ritual_set_20QStandardItemPrivate8children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStandardItemPrivate4rows": ["int", "address"],
+    "ritual_set_20QStandardItemPrivate4rows": ["nothing", "address", "int"],
+    "ritual_get_20QStandardItemPrivate7columns": ["int", "address"],
+    "ritual_set_20QStandardItemPrivate7columns": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStandardItemPrivate5q_ptr": ["address", "address"],
+    "ritual_set_20QStandardItemPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QStandardItemPrivate14lastKnownIndex": ["int", "address"],
+    "ritual_set_20QStandardItemPrivate14lastKnownIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

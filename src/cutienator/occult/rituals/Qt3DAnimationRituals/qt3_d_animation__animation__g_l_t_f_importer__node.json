@@ -8,6 +8,66 @@
     "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1Ev": ["address"],
     "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter4NodeC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node14localTransform": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node14localTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node16childNodeIndices": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node16childNodeIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node4name": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node15parentNodeIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node15parentNodeIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node11cameraIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node11cameraIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node9meshIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node9meshIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation12GLTFImporter4Node9skinIndex": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation12GLTFImporter4Node9skinIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_Qt3DAnimation__Animation__GLTFImporter__Node": [
+      "address"
+    ],
+    "ritual_list_add_Qt3DAnimation__Animation__GLTFImporter__Node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__Animation__GLTFImporter__Node": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__Animation__GLTFImporter__Node": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Node": [
+      "nothing", "address"
     ]
   }
 }

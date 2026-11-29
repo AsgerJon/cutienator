@@ -291,3 +291,201 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomLayoutItem_ptr(QList<DomLayoutItem *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int DomLayoutItem::m_attr_row
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomLayoutItem10m_attr_row(DomLayoutItem *self) {
+  return self->m_attr_row;
+}
+
+//  writes the data member int DomLayoutItem::m_attr_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem10m_attr_row(DomLayoutItem *self, int value) {
+  self->m_attr_row = value;
+}
+
+//  reads the data member bool DomLayoutItem::m_has_attr_row
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomLayoutItem14m_has_attr_row(DomLayoutItem *self) {
+  return self->m_has_attr_row;
+}
+
+//  writes the data member bool DomLayoutItem::m_has_attr_row
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem14m_has_attr_row(
+    DomLayoutItem *self,
+    bool value) {
+  self->m_has_attr_row = value;
+}
+
+//  reads the data member int DomLayoutItem::m_attr_column
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomLayoutItem13m_attr_column(DomLayoutItem *self) {
+  return self->m_attr_column;
+}
+
+//  writes the data member int DomLayoutItem::m_attr_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem13m_attr_column(
+    DomLayoutItem *self,
+    int value) {
+  self->m_attr_column = value;
+}
+
+//  reads the data member bool DomLayoutItem::m_has_attr_column
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomLayoutItem17m_has_attr_column(DomLayoutItem *self) {
+  return self->m_has_attr_column;
+}
+
+//  writes the data member bool DomLayoutItem::m_has_attr_column
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem17m_has_attr_column(
+    DomLayoutItem *self,
+    bool value) {
+  self->m_has_attr_column = value;
+}
+
+//  reads the data member int DomLayoutItem::m_attr_rowSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomLayoutItem14m_attr_rowSpan(DomLayoutItem *self) {
+  return self->m_attr_rowSpan;
+}
+
+//  writes the data member int DomLayoutItem::m_attr_rowSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem14m_attr_rowSpan(
+    DomLayoutItem *self,
+    int value) {
+  self->m_attr_rowSpan = value;
+}
+
+//  reads the data member bool DomLayoutItem::m_has_attr_rowSpan
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomLayoutItem18m_has_attr_rowSpan(DomLayoutItem *self) {
+  return self->m_has_attr_rowSpan;
+}
+
+//  writes the data member bool DomLayoutItem::m_has_attr_rowSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem18m_has_attr_rowSpan(
+    DomLayoutItem *self,
+    bool value) {
+  self->m_has_attr_rowSpan = value;
+}
+
+//  reads the data member int DomLayoutItem::m_attr_colSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_13DomLayoutItem14m_attr_colSpan(DomLayoutItem *self) {
+  return self->m_attr_colSpan;
+}
+
+//  writes the data member int DomLayoutItem::m_attr_colSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem14m_attr_colSpan(
+    DomLayoutItem *self,
+    int value) {
+  self->m_attr_colSpan = value;
+}
+
+//  reads the data member bool DomLayoutItem::m_has_attr_colSpan
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomLayoutItem18m_has_attr_colSpan(DomLayoutItem *self) {
+  return self->m_has_attr_colSpan;
+}
+
+//  writes the data member bool DomLayoutItem::m_has_attr_colSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem18m_has_attr_colSpan(
+    DomLayoutItem *self,
+    bool value) {
+  self->m_has_attr_colSpan = value;
+}
+
+//  reads the data member QString DomLayoutItem::m_attr_alignment
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DomLayoutItem16m_attr_alignment(DomLayoutItem *self) {
+  return new QString(self->m_attr_alignment);
+}
+
+//  writes the data member QString DomLayoutItem::m_attr_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem16m_attr_alignment(
+    DomLayoutItem *self,
+    const QString *value) {
+  self->m_attr_alignment = *value;
+}
+
+//  reads the data member bool DomLayoutItem::m_has_attr_alignment
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DomLayoutItem20m_has_attr_alignment(DomLayoutItem *self) {
+  return self->m_has_attr_alignment;
+}
+
+//  writes the data member bool DomLayoutItem::m_has_attr_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem20m_has_attr_alignment(
+    DomLayoutItem *self,
+    bool value) {
+  self->m_has_attr_alignment = value;
+}
+
+//  reads the data member Kind DomLayoutItem::m_kind
+extern "C" Q_DECL_EXPORT
+DomLayoutItem::Kind ritual_get_13DomLayoutItem6m_kind(DomLayoutItem *self) {
+  return self->m_kind;
+}
+
+//  writes the data member Kind DomLayoutItem::m_kind
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem6m_kind(
+    DomLayoutItem *self,
+    DomLayoutItem::Kind value) {
+  self->m_kind = value;
+}
+
+//  reads the data member DomWidget * DomLayoutItem::m_widget
+extern "C" Q_DECL_EXPORT
+DomWidget *ritual_get_13DomLayoutItem8m_widget(DomLayoutItem *self) {
+  return self->m_widget;
+}
+
+//  writes the data member DomWidget * DomLayoutItem::m_widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem8m_widget(
+    DomLayoutItem *self,
+    DomWidget *value) {
+  self->m_widget = value;
+}
+
+//  reads the data member DomLayout * DomLayoutItem::m_layout
+extern "C" Q_DECL_EXPORT
+DomLayout *ritual_get_13DomLayoutItem8m_layout(DomLayoutItem *self) {
+  return self->m_layout;
+}
+
+//  writes the data member DomLayout * DomLayoutItem::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem8m_layout(
+    DomLayoutItem *self,
+    DomLayout *value) {
+  self->m_layout = value;
+}
+
+//  reads the data member DomSpacer * DomLayoutItem::m_spacer
+extern "C" Q_DECL_EXPORT
+DomSpacer *ritual_get_13DomLayoutItem8m_spacer(DomLayoutItem *self) {
+  return self->m_spacer;
+}
+
+//  writes the data member DomSpacer * DomLayoutItem::m_spacer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomLayoutItem8m_spacer(
+    DomLayoutItem *self,
+    DomSpacer *value) {
+  self->m_spacer = value;
+}

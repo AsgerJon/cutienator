@@ -1221,3 +1221,619 @@ void ritual_drop_QQuick3DSceneEnvironment__QQmlListProperty_QQuick3DEffect(
     QQmlListProperty<QQuick3DEffect> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3deffect_p.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QQuick3DEffect *>
+//      QQuick3DSceneEnvironment::m_effects
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DEffect *> *ritual_get_24QQuick3DSceneEnvironment9m_effects(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_effects;
+}
+
+//  writes the data member QVector<QQuick3DEffect *>
+//      QQuick3DSceneEnvironment::m_effects
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment9m_effects(
+    QQuick3DSceneEnvironment *self,
+    const QList<QQuick3DEffect *> *value) {
+  self->m_effects = *value;
+}
+
+//  reads the data member QQuick3DEnvironmentAAModeValues
+//      QQuick3DSceneEnvironment::m_antialiasingMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::QQuick3DEnvironmentAAModeValues ritual_get_24QQuick3DSceneEnvironment18m_antialiasingMode(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_antialiasingMode;
+}
+
+//  writes the data member QQuick3DEnvironmentAAModeValues
+//      QQuick3DSceneEnvironment::m_antialiasingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment18m_antialiasingMode(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::QQuick3DEnvironmentAAModeValues value) {
+  self->m_antialiasingMode = value;
+}
+
+//  reads the data member QQuick3DEnvironmentAAQualityValues
+//      QQuick3DSceneEnvironment::m_antialiasingQuality
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::QQuick3DEnvironmentAAQualityValues ritual_get_24QQuick3DSceneEnvironment21m_antialiasingQuality(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_antialiasingQuality;
+}
+
+//  writes the data member QQuick3DEnvironmentAAQualityValues
+//      QQuick3DSceneEnvironment::m_antialiasingQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment21m_antialiasingQuality(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::QQuick3DEnvironmentAAQualityValues value) {
+  self->m_antialiasingQuality = value;
+}
+
+//  reads the data member QQuick3DEnvironmentTemporalAAMode
+//      QQuick3DSceneEnvironment::m_temporalAAMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode ritual_get_24QQuick3DSceneEnvironment16m_temporalAAMode(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_temporalAAMode;
+}
+
+//  writes the data member QQuick3DEnvironmentTemporalAAMode
+//      QQuick3DSceneEnvironment::m_temporalAAMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment16m_temporalAAMode(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::QQuick3DEnvironmentTemporalAAMode value) {
+  self->m_temporalAAMode = value;
+}
+
+//  reads the data member bool QQuick3DSceneEnvironment::m_temporalAAEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment19m_temporalAAEnabled(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_temporalAAEnabled;
+}
+
+//  writes the data member bool QQuick3DSceneEnvironment::m_temporalAAEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment19m_temporalAAEnabled(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_temporalAAEnabled = value;
+}
+
+//  reads the data member float
+//      QQuick3DSceneEnvironment::m_temporalAAStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment20m_temporalAAStrength(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_temporalAAStrength;
+}
+
+//  writes the data member float
+//      QQuick3DSceneEnvironment::m_temporalAAStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment20m_temporalAAStrength(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_temporalAAStrength = value;
+}
+
+//  reads the data member bool QQuick3DSceneEnvironment::m_specularAAEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment19m_specularAAEnabled(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_specularAAEnabled;
+}
+
+//  writes the data member bool QQuick3DSceneEnvironment::m_specularAAEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment19m_specularAAEnabled(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_specularAAEnabled = value;
+}
+
+//  reads the data member QQuick3DEnvironmentBackgroundTypes
+//      QQuick3DSceneEnvironment::m_backgroundMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::QQuick3DEnvironmentBackgroundTypes ritual_get_24QQuick3DSceneEnvironment16m_backgroundMode(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_backgroundMode;
+}
+
+//  writes the data member QQuick3DEnvironmentBackgroundTypes
+//      QQuick3DSceneEnvironment::m_backgroundMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment16m_backgroundMode(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::QQuick3DEnvironmentBackgroundTypes value) {
+  self->m_backgroundMode = value;
+}
+
+//  reads the data member QColor QQuick3DSceneEnvironment::m_clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QQuick3DSceneEnvironment12m_clearColor(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_clearColor;
+}
+
+//  writes the data member QColor QQuick3DSceneEnvironment::m_clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment12m_clearColor(
+    QQuick3DSceneEnvironment *self,
+    const QColor *value) {
+  self->m_clearColor = *value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_aoStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment12m_aoStrength(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoStrength;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_aoStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment12m_aoStrength(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_aoStrength = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_aoDistance
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment12m_aoDistance(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoDistance;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_aoDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment12m_aoDistance(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_aoDistance = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_aoSoftness
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment12m_aoSoftness(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoSoftness;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_aoSoftness
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment12m_aoSoftness(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_aoSoftness = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_aoBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment8m_aoBias(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoBias;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_aoBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment8m_aoBias(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_aoBias = value;
+}
+
+//  reads the data member int QQuick3DSceneEnvironment::m_aoSampleRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuick3DSceneEnvironment14m_aoSampleRate(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoSampleRate;
+}
+
+//  writes the data member int QQuick3DSceneEnvironment::m_aoSampleRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment14m_aoSampleRate(
+    QQuick3DSceneEnvironment *self,
+    int value) {
+  self->m_aoSampleRate = value;
+}
+
+//  reads the data member bool QQuick3DSceneEnvironment::m_aoDither
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment10m_aoDither(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoDither;
+}
+
+//  writes the data member bool QQuick3DSceneEnvironment::m_aoDither
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment10m_aoDither(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_aoDither = value;
+}
+
+//  reads the data member bool QQuick3DSceneEnvironment::m_aoEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment11m_aoEnabled(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_aoEnabled;
+}
+
+//  writes the data member bool QQuick3DSceneEnvironment::m_aoEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment11m_aoEnabled(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_aoEnabled = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DSceneEnvironment::m_lightProbe
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_24QQuick3DSceneEnvironment12m_lightProbe(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_lightProbe;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DSceneEnvironment::m_lightProbe
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment12m_lightProbe(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DTexture *value) {
+  self->m_lightProbe = value;
+}
+
+//  reads the data member QQuick3DSkyMaterial *
+//      QQuick3DSceneEnvironment::m_skyMaterial
+extern "C" Q_DECL_EXPORT
+QQuick3DSkyMaterial *ritual_get_24QQuick3DSceneEnvironment13m_skyMaterial(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_skyMaterial;
+}
+
+//  writes the data member QQuick3DSkyMaterial *
+//      QQuick3DSceneEnvironment::m_skyMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment13m_skyMaterial(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSkyMaterial *value) {
+  self->m_skyMaterial = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_probeExposure
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment15m_probeExposure(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_probeExposure;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_probeExposure
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment15m_probeExposure(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_probeExposure = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_probeHorizon
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment14m_probeHorizon(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_probeHorizon;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_probeHorizon
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment14m_probeHorizon(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_probeHorizon = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DSceneEnvironment::m_probeOrientation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_24QQuick3DSceneEnvironment18m_probeOrientation(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_probeOrientation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DSceneEnvironment::m_probeOrientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment18m_probeOrientation(
+    QQuick3DSceneEnvironment *self,
+    const QVector3D *value) {
+  self->m_probeOrientation = *value;
+}
+
+//  reads the data member bool QQuick3DSceneEnvironment::m_depthTestEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment18m_depthTestEnabled(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_depthTestEnabled;
+}
+
+//  writes the data member bool QQuick3DSceneEnvironment::m_depthTestEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment18m_depthTestEnabled(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_depthTestEnabled = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSceneEnvironment::m_depthPrePassEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment21m_depthPrePassEnabled(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_depthPrePassEnabled;
+}
+
+//  writes the data member bool
+//      QQuick3DSceneEnvironment::m_depthPrePassEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment21m_depthPrePassEnabled(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_depthPrePassEnabled = value;
+}
+
+//  reads the data member QQuick3DEnvironmentTonemapModes
+//      QQuick3DSceneEnvironment::m_tonemapMode
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::QQuick3DEnvironmentTonemapModes ritual_get_24QQuick3DSceneEnvironment13m_tonemapMode(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_tonemapMode;
+}
+
+//  writes the data member QQuick3DEnvironmentTonemapModes
+//      QQuick3DSceneEnvironment::m_tonemapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment13m_tonemapMode(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::QQuick3DEnvironmentTonemapModes value) {
+  self->m_tonemapMode = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_skyboxBlurAmount
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment18m_skyboxBlurAmount(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_skyboxBlurAmount;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_skyboxBlurAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment18m_skyboxBlurAmount(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_skyboxBlurAmount = value;
+}
+
+//  reads the data member QQuick3DLightmapper *
+//      QQuick3DSceneEnvironment::m_lightmapper
+extern "C" Q_DECL_EXPORT
+QQuick3DLightmapper *ritual_get_24QQuick3DSceneEnvironment13m_lightmapper(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_lightmapper;
+}
+
+//  writes the data member QQuick3DLightmapper *
+//      QQuick3DSceneEnvironment::m_lightmapper
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment13m_lightmapper(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DLightmapper *value) {
+  self->m_lightmapper = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DSceneEnvironment::m_lightmapperSignalConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QQuick3DSceneEnvironment29m_lightmapperSignalConnection(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_lightmapperSignalConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DSceneEnvironment::m_lightmapperSignalConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment29m_lightmapperSignalConnection(
+    QQuick3DSceneEnvironment *self,
+    const QMetaObject::Connection *value) {
+  self->m_lightmapperSignalConnection = *value;
+}
+
+//  reads the data member QQuick3DCubeMapTexture *
+//      QQuick3DSceneEnvironment::m_skyBoxCubeMap
+extern "C" Q_DECL_EXPORT
+QQuick3DCubeMapTexture *ritual_get_24QQuick3DSceneEnvironment15m_skyBoxCubeMap(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_skyBoxCubeMap;
+}
+
+//  writes the data member QQuick3DCubeMapTexture *
+//      QQuick3DSceneEnvironment::m_skyBoxCubeMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment15m_skyBoxCubeMap(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DCubeMapTexture *value) {
+  self->m_skyBoxCubeMap = value;
+}
+
+//  reads the data member QQuick3DDebugSettings *
+//      QQuick3DSceneEnvironment::m_debugSettings
+extern "C" Q_DECL_EXPORT
+QQuick3DDebugSettings *ritual_get_24QQuick3DSceneEnvironment15m_debugSettings(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_debugSettings;
+}
+
+//  writes the data member QQuick3DDebugSettings *
+//      QQuick3DSceneEnvironment::m_debugSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment15m_debugSettings(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DDebugSettings *value) {
+  self->m_debugSettings = value;
+}
+
+//  reads the data member QRect QQuick3DSceneEnvironment::m_scissorRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_24QQuick3DSceneEnvironment13m_scissorRect(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_scissorRect;
+}
+
+//  writes the data member QRect QQuick3DSceneEnvironment::m_scissorRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment13m_scissorRect(
+    QQuick3DSceneEnvironment *self,
+    const QRect *value) {
+  self->m_scissorRect = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DSceneEnvironment::m_debugSettingsSignalConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QQuick3DSceneEnvironment31m_debugSettingsSignalConnection(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_debugSettingsSignalConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DSceneEnvironment::m_debugSettingsSignalConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment31m_debugSettingsSignalConnection(
+    QQuick3DSceneEnvironment *self,
+    const QMetaObject::Connection *value) {
+  self->m_debugSettingsSignalConnection = *value;
+}
+
+//  reads the data member bool QQuick3DSceneEnvironment::m_gridEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuick3DSceneEnvironment13m_gridEnabled(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_gridEnabled;
+}
+
+//  writes the data member bool QQuick3DSceneEnvironment::m_gridEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment13m_gridEnabled(
+    QQuick3DSceneEnvironment *self,
+    bool value) {
+  self->m_gridEnabled = value;
+}
+
+//  reads the data member uint QQuick3DSceneEnvironment::m_gridFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_24QQuick3DSceneEnvironment11m_gridFlags(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_gridFlags;
+}
+
+//  writes the data member uint QQuick3DSceneEnvironment::m_gridFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment11m_gridFlags(
+    QQuick3DSceneEnvironment *self,
+    uint value) {
+  self->m_gridFlags = value;
+}
+
+//  reads the data member float QQuick3DSceneEnvironment::m_gridScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DSceneEnvironment11m_gridScale(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_gridScale;
+}
+
+//  writes the data member float QQuick3DSceneEnvironment::m_gridScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment11m_gridScale(
+    QQuick3DSceneEnvironment *self,
+    float value) {
+  self->m_gridScale = value;
+}
+
+//  reads the data member QQuick3DFog * QQuick3DSceneEnvironment::m_fog
+extern "C" Q_DECL_EXPORT
+QQuick3DFog *ritual_get_24QQuick3DSceneEnvironment5m_fog(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_fog;
+}
+
+//  writes the data member QQuick3DFog * QQuick3DSceneEnvironment::m_fog
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment5m_fog(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DFog *value) {
+  self->m_fog = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DSceneEnvironment::m_fogSignalConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_24QQuick3DSceneEnvironment21m_fogSignalConnection(
+    QQuick3DSceneEnvironment *self) {
+  return &self->m_fogSignalConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DSceneEnvironment::m_fogSignalConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment21m_fogSignalConnection(
+    QQuick3DSceneEnvironment *self,
+    const QMetaObject::Connection *value) {
+  self->m_fogSignalConnection = *value;
+}
+
+//  reads the data member QQuick3DEnvironmentOITMethod
+//      QQuick3DSceneEnvironment::m_oitMethod
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::QQuick3DEnvironmentOITMethod ritual_get_24QQuick3DSceneEnvironment11m_oitMethod(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_oitMethod;
+}
+
+//  writes the data member QQuick3DEnvironmentOITMethod
+//      QQuick3DSceneEnvironment::m_oitMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment11m_oitMethod(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::QQuick3DEnvironmentOITMethod value) {
+  self->m_oitMethod = value;
+}
+
+//  reads the data member InternalDirtyFlagT
+//      QQuick3DSceneEnvironment::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneEnvironment::InternalDirtyFlagT ritual_get_24QQuick3DSceneEnvironment12m_dirtyFlags(
+    QQuick3DSceneEnvironment *self) {
+  return self->m_dirtyFlags;
+}
+
+//  writes the data member InternalDirtyFlagT
+//      QQuick3DSceneEnvironment::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DSceneEnvironment12m_dirtyFlags(
+    QQuick3DSceneEnvironment *self,
+    QQuick3DSceneEnvironment::InternalDirtyFlagT value) {
+  self->m_dirtyFlags = value;
+}

@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QScxmlEventForeignD1Ev(QScxmlEventForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlEventForeign::QScxmlEventForeign()
+extern "C" Q_DECL_EXPORT
+QScxmlEventForeign *ritual_ZN18QScxmlEventForeignC1Ev() {
+  return new QScxmlEventForeign();
+}
+
+//  QScxmlEventForeign::QScxmlEventForeign(const QScxmlEventForeign &other)
+extern "C" Q_DECL_EXPORT
+QScxmlEventForeign *ritual_ZN18QScxmlEventForeignC1ERKS_(
+    const QScxmlEventForeign *other) {
+  return new QScxmlEventForeign(*other);
+}

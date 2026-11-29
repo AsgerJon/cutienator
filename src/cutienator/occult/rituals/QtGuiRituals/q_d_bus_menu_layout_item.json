@@ -11,6 +11,23 @@
     "ritual_ZN19QDBusMenuLayoutItem8populateEPK21QDBusPlatformMenuItemiRK5QListI7QStringE": [
       "nothing", "address", "address", "int", "address"
     ],
-    "ritual_ZN19QDBusMenuLayoutItemD1Ev": ["nothing", "address"]
+    "ritual_ZN19QDBusMenuLayoutItemD1Ev": ["nothing", "address"],
+    "ritual_ZN19QDBusMenuLayoutItemC1Ev": ["address"],
+    "ritual_ZN19QDBusMenuLayoutItemC1ERKS_": ["address", "address"],
+    "ritual_get_19QDBusMenuLayoutItem4m_id": ["int", "address"],
+    "ritual_set_19QDBusMenuLayoutItem4m_id": ["nothing", "address", "int"],
+    "ritual_get_19QDBusMenuLayoutItem12m_properties": ["address", "address"],
+    "ritual_set_19QDBusMenuLayoutItem12m_properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QDBusMenuLayoutItem10m_children": ["address", "address"],
+    "ritual_set_19QDBusMenuLayoutItem10m_children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QDBusMenuLayoutItem": ["address"],
+    "ritual_list_add_QDBusMenuLayoutItem": ["nothing", "address", "address"],
+    "ritual_list_size_QDBusMenuLayoutItem": ["long long", "address"],
+    "ritual_list_at_QDBusMenuLayoutItem": ["address", "address", "long long"],
+    "ritual_list_drop_QDBusMenuLayoutItem": ["nothing", "address"]
   }
 }

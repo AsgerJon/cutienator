@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN26QProtobufSerializerPrivate10clearErrorEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate9lastError": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate9lastError": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate15lastErrorString": [
+      "text", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate15lastErrorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QProtobufSerializerPrivate21preserveUnknownFields": [
+      "bool", "address"
+    ],
+    "ritual_set_26QProtobufSerializerPrivate21preserveUnknownFields": [
+      "nothing", "address", "bool"
     ]
   }
 }

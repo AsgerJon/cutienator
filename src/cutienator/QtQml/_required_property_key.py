@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's RequiredPropertyKey that has a ritual and that
   Python can call so far, 1 name in all: '__eq__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  RequiredPropertyKey that Python can read are attributes, 2 in all:
+  'object', 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +100,13 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RequiredPropertyKey, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  object = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -103,9 +114,62 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @object.GET
+  def _getObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'const QObject * RequiredPropertyKey::object'.
+    """
+    #  reads the data member const QObject * RequiredPropertyKey::object
+    address = self.uglySide.call('ritual_get_19RequiredPropertyKey6object')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @data.GET
+  def _getData(self) -> Optional[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'const QQmlPropertyData *
+    RequiredPropertyKey::data'.
+    """
+    #  reads the data member const QQmlPropertyData *
+    #      RequiredPropertyKey::data
+    address = self.uglySide.call('ritual_get_19RequiredPropertyKey4data')
+    from . import QQmlPropertyData
+    return QQmlPropertyData._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @object.SET
+  def _setObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'const QObject * RequiredPropertyKey::object'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('object', value, QObject, NoneType)
+    #  writes the data member const QObject * RequiredPropertyKey::object
+    self.uglySide.call(
+        'ritual_set_19RequiredPropertyKey6object',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @data.SET
+  def _setData(self, value: QQmlPropertyData) -> None:
+    """
+    Writes Qt's data member 'const QQmlPropertyData *
+    RequiredPropertyKey::data'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QQmlPropertyData
+    if not isinstance(value, (QQmlPropertyData, NoneType)):
+      raise TypeException('data', value, QQmlPropertyData, NoneType)
+    #  writes the data member const QQmlPropertyData *
+    #      RequiredPropertyKey::data
+    self.uglySide.call(
+        'ritual_set_19RequiredPropertyKey4data', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +178,18 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> RequiredPropertyKey:
+    """
+    Gives a new RequiredPropertyKey made by Qt's copy constructor: a C++
+    RequiredPropertyKey of its own, which Python owns, holding what this one
+    holds.
+    """
+    return RequiredPropertyKey(self)
+
+  def __deepcopy__(self, memo: dict) -> RequiredPropertyKey:
+    """As '__copy__': C++ copies a RequiredPropertyKey whole."""
+    return RequiredPropertyKey(self)
 
   @overload(THIS)
   def __eq__(self, b: RequiredPropertyKey) -> bool:
@@ -199,6 +275,29 @@ class RequiredPropertyKey(CuteMixin, metaclass=MetaCute):
     self._noteCreation(RequiredPropertyKey, lambda: Rituals.call(
         'ritual_ZN19RequiredPropertyKeyC1EPK7QObjectPK16QQmlPropertyData',
         self._addressOf(object, 'QObject'), self._addressOf(data),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RequiredPropertyKey) -> None:
+    """
+    Notes what was given, for Qt's
+    'RequiredPropertyKey::RequiredPropertyKey(const RequiredPropertyKey
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/requiredpropertykey.html#RequiredPropertyKey
+
+    Parameters
+    ----------
+
+    other : RequiredPropertyKey
+      Passed on as a value: Qt reads the C++ RequiredPropertyKey, which stays
+      Python's own.
+    """
+    #  RequiredPropertyKey::RequiredPropertyKey(const RequiredPropertyKey
+    #      &other)
+    self._noteCreation(RequiredPropertyKey, lambda: Rituals.call(
+        'ritual_ZN19RequiredPropertyKeyC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

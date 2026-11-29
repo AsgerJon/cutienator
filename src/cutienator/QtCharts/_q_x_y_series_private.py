@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,13 +57,20 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   -----------
 
   Every function of Qt's QXYSeriesPrivate that has a ritual and that Python
-  can call so far, 16 names in all: 'metaObject', 'tr', 'initializeDomain',
+  can call so far, 17 names in all: 'metaObject', 'tr', 'initializeDomain',
   'initializeAxes', 'initializeAnimations', 'createLegendMarkers',
   'defaultAxisType', 'createDefaultAxis', 'drawPointLabels',
   'drawBestFitLine', 'setPointSelected', 'isPointSelected',
-  'isMarkerSizeDefault', 'setMarkerSize', 'seriesUpdated', 'q_func'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'isMarkerSizeDefault', 'setMarkerSize', 'colorByData', 'seriesUpdated',
+  'q_func'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QXYSeriesPrivate that Python can read are attributes, 17 in all:
+  'm_points', 'm_pen', 'm_selectedColor', 'm_brush', 'm_pointsVisible',
+  'm_pointLabelsFormat', 'm_pointLabelsVisible', 'm_pointLabelsFont',
+  'm_pointLabelsColor', 'm_pointLabelsClipping', 'm_lightMarker',
+  'm_selectedLightMarker', 'm_bestFitLinePen', 'm_bestFitLineVisible',
+  'm_markerSize', 'm_markerSizeDefault', 'm_colorByData'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +85,6 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     &customLabels)': names 'QHash<int, int>', which has no cute class yet.
   - Qt's 'QPair<qreal, qreal> QXYSeriesPrivate::bestFitLineEquation(bool &ok)
     const': gives a type Python has no way to take yet.
-  - Qt's 'QList<qreal> QXYSeriesPrivate::colorByData() const': gives a type
-    Python has no way to take yet.
   - Qt's 'bool QXYSeriesPrivate::setPointConfiguration(const int index, const
     QXYSeries::PointConfiguration key, const QVariant &value)': takes a type
     Python has no way to hand over yet.
@@ -106,9 +113,9 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QXYSeriesPrivate that has no cute function yet,
-    '__init__', 'bestFitLineEquation', 'colorByData',
-    'drawSeriesPointLabels', 'setPointConfiguration', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'bestFitLineEquation', 'drawSeriesPointLabels',
+    'setPointConfiguration', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,12 +178,244 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXYSeriesPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_points = Field()
+  m_pen = Field()
+  m_selectedColor = Field()
+  m_brush = Field()
+  m_pointsVisible = Field()
+  m_pointLabelsFormat = Field()
+  m_pointLabelsVisible = Field()
+  m_pointLabelsFont = Field()
+  m_pointLabelsColor = Field()
+  m_pointLabelsClipping = Field()
+  m_lightMarker = Field()
+  m_selectedLightMarker = Field()
+  m_bestFitLinePen = Field()
+  m_bestFitLineVisible = Field()
+  m_markerSize = Field()
+  m_markerSizeDefault = Field()
+  m_colorByData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_points.GET
+  def _getM_points(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> QXYSeriesPrivate::m_points' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QPointF> QXYSeriesPrivate::m_points
+    address = self.uglySide.call('ritual_get_16QXYSeriesPrivate8m_points')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QXYSeriesPrivate::m_pen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXYSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QXYSeriesPrivate::m_pen
+    address = self.uglySide.call('ritual_get_16QXYSeriesPrivate5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_selectedColor.GET
+  def _getM_selectedColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QXYSeriesPrivate::m_selectedColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QXYSeriesPrivate::m_selectedColor
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate15m_selectedColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QXYSeriesPrivate::m_brush' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QXYSeriesPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush QXYSeriesPrivate::m_brush
+    address = self.uglySide.call('ritual_get_16QXYSeriesPrivate7m_brush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pointsVisible.GET
+  def _getM_pointsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXYSeriesPrivate::m_pointsVisible'.
+    """
+    #  reads the data member bool QXYSeriesPrivate::m_pointsVisible
+    return self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate15m_pointsVisible',
+    )
+
+  @m_pointLabelsFormat.GET
+  def _getM_pointLabelsFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QXYSeriesPrivate::m_pointLabelsFormat'.
+    """
+    #  reads the data member QString QXYSeriesPrivate::m_pointLabelsFormat
+    return self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate19m_pointLabelsFormat',
+    )
+
+  @m_pointLabelsVisible.GET
+  def _getM_pointLabelsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXYSeriesPrivate::m_pointLabelsVisible'.
+    """
+    #  reads the data member bool QXYSeriesPrivate::m_pointLabelsVisible
+    return self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate20m_pointLabelsVisible',
+    )
+
+  @m_pointLabelsFont.GET
+  def _getM_pointLabelsFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QXYSeriesPrivate::m_pointLabelsFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QXYSeriesPrivate::m_pointLabelsFont
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate17m_pointLabelsFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_pointLabelsColor.GET
+  def _getM_pointLabelsColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QXYSeriesPrivate::m_pointLabelsColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QXYSeriesPrivate::m_pointLabelsColor
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate18m_pointLabelsColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_pointLabelsClipping.GET
+  def _getM_pointLabelsClipping(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXYSeriesPrivate::m_pointLabelsClipping'.
+    """
+    #  reads the data member bool QXYSeriesPrivate::m_pointLabelsClipping
+    return self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate21m_pointLabelsClipping',
+    )
+
+  @m_lightMarker.GET
+  def _getM_lightMarker(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QXYSeriesPrivate::m_lightMarker' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QXYSeriesPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QXYSeriesPrivate::m_lightMarker
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate13m_lightMarker',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_selectedLightMarker.GET
+  def _getM_selectedLightMarker(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QXYSeriesPrivate::m_selectedLightMarker'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage QXYSeriesPrivate::m_selectedLightMarker
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate21m_selectedLightMarker',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_bestFitLinePen.GET
+  def _getM_bestFitLinePen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QXYSeriesPrivate::m_bestFitLinePen' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPen QXYSeriesPrivate::m_bestFitLinePen
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate16m_bestFitLinePen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_bestFitLineVisible.GET
+  def _getM_bestFitLineVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXYSeriesPrivate::m_bestFitLineVisible'.
+    """
+    #  reads the data member bool QXYSeriesPrivate::m_bestFitLineVisible
+    return self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate20m_bestFitLineVisible',
+    )
+
+  @m_markerSize.GET
+  def _getM_markerSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QXYSeriesPrivate::m_markerSize'.
+    """
+    #  reads the data member qreal QXYSeriesPrivate::m_markerSize
+    return self.uglySide.call('ritual_get_16QXYSeriesPrivate12m_markerSize')
+
+  @m_markerSizeDefault.GET
+  def _getM_markerSizeDefault(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXYSeriesPrivate::m_markerSizeDefault'.
+    """
+    #  reads the data member bool QXYSeriesPrivate::m_markerSizeDefault
+    return self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate19m_markerSizeDefault',
+    )
+
+  @m_colorByData.GET
+  def _getM_colorByData(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QXYSeriesPrivate::m_colorByData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QXYSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QXYSeriesPrivate::m_colorByData
+    address = self.uglySide.call(
+        'ritual_get_16QXYSeriesPrivate13m_colorByData',
+    )
+    return QList[float]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -273,9 +512,264 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
     address = self.uglySide.call(ritual, orientation.value)
     return QAbstractAxis._cuteAt(address)
 
+  def colorByData(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QXYSeriesPrivate::colorByData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxyseriesprivate.html#colorByData
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QXYSeriesPrivate::colorByData() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QXYSeriesPrivate11colorByDataEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_points.SET
+  def _setM_points(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> QXYSeriesPrivate::m_points'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_points', value, QList[QPointF])
+    #  writes the data member QList<QPointF> QXYSeriesPrivate::m_points
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate8m_points', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QXYSeriesPrivate::m_pen'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen QXYSeriesPrivate::m_pen
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate5m_pen', self._valueOf(value),
+    )
+
+  @m_selectedColor.SET
+  def _setM_selectedColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QXYSeriesPrivate::m_selectedColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectedColor', value, QColor)
+    #  writes the data member QColor QXYSeriesPrivate::m_selectedColor
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate15m_selectedColor',
+        self._valueOf(value),
+    )
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QXYSeriesPrivate::m_brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush QXYSeriesPrivate::m_brush
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate7m_brush', self._valueOf(value),
+    )
+
+  @m_pointsVisible.SET
+  def _setM_pointsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXYSeriesPrivate::m_pointsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointsVisible', value, bool)
+    #  writes the data member bool QXYSeriesPrivate::m_pointsVisible
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate15m_pointsVisible', value,
+    )
+
+  @m_pointLabelsFormat.SET
+  def _setM_pointLabelsFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QXYSeriesPrivate::m_pointLabelsFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pointLabelsFormat', value, str)
+    #  writes the data member QString QXYSeriesPrivate::m_pointLabelsFormat
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate19m_pointLabelsFormat', value,
+    )
+
+  @m_pointLabelsVisible.SET
+  def _setM_pointLabelsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXYSeriesPrivate::m_pointLabelsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsVisible', value, bool)
+    #  writes the data member bool QXYSeriesPrivate::m_pointLabelsVisible
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate20m_pointLabelsVisible', value,
+    )
+
+  @m_pointLabelsFont.SET
+  def _setM_pointLabelsFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QXYSeriesPrivate::m_pointLabelsFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_pointLabelsFont', value, QFont)
+    #  writes the data member QFont QXYSeriesPrivate::m_pointLabelsFont
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate17m_pointLabelsFont',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsColor.SET
+  def _setM_pointLabelsColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QXYSeriesPrivate::m_pointLabelsColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_pointLabelsColor', value, QColor)
+    #  writes the data member QColor QXYSeriesPrivate::m_pointLabelsColor
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate18m_pointLabelsColor',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsClipping.SET
+  def _setM_pointLabelsClipping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXYSeriesPrivate::m_pointLabelsClipping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsClipping', value, bool)
+    #  writes the data member bool QXYSeriesPrivate::m_pointLabelsClipping
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate21m_pointLabelsClipping', value,
+    )
+
+  @m_lightMarker.SET
+  def _setM_lightMarker(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QXYSeriesPrivate::m_lightMarker'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_lightMarker', value, QImage)
+    #  writes the data member QImage QXYSeriesPrivate::m_lightMarker
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate13m_lightMarker', self._valueOf(value),
+    )
+
+  @m_selectedLightMarker.SET
+  def _setM_selectedLightMarker(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QXYSeriesPrivate::m_selectedLightMarker'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_selectedLightMarker', value, QImage)
+    #  writes the data member QImage QXYSeriesPrivate::m_selectedLightMarker
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate21m_selectedLightMarker',
+        self._valueOf(value),
+    )
+
+  @m_bestFitLinePen.SET
+  def _setM_bestFitLinePen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QXYSeriesPrivate::m_bestFitLinePen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_bestFitLinePen', value, QPen)
+    #  writes the data member QPen QXYSeriesPrivate::m_bestFitLinePen
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate16m_bestFitLinePen',
+        self._valueOf(value),
+    )
+
+  @m_bestFitLineVisible.SET
+  def _setM_bestFitLineVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXYSeriesPrivate::m_bestFitLineVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bestFitLineVisible', value, bool)
+    #  writes the data member bool QXYSeriesPrivate::m_bestFitLineVisible
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate20m_bestFitLineVisible', value,
+    )
+
+  @m_markerSize.SET
+  def _setM_markerSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QXYSeriesPrivate::m_markerSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_markerSize', value, int, float)
+    #  writes the data member qreal QXYSeriesPrivate::m_markerSize
+    self.uglySide.call('ritual_set_16QXYSeriesPrivate12m_markerSize', value)
+
+  @m_markerSizeDefault.SET
+  def _setM_markerSizeDefault(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXYSeriesPrivate::m_markerSizeDefault'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_markerSizeDefault', value, bool)
+    #  writes the data member bool QXYSeriesPrivate::m_markerSizeDefault
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate19m_markerSizeDefault', value,
+    )
+
+  @m_colorByData.SET
+  def _setM_colorByData(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QXYSeriesPrivate::m_colorByData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_colorByData', value, QList[float])
+    #  writes the data member QList<qreal> QXYSeriesPrivate::m_colorByData
+    self.uglySide.call(
+        'ritual_set_16QXYSeriesPrivate13m_colorByData', self._valueOf(value),
+    )
 
   @overload(int, bool, bool)
   def setPointSelected(
@@ -622,17 +1116,6 @@ class QXYSeriesPrivate(QAbstractSeriesPrivate):
         "Qt's 'QPair<qreal, qreal> "
         "QXYSeriesPrivate::bestFitLineEquation(bool &ok) const': gives a "
         "type Python has no way to take yet.")
-
-  @staticmethod
-  def colorByData(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QXYSeriesPrivate::colorByData() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QXYSeriesPrivate.colorByData' has no cute function yet. Qt's "
-        "'QList<qreal> QXYSeriesPrivate::colorByData() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def drawSeriesPointLabels(*__, **_) -> Never:

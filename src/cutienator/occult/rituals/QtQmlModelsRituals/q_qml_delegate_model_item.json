@@ -188,6 +188,60 @@
     "ritual_list_drop_QQmlDelegateModelItem_ptr": ["nothing", "address"],
     "ritual_drop_QQmlDelegateModelItem__QQmlRefPointer_QQmlContextData": [
       "nothing", "address"
+    ],
+    "ritual_get_21QQmlDelegateModelItem16m_incubationTask": [
+      "address", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem16m_incubationTask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQmlDelegateModelItem10m_delegate": ["address", "address"],
+    "ritual_set_21QQmlDelegateModelItem10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQmlDelegateModelItem8m_groups": ["int", "address"],
+    "ritual_set_21QQmlDelegateModelItem8m_groups": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQmlDelegateModelItem7m_index": ["int", "address"],
+    "ritual_set_21QQmlDelegateModelItem7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQmlDelegateModelItem5m_row": ["int", "address"],
+    "ritual_set_21QQmlDelegateModelItem5m_row": ["nothing", "address", "int"],
+    "ritual_get_21QQmlDelegateModelItem8m_column": ["int", "address"],
+    "ritual_set_21QQmlDelegateModelItem8m_column": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQmlDelegateModelItem17m_objectStrongRef": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem17m_objectStrongRef": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_21QQmlDelegateModelItem15m_objectWeakRef": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem15m_objectWeakRef": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_21QQmlDelegateModelItem11m_scriptRef": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem11m_scriptRef": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_21QQmlDelegateModelItem24m_useStructuredModelData": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem24m_useStructuredModelData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQmlDelegateModelItem17m_persistentIndex": [
+      "address", "address"
+    ],
+    "ritual_set_21QQmlDelegateModelItem17m_persistentIndex": [
+      "nothing", "address", "address"
     ]
   }
 }

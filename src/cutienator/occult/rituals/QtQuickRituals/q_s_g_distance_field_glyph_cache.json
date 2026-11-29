@@ -103,6 +103,47 @@
     ],
     "ritual_own_ZNK26QSGDistanceFieldGlyphCache8isActiveEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache23m_doubleGlyphResolution": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache23m_doubleGlyphResolution": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache19m_renderTypeQuality": [
+      "int", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache19m_renderTypeQuality": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache15m_referenceFont": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache15m_referenceFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache12m_glyphCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache12m_glyphCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache10m_textures": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache10m_textures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSGDistanceFieldGlyphCache_ptr": ["address"],
+    "ritual_list_add_QSGDistanceFieldGlyphCache_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGDistanceFieldGlyphCache_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSGDistanceFieldGlyphCache_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGDistanceFieldGlyphCache_ptr": ["nothing", "address"]
   }
 }

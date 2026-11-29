@@ -10,6 +10,22 @@
     "ritual_ZNK6QQmlJS6Export4typeEv": ["text", "address"],
     "ritual_ZNK6QQmlJS6Export7versionEv": ["address", "address"],
     "ritual_ZNK6QQmlJS6Export8revisionEv": ["address", "address"],
-    "ritual_ZN6QQmlJS6ExportD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS6ExportD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlJS6ExportC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS6Export9m_package": ["text", "address"],
+    "ritual_set_6QQmlJS6Export9m_package": ["nothing", "address", "text"],
+    "ritual_get_6QQmlJS6Export6m_type": ["text", "address"],
+    "ritual_set_6QQmlJS6Export6m_type": ["nothing", "address", "text"],
+    "ritual_get_6QQmlJS6Export9m_version": ["address", "address"],
+    "ritual_set_6QQmlJS6Export9m_version": ["nothing", "address", "address"],
+    "ritual_get_6QQmlJS6Export10m_revision": ["address", "address"],
+    "ritual_set_6QQmlJS6Export10m_revision": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlJS__Export": ["address"],
+    "ritual_list_add_QQmlJS__Export": ["nothing", "address", "address"],
+    "ritual_list_size_QQmlJS__Export": ["long long", "address"],
+    "ritual_list_at_QQmlJS__Export": ["address", "address", "long long"],
+    "ritual_list_drop_QQmlJS__Export": ["nothing", "address"]
   }
 }

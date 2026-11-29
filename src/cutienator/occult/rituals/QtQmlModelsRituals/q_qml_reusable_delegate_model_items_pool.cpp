@@ -215,3 +215,27 @@ void ritual_ZN34QQmlReusableDelegateModelItemsPoolD1Ev(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  QQmlReusableDelegateModelItemsPool::QQmlReusableDelegateModelItemsPool()
+extern "C" Q_DECL_EXPORT
+QQmlReusableDelegateModelItemsPool *ritual_ZN34QQmlReusableDelegateModelItemsPoolC1Ev() {
+  return new QQmlReusableDelegateModelItemsPool();
+}
+
+//  QQmlReusableDelegateModelItemsPool::QQmlReusableDelegateModelItemsPool(co
+//      nst QQmlReusableDelegateModelItemsPool &other)
+extern "C" Q_DECL_EXPORT
+QQmlReusableDelegateModelItemsPool *ritual_ZN34QQmlReusableDelegateModelItemsPoolC1ERKS_(
+    const QQmlReusableDelegateModelItemsPool *other) {
+  return new QQmlReusableDelegateModelItemsPool(*other);
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

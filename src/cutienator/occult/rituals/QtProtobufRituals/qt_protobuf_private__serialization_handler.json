@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN17QtProtobufPrivate20SerializationHandlerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QtProtobufPrivate20SerializationHandlerC1Ev": ["address"],
+    "ritual_ZN17QtProtobufPrivate20SerializationHandlerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QtProtobufPrivate20SerializationHandler10serializer": [
+      "address", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate20SerializationHandler10serializer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtProtobufPrivate20SerializationHandler12deserializer": [
+      "address", "address"
+    ],
+    "ritual_set_17QtProtobufPrivate20SerializationHandler12deserializer": [
+      "nothing", "address", "address"
     ]
   }
 }

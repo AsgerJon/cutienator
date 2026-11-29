@@ -104,6 +104,16 @@
     ],
     "ritual_own_ZN27QQuickShapeSoftwareRenderer10updateNodeEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer6m_node": ["address", "address"],
+    "ritual_set_27QQuickShapeSoftwareRenderer6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickShapeSoftwareRenderer10m_accDirty": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickShapeSoftwareRenderer10m_accDirty": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,15 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
-from . import QIODeviceBase, QRandomAccessAsyncFileBackend
+from ..occult import Rituals
+from . import QIODeviceBase, QIOOperation, QRandomAccessAsyncFileBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QIOOperation, QIOReadOperation, QIOWriteOperation
+  from . import QByteArray, QIOReadOperation, QIOWriteOperation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -53,7 +57,9 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
   ritual and that Python can call so far, 8 names in all: 'init',
   'cancelAndWait', 'close', 'size', 'open', 'flush', 'read', 'write'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's
+  QRandomAccessAsyncFileThreadPoolBackend that Python can read are
+  attributes, 1 in all: 'numProcessedBuffers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,9 +129,11 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
     -----------
 
     No function of Qt's
-    QRandomAccessAsyncFileThreadPoolBackend::OperationResult yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    QRandomAccessAsyncFileThreadPoolBackend::OperationResult yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRandomAccessAsyncFileThreadPoolBackend::OperationResult that Python can
+    read are attributes, 2 in all: 'bytesProcessed', 'error'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -176,6 +184,15 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QRandomAccessAsyncFileThreadPoolBackend::OperationResult, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    bytesProcessed = Field()
+    error = Field()
 
     #  Virtual Variables
 
@@ -183,9 +200,71 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @bytesProcessed.GET
+    def _getBytesProcessed(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::bytesProcessed'.
+      """
+      #  reads the data member qint64
+      #      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
+      #      bytesProcessed
+      return self.uglySide.call(
+          'ritual_get_39QRandomAccessAsyncFileThreadPoolBackend15OperationR'
+          'esult14bytesProcessed',
+      )
+
+    @error.GET
+    def _getError(self) -> QIOOperation.Error:
+      """
+      Reads Qt's data member 'QIOOperation::Error
+      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::error'.
+      """
+      #  reads the data member QIOOperation::Error
+      #      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::error
+      return QIOOperation.Error(self.uglySide.call(
+          'ritual_get_39QRandomAccessAsyncFileThreadPoolBackend15OperationR'
+          'esult5error',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @bytesProcessed.SET
+    def _setBytesProcessed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::bytesProcessed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bytesProcessed', value, int)
+      #  writes the data member qint64
+      #      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
+      #      bytesProcessed
+      self.uglySide.call(
+          'ritual_set_39QRandomAccessAsyncFileThreadPoolBackend15OperationR'
+          'esult14bytesProcessed',
+          value,
+      )
+
+    @error.SET
+    def _setError(self, value: QIOOperation.Error) -> None:
+      """
+      Writes Qt's data member 'QIOOperation::Error
+      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::error'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QIOOperation.Error):
+        raise TypeException('error', value, QIOOperation.Error)
+      #  writes the data member QIOOperation::Error
+      #      QRandomAccessAsyncFileThreadPoolBackend::OperationResult::error
+      self.uglySide.call(
+          'ritual_set_39QRandomAccessAsyncFileThreadPoolBackend15OperationR'
+          'esult5error',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,9 +274,73 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> OperationResult:
+      """
+      Gives a new QRandomAccessAsyncFileThreadPoolBackend::OperationResult
+      made by Qt's copy constructor: a C++
+      QRandomAccessAsyncFileThreadPoolBackend::OperationResult of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRandomAccessAsyncFileThreadPoolBackend.OperationResult(self)
+
+    def __deepcopy__(self, memo: dict) -> OperationResult:
+      """As '__copy__': C++ copies a QRandomAccessAsyncFileThreadPoolBackend::OperationResult whole."""
+      return QRandomAccessAsyncFileThreadPoolBackend.OperationResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
+      OperationResult()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrandomaccessasyncfilethreadpoolbackend-operationresult.html
+      """
+      #  QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
+      #      OperationResult()
+      self._noteCreation(
+          QRandomAccessAsyncFileThreadPoolBackend.OperationResult, lambda: Rituals.call(
+              'ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15Operatio'
+              'nResultC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QRandomAccessAsyncFileThreadPoolBackend.OperationResult,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
+      OperationResult(const
+      QRandomAccessAsyncFileThreadPoolBackend::OperationResult &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrandomaccessasyncfilethreadpoolbackend-operationresult.html
+
+      Parameters
+      ----------
+
+      other : QRandomAccessAsyncFileThreadPoolBackend.OperationResult
+        Passed on as a value: Qt reads the C++
+        QRandomAccessAsyncFileThreadPoolBackend::OperationResult, which stays
+        Python's own.
+      """
+      #  QRandomAccessAsyncFileThreadPoolBackend::OperationResult::
+      #      OperationResult(const
+      #      QRandomAccessAsyncFileThreadPoolBackend::OperationResult &other)
+      self._noteCreation(
+          QRandomAccessAsyncFileThreadPoolBackend.OperationResult, lambda: Rituals.call(
+              'ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15Operatio'
+              'nResultC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,12 +384,32 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRandomAccessAsyncFileThreadPoolBackend, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  numProcessedBuffers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numProcessedBuffers.GET
+  def _getNumProcessedBuffers(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QRandomAccessAsyncFileThreadPoolBackend::numProcessedBuffers'.
+    """
+    #  reads the data member qsizetype
+    #      QRandomAccessAsyncFileThreadPoolBackend::numProcessedBuffers
+    return self.uglySide.call(
+        'ritual_get_39QRandomAccessAsyncFileThreadPoolBackend19numProcessed'
+        'Buffers',
+    )
 
   def size(self) -> int:
     """
@@ -266,6 +429,23 @@ class QRandomAccessAsyncFileThreadPoolBackend(QRandomAccessAsyncFileBackend):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numProcessedBuffers.SET
+  def _setNumProcessedBuffers(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QRandomAccessAsyncFileThreadPoolBackend::numProcessedBuffers'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numProcessedBuffers', value, int)
+    #  writes the data member qsizetype
+    #      QRandomAccessAsyncFileThreadPoolBackend::numProcessedBuffers
+    self.uglySide.call(
+        'ritual_set_39QRandomAccessAsyncFileThreadPoolBackend19numProcessed'
+        'Buffers',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

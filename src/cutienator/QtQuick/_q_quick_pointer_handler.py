@@ -19,7 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from ..QtGui import QPointingDevice
 from ..QtQml import QQmlParserStatus
 
@@ -1428,3 +1428,16 @@ class QQuickPointerHandler(QObject, QQmlParserStatus):
     address = self.uglySide.call('ritual_ZN20QQuickPointerHandler6d_funcEv')
     from . import QQuickPointerHandlerPrivate
     return QQuickPointerHandlerPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QQuickPointerHandler *>': the list of QQuickPointerHandler,
+#  which 'QList[QQuickPointerHandler]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuickPointerHandler.
+QList.createKind(
+    QQuickPointerHandler, 'address',
+    make='ritual_list_make_QQuickPointerHandler_ptr',
+    add='ritual_list_add_QQuickPointerHandler_ptr',
+    size='ritual_list_size_QQuickPointerHandler_ptr',
+    at='ritual_list_at_QQuickPointerHandler_ptr',
+    drop='ritual_list_drop_QQuickPointerHandler_ptr',
+)

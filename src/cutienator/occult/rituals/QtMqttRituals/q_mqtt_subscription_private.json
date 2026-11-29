@@ -8,6 +8,52 @@
     "ritual_ZN24QMqttSubscriptionPrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK24QMqttSubscriptionPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN24QMqttSubscriptionPrivateC1Ev": ["address"],
-    "ritual_ZN24QMqttSubscriptionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QMqttSubscriptionPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_24QMqttSubscriptionPrivate8m_client": ["address", "address"],
+    "ritual_set_24QMqttSubscriptionPrivate8m_client": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate7m_topic": ["address", "address"],
+    "ritual_set_24QMqttSubscriptionPrivate7m_topic": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate14m_reasonString": [
+      "text", "address"
+    ],
+    "ritual_set_24QMqttSubscriptionPrivate14m_reasonString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate16m_userProperties": [
+      "address", "address"
+    ],
+    "ritual_set_24QMqttSubscriptionPrivate16m_userProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate24m_sharedSubscriptionName": [
+      "text", "address"
+    ],
+    "ritual_set_24QMqttSubscriptionPrivate24m_sharedSubscriptionName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate7m_state": ["int", "address"],
+    "ritual_set_24QMqttSubscriptionPrivate7m_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate12m_reasonCode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QMqttSubscriptionPrivate12m_reasonCode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate5m_qos": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QMqttSubscriptionPrivate5m_qos": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QMqttSubscriptionPrivate8m_shared": ["bool", "address"],
+    "ritual_set_24QMqttSubscriptionPrivate8m_shared": [
+      "nothing", "address", "bool"
+    ]
   }
 }

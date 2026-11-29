@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,12 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   'setSelectionMode', 'scatterSeriesList', 'addSeries', 'removeSeries',
   'clearSelection', 'doPicking', 'doRayPicking', 'componentComplete',
   'axisXChanged', 'axisYChanged', 'axisZChanged', 'selectedSeriesChanged',
-  'graphScatter'. It can be made from Python, in 1 way; see '__init__'.
+  'graphScatter'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickGraphsScatterNode that Python can read are
+  attributes, 8 in all: 'm_multiSeriesUniform', 'm_barSpacing',
+  'm_barThickness', 'm_barSpacingRelative', 'm_barSeriesMargin',
+  'm_primarySeries', 'm_selectedSeries', 'm_floorLevel'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +188,128 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsScatterNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_multiSeriesUniform = Field()
+  m_barSpacing = Field()
+  m_barThickness = Field()
+  m_barSpacingRelative = Field()
+  m_barSeriesMargin = Field()
+  m_primarySeries = Field()
+  m_selectedSeries = Field()
+  m_floorLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_multiSeriesUniform.GET
+  def _getM_multiSeriesUniform(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsScatterNode::m_multiSeriesUniform'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsScatterNode::m_multiSeriesUniform
+    return self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode20m_multiSeriesUniform',
+    )
+
+  @m_barSpacing.GET
+  def _getM_barSpacing(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickGraphsScatterNode::m_barSpacing' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickGraphsScatterNode. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSizeF QQuickGraphsScatterNode::m_barSpacing
+    address = self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode12m_barSpacing',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_barThickness.GET
+  def _getM_barThickness(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatterNode::m_barThickness'.
+    """
+    #  reads the data member float QQuickGraphsScatterNode::m_barThickness
+    return self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode14m_barThickness',
+    )
+
+  @m_barSpacingRelative.GET
+  def _getM_barSpacingRelative(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsScatterNode::m_barSpacingRelative'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsScatterNode::m_barSpacingRelative
+    return self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode20m_barSpacingRelative',
+    )
+
+  @m_barSeriesMargin.GET
+  def _getM_barSeriesMargin(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF
+    QQuickGraphsScatterNode::m_barSeriesMargin' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickGraphsScatterNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizeF
+    #      QQuickGraphsScatterNode::m_barSeriesMargin
+    address = self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode17m_barSeriesMargin',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_primarySeries.GET
+  def _getM_primarySeries(self) -> Optional[QBar3DSeries]:
+    """
+    Reads Qt's data member 'QBar3DSeries *
+    QQuickGraphsScatterNode::m_primarySeries'.
+    """
+    #  reads the data member QBar3DSeries *
+    #      QQuickGraphsScatterNode::m_primarySeries
+    address = self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode15m_primarySeries',
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @m_selectedSeries.GET
+  def _getM_selectedSeries(self) -> Optional[QBar3DSeries]:
+    """
+    Reads Qt's data member 'QBar3DSeries *
+    QQuickGraphsScatterNode::m_selectedSeries'.
+    """
+    #  reads the data member QBar3DSeries *
+    #      QQuickGraphsScatterNode::m_selectedSeries
+    address = self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode16m_selectedSeries',
+    )
+    from . import QBar3DSeries
+    return QBar3DSeries._cuteAt(address)
+
+  @m_floorLevel.GET
+  def _getM_floorLevel(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatterNode::m_floorLevel'.
+    """
+    #  reads the data member float QQuickGraphsScatterNode::m_floorLevel
+    return self.uglySide.call(
+        'ritual_get_23QQuickGraphsScatterNode12m_floorLevel',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -295,6 +418,128 @@ class QQuickGraphsScatterNode(QQuickGraphsNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_multiSeriesUniform.SET
+  def _setM_multiSeriesUniform(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsScatterNode::m_multiSeriesUniform'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_multiSeriesUniform', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsScatterNode::m_multiSeriesUniform
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode20m_multiSeriesUniform', value,
+    )
+
+  @m_barSpacing.SET
+  def _setM_barSpacing(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickGraphsScatterNode::m_barSpacing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_barSpacing', value, QSizeF)
+    #  writes the data member QSizeF QQuickGraphsScatterNode::m_barSpacing
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode12m_barSpacing',
+        self._valueOf(value),
+    )
+
+  @m_barThickness.SET
+  def _setM_barThickness(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsScatterNode::m_barThickness'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_barThickness', value, int, float)
+    #  writes the data member float QQuickGraphsScatterNode::m_barThickness
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode14m_barThickness', value,
+    )
+
+  @m_barSpacingRelative.SET
+  def _setM_barSpacingRelative(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsScatterNode::m_barSpacingRelative'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_barSpacingRelative', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsScatterNode::m_barSpacingRelative
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode20m_barSpacingRelative', value,
+    )
+
+  @m_barSeriesMargin.SET
+  def _setM_barSeriesMargin(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    QQuickGraphsScatterNode::m_barSeriesMargin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_barSeriesMargin', value, QSizeF)
+    #  writes the data member QSizeF
+    #      QQuickGraphsScatterNode::m_barSeriesMargin
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode17m_barSeriesMargin',
+        self._valueOf(value),
+    )
+
+  @m_primarySeries.SET
+  def _setM_primarySeries(self, value: QBar3DSeries) -> None:
+    """
+    Writes Qt's data member 'QBar3DSeries *
+    QQuickGraphsScatterNode::m_primarySeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBar3DSeries
+    if not isinstance(value, (QBar3DSeries, NoneType)):
+      raise TypeException('m_primarySeries', value, QBar3DSeries, NoneType)
+    #  writes the data member QBar3DSeries *
+    #      QQuickGraphsScatterNode::m_primarySeries
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode15m_primarySeries',
+        self._addressOf(value),
+    )
+
+  @m_selectedSeries.SET
+  def _setM_selectedSeries(self, value: QBar3DSeries) -> None:
+    """
+    Writes Qt's data member 'QBar3DSeries *
+    QQuickGraphsScatterNode::m_selectedSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QBar3DSeries
+    if not isinstance(value, (QBar3DSeries, NoneType)):
+      raise TypeException('m_selectedSeries', value, QBar3DSeries, NoneType)
+    #  writes the data member QBar3DSeries *
+    #      QQuickGraphsScatterNode::m_selectedSeries
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode16m_selectedSeries',
+        self._addressOf(value),
+    )
+
+  @m_floorLevel.SET
+  def _setM_floorLevel(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsScatterNode::m_floorLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_floorLevel', value, int, float)
+    #  writes the data member float QQuickGraphsScatterNode::m_floorLevel
+    self.uglySide.call(
+        'ritual_set_23QQuickGraphsScatterNode12m_floorLevel', value,
+    )
 
   @overload(QValue3DAxis)
   @overload(NoneType)

@@ -1021,3 +1021,119 @@ int ritual_own_ZNK22QQmlTableInstanceModel7indexOfEP7QObjectS1_(
 
 #endif  // QT_CONFIG(qml_table_model)
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_table_model)
+#if QT_CONFIG(qml_table_model)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmldelegatemodel_p_p.h>
+#include <QtQml/QtQml>
+#include <QtQml/qqmlincubator.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QQmlAbstractDelegateComponent *
+//      QQmlTableInstanceModel::m_delegateChooser
+extern "C" Q_DECL_EXPORT
+QQmlAbstractDelegateComponent *ritual_get_22QQmlTableInstanceModel17m_delegateChooser(
+    QQmlTableInstanceModel *self) {
+  return self->m_delegateChooser;
+}
+
+//  writes the data member QQmlAbstractDelegateComponent *
+//      QQmlTableInstanceModel::m_delegateChooser
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel17m_delegateChooser(
+    QQmlTableInstanceModel *self,
+    QQmlAbstractDelegateComponent *value) {
+  self->m_delegateChooser = value;
+}
+
+//  reads the data member QQmlComponent * QQmlTableInstanceModel::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_22QQmlTableInstanceModel10m_delegate(
+    QQmlTableInstanceModel *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent * QQmlTableInstanceModel::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel10m_delegate(
+    QQmlTableInstanceModel *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member QHash<int, QQmlDelegateModelItem *>
+//      QQmlTableInstanceModel::m_modelItems
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlDelegateModelItem *> *ritual_get_22QQmlTableInstanceModel12m_modelItems(
+    QQmlTableInstanceModel *self) {
+  return &self->m_modelItems;
+}
+
+//  writes the data member QHash<int, QQmlDelegateModelItem *>
+//      QQmlTableInstanceModel::m_modelItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel12m_modelItems(
+    QQmlTableInstanceModel *self,
+    const QHash<int, QQmlDelegateModelItem *> *value) {
+  self->m_modelItems = *value;
+}
+
+//  reads the data member QQmlReusableDelegateModelItemsPool
+//      QQmlTableInstanceModel::m_reusableItemsPool
+extern "C" Q_DECL_EXPORT
+QQmlReusableDelegateModelItemsPool *ritual_get_22QQmlTableInstanceModel19m_reusableItemsPool(
+    QQmlTableInstanceModel *self) {
+  return &self->m_reusableItemsPool;
+}
+
+//  writes the data member QQmlReusableDelegateModelItemsPool
+//      QQmlTableInstanceModel::m_reusableItemsPool
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel19m_reusableItemsPool(
+    QQmlTableInstanceModel *self,
+    const QQmlReusableDelegateModelItemsPool *value) {
+  self->m_reusableItemsPool = *value;
+}
+
+//  reads the data member QList<QQmlDelegateModelItem *>
+//      QQmlTableInstanceModel::m_releasedItems
+extern "C" Q_DECL_EXPORT
+QList<QQmlDelegateModelItem *> *ritual_get_22QQmlTableInstanceModel15m_releasedItems(
+    QQmlTableInstanceModel *self) {
+  return &self->m_releasedItems;
+}
+
+//  writes the data member QList<QQmlDelegateModelItem *>
+//      QQmlTableInstanceModel::m_releasedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel15m_releasedItems(
+    QQmlTableInstanceModel *self,
+    const QList<QQmlDelegateModelItem *> *value) {
+  self->m_releasedItems = *value;
+}
+
+//  reads the data member QList<QQmlIncubator *>
+//      QQmlTableInstanceModel::m_finishedIncubationTasks
+extern "C" Q_DECL_EXPORT
+QList<QQmlIncubator *> *ritual_get_22QQmlTableInstanceModel25m_finishedIncubationTasks(
+    QQmlTableInstanceModel *self) {
+  return &self->m_finishedIncubationTasks;
+}
+
+//  writes the data member QList<QQmlIncubator *>
+//      QQmlTableInstanceModel::m_finishedIncubationTasks
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlTableInstanceModel25m_finishedIncubationTasks(
+    QQmlTableInstanceModel *self,
+    const QList<QQmlIncubator *> *value) {
+  self->m_finishedIncubationTasks = *value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)
+#endif  // QT_CONFIG(qml_table_model)

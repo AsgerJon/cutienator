@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -50,7 +52,11 @@ class CameraHelper(QObject):
   'setCameraRotation', 'getCameraRotations', 'setDefaultCameraOrientation',
   'calculateViewMatrix', 'calculateLightPosition', 'updateMousePos',
   'setCameraPreset'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  CameraHelper that Python can read are attributes, 9 in all: 'm_position',
+  'm_target', 'm_up', 'm_previousMousePos', 'm_xRotation', 'm_yRotation',
+  'm_defaultXRotation', 'm_defaultYRotation', 'm_rotationSpeed'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +114,121 @@ class CameraHelper(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CameraHelper, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_position = Field()
+  m_target = Field()
+  m_up = Field()
+  m_previousMousePos = Field()
+  m_xRotation = Field()
+  m_yRotation = Field()
+  m_defaultXRotation = Field()
+  m_defaultYRotation = Field()
+  m_rotationSpeed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CameraHelper::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this CameraHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D CameraHelper::m_position
+    address = self.uglySide.call('ritual_get_12CameraHelper10m_position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_target.GET
+  def _getM_target(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CameraHelper::m_target' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this CameraHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D CameraHelper::m_target
+    address = self.uglySide.call('ritual_get_12CameraHelper8m_target')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_up.GET
+  def _getM_up(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CameraHelper::m_up' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this CameraHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D CameraHelper::m_up
+    address = self.uglySide.call('ritual_get_12CameraHelper4m_up')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_previousMousePos.GET
+  def _getM_previousMousePos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint CameraHelper::m_previousMousePos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CameraHelper. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPoint CameraHelper::m_previousMousePos
+    address = self.uglySide.call(
+        'ritual_get_12CameraHelper18m_previousMousePos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_xRotation.GET
+  def _getM_xRotation(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat CameraHelper::m_xRotation'.
+    """
+    #  reads the data member GLfloat CameraHelper::m_xRotation
+    return self.uglySide.call('ritual_get_12CameraHelper11m_xRotation')
+
+  @m_yRotation.GET
+  def _getM_yRotation(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat CameraHelper::m_yRotation'.
+    """
+    #  reads the data member GLfloat CameraHelper::m_yRotation
+    return self.uglySide.call('ritual_get_12CameraHelper11m_yRotation')
+
+  @m_defaultXRotation.GET
+  def _getM_defaultXRotation(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat CameraHelper::m_defaultXRotation'.
+    """
+    #  reads the data member GLfloat CameraHelper::m_defaultXRotation
+    return self.uglySide.call(
+        'ritual_get_12CameraHelper18m_defaultXRotation',
+    )
+
+  @m_defaultYRotation.GET
+  def _getM_defaultYRotation(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat CameraHelper::m_defaultYRotation'.
+    """
+    #  reads the data member GLfloat CameraHelper::m_defaultYRotation
+    return self.uglySide.call(
+        'ritual_get_12CameraHelper18m_defaultYRotation',
+    )
+
+  @m_rotationSpeed.GET
+  def _getM_rotationSpeed(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat CameraHelper::m_rotationSpeed'.
+    """
+    #  reads the data member GLfloat CameraHelper::m_rotationSpeed
+    return self.uglySide.call('ritual_get_12CameraHelper15m_rotationSpeed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -136,6 +251,122 @@ class CameraHelper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CameraHelper::m_position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D CameraHelper::m_position
+    self.uglySide.call(
+        'ritual_set_12CameraHelper10m_position', self._valueOf(value),
+    )
+
+  @m_target.SET
+  def _setM_target(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CameraHelper::m_target'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_target', value, QVector3D)
+    #  writes the data member QVector3D CameraHelper::m_target
+    self.uglySide.call(
+        'ritual_set_12CameraHelper8m_target', self._valueOf(value),
+    )
+
+  @m_up.SET
+  def _setM_up(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CameraHelper::m_up'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_up', value, QVector3D)
+    #  writes the data member QVector3D CameraHelper::m_up
+    self.uglySide.call(
+        'ritual_set_12CameraHelper4m_up', self._valueOf(value),
+    )
+
+  @m_previousMousePos.SET
+  def _setM_previousMousePos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint CameraHelper::m_previousMousePos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_previousMousePos', value, QPoint)
+    #  writes the data member QPoint CameraHelper::m_previousMousePos
+    self.uglySide.call(
+        'ritual_set_12CameraHelper18m_previousMousePos',
+        self._valueOf(value),
+    )
+
+  @m_xRotation.SET
+  def _setM_xRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat CameraHelper::m_xRotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xRotation', value, int, float)
+    #  writes the data member GLfloat CameraHelper::m_xRotation
+    self.uglySide.call('ritual_set_12CameraHelper11m_xRotation', value)
+
+  @m_yRotation.SET
+  def _setM_yRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat CameraHelper::m_yRotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yRotation', value, int, float)
+    #  writes the data member GLfloat CameraHelper::m_yRotation
+    self.uglySide.call('ritual_set_12CameraHelper11m_yRotation', value)
+
+  @m_defaultXRotation.SET
+  def _setM_defaultXRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat CameraHelper::m_defaultXRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_defaultXRotation', value, int, float)
+    #  writes the data member GLfloat CameraHelper::m_defaultXRotation
+    self.uglySide.call(
+        'ritual_set_12CameraHelper18m_defaultXRotation', value,
+    )
+
+  @m_defaultYRotation.SET
+  def _setM_defaultYRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat CameraHelper::m_defaultYRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_defaultYRotation', value, int, float)
+    #  writes the data member GLfloat CameraHelper::m_defaultYRotation
+    self.uglySide.call(
+        'ritual_set_12CameraHelper18m_defaultYRotation', value,
+    )
+
+  @m_rotationSpeed.SET
+  def _setM_rotationSpeed(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat CameraHelper::m_rotationSpeed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotationSpeed', value, int, float)
+    #  writes the data member GLfloat CameraHelper::m_rotationSpeed
+    self.uglySide.call('ritual_set_12CameraHelper15m_rotationSpeed', value)
 
   @overload(int)
   def setRotationSpeed(self, speed: int) -> None:

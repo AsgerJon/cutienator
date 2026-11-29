@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Instruction(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class Instruction(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Moth::Instruction yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::Moth::Instruction yet. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -42,7 +46,7 @@ class Instruction(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 not a gap.
+  1 of the 3 functions Qt declares: 1 not a gap.
 
   What to expect
   --------------
@@ -99,9 +103,43 @@ class Instruction(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Instruction:
+    """
+    Gives a new QV4::Moth::Instruction made by Qt's copy constructor: a C++
+    QV4::Moth::Instruction of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Instruction(self)
+
+  def __deepcopy__(self, memo: dict) -> Instruction:
+    """As '__copy__': C++ copies a QV4::Moth::Instruction whole."""
+    return Instruction(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: Instruction) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Moth::Instruction::Instruction(const
+    QV4::Moth::Instruction &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-moth-instruction.html#Instruction
+
+    Parameters
+    ----------
+
+    other : Instruction
+      Passed on as a value: Qt reads the C++ QV4::Moth::Instruction, which
+      stays Python's own.
+    """
+    #  QV4::Moth::Instruction::Instruction(const QV4::Moth::Instruction
+    #      &other)
+    self._noteCreation(Instruction, lambda: Rituals.call(
+        'ritual_ZN3QV44Moth11InstructionC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -75,3 +75,27 @@ void ritual_drop_Qt3DCore_Quick_Quick3DEntity__QQmlListProperty_Qt3DCore_QCompon
     QQmlListProperty<Qt3DCore::QComponent> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qcomponent.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<Qt3DCore::QComponent *>
+//      Qt3DCore::Quick::Quick3DEntity::m_managedComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QComponent *> *ritual_get_8Qt3DCore5Quick13Quick3DEntity19m_managedComponents(
+    Qt3DCore::Quick::Quick3DEntity *self) {
+  return &self->m_managedComponents;
+}
+
+//  writes the data member QList<Qt3DCore::QComponent *>
+//      Qt3DCore::Quick::Quick3DEntity::m_managedComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick13Quick3DEntity19m_managedComponents(
+    Qt3DCore::Quick::Quick3DEntity *self,
+    const QList<Qt3DCore::QComponent *> *value) {
+  self->m_managedComponents = *value;
+}

@@ -108,3 +108,21 @@ void ritual_drop_QSystemLocale__QSharedDataPointer_QLocalePrivate(
     QSharedDataPointer<QLocalePrivate> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSystemLocale * QSystemLocale::next
+extern "C" Q_DECL_EXPORT
+QSystemLocale *ritual_get_13QSystemLocale4next(QSystemLocale *self) {
+  return self->next;
+}
+
+//  writes the data member QSystemLocale * QSystemLocale::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSystemLocale4next(
+    QSystemLocale *self,
+    QSystemLocale *value) {
+  self->next = value;
+}

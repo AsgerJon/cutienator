@@ -14,7 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..QtCore import QObject
@@ -39,7 +41,10 @@ class RemoteDeviceManager(QObject):
   Every function of Qt's RemoteDeviceManager that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'isJobInProgress',
   'finished', 'runQueue', 'prepareNextJob'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's RemoteDeviceManager that Python can read are attributes, 3
+  in all: 'jobInProgress', 'localAddress', 'adapterPath'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,56 @@ class RemoteDeviceManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RemoteDeviceManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  jobInProgress = Field()
+  localAddress = Field()
+  adapterPath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @jobInProgress.GET
+  def _getJobInProgress(self) -> bool:
+    """
+    Reads Qt's data member 'bool RemoteDeviceManager::jobInProgress'.
+    """
+    #  reads the data member bool RemoteDeviceManager::jobInProgress
+    return self.uglySide.call(
+        'ritual_get_19RemoteDeviceManager13jobInProgress',
+    )
+
+  @localAddress.GET
+  def _getLocalAddress(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    RemoteDeviceManager::localAddress' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    RemoteDeviceManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      RemoteDeviceManager::localAddress
+    address = self.uglySide.call(
+        'ritual_get_19RemoteDeviceManager12localAddress',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @adapterPath.GET
+  def _getAdapterPath(self) -> str:
+    """
+    Reads Qt's data member 'QString RemoteDeviceManager::adapterPath'.
+    """
+    #  reads the data member QString RemoteDeviceManager::adapterPath
+    return self.uglySide.call(
+        'ritual_get_19RemoteDeviceManager11adapterPath',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -147,6 +196,49 @@ class RemoteDeviceManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @jobInProgress.SET
+  def _setJobInProgress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool RemoteDeviceManager::jobInProgress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('jobInProgress', value, bool)
+    #  writes the data member bool RemoteDeviceManager::jobInProgress
+    self.uglySide.call(
+        'ritual_set_19RemoteDeviceManager13jobInProgress', value,
+    )
+
+  @localAddress.SET
+  def _setLocalAddress(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    RemoteDeviceManager::localAddress'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('localAddress', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      RemoteDeviceManager::localAddress
+    self.uglySide.call(
+        'ritual_set_19RemoteDeviceManager12localAddress',
+        self._valueOf(value),
+    )
+
+  @adapterPath.SET
+  def _setAdapterPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString RemoteDeviceManager::adapterPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('adapterPath', value, str)
+    #  writes the data member QString RemoteDeviceManager::adapterPath
+    self.uglySide.call(
+        'ritual_set_19RemoteDeviceManager11adapterPath', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

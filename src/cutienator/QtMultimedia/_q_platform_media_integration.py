@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +67,9 @@ class QPlatformMediaIntegration(QObject):
   'isCameraSwitchingDuringRecordingSupported', 'gstreamerInterface',
   'resetInstance', 'createFormatInfo', 'createVideoDevices',
   'createCapturableWindows'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QPlatformMediaIntegration that Python
+  can read are attributes, 1 in all: 'm_backendName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -424,12 +427,32 @@ class QPlatformMediaIntegration(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformMediaIntegration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_backendName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_backendName.GET
+  def _getM_backendName(self) -> QLatin1String:
+    """
+    Reads Qt's data member 'QLatin1String
+    QPlatformMediaIntegration::m_backendName'.
+    """
+    #  reads the data member const QLatin1String
+    #      QPlatformMediaIntegration::m_backendName
+    address = self.uglySide.call(
+        'ritual_get_25QPlatformMediaIntegration13m_backendName',
+    )
+    from ..QtCore import QLatin1String
+    return QLatin1String._cuteOwning(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """

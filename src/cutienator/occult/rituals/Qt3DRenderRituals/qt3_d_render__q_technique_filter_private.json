@@ -14,6 +14,18 @@
     ],
     "ritual_take_Qt3DRender_QTechniqueFilterPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender23QTechniqueFilterPrivate11m_matchList": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QTechniqueFilterPrivate11m_matchList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender23QTechniqueFilterPrivate12m_parameters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender23QTechniqueFilterPrivate12m_parameters": [
+      "nothing", "address", "address"
     ]
   }
 }

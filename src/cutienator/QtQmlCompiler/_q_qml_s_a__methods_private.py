@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlSA::MethodsPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQmlSA::MethodsPrivate that Python can read are attributes, 1 in all:
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +109,12 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::MethodsPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
 
   #  Virtual Variables
 
@@ -112,9 +122,35 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QQmlSA.Method.Methods]:
+    """
+    Reads Qt's data member 'QQmlSA::Method::Methods *
+    QQmlSA::MethodsPrivate::q_ptr'.
+    """
+    #  reads the data member QQmlSA::Method::Methods *
+    #      QQmlSA::MethodsPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_6QQmlSA14MethodsPrivate5q_ptr')
+    return QQmlSA.Method.Methods._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QQmlSA.Method.Methods) -> None:
+    """
+    Writes Qt's data member 'QQmlSA::Method::Methods *
+    QQmlSA::MethodsPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlSA.Method.Methods, NoneType)):
+      raise TypeException('q_ptr', value, QQmlSA.Method.Methods, NoneType)
+    #  writes the data member QQmlSA::Method::Methods *
+    #      QQmlSA::MethodsPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_6QQmlSA14MethodsPrivate5q_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +159,18 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> MethodsPrivate:
+    """
+    Gives a new QQmlSA::MethodsPrivate made by Qt's copy constructor: a C++
+    QQmlSA::MethodsPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return MethodsPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> MethodsPrivate:
+    """As '__copy__': C++ copies a QQmlSA::MethodsPrivate whole."""
+    return MethodsPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +231,29 @@ class MethodsPrivate(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MethodsPrivate, lambda: Rituals.call(
         'ritual_ZN6QQmlSA14MethodsPrivateC1EPNS_6Method7MethodsERKS0_',
         self._addressOf(iface), self._valueOf(other),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MethodsPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::MethodsPrivate::MethodsPrivate(const QQmlSA::MethodsPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-methodsprivate.html#MethodsPrivate
+
+    Parameters
+    ----------
+
+    other : MethodsPrivate
+      Passed on as a value: Qt reads the C++ QQmlSA::MethodsPrivate, which
+      stays Python's own.
+    """
+    #  QQmlSA::MethodsPrivate::MethodsPrivate(const QQmlSA::MethodsPrivate
+    #      &other)
+    self._noteCreation(MethodsPrivate, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA14MethodsPrivateC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -83,6 +83,34 @@
     "ritual_own_ZN19QSGDefaultImageNode14setOwnsTextureEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_own_ZNK19QSGDefaultImageNode11ownsTextureEv": ["bool", "address"]
+    "ritual_own_ZNK19QSGDefaultImageNode11ownsTextureEv": ["bool", "address"],
+    "ritual_get_19QSGDefaultImageNode6m_rect": ["address", "address"],
+    "ritual_set_19QSGDefaultImageNode6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultImageNode12m_sourceRect": ["address", "address"],
+    "ritual_set_19QSGDefaultImageNode12m_sourceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultImageNode13m_textureSize": ["address", "address"],
+    "ritual_set_19QSGDefaultImageNode13m_textureSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSGDefaultImageNode14m_texCoordMode": ["int", "address"],
+    "ritual_set_19QSGDefaultImageNode14m_texCoordMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSGDefaultImageNode16m_isAtlasTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSGDefaultImageNode16m_isAtlasTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSGDefaultImageNode13m_ownsTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSGDefaultImageNode13m_ownsTexture": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -37,6 +37,9 @@ class QQmlModuleRegistration(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlModuleRegistration::QQmlModuleRegistration(const char *uri, int
     majorVersion, void (*)() registerFunction)': takes a type Python has no
     way to hand over yet.
+  - Qt's 'reads the data member QQmlModuleRegistrationPrivate *
+    QQmlModuleRegistration::d': gives 'QQmlModuleRegistrationPrivate', which
+    has no cute class yet.
 
   What has no ritual
   ------------------

@@ -142,3 +142,31 @@ int ritual_own_ZNK11QSGMaterial7compareEPKS_(
     const QSGMaterial *other) {
   return self->QSGMaterial::compare(other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Flags QSGMaterial::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QSGMaterial7m_flags(QSGMaterial *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QSGMaterial::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGMaterial7m_flags(QSGMaterial *self, int value) {
+  self->m_flags = QFlags<QSGMaterial::Flag>::fromInt(value);
+}
+
+//  reads the data member void * QSGMaterial::m_reserved
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QSGMaterial10m_reserved(QSGMaterial *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member void * QSGMaterial::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGMaterial10m_reserved(QSGMaterial *self, void *value) {
+  self->m_reserved = value;
+}

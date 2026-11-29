@@ -8,6 +8,18 @@
     "ritual_ZN27QPhysicsCommandApplyImpulseD1Ev": ["nothing", "address"],
     "ritual_ZN27QPhysicsCommandApplyImpulse7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_27QPhysicsCommandApplyImpulse7impulse": [
+      "address", "address"
+    ],
+    "ritual_set_27QPhysicsCommandApplyImpulse7impulse": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QPhysicsCommandApplyImpulse8position": [
+      "address", "address"
+    ],
+    "ritual_set_27QPhysicsCommandApplyImpulse8position": [
+      "nothing", "address", "address"
     ]
   }
 }

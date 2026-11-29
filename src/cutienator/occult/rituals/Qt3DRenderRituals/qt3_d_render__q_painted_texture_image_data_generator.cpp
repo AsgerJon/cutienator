@@ -161,3 +161,60 @@ void ritual_drop_Qt3DRender_QPaintedTextureImageDataGenerator__Qt3DRender_QTextu
     Qt3DRender::QTextureImageDataPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QImage
+//      Qt3DRender::QPaintedTextureImageDataGenerator::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_10Qt3DRender33QPaintedTextureImageDataGenerator7m_image(
+    Qt3DRender::QPaintedTextureImageDataGenerator *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage
+//      Qt3DRender::QPaintedTextureImageDataGenerator::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender33QPaintedTextureImageDataGenerator7m_image(
+    Qt3DRender::QPaintedTextureImageDataGenerator *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member quint64
+//      Qt3DRender::QPaintedTextureImageDataGenerator::m_generation
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_10Qt3DRender33QPaintedTextureImageDataGenerator12m_generation(
+    Qt3DRender::QPaintedTextureImageDataGenerator *self) {
+  return self->m_generation;
+}
+
+//  writes the data member quint64
+//      Qt3DRender::QPaintedTextureImageDataGenerator::m_generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender33QPaintedTextureImageDataGenerator12m_generation(
+    Qt3DRender::QPaintedTextureImageDataGenerator *self,
+    quint64 value) {
+  self->m_generation = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::QPaintedTextureImageDataGenerator::m_paintedTextureImageI
+//      d
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender33QPaintedTextureImageDataGenerator23m_paintedTextureImageId(
+    Qt3DRender::QPaintedTextureImageDataGenerator *self) {
+  return &self->m_paintedTextureImageId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::QPaintedTextureImageDataGenerator::m_paintedTextureImageI
+//      d
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender33QPaintedTextureImageDataGenerator23m_paintedTextureImageId(
+    Qt3DRender::QPaintedTextureImageDataGenerator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_paintedTextureImageId = *value;
+}

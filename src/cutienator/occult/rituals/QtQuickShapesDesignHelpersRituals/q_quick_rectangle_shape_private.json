@@ -47,6 +47,248 @@
     ],
     "ritual_take_QQuickRectangleShapePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate9shapePath": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate9shapePath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate11topPathLine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate11topPathLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate11topPathMove": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate11topPathMove": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate15topRightPathArc": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate15topRightPathArc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate13rightPathLine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate13rightPathLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate13rightPathMove": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate13rightPathMove": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate18bottomRightPathArc": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate18bottomRightPathArc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate14bottomPathLine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate14bottomPathLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate14bottomPathMove": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate14bottomPathMove": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate17bottomLeftPathArc": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate17bottomLeftPathArc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate12leftPathLine": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate12leftPathLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate14topLeftPathArc": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate14topLeftPathArc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate6radius": ["int", "address"],
+    "ritual_set_27QQuickRectangleShapePrivate6radius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate13topLeftRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate13topLeftRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate14topRightRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate14topRightRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate16bottomLeftRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate16bottomLeftRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate17bottomRightRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate17bottomRightRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate22effectiveTopLeftRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate22effectiveTopLeftRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate23effectiveTopRightRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate23effectiveTopRightRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate25effectiveBottomLeftRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate25effectiveBottomLeftRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate26effectiveBottomRightRadius": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate26effectiveBottomRightRadius": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate21explicitTopLeftRadius": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate21explicitTopLeftRadius": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate22explicitTopRightRadius": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate22explicitTopRightRadius": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate24explicitBottomLeftRadius": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate24explicitBottomLeftRadius": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate25explicitBottomRightRadius": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate25explicitBottomRightRadius": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate7drawTop": ["bool", "address"],
+    "ritual_set_27QQuickRectangleShapePrivate7drawTop": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate9drawRight": ["bool", "address"],
+    "ritual_set_27QQuickRectangleShapePrivate9drawRight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate10drawBottom": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate10drawBottom": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate8drawLeft": ["bool", "address"],
+    "ritual_set_27QQuickRectangleShapePrivate8drawLeft": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate5bevel": ["bool", "address"],
+    "ritual_set_27QQuickRectangleShapePrivate5bevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate12topLeftBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate12topLeftBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate13topRightBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate13topRightBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate15bottomLeftBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate15bottomLeftBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate16bottomRightBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate16bottomRightBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate20explicitTopLeftBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate20explicitTopLeftBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate21explicitTopRightBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate21explicitTopRightBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate23explicitBottomLeftBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate23explicitBottomLeftBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate24explicitBottomRightBevel": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate24explicitBottomRightBevel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate12borderOffset": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate12borderOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate22borderRadiusAdjustment": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate22borderRadiusAdjustment": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate16firstVisibleEdge": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate16firstVisibleEdge": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickRectangleShapePrivate10borderMode": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickRectangleShapePrivate10borderMode": [
+      "nothing", "address", "int"
     ]
   }
 }

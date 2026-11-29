@@ -58,3 +58,19 @@ void ritual_ZN20QCoreAudioDeviceInfoD1Ev(QCoreAudioDeviceInfo *self) {
 }
 
 #endif  // defined(Q_OS_DARWIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_DARWIN)
+
+//  QCoreAudioDeviceInfo::QCoreAudioDeviceInfo(const QCoreAudioDeviceInfo
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCoreAudioDeviceInfo *ritual_ZN20QCoreAudioDeviceInfoC1ERKS_(
+    const QCoreAudioDeviceInfo *other) {
+  return new QCoreAudioDeviceInfo(*other);
+}
+
+#endif  // defined(Q_OS_DARWIN)

@@ -360,3 +360,104 @@ void ritual_own_ZN17QQuickViewPrivate19itemGeometryChangedEP10QQuickItem20QQuick
     const QRectF *a2) {
   self->QQuickViewPrivate::itemGeometryChanged(item, *change, *a2);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QUrl QQuickViewPrivate::source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_17QQuickViewPrivate6source(QQuickViewPrivate *self) {
+  return &self->source;
+}
+
+//  writes the data member QUrl QQuickViewPrivate::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate6source(
+    QQuickViewPrivate *self,
+    const QUrl *value) {
+  self->source = *value;
+}
+
+//  reads the data member QQmlComponent * QQuickViewPrivate::component
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_17QQuickViewPrivate9component(
+    QQuickViewPrivate *self) {
+  return self->component;
+}
+
+//  writes the data member QQmlComponent * QQuickViewPrivate::component
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate9component(
+    QQuickViewPrivate *self,
+    QQmlComponent *value) {
+  self->component = value;
+}
+
+//  reads the data member QQuickView::ResizeMode
+//      QQuickViewPrivate::resizeMode
+extern "C" Q_DECL_EXPORT
+QQuickView::ResizeMode ritual_get_17QQuickViewPrivate10resizeMode(
+    QQuickViewPrivate *self) {
+  return self->resizeMode;
+}
+
+//  writes the data member QQuickView::ResizeMode
+//      QQuickViewPrivate::resizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate10resizeMode(
+    QQuickViewPrivate *self,
+    QQuickView::ResizeMode value) {
+  self->resizeMode = value;
+}
+
+//  reads the data member QSize QQuickViewPrivate::initialSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QQuickViewPrivate11initialSize(QQuickViewPrivate *self) {
+  return &self->initialSize;
+}
+
+//  writes the data member QSize QQuickViewPrivate::initialSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate11initialSize(
+    QQuickViewPrivate *self,
+    const QSize *value) {
+  self->initialSize = *value;
+}
+
+//  reads the data member QElapsedTimer QQuickViewPrivate::frameTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_17QQuickViewPrivate10frameTimer(
+    QQuickViewPrivate *self) {
+  return &self->frameTimer;
+}
+
+//  writes the data member QElapsedTimer QQuickViewPrivate::frameTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate10frameTimer(
+    QQuickViewPrivate *self,
+    const QElapsedTimer *value) {
+  self->frameTimer = *value;
+}
+
+//  reads the data member QVariantMap QQuickViewPrivate::initialProperties
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_17QQuickViewPrivate17initialProperties(
+    QQuickViewPrivate *self) {
+  return &self->initialProperties;
+}
+
+//  writes the data member QVariantMap QQuickViewPrivate::initialProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickViewPrivate17initialProperties(
+    QQuickViewPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->initialProperties = *value;
+}

@@ -9,6 +9,10 @@
     "ritual_ZN18QColorSpacePrivate3LUTD1Ev": ["nothing", "address"],
     "ritual_ZN18QColorSpacePrivate3LUTC1ERKS0_": ["address", "address"],
     "ritual_ZN18QColorSpacePrivate3LUTixEi": ["address", "address", "int"],
-    "ritual_ZNK18QColorSpacePrivate3LUTixEi": ["address", "address", "int"]
+    "ritual_ZNK18QColorSpacePrivate3LUTixEi": ["address", "address", "int"],
+    "ritual_get_18QColorSpacePrivate3LUT9generated": ["address", "address"],
+    "ritual_set_18QColorSpacePrivate3LUT9generated": [
+      "nothing", "address", "address"
+    ]
   }
 }

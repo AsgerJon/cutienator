@@ -8,6 +8,8 @@
     "ritual_ZN17QGeoCircleForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QGeoCircleForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QGeoCircleForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QGeoCircleForeignC1Ev": ["address"],
+    "ritual_ZN17QGeoCircleForeignC1ERKS_": ["address", "address"]
   }
 }

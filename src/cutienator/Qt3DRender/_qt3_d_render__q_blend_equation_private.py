@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QBlendEquationPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QBlendEquationPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QBlendEquationPrivate that Python can read are attributes, 1 in
+  all: 'm_blendFunction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,12 @@ class QBlendEquationPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QBlendEquationPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_blendFunction = Field()
 
   #  Virtual Variables
 
@@ -90,9 +100,41 @@ class QBlendEquationPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_blendFunction.GET
+  def _getM_blendFunction(self) -> Qt3DRender.QBlendEquation.BlendFunction:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlendEquation::BlendFunction
+    Qt3DRender::QBlendEquationPrivate::m_blendFunction'.
+    """
+    #  reads the data member QBlendEquation::BlendFunction
+    #      Qt3DRender::QBlendEquationPrivate::m_blendFunction
+    return Qt3DRender.QBlendEquation.BlendFunction(self.uglySide.call(
+        'ritual_get_10Qt3DRender21QBlendEquationPrivate15m_blendFunction',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_blendFunction.SET
+  def _setM_blendFunction(
+      self,
+      value: Qt3DRender.QBlendEquation.BlendFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QBlendEquation::BlendFunction
+    Qt3DRender::QBlendEquationPrivate::m_blendFunction'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlendEquation.BlendFunction):
+      raise TypeException(
+          'm_blendFunction', value, Qt3DRender.QBlendEquation.BlendFunction)
+    #  writes the data member QBlendEquation::BlendFunction
+    #      Qt3DRender::QBlendEquationPrivate::m_blendFunction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QBlendEquationPrivate15m_blendFunction',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

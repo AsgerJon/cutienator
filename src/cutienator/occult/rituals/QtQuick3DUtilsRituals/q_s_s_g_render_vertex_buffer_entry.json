@@ -13,6 +13,28 @@
     "ritual_ZN27QSSGRenderVertexBufferEntryaSERKS_": [
       "address", "address", "address"
     ],
-    "ritual_ZN27QSSGRenderVertexBufferEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN27QSSGRenderVertexBufferEntryD1Ev": ["nothing", "address"],
+    "ritual_get_27QSSGRenderVertexBufferEntry6m_name": ["address", "address"],
+    "ritual_set_27QSSGRenderVertexBufferEntry6m_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSSGRenderVertexBufferEntry15m_componentType": [
+      "int", "address"
+    ],
+    "ritual_set_27QSSGRenderVertexBufferEntry15m_componentType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QSSGRenderVertexBufferEntry15m_numComponents": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QSSGRenderVertexBufferEntry15m_numComponents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QSSGRenderVertexBufferEntry17m_firstItemOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QSSGRenderVertexBufferEntry17m_firstItemOffset": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

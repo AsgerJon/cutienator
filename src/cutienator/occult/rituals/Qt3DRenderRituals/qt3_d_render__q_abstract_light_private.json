@@ -19,6 +19,18 @@
     ],
     "ritual_take_Qt3DRender_QAbstractLightPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender21QAbstractLightPrivate6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender21QAbstractLightPrivate6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender21QAbstractLightPrivate12m_shaderData": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender21QAbstractLightPrivate12m_shaderData": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -118,3 +118,45 @@ QSvgStyleProperty::Type ritual_own_ZNK21QSvgViewportFillStyle4typeEv(
     const QSvgViewportFillStyle *self) {
   return self->QSvgViewportFillStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgViewportFillStyle::QSvgViewportFillStyle(const QSvgViewportFillStyle
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSvgViewportFillStyle *ritual_ZN21QSvgViewportFillStyleC1ERKS_(
+    const QSvgViewportFillStyle *other) {
+  return new CuteQSvgViewportFillStyle(*other);
+}
+
+//  reads the data member QBrush QSvgViewportFillStyle::m_viewportFill
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_21QSvgViewportFillStyle14m_viewportFill(
+    QSvgViewportFillStyle *self) {
+  return &self->m_viewportFill;
+}
+
+//  writes the data member QBrush QSvgViewportFillStyle::m_viewportFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgViewportFillStyle14m_viewportFill(
+    QSvgViewportFillStyle *self,
+    const QBrush *value) {
+  self->m_viewportFill = *value;
+}
+
+//  reads the data member QBrush QSvgViewportFillStyle::m_oldFill
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_21QSvgViewportFillStyle9m_oldFill(
+    QSvgViewportFillStyle *self) {
+  return &self->m_oldFill;
+}
+
+//  writes the data member QBrush QSvgViewportFillStyle::m_oldFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSvgViewportFillStyle9m_oldFill(
+    QSvgViewportFillStyle *self,
+    const QBrush *value) {
+  self->m_oldFill = *value;
+}

@@ -180,3 +180,144 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZNK3QV48Function10isJittableEv(const QV4::Function *self) {
   return self->isJittable();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const CompiledData::Function *
+//      QV4::Function::compiledFunction
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::Function *ritual_get_3QV48Function16compiledFunction(
+    QV4::Function *self) {
+  return self->compiledFunction;
+}
+
+//  writes the data member const CompiledData::Function *
+//      QV4::Function::compiledFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function16compiledFunction(
+    QV4::Function *self,
+    const QV4::CompiledData::Function *value) {
+  self->compiledFunction = value;
+}
+
+//  reads the data member const char * QV4::Function::codeData
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_3QV48Function8codeData(QV4::Function *self) {
+  return self->codeData;
+}
+
+//  writes the data member const char * QV4::Function::codeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function8codeData(
+    QV4::Function *self,
+    const char *value) {
+  self->codeData = value;
+}
+
+//  reads the data member JSC::MacroAssemblerCodeRef * QV4::Function::codeRef
+extern "C" Q_DECL_EXPORT
+JSC::MacroAssemblerCodeRef *ritual_get_3QV48Function7codeRef(
+    QV4::Function *self) {
+  return self->codeRef;
+}
+
+//  writes the data member JSC::MacroAssemblerCodeRef *
+//      QV4::Function::codeRef
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function7codeRef(
+    QV4::Function *self,
+    JSC::MacroAssemblerCodeRef *value) {
+  self->codeRef = value;
+}
+
+//  reads the data member int QV4::Function::interpreterCallCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV48Function20interpreterCallCount(QV4::Function *self) {
+  return self->interpreterCallCount;
+}
+
+//  writes the data member int QV4::Function::interpreterCallCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function20interpreterCallCount(
+    QV4::Function *self,
+    int value) {
+  self->interpreterCallCount = value;
+}
+
+//  reads the data member quint16 QV4::Function::nFormals
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_3QV48Function8nFormals(QV4::Function *self) {
+  return self->nFormals;
+}
+
+//  writes the data member quint16 QV4::Function::nFormals
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function8nFormals(QV4::Function *self, quint16 value) {
+  self->nFormals = value;
+}
+
+//  reads the data member Kind QV4::Function::kind
+extern "C" Q_DECL_EXPORT
+QV4::Function::Kind ritual_get_3QV48Function4kind(QV4::Function *self) {
+  return self->kind;
+}
+
+//  writes the data member Kind QV4::Function::kind
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function4kind(
+    QV4::Function *self,
+    QV4::Function::Kind value) {
+  self->kind = value;
+}
+
+//  reads the data member bool QV4::Function::detectedInjectedParameters
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Function26detectedInjectedParameters(
+    QV4::Function *self) {
+  return self->detectedInjectedParameters;
+}
+
+//  writes the data member bool QV4::Function::detectedInjectedParameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Function26detectedInjectedParameters(
+    QV4::Function *self,
+    bool value) {
+  self->detectedInjectedParameters = value;
+}
+
+//  QList<QV4::Function *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Function *> *ritual_list_make_QV4__Function_ptr() {
+  return new QList<QV4::Function *>();
+}
+
+//  void QList<QV4::Function *>::append(const QV4::Function * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Function_ptr(
+    QList<QV4::Function *> *self,
+    QV4::Function *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QV4::Function *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Function_ptr(
+    const QList<QV4::Function *> *self) {
+  return self->size();
+}
+
+//  const QV4::Function * &QList<QV4::Function *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_list_at_QV4__Function_ptr(
+    const QList<QV4::Function *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QV4::Function *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Function_ptr(QList<QV4::Function *> *self) {
+  delete self;
+}

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -53,8 +54,7 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickShapeGenericMaterialFactory that has a ritual
   and that Python can call so far, 5 names in all: 'createVertexColor',
   'createLinearGradient', 'createRadialGradient', 'createConicalGradient',
-  'createTextureFill'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'createTextureFill'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -340,9 +340,64 @@ class QQuickShapeGenericMaterialFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickShapeGenericMaterialFactory:
+    """
+    Gives a new QQuickShapeGenericMaterialFactory made by Qt's copy
+    constructor: a C++ QQuickShapeGenericMaterialFactory of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQuickShapeGenericMaterialFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickShapeGenericMaterialFactory:
+    """As '__copy__': C++ copies a QQuickShapeGenericMaterialFactory whole."""
+    return QQuickShapeGenericMaterialFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShapeGenericMaterialFactory::QQuickShapeGenericMaterialFactory()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericmaterialfactory.html
+    """
+    #  QQuickShapeGenericMaterialFactory::QQuickShapeGenericMaterialFactory()
+    self._noteCreation(
+        QQuickShapeGenericMaterialFactory, lambda: Rituals.call(
+            'ritual_ZN33QQuickShapeGenericMaterialFactoryC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickShapeGenericMaterialFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShapeGenericMaterialFactory::QQuickShapeGenericMaterialFactory(
+    const QQuickShapeGenericMaterialFactory &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshapegenericmaterialfactory.html
+
+    Parameters
+    ----------
+
+    other : QQuickShapeGenericMaterialFactory
+      Passed on as a value: Qt reads the C++
+      QQuickShapeGenericMaterialFactory, which stays Python's own.
+    """
+    #  QQuickShapeGenericMaterialFactory::
+    #      QQuickShapeGenericMaterialFactory(const
+    #      QQuickShapeGenericMaterialFactory &other)
+    self._noteCreation(
+        QQuickShapeGenericMaterialFactory, lambda: Rituals.call(
+            'ritual_ZN33QQuickShapeGenericMaterialFactoryC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

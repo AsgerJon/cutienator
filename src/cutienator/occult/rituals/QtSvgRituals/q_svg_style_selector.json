@@ -70,6 +70,7 @@
     ],
     "ritual_own_ZNK17QSvgStyleSelector8freeNodeEN4QCss13StyleSelector7NodePtrE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN17QSvgStyleSelectorC1ERKS_": ["address", "address"]
   }
 }

@@ -97,3 +97,36 @@ Qt3DRender::Render::StateVariant * ritual_ZN10Qt3DRender6Render12StateVariant9fr
   return new Qt3DRender::Render::StateVariant(
       Qt3DRender::Render::StateVariant::fromValue<Qt3DRender::Render::LineWidth>(*state));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::StateVariant::StateVariant()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::StateVariant *ritual_ZN10Qt3DRender6Render12StateVariantC1Ev() {
+  return new Qt3DRender::Render::StateVariant();
+}
+
+//  Qt3DRender::Render::StateVariant::StateVariant(const
+//      Qt3DRender::Render::StateVariant &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::StateVariant *ritual_ZN10Qt3DRender6Render12StateVariantC1ERKS1_(
+    const Qt3DRender::Render::StateVariant *other) {
+  return new Qt3DRender::Render::StateVariant(*other);
+}
+
+//  reads the data member StateMask Qt3DRender::Render::StateVariant::type
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::StateMask ritual_get_10Qt3DRender6Render12StateVariant4type(
+    Qt3DRender::Render::StateVariant *self) {
+  return self->type;
+}
+
+//  writes the data member StateMask Qt3DRender::Render::StateVariant::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12StateVariant4type(
+    Qt3DRender::Render::StateVariant *self,
+    Qt3DRender::Render::StateMask value) {
+  self->type = value;
+}

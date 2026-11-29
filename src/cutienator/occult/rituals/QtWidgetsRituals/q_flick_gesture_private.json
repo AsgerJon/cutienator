@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZN20QFlickGesturePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK20QFlickGesturePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN20QFlickGesturePrivateC1Ev": ["address"]
+    "ritual_ZN20QFlickGesturePrivateC1Ev": ["address"],
+    "ritual_get_20QFlickGesturePrivate16receiverScroller": [
+      "address", "address"
+    ],
+    "ritual_set_20QFlickGesturePrivate16receiverScroller": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QFlickGesturePrivate6button": ["int", "address"],
+    "ritual_set_20QFlickGesturePrivate6button": ["nothing", "address", "int"],
+    "ritual_get_20QFlickGesturePrivate14macIgnoreWheel": ["bool", "address"],
+    "ritual_set_20QFlickGesturePrivate14macIgnoreWheel": [
+      "nothing", "address", "bool"
+    ]
   }
 }

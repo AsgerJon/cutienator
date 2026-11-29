@@ -112,3 +112,28 @@ void ritual_ZN18QQuickPathPolyline12startChangedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member QList<QPointF> QQuickPathPolyline::m_path
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_18QQuickPathPolyline6m_path(
+    QQuickPathPolyline *self) {
+  return &self->m_path;
+}
+
+//  writes the data member QList<QPointF> QQuickPathPolyline::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickPathPolyline6m_path(
+    QQuickPathPolyline *self,
+    const QList<QPointF> *value) {
+  self->m_path = *value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

@@ -74,6 +74,10 @@
     ],
     "ritual_own_ZN17QPlatformMenuItem20setHasExclusiveGroupEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QPlatformMenuItem5m_tag": ["unsigned long long", "address"],
+    "ritual_set_17QPlatformMenuItem5m_tag": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

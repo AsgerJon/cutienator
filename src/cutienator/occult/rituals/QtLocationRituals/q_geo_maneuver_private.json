@@ -50,6 +50,46 @@
     "ritual_ZN19QGeoManeuverPrivate21setExtendedAttributesERK4QMapI7QString8QVariantE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN19QGeoManeuverPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN19QGeoManeuverPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN19QGeoManeuverPrivateC1Ev": ["address"],
+    "ritual_ZN19QGeoManeuverPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_19QGeoManeuverPrivate4m_id": ["text", "address"],
+    "ritual_set_19QGeoManeuverPrivate4m_id": ["nothing", "address", "text"],
+    "ritual_get_19QGeoManeuverPrivate10m_position": ["address", "address"],
+    "ritual_set_19QGeoManeuverPrivate10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoManeuverPrivate6m_text": ["text", "address"],
+    "ritual_set_19QGeoManeuverPrivate6m_text": ["nothing", "address", "text"],
+    "ritual_get_19QGeoManeuverPrivate10m_waypoint": ["address", "address"],
+    "ritual_set_19QGeoManeuverPrivate10m_waypoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoManeuverPrivate20m_extendedAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoManeuverPrivate20m_extendedAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoManeuverPrivate27m_distanceToNextInstruction": [
+      "double", "address"
+    ],
+    "ritual_set_19QGeoManeuverPrivate27m_distanceToNextInstruction": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QGeoManeuverPrivate11m_direction": ["int", "address"],
+    "ritual_set_19QGeoManeuverPrivate11m_direction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGeoManeuverPrivate23m_timeToNextInstruction": [
+      "int", "address"
+    ],
+    "ritual_set_19QGeoManeuverPrivate23m_timeToNextInstruction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QGeoManeuverPrivate7m_valid": ["bool", "address"],
+    "ritual_set_19QGeoManeuverPrivate7m_valid": [
+      "nothing", "address", "bool"
+    ]
   }
 }

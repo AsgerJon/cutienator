@@ -96,3 +96,34 @@ void ritual_drop_QQuickDragGrabber__QQuickDragGrabber_iterator(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  QQuickDragGrabber::QQuickDragGrabber(const QQuickDragGrabber &other)
+extern "C" Q_DECL_EXPORT
+QQuickDragGrabber *ritual_ZN17QQuickDragGrabberC1ERKS_(
+    const QQuickDragGrabber *other) {
+  return new QQuickDragGrabber(*other);
+}
+
+//  reads the data member QObject * QQuickDragGrabber::m_target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_17QQuickDragGrabber8m_target(QQuickDragGrabber *self) {
+  return self->m_target;
+}
+
+//  writes the data member QObject * QQuickDragGrabber::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickDragGrabber8m_target(
+    QQuickDragGrabber *self,
+    QObject *value) {
+  self->m_target = value;
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

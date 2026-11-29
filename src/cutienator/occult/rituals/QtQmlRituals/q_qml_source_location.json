@@ -9,6 +9,19 @@
     "ritual_ZN18QQmlSourceLocationC1ERK7QStringtt": [
       "address", "text", "unsigned short", "unsigned short"
     ],
-    "ritual_ZN18QQmlSourceLocationD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlSourceLocationD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlSourceLocationC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlSourceLocation10sourceFile": ["text", "address"],
+    "ritual_set_18QQmlSourceLocation10sourceFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QQmlSourceLocation4line": ["unsigned short", "address"],
+    "ritual_set_18QQmlSourceLocation4line": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_18QQmlSourceLocation6column": ["unsigned short", "address"],
+    "ritual_set_18QQmlSourceLocation6column": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

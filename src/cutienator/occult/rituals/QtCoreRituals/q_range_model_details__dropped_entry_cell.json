@@ -16,6 +16,21 @@
     ],
     "ritual_ZN18QRangeModelDetails16DroppedEntryCellD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QRangeModelDetails16DroppedEntryCellC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QRangeModelDetails16DroppedEntryCell5m_row": [
+      "int", "address"
+    ],
+    "ritual_set_18QRangeModelDetails16DroppedEntryCell5m_row": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QRangeModelDetails16DroppedEntryCell8m_column": [
+      "int", "address"
+    ],
+    "ritual_set_18QRangeModelDetails16DroppedEntryCell8m_column": [
+      "nothing", "address", "int"
     ]
   }
 }

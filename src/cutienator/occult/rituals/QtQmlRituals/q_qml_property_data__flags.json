@@ -78,6 +78,107 @@
     "ritual_ZN16QQmlPropertyData5Flags7setTypeENS0_4TypeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN16QQmlPropertyData5FlagsD1Ev": ["nothing", "address"]
+    "ritual_ZN16QQmlPropertyData5FlagsD1Ev": ["nothing", "address"],
+    "ritual_ZN16QQmlPropertyData5FlagsC1ERKS0_": ["address", "address"],
+    "ritual_get_16QQmlPropertyData5Flags9otherBits": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags9otherBits": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags7isConst": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags7isConst": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags26isDeepAliasORisVMEFunction": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags26isDeepAliasORisVMEFunction": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags24isWritableORhasArguments": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags24isWritableORhasArguments": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags22isResettableORisSignal": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags22isResettableORisSignal": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags20isAliasORisVMESignal": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags20isAliasORisVMESignal": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags21isFinalORisV4Function": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags21isFinalORisV4Function": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags15isSignalHandler": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags15isSignalHandler": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags19isOverridableSignal": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags19isOverridableSignal": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags20isRequiredORisCloned": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags20isRequiredORisCloned": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags25isConstructorORisBindable": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags25isConstructorORisBindable": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags9isVirtual": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags9isVirtual": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags12doesOverride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags12doesOverride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags12isOverridden": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags12isOverridden": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags13hasMetaObject": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags13hasMetaObject": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags4type": ["unsigned int", "address"],
+    "ritual_set_16QQmlPropertyData5Flags4type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QQmlPropertyData5Flags23overrideIndexIsProperty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QQmlPropertyData5Flags23overrideIndexIsProperty": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

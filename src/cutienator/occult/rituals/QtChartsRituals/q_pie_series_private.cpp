@@ -621,3 +621,131 @@ QAbstractAxis *ritual_own_ZNK17QPieSeriesPrivate17createDefaultAxisEN2Qt11Orient
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+#include <QtCharts/qpieslice.h>
+
+//  reads the data member QList<QPieSlice *> QPieSeriesPrivate::m_slices
+extern "C" Q_DECL_EXPORT
+QList<QPieSlice *> *ritual_get_17QPieSeriesPrivate8m_slices(
+    QPieSeriesPrivate *self) {
+  return &self->m_slices;
+}
+
+//  writes the data member QList<QPieSlice *> QPieSeriesPrivate::m_slices
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate8m_slices(
+    QPieSeriesPrivate *self,
+    const QList<QPieSlice *> *value) {
+  self->m_slices = *value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_pieRelativeHorPos
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate19m_pieRelativeHorPos(
+    QPieSeriesPrivate *self) {
+  return self->m_pieRelativeHorPos;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_pieRelativeHorPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate19m_pieRelativeHorPos(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_pieRelativeHorPos = value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_pieRelativeVerPos
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate19m_pieRelativeVerPos(
+    QPieSeriesPrivate *self) {
+  return self->m_pieRelativeVerPos;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_pieRelativeVerPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate19m_pieRelativeVerPos(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_pieRelativeVerPos = value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_pieRelativeSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate17m_pieRelativeSize(
+    QPieSeriesPrivate *self) {
+  return self->m_pieRelativeSize;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_pieRelativeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate17m_pieRelativeSize(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_pieRelativeSize = value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_pieStartAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate15m_pieStartAngle(
+    QPieSeriesPrivate *self) {
+  return self->m_pieStartAngle;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_pieStartAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate15m_pieStartAngle(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_pieStartAngle = value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_pieEndAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate13m_pieEndAngle(
+    QPieSeriesPrivate *self) {
+  return self->m_pieEndAngle;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_pieEndAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate13m_pieEndAngle(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_pieEndAngle = value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_sum
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate5m_sum(QPieSeriesPrivate *self) {
+  return self->m_sum;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_sum
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate5m_sum(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_sum = value;
+}
+
+//  reads the data member qreal QPieSeriesPrivate::m_holeRelativeSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QPieSeriesPrivate18m_holeRelativeSize(
+    QPieSeriesPrivate *self) {
+  return self->m_holeRelativeSize;
+}
+
+//  writes the data member qreal QPieSeriesPrivate::m_holeRelativeSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QPieSeriesPrivate18m_holeRelativeSize(
+    QPieSeriesPrivate *self,
+    qreal value) {
+  self->m_holeRelativeSize = value;
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

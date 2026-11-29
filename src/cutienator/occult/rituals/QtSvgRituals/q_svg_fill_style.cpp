@@ -184,3 +184,151 @@ QSvgStyleProperty::Type ritual_own_ZNK13QSvgFillStyle4typeEv(
     const QSvgFillStyle *self) {
   return self->QSvgFillStyle::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgFillStyle::QSvgFillStyle(const QSvgFillStyle &other)
+extern "C" Q_DECL_EXPORT
+QSvgFillStyle *ritual_ZN13QSvgFillStyleC1ERKS_(const QSvgFillStyle *other) {
+  return new CuteQSvgFillStyle(*other);
+}
+
+//  reads the data member QBrush QSvgFillStyle::m_fill
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_13QSvgFillStyle6m_fill(QSvgFillStyle *self) {
+  return &self->m_fill;
+}
+
+//  writes the data member QBrush QSvgFillStyle::m_fill
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle6m_fill(
+    QSvgFillStyle *self,
+    const QBrush *value) {
+  self->m_fill = *value;
+}
+
+//  reads the data member QBrush QSvgFillStyle::m_oldFill
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_13QSvgFillStyle9m_oldFill(QSvgFillStyle *self) {
+  return &self->m_oldFill;
+}
+
+//  writes the data member QBrush QSvgFillStyle::m_oldFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle9m_oldFill(
+    QSvgFillStyle *self,
+    const QBrush *value) {
+  self->m_oldFill = *value;
+}
+
+//  reads the data member Qt::FillRule QSvgFillStyle::m_fillRule
+extern "C" Q_DECL_EXPORT
+Qt::FillRule ritual_get_13QSvgFillStyle10m_fillRule(QSvgFillStyle *self) {
+  return self->m_fillRule;
+}
+
+//  writes the data member Qt::FillRule QSvgFillStyle::m_fillRule
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle10m_fillRule(
+    QSvgFillStyle *self,
+    Qt::FillRule value) {
+  self->m_fillRule = value;
+}
+
+//  reads the data member Qt::FillRule QSvgFillStyle::m_oldFillRule
+extern "C" Q_DECL_EXPORT
+Qt::FillRule ritual_get_13QSvgFillStyle13m_oldFillRule(QSvgFillStyle *self) {
+  return self->m_oldFillRule;
+}
+
+//  writes the data member Qt::FillRule QSvgFillStyle::m_oldFillRule
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle13m_oldFillRule(
+    QSvgFillStyle *self,
+    Qt::FillRule value) {
+  self->m_oldFillRule = value;
+}
+
+//  reads the data member qreal QSvgFillStyle::m_fillOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QSvgFillStyle13m_fillOpacity(QSvgFillStyle *self) {
+  return self->m_fillOpacity;
+}
+
+//  writes the data member qreal QSvgFillStyle::m_fillOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle13m_fillOpacity(
+    QSvgFillStyle *self,
+    qreal value) {
+  self->m_fillOpacity = value;
+}
+
+//  reads the data member qreal QSvgFillStyle::m_oldFillOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_13QSvgFillStyle16m_oldFillOpacity(QSvgFillStyle *self) {
+  return self->m_oldFillOpacity;
+}
+
+//  writes the data member qreal QSvgFillStyle::m_oldFillOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle16m_oldFillOpacity(
+    QSvgFillStyle *self,
+    qreal value) {
+  self->m_oldFillOpacity = value;
+}
+
+//  reads the data member QString QSvgFillStyle::m_paintStyleId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QSvgFillStyle14m_paintStyleId(QSvgFillStyle *self) {
+  return new QString(self->m_paintStyleId);
+}
+
+//  writes the data member QString QSvgFillStyle::m_paintStyleId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle14m_paintStyleId(
+    QSvgFillStyle *self,
+    const QString *value) {
+  self->m_paintStyleId = *value;
+}
+
+//  reads the data member uint QSvgFillStyle::m_fillRuleSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFillStyle13m_fillRuleSet(QSvgFillStyle *self) {
+  return self->m_fillRuleSet;
+}
+
+//  writes the data member uint QSvgFillStyle::m_fillRuleSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle13m_fillRuleSet(
+    QSvgFillStyle *self,
+    uint value) {
+  self->m_fillRuleSet = value;
+}
+
+//  reads the data member uint QSvgFillStyle::m_fillOpacitySet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFillStyle16m_fillOpacitySet(QSvgFillStyle *self) {
+  return self->m_fillOpacitySet;
+}
+
+//  writes the data member uint QSvgFillStyle::m_fillOpacitySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle16m_fillOpacitySet(
+    QSvgFillStyle *self,
+    uint value) {
+  self->m_fillOpacitySet = value;
+}
+
+//  reads the data member uint QSvgFillStyle::m_fillSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13QSvgFillStyle9m_fillSet(QSvgFillStyle *self) {
+  return self->m_fillSet;
+}
+
+//  writes the data member uint QSvgFillStyle::m_fillSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSvgFillStyle9m_fillSet(QSvgFillStyle *self, uint value) {
+  self->m_fillSet = value;
+}

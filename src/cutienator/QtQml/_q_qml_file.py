@@ -54,6 +54,8 @@ class QQmlFile(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQmlFile::~QQmlFile()': the destructor: Python never removes a C++
     QQmlFile.
+  - Qt's 'reads the data member QQmlFilePrivate * QQmlFile::d': gives
+    'QQmlFilePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

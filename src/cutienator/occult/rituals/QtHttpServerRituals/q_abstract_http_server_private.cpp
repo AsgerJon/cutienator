@@ -85,3 +85,83 @@ void ritual_ZN26QAbstractHttpServerPrivate21restartHeartbeatTimerEv(
     QAbstractHttpServerPrivate *self) {
   self->restartHeartbeatTimer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qhttp2configuration.h>
+#include <QtHttpServer/qhttpserverconfiguration.h>
+#include <QtHttpServer/6.12.0/QtHttpServer/private/qhttpserverrequestfilter_p.h>
+
+#if QT_CONFIG(ssl)
+//  reads the data member QHttp2Configuration
+//      QAbstractHttpServerPrivate::h2Configuration
+extern "C" Q_DECL_EXPORT
+QHttp2Configuration *ritual_get_26QAbstractHttpServerPrivate15h2Configuration(
+    QAbstractHttpServerPrivate *self) {
+  return &self->h2Configuration;
+}
+#endif  // QT_CONFIG(ssl)
+
+#if QT_CONFIG(ssl)
+//  writes the data member QHttp2Configuration
+//      QAbstractHttpServerPrivate::h2Configuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractHttpServerPrivate15h2Configuration(
+    QAbstractHttpServerPrivate *self,
+    const QHttp2Configuration *value) {
+  self->h2Configuration = *value;
+}
+#endif  // QT_CONFIG(ssl)
+
+//  reads the data member QHttpServerConfiguration
+//      QAbstractHttpServerPrivate::configuration
+extern "C" Q_DECL_EXPORT
+QHttpServerConfiguration *ritual_get_26QAbstractHttpServerPrivate13configuration(
+    QAbstractHttpServerPrivate *self) {
+  return &self->configuration;
+}
+
+//  writes the data member QHttpServerConfiguration
+//      QAbstractHttpServerPrivate::configuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractHttpServerPrivate13configuration(
+    QAbstractHttpServerPrivate *self,
+    const QHttpServerConfiguration *value) {
+  self->configuration = *value;
+}
+
+//  reads the data member QHttpServerRequestFilter
+//      QAbstractHttpServerPrivate::requestFilter
+extern "C" Q_DECL_EXPORT
+QHttpServerRequestFilter *ritual_get_26QAbstractHttpServerPrivate13requestFilter(
+    QAbstractHttpServerPrivate *self) {
+  return &self->requestFilter;
+}
+
+//  writes the data member QHttpServerRequestFilter
+//      QAbstractHttpServerPrivate::requestFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractHttpServerPrivate13requestFilter(
+    QAbstractHttpServerPrivate *self,
+    const QHttpServerRequestFilter *value) {
+  self->requestFilter = *value;
+}
+
+//  reads the data member quint32
+//      QAbstractHttpServerPrivate::totalConnections
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_26QAbstractHttpServerPrivate16totalConnections(
+    QAbstractHttpServerPrivate *self) {
+  return self->totalConnections;
+}
+
+//  writes the data member quint32
+//      QAbstractHttpServerPrivate::totalConnections
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractHttpServerPrivate16totalConnections(
+    QAbstractHttpServerPrivate *self,
+    quint32 value) {
+  self->totalConnections = value;
+}

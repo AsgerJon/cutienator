@@ -125,6 +125,60 @@
     ],
     "ritual_own_ZNK17QTableViewPrivate20accessibleChildIndexERK11QModelIndex": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_get_17QTableViewPrivate8showGrid": ["bool", "address"],
+    "ritual_set_17QTableViewPrivate8showGrid": ["nothing", "address", "bool"],
+    "ritual_get_17QTableViewPrivate9gridStyle": ["int", "address"],
+    "ritual_set_17QTableViewPrivate9gridStyle": ["nothing", "address", "int"],
+    "ritual_get_17QTableViewPrivate15columnsToUpdate": ["address", "address"],
+    "ritual_set_17QTableViewPrivate15columnsToUpdate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate12rowsToUpdate": ["address", "address"],
+    "ritual_set_17QTableViewPrivate12rowsToUpdate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate16horizontalHeader": [
+      "address", "address"
+    ],
+    "ritual_set_17QTableViewPrivate16horizontalHeader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate14verticalHeader": ["address", "address"],
+    "ritual_set_17QTableViewPrivate14verticalHeader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate12cornerWidget": ["address", "address"],
+    "ritual_set_17QTableViewPrivate12cornerWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate22cornerWidgetConnection": [
+      "address", "address"
+    ],
+    "ritual_set_17QTableViewPrivate22cornerWidgetConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate24selectionmodelConnection": [
+      "address", "address"
+    ],
+    "ritual_set_17QTableViewPrivate24selectionmodelConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate14sortingEnabled": ["bool", "address"],
+    "ritual_set_17QTableViewPrivate14sortingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QTableViewPrivate22geometryRecursionBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_17QTableViewPrivate22geometryRecursionBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QTableViewPrivate12visualCursor": ["address", "address"],
+    "ritual_set_17QTableViewPrivate12visualCursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QTableViewPrivate5spans": ["address", "address"],
+    "ritual_set_17QTableViewPrivate5spans": ["nothing", "address", "address"]
   }
 }

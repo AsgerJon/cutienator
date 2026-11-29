@@ -40,6 +40,16 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST16UiHeaderItemList18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16UiHeaderItemList10headerItem": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST16UiHeaderItemList10headerItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST16UiHeaderItemList4next": ["address", "address"],
+    "ritual_set_6QQmlJS3AST16UiHeaderItemList4next": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -414,3 +414,13 @@ void ritual_list_drop_QDesignerCustomWidgetInterface_ptr(
     QList<QDesignerCustomWidgetInterface *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDesignerCustomWidgetInterface::QDesignerCustomWidgetInterface()
+extern "C" Q_DECL_EXPORT
+QDesignerCustomWidgetInterface *ritual_ZN30QDesignerCustomWidgetInterfaceC1Ev() {
+  return new CuteQDesignerCustomWidgetInterface();
+}

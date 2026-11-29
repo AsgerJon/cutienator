@@ -16,6 +16,10 @@
     ],
     "ritual_ZNK19QtMultimediaPrivate6ranges4impl6min_fnclIR5QListI7QStringEEEDaOT_": [
       "text", "address", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate6ranges4impl6min_fnC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate6ranges4impl6min_fnC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

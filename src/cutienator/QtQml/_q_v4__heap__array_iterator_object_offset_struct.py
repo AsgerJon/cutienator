@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QV4
 
 
 class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -32,9 +39,11 @@ class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::ArrayIteratorObjectOffsetStruct yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QV4::Heap::ArrayIteratorObjectOffsetStruct yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::ArrayIteratorObjectOffsetStruct that Python can read are
+  attributes, 2 in all: 'iterationKind', 'nextIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +92,14 @@ class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::ArrayIteratorObjectOffsetStruct,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  iterationKind = Field()
+  nextIndex = Field()
 
   #  Virtual Variables
 
@@ -90,9 +107,71 @@ class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @iterationKind.GET
+  def _getIterationKind(self) -> QV4.IteratorKind:
+    """
+    Reads Qt's data member 'QV4::IteratorKind
+    QV4::Heap::ArrayIteratorObjectOffsetStruct::iterationKind'.
+    """
+    #  reads the data member IteratorKind
+    #      QV4::Heap::ArrayIteratorObjectOffsetStruct::iterationKind
+    return QV4.IteratorKind(self._callAs(
+        'QV4::Heap::ArrayIteratorObjectOffsetStruct',
+        'ritual_get_3QV44Heap31ArrayIteratorObjectOffsetStruct13iterationKi'
+        'nd',
+    ))
+
+  @nextIndex.GET
+  def _getNextIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QV4::Heap::ArrayIteratorObjectOffsetStruct::nextIndex'.
+    """
+    #  reads the data member quint32
+    #      QV4::Heap::ArrayIteratorObjectOffsetStruct::nextIndex
+    return self._callAs(
+        'QV4::Heap::ArrayIteratorObjectOffsetStruct',
+        'ritual_get_3QV44Heap31ArrayIteratorObjectOffsetStruct9nextIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @iterationKind.SET
+  def _setIterationKind(self, value: QV4.IteratorKind) -> None:
+    """
+    Writes Qt's data member 'QV4::IteratorKind
+    QV4::Heap::ArrayIteratorObjectOffsetStruct::iterationKind'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.IteratorKind):
+      raise TypeException('iterationKind', value, QV4.IteratorKind)
+    #  writes the data member IteratorKind
+    #      QV4::Heap::ArrayIteratorObjectOffsetStruct::iterationKind
+    self._callAs(
+        'QV4::Heap::ArrayIteratorObjectOffsetStruct',
+        'ritual_set_3QV44Heap31ArrayIteratorObjectOffsetStruct13iterationKi'
+        'nd',
+        value.value,
+    )
+
+  @nextIndex.SET
+  def _setNextIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QV4::Heap::ArrayIteratorObjectOffsetStruct::nextIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nextIndex', value, int)
+    #  writes the data member quint32
+    #      QV4::Heap::ArrayIteratorObjectOffsetStruct::nextIndex
+    self._callAs(
+        'QV4::Heap::ArrayIteratorObjectOffsetStruct',
+        'ritual_set_3QV44Heap31ArrayIteratorObjectOffsetStruct9nextIndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +181,64 @@ class ArrayIteratorObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ArrayIteratorObjectOffsetStruct:
+    """
+    Gives a new QV4::Heap::ArrayIteratorObjectOffsetStruct made by Qt's copy
+    constructor: a C++ QV4::Heap::ArrayIteratorObjectOffsetStruct of its own,
+    which Python owns, holding what this one holds.
+    """
+    return ArrayIteratorObjectOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> ArrayIteratorObjectOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::ArrayIteratorObjectOffsetStruct whole."""
+    return ArrayIteratorObjectOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ArrayIteratorObjectOffsetStruct::
+    ArrayIteratorObjectOffsetStruct()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-arrayiteratorobjectoffsetstruct.html
+    """
+    #  QV4::Heap::ArrayIteratorObjectOffsetStruct::
+    #      ArrayIteratorObjectOffsetStruct()
+    self._noteCreation(ArrayIteratorObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap31ArrayIteratorObjectOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ArrayIteratorObjectOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::ArrayIteratorObjectOffsetStruct::
+    ArrayIteratorObjectOffsetStruct(const
+    QV4::Heap::ArrayIteratorObjectOffsetStruct &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-arrayiteratorobjectoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : ArrayIteratorObjectOffsetStruct
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::ArrayIteratorObjectOffsetStruct, which stays Python's own.
+    """
+    #  QV4::Heap::ArrayIteratorObjectOffsetStruct::
+    #      ArrayIteratorObjectOffsetStruct(const
+    #      QV4::Heap::ArrayIteratorObjectOffsetStruct &other)
+    self._noteCreation(ArrayIteratorObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap31ArrayIteratorObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::ArrayIteratorObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

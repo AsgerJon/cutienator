@@ -10,6 +10,12 @@
     ],
     "ritual_ZN33QPhysicsCommandApplyTorqueImpulse7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_33QPhysicsCommandApplyTorqueImpulse7impulse": [
+      "address", "address"
+    ],
+    "ritual_set_33QPhysicsCommandApplyTorqueImpulse7impulse": [
+      "nothing", "address", "address"
     ]
   }
 }

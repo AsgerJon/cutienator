@@ -24,6 +24,33 @@
     ],
     "ritual_ZN25QQuickTextDocumentPrivate9setStatusEN18QQuickTextDocument6StatusERK7QString": [
       "nothing", "address", "unsigned char", "text"
+    ],
+    "ritual_ZN25QQuickTextDocumentPrivateC1Ev": ["address"],
+    "ritual_get_25QQuickTextDocumentPrivate6editor": ["address", "address"],
+    "ritual_set_25QQuickTextDocumentPrivate6editor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickTextDocumentPrivate3url": ["address", "address"],
+    "ritual_set_25QQuickTextDocumentPrivate3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickTextDocumentPrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_25QQuickTextDocumentPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QQuickTextDocumentPrivate14detectedFormat": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickTextDocumentPrivate14detectedFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickTextDocumentPrivate6status": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_25QQuickTextDocumentPrivate6status": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

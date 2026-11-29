@@ -130,3 +130,183 @@ GLuint ritual_ZNK31QOpenGLFramebufferObjectPrivate3fboEv(
     const QOpenGLFramebufferObjectPrivate *self) {
   return self->fbo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qopenglextensions_p.h>
+
+//  QOpenGLFramebufferObjectPrivate::QOpenGLFramebufferObjectPrivate(const
+//      QOpenGLFramebufferObjectPrivate &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObjectPrivate *ritual_ZN31QOpenGLFramebufferObjectPrivateC1ERKS_(
+    const QOpenGLFramebufferObjectPrivate *other) {
+  return new QOpenGLFramebufferObjectPrivate(*other);
+}
+
+//  reads the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::fbo_guard
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResourceGuard *ritual_get_31QOpenGLFramebufferObjectPrivate9fbo_guard(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->fbo_guard;
+}
+
+//  writes the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::fbo_guard
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate9fbo_guard(
+    QOpenGLFramebufferObjectPrivate *self,
+    QOpenGLSharedResourceGuard *value) {
+  self->fbo_guard = value;
+}
+
+//  reads the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::depth_buffer_guard
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResourceGuard *ritual_get_31QOpenGLFramebufferObjectPrivate18depth_buffer_guard(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->depth_buffer_guard;
+}
+
+//  writes the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::depth_buffer_guard
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate18depth_buffer_guard(
+    QOpenGLFramebufferObjectPrivate *self,
+    QOpenGLSharedResourceGuard *value) {
+  self->depth_buffer_guard = value;
+}
+
+//  reads the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::stencil_buffer_guard
+extern "C" Q_DECL_EXPORT
+QOpenGLSharedResourceGuard *ritual_get_31QOpenGLFramebufferObjectPrivate20stencil_buffer_guard(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->stencil_buffer_guard;
+}
+
+//  writes the data member QOpenGLSharedResourceGuard *
+//      QOpenGLFramebufferObjectPrivate::stencil_buffer_guard
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate20stencil_buffer_guard(
+    QOpenGLFramebufferObjectPrivate *self,
+    QOpenGLSharedResourceGuard *value) {
+  self->stencil_buffer_guard = value;
+}
+
+//  reads the data member GLenum QOpenGLFramebufferObjectPrivate::target
+extern "C" Q_DECL_EXPORT
+GLenum ritual_get_31QOpenGLFramebufferObjectPrivate6target(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member GLenum QOpenGLFramebufferObjectPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate6target(
+    QOpenGLFramebufferObjectPrivate *self,
+    GLenum value) {
+  self->target = value;
+}
+
+//  reads the data member QSize QOpenGLFramebufferObjectPrivate::dsSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_31QOpenGLFramebufferObjectPrivate6dsSize(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return &self->dsSize;
+}
+
+//  writes the data member QSize QOpenGLFramebufferObjectPrivate::dsSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate6dsSize(
+    QOpenGLFramebufferObjectPrivate *self,
+    const QSize *value) {
+  self->dsSize = *value;
+}
+
+//  reads the data member QOpenGLFramebufferObjectFormat
+//      QOpenGLFramebufferObjectPrivate::format
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObjectFormat *ritual_get_31QOpenGLFramebufferObjectPrivate6format(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return &self->format;
+}
+
+//  writes the data member QOpenGLFramebufferObjectFormat
+//      QOpenGLFramebufferObjectPrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate6format(
+    QOpenGLFramebufferObjectPrivate *self,
+    const QOpenGLFramebufferObjectFormat *value) {
+  self->format = *value;
+}
+
+//  reads the data member int
+//      QOpenGLFramebufferObjectPrivate::requestedSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QOpenGLFramebufferObjectPrivate16requestedSamples(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->requestedSamples;
+}
+
+//  writes the data member int
+//      QOpenGLFramebufferObjectPrivate::requestedSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate16requestedSamples(
+    QOpenGLFramebufferObjectPrivate *self,
+    int value) {
+  self->requestedSamples = value;
+}
+
+//  reads the data member uint QOpenGLFramebufferObjectPrivate::valid
+extern "C" Q_DECL_EXPORT
+uint ritual_get_31QOpenGLFramebufferObjectPrivate5valid(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->valid;
+}
+
+//  writes the data member uint QOpenGLFramebufferObjectPrivate::valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate5valid(
+    QOpenGLFramebufferObjectPrivate *self,
+    uint value) {
+  self->valid = value;
+}
+
+//  reads the data member QOpenGLFramebufferObject::Attachment
+//      QOpenGLFramebufferObjectPrivate::fbo_attachment
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject::Attachment ritual_get_31QOpenGLFramebufferObjectPrivate14fbo_attachment(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return self->fbo_attachment;
+}
+
+//  writes the data member QOpenGLFramebufferObject::Attachment
+//      QOpenGLFramebufferObjectPrivate::fbo_attachment
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate14fbo_attachment(
+    QOpenGLFramebufferObjectPrivate *self,
+    QOpenGLFramebufferObject::Attachment value) {
+  self->fbo_attachment = value;
+}
+
+//  reads the data member QOpenGLExtensions
+//      QOpenGLFramebufferObjectPrivate::funcs
+extern "C" Q_DECL_EXPORT
+QOpenGLExtensions *ritual_get_31QOpenGLFramebufferObjectPrivate5funcs(
+    QOpenGLFramebufferObjectPrivate *self) {
+  return &self->funcs;
+}
+
+//  writes the data member QOpenGLExtensions
+//      QOpenGLFramebufferObjectPrivate::funcs
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QOpenGLFramebufferObjectPrivate5funcs(
+    QOpenGLFramebufferObjectPrivate *self,
+    const QOpenGLExtensions *value) {
+  self->funcs = *value;
+}

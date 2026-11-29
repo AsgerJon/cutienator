@@ -55,6 +55,8 @@ class QSpirvCompiler(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QSpirvCompiler::~QSpirvCompiler()': the destructor: Python never
     removes a C++ QSpirvCompiler.
+  - Qt's 'reads the data member QSpirvCompilerPrivate * QSpirvCompiler::d':
+    gives 'QSpirvCompilerPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

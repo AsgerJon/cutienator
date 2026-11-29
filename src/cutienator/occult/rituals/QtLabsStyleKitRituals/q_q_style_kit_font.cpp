@@ -1152,3 +1152,36 @@ void ritual_ZN14QQStyleKitFont7markSetEN11QQuickTheme5ScopeE(
     QQuickTheme::Scope scope) {
   self->markSet(scope);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QQStyleKitFont::m_setMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QQStyleKitFont9m_setMask(QQStyleKitFont *self) {
+  return self->m_setMask;
+}
+
+//  writes the data member quint32 QQStyleKitFont::m_setMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQStyleKitFont9m_setMask(
+    QQStyleKitFont *self,
+    quint32 value) {
+  self->m_setMask = value;
+}
+
+//  reads the data member QQStyleKitFont * QQStyleKitFont::m_fallback
+extern "C" Q_DECL_EXPORT
+QQStyleKitFont *ritual_get_14QQStyleKitFont10m_fallback(
+    QQStyleKitFont *self) {
+  return self->m_fallback;
+}
+
+//  writes the data member QQStyleKitFont * QQStyleKitFont::m_fallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQStyleKitFont10m_fallback(
+    QQStyleKitFont *self,
+    QQStyleKitFont *value) {
+  self->m_fallback = value;
+}

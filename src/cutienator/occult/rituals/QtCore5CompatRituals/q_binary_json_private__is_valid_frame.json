@@ -8,6 +8,21 @@
     "ritual_ZN18QBinaryJsonPrivate12IsValidFrameC1EPKNS_4BaseEj": [
       "address", "address", "unsigned int"
     ],
-    "ritual_ZN18QBinaryJsonPrivate12IsValidFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN18QBinaryJsonPrivate12IsValidFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN18QBinaryJsonPrivate12IsValidFrameC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QBinaryJsonPrivate12IsValidFrame4base": [
+      "address", "address"
+    ],
+    "ritual_set_18QBinaryJsonPrivate12IsValidFrame4base": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QBinaryJsonPrivate12IsValidFrame4size": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_18QBinaryJsonPrivate12IsValidFrame4size": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

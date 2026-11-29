@@ -205,6 +205,84 @@
     ],
     "ritual_drop_QQmlSortFilterProxyModelPrivate__QList_std_pair_int_QList_int": [
       "nothing", "address"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate15m_lastTopSource": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate15m_lastTopSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate19m_itemsBeingRemoved": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate19m_itemsBeingRemoved": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate16m_completeInsert": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate16m_completeInsert": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate26m_savedLayoutChangeParents": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate26m_savedLayoutChangeParents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate20m_componentCompleted": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate20m_componentCompleted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate9m_filters": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate9m_filters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate9m_sorters": [
+      "address", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate9m_sorters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate19m_dynamicSortFilter": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate19m_dynamicSortFilter": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate20m_recursiveFiltering": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate20m_recursiveFiltering": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate21m_autoAcceptChildRows": [
+      "bool", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate21m_autoAcceptChildRows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate19m_primarySortColumn": [
+      "int", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate19m_primarySortColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate17m_proxySortColumn": [
+      "int", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate17m_proxySortColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_31QQmlSortFilterProxyModelPrivate11m_sortOrder": [
+      "int", "address"
+    ],
+    "ritual_set_31QQmlSortFilterProxyModelPrivate11m_sortOrder": [
+      "nothing", "address", "int"
     ]
   }
 }

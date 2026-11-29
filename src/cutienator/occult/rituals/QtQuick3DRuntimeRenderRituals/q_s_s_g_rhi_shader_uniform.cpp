@@ -12,3 +12,64 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QSSGRhiShaderUniformD1Ev(QSSGRhiShaderUniform *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiShaderUniform::QSSGRhiShaderUniform()
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderUniform *ritual_ZN20QSSGRhiShaderUniformC1Ev() {
+  return new QSSGRhiShaderUniform();
+}
+
+//  QSSGRhiShaderUniform::QSSGRhiShaderUniform(const QSSGRhiShaderUniform
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiShaderUniform *ritual_ZN20QSSGRhiShaderUniformC1ERKS_(
+    const QSSGRhiShaderUniform *other) {
+  return new QSSGRhiShaderUniform(*other);
+}
+
+//  reads the data member size_t QSSGRhiShaderUniform::size
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_20QSSGRhiShaderUniform4size(QSSGRhiShaderUniform *self) {
+  return self->size;
+}
+
+//  writes the data member size_t QSSGRhiShaderUniform::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGRhiShaderUniform4size(
+    QSSGRhiShaderUniform *self,
+    size_t value) {
+  self->size = value;
+}
+
+//  reads the data member size_t QSSGRhiShaderUniform::offset
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_20QSSGRhiShaderUniform6offset(QSSGRhiShaderUniform *self) {
+  return self->offset;
+}
+
+//  writes the data member size_t QSSGRhiShaderUniform::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGRhiShaderUniform6offset(
+    QSSGRhiShaderUniform *self,
+    size_t value) {
+  self->offset = value;
+}
+
+//  reads the data member bool QSSGRhiShaderUniform::maybeExists
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSSGRhiShaderUniform11maybeExists(
+    QSSGRhiShaderUniform *self) {
+  return self->maybeExists;
+}
+
+//  writes the data member bool QSSGRhiShaderUniform::maybeExists
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGRhiShaderUniform11maybeExists(
+    QSSGRhiShaderUniform *self,
+    bool value) {
+  self->maybeExists = value;
+}

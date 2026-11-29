@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QRhiBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +41,9 @@ class QVkBuffer(QRhiBuffer):
   Every function of Qt's QVkBuffer that has a ritual and that Python can call
   so far, 4 names in all: 'destroy', 'create', 'nativeBuffer',
   'endFullDynamicBufferUpdateForCurrentFrame'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QVkBuffer that Python can read are attributes, 2 in all:
+  'lastActiveFrameSlot', 'generation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,8 +88,10 @@ class QVkBuffer(QRhiBuffer):
     What exists
     -----------
 
-    No function of Qt's QVkBuffer::DynamicUpdate yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QVkBuffer::DynamicUpdate yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVkBuffer::DynamicUpdate that Python can read are attributes, 2 in all:
+    'offset', 'data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -126,6 +136,14 @@ class QVkBuffer(QRhiBuffer):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVkBuffer::DynamicUpdate, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    offset = Field()
+    data = Field()
 
     #  Virtual Variables
 
@@ -133,9 +151,62 @@ class QVkBuffer(QRhiBuffer):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QVkBuffer::DynamicUpdate::offset'.
+      """
+      #  reads the data member quint32 QVkBuffer::DynamicUpdate::offset
+      return self.uglySide.call(
+          'ritual_get_9QVkBuffer13DynamicUpdate6offset',
+      )
+
+    @data.GET
+    def _getData(self) -> QRhiBufferData:
+      """
+      Reads Qt's data member 'QRhiBufferData QVkBuffer::DynamicUpdate::data'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QVkBuffer::DynamicUpdate. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRhiBufferData QVkBuffer::DynamicUpdate::data
+      address = self.uglySide.call(
+          'ritual_get_9QVkBuffer13DynamicUpdate4data',
+      )
+      from . import QRhiBufferData
+      return QRhiBufferData._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QVkBuffer::DynamicUpdate::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member quint32 QVkBuffer::DynamicUpdate::offset
+      self.uglySide.call(
+          'ritual_set_9QVkBuffer13DynamicUpdate6offset', value,
+      )
+
+    @data.SET
+    def _setData(self, value: QRhiBufferData) -> None:
+      """
+      Writes Qt's data member 'QRhiBufferData
+      QVkBuffer::DynamicUpdate::data'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      from . import QRhiBufferData
+      if not isinstance(value, QRhiBufferData):
+        raise TypeException('data', value, QRhiBufferData)
+      #  writes the data member QRhiBufferData QVkBuffer::DynamicUpdate::data
+      self.uglySide.call(
+          'ritual_set_9QVkBuffer13DynamicUpdate4data', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,9 +216,59 @@ class QVkBuffer(QRhiBuffer):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DynamicUpdate:
+      """
+      Gives a new QVkBuffer::DynamicUpdate made by Qt's copy constructor: a
+      C++ QVkBuffer::DynamicUpdate of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QVkBuffer.DynamicUpdate(self)
+
+    def __deepcopy__(self, memo: dict) -> DynamicUpdate:
+      """As '__copy__': C++ copies a QVkBuffer::DynamicUpdate whole."""
+      return QVkBuffer.DynamicUpdate(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkBuffer::DynamicUpdate::DynamicUpdate()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkbuffer-dynamicupdate.html#DynamicUpdate
+      """
+      #  QVkBuffer::DynamicUpdate::DynamicUpdate()
+      self._noteCreation(QVkBuffer.DynamicUpdate, lambda: Rituals.call(
+          'ritual_ZN9QVkBuffer13DynamicUpdateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVkBuffer.DynamicUpdate) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVkBuffer::DynamicUpdate::DynamicUpdate(const QVkBuffer::DynamicUpdate
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkbuffer-dynamicupdate.html#DynamicUpdate
+
+      Parameters
+      ----------
+
+      other : QVkBuffer.DynamicUpdate
+        Passed on as a value: Qt reads the C++ QVkBuffer::DynamicUpdate,
+        which stays Python's own.
+      """
+      #  QVkBuffer::DynamicUpdate::DynamicUpdate(const
+      #      QVkBuffer::DynamicUpdate &other)
+      self._noteCreation(QVkBuffer.DynamicUpdate, lambda: Rituals.call(
+          'ritual_ZN9QVkBuffer13DynamicUpdateC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,8 +302,10 @@ class QVkBuffer(QRhiBuffer):
     What exists
     -----------
 
-    No function of Qt's QVkBuffer::UsageState yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QVkBuffer::UsageState yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVkBuffer::UsageState that Python can read are attributes, 2 in all:
+    'access', 'stage'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -227,6 +350,13 @@ class QVkBuffer(QRhiBuffer):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVkBuffer::UsageState, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    access = Field()
+    stage = Field()
 
     #  Virtual Variables
 
@@ -234,9 +364,51 @@ class QVkBuffer(QRhiBuffer):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @access.GET
+    def _getAccess(self) -> int:
+      """
+      Reads Qt's data member 'VkAccessFlags QVkBuffer::UsageState::access'.
+      """
+      #  reads the data member VkAccessFlags QVkBuffer::UsageState::access
+      return self.uglySide.call('ritual_get_9QVkBuffer10UsageState6access')
+
+    @stage.GET
+    def _getStage(self) -> int:
+      """
+      Reads Qt's data member 'VkPipelineStageFlags
+      QVkBuffer::UsageState::stage'.
+      """
+      #  reads the data member VkPipelineStageFlags
+      #      QVkBuffer::UsageState::stage
+      return self.uglySide.call('ritual_get_9QVkBuffer10UsageState5stage')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @access.SET
+    def _setAccess(self, value: int) -> None:
+      """
+      Writes Qt's data member 'VkAccessFlags QVkBuffer::UsageState::access'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('access', value, int)
+      #  writes the data member VkAccessFlags QVkBuffer::UsageState::access
+      self.uglySide.call('ritual_set_9QVkBuffer10UsageState6access', value)
+
+    @stage.SET
+    def _setStage(self, value: int) -> None:
+      """
+      Writes Qt's data member 'VkPipelineStageFlags
+      QVkBuffer::UsageState::stage'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stage', value, int)
+      #  writes the data member VkPipelineStageFlags
+      #      QVkBuffer::UsageState::stage
+      self.uglySide.call('ritual_set_9QVkBuffer10UsageState5stage', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,9 +418,57 @@ class QVkBuffer(QRhiBuffer):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UsageState:
+      """
+      Gives a new QVkBuffer::UsageState made by Qt's copy constructor: a C++
+      QVkBuffer::UsageState of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QVkBuffer.UsageState(self)
+
+    def __deepcopy__(self, memo: dict) -> UsageState:
+      """As '__copy__': C++ copies a QVkBuffer::UsageState whole."""
+      return QVkBuffer.UsageState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QVkBuffer::UsageState::UsageState()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkbuffer-usagestate.html#UsageState
+      """
+      #  QVkBuffer::UsageState::UsageState()
+      self._noteCreation(QVkBuffer.UsageState, lambda: Rituals.call(
+          'ritual_ZN9QVkBuffer10UsageStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVkBuffer.UsageState) -> None:
+      """
+      Notes what was given, for Qt's 'QVkBuffer::UsageState::UsageState(const
+      QVkBuffer::UsageState &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvkbuffer-usagestate.html#UsageState
+
+      Parameters
+      ----------
+
+      other : QVkBuffer.UsageState
+        Passed on as a value: Qt reads the C++ QVkBuffer::UsageState, which
+        stays Python's own.
+      """
+      #  QVkBuffer::UsageState::UsageState(const QVkBuffer::UsageState
+      #      &other)
+      self._noteCreation(QVkBuffer.UsageState, lambda: Rituals.call(
+          'ritual_ZN9QVkBuffer10UsageStateC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -292,6 +512,13 @@ class QVkBuffer(QRhiBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVkBuffer, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  lastActiveFrameSlot = Field()
+  generation = Field()
 
   #  Virtual Variables
 
@@ -299,9 +526,47 @@ class QVkBuffer(QRhiBuffer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QVkBuffer::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QVkBuffer::lastActiveFrameSlot
+    return self.uglySide.call('ritual_get_9QVkBuffer19lastActiveFrameSlot')
+
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QVkBuffer::generation'.
+    """
+    #  reads the data member uint QVkBuffer::generation
+    return self.uglySide.call('ritual_get_9QVkBuffer10generation')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVkBuffer::lastActiveFrameSlot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QVkBuffer::lastActiveFrameSlot
+    self.uglySide.call('ritual_set_9QVkBuffer19lastActiveFrameSlot', value)
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QVkBuffer::generation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QVkBuffer::generation
+    self.uglySide.call('ritual_set_9QVkBuffer10generation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

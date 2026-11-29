@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZN14QQuickIOSTheme10initializeEP11QQuickTheme": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN14QQuickIOSThemeC1Ev": ["address"],
+    "ritual_ZN14QQuickIOSThemeC1ERKS_": ["address", "address"]
   }
 }

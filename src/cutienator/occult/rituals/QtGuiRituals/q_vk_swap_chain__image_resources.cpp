@@ -21,3 +21,133 @@ void ritual_ZN12QVkSwapChain14ImageResourcesD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkSwapChain::ImageResources::ImageResources()
+extern "C" Q_DECL_EXPORT
+QVkSwapChain::ImageResources *ritual_ZN12QVkSwapChain14ImageResourcesC1Ev() {
+  return new QVkSwapChain::ImageResources();
+}
+
+//  QVkSwapChain::ImageResources::ImageResources(const
+//      QVkSwapChain::ImageResources &other)
+extern "C" Q_DECL_EXPORT
+QVkSwapChain::ImageResources *ritual_ZN12QVkSwapChain14ImageResourcesC1ERKS0_(
+    const QVkSwapChain::ImageResources *other) {
+  return new QVkSwapChain::ImageResources(*other);
+}
+
+//  reads the data member VkImage QVkSwapChain::ImageResources::image
+extern "C" Q_DECL_EXPORT
+VkImage ritual_get_12QVkSwapChain14ImageResources5image(
+    QVkSwapChain::ImageResources *self) {
+  return self->image;
+}
+
+//  writes the data member VkImage QVkSwapChain::ImageResources::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources5image(
+    QVkSwapChain::ImageResources *self,
+    VkImage value) {
+  self->image = value;
+}
+
+//  reads the data member VkImageView QVkSwapChain::ImageResources::imageView
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_12QVkSwapChain14ImageResources9imageView(
+    QVkSwapChain::ImageResources *self) {
+  return self->imageView;
+}
+
+//  writes the data member VkImageView
+//      QVkSwapChain::ImageResources::imageView
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources9imageView(
+    QVkSwapChain::ImageResources *self,
+    VkImageView value) {
+  self->imageView = value;
+}
+
+//  reads the data member VkFramebuffer QVkSwapChain::ImageResources::fb
+extern "C" Q_DECL_EXPORT
+VkFramebuffer ritual_get_12QVkSwapChain14ImageResources2fb(
+    QVkSwapChain::ImageResources *self) {
+  return self->fb;
+}
+
+//  writes the data member VkFramebuffer QVkSwapChain::ImageResources::fb
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources2fb(
+    QVkSwapChain::ImageResources *self,
+    VkFramebuffer value) {
+  self->fb = value;
+}
+
+//  reads the data member VkImage QVkSwapChain::ImageResources::msaaImage
+extern "C" Q_DECL_EXPORT
+VkImage ritual_get_12QVkSwapChain14ImageResources9msaaImage(
+    QVkSwapChain::ImageResources *self) {
+  return self->msaaImage;
+}
+
+//  writes the data member VkImage QVkSwapChain::ImageResources::msaaImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources9msaaImage(
+    QVkSwapChain::ImageResources *self,
+    VkImage value) {
+  self->msaaImage = value;
+}
+
+//  reads the data member VkImageView
+//      QVkSwapChain::ImageResources::msaaImageView
+extern "C" Q_DECL_EXPORT
+VkImageView ritual_get_12QVkSwapChain14ImageResources13msaaImageView(
+    QVkSwapChain::ImageResources *self) {
+  return self->msaaImageView;
+}
+
+//  writes the data member VkImageView
+//      QVkSwapChain::ImageResources::msaaImageView
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources13msaaImageView(
+    QVkSwapChain::ImageResources *self,
+    VkImageView value) {
+  self->msaaImageView = value;
+}
+
+//  reads the data member VkSemaphore QVkSwapChain::ImageResources::drawSem
+extern "C" Q_DECL_EXPORT
+VkSemaphore ritual_get_12QVkSwapChain14ImageResources7drawSem(
+    QVkSwapChain::ImageResources *self) {
+  return self->drawSem;
+}
+
+//  writes the data member VkSemaphore QVkSwapChain::ImageResources::drawSem
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources7drawSem(
+    QVkSwapChain::ImageResources *self,
+    VkSemaphore value) {
+  self->drawSem = value;
+}
+
+//  reads the data member LastUse QVkSwapChain::ImageResources::lastUse
+extern "C" Q_DECL_EXPORT
+QVkSwapChain::ImageResources::LastUse ritual_get_12QVkSwapChain14ImageResources7lastUse(
+    QVkSwapChain::ImageResources *self) {
+  return self->lastUse;
+}
+
+//  writes the data member LastUse QVkSwapChain::ImageResources::lastUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QVkSwapChain14ImageResources7lastUse(
+    QVkSwapChain::ImageResources *self,
+    QVkSwapChain::ImageResources::LastUse value) {
+  self->lastUse = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

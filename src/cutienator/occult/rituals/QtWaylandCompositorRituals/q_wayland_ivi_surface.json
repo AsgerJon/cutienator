@@ -64,6 +64,10 @@
     ],
     "ritual_drop_QWaylandIviSurface__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_18QWaylandIviSurface10m_children": ["address", "address"],
+    "ritual_set_18QWaylandIviSurface10m_children": [
+      "nothing", "address", "address"
     ]
   }
 }

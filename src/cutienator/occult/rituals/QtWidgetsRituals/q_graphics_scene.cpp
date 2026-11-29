@@ -1912,3 +1912,48 @@ bool ritual_own_ZN14QGraphicsScene18focusNextPrevChildEb(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QList<QGraphicsScene *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGraphicsScene *> *ritual_list_make_QGraphicsScene_ptr() {
+  return new QList<QGraphicsScene *>();
+}
+
+//  void QList<QGraphicsScene *>::append(const QGraphicsScene * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGraphicsScene_ptr(
+    QList<QGraphicsScene *> *self,
+    QGraphicsScene *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QGraphicsScene *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGraphicsScene_ptr(
+    const QList<QGraphicsScene *> *self) {
+  return self->size();
+}
+
+//  const QGraphicsScene * &QList<QGraphicsScene *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QGraphicsScene *ritual_list_at_QGraphicsScene_ptr(
+    const QList<QGraphicsScene *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QGraphicsScene *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGraphicsScene_ptr(QList<QGraphicsScene *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

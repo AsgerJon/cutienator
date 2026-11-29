@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class Encoder(CuteMixin, metaclass=MetaCute):
   Every function of Qt's HPack::Encoder that has a ritual and that Python can
   call so far, 5 names in all: 'dynamicTableSize', 'dynamicTableCapacity',
   'maxDynamicTableCapacity', 'setMaxDynamicTableSize', 'setCompressStrings'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's HPack::Encoder that Python can read are attributes, 1 in all:
+  'compressStrings'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -79,12 +83,26 @@ class Encoder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::Encoder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  compressStrings = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compressStrings.GET
+  def _getCompressStrings(self) -> bool:
+    """
+    Reads Qt's data member 'bool HPack::Encoder::compressStrings'.
+    """
+    #  reads the data member bool HPack::Encoder::compressStrings
+    return self.uglySide.call('ritual_get_5HPack7Encoder15compressStrings')
 
   def dynamicTableSize(self) -> int:
     """
@@ -123,6 +141,17 @@ class Encoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compressStrings.SET
+  def _setCompressStrings(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool HPack::Encoder::compressStrings'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('compressStrings', value, bool)
+    #  writes the data member bool HPack::Encoder::compressStrings
+    self.uglySide.call('ritual_set_5HPack7Encoder15compressStrings', value)
 
   @overload(int)
   def setMaxDynamicTableSize(self, size: int) -> None:

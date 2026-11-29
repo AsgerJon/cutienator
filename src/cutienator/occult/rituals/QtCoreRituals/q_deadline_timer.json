@@ -69,6 +69,15 @@
     ],
     "ritual_ZN14QDeadlineTimer16setRemainingTimeIlSt5ratioILl1ELl1000EEEEvNSt6chrono8durationIT_T0_EEN2Qt9TimerTypeE": [
       "nothing", "address", "long long", "int"
+    ],
+    "ritual_ZN14QDeadlineTimerC1ERKS_": ["address", "address"],
+    "ritual_get_14QDeadlineTimer2t1": ["long long", "address"],
+    "ritual_set_14QDeadlineTimer2t1": ["nothing", "address", "long long"],
+    "ritual_get_14QDeadlineTimer2t2": ["unsigned int", "address"],
+    "ritual_set_14QDeadlineTimer2t2": ["nothing", "address", "unsigned int"],
+    "ritual_get_14QDeadlineTimer4type": ["unsigned int", "address"],
+    "ritual_set_14QDeadlineTimer4type": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

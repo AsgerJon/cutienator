@@ -41,3 +41,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QLocal8BitD1Ev(QLocal8Bit *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLocal8Bit::QLocal8Bit()
+extern "C" Q_DECL_EXPORT
+QLocal8Bit *ritual_ZN10QLocal8BitC1Ev() {
+  return new QLocal8Bit();
+}
+
+//  QLocal8Bit::QLocal8Bit(const QLocal8Bit &other)
+extern "C" Q_DECL_EXPORT
+QLocal8Bit *ritual_ZN10QLocal8BitC1ERKS_(const QLocal8Bit *other) {
+  return new QLocal8Bit(*other);
+}

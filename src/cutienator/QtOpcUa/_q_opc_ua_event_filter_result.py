@@ -54,14 +54,16 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
     destructor: Python removes its C++ QOpcUaEventFilterResult by it, and has
     no other use for it.
   - Qt's 'QList<QOpcUa::UaStatusCode>
-    QOpcUaEventFilterResult::selectClauseResults() const': gives a type
-    Python has no way to take yet.
+    QOpcUaEventFilterResult::selectClauseResults() const': gives a list of
+    the enum 'QOpcUa::UaStatusCode', which no class declares, so no class has
+    the rituals of its list.
   - Qt's 'QList<QOpcUa::UaStatusCode>
     &QOpcUaEventFilterResult::selectClauseResultsRef()': gives
     'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
   - Qt's 'void QOpcUaEventFilterResult::setSelectClauseResults(const
-    QList<QOpcUa::UaStatusCode> &selectClausesResult)': names
-    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
+    QList<QOpcUa::UaStatusCode> &selectClausesResult)': names a list of the
+    enum 'QOpcUa::UaStatusCode', which no class declares, so no class has the
+    rituals of its list.
   - Qt's 'QList<QOpcUaContentFilterElementResult>
     &QOpcUaEventFilterResult::whereClauseResultsRef()': gives
     'QList<QOpcUaContentFilterElementResult>', which has no cute class yet.
@@ -185,6 +187,18 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaEventFilterResult:
+    """
+    Gives a new QOpcUaEventFilterResult made by Qt's copy constructor: a C++
+    QOpcUaEventFilterResult of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaEventFilterResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaEventFilterResult:
+    """As '__copy__': C++ copies a QOpcUaEventFilterResult whole."""
+    return QOpcUaEventFilterResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,14 +265,16 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
   def selectClauseResults(*__, **_) -> Never:
     """
     Qt's 'QList<QOpcUa::UaStatusCode>
-    QOpcUaEventFilterResult::selectClauseResults() const': gives a type
-    Python has no way to take yet.
+    QOpcUaEventFilterResult::selectClauseResults() const': gives a list of
+    the enum 'QOpcUa::UaStatusCode', which no class declares, so no class has
+    the rituals of its list.
     """
     raise NotImplementedError(
         "'QOpcUaEventFilterResult.selectClauseResults' has no cute function "
         "yet. Qt's 'QList<QOpcUa::UaStatusCode> "
         "QOpcUaEventFilterResult::selectClauseResults() const': gives a "
-        "type Python has no way to take yet.")
+        "list of the enum 'QOpcUa::UaStatusCode', which no class declares, "
+        "so no class has the rituals of its list.")
 
   @staticmethod
   def selectClauseResultsRef(*__, **_) -> Never:
@@ -277,15 +293,17 @@ class QOpcUaEventFilterResult(CuteMixin, metaclass=MetaCute):
   def setSelectClauseResults(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaEventFilterResult::setSelectClauseResults(const
-    QList<QOpcUa::UaStatusCode> &selectClausesResult)': names
-    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
+    QList<QOpcUa::UaStatusCode> &selectClausesResult)': names a list of the
+    enum 'QOpcUa::UaStatusCode', which no class declares, so no class has the
+    rituals of its list.
     """
     raise NotImplementedError(
         "'QOpcUaEventFilterResult.setSelectClauseResults' has no cute "
         "function yet. Qt's 'void "
         "QOpcUaEventFilterResult::setSelectClauseResults(const "
-        "QList<QOpcUa::UaStatusCode> &selectClausesResult)': names "
-        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
+        "QList<QOpcUa::UaStatusCode> &selectClausesResult)': names a list "
+        "of the enum 'QOpcUa::UaStatusCode', which no class declares, so no "
+        "class has the rituals of its list.")
 
   @staticmethod
   def whereClauseResultsRef(*__, **_) -> Never:

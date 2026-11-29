@@ -903,3 +903,22 @@ QString *ritual_own_ZNK16QCalendarBackend21standaloneWeekDayNameERK7QLocaleiNS0_
           day,
           format));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCalendar::SystemId QCalendarBackend::m_id
+extern "C" Q_DECL_EXPORT
+QCalendar::SystemId *ritual_get_16QCalendarBackend4m_id(
+    QCalendarBackend *self) {
+  return &self->m_id;
+}
+
+//  writes the data member QCalendar::SystemId QCalendarBackend::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCalendarBackend4m_id(
+    QCalendarBackend *self,
+    const QCalendar::SystemId *value) {
+  self->m_id = *value;
+}

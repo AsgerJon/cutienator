@@ -331,3 +331,43 @@ void ritual_drop_QSSGAssetImportManager__QHash_QString_QStringList(
     QHash<QString, QStringList> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DAssetImport/6.12.0/QtQuick3DAssetImport/private/qssgassetimporter_p.h>
+
+//  reads the data member QVector<QSSGAssetImporter *>
+//      QSSGAssetImportManager::m_assetImporters
+extern "C" Q_DECL_EXPORT
+QList<QSSGAssetImporter *> *ritual_get_22QSSGAssetImportManager16m_assetImporters(
+    QSSGAssetImportManager *self) {
+  return &self->m_assetImporters;
+}
+
+//  writes the data member QVector<QSSGAssetImporter *>
+//      QSSGAssetImportManager::m_assetImporters
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGAssetImportManager16m_assetImporters(
+    QSSGAssetImportManager *self,
+    const QList<QSSGAssetImporter *> *value) {
+  self->m_assetImporters = *value;
+}
+
+//  reads the data member QMap<QString, QSSGAssetImporter *>
+//      QSSGAssetImportManager::m_extensionsMap
+extern "C" Q_DECL_EXPORT
+QMap<QString, QSSGAssetImporter *> *ritual_get_22QSSGAssetImportManager15m_extensionsMap(
+    QSSGAssetImportManager *self) {
+  return &self->m_extensionsMap;
+}
+
+//  writes the data member QMap<QString, QSSGAssetImporter *>
+//      QSSGAssetImportManager::m_extensionsMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSSGAssetImportManager15m_extensionsMap(
+    QSSGAssetImportManager *self,
+    const QMap<QString, QSSGAssetImporter *> *value) {
+  self->m_extensionsMap = *value;
+}

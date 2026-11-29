@@ -5,6 +5,28 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN12QDragPrivateC1Ev": ["address"]
+    "ritual_ZN12QDragPrivateC1Ev": ["address"],
+    "ritual_get_12QDragPrivate6source": ["address", "address"],
+    "ritual_set_12QDragPrivate6source": ["nothing", "address", "address"],
+    "ritual_get_12QDragPrivate6target": ["address", "address"],
+    "ritual_set_12QDragPrivate6target": ["nothing", "address", "address"],
+    "ritual_get_12QDragPrivate4data": ["address", "address"],
+    "ritual_set_12QDragPrivate4data": ["nothing", "address", "address"],
+    "ritual_get_12QDragPrivate6pixmap": ["address", "address"],
+    "ritual_set_12QDragPrivate6pixmap": ["nothing", "address", "address"],
+    "ritual_get_12QDragPrivate7hotspot": ["address", "address"],
+    "ritual_set_12QDragPrivate7hotspot": ["nothing", "address", "address"],
+    "ritual_get_12QDragPrivate15executed_action": ["int", "address"],
+    "ritual_set_12QDragPrivate15executed_action": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QDragPrivate17supported_actions": ["int", "address"],
+    "ritual_set_12QDragPrivate17supported_actions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QDragPrivate14default_action": ["int", "address"],
+    "ritual_set_12QDragPrivate14default_action": [
+      "nothing", "address", "int"
+    ]
   }
 }

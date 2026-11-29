@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,14 @@ class QLabelPrivate(QFramePrivate):
   'ensureTextLayouted', 'ensureTextControl', 'sendControlEvent',
   'linkHovered', 'layoutRect', 'documentRect', 'layoutPoint',
   'textDirection', 'createStandardContextMenu'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QLabelPrivate that
+  Python can read are attributes, 24 in all: 'sh', 'msh', 'text',
+  'pixmapSize', 'control', 'shortcutCursor', 'cursor', 'shortcutId',
+  'textformat', 'effectiveTextFormat', 'textInteractionFlags', 'sizePolicy',
+  'margin', 'align', 'indent', 'valid_hints', 'scaledcontents',
+  'textLayoutDirty', 'textDirty', 'isTextLabel', 'hasShortcut',
+  'validCursor', 'onAnchor', 'openExternalLinks'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +112,274 @@ class QLabelPrivate(QFramePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLabelPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  sh = Field()
+  msh = Field()
+  text = Field()
+  pixmapSize = Field()
+  control = Field()
+  shortcutCursor = Field()
+  cursor = Field()
+  shortcutId = Field()
+  textformat = Field()
+  effectiveTextFormat = Field()
+  textInteractionFlags = Field()
+  sizePolicy = Field()
+  margin = Field()
+  align = Field()
+  indent = Field()
+  valid_hints = Field()
+  scaledcontents = Field()
+  textLayoutDirty = Field()
+  textDirty = Field()
+  isTextLabel = Field()
+  hasShortcut = Field()
+  validCursor = Field()
+  onAnchor = Field()
+  openExternalLinks = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sh.GET
+  def _getSh(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QLabelPrivate::sh' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLabelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QLabelPrivate::sh
+    address = self.uglySide.call('ritual_get_13QLabelPrivate2sh')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @msh.GET
+  def _getMsh(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QLabelPrivate::msh' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QLabelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QLabelPrivate::msh
+    address = self.uglySide.call('ritual_get_13QLabelPrivate3msh')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QLabelPrivate::text'.
+    """
+    #  reads the data member QString QLabelPrivate::text
+    return self.uglySide.call('ritual_get_13QLabelPrivate4text')
+
+  @pixmapSize.GET
+  def _getPixmapSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QLabelPrivate::pixmapSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QLabelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QLabelPrivate::pixmapSize
+    address = self.uglySide.call('ritual_get_13QLabelPrivate10pixmapSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @control.GET
+  def _getControl(self) -> Optional[QWidgetTextControl]:
+    """
+    Reads Qt's data member 'QWidgetTextControl * QLabelPrivate::control'.
+    """
+    #  reads the data member QWidgetTextControl * QLabelPrivate::control
+    address = self.uglySide.call('ritual_get_13QLabelPrivate7control')
+    from . import QWidgetTextControl
+    return QWidgetTextControl._cuteAt(address)
+
+  @shortcutCursor.GET
+  def _getShortcutCursor(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor QLabelPrivate::shortcutCursor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLabelPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTextCursor QLabelPrivate::shortcutCursor
+    address = self.uglySide.call(
+        'ritual_get_13QLabelPrivate14shortcutCursor',
+    )
+    from ..QtGui import QTextCursor
+    return QTextCursor._cuteInside(address, self)
+
+  @cursor.GET
+  def _getCursor(self) -> QCursor:
+    """
+    Reads Qt's data member 'QCursor QLabelPrivate::cursor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QLabelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCursor QLabelPrivate::cursor
+    address = self.uglySide.call('ritual_get_13QLabelPrivate6cursor')
+    from ..QtGui import QCursor
+    return QCursor._cuteInside(address, self)
+
+  @shortcutId.GET
+  def _getShortcutId(self) -> int:
+    """
+    Reads Qt's data member 'int QLabelPrivate::shortcutId'.
+    """
+    #  reads the data member int QLabelPrivate::shortcutId
+    return self.uglySide.call('ritual_get_13QLabelPrivate10shortcutId')
+
+  @textformat.GET
+  def _getTextformat(self) -> Qt.TextFormat:
+    """
+    Reads Qt's data member 'Qt::TextFormat QLabelPrivate::textformat'.
+    """
+    #  reads the data member Qt::TextFormat QLabelPrivate::textformat
+    return Qt.TextFormat(self.uglySide.call(
+        'ritual_get_13QLabelPrivate10textformat',
+    ))
+
+  @effectiveTextFormat.GET
+  def _getEffectiveTextFormat(self) -> Qt.TextFormat:
+    """
+    Reads Qt's data member 'Qt::TextFormat
+    QLabelPrivate::effectiveTextFormat'.
+    """
+    #  reads the data member Qt::TextFormat
+    #      QLabelPrivate::effectiveTextFormat
+    return Qt.TextFormat(self.uglySide.call(
+        'ritual_get_13QLabelPrivate19effectiveTextFormat',
+    ))
+
+  @textInteractionFlags.GET
+  def _getTextInteractionFlags(self) -> Qt.TextInteractionFlags:
+    """
+    Reads Qt's data member 'Qt::TextInteractionFlags
+    QLabelPrivate::textInteractionFlags'.
+    """
+    #  reads the data member Qt::TextInteractionFlags
+    #      QLabelPrivate::textInteractionFlags
+    return Qt.TextInteractionFlags(self.uglySide.call(
+        'ritual_get_13QLabelPrivate20textInteractionFlags',
+    ))
+
+  @sizePolicy.GET
+  def _getSizePolicy(self) -> QSizePolicy:
+    """
+    Reads Qt's data member 'QSizePolicy QLabelPrivate::sizePolicy' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QLabelPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizePolicy QLabelPrivate::sizePolicy
+    address = self.uglySide.call('ritual_get_13QLabelPrivate10sizePolicy')
+    from . import QSizePolicy
+    return QSizePolicy._cuteInside(address, self)
+
+  @margin.GET
+  def _getMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QLabelPrivate::margin'.
+    """
+    #  reads the data member int QLabelPrivate::margin
+    return self.uglySide.call('ritual_get_13QLabelPrivate6margin')
+
+  @align.GET
+  def _getAlign(self) -> int:
+    """
+    Reads Qt's data member 'int QLabelPrivate::align'.
+    """
+    #  reads the data member int QLabelPrivate::align
+    return self.uglySide.call('ritual_get_13QLabelPrivate5align')
+
+  @indent.GET
+  def _getIndent(self) -> int:
+    """
+    Reads Qt's data member 'int QLabelPrivate::indent'.
+    """
+    #  reads the data member int QLabelPrivate::indent
+    return self.uglySide.call('ritual_get_13QLabelPrivate6indent')
+
+  @valid_hints.GET
+  def _getValid_hints(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::valid_hints'.
+    """
+    #  reads the data member uint QLabelPrivate::valid_hints
+    return self.uglySide.call('ritual_get_13QLabelPrivate11valid_hints')
+
+  @scaledcontents.GET
+  def _getScaledcontents(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::scaledcontents'.
+    """
+    #  reads the data member uint QLabelPrivate::scaledcontents
+    return self.uglySide.call('ritual_get_13QLabelPrivate14scaledcontents')
+
+  @textLayoutDirty.GET
+  def _getTextLayoutDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::textLayoutDirty'.
+    """
+    #  reads the data member uint QLabelPrivate::textLayoutDirty
+    return self.uglySide.call('ritual_get_13QLabelPrivate15textLayoutDirty')
+
+  @textDirty.GET
+  def _getTextDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::textDirty'.
+    """
+    #  reads the data member uint QLabelPrivate::textDirty
+    return self.uglySide.call('ritual_get_13QLabelPrivate9textDirty')
+
+  @isTextLabel.GET
+  def _getIsTextLabel(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::isTextLabel'.
+    """
+    #  reads the data member uint QLabelPrivate::isTextLabel
+    return self.uglySide.call('ritual_get_13QLabelPrivate11isTextLabel')
+
+  @hasShortcut.GET
+  def _getHasShortcut(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::hasShortcut'.
+    """
+    #  reads the data member uint QLabelPrivate::hasShortcut
+    return self.uglySide.call('ritual_get_13QLabelPrivate11hasShortcut')
+
+  @validCursor.GET
+  def _getValidCursor(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::validCursor'.
+    """
+    #  reads the data member uint QLabelPrivate::validCursor
+    return self.uglySide.call('ritual_get_13QLabelPrivate11validCursor')
+
+  @onAnchor.GET
+  def _getOnAnchor(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::onAnchor'.
+    """
+    #  reads the data member uint QLabelPrivate::onAnchor
+    return self.uglySide.call('ritual_get_13QLabelPrivate8onAnchor')
+
+  @openExternalLinks.GET
+  def _getOpenExternalLinks(self) -> int:
+    """
+    Reads Qt's data member 'uint QLabelPrivate::openExternalLinks'.
+    """
+    #  reads the data member uint QLabelPrivate::openExternalLinks
+    return self.uglySide.call(
+        'ritual_get_13QLabelPrivate17openExternalLinks',
+    )
 
   @overload(int)
   def sizeForWidth(self, w: int) -> QSize:
@@ -228,6 +499,300 @@ class QLabelPrivate(QFramePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sh.SET
+  def _setSh(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QLabelPrivate::sh'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('sh', value, QSize)
+    #  writes the data member QSize QLabelPrivate::sh
+    self.uglySide.call('ritual_set_13QLabelPrivate2sh', self._valueOf(value))
+
+  @msh.SET
+  def _setMsh(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QLabelPrivate::msh'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('msh', value, QSize)
+    #  writes the data member QSize QLabelPrivate::msh
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate3msh', self._valueOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLabelPrivate::text'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QLabelPrivate::text
+    self.uglySide.call('ritual_set_13QLabelPrivate4text', value)
+
+  @pixmapSize.SET
+  def _setPixmapSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QLabelPrivate::pixmapSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixmapSize', value, QSize)
+    #  writes the data member QSize QLabelPrivate::pixmapSize
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate10pixmapSize', self._valueOf(value),
+    )
+
+  @control.SET
+  def _setControl(self, value: QWidgetTextControl) -> None:
+    """
+    Writes Qt's data member 'QWidgetTextControl * QLabelPrivate::control'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidgetTextControl
+    if not isinstance(value, (QWidgetTextControl, NoneType)):
+      raise TypeException('control', value, QWidgetTextControl, NoneType)
+    #  writes the data member QWidgetTextControl * QLabelPrivate::control
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate7control', self._addressOf(value),
+    )
+
+  @shortcutCursor.SET
+  def _setShortcutCursor(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor QLabelPrivate::shortcutCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextCursor
+    if not isinstance(value, QTextCursor):
+      raise TypeException('shortcutCursor', value, QTextCursor)
+    #  writes the data member QTextCursor QLabelPrivate::shortcutCursor
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate14shortcutCursor', self._valueOf(value),
+    )
+
+  @cursor.SET
+  def _setCursor(self, value: QCursor) -> None:
+    """
+    Writes Qt's data member 'QCursor QLabelPrivate::cursor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QCursor
+    if not isinstance(value, QCursor):
+      raise TypeException('cursor', value, QCursor)
+    #  writes the data member QCursor QLabelPrivate::cursor
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate6cursor', self._valueOf(value),
+    )
+
+  @shortcutId.SET
+  def _setShortcutId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLabelPrivate::shortcutId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('shortcutId', value, int)
+    #  writes the data member int QLabelPrivate::shortcutId
+    self.uglySide.call('ritual_set_13QLabelPrivate10shortcutId', value)
+
+  @textformat.SET
+  def _setTextformat(self, value: Qt.TextFormat) -> None:
+    """
+    Writes Qt's data member 'Qt::TextFormat QLabelPrivate::textformat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextFormat):
+      raise TypeException('textformat', value, Qt.TextFormat)
+    #  writes the data member Qt::TextFormat QLabelPrivate::textformat
+    self.uglySide.call('ritual_set_13QLabelPrivate10textformat', value.value)
+
+  @effectiveTextFormat.SET
+  def _setEffectiveTextFormat(self, value: Qt.TextFormat) -> None:
+    """
+    Writes Qt's data member 'Qt::TextFormat
+    QLabelPrivate::effectiveTextFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextFormat):
+      raise TypeException('effectiveTextFormat', value, Qt.TextFormat)
+    #  writes the data member Qt::TextFormat
+    #      QLabelPrivate::effectiveTextFormat
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate19effectiveTextFormat', value.value,
+    )
+
+  @textInteractionFlags.SET
+  def _setTextInteractionFlags(self, value: Qt.TextInteractionFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::TextInteractionFlags
+    QLabelPrivate::textInteractionFlags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextInteractionFlags):
+      raise TypeException(
+          'textInteractionFlags', value, Qt.TextInteractionFlags)
+    #  writes the data member Qt::TextInteractionFlags
+    #      QLabelPrivate::textInteractionFlags
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate20textInteractionFlags', value.value,
+    )
+
+  @sizePolicy.SET
+  def _setSizePolicy(self, value: QSizePolicy) -> None:
+    """
+    Writes Qt's data member 'QSizePolicy QLabelPrivate::sizePolicy'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSizePolicy
+    if not isinstance(value, QSizePolicy):
+      raise TypeException('sizePolicy', value, QSizePolicy)
+    #  writes the data member QSizePolicy QLabelPrivate::sizePolicy
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate10sizePolicy', self._valueOf(value),
+    )
+
+  @margin.SET
+  def _setMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLabelPrivate::margin'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('margin', value, int)
+    #  writes the data member int QLabelPrivate::margin
+    self.uglySide.call('ritual_set_13QLabelPrivate6margin', value)
+
+  @align.SET
+  def _setAlign(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLabelPrivate::align'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('align', value, int)
+    #  writes the data member int QLabelPrivate::align
+    self.uglySide.call('ritual_set_13QLabelPrivate5align', value)
+
+  @indent.SET
+  def _setIndent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLabelPrivate::indent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indent', value, int)
+    #  writes the data member int QLabelPrivate::indent
+    self.uglySide.call('ritual_set_13QLabelPrivate6indent', value)
+
+  @valid_hints.SET
+  def _setValid_hints(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::valid_hints'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('valid_hints', value, int)
+    #  writes the data member uint QLabelPrivate::valid_hints
+    self.uglySide.call('ritual_set_13QLabelPrivate11valid_hints', value)
+
+  @scaledcontents.SET
+  def _setScaledcontents(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::scaledcontents'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scaledcontents', value, int)
+    #  writes the data member uint QLabelPrivate::scaledcontents
+    self.uglySide.call('ritual_set_13QLabelPrivate14scaledcontents', value)
+
+  @textLayoutDirty.SET
+  def _setTextLayoutDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::textLayoutDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('textLayoutDirty', value, int)
+    #  writes the data member uint QLabelPrivate::textLayoutDirty
+    self.uglySide.call('ritual_set_13QLabelPrivate15textLayoutDirty', value)
+
+  @textDirty.SET
+  def _setTextDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::textDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('textDirty', value, int)
+    #  writes the data member uint QLabelPrivate::textDirty
+    self.uglySide.call('ritual_set_13QLabelPrivate9textDirty', value)
+
+  @isTextLabel.SET
+  def _setIsTextLabel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::isTextLabel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isTextLabel', value, int)
+    #  writes the data member uint QLabelPrivate::isTextLabel
+    self.uglySide.call('ritual_set_13QLabelPrivate11isTextLabel', value)
+
+  @hasShortcut.SET
+  def _setHasShortcut(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::hasShortcut'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasShortcut', value, int)
+    #  writes the data member uint QLabelPrivate::hasShortcut
+    self.uglySide.call('ritual_set_13QLabelPrivate11hasShortcut', value)
+
+  @validCursor.SET
+  def _setValidCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::validCursor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('validCursor', value, int)
+    #  writes the data member uint QLabelPrivate::validCursor
+    self.uglySide.call('ritual_set_13QLabelPrivate11validCursor', value)
+
+  @onAnchor.SET
+  def _setOnAnchor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::onAnchor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('onAnchor', value, int)
+    #  writes the data member uint QLabelPrivate::onAnchor
+    self.uglySide.call('ritual_set_13QLabelPrivate8onAnchor', value)
+
+  @openExternalLinks.SET
+  def _setOpenExternalLinks(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QLabelPrivate::openExternalLinks'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('openExternalLinks', value, int)
+    #  writes the data member uint QLabelPrivate::openExternalLinks
+    self.uglySide.call(
+        'ritual_set_13QLabelPrivate17openExternalLinks', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

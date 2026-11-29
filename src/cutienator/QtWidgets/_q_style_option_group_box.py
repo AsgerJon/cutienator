@@ -11,11 +11,14 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
-from . import QStyleOptionComplex
+from ..QtCore import Qt
+from . import QStyleOptionComplex, QStyleOptionFrame
 
 
 class QStyleOptionGroupBox(QStyleOptionComplex):
@@ -34,7 +37,10 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
   -----------
 
   No function of Qt's QStyleOptionGroupBox yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionGroupBox
+  that Python can read are attributes, 6 in all: 'features', 'text',
+  'textAlignment', 'textColor', 'lineWidth', 'midLineWidth'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +113,17 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionGroupBox, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  features = Field()
+  text = Field()
+  textAlignment = Field()
+  textColor = Field()
+  lineWidth = Field()
+  midLineWidth = Field()
 
   #  Virtual Variables
 
@@ -114,9 +131,153 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @features.GET
+  def _getFeatures(self) -> QStyleOptionFrame.FrameFeatures:
+    """
+    Reads Qt's data member 'QStyleOptionFrame::FrameFeatures
+    QStyleOptionGroupBox::features'.
+    """
+    #  reads the data member QStyleOptionFrame::FrameFeatures
+    #      QStyleOptionGroupBox::features
+    return QStyleOptionFrame.FrameFeatures(self.uglySide.call(
+        'ritual_get_20QStyleOptionGroupBox8features',
+    ))
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionGroupBox::text'.
+    """
+    #  reads the data member QString QStyleOptionGroupBox::text
+    return self.uglySide.call('ritual_get_20QStyleOptionGroupBox4text')
+
+  @textAlignment.GET
+  def _getTextAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QStyleOptionGroupBox::textAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QStyleOptionGroupBox::textAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_20QStyleOptionGroupBox13textAlignment',
+    ))
+
+  @textColor.GET
+  def _getTextColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QStyleOptionGroupBox::textColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionGroupBox. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QStyleOptionGroupBox::textColor
+    address = self.uglySide.call(
+        'ritual_get_20QStyleOptionGroupBox9textColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @lineWidth.GET
+  def _getLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionGroupBox::lineWidth'.
+    """
+    #  reads the data member int QStyleOptionGroupBox::lineWidth
+    return self.uglySide.call('ritual_get_20QStyleOptionGroupBox9lineWidth')
+
+  @midLineWidth.GET
+  def _getMidLineWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QStyleOptionGroupBox::midLineWidth'.
+    """
+    #  reads the data member int QStyleOptionGroupBox::midLineWidth
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionGroupBox12midLineWidth',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @features.SET
+  def _setFeatures(self, value: QStyleOptionFrame.FrameFeatures) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionFrame::FrameFeatures
+    QStyleOptionGroupBox::features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionFrame.FrameFeatures):
+      raise TypeException('features', value, QStyleOptionFrame.FrameFeatures)
+    #  writes the data member QStyleOptionFrame::FrameFeatures
+    #      QStyleOptionGroupBox::features
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionGroupBox8features', value.value,
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionGroupBox::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionGroupBox::text
+    self.uglySide.call('ritual_set_20QStyleOptionGroupBox4text', value)
+
+  @textAlignment.SET
+  def _setTextAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QStyleOptionGroupBox::textAlignment'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('textAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QStyleOptionGroupBox::textAlignment
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionGroupBox13textAlignment', value.value,
+    )
+
+  @textColor.SET
+  def _setTextColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QStyleOptionGroupBox::textColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('textColor', value, QColor)
+    #  writes the data member QColor QStyleOptionGroupBox::textColor
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionGroupBox9textColor', self._valueOf(value),
+    )
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionGroupBox::lineWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineWidth', value, int)
+    #  writes the data member int QStyleOptionGroupBox::lineWidth
+    self.uglySide.call('ritual_set_20QStyleOptionGroupBox9lineWidth', value)
+
+  @midLineWidth.SET
+  def _setMidLineWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStyleOptionGroupBox::midLineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('midLineWidth', value, int)
+    #  writes the data member int QStyleOptionGroupBox::midLineWidth
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionGroupBox12midLineWidth', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +286,18 @@ class QStyleOptionGroupBox(QStyleOptionComplex):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionGroupBox:
+    """
+    Gives a new QStyleOptionGroupBox made by Qt's copy constructor: a C++
+    QStyleOptionGroupBox of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionGroupBox(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionGroupBox:
+    """As '__copy__': C++ copies a QStyleOptionGroupBox whole."""
+    return QStyleOptionGroupBox(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

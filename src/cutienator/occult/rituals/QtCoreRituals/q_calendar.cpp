@@ -262,3 +262,27 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QCalendarD1Ev(QCalendar *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCalendar::QCalendar(const QCalendar &other)
+extern "C" Q_DECL_EXPORT
+QCalendar *ritual_ZN9QCalendarC1ERKS_(const QCalendar *other) {
+  return new QCalendar(*other);
+}
+
+//  reads the data member const QCalendarBackend * QCalendar::d_ptr
+extern "C" Q_DECL_EXPORT
+const QCalendarBackend *ritual_get_9QCalendar5d_ptr(QCalendar *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member const QCalendarBackend * QCalendar::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCalendar5d_ptr(
+    QCalendar *self,
+    const QCalendarBackend *value) {
+  self->d_ptr = value;
+}

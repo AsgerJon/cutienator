@@ -204,3 +204,121 @@ QQmlListCompositor::Range *ritual_ZN18QQmlListCompositor5eraseEPNS_5RangeE(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  QQmlListCompositor::QQmlListCompositor(const QQmlListCompositor &other)
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor *ritual_ZN18QQmlListCompositorC1ERKS_(
+    const QQmlListCompositor *other) {
+  return new QQmlListCompositor(*other);
+}
+
+//  reads the data member Range QQmlListCompositor::m_ranges
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::Range *ritual_get_18QQmlListCompositor8m_ranges(
+    QQmlListCompositor *self) {
+  return &self->m_ranges;
+}
+
+//  writes the data member Range QQmlListCompositor::m_ranges
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor8m_ranges(
+    QQmlListCompositor *self,
+    const QQmlListCompositor::Range *value) {
+  self->m_ranges = *value;
+}
+
+//  reads the data member iterator QQmlListCompositor::m_end
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::iterator *ritual_get_18QQmlListCompositor5m_end(
+    QQmlListCompositor *self) {
+  return &self->m_end;
+}
+
+//  writes the data member iterator QQmlListCompositor::m_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor5m_end(
+    QQmlListCompositor *self,
+    const QQmlListCompositor::iterator *value) {
+  self->m_end = *value;
+}
+
+//  reads the data member iterator QQmlListCompositor::m_cacheIt
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::iterator *ritual_get_18QQmlListCompositor9m_cacheIt(
+    QQmlListCompositor *self) {
+  return &self->m_cacheIt;
+}
+
+//  writes the data member iterator QQmlListCompositor::m_cacheIt
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor9m_cacheIt(
+    QQmlListCompositor *self,
+    const QQmlListCompositor::iterator *value) {
+  self->m_cacheIt = *value;
+}
+
+//  reads the data member int QQmlListCompositor::m_groupCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlListCompositor12m_groupCount(QQmlListCompositor *self) {
+  return self->m_groupCount;
+}
+
+//  writes the data member int QQmlListCompositor::m_groupCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor12m_groupCount(
+    QQmlListCompositor *self,
+    int value) {
+  self->m_groupCount = value;
+}
+
+//  reads the data member int QQmlListCompositor::m_defaultFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlListCompositor14m_defaultFlags(
+    QQmlListCompositor *self) {
+  return self->m_defaultFlags;
+}
+
+//  writes the data member int QQmlListCompositor::m_defaultFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor14m_defaultFlags(
+    QQmlListCompositor *self,
+    int value) {
+  self->m_defaultFlags = value;
+}
+
+//  reads the data member int QQmlListCompositor::m_removeFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlListCompositor13m_removeFlags(
+    QQmlListCompositor *self) {
+  return self->m_removeFlags;
+}
+
+//  writes the data member int QQmlListCompositor::m_removeFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor13m_removeFlags(
+    QQmlListCompositor *self,
+    int value) {
+  self->m_removeFlags = value;
+}
+
+//  reads the data member int QQmlListCompositor::m_moveId
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlListCompositor8m_moveId(QQmlListCompositor *self) {
+  return self->m_moveId;
+}
+
+//  writes the data member int QQmlListCompositor::m_moveId
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor8m_moveId(
+    QQmlListCompositor *self,
+    int value) {
+  self->m_moveId = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

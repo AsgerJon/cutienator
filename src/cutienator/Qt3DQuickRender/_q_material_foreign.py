@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QMaterialForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QMaterialForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QMaterialForeign yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QMaterialForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QMaterialForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,56 @@ class QMaterialForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMaterialForeign:
+    """
+    Gives a new QMaterialForeign made by Qt's copy constructor: a C++
+    QMaterialForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMaterialForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QMaterialForeign:
+    """As '__copy__': C++ copies a QMaterialForeign whole."""
+    return QMaterialForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QMaterialForeign::QMaterialForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmaterialforeign.html#QMaterialForeign
+    """
+    #  QMaterialForeign::QMaterialForeign()
+    self._noteCreation(QMaterialForeign, lambda: Rituals.call(
+        'ritual_ZN16QMaterialForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMaterialForeign) -> None:
+    """
+    Notes what was given, for Qt's 'QMaterialForeign::QMaterialForeign(const
+    QMaterialForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmaterialforeign.html#QMaterialForeign
+
+    Parameters
+    ----------
+
+    other : QMaterialForeign
+      Passed on as a value: Qt reads the C++ QMaterialForeign, which stays
+      Python's own.
+    """
+    #  QMaterialForeign::QMaterialForeign(const QMaterialForeign &other)
+    self._noteCreation(QMaterialForeign, lambda: Rituals.call(
+        'ritual_ZN16QMaterialForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

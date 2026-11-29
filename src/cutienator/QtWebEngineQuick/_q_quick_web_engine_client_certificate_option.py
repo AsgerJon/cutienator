@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -53,7 +55,10 @@ class QQuickWebEngineClientCertificateOption(QObject):
   Every function of Qt's QQuickWebEngineClientCertificateOption that has a
   ritual and that Python can call so far, 8 names in all: 'metaObject', 'tr',
   'issuer', 'subject', 'effectiveDate', 'expiryDate', 'isSelfSigned',
-  'select'. It can be made from Python, in 1 way; see '__init__'.
+  'select'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickWebEngineClientCertificateOption that Python can read
+  are attributes, 2 in all: 'm_selection', 'm_index'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +156,48 @@ class QQuickWebEngineClientCertificateOption(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineClientCertificateOption, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_selection = Field()
+  m_index = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selection.GET
+  def _getM_selection(
+      self,
+  ) -> Optional[QQuickWebEngineClientCertificateSelection]:
+    """
+    Reads Qt's data member 'QQuickWebEngineClientCertificateSelection *
+    QQuickWebEngineClientCertificateOption::m_selection'.
+    """
+    #  reads the data member QQuickWebEngineClientCertificateSelection *
+    #      QQuickWebEngineClientCertificateOption::m_selection
+    address = self.uglySide.call(
+        'ritual_get_38QQuickWebEngineClientCertificateOption11m_selection',
+    )
+    from . import QQuickWebEngineClientCertificateSelection
+    return QQuickWebEngineClientCertificateSelection._cuteAt(address)
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickWebEngineClientCertificateOption::m_index'.
+    """
+    #  reads the data member int
+    #      QQuickWebEngineClientCertificateOption::m_index
+    return self.uglySide.call(
+        'ritual_get_38QQuickWebEngineClientCertificateOption7m_index',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -280,6 +321,42 @@ class QQuickWebEngineClientCertificateOption(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_selection.SET
+  def _setM_selection(
+      self,
+      value: QQuickWebEngineClientCertificateSelection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickWebEngineClientCertificateSelection *
+    QQuickWebEngineClientCertificateOption::m_selection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWebEngineClientCertificateSelection
+    if not isinstance(value, (QQuickWebEngineClientCertificateSelection, NoneType)):
+      raise TypeException(
+          'm_selection', value, QQuickWebEngineClientCertificateSelection, NoneType)
+    #  writes the data member QQuickWebEngineClientCertificateSelection *
+    #      QQuickWebEngineClientCertificateOption::m_selection
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineClientCertificateOption11m_selection',
+        self._addressOf(value),
+    )
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickWebEngineClientCertificateOption::m_index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int
+    #      QQuickWebEngineClientCertificateOption::m_index
+    self.uglySide.call(
+        'ritual_set_38QQuickWebEngineClientCertificateOption7m_index', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,3 +436,18 @@ class QQuickWebEngineClientCertificateOption(QObject):
     self.uglySide.call(
         'ritual_ZN38QQuickWebEngineClientCertificateOption6selectEv',
     )
+
+
+#  Qt's 'QList<QQuickWebEngineClientCertificateOption *>': the list of
+#  QQuickWebEngineClientCertificateOption, which
+#  'QList[QQuickWebEngineClientCertificateOption]' gives. It is made here, so
+#  that there is one as soon as there can be a
+#  QQuickWebEngineClientCertificateOption.
+QList.createKind(
+    QQuickWebEngineClientCertificateOption, 'address',
+    make='ritual_list_make_QQuickWebEngineClientCertificateOption_ptr',
+    add='ritual_list_add_QQuickWebEngineClientCertificateOption_ptr',
+    size='ritual_list_size_QQuickWebEngineClientCertificateOption_ptr',
+    at='ritual_list_at_QQuickWebEngineClientCertificateOption_ptr',
+    drop='ritual_list_drop_QQuickWebEngineClientCertificateOption_ptr',
+)

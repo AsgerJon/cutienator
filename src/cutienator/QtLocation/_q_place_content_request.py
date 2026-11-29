@@ -286,6 +286,18 @@ class QPlaceContentRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceContentRequest:
+    """
+    Gives a new QPlaceContentRequest made by Qt's copy constructor: a C++
+    QPlaceContentRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceContentRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceContentRequest:
+    """As '__copy__': C++ copies a QPlaceContentRequest whole."""
+    return QPlaceContentRequest(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceContentRequest) -> bool:
     """

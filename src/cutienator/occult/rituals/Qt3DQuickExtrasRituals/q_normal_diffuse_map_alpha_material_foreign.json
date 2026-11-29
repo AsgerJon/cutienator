@@ -10,6 +10,10 @@
     ],
     "ritual_ZN37QNormalDiffuseMapAlphaMaterialForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN37QNormalDiffuseMapAlphaMaterialForeignC1Ev": ["address"],
+    "ritual_ZN37QNormalDiffuseMapAlphaMaterialForeignC1ERKS_": [
+      "address", "address"
     ]
   }
 }

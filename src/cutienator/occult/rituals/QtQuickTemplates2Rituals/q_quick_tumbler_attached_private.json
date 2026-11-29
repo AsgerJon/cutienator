@@ -22,6 +22,17 @@
     ],
     "ritual_ZN28QQuickTumblerAttachedPrivate25emitIfDisplacementChangedEdd": [
       "nothing", "address", "double", "double"
+    ],
+    "ritual_ZN28QQuickTumblerAttachedPrivateC1Ev": ["address"],
+    "ritual_get_28QQuickTumblerAttachedPrivate5index": ["int", "address"],
+    "ritual_set_28QQuickTumblerAttachedPrivate5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QQuickTumblerAttachedPrivate12displacement": [
+      "double", "address"
+    ],
+    "ritual_set_28QQuickTumblerAttachedPrivate12displacement": [
+      "nothing", "address", "double"
     ]
   }
 }

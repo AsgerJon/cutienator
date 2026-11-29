@@ -60,6 +60,34 @@
     ],
     "ritual_drop_QQmlJSAotCompiler__std_optional_QList_QQmlJS_DiagnosticMessage": [
       "nothing", "address"
+    ],
+    "ritual_get_17QQmlJSAotCompiler7m_flags": ["int", "address"],
+    "ritual_set_17QQmlJSAotCompiler7m_flags": ["nothing", "address", "int"],
+    "ritual_get_17QQmlJSAotCompiler14m_resourcePath": ["text", "address"],
+    "ritual_get_17QQmlJSAotCompiler13m_qmldirFiles": ["address", "address"],
+    "ritual_get_17QQmlJSAotCompiler10m_document": ["address", "address"],
+    "ritual_set_17QQmlJSAotCompiler10m_document": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSAotCompiler15m_currentObject": ["address", "address"],
+    "ritual_set_17QQmlJSAotCompiler15m_currentObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSAotCompiler14m_currentScope": ["address", "address"],
+    "ritual_set_17QQmlJSAotCompiler14m_currentScope": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSAotCompiler15m_unitGenerator": ["address", "address"],
+    "ritual_set_17QQmlJSAotCompiler15m_unitGenerator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSAotCompiler10m_importer": ["address", "address"],
+    "ritual_set_17QQmlJSAotCompiler10m_importer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSAotCompiler8m_logger": ["address", "address"],
+    "ritual_set_17QQmlJSAotCompiler8m_logger": [
+      "nothing", "address", "address"
     ]
   }
 }

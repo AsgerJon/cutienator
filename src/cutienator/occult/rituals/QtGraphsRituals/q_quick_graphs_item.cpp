@@ -5696,3 +5696,1994 @@ void ritual_own_ZN16QQuickGraphsItem31startRecordingRemovesAndInsertsEv(
 }
 
 #endif  // !(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+#include <QtQml/QQmlListProperty>
+#include <QtGraphs/QCustom3DItem>
+
+//  reads the data member QQuick3DModel *
+//      QQuickGraphsItem::m_targetVisualizer
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsItem18m_targetVisualizer(
+    QQuickGraphsItem *self) {
+  return self->m_targetVisualizer;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuickGraphsItem::m_targetVisualizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_targetVisualizer(
+    QQuickGraphsItem *self,
+    QQuick3DModel *value) {
+  self->m_targetVisualizer = value;
+}
+
+//  reads the data member QAbstract3DSeries::SeriesType
+//      QQuickGraphsItem::m_graphType
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries::SeriesType ritual_get_16QQuickGraphsItem11m_graphType(
+    QQuickGraphsItem *self) {
+  return self->m_graphType;
+}
+
+//  writes the data member QAbstract3DSeries::SeriesType
+//      QQuickGraphsItem::m_graphType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_graphType(
+    QQuickGraphsItem *self,
+    QAbstract3DSeries::SeriesType value) {
+  self->m_graphType = value;
+}
+
+//  reads the data member Q3DScene * QQuickGraphsItem::m_scene
+extern "C" Q_DECL_EXPORT
+Q3DScene *ritual_get_16QQuickGraphsItem7m_scene(QQuickGraphsItem *self) {
+  return self->m_scene;
+}
+
+//  writes the data member Q3DScene * QQuickGraphsItem::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem7m_scene(
+    QQuickGraphsItem *self,
+    Q3DScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QAbstract3DAxis * QQuickGraphsItem::m_axisX
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_16QQuickGraphsItem7m_axisX(
+    QQuickGraphsItem *self) {
+  return self->m_axisX;
+}
+
+//  writes the data member QAbstract3DAxis * QQuickGraphsItem::m_axisX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem7m_axisX(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis *value) {
+  self->m_axisX = value;
+}
+
+//  reads the data member QAbstract3DAxis * QQuickGraphsItem::m_axisY
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_16QQuickGraphsItem7m_axisY(
+    QQuickGraphsItem *self) {
+  return self->m_axisY;
+}
+
+//  writes the data member QAbstract3DAxis * QQuickGraphsItem::m_axisY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem7m_axisY(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis *value) {
+  self->m_axisY = value;
+}
+
+//  reads the data member QAbstract3DAxis * QQuickGraphsItem::m_axisZ
+extern "C" Q_DECL_EXPORT
+QAbstract3DAxis *ritual_get_16QQuickGraphsItem7m_axisZ(
+    QQuickGraphsItem *self) {
+  return self->m_axisZ;
+}
+
+//  writes the data member QAbstract3DAxis * QQuickGraphsItem::m_axisZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem7m_axisZ(
+    QQuickGraphsItem *self,
+    QAbstract3DAxis *value) {
+  self->m_axisZ = value;
+}
+
+//  reads the data member QList<QAbstract3DAxis *> QQuickGraphsItem::m_axes
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DAxis *> *ritual_get_16QQuickGraphsItem6m_axes(
+    QQuickGraphsItem *self) {
+  return &self->m_axes;
+}
+
+//  writes the data member QList<QAbstract3DAxis *> QQuickGraphsItem::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem6m_axes(
+    QQuickGraphsItem *self,
+    const QList<QAbstract3DAxis *> *value) {
+  self->m_axes = *value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_isDataDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem13m_isDataDirty(QQuickGraphsItem *self) {
+  return self->m_isDataDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_isDataDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_isDataDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_isDataDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_isCustomDataDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem19m_isCustomDataDirty(
+    QQuickGraphsItem *self) {
+  return self->m_isCustomDataDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_isCustomDataDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_isCustomDataDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_isCustomDataDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_isCustomItemDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem19m_isCustomItemDirty(
+    QQuickGraphsItem *self) {
+  return self->m_isCustomItemDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_isCustomItemDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_isCustomItemDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_isCustomItemDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_isSeriesVisualsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem22m_isSeriesVisualsDirty(
+    QQuickGraphsItem *self) {
+  return self->m_isSeriesVisualsDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_isSeriesVisualsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem22m_isSeriesVisualsDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_isSeriesVisualsDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_renderPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem15m_renderPending(QQuickGraphsItem *self) {
+  return self->m_renderPending;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_renderPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_renderPending(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_renderPending = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_graphInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem18m_graphInitialized(
+    QQuickGraphsItem *self) {
+  return self->m_graphInitialized;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_graphInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_graphInitialized(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_graphInitialized = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_isPolar
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem9m_isPolar(QQuickGraphsItem *self) {
+  return self->m_isPolar;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_isPolar
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem9m_isPolar(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_isPolar = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem19m_radialLabelOffset(
+    QQuickGraphsItem *self) {
+  return self->m_radialLabelOffset;
+}
+
+//  writes the data member float QQuickGraphsItem::m_radialLabelOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_radialLabelOffset(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_radialLabelOffset = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_polarRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem13m_polarRadius(QQuickGraphsItem *self) {
+  return self->m_polarRadius;
+}
+
+//  writes the data member float QQuickGraphsItem::m_polarRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_polarRadius(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_polarRadius = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_userRotationRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem19m_userRotationRange(
+    QQuickGraphsItem *self) {
+  return self->m_userRotationRange;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_userRotationRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_userRotationRange(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_userRotationRange = value;
+}
+
+//  reads the data member QList<QAbstract3DSeries *>
+//      QQuickGraphsItem::m_seriesList
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DSeries *> *ritual_get_16QQuickGraphsItem12m_seriesList(
+    QQuickGraphsItem *self) {
+  return &self->m_seriesList;
+}
+
+//  writes the data member QList<QAbstract3DSeries *>
+//      QQuickGraphsItem::m_seriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_seriesList(
+    QQuickGraphsItem *self,
+    const QList<QAbstract3DSeries *> *value) {
+  self->m_seriesList = *value;
+}
+
+//  reads the data member QList<QAbstract3DSeries *>
+//      QQuickGraphsItem::m_changedSeriesList
+extern "C" Q_DECL_EXPORT
+QList<QAbstract3DSeries *> *ritual_get_16QQuickGraphsItem19m_changedSeriesList(
+    QQuickGraphsItem *self) {
+  return &self->m_changedSeriesList;
+}
+
+//  writes the data member QList<QAbstract3DSeries *>
+//      QQuickGraphsItem::m_changedSeriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_changedSeriesList(
+    QQuickGraphsItem *self,
+    const QList<QAbstract3DSeries *> *value) {
+  self->m_changedSeriesList = *value;
+}
+
+//  reads the data member QList<QCustom3DItem *>
+//      QQuickGraphsItem::m_customItems
+extern "C" Q_DECL_EXPORT
+QList<QCustom3DItem *> *ritual_get_16QQuickGraphsItem13m_customItems(
+    QQuickGraphsItem *self) {
+  return &self->m_customItems;
+}
+
+//  writes the data member QList<QCustom3DItem *>
+//      QQuickGraphsItem::m_customItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_customItems(
+    QQuickGraphsItem *self,
+    const QList<QCustom3DItem *> *value) {
+  self->m_customItems = *value;
+}
+
+//  reads the data member QtGraphs3D::ElementType
+//      QQuickGraphsItem::m_clickedType
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::ElementType ritual_get_16QQuickGraphsItem13m_clickedType(
+    QQuickGraphsItem *self) {
+  return self->m_clickedType;
+}
+
+//  writes the data member QtGraphs3D::ElementType
+//      QQuickGraphsItem::m_clickedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_clickedType(
+    QQuickGraphsItem *self,
+    QtGraphs3D::ElementType value) {
+  self->m_clickedType = value;
+}
+
+//  reads the data member int QQuickGraphsItem::m_selectedLabelIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsItem20m_selectedLabelIndex(
+    QQuickGraphsItem *self) {
+  return self->m_selectedLabelIndex;
+}
+
+//  writes the data member int QQuickGraphsItem::m_selectedLabelIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem20m_selectedLabelIndex(
+    QQuickGraphsItem *self,
+    int value) {
+  self->m_selectedLabelIndex = value;
+}
+
+//  reads the data member qsizetype
+//      QQuickGraphsItem::m_selectedCustomItemIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsItem25m_selectedCustomItemIndex(
+    QQuickGraphsItem *self) {
+  return self->m_selectedCustomItemIndex;
+}
+
+//  writes the data member qsizetype
+//      QQuickGraphsItem::m_selectedCustomItemIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem25m_selectedCustomItemIndex(
+    QQuickGraphsItem *self,
+    qsizetype value) {
+  self->m_selectedCustomItemIndex = value;
+}
+
+//  reads the data member qreal QQuickGraphsItem::m_margin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsItem8m_margin(QQuickGraphsItem *self) {
+  return self->m_margin;
+}
+
+//  writes the data member qreal QQuickGraphsItem::m_margin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem8m_margin(
+    QQuickGraphsItem *self,
+    qreal value) {
+  self->m_margin = value;
+}
+
+//  reads the data member qreal QQuickGraphsItem::m_cutoffMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsItem14m_cutoffMargin(QQuickGraphsItem *self) {
+  return self->m_cutoffMargin;
+}
+
+//  writes the data member qreal QQuickGraphsItem::m_cutoffMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_cutoffMargin(
+    QQuickGraphsItem *self,
+    qreal value) {
+  self->m_cutoffMargin = value;
+}
+
+//  reads the data member QQuickGraphsItem * QQuickGraphsItem::m_qml
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem *ritual_get_16QQuickGraphsItem5m_qml(
+    QQuickGraphsItem *self) {
+  return self->m_qml;
+}
+
+//  writes the data member QQuickGraphsItem * QQuickGraphsItem::m_qml
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem5m_qml(
+    QQuickGraphsItem *self,
+    QQuickGraphsItem *value) {
+  self->m_qml = value;
+}
+
+//  reads the data member QQuick3DViewport * QQuickGraphsItem::m_customView
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_16QQuickGraphsItem12m_customView(
+    QQuickGraphsItem *self) {
+  return self->m_customView;
+}
+
+//  writes the data member QQuick3DViewport * QQuickGraphsItem::m_customView
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_customView(
+    QQuickGraphsItem *self,
+    QQuick3DViewport *value) {
+  self->m_customView = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_parentNode
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem12m_parentNode(
+    QQuickGraphsItem *self) {
+  return self->m_parentNode;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_parentNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_parentNode(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_parentNode = value;
+}
+
+//  reads the data member const float QQuickGraphsItem::angularLineOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem17angularLineOffset(
+    QQuickGraphsItem *self) {
+  return self->angularLineOffset;
+}
+
+//  reads the data member const float QQuickGraphsItem::rotationOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14rotationOffset(QQuickGraphsItem *self) {
+  return self->rotationOffset;
+}
+
+//  reads the data member QQuick3DModel *
+//      QQuickGraphsItem::m_gridGeometryModel
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsItem19m_gridGeometryModel(
+    QQuickGraphsItem *self) {
+  return self->m_gridGeometryModel;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuickGraphsItem::m_gridGeometryModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_gridGeometryModel(
+    QQuickGraphsItem *self,
+    QQuick3DModel *value) {
+  self->m_gridGeometryModel = value;
+}
+
+//  reads the data member QQuick3DModel *
+//      QQuickGraphsItem::m_subgridGeometryModel
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsItem22m_subgridGeometryModel(
+    QQuickGraphsItem *self) {
+  return self->m_subgridGeometryModel;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuickGraphsItem::m_subgridGeometryModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem22m_subgridGeometryModel(
+    QQuickGraphsItem *self,
+    QQuick3DModel *value) {
+  self->m_subgridGeometryModel = value;
+}
+
+//  reads the data member QQuick3DModel *
+//      QQuickGraphsItem::m_sliceGridGeometryModel
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsItem24m_sliceGridGeometryModel(
+    QQuickGraphsItem *self) {
+  return self->m_sliceGridGeometryModel;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuickGraphsItem::m_sliceGridGeometryModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem24m_sliceGridGeometryModel(
+    QQuickGraphsItem *self,
+    QQuick3DModel *value) {
+  self->m_sliceGridGeometryModel = value;
+}
+
+//  reads the data member Abstract3DChangeBitField
+//      QQuickGraphsItem::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Abstract3DChangeBitField *ritual_get_16QQuickGraphsItem15m_changeTracker(
+    QQuickGraphsItem *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Abstract3DChangeBitField
+//      QQuickGraphsItem::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_changeTracker(
+    QQuickGraphsItem *self,
+    const Abstract3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QtGraphs3D::SelectionFlags
+//      QQuickGraphsItem::m_selectionMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsItem15m_selectionMode(QQuickGraphsItem *self) {
+  return static_cast<int>(self->m_selectionMode.toInt());
+}
+
+//  writes the data member QtGraphs3D::SelectionFlags
+//      QQuickGraphsItem::m_selectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_selectionMode(
+    QQuickGraphsItem *self,
+    int value) {
+  self->m_selectionMode = QFlags<QtGraphs3D::SelectionFlag>::fromInt(value);
+}
+
+//  reads the data member QtGraphs3D::ShadowQuality
+//      QQuickGraphsItem::m_shadowQuality
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::ShadowQuality ritual_get_16QQuickGraphsItem15m_shadowQuality(
+    QQuickGraphsItem *self) {
+  return self->m_shadowQuality;
+}
+
+//  writes the data member QtGraphs3D::ShadowQuality
+//      QQuickGraphsItem::m_shadowQuality
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_shadowQuality(
+    QQuickGraphsItem *self,
+    QtGraphs3D::ShadowQuality value) {
+  self->m_shadowQuality = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_useOrthoProjection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem20m_useOrthoProjection(
+    QQuickGraphsItem *self) {
+  return self->m_useOrthoProjection;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_useOrthoProjection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem20m_useOrthoProjection(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_useOrthoProjection = value;
+}
+
+//  reads the data member qreal QQuickGraphsItem::m_aspectRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsItem13m_aspectRatio(QQuickGraphsItem *self) {
+  return self->m_aspectRatio;
+}
+
+//  writes the data member qreal QQuickGraphsItem::m_aspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_aspectRatio(
+    QQuickGraphsItem *self,
+    qreal value) {
+  self->m_aspectRatio = value;
+}
+
+//  reads the data member qreal QQuickGraphsItem::m_horizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickGraphsItem23m_horizontalAspectRatio(
+    QQuickGraphsItem *self) {
+  return self->m_horizontalAspectRatio;
+}
+
+//  writes the data member qreal QQuickGraphsItem::m_horizontalAspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem23m_horizontalAspectRatio(
+    QQuickGraphsItem *self,
+    qreal value) {
+  self->m_horizontalAspectRatio = value;
+}
+
+//  reads the data member QtGraphs3D::OptimizationHint
+//      QQuickGraphsItem::m_optimizationHint
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::OptimizationHint ritual_get_16QQuickGraphsItem18m_optimizationHint(
+    QQuickGraphsItem *self) {
+  return self->m_optimizationHint;
+}
+
+//  writes the data member QtGraphs3D::OptimizationHint
+//      QQuickGraphsItem::m_optimizationHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_optimizationHint(
+    QQuickGraphsItem *self,
+    QtGraphs3D::OptimizationHint value) {
+  self->m_optimizationHint = value;
+}
+
+//  reads the data member QLocale QQuickGraphsItem::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_16QQuickGraphsItem8m_locale(QQuickGraphsItem *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale QQuickGraphsItem::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem8m_locale(
+    QQuickGraphsItem *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_queriedGraphPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem22m_queriedGraphPosition(
+    QQuickGraphsItem *self) {
+  return &self->m_queriedGraphPosition;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_queriedGraphPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem22m_queriedGraphPosition(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_queriedGraphPosition = *value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_graphPositionQueryPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem27m_graphPositionQueryPending(
+    QQuickGraphsItem *self) {
+  return self->m_graphPositionQueryPending;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_graphPositionQueryPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem27m_graphPositionQueryPending(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_graphPositionQueryPending = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_graphNode
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem11m_graphNode(
+    QQuickGraphsItem *self) {
+  return self->m_graphNode;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_graphNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_graphNode(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_graphNode = value;
+}
+
+//  reads the data member QQuick3DModel * QQuickGraphsItem::m_background
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsItem12m_background(
+    QQuickGraphsItem *self) {
+  return self->m_background;
+}
+
+//  writes the data member QQuick3DModel * QQuickGraphsItem::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_background(
+    QQuickGraphsItem *self,
+    QQuick3DModel *value) {
+  self->m_background = value;
+}
+
+//  reads the data member QQuick3DModel * QQuickGraphsItem::m_backgroundBB
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsItem14m_backgroundBB(
+    QQuickGraphsItem *self) {
+  return self->m_backgroundBB;
+}
+
+//  writes the data member QQuick3DModel * QQuickGraphsItem::m_backgroundBB
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_backgroundBB(
+    QQuickGraphsItem *self,
+    QQuick3DModel *value) {
+  self->m_backgroundBB = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_backgroundScale
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem17m_backgroundScale(
+    QQuickGraphsItem *self) {
+  return self->m_backgroundScale;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_backgroundScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem17m_backgroundScale(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_backgroundScale = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuickGraphsItem::m_backgroundRotation
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem20m_backgroundRotation(
+    QQuickGraphsItem *self) {
+  return self->m_backgroundRotation;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuickGraphsItem::m_backgroundRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem20m_backgroundRotation(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_backgroundRotation = value;
+}
+
+//  reads the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterX
+extern "C" Q_DECL_EXPORT
+QQuick3DRepeater *ritual_get_16QQuickGraphsItem11m_repeaterX(
+    QQuickGraphsItem *self) {
+  return self->m_repeaterX;
+}
+
+//  writes the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_repeaterX(
+    QQuickGraphsItem *self,
+    QQuick3DRepeater *value) {
+  self->m_repeaterX = value;
+}
+
+//  reads the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterY
+extern "C" Q_DECL_EXPORT
+QQuick3DRepeater *ritual_get_16QQuickGraphsItem11m_repeaterY(
+    QQuickGraphsItem *self) {
+  return self->m_repeaterY;
+}
+
+//  writes the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_repeaterY(
+    QQuickGraphsItem *self,
+    QQuick3DRepeater *value) {
+  self->m_repeaterY = value;
+}
+
+//  reads the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterZ
+extern "C" Q_DECL_EXPORT
+QQuick3DRepeater *ritual_get_16QQuickGraphsItem11m_repeaterZ(
+    QQuickGraphsItem *self) {
+  return self->m_repeaterZ;
+}
+
+//  writes the data member QQuick3DRepeater * QQuickGraphsItem::m_repeaterZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_repeaterZ(
+    QQuickGraphsItem *self,
+    QQuick3DRepeater *value) {
+  self->m_repeaterZ = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelX
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem13m_titleLabelX(
+    QQuickGraphsItem *self) {
+  return self->m_titleLabelX;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_titleLabelX(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_titleLabelX = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelY
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem13m_titleLabelY(
+    QQuickGraphsItem *self) {
+  return self->m_titleLabelY;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_titleLabelY(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_titleLabelY = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelZ
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem13m_titleLabelZ(
+    QQuickGraphsItem *self) {
+  return self->m_titleLabelZ;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_titleLabelZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_titleLabelZ(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_titleLabelZ = value;
+}
+
+//  reads the data member QQuickItem * QQuickGraphsItem::m_itemLabel
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_16QQuickGraphsItem11m_itemLabel(
+    QQuickGraphsItem *self) {
+  return self->m_itemLabel;
+}
+
+//  writes the data member QQuickItem * QQuickGraphsItem::m_itemLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_itemLabel(
+    QQuickGraphsItem *self,
+    QQuickItem *value) {
+  self->m_itemLabel = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_sliceItemLabel
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem16m_sliceItemLabel(
+    QQuickGraphsItem *self) {
+  return self->m_sliceItemLabel;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_sliceItemLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem16m_sliceItemLabel(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_sliceItemLabel = value;
+}
+
+//  reads the data member QQuick3DViewport * QQuickGraphsItem::m_sliceView
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_16QQuickGraphsItem11m_sliceView(
+    QQuickGraphsItem *self) {
+  return self->m_sliceView;
+}
+
+//  writes the data member QQuick3DViewport * QQuickGraphsItem::m_sliceView
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_sliceView(
+    QQuickGraphsItem *self,
+    QQuick3DViewport *value) {
+  self->m_sliceView = value;
+}
+
+//  reads the data member QQuick3DRepeater *
+//      QQuickGraphsItem::m_sliceHorizontalLabelRepeater
+extern "C" Q_DECL_EXPORT
+QQuick3DRepeater *ritual_get_16QQuickGraphsItem30m_sliceHorizontalLabelRepeater(
+    QQuickGraphsItem *self) {
+  return self->m_sliceHorizontalLabelRepeater;
+}
+
+//  writes the data member QQuick3DRepeater *
+//      QQuickGraphsItem::m_sliceHorizontalLabelRepeater
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem30m_sliceHorizontalLabelRepeater(
+    QQuickGraphsItem *self,
+    QQuick3DRepeater *value) {
+  self->m_sliceHorizontalLabelRepeater = value;
+}
+
+//  reads the data member QQuick3DRepeater *
+//      QQuickGraphsItem::m_sliceVerticalLabelRepeater
+extern "C" Q_DECL_EXPORT
+QQuick3DRepeater *ritual_get_16QQuickGraphsItem28m_sliceVerticalLabelRepeater(
+    QQuickGraphsItem *self) {
+  return self->m_sliceVerticalLabelRepeater;
+}
+
+//  writes the data member QQuick3DRepeater *
+//      QQuickGraphsItem::m_sliceVerticalLabelRepeater
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem28m_sliceVerticalLabelRepeater(
+    QQuickGraphsItem *self,
+    QQuick3DRepeater *value) {
+  self->m_sliceVerticalLabelRepeater = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuickGraphsItem::m_sliceHorizontalTitleLabel
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem27m_sliceHorizontalTitleLabel(
+    QQuickGraphsItem *self) {
+  return self->m_sliceHorizontalTitleLabel;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuickGraphsItem::m_sliceHorizontalTitleLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem27m_sliceHorizontalTitleLabel(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_sliceHorizontalTitleLabel = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuickGraphsItem::m_sliceVerticalTitleLabel
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem25m_sliceVerticalTitleLabel(
+    QQuickGraphsItem *self) {
+  return self->m_sliceVerticalTitleLabel;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuickGraphsItem::m_sliceVerticalTitleLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem25m_sliceVerticalTitleLabel(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_sliceVerticalTitleLabel = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsItem::m_cameraTarget
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsItem14m_cameraTarget(
+    QQuickGraphsItem *self) {
+  return self->m_cameraTarget;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsItem::m_cameraTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_cameraTarget(
+    QQuickGraphsItem *self,
+    QQuick3DNode *value) {
+  self->m_cameraTarget = value;
+}
+
+//  reads the data member QQuick3DDirectionalLight *
+//      QQuickGraphsItem::m_light
+extern "C" Q_DECL_EXPORT
+QQuick3DDirectionalLight *ritual_get_16QQuickGraphsItem7m_light(
+    QQuickGraphsItem *self) {
+  return self->m_light;
+}
+
+//  writes the data member QQuick3DDirectionalLight *
+//      QQuickGraphsItem::m_light
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem7m_light(
+    QQuickGraphsItem *self,
+    QQuick3DDirectionalLight *value) {
+  self->m_light = value;
+}
+
+//  reads the data member QQuick3DPerspectiveCamera *
+//      QQuickGraphsItem::m_pCamera
+extern "C" Q_DECL_EXPORT
+QQuick3DPerspectiveCamera *ritual_get_16QQuickGraphsItem9m_pCamera(
+    QQuickGraphsItem *self) {
+  return self->m_pCamera;
+}
+
+//  writes the data member QQuick3DPerspectiveCamera *
+//      QQuickGraphsItem::m_pCamera
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem9m_pCamera(
+    QQuickGraphsItem *self,
+    QQuick3DPerspectiveCamera *value) {
+  self->m_pCamera = value;
+}
+
+//  reads the data member QQuick3DOrthographicCamera *
+//      QQuickGraphsItem::m_oCamera
+extern "C" Q_DECL_EXPORT
+QQuick3DOrthographicCamera *ritual_get_16QQuickGraphsItem9m_oCamera(
+    QQuickGraphsItem *self) {
+  return self->m_oCamera;
+}
+
+//  writes the data member QQuick3DOrthographicCamera *
+//      QQuickGraphsItem::m_oCamera
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem9m_oCamera(
+    QQuickGraphsItem *self,
+    QQuick3DOrthographicCamera *value) {
+  self->m_oCamera = value;
+}
+
+//  reads the data member QRectF QQuickGraphsItem::m_cachedGeometry
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QQuickGraphsItem16m_cachedGeometry(
+    QQuickGraphsItem *self) {
+  return &self->m_cachedGeometry;
+}
+
+//  writes the data member QRectF QQuickGraphsItem::m_cachedGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem16m_cachedGeometry(
+    QQuickGraphsItem *self,
+    const QRectF *value) {
+  self->m_cachedGeometry = *value;
+}
+
+//  reads the data member QtGraphs3D::RenderingMode
+//      QQuickGraphsItem::m_renderMode
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::RenderingMode ritual_get_16QQuickGraphsItem12m_renderMode(
+    QQuickGraphsItem *self) {
+  return self->m_renderMode;
+}
+
+//  writes the data member QtGraphs3D::RenderingMode
+//      QQuickGraphsItem::m_renderMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_renderMode(
+    QQuickGraphsItem *self,
+    QtGraphs3D::RenderingMode value) {
+  self->m_renderMode = value;
+}
+
+//  reads the data member QtGraphs3D::TransparencyTechnique
+//      QQuickGraphsItem::m_transparencyTechnique
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::TransparencyTechnique ritual_get_16QQuickGraphsItem23m_transparencyTechnique(
+    QQuickGraphsItem *self) {
+  return self->m_transparencyTechnique;
+}
+
+//  writes the data member QtGraphs3D::TransparencyTechnique
+//      QQuickGraphsItem::m_transparencyTechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem23m_transparencyTechnique(
+    QQuickGraphsItem *self,
+    QtGraphs3D::TransparencyTechnique value) {
+  self->m_transparencyTechnique = value;
+}
+
+//  reads the data member int QQuickGraphsItem::m_samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsItem9m_samples(QQuickGraphsItem *self) {
+  return self->m_samples;
+}
+
+//  writes the data member int QQuickGraphsItem::m_samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem9m_samples(
+    QQuickGraphsItem *self,
+    int value) {
+  self->m_samples = value;
+}
+
+//  reads the data member int QQuickGraphsItem::m_windowSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsItem15m_windowSamples(QQuickGraphsItem *self) {
+  return self->m_windowSamples;
+}
+
+//  writes the data member int QQuickGraphsItem::m_windowSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_windowSamples(
+    QQuickGraphsItem *self,
+    int value) {
+  self->m_windowSamples = value;
+}
+
+//  reads the data member QSize QQuickGraphsItem::m_initialisedSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QQuickGraphsItem17m_initialisedSize(
+    QQuickGraphsItem *self) {
+  return &self->m_initialisedSize;
+}
+
+//  writes the data member QSize QQuickGraphsItem::m_initialisedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem17m_initialisedSize(
+    QQuickGraphsItem *self,
+    const QSize *value) {
+  self->m_initialisedSize = *value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_runningInDesigner
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem19m_runningInDesigner(
+    QQuickGraphsItem *self) {
+  return self->m_runningInDesigner;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_runningInDesigner
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_runningInDesigner(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_runningInDesigner = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_xFlipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem10m_xFlipped(QQuickGraphsItem *self) {
+  return self->m_xFlipped;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_xFlipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem10m_xFlipped(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_xFlipped = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_yFlipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem10m_yFlipped(QQuickGraphsItem *self) {
+  return self->m_yFlipped;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_yFlipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem10m_yFlipped(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_yFlipped = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_zFlipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem10m_zFlipped(QQuickGraphsItem *self) {
+  return self->m_zFlipped;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_zFlipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem10m_zFlipped(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_zFlipped = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_flipScales
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem12m_flipScales(QQuickGraphsItem *self) {
+  return self->m_flipScales;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_flipScales
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_flipScales(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_flipScales = value;
+}
+
+//  reads the data member int QQuickGraphsItem::m_horizontalFlipFactor
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsItem22m_horizontalFlipFactor(
+    QQuickGraphsItem *self) {
+  return self->m_horizontalFlipFactor;
+}
+
+//  writes the data member int QQuickGraphsItem::m_horizontalFlipFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem22m_horizontalFlipFactor(
+    QQuickGraphsItem *self,
+    int value) {
+  self->m_horizontalFlipFactor = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_isFloorGridInRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem20m_isFloorGridInRange(
+    QQuickGraphsItem *self) {
+  return self->m_isFloorGridInRange;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_isFloorGridInRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem20m_isFloorGridInRange(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_isFloorGridInRange = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_hasVerticalSegmentLine
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem24m_hasVerticalSegmentLine(
+    QQuickGraphsItem *self) {
+  return self->m_hasVerticalSegmentLine;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_hasVerticalSegmentLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem24m_hasVerticalSegmentLine(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_hasVerticalSegmentLine = value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_scaleWithBackground
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem21m_scaleWithBackground(
+    QQuickGraphsItem *self) {
+  return &self->m_scaleWithBackground;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_scaleWithBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem21m_scaleWithBackground(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_scaleWithBackground = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_backgroundScaleMargin
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem23m_backgroundScaleMargin(
+    QQuickGraphsItem *self) {
+  return &self->m_backgroundScaleMargin;
+}
+
+//  writes the data member QVector3D
+//      QQuickGraphsItem::m_backgroundScaleMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem23m_backgroundScaleMargin(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_backgroundScaleMargin = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_rot
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem5m_rot(QQuickGraphsItem *self) {
+  return &self->m_rot;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_rot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem5m_rot(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_rot = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem7m_scale(QQuickGraphsItem *self) {
+  return &self->m_scale;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem7m_scale(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_scale = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_translate
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem11m_translate(
+    QQuickGraphsItem *self) {
+  return &self->m_translate;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_translate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_translate(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_translate = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_labelScale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem12m_labelScale(
+    QQuickGraphsItem *self) {
+  return &self->m_labelScale;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_labelScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_labelScale(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_labelScale = *value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_gridOffset
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem12m_gridOffset(QQuickGraphsItem *self) {
+  return self->m_gridOffset;
+}
+
+//  writes the data member float QQuickGraphsItem::m_gridOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_gridOffset(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_gridOffset = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_lineWidthScaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem22m_lineWidthScaleFactor(
+    QQuickGraphsItem *self) {
+  return self->m_lineWidthScaleFactor;
+}
+
+//  writes the data member float QQuickGraphsItem::m_lineWidthScaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem22m_lineWidthScaleFactor(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_lineWidthScaleFactor = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_lineLengthScaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem23m_lineLengthScaleFactor(
+    QQuickGraphsItem *self) {
+  return self->m_lineLengthScaleFactor;
+}
+
+//  writes the data member float QQuickGraphsItem::m_lineLengthScaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem23m_lineLengthScaleFactor(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_lineLengthScaleFactor = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_labelMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem13m_labelMargin(QQuickGraphsItem *self) {
+  return self->m_labelMargin;
+}
+
+//  writes the data member float QQuickGraphsItem::m_labelMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_labelMargin(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_labelMargin = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_itemSelected
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem14m_itemSelected(QQuickGraphsItem *self) {
+  return self->m_itemSelected;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_itemSelected
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_itemSelected(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_itemSelected = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_sliceEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem14m_sliceEnabled(QQuickGraphsItem *self) {
+  return self->m_sliceEnabled;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_sliceEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_sliceEnabled(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_sliceEnabled = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_sliceActivatedChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem23m_sliceActivatedChanged(
+    QQuickGraphsItem *self) {
+  return self->m_sliceActivatedChanged;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_sliceActivatedChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem23m_sliceActivatedChanged(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_sliceActivatedChanged = value;
+}
+
+//  reads the data member QRect QQuickGraphsItem::m_primarySubView
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QQuickGraphsItem16m_primarySubView(
+    QQuickGraphsItem *self) {
+  return &self->m_primarySubView;
+}
+
+//  writes the data member QRect QQuickGraphsItem::m_primarySubView
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem16m_primarySubView(
+    QQuickGraphsItem *self,
+    const QRect *value) {
+  self->m_primarySubView = *value;
+}
+
+//  reads the data member QRect QQuickGraphsItem::m_secondarySubView
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QQuickGraphsItem18m_secondarySubView(
+    QQuickGraphsItem *self) {
+  return &self->m_secondarySubView;
+}
+
+//  writes the data member QRect QQuickGraphsItem::m_secondarySubView
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_secondarySubView(
+    QQuickGraphsItem *self,
+    const QRect *value) {
+  self->m_secondarySubView = *value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_gridUpdated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem13m_gridUpdated(QQuickGraphsItem *self) {
+  return self->m_gridUpdated;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_gridUpdated
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_gridUpdated(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_gridUpdated = value;
+}
+
+//  reads the data member QtGraphs3D::GridLineType
+//      QQuickGraphsItem::m_gridLineType
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::GridLineType ritual_get_16QQuickGraphsItem14m_gridLineType(
+    QQuickGraphsItem *self) {
+  return self->m_gridLineType;
+}
+
+//  writes the data member QtGraphs3D::GridLineType
+//      QQuickGraphsItem::m_gridLineType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_gridLineType(
+    QQuickGraphsItem *self,
+    QtGraphs3D::GridLineType value) {
+  self->m_gridLineType = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_gridLineTypeDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem19m_gridLineTypeDirty(
+    QQuickGraphsItem *self) {
+  return self->m_gridLineTypeDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_gridLineTypeDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem19m_gridLineTypeDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_gridLineTypeDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_validVolumeSlice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem18m_validVolumeSlice(
+    QQuickGraphsItem *self) {
+  return self->m_validVolumeSlice;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_validVolumeSlice
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_validVolumeSlice(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_validVolumeSlice = value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_labelPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem15m_labelPosition(
+    QQuickGraphsItem *self) {
+  return &self->m_labelPosition;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_labelPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_labelPosition(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_labelPosition = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_fontScaled
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem12m_fontScaled(
+    QQuickGraphsItem *self) {
+  return &self->m_fontScaled;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_fontScaled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_fontScaled(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_fontScaled = *value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_labelsNeedupdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem18m_labelsNeedupdate(
+    QQuickGraphsItem *self) {
+  return self->m_labelsNeedupdate;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_labelsNeedupdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_labelsNeedupdate(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_labelsNeedupdate = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_initialZoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem18m_initialZoomLevel(
+    QQuickGraphsItem *self) {
+  return self->m_initialZoomLevel;
+}
+
+//  writes the data member float QQuickGraphsItem::m_initialZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem18m_initialZoomLevel(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_initialZoomLevel = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_sliceUseOrthoProjection
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem25m_sliceUseOrthoProjection(
+    QQuickGraphsItem *self) {
+  return self->m_sliceUseOrthoProjection;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_sliceUseOrthoProjection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem25m_sliceUseOrthoProjection(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_sliceUseOrthoProjection = value;
+}
+
+//  reads the data member QList<QCustom3DItem *>
+//      QQuickGraphsItem::m_pendingCustomItemList
+extern "C" Q_DECL_EXPORT
+QList<QCustom3DItem *> *ritual_get_16QQuickGraphsItem23m_pendingCustomItemList(
+    QQuickGraphsItem *self) {
+  return &self->m_pendingCustomItemList;
+}
+
+//  writes the data member QList<QCustom3DItem *>
+//      QQuickGraphsItem::m_pendingCustomItemList
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem23m_pendingCustomItemList(
+    QQuickGraphsItem *self,
+    const QList<QCustom3DItem *> *value) {
+  self->m_pendingCustomItemList = *value;
+}
+
+//  reads the data member int QQuickGraphsItem::m_currentFps
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsItem12m_currentFps(QQuickGraphsItem *self) {
+  return self->m_currentFps;
+}
+
+//  writes the data member int QQuickGraphsItem::m_currentFps
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_currentFps(
+    QQuickGraphsItem *self,
+    int value) {
+  self->m_currentFps = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_measureFps
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem12m_measureFps(QQuickGraphsItem *self) {
+  return self->m_measureFps;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_measureFps
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_measureFps(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_measureFps = value;
+}
+
+//  reads the data member QtGraphs3D::CameraPreset
+//      QQuickGraphsItem::m_activePreset
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::CameraPreset ritual_get_16QQuickGraphsItem14m_activePreset(
+    QQuickGraphsItem *self) {
+  return self->m_activePreset;
+}
+
+//  writes the data member QtGraphs3D::CameraPreset
+//      QQuickGraphsItem::m_activePreset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_activePreset(
+    QQuickGraphsItem *self,
+    QtGraphs3D::CameraPreset value) {
+  self->m_activePreset = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_xRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem11m_xRotation(QQuickGraphsItem *self) {
+  return self->m_xRotation;
+}
+
+//  writes the data member float QQuickGraphsItem::m_xRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_xRotation(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_xRotation = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_yRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem11m_yRotation(QQuickGraphsItem *self) {
+  return self->m_yRotation;
+}
+
+//  writes the data member float QQuickGraphsItem::m_yRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_yRotation(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_yRotation = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_minXRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14m_minXRotation(QQuickGraphsItem *self) {
+  return self->m_minXRotation;
+}
+
+//  writes the data member float QQuickGraphsItem::m_minXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_minXRotation(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_minXRotation = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_maxXRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14m_maxXRotation(QQuickGraphsItem *self) {
+  return self->m_maxXRotation;
+}
+
+//  writes the data member float QQuickGraphsItem::m_maxXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_maxXRotation(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_maxXRotation = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_minYRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14m_minYRotation(QQuickGraphsItem *self) {
+  return self->m_minYRotation;
+}
+
+//  writes the data member float QQuickGraphsItem::m_minYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_minYRotation(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_minYRotation = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_maxYRotation
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14m_maxYRotation(QQuickGraphsItem *self) {
+  return self->m_maxYRotation;
+}
+
+//  writes the data member float QQuickGraphsItem::m_maxYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_maxYRotation(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_maxYRotation = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_wrapXRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem15m_wrapXRotation(QQuickGraphsItem *self) {
+  return self->m_wrapXRotation;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_wrapXRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_wrapXRotation(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_wrapXRotation = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_wrapYRotation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem15m_wrapYRotation(QQuickGraphsItem *self) {
+  return self->m_wrapYRotation;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_wrapYRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_wrapYRotation(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_wrapYRotation = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_zoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem11m_zoomLevel(QQuickGraphsItem *self) {
+  return self->m_zoomLevel;
+}
+
+//  writes the data member float QQuickGraphsItem::m_zoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem11m_zoomLevel(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_zoomLevel = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_minZoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14m_minZoomLevel(QQuickGraphsItem *self) {
+  return self->m_minZoomLevel;
+}
+
+//  writes the data member float QQuickGraphsItem::m_minZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_minZoomLevel(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_minZoomLevel = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_maxZoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem14m_maxZoomLevel(QQuickGraphsItem *self) {
+  return self->m_maxZoomLevel;
+}
+
+//  writes the data member float QQuickGraphsItem::m_maxZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_maxZoomLevel(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_maxZoomLevel = value;
+}
+
+//  reads the data member QColor QQuickGraphsItem::m_lightColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QQuickGraphsItem12m_lightColor(QQuickGraphsItem *self) {
+  return &self->m_lightColor;
+}
+
+//  writes the data member QColor QQuickGraphsItem::m_lightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_lightColor(
+    QQuickGraphsItem *self,
+    const QColor *value) {
+  self->m_lightColor = *value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_ambientLightStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem22m_ambientLightStrength(
+    QQuickGraphsItem *self) {
+  return self->m_ambientLightStrength;
+}
+
+//  writes the data member float QQuickGraphsItem::m_ambientLightStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem22m_ambientLightStrength(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_ambientLightStrength = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_lightStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem15m_lightStrength(
+    QQuickGraphsItem *self) {
+  return self->m_lightStrength;
+}
+
+//  writes the data member float QQuickGraphsItem::m_lightStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem15m_lightStrength(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_lightStrength = value;
+}
+
+//  reads the data member float QQuickGraphsItem::m_shadowStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsItem16m_shadowStrength(
+    QQuickGraphsItem *self) {
+  return self->m_shadowStrength;
+}
+
+//  writes the data member float QQuickGraphsItem::m_shadowStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem16m_shadowStrength(
+    QQuickGraphsItem *self,
+    float value) {
+  self->m_shadowStrength = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_lightColorDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem17m_lightColorDirty(
+    QQuickGraphsItem *self) {
+  return self->m_lightColorDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_lightColorDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem17m_lightColorDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_lightColorDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_ambientLightStrengthDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem27m_ambientLightStrengthDirty(
+    QQuickGraphsItem *self) {
+  return self->m_ambientLightStrengthDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_ambientLightStrengthDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem27m_ambientLightStrengthDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_ambientLightStrengthDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_lightStrengthDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem20m_lightStrengthDirty(
+    QQuickGraphsItem *self) {
+  return self->m_lightStrengthDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_lightStrengthDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem20m_lightStrengthDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_lightStrengthDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_shadowStrengthDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem21m_shadowStrengthDirty(
+    QQuickGraphsItem *self) {
+  return self->m_shadowStrengthDirty;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_shadowStrengthDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem21m_shadowStrengthDirty(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_shadowStrengthDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsItem::m_gridUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsItem12m_gridUpdate(QQuickGraphsItem *self) {
+  return self->m_gridUpdate;
+}
+
+//  writes the data member bool QQuickGraphsItem::m_gridUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem12m_gridUpdate(
+    QQuickGraphsItem *self,
+    bool value) {
+  self->m_gridUpdate = value;
+}
+
+//  reads the data member QVector3D QQuickGraphsItem::m_requestedTarget
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsItem17m_requestedTarget(
+    QQuickGraphsItem *self) {
+  return &self->m_requestedTarget;
+}
+
+//  writes the data member QVector3D QQuickGraphsItem::m_requestedTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem17m_requestedTarget(
+    QQuickGraphsItem *self,
+    const QVector3D *value) {
+  self->m_requestedTarget = *value;
+}
+
+//  reads the data member QGraphsInputHandler *
+//      QQuickGraphsItem::m_inputHandler
+extern "C" Q_DECL_EXPORT
+QGraphsInputHandler *ritual_get_16QQuickGraphsItem14m_inputHandler(
+    QQuickGraphsItem *self) {
+  return self->m_inputHandler;
+}
+
+//  writes the data member QGraphsInputHandler *
+//      QQuickGraphsItem::m_inputHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem14m_inputHandler(
+    QQuickGraphsItem *self,
+    QGraphsInputHandler *value) {
+  self->m_inputHandler = value;
+}
+
+//  reads the data member QList<QGraphsTheme *> QQuickGraphsItem::m_themes
+extern "C" Q_DECL_EXPORT
+QList<QGraphsTheme *> *ritual_get_16QQuickGraphsItem8m_themes(
+    QQuickGraphsItem *self) {
+  return &self->m_themes;
+}
+
+//  writes the data member QList<QGraphsTheme *> QQuickGraphsItem::m_themes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem8m_themes(
+    QQuickGraphsItem *self,
+    const QList<QGraphsTheme *> *value) {
+  self->m_themes = *value;
+}
+
+//  reads the data member QGraphsTheme * QQuickGraphsItem::m_activeTheme
+extern "C" Q_DECL_EXPORT
+QGraphsTheme *ritual_get_16QQuickGraphsItem13m_activeTheme(
+    QQuickGraphsItem *self) {
+  return self->m_activeTheme;
+}
+
+//  writes the data member QGraphsTheme * QQuickGraphsItem::m_activeTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsItem13m_activeTheme(
+    QQuickGraphsItem *self,
+    QGraphsTheme *value) {
+  self->m_activeTheme = value;
+}
+
+//  a QQmlListProperty<QCustom3DItem> a ritual of QQuickGraphsItem gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickGraphsItem__QQmlListProperty_QCustom3DItem(
+    QQmlListProperty<QCustom3DItem> *self) {
+  delete self;
+}
+
+//  a QQuickGraphsItem::MultiAxis a ritual of QQuickGraphsItem gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickGraphsItem__QQuickGraphsItem_MultiAxis(
+    QQuickGraphsItem::MultiAxis *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

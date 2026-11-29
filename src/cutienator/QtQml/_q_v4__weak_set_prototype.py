@@ -37,7 +37,8 @@ class WeakSetPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  4 of the 4 functions Qt declares: 4 leans on 'QV4.
+  5 of the 5 functions Qt declares: 4 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -51,8 +52,8 @@ class WeakSetPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::WeakSetPrototype.
   - Each name of Qt's QV4::WeakSetPrototype that has no cute function yet,
-    'init', 'method_add', 'method_delete', 'method_has', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'init', 'method_add', 'method_delete', 'method_has', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,6 +95,19 @@ class WeakSetPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::WeakSetPrototype::WeakSetPrototype()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'QV4::WeakSetPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.WeakSetPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::WeakSetPrototype::WeakSetPrototype()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::WeakSetPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

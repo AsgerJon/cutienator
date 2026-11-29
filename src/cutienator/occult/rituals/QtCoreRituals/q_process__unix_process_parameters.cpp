@@ -18,3 +18,65 @@ void ritual_ZN8QProcess21UnixProcessParametersD1Ev(
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+#if defined(Q_OS_UNIX) || defined(Q_QDOC)
+
+//  QProcess::UnixProcessParameters::UnixProcessParameters()
+extern "C" Q_DECL_EXPORT
+QProcess::UnixProcessParameters *ritual_ZN8QProcess21UnixProcessParametersC1Ev() {
+  return new QProcess::UnixProcessParameters();
+}
+
+//  QProcess::UnixProcessParameters::UnixProcessParameters(const
+//      QProcess::UnixProcessParameters &other)
+extern "C" Q_DECL_EXPORT
+QProcess::UnixProcessParameters *ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_(
+    const QProcess::UnixProcessParameters *other) {
+  return new QProcess::UnixProcessParameters(*other);
+}
+
+//  reads the data member UnixProcessFlags
+//      QProcess::UnixProcessParameters::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QProcess21UnixProcessParameters5flags(
+    QProcess::UnixProcessParameters *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member UnixProcessFlags
+//      QProcess::UnixProcessParameters::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QProcess21UnixProcessParameters5flags(
+    QProcess::UnixProcessParameters *self,
+    int value) {
+  self->flags = QFlags<QProcess::UnixProcessFlag>::fromInt(value);
+}
+
+//  reads the data member int
+//      QProcess::UnixProcessParameters::lowestFileDescriptorToClose
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QProcess21UnixProcessParameters27lowestFileDescriptorToClose(
+    QProcess::UnixProcessParameters *self) {
+  return self->lowestFileDescriptorToClose;
+}
+
+//  writes the data member int
+//      QProcess::UnixProcessParameters::lowestFileDescriptorToClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QProcess21UnixProcessParameters27lowestFileDescriptorToClose(
+    QProcess::UnixProcessParameters *self,
+    int value) {
+  self->lowestFileDescriptorToClose = value;
+}
+
+#endif  // defined(Q_OS_UNIX) || defined(Q_QDOC)
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))

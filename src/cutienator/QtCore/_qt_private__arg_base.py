@@ -9,9 +9,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class ArgBase(CuteMixin, metaclass=MetaCute):
@@ -26,8 +29,8 @@ class ArgBase(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::ArgBase yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QtPrivate::ArgBase yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,9 +106,54 @@ class ArgBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ArgBase:
+    """
+    Gives a new QtPrivate::ArgBase made by Qt's copy constructor: a C++
+    QtPrivate::ArgBase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ArgBase(self)
+
+  def __deepcopy__(self, memo: dict) -> ArgBase:
+    """As '__copy__': C++ copies a QtPrivate::ArgBase whole."""
+    return ArgBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::ArgBase::ArgBase()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-argbase.html#ArgBase
+    """
+    #  QtPrivate::ArgBase::ArgBase()
+    self._noteCreation(ArgBase, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate7ArgBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ArgBase) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::ArgBase::ArgBase(const
+    QtPrivate::ArgBase &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-argbase.html#ArgBase
+
+    Parameters
+    ----------
+
+    other : ArgBase
+      Passed on as a value: Qt reads the C++ QtPrivate::ArgBase, which stays
+      Python's own.
+    """
+    #  QtPrivate::ArgBase::ArgBase(const QtPrivate::ArgBase &other)
+    self._noteCreation(ArgBase, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate7ArgBaseC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

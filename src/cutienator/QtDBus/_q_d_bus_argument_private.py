@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from . import QDBusConnection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -47,13 +50,17 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDBusArgumentPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'checkRead', 'marshaller',
   'demarshaller', 'create', 'd'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QDBusArgumentPrivate that Python can read are attributes, 3 in all:
+  'ref', 'capabilities', 'direction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDBusArgumentPrivate::~QDBusArgumentPrivate()': the destructor:
     Python never removes a C++ QDBusArgumentPrivate.
+  - Qt's 'reads the data member DBusMessage * QDBusArgumentPrivate::message':
+    gives 'DBusMessage', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -196,6 +203,14 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusArgumentPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  capabilities = Field()
+  direction = Field()
 
   #  Virtual Variables
 
@@ -203,9 +218,92 @@ class QDBusArgumentPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QDBusArgumentPrivate::ref' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDBusArgumentPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QDBusArgumentPrivate::ref
+    address = self.uglySide.call('ritual_get_20QDBusArgumentPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @capabilities.GET
+  def _getCapabilities(self) -> QDBusConnection.ConnectionCapabilities:
+    """
+    Reads Qt's data member 'QDBusConnection::ConnectionCapabilities
+    QDBusArgumentPrivate::capabilities'.
+    """
+    #  reads the data member QDBusConnection::ConnectionCapabilities
+    #      QDBusArgumentPrivate::capabilities
+    return QDBusConnection.ConnectionCapabilities(self.uglySide.call(
+        'ritual_get_20QDBusArgumentPrivate12capabilities',
+    ))
+
+  @direction.GET
+  def _getDirection(self) -> Direction:
+    """
+    Reads Qt's data member 'QDBusArgumentPrivate::Direction
+    QDBusArgumentPrivate::direction'.
+    """
+    #  reads the data member Direction QDBusArgumentPrivate::direction
+    return QDBusArgumentPrivate.Direction(self.uglySide.call(
+        'ritual_get_20QDBusArgumentPrivate9direction',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QDBusArgumentPrivate::ref'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QDBusArgumentPrivate::ref
+    self.uglySide.call(
+        'ritual_set_20QDBusArgumentPrivate3ref', self._valueOf(value),
+    )
+
+  @capabilities.SET
+  def _setCapabilities(
+      self,
+      value: QDBusConnection.ConnectionCapabilities,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection::ConnectionCapabilities
+    QDBusArgumentPrivate::capabilities'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusConnection.ConnectionCapabilities):
+      raise TypeException(
+          'capabilities', value, QDBusConnection.ConnectionCapabilities)
+    #  writes the data member QDBusConnection::ConnectionCapabilities
+    #      QDBusArgumentPrivate::capabilities
+    self.uglySide.call(
+        'ritual_set_20QDBusArgumentPrivate12capabilities', value.value,
+    )
+
+  @direction.SET
+  def _setDirection(self, value: Direction) -> None:
+    """
+    Writes Qt's data member 'QDBusArgumentPrivate::Direction
+    QDBusArgumentPrivate::direction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDBusArgumentPrivate.Direction):
+      raise TypeException('direction', value, QDBusArgumentPrivate.Direction)
+    #  writes the data member Direction QDBusArgumentPrivate::direction
+    self.uglySide.call(
+        'ritual_set_20QDBusArgumentPrivate9direction', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

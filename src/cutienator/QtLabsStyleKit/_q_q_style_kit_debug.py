@@ -70,10 +70,12 @@ class QQStyleKitDebug(QObject):
   What has no ritual
   ------------------
 
-  17 of the 25 functions Qt declares: 8 leans on 'QQStyleKitDebug; 3 Qt's
+  18 of the 26 functions Qt declares: 8 leans on 'QQStyleKitDebug; 3 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file; 2 not a gap; 2 leans on 'QString QQStyleKitDebug; 1 a
-  template; 1 leans on 'QQStyleKitControl.
+  template; 1 leans on 'QQStyleKitControl; 1 leans on 'vtable for
+  QQStyleKitDebug', which Qt's source does not mark for use from outside Qt
+  and has no code for that could be taken.
 
   What to expect
   --------------
@@ -90,11 +92,12 @@ class QQStyleKitDebug(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQStyleKitDebug that has no cute function yet,
-    'control', 'controlToString', 'enabled', 'enumToString', 'filter',
-    'insideControl', 'notifyPropertyNotResolved', 'notifyPropertyRead',
-    'notifyPropertyWrite', 'objectPath', 'propertyPath', 'setControl',
-    'setFilter', 'stateToString', 'styleReaderToString', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'control', 'controlToString', 'enabled', 'enumToString',
+    'filter', 'insideControl', 'notifyPropertyNotResolved',
+    'notifyPropertyRead', 'notifyPropertyWrite', 'objectPath',
+    'propertyPath', 'setControl', 'setFilter', 'stateToString',
+    'styleReaderToString', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +228,19 @@ class QQStyleKitDebug(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQStyleKitDebug::QQStyleKitDebug()': leans on 'vtable for
+    QQStyleKitDebug', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQStyleKitDebug.__init__' has no cute function yet. Qt's "
+        "'QQStyleKitDebug::QQStyleKitDebug()': leans on 'vtable for "
+        "QQStyleKitDebug', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

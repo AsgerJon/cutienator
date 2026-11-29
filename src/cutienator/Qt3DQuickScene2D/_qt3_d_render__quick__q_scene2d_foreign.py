@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QScene2dForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QScene2dForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Quick::QScene2dForeign yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's Qt3DRender::Quick::QScene2dForeign yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,7 +52,7 @@ class QScene2dForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -107,9 +110,61 @@ class QScene2dForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScene2dForeign:
+    """
+    Gives a new Qt3DRender::Quick::QScene2dForeign made by Qt's copy
+    constructor: a C++ Qt3DRender::Quick::QScene2dForeign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QScene2dForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QScene2dForeign:
+    """As '__copy__': C++ copies a Qt3DRender::Quick::QScene2dForeign whole."""
+    return QScene2dForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Quick::QScene2dForeign::QScene2dForeign()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-quick-qscene2dforeign.html
+    """
+    #  Qt3DRender::Quick::QScene2dForeign::QScene2dForeign()
+    self._noteCreation(QScene2dForeign, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender5Quick15QScene2dForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScene2dForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Quick::QScene2dForeign::QScene2dForeign(const
+    Qt3DRender::Quick::QScene2dForeign &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-quick-qscene2dforeign.html
+
+    Parameters
+    ----------
+
+    other : QScene2dForeign
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Quick::QScene2dForeign, which stays Python's own.
+    """
+    #  Qt3DRender::Quick::QScene2dForeign::QScene2dForeign(const
+    #      Qt3DRender::Quick::QScene2dForeign &other)
+    self._noteCreation(QScene2dForeign, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender5Quick15QScene2dForeignC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

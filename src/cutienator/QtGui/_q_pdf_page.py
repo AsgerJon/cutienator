@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QPdf
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,8 +42,10 @@ class QPdfPage(QPdf.ByteStream):
   What exists
   -----------
 
-  No function of Qt's QPdfPage yet. It can be made from Python, in 1 way; see
-  '__init__'.
+  No function of Qt's QPdfPage yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QPdfPage that Python can read are
+  attributes, 6 in all: 'images', 'graphicStates', 'patterns', 'fonts',
+  'annotations', 'pageSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +56,7 @@ class QPdfPage(QPdf.ByteStream):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on 'QPdf.
+  1 of the 4 functions Qt declares: 1 leans on 'QPdf.
 
   What to expect
   --------------
@@ -89,6 +95,17 @@ class QPdfPage(QPdf.ByteStream):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdfPage, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  images = Field()
+  graphicStates = Field()
+  patterns = Field()
+  fonts = Field()
+  annotations = Field()
+  pageSize = Field()
 
   #  Virtual Variables
 
@@ -96,9 +113,157 @@ class QPdfPage(QPdf.ByteStream):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @images.GET
+  def _getImages(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint> QPdfPage::images' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPdfPage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<uint> QPdfPage::images
+    address = self.uglySide.call('ritual_get_8QPdfPage6images')
+    return QList['quint32']._cuteInside(address, self)
+
+  @graphicStates.GET
+  def _getGraphicStates(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint> QPdfPage::graphicStates' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPdfPage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<uint> QPdfPage::graphicStates
+    address = self.uglySide.call('ritual_get_8QPdfPage13graphicStates')
+    return QList['quint32']._cuteInside(address, self)
+
+  @patterns.GET
+  def _getPatterns(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint> QPdfPage::patterns' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPdfPage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<uint> QPdfPage::patterns
+    address = self.uglySide.call('ritual_get_8QPdfPage8patterns')
+    return QList['quint32']._cuteInside(address, self)
+
+  @fonts.GET
+  def _getFonts(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint> QPdfPage::fonts' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPdfPage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<uint> QPdfPage::fonts
+    address = self.uglySide.call('ritual_get_8QPdfPage5fonts')
+    return QList['quint32']._cuteInside(address, self)
+
+  @annotations.GET
+  def _getAnnotations(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<uint> QPdfPage::annotations' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPdfPage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<uint> QPdfPage::annotations
+    address = self.uglySide.call('ritual_get_8QPdfPage11annotations')
+    return QList['quint32']._cuteInside(address, self)
+
+  @pageSize.GET
+  def _getPageSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QPdfPage::pageSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPdfPage. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QPdfPage::pageSize
+    address = self.uglySide.call('ritual_get_8QPdfPage8pageSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @images.SET
+  def _setImages(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint> QPdfPage::images'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('images', value, QList['quint32'])
+    #  writes the data member QList<uint> QPdfPage::images
+    self.uglySide.call('ritual_set_8QPdfPage6images', self._valueOf(value))
+
+  @graphicStates.SET
+  def _setGraphicStates(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint> QPdfPage::graphicStates'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('graphicStates', value, QList['quint32'])
+    #  writes the data member QList<uint> QPdfPage::graphicStates
+    self.uglySide.call(
+        'ritual_set_8QPdfPage13graphicStates', self._valueOf(value),
+    )
+
+  @patterns.SET
+  def _setPatterns(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint> QPdfPage::patterns'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('patterns', value, QList['quint32'])
+    #  writes the data member QList<uint> QPdfPage::patterns
+    self.uglySide.call('ritual_set_8QPdfPage8patterns', self._valueOf(value))
+
+  @fonts.SET
+  def _setFonts(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint> QPdfPage::fonts'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('fonts', value, QList['quint32'])
+    #  writes the data member QList<uint> QPdfPage::fonts
+    self.uglySide.call('ritual_set_8QPdfPage5fonts', self._valueOf(value))
+
+  @annotations.SET
+  def _setAnnotations(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<uint> QPdfPage::annotations'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('annotations', value, QList['quint32'])
+    #  writes the data member QList<uint> QPdfPage::annotations
+    self.uglySide.call(
+        'ritual_set_8QPdfPage11annotations', self._valueOf(value),
+    )
+
+  @pageSize.SET
+  def _setPageSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QPdfPage::pageSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pageSize', value, QSize)
+    #  writes the data member QSize QPdfPage::pageSize
+    self.uglySide.call('ritual_set_8QPdfPage8pageSize', self._valueOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +272,17 @@ class QPdfPage(QPdf.ByteStream):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPdfPage:
+    """
+    Gives a new QPdfPage made by Qt's copy constructor: a C++ QPdfPage of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPdfPage(self)
+
+  def __deepcopy__(self, memo: dict) -> QPdfPage:
+    """As '__copy__': C++ copies a QPdfPage whole."""
+    return QPdfPage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +299,26 @@ class QPdfPage(QPdf.ByteStream):
     #  QPdfPage::QPdfPage()
     self._noteCreation(QPdfPage, lambda: Rituals.call(
         'ritual_ZN8QPdfPageC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPdfPage) -> None:
+    """
+    Notes what was given, for Qt's 'QPdfPage::QPdfPage(const QPdfPage
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdfpage.html#QPdfPage
+
+    Parameters
+    ----------
+
+    other : QPdfPage
+      Passed on as a value: Qt reads the C++ QPdfPage, which stays Python's
+      own.
+    """
+    #  QPdfPage::QPdfPage(const QPdfPage &other)
+    self._noteCreation(QPdfPage, lambda: Rituals.call(
+        'ritual_ZN8QPdfPageC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -114,3 +114,62 @@ void ritual_ZN24QQmlListReferencePrivateD1Ev(
     QQmlListReferencePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlListReferencePrivate::QQmlListReferencePrivate(const
+//      QQmlListReferencePrivate &other)
+extern "C" Q_DECL_EXPORT
+QQmlListReferencePrivate *ritual_ZN24QQmlListReferencePrivateC1ERKS_(
+    const QQmlListReferencePrivate *other) {
+  return new QQmlListReferencePrivate(*other);
+}
+
+//  reads the data member QMetaType QQmlListReferencePrivate::propertyType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_24QQmlListReferencePrivate12propertyType(
+    QQmlListReferencePrivate *self) {
+  return &self->propertyType;
+}
+
+//  writes the data member QMetaType QQmlListReferencePrivate::propertyType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListReferencePrivate12propertyType(
+    QQmlListReferencePrivate *self,
+    const QMetaType *value) {
+  self->propertyType = *value;
+}
+
+//  reads the data member int QQmlListReferencePrivate::refCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQmlListReferencePrivate8refCount(
+    QQmlListReferencePrivate *self) {
+  return self->refCount;
+}
+
+//  writes the data member int QQmlListReferencePrivate::refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListReferencePrivate8refCount(
+    QQmlListReferencePrivate *self,
+    int value) {
+  self->refCount = value;
+}
+
+//  reads the data member const QMetaObject *
+//      QQmlListReferencePrivate::m_elementType
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_24QQmlListReferencePrivate13m_elementType(
+    QQmlListReferencePrivate *self) {
+  return self->m_elementType;
+}
+
+//  writes the data member const QMetaObject *
+//      QQmlListReferencePrivate::m_elementType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListReferencePrivate13m_elementType(
+    QQmlListReferencePrivate *self,
+    const QMetaObject *value) {
+  self->m_elementType = value;
+}

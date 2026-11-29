@@ -107,3 +107,107 @@ QString *ritual_own_ZNK22QtGraphicsAnchorLayout16AnchorVertexPair8toStringEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qlist.h>
+
+//  QtGraphicsAnchorLayout::AnchorVertexPair::AnchorVertexPair(const
+//      QtGraphicsAnchorLayout::AnchorVertexPair &other)
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertexPair *ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1ERKS0_(
+    const QtGraphicsAnchorLayout::AnchorVertexPair *other) {
+  return new CuteQtGraphicsAnchorLayout_AnchorVertexPair(*other);
+}
+
+//  reads the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_first
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertex *ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair7m_first(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self) {
+  return self->m_first;
+}
+
+//  writes the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair7m_first(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self,
+    QtGraphicsAnchorLayout::AnchorVertex *value) {
+  self->m_first = value;
+}
+
+//  reads the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_second
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertex *ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair8m_second(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self) {
+  return self->m_second;
+}
+
+//  writes the data member AnchorVertex *
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_second
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair8m_second(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self,
+    QtGraphicsAnchorLayout::AnchorVertex *value) {
+  self->m_second = value;
+}
+
+//  reads the data member AnchorData *
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_removedAnchor
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorData *ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair15m_removedAnchor(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self) {
+  return self->m_removedAnchor;
+}
+
+//  writes the data member AnchorData *
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_removedAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair15m_removedAnchor(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self,
+    QtGraphicsAnchorLayout::AnchorData *value) {
+  self->m_removedAnchor = value;
+}
+
+//  reads the data member QList<AnchorData *>
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_firstAnchors
+extern "C" Q_DECL_EXPORT
+QList<QtGraphicsAnchorLayout::AnchorData *> *ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair14m_firstAnchors(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self) {
+  return &self->m_firstAnchors;
+}
+
+//  writes the data member QList<AnchorData *>
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_firstAnchors
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair14m_firstAnchors(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self,
+    const QList<QtGraphicsAnchorLayout::AnchorData *> *value) {
+  self->m_firstAnchors = *value;
+}
+
+//  reads the data member QList<AnchorData *>
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_secondAnchors
+extern "C" Q_DECL_EXPORT
+QList<QtGraphicsAnchorLayout::AnchorData *> *ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair15m_secondAnchors(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self) {
+  return &self->m_secondAnchors;
+}
+
+//  writes the data member QList<AnchorData *>
+//      QtGraphicsAnchorLayout::AnchorVertexPair::m_secondAnchors
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair15m_secondAnchors(
+    QtGraphicsAnchorLayout::AnchorVertexPair *self,
+    const QList<QtGraphicsAnchorLayout::AnchorData *> *value) {
+  self->m_secondAnchors = *value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

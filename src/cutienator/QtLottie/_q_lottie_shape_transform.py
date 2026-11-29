@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QLottieShapeTransform(QLottieBasicTransform):
   Every function of Qt's QLottieShapeTransform that has a ritual and that
   Python can call so far, 9 names in all: 'clone', 'parse',
   'updateProperties', 'render', 'skew', 'skewAxis', 'shearX', 'shearY',
-  'shearAngle'. It can be made from Python, in 2 ways; see '__init__'.
+  'shearAngle'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QLottieShapeTransform that Python can read are
+  attributes, 3 in all: 'm_shearX', 'm_shearY', 'm_shearAngle'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,12 +125,46 @@ class QLottieShapeTransform(QLottieBasicTransform):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieShapeTransform, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_shearX = Field()
+  m_shearY = Field()
+  m_shearAngle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shearX.GET
+  def _getM_shearX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieShapeTransform::m_shearX'.
+    """
+    #  reads the data member qreal QLottieShapeTransform::m_shearX
+    return self.uglySide.call('ritual_get_21QLottieShapeTransform8m_shearX')
+
+  @m_shearY.GET
+  def _getM_shearY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieShapeTransform::m_shearY'.
+    """
+    #  reads the data member qreal QLottieShapeTransform::m_shearY
+    return self.uglySide.call('ritual_get_21QLottieShapeTransform8m_shearY')
+
+  @m_shearAngle.GET
+  def _getM_shearAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieShapeTransform::m_shearAngle'.
+    """
+    #  reads the data member qreal QLottieShapeTransform::m_shearAngle
+    return self.uglySide.call(
+        'ritual_get_21QLottieShapeTransform12m_shearAngle',
+    )
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -200,6 +239,41 @@ class QLottieShapeTransform(QLottieBasicTransform):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_shearX.SET
+  def _setM_shearX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieShapeTransform::m_shearX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shearX', value, int, float)
+    #  writes the data member qreal QLottieShapeTransform::m_shearX
+    self.uglySide.call('ritual_set_21QLottieShapeTransform8m_shearX', value)
+
+  @m_shearY.SET
+  def _setM_shearY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieShapeTransform::m_shearY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shearY', value, int, float)
+    #  writes the data member qreal QLottieShapeTransform::m_shearY
+    self.uglySide.call('ritual_set_21QLottieShapeTransform8m_shearY', value)
+
+  @m_shearAngle.SET
+  def _setM_shearAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieShapeTransform::m_shearAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_shearAngle', value, int, float)
+    #  writes the data member qreal QLottieShapeTransform::m_shearAngle
+    self.uglySide.call(
+        'ritual_set_21QLottieShapeTransform12m_shearAngle', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +281,18 @@ class QLottieShapeTransform(QLottieBasicTransform):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieShapeTransform:
+    """
+    Gives a new QLottieShapeTransform made by Qt's copy constructor: a C++
+    QLottieShapeTransform of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLottieShapeTransform(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieShapeTransform:
+    """As '__copy__': C++ copies a QLottieShapeTransform whole."""
+    return QLottieShapeTransform(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

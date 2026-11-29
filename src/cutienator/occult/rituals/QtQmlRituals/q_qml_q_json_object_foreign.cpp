@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QQmlQJsonObjectForeignD1Ev(QQmlQJsonObjectForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlQJsonObjectForeign::QQmlQJsonObjectForeign()
+extern "C" Q_DECL_EXPORT
+QQmlQJsonObjectForeign *ritual_ZN22QQmlQJsonObjectForeignC1Ev() {
+  return new QQmlQJsonObjectForeign();
+}
+
+//  QQmlQJsonObjectForeign::QQmlQJsonObjectForeign(const
+//      QQmlQJsonObjectForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlQJsonObjectForeign *ritual_ZN22QQmlQJsonObjectForeignC1ERKS_(
+    const QQmlQJsonObjectForeign *other) {
+  return new QQmlQJsonObjectForeign(*other);
+}

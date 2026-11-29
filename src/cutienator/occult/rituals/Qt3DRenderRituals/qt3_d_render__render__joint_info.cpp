@@ -28,3 +28,66 @@ void ritual_ZN10Qt3DRender6Render9JointInfoD1Ev(
     Qt3DRender::Render::JointInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  Qt3DRender::Render::JointInfo::JointInfo(const
+//      Qt3DRender::Render::JointInfo &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::JointInfo *ritual_ZN10Qt3DRender6Render9JointInfoC1ERKS1_(
+    const Qt3DRender::Render::JointInfo *other) {
+  return new Qt3DRender::Render::JointInfo(*other);
+}
+
+//  reads the data member QMatrix4x4
+//      Qt3DRender::Render::JointInfo::inverseBindPose
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render9JointInfo15inverseBindPose(
+    Qt3DRender::Render::JointInfo *self) {
+  return &self->inverseBindPose;
+}
+
+//  writes the data member QMatrix4x4
+//      Qt3DRender::Render::JointInfo::inverseBindPose
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9JointInfo15inverseBindPose(
+    Qt3DRender::Render::JointInfo *self,
+    const QMatrix4x4 *value) {
+  self->inverseBindPose = *value;
+}
+
+//  reads the data member QMatrix4x4
+//      Qt3DRender::Render::JointInfo::globalPose
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render9JointInfo10globalPose(
+    Qt3DRender::Render::JointInfo *self) {
+  return &self->globalPose;
+}
+
+//  writes the data member QMatrix4x4
+//      Qt3DRender::Render::JointInfo::globalPose
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9JointInfo10globalPose(
+    Qt3DRender::Render::JointInfo *self,
+    const QMatrix4x4 *value) {
+  self->globalPose = *value;
+}
+
+//  reads the data member int Qt3DRender::Render::JointInfo::parentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render9JointInfo11parentIndex(
+    Qt3DRender::Render::JointInfo *self) {
+  return self->parentIndex;
+}
+
+//  writes the data member int Qt3DRender::Render::JointInfo::parentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9JointInfo11parentIndex(
+    Qt3DRender::Render::JointInfo *self,
+    int value) {
+  self->parentIndex = value;
+}

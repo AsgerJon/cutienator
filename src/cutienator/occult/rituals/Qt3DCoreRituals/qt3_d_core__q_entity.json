@@ -45,6 +45,15 @@
     ],
     "ritual_ZNK8Qt3DCore7QEntity16componentsOfTypeINS_10QTransformEEE5QListIPT_Ev": [
       "address", "address"
-    ]
+    ],
+    "ritual_list_make_Qt3DCore__QEntity_ptr": ["address"],
+    "ritual_list_add_Qt3DCore__QEntity_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DCore__QEntity_ptr": ["long long", "address"],
+    "ritual_list_at_Qt3DCore__QEntity_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DCore__QEntity_ptr": ["nothing", "address"]
   }
 }

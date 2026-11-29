@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QList, QStringList
 from . import QCss, QTextFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,6 +35,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QChar = WAIT['QChar']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
@@ -47,15 +54,18 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTextHtmlParser that has a ritual and that Python
-  can call so far, 31 names in all: 'at', '__getitem__', 'count', 'last',
+  can call so far, 32 names in all: 'at', '__getitem__', 'count', 'last',
   'depth', 'topMargin', 'bottomMargin', 'leftMargin', 'rightMargin',
   'topPadding', 'bottomPadding', 'leftPadding', 'rightPadding',
   'tableCellBorder', 'tableCellBorderStyle', 'tableCellBorderBrush',
   'dumpHtml', 'lookupElement', 'parseEntity', 'newNode', 'parseCloseTag',
   'parseExclamationTag', 'parseWord', 'resolveParent', 'resolveNode',
   'parseAttributes', 'eatSpace', 'hasPrefix', 'margin',
-  'resolveStyleSheetImports', 'importStyleSheet'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'declarationsForNode', 'resolveStyleSheetImports', 'importStyleSheet'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QTextHtmlParser that Python can read are attributes, 7 in all:
+  'nodes', 'txt', 'pos', 'len', 'textEditMode', 'inlineStyleSheets',
+  'resourceProvider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,13 +75,11 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool QTextHtmlParser::nodeIsChildOf(int i, QTextHTMLElements id)
     const': names the enum 'QTextHTMLElements', whose class cannot be named
     here.
-  - Qt's 'QList<QCss::Declaration> QTextHtmlParser::declarationsForNode(int
-    node) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  4 of the 39 functions Qt declares: 2 Qt's library has no name for it, and
+  4 of the 41 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 leans on
   'QTextHtmlParser.
 
@@ -88,9 +96,8 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   - A function giving a QTextHtmlParser back gives a copy the ritual made for
     Python, in a new cute QTextHtmlParser.
   - Each name of Qt's QTextHtmlParser that has no cute function yet,
-    'applyAttributes', 'declarationsForNode', 'nodeIsChildOf', 'parse',
-    'parseTag', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'applyAttributes', 'nodeIsChildOf', 'parse', 'parseTag', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTextHtmlParser, each a class in here as in
@@ -190,12 +197,99 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextHtmlParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nodes = Field()
+  txt = Field()
+  pos = Field()
+  len = Field()
+  textEditMode = Field()
+  inlineStyleSheets = Field()
+  resourceProvider = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nodes.GET
+  def _getNodes(self) -> QList[QTextHtmlParserNode]:
+    """
+    Reads Qt's data member 'QList<QTextHtmlParserNode *>
+    QTextHtmlParser::nodes' in place: what it gives stands for the member
+    itself, and a change made through it changes this QTextHtmlParser. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTextHtmlParserNode *>
+    #      QTextHtmlParser::nodes
+    address = self.uglySide.call('ritual_get_15QTextHtmlParser5nodes')
+    from . import QTextHtmlParserNode
+    return QList[QTextHtmlParserNode]._cuteInside(address, self)
+
+  @txt.GET
+  def _getTxt(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextHtmlParser::txt'.
+    """
+    #  reads the data member QString QTextHtmlParser::txt
+    return self.uglySide.call('ritual_get_15QTextHtmlParser3txt')
+
+  @pos.GET
+  def _getPos(self) -> int:
+    """
+    Reads Qt's data member 'int QTextHtmlParser::pos'.
+    """
+    #  reads the data member int QTextHtmlParser::pos
+    return self.uglySide.call('ritual_get_15QTextHtmlParser3pos')
+
+  @len.GET
+  def _getLen(self) -> int:
+    """
+    Reads Qt's data member 'int QTextHtmlParser::len'.
+    """
+    #  reads the data member int QTextHtmlParser::len
+    return self.uglySide.call('ritual_get_15QTextHtmlParser3len')
+
+  @textEditMode.GET
+  def _getTextEditMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextHtmlParser::textEditMode'.
+    """
+    #  reads the data member bool QTextHtmlParser::textEditMode
+    return self.uglySide.call('ritual_get_15QTextHtmlParser12textEditMode')
+
+  @inlineStyleSheets.GET
+  def _getInlineStyleSheets(self) -> QList[QCss.StyleSheet]:
+    """
+    Reads Qt's data member 'QList<QCss::StyleSheet>
+    QTextHtmlParser::inlineStyleSheets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextHtmlParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCss::StyleSheet>
+    #      QTextHtmlParser::inlineStyleSheets
+    address = self.uglySide.call(
+        'ritual_get_15QTextHtmlParser17inlineStyleSheets',
+    )
+    return QList[QCss.StyleSheet]._cuteInside(address, self)
+
+  @resourceProvider.GET
+  def _getResourceProvider(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'const QTextDocument *
+    QTextHtmlParser::resourceProvider'.
+    """
+    #  reads the data member const QTextDocument *
+    #      QTextHtmlParser::resourceProvider
+    address = self.uglySide.call(
+        'ritual_get_15QTextHtmlParser16resourceProvider',
+    )
+    from . import QTextDocument
+    return QTextDocument._cuteAt(address)
 
   @overload(int)
   def at(self, i: int) -> QTextHtmlParserNode:
@@ -529,9 +623,134 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK15QTextHtmlParser6marginEii', i, mar,
     )
 
+  @overload(int)
+  def declarationsForNode(self, node: int) -> QList[QCss.Declaration]:
+    """
+    Calls Qt's 'QList<QCss::Declaration>
+    QTextHtmlParser::declarationsForNode(int node) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlparser.html#declarationsForNode
+
+    Parameters
+    ----------
+
+    node : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    QList[QCss.Declaration]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QCss::Declaration> QTextHtmlParser::declarationsForNode(int
+    #      node) const
+    address = self.uglySide.call(
+        'ritual_ZNK15QTextHtmlParser19declarationsForNodeEi', node,
+    )
+    return QList[QCss.Declaration]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nodes.SET
+  def _setNodes(self, value: QList[QTextHtmlParserNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QTextHtmlParserNode *>
+    QTextHtmlParser::nodes'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QTextHtmlParserNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextHtmlParserNode](value)
+    if not isinstance(value, QList[QTextHtmlParserNode]):
+      raise TypeException('nodes', value, QList[QTextHtmlParserNode])
+    #  writes the data member QList<QTextHtmlParserNode *>
+    #      QTextHtmlParser::nodes
+    self.uglySide.call(
+        'ritual_set_15QTextHtmlParser5nodes', self._valueOf(value),
+    )
+
+  @txt.SET
+  def _setTxt(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextHtmlParser::txt'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('txt', value, str)
+    #  writes the data member QString QTextHtmlParser::txt
+    self.uglySide.call('ritual_set_15QTextHtmlParser3txt', value)
+
+  @pos.SET
+  def _setPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextHtmlParser::pos'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pos', value, int)
+    #  writes the data member int QTextHtmlParser::pos
+    self.uglySide.call('ritual_set_15QTextHtmlParser3pos', value)
+
+  @len.SET
+  def _setLen(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextHtmlParser::len'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('len', value, int)
+    #  writes the data member int QTextHtmlParser::len
+    self.uglySide.call('ritual_set_15QTextHtmlParser3len', value)
+
+  @textEditMode.SET
+  def _setTextEditMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextHtmlParser::textEditMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('textEditMode', value, bool)
+    #  writes the data member bool QTextHtmlParser::textEditMode
+    self.uglySide.call('ritual_set_15QTextHtmlParser12textEditMode', value)
+
+  @inlineStyleSheets.SET
+  def _setInlineStyleSheets(self, value: QList[QCss.StyleSheet]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::StyleSheet>
+    QTextHtmlParser::inlineStyleSheets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.StyleSheet](value)
+    if not isinstance(value, QList[QCss.StyleSheet]):
+      raise TypeException('inlineStyleSheets', value, QList[QCss.StyleSheet])
+    #  writes the data member QList<QCss::StyleSheet>
+    #      QTextHtmlParser::inlineStyleSheets
+    self.uglySide.call(
+        'ritual_set_15QTextHtmlParser17inlineStyleSheets',
+        self._valueOf(value),
+    )
+
+  @resourceProvider.SET
+  def _setResourceProvider(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'const QTextDocument *
+    QTextHtmlParser::resourceProvider'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('resourceProvider', value, QTextDocument, NoneType)
+    #  writes the data member const QTextDocument *
+    #      QTextHtmlParser::resourceProvider
+    self.uglySide.call(
+        'ritual_set_15QTextHtmlParser16resourceProvider',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -540,6 +759,18 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextHtmlParser:
+    """
+    Gives a new QTextHtmlParser made by Qt's copy constructor: a C++
+    QTextHtmlParser of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextHtmlParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextHtmlParser:
+    """As '__copy__': C++ copies a QTextHtmlParser whole."""
+    return QTextHtmlParser(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> Optional[QTextHtmlParserNode]:
@@ -569,6 +800,41 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QTextHtmlParser::QTextHtmlParser()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlparser.html#QTextHtmlParser
+    """
+    #  QTextHtmlParser::QTextHtmlParser()
+    self._noteCreation(QTextHtmlParser, lambda: Rituals.call(
+        'ritual_ZN15QTextHtmlParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextHtmlParser) -> None:
+    """
+    Notes what was given, for Qt's 'QTextHtmlParser::QTextHtmlParser(const
+    QTextHtmlParser &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlparser.html#QTextHtmlParser
+
+    Parameters
+    ----------
+
+    other : QTextHtmlParser
+      Passed on as a value: Qt reads the C++ QTextHtmlParser, which stays
+      Python's own.
+    """
+    #  QTextHtmlParser::QTextHtmlParser(const QTextHtmlParser &other)
+    self._noteCreation(QTextHtmlParser, lambda: Rituals.call(
+        'ritual_ZN15QTextHtmlParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -774,18 +1040,6 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
         "&attributes)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: use of "
         "undeclared identifier 'setFloatAttribute'.")
-
-  @staticmethod
-  def declarationsForNode(*__, **_) -> Never:
-    """
-    Qt's 'QList<QCss::Declaration> QTextHtmlParser::declarationsForNode(int
-    node) const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextHtmlParser.declarationsForNode' has no cute function yet. "
-        "Qt's 'QList<QCss::Declaration> "
-        "QTextHtmlParser::declarationsForNode(int node) const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def nodeIsChildOf(*__, **_) -> Never:

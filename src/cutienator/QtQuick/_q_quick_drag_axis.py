@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QQuickDragAxis(QObject):
   'maximum', 'setMaximum', 'enabled', 'setEnabled', 'activeValue',
   'persistentValue', 'onActiveChanged', 'updateValue', 'minimumChanged',
   'maximumChanged', 'enabledChanged', 'activeValueChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickDragAxis that Python can read are attributes, 7 in all: 'm_minimum',
+  'm_maximum', 'm_startValue', 'm_activeValue', 'm_accumulatedValue',
+  'm_propertyName', 'm_enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,12 +154,82 @@ class QQuickDragAxis(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDragAxis, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_minimum = Field()
+  m_maximum = Field()
+  m_startValue = Field()
+  m_activeValue = Field()
+  m_accumulatedValue = Field()
+  m_propertyName = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minimum.GET
+  def _getM_minimum(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDragAxis::m_minimum'.
+    """
+    #  reads the data member qreal QQuickDragAxis::m_minimum
+    return self.uglySide.call('ritual_get_14QQuickDragAxis9m_minimum')
+
+  @m_maximum.GET
+  def _getM_maximum(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDragAxis::m_maximum'.
+    """
+    #  reads the data member qreal QQuickDragAxis::m_maximum
+    return self.uglySide.call('ritual_get_14QQuickDragAxis9m_maximum')
+
+  @m_startValue.GET
+  def _getM_startValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDragAxis::m_startValue'.
+    """
+    #  reads the data member qreal QQuickDragAxis::m_startValue
+    return self.uglySide.call('ritual_get_14QQuickDragAxis12m_startValue')
+
+  @m_activeValue.GET
+  def _getM_activeValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDragAxis::m_activeValue'.
+    """
+    #  reads the data member qreal QQuickDragAxis::m_activeValue
+    return self.uglySide.call('ritual_get_14QQuickDragAxis13m_activeValue')
+
+  @m_accumulatedValue.GET
+  def _getM_accumulatedValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickDragAxis::m_accumulatedValue'.
+    """
+    #  reads the data member qreal QQuickDragAxis::m_accumulatedValue
+    return self.uglySide.call(
+        'ritual_get_14QQuickDragAxis18m_accumulatedValue',
+    )
+
+  @m_propertyName.GET
+  def _getM_propertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickDragAxis::m_propertyName'.
+    """
+    #  reads the data member QString QQuickDragAxis::m_propertyName
+    return self.uglySide.call('ritual_get_14QQuickDragAxis14m_propertyName')
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickDragAxis::m_enabled'.
+    """
+    #  reads the data member bool QQuickDragAxis::m_enabled
+    return self.uglySide.call('ritual_get_14QQuickDragAxis9m_enabled')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -225,6 +300,85 @@ class QQuickDragAxis(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_minimum.SET
+  def _setM_minimum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDragAxis::m_minimum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimum', value, int, float)
+    #  writes the data member qreal QQuickDragAxis::m_minimum
+    self.uglySide.call('ritual_set_14QQuickDragAxis9m_minimum', value)
+
+  @m_maximum.SET
+  def _setM_maximum(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDragAxis::m_maximum'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximum', value, int, float)
+    #  writes the data member qreal QQuickDragAxis::m_maximum
+    self.uglySide.call('ritual_set_14QQuickDragAxis9m_maximum', value)
+
+  @m_startValue.SET
+  def _setM_startValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDragAxis::m_startValue'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_startValue', value, int, float)
+    #  writes the data member qreal QQuickDragAxis::m_startValue
+    self.uglySide.call('ritual_set_14QQuickDragAxis12m_startValue', value)
+
+  @m_activeValue.SET
+  def _setM_activeValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDragAxis::m_activeValue'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_activeValue', value, int, float)
+    #  writes the data member qreal QQuickDragAxis::m_activeValue
+    self.uglySide.call('ritual_set_14QQuickDragAxis13m_activeValue', value)
+
+  @m_accumulatedValue.SET
+  def _setM_accumulatedValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickDragAxis::m_accumulatedValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_accumulatedValue', value, int, float)
+    #  writes the data member qreal QQuickDragAxis::m_accumulatedValue
+    self.uglySide.call(
+        'ritual_set_14QQuickDragAxis18m_accumulatedValue', value,
+    )
+
+  @m_propertyName.SET
+  def _setM_propertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickDragAxis::m_propertyName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_propertyName', value, str)
+    #  writes the data member QString QQuickDragAxis::m_propertyName
+    self.uglySide.call('ritual_set_14QQuickDragAxis14m_propertyName', value)
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickDragAxis::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickDragAxis::m_enabled
+    self.uglySide.call('ritual_set_14QQuickDragAxis9m_enabled', value)
 
   @overload(float)
   def setMinimum(self, minimum: float) -> None:

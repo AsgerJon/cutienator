@@ -21,3 +21,22 @@ void ritual_ZN14QQuickIOSTheme10initializeEP11QQuickTheme(
 }
 
 #endif  // QT_CONFIG(quickcontrols2_ios)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickControls2IOS/QtQuickControls2IOS>
+
+//  QQuickIOSTheme::QQuickIOSTheme()
+extern "C" Q_DECL_EXPORT
+QQuickIOSTheme *ritual_ZN14QQuickIOSThemeC1Ev() {
+  return new QQuickIOSTheme();
+}
+
+//  QQuickIOSTheme::QQuickIOSTheme(const QQuickIOSTheme &other)
+extern "C" Q_DECL_EXPORT
+QQuickIOSTheme *ritual_ZN14QQuickIOSThemeC1ERKS_(
+    const QQuickIOSTheme *other) {
+  return new QQuickIOSTheme(*other);
+}

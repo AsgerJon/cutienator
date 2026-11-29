@@ -15,6 +15,20 @@
       "nothing", "address", "text", "address", "address"
     ],
     "ritual_ZN20QMimeAllGlobPatterns5clearEv": ["nothing", "address"],
-    "ritual_ZN20QMimeAllGlobPatternsD1Ev": ["nothing", "address"]
+    "ritual_ZN20QMimeAllGlobPatternsD1Ev": ["nothing", "address"],
+    "ritual_ZN20QMimeAllGlobPatternsC1Ev": ["address"],
+    "ritual_ZN20QMimeAllGlobPatternsC1ERKS_": ["address", "address"],
+    "ritual_get_20QMimeAllGlobPatterns17m_highWeightGlobs": [
+      "address", "address"
+    ],
+    "ritual_set_20QMimeAllGlobPatterns17m_highWeightGlobs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QMimeAllGlobPatterns16m_lowWeightGlobs": [
+      "address", "address"
+    ],
+    "ritual_set_20QMimeAllGlobPatterns16m_lowWeightGlobs": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -32,3 +32,75 @@ void ritual_ZN13QSSGSceneDesc11TextureDataD1Ev(
     QSSGSceneDesc::TextureData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGSceneDesc::TextureData::TextureData(const QSSGSceneDesc::TextureData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::TextureData *ritual_ZN13QSSGSceneDesc11TextureDataC1ERKS0_(
+    const QSSGSceneDesc::TextureData *other) {
+  return new QSSGSceneDesc::TextureData(*other);
+}
+
+//  reads the data member QByteArray QSSGSceneDesc::TextureData::data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13QSSGSceneDesc11TextureData4data(
+    QSSGSceneDesc::TextureData *self) {
+  return &self->data;
+}
+
+//  writes the data member QByteArray QSSGSceneDesc::TextureData::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc11TextureData4data(
+    QSSGSceneDesc::TextureData *self,
+    const QByteArray *value) {
+  self->data = *value;
+}
+
+//  reads the data member QSize QSSGSceneDesc::TextureData::sz
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_13QSSGSceneDesc11TextureData2sz(
+    QSSGSceneDesc::TextureData *self) {
+  return &self->sz;
+}
+
+//  writes the data member QSize QSSGSceneDesc::TextureData::sz
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc11TextureData2sz(
+    QSSGSceneDesc::TextureData *self,
+    const QSize *value) {
+  self->sz = *value;
+}
+
+//  reads the data member QByteArray QSSGSceneDesc::TextureData::fmt
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13QSSGSceneDesc11TextureData3fmt(
+    QSSGSceneDesc::TextureData *self) {
+  return &self->fmt;
+}
+
+//  writes the data member QByteArray QSSGSceneDesc::TextureData::fmt
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc11TextureData3fmt(
+    QSSGSceneDesc::TextureData *self,
+    const QByteArray *value) {
+  self->fmt = *value;
+}
+
+//  reads the data member quint8 QSSGSceneDesc::TextureData::flgs
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_13QSSGSceneDesc11TextureData4flgs(
+    QSSGSceneDesc::TextureData *self) {
+  return self->flgs;
+}
+
+//  writes the data member quint8 QSSGSceneDesc::TextureData::flgs
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc11TextureData4flgs(
+    QSSGSceneDesc::TextureData *self,
+    quint8 value) {
+  self->flgs = value;
+}

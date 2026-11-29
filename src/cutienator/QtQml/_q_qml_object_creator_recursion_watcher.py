@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -50,7 +51,7 @@ class QQmlObjectCreatorRecursionWatcher(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlObjectCreatorRecursionWatcher that has a ritual
   and that Python can call so far, 1 name in all: 'hasRecursed'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,6 +136,18 @@ class QQmlObjectCreatorRecursionWatcher(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlObjectCreatorRecursionWatcher:
+    """
+    Gives a new QQmlObjectCreatorRecursionWatcher made by Qt's copy
+    constructor: a C++ QQmlObjectCreatorRecursionWatcher of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlObjectCreatorRecursionWatcher(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlObjectCreatorRecursionWatcher:
+    """As '__copy__': C++ copies a QQmlObjectCreatorRecursionWatcher whole."""
+    return QQmlObjectCreatorRecursionWatcher(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +177,33 @@ class QQmlObjectCreatorRecursionWatcher(CuteMixin, metaclass=MetaCute):
             'ritual_ZN33QQmlObjectCreatorRecursionWatcherC1EP17QQmlObjectCr'
             'eator',
             self._addressOf(creator),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlObjectCreatorRecursionWatcher) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlObjectCreatorRecursionWatcher::QQmlObjectCreatorRecursionWatcher(
+    const QQmlObjectCreatorRecursionWatcher &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlobjectcreatorrecursionwatcher.html
+
+    Parameters
+    ----------
+
+    other : QQmlObjectCreatorRecursionWatcher
+      Passed on as a value: Qt reads the C++
+      QQmlObjectCreatorRecursionWatcher, which stays Python's own.
+    """
+    #  QQmlObjectCreatorRecursionWatcher::
+    #      QQmlObjectCreatorRecursionWatcher(const
+    #      QQmlObjectCreatorRecursionWatcher &other)
+    self._noteCreation(
+        QQmlObjectCreatorRecursionWatcher, lambda: Rituals.call(
+            'ritual_ZN33QQmlObjectCreatorRecursionWatcherC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

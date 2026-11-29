@@ -98,6 +98,68 @@
     ],
     "ritual_own_ZN16ScatterChartItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16ScatterChartItem8m_series": ["address", "address"],
+    "ritual_set_16ScatterChartItem8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16ScatterChartItem9m_visible": ["bool", "address"],
+    "ritual_set_16ScatterChartItem9m_visible": ["nothing", "address", "bool"],
+    "ritual_get_16ScatterChartItem13m_markerShape": ["int", "address"],
+    "ritual_set_16ScatterChartItem13m_markerShape": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16ScatterChartItem6m_rect": ["address", "address"],
+    "ritual_set_16ScatterChartItem6m_rect": ["nothing", "address", "address"],
+    "ritual_get_16ScatterChartItem15m_pointsVisible": ["bool", "address"],
+    "ritual_set_16ScatterChartItem15m_pointsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16ScatterChartItem20m_pointLabelsVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_16ScatterChartItem20m_pointLabelsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16ScatterChartItem12m_markerSize": ["double", "address"],
+    "ritual_set_16ScatterChartItem12m_markerSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16ScatterChartItem19m_pointLabelsFormat": ["text", "address"],
+    "ritual_set_16ScatterChartItem19m_pointLabelsFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16ScatterChartItem17m_pointLabelsFont": [
+      "address", "address"
+    ],
+    "ritual_set_16ScatterChartItem17m_pointLabelsFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16ScatterChartItem18m_pointLabelsColor": [
+      "address", "address"
+    ],
+    "ritual_set_16ScatterChartItem18m_pointLabelsColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16ScatterChartItem21m_pointLabelsClipping": [
+      "bool", "address"
+    ],
+    "ritual_set_16ScatterChartItem21m_pointLabelsClipping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16ScatterChartItem18m_lastHoveredPoint": [
+      "address", "address"
+    ],
+    "ritual_set_16ScatterChartItem18m_lastHoveredPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16ScatterChartItem14m_lastMousePos": ["address", "address"],
+    "ritual_set_16ScatterChartItem14m_lastMousePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16ScatterChartItem14m_mousePressed": ["bool", "address"],
+    "ritual_set_16ScatterChartItem14m_mousePressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

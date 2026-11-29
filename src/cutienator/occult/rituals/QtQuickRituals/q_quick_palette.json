@@ -67,6 +67,10 @@
     ],
     "ritual_ZN13QQuickPalette13setColorGroupEN8QPalette10ColorGroupERK8QPointerI16QQuickColorGroupEMS_FvvE": [
       "nothing", "address", "int", "address", "chars"
+    ],
+    "ritual_get_13QQuickPalette14m_currentGroup": ["int", "address"],
+    "ritual_set_13QQuickPalette14m_currentGroup": [
+      "nothing", "address", "int"
     ]
   }
 }

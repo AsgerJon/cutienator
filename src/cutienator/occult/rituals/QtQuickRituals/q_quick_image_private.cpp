@@ -393,3 +393,128 @@ bool ritual_take_QQuickImagePrivate(
     void *call) {
   return static_cast<CuteQQuickImagePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickImagePrivate::pixmapChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickImagePrivate13pixmapChanged(
+    QQuickImagePrivate *self) {
+  return self->pixmapChanged;
+}
+
+//  writes the data member bool QQuickImagePrivate::pixmapChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate13pixmapChanged(
+    QQuickImagePrivate *self,
+    bool value) {
+  self->pixmapChanged = value;
+}
+
+//  reads the data member bool QQuickImagePrivate::mipmap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickImagePrivate6mipmap(QQuickImagePrivate *self) {
+  return self->mipmap;
+}
+
+//  writes the data member bool QQuickImagePrivate::mipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate6mipmap(
+    QQuickImagePrivate *self,
+    bool value) {
+  self->mipmap = value;
+}
+
+//  reads the data member QQuickImage::HAlignment QQuickImagePrivate::hAlign
+extern "C" Q_DECL_EXPORT
+QQuickImage::HAlignment ritual_get_18QQuickImagePrivate6hAlign(
+    QQuickImagePrivate *self) {
+  return self->hAlign;
+}
+
+//  writes the data member QQuickImage::HAlignment QQuickImagePrivate::hAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate6hAlign(
+    QQuickImagePrivate *self,
+    QQuickImage::HAlignment value) {
+  self->hAlign = value;
+}
+
+//  reads the data member QQuickImage::VAlignment QQuickImagePrivate::vAlign
+extern "C" Q_DECL_EXPORT
+QQuickImage::VAlignment ritual_get_18QQuickImagePrivate6vAlign(
+    QQuickImagePrivate *self) {
+  return self->vAlign;
+}
+
+//  writes the data member QQuickImage::VAlignment QQuickImagePrivate::vAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate6vAlign(
+    QQuickImagePrivate *self,
+    QQuickImage::VAlignment value) {
+  self->vAlign = value;
+}
+
+//  reads the data member QQuickImage::FillMode QQuickImagePrivate::fillMode
+extern "C" Q_DECL_EXPORT
+QQuickImage::FillMode ritual_get_18QQuickImagePrivate8fillMode(
+    QQuickImagePrivate *self) {
+  return self->fillMode;
+}
+
+//  writes the data member QQuickImage::FillMode QQuickImagePrivate::fillMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate8fillMode(
+    QQuickImagePrivate *self,
+    QQuickImage::FillMode value) {
+  self->fillMode = value;
+}
+
+//  reads the data member qreal QQuickImagePrivate::paintedWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickImagePrivate12paintedWidth(
+    QQuickImagePrivate *self) {
+  return self->paintedWidth;
+}
+
+//  writes the data member qreal QQuickImagePrivate::paintedWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate12paintedWidth(
+    QQuickImagePrivate *self,
+    qreal value) {
+  self->paintedWidth = value;
+}
+
+//  reads the data member qreal QQuickImagePrivate::paintedHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QQuickImagePrivate13paintedHeight(
+    QQuickImagePrivate *self) {
+  return self->paintedHeight;
+}
+
+//  writes the data member qreal QQuickImagePrivate::paintedHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate13paintedHeight(
+    QQuickImagePrivate *self,
+    qreal value) {
+  self->paintedHeight = value;
+}
+
+//  reads the data member QQuickImageTextureProvider *
+//      QQuickImagePrivate::provider
+extern "C" Q_DECL_EXPORT
+QQuickImageTextureProvider *ritual_get_18QQuickImagePrivate8provider(
+    QQuickImagePrivate *self) {
+  return self->provider;
+}
+
+//  writes the data member QQuickImageTextureProvider *
+//      QQuickImagePrivate::provider
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagePrivate8provider(
+    QQuickImagePrivate *self,
+    QQuickImageTextureProvider *value) {
+  self->provider = value;
+}

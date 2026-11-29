@@ -16,6 +16,8 @@
     ],
     "ritual_ZN16QHelpContentItemC1ERK7QStringRK4QUrlPS_": [
       "address", "text", "address", "address"
-    ]
+    ],
+    "ritual_get_16QHelpContentItem1d": ["address", "address"],
+    "ritual_set_16QHelpContentItem1d": ["nothing", "address", "address"]
   }
 }

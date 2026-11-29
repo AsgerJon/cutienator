@@ -41,6 +41,31 @@
     "ritual_ZN13Qt3DAnimationneERKNS_9QKeyFrameES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN13Qt3DAnimation9QKeyFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN13Qt3DAnimation9QKeyFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN13Qt3DAnimation9QKeyFrameC1ERKS0_": ["address", "address"],
+    "ritual_get_13Qt3DAnimation9QKeyFrame13m_coordinates": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9QKeyFrame13m_coordinates": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9QKeyFrame18m_leftControlPoint": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9QKeyFrame18m_leftControlPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9QKeyFrame19m_rightControlPoint": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9QKeyFrame19m_rightControlPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9QKeyFrame19m_interpolationType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9QKeyFrame19m_interpolationType": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

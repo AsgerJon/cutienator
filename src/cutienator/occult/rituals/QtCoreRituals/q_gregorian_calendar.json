@@ -50,6 +50,7 @@
     ],
     "ritual_drop_QGregorianCalendar__std_optional_qint64": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN18QGregorianCalendarC1Ev": ["address"]
   }
 }

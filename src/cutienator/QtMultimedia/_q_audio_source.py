@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,8 @@ class QAudioSource(QObject):
   'setNativePeriodFrameCount', 'nativePeriodFrameCount', 'bytesAvailable',
   'framesAvailable', 'setVolume', 'volume', 'processedUSecs', 'elapsedUSecs',
   'error', 'state', 'stateChanged'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QAudioSource that Python can read
+  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +158,28 @@ class QAudioSource(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioSource, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPlatformAudioSource]:
+    """
+    Reads Qt's data member 'QPlatformAudioSource * QAudioSource::d'.
+    """
+    #  reads the data member QPlatformAudioSource * QAudioSource::d
+    address = self.uglySide.call('ritual_get_12QAudioSource1d')
+    from . import QPlatformAudioSource
+    return QPlatformAudioSource._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -323,6 +342,18 @@ class QAudioSource(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QPlatformAudioSource) -> None:
+    """
+    Writes Qt's data member 'QPlatformAudioSource * QAudioSource::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPlatformAudioSource
+    if not isinstance(value, (QPlatformAudioSource, NoneType)):
+      raise TypeException('d', value, QPlatformAudioSource, NoneType)
+    #  writes the data member QPlatformAudioSource * QAudioSource::d
+    self.uglySide.call('ritual_set_12QAudioSource1d', self._addressOf(value))
+
   @overload(int)
   def setBufferSize(self, bytes: int) -> None:
     """
@@ -406,12 +437,13 @@ class QAudioSource(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
   @overload(QAudioFormat)
   @overload(QAudioFormat, QObject)
   @overload(QAudioFormat, NoneType)
   def __init__(
       self,
-      format: QAudioFormat,
+      format: Optional[QAudioFormat] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -424,9 +456,10 @@ class QAudioSource(QObject):
     Parameters
     ----------
 
-    format : QAudioFormat
+    format : Optional[QAudioFormat]
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: a new 'QAudioFormat()' is then
+      passed on.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -434,18 +467,22 @@ class QAudioSource(QObject):
     """
     #  QAudioSource::QAudioSource(const QAudioFormat &format, QObject
     #      *parent)
+    if format is None:
+      from . import QAudioFormat
+      format = QAudioFormat()
     self._noteCreation(QAudioSource, lambda: Rituals.call(
         'ritual_ZN12QAudioSourceC1ERK12QAudioFormatP7QObject',
         self._valueOf(format), self._addressOf(parent, 'QObject'),
     ))
 
+  @overload(QAudioDevice)
   @overload(QAudioDevice, QAudioFormat)
   @overload(QAudioDevice, QAudioFormat, QObject)
   @overload(QAudioDevice, QAudioFormat, NoneType)
   def __init__(
       self,
       audioDeviceInfo: QAudioDevice,
-      format: QAudioFormat,
+      format: Optional[QAudioFormat] = None,
       parent: Optional[QObject] = None,
   ) -> None:
     """
@@ -462,9 +499,10 @@ class QAudioSource(QObject):
       Passed on as a value: Qt reads the C++ QAudioDevice, which stays
       Python's own.
 
-    format : QAudioFormat
+    format : Optional[QAudioFormat]
       Passed on as a value: Qt reads the C++ QAudioFormat, which stays
-      Python's own.
+      Python's own. May be left out, as in Qt: a new 'QAudioFormat()' is then
+      passed on.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -472,6 +510,9 @@ class QAudioSource(QObject):
     """
     #  QAudioSource::QAudioSource(const QAudioDevice &audioDeviceInfo, const
     #      QAudioFormat &format, QObject *parent)
+    if format is None:
+      from . import QAudioFormat
+      format = QAudioFormat()
     self._noteCreation(QAudioSource, lambda: Rituals.call(
         'ritual_ZN12QAudioSourceC1ERK12QAudioDeviceRK12QAudioFormatP7QObjec'
         't',

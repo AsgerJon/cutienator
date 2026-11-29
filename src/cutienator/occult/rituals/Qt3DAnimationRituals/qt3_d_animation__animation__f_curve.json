@@ -42,6 +42,27 @@
     "ritual_ZN13Qt3DAnimation9Animation6FCurveD1Ev": ["nothing", "address"],
     "ritual_ZN13Qt3DAnimation9Animation6FCurve9localTimeEi": [
       "address", "address", "int"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation6FCurveC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation6FCurve12m_localTimes": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation6FCurve12m_localTimes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation6FCurve11m_keyframes": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation6FCurve11m_keyframes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation6FCurve13m_rangeFinder": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation6FCurve13m_rangeFinder": [
+      "nothing", "address", "address"
     ]
   }
 }

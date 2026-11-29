@@ -64,6 +64,9 @@ class QHelpSearchEngine(QObject):
     never removes a C++ QHelpSearchEngine.
   - Qt's 'QList<SearchHit> QHelpSearchEngine::hits(int start, int end)
     const': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QHelpSearchEnginePrivate *
+    QHelpSearchEngine::d': gives 'QHelpSearchEnginePrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

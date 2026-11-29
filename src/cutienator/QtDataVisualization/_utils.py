@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -54,8 +55,7 @@ class Utils(CuteMixin, metaclass=MetaCute):
   far, 9 names in all: 'getNearestPowerOfTwo', 'vectorFromColor',
   'colorFromVector', 'getSelection', 'getGradientImage',
   'formatLabelSprintf', 'defaultLabelFormat', 'wrapValue',
-  'calculateRotation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'calculateRotation'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +75,7 @@ class Utils(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 19 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -419,9 +419,50 @@ class Utils(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Utils:
+    """
+    Gives a new Utils made by Qt's copy constructor: a C++ Utils of its own,
+    which Python owns, holding what this one holds.
+    """
+    return Utils(self)
+
+  def __deepcopy__(self, memo: dict) -> Utils:
+    """As '__copy__': C++ copies a Utils whole."""
+    return Utils(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Utils::Utils()', which is called at the
+    first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/utils.html#Utils
+    """
+    #  Utils::Utils()
+    self._noteCreation(Utils, lambda: Rituals.call('ritual_ZN5UtilsC1Ev'))
+
+  @overload(THIS)
+  def __init__(self, other: Utils) -> None:
+    """
+    Notes what was given, for Qt's 'Utils::Utils(const Utils &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/utils.html#Utils
+
+    Parameters
+    ----------
+
+    other : Utils
+      Passed on as a value: Qt reads the C++ Utils, which stays Python's own.
+    """
+    #  Utils::Utils(const Utils &other)
+    self._noteCreation(Utils, lambda: Rituals.call(
+        'ritual_ZN5UtilsC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

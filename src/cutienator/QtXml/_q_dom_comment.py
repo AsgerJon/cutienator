@@ -137,6 +137,17 @@ class QDomComment(QDomCharacterData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomComment:
+    """
+    Gives a new QDomComment made by Qt's copy constructor: a C++ QDomComment
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QDomComment(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomComment:
+    """As '__copy__': C++ copies a QDomComment whole."""
+    return QDomComment(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

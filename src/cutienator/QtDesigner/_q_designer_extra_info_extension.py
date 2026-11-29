@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 8 names in all: 'core', 'widget',
   'saveUiExtraInfo', 'loadUiExtraInfo', 'saveWidgetExtraInfo',
   'loadWidgetExtraInfo', 'workingDirectory', 'setWorkingDirectory'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDesignerExtraInfoExtension that Python can read are attributes, 1 in all:
+  'm_workingDirectory'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,12 +142,30 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerExtraInfoExtension, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_workingDirectory = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_workingDirectory.GET
+  def _getM_workingDirectory(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QDesignerExtraInfoExtension::m_workingDirectory'.
+    """
+    #  reads the data member QString
+    #      QDesignerExtraInfoExtension::m_workingDirectory
+    return self.uglySide.call(
+        'ritual_get_27QDesignerExtraInfoExtension18m_workingDirectory',
+    )
 
   def core(self) -> Optional[QDesignerFormEditorInterface]:
     """
@@ -211,6 +233,22 @@ class QDesignerExtraInfoExtension(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_workingDirectory.SET
+  def _setM_workingDirectory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDesignerExtraInfoExtension::m_workingDirectory'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_workingDirectory', value, str)
+    #  writes the data member QString
+    #      QDesignerExtraInfoExtension::m_workingDirectory
+    self.uglySide.call(
+        'ritual_set_27QDesignerExtraInfoExtension18m_workingDirectory',
+        value,
+    )
 
   @overload(str)
   def setWorkingDirectory(self, workingDirectory: str) -> None:

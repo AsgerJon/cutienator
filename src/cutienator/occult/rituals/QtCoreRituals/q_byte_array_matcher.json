@@ -22,6 +22,12 @@
     "ritual_ZNK17QByteArrayMatcher7indexInE14QByteArrayViewx": [
       "long long", "address", "address", "long long"
     ],
-    "ritual_ZNK17QByteArrayMatcher7patternEv": ["address", "address"]
+    "ritual_ZNK17QByteArrayMatcher7patternEv": ["address", "address"],
+    "ritual_get_17QByteArrayMatcher1d": ["address", "address"],
+    "ritual_set_17QByteArrayMatcher1d": ["nothing", "address", "address"],
+    "ritual_get_17QByteArrayMatcher9q_pattern": ["address", "address"],
+    "ritual_set_17QByteArrayMatcher9q_pattern": [
+      "nothing", "address", "address"
+    ]
   }
 }

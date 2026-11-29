@@ -90,3 +90,21 @@ void ritual_ZN14QQmlQmldirData24initializeFromCachedUnitEPKN11QQmlPrivate13Cache
     const QQmlPrivate::CachedQmlUnit *a0) {
   self->initializeFromCachedUnit(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQmlQmldirData::m_content
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlQmldirData9m_content(QQmlQmldirData *self) {
+  return new QString(self->m_content);
+}
+
+//  writes the data member QString QQmlQmldirData::m_content
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlQmldirData9m_content(
+    QQmlQmldirData *self,
+    const QString *value) {
+  self->m_content = *value;
+}

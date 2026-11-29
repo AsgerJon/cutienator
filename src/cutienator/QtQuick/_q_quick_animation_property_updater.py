@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickBulkValueUpdater
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +53,10 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
 
   Every function of Qt's QQuickAnimationPropertyUpdater that has a ritual and
   that Python can call so far, 2 names in all: 'setValue', 'debugUpdater'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuickAnimationPropertyUpdater that Python can read are attributes, 6
+  in all: 'actions', 'interpolatorType', 'prevInterpolatorType', 'reverse',
+  'fromIsSourced', 'fromIsDefined'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,6 +64,13 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   - Qt's 'QQuickAnimationPropertyUpdater::~QQuickAnimationPropertyUpdater()':
     the destructor: Python removes its C++ QQuickAnimationPropertyUpdater by
     it, and has no other use for it.
+  - Qt's 'reads the data member QVariantAnimation::Interpolator
+    QQuickAnimationPropertyUpdater::interpolator': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member
+    QQuickPropertyAnimationPrivate::ExtendedInterpolator
+    QQuickAnimationPropertyUpdater::extendedInterpolator': gives a type
+    Python has no way to take yet.
 
   What to expect
   --------------
@@ -99,6 +113,17 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnimationPropertyUpdater, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  actions = Field()
+  interpolatorType = Field()
+  prevInterpolatorType = Field()
+  reverse = Field()
+  fromIsSourced = Field()
+  fromIsDefined = Field()
 
   #  Virtual Variables
 
@@ -106,9 +131,178 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @actions.GET
+  def _getActions(self) -> QList[QQuickStateAction]:
+    """
+    Reads Qt's data member 'QQuickStateActions
+    QQuickAnimationPropertyUpdater::actions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickAnimationPropertyUpdater. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQuickStateActions
+    #      QQuickAnimationPropertyUpdater::actions
+    address = self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater7actions',
+    )
+    from . import QQuickStateAction
+    return QList[QQuickStateAction]._cuteInside(address, self)
+
+  @interpolatorType.GET
+  def _getInterpolatorType(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickAnimationPropertyUpdater::interpolatorType'.
+    """
+    #  reads the data member int
+    #      QQuickAnimationPropertyUpdater::interpolatorType
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater16interpolatorType',
+    )
+
+  @prevInterpolatorType.GET
+  def _getPrevInterpolatorType(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickAnimationPropertyUpdater::prevInterpolatorType'.
+    """
+    #  reads the data member int
+    #      QQuickAnimationPropertyUpdater::prevInterpolatorType
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater20prevInterpolatorType',
+    )
+
+  @reverse.GET
+  def _getReverse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAnimationPropertyUpdater::reverse'.
+    """
+    #  reads the data member bool QQuickAnimationPropertyUpdater::reverse
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater7reverse',
+    )
+
+  @fromIsSourced.GET
+  def _getFromIsSourced(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAnimationPropertyUpdater::fromIsSourced'.
+    """
+    #  reads the data member bool
+    #      QQuickAnimationPropertyUpdater::fromIsSourced
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater13fromIsSourced',
+    )
+
+  @fromIsDefined.GET
+  def _getFromIsDefined(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAnimationPropertyUpdater::fromIsDefined'.
+    """
+    #  reads the data member bool
+    #      QQuickAnimationPropertyUpdater::fromIsDefined
+    return self.uglySide.call(
+        'ritual_get_30QQuickAnimationPropertyUpdater13fromIsDefined',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @actions.SET
+  def _setActions(self, value: QList[QQuickStateAction]) -> None:
+    """
+    Writes Qt's data member 'QQuickStateActions
+    QQuickAnimationPropertyUpdater::actions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickStateAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickStateAction](value)
+    if not isinstance(value, QList[QQuickStateAction]):
+      raise TypeException('actions', value, QList[QQuickStateAction])
+    #  writes the data member QQuickStateActions
+    #      QQuickAnimationPropertyUpdater::actions
+    self.uglySide.call(
+        'ritual_set_30QQuickAnimationPropertyUpdater7actions',
+        self._valueOf(value),
+    )
+
+  @interpolatorType.SET
+  def _setInterpolatorType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickAnimationPropertyUpdater::interpolatorType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('interpolatorType', value, int)
+    #  writes the data member int
+    #      QQuickAnimationPropertyUpdater::interpolatorType
+    self.uglySide.call(
+        'ritual_set_30QQuickAnimationPropertyUpdater16interpolatorType',
+        value,
+    )
+
+  @prevInterpolatorType.SET
+  def _setPrevInterpolatorType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickAnimationPropertyUpdater::prevInterpolatorType'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('prevInterpolatorType', value, int)
+    #  writes the data member int
+    #      QQuickAnimationPropertyUpdater::prevInterpolatorType
+    self.uglySide.call(
+        'ritual_set_30QQuickAnimationPropertyUpdater20prevInterpolatorType',
+        value,
+    )
+
+  @reverse.SET
+  def _setReverse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAnimationPropertyUpdater::reverse'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('reverse', value, bool)
+    #  writes the data member bool QQuickAnimationPropertyUpdater::reverse
+    self.uglySide.call(
+        'ritual_set_30QQuickAnimationPropertyUpdater7reverse', value,
+    )
+
+  @fromIsSourced.SET
+  def _setFromIsSourced(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAnimationPropertyUpdater::fromIsSourced'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fromIsSourced', value, bool)
+    #  writes the data member bool
+    #      QQuickAnimationPropertyUpdater::fromIsSourced
+    self.uglySide.call(
+        'ritual_set_30QQuickAnimationPropertyUpdater13fromIsSourced', value,
+    )
+
+  @fromIsDefined.SET
+  def _setFromIsDefined(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAnimationPropertyUpdater::fromIsDefined'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fromIsDefined', value, bool)
+    #  writes the data member bool
+    #      QQuickAnimationPropertyUpdater::fromIsDefined
+    self.uglySide.call(
+        'ritual_set_30QQuickAnimationPropertyUpdater13fromIsDefined', value,
+    )
 
   @overload(float)
   def setValue(self, v: float) -> None:
@@ -138,6 +332,18 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickAnimationPropertyUpdater:
+    """
+    Gives a new QQuickAnimationPropertyUpdater made by Qt's copy constructor:
+    a C++ QQuickAnimationPropertyUpdater of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQuickAnimationPropertyUpdater(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickAnimationPropertyUpdater:
+    """As '__copy__': C++ copies a QQuickAnimationPropertyUpdater whole."""
+    return QQuickAnimationPropertyUpdater(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +361,31 @@ class QQuickAnimationPropertyUpdater(QQuickBulkValueUpdater):
     #  QQuickAnimationPropertyUpdater::QQuickAnimationPropertyUpdater()
     self._noteCreation(QQuickAnimationPropertyUpdater, lambda: Rituals.call(
         'ritual_ZN30QQuickAnimationPropertyUpdaterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickAnimationPropertyUpdater) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickAnimationPropertyUpdater::QQuickAnimationPropertyUpdater(const
+    QQuickAnimationPropertyUpdater &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickanimationpropertyupdater.html
+
+    Parameters
+    ----------
+
+    other : QQuickAnimationPropertyUpdater
+      Passed on as a value: Qt reads the C++ QQuickAnimationPropertyUpdater,
+      which stays Python's own.
+    """
+    #  QQuickAnimationPropertyUpdater::QQuickAnimationPropertyUpdater(const
+    #      QQuickAnimationPropertyUpdater &other)
+    self._noteCreation(QQuickAnimationPropertyUpdater, lambda: Rituals.call(
+        'ritual_ZN30QQuickAnimationPropertyUpdaterC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

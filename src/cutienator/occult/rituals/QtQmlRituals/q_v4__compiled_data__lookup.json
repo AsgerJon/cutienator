@@ -18,6 +18,16 @@
     "ritual_ZN3QV412CompiledData6LookupC1ENS1_4TypeENS1_4ModeEj": [
       "address", "unsigned int", "unsigned int", "unsigned int"
     ],
-    "ritual_ZN3QV412CompiledData6LookupD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData6LookupD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData6LookupC1ERKS1_": ["address", "address"],
+    "ritual_list_make_QV4__CompiledData__Lookup": ["address"],
+    "ritual_list_add_QV4__CompiledData__Lookup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__CompiledData__Lookup": ["long long", "address"],
+    "ritual_list_at_QV4__CompiledData__Lookup": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__CompiledData__Lookup": ["nothing", "address"]
   }
 }

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,19 +36,21 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRasterizer yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QRasterizer yet. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QRasterizer::~QRasterizer()': the destructor: Python removes its
     C++ QRasterizer by it, and has no other use for it.
+  - Qt's 'reads the data member QRasterizerPrivate * QRasterizer::d': gives
+    'QRasterizerPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  7 of the 8 functions Qt declares: 7 Qt's library has no name for it, and
+  7 of the 9 functions Qt declares: 7 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -59,7 +65,7 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRasterizer back gives a copy the ritual made for
     Python, in a new cute QRasterizer.
-  - Each name of Qt's QRasterizer that has no cute function yet, '__init__',
+  - Each name of Qt's QRasterizer that has no cute function yet,
     'initialize', 'rasterize', 'rasterizeLine', 'setAntialiased',
     'setClipRect', holds a function that raises 'NotImplementedError', and
     its docstring says why.
@@ -105,22 +111,40 @@ class QRasterizer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRasterizer:
+    """
+    Gives a new QRasterizer made by Qt's copy constructor: a C++ QRasterizer
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QRasterizer(self)
+
+  def __deepcopy__(self, memo: dict) -> QRasterizer:
+    """As '__copy__': C++ copies a QRasterizer whole."""
+    return QRasterizer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QRasterizer) -> None:
     """
-    Qt's 'QRasterizer::QRasterizer()': Qt's library has no name for it, and
-    its code in Qt's source does not compile apart from its file: allocation
-    of incomplete type 'QRasterizerPrivate'.
+    Notes what was given, for Qt's 'QRasterizer::QRasterizer(const
+    QRasterizer &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrasterizer.html#QRasterizer
+
+    Parameters
+    ----------
+
+    other : QRasterizer
+      Passed on as a value: Qt reads the C++ QRasterizer, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QRasterizer.__init__' has no cute function yet. Qt's "
-        "'QRasterizer::QRasterizer()': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "allocation of incomplete type 'QRasterizerPrivate'.")
+    #  QRasterizer::QRasterizer(const QRasterizer &other)
+    self._noteCreation(QRasterizer, lambda: Rituals.call(
+        'ritual_ZN11QRasterizerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

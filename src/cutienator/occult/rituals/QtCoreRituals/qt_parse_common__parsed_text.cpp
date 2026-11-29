@@ -44,3 +44,51 @@ void ritual_ZN13QtParseCommon10ParsedTextD1Ev(
     QtParseCommon::ParsedText *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtParseCommon::ParsedText::ParsedText()
+extern "C" Q_DECL_EXPORT
+QtParseCommon::ParsedText *ritual_ZN13QtParseCommon10ParsedTextC1Ev() {
+  return new QtParseCommon::ParsedText();
+}
+
+//  QtParseCommon::ParsedText::ParsedText(const QtParseCommon::ParsedText
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtParseCommon::ParsedText *ritual_ZN13QtParseCommon10ParsedTextC1ERKS0_(
+    const QtParseCommon::ParsedText *other) {
+  return new QtParseCommon::ParsedText(*other);
+}
+
+//  reads the data member qsizetype QtParseCommon::ParsedText::startIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13QtParseCommon10ParsedText10startIndex(
+    QtParseCommon::ParsedText *self) {
+  return self->startIndex;
+}
+
+//  writes the data member qsizetype QtParseCommon::ParsedText::startIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QtParseCommon10ParsedText10startIndex(
+    QtParseCommon::ParsedText *self,
+    qsizetype value) {
+  self->startIndex = value;
+}
+
+//  reads the data member qsizetype QtParseCommon::ParsedText::endIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13QtParseCommon10ParsedText8endIndex(
+    QtParseCommon::ParsedText *self) {
+  return self->endIndex;
+}
+
+//  writes the data member qsizetype QtParseCommon::ParsedText::endIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QtParseCommon10ParsedText8endIndex(
+    QtParseCommon::ParsedText *self,
+    qsizetype value) {
+  self->endIndex = value;
+}

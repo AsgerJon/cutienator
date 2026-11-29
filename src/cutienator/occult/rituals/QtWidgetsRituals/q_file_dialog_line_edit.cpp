@@ -1112,3 +1112,27 @@ void ritual_own_ZN19QFileDialogLineEdit13keyPressEventEP9QKeyEvent(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member bool QFileDialogLineEdit::hideOnEsc
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QFileDialogLineEdit9hideOnEsc(QFileDialogLineEdit *self) {
+  return self->hideOnEsc;
+}
+
+//  writes the data member bool QFileDialogLineEdit::hideOnEsc
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QFileDialogLineEdit9hideOnEsc(
+    QFileDialogLineEdit *self,
+    bool value) {
+  self->hideOnEsc = value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

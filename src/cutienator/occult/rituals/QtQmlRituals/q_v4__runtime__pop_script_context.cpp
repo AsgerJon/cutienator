@@ -20,3 +20,21 @@ void ritual_ZN3QV47Runtime16PopScriptContextD1Ev(
     QV4::Runtime::PopScriptContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::PopScriptContext::PopScriptContext()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::PopScriptContext *ritual_ZN3QV47Runtime16PopScriptContextC1Ev() {
+  return new QV4::Runtime::PopScriptContext();
+}
+
+//  QV4::Runtime::PopScriptContext::PopScriptContext(const
+//      QV4::Runtime::PopScriptContext &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::PopScriptContext *ritual_ZN3QV47Runtime16PopScriptContextC1ERKS1_(
+    const QV4::Runtime::PopScriptContext *other) {
+  return new QV4::Runtime::PopScriptContext(*other);
+}

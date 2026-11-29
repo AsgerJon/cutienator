@@ -26,3 +26,109 @@ Matrix4x4 *ritual_ZNK10Qt3DRender6Render9Transform10viewMatrixEv(
     const Qt3DRender::Render::Transform *self) {
   return new Matrix4x4(self->viewMatrix());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qquaternion.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member bool Qt3DRender::Render::Transform::m_hasViewMatrix
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render9Transform15m_hasViewMatrix(
+    Qt3DRender::Render::Transform *self) {
+  return self->m_hasViewMatrix;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Transform::m_hasViewMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Transform15m_hasViewMatrix(
+    Qt3DRender::Render::Transform *self,
+    bool value) {
+  self->m_hasViewMatrix = value;
+}
+
+//  reads the data member Matrix4x4
+//      Qt3DRender::Render::Transform::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render9Transform12m_viewMatrix(
+    Qt3DRender::Render::Transform *self) {
+  return &self->m_viewMatrix;
+}
+
+//  writes the data member Matrix4x4
+//      Qt3DRender::Render::Transform::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Transform12m_viewMatrix(
+    Qt3DRender::Render::Transform *self,
+    const QMatrix4x4 *value) {
+  self->m_viewMatrix = *value;
+}
+
+//  reads the data member Matrix4x4
+//      Qt3DRender::Render::Transform::m_transformMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render9Transform17m_transformMatrix(
+    Qt3DRender::Render::Transform *self) {
+  return &self->m_transformMatrix;
+}
+
+//  writes the data member Matrix4x4
+//      Qt3DRender::Render::Transform::m_transformMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Transform17m_transformMatrix(
+    Qt3DRender::Render::Transform *self,
+    const QMatrix4x4 *value) {
+  self->m_transformMatrix = *value;
+}
+
+//  reads the data member QQuaternion
+//      Qt3DRender::Render::Transform::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_10Qt3DRender6Render9Transform10m_rotation(
+    Qt3DRender::Render::Transform *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion
+//      Qt3DRender::Render::Transform::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Transform10m_rotation(
+    Qt3DRender::Render::Transform *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member QVector3D Qt3DRender::Render::Transform::m_scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render9Transform7m_scale(
+    Qt3DRender::Render::Transform *self) {
+  return &self->m_scale;
+}
+
+//  writes the data member QVector3D Qt3DRender::Render::Transform::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Transform7m_scale(
+    Qt3DRender::Render::Transform *self,
+    const QVector3D *value) {
+  self->m_scale = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::Render::Transform::m_translation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render9Transform13m_translation(
+    Qt3DRender::Render::Transform *self) {
+  return &self->m_translation;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::Render::Transform::m_translation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Transform13m_translation(
+    Qt3DRender::Render::Transform *self,
+    const QVector3D *value) {
+  self->m_translation = *value;
+}

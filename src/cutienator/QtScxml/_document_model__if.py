@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QStringList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,7 +45,9 @@ class If(DocumentModel.Instruction):
 
   Every function of Qt's DocumentModel::If that has a ritual and that Python
   can call so far, 2 names in all: 'asIf', 'accept'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  DocumentModel::If that Python can read are attributes, 1 in all:
+  'conditions'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -85,6 +90,12 @@ class If(DocumentModel.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DocumentModel::If, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  conditions = Field()
 
   #  Virtual Variables
 
@@ -92,9 +103,36 @@ class If(DocumentModel.Instruction):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @conditions.GET
+  def _getConditions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DocumentModel::If::conditions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DocumentModel::If. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList DocumentModel::If::conditions
+    address = self.uglySide.call('ritual_get_13DocumentModel2If10conditions')
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @conditions.SET
+  def _setConditions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DocumentModel::If::conditions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('conditions', value, QStringList)
+    #  writes the data member QStringList DocumentModel::If::conditions
+    self.uglySide.call(
+        'ritual_set_13DocumentModel2If10conditions', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

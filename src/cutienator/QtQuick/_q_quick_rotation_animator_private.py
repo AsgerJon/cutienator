@@ -16,9 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from . import QQuickAnimatorPrivate
+from . import QQuickAnimatorPrivate, QQuickRotationAnimator
 
 
 class QQuickRotationAnimatorPrivate(QQuickAnimatorPrivate):
@@ -34,7 +36,9 @@ class QQuickRotationAnimatorPrivate(QQuickAnimatorPrivate):
   -----------
 
   No function of Qt's QQuickRotationAnimatorPrivate yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickRotationAnimatorPrivate that Python can read are attributes, 1 in
+  all: 'direction'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +75,12 @@ class QQuickRotationAnimatorPrivate(QQuickAnimatorPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRotationAnimatorPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  direction = Field()
 
   #  Virtual Variables
 
@@ -78,9 +88,40 @@ class QQuickRotationAnimatorPrivate(QQuickAnimatorPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @direction.GET
+  def _getDirection(self) -> QQuickRotationAnimator.RotationDirection:
+    """
+    Reads Qt's data member 'QQuickRotationAnimator::RotationDirection
+    QQuickRotationAnimatorPrivate::direction'.
+    """
+    #  reads the data member QQuickRotationAnimator::RotationDirection
+    #      QQuickRotationAnimatorPrivate::direction
+    return QQuickRotationAnimator.RotationDirection(self.uglySide.call(
+        'ritual_get_29QQuickRotationAnimatorPrivate9direction',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @direction.SET
+  def _setDirection(
+      self,
+      value: QQuickRotationAnimator.RotationDirection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickRotationAnimator::RotationDirection
+    QQuickRotationAnimatorPrivate::direction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickRotationAnimator.RotationDirection):
+      raise TypeException(
+          'direction', value, QQuickRotationAnimator.RotationDirection)
+    #  writes the data member QQuickRotationAnimator::RotationDirection
+    #      QQuickRotationAnimatorPrivate::direction
+    self.uglySide.call(
+        'ritual_set_29QQuickRotationAnimatorPrivate9direction', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

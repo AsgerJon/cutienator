@@ -133,3 +133,28 @@ bool ritual_take_QSGCurveAbstractNode(
     void *call) {
   return static_cast<CuteQSGCurveAbstractNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGCurveAbstractNode::QSGCurveAbstractNode()
+extern "C" Q_DECL_EXPORT
+QSGCurveAbstractNode *ritual_ZN20QSGCurveAbstractNodeC1Ev() {
+  return new CuteQSGCurveAbstractNode();
+}
+
+//  reads the data member bool QSGCurveAbstractNode::isDebugNode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGCurveAbstractNode11isDebugNode(
+    QSGCurveAbstractNode *self) {
+  return self->isDebugNode;
+}
+
+//  writes the data member bool QSGCurveAbstractNode::isDebugNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCurveAbstractNode11isDebugNode(
+    QSGCurveAbstractNode *self,
+    bool value) {
+  self->isDebugNode = value;
+}

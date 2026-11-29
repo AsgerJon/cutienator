@@ -542,3 +542,465 @@ void ritual_own_ZN20QAbstractAxisPrivate15initializeThemeEP10ChartThemeb(
     bool forced) {
   self->QAbstractAxisPrivate::initializeTheme(theme, forced);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCharts/qabstractseries.h>
+#include <QtGui/qpen.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QAbstractAxis * QAbstractAxisPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstractAxis *ritual_get_20QAbstractAxisPrivate5q_ptr(
+    QAbstractAxisPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstractAxis * QAbstractAxisPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate5q_ptr(
+    QAbstractAxisPrivate *self,
+    QAbstractAxis *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QChart * QAbstractAxisPrivate::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_20QAbstractAxisPrivate7m_chart(
+    QAbstractAxisPrivate *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * QAbstractAxisPrivate::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate7m_chart(
+    QAbstractAxisPrivate *self,
+    QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member QList<QAbstractSeries *>
+//      QAbstractAxisPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QList<QAbstractSeries *> *ritual_get_20QAbstractAxisPrivate8m_series(
+    QAbstractAxisPrivate *self) {
+  return &self->m_series;
+}
+
+//  writes the data member QList<QAbstractSeries *>
+//      QAbstractAxisPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate8m_series(
+    QAbstractAxisPrivate *self,
+    const QList<QAbstractSeries *> *value) {
+  self->m_series = *value;
+}
+
+//  reads the data member Qt::Alignment QAbstractAxisPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QAbstractAxisPrivate11m_alignment(
+    QAbstractAxisPrivate *self) {
+  return static_cast<int>(self->m_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QAbstractAxisPrivate::m_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_alignment(
+    QAbstractAxisPrivate *self,
+    int value) {
+  self->m_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  reads the data member Qt::Orientation QAbstractAxisPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_20QAbstractAxisPrivate13m_orientation(
+    QAbstractAxisPrivate *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QAbstractAxisPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_orientation(
+    QAbstractAxisPrivate *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate9m_visible(
+    QAbstractAxisPrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate9m_visible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_arrowVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate14m_arrowVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_arrowVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_arrowVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate14m_arrowVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_arrowVisible = value;
+}
+
+//  reads the data member QPen QAbstractAxisPrivate::m_axisPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_20QAbstractAxisPrivate9m_axisPen(
+    QAbstractAxisPrivate *self) {
+  return &self->m_axisPen;
+}
+
+//  writes the data member QPen QAbstractAxisPrivate::m_axisPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate9m_axisPen(
+    QAbstractAxisPrivate *self,
+    const QPen *value) {
+  self->m_axisPen = *value;
+}
+
+//  reads the data member QBrush QAbstractAxisPrivate::m_axisBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_20QAbstractAxisPrivate11m_axisBrush(
+    QAbstractAxisPrivate *self) {
+  return &self->m_axisBrush;
+}
+
+//  writes the data member QBrush QAbstractAxisPrivate::m_axisBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_axisBrush(
+    QAbstractAxisPrivate *self,
+    const QBrush *value) {
+  self->m_axisBrush = *value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_gridLineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate17m_gridLineVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_gridLineVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_gridLineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate17m_gridLineVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_gridLineVisible = value;
+}
+
+//  reads the data member QPen QAbstractAxisPrivate::m_gridLinePen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_20QAbstractAxisPrivate13m_gridLinePen(
+    QAbstractAxisPrivate *self) {
+  return &self->m_gridLinePen;
+}
+
+//  writes the data member QPen QAbstractAxisPrivate::m_gridLinePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_gridLinePen(
+    QAbstractAxisPrivate *self,
+    const QPen *value) {
+  self->m_gridLinePen = *value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_minorGridLineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate22m_minorGridLineVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_minorGridLineVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_minorGridLineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate22m_minorGridLineVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_minorGridLineVisible = value;
+}
+
+//  reads the data member QPen QAbstractAxisPrivate::m_minorGridLinePen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_20QAbstractAxisPrivate18m_minorGridLinePen(
+    QAbstractAxisPrivate *self) {
+  return &self->m_minorGridLinePen;
+}
+
+//  writes the data member QPen QAbstractAxisPrivate::m_minorGridLinePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate18m_minorGridLinePen(
+    QAbstractAxisPrivate *self,
+    const QPen *value) {
+  self->m_minorGridLinePen = *value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_labelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate15m_labelsVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelsVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_labelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate15m_labelsVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_labelsVisible = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_labelsEditable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate16m_labelsEditable(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelsEditable;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_labelsEditable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate16m_labelsEditable(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_labelsEditable = value;
+}
+
+//  reads the data member QBrush QAbstractAxisPrivate::m_labelsBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_20QAbstractAxisPrivate13m_labelsBrush(
+    QAbstractAxisPrivate *self) {
+  return &self->m_labelsBrush;
+}
+
+//  writes the data member QBrush QAbstractAxisPrivate::m_labelsBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_labelsBrush(
+    QAbstractAxisPrivate *self,
+    const QBrush *value) {
+  self->m_labelsBrush = *value;
+}
+
+//  reads the data member QFont QAbstractAxisPrivate::m_labelsFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_20QAbstractAxisPrivate12m_labelsFont(
+    QAbstractAxisPrivate *self) {
+  return &self->m_labelsFont;
+}
+
+//  writes the data member QFont QAbstractAxisPrivate::m_labelsFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate12m_labelsFont(
+    QAbstractAxisPrivate *self,
+    const QFont *value) {
+  self->m_labelsFont = *value;
+}
+
+//  reads the data member int QAbstractAxisPrivate::m_labelsAngle
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QAbstractAxisPrivate13m_labelsAngle(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelsAngle;
+}
+
+//  writes the data member int QAbstractAxisPrivate::m_labelsAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_labelsAngle(
+    QAbstractAxisPrivate *self,
+    int value) {
+  self->m_labelsAngle = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_labelsTruncated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate17m_labelsTruncated(
+    QAbstractAxisPrivate *self) {
+  return self->m_labelsTruncated;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_labelsTruncated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate17m_labelsTruncated(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_labelsTruncated = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_truncateLabels
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate16m_truncateLabels(
+    QAbstractAxisPrivate *self) {
+  return self->m_truncateLabels;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_truncateLabels
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate16m_truncateLabels(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_truncateLabels = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_titleVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate14m_titleVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_titleVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_titleVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate14m_titleVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_titleVisible = value;
+}
+
+//  reads the data member QBrush QAbstractAxisPrivate::m_titleBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_20QAbstractAxisPrivate12m_titleBrush(
+    QAbstractAxisPrivate *self) {
+  return &self->m_titleBrush;
+}
+
+//  writes the data member QBrush QAbstractAxisPrivate::m_titleBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate12m_titleBrush(
+    QAbstractAxisPrivate *self,
+    const QBrush *value) {
+  self->m_titleBrush = *value;
+}
+
+//  reads the data member QFont QAbstractAxisPrivate::m_titleFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_20QAbstractAxisPrivate11m_titleFont(
+    QAbstractAxisPrivate *self) {
+  return &self->m_titleFont;
+}
+
+//  writes the data member QFont QAbstractAxisPrivate::m_titleFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_titleFont(
+    QAbstractAxisPrivate *self,
+    const QFont *value) {
+  self->m_titleFont = *value;
+}
+
+//  reads the data member QString QAbstractAxisPrivate::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QAbstractAxisPrivate7m_title(
+    QAbstractAxisPrivate *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString QAbstractAxisPrivate::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate7m_title(
+    QAbstractAxisPrivate *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_shadesVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate15m_shadesVisible(
+    QAbstractAxisPrivate *self) {
+  return self->m_shadesVisible;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_shadesVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate15m_shadesVisible(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_shadesVisible = value;
+}
+
+//  reads the data member QPen QAbstractAxisPrivate::m_shadesPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_20QAbstractAxisPrivate11m_shadesPen(
+    QAbstractAxisPrivate *self) {
+  return &self->m_shadesPen;
+}
+
+//  writes the data member QPen QAbstractAxisPrivate::m_shadesPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate11m_shadesPen(
+    QAbstractAxisPrivate *self,
+    const QPen *value) {
+  self->m_shadesPen = *value;
+}
+
+//  reads the data member QBrush QAbstractAxisPrivate::m_shadesBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_20QAbstractAxisPrivate13m_shadesBrush(
+    QAbstractAxisPrivate *self) {
+  return &self->m_shadesBrush;
+}
+
+//  writes the data member QBrush QAbstractAxisPrivate::m_shadesBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate13m_shadesBrush(
+    QAbstractAxisPrivate *self,
+    const QBrush *value) {
+  self->m_shadesBrush = *value;
+}
+
+//  reads the data member qreal QAbstractAxisPrivate::m_shadesOpacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QAbstractAxisPrivate15m_shadesOpacity(
+    QAbstractAxisPrivate *self) {
+  return self->m_shadesOpacity;
+}
+
+//  writes the data member qreal QAbstractAxisPrivate::m_shadesOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate15m_shadesOpacity(
+    QAbstractAxisPrivate *self,
+    qreal value) {
+  self->m_shadesOpacity = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate7m_dirty(QAbstractAxisPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate7m_dirty(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member bool QAbstractAxisPrivate::m_reverse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractAxisPrivate9m_reverse(
+    QAbstractAxisPrivate *self) {
+  return self->m_reverse;
+}
+
+//  writes the data member bool QAbstractAxisPrivate::m_reverse
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractAxisPrivate9m_reverse(
+    QAbstractAxisPrivate *self,
+    bool value) {
+  self->m_reverse = value;
+}

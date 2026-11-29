@@ -13,6 +13,21 @@
     ],
     "ritual_ZN21QQuick3DObjectPrivate14ChangeListenerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QQuick3DObjectPrivate14ChangeListenerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QQuick3DObjectPrivate14ChangeListener8listener": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuick3DObjectPrivate14ChangeListener8listener": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuick3DObjectPrivate14ChangeListener5types": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuick3DObjectPrivate14ChangeListener5types": [
+      "nothing", "address", "int"
     ]
   }
 }

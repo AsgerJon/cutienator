@@ -117,3 +117,49 @@ void ritual_own_ZN10Qt3DRender19MeshDownloadRequest11onCompletedEv(
     Qt3DRender::MeshDownloadRequest *self) {
   self->Qt3DRender::MeshDownloadRequest::onCompleted();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::MeshDownloadRequest::MeshDownloadRequest(const
+//      Qt3DRender::MeshDownloadRequest &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::MeshDownloadRequest *ritual_ZN10Qt3DRender19MeshDownloadRequestC1ERKS0_(
+    const Qt3DRender::MeshDownloadRequest *other) {
+  return new Qt3DRender::MeshDownloadRequest(*other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::MeshDownloadRequest::m_mesh
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender19MeshDownloadRequest6m_mesh(
+    Qt3DRender::MeshDownloadRequest *self) {
+  return &self->m_mesh;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::MeshDownloadRequest::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19MeshDownloadRequest6m_mesh(
+    Qt3DRender::MeshDownloadRequest *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_mesh = *value;
+}
+
+//  reads the data member Render::NodeManagers *
+//      Qt3DRender::MeshDownloadRequest::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender19MeshDownloadRequest14m_nodeManagers(
+    Qt3DRender::MeshDownloadRequest *self) {
+  return self->m_nodeManagers;
+}
+
+//  writes the data member Render::NodeManagers *
+//      Qt3DRender::MeshDownloadRequest::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender19MeshDownloadRequest14m_nodeManagers(
+    Qt3DRender::MeshDownloadRequest *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManagers = value;
+}

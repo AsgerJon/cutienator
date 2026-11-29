@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QQuickWebEngineTooltipRequest(QObject):
   Every function of Qt's QQuickWebEngineTooltipRequest that has a ritual and
   that Python can call so far, 8 names in all: 'metaObject', 'tr', 'x', 'y',
   'text', 'type', 'isAccepted', 'setAccepted'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's
+  QQuickWebEngineTooltipRequest that Python can read are attributes, 4 in
+  all: 'm_position', 'm_text', 'm_type', 'm_accepted'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -177,12 +182,68 @@ class QQuickWebEngineTooltipRequest(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineTooltipRequest, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_position = Field()
+  m_text = Field()
+  m_type = Field()
+  m_accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QQuickWebEngineTooltipRequest::m_position'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickWebEngineTooltipRequest. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QPoint QQuickWebEngineTooltipRequest::m_position
+    address = self.uglySide.call(
+        'ritual_get_29QQuickWebEngineTooltipRequest10m_position',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickWebEngineTooltipRequest::m_text'.
+    """
+    #  reads the data member QString QQuickWebEngineTooltipRequest::m_text
+    return self.uglySide.call(
+        'ritual_get_29QQuickWebEngineTooltipRequest6m_text',
+    )
+
+  @m_type.GET
+  def _getM_type(self) -> RequestType:
+    """
+    Reads Qt's data member 'QQuickWebEngineTooltipRequest::RequestType
+    QQuickWebEngineTooltipRequest::m_type'.
+    """
+    #  reads the data member RequestType
+    #      QQuickWebEngineTooltipRequest::m_type
+    return QQuickWebEngineTooltipRequest.RequestType(self.uglySide.call(
+        'ritual_get_29QQuickWebEngineTooltipRequest6m_type',
+    ))
+
+  @m_accepted.GET
+  def _getM_accepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWebEngineTooltipRequest::m_accepted'.
+    """
+    #  reads the data member bool QQuickWebEngineTooltipRequest::m_accepted
+    return self.uglySide.call(
+        'ritual_get_29QQuickWebEngineTooltipRequest10m_accepted',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -283,6 +344,65 @@ class QQuickWebEngineTooltipRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.SET
+  def _setM_position(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QQuickWebEngineTooltipRequest::m_position'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_position', value, QPoint)
+    #  writes the data member QPoint
+    #      QQuickWebEngineTooltipRequest::m_position
+    self.uglySide.call(
+        'ritual_set_29QQuickWebEngineTooltipRequest10m_position',
+        self._valueOf(value),
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickWebEngineTooltipRequest::m_text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QQuickWebEngineTooltipRequest::m_text
+    self.uglySide.call(
+        'ritual_set_29QQuickWebEngineTooltipRequest6m_text', value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: RequestType) -> None:
+    """
+    Writes Qt's data member 'QQuickWebEngineTooltipRequest::RequestType
+    QQuickWebEngineTooltipRequest::m_type'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickWebEngineTooltipRequest.RequestType):
+      raise TypeException(
+          'm_type', value, QQuickWebEngineTooltipRequest.RequestType)
+    #  writes the data member RequestType
+    #      QQuickWebEngineTooltipRequest::m_type
+    self.uglySide.call(
+        'ritual_set_29QQuickWebEngineTooltipRequest6m_type', value.value,
+    )
+
+  @m_accepted.SET
+  def _setM_accepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWebEngineTooltipRequest::m_accepted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_accepted', value, bool)
+    #  writes the data member bool QQuickWebEngineTooltipRequest::m_accepted
+    self.uglySide.call(
+        'ritual_set_29QQuickWebEngineTooltipRequest10m_accepted', value,
+    )
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

@@ -326,3 +326,22 @@ QmlSensorReading *ritual_own_ZNK17QmlHumiditySensor13createReadingEv(
     const QmlHumiditySensor *self) {
   return self->QmlHumiditySensor::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QHumiditySensor * QmlHumiditySensor::m_sensor
+extern "C" Q_DECL_EXPORT
+QHumiditySensor *ritual_get_17QmlHumiditySensor8m_sensor(
+    QmlHumiditySensor *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QHumiditySensor * QmlHumiditySensor::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QmlHumiditySensor8m_sensor(
+    QmlHumiditySensor *self,
+    QHumiditySensor *value) {
+  self->m_sensor = value;
+}

@@ -640,3 +640,458 @@ QSGTexture *ritual_own_ZNK21QSGDefaultPainterNode7textureEv(
     const QSGDefaultPainterNode *self) {
   return self->QSGDefaultPainterNode::texture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGDefaultPainterNode::m_context
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_21QSGDefaultPainterNode9m_context(
+    QSGDefaultPainterNode *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGDefaultPainterNode::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode9m_context(
+    QSGDefaultPainterNode *self,
+    QSGDefaultRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QQuickPaintedItem::RenderTarget
+//      QSGDefaultPainterNode::m_preferredRenderTarget
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItem::RenderTarget ritual_get_21QSGDefaultPainterNode23m_preferredRenderTarget(
+    QSGDefaultPainterNode *self) {
+  return self->m_preferredRenderTarget;
+}
+
+//  writes the data member QQuickPaintedItem::RenderTarget
+//      QSGDefaultPainterNode::m_preferredRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode23m_preferredRenderTarget(
+    QSGDefaultPainterNode *self,
+    QQuickPaintedItem::RenderTarget value) {
+  self->m_preferredRenderTarget = value;
+}
+
+//  reads the data member QQuickPaintedItem::RenderTarget
+//      QSGDefaultPainterNode::m_actualRenderTarget
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItem::RenderTarget ritual_get_21QSGDefaultPainterNode20m_actualRenderTarget(
+    QSGDefaultPainterNode *self) {
+  return self->m_actualRenderTarget;
+}
+
+//  writes the data member QQuickPaintedItem::RenderTarget
+//      QSGDefaultPainterNode::m_actualRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode20m_actualRenderTarget(
+    QSGDefaultPainterNode *self,
+    QQuickPaintedItem::RenderTarget value) {
+  self->m_actualRenderTarget = value;
+}
+
+//  reads the data member QQuickPaintedItem * QSGDefaultPainterNode::m_item
+extern "C" Q_DECL_EXPORT
+QQuickPaintedItem *ritual_get_21QSGDefaultPainterNode6m_item(
+    QSGDefaultPainterNode *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickPaintedItem * QSGDefaultPainterNode::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode6m_item(
+    QSGDefaultPainterNode *self,
+    QQuickPaintedItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QImage QSGDefaultPainterNode::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_21QSGDefaultPainterNode7m_image(
+    QSGDefaultPainterNode *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QSGDefaultPainterNode::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode7m_image(
+    QSGDefaultPainterNode *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QSGPainterTexture *
+//      QSGDefaultPainterNode::m_texture
+extern "C" Q_DECL_EXPORT
+QSGPainterTexture *ritual_get_21QSGDefaultPainterNode9m_texture(
+    QSGDefaultPainterNode *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGPainterTexture *
+//      QSGDefaultPainterNode::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode9m_texture(
+    QSGDefaultPainterNode *self,
+    QSGPainterTexture *value) {
+  self->m_texture = value;
+}
+
+#if QT_CONFIG(opengl)
+//  reads the data member QOpenGLFramebufferObject *
+//      QSGDefaultPainterNode::m_fbo
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject *ritual_get_21QSGDefaultPainterNode5m_fbo(
+    QSGDefaultPainterNode *self) {
+  return self->m_fbo;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member QOpenGLFramebufferObject *
+//      QSGDefaultPainterNode::m_fbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode5m_fbo(
+    QSGDefaultPainterNode *self,
+    QOpenGLFramebufferObject *value) {
+  self->m_fbo = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  reads the data member QOpenGLFramebufferObject *
+//      QSGDefaultPainterNode::m_multisampledFbo
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject *ritual_get_21QSGDefaultPainterNode17m_multisampledFbo(
+    QSGDefaultPainterNode *self) {
+  return self->m_multisampledFbo;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member QOpenGLFramebufferObject *
+//      QSGDefaultPainterNode::m_multisampledFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode17m_multisampledFbo(
+    QSGDefaultPainterNode *self,
+    QOpenGLFramebufferObject *value) {
+  self->m_multisampledFbo = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  reads the data member QOpenGLPaintDevice *
+//      QSGDefaultPainterNode::m_gl_device
+extern "C" Q_DECL_EXPORT
+QOpenGLPaintDevice *ritual_get_21QSGDefaultPainterNode11m_gl_device(
+    QSGDefaultPainterNode *self) {
+  return self->m_gl_device;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member QOpenGLPaintDevice *
+//      QSGDefaultPainterNode::m_gl_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode11m_gl_device(
+    QSGDefaultPainterNode *self,
+    QOpenGLPaintDevice *value) {
+  self->m_gl_device = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  reads the data member QRhiTexture *
+//      QSGDefaultPainterNode::m_wrapperTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QSGDefaultPainterNode16m_wrapperTexture(
+    QSGDefaultPainterNode *self) {
+  return self->m_wrapperTexture;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member QRhiTexture *
+//      QSGDefaultPainterNode::m_wrapperTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode16m_wrapperTexture(
+    QSGDefaultPainterNode *self,
+    QRhiTexture *value) {
+  self->m_wrapperTexture = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  reads the data member QSize QSGDefaultPainterNode::m_fboSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QSGDefaultPainterNode9m_fboSize(
+    QSGDefaultPainterNode *self) {
+  return &self->m_fboSize;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member QSize QSGDefaultPainterNode::m_fboSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode9m_fboSize(
+    QSGDefaultPainterNode *self,
+    const QSize *value) {
+  self->m_fboSize = *value;
+}
+#endif  // QT_CONFIG(opengl)
+
+//  reads the data member QSize QSGDefaultPainterNode::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QSGDefaultPainterNode6m_size(
+    QSGDefaultPainterNode *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGDefaultPainterNode::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode6m_size(
+    QSGDefaultPainterNode *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QSize QSGDefaultPainterNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QSGDefaultPainterNode13m_textureSize(
+    QSGDefaultPainterNode *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize QSGDefaultPainterNode::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode13m_textureSize(
+    QSGDefaultPainterNode *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member QRect QSGDefaultPainterNode::m_dirtyRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_21QSGDefaultPainterNode11m_dirtyRect(
+    QSGDefaultPainterNode *self) {
+  return &self->m_dirtyRect;
+}
+
+//  writes the data member QRect QSGDefaultPainterNode::m_dirtyRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode11m_dirtyRect(
+    QSGDefaultPainterNode *self,
+    const QRect *value) {
+  self->m_dirtyRect = *value;
+}
+
+//  reads the data member QColor QSGDefaultPainterNode::m_fillColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QSGDefaultPainterNode11m_fillColor(
+    QSGDefaultPainterNode *self) {
+  return &self->m_fillColor;
+}
+
+//  writes the data member QColor QSGDefaultPainterNode::m_fillColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode11m_fillColor(
+    QSGDefaultPainterNode *self,
+    const QColor *value) {
+  self->m_fillColor = *value;
+}
+
+//  reads the data member qreal QSGDefaultPainterNode::m_contentsScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QSGDefaultPainterNode15m_contentsScale(
+    QSGDefaultPainterNode *self) {
+  return self->m_contentsScale;
+}
+
+//  writes the data member qreal QSGDefaultPainterNode::m_contentsScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode15m_contentsScale(
+    QSGDefaultPainterNode *self,
+    qreal value) {
+  self->m_contentsScale = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_dirtyContents
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode15m_dirtyContents(
+    QSGDefaultPainterNode *self) {
+  return self->m_dirtyContents;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_dirtyContents
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode15m_dirtyContents(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_dirtyContents = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_opaquePainting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode16m_opaquePainting(
+    QSGDefaultPainterNode *self) {
+  return self->m_opaquePainting;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_opaquePainting
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode16m_opaquePainting(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_opaquePainting = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_linear_filtering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode18m_linear_filtering(
+    QSGDefaultPainterNode *self) {
+  return self->m_linear_filtering;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_linear_filtering
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode18m_linear_filtering(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_linear_filtering = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_mipmapping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode12m_mipmapping(
+    QSGDefaultPainterNode *self) {
+  return self->m_mipmapping;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_mipmapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode12m_mipmapping(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_mipmapping = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_smoothPainting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode16m_smoothPainting(
+    QSGDefaultPainterNode *self) {
+  return self->m_smoothPainting;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_smoothPainting
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode16m_smoothPainting(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_smoothPainting = value;
+}
+
+#if QT_CONFIG(opengl)
+//  reads the data member bool QSGDefaultPainterNode::m_extensionsChecked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode19m_extensionsChecked(
+    QSGDefaultPainterNode *self) {
+  return self->m_extensionsChecked;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member bool QSGDefaultPainterNode::m_extensionsChecked
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode19m_extensionsChecked(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_extensionsChecked = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  reads the data member bool
+//      QSGDefaultPainterNode::m_multisamplingSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode24m_multisamplingSupported(
+    QSGDefaultPainterNode *self) {
+  return self->m_multisamplingSupported;
+}
+#endif  // QT_CONFIG(opengl)
+
+#if QT_CONFIG(opengl)
+//  writes the data member bool
+//      QSGDefaultPainterNode::m_multisamplingSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode24m_multisamplingSupported(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_multisamplingSupported = value;
+}
+#endif  // QT_CONFIG(opengl)
+
+//  reads the data member bool QSGDefaultPainterNode::m_fastFBOResizing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode17m_fastFBOResizing(
+    QSGDefaultPainterNode *self) {
+  return self->m_fastFBOResizing;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_fastFBOResizing
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode17m_fastFBOResizing(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_fastFBOResizing = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode15m_dirtyGeometry(
+    QSGDefaultPainterNode *self) {
+  return self->m_dirtyGeometry;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_dirtyGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode15m_dirtyGeometry(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_dirtyGeometry = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_dirtyRenderTarget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode19m_dirtyRenderTarget(
+    QSGDefaultPainterNode *self) {
+  return self->m_dirtyRenderTarget;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_dirtyRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode19m_dirtyRenderTarget(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_dirtyRenderTarget = value;
+}
+
+//  reads the data member bool QSGDefaultPainterNode::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSGDefaultPainterNode14m_dirtyTexture(
+    QSGDefaultPainterNode *self) {
+  return self->m_dirtyTexture;
+}
+
+//  writes the data member bool QSGDefaultPainterNode::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDefaultPainterNode14m_dirtyTexture(
+    QSGDefaultPainterNode *self,
+    bool value) {
+  self->m_dirtyTexture = value;
+}

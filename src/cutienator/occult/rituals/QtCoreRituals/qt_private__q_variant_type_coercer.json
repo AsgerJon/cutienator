@@ -10,6 +10,16 @@
     "ritual_ZN9QtPrivate19QVariantTypeCoercer6coerceERK8QVariantRK9QMetaType": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZN9QtPrivate19QVariantTypeCoercerD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate19QVariantTypeCoercerD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate19QVariantTypeCoercerC1Ev": ["address"],
+    "ritual_ZN9QtPrivate19QVariantTypeCoercerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9QtPrivate19QVariantTypeCoercer9converted": [
+      "address", "address"
+    ],
+    "ritual_set_9QtPrivate19QVariantTypeCoercer9converted": [
+      "nothing", "address", "address"
+    ]
   }
 }

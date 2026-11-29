@@ -11,6 +11,8 @@
     "ritual_ZN27QTextureCubeMapArrayForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27QTextureCubeMapArrayForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN27QTextureCubeMapArrayForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN27QTextureCubeMapArrayForeignC1Ev": ["address"],
+    "ritual_ZN27QTextureCubeMapArrayForeignC1ERKS_": ["address", "address"]
   }
 }

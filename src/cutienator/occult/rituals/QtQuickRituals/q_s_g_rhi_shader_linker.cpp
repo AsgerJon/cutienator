@@ -198,3 +198,83 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSGRhiShaderLinkerD1Ev(QSGRhiShaderLinker *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QSGRhiShaderLinker::QSGRhiShaderLinker()
+extern "C" Q_DECL_EXPORT
+QSGRhiShaderLinker *ritual_ZN18QSGRhiShaderLinkerC1Ev() {
+  return new QSGRhiShaderLinker();
+}
+
+//  QSGRhiShaderLinker::QSGRhiShaderLinker(const QSGRhiShaderLinker &other)
+extern "C" Q_DECL_EXPORT
+QSGRhiShaderLinker *ritual_ZN18QSGRhiShaderLinkerC1ERKS_(
+    const QSGRhiShaderLinker *other) {
+  return new QSGRhiShaderLinker(*other);
+}
+
+//  reads the data member bool QSGRhiShaderLinker::m_error
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSGRhiShaderLinker7m_error(QSGRhiShaderLinker *self) {
+  return self->m_error;
+}
+
+//  writes the data member bool QSGRhiShaderLinker::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiShaderLinker7m_error(
+    QSGRhiShaderLinker *self,
+    bool value) {
+  self->m_error = value;
+}
+
+//  reads the data member QShader QSGRhiShaderLinker::m_vs
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_18QSGRhiShaderLinker4m_vs(QSGRhiShaderLinker *self) {
+  return &self->m_vs;
+}
+
+//  writes the data member QShader QSGRhiShaderLinker::m_vs
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiShaderLinker4m_vs(
+    QSGRhiShaderLinker *self,
+    const QShader *value) {
+  self->m_vs = *value;
+}
+
+//  reads the data member QShader QSGRhiShaderLinker::m_fs
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_18QSGRhiShaderLinker4m_fs(QSGRhiShaderLinker *self) {
+  return &self->m_fs;
+}
+
+//  writes the data member QShader QSGRhiShaderLinker::m_fs
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiShaderLinker4m_fs(
+    QSGRhiShaderLinker *self,
+    const QShader *value) {
+  self->m_fs = *value;
+}
+
+//  reads the data member QHash<int, QVariant> QSGRhiShaderLinker::m_samplers
+extern "C" Q_DECL_EXPORT
+QHash<int, QVariant> *ritual_get_18QSGRhiShaderLinker10m_samplers(
+    QSGRhiShaderLinker *self) {
+  return &self->m_samplers;
+}
+
+//  writes the data member QHash<int, QVariant>
+//      QSGRhiShaderLinker::m_samplers
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiShaderLinker10m_samplers(
+    QSGRhiShaderLinker *self,
+    const QHash<int, QVariant> *value) {
+  self->m_samplers = *value;
+}

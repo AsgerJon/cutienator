@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
-from . import QJSEnginePrivate, QV4
+from ..QtCore import QHash, QList
+from . import QJSEnginePrivate, QQmlJS, QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -54,13 +56,19 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   -----------
 
   Every function of Qt's QQmlEnginePrivate that has a ritual and that Python
-  can call so far, 15 names in all: 'q_func', 'init',
+  can call so far, 16 names in all: 'q_func', 'init',
   '_qt_property_translationLanguage_offset', 'referenceScarceResources',
   'dereferenceScarceResources', 'offlineStorageDatabaseDirectory',
-  'sendQuit', 'sendExit', 'warning', 'get', 'designerMode',
-  'activateDesignerMode', 'valueTypeInstance', 'compilationUnitFromUrl',
-  'cleanupScarceResources'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'sendQuit', 'sendExit', 'warning', 'get', 'qmlErrorFromDiagnostics',
+  'designerMode', 'activateDesignerMode', 'valueTypeInstance',
+  'compilationUnitFromUrl', 'cleanupScarceResources'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlEnginePrivate that Python can read are attributes, 14 in all:
+  'propertyCapture', 'rootContext', 'profiler', 'outputWarningsToMsgLog',
+  'erroredBindings', 'inProgressCreations', 'workerScriptEngine', 'baseUrl',
+  'activeObjectCreator', 'scarceResourcesRefCount', 'offlineStoragePath',
+  'incubatorCount', 'incubationController', 'cachedValueTypeInstances'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,10 +89,6 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   - Qt's 'QQmlEnginePrivate *QQmlEnginePrivate::get(const
     QQmlRefPointer<QQmlContextData> &c)': names
     'QQmlRefPointer<QQmlContextData>', which has no cute class yet.
-  - Qt's 'QList<QQmlError> QQmlEnginePrivate::qmlErrorFromDiagnostics(const
-    QString &fileName, const QList<QQmlJS::DiagnosticMessage>
-    &diagnosticMessages)': names 'QList<QQmlJS::DiagnosticMessage>', which
-    has no cute class yet.
   - Qt's 'void QQmlEnginePrivate::executeRuntimeFunction(const QUrl &url,
     qsizetype functionIndex, QObject *thisObject, int argc, void **args,
     QMetaType *types)': takes a type Python has no way to hand over yet.
@@ -112,7 +116,7 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   What has no ritual
   ------------------
 
-  2 of the 37 functions Qt declares: 1 a template; 1 cannot be called and
+  2 of the 38 functions Qt declares: 1 a template; 1 cannot be called and
   cannot be called through the meta-object and cannot be copied.
 
   What to expect
@@ -129,9 +133,8 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   - Each name of Qt's QQmlEnginePrivate that has no cute function yet,
     'createBareContext', 'createComponentRootContext',
     'executeRuntimeFunction', 'imageProvider', 'incubate',
-    'qmlErrorFromDiagnostics', 'setInternalContext', 'singletonInstance',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'setInternalContext', 'singletonInstance', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlEnginePrivate, each a class in here as
@@ -150,9 +153,10 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     What exists
     -----------
 
-    No function of Qt's QQmlEnginePrivate::Incubator yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlEnginePrivate::Incubator yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlEnginePrivate::Incubator that Python can read are attributes, 1 in
+    all: 'next'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,6 +201,13 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlEnginePrivate::Incubator, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    next = Field()
 
     #  Virtual Variables
 
@@ -204,9 +215,43 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @next.GET
+    def _getNext(self) -> QIntrusiveListNode:
+      """
+      Reads Qt's data member 'QIntrusiveListNode
+      QQmlEnginePrivate::Incubator::next' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QQmlEnginePrivate::Incubator. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QIntrusiveListNode
+      #      QQmlEnginePrivate::Incubator::next
+      address = self.uglySide.call(
+          'ritual_get_17QQmlEnginePrivate9Incubator4next',
+      )
+      from . import QIntrusiveListNode
+      return QIntrusiveListNode._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @next.SET
+    def _setNext(self, value: QIntrusiveListNode) -> None:
+      """
+      Writes Qt's data member 'QIntrusiveListNode
+      QQmlEnginePrivate::Incubator::next'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QIntrusiveListNode
+      if not isinstance(value, QIntrusiveListNode):
+        raise TypeException('next', value, QIntrusiveListNode)
+      #  writes the data member QIntrusiveListNode
+      #      QQmlEnginePrivate::Incubator::next
+      self.uglySide.call(
+          'ritual_set_17QQmlEnginePrivate9Incubator4next',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,9 +261,61 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Incubator:
+      """
+      Gives a new QQmlEnginePrivate::Incubator made by Qt's copy constructor:
+      a C++ QQmlEnginePrivate::Incubator of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlEnginePrivate.Incubator(self)
+
+    def __deepcopy__(self, memo: dict) -> Incubator:
+      """As '__copy__': C++ copies a QQmlEnginePrivate::Incubator whole."""
+      return QQmlEnginePrivate.Incubator(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlEnginePrivate::Incubator::Incubator()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlengineprivate-incubator.html#Incubator
+      """
+      #  QQmlEnginePrivate::Incubator::Incubator()
+      self._noteCreation(QQmlEnginePrivate.Incubator, lambda: Rituals.call(
+          'ritual_ZN17QQmlEnginePrivate9IncubatorC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlEnginePrivate.Incubator) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlEnginePrivate::Incubator::Incubator(const
+      QQmlEnginePrivate::Incubator &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlengineprivate-incubator.html#Incubator
+
+      Parameters
+      ----------
+
+      other : QQmlEnginePrivate.Incubator
+        Passed on as a value: Qt reads the C++ QQmlEnginePrivate::Incubator,
+        which stays Python's own.
+      """
+      #  QQmlEnginePrivate::Incubator::Incubator(const
+      #      QQmlEnginePrivate::Incubator &other)
+      self._noteCreation(QQmlEnginePrivate.Incubator, lambda: Rituals.call(
+          'ritual_ZN17QQmlEnginePrivate9IncubatorC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -378,6 +475,48 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     return QQmlEnginePrivate._cuteAt(address)
 
   @staticmethod
+  @overload(str, QList[WAIT['QQmlJS.DiagnosticMessage']])
+  def qmlErrorFromDiagnostics(
+      fileName: str,
+      diagnosticMessages: QList[QQmlJS.DiagnosticMessage],
+  ) -> QList[QQmlError]:
+    """
+    Calls Qt's 'QList<QQmlError>
+    QQmlEnginePrivate::qmlErrorFromDiagnostics(const QString &fileName, const
+    QList<QQmlJS::DiagnosticMessage> &diagnosticMessages)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengineprivate.html#qmlErrorFromDiagnostics
+
+    Parameters
+    ----------
+
+    fileName : str
+      Passed on as it is: a QString is made of it for the call.
+
+    diagnosticMessages : QList[QQmlJS.DiagnosticMessage]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[QQmlError]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlError> QQmlEnginePrivate::qmlErrorFromDiagnostics(const
+    #      QString &fileName, const QList<QQmlJS::DiagnosticMessage>
+    #      &diagnosticMessages)
+    address = Rituals.call(
+        'ritual_ZN17QQmlEnginePrivate23qmlErrorFromDiagnosticsERK7QStringRK'
+        '5QListIN6QQmlJS17DiagnosticMessageEE',
+        fileName, CuteMixin._valueOf(diagnosticMessages),
+    )
+    from . import QQmlError
+    return QList[QQmlError]._cuteOwning(address)
+
+  @staticmethod
   def designerMode() -> bool:
     """
     Calls Qt's 'bool QQmlEnginePrivate::designerMode()'.
@@ -412,12 +551,200 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlEnginePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  propertyCapture = Field()
+  rootContext = Field()
+  profiler = Field()
+  outputWarningsToMsgLog = Field()
+  erroredBindings = Field()
+  inProgressCreations = Field()
+  workerScriptEngine = Field()
+  baseUrl = Field()
+  activeObjectCreator = Field()
+  scarceResourcesRefCount = Field()
+  offlineStoragePath = Field()
+  incubatorCount = Field()
+  incubationController = Field()
+  cachedValueTypeInstances = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @propertyCapture.GET
+  def _getPropertyCapture(self) -> Optional[QQmlPropertyCapture]:
+    """
+    Reads Qt's data member 'QQmlPropertyCapture *
+    QQmlEnginePrivate::propertyCapture'.
+    """
+    #  reads the data member QQmlPropertyCapture *
+    #      QQmlEnginePrivate::propertyCapture
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate15propertyCapture',
+    )
+    from . import QQmlPropertyCapture
+    return QQmlPropertyCapture._cuteAt(address)
+
+  @rootContext.GET
+  def _getRootContext(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QQmlContext * QQmlEnginePrivate::rootContext'.
+    """
+    #  reads the data member QQmlContext * QQmlEnginePrivate::rootContext
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate11rootContext',
+    )
+    from . import QQmlContext
+    return QQmlContext._cuteAt(address)
+
+  @profiler.GET
+  def _getProfiler(self) -> Optional[QQmlProfiler]:
+    """
+    Reads Qt's data member 'QQmlProfiler * QQmlEnginePrivate::profiler'.
+    """
+    #  reads the data member QQmlProfiler * QQmlEnginePrivate::profiler
+    address = self.uglySide.call('ritual_get_17QQmlEnginePrivate8profiler')
+    from . import QQmlProfiler
+    return QQmlProfiler._cuteAt(address)
+
+  @outputWarningsToMsgLog.GET
+  def _getOutputWarningsToMsgLog(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlEnginePrivate::outputWarningsToMsgLog'.
+    """
+    #  reads the data member bool QQmlEnginePrivate::outputWarningsToMsgLog
+    return self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate22outputWarningsToMsgLog',
+    )
+
+  @erroredBindings.GET
+  def _getErroredBindings(self) -> Optional[QQmlDelayedError]:
+    """
+    Reads Qt's data member 'QQmlDelayedError *
+    QQmlEnginePrivate::erroredBindings'.
+    """
+    #  reads the data member QQmlDelayedError *
+    #      QQmlEnginePrivate::erroredBindings
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate15erroredBindings',
+    )
+    from . import QQmlDelayedError
+    return QQmlDelayedError._cuteAt(address)
+
+  @inProgressCreations.GET
+  def _getInProgressCreations(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlEnginePrivate::inProgressCreations'.
+    """
+    #  reads the data member int QQmlEnginePrivate::inProgressCreations
+    return self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate19inProgressCreations',
+    )
+
+  @workerScriptEngine.GET
+  def _getWorkerScriptEngine(self) -> Optional[QThread]:
+    """
+    Reads Qt's data member 'QThread * QQmlEnginePrivate::workerScriptEngine'.
+    """
+    #  reads the data member QThread * QQmlEnginePrivate::workerScriptEngine
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate18workerScriptEngine',
+    )
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  @baseUrl.GET
+  def _getBaseUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlEnginePrivate::baseUrl' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlEnginePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQmlEnginePrivate::baseUrl
+    address = self.uglySide.call('ritual_get_17QQmlEnginePrivate7baseUrl')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @activeObjectCreator.GET
+  def _getActiveObjectCreator(self) -> Optional[QQmlObjectCreator]:
+    """
+    Reads Qt's data member 'QQmlObjectCreator *
+    QQmlEnginePrivate::activeObjectCreator'.
+    """
+    #  reads the data member QQmlObjectCreator *
+    #      QQmlEnginePrivate::activeObjectCreator
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate19activeObjectCreator',
+    )
+    from . import QQmlObjectCreator
+    return QQmlObjectCreator._cuteAt(address)
+
+  @scarceResourcesRefCount.GET
+  def _getScarceResourcesRefCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlEnginePrivate::scarceResourcesRefCount'.
+    """
+    #  reads the data member int QQmlEnginePrivate::scarceResourcesRefCount
+    return self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate23scarceResourcesRefCount',
+    )
+
+  @offlineStoragePath.GET
+  def _getOfflineStoragePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlEnginePrivate::offlineStoragePath'.
+    """
+    #  reads the data member QString QQmlEnginePrivate::offlineStoragePath
+    return self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate18offlineStoragePath',
+    )
+
+  @incubatorCount.GET
+  def _getIncubatorCount(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int QQmlEnginePrivate::incubatorCount'.
+    """
+    #  reads the data member unsigned int QQmlEnginePrivate::incubatorCount
+    return self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate14incubatorCount',
+    )
+
+  @incubationController.GET
+  def _getIncubationController(self) -> Optional[QQmlIncubationController]:
+    """
+    Reads Qt's data member 'QQmlIncubationController *
+    QQmlEnginePrivate::incubationController'.
+    """
+    #  reads the data member QQmlIncubationController *
+    #      QQmlEnginePrivate::incubationController
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate20incubationController',
+    )
+    from . import QQmlIncubationController
+    return QQmlIncubationController._cuteAt(address)
+
+  @cachedValueTypeInstances.GET
+  def _getCachedValueTypeInstances(self) -> QHash[int, QQmlGadgetPtrWrapper]:
+    """
+    Reads Qt's data member 'QHash<int, QQmlGadgetPtrWrapper *>
+    QQmlEnginePrivate::cachedValueTypeInstances' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlEnginePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QQmlGadgetPtrWrapper *>
+    #      QQmlEnginePrivate::cachedValueTypeInstances
+    address = self.uglySide.call(
+        'ritual_get_17QQmlEnginePrivate24cachedValueTypeInstances',
+    )
+    from . import QQmlGadgetPtrWrapper
+    return QHash[int, QQmlGadgetPtrWrapper]._cuteInside(address, self)
 
   def offlineStorageDatabaseDirectory(self) -> str:
     """
@@ -442,6 +769,228 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @propertyCapture.SET
+  def _setPropertyCapture(self, value: QQmlPropertyCapture) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCapture *
+    QQmlEnginePrivate::propertyCapture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlPropertyCapture
+    if not isinstance(value, (QQmlPropertyCapture, NoneType)):
+      raise TypeException(
+          'propertyCapture', value, QQmlPropertyCapture, NoneType)
+    #  writes the data member QQmlPropertyCapture *
+    #      QQmlEnginePrivate::propertyCapture
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate15propertyCapture',
+        self._addressOf(value),
+    )
+
+  @rootContext.SET
+  def _setRootContext(self, value: QQmlContext) -> None:
+    """
+    Writes Qt's data member 'QQmlContext * QQmlEnginePrivate::rootContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlContext
+    if not isinstance(value, (QQmlContext, NoneType)):
+      raise TypeException('rootContext', value, QQmlContext, NoneType)
+    #  writes the data member QQmlContext * QQmlEnginePrivate::rootContext
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate11rootContext',
+        self._addressOf(value),
+    )
+
+  @profiler.SET
+  def _setProfiler(self, value: QQmlProfiler) -> None:
+    """
+    Writes Qt's data member 'QQmlProfiler * QQmlEnginePrivate::profiler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlProfiler
+    if not isinstance(value, (QQmlProfiler, NoneType)):
+      raise TypeException('profiler', value, QQmlProfiler, NoneType)
+    #  writes the data member QQmlProfiler * QQmlEnginePrivate::profiler
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate8profiler', self._addressOf(value),
+    )
+
+  @outputWarningsToMsgLog.SET
+  def _setOutputWarningsToMsgLog(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlEnginePrivate::outputWarningsToMsgLog'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('outputWarningsToMsgLog', value, bool)
+    #  writes the data member bool QQmlEnginePrivate::outputWarningsToMsgLog
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate22outputWarningsToMsgLog', value,
+    )
+
+  @erroredBindings.SET
+  def _setErroredBindings(self, value: QQmlDelayedError) -> None:
+    """
+    Writes Qt's data member 'QQmlDelayedError *
+    QQmlEnginePrivate::erroredBindings'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlDelayedError
+    if not isinstance(value, (QQmlDelayedError, NoneType)):
+      raise TypeException(
+          'erroredBindings', value, QQmlDelayedError, NoneType)
+    #  writes the data member QQmlDelayedError *
+    #      QQmlEnginePrivate::erroredBindings
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate15erroredBindings',
+        self._addressOf(value),
+    )
+
+  @inProgressCreations.SET
+  def _setInProgressCreations(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlEnginePrivate::inProgressCreations'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inProgressCreations', value, int)
+    #  writes the data member int QQmlEnginePrivate::inProgressCreations
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate19inProgressCreations', value,
+    )
+
+  @workerScriptEngine.SET
+  def _setWorkerScriptEngine(self, value: QThread) -> None:
+    """
+    Writes Qt's data member 'QThread *
+    QQmlEnginePrivate::workerScriptEngine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThread
+    if not isinstance(value, (QThread, NoneType)):
+      raise TypeException('workerScriptEngine', value, QThread, NoneType)
+    #  writes the data member QThread * QQmlEnginePrivate::workerScriptEngine
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate18workerScriptEngine',
+        self._addressOf(value),
+    )
+
+  @baseUrl.SET
+  def _setBaseUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlEnginePrivate::baseUrl'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('baseUrl', value, QUrl)
+    #  writes the data member QUrl QQmlEnginePrivate::baseUrl
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate7baseUrl', self._valueOf(value),
+    )
+
+  @activeObjectCreator.SET
+  def _setActiveObjectCreator(self, value: QQmlObjectCreator) -> None:
+    """
+    Writes Qt's data member 'QQmlObjectCreator *
+    QQmlEnginePrivate::activeObjectCreator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlObjectCreator
+    if not isinstance(value, (QQmlObjectCreator, NoneType)):
+      raise TypeException(
+          'activeObjectCreator', value, QQmlObjectCreator, NoneType)
+    #  writes the data member QQmlObjectCreator *
+    #      QQmlEnginePrivate::activeObjectCreator
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate19activeObjectCreator',
+        self._addressOf(value),
+    )
+
+  @scarceResourcesRefCount.SET
+  def _setScarceResourcesRefCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlEnginePrivate::scarceResourcesRefCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scarceResourcesRefCount', value, int)
+    #  writes the data member int QQmlEnginePrivate::scarceResourcesRefCount
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate23scarceResourcesRefCount', value,
+    )
+
+  @offlineStoragePath.SET
+  def _setOfflineStoragePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlEnginePrivate::offlineStoragePath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('offlineStoragePath', value, str)
+    #  writes the data member QString QQmlEnginePrivate::offlineStoragePath
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate18offlineStoragePath', value,
+    )
+
+  @incubatorCount.SET
+  def _setIncubatorCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int QQmlEnginePrivate::incubatorCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('incubatorCount', value, int)
+    #  writes the data member unsigned int QQmlEnginePrivate::incubatorCount
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate14incubatorCount', value,
+    )
+
+  @incubationController.SET
+  def _setIncubationController(
+      self,
+      value: QQmlIncubationController,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubationController *
+    QQmlEnginePrivate::incubationController'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlIncubationController
+    if not isinstance(value, (QQmlIncubationController, NoneType)):
+      raise TypeException(
+          'incubationController', value, QQmlIncubationController, NoneType)
+    #  writes the data member QQmlIncubationController *
+    #      QQmlEnginePrivate::incubationController
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate20incubationController',
+        self._addressOf(value),
+    )
+
+  @cachedValueTypeInstances.SET
+  def _setCachedValueTypeInstances(
+      self,
+      value: QHash[int, QQmlGadgetPtrWrapper],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QQmlGadgetPtrWrapper *>
+    QQmlEnginePrivate::cachedValueTypeInstances'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlGadgetPtrWrapper
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QQmlGadgetPtrWrapper](value)
+    if not isinstance(value, QHash[int, QQmlGadgetPtrWrapper]):
+      raise TypeException(
+          'cachedValueTypeInstances', value, QHash[int, QQmlGadgetPtrWrapper])
+    #  writes the data member QHash<int, QQmlGadgetPtrWrapper *>
+    #      QQmlEnginePrivate::cachedValueTypeInstances
+    self.uglySide.call(
+        'ritual_set_17QQmlEnginePrivate24cachedValueTypeInstances',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -453,6 +1002,20 @@ class QQmlEnginePrivate(QJSEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlEnginePrivate::QQmlEnginePrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlengineprivate.html#QQmlEnginePrivate
+    """
+    #  QQmlEnginePrivate::QQmlEnginePrivate()
+    self._noteCreation(QQmlEnginePrivate, lambda: Rituals.call(
+        'ritual_ZN17QQmlEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -874,22 +1437,6 @@ class QQmlEnginePrivate(QJSEnginePrivate):
         "QQmlEnginePrivate::incubate(QQmlIncubator &a0, const "
         "QQmlRefPointer<QQmlContextData> &a1)': names "
         "'QQmlRefPointer<QQmlContextData>', which has no cute class yet.")
-
-  @staticmethod
-  def qmlErrorFromDiagnostics(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlError> QQmlEnginePrivate::qmlErrorFromDiagnostics(const
-    QString &fileName, const QList<QQmlJS::DiagnosticMessage>
-    &diagnosticMessages)': names 'QList<QQmlJS::DiagnosticMessage>', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlEnginePrivate.qmlErrorFromDiagnostics' has no cute function "
-        "yet. Qt's 'QList<QQmlError> "
-        "QQmlEnginePrivate::qmlErrorFromDiagnostics(const QString "
-        "&fileName, const QList<QQmlJS::DiagnosticMessage> "
-        "&diagnosticMessages)': names 'QList<QQmlJS::DiagnosticMessage>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def setInternalContext(*__, **_) -> Never:

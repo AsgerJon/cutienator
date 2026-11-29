@@ -150,3 +150,79 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDateTimePrivate__QDateTime_Data(QDateTime::Data *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qtimezone.h>
+
+//  QDateTimePrivate::QDateTimePrivate()
+extern "C" Q_DECL_EXPORT
+QDateTimePrivate *ritual_ZN16QDateTimePrivateC1Ev() {
+  return new QDateTimePrivate();
+}
+
+//  QDateTimePrivate::QDateTimePrivate(const QDateTimePrivate &other)
+extern "C" Q_DECL_EXPORT
+QDateTimePrivate *ritual_ZN16QDateTimePrivateC1ERKS_(
+    const QDateTimePrivate *other) {
+  return new QDateTimePrivate(*other);
+}
+
+//  reads the data member StatusFlags QDateTimePrivate::m_status
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QDateTimePrivate8m_status(QDateTimePrivate *self) {
+  return static_cast<int>(self->m_status.toInt());
+}
+
+//  writes the data member StatusFlags QDateTimePrivate::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePrivate8m_status(
+    QDateTimePrivate *self,
+    int value) {
+  self->m_status = QFlags<QDateTimePrivate::StatusFlag>::fromInt(value);
+}
+
+//  reads the data member qint64 QDateTimePrivate::m_msecs
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_16QDateTimePrivate7m_msecs(QDateTimePrivate *self) {
+  return self->m_msecs;
+}
+
+//  writes the data member qint64 QDateTimePrivate::m_msecs
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePrivate7m_msecs(
+    QDateTimePrivate *self,
+    qint64 value) {
+  self->m_msecs = value;
+}
+
+//  reads the data member int QDateTimePrivate::m_offsetFromUtc
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QDateTimePrivate15m_offsetFromUtc(QDateTimePrivate *self) {
+  return self->m_offsetFromUtc;
+}
+
+//  writes the data member int QDateTimePrivate::m_offsetFromUtc
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePrivate15m_offsetFromUtc(
+    QDateTimePrivate *self,
+    int value) {
+  self->m_offsetFromUtc = value;
+}
+
+//  reads the data member QTimeZone QDateTimePrivate::m_timeZone
+extern "C" Q_DECL_EXPORT
+QTimeZone *ritual_get_16QDateTimePrivate10m_timeZone(
+    QDateTimePrivate *self) {
+  return &self->m_timeZone;
+}
+
+//  writes the data member QTimeZone QDateTimePrivate::m_timeZone
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDateTimePrivate10m_timeZone(
+    QDateTimePrivate *self,
+    const QTimeZone *value) {
+  self->m_timeZone = *value;
+}

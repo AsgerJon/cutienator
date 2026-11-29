@@ -14,7 +14,8 @@ from . import DependencyTree, HeaderReader
 from .ritual_experts import (AddressExpert, CallExpert, CharsExpert,
                              ConditionExpert, CopyExpert, CppText,
                              CuteClassExpert, DurationExpert, EnumExpert,
-                             FlagsExpert, FunctionAddressExpert,
+                             FieldExpert, FlagsExpert,
+                             FunctionAddressExpert,
                              HeldValueExpert,
                              ListExpert, MapExpert, MetaExpert,
                              MovedExpert, NothingExpert, NullExpert,
@@ -1076,12 +1077,31 @@ class RitualGenerator:
     barred = self._findBarred(record)
     written, unwritten = [], []  # type: List[Record], List[Tuple[str, str]]
     access = 'private' if record.get('tagUsed') == 'class' else 'public'
-    for member in record.get('inner', ()):
+    #  The constructors the compiler writes itself, which it may or may
+    #  not have noted among the members: the plain one and the copying
+    #  one; see 'findMadeConstructors'.
+    made = self.findMadeConstructors()
+    members = [
+        *(m for m in record.get('inner', ()) if not m.get('isImplicit')),
+        *made,
+    ]
+    for member in members:
       kind = member.get('kind')
       if kind == 'AccessSpecDecl':
         access = member['access']
         continue
       if member.get('isImplicit'):
+        #  Made by the compiler, which makes it for everybody.
+        plan = self._planFunction(member)
+        reason = self._findReason(plan, member, 'public', abstract, barred)
+        if reason:
+          unwritten.append((plan['function'], reason))
+        else:
+          written.append(plan)
+        continue
+      if kind == 'FieldDecl':
+        #  A data member: read and written by rituals of its own; see
+        #  'FieldExpert'.
         continue
       if kind == 'FunctionTemplateDecl':
         infoSpec = """a template: a pattern and no single function"""
@@ -1128,6 +1148,17 @@ class RitualGenerator:
         unwritten.append((plan['function'], reason))
       else:
         written.append(plan)
+      listed = self._findListedMember(member)
+      if listed is not None and not reason:
+        #  The same function once more, with a list in the place of an
+        #  address and a count; see '_findListedMember'.
+        counted, other = listed
+        plan = self._planFunction(other, counted=counted)
+        reason = self._findReason(plan, other, access, abstract, barred)
+        if reason:
+          unwritten.append((plan['function'], reason))
+        else:
+          written.append(plan)
     if className in self._getTypeTables()['copyable']:
       declared = [m.get('kind') for m in record.get('inner', ())
                   if not m.get('isImplicit')]
@@ -1137,6 +1168,11 @@ class RitualGenerator:
     #  the first, the ritual that gives where that part of an object is.
     for baseName in self.getFurtherBases():
       written.append(self._planCast(baseName))
+    #  Each data member of the class gets the ritual that reads it and,
+    #  where C++ lets it be changed, the one that writes it.
+    fieldPlans, fieldReasons = self.getExpert(FieldExpert).planFields()
+    written.extend(fieldPlans)
+    unwritten.extend(fieldReasons)
     #  A class with a C++ class of ours gets the ritual that hands a
     #  Python function over, and one for each function of its own that
     #  runs just that function.
@@ -1284,6 +1320,10 @@ class RitualGenerator:
     className = self.getClassName()
     fileExpert = self.getExpert(RitualFileExpert)
     own, hidden = kwargs.get('own', False), kwargs.get('hidden', False)
+    #  For a function written with a list in the place of an address and
+    #  a count, as 'drawPoints(const QPointF *points, int pointCount)':
+    #  the name of each such list, with the type of the count.
+    counted = kwargs.get('counted') or dict()
     if kwargs.get('friend', False):
       kind = 'friend'
     else:
@@ -1384,6 +1424,11 @@ class RitualGenerator:
         takenType, handed, needed = expert.writeTaken(name, written, passing)
         needs.extend(needed)
         takes.append((name, takenType))
+        if name in counted:
+          #  A list in the place of an address and a count: Qt is handed
+          #  where its elements begin, and how many there are.
+          handed = '%s->constData(), %s(%s->size())' % (
+              name, counted[name], name)
         passed.append(handed)
       sigil.append(passing['word'])
     opening, closing = '', ');'
@@ -1454,9 +1499,11 @@ class RitualGenerator:
       else:
         given, opening, closing, needed = expert.writeGiven(given, giving)
         needs.extend(needed)
+    prefix = '_own' if own else ''
+    if counted:
+      prefix = '_listed'
     plan = dict(
-        ritualName='ritual%s%s' % (
-            '_own' if own else '', member.get('mangledName', '')),
+        ritualName='ritual%s%s' % (prefix, member.get('mangledName', '')),
         function=shown, kind=kind, gives=given, takes=(*takes,),
         sigil=(gives, *sigil), needs=(*dict.fromkeys(needs),),
         unknownTypes=(*dict.fromkeys(unknown),),
@@ -1467,6 +1514,13 @@ class RitualGenerator:
         explicit=self._isExplicit(member) if kind == 'constructor' else (
             None),
     )
+    if counted:
+      plan['listedFrom'] = 'ritual%s' % member.get('mangledName', '')
+    #  Whether the compiler writes the function itself; see
+    #  'CallExpert.canBeCalled'.
+    plan['madeByCompiler'] = True if (
+        member.get('isImplicit')
+        or member.get('explicitlyDefaulted') == 'default') else False
     if kind == 'destructor':
       body = ['  delete self;']
     else:
@@ -1519,12 +1573,7 @@ class RitualGenerator:
     """
     className = self.getClassName()
     words = className.split('::')
-    pieces = ['%d%s' % (len(word), word) for word in words]
-    place = self.getDependencyTree().getAnonymousPlace(
-        className, self.getPartName())
-    if place is not None:
-      pieces.insert(place, '12_GLOBAL__N_1')
-    lengths = ''.join(pieces)
+    lengths = ''.join(self.getNamePieces())
     plan = dict(
         ritualName='ritual_ZN%sD1Ev' % lengths,
         function='%s::~%s()' % (className, words[-1]),
@@ -1537,6 +1586,138 @@ class RitualGenerator:
     fileExpert = self.getExpert(RitualFileExpert)
     plan['text'] = fileExpert.writeRitual(plan, ['  delete self;'])
     return plan
+
+  def getNamePieces(self) -> List[str]:
+    """
+    Gives the words of the class name as the compiler writes them in its
+    own name of a function of the class: each word with its length in
+    front, as ['9QTextEdit', '14ExtraSelection']. A class in an
+    anonymous namespace has that namespace among them, as the compiler
+    names it, '12_GLOBAL__N_1'; see 'DependencyTree.getAnonymousPlace'.
+    """
+    className = self.getClassName()
+    pieces = ['%d%s' % (len(word), word) for word in className.split('::')]
+    place = self.getDependencyTree().getAnonymousPlace(
+        className, self.getPartName())
+    if place is not None:
+      pieces.insert(place, '12_GLOBAL__N_1')
+    return pieces
+
+  def findMadeConstructors(self) -> Records:
+    """
+    Gives the constructors the compiler writes itself for the class, as
+    records of the compiler's kind, each marked 'isImplicit': the plain
+    one, for a class that declares no constructor at all, and the one
+    copying an object, for a class C++ can copy that declares none. The
+    compiler writes them wherever they are used, so a ritual makes the
+    object by them as by any constructor written in a header file.
+
+    The compiler notes such a constructor among the members only where
+    something in the header uses it, so it is made here from what the
+    compiler notes of the class as a whole, under the name the compiler
+    gives it: '_ZN6QColorC1ERKS_' for 'QColor(const QColor &)', whose
+    'S_' stands for the class, written once already, and 'S0_' for a
+    class in another, as 'QTextEdit::ExtraSelection'. The constructor
+    that moves a value about to be thrown away is not among them: Python
+    throws no value away.
+    """
+    className = self.getClassName()
+    record = self._readRecord(className)
+    data = record.get('definitionData') or dict()
+    ownName = className.split('::')[-1]
+    constructors = [
+        m for m in record.get('inner', ())
+        if isinstance(m, dict) and m.get('kind') == 'CXXConstructorDecl']
+    declared = [m for m in constructors if not m.get('isImplicit')]
+    copying = re.compile(
+        r'^void \(const (?:[\w:]+::)?%s &\)' % re.escape(ownName))
+    made = []  # type: List[Record]
+    pieces = self.getNamePieces()
+    lengths = ''.join(pieces)
+    plain = data.get('defaultCtor') or dict()
+    if not declared and plain.get('exists'):
+      made.append(self._createMadeMember('_ZN%sC1Ev' % lengths, ()))
+    copyable = className in self._getTypeTables()['copyable']
+    copies = [
+        m for m in declared
+        if copying.match(m.get('type', dict()).get('qualType', ''))]
+    hasConst = (data.get('copyCtor') or dict()).get('implicitHasConstParam')
+    if copyable and not copies and hasConst:
+      itself = 'S_' if len(pieces) == 1 else 'S%d_' % (len(pieces) - 2)
+      made.append(self._createMadeMember(
+          '_ZN%sC1ERK%s' % (lengths, itself),
+          (('other', 'const %s &' % className),)))
+    return (*made,)
+
+  def _createMadeMember(
+      self,
+      compilerName: str,
+      parameters: Tuple[Tuple[str, str], ...],
+  ) -> Record:
+    """
+    Gives the record of a constructor the compiler writes itself, as the
+    compiler would note it: its own name for it, what it takes, and the
+    place of the class, so that the constructor stands under the '#if'
+    lines of the class alone and is not taken for 'explicit'.
+    """
+    className = self.getClassName()
+    record = self._readRecord(className)
+    place = dict(record.get('loc') or dict())
+    taken = ', '.join(cppType for _, cppType in parameters)
+    return dict(
+        kind='CXXConstructorDecl', name=className.split('::')[-1],
+        isImplicit=True, mangledName=compilerName,
+        type=dict(qualType='void (%s)' % taken),
+        loc=place, range=dict(begin=dict(place), end=dict(place)),
+        inner=[
+            dict(kind='ParmVarDecl', name=name, type=dict(qualType=cppType))
+            for name, cppType in parameters],
+    )
+
+  def _findListedMember(self, member: Record) -> Optional[Tuple[Any, Any]]:
+    """
+    Gives, for a function taking the address of objects of a class
+    together with how many there are, as 'drawPoints(const QPointF
+    *points, int pointCount)', the record of the same function with a
+    list of that class in the place of the two: 'const QList<QPointF>
+    &points'. A ritual of it hands Qt where the elements of the list
+    begin and how many there are, so Python passes a list, and nothing
+    can tell Qt a count the list does not have. The record comes with
+    the name of each such list and the type of its count. Gives None
+    for a function with no such pair; see 'ListExpert.findCounted'.
+    """
+    pairs = ListExpert.findCounted(member)
+    if not pairs:
+      return None
+    copyable = self._getTypeTables()['copyable']
+    parameters = [
+        child for child in member.get('inner', ())
+        if isinstance(child, dict) and child.get('kind') == 'ParmVarDecl']
+    dropped, replaced, counted = set(), dict(), dict()
+    for addressAt, countAt, element in pairs:
+      spelled = self._followAliases(self._spellOutside(element))
+      if spelled not in copyable:
+        continue
+      address = parameters[addressAt]
+      name = address.get('name', '') or 'a%d' % addressAt
+      replaced[addressAt] = dict(
+          kind='ParmVarDecl', name=name,
+          type=dict(qualType='const QList<%s> &' % spelled))
+      dropped.add(countAt)
+      counted[name] = parameters[countAt]['type']['qualType']
+    if not counted:
+      return None
+    inner, place = [], 0
+    for child in member.get('inner', ()):
+      if not isinstance(child, dict) or child.get('kind') != 'ParmVarDecl':
+        inner.append(child)
+        continue
+      if place in replaced:
+        inner.append(replaced[place])
+      elif place not in dropped:
+        inner.append(child)
+      place += 1
+    return counted, dict(member, inner=inner)
 
   def _findReason(
       self,

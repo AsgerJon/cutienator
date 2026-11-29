@@ -658,3 +658,48 @@ bool ritual_take_Qt3DExtras_DistanceFieldTextRenderer(
     void *call) {
   return static_cast<CuteQt3DExtras_DistanceFieldTextRenderer *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DExtras::DistanceFieldTextRenderer *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DExtras::DistanceFieldTextRenderer *> *ritual_list_make_Qt3DExtras__DistanceFieldTextRenderer_ptr() {
+  return new QList<Qt3DExtras::DistanceFieldTextRenderer *>();
+}
+
+//  void QList<Qt3DExtras::DistanceFieldTextRenderer *>::append(const
+//      Qt3DExtras::DistanceFieldTextRenderer * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DExtras__DistanceFieldTextRenderer_ptr(
+    QList<Qt3DExtras::DistanceFieldTextRenderer *> *self,
+    Qt3DExtras::DistanceFieldTextRenderer *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DExtras::DistanceFieldTextRenderer *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DExtras__DistanceFieldTextRenderer_ptr(
+    const QList<Qt3DExtras::DistanceFieldTextRenderer *> *self) {
+  return self->size();
+}
+
+//  const Qt3DExtras::DistanceFieldTextRenderer *
+//      &QList<Qt3DExtras::DistanceFieldTextRenderer *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::DistanceFieldTextRenderer *ritual_list_at_Qt3DExtras__DistanceFieldTextRenderer_ptr(
+    const QList<Qt3DExtras::DistanceFieldTextRenderer *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DExtras::DistanceFieldTextRenderer *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DExtras__DistanceFieldTextRenderer_ptr(
+    QList<Qt3DExtras::DistanceFieldTextRenderer *> *self) {
+  delete self;
+}

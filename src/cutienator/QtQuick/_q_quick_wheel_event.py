@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,10 @@ class QQuickWheelEvent(QObject):
   can call so far, 14 names in all: 'metaObject', 'tr', 'reset',
   'pointingDevice', 'x', 'y', 'angleDelta', 'pixelDelta', 'buttons',
   'modifiers', 'phase', 'inverted', 'isAccepted', 'setAccepted'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickWheelEvent that Python can read are attributes, 10 in all: '_device',
+  '_x', '_y', '_angleDelta', '_pixelDelta', '_buttons', '_modifiers',
+  '_phase', '_inverted', '_accepted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +149,133 @@ class QQuickWheelEvent(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWheelEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _device = Field()
+  _x = Field()
+  _y = Field()
+  _angleDelta = Field()
+  _pixelDelta = Field()
+  _buttons = Field()
+  _modifiers = Field()
+  _phase = Field()
+  _inverted = Field()
+  _accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_device.GET
+  def _getDevice(self) -> Optional[QPointingDevice]:
+    """
+    Reads Qt's data member 'const QPointingDevice *
+    QQuickWheelEvent::_device'.
+    """
+    #  reads the data member const QPointingDevice *
+    #      QQuickWheelEvent::_device
+    address = self.uglySide.call('ritual_get_16QQuickWheelEvent7_device')
+    from ..QtGui import QPointingDevice
+    return QPointingDevice._cuteAt(address)
+
+  @_x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWheelEvent::_x'.
+    """
+    #  reads the data member qreal QQuickWheelEvent::_x
+    return self.uglySide.call('ritual_get_16QQuickWheelEvent2_x')
+
+  @_y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickWheelEvent::_y'.
+    """
+    #  reads the data member qreal QQuickWheelEvent::_y
+    return self.uglySide.call('ritual_get_16QQuickWheelEvent2_y')
+
+  @_angleDelta.GET
+  def _getAngleDelta(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QQuickWheelEvent::_angleDelta' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickWheelEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QQuickWheelEvent::_angleDelta
+    address = self.uglySide.call(
+        'ritual_get_16QQuickWheelEvent11_angleDelta',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @_pixelDelta.GET
+  def _getPixelDelta(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QQuickWheelEvent::_pixelDelta' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickWheelEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QQuickWheelEvent::_pixelDelta
+    address = self.uglySide.call(
+        'ritual_get_16QQuickWheelEvent11_pixelDelta',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @_buttons.GET
+  def _getButtons(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons QQuickWheelEvent::_buttons'.
+    """
+    #  reads the data member Qt::MouseButtons QQuickWheelEvent::_buttons
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_16QQuickWheelEvent8_buttons',
+    ))
+
+  @_modifiers.GET
+  def _getModifiers(self) -> Qt.KeyboardModifiers:
+    """
+    Reads Qt's data member 'Qt::KeyboardModifiers
+    QQuickWheelEvent::_modifiers'.
+    """
+    #  reads the data member Qt::KeyboardModifiers
+    #      QQuickWheelEvent::_modifiers
+    return Qt.KeyboardModifiers(self.uglySide.call(
+        'ritual_get_16QQuickWheelEvent10_modifiers',
+    ))
+
+  @_phase.GET
+  def _getPhase(self) -> Qt.ScrollPhase:
+    """
+    Reads Qt's data member 'Qt::ScrollPhase QQuickWheelEvent::_phase'.
+    """
+    #  reads the data member Qt::ScrollPhase QQuickWheelEvent::_phase
+    return Qt.ScrollPhase(self.uglySide.call(
+        'ritual_get_16QQuickWheelEvent6_phase',
+    ))
+
+  @_inverted.GET
+  def _getInverted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWheelEvent::_inverted'.
+    """
+    #  reads the data member bool QQuickWheelEvent::_inverted
+    return self.uglySide.call('ritual_get_16QQuickWheelEvent9_inverted')
+
+  @_accepted.GET
+  def _getAccepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickWheelEvent::_accepted'.
+    """
+    #  reads the data member bool QQuickWheelEvent::_accepted
+    return self.uglySide.call('ritual_get_16QQuickWheelEvent9_accepted')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -298,6 +424,131 @@ class QQuickWheelEvent(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_device.SET
+  def _setDevice(self, value: QPointingDevice) -> None:
+    """
+    Writes Qt's data member 'const QPointingDevice *
+    QQuickWheelEvent::_device'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from ..QtGui import QPointingDevice
+    if not isinstance(value, (QPointingDevice, NoneType)):
+      raise TypeException('_device', value, QPointingDevice, NoneType)
+    #  writes the data member const QPointingDevice *
+    #      QQuickWheelEvent::_device
+    self.uglySide.call(
+        'ritual_set_16QQuickWheelEvent7_device', self._addressOf(value),
+    )
+
+  @_x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWheelEvent::_x'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_x', value, int, float)
+    #  writes the data member qreal QQuickWheelEvent::_x
+    self.uglySide.call('ritual_set_16QQuickWheelEvent2_x', value)
+
+  @_y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickWheelEvent::_y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_y', value, int, float)
+    #  writes the data member qreal QQuickWheelEvent::_y
+    self.uglySide.call('ritual_set_16QQuickWheelEvent2_y', value)
+
+  @_angleDelta.SET
+  def _setAngleDelta(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QQuickWheelEvent::_angleDelta'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('_angleDelta', value, QPoint)
+    #  writes the data member QPoint QQuickWheelEvent::_angleDelta
+    self.uglySide.call(
+        'ritual_set_16QQuickWheelEvent11_angleDelta', self._valueOf(value),
+    )
+
+  @_pixelDelta.SET
+  def _setPixelDelta(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QQuickWheelEvent::_pixelDelta'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('_pixelDelta', value, QPoint)
+    #  writes the data member QPoint QQuickWheelEvent::_pixelDelta
+    self.uglySide.call(
+        'ritual_set_16QQuickWheelEvent11_pixelDelta', self._valueOf(value),
+    )
+
+  @_buttons.SET
+  def _setButtons(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons QQuickWheelEvent::_buttons'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('_buttons', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons QQuickWheelEvent::_buttons
+    self.uglySide.call('ritual_set_16QQuickWheelEvent8_buttons', value.value)
+
+  @_modifiers.SET
+  def _setModifiers(self, value: Qt.KeyboardModifiers) -> None:
+    """
+    Writes Qt's data member 'Qt::KeyboardModifiers
+    QQuickWheelEvent::_modifiers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.KeyboardModifiers):
+      raise TypeException('_modifiers', value, Qt.KeyboardModifiers)
+    #  writes the data member Qt::KeyboardModifiers
+    #      QQuickWheelEvent::_modifiers
+    self.uglySide.call(
+        'ritual_set_16QQuickWheelEvent10_modifiers', value.value,
+    )
+
+  @_phase.SET
+  def _setPhase(self, value: Qt.ScrollPhase) -> None:
+    """
+    Writes Qt's data member 'Qt::ScrollPhase QQuickWheelEvent::_phase'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ScrollPhase):
+      raise TypeException('_phase', value, Qt.ScrollPhase)
+    #  writes the data member Qt::ScrollPhase QQuickWheelEvent::_phase
+    self.uglySide.call('ritual_set_16QQuickWheelEvent6_phase', value.value)
+
+  @_inverted.SET
+  def _setInverted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWheelEvent::_inverted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_inverted', value, bool)
+    #  writes the data member bool QQuickWheelEvent::_inverted
+    self.uglySide.call('ritual_set_16QQuickWheelEvent9_inverted', value)
+
+  @_accepted.SET
+  def _setAccepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickWheelEvent::_accepted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_accepted', value, bool)
+    #  writes the data member bool QQuickWheelEvent::_accepted
+    self.uglySide.call('ritual_set_16QQuickWheelEvent9_accepted', value)
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

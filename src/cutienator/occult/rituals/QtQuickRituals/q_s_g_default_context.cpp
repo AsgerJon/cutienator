@@ -1092,3 +1092,56 @@ int ritual_own_ZNK17QSGDefaultContext16shaderSourceTypeEv(
   return static_cast<int>(
       self->QSGDefaultContext::shaderSourceType().toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGContext::AntialiasingMethod
+//      QSGDefaultContext::m_antialiasingMethod
+extern "C" Q_DECL_EXPORT
+QSGContext::AntialiasingMethod ritual_get_17QSGDefaultContext20m_antialiasingMethod(
+    QSGDefaultContext *self) {
+  return self->m_antialiasingMethod;
+}
+
+//  writes the data member QSGContext::AntialiasingMethod
+//      QSGDefaultContext::m_antialiasingMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGDefaultContext20m_antialiasingMethod(
+    QSGDefaultContext *self,
+    QSGContext::AntialiasingMethod value) {
+  self->m_antialiasingMethod = value;
+}
+
+//  reads the data member bool QSGDefaultContext::m_distanceFieldDisabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSGDefaultContext23m_distanceFieldDisabled(
+    QSGDefaultContext *self) {
+  return self->m_distanceFieldDisabled;
+}
+
+//  writes the data member bool QSGDefaultContext::m_distanceFieldDisabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGDefaultContext23m_distanceFieldDisabled(
+    QSGDefaultContext *self,
+    bool value) {
+  self->m_distanceFieldDisabled = value;
+}
+
+//  reads the data member bool
+//      QSGDefaultContext::m_distanceFieldAntialiasingDecided
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSGDefaultContext34m_distanceFieldAntialiasingDecided(
+    QSGDefaultContext *self) {
+  return self->m_distanceFieldAntialiasingDecided;
+}
+
+//  writes the data member bool
+//      QSGDefaultContext::m_distanceFieldAntialiasingDecided
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSGDefaultContext34m_distanceFieldAntialiasingDecided(
+    QSGDefaultContext *self,
+    bool value) {
+  self->m_distanceFieldAntialiasingDecided = value;
+}

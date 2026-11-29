@@ -77,6 +77,42 @@
     ],
     "ritual_own_ZN24QQuick3DDirectionalLight17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_24QQuick3DDirectionalLight11m_csmSplit1": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DDirectionalLight11m_csmSplit1": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DDirectionalLight11m_csmSplit2": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DDirectionalLight11m_csmSplit2": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DDirectionalLight11m_csmSplit3": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DDirectionalLight11m_csmSplit3": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DDirectionalLight14m_csmNumSplits": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuick3DDirectionalLight14m_csmNumSplits": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DDirectionalLight15m_csmBlendRatio": [
+      "float", "address"
+    ],
+    "ritual_set_24QQuick3DDirectionalLight15m_csmBlendRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_24QQuick3DDirectionalLight21m_lockShadowmapTexels": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DDirectionalLight21m_lockShadowmapTexels": [
+      "nothing", "address", "bool"
     ]
   }
 }

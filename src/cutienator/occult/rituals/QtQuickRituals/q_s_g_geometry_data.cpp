@@ -56,3 +56,20 @@ void ritual_ZN15QSGGeometryData19clearDirtyIndexDataEPK11QSGGeometry(
     const QSGGeometry *g) {
   QSGGeometryData::clearDirtyIndexData(g);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGGeometryData::QSGGeometryData()
+extern "C" Q_DECL_EXPORT
+QSGGeometryData *ritual_ZN15QSGGeometryDataC1Ev() {
+  return new QSGGeometryData();
+}
+
+//  QSGGeometryData::QSGGeometryData(const QSGGeometryData &other)
+extern "C" Q_DECL_EXPORT
+QSGGeometryData *ritual_ZN15QSGGeometryDataC1ERKS_(
+    const QSGGeometryData *other) {
+  return new QSGGeometryData(*other);
+}

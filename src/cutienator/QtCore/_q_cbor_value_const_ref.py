@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -67,7 +69,9 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'concreteType',
   'concreteBoolean', 'concreteDouble', 'concreteIntegral',
   'concreteByteArray', 'concreteString', 'concreteStringView'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QCborValueConstRef that Python can read are attributes, 2 in all: 'd', 'i';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -514,12 +518,37 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCborValueConstRef, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
+  i = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QCborContainerPrivate]:
+    """
+    Reads Qt's data member 'QCborContainerPrivate * QCborValueConstRef::d'.
+    """
+    #  reads the data member QCborContainerPrivate * QCborValueConstRef::d
+    address = self.uglySide.call('ritual_get_18QCborValueConstRef1d')
+    from . import QCborContainerPrivate
+    return QCborContainerPrivate._cuteAt(address)
+
+  @i.GET
+  def _getI(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QCborValueConstRef::i'.
+    """
+    #  reads the data member qsizetype QCborValueConstRef::i
+    return self.uglySide.call('ritual_get_18QCborValueConstRef1i')
 
   def type(self) -> QCborValue.Type:
     """
@@ -1368,6 +1397,31 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QCborContainerPrivate) -> None:
+    """
+    Writes Qt's data member 'QCborContainerPrivate * QCborValueConstRef::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCborContainerPrivate
+    if not isinstance(value, (QCborContainerPrivate, NoneType)):
+      raise TypeException('d', value, QCborContainerPrivate, NoneType)
+    #  writes the data member QCborContainerPrivate * QCborValueConstRef::d
+    self.uglySide.call(
+        'ritual_set_18QCborValueConstRef1d', self._addressOf(value),
+    )
+
+  @i.SET
+  def _setI(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QCborValueConstRef::i'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('i', value, int)
+    #  writes the data member qsizetype QCborValueConstRef::i
+    self.uglySide.call('ritual_set_18QCborValueConstRef1i', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1375,6 +1429,18 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCborValueConstRef:
+    """
+    Gives a new QCborValueConstRef made by Qt's copy constructor: a C++
+    QCborValueConstRef of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCborValueConstRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QCborValueConstRef:
+    """As '__copy__': C++ copies a QCborValueConstRef whole."""
+    return QCborValueConstRef(self)
 
   @overload(str)
   def __getitem__(self, key: str) -> QCborValue:

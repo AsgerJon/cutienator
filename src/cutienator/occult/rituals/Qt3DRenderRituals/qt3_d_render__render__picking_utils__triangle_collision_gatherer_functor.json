@@ -16,6 +16,24 @@
     ],
     "ritual_drop_Qt3DRender_Render_PickingUtils_TriangleCollisionGathererFunctor__Qt3DRender_Render_PickingUtils_HitList": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctorC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctorC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor20m_frontFaceRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor20m_frontFaceRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor19m_backFaceRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils32TriangleCollisionGathererFunctor19m_backFaceRequested": [
+      "nothing", "address", "bool"
     ]
   }
 }

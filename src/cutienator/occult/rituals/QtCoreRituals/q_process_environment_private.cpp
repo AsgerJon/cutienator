@@ -202,3 +202,35 @@ void ritual_ZN26QProcessEnvironmentPrivateD1Ev(
 
 #endif  // QT_CONFIG(processenvironment)
 #endif  // QT_CONFIG(processenvironment)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(processenvironment)
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+#if defined(Q_OS_UNIX)
+//  reads the data member NameHash QProcessEnvironmentPrivate::nameMap
+extern "C" Q_DECL_EXPORT
+QHash<QString, QByteArray> *ritual_get_26QProcessEnvironmentPrivate7nameMap(
+    QProcessEnvironmentPrivate *self) {
+  return &self->nameMap;
+}
+#endif  // defined(Q_OS_UNIX)
+
+#if defined(Q_OS_UNIX)
+//  writes the data member NameHash QProcessEnvironmentPrivate::nameMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProcessEnvironmentPrivate7nameMap(
+    QProcessEnvironmentPrivate *self,
+    const QHash<QString, QByteArray> *value) {
+  self->nameMap = *value;
+}
+#endif  // defined(Q_OS_UNIX)
+
+#endif  // QT_CONFIG(processenvironment)
+#endif  // QT_CONFIG(processenvironment)

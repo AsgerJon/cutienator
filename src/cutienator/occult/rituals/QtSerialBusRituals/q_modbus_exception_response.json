@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZN24QModbusExceptionResponse15setFunctionCodeEN10QModbusPdu12FunctionCodeE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_ZN24QModbusExceptionResponseC1ERKS_": ["address", "address"]
   }
 }

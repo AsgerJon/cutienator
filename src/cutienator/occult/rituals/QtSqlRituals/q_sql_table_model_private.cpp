@@ -432,3 +432,166 @@ int ritual_own_ZNK21QSqlTableModelPrivate11nameToIndexERK7QString(
 
 #endif  // QT_CONFIG(sqlmodel)
 #endif  // QT_CONFIG(sqlmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sqlmodel)
+#if QT_CONFIG(sqlmodel)
+#include <QtSql/qsqldatabase.h>
+
+//  reads the data member QSqlDatabase QSqlTableModelPrivate::db
+extern "C" Q_DECL_EXPORT
+QSqlDatabase *ritual_get_21QSqlTableModelPrivate2db(
+    QSqlTableModelPrivate *self) {
+  return &self->db;
+}
+
+//  writes the data member QSqlDatabase QSqlTableModelPrivate::db
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate2db(
+    QSqlTableModelPrivate *self,
+    const QSqlDatabase *value) {
+  self->db = *value;
+}
+
+//  reads the data member int QSqlTableModelPrivate::sortColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSqlTableModelPrivate10sortColumn(
+    QSqlTableModelPrivate *self) {
+  return self->sortColumn;
+}
+
+//  writes the data member int QSqlTableModelPrivate::sortColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate10sortColumn(
+    QSqlTableModelPrivate *self,
+    int value) {
+  self->sortColumn = value;
+}
+
+//  reads the data member Qt::SortOrder QSqlTableModelPrivate::sortOrder
+extern "C" Q_DECL_EXPORT
+Qt::SortOrder ritual_get_21QSqlTableModelPrivate9sortOrder(
+    QSqlTableModelPrivate *self) {
+  return self->sortOrder;
+}
+
+//  writes the data member Qt::SortOrder QSqlTableModelPrivate::sortOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate9sortOrder(
+    QSqlTableModelPrivate *self,
+    Qt::SortOrder value) {
+  self->sortOrder = value;
+}
+
+//  reads the data member QSqlTableModel::EditStrategy
+//      QSqlTableModelPrivate::strategy
+extern "C" Q_DECL_EXPORT
+QSqlTableModel::EditStrategy ritual_get_21QSqlTableModelPrivate8strategy(
+    QSqlTableModelPrivate *self) {
+  return self->strategy;
+}
+
+//  writes the data member QSqlTableModel::EditStrategy
+//      QSqlTableModelPrivate::strategy
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate8strategy(
+    QSqlTableModelPrivate *self,
+    QSqlTableModel::EditStrategy value) {
+  self->strategy = value;
+}
+
+//  reads the data member bool QSqlTableModelPrivate::busyInsertingRows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSqlTableModelPrivate17busyInsertingRows(
+    QSqlTableModelPrivate *self) {
+  return self->busyInsertingRows;
+}
+
+//  writes the data member bool QSqlTableModelPrivate::busyInsertingRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate17busyInsertingRows(
+    QSqlTableModelPrivate *self,
+    bool value) {
+  self->busyInsertingRows = value;
+}
+
+//  reads the data member QSqlQuery QSqlTableModelPrivate::editQuery
+extern "C" Q_DECL_EXPORT
+QSqlQuery *ritual_get_21QSqlTableModelPrivate9editQuery(
+    QSqlTableModelPrivate *self) {
+  return &self->editQuery;
+}
+
+//  writes the data member QSqlQuery QSqlTableModelPrivate::editQuery
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate9editQuery(
+    QSqlTableModelPrivate *self,
+    const QSqlQuery *value) {
+  self->editQuery = *value;
+}
+
+//  reads the data member QSqlIndex QSqlTableModelPrivate::primaryIndex
+extern "C" Q_DECL_EXPORT
+QSqlIndex *ritual_get_21QSqlTableModelPrivate12primaryIndex(
+    QSqlTableModelPrivate *self) {
+  return &self->primaryIndex;
+}
+
+//  writes the data member QSqlIndex QSqlTableModelPrivate::primaryIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate12primaryIndex(
+    QSqlTableModelPrivate *self,
+    const QSqlIndex *value) {
+  self->primaryIndex = *value;
+}
+
+//  reads the data member QString QSqlTableModelPrivate::tableName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSqlTableModelPrivate9tableName(
+    QSqlTableModelPrivate *self) {
+  return new QString(self->tableName);
+}
+
+//  writes the data member QString QSqlTableModelPrivate::tableName
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate9tableName(
+    QSqlTableModelPrivate *self,
+    const QString *value) {
+  self->tableName = *value;
+}
+
+//  reads the data member QString QSqlTableModelPrivate::filter
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSqlTableModelPrivate6filter(
+    QSqlTableModelPrivate *self) {
+  return new QString(self->filter);
+}
+
+//  writes the data member QString QSqlTableModelPrivate::filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate6filter(
+    QSqlTableModelPrivate *self,
+    const QString *value) {
+  self->filter = *value;
+}
+
+//  reads the data member QString QSqlTableModelPrivate::autoColumn
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSqlTableModelPrivate10autoColumn(
+    QSqlTableModelPrivate *self) {
+  return new QString(self->autoColumn);
+}
+
+//  writes the data member QString QSqlTableModelPrivate::autoColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlTableModelPrivate10autoColumn(
+    QSqlTableModelPrivate *self,
+    const QString *value) {
+  self->autoColumn = *value;
+}
+
+#endif  // QT_CONFIG(sqlmodel)
+#endif  // QT_CONFIG(sqlmodel)

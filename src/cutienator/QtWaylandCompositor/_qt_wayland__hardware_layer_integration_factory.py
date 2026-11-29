@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -42,8 +43,7 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtWayland::HardwareLayerIntegrationFactory that has
   a ritual and that Python can call so far, 2 names in all: 'keys', 'create'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,9 +174,64 @@ class HardwareLayerIntegrationFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> HardwareLayerIntegrationFactory:
+    """
+    Gives a new QtWayland::HardwareLayerIntegrationFactory made by Qt's copy
+    constructor: a C++ QtWayland::HardwareLayerIntegrationFactory of its own,
+    which Python owns, holding what this one holds.
+    """
+    return HardwareLayerIntegrationFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> HardwareLayerIntegrationFactory:
+    """As '__copy__': C++ copies a QtWayland::HardwareLayerIntegrationFactory whole."""
+    return HardwareLayerIntegrationFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtWayland::HardwareLayerIntegrationFactory::
+    HardwareLayerIntegrationFactory()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-hardwarelayerintegrationfactory.html
+    """
+    #  QtWayland::HardwareLayerIntegrationFactory::
+    #      HardwareLayerIntegrationFactory()
+    self._noteCreation(HardwareLayerIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: HardwareLayerIntegrationFactory) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtWayland::HardwareLayerIntegrationFactory::
+    HardwareLayerIntegrationFactory(const
+    QtWayland::HardwareLayerIntegrationFactory &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtwayland-hardwarelayerintegrationfactory.html
+
+    Parameters
+    ----------
+
+    other : HardwareLayerIntegrationFactory
+      Passed on as a value: Qt reads the C++
+      QtWayland::HardwareLayerIntegrationFactory, which stays Python's own.
+    """
+    #  QtWayland::HardwareLayerIntegrationFactory::
+    #      HardwareLayerIntegrationFactory(const
+    #      QtWayland::HardwareLayerIntegrationFactory &other)
+    self._noteCreation(HardwareLayerIntegrationFactory, lambda: Rituals.call(
+        'ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -125,3 +125,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QRhiVertexInputLayoutD1Ev(QRhiVertexInputLayout *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiVertexInputLayout::QRhiVertexInputLayout(const QRhiVertexInputLayout
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputLayout *ritual_ZN21QRhiVertexInputLayoutC1ERKS_(
+    const QRhiVertexInputLayout *other) {
+  return new QRhiVertexInputLayout(*other);
+}

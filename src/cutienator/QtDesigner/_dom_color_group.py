@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomColorGroup that has a ritual and that Python can
   call so far, 6 names in all: 'read', 'write', 'elementColorRole',
   'setElementColorRole', 'elementColor', 'setElementColor'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  DomColorGroup that Python can read are attributes, 3 in all: 'm_children',
+  'm_colorRole', 'm_color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +91,54 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomColorGroup, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_colorRole = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomColorGroup::m_children'.
+    """
+    #  reads the data member uint DomColorGroup::m_children
+    return self.uglySide.call('ritual_get_13DomColorGroup10m_children')
+
+  @m_colorRole.GET
+  def _getM_colorRole(self) -> QList[DomColorRole]:
+    """
+    Reads Qt's data member 'QList<DomColorRole *> DomColorGroup::m_colorRole'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DomColorGroup. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomColorRole *> DomColorGroup::m_colorRole
+    address = self.uglySide.call('ritual_get_13DomColorGroup11m_colorRole')
+    from . import DomColorRole
+    return QList[DomColorRole]._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QList[DomColor]:
+    """
+    Reads Qt's data member 'QList<DomColor *> DomColorGroup::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomColorGroup. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomColor *> DomColorGroup::m_color
+    address = self.uglySide.call('ritual_get_13DomColorGroup7m_color')
+    from . import DomColor
+    return QList[DomColor]._cuteInside(address, self)
 
   def elementColorRole(self) -> QList[DomColorRole]:
     """
@@ -135,6 +181,51 @@ class DomColorGroup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomColorGroup::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomColorGroup::m_children
+    self.uglySide.call('ritual_set_13DomColorGroup10m_children', value)
+
+  @m_colorRole.SET
+  def _setM_colorRole(self, value: QList[DomColorRole]) -> None:
+    """
+    Writes Qt's data member 'QList<DomColorRole *>
+    DomColorGroup::m_colorRole'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomColorRole
+    if isinstance(value, (list, tuple)):
+      value = QList[DomColorRole](value)
+    if not isinstance(value, QList[DomColorRole]):
+      raise TypeException('m_colorRole', value, QList[DomColorRole])
+    #  writes the data member QList<DomColorRole *>
+    #      DomColorGroup::m_colorRole
+    self.uglySide.call(
+        'ritual_set_13DomColorGroup11m_colorRole', self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QList[DomColor]) -> None:
+    """
+    Writes Qt's data member 'QList<DomColor *> DomColorGroup::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColor
+    if isinstance(value, (list, tuple)):
+      value = QList[DomColor](value)
+    if not isinstance(value, QList[DomColor]):
+      raise TypeException('m_color', value, QList[DomColor])
+    #  writes the data member QList<DomColor *> DomColorGroup::m_color
+    self.uglySide.call(
+        'ritual_set_13DomColorGroup7m_color', self._valueOf(value),
+    )
 
   @overload(QList[DomColorRole])
   def setElementColorRole(self, a: QList[DomColorRole]) -> None:

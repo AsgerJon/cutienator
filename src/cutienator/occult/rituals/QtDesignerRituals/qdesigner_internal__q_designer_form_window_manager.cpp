@@ -517,3 +517,24 @@ void ritual_own_ZN18qdesigner_internal26QDesignerFormWindowManager16showPluginDi
     qdesigner_internal::QDesignerFormWindowManager *self) {
   self->qdesigner_internal::QDesignerFormWindowManager::showPluginDialog();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void *
+//      qdesigner_internal::QDesignerFormWindowManager::m_unused
+extern "C" Q_DECL_EXPORT
+void *ritual_get_18qdesigner_internal26QDesignerFormWindowManager8m_unused(
+    qdesigner_internal::QDesignerFormWindowManager *self) {
+  return self->m_unused;
+}
+
+//  writes the data member void *
+//      qdesigner_internal::QDesignerFormWindowManager::m_unused
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal26QDesignerFormWindowManager8m_unused(
+    qdesigner_internal::QDesignerFormWindowManager *self,
+    void *value) {
+  self->m_unused = value;
+}

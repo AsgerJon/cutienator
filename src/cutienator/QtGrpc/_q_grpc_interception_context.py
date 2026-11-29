@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -26,6 +28,10 @@ else:
   QAbstractGrpcChannel = WAIT['QAbstractGrpcChannel']
   QGrpcOperationContext = WAIT['QGrpcOperationContext']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   """
@@ -38,7 +44,9 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QGrpcInterceptionContext that has a ritual and that
   Python can call so far, 5 names in all: 'version', 'channel', 'descriptor',
   'callOptions', 'operationId'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGrpcInterceptionContext that Python
+  can read are attributes, 3 in all: 'm_version', 'm_channel',
+  'm_operationContext'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +89,59 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGrpcInterceptionContext, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_version = Field()
+  m_channel = Field()
+  m_operationContext = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_version.GET
+  def _getM_version(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGrpcInterceptionContext::m_version'.
+    """
+    #  reads the data member const quint32
+    #      QGrpcInterceptionContext::m_version
+    return self.uglySide.call(
+        'ritual_get_24QGrpcInterceptionContext9m_version',
+    )
+
+  @m_channel.GET
+  def _getM_channel(self) -> Optional[QAbstractGrpcChannel]:
+    """
+    Reads Qt's data member 'const QAbstractGrpcChannel *
+    QGrpcInterceptionContext::m_channel'.
+    """
+    #  reads the data member const QAbstractGrpcChannel *
+    #      QGrpcInterceptionContext::m_channel
+    address = self.uglySide.call(
+        'ritual_get_24QGrpcInterceptionContext9m_channel',
+    )
+    from . import QAbstractGrpcChannel
+    return QAbstractGrpcChannel._cuteAt(address)
+
+  @m_operationContext.GET
+  def _getM_operationContext(self) -> Optional[QGrpcOperationContext]:
+    """
+    Reads Qt's data member 'QGrpcOperationContext *
+    QGrpcInterceptionContext::m_operationContext'.
+    """
+    #  reads the data member QGrpcOperationContext *
+    #      QGrpcInterceptionContext::m_operationContext
+    address = self.uglySide.call(
+        'ritual_get_24QGrpcInterceptionContext18m_operationContext',
+    )
+    from . import QGrpcOperationContext
+    return QGrpcOperationContext._cuteAt(address)
 
   def version(self) -> int:
     """
@@ -180,6 +235,41 @@ class QGrpcInterceptionContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_channel.SET
+  def _setM_channel(self, value: QAbstractGrpcChannel) -> None:
+    """
+    Writes Qt's data member 'const QAbstractGrpcChannel *
+    QGrpcInterceptionContext::m_channel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstractGrpcChannel
+    if not isinstance(value, (QAbstractGrpcChannel, NoneType)):
+      raise TypeException('m_channel', value, QAbstractGrpcChannel, NoneType)
+    #  writes the data member const QAbstractGrpcChannel *
+    #      QGrpcInterceptionContext::m_channel
+    self.uglySide.call(
+        'ritual_set_24QGrpcInterceptionContext9m_channel',
+        self._addressOf(value),
+    )
+
+  @m_operationContext.SET
+  def _setM_operationContext(self, value: QGrpcOperationContext) -> None:
+    """
+    Writes Qt's data member 'QGrpcOperationContext *
+    QGrpcInterceptionContext::m_operationContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGrpcOperationContext
+    if not isinstance(value, (QGrpcOperationContext, NoneType)):
+      raise TypeException(
+          'm_operationContext', value, QGrpcOperationContext, NoneType)
+    #  writes the data member QGrpcOperationContext *
+    #      QGrpcInterceptionContext::m_operationContext
+    self.uglySide.call(
+        'ritual_set_24QGrpcInterceptionContext18m_operationContext',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

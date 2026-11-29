@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class ZoomView(QGraphicsView):
   'zoomFactor', 'isZoomContextMenuEnabled', 'setZoomContextMenuEnabled',
   'scene', 'zoomMenu', 'scrollPosition', 'setScrollPosition',
   'scrollToOrigin', 'setZoom', 'showContextMenu', 'contextMenuEvent',
-  'applyZoom'. It can be made from Python, in 1 way; see '__init__'.
+  'applyZoom'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's qdesigner_internal::ZoomView that Python can read are
+  attributes, 5 in all: 'm_scene', 'm_zoom', 'm_zoomFactor',
+  'm_zoomContextMenuEnabled', 'm_zoomMenu'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +177,82 @@ class ZoomView(QGraphicsView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ZoomView, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_scene = Field()
+  m_zoom = Field()
+  m_zoomFactor = Field()
+  m_zoomContextMenuEnabled = Field()
+  m_zoomMenu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[QGraphicsScene]:
+    """
+    Reads Qt's data member 'QGraphicsScene *
+    qdesigner_internal::ZoomView::m_scene'.
+    """
+    #  reads the data member QGraphicsScene *
+    #      qdesigner_internal::ZoomView::m_scene
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ZoomView7m_scene',
+    )
+    from ..QtWidgets import QGraphicsScene
+    return QGraphicsScene._cuteAt(address)
+
+  @m_zoom.GET
+  def _getM_zoom(self) -> int:
+    """
+    Reads Qt's data member 'int qdesigner_internal::ZoomView::m_zoom'.
+    """
+    #  reads the data member int qdesigner_internal::ZoomView::m_zoom
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ZoomView6m_zoom',
+    )
+
+  @m_zoomFactor.GET
+  def _getM_zoomFactor(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    qdesigner_internal::ZoomView::m_zoomFactor'.
+    """
+    #  reads the data member qreal qdesigner_internal::ZoomView::m_zoomFactor
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ZoomView12m_zoomFactor',
+    )
+
+  @m_zoomContextMenuEnabled.GET
+  def _getM_zoomContextMenuEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ZoomView::m_zoomContextMenuEnabled'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ZoomView::m_zoomContextMenuEnabled
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ZoomView24m_zoomContextMenuEnabled',
+    )
+
+  @m_zoomMenu.GET
+  def _getM_zoomMenu(self) -> Optional[qdesigner_internal.ZoomMenu]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ZoomMenu *
+    qdesigner_internal::ZoomView::m_zoomMenu'.
+    """
+    #  reads the data member ZoomMenu *
+    #      qdesigner_internal::ZoomView::m_zoomMenu
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal8ZoomView10m_zoomMenu',
+    )
+    return qdesigner_internal.ZoomMenu._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -262,6 +337,84 @@ class ZoomView(QGraphicsView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scene.SET
+  def _setM_scene(self, value: QGraphicsScene) -> None:
+    """
+    Writes Qt's data member 'QGraphicsScene *
+    qdesigner_internal::ZoomView::m_scene'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsScene
+    if not isinstance(value, (QGraphicsScene, NoneType)):
+      raise TypeException('m_scene', value, QGraphicsScene, NoneType)
+    #  writes the data member QGraphicsScene *
+    #      qdesigner_internal::ZoomView::m_scene
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ZoomView7m_scene',
+        self._addressOf(value),
+    )
+
+  @m_zoom.SET
+  def _setM_zoom(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int qdesigner_internal::ZoomView::m_zoom'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_zoom', value, int)
+    #  writes the data member int qdesigner_internal::ZoomView::m_zoom
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ZoomView6m_zoom', value,
+    )
+
+  @m_zoomFactor.SET
+  def _setM_zoomFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    qdesigner_internal::ZoomView::m_zoomFactor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zoomFactor', value, int, float)
+    #  writes the data member qreal
+    #      qdesigner_internal::ZoomView::m_zoomFactor
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ZoomView12m_zoomFactor', value,
+    )
+
+  @m_zoomContextMenuEnabled.SET
+  def _setM_zoomContextMenuEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ZoomView::m_zoomContextMenuEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_zoomContextMenuEnabled', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ZoomView::m_zoomContextMenuEnabled
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ZoomView24m_zoomContextMenuEnabled',
+        value,
+    )
+
+  @m_zoomMenu.SET
+  def _setM_zoomMenu(self, value: qdesigner_internal.ZoomMenu) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ZoomMenu *
+    qdesigner_internal::ZoomView::m_zoomMenu'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ZoomMenu, NoneType)):
+      raise TypeException(
+          'm_zoomMenu', value, qdesigner_internal.ZoomMenu, NoneType)
+    #  writes the data member ZoomMenu *
+    #      qdesigner_internal::ZoomView::m_zoomMenu
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal8ZoomView10m_zoomMenu',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setZoomContextMenuEnabled(self, e: bool) -> None:

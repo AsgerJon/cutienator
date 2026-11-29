@@ -93,3 +93,64 @@ int ritual_ZNK14QObjectPrivate14ConnectionData17signalVectorCountEv(
     const QObjectPrivate::ConnectionData *self) {
   return self->signalVectorCount();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  QObjectPrivate::ConnectionData::ConnectionData()
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::ConnectionData *ritual_ZN14QObjectPrivate14ConnectionDataC1Ev() {
+  return new QObjectPrivate::ConnectionData();
+}
+
+//  reads the data member QAtomicInt QObjectPrivate::ConnectionData::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QObjectPrivate14ConnectionData3ref(
+    QObjectPrivate::ConnectionData *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QObjectPrivate::ConnectionData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate14ConnectionData3ref(
+    QObjectPrivate::ConnectionData *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member Connection *
+//      QObjectPrivate::ConnectionData::senders
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::Connection *ritual_get_14QObjectPrivate14ConnectionData7senders(
+    QObjectPrivate::ConnectionData *self) {
+  return self->senders;
+}
+
+//  writes the data member Connection *
+//      QObjectPrivate::ConnectionData::senders
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate14ConnectionData7senders(
+    QObjectPrivate::ConnectionData *self,
+    QObjectPrivate::Connection *value) {
+  self->senders = value;
+}
+
+//  reads the data member Sender *
+//      QObjectPrivate::ConnectionData::currentSender
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::Sender *ritual_get_14QObjectPrivate14ConnectionData13currentSender(
+    QObjectPrivate::ConnectionData *self) {
+  return self->currentSender;
+}
+
+//  writes the data member Sender *
+//      QObjectPrivate::ConnectionData::currentSender
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate14ConnectionData13currentSender(
+    QObjectPrivate::ConnectionData *self,
+    QObjectPrivate::Sender *value) {
+  self->currentSender = value;
+}

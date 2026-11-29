@@ -27,6 +27,23 @@
       "bool", "address", "address"
     ],
     "ritual_ZN23QTreeWidgetItemIterator6d_funcEv": ["address", "address"],
-    "ritual_ZNK23QTreeWidgetItemIterator6d_funcEv": ["address", "address"]
+    "ritual_ZNK23QTreeWidgetItemIterator6d_funcEv": ["address", "address"],
+    "ritual_get_23QTreeWidgetItemIterator7current": ["address", "address"],
+    "ritual_set_23QTreeWidgetItemIterator7current": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QTreeWidgetItemIterator5flags": ["int", "address"],
+    "ritual_set_23QTreeWidgetItemIterator5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QTreeWidgetItemIterator_ptr": ["address"],
+    "ritual_list_add_QTreeWidgetItemIterator_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QTreeWidgetItemIterator_ptr": ["long long", "address"],
+    "ritual_list_at_QTreeWidgetItemIterator_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QTreeWidgetItemIterator_ptr": ["nothing", "address"]
   }
 }

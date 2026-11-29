@@ -591,3 +591,71 @@ bool ritual_own_ZN15QGles2SwapChain14createOrResizeEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QSurface * QGles2SwapChain::surface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_15QGles2SwapChain7surface(QGles2SwapChain *self) {
+  return self->surface;
+}
+
+//  writes the data member QSurface * QGles2SwapChain::surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGles2SwapChain7surface(
+    QGles2SwapChain *self,
+    QSurface *value) {
+  self->surface = value;
+}
+
+//  reads the data member QSize QGles2SwapChain::pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_15QGles2SwapChain9pixelSize(QGles2SwapChain *self) {
+  return &self->pixelSize;
+}
+
+//  writes the data member QSize QGles2SwapChain::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGles2SwapChain9pixelSize(
+    QGles2SwapChain *self,
+    const QSize *value) {
+  self->pixelSize = *value;
+}
+
+//  reads the data member QGles2SwapChainTimestamps
+//      QGles2SwapChain::timestamps
+extern "C" Q_DECL_EXPORT
+QGles2SwapChainTimestamps *ritual_get_15QGles2SwapChain10timestamps(
+    QGles2SwapChain *self) {
+  return &self->timestamps;
+}
+
+//  writes the data member QGles2SwapChainTimestamps
+//      QGles2SwapChain::timestamps
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGles2SwapChain10timestamps(
+    QGles2SwapChain *self,
+    const QGles2SwapChainTimestamps *value) {
+  self->timestamps = *value;
+}
+
+//  reads the data member int QGles2SwapChain::currentTimestampPairIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QGles2SwapChain25currentTimestampPairIndex(
+    QGles2SwapChain *self) {
+  return self->currentTimestampPairIndex;
+}
+
+//  writes the data member int QGles2SwapChain::currentTimestampPairIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGles2SwapChain25currentTimestampPairIndex(
+    QGles2SwapChain *self,
+    int value) {
+  self->currentTimestampPairIndex = value;
+}
+
+#endif  // QT_CONFIG(opengl)

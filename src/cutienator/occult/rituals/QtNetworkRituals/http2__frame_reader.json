@@ -18,6 +18,14 @@
     "ritual_ZN5Http211FrameReader14discardPayloadER9QIODevice": [
       "bool", "address", "address"
     ],
-    "ritual_ZN5Http211FrameReaderD1Ev": ["nothing", "address"]
+    "ritual_ZN5Http211FrameReaderD1Ev": ["nothing", "address"],
+    "ritual_ZN5Http211FrameReaderC1Ev": ["address"],
+    "ritual_ZN5Http211FrameReaderC1ERKS0_": ["address", "address"],
+    "ritual_get_5Http211FrameReader6offset": ["unsigned int", "address"],
+    "ritual_set_5Http211FrameReader6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5Http211FrameReader5frame": ["address", "address"],
+    "ritual_set_5Http211FrameReader5frame": ["nothing", "address", "address"]
   }
 }

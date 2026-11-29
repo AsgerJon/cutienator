@@ -81,3 +81,22 @@ size_t ritual_ZNK12QPixmapCache3Key4hashEm(
     size_t seed) {
   return self->hash(seed);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member KeyData * QPixmapCache::Key::d
+extern "C" Q_DECL_EXPORT
+QPixmapCache::KeyData *ritual_get_12QPixmapCache3Key1d(
+    QPixmapCache::Key *self) {
+  return self->d;
+}
+
+//  writes the data member KeyData * QPixmapCache::Key::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QPixmapCache3Key1d(
+    QPixmapCache::Key *self,
+    QPixmapCache::KeyData *value) {
+  self->d = value;
+}

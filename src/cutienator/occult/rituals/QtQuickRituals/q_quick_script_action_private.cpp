@@ -256,3 +256,88 @@ bool ritual_take_QQuickScriptActionPrivate(
     void *call) {
   return static_cast<CuteQQuickScriptActionPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/qqmlscriptstring.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member QQmlScriptString QQuickScriptActionPrivate::script
+extern "C" Q_DECL_EXPORT
+QQmlScriptString *ritual_get_25QQuickScriptActionPrivate6script(
+    QQuickScriptActionPrivate *self) {
+  return &self->script;
+}
+
+//  writes the data member QQmlScriptString QQuickScriptActionPrivate::script
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickScriptActionPrivate6script(
+    QQuickScriptActionPrivate *self,
+    const QQmlScriptString *value) {
+  self->script = *value;
+}
+
+//  reads the data member QString QQuickScriptActionPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QQuickScriptActionPrivate4name(
+    QQuickScriptActionPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QQuickScriptActionPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickScriptActionPrivate4name(
+    QQuickScriptActionPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QQmlScriptString
+//      QQuickScriptActionPrivate::runScriptScript
+extern "C" Q_DECL_EXPORT
+QQmlScriptString *ritual_get_25QQuickScriptActionPrivate15runScriptScript(
+    QQuickScriptActionPrivate *self) {
+  return &self->runScriptScript;
+}
+
+//  writes the data member QQmlScriptString
+//      QQuickScriptActionPrivate::runScriptScript
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickScriptActionPrivate15runScriptScript(
+    QQuickScriptActionPrivate *self,
+    const QQmlScriptString *value) {
+  self->runScriptScript = *value;
+}
+
+//  reads the data member bool QQuickScriptActionPrivate::hasRunScriptScript
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickScriptActionPrivate18hasRunScriptScript(
+    QQuickScriptActionPrivate *self) {
+  return self->hasRunScriptScript;
+}
+
+//  writes the data member bool QQuickScriptActionPrivate::hasRunScriptScript
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickScriptActionPrivate18hasRunScriptScript(
+    QQuickScriptActionPrivate *self,
+    bool value) {
+  self->hasRunScriptScript = value;
+}
+
+//  reads the data member bool QQuickScriptActionPrivate::reversing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickScriptActionPrivate9reversing(
+    QQuickScriptActionPrivate *self) {
+  return self->reversing;
+}
+
+//  writes the data member bool QQuickScriptActionPrivate::reversing
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickScriptActionPrivate9reversing(
+    QQuickScriptActionPrivate *self,
+    bool value) {
+  self->reversing = value;
+}

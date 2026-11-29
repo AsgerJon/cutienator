@@ -120,6 +120,15 @@
     "ritual_own_ZN19QGraphicsLayoutItem14updateGeometryEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZNK19QGraphicsLayoutItem7isEmptyEv": ["bool", "address"]
+    "ritual_own_ZNK19QGraphicsLayoutItem7isEmptyEv": ["bool", "address"],
+    "ritual_list_make_QGraphicsLayoutItem_ptr": ["address"],
+    "ritual_list_add_QGraphicsLayoutItem_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QGraphicsLayoutItem_ptr": ["long long", "address"],
+    "ritual_list_at_QGraphicsLayoutItem_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QGraphicsLayoutItem_ptr": ["nothing", "address"]
   }
 }

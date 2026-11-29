@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..Qt3DCore import Qt3DCore
@@ -40,7 +42,9 @@ class Handler(CuteMixin, metaclass=MetaCute):
   'clipAnimatorManager', 'blendedClipAnimatorManager',
   'channelMappingManager', 'channelMapperManager', 'clipBlendNodeManager',
   'skeletonManager'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  Qt3DAnimation::Animation::Handler that Python can read are attributes, 1 in
+  all: 'm_simulationTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +134,30 @@ class Handler(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::Handler, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_simulationTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_simulationTime.GET
+  def _getM_simulationTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DAnimation::Animation::Handler::m_simulationTime'.
+    """
+    #  reads the data member qint64
+    #      Qt3DAnimation::Animation::Handler::m_simulationTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation7Handler16m_simulationTime',
+    )
 
   def simulationTime(self) -> int:
     """
@@ -349,6 +371,22 @@ class Handler(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_simulationTime.SET
+  def _setM_simulationTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DAnimation::Animation::Handler::m_simulationTime'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_simulationTime', value, int)
+    #  writes the data member qint64
+    #      Qt3DAnimation::Animation::Handler::m_simulationTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation7Handler16m_simulationTime',
+        value,
+    )
 
   @overload(DirtyFlag, WAIT['Qt3DCore.QNodeId'])
   def setDirty(self, flag: DirtyFlag, nodeId: Qt3DCore.QNodeId) -> None:

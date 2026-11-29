@@ -20,3 +20,21 @@ void ritual_ZN33ForeignWebEngineFullScreenRequestD1Ev(
     ForeignWebEngineFullScreenRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineFullScreenRequest::ForeignWebEngineFullScreenRequest()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineFullScreenRequest *ritual_ZN33ForeignWebEngineFullScreenRequestC1Ev() {
+  return new ForeignWebEngineFullScreenRequest();
+}
+
+//  ForeignWebEngineFullScreenRequest::ForeignWebEngineFullScreenRequest(cons
+//      t ForeignWebEngineFullScreenRequest &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineFullScreenRequest *ritual_ZN33ForeignWebEngineFullScreenRequestC1ERKS_(
+    const ForeignWebEngineFullScreenRequest *other) {
+  return new ForeignWebEngineFullScreenRequest(*other);
+}

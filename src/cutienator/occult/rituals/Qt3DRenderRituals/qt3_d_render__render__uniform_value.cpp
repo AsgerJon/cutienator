@@ -237,3 +237,66 @@ unsigned int * ritual_ZN10Qt3DRender6Render12UniformValue4dataIjEEPT_v(
     Qt3DRender::Render::UniformValue *self) {
   return self->data<unsigned int>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::UniformValue::UniformValue(const
+//      Qt3DRender::Render::UniformValue &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UniformValue *ritual_ZN10Qt3DRender6Render12UniformValueC1ERKS1_(
+    const Qt3DRender::Render::UniformValue *other) {
+  return new Qt3DRender::Render::UniformValue(*other);
+}
+
+//  reads the data member ValueType
+//      Qt3DRender::Render::UniformValue::m_valueType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UniformValue::ValueType ritual_get_10Qt3DRender6Render12UniformValue11m_valueType(
+    Qt3DRender::Render::UniformValue *self) {
+  return self->m_valueType;
+}
+
+//  writes the data member ValueType
+//      Qt3DRender::Render::UniformValue::m_valueType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12UniformValue11m_valueType(
+    Qt3DRender::Render::UniformValue *self,
+    Qt3DRender::Render::UniformValue::ValueType value) {
+  self->m_valueType = value;
+}
+
+//  reads the data member UniformType
+//      Qt3DRender::Render::UniformValue::m_storedType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UniformType ritual_get_10Qt3DRender6Render12UniformValue12m_storedType(
+    Qt3DRender::Render::UniformValue *self) {
+  return self->m_storedType;
+}
+
+//  writes the data member UniformType
+//      Qt3DRender::Render::UniformValue::m_storedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12UniformValue12m_storedType(
+    Qt3DRender::Render::UniformValue *self,
+    Qt3DRender::Render::UniformType value) {
+  self->m_storedType = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::UniformValue::m_elementByteSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render12UniformValue17m_elementByteSize(
+    Qt3DRender::Render::UniformValue *self) {
+  return self->m_elementByteSize;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::UniformValue::m_elementByteSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12UniformValue17m_elementByteSize(
+    Qt3DRender::Render::UniformValue *self,
+    int value) {
+  self->m_elementByteSize = value;
+}

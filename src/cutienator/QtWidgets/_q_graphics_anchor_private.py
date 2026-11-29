@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,6 +53,9 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
   Python can call so far, 6 names in all: 'q_func', 'setSpacing',
   'unsetSpacing', 'spacing', 'setSizePolicy', 'get'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QGraphicsAnchorPrivate that Python can read are
+  attributes, 4 in all: 'layoutPrivate', 'sizePolicy', 'preferredSize',
+  'hasSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +65,8 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
     takes.
   - Qt's 'QGraphicsAnchorPrivate::~QGraphicsAnchorPrivate()': the destructor:
     Python never removes a C++ QGraphicsAnchorPrivate.
+  - Qt's 'reads the data member AnchorData * QGraphicsAnchorPrivate::data':
+    gives 'AnchorData', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -131,12 +138,65 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsAnchorPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  layoutPrivate = Field()
+  sizePolicy = Field()
+  preferredSize = Field()
+  hasSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutPrivate.GET
+  def _getLayoutPrivate(self) -> Optional[QGraphicsAnchorLayoutPrivate]:
+    """
+    Reads Qt's data member 'QGraphicsAnchorLayoutPrivate *
+    QGraphicsAnchorPrivate::layoutPrivate'.
+    """
+    #  reads the data member QGraphicsAnchorLayoutPrivate *
+    #      QGraphicsAnchorPrivate::layoutPrivate
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsAnchorPrivate13layoutPrivate',
+    )
+    from . import QGraphicsAnchorLayoutPrivate
+    return QGraphicsAnchorLayoutPrivate._cuteAt(address)
+
+  @sizePolicy.GET
+  def _getSizePolicy(self) -> QSizePolicy.Policy:
+    """
+    Reads Qt's data member 'QSizePolicy::Policy
+    QGraphicsAnchorPrivate::sizePolicy'.
+    """
+    #  reads the data member QSizePolicy::Policy
+    #      QGraphicsAnchorPrivate::sizePolicy
+    return QSizePolicy.Policy(self.uglySide.call(
+        'ritual_get_22QGraphicsAnchorPrivate10sizePolicy',
+    ))
+
+  @preferredSize.GET
+  def _getPreferredSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphicsAnchorPrivate::preferredSize'.
+    """
+    #  reads the data member qreal QGraphicsAnchorPrivate::preferredSize
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsAnchorPrivate13preferredSize',
+    )
+
+  @hasSize.GET
+  def _getHasSize(self) -> int:
+    """
+    Reads Qt's data member 'uint QGraphicsAnchorPrivate::hasSize'.
+    """
+    #  reads the data member uint QGraphicsAnchorPrivate::hasSize
+    return self.uglySide.call('ritual_get_22QGraphicsAnchorPrivate7hasSize')
 
   def spacing(self) -> float:
     """
@@ -151,6 +211,63 @@ class QGraphicsAnchorPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layoutPrivate.SET
+  def _setLayoutPrivate(self, value: QGraphicsAnchorLayoutPrivate) -> None:
+    """
+    Writes Qt's data member 'QGraphicsAnchorLayoutPrivate *
+    QGraphicsAnchorPrivate::layoutPrivate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsAnchorLayoutPrivate
+    if not isinstance(value, (QGraphicsAnchorLayoutPrivate, NoneType)):
+      raise TypeException(
+          'layoutPrivate', value, QGraphicsAnchorLayoutPrivate, NoneType)
+    #  writes the data member QGraphicsAnchorLayoutPrivate *
+    #      QGraphicsAnchorPrivate::layoutPrivate
+    self.uglySide.call(
+        'ritual_set_22QGraphicsAnchorPrivate13layoutPrivate',
+        self._addressOf(value),
+    )
+
+  @sizePolicy.SET
+  def _setSizePolicy(self, value: QSizePolicy.Policy) -> None:
+    """
+    Writes Qt's data member 'QSizePolicy::Policy
+    QGraphicsAnchorPrivate::sizePolicy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSizePolicy.Policy):
+      raise TypeException('sizePolicy', value, QSizePolicy.Policy)
+    #  writes the data member QSizePolicy::Policy
+    #      QGraphicsAnchorPrivate::sizePolicy
+    self.uglySide.call(
+        'ritual_set_22QGraphicsAnchorPrivate10sizePolicy', value.value,
+    )
+
+  @preferredSize.SET
+  def _setPreferredSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphicsAnchorPrivate::preferredSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('preferredSize', value, int, float)
+    #  writes the data member qreal QGraphicsAnchorPrivate::preferredSize
+    self.uglySide.call(
+        'ritual_set_22QGraphicsAnchorPrivate13preferredSize', value,
+    )
+
+  @hasSize.SET
+  def _setHasSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QGraphicsAnchorPrivate::hasSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasSize', value, int)
+    #  writes the data member uint QGraphicsAnchorPrivate::hasSize
+    self.uglySide.call('ritual_set_22QGraphicsAnchorPrivate7hasSize', value)
 
   @overload(float)
   def setSpacing(self, value: float) -> None:

@@ -40,6 +40,18 @@
     ],
     "ritual_own_ZN6QQmlJS3AST21InitializerExpression17asClassDefinitionEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST21InitializerExpression10expression": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST21InitializerExpression10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST21InitializerExpression10equalToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST21InitializerExpression10equalToken": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -6,6 +6,38 @@
   ],
   "sigils": {
     "ritual_ZN20QSSGOITRenderContext5resetEv": ["nothing", "address"],
-    "ritual_ZN20QSSGOITRenderContextD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGOITRenderContextD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGOITRenderContextC1Ev": ["address"],
+    "ritual_ZN20QSSGOITRenderContextC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGOITRenderContext15oitRenderTarget": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGOITRenderContext15oitRenderTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGOITRenderContext20renderPassDescriptor": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGOITRenderContext20renderPassDescriptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGOITRenderContext11copyTexture": ["address", "address"],
+    "ritual_set_20QSSGOITRenderContext11copyTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGOITRenderContext7aBuffer": ["address", "address"],
+    "ritual_set_20QSSGOITRenderContext7aBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGOITRenderContext9auxBuffer": ["address", "address"],
+    "ritual_set_20QSSGOITRenderContext9auxBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGOITRenderContext13counterBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGOITRenderContext13counterBuffer": [
+      "nothing", "address", "address"
+    ]
   }
 }

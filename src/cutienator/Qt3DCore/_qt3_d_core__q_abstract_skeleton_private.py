@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,7 +47,10 @@ class QAbstractSkeletonPrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DCore::QAbstractSkeletonPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'setJointCount', 'q_func',
-  'get'. It can be made from Python, in 1 way; see '__init__'.
+  'get'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DCore::QAbstractSkeletonPrivate that Python can read are
+  attributes, 4 in all: 'm_type', 'm_jointCount', 'm_localPoses',
+  'm_jointNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,6 +150,15 @@ class QAbstractSkeletonPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QAbstractSkeletonPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_jointCount = Field()
+  m_localPoses = Field()
+  m_jointNames = Field()
 
   #  Virtual Variables
 
@@ -151,9 +166,133 @@ class QAbstractSkeletonPrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.GET
+  def _getM_type(self) -> SkeletonType:
+    """
+    Reads Qt's data member 'Qt3DCore::QAbstractSkeletonPrivate::SkeletonType
+    Qt3DCore::QAbstractSkeletonPrivate::m_type'.
+    """
+    #  reads the data member SkeletonType
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_type
+    return QAbstractSkeletonPrivate.SkeletonType(self.uglySide.call(
+        'ritual_get_8Qt3DCore24QAbstractSkeletonPrivate6m_type',
+    ))
+
+  @m_jointCount.GET
+  def _getM_jointCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DCore::QAbstractSkeletonPrivate::m_jointCount'.
+    """
+    #  reads the data member int
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_jointCount
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_jointCount',
+    )
+
+  @m_localPoses.GET
+  def _getM_localPoses(self) -> QList[Qt3DCore.Sqt]:
+    """
+    Reads Qt's data member 'QVector<Qt3DCore::Sqt>
+    Qt3DCore::QAbstractSkeletonPrivate::m_localPoses' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QAbstractSkeletonPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<Sqt>
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_localPoses
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_localPoses',
+    )
+    return QList[Qt3DCore.Sqt]._cuteInside(address, self)
+
+  @m_jointNames.GET
+  def _getM_jointNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QVector<QString>
+    Qt3DCore::QAbstractSkeletonPrivate::m_jointNames' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QAbstractSkeletonPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<QString>
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_jointNames
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore24QAbstractSkeletonPrivate12m_jointNames',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: SkeletonType) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAbstractSkeletonPrivate::SkeletonType
+    Qt3DCore::QAbstractSkeletonPrivate::m_type'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSkeletonPrivate.SkeletonType):
+      raise TypeException(
+          'm_type', value, QAbstractSkeletonPrivate.SkeletonType)
+    #  writes the data member SkeletonType
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_type
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24QAbstractSkeletonPrivate6m_type', value.value,
+    )
+
+  @m_jointCount.SET
+  def _setM_jointCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DCore::QAbstractSkeletonPrivate::m_jointCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_jointCount', value, int)
+    #  writes the data member int
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_jointCount
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_jointCount',
+        value,
+    )
+
+  @m_localPoses.SET
+  def _setM_localPoses(self, value: QList[Qt3DCore.Sqt]) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DCore::Sqt>
+    Qt3DCore::QAbstractSkeletonPrivate::m_localPoses'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.Sqt](value)
+    if not isinstance(value, QList[Qt3DCore.Sqt]):
+      raise TypeException('m_localPoses', value, QList[Qt3DCore.Sqt])
+    #  writes the data member QVector<Sqt>
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_localPoses
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_localPoses',
+        self._valueOf(value),
+    )
+
+  @m_jointNames.SET
+  def _setM_jointNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QVector<QString>
+    Qt3DCore::QAbstractSkeletonPrivate::m_jointNames'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_jointNames', value, QStringList)
+    #  writes the data member QVector<QString>
+    #      Qt3DCore::QAbstractSkeletonPrivate::m_jointNames
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore24QAbstractSkeletonPrivate12m_jointNames',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setJointCount(self, jointCount: int) -> None:

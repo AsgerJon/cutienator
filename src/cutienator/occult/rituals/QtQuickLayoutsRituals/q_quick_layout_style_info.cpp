@@ -253,3 +253,17 @@ bool ritual_own_ZNK21QQuickLayoutStyleInfo14hasChangedCoreEv(
     const QQuickLayoutStyleInfo *self) {
   return self->QQuickLayoutStyleInfo::hasChangedCore();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_LINUX)
+//  QQuickLayoutStyleInfo::QQuickLayoutStyleInfo(const QQuickLayoutStyleInfo
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickLayoutStyleInfo *ritual_ZN21QQuickLayoutStyleInfoC1ERKS_(
+    const QQuickLayoutStyleInfo *other) {
+  return new CuteQQuickLayoutStyleInfo(*other);
+}
+#endif  // defined(Q_OS_LINUX)

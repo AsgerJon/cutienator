@@ -8,6 +8,8 @@
     "ritual_ZN26QSphereGeometryViewForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QSphereGeometryViewForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QSphereGeometryViewForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QSphereGeometryViewForeignC1Ev": ["address"],
+    "ritual_ZN26QSphereGeometryViewForeignC1ERKS_": ["address", "address"]
   }
 }

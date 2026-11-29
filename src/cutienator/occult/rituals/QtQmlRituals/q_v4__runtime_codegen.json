@@ -19,6 +19,10 @@
     ],
     "ritual_own_ZN3QV414RuntimeCodegen19throwReferenceErrorERKN6QQmlJS14SourceLocationERK7QString": [
       "nothing", "address", "address", "text"
+    ],
+    "ritual_get_3QV414RuntimeCodegen6engine": ["address", "address"],
+    "ritual_set_3QV414RuntimeCodegen6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

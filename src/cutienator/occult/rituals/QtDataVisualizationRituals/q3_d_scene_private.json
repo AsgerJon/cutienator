@@ -50,6 +50,102 @@
       "bool", "address", "address", "int", "int"
     ],
     "ritual_ZN15Q3DScenePrivate10needRenderEv": ["nothing", "address"],
-    "ritual_take_Q3DScenePrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_Q3DScenePrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_15Q3DScenePrivate5q_ptr": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_15Q3DScenePrivate15m_changeTracker": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate10m_viewport": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate10m_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate20m_primarySubViewport": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate20m_primarySubViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate22m_secondarySubViewport": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate22m_secondarySubViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate25m_isSecondarySubviewOnTop": [
+      "bool", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate25m_isSecondarySubviewOnTop": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15Q3DScenePrivate18m_devicePixelRatio": ["float", "address"],
+    "ritual_set_15Q3DScenePrivate18m_devicePixelRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15Q3DScenePrivate8m_camera": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate8m_camera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate7m_light": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate7m_light": ["nothing", "address", "address"],
+    "ritual_get_15Q3DScenePrivate26m_isUnderSideCameraEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate26m_isUnderSideCameraEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15Q3DScenePrivate17m_isSlicingActive": ["bool", "address"],
+    "ritual_set_15Q3DScenePrivate17m_isSlicingActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15Q3DScenePrivate24m_selectionQueryPosition": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate24m_selectionQueryPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate28m_graphPositionQueryPosition": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate28m_graphPositionQueryPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate12m_windowSize": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate12m_windowSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate12m_glViewport": ["address", "address"],
+    "ritual_set_15Q3DScenePrivate12m_glViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate22m_glPrimarySubViewport": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate22m_glPrimarySubViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate24m_glSecondarySubViewport": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate24m_glSecondarySubViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate12m_sceneDirty": ["bool", "address"],
+    "ritual_set_15Q3DScenePrivate12m_sceneDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15Q3DScenePrivate22m_defaultSmallViewport": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate22m_defaultSmallViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15Q3DScenePrivate22m_defaultLargeViewport": [
+      "address", "address"
+    ],
+    "ritual_set_15Q3DScenePrivate22m_defaultLargeViewport": [
+      "nothing", "address", "address"
+    ]
   }
 }

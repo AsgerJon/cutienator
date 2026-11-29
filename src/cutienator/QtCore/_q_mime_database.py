@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   call so far, 8 names in all: 'mimeTypeForName', 'mimeTypeForFile',
   'mimeTypesForFileName', 'mimeTypeForData', 'mimeTypeForUrl',
   'mimeTypeForFileNameAndData', 'suffixForFileName', 'allMimeTypes'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QMimeDatabase that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +106,28 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeDatabase, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QMimeDatabasePrivate]:
+    """
+    Reads Qt's data member 'QMimeDatabasePrivate * QMimeDatabase::d'.
+    """
+    #  reads the data member QMimeDatabasePrivate * QMimeDatabase::d
+    address = self.uglySide.call('ritual_get_13QMimeDatabase1d')
+    from . import QMimeDatabasePrivate
+    return QMimeDatabasePrivate._cuteAt(address)
 
   @overload(str)
   def mimeTypeForName(self, nameOrAlias: str) -> QMimeType:
@@ -459,6 +479,20 @@ class QMimeDatabase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QMimeDatabasePrivate) -> None:
+    """
+    Writes Qt's data member 'QMimeDatabasePrivate * QMimeDatabase::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMimeDatabasePrivate
+    if not isinstance(value, (QMimeDatabasePrivate, NoneType)):
+      raise TypeException('d', value, QMimeDatabasePrivate, NoneType)
+    #  writes the data member QMimeDatabasePrivate * QMimeDatabase::d
+    self.uglySide.call(
+        'ritual_set_13QMimeDatabase1d', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

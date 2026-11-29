@@ -243,3 +243,38 @@ void ritual_own_ZN29QQmlDelegateModelGroupEmitter17destroyingPackageEP13QQuickPa
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qintrusivelist_p.h>
+
+//  QQmlDelegateModelGroupEmitter::QQmlDelegateModelGroupEmitter()
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelGroupEmitter *ritual_ZN29QQmlDelegateModelGroupEmitterC1Ev() {
+  return new CuteQQmlDelegateModelGroupEmitter();
+}
+
+//  reads the data member QIntrusiveListNode
+//      QQmlDelegateModelGroupEmitter::emitterNode
+extern "C" Q_DECL_EXPORT
+QIntrusiveListNode *ritual_get_29QQmlDelegateModelGroupEmitter11emitterNode(
+    QQmlDelegateModelGroupEmitter *self) {
+  return &self->emitterNode;
+}
+
+//  writes the data member QIntrusiveListNode
+//      QQmlDelegateModelGroupEmitter::emitterNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQmlDelegateModelGroupEmitter11emitterNode(
+    QQmlDelegateModelGroupEmitter *self,
+    const QIntrusiveListNode *value) {
+  self->emitterNode = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

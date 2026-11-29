@@ -11,14 +11,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QMimeType
 
 
@@ -35,12 +36,15 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMediaFormat that has a ritual and that Python can
-  call so far, 18 names in all: 'swap', 'fileFormat', 'setFileFormat',
+  call so far, 21 names in all: 'swap', 'fileFormat', 'setFileFormat',
   'setVideoCodec', 'videoCodec', 'setAudioCodec', 'audioCodec',
-  'isSupported', 'mimeType', 'fileFormatName', 'audioCodecName',
+  'isSupported', 'mimeType', 'supportedFileFormats', 'supportedVideoCodecs',
+  'supportedAudioCodecs', 'fileFormatName', 'audioCodecName',
   'videoCodecName', 'fileFormatDescription', 'audioCodecDescription',
   'videoCodecDescription', '__eq__', '__ne__', 'resolveForEncoding'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMediaFormat that Python can read are attributes, 3 in all: 'fmt', 'audio',
+  'video'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,12 +57,6 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     Python has no way to hand over yet.
   - Qt's 'QMediaFormat &QMediaFormat::operator=(QMediaFormat &&other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<FileFormat> QMediaFormat::supportedFileFormats(ConversionMode
-    m)': gives a type Python has no way to take yet.
-  - Qt's 'QList<VideoCodec> QMediaFormat::supportedVideoCodecs(ConversionMode
-    m)': gives a type Python has no way to take yet.
-  - Qt's 'QList<AudioCodec> QMediaFormat::supportedAudioCodecs(ConversionMode
-    m)': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -77,10 +75,6 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QMediaFormat back gives a copy the ritual made for
     Python, in a new cute QMediaFormat.
-  - Each name of Qt's QMediaFormat that has no cute function yet,
-    'supportedAudioCodecs', 'supportedFileFormats', 'supportedVideoCodecs',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   #  The enums Qt writes inside QMediaFormat, each a class in here as in C++,
@@ -167,6 +161,45 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
     WMV = Kee[int](9)
     MotionJPEG = Kee[int](10)
     LastVideoCodec = Kee[int](10)
+
+  #  Qt's 'QList<QMediaFormat::FileFormat>': the list of
+  #  QMediaFormat::FileFormat, which 'QList[FileFormat]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QMediaFormat::FileFormat.
+  QList.createKind(
+      FileFormat, 'enum',
+      make='ritual_list_make_QMediaFormat__FileFormat',
+      add='ritual_list_add_QMediaFormat__FileFormat',
+      size='ritual_list_size_QMediaFormat__FileFormat',
+      at='ritual_list_at_QMediaFormat__FileFormat',
+      drop='ritual_list_drop_QMediaFormat__FileFormat',
+  )
+
+  #  Qt's 'QList<QMediaFormat::VideoCodec>': the list of
+  #  QMediaFormat::VideoCodec, which 'QList[VideoCodec]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QMediaFormat::VideoCodec.
+  QList.createKind(
+      VideoCodec, 'enum',
+      make='ritual_list_make_QMediaFormat__VideoCodec',
+      add='ritual_list_add_QMediaFormat__VideoCodec',
+      size='ritual_list_size_QMediaFormat__VideoCodec',
+      at='ritual_list_at_QMediaFormat__VideoCodec',
+      drop='ritual_list_drop_QMediaFormat__VideoCodec',
+  )
+
+  #  Qt's 'QList<QMediaFormat::AudioCodec>': the list of
+  #  QMediaFormat::AudioCodec, which 'QList[AudioCodec]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QMediaFormat::AudioCodec.
+  QList.createKind(
+      AudioCodec, 'enum',
+      make='ritual_list_make_QMediaFormat__AudioCodec',
+      add='ritual_list_add_QMediaFormat__AudioCodec',
+      size='ritual_list_size_QMediaFormat__AudioCodec',
+      at='ritual_list_at_QMediaFormat__AudioCodec',
+      drop='ritual_list_drop_QMediaFormat__AudioCodec',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,12 +394,50 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaFormat, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  fmt = Field()
+  audio = Field()
+  video = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fmt.GET
+  def _getFmt(self) -> FileFormat:
+    """
+    Reads Qt's data member 'QMediaFormat::FileFormat QMediaFormat::fmt'.
+    """
+    #  reads the data member FileFormat QMediaFormat::fmt
+    return QMediaFormat.FileFormat(self.uglySide.call(
+        'ritual_get_12QMediaFormat3fmt',
+    ))
+
+  @audio.GET
+  def _getAudio(self) -> AudioCodec:
+    """
+    Reads Qt's data member 'QMediaFormat::AudioCodec QMediaFormat::audio'.
+    """
+    #  reads the data member AudioCodec QMediaFormat::audio
+    return QMediaFormat.AudioCodec(self.uglySide.call(
+        'ritual_get_12QMediaFormat5audio',
+    ))
+
+  @video.GET
+  def _getVideo(self) -> VideoCodec:
+    """
+    Reads Qt's data member 'QMediaFormat::VideoCodec QMediaFormat::video'.
+    """
+    #  reads the data member VideoCodec QMediaFormat::video
+    return QMediaFormat.VideoCodec(self.uglySide.call(
+        'ritual_get_12QMediaFormat5video',
+    ))
 
   def fileFormat(self) -> FileFormat:
     """
@@ -465,6 +536,39 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fmt.SET
+  def _setFmt(self, value: FileFormat) -> None:
+    """
+    Writes Qt's data member 'QMediaFormat::FileFormat QMediaFormat::fmt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaFormat.FileFormat):
+      raise TypeException('fmt', value, QMediaFormat.FileFormat)
+    #  writes the data member FileFormat QMediaFormat::fmt
+    self.uglySide.call('ritual_set_12QMediaFormat3fmt', value.value)
+
+  @audio.SET
+  def _setAudio(self, value: AudioCodec) -> None:
+    """
+    Writes Qt's data member 'QMediaFormat::AudioCodec QMediaFormat::audio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaFormat.AudioCodec):
+      raise TypeException('audio', value, QMediaFormat.AudioCodec)
+    #  writes the data member AudioCodec QMediaFormat::audio
+    self.uglySide.call('ritual_set_12QMediaFormat5audio', value.value)
+
+  @video.SET
+  def _setVideo(self, value: VideoCodec) -> None:
+    """
+    Writes Qt's data member 'QMediaFormat::VideoCodec QMediaFormat::video'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMediaFormat.VideoCodec):
+      raise TypeException('video', value, QMediaFormat.VideoCodec)
+    #  writes the data member VideoCodec QMediaFormat::video
+    self.uglySide.call('ritual_set_12QMediaFormat5video', value.value)
+
   @overload(FileFormat)
   def setFileFormat(self, f: FileFormat) -> None:
     """
@@ -528,6 +632,17 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMediaFormat:
+    """
+    Gives a new QMediaFormat made by Qt's copy constructor: a C++
+    QMediaFormat of its own, which Python owns, holding what this one holds.
+    """
+    return QMediaFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QMediaFormat:
+    """As '__copy__': C++ copies a QMediaFormat whole."""
+    return QMediaFormat(self)
 
   @overload(THIS)
   def __eq__(self, other: QMediaFormat) -> bool:
@@ -674,6 +789,90 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QMediaFormat4swapERS_', self._addressOf(other),
     )
 
+  @overload(ConversionMode)
+  def supportedFileFormats(self, m: ConversionMode) -> QList[FileFormat]:
+    """
+    Calls Qt's 'QList<FileFormat>
+    QMediaFormat::supportedFileFormats(ConversionMode m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediaformat.html#supportedFileFormats
+
+    Parameters
+    ----------
+
+    m : ConversionMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[FileFormat]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<FileFormat> QMediaFormat::supportedFileFormats(ConversionMode m)
+    address = self.uglySide.call(
+        'ritual_ZN12QMediaFormat20supportedFileFormatsENS_14ConversionModeE',
+        m.value,
+    )
+    return QList[QMediaFormat.FileFormat]._cuteOwning(address)
+
+  @overload(ConversionMode)
+  def supportedVideoCodecs(self, m: ConversionMode) -> QList[VideoCodec]:
+    """
+    Calls Qt's 'QList<VideoCodec>
+    QMediaFormat::supportedVideoCodecs(ConversionMode m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediaformat.html#supportedVideoCodecs
+
+    Parameters
+    ----------
+
+    m : ConversionMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[VideoCodec]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<VideoCodec> QMediaFormat::supportedVideoCodecs(ConversionMode m)
+    address = self.uglySide.call(
+        'ritual_ZN12QMediaFormat20supportedVideoCodecsENS_14ConversionModeE',
+        m.value,
+    )
+    return QList[QMediaFormat.VideoCodec]._cuteOwning(address)
+
+  @overload(ConversionMode)
+  def supportedAudioCodecs(self, m: ConversionMode) -> QList[AudioCodec]:
+    """
+    Calls Qt's 'QList<AudioCodec>
+    QMediaFormat::supportedAudioCodecs(ConversionMode m)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediaformat.html#supportedAudioCodecs
+
+    Parameters
+    ----------
+
+    m : ConversionMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[AudioCodec]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<AudioCodec> QMediaFormat::supportedAudioCodecs(ConversionMode m)
+    address = self.uglySide.call(
+        'ritual_ZN12QMediaFormat20supportedAudioCodecsENS_14ConversionModeE',
+        m.value,
+    )
+    return QList[QMediaFormat.AudioCodec]._cuteOwning(address)
+
   @overload(ResolveFlags)
   def resolveForEncoding(self, flags: ResolveFlags) -> None:
     """
@@ -693,39 +892,3 @@ class QMediaFormat(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QMediaFormat18resolveForEncodingENS_12ResolveFlagsE',
         flags.value,
     )
-
-  @staticmethod
-  def supportedAudioCodecs(*__, **_) -> Never:
-    """
-    Qt's 'QList<AudioCodec> QMediaFormat::supportedAudioCodecs(ConversionMode
-    m)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMediaFormat.supportedAudioCodecs' has no cute function yet. Qt's "
-        "'QList<AudioCodec> "
-        "QMediaFormat::supportedAudioCodecs(ConversionMode m)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def supportedFileFormats(*__, **_) -> Never:
-    """
-    Qt's 'QList<FileFormat> QMediaFormat::supportedFileFormats(ConversionMode
-    m)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMediaFormat.supportedFileFormats' has no cute function yet. Qt's "
-        "'QList<FileFormat> "
-        "QMediaFormat::supportedFileFormats(ConversionMode m)': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def supportedVideoCodecs(*__, **_) -> Never:
-    """
-    Qt's 'QList<VideoCodec> QMediaFormat::supportedVideoCodecs(ConversionMode
-    m)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QMediaFormat.supportedVideoCodecs' has no cute function yet. Qt's "
-        "'QList<VideoCodec> "
-        "QMediaFormat::supportedVideoCodecs(ConversionMode m)': gives a "
-        "type Python has no way to take yet.")

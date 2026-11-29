@@ -449,3 +449,85 @@ void ritual_own_ZN11XYAnimation11updateStateEN18QAbstractAnimation5StateES1_(
       newState,
       oldState);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Animation XYAnimation::m_type
+extern "C" Q_DECL_EXPORT
+XYAnimation::Animation ritual_get_11XYAnimation6m_type(XYAnimation *self) {
+  return self->m_type;
+}
+
+//  writes the data member Animation XYAnimation::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_11XYAnimation6m_type(
+    XYAnimation *self,
+    XYAnimation::Animation value) {
+  self->m_type = value;
+}
+
+//  reads the data member bool XYAnimation::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11XYAnimation7m_dirty(XYAnimation *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool XYAnimation::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_11XYAnimation7m_dirty(XYAnimation *self, bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member int XYAnimation::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_11XYAnimation7m_index(XYAnimation *self) {
+  return self->m_index;
+}
+
+//  writes the data member int XYAnimation::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_11XYAnimation7m_index(XYAnimation *self, int value) {
+  self->m_index = value;
+}
+
+//  reads the data member XYChart * XYAnimation::m_item
+extern "C" Q_DECL_EXPORT
+XYChart *ritual_get_11XYAnimation6m_item(XYAnimation *self) {
+  return self->m_item;
+}
+
+//  writes the data member XYChart * XYAnimation::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_11XYAnimation6m_item(XYAnimation *self, XYChart *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QList<QPointF> XYAnimation::m_oldPoints
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_11XYAnimation11m_oldPoints(XYAnimation *self) {
+  return &self->m_oldPoints;
+}
+
+//  writes the data member QList<QPointF> XYAnimation::m_oldPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_11XYAnimation11m_oldPoints(
+    XYAnimation *self,
+    const QList<QPointF> *value) {
+  self->m_oldPoints = *value;
+}
+
+//  reads the data member QList<QPointF> XYAnimation::m_newPoints
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_11XYAnimation11m_newPoints(XYAnimation *self) {
+  return &self->m_newPoints;
+}
+
+//  writes the data member QList<QPointF> XYAnimation::m_newPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_11XYAnimation11m_newPoints(
+    XYAnimation *self,
+    const QList<QPointF> *value) {
+  self->m_newPoints = *value;
+}

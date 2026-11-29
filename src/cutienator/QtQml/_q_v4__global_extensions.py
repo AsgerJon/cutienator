@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,9 +45,8 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'init',
   'currentTranslationContext', 'method_qsTranslate',
   'method_qsTranslateNoOp', 'method_qsTr', 'method_qsTrNoOp',
-  'method_qsTrId', 'method_qsTrIdNoOp', 'method_gc', 'method_string_arg'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  'method_qsTrId', 'method_qsTrIdNoOp', 'method_gc', 'method_string_arg'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -598,9 +598,59 @@ class GlobalExtensions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GlobalExtensions:
+    """
+    Gives a new QV4::GlobalExtensions made by Qt's copy constructor: a C++
+    QV4::GlobalExtensions of its own, which Python owns, holding what this
+    one holds.
+    """
+    return GlobalExtensions(self)
+
+  def __deepcopy__(self, memo: dict) -> GlobalExtensions:
+    """As '__copy__': C++ copies a QV4::GlobalExtensions whole."""
+    return GlobalExtensions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::GlobalExtensions::GlobalExtensions()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalextensions.html#GlobalExtensions
+    """
+    #  QV4::GlobalExtensions::GlobalExtensions()
+    self._noteCreation(GlobalExtensions, lambda: Rituals.call(
+        'ritual_ZN3QV416GlobalExtensionsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GlobalExtensions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::GlobalExtensions::GlobalExtensions(const QV4::GlobalExtensions
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalextensions.html#GlobalExtensions
+
+    Parameters
+    ----------
+
+    other : GlobalExtensions
+      Passed on as a value: Qt reads the C++ QV4::GlobalExtensions, which
+      stays Python's own.
+    """
+    #  QV4::GlobalExtensions::GlobalExtensions(const QV4::GlobalExtensions
+    #      &other)
+    self._noteCreation(GlobalExtensions, lambda: Rituals.call(
+        'ritual_ZN3QV416GlobalExtensionsC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

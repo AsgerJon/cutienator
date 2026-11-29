@@ -352,3 +352,45 @@ void ritual_own_ZN31QCandlestickLegendMarkerPrivate7updatedEv(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  reads the data member QCandlestickLegendMarker *
+//      QCandlestickLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QCandlestickLegendMarker *ritual_get_31QCandlestickLegendMarkerPrivate5q_ptr(
+    QCandlestickLegendMarkerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QCandlestickLegendMarker *
+//      QCandlestickLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QCandlestickLegendMarkerPrivate5q_ptr(
+    QCandlestickLegendMarkerPrivate *self,
+    QCandlestickLegendMarker *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QCandlestickSeries *
+//      QCandlestickLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QCandlestickSeries *ritual_get_31QCandlestickLegendMarkerPrivate8m_series(
+    QCandlestickLegendMarkerPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QCandlestickSeries *
+//      QCandlestickLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QCandlestickLegendMarkerPrivate8m_series(
+    QCandlestickLegendMarkerPrivate *self,
+    QCandlestickSeries *value) {
+  self->m_series = value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

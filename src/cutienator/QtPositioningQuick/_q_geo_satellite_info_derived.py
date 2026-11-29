@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtPositioning import QGeoSatelliteInfo
 
 
@@ -33,8 +37,8 @@ class QGeoSatelliteInfoDerived(QGeoSatelliteInfo):
   What exists
   -----------
 
-  No function of Qt's QGeoSatelliteInfoDerived yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGeoSatelliteInfoDerived yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QGeoSatelliteInfoDerived(QGeoSatelliteInfo):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QGeoSatelliteInfoDerived(QGeoSatelliteInfo):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoSatelliteInfoDerived:
+    """
+    Gives a new QGeoSatelliteInfoDerived made by Qt's copy constructor: a C++
+    QGeoSatelliteInfoDerived of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoSatelliteInfoDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoSatelliteInfoDerived:
+    """As '__copy__': C++ copies a QGeoSatelliteInfoDerived whole."""
+    return QGeoSatelliteInfoDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfoDerived::QGeoSatelliteInfoDerived()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfoderived.html
+    """
+    #  QGeoSatelliteInfoDerived::QGeoSatelliteInfoDerived()
+    self._noteCreation(QGeoSatelliteInfoDerived, lambda: Rituals.call(
+        'ritual_ZN24QGeoSatelliteInfoDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoSatelliteInfoDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoSatelliteInfoDerived::QGeoSatelliteInfoDerived(const
+    QGeoSatelliteInfoDerived &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeosatelliteinfoderived.html
+
+    Parameters
+    ----------
+
+    other : QGeoSatelliteInfoDerived
+      Passed on as a value: Qt reads the C++ QGeoSatelliteInfoDerived, which
+      stays Python's own.
+    """
+    #  QGeoSatelliteInfoDerived::QGeoSatelliteInfoDerived(const
+    #      QGeoSatelliteInfoDerived &other)
+    self._noteCreation(QGeoSatelliteInfoDerived, lambda: Rituals.call(
+        'ritual_ZN24QGeoSatelliteInfoDerivedC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

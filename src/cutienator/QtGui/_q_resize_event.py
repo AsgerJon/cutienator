@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QResizeEvent(QEvent):
 
   Every function of Qt's QResizeEvent that has a ritual and that Python can
   call so far, 3 names in all: 'clone', 'size', 'oldSize'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QResizeEvent that Python can read are attributes, 2 in all: 'm_size',
+  'm_oldSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,43 @@ class QResizeEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QResizeEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_size = Field()
+  m_oldSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QResizeEvent::m_size' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QResizeEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QResizeEvent::m_size
+    address = self.uglySide.call('ritual_get_12QResizeEvent6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_oldSize.GET
+  def _getM_oldSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QResizeEvent::m_oldSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QResizeEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QResizeEvent::m_oldSize
+    address = self.uglySide.call('ritual_get_12QResizeEvent9m_oldSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def clone(self) -> Optional[QResizeEvent]:
     """
@@ -154,6 +189,34 @@ class QResizeEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QResizeEvent::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QResizeEvent::m_size
+    self.uglySide.call(
+        'ritual_set_12QResizeEvent6m_size', self._valueOf(value),
+    )
+
+  @m_oldSize.SET
+  def _setM_oldSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QResizeEvent::m_oldSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_oldSize', value, QSize)
+    #  writes the data member QSize QResizeEvent::m_oldSize
+    self.uglySide.call(
+        'ritual_set_12QResizeEvent9m_oldSize', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

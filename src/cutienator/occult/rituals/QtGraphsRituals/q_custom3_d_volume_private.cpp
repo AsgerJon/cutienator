@@ -249,3 +249,308 @@ int ritual_ZN22QCustom3DVolumePrivate20multipliedAlphaValueEi(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+#include <QtGui/qcolor.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member int QCustom3DVolumePrivate::m_textureWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QCustom3DVolumePrivate14m_textureWidth(
+    QCustom3DVolumePrivate *self) {
+  return self->m_textureWidth;
+}
+
+//  writes the data member int QCustom3DVolumePrivate::m_textureWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate14m_textureWidth(
+    QCustom3DVolumePrivate *self,
+    int value) {
+  self->m_textureWidth = value;
+}
+
+//  reads the data member int QCustom3DVolumePrivate::m_textureHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QCustom3DVolumePrivate15m_textureHeight(
+    QCustom3DVolumePrivate *self) {
+  return self->m_textureHeight;
+}
+
+//  writes the data member int QCustom3DVolumePrivate::m_textureHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate15m_textureHeight(
+    QCustom3DVolumePrivate *self,
+    int value) {
+  self->m_textureHeight = value;
+}
+
+//  reads the data member int QCustom3DVolumePrivate::m_textureDepth
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QCustom3DVolumePrivate14m_textureDepth(
+    QCustom3DVolumePrivate *self) {
+  return self->m_textureDepth;
+}
+
+//  writes the data member int QCustom3DVolumePrivate::m_textureDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate14m_textureDepth(
+    QCustom3DVolumePrivate *self,
+    int value) {
+  self->m_textureDepth = value;
+}
+
+//  reads the data member int QCustom3DVolumePrivate::m_sliceIndexX
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QCustom3DVolumePrivate13m_sliceIndexX(
+    QCustom3DVolumePrivate *self) {
+  return self->m_sliceIndexX;
+}
+
+//  writes the data member int QCustom3DVolumePrivate::m_sliceIndexX
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate13m_sliceIndexX(
+    QCustom3DVolumePrivate *self,
+    int value) {
+  self->m_sliceIndexX = value;
+}
+
+//  reads the data member int QCustom3DVolumePrivate::m_sliceIndexY
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QCustom3DVolumePrivate13m_sliceIndexY(
+    QCustom3DVolumePrivate *self) {
+  return self->m_sliceIndexY;
+}
+
+//  writes the data member int QCustom3DVolumePrivate::m_sliceIndexY
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate13m_sliceIndexY(
+    QCustom3DVolumePrivate *self,
+    int value) {
+  self->m_sliceIndexY = value;
+}
+
+//  reads the data member int QCustom3DVolumePrivate::m_sliceIndexZ
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QCustom3DVolumePrivate13m_sliceIndexZ(
+    QCustom3DVolumePrivate *self) {
+  return self->m_sliceIndexZ;
+}
+
+//  writes the data member int QCustom3DVolumePrivate::m_sliceIndexZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate13m_sliceIndexZ(
+    QCustom3DVolumePrivate *self,
+    int value) {
+  self->m_sliceIndexZ = value;
+}
+
+//  reads the data member QImage::Format
+//      QCustom3DVolumePrivate::m_textureFormat
+extern "C" Q_DECL_EXPORT
+QImage::Format ritual_get_22QCustom3DVolumePrivate15m_textureFormat(
+    QCustom3DVolumePrivate *self) {
+  return self->m_textureFormat;
+}
+
+//  writes the data member QImage::Format
+//      QCustom3DVolumePrivate::m_textureFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate15m_textureFormat(
+    QCustom3DVolumePrivate *self,
+    QImage::Format value) {
+  self->m_textureFormat = value;
+}
+
+//  reads the data member QList<QRgb> QCustom3DVolumePrivate::m_colorTable
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_22QCustom3DVolumePrivate12m_colorTable(
+    QCustom3DVolumePrivate *self) {
+  return &self->m_colorTable;
+}
+
+//  writes the data member QList<QRgb> QCustom3DVolumePrivate::m_colorTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate12m_colorTable(
+    QCustom3DVolumePrivate *self,
+    const QList<unsigned int> *value) {
+  self->m_colorTable = *value;
+}
+
+//  reads the data member QList<uchar> *
+//      QCustom3DVolumePrivate::m_textureData
+extern "C" Q_DECL_EXPORT
+QList<uchar> *ritual_get_22QCustom3DVolumePrivate13m_textureData(
+    QCustom3DVolumePrivate *self) {
+  return self->m_textureData;
+}
+
+//  writes the data member QList<uchar> *
+//      QCustom3DVolumePrivate::m_textureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate13m_textureData(
+    QCustom3DVolumePrivate *self,
+    QList<uchar> *value) {
+  self->m_textureData = value;
+}
+
+//  reads the data member float QCustom3DVolumePrivate::m_alphaMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QCustom3DVolumePrivate17m_alphaMultiplier(
+    QCustom3DVolumePrivate *self) {
+  return self->m_alphaMultiplier;
+}
+
+//  writes the data member float QCustom3DVolumePrivate::m_alphaMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate17m_alphaMultiplier(
+    QCustom3DVolumePrivate *self,
+    float value) {
+  self->m_alphaMultiplier = value;
+}
+
+//  reads the data member bool QCustom3DVolumePrivate::m_preserveOpacity
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QCustom3DVolumePrivate17m_preserveOpacity(
+    QCustom3DVolumePrivate *self) {
+  return self->m_preserveOpacity;
+}
+
+//  writes the data member bool QCustom3DVolumePrivate::m_preserveOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate17m_preserveOpacity(
+    QCustom3DVolumePrivate *self,
+    bool value) {
+  self->m_preserveOpacity = value;
+}
+
+//  reads the data member bool QCustom3DVolumePrivate::m_useHighDefShader
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QCustom3DVolumePrivate18m_useHighDefShader(
+    QCustom3DVolumePrivate *self) {
+  return self->m_useHighDefShader;
+}
+
+//  writes the data member bool QCustom3DVolumePrivate::m_useHighDefShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate18m_useHighDefShader(
+    QCustom3DVolumePrivate *self,
+    bool value) {
+  self->m_useHighDefShader = value;
+}
+
+//  reads the data member bool QCustom3DVolumePrivate::m_drawSlices
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QCustom3DVolumePrivate12m_drawSlices(
+    QCustom3DVolumePrivate *self) {
+  return self->m_drawSlices;
+}
+
+//  writes the data member bool QCustom3DVolumePrivate::m_drawSlices
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate12m_drawSlices(
+    QCustom3DVolumePrivate *self,
+    bool value) {
+  self->m_drawSlices = value;
+}
+
+//  reads the data member bool QCustom3DVolumePrivate::m_drawSliceFrames
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QCustom3DVolumePrivate17m_drawSliceFrames(
+    QCustom3DVolumePrivate *self) {
+  return self->m_drawSliceFrames;
+}
+
+//  writes the data member bool QCustom3DVolumePrivate::m_drawSliceFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate17m_drawSliceFrames(
+    QCustom3DVolumePrivate *self,
+    bool value) {
+  self->m_drawSliceFrames = value;
+}
+
+//  reads the data member QColor QCustom3DVolumePrivate::m_sliceFrameColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_22QCustom3DVolumePrivate17m_sliceFrameColor(
+    QCustom3DVolumePrivate *self) {
+  return &self->m_sliceFrameColor;
+}
+
+//  writes the data member QColor QCustom3DVolumePrivate::m_sliceFrameColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate17m_sliceFrameColor(
+    QCustom3DVolumePrivate *self,
+    const QColor *value) {
+  self->m_sliceFrameColor = *value;
+}
+
+//  reads the data member QVector3D
+//      QCustom3DVolumePrivate::m_sliceFrameWidths
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QCustom3DVolumePrivate18m_sliceFrameWidths(
+    QCustom3DVolumePrivate *self) {
+  return &self->m_sliceFrameWidths;
+}
+
+//  writes the data member QVector3D
+//      QCustom3DVolumePrivate::m_sliceFrameWidths
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate18m_sliceFrameWidths(
+    QCustom3DVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_sliceFrameWidths = *value;
+}
+
+//  reads the data member QVector3D QCustom3DVolumePrivate::m_sliceFrameGaps
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QCustom3DVolumePrivate16m_sliceFrameGaps(
+    QCustom3DVolumePrivate *self) {
+  return &self->m_sliceFrameGaps;
+}
+
+//  writes the data member QVector3D QCustom3DVolumePrivate::m_sliceFrameGaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate16m_sliceFrameGaps(
+    QCustom3DVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_sliceFrameGaps = *value;
+}
+
+//  reads the data member QVector3D
+//      QCustom3DVolumePrivate::m_sliceFrameThicknesses
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_22QCustom3DVolumePrivate23m_sliceFrameThicknesses(
+    QCustom3DVolumePrivate *self) {
+  return &self->m_sliceFrameThicknesses;
+}
+
+//  writes the data member QVector3D
+//      QCustom3DVolumePrivate::m_sliceFrameThicknesses
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate23m_sliceFrameThicknesses(
+    QCustom3DVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_sliceFrameThicknesses = *value;
+}
+
+//  reads the data member QCustomVolumeDirtyBitField
+//      QCustom3DVolumePrivate::m_dirtyBitsVolume
+extern "C" Q_DECL_EXPORT
+QCustomVolumeDirtyBitField *ritual_get_22QCustom3DVolumePrivate17m_dirtyBitsVolume(
+    QCustom3DVolumePrivate *self) {
+  return &self->m_dirtyBitsVolume;
+}
+
+//  writes the data member QCustomVolumeDirtyBitField
+//      QCustom3DVolumePrivate::m_dirtyBitsVolume
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCustom3DVolumePrivate17m_dirtyBitsVolume(
+    QCustom3DVolumePrivate *self,
+    const QCustomVolumeDirtyBitField *value) {
+  self->m_dirtyBitsVolume = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

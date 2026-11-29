@@ -35,6 +35,20 @@
     "ritual_own_ZN23QSGDefaultNinePatchNode10setPaddingEdddd": [
       "nothing", "address", "double", "double", "double", "double"
     ],
-    "ritual_own_ZN23QSGDefaultNinePatchNode6updateEv": ["nothing", "address"]
+    "ritual_own_ZN23QSGDefaultNinePatchNode6updateEv": ["nothing", "address"],
+    "ritual_get_23QSGDefaultNinePatchNode8m_bounds": ["address", "address"],
+    "ritual_set_23QSGDefaultNinePatchNode8m_bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultNinePatchNode18m_devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_23QSGDefaultNinePatchNode18m_devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QSGDefaultNinePatchNode9m_padding": ["address", "address"],
+    "ritual_set_23QSGDefaultNinePatchNode9m_padding": [
+      "nothing", "address", "address"
+    ]
   }
 }

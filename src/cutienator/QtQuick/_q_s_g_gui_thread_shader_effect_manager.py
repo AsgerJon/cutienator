@@ -15,12 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -46,8 +49,8 @@ class QSGGuiThreadShaderEffectManager(QObject):
   Every function of Qt's QSGGuiThreadShaderEffectManager that has a ritual
   and that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'hasSeparateSamplerAndTextureObjects', 'log', 'status',
-  'logAndStatusChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'logAndStatusChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,7 +76,7 @@ class QSGGuiThreadShaderEffectManager(QObject):
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 not a gap.
+  2 of the 14 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -125,9 +128,11 @@ class QSGGuiThreadShaderEffectManager(QObject):
     What exists
     -----------
 
-    No function of Qt's QSGGuiThreadShaderEffectManager::ShaderInfo yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSGGuiThreadShaderEffectManager::ShaderInfo yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSGGuiThreadShaderEffectManager::ShaderInfo that Python can read are
+    attributes, 4 in all: 'name', 'rhiShader', 'type', 'variables'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,9 +202,11 @@ class QSGGuiThreadShaderEffectManager(QObject):
       -----------
 
       No function of Qt's
-      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable yet. None can be
-      made from Python: one comes out of a function of another class that
-      gives one back.
+      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable yet. It can be
+      made from Python, in 2 ways; see '__init__'. The data members of Qt's
+      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable that Python can
+      read are attributes, 4 in all: 'name', 'offset', 'size', 'bindPoint';
+      see the section 'NAMESPACE'.
 
       What has a ritual and is left out, and why
       ------------------------------------------
@@ -209,6 +216,10 @@ class QSGGuiThreadShaderEffectManager(QObject):
         the destructor: Python removes its C++
         QSGGuiThreadShaderEffectManager::ShaderInfo::Variable by it, and has
         no other use for it.
+      - Qt's 'reads the data member VariableType
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::type': gives
+        the enum 'QSGGuiThreadShaderEffectManager::ShaderInfo::VariableType',
+        whose class cannot be named here.
 
       What to expect
       --------------
@@ -251,6 +262,17 @@ class QSGGuiThreadShaderEffectManager(QObject):
       #  Private Variables
 
       #  Public Variables
+      #  The data members of Qt's
+      #  QSGGuiThreadShaderEffectManager::ShaderInfo::Variable, each read and
+      #  written by rituals of its own. A member that is a value of a class
+      #  is read in place: what reading it gives stands for the member
+      #  itself, so a change made through it changes this object, as in C++.
+      #  One that cannot be changed has no function writing it, and writing
+      #  it is refused.
+      name = Field()
+      offset = Field()
+      size = Field()
+      bindPoint = Field()
 
       #  Virtual Variables
 
@@ -258,9 +280,138 @@ class QSGGuiThreadShaderEffectManager(QObject):
       #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      @name.GET
+      def _getName(self) -> QByteArray:
+        """
+        Reads Qt's data member 'QByteArray
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::name' in
+        place: what it gives stands for the member itself, and a change made
+        through it changes this
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable. It keeps this
+        object alive while it is held.
+        """
+        #  reads the data member QByteArray
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::name
+        address = self.uglySide.call(
+            'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble4name',
+        )
+        from ..QtCore import QByteArray
+        return QByteArray._cuteInside(address, self)
+
+      @offset.GET
+      def _getOffset(self) -> int:
+        """
+        Reads Qt's data member 'uint
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::offset'.
+        """
+        #  reads the data member uint
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::offset
+        return self.uglySide.call(
+            'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble6offset',
+        )
+
+      @size.GET
+      def _getSize(self) -> int:
+        """
+        Reads Qt's data member 'uint
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::size'.
+        """
+        #  reads the data member uint
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::size
+        return self.uglySide.call(
+            'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble4size',
+        )
+
+      @bindPoint.GET
+      def _getBindPoint(self) -> int:
+        """
+        Reads Qt's data member 'int
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::bindPoint'.
+        """
+        #  reads the data member int
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::
+        #      bindPoint
+        return self.uglySide.call(
+            'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble9bindPoint',
+        )
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @name.SET
+      def _setName(self, value: QByteArray) -> None:
+        """
+        Writes Qt's data member 'QByteArray
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::name'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        from ..QtCore import QByteArray
+        if not isinstance(value, QByteArray):
+          raise TypeException('name', value, QByteArray)
+        #  writes the data member QByteArray
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::name
+        self.uglySide.call(
+            'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble4name',
+            self._valueOf(value),
+        )
+
+      @offset.SET
+      def _setOffset(self, value: int) -> None:
+        """
+        Writes Qt's data member 'uint
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::offset'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('offset', value, int)
+        #  writes the data member uint
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::offset
+        self.uglySide.call(
+            'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble6offset',
+            value,
+        )
+
+      @size.SET
+      def _setSize(self, value: int) -> None:
+        """
+        Writes Qt's data member 'uint
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::size'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('size', value, int)
+        #  writes the data member uint
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::size
+        self.uglySide.call(
+            'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble4size',
+            value,
+        )
+
+      @bindPoint.SET
+      def _setBindPoint(self, value: int) -> None:
+        """
+        Writes Qt's data member 'int
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::bindPoint'.
+        Anything but what the member holds is refused with 'TypeException'.
+        """
+        if not isinstance(value, int):
+          raise TypeException('bindPoint', value, int)
+        #  writes the data member int
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::
+        #      bindPoint
+        self.uglySide.call(
+            'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo8Varia'
+            'ble9bindPoint',
+            value,
+        )
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -270,9 +421,71 @@ class QSGGuiThreadShaderEffectManager(QObject):
       #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+      def __copy__(self) -> Variable:
+        """
+        Gives a new QSGGuiThreadShaderEffectManager::ShaderInfo::Variable
+        made by Qt's copy constructor: a C++
+        QSGGuiThreadShaderEffectManager::ShaderInfo::Variable of its own,
+        which Python owns, holding what this one holds.
+        """
+        return QSGGuiThreadShaderEffectManager.ShaderInfo.Variable(self)
+
+      def __deepcopy__(self, memo: dict) -> Variable:
+        """As '__copy__': C++ copies a QSGGuiThreadShaderEffectManager::ShaderInfo::Variable whole."""
+        return QSGGuiThreadShaderEffectManager.ShaderInfo.Variable(self)
+
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+      @overload()
+      def __init__(self) -> None:
+        """
+        Notes what was given, for Qt's
+        'QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::Variable()',
+        which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager-shaderinfo-variable.html
+        """
+        #  QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::Variable()
+        self._noteCreation(
+            QSGGuiThreadShaderEffectManager.ShaderInfo.Variable, lambda: Rituals.call(
+                'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8Var'
+                'iableC1Ev',
+            ))
+
+      @overload(THIS)
+      def __init__(
+          self,
+          other: QSGGuiThreadShaderEffectManager.ShaderInfo.Variable,
+      ) -> None:
+        """
+        Notes what was given, for Qt's
+        'QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::Variable(
+        const QSGGuiThreadShaderEffectManager::ShaderInfo::Variable &other)',
+        which is called at the first use.
+
+        Qt's own words:
+        https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager-shaderinfo-variable.html
+
+        Parameters
+        ----------
+
+        other : QSGGuiThreadShaderEffectManager.ShaderInfo.Variable
+          Passed on as a value: Qt reads the C++
+          QSGGuiThreadShaderEffectManager::ShaderInfo::Variable, which stays
+          Python's own.
+        """
+        #  QSGGuiThreadShaderEffectManager::ShaderInfo::Variable::
+        #      Variable(const
+        #      QSGGuiThreadShaderEffectManager::ShaderInfo::Variable &other)
+        self._noteCreation(
+            QSGGuiThreadShaderEffectManager.ShaderInfo.Variable, lambda: Rituals.call(
+                'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfo8Var'
+                'iableC1ERKS1_',
+                self._valueOf(other),
+            ))
 
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +506,20 @@ class QSGGuiThreadShaderEffectManager(QObject):
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
       #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # #
       # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    #  Qt's 'QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>':
+    #  the list of QSGGuiThreadShaderEffectManager::ShaderInfo::Variable,
+    #  which 'QList[Variable]' gives. It is made here, so that there is one
+    #  as soon as there can be a
+    #  QSGGuiThreadShaderEffectManager::ShaderInfo::Variable.
+    QList.createKind(
+        Variable, 'value',
+        make='ritual_list_make_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
+        add='ritual_list_add_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
+        size='ritual_list_size_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
+        at='ritual_list_at_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
+        drop='ritual_list_drop_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable',
+    )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -318,6 +545,16 @@ class QSGGuiThreadShaderEffectManager(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSGGuiThreadShaderEffectManager::ShaderInfo,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    rhiShader = Field()
+    type = Field()
+    variables = Field()
 
     #  Virtual Variables
 
@@ -325,9 +562,145 @@ class QSGGuiThreadShaderEffectManager(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QSGGuiThreadShaderEffectManager::ShaderInfo::name'.
+      """
+      #  reads the data member QString
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::name
+      return self.uglySide.call(
+          'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo4name',
+      )
+
+    @rhiShader.GET
+    def _getRhiShader(self) -> QShader:
+      """
+      Reads Qt's data member 'QShader
+      QSGGuiThreadShaderEffectManager::ShaderInfo::rhiShader' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QSGGuiThreadShaderEffectManager::ShaderInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QShader
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::rhiShader
+      address = self.uglySide.call(
+          'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo9rhiShad'
+          'er',
+      )
+      from ..QtGui import QShader
+      return QShader._cuteInside(address, self)
+
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member
+      'QSGGuiThreadShaderEffectManager::ShaderInfo::Type
+      QSGGuiThreadShaderEffectManager::ShaderInfo::type'.
+      """
+      #  reads the data member Type
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::type
+      return QSGGuiThreadShaderEffectManager.ShaderInfo.Type(
+          self.uglySide.call(
+              'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo4typ'
+              'e',
+          ))
+
+    @variables.GET
+    def _getVariables(self) -> QList[Variable]:
+      """
+      Reads Qt's data member
+      'QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>
+      QSGGuiThreadShaderEffectManager::ShaderInfo::variables' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QSGGuiThreadShaderEffectManager::ShaderInfo. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<Variable>
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::variables
+      address = self.uglySide.call(
+          'ritual_get_31QSGGuiThreadShaderEffectManager10ShaderInfo9variabl'
+          'es',
+      )
+      return QList[QSGGuiThreadShaderEffectManager.ShaderInfo.Variable]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QSGGuiThreadShaderEffectManager::ShaderInfo::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::name
+      self.uglySide.call(
+          'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo4name',
+          value,
+      )
+
+    @rhiShader.SET
+    def _setRhiShader(self, value: QShader) -> None:
+      """
+      Writes Qt's data member 'QShader
+      QSGGuiThreadShaderEffectManager::ShaderInfo::rhiShader'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QShader
+      if not isinstance(value, QShader):
+        raise TypeException('rhiShader', value, QShader)
+      #  writes the data member QShader
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::rhiShader
+      self.uglySide.call(
+          'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo9rhiShad'
+          'er',
+          self._valueOf(value),
+      )
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member
+      'QSGGuiThreadShaderEffectManager::ShaderInfo::Type
+      QSGGuiThreadShaderEffectManager::ShaderInfo::type'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSGGuiThreadShaderEffectManager.ShaderInfo.Type):
+        raise TypeException(
+            'type', value, QSGGuiThreadShaderEffectManager.ShaderInfo.Type)
+      #  writes the data member Type
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::type
+      self.uglySide.call(
+          'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo4type',
+          value.value,
+      )
+
+    @variables.SET
+    def _setVariables(self, value: QList[Variable]) -> None:
+      """
+      Writes Qt's data member
+      'QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>
+      QSGGuiThreadShaderEffectManager::ShaderInfo::variables'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QSGGuiThreadShaderEffectManager.ShaderInfo.Variable](value)
+      if not isinstance(value, QList[QSGGuiThreadShaderEffectManager.ShaderInfo.Variable]):
+        raise TypeException(
+            'variables', value, QList[QSGGuiThreadShaderEffectManager.ShaderInfo.Variable])
+      #  writes the data member QList<Variable>
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo::variables
+      self.uglySide.call(
+          'ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo9variabl'
+          'es',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -337,9 +710,68 @@ class QSGGuiThreadShaderEffectManager(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ShaderInfo:
+      """
+      Gives a new QSGGuiThreadShaderEffectManager::ShaderInfo made by Qt's
+      copy constructor: a C++ QSGGuiThreadShaderEffectManager::ShaderInfo of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSGGuiThreadShaderEffectManager.ShaderInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> ShaderInfo:
+      """As '__copy__': C++ copies a QSGGuiThreadShaderEffectManager::ShaderInfo whole."""
+      return QSGGuiThreadShaderEffectManager.ShaderInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager-shaderinfo.html
+      """
+      #  QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo()
+      self._noteCreation(
+          QSGGuiThreadShaderEffectManager.ShaderInfo, lambda: Rituals.call(
+              'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSGGuiThreadShaderEffectManager.ShaderInfo,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo(const
+      QSGGuiThreadShaderEffectManager::ShaderInfo &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager-shaderinfo.html
+
+      Parameters
+      ----------
+
+      other : QSGGuiThreadShaderEffectManager.ShaderInfo
+        Passed on as a value: Qt reads the C++
+        QSGGuiThreadShaderEffectManager::ShaderInfo, which stays Python's
+        own.
+      """
+      #  QSGGuiThreadShaderEffectManager::ShaderInfo::ShaderInfo(const
+      #      QSGGuiThreadShaderEffectManager::ShaderInfo &other)
+      self._noteCreation(
+          QSGGuiThreadShaderEffectManager.ShaderInfo, lambda: Rituals.call(
+              'ritual_ZN31QSGGuiThreadShaderEffectManager10ShaderInfoC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -560,6 +992,21 @@ class QSGGuiThreadShaderEffectManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGGuiThreadShaderEffectManager::QSGGuiThreadShaderEffectManager()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgguithreadshadereffectmanager.html
+    """
+    #  QSGGuiThreadShaderEffectManager::QSGGuiThreadShaderEffectManager()
+    self._noteCreation(QSGGuiThreadShaderEffectManager, lambda: Rituals.call(
+        'ritual_ZN31QSGGuiThreadShaderEffectManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

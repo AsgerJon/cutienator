@@ -756,3 +756,92 @@ int ritual_own_ZNK25QQmlTreeModelToTableModel5flagsERK11QModelIndex(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QPersistentModelIndex
+//      QQmlTreeModelToTableModel::m_rootIndex
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_25QQmlTreeModelToTableModel11m_rootIndex(
+    QQmlTreeModelToTableModel *self) {
+  return &self->m_rootIndex;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QQmlTreeModelToTableModel::m_rootIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel11m_rootIndex(
+    QQmlTreeModelToTableModel *self,
+    const QPersistentModelIndex *value) {
+  self->m_rootIndex = *value;
+}
+
+//  reads the data member int QQmlTreeModelToTableModel::m_lastItemIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQmlTreeModelToTableModel15m_lastItemIndex(
+    QQmlTreeModelToTableModel *self) {
+  return self->m_lastItemIndex;
+}
+
+//  writes the data member int QQmlTreeModelToTableModel::m_lastItemIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel15m_lastItemIndex(
+    QQmlTreeModelToTableModel *self,
+    int value) {
+  self->m_lastItemIndex = value;
+}
+
+//  reads the data member bool QQmlTreeModelToTableModel::m_visibleRowsMoved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQmlTreeModelToTableModel18m_visibleRowsMoved(
+    QQmlTreeModelToTableModel *self) {
+  return self->m_visibleRowsMoved;
+}
+
+//  writes the data member bool QQmlTreeModelToTableModel::m_visibleRowsMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel18m_visibleRowsMoved(
+    QQmlTreeModelToTableModel *self,
+    bool value) {
+  self->m_visibleRowsMoved = value;
+}
+
+//  reads the data member bool
+//      QQmlTreeModelToTableModel::m_modelLayoutChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQmlTreeModelToTableModel20m_modelLayoutChanged(
+    QQmlTreeModelToTableModel *self) {
+  return self->m_modelLayoutChanged;
+}
+
+//  writes the data member bool
+//      QQmlTreeModelToTableModel::m_modelLayoutChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel20m_modelLayoutChanged(
+    QQmlTreeModelToTableModel *self,
+    bool value) {
+  self->m_modelLayoutChanged = value;
+}
+
+//  reads the data member int
+//      QQmlTreeModelToTableModel::m_signalAggregatorStack
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQmlTreeModelToTableModel23m_signalAggregatorStack(
+    QQmlTreeModelToTableModel *self) {
+  return self->m_signalAggregatorStack;
+}
+
+//  writes the data member int
+//      QQmlTreeModelToTableModel::m_signalAggregatorStack
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQmlTreeModelToTableModel23m_signalAggregatorStack(
+    QQmlTreeModelToTableModel *self,
+    int value) {
+  self->m_signalAggregatorStack = value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)

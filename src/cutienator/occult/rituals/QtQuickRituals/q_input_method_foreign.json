@@ -11,6 +11,8 @@
     "ritual_ZN19QInputMethodForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QInputMethodForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QInputMethodForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QInputMethodForeignC1Ev": ["address"],
+    "ritual_ZN19QInputMethodForeignC1ERKS_": ["address", "address"]
   }
 }

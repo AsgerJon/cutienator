@@ -11,6 +11,8 @@
     "ritual_ZN22CppQBoxPlotModelMapper24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22CppQBoxPlotModelMapperD1Ev": ["nothing", "address"]
+    "ritual_ZN22CppQBoxPlotModelMapperD1Ev": ["nothing", "address"],
+    "ritual_ZN22CppQBoxPlotModelMapperC1Ev": ["address"],
+    "ritual_ZN22CppQBoxPlotModelMapperC1ERKS_": ["address", "address"]
   }
 }

@@ -74,3 +74,59 @@ void ritual_ZN34QSslDiffieHellmanParametersPrivateD1Ev(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+
+//  QSslDiffieHellmanParametersPrivate::QSslDiffieHellmanParametersPrivate()
+extern "C" Q_DECL_EXPORT
+QSslDiffieHellmanParametersPrivate *ritual_ZN34QSslDiffieHellmanParametersPrivateC1Ev() {
+  return new QSslDiffieHellmanParametersPrivate();
+}
+
+//  QSslDiffieHellmanParametersPrivate::QSslDiffieHellmanParametersPrivate(co
+//      nst QSslDiffieHellmanParametersPrivate &other)
+extern "C" Q_DECL_EXPORT
+QSslDiffieHellmanParametersPrivate *ritual_ZN34QSslDiffieHellmanParametersPrivateC1ERKS_(
+    const QSslDiffieHellmanParametersPrivate *other) {
+  return new QSslDiffieHellmanParametersPrivate(*other);
+}
+
+//  reads the data member QSslDiffieHellmanParameters::Error
+//      QSslDiffieHellmanParametersPrivate::error
+extern "C" Q_DECL_EXPORT
+QSslDiffieHellmanParameters::Error ritual_get_34QSslDiffieHellmanParametersPrivate5error(
+    QSslDiffieHellmanParametersPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QSslDiffieHellmanParameters::Error
+//      QSslDiffieHellmanParametersPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QSslDiffieHellmanParametersPrivate5error(
+    QSslDiffieHellmanParametersPrivate *self,
+    QSslDiffieHellmanParameters::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QByteArray
+//      QSslDiffieHellmanParametersPrivate::derData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_34QSslDiffieHellmanParametersPrivate7derData(
+    QSslDiffieHellmanParametersPrivate *self) {
+  return &self->derData;
+}
+
+//  writes the data member QByteArray
+//      QSslDiffieHellmanParametersPrivate::derData
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QSslDiffieHellmanParametersPrivate7derData(
+    QSslDiffieHellmanParametersPrivate *self,
+    const QByteArray *value) {
+  self->derData = *value;
+}
+
+#endif  // QT_CONFIG(ssl)

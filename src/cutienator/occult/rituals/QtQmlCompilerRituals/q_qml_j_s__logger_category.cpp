@@ -133,3 +133,47 @@ void ritual_ZN6QQmlJS14LoggerCategory11setSeverityEN6QQmlSA15WarningSeverityE(
     QQmlJS::WarningSeverity a0) {
   self->setSeverity(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQmlJS::LoggerCategory>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::LoggerCategory> *ritual_list_make_QQmlJS__LoggerCategory() {
+  return new QList<QQmlJS::LoggerCategory>();
+}
+
+//  void QList<QQmlJS::LoggerCategory>::append(const QQmlJS::LoggerCategory
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJS__LoggerCategory(
+    QList<QQmlJS::LoggerCategory> *self,
+    const QQmlJS::LoggerCategory *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJS::LoggerCategory>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJS__LoggerCategory(
+    const QList<QQmlJS::LoggerCategory> *self) {
+  return self->size();
+}
+
+//  const QQmlJS::LoggerCategory &QList<QQmlJS::LoggerCategory>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlJS::LoggerCategory *ritual_list_at_QQmlJS__LoggerCategory(
+    const QList<QQmlJS::LoggerCategory> *self,
+    long long index) {
+  return new QQmlJS::LoggerCategory(self->at(index));
+}
+
+//  QList<QQmlJS::LoggerCategory>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJS__LoggerCategory(
+    QList<QQmlJS::LoggerCategory> *self) {
+  delete self;
+}

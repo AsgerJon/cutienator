@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   'currentFolderChanged', 'optionsChanged', 'acceptLabelChanged',
   'rejectLabelChanged', 'useNativeDialog', 'onCreate', 'onShow', 'accept'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's
+  QQuickLabsPlatformFolderDialog that Python can read are attributes, 1 in
+  all: 'm_folder'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,12 +145,33 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformFolderDialog, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_folder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_folder.GET
+  def _getM_folder(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickLabsPlatformFolderDialog::m_folder' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickLabsPlatformFolderDialog. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl QQuickLabsPlatformFolderDialog::m_folder
+    address = self.uglySide.call(
+        'ritual_get_30QQuickLabsPlatformFolderDialog8m_folder',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -285,6 +310,21 @@ class QQuickLabsPlatformFolderDialog(QQuickLabsPlatformDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_folder.SET
+  def _setM_folder(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickLabsPlatformFolderDialog::m_folder'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_folder', value, QUrl)
+    #  writes the data member QUrl QQuickLabsPlatformFolderDialog::m_folder
+    self.uglySide.call(
+        'ritual_set_30QQuickLabsPlatformFolderDialog8m_folder',
+        self._valueOf(value),
+    )
 
   @overload(QUrl)
   def setCurrentFolder(self, folder: QUrl) -> None:

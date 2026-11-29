@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -72,7 +74,11 @@ class QQuickAccessibleAttached(QObject):
   'increaseAction', 'decreaseAction', 'showOnScreenAction', 'scrollUpAction',
   'scrollDownAction', 'scrollLeftAction', 'scrollRightAction',
   'previousPageAction', 'nextPageAction', 'findRelation'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickAccessibleAttached that Python can read are attributes, 9 in all:
+  'm_role', 'm_state', 'm_stateExplicitlySet', 'm_name',
+  'm_nameExplicitlySet', 'm_description', 'm_descriptionExplicitlySet',
+  'm_proxying', 'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -440,12 +446,131 @@ class QQuickAccessibleAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAccessibleAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_role = Field()
+  m_state = Field()
+  m_stateExplicitlySet = Field()
+  m_name = Field()
+  m_nameExplicitlySet = Field()
+  m_description = Field()
+  m_descriptionExplicitlySet = Field()
+  m_proxying = Field()
+  m_id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_role.GET
+  def _getM_role(self) -> QAccessible.Role:
+    """
+    Reads Qt's data member 'QAccessible::Role
+    QQuickAccessibleAttached::m_role'.
+    """
+    #  reads the data member QAccessible::Role
+    #      QQuickAccessibleAttached::m_role
+    return QAccessible.Role(self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached6m_role',
+    ))
+
+  @m_state.GET
+  def _getM_state(self) -> QAccessible.State:
+    """
+    Reads Qt's data member 'QAccessible::State
+    QQuickAccessibleAttached::m_state' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickAccessibleAttached. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAccessible::State
+    #      QQuickAccessibleAttached::m_state
+    address = self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached7m_state',
+    )
+    return QAccessible.State._cuteInside(address, self)
+
+  @m_stateExplicitlySet.GET
+  def _getM_stateExplicitlySet(self) -> QAccessible.State:
+    """
+    Reads Qt's data member 'QAccessible::State
+    QQuickAccessibleAttached::m_stateExplicitlySet' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickAccessibleAttached. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAccessible::State
+    #      QQuickAccessibleAttached::m_stateExplicitlySet
+    address = self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached20m_stateExplicitlySet',
+    )
+    return QAccessible.State._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickAccessibleAttached::m_name'.
+    """
+    #  reads the data member QString QQuickAccessibleAttached::m_name
+    return self.uglySide.call('ritual_get_24QQuickAccessibleAttached6m_name')
+
+  @m_nameExplicitlySet.GET
+  def _getM_nameExplicitlySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAccessibleAttached::m_nameExplicitlySet'.
+    """
+    #  reads the data member bool
+    #      QQuickAccessibleAttached::m_nameExplicitlySet
+    return self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached19m_nameExplicitlySet',
+    )
+
+  @m_description.GET
+  def _getM_description(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickAccessibleAttached::m_description'.
+    """
+    #  reads the data member QString QQuickAccessibleAttached::m_description
+    return self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached13m_description',
+    )
+
+  @m_descriptionExplicitlySet.GET
+  def _getM_descriptionExplicitlySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAccessibleAttached::m_descriptionExplicitlySet'.
+    """
+    #  reads the data member bool
+    #      QQuickAccessibleAttached::m_descriptionExplicitlySet
+    return self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached26m_descriptionExplicitlySet',
+    )
+
+  @m_proxying.GET
+  def _getM_proxying(self) -> Optional[QQuickAccessibleAttached]:
+    """
+    Reads Qt's data member 'QQuickAccessibleAttached *
+    QQuickAccessibleAttached::m_proxying'.
+    """
+    #  reads the data member QQuickAccessibleAttached *
+    #      QQuickAccessibleAttached::m_proxying
+    address = self.uglySide.call(
+        'ritual_get_24QQuickAccessibleAttached10m_proxying',
+    )
+    return QQuickAccessibleAttached._cuteAt(address)
+
+  @m_id.GET
+  def _getM_id(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickAccessibleAttached::m_id'.
+    """
+    #  reads the data member QString QQuickAccessibleAttached::m_id
+    return self.uglySide.call('ritual_get_24QQuickAccessibleAttached4m_id')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -866,6 +991,137 @@ class QQuickAccessibleAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_role.SET
+  def _setM_role(self, value: QAccessible.Role) -> None:
+    """
+    Writes Qt's data member 'QAccessible::Role
+    QQuickAccessibleAttached::m_role'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessible.Role):
+      raise TypeException('m_role', value, QAccessible.Role)
+    #  writes the data member QAccessible::Role
+    #      QQuickAccessibleAttached::m_role
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached6m_role', value.value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QAccessible.State) -> None:
+    """
+    Writes Qt's data member 'QAccessible::State
+    QQuickAccessibleAttached::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessible.State):
+      raise TypeException('m_state', value, QAccessible.State)
+    #  writes the data member QAccessible::State
+    #      QQuickAccessibleAttached::m_state
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached7m_state',
+        self._valueOf(value),
+    )
+
+  @m_stateExplicitlySet.SET
+  def _setM_stateExplicitlySet(self, value: QAccessible.State) -> None:
+    """
+    Writes Qt's data member 'QAccessible::State
+    QQuickAccessibleAttached::m_stateExplicitlySet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccessible.State):
+      raise TypeException('m_stateExplicitlySet', value, QAccessible.State)
+    #  writes the data member QAccessible::State
+    #      QQuickAccessibleAttached::m_stateExplicitlySet
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached20m_stateExplicitlySet',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickAccessibleAttached::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQuickAccessibleAttached::m_name
+    self.uglySide.call('ritual_set_24QQuickAccessibleAttached6m_name', value)
+
+  @m_nameExplicitlySet.SET
+  def _setM_nameExplicitlySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAccessibleAttached::m_nameExplicitlySet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_nameExplicitlySet', value, bool)
+    #  writes the data member bool
+    #      QQuickAccessibleAttached::m_nameExplicitlySet
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached19m_nameExplicitlySet', value,
+    )
+
+  @m_description.SET
+  def _setM_description(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickAccessibleAttached::m_description'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_description', value, str)
+    #  writes the data member QString QQuickAccessibleAttached::m_description
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached13m_description', value,
+    )
+
+  @m_descriptionExplicitlySet.SET
+  def _setM_descriptionExplicitlySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAccessibleAttached::m_descriptionExplicitlySet'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_descriptionExplicitlySet', value, bool)
+    #  writes the data member bool
+    #      QQuickAccessibleAttached::m_descriptionExplicitlySet
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached26m_descriptionExplicitlySet',
+        value,
+    )
+
+  @m_proxying.SET
+  def _setM_proxying(self, value: QQuickAccessibleAttached) -> None:
+    """
+    Writes Qt's data member 'QQuickAccessibleAttached *
+    QQuickAccessibleAttached::m_proxying'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickAccessibleAttached, NoneType)):
+      raise TypeException(
+          'm_proxying', value, QQuickAccessibleAttached, NoneType)
+    #  writes the data member QQuickAccessibleAttached *
+    #      QQuickAccessibleAttached::m_proxying
+    self.uglySide.call(
+        'ritual_set_24QQuickAccessibleAttached10m_proxying',
+        self._addressOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickAccessibleAttached::m_id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_id', value, str)
+    #  writes the data member QString QQuickAccessibleAttached::m_id
+    self.uglySide.call('ritual_set_24QQuickAccessibleAttached4m_id', value)
 
   @overload(QAccessible.Role)
   def setRole(self, role: QAccessible.Role) -> None:

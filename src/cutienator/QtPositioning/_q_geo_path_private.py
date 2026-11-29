@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,8 +52,9 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
 
   Every function of Qt's QGeoPathPrivate that has a ritual and that Python
   can call so far, 7 names in all: 'clone', '__eq__', 'contains', 'hash',
-  'lineContains', 'width', 'setWidth'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'lineContains', 'width', 'setWidth'. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QGeoPathPrivate that Python can
+  read are attributes, 1 in all: 'm_width'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +103,26 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoPathPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_width = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_width.GET
+  def _getM_width(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGeoPathPrivate::m_width'.
+    """
+    #  reads the data member qreal QGeoPathPrivate::m_width
+    return self.uglySide.call('ritual_get_15QGeoPathPrivate7m_width')
 
   def clone(self) -> Optional[QGeoShapePrivate]:
     """
@@ -201,6 +219,17 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_width.SET
+  def _setM_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGeoPathPrivate::m_width'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_width', value, int, float)
+    #  writes the data member qreal QGeoPathPrivate::m_width
+    self.uglySide.call('ritual_set_15QGeoPathPrivate7m_width', value)
+
   @overload(float)
   def setWidth(self, width: float) -> None:
     """
@@ -224,6 +253,18 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoPathPrivate:
+    """
+    Gives a new QGeoPathPrivate made by Qt's copy constructor: a C++
+    QGeoPathPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoPathPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPathPrivate:
+    """As '__copy__': C++ copies a QGeoPathPrivate whole."""
+    return QGeoPathPrivate(self)
 
   @overload(QGeoShapePrivate)
   def __eq__(self, other: QGeoShapePrivate) -> bool:
@@ -304,6 +345,27 @@ class QGeoPathPrivate(QGeoPathPrivateBase):
     self._noteCreation(QGeoPathPrivate, lambda: Rituals.call(
         'ritual_ZN15QGeoPathPrivateC1ERK5QListI14QGeoCoordinateEd',
         self._valueOf(path), width,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoPathPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QGeoPathPrivate::QGeoPathPrivate(const
+    QGeoPathPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopathprivate.html#QGeoPathPrivate
+
+    Parameters
+    ----------
+
+    other : QGeoPathPrivate
+      Passed on as a value: Qt reads the C++ QGeoPathPrivate, which stays
+      Python's own.
+    """
+    #  QGeoPathPrivate::QGeoPathPrivate(const QGeoPathPrivate &other)
+    self._noteCreation(QGeoPathPrivate, lambda: Rituals.call(
+        'ritual_ZN15QGeoPathPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -265,3 +265,25 @@ bool ritual_take_QObjectCleanupHandler(
     void *call) {
   return static_cast<CuteQObjectCleanupHandler *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QObjectList QObjectCleanupHandler::cleanupObjects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_21QObjectCleanupHandler14cleanupObjects(
+    QObjectCleanupHandler *self) {
+  return &self->cleanupObjects;
+}
+
+//  writes the data member QObjectList QObjectCleanupHandler::cleanupObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QObjectCleanupHandler14cleanupObjects(
+    QObjectCleanupHandler *self,
+    const QList<QObject *> *value) {
+  self->cleanupObjects = *value;
+}

@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class RequestedData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's RequestedData yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's RequestedData yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's RequestedData that Python
+  can read are attributes, 3 in all: 'start', 'end', 'roles'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +83,14 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RequestedData, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  start = Field()
+  end = Field()
+  roles = Field()
 
   #  Virtual Variables
 
@@ -81,9 +98,89 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @start.GET
+  def _getStart(self) -> QList[QtPrivate.ModelIndex]:
+    """
+    Reads Qt's data member 'QtPrivate::IndexList RequestedData::start' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this RequestedData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QtPrivate::IndexList RequestedData::start
+    address = self.uglySide.call('ritual_get_13RequestedData5start')
+    return QList[QtPrivate.ModelIndex]._cuteInside(address, self)
+
+  @end.GET
+  def _getEnd(self) -> QList[QtPrivate.ModelIndex]:
+    """
+    Reads Qt's data member 'QtPrivate::IndexList RequestedData::end' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this RequestedData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QtPrivate::IndexList RequestedData::end
+    address = self.uglySide.call('ritual_get_13RequestedData3end')
+    return QList[QtPrivate.ModelIndex]._cuteInside(address, self)
+
+  @roles.GET
+  def _getRoles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> RequestedData::roles' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this RequestedData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int> RequestedData::roles
+    address = self.uglySide.call('ritual_get_13RequestedData5roles')
+    return QList[int]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @start.SET
+  def _setStart(self, value: QList[QtPrivate.ModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::IndexList RequestedData::start'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtPrivate.ModelIndex](value)
+    if not isinstance(value, QList[QtPrivate.ModelIndex]):
+      raise TypeException('start', value, QList[QtPrivate.ModelIndex])
+    #  writes the data member QtPrivate::IndexList RequestedData::start
+    self.uglySide.call(
+        'ritual_set_13RequestedData5start', self._valueOf(value),
+    )
+
+  @end.SET
+  def _setEnd(self, value: QList[QtPrivate.ModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::IndexList RequestedData::end'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtPrivate.ModelIndex](value)
+    if not isinstance(value, QList[QtPrivate.ModelIndex]):
+      raise TypeException('end', value, QList[QtPrivate.ModelIndex])
+    #  writes the data member QtPrivate::IndexList RequestedData::end
+    self.uglySide.call(
+        'ritual_set_13RequestedData3end', self._valueOf(value),
+    )
+
+  @roles.SET
+  def _setRoles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> RequestedData::roles'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('roles', value, QList[int])
+    #  writes the data member QList<int> RequestedData::roles
+    self.uglySide.call(
+        'ritual_set_13RequestedData5roles', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +190,53 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RequestedData:
+    """
+    Gives a new RequestedData made by Qt's copy constructor: a C++
+    RequestedData of its own, which Python owns, holding what this one holds.
+    """
+    return RequestedData(self)
+
+  def __deepcopy__(self, memo: dict) -> RequestedData:
+    """As '__copy__': C++ copies a RequestedData whole."""
+    return RequestedData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'RequestedData::RequestedData()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/requesteddata.html#RequestedData
+    """
+    #  RequestedData::RequestedData()
+    self._noteCreation(RequestedData, lambda: Rituals.call(
+        'ritual_ZN13RequestedDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RequestedData) -> None:
+    """
+    Notes what was given, for Qt's 'RequestedData::RequestedData(const
+    RequestedData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/requesteddata.html#RequestedData
+
+    Parameters
+    ----------
+
+    other : RequestedData
+      Passed on as a value: Qt reads the C++ RequestedData, which stays
+      Python's own.
+    """
+    #  RequestedData::RequestedData(const RequestedData &other)
+    self._noteCreation(RequestedData, lambda: Rituals.call(
+        'ritual_ZN13RequestedDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,3 +257,16 @@ class RequestedData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<RequestedData>': the list of RequestedData, which
+#  'QList[RequestedData]' gives. It is made here, so that there is one as
+#  soon as there can be a RequestedData.
+QList.createKind(
+    RequestedData, 'value',
+    make='ritual_list_make_RequestedData',
+    add='ritual_list_add_RequestedData',
+    size='ritual_list_size_RequestedData',
+    at='ritual_list_at_RequestedData',
+    drop='ritual_list_drop_RequestedData',
+)

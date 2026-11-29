@@ -345,3 +345,346 @@ void ritual_ZN18RCCResourceLibrary11writeStringEPKc(
     const char *s) {
   self->writeString(s);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(zstd)
+//  reads the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx
+extern "C" Q_DECL_EXPORT
+ZSTD_CCtx *ritual_get_18RCCResourceLibrary10m_zstdCCtx(
+    RCCResourceLibrary *self) {
+  return self->m_zstdCCtx;
+}
+#endif  // QT_CONFIG(zstd)
+
+#if QT_CONFIG(zstd)
+//  writes the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary10m_zstdCCtx(
+    RCCResourceLibrary *self,
+    ZSTD_CCtx *value) {
+  self->m_zstdCCtx = value;
+}
+#endif  // QT_CONFIG(zstd)
+
+//  reads the data member RCCFileInfo * RCCResourceLibrary::m_root
+extern "C" Q_DECL_EXPORT
+RCCFileInfo *ritual_get_18RCCResourceLibrary6m_root(
+    RCCResourceLibrary *self) {
+  return self->m_root;
+}
+
+//  writes the data member RCCFileInfo * RCCResourceLibrary::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary6m_root(
+    RCCResourceLibrary *self,
+    RCCFileInfo *value) {
+  self->m_root = value;
+}
+
+//  reads the data member QStringList RCCResourceLibrary::m_fileNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18RCCResourceLibrary11m_fileNames(
+    RCCResourceLibrary *self) {
+  return &self->m_fileNames;
+}
+
+//  writes the data member QStringList RCCResourceLibrary::m_fileNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary11m_fileNames(
+    RCCResourceLibrary *self,
+    const QList<QString> *value) {
+  self->m_fileNames = *value;
+}
+
+//  reads the data member QString RCCResourceLibrary::m_resourceRoot
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18RCCResourceLibrary14m_resourceRoot(
+    RCCResourceLibrary *self) {
+  return new QString(self->m_resourceRoot);
+}
+
+//  writes the data member QString RCCResourceLibrary::m_resourceRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary14m_resourceRoot(
+    RCCResourceLibrary *self,
+    const QString *value) {
+  self->m_resourceRoot = *value;
+}
+
+//  reads the data member QString RCCResourceLibrary::m_initName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18RCCResourceLibrary10m_initName(
+    RCCResourceLibrary *self) {
+  return new QString(self->m_initName);
+}
+
+//  writes the data member QString RCCResourceLibrary::m_initName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary10m_initName(
+    RCCResourceLibrary *self,
+    const QString *value) {
+  self->m_initName = *value;
+}
+
+//  reads the data member QString RCCResourceLibrary::m_outputName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18RCCResourceLibrary12m_outputName(
+    RCCResourceLibrary *self) {
+  return new QString(self->m_outputName);
+}
+
+//  writes the data member QString RCCResourceLibrary::m_outputName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary12m_outputName(
+    RCCResourceLibrary *self,
+    const QString *value) {
+  self->m_outputName = *value;
+}
+
+//  reads the data member Format RCCResourceLibrary::m_format
+extern "C" Q_DECL_EXPORT
+RCCResourceLibrary::Format ritual_get_18RCCResourceLibrary8m_format(
+    RCCResourceLibrary *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format RCCResourceLibrary::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary8m_format(
+    RCCResourceLibrary *self,
+    RCCResourceLibrary::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member bool RCCResourceLibrary::m_verbose
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18RCCResourceLibrary9m_verbose(RCCResourceLibrary *self) {
+  return self->m_verbose;
+}
+
+//  writes the data member bool RCCResourceLibrary::m_verbose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary9m_verbose(
+    RCCResourceLibrary *self,
+    bool value) {
+  self->m_verbose = value;
+}
+
+//  reads the data member CompressionAlgorithm
+//      RCCResourceLibrary::m_compressionAlgo
+extern "C" Q_DECL_EXPORT
+RCCResourceLibrary::CompressionAlgorithm ritual_get_18RCCResourceLibrary17m_compressionAlgo(
+    RCCResourceLibrary *self) {
+  return self->m_compressionAlgo;
+}
+
+//  writes the data member CompressionAlgorithm
+//      RCCResourceLibrary::m_compressionAlgo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary17m_compressionAlgo(
+    RCCResourceLibrary *self,
+    RCCResourceLibrary::CompressionAlgorithm value) {
+  self->m_compressionAlgo = value;
+}
+
+//  reads the data member int RCCResourceLibrary::m_compressLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_18RCCResourceLibrary15m_compressLevel(
+    RCCResourceLibrary *self) {
+  return self->m_compressLevel;
+}
+
+//  writes the data member int RCCResourceLibrary::m_compressLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary15m_compressLevel(
+    RCCResourceLibrary *self,
+    int value) {
+  self->m_compressLevel = value;
+}
+
+//  reads the data member int RCCResourceLibrary::m_compressThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_18RCCResourceLibrary19m_compressThreshold(
+    RCCResourceLibrary *self) {
+  return self->m_compressThreshold;
+}
+
+//  writes the data member int RCCResourceLibrary::m_compressThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary19m_compressThreshold(
+    RCCResourceLibrary *self,
+    int value) {
+  self->m_compressThreshold = value;
+}
+
+//  reads the data member int RCCResourceLibrary::m_treeOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18RCCResourceLibrary12m_treeOffset(RCCResourceLibrary *self) {
+  return self->m_treeOffset;
+}
+
+//  writes the data member int RCCResourceLibrary::m_treeOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary12m_treeOffset(
+    RCCResourceLibrary *self,
+    int value) {
+  self->m_treeOffset = value;
+}
+
+//  reads the data member int RCCResourceLibrary::m_namesOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18RCCResourceLibrary13m_namesOffset(
+    RCCResourceLibrary *self) {
+  return self->m_namesOffset;
+}
+
+//  writes the data member int RCCResourceLibrary::m_namesOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary13m_namesOffset(
+    RCCResourceLibrary *self,
+    int value) {
+  self->m_namesOffset = value;
+}
+
+//  reads the data member int RCCResourceLibrary::m_dataOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_18RCCResourceLibrary12m_dataOffset(RCCResourceLibrary *self) {
+  return self->m_dataOffset;
+}
+
+//  writes the data member int RCCResourceLibrary::m_dataOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary12m_dataOffset(
+    RCCResourceLibrary *self,
+    int value) {
+  self->m_dataOffset = value;
+}
+
+//  reads the data member quint32 RCCResourceLibrary::m_overallFlags
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18RCCResourceLibrary14m_overallFlags(
+    RCCResourceLibrary *self) {
+  return self->m_overallFlags;
+}
+
+//  writes the data member quint32 RCCResourceLibrary::m_overallFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary14m_overallFlags(
+    RCCResourceLibrary *self,
+    quint32 value) {
+  self->m_overallFlags = value;
+}
+
+//  reads the data member bool RCCResourceLibrary::m_useNameSpace
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18RCCResourceLibrary14m_useNameSpace(
+    RCCResourceLibrary *self) {
+  return self->m_useNameSpace;
+}
+
+//  writes the data member bool RCCResourceLibrary::m_useNameSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary14m_useNameSpace(
+    RCCResourceLibrary *self,
+    bool value) {
+  self->m_useNameSpace = value;
+}
+
+//  reads the data member QStringList RCCResourceLibrary::m_failedResources
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18RCCResourceLibrary17m_failedResources(
+    RCCResourceLibrary *self) {
+  return &self->m_failedResources;
+}
+
+//  writes the data member QStringList RCCResourceLibrary::m_failedResources
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary17m_failedResources(
+    RCCResourceLibrary *self,
+    const QList<QString> *value) {
+  self->m_failedResources = *value;
+}
+
+//  reads the data member QIODevice * RCCResourceLibrary::m_errorDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_18RCCResourceLibrary13m_errorDevice(
+    RCCResourceLibrary *self) {
+  return self->m_errorDevice;
+}
+
+//  writes the data member QIODevice * RCCResourceLibrary::m_errorDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary13m_errorDevice(
+    RCCResourceLibrary *self,
+    QIODevice *value) {
+  self->m_errorDevice = value;
+}
+
+//  reads the data member QIODevice * RCCResourceLibrary::m_outDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_18RCCResourceLibrary11m_outDevice(
+    RCCResourceLibrary *self) {
+  return self->m_outDevice;
+}
+
+//  writes the data member QIODevice * RCCResourceLibrary::m_outDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary11m_outDevice(
+    RCCResourceLibrary *self,
+    QIODevice *value) {
+  self->m_outDevice = value;
+}
+
+//  reads the data member QByteArray RCCResourceLibrary::m_out
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18RCCResourceLibrary5m_out(RCCResourceLibrary *self) {
+  return &self->m_out;
+}
+
+//  writes the data member QByteArray RCCResourceLibrary::m_out
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary5m_out(
+    RCCResourceLibrary *self,
+    const QByteArray *value) {
+  self->m_out = *value;
+}
+
+//  reads the data member quint8 RCCResourceLibrary::m_formatVersion
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_18RCCResourceLibrary15m_formatVersion(
+    RCCResourceLibrary *self) {
+  return self->m_formatVersion;
+}
+
+//  writes the data member quint8 RCCResourceLibrary::m_formatVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary15m_formatVersion(
+    RCCResourceLibrary *self,
+    quint8 value) {
+  self->m_formatVersion = value;
+}
+
+//  reads the data member bool RCCResourceLibrary::m_noZstd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18RCCResourceLibrary8m_noZstd(RCCResourceLibrary *self) {
+  return self->m_noZstd;
+}
+
+//  writes the data member bool RCCResourceLibrary::m_noZstd
+extern "C" Q_DECL_EXPORT
+void ritual_set_18RCCResourceLibrary8m_noZstd(
+    RCCResourceLibrary *self,
+    bool value) {
+  self->m_noZstd = value;
+}
+
+//  a RCCResourceLibrary::ResourceDataFileMap a ritual of RCCResourceLibrary
+//      gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_RCCResourceLibrary__RCCResourceLibrary_ResourceDataFileMap(
+    RCCResourceLibrary::ResourceDataFileMap *self) {
+  delete self;
+}

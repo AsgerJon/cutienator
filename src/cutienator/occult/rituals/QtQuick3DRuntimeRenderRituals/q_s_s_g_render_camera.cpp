@@ -198,3 +198,184 @@ extern "C" Q_DECL_EXPORT
 float ritual_ZNK16QSSGRenderCamera6getDprEv(const QSSGRenderCamera *self) {
   return self->getDpr();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ClipPlanes QSSGRenderCamera::clipPlanes
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera::ClipPlanes *ritual_get_16QSSGRenderCamera10clipPlanes(
+    QSSGRenderCamera *self) {
+  return &self->clipPlanes;
+}
+
+//  writes the data member ClipPlanes QSSGRenderCamera::clipPlanes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera10clipPlanes(
+    QSSGRenderCamera *self,
+    const QSSGRenderCamera::ClipPlanes *value) {
+  self->clipPlanes = *value;
+}
+
+//  reads the data member FieldOfView QSSGRenderCamera::fov
+extern "C" Q_DECL_EXPORT
+QSSGRenderCameraFieldOfView *ritual_get_16QSSGRenderCamera3fov(
+    QSSGRenderCamera *self) {
+  return &self->fov;
+}
+
+//  writes the data member FieldOfView QSSGRenderCamera::fov
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera3fov(
+    QSSGRenderCamera *self,
+    const QSSGRenderCameraFieldOfView *value) {
+  self->fov = *value;
+}
+
+//  reads the data member Frustum QSSGRenderCamera::customFrustum
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera::Frustum *ritual_get_16QSSGRenderCamera13customFrustum(
+    QSSGRenderCamera *self) {
+  return &self->customFrustum;
+}
+
+//  writes the data member Frustum QSSGRenderCamera::customFrustum
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera13customFrustum(
+    QSSGRenderCamera *self,
+    const QSSGRenderCamera::Frustum *value) {
+  self->customFrustum = *value;
+}
+
+//  reads the data member Magnification QSSGRenderCamera::magnification
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera::Magnification *ritual_get_16QSSGRenderCamera13magnification(
+    QSSGRenderCamera *self) {
+  return &self->magnification;
+}
+
+//  writes the data member Magnification QSSGRenderCamera::magnification
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera13magnification(
+    QSSGRenderCamera *self,
+    const QSSGRenderCamera::Magnification *value) {
+  self->magnification = *value;
+}
+
+//  reads the data member QMatrix4x4 QSSGRenderCamera::projection
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_16QSSGRenderCamera10projection(
+    QSSGRenderCamera *self) {
+  return &self->projection;
+}
+
+//  writes the data member QMatrix4x4 QSSGRenderCamera::projection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera10projection(
+    QSSGRenderCamera *self,
+    const QMatrix4x4 *value) {
+  self->projection = *value;
+}
+
+//  reads the data member float QSSGRenderCamera::levelOfDetailPixelThreshold
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSSGRenderCamera27levelOfDetailPixelThreshold(
+    QSSGRenderCamera *self) {
+  return self->levelOfDetailPixelThreshold;
+}
+
+//  writes the data member float
+//      QSSGRenderCamera::levelOfDetailPixelThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera27levelOfDetailPixelThreshold(
+    QSSGRenderCamera *self,
+    float value) {
+  self->levelOfDetailPixelThreshold = value;
+}
+
+//  reads the data member quint32 QSSGRenderCamera::layerMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSSGRenderCamera9layerMask(QSSGRenderCamera *self) {
+  return self->layerMask;
+}
+
+//  writes the data member quint32 QSSGRenderCamera::layerMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera9layerMask(
+    QSSGRenderCamera *self,
+    quint32 value) {
+  self->layerMask = value;
+}
+
+//  reads the data member bool QSSGRenderCamera::enableFrustumClipping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSSGRenderCamera21enableFrustumClipping(
+    QSSGRenderCamera *self) {
+  return self->enableFrustumClipping;
+}
+
+//  writes the data member bool QSSGRenderCamera::enableFrustumClipping
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera21enableFrustumClipping(
+    QSSGRenderCamera *self,
+    bool value) {
+  self->enableFrustumClipping = value;
+}
+
+//  reads the data member QVector2D QSSGRenderCamera::frustumScale
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_16QSSGRenderCamera12frustumScale(
+    QSSGRenderCamera *self) {
+  return &self->frustumScale;
+}
+
+//  writes the data member QVector2D QSSGRenderCamera::frustumScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera12frustumScale(
+    QSSGRenderCamera *self,
+    const QVector2D *value) {
+  self->frustumScale = *value;
+}
+
+//  reads the data member QRectF QSSGRenderCamera::previousInViewport
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QSSGRenderCamera18previousInViewport(
+    QSSGRenderCamera *self) {
+  return &self->previousInViewport;
+}
+
+//  writes the data member QRectF QSSGRenderCamera::previousInViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera18previousInViewport(
+    QSSGRenderCamera *self,
+    const QRectF *value) {
+  self->previousInViewport = *value;
+}
+
+//  reads the data member float QSSGRenderCamera::dpr
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSSGRenderCamera3dpr(QSSGRenderCamera *self) {
+  return self->dpr;
+}
+
+//  writes the data member float QSSGRenderCamera::dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera3dpr(QSSGRenderCamera *self, float value) {
+  self->dpr = value;
+}
+
+//  reads the data member FlagT QSSGRenderCamera::cameraDirtyFlags
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera::FlagT ritual_get_16QSSGRenderCamera16cameraDirtyFlags(
+    QSSGRenderCamera *self) {
+  return self->cameraDirtyFlags;
+}
+
+//  writes the data member FlagT QSSGRenderCamera::cameraDirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderCamera16cameraDirtyFlags(
+    QSSGRenderCamera *self,
+    QSSGRenderCamera::FlagT value) {
+  self->cameraDirtyFlags = value;
+}

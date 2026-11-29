@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGoochMaterialForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QGoochMaterialForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGoochMaterialForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QGoochMaterialForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QGoochMaterialForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QGoochMaterialForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGoochMaterialForeign:
+    """
+    Gives a new QGoochMaterialForeign made by Qt's copy constructor: a C++
+    QGoochMaterialForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGoochMaterialForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QGoochMaterialForeign:
+    """As '__copy__': C++ copies a QGoochMaterialForeign whole."""
+    return QGoochMaterialForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGoochMaterialForeign::QGoochMaterialForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgoochmaterialforeign.html#QGoochMaterialForeign
+    """
+    #  QGoochMaterialForeign::QGoochMaterialForeign()
+    self._noteCreation(QGoochMaterialForeign, lambda: Rituals.call(
+        'ritual_ZN21QGoochMaterialForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGoochMaterialForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGoochMaterialForeign::QGoochMaterialForeign(const QGoochMaterialForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgoochmaterialforeign.html#QGoochMaterialForeign
+
+    Parameters
+    ----------
+
+    other : QGoochMaterialForeign
+      Passed on as a value: Qt reads the C++ QGoochMaterialForeign, which
+      stays Python's own.
+    """
+    #  QGoochMaterialForeign::QGoochMaterialForeign(const
+    #      QGoochMaterialForeign &other)
+    self._noteCreation(QGoochMaterialForeign, lambda: Rituals.call(
+        'ritual_ZN21QGoochMaterialForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,6 +50,18 @@ class QList(CuteMixin, metaclass=MetaCute):
     'WAIT'; then it was made on that line, by the name alone.
   - The list of text is 'QStringList', as Qt names it, in a file of its
     own. 'QList[str]' is that class.
+  - A list of a class or enum Qt writes inside a class is named by it
+    as Python has it: 'QList[QTextEdit.ExtraSelection]' and
+    'QList[QLocale.Country]'. Its kind is completed at the end of the
+    file of the outer class.
+  - The lists of numbers are made here, as they are first asked for,
+    one kind for each number that is one type on every system:
+    'QList[int]' is Qt's 'QList<int>' and 'QList[float]' its
+    'QList<qreal>'. Every other kind is named by the number as Qt
+    writes it, as 'QList['quint32']' for 'QList<quint32>', and so by any
+    name Qt has for the same number: 'QList['uint']' and
+    'QList['QRgb']' are that class too. Their rituals are QtCore's,
+    written by hand ('q_list_of_numbers.cpp').
   - Qt has names of its own for a few more kinds, as 'QModelIndexList'
     for 'QList[QModelIndex]'. Each is a second name for the same class.
 
@@ -88,10 +100,11 @@ class QList(CuteMixin, metaclass=MetaCute):
 
   #  Class Variables
   #  In the class of a kind: the name of the class a list of the kind
-  #  holds, as 'QUrl'; that class, once its file is brought in; how one
-  #  element crosses to C++ ('value', 'address' or 'text'); and the
-  #  rituals of the list, under 'make', 'add', 'size', 'at' and 'drop'.
-  #  None in 'QList' itself.
+  #  holds, as 'QUrl' or 'QTextEdit.ExtraSelection'; that class, once its
+  #  file is brought in; how one element crosses to C++ ('value',
+  #  'address', 'text', 'enum' or 'number'); and the rituals of the list,
+  #  under 'make', 'add', 'size', 'at' and 'drop'. None in 'QList'
+  #  itself.
   __element_name__: Optional[str] = None
   __element_class__: Optional[type] = None
   __element_crossing__: Optional[str] = None
@@ -103,6 +116,51 @@ class QList(CuteMixin, metaclass=MetaCute):
   #  holds, with the name it has in QtCore. They are brought in when
   #  asked for.
   __plain_kinds__ = {'str': 'QStringList'}
+  #  The kinds of list of numbers, under each name Qt writes the number
+  #  by, as 'ListExpert.getNumberKinds' of the dev tooling has them: the
+  #  name of the kind, its name in Python, the class of Python its
+  #  elements are, and the classes of Python it takes for an element.
+  __number_names__ = {
+      'int': 'int', 'qint32': 'int', 'int32_t': 'int', 'GLint': 'int',
+      'GLsizei': 'int',
+      'qreal': 'qreal', 'double': 'qreal', 'GLdouble': 'qreal',
+      'float': 'float', 'GLfloat': 'float',
+      'uint': 'quint32', 'unsigned int': 'quint32', 'quint32': 'quint32',
+      'uint32_t': 'quint32', 'QRgb': 'quint32', 'GLuint': 'quint32',
+      'GLenum': 'quint32', 'glyph_t': 'quint32',
+      'qint64': 'qint64', 'qlonglong': 'qint64', 'long long': 'qint64',
+      'quint64': 'quint64', 'qulonglong': 'quint64',
+      'unsigned long long': 'quint64',
+      'qsizetype': 'qsizetype', 'qptrdiff': 'qsizetype',
+      'short': 'qint16', 'qint16': 'qint16', 'int16_t': 'qint16',
+      'GLshort': 'qint16',
+      'ushort': 'quint16', 'unsigned short': 'quint16',
+      'quint16': 'quint16', 'uint16_t': 'quint16', 'GLushort': 'quint16',
+      'uchar': 'quint8', 'unsigned char': 'quint8', 'quint8': 'quint8',
+      'uint8_t': 'quint8', 'GLubyte': 'quint8',
+      'qint8': 'qint8', 'signed char': 'qint8', 'int8_t': 'qint8',
+      'bool': 'bool',
+  }
+  #  For each kind of number: the C++ name it has in 'QList<...>', the
+  #  name of its class in Python, and the classes of Python it takes for
+  #  an element.
+  __number_kinds__ = {
+      'int': ('int', 'QList[int]', (int,)),
+      'qreal': ('qreal', 'QList[float]', (float, int)),
+      'float': ('float', "QList['float']", (float, int)),
+      'quint32': ('quint32', "QList['quint32']", (int,)),
+      'qint64': ('qint64', "QList['qint64']", (int,)),
+      'quint64': ('quint64', "QList['quint64']", (int,)),
+      'qsizetype': ('qsizetype', "QList['qsizetype']", (int,)),
+      'qint16': ('qint16', "QList['qint16']", (int,)),
+      'quint16': ('quint16', "QList['quint16']", (int,)),
+      'quint8': ('quint8', "QList['quint8']", (int,)),
+      'qint8': ('qint8', "QList['qint8']", (int,)),
+      'bool': ('bool', "QList['bool']", (bool,)),
+  }
+  #  The class of Python that stands for one kind of number: 'int' for
+  #  Qt's 'int', 'float' for its 'qreal'.
+  __python_numbers__ = {int: 'int', float: 'qreal'}
 
   #  Fallback Variables
 
@@ -117,6 +175,26 @@ class QList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def _findKey(element: Any) -> Optional[str]:
+    """
+    Gives the name a kind of list is kept under, by what it holds: the
+    name Qt has for a class, with dots for '::', as
+    'QTextEdit.ExtraSelection'; the name Python has for an enum, as
+    'QLocale.Country'; the name of a 'WAIT', as it waits; the name of
+    any other class, as 'str'. None for what is no class.
+    """
+    if isinstance(element, WAIT):
+      return element.getWaitingName()
+    if not isinstance(element, type):
+      return None
+    qtClass = element.__dict__.get('__qt_class__', None)
+    if isinstance(qtClass, str):
+      return qtClass.replace('::', '.')
+    if element.__module__ != 'builtins':
+      return element.__qualname__
+    return element.__name__
 
   @classmethod
   def _getKinds(cls) -> Dict[str, type]:
@@ -165,12 +243,19 @@ class QList(CuteMixin, metaclass=MetaCute):
     """
     kind = cls._getKind()
     if kind.__element_class__ is None:
-      name = kind.__element_name__
+      #  The kind of a class Qt writes inside another is completed in
+      #  the file of the outer class, which bringing in the inner one
+      #  brings in, and one of a class whose name two parts have is
+      #  named with its part first, as 'QtGraphs:QBarSet'.
+      words = kind.__element_name__.rpartition(':')[2].split('.')
       for partName in Rituals.getComponents():
-        package = importlib.import_module('..%s' % partName, __package__)
-        if name in package.__class_files__:
-          getattr(package, name)
-          break
+        found = importlib.import_module('..%s' % partName, __package__)
+        try:
+          for word in words:
+            found = getattr(found, word)
+        except AttributeError:
+          continue
+        break
     if kind.__element_class__ is None:
       infoSpec = """Qt has no list of '%s' that cutienator knows."""
       raise TypeError(infoSpec % kind.__element_name__)
@@ -197,9 +282,11 @@ class QList(CuteMixin, metaclass=MetaCute):
     ----------
 
     element : Any
-      What the lists hold: a cute class, or 'str' for text. Or a
-      'WAIT' for a class that is not brought in yet: the class of the
-      kind is then given by the name alone, and completed later.
+      What the lists hold: a cute class or enum, 'str' for text, 'int'
+      or 'float' for Qt's 'int' or 'qreal', or the name Qt writes any
+      other number by, as 'quint32'. Or a 'WAIT' for a class that is
+      not brought in yet: the class of the kind is then given by the
+      name alone, and completed later.
 
     Raises
     ------
@@ -211,13 +298,16 @@ class QList(CuteMixin, metaclass=MetaCute):
     if cls is not QList:
       infoSpec = """'%s' is the class of one kind of list already."""
       raise TypeError(infoSpec % cls.__name__)
-    late = isinstance(element, WAIT)
-    if late:
-      name = element.getWaitingName()
-    else:
-      name = getattr(element, '__name__', None)
     infoSpec = """Qt has no list of '%s' that cutienator knows."""
-    if not isinstance(name, str) or not (late or isinstance(element, type)):
+    if isinstance(element, str):
+      if element not in cls.__number_names__:
+        raise TypeError(infoSpec % element)
+      return cls._getNumberKind(cls.__number_names__[element])
+    if isinstance(element, type) and element in cls.__python_numbers__:
+      return cls._getNumberKind(cls.__python_numbers__[element])
+    late = isinstance(element, WAIT)
+    name = cls._findKey(element)
+    if name is None:
       raise TypeError(infoSpec % (element,))
     kinds = cls._getKinds()
     if name not in kinds and name in cls.__plain_kinds__:
@@ -287,6 +377,30 @@ class QList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @classmethod
+  def _getNumberKind(cls, kindName: str) -> type:
+    """Gives the class of the lists of one kind of number, as 'int' or
+    'quint32', making it at the first call. Its rituals are QtCore's."""
+    kinds = cls._getKinds()
+    key = 'number %s' % kindName
+    try:
+      return kinds[key]
+    except KeyError:
+      pass
+    cppName, pythonName, taken = cls.__number_kinds__[kindName]
+    space = dict(
+        __qt_class__='QList<%s>' % cppName, __element_name__=key,
+        __element_class__=taken[0], __element_crossing__='number',
+        __number_classes__=taken,
+        __list_rituals__={
+            role: 'ritual_list_%s_%s' % (role, kindName)
+            for role in ('make', 'add', 'size', 'at', 'drop')},
+        __delete_ritual__='ritual_list_drop_%s' % kindName,
+    )
+    kind = type(cls)(pythonName, (cls,), space)
+    kinds[key] = kind
+    return kind
+
+  @classmethod
   def _createNamedKind(cls, name: str) -> type:
     """Makes the class of the lists of one kind by the name of the
     class it holds alone. 'createKind' completes it."""
@@ -310,11 +424,11 @@ class QList(CuteMixin, metaclass=MetaCute):
     ----------
 
     element : type
-      The cute class the lists hold.
+      The cute class or enum the lists hold.
 
     crossing : str
       How one element crosses to C++: 'value' for a copy, 'address' for
-      the address of an object.
+      the address of an object, 'enum' for the number of a member.
 
     name : Optional[str]
       The name Qt has for the kind, as 'QModelIndexList'. Without one
@@ -330,11 +444,12 @@ class QList(CuteMixin, metaclass=MetaCute):
       The class of the kind, which 'QList[element]' gives.
     """
     kinds = cls._getKinds()
+    key = cls._findKey(element)
     try:
-      kind = kinds[element.__name__]
+      kind = kinds[key]
     except KeyError:
-      kind = cls._createNamedKind(element.__name__)
-      kinds[element.__name__] = kind
+      kind = cls._createNamedKind(key)
+      kinds[key] = kind
     type.__setattr__(kind, '__element_class__', element)
     type.__setattr__(kind, '__element_crossing__', crossing)
     type.__setattr__(kind, '__list_rituals__', rituals)
@@ -414,7 +529,8 @@ class QList(CuteMixin, metaclass=MetaCute):
     """
     kind = self._getMadeKind()
     wanted, crossing = kind.__element_class__, kind.__element_crossing__
-    if not isinstance(element, wanted):
+    taken = kind.__dict__.get('__number_classes__', None) or (wanted,)
+    if not isinstance(element, taken):
       infoSpec = """A '%s' holds '%s' and nothing else, but was handed
       '%s'."""
       info = infoSpec % (
@@ -424,18 +540,23 @@ class QList(CuteMixin, metaclass=MetaCute):
       return CuteMixin._valueOf(element)
     if crossing == 'address':
       return CuteMixin._addressOf(element)
+    if crossing == 'enum':
+      return element.value
     return element
 
   def _takeBack(self, given: Any) -> Any:
     """Turns what a ritual of the list gives for an element into the
     element: a new cute object around a copy, the cute object standing
-    for an address, or the text itself."""
+    for an address, the member of an enum, or the text or number
+    itself."""
     kind = self._getMadeKind()
     wanted, crossing = kind.__element_class__, kind.__element_crossing__
     if crossing == 'value':
       return wanted._cuteOwning(given)
     if crossing == 'address':
       return wanted._cuteAt(given)
+    if crossing == 'enum':
+      return wanted(given)
     return given
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

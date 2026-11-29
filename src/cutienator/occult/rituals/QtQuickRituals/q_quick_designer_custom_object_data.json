@@ -32,6 +32,15 @@
     "ritual_ZN30QQuickDesignerCustomObjectData29keepBindingFromGettingDeletedEP11QQmlContextRK10QByteArray": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN30QQuickDesignerCustomObjectDataD1Ev": ["nothing", "address"]
+    "ritual_ZN30QQuickDesignerCustomObjectDataD1Ev": ["nothing", "address"],
+    "ritual_ZN30QQuickDesignerCustomObjectDataC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QQuickDesignerCustomObjectData8m_object": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickDesignerCustomObjectData8m_object": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -547,3 +547,30 @@ void ritual_drop_QGraphicsItemAnimation__QList_std_pair_qreal_qreal(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(easingcurve) && QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(easingcurve) && QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  reads the data member QGraphicsItemAnimationPrivate *
+//      QGraphicsItemAnimation::d
+extern "C" Q_DECL_EXPORT
+QGraphicsItemAnimationPrivate *ritual_get_22QGraphicsItemAnimation1d(
+    QGraphicsItemAnimation *self) {
+  return self->d;
+}
+
+//  writes the data member QGraphicsItemAnimationPrivate *
+//      QGraphicsItemAnimation::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsItemAnimation1d(
+    QGraphicsItemAnimation *self,
+    QGraphicsItemAnimationPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(easingcurve) && QT_CONFIG(graphicsview)

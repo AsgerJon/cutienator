@@ -11,6 +11,20 @@
     "ritual_ZneRKN17QUndoStackPrivate11ActionStateES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN17QUndoStackPrivate11ActionStateD1Ev": ["nothing", "address"]
+    "ritual_ZN17QUndoStackPrivate11ActionStateD1Ev": ["nothing", "address"],
+    "ritual_ZN17QUndoStackPrivate11ActionStateC1Ev": ["address"],
+    "ritual_ZN17QUndoStackPrivate11ActionStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QUndoStackPrivate11ActionState7enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_17QUndoStackPrivate11ActionState7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QUndoStackPrivate11ActionState4text": ["text", "address"],
+    "ritual_set_17QUndoStackPrivate11ActionState4text": [
+      "nothing", "address", "text"
+    ]
   }
 }

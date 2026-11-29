@@ -13,6 +13,7 @@
     ],
     "ritual_take_Qt3DAnimation_QAnimationCallback": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev": ["address"]
   }
 }

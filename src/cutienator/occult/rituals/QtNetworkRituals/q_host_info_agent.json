@@ -9,6 +9,8 @@
     "ritual_ZN14QHostInfoAgent13reverseLookupERK12QHostAddress": [
       "address", "address"
     ],
-    "ritual_ZN14QHostInfoAgentD1Ev": ["nothing", "address"]
+    "ritual_ZN14QHostInfoAgentD1Ev": ["nothing", "address"],
+    "ritual_ZN14QHostInfoAgentC1Ev": ["address"],
+    "ritual_ZN14QHostInfoAgentC1ERKS_": ["address", "address"]
   }
 }

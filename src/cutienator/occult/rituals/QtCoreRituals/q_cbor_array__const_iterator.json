@@ -64,6 +64,7 @@
     "ritual_ZgeRKN10QCborArray13ConstIteratorES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN10QCborArray13ConstIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN10QCborArray13ConstIteratorD1Ev": ["nothing", "address"],
+    "ritual_get_10QCborArray13ConstIterator4item": ["address", "address"]
   }
 }

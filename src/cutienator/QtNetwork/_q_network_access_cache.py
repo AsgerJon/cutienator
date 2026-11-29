@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -65,9 +67,9 @@ class QNetworkAccessCache(QObject):
   What has no ritual
   ------------------
 
-  11 of the 17 functions Qt declares: 8 Qt's library has no name for it, and
+  12 of the 18 functions Qt declares: 8 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 not a gap;
-  1 leans on 'QNetworkAccessCache.
+  2 leans on 'QNetworkAccessCache.
 
   What to expect
   --------------
@@ -84,9 +86,9 @@ class QNetworkAccessCache(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QNetworkAccessCache that has no cute function yet,
-    'addEntry', 'clear', 'linkEntry', 'releaseEntry', 'removeEntry',
-    'requestEntryNow', 'unlinkEntry', 'updateTimer', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addEntry', 'clear', 'linkEntry', 'releaseEntry',
+    'removeEntry', 'requestEntryNow', 'unlinkEntry', 'updateTimer', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QNetworkAccessCache, each a class in here
@@ -103,7 +105,10 @@ class QNetworkAccessCache(QObject):
 
     Every function of Qt's QNetworkAccessCache::CacheableObject that has a
     ritual and that Python can call so far, 2 names in all: 'dispose',
-    'cacheKey'. It can be made from Python, in 1 way; see '__init__'.
+    'cacheKey'. It can be made from Python, in 1 way; see '__init__'. The
+    data members of Qt's QNetworkAccessCache::CacheableObject that Python can
+    read are attributes, 4 in all: 'key', 'expires', 'shareable',
+    'expiryTimeoutSeconds'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -177,12 +182,76 @@ class QNetworkAccessCache(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QNetworkAccessCache::CacheableObject, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    key = Field()
+    expires = Field()
+    shareable = Field()
+    expiryTimeoutSeconds = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @key.GET
+    def _getKey(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QNetworkAccessCache::CacheableObject::key' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QNetworkAccessCache::CacheableObject. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray
+      #      QNetworkAccessCache::CacheableObject::key
+      address = self.uglySide.call(
+          'ritual_get_19QNetworkAccessCache15CacheableObject3key',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @expires.GET
+    def _getExpires(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QNetworkAccessCache::CacheableObject::expires'.
+      """
+      #  reads the data member bool
+      #      QNetworkAccessCache::CacheableObject::expires
+      return self.uglySide.call(
+          'ritual_get_19QNetworkAccessCache15CacheableObject7expires',
+      )
+
+    @shareable.GET
+    def _getShareable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QNetworkAccessCache::CacheableObject::shareable'.
+      """
+      #  reads the data member bool
+      #      QNetworkAccessCache::CacheableObject::shareable
+      return self.uglySide.call(
+          'ritual_get_19QNetworkAccessCache15CacheableObject9shareable',
+      )
+
+    @expiryTimeoutSeconds.GET
+    def _getExpiryTimeoutSeconds(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QNetworkAccessCache::CacheableObject::expiryTimeoutSeconds'.
+      """
+      #  reads the data member qint64
+      #      QNetworkAccessCache::CacheableObject::expiryTimeoutSeconds
+      return self.uglySide.call(
+          'ritual_get_19QNetworkAccessCache15CacheableObject20expiryTimeout'
+          'Seconds',
+      )
 
     def cacheKey(self) -> QByteArray:
       """
@@ -208,6 +277,71 @@ class QNetworkAccessCache(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @key.SET
+    def _setKey(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QNetworkAccessCache::CacheableObject::key'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('key', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QNetworkAccessCache::CacheableObject::key
+      self.uglySide.call(
+          'ritual_set_19QNetworkAccessCache15CacheableObject3key',
+          self._valueOf(value),
+      )
+
+    @expires.SET
+    def _setExpires(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QNetworkAccessCache::CacheableObject::expires'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('expires', value, bool)
+      #  writes the data member bool
+      #      QNetworkAccessCache::CacheableObject::expires
+      self.uglySide.call(
+          'ritual_set_19QNetworkAccessCache15CacheableObject7expires', value,
+      )
+
+    @shareable.SET
+    def _setShareable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QNetworkAccessCache::CacheableObject::shareable'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('shareable', value, bool)
+      #  writes the data member bool
+      #      QNetworkAccessCache::CacheableObject::shareable
+      self.uglySide.call(
+          'ritual_set_19QNetworkAccessCache15CacheableObject9shareable',
+          value,
+      )
+
+    @expiryTimeoutSeconds.SET
+    def _setExpiryTimeoutSeconds(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QNetworkAccessCache::CacheableObject::expiryTimeoutSeconds'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('expiryTimeoutSeconds', value, int)
+      #  writes the data member qint64
+      #      QNetworkAccessCache::CacheableObject::expiryTimeoutSeconds
+      self.uglySide.call(
+          'ritual_set_19QNetworkAccessCache15CacheableObject20expiryTimeout'
+          'Seconds',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -364,6 +498,21 @@ class QNetworkAccessCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QNetworkAccessCache::QNetworkAccessCache()': leans on
+    'QNetworkAccessCache::qt_metacall(QMetaObject::Call, int, void**)', which
+    Qt's source does not mark for use from outside Qt and has no code for
+    that could be taken.
+    """
+    raise NotImplementedError(
+        "'QNetworkAccessCache.__init__' has no cute function yet. Qt's "
+        "'QNetworkAccessCache::QNetworkAccessCache()': leans on "
+        "'QNetworkAccessCache::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

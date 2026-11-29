@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,11 @@ class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRhiShaderUniformArray yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGRhiShaderUniformArray yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRhiShaderUniformArray that Python can read are attributes, 5 in all:
+  'typeSize', 'itemCount', 'offset', 'size', 'maybeExists'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,16 @@ class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiShaderUniformArray, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  typeSize = Field()
+  itemCount = Field()
+  offset = Field()
+  size = Field()
+  maybeExists = Field()
 
   #  Virtual Variables
 
@@ -82,9 +101,120 @@ class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @typeSize.GET
+  def _getTypeSize(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGRhiShaderUniformArray::typeSize'.
+    """
+    #  reads the data member size_t QSSGRhiShaderUniformArray::typeSize
+    return self.uglySide.call(
+        'ritual_get_25QSSGRhiShaderUniformArray8typeSize',
+    )
+
+  @itemCount.GET
+  def _getItemCount(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGRhiShaderUniformArray::itemCount'.
+    """
+    #  reads the data member size_t QSSGRhiShaderUniformArray::itemCount
+    return self.uglySide.call(
+        'ritual_get_25QSSGRhiShaderUniformArray9itemCount',
+    )
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGRhiShaderUniformArray::offset'.
+    """
+    #  reads the data member size_t QSSGRhiShaderUniformArray::offset
+    return self.uglySide.call(
+        'ritual_get_25QSSGRhiShaderUniformArray6offset',
+    )
+
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGRhiShaderUniformArray::size'.
+    """
+    #  reads the data member size_t QSSGRhiShaderUniformArray::size
+    return self.uglySide.call('ritual_get_25QSSGRhiShaderUniformArray4size')
+
+  @maybeExists.GET
+  def _getMaybeExists(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRhiShaderUniformArray::maybeExists'.
+    """
+    #  reads the data member bool QSSGRhiShaderUniformArray::maybeExists
+    return self.uglySide.call(
+        'ritual_get_25QSSGRhiShaderUniformArray11maybeExists',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @typeSize.SET
+  def _setTypeSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGRhiShaderUniformArray::typeSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('typeSize', value, int)
+    #  writes the data member size_t QSSGRhiShaderUniformArray::typeSize
+    self.uglySide.call(
+        'ritual_set_25QSSGRhiShaderUniformArray8typeSize', value,
+    )
+
+  @itemCount.SET
+  def _setItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGRhiShaderUniformArray::itemCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemCount', value, int)
+    #  writes the data member size_t QSSGRhiShaderUniformArray::itemCount
+    self.uglySide.call(
+        'ritual_set_25QSSGRhiShaderUniformArray9itemCount', value,
+    )
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGRhiShaderUniformArray::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member size_t QSSGRhiShaderUniformArray::offset
+    self.uglySide.call(
+        'ritual_set_25QSSGRhiShaderUniformArray6offset', value,
+    )
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGRhiShaderUniformArray::size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member size_t QSSGRhiShaderUniformArray::size
+    self.uglySide.call('ritual_set_25QSSGRhiShaderUniformArray4size', value)
+
+  @maybeExists.SET
+  def _setMaybeExists(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRhiShaderUniformArray::maybeExists'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('maybeExists', value, bool)
+    #  writes the data member bool QSSGRhiShaderUniformArray::maybeExists
+    self.uglySide.call(
+        'ritual_set_25QSSGRhiShaderUniformArray11maybeExists', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +224,59 @@ class QSSGRhiShaderUniformArray(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiShaderUniformArray:
+    """
+    Gives a new QSSGRhiShaderUniformArray made by Qt's copy constructor: a
+    C++ QSSGRhiShaderUniformArray of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QSSGRhiShaderUniformArray(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiShaderUniformArray:
+    """As '__copy__': C++ copies a QSSGRhiShaderUniformArray whole."""
+    return QSSGRhiShaderUniformArray(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiShaderUniformArray::QSSGRhiShaderUniformArray()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderuniformarray.html
+    """
+    #  QSSGRhiShaderUniformArray::QSSGRhiShaderUniformArray()
+    self._noteCreation(QSSGRhiShaderUniformArray, lambda: Rituals.call(
+        'ritual_ZN25QSSGRhiShaderUniformArrayC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiShaderUniformArray) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiShaderUniformArray::QSSGRhiShaderUniformArray(const
+    QSSGRhiShaderUniformArray &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhishaderuniformarray.html
+
+    Parameters
+    ----------
+
+    other : QSSGRhiShaderUniformArray
+      Passed on as a value: Qt reads the C++ QSSGRhiShaderUniformArray, which
+      stays Python's own.
+    """
+    #  QSSGRhiShaderUniformArray::QSSGRhiShaderUniformArray(const
+    #      QSSGRhiShaderUniformArray &other)
+    self._noteCreation(QSSGRhiShaderUniformArray, lambda: Rituals.call(
+        'ritual_ZN25QSSGRhiShaderUniformArrayC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

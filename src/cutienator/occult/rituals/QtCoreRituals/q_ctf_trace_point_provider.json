@@ -6,6 +6,12 @@
   ],
   "sigils": {
     "ritual_ZN22QCtfTracePointProviderC1ERK7QString": ["address", "text"],
-    "ritual_ZN22QCtfTracePointProviderD1Ev": ["nothing", "address"]
+    "ritual_ZN22QCtfTracePointProviderD1Ev": ["nothing", "address"],
+    "ritual_ZN22QCtfTracePointProviderC1ERKS_": ["address", "address"],
+    "ritual_get_22QCtfTracePointProvider8provider": ["text", "address"],
+    "ritual_get_22QCtfTracePointProvider8metadata": ["address", "address"],
+    "ritual_set_22QCtfTracePointProvider8metadata": [
+      "nothing", "address", "address"
+    ]
   }
 }

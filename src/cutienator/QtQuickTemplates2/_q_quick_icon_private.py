@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -46,8 +49,11 @@ class QQuickIconPrivate(QSharedData):
   -----------
 
   Every function of Qt's QQuickIconPrivate that has a ritual and that Python
-  can call so far, 1 name in all: 'isResolved'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'isResolved'. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QQuickIconPrivate that
+  Python can read are attributes, 8 in all: 'resolveMask', 'name', 'source',
+  'resolvedSource', 'width', 'height', 'color', 'cache'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,6 +140,19 @@ class QQuickIconPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickIconPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  resolveMask = Field()
+  name = Field()
+  source = Field()
+  resolvedSource = Field()
+  width = Field()
+  height = Field()
+  color = Field()
+  cache = Field()
 
   #  Virtual Variables
 
@@ -141,9 +160,187 @@ class QQuickIconPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @resolveMask.GET
+  def _getResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickIconPrivate::resolveMask'.
+    """
+    #  reads the data member int QQuickIconPrivate::resolveMask
+    return self.uglySide.call('ritual_get_17QQuickIconPrivate11resolveMask')
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickIconPrivate::name'.
+    """
+    #  reads the data member QString QQuickIconPrivate::name
+    return self.uglySide.call('ritual_get_17QQuickIconPrivate4name')
+
+  @source.GET
+  def _getSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickIconPrivate::source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickIconPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQuickIconPrivate::source
+    address = self.uglySide.call('ritual_get_17QQuickIconPrivate6source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @resolvedSource.GET
+  def _getResolvedSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickIconPrivate::resolvedSource' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickIconPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuickIconPrivate::resolvedSource
+    address = self.uglySide.call(
+        'ritual_get_17QQuickIconPrivate14resolvedSource',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickIconPrivate::width'.
+    """
+    #  reads the data member int QQuickIconPrivate::width
+    return self.uglySide.call('ritual_get_17QQuickIconPrivate5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickIconPrivate::height'.
+    """
+    #  reads the data member int QQuickIconPrivate::height
+    return self.uglySide.call('ritual_get_17QQuickIconPrivate6height')
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickIconPrivate::color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickIconPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickIconPrivate::color
+    address = self.uglySide.call('ritual_get_17QQuickIconPrivate5color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @cache.GET
+  def _getCache(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickIconPrivate::cache'.
+    """
+    #  reads the data member bool QQuickIconPrivate::cache
+    return self.uglySide.call('ritual_get_17QQuickIconPrivate5cache')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @resolveMask.SET
+  def _setResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickIconPrivate::resolveMask'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resolveMask', value, int)
+    #  writes the data member int QQuickIconPrivate::resolveMask
+    self.uglySide.call('ritual_set_17QQuickIconPrivate11resolveMask', value)
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickIconPrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QQuickIconPrivate::name
+    self.uglySide.call('ritual_set_17QQuickIconPrivate4name', value)
+
+  @source.SET
+  def _setSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickIconPrivate::source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('source', value, QUrl)
+    #  writes the data member QUrl QQuickIconPrivate::source
+    self.uglySide.call(
+        'ritual_set_17QQuickIconPrivate6source', self._valueOf(value),
+    )
+
+  @resolvedSource.SET
+  def _setResolvedSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickIconPrivate::resolvedSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('resolvedSource', value, QUrl)
+    #  writes the data member QUrl QQuickIconPrivate::resolvedSource
+    self.uglySide.call(
+        'ritual_set_17QQuickIconPrivate14resolvedSource',
+        self._valueOf(value),
+    )
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickIconPrivate::width'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QQuickIconPrivate::width
+    self.uglySide.call('ritual_set_17QQuickIconPrivate5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickIconPrivate::height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QQuickIconPrivate::height
+    self.uglySide.call('ritual_set_17QQuickIconPrivate6height', value)
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickIconPrivate::color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QQuickIconPrivate::color
+    self.uglySide.call(
+        'ritual_set_17QQuickIconPrivate5color', self._valueOf(value),
+    )
+
+  @cache.SET
+  def _setCache(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickIconPrivate::cache'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cache', value, bool)
+    #  writes the data member bool QQuickIconPrivate::cache
+    self.uglySide.call('ritual_set_17QQuickIconPrivate5cache', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,9 +350,57 @@ class QQuickIconPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickIconPrivate:
+    """
+    Gives a new QQuickIconPrivate made by Qt's copy constructor: a C++
+    QQuickIconPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickIconPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickIconPrivate:
+    """As '__copy__': C++ copies a QQuickIconPrivate whole."""
+    return QQuickIconPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuickIconPrivate::QQuickIconPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickiconprivate.html#QQuickIconPrivate
+    """
+    #  QQuickIconPrivate::QQuickIconPrivate()
+    self._noteCreation(QQuickIconPrivate, lambda: Rituals.call(
+        'ritual_ZN17QQuickIconPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickIconPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickIconPrivate::QQuickIconPrivate(const QQuickIconPrivate &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickiconprivate.html#QQuickIconPrivate
+
+    Parameters
+    ----------
+
+    other : QQuickIconPrivate
+      Passed on as a value: Qt reads the C++ QQuickIconPrivate, which stays
+      Python's own.
+    """
+    #  QQuickIconPrivate::QQuickIconPrivate(const QQuickIconPrivate &other)
+    self._noteCreation(QQuickIconPrivate, lambda: Rituals.call(
+        'ritual_ZN17QQuickIconPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -166,6 +166,18 @@ class Method(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Methods:
+      """
+      Gives a new QQmlSA::Method::Methods made by Qt's copy constructor: a
+      C++ QQmlSA::Method::Methods of its own, which Python owns, holding what
+      this one holds.
+      """
+      return Method.Methods(self)
+
+    def __deepcopy__(self, memo: dict) -> Methods:
+      """As '__copy__': C++ copies a QQmlSA::Method::Methods whole."""
+      return Method.Methods(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -391,6 +403,18 @@ class Method(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Method:
+    """
+    Gives a new QQmlSA::Method made by Qt's copy constructor: a C++
+    QQmlSA::Method of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Method(self)
+
+  def __deepcopy__(self, memo: dict) -> Method:
+    """As '__copy__': C++ copies a QQmlSA::Method whole."""
+    return Method(self)
 
   @overload(THIS)
   def __eq__(self, rhs: Method) -> bool:

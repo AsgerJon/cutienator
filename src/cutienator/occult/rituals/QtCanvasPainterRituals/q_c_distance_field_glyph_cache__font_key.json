@@ -10,6 +10,39 @@
     ],
     "ritual_ZN25QCDistanceFieldGlyphCache7FontKeyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QCDistanceFieldGlyphCache7FontKeyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache7FontKey6faceId": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache7FontKey6faceId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache7FontKey5style": [
+      "int", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache7FontKey5style": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache7FontKey6weight": [
+      "int", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache7FontKey6weight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache7FontKey10familyName": [
+      "text", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache7FontKey10familyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache7FontKey9styleName": [
+      "text", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache7FontKey9styleName": [
+      "nothing", "address", "text"
     ]
   }
 }

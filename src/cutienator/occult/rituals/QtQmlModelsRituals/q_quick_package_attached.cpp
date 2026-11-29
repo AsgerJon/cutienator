@@ -267,3 +267,28 @@ bool ritual_take_QQuickPackageAttached(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QString QQuickPackageAttached::_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuickPackageAttached5_name(
+    QQuickPackageAttached *self) {
+  return new QString(self->_name);
+}
+
+//  writes the data member QString QQuickPackageAttached::_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPackageAttached5_name(
+    QQuickPackageAttached *self,
+    const QString *value) {
+  self->_name = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

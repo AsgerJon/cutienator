@@ -55,3 +55,39 @@ void ritual_own_ZN10Qt3DRender6Render5Scene16syncFromFrontEndEPKN8Qt3DCore5QNode
     bool firstTime) {
   self->Qt3DRender::Render::Scene::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SceneManager *
+//      Qt3DRender::Render::Scene::m_sceneManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SceneManager *ritual_get_10Qt3DRender6Render5Scene14m_sceneManager(
+    Qt3DRender::Render::Scene *self) {
+  return self->m_sceneManager;
+}
+
+//  writes the data member SceneManager *
+//      Qt3DRender::Render::Scene::m_sceneManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Scene14m_sceneManager(
+    Qt3DRender::Render::Scene *self,
+    Qt3DRender::Render::SceneManager *value) {
+  self->m_sceneManager = value;
+}
+
+//  reads the data member QUrl Qt3DRender::Render::Scene::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender6Render5Scene8m_source(
+    Qt3DRender::Render::Scene *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl Qt3DRender::Render::Scene::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Scene8m_source(
+    Qt3DRender::Render::Scene *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}

@@ -19,6 +19,39 @@
     "ritual_ZN23QQuickItemViewChangeSet20applyBufferedChangesERKS_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN23QQuickItemViewChangeSetD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQuickItemViewChangeSetD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQuickItemViewChangeSetC1ERKS_": ["address", "address"],
+    "ritual_get_23QQuickItemViewChangeSet9itemCount": ["int", "address"],
+    "ritual_set_23QQuickItemViewChangeSet9itemCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickItemViewChangeSet15newCurrentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuickItemViewChangeSet15newCurrentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickItemViewChangeSet14pendingChanges": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickItemViewChangeSet14pendingChanges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickItemViewChangeSet6active": ["bool", "address"],
+    "ritual_set_23QQuickItemViewChangeSet6active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuickItemViewChangeSet14currentChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuickItemViewChangeSet14currentChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuickItemViewChangeSet14currentRemoved": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuickItemViewChangeSet14currentRemoved": [
+      "nothing", "address", "bool"
+    ]
   }
 }

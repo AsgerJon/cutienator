@@ -519,6 +519,18 @@ class QRegularExpressionMatch(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRegularExpressionMatch:
+    """
+    Gives a new QRegularExpressionMatch made by Qt's copy constructor: a C++
+    QRegularExpressionMatch of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRegularExpressionMatch(self)
+
+  def __deepcopy__(self, memo: dict) -> QRegularExpressionMatch:
+    """As '__copy__': C++ copies a QRegularExpressionMatch whole."""
+    return QRegularExpressionMatch(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

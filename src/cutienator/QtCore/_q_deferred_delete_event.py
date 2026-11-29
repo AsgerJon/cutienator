@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QEvent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,7 +37,9 @@ class QDeferredDeleteEvent(QEvent):
   Every function of Qt's QDeferredDeleteEvent that has a ritual and that
   Python can call so far, 3 names in all: 'clone', 'loopLevel', 'scopeLevel'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QDeferredDeleteEvent that
+  Python can read are attributes, 2 in all: 'm_loopLevel', 'm_scopeLevel';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,39 @@ class QDeferredDeleteEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeferredDeleteEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_loopLevel = Field()
+  m_scopeLevel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loopLevel.GET
+  def _getM_loopLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QDeferredDeleteEvent::m_loopLevel'.
+    """
+    #  reads the data member int QDeferredDeleteEvent::m_loopLevel
+    return self.uglySide.call(
+        'ritual_get_20QDeferredDeleteEvent11m_loopLevel',
+    )
+
+  @m_scopeLevel.GET
+  def _getM_scopeLevel(self) -> int:
+    """
+    Reads Qt's data member 'int QDeferredDeleteEvent::m_scopeLevel'.
+    """
+    #  reads the data member int QDeferredDeleteEvent::m_scopeLevel
+    return self.uglySide.call(
+        'ritual_get_20QDeferredDeleteEvent12m_scopeLevel',
+    )
 
   def clone(self) -> Optional[QDeferredDeleteEvent]:
     """
@@ -138,6 +170,32 @@ class QDeferredDeleteEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_loopLevel.SET
+  def _setM_loopLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeferredDeleteEvent::m_loopLevel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loopLevel', value, int)
+    #  writes the data member int QDeferredDeleteEvent::m_loopLevel
+    self.uglySide.call(
+        'ritual_set_20QDeferredDeleteEvent11m_loopLevel', value,
+    )
+
+  @m_scopeLevel.SET
+  def _setM_scopeLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeferredDeleteEvent::m_scopeLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_scopeLevel', value, int)
+    #  writes the data member int QDeferredDeleteEvent::m_scopeLevel
+    self.uglySide.call(
+        'ritual_set_20QDeferredDeleteEvent12m_scopeLevel', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

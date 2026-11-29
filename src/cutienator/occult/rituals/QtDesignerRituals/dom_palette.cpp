@@ -138,3 +138,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10DomPalette20clearElementDisabledEv(DomPalette *self) {
   self->clearElementDisabled();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomPalette::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10DomPalette10m_children(DomPalette *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomPalette::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_10DomPalette10m_children(DomPalette *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member DomColorGroup * DomPalette::m_active
+extern "C" Q_DECL_EXPORT
+DomColorGroup *ritual_get_10DomPalette8m_active(DomPalette *self) {
+  return self->m_active;
+}
+
+//  writes the data member DomColorGroup * DomPalette::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_10DomPalette8m_active(
+    DomPalette *self,
+    DomColorGroup *value) {
+  self->m_active = value;
+}
+
+//  reads the data member DomColorGroup * DomPalette::m_inactive
+extern "C" Q_DECL_EXPORT
+DomColorGroup *ritual_get_10DomPalette10m_inactive(DomPalette *self) {
+  return self->m_inactive;
+}
+
+//  writes the data member DomColorGroup * DomPalette::m_inactive
+extern "C" Q_DECL_EXPORT
+void ritual_set_10DomPalette10m_inactive(
+    DomPalette *self,
+    DomColorGroup *value) {
+  self->m_inactive = value;
+}
+
+//  reads the data member DomColorGroup * DomPalette::m_disabled
+extern "C" Q_DECL_EXPORT
+DomColorGroup *ritual_get_10DomPalette10m_disabled(DomPalette *self) {
+  return self->m_disabled;
+}
+
+//  writes the data member DomColorGroup * DomPalette::m_disabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10DomPalette10m_disabled(
+    DomPalette *self,
+    DomColorGroup *value) {
+  self->m_disabled = value;
+}

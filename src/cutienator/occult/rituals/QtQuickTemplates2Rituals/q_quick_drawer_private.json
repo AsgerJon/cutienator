@@ -98,6 +98,33 @@
     ],
     "ritual_own_ZNK19QQuickDrawerPrivate17resolvedPopupTypeEv": [
       "int", "address"
+    ],
+    "ritual_ZN19QQuickDrawerPrivateC1Ev": ["address"],
+    "ritual_get_19QQuickDrawerPrivate4edge": ["int", "address"],
+    "ritual_set_19QQuickDrawerPrivate4edge": ["nothing", "address", "int"],
+    "ritual_get_19QQuickDrawerPrivate6offset": ["double", "address"],
+    "ritual_set_19QQuickDrawerPrivate6offset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickDrawerPrivate8position": ["double", "address"],
+    "ritual_set_19QQuickDrawerPrivate8position": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickDrawerPrivate10dragMargin": ["double", "address"],
+    "ritual_set_19QQuickDrawerPrivate10dragMargin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QQuickDrawerPrivate18velocityCalculator": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickDrawerPrivate18velocityCalculator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickDrawerPrivate22delayedEnterTransition": [
+      "bool", "address"
+    ],
+    "ritual_set_19QQuickDrawerPrivate22delayedEnterTransition": [
+      "nothing", "address", "bool"
     ]
   }
 }

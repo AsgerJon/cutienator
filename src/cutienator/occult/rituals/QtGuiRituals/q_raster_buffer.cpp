@@ -206,3 +206,155 @@ uchar *ritual_ZNK13QRasterBuffer6bufferEv(
     const QRasterBuffer *self) {
   return self->buffer();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolorspace.h>
+
+//  QRasterBuffer::QRasterBuffer(const QRasterBuffer &other)
+extern "C" Q_DECL_EXPORT
+QRasterBuffer *ritual_ZN13QRasterBufferC1ERKS_(const QRasterBuffer *other) {
+  return new QRasterBuffer(*other);
+}
+
+//  reads the data member bool QRasterBuffer::monoDestinationWithClut
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QRasterBuffer23monoDestinationWithClut(
+    QRasterBuffer *self) {
+  return self->monoDestinationWithClut;
+}
+
+//  writes the data member bool QRasterBuffer::monoDestinationWithClut
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer23monoDestinationWithClut(
+    QRasterBuffer *self,
+    bool value) {
+  self->monoDestinationWithClut = value;
+}
+
+//  reads the data member QRgb QRasterBuffer::destColor0
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_13QRasterBuffer10destColor0(QRasterBuffer *self) {
+  return self->destColor0;
+}
+
+//  writes the data member QRgb QRasterBuffer::destColor0
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer10destColor0(
+    QRasterBuffer *self,
+    QRgb value) {
+  self->destColor0 = value;
+}
+
+//  reads the data member QRgb QRasterBuffer::destColor1
+extern "C" Q_DECL_EXPORT
+QRgb ritual_get_13QRasterBuffer10destColor1(QRasterBuffer *self) {
+  return self->destColor1;
+}
+
+//  writes the data member QRgb QRasterBuffer::destColor1
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer10destColor1(
+    QRasterBuffer *self,
+    QRgb value) {
+  self->destColor1 = value;
+}
+
+//  reads the data member QPainter::CompositionMode
+//      QRasterBuffer::compositionMode
+extern "C" Q_DECL_EXPORT
+QPainter::CompositionMode ritual_get_13QRasterBuffer15compositionMode(
+    QRasterBuffer *self) {
+  return self->compositionMode;
+}
+
+//  writes the data member QPainter::CompositionMode
+//      QRasterBuffer::compositionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer15compositionMode(
+    QRasterBuffer *self,
+    QPainter::CompositionMode value) {
+  self->compositionMode = value;
+}
+
+//  reads the data member QImage::Format QRasterBuffer::format
+extern "C" Q_DECL_EXPORT
+QImage::Format ritual_get_13QRasterBuffer6format(QRasterBuffer *self) {
+  return self->format;
+}
+
+//  writes the data member QImage::Format QRasterBuffer::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer6format(
+    QRasterBuffer *self,
+    QImage::Format value) {
+  self->format = value;
+}
+
+//  reads the data member QColorSpace QRasterBuffer::colorSpace
+extern "C" Q_DECL_EXPORT
+QColorSpace *ritual_get_13QRasterBuffer10colorSpace(QRasterBuffer *self) {
+  return &self->colorSpace;
+}
+
+//  writes the data member QColorSpace QRasterBuffer::colorSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer10colorSpace(
+    QRasterBuffer *self,
+    const QColorSpace *value) {
+  self->colorSpace = *value;
+}
+
+//  reads the data member int QRasterBuffer::m_width
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QRasterBuffer7m_width(QRasterBuffer *self) {
+  return self->m_width;
+}
+
+//  writes the data member int QRasterBuffer::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer7m_width(QRasterBuffer *self, int value) {
+  self->m_width = value;
+}
+
+//  reads the data member int QRasterBuffer::m_height
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QRasterBuffer8m_height(QRasterBuffer *self) {
+  return self->m_height;
+}
+
+//  writes the data member int QRasterBuffer::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer8m_height(QRasterBuffer *self, int value) {
+  self->m_height = value;
+}
+
+//  reads the data member qsizetype QRasterBuffer::bytes_per_line
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13QRasterBuffer14bytes_per_line(QRasterBuffer *self) {
+  return self->bytes_per_line;
+}
+
+//  writes the data member qsizetype QRasterBuffer::bytes_per_line
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer14bytes_per_line(
+    QRasterBuffer *self,
+    qsizetype value) {
+  self->bytes_per_line = value;
+}
+
+//  reads the data member int QRasterBuffer::bytes_per_pixel
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QRasterBuffer15bytes_per_pixel(QRasterBuffer *self) {
+  return self->bytes_per_pixel;
+}
+
+//  writes the data member int QRasterBuffer::bytes_per_pixel
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QRasterBuffer15bytes_per_pixel(
+    QRasterBuffer *self,
+    int value) {
+  self->bytes_per_pixel = value;
+}

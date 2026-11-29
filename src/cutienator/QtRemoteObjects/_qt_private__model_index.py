@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class ModelIndex(CuteMixin, metaclass=MetaCute):
@@ -35,7 +38,9 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtPrivate::ModelIndex that has a ritual and that
   Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QtPrivate::ModelIndex that Python can read are attributes, 2 in all: 'row',
+  'column'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +84,13 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::ModelIndex, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  row = Field()
+  column = Field()
 
   #  Virtual Variables
 
@@ -86,9 +98,47 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @row.GET
+  def _getRow(self) -> int:
+    """
+    Reads Qt's data member 'int QtPrivate::ModelIndex::row'.
+    """
+    #  reads the data member int QtPrivate::ModelIndex::row
+    return self.uglySide.call('ritual_get_9QtPrivate10ModelIndex3row')
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QtPrivate::ModelIndex::column'.
+    """
+    #  reads the data member int QtPrivate::ModelIndex::column
+    return self.uglySide.call('ritual_get_9QtPrivate10ModelIndex6column')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @row.SET
+  def _setRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtPrivate::ModelIndex::row'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('row', value, int)
+    #  writes the data member int QtPrivate::ModelIndex::row
+    self.uglySide.call('ritual_set_9QtPrivate10ModelIndex3row', value)
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtPrivate::ModelIndex::column'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member int QtPrivate::ModelIndex::column
+    self.uglySide.call('ritual_set_9QtPrivate10ModelIndex6column', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,6 +147,18 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ModelIndex:
+    """
+    Gives a new QtPrivate::ModelIndex made by Qt's copy constructor: a C++
+    QtPrivate::ModelIndex of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ModelIndex(self)
+
+  def __deepcopy__(self, memo: dict) -> ModelIndex:
+    """As '__copy__': C++ copies a QtPrivate::ModelIndex whole."""
+    return ModelIndex(self)
 
   @overload(THIS)
   def __eq__(self, other: ModelIndex) -> bool:
@@ -199,6 +261,27 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
         'ritual_ZN9QtPrivate10ModelIndexC1Eii', row_, column_,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: ModelIndex) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::ModelIndex::ModelIndex(const
+    QtPrivate::ModelIndex &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-modelindex.html#ModelIndex
+
+    Parameters
+    ----------
+
+    other : ModelIndex
+      Passed on as a value: Qt reads the C++ QtPrivate::ModelIndex, which
+      stays Python's own.
+    """
+    #  QtPrivate::ModelIndex::ModelIndex(const QtPrivate::ModelIndex &other)
+    self._noteCreation(ModelIndex, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate10ModelIndexC1ERKS0_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,3 +301,16 @@ class ModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QtPrivate::ModelIndex>': the list of QtPrivate::ModelIndex,
+#  which 'QList[ModelIndex]' gives. It is made here, so that there is one as
+#  soon as there can be a QtPrivate::ModelIndex.
+QList.createKind(
+    ModelIndex, 'value',
+    make='ritual_list_make_QtPrivate__ModelIndex',
+    add='ritual_list_add_QtPrivate__ModelIndex',
+    size='ritual_list_size_QtPrivate__ModelIndex',
+    at='ritual_list_at_QtPrivate__ModelIndex',
+    drop='ritual_list_drop_QtPrivate__ModelIndex',
+)

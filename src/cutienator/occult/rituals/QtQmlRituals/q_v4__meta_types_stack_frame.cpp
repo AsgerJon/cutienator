@@ -136,3 +136,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV419MetaTypesStackFrameD1Ev(QV4::MetaTypesStackFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::MetaTypesStackFrame::MetaTypesStackFrame()
+extern "C" Q_DECL_EXPORT
+QV4::MetaTypesStackFrame *ritual_ZN3QV419MetaTypesStackFrameC1Ev() {
+  return new QV4::MetaTypesStackFrame();
+}
+
+//  QV4::MetaTypesStackFrame::MetaTypesStackFrame(const
+//      QV4::MetaTypesStackFrame &other)
+extern "C" Q_DECL_EXPORT
+QV4::MetaTypesStackFrame *ritual_ZN3QV419MetaTypesStackFrameC1ERKS0_(
+    const QV4::MetaTypesStackFrame *other) {
+  return new QV4::MetaTypesStackFrame(*other);
+}

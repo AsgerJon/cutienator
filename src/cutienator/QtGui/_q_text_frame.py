@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -104,7 +106,9 @@ class QTextFrame(QTextObject):
     Every function of Qt's QTextFrame::iterator that has a ritual and that
     Python can call so far, 6 names in all: 'parentFrame', 'currentFrame',
     'currentBlock', 'atEnd', '__eq__', '__ne__'. It can be made from Python,
-    in 2 ways; see '__init__'.
+    in 3 ways; see '__init__'. The data members of Qt's QTextFrame::iterator
+    that Python can read are attributes, 5 in all: 'f', 'b', 'e', 'cf', 'cb';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -163,12 +167,64 @@ class QTextFrame(QTextObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTextFrame::iterator, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    f = Field()
+    b = Field()
+    e = Field()
+    cf = Field()
+    cb = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @f.GET
+    def _getF(self) -> Optional[QTextFrame]:
+      """
+      Reads Qt's data member 'QTextFrame * QTextFrame::iterator::f'.
+      """
+      #  reads the data member QTextFrame * QTextFrame::iterator::f
+      address = self.uglySide.call('ritual_get_10QTextFrame8iterator1f')
+      return QTextFrame._cuteAt(address)
+
+    @b.GET
+    def _getB(self) -> int:
+      """
+      Reads Qt's data member 'int QTextFrame::iterator::b'.
+      """
+      #  reads the data member int QTextFrame::iterator::b
+      return self.uglySide.call('ritual_get_10QTextFrame8iterator1b')
+
+    @e.GET
+    def _getE(self) -> int:
+      """
+      Reads Qt's data member 'int QTextFrame::iterator::e'.
+      """
+      #  reads the data member int QTextFrame::iterator::e
+      return self.uglySide.call('ritual_get_10QTextFrame8iterator1e')
+
+    @cf.GET
+    def _getCf(self) -> Optional[QTextFrame]:
+      """
+      Reads Qt's data member 'QTextFrame * QTextFrame::iterator::cf'.
+      """
+      #  reads the data member QTextFrame * QTextFrame::iterator::cf
+      address = self.uglySide.call('ritual_get_10QTextFrame8iterator2cf')
+      return QTextFrame._cuteAt(address)
+
+    @cb.GET
+    def _getCb(self) -> int:
+      """
+      Reads Qt's data member 'int QTextFrame::iterator::cb'.
+      """
+      #  reads the data member int QTextFrame::iterator::cb
+      return self.uglySide.call('ritual_get_10QTextFrame8iterator2cb')
 
     def parentFrame(self) -> Optional[QTextFrame]:
       """
@@ -243,6 +299,65 @@ class QTextFrame(QTextObject):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @f.SET
+    def _setF(self, value: QTextFrame) -> None:
+      """
+      Writes Qt's data member 'QTextFrame * QTextFrame::iterator::f'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QTextFrame, NoneType)):
+        raise TypeException('f', value, QTextFrame, NoneType)
+      #  writes the data member QTextFrame * QTextFrame::iterator::f
+      self.uglySide.call(
+          'ritual_set_10QTextFrame8iterator1f', self._addressOf(value),
+      )
+
+    @b.SET
+    def _setB(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextFrame::iterator::b'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('b', value, int)
+      #  writes the data member int QTextFrame::iterator::b
+      self.uglySide.call('ritual_set_10QTextFrame8iterator1b', value)
+
+    @e.SET
+    def _setE(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextFrame::iterator::e'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('e', value, int)
+      #  writes the data member int QTextFrame::iterator::e
+      self.uglySide.call('ritual_set_10QTextFrame8iterator1e', value)
+
+    @cf.SET
+    def _setCf(self, value: QTextFrame) -> None:
+      """
+      Writes Qt's data member 'QTextFrame * QTextFrame::iterator::cf'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QTextFrame, NoneType)):
+        raise TypeException('cf', value, QTextFrame, NoneType)
+      #  writes the data member QTextFrame * QTextFrame::iterator::cf
+      self.uglySide.call(
+          'ritual_set_10QTextFrame8iterator2cf', self._addressOf(value),
+      )
+
+    @cb.SET
+    def _setCb(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTextFrame::iterator::cb'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('cb', value, int)
+      #  writes the data member int QTextFrame::iterator::cb
+      self.uglySide.call('ritual_set_10QTextFrame8iterator2cb', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -250,6 +365,18 @@ class QTextFrame(QTextObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> iterator:
+      """
+      Gives a new QTextFrame::iterator made by Qt's copy constructor: a C++
+      QTextFrame::iterator of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QTextFrame.iterator(self)
+
+    def __deepcopy__(self, memo: dict) -> iterator:
+      """As '__copy__': C++ copies a QTextFrame::iterator whole."""
+      return QTextFrame.iterator(self)
 
     @overload(THIS)
     def __eq__(self, o: QTextFrame.iterator) -> bool:
@@ -367,6 +494,27 @@ class QTextFrame(QTextObject):
       #  QTextFrame::iterator::iterator()
       self._noteCreation(QTextFrame.iterator, lambda: Rituals.call(
           'ritual_ZN10QTextFrame8iteratorC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTextFrame.iterator) -> None:
+      """
+      Notes what was given, for Qt's 'QTextFrame::iterator::iterator(const
+      QTextFrame::iterator &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtextframe-iterator.html#iterator
+
+      Parameters
+      ----------
+
+      other : QTextFrame.iterator
+        Passed on as a value: Qt reads the C++ QTextFrame::iterator, which
+        stays Python's own.
+      """
+      #  QTextFrame::iterator::iterator(const QTextFrame::iterator &other)
+      self._noteCreation(QTextFrame.iterator, lambda: Rituals.call(
+          'ritual_ZN10QTextFrame8iteratorC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

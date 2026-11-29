@@ -115,3 +115,145 @@ extern "C" Q_DECL_EXPORT
 Qt3DExtras::QOrbitCameraControllerPrivate *ritual_ZN10Qt3DExtras29QOrbitCameraControllerPrivateC1Ev() {
   return new Qt3DExtras::QOrbitCameraControllerPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member float
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_zoomInLimit
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate13m_zoomInLimit(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->m_zoomInLimit;
+}
+
+//  writes the data member float
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_zoomInLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate13m_zoomInLimit(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    float value) {
+  self->m_zoomInLimit = value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_upVector
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate10m_upVector(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return &self->m_upVector;
+}
+
+//  writes the data member QVector3D
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_upVector
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate10m_upVector(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    const QVector3D *value) {
+  self->m_upVector = *value;
+}
+
+//  reads the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inverseXTranslate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseXTranslate(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->m_inverseXTranslate;
+}
+
+//  writes the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inverseXTranslate
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseXTranslate(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    bool value) {
+  self->m_inverseXTranslate = value;
+}
+
+//  reads the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inverseYTranslate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseYTranslate(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->m_inverseYTranslate;
+}
+
+//  writes the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inverseYTranslate
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate19m_inverseYTranslate(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    bool value) {
+  self->m_inverseYTranslate = value;
+}
+
+//  reads the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inversePan
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate12m_inversePan(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->m_inversePan;
+}
+
+//  writes the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inversePan
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate12m_inversePan(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    bool value) {
+  self->m_inversePan = value;
+}
+
+//  reads the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inverseTilt
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate13m_inverseTilt(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->m_inverseTilt;
+}
+
+//  writes the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_inverseTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate13m_inverseTilt(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    bool value) {
+  self->m_inverseTilt = value;
+}
+
+//  reads the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_zoomTranslateViewCenter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate25m_zoomTranslateViewCenter(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->m_zoomTranslateViewCenter;
+}
+
+//  writes the data member bool
+//      Qt3DExtras::QOrbitCameraControllerPrivate::m_zoomTranslateViewCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate25m_zoomTranslateViewCenter(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    bool value) {
+  self->m_zoomTranslateViewCenter = value;
+}
+
+//  reads the data member QOrbitCameraController *
+//      Qt3DExtras::QOrbitCameraControllerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QOrbitCameraController *ritual_get_10Qt3DExtras29QOrbitCameraControllerPrivate5q_ptr(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QOrbitCameraController *
+//      Qt3DExtras::QOrbitCameraControllerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras29QOrbitCameraControllerPrivate5q_ptr(
+    Qt3DExtras::QOrbitCameraControllerPrivate *self,
+    Qt3DExtras::QOrbitCameraController *value) {
+  self->q_ptr = value;
+}

@@ -55,6 +55,64 @@
     ],
     "ritual_own_ZNK14QScxmlInternal18GeneratedTableData9dataNamesEPi": [
       "address", "address", "address"
+    ],
+    "ritual_ZN14QScxmlInternal18GeneratedTableDataC1Ev": ["address"],
+    "ritual_ZN14QScxmlInternal18GeneratedTableDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData20theStateMachineTable": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData20theStateMachineTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData10theStrings": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData10theStrings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData15theInstructions": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData15theInstructions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData13theEvaluators": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData13theEvaluators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData14theAssignments": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData14theAssignments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData12theForeaches": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData12theForeaches": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData14theDataNameIds": [
+      "address", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData14theDataNameIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData15theInitialSetup": [
+      "int", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData15theInitialSetup": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QScxmlInternal18GeneratedTableData7theName": [
+      "int", "address"
+    ],
+    "ritual_set_14QScxmlInternal18GeneratedTableData7theName": [
+      "nothing", "address", "int"
     ]
   }
 }

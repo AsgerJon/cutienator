@@ -209,3 +209,256 @@ bool ritual_take_QQuick3DNodePrivate(
     void *call) {
   return static_cast<CuteQQuick3DNodePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgutils_p.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member RotationData QQuick3DNodePrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+RotationData *ritual_get_19QQuick3DNodePrivate10m_rotation(
+    QQuick3DNodePrivate *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member RotationData QQuick3DNodePrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate10m_rotation(
+    QQuick3DNodePrivate *self,
+    const RotationData *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member QVector3D QQuick3DNodePrivate::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_19QQuick3DNodePrivate10m_position(
+    QQuick3DNodePrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QQuick3DNodePrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate10m_position(
+    QQuick3DNodePrivate *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D QQuick3DNodePrivate::m_scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_19QQuick3DNodePrivate7m_scale(
+    QQuick3DNodePrivate *self) {
+  return &self->m_scale;
+}
+
+//  writes the data member QVector3D QQuick3DNodePrivate::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate7m_scale(
+    QQuick3DNodePrivate *self,
+    const QVector3D *value) {
+  self->m_scale = *value;
+}
+
+//  reads the data member QVector3D QQuick3DNodePrivate::m_pivot
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_19QQuick3DNodePrivate7m_pivot(
+    QQuick3DNodePrivate *self) {
+  return &self->m_pivot;
+}
+
+//  writes the data member QVector3D QQuick3DNodePrivate::m_pivot
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate7m_pivot(
+    QQuick3DNodePrivate *self,
+    const QVector3D *value) {
+  self->m_pivot = *value;
+}
+
+//  reads the data member QSSGRenderNodeTag QQuick3DNodePrivate::m_tag
+extern "C" Q_DECL_EXPORT
+QSSGRenderFlag *ritual_get_19QQuick3DNodePrivate5m_tag(
+    QQuick3DNodePrivate *self) {
+  return &self->m_tag;
+}
+
+//  writes the data member QSSGRenderNodeTag QQuick3DNodePrivate::m_tag
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate5m_tag(
+    QQuick3DNodePrivate *self,
+    const QSSGRenderFlag *value) {
+  self->m_tag = *value;
+}
+
+//  reads the data member float QQuick3DNodePrivate::m_opacity
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DNodePrivate9m_opacity(QQuick3DNodePrivate *self) {
+  return self->m_opacity;
+}
+
+//  writes the data member float QQuick3DNodePrivate::m_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate9m_opacity(
+    QQuick3DNodePrivate *self,
+    float value) {
+  self->m_opacity = value;
+}
+
+//  reads the data member int QQuick3DNodePrivate::m_staticFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DNodePrivate13m_staticFlags(
+    QQuick3DNodePrivate *self) {
+  return self->m_staticFlags;
+}
+
+//  writes the data member int QQuick3DNodePrivate::m_staticFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate13m_staticFlags(
+    QQuick3DNodePrivate *self,
+    int value) {
+  self->m_staticFlags = value;
+}
+
+//  reads the data member bool QQuick3DNodePrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DNodePrivate9m_visible(QQuick3DNodePrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QQuick3DNodePrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate9m_visible(
+    QQuick3DNodePrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member QMatrix4x4 QQuick3DNodePrivate::m_sceneTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_19QQuick3DNodePrivate16m_sceneTransform(
+    QQuick3DNodePrivate *self) {
+  return &self->m_sceneTransform;
+}
+
+//  writes the data member QMatrix4x4 QQuick3DNodePrivate::m_sceneTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate16m_sceneTransform(
+    QQuick3DNodePrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_sceneTransform = *value;
+}
+
+//  reads the data member QMatrix4x4 QQuick3DNodePrivate::m_localTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_19QQuick3DNodePrivate16m_localTransform(
+    QQuick3DNodePrivate *self) {
+  return &self->m_localTransform;
+}
+
+//  writes the data member QMatrix4x4 QQuick3DNodePrivate::m_localTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate16m_localTransform(
+    QQuick3DNodePrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_localTransform = *value;
+}
+
+//  reads the data member bool QQuick3DNodePrivate::m_sceneTransformDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DNodePrivate21m_sceneTransformDirty(
+    QQuick3DNodePrivate *self) {
+  return self->m_sceneTransformDirty;
+}
+
+//  writes the data member bool QQuick3DNodePrivate::m_sceneTransformDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate21m_sceneTransformDirty(
+    QQuick3DNodePrivate *self,
+    bool value) {
+  self->m_sceneTransformDirty = value;
+}
+
+//  reads the data member int
+//      QQuick3DNodePrivate::m_sceneTransformConnectionCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DNodePrivate31m_sceneTransformConnectionCount(
+    QQuick3DNodePrivate *self) {
+  return self->m_sceneTransformConnectionCount;
+}
+
+//  writes the data member int
+//      QQuick3DNodePrivate::m_sceneTransformConnectionCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate31m_sceneTransformConnectionCount(
+    QQuick3DNodePrivate *self,
+    int value) {
+  self->m_sceneTransformConnectionCount = value;
+}
+
+//  reads the data member int QQuick3DNodePrivate::m_directionConnectionCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DNodePrivate26m_directionConnectionCount(
+    QQuick3DNodePrivate *self) {
+  return self->m_directionConnectionCount;
+}
+
+//  writes the data member int
+//      QQuick3DNodePrivate::m_directionConnectionCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate26m_directionConnectionCount(
+    QQuick3DNodePrivate *self,
+    int value) {
+  self->m_directionConnectionCount = value;
+}
+
+//  reads the data member bool QQuick3DNodePrivate::m_isHiddenInEditor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DNodePrivate18m_isHiddenInEditor(
+    QQuick3DNodePrivate *self) {
+  return self->m_isHiddenInEditor;
+}
+
+//  writes the data member bool QQuick3DNodePrivate::m_isHiddenInEditor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate18m_isHiddenInEditor(
+    QQuick3DNodePrivate *self,
+    bool value) {
+  self->m_isHiddenInEditor = value;
+}
+
+//  reads the data member bool
+//      QQuick3DNodePrivate::m_hasInheritedUniformScale
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DNodePrivate26m_hasInheritedUniformScale(
+    QQuick3DNodePrivate *self) {
+  return self->m_hasInheritedUniformScale;
+}
+
+//  writes the data member bool
+//      QQuick3DNodePrivate::m_hasInheritedUniformScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate26m_hasInheritedUniformScale(
+    QQuick3DNodePrivate *self,
+    bool value) {
+  self->m_hasInheritedUniformScale = value;
+}
+
+//  reads the data member bool
+//      QQuick3DNodePrivate::m_hasExplicitLocalTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuick3DNodePrivate27m_hasExplicitLocalTransform(
+    QQuick3DNodePrivate *self) {
+  return self->m_hasExplicitLocalTransform;
+}
+
+//  writes the data member bool
+//      QQuick3DNodePrivate::m_hasExplicitLocalTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DNodePrivate27m_hasExplicitLocalTransform(
+    QQuick3DNodePrivate *self,
+    bool value) {
+  self->m_hasExplicitLocalTransform = value;
+}

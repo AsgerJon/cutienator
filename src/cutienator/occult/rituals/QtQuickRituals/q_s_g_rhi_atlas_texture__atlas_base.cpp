@@ -498,3 +498,123 @@ bool ritual_take_QSGRhiAtlasTexture_AtlasBase(
     void *call) {
   return static_cast<CuteQSGRhiAtlasTexture_AtlasBase *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qsgareaallocator_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGRhiAtlasTexture::AtlasBase::m_rc
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_18QSGRhiAtlasTexture9AtlasBase4m_rc(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return self->m_rc;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGRhiAtlasTexture::AtlasBase::m_rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase4m_rc(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    QSGDefaultRenderContext *value) {
+  self->m_rc = value;
+}
+
+//  reads the data member QRhi * QSGRhiAtlasTexture::AtlasBase::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_18QSGRhiAtlasTexture9AtlasBase5m_rhi(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGRhiAtlasTexture::AtlasBase::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase5m_rhi(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QSGAreaAllocator
+//      QSGRhiAtlasTexture::AtlasBase::m_allocator
+extern "C" Q_DECL_EXPORT
+QSGAreaAllocator *ritual_get_18QSGRhiAtlasTexture9AtlasBase11m_allocator(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return &self->m_allocator;
+}
+
+//  writes the data member QSGAreaAllocator
+//      QSGRhiAtlasTexture::AtlasBase::m_allocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase11m_allocator(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    const QSGAreaAllocator *value) {
+  self->m_allocator = *value;
+}
+
+//  reads the data member QRhiTexture *
+//      QSGRhiAtlasTexture::AtlasBase::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_18QSGRhiAtlasTexture9AtlasBase9m_texture(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture *
+//      QSGRhiAtlasTexture::AtlasBase::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase9m_texture(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QSize QSGRhiAtlasTexture::AtlasBase::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_18QSGRhiAtlasTexture9AtlasBase6m_size(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGRhiAtlasTexture::AtlasBase::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase6m_size(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QList<TextureBase *>
+//      QSGRhiAtlasTexture::AtlasBase::m_pending_uploads
+extern "C" Q_DECL_EXPORT
+QList<QSGRhiAtlasTexture::TextureBase *> *ritual_get_18QSGRhiAtlasTexture9AtlasBase17m_pending_uploads(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return &self->m_pending_uploads;
+}
+
+//  writes the data member QList<TextureBase *>
+//      QSGRhiAtlasTexture::AtlasBase::m_pending_uploads
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase17m_pending_uploads(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    const QList<QSGRhiAtlasTexture::TextureBase *> *value) {
+  self->m_pending_uploads = *value;
+}
+
+//  reads the data member bool QSGRhiAtlasTexture::AtlasBase::m_allocated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QSGRhiAtlasTexture9AtlasBase11m_allocated(
+    QSGRhiAtlasTexture::AtlasBase *self) {
+  return self->m_allocated;
+}
+
+//  writes the data member bool QSGRhiAtlasTexture::AtlasBase::m_allocated
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSGRhiAtlasTexture9AtlasBase11m_allocated(
+    QSGRhiAtlasTexture::AtlasBase *self,
+    bool value) {
+  self->m_allocated = value;
+}

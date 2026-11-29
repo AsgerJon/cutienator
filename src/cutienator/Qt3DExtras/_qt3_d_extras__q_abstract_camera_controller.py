@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -107,8 +110,12 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     -----------
 
     No function of Qt's Qt3DExtras::QAbstractCameraController::InputState
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's Qt3DExtras::QAbstractCameraController::InputState that
+    Python can read are attributes, 10 in all: 'rxAxisValue', 'ryAxisValue',
+    'txAxisValue', 'tyAxisValue', 'tzAxisValue', 'leftMouseButtonActive',
+    'middleMouseButtonActive', 'rightMouseButtonActive', 'altKeyActive',
+    'shiftKeyActive'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -159,6 +166,23 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DExtras::QAbstractCameraController::InputState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    rxAxisValue = Field()
+    ryAxisValue = Field()
+    txAxisValue = Field()
+    tyAxisValue = Field()
+    tzAxisValue = Field()
+    leftMouseButtonActive = Field()
+    middleMouseButtonActive = Field()
+    rightMouseButtonActive = Field()
+    altKeyActive = Field()
+    shiftKeyActive = Field()
 
     #  Virtual Variables
 
@@ -166,9 +190,317 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @rxAxisValue.GET
+    def _getRxAxisValue(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::rxAxisValue'.
+      """
+      #  reads the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::rxAxisValue
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'rxAxisValue',
+      )
+
+    @ryAxisValue.GET
+    def _getRyAxisValue(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::ryAxisValue'.
+      """
+      #  reads the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::ryAxisValue
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'ryAxisValue',
+      )
+
+    @txAxisValue.GET
+    def _getTxAxisValue(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::txAxisValue'.
+      """
+      #  reads the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::txAxisValue
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'txAxisValue',
+      )
+
+    @tyAxisValue.GET
+    def _getTyAxisValue(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::tyAxisValue'.
+      """
+      #  reads the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::tyAxisValue
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'tyAxisValue',
+      )
+
+    @tzAxisValue.GET
+    def _getTzAxisValue(self) -> float:
+      """
+      Reads Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::tzAxisValue'.
+      """
+      #  reads the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::tzAxisValue
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'tzAxisValue',
+      )
+
+    @leftMouseButtonActive.GET
+    def _getLeftMouseButtonActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::leftMouseButtonActive'.
+      """
+      #  reads the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      leftMouseButtonActive
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState21'
+          'leftMouseButtonActive',
+      )
+
+    @middleMouseButtonActive.GET
+    def _getMiddleMouseButtonActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::middleMouseButtonActive'.
+      """
+      #  reads the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      middleMouseButtonActive
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState23'
+          'middleMouseButtonActive',
+      )
+
+    @rightMouseButtonActive.GET
+    def _getRightMouseButtonActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::rightMouseButtonActive'.
+      """
+      #  reads the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      rightMouseButtonActive
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState22'
+          'rightMouseButtonActive',
+      )
+
+    @altKeyActive.GET
+    def _getAltKeyActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::altKeyActive'.
+      """
+      #  reads the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::altKeyActive
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState12'
+          'altKeyActive',
+      )
+
+    @shiftKeyActive.GET
+    def _getShiftKeyActive(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::shiftKeyActive'.
+      """
+      #  reads the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      shiftKeyActive
+      return self.uglySide.call(
+          'ritual_get_10Qt3DExtras25QAbstractCameraController10InputState14'
+          'shiftKeyActive',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @rxAxisValue.SET
+    def _setRxAxisValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::rxAxisValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('rxAxisValue', value, int, float)
+      #  writes the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::rxAxisValue
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'rxAxisValue',
+          value,
+      )
+
+    @ryAxisValue.SET
+    def _setRyAxisValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::ryAxisValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('ryAxisValue', value, int, float)
+      #  writes the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::ryAxisValue
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'ryAxisValue',
+          value,
+      )
+
+    @txAxisValue.SET
+    def _setTxAxisValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::txAxisValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('txAxisValue', value, int, float)
+      #  writes the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::txAxisValue
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'txAxisValue',
+          value,
+      )
+
+    @tyAxisValue.SET
+    def _setTyAxisValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::tyAxisValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('tyAxisValue', value, int, float)
+      #  writes the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::tyAxisValue
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'tyAxisValue',
+          value,
+      )
+
+    @tzAxisValue.SET
+    def _setTzAxisValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float
+      Qt3DExtras::QAbstractCameraController::InputState::tzAxisValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('tzAxisValue', value, int, float)
+      #  writes the data member float
+      #      Qt3DExtras::QAbstractCameraController::InputState::tzAxisValue
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState11'
+          'tzAxisValue',
+          value,
+      )
+
+    @leftMouseButtonActive.SET
+    def _setLeftMouseButtonActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::leftMouseButtonActive'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('leftMouseButtonActive', value, bool)
+      #  writes the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      leftMouseButtonActive
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState21'
+          'leftMouseButtonActive',
+          value,
+      )
+
+    @middleMouseButtonActive.SET
+    def _setMiddleMouseButtonActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::middleMouseButtonActive'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('middleMouseButtonActive', value, bool)
+      #  writes the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      middleMouseButtonActive
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState23'
+          'middleMouseButtonActive',
+          value,
+      )
+
+    @rightMouseButtonActive.SET
+    def _setRightMouseButtonActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::rightMouseButtonActive'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('rightMouseButtonActive', value, bool)
+      #  writes the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      rightMouseButtonActive
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState22'
+          'rightMouseButtonActive',
+          value,
+      )
+
+    @altKeyActive.SET
+    def _setAltKeyActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::altKeyActive'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('altKeyActive', value, bool)
+      #  writes the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::altKeyActive
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState12'
+          'altKeyActive',
+          value,
+      )
+
+    @shiftKeyActive.SET
+    def _setShiftKeyActive(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      Qt3DExtras::QAbstractCameraController::InputState::shiftKeyActive'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('shiftKeyActive', value, bool)
+      #  writes the data member bool
+      #      Qt3DExtras::QAbstractCameraController::InputState::
+      #      shiftKeyActive
+      self.uglySide.call(
+          'ritual_set_10Qt3DExtras25QAbstractCameraController10InputState14'
+          'shiftKeyActive',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,9 +510,67 @@ class QAbstractCameraController(Qt3DCore.QEntity):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InputState:
+      """
+      Gives a new Qt3DExtras::QAbstractCameraController::InputState made by
+      Qt's copy constructor: a C++
+      Qt3DExtras::QAbstractCameraController::InputState of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QAbstractCameraController.InputState(self)
+
+    def __deepcopy__(self, memo: dict) -> InputState:
+      """As '__copy__': C++ copies a Qt3DExtras::QAbstractCameraController::InputState whole."""
+      return QAbstractCameraController.InputState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DExtras::QAbstractCameraController::InputState::InputState()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dextras-qabstractcameracontroller-inputstate.html
+      """
+      #  Qt3DExtras::QAbstractCameraController::InputState::InputState()
+      self._noteCreation(
+          QAbstractCameraController.InputState, lambda: Rituals.call(
+              'ritual_ZN10Qt3DExtras25QAbstractCameraController10InputState'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QAbstractCameraController.InputState) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DExtras::QAbstractCameraController::InputState::InputState(const
+      Qt3DExtras::QAbstractCameraController::InputState &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dextras-qabstractcameracontroller-inputstate.html
+
+      Parameters
+      ----------
+
+      other : QAbstractCameraController.InputState
+        Passed on as a value: Qt reads the C++
+        Qt3DExtras::QAbstractCameraController::InputState, which stays
+        Python's own.
+      """
+      #  Qt3DExtras::QAbstractCameraController::InputState::InputState(const
+      #      Qt3DExtras::QAbstractCameraController::InputState &other)
+      self._noteCreation(
+          QAbstractCameraController.InputState, lambda: Rituals.call(
+              'ritual_ZN10Qt3DExtras25QAbstractCameraController10InputState'
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

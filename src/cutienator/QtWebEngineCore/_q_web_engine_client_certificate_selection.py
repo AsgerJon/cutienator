@@ -159,6 +159,18 @@ class QWebEngineClientCertificateSelection(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineClientCertificateSelection:
+    """
+    Gives a new QWebEngineClientCertificateSelection made by Qt's copy
+    constructor: a C++ QWebEngineClientCertificateSelection of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QWebEngineClientCertificateSelection(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineClientCertificateSelection:
+    """As '__copy__': C++ copies a QWebEngineClientCertificateSelection whole."""
+    return QWebEngineClientCertificateSelection(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

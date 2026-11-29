@@ -29,6 +29,12 @@
     ],
     "ritual_own_ZN10Qt3DExtras19QSpriteSheetPrivate15updateTransformEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DExtras19QSpriteSheetPrivate9m_sprites": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras19QSpriteSheetPrivate9m_sprites": [
+      "nothing", "address", "address"
     ]
   }
 }

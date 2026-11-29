@@ -9,6 +9,9 @@
     "ritual_ZNK32QSSGPipelineStateOverrideCommand8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN32QSSGPipelineStateOverrideCommandD1Ev": ["nothing", "address"]
+    "ritual_ZN32QSSGPipelineStateOverrideCommandD1Ev": ["nothing", "address"],
+    "ritual_ZN32QSSGPipelineStateOverrideCommandC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

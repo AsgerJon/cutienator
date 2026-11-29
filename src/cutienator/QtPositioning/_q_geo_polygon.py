@@ -363,6 +363,17 @@ class QGeoPolygon(QGeoShape):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoPolygon:
+    """
+    Gives a new QGeoPolygon made by Qt's copy constructor: a C++ QGeoPolygon
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QGeoPolygon(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPolygon:
+    """As '__copy__': C++ copies a QGeoPolygon whole."""
+    return QGeoPolygon(self)
+
   @overload(QDataStream)
   def __rlshift__(self, stream: QDataStream) -> Optional[QDataStream]:
     """

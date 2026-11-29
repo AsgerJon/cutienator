@@ -8,6 +8,8 @@
     "ritual_ZNK11QSSGFrustum8containsERK11QSSGBounds3": [
       "bool", "address", "address"
     ],
-    "ritual_ZN11QSSGFrustumD1Ev": ["nothing", "address"]
+    "ritual_ZN11QSSGFrustumD1Ev": ["nothing", "address"],
+    "ritual_ZN11QSSGFrustumC1Ev": ["address"],
+    "ritual_ZN11QSSGFrustumC1ERKS_": ["address", "address"]
   }
 }

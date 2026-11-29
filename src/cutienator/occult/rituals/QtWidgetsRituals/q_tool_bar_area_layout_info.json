@@ -41,6 +41,25 @@
       "int", "address", "address"
     ],
     "ritual_ZN22QToolBarAreaLayoutInfoD1Ev": ["nothing", "address"],
-    "ritual_drop_QToolBarAreaLayoutInfo__QList_int": ["nothing", "address"]
+    "ritual_drop_QToolBarAreaLayoutInfo__QList_int": ["nothing", "address"],
+    "ritual_ZN22QToolBarAreaLayoutInfoC1ERKS_": ["address", "address"],
+    "ritual_get_22QToolBarAreaLayoutInfo5lines": ["address", "address"],
+    "ritual_set_22QToolBarAreaLayoutInfo5lines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QToolBarAreaLayoutInfo4rect": ["address", "address"],
+    "ritual_set_22QToolBarAreaLayoutInfo4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QToolBarAreaLayoutInfo1o": ["int", "address"],
+    "ritual_set_22QToolBarAreaLayoutInfo1o": ["nothing", "address", "int"],
+    "ritual_get_22QToolBarAreaLayoutInfo7dockPos": ["int", "address"],
+    "ritual_set_22QToolBarAreaLayoutInfo7dockPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QToolBarAreaLayoutInfo5dirty": ["bool", "address"],
+    "ritual_set_22QToolBarAreaLayoutInfo5dirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

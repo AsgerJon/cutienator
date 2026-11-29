@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class QSGCurveGlyphNode(QSGGlyphNode):
   can call so far, 11 names in all: 'setGlyphs', 'update', 'preprocess',
   'setPreferredAntialiasingMode', 'updateGeometry', 'setColor', 'setStyle',
   'setStyleColor', 'baseLine', 'recycle', 'cleanup'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGCurveGlyphNode that Python can read are attributes, 11 in all:
+  'm_context', 'm_color', 'm_dirtyGeometry', 'm_fontSize', 'm_glyphs',
+  'm_style', 'm_styleColor', 'm_baseLine', 'm_position', 'm_glyphNode',
+  'm_styleNode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +110,166 @@ class QSGCurveGlyphNode(QSGGlyphNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCurveGlyphNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_color = Field()
+  m_dirtyGeometry = Field()
+  m_fontSize = Field()
+  m_glyphs = Field()
+  m_style = Field()
+  m_styleColor = Field()
+  m_baseLine = Field()
+  m_position = Field()
+  m_glyphNode = Field()
+  m_styleNode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QSGRenderContext]:
+    """
+    Reads Qt's data member 'QSGRenderContext * QSGCurveGlyphNode::m_context'.
+    """
+    #  reads the data member QSGRenderContext * QSGCurveGlyphNode::m_context
+    address = self.uglySide.call('ritual_get_17QSGCurveGlyphNode9m_context')
+    from . import QSGRenderContext
+    return QSGRenderContext._cuteAt(address)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGCurveGlyphNode::m_color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGCurveGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSGCurveGlyphNode::m_color
+    address = self.uglySide.call('ritual_get_17QSGCurveGlyphNode7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_dirtyGeometry.GET
+  def _getM_dirtyGeometry(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGCurveGlyphNode::m_dirtyGeometry'.
+    """
+    #  reads the data member uint QSGCurveGlyphNode::m_dirtyGeometry
+    return self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode15m_dirtyGeometry',
+    )
+
+  @m_fontSize.GET
+  def _getM_fontSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGCurveGlyphNode::m_fontSize'.
+    """
+    #  reads the data member qreal QSGCurveGlyphNode::m_fontSize
+    return self.uglySide.call('ritual_get_17QSGCurveGlyphNode10m_fontSize')
+
+  @m_glyphs.GET
+  def _getM_glyphs(self) -> QGlyphRun:
+    """
+    Reads Qt's data member 'QGlyphRun QSGCurveGlyphNode::m_glyphs' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGCurveGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGlyphRun QSGCurveGlyphNode::m_glyphs
+    address = self.uglySide.call('ritual_get_17QSGCurveGlyphNode8m_glyphs')
+    from ..QtGui import QGlyphRun
+    return QGlyphRun._cuteInside(address, self)
+
+  @m_style.GET
+  def _getM_style(self) -> QQuickText.TextStyle:
+    """
+    Reads Qt's data member 'QQuickText::TextStyle
+    QSGCurveGlyphNode::m_style'.
+    """
+    #  reads the data member QQuickText::TextStyle QSGCurveGlyphNode::m_style
+    return QQuickText.TextStyle(self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode7m_style',
+    ))
+
+  @m_styleColor.GET
+  def _getM_styleColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGCurveGlyphNode::m_styleColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGCurveGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QSGCurveGlyphNode::m_styleColor
+    address = self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode12m_styleColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_baseLine.GET
+  def _getM_baseLine(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSGCurveGlyphNode::m_baseLine' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGCurveGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QSGCurveGlyphNode::m_baseLine
+    address = self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode10m_baseLine',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSGCurveGlyphNode::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGCurveGlyphNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QSGCurveGlyphNode::m_position
+    address = self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode10m_position',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_glyphNode.GET
+  def _getM_glyphNode(self) -> Optional[QSGCurveFillNode]:
+    """
+    Reads Qt's data member 'QSGCurveFillNode *
+    QSGCurveGlyphNode::m_glyphNode'.
+    """
+    #  reads the data member QSGCurveFillNode *
+    #      QSGCurveGlyphNode::m_glyphNode
+    address = self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode11m_glyphNode',
+    )
+    from . import QSGCurveFillNode
+    return QSGCurveFillNode._cuteAt(address)
+
+  @m_styleNode.GET
+  def _getM_styleNode(self) -> Optional[QSGCurveAbstractNode]:
+    """
+    Reads Qt's data member 'QSGCurveAbstractNode *
+    QSGCurveGlyphNode::m_styleNode'.
+    """
+    #  reads the data member QSGCurveAbstractNode *
+    #      QSGCurveGlyphNode::m_styleNode
+    address = self.uglySide.call(
+        'ritual_get_17QSGCurveGlyphNode11m_styleNode',
+    )
+    from . import QSGCurveAbstractNode
+    return QSGCurveAbstractNode._cuteAt(address)
 
   def baseLine(self) -> QPointF:
     """
@@ -134,6 +294,165 @@ class QSGCurveGlyphNode(QSGGlyphNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QSGRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSGRenderContext *
+    QSGCurveGlyphNode::m_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGRenderContext
+    if not isinstance(value, (QSGRenderContext, NoneType)):
+      raise TypeException('m_context', value, QSGRenderContext, NoneType)
+    #  writes the data member QSGRenderContext * QSGCurveGlyphNode::m_context
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode9m_context', self._addressOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGCurveGlyphNode::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGCurveGlyphNode::m_color
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode7m_color', self._valueOf(value),
+    )
+
+  @m_dirtyGeometry.SET
+  def _setM_dirtyGeometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGCurveGlyphNode::m_dirtyGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyGeometry', value, int)
+    #  writes the data member uint QSGCurveGlyphNode::m_dirtyGeometry
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode15m_dirtyGeometry', value,
+    )
+
+  @m_fontSize.SET
+  def _setM_fontSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGCurveGlyphNode::m_fontSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_fontSize', value, int, float)
+    #  writes the data member qreal QSGCurveGlyphNode::m_fontSize
+    self.uglySide.call('ritual_set_17QSGCurveGlyphNode10m_fontSize', value)
+
+  @m_glyphs.SET
+  def _setM_glyphs(self, value: QGlyphRun) -> None:
+    """
+    Writes Qt's data member 'QGlyphRun QSGCurveGlyphNode::m_glyphs'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QGlyphRun
+    if not isinstance(value, QGlyphRun):
+      raise TypeException('m_glyphs', value, QGlyphRun)
+    #  writes the data member QGlyphRun QSGCurveGlyphNode::m_glyphs
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode8m_glyphs', self._valueOf(value),
+    )
+
+  @m_style.SET
+  def _setM_style(self, value: QQuickText.TextStyle) -> None:
+    """
+    Writes Qt's data member 'QQuickText::TextStyle
+    QSGCurveGlyphNode::m_style'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickText.TextStyle):
+      raise TypeException('m_style', value, QQuickText.TextStyle)
+    #  writes the data member QQuickText::TextStyle
+    #      QSGCurveGlyphNode::m_style
+    self.uglySide.call('ritual_set_17QSGCurveGlyphNode7m_style', value.value)
+
+  @m_styleColor.SET
+  def _setM_styleColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGCurveGlyphNode::m_styleColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_styleColor', value, QColor)
+    #  writes the data member QColor QSGCurveGlyphNode::m_styleColor
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode12m_styleColor', self._valueOf(value),
+    )
+
+  @m_baseLine.SET
+  def _setM_baseLine(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSGCurveGlyphNode::m_baseLine'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_baseLine', value, QPointF)
+    #  writes the data member QPointF QSGCurveGlyphNode::m_baseLine
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode10m_baseLine',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSGCurveGlyphNode::m_position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_position', value, QPointF)
+    #  writes the data member QPointF QSGCurveGlyphNode::m_position
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode10m_position',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_glyphNode.SET
+  def _setM_glyphNode(self, value: QSGCurveFillNode) -> None:
+    """
+    Writes Qt's data member 'QSGCurveFillNode *
+    QSGCurveGlyphNode::m_glyphNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGCurveFillNode
+    if not isinstance(value, (QSGCurveFillNode, NoneType)):
+      raise TypeException('m_glyphNode', value, QSGCurveFillNode, NoneType)
+    #  writes the data member QSGCurveFillNode *
+    #      QSGCurveGlyphNode::m_glyphNode
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode11m_glyphNode',
+        self._addressOf(value),
+    )
+
+  @m_styleNode.SET
+  def _setM_styleNode(self, value: QSGCurveAbstractNode) -> None:
+    """
+    Writes Qt's data member 'QSGCurveAbstractNode *
+    QSGCurveGlyphNode::m_styleNode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSGCurveAbstractNode
+    if not isinstance(value, (QSGCurveAbstractNode, NoneType)):
+      raise TypeException(
+          'm_styleNode', value, QSGCurveAbstractNode, NoneType)
+    #  writes the data member QSGCurveAbstractNode *
+    #      QSGCurveGlyphNode::m_styleNode
+    self.uglySide.call(
+        'ritual_set_17QSGCurveGlyphNode11m_styleNode',
+        self._addressOf(value, 'QSGCurveAbstractNode'),
+    )
 
   @overload(QPointF, QGlyphRun)
   def setGlyphs(self, position: QPointF, glyphs: QGlyphRun) -> None:

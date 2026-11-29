@@ -413,3 +413,43 @@ void ritual_drop_QGraphTransition__QQmlListProperty_QObject(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))
+#include <QtGraphs/6.12.0/QtGraphs/private/qgraphanimation_p.h>
+
+//  reads the data member QList<QGraphAnimation *>
+//      QGraphTransition::m_animations
+extern "C" Q_DECL_EXPORT
+QList<QGraphAnimation *> *ritual_get_16QGraphTransition12m_animations(
+    QGraphTransition *self) {
+  return &self->m_animations;
+}
+
+//  writes the data member QList<QGraphAnimation *>
+//      QGraphTransition::m_animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGraphTransition12m_animations(
+    QGraphTransition *self,
+    const QList<QGraphAnimation *> *value) {
+  self->m_animations = *value;
+}
+
+//  reads the data member bool QGraphTransition::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QGraphTransition13m_initialized(QGraphTransition *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QGraphTransition::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGraphTransition13m_initialized(
+    QGraphTransition *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_area) || QT_CONFIG(graphs_2d_line) || QT_CONFIG(graphs_2d_scatter) || QT_CONFIG(graphs_2d_spline))

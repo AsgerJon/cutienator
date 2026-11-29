@@ -1132,3 +1132,130 @@ void ritual_own_ZN21QQuickParticlePainter6commitEii(
       gIdx,
       pIdx);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickParticleSystem *
+//      QQuickParticlePainter::m_system
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystem *ritual_get_21QQuickParticlePainter8m_system(
+    QQuickParticlePainter *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuickParticleSystem *
+//      QQuickParticlePainter::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter8m_system(
+    QQuickParticlePainter *self,
+    QQuickParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member int QQuickParticlePainter::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickParticlePainter7m_count(QQuickParticlePainter *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QQuickParticlePainter::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter7m_count(
+    QQuickParticlePainter *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member bool QQuickParticlePainter::m_pleaseReset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticlePainter13m_pleaseReset(
+    QQuickParticlePainter *self) {
+  return self->m_pleaseReset;
+}
+
+//  writes the data member bool QQuickParticlePainter::m_pleaseReset
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter13m_pleaseReset(
+    QQuickParticlePainter *self,
+    bool value) {
+  self->m_pleaseReset = value;
+}
+
+//  reads the data member QPointF QQuickParticlePainter::m_systemOffset
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_21QQuickParticlePainter14m_systemOffset(
+    QQuickParticlePainter *self) {
+  return &self->m_systemOffset;
+}
+
+//  writes the data member QPointF QQuickParticlePainter::m_systemOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter14m_systemOffset(
+    QQuickParticlePainter *self,
+    const QPointF *value) {
+  self->m_systemOffset = *value;
+}
+
+//  reads the data member QQuickWindow * QQuickParticlePainter::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_21QQuickParticlePainter8m_window(
+    QQuickParticlePainter *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuickParticlePainter::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter8m_window(
+    QQuickParticlePainter *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member bool QQuickParticlePainter::m_windowChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticlePainter15m_windowChanged(
+    QQuickParticlePainter *self) {
+  return self->m_windowChanged;
+}
+
+//  writes the data member bool QQuickParticlePainter::m_windowChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter15m_windowChanged(
+    QQuickParticlePainter *self,
+    bool value) {
+  self->m_windowChanged = value;
+}
+
+//  reads the data member QStringList QQuickParticlePainter::m_groups
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_21QQuickParticlePainter8m_groups(
+    QQuickParticlePainter *self) {
+  return &self->m_groups;
+}
+
+//  writes the data member QStringList QQuickParticlePainter::m_groups
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter8m_groups(
+    QQuickParticlePainter *self,
+    const QList<QString> *value) {
+  self->m_groups = *value;
+}
+
+//  reads the data member bool
+//      QQuickParticlePainter::m_groupIdsNeedRecalculation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickParticlePainter27m_groupIdsNeedRecalculation(
+    QQuickParticlePainter *self) {
+  return self->m_groupIdsNeedRecalculation;
+}
+
+//  writes the data member bool
+//      QQuickParticlePainter::m_groupIdsNeedRecalculation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickParticlePainter27m_groupIdsNeedRecalculation(
+    QQuickParticlePainter *self,
+    bool value) {
+  self->m_groupIdsNeedRecalculation = value;
+}

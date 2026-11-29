@@ -91,6 +91,48 @@
     ],
     "ritual_drop_QFileSystemModelPrivate_QFileSystemNode__QFile_Permissions": [
       "nothing", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode8fileName": [
+      "text", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode15visibleChildren": [
+      "address", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode15visibleChildren": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode4info": [
+      "address", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode4info": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode6parent": [
+      "address", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode18dirtyChildrenIndex": [
+      "int", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode18dirtyChildrenIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode17populatedChildren": [
+      "bool", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode17populatedChildren": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QFileSystemModelPrivate15QFileSystemNode9isVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_23QFileSystemModelPrivate15QFileSystemNode9isVisible": [
+      "nothing", "address", "bool"
     ]
   }
 }

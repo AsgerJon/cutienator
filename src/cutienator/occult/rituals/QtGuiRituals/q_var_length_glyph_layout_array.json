@@ -12,6 +12,7 @@
     "ritual_ZN26QVarLengthGlyphLayoutArrayD1Ev": ["nothing", "address"],
     "ritual_cast_QVarLengthGlyphLayoutArray_QGlyphLayout": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN26QVarLengthGlyphLayoutArrayC1ERKS_": ["address", "address"]
   }
 }

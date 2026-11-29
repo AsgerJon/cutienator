@@ -3,5 +3,72 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_ZN18QQuickLabelPrivate9ExtraDataC1Ev": ["address"],
+    "ritual_get_18QQuickLabelPrivate9ExtraData11hasTopInset": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData11hasTopInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData12hasLeftInset": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData12hasLeftInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData13hasRightInset": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData13hasRightInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData14hasBottomInset": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData14hasBottomInset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData18hasBackgroundWidth": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData18hasBackgroundWidth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData19hasBackgroundHeight": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData19hasBackgroundHeight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData8topInset": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData8topInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData9leftInset": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData9leftInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData10rightInset": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData10rightInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData11bottomInset": [
+      "double", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData11bottomInset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickLabelPrivate9ExtraData13requestedFont": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickLabelPrivate9ExtraData13requestedFont": [
+      "nothing", "address", "address"
+    ]
   }
 }

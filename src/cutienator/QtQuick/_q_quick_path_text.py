@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuickPathElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,7 +55,9 @@ class QQuickPathText(QQuickPathElement):
   call so far, 19 names in all: 'metaObject', 'tr', 'addToPath', 'x', 'y',
   'text', 'font', 'setX', 'setY', 'setText', 'setFont', 'width', 'height',
   'xChanged', 'yChanged', 'textChanged', 'fontChanged', 'invalidate',
-  'updatePath'. It can be made from Python, in 1 way; see '__init__'.
+  'updatePath'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickPathText that Python can read are attributes, 5
+  in all: '_text', '_x', '_y', '_font', '_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,70 @@ class QQuickPathText(QQuickPathElement):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathText, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _text = Field()
+  _x = Field()
+  _y = Field()
+  _font = Field()
+  _path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickPathText::_text'.
+    """
+    #  reads the data member QString QQuickPathText::_text
+    return self.uglySide.call('ritual_get_14QQuickPathText5_text')
+
+  @_x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathText::_x'.
+    """
+    #  reads the data member qreal QQuickPathText::_x
+    return self.uglySide.call('ritual_get_14QQuickPathText2_x')
+
+  @_y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathText::_y'.
+    """
+    #  reads the data member qreal QQuickPathText::_y
+    return self.uglySide.call('ritual_get_14QQuickPathText2_y')
+
+  @_font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickPathText::_font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickPathText. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QQuickPathText::_font
+    address = self.uglySide.call('ritual_get_14QQuickPathText5_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @_path.GET
+  def _getPath(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QQuickPathText::_path' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickPathText. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath QQuickPathText::_path
+    address = self.uglySide.call('ritual_get_14QQuickPathText5_path')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -246,6 +308,67 @@ class QQuickPathText(QQuickPathElement):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickPathText::_text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_text', value, str)
+    #  writes the data member QString QQuickPathText::_text
+    self.uglySide.call('ritual_set_14QQuickPathText5_text', value)
+
+  @_x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathText::_x'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_x', value, int, float)
+    #  writes the data member qreal QQuickPathText::_x
+    self.uglySide.call('ritual_set_14QQuickPathText2_x', value)
+
+  @_y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathText::_y'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_y', value, int, float)
+    #  writes the data member qreal QQuickPathText::_y
+    self.uglySide.call('ritual_set_14QQuickPathText2_y', value)
+
+  @_font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickPathText::_font'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('_font', value, QFont)
+    #  writes the data member QFont QQuickPathText::_font
+    self.uglySide.call(
+        'ritual_set_14QQuickPathText5_font', self._valueOf(value),
+    )
+
+  @_path.SET
+  def _setPath(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QQuickPathText::_path'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('_path', value, QPainterPath)
+    #  writes the data member QPainterPath QQuickPathText::_path
+    self.uglySide.call(
+        'ritual_set_14QQuickPathText5_path', self._valueOf(value),
+    )
 
   @overload(float)
   def setX(self, x: float) -> None:
@@ -441,3 +564,16 @@ class QQuickPathText(QQuickPathElement):
     """
     #  void QQuickPathText::updatePath() const
     self.uglySide.call('ritual_ZNK14QQuickPathText10updatePathEv')
+
+
+#  Qt's 'QList<QQuickPathText *>': the list of QQuickPathText, which
+#  'QList[QQuickPathText]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuickPathText.
+QList.createKind(
+    QQuickPathText, 'address',
+    make='ritual_list_make_QQuickPathText_ptr',
+    add='ritual_list_add_QQuickPathText_ptr',
+    size='ritual_list_size_QQuickPathText_ptr',
+    at='ritual_list_at_QQuickPathText_ptr',
+    drop='ritual_list_drop_QQuickPathText_ptr',
+)

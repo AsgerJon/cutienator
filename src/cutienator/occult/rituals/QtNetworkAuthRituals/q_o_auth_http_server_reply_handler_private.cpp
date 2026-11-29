@@ -420,3 +420,130 @@ bool ritual_ZN35QOAuthHttpServerReplyHandlerPrivate6listenERK12QHostAddresst(
     quint16 port) {
   return self->listen(*address, port);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOAuthHttpServerReplyHandlerPrivate::QOAuthHttpServerReplyHandlerPrivate(
+//      const QOAuthHttpServerReplyHandlerPrivate &other)
+extern "C" Q_DECL_EXPORT
+QOAuthHttpServerReplyHandlerPrivate *ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1ERKS_(
+    const QOAuthHttpServerReplyHandlerPrivate *other) {
+  return new QOAuthHttpServerReplyHandlerPrivate(*other);
+}
+
+//  reads the data member QTcpServer *
+//      QOAuthHttpServerReplyHandlerPrivate::httpServer
+extern "C" Q_DECL_EXPORT
+QTcpServer *ritual_get_35QOAuthHttpServerReplyHandlerPrivate10httpServer(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return self->httpServer;
+}
+
+//  writes the data member QTcpServer *
+//      QOAuthHttpServerReplyHandlerPrivate::httpServer
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate10httpServer(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    QTcpServer *value) {
+  self->httpServer = value;
+}
+
+//  reads the data member QString QOAuthHttpServerReplyHandlerPrivate::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_35QOAuthHttpServerReplyHandlerPrivate4text(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QOAuthHttpServerReplyHandlerPrivate::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate4text(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QString QOAuthHttpServerReplyHandlerPrivate::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_35QOAuthHttpServerReplyHandlerPrivate4path(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString QOAuthHttpServerReplyHandlerPrivate::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate4path(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    const QString *value) {
+  self->path = *value;
+}
+
+//  reads the data member QHostAddress
+//      QOAuthHttpServerReplyHandlerPrivate::callbackAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_35QOAuthHttpServerReplyHandlerPrivate15callbackAddress(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return &self->callbackAddress;
+}
+
+//  writes the data member QHostAddress
+//      QOAuthHttpServerReplyHandlerPrivate::callbackAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate15callbackAddress(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    const QHostAddress *value) {
+  self->callbackAddress = *value;
+}
+
+//  reads the data member QString
+//      QOAuthHttpServerReplyHandlerPrivate::callbackHostname
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_35QOAuthHttpServerReplyHandlerPrivate16callbackHostname(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return new QString(self->callbackHostname);
+}
+
+//  writes the data member QString
+//      QOAuthHttpServerReplyHandlerPrivate::callbackHostname
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate16callbackHostname(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    const QString *value) {
+  self->callbackHostname = *value;
+}
+
+//  reads the data member quint16
+//      QOAuthHttpServerReplyHandlerPrivate::callbackPort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_35QOAuthHttpServerReplyHandlerPrivate12callbackPort(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return self->callbackPort;
+}
+
+//  writes the data member quint16
+//      QOAuthHttpServerReplyHandlerPrivate::callbackPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate12callbackPort(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    quint16 value) {
+  self->callbackPort = value;
+}
+
+//  reads the data member QOAuthHttpServerReplyHandler *
+//      QOAuthHttpServerReplyHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QOAuthHttpServerReplyHandler *ritual_get_35QOAuthHttpServerReplyHandlerPrivate5q_ptr(
+    QOAuthHttpServerReplyHandlerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QOAuthHttpServerReplyHandler *
+//      QOAuthHttpServerReplyHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuthHttpServerReplyHandlerPrivate5q_ptr(
+    QOAuthHttpServerReplyHandlerPrivate *self,
+    QOAuthHttpServerReplyHandler *value) {
+  self->q_ptr = value;
+}

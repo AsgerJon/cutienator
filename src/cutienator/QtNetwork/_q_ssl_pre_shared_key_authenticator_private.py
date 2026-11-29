@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -39,7 +42,10 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
   -----------
 
   No function of Qt's QSslPreSharedKeyAuthenticatorPrivate yet. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSslPreSharedKeyAuthenticatorPrivate that Python can read are attributes, 5
+  in all: 'identityHint', 'identity', 'maximumIdentityLength',
+  'preSharedKey', 'maximumPreSharedKeyLength'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +92,16 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSslPreSharedKeyAuthenticatorPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  identityHint = Field()
+  identity = Field()
+  maximumIdentityLength = Field()
+  preSharedKey = Field()
+  maximumPreSharedKeyLength = Field()
 
   #  Virtual Variables
 
@@ -93,9 +109,171 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @identityHint.GET
+  def _getIdentityHint(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSslPreSharedKeyAuthenticatorPrivate::identityHint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSslPreSharedKeyAuthenticatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSslPreSharedKeyAuthenticatorPrivate::identityHint
+    address = self.uglySide.call(
+        'ritual_get_36QSslPreSharedKeyAuthenticatorPrivate12identityHint',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @identity.GET
+  def _getIdentity(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSslPreSharedKeyAuthenticatorPrivate::identity' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSslPreSharedKeyAuthenticatorPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QByteArray
+    #      QSslPreSharedKeyAuthenticatorPrivate::identity
+    address = self.uglySide.call(
+        'ritual_get_36QSslPreSharedKeyAuthenticatorPrivate8identity',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @maximumIdentityLength.GET
+  def _getMaximumIdentityLength(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSslPreSharedKeyAuthenticatorPrivate::maximumIdentityLength'.
+    """
+    #  reads the data member int
+    #      QSslPreSharedKeyAuthenticatorPrivate::maximumIdentityLength
+    return self.uglySide.call(
+        'ritual_get_36QSslPreSharedKeyAuthenticatorPrivate21maximumIdentity'
+        'Length',
+    )
+
+  @preSharedKey.GET
+  def _getPreSharedKey(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSslPreSharedKeyAuthenticatorPrivate::preSharedKey' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSslPreSharedKeyAuthenticatorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSslPreSharedKeyAuthenticatorPrivate::preSharedKey
+    address = self.uglySide.call(
+        'ritual_get_36QSslPreSharedKeyAuthenticatorPrivate12preSharedKey',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @maximumPreSharedKeyLength.GET
+  def _getMaximumPreSharedKeyLength(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSslPreSharedKeyAuthenticatorPrivate::maximumPreSharedKeyLength'.
+    """
+    #  reads the data member int
+    #      QSslPreSharedKeyAuthenticatorPrivate::maximumPreSharedKeyLength
+    return self.uglySide.call(
+        'ritual_get_36QSslPreSharedKeyAuthenticatorPrivate25maximumPreShare'
+        'dKeyLength',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @identityHint.SET
+  def _setIdentityHint(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSslPreSharedKeyAuthenticatorPrivate::identityHint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('identityHint', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSslPreSharedKeyAuthenticatorPrivate::identityHint
+    self.uglySide.call(
+        'ritual_set_36QSslPreSharedKeyAuthenticatorPrivate12identityHint',
+        self._valueOf(value),
+    )
+
+  @identity.SET
+  def _setIdentity(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSslPreSharedKeyAuthenticatorPrivate::identity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('identity', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSslPreSharedKeyAuthenticatorPrivate::identity
+    self.uglySide.call(
+        'ritual_set_36QSslPreSharedKeyAuthenticatorPrivate8identity',
+        self._valueOf(value),
+    )
+
+  @maximumIdentityLength.SET
+  def _setMaximumIdentityLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSslPreSharedKeyAuthenticatorPrivate::maximumIdentityLength'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumIdentityLength', value, int)
+    #  writes the data member int
+    #      QSslPreSharedKeyAuthenticatorPrivate::maximumIdentityLength
+    self.uglySide.call(
+        'ritual_set_36QSslPreSharedKeyAuthenticatorPrivate21maximumIdentity'
+        'Length',
+        value,
+    )
+
+  @preSharedKey.SET
+  def _setPreSharedKey(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSslPreSharedKeyAuthenticatorPrivate::preSharedKey'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('preSharedKey', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSslPreSharedKeyAuthenticatorPrivate::preSharedKey
+    self.uglySide.call(
+        'ritual_set_36QSslPreSharedKeyAuthenticatorPrivate12preSharedKey',
+        self._valueOf(value),
+    )
+
+  @maximumPreSharedKeyLength.SET
+  def _setMaximumPreSharedKeyLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSslPreSharedKeyAuthenticatorPrivate::maximumPreSharedKeyLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumPreSharedKeyLength', value, int)
+    #  writes the data member int
+    #      QSslPreSharedKeyAuthenticatorPrivate::maximumPreSharedKeyLength
+    self.uglySide.call(
+        'ritual_set_36QSslPreSharedKeyAuthenticatorPrivate25maximumPreShare'
+        'dKeyLength',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +282,18 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSslPreSharedKeyAuthenticatorPrivate:
+    """
+    Gives a new QSslPreSharedKeyAuthenticatorPrivate made by Qt's copy
+    constructor: a C++ QSslPreSharedKeyAuthenticatorPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSslPreSharedKeyAuthenticatorPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslPreSharedKeyAuthenticatorPrivate:
+    """As '__copy__': C++ copies a QSslPreSharedKeyAuthenticatorPrivate whole."""
+    return QSslPreSharedKeyAuthenticatorPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +314,33 @@ class QSslPreSharedKeyAuthenticatorPrivate(QSharedData):
     self._noteCreation(
         QSslPreSharedKeyAuthenticatorPrivate, lambda: Rituals.call(
             'ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSslPreSharedKeyAuthenticatorPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QSslPreSharedKeyAuthenticatorPrivate::
+    QSslPreSharedKeyAuthenticatorPrivate(const
+    QSslPreSharedKeyAuthenticatorPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslpresharedkeyauthenticatorprivate.html
+
+    Parameters
+    ----------
+
+    other : QSslPreSharedKeyAuthenticatorPrivate
+      Passed on as a value: Qt reads the C++
+      QSslPreSharedKeyAuthenticatorPrivate, which stays Python's own.
+    """
+    #  QSslPreSharedKeyAuthenticatorPrivate::
+    #      QSslPreSharedKeyAuthenticatorPrivate(const
+    #      QSslPreSharedKeyAuthenticatorPrivate &other)
+    self._noteCreation(
+        QSslPreSharedKeyAuthenticatorPrivate, lambda: Rituals.call(
+            'ritual_ZN36QSslPreSharedKeyAuthenticatorPrivateC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

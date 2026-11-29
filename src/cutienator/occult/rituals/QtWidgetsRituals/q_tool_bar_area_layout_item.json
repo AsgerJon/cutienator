@@ -22,6 +22,30 @@
     "ritual_ZN22QToolBarAreaLayoutItem10extendSizeEN2Qt11OrientationEi": [
       "nothing", "address", "int", "int"
     ],
-    "ritual_ZN22QToolBarAreaLayoutItemD1Ev": ["nothing", "address"]
+    "ritual_ZN22QToolBarAreaLayoutItemD1Ev": ["nothing", "address"],
+    "ritual_ZN22QToolBarAreaLayoutItemC1ERKS_": ["address", "address"],
+    "ritual_get_22QToolBarAreaLayoutItem10widgetItem": ["address", "address"],
+    "ritual_set_22QToolBarAreaLayoutItem10widgetItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QToolBarAreaLayoutItem3pos": ["int", "address"],
+    "ritual_set_22QToolBarAreaLayoutItem3pos": ["nothing", "address", "int"],
+    "ritual_get_22QToolBarAreaLayoutItem4size": ["int", "address"],
+    "ritual_set_22QToolBarAreaLayoutItem4size": ["nothing", "address", "int"],
+    "ritual_get_22QToolBarAreaLayoutItem13preferredSize": ["int", "address"],
+    "ritual_set_22QToolBarAreaLayoutItem13preferredSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QToolBarAreaLayoutItem3gap": ["bool", "address"],
+    "ritual_set_22QToolBarAreaLayoutItem3gap": ["nothing", "address", "bool"],
+    "ritual_list_make_QToolBarAreaLayoutItem": ["address"],
+    "ritual_list_add_QToolBarAreaLayoutItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QToolBarAreaLayoutItem": ["long long", "address"],
+    "ritual_list_at_QToolBarAreaLayoutItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QToolBarAreaLayoutItem": ["nothing", "address"]
   }
 }

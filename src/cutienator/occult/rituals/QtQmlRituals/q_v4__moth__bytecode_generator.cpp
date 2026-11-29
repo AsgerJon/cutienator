@@ -90,3 +90,196 @@ void ritual_drop_QV4_Moth_BytecodeGenerator__QV4_Moth_BytecodeGenerator_Jump(
     QV4::Moth::BytecodeGenerator::Jump *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtQml/6.12.0/QtQml/private/qv4instr_moth_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<int> QV4::Moth::BytecodeGenerator::labels
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_3QV44Moth17BytecodeGenerator6labels(
+    QV4::Moth::BytecodeGenerator *self) {
+  return &self->labels;
+}
+
+//  writes the data member QList<int> QV4::Moth::BytecodeGenerator::labels
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator6labels(
+    QV4::Moth::BytecodeGenerator *self,
+    const QList<int> *value) {
+  self->labels = *value;
+}
+
+//  reads the data member ExceptionHandler *
+//      QV4::Moth::BytecodeGenerator::currentExceptionHandler
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator::ExceptionHandler *ritual_get_3QV44Moth17BytecodeGenerator23currentExceptionHandler(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->currentExceptionHandler;
+}
+
+//  writes the data member ExceptionHandler *
+//      QV4::Moth::BytecodeGenerator::currentExceptionHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator23currentExceptionHandler(
+    QV4::Moth::BytecodeGenerator *self,
+    QV4::Moth::BytecodeGenerator::ExceptionHandler *value) {
+  self->currentExceptionHandler = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::regCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator8regCount(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->regCount;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::regCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator8regCount(
+    QV4::Moth::BytecodeGenerator *self,
+    int value) {
+  self->regCount = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::currentReg
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator10currentReg(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->currentReg;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::currentReg
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator10currentReg(
+    QV4::Moth::BytecodeGenerator *self,
+    int value) {
+  self->currentReg = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::startLine
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator9startLine(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->startLine;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::startLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator9startLine(
+    QV4::Moth::BytecodeGenerator *self,
+    int value) {
+  self->startLine = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::currentLine
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator11currentLine(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->currentLine;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::currentLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator11currentLine(
+    QV4::Moth::BytecodeGenerator *self,
+    int value) {
+  self->currentLine = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::currentStatement
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator16currentStatement(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->currentStatement;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::currentStatement
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator16currentStatement(
+    QV4::Moth::BytecodeGenerator *self,
+    int value) {
+  self->currentStatement = value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QV4::Moth::BytecodeGenerator::currentSourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_3QV44Moth17BytecodeGenerator21currentSourceLocation(
+    QV4::Moth::BytecodeGenerator *self) {
+  return &self->currentSourceLocation;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QV4::Moth::BytecodeGenerator::currentSourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator21currentSourceLocation(
+    QV4::Moth::BytecodeGenerator *self,
+    const QQmlJS::SourceLocation *value) {
+  self->currentSourceLocation = *value;
+}
+
+//  reads the data member bool QV4::Moth::BytecodeGenerator::debugMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Moth17BytecodeGenerator9debugMode(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->debugMode;
+}
+
+//  writes the data member bool QV4::Moth::BytecodeGenerator::debugMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator9debugMode(
+    QV4::Moth::BytecodeGenerator *self,
+    bool value) {
+  self->debugMode = value;
+}
+
+//  reads the data member bool QV4::Moth::BytecodeGenerator::hasError
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Moth17BytecodeGenerator8hasError(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->hasError;
+}
+
+//  writes the data member bool QV4::Moth::BytecodeGenerator::hasError
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator8hasError(
+    QV4::Moth::BytecodeGenerator *self,
+    bool value) {
+  self->hasError = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::lastInstrType
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator13lastInstrType(
+    QV4::Moth::BytecodeGenerator *self) {
+  return self->lastInstrType;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::lastInstrType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator13lastInstrType(
+    QV4::Moth::BytecodeGenerator *self,
+    int value) {
+  self->lastInstrType = value;
+}
+
+//  reads the data member Moth::Instr QV4::Moth::BytecodeGenerator::lastInstr
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr *ritual_get_3QV44Moth17BytecodeGenerator9lastInstr(
+    QV4::Moth::BytecodeGenerator *self) {
+  return &self->lastInstr;
+}
+
+//  writes the data member Moth::Instr
+//      QV4::Moth::BytecodeGenerator::lastInstr
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator9lastInstr(
+    QV4::Moth::BytecodeGenerator *self,
+    const QV4::Moth::Instr *value) {
+  self->lastInstr = *value;
+}

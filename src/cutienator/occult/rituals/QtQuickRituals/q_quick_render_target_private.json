@@ -16,6 +16,48 @@
     "ritual_ZN25QQuickRenderTargetPrivate7resolveEP4QRhiP24QQuickWindowRenderTarget": [
       "bool", "address", "address", "address"
     ],
-    "ritual_ZN25QQuickRenderTargetPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN25QQuickRenderTargetPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_25QQuickRenderTargetPrivate3ref": ["address", "address"],
+    "ritual_set_25QQuickRenderTargetPrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate4type": ["int", "address"],
+    "ritual_set_25QQuickRenderTargetPrivate4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate9pixelSize": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate9pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate16devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate16devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate11sampleCount": ["int", "address"],
+    "ritual_set_25QQuickRenderTargetPrivate11sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18customDepthTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18customDepthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate16mirrorVertically": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate16mirrorVertically": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate18multisampleResolve": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate18multisampleResolve": [
+      "nothing", "address", "bool"
+    ]
   }
 }

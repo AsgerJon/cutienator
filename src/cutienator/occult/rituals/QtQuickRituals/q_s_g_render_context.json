@@ -112,6 +112,12 @@
     "ritual_own_ZNK16QSGRenderContext27compressedTextureForFactoryEPK27QSGCompressedTextureFactory": [
       "address", "address", "address"
     ],
-    "ritual_own_ZNK16QSGRenderContext3rhiEv": ["address", "address"]
+    "ritual_own_ZNK16QSGRenderContext3rhiEv": ["address", "address"],
+    "ritual_get_16QSGRenderContext18m_staleGlyphCaches": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGRenderContext18m_staleGlyphCaches": [
+      "nothing", "address", "address"
+    ]
   }
 }

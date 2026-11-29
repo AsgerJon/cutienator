@@ -5,6 +5,20 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender14QAlphaTestDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender14QAlphaTestDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender14QAlphaTestDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender14QAlphaTestDataC1ERKS0_": ["address", "address"],
+    "ritual_get_10Qt3DRender14QAlphaTestData13alphaFunction": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender14QAlphaTestData13alphaFunction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender14QAlphaTestData14referenceValue": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender14QAlphaTestData14referenceValue": [
+      "nothing", "address", "float"
+    ]
   }
 }

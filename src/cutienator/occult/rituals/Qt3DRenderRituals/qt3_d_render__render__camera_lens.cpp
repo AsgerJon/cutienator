@@ -81,3 +81,75 @@ void ritual_own_ZN10Qt3DRender6Render10CameraLens16syncFromFrontEndEPKN8Qt3DCore
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qcameralens_p.h>
+
+//  reads the data member QRenderAspect *
+//      Qt3DRender::Render::CameraLens::m_renderAspect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderAspect *ritual_get_10Qt3DRender6Render10CameraLens14m_renderAspect(
+    Qt3DRender::Render::CameraLens *self) {
+  return self->m_renderAspect;
+}
+
+//  writes the data member QRenderAspect *
+//      Qt3DRender::Render::CameraLens::m_renderAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10CameraLens14m_renderAspect(
+    Qt3DRender::Render::CameraLens *self,
+    Qt3DRender::QRenderAspect *value) {
+  self->m_renderAspect = value;
+}
+
+//  reads the data member CameraLensRequest
+//      Qt3DRender::Render::CameraLens::m_pendingViewAllRequest
+extern "C" Q_DECL_EXPORT
+Qt3DRender::CameraLensRequest *ritual_get_10Qt3DRender6Render10CameraLens23m_pendingViewAllRequest(
+    Qt3DRender::Render::CameraLens *self) {
+  return &self->m_pendingViewAllRequest;
+}
+
+//  writes the data member CameraLensRequest
+//      Qt3DRender::Render::CameraLens::m_pendingViewAllRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10CameraLens23m_pendingViewAllRequest(
+    Qt3DRender::Render::CameraLens *self,
+    const Qt3DRender::CameraLensRequest *value) {
+  self->m_pendingViewAllRequest = *value;
+}
+
+//  reads the data member Matrix4x4
+//      Qt3DRender::Render::CameraLens::m_projection
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender6Render10CameraLens12m_projection(
+    Qt3DRender::Render::CameraLens *self) {
+  return &self->m_projection;
+}
+
+//  writes the data member Matrix4x4
+//      Qt3DRender::Render::CameraLens::m_projection
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10CameraLens12m_projection(
+    Qt3DRender::Render::CameraLens *self,
+    const QMatrix4x4 *value) {
+  self->m_projection = *value;
+}
+
+//  reads the data member float Qt3DRender::Render::CameraLens::m_exposure
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render10CameraLens10m_exposure(
+    Qt3DRender::Render::CameraLens *self) {
+  return self->m_exposure;
+}
+
+//  writes the data member float Qt3DRender::Render::CameraLens::m_exposure
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render10CameraLens10m_exposure(
+    Qt3DRender::Render::CameraLens *self,
+    float value) {
+  self->m_exposure = value;
+}

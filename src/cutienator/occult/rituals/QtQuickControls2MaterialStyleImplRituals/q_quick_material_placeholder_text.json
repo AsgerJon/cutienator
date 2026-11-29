@@ -83,6 +83,60 @@
     ],
     "ritual_ZN29QQuickMaterialPlaceholderText17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText8m_filled": [
+      "bool", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText8m_filled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText23m_controlHasActiveFocus": [
+      "bool", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText23m_controlHasActiveFocus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText16m_controlHasText": [
+      "bool", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText16m_controlHasText": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText15m_largestHeight": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText15m_largestHeight": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText17m_verticalPadding": [
+      "double", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText17m_verticalPadding": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText33m_controlImplicitBackgroundHeight": [
+      "double", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText33m_controlImplicitBackgroundHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText15m_controlHeight": [
+      "double", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText15m_controlHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText13m_leftPadding": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText13m_leftPadding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuickMaterialPlaceholderText21m_floatingLeftPadding": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuickMaterialPlaceholderText21m_floatingLeftPadding": [
+      "nothing", "address", "int"
     ]
   }
 }

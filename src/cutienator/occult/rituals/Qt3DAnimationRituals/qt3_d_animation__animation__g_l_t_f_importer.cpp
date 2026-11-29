@@ -732,3 +732,151 @@ void ritual_drop_Qt3DAnimation_Animation_GLTFImporter__Qt3DAnimation_Animation_G
     Qt3DAnimation::Animation::GLTFImporter::RawData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::Animation::GLTFImporter::GLTFImporter(const
+//      Qt3DAnimation::Animation::GLTFImporter &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::GLTFImporter *ritual_ZN13Qt3DAnimation9Animation12GLTFImporterC1ERKS1_(
+    const Qt3DAnimation::Animation::GLTFImporter *other) {
+  return new Qt3DAnimation::Animation::GLTFImporter(*other);
+}
+
+//  reads the data member QJsonDocument
+//      Qt3DAnimation::Animation::GLTFImporter::m_json
+extern "C" Q_DECL_EXPORT
+QJsonDocument *ritual_get_13Qt3DAnimation9Animation12GLTFImporter6m_json(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_json;
+}
+
+//  writes the data member QJsonDocument
+//      Qt3DAnimation::Animation::GLTFImporter::m_json
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter6m_json(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QJsonDocument *value) {
+  self->m_json = *value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::m_basePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation12GLTFImporter10m_basePath(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return new QString(self->m_basePath);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::GLTFImporter::m_basePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter10m_basePath(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QString *value) {
+  self->m_basePath = *value;
+}
+
+//  reads the data member QList<BufferData>
+//      Qt3DAnimation::Animation::GLTFImporter::m_bufferDatas
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::BufferData> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter13m_bufferDatas(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_bufferDatas;
+}
+
+//  writes the data member QList<BufferData>
+//      Qt3DAnimation::Animation::GLTFImporter::m_bufferDatas
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter13m_bufferDatas(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::BufferData> *value) {
+  self->m_bufferDatas = *value;
+}
+
+//  reads the data member QList<BufferView>
+//      Qt3DAnimation::Animation::GLTFImporter::m_bufferViews
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter13m_bufferViews(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_bufferViews;
+}
+
+//  writes the data member QList<BufferView>
+//      Qt3DAnimation::Animation::GLTFImporter::m_bufferViews
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter13m_bufferViews(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::BufferView> *value) {
+  self->m_bufferViews = *value;
+}
+
+//  reads the data member QList<AccessorData>
+//      Qt3DAnimation::Animation::GLTFImporter::m_accessors
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter11m_accessors(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_accessors;
+}
+
+//  writes the data member QList<AccessorData>
+//      Qt3DAnimation::Animation::GLTFImporter::m_accessors
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter11m_accessors(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData> *value) {
+  self->m_accessors = *value;
+}
+
+//  reads the data member QList<Skin>
+//      Qt3DAnimation::Animation::GLTFImporter::m_skins
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter7m_skins(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_skins;
+}
+
+//  writes the data member QList<Skin>
+//      Qt3DAnimation::Animation::GLTFImporter::m_skins
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_skins(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Skin> *value) {
+  self->m_skins = *value;
+}
+
+//  reads the data member QList<Animation>
+//      Qt3DAnimation::Animation::GLTFImporter::m_animations
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter12m_animations(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_animations;
+}
+
+//  writes the data member QList<Animation>
+//      Qt3DAnimation::Animation::GLTFImporter::m_animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter12m_animations(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Animation> *value) {
+  self->m_animations = *value;
+}
+
+//  reads the data member QList<Node>
+//      Qt3DAnimation::Animation::GLTFImporter::m_nodes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::GLTFImporter::Node> *ritual_get_13Qt3DAnimation9Animation12GLTFImporter7m_nodes(
+    Qt3DAnimation::Animation::GLTFImporter *self) {
+  return &self->m_nodes;
+}
+
+//  writes the data member QList<Node>
+//      Qt3DAnimation::Animation::GLTFImporter::m_nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation12GLTFImporter7m_nodes(
+    Qt3DAnimation::Animation::GLTFImporter *self,
+    const QList<Qt3DAnimation::Animation::GLTFImporter::Node> *value) {
+  self->m_nodes = *value;
+}

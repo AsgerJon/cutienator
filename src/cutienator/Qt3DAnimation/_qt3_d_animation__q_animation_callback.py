@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
@@ -31,9 +32,8 @@ class QAnimationCallback(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DAnimation::QAnimationCallback that has a ritual
-  and that Python can call so far, 1 name in all: 'valueChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  and that Python can call so far, 1 name in all: 'valueChanged'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,6 +129,21 @@ class QAnimationCallback(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::QAnimationCallback::QAnimationCallback()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-qanimationcallback.html
+    """
+    #  Qt3DAnimation::QAnimationCallback::QAnimationCallback()
+    self._noteCreation(QAnimationCallback, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation18QAnimationCallbackC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

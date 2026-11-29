@@ -62,6 +62,10 @@
     ],
     "ritual_drop_QPlatformAudioSink__std_optional_QPlatformAudioEndpointBase_NativePeriodFrames": [
       "nothing", "address"
+    ],
+    "ritual_get_18QPlatformAudioSink11elapsedTime": ["address", "address"],
+    "ritual_set_18QPlatformAudioSink11elapsedTime": [
+      "nothing", "address", "address"
     ]
   }
 }

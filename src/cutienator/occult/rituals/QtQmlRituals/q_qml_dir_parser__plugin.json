@@ -9,6 +9,24 @@
     "ritual_ZN13QQmlDirParser6PluginC1ERK7QStringS3_b": [
       "address", "text", "text", "bool"
     ],
-    "ritual_ZN13QQmlDirParser6PluginD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlDirParser6PluginD1Ev": ["nothing", "address"],
+    "ritual_ZN13QQmlDirParser6PluginC1ERKS0_": ["address", "address"],
+    "ritual_get_13QQmlDirParser6Plugin4name": ["text", "address"],
+    "ritual_set_13QQmlDirParser6Plugin4name": ["nothing", "address", "text"],
+    "ritual_get_13QQmlDirParser6Plugin4path": ["text", "address"],
+    "ritual_set_13QQmlDirParser6Plugin4path": ["nothing", "address", "text"],
+    "ritual_get_13QQmlDirParser6Plugin8optional": ["bool", "address"],
+    "ritual_set_13QQmlDirParser6Plugin8optional": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QQmlDirParser__Plugin": ["address"],
+    "ritual_list_add_QQmlDirParser__Plugin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlDirParser__Plugin": ["long long", "address"],
+    "ritual_list_at_QQmlDirParser__Plugin": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlDirParser__Plugin": ["nothing", "address"]
   }
 }

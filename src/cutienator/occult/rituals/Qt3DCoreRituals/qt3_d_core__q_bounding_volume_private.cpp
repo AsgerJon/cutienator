@@ -136,3 +136,177 @@ void ritual_own_ZN8Qt3DCore22QBoundingVolumePrivate7setViewEPNS_13QGeometryViewE
     Qt3DCore::QGeometryView *view) {
   self->Qt3DCore::QBoundingVolumePrivate::setView(view);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeometryView *
+//      Qt3DCore::QBoundingVolumePrivate::m_view
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QGeometryView *ritual_get_8Qt3DCore22QBoundingVolumePrivate6m_view(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return self->m_view;
+}
+
+//  writes the data member QGeometryView *
+//      Qt3DCore::QBoundingVolumePrivate::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate6m_view(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    Qt3DCore::QGeometryView *value) {
+  self->m_view = value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitMinPoint
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore22QBoundingVolumePrivate18m_implicitMinPoint(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return &self->m_implicitMinPoint;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitMinPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate18m_implicitMinPoint(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_implicitMinPoint = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitMaxPoint
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore22QBoundingVolumePrivate18m_implicitMaxPoint(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return &self->m_implicitMaxPoint;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitMaxPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate18m_implicitMaxPoint(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_implicitMaxPoint = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitCenter
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore22QBoundingVolumePrivate16m_implicitCenter(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return &self->m_implicitCenter;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate16m_implicitCenter(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_implicitCenter = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_minPoint
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore22QBoundingVolumePrivate10m_minPoint(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return &self->m_minPoint;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_minPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate10m_minPoint(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_minPoint = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_maxPoint
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore22QBoundingVolumePrivate10m_maxPoint(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return &self->m_maxPoint;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QBoundingVolumePrivate::m_maxPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate10m_maxPoint(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    const QVector3D *value) {
+  self->m_maxPoint = *value;
+}
+
+//  reads the data member float
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_8Qt3DCore22QBoundingVolumePrivate16m_implicitRadius(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return self->m_implicitRadius;
+}
+
+//  writes the data member float
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate16m_implicitRadius(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    float value) {
+  self->m_implicitRadius = value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitPointsValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore22QBoundingVolumePrivate21m_implicitPointsValid(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return self->m_implicitPointsValid;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QBoundingVolumePrivate::m_implicitPointsValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate21m_implicitPointsValid(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    bool value) {
+  self->m_implicitPointsValid = value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QBoundingVolumePrivate::m_explicitPointsValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore22QBoundingVolumePrivate21m_explicitPointsValid(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return self->m_explicitPointsValid;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QBoundingVolumePrivate::m_explicitPointsValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate21m_explicitPointsValid(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    bool value) {
+  self->m_explicitPointsValid = value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QBoundingVolumePrivate::m_primaryProvider
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider(
+    Qt3DCore::QBoundingVolumePrivate *self) {
+  return self->m_primaryProvider;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QBoundingVolumePrivate::m_primaryProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider(
+    Qt3DCore::QBoundingVolumePrivate *self,
+    bool value) {
+  self->m_primaryProvider = value;
+}

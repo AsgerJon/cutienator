@@ -18,6 +18,18 @@
     ],
     "ritual_ZNK22QAudioEngineWithPlayer11audioFormatEv": [
       "address", "address"
+    ],
+    "ritual_get_22QAudioEngineWithPlayer8m_device": ["address", "address"],
+    "ritual_set_22QAudioEngineWithPlayer8m_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAudioEngineWithPlayer8m_format": ["address", "address"],
+    "ritual_set_22QAudioEngineWithPlayer8m_format": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAudioEngineWithPlayer8m_paused": ["bool", "address"],
+    "ritual_set_22QAudioEngineWithPlayer8m_paused": [
+      "nothing", "address", "bool"
     ]
   }
 }

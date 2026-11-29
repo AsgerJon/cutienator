@@ -287,3 +287,21 @@ void ritual_own_ZN21QTapGestureRecognizer5resetEP8QGesture(
 #endif  // !defined(QT_NO_GESTURES)
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  QTapGestureRecognizer::QTapGestureRecognizer(const QTapGestureRecognizer
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTapGestureRecognizer *ritual_ZN21QTapGestureRecognizerC1ERKS_(
+    const QTapGestureRecognizer *other) {
+  return new CuteQTapGestureRecognizer(*other);
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#endif  // !defined(QT_NO_GESTURES)

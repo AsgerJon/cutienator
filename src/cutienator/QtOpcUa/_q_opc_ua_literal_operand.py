@@ -190,6 +190,18 @@ class QOpcUaLiteralOperand(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaLiteralOperand:
+    """
+    Gives a new QOpcUaLiteralOperand made by Qt's copy constructor: a C++
+    QOpcUaLiteralOperand of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaLiteralOperand(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaLiteralOperand:
+    """As '__copy__': C++ copies a QOpcUaLiteralOperand whole."""
+    return QOpcUaLiteralOperand(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaLiteralOperand) -> bool:
     """

@@ -531,3 +531,220 @@ bool ritual_take_QMqttConnection(
     void *call) {
   return static_cast<CuteQMqttConnection *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qsslconfiguration.h>
+#include <QtMqtt/qmqtttopicname.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QMqttClient::TransportType
+//      QMqttConnection::m_transportType
+extern "C" Q_DECL_EXPORT
+QMqttClient::TransportType ritual_get_15QMqttConnection15m_transportType(
+    QMqttConnection *self) {
+  return self->m_transportType;
+}
+
+//  writes the data member QMqttClient::TransportType
+//      QMqttConnection::m_transportType
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection15m_transportType(
+    QMqttConnection *self,
+    QMqttClient::TransportType value) {
+  self->m_transportType = value;
+}
+
+//  reads the data member bool QMqttConnection::m_transportIsSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMqttConnection16m_transportIsSet(QMqttConnection *self) {
+  return self->m_transportIsSet;
+}
+
+//  writes the data member bool QMqttConnection::m_transportIsSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection16m_transportIsSet(
+    QMqttConnection *self,
+    bool value) {
+  self->m_transportIsSet = value;
+}
+
+//  reads the data member bool QMqttConnection::m_connectedTransport
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMqttConnection20m_connectedTransport(
+    QMqttConnection *self) {
+  return self->m_connectedTransport;
+}
+
+//  writes the data member bool QMqttConnection::m_connectedTransport
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection20m_connectedTransport(
+    QMqttConnection *self,
+    bool value) {
+  self->m_connectedTransport = value;
+}
+
+//  reads the data member QMqttClientPrivate *
+//      QMqttConnection::m_clientPrivate
+extern "C" Q_DECL_EXPORT
+QMqttClientPrivate *ritual_get_15QMqttConnection15m_clientPrivate(
+    QMqttConnection *self) {
+  return self->m_clientPrivate;
+}
+
+//  writes the data member QMqttClientPrivate *
+//      QMqttConnection::m_clientPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection15m_clientPrivate(
+    QMqttConnection *self,
+    QMqttClientPrivate *value) {
+  self->m_clientPrivate = value;
+}
+
+#if !defined(QT_NO_SSL)
+//  reads the data member QSslConfiguration
+//      QMqttConnection::m_sslConfiguration
+extern "C" Q_DECL_EXPORT
+QSslConfiguration *ritual_get_15QMqttConnection18m_sslConfiguration(
+    QMqttConnection *self) {
+  return &self->m_sslConfiguration;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member QSslConfiguration
+//      QMqttConnection::m_sslConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection18m_sslConfiguration(
+    QMqttConnection *self,
+    const QSslConfiguration *value) {
+  self->m_sslConfiguration = *value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+//  reads the data member QByteArray QMqttConnection::m_readBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QMqttConnection12m_readBuffer(
+    QMqttConnection *self) {
+  return &self->m_readBuffer;
+}
+
+//  writes the data member QByteArray QMqttConnection::m_readBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection12m_readBuffer(
+    QMqttConnection *self,
+    const QByteArray *value) {
+  self->m_readBuffer = *value;
+}
+
+//  reads the data member int QMqttConnection::m_readPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMqttConnection14m_readPosition(QMqttConnection *self) {
+  return self->m_readPosition;
+}
+
+//  writes the data member int QMqttConnection::m_readPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection14m_readPosition(
+    QMqttConnection *self,
+    int value) {
+  self->m_readPosition = value;
+}
+
+//  reads the data member qint64 QMqttConnection::m_missingData
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_15QMqttConnection13m_missingData(QMqttConnection *self) {
+  return self->m_missingData;
+}
+
+//  writes the data member qint64 QMqttConnection::m_missingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection13m_missingData(
+    QMqttConnection *self,
+    qint64 value) {
+  self->m_missingData = value;
+}
+
+//  reads the data member QMqttControlPacket::PacketType
+//      QMqttConnection::m_currentPacket
+extern "C" Q_DECL_EXPORT
+QMqttControlPacket::PacketType ritual_get_15QMqttConnection15m_currentPacket(
+    QMqttConnection *self) {
+  return self->m_currentPacket;
+}
+
+//  writes the data member QMqttControlPacket::PacketType
+//      QMqttConnection::m_currentPacket
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection15m_currentPacket(
+    QMqttConnection *self,
+    QMqttControlPacket::PacketType value) {
+  self->m_currentPacket = value;
+}
+
+//  reads the data member InternalConnectionState
+//      QMqttConnection::m_internalState
+extern "C" Q_DECL_EXPORT
+QMqttConnection::InternalConnectionState ritual_get_15QMqttConnection15m_internalState(
+    QMqttConnection *self) {
+  return self->m_internalState;
+}
+
+//  writes the data member InternalConnectionState
+//      QMqttConnection::m_internalState
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection15m_internalState(
+    QMqttConnection *self,
+    QMqttConnection::InternalConnectionState value) {
+  self->m_internalState = value;
+}
+
+//  reads the data member int QMqttConnection::m_pingTimeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QMqttConnection13m_pingTimeout(QMqttConnection *self) {
+  return self->m_pingTimeout;
+}
+
+//  writes the data member int QMqttConnection::m_pingTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection13m_pingTimeout(
+    QMqttConnection *self,
+    int value) {
+  self->m_pingTimeout = value;
+}
+
+//  reads the data member QList<QMqttTopicName>
+//      QMqttConnection::m_receiveAliases
+extern "C" Q_DECL_EXPORT
+QList<QMqttTopicName> *ritual_get_15QMqttConnection16m_receiveAliases(
+    QMqttConnection *self) {
+  return &self->m_receiveAliases;
+}
+
+//  writes the data member QList<QMqttTopicName>
+//      QMqttConnection::m_receiveAliases
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection16m_receiveAliases(
+    QMqttConnection *self,
+    const QList<QMqttTopicName> *value) {
+  self->m_receiveAliases = *value;
+}
+
+//  reads the data member QList<QMqttTopicName>
+//      QMqttConnection::m_publishAliases
+extern "C" Q_DECL_EXPORT
+QList<QMqttTopicName> *ritual_get_15QMqttConnection16m_publishAliases(
+    QMqttConnection *self) {
+  return &self->m_publishAliases;
+}
+
+//  writes the data member QList<QMqttTopicName>
+//      QMqttConnection::m_publishAliases
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMqttConnection16m_publishAliases(
+    QMqttConnection *self,
+    const QList<QMqttTopicName> *value) {
+  self->m_publishAliases = *value;
+}

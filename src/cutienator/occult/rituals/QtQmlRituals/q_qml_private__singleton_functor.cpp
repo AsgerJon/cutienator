@@ -23,3 +23,40 @@ void ritual_ZN11QQmlPrivate16SingletonFunctorD1Ev(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 3)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 3)
+
+//  QQmlPrivate::SingletonFunctor::SingletonFunctor()
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::SingletonFunctor *ritual_ZN11QQmlPrivate16SingletonFunctorC1Ev() {
+  return new QQmlPrivate::SingletonFunctor();
+}
+
+//  QQmlPrivate::SingletonFunctor::SingletonFunctor(const
+//      QQmlPrivate::SingletonFunctor &other)
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::SingletonFunctor *ritual_ZN11QQmlPrivate16SingletonFunctorC1ERKS0_(
+    const QQmlPrivate::SingletonFunctor *other) {
+  return new QQmlPrivate::SingletonFunctor(*other);
+}
+
+//  reads the data member bool QQmlPrivate::SingletonFunctor::alreadyCalled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQmlPrivate16SingletonFunctor13alreadyCalled(
+    QQmlPrivate::SingletonFunctor *self) {
+  return self->alreadyCalled;
+}
+
+//  writes the data member bool QQmlPrivate::SingletonFunctor::alreadyCalled
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate16SingletonFunctor13alreadyCalled(
+    QQmlPrivate::SingletonFunctor *self,
+    bool value) {
+  self->alreadyCalled = value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 3)

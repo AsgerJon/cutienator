@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QCameraDeviceForeign(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class QCameraDeviceForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtMultimediaPrivate::QCameraDeviceForeign yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QtMultimediaPrivate::QCameraDeviceForeign yet. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +54,7 @@ class QCameraDeviceForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -111,9 +114,61 @@ class QCameraDeviceForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCameraDeviceForeign:
+    """
+    Gives a new QtMultimediaPrivate::QCameraDeviceForeign made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QCameraDeviceForeign of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QCameraDeviceForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QCameraDeviceForeign:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QCameraDeviceForeign whole."""
+    return QCameraDeviceForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qcameradeviceforeign.html
+    """
+    #  QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign()
+    self._noteCreation(QCameraDeviceForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCameraDeviceForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign(const
+    QtMultimediaPrivate::QCameraDeviceForeign &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qcameradeviceforeign.html
+
+    Parameters
+    ----------
+
+    other : QCameraDeviceForeign
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QCameraDeviceForeign, which stays Python's own.
+    """
+    #  QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign(const
+    #      QtMultimediaPrivate::QCameraDeviceForeign &other)
+    self._noteCreation(QCameraDeviceForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

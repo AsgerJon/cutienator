@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
   Every function of Qt's QTabWidgetPropertySheet that has a ritual and that
   Python can call so far, 5 names in all: 'setProperty', 'property', 'reset',
   'isEnabled', 'checkProperty'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QTabWidgetPropertySheet that Python
+  can read are attributes, 1 in all: 'm_tabWidget'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +126,32 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTabWidgetPropertySheet, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tabWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tabWidget.GET
+  def _getM_tabWidget(self) -> Optional[QTabWidget]:
+    """
+    Reads Qt's data member 'QTabWidget *
+    QTabWidgetPropertySheet::m_tabWidget'.
+    """
+    #  reads the data member QTabWidget *
+    #      QTabWidgetPropertySheet::m_tabWidget
+    address = self.uglySide.call(
+        'ritual_get_23QTabWidgetPropertySheet11m_tabWidget',
+    )
+    from ..QtWidgets import QTabWidget
+    return QTabWidget._cuteAt(address)
 
   @overload(int)
   def property(self, index: int) -> QVariant:
@@ -180,6 +204,23 @@ class QTabWidgetPropertySheet(QDesignerPropertySheet):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tabWidget.SET
+  def _setM_tabWidget(self, value: QTabWidget) -> None:
+    """
+    Writes Qt's data member 'QTabWidget *
+    QTabWidgetPropertySheet::m_tabWidget'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTabWidget
+    if not isinstance(value, (QTabWidget, NoneType)):
+      raise TypeException('m_tabWidget', value, QTabWidget, NoneType)
+    #  writes the data member QTabWidget *
+    #      QTabWidgetPropertySheet::m_tabWidget
+    self.uglySide.call(
+        'ritual_set_23QTabWidgetPropertySheet11m_tabWidget',
+        self._addressOf(value),
+    )
 
   @overload(int, QVariant)
   def setProperty(self, index: int, value: QVariant) -> None:

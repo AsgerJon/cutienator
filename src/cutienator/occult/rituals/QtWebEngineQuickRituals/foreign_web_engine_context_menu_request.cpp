@@ -27,3 +27,21 @@ void ritual_ZN34ForeignWebEngineContextMenuRequestD1Ev(
     ForeignWebEngineContextMenuRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineContextMenuRequest::ForeignWebEngineContextMenuRequest()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineContextMenuRequest *ritual_ZN34ForeignWebEngineContextMenuRequestC1Ev() {
+  return new ForeignWebEngineContextMenuRequest();
+}
+
+//  ForeignWebEngineContextMenuRequest::ForeignWebEngineContextMenuRequest(co
+//      nst ForeignWebEngineContextMenuRequest &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineContextMenuRequest *ritual_ZN34ForeignWebEngineContextMenuRequestC1ERKS_(
+    const ForeignWebEngineContextMenuRequest *other) {
+  return new ForeignWebEngineContextMenuRequest(*other);
+}

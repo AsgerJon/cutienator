@@ -408,3 +408,29 @@ void ritual_drop_QWaylandKeymap__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+#if QT_CONFIG(wayland_compositor_quick)
+//  reads the data member QList<QObject *> QWaylandKeymap::m_children
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_14QWaylandKeymap10m_children(
+    QWaylandKeymap *self) {
+  return &self->m_children;
+}
+#endif  // QT_CONFIG(wayland_compositor_quick)
+
+#if QT_CONFIG(wayland_compositor_quick)
+//  writes the data member QList<QObject *> QWaylandKeymap::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWaylandKeymap10m_children(
+    QWaylandKeymap *self,
+    const QList<QObject *> *value) {
+  self->m_children = *value;
+}
+#endif  // QT_CONFIG(wayland_compositor_quick)

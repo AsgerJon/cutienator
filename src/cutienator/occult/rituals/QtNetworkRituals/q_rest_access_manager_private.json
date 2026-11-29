@@ -17,6 +17,16 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN25QRestAccessManagerPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK25QRestAccessManagerPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK25QRestAccessManagerPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_25QRestAccessManagerPrivate4qnam": ["address", "address"],
+    "ritual_set_25QRestAccessManagerPrivate4qnam": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRestAccessManagerPrivate24deletesRepliesOnFinished": [
+      "bool", "address"
+    ],
+    "ritual_set_25QRestAccessManagerPrivate24deletesRepliesOnFinished": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -412,3 +412,54 @@ void ritual_own_ZNK23QQuickBulkValueAnimator14debugAnimationE6QDebug(
   static_cast<const OwnQQuickBulkValueAnimator *>(self)->OwnQQuickBulkValueAnimator::debugAnimation(
       *d);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickBulkValueUpdater *
+//      QQuickBulkValueAnimator::animValue
+extern "C" Q_DECL_EXPORT
+QQuickBulkValueUpdater *ritual_get_23QQuickBulkValueAnimator9animValue(
+    QQuickBulkValueAnimator *self) {
+  return self->animValue;
+}
+
+//  writes the data member QQuickBulkValueUpdater *
+//      QQuickBulkValueAnimator::animValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickBulkValueAnimator9animValue(
+    QQuickBulkValueAnimator *self,
+    QQuickBulkValueUpdater *value) {
+  self->animValue = value;
+}
+
+//  reads the data member int QQuickBulkValueAnimator::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQuickBulkValueAnimator10m_duration(
+    QQuickBulkValueAnimator *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuickBulkValueAnimator::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickBulkValueAnimator10m_duration(
+    QQuickBulkValueAnimator *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member QEasingCurve QQuickBulkValueAnimator::easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_23QQuickBulkValueAnimator6easing(
+    QQuickBulkValueAnimator *self) {
+  return &self->easing;
+}
+
+//  writes the data member QEasingCurve QQuickBulkValueAnimator::easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickBulkValueAnimator6easing(
+    QQuickBulkValueAnimator *self,
+    const QEasingCurve *value) {
+  self->easing = *value;
+}

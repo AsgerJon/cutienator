@@ -30,6 +30,8 @@
     ],
     "ritual_drop_QClipperUtils__QList_QList_QDoubleVector2D": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_13QClipperUtils5d_ptr": ["address", "address"],
+    "ritual_set_13QClipperUtils5d_ptr": ["nothing", "address", "address"]
   }
 }

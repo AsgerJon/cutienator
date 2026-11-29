@@ -345,3 +345,45 @@ void ritual_ZN27QTransposeProxyModelPrivate20onRowsAboutToBeMovedERK11QModelInde
 }
 
 #endif  // QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)
+
+//  reads the data member QList<QPersistentModelIndex>
+//      QTransposeProxyModelPrivate::layoutChangePersistentIndexes
+extern "C" Q_DECL_EXPORT
+QList<QPersistentModelIndex> *ritual_get_27QTransposeProxyModelPrivate29layoutChangePersistentIndexes(
+    QTransposeProxyModelPrivate *self) {
+  return &self->layoutChangePersistentIndexes;
+}
+
+//  writes the data member QList<QPersistentModelIndex>
+//      QTransposeProxyModelPrivate::layoutChangePersistentIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTransposeProxyModelPrivate29layoutChangePersistentIndexes(
+    QTransposeProxyModelPrivate *self,
+    const QList<QPersistentModelIndex> *value) {
+  self->layoutChangePersistentIndexes = *value;
+}
+
+//  reads the data member QModelIndexList
+//      QTransposeProxyModelPrivate::layoutChangeProxyIndexes
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_27QTransposeProxyModelPrivate24layoutChangeProxyIndexes(
+    QTransposeProxyModelPrivate *self) {
+  return &self->layoutChangeProxyIndexes;
+}
+
+//  writes the data member QModelIndexList
+//      QTransposeProxyModelPrivate::layoutChangeProxyIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QTransposeProxyModelPrivate24layoutChangeProxyIndexes(
+    QTransposeProxyModelPrivate *self,
+    const QList<QModelIndex> *value) {
+  self->layoutChangeProxyIndexes = *value;
+}
+
+#endif  // QT_CONFIG(proxymodel) && QT_CONFIG(transposeproxymodel)

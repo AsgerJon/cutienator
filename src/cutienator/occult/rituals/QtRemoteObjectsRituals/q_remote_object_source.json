@@ -12,6 +12,8 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZNK19QRemoteObjectSource6isRootEv": ["bool", "address"],
-    "ritual_own_ZNK19QRemoteObjectSource4nameEv": ["text", "address"]
+    "ritual_own_ZNK19QRemoteObjectSource4nameEv": ["text", "address"],
+    "ritual_get_19QRemoteObjectSource6m_name": ["text", "address"],
+    "ritual_set_19QRemoteObjectSource6m_name": ["nothing", "address", "text"]
   }
 }

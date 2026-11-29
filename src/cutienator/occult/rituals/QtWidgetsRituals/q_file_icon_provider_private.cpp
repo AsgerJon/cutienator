@@ -146,3 +146,226 @@ QIcon *ritual_ZNK24QFileIconProviderPrivate7getIconERK9QFileInfo(
     const QFileInfo *fi) {
   return new QIcon(self->getIcon(*fi));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member const QString QFileIconProviderPrivate::homePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QFileIconProviderPrivate8homePath(
+    QFileIconProviderPrivate *self) {
+  return new QString(self->homePath);
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::file
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate4file(
+    QFileIconProviderPrivate *self) {
+  return &self->file;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::file
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate4file(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->file = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::fileLink
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate8fileLink(
+    QFileIconProviderPrivate *self) {
+  return &self->fileLink;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::fileLink
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate8fileLink(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->fileLink = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::directory
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate9directory(
+    QFileIconProviderPrivate *self) {
+  return &self->directory;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::directory
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate9directory(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->directory = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::directoryLink
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate13directoryLink(
+    QFileIconProviderPrivate *self) {
+  return &self->directoryLink;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::directoryLink
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate13directoryLink(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->directoryLink = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::harddisk
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate8harddisk(
+    QFileIconProviderPrivate *self) {
+  return &self->harddisk;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::harddisk
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate8harddisk(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->harddisk = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::floppy
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate6floppy(
+    QFileIconProviderPrivate *self) {
+  return &self->floppy;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::floppy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate6floppy(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->floppy = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::cdrom
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate5cdrom(
+    QFileIconProviderPrivate *self) {
+  return &self->cdrom;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::cdrom
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate5cdrom(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->cdrom = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::ram
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate3ram(
+    QFileIconProviderPrivate *self) {
+  return &self->ram;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::ram
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate3ram(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->ram = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::network
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate7network(
+    QFileIconProviderPrivate *self) {
+  return &self->network;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::network
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate7network(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->network = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::computer
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate8computer(
+    QFileIconProviderPrivate *self) {
+  return &self->computer;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::computer
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate8computer(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->computer = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::desktop
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate7desktop(
+    QFileIconProviderPrivate *self) {
+  return &self->desktop;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::desktop
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate7desktop(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->desktop = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::trashcan
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate8trashcan(
+    QFileIconProviderPrivate *self) {
+  return &self->trashcan;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::trashcan
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate8trashcan(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->trashcan = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::generic
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate7generic(
+    QFileIconProviderPrivate *self) {
+  return &self->generic;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::generic
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate7generic(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->generic = *value;
+}
+
+//  reads the data member QIcon QFileIconProviderPrivate::home
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_24QFileIconProviderPrivate4home(
+    QFileIconProviderPrivate *self) {
+  return &self->home;
+}
+
+//  writes the data member QIcon QFileIconProviderPrivate::home
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QFileIconProviderPrivate4home(
+    QFileIconProviderPrivate *self,
+    const QIcon *value) {
+  self->home = *value;
+}

@@ -27,3 +27,21 @@ void ritual_ZN33QTexture2DMultisampleArrayForeignD1Ev(
     QTexture2DMultisampleArrayForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTexture2DMultisampleArrayForeign::QTexture2DMultisampleArrayForeign()
+extern "C" Q_DECL_EXPORT
+QTexture2DMultisampleArrayForeign *ritual_ZN33QTexture2DMultisampleArrayForeignC1Ev() {
+  return new QTexture2DMultisampleArrayForeign();
+}
+
+//  QTexture2DMultisampleArrayForeign::QTexture2DMultisampleArrayForeign(cons
+//      t QTexture2DMultisampleArrayForeign &other)
+extern "C" Q_DECL_EXPORT
+QTexture2DMultisampleArrayForeign *ritual_ZN33QTexture2DMultisampleArrayForeignC1ERKS_(
+    const QTexture2DMultisampleArrayForeign *other) {
+  return new QTexture2DMultisampleArrayForeign(*other);
+}

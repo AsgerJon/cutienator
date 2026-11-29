@@ -16,6 +16,12 @@
     ],
     "ritual_ZN28QUnicodeControlCharacterMenu19menuActionTriggeredEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QUnicodeControlCharacterMenu10editWidget": [
+      "address", "address"
+    ],
+    "ritual_set_28QUnicodeControlCharacterMenu10editWidget": [
+      "nothing", "address", "address"
     ]
   }
 }

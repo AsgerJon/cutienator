@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtGui import QRhiTexture
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,8 +59,11 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QVideoTextureHelper::TextureDescription that has a
   ritual and that Python can call so far, 8 names in all: 'rhiTextureFormat',
   'strideForWidth', 'bytesForSize', 'widthForPlane', 'heightForPlane',
-  'rhiSizeScale', 'rhiPlaneSize', 'hasTextureFormat'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'rhiSizeScale', 'rhiPlaneSize', 'hasTextureFormat'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QVideoTextureHelper::TextureDescription that Python can read are
+  attributes, 2 in all: 'nplanes', 'strideFactor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,6 +72,9 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     the destructor: Python removes its C++
     QVideoTextureHelper::TextureDescription by it, and has no other use for
     it.
+  - Qt's 'reads the data member BytesRequired
+    QVideoTextureHelper::TextureDescription::bytesRequired': gives a type
+    Python has no way to take yet.
 
   What to expect
   --------------
@@ -127,8 +137,10 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QVideoTextureHelper::TextureDescription::SizeScale
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QVideoTextureHelper::TextureDescription::SizeScale that
+    Python can read are attributes, 2 in all: 'x', 'y'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -179,6 +191,15 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QVideoTextureHelper::TextureDescription::SizeScale, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    x = Field()
+    y = Field()
 
     #  Virtual Variables
 
@@ -186,9 +207,65 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @x.GET
+    def _getX(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QVideoTextureHelper::TextureDescription::SizeScale::x'.
+      """
+      #  reads the data member int
+      #      QVideoTextureHelper::TextureDescription::SizeScale::x
+      return self.uglySide.call(
+          'ritual_get_19QVideoTextureHelper18TextureDescription9SizeScale1x',
+      )
+
+    @y.GET
+    def _getY(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QVideoTextureHelper::TextureDescription::SizeScale::y'.
+      """
+      #  reads the data member int
+      #      QVideoTextureHelper::TextureDescription::SizeScale::y
+      return self.uglySide.call(
+          'ritual_get_19QVideoTextureHelper18TextureDescription9SizeScale1y',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @x.SET
+    def _setX(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QVideoTextureHelper::TextureDescription::SizeScale::x'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('x', value, int)
+      #  writes the data member int
+      #      QVideoTextureHelper::TextureDescription::SizeScale::x
+      self.uglySide.call(
+          'ritual_set_19QVideoTextureHelper18TextureDescription9SizeScale1x',
+          value,
+      )
+
+    @y.SET
+    def _setY(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QVideoTextureHelper::TextureDescription::SizeScale::y'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('y', value, int)
+      #  writes the data member int
+      #      QVideoTextureHelper::TextureDescription::SizeScale::y
+      self.uglySide.call(
+          'ritual_set_19QVideoTextureHelper18TextureDescription9SizeScale1y',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,9 +275,64 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SizeScale:
+      """
+      Gives a new QVideoTextureHelper::TextureDescription::SizeScale made by
+      Qt's copy constructor: a C++
+      QVideoTextureHelper::TextureDescription::SizeScale of its own, which
+      Python owns, holding what this one holds.
+      """
+      return TextureDescription.SizeScale(self)
+
+    def __deepcopy__(self, memo: dict) -> SizeScale:
+      """As '__copy__': C++ copies a QVideoTextureHelper::TextureDescription::SizeScale whole."""
+      return TextureDescription.SizeScale(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVideoTextureHelper::TextureDescription::SizeScale::SizeScale()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvideotexturehelper-texturedescription-sizescale.html
+      """
+      #  QVideoTextureHelper::TextureDescription::SizeScale::SizeScale()
+      self._noteCreation(TextureDescription.SizeScale, lambda: Rituals.call(
+          'ritual_ZN19QVideoTextureHelper18TextureDescription9SizeScaleC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: TextureDescription.SizeScale) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVideoTextureHelper::TextureDescription::SizeScale::SizeScale(const
+      QVideoTextureHelper::TextureDescription::SizeScale &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvideotexturehelper-texturedescription-sizescale.html
+
+      Parameters
+      ----------
+
+      other : TextureDescription.SizeScale
+        Passed on as a value: Qt reads the C++
+        QVideoTextureHelper::TextureDescription::SizeScale, which stays
+        Python's own.
+      """
+      #  QVideoTextureHelper::TextureDescription::SizeScale::SizeScale(const
+      #      QVideoTextureHelper::TextureDescription::SizeScale &other)
+      self._noteCreation(TextureDescription.SizeScale, lambda: Rituals.call(
+          'ritual_ZN19QVideoTextureHelper18TextureDescription9SizeScaleC1ER'
+          'KS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,12 +378,44 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoTextureHelper::TextureDescription, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  nplanes = Field()
+  strideFactor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nplanes.GET
+  def _getNplanes(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QVideoTextureHelper::TextureDescription::nplanes'.
+    """
+    #  reads the data member int
+    #      QVideoTextureHelper::TextureDescription::nplanes
+    return self.uglySide.call(
+        'ritual_get_19QVideoTextureHelper18TextureDescription7nplanes',
+    )
+
+  @strideFactor.GET
+  def _getStrideFactor(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QVideoTextureHelper::TextureDescription::strideFactor'.
+    """
+    #  reads the data member int
+    #      QVideoTextureHelper::TextureDescription::strideFactor
+    return self.uglySide.call(
+        'ritual_get_19QVideoTextureHelper18TextureDescription12strideFactor',
+    )
 
   @overload(int, QRhi)
   @overload(int, NoneType)
@@ -513,6 +677,38 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nplanes.SET
+  def _setNplanes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QVideoTextureHelper::TextureDescription::nplanes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nplanes', value, int)
+    #  writes the data member int
+    #      QVideoTextureHelper::TextureDescription::nplanes
+    self.uglySide.call(
+        'ritual_set_19QVideoTextureHelper18TextureDescription7nplanes',
+        value,
+    )
+
+  @strideFactor.SET
+  def _setStrideFactor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QVideoTextureHelper::TextureDescription::strideFactor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('strideFactor', value, int)
+    #  writes the data member int
+    #      QVideoTextureHelper::TextureDescription::strideFactor
+    self.uglySide.call(
+        'ritual_set_19QVideoTextureHelper18TextureDescription12strideFactor',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -521,9 +717,61 @@ class TextureDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> TextureDescription:
+    """
+    Gives a new QVideoTextureHelper::TextureDescription made by Qt's copy
+    constructor: a C++ QVideoTextureHelper::TextureDescription of its own,
+    which Python owns, holding what this one holds.
+    """
+    return TextureDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> TextureDescription:
+    """As '__copy__': C++ copies a QVideoTextureHelper::TextureDescription whole."""
+    return TextureDescription(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoTextureHelper::TextureDescription::TextureDescription()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideotexturehelper-texturedescription.html
+    """
+    #  QVideoTextureHelper::TextureDescription::TextureDescription()
+    self._noteCreation(TextureDescription, lambda: Rituals.call(
+        'ritual_ZN19QVideoTextureHelper18TextureDescriptionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: TextureDescription) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoTextureHelper::TextureDescription::TextureDescription(const
+    QVideoTextureHelper::TextureDescription &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideotexturehelper-texturedescription.html
+
+    Parameters
+    ----------
+
+    other : TextureDescription
+      Passed on as a value: Qt reads the C++
+      QVideoTextureHelper::TextureDescription, which stays Python's own.
+    """
+    #  QVideoTextureHelper::TextureDescription::TextureDescription(const
+    #      QVideoTextureHelper::TextureDescription &other)
+    self._noteCreation(TextureDescription, lambda: Rituals.call(
+        'ritual_ZN19QVideoTextureHelper18TextureDescriptionC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

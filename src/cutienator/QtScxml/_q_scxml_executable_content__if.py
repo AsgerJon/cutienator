@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import WAIT
 from ..occult import Rituals
 from . import QScxmlExecutableContent
@@ -41,9 +44,8 @@ class If(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::If that has a ritual and
-  that Python can call so far, 3 names in all: 'blocks', 'kind', 'size'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 3 names in all: 'blocks', 'kind', 'size'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,9 +163,56 @@ class If(QScxmlExecutableContent.Instruction):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> If:
+    """
+    Gives a new QScxmlExecutableContent::If made by Qt's copy constructor: a
+    C++ QScxmlExecutableContent::If of its own, which Python owns, holding
+    what this one holds.
+    """
+    return If(self)
+
+  def __deepcopy__(self, memo: dict) -> If:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::If whole."""
+    return If(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QScxmlExecutableContent::If::If()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlexecutablecontent-if.html#If
+    """
+    #  QScxmlExecutableContent::If::If()
+    self._noteCreation(If, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent2IfC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: If) -> None:
+    """
+    Notes what was given, for Qt's 'QScxmlExecutableContent::If::If(const
+    QScxmlExecutableContent::If &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qscxmlexecutablecontent-if.html#If
+
+    Parameters
+    ----------
+
+    other : If
+      Passed on as a value: Qt reads the C++ QScxmlExecutableContent::If,
+      which stays Python's own.
+    """
+    #  QScxmlExecutableContent::If::If(const QScxmlExecutableContent::If
+    #      &other)
+    self._noteCreation(If, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent2IfC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

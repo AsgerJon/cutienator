@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QDebug
@@ -36,9 +37,8 @@ class QQuickBulkValueUpdater(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickBulkValueUpdater that has a ritual and that
-  Python can call so far, 2 names in all: 'setValue', 'debugUpdater'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'setValue', 'debugUpdater'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,6 +142,21 @@ class QQuickBulkValueUpdater(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickBulkValueUpdater::QQuickBulkValueUpdater()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickbulkvalueupdater.html#QQuickBulkValueUpdater
+    """
+    #  QQuickBulkValueUpdater::QQuickBulkValueUpdater()
+    self._noteCreation(QQuickBulkValueUpdater, lambda: Rituals.call(
+        'ritual_ZN22QQuickBulkValueUpdaterC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

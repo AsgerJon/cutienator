@@ -139,6 +139,18 @@ class QLottieImageLayer(QLottieLayer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLottieImageLayer:
+    """
+    Gives a new QLottieImageLayer made by Qt's copy constructor: a C++
+    QLottieImageLayer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieImageLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieImageLayer:
+    """As '__copy__': C++ copies a QLottieImageLayer whole."""
+    return QLottieImageLayer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -44,7 +45,7 @@ class QPlaceResult(QPlaceSearchResult):
   Every function of Qt's QPlaceResult that has a ritual and that Python can
   call so far, 7 names in all: 'distance', 'setDistance', 'place',
   'setPlace', 'isSponsored', 'setSponsored', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +56,7 @@ class QPlaceResult(QPlaceSearchResult):
   What has no ritual
   ------------------
 
-  1 of the 11 functions Qt declares: 1 leans on
+  1 of the 12 functions Qt declares: 1 leans on
   'QSharedDataPointer<QPlaceSearchResultPrivate>.
 
   What to expect
@@ -216,6 +217,17 @@ class QPlaceResult(QPlaceSearchResult):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceResult:
+    """
+    Gives a new QPlaceResult made by Qt's copy constructor: a C++
+    QPlaceResult of its own, which Python owns, holding what this one holds.
+    """
+    return QPlaceResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceResult:
+    """As '__copy__': C++ copies a QPlaceResult whole."""
+    return QPlaceResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,6 +243,26 @@ class QPlaceResult(QPlaceSearchResult):
     #  QPlaceResult::QPlaceResult()
     self._noteCreation(QPlaceResult, lambda: Rituals.call(
         'ritual_ZN12QPlaceResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceResult) -> None:
+    """
+    Notes what was given, for Qt's 'QPlaceResult::QPlaceResult(const
+    QPlaceResult &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplaceresult.html#QPlaceResult
+
+    Parameters
+    ----------
+
+    other : QPlaceResult
+      Passed on as a value: Qt reads the C++ QPlaceResult, which stays
+      Python's own.
+    """
+    #  QPlaceResult::QPlaceResult(const QPlaceResult &other)
+    self._noteCreation(QPlaceResult, lambda: Rituals.call(
+        'ritual_ZN12QPlaceResultC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QPlaceSearchResult)

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGShaderCacheKey that has a ritual and that Python
   can call so far, 3 names in all: 'generateHashCode', 'updateHashCode',
-  '__eq__'. It can be made from Python, in 2 ways; see '__init__'.
+  '__eq__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QSSGShaderCacheKey that Python can read are attributes, 3
+  in all: 'm_key', 'm_features', 'm_hashCode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,6 +127,14 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderCacheKey, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_key = Field()
+  m_features = Field()
+  m_hashCode = Field()
 
   #  Virtual Variables
 
@@ -130,9 +142,87 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_key.GET
+  def _getM_key(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGShaderCacheKey::m_key' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGShaderCacheKey. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QSSGShaderCacheKey::m_key
+    address = self.uglySide.call('ritual_get_18QSSGShaderCacheKey5m_key')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_features.GET
+  def _getM_features(self) -> QSSGShaderFeatures:
+    """
+    Reads Qt's data member 'QSSGShaderFeatures
+    QSSGShaderCacheKey::m_features' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGShaderCacheKey. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGShaderFeatures
+    #      QSSGShaderCacheKey::m_features
+    address = self.uglySide.call(
+        'ritual_get_18QSSGShaderCacheKey10m_features',
+    )
+    from . import QSSGShaderFeatures
+    return QSSGShaderFeatures._cuteInside(address, self)
+
+  @m_hashCode.GET
+  def _getM_hashCode(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGShaderCacheKey::m_hashCode'.
+    """
+    #  reads the data member size_t QSSGShaderCacheKey::m_hashCode
+    return self.uglySide.call('ritual_get_18QSSGShaderCacheKey10m_hashCode')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.SET
+  def _setM_key(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGShaderCacheKey::m_key'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_key', value, QByteArray)
+    #  writes the data member QByteArray QSSGShaderCacheKey::m_key
+    self.uglySide.call(
+        'ritual_set_18QSSGShaderCacheKey5m_key', self._valueOf(value),
+    )
+
+  @m_features.SET
+  def _setM_features(self, value: QSSGShaderFeatures) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderFeatures
+    QSSGShaderCacheKey::m_features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGShaderFeatures
+    if not isinstance(value, QSSGShaderFeatures):
+      raise TypeException('m_features', value, QSSGShaderFeatures)
+    #  writes the data member QSSGShaderFeatures
+    #      QSSGShaderCacheKey::m_features
+    self.uglySide.call(
+        'ritual_set_18QSSGShaderCacheKey10m_features', self._valueOf(value),
+    )
+
+  @m_hashCode.SET
+  def _setM_hashCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGShaderCacheKey::m_hashCode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hashCode', value, int)
+    #  writes the data member size_t QSSGShaderCacheKey::m_hashCode
+    self.uglySide.call('ritual_set_18QSSGShaderCacheKey10m_hashCode', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +231,18 @@ class QSSGShaderCacheKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGShaderCacheKey:
+    """
+    Gives a new QSSGShaderCacheKey made by Qt's copy constructor: a C++
+    QSSGShaderCacheKey of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGShaderCacheKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderCacheKey:
+    """As '__copy__': C++ copies a QSSGShaderCacheKey whole."""
+    return QSSGShaderCacheKey(self)
 
   @overload(THIS)
   def __eq__(self, inOther: QSSGShaderCacheKey) -> bool:

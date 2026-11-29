@@ -274,3 +274,73 @@ void ritual_own_ZN6QQmlJS3AST17UiInlineComponent7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiInlineComponent::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::UiInlineComponent::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST17UiInlineComponent4name(
+    QQmlJS::AST::UiInlineComponent *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiInlineComponent::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiInlineComponent4name(
+    QQmlJS::AST::UiInlineComponent *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member UiObjectDefinition *
+//      QQmlJS::AST::UiInlineComponent::component
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiObjectDefinition *ritual_get_6QQmlJS3AST17UiInlineComponent9component(
+    QQmlJS::AST::UiInlineComponent *self) {
+  return self->component;
+}
+
+//  writes the data member UiObjectDefinition *
+//      QQmlJS::AST::UiInlineComponent::component
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiInlineComponent9component(
+    QQmlJS::AST::UiInlineComponent *self,
+    QQmlJS::AST::UiObjectDefinition *value) {
+  self->component = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiInlineComponent::componentToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiInlineComponent14componentToken(
+    QQmlJS::AST::UiInlineComponent *self) {
+  return &self->componentToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiInlineComponent::componentToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiInlineComponent14componentToken(
+    QQmlJS::AST::UiInlineComponent *self,
+    const QQmlJS::SourceLocation *value) {
+  self->componentToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiInlineComponent::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiInlineComponent15identifierToken(
+    QQmlJS::AST::UiInlineComponent *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiInlineComponent::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiInlineComponent15identifierToken(
+    QQmlJS::AST::UiInlineComponent *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}

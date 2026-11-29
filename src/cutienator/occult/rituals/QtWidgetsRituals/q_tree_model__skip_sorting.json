@@ -6,6 +6,9 @@
   ],
   "sigils": {
     "ritual_ZN10QTreeModel11SkipSortingC1EPKS_": ["address", "address"],
-    "ritual_ZN10QTreeModel11SkipSortingD1Ev": ["nothing", "address"]
+    "ritual_ZN10QTreeModel11SkipSortingD1Ev": ["nothing", "address"],
+    "ritual_ZN10QTreeModel11SkipSortingC1ERKS0_": ["address", "address"],
+    "ritual_get_10QTreeModel11SkipSorting5model": ["address", "address"],
+    "ritual_get_10QTreeModel11SkipSorting8previous": ["bool", "address"]
   }
 }

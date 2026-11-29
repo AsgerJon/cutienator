@@ -22,6 +22,16 @@
     "ritual_ZNK17QContextMenuEvent9globalPosEv": ["address", "address"],
     "ritual_ZNK17QContextMenuEvent6reasonEv": ["int", "address"],
     "ritual_take_QContextMenuEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QContextMenuEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK17QContextMenuEvent5cloneEv": ["address", "address"],
+    "ritual_get_17QContextMenuEvent5m_pos": ["address", "address"],
+    "ritual_set_17QContextMenuEvent5m_pos": ["nothing", "address", "address"],
+    "ritual_get_17QContextMenuEvent11m_globalPos": ["address", "address"],
+    "ritual_set_17QContextMenuEvent11m_globalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QContextMenuEvent8m_reason": ["unsigned int", "address"],
+    "ritual_set_17QContextMenuEvent8m_reason": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

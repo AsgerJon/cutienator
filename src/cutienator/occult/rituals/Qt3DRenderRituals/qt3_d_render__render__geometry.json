@@ -36,6 +36,32 @@
     ],
     "ritual_drop_Qt3DRender_Render_Geometry__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Geometry12m_attributes": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Geometry12m_attributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Geometry15m_geometryDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Geometry15m_geometryDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render8Geometry27m_boundingPositionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render8Geometry27m_boundingPositionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Geometry5m_min": ["address", "address"],
+    "ritual_set_10Qt3DRender6Render8Geometry5m_min": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render8Geometry5m_max": ["address", "address"],
+    "ritual_set_10Qt3DRender6Render8Geometry5m_max": [
+      "nothing", "address", "address"
     ]
   }
 }

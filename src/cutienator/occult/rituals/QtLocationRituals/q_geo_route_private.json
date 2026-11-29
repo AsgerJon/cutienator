@@ -60,6 +60,55 @@
     "ritual_ZN16QGeoRoutePrivate18setContainingRouteERK9QGeoRoute": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK16QGeoRoutePrivate15containingRouteEv": ["address", "address"]
+    "ritual_ZNK16QGeoRoutePrivate15containingRouteEv": ["address", "address"],
+    "ritual_ZN16QGeoRoutePrivateC1Ev": ["address"],
+    "ritual_get_16QGeoRoutePrivate4m_id": ["text", "address"],
+    "ritual_set_16QGeoRoutePrivate4m_id": ["nothing", "address", "text"],
+    "ritual_get_16QGeoRoutePrivate9m_request": ["address", "address"],
+    "ritual_set_16QGeoRoutePrivate9m_request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGeoRoutePrivate8m_bounds": ["address", "address"],
+    "ritual_set_16QGeoRoutePrivate8m_bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGeoRoutePrivate15m_routeSegments": ["address", "address"],
+    "ritual_set_16QGeoRoutePrivate15m_routeSegments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGeoRoutePrivate12m_travelTime": ["int", "address"],
+    "ritual_set_16QGeoRoutePrivate12m_travelTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QGeoRoutePrivate10m_distance": ["double", "address"],
+    "ritual_set_16QGeoRoutePrivate10m_distance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QGeoRoutePrivate12m_travelMode": ["int", "address"],
+    "ritual_set_16QGeoRoutePrivate12m_travelMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QGeoRoutePrivate6m_path": ["address", "address"],
+    "ritual_set_16QGeoRoutePrivate6m_path": ["nothing", "address", "address"],
+    "ritual_get_16QGeoRoutePrivate6m_legs": ["address", "address"],
+    "ritual_set_16QGeoRoutePrivate6m_legs": ["nothing", "address", "address"],
+    "ritual_get_16QGeoRoutePrivate14m_firstSegment": ["address", "address"],
+    "ritual_set_16QGeoRoutePrivate14m_firstSegment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGeoRoutePrivate13m_numSegments": ["int", "address"],
+    "ritual_set_16QGeoRoutePrivate13m_numSegments": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QGeoRoutePrivate20m_extendedAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_16QGeoRoutePrivate20m_extendedAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QGeoRoutePrivate10m_legIndex": ["int", "address"],
+    "ritual_set_16QGeoRoutePrivate10m_legIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

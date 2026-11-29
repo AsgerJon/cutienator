@@ -10,6 +10,17 @@
     "ritual_ZNK10QIconTheme7keyListEv": ["address", "address"],
     "ritual_ZNK10QIconTheme11contentDirsEv": ["address", "address"],
     "ritual_ZNK10QIconTheme7isValidEv": ["bool", "address"],
-    "ritual_ZN10QIconThemeD1Ev": ["nothing", "address"]
+    "ritual_ZN10QIconThemeD1Ev": ["nothing", "address"],
+    "ritual_ZN10QIconThemeC1ERKS_": ["address", "address"],
+    "ritual_get_10QIconTheme13m_contentDirs": ["address", "address"],
+    "ritual_set_10QIconTheme13m_contentDirs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QIconTheme9m_keyList": ["address", "address"],
+    "ritual_set_10QIconTheme9m_keyList": ["nothing", "address", "address"],
+    "ritual_get_10QIconTheme9m_parents": ["address", "address"],
+    "ritual_set_10QIconTheme9m_parents": ["nothing", "address", "address"],
+    "ritual_get_10QIconTheme7m_valid": ["bool", "address"],
+    "ritual_set_10QIconTheme7m_valid": ["nothing", "address", "bool"]
   }
 }

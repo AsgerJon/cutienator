@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,11 +40,11 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
   -----------
 
   Every function of Qt's Qt3DInput::QButtonAxisInput that has a ritual and
-  that Python can call so far, 12 names in all: 'metaObject', 'tr', 'scale',
-  'acceleration', 'deceleration', 'setScale', 'setAcceleration',
-  'setDeceleration', 'scaleChanged', 'accelerationChanged',
-  'decelerationChanged', 'd_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 15 names in all: 'metaObject', 'tr', 'scale',
+  'buttons', 'acceleration', 'deceleration', 'setScale', 'setButtons',
+  'setAcceleration', 'setDeceleration', 'scaleChanged', 'buttonsChanged',
+  'accelerationChanged', 'decelerationChanged', 'd_func'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +55,6 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QButtonAxisInput::~QButtonAxisInput()': the destructor:
     Python never removes a C++ Qt3DInput::QButtonAxisInput.
-  - Qt's 'QList<int> Qt3DInput::QButtonAxisInput::buttons() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
   - Qt's 'const QButtonAxisInputPrivate
     *Qt3DInput::QButtonAxisInput::d_func() const': takes in Python what
     'QButtonAxisInputPrivate *Qt3DInput::QButtonAxisInput::d_func()' takes.
@@ -83,9 +78,6 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
   - Qt tells when it has removed the C++ Qt3DInput::QButtonAxisInput. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QButtonAxisInput that has no cute function
-    yet, 'buttons', 'buttonsChanged', 'setButtons', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +187,25 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
         'ritual_ZNK9Qt3DInput16QButtonAxisInput5scaleEv',
     )
 
+  def buttons(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> Qt3DInput::QButtonAxisInput::buttons() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qbuttonaxisinput.html#buttons
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> Qt3DInput::QButtonAxisInput::buttons() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput16QButtonAxisInput7buttonsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   def acceleration(self) -> float:
     """
     Calls Qt's 'float Qt3DInput::QButtonAxisInput::acceleration() const'.
@@ -240,6 +251,30 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
     #  void Qt3DInput::QButtonAxisInput::setScale(float scale)
     self.uglySide.call(
         'ritual_ZN9Qt3DInput16QButtonAxisInput8setScaleEf', scale,
+    )
+
+  @overload(QList[int])
+  def setButtons(self, buttons: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
+    &buttons)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qbuttonaxisinput.html#setButtons
+
+    Parameters
+    ----------
+
+    buttons : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
+    #      &buttons)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput16QButtonAxisInput10setButtonsERK5QListIiE',
+        self._valueOf(buttons),
     )
 
   @overload(float)
@@ -360,6 +395,30 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
         'ritual_ZN9Qt3DInput16QButtonAxisInput12scaleChangedEf', scale,
     )
 
+  @overload(QList[int])
+  def buttonsChanged(self, buttons: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const
+    QList<int> &buttons)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qbuttonaxisinput.html#buttonsChanged
+
+    Parameters
+    ----------
+
+    buttons : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DInput::QButtonAxisInput::buttonsChanged(const QList<int>
+    #      &buttons)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput16QButtonAxisInput14buttonsChangedERK5QListIiE',
+        self._valueOf(buttons),
+    )
+
   @overload(float)
   def accelerationChanged(self, acceleration: float) -> None:
     """
@@ -424,38 +483,3 @@ class QButtonAxisInput(Qt3DInput.QAbstractAxisInput):
         'ritual_ZN9Qt3DInput16QButtonAxisInput6d_funcEv',
     )
     return Qt3DInput.QButtonAxisInputPrivate._cuteAt(address)
-
-  @staticmethod
-  def buttons(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> Qt3DInput::QButtonAxisInput::buttons() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QButtonAxisInput.buttons' has no cute function yet. "
-        "Qt's 'QList<int> Qt3DInput::QButtonAxisInput::buttons() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def buttonsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QButtonAxisInput.buttonsChanged' has no cute function "
-        "yet. Qt's 'void Qt3DInput::QButtonAxisInput::buttonsChanged(const "
-        "QList<int> &buttons)': names 'QList<int>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def setButtons(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QButtonAxisInput.setButtons' has no cute function yet. "
-        "Qt's 'void Qt3DInput::QButtonAxisInput::setButtons(const "
-        "QList<int> &buttons)': names 'QList<int>', which has no cute class "
-        "yet.")

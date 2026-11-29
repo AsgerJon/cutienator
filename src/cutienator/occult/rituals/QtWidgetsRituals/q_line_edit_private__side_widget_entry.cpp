@@ -30,3 +30,68 @@ void ritual_ZN16QLineEditPrivate15SideWidgetEntryD1Ev(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+
+//  QLineEditPrivate::SideWidgetEntry::SideWidgetEntry(const
+//      QLineEditPrivate::SideWidgetEntry &other)
+extern "C" Q_DECL_EXPORT
+QLineEditPrivate::SideWidgetEntry *ritual_ZN16QLineEditPrivate15SideWidgetEntryC1ERKS0_(
+    const QLineEditPrivate::SideWidgetEntry *other) {
+  return new QLineEditPrivate::SideWidgetEntry(*other);
+}
+
+//  reads the data member QWidget * QLineEditPrivate::SideWidgetEntry::widget
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_16QLineEditPrivate15SideWidgetEntry6widget(
+    QLineEditPrivate::SideWidgetEntry *self) {
+  return self->widget;
+}
+
+//  writes the data member QWidget *
+//      QLineEditPrivate::SideWidgetEntry::widget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate15SideWidgetEntry6widget(
+    QLineEditPrivate::SideWidgetEntry *self,
+    QWidget *value) {
+  self->widget = value;
+}
+
+//  reads the data member QAction * QLineEditPrivate::SideWidgetEntry::action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_16QLineEditPrivate15SideWidgetEntry6action(
+    QLineEditPrivate::SideWidgetEntry *self) {
+  return self->action;
+}
+
+//  writes the data member QAction *
+//      QLineEditPrivate::SideWidgetEntry::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate15SideWidgetEntry6action(
+    QLineEditPrivate::SideWidgetEntry *self,
+    QAction *value) {
+  self->action = value;
+}
+
+//  reads the data member int QLineEditPrivate::SideWidgetEntry::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate15SideWidgetEntry5flags(
+    QLineEditPrivate::SideWidgetEntry *self) {
+  return self->flags;
+}
+
+//  writes the data member int QLineEditPrivate::SideWidgetEntry::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate15SideWidgetEntry5flags(
+    QLineEditPrivate::SideWidgetEntry *self,
+    int value) {
+  self->flags = value;
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

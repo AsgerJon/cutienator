@@ -138,6 +138,26 @@
       "bool", "address", "address", "address", "address"
     ],
     "ritual_ZN3QV46Lookup20releasePropertyCacheEv": ["nothing", "address"],
-    "ritual_ZN3QV46LookupD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV46LookupD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV46LookupC1Ev": ["address"],
+    "ritual_ZN3QV46LookupC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV46Lookup4call": ["unsigned short", "address"],
+    "ritual_set_3QV46Lookup4call": ["nothing", "address", "unsigned short"],
+    "ritual_get_3QV46Lookup7padding": ["unsigned short", "address"],
+    "ritual_set_3QV46Lookup7padding": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV46Lookup9nameIndex": ["unsigned int", "address"],
+    "ritual_set_3QV46Lookup9nameIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV46Lookup7forCall": ["unsigned int", "address"],
+    "ritual_set_3QV46Lookup7forCall": ["nothing", "address", "unsigned int"],
+    "ritual_get_3QV46Lookup9asVariant": ["unsigned int", "address"],
+    "ritual_set_3QV46Lookup9asVariant": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV46Lookup8reserved": ["unsigned int", "address"],
+    "ritual_set_3QV46Lookup8reserved": ["nothing", "address", "unsigned int"]
   }
 }

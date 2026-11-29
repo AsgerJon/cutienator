@@ -76,6 +76,38 @@
     ],
     "ritual_ZN12QSSGRenderer20unregisterItem2DDataER20QSSGRenderItem2DData": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_12QSSGRenderer18m_contextInterface": ["address", "address"],
+    "ritual_set_12QSSGRenderer18m_contextInterface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSSGRenderer22m_globalPickingEnabled": ["bool", "address"],
+    "ritual_set_12QSSGRenderer22m_globalPickingEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QSSGRenderer14m_currentLayer": ["address", "address"],
+    "ritual_set_12QSSGRenderer14m_currentLayer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSSGRenderer16m_activeFrameRef": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_12QSSGRenderer16m_activeFrameRef": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QSSGRenderer12m_frameCount": ["unsigned int", "address"],
+    "ritual_set_12QSSGRenderer12m_frameCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12QSSGRenderer10m_viewport": ["address", "address"],
+    "ritual_set_12QSSGRenderer10m_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSSGRenderer5m_dpr": ["float", "address"],
+    "ritual_set_12QSSGRenderer5m_dpr": ["nothing", "address", "float"],
+    "ritual_get_12QSSGRenderer13m_scissorRect": ["address", "address"],
+    "ritual_set_12QSSGRenderer13m_scissorRect": [
+      "nothing", "address", "address"
     ]
   }
 }

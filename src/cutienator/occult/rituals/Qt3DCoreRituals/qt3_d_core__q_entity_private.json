@@ -35,6 +35,22 @@
     ],
     "ritual_ZNK8Qt3DCore14QEntityPrivate16componentsOfTypeINS_10QTransformEEE5QListIPT_Ev": [
       "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QEntityPrivate12m_components": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QEntityPrivate12m_components": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QEntityPrivate16m_parentEntityId": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore14QEntityPrivate16m_parentEntityId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QEntityPrivate7m_dirty": ["bool", "address"],
+    "ritual_set_8Qt3DCore14QEntityPrivate7m_dirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

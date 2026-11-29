@@ -108,6 +108,108 @@
     ],
     "ritual_take_SurfaceSeriesRenderCache": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache16m_surfaceVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache16m_surfaceVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache20m_surfaceGridVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache20m_surfaceGridVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache20m_surfaceFlatShading": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache20m_surfaceFlatShading": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache12m_surfaceObj": [
+      "address", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache12m_surfaceObj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache17m_sliceSurfaceObj": [
+      "address", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache17m_sliceSurfaceObj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache13m_sampleSpace": [
+      "address", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache13m_sampleSpace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache18m_selectionTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache18m_selectionTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache18m_selectionIdStart": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache18m_selectionIdStart": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache16m_selectionIdEnd": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache16m_selectionIdEnd": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache19m_flatChangeAllowed": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache19m_flatChangeAllowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache17m_flatStatusDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache17m_flatStatusDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache11m_MVPMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache11m_MVPMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache23m_sliceSelectionPointer": [
+      "address", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache23m_sliceSelectionPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache22m_mainSelectionPointer": [
+      "address", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache22m_mainSelectionPointer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache20m_slicePointerActive": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache20m_slicePointerActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache19m_mainPointerActive": [
+      "bool", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache19m_mainPointerActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24SurfaceSeriesRenderCache16m_surfaceTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24SurfaceSeriesRenderCache16m_surfaceTexture": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

@@ -106,3 +106,43 @@ bool ritual_take_Qt3DInput_QLogicalDevicePrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QLogicalDevicePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QAction *>
+//      Qt3DInput::QLogicalDevicePrivate::m_actions
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAction *> *ritual_get_9Qt3DInput21QLogicalDevicePrivate9m_actions(
+    Qt3DInput::QLogicalDevicePrivate *self) {
+  return &self->m_actions;
+}
+
+//  writes the data member QList<QAction *>
+//      Qt3DInput::QLogicalDevicePrivate::m_actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput21QLogicalDevicePrivate9m_actions(
+    Qt3DInput::QLogicalDevicePrivate *self,
+    const QList<Qt3DInput::QAction *> *value) {
+  self->m_actions = *value;
+}
+
+//  reads the data member QList<QAxis *>
+//      Qt3DInput::QLogicalDevicePrivate::m_axes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAxis *> *ritual_get_9Qt3DInput21QLogicalDevicePrivate6m_axes(
+    Qt3DInput::QLogicalDevicePrivate *self) {
+  return &self->m_axes;
+}
+
+//  writes the data member QList<QAxis *>
+//      Qt3DInput::QLogicalDevicePrivate::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput21QLogicalDevicePrivate6m_axes(
+    Qt3DInput::QLogicalDevicePrivate *self,
+    const QList<Qt3DInput::QAxis *> *value) {
+  self->m_axes = *value;
+}

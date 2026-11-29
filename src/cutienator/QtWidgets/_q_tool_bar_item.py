@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QWidgetItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,7 +51,9 @@ class QToolBarItem(QWidgetItem):
 
   Every function of Qt's QToolBarItem that has a ritual and that Python can
   call so far, 1 name in all: 'isEmpty'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QToolBarItem that Python can
+  read are attributes, 2 in all: 'action', 'customWidget'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -91,12 +96,37 @@ class QToolBarItem(QWidgetItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  action = Field()
+  customWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @action.GET
+  def _getAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QToolBarItem::action'.
+    """
+    #  reads the data member QAction * QToolBarItem::action
+    address = self.uglySide.call('ritual_get_12QToolBarItem6action')
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @customWidget.GET
+  def _getCustomWidget(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarItem::customWidget'.
+    """
+    #  reads the data member bool QToolBarItem::customWidget
+    return self.uglySide.call('ritual_get_12QToolBarItem12customWidget')
 
   def isEmpty(self) -> bool:
     """
@@ -113,6 +143,31 @@ class QToolBarItem(QWidgetItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @action.SET
+  def _setAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QToolBarItem::action'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('action', value, QAction, NoneType)
+    #  writes the data member QAction * QToolBarItem::action
+    self.uglySide.call(
+        'ritual_set_12QToolBarItem6action', self._addressOf(value),
+    )
+
+  @customWidget.SET
+  def _setCustomWidget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarItem::customWidget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('customWidget', value, bool)
+    #  writes the data member bool QToolBarItem::customWidget
+    self.uglySide.call('ritual_set_12QToolBarItem12customWidget', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,3 +221,16 @@ class QToolBarItem(QWidgetItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QToolBarItem *>': the list of QToolBarItem, which
+#  'QList[QToolBarItem]' gives. It is made here, so that there is one as soon
+#  as there can be a QToolBarItem.
+QList.createKind(
+    QToolBarItem, 'address',
+    make='ritual_list_make_QToolBarItem_ptr',
+    add='ritual_list_add_QToolBarItem_ptr',
+    size='ritual_list_size_QToolBarItem_ptr',
+    at='ritual_list_at_QToolBarItem_ptr',
+    drop='ritual_list_drop_QToolBarItem_ptr',
+)

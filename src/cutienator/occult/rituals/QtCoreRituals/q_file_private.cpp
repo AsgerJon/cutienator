@@ -417,3 +417,23 @@ QAbstractFileEngine *ritual_own_ZNK12QFilePrivate6engineEv(
     const QFilePrivate *self) {
   return static_cast<const OwnQFilePrivate *>(self)->OwnQFilePrivate::engine();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QFilePrivate::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QFilePrivate8fileName(QFilePrivate *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString QFilePrivate::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFilePrivate8fileName(
+    QFilePrivate *self,
+    const QString *value) {
+  self->fileName = *value;
+}

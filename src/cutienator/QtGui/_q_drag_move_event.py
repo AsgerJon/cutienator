@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QDragMoveEvent(QDropEvent):
 
   Every function of Qt's QDragMoveEvent that has a ritual and that Python can
   call so far, 4 names in all: 'clone', 'answerRect', 'accept', 'ignore'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QDragMoveEvent that Python can read are attributes, 1 in all:
+  'm_rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,30 @@ class QDragMoveEvent(QDropEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDragMoveEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QDragMoveEvent::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QDragMoveEvent. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QDragMoveEvent::m_rect
+    address = self.uglySide.call('ritual_get_14QDragMoveEvent6m_rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def clone(self) -> Optional[QDragMoveEvent]:
     """
@@ -145,6 +167,20 @@ class QDragMoveEvent(QDropEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QDragMoveEvent::m_rect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_rect', value, QRect)
+    #  writes the data member QRect QDragMoveEvent::m_rect
+    self.uglySide.call(
+        'ritual_set_14QDragMoveEvent6m_rect', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

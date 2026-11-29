@@ -43,6 +43,12 @@
     "ritual_own_ZN14ValueAxisLabel13finishEditingEv": ["nothing", "address"],
     "ritual_own_ZN14ValueAxisLabel20resetBeforeEditValueEv": [
       "nothing", "address"
+    ],
+    "ritual_get_14ValueAxisLabel7m_value": ["double", "address"],
+    "ritual_set_14ValueAxisLabel7m_value": ["nothing", "address", "double"],
+    "ritual_get_14ValueAxisLabel17m_valueBeforeEdit": ["double", "address"],
+    "ritual_set_14ValueAxisLabel17m_valueBeforeEdit": [
+      "nothing", "address", "double"
     ]
   }
 }

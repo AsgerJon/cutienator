@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -260,3 +261,17 @@ class QRenderState(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender12QRenderState6d_funcEv',
     )
     return Qt3DRender.QRenderStatePrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DRender::QRenderState *>': the list of
+#  Qt3DRender::QRenderState, which 'QList[QRenderState]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::QRenderState.
+QList.createKind(
+    QRenderState, 'address',
+    make='ritual_list_make_Qt3DRender__QRenderState_ptr',
+    add='ritual_list_add_Qt3DRender__QRenderState_ptr',
+    size='ritual_list_size_Qt3DRender__QRenderState_ptr',
+    at='ritual_list_at_Qt3DRender__QRenderState_ptr',
+    drop='ritual_list_drop_Qt3DRender__QRenderState_ptr',
+)

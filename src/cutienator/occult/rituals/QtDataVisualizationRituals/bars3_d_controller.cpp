@@ -1674,3 +1674,204 @@ QAbstract3DAxis *ritual_own_ZN16Bars3DController17createDefaultAxisEN15QAbstract
   return static_cast<OwnBars3DController *>(self)->OwnBars3DController::createDefaultAxis(
       orientation);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Bars3DChangeBitField
+//      Bars3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Bars3DChangeBitField *ritual_get_16Bars3DController15m_changeTracker(
+    Bars3DController *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Bars3DChangeBitField
+//      Bars3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController15m_changeTracker(
+    Bars3DController *self,
+    const Bars3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QList<ChangeItem> Bars3DController::m_changedItems
+extern "C" Q_DECL_EXPORT
+QList<Bars3DController::ChangeItem> *ritual_get_16Bars3DController14m_changedItems(
+    Bars3DController *self) {
+  return &self->m_changedItems;
+}
+
+//  writes the data member QList<ChangeItem> Bars3DController::m_changedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController14m_changedItems(
+    Bars3DController *self,
+    const QList<Bars3DController::ChangeItem> *value) {
+  self->m_changedItems = *value;
+}
+
+//  reads the data member QList<ChangeRow> Bars3DController::m_changedRows
+extern "C" Q_DECL_EXPORT
+QList<Bars3DController::ChangeRow> *ritual_get_16Bars3DController13m_changedRows(
+    Bars3DController *self) {
+  return &self->m_changedRows;
+}
+
+//  writes the data member QList<ChangeRow> Bars3DController::m_changedRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController13m_changedRows(
+    Bars3DController *self,
+    const QList<Bars3DController::ChangeRow> *value) {
+  self->m_changedRows = *value;
+}
+
+//  reads the data member QPoint Bars3DController::m_selectedBar
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16Bars3DController13m_selectedBar(
+    Bars3DController *self) {
+  return &self->m_selectedBar;
+}
+
+//  writes the data member QPoint Bars3DController::m_selectedBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController13m_selectedBar(
+    Bars3DController *self,
+    const QPoint *value) {
+  self->m_selectedBar = *value;
+}
+
+//  reads the data member QBar3DSeries *
+//      Bars3DController::m_selectedBarSeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_16Bars3DController19m_selectedBarSeries(
+    Bars3DController *self) {
+  return self->m_selectedBarSeries;
+}
+
+//  writes the data member QBar3DSeries *
+//      Bars3DController::m_selectedBarSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController19m_selectedBarSeries(
+    Bars3DController *self,
+    QBar3DSeries *value) {
+  self->m_selectedBarSeries = value;
+}
+
+//  reads the data member QBar3DSeries * Bars3DController::m_primarySeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_16Bars3DController15m_primarySeries(
+    Bars3DController *self) {
+  return self->m_primarySeries;
+}
+
+//  writes the data member QBar3DSeries * Bars3DController::m_primarySeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController15m_primarySeries(
+    Bars3DController *self,
+    QBar3DSeries *value) {
+  self->m_primarySeries = value;
+}
+
+//  reads the data member bool Bars3DController::m_isMultiSeriesUniform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16Bars3DController22m_isMultiSeriesUniform(
+    Bars3DController *self) {
+  return self->m_isMultiSeriesUniform;
+}
+
+//  writes the data member bool Bars3DController::m_isMultiSeriesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController22m_isMultiSeriesUniform(
+    Bars3DController *self,
+    bool value) {
+  self->m_isMultiSeriesUniform = value;
+}
+
+//  reads the data member bool Bars3DController::m_isBarSpecRelative
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16Bars3DController19m_isBarSpecRelative(
+    Bars3DController *self) {
+  return self->m_isBarSpecRelative;
+}
+
+//  writes the data member bool Bars3DController::m_isBarSpecRelative
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController19m_isBarSpecRelative(
+    Bars3DController *self,
+    bool value) {
+  self->m_isBarSpecRelative = value;
+}
+
+//  reads the data member GLfloat Bars3DController::m_barThicknessRatio
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_16Bars3DController19m_barThicknessRatio(
+    Bars3DController *self) {
+  return self->m_barThicknessRatio;
+}
+
+//  writes the data member GLfloat Bars3DController::m_barThicknessRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController19m_barThicknessRatio(
+    Bars3DController *self,
+    GLfloat value) {
+  self->m_barThicknessRatio = value;
+}
+
+//  reads the data member QSizeF Bars3DController::m_barSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16Bars3DController12m_barSpacing(Bars3DController *self) {
+  return &self->m_barSpacing;
+}
+
+//  writes the data member QSizeF Bars3DController::m_barSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController12m_barSpacing(
+    Bars3DController *self,
+    const QSizeF *value) {
+  self->m_barSpacing = *value;
+}
+
+//  reads the data member float Bars3DController::m_floorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16Bars3DController12m_floorLevel(Bars3DController *self) {
+  return self->m_floorLevel;
+}
+
+//  writes the data member float Bars3DController::m_floorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController12m_floorLevel(
+    Bars3DController *self,
+    float value) {
+  self->m_floorLevel = value;
+}
+
+//  reads the data member QSizeF Bars3DController::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16Bars3DController17m_barSeriesMargin(
+    Bars3DController *self) {
+  return &self->m_barSeriesMargin;
+}
+
+//  writes the data member QSizeF Bars3DController::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController17m_barSeriesMargin(
+    Bars3DController *self,
+    const QSizeF *value) {
+  self->m_barSeriesMargin = *value;
+}
+
+//  reads the data member Bars3DRenderer * Bars3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+Bars3DRenderer *ritual_get_16Bars3DController10m_renderer(
+    Bars3DController *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Bars3DRenderer * Bars3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Bars3DController10m_renderer(
+    Bars3DController *self,
+    Bars3DRenderer *value) {
+  self->m_renderer = value;
+}

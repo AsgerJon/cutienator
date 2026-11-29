@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +50,12 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   'error', 'setError', 'toString', 'hasFlexibleDataRateFormat',
   'setFlexibleDataRateFormat', 'hasBitrateSwitch', 'setBitrateSwitch',
   'hasErrorStateIndicator', 'setErrorStateIndicator', 'hasLocalEcho',
-  'setLocalEcho', '__rlshift__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'setLocalEcho', '__rlshift__'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QCanBusFrame that Python can read are
+  attributes, 12 in all: 'canId', 'format', 'isExtendedFrame', 'version',
+  'isValidFrameId', 'isFlexibleDataRate', 'isBitrateSwitch',
+  'isErrorStateIndicator', 'isLocalEcho', 'reserved0', 'load', 'stamp'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +68,7 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 30 functions Qt declares: 3 not a gap.
+  3 of the 31 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -131,7 +138,9 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QCanBusFrame::TimeStamp that has a ritual and that
     Python can call so far, 3 names in all: 'fromMicroSeconds', 'seconds',
-    'microSeconds'. It can be made from Python, in 1 way; see '__init__'.
+    'microSeconds'. It can be made from Python, in 2 ways; see '__init__'.
+    The data members of Qt's QCanBusFrame::TimeStamp that Python can read are
+    attributes, 2 in all: 'secs', 'usecs'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -211,12 +220,36 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCanBusFrame::TimeStamp, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    secs = Field()
+    usecs = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @secs.GET
+    def _getSecs(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QCanBusFrame::TimeStamp::secs'.
+      """
+      #  reads the data member qint64 QCanBusFrame::TimeStamp::secs
+      return self.uglySide.call('ritual_get_12QCanBusFrame9TimeStamp4secs')
+
+    @usecs.GET
+    def _getUsecs(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QCanBusFrame::TimeStamp::usecs'.
+      """
+      #  reads the data member qint64 QCanBusFrame::TimeStamp::usecs
+      return self.uglySide.call('ritual_get_12QCanBusFrame9TimeStamp5usecs')
 
     def seconds(self) -> int:
       """
@@ -246,6 +279,28 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @secs.SET
+    def _setSecs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QCanBusFrame::TimeStamp::secs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('secs', value, int)
+      #  writes the data member qint64 QCanBusFrame::TimeStamp::secs
+      self.uglySide.call('ritual_set_12QCanBusFrame9TimeStamp4secs', value)
+
+    @usecs.SET
+    def _setUsecs(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QCanBusFrame::TimeStamp::usecs'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('usecs', value, int)
+      #  writes the data member qint64 QCanBusFrame::TimeStamp::usecs
+      self.uglySide.call('ritual_set_12QCanBusFrame9TimeStamp5usecs', value)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -253,6 +308,18 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> TimeStamp:
+      """
+      Gives a new QCanBusFrame::TimeStamp made by Qt's copy constructor: a
+      C++ QCanBusFrame::TimeStamp of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QCanBusFrame.TimeStamp(self)
+
+    def __deepcopy__(self, memo: dict) -> TimeStamp:
+      """As '__copy__': C++ copies a QCanBusFrame::TimeStamp whole."""
+      return QCanBusFrame.TimeStamp(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,6 +349,29 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
       #  QCanBusFrame::TimeStamp::TimeStamp(qint64 s, qint64 usec)
       self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.call(
           'ritual_ZN12QCanBusFrame9TimeStampC1Exx', s, usec,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QCanBusFrame.TimeStamp) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanBusFrame::TimeStamp::TimeStamp(const QCanBusFrame::TimeStamp
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcanbusframe-timestamp.html#TimeStamp
+
+      Parameters
+      ----------
+
+      other : QCanBusFrame.TimeStamp
+        Passed on as a value: Qt reads the C++ QCanBusFrame::TimeStamp, which
+        stays Python's own.
+      """
+      #  QCanBusFrame::TimeStamp::TimeStamp(const QCanBusFrame::TimeStamp
+      #      &other)
+      self._noteCreation(QCanBusFrame.TimeStamp, lambda: Rituals.call(
+          'ritual_ZN12QCanBusFrame9TimeStampC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,12 +415,137 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanBusFrame, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  canId = Field()
+  format = Field()
+  isExtendedFrame = Field()
+  version = Field()
+  isValidFrameId = Field()
+  isFlexibleDataRate = Field()
+  isBitrateSwitch = Field()
+  isErrorStateIndicator = Field()
+  isLocalEcho = Field()
+  reserved0 = Field()
+  load = Field()
+  stamp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @canId.GET
+  def _getCanId(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QCanBusFrame::canId'.
+    """
+    #  reads the data member quint32 QCanBusFrame::canId
+    return self.uglySide.call('ritual_get_12QCanBusFrame5canId')
+
+  @format.GET
+  def _getFormat(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::format'.
+    """
+    #  reads the data member quint8 QCanBusFrame::format
+    return self.uglySide.call('ritual_get_12QCanBusFrame6format')
+
+  @isExtendedFrame.GET
+  def _getIsExtendedFrame(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::isExtendedFrame'.
+    """
+    #  reads the data member quint8 QCanBusFrame::isExtendedFrame
+    return self.uglySide.call('ritual_get_12QCanBusFrame15isExtendedFrame')
+
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::version'.
+    """
+    #  reads the data member quint8 QCanBusFrame::version
+    return self.uglySide.call('ritual_get_12QCanBusFrame7version')
+
+  @isValidFrameId.GET
+  def _getIsValidFrameId(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::isValidFrameId'.
+    """
+    #  reads the data member quint8 QCanBusFrame::isValidFrameId
+    return self.uglySide.call('ritual_get_12QCanBusFrame14isValidFrameId')
+
+  @isFlexibleDataRate.GET
+  def _getIsFlexibleDataRate(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::isFlexibleDataRate'.
+    """
+    #  reads the data member quint8 QCanBusFrame::isFlexibleDataRate
+    return self.uglySide.call(
+        'ritual_get_12QCanBusFrame18isFlexibleDataRate',
+    )
+
+  @isBitrateSwitch.GET
+  def _getIsBitrateSwitch(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::isBitrateSwitch'.
+    """
+    #  reads the data member quint8 QCanBusFrame::isBitrateSwitch
+    return self.uglySide.call('ritual_get_12QCanBusFrame15isBitrateSwitch')
+
+  @isErrorStateIndicator.GET
+  def _getIsErrorStateIndicator(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::isErrorStateIndicator'.
+    """
+    #  reads the data member quint8 QCanBusFrame::isErrorStateIndicator
+    return self.uglySide.call(
+        'ritual_get_12QCanBusFrame21isErrorStateIndicator',
+    )
+
+  @isLocalEcho.GET
+  def _getIsLocalEcho(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::isLocalEcho'.
+    """
+    #  reads the data member quint8 QCanBusFrame::isLocalEcho
+    return self.uglySide.call('ritual_get_12QCanBusFrame11isLocalEcho')
+
+  @reserved0.GET
+  def _getReserved0(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCanBusFrame::reserved0'.
+    """
+    #  reads the data member quint8 QCanBusFrame::reserved0
+    return self.uglySide.call('ritual_get_12QCanBusFrame9reserved0')
+
+  @load.GET
+  def _getLoad(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QCanBusFrame::load' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCanBusFrame. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QCanBusFrame::load
+    address = self.uglySide.call('ritual_get_12QCanBusFrame4load')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @stamp.GET
+  def _getStamp(self) -> TimeStamp:
+    """
+    Reads Qt's data member 'QCanBusFrame::TimeStamp QCanBusFrame::stamp' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCanBusFrame. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member TimeStamp QCanBusFrame::stamp
+    address = self.uglySide.call('ritual_get_12QCanBusFrame5stamp')
+    return QCanBusFrame.TimeStamp._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -491,6 +706,147 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @canId.SET
+  def _setCanId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QCanBusFrame::canId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('canId', value, int)
+    #  writes the data member quint32 QCanBusFrame::canId
+    self.uglySide.call('ritual_set_12QCanBusFrame5canId', value)
+
+  @format.SET
+  def _setFormat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::format'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('format', value, int)
+    #  writes the data member quint8 QCanBusFrame::format
+    self.uglySide.call('ritual_set_12QCanBusFrame6format', value)
+
+  @isExtendedFrame.SET
+  def _setIsExtendedFrame(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::isExtendedFrame'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isExtendedFrame', value, int)
+    #  writes the data member quint8 QCanBusFrame::isExtendedFrame
+    self.uglySide.call('ritual_set_12QCanBusFrame15isExtendedFrame', value)
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::version'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member quint8 QCanBusFrame::version
+    self.uglySide.call('ritual_set_12QCanBusFrame7version', value)
+
+  @isValidFrameId.SET
+  def _setIsValidFrameId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::isValidFrameId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isValidFrameId', value, int)
+    #  writes the data member quint8 QCanBusFrame::isValidFrameId
+    self.uglySide.call('ritual_set_12QCanBusFrame14isValidFrameId', value)
+
+  @isFlexibleDataRate.SET
+  def _setIsFlexibleDataRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::isFlexibleDataRate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isFlexibleDataRate', value, int)
+    #  writes the data member quint8 QCanBusFrame::isFlexibleDataRate
+    self.uglySide.call(
+        'ritual_set_12QCanBusFrame18isFlexibleDataRate', value,
+    )
+
+  @isBitrateSwitch.SET
+  def _setIsBitrateSwitch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::isBitrateSwitch'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isBitrateSwitch', value, int)
+    #  writes the data member quint8 QCanBusFrame::isBitrateSwitch
+    self.uglySide.call('ritual_set_12QCanBusFrame15isBitrateSwitch', value)
+
+  @isErrorStateIndicator.SET
+  def _setIsErrorStateIndicator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::isErrorStateIndicator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isErrorStateIndicator', value, int)
+    #  writes the data member quint8 QCanBusFrame::isErrorStateIndicator
+    self.uglySide.call(
+        'ritual_set_12QCanBusFrame21isErrorStateIndicator', value,
+    )
+
+  @isLocalEcho.SET
+  def _setIsLocalEcho(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::isLocalEcho'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isLocalEcho', value, int)
+    #  writes the data member quint8 QCanBusFrame::isLocalEcho
+    self.uglySide.call('ritual_set_12QCanBusFrame11isLocalEcho', value)
+
+  @reserved0.SET
+  def _setReserved0(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCanBusFrame::reserved0'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reserved0', value, int)
+    #  writes the data member quint8 QCanBusFrame::reserved0
+    self.uglySide.call('ritual_set_12QCanBusFrame9reserved0', value)
+
+  @load.SET
+  def _setLoad(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QCanBusFrame::load'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('load', value, QByteArray)
+    #  writes the data member QByteArray QCanBusFrame::load
+    self.uglySide.call(
+        'ritual_set_12QCanBusFrame4load', self._valueOf(value),
+    )
+
+  @stamp.SET
+  def _setStamp(self, value: TimeStamp) -> None:
+    """
+    Writes Qt's data member 'QCanBusFrame::TimeStamp QCanBusFrame::stamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCanBusFrame.TimeStamp):
+      raise TypeException('stamp', value, QCanBusFrame.TimeStamp)
+    #  writes the data member TimeStamp QCanBusFrame::stamp
+    self.uglySide.call(
+        'ritual_set_12QCanBusFrame5stamp', self._valueOf(value),
+    )
 
   @overload(FrameType)
   def setFrameType(self, newFormat: FrameType) -> None:
@@ -690,6 +1046,17 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanBusFrame:
+    """
+    Gives a new QCanBusFrame made by Qt's copy constructor: a C++
+    QCanBusFrame of its own, which Python owns, holding what this one holds.
+    """
+    return QCanBusFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanBusFrame:
+    """As '__copy__': C++ copies a QCanBusFrame whole."""
+    return QCanBusFrame(self)
+
   @overload(QDataStream)
   def __rlshift__(self, dbg: QDataStream) -> Optional[QDataStream]:
     """
@@ -778,6 +1145,26 @@ class QCanBusFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QCanBusFrame, lambda: Rituals.call(
         'ritual_ZN12QCanBusFrameC1EjRK10QByteArray',
         identifier, self._valueOf(data),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanBusFrame) -> None:
+    """
+    Notes what was given, for Qt's 'QCanBusFrame::QCanBusFrame(const
+    QCanBusFrame &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcanbusframe.html#QCanBusFrame
+
+    Parameters
+    ----------
+
+    other : QCanBusFrame
+      Passed on as a value: Qt reads the C++ QCanBusFrame, which stays
+      Python's own.
+    """
+    #  QCanBusFrame::QCanBusFrame(const QCanBusFrame &other)
+    self._noteCreation(QCanBusFrame, lambda: Rituals.call(
+        'ritual_ZN12QCanBusFrameC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

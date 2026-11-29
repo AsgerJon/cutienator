@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtQuick import QQuickTapHandler
@@ -58,7 +60,10 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   'getFileDialogImpl', 'grabFolder', 'getFolderUrlAtPress', 'handleDrag',
   'handleDrop', 'handleContainsDragChanged', 'handleEventPoint',
   'wantsEventPoint', 'resetDragData'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuickFileDialogTapHandler that Python can read are attributes, 3 in
+  all: 'm_state', 'm_sourceUrl', 'm_longPressed'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,12 +133,56 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFileDialogTapHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_state = Field()
+  m_sourceUrl = Field()
+  m_longPressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QQuickFileDialogTapHandler::State
+    QQuickFileDialogTapHandler::m_state'.
+    """
+    #  reads the data member State QQuickFileDialogTapHandler::m_state
+    return QQuickFileDialogTapHandler.State(self.uglySide.call(
+        'ritual_get_26QQuickFileDialogTapHandler7m_state',
+    ))
+
+  @m_sourceUrl.GET
+  def _getM_sourceUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickFileDialogTapHandler::m_sourceUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFileDialogTapHandler. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QQuickFileDialogTapHandler::m_sourceUrl
+    address = self.uglySide.call(
+        'ritual_get_26QQuickFileDialogTapHandler11m_sourceUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_longPressed.GET
+  def _getM_longPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickFileDialogTapHandler::m_longPressed'.
+    """
+    #  reads the data member bool QQuickFileDialogTapHandler::m_longPressed
+    return self.uglySide.call(
+        'ritual_get_26QQuickFileDialogTapHandler13m_longPressed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -204,6 +253,48 @@ class QQuickFileDialogTapHandler(QQuickTapHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QQuickFileDialogTapHandler::State
+    QQuickFileDialogTapHandler::m_state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickFileDialogTapHandler.State):
+      raise TypeException('m_state', value, QQuickFileDialogTapHandler.State)
+    #  writes the data member State QQuickFileDialogTapHandler::m_state
+    self.uglySide.call(
+        'ritual_set_26QQuickFileDialogTapHandler7m_state', value.value,
+    )
+
+  @m_sourceUrl.SET
+  def _setM_sourceUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickFileDialogTapHandler::m_sourceUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_sourceUrl', value, QUrl)
+    #  writes the data member QUrl QQuickFileDialogTapHandler::m_sourceUrl
+    self.uglySide.call(
+        'ritual_set_26QQuickFileDialogTapHandler11m_sourceUrl',
+        self._valueOf(value),
+    )
+
+  @m_longPressed.SET
+  def _setM_longPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickFileDialogTapHandler::m_longPressed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_longPressed', value, bool)
+    #  writes the data member bool QQuickFileDialogTapHandler::m_longPressed
+    self.uglySide.call(
+        'ritual_set_26QQuickFileDialogTapHandler13m_longPressed', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

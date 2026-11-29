@@ -369,3 +369,105 @@ int ritual_own_ZNK24QOpenGLTextureGlyphCache16maxTextureHeightEv(
     const QOpenGLTextureGlyphCache *self) {
   return self->QOpenGLTextureGlyphCache::maxTextureHeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtOpenGL/qopenglbuffer.h>
+
+//  reads the data member QOpenGLGlyphTexture *
+//      QOpenGLTextureGlyphCache::m_textureResource
+extern "C" Q_DECL_EXPORT
+QOpenGLGlyphTexture *ritual_get_24QOpenGLTextureGlyphCache17m_textureResource(
+    QOpenGLTextureGlyphCache *self) {
+  return self->m_textureResource;
+}
+
+//  writes the data member QOpenGLGlyphTexture *
+//      QOpenGLTextureGlyphCache::m_textureResource
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGLTextureGlyphCache17m_textureResource(
+    QOpenGLTextureGlyphCache *self,
+    QOpenGLGlyphTexture *value) {
+  self->m_textureResource = value;
+}
+
+//  reads the data member QOpenGL2PaintEngineExPrivate *
+//      QOpenGLTextureGlyphCache::pex
+extern "C" Q_DECL_EXPORT
+QOpenGL2PaintEngineExPrivate *ritual_get_24QOpenGLTextureGlyphCache3pex(
+    QOpenGLTextureGlyphCache *self) {
+  return self->pex;
+}
+
+//  writes the data member QOpenGL2PaintEngineExPrivate *
+//      QOpenGLTextureGlyphCache::pex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGLTextureGlyphCache3pex(
+    QOpenGLTextureGlyphCache *self,
+    QOpenGL2PaintEngineExPrivate *value) {
+  self->pex = value;
+}
+
+//  reads the data member QOpenGLShaderProgram *
+//      QOpenGLTextureGlyphCache::m_blitProgram
+extern "C" Q_DECL_EXPORT
+QOpenGLShaderProgram *ritual_get_24QOpenGLTextureGlyphCache13m_blitProgram(
+    QOpenGLTextureGlyphCache *self) {
+  return self->m_blitProgram;
+}
+
+//  writes the data member QOpenGLShaderProgram *
+//      QOpenGLTextureGlyphCache::m_blitProgram
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGLTextureGlyphCache13m_blitProgram(
+    QOpenGLTextureGlyphCache *self,
+    QOpenGLShaderProgram *value) {
+  self->m_blitProgram = value;
+}
+
+//  reads the data member FilterMode QOpenGLTextureGlyphCache::m_filterMode
+extern "C" Q_DECL_EXPORT
+QOpenGLTextureGlyphCache::FilterMode ritual_get_24QOpenGLTextureGlyphCache12m_filterMode(
+    QOpenGLTextureGlyphCache *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member FilterMode QOpenGLTextureGlyphCache::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGLTextureGlyphCache12m_filterMode(
+    QOpenGLTextureGlyphCache *self,
+    QOpenGLTextureGlyphCache::FilterMode value) {
+  self->m_filterMode = value;
+}
+
+//  reads the data member int QOpenGLTextureGlyphCache::m_serialNumber
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QOpenGLTextureGlyphCache14m_serialNumber(
+    QOpenGLTextureGlyphCache *self) {
+  return self->m_serialNumber;
+}
+
+//  writes the data member int QOpenGLTextureGlyphCache::m_serialNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGLTextureGlyphCache14m_serialNumber(
+    QOpenGLTextureGlyphCache *self,
+    int value) {
+  self->m_serialNumber = value;
+}
+
+//  reads the data member QOpenGLBuffer QOpenGLTextureGlyphCache::m_buffer
+extern "C" Q_DECL_EXPORT
+QOpenGLBuffer *ritual_get_24QOpenGLTextureGlyphCache8m_buffer(
+    QOpenGLTextureGlyphCache *self) {
+  return &self->m_buffer;
+}
+
+//  writes the data member QOpenGLBuffer QOpenGLTextureGlyphCache::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpenGLTextureGlyphCache8m_buffer(
+    QOpenGLTextureGlyphCache *self,
+    const QOpenGLBuffer *value) {
+  self->m_buffer = *value;
+}

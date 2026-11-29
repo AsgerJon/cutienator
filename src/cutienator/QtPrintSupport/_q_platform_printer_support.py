@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -50,7 +51,7 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPlatformPrinterSupport that has a ritual and that
   Python can call so far, 5 names in all: 'createNativePrintEngine',
   'createPaintEngine', 'availablePrintDeviceIds', 'defaultPrintDeviceId',
-  'createPageSize'. It can be made from Python, in 1 way; see '__init__'.
+  'createPageSize'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +63,7 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 2 the compiler refuses its ritual as it
+  2 of the 10 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -252,6 +253,18 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformPrinterSupport:
+    """
+    Gives a new QPlatformPrinterSupport made by Qt's copy constructor: a C++
+    QPlatformPrinterSupport of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlatformPrinterSupport(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformPrinterSupport:
+    """As '__copy__': C++ copies a QPlatformPrinterSupport whole."""
+    return QPlatformPrinterSupport(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,6 +282,29 @@ class QPlatformPrinterSupport(CuteMixin, metaclass=MetaCute):
     #  QPlatformPrinterSupport::QPlatformPrinterSupport()
     self._noteCreation(QPlatformPrinterSupport, lambda: Rituals.call(
         'ritual_ZN23QPlatformPrinterSupportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformPrinterSupport) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformPrinterSupport::QPlatformPrinterSupport(const
+    QPlatformPrinterSupport &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformprintersupport.html
+
+    Parameters
+    ----------
+
+    other : QPlatformPrinterSupport
+      Passed on as a value: Qt reads the C++ QPlatformPrinterSupport, which
+      stays Python's own.
+    """
+    #  QPlatformPrinterSupport::QPlatformPrinterSupport(const
+    #      QPlatformPrinterSupport &other)
+    self._noteCreation(QPlatformPrinterSupport, lambda: Rituals.call(
+        'ritual_ZN23QPlatformPrinterSupportC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

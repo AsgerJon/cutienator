@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuickFrictionAffector(QQuickParticleAffector):
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'factor',
   'threshold', 'affectParticle', 'factorChanged', 'thresholdChanged',
   'setFactor', 'setThreshold'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickFrictionAffector that Python can
+  read are attributes, 2 in all: 'm_factor', 'm_threshold'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +149,37 @@ class QQuickFrictionAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFrictionAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_factor = Field()
+  m_threshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_factor.GET
+  def _getM_factor(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickFrictionAffector::m_factor'.
+    """
+    #  reads the data member qreal QQuickFrictionAffector::m_factor
+    return self.uglySide.call('ritual_get_22QQuickFrictionAffector8m_factor')
+
+  @m_threshold.GET
+  def _getM_threshold(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickFrictionAffector::m_threshold'.
+    """
+    #  reads the data member qreal QQuickFrictionAffector::m_threshold
+    return self.uglySide.call(
+        'ritual_get_22QQuickFrictionAffector11m_threshold',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -198,6 +227,30 @@ class QQuickFrictionAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_factor.SET
+  def _setM_factor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickFrictionAffector::m_factor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_factor', value, int, float)
+    #  writes the data member qreal QQuickFrictionAffector::m_factor
+    self.uglySide.call('ritual_set_22QQuickFrictionAffector8m_factor', value)
+
+  @m_threshold.SET
+  def _setM_threshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickFrictionAffector::m_threshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_threshold', value, int, float)
+    #  writes the data member qreal QQuickFrictionAffector::m_threshold
+    self.uglySide.call(
+        'ritual_set_22QQuickFrictionAffector11m_threshold', value,
+    )
 
   @overload(float)
   def setFactor(self, arg: float) -> None:

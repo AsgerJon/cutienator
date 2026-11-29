@@ -385,3 +385,73 @@ bool ritual_take_QNetworkInformationBackend(
     void *call) {
   return static_cast<CuteQNetworkInformationBackend *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Reachability
+//      QNetworkInformationBackend::m_reachability
+extern "C" Q_DECL_EXPORT
+QNetworkInformationBackend::Reachability ritual_get_26QNetworkInformationBackend14m_reachability(
+    QNetworkInformationBackend *self) {
+  return self->m_reachability;
+}
+
+//  writes the data member Reachability
+//      QNetworkInformationBackend::m_reachability
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNetworkInformationBackend14m_reachability(
+    QNetworkInformationBackend *self,
+    QNetworkInformationBackend::Reachability value) {
+  self->m_reachability = value;
+}
+
+//  reads the data member TransportMedium
+//      QNetworkInformationBackend::m_transportMedium
+extern "C" Q_DECL_EXPORT
+QNetworkInformationBackend::TransportMedium ritual_get_26QNetworkInformationBackend17m_transportMedium(
+    QNetworkInformationBackend *self) {
+  return self->m_transportMedium;
+}
+
+//  writes the data member TransportMedium
+//      QNetworkInformationBackend::m_transportMedium
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNetworkInformationBackend17m_transportMedium(
+    QNetworkInformationBackend *self,
+    QNetworkInformationBackend::TransportMedium value) {
+  self->m_transportMedium = value;
+}
+
+//  reads the data member bool
+//      QNetworkInformationBackend::m_behindCaptivePortal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QNetworkInformationBackend21m_behindCaptivePortal(
+    QNetworkInformationBackend *self) {
+  return self->m_behindCaptivePortal;
+}
+
+//  writes the data member bool
+//      QNetworkInformationBackend::m_behindCaptivePortal
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNetworkInformationBackend21m_behindCaptivePortal(
+    QNetworkInformationBackend *self,
+    bool value) {
+  self->m_behindCaptivePortal = value;
+}
+
+//  reads the data member bool QNetworkInformationBackend::m_metered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QNetworkInformationBackend9m_metered(
+    QNetworkInformationBackend *self) {
+  return self->m_metered;
+}
+
+//  writes the data member bool QNetworkInformationBackend::m_metered
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QNetworkInformationBackend9m_metered(
+    QNetworkInformationBackend *self,
+    bool value) {
+  self->m_metered = value;
+}

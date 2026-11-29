@@ -146,3 +146,193 @@ QLayoutItem *ritual_own_ZN14QLayoutPrivate9replaceAtEiP11QLayoutItem(
     QLayoutItem *a1) {
   return self->QLayoutPrivate::replaceAt(a0, a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member int QLayoutPrivate::insideSpacing
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLayoutPrivate13insideSpacing(QLayoutPrivate *self) {
+  return self->insideSpacing;
+}
+
+//  writes the data member int QLayoutPrivate::insideSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate13insideSpacing(
+    QLayoutPrivate *self,
+    int value) {
+  self->insideSpacing = value;
+}
+
+//  reads the data member int QLayoutPrivate::userLeftMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLayoutPrivate14userLeftMargin(QLayoutPrivate *self) {
+  return self->userLeftMargin;
+}
+
+//  writes the data member int QLayoutPrivate::userLeftMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate14userLeftMargin(
+    QLayoutPrivate *self,
+    int value) {
+  self->userLeftMargin = value;
+}
+
+//  reads the data member int QLayoutPrivate::userTopMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLayoutPrivate13userTopMargin(QLayoutPrivate *self) {
+  return self->userTopMargin;
+}
+
+//  writes the data member int QLayoutPrivate::userTopMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate13userTopMargin(
+    QLayoutPrivate *self,
+    int value) {
+  self->userTopMargin = value;
+}
+
+//  reads the data member int QLayoutPrivate::userRightMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLayoutPrivate15userRightMargin(QLayoutPrivate *self) {
+  return self->userRightMargin;
+}
+
+//  writes the data member int QLayoutPrivate::userRightMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate15userRightMargin(
+    QLayoutPrivate *self,
+    int value) {
+  self->userRightMargin = value;
+}
+
+//  reads the data member int QLayoutPrivate::userBottomMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLayoutPrivate16userBottomMargin(QLayoutPrivate *self) {
+  return self->userBottomMargin;
+}
+
+//  writes the data member int QLayoutPrivate::userBottomMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate16userBottomMargin(
+    QLayoutPrivate *self,
+    int value) {
+  self->userBottomMargin = value;
+}
+
+//  reads the data member uint QLayoutPrivate::topLevel
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QLayoutPrivate8topLevel(QLayoutPrivate *self) {
+  return self->topLevel;
+}
+
+//  writes the data member uint QLayoutPrivate::topLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate8topLevel(QLayoutPrivate *self, uint value) {
+  self->topLevel = value;
+}
+
+//  reads the data member uint QLayoutPrivate::enabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QLayoutPrivate7enabled(QLayoutPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member uint QLayoutPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate7enabled(QLayoutPrivate *self, uint value) {
+  self->enabled = value;
+}
+
+//  reads the data member uint QLayoutPrivate::activated
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QLayoutPrivate9activated(QLayoutPrivate *self) {
+  return self->activated;
+}
+
+//  writes the data member uint QLayoutPrivate::activated
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate9activated(
+    QLayoutPrivate *self,
+    uint value) {
+  self->activated = value;
+}
+
+//  reads the data member uint QLayoutPrivate::autoNewChild
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QLayoutPrivate12autoNewChild(QLayoutPrivate *self) {
+  return self->autoNewChild;
+}
+
+//  writes the data member uint QLayoutPrivate::autoNewChild
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate12autoNewChild(
+    QLayoutPrivate *self,
+    uint value) {
+  self->autoNewChild = value;
+}
+
+//  reads the data member QLayout::SizeConstraint
+//      QLayoutPrivate::horizontalConstraint
+extern "C" Q_DECL_EXPORT
+QLayout::SizeConstraint ritual_get_14QLayoutPrivate20horizontalConstraint(
+    QLayoutPrivate *self) {
+  return self->horizontalConstraint;
+}
+
+//  writes the data member QLayout::SizeConstraint
+//      QLayoutPrivate::horizontalConstraint
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate20horizontalConstraint(
+    QLayoutPrivate *self,
+    QLayout::SizeConstraint value) {
+  self->horizontalConstraint = value;
+}
+
+//  reads the data member QLayout::SizeConstraint
+//      QLayoutPrivate::verticalConstraint
+extern "C" Q_DECL_EXPORT
+QLayout::SizeConstraint ritual_get_14QLayoutPrivate18verticalConstraint(
+    QLayoutPrivate *self) {
+  return self->verticalConstraint;
+}
+
+//  writes the data member QLayout::SizeConstraint
+//      QLayoutPrivate::verticalConstraint
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate18verticalConstraint(
+    QLayoutPrivate *self,
+    QLayout::SizeConstraint value) {
+  self->verticalConstraint = value;
+}
+
+//  reads the data member QRect QLayoutPrivate::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QLayoutPrivate4rect(QLayoutPrivate *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QLayoutPrivate::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate4rect(
+    QLayoutPrivate *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member QWidget * QLayoutPrivate::menubar
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QLayoutPrivate7menubar(QLayoutPrivate *self) {
+  return self->menubar;
+}
+
+//  writes the data member QWidget * QLayoutPrivate::menubar
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLayoutPrivate7menubar(
+    QLayoutPrivate *self,
+    QWidget *value) {
+  self->menubar = value;
+}

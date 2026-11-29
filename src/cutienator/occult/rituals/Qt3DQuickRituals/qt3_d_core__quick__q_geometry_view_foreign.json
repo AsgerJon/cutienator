@@ -10,6 +10,10 @@
     ],
     "ritual_ZN8Qt3DCore5Quick20QGeometryViewForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore5Quick20QGeometryViewForeignC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore5Quick20QGeometryViewForeignC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

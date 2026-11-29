@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class RotationData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's RotationData that has a ritual and that Python can
   call so far, 6 names in all: '__eq__', '__ne__', 'toEulerAngles',
   'toQuaternion', 'dotProduct', 'fuzzyQuaternionCompare'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's RotationData
+  that Python can read are attributes, 2 in all: 'm_quatRot', 'm_eulerRot';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +76,8 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'RotationData::~RotationData()': the destructor: Python removes its
     C++ RotationData by it, and has no other use for it.
+  - Qt's 'reads the data member Dirty RotationData::m_dirty': gives the enum
+    'RotationData::Dirty', whose class cannot be named here.
 
   What to expect
   --------------
@@ -166,12 +172,43 @@ class RotationData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RotationData, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_quatRot = Field()
+  m_eulerRot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quatRot.GET
+  def _getM_quatRot(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion RotationData::m_quatRot' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this RotationData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion RotationData::m_quatRot
+    address = self.uglySide.call('ritual_get_12RotationData9m_quatRot')
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_eulerRot.GET
+  def _getM_eulerRot(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D RotationData::m_eulerRot' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this RotationData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D RotationData::m_eulerRot
+    address = self.uglySide.call('ritual_get_12RotationData10m_eulerRot')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def toEulerAngles(self) -> QVector3D:
     """
@@ -211,6 +248,34 @@ class RotationData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_quatRot.SET
+  def _setM_quatRot(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion RotationData::m_quatRot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_quatRot', value, QQuaternion)
+    #  writes the data member QQuaternion RotationData::m_quatRot
+    self.uglySide.call(
+        'ritual_set_12RotationData9m_quatRot', self._valueOf(value),
+    )
+
+  @m_eulerRot.SET
+  def _setM_eulerRot(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D RotationData::m_eulerRot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_eulerRot', value, QVector3D)
+    #  writes the data member QVector3D RotationData::m_eulerRot
+    self.uglySide.call(
+        'ritual_set_12RotationData10m_eulerRot', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +283,17 @@ class RotationData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> RotationData:
+    """
+    Gives a new RotationData made by Qt's copy constructor: a C++
+    RotationData of its own, which Python owns, holding what this one holds.
+    """
+    return RotationData(self)
+
+  def __deepcopy__(self, memo: dict) -> RotationData:
+    """As '__copy__': C++ copies a RotationData whole."""
+    return RotationData(self)
 
   @overload(THIS)
   def __eq__(self, b: RotationData) -> bool:
@@ -418,6 +494,26 @@ class RotationData(CuteMixin, metaclass=MetaCute):
     #  RotationData::RotationData(const QQuaternion &r)
     self._noteCreation(RotationData, lambda: Rituals.call(
         'ritual_ZN12RotationDataC1ERK11QQuaternion', self._valueOf(r),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RotationData) -> None:
+    """
+    Notes what was given, for Qt's 'RotationData::RotationData(const
+    RotationData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/rotationdata.html#RotationData
+
+    Parameters
+    ----------
+
+    other : RotationData
+      Passed on as a value: Qt reads the C++ RotationData, which stays
+      Python's own.
+    """
+    #  RotationData::RotationData(const RotationData &other)
+    self._noteCreation(RotationData, lambda: Rituals.call(
+        'ritual_ZN12RotationDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

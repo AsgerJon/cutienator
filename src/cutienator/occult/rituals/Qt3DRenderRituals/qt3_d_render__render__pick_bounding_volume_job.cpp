@@ -171,3 +171,78 @@ bool ritual_own_ZN10Qt3DRender6Render21PickBoundingVolumeJob9runHelperEv(
     Qt3DRender::Render::PickBoundingVolumeJob *self) {
   return self->Qt3DRender::Render::PickBoundingVolumeJob::runHelper();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <Qt3DRender/Qt3DRender>
+#include <QtCore/QList>
+
+//  reads the data member bool
+//      Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render21PickBoundingVolumeJob14m_pickersDirty(
+    Qt3DRender::Render::PickBoundingVolumeJob *self) {
+  return self->m_pickersDirty;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::PickBoundingVolumeJob::m_pickersDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob14m_pickersDirty(
+    Qt3DRender::Render::PickBoundingVolumeJob *self,
+    bool value) {
+  self->m_pickersDirty = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::PickBoundingVolumeJob::m_oneHoverAtLeast
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render21PickBoundingVolumeJob17m_oneHoverAtLeast(
+    Qt3DRender::Render::PickBoundingVolumeJob *self) {
+  return self->m_oneHoverAtLeast;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::PickBoundingVolumeJob::m_oneHoverAtLeast
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_oneHoverAtLeast(
+    Qt3DRender::Render::PickBoundingVolumeJob *self,
+    bool value) {
+  self->m_oneHoverAtLeast = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::PickBoundingVolumeJob::m_currentViewport
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentViewport(
+    Qt3DRender::Render::PickBoundingVolumeJob *self) {
+  return &self->m_currentViewport;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::PickBoundingVolumeJob::m_currentViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render21PickBoundingVolumeJob17m_currentViewport(
+    Qt3DRender::Render::PickBoundingVolumeJob *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_currentViewport = *value;
+}
+
+//  a Qt3DRender::Render::HObjectPicker a ritual of
+//      Qt3DRender::Render::PickBoundingVolumeJob gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__Qt3DRender_Render_HObjectPicker(
+    Qt3DRender::Render::HObjectPicker *self) {
+  delete self;
+}
+
+//  a QList<Qt3DRender::Render::HObjectPicker> a ritual of
+//      Qt3DRender::Render::PickBoundingVolumeJob gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_Qt3DRender_Render_PickBoundingVolumeJob__QList_Qt3DRender_Render_HObjectPicker(
+    QList<Qt3DRender::Render::HObjectPicker> *self) {
+  delete self;
+}

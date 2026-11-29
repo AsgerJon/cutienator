@@ -243,3 +243,97 @@ void ritual_ZN4QCss14ValueExtractorD1Ev(QCss::ValueExtractor *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+#include <QtGui/qfont.h>
+#include <QtCore/qlist.h>
+
+//  QCss::ValueExtractor::ValueExtractor(const QCss::ValueExtractor &other)
+extern "C" Q_DECL_EXPORT
+QCss::ValueExtractor *ritual_ZN4QCss14ValueExtractorC1ERKS0_(
+    const QCss::ValueExtractor *other) {
+  return new QCss::ValueExtractor(*other);
+}
+
+//  reads the data member QList<Declaration>
+//      QCss::ValueExtractor::declarations
+extern "C" Q_DECL_EXPORT
+QList<QCss::Declaration> *ritual_get_4QCss14ValueExtractor12declarations(
+    QCss::ValueExtractor *self) {
+  return &self->declarations;
+}
+
+//  writes the data member QList<Declaration>
+//      QCss::ValueExtractor::declarations
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss14ValueExtractor12declarations(
+    QCss::ValueExtractor *self,
+    const QList<QCss::Declaration> *value) {
+  self->declarations = *value;
+}
+
+//  reads the data member QFont QCss::ValueExtractor::f
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_4QCss14ValueExtractor1f(QCss::ValueExtractor *self) {
+  return &self->f;
+}
+
+//  writes the data member QFont QCss::ValueExtractor::f
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss14ValueExtractor1f(
+    QCss::ValueExtractor *self,
+    const QFont *value) {
+  self->f = *value;
+}
+
+//  reads the data member int QCss::ValueExtractor::adjustment
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QCss14ValueExtractor10adjustment(
+    QCss::ValueExtractor *self) {
+  return self->adjustment;
+}
+
+//  writes the data member int QCss::ValueExtractor::adjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss14ValueExtractor10adjustment(
+    QCss::ValueExtractor *self,
+    int value) {
+  self->adjustment = value;
+}
+
+//  reads the data member int QCss::ValueExtractor::fontExtracted
+extern "C" Q_DECL_EXPORT
+int ritual_get_4QCss14ValueExtractor13fontExtracted(
+    QCss::ValueExtractor *self) {
+  return self->fontExtracted;
+}
+
+//  writes the data member int QCss::ValueExtractor::fontExtracted
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss14ValueExtractor13fontExtracted(
+    QCss::ValueExtractor *self,
+    int value) {
+  self->fontExtracted = value;
+}
+
+//  reads the data member QPalette QCss::ValueExtractor::pal
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_4QCss14ValueExtractor3pal(QCss::ValueExtractor *self) {
+  return &self->pal;
+}
+
+//  writes the data member QPalette QCss::ValueExtractor::pal
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss14ValueExtractor3pal(
+    QCss::ValueExtractor *self,
+    const QPalette *value) {
+  self->pal = *value;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

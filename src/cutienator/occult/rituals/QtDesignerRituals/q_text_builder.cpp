@@ -140,3 +140,13 @@ DomProperty *ritual_own_ZNK12QTextBuilder8saveTextERK8QVariant(
     const QVariant *value) {
   return self->QTextBuilder::saveText(*value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextBuilder::QTextBuilder(const QTextBuilder &other)
+extern "C" Q_DECL_EXPORT
+QTextBuilder *ritual_ZN12QTextBuilderC1ERKS_(const QTextBuilder *other) {
+  return new CuteQTextBuilder(*other);
+}

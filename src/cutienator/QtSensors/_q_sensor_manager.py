@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -46,9 +47,8 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSensorManager that has a ritual and that Python can
   call so far, 5 names in all: 'registerBackend', 'unregisterBackend',
-  'isBackendRegistered', 'createBackend', 'setDefaultBackend'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'isBackendRegistered', 'createBackend', 'setDefaultBackend'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -266,9 +266,54 @@ class QSensorManager(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSensorManager:
+    """
+    Gives a new QSensorManager made by Qt's copy constructor: a C++
+    QSensorManager of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSensorManager(self)
+
+  def __deepcopy__(self, memo: dict) -> QSensorManager:
+    """As '__copy__': C++ copies a QSensorManager whole."""
+    return QSensorManager(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSensorManager::QSensorManager()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensormanager.html#QSensorManager
+    """
+    #  QSensorManager::QSensorManager()
+    self._noteCreation(QSensorManager, lambda: Rituals.call(
+        'ritual_ZN14QSensorManagerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSensorManager) -> None:
+    """
+    Notes what was given, for Qt's 'QSensorManager::QSensorManager(const
+    QSensorManager &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsensormanager.html#QSensorManager
+
+    Parameters
+    ----------
+
+    other : QSensorManager
+      Passed on as a value: Qt reads the C++ QSensorManager, which stays
+      Python's own.
+    """
+    #  QSensorManager::QSensorManager(const QSensorManager &other)
+    self._noteCreation(QSensorManager, lambda: Rituals.call(
+        'ritual_ZN14QSensorManagerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

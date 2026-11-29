@@ -46,6 +46,18 @@
     ],
     "ritual_drop_QQuickLayoutItemProxyAttachedData__QQmlListProperty_QQuickLayoutItemProxy": [
       "nothing", "address"
+    ],
+    "ritual_get_33QQuickLayoutItemProxyAttachedData7proxies": [
+      "address", "address"
+    ],
+    "ritual_set_33QQuickLayoutItemProxyAttachedData7proxies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QQuickLayoutItemProxyAttachedData16controllingProxy": [
+      "address", "address"
+    ],
+    "ritual_set_33QQuickLayoutItemProxyAttachedData16controllingProxy": [
+      "nothing", "address", "address"
     ]
   }
 }

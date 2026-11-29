@@ -13,3 +13,38 @@ void ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateD1Ev(
     QQuickDeliveryAgentPrivate::HoverItemState *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickDeliveryAgentPrivate::HoverItemState::HoverItemState()
+extern "C" Q_DECL_EXPORT
+QQuickDeliveryAgentPrivate::HoverItemState *ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1Ev() {
+  return new QQuickDeliveryAgentPrivate::HoverItemState();
+}
+
+//  QQuickDeliveryAgentPrivate::HoverItemState::HoverItemState(const
+//      QQuickDeliveryAgentPrivate::HoverItemState &other)
+extern "C" Q_DECL_EXPORT
+QQuickDeliveryAgentPrivate::HoverItemState *ritual_ZN26QQuickDeliveryAgentPrivate14HoverItemStateC1ERKS0_(
+    const QQuickDeliveryAgentPrivate::HoverItemState *other) {
+  return new QQuickDeliveryAgentPrivate::HoverItemState(*other);
+}
+
+//  reads the data member uint
+//      QQuickDeliveryAgentPrivate::HoverItemState::hoverId
+extern "C" Q_DECL_EXPORT
+uint ritual_get_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId(
+    QQuickDeliveryAgentPrivate::HoverItemState *self) {
+  return self->hoverId;
+}
+
+//  writes the data member uint
+//      QQuickDeliveryAgentPrivate::HoverItemState::hoverId
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickDeliveryAgentPrivate14HoverItemState7hoverId(
+    QQuickDeliveryAgentPrivate::HoverItemState *self,
+    uint value) {
+  self->hoverId = value;
+}

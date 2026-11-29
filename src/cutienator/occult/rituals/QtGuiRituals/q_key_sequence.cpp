@@ -310,3 +310,27 @@ void ritual_list_drop_QKeySequence(QList<QKeySequence> *self) {
 
 #endif  // QT_CONFIG(shortcut)
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(shortcut)
+#if QT_CONFIG(shortcut)
+
+//  reads the data member QKeySequencePrivate * QKeySequence::d
+extern "C" Q_DECL_EXPORT
+QKeySequencePrivate *ritual_get_12QKeySequence1d(QKeySequence *self) {
+  return self->d;
+}
+
+//  writes the data member QKeySequencePrivate * QKeySequence::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QKeySequence1d(
+    QKeySequence *self,
+    QKeySequencePrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(shortcut)

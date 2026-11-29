@@ -66,6 +66,8 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
     Python has no way to take yet.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QEasingCurve &a1)': an
     operator between other classes, written inside this one.
+  - Qt's 'reads the data member QEasingCurvePrivate * QEasingCurve::d_ptr':
+    gives 'QEasingCurvePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -371,6 +373,17 @@ class QEasingCurve(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QEasingCurve:
+    """
+    Gives a new QEasingCurve made by Qt's copy constructor: a C++
+    QEasingCurve of its own, which Python owns, holding what this one holds.
+    """
+    return QEasingCurve(self)
+
+  def __deepcopy__(self, memo: dict) -> QEasingCurve:
+    """As '__copy__': C++ copies a QEasingCurve whole."""
+    return QEasingCurve(self)
 
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:

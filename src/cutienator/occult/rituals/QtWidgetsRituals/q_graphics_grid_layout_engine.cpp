@@ -131,3 +131,27 @@ void ritual_ZN25QGraphicsGridLayoutEngineD1Ev(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  QGraphicsGridLayoutEngine::QGraphicsGridLayoutEngine()
+extern "C" Q_DECL_EXPORT
+QGraphicsGridLayoutEngine *ritual_ZN25QGraphicsGridLayoutEngineC1Ev() {
+  return new QGraphicsGridLayoutEngine();
+}
+
+//  QGraphicsGridLayoutEngine::QGraphicsGridLayoutEngine(const
+//      QGraphicsGridLayoutEngine &other)
+extern "C" Q_DECL_EXPORT
+QGraphicsGridLayoutEngine *ritual_ZN25QGraphicsGridLayoutEngineC1ERKS_(
+    const QGraphicsGridLayoutEngine *other) {
+  return new QGraphicsGridLayoutEngine(*other);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

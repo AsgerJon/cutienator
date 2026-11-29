@@ -28,6 +28,34 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST21FieldMemberExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST21FieldMemberExpression4base": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST21FieldMemberExpression4base": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST21FieldMemberExpression4name": ["text", "address"],
+    "ritual_set_6QQmlJS3AST21FieldMemberExpression4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST21FieldMemberExpression8dotToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST21FieldMemberExpression8dotToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST21FieldMemberExpression15identifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST21FieldMemberExpression15identifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST21FieldMemberExpression10isOptional": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST21FieldMemberExpression10isOptional": [
+      "nothing", "address", "bool"
     ]
   }
 }

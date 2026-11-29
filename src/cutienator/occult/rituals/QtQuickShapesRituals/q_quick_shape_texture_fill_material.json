@@ -38,6 +38,18 @@
     ],
     "ritual_own_ZNK30QQuickShapeTextureFillMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
+    ],
+    "ritual_get_30QQuickShapeTextureFillMaterial6m_node": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickShapeTextureFillMaterial6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickShapeTextureFillMaterial14m_dummyTexture": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickShapeTextureFillMaterial14m_dummyTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

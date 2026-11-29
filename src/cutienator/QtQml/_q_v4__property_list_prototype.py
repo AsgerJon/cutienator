@@ -48,9 +48,9 @@ class PropertyListPrototype(QV4.Object):
   What has no ritual
   ------------------
 
-  11 of the 12 functions Qt declares: 9 Qt's library has no name for it, and
+  12 of the 13 functions Qt declares: 9 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 2 leans on
-  'QV4.
+  'QV4; 1 the compiler refuses its ritual as it would be written here.
 
   What to expect
   --------------
@@ -64,10 +64,10 @@ class PropertyListPrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::PropertyListPrototype.
   - Each name of Qt's QV4::PropertyListPrototype that has no cute function
-    yet, 'init', 'method_get_length', 'method_indexOf', 'method_lastIndexOf',
-    'method_pop', 'method_push', 'method_set_length', 'method_shift',
-    'method_sort', 'method_splice', 'method_unshift', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'init', 'method_get_length', 'method_indexOf',
+    'method_lastIndexOf', 'method_pop', 'method_push', 'method_set_length',
+    'method_shift', 'method_sort', 'method_splice', 'method_unshift', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +146,20 @@ class PropertyListPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::PropertyListPrototype::PropertyListPrototype()': the compiler
+    refuses its ritual as it would be written here: call to
+    implicitly-deleted default constructor of 'QV4::PropertyListPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.PropertyListPrototype.__init__' has no cute function yet. "
+        "Qt's 'QV4::PropertyListPrototype::PropertyListPrototype()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of "
+        "'QV4::PropertyListPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

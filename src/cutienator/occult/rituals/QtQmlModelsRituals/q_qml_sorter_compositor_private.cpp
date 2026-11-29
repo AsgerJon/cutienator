@@ -122,3 +122,70 @@ void ritual_drop_QQmlSorterCompositorPrivate__QPointer_QQmlSorterBase(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qqmlsorterbase_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlSorterCompositorPrivate::QQmlSorterCompositorPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlSorterCompositorPrivate *ritual_ZN27QQmlSorterCompositorPrivateC1Ev() {
+  return new QQmlSorterCompositorPrivate();
+}
+
+//  reads the data member QList<QQmlSorterBase *>
+//      QQmlSorterCompositorPrivate::m_sorters
+extern "C" Q_DECL_EXPORT
+QList<QQmlSorterBase *> *ritual_get_27QQmlSorterCompositorPrivate9m_sorters(
+    QQmlSorterCompositorPrivate *self) {
+  return &self->m_sorters;
+}
+
+//  writes the data member QList<QQmlSorterBase *>
+//      QQmlSorterCompositorPrivate::m_sorters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlSorterCompositorPrivate9m_sorters(
+    QQmlSorterCompositorPrivate *self,
+    const QList<QQmlSorterBase *> *value) {
+  self->m_sorters = *value;
+}
+
+//  reads the data member QList<QQmlSorterBase *>
+//      QQmlSorterCompositorPrivate::m_effectiveSorters
+extern "C" Q_DECL_EXPORT
+QList<QQmlSorterBase *> *ritual_get_27QQmlSorterCompositorPrivate18m_effectiveSorters(
+    QQmlSorterCompositorPrivate *self) {
+  return &self->m_effectiveSorters;
+}
+
+//  writes the data member QList<QQmlSorterBase *>
+//      QQmlSorterCompositorPrivate::m_effectiveSorters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlSorterCompositorPrivate18m_effectiveSorters(
+    QQmlSorterCompositorPrivate *self,
+    const QList<QQmlSorterBase *> *value) {
+  self->m_effectiveSorters = *value;
+}
+
+//  reads the data member QQmlSortFilterProxyModel *
+//      QQmlSorterCompositorPrivate::m_sfpmModel
+extern "C" Q_DECL_EXPORT
+QQmlSortFilterProxyModel *ritual_get_27QQmlSorterCompositorPrivate11m_sfpmModel(
+    QQmlSorterCompositorPrivate *self) {
+  return self->m_sfpmModel;
+}
+
+//  writes the data member QQmlSortFilterProxyModel *
+//      QQmlSorterCompositorPrivate::m_sfpmModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQmlSorterCompositorPrivate11m_sfpmModel(
+    QQmlSorterCompositorPrivate *self,
+    QQmlSortFilterProxyModel *value) {
+  self->m_sfpmModel = value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

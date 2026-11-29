@@ -10,3 +10,54 @@ void ritual_ZN28QQStyleKitPropertyGroupSpaceD1Ev(
     QQStyleKitPropertyGroupSpace *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQStyleKitPropertyGroupSpace::QQStyleKitPropertyGroupSpace()
+extern "C" Q_DECL_EXPORT
+QQStyleKitPropertyGroupSpace *ritual_ZN28QQStyleKitPropertyGroupSpaceC1Ev() {
+  return new QQStyleKitPropertyGroupSpace();
+}
+
+//  QQStyleKitPropertyGroupSpace::QQStyleKitPropertyGroupSpace(const
+//      QQStyleKitPropertyGroupSpace &other)
+extern "C" Q_DECL_EXPORT
+QQStyleKitPropertyGroupSpace *ritual_ZN28QQStyleKitPropertyGroupSpaceC1ERKS_(
+    const QQStyleKitPropertyGroupSpace *other) {
+  return new QQStyleKitPropertyGroupSpace(*other);
+}
+
+//  reads the data member PropertyPathId_t QQStyleKitPropertyGroupSpace::size
+extern "C" Q_DECL_EXPORT
+PropertyPathId_t ritual_get_28QQStyleKitPropertyGroupSpace4size(
+    QQStyleKitPropertyGroupSpace *self) {
+  return self->size;
+}
+
+//  writes the data member PropertyPathId_t
+//      QQStyleKitPropertyGroupSpace::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQStyleKitPropertyGroupSpace4size(
+    QQStyleKitPropertyGroupSpace *self,
+    PropertyPathId_t value) {
+  self->size = value;
+}
+
+//  reads the data member PropertyPathId_t
+//      QQStyleKitPropertyGroupSpace::start
+extern "C" Q_DECL_EXPORT
+PropertyPathId_t ritual_get_28QQStyleKitPropertyGroupSpace5start(
+    QQStyleKitPropertyGroupSpace *self) {
+  return self->start;
+}
+
+//  writes the data member PropertyPathId_t
+//      QQStyleKitPropertyGroupSpace::start
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQStyleKitPropertyGroupSpace5start(
+    QQStyleKitPropertyGroupSpace *self,
+    PropertyPathId_t value) {
+  self->start = value;
+}

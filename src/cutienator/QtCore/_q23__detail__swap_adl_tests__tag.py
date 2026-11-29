@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class tag(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class tag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's q23::detail::swap_adl_tests::tag yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's q23::detail::swap_adl_tests::tag yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,60 @@ class tag(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> tag:
+    """
+    Gives a new q23::detail::swap_adl_tests::tag made by Qt's copy
+    constructor: a C++ q23::detail::swap_adl_tests::tag of its own, which
+    Python owns, holding what this one holds.
+    """
+    return tag(self)
+
+  def __deepcopy__(self, memo: dict) -> tag:
+    """As '__copy__': C++ copies a q23::detail::swap_adl_tests::tag whole."""
+    return tag(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'q23::detail::swap_adl_tests::tag::tag()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q23-detail-swap_adl_tests-tag.html#tag
+    """
+    #  q23::detail::swap_adl_tests::tag::tag()
+    self._noteCreation(tag, lambda: Rituals.call(
+        'ritual_ZN3q236detail14swap_adl_tests3tagC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: tag) -> None:
+    """
+    Notes what was given, for Qt's
+    'q23::detail::swap_adl_tests::tag::tag(const
+    q23::detail::swap_adl_tests::tag &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/q23-detail-swap_adl_tests-tag.html#tag
+
+    Parameters
+    ----------
+
+    other : tag
+      Passed on as a value: Qt reads the C++
+      q23::detail::swap_adl_tests::tag, which stays Python's own.
+    """
+    #  q23::detail::swap_adl_tests::tag::tag(const
+    #      q23::detail::swap_adl_tests::tag &other)
+    self._noteCreation(tag, lambda: Rituals.call(
+        'ritual_ZN3q236detail14swap_adl_tests3tagC1ERKS2_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -45,9 +48,10 @@ class Parameter(QV4.CompiledData.Parameter):
   -----------
 
   Every function of Qt's QmlIR::Parameter that has a ritual and that Python
-  can call so far, 2 names in all: 'stringToBuiltinType', 'initType'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 2 names in all: 'stringToBuiltinType', 'initType'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QmlIR::Parameter that Python can read are attributes, 1 in all: 'next'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +62,7 @@ class Parameter(QV4.CompiledData.Parameter):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 a template.
+  1 of the 6 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -173,6 +177,12 @@ class Parameter(QV4.CompiledData.Parameter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::Parameter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  next = Field()
 
   #  Virtual Variables
 
@@ -180,9 +190,31 @@ class Parameter(QV4.CompiledData.Parameter):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @next.GET
+  def _getNext(self) -> Optional[Parameter]:
+    """
+    Reads Qt's data member 'QmlIR::Parameter * QmlIR::Parameter::next'.
+    """
+    #  reads the data member Parameter * QmlIR::Parameter::next
+    address = self.uglySide.call('ritual_get_5QmlIR9Parameter4next')
+    return Parameter._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: Parameter) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Parameter * QmlIR::Parameter::next'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Parameter, NoneType)):
+      raise TypeException('next', value, Parameter, NoneType)
+    #  writes the data member Parameter * QmlIR::Parameter::next
+    self.uglySide.call(
+        'ritual_set_5QmlIR9Parameter4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -192,9 +224,54 @@ class Parameter(QV4.CompiledData.Parameter):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Parameter:
+    """
+    Gives a new QmlIR::Parameter made by Qt's copy constructor: a C++
+    QmlIR::Parameter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Parameter(self)
+
+  def __deepcopy__(self, memo: dict) -> Parameter:
+    """As '__copy__': C++ copies a QmlIR::Parameter whole."""
+    return Parameter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Parameter::Parameter()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-parameter.html#Parameter
+    """
+    #  QmlIR::Parameter::Parameter()
+    self._noteCreation(Parameter, lambda: Rituals.call(
+        'ritual_ZN5QmlIR9ParameterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Parameter) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Parameter::Parameter(const
+    QmlIR::Parameter &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-parameter.html#Parameter
+
+    Parameters
+    ----------
+
+    other : Parameter
+      Passed on as a value: Qt reads the C++ QmlIR::Parameter, which stays
+      Python's own.
+    """
+    #  QmlIR::Parameter::Parameter(const QmlIR::Parameter &other)
+    self._noteCreation(Parameter, lambda: Rituals.call(
+        'ritual_ZN5QmlIR9ParameterC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

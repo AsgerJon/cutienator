@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -68,7 +70,9 @@ class QDeclarativeCircleMapItem(QDeclarativeGeoMapItemBase):
   'centerChanged', 'radiusChanged', 'colorChanged', 'geometryChange',
   'updatePolish', 'markSourceDirtyAndUpdate', 'onLinePropertiesChanged',
   'afterViewportChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativeCircleMapItem that Python
+  can read are attributes, 3 in all: 'm_circle', 'm_color',
+  'm_updatingGeometry'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -167,12 +171,62 @@ class QDeclarativeCircleMapItem(QDeclarativeGeoMapItemBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeCircleMapItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_circle = Field()
+  m_color = Field()
+  m_updatingGeometry = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_circle.GET
+  def _getM_circle(self) -> QGeoCircle:
+    """
+    Reads Qt's data member 'QGeoCircle QDeclarativeCircleMapItem::m_circle'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeCircleMapItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoCircle QDeclarativeCircleMapItem::m_circle
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeCircleMapItem8m_circle',
+    )
+    from ..QtPositioning import QGeoCircle
+    return QGeoCircle._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QDeclarativeCircleMapItem::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeCircleMapItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QDeclarativeCircleMapItem::m_color
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeCircleMapItem7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_updatingGeometry.GET
+  def _getM_updatingGeometry(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeCircleMapItem::m_updatingGeometry'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeCircleMapItem::m_updatingGeometry
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeCircleMapItem18m_updatingGeometry',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -276,6 +330,51 @@ class QDeclarativeCircleMapItem(QDeclarativeGeoMapItemBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_circle.SET
+  def _setM_circle(self, value: QGeoCircle) -> None:
+    """
+    Writes Qt's data member 'QGeoCircle QDeclarativeCircleMapItem::m_circle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCircle
+    if not isinstance(value, QGeoCircle):
+      raise TypeException('m_circle', value, QGeoCircle)
+    #  writes the data member QGeoCircle QDeclarativeCircleMapItem::m_circle
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeCircleMapItem8m_circle',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QDeclarativeCircleMapItem::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QDeclarativeCircleMapItem::m_color
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeCircleMapItem7m_color',
+        self._valueOf(value),
+    )
+
+  @m_updatingGeometry.SET
+  def _setM_updatingGeometry(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeCircleMapItem::m_updatingGeometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updatingGeometry', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeCircleMapItem::m_updatingGeometry
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeCircleMapItem18m_updatingGeometry', value,
+    )
 
   @overload(QDeclarativeGeoMap, QGeoMap)
   @overload(QDeclarativeGeoMap, NoneType)

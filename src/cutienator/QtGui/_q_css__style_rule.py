@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute
+from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 
 class StyleRule(CuteMixin, metaclass=MetaCute):
@@ -32,8 +36,10 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::StyleRule yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QCss::StyleRule yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCss::StyleRule that Python
+  can read are attributes, 3 in all: 'selectors', 'declarations', 'order';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +83,14 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::StyleRule, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  selectors = Field()
+  declarations = Field()
+  order = Field()
 
   #  Virtual Variables
 
@@ -84,9 +98,85 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @selectors.GET
+  def _getSelectors(self) -> QList[QCss.Selector]:
+    """
+    Reads Qt's data member 'QList<QCss::Selector> QCss::StyleRule::selectors'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCss::StyleRule. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Selector> QCss::StyleRule::selectors
+    address = self.uglySide.call('ritual_get_4QCss9StyleRule9selectors')
+    return QList[QCss.Selector]._cuteInside(address, self)
+
+  @declarations.GET
+  def _getDeclarations(self) -> QList[QCss.Declaration]:
+    """
+    Reads Qt's data member 'QList<QCss::Declaration>
+    QCss::StyleRule::declarations' in place: what it gives stands for the
+    member itself, and a change made through it changes this QCss::StyleRule.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Declaration> QCss::StyleRule::declarations
+    address = self.uglySide.call('ritual_get_4QCss9StyleRule12declarations')
+    return QList[QCss.Declaration]._cuteInside(address, self)
+
+  @order.GET
+  def _getOrder(self) -> int:
+    """
+    Reads Qt's data member 'int QCss::StyleRule::order'.
+    """
+    #  reads the data member int QCss::StyleRule::order
+    return self.uglySide.call('ritual_get_4QCss9StyleRule5order')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @selectors.SET
+  def _setSelectors(self, value: QList[QCss.Selector]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::Selector>
+    QCss::StyleRule::selectors'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.Selector](value)
+    if not isinstance(value, QList[QCss.Selector]):
+      raise TypeException('selectors', value, QList[QCss.Selector])
+    #  writes the data member QList<Selector> QCss::StyleRule::selectors
+    self.uglySide.call(
+        'ritual_set_4QCss9StyleRule9selectors', self._valueOf(value),
+    )
+
+  @declarations.SET
+  def _setDeclarations(self, value: QList[QCss.Declaration]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::Declaration>
+    QCss::StyleRule::declarations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.Declaration](value)
+    if not isinstance(value, QList[QCss.Declaration]):
+      raise TypeException('declarations', value, QList[QCss.Declaration])
+    #  writes the data member QList<Declaration>
+    #      QCss::StyleRule::declarations
+    self.uglySide.call(
+        'ritual_set_4QCss9StyleRule12declarations', self._valueOf(value),
+    )
+
+  @order.SET
+  def _setOrder(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCss::StyleRule::order'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('order', value, int)
+    #  writes the data member int QCss::StyleRule::order
+    self.uglySide.call('ritual_set_4QCss9StyleRule5order', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +185,18 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> StyleRule:
+    """
+    Gives a new QCss::StyleRule made by Qt's copy constructor: a C++
+    QCss::StyleRule of its own, which Python owns, holding what this one
+    holds.
+    """
+    return StyleRule(self)
+
+  def __deepcopy__(self, memo: dict) -> StyleRule:
+    """As '__copy__': C++ copies a QCss::StyleRule whole."""
+    return StyleRule(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +213,26 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
     #  QCss::StyleRule::StyleRule()
     self._noteCreation(StyleRule, lambda: Rituals.call(
         'ritual_ZN4QCss9StyleRuleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StyleRule) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::StyleRule::StyleRule(const
+    QCss::StyleRule &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-stylerule.html#StyleRule
+
+    Parameters
+    ----------
+
+    other : StyleRule
+      Passed on as a value: Qt reads the C++ QCss::StyleRule, which stays
+      Python's own.
+    """
+    #  QCss::StyleRule::StyleRule(const QCss::StyleRule &other)
+    self._noteCreation(StyleRule, lambda: Rituals.call(
+        'ritual_ZN4QCss9StyleRuleC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,3 +254,16 @@ class StyleRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QCss::StyleRule>': the list of QCss::StyleRule, which
+#  'QList[StyleRule]' gives. It is made here, so that there is one as soon as
+#  there can be a QCss::StyleRule.
+QList.createKind(
+    StyleRule, 'value',
+    make='ritual_list_make_QCss__StyleRule',
+    add='ritual_list_add_QCss__StyleRule',
+    size='ritual_list_size_QCss__StyleRule',
+    at='ritual_list_at_QCss__StyleRule',
+    drop='ritual_list_drop_QCss__StyleRule',
+)

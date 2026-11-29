@@ -128,3 +128,33 @@ void ritual_list_drop_QSurfaceDataItem(QList<QSurfaceDataItem> *self) {
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  QSurfaceDataItem::QSurfaceDataItem(const QSurfaceDataItem &other)
+extern "C" Q_DECL_EXPORT
+QSurfaceDataItem *ritual_ZN16QSurfaceDataItemC1ERKS_(
+    const QSurfaceDataItem *other) {
+  return new QSurfaceDataItem(*other);
+}
+
+//  reads the data member QVector3D QSurfaceDataItem::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QSurfaceDataItem10m_position(
+    QSurfaceDataItem *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QSurfaceDataItem::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSurfaceDataItem10m_position(
+    QSurfaceDataItem *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

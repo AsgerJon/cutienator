@@ -638,3 +638,43 @@ QNativeInterface::QSGMetalTexture * ritual_ZNK10QSGTexture15nativeInterfaceIN16Q
   return self->nativeInterface<QNativeInterface::QSGMetalTexture>();
 }
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QSGTexture *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSGTexture *> *ritual_list_make_QSGTexture_ptr() {
+  return new QList<QSGTexture *>();
+}
+
+//  void QList<QSGTexture *>::append(const QSGTexture * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSGTexture_ptr(
+    QList<QSGTexture *> *self,
+    QSGTexture *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSGTexture *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSGTexture_ptr(const QList<QSGTexture *> *self) {
+  return self->size();
+}
+
+//  const QSGTexture * &QList<QSGTexture *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_list_at_QSGTexture_ptr(
+    const QList<QSGTexture *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSGTexture *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSGTexture_ptr(QList<QSGTexture *> *self) {
+  delete self;
+}

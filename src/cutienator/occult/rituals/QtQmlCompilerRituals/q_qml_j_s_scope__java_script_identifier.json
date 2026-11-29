@@ -7,6 +7,26 @@
   "sigils": {
     "ritual_ZN11QQmlJSScope20JavaScriptIdentifierD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1Ev": ["address"],
+    "ritual_ZN11QQmlJSScope20JavaScriptIdentifierC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope20JavaScriptIdentifier4kind": ["int", "address"],
+    "ritual_set_11QQmlJSScope20JavaScriptIdentifier4kind": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlJSScope20JavaScriptIdentifier8location": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlJSScope20JavaScriptIdentifier8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlJSScope20JavaScriptIdentifier7isConst": [
+      "bool", "address"
+    ],
+    "ritual_set_11QQmlJSScope20JavaScriptIdentifier7isConst": [
+      "nothing", "address", "bool"
     ]
   }
 }

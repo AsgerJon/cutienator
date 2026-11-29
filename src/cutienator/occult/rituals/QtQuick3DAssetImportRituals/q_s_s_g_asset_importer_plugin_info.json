@@ -14,6 +14,40 @@
     "ritual_list_at_QSSGAssetImporterPluginInfo": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGAssetImporterPluginInfo": ["nothing", "address"]
+    "ritual_list_drop_QSSGAssetImporterPluginInfo": ["nothing", "address"],
+    "ritual_ZN27QSSGAssetImporterPluginInfoC1Ev": ["address"],
+    "ritual_ZN27QSSGAssetImporterPluginInfoC1ERKS_": ["address", "address"],
+    "ritual_get_27QSSGAssetImporterPluginInfo4name": ["text", "address"],
+    "ritual_set_27QSSGAssetImporterPluginInfo4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QSSGAssetImporterPluginInfo15inputExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_27QSSGAssetImporterPluginInfo15inputExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSSGAssetImporterPluginInfo15outputExtension": [
+      "text", "address"
+    ],
+    "ritual_set_27QSSGAssetImporterPluginInfo15outputExtension": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QSSGAssetImporterPluginInfo4type": ["text", "address"],
+    "ritual_set_27QSSGAssetImporterPluginInfo4type": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QSSGAssetImporterPluginInfo13importOptions": [
+      "address", "address"
+    ],
+    "ritual_set_27QSSGAssetImporterPluginInfo13importOptions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QSSGAssetImporterPluginInfo15typeDescription": [
+      "text", "address"
+    ],
+    "ritual_set_27QSSGAssetImporterPluginInfo15typeDescription": [
+      "nothing", "address", "text"
+    ]
   }
 }

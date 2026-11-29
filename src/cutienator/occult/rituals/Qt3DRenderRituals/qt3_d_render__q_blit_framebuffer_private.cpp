@@ -112,3 +112,128 @@ bool ritual_take_Qt3DRender_QBlitFramebufferPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QBlitFramebufferPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member QRenderTarget *
+//      Qt3DRender::QBlitFramebufferPrivate::m_source
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTarget *ritual_get_10Qt3DRender23QBlitFramebufferPrivate8m_source(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return self->m_source;
+}
+
+//  writes the data member QRenderTarget *
+//      Qt3DRender::QBlitFramebufferPrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate8m_source(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    Qt3DRender::QRenderTarget *value) {
+  self->m_source = value;
+}
+
+//  reads the data member QRenderTarget *
+//      Qt3DRender::QBlitFramebufferPrivate::m_destination
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTarget *ritual_get_10Qt3DRender23QBlitFramebufferPrivate13m_destination(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return self->m_destination;
+}
+
+//  writes the data member QRenderTarget *
+//      Qt3DRender::QBlitFramebufferPrivate::m_destination
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate13m_destination(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    Qt3DRender::QRenderTarget *value) {
+  self->m_destination = value;
+}
+
+//  reads the data member QRect
+//      Qt3DRender::QBlitFramebufferPrivate::m_sourceRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_10Qt3DRender23QBlitFramebufferPrivate12m_sourceRect(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return &self->m_sourceRect;
+}
+
+//  writes the data member QRect
+//      Qt3DRender::QBlitFramebufferPrivate::m_sourceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate12m_sourceRect(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    const QRect *value) {
+  self->m_sourceRect = *value;
+}
+
+//  reads the data member QRect
+//      Qt3DRender::QBlitFramebufferPrivate::m_destinationRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_10Qt3DRender23QBlitFramebufferPrivate17m_destinationRect(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return &self->m_destinationRect;
+}
+
+//  writes the data member QRect
+//      Qt3DRender::QBlitFramebufferPrivate::m_destinationRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate17m_destinationRect(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    const QRect *value) {
+  self->m_destinationRect = *value;
+}
+
+//  reads the data member Qt3DRender::QRenderTargetOutput::AttachmentPoint
+//      Qt3DRender::QBlitFramebufferPrivate::m_sourceAttachmentPoint
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput::AttachmentPoint ritual_get_10Qt3DRender23QBlitFramebufferPrivate23m_sourceAttachmentPoint(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return self->m_sourceAttachmentPoint;
+}
+
+//  writes the data member Qt3DRender::QRenderTargetOutput::AttachmentPoint
+//      Qt3DRender::QBlitFramebufferPrivate::m_sourceAttachmentPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate23m_sourceAttachmentPoint(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    Qt3DRender::QRenderTargetOutput::AttachmentPoint value) {
+  self->m_sourceAttachmentPoint = value;
+}
+
+//  reads the data member Qt3DRender::QRenderTargetOutput::AttachmentPoint
+//      Qt3DRender::QBlitFramebufferPrivate::m_destinationAttachmentPoint
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput::AttachmentPoint ritual_get_10Qt3DRender23QBlitFramebufferPrivate28m_destinationAttachmentPoint(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return self->m_destinationAttachmentPoint;
+}
+
+//  writes the data member Qt3DRender::QRenderTargetOutput::AttachmentPoint
+//      Qt3DRender::QBlitFramebufferPrivate::m_destinationAttachmentPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate28m_destinationAttachmentPoint(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    Qt3DRender::QRenderTargetOutput::AttachmentPoint value) {
+  self->m_destinationAttachmentPoint = value;
+}
+
+//  reads the data member QBlitFramebuffer::InterpolationMethod
+//      Qt3DRender::QBlitFramebufferPrivate::m_interpolationMethod
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QBlitFramebuffer::InterpolationMethod ritual_get_10Qt3DRender23QBlitFramebufferPrivate21m_interpolationMethod(
+    Qt3DRender::QBlitFramebufferPrivate *self) {
+  return self->m_interpolationMethod;
+}
+
+//  writes the data member QBlitFramebuffer::InterpolationMethod
+//      Qt3DRender::QBlitFramebufferPrivate::m_interpolationMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender23QBlitFramebufferPrivate21m_interpolationMethod(
+    Qt3DRender::QBlitFramebufferPrivate *self,
+    Qt3DRender::QBlitFramebuffer::InterpolationMethod value) {
+  self->m_interpolationMethod = value;
+}

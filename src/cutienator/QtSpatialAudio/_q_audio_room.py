@@ -70,6 +70,8 @@ class QAudioRoom(QObject):
     'QAudioRoomPrivate', which has no cute class yet.
   - Qt's 'const QAudioRoomPrivate *QAudioRoom::d_func() const': gives
     'QAudioRoomPrivate', which has no cute class yet.
+  - Qt's 'reads the data member void * QAudioRoom::unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

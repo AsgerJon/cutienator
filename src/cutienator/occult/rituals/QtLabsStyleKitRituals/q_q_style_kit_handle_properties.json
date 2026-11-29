@@ -22,6 +22,16 @@
     ],
     "ritual_ZN26QQStyleKitHandleProperties13secondChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QQStyleKitHandleProperties7m_first": ["address", "address"],
+    "ritual_set_26QQStyleKitHandleProperties7m_first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQStyleKitHandleProperties8m_second": [
+      "address", "address"
+    ],
+    "ritual_set_26QQStyleKitHandleProperties8m_second": [
+      "nothing", "address", "address"
     ]
   }
 }

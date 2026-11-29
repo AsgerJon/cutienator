@@ -229,6 +229,18 @@ class QWebEngineHistoryItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineHistoryItem:
+    """
+    Gives a new QWebEngineHistoryItem made by Qt's copy constructor: a C++
+    QWebEngineHistoryItem of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineHistoryItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineHistoryItem:
+    """As '__copy__': C++ copies a QWebEngineHistoryItem whole."""
+    return QWebEngineHistoryItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

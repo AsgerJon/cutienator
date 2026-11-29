@@ -19,6 +19,12 @@
     ],
     "ritual_take_Qt3DAnimation_QAbstractChannelMappingPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_13Qt3DAnimation30QAbstractChannelMappingPrivate13m_mappingType": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation30QAbstractChannelMappingPrivate13m_mappingType": [
+      "nothing", "address", "int"
     ]
   }
 }

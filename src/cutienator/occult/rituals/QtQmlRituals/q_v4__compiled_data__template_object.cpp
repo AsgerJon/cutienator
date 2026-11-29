@@ -48,3 +48,21 @@ void ritual_ZN3QV412CompiledData14TemplateObjectD1Ev(
     QV4::CompiledData::TemplateObject *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::TemplateObject::TemplateObject()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TemplateObject *ritual_ZN3QV412CompiledData14TemplateObjectC1Ev() {
+  return new QV4::CompiledData::TemplateObject();
+}
+
+//  QV4::CompiledData::TemplateObject::TemplateObject(const
+//      QV4::CompiledData::TemplateObject &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TemplateObject *ritual_ZN3QV412CompiledData14TemplateObjectC1ERKS1_(
+    const QV4::CompiledData::TemplateObject *other) {
+  return new QV4::CompiledData::TemplateObject(*other);
+}

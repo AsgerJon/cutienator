@@ -11,6 +11,8 @@
     "ritual_ZN14QQmlVarForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN14QQmlVarForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQmlVarForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQmlVarForeignC1Ev": ["address"],
+    "ritual_ZN14QQmlVarForeignC1ERKS_": ["address", "address"]
   }
 }

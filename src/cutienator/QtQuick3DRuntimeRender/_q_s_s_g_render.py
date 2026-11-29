@@ -108,6 +108,17 @@ class QSSGRender(QSSGCommand):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRender:
+    """
+    Gives a new QSSGRender made by Qt's copy constructor: a C++ QSSGRender of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSSGRender(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRender:
+    """As '__copy__': C++ copies a QSSGRender whole."""
+    return QSSGRender(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

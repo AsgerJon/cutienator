@@ -338,3 +338,58 @@ QByteArray *ritual_ZN35QOAuth2AuthorizationCodeFlowPrivate19createPKCEChallengeE
     QOAuth2AuthorizationCodeFlowPrivate *self) {
   return new QByteArray(self->createPKCEChallenge());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QOAuth2AuthorizationCodeFlow::PkceMethod
+//      QOAuth2AuthorizationCodeFlowPrivate::pkceMethod
+extern "C" Q_DECL_EXPORT
+QOAuth2AuthorizationCodeFlow::PkceMethod ritual_get_35QOAuth2AuthorizationCodeFlowPrivate10pkceMethod(
+    QOAuth2AuthorizationCodeFlowPrivate *self) {
+  return self->pkceMethod;
+}
+
+//  writes the data member QOAuth2AuthorizationCodeFlow::PkceMethod
+//      QOAuth2AuthorizationCodeFlowPrivate::pkceMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuth2AuthorizationCodeFlowPrivate10pkceMethod(
+    QOAuth2AuthorizationCodeFlowPrivate *self,
+    QOAuth2AuthorizationCodeFlow::PkceMethod value) {
+  self->pkceMethod = value;
+}
+
+//  reads the data member quint8
+//      QOAuth2AuthorizationCodeFlowPrivate::pkceVerifierLength
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_35QOAuth2AuthorizationCodeFlowPrivate18pkceVerifierLength(
+    QOAuth2AuthorizationCodeFlowPrivate *self) {
+  return self->pkceVerifierLength;
+}
+
+//  writes the data member quint8
+//      QOAuth2AuthorizationCodeFlowPrivate::pkceVerifierLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuth2AuthorizationCodeFlowPrivate18pkceVerifierLength(
+    QOAuth2AuthorizationCodeFlowPrivate *self,
+    quint8 value) {
+  self->pkceVerifierLength = value;
+}
+
+//  reads the data member QByteArray
+//      QOAuth2AuthorizationCodeFlowPrivate::pkceCodeVerifier
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_35QOAuth2AuthorizationCodeFlowPrivate16pkceCodeVerifier(
+    QOAuth2AuthorizationCodeFlowPrivate *self) {
+  return &self->pkceCodeVerifier;
+}
+
+//  writes the data member QByteArray
+//      QOAuth2AuthorizationCodeFlowPrivate::pkceCodeVerifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QOAuth2AuthorizationCodeFlowPrivate16pkceCodeVerifier(
+    QOAuth2AuthorizationCodeFlowPrivate *self,
+    const QByteArray *value) {
+  self->pkceCodeVerifier = *value;
+}

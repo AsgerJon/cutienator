@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtWebEngineCore import QWebEngineLoadingInfo
 
 
@@ -35,8 +39,8 @@ class QWebEngineLoadingInfoDerived(QWebEngineLoadingInfo):
   What exists
   -----------
 
-  No function of Qt's QWebEngineLoadingInfoDerived yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QWebEngineLoadingInfoDerived yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QWebEngineLoadingInfoDerived(QWebEngineLoadingInfo):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,60 @@ class QWebEngineLoadingInfoDerived(QWebEngineLoadingInfo):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineLoadingInfoDerived:
+    """
+    Gives a new QWebEngineLoadingInfoDerived made by Qt's copy constructor: a
+    C++ QWebEngineLoadingInfoDerived of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebEngineLoadingInfoDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineLoadingInfoDerived:
+    """As '__copy__': C++ copies a QWebEngineLoadingInfoDerived whole."""
+    return QWebEngineLoadingInfoDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineLoadingInfoDerived::QWebEngineLoadingInfoDerived()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineloadinginfoderived.html
+    """
+    #  QWebEngineLoadingInfoDerived::QWebEngineLoadingInfoDerived()
+    self._noteCreation(QWebEngineLoadingInfoDerived, lambda: Rituals.call(
+        'ritual_ZN28QWebEngineLoadingInfoDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebEngineLoadingInfoDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineLoadingInfoDerived::QWebEngineLoadingInfoDerived(const
+    QWebEngineLoadingInfoDerived &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineloadinginfoderived.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineLoadingInfoDerived
+      Passed on as a value: Qt reads the C++ QWebEngineLoadingInfoDerived,
+      which stays Python's own.
+    """
+    #  QWebEngineLoadingInfoDerived::QWebEngineLoadingInfoDerived(const
+    #      QWebEngineLoadingInfoDerived &other)
+    self._noteCreation(QWebEngineLoadingInfoDerived, lambda: Rituals.call(
+        'ritual_ZN28QWebEngineLoadingInfoDerivedC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

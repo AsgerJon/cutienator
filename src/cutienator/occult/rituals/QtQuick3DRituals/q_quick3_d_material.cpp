@@ -475,3 +475,52 @@ void ritual_own_ZN16QQuick3DMaterial10itemChangeEN14QQuick3DObject10ItemChangeER
       a0,
       *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DTexture * QQuick3DMaterial::m_iblProbe
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_16QQuick3DMaterial10m_iblProbe(
+    QQuick3DMaterial *self) {
+  return self->m_iblProbe;
+}
+
+//  writes the data member QQuick3DTexture * QQuick3DMaterial::m_iblProbe
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DMaterial10m_iblProbe(
+    QQuick3DMaterial *self,
+    QQuick3DTexture *value) {
+  self->m_iblProbe = value;
+}
+
+//  reads the data member CullMode QQuick3DMaterial::m_cullMode
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::CullMode ritual_get_16QQuick3DMaterial10m_cullMode(
+    QQuick3DMaterial *self) {
+  return self->m_cullMode;
+}
+
+//  writes the data member CullMode QQuick3DMaterial::m_cullMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DMaterial10m_cullMode(
+    QQuick3DMaterial *self,
+    QQuick3DMaterial::CullMode value) {
+  self->m_cullMode = value;
+}
+
+//  reads the data member DepthDrawMode QQuick3DMaterial::m_depthDrawMode
+extern "C" Q_DECL_EXPORT
+QQuick3DMaterial::DepthDrawMode ritual_get_16QQuick3DMaterial15m_depthDrawMode(
+    QQuick3DMaterial *self) {
+  return self->m_depthDrawMode;
+}
+
+//  writes the data member DepthDrawMode QQuick3DMaterial::m_depthDrawMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuick3DMaterial15m_depthDrawMode(
+    QQuick3DMaterial *self,
+    QQuick3DMaterial::DepthDrawMode value) {
+  self->m_depthDrawMode = value;
+}

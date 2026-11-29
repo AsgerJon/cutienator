@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr25instr_CreateRestParameterC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr25instr_CreateRestParameter8argIndex": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr25instr_CreateRestParameter8argIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

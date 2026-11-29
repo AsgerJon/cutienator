@@ -153,3 +153,75 @@ void ritual_own_ZN32QStackedWidgetPreviewEventFilter8gotoPageEi(
   static_cast<OwnQStackedWidgetPreviewEventFilter *>(self)->OwnQStackedWidgetPreviewEventFilter::gotoPage(
       page);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QStackedWidgetPreviewEventFilter::m_buttonToolTipEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QStackedWidgetPreviewEventFilter22m_buttonToolTipEnabled(
+    QStackedWidgetPreviewEventFilter *self) {
+  return self->m_buttonToolTipEnabled;
+}
+
+//  writes the data member bool
+//      QStackedWidgetPreviewEventFilter::m_buttonToolTipEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QStackedWidgetPreviewEventFilter22m_buttonToolTipEnabled(
+    QStackedWidgetPreviewEventFilter *self,
+    bool value) {
+  self->m_buttonToolTipEnabled = value;
+}
+
+//  reads the data member QStackedWidget *
+//      QStackedWidgetPreviewEventFilter::m_stackedWidget
+extern "C" Q_DECL_EXPORT
+QStackedWidget *ritual_get_32QStackedWidgetPreviewEventFilter15m_stackedWidget(
+    QStackedWidgetPreviewEventFilter *self) {
+  return self->m_stackedWidget;
+}
+
+//  writes the data member QStackedWidget *
+//      QStackedWidgetPreviewEventFilter::m_stackedWidget
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QStackedWidgetPreviewEventFilter15m_stackedWidget(
+    QStackedWidgetPreviewEventFilter *self,
+    QStackedWidget *value) {
+  self->m_stackedWidget = value;
+}
+
+//  reads the data member QToolButton *
+//      QStackedWidgetPreviewEventFilter::m_prev
+extern "C" Q_DECL_EXPORT
+QToolButton *ritual_get_32QStackedWidgetPreviewEventFilter6m_prev(
+    QStackedWidgetPreviewEventFilter *self) {
+  return self->m_prev;
+}
+
+//  writes the data member QToolButton *
+//      QStackedWidgetPreviewEventFilter::m_prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QStackedWidgetPreviewEventFilter6m_prev(
+    QStackedWidgetPreviewEventFilter *self,
+    QToolButton *value) {
+  self->m_prev = value;
+}
+
+//  reads the data member QToolButton *
+//      QStackedWidgetPreviewEventFilter::m_next
+extern "C" Q_DECL_EXPORT
+QToolButton *ritual_get_32QStackedWidgetPreviewEventFilter6m_next(
+    QStackedWidgetPreviewEventFilter *self) {
+  return self->m_next;
+}
+
+//  writes the data member QToolButton *
+//      QStackedWidgetPreviewEventFilter::m_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QStackedWidgetPreviewEventFilter6m_next(
+    QStackedWidgetPreviewEventFilter *self,
+    QToolButton *value) {
+  self->m_next = value;
+}

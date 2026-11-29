@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -74,14 +76,24 @@ class CustomRenderItem(AbstractRenderItem):
   'sliceFrameWidths', 'setSliceFrameGaps', 'sliceFrameGaps',
   'setSliceFrameThicknesses', 'sliceFrameThicknesses'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's CustomRenderItem that Python can read are
+  attributes, 40 in all: 'm_texture', 'm_scaling', 'm_origScaling',
+  'm_position', 'm_origPosition', 'm_positionAbsolute', 'm_scalingAbsolute',
+  'm_object', 'm_needBlend', 'm_visible', 'm_valid', 'm_index',
+  'm_shadowCasting', 'm_isFacingCamera', 'm_item', 'm_renderer',
+  'm_labelItem', 'm_textureWidth', 'm_textureHeight', 'm_textureDepth',
+  'm_colorTable', 'm_isVolume', 'm_textureFormat', 'm_sliceIndexX',
+  'm_sliceIndexY', 'm_sliceIndexZ', 'm_sliceFractions', 'm_alphaMultiplier',
+  'm_preserveOpacity', 'm_useHighDefShader', 'm_minBounds', 'm_maxBounds',
+  'm_minBoundsNormal', 'm_maxBoundsNormal', 'm_drawSlices',
+  'm_drawSliceFrames', 'm_sliceFrameColor', 'm_sliceFrameWidths',
+  'm_sliceFrameGaps', 'm_sliceFrameThicknesses'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'CustomRenderItem::~CustomRenderItem()': the destructor: Python
     never removes a C++ CustomRenderItem.
-  - Qt's 'void CustomRenderItem::setColorTable(const QList<QRgb> &colors)':
-    names 'QList<QRgb>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -121,12 +133,505 @@ class CustomRenderItem(AbstractRenderItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CustomRenderItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  m_scaling = Field()
+  m_origScaling = Field()
+  m_position = Field()
+  m_origPosition = Field()
+  m_positionAbsolute = Field()
+  m_scalingAbsolute = Field()
+  m_object = Field()
+  m_needBlend = Field()
+  m_visible = Field()
+  m_valid = Field()
+  m_index = Field()
+  m_shadowCasting = Field()
+  m_isFacingCamera = Field()
+  m_item = Field()
+  m_renderer = Field()
+  m_labelItem = Field()
+  m_textureWidth = Field()
+  m_textureHeight = Field()
+  m_textureDepth = Field()
+  m_colorTable = Field()
+  m_isVolume = Field()
+  m_textureFormat = Field()
+  m_sliceIndexX = Field()
+  m_sliceIndexY = Field()
+  m_sliceIndexZ = Field()
+  m_sliceFractions = Field()
+  m_alphaMultiplier = Field()
+  m_preserveOpacity = Field()
+  m_useHighDefShader = Field()
+  m_minBounds = Field()
+  m_maxBounds = Field()
+  m_minBoundsNormal = Field()
+  m_maxBoundsNormal = Field()
+  m_drawSlices = Field()
+  m_drawSliceFrames = Field()
+  m_sliceFrameColor = Field()
+  m_sliceFrameWidths = Field()
+  m_sliceFrameGaps = Field()
+  m_sliceFrameThicknesses = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint CustomRenderItem::m_texture'.
+    """
+    #  reads the data member GLuint CustomRenderItem::m_texture
+    return self.uglySide.call('ritual_get_16CustomRenderItem9m_texture')
+
+  @m_scaling.GET
+  def _getM_scaling(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_scaling' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this CustomRenderItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_scaling
+    address = self.uglySide.call('ritual_get_16CustomRenderItem9m_scaling')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_origScaling.GET
+  def _getM_origScaling(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_origScaling' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_origScaling
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem13m_origScaling',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this CustomRenderItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_position
+    address = self.uglySide.call('ritual_get_16CustomRenderItem10m_position')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_origPosition.GET
+  def _getM_origPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_origPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_origPosition
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem14m_origPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_positionAbsolute.GET
+  def _getM_positionAbsolute(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_positionAbsolute'.
+    """
+    #  reads the data member bool CustomRenderItem::m_positionAbsolute
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem18m_positionAbsolute',
+    )
+
+  @m_scalingAbsolute.GET
+  def _getM_scalingAbsolute(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_scalingAbsolute'.
+    """
+    #  reads the data member bool CustomRenderItem::m_scalingAbsolute
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_scalingAbsolute',
+    )
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[ObjectHelper]:
+    """
+    Reads Qt's data member 'ObjectHelper * CustomRenderItem::m_object'.
+    """
+    #  reads the data member ObjectHelper * CustomRenderItem::m_object
+    address = self.uglySide.call('ritual_get_16CustomRenderItem8m_object')
+    from . import ObjectHelper
+    return ObjectHelper._cuteAt(address)
+
+  @m_needBlend.GET
+  def _getM_needBlend(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_needBlend'.
+    """
+    #  reads the data member bool CustomRenderItem::m_needBlend
+    return self.uglySide.call('ritual_get_16CustomRenderItem11m_needBlend')
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_visible'.
+    """
+    #  reads the data member bool CustomRenderItem::m_visible
+    return self.uglySide.call('ritual_get_16CustomRenderItem9m_visible')
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_valid'.
+    """
+    #  reads the data member bool CustomRenderItem::m_valid
+    return self.uglySide.call('ritual_get_16CustomRenderItem7m_valid')
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_index'.
+    """
+    #  reads the data member int CustomRenderItem::m_index
+    return self.uglySide.call('ritual_get_16CustomRenderItem7m_index')
+
+  @m_shadowCasting.GET
+  def _getM_shadowCasting(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_shadowCasting'.
+    """
+    #  reads the data member bool CustomRenderItem::m_shadowCasting
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem15m_shadowCasting',
+    )
+
+  @m_isFacingCamera.GET
+  def _getM_isFacingCamera(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_isFacingCamera'.
+    """
+    #  reads the data member bool CustomRenderItem::m_isFacingCamera
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem16m_isFacingCamera',
+    )
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QCustom3DItem]:
+    """
+    Reads Qt's data member 'QCustom3DItem * CustomRenderItem::m_item'.
+    """
+    #  reads the data member QCustom3DItem * CustomRenderItem::m_item
+    address = self.uglySide.call('ritual_get_16CustomRenderItem6m_item')
+    from . import QCustom3DItem
+    return QCustom3DItem._cuteAt(address)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Abstract3DRenderer]:
+    """
+    Reads Qt's data member 'Abstract3DRenderer *
+    CustomRenderItem::m_renderer'.
+    """
+    #  reads the data member Abstract3DRenderer *
+    #      CustomRenderItem::m_renderer
+    address = self.uglySide.call('ritual_get_16CustomRenderItem10m_renderer')
+    from . import Abstract3DRenderer
+    return Abstract3DRenderer._cuteAt(address)
+
+  @m_labelItem.GET
+  def _getM_labelItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_labelItem'.
+    """
+    #  reads the data member bool CustomRenderItem::m_labelItem
+    return self.uglySide.call('ritual_get_16CustomRenderItem11m_labelItem')
+
+  @m_textureWidth.GET
+  def _getM_textureWidth(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_textureWidth'.
+    """
+    #  reads the data member int CustomRenderItem::m_textureWidth
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem14m_textureWidth',
+    )
+
+  @m_textureHeight.GET
+  def _getM_textureHeight(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_textureHeight'.
+    """
+    #  reads the data member int CustomRenderItem::m_textureHeight
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem15m_textureHeight',
+    )
+
+  @m_textureDepth.GET
+  def _getM_textureDepth(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_textureDepth'.
+    """
+    #  reads the data member int CustomRenderItem::m_textureDepth
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem14m_textureDepth',
+    )
+
+  @m_colorTable.GET
+  def _getM_colorTable(self) -> QList[QVector4D]:
+    """
+    Reads Qt's data member 'QList<QVector4D> CustomRenderItem::m_colorTable'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QVector4D> CustomRenderItem::m_colorTable
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem12m_colorTable',
+    )
+    from ..QtGui import QVector4D
+    return QList[QVector4D]._cuteInside(address, self)
+
+  @m_isVolume.GET
+  def _getM_isVolume(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_isVolume'.
+    """
+    #  reads the data member bool CustomRenderItem::m_isVolume
+    return self.uglySide.call('ritual_get_16CustomRenderItem10m_isVolume')
+
+  @m_textureFormat.GET
+  def _getM_textureFormat(self) -> QImage.Format:
+    """
+    Reads Qt's data member 'QImage::Format
+    CustomRenderItem::m_textureFormat'.
+    """
+    #  reads the data member QImage::Format CustomRenderItem::m_textureFormat
+    return QImage.Format(self.uglySide.call(
+        'ritual_get_16CustomRenderItem15m_textureFormat',
+    ))
+
+  @m_sliceIndexX.GET
+  def _getM_sliceIndexX(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_sliceIndexX'.
+    """
+    #  reads the data member int CustomRenderItem::m_sliceIndexX
+    return self.uglySide.call('ritual_get_16CustomRenderItem13m_sliceIndexX')
+
+  @m_sliceIndexY.GET
+  def _getM_sliceIndexY(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_sliceIndexY'.
+    """
+    #  reads the data member int CustomRenderItem::m_sliceIndexY
+    return self.uglySide.call('ritual_get_16CustomRenderItem13m_sliceIndexY')
+
+  @m_sliceIndexZ.GET
+  def _getM_sliceIndexZ(self) -> int:
+    """
+    Reads Qt's data member 'int CustomRenderItem::m_sliceIndexZ'.
+    """
+    #  reads the data member int CustomRenderItem::m_sliceIndexZ
+    return self.uglySide.call('ritual_get_16CustomRenderItem13m_sliceIndexZ')
+
+  @m_sliceFractions.GET
+  def _getM_sliceFractions(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_sliceFractions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_sliceFractions
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem16m_sliceFractions',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_alphaMultiplier.GET
+  def _getM_alphaMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float CustomRenderItem::m_alphaMultiplier'.
+    """
+    #  reads the data member float CustomRenderItem::m_alphaMultiplier
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_alphaMultiplier',
+    )
+
+  @m_preserveOpacity.GET
+  def _getM_preserveOpacity(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_preserveOpacity'.
+    """
+    #  reads the data member bool CustomRenderItem::m_preserveOpacity
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_preserveOpacity',
+    )
+
+  @m_useHighDefShader.GET
+  def _getM_useHighDefShader(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_useHighDefShader'.
+    """
+    #  reads the data member bool CustomRenderItem::m_useHighDefShader
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem18m_useHighDefShader',
+    )
+
+  @m_minBounds.GET
+  def _getM_minBounds(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_minBounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_minBounds
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem11m_minBounds',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_maxBounds.GET
+  def _getM_maxBounds(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_maxBounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_maxBounds
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem11m_maxBounds',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_minBoundsNormal.GET
+  def _getM_minBoundsNormal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_minBoundsNormal' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_minBoundsNormal
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_minBoundsNormal',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_maxBoundsNormal.GET
+  def _getM_maxBoundsNormal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_maxBoundsNormal' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_maxBoundsNormal
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_maxBoundsNormal',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_drawSlices.GET
+  def _getM_drawSlices(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_drawSlices'.
+    """
+    #  reads the data member bool CustomRenderItem::m_drawSlices
+    return self.uglySide.call('ritual_get_16CustomRenderItem12m_drawSlices')
+
+  @m_drawSliceFrames.GET
+  def _getM_drawSliceFrames(self) -> bool:
+    """
+    Reads Qt's data member 'bool CustomRenderItem::m_drawSliceFrames'.
+    """
+    #  reads the data member bool CustomRenderItem::m_drawSliceFrames
+    return self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_drawSliceFrames',
+    )
+
+  @m_sliceFrameColor.GET
+  def _getM_sliceFrameColor(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D CustomRenderItem::m_sliceFrameColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector4D CustomRenderItem::m_sliceFrameColor
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem17m_sliceFrameColor',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_sliceFrameWidths.GET
+  def _getM_sliceFrameWidths(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_sliceFrameWidths'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_sliceFrameWidths
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem18m_sliceFrameWidths',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sliceFrameGaps.GET
+  def _getM_sliceFrameGaps(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D CustomRenderItem::m_sliceFrameGaps' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CustomRenderItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D CustomRenderItem::m_sliceFrameGaps
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem16m_sliceFrameGaps',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sliceFrameThicknesses.GET
+  def _getM_sliceFrameThicknesses(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    CustomRenderItem::m_sliceFrameThicknesses' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    CustomRenderItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      CustomRenderItem::m_sliceFrameThicknesses
+    address = self.uglySide.call(
+        'ritual_get_16CustomRenderItem23m_sliceFrameThicknesses',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def texture(self) -> int:
     """
@@ -694,6 +1199,538 @@ class CustomRenderItem(AbstractRenderItem):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_texture.SET
+  def _setM_texture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint CustomRenderItem::m_texture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_texture', value, int)
+    #  writes the data member GLuint CustomRenderItem::m_texture
+    self.uglySide.call('ritual_set_16CustomRenderItem9m_texture', value)
+
+  @m_scaling.SET
+  def _setM_scaling(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_scaling'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scaling', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_scaling
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem9m_scaling', self._valueOf(value),
+    )
+
+  @m_origScaling.SET
+  def _setM_origScaling(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_origScaling'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_origScaling', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_origScaling
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem13m_origScaling', self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_position
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem10m_position', self._valueOf(value),
+    )
+
+  @m_origPosition.SET
+  def _setM_origPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_origPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_origPosition', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_origPosition
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem14m_origPosition',
+        self._valueOf(value),
+    )
+
+  @m_positionAbsolute.SET
+  def _setM_positionAbsolute(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_positionAbsolute'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_positionAbsolute', value, bool)
+    #  writes the data member bool CustomRenderItem::m_positionAbsolute
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem18m_positionAbsolute', value,
+    )
+
+  @m_scalingAbsolute.SET
+  def _setM_scalingAbsolute(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_scalingAbsolute'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_scalingAbsolute', value, bool)
+    #  writes the data member bool CustomRenderItem::m_scalingAbsolute
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_scalingAbsolute', value,
+    )
+
+  @m_object.SET
+  def _setM_object(self, value: ObjectHelper) -> None:
+    """
+    Writes Qt's data member 'ObjectHelper * CustomRenderItem::m_object'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ObjectHelper
+    if not isinstance(value, (ObjectHelper, NoneType)):
+      raise TypeException('m_object', value, ObjectHelper, NoneType)
+    #  writes the data member ObjectHelper * CustomRenderItem::m_object
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem8m_object', self._addressOf(value),
+    )
+
+  @m_needBlend.SET
+  def _setM_needBlend(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_needBlend'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needBlend', value, bool)
+    #  writes the data member bool CustomRenderItem::m_needBlend
+    self.uglySide.call('ritual_set_16CustomRenderItem11m_needBlend', value)
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_visible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool CustomRenderItem::m_visible
+    self.uglySide.call('ritual_set_16CustomRenderItem9m_visible', value)
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_valid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool CustomRenderItem::m_valid
+    self.uglySide.call('ritual_set_16CustomRenderItem7m_valid', value)
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_index'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int CustomRenderItem::m_index
+    self.uglySide.call('ritual_set_16CustomRenderItem7m_index', value)
+
+  @m_shadowCasting.SET
+  def _setM_shadowCasting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_shadowCasting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_shadowCasting', value, bool)
+    #  writes the data member bool CustomRenderItem::m_shadowCasting
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem15m_shadowCasting', value,
+    )
+
+  @m_isFacingCamera.SET
+  def _setM_isFacingCamera(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_isFacingCamera'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFacingCamera', value, bool)
+    #  writes the data member bool CustomRenderItem::m_isFacingCamera
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem16m_isFacingCamera', value,
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QCustom3DItem) -> None:
+    """
+    Writes Qt's data member 'QCustom3DItem * CustomRenderItem::m_item'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCustom3DItem
+    if not isinstance(value, (QCustom3DItem, NoneType)):
+      raise TypeException('m_item', value, QCustom3DItem, NoneType)
+    #  writes the data member QCustom3DItem * CustomRenderItem::m_item
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem6m_item', self._addressOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: Abstract3DRenderer) -> None:
+    """
+    Writes Qt's data member 'Abstract3DRenderer *
+    CustomRenderItem::m_renderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Abstract3DRenderer
+    if not isinstance(value, (Abstract3DRenderer, NoneType)):
+      raise TypeException('m_renderer', value, Abstract3DRenderer, NoneType)
+    #  writes the data member Abstract3DRenderer *
+    #      CustomRenderItem::m_renderer
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem10m_renderer', self._addressOf(value),
+    )
+
+  @m_labelItem.SET
+  def _setM_labelItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_labelItem'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelItem', value, bool)
+    #  writes the data member bool CustomRenderItem::m_labelItem
+    self.uglySide.call('ritual_set_16CustomRenderItem11m_labelItem', value)
+
+  @m_textureWidth.SET
+  def _setM_textureWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_textureWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureWidth', value, int)
+    #  writes the data member int CustomRenderItem::m_textureWidth
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem14m_textureWidth', value,
+    )
+
+  @m_textureHeight.SET
+  def _setM_textureHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_textureHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureHeight', value, int)
+    #  writes the data member int CustomRenderItem::m_textureHeight
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem15m_textureHeight', value,
+    )
+
+  @m_textureDepth.SET
+  def _setM_textureDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_textureDepth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureDepth', value, int)
+    #  writes the data member int CustomRenderItem::m_textureDepth
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem14m_textureDepth', value,
+    )
+
+  @m_colorTable.SET
+  def _setM_colorTable(self, value: QList[QVector4D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector4D>
+    CustomRenderItem::m_colorTable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector4D](value)
+    if not isinstance(value, QList[QVector4D]):
+      raise TypeException('m_colorTable', value, QList[QVector4D])
+    #  writes the data member QList<QVector4D> CustomRenderItem::m_colorTable
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem12m_colorTable', self._valueOf(value),
+    )
+
+  @m_isVolume.SET
+  def _setM_isVolume(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_isVolume'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isVolume', value, bool)
+    #  writes the data member bool CustomRenderItem::m_isVolume
+    self.uglySide.call('ritual_set_16CustomRenderItem10m_isVolume', value)
+
+  @m_textureFormat.SET
+  def _setM_textureFormat(self, value: QImage.Format) -> None:
+    """
+    Writes Qt's data member 'QImage::Format
+    CustomRenderItem::m_textureFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QImage.Format):
+      raise TypeException('m_textureFormat', value, QImage.Format)
+    #  writes the data member QImage::Format
+    #      CustomRenderItem::m_textureFormat
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem15m_textureFormat', value.value,
+    )
+
+  @m_sliceIndexX.SET
+  def _setM_sliceIndexX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_sliceIndexX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceIndexX', value, int)
+    #  writes the data member int CustomRenderItem::m_sliceIndexX
+    self.uglySide.call('ritual_set_16CustomRenderItem13m_sliceIndexX', value)
+
+  @m_sliceIndexY.SET
+  def _setM_sliceIndexY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_sliceIndexY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceIndexY', value, int)
+    #  writes the data member int CustomRenderItem::m_sliceIndexY
+    self.uglySide.call('ritual_set_16CustomRenderItem13m_sliceIndexY', value)
+
+  @m_sliceIndexZ.SET
+  def _setM_sliceIndexZ(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int CustomRenderItem::m_sliceIndexZ'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceIndexZ', value, int)
+    #  writes the data member int CustomRenderItem::m_sliceIndexZ
+    self.uglySide.call('ritual_set_16CustomRenderItem13m_sliceIndexZ', value)
+
+  @m_sliceFractions.SET
+  def _setM_sliceFractions(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_sliceFractions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFractions', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_sliceFractions
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem16m_sliceFractions',
+        self._valueOf(value),
+    )
+
+  @m_alphaMultiplier.SET
+  def _setM_alphaMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float CustomRenderItem::m_alphaMultiplier'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_alphaMultiplier', value, int, float)
+    #  writes the data member float CustomRenderItem::m_alphaMultiplier
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_alphaMultiplier', value,
+    )
+
+  @m_preserveOpacity.SET
+  def _setM_preserveOpacity(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_preserveOpacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_preserveOpacity', value, bool)
+    #  writes the data member bool CustomRenderItem::m_preserveOpacity
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_preserveOpacity', value,
+    )
+
+  @m_useHighDefShader.SET
+  def _setM_useHighDefShader(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_useHighDefShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useHighDefShader', value, bool)
+    #  writes the data member bool CustomRenderItem::m_useHighDefShader
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem18m_useHighDefShader', value,
+    )
+
+  @m_minBounds.SET
+  def _setM_minBounds(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_minBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_minBounds', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_minBounds
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem11m_minBounds', self._valueOf(value),
+    )
+
+  @m_maxBounds.SET
+  def _setM_maxBounds(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_maxBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_maxBounds', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_maxBounds
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem11m_maxBounds', self._valueOf(value),
+    )
+
+  @m_minBoundsNormal.SET
+  def _setM_minBoundsNormal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_minBoundsNormal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_minBoundsNormal', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_minBoundsNormal
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_minBoundsNormal',
+        self._valueOf(value),
+    )
+
+  @m_maxBoundsNormal.SET
+  def _setM_maxBoundsNormal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_maxBoundsNormal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_maxBoundsNormal', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_maxBoundsNormal
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_maxBoundsNormal',
+        self._valueOf(value),
+    )
+
+  @m_drawSlices.SET
+  def _setM_drawSlices(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_drawSlices'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawSlices', value, bool)
+    #  writes the data member bool CustomRenderItem::m_drawSlices
+    self.uglySide.call('ritual_set_16CustomRenderItem12m_drawSlices', value)
+
+  @m_drawSliceFrames.SET
+  def _setM_drawSliceFrames(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CustomRenderItem::m_drawSliceFrames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawSliceFrames', value, bool)
+    #  writes the data member bool CustomRenderItem::m_drawSliceFrames
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_drawSliceFrames', value,
+    )
+
+  @m_sliceFrameColor.SET
+  def _setM_sliceFrameColor(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D CustomRenderItem::m_sliceFrameColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_sliceFrameColor', value, QVector4D)
+    #  writes the data member QVector4D CustomRenderItem::m_sliceFrameColor
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem17m_sliceFrameColor',
+        self._valueOf(value),
+    )
+
+  @m_sliceFrameWidths.SET
+  def _setM_sliceFrameWidths(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_sliceFrameWidths'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFrameWidths', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_sliceFrameWidths
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem18m_sliceFrameWidths',
+        self._valueOf(value),
+    )
+
+  @m_sliceFrameGaps.SET
+  def _setM_sliceFrameGaps(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D CustomRenderItem::m_sliceFrameGaps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFrameGaps', value, QVector3D)
+    #  writes the data member QVector3D CustomRenderItem::m_sliceFrameGaps
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem16m_sliceFrameGaps',
+        self._valueOf(value),
+    )
+
+  @m_sliceFrameThicknesses.SET
+  def _setM_sliceFrameThicknesses(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    CustomRenderItem::m_sliceFrameThicknesses'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFrameThicknesses', value, QVector3D)
+    #  writes the data member QVector3D
+    #      CustomRenderItem::m_sliceFrameThicknesses
+    self.uglySide.call(
+        'ritual_set_16CustomRenderItem23m_sliceFrameThicknesses',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setTexture(self, texture: int) -> None:
     """
@@ -1077,6 +2114,29 @@ class CustomRenderItem(AbstractRenderItem):
     #  void CustomRenderItem::setColorTable(const QList<QVector4D> &colors)
     self.uglySide.call(
         'ritual_ZN16CustomRenderItem13setColorTableERK5QListI9QVector4DE',
+        self._valueOf(colors),
+    )
+
+  @overload(QList['quint32'])
+  def setColorTable(self, colors: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void CustomRenderItem::setColorTable(const QList<QRgb>
+    &colors)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/customrenderitem.html#setColorTable
+
+    Parameters
+    ----------
+
+    colors : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void CustomRenderItem::setColorTable(const QList<QRgb> &colors)
+    self.uglySide.call(
+        'ritual_ZN16CustomRenderItem13setColorTableERK5QListIjE',
         self._valueOf(colors),
     )
 

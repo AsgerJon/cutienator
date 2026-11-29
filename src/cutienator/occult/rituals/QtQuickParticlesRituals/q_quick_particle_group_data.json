@@ -25,6 +25,30 @@
     ],
     "ritual_ZN23QQuickParticleGroupData15prepareRecyclerEP18QQuickParticleData": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN23QQuickParticleGroupDataC1ERKS_": ["address", "address"],
+    "ritual_get_23QQuickParticleGroupData5index": ["int", "address"],
+    "ritual_get_23QQuickParticleGroupData4data": ["address", "address"],
+    "ritual_set_23QQuickParticleGroupData4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickParticleGroupData8dataHeap": ["address", "address"],
+    "ritual_set_23QQuickParticleGroupData8dataHeap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickParticleGroupData6m_size": ["int", "address"],
+    "ritual_set_23QQuickParticleGroupData6m_size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuickParticleGroupData8m_system": ["address", "address"],
+    "ritual_set_23QQuickParticleGroupData8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuickParticleGroupData22m_latestAliveParticles": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuickParticleGroupData22m_latestAliveParticles": [
+      "nothing", "address", "address"
     ]
   }
 }

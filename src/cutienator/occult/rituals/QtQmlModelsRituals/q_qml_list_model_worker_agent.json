@@ -50,6 +50,18 @@
     ],
     "ritual_take_QQmlListModelWorkerAgent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQmlListModelWorkerAgent5m_ref": ["address", "address"],
+    "ritual_set_24QQmlListModelWorkerAgent5m_ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlListModelWorkerAgent6m_orig": ["address", "address"],
+    "ritual_set_24QQmlListModelWorkerAgent6m_orig": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlListModelWorkerAgent6m_copy": ["address", "address"],
+    "ritual_set_24QQmlListModelWorkerAgent6m_copy": [
+      "nothing", "address", "address"
     ]
   }
 }

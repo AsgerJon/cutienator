@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -47,8 +50,10 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   can call so far, 16 names in all: 'popFront', 'squeezeFirst', 'append',
   'prepend', 'read', 'readAll', 'readPointer', 'advanceReadPointer', 'clear',
   'byteAmount', 'bufferCount', 'isEmpty', 'sizeNextBlock', '__getitem__',
-  'canReadLine', 'last'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'canReadLine', 'last'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QByteDataBuffer that Python can read
+  are attributes, 3 in all: 'buffers', 'bufferCompleteSize', 'firstPos'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +64,9 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
     has no way to hand over yet.
   - Qt's 'void QByteDataBuffer::prepend(QByteArray &&bd)': takes a type
     Python has no way to hand over yet.
-  - Qt's 'qint64 QByteDataBuffer::read(char *dst, qint64 amount)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QByteDataBuffer::read(char *dst, qint64 amount)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'char QByteDataBuffer::getChar()': gives a single letter as C has
     it.
   - Qt's 'QByteDataBuffer::~QByteDataBuffer()': the destructor: Python
@@ -129,12 +135,51 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QByteDataBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  buffers = Field()
+  bufferCompleteSize = Field()
+  firstPos = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @buffers.GET
+  def _getBuffers(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray> QByteDataBuffer::buffers' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QByteDataBuffer. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QByteArray> QByteDataBuffer::buffers
+    address = self.uglySide.call('ritual_get_15QByteDataBuffer7buffers')
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @bufferCompleteSize.GET
+  def _getBufferCompleteSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QByteDataBuffer::bufferCompleteSize'.
+    """
+    #  reads the data member qint64 QByteDataBuffer::bufferCompleteSize
+    return self.uglySide.call(
+        'ritual_get_15QByteDataBuffer18bufferCompleteSize',
+    )
+
+  @firstPos.GET
+  def _getFirstPos(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QByteDataBuffer::firstPos'.
+    """
+    #  reads the data member qint64 QByteDataBuffer::firstPos
+    return self.uglySide.call('ritual_get_15QByteDataBuffer8firstPos')
 
   def readPointer(self) -> QByteArrayView:
     """
@@ -221,6 +266,46 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @buffers.SET
+  def _setBuffers(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray> QByteDataBuffer::buffers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('buffers', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray> QByteDataBuffer::buffers
+    self.uglySide.call(
+        'ritual_set_15QByteDataBuffer7buffers', self._valueOf(value),
+    )
+
+  @bufferCompleteSize.SET
+  def _setBufferCompleteSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QByteDataBuffer::bufferCompleteSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bufferCompleteSize', value, int)
+    #  writes the data member qint64 QByteDataBuffer::bufferCompleteSize
+    self.uglySide.call(
+        'ritual_set_15QByteDataBuffer18bufferCompleteSize', value,
+    )
+
+  @firstPos.SET
+  def _setFirstPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QByteDataBuffer::firstPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('firstPos', value, int)
+    #  writes the data member qint64 QByteDataBuffer::firstPos
+    self.uglySide.call('ritual_set_15QByteDataBuffer8firstPos', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -228,6 +313,18 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QByteDataBuffer:
+    """
+    Gives a new QByteDataBuffer made by Qt's copy constructor: a C++
+    QByteDataBuffer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QByteDataBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QByteDataBuffer:
+    """As '__copy__': C++ copies a QByteDataBuffer whole."""
+    return QByteDataBuffer(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> Optional[QByteArray]:
@@ -257,6 +354,41 @@ class QByteDataBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QByteDataBuffer::QByteDataBuffer()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytedatabuffer.html#QByteDataBuffer
+    """
+    #  QByteDataBuffer::QByteDataBuffer()
+    self._noteCreation(QByteDataBuffer, lambda: Rituals.call(
+        'ritual_ZN15QByteDataBufferC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QByteDataBuffer) -> None:
+    """
+    Notes what was given, for Qt's 'QByteDataBuffer::QByteDataBuffer(const
+    QByteDataBuffer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbytedatabuffer.html#QByteDataBuffer
+
+    Parameters
+    ----------
+
+    other : QByteDataBuffer
+      Passed on as a value: Qt reads the C++ QByteDataBuffer, which stays
+      Python's own.
+    """
+    #  QByteDataBuffer::QByteDataBuffer(const QByteDataBuffer &other)
+    self._noteCreation(QByteDataBuffer, lambda: Rituals.call(
+        'ritual_ZN15QByteDataBufferC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

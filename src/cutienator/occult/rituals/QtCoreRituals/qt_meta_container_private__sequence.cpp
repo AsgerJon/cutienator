@@ -269,3 +269,15 @@ QtMetaContainerPrivate::Sequence * ritual_ZN22QtMetaContainerPrivate8SequenceC2I
     QList<QVariant> *p) {
   return new QtMetaContainerPrivate::Sequence(p);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMetaContainerPrivate::Sequence::Sequence(const
+//      QtMetaContainerPrivate::Sequence &other)
+extern "C" Q_DECL_EXPORT
+QtMetaContainerPrivate::Sequence *ritual_ZN22QtMetaContainerPrivate8SequenceC1ERKS0_(
+    const QtMetaContainerPrivate::Sequence *other) {
+  return new QtMetaContainerPrivate::Sequence(*other);
+}

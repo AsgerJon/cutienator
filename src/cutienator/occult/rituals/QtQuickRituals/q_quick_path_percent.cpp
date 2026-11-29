@@ -76,3 +76,27 @@ void ritual_ZN17QQuickPathPercent12valueChangedEv(QQuickPathPercent *self) {
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member qreal QQuickPathPercent::_value
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickPathPercent6_value(QQuickPathPercent *self) {
+  return self->_value;
+}
+
+//  writes the data member qreal QQuickPathPercent::_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPercent6_value(
+    QQuickPathPercent *self,
+    qreal value) {
+  self->_value = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

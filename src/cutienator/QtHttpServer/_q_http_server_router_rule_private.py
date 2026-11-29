@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QHttpServerRequest
 
 
 class QHttpServerRouterRulePrivate(CuteMixin, metaclass=MetaCute):
@@ -26,8 +32,10 @@ class QHttpServerRouterRulePrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QHttpServerRouterRulePrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QHttpServerRouterRulePrivate yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QHttpServerRouterRulePrivate that Python can read are attributes, 3 in all:
+  'pathPattern', 'methods', 'pathRegexp'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -59,6 +67,14 @@ class QHttpServerRouterRulePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerRouterRulePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  pathPattern = Field()
+  methods = Field()
+  pathRegexp = Field()
 
   #  Virtual Variables
 
@@ -66,9 +82,97 @@ class QHttpServerRouterRulePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pathPattern.GET
+  def _getPathPattern(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHttpServerRouterRulePrivate::pathPattern'.
+    """
+    #  reads the data member QString
+    #      QHttpServerRouterRulePrivate::pathPattern
+    return self.uglySide.call(
+        'ritual_get_28QHttpServerRouterRulePrivate11pathPattern',
+    )
+
+  @methods.GET
+  def _getMethods(self) -> QHttpServerRequest.Methods:
+    """
+    Reads Qt's data member 'QHttpServerRequest::Methods
+    QHttpServerRouterRulePrivate::methods'.
+    """
+    #  reads the data member QHttpServerRequest::Methods
+    #      QHttpServerRouterRulePrivate::methods
+    return QHttpServerRequest.Methods(self.uglySide.call(
+        'ritual_get_28QHttpServerRouterRulePrivate7methods',
+    ))
+
+  @pathRegexp.GET
+  def _getPathRegexp(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    QHttpServerRouterRulePrivate::pathRegexp' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHttpServerRouterRulePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRegularExpression
+    #      QHttpServerRouterRulePrivate::pathRegexp
+    address = self.uglySide.call(
+        'ritual_get_28QHttpServerRouterRulePrivate10pathRegexp',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pathPattern.SET
+  def _setPathPattern(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpServerRouterRulePrivate::pathPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('pathPattern', value, str)
+    #  writes the data member QString
+    #      QHttpServerRouterRulePrivate::pathPattern
+    self.uglySide.call(
+        'ritual_set_28QHttpServerRouterRulePrivate11pathPattern', value,
+    )
+
+  @methods.SET
+  def _setMethods(self, value: QHttpServerRequest.Methods) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequest::Methods
+    QHttpServerRouterRulePrivate::methods'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpServerRequest.Methods):
+      raise TypeException('methods', value, QHttpServerRequest.Methods)
+    #  writes the data member QHttpServerRequest::Methods
+    #      QHttpServerRouterRulePrivate::methods
+    self.uglySide.call(
+        'ritual_set_28QHttpServerRouterRulePrivate7methods', value.value,
+    )
+
+  @pathRegexp.SET
+  def _setPathRegexp(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    QHttpServerRouterRulePrivate::pathRegexp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('pathRegexp', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      QHttpServerRouterRulePrivate::pathRegexp
+    self.uglySide.call(
+        'ritual_set_28QHttpServerRouterRulePrivate10pathRegexp',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -81,6 +185,21 @@ class QHttpServerRouterRulePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerRouterRulePrivate::QHttpServerRouterRulePrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverrouterruleprivate.html
+    """
+    #  QHttpServerRouterRulePrivate::QHttpServerRouterRulePrivate()
+    self._noteCreation(QHttpServerRouterRulePrivate, lambda: Rituals.call(
+        'ritual_ZN28QHttpServerRouterRulePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

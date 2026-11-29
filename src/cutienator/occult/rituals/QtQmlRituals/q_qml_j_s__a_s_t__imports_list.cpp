@@ -279,3 +279,56 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST11ImportsList18lastSourceLocati
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ImportsList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ImportsList::importSpecifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST11ImportsList20importSpecifierToken(
+    QQmlJS::AST::ImportsList *self) {
+  return &self->importSpecifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ImportsList::importSpecifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11ImportsList20importSpecifierToken(
+    QQmlJS::AST::ImportsList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importSpecifierToken = *value;
+}
+
+//  reads the data member ImportSpecifier *
+//      QQmlJS::AST::ImportsList::importSpecifier
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ImportSpecifier *ritual_get_6QQmlJS3AST11ImportsList15importSpecifier(
+    QQmlJS::AST::ImportsList *self) {
+  return self->importSpecifier;
+}
+
+//  writes the data member ImportSpecifier *
+//      QQmlJS::AST::ImportsList::importSpecifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11ImportsList15importSpecifier(
+    QQmlJS::AST::ImportsList *self,
+    QQmlJS::AST::ImportSpecifier *value) {
+  self->importSpecifier = value;
+}
+
+//  reads the data member ImportsList * QQmlJS::AST::ImportsList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ImportsList *ritual_get_6QQmlJS3AST11ImportsList4next(
+    QQmlJS::AST::ImportsList *self) {
+  return self->next;
+}
+
+//  writes the data member ImportsList * QQmlJS::AST::ImportsList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST11ImportsList4next(
+    QQmlJS::AST::ImportsList *self,
+    QQmlJS::AST::ImportsList *value) {
+  self->next = value;
+}

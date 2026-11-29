@@ -101,3 +101,24 @@ bool ritual_own_ZN27QQuickEyeDropperEventFilter11eventFilterEP7QObjectP6QEvent(
       obj,
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPoint QQuickEyeDropperEventFilter::m_lastPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_27QQuickEyeDropperEventFilter14m_lastPosition(
+    QQuickEyeDropperEventFilter *self) {
+  return &self->m_lastPosition;
+}
+
+//  writes the data member QPoint QQuickEyeDropperEventFilter::m_lastPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickEyeDropperEventFilter14m_lastPosition(
+    QQuickEyeDropperEventFilter *self,
+    const QPoint *value) {
+  self->m_lastPosition = *value;
+}

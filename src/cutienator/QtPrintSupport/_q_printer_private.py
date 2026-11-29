@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,8 +55,12 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPrinterPrivate that has a ritual and that Python
   can call so far, 9 names in all: 'q_func', 'get', 'init',
   'findValidPrinter', 'initEngines', 'changeEngines', 'setPreviewMode',
-  'previewMode', 'setProperty'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'previewMode', 'setProperty'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QPrinterPrivate that Python can read
+  are attributes, 13 in all: 'printerMode', 'outputFormat', 'printEngine',
+  'paintEngine', 'realPrintEngine', 'realPaintEngine', 'previewEngine',
+  'q_ptr', 'printRange', 'use_default_engine', 'had_default_engines',
+  'validPrinter', 'hasCustomPageMargins'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -140,12 +147,168 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPrinterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  printerMode = Field()
+  outputFormat = Field()
+  printEngine = Field()
+  paintEngine = Field()
+  realPrintEngine = Field()
+  realPaintEngine = Field()
+  previewEngine = Field()
+  q_ptr = Field()
+  printRange = Field()
+  use_default_engine = Field()
+  had_default_engines = Field()
+  validPrinter = Field()
+  hasCustomPageMargins = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @printerMode.GET
+  def _getPrinterMode(self) -> QPrinter.PrinterMode:
+    """
+    Reads Qt's data member 'QPrinter::PrinterMode
+    QPrinterPrivate::printerMode'.
+    """
+    #  reads the data member QPrinter::PrinterMode
+    #      QPrinterPrivate::printerMode
+    return QPrinter.PrinterMode(self.uglySide.call(
+        'ritual_get_15QPrinterPrivate11printerMode',
+    ))
+
+  @outputFormat.GET
+  def _getOutputFormat(self) -> QPrinter.OutputFormat:
+    """
+    Reads Qt's data member 'QPrinter::OutputFormat
+    QPrinterPrivate::outputFormat'.
+    """
+    #  reads the data member QPrinter::OutputFormat
+    #      QPrinterPrivate::outputFormat
+    return QPrinter.OutputFormat(self.uglySide.call(
+        'ritual_get_15QPrinterPrivate12outputFormat',
+    ))
+
+  @printEngine.GET
+  def _getPrintEngine(self) -> Optional[QPrintEngine]:
+    """
+    Reads Qt's data member 'QPrintEngine * QPrinterPrivate::printEngine'.
+    """
+    #  reads the data member QPrintEngine * QPrinterPrivate::printEngine
+    address = self.uglySide.call('ritual_get_15QPrinterPrivate11printEngine')
+    return QPrintEngine._cuteAt(address)
+
+  @paintEngine.GET
+  def _getPaintEngine(self) -> Optional[QPaintEngine]:
+    """
+    Reads Qt's data member 'QPaintEngine * QPrinterPrivate::paintEngine'.
+    """
+    #  reads the data member QPaintEngine * QPrinterPrivate::paintEngine
+    address = self.uglySide.call('ritual_get_15QPrinterPrivate11paintEngine')
+    from ..QtGui import QPaintEngine
+    return QPaintEngine._cuteAt(address)
+
+  @realPrintEngine.GET
+  def _getRealPrintEngine(self) -> Optional[QPrintEngine]:
+    """
+    Reads Qt's data member 'QPrintEngine * QPrinterPrivate::realPrintEngine'.
+    """
+    #  reads the data member QPrintEngine * QPrinterPrivate::realPrintEngine
+    address = self.uglySide.call(
+        'ritual_get_15QPrinterPrivate15realPrintEngine',
+    )
+    return QPrintEngine._cuteAt(address)
+
+  @realPaintEngine.GET
+  def _getRealPaintEngine(self) -> Optional[QPaintEngine]:
+    """
+    Reads Qt's data member 'QPaintEngine * QPrinterPrivate::realPaintEngine'.
+    """
+    #  reads the data member QPaintEngine * QPrinterPrivate::realPaintEngine
+    address = self.uglySide.call(
+        'ritual_get_15QPrinterPrivate15realPaintEngine',
+    )
+    from ..QtGui import QPaintEngine
+    return QPaintEngine._cuteAt(address)
+
+  @previewEngine.GET
+  def _getPreviewEngine(self) -> Optional[QPreviewPaintEngine]:
+    """
+    Reads Qt's data member 'QPreviewPaintEngine *
+    QPrinterPrivate::previewEngine'.
+    """
+    #  reads the data member QPreviewPaintEngine *
+    #      QPrinterPrivate::previewEngine
+    address = self.uglySide.call(
+        'ritual_get_15QPrinterPrivate13previewEngine',
+    )
+    from . import QPreviewPaintEngine
+    return QPreviewPaintEngine._cuteAt(address)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QPrinter]:
+    """
+    Reads Qt's data member 'QPrinter * QPrinterPrivate::q_ptr'.
+    """
+    #  reads the data member QPrinter * QPrinterPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_15QPrinterPrivate5q_ptr')
+    return QPrinter._cuteAt(address)
+
+  @printRange.GET
+  def _getPrintRange(self) -> QPrinter.PrintRange:
+    """
+    Reads Qt's data member 'QPrinter::PrintRange
+    QPrinterPrivate::printRange'.
+    """
+    #  reads the data member QPrinter::PrintRange QPrinterPrivate::printRange
+    return QPrinter.PrintRange(self.uglySide.call(
+        'ritual_get_15QPrinterPrivate10printRange',
+    ))
+
+  @use_default_engine.GET
+  def _getUse_default_engine(self) -> int:
+    """
+    Reads Qt's data member 'uint QPrinterPrivate::use_default_engine'.
+    """
+    #  reads the data member uint QPrinterPrivate::use_default_engine
+    return self.uglySide.call(
+        'ritual_get_15QPrinterPrivate18use_default_engine',
+    )
+
+  @had_default_engines.GET
+  def _getHad_default_engines(self) -> int:
+    """
+    Reads Qt's data member 'uint QPrinterPrivate::had_default_engines'.
+    """
+    #  reads the data member uint QPrinterPrivate::had_default_engines
+    return self.uglySide.call(
+        'ritual_get_15QPrinterPrivate19had_default_engines',
+    )
+
+  @validPrinter.GET
+  def _getValidPrinter(self) -> int:
+    """
+    Reads Qt's data member 'uint QPrinterPrivate::validPrinter'.
+    """
+    #  reads the data member uint QPrinterPrivate::validPrinter
+    return self.uglySide.call('ritual_get_15QPrinterPrivate12validPrinter')
+
+  @hasCustomPageMargins.GET
+  def _getHasCustomPageMargins(self) -> int:
+    """
+    Reads Qt's data member 'uint QPrinterPrivate::hasCustomPageMargins'.
+    """
+    #  reads the data member uint QPrinterPrivate::hasCustomPageMargins
+    return self.uglySide.call(
+        'ritual_get_15QPrinterPrivate20hasCustomPageMargins',
+    )
 
   def previewMode(self) -> bool:
     """
@@ -159,6 +322,191 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @printerMode.SET
+  def _setPrinterMode(self, value: QPrinter.PrinterMode) -> None:
+    """
+    Writes Qt's data member 'QPrinter::PrinterMode
+    QPrinterPrivate::printerMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPrinter.PrinterMode):
+      raise TypeException('printerMode', value, QPrinter.PrinterMode)
+    #  writes the data member QPrinter::PrinterMode
+    #      QPrinterPrivate::printerMode
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate11printerMode', value.value,
+    )
+
+  @outputFormat.SET
+  def _setOutputFormat(self, value: QPrinter.OutputFormat) -> None:
+    """
+    Writes Qt's data member 'QPrinter::OutputFormat
+    QPrinterPrivate::outputFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPrinter.OutputFormat):
+      raise TypeException('outputFormat', value, QPrinter.OutputFormat)
+    #  writes the data member QPrinter::OutputFormat
+    #      QPrinterPrivate::outputFormat
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate12outputFormat', value.value,
+    )
+
+  @printEngine.SET
+  def _setPrintEngine(self, value: QPrintEngine) -> None:
+    """
+    Writes Qt's data member 'QPrintEngine * QPrinterPrivate::printEngine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPrintEngine, NoneType)):
+      raise TypeException('printEngine', value, QPrintEngine, NoneType)
+    #  writes the data member QPrintEngine * QPrinterPrivate::printEngine
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate11printEngine',
+        self._addressOf(value, 'QPrintEngine'),
+    )
+
+  @paintEngine.SET
+  def _setPaintEngine(self, value: QPaintEngine) -> None:
+    """
+    Writes Qt's data member 'QPaintEngine * QPrinterPrivate::paintEngine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintEngine
+    if not isinstance(value, (QPaintEngine, NoneType)):
+      raise TypeException('paintEngine', value, QPaintEngine, NoneType)
+    #  writes the data member QPaintEngine * QPrinterPrivate::paintEngine
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate11paintEngine', self._addressOf(value),
+    )
+
+  @realPrintEngine.SET
+  def _setRealPrintEngine(self, value: QPrintEngine) -> None:
+    """
+    Writes Qt's data member 'QPrintEngine *
+    QPrinterPrivate::realPrintEngine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPrintEngine, NoneType)):
+      raise TypeException('realPrintEngine', value, QPrintEngine, NoneType)
+    #  writes the data member QPrintEngine * QPrinterPrivate::realPrintEngine
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate15realPrintEngine',
+        self._addressOf(value, 'QPrintEngine'),
+    )
+
+  @realPaintEngine.SET
+  def _setRealPaintEngine(self, value: QPaintEngine) -> None:
+    """
+    Writes Qt's data member 'QPaintEngine *
+    QPrinterPrivate::realPaintEngine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintEngine
+    if not isinstance(value, (QPaintEngine, NoneType)):
+      raise TypeException('realPaintEngine', value, QPaintEngine, NoneType)
+    #  writes the data member QPaintEngine * QPrinterPrivate::realPaintEngine
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate15realPaintEngine',
+        self._addressOf(value),
+    )
+
+  @previewEngine.SET
+  def _setPreviewEngine(self, value: QPreviewPaintEngine) -> None:
+    """
+    Writes Qt's data member 'QPreviewPaintEngine *
+    QPrinterPrivate::previewEngine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPreviewPaintEngine
+    if not isinstance(value, (QPreviewPaintEngine, NoneType)):
+      raise TypeException(
+          'previewEngine', value, QPreviewPaintEngine, NoneType)
+    #  writes the data member QPreviewPaintEngine *
+    #      QPrinterPrivate::previewEngine
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate13previewEngine',
+        self._addressOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QPrinter) -> None:
+    """
+    Writes Qt's data member 'QPrinter * QPrinterPrivate::q_ptr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPrinter, NoneType)):
+      raise TypeException('q_ptr', value, QPrinter, NoneType)
+    #  writes the data member QPrinter * QPrinterPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @printRange.SET
+  def _setPrintRange(self, value: QPrinter.PrintRange) -> None:
+    """
+    Writes Qt's data member 'QPrinter::PrintRange
+    QPrinterPrivate::printRange'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPrinter.PrintRange):
+      raise TypeException('printRange', value, QPrinter.PrintRange)
+    #  writes the data member QPrinter::PrintRange
+    #      QPrinterPrivate::printRange
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate10printRange', value.value,
+    )
+
+  @use_default_engine.SET
+  def _setUse_default_engine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPrinterPrivate::use_default_engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('use_default_engine', value, int)
+    #  writes the data member uint QPrinterPrivate::use_default_engine
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate18use_default_engine', value,
+    )
+
+  @had_default_engines.SET
+  def _setHad_default_engines(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPrinterPrivate::had_default_engines'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('had_default_engines', value, int)
+    #  writes the data member uint QPrinterPrivate::had_default_engines
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate19had_default_engines', value,
+    )
+
+  @validPrinter.SET
+  def _setValidPrinter(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPrinterPrivate::validPrinter'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('validPrinter', value, int)
+    #  writes the data member uint QPrinterPrivate::validPrinter
+    self.uglySide.call('ritual_set_15QPrinterPrivate12validPrinter', value)
+
+  @hasCustomPageMargins.SET
+  def _setHasCustomPageMargins(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPrinterPrivate::hasCustomPageMargins'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasCustomPageMargins', value, int)
+    #  writes the data member uint QPrinterPrivate::hasCustomPageMargins
+    self.uglySide.call(
+        'ritual_set_15QPrinterPrivate20hasCustomPageMargins', value,
+    )
 
   @overload(bool)
   def setPreviewMode(self, enable: bool) -> None:
@@ -218,6 +566,18 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPrinterPrivate:
+    """
+    Gives a new QPrinterPrivate made by Qt's copy constructor: a C++
+    QPrinterPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPrinterPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPrinterPrivate:
+    """As '__copy__': C++ copies a QPrinterPrivate whole."""
+    return QPrinterPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +602,27 @@ class QPrinterPrivate(CuteMixin, metaclass=MetaCute):
     #  QPrinterPrivate::QPrinterPrivate(QPrinter *printer)
     self._noteCreation(QPrinterPrivate, lambda: Rituals.call(
         'ritual_ZN15QPrinterPrivateC1EP8QPrinter', self._addressOf(printer),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPrinterPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QPrinterPrivate::QPrinterPrivate(const
+    QPrinterPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qprinterprivate.html#QPrinterPrivate
+
+    Parameters
+    ----------
+
+    other : QPrinterPrivate
+      Passed on as a value: Qt reads the C++ QPrinterPrivate, which stays
+      Python's own.
+    """
+    #  QPrinterPrivate::QPrinterPrivate(const QPrinterPrivate &other)
+    self._noteCreation(QPrinterPrivate, lambda: Rituals.call(
+        'ritual_ZN15QPrinterPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -38,3 +38,81 @@ void ritual_ZN15QDateTimeParser9StateNodeD1Ev(
 
 #endif  // QT_CONFIG(datetimeparser)
 #endif  // QT_CONFIG(datetimeparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeparser)
+#if QT_CONFIG(datetimeparser)
+
+//  QDateTimeParser::StateNode::StateNode(const QDateTimeParser::StateNode
+//      &other)
+extern "C" Q_DECL_EXPORT
+QDateTimeParser::StateNode *ritual_ZN15QDateTimeParser9StateNodeC1ERKS0_(
+    const QDateTimeParser::StateNode *other) {
+  return new QDateTimeParser::StateNode(*other);
+}
+
+//  reads the data member QDateTime QDateTimeParser::StateNode::value
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_15QDateTimeParser9StateNode5value(
+    QDateTimeParser::StateNode *self) {
+  return &self->value;
+}
+
+//  writes the data member QDateTime QDateTimeParser::StateNode::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser9StateNode5value(
+    QDateTimeParser::StateNode *self,
+    const QDateTime *value) {
+  self->value = *value;
+}
+
+//  reads the data member State QDateTimeParser::StateNode::state
+extern "C" Q_DECL_EXPORT
+QDateTimeParser::State ritual_get_15QDateTimeParser9StateNode5state(
+    QDateTimeParser::StateNode *self) {
+  return self->state;
+}
+
+//  writes the data member State QDateTimeParser::StateNode::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser9StateNode5state(
+    QDateTimeParser::StateNode *self,
+    QDateTimeParser::State value) {
+  self->state = value;
+}
+
+//  reads the data member int QDateTimeParser::StateNode::padded
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser9StateNode6padded(
+    QDateTimeParser::StateNode *self) {
+  return self->padded;
+}
+
+//  writes the data member int QDateTimeParser::StateNode::padded
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser9StateNode6padded(
+    QDateTimeParser::StateNode *self,
+    int value) {
+  self->padded = value;
+}
+
+//  reads the data member bool QDateTimeParser::StateNode::conflicts
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDateTimeParser9StateNode9conflicts(
+    QDateTimeParser::StateNode *self) {
+  return self->conflicts;
+}
+
+//  writes the data member bool QDateTimeParser::StateNode::conflicts
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser9StateNode9conflicts(
+    QDateTimeParser::StateNode *self,
+    bool value) {
+  self->conflicts = value;
+}
+
+#endif  // QT_CONFIG(datetimeparser)
+#endif  // QT_CONFIG(datetimeparser)

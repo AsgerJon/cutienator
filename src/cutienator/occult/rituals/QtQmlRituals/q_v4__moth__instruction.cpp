@@ -12,3 +12,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV44Moth11InstructionD1Ev(QV4::Moth::Instruction *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instruction::Instruction(const QV4::Moth::Instruction &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instruction *ritual_ZN3QV44Moth11InstructionC1ERKS1_(
+    const QV4::Moth::Instruction *other) {
+  return new QV4::Moth::Instruction(*other);
+}

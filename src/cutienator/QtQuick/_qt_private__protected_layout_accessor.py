@@ -20,6 +20,8 @@ from worktoy.dispatch import overload
 from ..QtGui import QAbstractTextDocumentLayout
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtGui import QTextCharFormat
 
 
@@ -40,6 +42,12 @@ class ProtectedLayoutAccessor(QAbstractTextDocumentLayout):
   be made from Python: one comes out of a function of another class that
   gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -54,6 +62,9 @@ class ProtectedLayoutAccessor(QAbstractTextDocumentLayout):
   - Qt tells when it has removed the C++ QtPrivate::ProtectedLayoutAccessor.
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QtPrivate::ProtectedLayoutAccessor that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +111,22 @@ class ProtectedLayoutAccessor(QAbstractTextDocumentLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QtPrivate::ProtectedLayoutAccessor::ProtectedLayoutAccessor()': the
+    compiler refuses its ritual as it would be written here: call to
+    implicitly-deleted default constructor of
+    'CuteQtPrivate_ProtectedLayoutAccessor'.
+    """
+    raise NotImplementedError(
+        "'QtPrivate.ProtectedLayoutAccessor.__init__' has no cute function "
+        "yet. Qt's "
+        "'QtPrivate::ProtectedLayoutAccessor::ProtectedLayoutAccessor()': "
+        "the compiler refuses its ritual as it would be written here: call "
+        "to implicitly-deleted default constructor of "
+        "'CuteQtPrivate_ProtectedLayoutAccessor'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

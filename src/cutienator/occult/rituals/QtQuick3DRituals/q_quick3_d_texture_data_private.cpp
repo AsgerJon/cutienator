@@ -74,3 +74,102 @@ bool ritual_take_QQuick3DTextureDataPrivate(
     void *call) {
   return static_cast<CuteQQuick3DTextureDataPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QByteArray QQuick3DTextureDataPrivate::textureData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QQuick3DTextureDataPrivate11textureData(
+    QQuick3DTextureDataPrivate *self) {
+  return &self->textureData;
+}
+
+//  writes the data member QByteArray QQuick3DTextureDataPrivate::textureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DTextureDataPrivate11textureData(
+    QQuick3DTextureDataPrivate *self,
+    const QByteArray *value) {
+  self->textureData = *value;
+}
+
+//  reads the data member QSize QQuick3DTextureDataPrivate::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_26QQuick3DTextureDataPrivate4size(
+    QQuick3DTextureDataPrivate *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize QQuick3DTextureDataPrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DTextureDataPrivate4size(
+    QQuick3DTextureDataPrivate *self,
+    const QSize *value) {
+  self->size = *value;
+}
+
+//  reads the data member int QQuick3DTextureDataPrivate::depth
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DTextureDataPrivate5depth(
+    QQuick3DTextureDataPrivate *self) {
+  return self->depth;
+}
+
+//  writes the data member int QQuick3DTextureDataPrivate::depth
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DTextureDataPrivate5depth(
+    QQuick3DTextureDataPrivate *self,
+    int value) {
+  self->depth = value;
+}
+
+//  reads the data member QQuick3DTextureData::Format
+//      QQuick3DTextureDataPrivate::format
+extern "C" Q_DECL_EXPORT
+QQuick3DTextureData::Format ritual_get_26QQuick3DTextureDataPrivate6format(
+    QQuick3DTextureDataPrivate *self) {
+  return self->format;
+}
+
+//  writes the data member QQuick3DTextureData::Format
+//      QQuick3DTextureDataPrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DTextureDataPrivate6format(
+    QQuick3DTextureDataPrivate *self,
+    QQuick3DTextureData::Format value) {
+  self->format = value;
+}
+
+//  reads the data member bool QQuick3DTextureDataPrivate::hasTransparency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DTextureDataPrivate15hasTransparency(
+    QQuick3DTextureDataPrivate *self) {
+  return self->hasTransparency;
+}
+
+//  writes the data member bool QQuick3DTextureDataPrivate::hasTransparency
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DTextureDataPrivate15hasTransparency(
+    QQuick3DTextureDataPrivate *self,
+    bool value) {
+  self->hasTransparency = value;
+}
+
+//  reads the data member bool QQuick3DTextureDataPrivate::textureDataDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuick3DTextureDataPrivate16textureDataDirty(
+    QQuick3DTextureDataPrivate *self) {
+  return self->textureDataDirty;
+}
+
+//  writes the data member bool QQuick3DTextureDataPrivate::textureDataDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DTextureDataPrivate16textureDataDirty(
+    QQuick3DTextureDataPrivate *self,
+    bool value) {
+  self->textureDataDirty = value;
+}

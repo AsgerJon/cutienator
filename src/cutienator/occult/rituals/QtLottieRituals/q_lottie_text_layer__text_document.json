@@ -5,6 +5,44 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QLottieTextLayer12TextDocumentD1Ev": ["nothing", "address"]
+    "ritual_ZN16QLottieTextLayer12TextDocumentD1Ev": ["nothing", "address"],
+    "ritual_ZN16QLottieTextLayer12TextDocumentC1Ev": ["address"],
+    "ritual_ZN16QLottieTextLayer12TextDocumentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QLottieTextLayer12TextDocument4text": ["text", "address"],
+    "ritual_set_16QLottieTextLayer12TextDocument4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QLottieTextLayer12TextDocument10fontFamily": [
+      "text", "address"
+    ],
+    "ritual_set_16QLottieTextLayer12TextDocument10fontFamily": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QLottieTextLayer12TextDocument8fontSize": [
+      "double", "address"
+    ],
+    "ritual_set_16QLottieTextLayer12TextDocument8fontSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QLottieTextLayer12TextDocument9fillColor": [
+      "address", "address"
+    ],
+    "ritual_set_16QLottieTextLayer12TextDocument9fillColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLottieTextLayer12TextDocument13justification": [
+      "int", "address"
+    ],
+    "ritual_set_16QLottieTextLayer12TextDocument13justification": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieTextLayer12TextDocument8tracking": [
+      "double", "address"
+    ],
+    "ritual_set_16QLottieTextLayer12TextDocument8tracking": [
+      "nothing", "address", "double"
+    ]
   }
 }

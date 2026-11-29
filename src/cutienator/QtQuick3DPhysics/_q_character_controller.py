@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, WAIT
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class QCharacterController(QAbstractPhysicsBody):
   'setEnableShapeHitCallback', 'movementChanged', 'gravityChanged',
   'midAirControlChanged', 'collisionsChanged',
   'enableShapeHitCallbackChanged', 'shapeHit'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QCharacterController that
+  Python can read are attributes, 8 in all: 'm_movement', 'm_gravity',
+  'm_midAirControl', 'm_freeFallVelocity', 'm_teleportPosition',
+  'm_teleport', 'm_collisions', 'm_enableShapeHitCallback'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +180,130 @@ class QCharacterController(QAbstractPhysicsBody):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCharacterController, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_movement = Field()
+  m_gravity = Field()
+  m_midAirControl = Field()
+  m_freeFallVelocity = Field()
+  m_teleportPosition = Field()
+  m_teleport = Field()
+  m_collisions = Field()
+  m_enableShapeHitCallback = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_movement.GET
+  def _getM_movement(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QCharacterController::m_movement' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCharacterController. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QCharacterController::m_movement
+    address = self.uglySide.call(
+        'ritual_get_20QCharacterController10m_movement',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_gravity.GET
+  def _getM_gravity(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QCharacterController::m_gravity' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCharacterController. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QCharacterController::m_gravity
+    address = self.uglySide.call(
+        'ritual_get_20QCharacterController9m_gravity',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_midAirControl.GET
+  def _getM_midAirControl(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCharacterController::m_midAirControl'.
+    """
+    #  reads the data member bool QCharacterController::m_midAirControl
+    return self.uglySide.call(
+        'ritual_get_20QCharacterController15m_midAirControl',
+    )
+
+  @m_freeFallVelocity.GET
+  def _getM_freeFallVelocity(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QCharacterController::m_freeFallVelocity' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCharacterController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QCharacterController::m_freeFallVelocity
+    address = self.uglySide.call(
+        'ritual_get_20QCharacterController18m_freeFallVelocity',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_teleportPosition.GET
+  def _getM_teleportPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QCharacterController::m_teleportPosition' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCharacterController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QCharacterController::m_teleportPosition
+    address = self.uglySide.call(
+        'ritual_get_20QCharacterController18m_teleportPosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_teleport.GET
+  def _getM_teleport(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCharacterController::m_teleport'.
+    """
+    #  reads the data member bool QCharacterController::m_teleport
+    return self.uglySide.call(
+        'ritual_get_20QCharacterController10m_teleport',
+    )
+
+  @m_collisions.GET
+  def _getM_collisions(self) -> Collisions:
+    """
+    Reads Qt's data member 'QCharacterController::Collisions
+    QCharacterController::m_collisions'.
+    """
+    #  reads the data member Collisions QCharacterController::m_collisions
+    return QCharacterController.Collisions(self.uglySide.call(
+        'ritual_get_20QCharacterController12m_collisions',
+    ))
+
+  @m_enableShapeHitCallback.GET
+  def _getM_enableShapeHitCallback(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCharacterController::m_enableShapeHitCallback'.
+    """
+    #  reads the data member bool
+    #      QCharacterController::m_enableShapeHitCallback
+    return self.uglySide.call(
+        'ritual_get_20QCharacterController24m_enableShapeHitCallback',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -267,6 +391,125 @@ class QCharacterController(QAbstractPhysicsBody):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_movement.SET
+  def _setM_movement(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QCharacterController::m_movement'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_movement', value, QVector3D)
+    #  writes the data member QVector3D QCharacterController::m_movement
+    self.uglySide.call(
+        'ritual_set_20QCharacterController10m_movement',
+        self._valueOf(value),
+    )
+
+  @m_gravity.SET
+  def _setM_gravity(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QCharacterController::m_gravity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_gravity', value, QVector3D)
+    #  writes the data member QVector3D QCharacterController::m_gravity
+    self.uglySide.call(
+        'ritual_set_20QCharacterController9m_gravity', self._valueOf(value),
+    )
+
+  @m_midAirControl.SET
+  def _setM_midAirControl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCharacterController::m_midAirControl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_midAirControl', value, bool)
+    #  writes the data member bool QCharacterController::m_midAirControl
+    self.uglySide.call(
+        'ritual_set_20QCharacterController15m_midAirControl', value,
+    )
+
+  @m_freeFallVelocity.SET
+  def _setM_freeFallVelocity(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QCharacterController::m_freeFallVelocity'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_freeFallVelocity', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QCharacterController::m_freeFallVelocity
+    self.uglySide.call(
+        'ritual_set_20QCharacterController18m_freeFallVelocity',
+        self._valueOf(value),
+    )
+
+  @m_teleportPosition.SET
+  def _setM_teleportPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QCharacterController::m_teleportPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_teleportPosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QCharacterController::m_teleportPosition
+    self.uglySide.call(
+        'ritual_set_20QCharacterController18m_teleportPosition',
+        self._valueOf(value),
+    )
+
+  @m_teleport.SET
+  def _setM_teleport(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCharacterController::m_teleport'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_teleport', value, bool)
+    #  writes the data member bool QCharacterController::m_teleport
+    self.uglySide.call(
+        'ritual_set_20QCharacterController10m_teleport', value,
+    )
+
+  @m_collisions.SET
+  def _setM_collisions(self, value: Collisions) -> None:
+    """
+    Writes Qt's data member 'QCharacterController::Collisions
+    QCharacterController::m_collisions'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCharacterController.Collisions):
+      raise TypeException(
+          'm_collisions', value, QCharacterController.Collisions)
+    #  writes the data member Collisions QCharacterController::m_collisions
+    self.uglySide.call(
+        'ritual_set_20QCharacterController12m_collisions', value.value,
+    )
+
+  @m_enableShapeHitCallback.SET
+  def _setM_enableShapeHitCallback(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCharacterController::m_enableShapeHitCallback'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enableShapeHitCallback', value, bool)
+    #  writes the data member bool
+    #      QCharacterController::m_enableShapeHitCallback
+    self.uglySide.call(
+        'ritual_set_20QCharacterController24m_enableShapeHitCallback', value,
+    )
 
   @overload(QVector3D)
   def setMovement(self, newMovement: QVector3D) -> None:

@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Heap26FunctionObjectOffsetStructD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap26FunctionObjectOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap26FunctionObjectOffsetStructC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

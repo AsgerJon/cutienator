@@ -185,3 +185,43 @@ void ritual_drop_QLocalePrivate__QLocale_Territory(
     QLocale::Territory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QLocaleData *const QLocalePrivate::m_data
+extern "C" Q_DECL_EXPORT
+const QLocaleData *ritual_get_14QLocalePrivate6m_data(QLocalePrivate *self) {
+  return self->m_data;
+}
+
+//  reads the data member qsizetype QLocalePrivate::m_index
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_14QLocalePrivate7m_index(QLocalePrivate *self) {
+  return self->m_index;
+}
+
+//  writes the data member qsizetype QLocalePrivate::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLocalePrivate7m_index(
+    QLocalePrivate *self,
+    qsizetype value) {
+  self->m_index = value;
+}
+
+//  reads the data member QLocale::NumberOptions
+//      QLocalePrivate::m_numberOptions
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QLocalePrivate15m_numberOptions(QLocalePrivate *self) {
+  return static_cast<int>(self->m_numberOptions.toInt());
+}
+
+//  writes the data member QLocale::NumberOptions
+//      QLocalePrivate::m_numberOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QLocalePrivate15m_numberOptions(
+    QLocalePrivate *self,
+    int value) {
+  self->m_numberOptions = QFlags<QLocale::NumberOption>::fromInt(value);
+}

@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats17InstancedDrawInfo9callCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats17InstancedDrawInfo9callCount": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QSSGRhiContextStats17InstancedDrawInfo18vertexOrIndexCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats17InstancedDrawInfo18vertexOrIndexCount": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QSSGRhiContextStats17InstancedDrawInfo13instanceCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats17InstancedDrawInfo13instanceCount": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

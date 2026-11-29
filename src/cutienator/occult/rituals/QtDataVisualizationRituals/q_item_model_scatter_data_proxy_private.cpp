@@ -497,3 +497,230 @@ bool ritual_take_QItemModelScatterDataProxyPrivate(
     void *call) {
   return static_cast<CuteQItemModelScatterDataProxyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qregularexpression.h>
+
+//  reads the data member ScatterItemModelHandler *
+//      QItemModelScatterDataProxyPrivate::m_itemModelHandler
+extern "C" Q_DECL_EXPORT
+ScatterItemModelHandler *ritual_get_33QItemModelScatterDataProxyPrivate18m_itemModelHandler(
+    QItemModelScatterDataProxyPrivate *self) {
+  return self->m_itemModelHandler;
+}
+
+//  writes the data member ScatterItemModelHandler *
+//      QItemModelScatterDataProxyPrivate::m_itemModelHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate18m_itemModelHandler(
+    QItemModelScatterDataProxyPrivate *self,
+    ScatterItemModelHandler *value) {
+  self->m_itemModelHandler = value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_xPosRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate10m_xPosRole(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_xPosRole);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_xPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate10m_xPosRole(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_xPosRole = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_yPosRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate10m_yPosRole(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_yPosRole);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_yPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate10m_yPosRole(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_yPosRole = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_zPosRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate10m_zPosRole(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_zPosRole);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_zPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate10m_zPosRole(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_zPosRole = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_rotationRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate14m_rotationRole(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_rotationRole);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_rotationRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate14m_rotationRole(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_rotationRole = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_xPosRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_33QItemModelScatterDataProxyPrivate17m_xPosRolePattern(
+    QItemModelScatterDataProxyPrivate *self) {
+  return &self->m_xPosRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_xPosRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate17m_xPosRolePattern(
+    QItemModelScatterDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_xPosRolePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_yPosRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_33QItemModelScatterDataProxyPrivate17m_yPosRolePattern(
+    QItemModelScatterDataProxyPrivate *self) {
+  return &self->m_yPosRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_yPosRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate17m_yPosRolePattern(
+    QItemModelScatterDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_yPosRolePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_zPosRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_33QItemModelScatterDataProxyPrivate17m_zPosRolePattern(
+    QItemModelScatterDataProxyPrivate *self) {
+  return &self->m_zPosRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_zPosRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate17m_zPosRolePattern(
+    QItemModelScatterDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_zPosRolePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_rotationRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_33QItemModelScatterDataProxyPrivate21m_rotationRolePattern(
+    QItemModelScatterDataProxyPrivate *self) {
+  return &self->m_rotationRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelScatterDataProxyPrivate::m_rotationRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate21m_rotationRolePattern(
+    QItemModelScatterDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_rotationRolePattern = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_xPosRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate17m_xPosRoleReplace(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_xPosRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_xPosRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate17m_xPosRoleReplace(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_xPosRoleReplace = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_yPosRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate17m_yPosRoleReplace(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_yPosRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_yPosRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate17m_yPosRoleReplace(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_yPosRoleReplace = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_zPosRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate17m_zPosRoleReplace(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_zPosRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_zPosRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate17m_zPosRoleReplace(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_zPosRoleReplace = *value;
+}
+
+//  reads the data member QString
+//      QItemModelScatterDataProxyPrivate::m_rotationRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_33QItemModelScatterDataProxyPrivate21m_rotationRoleReplace(
+    QItemModelScatterDataProxyPrivate *self) {
+  return new QString(self->m_rotationRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelScatterDataProxyPrivate::m_rotationRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QItemModelScatterDataProxyPrivate21m_rotationRoleReplace(
+    QItemModelScatterDataProxyPrivate *self,
+    const QString *value) {
+  self->m_rotationRoleReplace = *value;
+}

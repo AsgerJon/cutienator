@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +59,10 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
 
   Every function of Qt's Qt3DRender::Render::SceneDownloader that has a
   ritual and that Python can call so far, 1 name in all: 'onCompleted'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DRender::Render::SceneDownloader that Python can read are
+  attributes, 2 in all: 'm_sceneComponent', 'm_manager'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,6 +108,13 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::SceneDownloader, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sceneComponent = Field()
+  m_manager = Field()
 
   #  Virtual Variables
 
@@ -109,9 +122,71 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sceneComponent.GET
+  def _getM_sceneComponent(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::SceneDownloader::m_sceneComponent' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::SceneDownloader. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::SceneDownloader::m_sceneComponent
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15SceneDownloader16m_sceneComponent',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.SceneManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::SceneManager *
+    Qt3DRender::Render::SceneDownloader::m_manager'.
+    """
+    #  reads the data member SceneManager *
+    #      Qt3DRender::Render::SceneDownloader::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render15SceneDownloader9m_manager',
+    )
+    return Qt3DRender.Render.SceneManager._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sceneComponent.SET
+  def _setM_sceneComponent(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::SceneDownloader::m_sceneComponent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_sceneComponent', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::SceneDownloader::m_sceneComponent
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15SceneDownloader16m_sceneComponent',
+        self._valueOf(value),
+    )
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.SceneManager) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::SceneManager *
+    Qt3DRender::Render::SceneDownloader::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.SceneManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.SceneManager, NoneType)
+    #  writes the data member SceneManager *
+    #      Qt3DRender::Render::SceneDownloader::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render15SceneDownloader9m_manager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,6 +195,18 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SceneDownloader:
+    """
+    Gives a new Qt3DRender::Render::SceneDownloader made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::SceneDownloader of its own, which
+    Python owns, holding what this one holds.
+    """
+    return SceneDownloader(self)
+
+  def __deepcopy__(self, memo: dict) -> SceneDownloader:
+    """As '__copy__': C++ copies a Qt3DRender::Render::SceneDownloader whole."""
+    return SceneDownloader(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +252,31 @@ class SceneDownloader(Qt3DCore.QDownloadRequest):
         'QNodeIdEPNS0_12SceneManagerE',
         self._valueOf(source), self._valueOf(sceneComponent),
         self._addressOf(manager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SceneDownloader) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::SceneDownloader::SceneDownloader(const
+    Qt3DRender::Render::SceneDownloader &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-scenedownloader.html
+
+    Parameters
+    ----------
+
+    other : SceneDownloader
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::SceneDownloader, which stays Python's own.
+    """
+    #  Qt3DRender::Render::SceneDownloader::SceneDownloader(const
+    #      Qt3DRender::Render::SceneDownloader &other)
+    self._noteCreation(SceneDownloader, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render15SceneDownloaderC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

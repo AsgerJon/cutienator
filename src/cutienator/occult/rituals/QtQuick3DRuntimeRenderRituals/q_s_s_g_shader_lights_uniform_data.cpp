@@ -13,3 +13,21 @@ void ritual_ZN27QSSGShaderLightsUniformDataD1Ev(
     QSSGShaderLightsUniformData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderLightsUniformData::QSSGShaderLightsUniformData()
+extern "C" Q_DECL_EXPORT
+QSSGShaderLightsUniformData *ritual_ZN27QSSGShaderLightsUniformDataC1Ev() {
+  return new QSSGShaderLightsUniformData();
+}
+
+//  QSSGShaderLightsUniformData::QSSGShaderLightsUniformData(const
+//      QSSGShaderLightsUniformData &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderLightsUniformData *ritual_ZN27QSSGShaderLightsUniformDataC1ERKS_(
+    const QSSGShaderLightsUniformData *other) {
+  return new QSSGShaderLightsUniformData(*other);
+}

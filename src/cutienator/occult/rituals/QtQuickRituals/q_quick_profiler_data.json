@@ -22,6 +22,23 @@
     "ritual_list_add_QQuickProfilerData": ["nothing", "address", "address"],
     "ritual_list_size_QQuickProfilerData": ["long long", "address"],
     "ritual_list_at_QQuickProfilerData": ["address", "address", "long long"],
-    "ritual_list_drop_QQuickProfilerData": ["nothing", "address"]
+    "ritual_list_drop_QQuickProfilerData": ["nothing", "address"],
+    "ritual_ZN18QQuickProfilerDataC1ERKS_": ["address", "address"],
+    "ritual_get_18QQuickProfilerData4time": ["long long", "address"],
+    "ritual_set_18QQuickProfilerData4time": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QQuickProfilerData11messageType": ["int", "address"],
+    "ritual_set_18QQuickProfilerData11messageType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickProfilerData10detailType": ["int", "address"],
+    "ritual_set_18QQuickProfilerData10detailType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickProfilerData9detailUrl": ["address", "address"],
+    "ritual_set_18QQuickProfilerData9detailUrl": [
+      "nothing", "address", "address"
+    ]
   }
 }

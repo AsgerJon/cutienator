@@ -23,6 +23,114 @@
     ],
     "ritual_take_Qt3DExtras_QTextureMaterialPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate15m_textureEffect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate15m_textureEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate18m_textureParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate18m_textureParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate27m_textureTransformParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate27m_textureTransformParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureES2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureES2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureRHITechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureRHITechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureGL2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureES2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureES2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate22m_textureRHIRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate22m_textureRHIRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate18m_textureGL3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate18m_textureGL3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2ES2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate21m_textureGL2ES2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate18m_textureRHIShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate18m_textureRHIShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate13m_noDepthMask": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate13m_noDepthMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate12m_blendState": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate12m_blendState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate15m_blendEquation": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate15m_blendEquation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras23QTextureMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras23QTextureMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

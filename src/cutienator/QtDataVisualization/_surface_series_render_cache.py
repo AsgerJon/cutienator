@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import SeriesRenderCache
@@ -69,7 +71,14 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   'setSlicePointerActivity', 'slicePointerActive', 'setMainPointerActivity',
   'mainPointerActive', 'setSurfaceTexture', 'surfaceTexture'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's SurfaceSeriesRenderCache that Python can
+  read are attributes, 17 in all: 'm_surfaceVisible', 'm_surfaceGridVisible',
+  'm_surfaceFlatShading', 'm_surfaceObj', 'm_sliceSurfaceObj',
+  'm_sampleSpace', 'm_selectionTexture', 'm_selectionIdStart',
+  'm_selectionIdEnd', 'm_flatChangeAllowed', 'm_flatStatusDirty',
+  'm_MVPMatrix', 'm_sliceSelectionPointer', 'm_mainSelectionPointer',
+  'm_slicePointerActive', 'm_mainPointerActive', 'm_surfaceTexture'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,7 +94,7 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   What has no ritual
   ------------------
 
-  1 of the 36 functions Qt declares: 1 leans on 'SeriesRenderCache.
+  2 of the 37 functions Qt declares: 2 leans on 'SeriesRenderCache.
 
   What to expect
   --------------
@@ -131,12 +140,247 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SurfaceSeriesRenderCache, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_surfaceVisible = Field()
+  m_surfaceGridVisible = Field()
+  m_surfaceFlatShading = Field()
+  m_surfaceObj = Field()
+  m_sliceSurfaceObj = Field()
+  m_sampleSpace = Field()
+  m_selectionTexture = Field()
+  m_selectionIdStart = Field()
+  m_selectionIdEnd = Field()
+  m_flatChangeAllowed = Field()
+  m_flatStatusDirty = Field()
+  m_MVPMatrix = Field()
+  m_sliceSelectionPointer = Field()
+  m_mainSelectionPointer = Field()
+  m_slicePointerActive = Field()
+  m_mainPointerActive = Field()
+  m_surfaceTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceVisible.GET
+  def _getM_surfaceVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool SurfaceSeriesRenderCache::m_surfaceVisible'.
+    """
+    #  reads the data member bool SurfaceSeriesRenderCache::m_surfaceVisible
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache16m_surfaceVisible',
+    )
+
+  @m_surfaceGridVisible.GET
+  def _getM_surfaceGridVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_surfaceGridVisible'.
+    """
+    #  reads the data member bool
+    #      SurfaceSeriesRenderCache::m_surfaceGridVisible
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache20m_surfaceGridVisible',
+    )
+
+  @m_surfaceFlatShading.GET
+  def _getM_surfaceFlatShading(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_surfaceFlatShading'.
+    """
+    #  reads the data member bool
+    #      SurfaceSeriesRenderCache::m_surfaceFlatShading
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache20m_surfaceFlatShading',
+    )
+
+  @m_surfaceObj.GET
+  def _getM_surfaceObj(self) -> Optional[SurfaceObject]:
+    """
+    Reads Qt's data member 'SurfaceObject *
+    SurfaceSeriesRenderCache::m_surfaceObj'.
+    """
+    #  reads the data member SurfaceObject *
+    #      SurfaceSeriesRenderCache::m_surfaceObj
+    address = self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache12m_surfaceObj',
+    )
+    from . import SurfaceObject
+    return SurfaceObject._cuteAt(address)
+
+  @m_sliceSurfaceObj.GET
+  def _getM_sliceSurfaceObj(self) -> Optional[SurfaceObject]:
+    """
+    Reads Qt's data member 'SurfaceObject *
+    SurfaceSeriesRenderCache::m_sliceSurfaceObj'.
+    """
+    #  reads the data member SurfaceObject *
+    #      SurfaceSeriesRenderCache::m_sliceSurfaceObj
+    address = self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache17m_sliceSurfaceObj',
+    )
+    from . import SurfaceObject
+    return SurfaceObject._cuteAt(address)
+
+  @m_sampleSpace.GET
+  def _getM_sampleSpace(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect SurfaceSeriesRenderCache::m_sampleSpace' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SurfaceSeriesRenderCache. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect SurfaceSeriesRenderCache::m_sampleSpace
+    address = self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache13m_sampleSpace',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_selectionTexture.GET
+  def _getM_selectionTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    SurfaceSeriesRenderCache::m_selectionTexture'.
+    """
+    #  reads the data member GLuint
+    #      SurfaceSeriesRenderCache::m_selectionTexture
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache18m_selectionTexture',
+    )
+
+  @m_selectionIdStart.GET
+  def _getM_selectionIdStart(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    SurfaceSeriesRenderCache::m_selectionIdStart'.
+    """
+    #  reads the data member uint
+    #      SurfaceSeriesRenderCache::m_selectionIdStart
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache18m_selectionIdStart',
+    )
+
+  @m_selectionIdEnd.GET
+  def _getM_selectionIdEnd(self) -> int:
+    """
+    Reads Qt's data member 'uint SurfaceSeriesRenderCache::m_selectionIdEnd'.
+    """
+    #  reads the data member uint SurfaceSeriesRenderCache::m_selectionIdEnd
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache16m_selectionIdEnd',
+    )
+
+  @m_flatChangeAllowed.GET
+  def _getM_flatChangeAllowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_flatChangeAllowed'.
+    """
+    #  reads the data member bool
+    #      SurfaceSeriesRenderCache::m_flatChangeAllowed
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache19m_flatChangeAllowed',
+    )
+
+  @m_flatStatusDirty.GET
+  def _getM_flatStatusDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_flatStatusDirty'.
+    """
+    #  reads the data member bool SurfaceSeriesRenderCache::m_flatStatusDirty
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache17m_flatStatusDirty',
+    )
+
+  @m_MVPMatrix.GET
+  def _getM_MVPMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 SurfaceSeriesRenderCache::m_MVPMatrix'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this SurfaceSeriesRenderCache. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMatrix4x4 SurfaceSeriesRenderCache::m_MVPMatrix
+    address = self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache11m_MVPMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_sliceSelectionPointer.GET
+  def _getM_sliceSelectionPointer(self) -> Optional[SelectionPointer]:
+    """
+    Reads Qt's data member 'SelectionPointer *
+    SurfaceSeriesRenderCache::m_sliceSelectionPointer'.
+    """
+    #  reads the data member SelectionPointer *
+    #      SurfaceSeriesRenderCache::m_sliceSelectionPointer
+    address = self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache23m_sliceSelectionPointer',
+    )
+    from . import SelectionPointer
+    return SelectionPointer._cuteAt(address)
+
+  @m_mainSelectionPointer.GET
+  def _getM_mainSelectionPointer(self) -> Optional[SelectionPointer]:
+    """
+    Reads Qt's data member 'SelectionPointer *
+    SurfaceSeriesRenderCache::m_mainSelectionPointer'.
+    """
+    #  reads the data member SelectionPointer *
+    #      SurfaceSeriesRenderCache::m_mainSelectionPointer
+    address = self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache22m_mainSelectionPointer',
+    )
+    from . import SelectionPointer
+    return SelectionPointer._cuteAt(address)
+
+  @m_slicePointerActive.GET
+  def _getM_slicePointerActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_slicePointerActive'.
+    """
+    #  reads the data member bool
+    #      SurfaceSeriesRenderCache::m_slicePointerActive
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache20m_slicePointerActive',
+    )
+
+  @m_mainPointerActive.GET
+  def _getM_mainPointerActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_mainPointerActive'.
+    """
+    #  reads the data member bool
+    #      SurfaceSeriesRenderCache::m_mainPointerActive
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache19m_mainPointerActive',
+    )
+
+  @m_surfaceTexture.GET
+  def _getM_surfaceTexture(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    SurfaceSeriesRenderCache::m_surfaceTexture'.
+    """
+    #  reads the data member GLuint
+    #      SurfaceSeriesRenderCache::m_surfaceTexture
+    return self.uglySide.call(
+        'ritual_get_24SurfaceSeriesRenderCache16m_surfaceTexture',
+    )
 
   def surfaceVisible(self) -> bool:
     """
@@ -368,6 +612,272 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surfaceVisible.SET
+  def _setM_surfaceVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_surfaceVisible'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_surfaceVisible', value, bool)
+    #  writes the data member bool SurfaceSeriesRenderCache::m_surfaceVisible
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache16m_surfaceVisible', value,
+    )
+
+  @m_surfaceGridVisible.SET
+  def _setM_surfaceGridVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_surfaceGridVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_surfaceGridVisible', value, bool)
+    #  writes the data member bool
+    #      SurfaceSeriesRenderCache::m_surfaceGridVisible
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache20m_surfaceGridVisible', value,
+    )
+
+  @m_surfaceFlatShading.SET
+  def _setM_surfaceFlatShading(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_surfaceFlatShading'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_surfaceFlatShading', value, bool)
+    #  writes the data member bool
+    #      SurfaceSeriesRenderCache::m_surfaceFlatShading
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache20m_surfaceFlatShading', value,
+    )
+
+  @m_surfaceObj.SET
+  def _setM_surfaceObj(self, value: SurfaceObject) -> None:
+    """
+    Writes Qt's data member 'SurfaceObject *
+    SurfaceSeriesRenderCache::m_surfaceObj'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import SurfaceObject
+    if not isinstance(value, (SurfaceObject, NoneType)):
+      raise TypeException('m_surfaceObj', value, SurfaceObject, NoneType)
+    #  writes the data member SurfaceObject *
+    #      SurfaceSeriesRenderCache::m_surfaceObj
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache12m_surfaceObj',
+        self._addressOf(value),
+    )
+
+  @m_sliceSurfaceObj.SET
+  def _setM_sliceSurfaceObj(self, value: SurfaceObject) -> None:
+    """
+    Writes Qt's data member 'SurfaceObject *
+    SurfaceSeriesRenderCache::m_sliceSurfaceObj'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import SurfaceObject
+    if not isinstance(value, (SurfaceObject, NoneType)):
+      raise TypeException(
+          'm_sliceSurfaceObj', value, SurfaceObject, NoneType)
+    #  writes the data member SurfaceObject *
+    #      SurfaceSeriesRenderCache::m_sliceSurfaceObj
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache17m_sliceSurfaceObj',
+        self._addressOf(value),
+    )
+
+  @m_sampleSpace.SET
+  def _setM_sampleSpace(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect SurfaceSeriesRenderCache::m_sampleSpace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_sampleSpace', value, QRect)
+    #  writes the data member QRect SurfaceSeriesRenderCache::m_sampleSpace
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache13m_sampleSpace',
+        self._valueOf(value),
+    )
+
+  @m_selectionTexture.SET
+  def _setM_selectionTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    SurfaceSeriesRenderCache::m_selectionTexture'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionTexture', value, int)
+    #  writes the data member GLuint
+    #      SurfaceSeriesRenderCache::m_selectionTexture
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache18m_selectionTexture', value,
+    )
+
+  @m_selectionIdStart.SET
+  def _setM_selectionIdStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    SurfaceSeriesRenderCache::m_selectionIdStart'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionIdStart', value, int)
+    #  writes the data member uint
+    #      SurfaceSeriesRenderCache::m_selectionIdStart
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache18m_selectionIdStart', value,
+    )
+
+  @m_selectionIdEnd.SET
+  def _setM_selectionIdEnd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    SurfaceSeriesRenderCache::m_selectionIdEnd'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectionIdEnd', value, int)
+    #  writes the data member uint SurfaceSeriesRenderCache::m_selectionIdEnd
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache16m_selectionIdEnd', value,
+    )
+
+  @m_flatChangeAllowed.SET
+  def _setM_flatChangeAllowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_flatChangeAllowed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flatChangeAllowed', value, bool)
+    #  writes the data member bool
+    #      SurfaceSeriesRenderCache::m_flatChangeAllowed
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache19m_flatChangeAllowed', value,
+    )
+
+  @m_flatStatusDirty.SET
+  def _setM_flatStatusDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_flatStatusDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flatStatusDirty', value, bool)
+    #  writes the data member bool
+    #      SurfaceSeriesRenderCache::m_flatStatusDirty
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache17m_flatStatusDirty', value,
+    )
+
+  @m_MVPMatrix.SET
+  def _setM_MVPMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    SurfaceSeriesRenderCache::m_MVPMatrix'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_MVPMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      SurfaceSeriesRenderCache::m_MVPMatrix
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache11m_MVPMatrix',
+        self._valueOf(value),
+    )
+
+  @m_sliceSelectionPointer.SET
+  def _setM_sliceSelectionPointer(self, value: SelectionPointer) -> None:
+    """
+    Writes Qt's data member 'SelectionPointer *
+    SurfaceSeriesRenderCache::m_sliceSelectionPointer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import SelectionPointer
+    if not isinstance(value, (SelectionPointer, NoneType)):
+      raise TypeException(
+          'm_sliceSelectionPointer', value, SelectionPointer, NoneType)
+    #  writes the data member SelectionPointer *
+    #      SurfaceSeriesRenderCache::m_sliceSelectionPointer
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache23m_sliceSelectionPointer',
+        self._addressOf(value),
+    )
+
+  @m_mainSelectionPointer.SET
+  def _setM_mainSelectionPointer(self, value: SelectionPointer) -> None:
+    """
+    Writes Qt's data member 'SelectionPointer *
+    SurfaceSeriesRenderCache::m_mainSelectionPointer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import SelectionPointer
+    if not isinstance(value, (SelectionPointer, NoneType)):
+      raise TypeException(
+          'm_mainSelectionPointer', value, SelectionPointer, NoneType)
+    #  writes the data member SelectionPointer *
+    #      SurfaceSeriesRenderCache::m_mainSelectionPointer
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache22m_mainSelectionPointer',
+        self._addressOf(value),
+    )
+
+  @m_slicePointerActive.SET
+  def _setM_slicePointerActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_slicePointerActive'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_slicePointerActive', value, bool)
+    #  writes the data member bool
+    #      SurfaceSeriesRenderCache::m_slicePointerActive
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache20m_slicePointerActive', value,
+    )
+
+  @m_mainPointerActive.SET
+  def _setM_mainPointerActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    SurfaceSeriesRenderCache::m_mainPointerActive'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mainPointerActive', value, bool)
+    #  writes the data member bool
+    #      SurfaceSeriesRenderCache::m_mainPointerActive
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache19m_mainPointerActive', value,
+    )
+
+  @m_surfaceTexture.SET
+  def _setM_surfaceTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    SurfaceSeriesRenderCache::m_surfaceTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_surfaceTexture', value, int)
+    #  writes the data member GLuint
+    #      SurfaceSeriesRenderCache::m_surfaceTexture
+    self.uglySide.call(
+        'ritual_set_24SurfaceSeriesRenderCache16m_surfaceTexture', value,
+    )
 
   @overload(bool)
   def setFlatShadingEnabled(self, enabled: bool) -> None:
@@ -657,16 +1167,25 @@ class SurfaceSeriesRenderCache(SeriesRenderCache):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's
-    'SurfaceSeriesRenderCache::SurfaceSeriesRenderCache(QAbstract3DSeries
-    *series, Surface3DRenderer *renderer)': leans on
-    'SeriesRenderCache::populate(bool)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's
+      'SurfaceSeriesRenderCache::SurfaceSeriesRenderCache(QAbstract3DSeries
+      *series, Surface3DRenderer *renderer)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'SurfaceSeriesRenderCache::SurfaceSeriesRenderCache(const
+      SurfaceSeriesRenderCache &other)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'SurfaceSeriesRenderCache.__init__' has no cute function yet. Qt's "
         "'SurfaceSeriesRenderCache::SurfaceSeriesRenderCache(QAbstract3DSeri"
         "es *series, Surface3DRenderer *renderer)': leans on "
+        "'SeriesRenderCache::populate(bool)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
+        "'SurfaceSeriesRenderCache::SurfaceSeriesRenderCache(const "
+        "SurfaceSeriesRenderCache &other)': leans on "
         "'SeriesRenderCache::populate(bool)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

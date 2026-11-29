@@ -49,8 +49,7 @@ class QSGImageNode(QSGGeometryNode):
   'setMipmapFiltering', 'mipmapFiltering', 'setAnisotropyLevel',
   'anisotropyLevel', 'setTextureCoordinatesTransform',
   'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture',
-  'rebuildGeometry'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'rebuildGeometry'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -657,6 +656,19 @@ class QSGImageNode(QSGGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGImageNode::QSGImageNode()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgimagenode.html#QSGImageNode
+    """
+    #  QSGImageNode::QSGImageNode()
+    self._noteCreation(QSGImageNode, lambda: Rituals.call(
+        'ritual_ZN12QSGImageNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

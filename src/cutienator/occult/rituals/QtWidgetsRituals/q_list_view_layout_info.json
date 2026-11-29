@@ -5,6 +5,28 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QListViewLayoutInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN19QListViewLayoutInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN19QListViewLayoutInfoC1Ev": ["address"],
+    "ritual_ZN19QListViewLayoutInfoC1ERKS_": ["address", "address"],
+    "ritual_get_19QListViewLayoutInfo6bounds": ["address", "address"],
+    "ritual_set_19QListViewLayoutInfo6bounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QListViewLayoutInfo4grid": ["address", "address"],
+    "ritual_set_19QListViewLayoutInfo4grid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QListViewLayoutInfo7spacing": ["int", "address"],
+    "ritual_set_19QListViewLayoutInfo7spacing": ["nothing", "address", "int"],
+    "ritual_get_19QListViewLayoutInfo5first": ["int", "address"],
+    "ritual_set_19QListViewLayoutInfo5first": ["nothing", "address", "int"],
+    "ritual_get_19QListViewLayoutInfo4last": ["int", "address"],
+    "ritual_set_19QListViewLayoutInfo4last": ["nothing", "address", "int"],
+    "ritual_get_19QListViewLayoutInfo4wrap": ["bool", "address"],
+    "ritual_set_19QListViewLayoutInfo4wrap": ["nothing", "address", "bool"],
+    "ritual_get_19QListViewLayoutInfo4flow": ["int", "address"],
+    "ritual_set_19QListViewLayoutInfo4flow": ["nothing", "address", "int"],
+    "ritual_get_19QListViewLayoutInfo3max": ["int", "address"],
+    "ritual_set_19QListViewLayoutInfo3max": ["nothing", "address", "int"]
   }
 }

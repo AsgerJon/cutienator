@@ -11,6 +11,8 @@
     "ritual_ZN23QQmlQVariantHashForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN23QQmlQVariantHashForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlQVariantHashForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlQVariantHashForeignC1Ev": ["address"],
+    "ritual_ZN23QQmlQVariantHashForeignC1ERKS_": ["address", "address"]
   }
 }

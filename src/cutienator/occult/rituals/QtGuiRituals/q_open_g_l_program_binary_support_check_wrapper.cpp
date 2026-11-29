@@ -21,3 +21,18 @@ QOpenGLProgramBinarySupportCheck *ritual_ZN39QOpenGLProgramBinarySupportCheckWra
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QOpenGLProgramBinarySupportCheckWrapper::QOpenGLProgramBinarySupportCheck
+//      Wrapper()
+extern "C" Q_DECL_EXPORT
+QOpenGLProgramBinarySupportCheckWrapper *ritual_ZN39QOpenGLProgramBinarySupportCheckWrapperC1Ev() {
+  return new QOpenGLProgramBinarySupportCheckWrapper();
+}
+
+#endif  // QT_CONFIG(opengl)

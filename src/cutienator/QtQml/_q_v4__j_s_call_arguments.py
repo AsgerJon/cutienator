@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::JSCallArguments that has a ritual and that
   Python can call so far, 1 name in all: 'callData'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::JSCallArguments that Python can read are attributes, 3 in all:
+  'thisObject', 'args', 'argc'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +97,48 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::JSCallArguments, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  thisObject = Field()
+  args = Field()
+  argc = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @thisObject.GET
+  def _getThisObject(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::JSCallArguments::thisObject'.
+    """
+    #  reads the data member Value * QV4::JSCallArguments::thisObject
+    address = self.uglySide.call(
+        'ritual_get_3QV415JSCallArguments10thisObject',
+    )
+    return QV4.Value._cuteAt(address)
+
+  @args.GET
+  def _getArgs(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::JSCallArguments::args'.
+    """
+    #  reads the data member Value * QV4::JSCallArguments::args
+    address = self.uglySide.call('ritual_get_3QV415JSCallArguments4args')
+    return QV4.Value._cuteAt(address)
+
+  @argc.GET
+  def _getArgc(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::JSCallArguments::argc'.
+    """
+    #  reads the data member const int QV4::JSCallArguments::argc
+    return self.uglySide.call('ritual_get_3QV415JSCallArguments4argc')
 
   @overload(WAIT['QV4.Scope'])
   @overload(WAIT['QV4.Scope'], WAIT['QV4.FunctionObject'])
@@ -144,6 +185,33 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @thisObject.SET
+  def _setThisObject(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::JSCallArguments::thisObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('thisObject', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::JSCallArguments::thisObject
+    self.uglySide.call(
+        'ritual_set_3QV415JSCallArguments10thisObject',
+        self._addressOf(value),
+    )
+
+  @args.SET
+  def _setArgs(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::JSCallArguments::args'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('args', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::JSCallArguments::args
+    self.uglySide.call(
+        'ritual_set_3QV415JSCallArguments4args', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +219,18 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> JSCallArguments:
+    """
+    Gives a new QV4::JSCallArguments made by Qt's copy constructor: a C++
+    QV4::JSCallArguments of its own, which Python owns, holding what this one
+    holds.
+    """
+    return JSCallArguments(self)
+
+  def __deepcopy__(self, memo: dict) -> JSCallArguments:
+    """As '__copy__': C++ copies a QV4::JSCallArguments whole."""
+    return JSCallArguments(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +261,29 @@ class JSCallArguments(CuteMixin, metaclass=MetaCute):
     self._noteCreation(JSCallArguments, lambda: Rituals.call(
         'ritual_ZN3QV415JSCallArgumentsC1ERKNS_5ScopeEi',
         self._addressOf(scope), argc,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: JSCallArguments) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::JSCallArguments::JSCallArguments(const QV4::JSCallArguments
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-jscallarguments.html#JSCallArguments
+
+    Parameters
+    ----------
+
+    other : JSCallArguments
+      Passed on as a value: Qt reads the C++ QV4::JSCallArguments, which
+      stays Python's own.
+    """
+    #  QV4::JSCallArguments::JSCallArguments(const QV4::JSCallArguments
+    #      &other)
+    self._noteCreation(JSCallArguments, lambda: Rituals.call(
+        'ritual_ZN3QV415JSCallArgumentsC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

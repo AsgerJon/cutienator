@@ -1738,3 +1738,53 @@ bool ritual_own_ZN9QUrlModel7setDataERK11QModelIndexRK8QVarianti(
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+
+//  reads the data member bool QUrlModel::showFullPath
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QUrlModel12showFullPath(QUrlModel *self) {
+  return self->showFullPath;
+}
+
+//  writes the data member bool QUrlModel::showFullPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QUrlModel12showFullPath(QUrlModel *self, bool value) {
+  self->showFullPath = value;
+}
+
+//  reads the data member QFileSystemModel * QUrlModel::fileSystemModel
+extern "C" Q_DECL_EXPORT
+QFileSystemModel *ritual_get_9QUrlModel15fileSystemModel(QUrlModel *self) {
+  return self->fileSystemModel;
+}
+
+//  writes the data member QFileSystemModel * QUrlModel::fileSystemModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QUrlModel15fileSystemModel(
+    QUrlModel *self,
+    QFileSystemModel *value) {
+  self->fileSystemModel = value;
+}
+
+//  reads the data member QList<QUrl> QUrlModel::invalidUrls
+extern "C" Q_DECL_EXPORT
+QList<QUrl> *ritual_get_9QUrlModel11invalidUrls(QUrlModel *self) {
+  return &self->invalidUrls;
+}
+
+//  writes the data member QList<QUrl> QUrlModel::invalidUrls
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QUrlModel11invalidUrls(
+    QUrlModel *self,
+    const QList<QUrl> *value) {
+  self->invalidUrls = *value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

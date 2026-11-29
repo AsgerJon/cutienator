@@ -15,14 +15,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from . import QAbstractVideoBuffer, QHwVideoBuffer, QVideoFrame
 from . import QVideoFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from ..QtCore import QSize
 
 
@@ -46,8 +48,11 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
 
   Every function of Qt's QtMultimediaPrivate::QDmaBufVideoBuffer that has a
   ritual and that Python can call so far, 5 names in all: 'isDmaBuf', 'map',
-  'unmap', 'pixelFormat', 'size'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'unmap', 'pixelFormat', 'size'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's
+  QtMultimediaPrivate::QDmaBufVideoBuffer that Python can read are
+  attributes, 4 in all: 'm_format', 'm_size', 'm_planeCount', 'm_mapMode';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +83,6 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
   - A function giving a QtMultimediaPrivate::QDmaBufVideoBuffer back gives a
     copy the ritual made for Python, in a new cute
     QtMultimediaPrivate::QDmaBufVideoBuffer.
-  - Each name of Qt's QtMultimediaPrivate::QDmaBufVideoBuffer that has no
-    cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,12 +109,72 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtMultimediaPrivate::QDmaBufVideoBuffer, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_format = Field()
+  m_size = Field()
+  m_planeCount = Field()
+  m_mapMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> QVideoFrameFormat.PixelFormat:
+    """
+    Reads Qt's data member 'QVideoFrameFormat::PixelFormat
+    QtMultimediaPrivate::QDmaBufVideoBuffer::m_format'.
+    """
+    #  reads the data member const QVideoFrameFormat::PixelFormat
+    #      QtMultimediaPrivate::QDmaBufVideoBuffer::m_format
+    return QVideoFrameFormat.PixelFormat(self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer8m_format',
+    ))
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QtMultimediaPrivate::QDmaBufVideoBuffer::m_size'.
+    """
+    #  reads the data member const QSize
+    #      QtMultimediaPrivate::QDmaBufVideoBuffer::m_size
+    address = self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteOwning(address)
+
+  @m_planeCount.GET
+  def _getM_planeCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtMultimediaPrivate::QDmaBufVideoBuffer::m_planeCount'.
+    """
+    #  reads the data member const int
+    #      QtMultimediaPrivate::QDmaBufVideoBuffer::m_planeCount
+    return self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer12m_planeCount',
+    )
+
+  @m_mapMode.GET
+  def _getM_mapMode(self) -> QVideoFrame.MapMode:
+    """
+    Reads Qt's data member 'QVideoFrame::MapMode
+    QtMultimediaPrivate::QDmaBufVideoBuffer::m_mapMode'.
+    """
+    #  reads the data member QVideoFrame::MapMode
+    #      QtMultimediaPrivate::QDmaBufVideoBuffer::m_mapMode
+    return QVideoFrame.MapMode(self.uglySide.call(
+        'ritual_get_19QtMultimediaPrivate18QDmaBufVideoBuffer9m_mapMode',
+    ))
 
   def isDmaBuf(self) -> bool:
     """
@@ -173,6 +235,22 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mapMode.SET
+  def _setM_mapMode(self, value: QVideoFrame.MapMode) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame::MapMode
+    QtMultimediaPrivate::QDmaBufVideoBuffer::m_mapMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QVideoFrame.MapMode):
+      raise TypeException('m_mapMode', value, QVideoFrame.MapMode)
+    #  writes the data member QVideoFrame::MapMode
+    #      QtMultimediaPrivate::QDmaBufVideoBuffer::m_mapMode
+    self.uglySide.call(
+        'ritual_set_19QtMultimediaPrivate18QDmaBufVideoBuffer9m_mapMode',
+        value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,25 +259,46 @@ class QDmaBufVideoBuffer(QHwVideoBuffer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDmaBufVideoBuffer:
+    """
+    Gives a new QtMultimediaPrivate::QDmaBufVideoBuffer made by Qt's copy
+    constructor: a C++ QtMultimediaPrivate::QDmaBufVideoBuffer of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QDmaBufVideoBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QDmaBufVideoBuffer:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QDmaBufVideoBuffer whole."""
+    return QDmaBufVideoBuffer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QDmaBufVideoBuffer) -> None:
     """
-    Qt's 'QtMultimediaPrivate::QDmaBufVideoBuffer::QDmaBufVideoBuffer(
-    QVideoFrameFormat::PixelFormat format, QSize size, QSpan<const
-    DmaBufPlane> planes, std::shared_ptr<void> keepAlive)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QDmaBufVideoBuffer::QDmaBufVideoBuffer(const
+    QtMultimediaPrivate::QDmaBufVideoBuffer &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qdmabufvideobuffer.html
+
+    Parameters
+    ----------
+
+    other : QDmaBufVideoBuffer
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QDmaBufVideoBuffer, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtMultimediaPrivate.QDmaBufVideoBuffer.__init__' has no cute "
-        "function yet. Qt's "
-        "'QtMultimediaPrivate::QDmaBufVideoBuffer::QDmaBufVideoBuffer(QVideo"
-        "FrameFormat::PixelFormat format, QSize size, QSpan<const "
-        "DmaBufPlane> planes, std::shared_ptr<void> keepAlive)': takes a "
-        "type Python has no way to hand over yet.")
+    #  QtMultimediaPrivate::QDmaBufVideoBuffer::QDmaBufVideoBuffer(const
+    #      QtMultimediaPrivate::QDmaBufVideoBuffer &other)
+    self._noteCreation(QDmaBufVideoBuffer, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate18QDmaBufVideoBufferC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

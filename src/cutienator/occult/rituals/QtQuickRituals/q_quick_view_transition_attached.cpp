@@ -503,3 +503,79 @@ void ritual_drop_QQuickViewTransitionAttached__QQmlListProperty_QObject(
 
 #endif  // QT_CONFIG(quick_viewtransitions)
 #endif  // QT_CONFIG(quick_viewtransitions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_viewtransitions)
+#if QT_CONFIG(quick_viewtransitions)
+#include <QtCore/qobject.h>
+
+//  reads the data member QPointF QQuickViewTransitionAttached::m_destination
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_28QQuickViewTransitionAttached13m_destination(
+    QQuickViewTransitionAttached *self) {
+  return &self->m_destination;
+}
+
+//  writes the data member QPointF
+//      QQuickViewTransitionAttached::m_destination
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickViewTransitionAttached13m_destination(
+    QQuickViewTransitionAttached *self,
+    const QPointF *value) {
+  self->m_destination = *value;
+}
+
+//  reads the data member QList<int>
+//      QQuickViewTransitionAttached::m_targetIndexes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_28QQuickViewTransitionAttached15m_targetIndexes(
+    QQuickViewTransitionAttached *self) {
+  return &self->m_targetIndexes;
+}
+
+//  writes the data member QList<int>
+//      QQuickViewTransitionAttached::m_targetIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickViewTransitionAttached15m_targetIndexes(
+    QQuickViewTransitionAttached *self,
+    const QList<int> *value) {
+  self->m_targetIndexes = *value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickViewTransitionAttached::m_targetItems
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_28QQuickViewTransitionAttached13m_targetItems(
+    QQuickViewTransitionAttached *self) {
+  return &self->m_targetItems;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickViewTransitionAttached::m_targetItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickViewTransitionAttached13m_targetItems(
+    QQuickViewTransitionAttached *self,
+    const QList<QObject *> *value) {
+  self->m_targetItems = *value;
+}
+
+//  reads the data member int QQuickViewTransitionAttached::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickViewTransitionAttached7m_index(
+    QQuickViewTransitionAttached *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QQuickViewTransitionAttached::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickViewTransitionAttached7m_index(
+    QQuickViewTransitionAttached *self,
+    int value) {
+  self->m_index = value;
+}
+
+#endif  // QT_CONFIG(quick_viewtransitions)
+#endif  // QT_CONFIG(quick_viewtransitions)

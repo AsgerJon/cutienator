@@ -11,6 +11,8 @@
     "ritual_ZN20QRenderTargetForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QRenderTargetForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QRenderTargetForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QRenderTargetForeignC1Ev": ["address"],
+    "ritual_ZN20QRenderTargetForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -47,6 +47,18 @@
     ],
     "ritual_drop_Qt3DRender_Render_FilterLayerEntityJob__Qt3DCore_QNodeIdVector": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render20FilterLayerEntityJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render20FilterLayerEntityJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render20FilterLayerEntityJob16m_layerFilterIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render20FilterLayerEntityJob16m_layerFilterIds": [
+      "nothing", "address", "address"
     ]
   }
 }

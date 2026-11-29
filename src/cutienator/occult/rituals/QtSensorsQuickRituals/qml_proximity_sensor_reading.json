@@ -51,6 +51,10 @@
     ],
     "ritual_drop_QmlProximitySensorReading__QBindable_bool": [
       "nothing", "address"
+    ],
+    "ritual_get_25QmlProximitySensorReading8m_sensor": ["address", "address"],
+    "ritual_set_25QmlProximitySensorReading8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

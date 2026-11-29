@@ -12,9 +12,13 @@ QRasterPlatformPixmap binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,12 +59,14 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   -----------
 
   Every function of Qt's QRasterPlatformPixmap that has a ritual and that
-  Python can call so far, 17 names in all: 'createCompatiblePlatformPixmap',
-  'resize', 'fromImage', 'fromImageInPlace', 'fromImageReader', 'copy',
-  'scroll', 'fill', 'hasAlphaChannel', 'toImage', 'paintEngine', 'buffer',
-  'devicePixelRatio', 'setDevicePixelRatio', 'metric',
+  Python can call so far, 18 names in all: 'createCompatiblePlatformPixmap',
+  'resize', 'fromData', 'fromImage', 'fromImageInPlace', 'fromImageReader',
+  'copy', 'scroll', 'fill', 'hasAlphaChannel', 'toImage', 'paintEngine',
+  'buffer', 'devicePixelRatio', 'setDevicePixelRatio', 'metric',
   'createPixmapForImage', 'systemNativeFormat'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QRasterPlatformPixmap
+  that Python can read are attributes, 1 in all: 'image'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,14 +74,11 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   - Qt's 'QRasterPlatformPixmap::~QRasterPlatformPixmap()': the destructor:
     Python removes its C++ QRasterPlatformPixmap by it, and has no other use
     for it.
-  - Qt's 'bool QRasterPlatformPixmap::fromData(const uchar *buffer, uint len,
-    const char *format, Qt::ImageConversionFlags flags)': names 'uchar',
-    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 22 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 23 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -149,12 +152,30 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRasterPlatformPixmap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @image.GET
+  def _getImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QRasterPlatformPixmap::image' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRasterPlatformPixmap. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QImage QRasterPlatformPixmap::image
+    address = self.uglySide.call('ritual_get_21QRasterPlatformPixmap5image')
+    return QImage._cuteInside(address, self)
 
   def createCompatiblePlatformPixmap(self) -> Optional[QPlatformPixmap]:
     """
@@ -308,6 +329,19 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @image.SET
+  def _setImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QRasterPlatformPixmap::image'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QImage):
+      raise TypeException('image', value, QImage)
+    #  writes the data member QImage QRasterPlatformPixmap::image
+    self.uglySide.call(
+        'ritual_set_21QRasterPlatformPixmap5image', self._valueOf(value),
+    )
+
   @overload(float)
   def setDevicePixelRatio(self, scaleFactor: float) -> None:
     """
@@ -337,6 +371,18 @@ class QRasterPlatformPixmap(QPlatformPixmap):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRasterPlatformPixmap:
+    """
+    Gives a new QRasterPlatformPixmap made by Qt's copy constructor: a C++
+    QRasterPlatformPixmap of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRasterPlatformPixmap(self)
+
+  def __deepcopy__(self, memo: dict) -> QRasterPlatformPixmap:
+    """As '__copy__': C++ copies a QRasterPlatformPixmap whole."""
+    return QRasterPlatformPixmap(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,6 +407,29 @@ class QRasterPlatformPixmap(QPlatformPixmap):
     self._noteCreation(QRasterPlatformPixmap, lambda: Rituals.call(
         'ritual_ZN21QRasterPlatformPixmapC1EN15QPlatformPixmap9PixelTypeE',
         type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRasterPlatformPixmap) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRasterPlatformPixmap::QRasterPlatformPixmap(const QRasterPlatformPixmap
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterplatformpixmap.html#QRasterPlatformPixmap
+
+    Parameters
+    ----------
+
+    other : QRasterPlatformPixmap
+      Passed on as a value: Qt reads the C++ QRasterPlatformPixmap, which
+      stays Python's own.
+    """
+    #  QRasterPlatformPixmap::QRasterPlatformPixmap(const
+    #      QRasterPlatformPixmap &other)
+    self._noteCreation(QRasterPlatformPixmap, lambda: Rituals.call(
+        'ritual_ZN21QRasterPlatformPixmapC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -404,6 +473,47 @@ class QRasterPlatformPixmap(QPlatformPixmap):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN21QRasterPlatformPixmap6resizeEii'
     self.uglySide.call(ritual, width, height)
+
+  @overload(list, int, str, Qt.ImageConversionFlags)
+  @overload(list, int, NoneType, Qt.ImageConversionFlags)
+  def fromData(
+      self,
+      buffer: list,
+      len: int,
+      format: Optional[str],
+      flags: Qt.ImageConversionFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QRasterPlatformPixmap::fromData(const uchar *buffer,
+    uint len, const char *format, Qt::ImageConversionFlags flags)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrasterplatformpixmap.html#fromData
+
+    Parameters
+    ----------
+
+    buffer : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number.
+    """
+    #  bool QRasterPlatformPixmap::fromData(const uchar *buffer, uint len,
+    #      const char *format, Qt::ImageConversionFlags flags)
+    buffer = (ctypes.c_ubyte * len(buffer))(*buffer)
+    return self.uglySide.call(
+        'ritual_ZN21QRasterPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19Ima'
+        'geConversionFlagEE',
+        ctypes.addressof(buffer), len, self._bytesOf(format), flags.value,
+    )
 
   @overload(QImage, Qt.ImageConversionFlags)
   def fromImage(self, image: QImage, flags: Qt.ImageConversionFlags) -> None:

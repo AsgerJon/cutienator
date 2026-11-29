@@ -76,3 +76,15 @@ void ritual_ZN40QWebEngineRegisterProtocolHandlerRequestD1Ev(
     QWebEngineRegisterProtocolHandlerRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebEngineRegisterProtocolHandlerRequest::QWebEngineRegisterProtocolHandl
+//      erRequest(const QWebEngineRegisterProtocolHandlerRequest &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineRegisterProtocolHandlerRequest *ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1ERKS_(
+    const QWebEngineRegisterProtocolHandlerRequest *other) {
+  return new QWebEngineRegisterProtocolHandlerRequest(*other);
+}

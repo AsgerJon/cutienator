@@ -77,3 +77,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QFontEngineDataD1Ev(QFontEngineData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QFontEngineData::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QFontEngineData3ref(QFontEngineData *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QFontEngineData::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QFontEngineData3ref(
+    QFontEngineData *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member const int QFontEngineData::fontCacheId
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QFontEngineData11fontCacheId(QFontEngineData *self) {
+  return self->fontCacheId;
+}

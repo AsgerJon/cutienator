@@ -14,6 +14,24 @@
     ],
     "ritual_take_Qt3DRender_QRenderPassFilterPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender24QRenderPassFilterPrivate16m_renderPassName": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender24QRenderPassFilterPrivate16m_renderPassName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender24QRenderPassFilterPrivate11m_matchList": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QRenderPassFilterPrivate11m_matchList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender24QRenderPassFilterPrivate12m_parameters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender24QRenderPassFilterPrivate12m_parameters": [
+      "nothing", "address", "address"
     ]
   }
 }

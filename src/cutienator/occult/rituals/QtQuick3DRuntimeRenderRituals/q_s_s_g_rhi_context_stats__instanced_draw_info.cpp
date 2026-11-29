@@ -13,3 +13,72 @@ void ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoD1Ev(
     QSSGRhiContextStats::InstancedDrawInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRhiContextStats::InstancedDrawInfo::InstancedDrawInfo()
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats::InstancedDrawInfo *ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1Ev() {
+  return new QSSGRhiContextStats::InstancedDrawInfo();
+}
+
+//  QSSGRhiContextStats::InstancedDrawInfo::InstancedDrawInfo(const
+//      QSSGRhiContextStats::InstancedDrawInfo &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats::InstancedDrawInfo *ritual_ZN19QSSGRhiContextStats17InstancedDrawInfoC1ERKS0_(
+    const QSSGRhiContextStats::InstancedDrawInfo *other) {
+  return new QSSGRhiContextStats::InstancedDrawInfo(*other);
+}
+
+//  reads the data member quint64
+//      QSSGRhiContextStats::InstancedDrawInfo::callCount
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_19QSSGRhiContextStats17InstancedDrawInfo9callCount(
+    QSSGRhiContextStats::InstancedDrawInfo *self) {
+  return self->callCount;
+}
+
+//  writes the data member quint64
+//      QSSGRhiContextStats::InstancedDrawInfo::callCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats17InstancedDrawInfo9callCount(
+    QSSGRhiContextStats::InstancedDrawInfo *self,
+    quint64 value) {
+  self->callCount = value;
+}
+
+//  reads the data member quint64
+//      QSSGRhiContextStats::InstancedDrawInfo::vertexOrIndexCount
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_19QSSGRhiContextStats17InstancedDrawInfo18vertexOrIndexCount(
+    QSSGRhiContextStats::InstancedDrawInfo *self) {
+  return self->vertexOrIndexCount;
+}
+
+//  writes the data member quint64
+//      QSSGRhiContextStats::InstancedDrawInfo::vertexOrIndexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats17InstancedDrawInfo18vertexOrIndexCount(
+    QSSGRhiContextStats::InstancedDrawInfo *self,
+    quint64 value) {
+  self->vertexOrIndexCount = value;
+}
+
+//  reads the data member quint64
+//      QSSGRhiContextStats::InstancedDrawInfo::instanceCount
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_19QSSGRhiContextStats17InstancedDrawInfo13instanceCount(
+    QSSGRhiContextStats::InstancedDrawInfo *self) {
+  return self->instanceCount;
+}
+
+//  writes the data member quint64
+//      QSSGRhiContextStats::InstancedDrawInfo::instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats17InstancedDrawInfo13instanceCount(
+    QSSGRhiContextStats::InstancedDrawInfo *self,
+    quint64 value) {
+  self->instanceCount = value;
+}

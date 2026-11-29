@@ -27,3 +27,21 @@ void ritual_ZN28QStencilTestArgumentsForeignD1Ev(
     QStencilTestArgumentsForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStencilTestArgumentsForeign::QStencilTestArgumentsForeign()
+extern "C" Q_DECL_EXPORT
+QStencilTestArgumentsForeign *ritual_ZN28QStencilTestArgumentsForeignC1Ev() {
+  return new QStencilTestArgumentsForeign();
+}
+
+//  QStencilTestArgumentsForeign::QStencilTestArgumentsForeign(const
+//      QStencilTestArgumentsForeign &other)
+extern "C" Q_DECL_EXPORT
+QStencilTestArgumentsForeign *ritual_ZN28QStencilTestArgumentsForeignC1ERKS_(
+    const QStencilTestArgumentsForeign *other) {
+  return new QStencilTestArgumentsForeign(*other);
+}

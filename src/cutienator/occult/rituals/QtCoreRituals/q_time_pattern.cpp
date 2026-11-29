@@ -103,3 +103,49 @@ void ritual_drop_QTimePattern__QtTemporalPattern_ParseResult_QTime(
 
 #endif  // QT_CONFIG(datestring)
 #endif  // QT_CONFIG(datestring)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datestring)
+#if QT_CONFIG(datestring)
+#include <QtCore/qlist.h>
+
+//  QTimePattern::QTimePattern(const QTimePattern &other)
+extern "C" Q_DECL_EXPORT
+QTimePattern *ritual_ZN12QTimePatternC1ERKS_(const QTimePattern *other) {
+  return new QTimePattern(*other);
+}
+
+//  reads the data member QList<Field> QTimePattern::m_fields
+extern "C" Q_DECL_EXPORT
+QList<QtTemporalPattern::TemporalField> *ritual_get_12QTimePattern8m_fields(
+    QTimePattern *self) {
+  return &self->m_fields;
+}
+
+//  writes the data member QList<Field> QTimePattern::m_fields
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTimePattern8m_fields(
+    QTimePattern *self,
+    const QList<QtTemporalPattern::TemporalField> *value) {
+  self->m_fields = *value;
+}
+
+//  reads the data member QLocale QTimePattern::m_locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_12QTimePattern8m_locale(QTimePattern *self) {
+  return &self->m_locale;
+}
+
+//  writes the data member QLocale QTimePattern::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTimePattern8m_locale(
+    QTimePattern *self,
+    const QLocale *value) {
+  self->m_locale = *value;
+}
+
+#endif  // QT_CONFIG(datestring)
+#endif  // QT_CONFIG(datestring)

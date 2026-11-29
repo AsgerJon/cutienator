@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QSurfaceDataProxyPrivate
 
@@ -43,7 +45,11 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   'setValueRanges', 'setMinXValue', 'setMaxXValue', 'setMinZValue',
   'setMaxZValue', 'setMinYValue', 'setMaxYValue', 'setAutoScaleY', 'qptr',
   'handlePendingResolve'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QHeightMapSurfaceDataProxyPrivate that Python can read are attributes, 9 in
+  all: 'm_heightMap', 'm_heightMapFile', 'm_minXValue', 'm_maxXValue',
+  'm_minZValue', 'm_maxZValue', 'm_minYValue', 'm_maxYValue', 'm_autoScaleY';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +114,139 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHeightMapSurfaceDataProxyPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_heightMap = Field()
+  m_heightMapFile = Field()
+  m_minXValue = Field()
+  m_maxXValue = Field()
+  m_minZValue = Field()
+  m_maxZValue = Field()
+  m_minYValue = Field()
+  m_maxYValue = Field()
+  m_autoScaleY = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_heightMap.GET
+  def _getM_heightMap(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QHeightMapSurfaceDataProxyPrivate::m_heightMap' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHeightMapSurfaceDataProxyPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage
+    #      QHeightMapSurfaceDataProxyPrivate::m_heightMap
+    address = self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_heightMap',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_heightMapFile.GET
+  def _getM_heightMapFile(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHeightMapSurfaceDataProxyPrivate::m_heightMapFile'.
+    """
+    #  reads the data member QString
+    #      QHeightMapSurfaceDataProxyPrivate::m_heightMapFile
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate15m_heightMapFile',
+    )
+
+  @m_minXValue.GET
+  def _getM_minXValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_minXValue'.
+    """
+    #  reads the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_minXValue
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minXValue',
+    )
+
+  @m_maxXValue.GET
+  def _getM_maxXValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_maxXValue'.
+    """
+    #  reads the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_maxXValue
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxXValue',
+    )
+
+  @m_minZValue.GET
+  def _getM_minZValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_minZValue'.
+    """
+    #  reads the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_minZValue
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minZValue',
+    )
+
+  @m_maxZValue.GET
+  def _getM_maxZValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_maxZValue'.
+    """
+    #  reads the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_maxZValue
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxZValue',
+    )
+
+  @m_minYValue.GET
+  def _getM_minYValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_minYValue'.
+    """
+    #  reads the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_minYValue
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minYValue',
+    )
+
+  @m_maxYValue.GET
+  def _getM_maxYValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_maxYValue'.
+    """
+    #  reads the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_maxYValue
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxYValue',
+    )
+
+  @m_autoScaleY.GET
+  def _getM_autoScaleY(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHeightMapSurfaceDataProxyPrivate::m_autoScaleY'.
+    """
+    #  reads the data member bool
+    #      QHeightMapSurfaceDataProxyPrivate::m_autoScaleY
+    return self.uglySide.call(
+        'ritual_get_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -141,6 +274,145 @@ class QHeightMapSurfaceDataProxyPrivate(QSurfaceDataProxyPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_heightMap.SET
+  def _setM_heightMap(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QHeightMapSurfaceDataProxyPrivate::m_heightMap'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_heightMap', value, QImage)
+    #  writes the data member QImage
+    #      QHeightMapSurfaceDataProxyPrivate::m_heightMap
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_heightMap',
+        self._valueOf(value),
+    )
+
+  @m_heightMapFile.SET
+  def _setM_heightMapFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHeightMapSurfaceDataProxyPrivate::m_heightMapFile'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_heightMapFile', value, str)
+    #  writes the data member QString
+    #      QHeightMapSurfaceDataProxyPrivate::m_heightMapFile
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate15m_heightMapFile',
+        value,
+    )
+
+  @m_minXValue.SET
+  def _setM_minXValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_minXValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minXValue', value, int, float)
+    #  writes the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_minXValue
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minXValue', value,
+    )
+
+  @m_maxXValue.SET
+  def _setM_maxXValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_maxXValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxXValue', value, int, float)
+    #  writes the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_maxXValue
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxXValue', value,
+    )
+
+  @m_minZValue.SET
+  def _setM_minZValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_minZValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minZValue', value, int, float)
+    #  writes the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_minZValue
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minZValue', value,
+    )
+
+  @m_maxZValue.SET
+  def _setM_maxZValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_maxZValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxZValue', value, int, float)
+    #  writes the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_maxZValue
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxZValue', value,
+    )
+
+  @m_minYValue.SET
+  def _setM_minYValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_minYValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minYValue', value, int, float)
+    #  writes the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_minYValue
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minYValue', value,
+    )
+
+  @m_maxYValue.SET
+  def _setM_maxYValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QHeightMapSurfaceDataProxyPrivate::m_maxYValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxYValue', value, int, float)
+    #  writes the data member float
+    #      QHeightMapSurfaceDataProxyPrivate::m_maxYValue
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxYValue', value,
+    )
+
+  @m_autoScaleY.SET
+  def _setM_autoScaleY(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHeightMapSurfaceDataProxyPrivate::m_autoScaleY'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoScaleY', value, bool)
+    #  writes the data member bool
+    #      QHeightMapSurfaceDataProxyPrivate::m_autoScaleY
+    self.uglySide.call(
+        'ritual_set_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY',
+        value,
+    )
 
   @overload(float, float, float, float)
   def setValueRanges(

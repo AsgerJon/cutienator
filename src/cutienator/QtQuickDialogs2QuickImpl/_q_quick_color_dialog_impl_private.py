@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,6 +54,9 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 7 names in all: 'q_func', 'get',
   'attachedOrWarn', 'handleClick', 'eyeDropperEnter', 'eyeDropperLeave',
   'alphaSliderMoved'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickColorDialogImplPrivate that Python can read
+  are attributes, 5 in all: 'm_hsva', 'm_eyeDropperPreviousColor',
+  'm_eyeDropperMode', 'm_showAlpha', 'm_hsl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,6 +147,16 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickColorDialogImplPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_hsva = Field()
+  m_eyeDropperPreviousColor = Field()
+  m_eyeDropperMode = Field()
+  m_showAlpha = Field()
+  m_hsl = Field()
 
   #  Virtual Variables
 
@@ -149,9 +164,148 @@ class QQuickColorDialogImplPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_hsva.GET
+  def _getM_hsva(self) -> HSVA:
+    """
+    Reads Qt's data member 'HSVA QQuickColorDialogImplPrivate::m_hsva' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickColorDialogImplPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member HSVA QQuickColorDialogImplPrivate::m_hsva
+    address = self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate6m_hsva',
+    )
+    from . import HSVA
+    return HSVA._cuteInside(address, self)
+
+  @m_eyeDropperPreviousColor.GET
+  def _getM_eyeDropperPreviousColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQuickColorDialogImplPrivate::m_eyeDropperPreviousColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickColorDialogImplPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor
+    #      QQuickColorDialogImplPrivate::m_eyeDropperPreviousColor
+    address = self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate25m_eyeDropperPreviousCol'
+        'or',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_eyeDropperMode.GET
+  def _getM_eyeDropperMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickColorDialogImplPrivate::m_eyeDropperMode'.
+    """
+    #  reads the data member bool
+    #      QQuickColorDialogImplPrivate::m_eyeDropperMode
+    return self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate16m_eyeDropperMode',
+    )
+
+  @m_showAlpha.GET
+  def _getM_showAlpha(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickColorDialogImplPrivate::m_showAlpha'.
+    """
+    #  reads the data member bool QQuickColorDialogImplPrivate::m_showAlpha
+    return self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate11m_showAlpha',
+    )
+
+  @m_hsl.GET
+  def _getM_hsl(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickColorDialogImplPrivate::m_hsl'.
+    """
+    #  reads the data member bool QQuickColorDialogImplPrivate::m_hsl
+    return self.uglySide.call(
+        'ritual_get_28QQuickColorDialogImplPrivate5m_hsl',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hsva.SET
+  def _setM_hsva(self, value: HSVA) -> None:
+    """
+    Writes Qt's data member 'HSVA QQuickColorDialogImplPrivate::m_hsva'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import HSVA
+    if not isinstance(value, HSVA):
+      raise TypeException('m_hsva', value, HSVA)
+    #  writes the data member HSVA QQuickColorDialogImplPrivate::m_hsva
+    self.uglySide.call(
+        'ritual_set_28QQuickColorDialogImplPrivate6m_hsva',
+        self._valueOf(value),
+    )
+
+  @m_eyeDropperPreviousColor.SET
+  def _setM_eyeDropperPreviousColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickColorDialogImplPrivate::m_eyeDropperPreviousColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_eyeDropperPreviousColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickColorDialogImplPrivate::m_eyeDropperPreviousColor
+    self.uglySide.call(
+        'ritual_set_28QQuickColorDialogImplPrivate25m_eyeDropperPreviousCol'
+        'or',
+        self._valueOf(value),
+    )
+
+  @m_eyeDropperMode.SET
+  def _setM_eyeDropperMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickColorDialogImplPrivate::m_eyeDropperMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_eyeDropperMode', value, bool)
+    #  writes the data member bool
+    #      QQuickColorDialogImplPrivate::m_eyeDropperMode
+    self.uglySide.call(
+        'ritual_set_28QQuickColorDialogImplPrivate16m_eyeDropperMode', value,
+    )
+
+  @m_showAlpha.SET
+  def _setM_showAlpha(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickColorDialogImplPrivate::m_showAlpha'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_showAlpha', value, bool)
+    #  writes the data member bool QQuickColorDialogImplPrivate::m_showAlpha
+    self.uglySide.call(
+        'ritual_set_28QQuickColorDialogImplPrivate11m_showAlpha', value,
+    )
+
+  @m_hsl.SET
+  def _setM_hsl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickColorDialogImplPrivate::m_hsl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hsl', value, bool)
+    #  writes the data member bool QQuickColorDialogImplPrivate::m_hsl
+    self.uglySide.call(
+        'ritual_set_28QQuickColorDialogImplPrivate5m_hsl', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

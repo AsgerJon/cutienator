@@ -183,3 +183,24 @@ QObject *ritual_ZNK20QQmlComponentPrivate17ConstructionState6targetEv(
     const QQmlComponentPrivate::ConstructionState *self) {
   return self->target();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<AnnotatedQmlError>
+//      QQmlComponentPrivate::ConstructionState::errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlComponentPrivate::AnnotatedQmlError> *ritual_get_20QQmlComponentPrivate17ConstructionState6errors(
+    QQmlComponentPrivate::ConstructionState *self) {
+  return &self->errors;
+}
+
+//  writes the data member QList<AnnotatedQmlError>
+//      QQmlComponentPrivate::ConstructionState::errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlComponentPrivate17ConstructionState6errors(
+    QQmlComponentPrivate::ConstructionState *self,
+    const QList<QQmlComponentPrivate::AnnotatedQmlError> *value) {
+  self->errors = *value;
+}

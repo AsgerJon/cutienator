@@ -16,8 +16,18 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGShaderLight(CuteMixin, metaclass=MetaCute):
@@ -33,8 +43,10 @@ class QSSGShaderLight(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGShaderLight that has a ritual and that Python
-  can call so far, 1 name in all: '__lt__'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: '__lt__'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSSGShaderLight that Python
+  can read are attributes, 3 in all: 'light', 'shadows', 'direction'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +90,14 @@ class QSSGShaderLight(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGShaderLight, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  light = Field()
+  shadows = Field()
+  direction = Field()
 
   #  Virtual Variables
 
@@ -85,9 +105,79 @@ class QSSGShaderLight(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @light.GET
+  def _getLight(self) -> Optional[QSSGRenderLight]:
+    """
+    Reads Qt's data member 'QSSGRenderLight * QSSGShaderLight::light'.
+    """
+    #  reads the data member QSSGRenderLight * QSSGShaderLight::light
+    address = self.uglySide.call('ritual_get_15QSSGShaderLight5light')
+    from . import QSSGRenderLight
+    return QSSGRenderLight._cuteAt(address)
+
+  @shadows.GET
+  def _getShadows(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGShaderLight::shadows'.
+    """
+    #  reads the data member bool QSSGShaderLight::shadows
+    return self.uglySide.call('ritual_get_15QSSGShaderLight7shadows')
+
+  @direction.GET
+  def _getDirection(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QSSGShaderLight::direction' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGShaderLight. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QSSGShaderLight::direction
+    address = self.uglySide.call('ritual_get_15QSSGShaderLight9direction')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @light.SET
+  def _setLight(self, value: QSSGRenderLight) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLight * QSSGShaderLight::light'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderLight
+    if not isinstance(value, (QSSGRenderLight, NoneType)):
+      raise TypeException('light', value, QSSGRenderLight, NoneType)
+    #  writes the data member QSSGRenderLight * QSSGShaderLight::light
+    self.uglySide.call(
+        'ritual_set_15QSSGShaderLight5light', self._addressOf(value),
+    )
+
+  @shadows.SET
+  def _setShadows(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGShaderLight::shadows'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('shadows', value, bool)
+    #  writes the data member bool QSSGShaderLight::shadows
+    self.uglySide.call('ritual_set_15QSSGShaderLight7shadows', value)
+
+  @direction.SET
+  def _setDirection(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QSSGShaderLight::direction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('direction', value, QVector3D)
+    #  writes the data member QVector3D QSSGShaderLight::direction
+    self.uglySide.call(
+        'ritual_set_15QSSGShaderLight9direction', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +186,18 @@ class QSSGShaderLight(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGShaderLight:
+    """
+    Gives a new QSSGShaderLight made by Qt's copy constructor: a C++
+    QSSGShaderLight of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGShaderLight(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderLight:
+    """As '__copy__': C++ copies a QSSGShaderLight whole."""
+    return QSSGShaderLight(self)
 
   @overload(THIS)
   def __lt__(self, o: QSSGShaderLight) -> bool:
@@ -129,6 +231,41 @@ class QSSGShaderLight(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGShaderLight::QSSGShaderLight()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderlight.html#QSSGShaderLight
+    """
+    #  QSSGShaderLight::QSSGShaderLight()
+    self._noteCreation(QSSGShaderLight, lambda: Rituals.call(
+        'ritual_ZN15QSSGShaderLightC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderLight) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGShaderLight::QSSGShaderLight(const
+    QSSGShaderLight &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderlight.html#QSSGShaderLight
+
+    Parameters
+    ----------
+
+    other : QSSGShaderLight
+      Passed on as a value: Qt reads the C++ QSSGShaderLight, which stays
+      Python's own.
+    """
+    #  QSSGShaderLight::QSSGShaderLight(const QSSGShaderLight &other)
+    self._noteCreation(QSSGShaderLight, lambda: Rituals.call(
+        'ritual_ZN15QSSGShaderLightC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

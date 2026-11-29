@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN18QIntrusiveListNodeD1Ev": ["nothing", "address"],
     "ritual_ZN18QIntrusiveListNode6removeEv": ["nothing", "address"],
-    "ritual_ZNK18QIntrusiveListNode8isInListEv": ["bool", "address"]
+    "ritual_ZNK18QIntrusiveListNode8isInListEv": ["bool", "address"],
+    "ritual_ZN18QIntrusiveListNodeC1Ev": ["address"],
+    "ritual_ZN18QIntrusiveListNodeC1ERKS_": ["address", "address"],
+    "ritual_get_18QIntrusiveListNode5_next": ["address", "address"],
+    "ritual_set_18QIntrusiveListNode5_next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QIntrusiveListNode5_prev": ["address", "address"],
+    "ritual_set_18QIntrusiveListNode5_prev": [
+      "nothing", "address", "address"
+    ]
   }
 }

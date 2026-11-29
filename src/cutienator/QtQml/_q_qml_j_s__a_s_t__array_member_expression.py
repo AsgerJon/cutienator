@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
 from . import QQmlJS
 
@@ -37,7 +40,10 @@ class ArrayMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   Every function of Qt's QQmlJS::AST::ArrayMemberExpression that has a ritual
   and that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::ArrayMemberExpression that Python can read are attributes, 4
+  in all: 'optionalToken', 'lbracketToken', 'rbracketToken', 'isOptional';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,6 +55,12 @@ class ArrayMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   - Qt's 'void QQmlJS::AST::ArrayMemberExpression::accept0(BaseVisitor
     *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
     yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ArrayMemberExpression::base': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ArrayMemberExpression::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -88,12 +100,81 @@ class ArrayMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ArrayMemberExpression, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  optionalToken = Field()
+  lbracketToken = Field()
+  rbracketToken = Field()
+  isOptional = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @optionalToken.GET
+  def _getOptionalToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayMemberExpression::optionalToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ArrayMemberExpression. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArrayMemberExpression::optionalToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ArrayMemberExpression13optionalToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lbracketToken.GET
+  def _getLbracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayMemberExpression::lbracketToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ArrayMemberExpression. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArrayMemberExpression::lbracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ArrayMemberExpression13lbracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbracketToken.GET
+  def _getRbracketToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayMemberExpression::rbracketToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::ArrayMemberExpression. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ArrayMemberExpression::rbracketToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ArrayMemberExpression13rbracketToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @isOptional.GET
+  def _getIsOptional(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::AST::ArrayMemberExpression::isOptional'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::AST::ArrayMemberExpression::isOptional
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST21ArrayMemberExpression10isOptional',
+    )
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -151,6 +232,69 @@ class ArrayMemberExpression(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @optionalToken.SET
+  def _setOptionalToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayMemberExpression::optionalToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('optionalToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArrayMemberExpression::optionalToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ArrayMemberExpression13optionalToken',
+        self._valueOf(value),
+    )
+
+  @lbracketToken.SET
+  def _setLbracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayMemberExpression::lbracketToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArrayMemberExpression::lbracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ArrayMemberExpression13lbracketToken',
+        self._valueOf(value),
+    )
+
+  @rbracketToken.SET
+  def _setRbracketToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ArrayMemberExpression::rbracketToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbracketToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ArrayMemberExpression::rbracketToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ArrayMemberExpression13rbracketToken',
+        self._valueOf(value),
+    )
+
+  @isOptional.SET
+  def _setIsOptional(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::ArrayMemberExpression::isOptional'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isOptional', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::AST::ArrayMemberExpression::isOptional
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST21ArrayMemberExpression10isOptional', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

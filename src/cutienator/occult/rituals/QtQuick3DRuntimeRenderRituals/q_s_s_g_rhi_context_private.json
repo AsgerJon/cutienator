@@ -87,6 +87,41 @@
     "ritual_ZN21QSSGRhiContextPrivate12particleDataEPK21QSSGRenderGraphObject": [
       "address", "address", "address"
     ],
-    "ritual_ZN21QSSGRhiContextPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSSGRhiContextPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN21QSSGRhiContextPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_21QSSGRhiContextPrivate5q_ptr": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate5m_rhi": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate12m_mainRpDesc": [
+      "address", "address"
+    ],
+    "ritual_set_21QSSGRhiContextPrivate12m_mainRpDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate4m_cb": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate4m_cb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate4m_rt": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate4m_rt": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate13m_mainSamples": ["int", "address"],
+    "ritual_set_21QSSGRhiContextPrivate13m_mainSamples": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate15m_mainViewCount": ["int", "address"],
+    "ritual_set_21QSSGRhiContextPrivate15m_mainViewCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiContextPrivate7m_stats": ["address", "address"],
+    "ritual_set_21QSSGRhiContextPrivate7m_stats": [
+      "nothing", "address", "address"
+    ]
   }
 }

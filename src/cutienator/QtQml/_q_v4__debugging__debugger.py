@@ -44,8 +44,8 @@ class Debugger(QObject):
   Every function of Qt's QV4::Debugging::Debugger that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr',
   'pauseAtNextOpportunity', 'maybeBreakAtInstruction', 'enteringFunction',
-  'leavingFunction', 'aboutToThrow'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'leavingFunction', 'aboutToThrow'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +60,7 @@ class Debugger(QObject):
   What has no ritual
   ------------------
 
-  2 of the 12 functions Qt declares: 2 not a gap.
+  2 of the 13 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -235,6 +235,20 @@ class Debugger(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Debugging::Debugger::Debugger()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-debugging-debugger.html#Debugger
+    """
+    #  QV4::Debugging::Debugger::Debugger()
+    self._noteCreation(Debugger, lambda: Rituals.call(
+        'ritual_ZN3QV49Debugging8DebuggerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

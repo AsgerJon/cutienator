@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QRhiBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,13 +37,17 @@ class QMetalBuffer(QRhiBuffer):
   Every function of Qt's QMetalBuffer that has a ritual and that Python can
   call so far, 4 names in all: 'destroy', 'create', 'nativeBuffer',
   'endFullDynamicBufferUpdateForCurrentFrame'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QMetalBuffer that Python can read are attributes, 2 in all:
+  'generation', 'lastActiveFrameSlot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'char *QMetalBuffer::beginFullDynamicBufferUpdateForCurrentFrame()':
     gives 'char', which has no cute class yet.
+  - Qt's 'reads the data member QMetalBufferData * QMetalBuffer::d': gives
+    'QMetalBufferData', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -86,6 +93,13 @@ class QMetalBuffer(QRhiBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalBuffer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  generation = Field()
+  lastActiveFrameSlot = Field()
 
   #  Virtual Variables
 
@@ -93,9 +107,51 @@ class QMetalBuffer(QRhiBuffer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @generation.GET
+  def _getGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QMetalBuffer::generation'.
+    """
+    #  reads the data member uint QMetalBuffer::generation
+    return self.uglySide.call('ritual_get_12QMetalBuffer10generation')
+
+  @lastActiveFrameSlot.GET
+  def _getLastActiveFrameSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalBuffer::lastActiveFrameSlot'.
+    """
+    #  reads the data member int QMetalBuffer::lastActiveFrameSlot
+    return self.uglySide.call(
+        'ritual_get_12QMetalBuffer19lastActiveFrameSlot',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @generation.SET
+  def _setGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMetalBuffer::generation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('generation', value, int)
+    #  writes the data member uint QMetalBuffer::generation
+    self.uglySide.call('ritual_set_12QMetalBuffer10generation', value)
+
+  @lastActiveFrameSlot.SET
+  def _setLastActiveFrameSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalBuffer::lastActiveFrameSlot'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastActiveFrameSlot', value, int)
+    #  writes the data member int QMetalBuffer::lastActiveFrameSlot
+    self.uglySide.call(
+        'ritual_set_12QMetalBuffer19lastActiveFrameSlot', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

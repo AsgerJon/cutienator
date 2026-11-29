@@ -202,3 +202,88 @@ QString *ritual_own_ZNK27QAbstractFileEngineIterator15currentFilePathEv(
     const QAbstractFileEngineIterator *self) {
   return new QString(self->QAbstractFileEngineIterator::currentFilePath());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QFileInfo QAbstractFileEngineIterator::m_fileInfo
+extern "C" Q_DECL_EXPORT
+QFileInfo *ritual_get_27QAbstractFileEngineIterator10m_fileInfo(
+    QAbstractFileEngineIterator *self) {
+  return &self->m_fileInfo;
+}
+
+//  writes the data member QFileInfo QAbstractFileEngineIterator::m_fileInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractFileEngineIterator10m_fileInfo(
+    QAbstractFileEngineIterator *self,
+    const QFileInfo *value) {
+  self->m_fileInfo = *value;
+}
+
+//  reads the data member QDir::Filters
+//      QAbstractFileEngineIterator::m_filters
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QAbstractFileEngineIterator9m_filters(
+    QAbstractFileEngineIterator *self) {
+  return static_cast<int>(self->m_filters.toInt());
+}
+
+//  writes the data member QDir::Filters
+//      QAbstractFileEngineIterator::m_filters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractFileEngineIterator9m_filters(
+    QAbstractFileEngineIterator *self,
+    int value) {
+  self->m_filters = QFlags<QDir::Filter>::fromInt(value);
+}
+
+//  reads the data member QDirListing::IteratorFlags
+//      QAbstractFileEngineIterator::m_listingFilters
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QAbstractFileEngineIterator16m_listingFilters(
+    QAbstractFileEngineIterator *self) {
+  return static_cast<int>(self->m_listingFilters.toInt());
+}
+
+//  writes the data member QDirListing::IteratorFlags
+//      QAbstractFileEngineIterator::m_listingFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractFileEngineIterator16m_listingFilters(
+    QAbstractFileEngineIterator *self,
+    int value) {
+  self->m_listingFilters = QFlags<QDirListing::IteratorFlag>::fromInt(value);
+}
+
+//  reads the data member QStringList
+//      QAbstractFileEngineIterator::m_nameFilters
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_27QAbstractFileEngineIterator13m_nameFilters(
+    QAbstractFileEngineIterator *self) {
+  return &self->m_nameFilters;
+}
+
+//  writes the data member QStringList
+//      QAbstractFileEngineIterator::m_nameFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractFileEngineIterator13m_nameFilters(
+    QAbstractFileEngineIterator *self,
+    const QList<QString> *value) {
+  self->m_nameFilters = *value;
+}
+
+//  reads the data member QString QAbstractFileEngineIterator::m_path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QAbstractFileEngineIterator6m_path(
+    QAbstractFileEngineIterator *self) {
+  return new QString(self->m_path);
+}
+
+//  writes the data member QString QAbstractFileEngineIterator::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QAbstractFileEngineIterator6m_path(
+    QAbstractFileEngineIterator *self,
+    const QString *value) {
+  self->m_path = *value;
+}

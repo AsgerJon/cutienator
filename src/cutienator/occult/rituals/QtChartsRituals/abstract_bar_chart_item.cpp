@@ -1517,3 +1517,209 @@ void ritual_own_ZN20AbstractBarChartItem15markLabelsDirtyEP7QBarSetii(
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+#include <QtCore/qsize.h>
+
+//  reads the data member QRectF AbstractBarChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20AbstractBarChartItem6m_rect(
+    AbstractBarChartItem *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF AbstractBarChartItem::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem6m_rect(
+    AbstractBarChartItem *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QList<QRectF> AbstractBarChartItem::m_layout
+extern "C" Q_DECL_EXPORT
+QList<QRectF> *ritual_get_20AbstractBarChartItem8m_layout(
+    AbstractBarChartItem *self) {
+  return &self->m_layout;
+}
+
+//  writes the data member QList<QRectF> AbstractBarChartItem::m_layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem8m_layout(
+    AbstractBarChartItem *self,
+    const QList<QRectF> *value) {
+  self->m_layout = *value;
+}
+
+//  reads the data member BarAnimation * AbstractBarChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+BarAnimation *ritual_get_20AbstractBarChartItem11m_animation(
+    AbstractBarChartItem *self) {
+  return self->m_animation;
+}
+
+//  writes the data member BarAnimation * AbstractBarChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem11m_animation(
+    AbstractBarChartItem *self,
+    BarAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member QAbstractBarSeries * AbstractBarChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QAbstractBarSeries *ritual_get_20AbstractBarChartItem8m_series(
+    AbstractBarChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAbstractBarSeries *
+//      AbstractBarChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem8m_series(
+    AbstractBarChartItem *self,
+    QAbstractBarSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member int AbstractBarChartItem::m_firstCategory
+extern "C" Q_DECL_EXPORT
+int ritual_get_20AbstractBarChartItem15m_firstCategory(
+    AbstractBarChartItem *self) {
+  return self->m_firstCategory;
+}
+
+//  writes the data member int AbstractBarChartItem::m_firstCategory
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem15m_firstCategory(
+    AbstractBarChartItem *self,
+    int value) {
+  self->m_firstCategory = value;
+}
+
+//  reads the data member int AbstractBarChartItem::m_lastCategory
+extern "C" Q_DECL_EXPORT
+int ritual_get_20AbstractBarChartItem14m_lastCategory(
+    AbstractBarChartItem *self) {
+  return self->m_lastCategory;
+}
+
+//  writes the data member int AbstractBarChartItem::m_lastCategory
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem14m_lastCategory(
+    AbstractBarChartItem *self,
+    int value) {
+  self->m_lastCategory = value;
+}
+
+//  reads the data member int AbstractBarChartItem::m_categoryCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20AbstractBarChartItem15m_categoryCount(
+    AbstractBarChartItem *self) {
+  return self->m_categoryCount;
+}
+
+//  writes the data member int AbstractBarChartItem::m_categoryCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem15m_categoryCount(
+    AbstractBarChartItem *self,
+    int value) {
+  self->m_categoryCount = value;
+}
+
+//  reads the data member QSizeF AbstractBarChartItem::m_oldSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_20AbstractBarChartItem9m_oldSize(
+    AbstractBarChartItem *self) {
+  return &self->m_oldSize;
+}
+
+//  writes the data member QSizeF AbstractBarChartItem::m_oldSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem9m_oldSize(
+    AbstractBarChartItem *self,
+    const QSizeF *value) {
+  self->m_oldSize = *value;
+}
+
+//  reads the data member bool AbstractBarChartItem::m_labelItemsMissing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20AbstractBarChartItem19m_labelItemsMissing(
+    AbstractBarChartItem *self) {
+  return self->m_labelItemsMissing;
+}
+
+//  writes the data member bool AbstractBarChartItem::m_labelItemsMissing
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem19m_labelItemsMissing(
+    AbstractBarChartItem *self,
+    bool value) {
+  self->m_labelItemsMissing = value;
+}
+
+//  reads the data member Qt::Orientation AbstractBarChartItem::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_20AbstractBarChartItem13m_orientation(
+    AbstractBarChartItem *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      AbstractBarChartItem::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem13m_orientation(
+    AbstractBarChartItem *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member bool AbstractBarChartItem::m_resetAnimation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20AbstractBarChartItem16m_resetAnimation(
+    AbstractBarChartItem *self) {
+  return self->m_resetAnimation;
+}
+
+//  writes the data member bool AbstractBarChartItem::m_resetAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem16m_resetAnimation(
+    AbstractBarChartItem *self,
+    bool value) {
+  self->m_resetAnimation = value;
+}
+
+//  reads the data member qreal AbstractBarChartItem::m_seriesPosAdjustment
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20AbstractBarChartItem21m_seriesPosAdjustment(
+    AbstractBarChartItem *self) {
+  return self->m_seriesPosAdjustment;
+}
+
+//  writes the data member qreal AbstractBarChartItem::m_seriesPosAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem21m_seriesPosAdjustment(
+    AbstractBarChartItem *self,
+    qreal value) {
+  self->m_seriesPosAdjustment = value;
+}
+
+//  reads the data member qreal AbstractBarChartItem::m_seriesWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20AbstractBarChartItem13m_seriesWidth(
+    AbstractBarChartItem *self) {
+  return self->m_seriesWidth;
+}
+
+//  writes the data member qreal AbstractBarChartItem::m_seriesWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20AbstractBarChartItem13m_seriesWidth(
+    AbstractBarChartItem *self,
+    qreal value) {
+  self->m_seriesWidth = value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

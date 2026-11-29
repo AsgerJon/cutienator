@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QUrl
@@ -42,8 +45,10 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickLabsPlatformIcon that has a ritual and that
   Python can call so far, 8 names in all: 'source', 'setSource', 'name',
-  'setName', 'isMask', 'setMask', '__eq__', '__ne__'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'setName', 'isMask', 'setMask', '__eq__', '__ne__'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickLabsPlatformIcon that Python can read are attributes, 3 in all:
+  'm_mask', 'm_source', 'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +62,7 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 13 functions Qt declares: 3 not a gap.
+  3 of the 15 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -95,12 +100,51 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformIcon, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_mask = Field()
+  m_source = Field()
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mask.GET
+  def _getM_mask(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformIcon::m_mask'.
+    """
+    #  reads the data member bool QQuickLabsPlatformIcon::m_mask
+    return self.uglySide.call('ritual_get_22QQuickLabsPlatformIcon6m_mask')
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickLabsPlatformIcon::m_source' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickLabsPlatformIcon. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QQuickLabsPlatformIcon::m_source
+    address = self.uglySide.call(
+        'ritual_get_22QQuickLabsPlatformIcon8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickLabsPlatformIcon::m_name'.
+    """
+    #  reads the data member QString QQuickLabsPlatformIcon::m_name
+    return self.uglySide.call('ritual_get_22QQuickLabsPlatformIcon6m_name')
 
   def source(self) -> QUrl:
     """
@@ -148,6 +192,42 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mask.SET
+  def _setM_mask(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLabsPlatformIcon::m_mask'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mask', value, bool)
+    #  writes the data member bool QQuickLabsPlatformIcon::m_mask
+    self.uglySide.call('ritual_set_22QQuickLabsPlatformIcon6m_mask', value)
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickLabsPlatformIcon::m_source'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuickLabsPlatformIcon::m_source
+    self.uglySide.call(
+        'ritual_set_22QQuickLabsPlatformIcon8m_source', self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickLabsPlatformIcon::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQuickLabsPlatformIcon::m_name
+    self.uglySide.call('ritual_set_22QQuickLabsPlatformIcon6m_name', value)
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:
@@ -212,6 +292,18 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickLabsPlatformIcon:
+    """
+    Gives a new QQuickLabsPlatformIcon made by Qt's copy constructor: a C++
+    QQuickLabsPlatformIcon of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickLabsPlatformIcon(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickLabsPlatformIcon:
+    """As '__copy__': C++ copies a QQuickLabsPlatformIcon whole."""
+    return QQuickLabsPlatformIcon(self)
 
   @overload(THIS)
   def __eq__(self, other: QQuickLabsPlatformIcon) -> bool:
@@ -278,6 +370,44 @@ class QQuickLabsPlatformIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickLabsPlatformIcon::QQuickLabsPlatformIcon()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformicon.html#QQuickLabsPlatformIcon
+    """
+    #  QQuickLabsPlatformIcon::QQuickLabsPlatformIcon()
+    self._noteCreation(QQuickLabsPlatformIcon, lambda: Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformIconC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickLabsPlatformIcon) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickLabsPlatformIcon::QQuickLabsPlatformIcon(const
+    QQuickLabsPlatformIcon &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklabsplatformicon.html#QQuickLabsPlatformIcon
+
+    Parameters
+    ----------
+
+    other : QQuickLabsPlatformIcon
+      Passed on as a value: Qt reads the C++ QQuickLabsPlatformIcon, which
+      stays Python's own.
+    """
+    #  QQuickLabsPlatformIcon::QQuickLabsPlatformIcon(const
+    #      QQuickLabsPlatformIcon &other)
+    self._noteCreation(QQuickLabsPlatformIcon, lambda: Rituals.call(
+        'ritual_ZN22QQuickLabsPlatformIconC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

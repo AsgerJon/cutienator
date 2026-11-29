@@ -17,6 +17,10 @@
     "ritual_ZNK3QV412CompiledData13ParameterType25typeNameIndexOrCommonTypeEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZN3QV412CompiledData13ParameterTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData13ParameterTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData13ParameterTypeC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData13ParameterTypeC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

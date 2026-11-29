@@ -87,3 +87,38 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QShaderVersion(QList<QShaderVersion> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QShaderVersion::QShaderVersion(const QShaderVersion &other)
+extern "C" Q_DECL_EXPORT
+QShaderVersion *ritual_ZN14QShaderVersionC1ERKS_(
+    const QShaderVersion *other) {
+  return new QShaderVersion(*other);
+}
+
+//  reads the data member int QShaderVersion::m_version
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QShaderVersion9m_version(QShaderVersion *self) {
+  return self->m_version;
+}
+
+//  writes the data member int QShaderVersion::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderVersion9m_version(QShaderVersion *self, int value) {
+  self->m_version = value;
+}
+
+//  reads the data member Flags QShaderVersion::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QShaderVersion7m_flags(QShaderVersion *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QShaderVersion::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderVersion7m_flags(QShaderVersion *self, int value) {
+  self->m_flags = QFlags<QShaderVersion::Flag>::fromInt(value);
+}

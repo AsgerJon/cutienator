@@ -935,3 +935,41 @@ void ritual_own_ZN27QDeclarativeGeoMapItemGroup17componentCompleteEv(
     QDeclarativeGeoMapItemGroup *self) {
   static_cast<OwnQDeclarativeGeoMapItemGroup *>(self)->OwnQDeclarativeGeoMapItemGroup::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDeclarativeGeoMap *
+//      QDeclarativeGeoMapItemGroup::m_quickMap
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMap *ritual_get_27QDeclarativeGeoMapItemGroup10m_quickMap(
+    QDeclarativeGeoMapItemGroup *self) {
+  return self->m_quickMap;
+}
+
+//  writes the data member QDeclarativeGeoMap *
+//      QDeclarativeGeoMapItemGroup::m_quickMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapItemGroup10m_quickMap(
+    QDeclarativeGeoMapItemGroup *self,
+    QDeclarativeGeoMap *value) {
+  self->m_quickMap = value;
+}
+
+//  reads the data member QDeclarativeGeoMapItemGroup *
+//      QDeclarativeGeoMapItemGroup::m_parentGroup
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemGroup *ritual_get_27QDeclarativeGeoMapItemGroup13m_parentGroup(
+    QDeclarativeGeoMapItemGroup *self) {
+  return self->m_parentGroup;
+}
+
+//  writes the data member QDeclarativeGeoMapItemGroup *
+//      QDeclarativeGeoMapItemGroup::m_parentGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapItemGroup13m_parentGroup(
+    QDeclarativeGeoMapItemGroup *self,
+    QDeclarativeGeoMapItemGroup *value) {
+  self->m_parentGroup = value;
+}

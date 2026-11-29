@@ -207,3 +207,42 @@ void ritual_drop_QRhiShaderResourceBindings__QVector_quint32(
     QVector<quint32> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member size_t QRhiShaderResourceBindings::m_layoutDescHash
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_26QRhiShaderResourceBindings16m_layoutDescHash(
+    QRhiShaderResourceBindings *self) {
+  return self->m_layoutDescHash;
+}
+
+//  writes the data member size_t
+//      QRhiShaderResourceBindings::m_layoutDescHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiShaderResourceBindings16m_layoutDescHash(
+    QRhiShaderResourceBindings *self,
+    size_t value) {
+  self->m_layoutDescHash = value;
+}
+
+//  reads the data member QVector<quint32>
+//      QRhiShaderResourceBindings::m_layoutDesc
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_26QRhiShaderResourceBindings12m_layoutDesc(
+    QRhiShaderResourceBindings *self) {
+  return &self->m_layoutDesc;
+}
+
+//  writes the data member QVector<quint32>
+//      QRhiShaderResourceBindings::m_layoutDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRhiShaderResourceBindings12m_layoutDesc(
+    QRhiShaderResourceBindings *self,
+    const QList<unsigned int> *value) {
+  self->m_layoutDesc = *value;
+}

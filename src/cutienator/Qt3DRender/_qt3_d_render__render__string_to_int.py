@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -44,8 +45,7 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::StringToInt that has a ritual
   and that Python can call so far, 2 names in all: 'lookupId',
-  'lookupString'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'lookupString'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,9 +180,61 @@ class StringToInt(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StringToInt:
+    """
+    Gives a new Qt3DRender::Render::StringToInt made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::StringToInt of its own, which
+    Python owns, holding what this one holds.
+    """
+    return StringToInt(self)
+
+  def __deepcopy__(self, memo: dict) -> StringToInt:
+    """As '__copy__': C++ copies a Qt3DRender::Render::StringToInt whole."""
+    return StringToInt(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::StringToInt::StringToInt()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-stringtoint.html#StringToInt
+    """
+    #  Qt3DRender::Render::StringToInt::StringToInt()
+    self._noteCreation(StringToInt, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render11StringToIntC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StringToInt) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::StringToInt::StringToInt(const
+    Qt3DRender::Render::StringToInt &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-stringtoint.html#StringToInt
+
+    Parameters
+    ----------
+
+    other : StringToInt
+      Passed on as a value: Qt reads the C++ Qt3DRender::Render::StringToInt,
+      which stays Python's own.
+    """
+    #  Qt3DRender::Render::StringToInt::StringToInt(const
+    #      Qt3DRender::Render::StringToInt &other)
+    self._noteCreation(StringToInt, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render11StringToIntC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

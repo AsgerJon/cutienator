@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,6 +59,9 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
   Python can call so far, 7 names in all: 'q_func', 'value', 'v4value',
   'mustCaptureBindableProperty', 'get', 'expressionIdentifier',
   'expressionChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlExpressionPrivate that Python can read are
+  attributes, 6 in all: 'expressionFunctionValid', 'expression', 'url',
+  'line', 'column', 'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -190,12 +195,77 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlExpressionPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  expressionFunctionValid = Field()
+  expression = Field()
+  url = Field()
+  line = Field()
+  column = Field()
+  name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expressionFunctionValid.GET
+  def _getExpressionFunctionValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlExpressionPrivate::expressionFunctionValid'.
+    """
+    #  reads the data member bool
+    #      QQmlExpressionPrivate::expressionFunctionValid
+    return self.uglySide.call(
+        'ritual_get_21QQmlExpressionPrivate23expressionFunctionValid',
+    )
+
+  @expression.GET
+  def _getExpression(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlExpressionPrivate::expression'.
+    """
+    #  reads the data member QString QQmlExpressionPrivate::expression
+    return self.uglySide.call(
+        'ritual_get_21QQmlExpressionPrivate10expression',
+    )
+
+  @url.GET
+  def _getUrl(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlExpressionPrivate::url'.
+    """
+    #  reads the data member QString QQmlExpressionPrivate::url
+    return self.uglySide.call('ritual_get_21QQmlExpressionPrivate3url')
+
+  @line.GET
+  def _getLine(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QQmlExpressionPrivate::line'.
+    """
+    #  reads the data member quint16 QQmlExpressionPrivate::line
+    return self.uglySide.call('ritual_get_21QQmlExpressionPrivate4line')
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QQmlExpressionPrivate::column'.
+    """
+    #  reads the data member quint16 QQmlExpressionPrivate::column
+    return self.uglySide.call('ritual_get_21QQmlExpressionPrivate6column')
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlExpressionPrivate::name'.
+    """
+    #  reads the data member QString QQmlExpressionPrivate::name
+    return self.uglySide.call('ritual_get_21QQmlExpressionPrivate4name')
 
   def mustCaptureBindableProperty(self) -> bool:
     """
@@ -233,6 +303,78 @@ class QQmlExpressionPrivate(QObjectPrivate, QQmlJavaScriptExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expressionFunctionValid.SET
+  def _setExpressionFunctionValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlExpressionPrivate::expressionFunctionValid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('expressionFunctionValid', value, bool)
+    #  writes the data member bool
+    #      QQmlExpressionPrivate::expressionFunctionValid
+    self.uglySide.call(
+        'ritual_set_21QQmlExpressionPrivate23expressionFunctionValid', value,
+    )
+
+  @expression.SET
+  def _setExpression(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlExpressionPrivate::expression'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('expression', value, str)
+    #  writes the data member QString QQmlExpressionPrivate::expression
+    self.uglySide.call(
+        'ritual_set_21QQmlExpressionPrivate10expression', value,
+    )
+
+  @url.SET
+  def _setUrl(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlExpressionPrivate::url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('url', value, str)
+    #  writes the data member QString QQmlExpressionPrivate::url
+    self.uglySide.call('ritual_set_21QQmlExpressionPrivate3url', value)
+
+  @line.SET
+  def _setLine(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QQmlExpressionPrivate::line'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('line', value, int)
+    #  writes the data member quint16 QQmlExpressionPrivate::line
+    self.uglySide.call('ritual_set_21QQmlExpressionPrivate4line', value)
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QQmlExpressionPrivate::column'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member quint16 QQmlExpressionPrivate::column
+    self.uglySide.call('ritual_set_21QQmlExpressionPrivate6column', value)
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlExpressionPrivate::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QQmlExpressionPrivate::name
+    self.uglySide.call('ritual_set_21QQmlExpressionPrivate4name', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

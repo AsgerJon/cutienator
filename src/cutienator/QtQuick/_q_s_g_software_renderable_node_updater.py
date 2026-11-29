@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGNodeVisitorEx
@@ -69,7 +71,9 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
   Every function of Qt's QSGSoftwareRenderableNodeUpdater that has a ritual
   and that Python can call so far, 3 names in all: 'visit', 'endVisit',
   'updateNodes'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QSGSoftwareRenderableNodeUpdater that Python can read are attributes, 2 in
+  all: 'm_renderer', 'm_hasClip'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +88,8 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
   What has no ritual
   ------------------
 
-  2 of the 27 functions Qt declares: 1 a template; 1 leans on
-  'QSGSoftwareRenderableNodeUpdater.
+  3 of the 28 functions Qt declares: 2 leans on
+  'QSGSoftwareRenderableNodeUpdater; 1 a template.
 
   What to expect
   --------------
@@ -132,6 +136,13 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRenderableNodeUpdater, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderer = Field()
+  m_hasClip = Field()
 
   #  Virtual Variables
 
@@ -139,9 +150,67 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[QSGAbstractSoftwareRenderer]:
+    """
+    Reads Qt's data member 'QSGAbstractSoftwareRenderer *
+    QSGSoftwareRenderableNodeUpdater::m_renderer'.
+    """
+    #  reads the data member QSGAbstractSoftwareRenderer *
+    #      QSGSoftwareRenderableNodeUpdater::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_32QSGSoftwareRenderableNodeUpdater10m_renderer',
+    )
+    from . import QSGAbstractSoftwareRenderer
+    return QSGAbstractSoftwareRenderer._cuteAt(address)
+
+  @m_hasClip.GET
+  def _getM_hasClip(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSGSoftwareRenderableNodeUpdater::m_hasClip'.
+    """
+    #  reads the data member bool QSGSoftwareRenderableNodeUpdater::m_hasClip
+    return self.uglySide.call(
+        'ritual_get_32QSGSoftwareRenderableNodeUpdater9m_hasClip',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: QSGAbstractSoftwareRenderer) -> None:
+    """
+    Writes Qt's data member 'QSGAbstractSoftwareRenderer *
+    QSGSoftwareRenderableNodeUpdater::m_renderer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGAbstractSoftwareRenderer
+    if not isinstance(value, (QSGAbstractSoftwareRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, QSGAbstractSoftwareRenderer, NoneType)
+    #  writes the data member QSGAbstractSoftwareRenderer *
+    #      QSGSoftwareRenderableNodeUpdater::m_renderer
+    self.uglySide.call(
+        'ritual_set_32QSGSoftwareRenderableNodeUpdater10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_hasClip.SET
+  def _setM_hasClip(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSGSoftwareRenderableNodeUpdater::m_hasClip'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasClip', value, bool)
+    #  writes the data member bool
+    #      QSGSoftwareRenderableNodeUpdater::m_hasClip
+    self.uglySide.call(
+        'ritual_set_32QSGSoftwareRenderableNodeUpdater9m_hasClip', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,17 +227,29 @@ class QSGSoftwareRenderableNodeUpdater(QSGNodeVisitorEx):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QSGSoftwareRenderableNodeUpdater::QSGSoftwareRenderableNodeUpdater(
-    QSGAbstractSoftwareRenderer *renderer)': leans on
-    'QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode*)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    - Qt's
+      'QSGSoftwareRenderableNodeUpdater::QSGSoftwareRenderableNodeUpdater(
+      QSGAbstractSoftwareRenderer *renderer)': leans on
+      'QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode*)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    - Qt's
+      'QSGSoftwareRenderableNodeUpdater::QSGSoftwareRenderableNodeUpdater(
+      const QSGSoftwareRenderableNodeUpdater &other)': leans on
+      'QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode*)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QSGSoftwareRenderableNodeUpdater.__init__' has no cute function "
         "yet. Qt's "
         "'QSGSoftwareRenderableNodeUpdater::QSGSoftwareRenderableNodeUpdater"
         "(QSGAbstractSoftwareRenderer *renderer)': leans on "
+        "'QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode*)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QSGSoftwareRenderableNodeUpdater::QSGSoftwareRenderableNodeUpdater"
+        "(const QSGSoftwareRenderableNodeUpdater &other)': leans on "
         "'QSGSoftwareRenderableNodeUpdater::visit(QSGClipNode*)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

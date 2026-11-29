@@ -8,6 +8,30 @@
     "ritual_ZNK16QSGGradientCache12GradientDesc7compareERKS0_": [
       "int", "address", "address"
     ],
-    "ritual_ZN16QSGGradientCache12GradientDescD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGGradientCache12GradientDescD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGGradientCache12GradientDescC1Ev": ["address"],
+    "ritual_ZN16QSGGradientCache12GradientDescC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGGradientCache12GradientDesc6spread": ["int", "address"],
+    "ritual_set_16QSGGradientCache12GradientDesc6spread": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGGradientCache12GradientDesc1a": ["address", "address"],
+    "ritual_set_16QSGGradientCache12GradientDesc1a": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGGradientCache12GradientDesc1b": ["address", "address"],
+    "ritual_set_16QSGGradientCache12GradientDesc1b": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGGradientCache12GradientDesc2v0": ["double", "address"],
+    "ritual_set_16QSGGradientCache12GradientDesc2v0": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QSGGradientCache12GradientDesc2v1": ["double", "address"],
+    "ritual_set_16QSGGradientCache12GradientDesc2v1": [
+      "nothing", "address", "double"
+    ]
   }
 }

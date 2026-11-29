@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QTexture2DForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QTexture2DForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTexture2DForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QTexture2DForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QTexture2DForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,57 @@ class QTexture2DForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTexture2DForeign:
+    """
+    Gives a new QTexture2DForeign made by Qt's copy constructor: a C++
+    QTexture2DForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTexture2DForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QTexture2DForeign:
+    """As '__copy__': C++ copies a QTexture2DForeign whole."""
+    return QTexture2DForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QTexture2DForeign::QTexture2DForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexture2dforeign.html#QTexture2DForeign
+    """
+    #  QTexture2DForeign::QTexture2DForeign()
+    self._noteCreation(QTexture2DForeign, lambda: Rituals.call(
+        'ritual_ZN17QTexture2DForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTexture2DForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTexture2DForeign::QTexture2DForeign(const QTexture2DForeign &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexture2dforeign.html#QTexture2DForeign
+
+    Parameters
+    ----------
+
+    other : QTexture2DForeign
+      Passed on as a value: Qt reads the C++ QTexture2DForeign, which stays
+      Python's own.
+    """
+    #  QTexture2DForeign::QTexture2DForeign(const QTexture2DForeign &other)
+    self._noteCreation(QTexture2DForeign, lambda: Rituals.call(
+        'ritual_ZN17QTexture2DForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

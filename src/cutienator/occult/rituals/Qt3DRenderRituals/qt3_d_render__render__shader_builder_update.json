@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render19ShaderBuilderUpdateC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render19ShaderBuilderUpdate9builderId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render19ShaderBuilderUpdate9builderId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render19ShaderBuilderUpdate10shaderType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render19ShaderBuilderUpdate10shaderType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render19ShaderBuilderUpdate10shaderCode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render19ShaderBuilderUpdate10shaderCode": [
+      "nothing", "address", "address"
     ]
   }
 }

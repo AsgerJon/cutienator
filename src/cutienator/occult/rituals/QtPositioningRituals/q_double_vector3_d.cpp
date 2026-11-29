@@ -349,3 +349,50 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QDoubleVector3D(QList<QDoubleVector3D> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDoubleVector3D::QDoubleVector3D(const QDoubleVector3D &other)
+extern "C" Q_DECL_EXPORT
+QDoubleVector3D *ritual_ZN15QDoubleVector3DC1ERKS_(
+    const QDoubleVector3D *other) {
+  return new QDoubleVector3D(*other);
+}
+
+//  reads the data member double QDoubleVector3D::xp
+extern "C" Q_DECL_EXPORT
+double ritual_get_15QDoubleVector3D2xp(QDoubleVector3D *self) {
+  return self->xp;
+}
+
+//  writes the data member double QDoubleVector3D::xp
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDoubleVector3D2xp(QDoubleVector3D *self, double value) {
+  self->xp = value;
+}
+
+//  reads the data member double QDoubleVector3D::yp
+extern "C" Q_DECL_EXPORT
+double ritual_get_15QDoubleVector3D2yp(QDoubleVector3D *self) {
+  return self->yp;
+}
+
+//  writes the data member double QDoubleVector3D::yp
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDoubleVector3D2yp(QDoubleVector3D *self, double value) {
+  self->yp = value;
+}
+
+//  reads the data member double QDoubleVector3D::zp
+extern "C" Q_DECL_EXPORT
+double ritual_get_15QDoubleVector3D2zp(QDoubleVector3D *self) {
+  return self->zp;
+}
+
+//  writes the data member double QDoubleVector3D::zp
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDoubleVector3D2zp(QDoubleVector3D *self, double value) {
+  self->zp = value;
+}

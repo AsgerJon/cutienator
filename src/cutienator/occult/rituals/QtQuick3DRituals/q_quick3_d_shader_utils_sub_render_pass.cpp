@@ -415,3 +415,41 @@ QSSGCommand *ritual_own_ZN32QQuick3DShaderUtilsSubRenderPass12cloneCommandEv(
     QQuick3DShaderUtilsSubRenderPass *self) {
   return self->QQuick3DShaderUtilsSubRenderPass::cloneCommand();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DRenderPass *
+//      QQuick3DShaderUtilsSubRenderPass::m_renderPass
+extern "C" Q_DECL_EXPORT
+QQuick3DRenderPass *ritual_get_32QQuick3DShaderUtilsSubRenderPass12m_renderPass(
+    QQuick3DShaderUtilsSubRenderPass *self) {
+  return self->m_renderPass;
+}
+
+//  writes the data member QQuick3DRenderPass *
+//      QQuick3DShaderUtilsSubRenderPass::m_renderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuick3DShaderUtilsSubRenderPass12m_renderPass(
+    QQuick3DShaderUtilsSubRenderPass *self,
+    QQuick3DRenderPass *value) {
+  self->m_renderPass = value;
+}
+
+//  reads the data member bool
+//      QQuick3DShaderUtilsSubRenderPass::m_hasWarnedAboutInvalidId
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuick3DShaderUtilsSubRenderPass25m_hasWarnedAboutInvalidId(
+    QQuick3DShaderUtilsSubRenderPass *self) {
+  return self->m_hasWarnedAboutInvalidId;
+}
+
+//  writes the data member bool
+//      QQuick3DShaderUtilsSubRenderPass::m_hasWarnedAboutInvalidId
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuick3DShaderUtilsSubRenderPass25m_hasWarnedAboutInvalidId(
+    QQuick3DShaderUtilsSubRenderPass *self,
+    bool value) {
+  self->m_hasWarnedAboutInvalidId = value;
+}

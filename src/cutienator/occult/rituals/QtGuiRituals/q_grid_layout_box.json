@@ -15,6 +15,32 @@
     "ritual_ZN14QGridLayoutBox9normalizeEv": ["nothing", "address"],
     "ritual_ZNK14QGridLayoutBox7q_sizesEi": ["double", "address", "int"],
     "ritual_ZN14QGridLayoutBoxD1Ev": ["nothing", "address"],
-    "ritual_ZN14QGridLayoutBox7q_sizesEi": ["address", "address", "int"]
+    "ritual_ZN14QGridLayoutBox7q_sizesEi": ["address", "address", "int"],
+    "ritual_ZN14QGridLayoutBoxC1ERKS_": ["address", "address"],
+    "ritual_get_14QGridLayoutBox13q_minimumSize": ["double", "address"],
+    "ritual_set_14QGridLayoutBox13q_minimumSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QGridLayoutBox15q_preferredSize": ["double", "address"],
+    "ritual_set_14QGridLayoutBox15q_preferredSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QGridLayoutBox13q_maximumSize": ["double", "address"],
+    "ritual_set_14QGridLayoutBox13q_maximumSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QGridLayoutBox16q_minimumDescent": ["double", "address"],
+    "ritual_set_14QGridLayoutBox16q_minimumDescent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QGridLayoutBox15q_minimumAscent": ["double", "address"],
+    "ritual_set_14QGridLayoutBox15q_minimumAscent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_list_make_QGridLayoutBox": ["address"],
+    "ritual_list_add_QGridLayoutBox": ["nothing", "address", "address"],
+    "ritual_list_size_QGridLayoutBox": ["long long", "address"],
+    "ritual_list_at_QGridLayoutBox": ["address", "address", "long long"],
+    "ritual_list_drop_QGridLayoutBox": ["nothing", "address"]
   }
 }

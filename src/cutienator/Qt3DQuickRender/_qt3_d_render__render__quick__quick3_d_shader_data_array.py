@@ -17,9 +17,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
+from ..Qt3DRender import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,8 +47,9 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Quick::Quick3DShaderDataArray
-  that has a ritual and that Python can call so far, 2 names in all:
-  'metaObject', 'tr'. It can be made from Python, in 1 way; see '__init__'.
+  that has a ritual and that Python can call so far, 3 names in all:
+  'metaObject', 'tr', 'values'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +63,6 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
   - Qt's 'QQmlListProperty<QShaderData>
     Qt3DRender::Render::Quick::Quick3DShaderDataArray::valuesList()': gives a
     type Python has no way to take yet.
-  - Qt's 'QList<QShaderData *>
-    Qt3DRender::Render::Quick::Quick3DShaderDataArray::values() const': gives
-    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -88,8 +88,8 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's Qt3DRender::Render::Quick::Quick3DShaderDataArray that
-    has no cute function yet, 'values', 'valuesList', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    has no cute function yet, 'valuesList', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,6 +188,28 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  def values(self) -> QList[Qt3DRender.QShaderData]:
+    """
+    Calls Qt's 'QList<QShaderData *>
+    Qt3DRender::Render::Quick::Quick3DShaderDataArray::values() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-quick-quick3dshaderdataarray.html
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QShaderData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QShaderData *>
+    #      Qt3DRender::Render::Quick::Quick3DShaderDataArray::values() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render5Quick22Quick3DShaderDataArray6values'
+        'Ev',
+    )
+    return QList[Qt3DRender.QShaderData]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,19 +273,6 @@ class Quick3DShaderDataArray(Qt3DCore.QNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def values(*__, **_) -> Never:
-    """
-    Qt's 'QList<QShaderData *>
-    Qt3DRender::Render::Quick::Quick3DShaderDataArray::values() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Quick.Quick3DShaderDataArray.values' has no "
-        "cute function yet. Qt's 'QList<QShaderData *> "
-        "Qt3DRender::Render::Quick::Quick3DShaderDataArray::values() "
-        "const': gives a type Python has no way to take yet.")
 
   @staticmethod
   def valuesList(*__, **_) -> Never:

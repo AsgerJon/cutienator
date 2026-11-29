@@ -213,3 +213,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV418PropertyAttributesD1Ev(QV4::PropertyAttributes *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::PropertyAttributes::PropertyAttributes(const QV4::PropertyAttributes
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::PropertyAttributes *ritual_ZN3QV418PropertyAttributesC1ERKS0_(
+    const QV4::PropertyAttributes *other) {
+  return new QV4::PropertyAttributes(*other);
+}

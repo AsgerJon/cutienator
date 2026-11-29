@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -27,8 +30,9 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QFlag yet. It can be made from Python, in 1 way; see
-  '__init__'.
+  No function of Qt's QFlag yet. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QFlag that Python can read are
+  attributes, 1 in all: 'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +90,12 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFlag, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  i = Field()
 
   #  Virtual Variables
 
@@ -93,9 +103,28 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @i.GET
+  def _getI(self) -> int:
+    """
+    Reads Qt's data member 'int QFlag::i'.
+    """
+    #  reads the data member int QFlag::i
+    return self.uglySide.call('ritual_get_5QFlag1i')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @i.SET
+  def _setI(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFlag::i'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('i', value, int)
+    #  writes the data member int QFlag::i
+    self.uglySide.call('ritual_set_5QFlag1i', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,6 +133,17 @@ class QFlag(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFlag:
+    """
+    Gives a new QFlag made by Qt's copy constructor: a C++ QFlag of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QFlag(self)
+
+  def __deepcopy__(self, memo: dict) -> QFlag:
+    """As '__copy__': C++ copies a QFlag whole."""
+    return QFlag(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +166,25 @@ class QFlag(CuteMixin, metaclass=MetaCute):
     #  QFlag::QFlag(int value)
     self._noteCreation(QFlag, lambda: Rituals.call(
         'ritual_ZN5QFlagC1Ei', value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFlag) -> None:
+    """
+    Notes what was given, for Qt's 'QFlag::QFlag(const QFlag &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qflag.html#QFlag
+
+    Parameters
+    ----------
+
+    other : QFlag
+      Passed on as a value: Qt reads the C++ QFlag, which stays Python's own.
+    """
+    #  QFlag::QFlag(const QFlag &other)
+    self._noteCreation(QFlag, lambda: Rituals.call(
+        'ritual_ZN5QFlagC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

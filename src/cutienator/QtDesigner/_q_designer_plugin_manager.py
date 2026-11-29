@@ -68,6 +68,9 @@ class QDesignerPluginManager(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDesignerPluginManager::~QDesignerPluginManager()': the destructor:
     Python never removes a C++ QDesignerPluginManager.
+  - Qt's 'reads the data member QDesignerPluginManagerPrivate *
+    QDesignerPluginManager::m_d': gives 'QDesignerPluginManagerPrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

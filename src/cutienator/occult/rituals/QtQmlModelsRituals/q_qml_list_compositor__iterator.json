@@ -58,6 +58,29 @@
     "ritual_ZNK18QQmlListCompositor8iterator4listI7QObjectEEPT_v": [
       "address", "address"
     ],
-    "ritual_ZN18QQmlListCompositor8iteratordeEv": ["address", "address"]
+    "ritual_ZN18QQmlListCompositor8iteratordeEv": ["address", "address"],
+    "ritual_ZN18QQmlListCompositor8iteratorC1ERKS0_": ["address", "address"],
+    "ritual_get_18QQmlListCompositor8iterator5range": ["address", "address"],
+    "ritual_set_18QQmlListCompositor8iterator5range": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlListCompositor8iterator6offset": ["int", "address"],
+    "ritual_set_18QQmlListCompositor8iterator6offset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor8iterator5group": ["int", "address"],
+    "ritual_set_18QQmlListCompositor8iterator5group": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor8iterator9groupFlag": ["int", "address"],
+    "ritual_set_18QQmlListCompositor8iterator9groupFlag": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlListCompositor8iterator10groupCount": [
+      "int", "address"
+    ],
+    "ritual_set_18QQmlListCompositor8iterator10groupCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

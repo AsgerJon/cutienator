@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,8 +48,10 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::EntityVisitor that has a ritual
   and that Python can call so far, 4 names in all: 'visit', 'pruneDisabled',
-  'setPruneDisabled', 'apply'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setPruneDisabled', 'apply'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's Qt3DRender::Render::EntityVisitor that
+  Python can read are attributes, 2 in all: 'm_manager', 'm_pruneDisabled';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +138,44 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::EntityVisitor, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_manager = Field()
+  m_pruneDisabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::EntityVisitor::m_manager'.
+    """
+    #  reads the data member NodeManagers *
+    #      Qt3DRender::Render::EntityVisitor::m_manager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13EntityVisitor9m_manager',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_pruneDisabled.GET
+  def _getM_pruneDisabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::EntityVisitor::m_pruneDisabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::EntityVisitor::m_pruneDisabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13EntityVisitor15m_pruneDisabled',
+    )
 
   def pruneDisabled(self) -> bool:
     """
@@ -156,6 +193,39 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: Qt3DRender.Render.NodeManagers) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::Render::EntityVisitor::m_manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member NodeManagers *
+    #      Qt3DRender::Render::EntityVisitor::m_manager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13EntityVisitor9m_manager',
+        self._addressOf(value),
+    )
+
+  @m_pruneDisabled.SET
+  def _setM_pruneDisabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::EntityVisitor::m_pruneDisabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pruneDisabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::EntityVisitor::m_pruneDisabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13EntityVisitor15m_pruneDisabled',
+        value,
+    )
 
   @overload(bool)
   def setPruneDisabled(self, pruneDisabled: bool) -> None:
@@ -187,6 +257,18 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> EntityVisitor:
+    """
+    Gives a new Qt3DRender::Render::EntityVisitor made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::EntityVisitor of its own, which
+    Python owns, holding what this one holds.
+    """
+    return EntityVisitor(self)
+
+  def __deepcopy__(self, memo: dict) -> EntityVisitor:
+    """As '__copy__': C++ copies a Qt3DRender::Render::EntityVisitor whole."""
+    return EntityVisitor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +299,31 @@ class EntityVisitor(CuteMixin, metaclass=MetaCute):
     self._noteCreation(EntityVisitor, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render13EntityVisitorC1EPNS0_12NodeManagersE',
         self._addressOf(manager),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: EntityVisitor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::EntityVisitor::EntityVisitor(const
+    Qt3DRender::Render::EntityVisitor &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-entityvisitor.html#EntityVisitor
+
+    Parameters
+    ----------
+
+    other : EntityVisitor
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::EntityVisitor, which stays Python's own.
+    """
+    #  Qt3DRender::Render::EntityVisitor::EntityVisitor(const
+    #      Qt3DRender::Render::EntityVisitor &other)
+    self._noteCreation(EntityVisitor, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render13EntityVisitorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -90,7 +90,8 @@ class QNetworkAccessBackend(QObject):
   - Qt's 'QNetworkAccessBackend::~QNetworkAccessBackend()': the destructor:
     Python never removes a C++ QNetworkAccessBackend.
   - Qt's 'qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'void QNetworkAccessBackend::setHeaders(QHttpHeaders &&newHeaders)':
     takes a type Python has no way to hand over yet.
 
@@ -1345,9 +1346,11 @@ class QNetworkAccessBackend(QObject):
   def read(*__, **_) -> Never:
     """
     Qt's 'qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
     """
     raise NotImplementedError(
         "'QNetworkAccessBackend.read' has no cute function yet. Qt's "
         "'qint64 QNetworkAccessBackend::read(char *data, qint64 maxlen)': "
-        "names 'char', which has no cute class yet.")
+        "takes the address of numbers Qt writes, 'char', and Python cannot "
+        "know how many Qt writes there.")

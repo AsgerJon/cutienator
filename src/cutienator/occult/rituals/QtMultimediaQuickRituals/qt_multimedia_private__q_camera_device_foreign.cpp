@@ -20,3 +20,21 @@ void ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignD1Ev(
     QtMultimediaPrivate::QCameraDeviceForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QCameraDeviceForeign *ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1Ev() {
+  return new QtMultimediaPrivate::QCameraDeviceForeign();
+}
+
+//  QtMultimediaPrivate::QCameraDeviceForeign::QCameraDeviceForeign(const
+//      QtMultimediaPrivate::QCameraDeviceForeign &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QCameraDeviceForeign *ritual_ZN19QtMultimediaPrivate20QCameraDeviceForeignC1ERKS0_(
+    const QtMultimediaPrivate::QCameraDeviceForeign *other) {
+  return new QtMultimediaPrivate::QCameraDeviceForeign(*other);
+}

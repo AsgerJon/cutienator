@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuickGravityAffector(QQuickParticleAffector):
   Python can call so far, 10 names in all: 'metaObject', 'tr', 'magnitude',
   'angle', 'affectParticle', 'magnitudeChanged', 'angleChanged',
   'setMagnitude', 'setAcceleration', 'setAngle'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickGravityAffector
+  that Python can read are attributes, 5 in all: 'm_magnitude', 'm_angle',
+  'm_needRecalc', 'm_dx', 'm_dy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,66 @@ class QQuickGravityAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGravityAffector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_magnitude = Field()
+  m_angle = Field()
+  m_needRecalc = Field()
+  m_dx = Field()
+  m_dy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magnitude.GET
+  def _getM_magnitude(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGravityAffector::m_magnitude'.
+    """
+    #  reads the data member qreal QQuickGravityAffector::m_magnitude
+    return self.uglySide.call(
+        'ritual_get_21QQuickGravityAffector11m_magnitude',
+    )
+
+  @m_angle.GET
+  def _getM_angle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGravityAffector::m_angle'.
+    """
+    #  reads the data member qreal QQuickGravityAffector::m_angle
+    return self.uglySide.call('ritual_get_21QQuickGravityAffector7m_angle')
+
+  @m_needRecalc.GET
+  def _getM_needRecalc(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGravityAffector::m_needRecalc'.
+    """
+    #  reads the data member bool QQuickGravityAffector::m_needRecalc
+    return self.uglySide.call(
+        'ritual_get_21QQuickGravityAffector12m_needRecalc',
+    )
+
+  @m_dx.GET
+  def _getM_dx(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGravityAffector::m_dx'.
+    """
+    #  reads the data member qreal QQuickGravityAffector::m_dx
+    return self.uglySide.call('ritual_get_21QQuickGravityAffector4m_dx')
+
+  @m_dy.GET
+  def _getM_dy(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGravityAffector::m_dy'.
+    """
+    #  reads the data member qreal QQuickGravityAffector::m_dy
+    return self.uglySide.call('ritual_get_21QQuickGravityAffector4m_dy')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -197,6 +255,65 @@ class QQuickGravityAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_magnitude.SET
+  def _setM_magnitude(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGravityAffector::m_magnitude'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_magnitude', value, int, float)
+    #  writes the data member qreal QQuickGravityAffector::m_magnitude
+    self.uglySide.call(
+        'ritual_set_21QQuickGravityAffector11m_magnitude', value,
+    )
+
+  @m_angle.SET
+  def _setM_angle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGravityAffector::m_angle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_angle', value, int, float)
+    #  writes the data member qreal QQuickGravityAffector::m_angle
+    self.uglySide.call('ritual_set_21QQuickGravityAffector7m_angle', value)
+
+  @m_needRecalc.SET
+  def _setM_needRecalc(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGravityAffector::m_needRecalc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needRecalc', value, bool)
+    #  writes the data member bool QQuickGravityAffector::m_needRecalc
+    self.uglySide.call(
+        'ritual_set_21QQuickGravityAffector12m_needRecalc', value,
+    )
+
+  @m_dx.SET
+  def _setM_dx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGravityAffector::m_dx'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dx', value, int, float)
+    #  writes the data member qreal QQuickGravityAffector::m_dx
+    self.uglySide.call('ritual_set_21QQuickGravityAffector4m_dx', value)
+
+  @m_dy.SET
+  def _setM_dy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGravityAffector::m_dy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dy', value, int, float)
+    #  writes the data member qreal QQuickGravityAffector::m_dy
+    self.uglySide.call('ritual_set_21QQuickGravityAffector4m_dy', value)
 
   @overload(float)
   def setMagnitude(self, arg: float) -> None:

@@ -8,6 +8,8 @@
     "ritual_ZN21QAlphaCoverageForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QAlphaCoverageForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QAlphaCoverageForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QAlphaCoverageForeignC1Ev": ["address"],
+    "ritual_ZN21QAlphaCoverageForeignC1ERKS_": ["address", "address"]
   }
 }

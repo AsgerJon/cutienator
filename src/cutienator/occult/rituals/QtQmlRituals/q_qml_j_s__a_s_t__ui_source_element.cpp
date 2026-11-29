@@ -264,3 +264,22 @@ void ritual_own_ZN6QQmlJS3AST15UiSourceElement7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiSourceElement::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Node * QQmlJS::AST::UiSourceElement::sourceElement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_6QQmlJS3AST15UiSourceElement13sourceElement(
+    QQmlJS::AST::UiSourceElement *self) {
+  return self->sourceElement;
+}
+
+//  writes the data member Node * QQmlJS::AST::UiSourceElement::sourceElement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15UiSourceElement13sourceElement(
+    QQmlJS::AST::UiSourceElement *self,
+    QQmlJS::AST::Node *value) {
+  self->sourceElement = value;
+}

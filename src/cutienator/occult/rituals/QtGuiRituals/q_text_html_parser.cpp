@@ -361,3 +361,132 @@ bool ritual_ZNK15QTextHtmlParser13nodeIsChildOfEi17QTextHTMLElements(
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#include <QtGui/6.12.0/QtGui/private/qcssparser_p.h>
+#include <QtCore/qlist.h>
+
+//  QTextHtmlParser::QTextHtmlParser()
+extern "C" Q_DECL_EXPORT
+QTextHtmlParser *ritual_ZN15QTextHtmlParserC1Ev() {
+  return new QTextHtmlParser();
+}
+
+//  QTextHtmlParser::QTextHtmlParser(const QTextHtmlParser &other)
+extern "C" Q_DECL_EXPORT
+QTextHtmlParser *ritual_ZN15QTextHtmlParserC1ERKS_(
+    const QTextHtmlParser *other) {
+  return new QTextHtmlParser(*other);
+}
+
+//  reads the data member QList<QTextHtmlParserNode *> QTextHtmlParser::nodes
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlParserNode *> *ritual_get_15QTextHtmlParser5nodes(
+    QTextHtmlParser *self) {
+  return &self->nodes;
+}
+
+//  writes the data member QList<QTextHtmlParserNode *>
+//      QTextHtmlParser::nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser5nodes(
+    QTextHtmlParser *self,
+    const QList<QTextHtmlParserNode *> *value) {
+  self->nodes = *value;
+}
+
+//  reads the data member QString QTextHtmlParser::txt
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QTextHtmlParser3txt(QTextHtmlParser *self) {
+  return new QString(self->txt);
+}
+
+//  writes the data member QString QTextHtmlParser::txt
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser3txt(
+    QTextHtmlParser *self,
+    const QString *value) {
+  self->txt = *value;
+}
+
+//  reads the data member int QTextHtmlParser::pos
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QTextHtmlParser3pos(QTextHtmlParser *self) {
+  return self->pos;
+}
+
+//  writes the data member int QTextHtmlParser::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser3pos(QTextHtmlParser *self, int value) {
+  self->pos = value;
+}
+
+//  reads the data member int QTextHtmlParser::len
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QTextHtmlParser3len(QTextHtmlParser *self) {
+  return self->len;
+}
+
+//  writes the data member int QTextHtmlParser::len
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser3len(QTextHtmlParser *self, int value) {
+  self->len = value;
+}
+
+//  reads the data member bool QTextHtmlParser::textEditMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QTextHtmlParser12textEditMode(QTextHtmlParser *self) {
+  return self->textEditMode;
+}
+
+//  writes the data member bool QTextHtmlParser::textEditMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser12textEditMode(
+    QTextHtmlParser *self,
+    bool value) {
+  self->textEditMode = value;
+}
+
+#if QT_CONFIG(cssparser)
+//  reads the data member QList<QCss::StyleSheet>
+//      QTextHtmlParser::inlineStyleSheets
+extern "C" Q_DECL_EXPORT
+QList<QCss::StyleSheet> *ritual_get_15QTextHtmlParser17inlineStyleSheets(
+    QTextHtmlParser *self) {
+  return &self->inlineStyleSheets;
+}
+#endif  // QT_CONFIG(cssparser)
+
+#if QT_CONFIG(cssparser)
+//  writes the data member QList<QCss::StyleSheet>
+//      QTextHtmlParser::inlineStyleSheets
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser17inlineStyleSheets(
+    QTextHtmlParser *self,
+    const QList<QCss::StyleSheet> *value) {
+  self->inlineStyleSheets = *value;
+}
+#endif  // QT_CONFIG(cssparser)
+
+//  reads the data member const QTextDocument *
+//      QTextHtmlParser::resourceProvider
+extern "C" Q_DECL_EXPORT
+const QTextDocument *ritual_get_15QTextHtmlParser16resourceProvider(
+    QTextHtmlParser *self) {
+  return self->resourceProvider;
+}
+
+//  writes the data member const QTextDocument *
+//      QTextHtmlParser::resourceProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTextHtmlParser16resourceProvider(
+    QTextHtmlParser *self,
+    const QTextDocument *value) {
+  self->resourceProvider = value;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

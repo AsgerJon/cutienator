@@ -15,20 +15,22 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, WAIT
+from ..cute import CuteMixin
 from ..occult import Rituals
 from ..QtCore import QSharedData
+from . import QAbstractVideoBuffer, QVideoFrame
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QAbstractVideoBuffer, QHwVideoBuffer, QVideoFrame
-else:
-  #  The cute classes this file names and is not built on. Each is brought in
-  #  by the program that uses it, and a signature naming it waits until then;
-  #  see 'WAIT'.
-  QVideoFrame = WAIT['QVideoFrame']
+  from . import QHwVideoBuffer
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QVideoFramePrivate(QSharedData):
@@ -45,7 +47,10 @@ class QVideoFramePrivate(QSharedData):
   Every function of Qt's QVideoFramePrivate that has a ritual and that Python
   can call so far, 5 names in all: 'handle', 'hwBuffer', 'hasDmaBuf',
   'buffer', 'adoptThisByVideoFrame'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QVideoFramePrivate that Python can
+  read are attributes, 10 in all: 'startTime', 'endTime', 'mapData',
+  'mapMode', 'format', 'hwVideoBuffer', 'mappedCount', 'subtitleText',
+  'image', 'presentationTransformation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -190,7 +195,6 @@ class QVideoFramePrivate(QSharedData):
         'ritual_ZN18QVideoFramePrivate6bufferERK11QVideoFrame',
         CuteMixin._valueOf(frame),
     )
-    from . import QAbstractVideoBuffer
     return QAbstractVideoBuffer._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +210,21 @@ class QVideoFramePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoFramePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  startTime = Field()
+  endTime = Field()
+  mapData = Field()
+  mapMode = Field()
+  format = Field()
+  hwVideoBuffer = Field()
+  mappedCount = Field()
+  subtitleText = Field()
+  image = Field()
+  presentationTransformation = Field()
 
   #  Virtual Variables
 
@@ -213,9 +232,265 @@ class QVideoFramePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @startTime.GET
+  def _getStartTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QVideoFramePrivate::startTime'.
+    """
+    #  reads the data member qint64 QVideoFramePrivate::startTime
+    return self.uglySide.call('ritual_get_18QVideoFramePrivate9startTime')
+
+  @endTime.GET
+  def _getEndTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QVideoFramePrivate::endTime'.
+    """
+    #  reads the data member qint64 QVideoFramePrivate::endTime
+    return self.uglySide.call('ritual_get_18QVideoFramePrivate7endTime')
+
+  @mapData.GET
+  def _getMapData(self) -> QAbstractVideoBuffer.MapData:
+    """
+    Reads Qt's data member 'QAbstractVideoBuffer::MapData
+    QVideoFramePrivate::mapData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QVideoFramePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAbstractVideoBuffer::MapData
+    #      QVideoFramePrivate::mapData
+    address = self.uglySide.call('ritual_get_18QVideoFramePrivate7mapData')
+    return QAbstractVideoBuffer.MapData._cuteInside(address, self)
+
+  @mapMode.GET
+  def _getMapMode(self) -> QVideoFrame.MapMode:
+    """
+    Reads Qt's data member 'QVideoFrame::MapMode
+    QVideoFramePrivate::mapMode'.
+    """
+    #  reads the data member QVideoFrame::MapMode QVideoFramePrivate::mapMode
+    return QVideoFrame.MapMode(self.uglySide.call(
+        'ritual_get_18QVideoFramePrivate7mapMode',
+    ))
+
+  @format.GET
+  def _getFormat(self) -> QVideoFrameFormat:
+    """
+    Reads Qt's data member 'QVideoFrameFormat QVideoFramePrivate::format' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVideoFramePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVideoFrameFormat QVideoFramePrivate::format
+    address = self.uglySide.call('ritual_get_18QVideoFramePrivate6format')
+    from . import QVideoFrameFormat
+    return QVideoFrameFormat._cuteInside(address, self)
+
+  @hwVideoBuffer.GET
+  def _getHwVideoBuffer(self) -> Optional[QHwVideoBuffer]:
+    """
+    Reads Qt's data member 'QHwVideoBuffer *
+    QVideoFramePrivate::hwVideoBuffer'.
+    """
+    #  reads the data member QHwVideoBuffer *
+    #      QVideoFramePrivate::hwVideoBuffer
+    address = self.uglySide.call(
+        'ritual_get_18QVideoFramePrivate13hwVideoBuffer',
+    )
+    from . import QHwVideoBuffer
+    return QHwVideoBuffer._cuteAt(address)
+
+  @mappedCount.GET
+  def _getMappedCount(self) -> int:
+    """
+    Reads Qt's data member 'int QVideoFramePrivate::mappedCount'.
+    """
+    #  reads the data member int QVideoFramePrivate::mappedCount
+    return self.uglySide.call('ritual_get_18QVideoFramePrivate11mappedCount')
+
+  @subtitleText.GET
+  def _getSubtitleText(self) -> str:
+    """
+    Reads Qt's data member 'QString QVideoFramePrivate::subtitleText'.
+    """
+    #  reads the data member QString QVideoFramePrivate::subtitleText
+    return self.uglySide.call(
+        'ritual_get_18QVideoFramePrivate12subtitleText',
+    )
+
+  @image.GET
+  def _getImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QVideoFramePrivate::image' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QVideoFramePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QVideoFramePrivate::image
+    address = self.uglySide.call('ritual_get_18QVideoFramePrivate5image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @presentationTransformation.GET
+  def _getPresentationTransformation(self) -> VideoTransformation:
+    """
+    Reads Qt's data member 'VideoTransformation
+    QVideoFramePrivate::presentationTransformation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QVideoFramePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member VideoTransformation
+    #      QVideoFramePrivate::presentationTransformation
+    address = self.uglySide.call(
+        'ritual_get_18QVideoFramePrivate26presentationTransformation',
+    )
+    from . import VideoTransformation
+    return VideoTransformation._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @startTime.SET
+  def _setStartTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QVideoFramePrivate::startTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startTime', value, int)
+    #  writes the data member qint64 QVideoFramePrivate::startTime
+    self.uglySide.call('ritual_set_18QVideoFramePrivate9startTime', value)
+
+  @endTime.SET
+  def _setEndTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QVideoFramePrivate::endTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('endTime', value, int)
+    #  writes the data member qint64 QVideoFramePrivate::endTime
+    self.uglySide.call('ritual_set_18QVideoFramePrivate7endTime', value)
+
+  @mapData.SET
+  def _setMapData(self, value: QAbstractVideoBuffer.MapData) -> None:
+    """
+    Writes Qt's data member 'QAbstractVideoBuffer::MapData
+    QVideoFramePrivate::mapData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractVideoBuffer.MapData):
+      raise TypeException('mapData', value, QAbstractVideoBuffer.MapData)
+    #  writes the data member QAbstractVideoBuffer::MapData
+    #      QVideoFramePrivate::mapData
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate7mapData', self._valueOf(value),
+    )
+
+  @mapMode.SET
+  def _setMapMode(self, value: QVideoFrame.MapMode) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame::MapMode
+    QVideoFramePrivate::mapMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QVideoFrame.MapMode):
+      raise TypeException('mapMode', value, QVideoFrame.MapMode)
+    #  writes the data member QVideoFrame::MapMode
+    #      QVideoFramePrivate::mapMode
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate7mapMode', value.value,
+    )
+
+  @format.SET
+  def _setFormat(self, value: QVideoFrameFormat) -> None:
+    """
+    Writes Qt's data member 'QVideoFrameFormat QVideoFramePrivate::format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoFrameFormat
+    if not isinstance(value, QVideoFrameFormat):
+      raise TypeException('format', value, QVideoFrameFormat)
+    #  writes the data member QVideoFrameFormat QVideoFramePrivate::format
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate6format', self._valueOf(value),
+    )
+
+  @hwVideoBuffer.SET
+  def _setHwVideoBuffer(self, value: QHwVideoBuffer) -> None:
+    """
+    Writes Qt's data member 'QHwVideoBuffer *
+    QVideoFramePrivate::hwVideoBuffer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHwVideoBuffer
+    if not isinstance(value, (QHwVideoBuffer, NoneType)):
+      raise TypeException('hwVideoBuffer', value, QHwVideoBuffer, NoneType)
+    #  writes the data member QHwVideoBuffer *
+    #      QVideoFramePrivate::hwVideoBuffer
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate13hwVideoBuffer',
+        self._addressOf(value),
+    )
+
+  @mappedCount.SET
+  def _setMappedCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QVideoFramePrivate::mappedCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mappedCount', value, int)
+    #  writes the data member int QVideoFramePrivate::mappedCount
+    self.uglySide.call('ritual_set_18QVideoFramePrivate11mappedCount', value)
+
+  @subtitleText.SET
+  def _setSubtitleText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QVideoFramePrivate::subtitleText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('subtitleText', value, str)
+    #  writes the data member QString QVideoFramePrivate::subtitleText
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate12subtitleText', value,
+    )
+
+  @image.SET
+  def _setImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QVideoFramePrivate::image'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('image', value, QImage)
+    #  writes the data member QImage QVideoFramePrivate::image
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate5image', self._valueOf(value),
+    )
+
+  @presentationTransformation.SET
+  def _setPresentationTransformation(
+      self,
+      value: VideoTransformation,
+  ) -> None:
+    """
+    Writes Qt's data member 'VideoTransformation
+    QVideoFramePrivate::presentationTransformation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import VideoTransformation
+    if not isinstance(value, VideoTransformation):
+      raise TypeException(
+          'presentationTransformation', value, VideoTransformation)
+    #  writes the data member VideoTransformation
+    #      QVideoFramePrivate::presentationTransformation
+    self.uglySide.call(
+        'ritual_set_18QVideoFramePrivate26presentationTransformation',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,7 +556,6 @@ class QVideoFramePrivate(QSharedData):
     address = self.uglySide.call(
         'ritual_ZN18QVideoFramePrivate21adoptThisByVideoFrameEv',
     )
-    from . import QVideoFrame
     return QVideoFrame._cuteOwning(address)
 
   @staticmethod

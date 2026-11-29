@@ -107,6 +107,54 @@
     ],
     "ritual_own_ZN30QQuick3DParticleSpriteSequence10classBeginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence16m_parentParticle": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence16m_parentParticle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence12m_frameCount": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence12m_frameCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence12m_frameIndex": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence12m_frameIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence13m_interpolate": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence13m_interpolate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence10m_duration": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence19m_durationVariation": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence19m_durationVariation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence13m_randomStart": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence13m_randomStart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuick3DParticleSpriteSequence20m_animationDirection": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuick3DParticleSpriteSequence20m_animationDirection": [
+      "nothing", "address", "int"
     ]
   }
 }

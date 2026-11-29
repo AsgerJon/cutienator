@@ -11,6 +11,7 @@
     ],
     "ritual_ZNK13QSvgDummyNode4typeEv": ["int", "address"],
     "ritual_take_QSvgDummyNode": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK13QSvgDummyNode4typeEv": ["int", "address"]
+    "ritual_own_ZNK13QSvgDummyNode4typeEv": ["int", "address"],
+    "ritual_ZN13QSvgDummyNodeC1Ev": ["address"]
   }
 }

@@ -105,6 +105,11 @@
     ],
     "ritual_own_ZNK21QRasterPlatformPixmap6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
+    ],
+    "ritual_ZN21QRasterPlatformPixmapC1ERKS_": ["address", "address"],
+    "ritual_get_21QRasterPlatformPixmap5image": ["address", "address"],
+    "ritual_set_21QRasterPlatformPixmap5image": [
+      "nothing", "address", "address"
     ]
   }
 }

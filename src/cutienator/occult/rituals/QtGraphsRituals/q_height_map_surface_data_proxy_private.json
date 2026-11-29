@@ -43,6 +43,60 @@
     ],
     "ritual_take_QHeightMapSurfaceDataProxyPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_heightMap": [
+      "address", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_heightMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate15m_heightMapFile": [
+      "text", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate15m_heightMapFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minXValue": [
+      "float", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minXValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxXValue": [
+      "float", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxXValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minZValue": [
+      "float", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minZValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxZValue": [
+      "float", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxZValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_minYValue": [
+      "float", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_minYValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate11m_maxYValue": [
+      "float", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate11m_maxYValue": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY": [
+      "bool", "address"
+    ],
+    "ritual_set_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY": [
+      "nothing", "address", "bool"
     ]
   }
 }

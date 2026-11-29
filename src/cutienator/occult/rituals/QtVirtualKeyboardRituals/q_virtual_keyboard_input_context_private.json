@@ -178,6 +178,150 @@
     ],
     "ritual_take_QVirtualKeyboardInputContextPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate20platformInputContext": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate20platformInputContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate11inputEngine": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate11inputEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate13_shiftHandler": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate13_shiftHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate12keyboardRect": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate12keyboardRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate11previewRect": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate11previewRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate15_previewVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate15_previewVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate9animating": [
+      "bool", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate9animating": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate6_focus": [
+      "bool", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate6_focus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate10stateFlags": [
+      "int", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate10stateFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate14cursorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate14cursorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate14anchorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate14anchorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate19forceAnchorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate19forceAnchorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate20_forceCursorPosition": [
+      "int", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate20_forceCursorPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate16inputMethodHints": [
+      "int", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate16inputMethodHints": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate11preeditText": [
+      "text", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate11preeditText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate21preeditTextAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate21preeditTextAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate15surroundingText": [
+      "text", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate15surroundingText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate12selectedText": [
+      "text", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate12selectedText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate15anchorRectangle": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate15anchorRectangle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate15cursorRectangle": [
+      "address", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate15cursorRectangle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate23selectionControlVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate23selectionControlVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate28anchorRectIntersectsClipRect": [
+      "bool", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate28anchorRectIntersectsClipRect": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_35QVirtualKeyboardInputContextPrivate28cursorRectIntersectsClipRect": [
+      "bool", "address"
+    ],
+    "ritual_set_35QVirtualKeyboardInputContextPrivate28cursorRectIntersectsClipRect": [
+      "nothing", "address", "bool"
     ]
   }
 }

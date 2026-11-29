@@ -45,6 +45,11 @@
     "ritual_take_QGraphicsObject": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QGraphicsObject5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QGraphicsObject_ptr": ["address"],
+    "ritual_list_add_QGraphicsObject_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QGraphicsObject_ptr": ["long long", "address"],
+    "ritual_list_at_QGraphicsObject_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QGraphicsObject_ptr": ["nothing", "address"]
   }
 }

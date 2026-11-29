@@ -157,6 +157,116 @@
     ],
     "ritual_own_ZNK20QRhiGraphicsPipeline12resourceTypeEv": [
       "int", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline7m_flags": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline7m_flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline10m_topology": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline10m_topology": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline10m_cullMode": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline10m_cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11m_frontFace": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline11m_frontFace": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11m_depthTest": ["bool", "address"],
+    "ritual_set_20QRhiGraphicsPipeline11m_depthTest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline12m_depthWrite": ["bool", "address"],
+    "ritual_set_20QRhiGraphicsPipeline12m_depthWrite": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline12m_depthClamp": ["bool", "address"],
+    "ritual_set_20QRhiGraphicsPipeline12m_depthClamp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline9m_depthOp": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline9m_depthOp": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline13m_stencilTest": ["bool", "address"],
+    "ritual_set_20QRhiGraphicsPipeline13m_stencilTest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline14m_stencilFront": [
+      "address", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline14m_stencilFront": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline13m_stencilBack": [
+      "address", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline13m_stencilBack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline17m_stencilReadMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline17m_stencilReadMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline18m_stencilWriteMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline18m_stencilWriteMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline13m_sampleCount": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline13m_sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11m_lineWidth": ["float", "address"],
+    "ritual_set_20QRhiGraphicsPipeline11m_lineWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11m_depthBias": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline11m_depthBias": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline22m_slopeScaledDepthBias": [
+      "float", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline22m_slopeScaledDepthBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline24m_patchControlPointCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline24m_patchControlPointCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline13m_polygonMode": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline13m_polygonMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline16m_multiViewCount": ["int", "address"],
+    "ritual_set_20QRhiGraphicsPipeline16m_multiViewCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline19m_vertexInputLayout": [
+      "address", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline19m_vertexInputLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline24m_shaderResourceBindings": [
+      "address", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline24m_shaderResourceBindings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline16m_renderPassDesc": [
+      "address", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline16m_renderPassDesc": [
+      "nothing", "address", "address"
     ]
   }
 }

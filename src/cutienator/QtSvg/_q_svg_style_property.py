@@ -18,9 +18,10 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtGui import QPainter
   from . import QSvgExtraStates, QSvgNode
@@ -56,6 +57,13 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   - Qt's 'QSvgStyleProperty::~QSvgStyleProperty()': the destructor: Python
     never removes a C++ QSvgStyleProperty.
 
+  What has no ritual
+  ------------------
+
+  1 of the 6 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -67,6 +75,9 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgStyleProperty.
+  - Each name of Qt's QSvgStyleProperty that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside QSvgStyleProperty, each a class in here as in
@@ -195,6 +206,19 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSvgStyleProperty::QSvgStyleProperty()': the class is abstract, so
+    C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSvgStyleProperty.__init__' has no cute function yet. Qt's "
+        "'QSvgStyleProperty::QSvgStyleProperty()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,3 +303,16 @@ class QSvgStyleProperty(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QSvgStyleProperty6revertEP8QPainterR15QSvgExtraStates',
         self._addressOf(p), self._addressOf(states),
     )
+
+
+#  Qt's 'QList<QSvgStyleProperty *>': the list of QSvgStyleProperty, which
+#  'QList[QSvgStyleProperty]' gives. It is made here, so that there is one as
+#  soon as there can be a QSvgStyleProperty.
+QList.createKind(
+    QSvgStyleProperty, 'address',
+    make='ritual_list_make_QSvgStyleProperty_ptr',
+    add='ritual_list_add_QSvgStyleProperty_ptr',
+    size='ritual_list_size_QSvgStyleProperty_ptr',
+    at='ritual_list_at_QSvgStyleProperty_ptr',
+    drop='ritual_list_drop_QSvgStyleProperty_ptr',
+)

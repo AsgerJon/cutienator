@@ -18,6 +18,26 @@
     "ritual_ZN21QQuickDefaultClipNode14updateGeometryEv": [
       "nothing", "address"
     ],
-    "ritual_own_ZN21QQuickDefaultClipNode6updateEv": ["nothing", "address"]
+    "ritual_own_ZN21QQuickDefaultClipNode6updateEv": ["nothing", "address"],
+    "ritual_get_21QQuickDefaultClipNode6m_rect": ["address", "address"],
+    "ritual_set_21QQuickDefaultClipNode6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickDefaultClipNode8m_radius": ["double", "address"],
+    "ritual_set_21QQuickDefaultClipNode8m_radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickDefaultClipNode16m_dirty_geometry": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QQuickDefaultClipNode16m_dirty_geometry": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QQuickDefaultClipNode10m_reserved": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QQuickDefaultClipNode10m_reserved": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

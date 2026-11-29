@@ -53,6 +53,12 @@
     ],
     "ritual_drop_QmlAmbientLightSensorReading__QBindable_QAmbientLightReading_LightLevel": [
       "nothing", "address"
+    ],
+    "ritual_get_28QmlAmbientLightSensorReading8m_sensor": [
+      "address", "address"
+    ],
+    "ritual_set_28QmlAmbientLightSensorReading8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

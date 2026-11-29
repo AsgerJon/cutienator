@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSGTexture, QSGVisitableNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,8 +53,7 @@ class QSGInternalImageNode(QSGVisitableNode):
   'setInnerTargetRect', 'setInnerSourceRect', 'setSubSourceRect',
   'setTexture', 'setAntialiasing', 'setMirror', 'setMipmapFiltering',
   'setFiltering', 'setHorizontalWrapMode', 'setVerticalWrapMode', 'update',
-  'accept'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'accept'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -463,6 +463,21 @@ class QSGInternalImageNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGInternalImageNode::QSGInternalImageNode()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsginternalimagenode.html#QSGInternalImageNode
+    """
+    #  QSGInternalImageNode::QSGInternalImageNode()
+    self._noteCreation(QSGInternalImageNode, lambda: Rituals.call(
+        'ritual_ZN20QSGInternalImageNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

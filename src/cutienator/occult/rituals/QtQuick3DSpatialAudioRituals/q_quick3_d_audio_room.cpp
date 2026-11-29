@@ -880,3 +880,21 @@ bool ritual_take_QQuick3DAudioRoom(
     void *call) {
   return static_cast<CuteQQuick3DAudioRoom *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAudioRoom * QQuick3DAudioRoom::m_room
+extern "C" Q_DECL_EXPORT
+QAudioRoom *ritual_get_17QQuick3DAudioRoom6m_room(QQuick3DAudioRoom *self) {
+  return self->m_room;
+}
+
+//  writes the data member QAudioRoom * QQuick3DAudioRoom::m_room
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuick3DAudioRoom6m_room(
+    QQuick3DAudioRoom *self,
+    QAudioRoom *value) {
+  self->m_room = value;
+}

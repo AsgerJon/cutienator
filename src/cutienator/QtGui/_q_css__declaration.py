@@ -15,11 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QSharedData
+from ..QtCore import Qt, QList, QSharedData
 from . import QCss
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,12 +56,12 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCss::Declaration that has a ritual and that Python
-  can call so far, 19 names in all: 'isEmpty', 'colorValue', 'colorValues',
+  can call so far, 20 names in all: 'isEmpty', 'colorValue', 'colorValues',
   'brushValue', 'brushValues', 'styleValue', 'originValue', 'repeatValue',
   'alignmentValue', 'positionValue', 'attachmentValue', 'styleFeaturesValue',
   'intValue', 'realValue', 'sizeValue', 'rectValue', 'uriValue', 'iconValue',
-  'borderCollapseValue'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'borderCollapseValue', 'dashArray'. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +71,6 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QCss::Declaration::borderImageValue(QString *image, int *cuts,
     TileMode *h, TileMode *v) const': names 'QCss::TileMode', which has no
     cute class yet.
-  - Qt's 'QList<qreal> QCss::Declaration::dashArray() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QCss::Declaration::~Declaration()': the destructor: Python removes
     its C++ QCss::Declaration by it, and has no other use for it.
 
@@ -86,8 +87,8 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   - A function giving a QCss::Declaration back gives a copy the ritual made
     for Python, in a new cute QCss::Declaration.
   - Each name of Qt's QCss::Declaration that has no cute function yet,
-    'borderImageValue', 'dashArray', 'styleValues', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'borderImageValue', 'styleValues', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QCss::Declaration, each a class in here as
@@ -111,7 +112,10 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QCss::Declaration::DeclarationData yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QCss::Declaration::DeclarationData that Python can read are attributes, 6
+    in all: 'property', 'propertyId', 'values', 'parsed', 'important',
+    'inheritable'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -157,6 +161,18 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCss::Declaration::DeclarationData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    property = Field()
+    propertyId = Field()
+    values = Field()
+    parsed = Field()
+    important = Field()
+    inheritable = Field()
 
     #  Virtual Variables
 
@@ -164,9 +180,187 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @property.GET
+    def _getProperty(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QCss::Declaration::DeclarationData::property'.
+      """
+      #  reads the data member QString
+      #      QCss::Declaration::DeclarationData::property
+      return self.uglySide.call(
+          'ritual_get_4QCss11Declaration15DeclarationData8property',
+      )
+
+    @propertyId.GET
+    def _getPropertyId(self) -> QCss.Property:
+      """
+      Reads Qt's data member 'QCss::Property
+      QCss::Declaration::DeclarationData::propertyId'.
+      """
+      #  reads the data member Property
+      #      QCss::Declaration::DeclarationData::propertyId
+      return QCss.Property(self.uglySide.call(
+          'ritual_get_4QCss11Declaration15DeclarationData10propertyId',
+      ))
+
+    @values.GET
+    def _getValues(self) -> QList[QCss.Value]:
+      """
+      Reads Qt's data member 'QList<QCss::Value>
+      QCss::Declaration::DeclarationData::values' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QCss::Declaration::DeclarationData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QList<Value>
+      #      QCss::Declaration::DeclarationData::values
+      address = self.uglySide.call(
+          'ritual_get_4QCss11Declaration15DeclarationData6values',
+      )
+      return QList[QCss.Value]._cuteInside(address, self)
+
+    @parsed.GET
+    def _getParsed(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QCss::Declaration::DeclarationData::parsed' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QCss::Declaration::DeclarationData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVariant
+      #      QCss::Declaration::DeclarationData::parsed
+      address = self.uglySide.call(
+          'ritual_get_4QCss11Declaration15DeclarationData6parsed',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @important.GET
+    def _getImportant(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QCss::Declaration::DeclarationData::important'.
+      """
+      #  reads the data member bool
+      #      QCss::Declaration::DeclarationData::important
+      return self.uglySide.call(
+          'ritual_get_4QCss11Declaration15DeclarationData9important',
+      )
+
+    @inheritable.GET
+    def _getInheritable(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QCss::Declaration::DeclarationData::inheritable'.
+      """
+      #  reads the data member bool
+      #      QCss::Declaration::DeclarationData::inheritable
+      return self.uglySide.call(
+          'ritual_get_4QCss11Declaration15DeclarationData11inheritable',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @property.SET
+    def _setProperty(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QCss::Declaration::DeclarationData::property'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('property', value, str)
+      #  writes the data member QString
+      #      QCss::Declaration::DeclarationData::property
+      self.uglySide.call(
+          'ritual_set_4QCss11Declaration15DeclarationData8property', value,
+      )
+
+    @propertyId.SET
+    def _setPropertyId(self, value: QCss.Property) -> None:
+      """
+      Writes Qt's data member 'QCss::Property
+      QCss::Declaration::DeclarationData::propertyId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QCss.Property):
+        raise TypeException('propertyId', value, QCss.Property)
+      #  writes the data member Property
+      #      QCss::Declaration::DeclarationData::propertyId
+      self.uglySide.call(
+          'ritual_set_4QCss11Declaration15DeclarationData10propertyId',
+          value.value,
+      )
+
+    @values.SET
+    def _setValues(self, value: QList[QCss.Value]) -> None:
+      """
+      Writes Qt's data member 'QList<QCss::Value>
+      QCss::Declaration::DeclarationData::values'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QList[QCss.Value](value)
+      if not isinstance(value, QList[QCss.Value]):
+        raise TypeException('values', value, QList[QCss.Value])
+      #  writes the data member QList<Value>
+      #      QCss::Declaration::DeclarationData::values
+      self.uglySide.call(
+          'ritual_set_4QCss11Declaration15DeclarationData6values',
+          self._valueOf(value),
+      )
+
+    @parsed.SET
+    def _setParsed(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QCss::Declaration::DeclarationData::parsed'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('parsed', value, QVariant)
+      #  writes the data member QVariant
+      #      QCss::Declaration::DeclarationData::parsed
+      self.uglySide.call(
+          'ritual_set_4QCss11Declaration15DeclarationData6parsed',
+          self._valueOf(value),
+      )
+
+    @important.SET
+    def _setImportant(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QCss::Declaration::DeclarationData::important'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('important', value, bool)
+      #  writes the data member bool
+      #      QCss::Declaration::DeclarationData::important
+      self.uglySide.call(
+          'ritual_set_4QCss11Declaration15DeclarationData9important', value,
+      )
+
+    @inheritable.SET
+    def _setInheritable(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QCss::Declaration::DeclarationData::inheritable'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('inheritable', value, bool)
+      #  writes the data member bool
+      #      QCss::Declaration::DeclarationData::inheritable
+      self.uglySide.call(
+          'ritual_set_4QCss11Declaration15DeclarationData11inheritable',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +369,18 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> DeclarationData:
+      """
+      Gives a new QCss::Declaration::DeclarationData made by Qt's copy
+      constructor: a C++ QCss::Declaration::DeclarationData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Declaration.DeclarationData(self)
+
+    def __deepcopy__(self, memo: dict) -> DeclarationData:
+      """As '__copy__': C++ copies a QCss::Declaration::DeclarationData whole."""
+      return Declaration.DeclarationData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +399,31 @@ class Declaration(CuteMixin, metaclass=MetaCute):
       #  QCss::Declaration::DeclarationData::DeclarationData()
       self._noteCreation(Declaration.DeclarationData, lambda: Rituals.call(
           'ritual_ZN4QCss11Declaration15DeclarationDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Declaration.DeclarationData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCss::Declaration::DeclarationData::DeclarationData(const
+      QCss::Declaration::DeclarationData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcss-declaration-declarationdata.html
+
+      Parameters
+      ----------
+
+      other : Declaration.DeclarationData
+        Passed on as a value: Qt reads the C++
+        QCss::Declaration::DeclarationData, which stays Python's own.
+      """
+      #  QCss::Declaration::DeclarationData::DeclarationData(const
+      #      QCss::Declaration::DeclarationData &other)
+      self._noteCreation(Declaration.DeclarationData, lambda: Rituals.call(
+          'ritual_ZN4QCss11Declaration15DeclarationDataC1ERKS1_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -586,6 +817,22 @@ class Declaration(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK4QCss11Declaration19borderCollapseValueEv',
     )
 
+  def dashArray(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QCss::Declaration::dashArray() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-declaration.html#dashArray
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QCss::Declaration::dashArray() const
+    address = self.uglySide.call('ritual_ZNK4QCss11Declaration9dashArrayEv')
+    return QList[float]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,6 +844,18 @@ class Declaration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Declaration:
+    """
+    Gives a new QCss::Declaration made by Qt's copy constructor: a C++
+    QCss::Declaration of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Declaration(self)
+
+  def __deepcopy__(self, memo: dict) -> Declaration:
+    """As '__copy__': C++ copies a QCss::Declaration whole."""
+    return Declaration(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -613,6 +872,26 @@ class Declaration(CuteMixin, metaclass=MetaCute):
     #  QCss::Declaration::Declaration()
     self._noteCreation(Declaration, lambda: Rituals.call(
         'ritual_ZN4QCss11DeclarationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Declaration) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::Declaration::Declaration(const
+    QCss::Declaration &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-declaration.html#Declaration
+
+    Parameters
+    ----------
+
+    other : Declaration
+      Passed on as a value: Qt reads the C++ QCss::Declaration, which stays
+      Python's own.
+    """
+    #  QCss::Declaration::Declaration(const QCss::Declaration &other)
+    self._noteCreation(Declaration, lambda: Rituals.call(
+        'ritual_ZN4QCss11DeclarationC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -721,17 +1000,6 @@ class Declaration(CuteMixin, metaclass=MetaCute):
         "which has no cute class yet.")
 
   @staticmethod
-  def dashArray(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QCss::Declaration::dashArray() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCss.Declaration.dashArray' has no cute function yet. Qt's "
-        "'QList<qreal> QCss::Declaration::dashArray() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def styleValues(*__, **_) -> Never:
     """
     Qt's 'void QCss::Declaration::styleValues(BorderStyle *s) const': names
@@ -741,3 +1009,16 @@ class Declaration(CuteMixin, metaclass=MetaCute):
         "'QCss.Declaration.styleValues' has no cute function yet. Qt's "
         "'void QCss::Declaration::styleValues(BorderStyle *s) const': names "
         "'QCss::BorderStyle', which has no cute class yet.")
+
+
+#  Qt's 'QList<QCss::Declaration>': the list of QCss::Declaration, which
+#  'QList[Declaration]' gives. It is made here, so that there is one as soon
+#  as there can be a QCss::Declaration.
+QList.createKind(
+    Declaration, 'value',
+    make='ritual_list_make_QCss__Declaration',
+    add='ritual_list_add_QCss__Declaration',
+    size='ritual_list_size_QCss__Declaration',
+    at='ritual_list_at_QCss__Declaration',
+    drop='ritual_list_drop_QCss__Declaration',
+)

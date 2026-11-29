@@ -59,6 +59,12 @@
     "ritual_ZN3QV412CompiledData8Property13setIsReadOnlyEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN3QV412CompiledData8PropertyD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData8PropertyD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData8PropertyC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData8PropertyC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV412CompiledData8Property8location": ["address", "address"],
+    "ritual_set_3QV412CompiledData8Property8location": [
+      "nothing", "address", "address"
+    ]
   }
 }

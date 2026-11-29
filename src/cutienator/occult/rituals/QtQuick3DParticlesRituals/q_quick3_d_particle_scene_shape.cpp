@@ -540,3 +540,152 @@ QVector3D *ritual_own_ZN26QQuick3DParticleSceneShape16getSurfaceNormalEi(
       self->QQuick3DParticleSceneShape::getSurfaceNormal(
           particleIndex));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QQuick3DNode *>
+//      QQuick3DParticleSceneShape::m_excludeList
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DNode *> *ritual_get_26QQuick3DParticleSceneShape13m_excludeList(
+    QQuick3DParticleSceneShape *self) {
+  return &self->m_excludeList;
+}
+
+//  writes the data member QList<QQuick3DNode *>
+//      QQuick3DParticleSceneShape::m_excludeList
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape13m_excludeList(
+    QQuick3DParticleSceneShape *self,
+    const QList<QQuick3DNode *> *value) {
+  self->m_excludeList = *value;
+}
+
+//  reads the data member QQuick3DGeometry *
+//      QQuick3DParticleSceneShape::m_geometry
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry *ritual_get_26QQuick3DParticleSceneShape10m_geometry(
+    QQuick3DParticleSceneShape *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member QQuick3DGeometry *
+//      QQuick3DParticleSceneShape::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape10m_geometry(
+    QQuick3DParticleSceneShape *self,
+    QQuick3DGeometry *value) {
+  self->m_geometry = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DParticleSceneShape::m_root
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_26QQuick3DParticleSceneShape6m_root(
+    QQuick3DParticleSceneShape *self) {
+  return self->m_root;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DParticleSceneShape::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape6m_root(
+    QQuick3DParticleSceneShape *self,
+    QQuick3DNode *value) {
+  self->m_root = value;
+}
+
+//  reads the data member QQuick3DNode * QQuick3DParticleSceneShape::m_scene
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_26QQuick3DParticleSceneShape7m_scene(
+    QQuick3DParticleSceneShape *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QQuick3DNode * QQuick3DParticleSceneShape::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape7m_scene(
+    QQuick3DParticleSceneShape *self,
+    QQuick3DNode *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleSceneShape::m_cachedNormal
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QQuick3DParticleSceneShape14m_cachedNormal(
+    QQuick3DParticleSceneShape *self) {
+  return &self->m_cachedNormal;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleSceneShape::m_cachedNormal
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape14m_cachedNormal(
+    QQuick3DParticleSceneShape *self,
+    const QVector3D *value) {
+  self->m_cachedNormal = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleSceneShape::m_sceneCenter
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QQuick3DParticleSceneShape13m_sceneCenter(
+    QQuick3DParticleSceneShape *self) {
+  return &self->m_sceneCenter;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleSceneShape::m_sceneCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape13m_sceneCenter(
+    QQuick3DParticleSceneShape *self,
+    const QVector3D *value) {
+  self->m_sceneCenter = *value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleSceneShape::m_sceneExtents
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_26QQuick3DParticleSceneShape14m_sceneExtents(
+    QQuick3DParticleSceneShape *self) {
+  return &self->m_sceneExtents;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleSceneShape::m_sceneExtents
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape14m_sceneExtents(
+    QQuick3DParticleSceneShape *self,
+    const QVector3D *value) {
+  self->m_sceneExtents = *value;
+}
+
+//  reads the data member float QQuick3DParticleSceneShape::m_shapeResolution
+extern "C" Q_DECL_EXPORT
+float ritual_get_26QQuick3DParticleSceneShape17m_shapeResolution(
+    QQuick3DParticleSceneShape *self) {
+  return self->m_shapeResolution;
+}
+
+//  writes the data member float
+//      QQuick3DParticleSceneShape::m_shapeResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape17m_shapeResolution(
+    QQuick3DParticleSceneShape *self,
+    float value) {
+  self->m_shapeResolution = value;
+}
+
+//  reads the data member int QQuick3DParticleSceneShape::m_cachedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuick3DParticleSceneShape13m_cachedIndex(
+    QQuick3DParticleSceneShape *self) {
+  return self->m_cachedIndex;
+}
+
+//  writes the data member int QQuick3DParticleSceneShape::m_cachedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuick3DParticleSceneShape13m_cachedIndex(
+    QQuick3DParticleSceneShape *self,
+    int value) {
+  self->m_cachedIndex = value;
+}

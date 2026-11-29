@@ -32,3 +32,24 @@ void ritual_ZN18CppQPieModelMapperD1Ev(CppQPieModelMapper *self) {
 }
 
 #endif  // QT_CONFIG(charts_pie_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_pie_chart)
+
+//  CppQPieModelMapper::CppQPieModelMapper()
+extern "C" Q_DECL_EXPORT
+CppQPieModelMapper *ritual_ZN18CppQPieModelMapperC1Ev() {
+  return new CppQPieModelMapper();
+}
+
+//  CppQPieModelMapper::CppQPieModelMapper(const CppQPieModelMapper &other)
+extern "C" Q_DECL_EXPORT
+CppQPieModelMapper *ritual_ZN18CppQPieModelMapperC1ERKS_(
+    const CppQPieModelMapper *other) {
+  return new CppQPieModelMapper(*other);
+}
+
+#endif  // QT_CONFIG(charts_pie_chart)

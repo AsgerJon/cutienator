@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -47,7 +49,9 @@ class QQuickFluentWinUI3FocusStroke(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickFluentWinUI3FocusStroke that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'radius',
   'setRadius', 'color', 'setColor', 'paint'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQuickFluentWinUI3FocusStroke that Python can read are
+  attributes, 2 in all: 'm_color', 'm_radius'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,44 @@ class QQuickFluentWinUI3FocusStroke(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickFluentWinUI3FocusStroke, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_color = Field()
+  m_radius = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickFluentWinUI3FocusStroke::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickFluentWinUI3FocusStroke. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor QQuickFluentWinUI3FocusStroke::m_color
+    address = self.uglySide.call(
+        'ritual_get_29QQuickFluentWinUI3FocusStroke7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickFluentWinUI3FocusStroke::m_radius'.
+    """
+    #  reads the data member int QQuickFluentWinUI3FocusStroke::m_radius
+    return self.uglySide.call(
+        'ritual_get_29QQuickFluentWinUI3FocusStroke8m_radius',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -165,6 +201,34 @@ class QQuickFluentWinUI3FocusStroke(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickFluentWinUI3FocusStroke::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickFluentWinUI3FocusStroke::m_color
+    self.uglySide.call(
+        'ritual_set_29QQuickFluentWinUI3FocusStroke7m_color',
+        self._valueOf(value),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickFluentWinUI3FocusStroke::m_radius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_radius', value, int)
+    #  writes the data member int QQuickFluentWinUI3FocusStroke::m_radius
+    self.uglySide.call(
+        'ritual_set_29QQuickFluentWinUI3FocusStroke8m_radius', value,
+    )
 
   @overload(int)
   def setRadius(self, radius: int) -> None:

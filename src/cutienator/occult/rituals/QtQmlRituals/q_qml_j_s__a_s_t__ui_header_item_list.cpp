@@ -299,3 +299,39 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST16UiHeaderItemList18lastSourceL
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiHeaderItemList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Node * QQmlJS::AST::UiHeaderItemList::headerItem
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Node *ritual_get_6QQmlJS3AST16UiHeaderItemList10headerItem(
+    QQmlJS::AST::UiHeaderItemList *self) {
+  return self->headerItem;
+}
+
+//  writes the data member Node * QQmlJS::AST::UiHeaderItemList::headerItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiHeaderItemList10headerItem(
+    QQmlJS::AST::UiHeaderItemList *self,
+    QQmlJS::AST::Node *value) {
+  self->headerItem = value;
+}
+
+//  reads the data member UiHeaderItemList *
+//      QQmlJS::AST::UiHeaderItemList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiHeaderItemList *ritual_get_6QQmlJS3AST16UiHeaderItemList4next(
+    QQmlJS::AST::UiHeaderItemList *self) {
+  return self->next;
+}
+
+//  writes the data member UiHeaderItemList *
+//      QQmlJS::AST::UiHeaderItemList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiHeaderItemList4next(
+    QQmlJS::AST::UiHeaderItemList *self,
+    QQmlJS::AST::UiHeaderItemList *value) {
+  self->next = value;
+}

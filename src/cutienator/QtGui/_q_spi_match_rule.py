@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList, QStringList
 
 
 class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,11 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSpiMatchRule yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSpiMatchRule yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSpiMatchRule that Python
+  can read are attributes, 8 in all: 'states', 'stateMatchType',
+  'attributeMatchType', 'roles', 'roleMatchType', 'interfaces',
+  'interfaceMatchType', 'invert'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +84,19 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiMatchRule, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  states = Field()
+  stateMatchType = Field()
+  attributeMatchType = Field()
+  roles = Field()
+  roleMatchType = Field()
+  interfaces = Field()
+  interfaceMatchType = Field()
+  invert = Field()
 
   #  Virtual Variables
 
@@ -81,9 +104,190 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @states.GET
+  def _getStates(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QSpiUIntList QSpiMatchRule::states' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSpiMatchRule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSpiUIntList QSpiMatchRule::states
+    address = self.uglySide.call('ritual_get_13QSpiMatchRule6states')
+    return QList['quint32']._cuteInside(address, self)
+
+  @stateMatchType.GET
+  def _getStateMatchType(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiMatchRule::stateMatchType'.
+    """
+    #  reads the data member int QSpiMatchRule::stateMatchType
+    return self.uglySide.call('ritual_get_13QSpiMatchRule14stateMatchType')
+
+  @attributeMatchType.GET
+  def _getAttributeMatchType(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiMatchRule::attributeMatchType'.
+    """
+    #  reads the data member int QSpiMatchRule::attributeMatchType
+    return self.uglySide.call(
+        'ritual_get_13QSpiMatchRule18attributeMatchType',
+    )
+
+  @roles.GET
+  def _getRoles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QSpiIntList QSpiMatchRule::roles' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSpiMatchRule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSpiIntList QSpiMatchRule::roles
+    address = self.uglySide.call('ritual_get_13QSpiMatchRule5roles')
+    return QList[int]._cuteInside(address, self)
+
+  @roleMatchType.GET
+  def _getRoleMatchType(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiMatchRule::roleMatchType'.
+    """
+    #  reads the data member int QSpiMatchRule::roleMatchType
+    return self.uglySide.call('ritual_get_13QSpiMatchRule13roleMatchType')
+
+  @interfaces.GET
+  def _getInterfaces(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSpiMatchRule::interfaces' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSpiMatchRule. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QSpiMatchRule::interfaces
+    address = self.uglySide.call('ritual_get_13QSpiMatchRule10interfaces')
+    return QStringList._cuteInside(address, self)
+
+  @interfaceMatchType.GET
+  def _getInterfaceMatchType(self) -> int:
+    """
+    Reads Qt's data member 'int QSpiMatchRule::interfaceMatchType'.
+    """
+    #  reads the data member int QSpiMatchRule::interfaceMatchType
+    return self.uglySide.call(
+        'ritual_get_13QSpiMatchRule18interfaceMatchType',
+    )
+
+  @invert.GET
+  def _getInvert(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSpiMatchRule::invert'.
+    """
+    #  reads the data member bool QSpiMatchRule::invert
+    return self.uglySide.call('ritual_get_13QSpiMatchRule6invert')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @states.SET
+  def _setStates(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QSpiUIntList QSpiMatchRule::states'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('states', value, QList['quint32'])
+    #  writes the data member QSpiUIntList QSpiMatchRule::states
+    self.uglySide.call(
+        'ritual_set_13QSpiMatchRule6states', self._valueOf(value),
+    )
+
+  @stateMatchType.SET
+  def _setStateMatchType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiMatchRule::stateMatchType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stateMatchType', value, int)
+    #  writes the data member int QSpiMatchRule::stateMatchType
+    self.uglySide.call('ritual_set_13QSpiMatchRule14stateMatchType', value)
+
+  @attributeMatchType.SET
+  def _setAttributeMatchType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiMatchRule::attributeMatchType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('attributeMatchType', value, int)
+    #  writes the data member int QSpiMatchRule::attributeMatchType
+    self.uglySide.call(
+        'ritual_set_13QSpiMatchRule18attributeMatchType', value,
+    )
+
+  @roles.SET
+  def _setRoles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QSpiIntList QSpiMatchRule::roles'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('roles', value, QList[int])
+    #  writes the data member QSpiIntList QSpiMatchRule::roles
+    self.uglySide.call(
+        'ritual_set_13QSpiMatchRule5roles', self._valueOf(value),
+    )
+
+  @roleMatchType.SET
+  def _setRoleMatchType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiMatchRule::roleMatchType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('roleMatchType', value, int)
+    #  writes the data member int QSpiMatchRule::roleMatchType
+    self.uglySide.call('ritual_set_13QSpiMatchRule13roleMatchType', value)
+
+  @interfaces.SET
+  def _setInterfaces(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSpiMatchRule::interfaces'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('interfaces', value, QStringList)
+    #  writes the data member QStringList QSpiMatchRule::interfaces
+    self.uglySide.call(
+        'ritual_set_13QSpiMatchRule10interfaces', self._valueOf(value),
+    )
+
+  @interfaceMatchType.SET
+  def _setInterfaceMatchType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpiMatchRule::interfaceMatchType'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('interfaceMatchType', value, int)
+    #  writes the data member int QSpiMatchRule::interfaceMatchType
+    self.uglySide.call(
+        'ritual_set_13QSpiMatchRule18interfaceMatchType', value,
+    )
+
+  @invert.SET
+  def _setInvert(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSpiMatchRule::invert'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('invert', value, bool)
+    #  writes the data member bool QSpiMatchRule::invert
+    self.uglySide.call('ritual_set_13QSpiMatchRule6invert', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +297,53 @@ class QSpiMatchRule(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSpiMatchRule:
+    """
+    Gives a new QSpiMatchRule made by Qt's copy constructor: a C++
+    QSpiMatchRule of its own, which Python owns, holding what this one holds.
+    """
+    return QSpiMatchRule(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpiMatchRule:
+    """As '__copy__': C++ copies a QSpiMatchRule whole."""
+    return QSpiMatchRule(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiMatchRule::QSpiMatchRule()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspimatchrule.html#QSpiMatchRule
+    """
+    #  QSpiMatchRule::QSpiMatchRule()
+    self._noteCreation(QSpiMatchRule, lambda: Rituals.call(
+        'ritual_ZN13QSpiMatchRuleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpiMatchRule) -> None:
+    """
+    Notes what was given, for Qt's 'QSpiMatchRule::QSpiMatchRule(const
+    QSpiMatchRule &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspimatchrule.html#QSpiMatchRule
+
+    Parameters
+    ----------
+
+    other : QSpiMatchRule
+      Passed on as a value: Qt reads the C++ QSpiMatchRule, which stays
+      Python's own.
+    """
+    #  QSpiMatchRule::QSpiMatchRule(const QSpiMatchRule &other)
+    self._noteCreation(QSpiMatchRule, lambda: Rituals.call(
+        'ritual_ZN13QSpiMatchRuleC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

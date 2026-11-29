@@ -355,6 +355,17 @@ class QCoapResource(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoapResource:
+    """
+    Gives a new QCoapResource made by Qt's copy constructor: a C++
+    QCoapResource of its own, which Python owns, holding what this one holds.
+    """
+    return QCoapResource(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapResource:
+    """As '__copy__': C++ copies a QCoapResource whole."""
+    return QCoapResource(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,11 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
   a ritual and that Python can call so far, 6 names in all: 'get',
   'addJobLogStatsEntry', 'addSubmissionLogStatsEntry',
   'writeFrameJobLogStats', 'updateTracing', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DCore::QSystemInformationServicePrivate that Python can read are
+  attributes, 6 in all: 'm_aspectEngine', 'm_traceEnabled',
+  'm_graphicsTraceEnabled', 'm_jobsStatTimer', 'm_frameId',
+  'm_commandDebugger'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,6 +66,10 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     *Qt3DCore::QSystemInformationServicePrivate::q_func() const': takes in
     Python what 'QSystemInformationService
     *Qt3DCore::QSystemInformationServicePrivate::q_func()' takes.
+  - Qt's 'reads the data member QList<JobRunStats> *
+    Qt3DCore::QSystemInformationServicePrivate::m_submissionStorage': gives
+    'QList<Qt3DCore::QSystemInformationServicePrivate::JobRunStats>', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -94,7 +105,10 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
 
     No function of Qt's
     Qt3DCore::QSystemInformationServicePrivate::JobRunStats yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Qt3DCore::QSystemInformationServicePrivate::JobRunStats that Python can
+    read are attributes, 4 in all: 'startTime', 'endTime', 'jobId',
+    'threadId'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -146,6 +160,17 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DCore::QSystemInformationServicePrivate::JobRunStats, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    startTime = Field()
+    endTime = Field()
+    jobId = Field()
+    threadId = Field()
 
     #  Virtual Variables
 
@@ -153,9 +178,138 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @startTime.GET
+    def _getStartTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::startTime'.
+      """
+      #  reads the data member qint64
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::
+      #      startTime
+      return self.uglySide.call(
+          'ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats9startTime',
+      )
+
+    @endTime.GET
+    def _getEndTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::endTime'.
+      """
+      #  reads the data member qint64
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::endTime
+      return self.uglySide.call(
+          'ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats7endTime',
+      )
+
+    @jobId.GET
+    def _getJobId(self) -> Qt3DCore.JobId:
+      """
+      Reads Qt's data member 'Qt3DCore::JobId
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::jobId' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member JobId
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::jobId
+      address = self.uglySide.call(
+          'ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats5jobId',
+      )
+      return Qt3DCore.JobId._cuteInside(address, self)
+
+    @threadId.GET
+    def _getThreadId(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::threadId'.
+      """
+      #  reads the data member quint64
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::
+      #      threadId
+      return self.uglySide.call(
+          'ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats8threadId',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @startTime.SET
+    def _setStartTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::startTime'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startTime', value, int)
+      #  writes the data member qint64
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::
+      #      startTime
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats9startTime',
+          value,
+      )
+
+    @endTime.SET
+    def _setEndTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::endTime'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('endTime', value, int)
+      #  writes the data member qint64
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::endTime
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats7endTime',
+          value,
+      )
+
+    @jobId.SET
+    def _setJobId(self, value: Qt3DCore.JobId) -> None:
+      """
+      Writes Qt's data member 'Qt3DCore::JobId
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::jobId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DCore.JobId):
+        raise TypeException('jobId', value, Qt3DCore.JobId)
+      #  writes the data member JobId
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::jobId
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats5jobId',
+          self._valueOf(value),
+      )
+
+    @threadId.SET
+    def _setThreadId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::threadId'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('threadId', value, int)
+      #  writes the data member quint64
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats::
+      #      threadId
+      self.uglySide.call(
+          'ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunSt'
+          'ats8threadId',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +318,19 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> JobRunStats:
+      """
+      Gives a new Qt3DCore::QSystemInformationServicePrivate::JobRunStats
+      made by Qt's copy constructor: a C++
+      Qt3DCore::QSystemInformationServicePrivate::JobRunStats of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QSystemInformationServicePrivate.JobRunStats(self)
+
+    def __deepcopy__(self, memo: dict) -> JobRunStats:
+      """As '__copy__': C++ copies a Qt3DCore::QSystemInformationServicePrivate::JobRunStats whole."""
+      return QSystemInformationServicePrivate.JobRunStats(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +352,38 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
           QSystemInformationServicePrivate.JobRunStats, lambda: Rituals.call(
               'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRun'
               'StatsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSystemInformationServicePrivate.JobRunStats,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DCore::QSystemInformationServicePrivate::JobRunStats::JobRunStats(
+      const Qt3DCore::QSystemInformationServicePrivate::JobRunStats &other)',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3dcore-qsysteminformationserviceprivate-jobrunstats.html
+
+      Parameters
+      ----------
+
+      other : QSystemInformationServicePrivate.JobRunStats
+        Passed on as a value: Qt reads the C++
+        Qt3DCore::QSystemInformationServicePrivate::JobRunStats, which stays
+        Python's own.
+      """
+      #  Qt3DCore::QSystemInformationServicePrivate::JobRunStats::
+      #      JobRunStats(const
+      #      Qt3DCore::QSystemInformationServicePrivate::JobRunStats &other)
+      self._noteCreation(
+          QSystemInformationServicePrivate.JobRunStats, lambda: Rituals.call(
+              'ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRun'
+              'StatsC1ERKS1_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -262,6 +461,18 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QSystemInformationServicePrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_aspectEngine = Field()
+  m_traceEnabled = Field()
+  m_graphicsTraceEnabled = Field()
+  m_jobsStatTimer = Field()
+  m_frameId = Field()
+  m_commandDebugger = Field()
 
   #  Virtual Variables
 
@@ -269,9 +480,202 @@ class QSystemInformationServicePrivate(Qt3DCore.QAbstractServiceProviderPrivate)
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_aspectEngine.GET
+  def _getM_aspectEngine(self) -> Optional[Qt3DCore.QAspectEngine]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DCore::QSystemInformationServicePrivate::m_aspectEngine'.
+    """
+    #  reads the data member QAspectEngine *
+    #      Qt3DCore::QSystemInformationServicePrivate::m_aspectEngine
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate14m_aspectEn'
+        'gine',
+    )
+    return Qt3DCore.QAspectEngine._cuteAt(address)
+
+  @m_traceEnabled.GET
+  def _getM_traceEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QSystemInformationServicePrivate::m_traceEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QSystemInformationServicePrivate::m_traceEnabled
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate14m_traceEna'
+        'bled',
+    )
+
+  @m_graphicsTraceEnabled.GET
+  def _getM_graphicsTraceEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QSystemInformationServicePrivate::m_graphicsTraceEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QSystemInformationServicePrivate::m_graphicsTraceEnabled
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate22m_graphics'
+        'TraceEnabled',
+    )
+
+  @m_jobsStatTimer.GET
+  def _getM_jobsStatTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    Qt3DCore::QSystemInformationServicePrivate::m_jobsStatTimer' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DCore::QSystemInformationServicePrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      Qt3DCore::QSystemInformationServicePrivate::m_jobsStatTimer
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate15m_jobsStat'
+        'Timer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_frameId.GET
+  def _getM_frameId(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    Qt3DCore::QSystemInformationServicePrivate::m_frameId'.
+    """
+    #  reads the data member quint32
+    #      Qt3DCore::QSystemInformationServicePrivate::m_frameId
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate9m_frameId',
+    )
+
+  @m_commandDebugger.GET
+  def _getM_commandDebugger(
+      self,
+  ) -> Optional[Qt3DCore.Debug.AspectCommandDebugger]:
+    """
+    Reads Qt's data member 'Qt3DCore::Debug::AspectCommandDebugger *
+    Qt3DCore::QSystemInformationServicePrivate::m_commandDebugger'.
+    """
+    #  reads the data member Debug::AspectCommandDebugger *
+    #      Qt3DCore::QSystemInformationServicePrivate::m_commandDebugger
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore32QSystemInformationServicePrivate17m_commandD'
+        'ebugger',
+    )
+    return Qt3DCore.Debug.AspectCommandDebugger._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspectEngine.SET
+  def _setM_aspectEngine(self, value: Qt3DCore.QAspectEngine) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DCore::QSystemInformationServicePrivate::m_aspectEngine'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectEngine, NoneType)):
+      raise TypeException(
+          'm_aspectEngine', value, Qt3DCore.QAspectEngine, NoneType)
+    #  writes the data member QAspectEngine *
+    #      Qt3DCore::QSystemInformationServicePrivate::m_aspectEngine
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore32QSystemInformationServicePrivate14m_aspectEn'
+        'gine',
+        self._addressOf(value),
+    )
+
+  @m_traceEnabled.SET
+  def _setM_traceEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QSystemInformationServicePrivate::m_traceEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_traceEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QSystemInformationServicePrivate::m_traceEnabled
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore32QSystemInformationServicePrivate14m_traceEna'
+        'bled',
+        value,
+    )
+
+  @m_graphicsTraceEnabled.SET
+  def _setM_graphicsTraceEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QSystemInformationServicePrivate::m_graphicsTraceEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_graphicsTraceEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QSystemInformationServicePrivate::m_graphicsTraceEnabled
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore32QSystemInformationServicePrivate22m_graphics'
+        'TraceEnabled',
+        value,
+    )
+
+  @m_jobsStatTimer.SET
+  def _setM_jobsStatTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    Qt3DCore::QSystemInformationServicePrivate::m_jobsStatTimer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_jobsStatTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      Qt3DCore::QSystemInformationServicePrivate::m_jobsStatTimer
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore32QSystemInformationServicePrivate15m_jobsStat'
+        'Timer',
+        self._valueOf(value),
+    )
+
+  @m_frameId.SET
+  def _setM_frameId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    Qt3DCore::QSystemInformationServicePrivate::m_frameId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameId', value, int)
+    #  writes the data member quint32
+    #      Qt3DCore::QSystemInformationServicePrivate::m_frameId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore32QSystemInformationServicePrivate9m_frameId',
+        value,
+    )
+
+  @m_commandDebugger.SET
+  def _setM_commandDebugger(
+      self,
+      value: Qt3DCore.Debug.AspectCommandDebugger,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::Debug::AspectCommandDebugger *
+    Qt3DCore::QSystemInformationServicePrivate::m_commandDebugger'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.Debug.AspectCommandDebugger, NoneType)):
+      raise TypeException(
+          'm_commandDebugger', value, Qt3DCore.Debug.AspectCommandDebugger, NoneType)
+    #  writes the data member Debug::AspectCommandDebugger *
+    #      Qt3DCore::QSystemInformationServicePrivate::m_commandDebugger
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore32QSystemInformationServicePrivate17m_commandD'
+        'ebugger',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

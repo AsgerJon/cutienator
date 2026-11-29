@@ -70,3 +70,56 @@ void ritual_ZN27QFutureInterfaceBasePrivate8RefCountD1Ev(
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#include <QtCore/qatomic.h>
+
+//  QFutureInterfaceBasePrivate::RefCount::RefCount(const
+//      QFutureInterfaceBasePrivate::RefCount &other)
+extern "C" Q_DECL_EXPORT
+QFutureInterfaceBasePrivate::RefCount *ritual_ZN27QFutureInterfaceBasePrivate8RefCountC1ERKS0_(
+    const QFutureInterfaceBasePrivate::RefCount *other) {
+  return new QFutureInterfaceBasePrivate::RefCount(*other);
+}
+
+//  reads the data member QAtomicInt
+//      QFutureInterfaceBasePrivate::RefCount::m_refCount
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_27QFutureInterfaceBasePrivate8RefCount10m_refCount(
+    QFutureInterfaceBasePrivate::RefCount *self) {
+  return &self->m_refCount;
+}
+
+//  writes the data member QAtomicInt
+//      QFutureInterfaceBasePrivate::RefCount::m_refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate8RefCount10m_refCount(
+    QFutureInterfaceBasePrivate::RefCount *self,
+    const QAtomicInt *value) {
+  self->m_refCount = *value;
+}
+
+//  reads the data member QAtomicInt
+//      QFutureInterfaceBasePrivate::RefCount::m_refCountT
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_27QFutureInterfaceBasePrivate8RefCount11m_refCountT(
+    QFutureInterfaceBasePrivate::RefCount *self) {
+  return &self->m_refCountT;
+}
+
+//  writes the data member QAtomicInt
+//      QFutureInterfaceBasePrivate::RefCount::m_refCountT
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QFutureInterfaceBasePrivate8RefCount11m_refCountT(
+    QFutureInterfaceBasePrivate::RefCount *self,
+    const QAtomicInt *value) {
+  self->m_refCountT = *value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

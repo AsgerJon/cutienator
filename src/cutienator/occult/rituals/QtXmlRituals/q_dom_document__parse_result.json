@@ -5,6 +5,26 @@
   ],
   "sigils": {
     "ritual_ZNK12QDomDocument11ParseResultcvbEv": ["bool", "address"],
-    "ritual_ZN12QDomDocument11ParseResultD1Ev": ["nothing", "address"]
+    "ritual_ZN12QDomDocument11ParseResultD1Ev": ["nothing", "address"],
+    "ritual_ZN12QDomDocument11ParseResultC1Ev": ["address"],
+    "ritual_ZN12QDomDocument11ParseResultC1ERKS0_": ["address", "address"],
+    "ritual_get_12QDomDocument11ParseResult12errorMessage": [
+      "text", "address"
+    ],
+    "ritual_set_12QDomDocument11ParseResult12errorMessage": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QDomDocument11ParseResult9errorLine": [
+      "long long", "address"
+    ],
+    "ritual_set_12QDomDocument11ParseResult9errorLine": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12QDomDocument11ParseResult11errorColumn": [
+      "long long", "address"
+    ],
+    "ritual_set_12QDomDocument11ParseResult11errorColumn": [
+      "nothing", "address", "long long"
+    ]
   }
 }

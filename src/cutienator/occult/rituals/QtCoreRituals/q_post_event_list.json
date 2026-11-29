@@ -8,6 +8,16 @@
     "ritual_ZN14QPostEventListC1Ev": ["address"],
     "ritual_ZN14QPostEventList8addEventERK10QPostEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QPostEventList9recursion": ["int", "address"],
+    "ritual_set_14QPostEventList9recursion": ["nothing", "address", "int"],
+    "ritual_get_14QPostEventList11startOffset": ["long long", "address"],
+    "ritual_set_14QPostEventList11startOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_14QPostEventList15insertionOffset": ["long long", "address"],
+    "ritual_set_14QPostEventList15insertionOffset": [
+      "nothing", "address", "long long"
     ]
   }
 }

@@ -25,3 +25,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QPathVertexD1Ev(QPathVertex *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPathVertex::QPathVertex(const QPathVertex &other)
+extern "C" Q_DECL_EXPORT
+QPathVertex *ritual_ZN11QPathVertexC1ERKS_(const QPathVertex *other) {
+  return new QPathVertex(*other);
+}
+
+//  reads the data member int QPathVertex::edge
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QPathVertex4edge(QPathVertex *self) {
+  return self->edge;
+}
+
+//  writes the data member int QPathVertex::edge
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPathVertex4edge(QPathVertex *self, int value) {
+  self->edge = value;
+}
+
+//  reads the data member qreal QPathVertex::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QPathVertex1x(QPathVertex *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QPathVertex::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPathVertex1x(QPathVertex *self, qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QPathVertex::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QPathVertex1y(QPathVertex *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QPathVertex::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPathVertex1y(QPathVertex *self, qreal value) {
+  self->y = value;
+}

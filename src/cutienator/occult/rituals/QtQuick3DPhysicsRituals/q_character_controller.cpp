@@ -204,3 +204,128 @@ void ritual_ZN20QCharacterController8shapeHitEP20QAbstractPhysicsNodeRK9QVector3
     const QVector3D *normal) {
   self->shapeHit(body, *position, *impulse, *normal);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVector3D QCharacterController::m_movement
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QCharacterController10m_movement(
+    QCharacterController *self) {
+  return &self->m_movement;
+}
+
+//  writes the data member QVector3D QCharacterController::m_movement
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController10m_movement(
+    QCharacterController *self,
+    const QVector3D *value) {
+  self->m_movement = *value;
+}
+
+//  reads the data member QVector3D QCharacterController::m_gravity
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QCharacterController9m_gravity(
+    QCharacterController *self) {
+  return &self->m_gravity;
+}
+
+//  writes the data member QVector3D QCharacterController::m_gravity
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController9m_gravity(
+    QCharacterController *self,
+    const QVector3D *value) {
+  self->m_gravity = *value;
+}
+
+//  reads the data member bool QCharacterController::m_midAirControl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCharacterController15m_midAirControl(
+    QCharacterController *self) {
+  return self->m_midAirControl;
+}
+
+//  writes the data member bool QCharacterController::m_midAirControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController15m_midAirControl(
+    QCharacterController *self,
+    bool value) {
+  self->m_midAirControl = value;
+}
+
+//  reads the data member QVector3D QCharacterController::m_freeFallVelocity
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QCharacterController18m_freeFallVelocity(
+    QCharacterController *self) {
+  return &self->m_freeFallVelocity;
+}
+
+//  writes the data member QVector3D QCharacterController::m_freeFallVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController18m_freeFallVelocity(
+    QCharacterController *self,
+    const QVector3D *value) {
+  self->m_freeFallVelocity = *value;
+}
+
+//  reads the data member QVector3D QCharacterController::m_teleportPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QCharacterController18m_teleportPosition(
+    QCharacterController *self) {
+  return &self->m_teleportPosition;
+}
+
+//  writes the data member QVector3D QCharacterController::m_teleportPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController18m_teleportPosition(
+    QCharacterController *self,
+    const QVector3D *value) {
+  self->m_teleportPosition = *value;
+}
+
+//  reads the data member bool QCharacterController::m_teleport
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCharacterController10m_teleport(
+    QCharacterController *self) {
+  return self->m_teleport;
+}
+
+//  writes the data member bool QCharacterController::m_teleport
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController10m_teleport(
+    QCharacterController *self,
+    bool value) {
+  self->m_teleport = value;
+}
+
+//  reads the data member Collisions QCharacterController::m_collisions
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCharacterController12m_collisions(
+    QCharacterController *self) {
+  return static_cast<int>(self->m_collisions.toInt());
+}
+
+//  writes the data member Collisions QCharacterController::m_collisions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController12m_collisions(
+    QCharacterController *self,
+    int value) {
+  self->m_collisions = QFlags<QCharacterController::Collision>::fromInt(value);
+}
+
+//  reads the data member bool QCharacterController::m_enableShapeHitCallback
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QCharacterController24m_enableShapeHitCallback(
+    QCharacterController *self) {
+  return self->m_enableShapeHitCallback;
+}
+
+//  writes the data member bool
+//      QCharacterController::m_enableShapeHitCallback
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCharacterController24m_enableShapeHitCallback(
+    QCharacterController *self,
+    bool value) {
+  self->m_enableShapeHitCallback = value;
+}

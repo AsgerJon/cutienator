@@ -17,6 +17,10 @@
     "ritual_ZN30QQmlTranslationPropertyBindingD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlTranslationPropertyBinding__QQmlRefPointer_QV4_ExecutableCompilationUnit": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QQmlTranslationPropertyBindingC1Ev": ["address"],
+    "ritual_ZN30QQmlTranslationPropertyBindingC1ERKS_": [
+      "address", "address"
     ]
   }
 }

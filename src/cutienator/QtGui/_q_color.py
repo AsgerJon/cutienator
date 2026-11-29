@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -64,7 +66,9 @@ class QColor(CuteMixin, metaclass=MetaCute):
   'fromRgbF', 'fromRgba64', 'fromHsv', 'fromHsvF', 'fromCmyk', 'fromCmykF',
   'fromHsl', 'fromHslF', 'lighter', 'darker', '__eq__', '__ne__',
   'isValidColor', 'isValidColorName', 'invalidate', 'isRgbaValid',
-  '__rlshift__'. It can be made from Python, in 10 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 11 ways; see '__init__'. The
+  data members of Qt's QColor that Python can read are attributes, 1 in all:
+  'cspec'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -670,12 +674,26 @@ class QColor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColor, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  cspec = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cspec.GET
+  def _getCspec(self) -> Spec:
+    """
+    Reads Qt's data member 'QColor::Spec QColor::cspec'.
+    """
+    #  reads the data member Spec QColor::cspec
+    return QColor.Spec(self.uglySide.call('ritual_get_6QColor5cspec'))
 
   def isValid(self) -> bool:
     """
@@ -1208,6 +1226,17 @@ class QColor(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cspec.SET
+  def _setCspec(self, value: Spec) -> None:
+    """
+    Writes Qt's data member 'QColor::Spec QColor::cspec'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QColor.Spec):
+      raise TypeException('cspec', value, QColor.Spec)
+    #  writes the data member Spec QColor::cspec
+    self.uglySide.call('ritual_set_6QColor5cspec', value.value)
+
   @overload(str)
   def setNamedColor(self, name: str) -> None:
     """
@@ -1653,6 +1682,17 @@ class QColor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QColor:
+    """
+    Gives a new QColor made by Qt's copy constructor: a C++ QColor of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QColor(self)
+
+  def __deepcopy__(self, memo: dict) -> QColor:
+    """As '__copy__': C++ copies a QColor whole."""
+    return QColor(self)
+
   @overload(THIS)
   def __eq__(self, c: QColor) -> bool:
     """
@@ -1965,6 +2005,26 @@ class QColor(CuteMixin, metaclass=MetaCute):
     #      ushort a5)
     self._noteCreation(QColor, lambda: Rituals.call(
         'ritual_ZN6QColorC1ENS_4SpecEttttt', spec.value, a1, a2, a3, a4, a5,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColor) -> None:
+    """
+    Notes what was given, for Qt's 'QColor::QColor(const QColor &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolor.html#QColor
+
+    Parameters
+    ----------
+
+    other : QColor
+      Passed on as a value: Qt reads the C++ QColor, which stays Python's
+      own.
+    """
+    #  QColor::QColor(const QColor &other)
+    self._noteCreation(QColor, lambda: Rituals.call(
+        'ritual_ZN6QColorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

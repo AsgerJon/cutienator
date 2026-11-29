@@ -23,6 +23,7 @@
     ],
     "ritual_take_QQmlDebugServiceFactory": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN23QQmlDebugServiceFactoryC1Ev": ["address"]
   }
 }

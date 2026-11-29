@@ -7,6 +7,57 @@
     "ritual_ZN8QPainter14PixmapFragment6createERK7QPointFRK6QRectFdddd": [
       "address", "address", "address", "double", "double", "double", "double"
     ],
-    "ritual_ZN8QPainter14PixmapFragmentD1Ev": ["nothing", "address"]
+    "ritual_ZN8QPainter14PixmapFragmentD1Ev": ["nothing", "address"],
+    "ritual_ZN8QPainter14PixmapFragmentC1Ev": ["address"],
+    "ritual_ZN8QPainter14PixmapFragmentC1ERKS0_": ["address", "address"],
+    "ritual_get_8QPainter14PixmapFragment1x": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment1y": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment1y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment10sourceLeft": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment10sourceLeft": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment9sourceTop": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment9sourceTop": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment5width": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment5width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment6height": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment6height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment6scaleX": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment6scaleX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment6scaleY": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment6scaleY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment8rotation": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_8QPainter14PixmapFragment7opacity": ["double", "address"],
+    "ritual_set_8QPainter14PixmapFragment7opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_list_make_QPainter__PixmapFragment": ["address"],
+    "ritual_list_add_QPainter__PixmapFragment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QPainter__PixmapFragment": ["long long", "address"],
+    "ritual_list_at_QPainter__PixmapFragment": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QPainter__PixmapFragment": ["nothing", "address"]
   }
 }

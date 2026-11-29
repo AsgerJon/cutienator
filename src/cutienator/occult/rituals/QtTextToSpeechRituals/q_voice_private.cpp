@@ -33,3 +33,81 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QVoicePrivateD1Ev(QVoicePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QVoicePrivate::QVoicePrivate(const QVoicePrivate &other)
+extern "C" Q_DECL_EXPORT
+QVoicePrivate *ritual_ZN13QVoicePrivateC1ERKS_(const QVoicePrivate *other) {
+  return new QVoicePrivate(*other);
+}
+
+//  reads the data member QString QVoicePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QVoicePrivate4name(QVoicePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QVoicePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QVoicePrivate4name(
+    QVoicePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QLocale QVoicePrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_13QVoicePrivate6locale(QVoicePrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QVoicePrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QVoicePrivate6locale(
+    QVoicePrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member QVoice::Gender QVoicePrivate::gender
+extern "C" Q_DECL_EXPORT
+QVoice::Gender ritual_get_13QVoicePrivate6gender(QVoicePrivate *self) {
+  return self->gender;
+}
+
+//  writes the data member QVoice::Gender QVoicePrivate::gender
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QVoicePrivate6gender(
+    QVoicePrivate *self,
+    QVoice::Gender value) {
+  self->gender = value;
+}
+
+//  reads the data member QVoice::Age QVoicePrivate::age
+extern "C" Q_DECL_EXPORT
+QVoice::Age ritual_get_13QVoicePrivate3age(QVoicePrivate *self) {
+  return self->age;
+}
+
+//  writes the data member QVoice::Age QVoicePrivate::age
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QVoicePrivate3age(QVoicePrivate *self, QVoice::Age value) {
+  self->age = value;
+}
+
+//  reads the data member QVariant QVoicePrivate::data
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_13QVoicePrivate4data(QVoicePrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QVariant QVoicePrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QVoicePrivate4data(
+    QVoicePrivate *self,
+    const QVariant *value) {
+  self->data = *value;
+}

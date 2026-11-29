@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,9 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   'instanceTableChanged', 'componentComplete', 'itemChange', 'setDepthBias',
   'regenerate', 'handleMaxAmountChanged', 'handleSortModeChanged',
   'clearInstanceTable', 'addInstance', 'commitInstance', 'updateDepthBias'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuick3DParticleModelParticle that Python can read are attributes, 1
+  in all: 'm_initialScale'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +74,9 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
     one of Qt's own inner workings.
   - Qt's 'int QQuick3DParticleModelParticle::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member QQuick3DParticleInstanceTable *
+    QQuick3DParticleModelParticle::m_instanceTable': gives
+    'QQuick3DParticleInstanceTable', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -161,12 +168,35 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleModelParticle, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_initialScale = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initialScale.GET
+  def _getM_initialScale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleModelParticle::m_initialScale' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleModelParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleModelParticle::m_initialScale
+    address = self.uglySide.call(
+        'ritual_get_29QQuick3DParticleModelParticle14m_initialScale',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -238,6 +268,23 @@ class QQuick3DParticleModelParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initialScale.SET
+  def _setM_initialScale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleModelParticle::m_initialScale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_initialScale', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleModelParticle::m_initialScale
+    self.uglySide.call(
+        'ritual_set_29QQuick3DParticleModelParticle14m_initialScale',
+        self._valueOf(value),
+    )
 
   @overload(QQmlComponent)
   @overload(NoneType)

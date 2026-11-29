@@ -625,3 +625,111 @@ int ritual_own_ZNK23QSGRhiTextureGlyphCache16maxTextureHeightEv(
     const QSGRhiTextureGlyphCache *self) {
   return self->QSGRhiTextureGlyphCache::maxTextureHeight();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  QSGRhiTextureGlyphCache::QSGRhiTextureGlyphCache(const
+//      QSGRhiTextureGlyphCache &other)
+extern "C" Q_DECL_EXPORT
+QSGRhiTextureGlyphCache *ritual_ZN23QSGRhiTextureGlyphCacheC1ERKS_(
+    const QSGRhiTextureGlyphCache *other) {
+  return new CuteQSGRhiTextureGlyphCache(*other);
+}
+
+//  reads the data member QSGDefaultRenderContext *
+//      QSGRhiTextureGlyphCache::m_rc
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_23QSGRhiTextureGlyphCache4m_rc(
+    QSGRhiTextureGlyphCache *self) {
+  return self->m_rc;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGRhiTextureGlyphCache::m_rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGRhiTextureGlyphCache4m_rc(
+    QSGRhiTextureGlyphCache *self,
+    QSGDefaultRenderContext *value) {
+  self->m_rc = value;
+}
+
+//  reads the data member QRhi * QSGRhiTextureGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_23QSGRhiTextureGlyphCache5m_rhi(
+    QSGRhiTextureGlyphCache *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGRhiTextureGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGRhiTextureGlyphCache5m_rhi(
+    QSGRhiTextureGlyphCache *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member bool
+//      QSGRhiTextureGlyphCache::m_resizeWithTextureCopy
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSGRhiTextureGlyphCache23m_resizeWithTextureCopy(
+    QSGRhiTextureGlyphCache *self) {
+  return self->m_resizeWithTextureCopy;
+}
+
+//  writes the data member bool
+//      QSGRhiTextureGlyphCache::m_resizeWithTextureCopy
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGRhiTextureGlyphCache23m_resizeWithTextureCopy(
+    QSGRhiTextureGlyphCache *self,
+    bool value) {
+  self->m_resizeWithTextureCopy = value;
+}
+
+//  reads the data member QRhiTexture * QSGRhiTextureGlyphCache::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_23QSGRhiTextureGlyphCache9m_texture(
+    QSGRhiTextureGlyphCache *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture * QSGRhiTextureGlyphCache::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGRhiTextureGlyphCache9m_texture(
+    QSGRhiTextureGlyphCache *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QSize QSGRhiTextureGlyphCache::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_23QSGRhiTextureGlyphCache6m_size(
+    QSGRhiTextureGlyphCache *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGRhiTextureGlyphCache::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGRhiTextureGlyphCache6m_size(
+    QSGRhiTextureGlyphCache *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member bool QSGRhiTextureGlyphCache::m_bgra
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QSGRhiTextureGlyphCache6m_bgra(
+    QSGRhiTextureGlyphCache *self) {
+  return self->m_bgra;
+}
+
+//  writes the data member bool QSGRhiTextureGlyphCache::m_bgra
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGRhiTextureGlyphCache6m_bgra(
+    QSGRhiTextureGlyphCache *self,
+    bool value) {
+  self->m_bgra = value;
+}

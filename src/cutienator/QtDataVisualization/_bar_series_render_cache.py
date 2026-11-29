@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import SeriesRenderCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class BarSeriesRenderCache(SeriesRenderCache):
   Every function of Qt's BarSeriesRenderCache that has a ritual and that
   Python can call so far, 4 names in all: 'cleanup', 'series',
   'setVisualIndex', 'visualIndex'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's BarSeriesRenderCache that Python can read are attributes, 2 in all:
+  'm_sliceArray', 'm_visualIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +73,7 @@ class BarSeriesRenderCache(SeriesRenderCache):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 leans on 'SeriesRenderCache.
+  2 of the 9 functions Qt declares: 2 leans on 'SeriesRenderCache.
 
   What to expect
   --------------
@@ -114,12 +119,45 @@ class BarSeriesRenderCache(SeriesRenderCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarSeriesRenderCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sliceArray = Field()
+  m_visualIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sliceArray.GET
+  def _getM_sliceArray(self) -> QList[BarRenderSliceItem]:
+    """
+    Reads Qt's data member 'QList<BarRenderSliceItem>
+    BarSeriesRenderCache::m_sliceArray' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    BarSeriesRenderCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<BarRenderSliceItem>
+    #      BarSeriesRenderCache::m_sliceArray
+    address = self.uglySide.call(
+        'ritual_get_20BarSeriesRenderCache12m_sliceArray',
+    )
+    from . import BarRenderSliceItem
+    return QList[BarRenderSliceItem]._cuteInside(address, self)
+
+  @m_visualIndex.GET
+  def _getM_visualIndex(self) -> int:
+    """
+    Reads Qt's data member 'int BarSeriesRenderCache::m_visualIndex'.
+    """
+    #  reads the data member int BarSeriesRenderCache::m_visualIndex
+    return self.uglySide.call(
+        'ritual_get_20BarSeriesRenderCache13m_visualIndex',
+    )
 
   def series(self) -> Optional[QBar3DSeries]:
     """
@@ -142,6 +180,38 @@ class BarSeriesRenderCache(SeriesRenderCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sliceArray.SET
+  def _setM_sliceArray(self, value: QList[BarRenderSliceItem]) -> None:
+    """
+    Writes Qt's data member 'QList<BarRenderSliceItem>
+    BarSeriesRenderCache::m_sliceArray'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import BarRenderSliceItem
+    if isinstance(value, (list, tuple)):
+      value = QList[BarRenderSliceItem](value)
+    if not isinstance(value, QList[BarRenderSliceItem]):
+      raise TypeException('m_sliceArray', value, QList[BarRenderSliceItem])
+    #  writes the data member QList<BarRenderSliceItem>
+    #      BarSeriesRenderCache::m_sliceArray
+    self.uglySide.call(
+        'ritual_set_20BarSeriesRenderCache12m_sliceArray',
+        self._valueOf(value),
+    )
+
+  @m_visualIndex.SET
+  def _setM_visualIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int BarSeriesRenderCache::m_visualIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_visualIndex', value, int)
+    #  writes the data member int BarSeriesRenderCache::m_visualIndex
+    self.uglySide.call(
+        'ritual_set_20BarSeriesRenderCache13m_visualIndex', value,
+    )
 
   @overload(int)
   def setVisualIndex(self, index: int) -> None:
@@ -177,15 +247,23 @@ class BarSeriesRenderCache(SeriesRenderCache):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'BarSeriesRenderCache::BarSeriesRenderCache(QAbstract3DSeries
-    *series, Abstract3DRenderer *renderer)': leans on
-    'SeriesRenderCache::populate(bool)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's 'BarSeriesRenderCache::BarSeriesRenderCache(QAbstract3DSeries
+      *series, Abstract3DRenderer *renderer)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's 'BarSeriesRenderCache::BarSeriesRenderCache(const
+      BarSeriesRenderCache &other)': leans on
+      'SeriesRenderCache::populate(bool)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'BarSeriesRenderCache.__init__' has no cute function yet. Qt's "
         "'BarSeriesRenderCache::BarSeriesRenderCache(QAbstract3DSeries "
         "*series, Abstract3DRenderer *renderer)': leans on "
+        "'SeriesRenderCache::populate(bool)', which Qt's source does not "
+        "mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'BarSeriesRenderCache::BarSeriesRenderCache(const "
+        "BarSeriesRenderCache &other)': leans on "
         "'SeriesRenderCache::populate(bool)', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")

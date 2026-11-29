@@ -63,3 +63,15 @@ void ritual_ZN26QSSGShaderKeySpecularModelD1Ev(
     QSSGShaderKeySpecularModel *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderKeySpecularModel::QSSGShaderKeySpecularModel(const
+//      QSSGShaderKeySpecularModel &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderKeySpecularModel *ritual_ZN26QSSGShaderKeySpecularModelC1ERKS_(
+    const QSSGShaderKeySpecularModel *other) {
+  return new QSSGShaderKeySpecularModel(*other);
+}

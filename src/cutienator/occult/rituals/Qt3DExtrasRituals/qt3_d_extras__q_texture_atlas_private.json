@@ -17,6 +17,24 @@
     ],
     "ritual_take_Qt3DExtras_QTextureAtlasPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QTextureAtlasPrivate8m_currId": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QTextureAtlasPrivate8m_currId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras20QTextureAtlasPrivate9m_currGen": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QTextureAtlasPrivate9m_currGen": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras20QTextureAtlasPrivate13m_pixelFormat": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QTextureAtlasPrivate13m_pixelFormat": [
+      "nothing", "address", "int"
     ]
   }
 }

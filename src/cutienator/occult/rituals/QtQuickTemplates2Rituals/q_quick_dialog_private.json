@@ -30,6 +30,16 @@
     ],
     "ritual_own_ZN19QQuickDialogPrivate11handleClickEP20QQuickAbstractButton": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickDialogPrivate6result": ["int", "address"],
+    "ritual_set_19QQuickDialogPrivate6result": ["nothing", "address", "int"],
+    "ritual_get_19QQuickDialogPrivate9buttonBox": ["address", "address"],
+    "ritual_set_19QQuickDialogPrivate9buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickDialogPrivate15standardButtons": ["int", "address"],
+    "ritual_set_19QQuickDialogPrivate15standardButtons": [
+      "nothing", "address", "int"
     ]
   }
 }

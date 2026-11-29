@@ -104,3 +104,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV412CompiledData5AliasD1Ev(QV4::CompiledData::Alias *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Alias::Alias()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Alias *ritual_ZN3QV412CompiledData5AliasC1Ev() {
+  return new QV4::CompiledData::Alias();
+}
+
+//  QV4::CompiledData::Alias::Alias(const QV4::CompiledData::Alias &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Alias *ritual_ZN3QV412CompiledData5AliasC1ERKS1_(
+    const QV4::CompiledData::Alias *other) {
+  return new QV4::CompiledData::Alias(*other);
+}
+
+//  reads the data member Location QV4::CompiledData::Alias::m_location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData5Alias10m_location(
+    QV4::CompiledData::Alias *self) {
+  return &self->m_location;
+}
+
+//  writes the data member Location QV4::CompiledData::Alias::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData5Alias10m_location(
+    QV4::CompiledData::Alias *self,
+    const QV4::CompiledData::Location *value) {
+  self->m_location = *value;
+}
+
+//  reads the data member Location
+//      QV4::CompiledData::Alias::m_referenceLocation
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData5Alias19m_referenceLocation(
+    QV4::CompiledData::Alias *self) {
+  return &self->m_referenceLocation;
+}
+
+//  writes the data member Location
+//      QV4::CompiledData::Alias::m_referenceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData5Alias19m_referenceLocation(
+    QV4::CompiledData::Alias *self,
+    const QV4::CompiledData::Location *value) {
+  self->m_referenceLocation = *value;
+}

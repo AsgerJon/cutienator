@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QStrokerOps
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +53,9 @@ class QDashStroker(QStrokerOps):
   call so far, 8 names in all: 'stroker', 'repetitionLimit', 'setDashOffset',
   'dashOffset', 'end', 'setStrokeWidth', 'setMiterLimit',
   'processCurrentSubpath'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDashStroker that Python can read are
+  attributes, 5 in all: 'm_stroker', 'm_dashPattern', 'm_dashOffset',
+  'm_stroke_width', 'm_miter_limit'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +125,68 @@ class QDashStroker(QStrokerOps):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDashStroker, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_stroker = Field()
+  m_dashPattern = Field()
+  m_dashOffset = Field()
+  m_stroke_width = Field()
+  m_miter_limit = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stroker.GET
+  def _getM_stroker(self) -> Optional[QStroker]:
+    """
+    Reads Qt's data member 'QStroker * QDashStroker::m_stroker'.
+    """
+    #  reads the data member QStroker * QDashStroker::m_stroker
+    address = self.uglySide.call('ritual_get_12QDashStroker9m_stroker')
+    from . import QStroker
+    return QStroker._cuteAt(address)
+
+  @m_dashPattern.GET
+  def _getM_dashPattern(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qfixed> QDashStroker::m_dashPattern' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDashStroker. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<qfixed> QDashStroker::m_dashPattern
+    address = self.uglySide.call('ritual_get_12QDashStroker13m_dashPattern')
+    return QList[float]._cuteInside(address, self)
+
+  @m_dashOffset.GET
+  def _getM_dashOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDashStroker::m_dashOffset'.
+    """
+    #  reads the data member qreal QDashStroker::m_dashOffset
+    return self.uglySide.call('ritual_get_12QDashStroker12m_dashOffset')
+
+  @m_stroke_width.GET
+  def _getM_stroke_width(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDashStroker::m_stroke_width'.
+    """
+    #  reads the data member qreal QDashStroker::m_stroke_width
+    return self.uglySide.call('ritual_get_12QDashStroker14m_stroke_width')
+
+  @m_miter_limit.GET
+  def _getM_miter_limit(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDashStroker::m_miter_limit'.
+    """
+    #  reads the data member qreal QDashStroker::m_miter_limit
+    return self.uglySide.call('ritual_get_12QDashStroker13m_miter_limit')
 
   def stroker(self) -> Optional[QStroker]:
     """
@@ -158,6 +218,68 @@ class QDashStroker(QStrokerOps):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_stroker.SET
+  def _setM_stroker(self, value: QStroker) -> None:
+    """
+    Writes Qt's data member 'QStroker * QDashStroker::m_stroker'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStroker
+    if not isinstance(value, (QStroker, NoneType)):
+      raise TypeException('m_stroker', value, QStroker, NoneType)
+    #  writes the data member QStroker * QDashStroker::m_stroker
+    self.uglySide.call(
+        'ritual_set_12QDashStroker9m_stroker', self._addressOf(value),
+    )
+
+  @m_dashPattern.SET
+  def _setM_dashPattern(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qfixed> QDashStroker::m_dashPattern'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_dashPattern', value, QList[float])
+    #  writes the data member QList<qfixed> QDashStroker::m_dashPattern
+    self.uglySide.call(
+        'ritual_set_12QDashStroker13m_dashPattern', self._valueOf(value),
+    )
+
+  @m_dashOffset.SET
+  def _setM_dashOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDashStroker::m_dashOffset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dashOffset', value, int, float)
+    #  writes the data member qreal QDashStroker::m_dashOffset
+    self.uglySide.call('ritual_set_12QDashStroker12m_dashOffset', value)
+
+  @m_stroke_width.SET
+  def _setM_stroke_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDashStroker::m_stroke_width'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_stroke_width', value, int, float)
+    #  writes the data member qreal QDashStroker::m_stroke_width
+    self.uglySide.call('ritual_set_12QDashStroker14m_stroke_width', value)
+
+  @m_miter_limit.SET
+  def _setM_miter_limit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDashStroker::m_miter_limit'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_miter_limit', value, int, float)
+    #  writes the data member qreal QDashStroker::m_miter_limit
+    self.uglySide.call('ritual_set_12QDashStroker13m_miter_limit', value)
 
   @overload(float)
   def setDashOffset(self, offset: float) -> None:

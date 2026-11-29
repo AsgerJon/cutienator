@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import Qt
 from . import QGestureRecognizer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +59,9 @@ class QFlickGestureRecognizer(QGestureRecognizer):
   Every function of Qt's QFlickGestureRecognizer that has a ritual and that
   Python can call so far, 3 names in all: 'create', 'recognize', 'reset'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QFlickGestureRecognizer that
+  Python can read are attributes, 1 in all: 'button'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +73,7 @@ class QFlickGestureRecognizer(QGestureRecognizer):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on 'QFlickGestureRecognizer.
+  2 of the 6 functions Qt declares: 2 leans on 'QFlickGestureRecognizer.
 
   What to expect
   --------------
@@ -109,6 +114,12 @@ class QFlickGestureRecognizer(QGestureRecognizer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFlickGestureRecognizer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  button = Field()
 
   #  Virtual Variables
 
@@ -116,9 +127,33 @@ class QFlickGestureRecognizer(QGestureRecognizer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @button.GET
+  def _getButton(self) -> Qt.MouseButton:
+    """
+    Reads Qt's data member 'Qt::MouseButton QFlickGestureRecognizer::button'.
+    """
+    #  reads the data member Qt::MouseButton QFlickGestureRecognizer::button
+    return Qt.MouseButton(self.uglySide.call(
+        'ritual_get_23QFlickGestureRecognizer6button',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @button.SET
+  def _setButton(self, value: Qt.MouseButton) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButton
+    QFlickGestureRecognizer::button'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButton):
+      raise TypeException('button', value, Qt.MouseButton)
+    #  writes the data member Qt::MouseButton QFlickGestureRecognizer::button
+    self.uglySide.call(
+        'ritual_set_23QFlickGestureRecognizer6button', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,17 +170,27 @@ class QFlickGestureRecognizer(QGestureRecognizer):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QFlickGestureRecognizer::QFlickGestureRecognizer(Qt::MouseButton
-    button)': leans on 'QFlickGestureRecognizer::recognize(QGesture*,
-    QObject*, QEvent*)', which Qt's source does not mark for use from outside
-    Qt and has no code for that could be taken.
+    - Qt's 'QFlickGestureRecognizer::QFlickGestureRecognizer(Qt::MouseButton
+      button)': leans on 'QFlickGestureRecognizer::recognize(QGesture*,
+      QObject*, QEvent*)', which Qt's source does not mark for use from
+      outside Qt and has no code for that could be taken.
+    - Qt's 'QFlickGestureRecognizer::QFlickGestureRecognizer(const
+      QFlickGestureRecognizer &other)': leans on
+      'QFlickGestureRecognizer::recognize(QGesture*, QObject*, QEvent*)',
+      which Qt's source does not mark for use from outside Qt and has no code
+      for that could be taken.
     """
     raise NotImplementedError(
         "'QFlickGestureRecognizer.__init__' has no cute function yet. Qt's "
         "'QFlickGestureRecognizer::QFlickGestureRecognizer(Qt::MouseButton "
         "button)': leans on 'QFlickGestureRecognizer::recognize(QGesture*, "
         "QObject*, QEvent*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+        "outside Qt and has no code for that could be taken. Qt's "
+        "'QFlickGestureRecognizer::QFlickGestureRecognizer(const "
+        "QFlickGestureRecognizer &other)': leans on "
+        "'QFlickGestureRecognizer::recognize(QGesture*, QObject*, "
+        "QEvent*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

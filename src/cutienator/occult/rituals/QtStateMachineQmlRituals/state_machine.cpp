@@ -161,3 +161,31 @@ void ritual_drop_StateMachine__QBindable_QQmlListProperty_QObject(
     QBindable<QQmlListProperty<QObject>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool StateMachine::m_completed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12StateMachine11m_completed(StateMachine *self) {
+  return self->m_completed;
+}
+
+//  writes the data member bool StateMachine::m_completed
+extern "C" Q_DECL_EXPORT
+void ritual_set_12StateMachine11m_completed(StateMachine *self, bool value) {
+  self->m_completed = value;
+}
+
+//  reads the data member bool StateMachine::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12StateMachine9m_running(StateMachine *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool StateMachine::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_12StateMachine9m_running(StateMachine *self, bool value) {
+  self->m_running = value;
+}

@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from ..QtQml import QQmlParserStatus
 from ..QtQuickTemplates2 import QQuickPopup
 
@@ -65,7 +67,11 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   'classBegin', 'componentComplete', 'destroy', 'useNativeDialog',
   'onCreate', 'onShow', 'onHide', 'dialogCode', 'findParentItem',
   'windowForOpen', 'deferredOpen'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuickAbstractDialog that Python can read are attributes, 12 in all:
+  'm_result', 'm_parentWindow', 'm_title', 'm_flags', 'm_modality', 'm_data',
+  'm_popupType', 'm_visibleRequested', 'm_visible', 'm_complete',
+  'm_parentWindowExplicitlySet', 'm_firstShow'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,6 +92,9 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   - Qt's 'bool QQuickAbstractDialog::create(CreateOptions a0)': names the
     enum 'QQuickAbstractDialog::CreateOptions', whose class cannot be named
     here.
+  - Qt's 'reads the data member QQuickDialogType
+    QQuickAbstractDialog::m_type': gives the enum 'QQuickDialogType', whose
+    class cannot be named here.
 
   What has no ritual
   ------------------
@@ -252,12 +261,153 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAbstractDialog, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_result = Field()
+  m_parentWindow = Field()
+  m_title = Field()
+  m_flags = Field()
+  m_modality = Field()
+  m_data = Field()
+  m_popupType = Field()
+  m_visibleRequested = Field()
+  m_visible = Field()
+  m_complete = Field()
+  m_parentWindowExplicitlySet = Field()
+  m_firstShow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_result.GET
+  def _getM_result(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickAbstractDialog::m_result'.
+    """
+    #  reads the data member int QQuickAbstractDialog::m_result
+    return self.uglySide.call('ritual_get_20QQuickAbstractDialog8m_result')
+
+  @m_parentWindow.GET
+  def _getM_parentWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QQuickAbstractDialog::m_parentWindow'.
+    """
+    #  reads the data member QWindow * QQuickAbstractDialog::m_parentWindow
+    address = self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog14m_parentWindow',
+    )
+    from ..QtGui import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_title.GET
+  def _getM_title(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickAbstractDialog::m_title'.
+    """
+    #  reads the data member QString QQuickAbstractDialog::m_title
+    return self.uglySide.call('ritual_get_20QQuickAbstractDialog7m_title')
+
+  @m_flags.GET
+  def _getM_flags(self) -> Qt.WindowFlags:
+    """
+    Reads Qt's data member 'Qt::WindowFlags QQuickAbstractDialog::m_flags'.
+    """
+    #  reads the data member Qt::WindowFlags QQuickAbstractDialog::m_flags
+    return Qt.WindowFlags(self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog7m_flags',
+    ))
+
+  @m_modality.GET
+  def _getM_modality(self) -> Qt.WindowModality:
+    """
+    Reads Qt's data member 'Qt::WindowModality
+    QQuickAbstractDialog::m_modality'.
+    """
+    #  reads the data member Qt::WindowModality
+    #      QQuickAbstractDialog::m_modality
+    return Qt.WindowModality(self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog10m_modality',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *> QQuickAbstractDialog::m_data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickAbstractDialog. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QObject *> QQuickAbstractDialog::m_data
+    address = self.uglySide.call('ritual_get_20QQuickAbstractDialog6m_data')
+    return QList[QObject]._cuteInside(address, self)
+
+  @m_popupType.GET
+  def _getM_popupType(self) -> QQuickPopup.PopupType:
+    """
+    Reads Qt's data member 'QQuickPopup::PopupType
+    QQuickAbstractDialog::m_popupType'.
+    """
+    #  reads the data member QQuickPopup::PopupType
+    #      QQuickAbstractDialog::m_popupType
+    return QQuickPopup.PopupType(self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog11m_popupType',
+    ))
+
+  @m_visibleRequested.GET
+  def _getM_visibleRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractDialog::m_visibleRequested'.
+    """
+    #  reads the data member bool QQuickAbstractDialog::m_visibleRequested
+    return self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog18m_visibleRequested',
+    )
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractDialog::m_visible'.
+    """
+    #  reads the data member bool QQuickAbstractDialog::m_visible
+    return self.uglySide.call('ritual_get_20QQuickAbstractDialog9m_visible')
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractDialog::m_complete'.
+    """
+    #  reads the data member bool QQuickAbstractDialog::m_complete
+    return self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog10m_complete',
+    )
+
+  @m_parentWindowExplicitlySet.GET
+  def _getM_parentWindowExplicitlySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAbstractDialog::m_parentWindowExplicitlySet'.
+    """
+    #  reads the data member bool
+    #      QQuickAbstractDialog::m_parentWindowExplicitlySet
+    return self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog27m_parentWindowExplicitlySet',
+    )
+
+  @m_firstShow.GET
+  def _getM_firstShow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickAbstractDialog::m_firstShow'.
+    """
+    #  reads the data member bool QQuickAbstractDialog::m_firstShow
+    return self.uglySide.call(
+        'ritual_get_20QQuickAbstractDialog11m_firstShow',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -481,6 +631,167 @@ class QQuickAbstractDialog(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_result.SET
+  def _setM_result(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickAbstractDialog::m_result'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_result', value, int)
+    #  writes the data member int QQuickAbstractDialog::m_result
+    self.uglySide.call('ritual_set_20QQuickAbstractDialog8m_result', value)
+
+  @m_parentWindow.SET
+  def _setM_parentWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QQuickAbstractDialog::m_parentWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_parentWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow * QQuickAbstractDialog::m_parentWindow
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog14m_parentWindow',
+        self._addressOf(value),
+    )
+
+  @m_title.SET
+  def _setM_title(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickAbstractDialog::m_title'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_title', value, str)
+    #  writes the data member QString QQuickAbstractDialog::m_title
+    self.uglySide.call('ritual_set_20QQuickAbstractDialog7m_title', value)
+
+  @m_flags.SET
+  def _setM_flags(self, value: Qt.WindowFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowFlags QQuickAbstractDialog::m_flags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowFlags):
+      raise TypeException('m_flags', value, Qt.WindowFlags)
+    #  writes the data member Qt::WindowFlags QQuickAbstractDialog::m_flags
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog7m_flags', value.value,
+    )
+
+  @m_modality.SET
+  def _setM_modality(self, value: Qt.WindowModality) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowModality
+    QQuickAbstractDialog::m_modality'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowModality):
+      raise TypeException('m_modality', value, Qt.WindowModality)
+    #  writes the data member Qt::WindowModality
+    #      QQuickAbstractDialog::m_modality
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog10m_modality', value.value,
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *> QQuickAbstractDialog::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_data', value, QList[QObject])
+    #  writes the data member QList<QObject *> QQuickAbstractDialog::m_data
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog6m_data', self._valueOf(value),
+    )
+
+  @m_popupType.SET
+  def _setM_popupType(self, value: QQuickPopup.PopupType) -> None:
+    """
+    Writes Qt's data member 'QQuickPopup::PopupType
+    QQuickAbstractDialog::m_popupType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPopup.PopupType):
+      raise TypeException('m_popupType', value, QQuickPopup.PopupType)
+    #  writes the data member QQuickPopup::PopupType
+    #      QQuickAbstractDialog::m_popupType
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog11m_popupType', value.value,
+    )
+
+  @m_visibleRequested.SET
+  def _setM_visibleRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractDialog::m_visibleRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visibleRequested', value, bool)
+    #  writes the data member bool QQuickAbstractDialog::m_visibleRequested
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog18m_visibleRequested', value,
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractDialog::m_visible'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QQuickAbstractDialog::m_visible
+    self.uglySide.call('ritual_set_20QQuickAbstractDialog9m_visible', value)
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractDialog::m_complete'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QQuickAbstractDialog::m_complete
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog10m_complete', value,
+    )
+
+  @m_parentWindowExplicitlySet.SET
+  def _setM_parentWindowExplicitlySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAbstractDialog::m_parentWindowExplicitlySet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_parentWindowExplicitlySet', value, bool)
+    #  writes the data member bool
+    #      QQuickAbstractDialog::m_parentWindowExplicitlySet
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog27m_parentWindowExplicitlySet',
+        value,
+    )
+
+  @m_firstShow.SET
+  def _setM_firstShow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickAbstractDialog::m_firstShow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_firstShow', value, bool)
+    #  writes the data member bool QQuickAbstractDialog::m_firstShow
+    self.uglySide.call(
+        'ritual_set_20QQuickAbstractDialog11m_firstShow', value,
+    )
 
   @overload(QWindow)
   @overload(NoneType)

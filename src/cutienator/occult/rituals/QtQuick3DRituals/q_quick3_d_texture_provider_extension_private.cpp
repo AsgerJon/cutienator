@@ -74,3 +74,24 @@ bool ritual_take_QQuick3DTextureProviderExtensionPrivate(
     void *call) {
   return static_cast<CuteQQuick3DTextureProviderExtensionPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DTextureProviderExtension::SamplerHint
+//      QQuick3DTextureProviderExtensionPrivate::samplerHint
+extern "C" Q_DECL_EXPORT
+QQuick3DTextureProviderExtension::SamplerHint ritual_get_39QQuick3DTextureProviderExtensionPrivate11samplerHint(
+    QQuick3DTextureProviderExtensionPrivate *self) {
+  return self->samplerHint;
+}
+
+//  writes the data member QQuick3DTextureProviderExtension::SamplerHint
+//      QQuick3DTextureProviderExtensionPrivate::samplerHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QQuick3DTextureProviderExtensionPrivate11samplerHint(
+    QQuick3DTextureProviderExtensionPrivate *self,
+    QQuick3DTextureProviderExtension::SamplerHint value) {
+  self->samplerHint = value;
+}

@@ -21,3 +21,22 @@ void ritual_ZN40QNormalDiffuseSpecularMapMaterialForeignD1Ev(
     QNormalDiffuseSpecularMapMaterialForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNormalDiffuseSpecularMapMaterialForeign::QNormalDiffuseSpecularMapMateri
+//      alForeign()
+extern "C" Q_DECL_EXPORT
+QNormalDiffuseSpecularMapMaterialForeign *ritual_ZN40QNormalDiffuseSpecularMapMaterialForeignC1Ev() {
+  return new QNormalDiffuseSpecularMapMaterialForeign();
+}
+
+//  QNormalDiffuseSpecularMapMaterialForeign::QNormalDiffuseSpecularMapMateri
+//      alForeign(const QNormalDiffuseSpecularMapMaterialForeign &other)
+extern "C" Q_DECL_EXPORT
+QNormalDiffuseSpecularMapMaterialForeign *ritual_ZN40QNormalDiffuseSpecularMapMaterialForeignC1ERKS_(
+    const QNormalDiffuseSpecularMapMaterialForeign *other) {
+  return new QNormalDiffuseSpecularMapMaterialForeign(*other);
+}

@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QEvent, QObject
-from . import QQuickCanvasItem
+from ..QtCore import QEvent, QList, QObject
+from . import QQuickCanvasItem, QQuickContext2D
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -66,7 +69,12 @@ class QQuickContext2DTexture(QObject):
   'scaleFactor', 'beginPainting', 'endPainting', 'createTile',
   'compositeTile', 'clearTiles', 'adjustedTileSize', 'createTiles'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQuickContext2DTexture that Python
+  can read are attributes, 16 in all: 'm_tiles', 'm_context', 'm_surface',
+  'm_state', 'm_item', 'm_canvasSize', 'm_tileSize', 'm_canvasWindow',
+  'm_canvasDevicePixelRatio', 'm_canvasWindowChanged', 'm_dirtyTexture',
+  'm_smooth', 'm_antialiasing', 'm_tiledCanvas', 'm_painting',
+  'm_onCustomThread'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,7 +134,10 @@ class QQuickContext2DTexture(QObject):
     -----------
 
     No function of Qt's QQuickContext2DTexture::CanvasChangeEvent yet. It can
-    be made from Python, in 1 way; see '__init__'.
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickContext2DTexture::CanvasChangeEvent that Python can read are
+    attributes, 6 in all: 'canvasSize', 'tileSize', 'canvasWindow',
+    'dirtyRect', 'smooth', 'antialiasing'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -187,6 +198,18 @@ class QQuickContext2DTexture(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickContext2DTexture::CanvasChangeEvent,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    canvasSize = Field()
+    tileSize = Field()
+    canvasWindow = Field()
+    dirtyRect = Field()
+    smooth = Field()
+    antialiasing = Field()
 
     #  Virtual Variables
 
@@ -194,9 +217,207 @@ class QQuickContext2DTexture(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @canvasSize.GET
+    def _getCanvasSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QQuickContext2DTexture::CanvasChangeEvent::canvasSize' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickContext2DTexture::CanvasChangeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QQuickContext2DTexture::CanvasChangeEvent::canvasSize
+      address = self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture17CanvasChangeEvent10canvasSi'
+          'ze',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @tileSize.GET
+    def _getTileSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize
+      QQuickContext2DTexture::CanvasChangeEvent::tileSize' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickContext2DTexture::CanvasChangeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QSize
+      #      QQuickContext2DTexture::CanvasChangeEvent::tileSize
+      address = self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture17CanvasChangeEvent8tileSize',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @canvasWindow.GET
+    def _getCanvasWindow(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QQuickContext2DTexture::CanvasChangeEvent::canvasWindow' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QQuickContext2DTexture::CanvasChangeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QQuickContext2DTexture::CanvasChangeEvent::canvasWindow
+      address = self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture17CanvasChangeEvent12canvasWi'
+          'ndow',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @dirtyRect.GET
+    def _getDirtyRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QQuickContext2DTexture::CanvasChangeEvent::dirtyRect' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuickContext2DTexture::CanvasChangeEvent. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRect
+      #      QQuickContext2DTexture::CanvasChangeEvent::dirtyRect
+      address = self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture17CanvasChangeEvent9dirtyRect',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
+    @smooth.GET
+    def _getSmooth(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickContext2DTexture::CanvasChangeEvent::smooth'.
+      """
+      #  reads the data member bool
+      #      QQuickContext2DTexture::CanvasChangeEvent::smooth
+      return self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture17CanvasChangeEvent6smooth',
+      )
+
+    @antialiasing.GET
+    def _getAntialiasing(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuickContext2DTexture::CanvasChangeEvent::antialiasing'.
+      """
+      #  reads the data member bool
+      #      QQuickContext2DTexture::CanvasChangeEvent::antialiasing
+      return self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture17CanvasChangeEvent12antialia'
+          'sing',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @canvasSize.SET
+    def _setCanvasSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QQuickContext2DTexture::CanvasChangeEvent::canvasSize'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('canvasSize', value, QSize)
+      #  writes the data member QSize
+      #      QQuickContext2DTexture::CanvasChangeEvent::canvasSize
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture17CanvasChangeEvent10canvasSi'
+          'ze',
+          self._valueOf(value),
+      )
+
+    @tileSize.SET
+    def _setTileSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QQuickContext2DTexture::CanvasChangeEvent::tileSize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('tileSize', value, QSize)
+      #  writes the data member QSize
+      #      QQuickContext2DTexture::CanvasChangeEvent::tileSize
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture17CanvasChangeEvent8tileSize',
+          self._valueOf(value),
+      )
+
+    @canvasWindow.SET
+    def _setCanvasWindow(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QQuickContext2DTexture::CanvasChangeEvent::canvasWindow'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('canvasWindow', value, QRect)
+      #  writes the data member QRect
+      #      QQuickContext2DTexture::CanvasChangeEvent::canvasWindow
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12canvasWi'
+          'ndow',
+          self._valueOf(value),
+      )
+
+    @dirtyRect.SET
+    def _setDirtyRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QQuickContext2DTexture::CanvasChangeEvent::dirtyRect'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('dirtyRect', value, QRect)
+      #  writes the data member QRect
+      #      QQuickContext2DTexture::CanvasChangeEvent::dirtyRect
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture17CanvasChangeEvent9dirtyRect',
+          self._valueOf(value),
+      )
+
+    @smooth.SET
+    def _setSmooth(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickContext2DTexture::CanvasChangeEvent::smooth'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('smooth', value, bool)
+      #  writes the data member bool
+      #      QQuickContext2DTexture::CanvasChangeEvent::smooth
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture17CanvasChangeEvent6smooth',
+          value,
+      )
+
+    @antialiasing.SET
+    def _setAntialiasing(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuickContext2DTexture::CanvasChangeEvent::antialiasing'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('antialiasing', value, bool)
+      #  writes the data member bool
+      #      QQuickContext2DTexture::CanvasChangeEvent::antialiasing
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12antialia'
+          'sing',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +426,18 @@ class QQuickContext2DTexture(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> CanvasChangeEvent:
+      """
+      Gives a new QQuickContext2DTexture::CanvasChangeEvent made by Qt's copy
+      constructor: a C++ QQuickContext2DTexture::CanvasChangeEvent of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QQuickContext2DTexture.CanvasChangeEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> CanvasChangeEvent:
+      """As '__copy__': C++ copies a QQuickContext2DTexture::CanvasChangeEvent whole."""
+      return QQuickContext2DTexture.CanvasChangeEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -265,6 +498,35 @@ class QQuickContext2DTexture(QObject):
               self._valueOf(cWindow), self._valueOf(dRect), sm, aa,
           ))
 
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickContext2DTexture.CanvasChangeEvent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickContext2DTexture::CanvasChangeEvent::CanvasChangeEvent(const
+      QQuickContext2DTexture::CanvasChangeEvent &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickcontext2dtexture-canvaschangeevent.html
+
+      Parameters
+      ----------
+
+      other : QQuickContext2DTexture.CanvasChangeEvent
+        Passed on as a value: Qt reads the C++
+        QQuickContext2DTexture::CanvasChangeEvent, which stays Python's own.
+      """
+      #  QQuickContext2DTexture::CanvasChangeEvent::CanvasChangeEvent(const
+      #      QQuickContext2DTexture::CanvasChangeEvent &other)
+      self._noteCreation(
+          QQuickContext2DTexture.CanvasChangeEvent, lambda: Rituals.call(
+              'ritual_ZN22QQuickContext2DTexture17CanvasChangeEventC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -303,7 +565,9 @@ class QQuickContext2DTexture(QObject):
     -----------
 
     No function of Qt's QQuickContext2DTexture::PaintEvent yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickContext2DTexture::PaintEvent that Python can read are attributes, 1
+    in all: 'buffer'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -367,6 +631,13 @@ class QQuickContext2DTexture(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickContext2DTexture::PaintEvent, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    buffer = Field()
 
     #  Virtual Variables
 
@@ -374,9 +645,41 @@ class QQuickContext2DTexture(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @buffer.GET
+    def _getBuffer(self) -> Optional[QQuickContext2DCommandBuffer]:
+      """
+      Reads Qt's data member 'QQuickContext2DCommandBuffer *
+      QQuickContext2DTexture::PaintEvent::buffer'.
+      """
+      #  reads the data member QQuickContext2DCommandBuffer *
+      #      QQuickContext2DTexture::PaintEvent::buffer
+      address = self.uglySide.call(
+          'ritual_get_22QQuickContext2DTexture10PaintEvent6buffer',
+      )
+      from . import QQuickContext2DCommandBuffer
+      return QQuickContext2DCommandBuffer._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buffer.SET
+    def _setBuffer(self, value: QQuickContext2DCommandBuffer) -> None:
+      """
+      Writes Qt's data member 'QQuickContext2DCommandBuffer *
+      QQuickContext2DTexture::PaintEvent::buffer'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuickContext2DCommandBuffer
+      if not isinstance(value, (QQuickContext2DCommandBuffer, NoneType)):
+        raise TypeException(
+            'buffer', value, QQuickContext2DCommandBuffer, NoneType)
+      #  writes the data member QQuickContext2DCommandBuffer *
+      #      QQuickContext2DTexture::PaintEvent::buffer
+      self.uglySide.call(
+          'ritual_set_22QQuickContext2DTexture10PaintEvent6buffer',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,6 +688,18 @@ class QQuickContext2DTexture(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> PaintEvent:
+      """
+      Gives a new QQuickContext2DTexture::PaintEvent made by Qt's copy
+      constructor: a C++ QQuickContext2DTexture::PaintEvent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickContext2DTexture.PaintEvent(self)
+
+    def __deepcopy__(self, memo: dict) -> PaintEvent:
+      """As '__copy__': C++ copies a QQuickContext2DTexture::PaintEvent whole."""
+      return QQuickContext2DTexture.PaintEvent(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,6 +730,32 @@ class QQuickContext2DTexture(QObject):
               'ritual_ZN22QQuickContext2DTexture10PaintEventC1EP28QQuickCon'
               'text2DCommandBuffer',
               self._addressOf(b),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickContext2DTexture.PaintEvent) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickContext2DTexture::PaintEvent::PaintEvent(const
+      QQuickContext2DTexture::PaintEvent &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickcontext2dtexture-paintevent.html
+
+      Parameters
+      ----------
+
+      other : QQuickContext2DTexture.PaintEvent
+        Passed on as a value: Qt reads the C++
+        QQuickContext2DTexture::PaintEvent, which stays Python's own.
+      """
+      #  QQuickContext2DTexture::PaintEvent::PaintEvent(const
+      #      QQuickContext2DTexture::PaintEvent &other)
+      self._noteCreation(
+          QQuickContext2DTexture.PaintEvent, lambda: Rituals.call(
+              'ritual_ZN22QQuickContext2DTexture10PaintEventC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,12 +898,229 @@ class QQuickContext2DTexture(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContext2DTexture, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tiles = Field()
+  m_context = Field()
+  m_surface = Field()
+  m_state = Field()
+  m_item = Field()
+  m_canvasSize = Field()
+  m_tileSize = Field()
+  m_canvasWindow = Field()
+  m_canvasDevicePixelRatio = Field()
+  m_canvasWindowChanged = Field()
+  m_dirtyTexture = Field()
+  m_smooth = Field()
+  m_antialiasing = Field()
+  m_tiledCanvas = Field()
+  m_painting = Field()
+  m_onCustomThread = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tiles.GET
+  def _getM_tiles(self) -> QList[QQuickContext2DTile]:
+    """
+    Reads Qt's data member 'QList<QQuickContext2DTile *>
+    QQuickContext2DTexture::m_tiles' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickContext2DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickContext2DTile *>
+    #      QQuickContext2DTexture::m_tiles
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture7m_tiles',
+    )
+    from . import QQuickContext2DTile
+    return QList[QQuickContext2DTile]._cuteInside(address, self)
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QQuickContext2D]:
+    """
+    Reads Qt's data member 'QQuickContext2D *
+    QQuickContext2DTexture::m_context'.
+    """
+    #  reads the data member QQuickContext2D *
+    #      QQuickContext2DTexture::m_context
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture9m_context',
+    )
+    return QQuickContext2D._cuteAt(address)
+
+  @m_surface.GET
+  def _getM_surface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface * QQuickContext2DTexture::m_surface'.
+    """
+    #  reads the data member QSurface * QQuickContext2DTexture::m_surface
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture9m_surface',
+    )
+    from ..QtGui import QSurface
+    return QSurface._cuteAt(address)
+
+  @m_state.GET
+  def _getM_state(self) -> QQuickContext2D.State:
+    """
+    Reads Qt's data member 'QQuickContext2D::State
+    QQuickContext2DTexture::m_state' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickContext2DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickContext2D::State
+    #      QQuickContext2DTexture::m_state
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture7m_state',
+    )
+    return QQuickContext2D.State._cuteInside(address, self)
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickCanvasItem]:
+    """
+    Reads Qt's data member 'QQuickCanvasItem *
+    QQuickContext2DTexture::m_item'.
+    """
+    #  reads the data member QQuickCanvasItem *
+    #      QQuickContext2DTexture::m_item
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture6m_item',
+    )
+    return QQuickCanvasItem._cuteAt(address)
+
+  @m_canvasSize.GET
+  def _getM_canvasSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickContext2DTexture::m_canvasSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DTexture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQuickContext2DTexture::m_canvasSize
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture12m_canvasSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_tileSize.GET
+  def _getM_tileSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickContext2DTexture::m_tileSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DTexture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQuickContext2DTexture::m_tileSize
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture10m_tileSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_canvasWindow.GET
+  def _getM_canvasWindow(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQuickContext2DTexture::m_canvasWindow' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DTexture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect QQuickContext2DTexture::m_canvasWindow
+    address = self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture14m_canvasWindow',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_canvasDevicePixelRatio.GET
+  def _getM_canvasDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickContext2DTexture::m_canvasDevicePixelRatio'.
+    """
+    #  reads the data member qreal
+    #      QQuickContext2DTexture::m_canvasDevicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture24m_canvasDevicePixelRatio',
+    )
+
+  @m_canvasWindowChanged.GET
+  def _getM_canvasWindowChanged(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QQuickContext2DTexture::m_canvasWindowChanged'.
+    """
+    #  reads the data member uint
+    #      QQuickContext2DTexture::m_canvasWindowChanged
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture21m_canvasWindowChanged',
+    )
+
+  @m_dirtyTexture.GET
+  def _getM_dirtyTexture(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTexture::m_dirtyTexture'.
+    """
+    #  reads the data member uint QQuickContext2DTexture::m_dirtyTexture
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture14m_dirtyTexture',
+    )
+
+  @m_smooth.GET
+  def _getM_smooth(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTexture::m_smooth'.
+    """
+    #  reads the data member uint QQuickContext2DTexture::m_smooth
+    return self.uglySide.call('ritual_get_22QQuickContext2DTexture8m_smooth')
+
+  @m_antialiasing.GET
+  def _getM_antialiasing(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTexture::m_antialiasing'.
+    """
+    #  reads the data member uint QQuickContext2DTexture::m_antialiasing
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture14m_antialiasing',
+    )
+
+  @m_tiledCanvas.GET
+  def _getM_tiledCanvas(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTexture::m_tiledCanvas'.
+    """
+    #  reads the data member uint QQuickContext2DTexture::m_tiledCanvas
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture13m_tiledCanvas',
+    )
+
+  @m_painting.GET
+  def _getM_painting(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTexture::m_painting'.
+    """
+    #  reads the data member uint QQuickContext2DTexture::m_painting
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture10m_painting',
+    )
+
+  @m_onCustomThread.GET
+  def _getM_onCustomThread(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTexture::m_onCustomThread'.
+    """
+    #  reads the data member uint QQuickContext2DTexture::m_onCustomThread
+    return self.uglySide.call(
+        'ritual_get_22QQuickContext2DTexture16m_onCustomThread',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -666,6 +1224,237 @@ class QQuickContext2DTexture(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tiles.SET
+  def _setM_tiles(self, value: QList[QQuickContext2DTile]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickContext2DTile *>
+    QQuickContext2DTexture::m_tiles'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickContext2DTile
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickContext2DTile](value)
+    if not isinstance(value, QList[QQuickContext2DTile]):
+      raise TypeException('m_tiles', value, QList[QQuickContext2DTile])
+    #  writes the data member QList<QQuickContext2DTile *>
+    #      QQuickContext2DTexture::m_tiles
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture7m_tiles', self._valueOf(value),
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QQuickContext2D) -> None:
+    """
+    Writes Qt's data member 'QQuickContext2D *
+    QQuickContext2DTexture::m_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickContext2D, NoneType)):
+      raise TypeException('m_context', value, QQuickContext2D, NoneType)
+    #  writes the data member QQuickContext2D *
+    #      QQuickContext2DTexture::m_context
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture9m_context',
+        self._addressOf(value),
+    )
+
+  @m_surface.SET
+  def _setM_surface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface * QQuickContext2DTexture::m_surface'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('m_surface', value, QSurface, NoneType)
+    #  writes the data member QSurface * QQuickContext2DTexture::m_surface
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture9m_surface',
+        self._addressOf(value, 'QSurface'),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QQuickContext2D.State) -> None:
+    """
+    Writes Qt's data member 'QQuickContext2D::State
+    QQuickContext2DTexture::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickContext2D.State):
+      raise TypeException('m_state', value, QQuickContext2D.State)
+    #  writes the data member QQuickContext2D::State
+    #      QQuickContext2DTexture::m_state
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture7m_state', self._valueOf(value),
+    )
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickCanvasItem) -> None:
+    """
+    Writes Qt's data member 'QQuickCanvasItem *
+    QQuickContext2DTexture::m_item'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuickCanvasItem, NoneType)):
+      raise TypeException('m_item', value, QQuickCanvasItem, NoneType)
+    #  writes the data member QQuickCanvasItem *
+    #      QQuickContext2DTexture::m_item
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture6m_item', self._addressOf(value),
+    )
+
+  @m_canvasSize.SET
+  def _setM_canvasSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickContext2DTexture::m_canvasSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_canvasSize', value, QSize)
+    #  writes the data member QSize QQuickContext2DTexture::m_canvasSize
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture12m_canvasSize',
+        self._valueOf(value),
+    )
+
+  @m_tileSize.SET
+  def _setM_tileSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickContext2DTexture::m_tileSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_tileSize', value, QSize)
+    #  writes the data member QSize QQuickContext2DTexture::m_tileSize
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture10m_tileSize',
+        self._valueOf(value),
+    )
+
+  @m_canvasWindow.SET
+  def _setM_canvasWindow(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQuickContext2DTexture::m_canvasWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_canvasWindow', value, QRect)
+    #  writes the data member QRect QQuickContext2DTexture::m_canvasWindow
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture14m_canvasWindow',
+        self._valueOf(value),
+    )
+
+  @m_canvasDevicePixelRatio.SET
+  def _setM_canvasDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickContext2DTexture::m_canvasDevicePixelRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_canvasDevicePixelRatio', value, int, float)
+    #  writes the data member qreal
+    #      QQuickContext2DTexture::m_canvasDevicePixelRatio
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture24m_canvasDevicePixelRatio',
+        value,
+    )
+
+  @m_canvasWindowChanged.SET
+  def _setM_canvasWindowChanged(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickContext2DTexture::m_canvasWindowChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_canvasWindowChanged', value, int)
+    #  writes the data member uint
+    #      QQuickContext2DTexture::m_canvasWindowChanged
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture21m_canvasWindowChanged', value,
+    )
+
+  @m_dirtyTexture.SET
+  def _setM_dirtyTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTexture::m_dirtyTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyTexture', value, int)
+    #  writes the data member uint QQuickContext2DTexture::m_dirtyTexture
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture14m_dirtyTexture', value,
+    )
+
+  @m_smooth.SET
+  def _setM_smooth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTexture::m_smooth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_smooth', value, int)
+    #  writes the data member uint QQuickContext2DTexture::m_smooth
+    self.uglySide.call('ritual_set_22QQuickContext2DTexture8m_smooth', value)
+
+  @m_antialiasing.SET
+  def _setM_antialiasing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTexture::m_antialiasing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_antialiasing', value, int)
+    #  writes the data member uint QQuickContext2DTexture::m_antialiasing
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture14m_antialiasing', value,
+    )
+
+  @m_tiledCanvas.SET
+  def _setM_tiledCanvas(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTexture::m_tiledCanvas'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tiledCanvas', value, int)
+    #  writes the data member uint QQuickContext2DTexture::m_tiledCanvas
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture13m_tiledCanvas', value,
+    )
+
+  @m_painting.SET
+  def _setM_painting(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTexture::m_painting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_painting', value, int)
+    #  writes the data member uint QQuickContext2DTexture::m_painting
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture10m_painting', value,
+    )
+
+  @m_onCustomThread.SET
+  def _setM_onCustomThread(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTexture::m_onCustomThread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_onCustomThread', value, int)
+    #  writes the data member uint QQuickContext2DTexture::m_onCustomThread
+    self.uglySide.call(
+        'ritual_set_22QQuickContext2DTexture16m_onCustomThread', value,
+    )
 
   @overload(QSize)
   def setCanvasSize(self, size: QSize) -> bool:

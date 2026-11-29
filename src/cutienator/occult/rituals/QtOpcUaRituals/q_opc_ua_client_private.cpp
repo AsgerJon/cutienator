@@ -128,3 +128,195 @@ QOpcUaPkiConfiguration *ritual_ZNK19QOpcUaClientPrivate16pkiConfigurationEv(
     const QOpcUaClientPrivate *self) {
   return new QOpcUaPkiConfiguration(self->pkiConfiguration());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtOpcUa/qopcuaconnectionsettings.h>
+#include <QtOpcUa/qopcuaauthenticationinformation.h>
+
+//  reads the data member QOpcUaConnectionSettings
+//      QOpcUaClientPrivate::m_connectionSettings
+extern "C" Q_DECL_EXPORT
+QOpcUaConnectionSettings *ritual_get_19QOpcUaClientPrivate20m_connectionSettings(
+    QOpcUaClientPrivate *self) {
+  return &self->m_connectionSettings;
+}
+
+//  writes the data member QOpcUaConnectionSettings
+//      QOpcUaClientPrivate::m_connectionSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate20m_connectionSettings(
+    QOpcUaClientPrivate *self,
+    const QOpcUaConnectionSettings *value) {
+  self->m_connectionSettings = *value;
+}
+
+//  reads the data member QOpcUaAuthenticationInformation
+//      QOpcUaClientPrivate::m_authenticationInformation
+extern "C" Q_DECL_EXPORT
+QOpcUaAuthenticationInformation *ritual_get_19QOpcUaClientPrivate27m_authenticationInformation(
+    QOpcUaClientPrivate *self) {
+  return &self->m_authenticationInformation;
+}
+
+//  writes the data member QOpcUaAuthenticationInformation
+//      QOpcUaClientPrivate::m_authenticationInformation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate27m_authenticationInformation(
+    QOpcUaClientPrivate *self,
+    const QOpcUaAuthenticationInformation *value) {
+  self->m_authenticationInformation = *value;
+}
+
+//  reads the data member QOpcUaApplicationIdentity
+//      QOpcUaClientPrivate::m_applicationIdentity
+extern "C" Q_DECL_EXPORT
+QOpcUaApplicationIdentity *ritual_get_19QOpcUaClientPrivate21m_applicationIdentity(
+    QOpcUaClientPrivate *self) {
+  return &self->m_applicationIdentity;
+}
+
+//  writes the data member QOpcUaApplicationIdentity
+//      QOpcUaClientPrivate::m_applicationIdentity
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate21m_applicationIdentity(
+    QOpcUaClientPrivate *self,
+    const QOpcUaApplicationIdentity *value) {
+  self->m_applicationIdentity = *value;
+}
+
+//  reads the data member QOpcUaPkiConfiguration
+//      QOpcUaClientPrivate::m_pkiConfig
+extern "C" Q_DECL_EXPORT
+QOpcUaPkiConfiguration *ritual_get_19QOpcUaClientPrivate11m_pkiConfig(
+    QOpcUaClientPrivate *self) {
+  return &self->m_pkiConfig;
+}
+
+//  writes the data member QOpcUaPkiConfiguration
+//      QOpcUaClientPrivate::m_pkiConfig
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate11m_pkiConfig(
+    QOpcUaClientPrivate *self,
+    const QOpcUaPkiConfiguration *value) {
+  self->m_pkiConfig = *value;
+}
+
+//  reads the data member QOpcUaClient::ClientState
+//      QOpcUaClientPrivate::m_state
+extern "C" Q_DECL_EXPORT
+QOpcUaClient::ClientState ritual_get_19QOpcUaClientPrivate7m_state(
+    QOpcUaClientPrivate *self) {
+  return self->m_state;
+}
+
+//  writes the data member QOpcUaClient::ClientState
+//      QOpcUaClientPrivate::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate7m_state(
+    QOpcUaClientPrivate *self,
+    QOpcUaClient::ClientState value) {
+  self->m_state = value;
+}
+
+//  reads the data member QOpcUaClient::ClientError
+//      QOpcUaClientPrivate::m_error
+extern "C" Q_DECL_EXPORT
+QOpcUaClient::ClientError ritual_get_19QOpcUaClientPrivate7m_error(
+    QOpcUaClientPrivate *self) {
+  return self->m_error;
+}
+
+//  writes the data member QOpcUaClient::ClientError
+//      QOpcUaClientPrivate::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate7m_error(
+    QOpcUaClientPrivate *self,
+    QOpcUaClient::ClientError value) {
+  self->m_error = value;
+}
+
+//  reads the data member QOpcUaEndpointDescription
+//      QOpcUaClientPrivate::m_endpoint
+extern "C" Q_DECL_EXPORT
+QOpcUaEndpointDescription *ritual_get_19QOpcUaClientPrivate10m_endpoint(
+    QOpcUaClientPrivate *self) {
+  return &self->m_endpoint;
+}
+
+//  writes the data member QOpcUaEndpointDescription
+//      QOpcUaClientPrivate::m_endpoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate10m_endpoint(
+    QOpcUaClientPrivate *self,
+    const QOpcUaEndpointDescription *value) {
+  self->m_endpoint = *value;
+}
+
+//  reads the data member bool
+//      QOpcUaClientPrivate::m_enableNamespaceArrayAutoupdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QOpcUaClientPrivate32m_enableNamespaceArrayAutoupdate(
+    QOpcUaClientPrivate *self) {
+  return self->m_enableNamespaceArrayAutoupdate;
+}
+
+//  writes the data member bool
+//      QOpcUaClientPrivate::m_enableNamespaceArrayAutoupdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate32m_enableNamespaceArrayAutoupdate(
+    QOpcUaClientPrivate *self,
+    bool value) {
+  self->m_enableNamespaceArrayAutoupdate = value;
+}
+
+//  reads the data member QStringList QOpcUaClientPrivate::m_namespaceArray
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QOpcUaClientPrivate16m_namespaceArray(
+    QOpcUaClientPrivate *self) {
+  return &self->m_namespaceArray;
+}
+
+//  writes the data member QStringList QOpcUaClientPrivate::m_namespaceArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate16m_namespaceArray(
+    QOpcUaClientPrivate *self,
+    const QList<QString> *value) {
+  self->m_namespaceArray = *value;
+}
+
+//  reads the data member bool
+//      QOpcUaClientPrivate::m_namespaceArrayAutoupdateEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QOpcUaClientPrivate33m_namespaceArrayAutoupdateEnabled(
+    QOpcUaClientPrivate *self) {
+  return self->m_namespaceArrayAutoupdateEnabled;
+}
+
+//  writes the data member bool
+//      QOpcUaClientPrivate::m_namespaceArrayAutoupdateEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate33m_namespaceArrayAutoupdateEnabled(
+    QOpcUaClientPrivate *self,
+    bool value) {
+  self->m_namespaceArrayAutoupdateEnabled = value;
+}
+
+//  reads the data member unsigned int
+//      QOpcUaClientPrivate::m_namespaceArrayUpdateInterval
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_19QOpcUaClientPrivate30m_namespaceArrayUpdateInterval(
+    QOpcUaClientPrivate *self) {
+  return self->m_namespaceArrayUpdateInterval;
+}
+
+//  writes the data member unsigned int
+//      QOpcUaClientPrivate::m_namespaceArrayUpdateInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpcUaClientPrivate30m_namespaceArrayUpdateInterval(
+    QOpcUaClientPrivate *self,
+    unsigned int value) {
+  self->m_namespaceArrayUpdateInterval = value;
+}

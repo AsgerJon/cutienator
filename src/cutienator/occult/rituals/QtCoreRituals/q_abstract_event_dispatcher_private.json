@@ -25,6 +25,16 @@
     ],
     "ritual_ZN31QAbstractEventDispatcherPrivate3getEPK24QAbstractEventDispatcher": [
       "address", "address"
+    ],
+    "ritual_get_31QAbstractEventDispatcherPrivate12eventFilters": [
+      "address", "address"
+    ],
+    "ritual_set_31QAbstractEventDispatcherPrivate12eventFilters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QAbstractEventDispatcherPrivate4isV2": ["bool", "address"],
+    "ritual_set_31QAbstractEventDispatcherPrivate4isV2": [
+      "nothing", "address", "bool"
     ]
   }
 }

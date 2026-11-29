@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -52,7 +53,7 @@ class CachedShader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's CachedShader that has a ritual and that Python can
   call so far, 3 names in all: 'isCached', 'load', 'store'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,6 +115,17 @@ class CachedShader(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CachedShader:
+    """
+    Gives a new CachedShader made by Qt's copy constructor: a C++
+    CachedShader of its own, which Python owns, holding what this one holds.
+    """
+    return CachedShader(self)
+
+  def __deepcopy__(self, memo: dict) -> CachedShader:
+    """As '__copy__': C++ copies a CachedShader whole."""
+    return CachedShader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -141,6 +153,26 @@ class CachedShader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(CachedShader, lambda: Rituals.call(
         'ritual_ZN12CachedShaderC1ERK10QByteArrayS2_',
         self._valueOf(a0), self._valueOf(a1),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CachedShader) -> None:
+    """
+    Notes what was given, for Qt's 'CachedShader::CachedShader(const
+    CachedShader &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/cachedshader.html#CachedShader
+
+    Parameters
+    ----------
+
+    other : CachedShader
+      Passed on as a value: Qt reads the C++ CachedShader, which stays
+      Python's own.
+    """
+    #  CachedShader::CachedShader(const CachedShader &other)
+    self._noteCreation(CachedShader, lambda: Rituals.call(
+        'ritual_ZN12CachedShaderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

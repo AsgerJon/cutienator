@@ -16,6 +16,10 @@
     "ritual_ZNK7DomChar14elementUnicodeEv": ["int", "address"],
     "ritual_ZN7DomChar17setElementUnicodeEi": ["nothing", "address", "int"],
     "ritual_ZNK7DomChar17hasElementUnicodeEv": ["bool", "address"],
-    "ritual_ZN7DomChar19clearElementUnicodeEv": ["nothing", "address"]
+    "ritual_ZN7DomChar19clearElementUnicodeEv": ["nothing", "address"],
+    "ritual_get_7DomChar10m_children": ["unsigned int", "address"],
+    "ritual_set_7DomChar10m_children": ["nothing", "address", "unsigned int"],
+    "ritual_get_7DomChar9m_unicode": ["int", "address"],
+    "ritual_set_7DomChar9m_unicode": ["nothing", "address", "int"]
   }
 }

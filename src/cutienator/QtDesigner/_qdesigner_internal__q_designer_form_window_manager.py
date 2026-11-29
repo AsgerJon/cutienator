@@ -61,6 +61,9 @@ class QDesignerFormWindowManager(QDesignerFormWindowManagerInterface):
   - Qt's 'qdesigner_internal::QDesignerFormWindowManager::
     ~QDesignerFormWindowManager()': the destructor: Python never removes a
     C++ qdesigner_internal::QDesignerFormWindowManager.
+  - Qt's 'reads the data member void *
+    qdesigner_internal::QDesignerFormWindowManager::m_unused': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

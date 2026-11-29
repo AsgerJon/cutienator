@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +52,9 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
 
   Every function of Qt's Qt3DInput::Input::MouseHandlerFunctor that has a
   ritual and that Python can call so far, 3 names in all: 'create', 'get',
-  'destroy'. It can be made from Python, in 1 way; see '__init__'.
+  'destroy'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's Qt3DInput::Input::MouseHandlerFunctor that Python can read
+  are attributes, 1 in all: 'm_handler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +100,32 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::MouseHandlerFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_handler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::MouseHandlerFunctor::m_handler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::MouseHandlerFunctor::m_handler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input19MouseHandlerFunctor9m_handler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def create(self, id: Qt3DCore.QNodeId) -> Optional[Qt3DCore.QBackendNode]:
@@ -179,6 +204,23 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_handler.SET
+  def _setM_handler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::MouseHandlerFunctor::m_handler'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_handler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::MouseHandlerFunctor::m_handler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input19MouseHandlerFunctor9m_handler',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +228,18 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> MouseHandlerFunctor:
+    """
+    Gives a new Qt3DInput::Input::MouseHandlerFunctor made by Qt's copy
+    constructor: a C++ Qt3DInput::Input::MouseHandlerFunctor of its own,
+    which Python owns, holding what this one holds.
+    """
+    return MouseHandlerFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> MouseHandlerFunctor:
+    """As '__copy__': C++ copies a Qt3DInput::Input::MouseHandlerFunctor whole."""
+    return MouseHandlerFunctor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +272,31 @@ class MouseHandlerFunctor(Qt3DCore.QBackendNodeMapper):
         'ritual_ZN9Qt3DInput5Input19MouseHandlerFunctorC1EPNS0_12InputHandl'
         'erE',
         self._addressOf(handler),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MouseHandlerFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::Input::MouseHandlerFunctor::MouseHandlerFunctor(const
+    Qt3DInput::Input::MouseHandlerFunctor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-mousehandlerfunctor.html
+
+    Parameters
+    ----------
+
+    other : MouseHandlerFunctor
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::Input::MouseHandlerFunctor, which stays Python's own.
+    """
+    #  Qt3DInput::Input::MouseHandlerFunctor::MouseHandlerFunctor(const
+    #      Qt3DInput::Input::MouseHandlerFunctor &other)
+    self._noteCreation(MouseHandlerFunctor, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput5Input19MouseHandlerFunctorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

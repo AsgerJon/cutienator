@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -59,6 +62,12 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   'unregisterBackendTypes', 'loadSceneImporters', 'loadRenderPlugin',
   'loadRendererPlugin', 'processMouseEvent', 'processKeyEvent',
   'configurePlugin'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::QRenderAspectPrivate that Python can
+  read are attributes, 11 in all: 'm_nodeManagers', 'm_renderer',
+  'm_initialized', 'm_renderAfterJobs', 'm_sceneImportersLoaded',
+  'm_sceneImporters', 'm_loadedPlugins', 'm_renderPlugins',
+  'm_offscreenHelper', 'm_screen', 'm_submissionType'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -228,6 +237,22 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderAspectPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_nodeManagers = Field()
+  m_renderer = Field()
+  m_initialized = Field()
+  m_renderAfterJobs = Field()
+  m_sceneImportersLoaded = Field()
+  m_sceneImporters = Field()
+  m_loadedPlugins = Field()
+  m_renderPlugins = Field()
+  m_offscreenHelper = Field()
+  m_screen = Field()
+  m_submissionType = Field()
 
   #  Virtual Variables
 
@@ -235,9 +260,353 @@ class QRenderAspectPrivate(Qt3DCore.QAbstractAspectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_nodeManagers.GET
+  def _getM_nodeManagers(self) -> Optional[Qt3DRender.Render.NodeManagers]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::QRenderAspectPrivate::m_nodeManagers'.
+    """
+    #  reads the data member Render::NodeManagers *
+    #      Qt3DRender::QRenderAspectPrivate::m_nodeManagers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate14m_nodeManagers',
+    )
+    return Qt3DRender.Render.NodeManagers._cuteAt(address)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Qt3DRender.Render.AbstractRenderer]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::QRenderAspectPrivate::m_renderer'.
+    """
+    #  reads the data member Render::AbstractRenderer *
+    #      Qt3DRender::QRenderAspectPrivate::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate10m_renderer',
+    )
+    return Qt3DRender.Render.AbstractRenderer._cuteAt(address)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QRenderAspectPrivate::m_initialized'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QRenderAspectPrivate::m_initialized
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate13m_initialized',
+    )
+
+  @m_renderAfterJobs.GET
+  def _getM_renderAfterJobs(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QRenderAspectPrivate::m_renderAfterJobs'.
+    """
+    #  reads the data member const bool
+    #      Qt3DRender::QRenderAspectPrivate::m_renderAfterJobs
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate17m_renderAfterJobs',
+    )
+
+  @m_sceneImportersLoaded.GET
+  def _getM_sceneImportersLoaded(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QRenderAspectPrivate::m_sceneImportersLoaded'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QRenderAspectPrivate::m_sceneImportersLoaded
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate22m_sceneImportersLoa'
+        'ded',
+    )
+
+  @m_sceneImporters.GET
+  def _getM_sceneImporters(self) -> QList[Qt3DRender.QSceneImporter]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QSceneImporter *>
+    Qt3DRender::QRenderAspectPrivate::m_sceneImporters' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QRenderAspectPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QSceneImporter *>
+    #      Qt3DRender::QRenderAspectPrivate::m_sceneImporters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate16m_sceneImporters',
+    )
+    return QList[Qt3DRender.QSceneImporter]._cuteInside(address, self)
+
+  @m_loadedPlugins.GET
+  def _getM_loadedPlugins(self) -> QStringList:
+    """
+    Reads Qt's data member 'QList<QString>
+    Qt3DRender::QRenderAspectPrivate::m_loadedPlugins' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QRenderAspectPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QString>
+    #      Qt3DRender::QRenderAspectPrivate::m_loadedPlugins
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate15m_loadedPlugins',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_renderPlugins.GET
+  def _getM_renderPlugins(self) -> QList[Qt3DRender.Render.QRenderPlugin]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::Render::QRenderPlugin *>
+    Qt3DRender::QRenderAspectPrivate::m_renderPlugins' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QRenderAspectPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<Render::QRenderPlugin *>
+    #      Qt3DRender::QRenderAspectPrivate::m_renderPlugins
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate15m_renderPlugins',
+    )
+    return QList[Qt3DRender.Render.QRenderPlugin]._cuteInside(address, self)
+
+  @m_offscreenHelper.GET
+  def _getM_offscreenHelper(
+      self,
+  ) -> Optional[Qt3DRender.Render.OffscreenSurfaceHelper]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::OffscreenSurfaceHelper *
+    Qt3DRender::QRenderAspectPrivate::m_offscreenHelper'.
+    """
+    #  reads the data member Render::OffscreenSurfaceHelper *
+    #      Qt3DRender::QRenderAspectPrivate::m_offscreenHelper
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate17m_offscreenHelper',
+    )
+    return Qt3DRender.Render.OffscreenSurfaceHelper._cuteAt(address)
+
+  @m_screen.GET
+  def _getM_screen(self) -> Optional[QScreen]:
+    """
+    Reads Qt's data member 'QScreen *
+    Qt3DRender::QRenderAspectPrivate::m_screen'.
+    """
+    #  reads the data member QScreen *
+    #      Qt3DRender::QRenderAspectPrivate::m_screen
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate8m_screen',
+    )
+    from ..QtGui import QScreen
+    return QScreen._cuteAt(address)
+
+  @m_submissionType.GET
+  def _getM_submissionType(self) -> Qt3DRender.QRenderAspect.SubmissionType:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderAspect::SubmissionType
+    Qt3DRender::QRenderAspectPrivate::m_submissionType'.
+    """
+    #  reads the data member QRenderAspect::SubmissionType
+    #      Qt3DRender::QRenderAspectPrivate::m_submissionType
+    return Qt3DRender.QRenderAspect.SubmissionType(self.uglySide.call(
+        'ritual_get_10Qt3DRender20QRenderAspectPrivate16m_submissionType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nodeManagers.SET
+  def _setM_nodeManagers(
+      self,
+      value: Qt3DRender.Render.NodeManagers,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::NodeManagers *
+    Qt3DRender::QRenderAspectPrivate::m_nodeManagers'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.NodeManagers, NoneType)):
+      raise TypeException(
+          'm_nodeManagers', value, Qt3DRender.Render.NodeManagers, NoneType)
+    #  writes the data member Render::NodeManagers *
+    #      Qt3DRender::QRenderAspectPrivate::m_nodeManagers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate14m_nodeManagers',
+        self._addressOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(
+      self,
+      value: Qt3DRender.Render.AbstractRenderer,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::AbstractRenderer *
+    Qt3DRender::QRenderAspectPrivate::m_renderer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.AbstractRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, Qt3DRender.Render.AbstractRenderer, NoneType)
+    #  writes the data member Render::AbstractRenderer *
+    #      Qt3DRender::QRenderAspectPrivate::m_renderer
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QRenderAspectPrivate::m_initialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QRenderAspectPrivate::m_initialized
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate13m_initialized',
+        value,
+    )
+
+  @m_sceneImportersLoaded.SET
+  def _setM_sceneImportersLoaded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QRenderAspectPrivate::m_sceneImportersLoaded'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sceneImportersLoaded', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QRenderAspectPrivate::m_sceneImportersLoaded
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate22m_sceneImportersLoa'
+        'ded',
+        value,
+    )
+
+  @m_sceneImporters.SET
+  def _setM_sceneImporters(
+      self,
+      value: QList[Qt3DRender.QSceneImporter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QSceneImporter *>
+    Qt3DRender::QRenderAspectPrivate::m_sceneImporters'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QSceneImporter](value)
+    if not isinstance(value, QList[Qt3DRender.QSceneImporter]):
+      raise TypeException(
+          'm_sceneImporters', value, QList[Qt3DRender.QSceneImporter])
+    #  writes the data member QList<QSceneImporter *>
+    #      Qt3DRender::QRenderAspectPrivate::m_sceneImporters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate16m_sceneImporters',
+        self._valueOf(value),
+    )
+
+  @m_loadedPlugins.SET
+  def _setM_loadedPlugins(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QList<QString>
+    Qt3DRender::QRenderAspectPrivate::m_loadedPlugins'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_loadedPlugins', value, QStringList)
+    #  writes the data member QList<QString>
+    #      Qt3DRender::QRenderAspectPrivate::m_loadedPlugins
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate15m_loadedPlugins',
+        self._valueOf(value),
+    )
+
+  @m_renderPlugins.SET
+  def _setM_renderPlugins(
+      self,
+      value: QList[Qt3DRender.Render.QRenderPlugin],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::Render::QRenderPlugin *>
+    Qt3DRender::QRenderAspectPrivate::m_renderPlugins'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.Render.QRenderPlugin](value)
+    if not isinstance(value, QList[Qt3DRender.Render.QRenderPlugin]):
+      raise TypeException(
+          'm_renderPlugins', value, QList[Qt3DRender.Render.QRenderPlugin])
+    #  writes the data member QList<Render::QRenderPlugin *>
+    #      Qt3DRender::QRenderAspectPrivate::m_renderPlugins
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate15m_renderPlugins',
+        self._valueOf(value),
+    )
+
+  @m_offscreenHelper.SET
+  def _setM_offscreenHelper(
+      self,
+      value: Qt3DRender.Render.OffscreenSurfaceHelper,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::OffscreenSurfaceHelper *
+    Qt3DRender::QRenderAspectPrivate::m_offscreenHelper'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.OffscreenSurfaceHelper, NoneType)):
+      raise TypeException(
+          'm_offscreenHelper', value, Qt3DRender.Render.OffscreenSurfaceHelper, NoneType)
+    #  writes the data member Render::OffscreenSurfaceHelper *
+    #      Qt3DRender::QRenderAspectPrivate::m_offscreenHelper
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate17m_offscreenHelper',
+        self._addressOf(value),
+    )
+
+  @m_screen.SET
+  def _setM_screen(self, value: QScreen) -> None:
+    """
+    Writes Qt's data member 'QScreen *
+    Qt3DRender::QRenderAspectPrivate::m_screen'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QScreen
+    if not isinstance(value, (QScreen, NoneType)):
+      raise TypeException('m_screen', value, QScreen, NoneType)
+    #  writes the data member QScreen *
+    #      Qt3DRender::QRenderAspectPrivate::m_screen
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate8m_screen',
+        self._addressOf(value),
+    )
+
+  @m_submissionType.SET
+  def _setM_submissionType(
+      self,
+      value: Qt3DRender.QRenderAspect.SubmissionType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderAspect::SubmissionType
+    Qt3DRender::QRenderAspectPrivate::m_submissionType'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRenderAspect.SubmissionType):
+      raise TypeException(
+          'm_submissionType', value, Qt3DRender.QRenderAspect.SubmissionType)
+    #  writes the data member QRenderAspect::SubmissionType
+    #      Qt3DRender::QRenderAspectPrivate::m_submissionType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QRenderAspectPrivate16m_submissionType',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

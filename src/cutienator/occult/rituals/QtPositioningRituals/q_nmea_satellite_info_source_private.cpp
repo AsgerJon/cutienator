@@ -1176,3 +1176,211 @@ void ritual_own_ZN31QNmeaSatelliteInfoSourcePrivate10timerEventEP11QTimerEvent(
   static_cast<OwnQNmeaSatelliteInfoSourcePrivate *>(self)->OwnQNmeaSatelliteInfoSourcePrivate::timerEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QNmeaSatelliteInfoSource *
+//      QNmeaSatelliteInfoSourcePrivate::m_source
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoSource *ritual_get_31QNmeaSatelliteInfoSourcePrivate8m_source(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_source;
+}
+
+//  writes the data member QNmeaSatelliteInfoSource *
+//      QNmeaSatelliteInfoSourcePrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate8m_source(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    QNmeaSatelliteInfoSource *value) {
+  self->m_source = value;
+}
+
+//  reads the data member QGeoSatelliteInfoSource::Error
+//      QNmeaSatelliteInfoSourcePrivate::m_satelliteError
+extern "C" Q_DECL_EXPORT
+QGeoSatelliteInfoSource::Error ritual_get_31QNmeaSatelliteInfoSourcePrivate16m_satelliteError(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_satelliteError;
+}
+
+//  writes the data member QGeoSatelliteInfoSource::Error
+//      QNmeaSatelliteInfoSourcePrivate::m_satelliteError
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate16m_satelliteError(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    QGeoSatelliteInfoSource::Error value) {
+  self->m_satelliteError = value;
+}
+
+//  reads the data member QNmeaSatelliteInfoUpdate
+//      QNmeaSatelliteInfoSourcePrivate::m_pendingUpdate
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoUpdate *ritual_get_31QNmeaSatelliteInfoSourcePrivate15m_pendingUpdate(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return &self->m_pendingUpdate;
+}
+
+//  writes the data member QNmeaSatelliteInfoUpdate
+//      QNmeaSatelliteInfoSourcePrivate::m_pendingUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate15m_pendingUpdate(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    const QNmeaSatelliteInfoUpdate *value) {
+  self->m_pendingUpdate = *value;
+}
+
+//  reads the data member QNmeaSatelliteInfoUpdate
+//      QNmeaSatelliteInfoSourcePrivate::m_lastUpdate
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoUpdate *ritual_get_31QNmeaSatelliteInfoSourcePrivate12m_lastUpdate(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return &self->m_lastUpdate;
+}
+
+//  writes the data member QNmeaSatelliteInfoUpdate
+//      QNmeaSatelliteInfoSourcePrivate::m_lastUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate12m_lastUpdate(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    const QNmeaSatelliteInfoUpdate *value) {
+  self->m_lastUpdate = *value;
+}
+
+//  reads the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_invokedStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QNmeaSatelliteInfoSourcePrivate14m_invokedStart(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_invokedStart;
+}
+
+//  writes the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_invokedStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate14m_invokedStart(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    bool value) {
+  self->m_invokedStart = value;
+}
+
+//  reads the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_noUpdateLastInterval
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QNmeaSatelliteInfoSourcePrivate22m_noUpdateLastInterval(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_noUpdateLastInterval;
+}
+
+//  writes the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_noUpdateLastInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate22m_noUpdateLastInterval(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    bool value) {
+  self->m_noUpdateLastInterval = value;
+}
+
+//  reads the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_updateTimeoutSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QNmeaSatelliteInfoSourcePrivate19m_updateTimeoutSent(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_updateTimeoutSent;
+}
+
+//  writes the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_updateTimeoutSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate19m_updateTimeoutSent(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    bool value) {
+  self->m_updateTimeoutSent = value;
+}
+
+//  reads the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_connectedReadyRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QNmeaSatelliteInfoSourcePrivate20m_connectedReadyRead(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_connectedReadyRead;
+}
+
+//  writes the data member bool
+//      QNmeaSatelliteInfoSourcePrivate::m_connectedReadyRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate20m_connectedReadyRead(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    bool value) {
+  self->m_connectedReadyRead = value;
+}
+
+//  reads the data member QBasicTimer *
+//      QNmeaSatelliteInfoSourcePrivate::m_updateTimer
+extern "C" Q_DECL_EXPORT
+QBasicTimer *ritual_get_31QNmeaSatelliteInfoSourcePrivate13m_updateTimer(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_updateTimer;
+}
+
+//  writes the data member QBasicTimer *
+//      QNmeaSatelliteInfoSourcePrivate::m_updateTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate13m_updateTimer(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    QBasicTimer *value) {
+  self->m_updateTimer = value;
+}
+
+//  reads the data member QTimer *
+//      QNmeaSatelliteInfoSourcePrivate::m_requestTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_31QNmeaSatelliteInfoSourcePrivate14m_requestTimer(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_requestTimer;
+}
+
+//  writes the data member QTimer *
+//      QNmeaSatelliteInfoSourcePrivate::m_requestTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate14m_requestTimer(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    QTimer *value) {
+  self->m_requestTimer = value;
+}
+
+//  reads the data member QNmeaSatelliteInfoSource::UpdateMode
+//      QNmeaSatelliteInfoSourcePrivate::m_updateMode
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoSource::UpdateMode ritual_get_31QNmeaSatelliteInfoSourcePrivate12m_updateMode(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_updateMode;
+}
+
+//  writes the data member QNmeaSatelliteInfoSource::UpdateMode
+//      QNmeaSatelliteInfoSourcePrivate::m_updateMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate12m_updateMode(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    QNmeaSatelliteInfoSource::UpdateMode value) {
+  self->m_updateMode = value;
+}
+
+//  reads the data member int
+//      QNmeaSatelliteInfoSourcePrivate::m_simulationUpdateInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QNmeaSatelliteInfoSourcePrivate26m_simulationUpdateInterval(
+    QNmeaSatelliteInfoSourcePrivate *self) {
+  return self->m_simulationUpdateInterval;
+}
+
+//  writes the data member int
+//      QNmeaSatelliteInfoSourcePrivate::m_simulationUpdateInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QNmeaSatelliteInfoSourcePrivate26m_simulationUpdateInterval(
+    QNmeaSatelliteInfoSourcePrivate *self,
+    int value) {
+  self->m_simulationUpdateInterval = value;
+}

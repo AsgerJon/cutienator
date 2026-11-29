@@ -29,6 +29,12 @@
     "ritual_own_ZN12QSphereShape16getPhysXGeometryEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK12QSphereShape13isStaticShapeEv": ["bool", "address"]
+    "ritual_own_ZNK12QSphereShape13isStaticShapeEv": ["bool", "address"],
+    "ritual_get_12QSphereShape15m_physXGeometry": ["address", "address"],
+    "ritual_set_12QSphereShape15m_physXGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSphereShape10m_diameter": ["float", "address"],
+    "ritual_set_12QSphereShape10m_diameter": ["nothing", "address", "float"]
   }
 }

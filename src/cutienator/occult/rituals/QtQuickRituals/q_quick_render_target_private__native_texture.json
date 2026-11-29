@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN25QQuickRenderTargetPrivate13NativeTextureD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QQuickRenderTargetPrivate13NativeTextureC1Ev": ["address"],
+    "ritual_ZN25QQuickRenderTargetPrivate13NativeTextureC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate13NativeTexture6object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate13NativeTexture6object": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate13NativeTexture13layoutOrState": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate13NativeTexture13layoutOrState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate13NativeTexture9rhiFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate13NativeTexture9rhiFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate13NativeTexture14rhiFormatFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate13NativeTexture14rhiFormatFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate13NativeTexture13rhiViewFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate13NativeTexture13rhiViewFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QQuickRenderTargetPrivate13NativeTexture18rhiViewFormatFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QQuickRenderTargetPrivate13NativeTexture18rhiViewFormatFlags": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

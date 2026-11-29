@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -66,7 +68,18 @@ class QWindowPrivate(QObjectPrivate):
   'maybeSynthesizeContextMenuEvent', 'forwardToPopup', 'isPopup',
   'setAutomaticPositionAndResizeEnabled', 'updateDevicePixelRatio', 'get',
   'effectiveState'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QWindowPrivate that Python can read are attributes, 35 in all:
+  'windowFlags', 'parentWindow', 'platformWindow', 'visible',
+  'visibilityOnDestroy', 'exposed', 'inClose', 'requestedFormat',
+  'windowTitle', 'windowFilePath', 'windowIcon', 'geometry',
+  'devicePixelRatio', 'windowState', 'visibility', 'resizeEventPending',
+  'receivedExpose', 'positionPolicy', 'positionAutomatic', 'resizeAutomatic',
+  'contentOrientation', 'opacity', 'mask', 'minimumSize', 'maximumSize',
+  'baseSize', 'sizeIncrement', 'modality', 'blockedByModalWindow',
+  'updateRequestPending', 'transientParentPropertySet', 'cursor',
+  'hasCursor', 'lastComposeTime', 'vulkanInstance'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -283,12 +296,420 @@ class QWindowPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWindowPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  windowFlags = Field()
+  parentWindow = Field()
+  platformWindow = Field()
+  visible = Field()
+  visibilityOnDestroy = Field()
+  exposed = Field()
+  inClose = Field()
+  requestedFormat = Field()
+  windowTitle = Field()
+  windowFilePath = Field()
+  windowIcon = Field()
+  geometry = Field()
+  devicePixelRatio = Field()
+  windowState = Field()
+  visibility = Field()
+  resizeEventPending = Field()
+  receivedExpose = Field()
+  positionPolicy = Field()
+  positionAutomatic = Field()
+  resizeAutomatic = Field()
+  contentOrientation = Field()
+  opacity = Field()
+  mask = Field()
+  minimumSize = Field()
+  maximumSize = Field()
+  baseSize = Field()
+  sizeIncrement = Field()
+  modality = Field()
+  blockedByModalWindow = Field()
+  updateRequestPending = Field()
+  transientParentPropertySet = Field()
+  cursor = Field()
+  hasCursor = Field()
+  lastComposeTime = Field()
+  vulkanInstance = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @windowFlags.GET
+  def _getWindowFlags(self) -> Qt.WindowFlags:
+    """
+    Reads Qt's data member 'Qt::WindowFlags QWindowPrivate::windowFlags'.
+    """
+    #  reads the data member Qt::WindowFlags QWindowPrivate::windowFlags
+    return Qt.WindowFlags(self.uglySide.call(
+        'ritual_get_14QWindowPrivate11windowFlags',
+    ))
+
+  @parentWindow.GET
+  def _getParentWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QWindowPrivate::parentWindow'.
+    """
+    #  reads the data member QWindow * QWindowPrivate::parentWindow
+    address = self.uglySide.call('ritual_get_14QWindowPrivate12parentWindow')
+    return QWindow._cuteAt(address)
+
+  @platformWindow.GET
+  def _getPlatformWindow(self) -> Optional[QPlatformWindow]:
+    """
+    Reads Qt's data member 'QPlatformWindow *
+    QWindowPrivate::platformWindow'.
+    """
+    #  reads the data member QPlatformWindow * QWindowPrivate::platformWindow
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate14platformWindow',
+    )
+    from . import QPlatformWindow
+    return QPlatformWindow._cuteAt(address)
+
+  @visible.GET
+  def _getVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::visible'.
+    """
+    #  reads the data member bool QWindowPrivate::visible
+    return self.uglySide.call('ritual_get_14QWindowPrivate7visible')
+
+  @visibilityOnDestroy.GET
+  def _getVisibilityOnDestroy(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::visibilityOnDestroy'.
+    """
+    #  reads the data member bool QWindowPrivate::visibilityOnDestroy
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate19visibilityOnDestroy',
+    )
+
+  @exposed.GET
+  def _getExposed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::exposed'.
+    """
+    #  reads the data member bool QWindowPrivate::exposed
+    return self.uglySide.call('ritual_get_14QWindowPrivate7exposed')
+
+  @inClose.GET
+  def _getInClose(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::inClose'.
+    """
+    #  reads the data member bool QWindowPrivate::inClose
+    return self.uglySide.call('ritual_get_14QWindowPrivate7inClose')
+
+  @requestedFormat.GET
+  def _getRequestedFormat(self) -> QSurfaceFormat:
+    """
+    Reads Qt's data member 'QSurfaceFormat QWindowPrivate::requestedFormat'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWindowPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSurfaceFormat QWindowPrivate::requestedFormat
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate15requestedFormat',
+    )
+    from . import QSurfaceFormat
+    return QSurfaceFormat._cuteInside(address, self)
+
+  @windowTitle.GET
+  def _getWindowTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QWindowPrivate::windowTitle'.
+    """
+    #  reads the data member QString QWindowPrivate::windowTitle
+    return self.uglySide.call('ritual_get_14QWindowPrivate11windowTitle')
+
+  @windowFilePath.GET
+  def _getWindowFilePath(self) -> str:
+    """
+    Reads Qt's data member 'QString QWindowPrivate::windowFilePath'.
+    """
+    #  reads the data member QString QWindowPrivate::windowFilePath
+    return self.uglySide.call('ritual_get_14QWindowPrivate14windowFilePath')
+
+  @windowIcon.GET
+  def _getWindowIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QWindowPrivate::windowIcon' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QIcon QWindowPrivate::windowIcon
+    address = self.uglySide.call('ritual_get_14QWindowPrivate10windowIcon')
+    from . import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @geometry.GET
+  def _getGeometry(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QWindowPrivate::geometry' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QWindowPrivate::geometry
+    address = self.uglySide.call('ritual_get_14QWindowPrivate8geometry')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @devicePixelRatio.GET
+  def _getDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QWindowPrivate::devicePixelRatio'.
+    """
+    #  reads the data member qreal QWindowPrivate::devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate16devicePixelRatio',
+    )
+
+  @windowState.GET
+  def _getWindowState(self) -> Qt.WindowStates:
+    """
+    Reads Qt's data member 'Qt::WindowStates QWindowPrivate::windowState'.
+    """
+    #  reads the data member Qt::WindowStates QWindowPrivate::windowState
+    return Qt.WindowStates(self.uglySide.call(
+        'ritual_get_14QWindowPrivate11windowState',
+    ))
+
+  @visibility.GET
+  def _getVisibility(self) -> QWindow.Visibility:
+    """
+    Reads Qt's data member 'QWindow::Visibility QWindowPrivate::visibility'.
+    """
+    #  reads the data member QWindow::Visibility QWindowPrivate::visibility
+    return QWindow.Visibility(self.uglySide.call(
+        'ritual_get_14QWindowPrivate10visibility',
+    ))
+
+  @resizeEventPending.GET
+  def _getResizeEventPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::resizeEventPending'.
+    """
+    #  reads the data member bool QWindowPrivate::resizeEventPending
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate18resizeEventPending',
+    )
+
+  @receivedExpose.GET
+  def _getReceivedExpose(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::receivedExpose'.
+    """
+    #  reads the data member bool QWindowPrivate::receivedExpose
+    return self.uglySide.call('ritual_get_14QWindowPrivate14receivedExpose')
+
+  @positionPolicy.GET
+  def _getPositionPolicy(self) -> PositionPolicy:
+    """
+    Reads Qt's data member 'QWindowPrivate::PositionPolicy
+    QWindowPrivate::positionPolicy'.
+    """
+    #  reads the data member PositionPolicy QWindowPrivate::positionPolicy
+    return QWindowPrivate.PositionPolicy(self.uglySide.call(
+        'ritual_get_14QWindowPrivate14positionPolicy',
+    ))
+
+  @positionAutomatic.GET
+  def _getPositionAutomatic(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::positionAutomatic'.
+    """
+    #  reads the data member bool QWindowPrivate::positionAutomatic
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate17positionAutomatic',
+    )
+
+  @resizeAutomatic.GET
+  def _getResizeAutomatic(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::resizeAutomatic'.
+    """
+    #  reads the data member bool QWindowPrivate::resizeAutomatic
+    return self.uglySide.call('ritual_get_14QWindowPrivate15resizeAutomatic')
+
+  @contentOrientation.GET
+  def _getContentOrientation(self) -> Qt.ScreenOrientation:
+    """
+    Reads Qt's data member 'Qt::ScreenOrientation
+    QWindowPrivate::contentOrientation'.
+    """
+    #  reads the data member Qt::ScreenOrientation
+    #      QWindowPrivate::contentOrientation
+    return Qt.ScreenOrientation(self.uglySide.call(
+        'ritual_get_14QWindowPrivate18contentOrientation',
+    ))
+
+  @opacity.GET
+  def _getOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QWindowPrivate::opacity'.
+    """
+    #  reads the data member qreal QWindowPrivate::opacity
+    return self.uglySide.call('ritual_get_14QWindowPrivate7opacity')
+
+  @mask.GET
+  def _getMask(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QWindowPrivate::mask' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion QWindowPrivate::mask
+    address = self.uglySide.call('ritual_get_14QWindowPrivate4mask')
+    from . import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @minimumSize.GET
+  def _getMinimumSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QWindowPrivate::minimumSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QWindowPrivate::minimumSize
+    address = self.uglySide.call('ritual_get_14QWindowPrivate11minimumSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @maximumSize.GET
+  def _getMaximumSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QWindowPrivate::maximumSize' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QWindowPrivate::maximumSize
+    address = self.uglySide.call('ritual_get_14QWindowPrivate11maximumSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @baseSize.GET
+  def _getBaseSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QWindowPrivate::baseSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QWindowPrivate::baseSize
+    address = self.uglySide.call('ritual_get_14QWindowPrivate8baseSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @sizeIncrement.GET
+  def _getSizeIncrement(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QWindowPrivate::sizeIncrement' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QWindowPrivate::sizeIncrement
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate13sizeIncrement',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @modality.GET
+  def _getModality(self) -> Qt.WindowModality:
+    """
+    Reads Qt's data member 'Qt::WindowModality QWindowPrivate::modality'.
+    """
+    #  reads the data member Qt::WindowModality QWindowPrivate::modality
+    return Qt.WindowModality(self.uglySide.call(
+        'ritual_get_14QWindowPrivate8modality',
+    ))
+
+  @blockedByModalWindow.GET
+  def _getBlockedByModalWindow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::blockedByModalWindow'.
+    """
+    #  reads the data member bool QWindowPrivate::blockedByModalWindow
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate20blockedByModalWindow',
+    )
+
+  @updateRequestPending.GET
+  def _getUpdateRequestPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::updateRequestPending'.
+    """
+    #  reads the data member bool QWindowPrivate::updateRequestPending
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate20updateRequestPending',
+    )
+
+  @transientParentPropertySet.GET
+  def _getTransientParentPropertySet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::transientParentPropertySet'.
+    """
+    #  reads the data member bool QWindowPrivate::transientParentPropertySet
+    return self.uglySide.call(
+        'ritual_get_14QWindowPrivate26transientParentPropertySet',
+    )
+
+  @cursor.GET
+  def _getCursor(self) -> QCursor:
+    """
+    Reads Qt's data member 'QCursor QWindowPrivate::cursor' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWindowPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCursor QWindowPrivate::cursor
+    address = self.uglySide.call('ritual_get_14QWindowPrivate6cursor')
+    from . import QCursor
+    return QCursor._cuteInside(address, self)
+
+  @hasCursor.GET
+  def _getHasCursor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWindowPrivate::hasCursor'.
+    """
+    #  reads the data member bool QWindowPrivate::hasCursor
+    return self.uglySide.call('ritual_get_14QWindowPrivate9hasCursor')
+
+  @lastComposeTime.GET
+  def _getLastComposeTime(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QWindowPrivate::lastComposeTime' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWindowPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QElapsedTimer QWindowPrivate::lastComposeTime
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate15lastComposeTime',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @vulkanInstance.GET
+  def _getVulkanInstance(self) -> Optional[QVulkanInstance]:
+    """
+    Reads Qt's data member 'QVulkanInstance *
+    QWindowPrivate::vulkanInstance'.
+    """
+    #  reads the data member QVulkanInstance * QWindowPrivate::vulkanInstance
+    address = self.uglySide.call(
+        'ritual_get_14QWindowPrivate14vulkanInstance',
+    )
+    from . import QVulkanInstance
+    return QVulkanInstance._cuteAt(address)
 
   def globalPosition(self) -> QPoint:
     """
@@ -490,6 +911,464 @@ class QWindowPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @windowFlags.SET
+  def _setWindowFlags(self, value: Qt.WindowFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowFlags QWindowPrivate::windowFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowFlags):
+      raise TypeException('windowFlags', value, Qt.WindowFlags)
+    #  writes the data member Qt::WindowFlags QWindowPrivate::windowFlags
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate11windowFlags', value.value,
+    )
+
+  @parentWindow.SET
+  def _setParentWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QWindowPrivate::parentWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('parentWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow * QWindowPrivate::parentWindow
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate12parentWindow', self._addressOf(value),
+    )
+
+  @platformWindow.SET
+  def _setPlatformWindow(self, value: QPlatformWindow) -> None:
+    """
+    Writes Qt's data member 'QPlatformWindow *
+    QWindowPrivate::platformWindow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPlatformWindow
+    if not isinstance(value, (QPlatformWindow, NoneType)):
+      raise TypeException('platformWindow', value, QPlatformWindow, NoneType)
+    #  writes the data member QPlatformWindow *
+    #      QWindowPrivate::platformWindow
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate14platformWindow',
+        self._addressOf(value),
+    )
+
+  @visible.SET
+  def _setVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::visible'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('visible', value, bool)
+    #  writes the data member bool QWindowPrivate::visible
+    self.uglySide.call('ritual_set_14QWindowPrivate7visible', value)
+
+  @visibilityOnDestroy.SET
+  def _setVisibilityOnDestroy(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::visibilityOnDestroy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('visibilityOnDestroy', value, bool)
+    #  writes the data member bool QWindowPrivate::visibilityOnDestroy
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate19visibilityOnDestroy', value,
+    )
+
+  @exposed.SET
+  def _setExposed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::exposed'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('exposed', value, bool)
+    #  writes the data member bool QWindowPrivate::exposed
+    self.uglySide.call('ritual_set_14QWindowPrivate7exposed', value)
+
+  @inClose.SET
+  def _setInClose(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::inClose'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('inClose', value, bool)
+    #  writes the data member bool QWindowPrivate::inClose
+    self.uglySide.call('ritual_set_14QWindowPrivate7inClose', value)
+
+  @requestedFormat.SET
+  def _setRequestedFormat(self, value: QSurfaceFormat) -> None:
+    """
+    Writes Qt's data member 'QSurfaceFormat QWindowPrivate::requestedFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSurfaceFormat
+    if not isinstance(value, QSurfaceFormat):
+      raise TypeException('requestedFormat', value, QSurfaceFormat)
+    #  writes the data member QSurfaceFormat QWindowPrivate::requestedFormat
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate15requestedFormat', self._valueOf(value),
+    )
+
+  @windowTitle.SET
+  def _setWindowTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWindowPrivate::windowTitle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('windowTitle', value, str)
+    #  writes the data member QString QWindowPrivate::windowTitle
+    self.uglySide.call('ritual_set_14QWindowPrivate11windowTitle', value)
+
+  @windowFilePath.SET
+  def _setWindowFilePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWindowPrivate::windowFilePath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('windowFilePath', value, str)
+    #  writes the data member QString QWindowPrivate::windowFilePath
+    self.uglySide.call('ritual_set_14QWindowPrivate14windowFilePath', value)
+
+  @windowIcon.SET
+  def _setWindowIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QWindowPrivate::windowIcon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('windowIcon', value, QIcon)
+    #  writes the data member QIcon QWindowPrivate::windowIcon
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate10windowIcon', self._valueOf(value),
+    )
+
+  @geometry.SET
+  def _setGeometry(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QWindowPrivate::geometry'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('geometry', value, QRect)
+    #  writes the data member QRect QWindowPrivate::geometry
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate8geometry', self._valueOf(value),
+    )
+
+  @devicePixelRatio.SET
+  def _setDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QWindowPrivate::devicePixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('devicePixelRatio', value, int, float)
+    #  writes the data member qreal QWindowPrivate::devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate16devicePixelRatio', value,
+    )
+
+  @windowState.SET
+  def _setWindowState(self, value: Qt.WindowStates) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowStates QWindowPrivate::windowState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowStates):
+      raise TypeException('windowState', value, Qt.WindowStates)
+    #  writes the data member Qt::WindowStates QWindowPrivate::windowState
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate11windowState', value.value,
+    )
+
+  @visibility.SET
+  def _setVisibility(self, value: QWindow.Visibility) -> None:
+    """
+    Writes Qt's data member 'QWindow::Visibility QWindowPrivate::visibility'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWindow.Visibility):
+      raise TypeException('visibility', value, QWindow.Visibility)
+    #  writes the data member QWindow::Visibility QWindowPrivate::visibility
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate10visibility', value.value,
+    )
+
+  @resizeEventPending.SET
+  def _setResizeEventPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::resizeEventPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizeEventPending', value, bool)
+    #  writes the data member bool QWindowPrivate::resizeEventPending
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate18resizeEventPending', value,
+    )
+
+  @receivedExpose.SET
+  def _setReceivedExpose(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::receivedExpose'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('receivedExpose', value, bool)
+    #  writes the data member bool QWindowPrivate::receivedExpose
+    self.uglySide.call('ritual_set_14QWindowPrivate14receivedExpose', value)
+
+  @positionPolicy.SET
+  def _setPositionPolicy(self, value: PositionPolicy) -> None:
+    """
+    Writes Qt's data member 'QWindowPrivate::PositionPolicy
+    QWindowPrivate::positionPolicy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWindowPrivate.PositionPolicy):
+      raise TypeException(
+          'positionPolicy', value, QWindowPrivate.PositionPolicy)
+    #  writes the data member PositionPolicy QWindowPrivate::positionPolicy
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate14positionPolicy', value.value,
+    )
+
+  @positionAutomatic.SET
+  def _setPositionAutomatic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::positionAutomatic'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('positionAutomatic', value, bool)
+    #  writes the data member bool QWindowPrivate::positionAutomatic
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate17positionAutomatic', value,
+    )
+
+  @resizeAutomatic.SET
+  def _setResizeAutomatic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::resizeAutomatic'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizeAutomatic', value, bool)
+    #  writes the data member bool QWindowPrivate::resizeAutomatic
+    self.uglySide.call('ritual_set_14QWindowPrivate15resizeAutomatic', value)
+
+  @contentOrientation.SET
+  def _setContentOrientation(self, value: Qt.ScreenOrientation) -> None:
+    """
+    Writes Qt's data member 'Qt::ScreenOrientation
+    QWindowPrivate::contentOrientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ScreenOrientation):
+      raise TypeException('contentOrientation', value, Qt.ScreenOrientation)
+    #  writes the data member Qt::ScreenOrientation
+    #      QWindowPrivate::contentOrientation
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate18contentOrientation', value.value,
+    )
+
+  @opacity.SET
+  def _setOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QWindowPrivate::opacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('opacity', value, int, float)
+    #  writes the data member qreal QWindowPrivate::opacity
+    self.uglySide.call('ritual_set_14QWindowPrivate7opacity', value)
+
+  @mask.SET
+  def _setMask(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QWindowPrivate::mask'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('mask', value, QRegion)
+    #  writes the data member QRegion QWindowPrivate::mask
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate4mask', self._valueOf(value),
+    )
+
+  @minimumSize.SET
+  def _setMinimumSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QWindowPrivate::minimumSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('minimumSize', value, QSize)
+    #  writes the data member QSize QWindowPrivate::minimumSize
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate11minimumSize', self._valueOf(value),
+    )
+
+  @maximumSize.SET
+  def _setMaximumSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QWindowPrivate::maximumSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('maximumSize', value, QSize)
+    #  writes the data member QSize QWindowPrivate::maximumSize
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate11maximumSize', self._valueOf(value),
+    )
+
+  @baseSize.SET
+  def _setBaseSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QWindowPrivate::baseSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('baseSize', value, QSize)
+    #  writes the data member QSize QWindowPrivate::baseSize
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate8baseSize', self._valueOf(value),
+    )
+
+  @sizeIncrement.SET
+  def _setSizeIncrement(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QWindowPrivate::sizeIncrement'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('sizeIncrement', value, QSize)
+    #  writes the data member QSize QWindowPrivate::sizeIncrement
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate13sizeIncrement', self._valueOf(value),
+    )
+
+  @modality.SET
+  def _setModality(self, value: Qt.WindowModality) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowModality QWindowPrivate::modality'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowModality):
+      raise TypeException('modality', value, Qt.WindowModality)
+    #  writes the data member Qt::WindowModality QWindowPrivate::modality
+    self.uglySide.call('ritual_set_14QWindowPrivate8modality', value.value)
+
+  @blockedByModalWindow.SET
+  def _setBlockedByModalWindow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::blockedByModalWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('blockedByModalWindow', value, bool)
+    #  writes the data member bool QWindowPrivate::blockedByModalWindow
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate20blockedByModalWindow', value,
+    )
+
+  @updateRequestPending.SET
+  def _setUpdateRequestPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::updateRequestPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updateRequestPending', value, bool)
+    #  writes the data member bool QWindowPrivate::updateRequestPending
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate20updateRequestPending', value,
+    )
+
+  @transientParentPropertySet.SET
+  def _setTransientParentPropertySet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWindowPrivate::transientParentPropertySet'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('transientParentPropertySet', value, bool)
+    #  writes the data member bool QWindowPrivate::transientParentPropertySet
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate26transientParentPropertySet', value,
+    )
+
+  @cursor.SET
+  def _setCursor(self, value: QCursor) -> None:
+    """
+    Writes Qt's data member 'QCursor QWindowPrivate::cursor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QCursor
+    if not isinstance(value, QCursor):
+      raise TypeException('cursor', value, QCursor)
+    #  writes the data member QCursor QWindowPrivate::cursor
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate6cursor', self._valueOf(value),
+    )
+
+  @hasCursor.SET
+  def _setHasCursor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWindowPrivate::hasCursor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasCursor', value, bool)
+    #  writes the data member bool QWindowPrivate::hasCursor
+    self.uglySide.call('ritual_set_14QWindowPrivate9hasCursor', value)
+
+  @lastComposeTime.SET
+  def _setLastComposeTime(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QWindowPrivate::lastComposeTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('lastComposeTime', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QWindowPrivate::lastComposeTime
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate15lastComposeTime', self._valueOf(value),
+    )
+
+  @vulkanInstance.SET
+  def _setVulkanInstance(self, value: QVulkanInstance) -> None:
+    """
+    Writes Qt's data member 'QVulkanInstance *
+    QWindowPrivate::vulkanInstance'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QVulkanInstance
+    if not isinstance(value, (QVulkanInstance, NoneType)):
+      raise TypeException('vulkanInstance', value, QVulkanInstance, NoneType)
+    #  writes the data member QVulkanInstance *
+    #      QWindowPrivate::vulkanInstance
+    self.uglySide.call(
+        'ritual_set_14QWindowPrivate14vulkanInstance',
+        self._addressOf(value),
+    )
 
   @overload()
   @overload(QCursor)

@@ -125,3 +125,38 @@ void ritual_ZN29QQmlCustomParserScriptIndexerD1Ev(
     QQmlCustomParserScriptIndexer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtQml/6.12.0/QtQml/private/qqmlcustomparser_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QQmlCustomParserScriptIndexer::QQmlCustomParserScriptIndexer(const
+//      QQmlCustomParserScriptIndexer &other)
+extern "C" Q_DECL_EXPORT
+QQmlCustomParserScriptIndexer *ritual_ZN29QQmlCustomParserScriptIndexerC1ERKS_(
+    const QQmlCustomParserScriptIndexer *other) {
+  return new QQmlCustomParserScriptIndexer(*other);
+}
+
+//  reads the data member const QList<QmlIR::Object *> &
+//      QQmlCustomParserScriptIndexer::qmlObjects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_29QQmlCustomParserScriptIndexer10qmlObjects(
+    QQmlCustomParserScriptIndexer *self) {
+  return new QList<QmlIR::Object *>(self->qmlObjects);
+}
+
+//  reads the data member const QHash<int, QQmlCustomParser *> &
+//      QQmlCustomParserScriptIndexer::customParsers
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlCustomParser *> *ritual_get_29QQmlCustomParserScriptIndexer13customParsers(
+    QQmlCustomParserScriptIndexer *self) {
+  return new QHash<int, QQmlCustomParser *>(self->customParsers);
+}

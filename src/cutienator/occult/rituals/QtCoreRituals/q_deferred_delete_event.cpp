@@ -141,3 +141,37 @@ QDeferredDeleteEvent *ritual_ZN20QDeferredDeleteEventC2ERKS_(
     const QDeferredDeleteEvent *a0) {
   return new QDeferredDeleteEvent(*a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QDeferredDeleteEvent::m_loopLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QDeferredDeleteEvent11m_loopLevel(
+    QDeferredDeleteEvent *self) {
+  return self->m_loopLevel;
+}
+
+//  writes the data member int QDeferredDeleteEvent::m_loopLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeferredDeleteEvent11m_loopLevel(
+    QDeferredDeleteEvent *self,
+    int value) {
+  self->m_loopLevel = value;
+}
+
+//  reads the data member int QDeferredDeleteEvent::m_scopeLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QDeferredDeleteEvent12m_scopeLevel(
+    QDeferredDeleteEvent *self) {
+  return self->m_scopeLevel;
+}
+
+//  writes the data member int QDeferredDeleteEvent::m_scopeLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDeferredDeleteEvent12m_scopeLevel(
+    QDeferredDeleteEvent *self,
+    int value) {
+  self->m_scopeLevel = value;
+}

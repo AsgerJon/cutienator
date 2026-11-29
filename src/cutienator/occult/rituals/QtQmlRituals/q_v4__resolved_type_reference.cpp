@@ -226,3 +226,87 @@ void ritual_drop_QV4_ResolvedTypeReference__QQmlRefPointer_QV4_CompiledData_Comp
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlType QV4::ResolvedTypeReference::m_type
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_get_3QV421ResolvedTypeReference6m_type(
+    QV4::ResolvedTypeReference *self) {
+  return &self->m_type;
+}
+
+//  writes the data member QQmlType QV4::ResolvedTypeReference::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421ResolvedTypeReference6m_type(
+    QV4::ResolvedTypeReference *self,
+    const QQmlType *value) {
+  self->m_type = *value;
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QV4::ResolvedTypeReference::m_typePropertyCache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_3QV421ResolvedTypeReference19m_typePropertyCache(
+    QV4::ResolvedTypeReference *self) {
+  return &self->m_typePropertyCache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QV4::ResolvedTypeReference::m_typePropertyCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421ResolvedTypeReference19m_typePropertyCache(
+    QV4::ResolvedTypeReference *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->m_typePropertyCache = *value;
+}
+
+//  reads the data member QTypeRevision QV4::ResolvedTypeReference::m_version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_3QV421ResolvedTypeReference9m_version(
+    QV4::ResolvedTypeReference *self) {
+  return &self->m_version;
+}
+
+//  writes the data member QTypeRevision
+//      QV4::ResolvedTypeReference::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421ResolvedTypeReference9m_version(
+    QV4::ResolvedTypeReference *self,
+    const QTypeRevision *value) {
+  self->m_version = *value;
+}
+
+//  reads the data member bool
+//      QV4::ResolvedTypeReference::m_isFullyDynamicType
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV421ResolvedTypeReference20m_isFullyDynamicType(
+    QV4::ResolvedTypeReference *self) {
+  return self->m_isFullyDynamicType;
+}
+
+//  writes the data member bool
+//      QV4::ResolvedTypeReference::m_isFullyDynamicType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421ResolvedTypeReference20m_isFullyDynamicType(
+    QV4::ResolvedTypeReference *self,
+    bool value) {
+  self->m_isFullyDynamicType = value;
+}
+
+//  reads the data member bool QV4::ResolvedTypeReference::m_isSelfReference
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV421ResolvedTypeReference17m_isSelfReference(
+    QV4::ResolvedTypeReference *self) {
+  return self->m_isSelfReference;
+}
+
+//  writes the data member bool QV4::ResolvedTypeReference::m_isSelfReference
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV421ResolvedTypeReference17m_isSelfReference(
+    QV4::ResolvedTypeReference *self,
+    bool value) {
+  self->m_isSelfReference = value;
+}

@@ -661,3 +661,178 @@ bool ritual_own_ZN10Qt3DRender5Quick14Scene2DManager5eventEP6QEvent(
     QEvent *e) {
   return self->Qt3DRender::Quick::Scene2DManager::event(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member QQuickItem *
+//      Qt3DRender::Quick::Scene2DManager::m_rootItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_10Qt3DRender5Quick14Scene2DManager10m_rootItem(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_rootItem;
+}
+
+//  writes the data member QQuickItem *
+//      Qt3DRender::Quick::Scene2DManager::m_rootItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager10m_rootItem(
+    Qt3DRender::Quick::Scene2DManager *self,
+    QQuickItem *value) {
+  self->m_rootItem = value;
+}
+
+//  reads the data member QQuickItem *
+//      Qt3DRender::Quick::Scene2DManager::m_item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_10Qt3DRender5Quick14Scene2DManager6m_item(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickItem *
+//      Qt3DRender::Quick::Scene2DManager::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager6m_item(
+    Qt3DRender::Quick::Scene2DManager *self,
+    QQuickItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QScene2DPrivate *
+//      Qt3DRender::Quick::Scene2DManager::m_priv
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Quick::QScene2DPrivate *ritual_get_10Qt3DRender5Quick14Scene2DManager6m_priv(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_priv;
+}
+
+//  writes the data member QScene2DPrivate *
+//      Qt3DRender::Quick::Scene2DManager::m_priv
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager6m_priv(
+    Qt3DRender::Quick::Scene2DManager *self,
+    Qt3DRender::Quick::QScene2DPrivate *value) {
+  self->m_priv = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Quick::Scene2DManager::m_id
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender5Quick14Scene2DManager4m_id(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return &self->m_id;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Quick::Scene2DManager::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager4m_id(
+    Qt3DRender::Quick::Scene2DManager *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_id = *value;
+}
+
+//  reads the data member QScene2D::RenderPolicy
+//      Qt3DRender::Quick::Scene2DManager::m_renderPolicy
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Quick::QScene2D::RenderPolicy ritual_get_10Qt3DRender5Quick14Scene2DManager14m_renderPolicy(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_renderPolicy;
+}
+
+//  writes the data member QScene2D::RenderPolicy
+//      Qt3DRender::Quick::Scene2DManager::m_renderPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager14m_renderPolicy(
+    Qt3DRender::Quick::Scene2DManager *self,
+    Qt3DRender::Quick::QScene2D::RenderPolicy value) {
+  self->m_renderPolicy = value;
+}
+
+//  reads the data member bool Qt3DRender::Quick::Scene2DManager::m_requested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender5Quick14Scene2DManager11m_requested(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_requested;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_requested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager11m_requested(
+    Qt3DRender::Quick::Scene2DManager *self,
+    bool value) {
+  self->m_requested = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender5Quick14Scene2DManager13m_initialized(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager13m_initialized(
+    Qt3DRender::Quick::Scene2DManager *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_renderSyncRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender5Quick14Scene2DManager21m_renderSyncRequested(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_renderSyncRequested;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_renderSyncRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager21m_renderSyncRequested(
+    Qt3DRender::Quick::Scene2DManager *self,
+    bool value) {
+  self->m_renderSyncRequested = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_backendInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender5Quick14Scene2DManager20m_backendInitialized(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_backendInitialized;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_backendInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager20m_backendInitialized(
+    Qt3DRender::Quick::Scene2DManager *self,
+    bool value) {
+  self->m_backendInitialized = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_mouseEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender5Quick14Scene2DManager14m_mouseEnabled(
+    Qt3DRender::Quick::Scene2DManager *self) {
+  return self->m_mouseEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Quick::Scene2DManager::m_mouseEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick14Scene2DManager14m_mouseEnabled(
+    Qt3DRender::Quick::Scene2DManager *self,
+    bool value) {
+  self->m_mouseEnabled = value;
+}

@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QFontEngine, QTextItem
@@ -58,7 +60,9 @@ class QFontEngineBox(QFontEngine):
   'cloneWithSize', 'emSquareSize', 'ascent', 'capHeight', 'descent',
   'leading', 'maxCharWidth', 'minLeftBearing', 'minRightBearing',
   'alphaMapForGlyph', 'canRender', 'size'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QFontEngineBox that Python can read are attributes, 1 in
+  all: '_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,26 @@ class QFontEngineBox(QFontEngine):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFontEngineBox, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'int QFontEngineBox::_size'.
+    """
+    #  reads the data member int QFontEngineBox::_size
+    return self.uglySide.call('ritual_get_14QFontEngineBox5_size')
 
   @overload(int)
   def glyphIndex(self, ucs4: int) -> int:
@@ -387,6 +405,17 @@ class QFontEngineBox(QFontEngine):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFontEngineBox::_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_size', value, int)
+    #  writes the data member int QFontEngineBox::_size
+    self.uglySide.call('ritual_set_14QFontEngineBox5_size', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

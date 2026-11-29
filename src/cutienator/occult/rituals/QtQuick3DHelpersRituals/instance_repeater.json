@@ -28,6 +28,10 @@
     ],
     "ritual_own_ZN16InstanceRepeater12initDelegateEiP12QQuick3DNode": [
       "nothing", "address", "int", "address"
+    ],
+    "ritual_get_16InstanceRepeater7m_model": ["address", "address"],
+    "ritual_set_16InstanceRepeater7m_model": [
+      "nothing", "address", "address"
     ]
   }
 }

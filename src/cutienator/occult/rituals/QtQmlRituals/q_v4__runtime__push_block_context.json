@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime16PushBlockContext4callEPNS_15ExecutionEngineEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime16PushBlockContextD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime16PushBlockContextD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime16PushBlockContextC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime16PushBlockContextC1ERKS1_": ["address", "address"]
   }
 }

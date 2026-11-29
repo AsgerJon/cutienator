@@ -35,3 +35,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QWaylandResourceD1Ev(QWaylandResource *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWaylandResource::QWaylandResource(const QWaylandResource &other)
+extern "C" Q_DECL_EXPORT
+QWaylandResource *ritual_ZN16QWaylandResourceC1ERKS_(
+    const QWaylandResource *other) {
+  return new QWaylandResource(*other);
+}
+
+//  reads the data member wl_resource * QWaylandResource::m_resource
+extern "C" Q_DECL_EXPORT
+wl_resource *ritual_get_16QWaylandResource10m_resource(
+    QWaylandResource *self) {
+  return self->m_resource;
+}
+
+//  writes the data member wl_resource * QWaylandResource::m_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QWaylandResource10m_resource(
+    QWaylandResource *self,
+    wl_resource *value) {
+  self->m_resource = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -26,6 +28,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from . import QQuickLabsPlatformIcon, QQuickLabsPlatformMenu
   from ..QtCore import QMetaObject, QRect
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickLabsPlatformSystemTrayIcon(CuteMixin, metaclass=MetaCute):
@@ -44,7 +50,10 @@ class QQuickLabsPlatformSystemTrayIcon(CuteMixin, metaclass=MetaCute):
   'tooltipChanged', 'menuChanged', 'geometryChanged', 'iconChanged',
   'cleanup', 'classBegin', 'componentComplete', 'updateIcon'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQuickLabsPlatformSystemTrayIcon that
+  Python can read are attributes, 6 in all: 'm_complete', 'm_visible',
+  'm_tooltip', 'm_menu', 'm_iconLoader', 'm_handle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +145,99 @@ class QQuickLabsPlatformSystemTrayIcon(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformSystemTrayIcon, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_complete = Field()
+  m_visible = Field()
+  m_tooltip = Field()
+  m_menu = Field()
+  m_iconLoader = Field()
+  m_handle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickLabsPlatformSystemTrayIcon::m_complete'.
+    """
+    #  reads the data member bool
+    #      QQuickLabsPlatformSystemTrayIcon::m_complete
+    return self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformSystemTrayIcon10m_complete',
+    )
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickLabsPlatformSystemTrayIcon::m_visible'.
+    """
+    #  reads the data member bool QQuickLabsPlatformSystemTrayIcon::m_visible
+    return self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformSystemTrayIcon9m_visible',
+    )
+
+  @m_tooltip.GET
+  def _getM_tooltip(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickLabsPlatformSystemTrayIcon::m_tooltip'.
+    """
+    #  reads the data member QString
+    #      QQuickLabsPlatformSystemTrayIcon::m_tooltip
+    return self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformSystemTrayIcon9m_tooltip',
+    )
+
+  @m_menu.GET
+  def _getM_menu(self) -> Optional[QQuickLabsPlatformMenu]:
+    """
+    Reads Qt's data member 'QQuickLabsPlatformMenu *
+    QQuickLabsPlatformSystemTrayIcon::m_menu'.
+    """
+    #  reads the data member QQuickLabsPlatformMenu *
+    #      QQuickLabsPlatformSystemTrayIcon::m_menu
+    address = self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformSystemTrayIcon6m_menu',
+    )
+    from . import QQuickLabsPlatformMenu
+    return QQuickLabsPlatformMenu._cuteAt(address)
+
+  @m_iconLoader.GET
+  def _getM_iconLoader(self) -> Optional[QQuickLabsPlatformIconLoader]:
+    """
+    Reads Qt's data member 'QQuickLabsPlatformIconLoader *
+    QQuickLabsPlatformSystemTrayIcon::m_iconLoader'.
+    """
+    #  reads the data member QQuickLabsPlatformIconLoader *
+    #      QQuickLabsPlatformSystemTrayIcon::m_iconLoader
+    address = self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformSystemTrayIcon12m_iconLoader',
+    )
+    from . import QQuickLabsPlatformIconLoader
+    return QQuickLabsPlatformIconLoader._cuteAt(address)
+
+  @m_handle.GET
+  def _getM_handle(self) -> Optional[QPlatformSystemTrayIcon]:
+    """
+    Reads Qt's data member 'QPlatformSystemTrayIcon *
+    QQuickLabsPlatformSystemTrayIcon::m_handle'.
+    """
+    #  reads the data member QPlatformSystemTrayIcon *
+    #      QQuickLabsPlatformSystemTrayIcon::m_handle
+    address = self.uglySide.call(
+        'ritual_get_32QQuickLabsPlatformSystemTrayIcon8m_handle',
+    )
+    return QPlatformSystemTrayIcon._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -310,6 +406,103 @@ class QQuickLabsPlatformSystemTrayIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickLabsPlatformSystemTrayIcon::m_complete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool
+    #      QQuickLabsPlatformSystemTrayIcon::m_complete
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformSystemTrayIcon10m_complete', value,
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickLabsPlatformSystemTrayIcon::m_visible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool
+    #      QQuickLabsPlatformSystemTrayIcon::m_visible
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformSystemTrayIcon9m_visible', value,
+    )
+
+  @m_tooltip.SET
+  def _setM_tooltip(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickLabsPlatformSystemTrayIcon::m_tooltip'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_tooltip', value, str)
+    #  writes the data member QString
+    #      QQuickLabsPlatformSystemTrayIcon::m_tooltip
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformSystemTrayIcon9m_tooltip', value,
+    )
+
+  @m_menu.SET
+  def _setM_menu(self, value: QQuickLabsPlatformMenu) -> None:
+    """
+    Writes Qt's data member 'QQuickLabsPlatformMenu *
+    QQuickLabsPlatformSystemTrayIcon::m_menu'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickLabsPlatformMenu
+    if not isinstance(value, (QQuickLabsPlatformMenu, NoneType)):
+      raise TypeException('m_menu', value, QQuickLabsPlatformMenu, NoneType)
+    #  writes the data member QQuickLabsPlatformMenu *
+    #      QQuickLabsPlatformSystemTrayIcon::m_menu
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformSystemTrayIcon6m_menu',
+        self._addressOf(value),
+    )
+
+  @m_iconLoader.SET
+  def _setM_iconLoader(self, value: QQuickLabsPlatformIconLoader) -> None:
+    """
+    Writes Qt's data member 'QQuickLabsPlatformIconLoader *
+    QQuickLabsPlatformSystemTrayIcon::m_iconLoader'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickLabsPlatformIconLoader
+    if not isinstance(value, (QQuickLabsPlatformIconLoader, NoneType)):
+      raise TypeException(
+          'm_iconLoader', value, QQuickLabsPlatformIconLoader, NoneType)
+    #  writes the data member QQuickLabsPlatformIconLoader *
+    #      QQuickLabsPlatformSystemTrayIcon::m_iconLoader
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformSystemTrayIcon12m_iconLoader',
+        self._addressOf(value),
+    )
+
+  @m_handle.SET
+  def _setM_handle(self, value: QPlatformSystemTrayIcon) -> None:
+    """
+    Writes Qt's data member 'QPlatformSystemTrayIcon *
+    QQuickLabsPlatformSystemTrayIcon::m_handle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QPlatformSystemTrayIcon, NoneType)):
+      raise TypeException(
+          'm_handle', value, QPlatformSystemTrayIcon, NoneType)
+    #  writes the data member QPlatformSystemTrayIcon *
+    #      QQuickLabsPlatformSystemTrayIcon::m_handle
+    self.uglySide.call(
+        'ritual_set_32QQuickLabsPlatformSystemTrayIcon8m_handle',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

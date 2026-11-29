@@ -42,6 +42,26 @@
     ],
     "ritual_ZN22QQuickPathInterpolator14_q_pathUpdatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuickPathInterpolator5_path": ["address", "address"],
+    "ritual_set_22QQuickPathInterpolator5_path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPathInterpolator2_x": ["double", "address"],
+    "ritual_set_22QQuickPathInterpolator2_x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPathInterpolator2_y": ["double", "address"],
+    "ritual_set_22QQuickPathInterpolator2_y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPathInterpolator6_angle": ["double", "address"],
+    "ritual_set_22QQuickPathInterpolator6_angle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPathInterpolator9_progress": ["double", "address"],
+    "ritual_set_22QQuickPathInterpolator9_progress": [
+      "nothing", "address", "double"
     ]
   }
 }

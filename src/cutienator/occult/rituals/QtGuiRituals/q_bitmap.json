@@ -27,6 +27,7 @@
     "ritual_ZNK7QBitmap11transformedERK10QTransform": [
       "address", "address", "address"
     ],
-    "ritual_take_QBitmap": ["bool", "address", "chars", "address"]
+    "ritual_take_QBitmap": ["bool", "address", "chars", "address"],
+    "ritual_ZN7QBitmapC1ERKS_": ["address", "address"]
   }
 }

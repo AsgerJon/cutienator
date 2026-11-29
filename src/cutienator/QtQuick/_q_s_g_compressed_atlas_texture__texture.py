@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGRhiAtlasTexture, QSGTexture
@@ -52,7 +54,10 @@ class Texture(QSGRhiAtlasTexture.TextureBase):
   and that Python can call so far, 8 names in all: 'metaObject',
   'textureSize', 'hasAlphaChannel', 'hasMipmaps', 'normalizedTextureSubRect',
   'removedFromAtlas', 'data', 'sizeInBytes'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QSGCompressedAtlasTexture::Texture that Python can read are
+  attributes, 4 in all: 'm_texture_coords_rect', 'm_nonatlas_texture',
+  'm_data', 'm_size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +117,84 @@ class Texture(QSGRhiAtlasTexture.TextureBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGCompressedAtlasTexture::Texture, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_texture_coords_rect = Field()
+  m_nonatlas_texture = Field()
+  m_data = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture_coords_rect.GET
+  def _getM_texture_coords_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSGCompressedAtlasTexture::Texture::m_texture_coords_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSGCompressedAtlasTexture::Texture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QSGCompressedAtlasTexture::Texture::m_texture_coords_rect
+    address = self.uglySide.call(
+        'ritual_get_25QSGCompressedAtlasTexture7Texture21m_texture_coords_r'
+        'ect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_nonatlas_texture.GET
+  def _getM_nonatlas_texture(self) -> Optional[QSGTexture]:
+    """
+    Reads Qt's data member 'QSGTexture *
+    QSGCompressedAtlasTexture::Texture::m_nonatlas_texture'.
+    """
+    #  reads the data member QSGTexture *
+    #      QSGCompressedAtlasTexture::Texture::m_nonatlas_texture
+    address = self.uglySide.call(
+        'ritual_get_25QSGCompressedAtlasTexture7Texture18m_nonatlas_texture',
+    )
+    return QSGTexture._cuteAt(address)
+
+  @m_data.GET
+  def _getM_data(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSGCompressedAtlasTexture::Texture::m_data' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGCompressedAtlasTexture::Texture. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QByteArray
+    #      QSGCompressedAtlasTexture::Texture::m_data
+    address = self.uglySide.call(
+        'ritual_get_25QSGCompressedAtlasTexture7Texture6m_data',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGCompressedAtlasTexture::Texture::m_size'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSGCompressedAtlasTexture::Texture. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize QSGCompressedAtlasTexture::Texture::m_size
+    address = self.uglySide.call(
+        'ritual_get_25QSGCompressedAtlasTexture7Texture6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -299,6 +376,74 @@ class Texture(QSGRhiAtlasTexture.TextureBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture_coords_rect.SET
+  def _setM_texture_coords_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSGCompressedAtlasTexture::Texture::m_texture_coords_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_texture_coords_rect', value, QRectF)
+    #  writes the data member QRectF
+    #      QSGCompressedAtlasTexture::Texture::m_texture_coords_rect
+    self.uglySide.call(
+        'ritual_set_25QSGCompressedAtlasTexture7Texture21m_texture_coords_r'
+        'ect',
+        self._valueOf(value),
+    )
+
+  @m_nonatlas_texture.SET
+  def _setM_nonatlas_texture(self, value: QSGTexture) -> None:
+    """
+    Writes Qt's data member 'QSGTexture *
+    QSGCompressedAtlasTexture::Texture::m_nonatlas_texture'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSGTexture, NoneType)):
+      raise TypeException('m_nonatlas_texture', value, QSGTexture, NoneType)
+    #  writes the data member QSGTexture *
+    #      QSGCompressedAtlasTexture::Texture::m_nonatlas_texture
+    self.uglySide.call(
+        'ritual_set_25QSGCompressedAtlasTexture7Texture18m_nonatlas_texture',
+        self._addressOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSGCompressedAtlasTexture::Texture::m_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_data', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSGCompressedAtlasTexture::Texture::m_data
+    self.uglySide.call(
+        'ritual_set_25QSGCompressedAtlasTexture7Texture6m_data',
+        self._valueOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QSGCompressedAtlasTexture::Texture::m_size'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize
+    #      QSGCompressedAtlasTexture::Texture::m_size
+    self.uglySide.call(
+        'ritual_set_25QSGCompressedAtlasTexture7Texture6m_size',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

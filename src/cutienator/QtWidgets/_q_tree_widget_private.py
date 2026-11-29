@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QTreeViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,9 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
   Every function of Qt's QTreeWidgetPrivate that has a ritual and that Python
   can call so far, 2 names in all: 'q_func', 'clearConnections'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QTreeWidgetPrivate that Python can read
+  are attributes, 1 in all: 'explicitSortColumn'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,12 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeWidgetPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  explicitSortColumn = Field()
 
   #  Virtual Variables
 
@@ -99,9 +110,32 @@ class QTreeWidgetPrivate(QTreeViewPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @explicitSortColumn.GET
+  def _getExplicitSortColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeWidgetPrivate::explicitSortColumn'.
+    """
+    #  reads the data member int QTreeWidgetPrivate::explicitSortColumn
+    return self.uglySide.call(
+        'ritual_get_18QTreeWidgetPrivate18explicitSortColumn',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @explicitSortColumn.SET
+  def _setExplicitSortColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeWidgetPrivate::explicitSortColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('explicitSortColumn', value, int)
+    #  writes the data member int QTreeWidgetPrivate::explicitSortColumn
+    self.uglySide.call(
+        'ritual_set_18QTreeWidgetPrivate18explicitSortColumn', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1403,3 +1403,135 @@ void ritual_own_ZN27QDeclarativeSearchModelBase16onContentUpdatedEv(
     QDeclarativeSearchModelBase *self) {
   static_cast<OwnQDeclarativeSearchModelBase *>(self)->OwnQDeclarativeSearchModelBase::onContentUpdated();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlaceSearchRequest
+//      QDeclarativeSearchModelBase::m_request
+extern "C" Q_DECL_EXPORT
+QPlaceSearchRequest *ritual_get_27QDeclarativeSearchModelBase9m_request(
+    QDeclarativeSearchModelBase *self) {
+  return &self->m_request;
+}
+
+//  writes the data member QPlaceSearchRequest
+//      QDeclarativeSearchModelBase::m_request
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase9m_request(
+    QDeclarativeSearchModelBase *self,
+    const QPlaceSearchRequest *value) {
+  self->m_request = *value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeSearchModelBase::m_plugin
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_27QDeclarativeSearchModelBase8m_plugin(
+    QDeclarativeSearchModelBase *self) {
+  return self->m_plugin;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeSearchModelBase::m_plugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase8m_plugin(
+    QDeclarativeSearchModelBase *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->m_plugin = value;
+}
+
+//  reads the data member QPlaceReply * QDeclarativeSearchModelBase::m_reply
+extern "C" Q_DECL_EXPORT
+QPlaceReply *ritual_get_27QDeclarativeSearchModelBase7m_reply(
+    QDeclarativeSearchModelBase *self) {
+  return self->m_reply;
+}
+
+//  writes the data member QPlaceReply * QDeclarativeSearchModelBase::m_reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase7m_reply(
+    QDeclarativeSearchModelBase *self,
+    QPlaceReply *value) {
+  self->m_reply = value;
+}
+
+//  reads the data member bool QDeclarativeSearchModelBase::m_complete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QDeclarativeSearchModelBase10m_complete(
+    QDeclarativeSearchModelBase *self) {
+  return self->m_complete;
+}
+
+//  writes the data member bool QDeclarativeSearchModelBase::m_complete
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase10m_complete(
+    QDeclarativeSearchModelBase *self,
+    bool value) {
+  self->m_complete = value;
+}
+
+//  reads the data member Status QDeclarativeSearchModelBase::m_status
+extern "C" Q_DECL_EXPORT
+QDeclarativeSearchModelBase::Status ritual_get_27QDeclarativeSearchModelBase8m_status(
+    QDeclarativeSearchModelBase *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status QDeclarativeSearchModelBase::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase8m_status(
+    QDeclarativeSearchModelBase *self,
+    QDeclarativeSearchModelBase::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member QString QDeclarativeSearchModelBase::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QDeclarativeSearchModelBase13m_errorString(
+    QDeclarativeSearchModelBase *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QDeclarativeSearchModelBase::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase13m_errorString(
+    QDeclarativeSearchModelBase *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member QPlaceSearchRequest
+//      QDeclarativeSearchModelBase::m_previousPageRequest
+extern "C" Q_DECL_EXPORT
+QPlaceSearchRequest *ritual_get_27QDeclarativeSearchModelBase21m_previousPageRequest(
+    QDeclarativeSearchModelBase *self) {
+  return &self->m_previousPageRequest;
+}
+
+//  writes the data member QPlaceSearchRequest
+//      QDeclarativeSearchModelBase::m_previousPageRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase21m_previousPageRequest(
+    QDeclarativeSearchModelBase *self,
+    const QPlaceSearchRequest *value) {
+  self->m_previousPageRequest = *value;
+}
+
+//  reads the data member QPlaceSearchRequest
+//      QDeclarativeSearchModelBase::m_nextPageRequest
+extern "C" Q_DECL_EXPORT
+QPlaceSearchRequest *ritual_get_27QDeclarativeSearchModelBase17m_nextPageRequest(
+    QDeclarativeSearchModelBase *self) {
+  return &self->m_nextPageRequest;
+}
+
+//  writes the data member QPlaceSearchRequest
+//      QDeclarativeSearchModelBase::m_nextPageRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSearchModelBase17m_nextPageRequest(
+    QDeclarativeSearchModelBase *self,
+    const QPlaceSearchRequest *value) {
+  self->m_nextPageRequest = *value;
+}

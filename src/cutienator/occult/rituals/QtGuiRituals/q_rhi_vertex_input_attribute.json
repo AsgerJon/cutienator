@@ -39,6 +39,31 @@
     "ritual_ZneRK24QRhiVertexInputAttributeS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN24QRhiVertexInputAttributeD1Ev": ["nothing", "address"]
+    "ritual_ZN24QRhiVertexInputAttributeD1Ev": ["nothing", "address"],
+    "ritual_ZN24QRhiVertexInputAttributeC1ERKS_": ["address", "address"],
+    "ritual_get_24QRhiVertexInputAttribute9m_binding": ["int", "address"],
+    "ritual_set_24QRhiVertexInputAttribute9m_binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QRhiVertexInputAttribute10m_location": ["int", "address"],
+    "ritual_set_24QRhiVertexInputAttribute10m_location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QRhiVertexInputAttribute8m_format": ["int", "address"],
+    "ritual_set_24QRhiVertexInputAttribute8m_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QRhiVertexInputAttribute8m_offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QRhiVertexInputAttribute8m_offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QRhiVertexInputAttribute13m_matrixSlice": [
+      "int", "address"
+    ],
+    "ritual_set_24QRhiVertexInputAttribute13m_matrixSlice": [
+      "nothing", "address", "int"
+    ]
   }
 }

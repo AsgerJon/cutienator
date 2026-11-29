@@ -1473,3 +1473,186 @@ void ritual_drop_QDockAreaLayoutInfo__QSet_QTabBar(QSet<QTabBar *> *self) {
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+#include <QtWidgets/qwidget.h>
+
+//  QDockAreaLayoutInfo::QDockAreaLayoutInfo(const QDockAreaLayoutInfo
+//      &other)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayoutInfo *ritual_ZN19QDockAreaLayoutInfoC1ERKS_(
+    const QDockAreaLayoutInfo *other) {
+  return new QDockAreaLayoutInfo(*other);
+}
+
+//  reads the data member const int * QDockAreaLayoutInfo::sep
+extern "C" Q_DECL_EXPORT
+const int *ritual_get_19QDockAreaLayoutInfo3sep(QDockAreaLayoutInfo *self) {
+  return self->sep;
+}
+
+//  writes the data member const int * QDockAreaLayoutInfo::sep
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo3sep(
+    QDockAreaLayoutInfo *self,
+    const int *value) {
+  self->sep = value;
+}
+
+//  reads the data member QList<QWidget *>
+//      QDockAreaLayoutInfo::separatorWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_19QDockAreaLayoutInfo16separatorWidgets(
+    QDockAreaLayoutInfo *self) {
+  return &self->separatorWidgets;
+}
+
+//  writes the data member QList<QWidget *>
+//      QDockAreaLayoutInfo::separatorWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo16separatorWidgets(
+    QDockAreaLayoutInfo *self,
+    const QList<QWidget *> *value) {
+  self->separatorWidgets = *value;
+}
+
+//  reads the data member QInternal::DockPosition
+//      QDockAreaLayoutInfo::dockPos
+extern "C" Q_DECL_EXPORT
+QInternal::DockPosition ritual_get_19QDockAreaLayoutInfo7dockPos(
+    QDockAreaLayoutInfo *self) {
+  return self->dockPos;
+}
+
+//  writes the data member QInternal::DockPosition
+//      QDockAreaLayoutInfo::dockPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo7dockPos(
+    QDockAreaLayoutInfo *self,
+    QInternal::DockPosition value) {
+  self->dockPos = value;
+}
+
+//  reads the data member Qt::Orientation QDockAreaLayoutInfo::o
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_19QDockAreaLayoutInfo1o(
+    QDockAreaLayoutInfo *self) {
+  return self->o;
+}
+
+//  writes the data member Qt::Orientation QDockAreaLayoutInfo::o
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo1o(
+    QDockAreaLayoutInfo *self,
+    Qt::Orientation value) {
+  self->o = value;
+}
+
+//  reads the data member QRect QDockAreaLayoutInfo::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QDockAreaLayoutInfo4rect(QDockAreaLayoutInfo *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QDockAreaLayoutInfo::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo4rect(
+    QDockAreaLayoutInfo *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member QMainWindow * QDockAreaLayoutInfo::mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_19QDockAreaLayoutInfo10mainWindow(
+    QDockAreaLayoutInfo *self) {
+  return self->mainWindow;
+}
+
+//  writes the data member QMainWindow * QDockAreaLayoutInfo::mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo10mainWindow(
+    QDockAreaLayoutInfo *self,
+    QMainWindow *value) {
+  self->mainWindow = value;
+}
+
+//  reads the data member QList<QDockAreaLayoutItem>
+//      QDockAreaLayoutInfo::item_list
+extern "C" Q_DECL_EXPORT
+QList<QDockAreaLayoutItem> *ritual_get_19QDockAreaLayoutInfo9item_list(
+    QDockAreaLayoutInfo *self) {
+  return &self->item_list;
+}
+
+//  writes the data member QList<QDockAreaLayoutItem>
+//      QDockAreaLayoutInfo::item_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo9item_list(
+    QDockAreaLayoutInfo *self,
+    const QList<QDockAreaLayoutItem> *value) {
+  self->item_list = *value;
+}
+
+#if QT_CONFIG(tabbar)
+//  reads the data member bool QDockAreaLayoutInfo::tabbed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QDockAreaLayoutInfo6tabbed(QDockAreaLayoutInfo *self) {
+  return self->tabbed;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  writes the data member bool QDockAreaLayoutInfo::tabbed
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo6tabbed(
+    QDockAreaLayoutInfo *self,
+    bool value) {
+  self->tabbed = value;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  reads the data member QTabBar * QDockAreaLayoutInfo::tabBar
+extern "C" Q_DECL_EXPORT
+QTabBar *ritual_get_19QDockAreaLayoutInfo6tabBar(QDockAreaLayoutInfo *self) {
+  return self->tabBar;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  writes the data member QTabBar * QDockAreaLayoutInfo::tabBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo6tabBar(
+    QDockAreaLayoutInfo *self,
+    QTabBar *value) {
+  self->tabBar = value;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  reads the data member int QDockAreaLayoutInfo::tabBarShape
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QDockAreaLayoutInfo11tabBarShape(
+    QDockAreaLayoutInfo *self) {
+  return self->tabBarShape;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#if QT_CONFIG(tabbar)
+//  writes the data member int QDockAreaLayoutInfo::tabBarShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDockAreaLayoutInfo11tabBarShape(
+    QDockAreaLayoutInfo *self,
+    int value) {
+  self->tabBarShape = value;
+}
+#endif  // QT_CONFIG(tabbar)
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

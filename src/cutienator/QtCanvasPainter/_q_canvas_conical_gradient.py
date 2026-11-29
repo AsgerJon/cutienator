@@ -215,6 +215,18 @@ class QCanvasConicalGradient(QCanvasGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasConicalGradient:
+    """
+    Gives a new QCanvasConicalGradient made by Qt's copy constructor: a C++
+    QCanvasConicalGradient of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanvasConicalGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasConicalGradient:
+    """As '__copy__': C++ copies a QCanvasConicalGradient whole."""
+    return QCanvasConicalGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,6 +17,8 @@
     ],
     "ritual_ZN14QRhiBufferData6assignE10QByteArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_14QRhiBufferData1d": ["address", "address"],
+    "ritual_set_14QRhiBufferData1d": ["nothing", "address", "address"]
   }
 }

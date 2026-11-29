@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -26,10 +28,6 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QBitArray(CuteMixin, metaclass=MetaCute):
@@ -50,7 +48,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   'detach', 'isDetached', 'clear', 'testBit', 'setBit', 'clearBit',
   'toggleBit', 'at', '__getitem__', '__iand__', '__ior__', '__ixor__',
   'fill', 'truncate', 'bits', 'fromBits', 'toUInt32', '__eq__', '__ne__'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QBitArray that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,9 +125,8 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(str, int)
-  @overload(NoneType, int)
-  def fromBits(data: Optional[str], len: int) -> QBitArray:
+  @overload(bytes)
+  def fromBits(data: bytes) -> QBitArray:
     """
     Calls Qt's 'QBitArray QBitArray::fromBits(const char *data, qsizetype
     len)'.
@@ -137,11 +136,9 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -151,7 +148,7 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
     """
     #  QBitArray QBitArray::fromBits(const char *data, qsizetype len)
     address = Rituals.call(
-        'ritual_ZN9QBitArray8fromBitsEPKcx', CuteMixin._bytesOf(data), len,
+        'ritual_ZN9QBitArray8fromBitsEPKcx', data, len(data),
     )
     return QBitArray._cuteOwning(address)
 
@@ -172,12 +169,30 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBitArray, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QBitArray::d' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QBitArray. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QBitArray::d
+    address = self.uglySide.call('ritual_get_9QBitArray1d')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -322,6 +337,18 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QBitArray::d'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('d', value, QByteArray)
+    #  writes the data member QByteArray QBitArray::d
+    self.uglySide.call('ritual_set_9QBitArray1d', self._valueOf(value))
+
   @overload(int)
   def setBit(self, i: int) -> None:
     """
@@ -364,6 +391,17 @@ class QBitArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBitArray:
+    """
+    Gives a new QBitArray made by Qt's copy constructor: a C++ QBitArray of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QBitArray(self)
+
+  def __deepcopy__(self, memo: dict) -> QBitArray:
+    """As '__copy__': C++ copies a QBitArray whole."""
+    return QBitArray(self)
 
   @overload(THIS)
   def __and__(self, a2: QBitArray) -> QBitArray:

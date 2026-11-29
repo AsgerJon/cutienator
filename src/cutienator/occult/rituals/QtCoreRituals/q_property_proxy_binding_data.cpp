@@ -8,3 +8,70 @@ void ritual_ZN25QPropertyProxyBindingDataD1Ev(
     QPropertyProxyBindingData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPropertyProxyBindingData::QPropertyProxyBindingData()
+extern "C" Q_DECL_EXPORT
+QPropertyProxyBindingData *ritual_ZN25QPropertyProxyBindingDataC1Ev() {
+  return new QPropertyProxyBindingData();
+}
+
+//  QPropertyProxyBindingData::QPropertyProxyBindingData(const
+//      QPropertyProxyBindingData &other)
+extern "C" Q_DECL_EXPORT
+QPropertyProxyBindingData *ritual_ZN25QPropertyProxyBindingDataC1ERKS_(
+    const QPropertyProxyBindingData *other) {
+  return new QPropertyProxyBindingData(*other);
+}
+
+//  reads the data member quintptr QPropertyProxyBindingData::d_ptr
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_25QPropertyProxyBindingData5d_ptr(
+    QPropertyProxyBindingData *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member quintptr QPropertyProxyBindingData::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPropertyProxyBindingData5d_ptr(
+    QPropertyProxyBindingData *self,
+    quintptr value) {
+  self->d_ptr = value;
+}
+
+//  reads the data member const QtPrivate::QPropertyBindingData *
+//      QPropertyProxyBindingData::originalBindingData
+extern "C" Q_DECL_EXPORT
+const QtPrivate::QPropertyBindingData *ritual_get_25QPropertyProxyBindingData19originalBindingData(
+    QPropertyProxyBindingData *self) {
+  return self->originalBindingData;
+}
+
+//  writes the data member const QtPrivate::QPropertyBindingData *
+//      QPropertyProxyBindingData::originalBindingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPropertyProxyBindingData19originalBindingData(
+    QPropertyProxyBindingData *self,
+    const QtPrivate::QPropertyBindingData *value) {
+  self->originalBindingData = value;
+}
+
+//  reads the data member QUntypedPropertyData *
+//      QPropertyProxyBindingData::propertyData
+extern "C" Q_DECL_EXPORT
+QUntypedPropertyData *ritual_get_25QPropertyProxyBindingData12propertyData(
+    QPropertyProxyBindingData *self) {
+  return self->propertyData;
+}
+
+//  writes the data member QUntypedPropertyData *
+//      QPropertyProxyBindingData::propertyData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QPropertyProxyBindingData12propertyData(
+    QPropertyProxyBindingData *self,
+    QUntypedPropertyData *value) {
+  self->propertyData = value;
+}

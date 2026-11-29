@@ -14,6 +14,7 @@
     "ritual_ZNK28QGrpcInterceptorChainPrivate13hasHandlerForEN6QtGrpc21InterceptorCapabilityE": [
       "bool", "address", "unsigned long long"
     ],
-    "ritual_ZN28QGrpcInterceptorChainPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QGrpcInterceptorChainPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN28QGrpcInterceptorChainPrivateC1Ev": ["address"]
   }
 }

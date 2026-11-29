@@ -84,3 +84,21 @@ const QQuickThemePrivate *ritual_ZNK11QQuickTheme6d_funcEv(
     const QQuickTheme *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickTheme::preferPlatformTheme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QQuickTheme19preferPlatformTheme(QQuickTheme *self) {
+  return self->preferPlatformTheme;
+}
+
+//  writes the data member bool QQuickTheme::preferPlatformTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQuickTheme19preferPlatformTheme(
+    QQuickTheme *self,
+    bool value) {
+  self->preferPlatformTheme = value;
+}

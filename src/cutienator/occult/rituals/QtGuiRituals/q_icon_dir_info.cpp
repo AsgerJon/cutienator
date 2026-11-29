@@ -59,3 +59,119 @@ void ritual_list_drop_QIconDirInfo(QList<QIconDirInfo> *self) {
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+
+//  QIconDirInfo::QIconDirInfo(const QIconDirInfo &other)
+extern "C" Q_DECL_EXPORT
+QIconDirInfo *ritual_ZN12QIconDirInfoC1ERKS_(const QIconDirInfo *other) {
+  return new QIconDirInfo(*other);
+}
+
+//  reads the data member QString QIconDirInfo::path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QIconDirInfo4path(QIconDirInfo *self) {
+  return new QString(self->path);
+}
+
+//  writes the data member QString QIconDirInfo::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo4path(
+    QIconDirInfo *self,
+    const QString *value) {
+  self->path = *value;
+}
+
+//  reads the data member short QIconDirInfo::size
+extern "C" Q_DECL_EXPORT
+short ritual_get_12QIconDirInfo4size(QIconDirInfo *self) {
+  return self->size;
+}
+
+//  writes the data member short QIconDirInfo::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo4size(QIconDirInfo *self, short value) {
+  self->size = value;
+}
+
+//  reads the data member short QIconDirInfo::maxSize
+extern "C" Q_DECL_EXPORT
+short ritual_get_12QIconDirInfo7maxSize(QIconDirInfo *self) {
+  return self->maxSize;
+}
+
+//  writes the data member short QIconDirInfo::maxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo7maxSize(QIconDirInfo *self, short value) {
+  self->maxSize = value;
+}
+
+//  reads the data member short QIconDirInfo::minSize
+extern "C" Q_DECL_EXPORT
+short ritual_get_12QIconDirInfo7minSize(QIconDirInfo *self) {
+  return self->minSize;
+}
+
+//  writes the data member short QIconDirInfo::minSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo7minSize(QIconDirInfo *self, short value) {
+  self->minSize = value;
+}
+
+//  reads the data member short QIconDirInfo::threshold
+extern "C" Q_DECL_EXPORT
+short ritual_get_12QIconDirInfo9threshold(QIconDirInfo *self) {
+  return self->threshold;
+}
+
+//  writes the data member short QIconDirInfo::threshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo9threshold(QIconDirInfo *self, short value) {
+  self->threshold = value;
+}
+
+//  reads the data member short QIconDirInfo::scale
+extern "C" Q_DECL_EXPORT
+short ritual_get_12QIconDirInfo5scale(QIconDirInfo *self) {
+  return self->scale;
+}
+
+//  writes the data member short QIconDirInfo::scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo5scale(QIconDirInfo *self, short value) {
+  self->scale = value;
+}
+
+//  reads the data member Type QIconDirInfo::type
+extern "C" Q_DECL_EXPORT
+QIconDirInfo::Type ritual_get_12QIconDirInfo4type(QIconDirInfo *self) {
+  return self->type;
+}
+
+//  writes the data member Type QIconDirInfo::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo4type(
+    QIconDirInfo *self,
+    QIconDirInfo::Type value) {
+  self->type = value;
+}
+
+//  reads the data member Context QIconDirInfo::context
+extern "C" Q_DECL_EXPORT
+QIconDirInfo::Context ritual_get_12QIconDirInfo7context(QIconDirInfo *self) {
+  return self->context;
+}
+
+//  writes the data member Context QIconDirInfo::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QIconDirInfo7context(
+    QIconDirInfo *self,
+    QIconDirInfo::Context value) {
+  self->context = value;
+}
+
+#endif  // !defined(QT_NO_ICON)

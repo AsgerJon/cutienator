@@ -5,6 +5,34 @@
     "rticles_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QSSGParticleAnimatedD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGParticleAnimatedD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGParticleAnimatedC1Ev": ["address"],
+    "ritual_ZN20QSSGParticleAnimatedC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGParticleAnimated8position": ["address", "address"],
+    "ritual_set_20QSSGParticleAnimated8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGParticleAnimated4size": ["float", "address"],
+    "ritual_set_20QSSGParticleAnimated4size": ["nothing", "address", "float"],
+    "ritual_get_20QSSGParticleAnimated8rotation": ["address", "address"],
+    "ritual_set_20QSSGParticleAnimated8rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGParticleAnimated3age": ["float", "address"],
+    "ritual_set_20QSSGParticleAnimated3age": ["nothing", "address", "float"],
+    "ritual_get_20QSSGParticleAnimated5color": ["address", "address"],
+    "ritual_set_20QSSGParticleAnimated5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGParticleAnimated14animationFrame": ["float", "address"],
+    "ritual_set_20QSSGParticleAnimated14animationFrame": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGParticleAnimated13unusedPadding": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGParticleAnimated13unusedPadding": [
+      "nothing", "address", "address"
+    ]
   }
 }

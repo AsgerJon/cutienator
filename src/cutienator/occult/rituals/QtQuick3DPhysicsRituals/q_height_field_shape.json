@@ -51,6 +51,44 @@
     "ritual_own_ZN17QHeightFieldShape16getPhysXGeometryEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK17QHeightFieldShape13isStaticShapeEv": ["bool", "address"]
+    "ritual_own_ZNK17QHeightFieldShape13isStaticShapeEv": ["bool", "address"],
+    "ritual_get_17QHeightFieldShape13m_heightField": ["address", "address"],
+    "ritual_set_17QHeightFieldShape13m_heightField": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHeightFieldShape21m_heightFieldGeometry": [
+      "address", "address"
+    ],
+    "ritual_set_17QHeightFieldShape21m_heightFieldGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHeightFieldShape10m_hfOffset": ["address", "address"],
+    "ritual_set_17QHeightFieldShape10m_hfOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHeightFieldShape17m_heightMapSource": [
+      "address", "address"
+    ],
+    "ritual_set_17QHeightFieldShape17m_heightMapSource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHeightFieldShape12m_dirtyPhysx": ["bool", "address"],
+    "ritual_set_17QHeightFieldShape12m_dirtyPhysx": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QHeightFieldShape9m_extents": ["address", "address"],
+    "ritual_set_17QHeightFieldShape9m_extents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHeightFieldShape22m_extentsSetExplicitly": [
+      "bool", "address"
+    ],
+    "ritual_set_17QHeightFieldShape22m_extentsSetExplicitly": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QHeightFieldShape7m_image": ["address", "address"],
+    "ritual_set_17QHeightFieldShape7m_image": [
+      "nothing", "address", "address"
+    ]
   }
 }

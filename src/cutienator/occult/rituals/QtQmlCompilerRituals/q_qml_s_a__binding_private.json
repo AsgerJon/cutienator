@@ -35,6 +35,25 @@
     "ritual_ZN6QQmlSA14BindingPrivate13setIsAttachedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN6QQmlSA14BindingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlSA14BindingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN6QQmlSA14BindingPrivateC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlSA14BindingPrivate9m_binding": ["address", "address"],
+    "ritual_set_6QQmlSA14BindingPrivate9m_binding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA14BindingPrivate14m_bindingScope": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlSA14BindingPrivate14m_bindingScope": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA14BindingPrivate5q_ptr": ["address", "address"],
+    "ritual_set_6QQmlSA14BindingPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlSA14BindingPrivate12m_isAttached": ["bool", "address"],
+    "ritual_set_6QQmlSA14BindingPrivate12m_isAttached": [
+      "nothing", "address", "bool"
+    ]
   }
 }

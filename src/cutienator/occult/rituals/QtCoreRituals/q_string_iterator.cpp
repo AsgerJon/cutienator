@@ -179,3 +179,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QStringIteratorD1Ev(QStringIterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStringIterator::QStringIterator(const QStringIterator &other)
+extern "C" Q_DECL_EXPORT
+QStringIterator *ritual_ZN15QStringIteratorC1ERKS_(
+    const QStringIterator *other) {
+  return new QStringIterator(*other);
+}
+
+//  reads the data member QString::const_iterator QStringIterator::i
+extern "C" Q_DECL_EXPORT
+QString::const_iterator ritual_get_15QStringIterator1i(
+    QStringIterator *self) {
+  return self->i;
+}
+
+//  writes the data member QString::const_iterator QStringIterator::i
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringIterator1i(
+    QStringIterator *self,
+    QString::const_iterator value) {
+  self->i = value;
+}
+
+//  reads the data member QString::const_iterator QStringIterator::pos
+extern "C" Q_DECL_EXPORT
+QString::const_iterator ritual_get_15QStringIterator3pos(
+    QStringIterator *self) {
+  return self->pos;
+}
+
+//  writes the data member QString::const_iterator QStringIterator::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringIterator3pos(
+    QStringIterator *self,
+    QString::const_iterator value) {
+  self->pos = value;
+}
+
+//  reads the data member QString::const_iterator QStringIterator::e
+extern "C" Q_DECL_EXPORT
+QString::const_iterator ritual_get_15QStringIterator1e(
+    QStringIterator *self) {
+  return self->e;
+}
+
+//  writes the data member QString::const_iterator QStringIterator::e
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringIterator1e(
+    QStringIterator *self,
+    QString::const_iterator value) {
+  self->e = value;
+}

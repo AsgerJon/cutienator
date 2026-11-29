@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZN21QQmlRoleSorterPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK21QQmlRoleSorterPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK21QQmlRoleSorterPrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN21QQmlRoleSorterPrivateC1Ev": ["address"],
+    "ritual_get_21QQmlRoleSorterPrivate10m_roleName": ["text", "address"],
+    "ritual_set_21QQmlRoleSorterPrivate10m_roleName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QQmlRoleSorterPrivate19m_roleNameValidated": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQmlRoleSorterPrivate19m_roleNameValidated": [
+      "nothing", "address", "bool"
+    ]
   }
 }

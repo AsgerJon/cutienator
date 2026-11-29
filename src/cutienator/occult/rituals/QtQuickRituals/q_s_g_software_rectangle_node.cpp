@@ -113,3 +113,37 @@ QColor *ritual_own_ZNK24QSGSoftwareRectangleNode5colorEv(
     const QSGSoftwareRectangleNode *self) {
   return new QColor(self->QSGSoftwareRectangleNode::color());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSGSoftwareRectangleNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QSGSoftwareRectangleNode6m_rect(
+    QSGSoftwareRectangleNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSGSoftwareRectangleNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareRectangleNode6m_rect(
+    QSGSoftwareRectangleNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QColor QSGSoftwareRectangleNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_24QSGSoftwareRectangleNode7m_color(
+    QSGSoftwareRectangleNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGSoftwareRectangleNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareRectangleNode7m_color(
+    QSGSoftwareRectangleNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

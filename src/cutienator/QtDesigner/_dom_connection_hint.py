@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class DomConnectionHint(CuteMixin, metaclass=MetaCute):
   'attributeType', 'setAttributeType', 'clearAttributeType', 'elementX',
   'setElementX', 'hasElementX', 'clearElementX', 'elementY', 'setElementY',
   'hasElementY', 'clearElementY'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomConnectionHint that Python can read
+  are attributes, 5 in all: 'm_attr_type', 'm_has_attr_type', 'm_children',
+  'm_x', 'm_y'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,64 @@ class DomConnectionHint(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomConnectionHint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_attr_type = Field()
+  m_has_attr_type = Field()
+  m_children = Field()
+  m_x = Field()
+  m_y = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_type.GET
+  def _getM_attr_type(self) -> str:
+    """
+    Reads Qt's data member 'QString DomConnectionHint::m_attr_type'.
+    """
+    #  reads the data member QString DomConnectionHint::m_attr_type
+    return self.uglySide.call('ritual_get_17DomConnectionHint11m_attr_type')
+
+  @m_has_attr_type.GET
+  def _getM_has_attr_type(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomConnectionHint::m_has_attr_type'.
+    """
+    #  reads the data member bool DomConnectionHint::m_has_attr_type
+    return self.uglySide.call(
+        'ritual_get_17DomConnectionHint15m_has_attr_type',
+    )
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomConnectionHint::m_children'.
+    """
+    #  reads the data member uint DomConnectionHint::m_children
+    return self.uglySide.call('ritual_get_17DomConnectionHint10m_children')
+
+  @m_x.GET
+  def _getM_x(self) -> int:
+    """
+    Reads Qt's data member 'int DomConnectionHint::m_x'.
+    """
+    #  reads the data member int DomConnectionHint::m_x
+    return self.uglySide.call('ritual_get_17DomConnectionHint3m_x')
+
+  @m_y.GET
+  def _getM_y(self) -> int:
+    """
+    Reads Qt's data member 'int DomConnectionHint::m_y'.
+    """
+    #  reads the data member int DomConnectionHint::m_y
+    return self.uglySide.call('ritual_get_17DomConnectionHint3m_y')
 
   def hasAttributeType(self) -> bool:
     """
@@ -162,6 +218,63 @@ class DomConnectionHint(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_type.SET
+  def _setM_attr_type(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomConnectionHint::m_attr_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_type', value, str)
+    #  writes the data member QString DomConnectionHint::m_attr_type
+    self.uglySide.call('ritual_set_17DomConnectionHint11m_attr_type', value)
+
+  @m_has_attr_type.SET
+  def _setM_has_attr_type(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomConnectionHint::m_has_attr_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_type', value, bool)
+    #  writes the data member bool DomConnectionHint::m_has_attr_type
+    self.uglySide.call(
+        'ritual_set_17DomConnectionHint15m_has_attr_type', value,
+    )
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomConnectionHint::m_children'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomConnectionHint::m_children
+    self.uglySide.call('ritual_set_17DomConnectionHint10m_children', value)
+
+  @m_x.SET
+  def _setM_x(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomConnectionHint::m_x'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_x', value, int)
+    #  writes the data member int DomConnectionHint::m_x
+    self.uglySide.call('ritual_set_17DomConnectionHint3m_x', value)
+
+  @m_y.SET
+  def _setM_y(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomConnectionHint::m_y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_y', value, int)
+    #  writes the data member int DomConnectionHint::m_y
+    self.uglySide.call('ritual_set_17DomConnectionHint3m_y', value)
 
   @overload(str)
   def setAttributeType(self, a: str) -> None:

@@ -27,6 +27,13 @@
       "long long", "address", "text", "long long"
     ],
     "ritual_ZN20QLatin1StringMatcher11setSearcherEv": ["nothing", "address"],
-    "ritual_ZN20QLatin1StringMatcher12freeSearcherEv": ["nothing", "address"]
+    "ritual_ZN20QLatin1StringMatcher12freeSearcherEv": ["nothing", "address"],
+    "ritual_ZN20QLatin1StringMatcherC1ERKS_": ["address", "address"],
+    "ritual_get_20QLatin1StringMatcher9m_pattern": ["address", "address"],
+    "ritual_set_20QLatin1StringMatcher9m_pattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QLatin1StringMatcher4m_cs": ["int", "address"],
+    "ritual_set_20QLatin1StringMatcher4m_cs": ["nothing", "address", "int"]
   }
 }

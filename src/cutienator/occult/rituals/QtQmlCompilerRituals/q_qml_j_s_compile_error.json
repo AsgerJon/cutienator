@@ -15,6 +15,10 @@
     "ritual_ZN18QQmlJSCompileError16appendDiagnosticERK7QStringRKN6QQmlJS17DiagnosticMessageE": [
       "nothing", "address", "text", "address"
     ],
-    "ritual_ZN18QQmlJSCompileErrorD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlJSCompileErrorD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlJSCompileErrorC1Ev": ["address"],
+    "ritual_ZN18QQmlJSCompileErrorC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlJSCompileError7message": ["text", "address"],
+    "ritual_set_18QQmlJSCompileError7message": ["nothing", "address", "text"]
   }
 }

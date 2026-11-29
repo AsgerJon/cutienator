@@ -21,6 +21,59 @@
     ],
     "ritual_own_ZN23QVkRenderPassDescriptor13nativeHandlesEv": [
       "address", "address"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor2rp": ["address", "address"],
+    "ritual_set_23QVkRenderPassDescriptor2rp": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor6ownsRp": ["bool", "address"],
+    "ritual_set_23QVkRenderPassDescriptor6ownsRp": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor15hasDepthStencil": [
+      "bool", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor15hasDepthStencil": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor22hasDepthStencilResolve": [
+      "bool", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor22hasDepthStencilResolve": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor17hasShadingRateMap": [
+      "bool", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor17hasShadingRateMap": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor14multiViewCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor14multiViewCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor20serializedFormatData": [
+      "address", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor20serializedFormatData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor19nativeHandlesStruct": [
+      "address", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor19nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QVkRenderPassDescriptor19lastActiveFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_23QVkRenderPassDescriptor19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_drop_QVkRenderPassDescriptor__QVector_quint32": [
+      "nothing", "address"
     ]
   }
 }

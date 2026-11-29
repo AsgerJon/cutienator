@@ -376,3 +376,135 @@ void ritual_own_ZN20QSGDefaultSpriteNode12setFilteringEN10QSGTexture9FilteringE(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+
+//  reads the data member QQuickSpriteMaterial *
+//      QSGDefaultSpriteNode::m_material
+extern "C" Q_DECL_EXPORT
+QQuickSpriteMaterial *ritual_get_20QSGDefaultSpriteNode10m_material(
+    QSGDefaultSpriteNode *self) {
+  return self->m_material;
+}
+
+//  writes the data member QQuickSpriteMaterial *
+//      QSGDefaultSpriteNode::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode10m_material(
+    QSGDefaultSpriteNode *self,
+    QQuickSpriteMaterial *value) {
+  self->m_material = value;
+}
+
+//  reads the data member QSGGeometry * QSGDefaultSpriteNode::m_geometry
+extern "C" Q_DECL_EXPORT
+QSGGeometry *ritual_get_20QSGDefaultSpriteNode10m_geometry(
+    QSGDefaultSpriteNode *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member QSGGeometry * QSGDefaultSpriteNode::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode10m_geometry(
+    QSGDefaultSpriteNode *self,
+    QSGGeometry *value) {
+  self->m_geometry = value;
+}
+
+//  reads the data member bool QSGDefaultSpriteNode::m_geometryDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGDefaultSpriteNode15m_geometryDirty(
+    QSGDefaultSpriteNode *self) {
+  return self->m_geometryDirty;
+}
+
+//  writes the data member bool QSGDefaultSpriteNode::m_geometryDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode15m_geometryDirty(
+    QSGDefaultSpriteNode *self,
+    bool value) {
+  self->m_geometryDirty = value;
+}
+
+//  reads the data member QPoint QSGDefaultSpriteNode::m_sourceA
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_20QSGDefaultSpriteNode9m_sourceA(
+    QSGDefaultSpriteNode *self) {
+  return &self->m_sourceA;
+}
+
+//  writes the data member QPoint QSGDefaultSpriteNode::m_sourceA
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode9m_sourceA(
+    QSGDefaultSpriteNode *self,
+    const QPoint *value) {
+  self->m_sourceA = *value;
+}
+
+//  reads the data member QPoint QSGDefaultSpriteNode::m_sourceB
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_20QSGDefaultSpriteNode9m_sourceB(
+    QSGDefaultSpriteNode *self) {
+  return &self->m_sourceB;
+}
+
+//  writes the data member QPoint QSGDefaultSpriteNode::m_sourceB
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode9m_sourceB(
+    QSGDefaultSpriteNode *self,
+    const QPoint *value) {
+  self->m_sourceB = *value;
+}
+
+//  reads the data member QSize QSGDefaultSpriteNode::m_spriteSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QSGDefaultSpriteNode12m_spriteSize(
+    QSGDefaultSpriteNode *self) {
+  return &self->m_spriteSize;
+}
+
+//  writes the data member QSize QSGDefaultSpriteNode::m_spriteSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode12m_spriteSize(
+    QSGDefaultSpriteNode *self,
+    const QSize *value) {
+  self->m_spriteSize = *value;
+}
+
+//  reads the data member QSize QSGDefaultSpriteNode::m_sheetSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20QSGDefaultSpriteNode11m_sheetSize(
+    QSGDefaultSpriteNode *self) {
+  return &self->m_sheetSize;
+}
+
+//  writes the data member QSize QSGDefaultSpriteNode::m_sheetSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode11m_sheetSize(
+    QSGDefaultSpriteNode *self,
+    const QSize *value) {
+  self->m_sheetSize = *value;
+}
+
+//  reads the data member QSizeF QSGDefaultSpriteNode::m_size
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_20QSGDefaultSpriteNode6m_size(
+    QSGDefaultSpriteNode *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSizeF QSGDefaultSpriteNode::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGDefaultSpriteNode6m_size(
+    QSGDefaultSpriteNode *self,
+    const QSizeF *value) {
+  self->m_size = *value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

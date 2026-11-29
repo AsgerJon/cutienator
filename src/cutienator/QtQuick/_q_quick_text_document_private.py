@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate
 from . import QQuickTextDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,8 +53,10 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickTextDocumentPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', 'get', 'writeTo',
-  'document', 'setDocument', 'setStatus'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'document', 'setDocument', 'setStatus'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QQuickTextDocumentPrivate
+  that Python can read are attributes, 5 in all: 'editor', 'url',
+  'errorString', 'detectedFormat', 'status'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +72,7 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 10 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -138,12 +142,85 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTextDocumentPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  editor = Field()
+  url = Field()
+  errorString = Field()
+  detectedFormat = Field()
+  status = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @editor.GET
+  def _getEditor(self) -> Optional[QQuickTextEdit]:
+    """
+    Reads Qt's data member 'QQuickTextEdit *
+    QQuickTextDocumentPrivate::editor'.
+    """
+    #  reads the data member QQuickTextEdit *
+    #      QQuickTextDocumentPrivate::editor
+    address = self.uglySide.call(
+        'ritual_get_25QQuickTextDocumentPrivate6editor',
+    )
+    from . import QQuickTextEdit
+    return QQuickTextEdit._cuteAt(address)
+
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickTextDocumentPrivate::url' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTextDocumentPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QQuickTextDocumentPrivate::url
+    address = self.uglySide.call(
+        'ritual_get_25QQuickTextDocumentPrivate3url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTextDocumentPrivate::errorString'.
+    """
+    #  reads the data member QString QQuickTextDocumentPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_25QQuickTextDocumentPrivate11errorString',
+    )
+
+  @detectedFormat.GET
+  def _getDetectedFormat(self) -> Qt.TextFormat:
+    """
+    Reads Qt's data member 'Qt::TextFormat
+    QQuickTextDocumentPrivate::detectedFormat'.
+    """
+    #  reads the data member Qt::TextFormat
+    #      QQuickTextDocumentPrivate::detectedFormat
+    return Qt.TextFormat(self.uglySide.call(
+        'ritual_get_25QQuickTextDocumentPrivate14detectedFormat',
+    ))
+
+  @status.GET
+  def _getStatus(self) -> QQuickTextDocument.Status:
+    """
+    Reads Qt's data member 'QQuickTextDocument::Status
+    QQuickTextDocumentPrivate::status'.
+    """
+    #  reads the data member QQuickTextDocument::Status
+    #      QQuickTextDocumentPrivate::status
+    return QQuickTextDocument.Status(self.uglySide.call(
+        'ritual_get_25QQuickTextDocumentPrivate6status',
+    ))
 
   def document(self) -> Optional[QTextDocument]:
     """
@@ -169,6 +246,81 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @editor.SET
+  def _setEditor(self, value: QQuickTextEdit) -> None:
+    """
+    Writes Qt's data member 'QQuickTextEdit *
+    QQuickTextDocumentPrivate::editor'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickTextEdit
+    if not isinstance(value, (QQuickTextEdit, NoneType)):
+      raise TypeException('editor', value, QQuickTextEdit, NoneType)
+    #  writes the data member QQuickTextEdit *
+    #      QQuickTextDocumentPrivate::editor
+    self.uglySide.call(
+        'ritual_set_25QQuickTextDocumentPrivate6editor',
+        self._addressOf(value),
+    )
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickTextDocumentPrivate::url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QQuickTextDocumentPrivate::url
+    self.uglySide.call(
+        'ritual_set_25QQuickTextDocumentPrivate3url', self._valueOf(value),
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTextDocumentPrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QQuickTextDocumentPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_25QQuickTextDocumentPrivate11errorString', value,
+    )
+
+  @detectedFormat.SET
+  def _setDetectedFormat(self, value: Qt.TextFormat) -> None:
+    """
+    Writes Qt's data member 'Qt::TextFormat
+    QQuickTextDocumentPrivate::detectedFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextFormat):
+      raise TypeException('detectedFormat', value, Qt.TextFormat)
+    #  writes the data member Qt::TextFormat
+    #      QQuickTextDocumentPrivate::detectedFormat
+    self.uglySide.call(
+        'ritual_set_25QQuickTextDocumentPrivate14detectedFormat',
+        value.value,
+    )
+
+  @status.SET
+  def _setStatus(self, value: QQuickTextDocument.Status) -> None:
+    """
+    Writes Qt's data member 'QQuickTextDocument::Status
+    QQuickTextDocumentPrivate::status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTextDocument.Status):
+      raise TypeException('status', value, QQuickTextDocument.Status)
+    #  writes the data member QQuickTextDocument::Status
+    #      QQuickTextDocumentPrivate::status
+    self.uglySide.call(
+        'ritual_set_25QQuickTextDocumentPrivate6status', value.value,
+    )
 
   @overload(QTextDocument)
   @overload(NoneType)
@@ -231,6 +383,21 @@ class QQuickTextDocumentPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTextDocumentPrivate::QQuickTextDocumentPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextdocumentprivate.html
+    """
+    #  QQuickTextDocumentPrivate::QQuickTextDocumentPrivate()
+    self._noteCreation(QQuickTextDocumentPrivate, lambda: Rituals.call(
+        'ritual_ZN25QQuickTextDocumentPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

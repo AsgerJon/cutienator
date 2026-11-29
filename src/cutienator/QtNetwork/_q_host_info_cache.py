@@ -16,6 +16,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +42,9 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHostInfoCache that has a ritual and that Python can
   call so far, 5 names in all: 'get', 'put', 'clear', 'isEnabled',
-  'setEnabled'. It can be made from Python, in 1 way; see '__init__'.
+  'setEnabled'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QHostInfoCache that Python can read are attributes, 1
+  in all: 'max_age'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -73,12 +76,26 @@ class QHostInfoCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHostInfoCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  max_age = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @max_age.GET
+  def _getMax_age(self) -> int:
+    """
+    Reads Qt's data member 'int QHostInfoCache::max_age'.
+    """
+    #  reads the data member const int QHostInfoCache::max_age
+    return self.uglySide.call('ritual_get_14QHostInfoCache7max_age')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -48,6 +48,71 @@
     "ritual_list_add_QQuickHandlerPoint": ["nothing", "address", "address"],
     "ritual_list_size_QQuickHandlerPoint": ["long long", "address"],
     "ritual_list_at_QQuickHandlerPoint": ["address", "address", "long long"],
-    "ritual_list_drop_QQuickHandlerPoint": ["nothing", "address"]
+    "ritual_list_drop_QQuickHandlerPoint": ["nothing", "address"],
+    "ritual_ZN18QQuickHandlerPointC1ERKS_": ["address", "address"],
+    "ritual_get_18QQuickHandlerPoint4m_id": ["int", "address"],
+    "ritual_set_18QQuickHandlerPoint4m_id": ["nothing", "address", "int"],
+    "ritual_get_18QQuickHandlerPoint8m_device": ["address", "address"],
+    "ritual_set_18QQuickHandlerPoint8m_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint10m_uniqueId": ["address", "address"],
+    "ritual_set_18QQuickHandlerPoint10m_uniqueId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint16m_pressedButtons": ["int", "address"],
+    "ritual_set_18QQuickHandlerPoint16m_pressedButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickHandlerPoint18m_pressedModifiers": ["int", "address"],
+    "ritual_set_18QQuickHandlerPoint18m_pressedModifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickHandlerPoint10m_position": ["address", "address"],
+    "ritual_set_18QQuickHandlerPoint10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint15m_scenePosition": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickHandlerPoint15m_scenePosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint15m_pressPosition": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickHandlerPoint15m_pressPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint20m_scenePressPosition": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickHandlerPoint20m_scenePressPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint19m_sceneGrabPosition": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickHandlerPoint19m_sceneGrabPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint10m_velocity": ["address", "address"],
+    "ritual_set_18QQuickHandlerPoint10m_velocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickHandlerPoint10m_rotation": ["double", "address"],
+    "ritual_set_18QQuickHandlerPoint10m_rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickHandlerPoint10m_pressure": ["double", "address"],
+    "ritual_set_18QQuickHandlerPoint10m_pressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickHandlerPoint18m_ellipseDiameters": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickHandlerPoint18m_ellipseDiameters": [
+      "nothing", "address", "address"
+    ]
   }
 }

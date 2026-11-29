@@ -481,3 +481,41 @@ void ritual_own_ZN10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate4initEv(
     Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate *self) {
   self->Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate::init();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DRender::QAlphaCoverage *
+//      Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate::m_alphaCoverage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAlphaCoverage *ritual_get_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate15m_alphaCoverage(
+    Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate *self) {
+  return self->m_alphaCoverage;
+}
+
+//  writes the data member Qt3DRender::QAlphaCoverage *
+//      Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate::m_alphaCoverage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate15m_alphaCoverage(
+    Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate *self,
+    Qt3DRender::QAlphaCoverage *value) {
+  self->m_alphaCoverage = value;
+}
+
+//  reads the data member Qt3DRender::QDepthTest *
+//      Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate::m_depthTest
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QDepthTest *ritual_get_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate11m_depthTest(
+    Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate *self) {
+  return self->m_depthTest;
+}
+
+//  writes the data member Qt3DRender::QDepthTest *
+//      Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate::m_depthTest
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras37QNormalDiffuseMapAlphaMaterialPrivate11m_depthTest(
+    Qt3DExtras::QNormalDiffuseMapAlphaMaterialPrivate *self,
+    Qt3DRender::QDepthTest *value) {
+  self->m_depthTest = value;
+}

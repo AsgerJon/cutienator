@@ -38,6 +38,21 @@
     "ritual_ZN14QQuickPathText11textChangedEv": ["nothing", "address"],
     "ritual_ZN14QQuickPathText11fontChangedEv": ["nothing", "address"],
     "ritual_ZN14QQuickPathText10invalidateEv": ["nothing", "address"],
-    "ritual_ZNK14QQuickPathText10updatePathEv": ["nothing", "address"]
+    "ritual_ZNK14QQuickPathText10updatePathEv": ["nothing", "address"],
+    "ritual_get_14QQuickPathText5_text": ["text", "address"],
+    "ritual_set_14QQuickPathText5_text": ["nothing", "address", "text"],
+    "ritual_get_14QQuickPathText2_x": ["double", "address"],
+    "ritual_set_14QQuickPathText2_x": ["nothing", "address", "double"],
+    "ritual_get_14QQuickPathText2_y": ["double", "address"],
+    "ritual_set_14QQuickPathText2_y": ["nothing", "address", "double"],
+    "ritual_get_14QQuickPathText5_font": ["address", "address"],
+    "ritual_set_14QQuickPathText5_font": ["nothing", "address", "address"],
+    "ritual_get_14QQuickPathText5_path": ["address", "address"],
+    "ritual_set_14QQuickPathText5_path": ["nothing", "address", "address"],
+    "ritual_list_make_QQuickPathText_ptr": ["address"],
+    "ritual_list_add_QQuickPathText_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuickPathText_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickPathText_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuickPathText_ptr": ["nothing", "address"]
   }
 }

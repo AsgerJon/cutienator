@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -61,7 +63,9 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
   'cancelBackground', 'executeBackground', 'palette', 'setPalette',
   'resetPalette', 'defaultPalette', 'providesPalette', 'parentPalette',
   'attachedPropertyPropagator_parent'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickPopupItemPrivate that Python
+  can read are attributes, 3 in all: 'backId', 'escapeId', 'popup'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +185,46 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPopupItemPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  backId = Field()
+  escapeId = Field()
+  popup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @backId.GET
+  def _getBackId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPopupItemPrivate::backId'.
+    """
+    #  reads the data member int QQuickPopupItemPrivate::backId
+    return self.uglySide.call('ritual_get_22QQuickPopupItemPrivate6backId')
+
+  @escapeId.GET
+  def _getEscapeId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPopupItemPrivate::escapeId'.
+    """
+    #  reads the data member int QQuickPopupItemPrivate::escapeId
+    return self.uglySide.call('ritual_get_22QQuickPopupItemPrivate8escapeId')
+
+  @popup.GET
+  def _getPopup(self) -> Optional[QQuickPopup]:
+    """
+    Reads Qt's data member 'QQuickPopup * QQuickPopupItemPrivate::popup'.
+    """
+    #  reads the data member QQuickPopup * QQuickPopupItemPrivate::popup
+    address = self.uglySide.call('ritual_get_22QQuickPopupItemPrivate5popup')
+    from . import QQuickPopup
+    return QQuickPopup._cuteAt(address)
 
   def palette(self) -> Optional[QQuickPalette]:
     """
@@ -280,6 +318,42 @@ class QQuickPopupItemPrivate(QQuickPagePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @backId.SET
+  def _setBackId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPopupItemPrivate::backId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('backId', value, int)
+    #  writes the data member int QQuickPopupItemPrivate::backId
+    self.uglySide.call('ritual_set_22QQuickPopupItemPrivate6backId', value)
+
+  @escapeId.SET
+  def _setEscapeId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPopupItemPrivate::escapeId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('escapeId', value, int)
+    #  writes the data member int QQuickPopupItemPrivate::escapeId
+    self.uglySide.call('ritual_set_22QQuickPopupItemPrivate8escapeId', value)
+
+  @popup.SET
+  def _setPopup(self, value: QQuickPopup) -> None:
+    """
+    Writes Qt's data member 'QQuickPopup * QQuickPopupItemPrivate::popup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPopup
+    if not isinstance(value, (QQuickPopup, NoneType)):
+      raise TypeException('popup', value, QQuickPopup, NoneType)
+    #  writes the data member QQuickPopup * QQuickPopupItemPrivate::popup
+    self.uglySide.call(
+        'ritual_set_22QQuickPopupItemPrivate5popup', self._addressOf(value),
+    )
 
   @overload(QQuickPalette)
   @overload(NoneType)

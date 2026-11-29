@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QMap, QObject
+from ..QtCore import QHash, QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -69,7 +71,10 @@ class QMetaObjectPublisher(QObject):
   'blockUpdates', 'blockUpdatesChanged', 'handleMessage', 'timerEvent',
   'onBlockUpdatesChanged', '_qt_property_blockUpdatesStatus_offset',
   '_qt_property_propertyUpdateIntervalTime_offset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QMetaObjectPublisher that Python can read are attributes, 3 in all:
+  'webChannel', 'propertyUpdatesInitialized', 'registeredObjects'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -220,12 +225,59 @@ class QMetaObjectPublisher(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaObjectPublisher, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  webChannel = Field()
+  propertyUpdatesInitialized = Field()
+  registeredObjects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @webChannel.GET
+  def _getWebChannel(self) -> Optional[QWebChannel]:
+    """
+    Reads Qt's data member 'QWebChannel * QMetaObjectPublisher::webChannel'.
+    """
+    #  reads the data member QWebChannel * QMetaObjectPublisher::webChannel
+    address = self.uglySide.call(
+        'ritual_get_20QMetaObjectPublisher10webChannel',
+    )
+    from . import QWebChannel
+    return QWebChannel._cuteAt(address)
+
+  @propertyUpdatesInitialized.GET
+  def _getPropertyUpdatesInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMetaObjectPublisher::propertyUpdatesInitialized'.
+    """
+    #  reads the data member bool
+    #      QMetaObjectPublisher::propertyUpdatesInitialized
+    return self.uglySide.call(
+        'ritual_get_20QMetaObjectPublisher26propertyUpdatesInitialized',
+    )
+
+  @registeredObjects.GET
+  def _getRegisteredObjects(self) -> QHash[str, QObject]:
+    """
+    Reads Qt's data member 'QHash<QString, QObject *>
+    QMetaObjectPublisher::registeredObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMetaObjectPublisher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QObject *>
+    #      QMetaObjectPublisher::registeredObjects
+    address = self.uglySide.call(
+        'ritual_get_20QMetaObjectPublisher17registeredObjects',
+    )
+    return QHash[str, QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -479,6 +531,55 @@ class QMetaObjectPublisher(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @webChannel.SET
+  def _setWebChannel(self, value: QWebChannel) -> None:
+    """
+    Writes Qt's data member 'QWebChannel * QMetaObjectPublisher::webChannel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWebChannel
+    if not isinstance(value, (QWebChannel, NoneType)):
+      raise TypeException('webChannel', value, QWebChannel, NoneType)
+    #  writes the data member QWebChannel * QMetaObjectPublisher::webChannel
+    self.uglySide.call(
+        'ritual_set_20QMetaObjectPublisher10webChannel',
+        self._addressOf(value),
+    )
+
+  @propertyUpdatesInitialized.SET
+  def _setPropertyUpdatesInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMetaObjectPublisher::propertyUpdatesInitialized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('propertyUpdatesInitialized', value, bool)
+    #  writes the data member bool
+    #      QMetaObjectPublisher::propertyUpdatesInitialized
+    self.uglySide.call(
+        'ritual_set_20QMetaObjectPublisher26propertyUpdatesInitialized',
+        value,
+    )
+
+  @registeredObjects.SET
+  def _setRegisteredObjects(self, value: QHash[str, QObject]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QObject *>
+    QMetaObjectPublisher::registeredObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QObject](value)
+    if not isinstance(value, QHash[str, QObject]):
+      raise TypeException('registeredObjects', value, QHash[str, QObject])
+    #  writes the data member QHash<QString, QObject *>
+    #      QMetaObjectPublisher::registeredObjects
+    self.uglySide.call(
+        'ritual_set_20QMetaObjectPublisher17registeredObjects',
+        self._valueOf(value),
+    )
 
   @overload(bool, QWebChannelAbstractTransport)
   @overload(bool, NoneType)

@@ -11,6 +11,12 @@
     "ritual_ZNK29QPAEventDispatcherGlibPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN29QPAEventDispatcherGlibPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN29QPAEventDispatcherGlibPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_29QPAEventDispatcherGlibPrivate15userEventSource": [
+      "address", "address"
+    ],
+    "ritual_set_29QPAEventDispatcherGlibPrivate15userEventSource": [
+      "nothing", "address", "address"
+    ]
   }
 }

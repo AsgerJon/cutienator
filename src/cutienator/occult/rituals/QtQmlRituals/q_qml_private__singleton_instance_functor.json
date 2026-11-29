@@ -9,6 +9,16 @@
     ],
     "ritual_ZN11QQmlPrivate24SingletonInstanceFunctorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24SingletonInstanceFunctor8m_engine": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24SingletonInstanceFunctor8m_engine": [
+      "nothing", "address", "address"
     ]
   }
 }

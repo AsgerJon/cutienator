@@ -20,6 +20,16 @@
     "ritual_ZNK13DomColorGroup12elementColorEv": ["address", "address"],
     "ritual_ZN13DomColorGroup15setElementColorERK5QListIP8DomColorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DomColorGroup10m_children": ["unsigned int", "address"],
+    "ritual_set_13DomColorGroup10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13DomColorGroup11m_colorRole": ["address", "address"],
+    "ritual_set_13DomColorGroup11m_colorRole": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DomColorGroup7m_color": ["address", "address"],
+    "ritual_set_13DomColorGroup7m_color": ["nothing", "address", "address"]
   }
 }

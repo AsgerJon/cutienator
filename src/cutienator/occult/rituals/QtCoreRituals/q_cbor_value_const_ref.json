@@ -178,6 +178,10 @@
     "ritual_ZN18QCborValueConstRefC1EP21QCborContainerPrivatex": [
       "address", "address", "long long"
     ],
-    "ritual_ZN18QCborValueConstRefD1Ev": ["nothing", "address"]
+    "ritual_ZN18QCborValueConstRefD1Ev": ["nothing", "address"],
+    "ritual_get_18QCborValueConstRef1d": ["address", "address"],
+    "ritual_set_18QCborValueConstRef1d": ["nothing", "address", "address"],
+    "ritual_get_18QCborValueConstRef1i": ["long long", "address"],
+    "ritual_set_18QCborValueConstRef1i": ["nothing", "address", "long long"]
   }
 }

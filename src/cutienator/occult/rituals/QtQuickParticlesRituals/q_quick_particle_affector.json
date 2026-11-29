@@ -111,6 +111,50 @@
     ],
     "ritual_own_ZN22QQuickParticleAffector17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuickParticleAffector12m_needsReset": ["bool", "address"],
+    "ritual_set_22QQuickParticleAffector12m_needsReset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickParticleAffector13m_ignoresTime": ["bool", "address"],
+    "ritual_set_22QQuickParticleAffector13m_ignoresTime": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickParticleAffector9m_onceOff": ["bool", "address"],
+    "ritual_set_22QQuickParticleAffector9m_onceOff": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickParticleAffector9m_enabled": ["bool", "address"],
+    "ritual_set_22QQuickParticleAffector9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickParticleAffector8m_system": ["address", "address"],
+    "ritual_set_22QQuickParticleAffector8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickParticleAffector8m_groups": ["address", "address"],
+    "ritual_set_22QQuickParticleAffector8m_groups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickParticleAffector8m_offset": ["address", "address"],
+    "ritual_set_22QQuickParticleAffector8m_offset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickParticleAffector14m_updateIntSet": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickParticleAffector14m_updateIntSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickParticleAffector7m_shape": ["address", "address"],
+    "ritual_set_22QQuickParticleAffector7m_shape": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickParticleAffector19m_whenCollidingWith": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickParticleAffector19m_whenCollidingWith": [
+      "nothing", "address", "address"
     ]
   }
 }

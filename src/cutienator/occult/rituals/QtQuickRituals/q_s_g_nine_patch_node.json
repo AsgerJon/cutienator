@@ -21,6 +21,7 @@
     "ritual_ZN16QSGNinePatchNode15rebuildGeometryEP10QSGTextureP11QSGGeometryRK9QVector4DRK6QRectFd": [
       "nothing", "address", "address", "address", "address", "double"
     ],
-    "ritual_take_QSGNinePatchNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGNinePatchNode": ["bool", "address", "chars", "address"],
+    "ritual_ZN16QSGNinePatchNodeC1Ev": ["address"]
   }
 }

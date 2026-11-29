@@ -9,6 +9,24 @@
     "ritual_ZNK17QSqlDriverPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN17QSqlDriverPrivateC1EN10QSqlDriver8DbmsTypeE": [
       "address", "int"
+    ],
+    "ritual_get_17QSqlDriverPrivate14connectionName": ["text", "address"],
+    "ritual_set_17QSqlDriverPrivate14connectionName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QSqlDriverPrivate5error": ["address", "address"],
+    "ritual_set_17QSqlDriverPrivate5error": ["nothing", "address", "address"],
+    "ritual_get_17QSqlDriverPrivate15precisionPolicy": ["int", "address"],
+    "ritual_set_17QSqlDriverPrivate15precisionPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QSqlDriverPrivate8dbmsType": ["int", "address"],
+    "ritual_set_17QSqlDriverPrivate8dbmsType": ["nothing", "address", "int"],
+    "ritual_get_17QSqlDriverPrivate6isOpen": ["bool", "address"],
+    "ritual_set_17QSqlDriverPrivate6isOpen": ["nothing", "address", "bool"],
+    "ritual_get_17QSqlDriverPrivate11isOpenError": ["bool", "address"],
+    "ritual_set_17QSqlDriverPrivate11isOpenError": [
+      "nothing", "address", "bool"
     ]
   }
 }

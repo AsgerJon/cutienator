@@ -13,6 +13,10 @@
     ],
     "ritual_own_ZN10Qt3DRender25QShaderDataPropertyReader12readPropertyERK8QVariant": [
       "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender25QShaderDataPropertyReaderC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

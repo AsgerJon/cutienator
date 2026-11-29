@@ -577,3 +577,13 @@ bool ritual_take_QSGNodeVisitorEx(
     void *call) {
   return static_cast<CuteQSGNodeVisitorEx *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGNodeVisitorEx::QSGNodeVisitorEx()
+extern "C" Q_DECL_EXPORT
+QSGNodeVisitorEx *ritual_ZN16QSGNodeVisitorExC1Ev() {
+  return new CuteQSGNodeVisitorEx();
+}

@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QQuickFluentWinUI3ThemeD1Ev(QQuickFluentWinUI3Theme *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme()
+extern "C" Q_DECL_EXPORT
+QQuickFluentWinUI3Theme *ritual_ZN23QQuickFluentWinUI3ThemeC1Ev() {
+  return new QQuickFluentWinUI3Theme();
+}
+
+//  QQuickFluentWinUI3Theme::QQuickFluentWinUI3Theme(const
+//      QQuickFluentWinUI3Theme &other)
+extern "C" Q_DECL_EXPORT
+QQuickFluentWinUI3Theme *ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_(
+    const QQuickFluentWinUI3Theme *other) {
+  return new QQuickFluentWinUI3Theme(*other);
+}

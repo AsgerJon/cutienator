@@ -15,6 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtQml import QQmlProfilerDefinitions
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,8 +42,8 @@ class QQuickProfilerSceneGraphData(QQmlProfilerDefinitions):
   What exists
   -----------
 
-  No function of Qt's QQuickProfilerSceneGraphData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQuickProfilerSceneGraphData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,7 +55,7 @@ class QQuickProfilerSceneGraphData(QQmlProfilerDefinitions):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -111,9 +115,60 @@ class QQuickProfilerSceneGraphData(QQmlProfilerDefinitions):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickProfilerSceneGraphData:
+    """
+    Gives a new QQuickProfilerSceneGraphData made by Qt's copy constructor: a
+    C++ QQuickProfilerSceneGraphData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickProfilerSceneGraphData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickProfilerSceneGraphData:
+    """As '__copy__': C++ copies a QQuickProfilerSceneGraphData whole."""
+    return QQuickProfilerSceneGraphData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickprofilerscenegraphdata.html
+    """
+    #  QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData()
+    self._noteCreation(QQuickProfilerSceneGraphData, lambda: Rituals.call(
+        'ritual_ZN28QQuickProfilerSceneGraphDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickProfilerSceneGraphData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData(const
+    QQuickProfilerSceneGraphData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickprofilerscenegraphdata.html
+
+    Parameters
+    ----------
+
+    other : QQuickProfilerSceneGraphData
+      Passed on as a value: Qt reads the C++ QQuickProfilerSceneGraphData,
+      which stays Python's own.
+    """
+    #  QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData(const
+    #      QQuickProfilerSceneGraphData &other)
+    self._noteCreation(QQuickProfilerSceneGraphData, lambda: Rituals.call(
+        'ritual_ZN28QQuickProfilerSceneGraphDataC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

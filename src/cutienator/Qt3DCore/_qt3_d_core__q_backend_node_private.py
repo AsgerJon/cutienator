@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,10 @@ class QBackendNodePrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DCore::QBackendNodePrivate that has a ritual and
   that Python can call so far, 7 names in all: 'setEnabled', 'get', 'q_func',
   'addedToEntity', 'removedFromEntity', 'componentAdded', 'componentRemoved'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's Qt3DCore::QBackendNodePrivate that Python can read are attributes, 4
+  in all: 'q_ptr', 'm_mode', 'm_peerId', 'm_enabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -169,6 +174,15 @@ class QBackendNodePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QBackendNodePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_mode = Field()
+  m_peerId = Field()
+  m_enabled = Field()
 
   #  Virtual Variables
 
@@ -176,9 +190,118 @@ class QBackendNodePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[Qt3DCore.QBackendNode]:
+    """
+    Reads Qt's data member 'Qt3DCore::QBackendNode *
+    Qt3DCore::QBackendNodePrivate::q_ptr'.
+    """
+    #  reads the data member QBackendNode *
+    #      Qt3DCore::QBackendNodePrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore19QBackendNodePrivate5q_ptr',
+    )
+    return Qt3DCore.QBackendNode._cuteAt(address)
+
+  @m_mode.GET
+  def _getM_mode(self) -> Qt3DCore.QBackendNode.Mode:
+    """
+    Reads Qt's data member 'Qt3DCore::QBackendNode::Mode
+    Qt3DCore::QBackendNodePrivate::m_mode'.
+    """
+    #  reads the data member QBackendNode::Mode
+    #      Qt3DCore::QBackendNodePrivate::m_mode
+    return Qt3DCore.QBackendNode.Mode(self.uglySide.call(
+        'ritual_get_8Qt3DCore19QBackendNodePrivate6m_mode',
+    ))
+
+  @m_peerId.GET
+  def _getM_peerId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QBackendNodePrivate::m_peerId' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::QBackendNodePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNodeId Qt3DCore::QBackendNodePrivate::m_peerId
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore19QBackendNodePrivate8m_peerId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QBackendNodePrivate::m_enabled'.
+    """
+    #  reads the data member bool Qt3DCore::QBackendNodePrivate::m_enabled
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore19QBackendNodePrivate9m_enabled',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: Qt3DCore.QBackendNode) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBackendNode *
+    Qt3DCore::QBackendNodePrivate::q_ptr'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QBackendNode, NoneType)):
+      raise TypeException('q_ptr', value, Qt3DCore.QBackendNode, NoneType)
+    #  writes the data member QBackendNode *
+    #      Qt3DCore::QBackendNodePrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19QBackendNodePrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_mode.SET
+  def _setM_mode(self, value: Qt3DCore.QBackendNode.Mode) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBackendNode::Mode
+    Qt3DCore::QBackendNodePrivate::m_mode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QBackendNode.Mode):
+      raise TypeException('m_mode', value, Qt3DCore.QBackendNode.Mode)
+    #  writes the data member QBackendNode::Mode
+    #      Qt3DCore::QBackendNodePrivate::m_mode
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19QBackendNodePrivate6m_mode', value.value,
+    )
+
+  @m_peerId.SET
+  def _setM_peerId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QBackendNodePrivate::m_peerId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_peerId', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId Qt3DCore::QBackendNodePrivate::m_peerId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19QBackendNodePrivate8m_peerId',
+        self._valueOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QBackendNodePrivate::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool Qt3DCore::QBackendNodePrivate::m_enabled
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore19QBackendNodePrivate9m_enabled', value,
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

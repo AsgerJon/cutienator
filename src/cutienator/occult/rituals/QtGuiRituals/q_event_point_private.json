@@ -12,6 +12,79 @@
       "address", "int", "unsigned char", "address", "address"
     ],
     "ritual_ZNK18QEventPointPrivateeqERKS_": ["bool", "address", "address"],
-    "ritual_ZN18QEventPointPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QEventPointPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QEventPointPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_18QEventPointPrivate6device": ["address", "address"],
+    "ritual_set_18QEventPointPrivate6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate3pos": ["address", "address"],
+    "ritual_set_18QEventPointPrivate3pos": ["nothing", "address", "address"],
+    "ritual_get_18QEventPointPrivate8scenePos": ["address", "address"],
+    "ritual_set_18QEventPointPrivate8scenePos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate9globalPos": ["address", "address"],
+    "ritual_set_18QEventPointPrivate9globalPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate14globalPressPos": ["address", "address"],
+    "ritual_set_18QEventPointPrivate14globalPressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate13globalGrabPos": ["address", "address"],
+    "ritual_set_18QEventPointPrivate13globalGrabPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate13globalLastPos": ["address", "address"],
+    "ritual_set_18QEventPointPrivate13globalLastPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate8pressure": ["double", "address"],
+    "ritual_set_18QEventPointPrivate8pressure": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QEventPointPrivate8rotation": ["double", "address"],
+    "ritual_set_18QEventPointPrivate8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QEventPointPrivate16ellipseDiameters": [
+      "address", "address"
+    ],
+    "ritual_set_18QEventPointPrivate16ellipseDiameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate8velocity": ["address", "address"],
+    "ritual_set_18QEventPointPrivate8velocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate9timestamp": ["unsigned long", "address"],
+    "ritual_set_18QEventPointPrivate9timestamp": [
+      "nothing", "address", "unsigned long"
+    ],
+    "ritual_get_18QEventPointPrivate13lastTimestamp": [
+      "unsigned long", "address"
+    ],
+    "ritual_set_18QEventPointPrivate13lastTimestamp": [
+      "nothing", "address", "unsigned long"
+    ],
+    "ritual_get_18QEventPointPrivate14pressTimestamp": [
+      "unsigned long", "address"
+    ],
+    "ritual_set_18QEventPointPrivate14pressTimestamp": [
+      "nothing", "address", "unsigned long"
+    ],
+    "ritual_get_18QEventPointPrivate8uniqueId": ["address", "address"],
+    "ritual_set_18QEventPointPrivate8uniqueId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QEventPointPrivate7pointId": ["int", "address"],
+    "ritual_set_18QEventPointPrivate7pointId": ["nothing", "address", "int"],
+    "ritual_get_18QEventPointPrivate5state": ["unsigned char", "address"],
+    "ritual_set_18QEventPointPrivate5state": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QEventPointPrivate6accept": ["bool", "address"],
+    "ritual_set_18QEventPointPrivate6accept": ["nothing", "address", "bool"]
   }
 }

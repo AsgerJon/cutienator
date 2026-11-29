@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import ChartAxisElement
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,11 +52,12 @@ class PolarChartAxis(ChartAxisElement):
   -----------
 
   Every function of Qt's PolarChartAxis that has a ritual and that Python can
-  call so far, 12 names in all: 'metaObject', 'tr', 'setGeometry',
+  call so far, 14 names in all: 'metaObject', 'tr', 'setGeometry',
   'preferredAxisRadius', 'tickWidth', 'gridGeometry', 'emptyAxis',
-  'createItems', 'updateMinorTickItems', 'handleShadesBrushChanged',
-  'handleShadesPenChanged', 'deleteItems'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'updateLayout', 'createItems', 'createAxisLabels', 'updateMinorTickItems',
+  'handleShadesBrushChanged', 'handleShadesPenChanged', 'deleteItems'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +68,6 @@ class PolarChartAxis(ChartAxisElement):
     **a2)': one of Qt's own inner workings.
   - Qt's 'PolarChartAxis::~PolarChartAxis()': the destructor: Python never
     removes a C++ PolarChartAxis.
-  - Qt's 'void PolarChartAxis::updateLayout(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'void PolarChartAxis::createAxisLabels(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -93,8 +91,8 @@ class PolarChartAxis(ChartAxisElement):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's PolarChartAxis that has no cute function yet,
-    '__init__', 'createAxisLabels', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,6 +361,28 @@ class PolarChartAxis(ChartAxisElement):
     #  int PolarChartAxis::tickWidth()
     return self.uglySide.call('ritual_ZN14PolarChartAxis9tickWidthEv')
 
+  @overload(QList[float])
+  def updateLayout(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void PolarChartAxis::updateLayout(const QList<qreal>
+    &layout)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/polarchartaxis.html#updateLayout
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void PolarChartAxis::updateLayout(const QList<qreal> &layout)
+    self.uglySide.call(
+        'ritual_ZN14PolarChartAxis12updateLayoutERK5QListIdE',
+        self._valueOf(layout),
+    )
+
   @overload(int)
   def createItems(self, count: int) -> None:
     """
@@ -378,6 +398,29 @@ class PolarChartAxis(ChartAxisElement):
     """
     #  void PolarChartAxis::createItems(int count)
     self.uglySide.call('ritual_ZN14PolarChartAxis11createItemsEi', count)
+
+  @overload(QList[float])
+  def createAxisLabels(self, layout: QList[float]) -> None:
+    """
+    Calls Qt's 'void PolarChartAxis::createAxisLabels(const QList<qreal>
+    &layout)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/polarchartaxis.html#createAxisLabels
+
+    Parameters
+    ----------
+
+    layout : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void PolarChartAxis::createAxisLabels(const QList<qreal> &layout)
+    self.uglySide.call(
+        'ritual_ZN14PolarChartAxis16createAxisLabelsERK5QListIdE',
+        self._valueOf(layout),
+    )
 
   def updateMinorTickItems(self) -> None:
     """
@@ -450,14 +493,3 @@ class PolarChartAxis(ChartAxisElement):
     """
     #  void PolarChartAxis::deleteItems(int count)
     self.uglySide.call('ritual_ZN14PolarChartAxis11deleteItemsEi', count)
-
-  @staticmethod
-  def createAxisLabels(*__, **_) -> Never:
-    """
-    Qt's 'void PolarChartAxis::createAxisLabels(const QList<qreal> &layout)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'PolarChartAxis.createAxisLabels' has no cute function yet. Qt's "
-        "'void PolarChartAxis::createAxisLabels(const QList<qreal> "
-        "&layout)': names 'QList<qreal>', which has no cute class yet.")

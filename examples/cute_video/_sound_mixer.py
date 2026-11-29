@@ -66,7 +66,6 @@ class SoundMixer:
   CHANNELS = 2
   #  The bytes of one frame of sound: two samples of 16 bits.
   FRAME_BYTES = 4
-  WAIT_SECONDS = 10.0
   DECODE_SECONDS = 600
 
   #  Fallback Variables
@@ -140,19 +139,10 @@ class SoundMixer:
     decoder.start()
     return decoder
 
-  def _findFormat(self, item: MediaItem) -> QAudioFormat:
-    """Gives the format of the first buffer the decoder gives of a file,
-    set to 48 kHz stereo of 16 bits a sample."""
-    decoder = self._openDecoder(item)
-    Pump.until(lambda: decoder.bufferAvailable() or not decoder.isDecoding(),
-               self.WAIT_SECONDS)
-    if not decoder.bufferAvailable():
-      infoSpec = """Qt decoded no sound of '%s': %s"""
-      error = decoder.errorString() or 'no answer'
-      raise OSError(infoSpec % (item.getPath(), error))
-    found = decoder.read().format()
-    decoder.stop()
-    decoder.deleteLater()
+  def _createFormat(self) -> QAudioFormat:
+    """Gives the format every sound is decoded to: 48 kHz stereo of 16
+    bits a sample."""
+    found = QAudioFormat()
     found.setSampleRate(self.RATE)
     found.setChannelCount(self.CHANNELS)
     found.setSampleFormat(QAudioFormat.SampleFormat.Int16)
@@ -203,7 +193,7 @@ class SoundMixer:
     sounding = self._findSounding(project)
     if not sounding:
       return False
-    self.__sound_format__ = self._findFormat(sounding[0])
+    self.__sound_format__ = self._createFormat()
     for item in sounding:
       self.__decoded_sound__[item.getPath()] = self._decode(item)
     return True

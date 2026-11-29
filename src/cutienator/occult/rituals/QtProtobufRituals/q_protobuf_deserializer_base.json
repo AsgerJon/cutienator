@@ -25,6 +25,18 @@
     ],
     "ritual_take_QProtobufDeserializerBase": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QProtobufDeserializerBase21m_cachedPropertyValue": [
+      "address", "address"
+    ],
+    "ritual_set_25QProtobufDeserializerBase21m_cachedPropertyValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QProtobufDeserializerBase13m_cachedIndex": [
+      "int", "address"
+    ],
+    "ritual_set_25QProtobufDeserializerBase13m_cachedIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

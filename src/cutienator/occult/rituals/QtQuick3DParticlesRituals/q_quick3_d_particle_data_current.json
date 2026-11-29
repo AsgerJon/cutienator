@@ -5,6 +5,34 @@
     "_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QQuick3DParticleDataCurrentD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQuick3DParticleDataCurrentD1Ev": ["nothing", "address"],
+    "ritual_ZN27QQuick3DParticleDataCurrentC1Ev": ["address"],
+    "ritual_ZN27QQuick3DParticleDataCurrentC1ERKS_": ["address", "address"],
+    "ritual_get_27QQuick3DParticleDataCurrent8position": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DParticleDataCurrent8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DParticleDataCurrent8velocity": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DParticleDataCurrent8velocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DParticleDataCurrent8rotation": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuick3DParticleDataCurrent8rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DParticleDataCurrent5scale": ["address", "address"],
+    "ritual_set_27QQuick3DParticleDataCurrent5scale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuick3DParticleDataCurrent5color": ["address", "address"],
+    "ritual_set_27QQuick3DParticleDataCurrent5color": [
+      "nothing", "address", "address"
+    ]
   }
 }

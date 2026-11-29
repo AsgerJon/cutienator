@@ -269,6 +269,18 @@ class QDnsTlsAssociationRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsTlsAssociationRecord:
+    """
+    Gives a new QDnsTlsAssociationRecord made by Qt's copy constructor: a C++
+    QDnsTlsAssociationRecord of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDnsTlsAssociationRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsTlsAssociationRecord:
+    """As '__copy__': C++ copies a QDnsTlsAssociationRecord whole."""
+    return QDnsTlsAssociationRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

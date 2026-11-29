@@ -34,6 +34,18 @@
     ],
     "ritual_own_ZNK21QNumberStyleAnimation14isUpdateNeededEv": [
       "bool", "address"
+    ],
+    "ritual_get_21QNumberStyleAnimation6_start": ["double", "address"],
+    "ritual_set_21QNumberStyleAnimation6_start": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QNumberStyleAnimation4_end": ["double", "address"],
+    "ritual_set_21QNumberStyleAnimation4_end": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QNumberStyleAnimation5_prev": ["double", "address"],
+    "ritual_set_21QNumberStyleAnimation5_prev": [
+      "nothing", "address", "double"
     ]
   }
 }

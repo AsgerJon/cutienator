@@ -18,6 +18,78 @@
     "ritual_ZNK15QProcessPrivate18environmentPrivateEv": [
       "address", "address"
     ],
-    "ritual_take_QProcessPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QProcessPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_15QProcessPrivate12stdinChannel": ["address", "address"],
+    "ritual_set_15QProcessPrivate12stdinChannel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate13stdoutChannel": ["address", "address"],
+    "ritual_set_15QProcessPrivate13stdoutChannel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate13stderrChannel": ["address", "address"],
+    "ritual_set_15QProcessPrivate13stderrChannel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate7program": ["text", "address"],
+    "ritual_set_15QProcessPrivate7program": ["nothing", "address", "text"],
+    "ritual_get_15QProcessPrivate9arguments": ["address", "address"],
+    "ritual_set_15QProcessPrivate9arguments": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate16workingDirectory": ["text", "address"],
+    "ritual_set_15QProcessPrivate16workingDirectory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QProcessPrivate11environment": ["address", "address"],
+    "ritual_set_15QProcessPrivate11environment": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate13stateNotifier": ["address", "address"],
+    "ritual_set_15QProcessPrivate13stateNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QProcessPrivate3pid": ["int", "address"],
+    "ritual_set_15QProcessPrivate3pid": ["nothing", "address", "int"],
+    "ritual_get_15QProcessPrivate6forkfd": ["int", "address"],
+    "ritual_set_15QProcessPrivate6forkfd": ["nothing", "address", "int"],
+    "ritual_get_15QProcessPrivate8exitCode": ["int", "address"],
+    "ritual_set_15QProcessPrivate8exitCode": ["nothing", "address", "int"],
+    "ritual_get_15QProcessPrivate12processState": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QProcessPrivate12processState": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QProcessPrivate10exitStatus": ["unsigned char", "address"],
+    "ritual_set_15QProcessPrivate10exitStatus": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QProcessPrivate12processError": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QProcessPrivate12processError": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QProcessPrivate18processChannelMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QProcessPrivate18processChannelMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QProcessPrivate16inputChannelMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_15QProcessPrivate16inputChannelMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_15QProcessPrivate16emittedReadyRead": ["bool", "address"],
+    "ritual_set_15QProcessPrivate16emittedReadyRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QProcessPrivate19emittedBytesWritten": ["bool", "address"],
+    "ritual_set_15QProcessPrivate19emittedBytesWritten": [
+      "nothing", "address", "bool"
+    ]
   }
 }

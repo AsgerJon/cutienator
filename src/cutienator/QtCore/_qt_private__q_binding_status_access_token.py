@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QBindingStatusAccessToken(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QBindingStatusAccessToken(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::QBindingStatusAccessToken yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QtPrivate::QBindingStatusAccessToken yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,9 +102,61 @@ class QBindingStatusAccessToken(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBindingStatusAccessToken:
+    """
+    Gives a new QtPrivate::QBindingStatusAccessToken made by Qt's copy
+    constructor: a C++ QtPrivate::QBindingStatusAccessToken of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QBindingStatusAccessToken(self)
+
+  def __deepcopy__(self, memo: dict) -> QBindingStatusAccessToken:
+    """As '__copy__': C++ copies a QtPrivate::QBindingStatusAccessToken whole."""
+    return QBindingStatusAccessToken(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qbindingstatusaccesstoken.html
+    """
+    #  QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken()
+    self._noteCreation(QBindingStatusAccessToken, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBindingStatusAccessToken) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken(const
+    QtPrivate::QBindingStatusAccessToken &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qbindingstatusaccesstoken.html
+
+    Parameters
+    ----------
+
+    other : QBindingStatusAccessToken
+      Passed on as a value: Qt reads the C++
+      QtPrivate::QBindingStatusAccessToken, which stays Python's own.
+    """
+    #  QtPrivate::QBindingStatusAccessToken::QBindingStatusAccessToken(const
+    #      QtPrivate::QBindingStatusAccessToken &other)
+    self._noteCreation(QBindingStatusAccessToken, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate25QBindingStatusAccessTokenC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

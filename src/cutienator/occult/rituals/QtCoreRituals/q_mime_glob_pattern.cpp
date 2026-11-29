@@ -193,3 +193,94 @@ void ritual_ZN16QMimeGlobPatternD1Ev(QMimeGlobPattern *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  QMimeGlobPattern::QMimeGlobPattern(const QMimeGlobPattern &other)
+extern "C" Q_DECL_EXPORT
+QMimeGlobPattern *ritual_ZN16QMimeGlobPatternC1ERKS_(
+    const QMimeGlobPattern *other) {
+  return new QMimeGlobPattern(*other);
+}
+
+//  reads the data member QString QMimeGlobPattern::m_pattern
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QMimeGlobPattern9m_pattern(QMimeGlobPattern *self) {
+  return new QString(self->m_pattern);
+}
+
+//  writes the data member QString QMimeGlobPattern::m_pattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeGlobPattern9m_pattern(
+    QMimeGlobPattern *self,
+    const QString *value) {
+  self->m_pattern = *value;
+}
+
+//  reads the data member QString QMimeGlobPattern::m_mimeType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QMimeGlobPattern10m_mimeType(QMimeGlobPattern *self) {
+  return new QString(self->m_mimeType);
+}
+
+//  writes the data member QString QMimeGlobPattern::m_mimeType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeGlobPattern10m_mimeType(
+    QMimeGlobPattern *self,
+    const QString *value) {
+  self->m_mimeType = *value;
+}
+
+//  reads the data member int QMimeGlobPattern::m_weight
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QMimeGlobPattern8m_weight(QMimeGlobPattern *self) {
+  return self->m_weight;
+}
+
+//  writes the data member int QMimeGlobPattern::m_weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeGlobPattern8m_weight(
+    QMimeGlobPattern *self,
+    int value) {
+  self->m_weight = value;
+}
+
+//  reads the data member Qt::CaseSensitivity
+//      QMimeGlobPattern::m_caseSensitivity
+extern "C" Q_DECL_EXPORT
+Qt::CaseSensitivity ritual_get_16QMimeGlobPattern17m_caseSensitivity(
+    QMimeGlobPattern *self) {
+  return self->m_caseSensitivity;
+}
+
+//  writes the data member Qt::CaseSensitivity
+//      QMimeGlobPattern::m_caseSensitivity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeGlobPattern17m_caseSensitivity(
+    QMimeGlobPattern *self,
+    Qt::CaseSensitivity value) {
+  self->m_caseSensitivity = value;
+}
+
+//  reads the data member PatternType QMimeGlobPattern::m_patternType
+extern "C" Q_DECL_EXPORT
+QMimeGlobPattern::PatternType ritual_get_16QMimeGlobPattern13m_patternType(
+    QMimeGlobPattern *self) {
+  return self->m_patternType;
+}
+
+//  writes the data member PatternType QMimeGlobPattern::m_patternType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMimeGlobPattern13m_patternType(
+    QMimeGlobPattern *self,
+    QMimeGlobPattern::PatternType value) {
+  self->m_patternType = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

@@ -138,3 +138,13 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK9QSvgVideo4typeEv(const QSvgVideo *self) {
   return self->QSvgVideo::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSvgVideo::QSvgVideo()
+extern "C" Q_DECL_EXPORT
+QSvgVideo *ritual_ZN9QSvgVideoC1Ev() {
+  return new CuteQSvgVideo();
+}

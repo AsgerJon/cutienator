@@ -5,6 +5,31 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN13QHelpDBReader8FileItemD1Ev": ["nothing", "address"]
+    "ritual_ZN13QHelpDBReader8FileItemD1Ev": ["nothing", "address"],
+    "ritual_ZN13QHelpDBReader8FileItemC1Ev": ["address"],
+    "ritual_ZN13QHelpDBReader8FileItemC1ERKS0_": ["address", "address"],
+    "ritual_get_13QHelpDBReader8FileItem4name": ["text", "address"],
+    "ritual_set_13QHelpDBReader8FileItem4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QHelpDBReader8FileItem5title": ["text", "address"],
+    "ritual_set_13QHelpDBReader8FileItem5title": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QHelpDBReader8FileItem16filterAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_13QHelpDBReader8FileItem16filterAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QHelpDBReader__FileItem": ["address"],
+    "ritual_list_add_QHelpDBReader__FileItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QHelpDBReader__FileItem": ["long long", "address"],
+    "ritual_list_at_QHelpDBReader__FileItem": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QHelpDBReader__FileItem": ["nothing", "address"]
   }
 }

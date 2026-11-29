@@ -16,6 +16,36 @@
     ],
     "ritual_ZN18qdesigner_internal17MenuActionCommand10removeMenuEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal17MenuActionCommand8m_action": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17MenuActionCommand8m_action": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17MenuActionCommand14m_actionBefore": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17MenuActionCommand14m_actionBefore": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17MenuActionCommand12m_menuParent": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17MenuActionCommand12m_menuParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17MenuActionCommand18m_associatedWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17MenuActionCommand18m_associatedWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17MenuActionCommand16m_objectToSelect": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17MenuActionCommand16m_objectToSelect": [
+      "nothing", "address", "address"
     ]
   }
 }

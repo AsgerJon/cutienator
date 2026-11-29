@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGeoPolygonForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QGeoPolygonForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QGeoPolygonForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QGeoPolygonForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QGeoPolygonForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,59 @@ class QGeoPolygonForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoPolygonForeign:
+    """
+    Gives a new QGeoPolygonForeign made by Qt's copy constructor: a C++
+    QGeoPolygonForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoPolygonForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPolygonForeign:
+    """As '__copy__': C++ copies a QGeoPolygonForeign whole."""
+    return QGeoPolygonForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoPolygonForeign::QGeoPolygonForeign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopolygonforeign.html#QGeoPolygonForeign
+    """
+    #  QGeoPolygonForeign::QGeoPolygonForeign()
+    self._noteCreation(QGeoPolygonForeign, lambda: Rituals.call(
+        'ritual_ZN18QGeoPolygonForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoPolygonForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoPolygonForeign::QGeoPolygonForeign(const QGeoPolygonForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeopolygonforeign.html#QGeoPolygonForeign
+
+    Parameters
+    ----------
+
+    other : QGeoPolygonForeign
+      Passed on as a value: Qt reads the C++ QGeoPolygonForeign, which stays
+      Python's own.
+    """
+    #  QGeoPolygonForeign::QGeoPolygonForeign(const QGeoPolygonForeign
+    #      &other)
+    self._noteCreation(QGeoPolygonForeign, lambda: Rituals.call(
+        'ritual_ZN18QGeoPolygonForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

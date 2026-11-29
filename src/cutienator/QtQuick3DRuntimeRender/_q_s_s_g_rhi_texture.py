@@ -14,7 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
@@ -29,8 +42,10 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRhiTexture yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QSSGRhiTexture yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSSGRhiTexture that Python
+  can read are attributes, 3 in all: 'name', 'texture', 'samplerDesc'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +89,14 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  texture = Field()
+  samplerDesc = Field()
 
   #  Virtual Variables
 
@@ -81,9 +104,89 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGRhiTexture::name' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGRhiTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QSSGRhiTexture::name
+    address = self.uglySide.call('ritual_get_14QSSGRhiTexture4name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @texture.GET
+  def _getTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QSSGRhiTexture::texture'.
+    """
+    #  reads the data member QRhiTexture * QSSGRhiTexture::texture
+    address = self.uglySide.call('ritual_get_14QSSGRhiTexture7texture')
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @samplerDesc.GET
+  def _getSamplerDesc(self) -> QSSGRhiSamplerDescription:
+    """
+    Reads Qt's data member 'QSSGRhiSamplerDescription
+    QSSGRhiTexture::samplerDesc' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSSGRhiTexture.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiSamplerDescription
+    #      QSSGRhiTexture::samplerDesc
+    address = self.uglySide.call('ritual_get_14QSSGRhiTexture11samplerDesc')
+    from . import QSSGRhiSamplerDescription
+    return QSSGRhiSamplerDescription._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGRhiTexture::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray QSSGRhiTexture::name
+    self.uglySide.call(
+        'ritual_set_14QSSGRhiTexture4name', self._valueOf(value),
+    )
+
+  @texture.SET
+  def _setTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture * QSSGRhiTexture::texture'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('texture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QSSGRhiTexture::texture
+    self.uglySide.call(
+        'ritual_set_14QSSGRhiTexture7texture', self._addressOf(value),
+    )
+
+  @samplerDesc.SET
+  def _setSamplerDesc(self, value: QSSGRhiSamplerDescription) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiSamplerDescription
+    QSSGRhiTexture::samplerDesc'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRhiSamplerDescription
+    if not isinstance(value, QSSGRhiSamplerDescription):
+      raise TypeException('samplerDesc', value, QSSGRhiSamplerDescription)
+    #  writes the data member QSSGRhiSamplerDescription
+    #      QSSGRhiTexture::samplerDesc
+    self.uglySide.call(
+        'ritual_set_14QSSGRhiTexture11samplerDesc', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +196,54 @@ class QSSGRhiTexture(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiTexture:
+    """
+    Gives a new QSSGRhiTexture made by Qt's copy constructor: a C++
+    QSSGRhiTexture of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRhiTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiTexture:
+    """As '__copy__': C++ copies a QSSGRhiTexture whole."""
+    return QSSGRhiTexture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRhiTexture::QSSGRhiTexture()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhitexture.html#QSSGRhiTexture
+    """
+    #  QSSGRhiTexture::QSSGRhiTexture()
+    self._noteCreation(QSSGRhiTexture, lambda: Rituals.call(
+        'ritual_ZN14QSSGRhiTextureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiTexture) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRhiTexture::QSSGRhiTexture(const
+    QSSGRhiTexture &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrhitexture.html#QSSGRhiTexture
+
+    Parameters
+    ----------
+
+    other : QSSGRhiTexture
+      Passed on as a value: Qt reads the C++ QSSGRhiTexture, which stays
+      Python's own.
+    """
+    #  QSSGRhiTexture::QSSGRhiTexture(const QSSGRhiTexture &other)
+    self._noteCreation(QSSGRhiTexture, lambda: Rituals.call(
+        'ritual_ZN14QSSGRhiTextureC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

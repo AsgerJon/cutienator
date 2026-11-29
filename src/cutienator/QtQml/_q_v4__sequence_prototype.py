@@ -76,6 +76,12 @@ class SequencePrototype(QV4.Object):
     Sequence *sequence, void *container, QMetaType typeHint)': names 'void',
     which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 19 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -88,9 +94,9 @@ class SequencePrototype(QV4.Object):
     is as in C++.
   - Python never removes the C++ QV4::SequencePrototype.
   - Each name of Qt's QV4::SequencePrototype that has no cute function yet,
-    'fromData', 'getRawContainer', 'newSequence', 'rawContainerPtr',
-    'setRawContainer', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'fromData', 'getRawContainer', 'newSequence',
+    'rawContainerPtr', 'setRawContainer', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QV4::SequencePrototype, each a class in here
@@ -670,6 +676,20 @@ class SequencePrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::SequencePrototype::SequencePrototype()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'QV4::SequencePrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.SequencePrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::SequencePrototype::SequencePrototype()': the compiler "
+        "refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of 'QV4::SequencePrototype'."
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

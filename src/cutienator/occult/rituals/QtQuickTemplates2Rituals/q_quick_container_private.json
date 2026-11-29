@@ -104,6 +104,59 @@
     ],
     "ritual_own_ZNK22QQuickContainerPrivate16getContentHeightEv": [
       "double", "address"
+    ],
+    "ritual_ZN22QQuickContainerPrivateC1Ev": ["address"],
+    "ritual_get_22QQuickContainerPrivate15hasContentWidth": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate15hasContentWidth": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickContainerPrivate16hasContentHeight": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate16hasContentHeight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickContainerPrivate12contentWidth": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate12contentWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickContainerPrivate13contentHeight": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate13contentHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickContainerPrivate11contentData": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate11contentData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContainerPrivate12contentModel": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate12contentModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickContainerPrivate12currentIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate12currentIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QQuickContainerPrivate15updatingCurrent": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickContainerPrivate15updatingCurrent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickContainerPrivate11changeTypes": ["int", "address"],
+    "ritual_set_22QQuickContainerPrivate11changeTypes": [
+      "nothing", "address", "int"
     ]
   }
 }

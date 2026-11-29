@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QPointSizeForeignD1Ev(QPointSizeForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPointSizeForeign::QPointSizeForeign()
+extern "C" Q_DECL_EXPORT
+QPointSizeForeign *ritual_ZN17QPointSizeForeignC1Ev() {
+  return new QPointSizeForeign();
+}
+
+//  QPointSizeForeign::QPointSizeForeign(const QPointSizeForeign &other)
+extern "C" Q_DECL_EXPORT
+QPointSizeForeign *ritual_ZN17QPointSizeForeignC1ERKS_(
+    const QPointSizeForeign *other) {
+  return new QPointSizeForeign(*other);
+}

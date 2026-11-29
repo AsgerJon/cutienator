@@ -10,6 +10,84 @@
     ],
     "ritual_ZN36QLowEnergyControllerPrivateBluezDBus35handlePeripheralRemoteDeviceChangedERK17QBluetoothAddressRK7QStringt": [
       "nothing", "address", "address", "text", "unsigned short"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus7adapter": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus7adapter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus6device": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus12managerBluez": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus12managerBluez": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus13deviceMonitor": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus13deviceMonitor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus32adapterPathWithPeripheralSupport": [
+      "text", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus32adapterPathWithPeripheralSupport": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus9remoteMtu": [
+      "int", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus9remoteMtu": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus21peripheralApplication": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus21peripheralApplication": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus27peripheralConnectionManager": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus27peripheralConnectionManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus10advertiser": [
+      "address", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus10advertiser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus14pendingConnect": [
+      "bool", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus14pendingConnect": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus24disconnectSignalRequired": [
+      "bool", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus24disconnectSignalRequired": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus13runningHandle": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus13runningHandle": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_36QLowEnergyControllerPrivateBluezDBus10jobPending": [
+      "bool", "address"
+    ],
+    "ritual_set_36QLowEnergyControllerPrivateBluezDBus10jobPending": [
+      "nothing", "address", "bool"
     ]
   }
 }

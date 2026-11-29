@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QAbstractSocket, QHostAddress
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -358,3 +358,16 @@ class QTcpSocket(QAbstractSocket):
     address = self.uglySide.call('ritual_ZN10QTcpSocket6d_funcEv')
     from . import QTcpSocketPrivate
     return QTcpSocketPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<QTcpSocket *>': the list of QTcpSocket, which
+#  'QList[QTcpSocket]' gives. It is made here, so that there is one as soon
+#  as there can be a QTcpSocket.
+QList.createKind(
+    QTcpSocket, 'address',
+    make='ritual_list_make_QTcpSocket_ptr',
+    add='ritual_list_add_QTcpSocket_ptr',
+    size='ritual_list_size_QTcpSocket_ptr',
+    at='ritual_list_at_QTcpSocket_ptr',
+    drop='ritual_list_drop_QTcpSocket_ptr',
+)

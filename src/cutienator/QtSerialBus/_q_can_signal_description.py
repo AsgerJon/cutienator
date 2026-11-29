@@ -12,10 +12,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QSysInfo
+from ..QtCore import QHash, QList, QSysInfo
 from . import QtCanBus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -73,9 +75,6 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     MultiplexSignalValues &multiplexorSignals)': names
     'QCanSignalDescription::MultiplexSignalValues', which has no cute class
     yet.
-  - Qt's 'void QCanSignalDescription::addMultiplexSignal(const QString &name,
-    const MultiplexValues &ranges)': names
-    'QCanSignalDescription::MultiplexValues', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -118,8 +117,10 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QCanSignalDescription::MultiplexValueRange that
     has a ritual and that Python can call so far, 4 names in all: '__eq__',
-    '__ne__', '__rlshift__', 'debugStreaming'. None can be made from Python:
-    one comes out of a function of another class that gives one back.
+    '__ne__', '__rlshift__', 'debugStreaming'. It can be made from Python, in
+    2 ways; see '__init__'. The data members of Qt's
+    QCanSignalDescription::MultiplexValueRange that Python can read are
+    attributes, 2 in all: 'minimum', 'maximum'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -216,6 +217,14 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QCanSignalDescription::MultiplexValueRange,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    minimum = Field()
+    maximum = Field()
 
     #  Virtual Variables
 
@@ -223,9 +232,77 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @minimum.GET
+    def _getMinimum(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QCanSignalDescription::MultiplexValueRange::minimum' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QCanSignalDescription::MultiplexValueRange. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVariant
+      #      QCanSignalDescription::MultiplexValueRange::minimum
+      address = self.uglySide.call(
+          'ritual_get_21QCanSignalDescription19MultiplexValueRange7minimum',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @maximum.GET
+    def _getMaximum(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      QCanSignalDescription::MultiplexValueRange::maximum' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QCanSignalDescription::MultiplexValueRange. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVariant
+      #      QCanSignalDescription::MultiplexValueRange::maximum
+      address = self.uglySide.call(
+          'ritual_get_21QCanSignalDescription19MultiplexValueRange7maximum',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @minimum.SET
+    def _setMinimum(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QCanSignalDescription::MultiplexValueRange::minimum'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('minimum', value, QVariant)
+      #  writes the data member QVariant
+      #      QCanSignalDescription::MultiplexValueRange::minimum
+      self.uglySide.call(
+          'ritual_set_21QCanSignalDescription19MultiplexValueRange7minimum',
+          self._valueOf(value),
+      )
+
+    @maximum.SET
+    def _setMaximum(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      QCanSignalDescription::MultiplexValueRange::maximum'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('maximum', value, QVariant)
+      #  writes the data member QVariant
+      #      QCanSignalDescription::MultiplexValueRange::maximum
+      self.uglySide.call(
+          'ritual_set_21QCanSignalDescription19MultiplexValueRange7maximum',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -234,6 +311,18 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> MultiplexValueRange:
+      """
+      Gives a new QCanSignalDescription::MultiplexValueRange made by Qt's
+      copy constructor: a C++ QCanSignalDescription::MultiplexValueRange of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QCanSignalDescription.MultiplexValueRange(self)
+
+    def __deepcopy__(self, memo: dict) -> MultiplexValueRange:
+      """As '__copy__': C++ copies a QCanSignalDescription::MultiplexValueRange whole."""
+      return QCanSignalDescription.MultiplexValueRange(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QCanSignalDescription.MultiplexValueRange) -> bool:
@@ -343,6 +432,52 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanSignalDescription::MultiplexValueRange::MultiplexValueRange()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcansignaldescription-multiplexvaluerange.html
+      """
+      #  QCanSignalDescription::MultiplexValueRange::MultiplexValueRange()
+      self._noteCreation(
+          QCanSignalDescription.MultiplexValueRange, lambda: Rituals.call(
+              'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QCanSignalDescription.MultiplexValueRange,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QCanSignalDescription::MultiplexValueRange::MultiplexValueRange(const
+      QCanSignalDescription::MultiplexValueRange &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qcansignaldescription-multiplexvaluerange.html
+
+      Parameters
+      ----------
+
+      other : QCanSignalDescription.MultiplexValueRange
+        Passed on as a value: Qt reads the C++
+        QCanSignalDescription::MultiplexValueRange, which stays Python's own.
+      """
+      #  QCanSignalDescription::MultiplexValueRange::MultiplexValueRange(
+      #      const QCanSignalDescription::MultiplexValueRange &other)
+      self._noteCreation(
+          QCanSignalDescription.MultiplexValueRange, lambda: Rituals.call(
+              'ritual_ZN21QCanSignalDescription19MultiplexValueRangeC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,6 +497,20 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QCanSignalDescription::MultiplexValueRange>': the list of
+  #  QCanSignalDescription::MultiplexValueRange, which
+  #  'QList[MultiplexValueRange]' gives. It is made here, so that there is
+  #  one as soon as there can be a
+  #  QCanSignalDescription::MultiplexValueRange.
+  QList.createKind(
+      MultiplexValueRange, 'value',
+      make='ritual_list_make_QCanSignalDescription__MultiplexValueRange',
+      add='ritual_list_add_QCanSignalDescription__MultiplexValueRange',
+      size='ritual_list_size_QCanSignalDescription__MultiplexValueRange',
+      at='ritual_list_at_QCanSignalDescription__MultiplexValueRange',
+      drop='ritual_list_drop_QCanSignalDescription__MultiplexValueRange',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -947,6 +1096,18 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanSignalDescription:
+    """
+    Gives a new QCanSignalDescription made by Qt's copy constructor: a C++
+    QCanSignalDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanSignalDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanSignalDescription:
+    """As '__copy__': C++ copies a QCanSignalDescription whole."""
+    return QCanSignalDescription(self)
+
   @overload(QDebug)
   def __rlshift__(self, dbg: QDebug) -> QDebug:
     """
@@ -1080,6 +1241,38 @@ class QCanSignalDescription(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QCanSignalDescription21clearMultiplexSignalsEv',
     )
 
+  @overload(str, QList[MultiplexValueRange])
+  def addMultiplexSignal(
+      self,
+      name: str,
+      ranges: QList[MultiplexValueRange],
+  ) -> None:
+    """
+    Calls Qt's 'void QCanSignalDescription::addMultiplexSignal(const QString
+    &name, const MultiplexValues &ranges)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcansignaldescription.html#addMultiplexSignal
+
+    Parameters
+    ----------
+
+    name : str
+      Passed on as it is: a QString is made of it for the call.
+
+    ranges : QList[MultiplexValueRange]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QCanSignalDescription::addMultiplexSignal(const QString &name,
+    #      const MultiplexValues &ranges)
+    self.uglySide.call(
+        'ritual_ZN21QCanSignalDescription18addMultiplexSignalERK7QStringRK5'
+        'QListINS_19MultiplexValueRangeEE',
+        name, self._valueOf(ranges),
+    )
+
   @overload(str, QVariant)
   def addMultiplexSignal(self, name: str, value: QVariant) -> None:
     """
@@ -1145,4 +1338,20 @@ QList.createKind(
     size='ritual_list_size_QCanSignalDescription',
     at='ritual_list_at_QCanSignalDescription',
     drop='ritual_list_drop_QCanSignalDescription',
+)
+
+
+#  Qt's 'QHash<QString, QCanSignalDescription>': the QHash from text to
+#  QCanSignalDescription, which 'QHash[str, QCanSignalDescription]' gives. It
+#  is completed here, in the file of the class of its values.
+QHash.createKind(
+    str, QCanSignalDescription, 'value',
+    make='ritual_map_make_QHash_QString_QCanSignalDescription',
+    put='ritual_map_put_QHash_QString_QCanSignalDescription',
+    size='ritual_map_size_QHash_QString_QCanSignalDescription',
+    key='ritual_map_key_QHash_QString_QCanSignalDescription',
+    value='ritual_map_value_QHash_QString_QCanSignalDescription',
+    has='ritual_map_has_QHash_QString_QCanSignalDescription',
+    get='ritual_map_get_QHash_QString_QCanSignalDescription',
+    drop='ritual_map_drop_QHash_QString_QCanSignalDescription',
 )

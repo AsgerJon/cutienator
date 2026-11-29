@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QStringList
+from ..QtCore import QHash, QList, QStringList
 from . import QSvgStyleProperty
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -71,7 +73,13 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   'markerEndId', 'setMarkerEndId', 'hasMarkerEnd', 'hasAnyMarker',
   'requiresGroupRendering', 'shouldDrawNode', 'style', 'filterRegion',
   'strokeWidth', 'initPainter'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QSvgNode that Python can read are attributes, 17 in all:
+  'm_animatedStyle', 'm_parent', 'm_requiredFeatures',
+  'm_requiredExtensions', 'm_requiredLanguages', 'm_requiredFormats',
+  'm_requiredFonts', 'm_id', 'm_class', 'm_maskId', 'm_filterId',
+  'm_markerStartId', 'm_markerMidId', 'm_markerEndId', 'm_cachedBounds',
+  'm_displayMode', 'm_visible'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -292,12 +300,203 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgNode, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_animatedStyle = Field()
+  m_parent = Field()
+  m_requiredFeatures = Field()
+  m_requiredExtensions = Field()
+  m_requiredLanguages = Field()
+  m_requiredFormats = Field()
+  m_requiredFonts = Field()
+  m_id = Field()
+  m_class = Field()
+  m_maskId = Field()
+  m_filterId = Field()
+  m_markerStartId = Field()
+  m_markerMidId = Field()
+  m_markerEndId = Field()
+  m_cachedBounds = Field()
+  m_displayMode = Field()
+  m_visible = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animatedStyle.GET
+  def _getM_animatedStyle(self) -> QSvgAnimatedStyle:
+    """
+    Reads Qt's data member 'QSvgAnimatedStyle QSvgNode::m_animatedStyle' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSvgAnimatedStyle QSvgNode::m_animatedStyle
+    address = self.uglySide.call('ritual_get_8QSvgNode15m_animatedStyle')
+    from . import QSvgAnimatedStyle
+    return QSvgAnimatedStyle._cuteInside(address, self)
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QSvgNode]:
+    """
+    Reads Qt's data member 'QSvgNode * QSvgNode::m_parent'.
+    """
+    #  reads the data member QSvgNode * QSvgNode::m_parent
+    address = self.uglySide.call('ritual_get_8QSvgNode8m_parent')
+    return QSvgNode._cuteAt(address)
+
+  @m_requiredFeatures.GET
+  def _getM_requiredFeatures(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSvgNode::m_requiredFeatures' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QSvgNode::m_requiredFeatures
+    address = self.uglySide.call('ritual_get_8QSvgNode18m_requiredFeatures')
+    return QStringList._cuteInside(address, self)
+
+  @m_requiredExtensions.GET
+  def _getM_requiredExtensions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSvgNode::m_requiredExtensions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QSvgNode::m_requiredExtensions
+    address = self.uglySide.call(
+        'ritual_get_8QSvgNode20m_requiredExtensions',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_requiredLanguages.GET
+  def _getM_requiredLanguages(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSvgNode::m_requiredLanguages' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QSvgNode::m_requiredLanguages
+    address = self.uglySide.call('ritual_get_8QSvgNode19m_requiredLanguages')
+    return QStringList._cuteInside(address, self)
+
+  @m_requiredFormats.GET
+  def _getM_requiredFormats(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSvgNode::m_requiredFormats' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QSvgNode::m_requiredFormats
+    address = self.uglySide.call('ritual_get_8QSvgNode17m_requiredFormats')
+    return QStringList._cuteInside(address, self)
+
+  @m_requiredFonts.GET
+  def _getM_requiredFonts(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QSvgNode::m_requiredFonts' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QSvgNode::m_requiredFonts
+    address = self.uglySide.call('ritual_get_8QSvgNode15m_requiredFonts')
+    return QStringList._cuteInside(address, self)
+
+  @m_id.GET
+  def _getM_id(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_id'.
+    """
+    #  reads the data member QString QSvgNode::m_id
+    return self.uglySide.call('ritual_get_8QSvgNode4m_id')
+
+  @m_class.GET
+  def _getM_class(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_class'.
+    """
+    #  reads the data member QString QSvgNode::m_class
+    return self.uglySide.call('ritual_get_8QSvgNode7m_class')
+
+  @m_maskId.GET
+  def _getM_maskId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_maskId'.
+    """
+    #  reads the data member QString QSvgNode::m_maskId
+    return self.uglySide.call('ritual_get_8QSvgNode8m_maskId')
+
+  @m_filterId.GET
+  def _getM_filterId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_filterId'.
+    """
+    #  reads the data member QString QSvgNode::m_filterId
+    return self.uglySide.call('ritual_get_8QSvgNode10m_filterId')
+
+  @m_markerStartId.GET
+  def _getM_markerStartId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_markerStartId'.
+    """
+    #  reads the data member QString QSvgNode::m_markerStartId
+    return self.uglySide.call('ritual_get_8QSvgNode15m_markerStartId')
+
+  @m_markerMidId.GET
+  def _getM_markerMidId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_markerMidId'.
+    """
+    #  reads the data member QString QSvgNode::m_markerMidId
+    return self.uglySide.call('ritual_get_8QSvgNode13m_markerMidId')
+
+  @m_markerEndId.GET
+  def _getM_markerEndId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgNode::m_markerEndId'.
+    """
+    #  reads the data member QString QSvgNode::m_markerEndId
+    return self.uglySide.call('ritual_get_8QSvgNode13m_markerEndId')
+
+  @m_cachedBounds.GET
+  def _getM_cachedBounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgNode::m_cachedBounds' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSvgNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgNode::m_cachedBounds
+    address = self.uglySide.call('ritual_get_8QSvgNode14m_cachedBounds')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_displayMode.GET
+  def _getM_displayMode(self) -> DisplayMode:
+    """
+    Reads Qt's data member 'QSvgNode::DisplayMode QSvgNode::m_displayMode'.
+    """
+    #  reads the data member DisplayMode QSvgNode::m_displayMode
+    return QSvgNode.DisplayMode(self.uglySide.call(
+        'ritual_get_8QSvgNode13m_displayMode',
+    ))
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgNode::m_visible'.
+    """
+    #  reads the data member bool QSvgNode::m_visible
+    return self.uglySide.call('ritual_get_8QSvgNode9m_visible')
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -1047,6 +1246,221 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_animatedStyle.SET
+  def _setM_animatedStyle(self, value: QSvgAnimatedStyle) -> None:
+    """
+    Writes Qt's data member 'QSvgAnimatedStyle QSvgNode::m_animatedStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgAnimatedStyle
+    if not isinstance(value, QSvgAnimatedStyle):
+      raise TypeException('m_animatedStyle', value, QSvgAnimatedStyle)
+    #  writes the data member QSvgAnimatedStyle QSvgNode::m_animatedStyle
+    self.uglySide.call(
+        'ritual_set_8QSvgNode15m_animatedStyle', self._valueOf(value),
+    )
+
+  @m_parent.SET
+  def _setM_parent(self, value: QSvgNode) -> None:
+    """
+    Writes Qt's data member 'QSvgNode * QSvgNode::m_parent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSvgNode, NoneType)):
+      raise TypeException('m_parent', value, QSvgNode, NoneType)
+    #  writes the data member QSvgNode * QSvgNode::m_parent
+    self.uglySide.call(
+        'ritual_set_8QSvgNode8m_parent', self._addressOf(value),
+    )
+
+  @m_requiredFeatures.SET
+  def _setM_requiredFeatures(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSvgNode::m_requiredFeatures'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_requiredFeatures', value, QStringList)
+    #  writes the data member QStringList QSvgNode::m_requiredFeatures
+    self.uglySide.call(
+        'ritual_set_8QSvgNode18m_requiredFeatures', self._valueOf(value),
+    )
+
+  @m_requiredExtensions.SET
+  def _setM_requiredExtensions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSvgNode::m_requiredExtensions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_requiredExtensions', value, QStringList)
+    #  writes the data member QStringList QSvgNode::m_requiredExtensions
+    self.uglySide.call(
+        'ritual_set_8QSvgNode20m_requiredExtensions', self._valueOf(value),
+    )
+
+  @m_requiredLanguages.SET
+  def _setM_requiredLanguages(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSvgNode::m_requiredLanguages'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_requiredLanguages', value, QStringList)
+    #  writes the data member QStringList QSvgNode::m_requiredLanguages
+    self.uglySide.call(
+        'ritual_set_8QSvgNode19m_requiredLanguages', self._valueOf(value),
+    )
+
+  @m_requiredFormats.SET
+  def _setM_requiredFormats(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSvgNode::m_requiredFormats'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_requiredFormats', value, QStringList)
+    #  writes the data member QStringList QSvgNode::m_requiredFormats
+    self.uglySide.call(
+        'ritual_set_8QSvgNode17m_requiredFormats', self._valueOf(value),
+    )
+
+  @m_requiredFonts.SET
+  def _setM_requiredFonts(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QSvgNode::m_requiredFonts'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_requiredFonts', value, QStringList)
+    #  writes the data member QStringList QSvgNode::m_requiredFonts
+    self.uglySide.call(
+        'ritual_set_8QSvgNode15m_requiredFonts', self._valueOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_id'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_id', value, str)
+    #  writes the data member QString QSvgNode::m_id
+    self.uglySide.call('ritual_set_8QSvgNode4m_id', value)
+
+  @m_class.SET
+  def _setM_class(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_class'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_class', value, str)
+    #  writes the data member QString QSvgNode::m_class
+    self.uglySide.call('ritual_set_8QSvgNode7m_class', value)
+
+  @m_maskId.SET
+  def _setM_maskId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_maskId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_maskId', value, str)
+    #  writes the data member QString QSvgNode::m_maskId
+    self.uglySide.call('ritual_set_8QSvgNode8m_maskId', value)
+
+  @m_filterId.SET
+  def _setM_filterId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_filterId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filterId', value, str)
+    #  writes the data member QString QSvgNode::m_filterId
+    self.uglySide.call('ritual_set_8QSvgNode10m_filterId', value)
+
+  @m_markerStartId.SET
+  def _setM_markerStartId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_markerStartId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_markerStartId', value, str)
+    #  writes the data member QString QSvgNode::m_markerStartId
+    self.uglySide.call('ritual_set_8QSvgNode15m_markerStartId', value)
+
+  @m_markerMidId.SET
+  def _setM_markerMidId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_markerMidId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_markerMidId', value, str)
+    #  writes the data member QString QSvgNode::m_markerMidId
+    self.uglySide.call('ritual_set_8QSvgNode13m_markerMidId', value)
+
+  @m_markerEndId.SET
+  def _setM_markerEndId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgNode::m_markerEndId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_markerEndId', value, str)
+    #  writes the data member QString QSvgNode::m_markerEndId
+    self.uglySide.call('ritual_set_8QSvgNode13m_markerEndId', value)
+
+  @m_cachedBounds.SET
+  def _setM_cachedBounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgNode::m_cachedBounds'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_cachedBounds', value, QRectF)
+    #  writes the data member QRectF QSvgNode::m_cachedBounds
+    self.uglySide.call(
+        'ritual_set_8QSvgNode14m_cachedBounds', self._valueOf(value),
+    )
+
+  @m_displayMode.SET
+  def _setM_displayMode(self, value: DisplayMode) -> None:
+    """
+    Writes Qt's data member 'QSvgNode::DisplayMode QSvgNode::m_displayMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgNode.DisplayMode):
+      raise TypeException('m_displayMode', value, QSvgNode.DisplayMode)
+    #  writes the data member DisplayMode QSvgNode::m_displayMode
+    self.uglySide.call('ritual_set_8QSvgNode13m_displayMode', value.value)
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgNode::m_visible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QSvgNode::m_visible
+    self.uglySide.call('ritual_set_8QSvgNode9m_visible', value)
+
   @overload(QStringList)
   def setRequiredFeatures(self, lst: QStringList) -> None:
     """
@@ -1793,3 +2207,32 @@ class QSvgNode(CuteMixin, metaclass=MetaCute):
         "QSvgNode::boundsOnStroke(QPainter *p, const QPainterPath &path, "
         "qreal width, BoundsMode mode)': names the enum "
         "'QSvgNode::BoundsMode', whose class cannot be named here.")
+
+
+#  Qt's 'QList<QSvgNode *>': the list of QSvgNode, which 'QList[QSvgNode]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QSvgNode.
+QList.createKind(
+    QSvgNode, 'address',
+    make='ritual_list_make_QSvgNode_ptr',
+    add='ritual_list_add_QSvgNode_ptr',
+    size='ritual_list_size_QSvgNode_ptr',
+    at='ritual_list_at_QSvgNode_ptr',
+    drop='ritual_list_drop_QSvgNode_ptr',
+)
+
+
+#  Qt's 'QHash<QString, QSvgNode *>': the QHash from text to QSvgNode, which
+#  'QHash[str, QSvgNode]' gives. It is completed here, in the file of the
+#  class of its values.
+QHash.createKind(
+    str, QSvgNode, 'address',
+    make='ritual_map_make_QHash_QString_QSvgNode_ptr',
+    put='ritual_map_put_QHash_QString_QSvgNode_ptr',
+    size='ritual_map_size_QHash_QString_QSvgNode_ptr',
+    key='ritual_map_key_QHash_QString_QSvgNode_ptr',
+    value='ritual_map_value_QHash_QString_QSvgNode_ptr',
+    has='ritual_map_has_QHash_QString_QSvgNode_ptr',
+    get='ritual_map_get_QHash_QString_QSvgNode_ptr',
+    drop='ritual_map_drop_QHash_QString_QSvgNode_ptr',
+)

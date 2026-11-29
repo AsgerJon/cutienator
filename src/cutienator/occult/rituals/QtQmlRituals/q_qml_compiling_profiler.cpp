@@ -26,3 +26,19 @@ void ritual_ZN21QQmlCompilingProfilerD1Ev(QQmlCompilingProfiler *self) {
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlCompilingProfiler::QQmlCompilingProfiler(const QQmlCompilingProfiler
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlCompilingProfiler *ritual_ZN21QQmlCompilingProfilerC1ERKS_(
+    const QQmlCompilingProfiler *other) {
+  return new QQmlCompilingProfiler(*other);
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

@@ -54,3 +54,37 @@ void ritual_ZN14DomConnections20setElementConnectionERK5QListIP13DomConnectionE(
     const QList<DomConnection *> *a) {
   self->setElementConnection(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomConnections::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14DomConnections10m_children(DomConnections *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomConnections::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomConnections10m_children(
+    DomConnections *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomConnection *> DomConnections::m_connection
+extern "C" Q_DECL_EXPORT
+QList<DomConnection *> *ritual_get_14DomConnections12m_connection(
+    DomConnections *self) {
+  return &self->m_connection;
+}
+
+//  writes the data member QList<DomConnection *>
+//      DomConnections::m_connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_14DomConnections12m_connection(
+    DomConnections *self,
+    const QList<DomConnection *> *value) {
+  self->m_connection = *value;
+}

@@ -7,6 +7,14 @@
   "sigils": {
     "ritual_ZN23QScxmlExecutableContent5Raise4kindEv": ["int"],
     "ritual_ZNK23QScxmlExecutableContent5Raise4sizeEv": ["int", "address"],
-    "ritual_ZN23QScxmlExecutableContent5RaiseD1Ev": ["nothing", "address"]
+    "ritual_ZN23QScxmlExecutableContent5RaiseD1Ev": ["nothing", "address"],
+    "ritual_ZN23QScxmlExecutableContent5RaiseC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent5RaiseC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent5Raise5event": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent5Raise5event": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQuickSplitHandleAttachedForeign(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class QQuickSplitHandleAttachedForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickSplitHandleAttachedForeign yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQuickSplitHandleAttachedForeign yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +53,7 @@ class QQuickSplitHandleAttachedForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -108,9 +111,64 @@ class QQuickSplitHandleAttachedForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickSplitHandleAttachedForeign:
+    """
+    Gives a new QQuickSplitHandleAttachedForeign made by Qt's copy
+    constructor: a C++ QQuickSplitHandleAttachedForeign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQuickSplitHandleAttachedForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickSplitHandleAttachedForeign:
+    """As '__copy__': C++ copies a QQuickSplitHandleAttachedForeign whole."""
+    return QQuickSplitHandleAttachedForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickSplitHandleAttachedForeign::QQuickSplitHandleAttachedForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksplithandleattachedforeign.html
+    """
+    #  QQuickSplitHandleAttachedForeign::QQuickSplitHandleAttachedForeign()
+    self._noteCreation(
+        QQuickSplitHandleAttachedForeign, lambda: Rituals.call(
+            'ritual_ZN32QQuickSplitHandleAttachedForeignC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickSplitHandleAttachedForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickSplitHandleAttachedForeign::QQuickSplitHandleAttachedForeign(const
+    QQuickSplitHandleAttachedForeign &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksplithandleattachedforeign.html
+
+    Parameters
+    ----------
+
+    other : QQuickSplitHandleAttachedForeign
+      Passed on as a value: Qt reads the C++
+      QQuickSplitHandleAttachedForeign, which stays Python's own.
+    """
+    #  QQuickSplitHandleAttachedForeign::
+    #      QQuickSplitHandleAttachedForeign(const
+    #      QQuickSplitHandleAttachedForeign &other)
+    self._noteCreation(
+        QQuickSplitHandleAttachedForeign, lambda: Rituals.call(
+            'ritual_ZN32QQuickSplitHandleAttachedForeignC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

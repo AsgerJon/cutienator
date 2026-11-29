@@ -67,6 +67,44 @@
     ],
     "ritual_ZN20QCharacterController8shapeHitEP20QAbstractPhysicsNodeRK9QVector3DS4_S4_": [
       "nothing", "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_20QCharacterController10m_movement": ["address", "address"],
+    "ritual_set_20QCharacterController10m_movement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCharacterController9m_gravity": ["address", "address"],
+    "ritual_set_20QCharacterController9m_gravity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCharacterController15m_midAirControl": ["bool", "address"],
+    "ritual_set_20QCharacterController15m_midAirControl": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCharacterController18m_freeFallVelocity": [
+      "address", "address"
+    ],
+    "ritual_set_20QCharacterController18m_freeFallVelocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCharacterController18m_teleportPosition": [
+      "address", "address"
+    ],
+    "ritual_set_20QCharacterController18m_teleportPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCharacterController10m_teleport": ["bool", "address"],
+    "ritual_set_20QCharacterController10m_teleport": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QCharacterController12m_collisions": ["int", "address"],
+    "ritual_set_20QCharacterController12m_collisions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCharacterController24m_enableShapeHitCallback": [
+      "bool", "address"
+    ],
+    "ritual_set_20QCharacterController24m_enableShapeHitCallback": [
+      "nothing", "address", "bool"
     ]
   }
 }

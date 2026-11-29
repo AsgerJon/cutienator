@@ -36,3 +36,69 @@ void ritual_ZN19QCtfTracePointEventD1Ev(QCtfTracePointEvent *self) {
 }
 
 #endif  // QT_CONFIG(ctf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ctf)
+
+//  QCtfTracePointEvent::QCtfTracePointEvent(const QCtfTracePointEvent
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCtfTracePointEvent *ritual_ZN19QCtfTracePointEventC1ERKS_(
+    const QCtfTracePointEvent *other) {
+  return new QCtfTracePointEvent(*other);
+}
+
+//  reads the data member const QCtfTracePointProvider &
+//      QCtfTracePointEvent::provider
+extern "C" Q_DECL_EXPORT
+QCtfTracePointProvider *ritual_get_19QCtfTracePointEvent8provider(
+    QCtfTracePointEvent *self) {
+  return new QCtfTracePointProvider(self->provider);
+}
+
+//  reads the data member const QString QCtfTracePointEvent::eventName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QCtfTracePointEvent9eventName(
+    QCtfTracePointEvent *self) {
+  return new QString(self->eventName);
+}
+
+//  reads the data member const QString QCtfTracePointEvent::metadata
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QCtfTracePointEvent8metadata(
+    QCtfTracePointEvent *self) {
+  return new QString(self->metadata);
+}
+
+//  reads the data member const int QCtfTracePointEvent::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QCtfTracePointEvent4size(QCtfTracePointEvent *self) {
+  return self->size;
+}
+
+//  reads the data member const bool QCtfTracePointEvent::variableSize
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QCtfTracePointEvent12variableSize(
+    QCtfTracePointEvent *self) {
+  return self->variableSize;
+}
+
+//  reads the data member QCtfTracePointPrivate * QCtfTracePointEvent::d
+extern "C" Q_DECL_EXPORT
+QCtfTracePointPrivate *ritual_get_19QCtfTracePointEvent1d(
+    QCtfTracePointEvent *self) {
+  return self->d;
+}
+
+//  writes the data member QCtfTracePointPrivate * QCtfTracePointEvent::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCtfTracePointEvent1d(
+    QCtfTracePointEvent *self,
+    QCtfTracePointPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(ctf)

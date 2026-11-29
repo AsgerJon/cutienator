@@ -20,6 +20,12 @@
       "address", "address"
     ],
     "ritual_ZNK3QV44Heap14QmlListWrapper8propertyEv": ["address", "address"],
-    "ritual_ZN3QV44Heap14QmlListWrapper8propertyEv": ["address", "address"]
+    "ritual_ZN3QV44Heap14QmlListWrapper8propertyEv": ["address", "address"],
+    "ritual_get_3QV44Heap14QmlListWrapper14m_propertyType": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap14QmlListWrapper14m_propertyType": [
+      "nothing", "address", "address"
+    ]
   }
 }

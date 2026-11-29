@@ -11,6 +11,8 @@
     "ritual_ZN19QRenderStateForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QRenderStateForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QRenderStateForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QRenderStateForeignC1Ev": ["address"],
+    "ritual_ZN19QRenderStateForeignC1ERKS_": ["address", "address"]
   }
 }

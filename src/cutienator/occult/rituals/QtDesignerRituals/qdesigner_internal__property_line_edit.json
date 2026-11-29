@@ -43,6 +43,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal16PropertyLineEdit16contextMenuEventEP17QContextMenuEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16PropertyLineEdit13m_wantNewLine": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal16PropertyLineEdit13m_wantNewLine": [
+      "nothing", "address", "bool"
     ]
   }
 }

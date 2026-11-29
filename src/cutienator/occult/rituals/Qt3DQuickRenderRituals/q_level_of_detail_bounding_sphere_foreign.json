@@ -10,6 +10,10 @@
     ],
     "ritual_ZN35QLevelOfDetailBoundingSphereForeignD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35QLevelOfDetailBoundingSphereForeignC1Ev": ["address"],
+    "ritual_ZN35QLevelOfDetailBoundingSphereForeignC1ERKS_": [
+      "address", "address"
     ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -59,7 +60,7 @@ class QQuickFontValueType(QFont):
   'setKerning', 'preferShaping', 'setPreferShaping', 'features',
   'setFeatures', 'variableAxes', 'setVariableAxes', 'contextFontMerging',
   'setContextFontMerging', 'preferTypoLineMetrics',
-  'setPreferTypoLineMetrics'. It can be made from Python, in 2 ways; see
+  'setPreferTypoLineMetrics'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -76,7 +77,7 @@ class QQuickFontValueType(QFont):
   What has no ritual
   ------------------
 
-  3 of the 50 functions Qt declares: 3 not a gap.
+  3 of the 51 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -823,6 +824,18 @@ class QQuickFontValueType(QFont):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickFontValueType:
+    """
+    Gives a new QQuickFontValueType made by Qt's copy constructor: a C++
+    QQuickFontValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickFontValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickFontValueType:
+    """As '__copy__': C++ copies a QQuickFontValueType whole."""
+    return QQuickFontValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -840,6 +853,29 @@ class QQuickFontValueType(QFont):
     #  QQuickFontValueType::QQuickFontValueType()
     self._noteCreation(QQuickFontValueType, lambda: Rituals.call(
         'ritual_ZN19QQuickFontValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickFontValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickFontValueType::QQuickFontValueType(const QQuickFontValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickfontvaluetype.html#QQuickFontValueType
+
+    Parameters
+    ----------
+
+    other : QQuickFontValueType
+      Passed on as a value: Qt reads the C++ QQuickFontValueType, which stays
+      Python's own.
+    """
+    #  QQuickFontValueType::QQuickFontValueType(const QQuickFontValueType
+    #      &other)
+    self._noteCreation(QQuickFontValueType, lambda: Rituals.call(
+        'ritual_ZN19QQuickFontValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QFont)

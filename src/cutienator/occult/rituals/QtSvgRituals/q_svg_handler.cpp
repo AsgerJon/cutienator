@@ -270,3 +270,145 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QSvgHandler12resolveNodesEv(QSvgHandler *self) {
   self->resolveNodes();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtSvg/6.12.0/QtSvg/private/qsvgnode_p.h>
+#include <QtSvg/6.12.0/QtSvg/private/qsvgstyle_p.h>
+#include <QtSvg/6.12.0/QtSvg/private/qsvgcsshandler_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QSvgNode *> QSvgHandler::m_toBeResolved
+extern "C" Q_DECL_EXPORT
+QList<QSvgNode *> *ritual_get_11QSvgHandler14m_toBeResolved(
+    QSvgHandler *self) {
+  return &self->m_toBeResolved;
+}
+
+//  writes the data member QList<QSvgNode *> QSvgHandler::m_toBeResolved
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler14m_toBeResolved(
+    QSvgHandler *self,
+    const QList<QSvgNode *> *value) {
+  self->m_toBeResolved = *value;
+}
+
+//  reads the data member QList<QSvgStyleProperty *>
+//      QSvgHandler::m_unresolvedStyles
+extern "C" Q_DECL_EXPORT
+QList<QSvgStyleProperty *> *ritual_get_11QSvgHandler18m_unresolvedStyles(
+    QSvgHandler *self) {
+  return &self->m_unresolvedStyles;
+}
+
+//  writes the data member QList<QSvgStyleProperty *>
+//      QSvgHandler::m_unresolvedStyles
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler18m_unresolvedStyles(
+    QSvgHandler *self,
+    const QList<QSvgStyleProperty *> *value) {
+  self->m_unresolvedStyles = *value;
+}
+
+//  reads the data member QGuiSvg::LengthType QSvgHandler::m_defaultCoords
+extern "C" Q_DECL_EXPORT
+QGuiSvg::LengthType ritual_get_11QSvgHandler15m_defaultCoords(
+    QSvgHandler *self) {
+  return self->m_defaultCoords;
+}
+
+//  writes the data member QGuiSvg::LengthType QSvgHandler::m_defaultCoords
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler15m_defaultCoords(
+    QSvgHandler *self,
+    QGuiSvg::LengthType value) {
+  self->m_defaultCoords = value;
+}
+
+//  reads the data member int QSvgHandler::m_animEnd
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QSvgHandler9m_animEnd(QSvgHandler *self) {
+  return self->m_animEnd;
+}
+
+//  writes the data member int QSvgHandler::m_animEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler9m_animEnd(QSvgHandler *self, int value) {
+  self->m_animEnd = value;
+}
+
+//  reads the data member QXmlStreamReader *const QSvgHandler::xml
+extern "C" Q_DECL_EXPORT
+QXmlStreamReader *ritual_get_11QSvgHandler3xml(QSvgHandler *self) {
+  return self->xml;
+}
+
+#if !defined(QT_NO_CSSPARSER)
+//  reads the data member bool QSvgHandler::m_inStyle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QSvgHandler9m_inStyle(QSvgHandler *self) {
+  return self->m_inStyle;
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+
+#if !defined(QT_NO_CSSPARSER)
+//  writes the data member bool QSvgHandler::m_inStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler9m_inStyle(QSvgHandler *self, bool value) {
+  self->m_inStyle = value;
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+
+#if !defined(QT_NO_CSSPARSER)
+//  reads the data member QSvgCssHandler QSvgHandler::m_cssHandler
+extern "C" Q_DECL_EXPORT
+QSvgCssHandler *ritual_get_11QSvgHandler12m_cssHandler(QSvgHandler *self) {
+  return &self->m_cssHandler;
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+
+#if !defined(QT_NO_CSSPARSER)
+//  writes the data member QSvgCssHandler QSvgHandler::m_cssHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler12m_cssHandler(
+    QSvgHandler *self,
+    const QSvgCssHandler *value) {
+  self->m_cssHandler = *value;
+}
+#endif  // !defined(QT_NO_CSSPARSER)
+
+//  reads the data member QPen QSvgHandler::m_defaultPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_11QSvgHandler12m_defaultPen(QSvgHandler *self) {
+  return &self->m_defaultPen;
+}
+
+//  writes the data member QPen QSvgHandler::m_defaultPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgHandler12m_defaultPen(
+    QSvgHandler *self,
+    const QPen *value) {
+  self->m_defaultPen = *value;
+}
+
+//  reads the data member const bool QSvgHandler::m_ownsReader
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QSvgHandler12m_ownsReader(QSvgHandler *self) {
+  return self->m_ownsReader;
+}
+
+//  reads the data member const QtSvg::Options QSvgHandler::m_options
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QSvgHandler9m_options(QSvgHandler *self) {
+  return static_cast<int>(self->m_options.toInt());
+}
+
+//  reads the data member const QtSvg::AnimatorType
+//      QSvgHandler::m_animatorType
+extern "C" Q_DECL_EXPORT
+QtSvg::AnimatorType ritual_get_11QSvgHandler14m_animatorType(
+    QSvgHandler *self) {
+  return self->m_animatorType;
+}

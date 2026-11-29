@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,6 +44,12 @@ class ErrorPrototype(QV4.Object):
   be made from Python: one comes out of a function of another class that
   gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -55,6 +61,9 @@ class ErrorPrototype(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::ErrorPrototype.
+  - Each name of Qt's QV4::ErrorPrototype that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,6 +156,19 @@ class ErrorPrototype(QV4.Object):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::ErrorPrototype::ErrorPrototype()': the compiler refuses its
+    ritual as it would be written here: call to implicitly-deleted default
+    constructor of 'QV4::ErrorPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.ErrorPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::ErrorPrototype::ErrorPrototype()': the compiler refuses its "
+        "ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::ErrorPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

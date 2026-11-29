@@ -50,6 +50,8 @@ class QColormap(CuteMixin, metaclass=MetaCute):
     QColormap by it, and has no other use for it.
   - Qt's 'QColormap &QColormap::operator=(const QColormap &colormap)':
     assignment: Python binds a name and has no operator for it.
+  - Qt's 'reads the data member QColormapPrivate * QColormap::d': gives
+    'QColormapPrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -252,6 +254,17 @@ class QColormap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColormap:
+    """
+    Gives a new QColormap made by Qt's copy constructor: a C++ QColormap of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QColormap(self)
+
+  def __deepcopy__(self, memo: dict) -> QColormap:
+    """As '__copy__': C++ copies a QColormap whole."""
+    return QColormap(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

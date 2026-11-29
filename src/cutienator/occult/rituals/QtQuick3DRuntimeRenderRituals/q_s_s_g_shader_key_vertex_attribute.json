@@ -18,6 +18,7 @@
     "ritual_ZN28QSSGShaderKeyVertexAttribute10fromStringERK10QByteArray11QSSGDataRefIjE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN28QSSGShaderKeyVertexAttributeD1Ev": ["nothing", "address"]
+    "ritual_ZN28QSSGShaderKeyVertexAttributeD1Ev": ["nothing", "address"],
+    "ritual_ZN28QSSGShaderKeyVertexAttributeC1ERKS_": ["address", "address"]
   }
 }

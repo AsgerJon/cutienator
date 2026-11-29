@@ -21,6 +21,9 @@
     "ritual_ZN16QSSGRenderCamera13Magnification11setVerticalEf": [
       "nothing", "address", "float"
     ],
-    "ritual_ZN16QSSGRenderCamera13MagnificationD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGRenderCamera13MagnificationD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGRenderCamera13MagnificationC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

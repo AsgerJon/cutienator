@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -42,7 +45,9 @@ class QAbstractPhysicalDevicePrivate(Qt3DCore.QNodePrivate):
   Every function of Qt's Qt3DInput::QAbstractPhysicalDevicePrivate that has a
   ritual and that Python can call so far, 3 names in all: 'q_func',
   'postAxisEvent', 'postButtonEvent'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  Qt3DInput::QAbstractPhysicalDevicePrivate that Python can read are
+  attributes, 1 in all: 'm_axisSettings'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,13 @@ class QAbstractPhysicalDevicePrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAbstractPhysicalDevicePrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_axisSettings = Field()
 
   #  Virtual Variables
 
@@ -97,9 +109,46 @@ class QAbstractPhysicalDevicePrivate(Qt3DCore.QNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_axisSettings.GET
+  def _getM_axisSettings(self) -> QList[Qt3DInput.QAxisSetting]:
+    """
+    Reads Qt's data member 'QList<Qt3DInput::QAxisSetting *>
+    Qt3DInput::QAbstractPhysicalDevicePrivate::m_axisSettings' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DInput::QAbstractPhysicalDevicePrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<QAxisSetting *>
+    #      Qt3DInput::QAbstractPhysicalDevicePrivate::m_axisSettings
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput30QAbstractPhysicalDevicePrivate14m_axisSetti'
+        'ngs',
+    )
+    return QList[Qt3DInput.QAxisSetting]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axisSettings.SET
+  def _setM_axisSettings(self, value: QList[Qt3DInput.QAxisSetting]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DInput::QAxisSetting *>
+    Qt3DInput::QAbstractPhysicalDevicePrivate::m_axisSettings'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DInput.QAxisSetting](value)
+    if not isinstance(value, QList[Qt3DInput.QAxisSetting]):
+      raise TypeException(
+          'm_axisSettings', value, QList[Qt3DInput.QAxisSetting])
+    #  writes the data member QList<QAxisSetting *>
+    #      Qt3DInput::QAbstractPhysicalDevicePrivate::m_axisSettings
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput30QAbstractPhysicalDevicePrivate14m_axisSetti'
+        'ngs',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

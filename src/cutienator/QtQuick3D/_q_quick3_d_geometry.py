@@ -9,11 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -135,9 +139,10 @@ class QQuick3DGeometry(QQuick3DObject):
     What exists
     -----------
 
-    No function of Qt's QQuick3DGeometry::Attribute yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuick3DGeometry::Attribute yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DGeometry::Attribute that Python can read are attributes, 3 in
+    all: 'semantic', 'offset', 'componentType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -219,6 +224,15 @@ class QQuick3DGeometry(QQuick3DObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DGeometry::Attribute, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    semantic = Field()
+    offset = Field()
+    componentType = Field()
 
     #  Virtual Variables
 
@@ -226,9 +240,88 @@ class QQuick3DGeometry(QQuick3DObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @semantic.GET
+    def _getSemantic(self) -> Semantic:
+      """
+      Reads Qt's data member 'QQuick3DGeometry::Attribute::Semantic
+      QQuick3DGeometry::Attribute::semantic'.
+      """
+      #  reads the data member Semantic QQuick3DGeometry::Attribute::semantic
+      return QQuick3DGeometry.Attribute.Semantic(self.uglySide.call(
+          'ritual_get_16QQuick3DGeometry9Attribute8semantic',
+      ))
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QQuick3DGeometry::Attribute::offset'.
+      """
+      #  reads the data member int QQuick3DGeometry::Attribute::offset
+      return self.uglySide.call(
+          'ritual_get_16QQuick3DGeometry9Attribute6offset',
+      )
+
+    @componentType.GET
+    def _getComponentType(self) -> ComponentType:
+      """
+      Reads Qt's data member 'QQuick3DGeometry::Attribute::ComponentType
+      QQuick3DGeometry::Attribute::componentType'.
+      """
+      #  reads the data member ComponentType
+      #      QQuick3DGeometry::Attribute::componentType
+      return QQuick3DGeometry.Attribute.ComponentType(self.uglySide.call(
+          'ritual_get_16QQuick3DGeometry9Attribute13componentType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @semantic.SET
+    def _setSemantic(self, value: Semantic) -> None:
+      """
+      Writes Qt's data member 'QQuick3DGeometry::Attribute::Semantic
+      QQuick3DGeometry::Attribute::semantic'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuick3DGeometry.Attribute.Semantic):
+        raise TypeException(
+            'semantic', value, QQuick3DGeometry.Attribute.Semantic)
+      #  writes the data member Semantic
+      #      QQuick3DGeometry::Attribute::semantic
+      self.uglySide.call(
+          'ritual_set_16QQuick3DGeometry9Attribute8semantic', value.value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuick3DGeometry::Attribute::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member int QQuick3DGeometry::Attribute::offset
+      self.uglySide.call(
+          'ritual_set_16QQuick3DGeometry9Attribute6offset', value,
+      )
+
+    @componentType.SET
+    def _setComponentType(self, value: ComponentType) -> None:
+      """
+      Writes Qt's data member 'QQuick3DGeometry::Attribute::ComponentType
+      QQuick3DGeometry::Attribute::componentType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuick3DGeometry.Attribute.ComponentType):
+        raise TypeException(
+            'componentType', value, QQuick3DGeometry.Attribute.ComponentType)
+      #  writes the data member ComponentType
+      #      QQuick3DGeometry::Attribute::componentType
+      self.uglySide.call(
+          'ritual_set_16QQuick3DGeometry9Attribute13componentType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,9 +331,60 @@ class QQuick3DGeometry(QQuick3DObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Attribute:
+      """
+      Gives a new QQuick3DGeometry::Attribute made by Qt's copy constructor:
+      a C++ QQuick3DGeometry::Attribute of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQuick3DGeometry.Attribute(self)
+
+    def __deepcopy__(self, memo: dict) -> Attribute:
+      """As '__copy__': C++ copies a QQuick3DGeometry::Attribute whole."""
+      return QQuick3DGeometry.Attribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DGeometry::Attribute::Attribute()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dgeometry-attribute.html#Attribute
+      """
+      #  QQuick3DGeometry::Attribute::Attribute()
+      self._noteCreation(QQuick3DGeometry.Attribute, lambda: Rituals.call(
+          'ritual_ZN16QQuick3DGeometry9AttributeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DGeometry.Attribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DGeometry::Attribute::Attribute(const
+      QQuick3DGeometry::Attribute &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dgeometry-attribute.html#Attribute
+
+      Parameters
+      ----------
+
+      other : QQuick3DGeometry.Attribute
+        Passed on as a value: Qt reads the C++ QQuick3DGeometry::Attribute,
+        which stays Python's own.
+      """
+      #  QQuick3DGeometry::Attribute::Attribute(const
+      #      QQuick3DGeometry::Attribute &other)
+      self._noteCreation(QQuick3DGeometry.Attribute, lambda: Rituals.call(
+          'ritual_ZN16QQuick3DGeometry9AttributeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,9 +419,10 @@ class QQuick3DGeometry(QQuick3DObject):
     What exists
     -----------
 
-    No function of Qt's QQuick3DGeometry::TargetAttribute yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQuick3DGeometry::TargetAttribute yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DGeometry::TargetAttribute that Python can read are attributes, 2
+    in all: 'targetId', 'stride'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -285,6 +430,10 @@ class QQuick3DGeometry(QQuick3DObject):
     - Qt's 'QQuick3DGeometry::TargetAttribute::~TargetAttribute()': the
       destructor: Python removes its C++ QQuick3DGeometry::TargetAttribute by
       it, and has no other use for it.
+    - Qt's 'reads the data member Attribute
+      QQuick3DGeometry::TargetAttribute::attr': names
+      'QQuick3DGeometry::Attribute', which stands beside this class inside
+      'QQuick3DGeometry' and cannot be named from here.
 
     What to expect
     --------------
@@ -323,6 +472,14 @@ class QQuick3DGeometry(QQuick3DObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DGeometry::TargetAttribute, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    targetId = Field()
+    stride = Field()
 
     #  Virtual Variables
 
@@ -330,9 +487,60 @@ class QQuick3DGeometry(QQuick3DObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @targetId.GET
+    def _getTargetId(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QQuick3DGeometry::TargetAttribute::targetId'.
+      """
+      #  reads the data member quint32
+      #      QQuick3DGeometry::TargetAttribute::targetId
+      return self.uglySide.call(
+          'ritual_get_16QQuick3DGeometry15TargetAttribute8targetId',
+      )
+
+    @stride.GET
+    def _getStride(self) -> int:
+      """
+      Reads Qt's data member 'int QQuick3DGeometry::TargetAttribute::stride'.
+      """
+      #  reads the data member int QQuick3DGeometry::TargetAttribute::stride
+      return self.uglySide.call(
+          'ritual_get_16QQuick3DGeometry15TargetAttribute6stride',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @targetId.SET
+    def _setTargetId(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QQuick3DGeometry::TargetAttribute::targetId'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('targetId', value, int)
+      #  writes the data member quint32
+      #      QQuick3DGeometry::TargetAttribute::targetId
+      self.uglySide.call(
+          'ritual_set_16QQuick3DGeometry15TargetAttribute8targetId', value,
+      )
+
+    @stride.SET
+    def _setStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DGeometry::TargetAttribute::stride'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stride', value, int)
+      #  writes the data member int QQuick3DGeometry::TargetAttribute::stride
+      self.uglySide.call(
+          'ritual_set_16QQuick3DGeometry15TargetAttribute6stride', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -342,9 +550,63 @@ class QQuick3DGeometry(QQuick3DObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TargetAttribute:
+      """
+      Gives a new QQuick3DGeometry::TargetAttribute made by Qt's copy
+      constructor: a C++ QQuick3DGeometry::TargetAttribute of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DGeometry.TargetAttribute(self)
+
+    def __deepcopy__(self, memo: dict) -> TargetAttribute:
+      """As '__copy__': C++ copies a QQuick3DGeometry::TargetAttribute whole."""
+      return QQuick3DGeometry.TargetAttribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DGeometry::TargetAttribute::TargetAttribute()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dgeometry-targetattribute.html
+      """
+      #  QQuick3DGeometry::TargetAttribute::TargetAttribute()
+      self._noteCreation(
+          QQuick3DGeometry.TargetAttribute, lambda: Rituals.call(
+              'ritual_ZN16QQuick3DGeometry15TargetAttributeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DGeometry.TargetAttribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DGeometry::TargetAttribute::TargetAttribute(const
+      QQuick3DGeometry::TargetAttribute &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dgeometry-targetattribute.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DGeometry.TargetAttribute
+        Passed on as a value: Qt reads the C++
+        QQuick3DGeometry::TargetAttribute, which stays Python's own.
+      """
+      #  QQuick3DGeometry::TargetAttribute::TargetAttribute(const
+      #      QQuick3DGeometry::TargetAttribute &other)
+      self._noteCreation(
+          QQuick3DGeometry.TargetAttribute, lambda: Rituals.call(
+              'ritual_ZN16QQuick3DGeometry15TargetAttributeC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1231,3 +1493,16 @@ class QQuick3DGeometry(QQuick3DObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN16QQuick3DGeometry12markAllDirtyEv'
     self.uglySide.call(ritual)
+
+
+#  Qt's 'QList<QQuick3DGeometry *>': the list of QQuick3DGeometry, which
+#  'QList[QQuick3DGeometry]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DGeometry.
+QList.createKind(
+    QQuick3DGeometry, 'address',
+    make='ritual_list_make_QQuick3DGeometry_ptr',
+    add='ritual_list_add_QQuick3DGeometry_ptr',
+    size='ritual_list_size_QQuick3DGeometry_ptr',
+    at='ritual_list_at_QQuick3DGeometry_ptr',
+    drop='ritual_list_drop_QQuick3DGeometry_ptr',
+)

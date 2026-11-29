@@ -97,6 +97,27 @@
     ],
     "ritual_ZN33QOpcUaGenericStructHandlerPrivate19encodeArrayOrScalarI10QByteArrayLN6QOpcUa5TypesE4294967295EEEbR24QOpcUaBinaryDataEncodingiRK8QVariant": [
       "bool", "address", "address", "int", "address"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate15m_finishedCount": [
+      "int", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate15m_finishedCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate10m_hasError": [
+      "bool", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate10m_hasError": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate17m_maxNestingLevel": [
+      "int", "address"
+    ],
+    "ritual_get_33QOpcUaGenericStructHandlerPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_33QOpcUaGenericStructHandlerPrivate13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

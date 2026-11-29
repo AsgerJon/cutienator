@@ -788,3 +788,39 @@ int ritual_own_ZNK24QSGSoftwareRenderContext14maxTextureSizeEv(
     const QSGSoftwareRenderContext *self) {
   return self->QSGSoftwareRenderContext::maxTextureSize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QSGSoftwareRenderContext::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QSGSoftwareRenderContext13m_initialized(
+    QSGSoftwareRenderContext *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QSGSoftwareRenderContext::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareRenderContext13m_initialized(
+    QSGSoftwareRenderContext *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member QPainter *
+//      QSGSoftwareRenderContext::m_activePainter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_24QSGSoftwareRenderContext15m_activePainter(
+    QSGSoftwareRenderContext *self) {
+  return self->m_activePainter;
+}
+
+//  writes the data member QPainter *
+//      QSGSoftwareRenderContext::m_activePainter
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGSoftwareRenderContext15m_activePainter(
+    QSGSoftwareRenderContext *self,
+    QPainter *value) {
+  self->m_activePainter = value;
+}

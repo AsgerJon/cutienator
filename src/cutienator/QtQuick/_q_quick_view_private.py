@@ -15,18 +15,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from . import QQuickWindowPrivate
+from ..QtCore import QMap
+from . import QQuickView, QQuickWindowPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QObject, QRectF, QSize
   from ..QtQml import QQmlEngine
-  from . import QQuickGeometryChange, QQuickItem, QQuickView
+  from . import QQuickGeometryChange, QQuickItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -35,7 +38,6 @@ else:
   QQmlEngine = WAIT['QQmlEngine']
   QQuickGeometryChange = WAIT['QQuickGeometryChange']
   QQuickItem = WAIT['QQuickItem']
-  QQuickView = WAIT['QQuickView']
   QRectF = WAIT['QRectF']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -61,7 +63,10 @@ class QQuickViewPrivate(QQuickWindowPrivate):
   can call so far, 10 names in all: 'q_func', 'get', 'executeHelper',
   'execute', 'itemGeometryChanged', 'initResize', 'updateSize',
   'setRootObject', 'init', 'rootObjectSize'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickViewPrivate that Python
+  can read are attributes, 6 in all: 'source', 'component', 'resizeMode',
+  'initialSize', 'frameTimer', 'initialProperties'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +173,102 @@ class QQuickViewPrivate(QQuickWindowPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  source = Field()
+  component = Field()
+  resizeMode = Field()
+  initialSize = Field()
+  frameTimer = Field()
+  initialProperties = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.GET
+  def _getSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickViewPrivate::source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQuickViewPrivate::source
+    address = self.uglySide.call('ritual_get_17QQuickViewPrivate6source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @component.GET
+  def _getComponent(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickViewPrivate::component'.
+    """
+    #  reads the data member QQmlComponent * QQuickViewPrivate::component
+    address = self.uglySide.call('ritual_get_17QQuickViewPrivate9component')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @resizeMode.GET
+  def _getResizeMode(self) -> QQuickView.ResizeMode:
+    """
+    Reads Qt's data member 'QQuickView::ResizeMode
+    QQuickViewPrivate::resizeMode'.
+    """
+    #  reads the data member QQuickView::ResizeMode
+    #      QQuickViewPrivate::resizeMode
+    return QQuickView.ResizeMode(self.uglySide.call(
+        'ritual_get_17QQuickViewPrivate10resizeMode',
+    ))
+
+  @initialSize.GET
+  def _getInitialSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickViewPrivate::initialSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QQuickViewPrivate::initialSize
+    address = self.uglySide.call(
+        'ritual_get_17QQuickViewPrivate11initialSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @frameTimer.GET
+  def _getFrameTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQuickViewPrivate::frameTimer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QQuickViewPrivate::frameTimer
+    address = self.uglySide.call(
+        'ritual_get_17QQuickViewPrivate10frameTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @initialProperties.GET
+  def _getInitialProperties(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QQuickViewPrivate::initialProperties'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantMap QQuickViewPrivate::initialProperties
+    address = self.uglySide.call(
+        'ritual_get_17QQuickViewPrivate17initialProperties',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
 
   def rootObjectSize(self) -> QSize:
     """
@@ -198,6 +293,96 @@ class QQuickViewPrivate(QQuickWindowPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.SET
+  def _setSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickViewPrivate::source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('source', value, QUrl)
+    #  writes the data member QUrl QQuickViewPrivate::source
+    self.uglySide.call(
+        'ritual_set_17QQuickViewPrivate6source', self._valueOf(value),
+    )
+
+  @component.SET
+  def _setComponent(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickViewPrivate::component'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('component', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickViewPrivate::component
+    self.uglySide.call(
+        'ritual_set_17QQuickViewPrivate9component', self._addressOf(value),
+    )
+
+  @resizeMode.SET
+  def _setResizeMode(self, value: QQuickView.ResizeMode) -> None:
+    """
+    Writes Qt's data member 'QQuickView::ResizeMode
+    QQuickViewPrivate::resizeMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickView.ResizeMode):
+      raise TypeException('resizeMode', value, QQuickView.ResizeMode)
+    #  writes the data member QQuickView::ResizeMode
+    #      QQuickViewPrivate::resizeMode
+    self.uglySide.call(
+        'ritual_set_17QQuickViewPrivate10resizeMode', value.value,
+    )
+
+  @initialSize.SET
+  def _setInitialSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickViewPrivate::initialSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('initialSize', value, QSize)
+    #  writes the data member QSize QQuickViewPrivate::initialSize
+    self.uglySide.call(
+        'ritual_set_17QQuickViewPrivate11initialSize', self._valueOf(value),
+    )
+
+  @frameTimer.SET
+  def _setFrameTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QQuickViewPrivate::frameTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('frameTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQuickViewPrivate::frameTimer
+    self.uglySide.call(
+        'ritual_set_17QQuickViewPrivate10frameTimer', self._valueOf(value),
+    )
+
+  @initialProperties.SET
+  def _setInitialProperties(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap
+    QQuickViewPrivate::initialProperties'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('initialProperties', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap
+    #      QQuickViewPrivate::initialProperties
+    self.uglySide.call(
+        'ritual_set_17QQuickViewPrivate17initialProperties',
+        self._valueOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -282,7 +467,6 @@ class QQuickViewPrivate(QQuickWindowPrivate):
     """
     #  QQuickView *QQuickViewPrivate::q_func()
     address = self.uglySide.call('ritual_ZN17QQuickViewPrivate6q_funcEv')
-    from . import QQuickView
     return QQuickView._cuteAt(address)
 
   def executeHelper(self) -> ExecuteState:

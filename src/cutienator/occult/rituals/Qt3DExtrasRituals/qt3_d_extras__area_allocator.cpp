@@ -343,3 +343,30 @@ QSize *ritual_ZNK10Qt3DExtras13AreaAllocator4sizeEv(
     const Qt3DExtras::AreaAllocator *self) {
   return new QSize(self->size());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DExtras::AreaAllocator::AreaAllocator(const Qt3DExtras::AreaAllocator
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::AreaAllocator *ritual_ZN10Qt3DExtras13AreaAllocatorC1ERKS0_(
+    const Qt3DExtras::AreaAllocator *other) {
+  return new Qt3DExtras::AreaAllocator(*other);
+}
+
+//  reads the data member QSize Qt3DExtras::AreaAllocator::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DExtras13AreaAllocator6m_size(
+    Qt3DExtras::AreaAllocator *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize Qt3DExtras::AreaAllocator::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras13AreaAllocator6m_size(
+    Qt3DExtras::AreaAllocator *self,
+    const QSize *value) {
+  self->m_size = *value;
+}

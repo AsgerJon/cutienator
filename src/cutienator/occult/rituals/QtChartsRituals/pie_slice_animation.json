@@ -28,6 +28,14 @@
     ],
     "ritual_own_ZN17PieSliceAnimation18updateCurrentValueERK8QVariant": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_17PieSliceAnimation11m_sliceItem": ["address", "address"],
+    "ritual_set_17PieSliceAnimation11m_sliceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17PieSliceAnimation14m_currentValue": ["address", "address"],
+    "ritual_set_17PieSliceAnimation14m_currentValue": [
+      "nothing", "address", "address"
     ]
   }
 }

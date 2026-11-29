@@ -246,3 +246,71 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QSSGRenderGeometry9markDirtyEv(QSSGRenderGeometry *self) {
   self->markDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgbounds3_p.h>
+
+//  reads the data member QString QSSGRenderGeometry::debugObjectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QSSGRenderGeometry15debugObjectName(
+    QSSGRenderGeometry *self) {
+  return new QString(self->debugObjectName);
+}
+
+//  writes the data member QString QSSGRenderGeometry::debugObjectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry15debugObjectName(
+    QSSGRenderGeometry *self,
+    const QString *value) {
+  self->debugObjectName = *value;
+}
+
+//  reads the data member uint32_t QSSGRenderGeometry::m_generationId
+extern "C" Q_DECL_EXPORT
+uint32_t ritual_get_18QSSGRenderGeometry14m_generationId(
+    QSSGRenderGeometry *self) {
+  return self->m_generationId;
+}
+
+//  writes the data member uint32_t QSSGRenderGeometry::m_generationId
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry14m_generationId(
+    QSSGRenderGeometry *self,
+    uint32_t value) {
+  self->m_generationId = value;
+}
+
+//  reads the data member QSSGMesh::RuntimeMeshData
+//      QSSGRenderGeometry::m_meshData
+extern "C" Q_DECL_EXPORT
+QSSGMesh::RuntimeMeshData *ritual_get_18QSSGRenderGeometry10m_meshData(
+    QSSGRenderGeometry *self) {
+  return &self->m_meshData;
+}
+
+//  writes the data member QSSGMesh::RuntimeMeshData
+//      QSSGRenderGeometry::m_meshData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry10m_meshData(
+    QSSGRenderGeometry *self,
+    const QSSGMesh::RuntimeMeshData *value) {
+  self->m_meshData = *value;
+}
+
+//  reads the data member QSSGBounds3 QSSGRenderGeometry::m_bounds
+extern "C" Q_DECL_EXPORT
+QSSGBounds3 *ritual_get_18QSSGRenderGeometry8m_bounds(
+    QSSGRenderGeometry *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QSSGBounds3 QSSGRenderGeometry::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderGeometry8m_bounds(
+    QSSGRenderGeometry *self,
+    const QSSGBounds3 *value) {
+  self->m_bounds = *value;
+}

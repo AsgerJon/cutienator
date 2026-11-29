@@ -107,3 +107,32 @@ void ritual_ZNK18qdesigner_internal24ActionRepositoryMimeData6acceptEP14QDragMov
     QDragMoveEvent *event) {
   self->accept(event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Qt::DropAction
+//      qdesigner_internal::ActionRepositoryMimeData::m_dropAction
+extern "C" Q_DECL_EXPORT
+Qt::DropAction ritual_get_18qdesigner_internal24ActionRepositoryMimeData12m_dropAction(
+    qdesigner_internal::ActionRepositoryMimeData *self) {
+  return self->m_dropAction;
+}
+
+//  reads the data member ActionList
+//      qdesigner_internal::ActionRepositoryMimeData::m_actionList
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_get_18qdesigner_internal24ActionRepositoryMimeData12m_actionList(
+    qdesigner_internal::ActionRepositoryMimeData *self) {
+  return &self->m_actionList;
+}
+
+//  writes the data member ActionList
+//      qdesigner_internal::ActionRepositoryMimeData::m_actionList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24ActionRepositoryMimeData12m_actionList(
+    qdesigner_internal::ActionRepositoryMimeData *self,
+    const QList<QAction *> *value) {
+  self->m_actionList = *value;
+}

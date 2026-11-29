@@ -10,6 +10,10 @@
     ],
     "ritual_ZN16QVkCommandBuffer16ComputePassStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QVkCommandBuffer16ComputePassStateC1Ev": ["address"],
+    "ritual_ZN16QVkCommandBuffer16ComputePassStateC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

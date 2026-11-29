@@ -11,6 +11,50 @@
     "ritual_ZN26QHttp2ConfigurationPrivate3getERK19QHttp2Configuration": [
       "address", "address"
     ],
-    "ritual_ZN26QHttp2ConfigurationPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QHttp2ConfigurationPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QHttp2ConfigurationPrivateC1Ev": ["address"],
+    "ritual_ZN26QHttp2ConfigurationPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QHttp2ConfigurationPrivate17sessionWindowSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate17sessionWindowSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QHttp2ConfigurationPrivate16streamWindowSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate16streamWindowSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QHttp2ConfigurationPrivate12maxFrameSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate12maxFrameSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QHttp2ConfigurationPrivate20maxConcurrentStreams": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate20maxConcurrentStreams": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QHttp2ConfigurationPrivate17maxHeaderListSize": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate17maxHeaderListSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_26QHttp2ConfigurationPrivate11pushEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate11pushEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled": [
+      "nothing", "address", "bool"
+    ]
   }
 }

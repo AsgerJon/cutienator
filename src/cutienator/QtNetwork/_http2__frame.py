@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -41,7 +42,7 @@ class Frame(CuteMixin, metaclass=MetaCute):
   call so far, 12 names in all: 'type', 'streamID', 'flags', 'payloadSize',
   'padding', 'supportsPaddedFlag', 'isPadded', 'priority', 'validateHeader',
   'validatePayload', 'dataSize', 'hpackBlockSize'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -270,6 +271,17 @@ class Frame(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Frame:
+    """
+    Gives a new Http2::Frame made by Qt's copy constructor: a C++
+    Http2::Frame of its own, which Python owns, holding what this one holds.
+    """
+    return Frame(self)
+
+  def __deepcopy__(self, memo: dict) -> Frame:
+    """As '__copy__': C++ copies a Http2::Frame whole."""
+    return Frame(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,6 +297,26 @@ class Frame(CuteMixin, metaclass=MetaCute):
     #  Http2::Frame::Frame()
     self._noteCreation(Frame, lambda: Rituals.call(
         'ritual_ZN5Http25FrameC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Frame) -> None:
+    """
+    Notes what was given, for Qt's 'Http2::Frame::Frame(const Http2::Frame
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/http2-frame.html#Frame
+
+    Parameters
+    ----------
+
+    other : Frame
+      Passed on as a value: Qt reads the C++ Http2::Frame, which stays
+      Python's own.
+    """
+    #  Http2::Frame::Frame(const Http2::Frame &other)
+    self._noteCreation(Frame, lambda: Rituals.call(
+        'ritual_ZN5Http25FrameC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

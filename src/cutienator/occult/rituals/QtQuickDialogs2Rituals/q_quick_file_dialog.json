@@ -138,6 +138,20 @@
     "ritual_own_ZN16QQuickFileDialog6onHideEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZN16QQuickFileDialog6acceptEv": ["nothing", "address"]
+    "ritual_own_ZN16QQuickFileDialog6acceptEv": ["nothing", "address"],
+    "ritual_get_16QQuickFileDialog10m_fileMode": ["int", "address"],
+    "ritual_set_16QQuickFileDialog10m_fileMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickFileDialog15m_selectedFiles": ["address", "address"],
+    "ritual_set_16QQuickFileDialog15m_selectedFiles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickFileDialog20m_selectedNameFilter": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickFileDialog20m_selectedNameFilter": [
+      "nothing", "address", "address"
+    ]
   }
 }

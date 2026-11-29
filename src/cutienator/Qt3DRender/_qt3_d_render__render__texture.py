@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -43,10 +47,13 @@ class Texture(Qt3DRender.Render.BackendNode):
   -----------
 
   Every function of Qt's Qt3DRender::Render::Texture that has a ritual and
-  that Python can call so far, 10 names in all: 'addDirtyFlag', 'dirtyFlags',
+  that Python can call so far, 11 names in all: 'addDirtyFlag', 'dirtyFlags',
   'unsetDirty', 'cleanup', 'addTextureDataUpdate', 'syncFromFrontEnd',
-  'properties', 'parameters', 'sharedTextureId', 'isValid'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'properties', 'parameters', 'textureImageIds', 'sharedTextureId',
+  'isValid'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DRender::Render::Texture that Python can read are
+  attributes, 5 in all: 'm_dirty', 'm_properties', 'm_parameters',
+  'm_sharedTextureId', 'm_textureImageIds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +63,6 @@ class Texture(Qt3DRender.Render.BackendNode):
   - Qt's 'std::vector<QTextureDataUpdate>
     Qt3DRender::Render::Texture::takePendingTextureDataUpdates()': gives a
     type Python has no way to take yet.
-  - Qt's 'const Qt3DCore::QNodeIdVector
-    Qt3DRender::Render::Texture::textureImageIds() const': gives a type
-    Python has no way to take yet.
   - Qt's 'const QTextureGeneratorPtr
     &Qt3DRender::Render::Texture::dataGenerator() const': gives
     'QSharedPointer<Qt3DRender::QTextureGenerator>', which has no cute class
@@ -80,8 +84,8 @@ class Texture(Qt3DRender.Render.BackendNode):
   - Python never removes the C++ Qt3DRender::Render::Texture.
   - Each name of Qt's Qt3DRender::Render::Texture that has no cute function
     yet, 'dataGenerator', 'setDataGenerator',
-    'takePendingTextureDataUpdates', 'textureImageIds', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'takePendingTextureDataUpdates', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::Texture, each a class in
@@ -123,8 +127,10 @@ class Texture(Qt3DRender.Render.BackendNode):
     -----------
 
     No function of Qt's Qt3DRender::Render::Texture::TextureUpdateInfo yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's Qt3DRender::Render::Texture::TextureUpdateInfo that Python can
+    read are attributes, 3 in all: 'properties', 'handle', 'handleType'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -175,6 +181,15 @@ class Texture(Qt3DRender.Render.BackendNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  Qt3DRender::Render::Texture::TextureUpdateInfo, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    properties = Field()
+    handle = Field()
+    handleType = Field()
 
     #  Virtual Variables
 
@@ -182,9 +197,115 @@ class Texture(Qt3DRender.Render.BackendNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @properties.GET
+    def _getProperties(self) -> Qt3DRender.Render.TextureProperties:
+      """
+      Reads Qt's data member 'Qt3DRender::Render::TextureProperties
+      Qt3DRender::Render::Texture::TextureUpdateInfo::properties' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this Qt3DRender::Render::Texture::TextureUpdateInfo. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member TextureProperties
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo::properties
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo10prope'
+          'rties',
+      )
+      return Qt3DRender.Render.TextureProperties._cuteInside(address, self)
+
+    @handle.GET
+    def _getHandle(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant
+      Qt3DRender::Render::Texture::TextureUpdateInfo::handle' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this Qt3DRender::Render::Texture::TextureUpdateInfo. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QVariant
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo::handle
+      address = self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo6handle',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
+    @handleType.GET
+    def _getHandleType(self) -> Qt3DRender.QAbstractTexture.HandleType:
+      """
+      Reads Qt's data member 'Qt3DRender::QAbstractTexture::HandleType
+      Qt3DRender::Render::Texture::TextureUpdateInfo::handleType'.
+      """
+      #  reads the data member QAbstractTexture::HandleType
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo::handleType
+      return Qt3DRender.QAbstractTexture.HandleType(self.uglySide.call(
+          'ritual_get_10Qt3DRender6Render7Texture17TextureUpdateInfo10handl'
+          'eType',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @properties.SET
+    def _setProperties(
+        self,
+        value: Qt3DRender.Render.TextureProperties,
+    ) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::Render::TextureProperties
+      Qt3DRender::Render::Texture::TextureUpdateInfo::properties'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DRender.Render.TextureProperties):
+        raise TypeException(
+            'properties', value, Qt3DRender.Render.TextureProperties)
+      #  writes the data member TextureProperties
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo::properties
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo10prope'
+          'rties',
+          self._valueOf(value),
+      )
+
+    @handle.SET
+    def _setHandle(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant
+      Qt3DRender::Render::Texture::TextureUpdateInfo::handle'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('handle', value, QVariant)
+      #  writes the data member QVariant
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo::handle
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo6handle',
+          self._valueOf(value),
+      )
+
+    @handleType.SET
+    def _setHandleType(
+        self,
+        value: Qt3DRender.QAbstractTexture.HandleType,
+    ) -> None:
+      """
+      Writes Qt's data member 'Qt3DRender::QAbstractTexture::HandleType
+      Qt3DRender::Render::Texture::TextureUpdateInfo::handleType'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt3DRender.QAbstractTexture.HandleType):
+        raise TypeException(
+            'handleType', value, Qt3DRender.QAbstractTexture.HandleType)
+      #  writes the data member QAbstractTexture::HandleType
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo::handleType
+      self.uglySide.call(
+          'ritual_set_10Qt3DRender6Render7Texture17TextureUpdateInfo10handl'
+          'eType',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,9 +315,63 @@ class Texture(Qt3DRender.Render.BackendNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextureUpdateInfo:
+      """
+      Gives a new Qt3DRender::Render::Texture::TextureUpdateInfo made by Qt's
+      copy constructor: a C++ Qt3DRender::Render::Texture::TextureUpdateInfo
+      of its own, which Python owns, holding what this one holds.
+      """
+      return Texture.TextureUpdateInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureUpdateInfo:
+      """As '__copy__': C++ copies a Qt3DRender::Render::Texture::TextureUpdateInfo whole."""
+      return Texture.TextureUpdateInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::Texture::TextureUpdateInfo::TextureUpdateInfo()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-texture-textureupdateinfo.html
+      """
+      #  Qt3DRender::Render::Texture::TextureUpdateInfo::TextureUpdateInfo()
+      self._noteCreation(Texture.TextureUpdateInfo, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Texture.TextureUpdateInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'Qt3DRender::Render::Texture::TextureUpdateInfo::TextureUpdateInfo(
+      const Qt3DRender::Render::Texture::TextureUpdateInfo &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qt3drender-render-texture-textureupdateinfo.html
+
+      Parameters
+      ----------
+
+      other : Texture.TextureUpdateInfo
+        Passed on as a value: Qt reads the C++
+        Qt3DRender::Render::Texture::TextureUpdateInfo, which stays Python's
+        own.
+      """
+      #  Qt3DRender::Render::Texture::TextureUpdateInfo::
+      #      TextureUpdateInfo(const
+      #      Qt3DRender::Render::Texture::TextureUpdateInfo &other)
+      self._noteCreation(Texture.TextureUpdateInfo, lambda: Rituals.call(
+          'ritual_ZN10Qt3DRender6Render7Texture17TextureUpdateInfoC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,12 +415,90 @@ class Texture(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Texture, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_dirty = Field()
+  m_properties = Field()
+  m_parameters = Field()
+  m_sharedTextureId = Field()
+  m_textureImageIds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> DirtyFlags:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::Texture::DirtyFlags
+    Qt3DRender::Render::Texture::m_dirty'.
+    """
+    #  reads the data member DirtyFlags Qt3DRender::Render::Texture::m_dirty
+    return Texture.DirtyFlags(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render7Texture7m_dirty',
+    ))
+
+  @m_properties.GET
+  def _getM_properties(self) -> Qt3DRender.Render.TextureProperties:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::TextureProperties
+    Qt3DRender::Render::Texture::m_properties' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Texture. It keeps this object alive while it is held.
+    """
+    #  reads the data member TextureProperties
+    #      Qt3DRender::Render::Texture::m_properties
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render7Texture12m_properties',
+    )
+    return Qt3DRender.Render.TextureProperties._cuteInside(address, self)
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> Qt3DRender.Render.TextureParameters:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::TextureParameters
+    Qt3DRender::Render::Texture::m_parameters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Texture. It keeps this object alive while it is held.
+    """
+    #  reads the data member TextureParameters
+    #      Qt3DRender::Render::Texture::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render7Texture12m_parameters',
+    )
+    return Qt3DRender.Render.TextureParameters._cuteInside(address, self)
+
+  @m_sharedTextureId.GET
+  def _getM_sharedTextureId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::Texture::m_sharedTextureId'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::Render::Texture::m_sharedTextureId
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render7Texture17m_sharedTextureId',
+    )
+
+  @m_textureImageIds.GET
+  def _getM_textureImageIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DRender::Render::Texture::m_textureImageIds' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Texture. It keeps this object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeIdVector
+    #      Qt3DRender::Render::Texture::m_textureImageIds
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render7Texture17m_textureImageIds',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
 
   def properties(self) -> Qt3DRender.Render.TextureProperties:
     """
@@ -291,6 +544,27 @@ class Texture(Qt3DRender.Render.BackendNode):
     )
     return Qt3DRender.Render.TextureParameters._cuteOwning(address)
 
+  def textureImageIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'const Qt3DCore::QNodeIdVector
+    Qt3DRender::Render::Texture::textureImageIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-texture.html#textureImageIds
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const Qt3DCore::QNodeIdVector
+    #      Qt3DRender::Render::Texture::textureImageIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render7Texture15textureImageIdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   def sharedTextureId(self) -> int:
     """
     Calls Qt's 'int Qt3DRender::Render::Texture::sharedTextureId() const'.
@@ -334,6 +608,94 @@ class Texture(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: DirtyFlags) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::Texture::DirtyFlags
+    Qt3DRender::Render::Texture::m_dirty'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Texture.DirtyFlags):
+      raise TypeException('m_dirty', value, Texture.DirtyFlags)
+    #  writes the data member DirtyFlags Qt3DRender::Render::Texture::m_dirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render7Texture7m_dirty', value.value,
+    )
+
+  @m_properties.SET
+  def _setM_properties(
+      self,
+      value: Qt3DRender.Render.TextureProperties,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::TextureProperties
+    Qt3DRender::Render::Texture::m_properties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.TextureProperties):
+      raise TypeException(
+          'm_properties', value, Qt3DRender.Render.TextureProperties)
+    #  writes the data member TextureProperties
+    #      Qt3DRender::Render::Texture::m_properties
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render7Texture12m_properties',
+        self._valueOf(value),
+    )
+
+  @m_parameters.SET
+  def _setM_parameters(
+      self,
+      value: Qt3DRender.Render.TextureParameters,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::TextureParameters
+    Qt3DRender::Render::Texture::m_parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.TextureParameters):
+      raise TypeException(
+          'm_parameters', value, Qt3DRender.Render.TextureParameters)
+    #  writes the data member TextureParameters
+    #      Qt3DRender::Render::Texture::m_parameters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render7Texture12m_parameters',
+        self._valueOf(value),
+    )
+
+  @m_sharedTextureId.SET
+  def _setM_sharedTextureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::Texture::m_sharedTextureId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sharedTextureId', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::Texture::m_sharedTextureId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render7Texture17m_sharedTextureId', value,
+    )
+
+  @m_textureImageIds.SET
+  def _setM_textureImageIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeIdVector
+    Qt3DRender::Render::Texture::m_textureImageIds'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_textureImageIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member Qt3DCore::QNodeIdVector
+    #      Qt3DRender::Render::Texture::m_textureImageIds
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render7Texture17m_textureImageIds',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,16 +906,3 @@ class Texture(Qt3DRender.Render.BackendNode):
         "cute function yet. Qt's 'std::vector<QTextureDataUpdate> "
         "Qt3DRender::Render::Texture::takePendingTextureDataUpdates()': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def textureImageIds(*__, **_) -> Never:
-    """
-    Qt's 'const Qt3DCore::QNodeIdVector
-    Qt3DRender::Render::Texture::textureImageIds() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.Texture.textureImageIds' has no cute function "
-        "yet. Qt's 'const Qt3DCore::QNodeIdVector "
-        "Qt3DRender::Render::Texture::textureImageIds() const': gives a "
-        "type Python has no way to take yet.")

@@ -269,3 +269,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST12ExportClause18lastSourceLocat
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ExportClause::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ExportClause::leftBraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ExportClause14leftBraceToken(
+    QQmlJS::AST::ExportClause *self) {
+  return &self->leftBraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ExportClause::leftBraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ExportClause14leftBraceToken(
+    QQmlJS::AST::ExportClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->leftBraceToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ExportClause::rightBraceToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ExportClause15rightBraceToken(
+    QQmlJS::AST::ExportClause *self) {
+  return &self->rightBraceToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ExportClause::rightBraceToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ExportClause15rightBraceToken(
+    QQmlJS::AST::ExportClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rightBraceToken = *value;
+}
+
+//  reads the data member ExportsList *
+//      QQmlJS::AST::ExportClause::exportsList
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExportsList *ritual_get_6QQmlJS3AST12ExportClause11exportsList(
+    QQmlJS::AST::ExportClause *self) {
+  return self->exportsList;
+}
+
+//  writes the data member ExportsList *
+//      QQmlJS::AST::ExportClause::exportsList
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ExportClause11exportsList(
+    QQmlJS::AST::ExportClause *self,
+    QQmlJS::AST::ExportsList *value) {
+  self->exportsList = value;
+}

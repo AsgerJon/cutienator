@@ -16,6 +16,8 @@
     ],
     "ritual_take_QIsciiCodec": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK11QIsciiCodec4nameEv": ["address", "address"],
-    "ritual_own_ZNK11QIsciiCodec7mibEnumEv": ["int", "address"]
+    "ritual_own_ZNK11QIsciiCodec7mibEnumEv": ["int", "address"],
+    "ritual_get_11QIsciiCodec3idx": ["int", "address"],
+    "ritual_set_11QIsciiCodec3idx": ["nothing", "address", "int"]
   }
 }

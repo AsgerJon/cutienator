@@ -144,3 +144,49 @@ void ritual_own_ZNK10Qt3DRender6Render23GeometryRendererFunctor7destroyEN8Qt3DCo
     const Qt3DCore::QNodeId *id) {
   self->Qt3DRender::Render::GeometryRendererFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::GeometryRendererFunctor::GeometryRendererFunctor(cons
+//      t Qt3DRender::Render::GeometryRendererFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::GeometryRendererFunctor *ritual_ZN10Qt3DRender6Render23GeometryRendererFunctorC1ERKS1_(
+    const Qt3DRender::Render::GeometryRendererFunctor *other) {
+  return new Qt3DRender::Render::GeometryRendererFunctor(*other);
+}
+
+//  reads the data member GeometryRendererManager *
+//      Qt3DRender::Render::GeometryRendererFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::GeometryRendererManager *ritual_get_10Qt3DRender6Render23GeometryRendererFunctor9m_manager(
+    Qt3DRender::Render::GeometryRendererFunctor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member GeometryRendererManager *
+//      Qt3DRender::Render::GeometryRendererFunctor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render23GeometryRendererFunctor9m_manager(
+    Qt3DRender::Render::GeometryRendererFunctor *self,
+    Qt3DRender::Render::GeometryRendererManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member AbstractRenderer *
+//      Qt3DRender::Render::GeometryRendererFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::AbstractRenderer *ritual_get_10Qt3DRender6Render23GeometryRendererFunctor10m_renderer(
+    Qt3DRender::Render::GeometryRendererFunctor *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member AbstractRenderer *
+//      Qt3DRender::Render::GeometryRendererFunctor::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render23GeometryRendererFunctor10m_renderer(
+    Qt3DRender::Render::GeometryRendererFunctor *self,
+    Qt3DRender::Render::AbstractRenderer *value) {
+  self->m_renderer = value;
+}

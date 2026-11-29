@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,7 +47,7 @@ class QQmlSizeValueType(QSize):
 
   Every function of Qt's QQmlSizeValueType that has a ritual and that Python
   can call so far, 5 names in all: 'toString', 'width', 'height', 'setWidth',
-  'setHeight'. It can be made from Python, in 3 ways; see '__init__'.
+  'setHeight'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,7 +64,7 @@ class QQmlSizeValueType(QSize):
   What has no ritual
   ------------------
 
-  3 of the 15 functions Qt declares: 3 not a gap.
+  3 of the 16 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -191,6 +192,18 @@ class QQmlSizeValueType(QSize):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlSizeValueType:
+    """
+    Gives a new QQmlSizeValueType made by Qt's copy constructor: a C++
+    QQmlSizeValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlSizeValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlSizeValueType:
+    """As '__copy__': C++ copies a QQmlSizeValueType whole."""
+    return QQmlSizeValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +220,28 @@ class QQmlSizeValueType(QSize):
     #  QQmlSizeValueType::QQmlSizeValueType()
     self._noteCreation(QQmlSizeValueType, lambda: Rituals.call(
         'ritual_ZN17QQmlSizeValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlSizeValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSizeValueType::QQmlSizeValueType(const QQmlSizeValueType &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsizevaluetype.html#QQmlSizeValueType
+
+    Parameters
+    ----------
+
+    other : QQmlSizeValueType
+      Passed on as a value: Qt reads the C++ QQmlSizeValueType, which stays
+      Python's own.
+    """
+    #  QQmlSizeValueType::QQmlSizeValueType(const QQmlSizeValueType &other)
+    self._noteCreation(QQmlSizeValueType, lambda: Rituals.call(
+        'ritual_ZN17QQmlSizeValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QSize)

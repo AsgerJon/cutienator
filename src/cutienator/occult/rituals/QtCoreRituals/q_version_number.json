@@ -91,6 +91,7 @@
     ],
     "ritual_ZN14QVersionNumber10fromStringIvEES_14QAnyStringViewPi": [
       "address", "text", "address"
-    ]
+    ],
+    "ritual_ZN14QVersionNumberC1ERKS_": ["address", "address"]
   }
 }

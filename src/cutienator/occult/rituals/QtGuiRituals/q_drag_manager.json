@@ -24,6 +24,14 @@
     "ritual_ZNK12QDragManager6objectEv": ["address", "address"],
     "ritual_ZNK12QDragManager6sourceEv": ["address", "address"],
     "ritual_take_QDragManager": ["bool", "address", "chars", "address"],
-    "ritual_drop_QDragManager__QPointer_QDrag": ["nothing", "address"]
+    "ritual_drop_QDragManager__QPointer_QDrag": ["nothing", "address"],
+    "ritual_get_12QDragManager19m_currentDropTarget": ["address", "address"],
+    "ritual_set_12QDragManager19m_currentDropTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QDragManager14m_platformDrag": ["address", "address"],
+    "ritual_set_12QDragManager14m_platformDrag": [
+      "nothing", "address", "address"
+    ]
   }
 }

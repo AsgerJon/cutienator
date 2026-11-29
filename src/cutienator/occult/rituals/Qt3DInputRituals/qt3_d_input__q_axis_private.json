@@ -13,6 +13,14 @@
     ],
     "ritual_take_Qt3DInput_QAxisPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput12QAxisPrivate8m_inputs": ["address", "address"],
+    "ritual_set_9Qt3DInput12QAxisPrivate8m_inputs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput12QAxisPrivate7m_value": ["float", "address"],
+    "ritual_set_9Qt3DInput12QAxisPrivate7m_value": [
+      "nothing", "address", "float"
     ]
   }
 }

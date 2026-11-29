@@ -760,3 +760,178 @@ void ritual_drop_QPlacePrivateDefault__QMap_QString_QList_QPlaceContactDetail(
     QMap<QString, QList<QPlaceContactDetail>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QPlaceCategory>
+//      QPlacePrivateDefault::m_categories
+extern "C" Q_DECL_EXPORT
+QList<QPlaceCategory> *ritual_get_20QPlacePrivateDefault12m_categories(
+    QPlacePrivateDefault *self) {
+  return &self->m_categories;
+}
+
+//  writes the data member QList<QPlaceCategory>
+//      QPlacePrivateDefault::m_categories
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault12m_categories(
+    QPlacePrivateDefault *self,
+    const QList<QPlaceCategory> *value) {
+  self->m_categories = *value;
+}
+
+//  reads the data member QGeoLocation QPlacePrivateDefault::m_location
+extern "C" Q_DECL_EXPORT
+QGeoLocation *ritual_get_20QPlacePrivateDefault10m_location(
+    QPlacePrivateDefault *self) {
+  return &self->m_location;
+}
+
+//  writes the data member QGeoLocation QPlacePrivateDefault::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault10m_location(
+    QPlacePrivateDefault *self,
+    const QGeoLocation *value) {
+  self->m_location = *value;
+}
+
+//  reads the data member QPlaceRatings QPlacePrivateDefault::m_ratings
+extern "C" Q_DECL_EXPORT
+QPlaceRatings *ritual_get_20QPlacePrivateDefault9m_ratings(
+    QPlacePrivateDefault *self) {
+  return &self->m_ratings;
+}
+
+//  writes the data member QPlaceRatings QPlacePrivateDefault::m_ratings
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault9m_ratings(
+    QPlacePrivateDefault *self,
+    const QPlaceRatings *value) {
+  self->m_ratings = *value;
+}
+
+//  reads the data member QPlaceSupplier QPlacePrivateDefault::m_supplier
+extern "C" Q_DECL_EXPORT
+QPlaceSupplier *ritual_get_20QPlacePrivateDefault10m_supplier(
+    QPlacePrivateDefault *self) {
+  return &self->m_supplier;
+}
+
+//  writes the data member QPlaceSupplier QPlacePrivateDefault::m_supplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault10m_supplier(
+    QPlacePrivateDefault *self,
+    const QPlaceSupplier *value) {
+  self->m_supplier = *value;
+}
+
+//  reads the data member QString QPlacePrivateDefault::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QPlacePrivateDefault6m_name(
+    QPlacePrivateDefault *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QPlacePrivateDefault::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault6m_name(
+    QPlacePrivateDefault *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QPlacePrivateDefault::m_placeId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QPlacePrivateDefault9m_placeId(
+    QPlacePrivateDefault *self) {
+  return new QString(self->m_placeId);
+}
+
+//  writes the data member QString QPlacePrivateDefault::m_placeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault9m_placeId(
+    QPlacePrivateDefault *self,
+    const QString *value) {
+  self->m_placeId = *value;
+}
+
+//  reads the data member QString QPlacePrivateDefault::m_attribution
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QPlacePrivateDefault13m_attribution(
+    QPlacePrivateDefault *self) {
+  return new QString(self->m_attribution);
+}
+
+//  writes the data member QString QPlacePrivateDefault::m_attribution
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault13m_attribution(
+    QPlacePrivateDefault *self,
+    const QString *value) {
+  self->m_attribution = *value;
+}
+
+//  reads the data member QMap<QString, QPlaceAttribute>
+//      QPlacePrivateDefault::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+QMap<QString, QPlaceAttribute> *ritual_get_20QPlacePrivateDefault20m_extendedAttributes(
+    QPlacePrivateDefault *self) {
+  return &self->m_extendedAttributes;
+}
+
+//  writes the data member QMap<QString, QPlaceAttribute>
+//      QPlacePrivateDefault::m_extendedAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault20m_extendedAttributes(
+    QPlacePrivateDefault *self,
+    const QMap<QString, QPlaceAttribute> *value) {
+  self->m_extendedAttributes = *value;
+}
+
+//  reads the data member QLocation::Visibility
+//      QPlacePrivateDefault::m_visibility
+extern "C" Q_DECL_EXPORT
+QLocation::Visibility ritual_get_20QPlacePrivateDefault12m_visibility(
+    QPlacePrivateDefault *self) {
+  return self->m_visibility;
+}
+
+//  writes the data member QLocation::Visibility
+//      QPlacePrivateDefault::m_visibility
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault12m_visibility(
+    QPlacePrivateDefault *self,
+    QLocation::Visibility value) {
+  self->m_visibility = value;
+}
+
+//  reads the data member QPlaceIcon QPlacePrivateDefault::m_icon
+extern "C" Q_DECL_EXPORT
+QPlaceIcon *ritual_get_20QPlacePrivateDefault6m_icon(
+    QPlacePrivateDefault *self) {
+  return &self->m_icon;
+}
+
+//  writes the data member QPlaceIcon QPlacePrivateDefault::m_icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault6m_icon(
+    QPlacePrivateDefault *self,
+    const QPlaceIcon *value) {
+  self->m_icon = *value;
+}
+
+//  reads the data member bool QPlacePrivateDefault::m_detailsFetched
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QPlacePrivateDefault16m_detailsFetched(
+    QPlacePrivateDefault *self) {
+  return self->m_detailsFetched;
+}
+
+//  writes the data member bool QPlacePrivateDefault::m_detailsFetched
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QPlacePrivateDefault16m_detailsFetched(
+    QPlacePrivateDefault *self,
+    bool value) {
+  self->m_detailsFetched = value;
+}

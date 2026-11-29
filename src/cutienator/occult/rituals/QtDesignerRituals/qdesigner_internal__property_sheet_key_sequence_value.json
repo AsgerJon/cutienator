@@ -34,6 +34,21 @@
     ],
     "ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal29PropertySheetKeySequenceValue7m_value": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal29PropertySheetKeySequenceValue7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal29PropertySheetKeySequenceValue13m_standardKey": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal29PropertySheetKeySequenceValue13m_standardKey": [
+      "nothing", "address", "int"
     ]
   }
 }

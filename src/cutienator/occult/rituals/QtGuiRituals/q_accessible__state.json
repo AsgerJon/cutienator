@@ -6,6 +6,231 @@
   "sigils": {
     "ritual_ZN11QAccessible5StateC1Ev": ["address"],
     "ritual_ZeqRKN11QAccessible5StateES2_": ["bool", "address", "address"],
-    "ritual_ZN11QAccessible5StateD1Ev": ["nothing", "address"]
+    "ritual_ZN11QAccessible5StateD1Ev": ["nothing", "address"],
+    "ritual_ZN11QAccessible5StateC1ERKS0_": ["address", "address"],
+    "ritual_get_11QAccessible5State8disabled": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8disabled": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8selected": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8selected": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9focusable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9focusable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State7focused": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State7focused": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State7pressed": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State7pressed": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9checkable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9checkable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State7checked": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State7checked": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State15checkStateMixed": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State15checkStateMixed": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8readOnly": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8readOnly": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State10hotTracked": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State10hotTracked": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State13defaultButton": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State13defaultButton": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8expanded": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8expanded": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9collapsed": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9collapsed": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State4busy": ["unsigned long long", "address"],
+    "ritual_set_11QAccessible5State4busy": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State10expandable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State10expandable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8marqueed": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8marqueed": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8animated": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8animated": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9invisible": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9invisible": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9offscreen": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9offscreen": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8sizeable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8sizeable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State7movable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State7movable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State11selfVoicing": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State11selfVoicing": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State10selectable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State10selectable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State6linked": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State6linked": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9traversed": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9traversed": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State15multiSelectable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State15multiSelectable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State13extSelectable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State13extSelectable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State12passwordEdit": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State12passwordEdit": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8hasPopup": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8hasPopup": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State5modal": ["unsigned long long", "address"],
+    "ritual_set_11QAccessible5State5modal": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State6active": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State6active": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State7invalid": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State7invalid": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State8editable": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State8editable": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State9multiLine": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State9multiLine": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State14selectableText": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State14selectableText": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State22supportsAutoCompletion": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State22supportsAutoCompletion": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State10searchEdit": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State10searchEdit": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QAccessible5State11qt_reserved": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QAccessible5State11qt_reserved": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

@@ -158,6 +158,18 @@ class Property(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Property:
+    """
+    Gives a new QQmlSA::Property made by Qt's copy constructor: a C++
+    QQmlSA::Property of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Property(self)
+
+  def __deepcopy__(self, memo: dict) -> Property:
+    """As '__copy__': C++ copies a QQmlSA::Property whole."""
+    return Property(self)
+
   @overload(THIS)
   def __eq__(self, rhs: Property) -> bool:
     """

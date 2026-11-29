@@ -13,6 +13,58 @@
     ],
     "ritual_ZN10Qt3DRender6Render17TextureParametersD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render17TextureParametersC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render17TextureParametersC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters19magnificationFilter": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters19magnificationFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters18minificationFilter": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters18minificationFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters9wrapModeX": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters9wrapModeX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters9wrapModeY": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters9wrapModeY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters9wrapModeZ": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters9wrapModeZ": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters17maximumAnisotropy": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters17maximumAnisotropy": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters18comparisonFunction": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters18comparisonFunction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render17TextureParameters14comparisonMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render17TextureParameters14comparisonMode": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -95,6 +95,44 @@
     ],
     "ritual_own_ZN21QQuickParticlePainter6commitEii": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_21QQuickParticlePainter8m_system": ["address", "address"],
+    "ritual_set_21QQuickParticlePainter8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickParticlePainter7m_count": ["int", "address"],
+    "ritual_set_21QQuickParticlePainter7m_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickParticlePainter13m_pleaseReset": ["bool", "address"],
+    "ritual_set_21QQuickParticlePainter13m_pleaseReset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickParticlePainter14m_systemOffset": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickParticlePainter14m_systemOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickParticlePainter8m_window": ["address", "address"],
+    "ritual_set_21QQuickParticlePainter8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickParticlePainter15m_windowChanged": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickParticlePainter15m_windowChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickParticlePainter8m_groups": ["address", "address"],
+    "ritual_set_21QQuickParticlePainter8m_groups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickParticlePainter27m_groupIdsNeedRecalculation": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickParticlePainter27m_groupIdsNeedRecalculation": [
+      "nothing", "address", "bool"
     ]
   }
 }

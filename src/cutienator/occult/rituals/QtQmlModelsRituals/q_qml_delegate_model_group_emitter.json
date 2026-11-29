@@ -29,6 +29,13 @@
     ],
     "ritual_own_ZN29QQmlDelegateModelGroupEmitter17destroyingPackageEP13QQuickPackage": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN29QQmlDelegateModelGroupEmitterC1Ev": ["address"],
+    "ritual_get_29QQmlDelegateModelGroupEmitter11emitterNode": [
+      "address", "address"
+    ],
+    "ritual_set_29QQmlDelegateModelGroupEmitter11emitterNode": [
+      "nothing", "address", "address"
     ]
   }
 }

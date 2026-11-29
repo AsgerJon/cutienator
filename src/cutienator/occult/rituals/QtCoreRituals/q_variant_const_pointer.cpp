@@ -35,3 +35,26 @@ void ritual_ZN20QVariantConstPointerD1Ev(QVariantConstPointer *self) {
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 15)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 15)
+
+//  reads the data member QVariant QVariantConstPointer::m_variant
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_20QVariantConstPointer9m_variant(
+    QVariantConstPointer *self) {
+  return &self->m_variant;
+}
+
+//  writes the data member QVariant QVariantConstPointer::m_variant
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QVariantConstPointer9m_variant(
+    QVariantConstPointer *self,
+    const QVariant *value) {
+  self->m_variant = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 15)

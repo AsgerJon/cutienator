@@ -165,6 +165,90 @@
     ],
     "ritual_ZNK17QQmlPropertyCache8propertyI7QStringEEPK16QQmlPropertyDataRKT_P7QObjectRK14QQmlRefPointerI15QQmlContextDataE": [
       "address", "address", "text", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache23propertyIndexCacheStart": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache23propertyIndexCacheStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlPropertyCache7_parent": ["address", "address"],
+    "ritual_set_17QQmlPropertyCache7_parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache18propertyIndexCache": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache18propertyIndexCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache16methodIndexCache": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache16methodIndexCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache23signalHandlerIndexCache": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache23signalHandlerIndexCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache20allowedRevisionCache": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache20allowedRevisionCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache9enumCache": ["address", "address"],
+    "ritual_set_17QQmlPropertyCache9enumCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache17_dynamicClassName": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache17_dynamicClassName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache18_dynamicStringData": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache18_dynamicStringData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache27_listPropertyAssignBehavior": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache27_listPropertyAssignBehavior": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache20_defaultPropertyName": [
+      "text", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache20_defaultPropertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQmlPropertyCache14argumentsCache": ["address", "address"],
+    "ritual_set_17QQmlPropertyCache14argumentsCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlPropertyCache21methodIndexCacheStart": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache21methodIndexCacheStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlPropertyCache28signalHandlerIndexCacheStart": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache28signalHandlerIndexCacheStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlPropertyCache21_jsFactoryMethodIndex": [
+      "int", "address"
+    ],
+    "ritual_set_17QQmlPropertyCache21_jsFactoryMethodIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

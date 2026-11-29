@@ -1174,3 +1174,77 @@ void ritual_ZN18qdesigner_internal13NewFormWidget8loadFromERK7QStringRK5QListIS1
     QTreeWidgetItem **selectedItemFound) {
   self->loadFrom(*title, *nameList, *selectedItem, *selectedItemFound);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::NewFormWidget::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal13NewFormWidget6m_core(
+    qdesigner_internal::NewFormWidget *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::NewFormWidget::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13NewFormWidget6m_core(
+    qdesigner_internal::NewFormWidget *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member QTreeWidgetItem *
+//      qdesigner_internal::NewFormWidget::m_currentItem
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_18qdesigner_internal13NewFormWidget13m_currentItem(
+    qdesigner_internal::NewFormWidget *self) {
+  return self->m_currentItem;
+}
+
+//  writes the data member QTreeWidgetItem *
+//      qdesigner_internal::NewFormWidget::m_currentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13NewFormWidget13m_currentItem(
+    qdesigner_internal::NewFormWidget *self,
+    QTreeWidgetItem *value) {
+  self->m_currentItem = value;
+}
+
+//  reads the data member QTreeWidgetItem *
+//      qdesigner_internal::NewFormWidget::m_acceptedItem
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_18qdesigner_internal13NewFormWidget14m_acceptedItem(
+    qdesigner_internal::NewFormWidget *self) {
+  return self->m_acceptedItem;
+}
+
+//  writes the data member QTreeWidgetItem *
+//      qdesigner_internal::NewFormWidget::m_acceptedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13NewFormWidget14m_acceptedItem(
+    qdesigner_internal::NewFormWidget *self,
+    QTreeWidgetItem *value) {
+  self->m_acceptedItem = value;
+}
+
+//  reads the data member DeviceProfileList
+//      qdesigner_internal::NewFormWidget::m_deviceProfiles
+extern "C" Q_DECL_EXPORT
+QList<qdesigner_internal::DeviceProfile> *ritual_get_18qdesigner_internal13NewFormWidget16m_deviceProfiles(
+    qdesigner_internal::NewFormWidget *self) {
+  return &self->m_deviceProfiles;
+}
+
+//  writes the data member DeviceProfileList
+//      qdesigner_internal::NewFormWidget::m_deviceProfiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal13NewFormWidget16m_deviceProfiles(
+    qdesigner_internal::NewFormWidget *self,
+    const QList<qdesigner_internal::DeviceProfile> *value) {
+  self->m_deviceProfiles = *value;
+}

@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN38QSSGCustomMaterialVariableSubstitutionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1Ev": ["address"],
+    "ritual_ZN38QSSGCustomMaterialVariableSubstitutionC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_38QSSGCustomMaterialVariableSubstitution7builtin": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGCustomMaterialVariableSubstitution7builtin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGCustomMaterialVariableSubstitution10actualName": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGCustomMaterialVariableSubstitution10actualName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGCustomMaterialVariableSubstitution18multiViewDependent": [
+      "bool", "address"
+    ],
+    "ritual_set_38QSSGCustomMaterialVariableSubstitution18multiViewDependent": [
+      "nothing", "address", "bool"
     ]
   }
 }

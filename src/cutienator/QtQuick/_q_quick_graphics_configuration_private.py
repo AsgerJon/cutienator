@@ -17,9 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -51,7 +54,10 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickGraphicsConfigurationPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'get'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickGraphicsConfigurationPrivate that Python can read are attributes, 5
+  in all: 'ref', 'deviceExtensions', 'flags', 'pipelineCacheSaveFile',
+  'pipelineCacheLoadFile'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,6 +168,16 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphicsConfigurationPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  ref = Field()
+  deviceExtensions = Field()
+  flags = Field()
+  pipelineCacheSaveFile = Field()
+  pipelineCacheLoadFile = Field()
 
   #  Virtual Variables
 
@@ -169,9 +185,165 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt
+    QQuickGraphicsConfigurationPrivate::ref' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickGraphicsConfigurationPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QAtomicInt
+    #      QQuickGraphicsConfigurationPrivate::ref
+    address = self.uglySide.call(
+        'ritual_get_34QQuickGraphicsConfigurationPrivate3ref',
+    )
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @deviceExtensions.GET
+  def _getDeviceExtensions(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArrayList
+    QQuickGraphicsConfigurationPrivate::deviceExtensions' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickGraphicsConfigurationPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArrayList
+    #      QQuickGraphicsConfigurationPrivate::deviceExtensions
+    address = self.uglySide.call(
+        'ritual_get_34QQuickGraphicsConfigurationPrivate16deviceExtensions',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @flags.GET
+  def _getFlags(self) -> Flags:
+    """
+    Reads Qt's data member 'QQuickGraphicsConfigurationPrivate::Flags
+    QQuickGraphicsConfigurationPrivate::flags'.
+    """
+    #  reads the data member Flags QQuickGraphicsConfigurationPrivate::flags
+    return QQuickGraphicsConfigurationPrivate.Flags(self.uglySide.call(
+        'ritual_get_34QQuickGraphicsConfigurationPrivate5flags',
+    ))
+
+  @pipelineCacheSaveFile.GET
+  def _getPipelineCacheSaveFile(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickGraphicsConfigurationPrivate::pipelineCacheSaveFile'.
+    """
+    #  reads the data member QString
+    #      QQuickGraphicsConfigurationPrivate::pipelineCacheSaveFile
+    return self.uglySide.call(
+        'ritual_get_34QQuickGraphicsConfigurationPrivate21pipelineCacheSave'
+        'File',
+    )
+
+  @pipelineCacheLoadFile.GET
+  def _getPipelineCacheLoadFile(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickGraphicsConfigurationPrivate::pipelineCacheLoadFile'.
+    """
+    #  reads the data member QString
+    #      QQuickGraphicsConfigurationPrivate::pipelineCacheLoadFile
+    return self.uglySide.call(
+        'ritual_get_34QQuickGraphicsConfigurationPrivate21pipelineCacheLoad'
+        'File',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt
+    QQuickGraphicsConfigurationPrivate::ref'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt
+    #      QQuickGraphicsConfigurationPrivate::ref
+    self.uglySide.call(
+        'ritual_set_34QQuickGraphicsConfigurationPrivate3ref',
+        self._valueOf(value),
+    )
+
+  @deviceExtensions.SET
+  def _setDeviceExtensions(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QByteArrayList
+    QQuickGraphicsConfigurationPrivate::deviceExtensions'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('deviceExtensions', value, QList[QByteArray])
+    #  writes the data member QByteArrayList
+    #      QQuickGraphicsConfigurationPrivate::deviceExtensions
+    self.uglySide.call(
+        'ritual_set_34QQuickGraphicsConfigurationPrivate16deviceExtensions',
+        self._valueOf(value),
+    )
+
+  @flags.SET
+  def _setFlags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QQuickGraphicsConfigurationPrivate::Flags
+    QQuickGraphicsConfigurationPrivate::flags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGraphicsConfigurationPrivate.Flags):
+      raise TypeException(
+          'flags', value, QQuickGraphicsConfigurationPrivate.Flags)
+    #  writes the data member Flags QQuickGraphicsConfigurationPrivate::flags
+    self.uglySide.call(
+        'ritual_set_34QQuickGraphicsConfigurationPrivate5flags', value.value,
+    )
+
+  @pipelineCacheSaveFile.SET
+  def _setPipelineCacheSaveFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickGraphicsConfigurationPrivate::pipelineCacheSaveFile'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('pipelineCacheSaveFile', value, str)
+    #  writes the data member QString
+    #      QQuickGraphicsConfigurationPrivate::pipelineCacheSaveFile
+    self.uglySide.call(
+        'ritual_set_34QQuickGraphicsConfigurationPrivate21pipelineCacheSave'
+        'File',
+        value,
+    )
+
+  @pipelineCacheLoadFile.SET
+  def _setPipelineCacheLoadFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickGraphicsConfigurationPrivate::pipelineCacheLoadFile'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('pipelineCacheLoadFile', value, str)
+    #  writes the data member QString
+    #      QQuickGraphicsConfigurationPrivate::pipelineCacheLoadFile
+    self.uglySide.call(
+        'ritual_set_34QQuickGraphicsConfigurationPrivate21pipelineCacheLoad'
+        'File',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +352,18 @@ class QQuickGraphicsConfigurationPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickGraphicsConfigurationPrivate:
+    """
+    Gives a new QQuickGraphicsConfigurationPrivate made by Qt's copy
+    constructor: a C++ QQuickGraphicsConfigurationPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQuickGraphicsConfigurationPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickGraphicsConfigurationPrivate:
+    """As '__copy__': C++ copies a QQuickGraphicsConfigurationPrivate whole."""
+    return QQuickGraphicsConfigurationPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

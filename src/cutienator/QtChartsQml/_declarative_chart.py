@@ -16,7 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -92,7 +94,14 @@ class DeclarativeChart(QQuickItem):
   'handleSeriesAdded', 'handlePendingRenderNodeMouseEventResponses',
   'initChart', 'seriesAxisAttachHelper', 'findMinMaxForSeries',
   'queueRendererMouseEvent'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's DeclarativeChart that Python can read
+  are attributes, 17 in all: 'm_chart', 'm_scene', 'm_mousePressScenePoint',
+  'm_mousePressScreenPoint', 'm_lastMouseMoveScenePoint',
+  'm_lastMouseMoveScreenPoint', 'm_mousePressButton', 'm_mousePressButtons',
+  'm_sceneImage', 'm_sceneImageDirty', 'm_updatePending', 'm_margins',
+  'm_glXYDataManager', 'm_sceneImageNeedsClear',
+  'm_pendingRenderNodeMouseEvents', 'm_pendingRenderNodeMouseEventResponses',
+  'm_adjustedPlotArea'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,6 +128,11 @@ class DeclarativeChart(QQuickItem):
   - Qt's 'void
     DeclarativeChart::axesClearFunc(QQmlListProperty<QAbstractAxis> *list)':
     names 'QQmlListProperty<QAbstractAxis>', which has no cute class yet.
+  - Qt's 'reads the data member Qt::HANDLE
+    DeclarativeChart::m_paintThreadId': gives 'void', which has no cute class
+    yet.
+  - Qt's 'reads the data member Qt::HANDLE DeclarativeChart::m_guiThreadId':
+    gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -264,12 +278,257 @@ class DeclarativeChart(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeChart, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_chart = Field()
+  m_scene = Field()
+  m_mousePressScenePoint = Field()
+  m_mousePressScreenPoint = Field()
+  m_lastMouseMoveScenePoint = Field()
+  m_lastMouseMoveScreenPoint = Field()
+  m_mousePressButton = Field()
+  m_mousePressButtons = Field()
+  m_sceneImage = Field()
+  m_sceneImageDirty = Field()
+  m_updatePending = Field()
+  m_margins = Field()
+  m_glXYDataManager = Field()
+  m_sceneImageNeedsClear = Field()
+  m_pendingRenderNodeMouseEvents = Field()
+  m_pendingRenderNodeMouseEventResponses = Field()
+  m_adjustedPlotArea = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * DeclarativeChart::m_chart'.
+    """
+    #  reads the data member QChart * DeclarativeChart::m_chart
+    address = self.uglySide.call('ritual_get_16DeclarativeChart7m_chart')
+    return QChart._cuteAt(address)
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[QGraphicsScene]:
+    """
+    Reads Qt's data member 'QGraphicsScene * DeclarativeChart::m_scene'.
+    """
+    #  reads the data member QGraphicsScene * DeclarativeChart::m_scene
+    address = self.uglySide.call('ritual_get_16DeclarativeChart7m_scene')
+    from ..QtWidgets import QGraphicsScene
+    return QGraphicsScene._cuteAt(address)
+
+  @m_mousePressScenePoint.GET
+  def _getM_mousePressScenePoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF DeclarativeChart::m_mousePressScenePoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DeclarativeChart. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF DeclarativeChart::m_mousePressScenePoint
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart22m_mousePressScenePoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_mousePressScreenPoint.GET
+  def _getM_mousePressScreenPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint DeclarativeChart::m_mousePressScreenPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DeclarativeChart. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint DeclarativeChart::m_mousePressScreenPoint
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart23m_mousePressScreenPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_lastMouseMoveScenePoint.GET
+  def _getM_lastMouseMoveScenePoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    DeclarativeChart::m_lastMouseMoveScenePoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    DeclarativeChart. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      DeclarativeChart::m_lastMouseMoveScenePoint
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart25m_lastMouseMoveScenePoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_lastMouseMoveScreenPoint.GET
+  def _getM_lastMouseMoveScreenPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    DeclarativeChart::m_lastMouseMoveScreenPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    DeclarativeChart. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      DeclarativeChart::m_lastMouseMoveScreenPoint
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart26m_lastMouseMoveScreenPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_mousePressButton.GET
+  def _getM_mousePressButton(self) -> Qt.MouseButton:
+    """
+    Reads Qt's data member 'Qt::MouseButton
+    DeclarativeChart::m_mousePressButton'.
+    """
+    #  reads the data member Qt::MouseButton
+    #      DeclarativeChart::m_mousePressButton
+    return Qt.MouseButton(self.uglySide.call(
+        'ritual_get_16DeclarativeChart18m_mousePressButton',
+    ))
+
+  @m_mousePressButtons.GET
+  def _getM_mousePressButtons(self) -> Qt.MouseButtons:
+    """
+    Reads Qt's data member 'Qt::MouseButtons
+    DeclarativeChart::m_mousePressButtons'.
+    """
+    #  reads the data member Qt::MouseButtons
+    #      DeclarativeChart::m_mousePressButtons
+    return Qt.MouseButtons(self.uglySide.call(
+        'ritual_get_16DeclarativeChart19m_mousePressButtons',
+    ))
+
+  @m_sceneImage.GET
+  def _getM_sceneImage(self) -> Optional[QImage]:
+    """
+    Reads Qt's data member 'QImage * DeclarativeChart::m_sceneImage'.
+    """
+    #  reads the data member QImage * DeclarativeChart::m_sceneImage
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart12m_sceneImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteAt(address)
+
+  @m_sceneImageDirty.GET
+  def _getM_sceneImageDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool DeclarativeChart::m_sceneImageDirty'.
+    """
+    #  reads the data member bool DeclarativeChart::m_sceneImageDirty
+    return self.uglySide.call(
+        'ritual_get_16DeclarativeChart17m_sceneImageDirty',
+    )
+
+  @m_updatePending.GET
+  def _getM_updatePending(self) -> bool:
+    """
+    Reads Qt's data member 'bool DeclarativeChart::m_updatePending'.
+    """
+    #  reads the data member bool DeclarativeChart::m_updatePending
+    return self.uglySide.call(
+        'ritual_get_16DeclarativeChart15m_updatePending',
+    )
+
+  @m_margins.GET
+  def _getM_margins(self) -> Optional[DeclarativeMargins]:
+    """
+    Reads Qt's data member 'DeclarativeMargins *
+    DeclarativeChart::m_margins'.
+    """
+    #  reads the data member DeclarativeMargins * DeclarativeChart::m_margins
+    address = self.uglySide.call('ritual_get_16DeclarativeChart9m_margins')
+    from . import DeclarativeMargins
+    return DeclarativeMargins._cuteAt(address)
+
+  @m_glXYDataManager.GET
+  def _getM_glXYDataManager(self) -> Optional[GLXYSeriesDataManager]:
+    """
+    Reads Qt's data member 'GLXYSeriesDataManager *
+    DeclarativeChart::m_glXYDataManager'.
+    """
+    #  reads the data member GLXYSeriesDataManager *
+    #      DeclarativeChart::m_glXYDataManager
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart17m_glXYDataManager',
+    )
+    from ..QtCharts import GLXYSeriesDataManager
+    return GLXYSeriesDataManager._cuteAt(address)
+
+  @m_sceneImageNeedsClear.GET
+  def _getM_sceneImageNeedsClear(self) -> bool:
+    """
+    Reads Qt's data member 'bool DeclarativeChart::m_sceneImageNeedsClear'.
+    """
+    #  reads the data member bool DeclarativeChart::m_sceneImageNeedsClear
+    return self.uglySide.call(
+        'ritual_get_16DeclarativeChart22m_sceneImageNeedsClear',
+    )
+
+  @m_pendingRenderNodeMouseEvents.GET
+  def _getM_pendingRenderNodeMouseEvents(self) -> QList[QMouseEvent]:
+    """
+    Reads Qt's data member 'QList<QMouseEvent *>
+    DeclarativeChart::m_pendingRenderNodeMouseEvents' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    DeclarativeChart. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMouseEvent *>
+    #      DeclarativeChart::m_pendingRenderNodeMouseEvents
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart30m_pendingRenderNodeMouseEvents',
+    )
+    from ..QtGui import QMouseEvent
+    return QList[QMouseEvent]._cuteInside(address, self)
+
+  @m_pendingRenderNodeMouseEventResponses.GET
+  def _getM_pendingRenderNodeMouseEventResponses(
+      self,
+  ) -> QList[MouseEventResponse]:
+    """
+    Reads Qt's data member 'QList<MouseEventResponse>
+    DeclarativeChart::m_pendingRenderNodeMouseEventResponses' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this DeclarativeChart. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<MouseEventResponse>
+    #      DeclarativeChart::m_pendingRenderNodeMouseEventResponses
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart38m_pendingRenderNodeMouseEventRespon'
+        'ses',
+    )
+    from . import MouseEventResponse
+    return QList[MouseEventResponse]._cuteInside(address, self)
+
+  @m_adjustedPlotArea.GET
+  def _getM_adjustedPlotArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF DeclarativeChart::m_adjustedPlotArea' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DeclarativeChart. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF DeclarativeChart::m_adjustedPlotArea
+    address = self.uglySide.call(
+        'ritual_get_16DeclarativeChart18m_adjustedPlotArea',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -384,6 +643,281 @@ class DeclarativeChart(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * DeclarativeChart::m_chart'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * DeclarativeChart::m_chart
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart7m_chart', self._addressOf(value),
+    )
+
+  @m_scene.SET
+  def _setM_scene(self, value: QGraphicsScene) -> None:
+    """
+    Writes Qt's data member 'QGraphicsScene * DeclarativeChart::m_scene'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsScene
+    if not isinstance(value, (QGraphicsScene, NoneType)):
+      raise TypeException('m_scene', value, QGraphicsScene, NoneType)
+    #  writes the data member QGraphicsScene * DeclarativeChart::m_scene
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart7m_scene', self._addressOf(value),
+    )
+
+  @m_mousePressScenePoint.SET
+  def _setM_mousePressScenePoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    DeclarativeChart::m_mousePressScenePoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_mousePressScenePoint', value, QPointF)
+    #  writes the data member QPointF
+    #      DeclarativeChart::m_mousePressScenePoint
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart22m_mousePressScenePoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_mousePressScreenPoint.SET
+  def _setM_mousePressScreenPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    DeclarativeChart::m_mousePressScreenPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_mousePressScreenPoint', value, QPoint)
+    #  writes the data member QPoint
+    #      DeclarativeChart::m_mousePressScreenPoint
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart23m_mousePressScreenPoint',
+        self._valueOf(value),
+    )
+
+  @m_lastMouseMoveScenePoint.SET
+  def _setM_lastMouseMoveScenePoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    DeclarativeChart::m_lastMouseMoveScenePoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastMouseMoveScenePoint', value, QPointF)
+    #  writes the data member QPointF
+    #      DeclarativeChart::m_lastMouseMoveScenePoint
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart25m_lastMouseMoveScenePoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_lastMouseMoveScreenPoint.SET
+  def _setM_lastMouseMoveScreenPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    DeclarativeChart::m_lastMouseMoveScreenPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_lastMouseMoveScreenPoint', value, QPoint)
+    #  writes the data member QPoint
+    #      DeclarativeChart::m_lastMouseMoveScreenPoint
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart26m_lastMouseMoveScreenPoint',
+        self._valueOf(value),
+    )
+
+  @m_mousePressButton.SET
+  def _setM_mousePressButton(self, value: Qt.MouseButton) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButton
+    DeclarativeChart::m_mousePressButton'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButton):
+      raise TypeException('m_mousePressButton', value, Qt.MouseButton)
+    #  writes the data member Qt::MouseButton
+    #      DeclarativeChart::m_mousePressButton
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart18m_mousePressButton', value.value,
+    )
+
+  @m_mousePressButtons.SET
+  def _setM_mousePressButtons(self, value: Qt.MouseButtons) -> None:
+    """
+    Writes Qt's data member 'Qt::MouseButtons
+    DeclarativeChart::m_mousePressButtons'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MouseButtons):
+      raise TypeException('m_mousePressButtons', value, Qt.MouseButtons)
+    #  writes the data member Qt::MouseButtons
+    #      DeclarativeChart::m_mousePressButtons
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart19m_mousePressButtons', value.value,
+    )
+
+  @m_sceneImage.SET
+  def _setM_sceneImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage * DeclarativeChart::m_sceneImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, (QImage, NoneType)):
+      raise TypeException('m_sceneImage', value, QImage, NoneType)
+    #  writes the data member QImage * DeclarativeChart::m_sceneImage
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart12m_sceneImage',
+        self._addressOf(value),
+    )
+
+  @m_sceneImageDirty.SET
+  def _setM_sceneImageDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DeclarativeChart::m_sceneImageDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sceneImageDirty', value, bool)
+    #  writes the data member bool DeclarativeChart::m_sceneImageDirty
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart17m_sceneImageDirty', value,
+    )
+
+  @m_updatePending.SET
+  def _setM_updatePending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DeclarativeChart::m_updatePending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updatePending', value, bool)
+    #  writes the data member bool DeclarativeChart::m_updatePending
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart15m_updatePending', value,
+    )
+
+  @m_margins.SET
+  def _setM_margins(self, value: DeclarativeMargins) -> None:
+    """
+    Writes Qt's data member 'DeclarativeMargins *
+    DeclarativeChart::m_margins'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DeclarativeMargins
+    if not isinstance(value, (DeclarativeMargins, NoneType)):
+      raise TypeException('m_margins', value, DeclarativeMargins, NoneType)
+    #  writes the data member DeclarativeMargins *
+    #      DeclarativeChart::m_margins
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart9m_margins', self._addressOf(value),
+    )
+
+  @m_glXYDataManager.SET
+  def _setM_glXYDataManager(self, value: GLXYSeriesDataManager) -> None:
+    """
+    Writes Qt's data member 'GLXYSeriesDataManager *
+    DeclarativeChart::m_glXYDataManager'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCharts import GLXYSeriesDataManager
+    if not isinstance(value, (GLXYSeriesDataManager, NoneType)):
+      raise TypeException(
+          'm_glXYDataManager', value, GLXYSeriesDataManager, NoneType)
+    #  writes the data member GLXYSeriesDataManager *
+    #      DeclarativeChart::m_glXYDataManager
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart17m_glXYDataManager',
+        self._addressOf(value),
+    )
+
+  @m_sceneImageNeedsClear.SET
+  def _setM_sceneImageNeedsClear(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DeclarativeChart::m_sceneImageNeedsClear'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sceneImageNeedsClear', value, bool)
+    #  writes the data member bool DeclarativeChart::m_sceneImageNeedsClear
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart22m_sceneImageNeedsClear', value,
+    )
+
+  @m_pendingRenderNodeMouseEvents.SET
+  def _setM_pendingRenderNodeMouseEvents(
+      self,
+      value: QList[QMouseEvent],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QMouseEvent *>
+    DeclarativeChart::m_pendingRenderNodeMouseEvents'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMouseEvent
+    if isinstance(value, (list, tuple)):
+      value = QList[QMouseEvent](value)
+    if not isinstance(value, QList[QMouseEvent]):
+      raise TypeException(
+          'm_pendingRenderNodeMouseEvents', value, QList[QMouseEvent])
+    #  writes the data member QList<QMouseEvent *>
+    #      DeclarativeChart::m_pendingRenderNodeMouseEvents
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart30m_pendingRenderNodeMouseEvents',
+        self._valueOf(value),
+    )
+
+  @m_pendingRenderNodeMouseEventResponses.SET
+  def _setM_pendingRenderNodeMouseEventResponses(
+      self,
+      value: QList[MouseEventResponse],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<MouseEventResponse>
+    DeclarativeChart::m_pendingRenderNodeMouseEventResponses'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import MouseEventResponse
+    if isinstance(value, (list, tuple)):
+      value = QList[MouseEventResponse](value)
+    if not isinstance(value, QList[MouseEventResponse]):
+      raise TypeException(
+          'm_pendingRenderNodeMouseEventResponses', value, QList[MouseEventResponse])
+    #  writes the data member QList<MouseEventResponse>
+    #      DeclarativeChart::m_pendingRenderNodeMouseEventResponses
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart38m_pendingRenderNodeMouseEventRespon'
+        'ses',
+        self._valueOf(value),
+    )
+
+  @m_adjustedPlotArea.SET
+  def _setM_adjustedPlotArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF DeclarativeChart::m_adjustedPlotArea'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_adjustedPlotArea', value, QRectF)
+    #  writes the data member QRectF DeclarativeChart::m_adjustedPlotArea
+    self.uglySide.call(
+        'ritual_set_16DeclarativeChart18m_adjustedPlotArea',
+        self._valueOf(value),
+    )
 
   @overload(Theme)
   def setTheme(self, theme: Theme) -> None:

@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -32,7 +35,9 @@ class QPhysicsCommandReset(QPhysicsCommand):
   -----------
 
   No function of Qt's QPhysicsCommandReset yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QPhysicsCommandReset that Python can read are attributes, 2
+  in all: 'position', 'eulerRotation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +86,13 @@ class QPhysicsCommandReset(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandReset, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  position = Field()
+  eulerRotation = Field()
 
   #  Virtual Variables
 
@@ -88,9 +100,68 @@ class QPhysicsCommandReset(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @position.GET
+  def _getPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsCommandReset::position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsCommandReset. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsCommandReset::position
+    address = self.uglySide.call(
+        'ritual_get_20QPhysicsCommandReset8position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @eulerRotation.GET
+  def _getEulerRotation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsCommandReset::eulerRotation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsCommandReset. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsCommandReset::eulerRotation
+    address = self.uglySide.call(
+        'ritual_get_20QPhysicsCommandReset13eulerRotation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @position.SET
+  def _setPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsCommandReset::position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('position', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsCommandReset::position
+    self.uglySide.call(
+        'ritual_set_20QPhysicsCommandReset8position', self._valueOf(value),
+    )
+
+  @eulerRotation.SET
+  def _setEulerRotation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsCommandReset::eulerRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('eulerRotation', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsCommandReset::eulerRotation
+    self.uglySide.call(
+        'ritual_set_20QPhysicsCommandReset13eulerRotation',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -445,3 +445,175 @@ bool ritual_take_QOpcUaHistoryReadResponseImpl(
     void *call) {
   return static_cast<CuteQOpcUaHistoryReadResponseImpl *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QOpcUaHistoryReadResponse::State
+//      QOpcUaHistoryReadResponseImpl::m_state
+extern "C" Q_DECL_EXPORT
+QOpcUaHistoryReadResponse::State ritual_get_29QOpcUaHistoryReadResponseImpl7m_state(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return self->m_state;
+}
+
+//  writes the data member QOpcUaHistoryReadResponse::State
+//      QOpcUaHistoryReadResponseImpl::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl7m_state(
+    QOpcUaHistoryReadResponseImpl *self,
+    QOpcUaHistoryReadResponse::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member QList<QByteArray>
+//      QOpcUaHistoryReadResponseImpl::m_continuationPoints
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_29QOpcUaHistoryReadResponseImpl20m_continuationPoints(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return &self->m_continuationPoints;
+}
+
+//  writes the data member QList<QByteArray>
+//      QOpcUaHistoryReadResponseImpl::m_continuationPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl20m_continuationPoints(
+    QOpcUaHistoryReadResponseImpl *self,
+    const QList<QByteArray> *value) {
+  self->m_continuationPoints = *value;
+}
+
+//  reads the data member RequestType
+//      QOpcUaHistoryReadResponseImpl::m_requestType
+extern "C" Q_DECL_EXPORT
+QOpcUaHistoryReadResponseImpl::RequestType ritual_get_29QOpcUaHistoryReadResponseImpl13m_requestType(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return self->m_requestType;
+}
+
+//  writes the data member RequestType
+//      QOpcUaHistoryReadResponseImpl::m_requestType
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl13m_requestType(
+    QOpcUaHistoryReadResponseImpl *self,
+    QOpcUaHistoryReadResponseImpl::RequestType value) {
+  self->m_requestType = value;
+}
+
+//  reads the data member QOpcUaHistoryReadRawRequest
+//      QOpcUaHistoryReadResponseImpl::m_readRawRequest
+extern "C" Q_DECL_EXPORT
+QOpcUaHistoryReadRawRequest *ritual_get_29QOpcUaHistoryReadResponseImpl16m_readRawRequest(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return &self->m_readRawRequest;
+}
+
+//  writes the data member QOpcUaHistoryReadRawRequest
+//      QOpcUaHistoryReadResponseImpl::m_readRawRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl16m_readRawRequest(
+    QOpcUaHistoryReadResponseImpl *self,
+    const QOpcUaHistoryReadRawRequest *value) {
+  self->m_readRawRequest = *value;
+}
+
+//  reads the data member QOpcUaHistoryReadEventRequest
+//      QOpcUaHistoryReadResponseImpl::m_readEventRequest
+extern "C" Q_DECL_EXPORT
+QOpcUaHistoryReadEventRequest *ritual_get_29QOpcUaHistoryReadResponseImpl18m_readEventRequest(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return &self->m_readEventRequest;
+}
+
+//  writes the data member QOpcUaHistoryReadEventRequest
+//      QOpcUaHistoryReadResponseImpl::m_readEventRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl18m_readEventRequest(
+    QOpcUaHistoryReadResponseImpl *self,
+    const QOpcUaHistoryReadEventRequest *value) {
+  self->m_readEventRequest = *value;
+}
+
+//  reads the data member QList<QOpcUaHistoryData>
+//      QOpcUaHistoryReadResponseImpl::m_data
+extern "C" Q_DECL_EXPORT
+QList<QOpcUaHistoryData> *ritual_get_29QOpcUaHistoryReadResponseImpl6m_data(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QOpcUaHistoryData>
+//      QOpcUaHistoryReadResponseImpl::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl6m_data(
+    QOpcUaHistoryReadResponseImpl *self,
+    const QList<QOpcUaHistoryData> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QList<QOpcUaHistoryEvent>
+//      QOpcUaHistoryReadResponseImpl::m_events
+extern "C" Q_DECL_EXPORT
+QList<QOpcUaHistoryEvent> *ritual_get_29QOpcUaHistoryReadResponseImpl8m_events(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return &self->m_events;
+}
+
+//  writes the data member QList<QOpcUaHistoryEvent>
+//      QOpcUaHistoryReadResponseImpl::m_events
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl8m_events(
+    QOpcUaHistoryReadResponseImpl *self,
+    const QList<QOpcUaHistoryEvent> *value) {
+  self->m_events = *value;
+}
+
+//  reads the data member QOpcUa::UaStatusCode
+//      QOpcUaHistoryReadResponseImpl::m_serviceResult
+extern "C" Q_DECL_EXPORT
+QOpcUa::UaStatusCode ritual_get_29QOpcUaHistoryReadResponseImpl15m_serviceResult(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return self->m_serviceResult;
+}
+
+//  writes the data member QOpcUa::UaStatusCode
+//      QOpcUaHistoryReadResponseImpl::m_serviceResult
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl15m_serviceResult(
+    QOpcUaHistoryReadResponseImpl *self,
+    QOpcUa::UaStatusCode value) {
+  self->m_serviceResult = value;
+}
+
+//  reads the data member QList<int>
+//      QOpcUaHistoryReadResponseImpl::m_dataMapping
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_29QOpcUaHistoryReadResponseImpl13m_dataMapping(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return &self->m_dataMapping;
+}
+
+//  writes the data member QList<int>
+//      QOpcUaHistoryReadResponseImpl::m_dataMapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl13m_dataMapping(
+    QOpcUaHistoryReadResponseImpl *self,
+    const QList<int> *value) {
+  self->m_dataMapping = *value;
+}
+
+//  reads the data member quint64 QOpcUaHistoryReadResponseImpl::m_handle
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_29QOpcUaHistoryReadResponseImpl8m_handle(
+    QOpcUaHistoryReadResponseImpl *self) {
+  return self->m_handle;
+}
+
+//  writes the data member quint64 QOpcUaHistoryReadResponseImpl::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QOpcUaHistoryReadResponseImpl8m_handle(
+    QOpcUaHistoryReadResponseImpl *self,
+    quint64 value) {
+  self->m_handle = value;
+}

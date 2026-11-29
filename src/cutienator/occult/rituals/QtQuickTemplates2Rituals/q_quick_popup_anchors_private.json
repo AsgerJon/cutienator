@@ -9,6 +9,15 @@
     "ritual_ZNK25QQuickPopupAnchorsPrivate6q_funcEv": ["address", "address"],
     "ritual_ZN25QQuickPopupAnchorsPrivate3getEP18QQuickPopupAnchors": [
       "address", "address"
+    ],
+    "ritual_ZN25QQuickPopupAnchorsPrivateC1Ev": ["address"],
+    "ritual_get_25QQuickPopupAnchorsPrivate5popup": ["address", "address"],
+    "ritual_set_25QQuickPopupAnchorsPrivate5popup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickPopupAnchorsPrivate8centerIn": ["address", "address"],
+    "ritual_set_25QQuickPopupAnchorsPrivate8centerIn": [
+      "nothing", "address", "address"
     ]
   }
 }

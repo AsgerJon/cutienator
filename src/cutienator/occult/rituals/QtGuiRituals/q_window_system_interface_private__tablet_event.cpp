@@ -58,3 +58,167 @@ void ritual_ZN29QWindowSystemInterfacePrivate11TabletEventD1Ev(
     QWindowSystemInterfacePrivate::TabletEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::TabletEvent::TabletEvent(const
+//      QWindowSystemInterfacePrivate::TabletEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::TabletEvent *ritual_ZN29QWindowSystemInterfacePrivate11TabletEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::TabletEvent *other) {
+  return new QWindowSystemInterfacePrivate::TabletEvent(*other);
+}
+
+//  reads the data member Qt::MouseButtons
+//      QWindowSystemInterfacePrivate::TabletEvent::buttons
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QWindowSystemInterfacePrivate11TabletEvent7buttons(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return static_cast<int>(self->buttons.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QWindowSystemInterfacePrivate::TabletEvent::buttons
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent7buttons(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    int value) {
+  self->buttons = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::TabletEvent::local
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5local(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return &self->local;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::TabletEvent::local
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5local(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    const QPointF *value) {
+  self->local = *value;
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::TabletEvent::global
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate11TabletEvent6global(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return &self->global;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::TabletEvent::global
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent6global(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    const QPointF *value) {
+  self->global = *value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::pressure
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate11TabletEvent8pressure(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return self->pressure;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::pressure
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent8pressure(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    qreal value) {
+  self->pressure = value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::xTilt
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5xTilt(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return self->xTilt;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::xTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5xTilt(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    qreal value) {
+  self->xTilt = value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::yTilt
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate11TabletEvent5yTilt(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return self->yTilt;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::yTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent5yTilt(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    qreal value) {
+  self->yTilt = value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::tangentialPressure
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate11TabletEvent18tangentialPressure(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return self->tangentialPressure;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::tangentialPressure
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent18tangentialPressure(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    qreal value) {
+  self->tangentialPressure = value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::rotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate11TabletEvent8rotation(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return self->rotation;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent8rotation(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    qreal value) {
+  self->rotation = value;
+}
+
+//  reads the data member qreal QWindowSystemInterfacePrivate::TabletEvent::z
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate11TabletEvent1z(
+    QWindowSystemInterfacePrivate::TabletEvent *self) {
+  return self->z;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::TabletEvent::z
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate11TabletEvent1z(
+    QWindowSystemInterfacePrivate::TabletEvent *self,
+    qreal value) {
+  self->z = value;
+}

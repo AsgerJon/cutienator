@@ -216,3 +216,39 @@ QRhiResource::Type ritual_own_ZNK23QRhiTextureRenderTarget12resourceTypeEv(
     const QRhiTextureRenderTarget *self) {
   return self->QRhiTextureRenderTarget::resourceType();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRhiTextureRenderTargetDescription
+//      QRhiTextureRenderTarget::m_desc
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTargetDescription *ritual_get_23QRhiTextureRenderTarget6m_desc(
+    QRhiTextureRenderTarget *self) {
+  return &self->m_desc;
+}
+
+//  writes the data member QRhiTextureRenderTargetDescription
+//      QRhiTextureRenderTarget::m_desc
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRhiTextureRenderTarget6m_desc(
+    QRhiTextureRenderTarget *self,
+    const QRhiTextureRenderTargetDescription *value) {
+  self->m_desc = *value;
+}
+
+//  reads the data member Flags QRhiTextureRenderTarget::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QRhiTextureRenderTarget7m_flags(
+    QRhiTextureRenderTarget *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QRhiTextureRenderTarget::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QRhiTextureRenderTarget7m_flags(
+    QRhiTextureRenderTarget *self,
+    int value) {
+  self->m_flags = QFlags<QRhiTextureRenderTarget::Flag>::fromInt(value);
+}

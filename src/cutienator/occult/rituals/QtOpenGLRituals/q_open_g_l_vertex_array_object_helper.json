@@ -28,6 +28,30 @@
     ],
     "ritual_ZNK30QOpenGLVertexArrayObjectHelper15glIsVertexArrayEj": [
       "unsigned char", "address", "unsigned int"
+    ],
+    "ritual_get_30QOpenGLVertexArrayObjectHelper15GenVertexArrays": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVertexArrayObjectHelper15GenVertexArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QOpenGLVertexArrayObjectHelper18DeleteVertexArrays": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVertexArrayObjectHelper18DeleteVertexArrays": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QOpenGLVertexArrayObjectHelper15BindVertexArray": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVertexArrayObjectHelper15BindVertexArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QOpenGLVertexArrayObjectHelper13IsVertexArray": [
+      "address", "address"
+    ],
+    "ritual_set_30QOpenGLVertexArrayObjectHelper13IsVertexArray": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from . import QV4
@@ -73,7 +75,16 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   'valueTypesAreAddressable', 'valueTypesAreAssertable',
   'hasExpressionsToRun', 'refreshExpressionsRecursive', 'initPropertyNames',
   'ensurePropertyNames'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlContextData that Python can read are attributes, 27 in all: 'm_parent',
+  'm_engine', 'm_refCount', 'm_isInternal', 'm_isJSContext',
+  'm_isPragmaLibraryContext', 'm_unresolvedNames', 'm_hasEmittedDestruction',
+  'm_isRootObjectInCreation', 'm_ownedByParent', 'm_ownedByPublicContext',
+  'm_hasExtraObject', 'm_hasWeakImportedScripts', 'm_dummy',
+  'm_publicContext', 'm_componentObjectIndex', 'm_propertyNameCache',
+  'm_contextObject', 'm_baseUrl', 'm_baseUrlString', 'm_childContexts',
+  'm_nextChild', 'm_expressions', 'm_ownedObjects', 'm_contextGuards',
+  'm_idValueCount', 'm_componentAttacheds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,6 +138,11 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
     cannot be named here.
   - Qt's 'QQmlContextData::~QQmlContextData()': the destructor: Python never
     removes a C++ QQmlContextData.
+  - Qt's 'reads the data member QQmlContextData **
+    QQmlContextData::m_prevChild': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member ContextGuard * QQmlContextData::m_idValues':
+    gives 'QQmlContextData::ContextGuard', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -184,12 +200,338 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlContextData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_parent = Field()
+  m_engine = Field()
+  m_refCount = Field()
+  m_isInternal = Field()
+  m_isJSContext = Field()
+  m_isPragmaLibraryContext = Field()
+  m_unresolvedNames = Field()
+  m_hasEmittedDestruction = Field()
+  m_isRootObjectInCreation = Field()
+  m_ownedByParent = Field()
+  m_ownedByPublicContext = Field()
+  m_hasExtraObject = Field()
+  m_hasWeakImportedScripts = Field()
+  m_dummy = Field()
+  m_publicContext = Field()
+  m_componentObjectIndex = Field()
+  m_propertyNameCache = Field()
+  m_contextObject = Field()
+  m_baseUrl = Field()
+  m_baseUrlString = Field()
+  m_childContexts = Field()
+  m_nextChild = Field()
+  m_expressions = Field()
+  m_ownedObjects = Field()
+  m_contextGuards = Field()
+  m_idValueCount = Field()
+  m_componentAttacheds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData * QQmlContextData::m_parent'.
+    """
+    #  reads the data member QQmlContextData * QQmlContextData::m_parent
+    address = self.uglySide.call('ritual_get_15QQmlContextData8m_parent')
+    return QQmlContextData._cuteAt(address)
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine * QQmlContextData::m_engine'.
+    """
+    #  reads the data member QQmlEngine * QQmlContextData::m_engine
+    address = self.uglySide.call('ritual_get_15QQmlContextData8m_engine')
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
+  @m_refCount.GET
+  def _getM_refCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_refCount'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_refCount
+    return self.uglySide.call('ritual_get_15QQmlContextData10m_refCount')
+
+  @m_isInternal.GET
+  def _getM_isInternal(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_isInternal'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_isInternal
+    return self.uglySide.call('ritual_get_15QQmlContextData12m_isInternal')
+
+  @m_isJSContext.GET
+  def _getM_isJSContext(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_isJSContext'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_isJSContext
+    return self.uglySide.call('ritual_get_15QQmlContextData13m_isJSContext')
+
+  @m_isPragmaLibraryContext.GET
+  def _getM_isPragmaLibraryContext(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQmlContextData::m_isPragmaLibraryContext'.
+    """
+    #  reads the data member quint32
+    #      QQmlContextData::m_isPragmaLibraryContext
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData24m_isPragmaLibraryContext',
+    )
+
+  @m_unresolvedNames.GET
+  def _getM_unresolvedNames(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_unresolvedNames'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_unresolvedNames
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData17m_unresolvedNames',
+    )
+
+  @m_hasEmittedDestruction.GET
+  def _getM_hasEmittedDestruction(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQmlContextData::m_hasEmittedDestruction'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_hasEmittedDestruction
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData23m_hasEmittedDestruction',
+    )
+
+  @m_isRootObjectInCreation.GET
+  def _getM_isRootObjectInCreation(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQmlContextData::m_isRootObjectInCreation'.
+    """
+    #  reads the data member quint32
+    #      QQmlContextData::m_isRootObjectInCreation
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData24m_isRootObjectInCreation',
+    )
+
+  @m_ownedByParent.GET
+  def _getM_ownedByParent(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_ownedByParent'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_ownedByParent
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData15m_ownedByParent',
+    )
+
+  @m_ownedByPublicContext.GET
+  def _getM_ownedByPublicContext(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_ownedByPublicContext'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_ownedByPublicContext
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData22m_ownedByPublicContext',
+    )
+
+  @m_hasExtraObject.GET
+  def _getM_hasExtraObject(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_hasExtraObject'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_hasExtraObject
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData16m_hasExtraObject',
+    )
+
+  @m_hasWeakImportedScripts.GET
+  def _getM_hasWeakImportedScripts(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QQmlContextData::m_hasWeakImportedScripts'.
+    """
+    #  reads the data member quint32
+    #      QQmlContextData::m_hasWeakImportedScripts
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData24m_hasWeakImportedScripts',
+    )
+
+  @m_dummy.GET
+  def _getM_dummy(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQmlContextData::m_dummy'.
+    """
+    #  reads the data member quint32 QQmlContextData::m_dummy
+    return self.uglySide.call('ritual_get_15QQmlContextData7m_dummy')
+
+  @m_publicContext.GET
+  def _getM_publicContext(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QQmlContext * QQmlContextData::m_publicContext'.
+    """
+    #  reads the data member QQmlContext * QQmlContextData::m_publicContext
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData15m_publicContext',
+    )
+    from . import QQmlContext
+    return QQmlContext._cuteAt(address)
+
+  @m_componentObjectIndex.GET
+  def _getM_componentObjectIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlContextData::m_componentObjectIndex'.
+    """
+    #  reads the data member int QQmlContextData::m_componentObjectIndex
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData22m_componentObjectIndex',
+    )
+
+  @m_propertyNameCache.GET
+  def _getM_propertyNameCache(self) -> QV4.IdentifierHash:
+    """
+    Reads Qt's data member 'QV4::IdentifierHash
+    QQmlContextData::m_propertyNameCache' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlContextData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::IdentifierHash
+    #      QQmlContextData::m_propertyNameCache
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData19m_propertyNameCache',
+    )
+    return QV4.IdentifierHash._cuteInside(address, self)
+
+  @m_contextObject.GET
+  def _getM_contextObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQmlContextData::m_contextObject'.
+    """
+    #  reads the data member QObject * QQmlContextData::m_contextObject
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData15m_contextObject',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_baseUrl.GET
+  def _getM_baseUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlContextData::m_baseUrl' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlContextData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQmlContextData::m_baseUrl
+    address = self.uglySide.call('ritual_get_15QQmlContextData9m_baseUrl')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_baseUrlString.GET
+  def _getM_baseUrlString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlContextData::m_baseUrlString'.
+    """
+    #  reads the data member QString QQmlContextData::m_baseUrlString
+    return self.uglySide.call(
+        'ritual_get_15QQmlContextData15m_baseUrlString',
+    )
+
+  @m_childContexts.GET
+  def _getM_childContexts(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData *
+    QQmlContextData::m_childContexts'.
+    """
+    #  reads the data member QQmlContextData *
+    #      QQmlContextData::m_childContexts
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData15m_childContexts',
+    )
+    return QQmlContextData._cuteAt(address)
+
+  @m_nextChild.GET
+  def _getM_nextChild(self) -> Optional[QQmlContextData]:
+    """
+    Reads Qt's data member 'QQmlContextData * QQmlContextData::m_nextChild'.
+    """
+    #  reads the data member QQmlContextData * QQmlContextData::m_nextChild
+    address = self.uglySide.call('ritual_get_15QQmlContextData11m_nextChild')
+    return QQmlContextData._cuteAt(address)
+
+  @m_expressions.GET
+  def _getM_expressions(self) -> Optional[QQmlJavaScriptExpression]:
+    """
+    Reads Qt's data member 'QQmlJavaScriptExpression *
+    QQmlContextData::m_expressions'.
+    """
+    #  reads the data member QQmlJavaScriptExpression *
+    #      QQmlContextData::m_expressions
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData13m_expressions',
+    )
+    from . import QQmlJavaScriptExpression
+    return QQmlJavaScriptExpression._cuteAt(address)
+
+  @m_ownedObjects.GET
+  def _getM_ownedObjects(self) -> Optional[QQmlData]:
+    """
+    Reads Qt's data member 'QQmlData * QQmlContextData::m_ownedObjects'.
+    """
+    #  reads the data member QQmlData * QQmlContextData::m_ownedObjects
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData14m_ownedObjects',
+    )
+    from . import QQmlData
+    return QQmlData._cuteAt(address)
+
+  @m_contextGuards.GET
+  def _getM_contextGuards(self) -> Optional[QQmlGuardedContextData]:
+    """
+    Reads Qt's data member 'QQmlGuardedContextData *
+    QQmlContextData::m_contextGuards'.
+    """
+    #  reads the data member QQmlGuardedContextData *
+    #      QQmlContextData::m_contextGuards
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData15m_contextGuards',
+    )
+    from . import QQmlGuardedContextData
+    return QQmlGuardedContextData._cuteAt(address)
+
+  @m_idValueCount.GET
+  def _getM_idValueCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlContextData::m_idValueCount'.
+    """
+    #  reads the data member int QQmlContextData::m_idValueCount
+    return self.uglySide.call('ritual_get_15QQmlContextData14m_idValueCount')
+
+  @m_componentAttacheds.GET
+  def _getM_componentAttacheds(self) -> Optional[QQmlComponentAttached]:
+    """
+    Reads Qt's data member 'QQmlComponentAttached *
+    QQmlContextData::m_componentAttacheds'.
+    """
+    #  reads the data member QQmlComponentAttached *
+    #      QQmlContextData::m_componentAttacheds
+    address = self.uglySide.call(
+        'ritual_get_15QQmlContextData20m_componentAttacheds',
+    )
+    from . import QQmlComponentAttached
+    return QQmlComponentAttached._cuteAt(address)
 
   def count(self) -> int:
     """
@@ -693,6 +1035,370 @@ class QQmlContextData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.SET
+  def _setM_parent(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData * QQmlContextData::m_parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('m_parent', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData * QQmlContextData::m_parent
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData8m_parent', self._addressOf(value),
+    )
+
+  @m_engine.SET
+  def _setM_engine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine * QQmlContextData::m_engine'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('m_engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine * QQmlContextData::m_engine
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData8m_engine', self._addressOf(value),
+    )
+
+  @m_refCount.SET
+  def _setM_refCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_refCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_refCount', value, int)
+    #  writes the data member quint32 QQmlContextData::m_refCount
+    self.uglySide.call('ritual_set_15QQmlContextData10m_refCount', value)
+
+  @m_isInternal.SET
+  def _setM_isInternal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_isInternal'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isInternal', value, int)
+    #  writes the data member quint32 QQmlContextData::m_isInternal
+    self.uglySide.call('ritual_set_15QQmlContextData12m_isInternal', value)
+
+  @m_isJSContext.SET
+  def _setM_isJSContext(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_isJSContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isJSContext', value, int)
+    #  writes the data member quint32 QQmlContextData::m_isJSContext
+    self.uglySide.call('ritual_set_15QQmlContextData13m_isJSContext', value)
+
+  @m_isPragmaLibraryContext.SET
+  def _setM_isPragmaLibraryContext(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQmlContextData::m_isPragmaLibraryContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isPragmaLibraryContext', value, int)
+    #  writes the data member quint32
+    #      QQmlContextData::m_isPragmaLibraryContext
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData24m_isPragmaLibraryContext', value,
+    )
+
+  @m_unresolvedNames.SET
+  def _setM_unresolvedNames(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_unresolvedNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_unresolvedNames', value, int)
+    #  writes the data member quint32 QQmlContextData::m_unresolvedNames
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData17m_unresolvedNames', value,
+    )
+
+  @m_hasEmittedDestruction.SET
+  def _setM_hasEmittedDestruction(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQmlContextData::m_hasEmittedDestruction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hasEmittedDestruction', value, int)
+    #  writes the data member quint32
+    #      QQmlContextData::m_hasEmittedDestruction
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData23m_hasEmittedDestruction', value,
+    )
+
+  @m_isRootObjectInCreation.SET
+  def _setM_isRootObjectInCreation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQmlContextData::m_isRootObjectInCreation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isRootObjectInCreation', value, int)
+    #  writes the data member quint32
+    #      QQmlContextData::m_isRootObjectInCreation
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData24m_isRootObjectInCreation', value,
+    )
+
+  @m_ownedByParent.SET
+  def _setM_ownedByParent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_ownedByParent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_ownedByParent', value, int)
+    #  writes the data member quint32 QQmlContextData::m_ownedByParent
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData15m_ownedByParent', value,
+    )
+
+  @m_ownedByPublicContext.SET
+  def _setM_ownedByPublicContext(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQmlContextData::m_ownedByPublicContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_ownedByPublicContext', value, int)
+    #  writes the data member quint32 QQmlContextData::m_ownedByPublicContext
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData22m_ownedByPublicContext', value,
+    )
+
+  @m_hasExtraObject.SET
+  def _setM_hasExtraObject(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_hasExtraObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hasExtraObject', value, int)
+    #  writes the data member quint32 QQmlContextData::m_hasExtraObject
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData16m_hasExtraObject', value,
+    )
+
+  @m_hasWeakImportedScripts.SET
+  def _setM_hasWeakImportedScripts(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQmlContextData::m_hasWeakImportedScripts'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hasWeakImportedScripts', value, int)
+    #  writes the data member quint32
+    #      QQmlContextData::m_hasWeakImportedScripts
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData24m_hasWeakImportedScripts', value,
+    )
+
+  @m_dummy.SET
+  def _setM_dummy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQmlContextData::m_dummy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dummy', value, int)
+    #  writes the data member quint32 QQmlContextData::m_dummy
+    self.uglySide.call('ritual_set_15QQmlContextData7m_dummy', value)
+
+  @m_publicContext.SET
+  def _setM_publicContext(self, value: QQmlContext) -> None:
+    """
+    Writes Qt's data member 'QQmlContext * QQmlContextData::m_publicContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlContext
+    if not isinstance(value, (QQmlContext, NoneType)):
+      raise TypeException('m_publicContext', value, QQmlContext, NoneType)
+    #  writes the data member QQmlContext * QQmlContextData::m_publicContext
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData15m_publicContext',
+        self._addressOf(value),
+    )
+
+  @m_componentObjectIndex.SET
+  def _setM_componentObjectIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlContextData::m_componentObjectIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_componentObjectIndex', value, int)
+    #  writes the data member int QQmlContextData::m_componentObjectIndex
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData22m_componentObjectIndex', value,
+    )
+
+  @m_contextObject.SET
+  def _setM_contextObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQmlContextData::m_contextObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_contextObject', value, QObject, NoneType)
+    #  writes the data member QObject * QQmlContextData::m_contextObject
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData15m_contextObject',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_baseUrl.SET
+  def _setM_baseUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlContextData::m_baseUrl'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_baseUrl', value, QUrl)
+    #  writes the data member QUrl QQmlContextData::m_baseUrl
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData9m_baseUrl', self._valueOf(value),
+    )
+
+  @m_baseUrlString.SET
+  def _setM_baseUrlString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlContextData::m_baseUrlString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_baseUrlString', value, str)
+    #  writes the data member QString QQmlContextData::m_baseUrlString
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData15m_baseUrlString', value,
+    )
+
+  @m_childContexts.SET
+  def _setM_childContexts(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData *
+    QQmlContextData::m_childContexts'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException(
+          'm_childContexts', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData *
+    #      QQmlContextData::m_childContexts
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData15m_childContexts',
+        self._addressOf(value),
+    )
+
+  @m_nextChild.SET
+  def _setM_nextChild(self, value: QQmlContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlContextData * QQmlContextData::m_nextChild'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlContextData, NoneType)):
+      raise TypeException('m_nextChild', value, QQmlContextData, NoneType)
+    #  writes the data member QQmlContextData * QQmlContextData::m_nextChild
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData11m_nextChild', self._addressOf(value),
+    )
+
+  @m_expressions.SET
+  def _setM_expressions(self, value: QQmlJavaScriptExpression) -> None:
+    """
+    Writes Qt's data member 'QQmlJavaScriptExpression *
+    QQmlContextData::m_expressions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJavaScriptExpression
+    if not isinstance(value, (QQmlJavaScriptExpression, NoneType)):
+      raise TypeException(
+          'm_expressions', value, QQmlJavaScriptExpression, NoneType)
+    #  writes the data member QQmlJavaScriptExpression *
+    #      QQmlContextData::m_expressions
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData13m_expressions',
+        self._addressOf(value, 'QQmlJavaScriptExpression'),
+    )
+
+  @m_ownedObjects.SET
+  def _setM_ownedObjects(self, value: QQmlData) -> None:
+    """
+    Writes Qt's data member 'QQmlData * QQmlContextData::m_ownedObjects'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlData
+    if not isinstance(value, (QQmlData, NoneType)):
+      raise TypeException('m_ownedObjects', value, QQmlData, NoneType)
+    #  writes the data member QQmlData * QQmlContextData::m_ownedObjects
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData14m_ownedObjects',
+        self._addressOf(value),
+    )
+
+  @m_contextGuards.SET
+  def _setM_contextGuards(self, value: QQmlGuardedContextData) -> None:
+    """
+    Writes Qt's data member 'QQmlGuardedContextData *
+    QQmlContextData::m_contextGuards'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlGuardedContextData
+    if not isinstance(value, (QQmlGuardedContextData, NoneType)):
+      raise TypeException(
+          'm_contextGuards', value, QQmlGuardedContextData, NoneType)
+    #  writes the data member QQmlGuardedContextData *
+    #      QQmlContextData::m_contextGuards
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData15m_contextGuards',
+        self._addressOf(value),
+    )
+
+  @m_idValueCount.SET
+  def _setM_idValueCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlContextData::m_idValueCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_idValueCount', value, int)
+    #  writes the data member int QQmlContextData::m_idValueCount
+    self.uglySide.call('ritual_set_15QQmlContextData14m_idValueCount', value)
+
+  @m_componentAttacheds.SET
+  def _setM_componentAttacheds(self, value: QQmlComponentAttached) -> None:
+    """
+    Writes Qt's data member 'QQmlComponentAttached *
+    QQmlContextData::m_componentAttacheds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlComponentAttached
+    if not isinstance(value, (QQmlComponentAttached, NoneType)):
+      raise TypeException(
+          'm_componentAttacheds', value, QQmlComponentAttached, NoneType)
+    #  writes the data member QQmlComponentAttached *
+    #      QQmlContextData::m_componentAttacheds
+    self.uglySide.call(
+        'ritual_set_15QQmlContextData20m_componentAttacheds',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setInternal(self, isInternal: bool) -> None:

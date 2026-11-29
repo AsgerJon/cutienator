@@ -49,6 +49,12 @@
     ],
     "ritual_ZN29QQuickLayoutMirroringAttached22childrenInheritChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQuickLayoutMirroringAttached11itemPrivate": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickLayoutMirroringAttached11itemPrivate": [
+      "nothing", "address", "address"
     ]
   }
 }

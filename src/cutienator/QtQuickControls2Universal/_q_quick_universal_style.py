@@ -16,7 +16,9 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -66,7 +68,12 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   'listLowColor', 'listMediumColor', 'systemColor', 'initGlobals',
   'themeChanged', 'accentChanged', 'foregroundChanged', 'backgroundChanged',
   'paletteChanged', 'attachedParentChange', 'variantToRgba'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickUniversalStyle that Python can read are attributes, 11 in all:
+  'm_explicitTheme', 'm_explicitAccent', 'm_explicitForeground',
+  'm_explicitBackground', 'm_hasForeground', 'm_hasBackground',
+  'm_usingSystemTheme', 'm_theme', 'm_accent', 'm_foreground',
+  'm_background'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -278,12 +285,137 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickUniversalStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_explicitTheme = Field()
+  m_explicitAccent = Field()
+  m_explicitForeground = Field()
+  m_explicitBackground = Field()
+  m_hasForeground = Field()
+  m_hasBackground = Field()
+  m_usingSystemTheme = Field()
+  m_theme = Field()
+  m_accent = Field()
+  m_foreground = Field()
+  m_background = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_explicitTheme.GET
+  def _getM_explicitTheme(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_explicitTheme'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_explicitTheme
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle15m_explicitTheme',
+    )
+
+  @m_explicitAccent.GET
+  def _getM_explicitAccent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_explicitAccent'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_explicitAccent
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle16m_explicitAccent',
+    )
+
+  @m_explicitForeground.GET
+  def _getM_explicitForeground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_explicitForeground'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_explicitForeground
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle20m_explicitForeground',
+    )
+
+  @m_explicitBackground.GET
+  def _getM_explicitBackground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_explicitBackground'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_explicitBackground
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle20m_explicitBackground',
+    )
+
+  @m_hasForeground.GET
+  def _getM_hasForeground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_hasForeground'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_hasForeground
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle15m_hasForeground',
+    )
+
+  @m_hasBackground.GET
+  def _getM_hasBackground(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_hasBackground'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_hasBackground
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle15m_hasBackground',
+    )
+
+  @m_usingSystemTheme.GET
+  def _getM_usingSystemTheme(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickUniversalStyle::m_usingSystemTheme'.
+    """
+    #  reads the data member bool QQuickUniversalStyle::m_usingSystemTheme
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle18m_usingSystemTheme',
+    )
+
+  @m_theme.GET
+  def _getM_theme(self) -> Theme:
+    """
+    Reads Qt's data member 'QQuickUniversalStyle::Theme
+    QQuickUniversalStyle::m_theme'.
+    """
+    #  reads the data member Theme QQuickUniversalStyle::m_theme
+    return QQuickUniversalStyle.Theme(self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle7m_theme',
+    ))
+
+  @m_accent.GET
+  def _getM_accent(self) -> int:
+    """
+    Reads Qt's data member 'QRgb QQuickUniversalStyle::m_accent'.
+    """
+    #  reads the data member QRgb QQuickUniversalStyle::m_accent
+    return self.uglySide.call('ritual_get_20QQuickUniversalStyle8m_accent')
+
+  @m_foreground.GET
+  def _getM_foreground(self) -> int:
+    """
+    Reads Qt's data member 'QRgb QQuickUniversalStyle::m_foreground'.
+    """
+    #  reads the data member QRgb QQuickUniversalStyle::m_foreground
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle12m_foreground',
+    )
+
+  @m_background.GET
+  def _getM_background(self) -> int:
+    """
+    Reads Qt's data member 'QRgb QQuickUniversalStyle::m_background'.
+    """
+    #  reads the data member QRgb QQuickUniversalStyle::m_background
+    return self.uglySide.call(
+        'ritual_get_20QQuickUniversalStyle12m_background',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -960,6 +1092,150 @@ class QQuickUniversalStyle(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_explicitTheme.SET
+  def _setM_explicitTheme(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickUniversalStyle::m_explicitTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitTheme', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_explicitTheme
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle15m_explicitTheme', value,
+    )
+
+  @m_explicitAccent.SET
+  def _setM_explicitAccent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickUniversalStyle::m_explicitAccent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitAccent', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_explicitAccent
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle16m_explicitAccent', value,
+    )
+
+  @m_explicitForeground.SET
+  def _setM_explicitForeground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickUniversalStyle::m_explicitForeground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitForeground', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_explicitForeground
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle20m_explicitForeground', value,
+    )
+
+  @m_explicitBackground.SET
+  def _setM_explicitBackground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickUniversalStyle::m_explicitBackground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitBackground', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_explicitBackground
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle20m_explicitBackground', value,
+    )
+
+  @m_hasForeground.SET
+  def _setM_hasForeground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickUniversalStyle::m_hasForeground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasForeground', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_hasForeground
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle15m_hasForeground', value,
+    )
+
+  @m_hasBackground.SET
+  def _setM_hasBackground(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickUniversalStyle::m_hasBackground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasBackground', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_hasBackground
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle15m_hasBackground', value,
+    )
+
+  @m_usingSystemTheme.SET
+  def _setM_usingSystemTheme(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickUniversalStyle::m_usingSystemTheme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_usingSystemTheme', value, bool)
+    #  writes the data member bool QQuickUniversalStyle::m_usingSystemTheme
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle18m_usingSystemTheme', value,
+    )
+
+  @m_theme.SET
+  def _setM_theme(self, value: Theme) -> None:
+    """
+    Writes Qt's data member 'QQuickUniversalStyle::Theme
+    QQuickUniversalStyle::m_theme'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickUniversalStyle.Theme):
+      raise TypeException('m_theme', value, QQuickUniversalStyle.Theme)
+    #  writes the data member Theme QQuickUniversalStyle::m_theme
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle7m_theme', value.value,
+    )
+
+  @m_accent.SET
+  def _setM_accent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QRgb QQuickUniversalStyle::m_accent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_accent', value, int)
+    #  writes the data member QRgb QQuickUniversalStyle::m_accent
+    self.uglySide.call('ritual_set_20QQuickUniversalStyle8m_accent', value)
+
+  @m_foreground.SET
+  def _setM_foreground(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QRgb QQuickUniversalStyle::m_foreground'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_foreground', value, int)
+    #  writes the data member QRgb QQuickUniversalStyle::m_foreground
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle12m_foreground', value,
+    )
+
+  @m_background.SET
+  def _setM_background(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QRgb QQuickUniversalStyle::m_background'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_background', value, int)
+    #  writes the data member QRgb QQuickUniversalStyle::m_background
+    self.uglySide.call(
+        'ritual_set_20QQuickUniversalStyle12m_background', value,
+    )
 
   @overload(Theme)
   def setTheme(self, theme: Theme) -> None:

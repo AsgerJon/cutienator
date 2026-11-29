@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QQuickPointingDeviceExtra(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class QQuickPointingDeviceExtra(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickPointingDeviceExtra yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQuickPointingDeviceExtra yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickPointingDeviceExtra that Python can read are attributes, 1 in all:
+  'deliveryTargets'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +84,12 @@ class QQuickPointingDeviceExtra(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPointingDeviceExtra, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  deliveryTargets = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,44 @@ class QQuickPointingDeviceExtra(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @deliveryTargets.GET
+  def _getDeliveryTargets(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickPointingDeviceExtra::deliveryTargets' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickPointingDeviceExtra. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickPointingDeviceExtra::deliveryTargets
+    address = self.uglySide.call(
+        'ritual_get_25QQuickPointingDeviceExtra15deliveryTargets',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @deliveryTargets.SET
+  def _setDeliveryTargets(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickPointingDeviceExtra::deliveryTargets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('deliveryTargets', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickPointingDeviceExtra::deliveryTargets
+    self.uglySide.call(
+        'ritual_set_25QQuickPointingDeviceExtra15deliveryTargets',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +144,59 @@ class QQuickPointingDeviceExtra(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickPointingDeviceExtra:
+    """
+    Gives a new QQuickPointingDeviceExtra made by Qt's copy constructor: a
+    C++ QQuickPointingDeviceExtra of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QQuickPointingDeviceExtra(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickPointingDeviceExtra:
+    """As '__copy__': C++ copies a QQuickPointingDeviceExtra whole."""
+    return QQuickPointingDeviceExtra(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPointingDeviceExtra::QQuickPointingDeviceExtra()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointingdeviceextra.html
+    """
+    #  QQuickPointingDeviceExtra::QQuickPointingDeviceExtra()
+    self._noteCreation(QQuickPointingDeviceExtra, lambda: Rituals.call(
+        'ritual_ZN25QQuickPointingDeviceExtraC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickPointingDeviceExtra) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPointingDeviceExtra::QQuickPointingDeviceExtra(const
+    QQuickPointingDeviceExtra &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpointingdeviceextra.html
+
+    Parameters
+    ----------
+
+    other : QQuickPointingDeviceExtra
+      Passed on as a value: Qt reads the C++ QQuickPointingDeviceExtra, which
+      stays Python's own.
+    """
+    #  QQuickPointingDeviceExtra::QQuickPointingDeviceExtra(const
+    #      QQuickPointingDeviceExtra &other)
+    self._noteCreation(QQuickPointingDeviceExtra, lambda: Rituals.call(
+        'ritual_ZN25QQuickPointingDeviceExtraC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

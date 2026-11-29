@@ -436,3 +436,358 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QHttpServerParserD1Ev(QHttpServerParser *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/QtNetwork>
+#include <QtNetwork/6.12.0/QtNetwork/private/qhttpheaderparser_p.h>
+#include <QtCore/qurl.h>
+#include <QtNetwork/6.12.0/QtNetwork/private/qbytedatabuffer_p.h>
+
+//  QHttpServerParser::QHttpServerParser(const QHttpServerParser &other)
+extern "C" Q_DECL_EXPORT
+QHttpServerParser *ritual_ZN17QHttpServerParserC1ERKS_(
+    const QHttpServerParser *other) {
+  return new QHttpServerParser(*other);
+}
+
+//  reads the data member quint16 QHttpServerParser::port
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QHttpServerParser4port(QHttpServerParser *self) {
+  return self->port;
+}
+
+//  writes the data member quint16 QHttpServerParser::port
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser4port(
+    QHttpServerParser *self,
+    quint16 value) {
+  self->port = value;
+}
+
+//  reads the data member QHttpHeaderParser QHttpServerParser::headerParser
+extern "C" Q_DECL_EXPORT
+QHttpHeaderParser *ritual_get_17QHttpServerParser12headerParser(
+    QHttpServerParser *self) {
+  return &self->headerParser;
+}
+
+//  writes the data member QHttpHeaderParser QHttpServerParser::headerParser
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser12headerParser(
+    QHttpServerParser *self,
+    const QHttpHeaderParser *value) {
+  self->headerParser = *value;
+}
+
+//  reads the data member QHostAddress QHttpServerParser::remoteAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_17QHttpServerParser13remoteAddress(
+    QHttpServerParser *self) {
+  return &self->remoteAddress;
+}
+
+//  writes the data member QHostAddress QHttpServerParser::remoteAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser13remoteAddress(
+    QHttpServerParser *self,
+    const QHostAddress *value) {
+  self->remoteAddress = *value;
+}
+
+//  reads the data member quint16 QHttpServerParser::remotePort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QHttpServerParser10remotePort(QHttpServerParser *self) {
+  return self->remotePort;
+}
+
+//  writes the data member quint16 QHttpServerParser::remotePort
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser10remotePort(
+    QHttpServerParser *self,
+    quint16 value) {
+  self->remotePort = value;
+}
+
+//  reads the data member QHostAddress QHttpServerParser::localAddress
+extern "C" Q_DECL_EXPORT
+QHostAddress *ritual_get_17QHttpServerParser12localAddress(
+    QHttpServerParser *self) {
+  return &self->localAddress;
+}
+
+//  writes the data member QHostAddress QHttpServerParser::localAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser12localAddress(
+    QHttpServerParser *self,
+    const QHostAddress *value) {
+  self->localAddress = *value;
+}
+
+//  reads the data member quint16 QHttpServerParser::localPort
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_17QHttpServerParser9localPort(QHttpServerParser *self) {
+  return self->localPort;
+}
+
+//  writes the data member quint16 QHttpServerParser::localPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser9localPort(
+    QHttpServerParser *self,
+    quint16 value) {
+  self->localPort = value;
+}
+
+//  reads the data member QHttpServerRequestFilter *
+//      QHttpServerParser::filter
+extern "C" Q_DECL_EXPORT
+QHttpServerRequestFilter *ritual_get_17QHttpServerParser6filter(
+    QHttpServerParser *self) {
+  return self->filter;
+}
+
+//  writes the data member QHttpServerRequestFilter *
+//      QHttpServerParser::filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser6filter(
+    QHttpServerParser *self,
+    QHttpServerRequestFilter *value) {
+  self->filter = value;
+}
+
+//  reads the data member QUrl QHttpServerParser::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_17QHttpServerParser3url(QHttpServerParser *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QHttpServerParser::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser3url(
+    QHttpServerParser *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QHttpServerRequest::Method
+//      QHttpServerParser::method
+extern "C" Q_DECL_EXPORT
+QHttpServerRequest::Method ritual_get_17QHttpServerParser6method(
+    QHttpServerParser *self) {
+  return self->method;
+}
+
+//  writes the data member QHttpServerRequest::Method
+//      QHttpServerParser::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser6method(
+    QHttpServerParser *self,
+    QHttpServerRequest::Method value) {
+  self->method = value;
+}
+
+//  reads the data member QHttpHeaders QHttpServerParser::headers
+extern "C" Q_DECL_EXPORT
+QHttpHeaders *ritual_get_17QHttpServerParser7headers(
+    QHttpServerParser *self) {
+  return &self->headers;
+}
+
+//  writes the data member QHttpHeaders QHttpServerParser::headers
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser7headers(
+    QHttpServerParser *self,
+    const QHttpHeaders *value) {
+  self->headers = *value;
+}
+
+//  reads the data member QByteArray QHttpServerParser::body
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QHttpServerParser4body(QHttpServerParser *self) {
+  return &self->body;
+}
+
+//  writes the data member QByteArray QHttpServerParser::body
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser4body(
+    QHttpServerParser *self,
+    const QByteArray *value) {
+  self->body = *value;
+}
+
+//  reads the data member bool QHttpServerParser::handling
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHttpServerParser8handling(QHttpServerParser *self) {
+  return self->handling;
+}
+
+//  writes the data member bool QHttpServerParser::handling
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser8handling(
+    QHttpServerParser *self,
+    bool value) {
+  self->handling = value;
+}
+
+//  reads the data member qsizetype QHttpServerParser::bodyLength
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpServerParser10bodyLength(
+    QHttpServerParser *self) {
+  return self->bodyLength;
+}
+
+//  writes the data member qsizetype QHttpServerParser::bodyLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser10bodyLength(
+    QHttpServerParser *self,
+    qsizetype value) {
+  self->bodyLength = value;
+}
+
+//  reads the data member qsizetype QHttpServerParser::contentRead
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpServerParser11contentRead(
+    QHttpServerParser *self) {
+  return self->contentRead;
+}
+
+//  writes the data member qsizetype QHttpServerParser::contentRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser11contentRead(
+    QHttpServerParser *self,
+    qsizetype value) {
+  self->contentRead = value;
+}
+
+//  reads the data member bool QHttpServerParser::chunkedTransferEncoding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHttpServerParser23chunkedTransferEncoding(
+    QHttpServerParser *self) {
+  return self->chunkedTransferEncoding;
+}
+
+//  writes the data member bool QHttpServerParser::chunkedTransferEncoding
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser23chunkedTransferEncoding(
+    QHttpServerParser *self,
+    bool value) {
+  self->chunkedTransferEncoding = value;
+}
+
+//  reads the data member bool QHttpServerParser::lastChunkRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHttpServerParser13lastChunkRead(QHttpServerParser *self) {
+  return self->lastChunkRead;
+}
+
+//  writes the data member bool QHttpServerParser::lastChunkRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser13lastChunkRead(
+    QHttpServerParser *self,
+    bool value) {
+  self->lastChunkRead = value;
+}
+
+//  reads the data member qsizetype QHttpServerParser::currentChunkRead
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpServerParser16currentChunkRead(
+    QHttpServerParser *self) {
+  return self->currentChunkRead;
+}
+
+//  writes the data member qsizetype QHttpServerParser::currentChunkRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser16currentChunkRead(
+    QHttpServerParser *self,
+    qsizetype value) {
+  self->currentChunkRead = value;
+}
+
+//  reads the data member qsizetype QHttpServerParser::currentChunkSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_17QHttpServerParser16currentChunkSize(
+    QHttpServerParser *self) {
+  return self->currentChunkSize;
+}
+
+//  writes the data member qsizetype QHttpServerParser::currentChunkSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser16currentChunkSize(
+    QHttpServerParser *self,
+    qsizetype value) {
+  self->currentChunkSize = value;
+}
+
+//  reads the data member bool QHttpServerParser::upgrade
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QHttpServerParser7upgrade(QHttpServerParser *self) {
+  return self->upgrade;
+}
+
+//  writes the data member bool QHttpServerParser::upgrade
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser7upgrade(
+    QHttpServerParser *self,
+    bool value) {
+  self->upgrade = value;
+}
+
+//  reads the data member int QHttpServerParser::majorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHttpServerParser12majorVersion(QHttpServerParser *self) {
+  return self->majorVersion;
+}
+
+//  writes the data member int QHttpServerParser::majorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser12majorVersion(
+    QHttpServerParser *self,
+    int value) {
+  self->majorVersion = value;
+}
+
+//  reads the data member int QHttpServerParser::minorVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QHttpServerParser12minorVersion(QHttpServerParser *self) {
+  return self->minorVersion;
+}
+
+//  writes the data member int QHttpServerParser::minorVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser12minorVersion(
+    QHttpServerParser *self,
+    int value) {
+  self->minorVersion = value;
+}
+
+//  reads the data member QByteArray QHttpServerParser::fragment
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QHttpServerParser8fragment(
+    QHttpServerParser *self) {
+  return &self->fragment;
+}
+
+//  writes the data member QByteArray QHttpServerParser::fragment
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser8fragment(
+    QHttpServerParser *self,
+    const QByteArray *value) {
+  self->fragment = *value;
+}
+
+//  reads the data member QByteDataBuffer QHttpServerParser::bodyBuffer
+extern "C" Q_DECL_EXPORT
+QByteDataBuffer *ritual_get_17QHttpServerParser10bodyBuffer(
+    QHttpServerParser *self) {
+  return &self->bodyBuffer;
+}
+
+//  writes the data member QByteDataBuffer QHttpServerParser::bodyBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QHttpServerParser10bodyBuffer(
+    QHttpServerParser *self,
+    const QByteDataBuffer *value) {
+  self->bodyBuffer = *value;
+}

@@ -37,6 +37,31 @@
     ],
     "ritual_ZN23LegendMoveResizeHandler22determineMousePositionE7QPointF": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN23LegendMoveResizeHandlerC1ERKS_": ["address", "address"],
+    "ritual_get_23LegendMoveResizeHandler8m_legend": ["address", "address"],
+    "ritual_set_23LegendMoveResizeHandler8m_legend": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23LegendMoveResizeHandler12m_moveOffset": [
+      "address", "address"
+    ],
+    "ritual_set_23LegendMoveResizeHandler12m_moveOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23LegendMoveResizeHandler8m_action": ["int", "address"],
+    "ritual_set_23LegendMoveResizeHandler8m_action": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23LegendMoveResizeHandler6m_mode": ["int", "address"],
+    "ritual_set_23LegendMoveResizeHandler6m_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23LegendMoveResizeHandler19m_reattachThreshold": [
+      "double", "address"
+    ],
+    "ritual_set_23LegendMoveResizeHandler19m_reattachThreshold": [
+      "nothing", "address", "double"
     ]
   }
 }

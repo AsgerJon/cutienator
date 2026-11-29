@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -48,8 +49,8 @@ class QDBusLockerBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDBusLockerBase that has a ritual and that Python
-  can call so far, 1 name in all: 'reportThreadAction'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'reportThreadAction'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,9 +171,56 @@ class QDBusLockerBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDBusLockerBase:
+    """
+    Gives a new QDBusLockerBase made by Qt's copy constructor: a C++
+    QDBusLockerBase of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDBusLockerBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QDBusLockerBase:
+    """As '__copy__': C++ copies a QDBusLockerBase whole."""
+    return QDBusLockerBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusLockerBase::QDBusLockerBase()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbuslockerbase.html#QDBusLockerBase
+    """
+    #  QDBusLockerBase::QDBusLockerBase()
+    self._noteCreation(QDBusLockerBase, lambda: Rituals.call(
+        'ritual_ZN15QDBusLockerBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDBusLockerBase) -> None:
+    """
+    Notes what was given, for Qt's 'QDBusLockerBase::QDBusLockerBase(const
+    QDBusLockerBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdbuslockerbase.html#QDBusLockerBase
+
+    Parameters
+    ----------
+
+    other : QDBusLockerBase
+      Passed on as a value: Qt reads the C++ QDBusLockerBase, which stays
+      Python's own.
+    """
+    #  QDBusLockerBase::QDBusLockerBase(const QDBusLockerBase &other)
+    self._noteCreation(QDBusLockerBase, lambda: Rituals.call(
+        'ritual_ZN15QDBusLockerBaseC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

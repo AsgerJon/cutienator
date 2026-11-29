@@ -29,6 +29,34 @@
     ],
     "ritual_take_QTouch3DInputHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_27QTouch3DInputHandlerPrivate5q_ptr": ["address", "address"],
+    "ritual_set_27QTouch3DInputHandlerPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QTouch3DInputHandlerPrivate11m_holdTimer": [
+      "address", "address"
+    ],
+    "ritual_set_27QTouch3DInputHandlerPrivate11m_holdTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QTouch3DInputHandlerPrivate12m_inputState": [
+      "int", "address"
+    ],
+    "ritual_set_27QTouch3DInputHandlerPrivate12m_inputState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QTouch3DInputHandlerPrivate14m_startHoldPos": [
+      "address", "address"
+    ],
+    "ritual_set_27QTouch3DInputHandlerPrivate14m_startHoldPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QTouch3DInputHandlerPrivate14m_touchHoldPos": [
+      "address", "address"
+    ],
+    "ritual_set_27QTouch3DInputHandlerPrivate14m_touchHoldPos": [
+      "nothing", "address", "address"
     ]
   }
 }

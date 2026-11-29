@@ -78,6 +78,84 @@
     "ritual_drop_QXYSeriesPrivate__QPair_qreal_qreal": [
       "nothing", "address"
     ],
-    "ritual_drop_QXYSeriesPrivate__QList_qreal": ["nothing", "address"]
+    "ritual_drop_QXYSeriesPrivate__QList_qreal": ["nothing", "address"],
+    "ritual_get_16QXYSeriesPrivate8m_points": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate8m_points": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate5m_pen": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate5m_pen": ["nothing", "address", "address"],
+    "ritual_get_16QXYSeriesPrivate15m_selectedColor": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate15m_selectedColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate7m_brush": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate7m_brush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate15m_pointsVisible": ["bool", "address"],
+    "ritual_set_16QXYSeriesPrivate15m_pointsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QXYSeriesPrivate19m_pointLabelsFormat": ["text", "address"],
+    "ritual_set_16QXYSeriesPrivate19m_pointLabelsFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QXYSeriesPrivate20m_pointLabelsVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_16QXYSeriesPrivate20m_pointLabelsVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QXYSeriesPrivate17m_pointLabelsFont": [
+      "address", "address"
+    ],
+    "ritual_set_16QXYSeriesPrivate17m_pointLabelsFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate18m_pointLabelsColor": [
+      "address", "address"
+    ],
+    "ritual_set_16QXYSeriesPrivate18m_pointLabelsColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate21m_pointLabelsClipping": [
+      "bool", "address"
+    ],
+    "ritual_set_16QXYSeriesPrivate21m_pointLabelsClipping": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QXYSeriesPrivate13m_lightMarker": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate13m_lightMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate21m_selectedLightMarker": [
+      "address", "address"
+    ],
+    "ritual_set_16QXYSeriesPrivate21m_selectedLightMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate16m_bestFitLinePen": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate16m_bestFitLinePen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QXYSeriesPrivate20m_bestFitLineVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_16QXYSeriesPrivate20m_bestFitLineVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QXYSeriesPrivate12m_markerSize": ["double", "address"],
+    "ritual_set_16QXYSeriesPrivate12m_markerSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QXYSeriesPrivate19m_markerSizeDefault": ["bool", "address"],
+    "ritual_set_16QXYSeriesPrivate19m_markerSizeDefault": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QXYSeriesPrivate13m_colorByData": ["address", "address"],
+    "ritual_set_16QXYSeriesPrivate13m_colorByData": [
+      "nothing", "address", "address"
+    ]
   }
 }

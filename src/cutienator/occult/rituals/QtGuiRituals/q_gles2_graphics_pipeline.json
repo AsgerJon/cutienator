@@ -11,6 +11,40 @@
     "ritual_take_QGles2GraphicsPipeline": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN22QGles2GraphicsPipeline7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN22QGles2GraphicsPipeline7destroyEv": ["nothing", "address"],
+    "ritual_get_22QGles2GraphicsPipeline7program": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGles2GraphicsPipeline7program": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGles2GraphicsPipeline8drawMode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGles2GraphicsPipeline8drawMode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGles2GraphicsPipeline10currentSrb": ["address", "address"],
+    "ritual_set_22QGles2GraphicsPipeline10currentSrb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QGles2GraphicsPipeline20currentSrbGeneration": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGles2GraphicsPipeline20currentSrbGeneration": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGles2GraphicsPipeline17lastUsedInFrameNo": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGles2GraphicsPipeline17lastUsedInFrameNo": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QGles2GraphicsPipeline10generation": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QGles2GraphicsPipeline10generation": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

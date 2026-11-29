@@ -674,3 +674,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQuickShapePath__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QQuickShapePath *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShapePath *> *ritual_list_make_QQuickShapePath_ptr() {
+  return new QList<QQuickShapePath *>();
+}
+
+//  void QList<QQuickShapePath *>::append(const QQuickShapePath * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShapePath_ptr(
+    QList<QQuickShapePath *> *self,
+    QQuickShapePath *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickShapePath *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShapePath_ptr(
+    const QList<QQuickShapePath *> *self) {
+  return self->size();
+}
+
+//  const QQuickShapePath * &QList<QQuickShapePath *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_list_at_QQuickShapePath_ptr(
+    const QList<QQuickShapePath *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickShapePath *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShapePath_ptr(QList<QQuickShapePath *> *self) {
+  delete self;
+}

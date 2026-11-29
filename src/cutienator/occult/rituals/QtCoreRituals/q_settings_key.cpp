@@ -44,3 +44,19 @@ void ritual_ZN12QSettingsKeyD1Ev(QSettingsKey *self) {
 
 #endif  // defined(QT_QSETTINGS_ALWAYS_CASE_SENSITIVE_AND_FORGET_ORIGINAL_KEY_ORDER)
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(settings)
+#if defined(QT_QSETTINGS_ALWAYS_CASE_SENSITIVE_AND_FORGET_ORIGINAL_KEY_ORDER)
+
+//  QSettingsKey::QSettingsKey(const QSettingsKey &other)
+extern "C" Q_DECL_EXPORT
+QSettingsKey *ritual_ZN12QSettingsKeyC1ERKS_(const QSettingsKey *other) {
+  return new QSettingsKey(*other);
+}
+
+#endif  // defined(QT_QSETTINGS_ALWAYS_CASE_SENSITIVE_AND_FORGET_ORIGINAL_KEY_ORDER)
+#endif  // QT_CONFIG(settings)

@@ -66,3 +66,41 @@ void ritual_own_ZN18qdesigner_internal24ChangeLayoutItemGeometry4undoEv(
     qdesigner_internal::ChangeLayoutItemGeometry *self) {
   self->qdesigner_internal::ChangeLayoutItemGeometry::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRect
+//      qdesigner_internal::ChangeLayoutItemGeometry::m_oldInfo
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal24ChangeLayoutItemGeometry9m_oldInfo(
+    qdesigner_internal::ChangeLayoutItemGeometry *self) {
+  return &self->m_oldInfo;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::ChangeLayoutItemGeometry::m_oldInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry9m_oldInfo(
+    qdesigner_internal::ChangeLayoutItemGeometry *self,
+    const QRect *value) {
+  self->m_oldInfo = *value;
+}
+
+//  reads the data member QRect
+//      qdesigner_internal::ChangeLayoutItemGeometry::m_newInfo
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18qdesigner_internal24ChangeLayoutItemGeometry9m_newInfo(
+    qdesigner_internal::ChangeLayoutItemGeometry *self) {
+  return &self->m_newInfo;
+}
+
+//  writes the data member QRect
+//      qdesigner_internal::ChangeLayoutItemGeometry::m_newInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry9m_newInfo(
+    qdesigner_internal::ChangeLayoutItemGeometry *self,
+    const QRect *value) {
+  self->m_newInfo = *value;
+}

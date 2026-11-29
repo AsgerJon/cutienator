@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtGui import QEventPoint
 
 
@@ -32,8 +36,8 @@ class QEventPointDerived(QEventPoint):
   What exists
   -----------
 
-  No function of Qt's QEventPointDerived yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QEventPointDerived yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QEventPointDerived(QEventPoint):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QEventPointDerived(QEventPoint):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QEventPointDerived:
+    """
+    Gives a new QEventPointDerived made by Qt's copy constructor: a C++
+    QEventPointDerived of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QEventPointDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QEventPointDerived:
+    """As '__copy__': C++ copies a QEventPointDerived whole."""
+    return QEventPointDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QEventPointDerived::QEventPointDerived()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qeventpointderived.html#QEventPointDerived
+    """
+    #  QEventPointDerived::QEventPointDerived()
+    self._noteCreation(QEventPointDerived, lambda: Rituals.call(
+        'ritual_ZN18QEventPointDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QEventPointDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QEventPointDerived::QEventPointDerived(const QEventPointDerived
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qeventpointderived.html#QEventPointDerived
+
+    Parameters
+    ----------
+
+    other : QEventPointDerived
+      Passed on as a value: Qt reads the C++ QEventPointDerived, which stays
+      Python's own.
+    """
+    #  QEventPointDerived::QEventPointDerived(const QEventPointDerived
+    #      &other)
+    self._noteCreation(QEventPointDerived, lambda: Rituals.call(
+        'ritual_ZN18QEventPointDerivedC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

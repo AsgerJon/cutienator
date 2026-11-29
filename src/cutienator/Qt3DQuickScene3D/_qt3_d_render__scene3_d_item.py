@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QObject, QStringList
+from ..QtCore import QMetaObject, QObject, QStringList
 from ..Qt3DCore import Qt3DCore
 from ..QtQuick import QQuickItem
 from ..Qt3DRender import Qt3DRender
@@ -26,7 +28,7 @@ from ..Qt3DRender import Qt3DRender
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QSize
+  from ..QtCore import QSize
   from ..QtGui import QMouseEvent
   from ..QtQuick import QSGNode
 else:
@@ -64,7 +66,13 @@ class Scene3DItem(QQuickItem):
   'prepareQt3DFrame', 'updatePaintNode', 'setWindowSurface',
   'updateCameraAspectRatio', 'mousePressEvent', 'needsRender',
   'updateWindowSurface', 'applyAspects'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's Qt3DRender::Scene3DItem that Python can read are
+  attributes, 13 in all: 'm_aspects', 'm_entity', 'm_aspectEngine',
+  'm_aspectToDelete', 'm_lastManagerNode', 'm_multisample', 'm_dirty',
+  'm_wasFrameProcessed', 'm_wasSGUpdated', 'm_cameraAspectRatioMode',
+  'm_compositingMode', 'm_windowConnection', 'm_framesToRender'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +154,186 @@ class Scene3DItem(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Scene3DItem, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_aspects = Field()
+  m_entity = Field()
+  m_aspectEngine = Field()
+  m_aspectToDelete = Field()
+  m_lastManagerNode = Field()
+  m_multisample = Field()
+  m_dirty = Field()
+  m_wasFrameProcessed = Field()
+  m_wasSGUpdated = Field()
+  m_cameraAspectRatioMode = Field()
+  m_compositingMode = Field()
+  m_windowConnection = Field()
+  m_framesToRender = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspects.GET
+  def _getM_aspects(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList Qt3DRender::Scene3DItem::m_aspects'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Scene3DItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList Qt3DRender::Scene3DItem::m_aspects
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem9m_aspects',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_entity.GET
+  def _getM_entity(self) -> Optional[Qt3DCore.QEntity]:
+    """
+    Reads Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::Scene3DItem::m_entity'.
+    """
+    #  reads the data member Qt3DCore::QEntity *
+    #      Qt3DRender::Scene3DItem::m_entity
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem8m_entity',
+    )
+    return Qt3DCore.QEntity._cuteAt(address)
+
+  @m_aspectEngine.GET
+  def _getM_aspectEngine(self) -> Optional[Qt3DCore.QAspectEngine]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DRender::Scene3DItem::m_aspectEngine'.
+    """
+    #  reads the data member Qt3DCore::QAspectEngine *
+    #      Qt3DRender::Scene3DItem::m_aspectEngine
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem14m_aspectEngine',
+    )
+    return Qt3DCore.QAspectEngine._cuteAt(address)
+
+  @m_aspectToDelete.GET
+  def _getM_aspectToDelete(self) -> Optional[Qt3DCore.QAspectEngine]:
+    """
+    Reads Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DRender::Scene3DItem::m_aspectToDelete'.
+    """
+    #  reads the data member Qt3DCore::QAspectEngine *
+    #      Qt3DRender::Scene3DItem::m_aspectToDelete
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem16m_aspectToDelete',
+    )
+    return Qt3DCore.QAspectEngine._cuteAt(address)
+
+  @m_lastManagerNode.GET
+  def _getM_lastManagerNode(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode *
+    Qt3DRender::Scene3DItem::m_lastManagerNode'.
+    """
+    #  reads the data member QSGNode *
+    #      Qt3DRender::Scene3DItem::m_lastManagerNode
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem17m_lastManagerNode',
+    )
+    from ..QtQuick import QSGNode
+    return QSGNode._cuteAt(address)
+
+  @m_multisample.GET
+  def _getM_multisample(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Scene3DItem::m_multisample'.
+    """
+    #  reads the data member bool Qt3DRender::Scene3DItem::m_multisample
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem13m_multisample',
+    )
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Scene3DItem::m_dirty'.
+    """
+    #  reads the data member bool Qt3DRender::Scene3DItem::m_dirty
+    return self.uglySide.call('ritual_get_10Qt3DRender11Scene3DItem7m_dirty')
+
+  @m_wasFrameProcessed.GET
+  def _getM_wasFrameProcessed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Scene3DItem::m_wasFrameProcessed'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Scene3DItem::m_wasFrameProcessed
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem19m_wasFrameProcessed',
+    )
+
+  @m_wasSGUpdated.GET
+  def _getM_wasSGUpdated(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::Scene3DItem::m_wasSGUpdated'.
+    """
+    #  reads the data member bool Qt3DRender::Scene3DItem::m_wasSGUpdated
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem14m_wasSGUpdated',
+    )
+
+  @m_cameraAspectRatioMode.GET
+  def _getM_cameraAspectRatioMode(self) -> CameraAspectRatioMode:
+    """
+    Reads Qt's data member 'Qt3DRender::Scene3DItem::CameraAspectRatioMode
+    Qt3DRender::Scene3DItem::m_cameraAspectRatioMode'.
+    """
+    #  reads the data member CameraAspectRatioMode
+    #      Qt3DRender::Scene3DItem::m_cameraAspectRatioMode
+    return Scene3DItem.CameraAspectRatioMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem23m_cameraAspectRatioMode',
+    ))
+
+  @m_compositingMode.GET
+  def _getM_compositingMode(self) -> CompositingMode:
+    """
+    Reads Qt's data member 'Qt3DRender::Scene3DItem::CompositingMode
+    Qt3DRender::Scene3DItem::m_compositingMode'.
+    """
+    #  reads the data member CompositingMode
+    #      Qt3DRender::Scene3DItem::m_compositingMode
+    return Scene3DItem.CompositingMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem17m_compositingMode',
+    ))
+
+  @m_windowConnection.GET
+  def _getM_windowConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    Qt3DRender::Scene3DItem::m_windowConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Scene3DItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      Qt3DRender::Scene3DItem::m_windowConnection
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem18m_windowConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_framesToRender.GET
+  def _getM_framesToRender(self) -> int:
+    """
+    Reads Qt's data member 'qint8 Qt3DRender::Scene3DItem::m_framesToRender'.
+    """
+    #  reads the data member qint8 Qt3DRender::Scene3DItem::m_framesToRender
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender11Scene3DItem16m_framesToRender',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -172,7 +354,6 @@ class Scene3DItem(QQuickItem):
     address = self.uglySide.call(
         'ritual_ZNK10Qt3DRender11Scene3DItem10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def aspects(self) -> QStringList:
@@ -283,6 +464,209 @@ class Scene3DItem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_aspects.SET
+  def _setM_aspects(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList Qt3DRender::Scene3DItem::m_aspects'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_aspects', value, QStringList)
+    #  writes the data member QStringList Qt3DRender::Scene3DItem::m_aspects
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem9m_aspects',
+        self._valueOf(value),
+    )
+
+  @m_entity.SET
+  def _setM_entity(self, value: Qt3DCore.QEntity) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QEntity *
+    Qt3DRender::Scene3DItem::m_entity'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QEntity, NoneType)):
+      raise TypeException('m_entity', value, Qt3DCore.QEntity, NoneType)
+    #  writes the data member Qt3DCore::QEntity *
+    #      Qt3DRender::Scene3DItem::m_entity
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem8m_entity',
+        self._addressOf(value),
+    )
+
+  @m_aspectEngine.SET
+  def _setM_aspectEngine(self, value: Qt3DCore.QAspectEngine) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DRender::Scene3DItem::m_aspectEngine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectEngine, NoneType)):
+      raise TypeException(
+          'm_aspectEngine', value, Qt3DCore.QAspectEngine, NoneType)
+    #  writes the data member Qt3DCore::QAspectEngine *
+    #      Qt3DRender::Scene3DItem::m_aspectEngine
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem14m_aspectEngine',
+        self._addressOf(value),
+    )
+
+  @m_aspectToDelete.SET
+  def _setM_aspectToDelete(self, value: Qt3DCore.QAspectEngine) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QAspectEngine *
+    Qt3DRender::Scene3DItem::m_aspectToDelete'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QAspectEngine, NoneType)):
+      raise TypeException(
+          'm_aspectToDelete', value, Qt3DCore.QAspectEngine, NoneType)
+    #  writes the data member Qt3DCore::QAspectEngine *
+    #      Qt3DRender::Scene3DItem::m_aspectToDelete
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem16m_aspectToDelete',
+        self._addressOf(value),
+    )
+
+  @m_lastManagerNode.SET
+  def _setM_lastManagerNode(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode *
+    Qt3DRender::Scene3DItem::m_lastManagerNode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGNode
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_lastManagerNode', value, QSGNode, NoneType)
+    #  writes the data member QSGNode *
+    #      Qt3DRender::Scene3DItem::m_lastManagerNode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem17m_lastManagerNode',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_multisample.SET
+  def _setM_multisample(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Scene3DItem::m_multisample'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_multisample', value, bool)
+    #  writes the data member bool Qt3DRender::Scene3DItem::m_multisample
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem13m_multisample', value,
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Scene3DItem::m_dirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DRender::Scene3DItem::m_dirty
+    self.uglySide.call('ritual_set_10Qt3DRender11Scene3DItem7m_dirty', value)
+
+  @m_wasFrameProcessed.SET
+  def _setM_wasFrameProcessed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Scene3DItem::m_wasFrameProcessed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wasFrameProcessed', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Scene3DItem::m_wasFrameProcessed
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem19m_wasFrameProcessed', value,
+    )
+
+  @m_wasSGUpdated.SET
+  def _setM_wasSGUpdated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DRender::Scene3DItem::m_wasSGUpdated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wasSGUpdated', value, bool)
+    #  writes the data member bool Qt3DRender::Scene3DItem::m_wasSGUpdated
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem14m_wasSGUpdated', value,
+    )
+
+  @m_cameraAspectRatioMode.SET
+  def _setM_cameraAspectRatioMode(
+      self,
+      value: CameraAspectRatioMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Scene3DItem::CameraAspectRatioMode
+    Qt3DRender::Scene3DItem::m_cameraAspectRatioMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Scene3DItem.CameraAspectRatioMode):
+      raise TypeException(
+          'm_cameraAspectRatioMode', value, Scene3DItem.CameraAspectRatioMode)
+    #  writes the data member CameraAspectRatioMode
+    #      Qt3DRender::Scene3DItem::m_cameraAspectRatioMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem23m_cameraAspectRatioMode',
+        value.value,
+    )
+
+  @m_compositingMode.SET
+  def _setM_compositingMode(self, value: CompositingMode) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Scene3DItem::CompositingMode
+    Qt3DRender::Scene3DItem::m_compositingMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Scene3DItem.CompositingMode):
+      raise TypeException(
+          'm_compositingMode', value, Scene3DItem.CompositingMode)
+    #  writes the data member CompositingMode
+    #      Qt3DRender::Scene3DItem::m_compositingMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem17m_compositingMode',
+        value.value,
+    )
+
+  @m_windowConnection.SET
+  def _setM_windowConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    Qt3DRender::Scene3DItem::m_windowConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_windowConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      Qt3DRender::Scene3DItem::m_windowConnection
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem18m_windowConnection',
+        self._valueOf(value),
+    )
+
+  @m_framesToRender.SET
+  def _setM_framesToRender(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint8
+    Qt3DRender::Scene3DItem::m_framesToRender'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_framesToRender', value, int)
+    #  writes the data member qint8 Qt3DRender::Scene3DItem::m_framesToRender
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender11Scene3DItem16m_framesToRender', value,
+    )
 
   @overload(QSize, float)
   def setItemAreaAndDevicePixelRatio(

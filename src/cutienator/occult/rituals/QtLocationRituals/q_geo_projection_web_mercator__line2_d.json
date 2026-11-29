@@ -12,6 +12,21 @@
     "ritual_ZNK25QGeoProjectionWebMercator6Line2D7isValidEv": [
       "bool", "address"
     ],
-    "ritual_ZN25QGeoProjectionWebMercator6Line2DD1Ev": ["nothing", "address"]
+    "ritual_ZN25QGeoProjectionWebMercator6Line2DD1Ev": ["nothing", "address"],
+    "ritual_ZN25QGeoProjectionWebMercator6Line2DC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator6Line2D7m_point": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator6Line2D7m_point": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGeoProjectionWebMercator6Line2D11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_25QGeoProjectionWebMercator6Line2D11m_direction": [
+      "nothing", "address", "address"
+    ]
   }
 }

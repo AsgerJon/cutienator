@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
+from . import QQmlDelegateModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -54,6 +57,10 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
   Python can call so far, 9 names in all: 'q_func', 'clear', 'regenerate',
   '_q_createdItem', '_q_modelUpdated', 'modelObject', 'get', 'connectModel',
   'disconnectModel'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlInstantiatorPrivate that Python can read are
+  attributes, 7 in all: 'delegate', 'requestedIndex', 'componentComplete',
+  'active', 'async_', 'ownModel', 'delegateModelAccess'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +137,18 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlInstantiatorPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  delegate = Field()
+  requestedIndex = Field()
+  componentComplete = Field()
+  active = Field()
+  async_ = Field()
+  ownModel = Field()
+  delegateModelAccess = Field()
 
   #  Virtual Variables
 
@@ -137,9 +156,180 @@ class QQmlInstantiatorPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @delegate.GET
+  def _getDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQmlInstantiatorPrivate::delegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQmlInstantiatorPrivate::delegate
+    address = self.uglySide.call(
+        'ritual_get_23QQmlInstantiatorPrivate8delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @requestedIndex.GET
+  def _getRequestedIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlInstantiatorPrivate::requestedIndex'.
+    """
+    #  reads the data member int QQmlInstantiatorPrivate::requestedIndex
+    return self.uglySide.call(
+        'ritual_get_23QQmlInstantiatorPrivate14requestedIndex',
+    )
+
+  @componentComplete.GET
+  def _getComponentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlInstantiatorPrivate::componentComplete'.
+    """
+    #  reads the data member bool QQmlInstantiatorPrivate::componentComplete
+    return self.uglySide.call(
+        'ritual_get_23QQmlInstantiatorPrivate17componentComplete',
+    )
+
+  @active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlInstantiatorPrivate::active'.
+    """
+    #  reads the data member bool QQmlInstantiatorPrivate::active
+    return self.uglySide.call('ritual_get_23QQmlInstantiatorPrivate6active')
+
+  @async_.GET
+  def _getAsync_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlInstantiatorPrivate::async'.
+    """
+    #  reads the data member bool QQmlInstantiatorPrivate::async
+    return self.uglySide.call('ritual_get_23QQmlInstantiatorPrivate5async')
+
+  @ownModel.GET
+  def _getOwnModel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlInstantiatorPrivate::ownModel'.
+    """
+    #  reads the data member bool QQmlInstantiatorPrivate::ownModel
+    return self.uglySide.call(
+        'ritual_get_23QQmlInstantiatorPrivate8ownModel',
+    )
+
+  @delegateModelAccess.GET
+  def _getDelegateModelAccess(self) -> QQmlDelegateModel.DelegateModelAccess:
+    """
+    Reads Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QQmlInstantiatorPrivate::delegateModelAccess'.
+    """
+    #  reads the data member QQmlDelegateModel::DelegateModelAccess
+    #      QQmlInstantiatorPrivate::delegateModelAccess
+    return QQmlDelegateModel.DelegateModelAccess(self.uglySide.call(
+        'ritual_get_23QQmlInstantiatorPrivate19delegateModelAccess',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @delegate.SET
+  def _setDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQmlInstantiatorPrivate::delegate'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQmlInstantiatorPrivate::delegate
+    self.uglySide.call(
+        'ritual_set_23QQmlInstantiatorPrivate8delegate',
+        self._addressOf(value),
+    )
+
+  @requestedIndex.SET
+  def _setRequestedIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlInstantiatorPrivate::requestedIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('requestedIndex', value, int)
+    #  writes the data member int QQmlInstantiatorPrivate::requestedIndex
+    self.uglySide.call(
+        'ritual_set_23QQmlInstantiatorPrivate14requestedIndex', value,
+    )
+
+  @componentComplete.SET
+  def _setComponentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlInstantiatorPrivate::componentComplete'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('componentComplete', value, bool)
+    #  writes the data member bool QQmlInstantiatorPrivate::componentComplete
+    self.uglySide.call(
+        'ritual_set_23QQmlInstantiatorPrivate17componentComplete', value,
+    )
+
+  @active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlInstantiatorPrivate::active'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('active', value, bool)
+    #  writes the data member bool QQmlInstantiatorPrivate::active
+    self.uglySide.call('ritual_set_23QQmlInstantiatorPrivate6active', value)
+
+  @async_.SET
+  def _setAsync_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlInstantiatorPrivate::async'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('async_', value, bool)
+    #  writes the data member bool QQmlInstantiatorPrivate::async
+    self.uglySide.call('ritual_set_23QQmlInstantiatorPrivate5async', value)
+
+  @ownModel.SET
+  def _setOwnModel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlInstantiatorPrivate::ownModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownModel', value, bool)
+    #  writes the data member bool QQmlInstantiatorPrivate::ownModel
+    self.uglySide.call(
+        'ritual_set_23QQmlInstantiatorPrivate8ownModel', value,
+    )
+
+  @delegateModelAccess.SET
+  def _setDelegateModelAccess(
+      self,
+      value: QQmlDelegateModel.DelegateModelAccess,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QQmlInstantiatorPrivate::delegateModelAccess'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDelegateModel.DelegateModelAccess):
+      raise TypeException(
+          'delegateModelAccess', value, QQmlDelegateModel.DelegateModelAccess)
+    #  writes the data member QQmlDelegateModel::DelegateModelAccess
+    #      QQmlInstantiatorPrivate::delegateModelAccess
+    self.uglySide.call(
+        'ritual_set_23QQmlInstantiatorPrivate19delegateModelAccess',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

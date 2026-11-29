@@ -19,3 +19,26 @@ void ritual_ZN15QLibraryPrivate7DeleterD1Ev(QLibraryPrivate::Deleter *self) {
 
 #endif  // QT_CONFIG(library)
 #endif  // QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(library)
+#if QT_CONFIG(library)
+
+//  QLibraryPrivate::Deleter::Deleter()
+extern "C" Q_DECL_EXPORT
+QLibraryPrivate::Deleter *ritual_ZN15QLibraryPrivate7DeleterC1Ev() {
+  return new QLibraryPrivate::Deleter();
+}
+
+//  QLibraryPrivate::Deleter::Deleter(const QLibraryPrivate::Deleter &other)
+extern "C" Q_DECL_EXPORT
+QLibraryPrivate::Deleter *ritual_ZN15QLibraryPrivate7DeleterC1ERKS0_(
+    const QLibraryPrivate::Deleter *other) {
+  return new QLibraryPrivate::Deleter(*other);
+}
+
+#endif  // QT_CONFIG(library)
+#endif  // QT_CONFIG(library)

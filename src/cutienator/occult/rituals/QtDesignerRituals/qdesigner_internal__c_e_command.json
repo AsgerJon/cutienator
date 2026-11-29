@@ -19,6 +19,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal9CECommand9mergeWithEPK12QUndoCommand": [
       "bool", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal9CECommand6m_edit": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal9CECommand6m_edit": [
+      "nothing", "address", "address"
     ]
   }
 }

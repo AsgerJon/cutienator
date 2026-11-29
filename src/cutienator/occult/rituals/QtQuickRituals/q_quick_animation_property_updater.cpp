@@ -217,3 +217,150 @@ void ritual_own_ZNK30QQuickAnimationPropertyUpdater12debugUpdaterE6QDebugi(
     int indentLevel) {
   self->QQuickAnimationPropertyUpdater::debugUpdater(*d, indentLevel);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickstate_p.h>
+#include <QtCore/qlist.h>
+
+//  QQuickAnimationPropertyUpdater::QQuickAnimationPropertyUpdater(const
+//      QQuickAnimationPropertyUpdater &other)
+extern "C" Q_DECL_EXPORT
+QQuickAnimationPropertyUpdater *ritual_ZN30QQuickAnimationPropertyUpdaterC1ERKS_(
+    const QQuickAnimationPropertyUpdater *other) {
+  return new CuteQQuickAnimationPropertyUpdater(*other);
+}
+
+//  reads the data member QQuickStateActions
+//      QQuickAnimationPropertyUpdater::actions
+extern "C" Q_DECL_EXPORT
+QList<QQuickStateAction> *ritual_get_30QQuickAnimationPropertyUpdater7actions(
+    QQuickAnimationPropertyUpdater *self) {
+  return &self->actions;
+}
+
+//  writes the data member QQuickStateActions
+//      QQuickAnimationPropertyUpdater::actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater7actions(
+    QQuickAnimationPropertyUpdater *self,
+    const QList<QQuickStateAction> *value) {
+  self->actions = *value;
+}
+
+//  reads the data member int
+//      QQuickAnimationPropertyUpdater::interpolatorType
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickAnimationPropertyUpdater16interpolatorType(
+    QQuickAnimationPropertyUpdater *self) {
+  return self->interpolatorType;
+}
+
+//  writes the data member int
+//      QQuickAnimationPropertyUpdater::interpolatorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater16interpolatorType(
+    QQuickAnimationPropertyUpdater *self,
+    int value) {
+  self->interpolatorType = value;
+}
+
+//  reads the data member QVariantAnimation::Interpolator
+//      QQuickAnimationPropertyUpdater::interpolator
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QQuickAnimationPropertyUpdater12interpolator(
+    QQuickAnimationPropertyUpdater *self) {
+  return reinterpret_cast<void *>(self->interpolator);
+}
+
+//  writes the data member QVariantAnimation::Interpolator
+//      QQuickAnimationPropertyUpdater::interpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater12interpolator(
+    QQuickAnimationPropertyUpdater *self,
+    void *value) {
+  self->interpolator = reinterpret_cast<QVariantAnimation::Interpolator>(value);
+}
+
+//  reads the data member
+//      QQuickPropertyAnimationPrivate::ExtendedInterpolator
+//      QQuickAnimationPropertyUpdater::extendedInterpolator
+extern "C" Q_DECL_EXPORT
+void *ritual_get_30QQuickAnimationPropertyUpdater20extendedInterpolator(
+    QQuickAnimationPropertyUpdater *self) {
+  return reinterpret_cast<void *>(self->extendedInterpolator);
+}
+
+//  writes the data member
+//      QQuickPropertyAnimationPrivate::ExtendedInterpolator
+//      QQuickAnimationPropertyUpdater::extendedInterpolator
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater20extendedInterpolator(
+    QQuickAnimationPropertyUpdater *self,
+    void *value) {
+  self->extendedInterpolator = reinterpret_cast<QQuickPropertyAnimationPrivate::ExtendedInterpolator>(value);
+}
+
+//  reads the data member int
+//      QQuickAnimationPropertyUpdater::prevInterpolatorType
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuickAnimationPropertyUpdater20prevInterpolatorType(
+    QQuickAnimationPropertyUpdater *self) {
+  return self->prevInterpolatorType;
+}
+
+//  writes the data member int
+//      QQuickAnimationPropertyUpdater::prevInterpolatorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater20prevInterpolatorType(
+    QQuickAnimationPropertyUpdater *self,
+    int value) {
+  self->prevInterpolatorType = value;
+}
+
+//  reads the data member bool QQuickAnimationPropertyUpdater::reverse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAnimationPropertyUpdater7reverse(
+    QQuickAnimationPropertyUpdater *self) {
+  return self->reverse;
+}
+
+//  writes the data member bool QQuickAnimationPropertyUpdater::reverse
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater7reverse(
+    QQuickAnimationPropertyUpdater *self,
+    bool value) {
+  self->reverse = value;
+}
+
+//  reads the data member bool QQuickAnimationPropertyUpdater::fromIsSourced
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAnimationPropertyUpdater13fromIsSourced(
+    QQuickAnimationPropertyUpdater *self) {
+  return self->fromIsSourced;
+}
+
+//  writes the data member bool QQuickAnimationPropertyUpdater::fromIsSourced
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater13fromIsSourced(
+    QQuickAnimationPropertyUpdater *self,
+    bool value) {
+  self->fromIsSourced = value;
+}
+
+//  reads the data member bool QQuickAnimationPropertyUpdater::fromIsDefined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickAnimationPropertyUpdater13fromIsDefined(
+    QQuickAnimationPropertyUpdater *self) {
+  return self->fromIsDefined;
+}
+
+//  writes the data member bool QQuickAnimationPropertyUpdater::fromIsDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickAnimationPropertyUpdater13fromIsDefined(
+    QQuickAnimationPropertyUpdater *self,
+    bool value) {
+  self->fromIsDefined = value;
+}

@@ -50,3 +50,102 @@ void ritual_ZN25QCDistanceFieldGlyphCache7FontKeyD1Ev(
     QCDistanceFieldGlyphCache::FontKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/private/qfontengine_p.h>
+#include <QtCore/qstring.h>
+
+//  QCDistanceFieldGlyphCache::FontKey::FontKey(const
+//      QCDistanceFieldGlyphCache::FontKey &other)
+extern "C" Q_DECL_EXPORT
+QCDistanceFieldGlyphCache::FontKey *ritual_ZN25QCDistanceFieldGlyphCache7FontKeyC1ERKS0_(
+    const QCDistanceFieldGlyphCache::FontKey *other) {
+  return new QCDistanceFieldGlyphCache::FontKey(*other);
+}
+
+//  reads the data member QFontEngine::FaceId
+//      QCDistanceFieldGlyphCache::FontKey::faceId
+extern "C" Q_DECL_EXPORT
+QFontEngine::FaceId *ritual_get_25QCDistanceFieldGlyphCache7FontKey6faceId(
+    QCDistanceFieldGlyphCache::FontKey *self) {
+  return &self->faceId;
+}
+
+//  writes the data member QFontEngine::FaceId
+//      QCDistanceFieldGlyphCache::FontKey::faceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache7FontKey6faceId(
+    QCDistanceFieldGlyphCache::FontKey *self,
+    const QFontEngine::FaceId *value) {
+  self->faceId = *value;
+}
+
+//  reads the data member QFont::Style
+//      QCDistanceFieldGlyphCache::FontKey::style
+extern "C" Q_DECL_EXPORT
+QFont::Style ritual_get_25QCDistanceFieldGlyphCache7FontKey5style(
+    QCDistanceFieldGlyphCache::FontKey *self) {
+  return self->style;
+}
+
+//  writes the data member QFont::Style
+//      QCDistanceFieldGlyphCache::FontKey::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache7FontKey5style(
+    QCDistanceFieldGlyphCache::FontKey *self,
+    QFont::Style value) {
+  self->style = value;
+}
+
+//  reads the data member int QCDistanceFieldGlyphCache::FontKey::weight
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QCDistanceFieldGlyphCache7FontKey6weight(
+    QCDistanceFieldGlyphCache::FontKey *self) {
+  return self->weight;
+}
+
+//  writes the data member int QCDistanceFieldGlyphCache::FontKey::weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache7FontKey6weight(
+    QCDistanceFieldGlyphCache::FontKey *self,
+    int value) {
+  self->weight = value;
+}
+
+//  reads the data member QString
+//      QCDistanceFieldGlyphCache::FontKey::familyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QCDistanceFieldGlyphCache7FontKey10familyName(
+    QCDistanceFieldGlyphCache::FontKey *self) {
+  return new QString(self->familyName);
+}
+
+//  writes the data member QString
+//      QCDistanceFieldGlyphCache::FontKey::familyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache7FontKey10familyName(
+    QCDistanceFieldGlyphCache::FontKey *self,
+    const QString *value) {
+  self->familyName = *value;
+}
+
+//  reads the data member QString
+//      QCDistanceFieldGlyphCache::FontKey::styleName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QCDistanceFieldGlyphCache7FontKey9styleName(
+    QCDistanceFieldGlyphCache::FontKey *self) {
+  return new QString(self->styleName);
+}
+
+//  writes the data member QString
+//      QCDistanceFieldGlyphCache::FontKey::styleName
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCDistanceFieldGlyphCache7FontKey9styleName(
+    QCDistanceFieldGlyphCache::FontKey *self,
+    const QString *value) {
+  self->styleName = *value;
+}

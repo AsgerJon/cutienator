@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -33,7 +35,10 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
   Python can call so far, 12 names in all: 'binding', 'setBinding',
   'location', 'setLocation', 'format', 'setFormat', 'offset', 'setOffset',
   'matrixSlice', 'setMatrixSlice', '__eq__', '__ne__'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QRhiVertexInputAttribute that Python can read are attributes, 5 in all:
+  'm_binding', 'm_location', 'm_format', 'm_offset', 'm_matrixSlice'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +121,73 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiVertexInputAttribute, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_binding = Field()
+  m_location = Field()
+  m_format = Field()
+  m_offset = Field()
+  m_matrixSlice = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_binding.GET
+  def _getM_binding(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiVertexInputAttribute::m_binding'.
+    """
+    #  reads the data member int QRhiVertexInputAttribute::m_binding
+    return self.uglySide.call(
+        'ritual_get_24QRhiVertexInputAttribute9m_binding',
+    )
+
+  @m_location.GET
+  def _getM_location(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiVertexInputAttribute::m_location'.
+    """
+    #  reads the data member int QRhiVertexInputAttribute::m_location
+    return self.uglySide.call(
+        'ritual_get_24QRhiVertexInputAttribute10m_location',
+    )
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'QRhiVertexInputAttribute::Format
+    QRhiVertexInputAttribute::m_format'.
+    """
+    #  reads the data member Format QRhiVertexInputAttribute::m_format
+    return QRhiVertexInputAttribute.Format(self.uglySide.call(
+        'ritual_get_24QRhiVertexInputAttribute8m_format',
+    ))
+
+  @m_offset.GET
+  def _getM_offset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiVertexInputAttribute::m_offset'.
+    """
+    #  reads the data member quint32 QRhiVertexInputAttribute::m_offset
+    return self.uglySide.call(
+        'ritual_get_24QRhiVertexInputAttribute8m_offset',
+    )
+
+  @m_matrixSlice.GET
+  def _getM_matrixSlice(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiVertexInputAttribute::m_matrixSlice'.
+    """
+    #  reads the data member int QRhiVertexInputAttribute::m_matrixSlice
+    return self.uglySide.call(
+        'ritual_get_24QRhiVertexInputAttribute13m_matrixSlice',
+    )
 
   def binding(self) -> int:
     """
@@ -193,6 +259,72 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_binding.SET
+  def _setM_binding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiVertexInputAttribute::m_binding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_binding', value, int)
+    #  writes the data member int QRhiVertexInputAttribute::m_binding
+    self.uglySide.call(
+        'ritual_set_24QRhiVertexInputAttribute9m_binding', value,
+    )
+
+  @m_location.SET
+  def _setM_location(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiVertexInputAttribute::m_location'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_location', value, int)
+    #  writes the data member int QRhiVertexInputAttribute::m_location
+    self.uglySide.call(
+        'ritual_set_24QRhiVertexInputAttribute10m_location', value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'QRhiVertexInputAttribute::Format
+    QRhiVertexInputAttribute::m_format'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiVertexInputAttribute.Format):
+      raise TypeException('m_format', value, QRhiVertexInputAttribute.Format)
+    #  writes the data member Format QRhiVertexInputAttribute::m_format
+    self.uglySide.call(
+        'ritual_set_24QRhiVertexInputAttribute8m_format', value.value,
+    )
+
+  @m_offset.SET
+  def _setM_offset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiVertexInputAttribute::m_offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_offset', value, int)
+    #  writes the data member quint32 QRhiVertexInputAttribute::m_offset
+    self.uglySide.call(
+        'ritual_set_24QRhiVertexInputAttribute8m_offset', value,
+    )
+
+  @m_matrixSlice.SET
+  def _setM_matrixSlice(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiVertexInputAttribute::m_matrixSlice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_matrixSlice', value, int)
+    #  writes the data member int QRhiVertexInputAttribute::m_matrixSlice
+    self.uglySide.call(
+        'ritual_set_24QRhiVertexInputAttribute13m_matrixSlice', value,
+    )
 
   @overload(int)
   def setBinding(self, b: int) -> None:
@@ -296,6 +428,18 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiVertexInputAttribute:
+    """
+    Gives a new QRhiVertexInputAttribute made by Qt's copy constructor: a C++
+    QRhiVertexInputAttribute of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiVertexInputAttribute(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiVertexInputAttribute:
+    """As '__copy__': C++ copies a QRhiVertexInputAttribute whole."""
+    return QRhiVertexInputAttribute(self)
 
   @overload(THIS)
   def __eq__(self, b: QRhiVertexInputAttribute) -> bool:
@@ -422,6 +566,29 @@ class QRhiVertexInputAttribute(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QRhiVertexInputAttribute, lambda: Rituals.call(
         'ritual_ZN24QRhiVertexInputAttributeC1EiiNS_6FormatEji',
         binding, location, format.value, offset, matrixSlice,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiVertexInputAttribute) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiVertexInputAttribute::QRhiVertexInputAttribute(const
+    QRhiVertexInputAttribute &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhivertexinputattribute.html
+
+    Parameters
+    ----------
+
+    other : QRhiVertexInputAttribute
+      Passed on as a value: Qt reads the C++ QRhiVertexInputAttribute, which
+      stays Python's own.
+    """
+    #  QRhiVertexInputAttribute::QRhiVertexInputAttribute(const
+    #      QRhiVertexInputAttribute &other)
+    self._noteCreation(QRhiVertexInputAttribute, lambda: Rituals.call(
+        'ritual_ZN24QRhiVertexInputAttributeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

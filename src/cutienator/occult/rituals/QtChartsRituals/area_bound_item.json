@@ -11,6 +11,8 @@
     "ritual_ZN13AreaBoundItemD1Ev": ["nothing", "address"],
     "ritual_ZN13AreaBoundItem14updateGeometryEv": ["nothing", "address"],
     "ritual_take_AreaBoundItem": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN13AreaBoundItem14updateGeometryEv": ["nothing", "address"]
+    "ritual_own_ZN13AreaBoundItem14updateGeometryEv": ["nothing", "address"],
+    "ritual_get_13AreaBoundItem6m_item": ["address", "address"],
+    "ritual_set_13AreaBoundItem6m_item": ["nothing", "address", "address"]
   }
 }

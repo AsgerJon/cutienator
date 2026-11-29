@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QQuickCanvasPixmap(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickCanvasPixmap that has a ritual and that Python
   can call so far, 5 names in all: 'image', 'width', 'height', 'isValid',
-  'pixmap'. It can be made from Python, in 2 ways; see '__init__'.
+  'pixmap'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QQuickCanvasPixmap that Python can read are attributes, 2
+  in all: 'm_pixmap', 'm_image'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,42 @@ class QQuickCanvasPixmap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickCanvasPixmap, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pixmap = Field()
+  m_image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixmap.GET
+  def _getM_pixmap(self) -> Optional[QQuickPixmap]:
+    """
+    Reads Qt's data member 'QQuickPixmap * QQuickCanvasPixmap::m_pixmap'.
+    """
+    #  reads the data member QQuickPixmap * QQuickCanvasPixmap::m_pixmap
+    address = self.uglySide.call('ritual_get_18QQuickCanvasPixmap8m_pixmap')
+    from . import QQuickPixmap
+    return QQuickPixmap._cuteAt(address)
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QQuickCanvasPixmap::m_image' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickCanvasPixmap. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage QQuickCanvasPixmap::m_image
+    address = self.uglySide.call('ritual_get_18QQuickCanvasPixmap7m_image')
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def width(self) -> float:
     """
@@ -145,6 +179,34 @@ class QQuickCanvasPixmap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pixmap.SET
+  def _setM_pixmap(self, value: QQuickPixmap) -> None:
+    """
+    Writes Qt's data member 'QQuickPixmap * QQuickCanvasPixmap::m_pixmap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPixmap
+    if not isinstance(value, (QQuickPixmap, NoneType)):
+      raise TypeException('m_pixmap', value, QQuickPixmap, NoneType)
+    #  writes the data member QQuickPixmap * QQuickCanvasPixmap::m_pixmap
+    self.uglySide.call(
+        'ritual_set_18QQuickCanvasPixmap8m_pixmap', self._addressOf(value),
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QQuickCanvasPixmap::m_image'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QQuickCanvasPixmap::m_image
+    self.uglySide.call(
+        'ritual_set_18QQuickCanvasPixmap7m_image', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

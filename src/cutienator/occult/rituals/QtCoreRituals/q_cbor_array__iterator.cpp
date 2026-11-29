@@ -323,3 +323,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QCborArray8IteratorD1Ev(QCborArray::Iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCborValueRef QCborArray::Iterator::item
+extern "C" Q_DECL_EXPORT
+QCborValueRef *ritual_get_10QCborArray8Iterator4item(
+    QCborArray::Iterator *self) {
+  return &self->item;
+}
+
+//  writes the data member QCborValueRef QCborArray::Iterator::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QCborArray8Iterator4item(
+    QCborArray::Iterator *self,
+    const QCborValueRef *value) {
+  self->item = *value;
+}

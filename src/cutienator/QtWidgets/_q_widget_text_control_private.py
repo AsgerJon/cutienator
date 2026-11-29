@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QEvent, QObjectPrivate
-from ..QtGui import QTextCursor
+from ..QtCore import Qt, QEvent, QList, QObjectPrivate
+from ..QtGui import QAbstractTextDocumentLayout, QTextCursor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -76,7 +78,19 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   'inputMethodEvent', 'activateLinkUnderCursor', 'showToolTip',
   'isPreediting', 'commitPreedit', 'insertParagraphSeparator', 'append',
   '_q_copyLink', '_q_updateBlock', '_q_documentLayoutChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWidgetTextControlPrivate that Python can read are attributes, 34 in all:
+  'doc', 'cursorOn', 'cursorVisible', 'cursor', 'cursorIsFocusIndicator',
+  'lastCharFormat', 'dndFeedbackCursor', 'interactionFlags',
+  'trippleClickPoint', 'dragEnabled', 'mousePressed', 'mightStartDrag',
+  'mousePressPos', 'lastSelectionPosition', 'lastSelectionAnchor',
+  'ignoreAutomaticScrollbarAdjustement', 'selectedWordOnDoubleClick',
+  'selectedBlockOnTrippleClick', 'overwriteMode', 'acceptRichText',
+  'preeditCursor', 'hideCursor', 'extraSelections', 'palette', 'hasFocus',
+  'isEnabled', 'highlightedAnchor', 'anchorOnMousePress',
+  'blockWithMarkerUnderMouse', 'hadSelectionOnMousePress',
+  'ignoreUnusedNavigationEvents', 'openExternalLinks',
+  'wordSelectionEnabled', 'linkToCopy'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,12 +142,475 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetTextControlPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  doc = Field()
+  cursorOn = Field()
+  cursorVisible = Field()
+  cursor = Field()
+  cursorIsFocusIndicator = Field()
+  lastCharFormat = Field()
+  dndFeedbackCursor = Field()
+  interactionFlags = Field()
+  trippleClickPoint = Field()
+  dragEnabled = Field()
+  mousePressed = Field()
+  mightStartDrag = Field()
+  mousePressPos = Field()
+  lastSelectionPosition = Field()
+  lastSelectionAnchor = Field()
+  ignoreAutomaticScrollbarAdjustement = Field()
+  selectedWordOnDoubleClick = Field()
+  selectedBlockOnTrippleClick = Field()
+  overwriteMode = Field()
+  acceptRichText = Field()
+  preeditCursor = Field()
+  hideCursor = Field()
+  extraSelections = Field()
+  palette = Field()
+  hasFocus = Field()
+  isEnabled = Field()
+  highlightedAnchor = Field()
+  anchorOnMousePress = Field()
+  blockWithMarkerUnderMouse = Field()
+  hadSelectionOnMousePress = Field()
+  ignoreUnusedNavigationEvents = Field()
+  openExternalLinks = Field()
+  wordSelectionEnabled = Field()
+  linkToCopy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @doc.GET
+  def _getDoc(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'QTextDocument * QWidgetTextControlPrivate::doc'.
+    """
+    #  reads the data member QTextDocument * QWidgetTextControlPrivate::doc
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate3doc',
+    )
+    from ..QtGui import QTextDocument
+    return QTextDocument._cuteAt(address)
+
+  @cursorOn.GET
+  def _getCursorOn(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::cursorOn'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::cursorOn
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate8cursorOn',
+    )
+
+  @cursorVisible.GET
+  def _getCursorVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::cursorVisible'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::cursorVisible
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate13cursorVisible',
+    )
+
+  @cursor.GET
+  def _getCursor(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor QWidgetTextControlPrivate::cursor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetTextControlPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QTextCursor QWidgetTextControlPrivate::cursor
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate6cursor',
+    )
+    return QTextCursor._cuteInside(address, self)
+
+  @cursorIsFocusIndicator.GET
+  def _getCursorIsFocusIndicator(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetTextControlPrivate::cursorIsFocusIndicator'.
+    """
+    #  reads the data member bool
+    #      QWidgetTextControlPrivate::cursorIsFocusIndicator
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate22cursorIsFocusIndicator',
+    )
+
+  @lastCharFormat.GET
+  def _getLastCharFormat(self) -> QTextCharFormat:
+    """
+    Reads Qt's data member 'QTextCharFormat
+    QWidgetTextControlPrivate::lastCharFormat' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWidgetTextControlPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextCharFormat
+    #      QWidgetTextControlPrivate::lastCharFormat
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate14lastCharFormat',
+    )
+    from ..QtGui import QTextCharFormat
+    return QTextCharFormat._cuteInside(address, self)
+
+  @dndFeedbackCursor.GET
+  def _getDndFeedbackCursor(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor
+    QWidgetTextControlPrivate::dndFeedbackCursor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWidgetTextControlPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextCursor
+    #      QWidgetTextControlPrivate::dndFeedbackCursor
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate17dndFeedbackCursor',
+    )
+    return QTextCursor._cuteInside(address, self)
+
+  @interactionFlags.GET
+  def _getInteractionFlags(self) -> Qt.TextInteractionFlags:
+    """
+    Reads Qt's data member 'Qt::TextInteractionFlags
+    QWidgetTextControlPrivate::interactionFlags'.
+    """
+    #  reads the data member Qt::TextInteractionFlags
+    #      QWidgetTextControlPrivate::interactionFlags
+    return Qt.TextInteractionFlags(self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate16interactionFlags',
+    ))
+
+  @trippleClickPoint.GET
+  def _getTrippleClickPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QWidgetTextControlPrivate::trippleClickPoint' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWidgetTextControlPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QWidgetTextControlPrivate::trippleClickPoint
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate17trippleClickPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @dragEnabled.GET
+  def _getDragEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::dragEnabled'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::dragEnabled
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate11dragEnabled',
+    )
+
+  @mousePressed.GET
+  def _getMousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::mousePressed'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::mousePressed
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate12mousePressed',
+    )
+
+  @mightStartDrag.GET
+  def _getMightStartDrag(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::mightStartDrag'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::mightStartDrag
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate14mightStartDrag',
+    )
+
+  @mousePressPos.GET
+  def _getMousePressPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QWidgetTextControlPrivate::mousePressPos'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetTextControlPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QWidgetTextControlPrivate::mousePressPos
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate13mousePressPos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @lastSelectionPosition.GET
+  def _getLastSelectionPosition(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QWidgetTextControlPrivate::lastSelectionPosition'.
+    """
+    #  reads the data member int
+    #      QWidgetTextControlPrivate::lastSelectionPosition
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate21lastSelectionPosition',
+    )
+
+  @lastSelectionAnchor.GET
+  def _getLastSelectionAnchor(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QWidgetTextControlPrivate::lastSelectionAnchor'.
+    """
+    #  reads the data member int
+    #      QWidgetTextControlPrivate::lastSelectionAnchor
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate19lastSelectionAnchor',
+    )
+
+  @ignoreAutomaticScrollbarAdjustement.GET
+  def _getIgnoreAutomaticScrollbarAdjustement(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetTextControlPrivate::ignoreAutomaticScrollbarAdjustement'.
+    """
+    #  reads the data member bool
+    #      QWidgetTextControlPrivate::ignoreAutomaticScrollbarAdjustement
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate35ignoreAutomaticScrollbarAd'
+        'justement',
+    )
+
+  @selectedWordOnDoubleClick.GET
+  def _getSelectedWordOnDoubleClick(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor
+    QWidgetTextControlPrivate::selectedWordOnDoubleClick' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWidgetTextControlPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTextCursor
+    #      QWidgetTextControlPrivate::selectedWordOnDoubleClick
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate25selectedWordOnDoubleClick',
+    )
+    return QTextCursor._cuteInside(address, self)
+
+  @selectedBlockOnTrippleClick.GET
+  def _getSelectedBlockOnTrippleClick(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor
+    QWidgetTextControlPrivate::selectedBlockOnTrippleClick' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWidgetTextControlPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTextCursor
+    #      QWidgetTextControlPrivate::selectedBlockOnTrippleClick
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate27selectedBlockOnTrippleClic'
+        'k',
+    )
+    return QTextCursor._cuteInside(address, self)
+
+  @overwriteMode.GET
+  def _getOverwriteMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::overwriteMode'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::overwriteMode
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate13overwriteMode',
+    )
+
+  @acceptRichText.GET
+  def _getAcceptRichText(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::acceptRichText'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::acceptRichText
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate14acceptRichText',
+    )
+
+  @preeditCursor.GET
+  def _getPreeditCursor(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetTextControlPrivate::preeditCursor'.
+    """
+    #  reads the data member int QWidgetTextControlPrivate::preeditCursor
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate13preeditCursor',
+    )
+
+  @hideCursor.GET
+  def _getHideCursor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::hideCursor'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::hideCursor
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate10hideCursor',
+    )
+
+  @extraSelections.GET
+  def _getExtraSelections(
+      self,
+  ) -> QList[QAbstractTextDocumentLayout.Selection]:
+    """
+    Reads Qt's data member 'QList<QAbstractTextDocumentLayout::Selection>
+    QWidgetTextControlPrivate::extraSelections' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWidgetTextControlPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractTextDocumentLayout::Selection>
+    #      QWidgetTextControlPrivate::extraSelections
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate15extraSelections',
+    )
+    return QList[QAbstractTextDocumentLayout.Selection]._cuteInside(address, self)
+
+  @palette.GET
+  def _getPalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QWidgetTextControlPrivate::palette' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetTextControlPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPalette QWidgetTextControlPrivate::palette
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate7palette',
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @hasFocus.GET
+  def _getHasFocus(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::hasFocus'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::hasFocus
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate8hasFocus',
+    )
+
+  @isEnabled.GET
+  def _getIsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetTextControlPrivate::isEnabled'.
+    """
+    #  reads the data member bool QWidgetTextControlPrivate::isEnabled
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate9isEnabled',
+    )
+
+  @highlightedAnchor.GET
+  def _getHighlightedAnchor(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QWidgetTextControlPrivate::highlightedAnchor'.
+    """
+    #  reads the data member QString
+    #      QWidgetTextControlPrivate::highlightedAnchor
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate17highlightedAnchor',
+    )
+
+  @anchorOnMousePress.GET
+  def _getAnchorOnMousePress(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QWidgetTextControlPrivate::anchorOnMousePress'.
+    """
+    #  reads the data member QString
+    #      QWidgetTextControlPrivate::anchorOnMousePress
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate18anchorOnMousePress',
+    )
+
+  @blockWithMarkerUnderMouse.GET
+  def _getBlockWithMarkerUnderMouse(self) -> QTextBlock:
+    """
+    Reads Qt's data member 'QTextBlock
+    QWidgetTextControlPrivate::blockWithMarkerUnderMouse' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWidgetTextControlPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTextBlock
+    #      QWidgetTextControlPrivate::blockWithMarkerUnderMouse
+    address = self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate25blockWithMarkerUnderMouse',
+    )
+    from ..QtGui import QTextBlock
+    return QTextBlock._cuteInside(address, self)
+
+  @hadSelectionOnMousePress.GET
+  def _getHadSelectionOnMousePress(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetTextControlPrivate::hadSelectionOnMousePress'.
+    """
+    #  reads the data member bool
+    #      QWidgetTextControlPrivate::hadSelectionOnMousePress
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate24hadSelectionOnMousePress',
+    )
+
+  @ignoreUnusedNavigationEvents.GET
+  def _getIgnoreUnusedNavigationEvents(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetTextControlPrivate::ignoreUnusedNavigationEvents'.
+    """
+    #  reads the data member bool
+    #      QWidgetTextControlPrivate::ignoreUnusedNavigationEvents
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate28ignoreUnusedNavigationEven'
+        'ts',
+    )
+
+  @openExternalLinks.GET
+  def _getOpenExternalLinks(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetTextControlPrivate::openExternalLinks'.
+    """
+    #  reads the data member bool
+    #      QWidgetTextControlPrivate::openExternalLinks
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate17openExternalLinks',
+    )
+
+  @wordSelectionEnabled.GET
+  def _getWordSelectionEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWidgetTextControlPrivate::wordSelectionEnabled'.
+    """
+    #  reads the data member bool
+    #      QWidgetTextControlPrivate::wordSelectionEnabled
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate20wordSelectionEnabled',
+    )
+
+  @linkToCopy.GET
+  def _getLinkToCopy(self) -> str:
+    """
+    Reads Qt's data member 'QString QWidgetTextControlPrivate::linkToCopy'.
+    """
+    #  reads the data member QString QWidgetTextControlPrivate::linkToCopy
+    return self.uglySide.call(
+        'ritual_get_25QWidgetTextControlPrivate10linkToCopy',
+    )
 
   @overload(QTextCursor)
   def cursorRectPlusUnicodeDirectionMarkers(
@@ -245,6 +722,518 @@ class QWidgetTextControlPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @doc.SET
+  def _setDoc(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'QTextDocument * QWidgetTextControlPrivate::doc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('doc', value, QTextDocument, NoneType)
+    #  writes the data member QTextDocument * QWidgetTextControlPrivate::doc
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate3doc', self._addressOf(value),
+    )
+
+  @cursorOn.SET
+  def _setCursorOn(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::cursorOn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cursorOn', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::cursorOn
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate8cursorOn', value,
+    )
+
+  @cursorVisible.SET
+  def _setCursorVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::cursorVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cursorVisible', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::cursorVisible
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate13cursorVisible', value,
+    )
+
+  @cursor.SET
+  def _setCursor(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor QWidgetTextControlPrivate::cursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextCursor):
+      raise TypeException('cursor', value, QTextCursor)
+    #  writes the data member QTextCursor QWidgetTextControlPrivate::cursor
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate6cursor',
+        self._valueOf(value),
+    )
+
+  @cursorIsFocusIndicator.SET
+  def _setCursorIsFocusIndicator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetTextControlPrivate::cursorIsFocusIndicator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cursorIsFocusIndicator', value, bool)
+    #  writes the data member bool
+    #      QWidgetTextControlPrivate::cursorIsFocusIndicator
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate22cursorIsFocusIndicator',
+        value,
+    )
+
+  @lastCharFormat.SET
+  def _setLastCharFormat(self, value: QTextCharFormat) -> None:
+    """
+    Writes Qt's data member 'QTextCharFormat
+    QWidgetTextControlPrivate::lastCharFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextCharFormat
+    if not isinstance(value, QTextCharFormat):
+      raise TypeException('lastCharFormat', value, QTextCharFormat)
+    #  writes the data member QTextCharFormat
+    #      QWidgetTextControlPrivate::lastCharFormat
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate14lastCharFormat',
+        self._valueOf(value),
+    )
+
+  @dndFeedbackCursor.SET
+  def _setDndFeedbackCursor(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor
+    QWidgetTextControlPrivate::dndFeedbackCursor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextCursor):
+      raise TypeException('dndFeedbackCursor', value, QTextCursor)
+    #  writes the data member QTextCursor
+    #      QWidgetTextControlPrivate::dndFeedbackCursor
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate17dndFeedbackCursor',
+        self._valueOf(value),
+    )
+
+  @interactionFlags.SET
+  def _setInteractionFlags(self, value: Qt.TextInteractionFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::TextInteractionFlags
+    QWidgetTextControlPrivate::interactionFlags'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextInteractionFlags):
+      raise TypeException('interactionFlags', value, Qt.TextInteractionFlags)
+    #  writes the data member Qt::TextInteractionFlags
+    #      QWidgetTextControlPrivate::interactionFlags
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate16interactionFlags',
+        value.value,
+    )
+
+  @trippleClickPoint.SET
+  def _setTrippleClickPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QWidgetTextControlPrivate::trippleClickPoint'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('trippleClickPoint', value, QPointF)
+    #  writes the data member QPointF
+    #      QWidgetTextControlPrivate::trippleClickPoint
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate17trippleClickPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @dragEnabled.SET
+  def _setDragEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::dragEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dragEnabled', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::dragEnabled
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate11dragEnabled', value,
+    )
+
+  @mousePressed.SET
+  def _setMousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::mousePressed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mousePressed', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::mousePressed
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate12mousePressed', value,
+    )
+
+  @mightStartDrag.SET
+  def _setMightStartDrag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::mightStartDrag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mightStartDrag', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::mightStartDrag
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate14mightStartDrag', value,
+    )
+
+  @mousePressPos.SET
+  def _setMousePressPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QWidgetTextControlPrivate::mousePressPos'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('mousePressPos', value, QPointF)
+    #  writes the data member QPointF
+    #      QWidgetTextControlPrivate::mousePressPos
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate13mousePressPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @lastSelectionPosition.SET
+  def _setLastSelectionPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QWidgetTextControlPrivate::lastSelectionPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastSelectionPosition', value, int)
+    #  writes the data member int
+    #      QWidgetTextControlPrivate::lastSelectionPosition
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate21lastSelectionPosition',
+        value,
+    )
+
+  @lastSelectionAnchor.SET
+  def _setLastSelectionAnchor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QWidgetTextControlPrivate::lastSelectionAnchor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastSelectionAnchor', value, int)
+    #  writes the data member int
+    #      QWidgetTextControlPrivate::lastSelectionAnchor
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate19lastSelectionAnchor', value,
+    )
+
+  @ignoreAutomaticScrollbarAdjustement.SET
+  def _setIgnoreAutomaticScrollbarAdjustement(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetTextControlPrivate::ignoreAutomaticScrollbarAdjustement'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreAutomaticScrollbarAdjustement', value, bool)
+    #  writes the data member bool
+    #      QWidgetTextControlPrivate::ignoreAutomaticScrollbarAdjustement
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate35ignoreAutomaticScrollbarAd'
+        'justement',
+        value,
+    )
+
+  @selectedWordOnDoubleClick.SET
+  def _setSelectedWordOnDoubleClick(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor
+    QWidgetTextControlPrivate::selectedWordOnDoubleClick'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextCursor):
+      raise TypeException('selectedWordOnDoubleClick', value, QTextCursor)
+    #  writes the data member QTextCursor
+    #      QWidgetTextControlPrivate::selectedWordOnDoubleClick
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate25selectedWordOnDoubleClick',
+        self._valueOf(value),
+    )
+
+  @selectedBlockOnTrippleClick.SET
+  def _setSelectedBlockOnTrippleClick(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor
+    QWidgetTextControlPrivate::selectedBlockOnTrippleClick'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextCursor):
+      raise TypeException('selectedBlockOnTrippleClick', value, QTextCursor)
+    #  writes the data member QTextCursor
+    #      QWidgetTextControlPrivate::selectedBlockOnTrippleClick
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate27selectedBlockOnTrippleClic'
+        'k',
+        self._valueOf(value),
+    )
+
+  @overwriteMode.SET
+  def _setOverwriteMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::overwriteMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('overwriteMode', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::overwriteMode
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate13overwriteMode', value,
+    )
+
+  @acceptRichText.SET
+  def _setAcceptRichText(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::acceptRichText'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('acceptRichText', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::acceptRichText
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate14acceptRichText', value,
+    )
+
+  @preeditCursor.SET
+  def _setPreeditCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetTextControlPrivate::preeditCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('preeditCursor', value, int)
+    #  writes the data member int QWidgetTextControlPrivate::preeditCursor
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate13preeditCursor', value,
+    )
+
+  @hideCursor.SET
+  def _setHideCursor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::hideCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hideCursor', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::hideCursor
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate10hideCursor', value,
+    )
+
+  @extraSelections.SET
+  def _setExtraSelections(
+      self,
+      value: QList[QAbstractTextDocumentLayout.Selection],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractTextDocumentLayout::Selection>
+    QWidgetTextControlPrivate::extraSelections'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractTextDocumentLayout.Selection](value)
+    if not isinstance(value, QList[QAbstractTextDocumentLayout.Selection]):
+      raise TypeException(
+          'extraSelections', value, QList[QAbstractTextDocumentLayout.Selection])
+    #  writes the data member QList<QAbstractTextDocumentLayout::Selection>
+    #      QWidgetTextControlPrivate::extraSelections
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate15extraSelections',
+        self._valueOf(value),
+    )
+
+  @palette.SET
+  def _setPalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QWidgetTextControlPrivate::palette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('palette', value, QPalette)
+    #  writes the data member QPalette QWidgetTextControlPrivate::palette
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate7palette',
+        self._valueOf(value),
+    )
+
+  @hasFocus.SET
+  def _setHasFocus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::hasFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasFocus', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::hasFocus
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate8hasFocus', value,
+    )
+
+  @isEnabled.SET
+  def _setIsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetTextControlPrivate::isEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isEnabled', value, bool)
+    #  writes the data member bool QWidgetTextControlPrivate::isEnabled
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate9isEnabled', value,
+    )
+
+  @highlightedAnchor.SET
+  def _setHighlightedAnchor(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWidgetTextControlPrivate::highlightedAnchor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('highlightedAnchor', value, str)
+    #  writes the data member QString
+    #      QWidgetTextControlPrivate::highlightedAnchor
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate17highlightedAnchor', value,
+    )
+
+  @anchorOnMousePress.SET
+  def _setAnchorOnMousePress(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QWidgetTextControlPrivate::anchorOnMousePress'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('anchorOnMousePress', value, str)
+    #  writes the data member QString
+    #      QWidgetTextControlPrivate::anchorOnMousePress
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate18anchorOnMousePress', value,
+    )
+
+  @blockWithMarkerUnderMouse.SET
+  def _setBlockWithMarkerUnderMouse(self, value: QTextBlock) -> None:
+    """
+    Writes Qt's data member 'QTextBlock
+    QWidgetTextControlPrivate::blockWithMarkerUnderMouse'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTextBlock
+    if not isinstance(value, QTextBlock):
+      raise TypeException('blockWithMarkerUnderMouse', value, QTextBlock)
+    #  writes the data member QTextBlock
+    #      QWidgetTextControlPrivate::blockWithMarkerUnderMouse
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate25blockWithMarkerUnderMouse',
+        self._valueOf(value),
+    )
+
+  @hadSelectionOnMousePress.SET
+  def _setHadSelectionOnMousePress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetTextControlPrivate::hadSelectionOnMousePress'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hadSelectionOnMousePress', value, bool)
+    #  writes the data member bool
+    #      QWidgetTextControlPrivate::hadSelectionOnMousePress
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate24hadSelectionOnMousePress',
+        value,
+    )
+
+  @ignoreUnusedNavigationEvents.SET
+  def _setIgnoreUnusedNavigationEvents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetTextControlPrivate::ignoreUnusedNavigationEvents'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreUnusedNavigationEvents', value, bool)
+    #  writes the data member bool
+    #      QWidgetTextControlPrivate::ignoreUnusedNavigationEvents
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate28ignoreUnusedNavigationEven'
+        'ts',
+        value,
+    )
+
+  @openExternalLinks.SET
+  def _setOpenExternalLinks(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetTextControlPrivate::openExternalLinks'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('openExternalLinks', value, bool)
+    #  writes the data member bool
+    #      QWidgetTextControlPrivate::openExternalLinks
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate17openExternalLinks', value,
+    )
+
+  @wordSelectionEnabled.SET
+  def _setWordSelectionEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWidgetTextControlPrivate::wordSelectionEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wordSelectionEnabled', value, bool)
+    #  writes the data member bool
+    #      QWidgetTextControlPrivate::wordSelectionEnabled
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate20wordSelectionEnabled',
+        value,
+    )
+
+  @linkToCopy.SET
+  def _setLinkToCopy(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWidgetTextControlPrivate::linkToCopy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('linkToCopy', value, str)
+    #  writes the data member QString QWidgetTextControlPrivate::linkToCopy
+    self.uglySide.call(
+        'ritual_set_25QWidgetTextControlPrivate10linkToCopy', value,
+    )
 
   @overload()
   @overload(Qt.TextFormat)

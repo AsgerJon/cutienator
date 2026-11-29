@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -39,9 +42,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRhiPassResourceTracker that has a ritual and that
   Python can call so far, 4 names in all: 'isEmpty', 'reset',
-  'toPassTrackerBufferStage', 'toPassTrackerTextureStage'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'toPassTrackerBufferStage', 'toPassTrackerTextureStage'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +67,7 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 9 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -163,9 +165,10 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QRhiPassResourceTracker::Buffer yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QRhiPassResourceTracker::Buffer yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiPassResourceTracker::Buffer that Python can read are attributes, 1 in
+    all: 'slot'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -173,6 +176,18 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     - Qt's 'QRhiPassResourceTracker::Buffer::~Buffer()': the destructor:
       Python removes its C++ QRhiPassResourceTracker::Buffer by it, and has
       no other use for it.
+    - Qt's 'reads the data member BufferAccess
+      QRhiPassResourceTracker::Buffer::access': gives the enum
+      'QRhiPassResourceTracker::BufferAccess', whose class cannot be named
+      here.
+    - Qt's 'reads the data member BufferStage
+      QRhiPassResourceTracker::Buffer::stage': gives the enum
+      'QRhiPassResourceTracker::BufferStage', whose class cannot be named
+      here.
+    - Qt's 'reads the data member UsageState
+      QRhiPassResourceTracker::Buffer::stateAtPassBegin': names
+      'QRhiPassResourceTracker::UsageState', which stands beside this class
+      inside 'QRhiPassResourceTracker' and cannot be named from here.
 
     What to expect
     --------------
@@ -211,6 +226,13 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiPassResourceTracker::Buffer, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    slot = Field()
 
     #  Virtual Variables
 
@@ -218,9 +240,32 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @slot.GET
+    def _getSlot(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiPassResourceTracker::Buffer::slot'.
+      """
+      #  reads the data member int QRhiPassResourceTracker::Buffer::slot
+      return self.uglySide.call(
+          'ritual_get_23QRhiPassResourceTracker6Buffer4slot',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @slot.SET
+    def _setSlot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiPassResourceTracker::Buffer::slot'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('slot', value, int)
+      #  writes the data member int QRhiPassResourceTracker::Buffer::slot
+      self.uglySide.call(
+          'ritual_set_23QRhiPassResourceTracker6Buffer4slot', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,9 +275,63 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Buffer:
+      """
+      Gives a new QRhiPassResourceTracker::Buffer made by Qt's copy
+      constructor: a C++ QRhiPassResourceTracker::Buffer of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiPassResourceTracker.Buffer(self)
+
+    def __deepcopy__(self, memo: dict) -> Buffer:
+      """As '__copy__': C++ copies a QRhiPassResourceTracker::Buffer whole."""
+      return QRhiPassResourceTracker.Buffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiPassResourceTracker::Buffer::Buffer()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhipassresourcetracker-buffer.html#Buffer
+      """
+      #  QRhiPassResourceTracker::Buffer::Buffer()
+      self._noteCreation(
+          QRhiPassResourceTracker.Buffer, lambda: Rituals.call(
+              'ritual_ZN23QRhiPassResourceTracker6BufferC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiPassResourceTracker.Buffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiPassResourceTracker::Buffer::Buffer(const
+      QRhiPassResourceTracker::Buffer &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhipassresourcetracker-buffer.html#Buffer
+
+      Parameters
+      ----------
+
+      other : QRhiPassResourceTracker.Buffer
+        Passed on as a value: Qt reads the C++
+        QRhiPassResourceTracker::Buffer, which stays Python's own.
+      """
+      #  QRhiPassResourceTracker::Buffer::Buffer(const
+      #      QRhiPassResourceTracker::Buffer &other)
+      self._noteCreation(
+          QRhiPassResourceTracker.Buffer, lambda: Rituals.call(
+              'ritual_ZN23QRhiPassResourceTracker6BufferC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,9 +366,8 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QRhiPassResourceTracker::Texture yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRhiPassResourceTracker::Texture yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -277,6 +375,18 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     - Qt's 'QRhiPassResourceTracker::Texture::~Texture()': the destructor:
       Python removes its C++ QRhiPassResourceTracker::Texture by it, and has
       no other use for it.
+    - Qt's 'reads the data member TextureAccess
+      QRhiPassResourceTracker::Texture::access': gives the enum
+      'QRhiPassResourceTracker::TextureAccess', whose class cannot be named
+      here.
+    - Qt's 'reads the data member TextureStage
+      QRhiPassResourceTracker::Texture::stage': gives the enum
+      'QRhiPassResourceTracker::TextureStage', whose class cannot be named
+      here.
+    - Qt's 'reads the data member UsageState
+      QRhiPassResourceTracker::Texture::stateAtPassBegin': names
+      'QRhiPassResourceTracker::UsageState', which stands beside this class
+      inside 'QRhiPassResourceTracker' and cannot be named from here.
 
     What to expect
     --------------
@@ -334,9 +444,63 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Texture:
+      """
+      Gives a new QRhiPassResourceTracker::Texture made by Qt's copy
+      constructor: a C++ QRhiPassResourceTracker::Texture of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QRhiPassResourceTracker.Texture(self)
+
+    def __deepcopy__(self, memo: dict) -> Texture:
+      """As '__copy__': C++ copies a QRhiPassResourceTracker::Texture whole."""
+      return QRhiPassResourceTracker.Texture(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiPassResourceTracker::Texture::Texture()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhipassresourcetracker-texture.html#Texture
+      """
+      #  QRhiPassResourceTracker::Texture::Texture()
+      self._noteCreation(
+          QRhiPassResourceTracker.Texture, lambda: Rituals.call(
+              'ritual_ZN23QRhiPassResourceTracker7TextureC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiPassResourceTracker.Texture) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiPassResourceTracker::Texture::Texture(const
+      QRhiPassResourceTracker::Texture &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhipassresourcetracker-texture.html#Texture
+
+      Parameters
+      ----------
+
+      other : QRhiPassResourceTracker.Texture
+        Passed on as a value: Qt reads the C++
+        QRhiPassResourceTracker::Texture, which stays Python's own.
+      """
+      #  QRhiPassResourceTracker::Texture::Texture(const
+      #      QRhiPassResourceTracker::Texture &other)
+      self._noteCreation(
+          QRhiPassResourceTracker.Texture, lambda: Rituals.call(
+              'ritual_ZN23QRhiPassResourceTracker7TextureC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -371,9 +535,10 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QRhiPassResourceTracker::UsageState yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRhiPassResourceTracker::UsageState yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiPassResourceTracker::UsageState that Python can read are attributes,
+    3 in all: 'layout', 'access', 'stage'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -419,6 +584,15 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiPassResourceTracker::UsageState, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    layout = Field()
+    access = Field()
+    stage = Field()
 
     #  Virtual Variables
 
@@ -426,9 +600,89 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @layout.GET
+    def _getLayout(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiPassResourceTracker::UsageState::layout'.
+      """
+      #  reads the data member int
+      #      QRhiPassResourceTracker::UsageState::layout
+      return self.uglySide.call(
+          'ritual_get_23QRhiPassResourceTracker10UsageState6layout',
+      )
+
+    @access.GET
+    def _getAccess(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiPassResourceTracker::UsageState::access'.
+      """
+      #  reads the data member int
+      #      QRhiPassResourceTracker::UsageState::access
+      return self.uglySide.call(
+          'ritual_get_23QRhiPassResourceTracker10UsageState6access',
+      )
+
+    @stage.GET
+    def _getStage(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QRhiPassResourceTracker::UsageState::stage'.
+      """
+      #  reads the data member int QRhiPassResourceTracker::UsageState::stage
+      return self.uglySide.call(
+          'ritual_get_23QRhiPassResourceTracker10UsageState5stage',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @layout.SET
+    def _setLayout(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiPassResourceTracker::UsageState::layout'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('layout', value, int)
+      #  writes the data member int
+      #      QRhiPassResourceTracker::UsageState::layout
+      self.uglySide.call(
+          'ritual_set_23QRhiPassResourceTracker10UsageState6layout', value,
+      )
+
+    @access.SET
+    def _setAccess(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiPassResourceTracker::UsageState::access'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('access', value, int)
+      #  writes the data member int
+      #      QRhiPassResourceTracker::UsageState::access
+      self.uglySide.call(
+          'ritual_set_23QRhiPassResourceTracker10UsageState6access', value,
+      )
+
+    @stage.SET
+    def _setStage(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QRhiPassResourceTracker::UsageState::stage'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stage', value, int)
+      #  writes the data member int
+      #      QRhiPassResourceTracker::UsageState::stage
+      self.uglySide.call(
+          'ritual_set_23QRhiPassResourceTracker10UsageState5stage', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -438,9 +692,63 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UsageState:
+      """
+      Gives a new QRhiPassResourceTracker::UsageState made by Qt's copy
+      constructor: a C++ QRhiPassResourceTracker::UsageState of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRhiPassResourceTracker.UsageState(self)
+
+    def __deepcopy__(self, memo: dict) -> UsageState:
+      """As '__copy__': C++ copies a QRhiPassResourceTracker::UsageState whole."""
+      return QRhiPassResourceTracker.UsageState(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiPassResourceTracker::UsageState::UsageState()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhipassresourcetracker-usagestate.html
+      """
+      #  QRhiPassResourceTracker::UsageState::UsageState()
+      self._noteCreation(
+          QRhiPassResourceTracker.UsageState, lambda: Rituals.call(
+              'ritual_ZN23QRhiPassResourceTracker10UsageStateC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiPassResourceTracker.UsageState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiPassResourceTracker::UsageState::UsageState(const
+      QRhiPassResourceTracker::UsageState &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhipassresourcetracker-usagestate.html
+
+      Parameters
+      ----------
+
+      other : QRhiPassResourceTracker.UsageState
+        Passed on as a value: Qt reads the C++
+        QRhiPassResourceTracker::UsageState, which stays Python's own.
+      """
+      #  QRhiPassResourceTracker::UsageState::UsageState(const
+      #      QRhiPassResourceTracker::UsageState &other)
+      self._noteCreation(
+          QRhiPassResourceTracker.UsageState, lambda: Rituals.call(
+              'ritual_ZN23QRhiPassResourceTracker10UsageStateC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -585,9 +893,59 @@ class QRhiPassResourceTracker(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiPassResourceTracker:
+    """
+    Gives a new QRhiPassResourceTracker made by Qt's copy constructor: a C++
+    QRhiPassResourceTracker of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiPassResourceTracker(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiPassResourceTracker:
+    """As '__copy__': C++ copies a QRhiPassResourceTracker whole."""
+    return QRhiPassResourceTracker(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiPassResourceTracker::QRhiPassResourceTracker()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhipassresourcetracker.html
+    """
+    #  QRhiPassResourceTracker::QRhiPassResourceTracker()
+    self._noteCreation(QRhiPassResourceTracker, lambda: Rituals.call(
+        'ritual_ZN23QRhiPassResourceTrackerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiPassResourceTracker) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiPassResourceTracker::QRhiPassResourceTracker(const
+    QRhiPassResourceTracker &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhipassresourcetracker.html
+
+    Parameters
+    ----------
+
+    other : QRhiPassResourceTracker
+      Passed on as a value: Qt reads the C++ QRhiPassResourceTracker, which
+      stays Python's own.
+    """
+    #  QRhiPassResourceTracker::QRhiPassResourceTracker(const
+    #      QRhiPassResourceTracker &other)
+    self._noteCreation(QRhiPassResourceTracker, lambda: Rituals.call(
+        'ritual_ZN23QRhiPassResourceTrackerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -150,3 +150,51 @@ void ritual_ZN3QV412CompiledData7BindingD1Ev(
     QV4::CompiledData::Binding *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Binding::Binding()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Binding *ritual_ZN3QV412CompiledData7BindingC1Ev() {
+  return new QV4::CompiledData::Binding();
+}
+
+//  QV4::CompiledData::Binding::Binding(const QV4::CompiledData::Binding
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Binding *ritual_ZN3QV412CompiledData7BindingC1ERKS1_(
+    const QV4::CompiledData::Binding *other) {
+  return new QV4::CompiledData::Binding(*other);
+}
+
+//  reads the data member Location QV4::CompiledData::Binding::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData7Binding8location(
+    QV4::CompiledData::Binding *self) {
+  return &self->location;
+}
+
+//  writes the data member Location QV4::CompiledData::Binding::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData7Binding8location(
+    QV4::CompiledData::Binding *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member Location QV4::CompiledData::Binding::valueLocation
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData7Binding13valueLocation(
+    QV4::CompiledData::Binding *self) {
+  return &self->valueLocation;
+}
+
+//  writes the data member Location QV4::CompiledData::Binding::valueLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData7Binding13valueLocation(
+    QV4::CompiledData::Binding *self,
+    const QV4::CompiledData::Location *value) {
+  self->valueLocation = *value;
+}

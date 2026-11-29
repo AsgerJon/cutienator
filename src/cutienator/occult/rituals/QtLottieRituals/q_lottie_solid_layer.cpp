@@ -72,3 +72,21 @@ int ritual_own_ZN17QLottieSolidLayer5parseERK11QJsonObject(
     const QJsonObject *definition) {
   return self->QLottieSolidLayer::parse(*definition);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColor QLottieSolidLayer::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_17QLottieSolidLayer7m_color(QLottieSolidLayer *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QLottieSolidLayer::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QLottieSolidLayer7m_color(
+    QLottieSolidLayer *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

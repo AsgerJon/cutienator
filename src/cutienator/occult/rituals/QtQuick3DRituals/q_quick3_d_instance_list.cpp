@@ -433,3 +433,55 @@ void ritual_drop_QQuick3DInstanceList__QQmlListProperty_QQuick3DInstanceListEntr
     QQmlListProperty<QQuick3DInstanceListEntry> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuick3DInstanceList::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DInstanceList7m_dirty(QQuick3DInstanceList *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool QQuick3DInstanceList::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInstanceList7m_dirty(
+    QQuick3DInstanceList *self,
+    bool value) {
+  self->m_dirty = value;
+}
+
+//  reads the data member QByteArray QQuick3DInstanceList::m_instanceData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QQuick3DInstanceList14m_instanceData(
+    QQuick3DInstanceList *self) {
+  return &self->m_instanceData;
+}
+
+//  writes the data member QByteArray QQuick3DInstanceList::m_instanceData
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInstanceList14m_instanceData(
+    QQuick3DInstanceList *self,
+    const QByteArray *value) {
+  self->m_instanceData = *value;
+}
+
+//  reads the data member QList<QQuick3DInstanceListEntry *>
+//      QQuick3DInstanceList::m_instances
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DInstanceListEntry *> *ritual_get_20QQuick3DInstanceList11m_instances(
+    QQuick3DInstanceList *self) {
+  return &self->m_instances;
+}
+
+//  writes the data member QList<QQuick3DInstanceListEntry *>
+//      QQuick3DInstanceList::m_instances
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DInstanceList11m_instances(
+    QQuick3DInstanceList *self,
+    const QList<QQuick3DInstanceListEntry *> *value) {
+  self->m_instances = *value;
+}

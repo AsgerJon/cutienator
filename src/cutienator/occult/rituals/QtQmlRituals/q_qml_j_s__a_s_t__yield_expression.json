@@ -28,6 +28,24 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST15YieldExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15YieldExpression10expression": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15YieldExpression10expression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST15YieldExpression11isYieldStar": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15YieldExpression11isYieldStar": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlJS3AST15YieldExpression10yieldToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST15YieldExpression10yieldToken": [
+      "nothing", "address", "address"
     ]
   }
 }

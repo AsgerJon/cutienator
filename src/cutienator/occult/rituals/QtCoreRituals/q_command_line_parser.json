@@ -80,6 +80,7 @@
     "ritual_ZNK18QCommandLineParser8helpTextEv": ["text", "address"],
     "ritual_ZN18QCommandLineParser18showMessageAndExitENS_11MessageTypeERK7QStringi": [
       "nothing", "int", "text", "int"
-    ]
+    ],
+    "ritual_get_18QCommandLineParser1d": ["address", "address"]
   }
 }

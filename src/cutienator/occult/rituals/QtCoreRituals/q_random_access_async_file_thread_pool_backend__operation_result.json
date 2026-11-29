@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15OperationResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15OperationResultC1Ev": [
+      "address"
+    ],
+    "ritual_ZN39QRandomAccessAsyncFileThreadPoolBackend15OperationResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_39QRandomAccessAsyncFileThreadPoolBackend15OperationResult14bytesProcessed": [
+      "long long", "address"
+    ],
+    "ritual_set_39QRandomAccessAsyncFileThreadPoolBackend15OperationResult14bytesProcessed": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_39QRandomAccessAsyncFileThreadPoolBackend15OperationResult5error": [
+      "int", "address"
+    ],
+    "ritual_set_39QRandomAccessAsyncFileThreadPoolBackend15OperationResult5error": [
+      "nothing", "address", "int"
     ]
   }
 }

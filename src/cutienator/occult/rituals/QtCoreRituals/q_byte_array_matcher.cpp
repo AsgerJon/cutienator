@@ -90,3 +90,37 @@ QByteArray *ritual_ZNK17QByteArrayMatcher7patternEv(
     const QByteArrayMatcher *self) {
   return new QByteArray(self->pattern());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArrayMatcherPrivate * QByteArrayMatcher::d
+extern "C" Q_DECL_EXPORT
+QByteArrayMatcherPrivate *ritual_get_17QByteArrayMatcher1d(
+    QByteArrayMatcher *self) {
+  return self->d;
+}
+
+//  writes the data member QByteArrayMatcherPrivate * QByteArrayMatcher::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QByteArrayMatcher1d(
+    QByteArrayMatcher *self,
+    QByteArrayMatcherPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member QByteArray QByteArrayMatcher::q_pattern
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QByteArrayMatcher9q_pattern(
+    QByteArrayMatcher *self) {
+  return &self->q_pattern;
+}
+
+//  writes the data member QByteArray QByteArrayMatcher::q_pattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QByteArrayMatcher9q_pattern(
+    QByteArrayMatcher *self,
+    const QByteArray *value) {
+  self->q_pattern = *value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import Qt3DInput
@@ -34,7 +36,9 @@ class QAnalogAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   -----------
 
   No function of Qt's Qt3DInput::QAnalogAxisInputPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QAnalogAxisInputPrivate that Python can read are attributes, 1
+  in all: 'm_axis'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +75,12 @@ class QAnalogAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAnalogAxisInputPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_axis = Field()
 
   #  Virtual Variables
 
@@ -78,9 +88,32 @@ class QAnalogAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_axis.GET
+  def _getM_axis(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DInput::QAnalogAxisInputPrivate::m_axis'.
+    """
+    #  reads the data member int Qt3DInput::QAnalogAxisInputPrivate::m_axis
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput23QAnalogAxisInputPrivate6m_axis',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_axis.SET
+  def _setM_axis(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DInput::QAnalogAxisInputPrivate::m_axis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_axis', value, int)
+    #  writes the data member int Qt3DInput::QAnalogAxisInputPrivate::m_axis
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QAnalogAxisInputPrivate6m_axis', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

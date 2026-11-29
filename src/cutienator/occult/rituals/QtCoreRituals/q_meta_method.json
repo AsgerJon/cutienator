@@ -82,6 +82,9 @@
     ],
     "ritual_ZeqRK11QMetaMethodS1_": ["bool", "address", "address"],
     "ritual_ZneRK11QMetaMethodS1_": ["bool", "address", "address"],
-    "ritual_ZN11QMetaMethodD1Ev": ["nothing", "address"]
+    "ritual_ZN11QMetaMethodD1Ev": ["nothing", "address"],
+    "ritual_ZN11QMetaMethodC1ERKS_": ["address", "address"],
+    "ritual_get_11QMetaMethod4mobj": ["address", "address"],
+    "ritual_set_11QMetaMethod4mobj": ["nothing", "address", "address"]
   }
 }

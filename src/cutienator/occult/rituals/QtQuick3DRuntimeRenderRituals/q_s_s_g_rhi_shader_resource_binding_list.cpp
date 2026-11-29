@@ -154,3 +154,37 @@ void ritual_ZN32QSSGRhiShaderResourceBindingListD1Ev(
     QSSGRhiShaderResourceBindingList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QSSGRhiShaderResourceBindingList::p
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QSSGRhiShaderResourceBindingList1p(
+    QSSGRhiShaderResourceBindingList *self) {
+  return self->p;
+}
+
+//  writes the data member int QSSGRhiShaderResourceBindingList::p
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSSGRhiShaderResourceBindingList1p(
+    QSSGRhiShaderResourceBindingList *self,
+    int value) {
+  self->p = value;
+}
+
+//  reads the data member size_t QSSGRhiShaderResourceBindingList::h
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_32QSSGRhiShaderResourceBindingList1h(
+    QSSGRhiShaderResourceBindingList *self) {
+  return self->h;
+}
+
+//  writes the data member size_t QSSGRhiShaderResourceBindingList::h
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QSSGRhiShaderResourceBindingList1h(
+    QSSGRhiShaderResourceBindingList *self,
+    size_t value) {
+  self->h = value;
+}

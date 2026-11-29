@@ -80,3 +80,62 @@ void ritual_ZN12DomResources17setElementIncludeERK5QListIP11DomResourceE(
     const QList<DomResource *> *a) {
   self->setElementInclude(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomResources::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12DomResources11m_attr_name(DomResources *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomResources::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomResources11m_attr_name(
+    DomResources *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomResources::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12DomResources15m_has_attr_name(DomResources *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomResources::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomResources15m_has_attr_name(
+    DomResources *self,
+    bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member uint DomResources::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12DomResources10m_children(DomResources *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomResources::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomResources10m_children(DomResources *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomResource *> DomResources::m_include
+extern "C" Q_DECL_EXPORT
+QList<DomResource *> *ritual_get_12DomResources9m_include(
+    DomResources *self) {
+  return &self->m_include;
+}
+
+//  writes the data member QList<DomResource *> DomResources::m_include
+extern "C" Q_DECL_EXPORT
+void ritual_set_12DomResources9m_include(
+    DomResources *self,
+    const QList<DomResource *> *value) {
+  self->m_include = *value;
+}

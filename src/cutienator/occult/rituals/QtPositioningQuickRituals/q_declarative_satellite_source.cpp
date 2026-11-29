@@ -600,3 +600,254 @@ void ritual_drop_QDeclarativeSatelliteSource__QQmlListProperty_QDeclarativePlugi
     QQmlListProperty<QDeclarativePluginParameter> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativepluginparameter_p.h>
+
+//  reads the data member QList<QDeclarativePluginParameter *>
+//      QDeclarativeSatelliteSource::m_parameters
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativePluginParameter *> *ritual_get_27QDeclarativeSatelliteSource12m_parameters(
+    QDeclarativeSatelliteSource *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QList<QDeclarativePluginParameter *>
+//      QDeclarativeSatelliteSource::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource12m_parameters(
+    QDeclarativeSatelliteSource *self,
+    const QList<QDeclarativePluginParameter *> *value) {
+  self->m_parameters = *value;
+}
+
+//  reads the data member int QDeclarativeSatelliteSource::m_updateInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QDeclarativeSatelliteSource16m_updateInterval(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_updateInterval;
+}
+
+//  writes the data member int QDeclarativeSatelliteSource::m_updateInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource16m_updateInterval(
+    QDeclarativeSatelliteSource *self,
+    int value) {
+  self->m_updateInterval = value;
+}
+
+//  reads the data member SourceError QDeclarativeSatelliteSource::m_error
+extern "C" Q_DECL_EXPORT
+QDeclarativeSatelliteSource::SourceError ritual_get_27QDeclarativeSatelliteSource7m_error(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_error;
+}
+
+//  writes the data member SourceError QDeclarativeSatelliteSource::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource7m_error(
+    QDeclarativeSatelliteSource *self,
+    QDeclarativeSatelliteSource::SourceError value) {
+  self->m_error = value;
+}
+
+//  reads the data member QString QDeclarativeSatelliteSource::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QDeclarativeSatelliteSource6m_name(
+    QDeclarativeSatelliteSource *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QDeclarativeSatelliteSource::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource6m_name(
+    QDeclarativeSatelliteSource *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QList<QGeoSatelliteInfo>
+//      QDeclarativeSatelliteSource::m_satellitesInView
+extern "C" Q_DECL_EXPORT
+QList<QGeoSatelliteInfo> *ritual_get_27QDeclarativeSatelliteSource18m_satellitesInView(
+    QDeclarativeSatelliteSource *self) {
+  return &self->m_satellitesInView;
+}
+
+//  writes the data member QList<QGeoSatelliteInfo>
+//      QDeclarativeSatelliteSource::m_satellitesInView
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource18m_satellitesInView(
+    QDeclarativeSatelliteSource *self,
+    const QList<QGeoSatelliteInfo> *value) {
+  self->m_satellitesInView = *value;
+}
+
+//  reads the data member QList<QGeoSatelliteInfo>
+//      QDeclarativeSatelliteSource::m_satellitesInUse
+extern "C" Q_DECL_EXPORT
+QList<QGeoSatelliteInfo> *ritual_get_27QDeclarativeSatelliteSource17m_satellitesInUse(
+    QDeclarativeSatelliteSource *self) {
+  return &self->m_satellitesInUse;
+}
+
+//  writes the data member QList<QGeoSatelliteInfo>
+//      QDeclarativeSatelliteSource::m_satellitesInUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource17m_satellitesInUse(
+    QDeclarativeSatelliteSource *self,
+    const QList<QGeoSatelliteInfo> *value) {
+  self->m_satellitesInUse = *value;
+}
+
+//  reads the data member int
+//      QDeclarativeSatelliteSource::m_singleUpdateDesiredTimeout
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QDeclarativeSatelliteSource28m_singleUpdateDesiredTimeout(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_singleUpdateDesiredTimeout;
+}
+
+//  writes the data member int
+//      QDeclarativeSatelliteSource::m_singleUpdateDesiredTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource28m_singleUpdateDesiredTimeout(
+    QDeclarativeSatelliteSource *self,
+    int value) {
+  self->m_singleUpdateDesiredTimeout = value;
+}
+
+//  reads the data member quint8 QDeclarativeSatelliteSource::m_active
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource8m_active(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_active;
+}
+
+//  writes the data member quint8 QDeclarativeSatelliteSource::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource8m_active(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_active = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativeSatelliteSource::m_componentComplete
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource19m_componentComplete(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member quint8
+//      QDeclarativeSatelliteSource::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource19m_componentComplete(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativeSatelliteSource::m_parametersInitialized
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource23m_parametersInitialized(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_parametersInitialized;
+}
+
+//  writes the data member quint8
+//      QDeclarativeSatelliteSource::m_parametersInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource23m_parametersInitialized(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_parametersInitialized = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativeSatelliteSource::m_startRequested
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource16m_startRequested(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_startRequested;
+}
+
+//  writes the data member quint8
+//      QDeclarativeSatelliteSource::m_startRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource16m_startRequested(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_startRequested = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativeSatelliteSource::m_defaultSourceUsed
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource19m_defaultSourceUsed(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_defaultSourceUsed;
+}
+
+//  writes the data member quint8
+//      QDeclarativeSatelliteSource::m_defaultSourceUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource19m_defaultSourceUsed(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_defaultSourceUsed = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativeSatelliteSource::m_regularUpdates
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource16m_regularUpdates(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_regularUpdates;
+}
+
+//  writes the data member quint8
+//      QDeclarativeSatelliteSource::m_regularUpdates
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource16m_regularUpdates(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_regularUpdates = value;
+}
+
+//  reads the data member quint8 QDeclarativeSatelliteSource::m_singleUpdate
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource14m_singleUpdate(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_singleUpdate;
+}
+
+//  writes the data member quint8 QDeclarativeSatelliteSource::m_singleUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource14m_singleUpdate(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_singleUpdate = value;
+}
+
+//  reads the data member quint8
+//      QDeclarativeSatelliteSource::m_singleUpdateRequested
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QDeclarativeSatelliteSource23m_singleUpdateRequested(
+    QDeclarativeSatelliteSource *self) {
+  return self->m_singleUpdateRequested;
+}
+
+//  writes the data member quint8
+//      QDeclarativeSatelliteSource::m_singleUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeSatelliteSource23m_singleUpdateRequested(
+    QDeclarativeSatelliteSource *self,
+    quint8 value) {
+  self->m_singleUpdateRequested = value;
+}

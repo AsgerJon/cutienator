@@ -8,6 +8,7 @@
     "ritual_ZN26QQmlHandlingSignalProfilerC1EP12QQmlProfilerP25QQmlBoundSignalExpression": [
       "address", "address", "address"
     ],
-    "ritual_ZN26QQmlHandlingSignalProfilerD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQmlHandlingSignalProfilerD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_": ["address", "address"]
   }
 }

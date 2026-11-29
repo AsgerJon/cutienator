@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -74,7 +77,13 @@ class QQuick3DParticle(QQuick3DObject):
   'hasTransparencyChanged', 'sortModeChanged', 'componentComplete', 'reset',
   'doSetMaxAmount', 'updateNodeLayers', 'updateBurstIndex',
   'nextCurrentIndex', 'updateSpatialNode', 'setDepthBias', 'depthBias'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuick3DParticle that Python can read are attributes, 18 in all:
+  'm_particleData', 'm_spriteSequence', 'm_maxAmount', 'm_currentIndex',
+  'm_lastBurstIndex', 'm_alignMode', 'm_alignTarget', 'm_system', 'm_color',
+  'm_colorVariation', 'm_unifiedColorVariation', 'm_fadeInEffect',
+  'm_fadeOutEffect', 'm_fadeInDuration', 'm_fadeOutDuration', 'm_depthBias',
+  'm_hasTransparency', 'm_sortMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -254,12 +263,240 @@ class QQuick3DParticle(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_particleData = Field()
+  m_spriteSequence = Field()
+  m_maxAmount = Field()
+  m_currentIndex = Field()
+  m_lastBurstIndex = Field()
+  m_alignMode = Field()
+  m_alignTarget = Field()
+  m_system = Field()
+  m_color = Field()
+  m_colorVariation = Field()
+  m_unifiedColorVariation = Field()
+  m_fadeInEffect = Field()
+  m_fadeOutEffect = Field()
+  m_fadeInDuration = Field()
+  m_fadeOutDuration = Field()
+  m_depthBias = Field()
+  m_hasTransparency = Field()
+  m_sortMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particleData.GET
+  def _getM_particleData(self) -> QList[QQuick3DParticleData]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleData>
+    QQuick3DParticle::m_particleData' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticleData>
+    #      QQuick3DParticle::m_particleData
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DParticle14m_particleData',
+    )
+    from . import QQuick3DParticleData
+    return QList[QQuick3DParticleData]._cuteInside(address, self)
+
+  @m_spriteSequence.GET
+  def _getM_spriteSequence(self) -> Optional[QQuick3DParticleSpriteSequence]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSpriteSequence *
+    QQuick3DParticle::m_spriteSequence'.
+    """
+    #  reads the data member QQuick3DParticleSpriteSequence *
+    #      QQuick3DParticle::m_spriteSequence
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DParticle16m_spriteSequence',
+    )
+    from . import QQuick3DParticleSpriteSequence
+    return QQuick3DParticleSpriteSequence._cuteAt(address)
+
+  @m_maxAmount.GET
+  def _getM_maxAmount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticle::m_maxAmount'.
+    """
+    #  reads the data member int QQuick3DParticle::m_maxAmount
+    return self.uglySide.call('ritual_get_16QQuick3DParticle11m_maxAmount')
+
+  @m_currentIndex.GET
+  def _getM_currentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticle::m_currentIndex'.
+    """
+    #  reads the data member int QQuick3DParticle::m_currentIndex
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DParticle14m_currentIndex',
+    )
+
+  @m_lastBurstIndex.GET
+  def _getM_lastBurstIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticle::m_lastBurstIndex'.
+    """
+    #  reads the data member int QQuick3DParticle::m_lastBurstIndex
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DParticle16m_lastBurstIndex',
+    )
+
+  @m_alignMode.GET
+  def _getM_alignMode(self) -> AlignMode:
+    """
+    Reads Qt's data member 'QQuick3DParticle::AlignMode
+    QQuick3DParticle::m_alignMode'.
+    """
+    #  reads the data member AlignMode QQuick3DParticle::m_alignMode
+    return QQuick3DParticle.AlignMode(self.uglySide.call(
+        'ritual_get_16QQuick3DParticle11m_alignMode',
+    ))
+
+  @m_alignTarget.GET
+  def _getM_alignTarget(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticle::m_alignTarget' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticle::m_alignTarget
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DParticle13m_alignTarget',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuick3DParticleSystem]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticle::m_system'.
+    """
+    #  reads the data member QQuick3DParticleSystem *
+    #      QQuick3DParticle::m_system
+    address = self.uglySide.call('ritual_get_16QQuick3DParticle8m_system')
+    from . import QQuick3DParticleSystem
+    return QQuick3DParticleSystem._cuteAt(address)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DParticle::m_color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuick3DParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuick3DParticle::m_color
+    address = self.uglySide.call('ritual_get_16QQuick3DParticle7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_colorVariation.GET
+  def _getM_colorVariation(self) -> QVector4D:
+    """
+    Reads Qt's data member 'QVector4D QQuick3DParticle::m_colorVariation' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector4D QQuick3DParticle::m_colorVariation
+    address = self.uglySide.call(
+        'ritual_get_16QQuick3DParticle16m_colorVariation',
+    )
+    from ..QtGui import QVector4D
+    return QVector4D._cuteInside(address, self)
+
+  @m_unifiedColorVariation.GET
+  def _getM_unifiedColorVariation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticle::m_unifiedColorVariation'.
+    """
+    #  reads the data member bool QQuick3DParticle::m_unifiedColorVariation
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DParticle23m_unifiedColorVariation',
+    )
+
+  @m_fadeInEffect.GET
+  def _getM_fadeInEffect(self) -> FadeType:
+    """
+    Reads Qt's data member 'QQuick3DParticle::FadeType
+    QQuick3DParticle::m_fadeInEffect'.
+    """
+    #  reads the data member FadeType QQuick3DParticle::m_fadeInEffect
+    return QQuick3DParticle.FadeType(self.uglySide.call(
+        'ritual_get_16QQuick3DParticle14m_fadeInEffect',
+    ))
+
+  @m_fadeOutEffect.GET
+  def _getM_fadeOutEffect(self) -> FadeType:
+    """
+    Reads Qt's data member 'QQuick3DParticle::FadeType
+    QQuick3DParticle::m_fadeOutEffect'.
+    """
+    #  reads the data member FadeType QQuick3DParticle::m_fadeOutEffect
+    return QQuick3DParticle.FadeType(self.uglySide.call(
+        'ritual_get_16QQuick3DParticle15m_fadeOutEffect',
+    ))
+
+  @m_fadeInDuration.GET
+  def _getM_fadeInDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticle::m_fadeInDuration'.
+    """
+    #  reads the data member int QQuick3DParticle::m_fadeInDuration
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DParticle16m_fadeInDuration',
+    )
+
+  @m_fadeOutDuration.GET
+  def _getM_fadeOutDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticle::m_fadeOutDuration'.
+    """
+    #  reads the data member int QQuick3DParticle::m_fadeOutDuration
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DParticle17m_fadeOutDuration',
+    )
+
+  @m_depthBias.GET
+  def _getM_depthBias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DParticle::m_depthBias'.
+    """
+    #  reads the data member float QQuick3DParticle::m_depthBias
+    return self.uglySide.call('ritual_get_16QQuick3DParticle11m_depthBias')
+
+  @m_hasTransparency.GET
+  def _getM_hasTransparency(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticle::m_hasTransparency'.
+    """
+    #  reads the data member bool QQuick3DParticle::m_hasTransparency
+    return self.uglySide.call(
+        'ritual_get_16QQuick3DParticle17m_hasTransparency',
+    )
+
+  @m_sortMode.GET
+  def _getM_sortMode(self) -> SortMode:
+    """
+    Reads Qt's data member 'QQuick3DParticle::SortMode
+    QQuick3DParticle::m_sortMode'.
+    """
+    #  reads the data member SortMode QQuick3DParticle::m_sortMode
+    return QQuick3DParticle.SortMode(self.uglySide.call(
+        'ritual_get_16QQuick3DParticle10m_sortMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -507,6 +744,264 @@ class QQuick3DParticle(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particleData.SET
+  def _setM_particleData(self, value: QList[QQuick3DParticleData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleData>
+    QQuick3DParticle::m_particleData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleData](value)
+    if not isinstance(value, QList[QQuick3DParticleData]):
+      raise TypeException(
+          'm_particleData', value, QList[QQuick3DParticleData])
+    #  writes the data member QList<QQuick3DParticleData>
+    #      QQuick3DParticle::m_particleData
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle14m_particleData',
+        self._valueOf(value),
+    )
+
+  @m_spriteSequence.SET
+  def _setM_spriteSequence(
+      self,
+      value: QQuick3DParticleSpriteSequence,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSpriteSequence *
+    QQuick3DParticle::m_spriteSequence'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSpriteSequence
+    if not isinstance(value, (QQuick3DParticleSpriteSequence, NoneType)):
+      raise TypeException(
+          'm_spriteSequence', value, QQuick3DParticleSpriteSequence, NoneType)
+    #  writes the data member QQuick3DParticleSpriteSequence *
+    #      QQuick3DParticle::m_spriteSequence
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle16m_spriteSequence',
+        self._addressOf(value),
+    )
+
+  @m_maxAmount.SET
+  def _setM_maxAmount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticle::m_maxAmount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxAmount', value, int)
+    #  writes the data member int QQuick3DParticle::m_maxAmount
+    self.uglySide.call('ritual_set_16QQuick3DParticle11m_maxAmount', value)
+
+  @m_currentIndex.SET
+  def _setM_currentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticle::m_currentIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentIndex', value, int)
+    #  writes the data member int QQuick3DParticle::m_currentIndex
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle14m_currentIndex', value,
+    )
+
+  @m_lastBurstIndex.SET
+  def _setM_lastBurstIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticle::m_lastBurstIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastBurstIndex', value, int)
+    #  writes the data member int QQuick3DParticle::m_lastBurstIndex
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle16m_lastBurstIndex', value,
+    )
+
+  @m_alignMode.SET
+  def _setM_alignMode(self, value: AlignMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticle::AlignMode
+    QQuick3DParticle::m_alignMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticle.AlignMode):
+      raise TypeException('m_alignMode', value, QQuick3DParticle.AlignMode)
+    #  writes the data member AlignMode QQuick3DParticle::m_alignMode
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle11m_alignMode', value.value,
+    )
+
+  @m_alignTarget.SET
+  def _setM_alignTarget(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DParticle::m_alignTarget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_alignTarget', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DParticle::m_alignTarget
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle13m_alignTarget', self._valueOf(value),
+    )
+
+  @m_system.SET
+  def _setM_system(self, value: QQuick3DParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystem *
+    QQuick3DParticle::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystem
+    if not isinstance(value, (QQuick3DParticleSystem, NoneType)):
+      raise TypeException(
+          'm_system', value, QQuick3DParticleSystem, NoneType)
+    #  writes the data member QQuick3DParticleSystem *
+    #      QQuick3DParticle::m_system
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle8m_system', self._addressOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DParticle::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuick3DParticle::m_color
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle7m_color', self._valueOf(value),
+    )
+
+  @m_colorVariation.SET
+  def _setM_colorVariation(self, value: QVector4D) -> None:
+    """
+    Writes Qt's data member 'QVector4D QQuick3DParticle::m_colorVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector4D
+    if not isinstance(value, QVector4D):
+      raise TypeException('m_colorVariation', value, QVector4D)
+    #  writes the data member QVector4D QQuick3DParticle::m_colorVariation
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle16m_colorVariation',
+        self._valueOf(value),
+    )
+
+  @m_unifiedColorVariation.SET
+  def _setM_unifiedColorVariation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticle::m_unifiedColorVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_unifiedColorVariation', value, bool)
+    #  writes the data member bool QQuick3DParticle::m_unifiedColorVariation
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle23m_unifiedColorVariation', value,
+    )
+
+  @m_fadeInEffect.SET
+  def _setM_fadeInEffect(self, value: FadeType) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticle::FadeType
+    QQuick3DParticle::m_fadeInEffect'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticle.FadeType):
+      raise TypeException('m_fadeInEffect', value, QQuick3DParticle.FadeType)
+    #  writes the data member FadeType QQuick3DParticle::m_fadeInEffect
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle14m_fadeInEffect', value.value,
+    )
+
+  @m_fadeOutEffect.SET
+  def _setM_fadeOutEffect(self, value: FadeType) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticle::FadeType
+    QQuick3DParticle::m_fadeOutEffect'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticle.FadeType):
+      raise TypeException(
+          'm_fadeOutEffect', value, QQuick3DParticle.FadeType)
+    #  writes the data member FadeType QQuick3DParticle::m_fadeOutEffect
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle15m_fadeOutEffect', value.value,
+    )
+
+  @m_fadeInDuration.SET
+  def _setM_fadeInDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticle::m_fadeInDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fadeInDuration', value, int)
+    #  writes the data member int QQuick3DParticle::m_fadeInDuration
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle16m_fadeInDuration', value,
+    )
+
+  @m_fadeOutDuration.SET
+  def _setM_fadeOutDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticle::m_fadeOutDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fadeOutDuration', value, int)
+    #  writes the data member int QQuick3DParticle::m_fadeOutDuration
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle17m_fadeOutDuration', value,
+    )
+
+  @m_depthBias.SET
+  def _setM_depthBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DParticle::m_depthBias'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthBias', value, int, float)
+    #  writes the data member float QQuick3DParticle::m_depthBias
+    self.uglySide.call('ritual_set_16QQuick3DParticle11m_depthBias', value)
+
+  @m_hasTransparency.SET
+  def _setM_hasTransparency(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticle::m_hasTransparency'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasTransparency', value, bool)
+    #  writes the data member bool QQuick3DParticle::m_hasTransparency
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle17m_hasTransparency', value,
+    )
+
+  @m_sortMode.SET
+  def _setM_sortMode(self, value: SortMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticle::SortMode
+    QQuick3DParticle::m_sortMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticle.SortMode):
+      raise TypeException('m_sortMode', value, QQuick3DParticle.SortMode)
+    #  writes the data member SortMode QQuick3DParticle::m_sortMode
+    self.uglySide.call(
+        'ritual_set_16QQuick3DParticle10m_sortMode', value.value,
+    )
 
   @overload(QQuick3DParticleSystem)
   @overload(NoneType)
@@ -1188,3 +1683,16 @@ class QQuick3DParticle(QQuick3DObject):
     address = self.uglySide.call(ritual, self._addressOf(node))
     from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
     return QSSGRenderGraphObject._cuteAt(address)
+
+
+#  Qt's 'QList<QQuick3DParticle *>': the list of QQuick3DParticle, which
+#  'QList[QQuick3DParticle]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DParticle.
+QList.createKind(
+    QQuick3DParticle, 'address',
+    make='ritual_list_make_QQuick3DParticle_ptr',
+    add='ritual_list_add_QQuick3DParticle_ptr',
+    size='ritual_list_size_QQuick3DParticle_ptr',
+    at='ritual_list_at_QQuick3DParticle_ptr',
+    drop='ritual_list_drop_QQuick3DParticle_ptr',
+)

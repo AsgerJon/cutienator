@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,8 +39,7 @@ class QSGTextureProvider(QObject):
 
   Every function of Qt's QSGTextureProvider that has a ritual and that Python
   can call so far, 4 names in all: 'metaObject', 'tr', 'texture',
-  'textureChanged'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'textureChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +52,7 @@ class QSGTextureProvider(QObject):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 not a gap.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -209,6 +208,21 @@ class QSGTextureProvider(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGTextureProvider::QSGTextureProvider()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgtextureprovider.html#QSGTextureProvider
+    """
+    #  QSGTextureProvider::QSGTextureProvider()
+    self._noteCreation(QSGTextureProvider, lambda: Rituals.call(
+        'ritual_ZN18QSGTextureProviderC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,3 +252,16 @@ class QSGTextureProvider(QObject):
     """
     #  void QSGTextureProvider::textureChanged()
     self.uglySide.call('ritual_ZN18QSGTextureProvider14textureChangedEv')
+
+
+#  Qt's 'QList<QSGTextureProvider *>': the list of QSGTextureProvider, which
+#  'QList[QSGTextureProvider]' gives. It is made here, so that there is one
+#  as soon as there can be a QSGTextureProvider.
+QList.createKind(
+    QSGTextureProvider, 'address',
+    make='ritual_list_make_QSGTextureProvider_ptr',
+    add='ritual_list_add_QSGTextureProvider_ptr',
+    size='ritual_list_size_QSGTextureProvider_ptr',
+    at='ritual_list_at_QSGTextureProvider_ptr',
+    drop='ritual_list_drop_QSGTextureProvider_ptr',
+)

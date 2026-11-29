@@ -119,3 +119,87 @@ QSSGShadowMapEntry *ritual_ZN19QSSGRenderShadowMap12addShadowMapEj5QSize5QListIN
       isPointLight,
       *renderNodeObjName);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member const QSSGRenderContextInterface &
+//      QSSGRenderShadowMap::m_context
+extern "C" Q_DECL_EXPORT
+const QSSGRenderContextInterface *ritual_get_19QSSGRenderShadowMap9m_context(
+    QSSGRenderShadowMap *self) {
+  return &(self->m_context);
+}
+
+//  reads the data member QVector<QSSGShadowMapEntry>
+//      QSSGRenderShadowMap::m_shadowMapList
+extern "C" Q_DECL_EXPORT
+QList<QSSGShadowMapEntry> *ritual_get_19QSSGRenderShadowMap15m_shadowMapList(
+    QSSGRenderShadowMap *self) {
+  return &self->m_shadowMapList;
+}
+
+//  writes the data member QVector<QSSGShadowMapEntry>
+//      QSSGRenderShadowMap::m_shadowMapList
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderShadowMap15m_shadowMapList(
+    QSSGRenderShadowMap *self,
+    const QList<QSSGShadowMapEntry> *value) {
+  self->m_shadowMapList = *value;
+}
+
+//  reads the data member QVector<QRhiRenderBuffer *>
+//      QSSGRenderShadowMap::m_layerDepthStencilBuffers
+extern "C" Q_DECL_EXPORT
+QList<QRhiRenderBuffer *> *ritual_get_19QSSGRenderShadowMap26m_layerDepthStencilBuffers(
+    QSSGRenderShadowMap *self) {
+  return &self->m_layerDepthStencilBuffers;
+}
+
+//  writes the data member QVector<QRhiRenderBuffer *>
+//      QSSGRenderShadowMap::m_layerDepthStencilBuffers
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderShadowMap26m_layerDepthStencilBuffers(
+    QSSGRenderShadowMap *self,
+    const QList<QRhiRenderBuffer *> *value) {
+  self->m_layerDepthStencilBuffers = *value;
+}
+
+//  reads the data member QVector<QRhiTextureRenderTarget *>
+//      QSSGRenderShadowMap::m_layerRenderTargets
+extern "C" Q_DECL_EXPORT
+QList<QRhiTextureRenderTarget *> *ritual_get_19QSSGRenderShadowMap20m_layerRenderTargets(
+    QSSGRenderShadowMap *self) {
+  return &self->m_layerRenderTargets;
+}
+
+//  writes the data member QVector<QRhiTextureRenderTarget *>
+//      QSSGRenderShadowMap::m_layerRenderTargets
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderShadowMap20m_layerRenderTargets(
+    QSSGRenderShadowMap *self,
+    const QList<QRhiTextureRenderTarget *> *value) {
+  self->m_layerRenderTargets = *value;
+}
+
+//  reads the data member QVector<QRhiRenderPassDescriptor *>
+//      QSSGRenderShadowMap::m_layerRenderPassDescriptors
+extern "C" Q_DECL_EXPORT
+QList<QRhiRenderPassDescriptor *> *ritual_get_19QSSGRenderShadowMap28m_layerRenderPassDescriptors(
+    QSSGRenderShadowMap *self) {
+  return &self->m_layerRenderPassDescriptors;
+}
+
+//  writes the data member QVector<QRhiRenderPassDescriptor *>
+//      QSSGRenderShadowMap::m_layerRenderPassDescriptors
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRenderShadowMap28m_layerRenderPassDescriptors(
+    QSSGRenderShadowMap *self,
+    const QList<QRhiRenderPassDescriptor *> *value) {
+  self->m_layerRenderPassDescriptors = *value;
+}

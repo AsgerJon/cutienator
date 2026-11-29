@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN19QtMultimediaPrivate5views4impl10values_tagD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate5views4impl10values_tagC1Ev": ["address"],
+    "ritual_ZN19QtMultimediaPrivate5views4impl10values_tagC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

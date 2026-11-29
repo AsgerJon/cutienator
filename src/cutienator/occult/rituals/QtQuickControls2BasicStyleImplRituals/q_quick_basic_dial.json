@@ -38,6 +38,20 @@
     ],
     "ritual_own_ZN15QQuickBasicDial5paintEP8QPainter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_15QQuickBasicDial10m_progress": ["double", "address"],
+    "ritual_set_15QQuickBasicDial10m_progress": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickBasicDial12m_startAngle": ["double", "address"],
+    "ritual_set_15QQuickBasicDial12m_startAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickBasicDial10m_endAngle": ["double", "address"],
+    "ritual_set_15QQuickBasicDial10m_endAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QQuickBasicDial7m_color": ["address", "address"],
+    "ritual_set_15QQuickBasicDial7m_color": ["nothing", "address", "address"]
   }
 }

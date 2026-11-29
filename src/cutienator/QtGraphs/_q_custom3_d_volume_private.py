@@ -15,8 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
+from ..QtGui import QImage
 from . import QCustom3DItemPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,7 +44,14 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   Every function of Qt's QCustom3DVolumePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'resetDirtyBits',
   'multipliedAlphaValue'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QCustom3DVolumePrivate that Python can
+  read are attributes, 18 in all: 'm_textureWidth', 'm_textureHeight',
+  'm_textureDepth', 'm_sliceIndexX', 'm_sliceIndexY', 'm_sliceIndexZ',
+  'm_textureFormat', 'm_colorTable', 'm_alphaMultiplier',
+  'm_preserveOpacity', 'm_useHighDefShader', 'm_drawSlices',
+  'm_drawSliceFrames', 'm_sliceFrameColor', 'm_sliceFrameWidths',
+  'm_sliceFrameGaps', 'm_sliceFrameThicknesses', 'm_dirtyBitsVolume'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +66,9 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
     'QList<uchar>', which has no cute class yet.
   - Qt's 'QCustom3DVolumePrivate::~QCustom3DVolumePrivate()': the destructor:
     Python never removes a C++ QCustom3DVolumePrivate.
+  - Qt's 'reads the data member QList<uchar> *
+    QCustom3DVolumePrivate::m_textureData': gives 'QList<uchar>', which has
+    no cute class yet.
 
   What has no ritual
   ------------------
@@ -97,6 +111,29 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCustom3DVolumePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_textureWidth = Field()
+  m_textureHeight = Field()
+  m_textureDepth = Field()
+  m_sliceIndexX = Field()
+  m_sliceIndexY = Field()
+  m_sliceIndexZ = Field()
+  m_textureFormat = Field()
+  m_colorTable = Field()
+  m_alphaMultiplier = Field()
+  m_preserveOpacity = Field()
+  m_useHighDefShader = Field()
+  m_drawSlices = Field()
+  m_drawSliceFrames = Field()
+  m_sliceFrameColor = Field()
+  m_sliceFrameWidths = Field()
+  m_sliceFrameGaps = Field()
+  m_sliceFrameThicknesses = Field()
+  m_dirtyBitsVolume = Field()
 
   #  Virtual Variables
 
@@ -104,9 +141,488 @@ class QCustom3DVolumePrivate(QCustom3DItemPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_textureWidth.GET
+  def _getM_textureWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QCustom3DVolumePrivate::m_textureWidth'.
+    """
+    #  reads the data member int QCustom3DVolumePrivate::m_textureWidth
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate14m_textureWidth',
+    )
+
+  @m_textureHeight.GET
+  def _getM_textureHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QCustom3DVolumePrivate::m_textureHeight'.
+    """
+    #  reads the data member int QCustom3DVolumePrivate::m_textureHeight
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate15m_textureHeight',
+    )
+
+  @m_textureDepth.GET
+  def _getM_textureDepth(self) -> int:
+    """
+    Reads Qt's data member 'int QCustom3DVolumePrivate::m_textureDepth'.
+    """
+    #  reads the data member int QCustom3DVolumePrivate::m_textureDepth
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate14m_textureDepth',
+    )
+
+  @m_sliceIndexX.GET
+  def _getM_sliceIndexX(self) -> int:
+    """
+    Reads Qt's data member 'int QCustom3DVolumePrivate::m_sliceIndexX'.
+    """
+    #  reads the data member int QCustom3DVolumePrivate::m_sliceIndexX
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate13m_sliceIndexX',
+    )
+
+  @m_sliceIndexY.GET
+  def _getM_sliceIndexY(self) -> int:
+    """
+    Reads Qt's data member 'int QCustom3DVolumePrivate::m_sliceIndexY'.
+    """
+    #  reads the data member int QCustom3DVolumePrivate::m_sliceIndexY
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate13m_sliceIndexY',
+    )
+
+  @m_sliceIndexZ.GET
+  def _getM_sliceIndexZ(self) -> int:
+    """
+    Reads Qt's data member 'int QCustom3DVolumePrivate::m_sliceIndexZ'.
+    """
+    #  reads the data member int QCustom3DVolumePrivate::m_sliceIndexZ
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate13m_sliceIndexZ',
+    )
+
+  @m_textureFormat.GET
+  def _getM_textureFormat(self) -> QImage.Format:
+    """
+    Reads Qt's data member 'QImage::Format
+    QCustom3DVolumePrivate::m_textureFormat'.
+    """
+    #  reads the data member QImage::Format
+    #      QCustom3DVolumePrivate::m_textureFormat
+    return QImage.Format(self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate15m_textureFormat',
+    ))
+
+  @m_colorTable.GET
+  def _getM_colorTable(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QList<QRgb> QCustom3DVolumePrivate::m_colorTable'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCustom3DVolumePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QRgb> QCustom3DVolumePrivate::m_colorTable
+    address = self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate12m_colorTable',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @m_alphaMultiplier.GET
+  def _getM_alphaMultiplier(self) -> float:
+    """
+    Reads Qt's data member 'float QCustom3DVolumePrivate::m_alphaMultiplier'.
+    """
+    #  reads the data member float QCustom3DVolumePrivate::m_alphaMultiplier
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate17m_alphaMultiplier',
+    )
+
+  @m_preserveOpacity.GET
+  def _getM_preserveOpacity(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DVolumePrivate::m_preserveOpacity'.
+    """
+    #  reads the data member bool QCustom3DVolumePrivate::m_preserveOpacity
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate17m_preserveOpacity',
+    )
+
+  @m_useHighDefShader.GET
+  def _getM_useHighDefShader(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DVolumePrivate::m_useHighDefShader'.
+    """
+    #  reads the data member bool QCustom3DVolumePrivate::m_useHighDefShader
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate18m_useHighDefShader',
+    )
+
+  @m_drawSlices.GET
+  def _getM_drawSlices(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DVolumePrivate::m_drawSlices'.
+    """
+    #  reads the data member bool QCustom3DVolumePrivate::m_drawSlices
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate12m_drawSlices',
+    )
+
+  @m_drawSliceFrames.GET
+  def _getM_drawSliceFrames(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCustom3DVolumePrivate::m_drawSliceFrames'.
+    """
+    #  reads the data member bool QCustom3DVolumePrivate::m_drawSliceFrames
+    return self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate17m_drawSliceFrames',
+    )
+
+  @m_sliceFrameColor.GET
+  def _getM_sliceFrameColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCustom3DVolumePrivate::m_sliceFrameColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QCustom3DVolumePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QCustom3DVolumePrivate::m_sliceFrameColor
+    address = self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate17m_sliceFrameColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_sliceFrameWidths.GET
+  def _getM_sliceFrameWidths(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QCustom3DVolumePrivate::m_sliceFrameWidths' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCustom3DVolumePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QCustom3DVolumePrivate::m_sliceFrameWidths
+    address = self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate18m_sliceFrameWidths',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sliceFrameGaps.GET
+  def _getM_sliceFrameGaps(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QCustom3DVolumePrivate::m_sliceFrameGaps' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCustom3DVolumePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QCustom3DVolumePrivate::m_sliceFrameGaps
+    address = self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate16m_sliceFrameGaps',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sliceFrameThicknesses.GET
+  def _getM_sliceFrameThicknesses(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QCustom3DVolumePrivate::m_sliceFrameThicknesses' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCustom3DVolumePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QCustom3DVolumePrivate::m_sliceFrameThicknesses
+    address = self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate23m_sliceFrameThicknesses',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_dirtyBitsVolume.GET
+  def _getM_dirtyBitsVolume(self) -> QCustomVolumeDirtyBitField:
+    """
+    Reads Qt's data member 'QCustomVolumeDirtyBitField
+    QCustom3DVolumePrivate::m_dirtyBitsVolume' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCustom3DVolumePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCustomVolumeDirtyBitField
+    #      QCustom3DVolumePrivate::m_dirtyBitsVolume
+    address = self.uglySide.call(
+        'ritual_get_22QCustom3DVolumePrivate17m_dirtyBitsVolume',
+    )
+    from . import QCustomVolumeDirtyBitField
+    return QCustomVolumeDirtyBitField._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureWidth.SET
+  def _setM_textureWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCustom3DVolumePrivate::m_textureWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureWidth', value, int)
+    #  writes the data member int QCustom3DVolumePrivate::m_textureWidth
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate14m_textureWidth', value,
+    )
+
+  @m_textureHeight.SET
+  def _setM_textureHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCustom3DVolumePrivate::m_textureHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureHeight', value, int)
+    #  writes the data member int QCustom3DVolumePrivate::m_textureHeight
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate15m_textureHeight', value,
+    )
+
+  @m_textureDepth.SET
+  def _setM_textureDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCustom3DVolumePrivate::m_textureDepth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_textureDepth', value, int)
+    #  writes the data member int QCustom3DVolumePrivate::m_textureDepth
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate14m_textureDepth', value,
+    )
+
+  @m_sliceIndexX.SET
+  def _setM_sliceIndexX(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCustom3DVolumePrivate::m_sliceIndexX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceIndexX', value, int)
+    #  writes the data member int QCustom3DVolumePrivate::m_sliceIndexX
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate13m_sliceIndexX', value,
+    )
+
+  @m_sliceIndexY.SET
+  def _setM_sliceIndexY(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCustom3DVolumePrivate::m_sliceIndexY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceIndexY', value, int)
+    #  writes the data member int QCustom3DVolumePrivate::m_sliceIndexY
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate13m_sliceIndexY', value,
+    )
+
+  @m_sliceIndexZ.SET
+  def _setM_sliceIndexZ(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCustom3DVolumePrivate::m_sliceIndexZ'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceIndexZ', value, int)
+    #  writes the data member int QCustom3DVolumePrivate::m_sliceIndexZ
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate13m_sliceIndexZ', value,
+    )
+
+  @m_textureFormat.SET
+  def _setM_textureFormat(self, value: QImage.Format) -> None:
+    """
+    Writes Qt's data member 'QImage::Format
+    QCustom3DVolumePrivate::m_textureFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QImage.Format):
+      raise TypeException('m_textureFormat', value, QImage.Format)
+    #  writes the data member QImage::Format
+    #      QCustom3DVolumePrivate::m_textureFormat
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate15m_textureFormat', value.value,
+    )
+
+  @m_colorTable.SET
+  def _setM_colorTable(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QList<QRgb>
+    QCustom3DVolumePrivate::m_colorTable'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('m_colorTable', value, QList['quint32'])
+    #  writes the data member QList<QRgb>
+    #      QCustom3DVolumePrivate::m_colorTable
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate12m_colorTable',
+        self._valueOf(value),
+    )
+
+  @m_alphaMultiplier.SET
+  def _setM_alphaMultiplier(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QCustom3DVolumePrivate::m_alphaMultiplier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_alphaMultiplier', value, int, float)
+    #  writes the data member float QCustom3DVolumePrivate::m_alphaMultiplier
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate17m_alphaMultiplier', value,
+    )
+
+  @m_preserveOpacity.SET
+  def _setM_preserveOpacity(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DVolumePrivate::m_preserveOpacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_preserveOpacity', value, bool)
+    #  writes the data member bool QCustom3DVolumePrivate::m_preserveOpacity
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate17m_preserveOpacity', value,
+    )
+
+  @m_useHighDefShader.SET
+  def _setM_useHighDefShader(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCustom3DVolumePrivate::m_useHighDefShader'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useHighDefShader', value, bool)
+    #  writes the data member bool QCustom3DVolumePrivate::m_useHighDefShader
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate18m_useHighDefShader', value,
+    )
+
+  @m_drawSlices.SET
+  def _setM_drawSlices(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DVolumePrivate::m_drawSlices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawSlices', value, bool)
+    #  writes the data member bool QCustom3DVolumePrivate::m_drawSlices
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate12m_drawSlices', value,
+    )
+
+  @m_drawSliceFrames.SET
+  def _setM_drawSliceFrames(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCustom3DVolumePrivate::m_drawSliceFrames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_drawSliceFrames', value, bool)
+    #  writes the data member bool QCustom3DVolumePrivate::m_drawSliceFrames
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate17m_drawSliceFrames', value,
+    )
+
+  @m_sliceFrameColor.SET
+  def _setM_sliceFrameColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QCustom3DVolumePrivate::m_sliceFrameColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_sliceFrameColor', value, QColor)
+    #  writes the data member QColor
+    #      QCustom3DVolumePrivate::m_sliceFrameColor
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate17m_sliceFrameColor',
+        self._valueOf(value),
+    )
+
+  @m_sliceFrameWidths.SET
+  def _setM_sliceFrameWidths(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QCustom3DVolumePrivate::m_sliceFrameWidths'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFrameWidths', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QCustom3DVolumePrivate::m_sliceFrameWidths
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate18m_sliceFrameWidths',
+        self._valueOf(value),
+    )
+
+  @m_sliceFrameGaps.SET
+  def _setM_sliceFrameGaps(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QCustom3DVolumePrivate::m_sliceFrameGaps'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFrameGaps', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QCustom3DVolumePrivate::m_sliceFrameGaps
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate16m_sliceFrameGaps',
+        self._valueOf(value),
+    )
+
+  @m_sliceFrameThicknesses.SET
+  def _setM_sliceFrameThicknesses(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QCustom3DVolumePrivate::m_sliceFrameThicknesses'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sliceFrameThicknesses', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QCustom3DVolumePrivate::m_sliceFrameThicknesses
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate23m_sliceFrameThicknesses',
+        self._valueOf(value),
+    )
+
+  @m_dirtyBitsVolume.SET
+  def _setM_dirtyBitsVolume(self, value: QCustomVolumeDirtyBitField) -> None:
+    """
+    Writes Qt's data member 'QCustomVolumeDirtyBitField
+    QCustom3DVolumePrivate::m_dirtyBitsVolume'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCustomVolumeDirtyBitField
+    if not isinstance(value, QCustomVolumeDirtyBitField):
+      raise TypeException(
+          'm_dirtyBitsVolume', value, QCustomVolumeDirtyBitField)
+    #  writes the data member QCustomVolumeDirtyBitField
+    #      QCustom3DVolumePrivate::m_dirtyBitsVolume
+    self.uglySide.call(
+        'ritual_set_22QCustom3DVolumePrivate17m_dirtyBitsVolume',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

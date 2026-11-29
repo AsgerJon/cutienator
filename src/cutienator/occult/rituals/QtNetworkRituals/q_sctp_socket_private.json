@@ -27,6 +27,18 @@
     ],
     "ritual_own_ZN18QSctpSocketPrivate22configureCreatedSocketEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18QSctpSocketPrivate16incomingDatagram": [
+      "address", "address"
+    ],
+    "ritual_set_18QSctpSocketPrivate16incomingDatagram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSctpSocketPrivate19maximumChannelCount": [
+      "int", "address"
+    ],
+    "ritual_set_18QSctpSocketPrivate19maximumChannelCount": [
+      "nothing", "address", "int"
     ]
   }
 }

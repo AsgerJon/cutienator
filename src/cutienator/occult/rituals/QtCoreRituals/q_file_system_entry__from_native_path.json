@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QFileSystemEntry14FromNativePathD1Ev": ["nothing", "address"]
+    "ritual_ZN16QFileSystemEntry14FromNativePathD1Ev": ["nothing", "address"],
+    "ritual_ZN16QFileSystemEntry14FromNativePathC1Ev": ["address"],
+    "ritual_ZN16QFileSystemEntry14FromNativePathC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

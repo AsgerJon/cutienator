@@ -85,6 +85,9 @@
     ],
     "ritual_drop_QPreviewPaintEngine__QList_const_QPicture": [
       "nothing", "address"
+    ],
+    "ritual_listed_ZN19QPreviewPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
     ]
   }
 }

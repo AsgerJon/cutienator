@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,7 +60,8 @@ class QLottieShape(QLottieBase):
   call so far, 10 names in all: 'clone', 'construct', 'isAnimated', 'path',
   'acceptsTrim', 'applyTrim', 'currentTrim', 'fallbackPath', 'direction',
   'hasReversedDirection'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QLottieShape that Python can read are
+  attributes, 2 in all: 'm_path', 'm_direction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +183,39 @@ class QLottieShape(QLottieBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieShape, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_path = Field()
+  m_direction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QLottieShape::m_path' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QLottieShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath QLottieShape::m_path
+    address = self.uglySide.call('ritual_get_12QLottieShape6m_path')
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @m_direction.GET
+  def _getM_direction(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieShape::m_direction'.
+    """
+    #  reads the data member int QLottieShape::m_direction
+    return self.uglySide.call('ritual_get_12QLottieShape11m_direction')
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -314,6 +344,31 @@ class QLottieShape(QLottieBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_path.SET
+  def _setM_path(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QLottieShape::m_path'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('m_path', value, QPainterPath)
+    #  writes the data member QPainterPath QLottieShape::m_path
+    self.uglySide.call(
+        'ritual_set_12QLottieShape6m_path', self._valueOf(value),
+    )
+
+  @m_direction.SET
+  def _setM_direction(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieShape::m_direction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_direction', value, int)
+    #  writes the data member int QLottieShape::m_direction
+    self.uglySide.call('ritual_set_12QLottieShape11m_direction', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,6 +376,17 @@ class QLottieShape(QLottieBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieShape:
+    """
+    Gives a new QLottieShape made by Qt's copy constructor: a C++
+    QLottieShape of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieShape(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieShape:
+    """As '__copy__': C++ copies a QLottieShape whole."""
+    return QLottieShape(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

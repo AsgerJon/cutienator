@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ParsedText(CuteMixin, metaclass=MetaCute):
@@ -33,8 +37,10 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtParseCommon::ParsedText that has a ritual and that
   Python can call so far, 4 names in all: '__bool__', 'isEmpty', 'size',
-  'used'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'used'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QtParseCommon::ParsedText that Python can read are
+  attributes, 2 in all: 'startIndex', 'endIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +85,39 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtParseCommon::ParsedText, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  startIndex = Field()
+  endIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @startIndex.GET
+  def _getStartIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QtParseCommon::ParsedText::startIndex'.
+    """
+    #  reads the data member qsizetype QtParseCommon::ParsedText::startIndex
+    return self.uglySide.call(
+        'ritual_get_13QtParseCommon10ParsedText10startIndex',
+    )
+
+  @endIndex.GET
+  def _getEndIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QtParseCommon::ParsedText::endIndex'.
+    """
+    #  reads the data member qsizetype QtParseCommon::ParsedText::endIndex
+    return self.uglySide.call(
+        'ritual_get_13QtParseCommon10ParsedText8endIndex',
+    )
 
   def isEmpty(self) -> bool:
     """
@@ -136,6 +169,33 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @startIndex.SET
+  def _setStartIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QtParseCommon::ParsedText::startIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startIndex', value, int)
+    #  writes the data member qsizetype QtParseCommon::ParsedText::startIndex
+    self.uglySide.call(
+        'ritual_set_13QtParseCommon10ParsedText10startIndex', value,
+    )
+
+  @endIndex.SET
+  def _setEndIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QtParseCommon::ParsedText::endIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('endIndex', value, int)
+    #  writes the data member qsizetype QtParseCommon::ParsedText::endIndex
+    self.uglySide.call(
+        'ritual_set_13QtParseCommon10ParsedText8endIndex', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +203,18 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ParsedText:
+    """
+    Gives a new QtParseCommon::ParsedText made by Qt's copy constructor: a
+    C++ QtParseCommon::ParsedText of its own, which Python owns, holding what
+    this one holds.
+    """
+    return ParsedText(self)
+
+  def __deepcopy__(self, memo: dict) -> ParsedText:
+    """As '__copy__': C++ copies a QtParseCommon::ParsedText whole."""
+    return ParsedText(self)
 
   def __bool__(self) -> bool:
     """
@@ -157,6 +229,43 @@ class ParsedText(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QtParseCommon::ParsedText::ParsedText()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparsecommon-parsedtext.html#ParsedText
+    """
+    #  QtParseCommon::ParsedText::ParsedText()
+    self._noteCreation(ParsedText, lambda: Rituals.call(
+        'ritual_ZN13QtParseCommon10ParsedTextC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParsedText) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseCommon::ParsedText::ParsedText(const QtParseCommon::ParsedText
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparsecommon-parsedtext.html#ParsedText
+
+    Parameters
+    ----------
+
+    other : ParsedText
+      Passed on as a value: Qt reads the C++ QtParseCommon::ParsedText, which
+      stays Python's own.
+    """
+    #  QtParseCommon::ParsedText::ParsedText(const QtParseCommon::ParsedText
+    #      &other)
+    self._noteCreation(ParsedText, lambda: Rituals.call(
+        'ritual_ZN13QtParseCommon10ParsedTextC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

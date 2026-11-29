@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QExtrudedTextGeometryForeign(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class QExtrudedTextGeometryForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QExtrudedTextGeometryForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QExtrudedTextGeometryForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QExtrudedTextGeometryForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,60 @@ class QExtrudedTextGeometryForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QExtrudedTextGeometryForeign:
+    """
+    Gives a new QExtrudedTextGeometryForeign made by Qt's copy constructor: a
+    C++ QExtrudedTextGeometryForeign of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QExtrudedTextGeometryForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QExtrudedTextGeometryForeign:
+    """As '__copy__': C++ copies a QExtrudedTextGeometryForeign whole."""
+    return QExtrudedTextGeometryForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QExtrudedTextGeometryForeign::QExtrudedTextGeometryForeign()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qextrudedtextgeometryforeign.html
+    """
+    #  QExtrudedTextGeometryForeign::QExtrudedTextGeometryForeign()
+    self._noteCreation(QExtrudedTextGeometryForeign, lambda: Rituals.call(
+        'ritual_ZN28QExtrudedTextGeometryForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QExtrudedTextGeometryForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QExtrudedTextGeometryForeign::QExtrudedTextGeometryForeign(const
+    QExtrudedTextGeometryForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qextrudedtextgeometryforeign.html
+
+    Parameters
+    ----------
+
+    other : QExtrudedTextGeometryForeign
+      Passed on as a value: Qt reads the C++ QExtrudedTextGeometryForeign,
+      which stays Python's own.
+    """
+    #  QExtrudedTextGeometryForeign::QExtrudedTextGeometryForeign(const
+    #      QExtrudedTextGeometryForeign &other)
+    self._noteCreation(QExtrudedTextGeometryForeign, lambda: Rituals.call(
+        'ritual_ZN28QExtrudedTextGeometryForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

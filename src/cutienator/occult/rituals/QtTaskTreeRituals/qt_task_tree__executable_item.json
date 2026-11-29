@@ -33,6 +33,7 @@
     "ritual_ZNK10QtTaskTree14ExecutableItem14withAcceptImplERKSt8functionIFvP7QObjectRKS1_IFvvEEEE": [
       "address", "address", "address"
     ],
-    "ritual_ZN10QtTaskTree14ExecutableItemD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree14ExecutableItemD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree14ExecutableItemC1ERKS0_": ["address", "address"]
   }
 }

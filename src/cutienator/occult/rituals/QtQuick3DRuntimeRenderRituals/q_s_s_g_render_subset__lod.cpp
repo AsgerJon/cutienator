@@ -12,3 +12,65 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSSGRenderSubset3LodD1Ev(QSSGRenderSubset::Lod *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGRenderSubset::Lod::Lod()
+extern "C" Q_DECL_EXPORT
+QSSGRenderSubset::Lod *ritual_ZN16QSSGRenderSubset3LodC1Ev() {
+  return new QSSGRenderSubset::Lod();
+}
+
+//  QSSGRenderSubset::Lod::Lod(const QSSGRenderSubset::Lod &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderSubset::Lod *ritual_ZN16QSSGRenderSubset3LodC1ERKS0_(
+    const QSSGRenderSubset::Lod *other) {
+  return new QSSGRenderSubset::Lod(*other);
+}
+
+//  reads the data member quint32 QSSGRenderSubset::Lod::count
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSSGRenderSubset3Lod5count(
+    QSSGRenderSubset::Lod *self) {
+  return self->count;
+}
+
+//  writes the data member quint32 QSSGRenderSubset::Lod::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset3Lod5count(
+    QSSGRenderSubset::Lod *self,
+    quint32 value) {
+  self->count = value;
+}
+
+//  reads the data member quint32 QSSGRenderSubset::Lod::offset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QSSGRenderSubset3Lod6offset(
+    QSSGRenderSubset::Lod *self) {
+  return self->offset;
+}
+
+//  writes the data member quint32 QSSGRenderSubset::Lod::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset3Lod6offset(
+    QSSGRenderSubset::Lod *self,
+    quint32 value) {
+  self->offset = value;
+}
+
+//  reads the data member float QSSGRenderSubset::Lod::distance
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QSSGRenderSubset3Lod8distance(
+    QSSGRenderSubset::Lod *self) {
+  return self->distance;
+}
+
+//  writes the data member float QSSGRenderSubset::Lod::distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderSubset3Lod8distance(
+    QSSGRenderSubset::Lod *self,
+    float value) {
+  self->distance = value;
+}

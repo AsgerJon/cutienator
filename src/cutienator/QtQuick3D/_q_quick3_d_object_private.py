@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from ..QtQml import QV4
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 from . import QQuick3DObject
@@ -65,7 +67,13 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   'hasFlag', 'setCulled', 'addChild', 'removeChild', 'siblingOrderChanged',
   'refSceneManager', 'derefSceneManager', 'updateSubFocusItem', 'itemChange',
   'updatePolish', 'requestSecondaryUpdate'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QQuick3DObjectPrivate that
+  Python can read are attributes, 18 in all: 'changeListeners',
+  '_stateGroup', 'dirtyAttributes', 'nextDirtyItem', 'sceneRefCount',
+  'parentItem', 'childItems', 'subFocusItem', 'spatialNode', 'type', 'flags',
+  'secondaryUpdateRequested', 'componentComplete', 'preSyncNeeded', 'culled',
+  'sharedResource', 'contentItem2d', 'profilingId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,6 +138,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     QQuick3DObjectPrivate::children_clear(QQmlListProperty<QQuick3DObject>
     *a0)': names 'QQmlListProperty<QQuick3DObject>', which has no cute class
     yet.
+  - Qt's 'reads the data member QQuick3DObject **
+    QQuick3DObjectPrivate::prevDirtyItem': gives a type Python has no way to
+    take yet.
 
   What has no ritual
   ------------------
@@ -238,9 +249,10 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QQuick3DObjectPrivate::ChangeListener that has a
-    ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 1 way; see '__init__'. The data members of Qt's
+    QQuick3DObjectPrivate::ChangeListener that Python can read are
+    attributes, 1 in all: 'listener'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -252,11 +264,14 @@ class QQuick3DObjectPrivate(QObjectPrivate):
       destructor: Python removes its C++
       QQuick3DObjectPrivate::ChangeListener by it, and has no other use for
       it.
+    - Qt's 'reads the data member ChangeTypes
+      QQuick3DObjectPrivate::ChangeListener::types': gives the enum
+      'QQuick3DObjectPrivate::ChangeType', whose class cannot be named here.
 
     What has no ritual
     ------------------
 
-    1 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
+    1 of the 5 functions Qt declares: 1 the compiler refuses its ritual as it
     would be written here.
 
     What to expect
@@ -272,9 +287,6 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     - A function giving a QQuick3DObjectPrivate::ChangeListener back gives a
       copy the ritual made for Python, in a new cute
       QQuick3DObjectPrivate::ChangeListener.
-    - Each name of Qt's QQuick3DObjectPrivate::ChangeListener that has no
-      cute function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -301,6 +313,13 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DObjectPrivate::ChangeListener, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    listener = Field()
 
     #  Virtual Variables
 
@@ -308,9 +327,41 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @listener.GET
+    def _getListener(self) -> Optional[QQuick3DObjectChangeListener]:
+      """
+      Reads Qt's data member 'QQuick3DObjectChangeListener *
+      QQuick3DObjectPrivate::ChangeListener::listener'.
+      """
+      #  reads the data member QQuick3DObjectChangeListener *
+      #      QQuick3DObjectPrivate::ChangeListener::listener
+      address = self.uglySide.call(
+          'ritual_get_21QQuick3DObjectPrivate14ChangeListener8listener',
+      )
+      from . import QQuick3DObjectChangeListener
+      return QQuick3DObjectChangeListener._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @listener.SET
+    def _setListener(self, value: QQuick3DObjectChangeListener) -> None:
+      """
+      Writes Qt's data member 'QQuick3DObjectChangeListener *
+      QQuick3DObjectPrivate::ChangeListener::listener'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DObjectChangeListener
+      if not isinstance(value, (QQuick3DObjectChangeListener, NoneType)):
+        raise TypeException(
+            'listener', value, QQuick3DObjectChangeListener, NoneType)
+      #  writes the data member QQuick3DObjectChangeListener *
+      #      QQuick3DObjectPrivate::ChangeListener::listener
+      self.uglySide.call(
+          'ritual_set_21QQuick3DObjectPrivate14ChangeListener8listener',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,6 +370,18 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ChangeListener:
+      """
+      Gives a new QQuick3DObjectPrivate::ChangeListener made by Qt's copy
+      constructor: a C++ QQuick3DObjectPrivate::ChangeListener of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DObjectPrivate.ChangeListener(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeListener:
+      """As '__copy__': C++ copies a QQuick3DObjectPrivate::ChangeListener whole."""
+      return QQuick3DObjectPrivate.ChangeListener(self)
 
     @overload(THIS)
     def __eq__(self, other: QQuick3DObjectPrivate.ChangeListener) -> bool:
@@ -357,29 +420,31 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QQuick3DObjectPrivate.ChangeListener) -> None:
       """
-      - Qt's 'QQuick3DObjectPrivate::ChangeListener::ChangeListener(
-        QQuick3DObjectChangeListener *l, ChangeTypes t)': names the enum
-        'QQuick3DObjectPrivate::ChangeType', whose class cannot be named
-        here.
-      - Qt's 'QQuick3DObjectPrivate::ChangeListener::ChangeListener(
-        QQuick3DObjectChangeListener *l)': the compiler refuses its ritual as
-        it would be written here: call to constructor of
-        'QQuick3DObjectPrivate::ChangeListener' is ambiguous.
+      Notes what was given, for Qt's
+      'QQuick3DObjectPrivate::ChangeListener::ChangeListener(const
+      QQuick3DObjectPrivate::ChangeListener &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dobjectprivate-changelistener.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DObjectPrivate.ChangeListener
+        Passed on as a value: Qt reads the C++
+        QQuick3DObjectPrivate::ChangeListener, which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QQuick3DObjectPrivate.ChangeListener.__init__' has no cute "
-          "function yet. Qt's "
-          "'QQuick3DObjectPrivate::ChangeListener::ChangeListener(QQuick3DOb"
-          "jectChangeListener *l, ChangeTypes t)': names the enum "
-          "'QQuick3DObjectPrivate::ChangeType', whose class cannot be named "
-          "here. Qt's "
-          "'QQuick3DObjectPrivate::ChangeListener::ChangeListener(QQuick3DOb"
-          "jectChangeListener *l)': the compiler refuses its ritual as it "
-          "would be written here: call to constructor of "
-          "'QQuick3DObjectPrivate::ChangeListener' is ambiguous.")
+      #  QQuick3DObjectPrivate::ChangeListener::ChangeListener(const
+      #      QQuick3DObjectPrivate::ChangeListener &other)
+      self._noteCreation(
+          QQuick3DObjectPrivate.ChangeListener, lambda: Rituals.call(
+              'ritual_ZN21QQuick3DObjectPrivate14ChangeListenerC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,9 +481,10 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QQuick3DObjectPrivate::ConnectionKey that has a
-    ritual and that Python can call so far, 1 name in all: '__eq__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__eq__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DObjectPrivate::ConnectionKey that Python can read are attributes,
+    1 in all: 'context'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -465,6 +531,13 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DObjectPrivate::ConnectionKey, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    context = Field()
 
     #  Virtual Variables
 
@@ -472,9 +545,40 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @context.GET
+    def _getContext(self) -> Optional[QObject]:
+      """
+      Reads Qt's data member 'QObject *
+      QQuick3DObjectPrivate::ConnectionKey::context'.
+      """
+      #  reads the data member QObject *
+      #      QQuick3DObjectPrivate::ConnectionKey::context
+      address = self.uglySide.call(
+          'ritual_get_21QQuick3DObjectPrivate13ConnectionKey7context',
+      )
+      from ..QtCore import QObject
+      return QObject._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @context.SET
+    def _setContext(self, value: QObject) -> None:
+      """
+      Writes Qt's data member 'QObject *
+      QQuick3DObjectPrivate::ConnectionKey::context'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if not isinstance(value, (QObject, NoneType)):
+        raise TypeException('context', value, QObject, NoneType)
+      #  writes the data member QObject *
+      #      QQuick3DObjectPrivate::ConnectionKey::context
+      self.uglySide.call(
+          'ritual_set_21QQuick3DObjectPrivate13ConnectionKey7context',
+          self._addressOf(value, 'QObject'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,6 +587,18 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ConnectionKey:
+      """
+      Gives a new QQuick3DObjectPrivate::ConnectionKey made by Qt's copy
+      constructor: a C++ QQuick3DObjectPrivate::ConnectionKey of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuick3DObjectPrivate.ConnectionKey(self)
+
+    def __deepcopy__(self, memo: dict) -> ConnectionKey:
+      """As '__copy__': C++ copies a QQuick3DObjectPrivate::ConnectionKey whole."""
+      return QQuick3DObjectPrivate.ConnectionKey(self)
 
     @overload(THIS)
     def __eq__(self, b: QQuick3DObjectPrivate.ConnectionKey) -> bool:
@@ -519,6 +635,48 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DObjectPrivate::ConnectionKey::ConnectionKey()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dobjectprivate-connectionkey.html
+      """
+      #  QQuick3DObjectPrivate::ConnectionKey::ConnectionKey()
+      self._noteCreation(
+          QQuick3DObjectPrivate.ConnectionKey, lambda: Rituals.call(
+              'ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DObjectPrivate.ConnectionKey) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DObjectPrivate::ConnectionKey::ConnectionKey(const
+      QQuick3DObjectPrivate::ConnectionKey &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dobjectprivate-connectionkey.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DObjectPrivate.ConnectionKey
+        Passed on as a value: Qt reads the C++
+        QQuick3DObjectPrivate::ConnectionKey, which stays Python's own.
+      """
+      #  QQuick3DObjectPrivate::ConnectionKey::ConnectionKey(const
+      #      QQuick3DObjectPrivate::ConnectionKey &other)
+      self._noteCreation(
+          QQuick3DObjectPrivate.ConnectionKey, lambda: Rituals.call(
+              'ritual_ZN21QQuick3DObjectPrivate13ConnectionKeyC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,7 +711,9 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     -----------
 
     No function of Qt's QQuick3DObjectPrivate::ExtraData yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DObjectPrivate::ExtraData that Python can read are attributes, 2
+    in all: 'hideRefCount', 'resourcesList'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -599,6 +759,14 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DObjectPrivate::ExtraData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    hideRefCount = Field()
+    resourcesList = Field()
 
     #  Virtual Variables
 
@@ -606,9 +774,73 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @hideRefCount.GET
+    def _getHideRefCount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DObjectPrivate::ExtraData::hideRefCount'.
+      """
+      #  reads the data member int
+      #      QQuick3DObjectPrivate::ExtraData::hideRefCount
+      return self.uglySide.call(
+          'ritual_get_21QQuick3DObjectPrivate9ExtraData12hideRefCount',
+      )
+
+    @resourcesList.GET
+    def _getResourcesList(self) -> QList[QObject]:
+      """
+      Reads Qt's data member 'QObjectList
+      QQuick3DObjectPrivate::ExtraData::resourcesList' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QQuick3DObjectPrivate::ExtraData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QObjectList
+      #      QQuick3DObjectPrivate::ExtraData::resourcesList
+      address = self.uglySide.call(
+          'ritual_get_21QQuick3DObjectPrivate9ExtraData13resourcesList',
+      )
+      from ..QtCore import QObject
+      return QList[QObject]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @hideRefCount.SET
+    def _setHideRefCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DObjectPrivate::ExtraData::hideRefCount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hideRefCount', value, int)
+      #  writes the data member int
+      #      QQuick3DObjectPrivate::ExtraData::hideRefCount
+      self.uglySide.call(
+          'ritual_set_21QQuick3DObjectPrivate9ExtraData12hideRefCount',
+          value,
+      )
+
+    @resourcesList.SET
+    def _setResourcesList(self, value: QList[QObject]) -> None:
+      """
+      Writes Qt's data member 'QObjectList
+      QQuick3DObjectPrivate::ExtraData::resourcesList'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QObject
+      if isinstance(value, (list, tuple)):
+        value = QList[QObject](value)
+      if not isinstance(value, QList[QObject]):
+        raise TypeException('resourcesList', value, QList[QObject])
+      #  writes the data member QObjectList
+      #      QQuick3DObjectPrivate::ExtraData::resourcesList
+      self.uglySide.call(
+          'ritual_set_21QQuick3DObjectPrivate9ExtraData13resourcesList',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -617,6 +849,18 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ExtraData:
+      """
+      Gives a new QQuick3DObjectPrivate::ExtraData made by Qt's copy
+      constructor: a C++ QQuick3DObjectPrivate::ExtraData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DObjectPrivate.ExtraData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtraData:
+      """As '__copy__': C++ copies a QQuick3DObjectPrivate::ExtraData whole."""
+      return QQuick3DObjectPrivate.ExtraData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -636,6 +880,32 @@ class QQuick3DObjectPrivate(QObjectPrivate):
       self._noteCreation(
           QQuick3DObjectPrivate.ExtraData, lambda: Rituals.call(
               'ritual_ZN21QQuick3DObjectPrivate9ExtraDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DObjectPrivate.ExtraData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DObjectPrivate::ExtraData::ExtraData(const
+      QQuick3DObjectPrivate::ExtraData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dobjectprivate-extradata.html#ExtraData
+
+      Parameters
+      ----------
+
+      other : QQuick3DObjectPrivate.ExtraData
+        Passed on as a value: Qt reads the C++
+        QQuick3DObjectPrivate::ExtraData, which stays Python's own.
+      """
+      #  QQuick3DObjectPrivate::ExtraData::ExtraData(const
+      #      QQuick3DObjectPrivate::ExtraData &other)
+      self._noteCreation(
+          QQuick3DObjectPrivate.ExtraData, lambda: Rituals.call(
+              'ritual_ZN21QQuick3DObjectPrivate9ExtraDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,12 +1039,245 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DObjectPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  changeListeners = Field()
+  _stateGroup = Field()
+  dirtyAttributes = Field()
+  nextDirtyItem = Field()
+  sceneRefCount = Field()
+  parentItem = Field()
+  childItems = Field()
+  subFocusItem = Field()
+  spatialNode = Field()
+  type = Field()
+  flags = Field()
+  secondaryUpdateRequested = Field()
+  componentComplete = Field()
+  preSyncNeeded = Field()
+  culled = Field()
+  sharedResource = Field()
+  contentItem2d = Field()
+  profilingId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changeListeners.GET
+  def _getChangeListeners(self) -> QList[ChangeListener]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DObjectPrivate::ChangeListener>
+    QQuick3DObjectPrivate::changeListeners' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DObjectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DObjectPrivate::ChangeListener>
+    #      QQuick3DObjectPrivate::changeListeners
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate15changeListeners',
+    )
+    return QList[QQuick3DObjectPrivate.ChangeListener]._cuteInside(address, self)
+
+  @_stateGroup.GET
+  def _getStateGroup(self) -> Optional[QQuickStateGroup]:
+    """
+    Reads Qt's data member 'QQuickStateGroup *
+    QQuick3DObjectPrivate::_stateGroup'.
+    """
+    #  reads the data member QQuickStateGroup *
+    #      QQuick3DObjectPrivate::_stateGroup
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate11_stateGroup',
+    )
+    from ..QtQuick import QQuickStateGroup
+    return QQuickStateGroup._cuteAt(address)
+
+  @dirtyAttributes.GET
+  def _getDirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuick3DObjectPrivate::dirtyAttributes'.
+    """
+    #  reads the data member quint32 QQuick3DObjectPrivate::dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate15dirtyAttributes',
+    )
+
+  @nextDirtyItem.GET
+  def _getNextDirtyItem(self) -> Optional[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QQuick3DObject *
+    QQuick3DObjectPrivate::nextDirtyItem'.
+    """
+    #  reads the data member QQuick3DObject *
+    #      QQuick3DObjectPrivate::nextDirtyItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate13nextDirtyItem',
+    )
+    return QQuick3DObject._cuteAt(address)
+
+  @sceneRefCount.GET
+  def _getSceneRefCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DObjectPrivate::sceneRefCount'.
+    """
+    #  reads the data member int QQuick3DObjectPrivate::sceneRefCount
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate13sceneRefCount',
+    )
+
+  @parentItem.GET
+  def _getParentItem(self) -> Optional[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QQuick3DObject *
+    QQuick3DObjectPrivate::parentItem'.
+    """
+    #  reads the data member QQuick3DObject *
+    #      QQuick3DObjectPrivate::parentItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate10parentItem',
+    )
+    return QQuick3DObject._cuteAt(address)
+
+  @childItems.GET
+  def _getChildItems(self) -> QList[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QList<QQuick3DObject *>
+    QQuick3DObjectPrivate::childItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DObjectPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DObject *>
+    #      QQuick3DObjectPrivate::childItems
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate10childItems',
+    )
+    return QList[QQuick3DObject]._cuteInside(address, self)
+
+  @subFocusItem.GET
+  def _getSubFocusItem(self) -> Optional[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QQuick3DObject *
+    QQuick3DObjectPrivate::subFocusItem'.
+    """
+    #  reads the data member QQuick3DObject *
+    #      QQuick3DObjectPrivate::subFocusItem
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate12subFocusItem',
+    )
+    return QQuick3DObject._cuteAt(address)
+
+  @spatialNode.GET
+  def _getSpatialNode(self) -> Optional[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QSSGRenderGraphObject *
+    QQuick3DObjectPrivate::spatialNode'.
+    """
+    #  reads the data member QSSGRenderGraphObject *
+    #      QQuick3DObjectPrivate::spatialNode
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate11spatialNode',
+    )
+    return QSSGRenderGraphObject._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> QSSGRenderGraphObject.Type:
+    """
+    Reads Qt's data member 'QQuick3DObjectPrivate::Type
+    QQuick3DObjectPrivate::type'.
+    """
+    #  reads the data member Type QQuick3DObjectPrivate::type
+    return QSSGRenderGraphObject.Type(self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate4type',
+    ))
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'QQuick3DObjectPrivate::FlagsT
+    QQuick3DObjectPrivate::flags'.
+    """
+    #  reads the data member FlagsT QQuick3DObjectPrivate::flags
+    return self.uglySide.call('ritual_get_21QQuick3DObjectPrivate5flags')
+
+  @secondaryUpdateRequested.GET
+  def _getSecondaryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DObjectPrivate::secondaryUpdateRequested'.
+    """
+    #  reads the data member bool
+    #      QQuick3DObjectPrivate::secondaryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate24secondaryUpdateRequested',
+    )
+
+  @componentComplete.GET
+  def _getComponentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DObjectPrivate::componentComplete'.
+    """
+    #  reads the data member bool QQuick3DObjectPrivate::componentComplete
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate17componentComplete',
+    )
+
+  @preSyncNeeded.GET
+  def _getPreSyncNeeded(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DObjectPrivate::preSyncNeeded'.
+    """
+    #  reads the data member bool QQuick3DObjectPrivate::preSyncNeeded
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate13preSyncNeeded',
+    )
+
+  @culled.GET
+  def _getCulled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DObjectPrivate::culled'.
+    """
+    #  reads the data member bool QQuick3DObjectPrivate::culled
+    return self.uglySide.call('ritual_get_21QQuick3DObjectPrivate6culled')
+
+  @sharedResource.GET
+  def _getSharedResource(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DObjectPrivate::sharedResource'.
+    """
+    #  reads the data member bool QQuick3DObjectPrivate::sharedResource
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate14sharedResource',
+    )
+
+  @contentItem2d.GET
+  def _getContentItem2d(self) -> Optional[QQuick3DItem2D]:
+    """
+    Reads Qt's data member 'QQuick3DItem2D *
+    QQuick3DObjectPrivate::contentItem2d'.
+    """
+    #  reads the data member QQuick3DItem2D *
+    #      QQuick3DObjectPrivate::contentItem2d
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate13contentItem2d',
+    )
+    from . import QQuick3DItem2D
+    return QQuick3DItem2D._cuteAt(address)
+
+  @profilingId.GET
+  def _getProfilingId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DObjectPrivate::profilingId'.
+    """
+    #  reads the data member int QQuick3DObjectPrivate::profilingId
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DObjectPrivate11profilingId',
+    )
 
   def state(self) -> str:
     """
@@ -812,6 +1315,273 @@ class QQuick3DObjectPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changeListeners.SET
+  def _setChangeListeners(self, value: QList[ChangeListener]) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DObjectPrivate::ChangeListener>
+    QQuick3DObjectPrivate::changeListeners'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DObjectPrivate.ChangeListener](value)
+    if not isinstance(value, QList[QQuick3DObjectPrivate.ChangeListener]):
+      raise TypeException(
+          'changeListeners', value, QList[QQuick3DObjectPrivate.ChangeListener])
+    #  writes the data member QVector<QQuick3DObjectPrivate::ChangeListener>
+    #      QQuick3DObjectPrivate::changeListeners
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate15changeListeners',
+        self._valueOf(value),
+    )
+
+  @_stateGroup.SET
+  def _setStateGroup(self, value: QQuickStateGroup) -> None:
+    """
+    Writes Qt's data member 'QQuickStateGroup *
+    QQuick3DObjectPrivate::_stateGroup'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickStateGroup
+    if not isinstance(value, (QQuickStateGroup, NoneType)):
+      raise TypeException('_stateGroup', value, QQuickStateGroup, NoneType)
+    #  writes the data member QQuickStateGroup *
+    #      QQuick3DObjectPrivate::_stateGroup
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate11_stateGroup',
+        self._addressOf(value),
+    )
+
+  @dirtyAttributes.SET
+  def _setDirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuick3DObjectPrivate::dirtyAttributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dirtyAttributes', value, int)
+    #  writes the data member quint32 QQuick3DObjectPrivate::dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate15dirtyAttributes', value,
+    )
+
+  @nextDirtyItem.SET
+  def _setNextDirtyItem(self, value: QQuick3DObject) -> None:
+    """
+    Writes Qt's data member 'QQuick3DObject *
+    QQuick3DObjectPrivate::nextDirtyItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DObject, NoneType)):
+      raise TypeException('nextDirtyItem', value, QQuick3DObject, NoneType)
+    #  writes the data member QQuick3DObject *
+    #      QQuick3DObjectPrivate::nextDirtyItem
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate13nextDirtyItem',
+        self._addressOf(value),
+    )
+
+  @sceneRefCount.SET
+  def _setSceneRefCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DObjectPrivate::sceneRefCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sceneRefCount', value, int)
+    #  writes the data member int QQuick3DObjectPrivate::sceneRefCount
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate13sceneRefCount', value,
+    )
+
+  @parentItem.SET
+  def _setParentItem(self, value: QQuick3DObject) -> None:
+    """
+    Writes Qt's data member 'QQuick3DObject *
+    QQuick3DObjectPrivate::parentItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DObject, NoneType)):
+      raise TypeException('parentItem', value, QQuick3DObject, NoneType)
+    #  writes the data member QQuick3DObject *
+    #      QQuick3DObjectPrivate::parentItem
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate10parentItem',
+        self._addressOf(value),
+    )
+
+  @childItems.SET
+  def _setChildItems(self, value: QList[QQuick3DObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DObject *>
+    QQuick3DObjectPrivate::childItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DObject](value)
+    if not isinstance(value, QList[QQuick3DObject]):
+      raise TypeException('childItems', value, QList[QQuick3DObject])
+    #  writes the data member QList<QQuick3DObject *>
+    #      QQuick3DObjectPrivate::childItems
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate10childItems',
+        self._valueOf(value),
+    )
+
+  @subFocusItem.SET
+  def _setSubFocusItem(self, value: QQuick3DObject) -> None:
+    """
+    Writes Qt's data member 'QQuick3DObject *
+    QQuick3DObjectPrivate::subFocusItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQuick3DObject, NoneType)):
+      raise TypeException('subFocusItem', value, QQuick3DObject, NoneType)
+    #  writes the data member QQuick3DObject *
+    #      QQuick3DObjectPrivate::subFocusItem
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate12subFocusItem',
+        self._addressOf(value),
+    )
+
+  @spatialNode.SET
+  def _setSpatialNode(self, value: QSSGRenderGraphObject) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderGraphObject *
+    QQuick3DObjectPrivate::spatialNode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QSSGRenderGraphObject, NoneType)):
+      raise TypeException(
+          'spatialNode', value, QSSGRenderGraphObject, NoneType)
+    #  writes the data member QSSGRenderGraphObject *
+    #      QQuick3DObjectPrivate::spatialNode
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate11spatialNode',
+        self._addressOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: QSSGRenderGraphObject.Type) -> None:
+    """
+    Writes Qt's data member 'QQuick3DObjectPrivate::Type
+    QQuick3DObjectPrivate::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderGraphObject.Type):
+      raise TypeException('type', value, QSSGRenderGraphObject.Type)
+    #  writes the data member Type QQuick3DObjectPrivate::type
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate4type', value.value,
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuick3DObjectPrivate::FlagsT
+    QQuick3DObjectPrivate::flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member FlagsT QQuick3DObjectPrivate::flags
+    self.uglySide.call('ritual_set_21QQuick3DObjectPrivate5flags', value)
+
+  @secondaryUpdateRequested.SET
+  def _setSecondaryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DObjectPrivate::secondaryUpdateRequested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('secondaryUpdateRequested', value, bool)
+    #  writes the data member bool
+    #      QQuick3DObjectPrivate::secondaryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate24secondaryUpdateRequested',
+        value,
+    )
+
+  @componentComplete.SET
+  def _setComponentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DObjectPrivate::componentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('componentComplete', value, bool)
+    #  writes the data member bool QQuick3DObjectPrivate::componentComplete
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate17componentComplete', value,
+    )
+
+  @preSyncNeeded.SET
+  def _setPreSyncNeeded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DObjectPrivate::preSyncNeeded'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('preSyncNeeded', value, bool)
+    #  writes the data member bool QQuick3DObjectPrivate::preSyncNeeded
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate13preSyncNeeded', value,
+    )
+
+  @culled.SET
+  def _setCulled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DObjectPrivate::culled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('culled', value, bool)
+    #  writes the data member bool QQuick3DObjectPrivate::culled
+    self.uglySide.call('ritual_set_21QQuick3DObjectPrivate6culled', value)
+
+  @sharedResource.SET
+  def _setSharedResource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DObjectPrivate::sharedResource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sharedResource', value, bool)
+    #  writes the data member bool QQuick3DObjectPrivate::sharedResource
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate14sharedResource', value,
+    )
+
+  @contentItem2d.SET
+  def _setContentItem2d(self, value: QQuick3DItem2D) -> None:
+    """
+    Writes Qt's data member 'QQuick3DItem2D *
+    QQuick3DObjectPrivate::contentItem2d'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DItem2D
+    if not isinstance(value, (QQuick3DItem2D, NoneType)):
+      raise TypeException('contentItem2d', value, QQuick3DItem2D, NoneType)
+    #  writes the data member QQuick3DItem2D *
+    #      QQuick3DObjectPrivate::contentItem2d
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate13contentItem2d',
+        self._addressOf(value),
+    )
+
+  @profilingId.SET
+  def _setProfilingId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DObjectPrivate::profilingId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('profilingId', value, int)
+    #  writes the data member int QQuick3DObjectPrivate::profilingId
+    self.uglySide.call(
+        'ritual_set_21QQuick3DObjectPrivate11profilingId', value,
+    )
 
   @overload(str)
   def setState(self, state: str) -> None:

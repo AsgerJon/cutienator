@@ -58,6 +58,13 @@
     "ritual_ZN15QStringIterator21previousOrRawCodeUnitEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZN15QStringIteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN15QStringIteratorD1Ev": ["nothing", "address"],
+    "ritual_ZN15QStringIteratorC1ERKS_": ["address", "address"],
+    "ritual_get_15QStringIterator1i": ["address", "address"],
+    "ritual_set_15QStringIterator1i": ["nothing", "address", "address"],
+    "ritual_get_15QStringIterator3pos": ["address", "address"],
+    "ritual_set_15QStringIterator3pos": ["nothing", "address", "address"],
+    "ritual_get_15QStringIterator1e": ["address", "address"],
+    "ritual_set_15QStringIterator1e": ["nothing", "address", "address"]
   }
 }

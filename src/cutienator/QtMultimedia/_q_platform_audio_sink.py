@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
   can call so far, 14 names in all: 'metaObject', 'tr', 'start', 'stop',
   'reset', 'suspend', 'resume', 'bytesFree', 'setBufferSize', 'bufferSize',
   'processedUSecs', 'hasCallbackAPI', 'get', 'setRole'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformAudioSink that Python can read are attributes, 1 in all:
+  'elapsedTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -284,12 +288,33 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformAudioSink, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  elapsedTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elapsedTime.GET
+  def _getElapsedTime(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QPlatformAudioSink::elapsedTime' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformAudioSink. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QPlatformAudioSink::elapsedTime
+    address = self.uglySide.call(
+        'ritual_get_18QPlatformAudioSink11elapsedTime',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -344,6 +369,20 @@ class QPlatformAudioSink(QPlatformAudioEndpointBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @elapsedTime.SET
+  def _setElapsedTime(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QPlatformAudioSink::elapsedTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('elapsedTime', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QPlatformAudioSink::elapsedTime
+    self.uglySide.call(
+        'ritual_set_18QPlatformAudioSink11elapsedTime', self._valueOf(value),
+    )
 
   @overload(int)
   def setBufferSize(self, value: int) -> None:

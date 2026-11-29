@@ -111,3 +111,21 @@ void ritual_ZN25QQuickColorSpaceValueTypeD1Ev(
     QQuickColorSpaceValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickColorSpaceValueType::QQuickColorSpaceValueType()
+extern "C" Q_DECL_EXPORT
+QQuickColorSpaceValueType *ritual_ZN25QQuickColorSpaceValueTypeC1Ev() {
+  return new QQuickColorSpaceValueType();
+}
+
+//  QQuickColorSpaceValueType::QQuickColorSpaceValueType(const
+//      QQuickColorSpaceValueType &other)
+extern "C" Q_DECL_EXPORT
+QQuickColorSpaceValueType *ritual_ZN25QQuickColorSpaceValueTypeC1ERKS_(
+    const QQuickColorSpaceValueType *other) {
+  return new QQuickColorSpaceValueType(*other);
+}

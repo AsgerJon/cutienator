@@ -46,6 +46,15 @@
       "address", "address", "int", "int"
     ],
     "ritual_ZNK18QMetaMethodBuilder6d_funcEv": ["address", "address"],
-    "ritual_ZN18QMetaMethodBuilderD1Ev": ["nothing", "address"]
+    "ritual_ZN18QMetaMethodBuilderD1Ev": ["nothing", "address"],
+    "ritual_ZN18QMetaMethodBuilderC1ERKS_": ["address", "address"],
+    "ritual_get_18QMetaMethodBuilder5_mobj": ["address", "address"],
+    "ritual_set_18QMetaMethodBuilder5_mobj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QMetaMethodBuilder6_index": ["int", "address"],
+    "ritual_set_18QMetaMethodBuilder6_index": ["nothing", "address", "int"],
+    "ritual_get_18QMetaMethodBuilder5_type": ["int", "address"],
+    "ritual_set_18QMetaMethodBuilder5_type": ["nothing", "address", "int"]
   }
 }

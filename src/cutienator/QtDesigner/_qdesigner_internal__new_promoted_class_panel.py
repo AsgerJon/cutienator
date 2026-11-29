@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtWidgets import QGroupBox
 
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class NewPromotedClassPanel(QGroupBox):
@@ -44,7 +50,12 @@ class NewPromotedClassPanel(QGroupBox):
   'isPromotedHeaderLowerCase', 'setPromotedHeaderLowerCase', 'grabFocus',
   'chooseBaseClass', 'slotNameChanged', 'slotIncludeFileChanged', 'slotAdd',
   'slotReset', 'enableButtons'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's qdesigner_internal::NewPromotedClassPanel that Python can read are
+  attributes, 7 in all: 'm_promotedHeaderSuffix',
+  'm_promotedHeaderLowerCase', 'm_baseClassCombo', 'm_classNameEdit',
+  'm_includeFileEdit', 'm_globalIncludeCheckBox', 'm_addButton'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +110,126 @@ class NewPromotedClassPanel(QGroupBox):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::NewPromotedClassPanel, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_promotedHeaderSuffix = Field()
+  m_promotedHeaderLowerCase = Field()
+  m_baseClassCombo = Field()
+  m_classNameEdit = Field()
+  m_includeFileEdit = Field()
+  m_globalIncludeCheckBox = Field()
+  m_addButton = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_promotedHeaderSuffix.GET
+  def _getM_promotedHeaderSuffix(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderSuffix'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderSuffix
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel22m_promoted'
+        'HeaderSuffix',
+    )
+
+  @m_promotedHeaderLowerCase.GET
+  def _getM_promotedHeaderLowerCase(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderLowerCase'.
+    """
+    #  reads the data member bool qdesigner_internal::NewPromotedClassPanel::
+    #      m_promotedHeaderLowerCase
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel25m_promoted'
+        'HeaderLowerCase',
+    )
+
+  @m_baseClassCombo.GET
+  def _getM_baseClassCombo(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox *
+    qdesigner_internal::NewPromotedClassPanel::m_baseClassCombo'.
+    """
+    #  reads the data member QComboBox *
+    #      qdesigner_internal::NewPromotedClassPanel::m_baseClassCombo
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel16m_baseClas'
+        'sCombo',
+    )
+    from ..QtWidgets import QComboBox
+    return QComboBox._cuteAt(address)
+
+  @m_classNameEdit.GET
+  def _getM_classNameEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit *
+    qdesigner_internal::NewPromotedClassPanel::m_classNameEdit'.
+    """
+    #  reads the data member QLineEdit *
+    #      qdesigner_internal::NewPromotedClassPanel::m_classNameEdit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel15m_classNam'
+        'eEdit',
+    )
+    from ..QtWidgets import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @m_includeFileEdit.GET
+  def _getM_includeFileEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit *
+    qdesigner_internal::NewPromotedClassPanel::m_includeFileEdit'.
+    """
+    #  reads the data member QLineEdit *
+    #      qdesigner_internal::NewPromotedClassPanel::m_includeFileEdit
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel17m_includeF'
+        'ileEdit',
+    )
+    from ..QtWidgets import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @m_globalIncludeCheckBox.GET
+  def _getM_globalIncludeCheckBox(self) -> Optional[QCheckBox]:
+    """
+    Reads Qt's data member 'QCheckBox *
+    qdesigner_internal::NewPromotedClassPanel::m_globalIncludeCheckBox'.
+    """
+    #  reads the data member QCheckBox *
+    #      qdesigner_internal::NewPromotedClassPanel::m_globalIncludeCheckBox
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel23m_globalIn'
+        'cludeCheckBox',
+    )
+    from ..QtWidgets import QCheckBox
+    return QCheckBox._cuteAt(address)
+
+  @m_addButton.GET
+  def _getM_addButton(self) -> Optional[QPushButton]:
+    """
+    Reads Qt's data member 'QPushButton *
+    qdesigner_internal::NewPromotedClassPanel::m_addButton'.
+    """
+    #  reads the data member QPushButton *
+    #      qdesigner_internal::NewPromotedClassPanel::m_addButton
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21NewPromotedClassPanel11m_addButto'
+        'n',
+    )
+    from ..QtWidgets import QPushButton
+    return QPushButton._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -171,6 +296,132 @@ class NewPromotedClassPanel(QGroupBox):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_promotedHeaderSuffix.SET
+  def _setM_promotedHeaderSuffix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderSuffix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_promotedHeaderSuffix', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderSuffix
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel22m_promoted'
+        'HeaderSuffix',
+        value,
+    )
+
+  @m_promotedHeaderLowerCase.SET
+  def _setM_promotedHeaderLowerCase(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderLowerCase'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_promotedHeaderLowerCase', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::NewPromotedClassPanel::
+    #      m_promotedHeaderLowerCase
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel25m_promoted'
+        'HeaderLowerCase',
+        value,
+    )
+
+  @m_baseClassCombo.SET
+  def _setM_baseClassCombo(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox *
+    qdesigner_internal::NewPromotedClassPanel::m_baseClassCombo'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('m_baseClassCombo', value, QComboBox, NoneType)
+    #  writes the data member QComboBox *
+    #      qdesigner_internal::NewPromotedClassPanel::m_baseClassCombo
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel16m_baseClas'
+        'sCombo',
+        self._addressOf(value),
+    )
+
+  @m_classNameEdit.SET
+  def _setM_classNameEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit *
+    qdesigner_internal::NewPromotedClassPanel::m_classNameEdit'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('m_classNameEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit *
+    #      qdesigner_internal::NewPromotedClassPanel::m_classNameEdit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel15m_classNam'
+        'eEdit',
+        self._addressOf(value),
+    )
+
+  @m_includeFileEdit.SET
+  def _setM_includeFileEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit *
+    qdesigner_internal::NewPromotedClassPanel::m_includeFileEdit'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('m_includeFileEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit *
+    #      qdesigner_internal::NewPromotedClassPanel::m_includeFileEdit
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel17m_includeF'
+        'ileEdit',
+        self._addressOf(value),
+    )
+
+  @m_globalIncludeCheckBox.SET
+  def _setM_globalIncludeCheckBox(self, value: QCheckBox) -> None:
+    """
+    Writes Qt's data member 'QCheckBox *
+    qdesigner_internal::NewPromotedClassPanel::m_globalIncludeCheckBox'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QCheckBox
+    if not isinstance(value, (QCheckBox, NoneType)):
+      raise TypeException(
+          'm_globalIncludeCheckBox', value, QCheckBox, NoneType)
+    #  writes the data member QCheckBox *
+    #      qdesigner_internal::NewPromotedClassPanel::m_globalIncludeCheckBox
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel23m_globalIn'
+        'cludeCheckBox',
+        self._addressOf(value),
+    )
+
+  @m_addButton.SET
+  def _setM_addButton(self, value: QPushButton) -> None:
+    """
+    Writes Qt's data member 'QPushButton *
+    qdesigner_internal::NewPromotedClassPanel::m_addButton'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QPushButton
+    if not isinstance(value, (QPushButton, NoneType)):
+      raise TypeException('m_addButton', value, QPushButton, NoneType)
+    #  writes the data member QPushButton *
+    #      qdesigner_internal::NewPromotedClassPanel::m_addButton
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21NewPromotedClassPanel11m_addButto'
+        'n',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setPromotedHeaderSuffix(self, s: str) -> None:

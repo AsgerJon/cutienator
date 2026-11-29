@@ -592,3 +592,57 @@ void ritual_ZN14QQuickProfiler18pixmapCountChangedILN23QQmlProfilerDefinitions15
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  reads the data member QElapsedTimer QQuickProfiler::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_14QQuickProfiler7m_timer(QQuickProfiler *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer QQuickProfiler::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickProfiler7m_timer(
+    QQuickProfiler *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member QList<QQuickProfilerData> QQuickProfiler::m_data
+extern "C" Q_DECL_EXPORT
+QList<QQuickProfilerData> *ritual_get_14QQuickProfiler6m_data(
+    QQuickProfiler *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QQuickProfilerData> QQuickProfiler::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickProfiler6m_data(
+    QQuickProfiler *self,
+    const QList<QQuickProfilerData> *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member QQuickProfilerSceneGraphData
+//      QQuickProfiler::m_sceneGraphData
+extern "C" Q_DECL_EXPORT
+QQuickProfilerSceneGraphData *ritual_get_14QQuickProfiler16m_sceneGraphData(
+    QQuickProfiler *self) {
+  return &self->m_sceneGraphData;
+}
+
+//  writes the data member QQuickProfilerSceneGraphData
+//      QQuickProfiler::m_sceneGraphData
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickProfiler16m_sceneGraphData(
+    QQuickProfiler *self,
+    const QQuickProfilerSceneGraphData *value) {
+  self->m_sceneGraphData = *value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

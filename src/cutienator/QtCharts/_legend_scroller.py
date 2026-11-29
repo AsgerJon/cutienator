@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -63,7 +65,10 @@ class LegendScroller(QLegend, Scroller):
   'offset', 'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent', 'hoverEnterEvent', 'hoverMoveEvent',
   'hoverLeaveEvent', 'handleInteractiveChanged', 'updateForResizerChange',
-  'handleDetached'. It can be made from Python, in 1 way; see '__init__'.
+  'handleDetached'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's LegendScroller that Python can read are attributes, 3
+  in all: 'm_forwardMouseEvents', 'm_forwardHoverEvents',
+  'm_cachedShouldShowMoveEvents'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +173,52 @@ class LegendScroller(QLegend, Scroller):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LegendScroller, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_forwardMouseEvents = Field()
+  m_forwardHoverEvents = Field()
+  m_cachedShouldShowMoveEvents = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_forwardMouseEvents.GET
+  def _getM_forwardMouseEvents(self) -> bool:
+    """
+    Reads Qt's data member 'bool LegendScroller::m_forwardMouseEvents'.
+    """
+    #  reads the data member bool LegendScroller::m_forwardMouseEvents
+    return self.uglySide.call(
+        'ritual_get_14LegendScroller20m_forwardMouseEvents',
+    )
+
+  @m_forwardHoverEvents.GET
+  def _getM_forwardHoverEvents(self) -> bool:
+    """
+    Reads Qt's data member 'bool LegendScroller::m_forwardHoverEvents'.
+    """
+    #  reads the data member bool LegendScroller::m_forwardHoverEvents
+    return self.uglySide.call(
+        'ritual_get_14LegendScroller20m_forwardHoverEvents',
+    )
+
+  @m_cachedShouldShowMoveEvents.GET
+  def _getM_cachedShouldShowMoveEvents(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    LegendScroller::m_cachedShouldShowMoveEvents'.
+    """
+    #  reads the data member bool
+    #      LegendScroller::m_cachedShouldShowMoveEvents
+    return self.uglySide.call(
+        'ritual_get_14LegendScroller28m_cachedShouldShowMoveEvents',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -216,6 +261,47 @@ class LegendScroller(QLegend, Scroller):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_forwardMouseEvents.SET
+  def _setM_forwardMouseEvents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool LegendScroller::m_forwardMouseEvents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_forwardMouseEvents', value, bool)
+    #  writes the data member bool LegendScroller::m_forwardMouseEvents
+    self.uglySide.call(
+        'ritual_set_14LegendScroller20m_forwardMouseEvents', value,
+    )
+
+  @m_forwardHoverEvents.SET
+  def _setM_forwardHoverEvents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool LegendScroller::m_forwardHoverEvents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_forwardHoverEvents', value, bool)
+    #  writes the data member bool LegendScroller::m_forwardHoverEvents
+    self.uglySide.call(
+        'ritual_set_14LegendScroller20m_forwardHoverEvents', value,
+    )
+
+  @m_cachedShouldShowMoveEvents.SET
+  def _setM_cachedShouldShowMoveEvents(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    LegendScroller::m_cachedShouldShowMoveEvents'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cachedShouldShowMoveEvents', value, bool)
+    #  writes the data member bool
+    #      LegendScroller::m_cachedShouldShowMoveEvents
+    self.uglySide.call(
+        'ritual_set_14LegendScroller28m_cachedShouldShowMoveEvents', value,
+    )
 
   @overload(QPointF)
   def setOffset(self, point: QPointF) -> None:

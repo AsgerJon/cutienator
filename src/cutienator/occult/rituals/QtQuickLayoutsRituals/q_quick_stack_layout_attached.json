@@ -42,6 +42,20 @@
     ],
     "ritual_ZN25QQuickStackLayoutAttached13layoutChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QQuickStackLayoutAttached7m_index": ["int", "address"],
+    "ritual_set_25QQuickStackLayoutAttached7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickStackLayoutAttached15m_isCurrentItem": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickStackLayoutAttached15m_isCurrentItem": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickStackLayoutAttached8m_layout": ["address", "address"],
+    "ritual_set_25QQuickStackLayoutAttached8m_layout": [
+      "nothing", "address", "address"
     ]
   }
 }

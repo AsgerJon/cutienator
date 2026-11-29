@@ -14,3 +14,131 @@ void ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetailsD1Ev(
     Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qrect.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::ViewportCame
+//      raAreaDetails()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetailsC1Ev() {
+  return new Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails();
+}
+
+//  Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::ViewportCame
+//      raAreaDetails(const
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *ritual_ZN10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetailsC1ERKS2_(
+    const Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *other) {
+  return new Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails(
+      *other);
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::cameraId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8cameraId(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
+  return &self->cameraId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::cameraId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8cameraId(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self,
+    const Qt3DCore::QNodeId *value) {
+  self->cameraId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId Qt3DRender::Render::PickingUtils:
+//      :ViewportCameraAreaDetails::viewportNodeId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails14viewportNodeId(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
+  return &self->viewportNodeId;
+}
+
+//  writes the data member Qt3DCore::QNodeId Qt3DRender::Render::PickingUtils
+//      ::ViewportCameraAreaDetails::viewportNodeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails14viewportNodeId(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self,
+    const Qt3DCore::QNodeId *value) {
+  self->viewportNodeId = *value;
+}
+
+//  reads the data member QRectF
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::viewport
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8viewport(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
+  return &self->viewport;
+}
+
+//  writes the data member QRectF
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::viewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails8viewport(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self,
+    const QRectF *value) {
+  self->viewport = *value;
+}
+
+//  reads the data member QSize
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::area
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails4area(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
+  return &self->area;
+}
+
+//  writes the data member QSize
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::area
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails4area(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self,
+    const QSize *value) {
+  self->area = *value;
+}
+
+//  reads the data member QSurface *
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::surface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails7surface(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
+  return self->surface;
+}
+
+//  writes the data member QSurface *
+//      Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails::surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails7surface(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self,
+    QSurface *value) {
+  self->surface = value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector Qt3DRender::Render::Picking
+//      Utils::ViewportCameraAreaDetails::layersFilters
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails13layersFilters(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self) {
+  return &self->layersFilters;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector Qt3DRender::Render::Pickin
+//      gUtils::ViewportCameraAreaDetails::layersFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12PickingUtils25ViewportCameraAreaDetails13layersFilters(
+    Qt3DRender::Render::PickingUtils::ViewportCameraAreaDetails *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->layersFilters = *value;
+}

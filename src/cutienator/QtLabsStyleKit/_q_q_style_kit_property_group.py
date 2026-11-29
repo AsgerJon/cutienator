@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags
 from ..QtCore import QObject
@@ -42,7 +44,10 @@ class QQStyleKitPropertyGroup(QObject):
   Python can call so far, 7 names in all: 'metaObject', 'propertyPathId',
   'isControlProperties', 'controlProperties', 'pathFlags',
   'shouldEmitLocally', 'shouldEmitGlobally'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQStyleKitPropertyGroup that Python can read are
+  attributes, 2 in all: 'm_groupSpace', 'm_pathFlags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +121,47 @@ class QQStyleKitPropertyGroup(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitPropertyGroup, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_groupSpace = Field()
+  m_pathFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_groupSpace.GET
+  def _getM_groupSpace(self) -> QQStyleKitPropertyGroupSpace:
+    """
+    Reads Qt's data member 'QQStyleKitPropertyGroupSpace
+    QQStyleKitPropertyGroup::m_groupSpace' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQStyleKitPropertyGroup. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQStyleKitPropertyGroupSpace
+    #      QQStyleKitPropertyGroup::m_groupSpace
+    address = self.uglySide.call(
+        'ritual_get_23QQStyleKitPropertyGroup12m_groupSpace',
+    )
+    from . import QQStyleKitPropertyGroupSpace
+    return QQStyleKitPropertyGroupSpace._cuteInside(address, self)
+
+  @m_pathFlags.GET
+  def _getM_pathFlags(self) -> QQSK.PropertyPathFlags:
+    """
+    Reads Qt's data member 'QQSK::PropertyPathFlags
+    QQStyleKitPropertyGroup::m_pathFlags'.
+    """
+    #  reads the data member QQSK::PropertyPathFlags
+    #      QQStyleKitPropertyGroup::m_pathFlags
+    return QQSK.PropertyPathFlags(self.uglySide.call(
+        'ritual_get_23QQStyleKitPropertyGroup11m_pathFlags',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -240,6 +280,39 @@ class QQStyleKitPropertyGroup(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_groupSpace.SET
+  def _setM_groupSpace(self, value: QQStyleKitPropertyGroupSpace) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitPropertyGroupSpace
+    QQStyleKitPropertyGroup::m_groupSpace'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQStyleKitPropertyGroupSpace
+    if not isinstance(value, QQStyleKitPropertyGroupSpace):
+      raise TypeException(
+          'm_groupSpace', value, QQStyleKitPropertyGroupSpace)
+    #  writes the data member QQStyleKitPropertyGroupSpace
+    #      QQStyleKitPropertyGroup::m_groupSpace
+    self.uglySide.call(
+        'ritual_set_23QQStyleKitPropertyGroup12m_groupSpace',
+        self._valueOf(value),
+    )
+
+  @m_pathFlags.SET
+  def _setM_pathFlags(self, value: QQSK.PropertyPathFlags) -> None:
+    """
+    Writes Qt's data member 'QQSK::PropertyPathFlags
+    QQStyleKitPropertyGroup::m_pathFlags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQSK.PropertyPathFlags):
+      raise TypeException('m_pathFlags', value, QQSK.PropertyPathFlags)
+    #  writes the data member QQSK::PropertyPathFlags
+    #      QQStyleKitPropertyGroup::m_pathFlags
+    self.uglySide.call(
+        'ritual_set_23QQStyleKitPropertyGroup11m_pathFlags', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

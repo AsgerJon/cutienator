@@ -8,6 +8,8 @@
     "ritual_ZN26QItemSelectionModelForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QItemSelectionModelForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QItemSelectionModelForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QItemSelectionModelForeignC1Ev": ["address"],
+    "ritual_ZN26QItemSelectionModelForeignC1ERKS_": ["address", "address"]
   }
 }

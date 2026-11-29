@@ -63,3 +63,84 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QPlaceSupplierPrivateD1Ev(QPlaceSupplierPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qurl.h>
+#include <QtLocation/qplaceicon.h>
+
+//  QPlaceSupplierPrivate::QPlaceSupplierPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceSupplierPrivate *ritual_ZN21QPlaceSupplierPrivateC1Ev() {
+  return new QPlaceSupplierPrivate();
+}
+
+//  QPlaceSupplierPrivate::QPlaceSupplierPrivate(const QPlaceSupplierPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlaceSupplierPrivate *ritual_ZN21QPlaceSupplierPrivateC1ERKS_(
+    const QPlaceSupplierPrivate *other) {
+  return new QPlaceSupplierPrivate(*other);
+}
+
+//  reads the data member QString QPlaceSupplierPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QPlaceSupplierPrivate4name(
+    QPlaceSupplierPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QPlaceSupplierPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceSupplierPrivate4name(
+    QPlaceSupplierPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QPlaceSupplierPrivate::supplierId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QPlaceSupplierPrivate10supplierId(
+    QPlaceSupplierPrivate *self) {
+  return new QString(self->supplierId);
+}
+
+//  writes the data member QString QPlaceSupplierPrivate::supplierId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceSupplierPrivate10supplierId(
+    QPlaceSupplierPrivate *self,
+    const QString *value) {
+  self->supplierId = *value;
+}
+
+//  reads the data member QUrl QPlaceSupplierPrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_21QPlaceSupplierPrivate3url(QPlaceSupplierPrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QPlaceSupplierPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceSupplierPrivate3url(
+    QPlaceSupplierPrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QPlaceIcon QPlaceSupplierPrivate::icon
+extern "C" Q_DECL_EXPORT
+QPlaceIcon *ritual_get_21QPlaceSupplierPrivate4icon(
+    QPlaceSupplierPrivate *self) {
+  return &self->icon;
+}
+
+//  writes the data member QPlaceIcon QPlaceSupplierPrivate::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlaceSupplierPrivate4icon(
+    QPlaceSupplierPrivate *self,
+    const QPlaceIcon *value) {
+  self->icon = *value;
+}

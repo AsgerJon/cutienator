@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtDBus import QDBusConnection, QDBusObjectPath
@@ -42,7 +46,9 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QSpiObjectReference yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QSpiObjectReference that
+  Python can read are attributes, 2 in all: 'service', 'path'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +60,7 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -93,6 +99,13 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpiObjectReference, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  service = Field()
+  path = Field()
 
   #  Virtual Variables
 
@@ -100,9 +113,55 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @service.GET
+  def _getService(self) -> str:
+    """
+    Reads Qt's data member 'QString QSpiObjectReference::service'.
+    """
+    #  reads the data member QString QSpiObjectReference::service
+    return self.uglySide.call('ritual_get_19QSpiObjectReference7service')
+
+  @path.GET
+  def _getPath(self) -> QDBusObjectPath:
+    """
+    Reads Qt's data member 'QDBusObjectPath QSpiObjectReference::path' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSpiObjectReference. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDBusObjectPath QSpiObjectReference::path
+    address = self.uglySide.call('ritual_get_19QSpiObjectReference4path')
+    from ..QtDBus import QDBusObjectPath
+    return QDBusObjectPath._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @service.SET
+  def _setService(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSpiObjectReference::service'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('service', value, str)
+    #  writes the data member QString QSpiObjectReference::service
+    self.uglySide.call('ritual_set_19QSpiObjectReference7service', value)
+
+  @path.SET
+  def _setPath(self, value: QDBusObjectPath) -> None:
+    """
+    Writes Qt's data member 'QDBusObjectPath QSpiObjectReference::path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtDBus import QDBusObjectPath
+    if not isinstance(value, QDBusObjectPath):
+      raise TypeException('path', value, QDBusObjectPath)
+    #  writes the data member QDBusObjectPath QSpiObjectReference::path
+    self.uglySide.call(
+        'ritual_set_19QSpiObjectReference4path', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +170,18 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSpiObjectReference:
+    """
+    Gives a new QSpiObjectReference made by Qt's copy constructor: a C++
+    QSpiObjectReference of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSpiObjectReference(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpiObjectReference:
+    """As '__copy__': C++ copies a QSpiObjectReference whole."""
+    return QSpiObjectReference(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +221,29 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
         self._valueOf(connection), self._valueOf(path),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QSpiObjectReference) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSpiObjectReference::QSpiObjectReference(const QSpiObjectReference
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qspiobjectreference.html#QSpiObjectReference
+
+    Parameters
+    ----------
+
+    other : QSpiObjectReference
+      Passed on as a value: Qt reads the C++ QSpiObjectReference, which stays
+      Python's own.
+    """
+    #  QSpiObjectReference::QSpiObjectReference(const QSpiObjectReference
+    #      &other)
+    self._noteCreation(QSpiObjectReference, lambda: Rituals.call(
+        'ritual_ZN19QSpiObjectReferenceC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,3 +263,18 @@ class QSpiObjectReference(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QSpiObjectReference>': the list of QSpiObjectReference, which
+#  'QList[QSpiObjectReference]' gives. It is made here, so that there is one
+#  as soon as there can be a QSpiObjectReference. Qt has a name of its own
+#  for it.
+QSpiObjectReferenceArray = QList.createKind(
+    QSpiObjectReference, 'value',
+    name='QSpiObjectReferenceArray',
+    make='ritual_list_make_QSpiObjectReference',
+    add='ritual_list_add_QSpiObjectReference',
+    size='ritual_list_size_QSpiObjectReference',
+    at='ritual_list_at_QSpiObjectReference',
+    drop='ritual_list_drop_QSpiObjectReference',
+)

@@ -123,3 +123,48 @@ void ritual_own_ZN8Qt3DCore17QAspectJobPrivate9postFrameEPNS_14QAspectManagerE(
     Qt3DCore::QAspectManager *aspectManager) {
   self->Qt3DCore::QAspectJobPrivate::postFrame(aspectManager);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/6.12.0/Qt3DCore/private/qsysteminformationservice_p_p.h>
+#include <QtCore/qstring.h>
+
+//  Qt3DCore::QAspectJobPrivate::QAspectJobPrivate(const
+//      Qt3DCore::QAspectJobPrivate &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectJobPrivate *ritual_ZN8Qt3DCore17QAspectJobPrivateC1ERKS0_(
+    const Qt3DCore::QAspectJobPrivate *other) {
+  return new CuteQt3DCore_QAspectJobPrivate(*other);
+}
+
+//  reads the data member JobId Qt3DCore::QAspectJobPrivate::m_jobId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::JobId *ritual_get_8Qt3DCore17QAspectJobPrivate7m_jobId(
+    Qt3DCore::QAspectJobPrivate *self) {
+  return &self->m_jobId;
+}
+
+//  writes the data member JobId Qt3DCore::QAspectJobPrivate::m_jobId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAspectJobPrivate7m_jobId(
+    Qt3DCore::QAspectJobPrivate *self,
+    const Qt3DCore::JobId *value) {
+  self->m_jobId = *value;
+}
+
+//  reads the data member QString Qt3DCore::QAspectJobPrivate::m_jobName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8Qt3DCore17QAspectJobPrivate9m_jobName(
+    Qt3DCore::QAspectJobPrivate *self) {
+  return new QString(self->m_jobName);
+}
+
+//  writes the data member QString Qt3DCore::QAspectJobPrivate::m_jobName
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QAspectJobPrivate9m_jobName(
+    Qt3DCore::QAspectJobPrivate *self,
+    const QString *value) {
+  self->m_jobName = *value;
+}

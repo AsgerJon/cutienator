@@ -15,6 +15,41 @@
     "ritual_ZNK29QQuick3DRenderPassTargetBlend16toRhiTargetBlendEv": [
       "address", "address"
     ],
-    "ritual_ZN29QQuick3DRenderPassTargetBlendD1Ev": ["nothing", "address"]
+    "ritual_ZN29QQuick3DRenderPassTargetBlendD1Ev": ["nothing", "address"],
+    "ritual_ZN29QQuick3DRenderPassTargetBlendC1ERKS_": ["address", "address"],
+    "ritual_get_29QQuick3DRenderPassTargetBlend10colorWrite": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuick3DRenderPassTargetBlend10colorWrite": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend6enable": ["bool", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend6enable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend8srcColor": ["int", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend8srcColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend8dstColor": ["int", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend8dstColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend7opColor": ["int", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend7opColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend8srcAlpha": ["int", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend8srcAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend8dstAlpha": ["int", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend8dstAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DRenderPassTargetBlend7opAlpha": ["int", "address"],
+    "ritual_set_29QQuick3DRenderPassTargetBlend7opAlpha": [
+      "nothing", "address", "int"
+    ]
   }
 }

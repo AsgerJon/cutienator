@@ -43,3 +43,24 @@ void ritual_own_ZN10Qt3DRender6Render20RenderTargetSelector16syncFromFrontEndEPK
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::RenderTargetSelector::m_renderTargetUuid
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render20RenderTargetSelector18m_renderTargetUuid(
+    Qt3DRender::Render::RenderTargetSelector *self) {
+  return &self->m_renderTargetUuid;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::RenderTargetSelector::m_renderTargetUuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render20RenderTargetSelector18m_renderTargetUuid(
+    Qt3DRender::Render::RenderTargetSelector *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_renderTargetUuid = *value;
+}

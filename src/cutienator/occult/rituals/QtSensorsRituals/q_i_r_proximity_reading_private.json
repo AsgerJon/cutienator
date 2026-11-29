@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN26QIRProximityReadingPrivateC1Ev": ["address"],
-    "ritual_ZN26QIRProximityReadingPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QIRProximityReadingPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QIRProximityReadingPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QIRProximityReadingPrivate11reflectance": [
+      "double", "address"
+    ],
+    "ritual_set_26QIRProximityReadingPrivate11reflectance": [
+      "nothing", "address", "double"
+    ]
   }
 }

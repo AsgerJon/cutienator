@@ -54,3 +54,48 @@ QGrpcInterceptionContext *ritual_ZN24QGrpcInterceptionContextC1ERK20QAbstractGrp
     QGrpcOperationContext *context) {
   return new QGrpcInterceptionContext(*channel, *context);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const quint32 QGrpcInterceptionContext::m_version
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_24QGrpcInterceptionContext9m_version(
+    QGrpcInterceptionContext *self) {
+  return self->m_version;
+}
+
+//  reads the data member const QAbstractGrpcChannel *
+//      QGrpcInterceptionContext::m_channel
+extern "C" Q_DECL_EXPORT
+const QAbstractGrpcChannel *ritual_get_24QGrpcInterceptionContext9m_channel(
+    QGrpcInterceptionContext *self) {
+  return self->m_channel;
+}
+
+//  writes the data member const QAbstractGrpcChannel *
+//      QGrpcInterceptionContext::m_channel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGrpcInterceptionContext9m_channel(
+    QGrpcInterceptionContext *self,
+    const QAbstractGrpcChannel *value) {
+  self->m_channel = value;
+}
+
+//  reads the data member QGrpcOperationContext *
+//      QGrpcInterceptionContext::m_operationContext
+extern "C" Q_DECL_EXPORT
+QGrpcOperationContext *ritual_get_24QGrpcInterceptionContext18m_operationContext(
+    QGrpcInterceptionContext *self) {
+  return self->m_operationContext;
+}
+
+//  writes the data member QGrpcOperationContext *
+//      QGrpcInterceptionContext::m_operationContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QGrpcInterceptionContext18m_operationContext(
+    QGrpcInterceptionContext *self,
+    QGrpcOperationContext *value) {
+  self->m_operationContext = value;
+}

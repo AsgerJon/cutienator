@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QAnimationDriver
@@ -48,7 +50,9 @@ class QDefaultAnimationDriver(QAnimationDriver):
   Every function of Qt's QDefaultAnimationDriver that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'timerEvent',
   'startTimer', 'stopTimer'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDefaultAnimationDriver that Python can read are attributes, 1 in all:
+  'm_unified_timer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +111,32 @@ class QDefaultAnimationDriver(QAnimationDriver):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDefaultAnimationDriver, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_unified_timer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unified_timer.GET
+  def _getM_unified_timer(self) -> Optional[QUnifiedTimer]:
+    """
+    Reads Qt's data member 'QUnifiedTimer *
+    QDefaultAnimationDriver::m_unified_timer'.
+    """
+    #  reads the data member QUnifiedTimer *
+    #      QDefaultAnimationDriver::m_unified_timer
+    address = self.uglySide.call(
+        'ritual_get_23QDefaultAnimationDriver15m_unified_timer',
+    )
+    from . import QUnifiedTimer
+    return QUnifiedTimer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -139,6 +163,23 @@ class QDefaultAnimationDriver(QAnimationDriver):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unified_timer.SET
+  def _setM_unified_timer(self, value: QUnifiedTimer) -> None:
+    """
+    Writes Qt's data member 'QUnifiedTimer *
+    QDefaultAnimationDriver::m_unified_timer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QUnifiedTimer
+    if not isinstance(value, (QUnifiedTimer, NoneType)):
+      raise TypeException('m_unified_timer', value, QUnifiedTimer, NoneType)
+    #  writes the data member QUnifiedTimer *
+    #      QDefaultAnimationDriver::m_unified_timer
+    self.uglySide.call(
+        'ritual_set_23QDefaultAnimationDriver15m_unified_timer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

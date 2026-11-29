@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +39,8 @@ class QQmlMicrophonePermission(QObject):
   Every function of Qt's QQmlMicrophonePermission that has a ritual and that
   Python can call so far, 2 names in all: 'metaObject', 'status'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQmlMicrophonePermission that Python can
+  read are attributes, 1 in all: 'm_permission'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,9 +53,9 @@ class QQmlMicrophonePermission(QObject):
   What has no ritual
   ------------------
 
-  5 of the 9 functions Qt declares: 2 not a gap; 2 leans on
-  'QQmlMicrophonePermission; 1 cannot be called and cannot be called through
-  the meta-object and cannot be copied.
+  6 of the 10 functions Qt declares: 3 leans on 'QQmlMicrophonePermission; 2
+  not a gap; 1 cannot be called and cannot be called through the meta-object
+  and cannot be copied.
 
   What to expect
   --------------
@@ -68,7 +72,7 @@ class QQmlMicrophonePermission(QObject):
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQmlMicrophonePermission that has no cute function yet,
-    'request', 'statusChanged', holds a function that raises
+    '__init__', 'request', 'statusChanged', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -94,12 +98,34 @@ class QQmlMicrophonePermission(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlMicrophonePermission, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_permission = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_permission.GET
+  def _getM_permission(self) -> QMicrophonePermission:
+    """
+    Reads Qt's data member 'QMicrophonePermission
+    QQmlMicrophonePermission::m_permission' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlMicrophonePermission. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMicrophonePermission
+    #      QQmlMicrophonePermission::m_permission
+    address = self.uglySide.call(
+        'ritual_get_24QQmlMicrophonePermission12m_permission',
+    )
+    from ..QtCore import QMicrophonePermission
+    return QMicrophonePermission._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -148,6 +174,23 @@ class QQmlMicrophonePermission(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_permission.SET
+  def _setM_permission(self, value: QMicrophonePermission) -> None:
+    """
+    Writes Qt's data member 'QMicrophonePermission
+    QQmlMicrophonePermission::m_permission'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMicrophonePermission
+    if not isinstance(value, QMicrophonePermission):
+      raise TypeException('m_permission', value, QMicrophonePermission)
+    #  writes the data member QMicrophonePermission
+    #      QQmlMicrophonePermission::m_permission
+    self.uglySide.call(
+        'ritual_set_24QQmlMicrophonePermission12m_permission',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,6 +202,21 @@ class QQmlMicrophonePermission(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQmlMicrophonePermission::QQmlMicrophonePermission()': leans on
+    'QQmlMicrophonePermission::qt_metacall(QMetaObject::Call, int, void**)',
+    which Qt's source does not mark for use from outside Qt and has no code
+    for that could be taken.
+    """
+    raise NotImplementedError(
+        "'QQmlMicrophonePermission.__init__' has no cute function yet. Qt's "
+        "'QQmlMicrophonePermission::QQmlMicrophonePermission()': leans on "
+        "'QQmlMicrophonePermission::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

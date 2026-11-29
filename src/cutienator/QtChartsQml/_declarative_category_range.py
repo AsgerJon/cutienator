@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class DeclarativeCategoryRange(QObject):
   Every function of Qt's DeclarativeCategoryRange that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'endValue',
   'setEndValue', 'label', 'setLabel'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's DeclarativeCategoryRange that
+  Python can read are attributes, 2 in all: 'm_endValue', 'm_label'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +140,39 @@ class DeclarativeCategoryRange(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeCategoryRange, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_endValue = Field()
+  m_label = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_endValue.GET
+  def _getM_endValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal DeclarativeCategoryRange::m_endValue'.
+    """
+    #  reads the data member qreal DeclarativeCategoryRange::m_endValue
+    return self.uglySide.call(
+        'ritual_get_24DeclarativeCategoryRange10m_endValue',
+    )
+
+  @m_label.GET
+  def _getM_label(self) -> str:
+    """
+    Reads Qt's data member 'QString DeclarativeCategoryRange::m_label'.
+    """
+    #  reads the data member QString DeclarativeCategoryRange::m_label
+    return self.uglySide.call(
+        'ritual_get_24DeclarativeCategoryRange7m_label',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -168,6 +199,32 @@ class DeclarativeCategoryRange(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_endValue.SET
+  def _setM_endValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal DeclarativeCategoryRange::m_endValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_endValue', value, int, float)
+    #  writes the data member qreal DeclarativeCategoryRange::m_endValue
+    self.uglySide.call(
+        'ritual_set_24DeclarativeCategoryRange10m_endValue', value,
+    )
+
+  @m_label.SET
+  def _setM_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DeclarativeCategoryRange::m_label'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_label', value, str)
+    #  writes the data member QString DeclarativeCategoryRange::m_label
+    self.uglySide.call(
+        'ritual_set_24DeclarativeCategoryRange7m_label', value,
+    )
 
   @overload(float)
   def setEndValue(self, endValue: float) -> None:

@@ -60,3 +60,25 @@ long long *ritual_ZN28QQuickProfilerSceneGraphData7timingsILN23QQmlProfilerDefin
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData()
+extern "C" Q_DECL_EXPORT
+QQuickProfilerSceneGraphData *ritual_ZN28QQuickProfilerSceneGraphDataC1Ev() {
+  return new QQuickProfilerSceneGraphData();
+}
+
+//  QQuickProfilerSceneGraphData::QQuickProfilerSceneGraphData(const
+//      QQuickProfilerSceneGraphData &other)
+extern "C" Q_DECL_EXPORT
+QQuickProfilerSceneGraphData *ritual_ZN28QQuickProfilerSceneGraphDataC1ERKS_(
+    const QQuickProfilerSceneGraphData *other) {
+  return new QQuickProfilerSceneGraphData(*other);
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

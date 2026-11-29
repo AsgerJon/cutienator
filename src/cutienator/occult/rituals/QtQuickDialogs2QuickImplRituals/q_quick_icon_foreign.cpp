@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QQuickIconForeignD1Ev(QQuickIconForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickIconForeign::QQuickIconForeign()
+extern "C" Q_DECL_EXPORT
+QQuickIconForeign *ritual_ZN17QQuickIconForeignC1Ev() {
+  return new QQuickIconForeign();
+}
+
+//  QQuickIconForeign::QQuickIconForeign(const QQuickIconForeign &other)
+extern "C" Q_DECL_EXPORT
+QQuickIconForeign *ritual_ZN17QQuickIconForeignC1ERKS_(
+    const QQuickIconForeign *other) {
+  return new QQuickIconForeign(*other);
+}

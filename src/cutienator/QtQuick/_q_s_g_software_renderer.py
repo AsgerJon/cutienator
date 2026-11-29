@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,10 @@ class QSGSoftwareRenderer(QSGAbstractSoftwareRenderer):
   Every function of Qt's QSGSoftwareRenderer that has a ritual and that
   Python can call so far, 6 names in all: 'setCurrentPaintDevice',
   'currentPaintDevice', 'setBackingStore', 'flushRegion', 'renderScene',
-  'render'. It can be made from Python, in 1 way; see '__init__'.
+  'render'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QSGSoftwareRenderer that Python can read are attributes, 3
+  in all: 'm_paintDevice', 'm_backingStore', 'm_flushRegion'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,63 @@ class QSGSoftwareRenderer(QSGAbstractSoftwareRenderer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRenderer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_paintDevice = Field()
+  m_backingStore = Field()
+  m_flushRegion = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_paintDevice.GET
+  def _getM_paintDevice(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice *
+    QSGSoftwareRenderer::m_paintDevice'.
+    """
+    #  reads the data member QPaintDevice *
+    #      QSGSoftwareRenderer::m_paintDevice
+    address = self.uglySide.call(
+        'ritual_get_19QSGSoftwareRenderer13m_paintDevice',
+    )
+    from ..QtGui import QPaintDevice
+    return QPaintDevice._cuteAt(address)
+
+  @m_backingStore.GET
+  def _getM_backingStore(self) -> Optional[QBackingStore]:
+    """
+    Reads Qt's data member 'QBackingStore *
+    QSGSoftwareRenderer::m_backingStore'.
+    """
+    #  reads the data member QBackingStore *
+    #      QSGSoftwareRenderer::m_backingStore
+    address = self.uglySide.call(
+        'ritual_get_19QSGSoftwareRenderer14m_backingStore',
+    )
+    from ..QtGui import QBackingStore
+    return QBackingStore._cuteAt(address)
+
+  @m_flushRegion.GET
+  def _getM_flushRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QSGSoftwareRenderer::m_flushRegion' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGSoftwareRenderer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRegion QSGSoftwareRenderer::m_flushRegion
+    address = self.uglySide.call(
+        'ritual_get_19QSGSoftwareRenderer13m_flushRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
 
   def currentPaintDevice(self) -> Optional[QPaintDevice]:
     """
@@ -157,6 +213,55 @@ class QSGSoftwareRenderer(QSGAbstractSoftwareRenderer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_paintDevice.SET
+  def _setM_paintDevice(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice *
+    QSGSoftwareRenderer::m_paintDevice'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('m_paintDevice', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice *
+    #      QSGSoftwareRenderer::m_paintDevice
+    self.uglySide.call(
+        'ritual_set_19QSGSoftwareRenderer13m_paintDevice',
+        self._addressOf(value, 'QPaintDevice'),
+    )
+
+  @m_backingStore.SET
+  def _setM_backingStore(self, value: QBackingStore) -> None:
+    """
+    Writes Qt's data member 'QBackingStore *
+    QSGSoftwareRenderer::m_backingStore'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QBackingStore
+    if not isinstance(value, (QBackingStore, NoneType)):
+      raise TypeException('m_backingStore', value, QBackingStore, NoneType)
+    #  writes the data member QBackingStore *
+    #      QSGSoftwareRenderer::m_backingStore
+    self.uglySide.call(
+        'ritual_set_19QSGSoftwareRenderer14m_backingStore',
+        self._addressOf(value),
+    )
+
+  @m_flushRegion.SET
+  def _setM_flushRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QSGSoftwareRenderer::m_flushRegion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_flushRegion', value, QRegion)
+    #  writes the data member QRegion QSGSoftwareRenderer::m_flushRegion
+    self.uglySide.call(
+        'ritual_set_19QSGSoftwareRenderer13m_flushRegion',
+        self._valueOf(value),
+    )
 
   @overload(QPaintDevice)
   @overload(NoneType)

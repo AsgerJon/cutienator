@@ -54,6 +54,28 @@
     "ritual_take_SphereGeometry": ["bool", "address", "chars", "address"],
     "ritual_drop_SphereGeometry__SphereGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_14SphereGeometry8m_radius": ["float", "address"],
+    "ritual_set_14SphereGeometry8m_radius": ["nothing", "address", "float"],
+    "ritual_get_14SphereGeometry7m_rings": ["int", "address"],
+    "ritual_set_14SphereGeometry7m_rings": ["nothing", "address", "int"],
+    "ritual_get_14SphereGeometry10m_segments": ["int", "address"],
+    "ritual_set_14SphereGeometry10m_segments": ["nothing", "address", "int"],
+    "ritual_get_14SphereGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_14SphereGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14SphereGeometry8m_status": ["int", "address"],
+    "ritual_set_14SphereGeometry8m_status": ["nothing", "address", "int"],
+    "ritual_get_14SphereGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_14SphereGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14SphereGeometry20m_pendingAsyncUpdate": ["bool", "address"],
+    "ritual_set_14SphereGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

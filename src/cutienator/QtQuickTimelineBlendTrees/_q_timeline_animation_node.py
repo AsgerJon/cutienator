@@ -15,16 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMetaObject, QObject
 from . import QBlendTreeNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
   from ..QtQuickTimeline import QQuickTimeline, QQuickTimelineAnimation
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -54,7 +55,11 @@ class QTimelineAnimationNode(QBlendTreeNode):
   'setAnimation', 'timeline', 'setTimeline', 'currentFrame',
   'setCurrentFrame', 'animationChanged', 'timelineChanged',
   'currentFrameChanged', 'updateFrameData', 'updateAnimationTarget'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTimelineAnimationNode that Python can read are attributes, 5 in all:
+  'm_animation', 'm_timeline', 'm_currentFrame',
+  'm_animationDestroyedConnection', 'm_timelineDestroyedConnection'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +151,91 @@ class QTimelineAnimationNode(QBlendTreeNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTimelineAnimationNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_animation = Field()
+  m_timeline = Field()
+  m_currentFrame = Field()
+  m_animationDestroyedConnection = Field()
+  m_timelineDestroyedConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[QQuickTimelineAnimation]:
+    """
+    Reads Qt's data member 'QQuickTimelineAnimation *
+    QTimelineAnimationNode::m_animation'.
+    """
+    #  reads the data member QQuickTimelineAnimation *
+    #      QTimelineAnimationNode::m_animation
+    address = self.uglySide.call(
+        'ritual_get_22QTimelineAnimationNode11m_animation',
+    )
+    from ..QtQuickTimeline import QQuickTimelineAnimation
+    return QQuickTimelineAnimation._cuteAt(address)
+
+  @m_timeline.GET
+  def _getM_timeline(self) -> Optional[QQuickTimeline]:
+    """
+    Reads Qt's data member 'QQuickTimeline *
+    QTimelineAnimationNode::m_timeline'.
+    """
+    #  reads the data member QQuickTimeline *
+    #      QTimelineAnimationNode::m_timeline
+    address = self.uglySide.call(
+        'ritual_get_22QTimelineAnimationNode10m_timeline',
+    )
+    from ..QtQuickTimeline import QQuickTimeline
+    return QQuickTimeline._cuteAt(address)
+
+  @m_currentFrame.GET
+  def _getM_currentFrame(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTimelineAnimationNode::m_currentFrame'.
+    """
+    #  reads the data member qreal QTimelineAnimationNode::m_currentFrame
+    return self.uglySide.call(
+        'ritual_get_22QTimelineAnimationNode14m_currentFrame',
+    )
+
+  @m_animationDestroyedConnection.GET
+  def _getM_animationDestroyedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTimelineAnimationNode::m_animationDestroyedConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QTimelineAnimationNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTimelineAnimationNode::m_animationDestroyedConnection
+    address = self.uglySide.call(
+        'ritual_get_22QTimelineAnimationNode30m_animationDestroyedConnectio'
+        'n',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_timelineDestroyedConnection.GET
+  def _getM_timelineDestroyedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTimelineAnimationNode::m_timelineDestroyedConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QTimelineAnimationNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTimelineAnimationNode::m_timelineDestroyedConnection
+    address = self.uglySide.call(
+        'ritual_get_22QTimelineAnimationNode29m_timelineDestroyedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -172,7 +256,6 @@ class QTimelineAnimationNode(QBlendTreeNode):
     address = self.uglySide.call(
         'ritual_ZNK22QTimelineAnimationNode10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def animation(self) -> Optional[QQuickTimelineAnimation]:
@@ -233,6 +316,95 @@ class QTimelineAnimationNode(QBlendTreeNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_animation.SET
+  def _setM_animation(self, value: QQuickTimelineAnimation) -> None:
+    """
+    Writes Qt's data member 'QQuickTimelineAnimation *
+    QTimelineAnimationNode::m_animation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuickTimeline import QQuickTimelineAnimation
+    if not isinstance(value, (QQuickTimelineAnimation, NoneType)):
+      raise TypeException(
+          'm_animation', value, QQuickTimelineAnimation, NoneType)
+    #  writes the data member QQuickTimelineAnimation *
+    #      QTimelineAnimationNode::m_animation
+    self.uglySide.call(
+        'ritual_set_22QTimelineAnimationNode11m_animation',
+        self._addressOf(value),
+    )
+
+  @m_timeline.SET
+  def _setM_timeline(self, value: QQuickTimeline) -> None:
+    """
+    Writes Qt's data member 'QQuickTimeline *
+    QTimelineAnimationNode::m_timeline'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuickTimeline import QQuickTimeline
+    if not isinstance(value, (QQuickTimeline, NoneType)):
+      raise TypeException('m_timeline', value, QQuickTimeline, NoneType)
+    #  writes the data member QQuickTimeline *
+    #      QTimelineAnimationNode::m_timeline
+    self.uglySide.call(
+        'ritual_set_22QTimelineAnimationNode10m_timeline',
+        self._addressOf(value),
+    )
+
+  @m_currentFrame.SET
+  def _setM_currentFrame(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTimelineAnimationNode::m_currentFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_currentFrame', value, int, float)
+    #  writes the data member qreal QTimelineAnimationNode::m_currentFrame
+    self.uglySide.call(
+        'ritual_set_22QTimelineAnimationNode14m_currentFrame', value,
+    )
+
+  @m_animationDestroyedConnection.SET
+  def _setM_animationDestroyedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTimelineAnimationNode::m_animationDestroyedConnection'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_animationDestroyedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTimelineAnimationNode::m_animationDestroyedConnection
+    self.uglySide.call(
+        'ritual_set_22QTimelineAnimationNode30m_animationDestroyedConnectio'
+        'n',
+        self._valueOf(value),
+    )
+
+  @m_timelineDestroyedConnection.SET
+  def _setM_timelineDestroyedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTimelineAnimationNode::m_timelineDestroyedConnection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_timelineDestroyedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTimelineAnimationNode::m_timelineDestroyedConnection
+    self.uglySide.call(
+        'ritual_set_22QTimelineAnimationNode29m_timelineDestroyedConnection',
+        self._valueOf(value),
+    )
 
   @overload(QQuickTimelineAnimation)
   @overload(NoneType)

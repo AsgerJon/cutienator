@@ -29,6 +29,18 @@
     ],
     "ritual_own_ZN19QPlatformAudioInput9setVolumeEf": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_ZN19QPlatformAudioInputC1ERKS_": ["address", "address"],
+    "ritual_get_19QPlatformAudioInput1q": ["address", "address"],
+    "ritual_get_19QPlatformAudioInput6device": ["address", "address"],
+    "ritual_set_19QPlatformAudioInput6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QPlatformAudioInput6volume": ["float", "address"],
+    "ritual_set_19QPlatformAudioInput6volume": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QPlatformAudioInput5muted": ["bool", "address"],
+    "ritual_set_19QPlatformAudioInput5muted": ["nothing", "address", "bool"]
   }
 }

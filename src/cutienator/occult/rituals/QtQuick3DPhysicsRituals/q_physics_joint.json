@@ -60,6 +60,41 @@
     "ritual_ZN13QPhysicsJoint15onBodyDestroyedEP7QObject": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QPhysicsJoint": ["bool", "address", "chars", "address"]
+    "ritual_take_QPhysicsJoint": ["bool", "address", "chars", "address"],
+    "ritual_get_13QPhysicsJoint7m_bodyA": ["address", "address"],
+    "ritual_set_13QPhysicsJoint7m_bodyA": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsJoint7m_bodyB": ["address", "address"],
+    "ritual_set_13QPhysicsJoint7m_bodyB": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsJoint11m_positionA": ["address", "address"],
+    "ritual_set_13QPhysicsJoint11m_positionA": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsJoint11m_positionB": ["address", "address"],
+    "ritual_set_13QPhysicsJoint11m_positionB": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsJoint14m_orientationA": ["address", "address"],
+    "ritual_set_13QPhysicsJoint14m_orientationA": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsJoint14m_orientationB": ["address", "address"],
+    "ritual_set_13QPhysicsJoint14m_orientationB": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsJoint7m_joint": ["address", "address"],
+    "ritual_set_13QPhysicsJoint7m_joint": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsJoint14m_needsRebuild": ["bool", "address"],
+    "ritual_set_13QPhysicsJoint14m_needsRebuild": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsJoint17m_dirtyProperties": ["bool", "address"],
+    "ritual_set_13QPhysicsJoint17m_dirtyProperties": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QPhysicsJoint_ptr": ["address"],
+    "ritual_list_add_QPhysicsJoint_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QPhysicsJoint_ptr": ["long long", "address"],
+    "ritual_list_at_QPhysicsJoint_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QPhysicsJoint_ptr": ["nothing", "address"]
   }
 }

@@ -66,3 +66,45 @@ const Qt3DAnimation::QMorphTarget *ritual_ZNK13Qt3DAnimation19QMorphTargetPrivat
     const Qt3DAnimation::QMorphTargetPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <Qt3DCore/qattribute.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QStringList
+//      Qt3DAnimation::QMorphTargetPrivate::m_attributeNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13Qt3DAnimation19QMorphTargetPrivate16m_attributeNames(
+    Qt3DAnimation::QMorphTargetPrivate *self) {
+  return &self->m_attributeNames;
+}
+
+//  writes the data member QStringList
+//      Qt3DAnimation::QMorphTargetPrivate::m_attributeNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QMorphTargetPrivate16m_attributeNames(
+    Qt3DAnimation::QMorphTargetPrivate *self,
+    const QList<QString> *value) {
+  self->m_attributeNames = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QAttribute *>
+//      Qt3DAnimation::QMorphTargetPrivate::m_targetAttributes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QAttribute *> *ritual_get_13Qt3DAnimation19QMorphTargetPrivate18m_targetAttributes(
+    Qt3DAnimation::QMorphTargetPrivate *self) {
+  return &self->m_targetAttributes;
+}
+
+//  writes the data member QList<Qt3DCore::QAttribute *>
+//      Qt3DAnimation::QMorphTargetPrivate::m_targetAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation19QMorphTargetPrivate18m_targetAttributes(
+    Qt3DAnimation::QMorphTargetPrivate *self,
+    const QList<Qt3DCore::QAttribute *> *value) {
+  self->m_targetAttributes = *value;
+}

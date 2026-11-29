@@ -16,6 +16,12 @@
     ],
     "ritual_drop_Qt3DRender_Render_PickingUtils_EntityCollisionGathererFunctor__Qt3DRender_Render_PickingUtils_HitList": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathererFunctorC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathererFunctorC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

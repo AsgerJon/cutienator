@@ -5,5 +5,46 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_ZN4QQC218QStyleOptionHeaderaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader7section": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader7section": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader4text": ["text", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader13textAlignment": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader13textAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader4icon": ["address", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader13iconAlignment": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader13iconAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader8position": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader8position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader16selectedPosition": [
+      "int", "address"
+    ],
+    "ritual_set_4QQC218QStyleOptionHeader16selectedPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader13sortIndicator": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader13sortIndicator": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_4QQC218QStyleOptionHeader11orientation": ["int", "address"],
+    "ritual_set_4QQC218QStyleOptionHeader11orientation": [
+      "nothing", "address", "int"
+    ]
   }
 }

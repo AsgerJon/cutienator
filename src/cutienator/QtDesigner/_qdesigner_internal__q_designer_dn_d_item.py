@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QDesignerDnDItem(QDesignerDnDItemInterface):
   Every function of Qt's qdesigner_internal::QDesignerDnDItem that has a
   ritual and that Python can call so far, 8 names in all: 'domUi',
   'decoration', 'widget', 'hotSpot', 'source', 'type', 'setDomUi', 'init'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::QDesignerDnDItem that Python can read are attributes, 7
+  in all: 'm_source', 'm_type', 'm_globalStartPos', 'm_dom_ui', 'm_widget',
+  'm_decoration', 'm_hot_spot'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,124 @@ class QDesignerDnDItem(QDesignerDnDItemInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerDnDItem, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_type = Field()
+  m_globalStartPos = Field()
+  m_dom_ui = Field()
+  m_widget = Field()
+  m_decoration = Field()
+  m_hot_spot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::QDesignerDnDItem::m_source'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::QDesignerDnDItem::m_source
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem8m_source',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> QDesignerDnDItemInterface.DropType:
+    """
+    Reads Qt's data member 'QDesignerDnDItemInterface::DropType
+    qdesigner_internal::QDesignerDnDItem::m_type'.
+    """
+    #  reads the data member const DropType
+    #      qdesigner_internal::QDesignerDnDItem::m_type
+    return QDesignerDnDItemInterface.DropType(self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem6m_type',
+    ))
+
+  @m_globalStartPos.GET
+  def _getM_globalStartPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::QDesignerDnDItem::m_globalStartPos'.
+    """
+    #  reads the data member const QPoint
+    #      qdesigner_internal::QDesignerDnDItem::m_globalStartPos
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem16m_globalStartPo'
+        's',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteOwning(address)
+
+  @m_dom_ui.GET
+  def _getM_dom_ui(self) -> Optional[DomUI]:
+    """
+    Reads Qt's data member 'DomUI *
+    qdesigner_internal::QDesignerDnDItem::m_dom_ui'.
+    """
+    #  reads the data member DomUI *
+    #      qdesigner_internal::QDesignerDnDItem::m_dom_ui
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem8m_dom_ui',
+    )
+    from . import DomUI
+    return DomUI._cuteAt(address)
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::QDesignerDnDItem::m_widget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::QDesignerDnDItem::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem8m_widget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_decoration.GET
+  def _getM_decoration(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::QDesignerDnDItem::m_decoration'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::QDesignerDnDItem::m_decoration
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem12m_decoration',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_hot_spot.GET
+  def _getM_hot_spot(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    qdesigner_internal::QDesignerDnDItem::m_hot_spot' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::QDesignerDnDItem. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPoint
+    #      qdesigner_internal::QDesignerDnDItem::m_hot_spot
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16QDesignerDnDItem10m_hot_spot',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def domUi(self) -> Optional[DomUI]:
     """
@@ -253,6 +370,91 @@ class QDesignerDnDItem(QDesignerDnDItemInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::QDesignerDnDItem::m_source'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_source', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::QDesignerDnDItem::m_source
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16QDesignerDnDItem8m_source',
+        self._addressOf(value),
+    )
+
+  @m_dom_ui.SET
+  def _setM_dom_ui(self, value: DomUI) -> None:
+    """
+    Writes Qt's data member 'DomUI *
+    qdesigner_internal::QDesignerDnDItem::m_dom_ui'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import DomUI
+    if not isinstance(value, (DomUI, NoneType)):
+      raise TypeException('m_dom_ui', value, DomUI, NoneType)
+    #  writes the data member DomUI *
+    #      qdesigner_internal::QDesignerDnDItem::m_dom_ui
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16QDesignerDnDItem8m_dom_ui',
+        self._addressOf(value),
+    )
+
+  @m_widget.SET
+  def _setM_widget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::QDesignerDnDItem::m_widget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_widget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::QDesignerDnDItem::m_widget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16QDesignerDnDItem8m_widget',
+        self._addressOf(value),
+    )
+
+  @m_decoration.SET
+  def _setM_decoration(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::QDesignerDnDItem::m_decoration'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_decoration', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::QDesignerDnDItem::m_decoration
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16QDesignerDnDItem12m_decoration',
+        self._addressOf(value),
+    )
+
+  @m_hot_spot.SET
+  def _setM_hot_spot(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::QDesignerDnDItem::m_hot_spot'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_hot_spot', value, QPoint)
+    #  writes the data member QPoint
+    #      qdesigner_internal::QDesignerDnDItem::m_hot_spot
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16QDesignerDnDItem10m_hot_spot',
+        self._valueOf(value),
+    )
 
   @overload(DomUI)
   @overload(NoneType)

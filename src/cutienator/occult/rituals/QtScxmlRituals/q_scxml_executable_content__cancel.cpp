@@ -26,3 +26,53 @@ void ritual_ZN23QScxmlExecutableContent6CancelD1Ev(
     QScxmlExecutableContent::Cancel *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::Cancel::Cancel()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Cancel *ritual_ZN23QScxmlExecutableContent6CancelC1Ev() {
+  return new QScxmlExecutableContent::Cancel();
+}
+
+//  QScxmlExecutableContent::Cancel::Cancel(const
+//      QScxmlExecutableContent::Cancel &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::Cancel *ritual_ZN23QScxmlExecutableContent6CancelC1ERKS0_(
+    const QScxmlExecutableContent::Cancel *other) {
+  return new QScxmlExecutableContent::Cancel(*other);
+}
+
+//  reads the data member StringId QScxmlExecutableContent::Cancel::sendid
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StringId ritual_get_23QScxmlExecutableContent6Cancel6sendid(
+    QScxmlExecutableContent::Cancel *self) {
+  return self->sendid;
+}
+
+//  writes the data member StringId QScxmlExecutableContent::Cancel::sendid
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent6Cancel6sendid(
+    QScxmlExecutableContent::Cancel *self,
+    QScxmlExecutableContent::StringId value) {
+  self->sendid = value;
+}
+
+//  reads the data member EvaluatorId
+//      QScxmlExecutableContent::Cancel::sendidexpr
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::EvaluatorId ritual_get_23QScxmlExecutableContent6Cancel10sendidexpr(
+    QScxmlExecutableContent::Cancel *self) {
+  return self->sendidexpr;
+}
+
+//  writes the data member EvaluatorId
+//      QScxmlExecutableContent::Cancel::sendidexpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent6Cancel10sendidexpr(
+    QScxmlExecutableContent::Cancel *self,
+    QScxmlExecutableContent::EvaluatorId value) {
+  self->sendidexpr = value;
+}

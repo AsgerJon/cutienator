@@ -157,6 +157,18 @@ class QMqttStringPair(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMqttStringPair:
+    """
+    Gives a new QMqttStringPair made by Qt's copy constructor: a C++
+    QMqttStringPair of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMqttStringPair(self)
+
+  def __deepcopy__(self, memo: dict) -> QMqttStringPair:
+    """As '__copy__': C++ copies a QMqttStringPair whole."""
+    return QMqttStringPair(self)
+
   @overload(THIS)
   def __eq__(self, other: QMqttStringPair) -> bool:
     """

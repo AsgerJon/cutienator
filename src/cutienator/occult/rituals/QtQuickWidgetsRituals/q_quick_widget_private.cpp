@@ -1033,3 +1033,385 @@ int ritual_own_ZN19QQuickWidgetPrivate16textureListFlagsEv(
   return static_cast<int>(
       self->QQuickWidgetPrivate::textureListFlags().toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtGui/qregion.h>
+#include <QtGui/6.12.0/QtGui/private/qbackingstorerhisupport_p.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QUrl QQuickWidgetPrivate::source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_19QQuickWidgetPrivate6source(QQuickWidgetPrivate *self) {
+  return &self->source;
+}
+
+//  writes the data member QUrl QQuickWidgetPrivate::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate6source(
+    QQuickWidgetPrivate *self,
+    const QUrl *value) {
+  self->source = *value;
+}
+
+//  reads the data member QQmlComponent * QQuickWidgetPrivate::component
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_19QQuickWidgetPrivate9component(
+    QQuickWidgetPrivate *self) {
+  return self->component;
+}
+
+//  writes the data member QQmlComponent * QQuickWidgetPrivate::component
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate9component(
+    QQuickWidgetPrivate *self,
+    QQmlComponent *value) {
+  self->component = value;
+}
+
+//  reads the data member QQuickWindow * QQuickWidgetPrivate::offscreenWindow
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_19QQuickWidgetPrivate15offscreenWindow(
+    QQuickWidgetPrivate *self) {
+  return self->offscreenWindow;
+}
+
+//  writes the data member QQuickWindow *
+//      QQuickWidgetPrivate::offscreenWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate15offscreenWindow(
+    QQuickWidgetPrivate *self,
+    QQuickWindow *value) {
+  self->offscreenWindow = value;
+}
+
+//  reads the data member QQuickRenderControl *
+//      QQuickWidgetPrivate::renderControl
+extern "C" Q_DECL_EXPORT
+QQuickRenderControl *ritual_get_19QQuickWidgetPrivate13renderControl(
+    QQuickWidgetPrivate *self) {
+  return self->renderControl;
+}
+
+//  writes the data member QQuickRenderControl *
+//      QQuickWidgetPrivate::renderControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate13renderControl(
+    QQuickWidgetPrivate *self,
+    QQuickRenderControl *value) {
+  self->renderControl = value;
+}
+
+//  reads the data member QRhi * QQuickWidgetPrivate::rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_19QQuickWidgetPrivate3rhi(QQuickWidgetPrivate *self) {
+  return self->rhi;
+}
+
+//  writes the data member QRhi * QQuickWidgetPrivate::rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate3rhi(
+    QQuickWidgetPrivate *self,
+    QRhi *value) {
+  self->rhi = value;
+}
+
+//  reads the data member QRhiTexture * QQuickWidgetPrivate::outputTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_19QQuickWidgetPrivate13outputTexture(
+    QQuickWidgetPrivate *self) {
+  return self->outputTexture;
+}
+
+//  writes the data member QRhiTexture * QQuickWidgetPrivate::outputTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate13outputTexture(
+    QQuickWidgetPrivate *self,
+    QRhiTexture *value) {
+  self->outputTexture = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QQuickWidgetPrivate::depthStencil
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_19QQuickWidgetPrivate12depthStencil(
+    QQuickWidgetPrivate *self) {
+  return self->depthStencil;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QQuickWidgetPrivate::depthStencil
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate12depthStencil(
+    QQuickWidgetPrivate *self,
+    QRhiRenderBuffer *value) {
+  self->depthStencil = value;
+}
+
+//  reads the data member QRhiRenderBuffer * QQuickWidgetPrivate::msaaBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_19QQuickWidgetPrivate10msaaBuffer(
+    QQuickWidgetPrivate *self) {
+  return self->msaaBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer * QQuickWidgetPrivate::msaaBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate10msaaBuffer(
+    QQuickWidgetPrivate *self,
+    QRhiRenderBuffer *value) {
+  self->msaaBuffer = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget * QQuickWidgetPrivate::rt
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_19QQuickWidgetPrivate2rt(
+    QQuickWidgetPrivate *self) {
+  return self->rt;
+}
+
+//  writes the data member QRhiTextureRenderTarget * QQuickWidgetPrivate::rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate2rt(
+    QQuickWidgetPrivate *self,
+    QRhiTextureRenderTarget *value) {
+  self->rt = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QQuickWidgetPrivate::rtRp
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_19QQuickWidgetPrivate4rtRp(
+    QQuickWidgetPrivate *self) {
+  return self->rtRp;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QQuickWidgetPrivate::rtRp
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate4rtRp(
+    QQuickWidgetPrivate *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rtRp = value;
+}
+
+//  reads the data member QQuickWidget::ResizeMode
+//      QQuickWidgetPrivate::resizeMode
+extern "C" Q_DECL_EXPORT
+QQuickWidget::ResizeMode ritual_get_19QQuickWidgetPrivate10resizeMode(
+    QQuickWidgetPrivate *self) {
+  return self->resizeMode;
+}
+
+//  writes the data member QQuickWidget::ResizeMode
+//      QQuickWidgetPrivate::resizeMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate10resizeMode(
+    QQuickWidgetPrivate *self,
+    QQuickWidget::ResizeMode value) {
+  self->resizeMode = value;
+}
+
+//  reads the data member QSize QQuickWidgetPrivate::initialSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QQuickWidgetPrivate11initialSize(
+    QQuickWidgetPrivate *self) {
+  return &self->initialSize;
+}
+
+//  writes the data member QSize QQuickWidgetPrivate::initialSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate11initialSize(
+    QQuickWidgetPrivate *self,
+    const QSize *value) {
+  self->initialSize = *value;
+}
+
+//  reads the data member QElapsedTimer QQuickWidgetPrivate::frameTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_19QQuickWidgetPrivate10frameTimer(
+    QQuickWidgetPrivate *self) {
+  return &self->frameTimer;
+}
+
+//  writes the data member QElapsedTimer QQuickWidgetPrivate::frameTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate10frameTimer(
+    QQuickWidgetPrivate *self,
+    const QElapsedTimer *value) {
+  self->frameTimer = *value;
+}
+
+//  reads the data member bool QQuickWidgetPrivate::eventPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWidgetPrivate12eventPending(
+    QQuickWidgetPrivate *self) {
+  return self->eventPending;
+}
+
+//  writes the data member bool QQuickWidgetPrivate::eventPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate12eventPending(
+    QQuickWidgetPrivate *self,
+    bool value) {
+  self->eventPending = value;
+}
+
+//  reads the data member bool QQuickWidgetPrivate::updatePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWidgetPrivate13updatePending(
+    QQuickWidgetPrivate *self) {
+  return self->updatePending;
+}
+
+//  writes the data member bool QQuickWidgetPrivate::updatePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate13updatePending(
+    QQuickWidgetPrivate *self,
+    bool value) {
+  self->updatePending = value;
+}
+
+//  reads the data member bool QQuickWidgetPrivate::fakeHidden
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWidgetPrivate10fakeHidden(
+    QQuickWidgetPrivate *self) {
+  return self->fakeHidden;
+}
+
+//  writes the data member bool QQuickWidgetPrivate::fakeHidden
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate10fakeHidden(
+    QQuickWidgetPrivate *self,
+    bool value) {
+  self->fakeHidden = value;
+}
+
+//  reads the data member int QQuickWidgetPrivate::requestedSamples
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickWidgetPrivate16requestedSamples(
+    QQuickWidgetPrivate *self) {
+  return self->requestedSamples;
+}
+
+//  writes the data member int QQuickWidgetPrivate::requestedSamples
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate16requestedSamples(
+    QQuickWidgetPrivate *self,
+    int value) {
+  self->requestedSamples = value;
+}
+
+//  reads the data member bool QQuickWidgetPrivate::useSoftwareRenderer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWidgetPrivate19useSoftwareRenderer(
+    QQuickWidgetPrivate *self) {
+  return self->useSoftwareRenderer;
+}
+
+//  writes the data member bool QQuickWidgetPrivate::useSoftwareRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate19useSoftwareRenderer(
+    QQuickWidgetPrivate *self,
+    bool value) {
+  self->useSoftwareRenderer = value;
+}
+
+//  reads the data member QImage QQuickWidgetPrivate::softwareImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_19QQuickWidgetPrivate13softwareImage(
+    QQuickWidgetPrivate *self) {
+  return &self->softwareImage;
+}
+
+//  writes the data member QImage QQuickWidgetPrivate::softwareImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate13softwareImage(
+    QQuickWidgetPrivate *self,
+    const QImage *value) {
+  self->softwareImage = *value;
+}
+
+//  reads the data member QRegion QQuickWidgetPrivate::updateRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_19QQuickWidgetPrivate12updateRegion(
+    QQuickWidgetPrivate *self) {
+  return &self->updateRegion;
+}
+
+//  writes the data member QRegion QQuickWidgetPrivate::updateRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate12updateRegion(
+    QQuickWidgetPrivate *self,
+    const QRegion *value) {
+  self->updateRegion = *value;
+}
+
+//  reads the data member bool QQuickWidgetPrivate::forceFullUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWidgetPrivate15forceFullUpdate(
+    QQuickWidgetPrivate *self) {
+  return self->forceFullUpdate;
+}
+
+//  writes the data member bool QQuickWidgetPrivate::forceFullUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate15forceFullUpdate(
+    QQuickWidgetPrivate *self,
+    bool value) {
+  self->forceFullUpdate = value;
+}
+
+//  reads the data member bool QQuickWidgetPrivate::deviceLost
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWidgetPrivate10deviceLost(
+    QQuickWidgetPrivate *self) {
+  return self->deviceLost;
+}
+
+//  writes the data member bool QQuickWidgetPrivate::deviceLost
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate10deviceLost(
+    QQuickWidgetPrivate *self,
+    bool value) {
+  self->deviceLost = value;
+}
+
+//  reads the data member QBackingStoreRhiSupport
+//      QQuickWidgetPrivate::offscreenRenderer
+extern "C" Q_DECL_EXPORT
+QBackingStoreRhiSupport *ritual_get_19QQuickWidgetPrivate17offscreenRenderer(
+    QQuickWidgetPrivate *self) {
+  return &self->offscreenRenderer;
+}
+
+//  writes the data member QBackingStoreRhiSupport
+//      QQuickWidgetPrivate::offscreenRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate17offscreenRenderer(
+    QQuickWidgetPrivate *self,
+    const QBackingStoreRhiSupport *value) {
+  self->offscreenRenderer = *value;
+}
+
+//  reads the data member QVariantMap QQuickWidgetPrivate::initialProperties
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_19QQuickWidgetPrivate17initialProperties(
+    QQuickWidgetPrivate *self) {
+  return &self->initialProperties;
+}
+
+//  writes the data member QVariantMap QQuickWidgetPrivate::initialProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWidgetPrivate17initialProperties(
+    QQuickWidgetPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->initialProperties = *value;
+}

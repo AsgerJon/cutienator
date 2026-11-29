@@ -20,3 +20,66 @@ void ritual_ZN22QGuiApplicationPrivate15TabletPointDataD1Ev(
     QGuiApplicationPrivate::TabletPointData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGuiApplicationPrivate::TabletPointData::TabletPointData(const
+//      QGuiApplicationPrivate::TabletPointData &other)
+extern "C" Q_DECL_EXPORT
+QGuiApplicationPrivate::TabletPointData *ritual_ZN22QGuiApplicationPrivate15TabletPointDataC1ERKS0_(
+    const QGuiApplicationPrivate::TabletPointData *other) {
+  return new QGuiApplicationPrivate::TabletPointData(*other);
+}
+
+//  reads the data member qint64
+//      QGuiApplicationPrivate::TabletPointData::deviceId
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QGuiApplicationPrivate15TabletPointData8deviceId(
+    QGuiApplicationPrivate::TabletPointData *self) {
+  return self->deviceId;
+}
+
+//  writes the data member qint64
+//      QGuiApplicationPrivate::TabletPointData::deviceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate15TabletPointData8deviceId(
+    QGuiApplicationPrivate::TabletPointData *self,
+    qint64 value) {
+  self->deviceId = value;
+}
+
+//  reads the data member Qt::MouseButtons
+//      QGuiApplicationPrivate::TabletPointData::state
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGuiApplicationPrivate15TabletPointData5state(
+    QGuiApplicationPrivate::TabletPointData *self) {
+  return static_cast<int>(self->state.toInt());
+}
+
+//  writes the data member Qt::MouseButtons
+//      QGuiApplicationPrivate::TabletPointData::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate15TabletPointData5state(
+    QGuiApplicationPrivate::TabletPointData *self,
+    int value) {
+  self->state = QFlags<Qt::MouseButton>::fromInt(value);
+}
+
+//  reads the data member QWindow *
+//      QGuiApplicationPrivate::TabletPointData::target
+extern "C" Q_DECL_EXPORT
+QWindow *ritual_get_22QGuiApplicationPrivate15TabletPointData6target(
+    QGuiApplicationPrivate::TabletPointData *self) {
+  return self->target;
+}
+
+//  writes the data member QWindow *
+//      QGuiApplicationPrivate::TabletPointData::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate15TabletPointData6target(
+    QGuiApplicationPrivate::TabletPointData *self,
+    QWindow *value) {
+  self->target = value;
+}

@@ -108,3 +108,33 @@ extern "C" Q_DECL_EXPORT
 QMoveEvent *ritual_own_ZNK10QMoveEvent5cloneEv(const QMoveEvent *self) {
   return self->QMoveEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPoint QMoveEvent::m_pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QMoveEvent5m_pos(QMoveEvent *self) {
+  return &self->m_pos;
+}
+
+//  writes the data member QPoint QMoveEvent::m_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMoveEvent5m_pos(QMoveEvent *self, const QPoint *value) {
+  self->m_pos = *value;
+}
+
+//  reads the data member QPoint QMoveEvent::m_oldPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10QMoveEvent8m_oldPos(QMoveEvent *self) {
+  return &self->m_oldPos;
+}
+
+//  writes the data member QPoint QMoveEvent::m_oldPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMoveEvent8m_oldPos(
+    QMoveEvent *self,
+    const QPoint *value) {
+  self->m_oldPos = *value;
+}

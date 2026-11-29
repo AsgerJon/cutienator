@@ -77,6 +77,14 @@
     ],
     "ritual_own_ZN21QPlainTextEditControl12loadResourceEiRK4QUrl": [
       "address", "address", "int", "address"
+    ],
+    "ritual_get_21QPlainTextEditControl8textEdit": ["address", "address"],
+    "ritual_set_21QPlainTextEditControl8textEdit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QPlainTextEditControl8topBlock": ["int", "address"],
+    "ritual_set_21QPlainTextEditControl8topBlock": [
+      "nothing", "address", "int"
     ]
   }
 }

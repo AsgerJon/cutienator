@@ -171,6 +171,44 @@
     ],
     "ritual_drop_QGeoFileTileCache__QSharedPointer_QGeoCachedTileDisk": [
       "nothing", "address"
+    ],
+    "ritual_get_17QGeoFileTileCache10directory_": ["text", "address"],
+    "ritual_set_17QGeoFileTileCache10directory_": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QGeoFileTileCache16minTextureUsage_": ["int", "address"],
+    "ritual_set_17QGeoFileTileCache16minTextureUsage_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGeoFileTileCache18extraTextureUsage_": ["int", "address"],
+    "ritual_set_17QGeoFileTileCache18extraTextureUsage_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGeoFileTileCache17costStrategyDisk_": ["int", "address"],
+    "ritual_set_17QGeoFileTileCache17costStrategyDisk_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGeoFileTileCache19costStrategyMemory_": ["int", "address"],
+    "ritual_set_17QGeoFileTileCache19costStrategyMemory_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGeoFileTileCache20costStrategyTexture_": [
+      "int", "address"
+    ],
+    "ritual_set_17QGeoFileTileCache20costStrategyTexture_": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QGeoFileTileCache14isDiskCostSet_": ["bool", "address"],
+    "ritual_set_17QGeoFileTileCache14isDiskCostSet_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QGeoFileTileCache16isMemoryCostSet_": ["bool", "address"],
+    "ritual_set_17QGeoFileTileCache16isMemoryCostSet_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QGeoFileTileCache17isTextureCostSet_": ["bool", "address"],
+    "ritual_set_17QGeoFileTileCache17isTextureCostSet_": [
+      "nothing", "address", "bool"
     ]
   }
 }

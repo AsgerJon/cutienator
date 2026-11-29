@@ -27,6 +27,8 @@
     "ritual_ZNK18QFontDialogOptions7optionsEv": ["int", "address"],
     "ritual_drop_QFontDialogOptions__QSharedPointer_QFontDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_18QFontDialogOptions1d": ["address", "address"],
+    "ritual_set_18QFontDialogOptions1d": ["nothing", "address", "address"]
   }
 }

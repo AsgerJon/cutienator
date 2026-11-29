@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObjectPrivate
@@ -50,12 +52,17 @@ class QMediaFrameInputPrivate(QObjectPrivate):
   'captureSession', 'updateCanSendMediaFrame', 'postponeCheckReadyToSend',
   'checkIfCanSendMediaFrame', 'emitReadyToSendMediaFrame',
   'updateCaptureSessionConnections'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QMediaFrameInputPrivate that Python can read are attributes, 3 in all:
+  'm_captureSession', 'm_canSendMediaFrame', 'm_postponeReadyToSendCheckRun';
+  see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  3 of the 10 functions Qt declares: 3 a template.
+  4 of the 11 functions Qt declares: 3 a template; 1 the class is abstract,
+  so C++ cannot make one, and the C++ class of ours does not fill in every
+  function it leaves open.
 
   What to expect
   --------------
@@ -69,8 +76,9 @@ class QMediaFrameInputPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++ QMediaFrameInputPrivate.
   - Each name of Qt's QMediaFrameInputPrivate that has no cute function yet,
-    'addUpdateSignal', 'removeUpdateSignal', 'sendMediaFrame', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'addUpdateSignal', 'removeUpdateSignal', 'sendMediaFrame',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,12 +124,59 @@ class QMediaFrameInputPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaFrameInputPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_captureSession = Field()
+  m_canSendMediaFrame = Field()
+  m_postponeReadyToSendCheckRun = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_captureSession.GET
+  def _getM_captureSession(self) -> Optional[QMediaCaptureSession]:
+    """
+    Reads Qt's data member 'QMediaCaptureSession *
+    QMediaFrameInputPrivate::m_captureSession'.
+    """
+    #  reads the data member QMediaCaptureSession *
+    #      QMediaFrameInputPrivate::m_captureSession
+    address = self.uglySide.call(
+        'ritual_get_23QMediaFrameInputPrivate16m_captureSession',
+    )
+    from . import QMediaCaptureSession
+    return QMediaCaptureSession._cuteAt(address)
+
+  @m_canSendMediaFrame.GET
+  def _getM_canSendMediaFrame(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMediaFrameInputPrivate::m_canSendMediaFrame'.
+    """
+    #  reads the data member bool
+    #      QMediaFrameInputPrivate::m_canSendMediaFrame
+    return self.uglySide.call(
+        'ritual_get_23QMediaFrameInputPrivate19m_canSendMediaFrame',
+    )
+
+  @m_postponeReadyToSendCheckRun.GET
+  def _getM_postponeReadyToSendCheckRun(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QMediaFrameInputPrivate::m_postponeReadyToSendCheckRun'.
+    """
+    #  reads the data member bool
+    #      QMediaFrameInputPrivate::m_postponeReadyToSendCheckRun
+    return self.uglySide.call(
+        'ritual_get_23QMediaFrameInputPrivate29m_postponeReadyToSendCheckRu'
+        'n',
+    )
 
   def captureSession(self) -> Optional[QMediaCaptureSession]:
     """
@@ -161,6 +216,56 @@ class QMediaFrameInputPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_captureSession.SET
+  def _setM_captureSession(self, value: QMediaCaptureSession) -> None:
+    """
+    Writes Qt's data member 'QMediaCaptureSession *
+    QMediaFrameInputPrivate::m_captureSession'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMediaCaptureSession
+    if not isinstance(value, (QMediaCaptureSession, NoneType)):
+      raise TypeException(
+          'm_captureSession', value, QMediaCaptureSession, NoneType)
+    #  writes the data member QMediaCaptureSession *
+    #      QMediaFrameInputPrivate::m_captureSession
+    self.uglySide.call(
+        'ritual_set_23QMediaFrameInputPrivate16m_captureSession',
+        self._addressOf(value),
+    )
+
+  @m_canSendMediaFrame.SET
+  def _setM_canSendMediaFrame(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMediaFrameInputPrivate::m_canSendMediaFrame'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_canSendMediaFrame', value, bool)
+    #  writes the data member bool
+    #      QMediaFrameInputPrivate::m_canSendMediaFrame
+    self.uglySide.call(
+        'ritual_set_23QMediaFrameInputPrivate19m_canSendMediaFrame', value,
+    )
+
+  @m_postponeReadyToSendCheckRun.SET
+  def _setM_postponeReadyToSendCheckRun(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QMediaFrameInputPrivate::m_postponeReadyToSendCheckRun'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_postponeReadyToSendCheckRun', value, bool)
+    #  writes the data member bool
+    #      QMediaFrameInputPrivate::m_postponeReadyToSendCheckRun
+    self.uglySide.call(
+        'ritual_set_23QMediaFrameInputPrivate29m_postponeReadyToSendCheckRu'
+        'n',
+        value,
+    )
 
   @overload(QMediaCaptureSession)
   @overload(NoneType)
@@ -202,6 +307,19 @@ class QMediaFrameInputPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QMediaFrameInputPrivate::QMediaFrameInputPrivate()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QMediaFrameInputPrivate.__init__' has no cute function yet. Qt's "
+        "'QMediaFrameInputPrivate::QMediaFrameInputPrivate()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

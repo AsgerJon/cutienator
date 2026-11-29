@@ -20,6 +20,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render17FrameGraphManager11releaseNodeEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

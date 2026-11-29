@@ -5,6 +5,88 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QSSGShaderLightDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGShaderLightDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGShaderLightDataC1Ev": ["address"],
+    "ritual_ZN19QSSGShaderLightDataC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGShaderLightData9coneAngle": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData9coneAngle": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData14innerConeAngle": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData14innerConeAngle": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData19constantAttenuation": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData19constantAttenuation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData17linearAttenuation": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData17linearAttenuation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData13lightmapState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData13lightmapState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSSGShaderLightData16shadowPcfSamples": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData16shadowPcfSamples": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QSSGShaderLightData20quadraticAttenuation": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData20quadraticAttenuation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData17shadowTextureSize": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData17shadowTextureSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData17shadowAtlasLayer0": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData17shadowAtlasLayer0": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData17shadowAtlasLayer1": [
+      "float", "address"
+    ],
+    "ritual_set_19QSSGShaderLightData17shadowAtlasLayer1": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData15shadowPcfFactor": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData15shadowPcfFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData13enableShadows": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData13enableShadows": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData10shadowBias": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData10shadowBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData12shadowFactor": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData12shadowFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData14shadowClipNear": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData14shadowClipNear": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_19QSSGShaderLightData12shadowMapFar": ["float", "address"],
+    "ritual_set_19QSSGShaderLightData12shadowMapFar": [
+      "nothing", "address", "float"
+    ]
   }
 }

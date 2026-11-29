@@ -7,6 +7,27 @@
   "sigils": {
     "ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV412CompiledData28CodeOffsetToLineAndStatementC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_list_make_QV4__CompiledData__CodeOffsetToLineAndStatement": [
+      "address"
+    ],
+    "ritual_list_add_QV4__CompiledData__CodeOffsetToLineAndStatement": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__CompiledData__CodeOffsetToLineAndStatement": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QV4__CompiledData__CodeOffsetToLineAndStatement": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__CompiledData__CodeOffsetToLineAndStatement": [
+      "nothing", "address"
     ]
   }
 }

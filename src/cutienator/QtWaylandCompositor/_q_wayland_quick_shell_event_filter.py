@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QWaylandQuickShellEventFilter(QObject):
   Every function of Qt's QWaylandQuickShellEventFilter that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'cancelFilter', 'timerEvent', 'stopFilter', 'eventFilter'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QWaylandQuickShellEventFilter that Python can read are attributes, 2 in
+  all: 'eventFilterInstalled', 'waitForRelease'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +172,43 @@ class QWaylandQuickShellEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandQuickShellEventFilter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  eventFilterInstalled = Field()
+  waitForRelease = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @eventFilterInstalled.GET
+  def _getEventFilterInstalled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickShellEventFilter::eventFilterInstalled'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickShellEventFilter::eventFilterInstalled
+    return self.uglySide.call(
+        'ritual_get_29QWaylandQuickShellEventFilter20eventFilterInstalled',
+    )
+
+  @waitForRelease.GET
+  def _getWaitForRelease(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWaylandQuickShellEventFilter::waitForRelease'.
+    """
+    #  reads the data member bool
+    #      QWaylandQuickShellEventFilter::waitForRelease
+    return self.uglySide.call(
+        'ritual_get_29QWaylandQuickShellEventFilter14waitForRelease',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -200,6 +235,37 @@ class QWaylandQuickShellEventFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @eventFilterInstalled.SET
+  def _setEventFilterInstalled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickShellEventFilter::eventFilterInstalled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('eventFilterInstalled', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickShellEventFilter::eventFilterInstalled
+    self.uglySide.call(
+        'ritual_set_29QWaylandQuickShellEventFilter20eventFilterInstalled',
+        value,
+    )
+
+  @waitForRelease.SET
+  def _setWaitForRelease(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandQuickShellEventFilter::waitForRelease'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waitForRelease', value, bool)
+    #  writes the data member bool
+    #      QWaylandQuickShellEventFilter::waitForRelease
+    self.uglySide.call(
+        'ritual_set_29QWaylandQuickShellEventFilter14waitForRelease', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

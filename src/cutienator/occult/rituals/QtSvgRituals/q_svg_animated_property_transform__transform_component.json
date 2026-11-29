@@ -7,6 +7,33 @@
   "sigils": {
     "ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponentC1Ev": [
+      "address"
+    ],
+    "ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponentC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QSvgAnimatedPropertyTransform18TransformComponent4type": [
+      "int", "address"
+    ],
+    "ritual_set_29QSvgAnimatedPropertyTransform18TransformComponent4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "address"
+    ],
+    "ritual_list_add_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "nothing", "address"
     ]
   }
 }

@@ -19,6 +19,18 @@
     ],
     "ritual_own_ZN14QTabBarPrivate3Tab15TabBarAnimation11updateStateEN18QAbstractAnimation5StateES3_": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_14QTabBarPrivate3Tab15TabBarAnimation3tab": [
+      "address", "address"
+    ],
+    "ritual_set_14QTabBarPrivate3Tab15TabBarAnimation3tab": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QTabBarPrivate3Tab15TabBarAnimation4priv": [
+      "address", "address"
+    ],
+    "ritual_set_14QTabBarPrivate3Tab15TabBarAnimation4priv": [
+      "nothing", "address", "address"
     ]
   }
 }

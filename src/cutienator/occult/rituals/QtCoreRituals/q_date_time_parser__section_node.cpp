@@ -60,3 +60,120 @@ void ritual_ZN15QDateTimeParser11SectionNodeD1Ev(
 
 #endif  // QT_CONFIG(datetimeparser)
 #endif  // QT_CONFIG(datetimeparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeparser)
+#if QT_CONFIG(datetimeparser)
+#include <QtCore/qlist.h>
+
+//  QDateTimeParser::SectionNode::SectionNode(const
+//      QDateTimeParser::SectionNode &other)
+extern "C" Q_DECL_EXPORT
+QDateTimeParser::SectionNode *ritual_ZN15QDateTimeParser11SectionNodeC1ERKS0_(
+    const QDateTimeParser::SectionNode *other) {
+  return new QDateTimeParser::SectionNode(*other);
+}
+
+//  reads the data member Section QDateTimeParser::SectionNode::type
+extern "C" Q_DECL_EXPORT
+QDateTimeParser::Section ritual_get_15QDateTimeParser11SectionNode4type(
+    QDateTimeParser::SectionNode *self) {
+  return self->type;
+}
+
+//  writes the data member Section QDateTimeParser::SectionNode::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser11SectionNode4type(
+    QDateTimeParser::SectionNode *self,
+    QDateTimeParser::Section value) {
+  self->type = value;
+}
+
+//  reads the data member int QDateTimeParser::SectionNode::pos
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser11SectionNode3pos(
+    QDateTimeParser::SectionNode *self) {
+  return self->pos;
+}
+
+//  writes the data member int QDateTimeParser::SectionNode::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser11SectionNode3pos(
+    QDateTimeParser::SectionNode *self,
+    int value) {
+  self->pos = value;
+}
+
+//  reads the data member int QDateTimeParser::SectionNode::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser11SectionNode5count(
+    QDateTimeParser::SectionNode *self) {
+  return self->count;
+}
+
+//  writes the data member int QDateTimeParser::SectionNode::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser11SectionNode5count(
+    QDateTimeParser::SectionNode *self,
+    int value) {
+  self->count = value;
+}
+
+//  reads the data member int QDateTimeParser::SectionNode::zeroesAdded
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser11SectionNode11zeroesAdded(
+    QDateTimeParser::SectionNode *self) {
+  return self->zeroesAdded;
+}
+
+//  writes the data member int QDateTimeParser::SectionNode::zeroesAdded
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser11SectionNode11zeroesAdded(
+    QDateTimeParser::SectionNode *self,
+    int value) {
+  self->zeroesAdded = value;
+}
+
+//  QList<QDateTimeParser::SectionNode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDateTimeParser::SectionNode> *ritual_list_make_QDateTimeParser__SectionNode() {
+  return new QList<QDateTimeParser::SectionNode>();
+}
+
+//  void QList<QDateTimeParser::SectionNode>::append(const
+//      QDateTimeParser::SectionNode &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDateTimeParser__SectionNode(
+    QList<QDateTimeParser::SectionNode> *self,
+    const QDateTimeParser::SectionNode *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QDateTimeParser::SectionNode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDateTimeParser__SectionNode(
+    const QList<QDateTimeParser::SectionNode> *self) {
+  return self->size();
+}
+
+//  const QDateTimeParser::SectionNode
+//      &QList<QDateTimeParser::SectionNode>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDateTimeParser::SectionNode *ritual_list_at_QDateTimeParser__SectionNode(
+    const QList<QDateTimeParser::SectionNode> *self,
+    long long index) {
+  return new QDateTimeParser::SectionNode(self->at(index));
+}
+
+//  QList<QDateTimeParser::SectionNode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDateTimeParser__SectionNode(
+    QList<QDateTimeParser::SectionNode> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(datetimeparser)
+#endif  // QT_CONFIG(datetimeparser)

@@ -301,3 +301,123 @@ void ritual_drop_Qt3DInput_Input_InputSequence__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputSequence::m_sequences
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input13InputSequence11m_sequences(
+    Qt3DInput::Input::InputSequence *self) {
+  return &self->m_sequences;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputSequence::m_sequences
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence11m_sequences(
+    Qt3DInput::Input::InputSequence *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_sequences = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputSequence::m_inputsToTrigger
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input13InputSequence17m_inputsToTrigger(
+    Qt3DInput::Input::InputSequence *self) {
+  return &self->m_inputsToTrigger;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputSequence::m_inputsToTrigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence17m_inputsToTrigger(
+    Qt3DInput::Input::InputSequence *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_inputsToTrigger = *value;
+}
+
+//  reads the data member qint64 Qt3DInput::Input::InputSequence::m_timeout
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DInput5Input13InputSequence9m_timeout(
+    Qt3DInput::Input::InputSequence *self) {
+  return self->m_timeout;
+}
+
+//  writes the data member qint64 Qt3DInput::Input::InputSequence::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence9m_timeout(
+    Qt3DInput::Input::InputSequence *self,
+    qint64 value) {
+  self->m_timeout = value;
+}
+
+//  reads the data member qint64
+//      Qt3DInput::Input::InputSequence::m_buttonInterval
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DInput5Input13InputSequence16m_buttonInterval(
+    Qt3DInput::Input::InputSequence *self) {
+  return self->m_buttonInterval;
+}
+
+//  writes the data member qint64
+//      Qt3DInput::Input::InputSequence::m_buttonInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence16m_buttonInterval(
+    Qt3DInput::Input::InputSequence *self,
+    qint64 value) {
+  self->m_buttonInterval = value;
+}
+
+//  reads the data member qint64 Qt3DInput::Input::InputSequence::m_startTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DInput5Input13InputSequence11m_startTime(
+    Qt3DInput::Input::InputSequence *self) {
+  return self->m_startTime;
+}
+
+//  writes the data member qint64
+//      Qt3DInput::Input::InputSequence::m_startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence11m_startTime(
+    Qt3DInput::Input::InputSequence *self,
+    qint64 value) {
+  self->m_startTime = value;
+}
+
+//  reads the data member qint64
+//      Qt3DInput::Input::InputSequence::m_lastInputTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DInput5Input13InputSequence15m_lastInputTime(
+    Qt3DInput::Input::InputSequence *self) {
+  return self->m_lastInputTime;
+}
+
+//  writes the data member qint64
+//      Qt3DInput::Input::InputSequence::m_lastInputTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence15m_lastInputTime(
+    Qt3DInput::Input::InputSequence *self,
+    qint64 value) {
+  self->m_lastInputTime = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::InputSequence::m_lastInputId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input13InputSequence13m_lastInputId(
+    Qt3DInput::Input::InputSequence *self) {
+  return &self->m_lastInputId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::InputSequence::m_lastInputId
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13InputSequence13m_lastInputId(
+    Qt3DInput::Input::InputSequence *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_lastInputId = *value;
+}

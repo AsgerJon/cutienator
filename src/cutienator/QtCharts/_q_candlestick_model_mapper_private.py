@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,12 @@ class QCandlestickModelMapperPrivate(QObject):
   'candlestickSetsAdded', 'candlestickSetsRemoved', 'candlestickSetChanged',
   'seriesDestroyed', 'candlestickSet', 'candlestickModelIndex', 'insertData',
   'removeData', 'blockModelSignals', 'blockSeriesSignals', 'q_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCandlestickModelMapperPrivate that Python can read are attributes, 13 in
+  all: 'm_model', 'm_series', 'm_timestamp', 'm_open', 'm_high', 'm_low',
+  'm_close', 'm_firstSetSection', 'm_lastSetSection', 'm_sets',
+  'm_modelSignalsBlock', 'm_seriesSignalsBlock', 'q_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +164,187 @@ class QCandlestickModelMapperPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCandlestickModelMapperPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_model = Field()
+  m_series = Field()
+  m_timestamp = Field()
+  m_open = Field()
+  m_high = Field()
+  m_low = Field()
+  m_close = Field()
+  m_firstSetSection = Field()
+  m_lastSetSection = Field()
+  m_sets = Field()
+  m_modelSignalsBlock = Field()
+  m_seriesSignalsBlock = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QCandlestickModelMapperPrivate::m_model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QCandlestickModelMapperPrivate::m_model
+    address = self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate7m_model',
+    )
+    from ..QtCore import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QCandlestickSeries]:
+    """
+    Reads Qt's data member 'QCandlestickSeries *
+    QCandlestickModelMapperPrivate::m_series'.
+    """
+    #  reads the data member QCandlestickSeries *
+    #      QCandlestickModelMapperPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate8m_series',
+    )
+    from . import QCandlestickSeries
+    return QCandlestickSeries._cuteAt(address)
+
+  @m_timestamp.GET
+  def _getM_timestamp(self) -> int:
+    """
+    Reads Qt's data member 'int QCandlestickModelMapperPrivate::m_timestamp'.
+    """
+    #  reads the data member int QCandlestickModelMapperPrivate::m_timestamp
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate11m_timestamp',
+    )
+
+  @m_open.GET
+  def _getM_open(self) -> int:
+    """
+    Reads Qt's data member 'int QCandlestickModelMapperPrivate::m_open'.
+    """
+    #  reads the data member int QCandlestickModelMapperPrivate::m_open
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate6m_open',
+    )
+
+  @m_high.GET
+  def _getM_high(self) -> int:
+    """
+    Reads Qt's data member 'int QCandlestickModelMapperPrivate::m_high'.
+    """
+    #  reads the data member int QCandlestickModelMapperPrivate::m_high
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate6m_high',
+    )
+
+  @m_low.GET
+  def _getM_low(self) -> int:
+    """
+    Reads Qt's data member 'int QCandlestickModelMapperPrivate::m_low'.
+    """
+    #  reads the data member int QCandlestickModelMapperPrivate::m_low
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate5m_low',
+    )
+
+  @m_close.GET
+  def _getM_close(self) -> int:
+    """
+    Reads Qt's data member 'int QCandlestickModelMapperPrivate::m_close'.
+    """
+    #  reads the data member int QCandlestickModelMapperPrivate::m_close
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate7m_close',
+    )
+
+  @m_firstSetSection.GET
+  def _getM_firstSetSection(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QCandlestickModelMapperPrivate::m_firstSetSection'.
+    """
+    #  reads the data member int
+    #      QCandlestickModelMapperPrivate::m_firstSetSection
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate17m_firstSetSection',
+    )
+
+  @m_lastSetSection.GET
+  def _getM_lastSetSection(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QCandlestickModelMapperPrivate::m_lastSetSection'.
+    """
+    #  reads the data member int
+    #      QCandlestickModelMapperPrivate::m_lastSetSection
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate16m_lastSetSection',
+    )
+
+  @m_sets.GET
+  def _getM_sets(self) -> QList[QCandlestickSet]:
+    """
+    Reads Qt's data member 'QList<QCandlestickSet *>
+    QCandlestickModelMapperPrivate::m_sets' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QCandlestickModelMapperPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QCandlestickSet *>
+    #      QCandlestickModelMapperPrivate::m_sets
+    address = self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate6m_sets',
+    )
+    from . import QCandlestickSet
+    return QList[QCandlestickSet]._cuteInside(address, self)
+
+  @m_modelSignalsBlock.GET
+  def _getM_modelSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCandlestickModelMapperPrivate::m_modelSignalsBlock'.
+    """
+    #  reads the data member bool
+    #      QCandlestickModelMapperPrivate::m_modelSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate19m_modelSignalsBlock',
+    )
+
+  @m_seriesSignalsBlock.GET
+  def _getM_seriesSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCandlestickModelMapperPrivate::m_seriesSignalsBlock'.
+    """
+    #  reads the data member bool
+    #      QCandlestickModelMapperPrivate::m_seriesSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate20m_seriesSignalsBlock',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QCandlestickModelMapper]:
+    """
+    Reads Qt's data member 'QCandlestickModelMapper *
+    QCandlestickModelMapperPrivate::q_ptr'.
+    """
+    #  reads the data member QCandlestickModelMapper *
+    #      QCandlestickModelMapperPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_30QCandlestickModelMapperPrivate5q_ptr',
+    )
+    from . import QCandlestickModelMapper
+    return QCandlestickModelMapper._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -189,6 +371,206 @@ class QCandlestickModelMapperPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QCandlestickModelMapperPrivate::m_model'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractItemModel
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('m_model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QCandlestickModelMapperPrivate::m_model
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate7m_model',
+        self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QCandlestickSeries) -> None:
+    """
+    Writes Qt's data member 'QCandlestickSeries *
+    QCandlestickModelMapperPrivate::m_series'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCandlestickSeries
+    if not isinstance(value, (QCandlestickSeries, NoneType)):
+      raise TypeException('m_series', value, QCandlestickSeries, NoneType)
+    #  writes the data member QCandlestickSeries *
+    #      QCandlestickModelMapperPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_timestamp.SET
+  def _setM_timestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QCandlestickModelMapperPrivate::m_timestamp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timestamp', value, int)
+    #  writes the data member int QCandlestickModelMapperPrivate::m_timestamp
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate11m_timestamp', value,
+    )
+
+  @m_open.SET
+  def _setM_open(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCandlestickModelMapperPrivate::m_open'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_open', value, int)
+    #  writes the data member int QCandlestickModelMapperPrivate::m_open
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate6m_open', value,
+    )
+
+  @m_high.SET
+  def _setM_high(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCandlestickModelMapperPrivate::m_high'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_high', value, int)
+    #  writes the data member int QCandlestickModelMapperPrivate::m_high
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate6m_high', value,
+    )
+
+  @m_low.SET
+  def _setM_low(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCandlestickModelMapperPrivate::m_low'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_low', value, int)
+    #  writes the data member int QCandlestickModelMapperPrivate::m_low
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate5m_low', value,
+    )
+
+  @m_close.SET
+  def _setM_close(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCandlestickModelMapperPrivate::m_close'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_close', value, int)
+    #  writes the data member int QCandlestickModelMapperPrivate::m_close
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate7m_close', value,
+    )
+
+  @m_firstSetSection.SET
+  def _setM_firstSetSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QCandlestickModelMapperPrivate::m_firstSetSection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstSetSection', value, int)
+    #  writes the data member int
+    #      QCandlestickModelMapperPrivate::m_firstSetSection
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate17m_firstSetSection',
+        value,
+    )
+
+  @m_lastSetSection.SET
+  def _setM_lastSetSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QCandlestickModelMapperPrivate::m_lastSetSection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastSetSection', value, int)
+    #  writes the data member int
+    #      QCandlestickModelMapperPrivate::m_lastSetSection
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate16m_lastSetSection',
+        value,
+    )
+
+  @m_sets.SET
+  def _setM_sets(self, value: QList[QCandlestickSet]) -> None:
+    """
+    Writes Qt's data member 'QList<QCandlestickSet *>
+    QCandlestickModelMapperPrivate::m_sets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCandlestickSet
+    if isinstance(value, (list, tuple)):
+      value = QList[QCandlestickSet](value)
+    if not isinstance(value, QList[QCandlestickSet]):
+      raise TypeException('m_sets', value, QList[QCandlestickSet])
+    #  writes the data member QList<QCandlestickSet *>
+    #      QCandlestickModelMapperPrivate::m_sets
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate6m_sets',
+        self._valueOf(value),
+    )
+
+  @m_modelSignalsBlock.SET
+  def _setM_modelSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCandlestickModelMapperPrivate::m_modelSignalsBlock'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QCandlestickModelMapperPrivate::m_modelSignalsBlock
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate19m_modelSignalsBlock',
+        value,
+    )
+
+  @m_seriesSignalsBlock.SET
+  def _setM_seriesSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCandlestickModelMapperPrivate::m_seriesSignalsBlock'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seriesSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QCandlestickModelMapperPrivate::m_seriesSignalsBlock
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate20m_seriesSignalsBlock',
+        value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QCandlestickModelMapper) -> None:
+    """
+    Writes Qt's data member 'QCandlestickModelMapper *
+    QCandlestickModelMapperPrivate::q_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QCandlestickModelMapper
+    if not isinstance(value, (QCandlestickModelMapper, NoneType)):
+      raise TypeException('q_ptr', value, QCandlestickModelMapper, NoneType)
+    #  writes the data member QCandlestickModelMapper *
+    #      QCandlestickModelMapperPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_30QCandlestickModelMapperPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

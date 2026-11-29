@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QGeoMapItemGeometry
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,13 +40,15 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
   -----------
 
   Every function of Qt's QGeoMapPolylineGeometry that has a ritual and that
-  Python can call so far, 1 name in all: 'srcPath'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'srcPath'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoMapPolylineGeometry that Python can read are attributes, 2 in all:
+  'srcPath_', 'maxCoord_'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -82,12 +89,44 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoMapPolylineGeometry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  srcPath_ = Field()
+  maxCoord_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @srcPath_.GET
+  def _getSrcPath_(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath QGeoMapPolylineGeometry::srcPath_'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoMapPolylineGeometry. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPainterPath QGeoMapPolylineGeometry::srcPath_
+    address = self.uglySide.call(
+        'ritual_get_23QGeoMapPolylineGeometry8srcPath_',
+    )
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @maxCoord_.GET
+  def _getMaxCoord_(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGeoMapPolylineGeometry::maxCoord_'.
+    """
+    #  reads the data member qreal QGeoMapPolylineGeometry::maxCoord_
+    return self.uglySide.call(
+        'ritual_get_23QGeoMapPolylineGeometry9maxCoord_',
+    )
 
   def srcPath(self) -> QPainterPath:
     """
@@ -113,6 +152,34 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @srcPath_.SET
+  def _setSrcPath_(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath QGeoMapPolylineGeometry::srcPath_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('srcPath_', value, QPainterPath)
+    #  writes the data member QPainterPath QGeoMapPolylineGeometry::srcPath_
+    self.uglySide.call(
+        'ritual_set_23QGeoMapPolylineGeometry8srcPath_',
+        self._valueOf(value),
+    )
+
+  @maxCoord_.SET
+  def _setMaxCoord_(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGeoMapPolylineGeometry::maxCoord_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('maxCoord_', value, int, float)
+    #  writes the data member qreal QGeoMapPolylineGeometry::maxCoord_
+    self.uglySide.call(
+        'ritual_set_23QGeoMapPolylineGeometry9maxCoord_', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +191,21 @@ class QGeoMapPolylineGeometry(QGeoMapItemGeometry):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoMapPolylineGeometry::QGeoMapPolylineGeometry()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomappolylinegeometry.html
+    """
+    #  QGeoMapPolylineGeometry::QGeoMapPolylineGeometry()
+    self._noteCreation(QGeoMapPolylineGeometry, lambda: Rituals.call(
+        'ritual_ZN23QGeoMapPolylineGeometryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

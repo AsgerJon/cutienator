@@ -5,6 +5,23 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QFileDialogArgsD1Ev": ["nothing", "address"]
+    "ritual_ZN15QFileDialogArgsD1Ev": ["nothing", "address"],
+    "ritual_ZN15QFileDialogArgsC1ERKS_": ["address", "address"],
+    "ritual_get_15QFileDialogArgs6parent": ["address", "address"],
+    "ritual_set_15QFileDialogArgs6parent": ["nothing", "address", "address"],
+    "ritual_get_15QFileDialogArgs7caption": ["text", "address"],
+    "ritual_set_15QFileDialogArgs7caption": ["nothing", "address", "text"],
+    "ritual_get_15QFileDialogArgs9directory": ["address", "address"],
+    "ritual_set_15QFileDialogArgs9directory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QFileDialogArgs9selection": ["text", "address"],
+    "ritual_set_15QFileDialogArgs9selection": ["nothing", "address", "text"],
+    "ritual_get_15QFileDialogArgs6filter": ["text", "address"],
+    "ritual_set_15QFileDialogArgs6filter": ["nothing", "address", "text"],
+    "ritual_get_15QFileDialogArgs4mode": ["int", "address"],
+    "ritual_set_15QFileDialogArgs4mode": ["nothing", "address", "int"],
+    "ritual_get_15QFileDialogArgs7options": ["int", "address"],
+    "ritual_set_15QFileDialogArgs7options": ["nothing", "address", "int"]
   }
 }

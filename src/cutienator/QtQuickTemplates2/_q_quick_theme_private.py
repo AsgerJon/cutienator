@@ -43,8 +43,8 @@ class QQuickThemePrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickThemePrivate that has a ritual and that Python
-  can call so far, 1 name in all: 'get'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'get'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What to expect
   --------------
@@ -129,6 +129,21 @@ class QQuickThemePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickThemePrivate::QQuickThemePrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickthemeprivate.html#QQuickThemePrivate
+    """
+    #  QQuickThemePrivate::QQuickThemePrivate()
+    self._noteCreation(QQuickThemePrivate, lambda: Rituals.call(
+        'ritual_ZN18QQuickThemePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

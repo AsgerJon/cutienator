@@ -60,3 +60,42 @@ void ritual_ZN15Q3DLightPrivate4syncER8Q3DLight(
     Q3DLight *other) {
   self->sync(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Q3DLightPrivate::Q3DLightPrivate(const Q3DLightPrivate &other)
+extern "C" Q_DECL_EXPORT
+Q3DLightPrivate *ritual_ZN15Q3DLightPrivateC1ERKS_(
+    const Q3DLightPrivate *other) {
+  return new Q3DLightPrivate(*other);
+}
+
+//  reads the data member Q3DLight * Q3DLightPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Q3DLight *ritual_get_15Q3DLightPrivate5q_ptr(Q3DLightPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Q3DLight * Q3DLightPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DLightPrivate5q_ptr(
+    Q3DLightPrivate *self,
+    Q3DLight *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member bool Q3DLightPrivate::m_automaticLight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DLightPrivate16m_automaticLight(Q3DLightPrivate *self) {
+  return self->m_automaticLight;
+}
+
+//  writes the data member bool Q3DLightPrivate::m_automaticLight
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DLightPrivate16m_automaticLight(
+    Q3DLightPrivate *self,
+    bool value) {
+  self->m_automaticLight = value;
+}

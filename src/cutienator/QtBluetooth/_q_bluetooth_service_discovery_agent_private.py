@@ -15,10 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QBluetoothDeviceDiscoveryAgent, QBluetoothServiceDiscoveryAgent
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -31,6 +36,10 @@ else:
   #  see 'WAIT'.
   QBluetoothDeviceInfo = WAIT['QBluetoothDeviceInfo']
   QBluetoothServiceInfo = WAIT['QBluetoothServiceInfo']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
@@ -46,8 +55,13 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 9 names in all: 'q_func',
   'stopDeviceDiscovery', 'setDiscoveryState', 'discoveryState',
   'setDiscoveryMode', 'DiscoveryMode', '_q_deviceDiscovered',
-  '_q_deviceDiscoveryError', 'isDuplicatedService'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  '_q_deviceDiscoveryError', 'isDuplicatedService'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QBluetoothServiceDiscoveryAgentPrivate that Python can read are attributes,
+  15 in all: 'error', 'errorString', 'deviceAddress', 'discoveredServices',
+  'discoveredDevices', 'm_deviceAdapterAddress', 'state', 'uuidFilter',
+  'deviceDiscoveryAgent', 'mode', 'singleDevice', 'foundHostAdapterPath',
+  'manager', 'sdpScannerProcess', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +74,7 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  17 of the 27 functions Qt declares: 6 leans on
+  17 of the 28 functions Qt declares: 6 leans on
   'QBluetoothServiceDiscoveryAgentPrivate; 5 Qt's library has no name for it,
   and its code in Qt's source does not compile apart from its file; 4 cannot
   be called and cannot be called through the meta-object and cannot be
@@ -78,13 +92,12 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QBluetoothServiceDiscoveryAgentPrivate.
   - Each name of Qt's QBluetoothServiceDiscoveryAgentPrivate that has no cute
-    function yet, '__init__', '_q_deviceDiscoveryFinished',
-    '_q_finishSdpScan', '_q_sdpScannerDone', '_q_serviceDiscoveryFinished',
-    'parseServiceXml', 'performMinimalServiceDiscovery',
-    'readAttributeValue', 'runExternalSdpScan', 'start',
-    'startDeviceDiscovery', 'startServiceDiscovery', 'stop',
-    'stopServiceDiscovery', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    function yet, '_q_deviceDiscoveryFinished', '_q_finishSdpScan',
+    '_q_sdpScannerDone', '_q_serviceDiscoveryFinished', 'parseServiceXml',
+    'performMinimalServiceDiscovery', 'readAttributeValue',
+    'runExternalSdpScan', 'start', 'startDeviceDiscovery',
+    'startServiceDiscovery', 'stop', 'stopServiceDiscovery', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QBluetoothServiceDiscoveryAgentPrivate, each
@@ -118,12 +131,257 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothServiceDiscoveryAgentPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  error = Field()
+  errorString = Field()
+  deviceAddress = Field()
+  discoveredServices = Field()
+  discoveredDevices = Field()
+  m_deviceAdapterAddress = Field()
+  state = Field()
+  uuidFilter = Field()
+  deviceDiscoveryAgent = Field()
+  mode = Field()
+  singleDevice = Field()
+  foundHostAdapterPath = Field()
+  manager = Field()
+  sdpScannerProcess = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @error.GET
+  def _getError(self) -> QBluetoothServiceDiscoveryAgent.Error:
+    """
+    Reads Qt's data member 'QBluetoothServiceDiscoveryAgent::Error
+    QBluetoothServiceDiscoveryAgentPrivate::error'.
+    """
+    #  reads the data member QBluetoothServiceDiscoveryAgent::Error
+    #      QBluetoothServiceDiscoveryAgentPrivate::error
+    return QBluetoothServiceDiscoveryAgent.Error(self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5error',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothServiceDiscoveryAgentPrivate::errorString'.
+    """
+    #  reads the data member QString
+    #      QBluetoothServiceDiscoveryAgentPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate11errorString',
+    )
+
+  @deviceAddress.GET
+  def _getDeviceAddress(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    QBluetoothServiceDiscoveryAgentPrivate::deviceAddress' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBluetoothServiceDiscoveryAgentPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      QBluetoothServiceDiscoveryAgentPrivate::deviceAddress
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate13deviceAddress',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @discoveredServices.GET
+  def _getDiscoveredServices(self) -> QList[QBluetoothServiceInfo]:
+    """
+    Reads Qt's data member 'QList<QBluetoothServiceInfo>
+    QBluetoothServiceDiscoveryAgentPrivate::discoveredServices' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBluetoothServiceDiscoveryAgentPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QBluetoothServiceInfo>
+    #      QBluetoothServiceDiscoveryAgentPrivate::discoveredServices
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate18discoveredSer'
+        'vices',
+    )
+    from . import QBluetoothServiceInfo
+    return QList[QBluetoothServiceInfo]._cuteInside(address, self)
+
+  @discoveredDevices.GET
+  def _getDiscoveredDevices(self) -> QList[QBluetoothDeviceInfo]:
+    """
+    Reads Qt's data member 'QList<QBluetoothDeviceInfo>
+    QBluetoothServiceDiscoveryAgentPrivate::discoveredDevices' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QBluetoothServiceDiscoveryAgentPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QBluetoothDeviceInfo>
+    #      QBluetoothServiceDiscoveryAgentPrivate::discoveredDevices
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate17discoveredDev'
+        'ices',
+    )
+    from . import QBluetoothDeviceInfo
+    return QList[QBluetoothDeviceInfo]._cuteInside(address, self)
+
+  @m_deviceAdapterAddress.GET
+  def _getM_deviceAdapterAddress(self) -> QBluetoothAddress:
+    """
+    Reads Qt's data member 'QBluetoothAddress
+    QBluetoothServiceDiscoveryAgentPrivate::m_deviceAdapterAddress' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QBluetoothServiceDiscoveryAgentPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QBluetoothAddress
+    #      QBluetoothServiceDiscoveryAgentPrivate::m_deviceAdapterAddress
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate22m_deviceAdapt'
+        'erAddress',
+    )
+    from . import QBluetoothAddress
+    return QBluetoothAddress._cuteInside(address, self)
+
+  @state.GET
+  def _getState(self) -> DiscoveryState:
+    """
+    Reads Qt's data member
+    'QBluetoothServiceDiscoveryAgentPrivate::DiscoveryState
+    QBluetoothServiceDiscoveryAgentPrivate::state'.
+    """
+    #  reads the data member DiscoveryState
+    #      QBluetoothServiceDiscoveryAgentPrivate::state
+    return QBluetoothServiceDiscoveryAgentPrivate.DiscoveryState(
+        self.uglySide.call(
+            'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5state',
+        ))
+
+  @uuidFilter.GET
+  def _getUuidFilter(self) -> QList[QBluetoothUuid]:
+    """
+    Reads Qt's data member 'QList<QBluetoothUuid>
+    QBluetoothServiceDiscoveryAgentPrivate::uuidFilter' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBluetoothServiceDiscoveryAgentPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QBluetoothUuid>
+    #      QBluetoothServiceDiscoveryAgentPrivate::uuidFilter
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate10uuidFilter',
+    )
+    from . import QBluetoothUuid
+    return QList[QBluetoothUuid]._cuteInside(address, self)
+
+  @deviceDiscoveryAgent.GET
+  def _getDeviceDiscoveryAgent(
+      self,
+  ) -> Optional[QBluetoothDeviceDiscoveryAgent]:
+    """
+    Reads Qt's data member 'QBluetoothDeviceDiscoveryAgent *
+    QBluetoothServiceDiscoveryAgentPrivate::deviceDiscoveryAgent'.
+    """
+    #  reads the data member QBluetoothDeviceDiscoveryAgent *
+    #      QBluetoothServiceDiscoveryAgentPrivate::deviceDiscoveryAgent
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate20deviceDiscove'
+        'ryAgent',
+    )
+    return QBluetoothDeviceDiscoveryAgent._cuteAt(address)
+
+  @mode.GET
+  def _getMode(self) -> QBluetoothServiceDiscoveryAgent.DiscoveryMode:
+    """
+    Reads Qt's data member 'QBluetoothServiceDiscoveryAgent::DiscoveryMode
+    QBluetoothServiceDiscoveryAgentPrivate::mode'.
+    """
+    #  reads the data member QBluetoothServiceDiscoveryAgent::DiscoveryMode
+    #      QBluetoothServiceDiscoveryAgentPrivate::mode
+    return QBluetoothServiceDiscoveryAgent.DiscoveryMode(self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate4mode',
+    ))
+
+  @singleDevice.GET
+  def _getSingleDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QBluetoothServiceDiscoveryAgentPrivate::singleDevice'.
+    """
+    #  reads the data member bool
+    #      QBluetoothServiceDiscoveryAgentPrivate::singleDevice
+    return self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate12singleDevice',
+    )
+
+  @foundHostAdapterPath.GET
+  def _getFoundHostAdapterPath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QBluetoothServiceDiscoveryAgentPrivate::foundHostAdapterPath'.
+    """
+    #  reads the data member QString
+    #      QBluetoothServiceDiscoveryAgentPrivate::foundHostAdapterPath
+    return self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate20foundHostAdap'
+        'terPath',
+    )
+
+  @manager.GET
+  def _getManager(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    QBluetoothServiceDiscoveryAgentPrivate::manager'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    #      QBluetoothServiceDiscoveryAgentPrivate::manager
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate7manager',
+    )
+    return QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface._cuteAt(address)
+
+  @sdpScannerProcess.GET
+  def _getSdpScannerProcess(self) -> Optional[QProcess]:
+    """
+    Reads Qt's data member 'QProcess *
+    QBluetoothServiceDiscoveryAgentPrivate::sdpScannerProcess'.
+    """
+    #  reads the data member QProcess *
+    #      QBluetoothServiceDiscoveryAgentPrivate::sdpScannerProcess
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate17sdpScannerPro'
+        'cess',
+    )
+    from ..QtCore import QProcess
+    return QProcess._cuteAt(address)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QBluetoothServiceDiscoveryAgent]:
+    """
+    Reads Qt's data member 'QBluetoothServiceDiscoveryAgent *
+    QBluetoothServiceDiscoveryAgentPrivate::q_ptr'.
+    """
+    #  reads the data member QBluetoothServiceDiscoveryAgent *
+    #      QBluetoothServiceDiscoveryAgentPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5q_ptr',
+    )
+    return QBluetoothServiceDiscoveryAgent._cuteAt(address)
 
   @overload(QBluetoothServiceInfo)
   def isDuplicatedService(self, serviceInfo: QBluetoothServiceInfo) -> bool:
@@ -153,6 +411,290 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @error.SET
+  def _setError(self, value: QBluetoothServiceDiscoveryAgent.Error) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServiceDiscoveryAgent::Error
+    QBluetoothServiceDiscoveryAgentPrivate::error'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothServiceDiscoveryAgent.Error):
+      raise TypeException(
+          'error', value, QBluetoothServiceDiscoveryAgent.Error)
+    #  writes the data member QBluetoothServiceDiscoveryAgent::Error
+    #      QBluetoothServiceDiscoveryAgentPrivate::error
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5error',
+        value.value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothServiceDiscoveryAgentPrivate::errorString'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString
+    #      QBluetoothServiceDiscoveryAgentPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate11errorString',
+        value,
+    )
+
+  @deviceAddress.SET
+  def _setDeviceAddress(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    QBluetoothServiceDiscoveryAgentPrivate::deviceAddress'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('deviceAddress', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      QBluetoothServiceDiscoveryAgentPrivate::deviceAddress
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate13deviceAddress',
+        self._valueOf(value),
+    )
+
+  @discoveredServices.SET
+  def _setDiscoveredServices(
+      self,
+      value: QList[QBluetoothServiceInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QBluetoothServiceInfo>
+    QBluetoothServiceDiscoveryAgentPrivate::discoveredServices'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothServiceInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[QBluetoothServiceInfo](value)
+    if not isinstance(value, QList[QBluetoothServiceInfo]):
+      raise TypeException(
+          'discoveredServices', value, QList[QBluetoothServiceInfo])
+    #  writes the data member QList<QBluetoothServiceInfo>
+    #      QBluetoothServiceDiscoveryAgentPrivate::discoveredServices
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate18discoveredSer'
+        'vices',
+        self._valueOf(value),
+    )
+
+  @discoveredDevices.SET
+  def _setDiscoveredDevices(
+      self,
+      value: QList[QBluetoothDeviceInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QBluetoothDeviceInfo>
+    QBluetoothServiceDiscoveryAgentPrivate::discoveredDevices'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothDeviceInfo
+    if isinstance(value, (list, tuple)):
+      value = QList[QBluetoothDeviceInfo](value)
+    if not isinstance(value, QList[QBluetoothDeviceInfo]):
+      raise TypeException(
+          'discoveredDevices', value, QList[QBluetoothDeviceInfo])
+    #  writes the data member QList<QBluetoothDeviceInfo>
+    #      QBluetoothServiceDiscoveryAgentPrivate::discoveredDevices
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate17discoveredDev'
+        'ices',
+        self._valueOf(value),
+    )
+
+  @m_deviceAdapterAddress.SET
+  def _setM_deviceAdapterAddress(self, value: QBluetoothAddress) -> None:
+    """
+    Writes Qt's data member 'QBluetoothAddress
+    QBluetoothServiceDiscoveryAgentPrivate::m_deviceAdapterAddress'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothAddress
+    if not isinstance(value, QBluetoothAddress):
+      raise TypeException('m_deviceAdapterAddress', value, QBluetoothAddress)
+    #  writes the data member QBluetoothAddress
+    #      QBluetoothServiceDiscoveryAgentPrivate::m_deviceAdapterAddress
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate22m_deviceAdapt'
+        'erAddress',
+        self._valueOf(value),
+    )
+
+  @state.SET
+  def _setState(self, value: DiscoveryState) -> None:
+    """
+    Writes Qt's data member
+    'QBluetoothServiceDiscoveryAgentPrivate::DiscoveryState
+    QBluetoothServiceDiscoveryAgentPrivate::state'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothServiceDiscoveryAgentPrivate.DiscoveryState):
+      raise TypeException(
+          'state', value, QBluetoothServiceDiscoveryAgentPrivate.DiscoveryState)
+    #  writes the data member DiscoveryState
+    #      QBluetoothServiceDiscoveryAgentPrivate::state
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5state',
+        value.value,
+    )
+
+  @uuidFilter.SET
+  def _setUuidFilter(self, value: QList[QBluetoothUuid]) -> None:
+    """
+    Writes Qt's data member 'QList<QBluetoothUuid>
+    QBluetoothServiceDiscoveryAgentPrivate::uuidFilter'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QBluetoothUuid
+    if isinstance(value, (list, tuple)):
+      value = QList[QBluetoothUuid](value)
+    if not isinstance(value, QList[QBluetoothUuid]):
+      raise TypeException('uuidFilter', value, QList[QBluetoothUuid])
+    #  writes the data member QList<QBluetoothUuid>
+    #      QBluetoothServiceDiscoveryAgentPrivate::uuidFilter
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate10uuidFilter',
+        self._valueOf(value),
+    )
+
+  @deviceDiscoveryAgent.SET
+  def _setDeviceDiscoveryAgent(
+      self,
+      value: QBluetoothDeviceDiscoveryAgent,
+  ) -> None:
+    """
+    Writes Qt's data member 'QBluetoothDeviceDiscoveryAgent *
+    QBluetoothServiceDiscoveryAgentPrivate::deviceDiscoveryAgent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBluetoothDeviceDiscoveryAgent, NoneType)):
+      raise TypeException(
+          'deviceDiscoveryAgent', value, QBluetoothDeviceDiscoveryAgent, NoneType)
+    #  writes the data member QBluetoothDeviceDiscoveryAgent *
+    #      QBluetoothServiceDiscoveryAgentPrivate::deviceDiscoveryAgent
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate20deviceDiscove'
+        'ryAgent',
+        self._addressOf(value),
+    )
+
+  @mode.SET
+  def _setMode(
+      self,
+      value: QBluetoothServiceDiscoveryAgent.DiscoveryMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServiceDiscoveryAgent::DiscoveryMode
+    QBluetoothServiceDiscoveryAgentPrivate::mode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBluetoothServiceDiscoveryAgent.DiscoveryMode):
+      raise TypeException(
+          'mode', value, QBluetoothServiceDiscoveryAgent.DiscoveryMode)
+    #  writes the data member QBluetoothServiceDiscoveryAgent::DiscoveryMode
+    #      QBluetoothServiceDiscoveryAgentPrivate::mode
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate4mode',
+        value.value,
+    )
+
+  @singleDevice.SET
+  def _setSingleDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBluetoothServiceDiscoveryAgentPrivate::singleDevice'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('singleDevice', value, bool)
+    #  writes the data member bool
+    #      QBluetoothServiceDiscoveryAgentPrivate::singleDevice
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate12singleDevice',
+        value,
+    )
+
+  @foundHostAdapterPath.SET
+  def _setFoundHostAdapterPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QBluetoothServiceDiscoveryAgentPrivate::foundHostAdapterPath'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('foundHostAdapterPath', value, str)
+    #  writes the data member QString
+    #      QBluetoothServiceDiscoveryAgentPrivate::foundHostAdapterPath
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate20foundHostAdap'
+        'terPath',
+        value,
+    )
+
+  @manager.SET
+  def _setManager(
+      self,
+      value: QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    QBluetoothServiceDiscoveryAgentPrivate::manager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface, NoneType)):
+      raise TypeException(
+          'manager', value, QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgFreedesktopDBusObjectManagerInterface *
+    #      QBluetoothServiceDiscoveryAgentPrivate::manager
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate7manager',
+        self._addressOf(value),
+    )
+
+  @sdpScannerProcess.SET
+  def _setSdpScannerProcess(self, value: QProcess) -> None:
+    """
+    Writes Qt's data member 'QProcess *
+    QBluetoothServiceDiscoveryAgentPrivate::sdpScannerProcess'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QProcess
+    if not isinstance(value, (QProcess, NoneType)):
+      raise TypeException('sdpScannerProcess', value, QProcess, NoneType)
+    #  writes the data member QProcess *
+    #      QBluetoothServiceDiscoveryAgentPrivate::sdpScannerProcess
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate17sdpScannerPro'
+        'cess',
+        self._addressOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QBluetoothServiceDiscoveryAgent) -> None:
+    """
+    Writes Qt's data member 'QBluetoothServiceDiscoveryAgent *
+    QBluetoothServiceDiscoveryAgentPrivate::q_ptr'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBluetoothServiceDiscoveryAgent, NoneType)):
+      raise TypeException(
+          'q_ptr', value, QBluetoothServiceDiscoveryAgent, NoneType)
+    #  writes the data member QBluetoothServiceDiscoveryAgent *
+    #      QBluetoothServiceDiscoveryAgentPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5q_ptr',
+        self._addressOf(value),
+    )
 
   @overload(DiscoveryState)
   def setDiscoveryState(self, s: DiscoveryState) -> None:
@@ -217,30 +759,32 @@ class QBluetoothServiceDiscoveryAgentPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QBluetoothServiceDiscoveryAgentPrivate) -> None:
     """
-    Qt's 'QBluetoothServiceDiscoveryAgentPrivate::
-    QBluetoothServiceDiscoveryAgentPrivate(QBluetoothServiceDiscoveryAgent
-    *qp, const QBluetoothAddress &deviceAdapter)': cannot be called and
-    cannot be called through the meta-object and cannot be copied: no header
-    file has its code, Qt's source does not mark it or its class for use from
-    outside Qt or writes it 'inline' or nowhere, and it is no signal, slot or
-    invokable function giving back nothing, of a class built on QObject, and
-    Qt's source has no code for it that could be told from the rest.
+    Notes what was given, for Qt's 'QBluetoothServiceDiscoveryAgentPrivate::
+    QBluetoothServiceDiscoveryAgentPrivate(const
+    QBluetoothServiceDiscoveryAgentPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothservicediscoveryagentprivate.html
+
+    Parameters
+    ----------
+
+    other : QBluetoothServiceDiscoveryAgentPrivate
+      Passed on as a value: Qt reads the C++
+      QBluetoothServiceDiscoveryAgentPrivate, which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QBluetoothServiceDiscoveryAgentPrivate.__init__' has no cute "
-        "function yet. Qt's "
-        "'QBluetoothServiceDiscoveryAgentPrivate::QBluetoothServiceDiscovery"
-        "AgentPrivate(QBluetoothServiceDiscoveryAgent *qp, const "
-        "QBluetoothAddress &deviceAdapter)': cannot be called and cannot be "
-        "called through the meta-object and cannot be copied: no header "
-        "file has its code, Qt's source does not mark it or its class for "
-        "use from outside Qt or writes it 'inline' or nowhere, and it is no "
-        "signal, slot or invokable function giving back nothing, of a class "
-        "built on QObject, and Qt's source has no code for it that could be "
-        "told from the rest.")
+    #  QBluetoothServiceDiscoveryAgentPrivate::
+    #      QBluetoothServiceDiscoveryAgentPrivate(const
+    #      QBluetoothServiceDiscoveryAgentPrivate &other)
+    self._noteCreation(
+        QBluetoothServiceDiscoveryAgentPrivate, lambda: Rituals.call(
+            'ritual_ZN38QBluetoothServiceDiscoveryAgentPrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

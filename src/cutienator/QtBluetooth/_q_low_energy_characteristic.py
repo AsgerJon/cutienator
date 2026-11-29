@@ -58,6 +58,9 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   - Qt's 'QLowEnergyCharacteristic::QLowEnergyCharacteristic(
     QSharedPointer<QLowEnergyServicePrivate> p, QLowEnergyHandle handle)':
     takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member QLowEnergyCharacteristicPrivate *
+    QLowEnergyCharacteristic::data': gives 'QLowEnergyCharacteristicPrivate',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -358,6 +361,18 @@ class QLowEnergyCharacteristic(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLowEnergyCharacteristic:
+    """
+    Gives a new QLowEnergyCharacteristic made by Qt's copy constructor: a C++
+    QLowEnergyCharacteristic of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLowEnergyCharacteristic(self)
+
+  def __deepcopy__(self, memo: dict) -> QLowEnergyCharacteristic:
+    """As '__copy__': C++ copies a QLowEnergyCharacteristic whole."""
+    return QLowEnergyCharacteristic(self)
 
   @overload(THIS)
   def __eq__(self, b: QLowEnergyCharacteristic) -> bool:

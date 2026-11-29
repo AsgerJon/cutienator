@@ -11,6 +11,23 @@
     "ritual_ZNK12ObjectHelper15indexedverticesEv": ["address", "address"],
     "ritual_ZNK12ObjectHelper10indexedUVsEv": ["address", "address"],
     "ritual_ZNK12ObjectHelper14indexedNormalsEv": ["address", "address"],
-    "ritual_take_ObjectHelper": ["bool", "address", "chars", "address"]
+    "ritual_take_ObjectHelper": ["bool", "address", "chars", "address"],
+    "ritual_ZN12ObjectHelperC1ERKS_": ["address", "address"],
+    "ritual_get_12ObjectHelper12m_objectFile": ["text", "address"],
+    "ritual_set_12ObjectHelper12m_objectFile": ["nothing", "address", "text"],
+    "ritual_get_12ObjectHelper9m_indices": ["address", "address"],
+    "ritual_set_12ObjectHelper9m_indices": ["nothing", "address", "address"],
+    "ritual_get_12ObjectHelper17m_indexedVertices": ["address", "address"],
+    "ritual_set_12ObjectHelper17m_indexedVertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ObjectHelper12m_indexedUVs": ["address", "address"],
+    "ritual_set_12ObjectHelper12m_indexedUVs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ObjectHelper16m_indexedNormals": ["address", "address"],
+    "ritual_set_12ObjectHelper16m_indexedNormals": [
+      "nothing", "address", "address"
+    ]
   }
 }

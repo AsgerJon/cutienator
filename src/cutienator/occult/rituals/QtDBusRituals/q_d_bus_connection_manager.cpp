@@ -472,3 +472,32 @@ bool ritual_take_QDBusConnectionManager(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtDBus/6.12.0/QtDBus/private/qdbusconnection_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<QString, QDBusConnectionPrivate *>
+//      QDBusConnectionManager::connectionHash
+extern "C" Q_DECL_EXPORT
+QHash<QString, QDBusConnectionPrivate *> *ritual_get_22QDBusConnectionManager14connectionHash(
+    QDBusConnectionManager *self) {
+  return &self->connectionHash;
+}
+
+//  writes the data member QHash<QString, QDBusConnectionPrivate *>
+//      QDBusConnectionManager::connectionHash
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionManager14connectionHash(
+    QDBusConnectionManager *self,
+    const QHash<QString, QDBusConnectionPrivate *> *value) {
+  self->connectionHash = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

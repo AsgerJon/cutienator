@@ -117,3 +117,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLinearGradient(QList<QLinearGradient> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLinearGradient::QLinearGradient(const QLinearGradient &other)
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_ZN15QLinearGradientC1ERKS_(
+    const QLinearGradient *other) {
+  return new QLinearGradient(*other);
+}

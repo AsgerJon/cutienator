@@ -34,3 +34,38 @@ void ritual_ZN23QScxmlExecutableContent19InstructionSequenceD1Ev(
     QScxmlExecutableContent::InstructionSequence *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::InstructionSequence::InstructionSequence()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::InstructionSequence *ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1Ev() {
+  return new QScxmlExecutableContent::InstructionSequence();
+}
+
+//  QScxmlExecutableContent::InstructionSequence::InstructionSequence(const
+//      QScxmlExecutableContent::InstructionSequence &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::InstructionSequence *ritual_ZN23QScxmlExecutableContent19InstructionSequenceC1ERKS0_(
+    const QScxmlExecutableContent::InstructionSequence *other) {
+  return new QScxmlExecutableContent::InstructionSequence(*other);
+}
+
+//  reads the data member qint32
+//      QScxmlExecutableContent::InstructionSequence::entryCount
+extern "C" Q_DECL_EXPORT
+qint32 ritual_get_23QScxmlExecutableContent19InstructionSequence10entryCount(
+    QScxmlExecutableContent::InstructionSequence *self) {
+  return self->entryCount;
+}
+
+//  writes the data member qint32
+//      QScxmlExecutableContent::InstructionSequence::entryCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent19InstructionSequence10entryCount(
+    QScxmlExecutableContent::InstructionSequence *self,
+    qint32 value) {
+  self->entryCount = value;
+}

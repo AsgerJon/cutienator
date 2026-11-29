@@ -17,6 +17,12 @@
     ],
     "ritual_own_ZN29QQuickWindowQObjectCleanupJob3runEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQuickWindowQObjectCleanupJob6object": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuickWindowQObjectCleanupJob6object": [
+      "nothing", "address", "address"
     ]
   }
 }

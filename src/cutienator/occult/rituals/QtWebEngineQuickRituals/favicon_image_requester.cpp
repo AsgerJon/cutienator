@@ -134,3 +134,55 @@ void ritual_drop_FaviconImageRequester__QPointer_QQuickWebEngineView(
     QPointer<QQuickWebEngineView> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QUrl FaviconImageRequester::m_imageSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_21FaviconImageRequester13m_imageSource(
+    FaviconImageRequester *self) {
+  return &self->m_imageSource;
+}
+
+//  writes the data member QUrl FaviconImageRequester::m_imageSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_21FaviconImageRequester13m_imageSource(
+    FaviconImageRequester *self,
+    const QUrl *value) {
+  self->m_imageSource = *value;
+}
+
+//  reads the data member QSize FaviconImageRequester::m_requestedSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21FaviconImageRequester15m_requestedSize(
+    FaviconImageRequester *self) {
+  return &self->m_requestedSize;
+}
+
+//  writes the data member QSize FaviconImageRequester::m_requestedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21FaviconImageRequester15m_requestedSize(
+    FaviconImageRequester *self,
+    const QSize *value) {
+  self->m_requestedSize = *value;
+}
+
+//  reads the data member bool FaviconImageRequester::m_isIconUrl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21FaviconImageRequester11m_isIconUrl(
+    FaviconImageRequester *self) {
+  return self->m_isIconUrl;
+}
+
+//  writes the data member bool FaviconImageRequester::m_isIconUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_21FaviconImageRequester11m_isIconUrl(
+    FaviconImageRequester *self,
+    bool value) {
+  self->m_isIconUrl = value;
+}

@@ -244,3 +244,101 @@ const QPointingDevice *ritual_ZN22QPointingDevicePrivate18pointingDeviceByIdEx(
     qint64 systemId) {
   return QPointingDevicePrivate::pointingDeviceById(systemId);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointingDeviceUniqueId
+//      QPointingDevicePrivate::uniqueId
+extern "C" Q_DECL_EXPORT
+QPointingDeviceUniqueId *ritual_get_22QPointingDevicePrivate8uniqueId(
+    QPointingDevicePrivate *self) {
+  return &self->uniqueId;
+}
+
+//  writes the data member QPointingDeviceUniqueId
+//      QPointingDevicePrivate::uniqueId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate8uniqueId(
+    QPointingDevicePrivate *self,
+    const QPointingDeviceUniqueId *value) {
+  self->uniqueId = *value;
+}
+
+//  reads the data member quint32 QPointingDevicePrivate::toolId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QPointingDevicePrivate6toolId(
+    QPointingDevicePrivate *self) {
+  return self->toolId;
+}
+
+//  writes the data member quint32 QPointingDevicePrivate::toolId
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate6toolId(
+    QPointingDevicePrivate *self,
+    quint32 value) {
+  self->toolId = value;
+}
+
+//  reads the data member qint8 QPointingDevicePrivate::maximumTouchPoints
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_22QPointingDevicePrivate18maximumTouchPoints(
+    QPointingDevicePrivate *self) {
+  return self->maximumTouchPoints;
+}
+
+//  writes the data member qint8 QPointingDevicePrivate::maximumTouchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate18maximumTouchPoints(
+    QPointingDevicePrivate *self,
+    qint8 value) {
+  self->maximumTouchPoints = value;
+}
+
+//  reads the data member qint8 QPointingDevicePrivate::buttonCount
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_22QPointingDevicePrivate11buttonCount(
+    QPointingDevicePrivate *self) {
+  return self->buttonCount;
+}
+
+//  writes the data member qint8 QPointingDevicePrivate::buttonCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate11buttonCount(
+    QPointingDevicePrivate *self,
+    qint8 value) {
+  self->buttonCount = value;
+}
+
+//  reads the data member QPointingDevice::PointerType
+//      QPointingDevicePrivate::pointerType
+extern "C" Q_DECL_EXPORT
+QPointingDevice::PointerType ritual_get_22QPointingDevicePrivate11pointerType(
+    QPointingDevicePrivate *self) {
+  return self->pointerType;
+}
+
+//  writes the data member QPointingDevice::PointerType
+//      QPointingDevicePrivate::pointerType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate11pointerType(
+    QPointingDevicePrivate *self,
+    QPointingDevice::PointerType value) {
+  self->pointerType = value;
+}
+
+//  reads the data member bool QPointingDevicePrivate::toolProximity
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QPointingDevicePrivate13toolProximity(
+    QPointingDevicePrivate *self) {
+  return self->toolProximity;
+}
+
+//  writes the data member bool QPointingDevicePrivate::toolProximity
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPointingDevicePrivate13toolProximity(
+    QPointingDevicePrivate *self,
+    bool value) {
+  self->toolProximity = value;
+}

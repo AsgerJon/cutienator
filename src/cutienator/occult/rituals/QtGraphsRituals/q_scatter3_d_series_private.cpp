@@ -549,3 +549,120 @@ void ritual_own_ZN23QScatter3DSeriesPrivate15createItemLabelEv(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  reads the data member qsizetype QScatter3DSeriesPrivate::m_selectedItem
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_23QScatter3DSeriesPrivate14m_selectedItem(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_selectedItem;
+}
+
+//  writes the data member qsizetype QScatter3DSeriesPrivate::m_selectedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate14m_selectedItem(
+    QScatter3DSeriesPrivate *self,
+    qsizetype value) {
+  self->m_selectedItem = value;
+}
+
+//  reads the data member float QScatter3DSeriesPrivate::m_itemSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_23QScatter3DSeriesPrivate10m_itemSize(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_itemSize;
+}
+
+//  writes the data member float QScatter3DSeriesPrivate::m_itemSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate10m_itemSize(
+    QScatter3DSeriesPrivate *self,
+    float value) {
+  self->m_itemSize = value;
+}
+
+//  reads the data member QScatterDataArray
+//      QScatter3DSeriesPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+QList<QScatterDataItem> *ritual_get_23QScatter3DSeriesPrivate11m_dataArray(
+    QScatter3DSeriesPrivate *self) {
+  return &self->m_dataArray;
+}
+
+//  writes the data member QScatterDataArray
+//      QScatter3DSeriesPrivate::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate11m_dataArray(
+    QScatter3DSeriesPrivate *self,
+    const QList<QScatterDataItem> *value) {
+  self->m_dataArray = *value;
+}
+
+//  reads the data member QList<QVector3D>
+//      QScatter3DSeriesPrivate::m_scaleArray
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_23QScatter3DSeriesPrivate12m_scaleArray(
+    QScatter3DSeriesPrivate *self) {
+  return &self->m_scaleArray;
+}
+
+//  writes the data member QList<QVector3D>
+//      QScatter3DSeriesPrivate::m_scaleArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate12m_scaleArray(
+    QScatter3DSeriesPrivate *self,
+    const QList<QVector3D> *value) {
+  self->m_scaleArray = *value;
+}
+
+//  reads the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisX
+extern "C" Q_DECL_EXPORT
+QValue3DAxis *ritual_get_23QScatter3DSeriesPrivate7m_axisX(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_axisX;
+}
+
+//  writes the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisX
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate7m_axisX(
+    QScatter3DSeriesPrivate *self,
+    QValue3DAxis *value) {
+  self->m_axisX = value;
+}
+
+//  reads the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisY
+extern "C" Q_DECL_EXPORT
+QValue3DAxis *ritual_get_23QScatter3DSeriesPrivate7m_axisY(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_axisY;
+}
+
+//  writes the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisY
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate7m_axisY(
+    QScatter3DSeriesPrivate *self,
+    QValue3DAxis *value) {
+  self->m_axisY = value;
+}
+
+//  reads the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisZ
+extern "C" Q_DECL_EXPORT
+QValue3DAxis *ritual_get_23QScatter3DSeriesPrivate7m_axisZ(
+    QScatter3DSeriesPrivate *self) {
+  return self->m_axisZ;
+}
+
+//  writes the data member QValue3DAxis * QScatter3DSeriesPrivate::m_axisZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScatter3DSeriesPrivate7m_axisZ(
+    QScatter3DSeriesPrivate *self,
+    QValue3DAxis *value) {
+  self->m_axisZ = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQuickParticlePainter(QQuickItem):
   'setSystem', 'setGroups', 'calcSystemOffset', 'sceneGraphInvalidated',
   'reset', 'componentComplete', 'initialize', 'commit',
   'recalculateGroupIds'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickParticlePainter that Python can
+  read are attributes, 8 in all: 'm_system', 'm_count', 'm_pleaseReset',
+  'm_systemOffset', 'm_window', 'm_windowChanged', 'm_groups',
+  'm_groupIdsNeedRecalculation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +199,120 @@ class QQuickParticlePainter(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticlePainter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_system = Field()
+  m_count = Field()
+  m_pleaseReset = Field()
+  m_systemOffset = Field()
+  m_window = Field()
+  m_windowChanged = Field()
+  m_groups = Field()
+  m_groupIdsNeedRecalculation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuickParticleSystem]:
+    """
+    Reads Qt's data member 'QQuickParticleSystem *
+    QQuickParticlePainter::m_system'.
+    """
+    #  reads the data member QQuickParticleSystem *
+    #      QQuickParticlePainter::m_system
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter8m_system',
+    )
+    from . import QQuickParticleSystem
+    return QQuickParticleSystem._cuteAt(address)
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticlePainter::m_count'.
+    """
+    #  reads the data member int QQuickParticlePainter::m_count
+    return self.uglySide.call('ritual_get_21QQuickParticlePainter7m_count')
+
+  @m_pleaseReset.GET
+  def _getM_pleaseReset(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticlePainter::m_pleaseReset'.
+    """
+    #  reads the data member bool QQuickParticlePainter::m_pleaseReset
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter13m_pleaseReset',
+    )
+
+  @m_systemOffset.GET
+  def _getM_systemOffset(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickParticlePainter::m_systemOffset' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickParticlePainter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickParticlePainter::m_systemOffset
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter14m_systemOffset',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuickParticlePainter::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuickParticlePainter::m_window
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter8m_window',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_windowChanged.GET
+  def _getM_windowChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticlePainter::m_windowChanged'.
+    """
+    #  reads the data member bool QQuickParticlePainter::m_windowChanged
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter15m_windowChanged',
+    )
+
+  @m_groups.GET
+  def _getM_groups(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQuickParticlePainter::m_groups' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickParticlePainter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQuickParticlePainter::m_groups
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter8m_groups',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_groupIdsNeedRecalculation.GET
+  def _getM_groupIdsNeedRecalculation(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickParticlePainter::m_groupIdsNeedRecalculation'.
+    """
+    #  reads the data member bool
+    #      QQuickParticlePainter::m_groupIdsNeedRecalculation
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticlePainter27m_groupIdsNeedRecalculation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -273,6 +386,121 @@ class QQuickParticlePainter(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.SET
+  def _setM_system(self, value: QQuickParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystem *
+    QQuickParticlePainter::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystem
+    if not isinstance(value, (QQuickParticleSystem, NoneType)):
+      raise TypeException('m_system', value, QQuickParticleSystem, NoneType)
+    #  writes the data member QQuickParticleSystem *
+    #      QQuickParticlePainter::m_system
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter8m_system',
+        self._addressOf(value),
+    )
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticlePainter::m_count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int QQuickParticlePainter::m_count
+    self.uglySide.call('ritual_set_21QQuickParticlePainter7m_count', value)
+
+  @m_pleaseReset.SET
+  def _setM_pleaseReset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticlePainter::m_pleaseReset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pleaseReset', value, bool)
+    #  writes the data member bool QQuickParticlePainter::m_pleaseReset
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter13m_pleaseReset', value,
+    )
+
+  @m_systemOffset.SET
+  def _setM_systemOffset(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickParticlePainter::m_systemOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_systemOffset', value, QPointF)
+    #  writes the data member QPointF QQuickParticlePainter::m_systemOffset
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter14m_systemOffset',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuickParticlePainter::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuickParticlePainter::m_window
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter8m_window',
+        self._addressOf(value),
+    )
+
+  @m_windowChanged.SET
+  def _setM_windowChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticlePainter::m_windowChanged'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_windowChanged', value, bool)
+    #  writes the data member bool QQuickParticlePainter::m_windowChanged
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter15m_windowChanged', value,
+    )
+
+  @m_groups.SET
+  def _setM_groups(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQuickParticlePainter::m_groups'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_groups', value, QStringList)
+    #  writes the data member QStringList QQuickParticlePainter::m_groups
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter8m_groups', self._valueOf(value),
+    )
+
+  @m_groupIdsNeedRecalculation.SET
+  def _setM_groupIdsNeedRecalculation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickParticlePainter::m_groupIdsNeedRecalculation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_groupIdsNeedRecalculation', value, bool)
+    #  writes the data member bool
+    #      QQuickParticlePainter::m_groupIdsNeedRecalculation
+    self.uglySide.call(
+        'ritual_set_21QQuickParticlePainter27m_groupIdsNeedRecalculation',
+        value,
+    )
 
   @overload(int)
   def setCount(self, c: int) -> None:

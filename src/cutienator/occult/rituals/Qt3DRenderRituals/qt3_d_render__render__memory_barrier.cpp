@@ -92,3 +92,24 @@ void ritual_own_ZN10Qt3DRender6Render13MemoryBarrier16syncFromFrontEndEPKN8Qt3DC
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMemoryBarrier::Operations
+//      Qt3DRender::Render::MemoryBarrier::m_waitOperations
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render13MemoryBarrier16m_waitOperations(
+    Qt3DRender::Render::MemoryBarrier *self) {
+  return static_cast<int>(self->m_waitOperations.toInt());
+}
+
+//  writes the data member QMemoryBarrier::Operations
+//      Qt3DRender::Render::MemoryBarrier::m_waitOperations
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13MemoryBarrier16m_waitOperations(
+    Qt3DRender::Render::MemoryBarrier *self,
+    int value) {
+  self->m_waitOperations = QFlags<Qt3DRender::QMemoryBarrier::Operation>::fromInt(value);
+}

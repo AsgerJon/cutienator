@@ -36,6 +36,13 @@
     "ritual_ZNK23QSSGRenderTextureFormatneERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN23QSSGRenderTextureFormatD1Ev": ["nothing", "address"]
+    "ritual_ZN23QSSGRenderTextureFormatD1Ev": ["nothing", "address"],
+    "ritual_ZN23QSSGRenderTextureFormatC1ERKS_": ["address", "address"],
+    "ritual_get_23QSSGRenderTextureFormat6format": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_23QSSGRenderTextureFormat6format": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

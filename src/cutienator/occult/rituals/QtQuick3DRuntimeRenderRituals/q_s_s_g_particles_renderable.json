@@ -8,6 +8,34 @@
     "ritual_ZN23QSSGParticlesRenderableC1E25QSSGRenderableObjectFlagsRK9QVector3DP12QSSGRendererRK10QMatrix4x4RK19QSSGRenderParticlesP19QSSGRenderableImageSD_RK12QSSGDataViewI15QSSGShaderLightEf25QSSGShaderBaseMaterialKeyI39QSSGShaderParticleMaterialKeyPropertiesLm1EE": [
       "address", "address", "address", "address", "address", "address",
       "address", "address", "address", "float", "address"
+    ],
+    "ritual_get_23QSSGParticlesRenderable8renderer": ["address", "address"],
+    "ritual_set_23QSSGParticlesRenderable8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGParticlesRenderable9particles": ["address", "address"],
+    "ritual_get_23QSSGParticlesRenderable10firstImage": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGParticlesRenderable10firstImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGParticlesRenderable10colorTable": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGParticlesRenderable10colorTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGParticlesRenderable6lights": ["address", "address"],
+    "ritual_get_23QSSGParticlesRenderable15globalTransform": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGParticlesRenderable15globalTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGParticlesRenderable7opacity": ["float", "address"],
+    "ritual_set_23QSSGParticlesRenderable7opacity": [
+      "nothing", "address", "float"
     ]
   }
 }

@@ -8,6 +8,46 @@
     "ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1Ev": ["address"],
     "ritual_ZN5QmlIR28CompiledFunctionOrExpressionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN5QmlIR28CompiledFunctionOrExpressionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_5QmlIR28CompiledFunctionOrExpression10parentNode": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR28CompiledFunctionOrExpression10parentNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR28CompiledFunctionOrExpression4node": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR28CompiledFunctionOrExpression4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_5QmlIR28CompiledFunctionOrExpression9nameIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5QmlIR28CompiledFunctionOrExpression9nameIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5QmlIR28CompiledFunctionOrExpression4next": [
+      "address", "address"
+    ],
+    "ritual_set_5QmlIR28CompiledFunctionOrExpression4next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QmlIR__CompiledFunctionOrExpression": ["address"],
+    "ritual_list_add_QmlIR__CompiledFunctionOrExpression": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QmlIR__CompiledFunctionOrExpression": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QmlIR__CompiledFunctionOrExpression": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QmlIR__CompiledFunctionOrExpression": [
+      "nothing", "address"
     ]
   }
 }

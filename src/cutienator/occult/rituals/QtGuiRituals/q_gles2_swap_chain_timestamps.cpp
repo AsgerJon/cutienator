@@ -113,3 +113,25 @@ void ritual_ZN25QGles2SwapChainTimestampsD1Ev(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QGles2SwapChainTimestamps::QGles2SwapChainTimestamps()
+extern "C" Q_DECL_EXPORT
+QGles2SwapChainTimestamps *ritual_ZN25QGles2SwapChainTimestampsC1Ev() {
+  return new QGles2SwapChainTimestamps();
+}
+
+//  QGles2SwapChainTimestamps::QGles2SwapChainTimestamps(const
+//      QGles2SwapChainTimestamps &other)
+extern "C" Q_DECL_EXPORT
+QGles2SwapChainTimestamps *ritual_ZN25QGles2SwapChainTimestampsC1ERKS_(
+    const QGles2SwapChainTimestamps *other) {
+  return new QGles2SwapChainTimestamps(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

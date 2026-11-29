@@ -14,6 +14,32 @@
       "address", "address", "address"
     ],
     "ritual_ZN20QStringConverterBase5State5clearEv": ["nothing", "address"],
-    "ritual_ZN20QStringConverterBase5State5resetEv": ["nothing", "address"]
+    "ritual_ZN20QStringConverterBase5State5resetEv": ["nothing", "address"],
+    "ritual_get_20QStringConverterBase5State5flags": ["int", "address"],
+    "ritual_set_20QStringConverterBase5State5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStringConverterBase5State13internalState": [
+      "int", "address"
+    ],
+    "ritual_set_20QStringConverterBase5State13internalState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStringConverterBase5State14remainingChars": [
+      "long long", "address"
+    ],
+    "ritual_set_20QStringConverterBase5State14remainingChars": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QStringConverterBase5State12invalidChars": [
+      "long long", "address"
+    ],
+    "ritual_set_20QStringConverterBase5State12invalidChars": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QStringConverterBase5State7clearFn": ["address", "address"],
+    "ritual_set_20QStringConverterBase5State7clearFn": [
+      "nothing", "address", "address"
+    ]
   }
 }

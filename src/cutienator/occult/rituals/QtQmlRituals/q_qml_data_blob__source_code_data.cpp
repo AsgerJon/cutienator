@@ -143,3 +143,102 @@ void ritual_ZN12QQmlDataBlob14SourceCodeDataD1Ev(
     QQmlDataBlob::SourceCodeData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qfileinfo.h>
+
+//  QQmlDataBlob::SourceCodeData::SourceCodeData()
+extern "C" Q_DECL_EXPORT
+QQmlDataBlob::SourceCodeData *ritual_ZN12QQmlDataBlob14SourceCodeDataC1Ev() {
+  return new QQmlDataBlob::SourceCodeData();
+}
+
+//  QQmlDataBlob::SourceCodeData::SourceCodeData(const
+//      QQmlDataBlob::SourceCodeData &other)
+extern "C" Q_DECL_EXPORT
+QQmlDataBlob::SourceCodeData *ritual_ZN12QQmlDataBlob14SourceCodeDataC1ERKS0_(
+    const QQmlDataBlob::SourceCodeData *other) {
+  return new QQmlDataBlob::SourceCodeData(*other);
+}
+
+//  reads the data member QString
+//      QQmlDataBlob::SourceCodeData::inlineSourceCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlDataBlob14SourceCodeData16inlineSourceCode(
+    QQmlDataBlob::SourceCodeData *self) {
+  return new QString(self->inlineSourceCode);
+}
+
+//  writes the data member QString
+//      QQmlDataBlob::SourceCodeData::inlineSourceCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob14SourceCodeData16inlineSourceCode(
+    QQmlDataBlob::SourceCodeData *self,
+    const QString *value) {
+  self->inlineSourceCode = *value;
+}
+
+//  reads the data member QFileInfo QQmlDataBlob::SourceCodeData::fileInfo
+extern "C" Q_DECL_EXPORT
+QFileInfo *ritual_get_12QQmlDataBlob14SourceCodeData8fileInfo(
+    QQmlDataBlob::SourceCodeData *self) {
+  return &self->fileInfo;
+}
+
+//  writes the data member QFileInfo QQmlDataBlob::SourceCodeData::fileInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob14SourceCodeData8fileInfo(
+    QQmlDataBlob::SourceCodeData *self,
+    const QFileInfo *value) {
+  self->fileInfo = *value;
+}
+
+//  reads the data member bool
+//      QQmlDataBlob::SourceCodeData::hasInlineSourceCode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlDataBlob14SourceCodeData19hasInlineSourceCode(
+    QQmlDataBlob::SourceCodeData *self) {
+  return self->hasInlineSourceCode;
+}
+
+//  writes the data member bool
+//      QQmlDataBlob::SourceCodeData::hasInlineSourceCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob14SourceCodeData19hasInlineSourceCode(
+    QQmlDataBlob::SourceCodeData *self,
+    bool value) {
+  self->hasInlineSourceCode = value;
+}
+
+//  reads the data member bool QQmlDataBlob::SourceCodeData::hasStaticData
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlDataBlob14SourceCodeData13hasStaticData(
+    QQmlDataBlob::SourceCodeData *self) {
+  return self->hasStaticData;
+}
+
+//  writes the data member bool QQmlDataBlob::SourceCodeData::hasStaticData
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob14SourceCodeData13hasStaticData(
+    QQmlDataBlob::SourceCodeData *self,
+    bool value) {
+  self->hasStaticData = value;
+}
+
+//  reads the data member bool QQmlDataBlob::SourceCodeData::fileExists
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlDataBlob14SourceCodeData10fileExists(
+    QQmlDataBlob::SourceCodeData *self) {
+  return self->fileExists;
+}
+
+//  writes the data member bool QQmlDataBlob::SourceCodeData::fileExists
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlDataBlob14SourceCodeData10fileExists(
+    QQmlDataBlob::SourceCodeData *self,
+    bool value) {
+  self->fileExists = value;
+}

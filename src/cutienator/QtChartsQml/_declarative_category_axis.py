@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..QtQml import QQmlParserStatus
@@ -44,7 +46,9 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   Python can call so far, 8 names in all: 'metaObject', 'classBegin',
   'componentComplete', 'labelsPosition', 'labelsPositionChanged', 'append',
   'remove', 'replace'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  DeclarativeCategoryAxis that Python can read are attributes, 1 in all:
+  'm_labelsPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,12 +133,30 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DeclarativeCategoryAxis, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_labelsPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_labelsPosition.GET
+  def _getM_labelsPosition(self) -> AxisLabelsPosition:
+    """
+    Reads Qt's data member 'DeclarativeCategoryAxis::AxisLabelsPosition
+    DeclarativeCategoryAxis::m_labelsPosition'.
+    """
+    #  reads the data member AxisLabelsPosition
+    #      DeclarativeCategoryAxis::m_labelsPosition
+    return DeclarativeCategoryAxis.AxisLabelsPosition(self.uglySide.call(
+        'ritual_get_23DeclarativeCategoryAxis16m_labelsPosition',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -182,6 +204,23 @@ class DeclarativeCategoryAxis(QCategoryAxis, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_labelsPosition.SET
+  def _setM_labelsPosition(self, value: AxisLabelsPosition) -> None:
+    """
+    Writes Qt's data member 'DeclarativeCategoryAxis::AxisLabelsPosition
+    DeclarativeCategoryAxis::m_labelsPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, DeclarativeCategoryAxis.AxisLabelsPosition):
+      raise TypeException(
+          'm_labelsPosition', value, DeclarativeCategoryAxis.AxisLabelsPosition)
+    #  writes the data member AxisLabelsPosition
+    #      DeclarativeCategoryAxis::m_labelsPosition
+    self.uglySide.call(
+        'ritual_set_23DeclarativeCategoryAxis16m_labelsPosition',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

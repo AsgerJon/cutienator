@@ -117,3 +117,45 @@ extern "C" Q_DECL_EXPORT
 QPaintEvent *ritual_own_ZNK11QPaintEvent5cloneEv(const QPaintEvent *self) {
   return self->QPaintEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRect QPaintEvent::m_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_11QPaintEvent6m_rect(QPaintEvent *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRect QPaintEvent::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPaintEvent6m_rect(QPaintEvent *self, const QRect *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QRegion QPaintEvent::m_region
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_11QPaintEvent8m_region(QPaintEvent *self) {
+  return &self->m_region;
+}
+
+//  writes the data member QRegion QPaintEvent::m_region
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPaintEvent8m_region(
+    QPaintEvent *self,
+    const QRegion *value) {
+  self->m_region = *value;
+}
+
+//  reads the data member bool QPaintEvent::m_erased
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QPaintEvent8m_erased(QPaintEvent *self) {
+  return self->m_erased;
+}
+
+//  writes the data member bool QPaintEvent::m_erased
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPaintEvent8m_erased(QPaintEvent *self, bool value) {
+  self->m_erased = value;
+}

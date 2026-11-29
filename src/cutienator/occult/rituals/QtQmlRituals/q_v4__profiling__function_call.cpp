@@ -134,3 +134,96 @@ QV4::Profiling::FunctionCallProperties *ritual_ZNK3QV49Profiling12FunctionCall10
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+#include <QtCore/qlist.h>
+
+//  reads the data member Function * QV4::Profiling::FunctionCall::m_function
+extern "C" Q_DECL_EXPORT
+QV4::Function *ritual_get_3QV49Profiling12FunctionCall10m_function(
+    QV4::Profiling::FunctionCall *self) {
+  return self->m_function;
+}
+
+//  writes the data member Function *
+//      QV4::Profiling::FunctionCall::m_function
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling12FunctionCall10m_function(
+    QV4::Profiling::FunctionCall *self,
+    QV4::Function *value) {
+  self->m_function = value;
+}
+
+//  reads the data member qint64 QV4::Profiling::FunctionCall::m_start
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_3QV49Profiling12FunctionCall7m_start(
+    QV4::Profiling::FunctionCall *self) {
+  return self->m_start;
+}
+
+//  writes the data member qint64 QV4::Profiling::FunctionCall::m_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling12FunctionCall7m_start(
+    QV4::Profiling::FunctionCall *self,
+    qint64 value) {
+  self->m_start = value;
+}
+
+//  reads the data member qint64 QV4::Profiling::FunctionCall::m_end
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_3QV49Profiling12FunctionCall5m_end(
+    QV4::Profiling::FunctionCall *self) {
+  return self->m_end;
+}
+
+//  writes the data member qint64 QV4::Profiling::FunctionCall::m_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49Profiling12FunctionCall5m_end(
+    QV4::Profiling::FunctionCall *self,
+    qint64 value) {
+  self->m_end = value;
+}
+
+//  QList<QV4::Profiling::FunctionCall>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Profiling::FunctionCall> *ritual_list_make_QV4__Profiling__FunctionCall() {
+  return new QList<QV4::Profiling::FunctionCall>();
+}
+
+//  void QList<QV4::Profiling::FunctionCall>::append(const
+//      QV4::Profiling::FunctionCall &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Profiling__FunctionCall(
+    QList<QV4::Profiling::FunctionCall> *self,
+    const QV4::Profiling::FunctionCall *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QV4::Profiling::FunctionCall>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Profiling__FunctionCall(
+    const QList<QV4::Profiling::FunctionCall> *self) {
+  return self->size();
+}
+
+//  const QV4::Profiling::FunctionCall
+//      &QList<QV4::Profiling::FunctionCall>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QV4::Profiling::FunctionCall *ritual_list_at_QV4__Profiling__FunctionCall(
+    const QList<QV4::Profiling::FunctionCall> *self,
+    long long index) {
+  return new QV4::Profiling::FunctionCall(self->at(index));
+}
+
+//  QList<QV4::Profiling::FunctionCall>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Profiling__FunctionCall(
+    QList<QV4::Profiling::FunctionCall> *self) {
+  delete self;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

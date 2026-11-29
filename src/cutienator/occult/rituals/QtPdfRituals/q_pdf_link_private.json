@@ -12,6 +12,27 @@
     "ritual_ZN15QPdfLinkPrivateC1Ei5QListI6QRectFE7QStringS3_": [
       "address", "int", "address", "text", "text"
     ],
-    "ritual_ZN15QPdfLinkPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPdfLinkPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPdfLinkPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_15QPdfLinkPrivate4page": ["int", "address"],
+    "ritual_set_15QPdfLinkPrivate4page": ["nothing", "address", "int"],
+    "ritual_get_15QPdfLinkPrivate8location": ["address", "address"],
+    "ritual_set_15QPdfLinkPrivate8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfLinkPrivate4zoom": ["double", "address"],
+    "ritual_set_15QPdfLinkPrivate4zoom": ["nothing", "address", "double"],
+    "ritual_get_15QPdfLinkPrivate13contextBefore": ["text", "address"],
+    "ritual_set_15QPdfLinkPrivate13contextBefore": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QPdfLinkPrivate12contextAfter": ["text", "address"],
+    "ritual_set_15QPdfLinkPrivate12contextAfter": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QPdfLinkPrivate3url": ["address", "address"],
+    "ritual_set_15QPdfLinkPrivate3url": ["nothing", "address", "address"],
+    "ritual_get_15QPdfLinkPrivate5rects": ["address", "address"],
+    "ritual_set_15QPdfLinkPrivate5rects": ["nothing", "address", "address"]
   }
 }

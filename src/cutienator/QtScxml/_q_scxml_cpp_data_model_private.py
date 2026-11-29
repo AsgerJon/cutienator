@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from . import QScxmlDataModelPrivate
 
 
@@ -29,8 +34,10 @@ class QScxmlCppDataModelPrivate(QScxmlDataModelPrivate):
   What exists
   -----------
 
-  No function of Qt's QScxmlCppDataModelPrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QScxmlCppDataModelPrivate yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QScxmlCppDataModelPrivate that Python can read are attributes, 1 in all:
+  'event'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -62,6 +69,12 @@ class QScxmlCppDataModelPrivate(QScxmlDataModelPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlCppDataModelPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  event = Field()
 
   #  Virtual Variables
 
@@ -69,9 +82,38 @@ class QScxmlCppDataModelPrivate(QScxmlDataModelPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @event.GET
+  def _getEvent(self) -> QScxmlEvent:
+    """
+    Reads Qt's data member 'QScxmlEvent QScxmlCppDataModelPrivate::event' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScxmlCppDataModelPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QScxmlEvent QScxmlCppDataModelPrivate::event
+    address = self.uglySide.call(
+        'ritual_get_25QScxmlCppDataModelPrivate5event',
+    )
+    from . import QScxmlEvent
+    return QScxmlEvent._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @event.SET
+  def _setEvent(self, value: QScxmlEvent) -> None:
+    """
+    Writes Qt's data member 'QScxmlEvent QScxmlCppDataModelPrivate::event'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QScxmlEvent
+    if not isinstance(value, QScxmlEvent):
+      raise TypeException('event', value, QScxmlEvent)
+    #  writes the data member QScxmlEvent QScxmlCppDataModelPrivate::event
+    self.uglySide.call(
+        'ritual_set_25QScxmlCppDataModelPrivate5event', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,6 +126,21 @@ class QScxmlCppDataModelPrivate(QScxmlDataModelPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlCppDataModelPrivate::QScxmlCppDataModelPrivate()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlcppdatamodelprivate.html
+    """
+    #  QScxmlCppDataModelPrivate::QScxmlCppDataModelPrivate()
+    self._noteCreation(QScxmlCppDataModelPrivate, lambda: Rituals.call(
+        'ritual_ZN25QScxmlCppDataModelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

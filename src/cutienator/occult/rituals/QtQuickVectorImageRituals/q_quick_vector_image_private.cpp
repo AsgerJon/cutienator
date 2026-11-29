@@ -376,3 +376,167 @@ bool ritual_take_QQuickVectorImagePrivate(
     void *call) {
   return static_cast<CuteQQuickVectorImagePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl QQuickVectorImagePrivate::sourceFile
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_24QQuickVectorImagePrivate10sourceFile(
+    QQuickVectorImagePrivate *self) {
+  return &self->sourceFile;
+}
+
+//  writes the data member QUrl QQuickVectorImagePrivate::sourceFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate10sourceFile(
+    QQuickVectorImagePrivate *self,
+    const QUrl *value) {
+  self->sourceFile = *value;
+}
+
+//  reads the data member QQuickItem * QQuickVectorImagePrivate::rootItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_24QQuickVectorImagePrivate8rootItem(
+    QQuickVectorImagePrivate *self) {
+  return self->rootItem;
+}
+
+//  writes the data member QQuickItem * QQuickVectorImagePrivate::rootItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate8rootItem(
+    QQuickVectorImagePrivate *self,
+    QQuickItem *value) {
+  self->rootItem = value;
+}
+
+//  reads the data member QQuickVectorImage::FillMode
+//      QQuickVectorImagePrivate::fillMode
+extern "C" Q_DECL_EXPORT
+QQuickVectorImage::FillMode ritual_get_24QQuickVectorImagePrivate8fillMode(
+    QQuickVectorImagePrivate *self) {
+  return self->fillMode;
+}
+
+//  writes the data member QQuickVectorImage::FillMode
+//      QQuickVectorImagePrivate::fillMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate8fillMode(
+    QQuickVectorImagePrivate *self,
+    QQuickVectorImage::FillMode value) {
+  self->fillMode = value;
+}
+
+//  reads the data member QQuickVectorImage::RendererType
+//      QQuickVectorImagePrivate::preferredRendererType
+extern "C" Q_DECL_EXPORT
+QQuickVectorImage::RendererType ritual_get_24QQuickVectorImagePrivate21preferredRendererType(
+    QQuickVectorImagePrivate *self) {
+  return self->preferredRendererType;
+}
+
+//  writes the data member QQuickVectorImage::RendererType
+//      QQuickVectorImagePrivate::preferredRendererType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate21preferredRendererType(
+    QQuickVectorImagePrivate *self,
+    QQuickVectorImage::RendererType value) {
+  self->preferredRendererType = value;
+}
+
+//  reads the data member bool QQuickVectorImagePrivate::assumeTrustedSource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickVectorImagePrivate19assumeTrustedSource(
+    QQuickVectorImagePrivate *self) {
+  return self->assumeTrustedSource;
+}
+
+//  writes the data member bool QQuickVectorImagePrivate::assumeTrustedSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate19assumeTrustedSource(
+    QQuickVectorImagePrivate *self,
+    bool value) {
+  self->assumeTrustedSource = value;
+}
+
+//  reads the data member bool QQuickVectorImagePrivate::m_asyncShapes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickVectorImagePrivate13m_asyncShapes(
+    QQuickVectorImagePrivate *self) {
+  return self->m_asyncShapes;
+}
+
+//  writes the data member bool QQuickVectorImagePrivate::m_asyncShapes
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate13m_asyncShapes(
+    QQuickVectorImagePrivate *self,
+    bool value) {
+  self->m_asyncShapes = value;
+}
+
+//  reads the data member bool QQuickVectorImagePrivate::asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickVectorImagePrivate12asynchronous(
+    QQuickVectorImagePrivate *self) {
+  return self->asynchronous;
+}
+
+//  writes the data member bool QQuickVectorImagePrivate::asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate12asynchronous(
+    QQuickVectorImagePrivate *self,
+    bool value) {
+  self->asynchronous = value;
+}
+
+//  reads the data member bool QQuickVectorImagePrivate::retainWhileLoading
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickVectorImagePrivate18retainWhileLoading(
+    QQuickVectorImagePrivate *self) {
+  return self->retainWhileLoading;
+}
+
+//  writes the data member bool QQuickVectorImagePrivate::retainWhileLoading
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate18retainWhileLoading(
+    QQuickVectorImagePrivate *self,
+    bool value) {
+  self->retainWhileLoading = value;
+}
+
+//  reads the data member QQuickVectorImageAnimations *
+//      QQuickVectorImagePrivate::animations
+extern "C" Q_DECL_EXPORT
+QQuickVectorImageAnimations *ritual_get_24QQuickVectorImagePrivate10animations(
+    QQuickVectorImagePrivate *self) {
+  return self->animations;
+}
+
+//  writes the data member QQuickVectorImageAnimations *
+//      QQuickVectorImagePrivate::animations
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate10animations(
+    QQuickVectorImagePrivate *self,
+    QQuickVectorImageAnimations *value) {
+  self->animations = value;
+}
+
+//  reads the data member QQuickVectorImageIncubator *
+//      QQuickVectorImagePrivate::incubator
+extern "C" Q_DECL_EXPORT
+QQuickVectorImageIncubator *ritual_get_24QQuickVectorImagePrivate9incubator(
+    QQuickVectorImagePrivate *self) {
+  return self->incubator;
+}
+
+//  writes the data member QQuickVectorImageIncubator *
+//      QQuickVectorImagePrivate::incubator
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickVectorImagePrivate9incubator(
+    QQuickVectorImagePrivate *self,
+    QQuickVectorImageIncubator *value) {
+  self->incubator = value;
+}

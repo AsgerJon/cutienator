@@ -28,6 +28,12 @@
     ],
     "ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompare5getIdENS_7VoiceIdE": [
       "unsigned long long", "unsigned long long"
+    ],
+    "ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import HPack
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,8 +42,9 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's HPack::HuffmanDecoder that has a ritual and that
   Python can call so far, 3 names in all: 'addTable', 'tableEntry',
-  'setTableEntry'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'setTableEntry'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's HPack::HuffmanDecoder that Python can read are
+  attributes, 1 in all: 'minCodeLength'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +55,7 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 7 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -66,8 +71,8 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   - A function giving a HPack::HuffmanDecoder back gives a copy the ritual
     made for Python, in a new cute HPack::HuffmanDecoder.
   - Each name of Qt's HPack::HuffmanDecoder that has no cute function yet,
-    '__init__', 'decodeStream', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'decodeStream', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   #  The enums Qt writes inside HPack::HuffmanDecoder, each a class in here
@@ -105,6 +110,12 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's HPack::HuffmanDecoder, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  minCodeLength = Field()
 
   #  Virtual Variables
 
@@ -112,9 +123,32 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @minCodeLength.GET
+  def _getMinCodeLength(self) -> int:
+    """
+    Reads Qt's data member 'quint32 HPack::HuffmanDecoder::minCodeLength'.
+    """
+    #  reads the data member quint32 HPack::HuffmanDecoder::minCodeLength
+    return self.uglySide.call(
+        'ritual_get_5HPack14HuffmanDecoder13minCodeLength',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @minCodeLength.SET
+  def _setMinCodeLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 HPack::HuffmanDecoder::minCodeLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minCodeLength', value, int)
+    #  writes the data member quint32 HPack::HuffmanDecoder::minCodeLength
+    self.uglySide.call(
+        'ritual_set_5HPack14HuffmanDecoder13minCodeLength', value,
+    )
 
   @overload(WAIT['HPack.PrefixTable'], int, WAIT['HPack.PrefixTableEntry'])
   def setTableEntry(
@@ -160,23 +194,44 @@ class HuffmanDecoder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> HuffmanDecoder:
+    """
+    Gives a new HPack::HuffmanDecoder made by Qt's copy constructor: a C++
+    HPack::HuffmanDecoder of its own, which Python owns, holding what this
+    one holds.
+    """
+    return HuffmanDecoder(self)
+
+  def __deepcopy__(self, memo: dict) -> HuffmanDecoder:
+    """As '__copy__': C++ copies a HPack::HuffmanDecoder whole."""
+    return HuffmanDecoder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: HuffmanDecoder) -> None:
     """
-    Qt's 'HPack::HuffmanDecoder::HuffmanDecoder()': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'staticHuffmanCodeTable'.
+    Notes what was given, for Qt's
+    'HPack::HuffmanDecoder::HuffmanDecoder(const HPack::HuffmanDecoder
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/hpack-huffmandecoder.html#HuffmanDecoder
+
+    Parameters
+    ----------
+
+    other : HuffmanDecoder
+      Passed on as a value: Qt reads the C++ HPack::HuffmanDecoder, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'HPack.HuffmanDecoder.__init__' has no cute function yet. Qt's "
-        "'HPack::HuffmanDecoder::HuffmanDecoder()': Qt's library has no "
-        "name for it, and its code in Qt's source does not compile apart "
-        "from its file: use of undeclared identifier "
-        "'staticHuffmanCodeTable'.")
+    #  HPack::HuffmanDecoder::HuffmanDecoder(const HPack::HuffmanDecoder
+    #      &other)
+    self._noteCreation(HuffmanDecoder, lambda: Rituals.call(
+        'ritual_ZN5HPack14HuffmanDecoderC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

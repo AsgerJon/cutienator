@@ -53,6 +53,126 @@
     ],
     "ritual_take_QValue3DAxisFormatterPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate5q_ptr": ["address", "address"],
+    "ritual_set_28QValue3DAxisFormatterPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate18m_needsRecalculate": [
+      "bool", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate18m_needsRecalculate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate5m_min": ["float", "address"],
+    "ritual_set_28QValue3DAxisFormatterPrivate5m_min": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate5m_max": ["float", "address"],
+    "ritual_set_28QValue3DAxisFormatterPrivate5m_max": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate17m_rangeNormalizer": [
+      "float", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate17m_rangeNormalizer": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate15m_gridPositions": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate15m_gridPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate18m_subGridPositions": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate18m_subGridPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate16m_labelPositions": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate16m_labelPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate14m_labelStrings": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate14m_labelStrings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate6m_axis": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate6m_axis": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate21m_previousLabelFormat": [
+      "text", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate21m_previousLabelFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate18m_labelFormatArray": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate18m_labelFormatArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate20m_preparsedParamType": [
+      "int", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate20m_preparsedParamType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate16m_allowNegatives": [
+      "bool", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate16m_allowNegatives": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate11m_allowZero": [
+      "bool", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate11m_allowZero": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate8m_locale": [
+      "address", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate8m_locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate14m_formatPreStr": [
+      "text", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate14m_formatPreStr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate15m_formatPostStr": [
+      "text", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate15m_formatPostStr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate17m_formatPrecision": [
+      "int", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate17m_formatPrecision": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate12m_formatSpec": [
+      "char", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate12m_formatSpec": [
+      "nothing", "address", "char"
+    ],
+    "ritual_get_28QValue3DAxisFormatterPrivate14m_cLocaleInUse": [
+      "bool", "address"
+    ],
+    "ritual_set_28QValue3DAxisFormatterPrivate14m_cLocaleInUse": [
+      "nothing", "address", "bool"
     ]
   }
 }

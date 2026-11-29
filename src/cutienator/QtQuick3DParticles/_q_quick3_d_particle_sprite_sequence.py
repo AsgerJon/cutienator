@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
   'interpolateChanged', 'durationChanged', 'durationVariationChanged',
   'randomStartChanged', 'animationDirectionChanged', 'componentComplete',
   'classBegin', 'markNodesDirty', 'firstFrame'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleSpriteSequence that Python can read are attributes, 8 in
+  all: 'm_parentParticle', 'm_frameCount', 'm_frameIndex', 'm_interpolate',
+  'm_duration', 'm_durationVariation', 'm_randomStart',
+  'm_animationDirection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -188,12 +194,122 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleSpriteSequence, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_parentParticle = Field()
+  m_frameCount = Field()
+  m_frameIndex = Field()
+  m_interpolate = Field()
+  m_duration = Field()
+  m_durationVariation = Field()
+  m_randomStart = Field()
+  m_animationDirection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentParticle.GET
+  def _getM_parentParticle(self) -> Optional[QQuick3DParticleSpriteParticle]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSpriteParticle *
+    QQuick3DParticleSpriteSequence::m_parentParticle'.
+    """
+    #  reads the data member QQuick3DParticleSpriteParticle *
+    #      QQuick3DParticleSpriteSequence::m_parentParticle
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence16m_parentParticle',
+    )
+    from . import QQuick3DParticleSpriteParticle
+    return QQuick3DParticleSpriteParticle._cuteAt(address)
+
+  @m_frameCount.GET
+  def _getM_frameCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSpriteSequence::m_frameCount'.
+    """
+    #  reads the data member int QQuick3DParticleSpriteSequence::m_frameCount
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence12m_frameCount',
+    )
+
+  @m_frameIndex.GET
+  def _getM_frameIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSpriteSequence::m_frameIndex'.
+    """
+    #  reads the data member int QQuick3DParticleSpriteSequence::m_frameIndex
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence12m_frameIndex',
+    )
+
+  @m_interpolate.GET
+  def _getM_interpolate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleSpriteSequence::m_interpolate'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleSpriteSequence::m_interpolate
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence13m_interpolate',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSpriteSequence::m_duration'.
+    """
+    #  reads the data member int QQuick3DParticleSpriteSequence::m_duration
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence10m_duration',
+    )
+
+  @m_durationVariation.GET
+  def _getM_durationVariation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleSpriteSequence::m_durationVariation'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleSpriteSequence::m_durationVariation
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence19m_durationVariation',
+    )
+
+  @m_randomStart.GET
+  def _getM_randomStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleSpriteSequence::m_randomStart'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleSpriteSequence::m_randomStart
+    return self.uglySide.call(
+        'ritual_get_30QQuick3DParticleSpriteSequence13m_randomStart',
+    )
+
+  @m_animationDirection.GET
+  def _getM_animationDirection(self) -> AnimationDirection:
+    """
+    Reads Qt's data member
+    'QQuick3DParticleSpriteSequence::AnimationDirection
+    QQuick3DParticleSpriteSequence::m_animationDirection'.
+    """
+    #  reads the data member AnimationDirection
+    #      QQuick3DParticleSpriteSequence::m_animationDirection
+    return QQuick3DParticleSpriteSequence.AnimationDirection(
+        self.uglySide.call(
+            'ritual_get_30QQuick3DParticleSpriteSequence20m_animationDirect'
+            'ion',
+        ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -317,6 +433,134 @@ class QQuick3DParticleSpriteSequence(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentParticle.SET
+  def _setM_parentParticle(
+      self,
+      value: QQuick3DParticleSpriteParticle,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSpriteParticle *
+    QQuick3DParticleSpriteSequence::m_parentParticle'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSpriteParticle
+    if not isinstance(value, (QQuick3DParticleSpriteParticle, NoneType)):
+      raise TypeException(
+          'm_parentParticle', value, QQuick3DParticleSpriteParticle, NoneType)
+    #  writes the data member QQuick3DParticleSpriteParticle *
+    #      QQuick3DParticleSpriteSequence::m_parentParticle
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence16m_parentParticle',
+        self._addressOf(value),
+    )
+
+  @m_frameCount.SET
+  def _setM_frameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSpriteSequence::m_frameCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameCount', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSpriteSequence::m_frameCount
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence12m_frameCount', value,
+    )
+
+  @m_frameIndex.SET
+  def _setM_frameIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSpriteSequence::m_frameIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_frameIndex', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSpriteSequence::m_frameIndex
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence12m_frameIndex', value,
+    )
+
+  @m_interpolate.SET
+  def _setM_interpolate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleSpriteSequence::m_interpolate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_interpolate', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleSpriteSequence::m_interpolate
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence13m_interpolate', value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSpriteSequence::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuick3DParticleSpriteSequence::m_duration
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence10m_duration', value,
+    )
+
+  @m_durationVariation.SET
+  def _setM_durationVariation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleSpriteSequence::m_durationVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_durationVariation', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleSpriteSequence::m_durationVariation
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence19m_durationVariation',
+        value,
+    )
+
+  @m_randomStart.SET
+  def _setM_randomStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleSpriteSequence::m_randomStart'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_randomStart', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleSpriteSequence::m_randomStart
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence13m_randomStart', value,
+    )
+
+  @m_animationDirection.SET
+  def _setM_animationDirection(self, value: AnimationDirection) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DParticleSpriteSequence::AnimationDirection
+    QQuick3DParticleSpriteSequence::m_animationDirection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleSpriteSequence.AnimationDirection):
+      raise TypeException(
+          'm_animationDirection', value, QQuick3DParticleSpriteSequence.AnimationDirection)
+    #  writes the data member AnimationDirection
+    #      QQuick3DParticleSpriteSequence::m_animationDirection
+    self.uglySide.call(
+        'ritual_set_30QQuick3DParticleSpriteSequence20m_animationDirection',
+        value.value,
+    )
 
   @overload(int)
   def setFrameCount(self, frameCount: int) -> None:

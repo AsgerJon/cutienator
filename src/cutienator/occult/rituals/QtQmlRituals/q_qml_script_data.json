@@ -12,6 +12,10 @@
     "ritual_ZNK14QQmlScriptData15compilationUnitEv": ["address", "address"],
     "ritual_drop_QQmlScriptData__QQmlRefPointer_QV4_CompiledData_CompilationUnit": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_14QQmlScriptData3url": ["address", "address"],
+    "ritual_set_14QQmlScriptData3url": ["nothing", "address", "address"],
+    "ritual_get_14QQmlScriptData9urlString": ["text", "address"],
+    "ritual_set_14QQmlScriptData9urlString": ["nothing", "address", "text"]
   }
 }

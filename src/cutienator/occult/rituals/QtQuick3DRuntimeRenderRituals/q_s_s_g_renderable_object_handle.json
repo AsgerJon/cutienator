@@ -18,6 +18,21 @@
     "ritual_list_at_QSSGRenderableObjectHandle": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGRenderableObjectHandle": ["nothing", "address"]
+    "ritual_list_drop_QSSGRenderableObjectHandle": ["nothing", "address"],
+    "ritual_ZN26QSSGRenderableObjectHandleC1ERKS_": ["address", "address"],
+    "ritual_get_26QSSGRenderableObjectHandle3obj": ["address", "address"],
+    "ritual_set_26QSSGRenderableObjectHandle3obj": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSSGRenderableObjectHandle16cameraDistanceSq": [
+      "float", "address"
+    ],
+    "ritual_set_26QSSGRenderableObjectHandle16cameraDistanceSq": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_26QSSGRenderableObjectHandle3tag": ["address", "address"],
+    "ritual_set_26QSSGRenderableObjectHandle3tag": [
+      "nothing", "address", "address"
+    ]
   }
 }

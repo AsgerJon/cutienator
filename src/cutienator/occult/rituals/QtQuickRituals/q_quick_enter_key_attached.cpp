@@ -352,3 +352,39 @@ void ritual_ZN22QQuickEnterKeyAttached11typeChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItemPrivate *
+//      QQuickEnterKeyAttached::itemPrivate
+extern "C" Q_DECL_EXPORT
+QQuickItemPrivate *ritual_get_22QQuickEnterKeyAttached11itemPrivate(
+    QQuickEnterKeyAttached *self) {
+  return self->itemPrivate;
+}
+
+//  writes the data member QQuickItemPrivate *
+//      QQuickEnterKeyAttached::itemPrivate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickEnterKeyAttached11itemPrivate(
+    QQuickEnterKeyAttached *self,
+    QQuickItemPrivate *value) {
+  self->itemPrivate = value;
+}
+
+//  reads the data member Qt::EnterKeyType QQuickEnterKeyAttached::keyType
+extern "C" Q_DECL_EXPORT
+Qt::EnterKeyType ritual_get_22QQuickEnterKeyAttached7keyType(
+    QQuickEnterKeyAttached *self) {
+  return self->keyType;
+}
+
+//  writes the data member Qt::EnterKeyType QQuickEnterKeyAttached::keyType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickEnterKeyAttached7keyType(
+    QQuickEnterKeyAttached *self,
+    Qt::EnterKeyType value) {
+  self->keyType = value;
+}

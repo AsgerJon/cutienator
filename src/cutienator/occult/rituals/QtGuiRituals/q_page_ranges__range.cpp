@@ -39,3 +39,84 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QPageRanges5RangeD1Ev(QPageRanges::Range *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QPageRanges::Range::Range()
+extern "C" Q_DECL_EXPORT
+QPageRanges::Range *ritual_ZN11QPageRanges5RangeC1Ev() {
+  return new QPageRanges::Range();
+}
+
+//  QPageRanges::Range::Range(const QPageRanges::Range &other)
+extern "C" Q_DECL_EXPORT
+QPageRanges::Range *ritual_ZN11QPageRanges5RangeC1ERKS0_(
+    const QPageRanges::Range *other) {
+  return new QPageRanges::Range(*other);
+}
+
+//  reads the data member int QPageRanges::Range::from
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QPageRanges5Range4from(QPageRanges::Range *self) {
+  return self->from;
+}
+
+//  writes the data member int QPageRanges::Range::from
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPageRanges5Range4from(
+    QPageRanges::Range *self,
+    int value) {
+  self->from = value;
+}
+
+//  reads the data member int QPageRanges::Range::to
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QPageRanges5Range2to(QPageRanges::Range *self) {
+  return self->to;
+}
+
+//  writes the data member int QPageRanges::Range::to
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPageRanges5Range2to(QPageRanges::Range *self, int value) {
+  self->to = value;
+}
+
+//  QList<QPageRanges::Range>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPageRanges::Range> *ritual_list_make_QPageRanges__Range() {
+  return new QList<QPageRanges::Range>();
+}
+
+//  void QList<QPageRanges::Range>::append(const QPageRanges::Range &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPageRanges__Range(
+    QList<QPageRanges::Range> *self,
+    const QPageRanges::Range *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QPageRanges::Range>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPageRanges__Range(
+    const QList<QPageRanges::Range> *self) {
+  return self->size();
+}
+
+//  const QPageRanges::Range &QList<QPageRanges::Range>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QPageRanges::Range *ritual_list_at_QPageRanges__Range(
+    const QList<QPageRanges::Range> *self,
+    long long index) {
+  return new QPageRanges::Range(self->at(index));
+}
+
+//  QList<QPageRanges::Range>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPageRanges__Range(QList<QPageRanges::Range> *self) {
+  delete self;
+}

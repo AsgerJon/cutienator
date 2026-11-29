@@ -37,6 +37,36 @@
     "ritual_ZN6QQmlJS14SourceLocationD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlJS_SourceLocation__std_pair_quint32_quint32": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN6QQmlJS14SourceLocationC1ERKS0_": ["address", "address"],
+    "ritual_get_6QQmlJS14SourceLocation6offset": ["unsigned int", "address"],
+    "ritual_set_6QQmlJS14SourceLocation6offset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_6QQmlJS14SourceLocation6length": ["unsigned int", "address"],
+    "ritual_set_6QQmlJS14SourceLocation6length": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_6QQmlJS14SourceLocation9startLine": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_6QQmlJS14SourceLocation9startLine": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_6QQmlJS14SourceLocation11startColumn": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_6QQmlJS14SourceLocation11startColumn": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QQmlJS__SourceLocation": ["address"],
+    "ritual_list_add_QQmlJS__SourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJS__SourceLocation": ["long long", "address"],
+    "ritual_list_at_QQmlJS__SourceLocation": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJS__SourceLocation": ["nothing", "address"]
   }
 }

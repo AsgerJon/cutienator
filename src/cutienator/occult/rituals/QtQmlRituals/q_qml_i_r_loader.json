@@ -12,6 +12,13 @@
     "ritual_ZN12QQmlIRLoader10loadObjectEPKN3QV412CompiledData6ObjectE": [
       "address", "address", "address"
     ],
-    "ritual_ZN12QQmlIRLoaderD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQmlIRLoaderD1Ev": ["nothing", "address"],
+    "ritual_ZN12QQmlIRLoaderC1ERKS_": ["address", "address"],
+    "ritual_get_12QQmlIRLoader4unit": ["address", "address"],
+    "ritual_set_12QQmlIRLoader4unit": ["nothing", "address", "address"],
+    "ritual_get_12QQmlIRLoader6output": ["address", "address"],
+    "ritual_set_12QQmlIRLoader6output": ["nothing", "address", "address"],
+    "ritual_get_12QQmlIRLoader4pool": ["address", "address"],
+    "ritual_set_12QQmlIRLoader4pool": ["nothing", "address", "address"]
   }
 }

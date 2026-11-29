@@ -2383,3 +2383,861 @@ void ritual_ZN20QOpenGLTextureHelperD1Ev(QOpenGLTextureHelper *self) {
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+
+//  QOpenGLTextureHelper::QOpenGLTextureHelper(const QOpenGLTextureHelper
+//      &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLTextureHelper *ritual_ZN20QOpenGLTextureHelperC1ERKS_(
+    const QOpenGLTextureHelper *other) {
+  return new QOpenGLTextureHelper(*other);
+}
+
+//  reads the data member QOpenGLFunctions * QOpenGLTextureHelper::functions
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions *ritual_get_20QOpenGLTextureHelper9functions(
+    QOpenGLTextureHelper *self) {
+  return self->functions;
+}
+
+//  writes the data member QOpenGLFunctions * QOpenGLTextureHelper::functions
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper9functions(
+    QOpenGLTextureHelper *self,
+    QOpenGLFunctions *value) {
+  self->functions = value;
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLenum, GLint)
+//      QOpenGLTextureHelper::TextureParameteriEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20TextureParameteriEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureParameteriEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLenum, GLint)
+//      QOpenGLTextureHelper::TextureParameteriEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20TextureParameteriEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureParameteriEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLenum, GLint)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLenum, const GLint *)
+//      QOpenGLTextureHelper::TextureParameterivEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper21TextureParameterivEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureParameterivEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLenum, const GLint *)
+//      QOpenGLTextureHelper::TextureParameterivEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper21TextureParameterivEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureParameterivEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLenum, const GLint *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLenum, GLfloat)
+//      QOpenGLTextureHelper::TextureParameterfEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20TextureParameterfEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureParameterfEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLenum, GLfloat)
+//      QOpenGLTextureHelper::TextureParameterfEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20TextureParameterfEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureParameterfEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLenum, GLfloat)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLenum, const GLfloat *)
+//      QOpenGLTextureHelper::TextureParameterfvEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper21TextureParameterfvEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureParameterfvEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLenum, const GLfloat *)
+//      QOpenGLTextureHelper::TextureParameterfvEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper21TextureParameterfvEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureParameterfvEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLenum, const GLfloat *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum)
+//      QOpenGLTextureHelper::GenerateTextureMipmapEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper24GenerateTextureMipmapEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->GenerateTextureMipmapEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum)
+//      QOpenGLTextureHelper::GenerateTextureMipmapEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper24GenerateTextureMipmapEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->GenerateTextureMipmapEXT = reinterpret_cast<void (*)(GLuint, GLenum)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLsizei) QOpenGLTextureHelper::TextureStorage3DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper19TextureStorage3DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureStorage3DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLsizei) QOpenGLTextureHelper::TextureStorage3DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper19TextureStorage3DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureStorage3DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei) QOpenGLTextureHelper::TextureStorage2DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper19TextureStorage2DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureStorage2DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei) QOpenGLTextureHelper::TextureStorage2DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper19TextureStorage2DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureStorage2DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei)
+//      QOpenGLTextureHelper::TextureStorage1DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper19TextureStorage1DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureStorage1DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei)
+//      QOpenGLTextureHelper::TextureStorage1DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper19TextureStorage1DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureStorage1DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TextureStorage3DMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper30TextureStorage3DMultisampleEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureStorage3DMultisampleEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TextureStorage3DMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper30TextureStorage3DMultisampleEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureStorage3DMultisampleEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TextureStorage2DMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper30TextureStorage2DMultisampleEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureStorage2DMultisampleEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TextureStorage2DMultisampleEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper30TextureStorage2DMultisampleEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureStorage2DMultisampleEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLenum, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureImage3DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper17TextureImage3DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureImage3DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureImage3DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper17TextureImage3DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureImage3DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLenum, GLsizei, GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureImage2DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper17TextureImage2DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureImage2DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureImage2DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper17TextureImage2DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureImage2DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLenum, GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureImage1DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper17TextureImage1DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureImage1DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureImage1DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper17TextureImage1DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureImage1DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLenum, GLsizei, GLint, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureSubImage3DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20TextureSubImage3DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureSubImage3DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureSubImage3DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20TextureSubImage3DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureSubImage3DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLint, GLint, GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureSubImage2DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20TextureSubImage2DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureSubImage2DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureSubImage2DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20TextureSubImage2DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureSubImage2DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLsizei,
+//      GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureSubImage1DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20TextureSubImage1DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureSubImage1DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLint, GLsizei,
+//      GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TextureSubImage1DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20TextureSubImage1DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureSubImage1DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLint, GLsizei, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLsizei,
+//      GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureSubImage1DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper30CompressedTextureSubImage1DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTextureSubImage1DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLint, GLsizei,
+//      GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureSubImage1DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper30CompressedTextureSubImage1DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTextureSubImage1DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLint, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureSubImage2DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper30CompressedTextureSubImage2DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTextureSubImage2DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureSubImage2DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper30CompressedTextureSubImage2DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTextureSubImage2DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLint, GLint, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLint, GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureSubImage3DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper30CompressedTextureSubImage3DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTextureSubImage3DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+//      GLint, GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureSubImage3DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper30CompressedTextureSubImage3DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTextureSubImage3DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLint, GLint, GLint, GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureImage1DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper27CompressedTextureImage1DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTextureImage1DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureImage1DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper27CompressedTextureImage1DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTextureImage1DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLenum, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureImage2DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper27CompressedTextureImage2DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTextureImage2DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureImage2DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper27CompressedTextureImage2DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTextureImage2DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLenum, GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureImage3DEXT
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper27CompressedTextureImage3DEXT(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTextureImage3DEXT);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLint, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTextureImage3DEXT
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper27CompressedTextureImage3DEXT(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTextureImage3DEXT = reinterpret_cast<void (*)(GLuint, GLenum, GLint, GLenum, GLsizei, GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLint, GLsizei,
+//      GLsizei, GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TextureImage3DMultisampleNV
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper27TextureImage3DMultisampleNV(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureImage3DMultisampleNV);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLint, GLsizei,
+//      GLsizei, GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TextureImage3DMultisampleNV
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper27TextureImage3DMultisampleNV(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureImage3DMultisampleNV = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLint, GLsizei, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLsizei, GLint, GLsizei,
+//      GLsizei, GLboolean) QOpenGLTextureHelper::TextureImage2DMultisampleNV
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper27TextureImage2DMultisampleNV(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureImage2DMultisampleNV);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLsizei, GLint, GLsizei,
+//      GLsizei, GLboolean) QOpenGLTextureHelper::TextureImage2DMultisampleNV
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper27TextureImage2DMultisampleNV(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureImage2DMultisampleNV = reinterpret_cast<void (*)(GLuint, GLenum, GLsizei, GLint, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLint,
+//      GLenum, GLenum, const GLvoid *) QOpenGLTextureHelper::TexImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper10TexImage1D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLint,
+//      GLenum, GLenum, const GLvoid *) QOpenGLTextureHelper::TexImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper10TexImage1D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLint, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLenum, const GLvoid *) QOpenGLTextureHelper::TexSubImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper13TexSubImage1D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexSubImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLenum, const GLvoid *) QOpenGLTextureHelper::TexSubImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper13TexSubImage1D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexSubImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLsizei,
+//      GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TexImage3D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper10TexImage3D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexImage3D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLsizei,
+//      GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TexImage3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper10TexImage3D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexImage3D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TexSubImage3D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper13TexSubImage3D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexSubImage3D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+//      QOpenGLTextureHelper::TexSubImage3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper13TexSubImage3D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexSubImage3D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLint, GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLvoid *)
+//      QOpenGLTextureHelper::GetCompressedTexImage
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper21GetCompressedTexImage(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->GetCompressedTexImage);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLvoid *)
+//      QOpenGLTextureHelper::GetCompressedTexImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper21GetCompressedTexImage(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->GetCompressedTexImage = reinterpret_cast<void (*)(GLenum, GLint, GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper23CompressedTexSubImage1D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTexSubImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLsizei, GLenum,
+//      GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexSubImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper23CompressedTexSubImage1D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTexSubImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLsizei,
+//      GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexSubImage2D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper23CompressedTexSubImage2D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTexSubImage2D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLint, GLsizei,
+//      GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexSubImage2D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper23CompressedTexSubImage2D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTexSubImage2D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLint, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexSubImage3D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper23CompressedTexSubImage3D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTexSubImage3D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+//      GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexSubImage3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper23CompressedTexSubImage3D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTexSubImage3D = reinterpret_cast<void (*)(GLenum, GLint, GLint, GLint, GLint, GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+//      GLsizei, const GLvoid *) QOpenGLTextureHelper::CompressedTexImage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20CompressedTexImage1D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTexImage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLint,
+//      GLsizei, const GLvoid *) QOpenGLTextureHelper::CompressedTexImage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20CompressedTexImage1D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTexImage1D = reinterpret_cast<void (*)(GLenum, GLint, GLenum, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLsizei,
+//      GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexImage2D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20CompressedTexImage2D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTexImage2D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLsizei,
+//      GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexImage2D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20CompressedTexImage2D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTexImage2D = reinterpret_cast<void (*)(GLenum, GLint, GLenum, GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLsizei,
+//      GLsizei, GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexImage3D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper20CompressedTexImage3D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->CompressedTexImage3D);
+}
+
+//  writes the data member void (*)(GLenum, GLint, GLenum, GLsizei, GLsizei,
+//      GLsizei, GLint, GLsizei, const GLvoid *)
+//      QOpenGLTextureHelper::CompressedTexImage3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper20CompressedTexImage3D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->CompressedTexImage3D = reinterpret_cast<void (*)(GLenum, GLint, GLenum, GLsizei, GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)>(value);
+}
+
+//  reads the data member void (*)(GLenum)
+//      QOpenGLTextureHelper::ActiveTexture
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper13ActiveTexture(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->ActiveTexture);
+}
+
+//  writes the data member void (*)(GLenum)
+//      QOpenGLTextureHelper::ActiveTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper13ActiveTexture(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->ActiveTexture = reinterpret_cast<void (*)(GLenum)>(value);
+}
+
+//  reads the data member void (*)(GLenum)
+//      QOpenGLTextureHelper::GenerateMipmap
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper14GenerateMipmap(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->GenerateMipmap);
+}
+
+//  writes the data member void (*)(GLenum)
+//      QOpenGLTextureHelper::GenerateMipmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper14GenerateMipmap(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->GenerateMipmap = reinterpret_cast<void (*)(GLenum)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLint, GLsizei, GLsizei,
+//      GLsizei, GLboolean) QOpenGLTextureHelper::TexImage3DMultisample
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper21TexImage3DMultisample(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexImage3DMultisample);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLint, GLsizei, GLsizei,
+//      GLsizei, GLboolean) QOpenGLTextureHelper::TexImage3DMultisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper21TexImage3DMultisample(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexImage3DMultisample = reinterpret_cast<void (*)(GLenum, GLsizei, GLint, GLsizei, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLint, GLsizei, GLsizei,
+//      GLboolean) QOpenGLTextureHelper::TexImage2DMultisample
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper21TexImage2DMultisample(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexImage2DMultisample);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLint, GLsizei, GLsizei,
+//      GLboolean) QOpenGLTextureHelper::TexImage2DMultisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper21TexImage2DMultisample(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexImage2DMultisample = reinterpret_cast<void (*)(GLenum, GLsizei, GLint, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei,
+//      GLsizei) QOpenGLTextureHelper::TexStorage3D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper12TexStorage3D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexStorage3D);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLsizei) QOpenGLTextureHelper::TexStorage3D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper12TexStorage3D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexStorage3D = reinterpret_cast<void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei)
+//      QOpenGLTextureHelper::TexStorage2D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper12TexStorage2D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexStorage2D);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei) QOpenGLTextureHelper::TexStorage2D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper12TexStorage2D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexStorage2D = reinterpret_cast<void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei)
+//      QOpenGLTextureHelper::TexStorage1D
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper12TexStorage1D(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexStorage1D);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei)
+//      QOpenGLTextureHelper::TexStorage1D
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper12TexStorage1D(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexStorage1D = reinterpret_cast<void (*)(GLenum, GLsizei, GLenum, GLsizei)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei,
+//      GLsizei, GLboolean) QOpenGLTextureHelper::TexStorage3DMultisample
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper23TexStorage3DMultisample(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexStorage3DMultisample);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLsizei, GLboolean)
+//      QOpenGLTextureHelper::TexStorage3DMultisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper23TexStorage3DMultisample(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexStorage3DMultisample = reinterpret_cast<void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei,
+//      GLboolean) QOpenGLTextureHelper::TexStorage2DMultisample
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper23TexStorage2DMultisample(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexStorage2DMultisample);
+}
+
+//  writes the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+//      GLsizei, GLboolean) QOpenGLTextureHelper::TexStorage2DMultisample
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper23TexStorage2DMultisample(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexStorage2DMultisample = reinterpret_cast<void (*)(GLenum, GLsizei, GLenum, GLsizei, GLsizei, GLboolean)>(value);
+}
+
+//  reads the data member void (*)(GLenum, GLenum, GLuint, GLintptr,
+//      GLsizeiptr) QOpenGLTextureHelper::TexBufferRange
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper14TexBufferRange(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TexBufferRange);
+}
+
+//  writes the data member void (*)(GLenum, GLenum, GLuint, GLintptr,
+//      GLsizeiptr) QOpenGLTextureHelper::TexBufferRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper14TexBufferRange(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TexBufferRange = reinterpret_cast<void (*)(GLenum, GLenum, GLuint, GLintptr, GLsizeiptr)>(value);
+}
+
+//  reads the data member void (*)(GLuint, GLenum, GLuint, GLenum, GLuint,
+//      GLuint, GLuint, GLuint) QOpenGLTextureHelper::TextureView
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QOpenGLTextureHelper11TextureView(
+    QOpenGLTextureHelper *self) {
+  return reinterpret_cast<void *>(self->TextureView);
+}
+
+//  writes the data member void (*)(GLuint, GLenum, GLuint, GLenum, GLuint,
+//      GLuint, GLuint, GLuint) QOpenGLTextureHelper::TextureView
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLTextureHelper11TextureView(
+    QOpenGLTextureHelper *self,
+    void *value) {
+  self->TextureView = reinterpret_cast<void (*)(GLuint, GLenum, GLuint, GLenum, GLuint, GLuint, GLuint, GLuint)>(value);
+}
+
+#endif  // !defined(QT_NO_OPENGL)

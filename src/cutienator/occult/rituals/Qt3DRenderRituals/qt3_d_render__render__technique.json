@@ -60,6 +60,42 @@
     ],
     "ritual_drop_Qt3DRender_Render_Technique__QList_Qt3DCore_QNodeId": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Technique23m_graphicsApiFilterData": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Technique23m_graphicsApiFilterData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Technique15m_parameterPack": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Technique15m_parameterPack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Technique15m_filterKeyList": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Technique15m_filterKeyList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Technique14m_renderPasses": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Technique14m_renderPasses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render9Technique26m_isCompatibleWithRenderer": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Technique26m_isCompatibleWithRenderer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render9Technique13m_nodeManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render9Technique13m_nodeManager": [
+      "nothing", "address", "address"
     ]
   }
 }

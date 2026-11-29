@@ -11,6 +11,14 @@
     ],
     "ritual_ZN23QScxmlExecutableContent10JavaScriptD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent10JavaScriptC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent10JavaScriptC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10JavaScript2go": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent10JavaScript2go": [
+      "nothing", "address", "int"
     ]
   }
 }

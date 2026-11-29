@@ -31,6 +31,38 @@
       "nothing", "address", "int"
     ],
     "ritual_ZN19QCanvasImageTracker5clearEv": ["nothing", "address"],
-    "ritual_ZN19QCanvasImageTrackerD1Ev": ["nothing", "address"]
+    "ritual_ZN19QCanvasImageTrackerD1Ev": ["nothing", "address"],
+    "ritual_ZN19QCanvasImageTrackerC1Ev": ["address"],
+    "ritual_ZN19QCanvasImageTrackerC1ERKS_": ["address", "address"],
+    "ritual_get_19QCanvasImageTracker16m_painterPrivate": [
+      "address", "address"
+    ],
+    "ritual_set_19QCanvasImageTracker16m_painterPrivate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCanvasImageTracker17m_cleanupTextures": [
+      "address", "address"
+    ],
+    "ritual_set_19QCanvasImageTracker17m_cleanupTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCanvasImageTracker16m_usedTextureIDs": [
+      "address", "address"
+    ],
+    "ritual_set_19QCanvasImageTracker16m_usedTextureIDs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QCanvasImageTracker12m_dataAmount": [
+      "long long", "address"
+    ],
+    "ritual_set_19QCanvasImageTracker12m_dataAmount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QCanvasImageTracker23m_doingResourcesRemoval": [
+      "bool", "address"
+    ],
+    "ritual_set_19QCanvasImageTracker23m_doingResourcesRemoval": [
+      "nothing", "address", "bool"
+    ]
   }
 }

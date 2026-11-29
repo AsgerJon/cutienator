@@ -15,6 +15,34 @@
     "ritual_ZN22QPixmapIconEngineEntryC1ERK7QStringRK6QImageN5QIcon4ModeENS6_5StateE": [
       "address", "text", "address", "int", "int"
     ],
-    "ritual_ZN22QPixmapIconEngineEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN22QPixmapIconEngineEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN22QPixmapIconEngineEntryC1ERKS_": ["address", "address"],
+    "ritual_get_22QPixmapIconEngineEntry6pixmap": ["address", "address"],
+    "ritual_set_22QPixmapIconEngineEntry6pixmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPixmapIconEngineEntry8fileName": ["text", "address"],
+    "ritual_set_22QPixmapIconEngineEntry8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QPixmapIconEngineEntry4size": ["address", "address"],
+    "ritual_set_22QPixmapIconEngineEntry4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPixmapIconEngineEntry4mode": ["int", "address"],
+    "ritual_set_22QPixmapIconEngineEntry4mode": ["nothing", "address", "int"],
+    "ritual_get_22QPixmapIconEngineEntry5state": ["int", "address"],
+    "ritual_set_22QPixmapIconEngineEntry5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QPixmapIconEngineEntry": ["address"],
+    "ritual_list_add_QPixmapIconEngineEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QPixmapIconEngineEntry": ["long long", "address"],
+    "ritual_list_at_QPixmapIconEngineEntry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QPixmapIconEngineEntry": ["nothing", "address"]
   }
 }

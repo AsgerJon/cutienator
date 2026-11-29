@@ -10,7 +10,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QWebEngineWebAuthUxRequest
 
 
 class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
@@ -26,8 +33,11 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QWebEngineWebAuthPinRequest yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QWebEngineWebAuthPinRequest yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebEngineWebAuthPinRequest that Python can read are attributes, 4 in all:
+  'reason', 'error', 'minPinLength', 'remainingAttempts'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -39,7 +49,7 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -77,6 +87,15 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineWebAuthPinRequest, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  reason = Field()
+  error = Field()
+  minPinLength = Field()
+  remainingAttempts = Field()
 
   #  Virtual Variables
 
@@ -84,9 +103,124 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reason.GET
+  def _getReason(self) -> QWebEngineWebAuthUxRequest.PinEntryReason:
+    """
+    Reads Qt's data member 'QWebEngineWebAuthUxRequest::PinEntryReason
+    QWebEngineWebAuthPinRequest::reason'.
+    """
+    #  reads the data member QWebEngineWebAuthUxRequest::PinEntryReason
+    #      QWebEngineWebAuthPinRequest::reason
+    return QWebEngineWebAuthUxRequest.PinEntryReason(self.uglySide.call(
+        'ritual_get_27QWebEngineWebAuthPinRequest6reason',
+    ))
+
+  @error.GET
+  def _getError(self) -> QWebEngineWebAuthUxRequest.PinEntryError:
+    """
+    Reads Qt's data member 'QWebEngineWebAuthUxRequest::PinEntryError
+    QWebEngineWebAuthPinRequest::error'.
+    """
+    #  reads the data member QWebEngineWebAuthUxRequest::PinEntryError
+    #      QWebEngineWebAuthPinRequest::error
+    return QWebEngineWebAuthUxRequest.PinEntryError(self.uglySide.call(
+        'ritual_get_27QWebEngineWebAuthPinRequest5error',
+    ))
+
+  @minPinLength.GET
+  def _getMinPinLength(self) -> int:
+    """
+    Reads Qt's data member 'qint32
+    QWebEngineWebAuthPinRequest::minPinLength'.
+    """
+    #  reads the data member qint32 QWebEngineWebAuthPinRequest::minPinLength
+    return self.uglySide.call(
+        'ritual_get_27QWebEngineWebAuthPinRequest12minPinLength',
+    )
+
+  @remainingAttempts.GET
+  def _getRemainingAttempts(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QWebEngineWebAuthPinRequest::remainingAttempts'.
+    """
+    #  reads the data member int
+    #      QWebEngineWebAuthPinRequest::remainingAttempts
+    return self.uglySide.call(
+        'ritual_get_27QWebEngineWebAuthPinRequest17remainingAttempts',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reason.SET
+  def _setReason(
+      self,
+      value: QWebEngineWebAuthUxRequest.PinEntryReason,
+  ) -> None:
+    """
+    Writes Qt's data member 'QWebEngineWebAuthUxRequest::PinEntryReason
+    QWebEngineWebAuthPinRequest::reason'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebEngineWebAuthUxRequest.PinEntryReason):
+      raise TypeException(
+          'reason', value, QWebEngineWebAuthUxRequest.PinEntryReason)
+    #  writes the data member QWebEngineWebAuthUxRequest::PinEntryReason
+    #      QWebEngineWebAuthPinRequest::reason
+    self.uglySide.call(
+        'ritual_set_27QWebEngineWebAuthPinRequest6reason', value.value,
+    )
+
+  @error.SET
+  def _setError(
+      self,
+      value: QWebEngineWebAuthUxRequest.PinEntryError,
+  ) -> None:
+    """
+    Writes Qt's data member 'QWebEngineWebAuthUxRequest::PinEntryError
+    QWebEngineWebAuthPinRequest::error'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebEngineWebAuthUxRequest.PinEntryError):
+      raise TypeException(
+          'error', value, QWebEngineWebAuthUxRequest.PinEntryError)
+    #  writes the data member QWebEngineWebAuthUxRequest::PinEntryError
+    #      QWebEngineWebAuthPinRequest::error
+    self.uglySide.call(
+        'ritual_set_27QWebEngineWebAuthPinRequest5error', value.value,
+    )
+
+  @minPinLength.SET
+  def _setMinPinLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32
+    QWebEngineWebAuthPinRequest::minPinLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minPinLength', value, int)
+    #  writes the data member qint32
+    #      QWebEngineWebAuthPinRequest::minPinLength
+    self.uglySide.call(
+        'ritual_set_27QWebEngineWebAuthPinRequest12minPinLength', value,
+    )
+
+  @remainingAttempts.SET
+  def _setRemainingAttempts(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QWebEngineWebAuthPinRequest::remainingAttempts'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('remainingAttempts', value, int)
+    #  writes the data member int
+    #      QWebEngineWebAuthPinRequest::remainingAttempts
+    self.uglySide.call(
+        'ritual_set_27QWebEngineWebAuthPinRequest17remainingAttempts', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +230,60 @@ class QWebEngineWebAuthPinRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineWebAuthPinRequest:
+    """
+    Gives a new QWebEngineWebAuthPinRequest made by Qt's copy constructor: a
+    C++ QWebEngineWebAuthPinRequest of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebEngineWebAuthPinRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineWebAuthPinRequest:
+    """As '__copy__': C++ copies a QWebEngineWebAuthPinRequest whole."""
+    return QWebEngineWebAuthPinRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineWebAuthPinRequest::QWebEngineWebAuthPinRequest()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginewebauthpinrequest.html
+    """
+    #  QWebEngineWebAuthPinRequest::QWebEngineWebAuthPinRequest()
+    self._noteCreation(QWebEngineWebAuthPinRequest, lambda: Rituals.call(
+        'ritual_ZN27QWebEngineWebAuthPinRequestC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebEngineWebAuthPinRequest) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineWebAuthPinRequest::QWebEngineWebAuthPinRequest(const
+    QWebEngineWebAuthPinRequest &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginewebauthpinrequest.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineWebAuthPinRequest
+      Passed on as a value: Qt reads the C++ QWebEngineWebAuthPinRequest,
+      which stays Python's own.
+    """
+    #  QWebEngineWebAuthPinRequest::QWebEngineWebAuthPinRequest(const
+    #      QWebEngineWebAuthPinRequest &other)
+    self._noteCreation(QWebEngineWebAuthPinRequest, lambda: Rituals.call(
+        'ritual_ZN27QWebEngineWebAuthPinRequestC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

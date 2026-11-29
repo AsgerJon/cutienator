@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QQStyleKitControlState
+from ..QtCore import QList
+from . import QQSK, QQStyleKitControlState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -44,7 +47,9 @@ class QQStyleKitControl(QQStyleKitControlState):
   Every function of Qt's QQStyleKitControl that has a ritual and that Python
   can call so far, 3 names in all: 'metaObject', 'readStyleProperty',
   'writeStyleProperty'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQStyleKitControl that Python can read are attributes, 2 in all:
+  'm_variations', 'm_writtenStates'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +103,45 @@ class QQStyleKitControl(QQStyleKitControlState):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitControl, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_variations = Field()
+  m_writtenStates = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variations.GET
+  def _getM_variations(self) -> QList[QQStyleKitVariation]:
+    """
+    Reads Qt's data member 'QList<QQStyleKitVariation *>
+    QQStyleKitControl::m_variations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQStyleKitControl. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQStyleKitVariation *>
+    #      QQStyleKitControl::m_variations
+    address = self.uglySide.call(
+        'ritual_get_17QQStyleKitControl12m_variations',
+    )
+    from . import QQStyleKitVariation
+    return QList[QQStyleKitVariation]._cuteInside(address, self)
+
+  @m_writtenStates.GET
+  def _getM_writtenStates(self) -> QQSK.State:
+    """
+    Reads Qt's data member 'QQSK::State QQStyleKitControl::m_writtenStates'.
+    """
+    #  reads the data member QQSK::State QQStyleKitControl::m_writtenStates
+    return QQSK.State(self.uglySide.call(
+        'ritual_get_17QQStyleKitControl15m_writtenStates',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -157,6 +195,37 @@ class QQStyleKitControl(QQStyleKitControlState):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_variations.SET
+  def _setM_variations(self, value: QList[QQStyleKitVariation]) -> None:
+    """
+    Writes Qt's data member 'QList<QQStyleKitVariation *>
+    QQStyleKitControl::m_variations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQStyleKitVariation
+    if isinstance(value, (list, tuple)):
+      value = QList[QQStyleKitVariation](value)
+    if not isinstance(value, QList[QQStyleKitVariation]):
+      raise TypeException('m_variations', value, QList[QQStyleKitVariation])
+    #  writes the data member QList<QQStyleKitVariation *>
+    #      QQStyleKitControl::m_variations
+    self.uglySide.call(
+        'ritual_set_17QQStyleKitControl12m_variations', self._valueOf(value),
+    )
+
+  @m_writtenStates.SET
+  def _setM_writtenStates(self, value: QQSK.State) -> None:
+    """
+    Writes Qt's data member 'QQSK::State QQStyleKitControl::m_writtenStates'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQSK.State):
+      raise TypeException('m_writtenStates', value, QQSK.State)
+    #  writes the data member QQSK::State QQStyleKitControl::m_writtenStates
+    self.uglySide.call(
+        'ritual_set_17QQStyleKitControl15m_writtenStates', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

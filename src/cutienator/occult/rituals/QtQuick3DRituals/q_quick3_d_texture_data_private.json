@@ -8,6 +8,36 @@
     "ritual_ZN26QQuick3DTextureDataPrivateC1Ev": ["address"],
     "ritual_take_QQuick3DTextureDataPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QQuick3DTextureDataPrivate11textureData": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuick3DTextureDataPrivate11textureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DTextureDataPrivate4size": ["address", "address"],
+    "ritual_set_26QQuick3DTextureDataPrivate4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuick3DTextureDataPrivate5depth": ["int", "address"],
+    "ritual_set_26QQuick3DTextureDataPrivate5depth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuick3DTextureDataPrivate6format": ["int", "address"],
+    "ritual_set_26QQuick3DTextureDataPrivate6format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuick3DTextureDataPrivate15hasTransparency": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuick3DTextureDataPrivate15hasTransparency": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuick3DTextureDataPrivate16textureDataDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuick3DTextureDataPrivate16textureDataDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

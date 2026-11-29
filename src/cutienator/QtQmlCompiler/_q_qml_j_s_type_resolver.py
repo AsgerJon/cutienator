@@ -15,23 +15,25 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from ..QtQml import QQmlJS, QSOperator
+from . import QQmlJSImporter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QQmlJSImporter, QQmlJSLogger, QQmlJSRegisterContent
+  from . import QQmlJSLogger, QQmlJSRegisterContent
   from . import QQmlJSRegisterContentPool, QQmlJSScopesById
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QQmlJSImporter = WAIT['QQmlJSImporter']
   QQmlJSRegisterContent = WAIT['QQmlJSRegisterContent']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -58,7 +60,11 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   'clearMergeCache', 'memberType', 'elementType', 'iteratorPointer',
   'convert', 'adjustTrackedType', 'generalizeType', 'memberEnumType',
   'checkEnums', 'lengthProperty', 'registerContentForName'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJSTypeResolver that Python can read are attributes, 7 in all:
+  'm_jsGlobalObjectContent', 'm_objectsById', 'm_imports',
+  'm_seenModuleQualifiers', 'm_parentMode', 'm_cloneMode', 'm_logger'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -385,12 +391,116 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSTypeResolver, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_jsGlobalObjectContent = Field()
+  m_objectsById = Field()
+  m_imports = Field()
+  m_seenModuleQualifiers = Field()
+  m_parentMode = Field()
+  m_cloneMode = Field()
+  m_logger = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jsGlobalObjectContent.GET
+  def _getM_jsGlobalObjectContent(self) -> QQmlJSRegisterContent:
+    """
+    Reads Qt's data member 'QQmlJSRegisterContent
+    QQmlJSTypeResolver::m_jsGlobalObjectContent' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSTypeResolver. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSRegisterContent
+    #      QQmlJSTypeResolver::m_jsGlobalObjectContent
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSTypeResolver23m_jsGlobalObjectContent',
+    )
+    from . import QQmlJSRegisterContent
+    return QQmlJSRegisterContent._cuteInside(address, self)
+
+  @m_objectsById.GET
+  def _getM_objectsById(self) -> QQmlJSScopesById:
+    """
+    Reads Qt's data member 'QQmlJSScopesById
+    QQmlJSTypeResolver::m_objectsById' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSTypeResolver. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSScopesById
+    #      QQmlJSTypeResolver::m_objectsById
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSTypeResolver13m_objectsById',
+    )
+    from . import QQmlJSScopesById
+    return QQmlJSScopesById._cuteInside(address, self)
+
+  @m_imports.GET
+  def _getM_imports(self) -> QQmlJSImporter.ImportedTypes:
+    """
+    Reads Qt's data member 'QQmlJSImporter::ImportedTypes
+    QQmlJSTypeResolver::m_imports' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSTypeResolver. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSImporter::ImportedTypes
+    #      QQmlJSTypeResolver::m_imports
+    address = self.uglySide.call('ritual_get_18QQmlJSTypeResolver9m_imports')
+    return QQmlJSImporter.ImportedTypes._cuteInside(address, self)
+
+  @m_seenModuleQualifiers.GET
+  def _getM_seenModuleQualifiers(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlJSTypeResolver::m_seenModuleQualifiers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSTypeResolver. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQmlJSTypeResolver::m_seenModuleQualifiers
+    address = self.uglySide.call(
+        'ritual_get_18QQmlJSTypeResolver22m_seenModuleQualifiers',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_parentMode.GET
+  def _getM_parentMode(self) -> ParentMode:
+    """
+    Reads Qt's data member 'QQmlJSTypeResolver::ParentMode
+    QQmlJSTypeResolver::m_parentMode'.
+    """
+    #  reads the data member ParentMode QQmlJSTypeResolver::m_parentMode
+    return QQmlJSTypeResolver.ParentMode(self.uglySide.call(
+        'ritual_get_18QQmlJSTypeResolver12m_parentMode',
+    ))
+
+  @m_cloneMode.GET
+  def _getM_cloneMode(self) -> CloneMode:
+    """
+    Reads Qt's data member 'QQmlJSTypeResolver::CloneMode
+    QQmlJSTypeResolver::m_cloneMode'.
+    """
+    #  reads the data member CloneMode QQmlJSTypeResolver::m_cloneMode
+    return QQmlJSTypeResolver.CloneMode(self.uglySide.call(
+        'ritual_get_18QQmlJSTypeResolver11m_cloneMode',
+    ))
+
+  @m_logger.GET
+  def _getM_logger(self) -> Optional[QQmlJSLogger]:
+    """
+    Reads Qt's data member 'QQmlJSLogger * QQmlJSTypeResolver::m_logger'.
+    """
+    #  reads the data member QQmlJSLogger * QQmlJSTypeResolver::m_logger
+    address = self.uglySide.call('ritual_get_18QQmlJSTypeResolver8m_logger')
+    from . import QQmlJSLogger
+    return QQmlJSLogger._cuteAt(address)
 
   def registerContentPool(self) -> Optional[QQmlJSRegisterContentPool]:
     """
@@ -1405,6 +1515,120 @@ class QQmlJSTypeResolver(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_jsGlobalObjectContent.SET
+  def _setM_jsGlobalObjectContent(
+      self,
+      value: QQmlJSRegisterContent,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJSRegisterContent
+    QQmlJSTypeResolver::m_jsGlobalObjectContent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSRegisterContent
+    if not isinstance(value, QQmlJSRegisterContent):
+      raise TypeException(
+          'm_jsGlobalObjectContent', value, QQmlJSRegisterContent)
+    #  writes the data member QQmlJSRegisterContent
+    #      QQmlJSTypeResolver::m_jsGlobalObjectContent
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver23m_jsGlobalObjectContent',
+        self._valueOf(value),
+    )
+
+  @m_objectsById.SET
+  def _setM_objectsById(self, value: QQmlJSScopesById) -> None:
+    """
+    Writes Qt's data member 'QQmlJSScopesById
+    QQmlJSTypeResolver::m_objectsById'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSScopesById
+    if not isinstance(value, QQmlJSScopesById):
+      raise TypeException('m_objectsById', value, QQmlJSScopesById)
+    #  writes the data member QQmlJSScopesById
+    #      QQmlJSTypeResolver::m_objectsById
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver13m_objectsById',
+        self._valueOf(value),
+    )
+
+  @m_imports.SET
+  def _setM_imports(self, value: QQmlJSImporter.ImportedTypes) -> None:
+    """
+    Writes Qt's data member 'QQmlJSImporter::ImportedTypes
+    QQmlJSTypeResolver::m_imports'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSImporter.ImportedTypes):
+      raise TypeException('m_imports', value, QQmlJSImporter.ImportedTypes)
+    #  writes the data member QQmlJSImporter::ImportedTypes
+    #      QQmlJSTypeResolver::m_imports
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver9m_imports', self._valueOf(value),
+    )
+
+  @m_seenModuleQualifiers.SET
+  def _setM_seenModuleQualifiers(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlJSTypeResolver::m_seenModuleQualifiers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_seenModuleQualifiers', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlJSTypeResolver::m_seenModuleQualifiers
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver22m_seenModuleQualifiers',
+        self._valueOf(value),
+    )
+
+  @m_parentMode.SET
+  def _setM_parentMode(self, value: ParentMode) -> None:
+    """
+    Writes Qt's data member 'QQmlJSTypeResolver::ParentMode
+    QQmlJSTypeResolver::m_parentMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSTypeResolver.ParentMode):
+      raise TypeException(
+          'm_parentMode', value, QQmlJSTypeResolver.ParentMode)
+    #  writes the data member ParentMode QQmlJSTypeResolver::m_parentMode
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver12m_parentMode', value.value,
+    )
+
+  @m_cloneMode.SET
+  def _setM_cloneMode(self, value: CloneMode) -> None:
+    """
+    Writes Qt's data member 'QQmlJSTypeResolver::CloneMode
+    QQmlJSTypeResolver::m_cloneMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSTypeResolver.CloneMode):
+      raise TypeException('m_cloneMode', value, QQmlJSTypeResolver.CloneMode)
+    #  writes the data member CloneMode QQmlJSTypeResolver::m_cloneMode
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver11m_cloneMode', value.value,
+    )
+
+  @m_logger.SET
+  def _setM_logger(self, value: QQmlJSLogger) -> None:
+    """
+    Writes Qt's data member 'QQmlJSLogger * QQmlJSTypeResolver::m_logger'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlJSLogger
+    if not isinstance(value, (QQmlJSLogger, NoneType)):
+      raise TypeException('m_logger', value, QQmlJSLogger, NoneType)
+    #  writes the data member QQmlJSLogger * QQmlJSTypeResolver::m_logger
+    self.uglySide.call(
+        'ritual_set_18QQmlJSTypeResolver8m_logger', self._addressOf(value),
+    )
 
   @overload(ParentMode)
   def setParentMode(self, mode: ParentMode) -> None:

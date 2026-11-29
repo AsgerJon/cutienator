@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject
 
@@ -38,7 +40,9 @@ class QQuickPackageAttached(QObject):
   Every function of Qt's QQuickPackageAttached that has a ritual and that
   Python can call so far, 3 names in all: 'metaObject', 'name', 'setName'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QQuickPackageAttached that
+  Python can read are attributes, 1 in all: '_name'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,26 @@ class QQuickPackageAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPackageAttached, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickPackageAttached::_name'.
+    """
+    #  reads the data member QString QQuickPackageAttached::_name
+    return self.uglySide.call('ritual_get_21QQuickPackageAttached5_name')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -144,6 +162,17 @@ class QQuickPackageAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickPackageAttached::_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_name', value, str)
+    #  writes the data member QString QQuickPackageAttached::_name
+    self.uglySide.call('ritual_set_21QQuickPackageAttached5_name', value)
 
   @overload(str)
   def setName(self, n: str) -> None:

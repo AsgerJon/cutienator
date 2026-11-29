@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
   from . import QQmlAdaptorModel
@@ -28,6 +30,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
@@ -45,7 +51,10 @@ class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
   Every function of Qt's VDMObjectDelegateDataType that has a ritual and that
   Python can call so far, 4 names in all: 'rowCount', 'columnCount', 'value',
   'cleanup'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  VDMObjectDelegateDataType that Python can read are attributes, 4 in all:
+  'model', 'propertyOffset', 'signalOffset', 'shared'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +107,65 @@ class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's VDMObjectDelegateDataType, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  model = Field()
+  propertyOffset = Field()
+  signalOffset = Field()
+  shared = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlAdaptorModel]:
+    """
+    Reads Qt's data member 'QQmlAdaptorModel *
+    VDMObjectDelegateDataType::model'.
+    """
+    #  reads the data member QQmlAdaptorModel *
+    #      VDMObjectDelegateDataType::model
+    address = self.uglySide.call(
+        'ritual_get_25VDMObjectDelegateDataType5model',
+    )
+    from . import QQmlAdaptorModel
+    return QQmlAdaptorModel._cuteAt(address)
+
+  @propertyOffset.GET
+  def _getPropertyOffset(self) -> int:
+    """
+    Reads Qt's data member 'int VDMObjectDelegateDataType::propertyOffset'.
+    """
+    #  reads the data member int VDMObjectDelegateDataType::propertyOffset
+    return self.uglySide.call(
+        'ritual_get_25VDMObjectDelegateDataType14propertyOffset',
+    )
+
+  @signalOffset.GET
+  def _getSignalOffset(self) -> int:
+    """
+    Reads Qt's data member 'int VDMObjectDelegateDataType::signalOffset'.
+    """
+    #  reads the data member int VDMObjectDelegateDataType::signalOffset
+    return self.uglySide.call(
+        'ritual_get_25VDMObjectDelegateDataType12signalOffset',
+    )
+
+  @shared.GET
+  def _getShared(self) -> bool:
+    """
+    Reads Qt's data member 'bool VDMObjectDelegateDataType::shared'.
+    """
+    #  reads the data member bool VDMObjectDelegateDataType::shared
+    return self.uglySide.call(
+        'ritual_get_25VDMObjectDelegateDataType6shared',
+    )
 
   @overload(QQmlAdaptorModel)
   def rowCount(self, model: QQmlAdaptorModel) -> int:
@@ -199,6 +261,62 @@ class VDMObjectDelegateDataType(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QQmlAdaptorModel) -> None:
+    """
+    Writes Qt's data member 'QQmlAdaptorModel *
+    VDMObjectDelegateDataType::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlAdaptorModel
+    if not isinstance(value, (QQmlAdaptorModel, NoneType)):
+      raise TypeException('model', value, QQmlAdaptorModel, NoneType)
+    #  writes the data member QQmlAdaptorModel *
+    #      VDMObjectDelegateDataType::model
+    self.uglySide.call(
+        'ritual_set_25VDMObjectDelegateDataType5model',
+        self._addressOf(value),
+    )
+
+  @propertyOffset.SET
+  def _setPropertyOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int VDMObjectDelegateDataType::propertyOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('propertyOffset', value, int)
+    #  writes the data member int VDMObjectDelegateDataType::propertyOffset
+    self.uglySide.call(
+        'ritual_set_25VDMObjectDelegateDataType14propertyOffset', value,
+    )
+
+  @signalOffset.SET
+  def _setSignalOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int VDMObjectDelegateDataType::signalOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalOffset', value, int)
+    #  writes the data member int VDMObjectDelegateDataType::signalOffset
+    self.uglySide.call(
+        'ritual_set_25VDMObjectDelegateDataType12signalOffset', value,
+    )
+
+  @shared.SET
+  def _setShared(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool VDMObjectDelegateDataType::shared'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('shared', value, bool)
+    #  writes the data member bool VDMObjectDelegateDataType::shared
+    self.uglySide.call(
+        'ritual_set_25VDMObjectDelegateDataType6shared', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

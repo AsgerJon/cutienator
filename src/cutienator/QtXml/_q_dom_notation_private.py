@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
@@ -48,7 +50,9 @@ class QDomNotationPrivate(QDomNodePrivate):
   Every function of Qt's QDomNotationPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'cloneNode', 'nodeType', 'save'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QDomNotationPrivate that
+  Python can read are attributes, 2 in all: 'm_sys', 'm_pub'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +64,7 @@ class QDomNotationPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 leans on 'QDomNodePrivate.
+  3 of the 7 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -106,12 +110,35 @@ class QDomNotationPrivate(QDomNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomNotationPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sys = Field()
+  m_pub = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sys.GET
+  def _getM_sys(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomNotationPrivate::m_sys'.
+    """
+    #  reads the data member QString QDomNotationPrivate::m_sys
+    return self.uglySide.call('ritual_get_19QDomNotationPrivate5m_sys')
+
+  @m_pub.GET
+  def _getM_pub(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomNotationPrivate::m_pub'.
+    """
+    #  reads the data member QString QDomNotationPrivate::m_pub
+    return self.uglySide.call('ritual_get_19QDomNotationPrivate5m_pub')
 
   def nodeType(self) -> QDomNode.NodeType:
     """
@@ -136,6 +163,28 @@ class QDomNotationPrivate(QDomNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sys.SET
+  def _setM_sys(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomNotationPrivate::m_sys'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_sys', value, str)
+    #  writes the data member QString QDomNotationPrivate::m_sys
+    self.uglySide.call('ritual_set_19QDomNotationPrivate5m_sys', value)
+
+  @m_pub.SET
+  def _setM_pub(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomNotationPrivate::m_pub'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pub', value, str)
+    #  writes the data member QString QDomNotationPrivate::m_pub
+    self.uglySide.call('ritual_set_19QDomNotationPrivate5m_pub', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +212,11 @@ class QDomNotationPrivate(QDomNodePrivate):
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomNotationPrivate::QDomNotationPrivate(const
+      QDomNotationPrivate &other)': leans on
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QDomNotationPrivate.__init__' has no cute function yet. Qt's "
@@ -174,6 +228,11 @@ class QDomNotationPrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomNotationPrivate::QDomNotationPrivate(QDomNotationPrivate *n, "
         "bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomNotationPrivate::QDomNotationPrivate(const "
+        "QDomNotationPrivate &other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

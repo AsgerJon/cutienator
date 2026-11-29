@@ -14,6 +14,10 @@
     "ritual_ZN30QQmlProtobufFixed64ListForeign21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30QQmlProtobufFixed64ListForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN30QQmlProtobufFixed64ListForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN30QQmlProtobufFixed64ListForeignC1Ev": ["address"],
+    "ritual_ZN30QQmlProtobufFixed64ListForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

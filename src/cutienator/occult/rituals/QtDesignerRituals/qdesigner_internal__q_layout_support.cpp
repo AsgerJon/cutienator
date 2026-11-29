@@ -842,3 +842,75 @@ void ritual_drop_qdesigner_internal_QLayoutSupport__std_pair_int_int(
     std::pair<int, int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::QLayoutSupport::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_18qdesigner_internal14QLayoutSupport12m_formWindow(
+    qdesigner_internal::QLayoutSupport *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      qdesigner_internal::QLayoutSupport::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14QLayoutSupport12m_formWindow(
+    qdesigner_internal::QLayoutSupport *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = value;
+}
+
+//  reads the data member LayoutHelper *
+//      qdesigner_internal::QLayoutSupport::m_helper
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutHelper *ritual_get_18qdesigner_internal14QLayoutSupport8m_helper(
+    qdesigner_internal::QLayoutSupport *self) {
+  return self->m_helper;
+}
+
+//  writes the data member LayoutHelper *
+//      qdesigner_internal::QLayoutSupport::m_helper
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14QLayoutSupport8m_helper(
+    qdesigner_internal::QLayoutSupport *self,
+    qdesigner_internal::LayoutHelper *value) {
+  self->m_helper = value;
+}
+
+//  reads the data member int
+//      qdesigner_internal::QLayoutSupport::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18qdesigner_internal14QLayoutSupport14m_currentIndex(
+    qdesigner_internal::QLayoutSupport *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int
+//      qdesigner_internal::QLayoutSupport::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14QLayoutSupport14m_currentIndex(
+    qdesigner_internal::QLayoutSupport *self,
+    int value) {
+  self->m_currentIndex = value;
+}
+
+//  reads the data member InsertMode
+//      qdesigner_internal::QLayoutSupport::m_currentInsertMode
+extern "C" Q_DECL_EXPORT
+QDesignerLayoutDecorationExtension::InsertMode ritual_get_18qdesigner_internal14QLayoutSupport19m_currentInsertMode(
+    qdesigner_internal::QLayoutSupport *self) {
+  return self->m_currentInsertMode;
+}
+
+//  writes the data member InsertMode
+//      qdesigner_internal::QLayoutSupport::m_currentInsertMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14QLayoutSupport19m_currentInsertMode(
+    qdesigner_internal::QLayoutSupport *self,
+    QDesignerLayoutDecorationExtension::InsertMode value) {
+  self->m_currentInsertMode = value;
+}

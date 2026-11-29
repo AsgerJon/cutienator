@@ -7,6 +7,7 @@ QResource binding of the Qt C++
 #  QtCore/qresource.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -49,10 +50,6 @@ class QResource(CuteMixin, metaclass=MetaCute):
     C++ QResource.
   - Qt's 'const uchar *QResource::data() const': gives 'unsigned char', which
     has no cute class yet.
-  - Qt's 'bool QResource::registerResource(const uchar *rccData, const
-    QString &resourceRoot)': names 'uchar', which has no cute class yet.
-  - Qt's 'bool QResource::unregisterResource(const uchar *rccData, const
-    QString &resourceRoot)': names 'uchar', which has no cute class yet.
   - Qt's 'QResourcePrivate *QResource::d_func()': gives 'QResourcePrivate',
     which has no cute class yet.
   - Qt's 'const QResourcePrivate *QResource::d_func() const': gives
@@ -117,6 +114,35 @@ class QResource(CuteMixin, metaclass=MetaCute):
     )
 
   @staticmethod
+  @overload(list)
+  @overload(list, str)
+  def registerResource(rccData: list, resourceRoot: str = '') -> bool:
+    """
+    Calls Qt's 'bool QResource::registerResource(const uchar *rccData, const
+    QString &resourceRoot)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresource.html#registerResource
+
+    Parameters
+    ----------
+
+    rccData : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    resourceRoot : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  bool QResource::registerResource(const uchar *rccData, const QString
+    #      &resourceRoot)
+    rccData = (ctypes.c_ubyte * len(rccData))(*rccData)
+    return Rituals.call(
+        'ritual_ZN9QResource16registerResourceEPKhRK7QString',
+        ctypes.addressof(rccData), resourceRoot,
+    )
+
+  @staticmethod
   @overload(str)
   @overload(str, str)
   def unregisterResource(rccFilename: str, resourceRoot: str = '') -> bool:
@@ -141,6 +167,35 @@ class QResource(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN9QResource18unregisterResourceERK7QStringS2_',
         rccFilename, resourceRoot,
+    )
+
+  @staticmethod
+  @overload(list)
+  @overload(list, str)
+  def unregisterResource(rccData: list, resourceRoot: str = '') -> bool:
+    """
+    Calls Qt's 'bool QResource::unregisterResource(const uchar *rccData,
+    const QString &resourceRoot)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qresource.html#unregisterResource
+
+    Parameters
+    ----------
+
+    rccData : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    resourceRoot : str
+      Passed on as it is: a QString is made of it for the call. May be left
+      out, as in Qt: it is then ''.
+    """
+    #  bool QResource::unregisterResource(const uchar *rccData, const QString
+    #      &resourceRoot)
+    rccData = (ctypes.c_ubyte * len(rccData))(*rccData)
+    return Rituals.call(
+        'ritual_ZN9QResource18unregisterResourceEPKhRK7QString',
+        ctypes.addressof(rccData), resourceRoot,
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

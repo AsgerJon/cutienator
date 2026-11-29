@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNewD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNewC1Ev": [
+      "address"
+    ],
+    "ritual_ZN16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNewC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNew11accessFlags": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNew11accessFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNew5isNew": [
+      "bool", "address"
+    ],
+    "ritual_set_16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNew5isNew": [
+      "nothing", "address", "bool"
     ]
   }
 }

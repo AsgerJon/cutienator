@@ -24,6 +24,12 @@
     ],
     "ritual_own_ZN9Qt3DLogic5Logic11CallbackJob9postFrameEPN8Qt3DCore13QAspectEngineE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DLogic5Logic11CallbackJob14m_logicManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DLogic5Logic11CallbackJob14m_logicManager": [
+      "nothing", "address", "address"
     ]
   }
 }

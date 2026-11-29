@@ -392,3 +392,147 @@ bool ritual_take_QBarSetPrivate(
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+#include <QtGui/qpen.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+
+//  reads the data member QBarSet *const QBarSetPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QBarSet *ritual_get_14QBarSetPrivate5q_ptr(QBarSetPrivate *self) {
+  return self->q_ptr;
+}
+
+//  reads the data member QString QBarSetPrivate::m_label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QBarSetPrivate7m_label(QBarSetPrivate *self) {
+  return new QString(self->m_label);
+}
+
+//  writes the data member QString QBarSetPrivate::m_label
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate7m_label(
+    QBarSetPrivate *self,
+    const QString *value) {
+  self->m_label = *value;
+}
+
+//  reads the data member QList<QPointF> QBarSetPrivate::m_values
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_14QBarSetPrivate8m_values(QBarSetPrivate *self) {
+  return &self->m_values;
+}
+
+//  writes the data member QList<QPointF> QBarSetPrivate::m_values
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate8m_values(
+    QBarSetPrivate *self,
+    const QList<QPointF> *value) {
+  self->m_values = *value;
+}
+
+//  reads the data member QPen QBarSetPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_14QBarSetPrivate5m_pen(QBarSetPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QBarSetPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate5m_pen(
+    QBarSetPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QBrush QBarSetPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_14QBarSetPrivate7m_brush(QBarSetPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QBarSetPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate7m_brush(
+    QBarSetPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QBrush QBarSetPrivate::m_labelBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_14QBarSetPrivate12m_labelBrush(QBarSetPrivate *self) {
+  return &self->m_labelBrush;
+}
+
+//  writes the data member QBrush QBarSetPrivate::m_labelBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate12m_labelBrush(
+    QBarSetPrivate *self,
+    const QBrush *value) {
+  self->m_labelBrush = *value;
+}
+
+//  reads the data member QFont QBarSetPrivate::m_labelFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_14QBarSetPrivate11m_labelFont(QBarSetPrivate *self) {
+  return &self->m_labelFont;
+}
+
+//  writes the data member QFont QBarSetPrivate::m_labelFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate11m_labelFont(
+    QBarSetPrivate *self,
+    const QFont *value) {
+  self->m_labelFont = *value;
+}
+
+//  reads the data member QColor QBarSetPrivate::m_selectedColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_14QBarSetPrivate15m_selectedColor(QBarSetPrivate *self) {
+  return &self->m_selectedColor;
+}
+
+//  writes the data member QColor QBarSetPrivate::m_selectedColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate15m_selectedColor(
+    QBarSetPrivate *self,
+    const QColor *value) {
+  self->m_selectedColor = *value;
+}
+
+//  reads the data member bool QBarSetPrivate::m_visualsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QBarSetPrivate14m_visualsDirty(QBarSetPrivate *self) {
+  return self->m_visualsDirty;
+}
+
+//  writes the data member bool QBarSetPrivate::m_visualsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate14m_visualsDirty(
+    QBarSetPrivate *self,
+    bool value) {
+  self->m_visualsDirty = value;
+}
+
+//  reads the data member bool QBarSetPrivate::m_labelsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QBarSetPrivate13m_labelsDirty(QBarSetPrivate *self) {
+  return self->m_labelsDirty;
+}
+
+//  writes the data member bool QBarSetPrivate::m_labelsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QBarSetPrivate13m_labelsDirty(
+    QBarSetPrivate *self,
+    bool value) {
+  self->m_labelsDirty = value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

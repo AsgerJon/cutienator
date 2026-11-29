@@ -10,6 +10,30 @@
     ],
     "ritual_ZN18qdesigner_internal14PromotionModel9ModelDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN18qdesigner_internal14PromotionModel9ModelDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14PromotionModel9ModelData8baseItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14PromotionModel9ModelData8baseItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14PromotionModel9ModelData12promotedItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal14PromotionModel9ModelData12promotedItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal14PromotionModel9ModelData10referenced": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal14PromotionModel9ModelData10referenced": [
+      "nothing", "address", "bool"
     ]
   }
 }

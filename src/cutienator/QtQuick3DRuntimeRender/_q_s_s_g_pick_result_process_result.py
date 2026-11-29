@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSSGRenderPickResult
@@ -39,7 +42,9 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
   -----------
 
   No function of Qt's QSSGPickResultProcessResult yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 4 ways; see '__init__'. The data members of Qt's
+  QSSGPickResultProcessResult that Python can read are attributes, 1 in all:
+  'm_wasPickConsumed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +96,12 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGPickResultProcessResult, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_wasPickConsumed = Field()
 
   #  Virtual Variables
 
@@ -98,9 +109,36 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_wasPickConsumed.GET
+  def _getM_wasPickConsumed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGPickResultProcessResult::m_wasPickConsumed'.
+    """
+    #  reads the data member bool
+    #      QSSGPickResultProcessResult::m_wasPickConsumed
+    return self.uglySide.call(
+        'ritual_get_27QSSGPickResultProcessResult17m_wasPickConsumed',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_wasPickConsumed.SET
+  def _setM_wasPickConsumed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGPickResultProcessResult::m_wasPickConsumed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wasPickConsumed', value, bool)
+    #  writes the data member bool
+    #      QSSGPickResultProcessResult::m_wasPickConsumed
+    self.uglySide.call(
+        'ritual_set_27QSSGPickResultProcessResult17m_wasPickConsumed', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,9 +148,45 @@ class QSSGPickResultProcessResult(QSSGRenderPickResult):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGPickResultProcessResult:
+    """
+    Gives a new QSSGPickResultProcessResult made by Qt's copy constructor: a
+    C++ QSSGPickResultProcessResult of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGPickResultProcessResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGPickResultProcessResult:
+    """As '__copy__': C++ copies a QSSGPickResultProcessResult whole."""
+    return QSSGPickResultProcessResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QSSGPickResultProcessResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGPickResultProcessResult::QSSGPickResultProcessResult(const
+    QSSGPickResultProcessResult &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgpickresultprocessresult.html
+
+    Parameters
+    ----------
+
+    other : QSSGPickResultProcessResult
+      Passed on as a value: Qt reads the C++ QSSGPickResultProcessResult,
+      which stays Python's own.
+    """
+    #  QSSGPickResultProcessResult::QSSGPickResultProcessResult(const
+    #      QSSGPickResultProcessResult &other)
+    self._noteCreation(QSSGPickResultProcessResult, lambda: Rituals.call(
+        'ritual_ZN27QSSGPickResultProcessResultC1ERKS_',
+        self._valueOf(other),
+    ))
 
   @overload(QSSGRenderPickResult)
   def __init__(self, inSrc: QSSGRenderPickResult) -> None:

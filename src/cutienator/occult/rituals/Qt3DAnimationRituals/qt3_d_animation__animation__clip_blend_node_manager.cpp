@@ -118,3 +118,15 @@ void ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManager11releaseNodeEN8Qt3
     const Qt3DCore::QNodeId *id) {
   self->releaseNode(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::Animation::ClipBlendNodeManager::ClipBlendNodeManager(cons
+//      t Qt3DAnimation::Animation::ClipBlendNodeManager &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNodeManager *ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1ERKS1_(
+    const Qt3DAnimation::Animation::ClipBlendNodeManager *other) {
+  return new Qt3DAnimation::Animation::ClipBlendNodeManager(*other);
+}

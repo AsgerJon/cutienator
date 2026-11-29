@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,12 @@ class ScatterChartItem(XYChart):
   'handleSeriesUpdated', 'createPoints', 'deletePoints', 'resizeMarker',
   'updateGeometry', 'mousePressEvent', 'hoverMoveEvent', 'mouseReleaseEvent',
   'mouseDoubleClickEvent'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's ScatterChartItem that Python can read
+  are attributes, 14 in all: 'm_series', 'm_visible', 'm_markerShape',
+  'm_rect', 'm_pointsVisible', 'm_pointLabelsVisible', 'm_markerSize',
+  'm_pointLabelsFormat', 'm_pointLabelsFont', 'm_pointLabelsColor',
+  'm_pointLabelsClipping', 'm_lastHoveredPoint', 'm_lastMousePos',
+  'm_mousePressed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -157,12 +164,188 @@ class ScatterChartItem(XYChart):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterChartItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_series = Field()
+  m_visible = Field()
+  m_markerShape = Field()
+  m_rect = Field()
+  m_pointsVisible = Field()
+  m_pointLabelsVisible = Field()
+  m_markerSize = Field()
+  m_pointLabelsFormat = Field()
+  m_pointLabelsFont = Field()
+  m_pointLabelsColor = Field()
+  m_pointLabelsClipping = Field()
+  m_lastHoveredPoint = Field()
+  m_lastMousePos = Field()
+  m_mousePressed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QScatterSeries]:
+    """
+    Reads Qt's data member 'QScatterSeries * ScatterChartItem::m_series'.
+    """
+    #  reads the data member QScatterSeries * ScatterChartItem::m_series
+    address = self.uglySide.call('ritual_get_16ScatterChartItem8m_series')
+    from . import QScatterSeries
+    return QScatterSeries._cuteAt(address)
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterChartItem::m_visible'.
+    """
+    #  reads the data member bool ScatterChartItem::m_visible
+    return self.uglySide.call('ritual_get_16ScatterChartItem9m_visible')
+
+  @m_markerShape.GET
+  def _getM_markerShape(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterChartItem::m_markerShape'.
+    """
+    #  reads the data member int ScatterChartItem::m_markerShape
+    return self.uglySide.call('ritual_get_16ScatterChartItem13m_markerShape')
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF ScatterChartItem::m_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this ScatterChartItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF ScatterChartItem::m_rect
+    address = self.uglySide.call('ritual_get_16ScatterChartItem6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_pointsVisible.GET
+  def _getM_pointsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterChartItem::m_pointsVisible'.
+    """
+    #  reads the data member bool ScatterChartItem::m_pointsVisible
+    return self.uglySide.call(
+        'ritual_get_16ScatterChartItem15m_pointsVisible',
+    )
+
+  @m_pointLabelsVisible.GET
+  def _getM_pointLabelsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterChartItem::m_pointLabelsVisible'.
+    """
+    #  reads the data member bool ScatterChartItem::m_pointLabelsVisible
+    return self.uglySide.call(
+        'ritual_get_16ScatterChartItem20m_pointLabelsVisible',
+    )
+
+  @m_markerSize.GET
+  def _getM_markerSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal ScatterChartItem::m_markerSize'.
+    """
+    #  reads the data member qreal ScatterChartItem::m_markerSize
+    return self.uglySide.call('ritual_get_16ScatterChartItem12m_markerSize')
+
+  @m_pointLabelsFormat.GET
+  def _getM_pointLabelsFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString ScatterChartItem::m_pointLabelsFormat'.
+    """
+    #  reads the data member QString ScatterChartItem::m_pointLabelsFormat
+    return self.uglySide.call(
+        'ritual_get_16ScatterChartItem19m_pointLabelsFormat',
+    )
+
+  @m_pointLabelsFont.GET
+  def _getM_pointLabelsFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont ScatterChartItem::m_pointLabelsFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont ScatterChartItem::m_pointLabelsFont
+    address = self.uglySide.call(
+        'ritual_get_16ScatterChartItem17m_pointLabelsFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_pointLabelsColor.GET
+  def _getM_pointLabelsColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor ScatterChartItem::m_pointLabelsColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor ScatterChartItem::m_pointLabelsColor
+    address = self.uglySide.call(
+        'ritual_get_16ScatterChartItem18m_pointLabelsColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_pointLabelsClipping.GET
+  def _getM_pointLabelsClipping(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterChartItem::m_pointLabelsClipping'.
+    """
+    #  reads the data member bool ScatterChartItem::m_pointLabelsClipping
+    return self.uglySide.call(
+        'ritual_get_16ScatterChartItem21m_pointLabelsClipping',
+    )
+
+  @m_lastHoveredPoint.GET
+  def _getM_lastHoveredPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF ScatterChartItem::m_lastHoveredPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF ScatterChartItem::m_lastHoveredPoint
+    address = self.uglySide.call(
+        'ritual_get_16ScatterChartItem18m_lastHoveredPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_lastMousePos.GET
+  def _getM_lastMousePos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF ScatterChartItem::m_lastMousePos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ScatterChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF ScatterChartItem::m_lastMousePos
+    address = self.uglySide.call(
+        'ritual_get_16ScatterChartItem14m_lastMousePos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_mousePressed.GET
+  def _getM_mousePressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterChartItem::m_mousePressed'.
+    """
+    #  reads the data member bool ScatterChartItem::m_mousePressed
+    return self.uglySide.call(
+        'ritual_get_16ScatterChartItem14m_mousePressed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -207,6 +390,192 @@ class ScatterChartItem(XYChart):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.SET
+  def _setM_series(self, value: QScatterSeries) -> None:
+    """
+    Writes Qt's data member 'QScatterSeries * ScatterChartItem::m_series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QScatterSeries
+    if not isinstance(value, (QScatterSeries, NoneType)):
+      raise TypeException('m_series', value, QScatterSeries, NoneType)
+    #  writes the data member QScatterSeries * ScatterChartItem::m_series
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem8m_series', self._addressOf(value),
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterChartItem::m_visible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool ScatterChartItem::m_visible
+    self.uglySide.call('ritual_set_16ScatterChartItem9m_visible', value)
+
+  @m_markerShape.SET
+  def _setM_markerShape(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterChartItem::m_markerShape'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_markerShape', value, int)
+    #  writes the data member int ScatterChartItem::m_markerShape
+    self.uglySide.call('ritual_set_16ScatterChartItem13m_markerShape', value)
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF ScatterChartItem::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF ScatterChartItem::m_rect
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem6m_rect', self._valueOf(value),
+    )
+
+  @m_pointsVisible.SET
+  def _setM_pointsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterChartItem::m_pointsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointsVisible', value, bool)
+    #  writes the data member bool ScatterChartItem::m_pointsVisible
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem15m_pointsVisible', value,
+    )
+
+  @m_pointLabelsVisible.SET
+  def _setM_pointLabelsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterChartItem::m_pointLabelsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsVisible', value, bool)
+    #  writes the data member bool ScatterChartItem::m_pointLabelsVisible
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem20m_pointLabelsVisible', value,
+    )
+
+  @m_markerSize.SET
+  def _setM_markerSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal ScatterChartItem::m_markerSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_markerSize', value, int, float)
+    #  writes the data member qreal ScatterChartItem::m_markerSize
+    self.uglySide.call('ritual_set_16ScatterChartItem12m_markerSize', value)
+
+  @m_pointLabelsFormat.SET
+  def _setM_pointLabelsFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ScatterChartItem::m_pointLabelsFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pointLabelsFormat', value, str)
+    #  writes the data member QString ScatterChartItem::m_pointLabelsFormat
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem19m_pointLabelsFormat', value,
+    )
+
+  @m_pointLabelsFont.SET
+  def _setM_pointLabelsFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont ScatterChartItem::m_pointLabelsFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_pointLabelsFont', value, QFont)
+    #  writes the data member QFont ScatterChartItem::m_pointLabelsFont
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem17m_pointLabelsFont',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsColor.SET
+  def _setM_pointLabelsColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor ScatterChartItem::m_pointLabelsColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_pointLabelsColor', value, QColor)
+    #  writes the data member QColor ScatterChartItem::m_pointLabelsColor
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem18m_pointLabelsColor',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsClipping.SET
+  def _setM_pointLabelsClipping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterChartItem::m_pointLabelsClipping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsClipping', value, bool)
+    #  writes the data member bool ScatterChartItem::m_pointLabelsClipping
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem21m_pointLabelsClipping', value,
+    )
+
+  @m_lastHoveredPoint.SET
+  def _setM_lastHoveredPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF ScatterChartItem::m_lastHoveredPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastHoveredPoint', value, QPointF)
+    #  writes the data member QPointF ScatterChartItem::m_lastHoveredPoint
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem18m_lastHoveredPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_lastMousePos.SET
+  def _setM_lastMousePos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF ScatterChartItem::m_lastMousePos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastMousePos', value, QPointF)
+    #  writes the data member QPointF ScatterChartItem::m_lastMousePos
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem14m_lastMousePos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_mousePressed.SET
+  def _setM_mousePressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScatterChartItem::m_mousePressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mousePressed', value, bool)
+    #  writes the data member bool ScatterChartItem::m_mousePressed
+    self.uglySide.call(
+        'ritual_set_16ScatterChartItem14m_mousePressed', value,
+    )
 
   @overload(QPen)
   def setPen(self, pen: QPen) -> None:

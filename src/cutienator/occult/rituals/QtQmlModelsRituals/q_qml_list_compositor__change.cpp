@@ -86,3 +86,64 @@ void ritual_ZN18QQmlListCompositor6ChangeD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  QQmlListCompositor::Change::Change(const QQmlListCompositor::Change
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlListCompositor::Change *ritual_ZN18QQmlListCompositor6ChangeC1ERKS0_(
+    const QQmlListCompositor::Change *other) {
+  return new QQmlListCompositor::Change(*other);
+}
+
+//  reads the data member int QQmlListCompositor::Change::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlListCompositor6Change5count(
+    QQmlListCompositor::Change *self) {
+  return self->count;
+}
+
+//  writes the data member int QQmlListCompositor::Change::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor6Change5count(
+    QQmlListCompositor::Change *self,
+    int value) {
+  self->count = value;
+}
+
+//  reads the data member uint QQmlListCompositor::Change::flags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QQmlListCompositor6Change5flags(
+    QQmlListCompositor::Change *self) {
+  return self->flags;
+}
+
+//  writes the data member uint QQmlListCompositor::Change::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor6Change5flags(
+    QQmlListCompositor::Change *self,
+    uint value) {
+  self->flags = value;
+}
+
+//  reads the data member int QQmlListCompositor::Change::moveId
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQmlListCompositor6Change6moveId(
+    QQmlListCompositor::Change *self) {
+  return self->moveId;
+}
+
+//  writes the data member int QQmlListCompositor::Change::moveId
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlListCompositor6Change6moveId(
+    QQmlListCompositor::Change *self,
+    int value) {
+  self->moveId = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

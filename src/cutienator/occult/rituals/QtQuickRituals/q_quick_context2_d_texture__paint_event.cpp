@@ -85,3 +85,38 @@ bool ritual_take_QQuickContext2DTexture_PaintEvent(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  QQuickContext2DTexture::PaintEvent::PaintEvent(const
+//      QQuickContext2DTexture::PaintEvent &other)
+extern "C" Q_DECL_EXPORT
+QQuickContext2DTexture::PaintEvent *ritual_ZN22QQuickContext2DTexture10PaintEventC1ERKS0_(
+    const QQuickContext2DTexture::PaintEvent *other) {
+  return new CuteQQuickContext2DTexture_PaintEvent(*other);
+}
+
+//  reads the data member QQuickContext2DCommandBuffer *
+//      QQuickContext2DTexture::PaintEvent::buffer
+extern "C" Q_DECL_EXPORT
+QQuickContext2DCommandBuffer *ritual_get_22QQuickContext2DTexture10PaintEvent6buffer(
+    QQuickContext2DTexture::PaintEvent *self) {
+  return self->buffer;
+}
+
+//  writes the data member QQuickContext2DCommandBuffer *
+//      QQuickContext2DTexture::PaintEvent::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture10PaintEvent6buffer(
+    QQuickContext2DTexture::PaintEvent *self,
+    QQuickContext2DCommandBuffer *value) {
+  self->buffer = value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

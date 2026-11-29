@@ -361,3 +361,186 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QClipData5fixupEv(QClipData *self) {
   self->fixup();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QClipData::QClipData(const QClipData &other)
+extern "C" Q_DECL_EXPORT
+QClipData *ritual_ZN9QClipDataC1ERKS_(const QClipData *other) {
+  return new QClipData(*other);
+}
+
+//  reads the data member int QClipData::clipSpanHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData14clipSpanHeight(QClipData *self) {
+  return self->clipSpanHeight;
+}
+
+//  writes the data member int QClipData::clipSpanHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData14clipSpanHeight(QClipData *self, int value) {
+  self->clipSpanHeight = value;
+}
+
+//  reads the data member struct ClipLine * QClipData::m_clipLines
+extern "C" Q_DECL_EXPORT
+struct QClipData::ClipLine *ritual_get_9QClipData11m_clipLines(
+    QClipData *self) {
+  return self->m_clipLines;
+}
+
+//  writes the data member struct ClipLine * QClipData::m_clipLines
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData11m_clipLines(
+    QClipData *self,
+    struct QClipData::ClipLine *value) {
+  self->m_clipLines = value;
+}
+
+//  reads the data member int QClipData::allocated
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData9allocated(QClipData *self) {
+  return self->allocated;
+}
+
+//  writes the data member int QClipData::allocated
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData9allocated(QClipData *self, int value) {
+  self->allocated = value;
+}
+
+//  reads the data member int QClipData::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData5count(QClipData *self) {
+  return self->count;
+}
+
+//  writes the data member int QClipData::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData5count(QClipData *self, int value) {
+  self->count = value;
+}
+
+//  reads the data member QT_FT_Span * QClipData::m_spans
+extern "C" Q_DECL_EXPORT
+QT_FT_Span *ritual_get_9QClipData7m_spans(QClipData *self) {
+  return self->m_spans;
+}
+
+//  writes the data member QT_FT_Span * QClipData::m_spans
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData7m_spans(QClipData *self, QT_FT_Span *value) {
+  self->m_spans = value;
+}
+
+//  reads the data member int QClipData::xmin
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData4xmin(QClipData *self) {
+  return self->xmin;
+}
+
+//  writes the data member int QClipData::xmin
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData4xmin(QClipData *self, int value) {
+  self->xmin = value;
+}
+
+//  reads the data member int QClipData::xmax
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData4xmax(QClipData *self) {
+  return self->xmax;
+}
+
+//  writes the data member int QClipData::xmax
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData4xmax(QClipData *self, int value) {
+  self->xmax = value;
+}
+
+//  reads the data member int QClipData::ymin
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData4ymin(QClipData *self) {
+  return self->ymin;
+}
+
+//  writes the data member int QClipData::ymin
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData4ymin(QClipData *self, int value) {
+  self->ymin = value;
+}
+
+//  reads the data member int QClipData::ymax
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QClipData4ymax(QClipData *self) {
+  return self->ymax;
+}
+
+//  writes the data member int QClipData::ymax
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData4ymax(QClipData *self, int value) {
+  self->ymax = value;
+}
+
+//  reads the data member QRect QClipData::clipRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_9QClipData8clipRect(QClipData *self) {
+  return &self->clipRect;
+}
+
+//  writes the data member QRect QClipData::clipRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData8clipRect(QClipData *self, const QRect *value) {
+  self->clipRect = *value;
+}
+
+//  reads the data member QRegion QClipData::clipRegion
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_9QClipData10clipRegion(QClipData *self) {
+  return &self->clipRegion;
+}
+
+//  writes the data member QRegion QClipData::clipRegion
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData10clipRegion(
+    QClipData *self,
+    const QRegion *value) {
+  self->clipRegion = *value;
+}
+
+//  reads the data member uint QClipData::enabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9QClipData7enabled(QClipData *self) {
+  return self->enabled;
+}
+
+//  writes the data member uint QClipData::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData7enabled(QClipData *self, uint value) {
+  self->enabled = value;
+}
+
+//  reads the data member uint QClipData::hasRectClip
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9QClipData11hasRectClip(QClipData *self) {
+  return self->hasRectClip;
+}
+
+//  writes the data member uint QClipData::hasRectClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData11hasRectClip(QClipData *self, uint value) {
+  self->hasRectClip = value;
+}
+
+//  reads the data member uint QClipData::hasRegionClip
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9QClipData13hasRegionClip(QClipData *self) {
+  return self->hasRegionClip;
+}
+
+//  writes the data member uint QClipData::hasRegionClip
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QClipData13hasRegionClip(QClipData *self, uint value) {
+  self->hasRegionClip = value;
+}

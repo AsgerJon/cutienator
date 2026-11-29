@@ -13,6 +13,10 @@
     ],
     "ritual_ZNK17QSpinBoxValidator5fixupER7QString": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_17QSpinBoxValidator4qptr": ["address", "address"],
+    "ritual_set_17QSpinBoxValidator4qptr": ["nothing", "address", "address"],
+    "ritual_get_17QSpinBoxValidator4dptr": ["address", "address"],
+    "ritual_set_17QSpinBoxValidator4dptr": ["nothing", "address", "address"]
   }
 }

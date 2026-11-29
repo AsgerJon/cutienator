@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class PageRule(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class PageRule(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::PageRule yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QCss::PageRule yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCss::PageRule that Python
+  can read are attributes, 2 in all: 'selector', 'declarations'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +83,13 @@ class PageRule(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::PageRule, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  selector = Field()
+  declarations = Field()
 
   #  Virtual Variables
 
@@ -81,9 +97,56 @@ class PageRule(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @selector.GET
+  def _getSelector(self) -> str:
+    """
+    Reads Qt's data member 'QString QCss::PageRule::selector'.
+    """
+    #  reads the data member QString QCss::PageRule::selector
+    return self.uglySide.call('ritual_get_4QCss8PageRule8selector')
+
+  @declarations.GET
+  def _getDeclarations(self) -> QList[QCss.Declaration]:
+    """
+    Reads Qt's data member 'QList<QCss::Declaration>
+    QCss::PageRule::declarations' in place: what it gives stands for the
+    member itself, and a change made through it changes this QCss::PageRule.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Declaration> QCss::PageRule::declarations
+    address = self.uglySide.call('ritual_get_4QCss8PageRule12declarations')
+    return QList[QCss.Declaration]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @selector.SET
+  def _setSelector(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QCss::PageRule::selector'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('selector', value, str)
+    #  writes the data member QString QCss::PageRule::selector
+    self.uglySide.call('ritual_set_4QCss8PageRule8selector', value)
+
+  @declarations.SET
+  def _setDeclarations(self, value: QList[QCss.Declaration]) -> None:
+    """
+    Writes Qt's data member 'QList<QCss::Declaration>
+    QCss::PageRule::declarations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QCss.Declaration](value)
+    if not isinstance(value, QList[QCss.Declaration]):
+      raise TypeException('declarations', value, QList[QCss.Declaration])
+    #  writes the data member QList<Declaration> QCss::PageRule::declarations
+    self.uglySide.call(
+        'ritual_set_4QCss8PageRule12declarations', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +156,54 @@ class PageRule(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PageRule:
+    """
+    Gives a new QCss::PageRule made by Qt's copy constructor: a C++
+    QCss::PageRule of its own, which Python owns, holding what this one
+    holds.
+    """
+    return PageRule(self)
+
+  def __deepcopy__(self, memo: dict) -> PageRule:
+    """As '__copy__': C++ copies a QCss::PageRule whole."""
+    return PageRule(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::PageRule::PageRule()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-pagerule.html#PageRule
+    """
+    #  QCss::PageRule::PageRule()
+    self._noteCreation(PageRule, lambda: Rituals.call(
+        'ritual_ZN4QCss8PageRuleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PageRule) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::PageRule::PageRule(const
+    QCss::PageRule &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-pagerule.html#PageRule
+
+    Parameters
+    ----------
+
+    other : PageRule
+      Passed on as a value: Qt reads the C++ QCss::PageRule, which stays
+      Python's own.
+    """
+    #  QCss::PageRule::PageRule(const QCss::PageRule &other)
+    self._noteCreation(PageRule, lambda: Rituals.call(
+        'ritual_ZN4QCss8PageRuleC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,3 +224,16 @@ class PageRule(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QCss::PageRule>': the list of QCss::PageRule, which
+#  'QList[PageRule]' gives. It is made here, so that there is one as soon as
+#  there can be a QCss::PageRule.
+QList.createKind(
+    PageRule, 'value',
+    make='ritual_list_make_QCss__PageRule',
+    add='ritual_list_add_QCss__PageRule',
+    size='ritual_list_size_QCss__PageRule',
+    at='ritual_list_at_QCss__PageRule',
+    drop='ritual_list_drop_QCss__PageRule',
+)

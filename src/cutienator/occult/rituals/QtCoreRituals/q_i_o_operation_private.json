@@ -22,6 +22,24 @@
     ],
     "ritual_ZN19QIOOperationPrivate8setErrorEN12QIOOperation5ErrorE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19QIOOperationPrivate6offset": ["long long", "address"],
+    "ritual_set_19QIOOperationPrivate6offset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QIOOperationPrivate9processed": ["long long", "address"],
+    "ritual_set_19QIOOperationPrivate9processed": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QIOOperationPrivate5error": ["int", "address"],
+    "ritual_set_19QIOOperationPrivate5error": ["nothing", "address", "int"],
+    "ritual_get_19QIOOperationPrivate4type": ["unsigned char", "address"],
+    "ritual_set_19QIOOperationPrivate4type": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_19QIOOperationPrivate5state": ["unsigned char", "address"],
+    "ritual_set_19QIOOperationPrivate5state": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

@@ -16,12 +16,14 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt, QAbstractAnimation, QItemSelectionModel, QList
-from ..QtCore import QVariantAnimation
+from ..QtCore import QMetaObject, QVariantAnimation
 from . import QAbstractItemViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -81,6 +83,16 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   'invalidateHeightCache', 'accessibleTable2Index', 'accessibleChildIndex',
   'updateIndentationFromStyle', 'updateAccessibility'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QTreeViewPrivate that Python can read are
+  attributes, 25 in all: 'header', 'indent', 'viewItems', 'lastViewedItem',
+  'defaultItemHeight', 'uniformRowHeights', 'rootDecoration',
+  'itemsExpandable', 'sortingEnabled', 'expandsOnDoubleClick',
+  'allColumnsShowFocus', 'customIndent', 'current', 'spanning',
+  'animationsEnabled', 'columnsToUpdate', 'autoExpandDelay', 'hoverBranch',
+  'geometryRecursionBlock', 'hasRemovedItems', 'treePosition',
+  'pendingAccessibilityUpdate', 'animationConnection',
+  'selectionmodelConnection', 'sortHeaderConnection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,7 +190,10 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     Every function of Qt's QTreeViewPrivate::AnimatedOperation that has a
     ritual and that Python can call so far, 4 names in all: 'top', 'rect',
     'updateCurrentValue', 'updateState'. It can be made from Python, in 1
-    way; see '__init__'.
+    way; see '__init__'. The data members of Qt's
+    QTreeViewPrivate::AnimatedOperation that Python can read are attributes,
+    4 in all: 'item', 'before', 'after', 'viewport'; see the section
+    'NAMESPACE'.
 
     What to expect
     --------------
@@ -225,12 +240,80 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTreeViewPrivate::AnimatedOperation, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    item = Field()
+    before = Field()
+    after = Field()
+    viewport = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.GET
+    def _getItem(self) -> int:
+      """
+      Reads Qt's data member 'int QTreeViewPrivate::AnimatedOperation::item'.
+      """
+      #  reads the data member int QTreeViewPrivate::AnimatedOperation::item
+      return self.uglySide.call(
+          'ritual_get_16QTreeViewPrivate17AnimatedOperation4item',
+      )
+
+    @before.GET
+    def _getBefore(self) -> QPixmap:
+      """
+      Reads Qt's data member 'QPixmap
+      QTreeViewPrivate::AnimatedOperation::before' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QTreeViewPrivate::AnimatedOperation. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QPixmap
+      #      QTreeViewPrivate::AnimatedOperation::before
+      address = self.uglySide.call(
+          'ritual_get_16QTreeViewPrivate17AnimatedOperation6before',
+      )
+      from ..QtGui import QPixmap
+      return QPixmap._cuteInside(address, self)
+
+    @after.GET
+    def _getAfter(self) -> QPixmap:
+      """
+      Reads Qt's data member 'QPixmap
+      QTreeViewPrivate::AnimatedOperation::after' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QTreeViewPrivate::AnimatedOperation. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QPixmap
+      #      QTreeViewPrivate::AnimatedOperation::after
+      address = self.uglySide.call(
+          'ritual_get_16QTreeViewPrivate17AnimatedOperation5after',
+      )
+      from ..QtGui import QPixmap
+      return QPixmap._cuteInside(address, self)
+
+    @viewport.GET
+    def _getViewport(self) -> Optional[QWidget]:
+      """
+      Reads Qt's data member 'QWidget *
+      QTreeViewPrivate::AnimatedOperation::viewport'.
+      """
+      #  reads the data member QWidget *
+      #      QTreeViewPrivate::AnimatedOperation::viewport
+      address = self.uglySide.call(
+          'ritual_get_16QTreeViewPrivate17AnimatedOperation8viewport',
+      )
+      from . import QWidget
+      return QWidget._cuteAt(address)
 
     def top(self) -> int:
       """
@@ -267,6 +350,71 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QTreeViewPrivate::AnimatedOperation::item'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('item', value, int)
+      #  writes the data member int QTreeViewPrivate::AnimatedOperation::item
+      self.uglySide.call(
+          'ritual_set_16QTreeViewPrivate17AnimatedOperation4item', value,
+      )
+
+    @before.SET
+    def _setBefore(self, value: QPixmap) -> None:
+      """
+      Writes Qt's data member 'QPixmap
+      QTreeViewPrivate::AnimatedOperation::before'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPixmap
+      if not isinstance(value, QPixmap):
+        raise TypeException('before', value, QPixmap)
+      #  writes the data member QPixmap
+      #      QTreeViewPrivate::AnimatedOperation::before
+      self.uglySide.call(
+          'ritual_set_16QTreeViewPrivate17AnimatedOperation6before',
+          self._valueOf(value),
+      )
+
+    @after.SET
+    def _setAfter(self, value: QPixmap) -> None:
+      """
+      Writes Qt's data member 'QPixmap
+      QTreeViewPrivate::AnimatedOperation::after'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QPixmap
+      if not isinstance(value, QPixmap):
+        raise TypeException('after', value, QPixmap)
+      #  writes the data member QPixmap
+      #      QTreeViewPrivate::AnimatedOperation::after
+      self.uglySide.call(
+          'ritual_set_16QTreeViewPrivate17AnimatedOperation5after',
+          self._valueOf(value),
+      )
+
+    @viewport.SET
+    def _setViewport(self, value: QWidget) -> None:
+      """
+      Writes Qt's data member 'QWidget *
+      QTreeViewPrivate::AnimatedOperation::viewport'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QWidget
+      if not isinstance(value, (QWidget, NoneType)):
+        raise TypeException('viewport', value, QWidget, NoneType)
+      #  writes the data member QWidget *
+      #      QTreeViewPrivate::AnimatedOperation::viewport
+      self.uglySide.call(
+          'ritual_set_16QTreeViewPrivate17AnimatedOperation8viewport',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,12 +547,304 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTreeViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  header = Field()
+  indent = Field()
+  viewItems = Field()
+  lastViewedItem = Field()
+  defaultItemHeight = Field()
+  uniformRowHeights = Field()
+  rootDecoration = Field()
+  itemsExpandable = Field()
+  sortingEnabled = Field()
+  expandsOnDoubleClick = Field()
+  allColumnsShowFocus = Field()
+  customIndent = Field()
+  current = Field()
+  spanning = Field()
+  animationsEnabled = Field()
+  columnsToUpdate = Field()
+  autoExpandDelay = Field()
+  hoverBranch = Field()
+  geometryRecursionBlock = Field()
+  hasRemovedItems = Field()
+  treePosition = Field()
+  pendingAccessibilityUpdate = Field()
+  animationConnection = Field()
+  selectionmodelConnection = Field()
+  sortHeaderConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @header.GET
+  def _getHeader(self) -> Optional[QHeaderView]:
+    """
+    Reads Qt's data member 'QHeaderView * QTreeViewPrivate::header'.
+    """
+    #  reads the data member QHeaderView * QTreeViewPrivate::header
+    address = self.uglySide.call('ritual_get_16QTreeViewPrivate6header')
+    from . import QHeaderView
+    return QHeaderView._cuteAt(address)
+
+  @indent.GET
+  def _getIndent(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::indent'.
+    """
+    #  reads the data member int QTreeViewPrivate::indent
+    return self.uglySide.call('ritual_get_16QTreeViewPrivate6indent')
+
+  @viewItems.GET
+  def _getViewItems(self) -> QList[QTreeViewItem]:
+    """
+    Reads Qt's data member 'QList<QTreeViewItem> QTreeViewPrivate::viewItems'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QTreeViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QTreeViewItem> QTreeViewPrivate::viewItems
+    address = self.uglySide.call('ritual_get_16QTreeViewPrivate9viewItems')
+    from . import QTreeViewItem
+    return QList[QTreeViewItem]._cuteInside(address, self)
+
+  @lastViewedItem.GET
+  def _getLastViewedItem(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::lastViewedItem'.
+    """
+    #  reads the data member int QTreeViewPrivate::lastViewedItem
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate14lastViewedItem',
+    )
+
+  @defaultItemHeight.GET
+  def _getDefaultItemHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::defaultItemHeight'.
+    """
+    #  reads the data member int QTreeViewPrivate::defaultItemHeight
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate17defaultItemHeight',
+    )
+
+  @uniformRowHeights.GET
+  def _getUniformRowHeights(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::uniformRowHeights'.
+    """
+    #  reads the data member bool QTreeViewPrivate::uniformRowHeights
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate17uniformRowHeights',
+    )
+
+  @rootDecoration.GET
+  def _getRootDecoration(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::rootDecoration'.
+    """
+    #  reads the data member bool QTreeViewPrivate::rootDecoration
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate14rootDecoration',
+    )
+
+  @itemsExpandable.GET
+  def _getItemsExpandable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::itemsExpandable'.
+    """
+    #  reads the data member bool QTreeViewPrivate::itemsExpandable
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate15itemsExpandable',
+    )
+
+  @sortingEnabled.GET
+  def _getSortingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::sortingEnabled'.
+    """
+    #  reads the data member bool QTreeViewPrivate::sortingEnabled
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate14sortingEnabled',
+    )
+
+  @expandsOnDoubleClick.GET
+  def _getExpandsOnDoubleClick(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::expandsOnDoubleClick'.
+    """
+    #  reads the data member bool QTreeViewPrivate::expandsOnDoubleClick
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate20expandsOnDoubleClick',
+    )
+
+  @allColumnsShowFocus.GET
+  def _getAllColumnsShowFocus(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::allColumnsShowFocus'.
+    """
+    #  reads the data member bool QTreeViewPrivate::allColumnsShowFocus
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate19allColumnsShowFocus',
+    )
+
+  @customIndent.GET
+  def _getCustomIndent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::customIndent'.
+    """
+    #  reads the data member bool QTreeViewPrivate::customIndent
+    return self.uglySide.call('ritual_get_16QTreeViewPrivate12customIndent')
+
+  @current.GET
+  def _getCurrent(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::current'.
+    """
+    #  reads the data member int QTreeViewPrivate::current
+    return self.uglySide.call('ritual_get_16QTreeViewPrivate7current')
+
+  @spanning.GET
+  def _getSpanning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::spanning'.
+    """
+    #  reads the data member bool QTreeViewPrivate::spanning
+    return self.uglySide.call('ritual_get_16QTreeViewPrivate8spanning')
+
+  @animationsEnabled.GET
+  def _getAnimationsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::animationsEnabled'.
+    """
+    #  reads the data member bool QTreeViewPrivate::animationsEnabled
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate17animationsEnabled',
+    )
+
+  @columnsToUpdate.GET
+  def _getColumnsToUpdate(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QTreeViewPrivate::columnsToUpdate' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTreeViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QTreeViewPrivate::columnsToUpdate
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate15columnsToUpdate',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @autoExpandDelay.GET
+  def _getAutoExpandDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::autoExpandDelay'.
+    """
+    #  reads the data member int QTreeViewPrivate::autoExpandDelay
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate15autoExpandDelay',
+    )
+
+  @hoverBranch.GET
+  def _getHoverBranch(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::hoverBranch'.
+    """
+    #  reads the data member int QTreeViewPrivate::hoverBranch
+    return self.uglySide.call('ritual_get_16QTreeViewPrivate11hoverBranch')
+
+  @geometryRecursionBlock.GET
+  def _getGeometryRecursionBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::geometryRecursionBlock'.
+    """
+    #  reads the data member bool QTreeViewPrivate::geometryRecursionBlock
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate22geometryRecursionBlock',
+    )
+
+  @hasRemovedItems.GET
+  def _getHasRemovedItems(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTreeViewPrivate::hasRemovedItems'.
+    """
+    #  reads the data member bool QTreeViewPrivate::hasRemovedItems
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate15hasRemovedItems',
+    )
+
+  @treePosition.GET
+  def _getTreePosition(self) -> int:
+    """
+    Reads Qt's data member 'int QTreeViewPrivate::treePosition'.
+    """
+    #  reads the data member int QTreeViewPrivate::treePosition
+    return self.uglySide.call('ritual_get_16QTreeViewPrivate12treePosition')
+
+  @pendingAccessibilityUpdate.GET
+  def _getPendingAccessibilityUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QTreeViewPrivate::pendingAccessibilityUpdate'.
+    """
+    #  reads the data member bool
+    #      QTreeViewPrivate::pendingAccessibilityUpdate
+    return self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate26pendingAccessibilityUpdate',
+    )
+
+  @animationConnection.GET
+  def _getAnimationConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTreeViewPrivate::animationConnection' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTreeViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTreeViewPrivate::animationConnection
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate19animationConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @selectionmodelConnection.GET
+  def _getSelectionmodelConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTreeViewPrivate::selectionmodelConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTreeViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTreeViewPrivate::selectionmodelConnection
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate24selectionmodelConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @sortHeaderConnection.GET
+  def _getSortHeaderConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QTreeViewPrivate::sortHeaderConnection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QTreeViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QTreeViewPrivate::sortHeaderConnection
+    address = self.uglySide.call(
+        'ritual_get_16QTreeViewPrivate20sortHeaderConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   def logicalIndexForTree(self) -> int:
     """
@@ -1140,6 +1580,345 @@ class QTreeViewPrivate(QAbstractItemViewPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @header.SET
+  def _setHeader(self, value: QHeaderView) -> None:
+    """
+    Writes Qt's data member 'QHeaderView * QTreeViewPrivate::header'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHeaderView
+    if not isinstance(value, (QHeaderView, NoneType)):
+      raise TypeException('header', value, QHeaderView, NoneType)
+    #  writes the data member QHeaderView * QTreeViewPrivate::header
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate6header', self._addressOf(value),
+    )
+
+  @indent.SET
+  def _setIndent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::indent'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('indent', value, int)
+    #  writes the data member int QTreeViewPrivate::indent
+    self.uglySide.call('ritual_set_16QTreeViewPrivate6indent', value)
+
+  @viewItems.SET
+  def _setViewItems(self, value: QList[QTreeViewItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QTreeViewItem>
+    QTreeViewPrivate::viewItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTreeViewItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QTreeViewItem](value)
+    if not isinstance(value, QList[QTreeViewItem]):
+      raise TypeException('viewItems', value, QList[QTreeViewItem])
+    #  writes the data member QList<QTreeViewItem>
+    #      QTreeViewPrivate::viewItems
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate9viewItems', self._valueOf(value),
+    )
+
+  @lastViewedItem.SET
+  def _setLastViewedItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::lastViewedItem'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastViewedItem', value, int)
+    #  writes the data member int QTreeViewPrivate::lastViewedItem
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate14lastViewedItem', value,
+    )
+
+  @defaultItemHeight.SET
+  def _setDefaultItemHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::defaultItemHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('defaultItemHeight', value, int)
+    #  writes the data member int QTreeViewPrivate::defaultItemHeight
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate17defaultItemHeight', value,
+    )
+
+  @uniformRowHeights.SET
+  def _setUniformRowHeights(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::uniformRowHeights'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('uniformRowHeights', value, bool)
+    #  writes the data member bool QTreeViewPrivate::uniformRowHeights
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate17uniformRowHeights', value,
+    )
+
+  @rootDecoration.SET
+  def _setRootDecoration(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::rootDecoration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('rootDecoration', value, bool)
+    #  writes the data member bool QTreeViewPrivate::rootDecoration
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate14rootDecoration', value,
+    )
+
+  @itemsExpandable.SET
+  def _setItemsExpandable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::itemsExpandable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('itemsExpandable', value, bool)
+    #  writes the data member bool QTreeViewPrivate::itemsExpandable
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate15itemsExpandable', value,
+    )
+
+  @sortingEnabled.SET
+  def _setSortingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::sortingEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sortingEnabled', value, bool)
+    #  writes the data member bool QTreeViewPrivate::sortingEnabled
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate14sortingEnabled', value,
+    )
+
+  @expandsOnDoubleClick.SET
+  def _setExpandsOnDoubleClick(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::expandsOnDoubleClick'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('expandsOnDoubleClick', value, bool)
+    #  writes the data member bool QTreeViewPrivate::expandsOnDoubleClick
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate20expandsOnDoubleClick', value,
+    )
+
+  @allColumnsShowFocus.SET
+  def _setAllColumnsShowFocus(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::allColumnsShowFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('allColumnsShowFocus', value, bool)
+    #  writes the data member bool QTreeViewPrivate::allColumnsShowFocus
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate19allColumnsShowFocus', value,
+    )
+
+  @customIndent.SET
+  def _setCustomIndent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::customIndent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('customIndent', value, bool)
+    #  writes the data member bool QTreeViewPrivate::customIndent
+    self.uglySide.call('ritual_set_16QTreeViewPrivate12customIndent', value)
+
+  @current.SET
+  def _setCurrent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::current'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('current', value, int)
+    #  writes the data member int QTreeViewPrivate::current
+    self.uglySide.call('ritual_set_16QTreeViewPrivate7current', value)
+
+  @spanning.SET
+  def _setSpanning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::spanning'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('spanning', value, bool)
+    #  writes the data member bool QTreeViewPrivate::spanning
+    self.uglySide.call('ritual_set_16QTreeViewPrivate8spanning', value)
+
+  @animationsEnabled.SET
+  def _setAnimationsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::animationsEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('animationsEnabled', value, bool)
+    #  writes the data member bool QTreeViewPrivate::animationsEnabled
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate17animationsEnabled', value,
+    )
+
+  @columnsToUpdate.SET
+  def _setColumnsToUpdate(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QTreeViewPrivate::columnsToUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('columnsToUpdate', value, QList[int])
+    #  writes the data member QList<int> QTreeViewPrivate::columnsToUpdate
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate15columnsToUpdate',
+        self._valueOf(value),
+    )
+
+  @autoExpandDelay.SET
+  def _setAutoExpandDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::autoExpandDelay'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoExpandDelay', value, int)
+    #  writes the data member int QTreeViewPrivate::autoExpandDelay
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate15autoExpandDelay', value,
+    )
+
+  @hoverBranch.SET
+  def _setHoverBranch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::hoverBranch'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hoverBranch', value, int)
+    #  writes the data member int QTreeViewPrivate::hoverBranch
+    self.uglySide.call('ritual_set_16QTreeViewPrivate11hoverBranch', value)
+
+  @geometryRecursionBlock.SET
+  def _setGeometryRecursionBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::geometryRecursionBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('geometryRecursionBlock', value, bool)
+    #  writes the data member bool QTreeViewPrivate::geometryRecursionBlock
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate22geometryRecursionBlock', value,
+    )
+
+  @hasRemovedItems.SET
+  def _setHasRemovedItems(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTreeViewPrivate::hasRemovedItems'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasRemovedItems', value, bool)
+    #  writes the data member bool QTreeViewPrivate::hasRemovedItems
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate15hasRemovedItems', value,
+    )
+
+  @treePosition.SET
+  def _setTreePosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTreeViewPrivate::treePosition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('treePosition', value, int)
+    #  writes the data member int QTreeViewPrivate::treePosition
+    self.uglySide.call('ritual_set_16QTreeViewPrivate12treePosition', value)
+
+  @pendingAccessibilityUpdate.SET
+  def _setPendingAccessibilityUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QTreeViewPrivate::pendingAccessibilityUpdate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingAccessibilityUpdate', value, bool)
+    #  writes the data member bool
+    #      QTreeViewPrivate::pendingAccessibilityUpdate
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate26pendingAccessibilityUpdate', value,
+    )
+
+  @animationConnection.SET
+  def _setAnimationConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTreeViewPrivate::animationConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'animationConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTreeViewPrivate::animationConnection
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate19animationConnection',
+        self._valueOf(value),
+    )
+
+  @selectionmodelConnection.SET
+  def _setSelectionmodelConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTreeViewPrivate::selectionmodelConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'selectionmodelConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTreeViewPrivate::selectionmodelConnection
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate24selectionmodelConnection',
+        self._valueOf(value),
+    )
+
+  @sortHeaderConnection.SET
+  def _setSortHeaderConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QTreeViewPrivate::sortHeaderConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'sortHeaderConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QTreeViewPrivate::sortHeaderConnection
+    self.uglySide.call(
+        'ritual_set_16QTreeViewPrivate20sortHeaderConnection',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

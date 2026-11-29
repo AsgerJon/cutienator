@@ -106,3 +106,143 @@ const QInputDevicePrivate *ritual_ZN19QInputDevicePrivate3getEPK12QInputDevice(
     const QInputDevice *q) {
   return QInputDevicePrivate::get(q);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QInputDevicePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QInputDevicePrivate4name(QInputDevicePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QInputDevicePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate4name(
+    QInputDevicePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString QInputDevicePrivate::seatName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QInputDevicePrivate8seatName(
+    QInputDevicePrivate *self) {
+  return new QString(self->seatName);
+}
+
+//  writes the data member QString QInputDevicePrivate::seatName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate8seatName(
+    QInputDevicePrivate *self,
+    const QString *value) {
+  self->seatName = *value;
+}
+
+//  reads the data member QString QInputDevicePrivate::busId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QInputDevicePrivate5busId(QInputDevicePrivate *self) {
+  return new QString(self->busId);
+}
+
+//  writes the data member QString QInputDevicePrivate::busId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate5busId(
+    QInputDevicePrivate *self,
+    const QString *value) {
+  self->busId = *value;
+}
+
+//  reads the data member QRect QInputDevicePrivate::availableVirtualGeometry
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_19QInputDevicePrivate24availableVirtualGeometry(
+    QInputDevicePrivate *self) {
+  return &self->availableVirtualGeometry;
+}
+
+//  writes the data member QRect
+//      QInputDevicePrivate::availableVirtualGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate24availableVirtualGeometry(
+    QInputDevicePrivate *self,
+    const QRect *value) {
+  self->availableVirtualGeometry = *value;
+}
+
+//  reads the data member void * QInputDevicePrivate::qqExtra
+extern "C" Q_DECL_EXPORT
+void *ritual_get_19QInputDevicePrivate7qqExtra(QInputDevicePrivate *self) {
+  return self->qqExtra;
+}
+
+//  writes the data member void * QInputDevicePrivate::qqExtra
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate7qqExtra(
+    QInputDevicePrivate *self,
+    void *value) {
+  self->qqExtra = value;
+}
+
+//  reads the data member qint64 QInputDevicePrivate::systemId
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QInputDevicePrivate8systemId(QInputDevicePrivate *self) {
+  return self->systemId;
+}
+
+//  writes the data member qint64 QInputDevicePrivate::systemId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate8systemId(
+    QInputDevicePrivate *self,
+    qint64 value) {
+  self->systemId = value;
+}
+
+//  reads the data member QInputDevice::Capabilities
+//      QInputDevicePrivate::capabilities
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QInputDevicePrivate12capabilities(
+    QInputDevicePrivate *self) {
+  return static_cast<int>(self->capabilities.toInt());
+}
+
+//  writes the data member QInputDevice::Capabilities
+//      QInputDevicePrivate::capabilities
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate12capabilities(
+    QInputDevicePrivate *self,
+    int value) {
+  self->capabilities = QFlags<QInputDevice::Capability>::fromInt(value);
+}
+
+//  reads the data member QInputDevice::DeviceType
+//      QInputDevicePrivate::deviceType
+extern "C" Q_DECL_EXPORT
+QInputDevice::DeviceType ritual_get_19QInputDevicePrivate10deviceType(
+    QInputDevicePrivate *self) {
+  return self->deviceType;
+}
+
+//  writes the data member QInputDevice::DeviceType
+//      QInputDevicePrivate::deviceType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate10deviceType(
+    QInputDevicePrivate *self,
+    QInputDevice::DeviceType value) {
+  self->deviceType = value;
+}
+
+//  reads the data member bool QInputDevicePrivate::pointingDeviceType
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QInputDevicePrivate18pointingDeviceType(
+    QInputDevicePrivate *self) {
+  return self->pointingDeviceType;
+}
+
+//  writes the data member bool QInputDevicePrivate::pointingDeviceType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QInputDevicePrivate18pointingDeviceType(
+    QInputDevicePrivate *self,
+    bool value) {
+  self->pointingDeviceType = value;
+}

@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QAudioDevicePrivate
@@ -42,9 +44,8 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAudioDevicePrivateAllMembersEqual that has a ritual
-  and that Python can call so far, 1 name in all: '__call__'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  and that Python can call so far, 1 name in all: '__call__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +111,18 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAudioDevicePrivateAllMembersEqual:
+    """
+    Gives a new QAudioDevicePrivateAllMembersEqual made by Qt's copy
+    constructor: a C++ QAudioDevicePrivateAllMembersEqual of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAudioDevicePrivateAllMembersEqual(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioDevicePrivateAllMembersEqual:
+    """As '__copy__': C++ copies a QAudioDevicePrivateAllMembersEqual whole."""
+    return QAudioDevicePrivateAllMembersEqual(self)
+
   @overload(QAudioDevicePrivate, QAudioDevicePrivate)
   def __call__(
       self,
@@ -145,6 +158,50 @@ class QAudioDevicePrivateAllMembersEqual(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAudioDevicePrivateAllMembersEqual::QAudioDevicePrivateAllMembersEqual(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiodeviceprivateallmembersequal.html
+    """
+    #  QAudioDevicePrivateAllMembersEqual::
+    #      QAudioDevicePrivateAllMembersEqual()
+    self._noteCreation(
+        QAudioDevicePrivateAllMembersEqual, lambda: Rituals.call(
+            'ritual_ZN34QAudioDevicePrivateAllMembersEqualC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QAudioDevicePrivateAllMembersEqual) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAudioDevicePrivateAllMembersEqual::QAudioDevicePrivateAllMembersEqual(
+    const QAudioDevicePrivateAllMembersEqual &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiodeviceprivateallmembersequal.html
+
+    Parameters
+    ----------
+
+    other : QAudioDevicePrivateAllMembersEqual
+      Passed on as a value: Qt reads the C++
+      QAudioDevicePrivateAllMembersEqual, which stays Python's own.
+    """
+    #  QAudioDevicePrivateAllMembersEqual::
+    #      QAudioDevicePrivateAllMembersEqual(const
+    #      QAudioDevicePrivateAllMembersEqual &other)
+    self._noteCreation(
+        QAudioDevicePrivateAllMembersEqual, lambda: Rituals.call(
+            'ritual_ZN34QAudioDevicePrivateAllMembersEqualC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

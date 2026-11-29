@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QDomNode, QDomNodePrivate
@@ -51,7 +53,9 @@ class QDomDocumentPrivate(QDomNodePrivate):
   Python can call so far, 7 names in all: 'doctype', 'implementation',
   'documentElement', 'cloneNode', 'nodeType', 'clear', 'saveDocument'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QDomDocumentPrivate that Python
+  can read are attributes, 1 in all: 'nodeListTime'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +67,8 @@ class QDomDocumentPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  16 of the 24 functions Qt declares: 5 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 4 leans on
+  17 of the 25 functions Qt declares: 5 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 5 leans on
   'QDomNodePrivate; 4 leans on 'QDomImplementationPrivate; 2 leans on
   'QDomDocumentFragmentPrivate; 1 leans on 'QDomDocumentTypePrivate.
 
@@ -116,12 +120,28 @@ class QDomDocumentPrivate(QDomNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomDocumentPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nodeListTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nodeListTime.GET
+  def _getNodeListTime(self) -> int:
+    """
+    Reads Qt's data member 'long QDomDocumentPrivate::nodeListTime'.
+    """
+    #  reads the data member long QDomDocumentPrivate::nodeListTime
+    return self.uglySide.call(
+        'ritual_get_19QDomDocumentPrivate12nodeListTime',
+    )
 
   def nodeType(self) -> QDomNode.NodeType:
     """
@@ -146,6 +166,19 @@ class QDomDocumentPrivate(QDomNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nodeListTime.SET
+  def _setNodeListTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'long QDomDocumentPrivate::nodeListTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nodeListTime', value, int)
+    #  writes the data member long QDomDocumentPrivate::nodeListTime
+    self.uglySide.call(
+        'ritual_set_19QDomDocumentPrivate12nodeListTime', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +212,11 @@ class QDomDocumentPrivate(QDomNodePrivate):
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomDocumentPrivate::QDomDocumentPrivate(const
+      QDomDocumentPrivate &other)': leans on
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QDomDocumentPrivate.__init__' has no cute function yet. Qt's "
@@ -197,6 +235,11 @@ class QDomDocumentPrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomDocumentPrivate::QDomDocumentPrivate(QDomDocumentPrivate *n, "
         "bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomDocumentPrivate::QDomDocumentPrivate(const "
+        "QDomDocumentPrivate &other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

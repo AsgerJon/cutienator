@@ -43,3 +43,71 @@ void ritual_ZN13QSSGSceneDesc9Animation11KeyPositionD1Ev(
     QSSGSceneDesc::Animation::KeyPosition *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  QSSGSceneDesc::Animation::KeyPosition::KeyPosition()
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Animation::KeyPosition *ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1Ev() {
+  return new QSSGSceneDesc::Animation::KeyPosition();
+}
+
+//  QSSGSceneDesc::Animation::KeyPosition::KeyPosition(const
+//      QSSGSceneDesc::Animation::KeyPosition &other)
+extern "C" Q_DECL_EXPORT
+QSSGSceneDesc::Animation::KeyPosition *ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1ERKS1_(
+    const QSSGSceneDesc::Animation::KeyPosition *other) {
+  return new QSSGSceneDesc::Animation::KeyPosition(*other);
+}
+
+//  reads the data member QVector4D
+//      QSSGSceneDesc::Animation::KeyPosition::value
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_13QSSGSceneDesc9Animation11KeyPosition5value(
+    QSSGSceneDesc::Animation::KeyPosition *self) {
+  return &self->value;
+}
+
+//  writes the data member QVector4D
+//      QSSGSceneDesc::Animation::KeyPosition::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc9Animation11KeyPosition5value(
+    QSSGSceneDesc::Animation::KeyPosition *self,
+    const QVector4D *value) {
+  self->value = *value;
+}
+
+//  reads the data member float QSSGSceneDesc::Animation::KeyPosition::time
+extern "C" Q_DECL_EXPORT
+float ritual_get_13QSSGSceneDesc9Animation11KeyPosition4time(
+    QSSGSceneDesc::Animation::KeyPosition *self) {
+  return self->time;
+}
+
+//  writes the data member float QSSGSceneDesc::Animation::KeyPosition::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc9Animation11KeyPosition4time(
+    QSSGSceneDesc::Animation::KeyPosition *self,
+    float value) {
+  self->time = value;
+}
+
+//  reads the data member quint16 QSSGSceneDesc::Animation::KeyPosition::flag
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_13QSSGSceneDesc9Animation11KeyPosition4flag(
+    QSSGSceneDesc::Animation::KeyPosition *self) {
+  return self->flag;
+}
+
+//  writes the data member quint16
+//      QSSGSceneDesc::Animation::KeyPosition::flag
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSSGSceneDesc9Animation11KeyPosition4flag(
+    QSSGSceneDesc::Animation::KeyPosition *self,
+    quint16 value) {
+  self->flag = value;
+}

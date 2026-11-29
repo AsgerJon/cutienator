@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,7 +42,9 @@ class QTechniqueFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QTechniqueFilterPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QTechniqueFilterPrivate that Python can read are attributes, 2
+  in all: 'm_matchList', 'm_parameters'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +89,13 @@ class QTechniqueFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QTechniqueFilterPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_matchList = Field()
+  m_parameters = Field()
 
   #  Virtual Variables
 
@@ -91,9 +103,78 @@ class QTechniqueFilterPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_matchList.GET
+  def _getM_matchList(self) -> QList[Qt3DRender.QFilterKey]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QFilterKey *>
+    Qt3DRender::QTechniqueFilterPrivate::m_matchList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QTechniqueFilterPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QFilterKey *>
+    #      Qt3DRender::QTechniqueFilterPrivate::m_matchList
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender23QTechniqueFilterPrivate11m_matchList',
+    )
+    return QList[Qt3DRender.QFilterKey]._cuteInside(address, self)
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Reads Qt's data member 'QList<Qt3DRender::QParameter *>
+    Qt3DRender::QTechniqueFilterPrivate::m_parameters' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QTechniqueFilterPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QParameter *>
+    #      Qt3DRender::QTechniqueFilterPrivate::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender23QTechniqueFilterPrivate12m_parameters',
+    )
+    return QList[Qt3DRender.QParameter]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_matchList.SET
+  def _setM_matchList(self, value: QList[Qt3DRender.QFilterKey]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QFilterKey *>
+    Qt3DRender::QTechniqueFilterPrivate::m_matchList'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QFilterKey](value)
+    if not isinstance(value, QList[Qt3DRender.QFilterKey]):
+      raise TypeException('m_matchList', value, QList[Qt3DRender.QFilterKey])
+    #  writes the data member QList<QFilterKey *>
+    #      Qt3DRender::QTechniqueFilterPrivate::m_matchList
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QTechniqueFilterPrivate11m_matchList',
+        self._valueOf(value),
+    )
+
+  @m_parameters.SET
+  def _setM_parameters(self, value: QList[Qt3DRender.QParameter]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DRender::QParameter *>
+    Qt3DRender::QTechniqueFilterPrivate::m_parameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QParameter](value)
+    if not isinstance(value, QList[Qt3DRender.QParameter]):
+      raise TypeException(
+          'm_parameters', value, QList[Qt3DRender.QParameter])
+    #  writes the data member QList<QParameter *>
+    #      Qt3DRender::QTechniqueFilterPrivate::m_parameters
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender23QTechniqueFilterPrivate12m_parameters',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

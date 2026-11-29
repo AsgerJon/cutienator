@@ -38,3 +38,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QSSGApplyBufferValueD1Ev(QSSGApplyBufferValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGApplyBufferValue::m_bufferName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QSSGApplyBufferValue12m_bufferName(
+    QSSGApplyBufferValue *self) {
+  return &self->m_bufferName;
+}
+
+//  writes the data member QByteArray QSSGApplyBufferValue::m_bufferName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGApplyBufferValue12m_bufferName(
+    QSSGApplyBufferValue *self,
+    const QByteArray *value) {
+  self->m_bufferName = *value;
+}
+
+//  reads the data member QByteArray QSSGApplyBufferValue::m_samplerName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_20QSSGApplyBufferValue13m_samplerName(
+    QSSGApplyBufferValue *self) {
+  return &self->m_samplerName;
+}
+
+//  writes the data member QByteArray QSSGApplyBufferValue::m_samplerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGApplyBufferValue13m_samplerName(
+    QSSGApplyBufferValue *self,
+    const QByteArray *value) {
+  self->m_samplerName = *value;
+}

@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSGNode
@@ -29,7 +31,9 @@ class QSGOpacityNode(QSGNode):
   Every function of Qt's QSGOpacityNode that has a ritual and that Python can
   call so far, 5 names in all: 'setOpacity', 'opacity', 'setCombinedOpacity',
   'combinedOpacity', 'isSubtreeBlocked'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSGOpacityNode that Python
+  can read are attributes, 2 in all: 'm_opacity', 'm_combined_opacity'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,12 +76,37 @@ class QSGOpacityNode(QSGNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGOpacityNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_opacity = Field()
+  m_combined_opacity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacity.GET
+  def _getM_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGOpacityNode::m_opacity'.
+    """
+    #  reads the data member qreal QSGOpacityNode::m_opacity
+    return self.uglySide.call('ritual_get_14QSGOpacityNode9m_opacity')
+
+  @m_combined_opacity.GET
+  def _getM_combined_opacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSGOpacityNode::m_combined_opacity'.
+    """
+    #  reads the data member qreal QSGOpacityNode::m_combined_opacity
+    return self.uglySide.call(
+        'ritual_get_14QSGOpacityNode18m_combined_opacity',
+    )
 
   def opacity(self) -> float:
     """
@@ -116,6 +145,30 @@ class QSGOpacityNode(QSGNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacity.SET
+  def _setM_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGOpacityNode::m_opacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacity', value, int, float)
+    #  writes the data member qreal QSGOpacityNode::m_opacity
+    self.uglySide.call('ritual_set_14QSGOpacityNode9m_opacity', value)
+
+  @m_combined_opacity.SET
+  def _setM_combined_opacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSGOpacityNode::m_combined_opacity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_combined_opacity', value, int, float)
+    #  writes the data member qreal QSGOpacityNode::m_combined_opacity
+    self.uglySide.call(
+        'ritual_set_14QSGOpacityNode18m_combined_opacity', value,
+    )
 
   @overload(float)
   def setOpacity(self, opacity: float) -> None:

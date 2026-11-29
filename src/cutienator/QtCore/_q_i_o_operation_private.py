@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -43,7 +45,10 @@ class QIOOperationPrivate(QObjectPrivate):
   Every function of Qt's QIOOperationPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'q_func', 'get',
   'appendBytesProcessed', 'operationComplete', 'setError'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QIOOperationPrivate that Python can read are attributes, 5 in all:
+  'offset', 'processed', 'error', 'type', 'state'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,6 +132,16 @@ class QIOOperationPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIOOperationPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  offset = Field()
+  processed = Field()
+  error = Field()
+  type = Field()
+  state = Field()
 
   #  Virtual Variables
 
@@ -134,9 +149,112 @@ class QIOOperationPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QIOOperationPrivate::offset'.
+    """
+    #  reads the data member qint64 QIOOperationPrivate::offset
+    return self.uglySide.call('ritual_get_19QIOOperationPrivate6offset')
+
+  @processed.GET
+  def _getProcessed(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QIOOperationPrivate::processed'.
+    """
+    #  reads the data member qint64 QIOOperationPrivate::processed
+    return self.uglySide.call('ritual_get_19QIOOperationPrivate9processed')
+
+  @error.GET
+  def _getError(self) -> QIOOperation.Error:
+    """
+    Reads Qt's data member 'QIOOperation::Error QIOOperationPrivate::error'.
+    """
+    #  reads the data member QIOOperation::Error QIOOperationPrivate::error
+    return QIOOperation.Error(self.uglySide.call(
+        'ritual_get_19QIOOperationPrivate5error',
+    ))
+
+  @type.GET
+  def _getType(self) -> QIOOperation.Type:
+    """
+    Reads Qt's data member 'QIOOperation::Type QIOOperationPrivate::type'.
+    """
+    #  reads the data member QIOOperation::Type QIOOperationPrivate::type
+    return QIOOperation.Type(self.uglySide.call(
+        'ritual_get_19QIOOperationPrivate4type',
+    ))
+
+  @state.GET
+  def _getState(self) -> State:
+    """
+    Reads Qt's data member 'QIOOperationPrivate::State
+    QIOOperationPrivate::state'.
+    """
+    #  reads the data member State QIOOperationPrivate::state
+    return QIOOperationPrivate.State(self.uglySide.call(
+        'ritual_get_19QIOOperationPrivate5state',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QIOOperationPrivate::offset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member qint64 QIOOperationPrivate::offset
+    self.uglySide.call('ritual_set_19QIOOperationPrivate6offset', value)
+
+  @processed.SET
+  def _setProcessed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QIOOperationPrivate::processed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('processed', value, int)
+    #  writes the data member qint64 QIOOperationPrivate::processed
+    self.uglySide.call('ritual_set_19QIOOperationPrivate9processed', value)
+
+  @error.SET
+  def _setError(self, value: QIOOperation.Error) -> None:
+    """
+    Writes Qt's data member 'QIOOperation::Error QIOOperationPrivate::error'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIOOperation.Error):
+      raise TypeException('error', value, QIOOperation.Error)
+    #  writes the data member QIOOperation::Error QIOOperationPrivate::error
+    self.uglySide.call('ritual_set_19QIOOperationPrivate5error', value.value)
+
+  @type.SET
+  def _setType(self, value: QIOOperation.Type) -> None:
+    """
+    Writes Qt's data member 'QIOOperation::Type QIOOperationPrivate::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QIOOperation.Type):
+      raise TypeException('type', value, QIOOperation.Type)
+    #  writes the data member QIOOperation::Type QIOOperationPrivate::type
+    self.uglySide.call('ritual_set_19QIOOperationPrivate4type', value.value)
+
+  @state.SET
+  def _setState(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QIOOperationPrivate::State
+    QIOOperationPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QIOOperationPrivate.State):
+      raise TypeException('state', value, QIOOperationPrivate.State)
+    #  writes the data member State QIOOperationPrivate::state
+    self.uglySide.call('ritual_set_19QIOOperationPrivate5state', value.value)
 
   @overload(QIOOperation.Error)
   def setError(self, err: QIOOperation.Error) -> None:

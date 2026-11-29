@@ -15,6 +15,23 @@
     "ritual_ZNK15QSpanCollection4Span5rightEv": ["int", "address"],
     "ritual_ZNK15QSpanCollection4Span6heightEv": ["int", "address"],
     "ritual_ZNK15QSpanCollection4Span5widthEv": ["int", "address"],
-    "ritual_ZN15QSpanCollection4SpanD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSpanCollection4SpanD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSpanCollection4SpanC1ERKS0_": ["address", "address"],
+    "ritual_get_15QSpanCollection4Span5m_top": ["int", "address"],
+    "ritual_set_15QSpanCollection4Span5m_top": ["nothing", "address", "int"],
+    "ritual_get_15QSpanCollection4Span6m_left": ["int", "address"],
+    "ritual_set_15QSpanCollection4Span6m_left": ["nothing", "address", "int"],
+    "ritual_get_15QSpanCollection4Span8m_bottom": ["int", "address"],
+    "ritual_set_15QSpanCollection4Span8m_bottom": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSpanCollection4Span7m_right": ["int", "address"],
+    "ritual_set_15QSpanCollection4Span7m_right": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QSpanCollection4Span15will_be_deleted": ["bool", "address"],
+    "ritual_set_15QSpanCollection4Span15will_be_deleted": [
+      "nothing", "address", "bool"
+    ]
   }
 }

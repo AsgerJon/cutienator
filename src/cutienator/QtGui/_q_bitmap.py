@@ -7,6 +7,7 @@ QBitmap binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -15,18 +16,17 @@ from worktoy.dispatch import overload
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
-from . import QPixmap
+from . import QImage, QPixmap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QSize
-  from . import QImage, QTransform
+  from . import QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QImage = WAIT['QImage']
   QSize = WAIT['QSize']
   QTransform = WAIT['QTransform']
 
@@ -51,8 +51,9 @@ class QBitmap(QPixmap):
   -----------
 
   Every function of Qt's QBitmap that has a ritual and that Python can call
-  so far, 5 names in all: 'swap', 'clear', 'fromImage', 'fromPixmap',
-  'transformed'. It can be made from Python, in 5 ways; see '__init__'.
+  so far, 6 names in all: 'swap', 'clear', 'fromImage', 'fromData',
+  'fromPixmap', 'transformed'. It can be made from Python, in 6 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +66,6 @@ class QBitmap(QPixmap):
     has no name for.
   - Qt's 'QBitmap QBitmap::fromImage(QImage &&image, Qt::ImageConversionFlags
     flags)': takes a type Python has no way to hand over yet.
-  - Qt's 'QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
-    QImage::Format monoFormat)': names 'uchar', which has no cute class yet.
 
   What to expect
   --------------
@@ -79,9 +78,6 @@ class QBitmap(QPixmap):
     is as in C++.
   - A function giving a QBitmap back gives a copy the ritual made for Python,
     in a new cute QBitmap.
-  - Each name of Qt's QBitmap that has no cute function yet, 'fromData',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -124,6 +120,49 @@ class QBitmap(QPixmap):
         'ritual_ZN7QBitmap9fromImageERK6QImage6QFlagsIN2Qt19ImageConversion'
         'FlagEE',
         CuteMixin._valueOf(image), flags.value,
+    )
+    return QBitmap._cuteOwning(address)
+
+  @staticmethod
+  @overload(QSize, list)
+  @overload(QSize, list, QImage.Format)
+  def fromData(
+      size: QSize,
+      bits: list,
+      monoFormat: QImage.Format = QImage.Format.Format_MonoLSB,
+  ) -> QBitmap:
+    """
+    Calls Qt's 'QBitmap QBitmap::fromData(const QSize &size, const uchar
+    *bits, QImage::Format monoFormat)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#fromData
+
+    Parameters
+    ----------
+
+    size : QSize
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+
+    bits : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    monoFormat : QImage.Format
+      Passed on as its number. May be left out, as in Qt: it is then
+      QImage.Format.Format_MonoLSB.
+
+    Returns
+    -------
+
+    QBitmap
+      A new cute QBitmap around the copy Qt gave back. Python owns it.
+    """
+    #  QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
+    #      QImage::Format monoFormat)
+    bits = (ctypes.c_ubyte * len(bits))(*bits)
+    address = Rituals.call(
+        'ritual_ZN7QBitmap8fromDataERK5QSizePKhN6QImage6FormatE',
+        CuteMixin._valueOf(size), ctypes.addressof(bits), monoFormat.value,
     )
     return QBitmap._cuteOwning(address)
 
@@ -224,6 +263,17 @@ class QBitmap(QPixmap):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBitmap:
+    """
+    Gives a new QBitmap made by Qt's copy constructor: a C++ QBitmap of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QBitmap(self)
+
+  def __deepcopy__(self, memo: dict) -> QBitmap:
+    """As '__copy__': C++ copies a QBitmap whole."""
+    return QBitmap(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,6 +289,26 @@ class QBitmap(QPixmap):
     #  QBitmap::QBitmap()
     self._noteCreation(QBitmap, lambda: Rituals.call(
         'ritual_ZN7QBitmapC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBitmap) -> None:
+    """
+    Notes what was given, for Qt's 'QBitmap::QBitmap(const QBitmap &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbitmap.html#QBitmap
+
+    Parameters
+    ----------
+
+    other : QBitmap
+      Passed on as a value: Qt reads the C++ QBitmap, which stays Python's
+      own.
+    """
+    #  QBitmap::QBitmap(const QBitmap &other)
+    self._noteCreation(QBitmap, lambda: Rituals.call(
+        'ritual_ZN7QBitmapC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QPixmap)
@@ -372,15 +442,3 @@ class QBitmap(QPixmap):
     """
     #  void QBitmap::clear()
     self.uglySide.call('ritual_ZN7QBitmap5clearEv')
-
-  @staticmethod
-  def fromData(*__, **_) -> Never:
-    """
-    Qt's 'QBitmap QBitmap::fromData(const QSize &size, const uchar *bits,
-    QImage::Format monoFormat)': names 'uchar', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBitmap.fromData' has no cute function yet. Qt's 'QBitmap "
-        "QBitmap::fromData(const QSize &size, const uchar *bits, "
-        "QImage::Format monoFormat)': names 'uchar', which has no cute "
-        "class yet.")

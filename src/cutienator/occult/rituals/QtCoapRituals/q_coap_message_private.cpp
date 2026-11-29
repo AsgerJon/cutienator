@@ -146,3 +146,99 @@ void ritual_drop_QCoapMessagePrivate__QList_QCoapOption_const_iterator(
     QList<QCoapOption>::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCoap/qcoapoption.h>
+
+//  reads the data member quint8 QCoapMessagePrivate::version
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_19QCoapMessagePrivate7version(QCoapMessagePrivate *self) {
+  return self->version;
+}
+
+//  writes the data member quint8 QCoapMessagePrivate::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapMessagePrivate7version(
+    QCoapMessagePrivate *self,
+    quint8 value) {
+  self->version = value;
+}
+
+//  reads the data member QCoapMessage::Type QCoapMessagePrivate::type
+extern "C" Q_DECL_EXPORT
+QCoapMessage::Type ritual_get_19QCoapMessagePrivate4type(
+    QCoapMessagePrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QCoapMessage::Type QCoapMessagePrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapMessagePrivate4type(
+    QCoapMessagePrivate *self,
+    QCoapMessage::Type value) {
+  self->type = value;
+}
+
+//  reads the data member quint16 QCoapMessagePrivate::messageId
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_19QCoapMessagePrivate9messageId(
+    QCoapMessagePrivate *self) {
+  return self->messageId;
+}
+
+//  writes the data member quint16 QCoapMessagePrivate::messageId
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapMessagePrivate9messageId(
+    QCoapMessagePrivate *self,
+    quint16 value) {
+  self->messageId = value;
+}
+
+//  reads the data member QByteArray QCoapMessagePrivate::token
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QCoapMessagePrivate5token(
+    QCoapMessagePrivate *self) {
+  return &self->token;
+}
+
+//  writes the data member QByteArray QCoapMessagePrivate::token
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapMessagePrivate5token(
+    QCoapMessagePrivate *self,
+    const QByteArray *value) {
+  self->token = *value;
+}
+
+//  reads the data member QList<QCoapOption> QCoapMessagePrivate::options
+extern "C" Q_DECL_EXPORT
+QList<QCoapOption> *ritual_get_19QCoapMessagePrivate7options(
+    QCoapMessagePrivate *self) {
+  return &self->options;
+}
+
+//  writes the data member QList<QCoapOption> QCoapMessagePrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapMessagePrivate7options(
+    QCoapMessagePrivate *self,
+    const QList<QCoapOption> *value) {
+  self->options = *value;
+}
+
+//  reads the data member QByteArray QCoapMessagePrivate::payload
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QCoapMessagePrivate7payload(
+    QCoapMessagePrivate *self) {
+  return &self->payload;
+}
+
+//  writes the data member QByteArray QCoapMessagePrivate::payload
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCoapMessagePrivate7payload(
+    QCoapMessagePrivate *self,
+    const QByteArray *value) {
+  self->payload = *value;
+}

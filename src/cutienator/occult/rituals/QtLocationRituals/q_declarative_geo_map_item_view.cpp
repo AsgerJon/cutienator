@@ -1164,3 +1164,243 @@ void ritual_own_ZN26QDeclarativeGeoMapItemView10classBeginEv(
     QDeclarativeGeoMapItemView *self) {
   self->QDeclarativeGeoMapItemView::classBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlIncubator::IncubationMode
+//      QDeclarativeGeoMapItemView::m_incubationMode
+extern "C" Q_DECL_EXPORT
+QQmlIncubator::IncubationMode ritual_get_26QDeclarativeGeoMapItemView16m_incubationMode(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_incubationMode;
+}
+
+//  writes the data member QQmlIncubator::IncubationMode
+//      QDeclarativeGeoMapItemView::m_incubationMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView16m_incubationMode(
+    QDeclarativeGeoMapItemView *self,
+    QQmlIncubator::IncubationMode value) {
+  self->m_incubationMode = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QDeclarativeGeoMapItemView::m_delegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_26QDeclarativeGeoMapItemView10m_delegate(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_delegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QDeclarativeGeoMapItemView::m_delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView10m_delegate(
+    QDeclarativeGeoMapItemView *self,
+    QQmlComponent *value) {
+  self->m_delegate = value;
+}
+
+//  reads the data member QVariant QDeclarativeGeoMapItemView::m_itemModel
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_26QDeclarativeGeoMapItemView11m_itemModel(
+    QDeclarativeGeoMapItemView *self) {
+  return &self->m_itemModel;
+}
+
+//  writes the data member QVariant QDeclarativeGeoMapItemView::m_itemModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView11m_itemModel(
+    QDeclarativeGeoMapItemView *self,
+    const QVariant *value) {
+  self->m_itemModel = *value;
+}
+
+//  reads the data member QDeclarativeGeoMap *
+//      QDeclarativeGeoMapItemView::m_map
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMap *ritual_get_26QDeclarativeGeoMapItemView5m_map(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_map;
+}
+
+//  writes the data member QDeclarativeGeoMap *
+//      QDeclarativeGeoMapItemView::m_map
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView5m_map(
+    QDeclarativeGeoMapItemView *self,
+    QDeclarativeGeoMap *value) {
+  self->m_map = value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QDeclarativeGeoMapItemView::m_instantiatedItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_26QDeclarativeGeoMapItemView19m_instantiatedItems(
+    QDeclarativeGeoMapItemView *self) {
+  return &self->m_instantiatedItems;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QDeclarativeGeoMapItemView::m_instantiatedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView19m_instantiatedItems(
+    QDeclarativeGeoMapItemView *self,
+    const QList<QQuickItem *> *value) {
+  self->m_instantiatedItems = *value;
+}
+
+//  reads the data member QQmlDelegateModel *
+//      QDeclarativeGeoMapItemView::m_delegateModel
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel *ritual_get_26QDeclarativeGeoMapItemView15m_delegateModel(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_delegateModel;
+}
+
+//  writes the data member QQmlDelegateModel *
+//      QDeclarativeGeoMapItemView::m_delegateModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView15m_delegateModel(
+    QDeclarativeGeoMapItemView *self,
+    QQmlDelegateModel *value) {
+  self->m_delegateModel = value;
+}
+
+//  reads the data member QQuickTransition *
+//      QDeclarativeGeoMapItemView::m_enter
+extern "C" Q_DECL_EXPORT
+QQuickTransition *ritual_get_26QDeclarativeGeoMapItemView7m_enter(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_enter;
+}
+
+//  writes the data member QQuickTransition *
+//      QDeclarativeGeoMapItemView::m_enter
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView7m_enter(
+    QDeclarativeGeoMapItemView *self,
+    QQuickTransition *value) {
+  self->m_enter = value;
+}
+
+//  reads the data member QQuickTransition *
+//      QDeclarativeGeoMapItemView::m_exit
+extern "C" Q_DECL_EXPORT
+QQuickTransition *ritual_get_26QDeclarativeGeoMapItemView6m_exit(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_exit;
+}
+
+//  writes the data member QQuickTransition *
+//      QDeclarativeGeoMapItemView::m_exit
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView6m_exit(
+    QDeclarativeGeoMapItemView *self,
+    QQuickTransition *value) {
+  self->m_exit = value;
+}
+
+//  reads the data member QQmlDelegateModel::DelegateModelAccess
+//      QDeclarativeGeoMapItemView::m_delegateModelAccess
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel::DelegateModelAccess ritual_get_26QDeclarativeGeoMapItemView21m_delegateModelAccess(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_delegateModelAccess;
+}
+
+//  writes the data member QQmlDelegateModel::DelegateModelAccess
+//      QDeclarativeGeoMapItemView::m_delegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView21m_delegateModelAccess(
+    QDeclarativeGeoMapItemView *self,
+    QQmlDelegateModel::DelegateModelAccess value) {
+  self->m_delegateModelAccess = value;
+}
+
+//  reads the data member bool
+//      QDeclarativeGeoMapItemView::m_componentCompleted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QDeclarativeGeoMapItemView20m_componentCompleted(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_componentCompleted;
+}
+
+//  writes the data member bool
+//      QDeclarativeGeoMapItemView::m_componentCompleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView20m_componentCompleted(
+    QDeclarativeGeoMapItemView *self,
+    bool value) {
+  self->m_componentCompleted = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMapItemView::m_fitViewport
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QDeclarativeGeoMapItemView13m_fitViewport(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_fitViewport;
+}
+
+//  writes the data member bool QDeclarativeGeoMapItemView::m_fitViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView13m_fitViewport(
+    QDeclarativeGeoMapItemView *self,
+    bool value) {
+  self->m_fitViewport = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMapItemView::m_creatingObject
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QDeclarativeGeoMapItemView16m_creatingObject(
+    QDeclarativeGeoMapItemView *self) {
+  return self->m_creatingObject;
+}
+
+//  writes the data member bool QDeclarativeGeoMapItemView::m_creatingObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QDeclarativeGeoMapItemView16m_creatingObject(
+    QDeclarativeGeoMapItemView *self,
+    bool value) {
+  self->m_creatingObject = value;
+}
+
+//  QList<QDeclarativeGeoMapItemView *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeGeoMapItemView *> *ritual_list_make_QDeclarativeGeoMapItemView_ptr() {
+  return new QList<QDeclarativeGeoMapItemView *>();
+}
+
+//  void QList<QDeclarativeGeoMapItemView *>::append(const
+//      QDeclarativeGeoMapItemView * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QDeclarativeGeoMapItemView_ptr(
+    QList<QDeclarativeGeoMapItemView *> *self,
+    QDeclarativeGeoMapItemView *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QDeclarativeGeoMapItemView *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QDeclarativeGeoMapItemView_ptr(
+    const QList<QDeclarativeGeoMapItemView *> *self) {
+  return self->size();
+}
+
+//  const QDeclarativeGeoMapItemView * &QList<QDeclarativeGeoMapItemView
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapItemView *ritual_list_at_QDeclarativeGeoMapItemView_ptr(
+    const QList<QDeclarativeGeoMapItemView *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QDeclarativeGeoMapItemView *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QDeclarativeGeoMapItemView_ptr(
+    QList<QDeclarativeGeoMapItemView *> *self) {
+  delete self;
+}

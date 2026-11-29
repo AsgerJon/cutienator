@@ -118,3 +118,27 @@ void ritual_own_ZN17QMovableTabWidget10paintEventEP11QPaintEvent(
 
 #endif  // QT_CONFIG(tabbar)
 #endif  // QT_CONFIG(tabbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(tabbar)
+
+//  reads the data member QPixmap QMovableTabWidget::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_17QMovableTabWidget8m_pixmap(QMovableTabWidget *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QMovableTabWidget::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QMovableTabWidget8m_pixmap(
+    QMovableTabWidget *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}
+
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(tabbar)

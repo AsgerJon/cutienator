@@ -21,3 +21,24 @@ const QtROClientIoDevice *ritual_ZNK25QtROClientIoDevicePrivate6q_funcEv(
     const QtROClientIoDevicePrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl QtROClientIoDevicePrivate::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QtROClientIoDevicePrivate5m_url(
+    QtROClientIoDevicePrivate *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl QtROClientIoDevicePrivate::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QtROClientIoDevicePrivate5m_url(
+    QtROClientIoDevicePrivate *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}

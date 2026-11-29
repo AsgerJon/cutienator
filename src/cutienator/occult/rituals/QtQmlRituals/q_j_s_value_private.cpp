@@ -242,3 +242,20 @@ double *ritual_ZN15QJSValuePrivate9doublePtrEy(
     quint64 v) {
   return QJSValuePrivate::doublePtr(v);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSValuePrivate::QJSValuePrivate()
+extern "C" Q_DECL_EXPORT
+QJSValuePrivate *ritual_ZN15QJSValuePrivateC1Ev() {
+  return new QJSValuePrivate();
+}
+
+//  QJSValuePrivate::QJSValuePrivate(const QJSValuePrivate &other)
+extern "C" Q_DECL_EXPORT
+QJSValuePrivate *ritual_ZN15QJSValuePrivateC1ERKS_(
+    const QJSValuePrivate *other) {
+  return new QJSValuePrivate(*other);
+}

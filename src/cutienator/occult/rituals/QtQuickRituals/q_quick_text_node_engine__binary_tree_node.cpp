@@ -267,3 +267,287 @@ void ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeD1Ev(
     QQuickTextNodeEngine::BinaryTreeNode *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickTextNodeEngine::BinaryTreeNode::BinaryTreeNode(const
+//      QQuickTextNodeEngine::BinaryTreeNode &other)
+extern "C" Q_DECL_EXPORT
+QQuickTextNodeEngine::BinaryTreeNode *ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1ERKS0_(
+    const QQuickTextNodeEngine::BinaryTreeNode *other) {
+  return new QQuickTextNodeEngine::BinaryTreeNode(*other);
+}
+
+//  reads the data member QGlyphRun
+//      QQuickTextNodeEngine::BinaryTreeNode::glyphRun
+extern "C" Q_DECL_EXPORT
+QGlyphRun *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8glyphRun(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->glyphRun;
+}
+
+//  writes the data member QGlyphRun
+//      QQuickTextNodeEngine::BinaryTreeNode::glyphRun
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8glyphRun(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QGlyphRun *value) {
+  self->glyphRun = *value;
+}
+
+//  reads the data member QRectF
+//      QQuickTextNodeEngine::BinaryTreeNode::boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode12boundingRect(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->boundingRect;
+}
+
+//  writes the data member QRectF
+//      QQuickTextNodeEngine::BinaryTreeNode::boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode12boundingRect(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QRectF *value) {
+  self->boundingRect = *value;
+}
+
+//  reads the data member SelectionState
+//      QQuickTextNodeEngine::BinaryTreeNode::selectionState
+extern "C" Q_DECL_EXPORT
+QQuickTextNodeEngine::SelectionState ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14selectionState(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return self->selectionState;
+}
+
+//  writes the data member SelectionState
+//      QQuickTextNodeEngine::BinaryTreeNode::selectionState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14selectionState(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    QQuickTextNodeEngine::SelectionState value) {
+  self->selectionState = value;
+}
+
+//  reads the data member QQuickDefaultClipNode *
+//      QQuickTextNodeEngine::BinaryTreeNode::clipNode
+extern "C" Q_DECL_EXPORT
+QQuickDefaultClipNode *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8clipNode(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return self->clipNode;
+}
+
+//  writes the data member QQuickDefaultClipNode *
+//      QQuickTextNodeEngine::BinaryTreeNode::clipNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8clipNode(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    QQuickDefaultClipNode *value) {
+  self->clipNode = value;
+}
+
+//  reads the data member Decorations
+//      QQuickTextNodeEngine::BinaryTreeNode::decorations
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTextNodeEngine14BinaryTreeNode11decorations(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return static_cast<int>(self->decorations.toInt());
+}
+
+//  writes the data member Decorations
+//      QQuickTextNodeEngine::BinaryTreeNode::decorations
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode11decorations(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    int value) {
+  self->decorations = QFlags<QQuickTextNodeEngine::Decoration>::fromInt(value);
+}
+
+//  reads the data member QTextCharFormat::UnderlineStyle
+//      QQuickTextNodeEngine::BinaryTreeNode::underlineStyle
+extern "C" Q_DECL_EXPORT
+QTextCharFormat::UnderlineStyle ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14underlineStyle(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return self->underlineStyle;
+}
+
+//  writes the data member QTextCharFormat::UnderlineStyle
+//      QQuickTextNodeEngine::BinaryTreeNode::underlineStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14underlineStyle(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    QTextCharFormat::UnderlineStyle value) {
+  self->underlineStyle = value;
+}
+
+//  reads the data member QColor QQuickTextNodeEngine::BinaryTreeNode::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode5color(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QQuickTextNodeEngine::BinaryTreeNode::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode5color(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QColor
+//      QQuickTextNodeEngine::BinaryTreeNode::backgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15backgroundColor(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->backgroundColor;
+}
+
+//  writes the data member QColor
+//      QQuickTextNodeEngine::BinaryTreeNode::backgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15backgroundColor(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QColor *value) {
+  self->backgroundColor = *value;
+}
+
+//  reads the data member QColor
+//      QQuickTextNodeEngine::BinaryTreeNode::decorationColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15decorationColor(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->decorationColor;
+}
+
+//  writes the data member QColor
+//      QQuickTextNodeEngine::BinaryTreeNode::decorationColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15decorationColor(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QColor *value) {
+  self->decorationColor = *value;
+}
+
+//  reads the data member QPointF
+//      QQuickTextNodeEngine::BinaryTreeNode::position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8position(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->position;
+}
+
+//  writes the data member QPointF
+//      QQuickTextNodeEngine::BinaryTreeNode::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8position(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QPointF *value) {
+  self->position = *value;
+}
+
+//  reads the data member QImage QQuickTextNodeEngine::BinaryTreeNode::image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QQuickTextNodeEngine14BinaryTreeNode5image(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return &self->image;
+}
+
+//  writes the data member QImage QQuickTextNodeEngine::BinaryTreeNode::image
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode5image(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    const QImage *value) {
+  self->image = *value;
+}
+
+//  reads the data member qreal QQuickTextNodeEngine::BinaryTreeNode::ascent
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickTextNodeEngine14BinaryTreeNode6ascent(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return self->ascent;
+}
+
+//  writes the data member qreal QQuickTextNodeEngine::BinaryTreeNode::ascent
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode6ascent(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    qreal value) {
+  self->ascent = value;
+}
+
+//  reads the data member int
+//      QQuickTextNodeEngine::BinaryTreeNode::leftChildIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14leftChildIndex(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return self->leftChildIndex;
+}
+
+//  writes the data member int
+//      QQuickTextNodeEngine::BinaryTreeNode::leftChildIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14leftChildIndex(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    int value) {
+  self->leftChildIndex = value;
+}
+
+//  reads the data member int
+//      QQuickTextNodeEngine::BinaryTreeNode::rightChildIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15rightChildIndex(
+    QQuickTextNodeEngine::BinaryTreeNode *self) {
+  return self->rightChildIndex;
+}
+
+//  writes the data member int
+//      QQuickTextNodeEngine::BinaryTreeNode::rightChildIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15rightChildIndex(
+    QQuickTextNodeEngine::BinaryTreeNode *self,
+    int value) {
+  self->rightChildIndex = value;
+}
+
+//  QList<QQuickTextNodeEngine::BinaryTreeNode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickTextNodeEngine::BinaryTreeNode> *ritual_list_make_QQuickTextNodeEngine__BinaryTreeNode() {
+  return new QList<QQuickTextNodeEngine::BinaryTreeNode>();
+}
+
+//  void QList<QQuickTextNodeEngine::BinaryTreeNode>::append(const
+//      QQuickTextNodeEngine::BinaryTreeNode &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickTextNodeEngine__BinaryTreeNode(
+    QList<QQuickTextNodeEngine::BinaryTreeNode> *self,
+    const QQuickTextNodeEngine::BinaryTreeNode *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickTextNodeEngine::BinaryTreeNode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickTextNodeEngine__BinaryTreeNode(
+    const QList<QQuickTextNodeEngine::BinaryTreeNode> *self) {
+  return self->size();
+}
+
+//  const QQuickTextNodeEngine::BinaryTreeNode
+//      &QList<QQuickTextNodeEngine::BinaryTreeNode>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickTextNodeEngine::BinaryTreeNode *ritual_list_at_QQuickTextNodeEngine__BinaryTreeNode(
+    const QList<QQuickTextNodeEngine::BinaryTreeNode> *self,
+    long long index) {
+  return new QQuickTextNodeEngine::BinaryTreeNode(self->at(index));
+}
+
+//  QList<QQuickTextNodeEngine::BinaryTreeNode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickTextNodeEngine__BinaryTreeNode(
+    QList<QQuickTextNodeEngine::BinaryTreeNode> *self) {
+  delete self;
+}

@@ -6,6 +6,10 @@
   ],
   "sigils": {
     "ritual_ZN25QtROClientIoDevicePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK25QtROClientIoDevicePrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK25QtROClientIoDevicePrivate6q_funcEv": ["address", "address"],
+    "ritual_get_25QtROClientIoDevicePrivate5m_url": ["address", "address"],
+    "ritual_set_25QtROClientIoDevicePrivate5m_url": [
+      "nothing", "address", "address"
+    ]
   }
 }

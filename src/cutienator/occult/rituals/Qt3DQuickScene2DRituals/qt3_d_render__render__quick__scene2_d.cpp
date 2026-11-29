@@ -174,3 +174,265 @@ void ritual_own_ZN10Qt3DRender6Render5Quick7Scene2D16syncFromFrontEndEPKN8Qt3DCo
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/attachmentpack_p.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QOffscreenSurface *
+//      Qt3DRender::Render::Quick::Scene2D::m_surface
+extern "C" Q_DECL_EXPORT
+QOffscreenSurface *ritual_get_10Qt3DRender6Render5Quick7Scene2D9m_surface(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_surface;
+}
+
+//  writes the data member QOffscreenSurface *
+//      Qt3DRender::Render::Quick::Scene2D::m_surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D9m_surface(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    QOffscreenSurface *value) {
+  self->m_surface = value;
+}
+
+//  reads the data member QOpenGLContext *
+//      Qt3DRender::Render::Quick::Scene2D::m_context
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_10Qt3DRender6Render5Quick7Scene2D9m_context(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_context;
+}
+
+//  writes the data member QOpenGLContext *
+//      Qt3DRender::Render::Quick::Scene2D::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D9m_context(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    QOpenGLContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QOpenGLContext *
+//      Qt3DRender::Render::Quick::Scene2D::m_shareContext
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_shareContext(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_shareContext;
+}
+
+//  writes the data member QOpenGLContext *
+//      Qt3DRender::Render::Quick::Scene2D::m_shareContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_shareContext(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    QOpenGLContext *value) {
+  self->m_shareContext = value;
+}
+
+//  reads the data member QRhi * Qt3DRender::Render::Quick::Scene2D::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_10Qt3DRender6Render5Quick7Scene2D5m_rhi(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * Qt3DRender::Render::Quick::Scene2D::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D5m_rhi(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QThread *
+//      Qt3DRender::Render::Quick::Scene2D::m_renderThread
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_renderThread(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_renderThread;
+}
+
+//  writes the data member QThread *
+//      Qt3DRender::Render::Quick::Scene2D::m_renderThread
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_renderThread(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    QThread *value) {
+  self->m_renderThread = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Quick::Scene2D::m_outputId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render5Quick7Scene2D10m_outputId(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return &self->m_outputId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Quick::Scene2D::m_outputId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D10m_outputId(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_outputId = *value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Quick::Scene2D::m_peerId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render5Quick7Scene2D8m_peerId(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return &self->m_peerId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Quick::Scene2D::m_peerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D8m_peerId(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_peerId = *value;
+}
+
+//  reads the data member Qt3DRender::Render::Attachment
+//      Qt3DRender::Render::Quick::Scene2D::m_attachmentData
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Attachment *ritual_get_10Qt3DRender6Render5Quick7Scene2D16m_attachmentData(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return &self->m_attachmentData;
+}
+
+//  writes the data member Qt3DRender::Render::Attachment
+//      Qt3DRender::Render::Quick::Scene2D::m_attachmentData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D16m_attachmentData(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const Qt3DRender::Render::Attachment *value) {
+  self->m_attachmentData = *value;
+}
+
+//  reads the data member QSize
+//      Qt3DRender::Render::Quick::Scene2D::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DRender6Render5Quick7Scene2D13m_textureSize(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize
+//      Qt3DRender::Render::Quick::Scene2D::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_textureSize(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::Quick::Scene2D::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render5Quick7Scene2D13m_initialized(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Quick::Scene2D::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_initialized(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::Quick::Scene2D::m_renderInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render5Quick7Scene2D19m_renderInitialized(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_renderInitialized;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Quick::Scene2D::m_renderInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D19m_renderInitialized(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    bool value) {
+  self->m_renderInitialized = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::Quick::Scene2D::m_mouseEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_mouseEnabled(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_mouseEnabled;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Quick::Scene2D::m_mouseEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_mouseEnabled(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    bool value) {
+  self->m_mouseEnabled = value;
+}
+
+//  reads the data member Qt3DRender::Quick::QScene2D::RenderPolicy
+//      Qt3DRender::Render::Quick::Scene2D::m_renderPolicy
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Quick::QScene2D::RenderPolicy ritual_get_10Qt3DRender6Render5Quick7Scene2D14m_renderPolicy(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return self->m_renderPolicy;
+}
+
+//  writes the data member Qt3DRender::Quick::QScene2D::RenderPolicy
+//      Qt3DRender::Render::Quick::Scene2D::m_renderPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D14m_renderPolicy(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    Qt3DRender::Quick::QScene2D::RenderPolicy value) {
+  self->m_renderPolicy = value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Quick::Scene2D::m_entities
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render5Quick7Scene2D10m_entities(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return &self->m_entities;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Quick::Scene2D::m_entities
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D10m_entities(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_entities = *value;
+}
+
+//  reads the data member QList<QMetaObject::Connection>
+//      Qt3DRender::Render::Quick::Scene2D::m_connections
+extern "C" Q_DECL_EXPORT
+QList<QMetaObject::Connection> *ritual_get_10Qt3DRender6Render5Quick7Scene2D13m_connections(
+    Qt3DRender::Render::Quick::Scene2D *self) {
+  return &self->m_connections;
+}
+
+//  writes the data member QList<QMetaObject::Connection>
+//      Qt3DRender::Render::Quick::Scene2D::m_connections
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render5Quick7Scene2D13m_connections(
+    Qt3DRender::Render::Quick::Scene2D *self,
+    const QList<QMetaObject::Connection> *value) {
+  self->m_connections = *value;
+}

@@ -204,3 +204,92 @@ void ritual_ZN25QQuickTextDocumentPrivate9setStatusEN18QQuickTextDocument6Status
     const QString *err) {
   self->setStatus(s, *err);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickTextDocumentPrivate::QQuickTextDocumentPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickTextDocumentPrivate *ritual_ZN25QQuickTextDocumentPrivateC1Ev() {
+  return new QQuickTextDocumentPrivate();
+}
+
+//  reads the data member QQuickTextEdit * QQuickTextDocumentPrivate::editor
+extern "C" Q_DECL_EXPORT
+QQuickTextEdit *ritual_get_25QQuickTextDocumentPrivate6editor(
+    QQuickTextDocumentPrivate *self) {
+  return self->editor;
+}
+
+//  writes the data member QQuickTextEdit * QQuickTextDocumentPrivate::editor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickTextDocumentPrivate6editor(
+    QQuickTextDocumentPrivate *self,
+    QQuickTextEdit *value) {
+  self->editor = value;
+}
+
+//  reads the data member QUrl QQuickTextDocumentPrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_25QQuickTextDocumentPrivate3url(
+    QQuickTextDocumentPrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QQuickTextDocumentPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickTextDocumentPrivate3url(
+    QQuickTextDocumentPrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QString QQuickTextDocumentPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QQuickTextDocumentPrivate11errorString(
+    QQuickTextDocumentPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QQuickTextDocumentPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickTextDocumentPrivate11errorString(
+    QQuickTextDocumentPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member Qt::TextFormat
+//      QQuickTextDocumentPrivate::detectedFormat
+extern "C" Q_DECL_EXPORT
+Qt::TextFormat ritual_get_25QQuickTextDocumentPrivate14detectedFormat(
+    QQuickTextDocumentPrivate *self) {
+  return self->detectedFormat;
+}
+
+//  writes the data member Qt::TextFormat
+//      QQuickTextDocumentPrivate::detectedFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickTextDocumentPrivate14detectedFormat(
+    QQuickTextDocumentPrivate *self,
+    Qt::TextFormat value) {
+  self->detectedFormat = value;
+}
+
+//  reads the data member QQuickTextDocument::Status
+//      QQuickTextDocumentPrivate::status
+extern "C" Q_DECL_EXPORT
+QQuickTextDocument::Status ritual_get_25QQuickTextDocumentPrivate6status(
+    QQuickTextDocumentPrivate *self) {
+  return self->status;
+}
+
+//  writes the data member QQuickTextDocument::Status
+//      QQuickTextDocumentPrivate::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickTextDocumentPrivate6status(
+    QQuickTextDocumentPrivate *self,
+    QQuickTextDocument::Status value) {
+  self->status = value;
+}

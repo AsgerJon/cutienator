@@ -15,9 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSSGRenderNode
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRenderJoint(QSSGRenderNode):
@@ -32,7 +41,9 @@ class QSSGRenderJoint(QSSGRenderNode):
   -----------
 
   No function of Qt's QSSGRenderJoint yet. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QSSGRenderJoint that Python
+  can read are attributes, 2 in all: 'index', 'skeletonRoot'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +86,13 @@ class QSSGRenderJoint(QSSGRenderNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderJoint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  skeletonRoot = Field()
 
   #  Virtual Variables
 
@@ -82,9 +100,59 @@ class QSSGRenderJoint(QSSGRenderNode):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRenderJoint::index'.
+    """
+    #  reads the data member int QSSGRenderJoint::index
+    return self.uglySide.call('ritual_get_15QSSGRenderJoint5index')
+
+  @skeletonRoot.GET
+  def _getSkeletonRoot(self) -> Optional[QSSGRenderSkeleton]:
+    """
+    Reads Qt's data member 'QSSGRenderSkeleton *
+    QSSGRenderJoint::skeletonRoot'.
+    """
+    #  reads the data member QSSGRenderSkeleton *
+    #      QSSGRenderJoint::skeletonRoot
+    address = self.uglySide.call(
+        'ritual_get_15QSSGRenderJoint12skeletonRoot',
+    )
+    from . import QSSGRenderSkeleton
+    return QSSGRenderSkeleton._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRenderJoint::index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QSSGRenderJoint::index
+    self.uglySide.call('ritual_set_15QSSGRenderJoint5index', value)
+
+  @skeletonRoot.SET
+  def _setSkeletonRoot(self, value: QSSGRenderSkeleton) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderSkeleton *
+    QSSGRenderJoint::skeletonRoot'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderSkeleton
+    if not isinstance(value, (QSSGRenderSkeleton, NoneType)):
+      raise TypeException(
+          'skeletonRoot', value, QSSGRenderSkeleton, NoneType)
+    #  writes the data member QSSGRenderSkeleton *
+    #      QSSGRenderJoint::skeletonRoot
+    self.uglySide.call(
+        'ritual_set_15QSSGRenderJoint12skeletonRoot', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

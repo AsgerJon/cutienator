@@ -64,3 +64,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QVariant13PrivateSharedD1Ev(QVariant::PrivateShared *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  QVariant::PrivateShared::PrivateShared(const QVariant::PrivateShared
+//      &other)
+extern "C" Q_DECL_EXPORT
+QVariant::PrivateShared *ritual_ZN8QVariant13PrivateSharedC1ERKS0_(
+    const QVariant::PrivateShared *other) {
+  return new QVariant::PrivateShared(*other);
+}
+
+//  reads the data member QAtomicInt QVariant::PrivateShared::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_8QVariant13PrivateShared3ref(
+    QVariant::PrivateShared *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QVariant::PrivateShared::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QVariant13PrivateShared3ref(
+    QVariant::PrivateShared *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member int QVariant::PrivateShared::offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_8QVariant13PrivateShared6offset(
+    QVariant::PrivateShared *self) {
+  return self->offset;
+}
+
+//  writes the data member int QVariant::PrivateShared::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QVariant13PrivateShared6offset(
+    QVariant::PrivateShared *self,
+    int value) {
+  self->offset = value;
+}

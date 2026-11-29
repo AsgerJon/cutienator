@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +44,9 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLatin1StringMatcher that has a ritual and that
   Python can call so far, 7 names in all: 'setPattern', 'pattern',
   'setCaseSensitivity', 'caseSensitivity', 'indexIn', 'setSearcher',
-  'freeSearcher'. It can be made from Python, in 2 ways; see '__init__'.
+  'freeSearcher'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QLatin1StringMatcher that Python can read are
+  attributes, 2 in all: 'm_pattern', 'm_cs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +58,7 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 a template.
+  1 of the 13 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -94,12 +99,45 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLatin1StringMatcher, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pattern = Field()
+  m_cs = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pattern.GET
+  def _getM_pattern(self) -> QLatin1String:
+    """
+    Reads Qt's data member 'QLatin1StringView
+    QLatin1StringMatcher::m_pattern' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QLatin1StringMatcher. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLatin1StringView
+    #      QLatin1StringMatcher::m_pattern
+    address = self.uglySide.call(
+        'ritual_get_20QLatin1StringMatcher9m_pattern',
+    )
+    from . import QLatin1String
+    return QLatin1String._cuteInside(address, self)
+
+  @m_cs.GET
+  def _getM_cs(self) -> Qt.CaseSensitivity:
+    """
+    Reads Qt's data member 'Qt::CaseSensitivity QLatin1StringMatcher::m_cs'.
+    """
+    #  reads the data member Qt::CaseSensitivity QLatin1StringMatcher::m_cs
+    return Qt.CaseSensitivity(self.uglySide.call(
+        'ritual_get_20QLatin1StringMatcher4m_cs',
+    ))
 
   def pattern(self) -> QLatin1String:
     """
@@ -196,6 +234,33 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pattern.SET
+  def _setM_pattern(self, value: QLatin1String) -> None:
+    """
+    Writes Qt's data member 'QLatin1StringView
+    QLatin1StringMatcher::m_pattern'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLatin1String
+    if not isinstance(value, QLatin1String):
+      raise TypeException('m_pattern', value, QLatin1String)
+    #  writes the data member QLatin1StringView
+    #      QLatin1StringMatcher::m_pattern
+    self.uglySide.call(
+        'ritual_set_20QLatin1StringMatcher9m_pattern', self._valueOf(value),
+    )
+
+  @m_cs.SET
+  def _setM_cs(self, value: Qt.CaseSensitivity) -> None:
+    """
+    Writes Qt's data member 'Qt::CaseSensitivity QLatin1StringMatcher::m_cs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CaseSensitivity):
+      raise TypeException('m_cs', value, Qt.CaseSensitivity)
+    #  writes the data member Qt::CaseSensitivity QLatin1StringMatcher::m_cs
+    self.uglySide.call('ritual_set_20QLatin1StringMatcher4m_cs', value.value)
+
   @overload(QLatin1String)
   def setPattern(self, pattern: QLatin1String) -> None:
     """
@@ -258,6 +323,18 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLatin1StringMatcher:
+    """
+    Gives a new QLatin1StringMatcher made by Qt's copy constructor: a C++
+    QLatin1StringMatcher of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLatin1StringMatcher(self)
+
+  def __deepcopy__(self, memo: dict) -> QLatin1StringMatcher:
+    """As '__copy__': C++ copies a QLatin1StringMatcher whole."""
+    return QLatin1StringMatcher(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -309,6 +386,29 @@ class QLatin1StringMatcher(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QLatin1StringMatcherC1E13QLatin1StringN2Qt15CaseSensiti'
         'vityE',
         self._valueOf(pattern), cs.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLatin1StringMatcher) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLatin1StringMatcher::QLatin1StringMatcher(const QLatin1StringMatcher
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlatin1stringmatcher.html#QLatin1StringMatcher
+
+    Parameters
+    ----------
+
+    other : QLatin1StringMatcher
+      Passed on as a value: Qt reads the C++ QLatin1StringMatcher, which
+      stays Python's own.
+    """
+    #  QLatin1StringMatcher::QLatin1StringMatcher(const QLatin1StringMatcher
+    #      &other)
+    self._noteCreation(QLatin1StringMatcher, lambda: Rituals.call(
+        'ritual_ZN20QLatin1StringMatcherC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

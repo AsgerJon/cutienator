@@ -19,6 +19,39 @@
     ],
     "ritual_ZN12QtConcurrent16BlockSizeManager14blockSizeMaxedEv": [
       "bool", "address"
+    ],
+    "ritual_get_12QtConcurrent16BlockSizeManager12maxBlockSize": [
+      "int", "address"
+    ],
+    "ritual_get_12QtConcurrent16BlockSizeManager10beforeUser": [
+      "long long", "address"
+    ],
+    "ritual_set_12QtConcurrent16BlockSizeManager10beforeUser": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12QtConcurrent16BlockSizeManager9afterUser": [
+      "long long", "address"
+    ],
+    "ritual_set_12QtConcurrent16BlockSizeManager9afterUser": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_12QtConcurrent16BlockSizeManager18controlPartElapsed": [
+      "address", "address"
+    ],
+    "ritual_set_12QtConcurrent16BlockSizeManager18controlPartElapsed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QtConcurrent16BlockSizeManager15userPartElapsed": [
+      "address", "address"
+    ],
+    "ritual_set_12QtConcurrent16BlockSizeManager15userPartElapsed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QtConcurrent16BlockSizeManager11m_blockSize": [
+      "int", "address"
+    ],
+    "ritual_set_12QtConcurrent16BlockSizeManager11m_blockSize": [
+      "nothing", "address", "int"
     ]
   }
 }

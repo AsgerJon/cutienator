@@ -452,3 +452,41 @@ bool ritual_ZN23QQStyleKitPropertyGroup18shouldEmitGloballyEv(
     QQStyleKitPropertyGroup *self) {
   return self->shouldEmitGlobally();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitPropertyGroupSpace
+//      QQStyleKitPropertyGroup::m_groupSpace
+extern "C" Q_DECL_EXPORT
+QQStyleKitPropertyGroupSpace *ritual_get_23QQStyleKitPropertyGroup12m_groupSpace(
+    QQStyleKitPropertyGroup *self) {
+  return &self->m_groupSpace;
+}
+
+//  writes the data member QQStyleKitPropertyGroupSpace
+//      QQStyleKitPropertyGroup::m_groupSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQStyleKitPropertyGroup12m_groupSpace(
+    QQStyleKitPropertyGroup *self,
+    const QQStyleKitPropertyGroupSpace *value) {
+  self->m_groupSpace = *value;
+}
+
+//  reads the data member QQSK::PropertyPathFlags
+//      QQStyleKitPropertyGroup::m_pathFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QQStyleKitPropertyGroup11m_pathFlags(
+    QQStyleKitPropertyGroup *self) {
+  return static_cast<int>(self->m_pathFlags.toInt());
+}
+
+//  writes the data member QQSK::PropertyPathFlags
+//      QQStyleKitPropertyGroup::m_pathFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQStyleKitPropertyGroup11m_pathFlags(
+    QQStyleKitPropertyGroup *self,
+    int value) {
+  self->m_pathFlags = QFlags<QQSK::PropertyPathFlag>::fromInt(value);
+}

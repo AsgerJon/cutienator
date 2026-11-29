@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class QNativeGestureEvent(QSinglePointEvent):
   Python can call so far, 10 names in all: 'clone', 'gestureType',
   'fingerCount', 'value', 'delta', 'pos', 'globalPos', 'localPos',
   'windowPos', 'screenPos'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QNativeGestureEvent that Python can
+  read are attributes, 6 in all: 'm_sequenceId', 'm_delta', 'm_realValue',
+  'm_gestureType', 'm_fingerCount', 'm_reserved'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,86 @@ class QNativeGestureEvent(QSinglePointEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNativeGestureEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sequenceId = Field()
+  m_delta = Field()
+  m_realValue = Field()
+  m_gestureType = Field()
+  m_fingerCount = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sequenceId.GET
+  def _getM_sequenceId(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QNativeGestureEvent::m_sequenceId'.
+    """
+    #  reads the data member quint64 QNativeGestureEvent::m_sequenceId
+    return self.uglySide.call(
+        'ritual_get_19QNativeGestureEvent12m_sequenceId',
+    )
+
+  @m_delta.GET
+  def _getM_delta(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QNativeGestureEvent::m_delta' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QNativeGestureEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector2D QNativeGestureEvent::m_delta
+    address = self.uglySide.call('ritual_get_19QNativeGestureEvent7m_delta')
+    from . import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_realValue.GET
+  def _getM_realValue(self) -> float:
+    """
+    Reads Qt's data member 'qreal QNativeGestureEvent::m_realValue'.
+    """
+    #  reads the data member qreal QNativeGestureEvent::m_realValue
+    return self.uglySide.call(
+        'ritual_get_19QNativeGestureEvent11m_realValue',
+    )
+
+  @m_gestureType.GET
+  def _getM_gestureType(self) -> Qt.NativeGestureType:
+    """
+    Reads Qt's data member 'Qt::NativeGestureType
+    QNativeGestureEvent::m_gestureType'.
+    """
+    #  reads the data member Qt::NativeGestureType
+    #      QNativeGestureEvent::m_gestureType
+    return Qt.NativeGestureType(self.uglySide.call(
+        'ritual_get_19QNativeGestureEvent13m_gestureType',
+    ))
+
+  @m_fingerCount.GET
+  def _getM_fingerCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QNativeGestureEvent::m_fingerCount'.
+    """
+    #  reads the data member quint32 QNativeGestureEvent::m_fingerCount
+    return self.uglySide.call(
+        'ritual_get_19QNativeGestureEvent13m_fingerCount',
+    )
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QNativeGestureEvent::m_reserved'.
+    """
+    #  reads the data member quint32 QNativeGestureEvent::m_reserved
+    return self.uglySide.call('ritual_get_19QNativeGestureEvent10m_reserved')
 
   def clone(self) -> Optional[QNativeGestureEvent]:
     """
@@ -282,6 +361,85 @@ class QNativeGestureEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sequenceId.SET
+  def _setM_sequenceId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QNativeGestureEvent::m_sequenceId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sequenceId', value, int)
+    #  writes the data member quint64 QNativeGestureEvent::m_sequenceId
+    self.uglySide.call(
+        'ritual_set_19QNativeGestureEvent12m_sequenceId', value,
+    )
+
+  @m_delta.SET
+  def _setM_delta(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QNativeGestureEvent::m_delta'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_delta', value, QVector2D)
+    #  writes the data member QVector2D QNativeGestureEvent::m_delta
+    self.uglySide.call(
+        'ritual_set_19QNativeGestureEvent7m_delta', self._valueOf(value),
+    )
+
+  @m_realValue.SET
+  def _setM_realValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QNativeGestureEvent::m_realValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_realValue', value, int, float)
+    #  writes the data member qreal QNativeGestureEvent::m_realValue
+    self.uglySide.call(
+        'ritual_set_19QNativeGestureEvent11m_realValue', value,
+    )
+
+  @m_gestureType.SET
+  def _setM_gestureType(self, value: Qt.NativeGestureType) -> None:
+    """
+    Writes Qt's data member 'Qt::NativeGestureType
+    QNativeGestureEvent::m_gestureType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.NativeGestureType):
+      raise TypeException('m_gestureType', value, Qt.NativeGestureType)
+    #  writes the data member Qt::NativeGestureType
+    #      QNativeGestureEvent::m_gestureType
+    self.uglySide.call(
+        'ritual_set_19QNativeGestureEvent13m_gestureType', value.value,
+    )
+
+  @m_fingerCount.SET
+  def _setM_fingerCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QNativeGestureEvent::m_fingerCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fingerCount', value, int)
+    #  writes the data member quint32 QNativeGestureEvent::m_fingerCount
+    self.uglySide.call(
+        'ritual_set_19QNativeGestureEvent13m_fingerCount', value,
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QNativeGestureEvent::m_reserved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member quint32 QNativeGestureEvent::m_reserved
+    self.uglySide.call('ritual_set_19QNativeGestureEvent10m_reserved', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

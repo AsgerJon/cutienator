@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV48Compiler7Context21PropertyDependencyMapD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler7Context21PropertyDependencyMapC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

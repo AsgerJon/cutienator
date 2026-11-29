@@ -201,6 +201,18 @@ class QPlaybackOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaybackOptions:
+    """
+    Gives a new QPlaybackOptions made by Qt's copy constructor: a C++
+    QPlaybackOptions of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaybackOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaybackOptions:
+    """As '__copy__': C++ copies a QPlaybackOptions whole."""
+    return QPlaybackOptions(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaybackOptions) -> bool:
     """

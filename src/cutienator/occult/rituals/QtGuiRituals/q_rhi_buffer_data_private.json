@@ -5,6 +5,16 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN21QRhiBufferDataPrivateC1Ev": ["address"]
+    "ritual_ZN21QRhiBufferDataPrivateC1Ev": ["address"],
+    "ritual_get_21QRhiBufferDataPrivate3ref": ["int", "address"],
+    "ritual_set_21QRhiBufferDataPrivate3ref": ["nothing", "address", "int"],
+    "ritual_get_21QRhiBufferDataPrivate4size": ["unsigned int", "address"],
+    "ritual_set_21QRhiBufferDataPrivate4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_21QRhiBufferDataPrivate9largeData": ["address", "address"],
+    "ritual_set_21QRhiBufferDataPrivate9largeData": [
+      "nothing", "address", "address"
+    ]
   }
 }

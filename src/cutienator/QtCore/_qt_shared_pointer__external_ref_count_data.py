@@ -55,6 +55,9 @@ class ExternalRefCountData(CuteMixin, metaclass=MetaCute):
     *ptr)': an operator Python has no name for.
   - Qt's 'void QtSharedPointer::ExternalRefCountData::operator delete(void
     *a0, void *a1)': an operator Python has no name for.
+  - Qt's 'reads the data member DestroyerFn
+    QtSharedPointer::ExternalRefCountData::destroyer': gives a type Python
+    has no way to take yet.
 
   What has no ritual
   ------------------

@@ -5,6 +5,22 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QPlaceManagerEnginePrivateC1Ev": ["address"]
+    "ritual_ZN26QPlaceManagerEnginePrivateC1Ev": ["address"],
+    "ritual_get_26QPlaceManagerEnginePrivate11managerName": [
+      "text", "address"
+    ],
+    "ritual_set_26QPlaceManagerEnginePrivate11managerName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QPlaceManagerEnginePrivate14managerVersion": [
+      "int", "address"
+    ],
+    "ritual_set_26QPlaceManagerEnginePrivate14managerVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QPlaceManagerEnginePrivate7manager": ["address", "address"],
+    "ritual_set_26QPlaceManagerEnginePrivate7manager": [
+      "nothing", "address", "address"
+    ]
   }
 }

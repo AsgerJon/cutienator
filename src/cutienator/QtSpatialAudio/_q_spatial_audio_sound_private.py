@@ -15,13 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..QtCore import QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QUrl
 else:
@@ -47,7 +49,10 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   'volume', 'loops', 'setLoops', 'autoPlay', 'setAutoPlay',
   'updateRoomEffects', 'play', 'pause', 'stop', 'state', 'applyVolume'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QSpatialAudioSoundPrivate that
+  Python can read are attributes, 8 in all: 'nchannels', 'engine',
+  'sourceId', 'm_state', 'm_autoPlay', 'm_volume', 'm_loops', 'm_url'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,12 +137,115 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpatialAudioSoundPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  nchannels = Field()
+  engine = Field()
+  sourceId = Field()
+  m_state = Field()
+  m_autoPlay = Field()
+  m_volume = Field()
+  m_loops = Field()
+  m_url = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nchannels.GET
+  def _getNchannels(self) -> int:
+    """
+    Reads Qt's data member 'int QSpatialAudioSoundPrivate::nchannels'.
+    """
+    #  reads the data member const int QSpatialAudioSoundPrivate::nchannels
+    return self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate9nchannels',
+    )
+
+  @engine.GET
+  def _getEngine(self) -> Optional[QAudioEngine]:
+    """
+    Reads Qt's data member 'QAudioEngine *
+    QSpatialAudioSoundPrivate::engine'.
+    """
+    #  reads the data member QAudioEngine *const
+    #      QSpatialAudioSoundPrivate::engine
+    address = self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate6engine',
+    )
+    from . import QAudioEngine
+    return QAudioEngine._cuteAt(address)
+
+  @sourceId.GET
+  def _getSourceId(self) -> int:
+    """
+    Reads Qt's data member 'int QSpatialAudioSoundPrivate::sourceId'.
+    """
+    #  reads the data member const int QSpatialAudioSoundPrivate::sourceId
+    return self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate8sourceId',
+    )
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QSpatialAudioSoundPrivate::State
+    QSpatialAudioSoundPrivate::m_state'.
+    """
+    #  reads the data member State QSpatialAudioSoundPrivate::m_state
+    return QSpatialAudioSoundPrivate.State(self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate7m_state',
+    ))
+
+  @m_autoPlay.GET
+  def _getM_autoPlay(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSpatialAudioSoundPrivate::m_autoPlay'.
+    """
+    #  reads the data member bool QSpatialAudioSoundPrivate::m_autoPlay
+    return self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate10m_autoPlay',
+    )
+
+  @m_volume.GET
+  def _getM_volume(self) -> float:
+    """
+    Reads Qt's data member 'float QSpatialAudioSoundPrivate::m_volume'.
+    """
+    #  reads the data member float QSpatialAudioSoundPrivate::m_volume
+    return self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate8m_volume',
+    )
+
+  @m_loops.GET
+  def _getM_loops(self) -> int:
+    """
+    Reads Qt's data member 'int QSpatialAudioSoundPrivate::m_loops'.
+    """
+    #  reads the data member int QSpatialAudioSoundPrivate::m_loops
+    return self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate7m_loops',
+    )
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QSpatialAudioSoundPrivate::m_url' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSpatialAudioSoundPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QUrl QSpatialAudioSoundPrivate::m_url
+    address = self.uglySide.call(
+        'ritual_get_25QSpatialAudioSoundPrivate5m_url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def url(self) -> QUrl:
     """
@@ -216,6 +324,73 @@ class QSpatialAudioSoundPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QSpatialAudioSoundPrivate::State
+    QSpatialAudioSoundPrivate::m_state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSpatialAudioSoundPrivate.State):
+      raise TypeException('m_state', value, QSpatialAudioSoundPrivate.State)
+    #  writes the data member State QSpatialAudioSoundPrivate::m_state
+    self.uglySide.call(
+        'ritual_set_25QSpatialAudioSoundPrivate7m_state', value.value,
+    )
+
+  @m_autoPlay.SET
+  def _setM_autoPlay(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSpatialAudioSoundPrivate::m_autoPlay'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoPlay', value, bool)
+    #  writes the data member bool QSpatialAudioSoundPrivate::m_autoPlay
+    self.uglySide.call(
+        'ritual_set_25QSpatialAudioSoundPrivate10m_autoPlay', value,
+    )
+
+  @m_volume.SET
+  def _setM_volume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSpatialAudioSoundPrivate::m_volume'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_volume', value, int, float)
+    #  writes the data member float QSpatialAudioSoundPrivate::m_volume
+    self.uglySide.call(
+        'ritual_set_25QSpatialAudioSoundPrivate8m_volume', value,
+    )
+
+  @m_loops.SET
+  def _setM_loops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpatialAudioSoundPrivate::m_loops'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loops', value, int)
+    #  writes the data member int QSpatialAudioSoundPrivate::m_loops
+    self.uglySide.call(
+        'ritual_set_25QSpatialAudioSoundPrivate7m_loops', value,
+    )
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QSpatialAudioSoundPrivate::m_url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QSpatialAudioSoundPrivate::m_url
+    self.uglySide.call(
+        'ritual_set_25QSpatialAudioSoundPrivate5m_url', self._valueOf(value),
+    )
 
   @overload(float)
   def setVolume(self, volume: float) -> None:

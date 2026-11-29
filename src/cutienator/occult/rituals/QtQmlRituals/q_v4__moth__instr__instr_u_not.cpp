@@ -13,3 +13,21 @@ void ritual_ZN3QV44Moth5Instr10instr_UNotD1Ev(
     QV4::Moth::Instr::instr_UNot *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_UNot::instr_UNot()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_UNot *ritual_ZN3QV44Moth5Instr10instr_UNotC1Ev() {
+  return new QV4::Moth::Instr::instr_UNot();
+}
+
+//  QV4::Moth::Instr::instr_UNot::instr_UNot(const
+//      QV4::Moth::Instr::instr_UNot &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_UNot *ritual_ZN3QV44Moth5Instr10instr_UNotC1ERKS2_(
+    const QV4::Moth::Instr::instr_UNot *other) {
+  return new QV4::Moth::Instr::instr_UNot(*other);
+}

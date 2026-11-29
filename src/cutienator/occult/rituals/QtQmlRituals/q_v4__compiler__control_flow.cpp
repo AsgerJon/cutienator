@@ -168,3 +168,60 @@ bool ritual_own_ZN3QV48Compiler11ControlFlow14requiresUnwindEv(
     QV4::Compiler::ControlFlow *self) {
   return static_cast<OwnQV4_Compiler_ControlFlow *>(self)->OwnQV4_Compiler_ControlFlow::requiresUnwind();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Compiler::ControlFlow::ControlFlow(const QV4::Compiler::ControlFlow
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::ControlFlow *ritual_ZN3QV48Compiler11ControlFlowC1ERKS1_(
+    const QV4::Compiler::ControlFlow *other) {
+  return new CuteQV4_Compiler_ControlFlow(*other);
+}
+
+//  reads the data member Codegen * QV4::Compiler::ControlFlow::cg
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen *ritual_get_3QV48Compiler11ControlFlow2cg(
+    QV4::Compiler::ControlFlow *self) {
+  return self->cg;
+}
+
+//  writes the data member Codegen * QV4::Compiler::ControlFlow::cg
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler11ControlFlow2cg(
+    QV4::Compiler::ControlFlow *self,
+    QV4::Compiler::Codegen *value) {
+  self->cg = value;
+}
+
+//  reads the data member ControlFlow * QV4::Compiler::ControlFlow::parent
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::ControlFlow *ritual_get_3QV48Compiler11ControlFlow6parent(
+    QV4::Compiler::ControlFlow *self) {
+  return self->parent;
+}
+
+//  writes the data member ControlFlow * QV4::Compiler::ControlFlow::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler11ControlFlow6parent(
+    QV4::Compiler::ControlFlow *self,
+    QV4::Compiler::ControlFlow *value) {
+  self->parent = value;
+}
+
+//  reads the data member Type QV4::Compiler::ControlFlow::type
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::ControlFlow::Type ritual_get_3QV48Compiler11ControlFlow4type(
+    QV4::Compiler::ControlFlow *self) {
+  return self->type;
+}
+
+//  writes the data member Type QV4::Compiler::ControlFlow::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler11ControlFlow4type(
+    QV4::Compiler::ControlFlow *self,
+    QV4::Compiler::ControlFlow::Type value) {
+  self->type = value;
+}

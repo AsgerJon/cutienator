@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QRhiShaderResourceBinding4Data16StorageImageDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_25QRhiShaderResourceBinding4Data16StorageImageData3tex": [
+      "address", "address"
+    ],
+    "ritual_set_25QRhiShaderResourceBinding4Data16StorageImageData3tex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRhiShaderResourceBinding4Data16StorageImageData5level": [
+      "int", "address"
+    ],
+    "ritual_set_25QRhiShaderResourceBinding4Data16StorageImageData5level": [
+      "nothing", "address", "int"
     ]
   }
 }

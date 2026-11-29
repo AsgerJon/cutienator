@@ -215,3 +215,32 @@ void ritual_drop_QQmlSA_BindingsPrivate__QMultiHash_QString_QQmlSA_Binding_const
     QMultiHash<QString, QQmlSA::Binding>::const_iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::BindingsPrivate::BindingsPrivate(const QQmlSA::BindingsPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::BindingsPrivate *ritual_ZN6QQmlSA15BindingsPrivateC1ERKS0_(
+    const QQmlSA::BindingsPrivate *other) {
+  return new QQmlSA::BindingsPrivate(*other);
+}
+
+//  reads the data member QQmlSA::Binding::Bindings *
+//      QQmlSA::BindingsPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::Binding::Bindings *ritual_get_6QQmlSA15BindingsPrivate5q_ptr(
+    QQmlSA::BindingsPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQmlSA::Binding::Bindings *
+//      QQmlSA::BindingsPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA15BindingsPrivate5q_ptr(
+    QQmlSA::BindingsPrivate *self,
+    QQmlSA::Binding::Bindings *value) {
+  self->q_ptr = value;
+}

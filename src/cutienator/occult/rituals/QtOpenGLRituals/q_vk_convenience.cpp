@@ -37,3 +37,24 @@ void ritual_drop_QVkConvenience__VkFormat(VkFormat *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkConvenience::QVkConvenience()
+extern "C" Q_DECL_EXPORT
+QVkConvenience *ritual_ZN14QVkConvenienceC1Ev() {
+  return new QVkConvenience();
+}
+
+//  QVkConvenience::QVkConvenience(const QVkConvenience &other)
+extern "C" Q_DECL_EXPORT
+QVkConvenience *ritual_ZN14QVkConvenienceC1ERKS_(
+    const QVkConvenience *other) {
+  return new QVkConvenience(*other);
+}
+
+#endif  // QT_CONFIG(vulkan)

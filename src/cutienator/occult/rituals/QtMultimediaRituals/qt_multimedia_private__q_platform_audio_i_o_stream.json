@@ -34,6 +34,12 @@
     ],
     "ritual_ZNK19QtMultimediaPrivate22QPlatformAudioIOStream15isStopRequestedESt12memory_order": [
       "bool", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream13m_audioDevice": [
+      "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream8m_format": [
+      "address", "address"
     ]
   }
 }

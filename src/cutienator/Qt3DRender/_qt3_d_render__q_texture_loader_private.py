@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,6 +47,9 @@ class QTextureLoaderPrivate(Qt3DRender.QAbstractTexturePrivate):
   Every function of Qt's Qt3DRender::QTextureLoaderPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'q_func', 'setScene',
   'updateGenerator'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::QTextureLoaderPrivate that Python can
+  read are attributes, 2 in all: 'm_source', 'm_mirrored'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +93,13 @@ class QTextureLoaderPrivate(Qt3DRender.QAbstractTexturePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QTextureLoaderPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_mirrored = Field()
 
   #  Virtual Variables
 
@@ -95,9 +107,68 @@ class QTextureLoaderPrivate(Qt3DRender.QAbstractTexturePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::QTextureLoaderPrivate::m_source'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QTextureLoaderPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::QTextureLoaderPrivate::m_source
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender21QTextureLoaderPrivate8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_mirrored.GET
+  def _getM_mirrored(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QTextureLoaderPrivate::m_mirrored'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QTextureLoaderPrivate::m_mirrored
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender21QTextureLoaderPrivate10m_mirrored',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    Qt3DRender::QTextureLoaderPrivate::m_source'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl
+    #      Qt3DRender::QTextureLoaderPrivate::m_source
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QTextureLoaderPrivate8m_source',
+        self._valueOf(value),
+    )
+
+  @m_mirrored.SET
+  def _setM_mirrored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QTextureLoaderPrivate::m_mirrored'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mirrored', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QTextureLoaderPrivate::m_mirrored
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QTextureLoaderPrivate10m_mirrored', value,
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)

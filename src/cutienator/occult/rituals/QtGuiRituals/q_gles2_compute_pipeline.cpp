@@ -524,3 +524,88 @@ void ritual_own_ZN21QGles2ComputePipeline7destroyEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member GLuint QGles2ComputePipeline::program
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_21QGles2ComputePipeline7program(
+    QGles2ComputePipeline *self) {
+  return self->program;
+}
+
+//  writes the data member GLuint QGles2ComputePipeline::program
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGles2ComputePipeline7program(
+    QGles2ComputePipeline *self,
+    GLuint value) {
+  self->program = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QGles2ComputePipeline::currentSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_21QGles2ComputePipeline10currentSrb(
+    QGles2ComputePipeline *self) {
+  return self->currentSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QGles2ComputePipeline::currentSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGles2ComputePipeline10currentSrb(
+    QGles2ComputePipeline *self,
+    QRhiShaderResourceBindings *value) {
+  self->currentSrb = value;
+}
+
+//  reads the data member uint QGles2ComputePipeline::currentSrbGeneration
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QGles2ComputePipeline20currentSrbGeneration(
+    QGles2ComputePipeline *self) {
+  return self->currentSrbGeneration;
+}
+
+//  writes the data member uint QGles2ComputePipeline::currentSrbGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGles2ComputePipeline20currentSrbGeneration(
+    QGles2ComputePipeline *self,
+    uint value) {
+  self->currentSrbGeneration = value;
+}
+
+//  reads the data member uint QGles2ComputePipeline::lastUsedInFrameNo
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QGles2ComputePipeline17lastUsedInFrameNo(
+    QGles2ComputePipeline *self) {
+  return self->lastUsedInFrameNo;
+}
+
+//  writes the data member uint QGles2ComputePipeline::lastUsedInFrameNo
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGles2ComputePipeline17lastUsedInFrameNo(
+    QGles2ComputePipeline *self,
+    uint value) {
+  self->lastUsedInFrameNo = value;
+}
+
+//  reads the data member uint QGles2ComputePipeline::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QGles2ComputePipeline10generation(
+    QGles2ComputePipeline *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QGles2ComputePipeline::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGles2ComputePipeline10generation(
+    QGles2ComputePipeline *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(opengl)

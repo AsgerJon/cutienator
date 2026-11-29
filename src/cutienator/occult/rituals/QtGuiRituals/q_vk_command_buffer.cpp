@@ -187,3 +187,339 @@ void ritual_own_ZN16QVkCommandBuffer7destroyEv(QVkCommandBuffer *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtGui/6.12.0/QtGui/rhi/qrhi_platform.h>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtGui/6.12.0/QtGui/private/qrhi_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member VkCommandBuffer QVkCommandBuffer::cb
+extern "C" Q_DECL_EXPORT
+VkCommandBuffer ritual_get_16QVkCommandBuffer2cb(QVkCommandBuffer *self) {
+  return self->cb;
+}
+
+//  writes the data member VkCommandBuffer QVkCommandBuffer::cb
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer2cb(
+    QVkCommandBuffer *self,
+    VkCommandBuffer value) {
+  self->cb = value;
+}
+
+//  reads the data member QRhiVulkanCommandBufferNativeHandles
+//      QVkCommandBuffer::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+QRhiVulkanCommandBufferNativeHandles *ritual_get_16QVkCommandBuffer19nativeHandlesStruct(
+    QVkCommandBuffer *self) {
+  return &self->nativeHandlesStruct;
+}
+
+//  writes the data member QRhiVulkanCommandBufferNativeHandles
+//      QVkCommandBuffer::nativeHandlesStruct
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer19nativeHandlesStruct(
+    QVkCommandBuffer *self,
+    const QRhiVulkanCommandBufferNativeHandles *value) {
+  self->nativeHandlesStruct = *value;
+}
+
+//  reads the data member PassType QVkCommandBuffer::recordingPass
+extern "C" Q_DECL_EXPORT
+QVkCommandBuffer::PassType ritual_get_16QVkCommandBuffer13recordingPass(
+    QVkCommandBuffer *self) {
+  return self->recordingPass;
+}
+
+//  writes the data member PassType QVkCommandBuffer::recordingPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer13recordingPass(
+    QVkCommandBuffer *self,
+    QVkCommandBuffer::PassType value) {
+  self->recordingPass = value;
+}
+
+//  reads the data member bool QVkCommandBuffer::passUsesSecondaryCb
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QVkCommandBuffer19passUsesSecondaryCb(
+    QVkCommandBuffer *self) {
+  return self->passUsesSecondaryCb;
+}
+
+//  writes the data member bool QVkCommandBuffer::passUsesSecondaryCb
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer19passUsesSecondaryCb(
+    QVkCommandBuffer *self,
+    bool value) {
+  self->passUsesSecondaryCb = value;
+}
+
+//  reads the data member double QVkCommandBuffer::lastGpuTime
+extern "C" Q_DECL_EXPORT
+double ritual_get_16QVkCommandBuffer11lastGpuTime(QVkCommandBuffer *self) {
+  return self->lastGpuTime;
+}
+
+//  writes the data member double QVkCommandBuffer::lastGpuTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer11lastGpuTime(
+    QVkCommandBuffer *self,
+    double value) {
+  self->lastGpuTime = value;
+}
+
+//  reads the data member QRhiRenderTarget * QVkCommandBuffer::currentTarget
+extern "C" Q_DECL_EXPORT
+QRhiRenderTarget *ritual_get_16QVkCommandBuffer13currentTarget(
+    QVkCommandBuffer *self) {
+  return self->currentTarget;
+}
+
+//  writes the data member QRhiRenderTarget * QVkCommandBuffer::currentTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer13currentTarget(
+    QVkCommandBuffer *self,
+    QRhiRenderTarget *value) {
+  self->currentTarget = value;
+}
+
+//  reads the data member QRhiGraphicsPipeline *
+//      QVkCommandBuffer::currentGraphicsPipeline
+extern "C" Q_DECL_EXPORT
+QRhiGraphicsPipeline *ritual_get_16QVkCommandBuffer23currentGraphicsPipeline(
+    QVkCommandBuffer *self) {
+  return self->currentGraphicsPipeline;
+}
+
+//  writes the data member QRhiGraphicsPipeline *
+//      QVkCommandBuffer::currentGraphicsPipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer23currentGraphicsPipeline(
+    QVkCommandBuffer *self,
+    QRhiGraphicsPipeline *value) {
+  self->currentGraphicsPipeline = value;
+}
+
+//  reads the data member QRhiComputePipeline *
+//      QVkCommandBuffer::currentComputePipeline
+extern "C" Q_DECL_EXPORT
+QRhiComputePipeline *ritual_get_16QVkCommandBuffer22currentComputePipeline(
+    QVkCommandBuffer *self) {
+  return self->currentComputePipeline;
+}
+
+//  writes the data member QRhiComputePipeline *
+//      QVkCommandBuffer::currentComputePipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer22currentComputePipeline(
+    QVkCommandBuffer *self,
+    QRhiComputePipeline *value) {
+  self->currentComputePipeline = value;
+}
+
+//  reads the data member uint QVkCommandBuffer::currentPipelineGeneration
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QVkCommandBuffer25currentPipelineGeneration(
+    QVkCommandBuffer *self) {
+  return self->currentPipelineGeneration;
+}
+
+//  writes the data member uint QVkCommandBuffer::currentPipelineGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer25currentPipelineGeneration(
+    QVkCommandBuffer *self,
+    uint value) {
+  self->currentPipelineGeneration = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QVkCommandBuffer::currentGraphicsSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_16QVkCommandBuffer18currentGraphicsSrb(
+    QVkCommandBuffer *self) {
+  return self->currentGraphicsSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QVkCommandBuffer::currentGraphicsSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer18currentGraphicsSrb(
+    QVkCommandBuffer *self,
+    QRhiShaderResourceBindings *value) {
+  self->currentGraphicsSrb = value;
+}
+
+//  reads the data member QRhiShaderResourceBindings *
+//      QVkCommandBuffer::currentComputeSrb
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBindings *ritual_get_16QVkCommandBuffer17currentComputeSrb(
+    QVkCommandBuffer *self) {
+  return self->currentComputeSrb;
+}
+
+//  writes the data member QRhiShaderResourceBindings *
+//      QVkCommandBuffer::currentComputeSrb
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer17currentComputeSrb(
+    QVkCommandBuffer *self,
+    QRhiShaderResourceBindings *value) {
+  self->currentComputeSrb = value;
+}
+
+//  reads the data member uint QVkCommandBuffer::currentSrbGeneration
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QVkCommandBuffer20currentSrbGeneration(
+    QVkCommandBuffer *self) {
+  return self->currentSrbGeneration;
+}
+
+//  writes the data member uint QVkCommandBuffer::currentSrbGeneration
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer20currentSrbGeneration(
+    QVkCommandBuffer *self,
+    uint value) {
+  self->currentSrbGeneration = value;
+}
+
+//  reads the data member int QVkCommandBuffer::currentDescSetSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QVkCommandBuffer18currentDescSetSlot(
+    QVkCommandBuffer *self) {
+  return self->currentDescSetSlot;
+}
+
+//  writes the data member int QVkCommandBuffer::currentDescSetSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer18currentDescSetSlot(
+    QVkCommandBuffer *self,
+    int value) {
+  self->currentDescSetSlot = value;
+}
+
+//  reads the data member VkBuffer QVkCommandBuffer::currentIndexBuffer
+extern "C" Q_DECL_EXPORT
+VkBuffer ritual_get_16QVkCommandBuffer18currentIndexBuffer(
+    QVkCommandBuffer *self) {
+  return self->currentIndexBuffer;
+}
+
+//  writes the data member VkBuffer QVkCommandBuffer::currentIndexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer18currentIndexBuffer(
+    QVkCommandBuffer *self,
+    VkBuffer value) {
+  self->currentIndexBuffer = value;
+}
+
+//  reads the data member quint32 QVkCommandBuffer::currentIndexOffset
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QVkCommandBuffer18currentIndexOffset(
+    QVkCommandBuffer *self) {
+  return self->currentIndexOffset;
+}
+
+//  writes the data member quint32 QVkCommandBuffer::currentIndexOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer18currentIndexOffset(
+    QVkCommandBuffer *self,
+    quint32 value) {
+  self->currentIndexOffset = value;
+}
+
+//  reads the data member bool QVkCommandBuffer::inExternal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QVkCommandBuffer10inExternal(QVkCommandBuffer *self) {
+  return self->inExternal;
+}
+
+//  writes the data member bool QVkCommandBuffer::inExternal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer10inExternal(
+    QVkCommandBuffer *self,
+    bool value) {
+  self->inExternal = value;
+}
+
+//  reads the data member bool QVkCommandBuffer::hasShadingRateSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QVkCommandBuffer17hasShadingRateSet(
+    QVkCommandBuffer *self) {
+  return self->hasShadingRateSet;
+}
+
+//  writes the data member bool QVkCommandBuffer::hasShadingRateSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer17hasShadingRateSet(
+    QVkCommandBuffer *self,
+    bool value) {
+  self->hasShadingRateSet = value;
+}
+
+//  reads the data member bool QVkCommandBuffer::hasCustomScissorSet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QVkCommandBuffer19hasCustomScissorSet(
+    QVkCommandBuffer *self) {
+  return self->hasCustomScissorSet;
+}
+
+//  writes the data member bool QVkCommandBuffer::hasCustomScissorSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer19hasCustomScissorSet(
+    QVkCommandBuffer *self,
+    bool value) {
+  self->hasCustomScissorSet = value;
+}
+
+//  reads the data member QRhiViewport QVkCommandBuffer::currentViewport
+extern "C" Q_DECL_EXPORT
+QRhiViewport *ritual_get_16QVkCommandBuffer15currentViewport(
+    QVkCommandBuffer *self) {
+  return &self->currentViewport;
+}
+
+//  writes the data member QRhiViewport QVkCommandBuffer::currentViewport
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer15currentViewport(
+    QVkCommandBuffer *self,
+    const QRhiViewport *value) {
+  self->currentViewport = *value;
+}
+
+//  reads the data member QVector<QRhiPassResourceTracker>
+//      QVkCommandBuffer::passResTrackers
+extern "C" Q_DECL_EXPORT
+QList<QRhiPassResourceTracker> *ritual_get_16QVkCommandBuffer15passResTrackers(
+    QVkCommandBuffer *self) {
+  return &self->passResTrackers;
+}
+
+//  writes the data member QVector<QRhiPassResourceTracker>
+//      QVkCommandBuffer::passResTrackers
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer15passResTrackers(
+    QVkCommandBuffer *self,
+    const QList<QRhiPassResourceTracker> *value) {
+  self->passResTrackers = *value;
+}
+
+//  reads the data member int QVkCommandBuffer::currentPassResTrackerIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QVkCommandBuffer26currentPassResTrackerIndex(
+    QVkCommandBuffer *self) {
+  return self->currentPassResTrackerIndex;
+}
+
+//  writes the data member int QVkCommandBuffer::currentPassResTrackerIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QVkCommandBuffer26currentPassResTrackerIndex(
+    QVkCommandBuffer *self,
+    int value) {
+  self->currentPassResTrackerIndex = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -44,9 +47,13 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::ClipBlendValue that has a
-  ritual and that Python can call so far, 6 names in all: 'clipId',
-  'setClipId', 'syncFromFrontEnd', 'duration', 'setClipFormat', 'clipFormat'.
-  It can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 8 names in all: 'clipId',
+  'setClipId', 'syncFromFrontEnd', 'allDependencyIds',
+  'currentDependencyIds', 'duration', 'setClipFormat', 'clipFormat'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::ClipBlendValue that Python can read are
+  attributes, 3 in all: 'm_clipId', 'm_animatorIds', 'm_clipFormats'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,12 +61,6 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
   - Qt's 'Qt3DAnimation::Animation::ClipBlendValue::~ClipBlendValue()': the
     destructor: Python never removes a C++
     Qt3DAnimation::Animation::ClipBlendValue.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds() const':
-    gives a type Python has no way to take yet.
   - Qt's 'const ClipFormat
     &Qt3DAnimation::Animation::ClipBlendValue::clipFormat(Qt3DCore::QNodeId
     animatorId) const': takes in Python what 'ClipFormat
@@ -105,12 +106,71 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::ClipBlendValue, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_clipId = Field()
+  m_animatorIds = Field()
+  m_clipFormats = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipId.GET
+  def _getM_clipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::ClipBlendValue::m_clipId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DAnimation::Animation::ClipBlendValue. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::ClipBlendValue::m_clipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ClipBlendValue8m_clipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_animatorIds.GET
+  def _getM_animatorIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::ClipBlendValue::m_animatorIds' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::ClipBlendValue. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::ClipBlendValue::m_animatorIds
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ClipBlendValue13m_animatorId'
+        's',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_clipFormats.GET
+  def _getM_clipFormats(self) -> QList[Qt3DAnimation.Animation.ClipFormat]:
+    """
+    Reads Qt's data member 'QList<Qt3DAnimation::Animation::ClipFormat>
+    Qt3DAnimation::Animation::ClipBlendValue::m_clipFormats' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::ClipBlendValue. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<ClipFormat>
+    #      Qt3DAnimation::Animation::ClipBlendValue::m_clipFormats
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ClipBlendValue13m_clipFormat'
+        's',
+    )
+    return QList[Qt3DAnimation.Animation.ClipFormat]._cuteInside(address, self)
 
   def clipId(self) -> Qt3DCore.QNodeId:
     """
@@ -134,6 +194,51 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
     )
     return Qt3DCore.QNodeId._cuteOwning(address)
 
+  def allDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendvalue.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::ClipBlendValue::allDependencyIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation14ClipBlendValue16allDependency'
+        'IdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
+  def currentDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendvalue.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::ClipBlendValue::currentDependencyIds()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation14ClipBlendValue20currentDepend'
+        'encyIdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   def duration(self) -> float:
     """
     Calls Qt's 'double Qt3DAnimation::Animation::ClipBlendValue::duration()
@@ -153,6 +258,64 @@ class ClipBlendValue(Qt3DAnimation.Animation.ClipBlendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipId.SET
+  def _setM_clipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::ClipBlendValue::m_clipId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_clipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::ClipBlendValue::m_clipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ClipBlendValue8m_clipId',
+        self._valueOf(value),
+    )
+
+  @m_animatorIds.SET
+  def _setM_animatorIds(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::ClipBlendValue::m_animatorIds'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_animatorIds', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::ClipBlendValue::m_animatorIds
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ClipBlendValue13m_animatorId'
+        's',
+        self._valueOf(value),
+    )
+
+  @m_clipFormats.SET
+  def _setM_clipFormats(
+      self,
+      value: QList[Qt3DAnimation.Animation.ClipFormat],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DAnimation::Animation::ClipFormat>
+    Qt3DAnimation::Animation::ClipBlendValue::m_clipFormats'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.ClipFormat](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.ClipFormat]):
+      raise TypeException(
+          'm_clipFormats', value, QList[Qt3DAnimation.Animation.ClipFormat])
+    #  writes the data member QList<ClipFormat>
+    #      Qt3DAnimation::Animation::ClipBlendValue::m_clipFormats
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ClipBlendValue13m_clipFormat'
+        's',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def setClipId(self, clipId: Qt3DCore.QNodeId) -> None:

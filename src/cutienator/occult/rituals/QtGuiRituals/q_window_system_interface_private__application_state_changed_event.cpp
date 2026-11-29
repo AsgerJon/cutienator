@@ -25,3 +25,51 @@ void ritual_ZN29QWindowSystemInterfacePrivate28ApplicationStateChangedEventD1Ev(
     QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::ApplicationS
+//      tateChangedEvent(const
+//      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *ritual_ZN29QWindowSystemInterfacePrivate28ApplicationStateChangedEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *other) {
+  return new QWindowSystemInterfacePrivate::ApplicationStateChangedEvent(
+      *other);
+}
+
+//  reads the data member Qt::ApplicationState
+//      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::newState
+extern "C" Q_DECL_EXPORT
+Qt::ApplicationState ritual_get_29QWindowSystemInterfacePrivate28ApplicationStateChangedEvent8newState(
+    QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *self) {
+  return self->newState;
+}
+
+//  writes the data member Qt::ApplicationState
+//      QWindowSystemInterfacePrivate::ApplicationStateChangedEvent::newState
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate28ApplicationStateChangedEvent8newState(
+    QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *self,
+    Qt::ApplicationState value) {
+  self->newState = value;
+}
+
+//  reads the data member bool QWindowSystemInterfacePrivate::ApplicationStat
+//      eChangedEvent::forcePropagate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QWindowSystemInterfacePrivate28ApplicationStateChangedEvent14forcePropagate(
+    QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *self) {
+  return self->forcePropagate;
+}
+
+//  writes the data member bool QWindowSystemInterfacePrivate::ApplicationSta
+//      teChangedEvent::forcePropagate
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate28ApplicationStateChangedEvent14forcePropagate(
+    QWindowSystemInterfacePrivate::ApplicationStateChangedEvent *self,
+    bool value) {
+  self->forcePropagate = value;
+}

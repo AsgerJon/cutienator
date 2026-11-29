@@ -27,6 +27,19 @@
     "ritual_own_ZNK3QV48Compiler11ControlFlow5labelEv": ["text", "address"],
     "ritual_own_ZN3QV48Compiler11ControlFlow14requiresUnwindEv": [
       "bool", "address"
+    ],
+    "ritual_ZN3QV48Compiler11ControlFlowC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV48Compiler11ControlFlow2cg": ["address", "address"],
+    "ritual_set_3QV48Compiler11ControlFlow2cg": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler11ControlFlow6parent": ["address", "address"],
+    "ritual_set_3QV48Compiler11ControlFlow6parent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler11ControlFlow4type": ["int", "address"],
+    "ritual_set_3QV48Compiler11ControlFlow4type": [
+      "nothing", "address", "int"
     ]
   }
 }

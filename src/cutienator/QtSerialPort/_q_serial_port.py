@@ -84,10 +84,12 @@ class QSerialPort(QIODevice):
     gives a type Python has no way to take yet.
   - Qt's 'QBindable<bool> QSerialPort::bindableIsBreakEnabled()': gives a
     type Python has no way to take yet.
-  - Qt's 'qint64 QSerialPort::readData(char *data, qint64 maxSize)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QSerialPort::readData(char *data, qint64 maxSize)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'qint64 QSerialPort::readLineData(char *data, qint64 maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -1270,9 +1272,8 @@ class QSerialPort(QIODevice):
         'ritual_ZN11QSerialPort30settingsRestoredOnCloseChangedEb', restore,
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QSerialPort::writeData(const char *data, qint64
     maxSize)'.
@@ -1282,16 +1283,13 @@ class QSerialPort(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
     return self.uglySide.call(
-        'ritual_ZN11QSerialPort9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        'ritual_ZN11QSerialPort9writeDataEPKcx', data, len(data),
     )
 
   @staticmethod

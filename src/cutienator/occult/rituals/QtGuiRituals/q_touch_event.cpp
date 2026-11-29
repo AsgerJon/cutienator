@@ -249,3 +249,46 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK11QTouchEvent10isEndEventEv(const QTouchEvent *self) {
   return self->QTouchEvent::isEndEvent();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject * QTouchEvent::m_target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_11QTouchEvent8m_target(QTouchEvent *self) {
+  return self->m_target;
+}
+
+//  writes the data member QObject * QTouchEvent::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTouchEvent8m_target(QTouchEvent *self, QObject *value) {
+  self->m_target = value;
+}
+
+//  reads the data member QEventPoint::States QTouchEvent::m_touchPointStates
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QTouchEvent18m_touchPointStates(QTouchEvent *self) {
+  return static_cast<int>(self->m_touchPointStates.toInt());
+}
+
+//  writes the data member QEventPoint::States
+//      QTouchEvent::m_touchPointStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTouchEvent18m_touchPointStates(
+    QTouchEvent *self,
+    int value) {
+  self->m_touchPointStates = QFlags<QEventPoint::State>::fromInt(value);
+}
+
+//  reads the data member quint32 QTouchEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_11QTouchEvent10m_reserved(QTouchEvent *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member quint32 QTouchEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTouchEvent10m_reserved(QTouchEvent *self, quint32 value) {
+  self->m_reserved = value;
+}

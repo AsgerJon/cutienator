@@ -169,6 +169,47 @@
     ],
     "ritual_ZNK16QQmlPropertyData10doMetacallILN11QMetaObject4CallE8EEEvP7QObjectiPPv": [
       "nothing", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_ZN16QQmlPropertyDataC1Ev": ["address"],
+    "ritual_ZN16QQmlPropertyDataC1ERKS_": ["address", "address"],
+    "ritual_get_16QQmlPropertyData7m_flags": ["address", "address"],
+    "ritual_set_16QQmlPropertyData7m_flags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlPropertyData11m_coreIndex": ["short", "address"],
+    "ritual_set_16QQmlPropertyData11m_coreIndex": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QQmlPropertyData13m_notifyIndex": ["short", "address"],
+    "ritual_set_16QQmlPropertyData13m_notifyIndex": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QQmlPropertyData15m_overrideIndex": ["short", "address"],
+    "ritual_set_16QQmlPropertyData15m_overrideIndex": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QQmlPropertyData39m_metaObjectOffsetOrAliasTargetObjectId": [
+      "short", "address"
+    ],
+    "ritual_set_16QQmlPropertyData39m_metaObjectOffsetOrAliasTargetObjectId": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_16QQmlPropertyData10m_revision": ["address", "address"],
+    "ritual_set_16QQmlPropertyData10m_revision": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlPropertyData13m_typeVersion": ["address", "address"],
+    "ritual_set_16QQmlPropertyData13m_typeVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlPropertyData10m_propType": ["address", "address"],
+    "ritual_set_16QQmlPropertyData10m_propType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlPropertyData": ["address"],
+    "ritual_list_add_QQmlPropertyData": ["nothing", "address", "address"],
+    "ritual_list_size_QQmlPropertyData": ["long long", "address"],
+    "ritual_list_at_QQmlPropertyData": ["address", "address", "long long"],
+    "ritual_list_drop_QQmlPropertyData": ["nothing", "address"]
   }
 }

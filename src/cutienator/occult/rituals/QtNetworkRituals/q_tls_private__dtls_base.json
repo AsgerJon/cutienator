@@ -28,6 +28,7 @@
     ],
     "ritual_take_QTlsPrivate_DtlsBase": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN11QTlsPrivate8DtlsBaseC1Ev": ["address"]
   }
 }

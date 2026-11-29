@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,8 +59,10 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   'setter0MemberData', 'setter0Inline', 'setter0setter0', 'setterInsert',
   'setterQObject', 'arrayLengthSetter', 'markObjects', 'contextGetter',
   'doCallGlobal', 'globalGetter', 'getter', 'setter', 'releasePropertyCache'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QV4::Lookup that Python can read are attributes, 6 in all: 'call',
+  'padding', 'nameIndex', 'forCall', 'asVariant', 'reserved'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -1617,6 +1621,17 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Lookup, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  call = Field()
+  padding = Field()
+  nameIndex = Field()
+  forCall = Field()
+  asVariant = Field()
+  reserved = Field()
 
   #  Virtual Variables
 
@@ -1624,9 +1639,123 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @call.GET
+  def _getCall(self) -> Call:
+    """
+    Reads Qt's data member 'QV4::Lookup::Call QV4::Lookup::call'.
+    """
+    #  reads the data member Call QV4::Lookup::call
+    return Lookup.Call(self.uglySide.call('ritual_get_3QV46Lookup4call'))
+
+  @padding.GET
+  def _getPadding(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QV4::Lookup::padding'.
+    """
+    #  reads the data member quint16 QV4::Lookup::padding
+    return self.uglySide.call('ritual_get_3QV46Lookup7padding')
+
+  @nameIndex.GET
+  def _getNameIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Lookup::nameIndex'.
+    """
+    #  reads the data member uint QV4::Lookup::nameIndex
+    return self.uglySide.call('ritual_get_3QV46Lookup9nameIndex')
+
+  @forCall.GET
+  def _getForCall(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Lookup::forCall'.
+    """
+    #  reads the data member uint QV4::Lookup::forCall
+    return self.uglySide.call('ritual_get_3QV46Lookup7forCall')
+
+  @asVariant.GET
+  def _getAsVariant(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Lookup::asVariant'.
+    """
+    #  reads the data member uint QV4::Lookup::asVariant
+    return self.uglySide.call('ritual_get_3QV46Lookup9asVariant')
+
+  @reserved.GET
+  def _getReserved(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::Lookup::reserved'.
+    """
+    #  reads the data member uint QV4::Lookup::reserved
+    return self.uglySide.call('ritual_get_3QV46Lookup8reserved')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @call.SET
+  def _setCall(self, value: Call) -> None:
+    """
+    Writes Qt's data member 'QV4::Lookup::Call QV4::Lookup::call'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Lookup.Call):
+      raise TypeException('call', value, Lookup.Call)
+    #  writes the data member Call QV4::Lookup::call
+    self.uglySide.call('ritual_set_3QV46Lookup4call', value.value)
+
+  @padding.SET
+  def _setPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QV4::Lookup::padding'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('padding', value, int)
+    #  writes the data member quint16 QV4::Lookup::padding
+    self.uglySide.call('ritual_set_3QV46Lookup7padding', value)
+
+  @nameIndex.SET
+  def _setNameIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Lookup::nameIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nameIndex', value, int)
+    #  writes the data member uint QV4::Lookup::nameIndex
+    self.uglySide.call('ritual_set_3QV46Lookup9nameIndex', value)
+
+  @forCall.SET
+  def _setForCall(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Lookup::forCall'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('forCall', value, int)
+    #  writes the data member uint QV4::Lookup::forCall
+    self.uglySide.call('ritual_set_3QV46Lookup7forCall', value)
+
+  @asVariant.SET
+  def _setAsVariant(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Lookup::asVariant'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('asVariant', value, int)
+    #  writes the data member uint QV4::Lookup::asVariant
+    self.uglySide.call('ritual_set_3QV46Lookup9asVariant', value)
+
+  @reserved.SET
+  def _setReserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::Lookup::reserved'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reserved', value, int)
+    #  writes the data member uint QV4::Lookup::reserved
+    self.uglySide.call('ritual_set_3QV46Lookup8reserved', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1636,9 +1765,53 @@ class Lookup(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Lookup:
+    """
+    Gives a new QV4::Lookup made by Qt's copy constructor: a C++ QV4::Lookup
+    of its own, which Python owns, holding what this one holds.
+    """
+    return Lookup(self)
+
+  def __deepcopy__(self, memo: dict) -> Lookup:
+    """As '__copy__': C++ copies a QV4::Lookup whole."""
+    return Lookup(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Lookup::Lookup()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#Lookup
+    """
+    #  QV4::Lookup::Lookup()
+    self._noteCreation(Lookup, lambda: Rituals.call(
+        'ritual_ZN3QV46LookupC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Lookup) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Lookup::Lookup(const QV4::Lookup
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-lookup.html#Lookup
+
+    Parameters
+    ----------
+
+    other : Lookup
+      Passed on as a value: Qt reads the C++ QV4::Lookup, which stays
+      Python's own.
+    """
+    #  QV4::Lookup::Lookup(const QV4::Lookup &other)
+    self._noteCreation(Lookup, lambda: Rituals.call(
+        'ritual_ZN3QV46LookupC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

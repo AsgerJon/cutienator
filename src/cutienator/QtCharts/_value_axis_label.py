@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class ValueAxisLabel(EditableAxisLabel):
   Every function of Qt's ValueAxisLabel that has a ritual and that Python can
   call so far, 9 names in all: 'metaObject', 'tr', 'keyPressEvent', 'value',
   'setValue', 'setInitialEditValue', 'finishEditing', 'resetBeforeEditValue',
-  'valueChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'valueChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's ValueAxisLabel that Python can read are attributes, 2
+  in all: 'm_value', 'm_valueBeforeEdit'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,37 @@ class ValueAxisLabel(EditableAxisLabel):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ValueAxisLabel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_value = Field()
+  m_valueBeforeEdit = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'qreal ValueAxisLabel::m_value'.
+    """
+    #  reads the data member qreal ValueAxisLabel::m_value
+    return self.uglySide.call('ritual_get_14ValueAxisLabel7m_value')
+
+  @m_valueBeforeEdit.GET
+  def _getM_valueBeforeEdit(self) -> float:
+    """
+    Reads Qt's data member 'qreal ValueAxisLabel::m_valueBeforeEdit'.
+    """
+    #  reads the data member qreal ValueAxisLabel::m_valueBeforeEdit
+    return self.uglySide.call(
+        'ritual_get_14ValueAxisLabel17m_valueBeforeEdit',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -190,6 +219,30 @@ class ValueAxisLabel(EditableAxisLabel):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal ValueAxisLabel::m_value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member qreal ValueAxisLabel::m_value
+    self.uglySide.call('ritual_set_14ValueAxisLabel7m_value', value)
+
+  @m_valueBeforeEdit.SET
+  def _setM_valueBeforeEdit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal ValueAxisLabel::m_valueBeforeEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_valueBeforeEdit', value, int, float)
+    #  writes the data member qreal ValueAxisLabel::m_valueBeforeEdit
+    self.uglySide.call(
+        'ritual_set_14ValueAxisLabel17m_valueBeforeEdit', value,
+    )
 
   @overload(float)
   def setValue(self, value: float) -> None:

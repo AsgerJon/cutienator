@@ -11,6 +11,36 @@
     "ritual_ZN24QOffscreenSurfacePrivateD1Ev": ["nothing", "address"],
     "ritual_ZN24QOffscreenSurfacePrivate3getEP17QOffscreenSurface": [
       "address", "address"
+    ],
+    "ritual_get_24QOffscreenSurfacePrivate11surfaceType": ["int", "address"],
+    "ritual_set_24QOffscreenSurfacePrivate11surfaceType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QOffscreenSurfacePrivate24platformOffscreenSurface": [
+      "address", "address"
+    ],
+    "ritual_set_24QOffscreenSurfacePrivate24platformOffscreenSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOffscreenSurfacePrivate15offscreenWindow": [
+      "address", "address"
+    ],
+    "ritual_set_24QOffscreenSurfacePrivate15offscreenWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOffscreenSurfacePrivate15requestedFormat": [
+      "address", "address"
+    ],
+    "ritual_set_24QOffscreenSurfacePrivate15requestedFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOffscreenSurfacePrivate6screen": ["address", "address"],
+    "ritual_set_24QOffscreenSurfacePrivate6screen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOffscreenSurfacePrivate4size": ["address", "address"],
+    "ritual_set_24QOffscreenSurfacePrivate4size": [
+      "nothing", "address", "address"
     ]
   }
 }

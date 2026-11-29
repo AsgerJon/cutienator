@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Heap19TypedArrayPrototype4initENS_14TypedArrayTypeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Heap19TypedArrayPrototype4type": ["int", "address"],
+    "ritual_set_3QV44Heap19TypedArrayPrototype4type": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -507,3 +507,139 @@ void ritual_own_ZN15QQStyleKitStyle17componentCompleteEv(
     QQStyleKitStyle *self) {
   static_cast<OwnQQStyleKitStyle *>(self)->OwnQQStyleKitStyle::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQStyleKitStyle::m_completed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQStyleKitStyle11m_completed(QQStyleKitStyle *self) {
+  return self->m_completed;
+}
+
+//  writes the data member bool QQStyleKitStyle::m_completed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle11m_completed(
+    QQStyleKitStyle *self,
+    bool value) {
+  self->m_completed = value;
+}
+
+//  reads the data member bool QQStyleKitStyle::m_isUpdatingPalette
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQStyleKitStyle19m_isUpdatingPalette(
+    QQStyleKitStyle *self) {
+  return self->m_isUpdatingPalette;
+}
+
+//  writes the data member bool QQStyleKitStyle::m_isUpdatingPalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle19m_isUpdatingPalette(
+    QQStyleKitStyle *self,
+    bool value) {
+  self->m_isUpdatingPalette = value;
+}
+
+//  reads the data member bool QQStyleKitStyle::m_hasVariations
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QQStyleKitStyle15m_hasVariations(QQStyleKitStyle *self) {
+  return self->m_hasVariations;
+}
+
+//  writes the data member bool QQStyleKitStyle::m_hasVariations
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle15m_hasVariations(
+    QQStyleKitStyle *self,
+    bool value) {
+  self->m_hasVariations = value;
+}
+
+//  reads the data member QQuickPalette * QQStyleKitStyle::m_paletteProxy
+extern "C" Q_DECL_EXPORT
+QQuickPalette *ritual_get_15QQStyleKitStyle14m_paletteProxy(
+    QQStyleKitStyle *self) {
+  return self->m_paletteProxy;
+}
+
+//  writes the data member QQuickPalette * QQStyleKitStyle::m_paletteProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle14m_paletteProxy(
+    QQStyleKitStyle *self,
+    QQuickPalette *value) {
+  self->m_paletteProxy = value;
+}
+
+//  reads the data member QPalette QQStyleKitStyle::m_effectivePalette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_15QQStyleKitStyle18m_effectivePalette(
+    QQStyleKitStyle *self) {
+  return &self->m_effectivePalette;
+}
+
+//  writes the data member QPalette QQStyleKitStyle::m_effectivePalette
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle18m_effectivePalette(
+    QQStyleKitStyle *self,
+    const QPalette *value) {
+  self->m_effectivePalette = *value;
+}
+
+//  reads the data member QString QQStyleKitStyle::m_themeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QQStyleKitStyle11m_themeName(QQStyleKitStyle *self) {
+  return new QString(self->m_themeName);
+}
+
+//  writes the data member QString QQStyleKitStyle::m_themeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle11m_themeName(
+    QQStyleKitStyle *self,
+    const QString *value) {
+  self->m_themeName = *value;
+}
+
+//  reads the data member QString QQStyleKitStyle::m_effectiveThemeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QQStyleKitStyle20m_effectiveThemeName(
+    QQStyleKitStyle *self) {
+  return new QString(self->m_effectiveThemeName);
+}
+
+//  writes the data member QString QQStyleKitStyle::m_effectiveThemeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle20m_effectiveThemeName(
+    QQStyleKitStyle *self,
+    const QString *value) {
+  self->m_effectiveThemeName = *value;
+}
+
+//  reads the data member QStringList QQStyleKitStyle::m_availableThemeNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_15QQStyleKitStyle21m_availableThemeNames(
+    QQStyleKitStyle *self) {
+  return &self->m_availableThemeNames;
+}
+
+//  writes the data member QStringList QQStyleKitStyle::m_availableThemeNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle21m_availableThemeNames(
+    QQStyleKitStyle *self,
+    const QList<QString> *value) {
+  self->m_availableThemeNames = *value;
+}
+
+//  reads the data member QStringList QQStyleKitStyle::m_customThemeNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_15QQStyleKitStyle18m_customThemeNames(
+    QQStyleKitStyle *self) {
+  return &self->m_customThemeNames;
+}
+
+//  writes the data member QStringList QQStyleKitStyle::m_customThemeNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QQStyleKitStyle18m_customThemeNames(
+    QQStyleKitStyle *self,
+    const QList<QString> *value) {
+  self->m_customThemeNames = *value;
+}

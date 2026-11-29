@@ -5,6 +5,41 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN17QQuickTextPrivate8LinkDescD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQuickTextPrivate8LinkDescD1Ev": ["nothing", "address"],
+    "ritual_ZN17QQuickTextPrivate8LinkDescC1Ev": ["address"],
+    "ritual_ZN17QQuickTextPrivate8LinkDescC1ERKS0_": ["address", "address"],
+    "ritual_get_17QQuickTextPrivate8LinkDesc8m_anchor": ["text", "address"],
+    "ritual_set_17QQuickTextPrivate8LinkDesc8m_anchor": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQuickTextPrivate8LinkDesc14m_anchorTarget": [
+      "text", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate8LinkDesc14m_anchorTarget": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QQuickTextPrivate8LinkDesc12m_startIndex": [
+      "int", "address"
+    ],
+    "ritual_set_17QQuickTextPrivate8LinkDesc12m_startIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate8LinkDesc10m_endIndex": ["int", "address"],
+    "ritual_set_17QQuickTextPrivate8LinkDesc10m_endIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QQuickTextPrivate8LinkDesc4rect": ["address", "address"],
+    "ritual_set_17QQuickTextPrivate8LinkDesc4rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickTextPrivate__LinkDesc": ["address"],
+    "ritual_list_add_QQuickTextPrivate__LinkDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickTextPrivate__LinkDesc": ["long long", "address"],
+    "ritual_list_at_QQuickTextPrivate__LinkDesc": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickTextPrivate__LinkDesc": ["nothing", "address"]
   }
 }

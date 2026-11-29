@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime16PopScriptContext4callEPNS_15ExecutionEngineE": [
       "nothing", "address"
     ],
-    "ritual_ZN3QV47Runtime16PopScriptContextD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime16PopScriptContextD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime16PopScriptContextC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime16PopScriptContextC1ERKS1_": ["address", "address"]
   }
 }

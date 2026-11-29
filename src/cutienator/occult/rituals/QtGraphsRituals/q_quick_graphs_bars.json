@@ -451,6 +451,266 @@
     ],
     "ritual_drop_QQuickGraphsBars__QQmlListProperty_QBar3DSeries": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars15m_changeTracker": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars15m_changeTracker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_changedItems": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars14m_changedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars13m_changedRows": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars13m_changedRows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars15m_primarySeries": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars15m_primarySeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars22m_isMultiSeriesUniform": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars22m_isMultiSeriesUniform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars19m_isBarSpecRelative": ["bool", "address"],
+    "ritual_set_16QQuickGraphsBars19m_isBarSpecRelative": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars19m_barThicknessRatio": [
+      "float", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars19m_barThicknessRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars12m_barSpacing": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars12m_barSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars12m_floorLevel": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars12m_floorLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars17m_barSeriesMargin": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars17m_barSeriesMargin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars16m_cachedRowCount": [
+      "long long", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars16m_cachedRowCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars19m_cachedColumnCount": [
+      "long long", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars19m_cachedColumnCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars8m_minRow": ["long long", "address"],
+    "ritual_set_16QQuickGraphsBars8m_minRow": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars8m_maxRow": ["long long", "address"],
+    "ritual_set_16QQuickGraphsBars8m_maxRow": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars8m_minCol": ["long long", "address"],
+    "ritual_set_16QQuickGraphsBars8m_minCol": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars8m_maxCol": ["long long", "address"],
+    "ritual_set_16QQuickGraphsBars8m_maxCol": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars9m_newRows": ["long long", "address"],
+    "ritual_set_16QQuickGraphsBars9m_newRows": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars9m_newCols": ["long long", "address"],
+    "ritual_set_16QQuickGraphsBars9m_newCols": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_maxSceneSize": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_maxSceneSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars10m_rowWidth": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars10m_rowWidth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars13m_columnDepth": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars13m_columnDepth": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_maxDimension": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_maxDimension": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars13m_scaleFactor": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars13m_scaleFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_xScaleFactor": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_xScaleFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_zScaleFactor": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_zScaleFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars23m_cachedBarSeriesMargin": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars23m_cachedBarSeriesMargin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars20m_cachedBarThickness": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars20m_cachedBarThickness": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars18m_cachedBarSpacing": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars18m_cachedBarSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars8m_xScale": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars8m_xScale": ["nothing", "address", "float"],
+    "ritual_get_16QQuickGraphsBars8m_yScale": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars8m_yScale": ["nothing", "address", "float"],
+    "ritual_get_16QQuickGraphsBars8m_zScale": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars8m_zScale": ["nothing", "address", "float"],
+    "ritual_get_16QQuickGraphsBars19m_vBackgroundMargin": [
+      "float", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars19m_vBackgroundMargin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars19m_hBackgroundMargin": [
+      "float", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars19m_hBackgroundMargin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars19m_hasNegativeValues": ["bool", "address"],
+    "ritual_set_16QQuickGraphsBars19m_hasNegativeValues": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars15m_noZeroInRange": ["bool", "address"],
+    "ritual_set_16QQuickGraphsBars15m_noZeroInRange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars18m_actualFloorLevel": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars18m_actualFloorLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars18m_heightNormalizer": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars18m_heightNormalizer": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars22m_backgroundAdjustment": [
+      "float", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars22m_backgroundAdjustment": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars17m_floorBackground": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars17m_floorBackground": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars22m_floorBackgroundScale": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars22m_floorBackgroundScale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars25m_floorBackgroundRotation": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars25m_floorBackgroundRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars19m_selectedBarSeries": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars19m_selectedBarSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars13m_selectedBar": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars13m_selectedBar": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars16m_selectedBarPos": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars16m_selectedBarPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars10m_meshType": ["int", "address"],
+    "ritual_set_16QQuickGraphsBars10m_meshType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickGraphsBars8m_smooth": ["bool", "address"],
+    "ritual_set_16QQuickGraphsBars8m_smooth": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickGraphsBars19m_keepSeriesUniform": ["bool", "address"],
+    "ritual_set_16QQuickGraphsBars19m_keepSeriesUniform": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars21m_hasHighlightTexture": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars21m_hasHighlightTexture": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_seriesScaleX": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_seriesScaleX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_seriesScaleZ": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_seriesScaleZ": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars12m_seriesStep": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars12m_seriesStep": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars13m_seriesStart": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars13m_seriesStart": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars14m_zeroPosition": ["float", "address"],
+    "ritual_set_16QQuickGraphsBars14m_zeroPosition": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuickGraphsBars20m_visibleSeriesCount": ["int", "address"],
+    "ritual_set_16QQuickGraphsBars20m_visibleSeriesCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickGraphsBars18m_highlightTexture": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars18m_highlightTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars23m_multiHighlightTexture": [
+      "address", "address"
+    ],
+    "ritual_set_16QQuickGraphsBars23m_multiHighlightTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickGraphsBars16m_selectionDirty": ["bool", "address"],
+    "ritual_set_16QQuickGraphsBars16m_selectionDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuickGraphsBars12m_grabresult": ["address", "address"],
+    "ritual_set_16QQuickGraphsBars12m_grabresult": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -58,26 +58,23 @@ class QAccessibleTable(QAccessibleTableInterface, QAccessibleSelectionInterface,
   -----------
 
   Every function of Qt's QAccessibleTable that has a ritual and that Python
-  can call so far, 36 names in all: 'childAt', 'focusChild', 'childCount',
+  can call so far, 38 names in all: 'childAt', 'focusChild', 'childCount',
   'indexOfChild', 'parent', 'child', 'cellAt', 'caption', 'summary',
   'columnDescription', 'rowDescription', 'columnCount', 'rowCount',
   'selectedCellCount', 'selectedColumnCount', 'selectedRowCount',
-  'selectedCells', 'isColumnSelected', 'isRowSelected', 'selectRow',
-  'selectColumn', 'unselectRow', 'unselectColumn', 'selectedItemCount',
-  'selectedItems', 'isSelected', 'select', 'unselect', 'selectAll', 'clear',
-  'view', 'modelChange', 'cellRole', 'horizontalHeader', 'verticalHeader',
-  'logicalIndex'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'selectedCells', 'selectedColumns', 'selectedRows', 'isColumnSelected',
+  'isRowSelected', 'selectRow', 'selectColumn', 'unselectRow',
+  'unselectColumn', 'selectedItemCount', 'selectedItems', 'isSelected',
+  'select', 'unselect', 'selectAll', 'clear', 'view', 'modelChange',
+  'cellRole', 'horizontalHeader', 'verticalHeader', 'logicalIndex'. None can
+  be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'void *QAccessibleTable::interface_cast(QAccessible::InterfaceType
     t)': gives 'void', which has no cute class yet.
-  - Qt's 'QList<int> QAccessibleTable::selectedColumns() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'QList<int> QAccessibleTable::selectedRows() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QAccessibleTable::~QAccessibleTable()': the destructor: Python
     never removes a C++ QAccessibleTable.
 
@@ -490,6 +487,43 @@ class QAccessibleTable(QAccessibleTableInterface, QAccessibleSelectionInterface,
         'ritual_ZNK16QAccessibleTable13selectedCellsEv',
     )
     return QList[QAccessibleInterface]._cuteOwning(address)
+
+  def selectedColumns(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAccessibleTable::selectedColumns() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletable.html#selectedColumns
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAccessibleTable::selectedColumns() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QAccessibleTable15selectedColumnsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
+  def selectedRows(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QAccessibleTable::selectedRows() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaccessibletable.html#selectedRows
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QAccessibleTable::selectedRows() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QAccessibleTable12selectedRowsEv',
+    )
+    return QList[int]._cuteOwning(address)
 
   @overload(int)
   def isColumnSelected(self, column: int) -> bool:

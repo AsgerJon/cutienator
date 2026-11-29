@@ -15,13 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ControlFlow(CuteMixin, metaclass=MetaCute):
@@ -39,8 +47,10 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::Compiler::ControlFlow that has a ritual and
   that Python can call so far, 5 names in all: 'unwindTarget', 'label',
-  'hasLoop', 'requiresUnwind', 'loopLabel'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'hasLoop', 'requiresUnwind', 'loopLabel'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's QV4::Compiler::ControlFlow
+  that Python can read are attributes, 2 in all: 'parent', 'type'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,11 +62,13 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'BytecodeGenerator *QV4::Compiler::ControlFlow::generator() const':
     gives 'Moth::BytecodeGenerator', which has no cute class yet.
+  - Qt's 'reads the data member Codegen * QV4::Compiler::ControlFlow::cg':
+    gives 'QV4::Compiler::Codegen', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 3 the compiler refuses its ritual as it
+  3 of the 12 functions Qt declares: 3 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -72,7 +84,7 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   - A function giving a QV4::Compiler::ControlFlow back gives a copy the
     ritual made for Python, in a new cute QV4::Compiler::ControlFlow.
   - Each name of Qt's QV4::Compiler::ControlFlow that has no cute function
-    yet, '__init__', 'generator', 'getUnwindTarget', 'parentUnwindHandler',
+    yet, 'generator', 'getUnwindTarget', 'parentUnwindHandler',
     'unwindHandler', holds a function that raises 'NotImplementedError', and
     its docstring says why.
   """
@@ -120,9 +132,10 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QV4::Compiler::ControlFlow::UnwindTarget yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QV4::Compiler::ControlFlow::UnwindTarget yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::Compiler::ControlFlow::UnwindTarget that Python can read are
+    attributes, 1 in all: 'unwindLevel'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -171,6 +184,13 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::Compiler::ControlFlow::UnwindTarget,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    unwindLevel = Field()
 
     #  Virtual Variables
 
@@ -178,9 +198,37 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @unwindLevel.GET
+    def _getUnwindLevel(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QV4::Compiler::ControlFlow::UnwindTarget::unwindLevel'.
+      """
+      #  reads the data member int
+      #      QV4::Compiler::ControlFlow::UnwindTarget::unwindLevel
+      return self.uglySide.call(
+          'ritual_get_3QV48Compiler11ControlFlow12UnwindTarget11unwindLevel',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @unwindLevel.SET
+    def _setUnwindLevel(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QV4::Compiler::ControlFlow::UnwindTarget::unwindLevel'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('unwindLevel', value, int)
+      #  writes the data member int
+      #      QV4::Compiler::ControlFlow::UnwindTarget::unwindLevel
+      self.uglySide.call(
+          'ritual_set_3QV48Compiler11ControlFlow12UnwindTarget11unwindLevel',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +238,61 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UnwindTarget:
+      """
+      Gives a new QV4::Compiler::ControlFlow::UnwindTarget made by Qt's copy
+      constructor: a C++ QV4::Compiler::ControlFlow::UnwindTarget of its own,
+      which Python owns, holding what this one holds.
+      """
+      return ControlFlow.UnwindTarget(self)
+
+    def __deepcopy__(self, memo: dict) -> UnwindTarget:
+      """As '__copy__': C++ copies a QV4::Compiler::ControlFlow::UnwindTarget whole."""
+      return ControlFlow.UnwindTarget(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Compiler::ControlFlow::UnwindTarget::UnwindTarget()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compiler-controlflow-unwindtarget.html
+      """
+      #  QV4::Compiler::ControlFlow::UnwindTarget::UnwindTarget()
+      self._noteCreation(ControlFlow.UnwindTarget, lambda: Rituals.call(
+          'ritual_ZN3QV48Compiler11ControlFlow12UnwindTargetC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: ControlFlow.UnwindTarget) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::Compiler::ControlFlow::UnwindTarget::UnwindTarget(const
+      QV4::Compiler::ControlFlow::UnwindTarget &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-compiler-controlflow-unwindtarget.html
+
+      Parameters
+      ----------
+
+      other : ControlFlow.UnwindTarget
+        Passed on as a value: Qt reads the C++
+        QV4::Compiler::ControlFlow::UnwindTarget, which stays Python's own.
+      """
+      #  QV4::Compiler::ControlFlow::UnwindTarget::UnwindTarget(const
+      #      QV4::Compiler::ControlFlow::UnwindTarget &other)
+      self._noteCreation(ControlFlow.UnwindTarget, lambda: Rituals.call(
+          'ritual_ZN3QV48Compiler11ControlFlow12UnwindTargetC1ERKS2_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,12 +375,42 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::ControlFlow, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  parent = Field()
+  type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parent.GET
+  def _getParent(self) -> Optional[ControlFlow]:
+    """
+    Reads Qt's data member 'QV4::Compiler::ControlFlow *
+    QV4::Compiler::ControlFlow::parent'.
+    """
+    #  reads the data member ControlFlow * QV4::Compiler::ControlFlow::parent
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler11ControlFlow6parent',
+    )
+    return ControlFlow._cuteAt(address)
+
+  @type.GET
+  def _getType(self) -> Type:
+    """
+    Reads Qt's data member 'QV4::Compiler::ControlFlow::Type
+    QV4::Compiler::ControlFlow::type'.
+    """
+    #  reads the data member Type QV4::Compiler::ControlFlow::type
+    return ControlFlow.Type(self.uglySide.call(
+        'ritual_get_3QV48Compiler11ControlFlow4type',
+    ))
 
   def label(self) -> str:
     """
@@ -335,6 +465,36 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parent.SET
+  def _setParent(self, value: ControlFlow) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::ControlFlow *
+    QV4::Compiler::ControlFlow::parent'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (ControlFlow, NoneType)):
+      raise TypeException('parent', value, ControlFlow, NoneType)
+    #  writes the data member ControlFlow *
+    #      QV4::Compiler::ControlFlow::parent
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler11ControlFlow6parent',
+        self._addressOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QV4::Compiler::ControlFlow::Type
+    QV4::Compiler::ControlFlow::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, ControlFlow.Type):
+      raise TypeException('type', value, ControlFlow.Type)
+    #  writes the data member Type QV4::Compiler::ControlFlow::type
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler11ControlFlow4type', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -343,20 +503,44 @@ class ControlFlow(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ControlFlow:
+    """
+    Gives a new QV4::Compiler::ControlFlow made by Qt's copy constructor: a
+    C++ QV4::Compiler::ControlFlow of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ControlFlow(self)
+
+  def __deepcopy__(self, memo: dict) -> ControlFlow:
+    """As '__copy__': C++ copies a QV4::Compiler::ControlFlow whole."""
+    return ControlFlow(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: ControlFlow) -> None:
     """
-    Qt's 'QV4::Compiler::ControlFlow::ControlFlow(Codegen *cg, Type type)':
-    names 'QV4::Compiler::Codegen', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QV4::Compiler::ControlFlow::ControlFlow(const QV4::Compiler::ControlFlow
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compiler-controlflow.html#ControlFlow
+
+    Parameters
+    ----------
+
+    other : ControlFlow
+      Passed on as a value: Qt reads the C++ QV4::Compiler::ControlFlow,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QV4.Compiler.ControlFlow.__init__' has no cute function yet. Qt's "
-        "'QV4::Compiler::ControlFlow::ControlFlow(Codegen *cg, Type type)': "
-        "names 'QV4::Compiler::Codegen', which has no cute class yet.")
+    #  QV4::Compiler::ControlFlow::ControlFlow(const
+    #      QV4::Compiler::ControlFlow &other)
+    self._noteCreation(ControlFlow, lambda: Rituals.call(
+        'ritual_ZN3QV48Compiler11ControlFlowC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -256,3 +256,17 @@ bool ritual_take_QQmlDebugServiceFactory(
 }
 
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_debug)
+
+//  QQmlDebugServiceFactory::QQmlDebugServiceFactory()
+extern "C" Q_DECL_EXPORT
+QQmlDebugServiceFactory *ritual_ZN23QQmlDebugServiceFactoryC1Ev() {
+  return new CuteQQmlDebugServiceFactory();
+}
+
+#endif  // QT_CONFIG(qml_debug)

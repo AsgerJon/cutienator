@@ -17,9 +17,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import qdesigner_internal
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -57,7 +60,10 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::MorphLayoutCommand that has a
   ritual and that Python can call so far, 5 names in all: 'init', 'canMorph',
   'redo', 'undo', 'formatDescription'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  qdesigner_internal::MorphLayoutCommand that Python can read are attributes,
+  5 in all: 'm_breakLayoutCommand', 'm_layoutCommand', 'm_newType',
+  'm_widgets', 'm_layoutBase'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -205,6 +211,17 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::MorphLayoutCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_breakLayoutCommand = Field()
+  m_layoutCommand = Field()
+  m_newType = Field()
+  m_widgets = Field()
+  m_layoutBase = Field()
 
   #  Virtual Variables
 
@@ -212,9 +229,178 @@ class MorphLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_breakLayoutCommand.GET
+  def _getM_breakLayoutCommand(
+      self,
+  ) -> Optional[qdesigner_internal.BreakLayoutCommand]:
+    """
+    Reads Qt's data member 'qdesigner_internal::BreakLayoutCommand *
+    qdesigner_internal::MorphLayoutCommand::m_breakLayoutCommand'.
+    """
+    #  reads the data member BreakLayoutCommand *
+    #      qdesigner_internal::MorphLayoutCommand::m_breakLayoutCommand
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MorphLayoutCommand20m_breakLayout'
+        'Command',
+    )
+    return qdesigner_internal.BreakLayoutCommand._cuteAt(address)
+
+  @m_layoutCommand.GET
+  def _getM_layoutCommand(
+      self,
+  ) -> Optional[qdesigner_internal.LayoutCommand]:
+    """
+    Reads Qt's data member 'qdesigner_internal::LayoutCommand *
+    qdesigner_internal::MorphLayoutCommand::m_layoutCommand'.
+    """
+    #  reads the data member LayoutCommand *
+    #      qdesigner_internal::MorphLayoutCommand::m_layoutCommand
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MorphLayoutCommand15m_layoutComma'
+        'nd',
+    )
+    return qdesigner_internal.LayoutCommand._cuteAt(address)
+
+  @m_newType.GET
+  def _getM_newType(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::MorphLayoutCommand::m_newType'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::MorphLayoutCommand::m_newType
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MorphLayoutCommand9m_newType',
+    )
+
+  @m_widgets.GET
+  def _getM_widgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::MorphLayoutCommand::m_widgets' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::MorphLayoutCommand. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::MorphLayoutCommand::m_widgets
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MorphLayoutCommand9m_widgets',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_layoutBase.GET
+  def _getM_layoutBase(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::MorphLayoutCommand::m_layoutBase'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::MorphLayoutCommand::m_layoutBase
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18MorphLayoutCommand12m_layoutBase',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_breakLayoutCommand.SET
+  def _setM_breakLayoutCommand(
+      self,
+      value: qdesigner_internal.BreakLayoutCommand,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::BreakLayoutCommand *
+    qdesigner_internal::MorphLayoutCommand::m_breakLayoutCommand'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.BreakLayoutCommand, NoneType)):
+      raise TypeException(
+          'm_breakLayoutCommand', value, qdesigner_internal.BreakLayoutCommand, NoneType)
+    #  writes the data member BreakLayoutCommand *
+    #      qdesigner_internal::MorphLayoutCommand::m_breakLayoutCommand
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MorphLayoutCommand20m_breakLayout'
+        'Command',
+        self._addressOf(value),
+    )
+
+  @m_layoutCommand.SET
+  def _setM_layoutCommand(
+      self,
+      value: qdesigner_internal.LayoutCommand,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::LayoutCommand *
+    qdesigner_internal::MorphLayoutCommand::m_layoutCommand'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.LayoutCommand, NoneType)):
+      raise TypeException(
+          'm_layoutCommand', value, qdesigner_internal.LayoutCommand, NoneType)
+    #  writes the data member LayoutCommand *
+    #      qdesigner_internal::MorphLayoutCommand::m_layoutCommand
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MorphLayoutCommand15m_layoutComma'
+        'nd',
+        self._addressOf(value),
+    )
+
+  @m_newType.SET
+  def _setM_newType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::MorphLayoutCommand::m_newType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_newType', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::MorphLayoutCommand::m_newType
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MorphLayoutCommand9m_newType',
+        value,
+    )
+
+  @m_widgets.SET
+  def _setM_widgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::MorphLayoutCommand::m_widgets'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_widgets', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::MorphLayoutCommand::m_widgets
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MorphLayoutCommand9m_widgets',
+        self._valueOf(value),
+    )
+
+  @m_layoutBase.SET
+  def _setM_layoutBase(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::MorphLayoutCommand::m_layoutBase'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_layoutBase', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::MorphLayoutCommand::m_layoutBase
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18MorphLayoutCommand12m_layoutBase',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

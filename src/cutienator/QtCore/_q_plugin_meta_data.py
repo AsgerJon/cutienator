@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -31,19 +34,23 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPluginMetaData that has a ritual and that Python
-  can call so far, 1 name in all: 'archRequirements'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'archRequirements'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's QPluginMetaData
+  that Python can read are attributes, 1 in all: 'size'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPluginMetaData::~QPluginMetaData()': the destructor: Python
     removes its C++ QPluginMetaData by it, and has no other use for it.
+  - Qt's 'reads the data member const void * QPluginMetaData::data': gives
+    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 a template.
+  1 of the 5 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -79,7 +86,9 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QPluginMetaData::ElfNoteHeader yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPluginMetaData::ElfNoteHeader that Python can read are attributes, 3 in
+    all: 'n_namesz', 'n_descsz', 'n_type'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -87,6 +96,10 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QPluginMetaData::ElfNoteHeader::~ElfNoteHeader()': the
       destructor: Python removes its C++ QPluginMetaData::ElfNoteHeader by
       it, and has no other use for it.
+    - Qt's 'reads the data member Header
+      QPluginMetaData::ElfNoteHeader::header': names
+      'QPluginMetaData::Header', which stands beside this class inside
+      'QPluginMetaData' and cannot be named from here.
 
     What to expect
     --------------
@@ -132,6 +145,15 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPluginMetaData::ElfNoteHeader, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    n_namesz = Field()
+    n_descsz = Field()
+    n_type = Field()
 
     #  Virtual Variables
 
@@ -139,9 +161,89 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @n_namesz.GET
+    def _getN_namesz(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QPluginMetaData::ElfNoteHeader::n_namesz'.
+      """
+      #  reads the data member quint32
+      #      QPluginMetaData::ElfNoteHeader::n_namesz
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData13ElfNoteHeader8n_namesz',
+      )
+
+    @n_descsz.GET
+    def _getN_descsz(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QPluginMetaData::ElfNoteHeader::n_descsz'.
+      """
+      #  reads the data member quint32
+      #      QPluginMetaData::ElfNoteHeader::n_descsz
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData13ElfNoteHeader8n_descsz',
+      )
+
+    @n_type.GET
+    def _getN_type(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QPluginMetaData::ElfNoteHeader::n_type'.
+      """
+      #  reads the data member quint32 QPluginMetaData::ElfNoteHeader::n_type
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData13ElfNoteHeader6n_type',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @n_namesz.SET
+    def _setN_namesz(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QPluginMetaData::ElfNoteHeader::n_namesz'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('n_namesz', value, int)
+      #  writes the data member quint32
+      #      QPluginMetaData::ElfNoteHeader::n_namesz
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData13ElfNoteHeader8n_namesz', value,
+      )
+
+    @n_descsz.SET
+    def _setN_descsz(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QPluginMetaData::ElfNoteHeader::n_descsz'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('n_descsz', value, int)
+      #  writes the data member quint32
+      #      QPluginMetaData::ElfNoteHeader::n_descsz
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData13ElfNoteHeader8n_descsz', value,
+      )
+
+    @n_type.SET
+    def _setN_type(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QPluginMetaData::ElfNoteHeader::n_type'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('n_type', value, int)
+      #  writes the data member quint32
+      #      QPluginMetaData::ElfNoteHeader::n_type
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData13ElfNoteHeader6n_type', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +252,18 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ElfNoteHeader:
+      """
+      Gives a new QPluginMetaData::ElfNoteHeader made by Qt's copy
+      constructor: a C++ QPluginMetaData::ElfNoteHeader of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QPluginMetaData.ElfNoteHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> ElfNoteHeader:
+      """As '__copy__': C++ copies a QPluginMetaData::ElfNoteHeader whole."""
+      return QPluginMetaData.ElfNoteHeader(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +288,31 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       #  QPluginMetaData::ElfNoteHeader::ElfNoteHeader(quint32 payloadSize)
       self._noteCreation(QPluginMetaData.ElfNoteHeader, lambda: Rituals.call(
           'ritual_ZN15QPluginMetaData13ElfNoteHeaderC1Ej', payloadSize,
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPluginMetaData.ElfNoteHeader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPluginMetaData::ElfNoteHeader::ElfNoteHeader(const
+      QPluginMetaData::ElfNoteHeader &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpluginmetadata-elfnoteheader.html#ElfNoteHeader
+
+      Parameters
+      ----------
+
+      other : QPluginMetaData.ElfNoteHeader
+        Passed on as a value: Qt reads the C++
+        QPluginMetaData::ElfNoteHeader, which stays Python's own.
+      """
+      #  QPluginMetaData::ElfNoteHeader::ElfNoteHeader(const
+      #      QPluginMetaData::ElfNoteHeader &other)
+      self._noteCreation(QPluginMetaData.ElfNoteHeader, lambda: Rituals.call(
+          'ritual_ZN15QPluginMetaData13ElfNoteHeaderC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -208,8 +347,11 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QPluginMetaData::Header yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QPluginMetaData::Header yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPluginMetaData::Header that Python can read are attributes, 4 in all:
+    'version', 'qt_major_version', 'qt_minor_version',
+    'plugin_arch_requirements'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -254,6 +396,16 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPluginMetaData::Header, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    version = Field()
+    qt_major_version = Field()
+    qt_minor_version = Field()
+    plugin_arch_requirements = Field()
 
     #  Virtual Variables
 
@@ -261,9 +413,114 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @version.GET
+    def _getVersion(self) -> int:
+      """
+      Reads Qt's data member 'quint8 QPluginMetaData::Header::version'.
+      """
+      #  reads the data member quint8 QPluginMetaData::Header::version
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData6Header7version',
+      )
+
+    @qt_major_version.GET
+    def _getQt_major_version(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QPluginMetaData::Header::qt_major_version'.
+      """
+      #  reads the data member quint8
+      #      QPluginMetaData::Header::qt_major_version
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData6Header16qt_major_version',
+      )
+
+    @qt_minor_version.GET
+    def _getQt_minor_version(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QPluginMetaData::Header::qt_minor_version'.
+      """
+      #  reads the data member quint8
+      #      QPluginMetaData::Header::qt_minor_version
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData6Header16qt_minor_version',
+      )
+
+    @plugin_arch_requirements.GET
+    def _getPlugin_arch_requirements(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QPluginMetaData::Header::plugin_arch_requirements'.
+      """
+      #  reads the data member quint8
+      #      QPluginMetaData::Header::plugin_arch_requirements
+      return self.uglySide.call(
+          'ritual_get_15QPluginMetaData6Header24plugin_arch_requirements',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @version.SET
+    def _setVersion(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8 QPluginMetaData::Header::version'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('version', value, int)
+      #  writes the data member quint8 QPluginMetaData::Header::version
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData6Header7version', value,
+      )
+
+    @qt_major_version.SET
+    def _setQt_major_version(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QPluginMetaData::Header::qt_major_version'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('qt_major_version', value, int)
+      #  writes the data member quint8
+      #      QPluginMetaData::Header::qt_major_version
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData6Header16qt_major_version', value,
+      )
+
+    @qt_minor_version.SET
+    def _setQt_minor_version(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QPluginMetaData::Header::qt_minor_version'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('qt_minor_version', value, int)
+      #  writes the data member quint8
+      #      QPluginMetaData::Header::qt_minor_version
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData6Header16qt_minor_version', value,
+      )
+
+    @plugin_arch_requirements.SET
+    def _setPlugin_arch_requirements(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QPluginMetaData::Header::plugin_arch_requirements'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('plugin_arch_requirements', value, int)
+      #  writes the data member quint8
+      #      QPluginMetaData::Header::plugin_arch_requirements
+      self.uglySide.call(
+          'ritual_set_15QPluginMetaData6Header24plugin_arch_requirements',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,9 +530,57 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Header:
+      """
+      Gives a new QPluginMetaData::Header made by Qt's copy constructor: a
+      C++ QPluginMetaData::Header of its own, which Python owns, holding what
+      this one holds.
+      """
+      return QPluginMetaData.Header(self)
+
+    def __deepcopy__(self, memo: dict) -> Header:
+      """As '__copy__': C++ copies a QPluginMetaData::Header whole."""
+      return QPluginMetaData.Header(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QPluginMetaData::Header::Header()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpluginmetadata-header.html#Header
+      """
+      #  QPluginMetaData::Header::Header()
+      self._noteCreation(QPluginMetaData.Header, lambda: Rituals.call(
+          'ritual_ZN15QPluginMetaData6HeaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPluginMetaData.Header) -> None:
+      """
+      Notes what was given, for Qt's 'QPluginMetaData::Header::Header(const
+      QPluginMetaData::Header &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpluginmetadata-header.html#Header
+
+      Parameters
+      ----------
+
+      other : QPluginMetaData.Header
+        Passed on as a value: Qt reads the C++ QPluginMetaData::Header, which
+        stays Python's own.
+      """
+      #  QPluginMetaData::Header::Header(const QPluginMetaData::Header
+      #      &other)
+      self._noteCreation(QPluginMetaData.Header, lambda: Rituals.call(
+          'ritual_ZN15QPluginMetaData6HeaderC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,7 +616,7 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QPluginMetaData::MagicHeader yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -319,6 +624,10 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     - Qt's 'QPluginMetaData::MagicHeader::~MagicHeader()': the destructor:
       Python removes its C++ QPluginMetaData::MagicHeader by it, and has no
       other use for it.
+    - Qt's 'reads the data member Header
+      QPluginMetaData::MagicHeader::header': names 'QPluginMetaData::Header',
+      which stands beside this class inside 'QPluginMetaData' and cannot be
+      named from here.
 
     What to expect
     --------------
@@ -375,6 +684,18 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MagicHeader:
+      """
+      Gives a new QPluginMetaData::MagicHeader made by Qt's copy constructor:
+      a C++ QPluginMetaData::MagicHeader of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QPluginMetaData.MagicHeader(self)
+
+    def __deepcopy__(self, memo: dict) -> MagicHeader:
+      """As '__copy__': C++ copies a QPluginMetaData::MagicHeader whole."""
+      return QPluginMetaData.MagicHeader(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -392,6 +713,31 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
       #  QPluginMetaData::MagicHeader::MagicHeader()
       self._noteCreation(QPluginMetaData.MagicHeader, lambda: Rituals.call(
           'ritual_ZN15QPluginMetaData11MagicHeaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPluginMetaData.MagicHeader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QPluginMetaData::MagicHeader::MagicHeader(const
+      QPluginMetaData::MagicHeader &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qpluginmetadata-magicheader.html#MagicHeader
+
+      Parameters
+      ----------
+
+      other : QPluginMetaData.MagicHeader
+        Passed on as a value: Qt reads the C++ QPluginMetaData::MagicHeader,
+        which stays Python's own.
+      """
+      #  QPluginMetaData::MagicHeader::MagicHeader(const
+      #      QPluginMetaData::MagicHeader &other)
+      self._noteCreation(QPluginMetaData.MagicHeader, lambda: Rituals.call(
+          'ritual_ZN15QPluginMetaData11MagicHeaderC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,6 +793,12 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPluginMetaData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  size = Field()
 
   #  Virtual Variables
 
@@ -454,9 +806,28 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'size_t QPluginMetaData::size'.
+    """
+    #  reads the data member size_t QPluginMetaData::size
+    return self.uglySide.call('ritual_get_15QPluginMetaData4size')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QPluginMetaData::size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member size_t QPluginMetaData::size
+    self.uglySide.call('ritual_set_15QPluginMetaData4size', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,9 +837,56 @@ class QPluginMetaData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPluginMetaData:
+    """
+    Gives a new QPluginMetaData made by Qt's copy constructor: a C++
+    QPluginMetaData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPluginMetaData(self)
+
+  def __deepcopy__(self, memo: dict) -> QPluginMetaData:
+    """As '__copy__': C++ copies a QPluginMetaData whole."""
+    return QPluginMetaData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPluginMetaData::QPluginMetaData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpluginmetadata.html#QPluginMetaData
+    """
+    #  QPluginMetaData::QPluginMetaData()
+    self._noteCreation(QPluginMetaData, lambda: Rituals.call(
+        'ritual_ZN15QPluginMetaDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPluginMetaData) -> None:
+    """
+    Notes what was given, for Qt's 'QPluginMetaData::QPluginMetaData(const
+    QPluginMetaData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpluginmetadata.html#QPluginMetaData
+
+    Parameters
+    ----------
+
+    other : QPluginMetaData
+      Passed on as a value: Qt reads the C++ QPluginMetaData, which stays
+      Python's own.
+    """
+    #  QPluginMetaData::QPluginMetaData(const QPluginMetaData &other)
+    self._noteCreation(QPluginMetaData, lambda: Rituals.call(
+        'ritual_ZN15QPluginMetaDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

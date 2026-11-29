@@ -3970,3 +3970,115 @@ bool ritual_own_ZN20QOpenGLFunctions_1_225initializeOpenGLFunctionsEv(
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #endif  // !QT_CONFIG(opengles2)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !QT_CONFIG(opengles2)
+#if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+
+//  reads the data member QOpenGLFunctions_1_0_CoreBackend *
+//      QOpenGLFunctions_1_2::d_1_0_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_0_CoreBackend *ritual_get_20QOpenGLFunctions_1_210d_1_0_Core(
+    QOpenGLFunctions_1_2 *self) {
+  return self->d_1_0_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_0_CoreBackend *
+//      QOpenGLFunctions_1_2::d_1_0_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_210d_1_0_Core(
+    QOpenGLFunctions_1_2 *self,
+    QOpenGLFunctions_1_0_CoreBackend *value) {
+  self->d_1_0_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_1_CoreBackend *
+//      QOpenGLFunctions_1_2::d_1_1_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_1_CoreBackend *ritual_get_20QOpenGLFunctions_1_210d_1_1_Core(
+    QOpenGLFunctions_1_2 *self) {
+  return self->d_1_1_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_1_CoreBackend *
+//      QOpenGLFunctions_1_2::d_1_1_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_210d_1_1_Core(
+    QOpenGLFunctions_1_2 *self,
+    QOpenGLFunctions_1_1_CoreBackend *value) {
+  self->d_1_1_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_2_CoreBackend *
+//      QOpenGLFunctions_1_2::d_1_2_Core
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_2_CoreBackend *ritual_get_20QOpenGLFunctions_1_210d_1_2_Core(
+    QOpenGLFunctions_1_2 *self) {
+  return self->d_1_2_Core;
+}
+
+//  writes the data member QOpenGLFunctions_1_2_CoreBackend *
+//      QOpenGLFunctions_1_2::d_1_2_Core
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_210d_1_2_Core(
+    QOpenGLFunctions_1_2 *self,
+    QOpenGLFunctions_1_2_CoreBackend *value) {
+  self->d_1_2_Core = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_0_DeprecatedBackend *
+//      QOpenGLFunctions_1_2::d_1_0_Deprecated
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_0_DeprecatedBackend *ritual_get_20QOpenGLFunctions_1_216d_1_0_Deprecated(
+    QOpenGLFunctions_1_2 *self) {
+  return self->d_1_0_Deprecated;
+}
+
+//  writes the data member QOpenGLFunctions_1_0_DeprecatedBackend *
+//      QOpenGLFunctions_1_2::d_1_0_Deprecated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_216d_1_0_Deprecated(
+    QOpenGLFunctions_1_2 *self,
+    QOpenGLFunctions_1_0_DeprecatedBackend *value) {
+  self->d_1_0_Deprecated = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_1_DeprecatedBackend *
+//      QOpenGLFunctions_1_2::d_1_1_Deprecated
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_1_DeprecatedBackend *ritual_get_20QOpenGLFunctions_1_216d_1_1_Deprecated(
+    QOpenGLFunctions_1_2 *self) {
+  return self->d_1_1_Deprecated;
+}
+
+//  writes the data member QOpenGLFunctions_1_1_DeprecatedBackend *
+//      QOpenGLFunctions_1_2::d_1_1_Deprecated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_216d_1_1_Deprecated(
+    QOpenGLFunctions_1_2 *self,
+    QOpenGLFunctions_1_1_DeprecatedBackend *value) {
+  self->d_1_1_Deprecated = value;
+}
+
+//  reads the data member QOpenGLFunctions_1_2_DeprecatedBackend *
+//      QOpenGLFunctions_1_2::d_1_2_Deprecated
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions_1_2_DeprecatedBackend *ritual_get_20QOpenGLFunctions_1_216d_1_2_Deprecated(
+    QOpenGLFunctions_1_2 *self) {
+  return self->d_1_2_Deprecated;
+}
+
+//  writes the data member QOpenGLFunctions_1_2_DeprecatedBackend *
+//      QOpenGLFunctions_1_2::d_1_2_Deprecated
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QOpenGLFunctions_1_216d_1_2_Deprecated(
+    QOpenGLFunctions_1_2 *self,
+    QOpenGLFunctions_1_2_DeprecatedBackend *value) {
+  self->d_1_2_Deprecated = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+#endif  // !QT_CONFIG(opengles2)

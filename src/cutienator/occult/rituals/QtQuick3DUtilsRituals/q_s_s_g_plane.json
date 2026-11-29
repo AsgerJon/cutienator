@@ -27,6 +27,11 @@
     ],
     "ritual_ZNK9QSSGPlane12pointInPlaneEv": ["address", "address"],
     "ritual_ZN9QSSGPlane9normalizeEv": ["nothing", "address"],
-    "ritual_ZN9QSSGPlaneD1Ev": ["nothing", "address"]
+    "ritual_ZN9QSSGPlaneD1Ev": ["nothing", "address"],
+    "ritual_ZN9QSSGPlaneC1ERKS_": ["address", "address"],
+    "ritual_get_9QSSGPlane1n": ["address", "address"],
+    "ritual_set_9QSSGPlane1n": ["nothing", "address", "address"],
+    "ritual_get_9QSSGPlane1d": ["float", "address"],
+    "ritual_set_9QSSGPlane1d": ["nothing", "address", "float"]
   }
 }

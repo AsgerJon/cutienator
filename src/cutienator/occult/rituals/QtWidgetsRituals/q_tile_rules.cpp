@@ -22,3 +22,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTileRulesD1Ev(QTileRules *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTileRules::QTileRules(const QTileRules &other)
+extern "C" Q_DECL_EXPORT
+QTileRules *ritual_ZN10QTileRulesC1ERKS_(const QTileRules *other) {
+  return new QTileRules(*other);
+}
+
+//  reads the data member Qt::TileRule QTileRules::horizontal
+extern "C" Q_DECL_EXPORT
+Qt::TileRule ritual_get_10QTileRules10horizontal(QTileRules *self) {
+  return self->horizontal;
+}
+
+//  writes the data member Qt::TileRule QTileRules::horizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTileRules10horizontal(
+    QTileRules *self,
+    Qt::TileRule value) {
+  self->horizontal = value;
+}
+
+//  reads the data member Qt::TileRule QTileRules::vertical
+extern "C" Q_DECL_EXPORT
+Qt::TileRule ritual_get_10QTileRules8vertical(QTileRules *self) {
+  return self->vertical;
+}
+
+//  writes the data member Qt::TileRule QTileRules::vertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTileRules8vertical(QTileRules *self, Qt::TileRule value) {
+  self->vertical = value;
+}

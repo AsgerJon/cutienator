@@ -17,6 +17,9 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class PromiseExecutionStateSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.PromiseExecutionStateOffsetStruct):
   """
@@ -39,6 +42,12 @@ class PromiseExecutionStateSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.PromiseE
   can be made from Python: one comes out of a function of another class that
   gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -50,6 +59,9 @@ class PromiseExecutionStateSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.PromiseE
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::PromiseExecutionStateSizeStruct.
+  - Each name of Qt's QV4::Heap::PromiseExecutionStateSizeStruct that has no
+    cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,6 +113,20 @@ class PromiseExecutionStateSizeStruct(QV4.Heap.FunctionObject, QV4.Heap.PromiseE
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::PromiseExecutionStateSizeStruct::
+    PromiseExecutionStateSizeStruct()': the compiler refuses its ritual as it
+    would be written here: call to deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.PromiseExecutionStateSizeStruct.__init__' has no cute "
+        "function yet. Qt's "
+        "'QV4::Heap::PromiseExecutionStateSizeStruct::PromiseExecutionStateS"
+        "izeStruct()': the compiler refuses its ritual as it would be "
+        "written here: call to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

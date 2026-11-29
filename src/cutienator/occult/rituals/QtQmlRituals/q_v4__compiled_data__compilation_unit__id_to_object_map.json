@@ -16,6 +16,12 @@
     ],
     "ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1Ev": [
+      "address"
+    ],
+    "ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

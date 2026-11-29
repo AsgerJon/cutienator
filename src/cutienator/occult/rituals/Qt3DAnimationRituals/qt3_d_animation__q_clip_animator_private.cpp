@@ -175,3 +175,24 @@ bool ritual_own_ZNK13Qt3DAnimation20QClipAnimatorPrivate7canPlayEv(
     const Qt3DAnimation::QClipAnimatorPrivate *self) {
   return self->Qt3DAnimation::QClipAnimatorPrivate::canPlay();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractAnimationClip *
+//      Qt3DAnimation::QClipAnimatorPrivate::m_clip
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractAnimationClip *ritual_get_13Qt3DAnimation20QClipAnimatorPrivate6m_clip(
+    Qt3DAnimation::QClipAnimatorPrivate *self) {
+  return self->m_clip;
+}
+
+//  writes the data member QAbstractAnimationClip *
+//      Qt3DAnimation::QClipAnimatorPrivate::m_clip
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation20QClipAnimatorPrivate6m_clip(
+    Qt3DAnimation::QClipAnimatorPrivate *self,
+    Qt3DAnimation::QAbstractAnimationClip *value) {
+  self->m_clip = value;
+}

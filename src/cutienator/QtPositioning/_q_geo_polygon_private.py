@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   'translate', '__eq__', 'hash', 'markDirty', 'holesCount',
   'polygonContains', 'holePath', 'addHole', 'removeHole',
   'ensureClipperPathUpdated'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGeoPolygonPrivate that Python can
+  read are attributes, 2 in all: 'm_clipperWrapper', 'm_leftBoundWrapped';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +106,45 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoPolygonPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_clipperWrapper = Field()
+  m_leftBoundWrapped = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipperWrapper.GET
+  def _getM_clipperWrapper(self) -> QClipperUtils:
+    """
+    Reads Qt's data member 'QClipperUtils
+    QGeoPolygonPrivate::m_clipperWrapper' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoPolygonPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QClipperUtils
+    #      QGeoPolygonPrivate::m_clipperWrapper
+    address = self.uglySide.call(
+        'ritual_get_18QGeoPolygonPrivate16m_clipperWrapper',
+    )
+    from . import QClipperUtils
+    return QClipperUtils._cuteInside(address, self)
+
+  @m_leftBoundWrapped.GET
+  def _getM_leftBoundWrapped(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoPolygonPrivate::m_leftBoundWrapped'.
+    """
+    #  reads the data member double QGeoPolygonPrivate::m_leftBoundWrapped
+    return self.uglySide.call(
+        'ritual_get_18QGeoPolygonPrivate18m_leftBoundWrapped',
+    )
 
   def clone(self) -> Optional[QGeoShapePrivate]:
     """
@@ -247,6 +284,36 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_clipperWrapper.SET
+  def _setM_clipperWrapper(self, value: QClipperUtils) -> None:
+    """
+    Writes Qt's data member 'QClipperUtils
+    QGeoPolygonPrivate::m_clipperWrapper'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QClipperUtils
+    if not isinstance(value, QClipperUtils):
+      raise TypeException('m_clipperWrapper', value, QClipperUtils)
+    #  writes the data member QClipperUtils
+    #      QGeoPolygonPrivate::m_clipperWrapper
+    self.uglySide.call(
+        'ritual_set_18QGeoPolygonPrivate16m_clipperWrapper',
+        self._valueOf(value),
+    )
+
+  @m_leftBoundWrapped.SET
+  def _setM_leftBoundWrapped(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoPolygonPrivate::m_leftBoundWrapped'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_leftBoundWrapped', value, int, float)
+    #  writes the data member double QGeoPolygonPrivate::m_leftBoundWrapped
+    self.uglySide.call(
+        'ritual_set_18QGeoPolygonPrivate18m_leftBoundWrapped', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +321,18 @@ class QGeoPolygonPrivate(QGeoPathPrivateBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoPolygonPrivate:
+    """
+    Gives a new QGeoPolygonPrivate made by Qt's copy constructor: a C++
+    QGeoPolygonPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoPolygonPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoPolygonPrivate:
+    """As '__copy__': C++ copies a QGeoPolygonPrivate whole."""
+    return QGeoPolygonPrivate(self)
 
   @overload(QGeoShapePrivate)
   def __eq__(self, other: QGeoShapePrivate) -> bool:

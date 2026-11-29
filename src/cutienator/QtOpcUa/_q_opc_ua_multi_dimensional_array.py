@@ -42,8 +42,10 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaMultiDimensionalArray that has a ritual and
-  that Python can call so far, 4 names in all: 'valueArray', 'setValueArray',
-  'isValid', '__eq__'. It can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 9 names in all: 'valueArray', 'setValueArray',
+  'arrayIndex', 'value', 'setValue', 'isValid', 'arrayDimensions',
+  'setArrayDimensions', '__eq__'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,29 +53,11 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaMultiDimensionalArray
     &QOpcUaMultiDimensionalArray::operator=(const QOpcUaMultiDimensionalArray
     &rhs)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QVariantList &valueArray, const QList<quint32> &arrayDimensions)': names
-    'QList<quint32>', which has no cute class yet.
-  - Qt's 'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
-    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
-    cute class yet.
   - Qt's 'QOpcUaMultiDimensionalArray::~QOpcUaMultiDimensionalArray()': the
     destructor: Python removes its C++ QOpcUaMultiDimensionalArray by it, and
     has no other use for it.
   - Qt's 'QVariantList &QOpcUaMultiDimensionalArray::valueArrayRef()': gives
     'QList<QVariant>', which has no cute class yet.
-  - Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const QList<quint32>
-    &indices) const': names 'QList<quint32>', which has no cute class yet.
-  - Qt's 'QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32>
-    &indices) const': names 'QList<quint32>', which has no cute class yet.
-  - Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const QList<quint32>
-    &indices, const QVariant &value)': names 'QList<quint32>', which has no
-    cute class yet.
-  - Qt's 'QList<quint32> QOpcUaMultiDimensionalArray::arrayDimensions()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void QOpcUaMultiDimensionalArray::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
-    cute class yet.
   - Qt's 'QVariant QOpcUaMultiDimensionalArray::operator QVariant() const':
     an operator Python has no name for.
 
@@ -90,9 +74,8 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   - A function giving a QOpcUaMultiDimensionalArray back gives a copy the
     ritual made for Python, in a new cute QOpcUaMultiDimensionalArray.
   - Each name of Qt's QOpcUaMultiDimensionalArray that has no cute function
-    yet, 'arrayDimensions', 'arrayIndex', 'setArrayDimensions', 'setValue',
-    'value', 'valueArrayRef', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'valueArrayRef', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +128,62 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QList[QVariant]._cuteOwning(address)
 
+  @overload(QList['quint32'])
+  def arrayIndex(self, indices: QList['quint32']) -> int:
+    """
+    Calls Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const
+    QList<quint32> &indices) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html#arrayIndex
+
+    Parameters
+    ----------
+
+    indices : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  int QOpcUaMultiDimensionalArray::arrayIndex(const QList<quint32>
+    #      &indices) const
+    return self.uglySide.call(
+        'ritual_ZNK27QOpcUaMultiDimensionalArray10arrayIndexERK5QListIjE',
+        self._valueOf(indices),
+    )
+
+  @overload(QList['quint32'])
+  def value(self, indices: QList['quint32']) -> QVariant:
+    """
+    Calls Qt's 'QVariant QOpcUaMultiDimensionalArray::value(const
+    QList<quint32> &indices) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html#value
+
+    Parameters
+    ----------
+
+    indices : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QVariant
+      A new cute QVariant around the copy Qt gave back. Python owns it.
+    """
+    #  QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32>
+    #      &indices) const
+    address = self.uglySide.call(
+        'ritual_ZNK27QOpcUaMultiDimensionalArray5valueERK5QListIjE',
+        self._valueOf(indices),
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteOwning(address)
+
   def isValid(self) -> bool:
     """
     Calls Qt's 'bool QOpcUaMultiDimensionalArray::isValid() const'.
@@ -156,6 +195,26 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK27QOpcUaMultiDimensionalArray7isValidEv',
     )
+
+  def arrayDimensions(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32> QOpcUaMultiDimensionalArray::arrayDimensions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html#arrayDimensions
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QOpcUaMultiDimensionalArray::arrayDimensions() const
+    address = self.uglySide.call(
+        'ritual_ZNK27QOpcUaMultiDimensionalArray15arrayDimensionsEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +245,60 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
         self._valueOf(valueArray),
     )
 
+  @overload(QList['quint32'], QVariant)
+  def setValue(self, indices: QList['quint32'], value: QVariant) -> bool:
+    """
+    Calls Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const
+    QList<quint32> &indices, const QVariant &value)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html#setValue
+
+    Parameters
+    ----------
+
+    indices : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    value : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+    """
+    #  bool QOpcUaMultiDimensionalArray::setValue(const QList<quint32>
+    #      &indices, const QVariant &value)
+    return self.uglySide.call(
+        'ritual_ZN27QOpcUaMultiDimensionalArray8setValueERK5QListIjERK8QVar'
+        'iant',
+        self._valueOf(indices), self._valueOf(value),
+    )
+
+  @overload(QList['quint32'])
+  def setArrayDimensions(self, arrayDimensions: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QOpcUaMultiDimensionalArray::setArrayDimensions(const
+    QList<quint32> &arrayDimensions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
+
+    Parameters
+    ----------
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaMultiDimensionalArray::setArrayDimensions(const
+    #      QList<quint32> &arrayDimensions)
+    self.uglySide.call(
+        'ritual_ZN27QOpcUaMultiDimensionalArray18setArrayDimensionsERK5QLis'
+        'tIjE',
+        self._valueOf(arrayDimensions),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -193,6 +306,18 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaMultiDimensionalArray:
+    """
+    Gives a new QOpcUaMultiDimensionalArray made by Qt's copy constructor: a
+    C++ QOpcUaMultiDimensionalArray of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaMultiDimensionalArray(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaMultiDimensionalArray:
+    """As '__copy__': C++ copies a QOpcUaMultiDimensionalArray whole."""
+    return QOpcUaMultiDimensionalArray(self)
 
   @overload(THIS)
   def __eq__(self, other: QOpcUaMultiDimensionalArray) -> bool:
@@ -269,6 +394,67 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     ))
 
+  @overload(QList[QVariant], QList['quint32'])
+  def __init__(
+      self,
+      valueArray: QList[QVariant],
+      arrayDimensions: QList['quint32'],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
+    QVariantList &valueArray, const QList<quint32> &arrayDimensions)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
+
+    Parameters
+    ----------
+
+    valueArray : QList[QVariant]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
+    #      QVariantList &valueArray, const QList<quint32> &arrayDimensions)
+    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.call(
+        'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListI8QVariantERKS0_I'
+        'jE',
+        self._valueOf(valueArray), self._valueOf(arrayDimensions),
+    ))
+
+  @overload(QList['quint32'])
+  def __init__(self, arrayDimensions: QList['quint32']) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
+    QList<quint32> &arrayDimensions)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuamultidimensionalarray.html
+
+    Parameters
+    ----------
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QOpcUaMultiDimensionalArray::QOpcUaMultiDimensionalArray(const
+    #      QList<quint32> &arrayDimensions)
+    self._noteCreation(QOpcUaMultiDimensionalArray, lambda: Rituals.call(
+        'ritual_ZN27QOpcUaMultiDimensionalArrayC1ERK5QListIjE',
+        self._valueOf(arrayDimensions),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,69 +474,6 @@ class QOpcUaMultiDimensionalArray(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def arrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QOpcUaMultiDimensionalArray::arrayDimensions()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMultiDimensionalArray.arrayDimensions' has no cute function "
-        "yet. Qt's 'QList<quint32> "
-        "QOpcUaMultiDimensionalArray::arrayDimensions() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def arrayIndex(*__, **_) -> Never:
-    """
-    Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const QList<quint32>
-    &indices) const': names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMultiDimensionalArray.arrayIndex' has no cute function yet. "
-        "Qt's 'int QOpcUaMultiDimensionalArray::arrayIndex(const "
-        "QList<quint32> &indices) const': names 'QList<quint32>', which has "
-        "no cute class yet.")
-
-  @staticmethod
-  def setArrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaMultiDimensionalArray::setArrayDimensions(const
-    QList<quint32> &arrayDimensions)': names 'QList<quint32>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMultiDimensionalArray.setArrayDimensions' has no cute "
-        "function yet. Qt's 'void "
-        "QOpcUaMultiDimensionalArray::setArrayDimensions(const "
-        "QList<quint32> &arrayDimensions)': names 'QList<quint32>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def setValue(*__, **_) -> Never:
-    """
-    Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const QList<quint32>
-    &indices, const QVariant &value)': names 'QList<quint32>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMultiDimensionalArray.setValue' has no cute function yet. "
-        "Qt's 'bool QOpcUaMultiDimensionalArray::setValue(const "
-        "QList<quint32> &indices, const QVariant &value)': names "
-        "'QList<quint32>', which has no cute class yet.")
-
-  @staticmethod
-  def value(*__, **_) -> Never:
-    """
-    Qt's 'QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32>
-    &indices) const': names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaMultiDimensionalArray.value' has no cute function yet. Qt's "
-        "'QVariant QOpcUaMultiDimensionalArray::value(const QList<quint32> "
-        "&indices) const': names 'QList<quint32>', which has no cute class "
-        "yet.")
 
   @staticmethod
   def valueArrayRef(*__, **_) -> Never:

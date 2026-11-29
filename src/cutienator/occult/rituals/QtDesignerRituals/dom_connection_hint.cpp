@@ -158,3 +158,75 @@ void ritual_list_drop_DomConnectionHint_ptr(
     QList<DomConnectionHint *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomConnectionHint::m_attr_type
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DomConnectionHint11m_attr_type(
+    DomConnectionHint *self) {
+  return new QString(self->m_attr_type);
+}
+
+//  writes the data member QString DomConnectionHint::m_attr_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomConnectionHint11m_attr_type(
+    DomConnectionHint *self,
+    const QString *value) {
+  self->m_attr_type = *value;
+}
+
+//  reads the data member bool DomConnectionHint::m_has_attr_type
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17DomConnectionHint15m_has_attr_type(
+    DomConnectionHint *self) {
+  return self->m_has_attr_type;
+}
+
+//  writes the data member bool DomConnectionHint::m_has_attr_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomConnectionHint15m_has_attr_type(
+    DomConnectionHint *self,
+    bool value) {
+  self->m_has_attr_type = value;
+}
+
+//  reads the data member uint DomConnectionHint::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_17DomConnectionHint10m_children(DomConnectionHint *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomConnectionHint::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomConnectionHint10m_children(
+    DomConnectionHint *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomConnectionHint::m_x
+extern "C" Q_DECL_EXPORT
+int ritual_get_17DomConnectionHint3m_x(DomConnectionHint *self) {
+  return self->m_x;
+}
+
+//  writes the data member int DomConnectionHint::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomConnectionHint3m_x(DomConnectionHint *self, int value) {
+  self->m_x = value;
+}
+
+//  reads the data member int DomConnectionHint::m_y
+extern "C" Q_DECL_EXPORT
+int ritual_get_17DomConnectionHint3m_y(DomConnectionHint *self) {
+  return self->m_y;
+}
+
+//  writes the data member int DomConnectionHint::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DomConnectionHint3m_y(DomConnectionHint *self, int value) {
+  self->m_y = value;
+}

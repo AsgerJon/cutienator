@@ -421,3 +421,36 @@ bool ritual_own_ZNK12QSphereShape13isStaticShapeEv(
     const QSphereShape *self) {
   return self->QSphereShape::isStaticShape();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member physx::PxSphereGeometry *
+//      QSphereShape::m_physXGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxSphereGeometry *ritual_get_12QSphereShape15m_physXGeometry(
+    QSphereShape *self) {
+  return self->m_physXGeometry;
+}
+
+//  writes the data member physx::PxSphereGeometry *
+//      QSphereShape::m_physXGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSphereShape15m_physXGeometry(
+    QSphereShape *self,
+    physx::PxSphereGeometry *value) {
+  self->m_physXGeometry = value;
+}
+
+//  reads the data member float QSphereShape::m_diameter
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QSphereShape10m_diameter(QSphereShape *self) {
+  return self->m_diameter;
+}
+
+//  writes the data member float QSphereShape::m_diameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSphereShape10m_diameter(QSphereShape *self, float value) {
+  self->m_diameter = value;
+}

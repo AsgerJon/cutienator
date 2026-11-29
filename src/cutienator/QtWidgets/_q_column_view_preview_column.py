@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QColumnViewPreviewColumn(QAbstractItemView):
   'scrollContentsBy', 'visualRect', 'scrollTo', 'indexAt',
   'horizontalOffset', 'verticalOffset', 'visualRegionForSelection',
   'isIndexHidden', 'setSelection'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QColumnViewPreviewColumn that Python
+  can read are attributes, 1 in all: 'previewWidget'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,31 @@ class QColumnViewPreviewColumn(QAbstractItemView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColumnViewPreviewColumn, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  previewWidget = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @previewWidget.GET
+  def _getPreviewWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    QColumnViewPreviewColumn::previewWidget'.
+    """
+    #  reads the data member QWidget *
+    #      QColumnViewPreviewColumn::previewWidget
+    address = self.uglySide.call(
+        'ritual_get_24QColumnViewPreviewColumn13previewWidget',
+    )
+    return QWidget._cuteAt(address)
 
   @overload(QModelIndex)
   def visualRect(self, index: QModelIndex) -> QRect:
@@ -263,6 +286,22 @@ class QColumnViewPreviewColumn(QAbstractItemView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @previewWidget.SET
+  def _setPreviewWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    QColumnViewPreviewColumn::previewWidget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('previewWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      QColumnViewPreviewColumn::previewWidget
+    self.uglySide.call(
+        'ritual_set_24QColumnViewPreviewColumn13previewWidget',
+        self._addressOf(value),
+    )
 
   @overload(QWidget)
   @overload(NoneType)

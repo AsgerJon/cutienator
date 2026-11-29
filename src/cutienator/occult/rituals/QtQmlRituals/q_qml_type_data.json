@@ -38,6 +38,36 @@
     ],
     "ritual_ZN12QQmlTypeData14createQQmlTypeEv": ["nothing", "address"],
     "ritual_take_QQmlTypeData": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QQmlTypeData8stringAtEi": ["text", "address", "int"]
+    "ritual_own_ZNK12QQmlTypeData8stringAtEi": ["text", "address", "int"],
+    "ritual_get_12QQmlTypeData18m_backupSourceCode": ["address", "address"],
+    "ritual_set_12QQmlTypeData18m_backupSourceCode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData16m_typeReferences": ["address", "address"],
+    "ritual_set_12QQmlTypeData16m_typeReferences": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData9m_scripts": ["address", "address"],
+    "ritual_set_12QQmlTypeData9m_scripts": ["nothing", "address", "address"],
+    "ritual_get_12QQmlTypeData21m_compositeSingletons": [
+      "address", "address"
+    ],
+    "ritual_set_12QQmlTypeData21m_compositeSingletons": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData15m_typesResolved": ["bool", "address"],
+    "ritual_set_12QQmlTypeData15m_typesResolved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QQmlTypeData9m_qmlType": ["address", "address"],
+    "ritual_set_12QQmlTypeData9m_qmlType": ["nothing", "address", "address"],
+    "ritual_get_12QQmlTypeData15m_typeClassName": ["address", "address"],
+    "ritual_set_12QQmlTypeData15m_typeClassName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData22m_implicitImportLoaded": ["bool", "address"],
+    "ritual_set_12QQmlTypeData22m_implicitImportLoaded": [
+      "nothing", "address", "bool"
+    ]
   }
 }

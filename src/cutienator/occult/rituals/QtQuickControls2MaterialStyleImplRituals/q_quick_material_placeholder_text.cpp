@@ -501,3 +501,154 @@ void ritual_ZN29QQuickMaterialPlaceholderText17componentCompleteEv(
     QQuickMaterialPlaceholderText *self) {
   self->componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickMaterialPlaceholderText::m_filled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuickMaterialPlaceholderText8m_filled(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_filled;
+}
+
+//  writes the data member bool QQuickMaterialPlaceholderText::m_filled
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText8m_filled(
+    QQuickMaterialPlaceholderText *self,
+    bool value) {
+  self->m_filled = value;
+}
+
+//  reads the data member bool
+//      QQuickMaterialPlaceholderText::m_controlHasActiveFocus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuickMaterialPlaceholderText23m_controlHasActiveFocus(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_controlHasActiveFocus;
+}
+
+//  writes the data member bool
+//      QQuickMaterialPlaceholderText::m_controlHasActiveFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText23m_controlHasActiveFocus(
+    QQuickMaterialPlaceholderText *self,
+    bool value) {
+  self->m_controlHasActiveFocus = value;
+}
+
+//  reads the data member bool
+//      QQuickMaterialPlaceholderText::m_controlHasText
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QQuickMaterialPlaceholderText16m_controlHasText(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_controlHasText;
+}
+
+//  writes the data member bool
+//      QQuickMaterialPlaceholderText::m_controlHasText
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText16m_controlHasText(
+    QQuickMaterialPlaceholderText *self,
+    bool value) {
+  self->m_controlHasText = value;
+}
+
+//  reads the data member int QQuickMaterialPlaceholderText::m_largestHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuickMaterialPlaceholderText15m_largestHeight(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_largestHeight;
+}
+
+//  writes the data member int QQuickMaterialPlaceholderText::m_largestHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText15m_largestHeight(
+    QQuickMaterialPlaceholderText *self,
+    int value) {
+  self->m_largestHeight = value;
+}
+
+//  reads the data member qreal
+//      QQuickMaterialPlaceholderText::m_verticalPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QQuickMaterialPlaceholderText17m_verticalPadding(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_verticalPadding;
+}
+
+//  writes the data member qreal
+//      QQuickMaterialPlaceholderText::m_verticalPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText17m_verticalPadding(
+    QQuickMaterialPlaceholderText *self,
+    qreal value) {
+  self->m_verticalPadding = value;
+}
+
+//  reads the data member qreal
+//      QQuickMaterialPlaceholderText::m_controlImplicitBackgroundHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QQuickMaterialPlaceholderText33m_controlImplicitBackgroundHeight(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_controlImplicitBackgroundHeight;
+}
+
+//  writes the data member qreal
+//      QQuickMaterialPlaceholderText::m_controlImplicitBackgroundHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText33m_controlImplicitBackgroundHeight(
+    QQuickMaterialPlaceholderText *self,
+    qreal value) {
+  self->m_controlImplicitBackgroundHeight = value;
+}
+
+//  reads the data member qreal
+//      QQuickMaterialPlaceholderText::m_controlHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QQuickMaterialPlaceholderText15m_controlHeight(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_controlHeight;
+}
+
+//  writes the data member qreal
+//      QQuickMaterialPlaceholderText::m_controlHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText15m_controlHeight(
+    QQuickMaterialPlaceholderText *self,
+    qreal value) {
+  self->m_controlHeight = value;
+}
+
+//  reads the data member int QQuickMaterialPlaceholderText::m_leftPadding
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuickMaterialPlaceholderText13m_leftPadding(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_leftPadding;
+}
+
+//  writes the data member int QQuickMaterialPlaceholderText::m_leftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText13m_leftPadding(
+    QQuickMaterialPlaceholderText *self,
+    int value) {
+  self->m_leftPadding = value;
+}
+
+//  reads the data member int
+//      QQuickMaterialPlaceholderText::m_floatingLeftPadding
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuickMaterialPlaceholderText21m_floatingLeftPadding(
+    QQuickMaterialPlaceholderText *self) {
+  return self->m_floatingLeftPadding;
+}
+
+//  writes the data member int
+//      QQuickMaterialPlaceholderText::m_floatingLeftPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickMaterialPlaceholderText21m_floatingLeftPadding(
+    QQuickMaterialPlaceholderText *self,
+    int value) {
+  self->m_floatingLeftPadding = value;
+}

@@ -12,6 +12,10 @@
     ],
     "ritual_ZN9QtPrivate15QSlotObjectBase7DeleterD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev": ["address"],
+    "ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

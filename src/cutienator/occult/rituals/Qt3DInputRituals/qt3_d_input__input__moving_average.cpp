@@ -85,3 +85,81 @@ void ritual_ZN9Qt3DInput5Input13MovingAverageD1Ev(
     Qt3DInput::Input::MovingAverage *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::Input::MovingAverage::MovingAverage(const
+//      Qt3DInput::Input::MovingAverage &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::MovingAverage *ritual_ZN9Qt3DInput5Input13MovingAverageC1ERKS1_(
+    const Qt3DInput::Input::MovingAverage *other) {
+  return new Qt3DInput::Input::MovingAverage(*other);
+}
+
+//  reads the data member unsigned int
+//      Qt3DInput::Input::MovingAverage::m_maxSampleCount
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_9Qt3DInput5Input13MovingAverage16m_maxSampleCount(
+    Qt3DInput::Input::MovingAverage *self) {
+  return self->m_maxSampleCount;
+}
+
+//  writes the data member unsigned int
+//      Qt3DInput::Input::MovingAverage::m_maxSampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13MovingAverage16m_maxSampleCount(
+    Qt3DInput::Input::MovingAverage *self,
+    unsigned int value) {
+  self->m_maxSampleCount = value;
+}
+
+//  reads the data member unsigned int
+//      Qt3DInput::Input::MovingAverage::m_sampleCount
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_9Qt3DInput5Input13MovingAverage13m_sampleCount(
+    Qt3DInput::Input::MovingAverage *self) {
+  return self->m_sampleCount;
+}
+
+//  writes the data member unsigned int
+//      Qt3DInput::Input::MovingAverage::m_sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13MovingAverage13m_sampleCount(
+    Qt3DInput::Input::MovingAverage *self,
+    unsigned int value) {
+  self->m_sampleCount = value;
+}
+
+//  reads the data member unsigned int
+//      Qt3DInput::Input::MovingAverage::m_currentSample
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_9Qt3DInput5Input13MovingAverage15m_currentSample(
+    Qt3DInput::Input::MovingAverage *self) {
+  return self->m_currentSample;
+}
+
+//  writes the data member unsigned int
+//      Qt3DInput::Input::MovingAverage::m_currentSample
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13MovingAverage15m_currentSample(
+    Qt3DInput::Input::MovingAverage *self,
+    unsigned int value) {
+  self->m_currentSample = value;
+}
+
+//  reads the data member float Qt3DInput::Input::MovingAverage::m_total
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput5Input13MovingAverage7m_total(
+    Qt3DInput::Input::MovingAverage *self) {
+  return self->m_total;
+}
+
+//  writes the data member float Qt3DInput::Input::MovingAverage::m_total
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input13MovingAverage7m_total(
+    Qt3DInput::Input::MovingAverage *self,
+    float value) {
+  self->m_total = value;
+}

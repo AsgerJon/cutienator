@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,10 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPdf::ByteStream that has a ritual and that Python
   can call so far, 6 names in all: '__lshift__', 'stream', 'clear',
   'maxMemorySize', 'chunkSize', 'prepareBuffer'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QPdf::ByteStream that
+  Python can read are attributes, 5 in all: 'dev', 'ba',
+  'fileBackingEnabled', 'fileBackingActive', 'handleDirty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,7 +68,7 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 17 functions Qt declares: 3 leans on 'qt_int_to_string(int,
+  5 of the 18 functions Qt declares: 3 leans on 'qt_int_to_string(int,
   char*)', which Qt's source does not mark for use from outside Qt and has no
   code for that could be taken; 2 leans on 'qt_real_to_string(double,
   char*)', which Qt's source does not mark for use from outside Qt and has no
@@ -125,6 +130,16 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdf::ByteStream, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dev = Field()
+  ba = Field()
+  fileBackingEnabled = Field()
+  fileBackingActive = Field()
+  handleDirty = Field()
 
   #  Virtual Variables
 
@@ -132,9 +147,125 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dev.GET
+  def _getDev(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QPdf::ByteStream::dev'.
+    """
+    #  reads the data member QIODevice * QPdf::ByteStream::dev
+    address = self.uglySide.call('ritual_get_4QPdf10ByteStream3dev')
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @ba.GET
+  def _getBa(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QPdf::ByteStream::ba' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPdf::ByteStream. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QPdf::ByteStream::ba
+    address = self.uglySide.call('ritual_get_4QPdf10ByteStream2ba')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @fileBackingEnabled.GET
+  def _getFileBackingEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdf::ByteStream::fileBackingEnabled'.
+    """
+    #  reads the data member bool QPdf::ByteStream::fileBackingEnabled
+    return self.uglySide.call(
+        'ritual_get_4QPdf10ByteStream18fileBackingEnabled',
+    )
+
+  @fileBackingActive.GET
+  def _getFileBackingActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdf::ByteStream::fileBackingActive'.
+    """
+    #  reads the data member bool QPdf::ByteStream::fileBackingActive
+    return self.uglySide.call(
+        'ritual_get_4QPdf10ByteStream17fileBackingActive',
+    )
+
+  @handleDirty.GET
+  def _getHandleDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPdf::ByteStream::handleDirty'.
+    """
+    #  reads the data member bool QPdf::ByteStream::handleDirty
+    return self.uglySide.call('ritual_get_4QPdf10ByteStream11handleDirty')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dev.SET
+  def _setDev(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QPdf::ByteStream::dev'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('dev', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QPdf::ByteStream::dev
+    self.uglySide.call(
+        'ritual_set_4QPdf10ByteStream3dev', self._addressOf(value),
+    )
+
+  @ba.SET
+  def _setBa(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QPdf::ByteStream::ba'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('ba', value, QByteArray)
+    #  writes the data member QByteArray QPdf::ByteStream::ba
+    self.uglySide.call(
+        'ritual_set_4QPdf10ByteStream2ba', self._valueOf(value),
+    )
+
+  @fileBackingEnabled.SET
+  def _setFileBackingEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdf::ByteStream::fileBackingEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fileBackingEnabled', value, bool)
+    #  writes the data member bool QPdf::ByteStream::fileBackingEnabled
+    self.uglySide.call(
+        'ritual_set_4QPdf10ByteStream18fileBackingEnabled', value,
+    )
+
+  @fileBackingActive.SET
+  def _setFileBackingActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdf::ByteStream::fileBackingActive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fileBackingActive', value, bool)
+    #  writes the data member bool QPdf::ByteStream::fileBackingActive
+    self.uglySide.call(
+        'ritual_set_4QPdf10ByteStream17fileBackingActive', value,
+    )
+
+  @handleDirty.SET
+  def _setHandleDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPdf::ByteStream::handleDirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('handleDirty', value, bool)
+    #  writes the data member bool QPdf::ByteStream::handleDirty
+    self.uglySide.call('ritual_set_4QPdf10ByteStream11handleDirty', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +274,18 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ByteStream:
+    """
+    Gives a new QPdf::ByteStream made by Qt's copy constructor: a C++
+    QPdf::ByteStream of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ByteStream(self)
+
+  def __deepcopy__(self, memo: dict) -> ByteStream:
+    """As '__copy__': C++ copies a QPdf::ByteStream whole."""
+    return ByteStream(self)
 
   @overload(str)
   @overload(NoneType)
@@ -289,6 +432,26 @@ class ByteStream(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ByteStream, lambda: Rituals.call(
         'ritual_ZN4QPdf10ByteStreamC1EP10QByteArrayb',
         self._addressOf(ba), fileBacking,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ByteStream) -> None:
+    """
+    Notes what was given, for Qt's 'QPdf::ByteStream::ByteStream(const
+    QPdf::ByteStream &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpdf-bytestream.html#ByteStream
+
+    Parameters
+    ----------
+
+    other : ByteStream
+      Passed on as a value: Qt reads the C++ QPdf::ByteStream, which stays
+      Python's own.
+    """
+    #  QPdf::ByteStream::ByteStream(const QPdf::ByteStream &other)
+    self._noteCreation(ByteStream, lambda: Rituals.call(
+        'ritual_ZN4QPdf10ByteStreamC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

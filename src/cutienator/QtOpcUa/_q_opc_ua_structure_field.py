@@ -17,8 +17,6 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
-
   from . import QOpcUaLocalizedText
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -40,11 +38,11 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaStructureField that has a ritual and that
-  Python can call so far, 15 names in all: 'swap', 'name', 'setName',
+  Python can call so far, 17 names in all: 'swap', 'name', 'setName',
   'description', 'setDescription', 'dataType', 'setDataType', 'valueRank',
-  'setValueRank', 'maxStringLength', 'setMaxStringLength', 'isOptional',
-  'setIsOptional', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'setValueRank', 'arrayDimensions', 'setArrayDimensions', 'maxStringLength',
+  'setMaxStringLength', 'isOptional', 'setIsOptional', '__eq__', '__ne__'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,10 +60,6 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpcUaStructureField::~QOpcUaStructureField()': the destructor:
     Python removes its C++ QOpcUaStructureField by it, and has no other use
     for it.
-  - Qt's 'QList<quint32> QOpcUaStructureField::arrayDimensions() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'void QOpcUaStructureField::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
 
   What to expect
   --------------
@@ -79,9 +73,6 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaStructureField back gives a copy the ritual
     made for Python, in a new cute QOpcUaStructureField.
-  - Each name of Qt's QOpcUaStructureField that has no cute function yet,
-    'arrayDimensions', 'setArrayDimensions', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +165,26 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     """
     #  qint32 QOpcUaStructureField::valueRank() const
     return self.uglySide.call('ritual_ZNK20QOpcUaStructureField9valueRankEv')
+
+  def arrayDimensions(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32> QOpcUaStructureField::arrayDimensions()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuastructurefield.html#arrayDimensions
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QOpcUaStructureField::arrayDimensions() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QOpcUaStructureField15arrayDimensionsEv',
+    )
+    return QList['quint32']._cuteOwning(address)
 
   def maxStringLength(self) -> int:
     """
@@ -285,6 +296,30 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QOpcUaStructureField12setValueRankEi', valueRank,
     )
 
+  @overload(QList['quint32'])
+  def setArrayDimensions(self, arrayDimensions: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QOpcUaStructureField::setArrayDimensions(const
+    QList<quint32> &arrayDimensions)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopcuastructurefield.html#setArrayDimensions
+
+    Parameters
+    ----------
+
+    arrayDimensions : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QOpcUaStructureField::setArrayDimensions(const QList<quint32>
+    #      &arrayDimensions)
+    self.uglySide.call(
+        'ritual_ZN20QOpcUaStructureField18setArrayDimensionsERK5QListIjE',
+        self._valueOf(arrayDimensions),
+    )
+
   @overload(int)
   def setMaxStringLength(self, maxStringLength: int) -> None:
     """
@@ -332,6 +367,18 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpcUaStructureField:
+    """
+    Gives a new QOpcUaStructureField made by Qt's copy constructor: a C++
+    QOpcUaStructureField of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaStructureField(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaStructureField:
+    """As '__copy__': C++ copies a QOpcUaStructureField whole."""
+    return QOpcUaStructureField(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaStructureField) -> bool:
@@ -485,29 +532,6 @@ class QOpcUaStructureField(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QOpcUaStructureField4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def arrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QOpcUaStructureField::arrayDimensions() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaStructureField.arrayDimensions' has no cute function yet. "
-        "Qt's 'QList<quint32> QOpcUaStructureField::arrayDimensions() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def setArrayDimensions(*__, **_) -> Never:
-    """
-    Qt's 'void QOpcUaStructureField::setArrayDimensions(const QList<quint32>
-    &arrayDimensions)': names 'QList<quint32>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpcUaStructureField.setArrayDimensions' has no cute function "
-        "yet. Qt's 'void QOpcUaStructureField::setArrayDimensions(const "
-        "QList<quint32> &arrayDimensions)': names 'QList<quint32>', which "
-        "has no cute class yet.")
 
 
 #  Qt's 'QList<QOpcUaStructureField>': the list of QOpcUaStructureField,

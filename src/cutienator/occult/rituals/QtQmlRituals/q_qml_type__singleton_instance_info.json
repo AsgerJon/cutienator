@@ -9,6 +9,16 @@
     "ritual_ZN8QQmlType21SingletonInstanceInfoC1Ev": ["address"],
     "ritual_drop_QQmlType_SingletonInstanceInfo__QQmlType_SingletonInstanceInfo_Ptr": [
       "nothing", "address"
+    ],
+    "ritual_get_8QQmlType21SingletonInstanceInfo8typeName": [
+      "address", "address"
+    ],
+    "ritual_set_8QQmlType21SingletonInstanceInfo8typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QQmlType21SingletonInstanceInfo3url": ["address", "address"],
+    "ritual_set_8QQmlType21SingletonInstanceInfo3url": [
+      "nothing", "address", "address"
     ]
   }
 }

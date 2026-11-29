@@ -5,6 +5,30 @@
     "rticles_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSSGLineParticleD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGLineParticleD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGLineParticleC1Ev": ["address"],
+    "ritual_ZN16QSSGLineParticleC1ERKS_": ["address", "address"],
+    "ritual_get_16QSSGLineParticle8position": ["address", "address"],
+    "ritual_set_16QSSGLineParticle8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGLineParticle4size": ["float", "address"],
+    "ritual_set_16QSSGLineParticle4size": ["nothing", "address", "float"],
+    "ritual_get_16QSSGLineParticle5color": ["address", "address"],
+    "ritual_set_16QSSGLineParticle5color": ["nothing", "address", "address"],
+    "ritual_get_16QSSGLineParticle8binormal": ["address", "address"],
+    "ritual_set_16QSSGLineParticle8binormal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGLineParticle14animationFrame": ["float", "address"],
+    "ritual_set_16QSSGLineParticle14animationFrame": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QSSGLineParticle3age": ["float", "address"],
+    "ritual_set_16QSSGLineParticle3age": ["nothing", "address", "float"],
+    "ritual_get_16QSSGLineParticle6length": ["float", "address"],
+    "ritual_set_16QSSGLineParticle6length": ["nothing", "address", "float"],
+    "ritual_get_16QSSGLineParticle4fill": ["address", "address"],
+    "ritual_set_16QSSGLineParticle4fill": ["nothing", "address", "address"]
   }
 }

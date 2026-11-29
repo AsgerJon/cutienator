@@ -349,3 +349,39 @@ void ritual_own_ZN19QQmlAbstractBinding21printBindingLoopErrorERK12QQmlProperty(
     const QQmlProperty *prop) {
   self->QQmlAbstractBinding::printBindingLoopError(*prop);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member RefCount QQmlAbstractBinding::ref
+extern "C" Q_DECL_EXPORT
+QQmlAbstractBinding::RefCount *ritual_get_19QQmlAbstractBinding3ref(
+    QQmlAbstractBinding *self) {
+  return &self->ref;
+}
+
+//  writes the data member RefCount QQmlAbstractBinding::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlAbstractBinding3ref(
+    QQmlAbstractBinding *self,
+    const QQmlAbstractBinding::RefCount *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QQmlPropertyIndex
+//      QQmlAbstractBinding::m_targetIndex
+extern "C" Q_DECL_EXPORT
+QQmlPropertyIndex *ritual_get_19QQmlAbstractBinding13m_targetIndex(
+    QQmlAbstractBinding *self) {
+  return &self->m_targetIndex;
+}
+
+//  writes the data member QQmlPropertyIndex
+//      QQmlAbstractBinding::m_targetIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlAbstractBinding13m_targetIndex(
+    QQmlAbstractBinding *self,
+    const QQmlPropertyIndex *value) {
+  self->m_targetIndex = *value;
+}

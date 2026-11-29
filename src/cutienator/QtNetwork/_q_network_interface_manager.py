@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -36,7 +37,7 @@ class QNetworkInterfaceManager(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QNetworkInterfaceManager yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +49,7 @@ class QNetworkInterfaceManager(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 8 functions Qt declares: 3 cannot be called and cannot be called
+  6 of the 9 functions Qt declares: 3 cannot be called and cannot be called
   through the meta-object and cannot be copied; 3 leans on
   'QNetworkInterfaceManager.
 
@@ -111,6 +112,18 @@ class QNetworkInterfaceManager(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkInterfaceManager:
+    """
+    Gives a new QNetworkInterfaceManager made by Qt's copy constructor: a C++
+    QNetworkInterfaceManager of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QNetworkInterfaceManager(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkInterfaceManager:
+    """As '__copy__': C++ copies a QNetworkInterfaceManager whole."""
+    return QNetworkInterfaceManager(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +141,29 @@ class QNetworkInterfaceManager(CuteMixin, metaclass=MetaCute):
     #  QNetworkInterfaceManager::QNetworkInterfaceManager()
     self._noteCreation(QNetworkInterfaceManager, lambda: Rituals.call(
         'ritual_ZN24QNetworkInterfaceManagerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNetworkInterfaceManager) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkInterfaceManager::QNetworkInterfaceManager(const
+    QNetworkInterfaceManager &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkinterfacemanager.html
+
+    Parameters
+    ----------
+
+    other : QNetworkInterfaceManager
+      Passed on as a value: Qt reads the C++ QNetworkInterfaceManager, which
+      stays Python's own.
+    """
+    #  QNetworkInterfaceManager::QNetworkInterfaceManager(const
+    #      QNetworkInterfaceManager &other)
+    self._noteCreation(QNetworkInterfaceManager, lambda: Rituals.call(
+        'ritual_ZN24QNetworkInterfaceManagerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,51 @@
     "ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1Ev": ["address"],
     "ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input11MouseDevice10MouseStateC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState5xAxis": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState5xAxis": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState5yAxis": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState5yAxis": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState6wXAxis": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState6wXAxis": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState6wYAxis": [
+      "float", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState6wYAxis": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState11leftPressed": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState11leftPressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState12rightPressed": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState12rightPressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9Qt3DInput5Input11MouseDevice10MouseState13centerPressed": [
+      "bool", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState13centerPressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

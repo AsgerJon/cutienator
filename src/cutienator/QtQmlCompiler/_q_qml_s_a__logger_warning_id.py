@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -30,7 +31,9 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlSA::LoggerWarningId that has a ritual and that
   Python can call so far, 3 names in all: 'name', '__eq__', '__ne__'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlSA::LoggerWarningId that Python can read are attributes, 1 in all:
+  'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,12 +84,27 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSA::LoggerWarningId, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QAnyStringView QQmlSA::LoggerWarningId::m_name'.
+    """
+    #  reads the data member const QAnyStringView
+    #      QQmlSA::LoggerWarningId::m_name
+    return self.uglySide.call('ritual_get_6QQmlSA15LoggerWarningId6m_name')
 
   def name(self) -> str:
     """
@@ -114,6 +132,18 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> LoggerWarningId:
+    """
+    Gives a new QQmlSA::LoggerWarningId made by Qt's copy constructor: a C++
+    QQmlSA::LoggerWarningId of its own, which Python owns, holding what this
+    one holds.
+    """
+    return LoggerWarningId(self)
+
+  def __deepcopy__(self, memo: dict) -> LoggerWarningId:
+    """As '__copy__': C++ copies a QQmlSA::LoggerWarningId whole."""
+    return LoggerWarningId(self)
 
   @overload(THIS)
   def __eq__(self, b: LoggerWarningId) -> bool:
@@ -200,6 +230,29 @@ class LoggerWarningId(CuteMixin, metaclass=MetaCute):
     #  QQmlSA::LoggerWarningId::LoggerWarningId(QAnyStringView name)
     self._noteCreation(LoggerWarningId, lambda: Rituals.call(
         'ritual_ZN6QQmlSA15LoggerWarningIdC1E14QAnyStringView', name,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: LoggerWarningId) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::LoggerWarningId::LoggerWarningId(const QQmlSA::LoggerWarningId
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-loggerwarningid.html#LoggerWarningId
+
+    Parameters
+    ----------
+
+    other : LoggerWarningId
+      Passed on as a value: Qt reads the C++ QQmlSA::LoggerWarningId, which
+      stays Python's own.
+    """
+    #  QQmlSA::LoggerWarningId::LoggerWarningId(const QQmlSA::LoggerWarningId
+    #      &other)
+    self._noteCreation(LoggerWarningId, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA15LoggerWarningIdC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

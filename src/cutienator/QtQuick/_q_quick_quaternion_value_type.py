@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -52,7 +53,7 @@ class QQuickQuaternionValueType(QQuaternion):
   'x', 'y', 'z', 'setScalar', 'setX', 'setY', 'setZ', 'dotProduct', 'times',
   'plus', 'minus', 'normalized', 'inverted', 'conjugated', 'length',
   'toEulerAngles', 'toVector4d', 'fuzzyEquals'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +69,7 @@ class QQuickQuaternionValueType(QQuaternion):
   What has no ritual
   ------------------
 
-  3 of the 32 functions Qt declares: 3 not a gap.
+  3 of the 33 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -618,6 +619,18 @@ class QQuickQuaternionValueType(QQuaternion):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickQuaternionValueType:
+    """
+    Gives a new QQuickQuaternionValueType made by Qt's copy constructor: a
+    C++ QQuickQuaternionValueType of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QQuickQuaternionValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickQuaternionValueType:
+    """As '__copy__': C++ copies a QQuickQuaternionValueType whole."""
+    return QQuickQuaternionValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -635,6 +648,29 @@ class QQuickQuaternionValueType(QQuaternion):
     #  QQuickQuaternionValueType::QQuickQuaternionValueType()
     self._noteCreation(QQuickQuaternionValueType, lambda: Rituals.call(
         'ritual_ZN25QQuickQuaternionValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickQuaternionValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickQuaternionValueType::QQuickQuaternionValueType(const
+    QQuickQuaternionValueType &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickquaternionvaluetype.html
+
+    Parameters
+    ----------
+
+    other : QQuickQuaternionValueType
+      Passed on as a value: Qt reads the C++ QQuickQuaternionValueType, which
+      stays Python's own.
+    """
+    #  QQuickQuaternionValueType::QQuickQuaternionValueType(const
+    #      QQuickQuaternionValueType &other)
+    self._noteCreation(QQuickQuaternionValueType, lambda: Rituals.call(
+        'ritual_ZN25QQuickQuaternionValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QQuaternion)

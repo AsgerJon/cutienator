@@ -18,3 +18,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QHumidityReadingPrivateD1Ev(QHumidityReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHumidityReadingPrivate::QHumidityReadingPrivate(const
+//      QHumidityReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QHumidityReadingPrivate *ritual_ZN23QHumidityReadingPrivateC1ERKS_(
+    const QHumidityReadingPrivate *other) {
+  return new QHumidityReadingPrivate(*other);
+}
+
+//  reads the data member qreal QHumidityReadingPrivate::relativeHumidity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QHumidityReadingPrivate16relativeHumidity(
+    QHumidityReadingPrivate *self) {
+  return self->relativeHumidity;
+}
+
+//  writes the data member qreal QHumidityReadingPrivate::relativeHumidity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QHumidityReadingPrivate16relativeHumidity(
+    QHumidityReadingPrivate *self,
+    qreal value) {
+  self->relativeHumidity = value;
+}
+
+//  reads the data member qreal QHumidityReadingPrivate::absoluteHumidity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QHumidityReadingPrivate16absoluteHumidity(
+    QHumidityReadingPrivate *self) {
+  return self->absoluteHumidity;
+}
+
+//  writes the data member qreal QHumidityReadingPrivate::absoluteHumidity
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QHumidityReadingPrivate16absoluteHumidity(
+    QHumidityReadingPrivate *self,
+    qreal value) {
+  self->absoluteHumidity = value;
+}

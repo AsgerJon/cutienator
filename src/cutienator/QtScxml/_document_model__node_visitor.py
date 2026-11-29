@@ -15,9 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import DocumentModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,9 +45,8 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's DocumentModel::NodeVisitor that has a ritual and
-  that Python can call so far, 2 names in all: 'visit', 'endVisit'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  that Python can call so far, 2 names in all: 'visit', 'endVisit'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,18 +57,9 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
   - Qt's 'void DocumentModel::NodeVisitor::visit(InstructionSequence
     *sequence)': names 'DocumentModel::InstructionSequence', which has no
     cute class yet.
-  - Qt's 'void DocumentModel::NodeVisitor::visit(const QList<DataElement *>
-    &dataElements)': names 'QList<DocumentModel::DataElement *>', which has
-    no cute class yet.
-  - Qt's 'void DocumentModel::NodeVisitor::visit(const
-    QList<StateOrTransition *> &children)': names
-    'QList<DocumentModel::StateOrTransition *>', which has no cute class yet.
   - Qt's 'void DocumentModel::NodeVisitor::visit(const InstructionSequences
     &sequences)': names 'DocumentModel::InstructionSequences', which has no
     cute class yet.
-  - Qt's 'void DocumentModel::NodeVisitor::visit(const QList<Param *>
-    &params)': names 'QList<DocumentModel::Param *>', which has no cute class
-    yet.
 
   What to expect
   --------------
@@ -264,9 +257,60 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> NodeVisitor:
+    """
+    Gives a new DocumentModel::NodeVisitor made by Qt's copy constructor: a
+    C++ DocumentModel::NodeVisitor of its own, which Python owns, holding
+    what this one holds.
+    """
+    return NodeVisitor(self)
+
+  def __deepcopy__(self, memo: dict) -> NodeVisitor:
+    """As '__copy__': C++ copies a DocumentModel::NodeVisitor whole."""
+    return NodeVisitor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'DocumentModel::NodeVisitor::NodeVisitor()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-nodevisitor.html#NodeVisitor
+    """
+    #  DocumentModel::NodeVisitor::NodeVisitor()
+    self._noteCreation(NodeVisitor, lambda: Rituals.call(
+        'ritual_ZN13DocumentModel11NodeVisitorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: NodeVisitor) -> None:
+    """
+    Notes what was given, for Qt's
+    'DocumentModel::NodeVisitor::NodeVisitor(const DocumentModel::NodeVisitor
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-nodevisitor.html#NodeVisitor
+
+    Parameters
+    ----------
+
+    other : NodeVisitor
+      Passed on as a value: Qt reads the C++ DocumentModel::NodeVisitor,
+      which stays Python's own.
+    """
+    #  DocumentModel::NodeVisitor::NodeVisitor(const
+    #      DocumentModel::NodeVisitor &other)
+    self._noteCreation(NodeVisitor, lambda: Rituals.call(
+        'ritual_ZN13DocumentModel11NodeVisitorC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -633,6 +677,79 @@ class NodeVisitor(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN13DocumentModel11NodeVisitor5visitEPNS_5ScxmlE'
     return self.uglySide.call(ritual, self._addressOf(a0))
+
+  @overload(QList[WAIT['DocumentModel.DataElement']])
+  def visit(self, dataElements: QList[DocumentModel.DataElement]) -> None:
+    """
+    Calls Qt's 'void DocumentModel::NodeVisitor::visit(const
+    QList<DataElement *> &dataElements)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-nodevisitor.html#visit
+
+    Parameters
+    ----------
+
+    dataElements : QList[DocumentModel.DataElement]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void DocumentModel::NodeVisitor::visit(const QList<DataElement *>
+    #      &dataElements)
+    self.uglySide.call(
+        'ritual_ZN13DocumentModel11NodeVisitor5visitERK5QListIPNS_11DataEle'
+        'mentEE',
+        self._valueOf(dataElements),
+    )
+
+  @overload(QList[WAIT['DocumentModel.StateOrTransition']])
+  def visit(self, children: QList[DocumentModel.StateOrTransition]) -> None:
+    """
+    Calls Qt's 'void DocumentModel::NodeVisitor::visit(const
+    QList<StateOrTransition *> &children)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-nodevisitor.html#visit
+
+    Parameters
+    ----------
+
+    children : QList[DocumentModel.StateOrTransition]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void DocumentModel::NodeVisitor::visit(const QList<StateOrTransition
+    #      *> &children)
+    self.uglySide.call(
+        'ritual_ZN13DocumentModel11NodeVisitor5visitERK5QListIPNS_17StateOr'
+        'TransitionEE',
+        self._valueOf(children),
+    )
+
+  @overload(QList[WAIT['DocumentModel.Param']])
+  def visit(self, params: QList[DocumentModel.Param]) -> None:
+    """
+    Calls Qt's 'void DocumentModel::NodeVisitor::visit(const QList<Param *>
+    &params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/documentmodel-nodevisitor.html#visit
+
+    Parameters
+    ----------
+
+    params : QList[DocumentModel.Param]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void DocumentModel::NodeVisitor::visit(const QList<Param *> &params)
+    self.uglySide.call(
+        'ritual_ZN13DocumentModel11NodeVisitor5visitERK5QListIPNS_5ParamEE',
+        self._valueOf(params),
+    )
 
   @overload(WAIT['DocumentModel.DoneData'])
   @overload(NoneType)

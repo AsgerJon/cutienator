@@ -26,6 +26,14 @@
     "ritual_own_ZNK11QWheelEvent5cloneEv": ["address", "address"],
     "ritual_own_ZNK11QWheelEvent12isBeginEventEv": ["bool", "address"],
     "ritual_own_ZNK11QWheelEvent13isUpdateEventEv": ["bool", "address"],
-    "ritual_own_ZNK11QWheelEvent10isEndEventEv": ["bool", "address"]
+    "ritual_own_ZNK11QWheelEvent10isEndEventEv": ["bool", "address"],
+    "ritual_get_11QWheelEvent12m_pixelDelta": ["address", "address"],
+    "ritual_set_11QWheelEvent12m_pixelDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QWheelEvent12m_angleDelta": ["address", "address"],
+    "ritual_set_11QWheelEvent12m_angleDelta": [
+      "nothing", "address", "address"
+    ]
   }
 }

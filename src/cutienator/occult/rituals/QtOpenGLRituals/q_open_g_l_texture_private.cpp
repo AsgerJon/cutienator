@@ -2126,3 +2126,506 @@ bool ritual_ZNK21QOpenGLTexturePrivate23isUsingImmutableStorageEv(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  QOpenGLTexturePrivate::QOpenGLTexturePrivate(const QOpenGLTexturePrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLTexturePrivate *ritual_ZN21QOpenGLTexturePrivateC1ERKS_(
+    const QOpenGLTexturePrivate *other) {
+  return new QOpenGLTexturePrivate(*other);
+}
+
+//  reads the data member QOpenGLTexture * QOpenGLTexturePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture *ritual_get_21QOpenGLTexturePrivate5q_ptr(
+    QOpenGLTexturePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QOpenGLTexture * QOpenGLTexturePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate5q_ptr(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QOpenGLContext * QOpenGLTexturePrivate::context
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_21QOpenGLTexturePrivate7context(
+    QOpenGLTexturePrivate *self) {
+  return self->context;
+}
+
+//  writes the data member QOpenGLContext * QOpenGLTexturePrivate::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate7context(
+    QOpenGLTexturePrivate *self,
+    QOpenGLContext *value) {
+  self->context = value;
+}
+
+//  reads the data member QOpenGLTexture::Target
+//      QOpenGLTexturePrivate::target
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::Target ritual_get_21QOpenGLTexturePrivate6target(
+    QOpenGLTexturePrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QOpenGLTexture::Target
+//      QOpenGLTexturePrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate6target(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::Target value) {
+  self->target = value;
+}
+
+//  reads the data member QOpenGLTexture::BindingTarget
+//      QOpenGLTexturePrivate::bindingTarget
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::BindingTarget ritual_get_21QOpenGLTexturePrivate13bindingTarget(
+    QOpenGLTexturePrivate *self) {
+  return self->bindingTarget;
+}
+
+//  writes the data member QOpenGLTexture::BindingTarget
+//      QOpenGLTexturePrivate::bindingTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate13bindingTarget(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::BindingTarget value) {
+  self->bindingTarget = value;
+}
+
+//  reads the data member GLuint QOpenGLTexturePrivate::textureId
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_21QOpenGLTexturePrivate9textureId(
+    QOpenGLTexturePrivate *self) {
+  return self->textureId;
+}
+
+//  writes the data member GLuint QOpenGLTexturePrivate::textureId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate9textureId(
+    QOpenGLTexturePrivate *self,
+    GLuint value) {
+  self->textureId = value;
+}
+
+//  reads the data member QOpenGLTexture::TextureFormat
+//      QOpenGLTexturePrivate::format
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::TextureFormat ritual_get_21QOpenGLTexturePrivate6format(
+    QOpenGLTexturePrivate *self) {
+  return self->format;
+}
+
+//  writes the data member QOpenGLTexture::TextureFormat
+//      QOpenGLTexturePrivate::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate6format(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::TextureFormat value) {
+  self->format = value;
+}
+
+//  reads the data member QOpenGLTexture::TextureFormatClass
+//      QOpenGLTexturePrivate::formatClass
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::TextureFormatClass ritual_get_21QOpenGLTexturePrivate11formatClass(
+    QOpenGLTexturePrivate *self) {
+  return self->formatClass;
+}
+
+//  writes the data member QOpenGLTexture::TextureFormatClass
+//      QOpenGLTexturePrivate::formatClass
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate11formatClass(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::TextureFormatClass value) {
+  self->formatClass = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::requestedMipLevels
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate18requestedMipLevels(
+    QOpenGLTexturePrivate *self) {
+  return self->requestedMipLevels;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::requestedMipLevels
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate18requestedMipLevels(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->requestedMipLevels = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::mipLevels
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate9mipLevels(
+    QOpenGLTexturePrivate *self) {
+  return self->mipLevels;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::mipLevels
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate9mipLevels(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->mipLevels = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::layers
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate6layers(QOpenGLTexturePrivate *self) {
+  return self->layers;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::layers
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate6layers(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->layers = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::faces
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate5faces(QOpenGLTexturePrivate *self) {
+  return self->faces;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::faces
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate5faces(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->faces = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate7samples(QOpenGLTexturePrivate *self) {
+  return self->samples;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate7samples(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->samples = value;
+}
+
+//  reads the data member bool QOpenGLTexturePrivate::fixedSamplePositions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QOpenGLTexturePrivate20fixedSamplePositions(
+    QOpenGLTexturePrivate *self) {
+  return self->fixedSamplePositions;
+}
+
+//  writes the data member bool QOpenGLTexturePrivate::fixedSamplePositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate20fixedSamplePositions(
+    QOpenGLTexturePrivate *self,
+    bool value) {
+  self->fixedSamplePositions = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::baseLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate9baseLevel(
+    QOpenGLTexturePrivate *self) {
+  return self->baseLevel;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::baseLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate9baseLevel(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->baseLevel = value;
+}
+
+//  reads the data member int QOpenGLTexturePrivate::maxLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate8maxLevel(
+    QOpenGLTexturePrivate *self) {
+  return self->maxLevel;
+}
+
+//  writes the data member int QOpenGLTexturePrivate::maxLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate8maxLevel(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->maxLevel = value;
+}
+
+//  reads the data member QOpenGLTexture::DepthStencilMode
+//      QOpenGLTexturePrivate::depthStencilMode
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::DepthStencilMode ritual_get_21QOpenGLTexturePrivate16depthStencilMode(
+    QOpenGLTexturePrivate *self) {
+  return self->depthStencilMode;
+}
+
+//  writes the data member QOpenGLTexture::DepthStencilMode
+//      QOpenGLTexturePrivate::depthStencilMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate16depthStencilMode(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::DepthStencilMode value) {
+  self->depthStencilMode = value;
+}
+
+//  reads the data member QOpenGLTexture::ComparisonFunction
+//      QOpenGLTexturePrivate::comparisonFunction
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::ComparisonFunction ritual_get_21QOpenGLTexturePrivate18comparisonFunction(
+    QOpenGLTexturePrivate *self) {
+  return self->comparisonFunction;
+}
+
+//  writes the data member QOpenGLTexture::ComparisonFunction
+//      QOpenGLTexturePrivate::comparisonFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate18comparisonFunction(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::ComparisonFunction value) {
+  self->comparisonFunction = value;
+}
+
+//  reads the data member QOpenGLTexture::ComparisonMode
+//      QOpenGLTexturePrivate::comparisonMode
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::ComparisonMode ritual_get_21QOpenGLTexturePrivate14comparisonMode(
+    QOpenGLTexturePrivate *self) {
+  return self->comparisonMode;
+}
+
+//  writes the data member QOpenGLTexture::ComparisonMode
+//      QOpenGLTexturePrivate::comparisonMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate14comparisonMode(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::ComparisonMode value) {
+  self->comparisonMode = value;
+}
+
+//  reads the data member QOpenGLTexture::Filter
+//      QOpenGLTexturePrivate::minFilter
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::Filter ritual_get_21QOpenGLTexturePrivate9minFilter(
+    QOpenGLTexturePrivate *self) {
+  return self->minFilter;
+}
+
+//  writes the data member QOpenGLTexture::Filter
+//      QOpenGLTexturePrivate::minFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate9minFilter(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::Filter value) {
+  self->minFilter = value;
+}
+
+//  reads the data member QOpenGLTexture::Filter
+//      QOpenGLTexturePrivate::magFilter
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::Filter ritual_get_21QOpenGLTexturePrivate9magFilter(
+    QOpenGLTexturePrivate *self) {
+  return self->magFilter;
+}
+
+//  writes the data member QOpenGLTexture::Filter
+//      QOpenGLTexturePrivate::magFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate9magFilter(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTexture::Filter value) {
+  self->magFilter = value;
+}
+
+//  reads the data member float QOpenGLTexturePrivate::maxAnisotropy
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QOpenGLTexturePrivate13maxAnisotropy(
+    QOpenGLTexturePrivate *self) {
+  return self->maxAnisotropy;
+}
+
+//  writes the data member float QOpenGLTexturePrivate::maxAnisotropy
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate13maxAnisotropy(
+    QOpenGLTexturePrivate *self,
+    float value) {
+  self->maxAnisotropy = value;
+}
+
+//  reads the data member QVariantList QOpenGLTexturePrivate::borderColor
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_21QOpenGLTexturePrivate11borderColor(
+    QOpenGLTexturePrivate *self) {
+  return &self->borderColor;
+}
+
+//  writes the data member QVariantList QOpenGLTexturePrivate::borderColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate11borderColor(
+    QOpenGLTexturePrivate *self,
+    const QList<QVariant> *value) {
+  self->borderColor = *value;
+}
+
+//  reads the data member float QOpenGLTexturePrivate::minLevelOfDetail
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QOpenGLTexturePrivate16minLevelOfDetail(
+    QOpenGLTexturePrivate *self) {
+  return self->minLevelOfDetail;
+}
+
+//  writes the data member float QOpenGLTexturePrivate::minLevelOfDetail
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate16minLevelOfDetail(
+    QOpenGLTexturePrivate *self,
+    float value) {
+  self->minLevelOfDetail = value;
+}
+
+//  reads the data member float QOpenGLTexturePrivate::maxLevelOfDetail
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QOpenGLTexturePrivate16maxLevelOfDetail(
+    QOpenGLTexturePrivate *self) {
+  return self->maxLevelOfDetail;
+}
+
+//  writes the data member float QOpenGLTexturePrivate::maxLevelOfDetail
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate16maxLevelOfDetail(
+    QOpenGLTexturePrivate *self,
+    float value) {
+  self->maxLevelOfDetail = value;
+}
+
+//  reads the data member float QOpenGLTexturePrivate::levelOfDetailBias
+extern "C" Q_DECL_EXPORT
+float ritual_get_21QOpenGLTexturePrivate17levelOfDetailBias(
+    QOpenGLTexturePrivate *self) {
+  return self->levelOfDetailBias;
+}
+
+//  writes the data member float QOpenGLTexturePrivate::levelOfDetailBias
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate17levelOfDetailBias(
+    QOpenGLTexturePrivate *self,
+    float value) {
+  self->levelOfDetailBias = value;
+}
+
+//  reads the data member bool QOpenGLTexturePrivate::textureView
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QOpenGLTexturePrivate11textureView(
+    QOpenGLTexturePrivate *self) {
+  return self->textureView;
+}
+
+//  writes the data member bool QOpenGLTexturePrivate::textureView
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate11textureView(
+    QOpenGLTexturePrivate *self,
+    bool value) {
+  self->textureView = value;
+}
+
+//  reads the data member bool QOpenGLTexturePrivate::autoGenerateMipMaps
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QOpenGLTexturePrivate19autoGenerateMipMaps(
+    QOpenGLTexturePrivate *self) {
+  return self->autoGenerateMipMaps;
+}
+
+//  writes the data member bool QOpenGLTexturePrivate::autoGenerateMipMaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate19autoGenerateMipMaps(
+    QOpenGLTexturePrivate *self,
+    bool value) {
+  self->autoGenerateMipMaps = value;
+}
+
+//  reads the data member bool QOpenGLTexturePrivate::storageAllocated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QOpenGLTexturePrivate16storageAllocated(
+    QOpenGLTexturePrivate *self) {
+  return self->storageAllocated;
+}
+
+//  writes the data member bool QOpenGLTexturePrivate::storageAllocated
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate16storageAllocated(
+    QOpenGLTexturePrivate *self,
+    bool value) {
+  self->storageAllocated = value;
+}
+
+//  reads the data member QOpenGLTextureHelper *
+//      QOpenGLTexturePrivate::texFuncs
+extern "C" Q_DECL_EXPORT
+QOpenGLTextureHelper *ritual_get_21QOpenGLTexturePrivate8texFuncs(
+    QOpenGLTexturePrivate *self) {
+  return self->texFuncs;
+}
+
+//  writes the data member QOpenGLTextureHelper *
+//      QOpenGLTexturePrivate::texFuncs
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate8texFuncs(
+    QOpenGLTexturePrivate *self,
+    QOpenGLTextureHelper *value) {
+  self->texFuncs = value;
+}
+
+//  reads the data member QOpenGLFunctions * QOpenGLTexturePrivate::functions
+extern "C" Q_DECL_EXPORT
+QOpenGLFunctions *ritual_get_21QOpenGLTexturePrivate9functions(
+    QOpenGLTexturePrivate *self) {
+  return self->functions;
+}
+
+//  writes the data member QOpenGLFunctions *
+//      QOpenGLTexturePrivate::functions
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate9functions(
+    QOpenGLTexturePrivate *self,
+    QOpenGLFunctions *value) {
+  self->functions = value;
+}
+
+//  reads the data member QOpenGLTexture::Features
+//      QOpenGLTexturePrivate::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QOpenGLTexturePrivate8features(
+    QOpenGLTexturePrivate *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member QOpenGLTexture::Features
+//      QOpenGLTexturePrivate::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QOpenGLTexturePrivate8features(
+    QOpenGLTexturePrivate *self,
+    int value) {
+  self->features = QFlags<QOpenGLTexture::Feature>::fromInt(value);
+}
+
+#endif  // !defined(QT_NO_OPENGL)

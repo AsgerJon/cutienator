@@ -5,6 +5,116 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN14QUnicodeTables10PropertiesD1Ev": ["nothing", "address"]
+    "ritual_ZN14QUnicodeTables10PropertiesD1Ev": ["nothing", "address"],
+    "ritual_ZN14QUnicodeTables10PropertiesC1Ev": ["address"],
+    "ritual_ZN14QUnicodeTables10PropertiesC1ERKS0_": ["address", "address"],
+    "ritual_get_14QUnicodeTables10Properties8category": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties8category": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties9direction": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties9direction": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties10emojiFlags": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties10emojiFlags": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties14combiningClass": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties14combiningClass": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties7joining": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties7joining": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties10digitValue": [
+      "short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties10digitValue": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties10mirrorDiff": [
+      "short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties10mirrorDiff": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties14unicodeVersion": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties14unicodeVersion": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties14eastAsianWidth": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties14eastAsianWidth": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties12nfQuickCheck": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties12nfQuickCheck": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties9caseIndex": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties9caseIndex": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties18graphemeBreakClass": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties18graphemeBreakClass": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties14wordBreakClass": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties14wordBreakClass": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties14lineBreakClass": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties14lineBreakClass": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties18sentenceBreakClass": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties18sentenceBreakClass": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties10idnaStatus": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties10idnaStatus": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties6script": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties6script": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_14QUnicodeTables10Properties8reserved": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_14QUnicodeTables10Properties8reserved": [
+      "nothing", "address", "unsigned short"
+    ]
   }
 }

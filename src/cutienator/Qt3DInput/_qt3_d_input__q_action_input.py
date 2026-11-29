@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,10 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::QActionInput that has a ritual and that
-  Python can call so far, 6 names in all: 'metaObject', 'tr', 'sourceDevice',
-  'setSourceDevice', 'sourceDeviceChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'sourceDevice',
+  'buttons', 'setSourceDevice', 'setButtons', 'sourceDeviceChanged',
+  'buttonsChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,12 +54,6 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QActionInput::~QActionInput()': the destructor: Python
     never removes a C++ Qt3DInput::QActionInput.
-  - Qt's 'QList<int> Qt3DInput::QActionInput::buttons() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DInput::QActionInput::setButtons(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
-  - Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
   - Qt's 'const QActionInputPrivate *Qt3DInput::QActionInput::d_func()
     const': takes in Python what 'QActionInputPrivate
     *Qt3DInput::QActionInput::d_func()' takes.
@@ -81,9 +77,6 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
   - Qt tells when it has removed the C++ Qt3DInput::QActionInput. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QActionInput that has no cute function yet,
-    'buttons', 'buttonsChanged', 'setButtons', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,6 +195,25 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
     )
     return Qt3DInput.QAbstractPhysicalDevice._cuteAt(address)
 
+  def buttons(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> Qt3DInput::QActionInput::buttons() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qactioninput.html#buttons
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> Qt3DInput::QActionInput::buttons() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput12QActionInput7buttonsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +245,29 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
         'ritual_ZN9Qt3DInput12QActionInput15setSourceDeviceEPNS_23QAbstract'
         'PhysicalDeviceE',
         self._addressOf(sourceDevice),
+    )
+
+  @overload(QList[int])
+  def setButtons(self, buttons: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QActionInput::setButtons(const QList<int>
+    &buttons)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qactioninput.html#setButtons
+
+    Parameters
+    ----------
+
+    buttons : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DInput::QActionInput::setButtons(const QList<int> &buttons)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput12QActionInput10setButtonsERK5QListIiE',
+        self._valueOf(buttons),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,6 +356,30 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
         self._addressOf(sourceDevice),
     )
 
+  @overload(QList[int])
+  def buttonsChanged(self, buttons: QList[int]) -> None:
+    """
+    Calls Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const QList<int>
+    &buttons)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qactioninput.html#buttonsChanged
+
+    Parameters
+    ----------
+
+    buttons : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DInput::QActionInput::buttonsChanged(const QList<int>
+    #      &buttons)
+    self.uglySide.call(
+        'ritual_ZN9Qt3DInput12QActionInput14buttonsChangedERK5QListIiE',
+        self._valueOf(buttons),
+    )
+
   def d_func(self) -> Optional[Qt3DInput.QActionInputPrivate]:
     """
     Calls Qt's 'QActionInputPrivate *Qt3DInput::QActionInput::d_func()'.
@@ -339,37 +398,3 @@ class QActionInput(Qt3DInput.QAbstractActionInput):
         'ritual_ZN9Qt3DInput12QActionInput6d_funcEv',
     )
     return Qt3DInput.QActionInputPrivate._cuteAt(address)
-
-  @staticmethod
-  def buttons(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> Qt3DInput::QActionInput::buttons() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QActionInput.buttons' has no cute function yet. Qt's "
-        "'QList<int> Qt3DInput::QActionInput::buttons() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def buttonsChanged(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QActionInput.buttonsChanged' has no cute function yet. "
-        "Qt's 'void Qt3DInput::QActionInput::buttonsChanged(const "
-        "QList<int> &buttons)': names 'QList<int>', which has no cute class "
-        "yet.")
-
-  @staticmethod
-  def setButtons(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DInput::QActionInput::setButtons(const QList<int>
-    &buttons)': names 'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QActionInput.setButtons' has no cute function yet. Qt's "
-        "'void Qt3DInput::QActionInput::setButtons(const QList<int> "
-        "&buttons)': names 'QList<int>', which has no cute class yet.")

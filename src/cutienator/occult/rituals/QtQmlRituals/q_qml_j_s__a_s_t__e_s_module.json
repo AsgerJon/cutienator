@@ -28,6 +28,8 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST8ESModule18lastSourceLocationEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_6QQmlJS3AST8ESModule4body": ["address", "address"],
+    "ritual_set_6QQmlJS3AST8ESModule4body": ["nothing", "address", "address"]
   }
 }

@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -70,7 +73,14 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   'setAllowedRevision', 'isComposite', 'append', 'appendSignal',
   'appendMethod', 'appendEnum', 'createArgumentsObject'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQmlPropertyCache that Python can read are
+  attributes, 15 in all: 'propertyIndexCacheStart', '_parent',
+  'propertyIndexCache', 'methodIndexCache', 'signalHandlerIndexCache',
+  'allowedRevisionCache', 'enumCache', '_dynamicClassName',
+  '_dynamicStringData', '_listPropertyAssignBehavior',
+  '_defaultPropertyName', 'argumentsCache', 'methodIndexCacheStart',
+  'signalHandlerIndexCacheStart', '_jsFactoryMethodIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,9 +181,8 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlPropertyCache::ConstPtr yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQmlPropertyCache::ConstPtr yet. It can be made from
+    Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -202,9 +211,6 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QQmlPropertyCache::ConstPtr back gives a copy the
       ritual made for Python, in a new cute QQmlPropertyCache::ConstPtr.
-    - Each name of Qt's QQmlPropertyCache::ConstPtr that has no cute function
-      yet, '__init__', holds a function that raises 'NotImplementedError',
-      and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,24 +254,45 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ConstPtr:
+      """
+      Gives a new QQmlPropertyCache::ConstPtr made by Qt's copy constructor:
+      a C++ QQmlPropertyCache::ConstPtr of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QQmlPropertyCache.ConstPtr(self)
+
+    def __deepcopy__(self, memo: dict) -> ConstPtr:
+      """As '__copy__': C++ copies a QQmlPropertyCache::ConstPtr whole."""
+      return QQmlPropertyCache.ConstPtr(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QQmlPropertyCache.ConstPtr) -> None:
       """
-      - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': names
-        'QQmlPropertyCache::Ptr', which has no cute class yet.
-      - Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(Ptr &&ptr)': takes a type
-        Python has no way to hand over yet.
+      Notes what was given, for Qt's
+      'QQmlPropertyCache::ConstPtr::ConstPtr(const
+      QQmlPropertyCache::ConstPtr &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlpropertycache-constptr.html#ConstPtr
+
+      Parameters
+      ----------
+
+      other : QQmlPropertyCache.ConstPtr
+        Passed on as a value: Qt reads the C++ QQmlPropertyCache::ConstPtr,
+        which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QQmlPropertyCache.ConstPtr.__init__' has no cute function yet. "
-          "Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(const Ptr &ptr)': "
-          "names 'QQmlPropertyCache::Ptr', which has no cute class yet. "
-          "Qt's 'QQmlPropertyCache::ConstPtr::ConstPtr(Ptr &&ptr)': takes a "
-          "type Python has no way to hand over yet.")
+      #  QQmlPropertyCache::ConstPtr::ConstPtr(const
+      #      QQmlPropertyCache::ConstPtr &other)
+      self._noteCreation(QQmlPropertyCache.ConstPtr, lambda: Rituals.call(
+          'ritual_ZN17QQmlPropertyCache8ConstPtrC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -409,12 +436,229 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPropertyCache, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  propertyIndexCacheStart = Field()
+  _parent = Field()
+  propertyIndexCache = Field()
+  methodIndexCache = Field()
+  signalHandlerIndexCache = Field()
+  allowedRevisionCache = Field()
+  enumCache = Field()
+  _dynamicClassName = Field()
+  _dynamicStringData = Field()
+  _listPropertyAssignBehavior = Field()
+  _defaultPropertyName = Field()
+  argumentsCache = Field()
+  methodIndexCacheStart = Field()
+  signalHandlerIndexCacheStart = Field()
+  _jsFactoryMethodIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @propertyIndexCacheStart.GET
+  def _getPropertyIndexCacheStart(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlPropertyCache::propertyIndexCacheStart'.
+    """
+    #  reads the data member int QQmlPropertyCache::propertyIndexCacheStart
+    return self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache23propertyIndexCacheStart',
+    )
+
+  @_parent.GET
+  def _getParent(self) -> ConstPtr:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlPropertyCache::_parent' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlPropertyCache. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyCache::ConstPtr
+    #      QQmlPropertyCache::_parent
+    address = self.uglySide.call('ritual_get_17QQmlPropertyCache7_parent')
+    return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
+
+  @propertyIndexCache.GET
+  def _getPropertyIndexCache(self) -> QList[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::IndexCache
+    QQmlPropertyCache::propertyIndexCache' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlPropertyCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member IndexCache QQmlPropertyCache::propertyIndexCache
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache18propertyIndexCache',
+    )
+    return QList[QQmlPropertyData]._cuteInside(address, self)
+
+  @methodIndexCache.GET
+  def _getMethodIndexCache(self) -> QList[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::IndexCache
+    QQmlPropertyCache::methodIndexCache' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlPropertyCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member IndexCache QQmlPropertyCache::methodIndexCache
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache16methodIndexCache',
+    )
+    return QList[QQmlPropertyData]._cuteInside(address, self)
+
+  @signalHandlerIndexCache.GET
+  def _getSignalHandlerIndexCache(self) -> QList[QQmlPropertyData]:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::IndexCache
+    QQmlPropertyCache::signalHandlerIndexCache' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlPropertyCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member IndexCache
+    #      QQmlPropertyCache::signalHandlerIndexCache
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache23signalHandlerIndexCache',
+    )
+    return QList[QQmlPropertyData]._cuteInside(address, self)
+
+  @allowedRevisionCache.GET
+  def _getAllowedRevisionCache(self) -> QList[QTypeRevision]:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::AllowedRevisionCache
+    QQmlPropertyCache::allowedRevisionCache' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlPropertyCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member AllowedRevisionCache
+    #      QQmlPropertyCache::allowedRevisionCache
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache20allowedRevisionCache',
+    )
+    from ..QtCore import QTypeRevision
+    return QList[QTypeRevision]._cuteInside(address, self)
+
+  @enumCache.GET
+  def _getEnumCache(self) -> QList[QQmlEnumData]:
+    """
+    Reads Qt's data member 'QList<QQmlEnumData> QQmlPropertyCache::enumCache'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPropertyCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQmlEnumData> QQmlPropertyCache::enumCache
+    address = self.uglySide.call('ritual_get_17QQmlPropertyCache9enumCache')
+    from . import QQmlEnumData
+    return QList[QQmlEnumData]._cuteInside(address, self)
+
+  @_dynamicClassName.GET
+  def _getDynamicClassName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQmlPropertyCache::_dynamicClassName'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPropertyCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QQmlPropertyCache::_dynamicClassName
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache17_dynamicClassName',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @_dynamicStringData.GET
+  def _getDynamicStringData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQmlPropertyCache::_dynamicStringData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlPropertyCache. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QQmlPropertyCache::_dynamicStringData
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache18_dynamicStringData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @_listPropertyAssignBehavior.GET
+  def _getListPropertyAssignBehavior(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QQmlPropertyCache::_listPropertyAssignBehavior' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlPropertyCache. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QQmlPropertyCache::_listPropertyAssignBehavior
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache27_listPropertyAssignBehavior',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @_defaultPropertyName.GET
+  def _getDefaultPropertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlPropertyCache::_defaultPropertyName'.
+    """
+    #  reads the data member QString QQmlPropertyCache::_defaultPropertyName
+    return self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache20_defaultPropertyName',
+    )
+
+  @argumentsCache.GET
+  def _getArgumentsCache(self) -> Optional[QQmlPropertyCacheMethodArguments]:
+    """
+    Reads Qt's data member 'QQmlPropertyCacheMethodArguments *
+    QQmlPropertyCache::argumentsCache'.
+    """
+    #  reads the data member QQmlPropertyCacheMethodArguments *
+    #      QQmlPropertyCache::argumentsCache
+    address = self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache14argumentsCache',
+    )
+    from . import QQmlPropertyCacheMethodArguments
+    return QQmlPropertyCacheMethodArguments._cuteAt(address)
+
+  @methodIndexCacheStart.GET
+  def _getMethodIndexCacheStart(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlPropertyCache::methodIndexCacheStart'.
+    """
+    #  reads the data member int QQmlPropertyCache::methodIndexCacheStart
+    return self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache21methodIndexCacheStart',
+    )
+
+  @signalHandlerIndexCacheStart.GET
+  def _getSignalHandlerIndexCacheStart(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlPropertyCache::signalHandlerIndexCacheStart'.
+    """
+    #  reads the data member int
+    #      QQmlPropertyCache::signalHandlerIndexCacheStart
+    return self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache28signalHandlerIndexCacheStart',
+    )
+
+  @_jsFactoryMethodIndex.GET
+  def _getJsFactoryMethodIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlPropertyCache::_jsFactoryMethodIndex'.
+    """
+    #  reads the data member int QQmlPropertyCache::_jsFactoryMethodIndex
+    return self.uglySide.call(
+        'ritual_get_17QQmlPropertyCache21_jsFactoryMethodIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -1002,6 +1246,257 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @propertyIndexCacheStart.SET
+  def _setPropertyIndexCacheStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlPropertyCache::propertyIndexCacheStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('propertyIndexCacheStart', value, int)
+    #  writes the data member int QQmlPropertyCache::propertyIndexCacheStart
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache23propertyIndexCacheStart', value,
+    )
+
+  @_parent.SET
+  def _setParent(self, value: ConstPtr) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+    QQmlPropertyCache::_parent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyCache.ConstPtr):
+      raise TypeException('_parent', value, QQmlPropertyCache.ConstPtr)
+    #  writes the data member QQmlPropertyCache::ConstPtr
+    #      QQmlPropertyCache::_parent
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache7_parent', self._valueOf(value),
+    )
+
+  @propertyIndexCache.SET
+  def _setPropertyIndexCache(self, value: QList[QQmlPropertyData]) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::IndexCache
+    QQmlPropertyCache::propertyIndexCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlPropertyData](value)
+    if not isinstance(value, QList[QQmlPropertyData]):
+      raise TypeException(
+          'propertyIndexCache', value, QList[QQmlPropertyData])
+    #  writes the data member IndexCache
+    #      QQmlPropertyCache::propertyIndexCache
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache18propertyIndexCache',
+        self._valueOf(value),
+    )
+
+  @methodIndexCache.SET
+  def _setMethodIndexCache(self, value: QList[QQmlPropertyData]) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::IndexCache
+    QQmlPropertyCache::methodIndexCache'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlPropertyData](value)
+    if not isinstance(value, QList[QQmlPropertyData]):
+      raise TypeException('methodIndexCache', value, QList[QQmlPropertyData])
+    #  writes the data member IndexCache QQmlPropertyCache::methodIndexCache
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache16methodIndexCache',
+        self._valueOf(value),
+    )
+
+  @signalHandlerIndexCache.SET
+  def _setSignalHandlerIndexCache(
+      self,
+      value: QList[QQmlPropertyData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::IndexCache
+    QQmlPropertyCache::signalHandlerIndexCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlPropertyData](value)
+    if not isinstance(value, QList[QQmlPropertyData]):
+      raise TypeException(
+          'signalHandlerIndexCache', value, QList[QQmlPropertyData])
+    #  writes the data member IndexCache
+    #      QQmlPropertyCache::signalHandlerIndexCache
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache23signalHandlerIndexCache',
+        self._valueOf(value),
+    )
+
+  @allowedRevisionCache.SET
+  def _setAllowedRevisionCache(self, value: QList[QTypeRevision]) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::AllowedRevisionCache
+    QQmlPropertyCache::allowedRevisionCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if isinstance(value, (list, tuple)):
+      value = QList[QTypeRevision](value)
+    if not isinstance(value, QList[QTypeRevision]):
+      raise TypeException(
+          'allowedRevisionCache', value, QList[QTypeRevision])
+    #  writes the data member AllowedRevisionCache
+    #      QQmlPropertyCache::allowedRevisionCache
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache20allowedRevisionCache',
+        self._valueOf(value),
+    )
+
+  @enumCache.SET
+  def _setEnumCache(self, value: QList[QQmlEnumData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlEnumData>
+    QQmlPropertyCache::enumCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlEnumData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlEnumData](value)
+    if not isinstance(value, QList[QQmlEnumData]):
+      raise TypeException('enumCache', value, QList[QQmlEnumData])
+    #  writes the data member QList<QQmlEnumData>
+    #      QQmlPropertyCache::enumCache
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache9enumCache', self._valueOf(value),
+    )
+
+  @_dynamicClassName.SET
+  def _setDynamicClassName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQmlPropertyCache::_dynamicClassName'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('_dynamicClassName', value, QByteArray)
+    #  writes the data member QByteArray QQmlPropertyCache::_dynamicClassName
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache17_dynamicClassName',
+        self._valueOf(value),
+    )
+
+  @_dynamicStringData.SET
+  def _setDynamicStringData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQmlPropertyCache::_dynamicStringData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('_dynamicStringData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQmlPropertyCache::_dynamicStringData
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache18_dynamicStringData',
+        self._valueOf(value),
+    )
+
+  @_listPropertyAssignBehavior.SET
+  def _setListPropertyAssignBehavior(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQmlPropertyCache::_listPropertyAssignBehavior'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('_listPropertyAssignBehavior', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQmlPropertyCache::_listPropertyAssignBehavior
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache27_listPropertyAssignBehavior',
+        self._valueOf(value),
+    )
+
+  @_defaultPropertyName.SET
+  def _setDefaultPropertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlPropertyCache::_defaultPropertyName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_defaultPropertyName', value, str)
+    #  writes the data member QString QQmlPropertyCache::_defaultPropertyName
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache20_defaultPropertyName', value,
+    )
+
+  @argumentsCache.SET
+  def _setArgumentsCache(
+      self,
+      value: QQmlPropertyCacheMethodArguments,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCacheMethodArguments *
+    QQmlPropertyCache::argumentsCache'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlPropertyCacheMethodArguments
+    if not isinstance(value, (QQmlPropertyCacheMethodArguments, NoneType)):
+      raise TypeException(
+          'argumentsCache', value, QQmlPropertyCacheMethodArguments, NoneType)
+    #  writes the data member QQmlPropertyCacheMethodArguments *
+    #      QQmlPropertyCache::argumentsCache
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache14argumentsCache',
+        self._addressOf(value),
+    )
+
+  @methodIndexCacheStart.SET
+  def _setMethodIndexCacheStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlPropertyCache::methodIndexCacheStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('methodIndexCacheStart', value, int)
+    #  writes the data member int QQmlPropertyCache::methodIndexCacheStart
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache21methodIndexCacheStart', value,
+    )
+
+  @signalHandlerIndexCacheStart.SET
+  def _setSignalHandlerIndexCacheStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlPropertyCache::signalHandlerIndexCacheStart'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalHandlerIndexCacheStart', value, int)
+    #  writes the data member int
+    #      QQmlPropertyCache::signalHandlerIndexCacheStart
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache28signalHandlerIndexCacheStart',
+        value,
+    )
+
+  @_jsFactoryMethodIndex.SET
+  def _setJsFactoryMethodIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlPropertyCache::_jsFactoryMethodIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_jsFactoryMethodIndex', value, int)
+    #  writes the data member int QQmlPropertyCache::_jsFactoryMethodIndex
+    self.uglySide.call(
+        'ritual_set_17QQmlPropertyCache21_jsFactoryMethodIndex', value,
+    )
 
   @overload(ConstPtr)
   def setParent(self, newParent: ConstPtr) -> None:

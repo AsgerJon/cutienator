@@ -22,6 +22,24 @@
     ],
     "ritual_take_qdesigner_internal_TabWidgetCommand": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal16TabWidgetCommand7m_index": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal16TabWidgetCommand7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal16TabWidgetCommand10m_itemText": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal16TabWidgetCommand10m_itemText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal16TabWidgetCommand10m_itemIcon": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16TabWidgetCommand10m_itemIcon": [
+      "nothing", "address", "address"
     ]
   }
 }

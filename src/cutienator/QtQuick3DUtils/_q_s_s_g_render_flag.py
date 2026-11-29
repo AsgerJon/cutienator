@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,8 +37,9 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSSGRenderFlag that has a ritual and that Python can
   call so far, 7 names in all: 'value', 'setValue', 'clearFlags', 'setFlag',
-  'isSet', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'isSet', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QSSGRenderFlag that Python can read
+  are attributes, 1 in all: 'm_value'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +85,26 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderFlag, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.GET
+  def _getM_value(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderFlag::m_value'.
+    """
+    #  reads the data member quint32 QSSGRenderFlag::m_value
+    return self.uglySide.call('ritual_get_14QSSGRenderFlag7m_value')
 
   def value(self) -> int:
     """
@@ -117,6 +134,17 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_value.SET
+  def _setM_value(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderFlag::m_value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_value', value, int)
+    #  writes the data member quint32 QSSGRenderFlag::m_value
+    self.uglySide.call('ritual_set_14QSSGRenderFlag7m_value', value)
 
   @overload(int)
   def setValue(self, v: int) -> None:
@@ -161,6 +189,18 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderFlag:
+    """
+    Gives a new QSSGRenderFlag made by Qt's copy constructor: a C++
+    QSSGRenderFlag of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRenderFlag(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderFlag:
+    """As '__copy__': C++ copies a QSSGRenderFlag whole."""
+    return QSSGRenderFlag(self)
 
   @overload(THIS)
   def __eq__(self, b: QSSGRenderFlag) -> bool:
@@ -256,6 +296,26 @@ class QSSGRenderFlag(CuteMixin, metaclass=MetaCute):
     #  QSSGRenderFlag::QSSGRenderFlag(quint32 v)
     self._noteCreation(QSSGRenderFlag, lambda: Rituals.call(
         'ritual_ZN14QSSGRenderFlagC1Ej', v,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRenderFlag) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGRenderFlag::QSSGRenderFlag(const
+    QSSGRenderFlag &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgrenderflag.html#QSSGRenderFlag
+
+    Parameters
+    ----------
+
+    other : QSSGRenderFlag
+      Passed on as a value: Qt reads the C++ QSSGRenderFlag, which stays
+      Python's own.
+    """
+    #  QSSGRenderFlag::QSSGRenderFlag(const QSSGRenderFlag &other)
+    self._noteCreation(QSSGRenderFlag, lambda: Rituals.call(
+        'ritual_ZN14QSSGRenderFlagC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

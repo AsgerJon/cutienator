@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QCss
 
 
 class BorderData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class BorderData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::BorderData yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QCss::BorderData yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QCss::BorderData that Python
+  can read are attributes, 3 in all: 'width', 'style', 'color'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +83,14 @@ class BorderData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::BorderData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  width = Field()
+  style = Field()
+  color = Field()
 
   #  Virtual Variables
 
@@ -81,9 +98,80 @@ class BorderData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @width.GET
+  def _getWidth(self) -> QCss.LengthData:
+    """
+    Reads Qt's data member 'QCss::LengthData QCss::BorderData::width' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCss::BorderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member LengthData QCss::BorderData::width
+    address = self.uglySide.call('ritual_get_4QCss10BorderData5width')
+    return QCss.LengthData._cuteInside(address, self)
+
+  @style.GET
+  def _getStyle(self) -> QCss.BorderStyle:
+    """
+    Reads Qt's data member 'QCss::BorderStyle QCss::BorderData::style'.
+    """
+    #  reads the data member BorderStyle QCss::BorderData::style
+    return QCss.BorderStyle(self.uglySide.call(
+        'ritual_get_4QCss10BorderData5style',
+    ))
+
+  @color.GET
+  def _getColor(self) -> QCss.BrushData:
+    """
+    Reads Qt's data member 'QCss::BrushData QCss::BorderData::color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCss::BorderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member BrushData QCss::BorderData::color
+    address = self.uglySide.call('ritual_get_4QCss10BorderData5color')
+    return QCss.BrushData._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: QCss.LengthData) -> None:
+    """
+    Writes Qt's data member 'QCss::LengthData QCss::BorderData::width'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCss.LengthData):
+      raise TypeException('width', value, QCss.LengthData)
+    #  writes the data member LengthData QCss::BorderData::width
+    self.uglySide.call(
+        'ritual_set_4QCss10BorderData5width', self._valueOf(value),
+    )
+
+  @style.SET
+  def _setStyle(self, value: QCss.BorderStyle) -> None:
+    """
+    Writes Qt's data member 'QCss::BorderStyle QCss::BorderData::style'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCss.BorderStyle):
+      raise TypeException('style', value, QCss.BorderStyle)
+    #  writes the data member BorderStyle QCss::BorderData::style
+    self.uglySide.call('ritual_set_4QCss10BorderData5style', value.value)
+
+  @color.SET
+  def _setColor(self, value: QCss.BrushData) -> None:
+    """
+    Writes Qt's data member 'QCss::BrushData QCss::BorderData::color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QCss.BrushData):
+      raise TypeException('color', value, QCss.BrushData)
+    #  writes the data member BrushData QCss::BorderData::color
+    self.uglySide.call(
+        'ritual_set_4QCss10BorderData5color', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +181,54 @@ class BorderData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> BorderData:
+    """
+    Gives a new QCss::BorderData made by Qt's copy constructor: a C++
+    QCss::BorderData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return BorderData(self)
+
+  def __deepcopy__(self, memo: dict) -> BorderData:
+    """As '__copy__': C++ copies a QCss::BorderData whole."""
+    return BorderData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::BorderData::BorderData()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-borderdata.html#BorderData
+    """
+    #  QCss::BorderData::BorderData()
+    self._noteCreation(BorderData, lambda: Rituals.call(
+        'ritual_ZN4QCss10BorderDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BorderData) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::BorderData::BorderData(const
+    QCss::BorderData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-borderdata.html#BorderData
+
+    Parameters
+    ----------
+
+    other : BorderData
+      Passed on as a value: Qt reads the C++ QCss::BorderData, which stays
+      Python's own.
+    """
+    #  QCss::BorderData::BorderData(const QCss::BorderData &other)
+    self._noteCreation(BorderData, lambda: Rituals.call(
+        'ritual_ZN4QCss10BorderDataC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

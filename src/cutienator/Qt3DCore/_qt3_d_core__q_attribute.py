@@ -14,6 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -1143,3 +1144,16 @@ class QAttribute(Qt3DCore.QNode):
     #  QAttributePrivate *Qt3DCore::QAttribute::d_func()
     address = self.uglySide.call('ritual_ZN8Qt3DCore10QAttribute6d_funcEv')
     return Qt3DCore.QAttributePrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DCore::QAttribute *>': the list of Qt3DCore::QAttribute,
+#  which 'QList[QAttribute]' gives. It is made here, so that there is one as
+#  soon as there can be a Qt3DCore::QAttribute.
+QList.createKind(
+    QAttribute, 'address',
+    make='ritual_list_make_Qt3DCore__QAttribute_ptr',
+    add='ritual_list_add_Qt3DCore__QAttribute_ptr',
+    size='ritual_list_size_Qt3DCore__QAttribute_ptr',
+    at='ritual_list_at_Qt3DCore__QAttribute_ptr',
+    drop='ritual_list_drop_Qt3DCore__QAttribute_ptr',
+)

@@ -21,3 +21,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV412FunctionDataD1Ev(QV4::FunctionData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::FunctionData::FunctionData(const QV4::FunctionData &other)
+extern "C" Q_DECL_EXPORT
+QV4::FunctionData *ritual_ZN3QV412FunctionDataC1ERKS0_(
+    const QV4::FunctionData *other) {
+  return new QV4::FunctionData(*other);
+}

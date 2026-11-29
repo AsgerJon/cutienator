@@ -15,13 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
 from . import QQsbCollection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray, QIODevice
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -45,7 +49,9 @@ class QQsbIODeviceCollection(QQsbCollection):
   Every function of Qt's QQsbIODeviceCollection that has a ritual and that
   Python can call so far, 5 names in all: 'map', 'unmap', 'addEntry',
   'extractEntry', 'dumpInfo'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQsbIODeviceCollection that Python can
+  read are attributes, 2 in all: 'device', 'version'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +60,9 @@ class QQsbIODeviceCollection(QQsbCollection):
     Python never removes a C++ QQsbIODeviceCollection.
   - Qt's 'EntryMap QQsbIODeviceCollection::availableEntries() const': gives a
     type Python has no way to take yet.
+  - Qt's 'reads the data member DeviceOwner
+    QQsbIODeviceCollection::devOwner': gives the enum
+    'QQsbIODeviceCollection::DeviceOwner', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -107,6 +116,13 @@ class QQsbIODeviceCollection(QQsbCollection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQsbIODeviceCollection, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  device = Field()
+  version = Field()
 
   #  Virtual Variables
 
@@ -114,9 +130,40 @@ class QQsbIODeviceCollection(QQsbCollection):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @device.GET
+  def _getDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice & QQsbIODeviceCollection::device'.
+    """
+    #  reads the data member QIODevice & QQsbIODeviceCollection::device
+    address = self.uglySide.call(
+        'ritual_get_22QQsbIODeviceCollection6device',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QQsbIODeviceCollection::version'.
+    """
+    #  reads the data member quint8 QQsbIODeviceCollection::version
+    return self.uglySide.call('ritual_get_22QQsbIODeviceCollection7version')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QQsbIODeviceCollection::version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member quint8 QQsbIODeviceCollection::version
+    self.uglySide.call('ritual_set_22QQsbIODeviceCollection7version', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -117,3 +117,77 @@ void ritual_drop_Qt3DExtras_QTextureAtlasGenerator__Qt3DRender_QTextureDataPtr(
     Qt3DRender::QTextureDataPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member Qt3DRender::QAbstractTexture::TextureFormat
+//      Qt3DExtras::QTextureAtlasGenerator::m_format
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::TextureFormat ritual_get_10Qt3DExtras22QTextureAtlasGenerator8m_format(
+    Qt3DExtras::QTextureAtlasGenerator *self) {
+  return self->m_format;
+}
+
+//  writes the data member Qt3DRender::QAbstractTexture::TextureFormat
+//      Qt3DExtras::QTextureAtlasGenerator::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras22QTextureAtlasGenerator8m_format(
+    Qt3DExtras::QTextureAtlasGenerator *self,
+    Qt3DRender::QAbstractTexture::TextureFormat value) {
+  self->m_format = value;
+}
+
+//  reads the data member QOpenGLTexture::PixelFormat
+//      Qt3DExtras::QTextureAtlasGenerator::m_pixelFormat
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::PixelFormat ritual_get_10Qt3DExtras22QTextureAtlasGenerator13m_pixelFormat(
+    Qt3DExtras::QTextureAtlasGenerator *self) {
+  return self->m_pixelFormat;
+}
+
+//  writes the data member QOpenGLTexture::PixelFormat
+//      Qt3DExtras::QTextureAtlasGenerator::m_pixelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras22QTextureAtlasGenerator13m_pixelFormat(
+    Qt3DExtras::QTextureAtlasGenerator *self,
+    QOpenGLTexture::PixelFormat value) {
+  self->m_pixelFormat = value;
+}
+
+//  reads the data member int
+//      Qt3DExtras::QTextureAtlasGenerator::m_generation
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras22QTextureAtlasGenerator12m_generation(
+    Qt3DExtras::QTextureAtlasGenerator *self) {
+  return self->m_generation;
+}
+
+//  writes the data member int
+//      Qt3DExtras::QTextureAtlasGenerator::m_generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras22QTextureAtlasGenerator12m_generation(
+    Qt3DExtras::QTextureAtlasGenerator *self,
+    int value) {
+  self->m_generation = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DExtras::QTextureAtlasGenerator::m_atlasId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DExtras22QTextureAtlasGenerator9m_atlasId(
+    Qt3DExtras::QTextureAtlasGenerator *self) {
+  return &self->m_atlasId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DExtras::QTextureAtlasGenerator::m_atlasId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras22QTextureAtlasGenerator9m_atlasId(
+    Qt3DExtras::QTextureAtlasGenerator *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_atlasId = *value;
+}

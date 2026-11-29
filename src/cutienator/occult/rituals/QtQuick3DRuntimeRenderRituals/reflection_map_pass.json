@@ -10,6 +10,18 @@
     ],
     "ritual_ZNK17ReflectionMapPass8passTypeEv": ["int", "address"],
     "ritual_ZN17ReflectionMapPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN17ReflectionMapPassD1Ev": ["nothing", "address"]
+    "ritual_ZN17ReflectionMapPassD1Ev": ["nothing", "address"],
+    "ritual_get_17ReflectionMapPass21reflectionPassObjects": [
+      "address", "address"
+    ],
+    "ritual_set_17ReflectionMapPass21reflectionPassObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17ReflectionMapPass2ps": ["address", "address"],
+    "ritual_set_17ReflectionMapPass2ps": ["nothing", "address", "address"],
+    "ritual_get_17ReflectionMapPass12m_includeSTO": ["bool", "address"],
+    "ritual_set_17ReflectionMapPass12m_includeSTO": [
+      "nothing", "address", "bool"
+    ]
   }
 }

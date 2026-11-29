@@ -9,6 +9,16 @@
       "bool", "address", "address"
     ],
     "ritual_ZNK22QPlaceAttributePrivate7isEmptyEv": ["bool", "address"],
-    "ritual_ZN22QPlaceAttributePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN22QPlaceAttributePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN22QPlaceAttributePrivateC1Ev": ["address"],
+    "ritual_ZN22QPlaceAttributePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_22QPlaceAttributePrivate5label": ["text", "address"],
+    "ritual_set_22QPlaceAttributePrivate5label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QPlaceAttributePrivate4text": ["text", "address"],
+    "ritual_set_22QPlaceAttributePrivate4text": [
+      "nothing", "address", "text"
+    ]
   }
 }

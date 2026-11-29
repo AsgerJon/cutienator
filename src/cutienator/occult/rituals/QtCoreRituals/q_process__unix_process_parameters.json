@@ -4,6 +4,20 @@
     "QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8QProcess21UnixProcessParametersD1Ev": ["nothing", "address"]
+    "ritual_ZN8QProcess21UnixProcessParametersD1Ev": ["nothing", "address"],
+    "ritual_ZN8QProcess21UnixProcessParametersC1Ev": ["address"],
+    "ritual_ZN8QProcess21UnixProcessParametersC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_8QProcess21UnixProcessParameters5flags": ["int", "address"],
+    "ritual_set_8QProcess21UnixProcessParameters5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8QProcess21UnixProcessParameters27lowestFileDescriptorToClose": [
+      "int", "address"
+    ],
+    "ritual_set_8QProcess21UnixProcessParameters27lowestFileDescriptorToClose": [
+      "nothing", "address", "int"
+    ]
   }
 }

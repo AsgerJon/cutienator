@@ -15,6 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,8 +43,10 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QWebEngineHistoryItemPrivate yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QWebEngineHistoryItemPrivate yet. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QWebEngineHistoryItemPrivate that Python can read are attributes, 1 in all:
+  'index'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,11 +57,14 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   - Qt's 'QWebEngineHistoryItemPrivate::~QWebEngineHistoryItemPrivate()': the
     destructor: Python removes its C++ QWebEngineHistoryItemPrivate by it,
     and has no other use for it.
+  - Qt's 'reads the data member QtWebEngineCore::WebContentsAdapterClient *
+    QWebEngineHistoryItemPrivate::client': gives
+    'QtWebEngineCore::WebContentsAdapterClient', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -69,8 +80,8 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   - A function giving a QWebEngineHistoryItemPrivate back gives a copy the
     ritual made for Python, in a new cute QWebEngineHistoryItemPrivate.
   - Each name of Qt's QWebEngineHistoryItemPrivate that has no cute function
-    yet, '__init__', 'adapter', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'adapter', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +106,12 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineHistoryItemPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  index = Field()
 
   #  Virtual Variables
 
@@ -102,9 +119,32 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QWebEngineHistoryItemPrivate::index'.
+    """
+    #  reads the data member int QWebEngineHistoryItemPrivate::index
+    return self.uglySide.call(
+        'ritual_get_28QWebEngineHistoryItemPrivate5index',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWebEngineHistoryItemPrivate::index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QWebEngineHistoryItemPrivate::index
+    self.uglySide.call(
+        'ritual_set_28QWebEngineHistoryItemPrivate5index', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,24 +154,45 @@ class QWebEngineHistoryItemPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineHistoryItemPrivate:
+    """
+    Gives a new QWebEngineHistoryItemPrivate made by Qt's copy constructor: a
+    C++ QWebEngineHistoryItemPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebEngineHistoryItemPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineHistoryItemPrivate:
+    """As '__copy__': C++ copies a QWebEngineHistoryItemPrivate whole."""
+    return QWebEngineHistoryItemPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QWebEngineHistoryItemPrivate) -> None:
     """
-    Qt's 'QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(
-    QtWebEngineCore::WebContentsAdapterClient *client, int index)': names
-    'QtWebEngineCore::WebContentsAdapterClient', which has no cute class yet.
+    Notes what was given, for Qt's
+    'QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(const
+    QWebEngineHistoryItemPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginehistoryitemprivate.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineHistoryItemPrivate
+      Passed on as a value: Qt reads the C++ QWebEngineHistoryItemPrivate,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QWebEngineHistoryItemPrivate.__init__' has no cute function yet. "
-        "Qt's "
-        "'QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(QtWebEn"
-        "gineCore::WebContentsAdapterClient *client, int index)': names "
-        "'QtWebEngineCore::WebContentsAdapterClient', which has no cute "
-        "class yet.")
+    #  QWebEngineHistoryItemPrivate::QWebEngineHistoryItemPrivate(const
+    #      QWebEngineHistoryItemPrivate &other)
+    self._noteCreation(QWebEngineHistoryItemPrivate, lambda: Rituals.call(
+        'ritual_ZN28QWebEngineHistoryItemPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

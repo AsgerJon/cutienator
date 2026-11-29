@@ -29,3 +29,27 @@ void ritual_ZN19QTableModelLessThanD1Ev(QTableModelLessThan *self) {
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+
+//  QTableModelLessThan::QTableModelLessThan()
+extern "C" Q_DECL_EXPORT
+QTableModelLessThan *ritual_ZN19QTableModelLessThanC1Ev() {
+  return new QTableModelLessThan();
+}
+
+//  QTableModelLessThan::QTableModelLessThan(const QTableModelLessThan
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTableModelLessThan *ritual_ZN19QTableModelLessThanC1ERKS_(
+    const QTableModelLessThan *other) {
+  return new QTableModelLessThan(*other);
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

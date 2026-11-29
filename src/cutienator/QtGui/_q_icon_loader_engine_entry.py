@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QIcon
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -38,8 +41,10 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QIconLoaderEngineEntry that has a ritual and that
-  Python can call so far, 1 name in all: 'pixmap'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'pixmap'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QIconLoaderEngineEntry that Python can read are attributes, 2 in all:
+  'filename', 'dir'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +105,13 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIconLoaderEngineEntry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  filename = Field()
+  dir = Field()
 
   #  Virtual Variables
 
@@ -107,9 +119,55 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @filename.GET
+  def _getFilename(self) -> str:
+    """
+    Reads Qt's data member 'QString QIconLoaderEngineEntry::filename'.
+    """
+    #  reads the data member QString QIconLoaderEngineEntry::filename
+    return self.uglySide.call('ritual_get_22QIconLoaderEngineEntry8filename')
+
+  @dir.GET
+  def _getDir(self) -> QIconDirInfo:
+    """
+    Reads Qt's data member 'QIconDirInfo QIconLoaderEngineEntry::dir' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QIconLoaderEngineEntry. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QIconDirInfo QIconLoaderEngineEntry::dir
+    address = self.uglySide.call('ritual_get_22QIconLoaderEngineEntry3dir')
+    from . import QIconDirInfo
+    return QIconDirInfo._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @filename.SET
+  def _setFilename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QIconLoaderEngineEntry::filename'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('filename', value, str)
+    #  writes the data member QString QIconLoaderEngineEntry::filename
+    self.uglySide.call('ritual_set_22QIconLoaderEngineEntry8filename', value)
+
+  @dir.SET
+  def _setDir(self, value: QIconDirInfo) -> None:
+    """
+    Writes Qt's data member 'QIconDirInfo QIconLoaderEngineEntry::dir'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QIconDirInfo
+    if not isinstance(value, QIconDirInfo):
+      raise TypeException('dir', value, QIconDirInfo)
+    #  writes the data member QIconDirInfo QIconLoaderEngineEntry::dir
+    self.uglySide.call(
+        'ritual_set_22QIconLoaderEngineEntry3dir', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +180,21 @@ class QIconLoaderEngineEntry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QIconLoaderEngineEntry::QIconLoaderEngineEntry()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qiconloaderengineentry.html#QIconLoaderEngineEntry
+    """
+    #  QIconLoaderEngineEntry::QIconLoaderEngineEntry()
+    self._noteCreation(QIconLoaderEngineEntry, lambda: Rituals.call(
+        'ritual_ZN22QIconLoaderEngineEntryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

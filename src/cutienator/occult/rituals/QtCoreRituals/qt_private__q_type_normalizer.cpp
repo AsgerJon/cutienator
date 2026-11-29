@@ -146,3 +146,66 @@ void ritual_ZN9QtPrivate15QTypeNormalizer15skipQtNamespaceERPKcS2_(
     const char *end) {
   self->skipQtNamespace(*begin, end);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QTypeNormalizer::QTypeNormalizer()
+extern "C" Q_DECL_EXPORT
+QtPrivate::QTypeNormalizer *ritual_ZN9QtPrivate15QTypeNormalizerC1Ev() {
+  return new QtPrivate::QTypeNormalizer();
+}
+
+//  QtPrivate::QTypeNormalizer::QTypeNormalizer(const
+//      QtPrivate::QTypeNormalizer &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QTypeNormalizer *ritual_ZN9QtPrivate15QTypeNormalizerC1ERKS0_(
+    const QtPrivate::QTypeNormalizer *other) {
+  return new QtPrivate::QTypeNormalizer(*other);
+}
+
+//  reads the data member char * QtPrivate::QTypeNormalizer::output
+extern "C" Q_DECL_EXPORT
+char *ritual_get_9QtPrivate15QTypeNormalizer6output(
+    QtPrivate::QTypeNormalizer *self) {
+  return self->output;
+}
+
+//  writes the data member char * QtPrivate::QTypeNormalizer::output
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15QTypeNormalizer6output(
+    QtPrivate::QTypeNormalizer *self,
+    char *value) {
+  self->output = value;
+}
+
+//  reads the data member int QtPrivate::QTypeNormalizer::len
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate15QTypeNormalizer3len(
+    QtPrivate::QTypeNormalizer *self) {
+  return self->len;
+}
+
+//  writes the data member int QtPrivate::QTypeNormalizer::len
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15QTypeNormalizer3len(
+    QtPrivate::QTypeNormalizer *self,
+    int value) {
+  self->len = value;
+}
+
+//  reads the data member char QtPrivate::QTypeNormalizer::last
+extern "C" Q_DECL_EXPORT
+char ritual_get_9QtPrivate15QTypeNormalizer4last(
+    QtPrivate::QTypeNormalizer *self) {
+  return self->last;
+}
+
+//  writes the data member char QtPrivate::QTypeNormalizer::last
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate15QTypeNormalizer4last(
+    QtPrivate::QTypeNormalizer *self,
+    char value) {
+  self->last = value;
+}

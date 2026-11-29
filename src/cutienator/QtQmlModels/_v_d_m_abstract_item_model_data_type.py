@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QAbstractDynamicMetaObject, QList
@@ -51,7 +53,10 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   'objectDestroyed', 'rowCount', 'columnCount', 'cleanup',
   'parentModelIndex', 'modelIndex', 'canFetchMore', 'fetchMore'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's VDMAbstractItemModelDataType that Python
+  can read are attributes, 7 in all: 'prototype', 'propertyRoles',
+  'watchedRoleIds', 'watchedRoles', 'model', 'propertyOffset',
+  'signalOffset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +116,124 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's VDMAbstractItemModelDataType, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  prototype = Field()
+  propertyRoles = Field()
+  watchedRoleIds = Field()
+  watchedRoles = Field()
+  model = Field()
+  propertyOffset = Field()
+  signalOffset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @prototype.GET
+  def _getPrototype(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    VDMAbstractItemModelDataType::prototype' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    VDMAbstractItemModelDataType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      VDMAbstractItemModelDataType::prototype
+    address = self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType9prototype',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @propertyRoles.GET
+  def _getPropertyRoles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    VDMAbstractItemModelDataType::propertyRoles' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    VDMAbstractItemModelDataType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      VDMAbstractItemModelDataType::propertyRoles
+    address = self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType13propertyRoles',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @watchedRoleIds.GET
+  def _getWatchedRoleIds(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    VDMAbstractItemModelDataType::watchedRoleIds' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    VDMAbstractItemModelDataType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      VDMAbstractItemModelDataType::watchedRoleIds
+    address = self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType14watchedRoleIds',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @watchedRoles.GET
+  def _getWatchedRoles(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    VDMAbstractItemModelDataType::watchedRoles' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    VDMAbstractItemModelDataType. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      VDMAbstractItemModelDataType::watchedRoles
+    address = self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType12watchedRoles',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
+
+  @model.GET
+  def _getModel(self) -> Optional[QQmlAdaptorModel]:
+    """
+    Reads Qt's data member 'QQmlAdaptorModel *
+    VDMAbstractItemModelDataType::model'.
+    """
+    #  reads the data member QQmlAdaptorModel *
+    #      VDMAbstractItemModelDataType::model
+    address = self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType5model',
+    )
+    from . import QQmlAdaptorModel
+    return QQmlAdaptorModel._cuteAt(address)
+
+  @propertyOffset.GET
+  def _getPropertyOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    VDMAbstractItemModelDataType::propertyOffset'.
+    """
+    #  reads the data member int VDMAbstractItemModelDataType::propertyOffset
+    return self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType14propertyOffset',
+    )
+
+  @signalOffset.GET
+  def _getSignalOffset(self) -> int:
+    """
+    Reads Qt's data member 'int VDMAbstractItemModelDataType::signalOffset'.
+    """
+    #  reads the data member int VDMAbstractItemModelDataType::signalOffset
+    return self.uglySide.call(
+        'ritual_get_28VDMAbstractItemModelDataType12signalOffset',
+    )
 
   @overload(QQmlAdaptorModel)
   def rowCount(self, model: QQmlAdaptorModel) -> int:
@@ -260,6 +377,122 @@ class VDMAbstractItemModelDataType(QAbstractDynamicMetaObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @prototype.SET
+  def _setPrototype(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    VDMAbstractItemModelDataType::prototype'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('prototype', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      VDMAbstractItemModelDataType::prototype
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType9prototype',
+        self._valueOf(value),
+    )
+
+  @propertyRoles.SET
+  def _setPropertyRoles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    VDMAbstractItemModelDataType::propertyRoles'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('propertyRoles', value, QList[int])
+    #  writes the data member QList<int>
+    #      VDMAbstractItemModelDataType::propertyRoles
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType13propertyRoles',
+        self._valueOf(value),
+    )
+
+  @watchedRoleIds.SET
+  def _setWatchedRoleIds(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    VDMAbstractItemModelDataType::watchedRoleIds'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('watchedRoleIds', value, QList[int])
+    #  writes the data member QList<int>
+    #      VDMAbstractItemModelDataType::watchedRoleIds
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType14watchedRoleIds',
+        self._valueOf(value),
+    )
+
+  @watchedRoles.SET
+  def _setWatchedRoles(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    VDMAbstractItemModelDataType::watchedRoles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('watchedRoles', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      VDMAbstractItemModelDataType::watchedRoles
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType12watchedRoles',
+        self._valueOf(value),
+    )
+
+  @model.SET
+  def _setModel(self, value: QQmlAdaptorModel) -> None:
+    """
+    Writes Qt's data member 'QQmlAdaptorModel *
+    VDMAbstractItemModelDataType::model'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlAdaptorModel
+    if not isinstance(value, (QQmlAdaptorModel, NoneType)):
+      raise TypeException('model', value, QQmlAdaptorModel, NoneType)
+    #  writes the data member QQmlAdaptorModel *
+    #      VDMAbstractItemModelDataType::model
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType5model',
+        self._addressOf(value),
+    )
+
+  @propertyOffset.SET
+  def _setPropertyOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    VDMAbstractItemModelDataType::propertyOffset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('propertyOffset', value, int)
+    #  writes the data member int
+    #      VDMAbstractItemModelDataType::propertyOffset
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType14propertyOffset', value,
+    )
+
+  @signalOffset.SET
+  def _setSignalOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int VDMAbstractItemModelDataType::signalOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('signalOffset', value, int)
+    #  writes the data member int VDMAbstractItemModelDataType::signalOffset
+    self.uglySide.call(
+        'ritual_set_28VDMAbstractItemModelDataType12signalOffset', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

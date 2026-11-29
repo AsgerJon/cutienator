@@ -710,3 +710,686 @@ void ritual_drop_QQuickWindowPrivate__std_pair_QQuickItem_QQuickPointerHandler(
     std::pair<QQuickItem *, QQuickPointerHandler *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/qquickitem.h>
+#include <QtQuick/qsgnode.h>
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qbytearray.h>
+#include <QtGui/qcolor.h>
+#include <QtQuick/qquickrendertarget.h>
+#include <QtQuick/qquickgraphicsdevice.h>
+#include <QtQuick/qquickgraphicsconfiguration.h>
+#include <QtCore/qrunnable.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickRootItem * QQuickWindowPrivate::contentItem
+extern "C" Q_DECL_EXPORT
+QQuickRootItem *ritual_get_19QQuickWindowPrivate11contentItem(
+    QQuickWindowPrivate *self) {
+  return self->contentItem;
+}
+
+//  writes the data member QQuickRootItem * QQuickWindowPrivate::contentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate11contentItem(
+    QQuickWindowPrivate *self,
+    QQuickRootItem *value) {
+  self->contentItem = value;
+}
+
+//  reads the data member QQuickDeliveryAgent *
+//      QQuickWindowPrivate::deliveryAgent
+extern "C" Q_DECL_EXPORT
+QQuickDeliveryAgent *ritual_get_19QQuickWindowPrivate13deliveryAgent(
+    QQuickWindowPrivate *self) {
+  return self->deliveryAgent;
+}
+
+//  writes the data member QQuickDeliveryAgent *
+//      QQuickWindowPrivate::deliveryAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13deliveryAgent(
+    QQuickWindowPrivate *self,
+    QQuickDeliveryAgent *value) {
+  self->deliveryAgent = value;
+}
+
+#if QT_CONFIG(cursor)
+//  reads the data member QQuickItem * QQuickWindowPrivate::cursorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_19QQuickWindowPrivate10cursorItem(
+    QQuickWindowPrivate *self) {
+  return self->cursorItem;
+}
+#endif  // QT_CONFIG(cursor)
+
+#if QT_CONFIG(cursor)
+//  writes the data member QQuickItem * QQuickWindowPrivate::cursorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate10cursorItem(
+    QQuickWindowPrivate *self,
+    QQuickItem *value) {
+  self->cursorItem = value;
+}
+#endif  // QT_CONFIG(cursor)
+
+#if QT_CONFIG(cursor)
+//  reads the data member QQuickPointerHandler *
+//      QQuickWindowPrivate::cursorHandler
+extern "C" Q_DECL_EXPORT
+QQuickPointerHandler *ritual_get_19QQuickWindowPrivate13cursorHandler(
+    QQuickWindowPrivate *self) {
+  return self->cursorHandler;
+}
+#endif  // QT_CONFIG(cursor)
+
+#if QT_CONFIG(cursor)
+//  writes the data member QQuickPointerHandler *
+//      QQuickWindowPrivate::cursorHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13cursorHandler(
+    QQuickWindowPrivate *self,
+    QQuickPointerHandler *value) {
+  self->cursorHandler = value;
+}
+#endif  // QT_CONFIG(cursor)
+
+//  reads the data member QQuickItem::UpdatePaintNodeData
+//      QQuickWindowPrivate::updatePaintNodeData
+extern "C" Q_DECL_EXPORT
+QQuickItem::UpdatePaintNodeData *ritual_get_19QQuickWindowPrivate19updatePaintNodeData(
+    QQuickWindowPrivate *self) {
+  return &self->updatePaintNodeData;
+}
+
+//  writes the data member QQuickItem::UpdatePaintNodeData
+//      QQuickWindowPrivate::updatePaintNodeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate19updatePaintNodeData(
+    QQuickWindowPrivate *self,
+    const QQuickItem::UpdatePaintNodeData *value) {
+  self->updatePaintNodeData = *value;
+}
+
+//  reads the data member QQuickItem * QQuickWindowPrivate::dirtyItemList
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_19QQuickWindowPrivate13dirtyItemList(
+    QQuickWindowPrivate *self) {
+  return self->dirtyItemList;
+}
+
+//  writes the data member QQuickItem * QQuickWindowPrivate::dirtyItemList
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13dirtyItemList(
+    QQuickWindowPrivate *self,
+    QQuickItem *value) {
+  self->dirtyItemList = value;
+}
+
+//  reads the data member QList<QSGNode *>
+//      QQuickWindowPrivate::cleanupNodeList
+extern "C" Q_DECL_EXPORT
+QList<QSGNode *> *ritual_get_19QQuickWindowPrivate15cleanupNodeList(
+    QQuickWindowPrivate *self) {
+  return &self->cleanupNodeList;
+}
+
+//  writes the data member QList<QSGNode *>
+//      QQuickWindowPrivate::cleanupNodeList
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate15cleanupNodeList(
+    QQuickWindowPrivate *self,
+    const QList<QSGNode *> *value) {
+  self->cleanupNodeList = *value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickWindowPrivate::itemsToPolish
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_19QQuickWindowPrivate13itemsToPolish(
+    QQuickWindowPrivate *self) {
+  return &self->itemsToPolish;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickWindowPrivate::itemsToPolish
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13itemsToPolish(
+    QQuickWindowPrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->itemsToPolish = *value;
+}
+
+//  reads the data member qreal
+//      QQuickWindowPrivate::lastReportedItemDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QQuickWindowPrivate32lastReportedItemDevicePixelRatio(
+    QQuickWindowPrivate *self) {
+  return self->lastReportedItemDevicePixelRatio;
+}
+
+//  writes the data member qreal
+//      QQuickWindowPrivate::lastReportedItemDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate32lastReportedItemDevicePixelRatio(
+    QQuickWindowPrivate *self,
+    qreal value) {
+  self->lastReportedItemDevicePixelRatio = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuickWindowPrivate::physicalDpiChangedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_19QQuickWindowPrivate28physicalDpiChangedConnection(
+    QQuickWindowPrivate *self) {
+  return &self->physicalDpiChangedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuickWindowPrivate::physicalDpiChangedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate28physicalDpiChangedConnection(
+    QQuickWindowPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->physicalDpiChangedConnection = *value;
+}
+
+//  reads the data member bool
+//      QQuickWindowPrivate::needsChildWindowStackingOrderUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWindowPrivate35needsChildWindowStackingOrderUpdate(
+    QQuickWindowPrivate *self) {
+  return self->needsChildWindowStackingOrderUpdate;
+}
+
+//  writes the data member bool
+//      QQuickWindowPrivate::needsChildWindowStackingOrderUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate35needsChildWindowStackingOrderUpdate(
+    QQuickWindowPrivate *self,
+    bool value) {
+  self->needsChildWindowStackingOrderUpdate = value;
+}
+
+//  reads the data member QSGRenderContext * QQuickWindowPrivate::context
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_19QQuickWindowPrivate7context(
+    QQuickWindowPrivate *self) {
+  return self->context;
+}
+
+//  writes the data member QSGRenderContext * QQuickWindowPrivate::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate7context(
+    QQuickWindowPrivate *self,
+    QSGRenderContext *value) {
+  self->context = value;
+}
+
+//  reads the data member QSGRenderer * QQuickWindowPrivate::renderer
+extern "C" Q_DECL_EXPORT
+QSGRenderer *ritual_get_19QQuickWindowPrivate8renderer(
+    QQuickWindowPrivate *self) {
+  return self->renderer;
+}
+
+//  writes the data member QSGRenderer * QQuickWindowPrivate::renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate8renderer(
+    QQuickWindowPrivate *self,
+    QSGRenderer *value) {
+  self->renderer = value;
+}
+
+//  reads the data member QByteArray QQuickWindowPrivate::visualizationMode
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QQuickWindowPrivate17visualizationMode(
+    QQuickWindowPrivate *self) {
+  return &self->visualizationMode;
+}
+
+//  writes the data member QByteArray QQuickWindowPrivate::visualizationMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate17visualizationMode(
+    QQuickWindowPrivate *self,
+    const QByteArray *value) {
+  self->visualizationMode = *value;
+}
+
+//  reads the data member QSGRenderLoop * QQuickWindowPrivate::windowManager
+extern "C" Q_DECL_EXPORT
+QSGRenderLoop *ritual_get_19QQuickWindowPrivate13windowManager(
+    QQuickWindowPrivate *self) {
+  return self->windowManager;
+}
+
+//  writes the data member QSGRenderLoop * QQuickWindowPrivate::windowManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13windowManager(
+    QQuickWindowPrivate *self,
+    QSGRenderLoop *value) {
+  self->windowManager = value;
+}
+
+//  reads the data member QQuickRenderControl *
+//      QQuickWindowPrivate::renderControl
+extern "C" Q_DECL_EXPORT
+QQuickRenderControl *ritual_get_19QQuickWindowPrivate13renderControl(
+    QQuickWindowPrivate *self) {
+  return self->renderControl;
+}
+
+//  writes the data member QQuickRenderControl *
+//      QQuickWindowPrivate::renderControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13renderControl(
+    QQuickWindowPrivate *self,
+    QQuickRenderControl *value) {
+  self->renderControl = value;
+}
+
+//  reads the data member QColor QQuickWindowPrivate::clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QQuickWindowPrivate10clearColor(
+    QQuickWindowPrivate *self) {
+  return &self->clearColor;
+}
+
+//  writes the data member QColor QQuickWindowPrivate::clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate10clearColor(
+    QQuickWindowPrivate *self,
+    const QColor *value) {
+  self->clearColor = *value;
+}
+
+//  reads the data member uint QQuickWindowPrivate::persistentGraphics
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate18persistentGraphics(
+    QQuickWindowPrivate *self) {
+  return self->persistentGraphics;
+}
+
+//  writes the data member uint QQuickWindowPrivate::persistentGraphics
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate18persistentGraphics(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->persistentGraphics = value;
+}
+
+//  reads the data member uint QQuickWindowPrivate::persistentSceneGraph
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate20persistentSceneGraph(
+    QQuickWindowPrivate *self) {
+  return self->persistentSceneGraph;
+}
+
+//  writes the data member uint QQuickWindowPrivate::persistentSceneGraph
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate20persistentSceneGraph(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->persistentSceneGraph = value;
+}
+
+//  reads the data member uint QQuickWindowPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate12inDestructor(
+    QQuickWindowPrivate *self) {
+  return self->inDestructor;
+}
+
+//  writes the data member uint QQuickWindowPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate12inDestructor(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->inDestructor = value;
+}
+
+//  reads the data member QQuickRenderTarget
+//      QQuickWindowPrivate::customRenderTarget
+extern "C" Q_DECL_EXPORT
+QQuickRenderTarget *ritual_get_19QQuickWindowPrivate18customRenderTarget(
+    QQuickWindowPrivate *self) {
+  return &self->customRenderTarget;
+}
+
+//  writes the data member QQuickRenderTarget
+//      QQuickWindowPrivate::customRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate18customRenderTarget(
+    QQuickWindowPrivate *self,
+    const QQuickRenderTarget *value) {
+  self->customRenderTarget = *value;
+}
+
+//  reads the data member QQuickGraphicsDevice
+//      QQuickWindowPrivate::customDeviceObjects
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevice *ritual_get_19QQuickWindowPrivate19customDeviceObjects(
+    QQuickWindowPrivate *self) {
+  return &self->customDeviceObjects;
+}
+
+//  writes the data member QQuickGraphicsDevice
+//      QQuickWindowPrivate::customDeviceObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate19customDeviceObjects(
+    QQuickWindowPrivate *self,
+    const QQuickGraphicsDevice *value) {
+  self->customDeviceObjects = *value;
+}
+
+//  reads the data member QQuickGraphicsConfiguration
+//      QQuickWindowPrivate::graphicsConfig
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsConfiguration *ritual_get_19QQuickWindowPrivate14graphicsConfig(
+    QQuickWindowPrivate *self) {
+  return &self->graphicsConfig;
+}
+
+//  writes the data member QQuickGraphicsConfiguration
+//      QQuickWindowPrivate::graphicsConfig
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate14graphicsConfig(
+    QQuickWindowPrivate *self,
+    const QQuickGraphicsConfiguration *value) {
+  self->graphicsConfig = *value;
+}
+
+//  reads the data member QQuickWindowIncubationController *
+//      QQuickWindowPrivate::incubationController
+extern "C" Q_DECL_EXPORT
+QQuickWindowIncubationController *ritual_get_19QQuickWindowPrivate20incubationController(
+    QQuickWindowPrivate *self) {
+  return self->incubationController;
+}
+
+//  writes the data member QQuickWindowIncubationController *
+//      QQuickWindowPrivate::incubationController
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate20incubationController(
+    QQuickWindowPrivate *self,
+    QQuickWindowIncubationController *value) {
+  self->incubationController = value;
+}
+
+//  reads the data member QList<QRunnable *>
+//      QQuickWindowPrivate::beforeSynchronizingJobs
+extern "C" Q_DECL_EXPORT
+QList<QRunnable *> *ritual_get_19QQuickWindowPrivate23beforeSynchronizingJobs(
+    QQuickWindowPrivate *self) {
+  return &self->beforeSynchronizingJobs;
+}
+
+//  writes the data member QList<QRunnable *>
+//      QQuickWindowPrivate::beforeSynchronizingJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate23beforeSynchronizingJobs(
+    QQuickWindowPrivate *self,
+    const QList<QRunnable *> *value) {
+  self->beforeSynchronizingJobs = *value;
+}
+
+//  reads the data member QList<QRunnable *>
+//      QQuickWindowPrivate::afterSynchronizingJobs
+extern "C" Q_DECL_EXPORT
+QList<QRunnable *> *ritual_get_19QQuickWindowPrivate22afterSynchronizingJobs(
+    QQuickWindowPrivate *self) {
+  return &self->afterSynchronizingJobs;
+}
+
+//  writes the data member QList<QRunnable *>
+//      QQuickWindowPrivate::afterSynchronizingJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate22afterSynchronizingJobs(
+    QQuickWindowPrivate *self,
+    const QList<QRunnable *> *value) {
+  self->afterSynchronizingJobs = *value;
+}
+
+//  reads the data member QList<QRunnable *>
+//      QQuickWindowPrivate::beforeRenderingJobs
+extern "C" Q_DECL_EXPORT
+QList<QRunnable *> *ritual_get_19QQuickWindowPrivate19beforeRenderingJobs(
+    QQuickWindowPrivate *self) {
+  return &self->beforeRenderingJobs;
+}
+
+//  writes the data member QList<QRunnable *>
+//      QQuickWindowPrivate::beforeRenderingJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate19beforeRenderingJobs(
+    QQuickWindowPrivate *self,
+    const QList<QRunnable *> *value) {
+  self->beforeRenderingJobs = *value;
+}
+
+//  reads the data member QList<QRunnable *>
+//      QQuickWindowPrivate::afterRenderingJobs
+extern "C" Q_DECL_EXPORT
+QList<QRunnable *> *ritual_get_19QQuickWindowPrivate18afterRenderingJobs(
+    QQuickWindowPrivate *self) {
+  return &self->afterRenderingJobs;
+}
+
+//  writes the data member QList<QRunnable *>
+//      QQuickWindowPrivate::afterRenderingJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate18afterRenderingJobs(
+    QQuickWindowPrivate *self,
+    const QList<QRunnable *> *value) {
+  self->afterRenderingJobs = *value;
+}
+
+//  reads the data member QList<QRunnable *>
+//      QQuickWindowPrivate::afterSwapJobs
+extern "C" Q_DECL_EXPORT
+QList<QRunnable *> *ritual_get_19QQuickWindowPrivate13afterSwapJobs(
+    QQuickWindowPrivate *self) {
+  return &self->afterSwapJobs;
+}
+
+//  writes the data member QList<QRunnable *>
+//      QQuickWindowPrivate::afterSwapJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate13afterSwapJobs(
+    QQuickWindowPrivate *self,
+    const QList<QRunnable *> *value) {
+  self->afterSwapJobs = *value;
+}
+
+//  reads the data member QQuickWindow::GraphicsStateInfo
+//      QQuickWindowPrivate::rhiStateInfo
+extern "C" Q_DECL_EXPORT
+QQuickWindow::GraphicsStateInfo *ritual_get_19QQuickWindowPrivate12rhiStateInfo(
+    QQuickWindowPrivate *self) {
+  return &self->rhiStateInfo;
+}
+
+//  writes the data member QQuickWindow::GraphicsStateInfo
+//      QQuickWindowPrivate::rhiStateInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate12rhiStateInfo(
+    QQuickWindowPrivate *self,
+    const QQuickWindow::GraphicsStateInfo *value) {
+  self->rhiStateInfo = *value;
+}
+
+//  reads the data member QRhi * QQuickWindowPrivate::rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_19QQuickWindowPrivate3rhi(QQuickWindowPrivate *self) {
+  return self->rhi;
+}
+
+//  writes the data member QRhi * QQuickWindowPrivate::rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate3rhi(
+    QQuickWindowPrivate *self,
+    QRhi *value) {
+  self->rhi = value;
+}
+
+//  reads the data member QRhiSwapChain * QQuickWindowPrivate::swapchain
+extern "C" Q_DECL_EXPORT
+QRhiSwapChain *ritual_get_19QQuickWindowPrivate9swapchain(
+    QQuickWindowPrivate *self) {
+  return self->swapchain;
+}
+
+//  writes the data member QRhiSwapChain * QQuickWindowPrivate::swapchain
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate9swapchain(
+    QQuickWindowPrivate *self,
+    QRhiSwapChain *value) {
+  self->swapchain = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QQuickWindowPrivate::depthStencilForSwapchain
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_19QQuickWindowPrivate24depthStencilForSwapchain(
+    QQuickWindowPrivate *self) {
+  return self->depthStencilForSwapchain;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QQuickWindowPrivate::depthStencilForSwapchain
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate24depthStencilForSwapchain(
+    QQuickWindowPrivate *self,
+    QRhiRenderBuffer *value) {
+  self->depthStencilForSwapchain = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QQuickWindowPrivate::rpDescForSwapchain
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_19QQuickWindowPrivate18rpDescForSwapchain(
+    QQuickWindowPrivate *self) {
+  return self->rpDescForSwapchain;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QQuickWindowPrivate::rpDescForSwapchain
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate18rpDescForSwapchain(
+    QQuickWindowPrivate *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rpDescForSwapchain = value;
+}
+
+//  reads the data member uint QQuickWindowPrivate::hasActiveSwapchain
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate18hasActiveSwapchain(
+    QQuickWindowPrivate *self) {
+  return self->hasActiveSwapchain;
+}
+
+//  writes the data member uint QQuickWindowPrivate::hasActiveSwapchain
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate18hasActiveSwapchain(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->hasActiveSwapchain = value;
+}
+
+//  reads the data member uint QQuickWindowPrivate::hasRenderableSwapchain
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate22hasRenderableSwapchain(
+    QQuickWindowPrivate *self) {
+  return self->hasRenderableSwapchain;
+}
+
+//  writes the data member uint QQuickWindowPrivate::hasRenderableSwapchain
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate22hasRenderableSwapchain(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->hasRenderableSwapchain = value;
+}
+
+//  reads the data member uint
+//      QQuickWindowPrivate::swapchainJustBecameRenderable
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate29swapchainJustBecameRenderable(
+    QQuickWindowPrivate *self) {
+  return self->swapchainJustBecameRenderable;
+}
+
+//  writes the data member uint
+//      QQuickWindowPrivate::swapchainJustBecameRenderable
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate29swapchainJustBecameRenderable(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->swapchainJustBecameRenderable = value;
+}
+
+//  reads the data member uint QQuickWindowPrivate::updatesEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QQuickWindowPrivate14updatesEnabled(
+    QQuickWindowPrivate *self) {
+  return self->updatesEnabled;
+}
+
+//  writes the data member uint QQuickWindowPrivate::updatesEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate14updatesEnabled(
+    QQuickWindowPrivate *self,
+    uint value) {
+  self->updatesEnabled = value;
+}
+
+//  reads the data member bool QQuickWindowPrivate::pendingFontUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWindowPrivate17pendingFontUpdate(
+    QQuickWindowPrivate *self) {
+  return self->pendingFontUpdate;
+}
+
+//  writes the data member bool QQuickWindowPrivate::pendingFontUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate17pendingFontUpdate(
+    QQuickWindowPrivate *self,
+    bool value) {
+  self->pendingFontUpdate = value;
+}
+
+//  reads the data member bool QQuickWindowPrivate::windowEventDispatch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWindowPrivate19windowEventDispatch(
+    QQuickWindowPrivate *self) {
+  return self->windowEventDispatch;
+}
+
+//  writes the data member bool QQuickWindowPrivate::windowEventDispatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate19windowEventDispatch(
+    QQuickWindowPrivate *self,
+    bool value) {
+  self->windowEventDispatch = value;
+}
+
+//  reads the data member bool
+//      QQuickWindowPrivate::rmbContextMenuEventEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickWindowPrivate26rmbContextMenuEventEnabled(
+    QQuickWindowPrivate *self) {
+  return self->rmbContextMenuEventEnabled;
+}
+
+//  writes the data member bool
+//      QQuickWindowPrivate::rmbContextMenuEventEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickWindowPrivate26rmbContextMenuEventEnabled(
+    QQuickWindowPrivate *self,
+    bool value) {
+  self->rmbContextMenuEventEnabled = value;
+}

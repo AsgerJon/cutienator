@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class DataPtrContainer(CuteMixin, metaclass=MetaCute):
@@ -29,14 +33,16 @@ class DataPtrContainer(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's DataPtrContainer yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's DataPtrContainer yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'DataPtrContainer::~DataPtrContainer()': the destructor: Python
     removes its C++ DataPtrContainer by it, and has no other use for it.
+  - Qt's 'reads the data member void * DataPtrContainer::ptr': gives 'void',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -93,9 +99,56 @@ class DataPtrContainer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DataPtrContainer:
+    """
+    Gives a new DataPtrContainer made by Qt's copy constructor: a C++
+    DataPtrContainer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return DataPtrContainer(self)
+
+  def __deepcopy__(self, memo: dict) -> DataPtrContainer:
+    """As '__copy__': C++ copies a DataPtrContainer whole."""
+    return DataPtrContainer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'DataPtrContainer::DataPtrContainer()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/dataptrcontainer.html#DataPtrContainer
+    """
+    #  DataPtrContainer::DataPtrContainer()
+    self._noteCreation(DataPtrContainer, lambda: Rituals.call(
+        'ritual_ZN16DataPtrContainerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DataPtrContainer) -> None:
+    """
+    Notes what was given, for Qt's 'DataPtrContainer::DataPtrContainer(const
+    DataPtrContainer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/dataptrcontainer.html#DataPtrContainer
+
+    Parameters
+    ----------
+
+    other : DataPtrContainer
+      Passed on as a value: Qt reads the C++ DataPtrContainer, which stays
+      Python's own.
+    """
+    #  DataPtrContainer::DataPtrContainer(const DataPtrContainer &other)
+    self._noteCreation(DataPtrContainer, lambda: Rituals.call(
+        'ritual_ZN16DataPtrContainerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

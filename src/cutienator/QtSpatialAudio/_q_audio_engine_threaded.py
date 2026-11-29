@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QAudioEnginePrivate
@@ -51,7 +53,8 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   Python can call so far, 6 names in all: 'isPaused', 'setOutputDevice',
   'outputDevice', 'addSound', 'removeSound', 'updateRoomEffects'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QAudioEngineThreaded that Python can
+  read are attributes, 1 in all: 'm_device'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +104,33 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioEngineThreaded, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_device = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.GET
+  def _getM_device(self) -> QAudioDevice:
+    """
+    Reads Qt's data member 'QAudioDevice QAudioEngineThreaded::m_device' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAudioEngineThreaded. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QAudioDevice QAudioEngineThreaded::m_device
+    address = self.uglySide.call(
+        'ritual_get_20QAudioEngineThreaded8m_device',
+    )
+    from ..QtMultimedia import QAudioDevice
+    return QAudioDevice._cuteInside(address, self)
 
   def isPaused(self) -> bool:
     """
@@ -140,6 +164,20 @@ class QAudioEngineThreaded(QAudioEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_device.SET
+  def _setM_device(self, value: QAudioDevice) -> None:
+    """
+    Writes Qt's data member 'QAudioDevice QAudioEngineThreaded::m_device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QAudioDevice
+    if not isinstance(value, QAudioDevice):
+      raise TypeException('m_device', value, QAudioDevice)
+    #  writes the data member QAudioDevice QAudioEngineThreaded::m_device
+    self.uglySide.call(
+        'ritual_set_20QAudioEngineThreaded8m_device', self._valueOf(value),
+    )
 
   @overload(QAudioDevice)
   def setOutputDevice(self, device: QAudioDevice) -> None:

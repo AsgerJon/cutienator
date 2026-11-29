@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class AxisAccumulator(Qt3DInput.Input.BackendNode):
   and that Python can call so far, 10 names in all: 'cleanup',
   'sourceAxisId', 'sourceAxisType', 'scale', 'value', 'setValue', 'velocity',
   'setVelocity', 'syncFromFrontEnd', 'stepIntegration'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::Input::AxisAccumulator that Python can read are attributes, 5 in
+  all: 'm_sourceAxisId', 'm_sourceAxisType', 'm_scale', 'm_value',
+  'm_velocity'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -78,12 +83,86 @@ class AxisAccumulator(Qt3DInput.Input.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::AxisAccumulator, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sourceAxisId = Field()
+  m_sourceAxisType = Field()
+  m_scale = Field()
+  m_value = Field()
+  m_velocity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceAxisId.GET
+  def _getM_sourceAxisId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::AxisAccumulator::m_sourceAxisId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DInput::Input::AxisAccumulator. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::AxisAccumulator::m_sourceAxisId
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input15AxisAccumulator14m_sourceAxisId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_sourceAxisType.GET
+  def _getM_sourceAxisType(
+      self,
+  ) -> Qt3DInput.QAxisAccumulator.SourceAxisType:
+    """
+    Reads Qt's data member 'Qt3DInput::QAxisAccumulator::SourceAxisType
+    Qt3DInput::Input::AxisAccumulator::m_sourceAxisType'.
+    """
+    #  reads the data member QAxisAccumulator::SourceAxisType
+    #      Qt3DInput::Input::AxisAccumulator::m_sourceAxisType
+    return Qt3DInput.QAxisAccumulator.SourceAxisType(self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input15AxisAccumulator16m_sourceAxisType',
+    ))
+
+  @m_scale.GET
+  def _getM_scale(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulator::m_scale'.
+    """
+    #  reads the data member float Qt3DInput::Input::AxisAccumulator::m_scale
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input15AxisAccumulator7m_scale',
+    )
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulator::m_value'.
+    """
+    #  reads the data member float Qt3DInput::Input::AxisAccumulator::m_value
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input15AxisAccumulator7m_value',
+    )
+
+  @m_velocity.GET
+  def _getM_velocity(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulator::m_velocity'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::Input::AxisAccumulator::m_velocity
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input15AxisAccumulator10m_velocity',
+    )
 
   def sourceAxisId(self) -> Qt3DCore.QNodeId:
     """
@@ -168,6 +247,87 @@ class AxisAccumulator(Qt3DInput.Input.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceAxisId.SET
+  def _setM_sourceAxisId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::AxisAccumulator::m_sourceAxisId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_sourceAxisId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::AxisAccumulator::m_sourceAxisId
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input15AxisAccumulator14m_sourceAxisId',
+        self._valueOf(value),
+    )
+
+  @m_sourceAxisType.SET
+  def _setM_sourceAxisType(
+      self,
+      value: Qt3DInput.QAxisAccumulator.SourceAxisType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QAxisAccumulator::SourceAxisType
+    Qt3DInput::Input::AxisAccumulator::m_sourceAxisType'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DInput.QAxisAccumulator.SourceAxisType):
+      raise TypeException(
+          'm_sourceAxisType', value, Qt3DInput.QAxisAccumulator.SourceAxisType)
+    #  writes the data member QAxisAccumulator::SourceAxisType
+    #      Qt3DInput::Input::AxisAccumulator::m_sourceAxisType
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input15AxisAccumulator16m_sourceAxisType',
+        value.value,
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulator::m_scale'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scale', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::Input::AxisAccumulator::m_scale
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input15AxisAccumulator7m_scale', value,
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulator::m_value'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::Input::AxisAccumulator::m_value
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input15AxisAccumulator7m_value', value,
+    )
+
+  @m_velocity.SET
+  def _setM_velocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::Input::AxisAccumulator::m_velocity'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_velocity', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::Input::AxisAccumulator::m_velocity
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input15AxisAccumulator10m_velocity', value,
+    )
 
   @overload(float)
   def setValue(self, value: float) -> None:

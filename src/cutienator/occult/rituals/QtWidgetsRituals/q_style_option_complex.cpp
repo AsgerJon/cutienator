@@ -32,3 +32,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QStyleOptionComplexD1Ev(QStyleOptionComplex *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStyle::SubControls
+//      QStyleOptionComplex::subControls
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QStyleOptionComplex11subControls(
+    QStyleOptionComplex *self) {
+  return static_cast<int>(self->subControls.toInt());
+}
+
+//  writes the data member QStyle::SubControls
+//      QStyleOptionComplex::subControls
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QStyleOptionComplex11subControls(
+    QStyleOptionComplex *self,
+    int value) {
+  self->subControls = QFlags<QStyle::SubControl>::fromInt(value);
+}
+
+//  reads the data member QStyle::SubControls
+//      QStyleOptionComplex::activeSubControls
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QStyleOptionComplex17activeSubControls(
+    QStyleOptionComplex *self) {
+  return static_cast<int>(self->activeSubControls.toInt());
+}
+
+//  writes the data member QStyle::SubControls
+//      QStyleOptionComplex::activeSubControls
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QStyleOptionComplex17activeSubControls(
+    QStyleOptionComplex *self,
+    int value) {
+  self->activeSubControls = QFlags<QStyle::SubControl>::fromInt(value);
+}

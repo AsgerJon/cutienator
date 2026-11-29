@@ -35,6 +35,29 @@
     ],
     "ritual_ZNK19QQmlJSFixSuggestioneqERKS_": ["bool", "address", "address"],
     "ritual_ZNK19QQmlJSFixSuggestionneERKS_": ["bool", "address", "address"],
-    "ritual_ZN19QQmlJSFixSuggestionD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQmlJSFixSuggestionD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQmlJSFixSuggestionC1ERKS_": ["address", "address"],
+    "ritual_get_19QQmlJSFixSuggestion13m_description": ["text", "address"],
+    "ritual_set_19QQmlJSFixSuggestion13m_description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQmlJSFixSuggestion10m_filename": ["text", "address"],
+    "ritual_set_19QQmlJSFixSuggestion10m_filename": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QQmlJSFixSuggestion10m_location": ["address", "address"],
+    "ritual_set_19QQmlJSFixSuggestion10m_location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSFixSuggestion15m_documentEdits": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlJSFixSuggestion15m_documentEdits": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlJSFixSuggestion16m_autoApplicable": ["bool", "address"],
+    "ritual_set_19QQmlJSFixSuggestion16m_autoApplicable": [
+      "nothing", "address", "bool"
+    ]
   }
 }

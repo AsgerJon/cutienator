@@ -5,6 +5,17 @@
   ],
   "sigils": {
     "ritual_ZN9QtPrivate11QVersionTagC1EPKvi": ["address", "address", "int"],
-    "ritual_ZN9QtPrivate11QVersionTagD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate11QVersionTagD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate11QVersionTagC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate11QVersionTag6symbol": ["address", "address"],
+    "ritual_set_9QtPrivate11QVersionTag6symbol": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate11QVersionTag7version": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_9QtPrivate11QVersionTag7version": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

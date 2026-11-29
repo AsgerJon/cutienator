@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
   Every function of Qt's QQuickWebEngineTouchHandleProvider that has a ritual
   and that Python can call so far, 4 names in all: 'identifier', 'url',
   'init', 'requestImage'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickWebEngineTouchHandleProvider
+  that Python can read are attributes, 1 in all: 'm_touchHandleMap'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,6 +154,12 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineTouchHandleProvider, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_touchHandleMap = Field()
 
   #  Virtual Variables
 
@@ -157,9 +167,45 @@ class QQuickWebEngineTouchHandleProvider(QQuickImageProvider):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_touchHandleMap.GET
+  def _getM_touchHandleMap(self) -> QMap[int, QImage]:
+    """
+    Reads Qt's data member 'QMap<int, QImage>
+    QQuickWebEngineTouchHandleProvider::m_touchHandleMap' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickWebEngineTouchHandleProvider. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QMap<int, QImage>
+    #      QQuickWebEngineTouchHandleProvider::m_touchHandleMap
+    address = self.uglySide.call(
+        'ritual_get_34QQuickWebEngineTouchHandleProvider16m_touchHandleMap',
+    )
+    from ..QtGui import QImage
+    return QMap[int, QImage]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_touchHandleMap.SET
+  def _setM_touchHandleMap(self, value: QMap[int, QImage]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QImage>
+    QQuickWebEngineTouchHandleProvider::m_touchHandleMap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QImage](value)
+    if not isinstance(value, QMap[int, QImage]):
+      raise TypeException('m_touchHandleMap', value, QMap[int, QImage])
+    #  writes the data member QMap<int, QImage>
+    #      QQuickWebEngineTouchHandleProvider::m_touchHandleMap
+    self.uglySide.call(
+        'ritual_set_34QQuickWebEngineTouchHandleProvider16m_touchHandleMap',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -142,3 +142,47 @@ const Qt3DAnimation::QAbstractAnimationPrivate *ritual_ZNK13Qt3DAnimation18QAbst
     const Qt3DAnimation::QAbstractAnimation *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DAnimation::QAbstractAnimation *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::QAbstractAnimation *> *ritual_list_make_Qt3DAnimation__QAbstractAnimation_ptr() {
+  return new QList<Qt3DAnimation::QAbstractAnimation *>();
+}
+
+//  void QList<Qt3DAnimation::QAbstractAnimation *>::append(const
+//      Qt3DAnimation::QAbstractAnimation * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__QAbstractAnimation_ptr(
+    QList<Qt3DAnimation::QAbstractAnimation *> *self,
+    Qt3DAnimation::QAbstractAnimation *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DAnimation::QAbstractAnimation *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__QAbstractAnimation_ptr(
+    const QList<Qt3DAnimation::QAbstractAnimation *> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::QAbstractAnimation *
+//      &QList<Qt3DAnimation::QAbstractAnimation *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QAbstractAnimation *ritual_list_at_Qt3DAnimation__QAbstractAnimation_ptr(
+    const QList<Qt3DAnimation::QAbstractAnimation *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DAnimation::QAbstractAnimation *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__QAbstractAnimation_ptr(
+    QList<Qt3DAnimation::QAbstractAnimation *> *self) {
+  delete self;
+}

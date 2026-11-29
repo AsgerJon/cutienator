@@ -118,3 +118,69 @@ void ritual_own_ZN8Qt3DCore16QDownloadRequest12onDownloadedEv(
     Qt3DCore::QDownloadRequest *self) {
   self->Qt3DCore::QDownloadRequest::onDownloaded();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QUrl Qt3DCore::QDownloadRequest::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_8Qt3DCore16QDownloadRequest5m_url(
+    Qt3DCore::QDownloadRequest *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl Qt3DCore::QDownloadRequest::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QDownloadRequest5m_url(
+    Qt3DCore::QDownloadRequest *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QByteArray Qt3DCore::QDownloadRequest::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_8Qt3DCore16QDownloadRequest6m_data(
+    Qt3DCore::QDownloadRequest *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray Qt3DCore::QDownloadRequest::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QDownloadRequest6m_data(
+    Qt3DCore::QDownloadRequest *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member bool Qt3DCore::QDownloadRequest::m_succeeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore16QDownloadRequest11m_succeeded(
+    Qt3DCore::QDownloadRequest *self) {
+  return self->m_succeeded;
+}
+
+//  writes the data member bool Qt3DCore::QDownloadRequest::m_succeeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QDownloadRequest11m_succeeded(
+    Qt3DCore::QDownloadRequest *self,
+    bool value) {
+  self->m_succeeded = value;
+}
+
+//  reads the data member bool Qt3DCore::QDownloadRequest::m_cancelled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore16QDownloadRequest11m_cancelled(
+    Qt3DCore::QDownloadRequest *self) {
+  return self->m_cancelled;
+}
+
+//  writes the data member bool Qt3DCore::QDownloadRequest::m_cancelled
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16QDownloadRequest11m_cancelled(
+    Qt3DCore::QDownloadRequest *self,
+    bool value) {
+  self->m_cancelled = value;
+}

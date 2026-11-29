@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -39,8 +42,10 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   'durationForBytes', 'bytesForFrames', 'framesForBytes',
   'framesForDuration', 'durationForFrames', 'bytesPerFrame',
   'bytesPerSample', '__eq__', '__ne__',
-  'defaultChannelConfigForChannelCount'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'defaultChannelConfigForChannelCount'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QAudioFormat that Python can
+  read are attributes, 5 in all: 'm_sampleFormat', 'm_channelCount',
+  'm_channelConfig', 'm_sampleRate', 'reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +58,7 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 24 functions Qt declares: 1 a template.
+  1 of the 26 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -137,6 +142,19 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
     Float = Kee[int](4)
     NSampleFormats = Kee[int](5)
 
+  #  Qt's 'QList<QAudioFormat::SampleFormat>': the list of
+  #  QAudioFormat::SampleFormat, which 'QList[SampleFormat]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QAudioFormat::SampleFormat.
+  QList.createKind(
+      SampleFormat, 'enum',
+      make='ritual_list_make_QAudioFormat__SampleFormat',
+      add='ritual_list_add_QAudioFormat__SampleFormat',
+      size='ritual_list_size_QAudioFormat__SampleFormat',
+      at='ritual_list_at_QAudioFormat__SampleFormat',
+      drop='ritual_list_drop_QAudioFormat__SampleFormat',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,12 +209,68 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioFormat, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_sampleFormat = Field()
+  m_channelCount = Field()
+  m_channelConfig = Field()
+  m_sampleRate = Field()
+  reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sampleFormat.GET
+  def _getM_sampleFormat(self) -> SampleFormat:
+    """
+    Reads Qt's data member 'QAudioFormat::SampleFormat
+    QAudioFormat::m_sampleFormat'.
+    """
+    #  reads the data member SampleFormat QAudioFormat::m_sampleFormat
+    return QAudioFormat.SampleFormat(self.uglySide.call(
+        'ritual_get_12QAudioFormat14m_sampleFormat',
+    ))
+
+  @m_channelCount.GET
+  def _getM_channelCount(self) -> int:
+    """
+    Reads Qt's data member 'short QAudioFormat::m_channelCount'.
+    """
+    #  reads the data member short QAudioFormat::m_channelCount
+    return self.uglySide.call('ritual_get_12QAudioFormat14m_channelCount')
+
+  @m_channelConfig.GET
+  def _getM_channelConfig(self) -> ChannelConfig:
+    """
+    Reads Qt's data member 'QAudioFormat::ChannelConfig
+    QAudioFormat::m_channelConfig'.
+    """
+    #  reads the data member ChannelConfig QAudioFormat::m_channelConfig
+    return QAudioFormat.ChannelConfig(self.uglySide.call(
+        'ritual_get_12QAudioFormat15m_channelConfig',
+    ))
+
+  @m_sampleRate.GET
+  def _getM_sampleRate(self) -> int:
+    """
+    Reads Qt's data member 'int QAudioFormat::m_sampleRate'.
+    """
+    #  reads the data member int QAudioFormat::m_sampleRate
+    return self.uglySide.call('ritual_get_12QAudioFormat12m_sampleRate')
+
+  @reserved.GET
+  def _getReserved(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QAudioFormat::reserved'.
+    """
+    #  reads the data member quint64 QAudioFormat::reserved
+    return self.uglySide.call('ritual_get_12QAudioFormat8reserved')
 
   def isValid(self) -> bool:
     """
@@ -420,6 +494,68 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sampleFormat.SET
+  def _setM_sampleFormat(self, value: SampleFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat::SampleFormat
+    QAudioFormat::m_sampleFormat'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudioFormat.SampleFormat):
+      raise TypeException('m_sampleFormat', value, QAudioFormat.SampleFormat)
+    #  writes the data member SampleFormat QAudioFormat::m_sampleFormat
+    self.uglySide.call(
+        'ritual_set_12QAudioFormat14m_sampleFormat', value.value,
+    )
+
+  @m_channelCount.SET
+  def _setM_channelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QAudioFormat::m_channelCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_channelCount', value, int)
+    #  writes the data member short QAudioFormat::m_channelCount
+    self.uglySide.call('ritual_set_12QAudioFormat14m_channelCount', value)
+
+  @m_channelConfig.SET
+  def _setM_channelConfig(self, value: ChannelConfig) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat::ChannelConfig
+    QAudioFormat::m_channelConfig'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudioFormat.ChannelConfig):
+      raise TypeException(
+          'm_channelConfig', value, QAudioFormat.ChannelConfig)
+    #  writes the data member ChannelConfig QAudioFormat::m_channelConfig
+    self.uglySide.call(
+        'ritual_set_12QAudioFormat15m_channelConfig', value.value,
+    )
+
+  @m_sampleRate.SET
+  def _setM_sampleRate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAudioFormat::m_sampleRate'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sampleRate', value, int)
+    #  writes the data member int QAudioFormat::m_sampleRate
+    self.uglySide.call('ritual_set_12QAudioFormat12m_sampleRate', value)
+
+  @reserved.SET
+  def _setReserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QAudioFormat::reserved'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('reserved', value, int)
+    #  writes the data member quint64 QAudioFormat::reserved
+    self.uglySide.call('ritual_set_12QAudioFormat8reserved', value)
+
   @overload(int)
   def setSampleRate(self, sampleRate: int) -> None:
     """
@@ -502,6 +638,17 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAudioFormat:
+    """
+    Gives a new QAudioFormat made by Qt's copy constructor: a C++
+    QAudioFormat of its own, which Python owns, holding what this one holds.
+    """
+    return QAudioFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioFormat:
+    """As '__copy__': C++ copies a QAudioFormat whole."""
+    return QAudioFormat(self)
+
   @overload(THIS)
   def __eq__(self, b: QAudioFormat) -> bool:
     """
@@ -565,6 +712,39 @@ class QAudioFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QAudioFormat::QAudioFormat()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudioformat.html#QAudioFormat
+    """
+    #  QAudioFormat::QAudioFormat()
+    self._noteCreation(QAudioFormat, lambda: Rituals.call(
+        'ritual_ZN12QAudioFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAudioFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QAudioFormat::QAudioFormat(const
+    QAudioFormat &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaudioformat.html#QAudioFormat
+
+    Parameters
+    ----------
+
+    other : QAudioFormat
+      Passed on as a value: Qt reads the C++ QAudioFormat, which stays
+      Python's own.
+    """
+    #  QAudioFormat::QAudioFormat(const QAudioFormat &other)
+    self._noteCreation(QAudioFormat, lambda: Rituals.call(
+        'ritual_ZN12QAudioFormatC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

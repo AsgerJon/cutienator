@@ -618,3 +618,24 @@ void ritual_own_ZN23QNmeaPositionInfoSource13requestUpdateEi(
     int timeout) {
   self->QNmeaPositionInfoSource::requestUpdate(timeout);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QNmeaPositionInfoSourcePrivate *
+//      QNmeaPositionInfoSource::d
+extern "C" Q_DECL_EXPORT
+QNmeaPositionInfoSourcePrivate *ritual_get_23QNmeaPositionInfoSource1d(
+    QNmeaPositionInfoSource *self) {
+  return self->d;
+}
+
+//  writes the data member QNmeaPositionInfoSourcePrivate *
+//      QNmeaPositionInfoSource::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QNmeaPositionInfoSource1d(
+    QNmeaPositionInfoSource *self,
+    QNmeaPositionInfoSourcePrivate *value) {
+  self->d = value;
+}

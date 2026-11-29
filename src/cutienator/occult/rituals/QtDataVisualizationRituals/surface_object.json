@@ -76,6 +76,66 @@
       "nothing", "address", "address"
     ],
     "ritual_take_SurfaceObject": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN13SurfaceObject5uvBufEv": ["unsigned int", "address"]
+    "ritual_own_ZN13SurfaceObject5uvBufEv": ["unsigned int", "address"],
+    "ritual_ZN13SurfaceObjectC1ERKS_": ["address", "address"],
+    "ritual_get_13SurfaceObject13m_surfaceType": ["int", "address"],
+    "ritual_set_13SurfaceObject13m_surfaceType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13SurfaceObject9m_columns": ["int", "address"],
+    "ritual_set_13SurfaceObject9m_columns": ["nothing", "address", "int"],
+    "ritual_get_13SurfaceObject6m_rows": ["int", "address"],
+    "ritual_set_13SurfaceObject6m_rows": ["nothing", "address", "int"],
+    "ritual_get_13SurfaceObject19m_gridElementbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13SurfaceObject19m_gridElementbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13SurfaceObject16m_gridIndexCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13SurfaceObject16m_gridIndexCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13SurfaceObject10m_vertices": ["address", "address"],
+    "ritual_set_13SurfaceObject10m_vertices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13SurfaceObject9m_normals": ["address", "address"],
+    "ritual_set_13SurfaceObject9m_normals": ["nothing", "address", "address"],
+    "ritual_get_13SurfaceObject12m_axisCacheX": ["address", "address"],
+    "ritual_get_13SurfaceObject12m_axisCacheY": ["address", "address"],
+    "ritual_get_13SurfaceObject12m_axisCacheZ": ["address", "address"],
+    "ritual_get_13SurfaceObject10m_renderer": ["address", "address"],
+    "ritual_set_13SurfaceObject10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13SurfaceObject6m_minY": ["float", "address"],
+    "ritual_set_13SurfaceObject6m_minY": ["nothing", "address", "float"],
+    "ritual_get_13SurfaceObject6m_maxY": ["float", "address"],
+    "ritual_set_13SurfaceObject6m_maxY": ["nothing", "address", "float"],
+    "ritual_get_13SurfaceObject17m_uvTextureBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13SurfaceObject17m_uvTextureBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13SurfaceObject21m_returnTextureBuffer": ["bool", "address"],
+    "ritual_set_13SurfaceObject21m_returnTextureBuffer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13SurfaceObject15m_dataDimension": ["int", "address"],
+    "ritual_set_13SurfaceObject15m_dataDimension": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13SurfaceObject18m_oldDataDimension": ["int", "address"],
+    "ritual_set_13SurfaceObject18m_oldDataDimension": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13SurfaceObject16m_wireframeColor": ["address", "address"],
+    "ritual_set_13SurfaceObject16m_wireframeColor": [
+      "nothing", "address", "address"
+    ]
   }
 }

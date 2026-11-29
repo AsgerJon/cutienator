@@ -9,6 +9,16 @@
     "ritual_ZN17QQmlFinalizerHook18componentFinalizedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQmlFinalizerHook": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlFinalizerHook": ["bool", "address", "chars", "address"],
+    "ritual_ZN17QQmlFinalizerHookC1Ev": ["address"],
+    "ritual_list_make_QQmlFinalizerHook_ptr": ["address"],
+    "ritual_list_add_QQmlFinalizerHook_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlFinalizerHook_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlFinalizerHook_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlFinalizerHook_ptr": ["nothing", "address"]
   }
 }

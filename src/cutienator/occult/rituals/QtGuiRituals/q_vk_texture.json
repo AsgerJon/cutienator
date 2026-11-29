@@ -19,6 +19,29 @@
     "ritual_own_ZN10QVkTexture13nativeTextureEv": ["address", "address"],
     "ritual_own_ZN10QVkTexture15setNativeLayoutEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_get_10QVkTexture5image": ["address", "address"],
+    "ritual_set_10QVkTexture5image": ["nothing", "address", "address"],
+    "ritual_get_10QVkTexture9imageView": ["address", "address"],
+    "ritual_set_10QVkTexture9imageView": ["nothing", "address", "address"],
+    "ritual_get_10QVkTexture10imageAlloc": ["address", "address"],
+    "ritual_set_10QVkTexture10imageAlloc": ["nothing", "address", "address"],
+    "ritual_get_10QVkTexture4owns": ["bool", "address"],
+    "ritual_set_10QVkTexture4owns": ["nothing", "address", "bool"],
+    "ritual_get_10QVkTexture10usageState": ["address", "address"],
+    "ritual_set_10QVkTexture10usageState": ["nothing", "address", "address"],
+    "ritual_get_10QVkTexture13mipLevelCount": ["unsigned int", "address"],
+    "ritual_set_10QVkTexture13mipLevelCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QVkTexture19lastActiveFrameSlot": ["int", "address"],
+    "ritual_set_10QVkTexture19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QVkTexture10generation": ["unsigned int", "address"],
+    "ritual_set_10QVkTexture10generation": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_drop_QVkTexture__VkImageView": ["nothing", "address"]
   }
 }

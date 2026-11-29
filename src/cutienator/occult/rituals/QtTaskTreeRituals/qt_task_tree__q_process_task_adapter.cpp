@@ -25,3 +25,27 @@ void ritual_ZN10QtTaskTree19QProcessTaskAdapterD1Ev(
 
 #endif  // QT_CONFIG(process)
 #endif  // (QT_CONFIG(process)) || (!QT_CONFIG(process))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(process)) || (!QT_CONFIG(process))
+#if QT_CONFIG(process)
+
+//  QtTaskTree::QProcessTaskAdapter::QProcessTaskAdapter()
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QProcessTaskAdapter *ritual_ZN10QtTaskTree19QProcessTaskAdapterC1Ev() {
+  return new QtTaskTree::QProcessTaskAdapter();
+}
+
+//  QtTaskTree::QProcessTaskAdapter::QProcessTaskAdapter(const
+//      QtTaskTree::QProcessTaskAdapter &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::QProcessTaskAdapter *ritual_ZN10QtTaskTree19QProcessTaskAdapterC1ERKS0_(
+    const QtTaskTree::QProcessTaskAdapter *other) {
+  return new QtTaskTree::QProcessTaskAdapter(*other);
+}
+
+#endif  // QT_CONFIG(process)
+#endif  // (QT_CONFIG(process)) || (!QT_CONFIG(process))

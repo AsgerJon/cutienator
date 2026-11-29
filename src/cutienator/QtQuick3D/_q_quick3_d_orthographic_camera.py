@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,6 +58,10 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
   'setVerticalMagnification', 'clipNearChanged', 'clipFarChanged',
   'horizontalMagnificationChanged', 'verticalMagnificationChanged',
   'updateSpatialNode'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DOrthographicCamera that Python can read
+  are attributes, 4 in all: 'm_clipNear', 'm_clipFar',
+  'm_horizontalMagnification', 'm_verticalMagnification'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,12 +153,65 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DOrthographicCamera, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_clipNear = Field()
+  m_clipFar = Field()
+  m_horizontalMagnification = Field()
+  m_verticalMagnification = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipNear.GET
+  def _getM_clipNear(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DOrthographicCamera::m_clipNear'.
+    """
+    #  reads the data member float QQuick3DOrthographicCamera::m_clipNear
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DOrthographicCamera10m_clipNear',
+    )
+
+  @m_clipFar.GET
+  def _getM_clipFar(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DOrthographicCamera::m_clipFar'.
+    """
+    #  reads the data member float QQuick3DOrthographicCamera::m_clipFar
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DOrthographicCamera9m_clipFar',
+    )
+
+  @m_horizontalMagnification.GET
+  def _getM_horizontalMagnification(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DOrthographicCamera::m_horizontalMagnification'.
+    """
+    #  reads the data member float
+    #      QQuick3DOrthographicCamera::m_horizontalMagnification
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DOrthographicCamera25m_horizontalMagnification',
+    )
+
+  @m_verticalMagnification.GET
+  def _getM_verticalMagnification(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DOrthographicCamera::m_verticalMagnification'.
+    """
+    #  reads the data member float
+    #      QQuick3DOrthographicCamera::m_verticalMagnification
+    return self.uglySide.call(
+        'ritual_get_26QQuick3DOrthographicCamera23m_verticalMagnification',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -229,6 +288,64 @@ class QQuick3DOrthographicCamera(QQuick3DCamera):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_clipNear.SET
+  def _setM_clipNear(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DOrthographicCamera::m_clipNear'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipNear', value, int, float)
+    #  writes the data member float QQuick3DOrthographicCamera::m_clipNear
+    self.uglySide.call(
+        'ritual_set_26QQuick3DOrthographicCamera10m_clipNear', value,
+    )
+
+  @m_clipFar.SET
+  def _setM_clipFar(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DOrthographicCamera::m_clipFar'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_clipFar', value, int, float)
+    #  writes the data member float QQuick3DOrthographicCamera::m_clipFar
+    self.uglySide.call(
+        'ritual_set_26QQuick3DOrthographicCamera9m_clipFar', value,
+    )
+
+  @m_horizontalMagnification.SET
+  def _setM_horizontalMagnification(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DOrthographicCamera::m_horizontalMagnification'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_horizontalMagnification', value, int, float)
+    #  writes the data member float
+    #      QQuick3DOrthographicCamera::m_horizontalMagnification
+    self.uglySide.call(
+        'ritual_set_26QQuick3DOrthographicCamera25m_horizontalMagnification',
+        value,
+    )
+
+  @m_verticalMagnification.SET
+  def _setM_verticalMagnification(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DOrthographicCamera::m_verticalMagnification'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalMagnification', value, int, float)
+    #  writes the data member float
+    #      QQuick3DOrthographicCamera::m_verticalMagnification
+    self.uglySide.call(
+        'ritual_set_26QQuick3DOrthographicCamera23m_verticalMagnification',
+        value,
+    )
 
   @overload(float)
   def setClipNear(self, clipNear: float) -> None:

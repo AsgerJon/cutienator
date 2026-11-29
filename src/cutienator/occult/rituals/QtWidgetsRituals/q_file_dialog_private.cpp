@@ -1273,3 +1273,300 @@ void ritual_own_ZN18QFileDialogPrivate10helperDoneEN7QDialog10DialogCodeEP21QPla
 
 #endif  // QT_CONFIG(filedialog)
 #endif  // QT_CONFIG(filedialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filedialog)
+#if QT_CONFIG(filedialog)
+#include <QtCore/qbytearray.h>
+
+#if QT_CONFIG(proxymodel)
+//  reads the data member QAbstractProxyModel *
+//      QFileDialogPrivate::proxyModel
+extern "C" Q_DECL_EXPORT
+QAbstractProxyModel *ritual_get_18QFileDialogPrivate10proxyModel(
+    QFileDialogPrivate *self) {
+  return self->proxyModel;
+}
+#endif  // QT_CONFIG(proxymodel)
+
+#if QT_CONFIG(proxymodel)
+//  writes the data member QAbstractProxyModel *
+//      QFileDialogPrivate::proxyModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate10proxyModel(
+    QFileDialogPrivate *self,
+    QAbstractProxyModel *value) {
+  self->proxyModel = value;
+}
+#endif  // QT_CONFIG(proxymodel)
+
+//  reads the data member QStringList QFileDialogPrivate::watching
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18QFileDialogPrivate8watching(
+    QFileDialogPrivate *self) {
+  return &self->watching;
+}
+
+//  writes the data member QStringList QFileDialogPrivate::watching
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate8watching(
+    QFileDialogPrivate *self,
+    const QList<QString> *value) {
+  self->watching = *value;
+}
+
+//  reads the data member QFileSystemModel * QFileDialogPrivate::model
+extern "C" Q_DECL_EXPORT
+QFileSystemModel *ritual_get_18QFileDialogPrivate5model(
+    QFileDialogPrivate *self) {
+  return self->model;
+}
+
+//  writes the data member QFileSystemModel * QFileDialogPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate5model(
+    QFileDialogPrivate *self,
+    QFileSystemModel *value) {
+  self->model = value;
+}
+
+#if QT_CONFIG(fscompleter)
+//  reads the data member QFSCompleter * QFileDialogPrivate::completer
+extern "C" Q_DECL_EXPORT
+QFSCompleter *ritual_get_18QFileDialogPrivate9completer(
+    QFileDialogPrivate *self) {
+  return self->completer;
+}
+#endif  // QT_CONFIG(fscompleter)
+
+#if QT_CONFIG(fscompleter)
+//  writes the data member QFSCompleter * QFileDialogPrivate::completer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate9completer(
+    QFileDialogPrivate *self,
+    QFSCompleter *value) {
+  self->completer = value;
+}
+#endif  // QT_CONFIG(fscompleter)
+
+//  reads the data member QString QFileDialogPrivate::setWindowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QFileDialogPrivate14setWindowTitle(
+    QFileDialogPrivate *self) {
+  return new QString(self->setWindowTitle);
+}
+
+//  writes the data member QString QFileDialogPrivate::setWindowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate14setWindowTitle(
+    QFileDialogPrivate *self,
+    const QString *value) {
+  self->setWindowTitle = *value;
+}
+
+//  reads the data member QList<HistoryItem>
+//      QFileDialogPrivate::currentHistory
+extern "C" Q_DECL_EXPORT
+QList<QFileDialogPrivate::HistoryItem> *ritual_get_18QFileDialogPrivate14currentHistory(
+    QFileDialogPrivate *self) {
+  return &self->currentHistory;
+}
+
+//  writes the data member QList<HistoryItem>
+//      QFileDialogPrivate::currentHistory
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate14currentHistory(
+    QFileDialogPrivate *self,
+    const QList<QFileDialogPrivate::HistoryItem> *value) {
+  self->currentHistory = *value;
+}
+
+//  reads the data member int QFileDialogPrivate::currentHistoryLocation
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QFileDialogPrivate22currentHistoryLocation(
+    QFileDialogPrivate *self) {
+  return self->currentHistoryLocation;
+}
+
+//  writes the data member int QFileDialogPrivate::currentHistoryLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate22currentHistoryLocation(
+    QFileDialogPrivate *self,
+    int value) {
+  self->currentHistoryLocation = value;
+}
+
+//  reads the data member QAction * QFileDialogPrivate::renameAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18QFileDialogPrivate12renameAction(
+    QFileDialogPrivate *self) {
+  return self->renameAction;
+}
+
+//  writes the data member QAction * QFileDialogPrivate::renameAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate12renameAction(
+    QFileDialogPrivate *self,
+    QAction *value) {
+  self->renameAction = value;
+}
+
+//  reads the data member QAction * QFileDialogPrivate::deleteAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18QFileDialogPrivate12deleteAction(
+    QFileDialogPrivate *self) {
+  return self->deleteAction;
+}
+
+//  writes the data member QAction * QFileDialogPrivate::deleteAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate12deleteAction(
+    QFileDialogPrivate *self,
+    QAction *value) {
+  self->deleteAction = value;
+}
+
+//  reads the data member QAction * QFileDialogPrivate::showHiddenAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18QFileDialogPrivate16showHiddenAction(
+    QFileDialogPrivate *self) {
+  return self->showHiddenAction;
+}
+
+//  writes the data member QAction * QFileDialogPrivate::showHiddenAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate16showHiddenAction(
+    QFileDialogPrivate *self,
+    QAction *value) {
+  self->showHiddenAction = value;
+}
+
+//  reads the data member QAction * QFileDialogPrivate::newFolderAction
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_18QFileDialogPrivate15newFolderAction(
+    QFileDialogPrivate *self) {
+  return self->newFolderAction;
+}
+
+//  writes the data member QAction * QFileDialogPrivate::newFolderAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate15newFolderAction(
+    QFileDialogPrivate *self,
+    QAction *value) {
+  self->newFolderAction = value;
+}
+
+//  reads the data member bool QFileDialogPrivate::useDefaultCaption
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QFileDialogPrivate17useDefaultCaption(
+    QFileDialogPrivate *self) {
+  return self->useDefaultCaption;
+}
+
+//  writes the data member bool QFileDialogPrivate::useDefaultCaption
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate17useDefaultCaption(
+    QFileDialogPrivate *self,
+    bool value) {
+  self->useDefaultCaption = value;
+}
+
+//  reads the data member QString QFileDialogPrivate::acceptLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QFileDialogPrivate11acceptLabel(
+    QFileDialogPrivate *self) {
+  return new QString(self->acceptLabel);
+}
+
+//  writes the data member QString QFileDialogPrivate::acceptLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate11acceptLabel(
+    QFileDialogPrivate *self,
+    const QString *value) {
+  self->acceptLabel = *value;
+}
+
+//  reads the data member QByteArray
+//      QFileDialogPrivate::memberToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QFileDialogPrivate25memberToDisconnectOnClose(
+    QFileDialogPrivate *self) {
+  return &self->memberToDisconnectOnClose;
+}
+
+//  writes the data member QByteArray
+//      QFileDialogPrivate::memberToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate25memberToDisconnectOnClose(
+    QFileDialogPrivate *self,
+    const QByteArray *value) {
+  self->memberToDisconnectOnClose = *value;
+}
+
+//  reads the data member QByteArray
+//      QFileDialogPrivate::signalToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QFileDialogPrivate25signalToDisconnectOnClose(
+    QFileDialogPrivate *self) {
+  return &self->signalToDisconnectOnClose;
+}
+
+//  writes the data member QByteArray
+//      QFileDialogPrivate::signalToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate25signalToDisconnectOnClose(
+    QFileDialogPrivate *self,
+    const QByteArray *value) {
+  self->signalToDisconnectOnClose = *value;
+}
+
+//  reads the data member QByteArray QFileDialogPrivate::splitterState
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QFileDialogPrivate13splitterState(
+    QFileDialogPrivate *self) {
+  return &self->splitterState;
+}
+
+//  writes the data member QByteArray QFileDialogPrivate::splitterState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate13splitterState(
+    QFileDialogPrivate *self,
+    const QByteArray *value) {
+  self->splitterState = *value;
+}
+
+//  reads the data member QByteArray QFileDialogPrivate::headerData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QFileDialogPrivate10headerData(
+    QFileDialogPrivate *self) {
+  return &self->headerData;
+}
+
+//  writes the data member QByteArray QFileDialogPrivate::headerData
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate10headerData(
+    QFileDialogPrivate *self,
+    const QByteArray *value) {
+  self->headerData = *value;
+}
+
+//  reads the data member QList<QUrl> QFileDialogPrivate::sidebarUrls
+extern "C" Q_DECL_EXPORT
+QList<QUrl> *ritual_get_18QFileDialogPrivate11sidebarUrls(
+    QFileDialogPrivate *self) {
+  return &self->sidebarUrls;
+}
+
+//  writes the data member QList<QUrl> QFileDialogPrivate::sidebarUrls
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFileDialogPrivate11sidebarUrls(
+    QFileDialogPrivate *self,
+    const QList<QUrl> *value) {
+  self->sidebarUrls = *value;
+}
+
+#endif  // QT_CONFIG(filedialog)
+#endif  // QT_CONFIG(filedialog)

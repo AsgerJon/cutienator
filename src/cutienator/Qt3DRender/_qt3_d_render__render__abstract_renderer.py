@@ -94,6 +94,13 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     Qt3DRender::Render::AbstractRenderer::resourceAccessor() const': gives a
     type Python has no way to take yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 54 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -106,9 +113,9 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::AbstractRenderer.
   - Each name of Qt's Qt3DRender::Render::AbstractRenderer that has no cute
-    function yet, 'accessOpenGLTexture', 'preRenderingJobs', 'renderBinJobs',
-    'resourceAccessor', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    function yet, '__init__', 'accessOpenGLTexture', 'preRenderingJobs',
+    'renderBinJobs', 'resourceAccessor', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::AbstractRenderer, each a
@@ -1273,6 +1280,20 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'Qt3DRender::Render::AbstractRenderer::AbstractRenderer()': the
+    class is abstract, so C++ cannot make one, and the C++ class of ours does
+    not fill in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'Qt3DRender.Render.AbstractRenderer.__init__' has no cute function "
+        "yet. Qt's "
+        "'Qt3DRender::Render::AbstractRenderer::AbstractRenderer()': the "
+        "class is abstract, so C++ cannot make one, and the C++ class of "
+        "ours does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

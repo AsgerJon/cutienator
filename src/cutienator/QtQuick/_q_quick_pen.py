@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuickPen(QObject):
   so far, 12 names in all: 'metaObject', 'tr', 'width', 'setWidth', 'color',
   'setColor', 'pixelAligned', 'setPixelAligned', 'isValid', 'widthChanged',
   'colorChanged', 'pixelAlignedChanged'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickPen that Python can
+  read are attributes, 4 in all: 'm_width', 'm_color', 'm_aligned',
+  'm_valid'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +152,57 @@ class QQuickPen(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPen, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_width = Field()
+  m_color = Field()
+  m_aligned = Field()
+  m_valid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_width.GET
+  def _getM_width(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPen::m_width'.
+    """
+    #  reads the data member qreal QQuickPen::m_width
+    return self.uglySide.call('ritual_get_9QQuickPen7m_width')
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickPen::m_color' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickPen. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QQuickPen::m_color
+    address = self.uglySide.call('ritual_get_9QQuickPen7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_aligned.GET
+  def _getM_aligned(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPen::m_aligned'.
+    """
+    #  reads the data member bool QQuickPen::m_aligned
+    return self.uglySide.call('ritual_get_9QQuickPen9m_aligned')
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPen::m_valid'.
+    """
+    #  reads the data member bool QQuickPen::m_valid
+    return self.uglySide.call('ritual_get_9QQuickPen7m_valid')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -220,6 +269,51 @@ class QQuickPen(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_width.SET
+  def _setM_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPen::m_width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_width', value, int, float)
+    #  writes the data member qreal QQuickPen::m_width
+    self.uglySide.call('ritual_set_9QQuickPen7m_width', value)
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickPen::m_color'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickPen::m_color
+    self.uglySide.call('ritual_set_9QQuickPen7m_color', self._valueOf(value))
+
+  @m_aligned.SET
+  def _setM_aligned(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPen::m_aligned'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_aligned', value, bool)
+    #  writes the data member bool QQuickPen::m_aligned
+    self.uglySide.call('ritual_set_9QQuickPen9m_aligned', value)
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPen::m_valid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool QQuickPen::m_valid
+    self.uglySide.call('ritual_set_9QQuickPen7m_valid', value)
 
   @overload(float)
   def setWidth(self, w: float) -> None:

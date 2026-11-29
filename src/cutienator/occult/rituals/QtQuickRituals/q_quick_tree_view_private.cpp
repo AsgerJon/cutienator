@@ -1003,3 +1003,26 @@ void ritual_own_ZN21QQuickTreeViewPrivate15updateSelectionERK5QRectS2_(
 }
 
 #endif  // QT_CONFIG(quick_treeview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_treeview)
+
+//  reads the data member QVariant QQuickTreeViewPrivate::m_assignedModel
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_21QQuickTreeViewPrivate15m_assignedModel(
+    QQuickTreeViewPrivate *self) {
+  return &self->m_assignedModel;
+}
+
+//  writes the data member QVariant QQuickTreeViewPrivate::m_assignedModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTreeViewPrivate15m_assignedModel(
+    QQuickTreeViewPrivate *self,
+    const QVariant *value) {
+  self->m_assignedModel = *value;
+}
+
+#endif  // QT_CONFIG(quick_treeview)

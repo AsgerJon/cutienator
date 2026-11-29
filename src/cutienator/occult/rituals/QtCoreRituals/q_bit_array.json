@@ -70,6 +70,8 @@
     "ritual_ZeqRK9QBitArrayS1_": ["bool", "address", "address"],
     "ritual_ZneRK9QBitArrayS1_": ["bool", "address", "address"],
     "ritual_ZN9QBitArrayD1Ev": ["nothing", "address"],
-    "ritual_ZNO9QBitArray16inverted_inplaceEv": ["address", "address"]
+    "ritual_ZNO9QBitArray16inverted_inplaceEv": ["address", "address"],
+    "ritual_get_9QBitArray1d": ["address", "address"],
+    "ritual_set_9QBitArray1d": ["nothing", "address", "address"]
   }
 }

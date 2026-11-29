@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QDeclarativeMapLineProperties(QObject):
   Every function of Qt's QDeclarativeMapLineProperties that has a ritual and
   that Python can call so far, 8 names in all: 'metaObject', 'tr', 'color',
   'setColor', 'width', 'setWidth', 'widthChanged', 'colorChanged'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeMapLineProperties that Python can read are attributes, 2 in
+  all: 'width_', 'color_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -146,12 +150,44 @@ class QDeclarativeMapLineProperties(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeMapLineProperties, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  width_ = Field()
+  color_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width_.GET
+  def _getWidth_(self) -> float:
+    """
+    Reads Qt's data member 'qreal QDeclarativeMapLineProperties::width_'.
+    """
+    #  reads the data member qreal QDeclarativeMapLineProperties::width_
+    return self.uglySide.call(
+        'ritual_get_29QDeclarativeMapLineProperties6width_',
+    )
+
+  @color_.GET
+  def _getColor_(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QDeclarativeMapLineProperties::color_' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeMapLineProperties. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor QDeclarativeMapLineProperties::color_
+    address = self.uglySide.call(
+        'ritual_get_29QDeclarativeMapLineProperties6color_',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -210,6 +246,34 @@ class QDeclarativeMapLineProperties(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width_.SET
+  def _setWidth_(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QDeclarativeMapLineProperties::width_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('width_', value, int, float)
+    #  writes the data member qreal QDeclarativeMapLineProperties::width_
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeMapLineProperties6width_', value,
+    )
+
+  @color_.SET
+  def _setColor_(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QDeclarativeMapLineProperties::color_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color_', value, QColor)
+    #  writes the data member QColor QDeclarativeMapLineProperties::color_
+    self.uglySide.call(
+        'ritual_set_29QDeclarativeMapLineProperties6color_',
+        self._valueOf(value),
+    )
 
   @overload(QColor)
   def setColor(self, color: QColor) -> None:

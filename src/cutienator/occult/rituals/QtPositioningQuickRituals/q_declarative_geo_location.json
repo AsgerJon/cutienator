@@ -89,6 +89,15 @@
     ],
     "ritual_drop_QDeclarativeGeoLocation__QBindable_QVariantMap": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QDeclarativeGeoLocation_ptr": ["address"],
+    "ritual_list_add_QDeclarativeGeoLocation_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QDeclarativeGeoLocation_ptr": ["long long", "address"],
+    "ritual_list_at_QDeclarativeGeoLocation_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QDeclarativeGeoLocation_ptr": ["nothing", "address"]
   }
 }

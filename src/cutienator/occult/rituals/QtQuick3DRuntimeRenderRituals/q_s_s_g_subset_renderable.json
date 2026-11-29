@@ -10,6 +10,52 @@
       "address", "float", "unsigned int", "address", "address", "address",
       "address", "bool"
     ],
-    "ritual_ZNK20QSSGSubsetRenderable11getMaterialEv": ["address", "address"]
+    "ritual_ZNK20QSSGSubsetRenderable11getMaterialEv": ["address", "address"],
+    "ritual_get_20QSSGSubsetRenderable20reflectionProbeIndex": [
+      "int", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable20reflectionProbeIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSSGSubsetRenderable27distanceFromReflectionProbe": [
+      "float", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable27distanceFromReflectionProbe": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGSubsetRenderable19subsetLevelOfDetail": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable19subsetLevelOfDetail": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QSSGSubsetRenderable15reflectionProbe": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable15reflectionProbe": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGSubsetRenderable8renderer": ["address", "address"],
+    "ritual_set_20QSSGSubsetRenderable8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGSubsetRenderable12modelContext": ["address", "address"],
+    "ritual_get_20QSSGSubsetRenderable6subset": ["address", "address"],
+    "ritual_get_20QSSGSubsetRenderable14instanceBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable14instanceBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGSubsetRenderable7opacity": ["float", "address"],
+    "ritual_set_20QSSGSubsetRenderable7opacity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QSSGSubsetRenderable8material": ["address", "address"],
+    "ritual_get_20QSSGSubsetRenderable10firstImage": ["address", "address"],
+    "ritual_set_20QSSGSubsetRenderable10firstImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGSubsetRenderable6lights": ["address", "address"]
   }
 }

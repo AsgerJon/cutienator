@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,9 +52,10 @@ class QAccessibilityHintsPrivate(QObjectPrivate):
 
   Every function of Qt's QAccessibilityHintsPrivate that has a ritual and
   that Python can call so far, 4 names in all: 'q_func',
-  'updateContrastPreference', 'updateMotionPreference', 'get'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'updateContrastPreference', 'updateMotionPreference', 'get'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAccessibilityHintsPrivate that Python can read are attributes, 2 in all:
+  'm_contrastPreference', 'm_motionPreference'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +129,13 @@ class QAccessibilityHintsPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibilityHintsPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_contrastPreference = Field()
+  m_motionPreference = Field()
 
   #  Virtual Variables
 
@@ -133,9 +143,66 @@ class QAccessibilityHintsPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_contrastPreference.GET
+  def _getM_contrastPreference(self) -> Qt.ContrastPreference:
+    """
+    Reads Qt's data member 'Qt::ContrastPreference
+    QAccessibilityHintsPrivate::m_contrastPreference'.
+    """
+    #  reads the data member Qt::ContrastPreference
+    #      QAccessibilityHintsPrivate::m_contrastPreference
+    return Qt.ContrastPreference(self.uglySide.call(
+        'ritual_get_26QAccessibilityHintsPrivate20m_contrastPreference',
+    ))
+
+  @m_motionPreference.GET
+  def _getM_motionPreference(self) -> Qt.MotionPreference:
+    """
+    Reads Qt's data member 'Qt::MotionPreference
+    QAccessibilityHintsPrivate::m_motionPreference'.
+    """
+    #  reads the data member Qt::MotionPreference
+    #      QAccessibilityHintsPrivate::m_motionPreference
+    return Qt.MotionPreference(self.uglySide.call(
+        'ritual_get_26QAccessibilityHintsPrivate18m_motionPreference',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_contrastPreference.SET
+  def _setM_contrastPreference(self, value: Qt.ContrastPreference) -> None:
+    """
+    Writes Qt's data member 'Qt::ContrastPreference
+    QAccessibilityHintsPrivate::m_contrastPreference'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.ContrastPreference):
+      raise TypeException(
+          'm_contrastPreference', value, Qt.ContrastPreference)
+    #  writes the data member Qt::ContrastPreference
+    #      QAccessibilityHintsPrivate::m_contrastPreference
+    self.uglySide.call(
+        'ritual_set_26QAccessibilityHintsPrivate20m_contrastPreference',
+        value.value,
+    )
+
+  @m_motionPreference.SET
+  def _setM_motionPreference(self, value: Qt.MotionPreference) -> None:
+    """
+    Writes Qt's data member 'Qt::MotionPreference
+    QAccessibilityHintsPrivate::m_motionPreference'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.MotionPreference):
+      raise TypeException('m_motionPreference', value, Qt.MotionPreference)
+    #  writes the data member Qt::MotionPreference
+    #      QAccessibilityHintsPrivate::m_motionPreference
+    self.uglySide.call(
+        'ritual_set_26QAccessibilityHintsPrivate18m_motionPreference',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +215,21 @@ class QAccessibilityHintsPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAccessibilityHintsPrivate::QAccessibilityHintsPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibilityhintsprivate.html
+    """
+    #  QAccessibilityHintsPrivate::QAccessibilityHintsPrivate()
+    self._noteCreation(QAccessibilityHintsPrivate, lambda: Rituals.call(
+        'ritual_ZN26QAccessibilityHintsPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

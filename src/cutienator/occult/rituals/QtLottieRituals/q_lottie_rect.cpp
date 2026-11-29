@@ -396,3 +396,22 @@ QPainterPath *ritual_own_ZNK11QLottieRect12fallbackPathEv(
     const QLottieRect *self) {
   return new QPainterPath(self->QLottieRect::fallbackPath());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLottieSpatialProperty QLottieRect::m_position
+extern "C" Q_DECL_EXPORT
+QLottieSpatialProperty *ritual_get_11QLottieRect10m_position(
+    QLottieRect *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QLottieSpatialProperty QLottieRect::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieRect10m_position(
+    QLottieRect *self,
+    const QLottieSpatialProperty *value) {
+  self->m_position = *value;
+}

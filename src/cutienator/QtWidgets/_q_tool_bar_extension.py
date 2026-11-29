@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -51,7 +53,9 @@ class QToolBarExtension(QToolButton):
   Every function of Qt's QToolBarExtension that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'paintEvent', 'sizeHint',
   'setOrientation', 'event'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QToolBarExtension that Python can read are attributes, 1 in all:
+  'm_orientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,29 @@ class QToolBarExtension(QToolButton):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarExtension, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_orientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QToolBarExtension::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation QToolBarExtension::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_17QToolBarExtension13m_orientation',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -155,6 +176,21 @@ class QToolBarExtension(QToolButton):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QToolBarExtension::m_orientation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QToolBarExtension::m_orientation
+    self.uglySide.call(
+        'ritual_set_17QToolBarExtension13m_orientation', value.value,
+    )
 
   @overload(Qt.Orientation)
   def setOrientation(self, o: Qt.Orientation) -> None:

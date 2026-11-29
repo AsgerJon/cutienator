@@ -8,6 +8,7 @@
     "ritual_ZN22QSocketNotifierSetUNIXC1Ev": ["address"],
     "ritual_ZNK22QSocketNotifierSetUNIX7isEmptyEv": ["bool", "address"],
     "ritual_ZNK22QSocketNotifierSetUNIX6eventsEv": ["short", "address"],
-    "ritual_ZN22QSocketNotifierSetUNIXD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSocketNotifierSetUNIXD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSocketNotifierSetUNIXC1ERKS_": ["address", "address"]
   }
 }

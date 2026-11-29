@@ -11,13 +11,16 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
 else:
@@ -25,6 +28,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QScxmlEvent(CuteMixin, metaclass=MetaCute):
@@ -44,7 +51,9 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   'sendId', 'setSendId', 'origin', 'setOrigin', 'originType',
   'setOriginType', 'invokeId', 'setInvokeId', 'delay', 'setDelay', 'clear',
   'data', 'setData', 'isErrorEvent', 'errorMessage', 'setErrorMessage'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QScxmlEvent that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +120,28 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QScxmlEventPrivate]:
+    """
+    Reads Qt's data member 'QScxmlEventPrivate * QScxmlEvent::d'.
+    """
+    #  reads the data member QScxmlEventPrivate * QScxmlEvent::d
+    address = self.uglySide.call('ritual_get_11QScxmlEvent1d')
+    from . import QScxmlEventPrivate
+    return QScxmlEventPrivate._cuteAt(address)
 
   def name(self) -> str:
     """
@@ -280,6 +305,18 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QScxmlEventPrivate) -> None:
+    """
+    Writes Qt's data member 'QScxmlEventPrivate * QScxmlEvent::d'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QScxmlEventPrivate
+    if not isinstance(value, (QScxmlEventPrivate, NoneType)):
+      raise TypeException('d', value, QScxmlEventPrivate, NoneType)
+    #  writes the data member QScxmlEventPrivate * QScxmlEvent::d
+    self.uglySide.call('ritual_set_11QScxmlEvent1d', self._addressOf(value))
+
   @overload(str)
   def setName(self, name: str) -> None:
     """
@@ -425,6 +462,17 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QScxmlEvent:
+    """
+    Gives a new QScxmlEvent made by Qt's copy constructor: a C++ QScxmlEvent
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QScxmlEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QScxmlEvent:
+    """As '__copy__': C++ copies a QScxmlEvent whole."""
+    return QScxmlEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -501,3 +549,16 @@ class QScxmlEvent(CuteMixin, metaclass=MetaCute):
         "'QScxmlEvent.setEventType' has no cute function yet. Qt's 'void "
         "QScxmlEvent::setEventType(const EventType &type)': names "
         "'QScxmlEvent::EventType', which has no cute class yet.")
+
+
+#  Qt's 'QList<QScxmlEvent *>': the list of QScxmlEvent, which
+#  'QList[QScxmlEvent]' gives. It is made here, so that there is one as soon
+#  as there can be a QScxmlEvent.
+QList.createKind(
+    QScxmlEvent, 'address',
+    make='ritual_list_make_QScxmlEvent_ptr',
+    add='ritual_list_add_QScxmlEvent_ptr',
+    size='ritual_list_size_QScxmlEvent_ptr',
+    at='ritual_list_at_QScxmlEvent_ptr',
+    drop='ritual_list_drop_QScxmlEvent_ptr',
+)

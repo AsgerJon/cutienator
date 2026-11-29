@@ -505,6 +505,17 @@ class QSqlRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSqlRecord:
+    """
+    Gives a new QSqlRecord made by Qt's copy constructor: a C++ QSqlRecord of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QSqlRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QSqlRecord:
+    """As '__copy__': C++ copies a QSqlRecord whole."""
+    return QSqlRecord(self)
+
   @overload(THIS)
   def __eq__(self, other: QSqlRecord) -> bool:
     """

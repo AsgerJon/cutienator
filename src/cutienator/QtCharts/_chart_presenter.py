@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -84,7 +86,13 @@ class ChartPresenter(QObject):
   'glSetUseWidget', 'createBackgroundItem', 'createPlotAreaBackgroundItem',
   'createTitleItem', 'handleSeriesAdded', 'handleSeriesRemoved',
   'handleAxisAdded', 'handleAxisRemoved', 'plotAreaChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  ChartPresenter that Python can read are attributes, 19 in all: 'm_chart',
+  'm_chartItems', 'm_axisItems', 'm_series', 'm_axes', 'm_options',
+  'm_animationDuration', 'm_animationCurve', 'm_state', 'm_statePoint',
+  'm_layout', 'm_background', 'm_plotAreaBackground', 'm_title', 'm_rect',
+  'm_localizeNumbers', 'm_locale', 'm_glUseWidget', 'm_fixedRect'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -325,12 +333,256 @@ class ChartPresenter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ChartPresenter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_chart = Field()
+  m_chartItems = Field()
+  m_axisItems = Field()
+  m_series = Field()
+  m_axes = Field()
+  m_options = Field()
+  m_animationDuration = Field()
+  m_animationCurve = Field()
+  m_state = Field()
+  m_statePoint = Field()
+  m_layout = Field()
+  m_background = Field()
+  m_plotAreaBackground = Field()
+  m_title = Field()
+  m_rect = Field()
+  m_localizeNumbers = Field()
+  m_locale = Field()
+  m_glUseWidget = Field()
+  m_fixedRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_chart.GET
+  def _getM_chart(self) -> Optional[QChart]:
+    """
+    Reads Qt's data member 'QChart * ChartPresenter::m_chart'.
+    """
+    #  reads the data member QChart * ChartPresenter::m_chart
+    address = self.uglySide.call('ritual_get_14ChartPresenter7m_chart')
+    return QChart._cuteAt(address)
+
+  @m_chartItems.GET
+  def _getM_chartItems(self) -> QList[ChartItem]:
+    """
+    Reads Qt's data member 'QList<ChartItem *> ChartPresenter::m_chartItems'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this ChartPresenter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<ChartItem *> ChartPresenter::m_chartItems
+    address = self.uglySide.call('ritual_get_14ChartPresenter12m_chartItems')
+    from . import ChartItem
+    return QList[ChartItem]._cuteInside(address, self)
+
+  @m_axisItems.GET
+  def _getM_axisItems(self) -> QList[ChartAxisElement]:
+    """
+    Reads Qt's data member 'QList<ChartAxisElement *>
+    ChartPresenter::m_axisItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this ChartPresenter.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChartAxisElement *>
+    #      ChartPresenter::m_axisItems
+    address = self.uglySide.call('ritual_get_14ChartPresenter11m_axisItems')
+    from . import ChartAxisElement
+    return QList[ChartAxisElement]._cuteInside(address, self)
+
+  @m_series.GET
+  def _getM_series(self) -> QList[QAbstractSeries]:
+    """
+    Reads Qt's data member 'QList<QAbstractSeries *>
+    ChartPresenter::m_series' in place: what it gives stands for the member
+    itself, and a change made through it changes this ChartPresenter. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractSeries *>
+    #      ChartPresenter::m_series
+    address = self.uglySide.call('ritual_get_14ChartPresenter8m_series')
+    from . import QAbstractSeries
+    return QList[QAbstractSeries]._cuteInside(address, self)
+
+  @m_axes.GET
+  def _getM_axes(self) -> QList[QAbstractAxis]:
+    """
+    Reads Qt's data member 'QList<QAbstractAxis *> ChartPresenter::m_axes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ChartPresenter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QAbstractAxis *> ChartPresenter::m_axes
+    address = self.uglySide.call('ritual_get_14ChartPresenter6m_axes')
+    from . import QAbstractAxis
+    return QList[QAbstractAxis]._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> QChart.AnimationOptions:
+    """
+    Reads Qt's data member 'QChart::AnimationOptions
+    ChartPresenter::m_options'.
+    """
+    #  reads the data member QChart::AnimationOptions
+    #      ChartPresenter::m_options
+    return QChart.AnimationOptions(self.uglySide.call(
+        'ritual_get_14ChartPresenter9m_options',
+    ))
+
+  @m_animationDuration.GET
+  def _getM_animationDuration(self) -> int:
+    """
+    Reads Qt's data member 'int ChartPresenter::m_animationDuration'.
+    """
+    #  reads the data member int ChartPresenter::m_animationDuration
+    return self.uglySide.call(
+        'ritual_get_14ChartPresenter19m_animationDuration',
+    )
+
+  @m_animationCurve.GET
+  def _getM_animationCurve(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve ChartPresenter::m_animationCurve' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this ChartPresenter. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QEasingCurve ChartPresenter::m_animationCurve
+    address = self.uglySide.call(
+        'ritual_get_14ChartPresenter16m_animationCurve',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'ChartPresenter::State ChartPresenter::m_state'.
+    """
+    #  reads the data member State ChartPresenter::m_state
+    return ChartPresenter.State(self.uglySide.call(
+        'ritual_get_14ChartPresenter7m_state',
+    ))
+
+  @m_statePoint.GET
+  def _getM_statePoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF ChartPresenter::m_statePoint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this ChartPresenter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF ChartPresenter::m_statePoint
+    address = self.uglySide.call('ritual_get_14ChartPresenter12m_statePoint')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[AbstractChartLayout]:
+    """
+    Reads Qt's data member 'AbstractChartLayout * ChartPresenter::m_layout'.
+    """
+    #  reads the data member AbstractChartLayout * ChartPresenter::m_layout
+    address = self.uglySide.call('ritual_get_14ChartPresenter8m_layout')
+    from . import AbstractChartLayout
+    return AbstractChartLayout._cuteAt(address)
+
+  @m_background.GET
+  def _getM_background(self) -> Optional[ChartBackground]:
+    """
+    Reads Qt's data member 'ChartBackground * ChartPresenter::m_background'.
+    """
+    #  reads the data member ChartBackground * ChartPresenter::m_background
+    address = self.uglySide.call('ritual_get_14ChartPresenter12m_background')
+    from . import ChartBackground
+    return ChartBackground._cuteAt(address)
+
+  @m_plotAreaBackground.GET
+  def _getM_plotAreaBackground(self) -> Optional[QAbstractGraphicsShapeItem]:
+    """
+    Reads Qt's data member 'QAbstractGraphicsShapeItem *
+    ChartPresenter::m_plotAreaBackground'.
+    """
+    #  reads the data member QAbstractGraphicsShapeItem *
+    #      ChartPresenter::m_plotAreaBackground
+    address = self.uglySide.call(
+        'ritual_get_14ChartPresenter20m_plotAreaBackground',
+    )
+    from ..QtWidgets import QAbstractGraphicsShapeItem
+    return QAbstractGraphicsShapeItem._cuteAt(address)
+
+  @m_title.GET
+  def _getM_title(self) -> Optional[ChartTitle]:
+    """
+    Reads Qt's data member 'ChartTitle * ChartPresenter::m_title'.
+    """
+    #  reads the data member ChartTitle * ChartPresenter::m_title
+    address = self.uglySide.call('ritual_get_14ChartPresenter7m_title')
+    from . import ChartTitle
+    return ChartTitle._cuteAt(address)
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF ChartPresenter::m_rect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this ChartPresenter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF ChartPresenter::m_rect
+    address = self.uglySide.call('ritual_get_14ChartPresenter6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_localizeNumbers.GET
+  def _getM_localizeNumbers(self) -> bool:
+    """
+    Reads Qt's data member 'bool ChartPresenter::m_localizeNumbers'.
+    """
+    #  reads the data member bool ChartPresenter::m_localizeNumbers
+    return self.uglySide.call(
+        'ritual_get_14ChartPresenter17m_localizeNumbers',
+    )
+
+  @m_locale.GET
+  def _getM_locale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale ChartPresenter::m_locale' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this ChartPresenter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLocale ChartPresenter::m_locale
+    address = self.uglySide.call('ritual_get_14ChartPresenter8m_locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @m_glUseWidget.GET
+  def _getM_glUseWidget(self) -> bool:
+    """
+    Reads Qt's data member 'bool ChartPresenter::m_glUseWidget'.
+    """
+    #  reads the data member bool ChartPresenter::m_glUseWidget
+    return self.uglySide.call('ritual_get_14ChartPresenter13m_glUseWidget')
+
+  @m_fixedRect.GET
+  def _getM_fixedRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF ChartPresenter::m_fixedRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this ChartPresenter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF ChartPresenter::m_fixedRect
+    address = self.uglySide.call('ritual_get_14ChartPresenter11m_fixedRect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -726,6 +978,284 @@ class ChartPresenter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_chart.SET
+  def _setM_chart(self, value: QChart) -> None:
+    """
+    Writes Qt's data member 'QChart * ChartPresenter::m_chart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QChart, NoneType)):
+      raise TypeException('m_chart', value, QChart, NoneType)
+    #  writes the data member QChart * ChartPresenter::m_chart
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter7m_chart', self._addressOf(value),
+    )
+
+  @m_chartItems.SET
+  def _setM_chartItems(self, value: QList[ChartItem]) -> None:
+    """
+    Writes Qt's data member 'QList<ChartItem *>
+    ChartPresenter::m_chartItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ChartItem
+    if isinstance(value, (list, tuple)):
+      value = QList[ChartItem](value)
+    if not isinstance(value, QList[ChartItem]):
+      raise TypeException('m_chartItems', value, QList[ChartItem])
+    #  writes the data member QList<ChartItem *> ChartPresenter::m_chartItems
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter12m_chartItems', self._valueOf(value),
+    )
+
+  @m_axisItems.SET
+  def _setM_axisItems(self, value: QList[ChartAxisElement]) -> None:
+    """
+    Writes Qt's data member 'QList<ChartAxisElement *>
+    ChartPresenter::m_axisItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import ChartAxisElement
+    if isinstance(value, (list, tuple)):
+      value = QList[ChartAxisElement](value)
+    if not isinstance(value, QList[ChartAxisElement]):
+      raise TypeException('m_axisItems', value, QList[ChartAxisElement])
+    #  writes the data member QList<ChartAxisElement *>
+    #      ChartPresenter::m_axisItems
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter11m_axisItems', self._valueOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QList[QAbstractSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractSeries *>
+    ChartPresenter::m_series'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QAbstractSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractSeries](value)
+    if not isinstance(value, QList[QAbstractSeries]):
+      raise TypeException('m_series', value, QList[QAbstractSeries])
+    #  writes the data member QList<QAbstractSeries *>
+    #      ChartPresenter::m_series
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter8m_series', self._valueOf(value),
+    )
+
+  @m_axes.SET
+  def _setM_axes(self, value: QList[QAbstractAxis]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAxis *> ChartPresenter::m_axes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAxis
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAxis](value)
+    if not isinstance(value, QList[QAbstractAxis]):
+      raise TypeException('m_axes', value, QList[QAbstractAxis])
+    #  writes the data member QList<QAbstractAxis *> ChartPresenter::m_axes
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter6m_axes', self._valueOf(value),
+    )
+
+  @m_options.SET
+  def _setM_options(self, value: QChart.AnimationOptions) -> None:
+    """
+    Writes Qt's data member 'QChart::AnimationOptions
+    ChartPresenter::m_options'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QChart.AnimationOptions):
+      raise TypeException('m_options', value, QChart.AnimationOptions)
+    #  writes the data member QChart::AnimationOptions
+    #      ChartPresenter::m_options
+    self.uglySide.call('ritual_set_14ChartPresenter9m_options', value.value)
+
+  @m_animationDuration.SET
+  def _setM_animationDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ChartPresenter::m_animationDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_animationDuration', value, int)
+    #  writes the data member int ChartPresenter::m_animationDuration
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter19m_animationDuration', value,
+    )
+
+  @m_animationCurve.SET
+  def _setM_animationCurve(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve ChartPresenter::m_animationCurve'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('m_animationCurve', value, QEasingCurve)
+    #  writes the data member QEasingCurve ChartPresenter::m_animationCurve
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter16m_animationCurve',
+        self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'ChartPresenter::State ChartPresenter::m_state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ChartPresenter.State):
+      raise TypeException('m_state', value, ChartPresenter.State)
+    #  writes the data member State ChartPresenter::m_state
+    self.uglySide.call('ritual_set_14ChartPresenter7m_state', value.value)
+
+  @m_statePoint.SET
+  def _setM_statePoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF ChartPresenter::m_statePoint'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_statePoint', value, QPointF)
+    #  writes the data member QPointF ChartPresenter::m_statePoint
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter12m_statePoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_layout.SET
+  def _setM_layout(self, value: AbstractChartLayout) -> None:
+    """
+    Writes Qt's data member 'AbstractChartLayout * ChartPresenter::m_layout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AbstractChartLayout
+    if not isinstance(value, (AbstractChartLayout, NoneType)):
+      raise TypeException('m_layout', value, AbstractChartLayout, NoneType)
+    #  writes the data member AbstractChartLayout * ChartPresenter::m_layout
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter8m_layout', self._addressOf(value),
+    )
+
+  @m_background.SET
+  def _setM_background(self, value: ChartBackground) -> None:
+    """
+    Writes Qt's data member 'ChartBackground * ChartPresenter::m_background'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartBackground
+    if not isinstance(value, (ChartBackground, NoneType)):
+      raise TypeException('m_background', value, ChartBackground, NoneType)
+    #  writes the data member ChartBackground * ChartPresenter::m_background
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter12m_background', self._addressOf(value),
+    )
+
+  @m_plotAreaBackground.SET
+  def _setM_plotAreaBackground(
+      self,
+      value: QAbstractGraphicsShapeItem,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstractGraphicsShapeItem *
+    ChartPresenter::m_plotAreaBackground'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QAbstractGraphicsShapeItem
+    if not isinstance(value, (QAbstractGraphicsShapeItem, NoneType)):
+      raise TypeException(
+          'm_plotAreaBackground', value, QAbstractGraphicsShapeItem, NoneType)
+    #  writes the data member QAbstractGraphicsShapeItem *
+    #      ChartPresenter::m_plotAreaBackground
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter20m_plotAreaBackground',
+        self._addressOf(value, 'QAbstractGraphicsShapeItem'),
+    )
+
+  @m_title.SET
+  def _setM_title(self, value: ChartTitle) -> None:
+    """
+    Writes Qt's data member 'ChartTitle * ChartPresenter::m_title'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import ChartTitle
+    if not isinstance(value, (ChartTitle, NoneType)):
+      raise TypeException('m_title', value, ChartTitle, NoneType)
+    #  writes the data member ChartTitle * ChartPresenter::m_title
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter7m_title', self._addressOf(value),
+    )
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF ChartPresenter::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF ChartPresenter::m_rect
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter6m_rect', self._valueOf(value),
+    )
+
+  @m_localizeNumbers.SET
+  def _setM_localizeNumbers(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ChartPresenter::m_localizeNumbers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_localizeNumbers', value, bool)
+    #  writes the data member bool ChartPresenter::m_localizeNumbers
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter17m_localizeNumbers', value,
+    )
+
+  @m_locale.SET
+  def _setM_locale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale ChartPresenter::m_locale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('m_locale', value, QLocale)
+    #  writes the data member QLocale ChartPresenter::m_locale
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter8m_locale', self._valueOf(value),
+    )
+
+  @m_glUseWidget.SET
+  def _setM_glUseWidget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ChartPresenter::m_glUseWidget'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_glUseWidget', value, bool)
+    #  writes the data member bool ChartPresenter::m_glUseWidget
+    self.uglySide.call('ritual_set_14ChartPresenter13m_glUseWidget', value)
+
+  @m_fixedRect.SET
+  def _setM_fixedRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF ChartPresenter::m_fixedRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_fixedRect', value, QRectF)
+    #  writes the data member QRectF ChartPresenter::m_fixedRect
+    self.uglySide.call(
+        'ritual_set_14ChartPresenter11m_fixedRect', self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setFixedGeometry(self, rect: QRectF) -> None:

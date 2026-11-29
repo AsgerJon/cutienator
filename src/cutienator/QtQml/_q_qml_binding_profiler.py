@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -51,7 +52,7 @@ class QQmlBindingProfiler(QQmlProfilerHelper):
   -----------
 
   No function of Qt's QQmlBindingProfiler yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,6 +116,18 @@ class QQmlBindingProfiler(QQmlProfilerHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlBindingProfiler:
+    """
+    Gives a new QQmlBindingProfiler made by Qt's copy constructor: a C++
+    QQmlBindingProfiler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlBindingProfiler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlBindingProfiler:
+    """As '__copy__': C++ copies a QQmlBindingProfiler whole."""
+    return QQmlBindingProfiler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +165,29 @@ class QQmlBindingProfiler(QQmlProfilerHelper):
     self._noteCreation(QQmlBindingProfiler, lambda: Rituals.call(
         'ritual_ZN19QQmlBindingProfilerC1EP12QQmlProfilerPN3QV48FunctionE',
         self._addressOf(profiler), self._addressOf(function),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlBindingProfiler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlBindingProfiler::QQmlBindingProfiler(const QQmlBindingProfiler
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlbindingprofiler.html#QQmlBindingProfiler
+
+    Parameters
+    ----------
+
+    other : QQmlBindingProfiler
+      Passed on as a value: Qt reads the C++ QQmlBindingProfiler, which stays
+      Python's own.
+    """
+    #  QQmlBindingProfiler::QQmlBindingProfiler(const QQmlBindingProfiler
+    #      &other)
+    self._noteCreation(QQmlBindingProfiler, lambda: Rituals.call(
+        'ritual_ZN19QQmlBindingProfilerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

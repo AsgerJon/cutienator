@@ -73,3 +73,256 @@ void ritual_ZN18QSSGRenderUserPass13resetCommandsEv(
     QSSGRenderUserPass *self) {
   self->resetCommands();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qcolor.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendershadercache_p.h>
+#include <QtGui/QtGui>
+#include <QtGui/6.12.0/QtGui/rhi/qrhi.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QSSGCommand *> QSSGRenderUserPass::commands
+extern "C" Q_DECL_EXPORT
+QList<QSSGCommand *> *ritual_get_18QSSGRenderUserPass8commands(
+    QSSGRenderUserPass *self) {
+  return &self->commands;
+}
+
+//  writes the data member QVector<QSSGCommand *>
+//      QSSGRenderUserPass::commands
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass8commands(
+    QSSGRenderUserPass *self,
+    const QList<QSSGCommand *> *value) {
+  self->commands = *value;
+}
+
+//  reads the data member QString QSSGRenderUserPass::key
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QSSGRenderUserPass3key(QSSGRenderUserPass *self) {
+  return new QString(self->key);
+}
+
+//  writes the data member QString QSSGRenderUserPass::key
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass3key(
+    QSSGRenderUserPass *self,
+    const QString *value) {
+  self->key = *value;
+}
+
+//  reads the data member QColor QSSGRenderUserPass::clearColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QSSGRenderUserPass10clearColor(
+    QSSGRenderUserPass *self) {
+  return &self->clearColor;
+}
+
+//  writes the data member QColor QSSGRenderUserPass::clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass10clearColor(
+    QSSGRenderUserPass *self,
+    const QColor *value) {
+  self->clearColor = *value;
+}
+
+//  reads the data member QRhiTextureRenderTarget::Flags
+//      QSSGRenderUserPass::renderTargetFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QSSGRenderUserPass17renderTargetFlags(
+    QSSGRenderUserPass *self) {
+  return static_cast<int>(self->renderTargetFlags.toInt());
+}
+
+//  writes the data member QRhiTextureRenderTarget::Flags
+//      QSSGRenderUserPass::renderTargetFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass17renderTargetFlags(
+    QSSGRenderUserPass *self,
+    int value) {
+  self->renderTargetFlags = QFlags<QRhiTextureRenderTarget::Flag>::fromInt(value);
+}
+
+//  reads the data member MaterialModes QSSGRenderUserPass::materialMode
+extern "C" Q_DECL_EXPORT
+QSSGRenderUserPass::MaterialModes ritual_get_18QSSGRenderUserPass12materialMode(
+    QSSGRenderUserPass *self) {
+  return self->materialMode;
+}
+
+//  writes the data member MaterialModes QSSGRenderUserPass::materialMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass12materialMode(
+    QSSGRenderUserPass *self,
+    QSSGRenderUserPass::MaterialModes value) {
+  self->materialMode = value;
+}
+
+//  reads the data member QSSGRenderGraphObject *
+//      QSSGRenderUserPass::overrideMaterial
+extern "C" Q_DECL_EXPORT
+QSSGRenderGraphObject *ritual_get_18QSSGRenderUserPass16overrideMaterial(
+    QSSGRenderUserPass *self) {
+  return self->overrideMaterial;
+}
+
+//  writes the data member QSSGRenderGraphObject *
+//      QSSGRenderUserPass::overrideMaterial
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass16overrideMaterial(
+    QSSGRenderUserPass *self,
+    QSSGRenderGraphObject *value) {
+  self->overrideMaterial = value;
+}
+
+//  reads the data member QSSGUserShaderAugmentation
+//      QSSGRenderUserPass::shaderAugmentation
+extern "C" Q_DECL_EXPORT
+QSSGUserShaderAugmentation *ritual_get_18QSSGRenderUserPass18shaderAugmentation(
+    QSSGRenderUserPass *self) {
+  return &self->shaderAugmentation;
+}
+
+//  writes the data member QSSGUserShaderAugmentation
+//      QSSGRenderUserPass::shaderAugmentation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass18shaderAugmentation(
+    QSSGRenderUserPass *self,
+    const QSSGUserShaderAugmentation *value) {
+  self->shaderAugmentation = *value;
+}
+
+//  reads the data member QRhiDepthStencilClearValue
+//      QSSGRenderUserPass::depthStencilClearValue
+extern "C" Q_DECL_EXPORT
+QRhiDepthStencilClearValue *ritual_get_18QSSGRenderUserPass22depthStencilClearValue(
+    QSSGRenderUserPass *self) {
+  return &self->depthStencilClearValue;
+}
+
+//  writes the data member QRhiDepthStencilClearValue
+//      QSSGRenderUserPass::depthStencilClearValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass22depthStencilClearValue(
+    QSSGRenderUserPass *self,
+    const QRhiDepthStencilClearValue *value) {
+  self->depthStencilClearValue = *value;
+}
+
+//  reads the data member PassModes QSSGRenderUserPass::passMode
+extern "C" Q_DECL_EXPORT
+QSSGRenderUserPass::PassModes ritual_get_18QSSGRenderUserPass8passMode(
+    QSSGRenderUserPass *self) {
+  return self->passMode;
+}
+
+//  writes the data member PassModes QSSGRenderUserPass::passMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass8passMode(
+    QSSGRenderUserPass *self,
+    QSSGRenderUserPass::PassModes value) {
+  self->passMode = value;
+}
+
+//  reads the data member Role QSSGRenderUserPass::role
+extern "C" Q_DECL_EXPORT
+QSSGRenderUserPass::Role ritual_get_18QSSGRenderUserPass4role(
+    QSSGRenderUserPass *self) {
+  return self->role;
+}
+
+//  writes the data member Role QSSGRenderUserPass::role
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass4role(
+    QSSGRenderUserPass *self,
+    QSSGRenderUserPass::Role value) {
+  self->role = value;
+}
+
+//  reads the data member FlagT QSSGRenderUserPass::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+QSSGRenderUserPass::FlagT ritual_get_18QSSGRenderUserPass12m_dirtyFlags(
+    QSSGRenderUserPass *self) {
+  return self->m_dirtyFlags;
+}
+
+//  writes the data member FlagT QSSGRenderUserPass::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass12m_dirtyFlags(
+    QSSGRenderUserPass *self,
+    QSSGRenderUserPass::FlagT value) {
+  self->m_dirtyFlags = value;
+}
+
+//  reads the data member State QSSGRenderUserPass::m_state
+extern "C" Q_DECL_EXPORT
+QSSGRenderUserPass::State ritual_get_18QSSGRenderUserPass7m_state(
+    QSSGRenderUserPass *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QSSGRenderUserPass::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass7m_state(
+    QSSGRenderUserPass *self,
+    QSSGRenderUserPass::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member quint32 QSSGRenderUserPass::m_dependencyIndex
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_18QSSGRenderUserPass17m_dependencyIndex(
+    QSSGRenderUserPass *self) {
+  return self->m_dependencyIndex;
+}
+
+//  writes the data member quint32 QSSGRenderUserPass::m_dependencyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QSSGRenderUserPass17m_dependencyIndex(
+    QSSGRenderUserPass *self,
+    quint32 value) {
+  self->m_dependencyIndex = value;
+}
+
+//  QList<QSSGRenderUserPass *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderUserPass *> *ritual_list_make_QSSGRenderUserPass_ptr() {
+  return new QList<QSSGRenderUserPass *>();
+}
+
+//  void QList<QSSGRenderUserPass *>::append(const QSSGRenderUserPass *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSSGRenderUserPass_ptr(
+    QList<QSSGRenderUserPass *> *self,
+    QSSGRenderUserPass *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSSGRenderUserPass *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSSGRenderUserPass_ptr(
+    const QList<QSSGRenderUserPass *> *self) {
+  return self->size();
+}
+
+//  const QSSGRenderUserPass * &QList<QSSGRenderUserPass *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSSGRenderUserPass *ritual_list_at_QSSGRenderUserPass_ptr(
+    const QList<QSSGRenderUserPass *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSSGRenderUserPass *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSSGRenderUserPass_ptr(
+    QList<QSSGRenderUserPass *> *self) {
+  delete self;
+}

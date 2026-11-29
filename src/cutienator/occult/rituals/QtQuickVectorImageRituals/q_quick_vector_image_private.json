@@ -11,6 +11,60 @@
     ],
     "ritual_take_QQuickVectorImagePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate10sourceFile": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate10sourceFile": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate8rootItem": ["address", "address"],
+    "ritual_set_24QQuickVectorImagePrivate8rootItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate8fillMode": ["int", "address"],
+    "ritual_set_24QQuickVectorImagePrivate8fillMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate21preferredRendererType": [
+      "int", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate21preferredRendererType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate19assumeTrustedSource": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate19assumeTrustedSource": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate13m_asyncShapes": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate13m_asyncShapes": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate12asynchronous": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate12asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate18retainWhileLoading": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate18retainWhileLoading": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate10animations": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickVectorImagePrivate10animations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickVectorImagePrivate9incubator": ["address", "address"],
+    "ritual_set_24QQuickVectorImagePrivate9incubator": [
+      "nothing", "address", "address"
     ]
   }
 }

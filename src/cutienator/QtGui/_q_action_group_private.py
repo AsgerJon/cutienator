@@ -15,16 +15,19 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
+from . import QActionGroup
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QAction, QActionGroup
+  from . import QAction
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -49,7 +52,10 @@ class QActionGroupPrivate(QObjectPrivate):
 
   Every function of Qt's QActionGroupPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'emitSignal'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QActionGroupPrivate that Python can read are attributes, 4 in all:
+  'actions', 'enabled', 'visible', 'exclusionPolicy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +132,15 @@ class QActionGroupPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QActionGroupPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  actions = Field()
+  enabled = Field()
+  visible = Field()
+  exclusionPolicy = Field()
 
   #  Virtual Variables
 
@@ -133,9 +148,104 @@ class QActionGroupPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @actions.GET
+  def _getActions(self) -> QList[QAction]:
+    """
+    Reads Qt's data member 'QList<QAction *> QActionGroupPrivate::actions' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QActionGroupPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QAction *> QActionGroupPrivate::actions
+    address = self.uglySide.call('ritual_get_19QActionGroupPrivate7actions')
+    from . import QAction
+    return QList[QAction]._cuteInside(address, self)
+
+  @enabled.GET
+  def _getEnabled(self) -> int:
+    """
+    Reads Qt's data member 'uint QActionGroupPrivate::enabled'.
+    """
+    #  reads the data member uint QActionGroupPrivate::enabled
+    return self.uglySide.call('ritual_get_19QActionGroupPrivate7enabled')
+
+  @visible.GET
+  def _getVisible(self) -> int:
+    """
+    Reads Qt's data member 'uint QActionGroupPrivate::visible'.
+    """
+    #  reads the data member uint QActionGroupPrivate::visible
+    return self.uglySide.call('ritual_get_19QActionGroupPrivate7visible')
+
+  @exclusionPolicy.GET
+  def _getExclusionPolicy(self) -> QActionGroup.ExclusionPolicy:
+    """
+    Reads Qt's data member 'QActionGroup::ExclusionPolicy
+    QActionGroupPrivate::exclusionPolicy'.
+    """
+    #  reads the data member QActionGroup::ExclusionPolicy
+    #      QActionGroupPrivate::exclusionPolicy
+    return QActionGroup.ExclusionPolicy(self.uglySide.call(
+        'ritual_get_19QActionGroupPrivate15exclusionPolicy',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @actions.SET
+  def _setActions(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QAction *> QActionGroupPrivate::actions'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('actions', value, QList[QAction])
+    #  writes the data member QList<QAction *> QActionGroupPrivate::actions
+    self.uglySide.call(
+        'ritual_set_19QActionGroupPrivate7actions', self._valueOf(value),
+    )
+
+  @enabled.SET
+  def _setEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QActionGroupPrivate::enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('enabled', value, int)
+    #  writes the data member uint QActionGroupPrivate::enabled
+    self.uglySide.call('ritual_set_19QActionGroupPrivate7enabled', value)
+
+  @visible.SET
+  def _setVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QActionGroupPrivate::visible'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visible', value, int)
+    #  writes the data member uint QActionGroupPrivate::visible
+    self.uglySide.call('ritual_set_19QActionGroupPrivate7visible', value)
+
+  @exclusionPolicy.SET
+  def _setExclusionPolicy(self, value: QActionGroup.ExclusionPolicy) -> None:
+    """
+    Writes Qt's data member 'QActionGroup::ExclusionPolicy
+    QActionGroupPrivate::exclusionPolicy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QActionGroup.ExclusionPolicy):
+      raise TypeException(
+          'exclusionPolicy', value, QActionGroup.ExclusionPolicy)
+    #  writes the data member QActionGroup::ExclusionPolicy
+    #      QActionGroupPrivate::exclusionPolicy
+    self.uglySide.call(
+        'ritual_set_19QActionGroupPrivate15exclusionPolicy', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -199,7 +309,6 @@ class QActionGroupPrivate(QObjectPrivate):
     """
     #  QActionGroup *QActionGroupPrivate::q_func()
     address = self.uglySide.call('ritual_ZN19QActionGroupPrivate6q_funcEv')
-    from . import QActionGroup
     return QActionGroup._cuteAt(address)
 
   @overload(Signal, QAction)

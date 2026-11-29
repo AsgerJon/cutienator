@@ -20,6 +20,42 @@
     ],
     "ritual_take_Qt3DCore_Quick_Quick3DEntityLoaderPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate9m_context": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_component": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate11m_component": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceComponent": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate17m_sourceComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_entity": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_entity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore5Quick26Quick3DEntityLoaderPrivate8m_status": [
+      "nothing", "address", "int"
     ]
   }
 }

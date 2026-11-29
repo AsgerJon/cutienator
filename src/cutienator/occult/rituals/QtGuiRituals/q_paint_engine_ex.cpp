@@ -1549,3 +1549,94 @@ bool ritual_own_ZNK14QPaintEngineEx22shouldDrawCachedGlyphsEP11QFontEngineRK10QT
     const QTransform *m) {
   return self->QPaintEngineEx::shouldDrawCachedGlyphs(fontEngine, *m);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qline.h>
+#include <QtGui/qpainter.h>
+#include <QtCore/qlist.h>
+
+//  void QPaintEngineEx::drawRects(const QList<QRect> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx9drawRectsEPK5QRecti(
+    QPaintEngineEx *self,
+    const QList<QRect> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPaintEngineEx::drawRects(const QList<QRectF> &rects)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx9drawRectsEPK6QRectFi(
+    QPaintEngineEx *self,
+    const QList<QRectF> *rects) {
+  self->drawRects(rects->constData(), int(rects->size()));
+}
+
+//  void QPaintEngineEx::drawLines(const QList<QLine> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx9drawLinesEPK5QLinei(
+    QPaintEngineEx *self,
+    const QList<QLine> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPaintEngineEx::drawLines(const QList<QLineF> &lines)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx9drawLinesEPK6QLineFi(
+    QPaintEngineEx *self,
+    const QList<QLineF> *lines) {
+  self->drawLines(lines->constData(), int(lines->size()));
+}
+
+//  void QPaintEngineEx::drawPoints(const QList<QPointF> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx10drawPointsEPK7QPointFi(
+    QPaintEngineEx *self,
+    const QList<QPointF> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPaintEngineEx::drawPoints(const QList<QPoint> &points)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx10drawPointsEPK6QPointi(
+    QPaintEngineEx *self,
+    const QList<QPoint> *points) {
+  self->drawPoints(points->constData(), int(points->size()));
+}
+
+//  void QPaintEngineEx::drawPolygon(const QList<QPointF> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE(
+    QPaintEngineEx *self,
+    const QList<QPointF> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QPaintEngineEx::drawPolygon(const QList<QPoint> &points,
+//      PolygonDrawMode mode)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx11drawPolygonEPK6QPointiN12QPaintEngine15PolygonDrawModeE(
+    QPaintEngineEx *self,
+    const QList<QPoint> *points,
+    QPaintEngine::PolygonDrawMode mode) {
+  self->drawPolygon(points->constData(), int(points->size()), mode);
+}
+
+//  void QPaintEngineEx::drawPixmapFragments(const
+//      QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+//      QFlags<QPainter::PixmapFragmentHint> hints)
+extern "C" Q_DECL_EXPORT
+void ritual_listed_ZN14QPaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE(
+    QPaintEngineEx *self,
+    const QList<QPainter::PixmapFragment> *fragments,
+    const QPixmap *pixmap,
+    int hints) {
+  self->drawPixmapFragments(
+      fragments->constData(), int(fragments->size()),
+      *pixmap,
+      QFlags<QPainter::PixmapFragmentHint>::fromInt(hints));
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QQuickTumblerView(QQuickItem):
   'delegateChanged', 'pathChanged', 'geometryChange', 'componentComplete',
   'itemChange', 'view', 'createView', 'updateFlickDeceleration',
   'updateView', 'updateModel'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickTumblerView that Python can read
+  are attributes, 6 in all: 'm_tumbler', 'm_model', 'm_delegate',
+  'm_pathView', 'm_listView', 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,92 @@ class QQuickTumblerView(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTumblerView, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_tumbler = Field()
+  m_model = Field()
+  m_delegate = Field()
+  m_pathView = Field()
+  m_listView = Field()
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tumbler.GET
+  def _getM_tumbler(self) -> Optional[QQuickTumbler]:
+    """
+    Reads Qt's data member 'QQuickTumbler * QQuickTumblerView::m_tumbler'.
+    """
+    #  reads the data member QQuickTumbler * QQuickTumblerView::m_tumbler
+    address = self.uglySide.call('ritual_get_17QQuickTumblerView9m_tumbler')
+    from ..QtQuickTemplates2 import QQuickTumbler
+    return QQuickTumbler._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickTumblerView::m_model' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTumblerView. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QQuickTumblerView::m_model
+    address = self.uglySide.call('ritual_get_17QQuickTumblerView7m_model')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickTumblerView::m_delegate'.
+    """
+    #  reads the data member QQmlComponent * QQuickTumblerView::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_17QQuickTumblerView10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_pathView.GET
+  def _getM_pathView(self) -> Optional[QQuickPathView]:
+    """
+    Reads Qt's data member 'QQuickPathView * QQuickTumblerView::m_pathView'.
+    """
+    #  reads the data member QQuickPathView * QQuickTumblerView::m_pathView
+    address = self.uglySide.call(
+        'ritual_get_17QQuickTumblerView10m_pathView',
+    )
+    from ..QtQuick import QQuickPathView
+    return QQuickPathView._cuteAt(address)
+
+  @m_listView.GET
+  def _getM_listView(self) -> Optional[QQuickListView]:
+    """
+    Reads Qt's data member 'QQuickListView * QQuickTumblerView::m_listView'.
+    """
+    #  reads the data member QQuickListView * QQuickTumblerView::m_listView
+    address = self.uglySide.call(
+        'ritual_get_17QQuickTumblerView10m_listView',
+    )
+    from ..QtQuick import QQuickListView
+    return QQuickListView._cuteAt(address)
+
+  @m_path.GET
+  def _getM_path(self) -> Optional[QQuickPath]:
+    """
+    Reads Qt's data member 'QQuickPath * QQuickTumblerView::m_path'.
+    """
+    #  reads the data member QQuickPath * QQuickTumblerView::m_path
+    address = self.uglySide.call('ritual_get_17QQuickTumblerView6m_path')
+    from ..QtQuick import QQuickPath
+    return QQuickPath._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -237,6 +321,90 @@ class QQuickTumblerView(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tumbler.SET
+  def _setM_tumbler(self, value: QQuickTumbler) -> None:
+    """
+    Writes Qt's data member 'QQuickTumbler * QQuickTumblerView::m_tumbler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickTumbler
+    if not isinstance(value, (QQuickTumbler, NoneType)):
+      raise TypeException('m_tumbler', value, QQuickTumbler, NoneType)
+    #  writes the data member QQuickTumbler * QQuickTumblerView::m_tumbler
+    self.uglySide.call(
+        'ritual_set_17QQuickTumblerView9m_tumbler', self._addressOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickTumblerView::m_model'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_model', value, QVariant)
+    #  writes the data member QVariant QQuickTumblerView::m_model
+    self.uglySide.call(
+        'ritual_set_17QQuickTumblerView7m_model', self._valueOf(value),
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickTumblerView::m_delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickTumblerView::m_delegate
+    self.uglySide.call(
+        'ritual_set_17QQuickTumblerView10m_delegate', self._addressOf(value),
+    )
+
+  @m_pathView.SET
+  def _setM_pathView(self, value: QQuickPathView) -> None:
+    """
+    Writes Qt's data member 'QQuickPathView * QQuickTumblerView::m_pathView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickPathView
+    if not isinstance(value, (QQuickPathView, NoneType)):
+      raise TypeException('m_pathView', value, QQuickPathView, NoneType)
+    #  writes the data member QQuickPathView * QQuickTumblerView::m_pathView
+    self.uglySide.call(
+        'ritual_set_17QQuickTumblerView10m_pathView', self._addressOf(value),
+    )
+
+  @m_listView.SET
+  def _setM_listView(self, value: QQuickListView) -> None:
+    """
+    Writes Qt's data member 'QQuickListView * QQuickTumblerView::m_listView'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickListView
+    if not isinstance(value, (QQuickListView, NoneType)):
+      raise TypeException('m_listView', value, QQuickListView, NoneType)
+    #  writes the data member QQuickListView * QQuickTumblerView::m_listView
+    self.uglySide.call(
+        'ritual_set_17QQuickTumblerView10m_listView', self._addressOf(value),
+    )
+
+  @m_path.SET
+  def _setM_path(self, value: QQuickPath) -> None:
+    """
+    Writes Qt's data member 'QQuickPath * QQuickTumblerView::m_path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickPath
+    if not isinstance(value, (QQuickPath, NoneType)):
+      raise TypeException('m_path', value, QQuickPath, NoneType)
+    #  writes the data member QQuickPath * QQuickTumblerView::m_path
+    self.uglySide.call(
+        'ritual_set_17QQuickTumblerView6m_path', self._addressOf(value),
+    )
 
   @overload(QVariant)
   def setModel(self, model: QVariant) -> None:

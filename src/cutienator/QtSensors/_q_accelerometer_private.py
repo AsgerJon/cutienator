@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from . import QSensorPrivate
+from . import QAccelerometer, QSensorPrivate
 
 
 class QAccelerometerPrivate(QSensorPrivate):
@@ -32,7 +34,9 @@ class QAccelerometerPrivate(QSensorPrivate):
   -----------
 
   No function of Qt's QAccelerometerPrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QAccelerometerPrivate
+  that Python can read are attributes, 1 in all: 'accelerationMode'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -64,6 +68,12 @@ class QAccelerometerPrivate(QSensorPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccelerometerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  accelerationMode = Field()
 
   #  Virtual Variables
 
@@ -71,9 +81,40 @@ class QAccelerometerPrivate(QSensorPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @accelerationMode.GET
+  def _getAccelerationMode(self) -> QAccelerometer.AccelerationMode:
+    """
+    Reads Qt's data member 'QAccelerometer::AccelerationMode
+    QAccelerometerPrivate::accelerationMode'.
+    """
+    #  reads the data member QAccelerometer::AccelerationMode
+    #      QAccelerometerPrivate::accelerationMode
+    return QAccelerometer.AccelerationMode(self.uglySide.call(
+        'ritual_get_21QAccelerometerPrivate16accelerationMode',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @accelerationMode.SET
+  def _setAccelerationMode(
+      self,
+      value: QAccelerometer.AccelerationMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAccelerometer::AccelerationMode
+    QAccelerometerPrivate::accelerationMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAccelerometer.AccelerationMode):
+      raise TypeException(
+          'accelerationMode', value, QAccelerometer.AccelerationMode)
+    #  writes the data member QAccelerometer::AccelerationMode
+    #      QAccelerometerPrivate::accelerationMode
+    self.uglySide.call(
+        'ritual_set_21QAccelerometerPrivate16accelerationMode', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,6 +11,8 @@
     "ritual_ZN21QQmlValueTypeProvider18constructValueTypeE9QMetaTypePK11QMetaObjectiPPv": [
       "address", "address", "address", "int", "address"
     ],
-    "ritual_ZN21QQmlValueTypeProviderD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlValueTypeProviderD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQmlValueTypeProviderC1Ev": ["address"],
+    "ritual_ZN21QQmlValueTypeProviderC1ERKS_": ["address", "address"]
   }
 }

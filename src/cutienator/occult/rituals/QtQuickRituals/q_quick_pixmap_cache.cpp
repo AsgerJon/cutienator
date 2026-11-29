@@ -295,3 +295,84 @@ bool ritual_take_QQuickPixmapCache(
     void *call) {
   return static_cast<CuteQQuickPixmapCache *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickPixmapData *
+//      QQuickPixmapCache::m_unreferencedPixmaps
+extern "C" Q_DECL_EXPORT
+QQuickPixmapData *ritual_get_17QQuickPixmapCache21m_unreferencedPixmaps(
+    QQuickPixmapCache *self) {
+  return self->m_unreferencedPixmaps;
+}
+
+//  writes the data member QQuickPixmapData *
+//      QQuickPixmapCache::m_unreferencedPixmaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPixmapCache21m_unreferencedPixmaps(
+    QQuickPixmapCache *self,
+    QQuickPixmapData *value) {
+  self->m_unreferencedPixmaps = value;
+}
+
+//  reads the data member QQuickPixmapData *
+//      QQuickPixmapCache::m_lastUnreferencedPixmap
+extern "C" Q_DECL_EXPORT
+QQuickPixmapData *ritual_get_17QQuickPixmapCache24m_lastUnreferencedPixmap(
+    QQuickPixmapCache *self) {
+  return self->m_lastUnreferencedPixmap;
+}
+
+//  writes the data member QQuickPixmapData *
+//      QQuickPixmapCache::m_lastUnreferencedPixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPixmapCache24m_lastUnreferencedPixmap(
+    QQuickPixmapCache *self,
+    QQuickPixmapData *value) {
+  self->m_lastUnreferencedPixmap = value;
+}
+
+//  reads the data member int QQuickPixmapCache::m_unreferencedCost
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickPixmapCache18m_unreferencedCost(
+    QQuickPixmapCache *self) {
+  return self->m_unreferencedCost;
+}
+
+//  writes the data member int QQuickPixmapCache::m_unreferencedCost
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPixmapCache18m_unreferencedCost(
+    QQuickPixmapCache *self,
+    int value) {
+  self->m_unreferencedCost = value;
+}
+
+//  reads the data member int QQuickPixmapCache::m_timerId
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickPixmapCache9m_timerId(QQuickPixmapCache *self) {
+  return self->m_timerId;
+}
+
+//  writes the data member int QQuickPixmapCache::m_timerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPixmapCache9m_timerId(
+    QQuickPixmapCache *self,
+    int value) {
+  self->m_timerId = value;
+}
+
+//  reads the data member bool QQuickPixmapCache::m_destroying
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPixmapCache12m_destroying(QQuickPixmapCache *self) {
+  return self->m_destroying;
+}
+
+//  writes the data member bool QQuickPixmapCache::m_destroying
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPixmapCache12m_destroying(
+    QQuickPixmapCache *self,
+    bool value) {
+  self->m_destroying = value;
+}

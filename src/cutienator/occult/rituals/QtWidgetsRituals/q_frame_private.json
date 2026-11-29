@@ -14,6 +14,34 @@
       "nothing", "address"
     ],
     "ritual_ZN13QFramePrivate4initEv": ["nothing", "address"],
-    "ritual_take_QFramePrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QFramePrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_13QFramePrivate5frect": ["address", "address"],
+    "ritual_set_13QFramePrivate5frect": ["nothing", "address", "address"],
+    "ritual_get_13QFramePrivate10frameStyle": ["int", "address"],
+    "ritual_set_13QFramePrivate10frameStyle": ["nothing", "address", "int"],
+    "ritual_get_13QFramePrivate9lineWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate9lineWidth": ["nothing", "address", "short"],
+    "ritual_get_13QFramePrivate12midLineWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate12midLineWidth": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_13QFramePrivate10frameWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate10frameWidth": ["nothing", "address", "short"],
+    "ritual_get_13QFramePrivate14leftFrameWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate14leftFrameWidth": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_13QFramePrivate15rightFrameWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate15rightFrameWidth": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_13QFramePrivate13topFrameWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate13topFrameWidth": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_13QFramePrivate16bottomFrameWidth": ["short", "address"],
+    "ritual_set_13QFramePrivate16bottomFrameWidth": [
+      "nothing", "address", "short"
+    ]
   }
 }

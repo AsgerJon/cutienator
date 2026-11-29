@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQuickPopupForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQuickPopupForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickPopupForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QQuickPopupForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QQuickPopupForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,59 @@ class QQuickPopupForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickPopupForeign:
+    """
+    Gives a new QQuickPopupForeign made by Qt's copy constructor: a C++
+    QQuickPopupForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickPopupForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickPopupForeign:
+    """As '__copy__': C++ copies a QQuickPopupForeign whole."""
+    return QQuickPopupForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPopupForeign::QQuickPopupForeign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpopupforeign.html#QQuickPopupForeign
+    """
+    #  QQuickPopupForeign::QQuickPopupForeign()
+    self._noteCreation(QQuickPopupForeign, lambda: Rituals.call(
+        'ritual_ZN18QQuickPopupForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickPopupForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickPopupForeign::QQuickPopupForeign(const QQuickPopupForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickpopupforeign.html#QQuickPopupForeign
+
+    Parameters
+    ----------
+
+    other : QQuickPopupForeign
+      Passed on as a value: Qt reads the C++ QQuickPopupForeign, which stays
+      Python's own.
+    """
+    #  QQuickPopupForeign::QQuickPopupForeign(const QQuickPopupForeign
+    #      &other)
+    self._noteCreation(QQuickPopupForeign, lambda: Rituals.call(
+        'ritual_ZN18QQuickPopupForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QQmlScriptStringForeignD1Ev(QQmlScriptStringForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlScriptStringForeign::QQmlScriptStringForeign()
+extern "C" Q_DECL_EXPORT
+QQmlScriptStringForeign *ritual_ZN23QQmlScriptStringForeignC1Ev() {
+  return new QQmlScriptStringForeign();
+}
+
+//  QQmlScriptStringForeign::QQmlScriptStringForeign(const
+//      QQmlScriptStringForeign &other)
+extern "C" Q_DECL_EXPORT
+QQmlScriptStringForeign *ritual_ZN23QQmlScriptStringForeignC1ERKS_(
+    const QQmlScriptStringForeign *other) {
+  return new QQmlScriptStringForeign(*other);
+}

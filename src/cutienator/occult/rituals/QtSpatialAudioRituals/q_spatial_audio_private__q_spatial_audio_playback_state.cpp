@@ -182,3 +182,49 @@ QAudioFormat *ritual_ZNK20QSpatialAudioPrivate26QSpatialAudioPlaybackState6forma
     const QSpatialAudioPrivate::QSpatialAudioPlaybackState *self) {
   return new QAudioFormat(self->format());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentSample
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState15m_currentSample(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self) {
+  return self->m_currentSample;
+}
+
+//  writes the data member int
+//      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentSample
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpatialAudioPrivate26QSpatialAudioPlaybackState15m_currentSample(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self,
+    int value) {
+  self->m_currentSample = value;
+}
+
+//  reads the data member int
+//      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState13m_currentLoop(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int
+//      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpatialAudioPrivate26QSpatialAudioPlaybackState13m_currentLoop(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member const QAudioBuffer
+//      QSpatialAudioPrivate::QSpatialAudioPlaybackState::m_buffer
+extern "C" Q_DECL_EXPORT
+QAudioBuffer *ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState8m_buffer(
+    QSpatialAudioPrivate::QSpatialAudioPlaybackState *self) {
+  return new QAudioBuffer(self->m_buffer);
+}

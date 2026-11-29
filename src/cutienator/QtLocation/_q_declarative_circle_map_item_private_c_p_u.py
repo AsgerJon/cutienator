@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QDeclarativeCircleMapItemPrivateCPU(QDeclarativeCircleMapItemPrivate):
   'onLinePropertiesChanged', 'markSourceDirtyAndUpdate', 'onMapSet',
   'onGeoGeometryChanged', 'onItemGeometryChanged', 'afterViewportChanged',
   'updatePolish', 'updateMapItemPaintNode', 'contains'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeCircleMapItemPrivateCPU that Python can read are attributes, 3
+  in all: 'm_shape', 'm_shapePath', 'm_painterPath'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +114,62 @@ class QDeclarativeCircleMapItemPrivateCPU(QDeclarativeCircleMapItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeCircleMapItemPrivateCPU, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_shape = Field()
+  m_shapePath = Field()
+  m_painterPath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shape.GET
+  def _getM_shape(self) -> Optional[QQuickShape]:
+    """
+    Reads Qt's data member 'QQuickShape *
+    QDeclarativeCircleMapItemPrivateCPU::m_shape'.
+    """
+    #  reads the data member QQuickShape *
+    #      QDeclarativeCircleMapItemPrivateCPU::m_shape
+    address = self.uglySide.call(
+        'ritual_get_35QDeclarativeCircleMapItemPrivateCPU7m_shape',
+    )
+    from ..QtQuickShapes import QQuickShape
+    return QQuickShape._cuteAt(address)
+
+  @m_shapePath.GET
+  def _getM_shapePath(self) -> Optional[QQuickShapePath]:
+    """
+    Reads Qt's data member 'QQuickShapePath *
+    QDeclarativeCircleMapItemPrivateCPU::m_shapePath'.
+    """
+    #  reads the data member QQuickShapePath *
+    #      QDeclarativeCircleMapItemPrivateCPU::m_shapePath
+    address = self.uglySide.call(
+        'ritual_get_35QDeclarativeCircleMapItemPrivateCPU11m_shapePath',
+    )
+    from ..QtQuickShapes import QQuickShapePath
+    return QQuickShapePath._cuteAt(address)
+
+  @m_painterPath.GET
+  def _getM_painterPath(self) -> Optional[QDeclarativeGeoMapPainterPath]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMapPainterPath *
+    QDeclarativeCircleMapItemPrivateCPU::m_painterPath'.
+    """
+    #  reads the data member QDeclarativeGeoMapPainterPath *
+    #      QDeclarativeCircleMapItemPrivateCPU::m_painterPath
+    address = self.uglySide.call(
+        'ritual_get_35QDeclarativeCircleMapItemPrivateCPU13m_painterPath',
+    )
+    from . import QDeclarativeGeoMapPainterPath
+    return QDeclarativeGeoMapPainterPath._cuteAt(address)
 
   @overload(QPointF)
   def contains(self, point: QPointF) -> bool:
@@ -146,6 +201,58 @@ class QDeclarativeCircleMapItemPrivateCPU(QDeclarativeCircleMapItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shape.SET
+  def _setM_shape(self, value: QQuickShape) -> None:
+    """
+    Writes Qt's data member 'QQuickShape *
+    QDeclarativeCircleMapItemPrivateCPU::m_shape'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickShapes import QQuickShape
+    if not isinstance(value, (QQuickShape, NoneType)):
+      raise TypeException('m_shape', value, QQuickShape, NoneType)
+    #  writes the data member QQuickShape *
+    #      QDeclarativeCircleMapItemPrivateCPU::m_shape
+    self.uglySide.call(
+        'ritual_set_35QDeclarativeCircleMapItemPrivateCPU7m_shape',
+        self._addressOf(value),
+    )
+
+  @m_shapePath.SET
+  def _setM_shapePath(self, value: QQuickShapePath) -> None:
+    """
+    Writes Qt's data member 'QQuickShapePath *
+    QDeclarativeCircleMapItemPrivateCPU::m_shapePath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickShapes import QQuickShapePath
+    if not isinstance(value, (QQuickShapePath, NoneType)):
+      raise TypeException('m_shapePath', value, QQuickShapePath, NoneType)
+    #  writes the data member QQuickShapePath *
+    #      QDeclarativeCircleMapItemPrivateCPU::m_shapePath
+    self.uglySide.call(
+        'ritual_set_35QDeclarativeCircleMapItemPrivateCPU11m_shapePath',
+        self._addressOf(value),
+    )
+
+  @m_painterPath.SET
+  def _setM_painterPath(self, value: QDeclarativeGeoMapPainterPath) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMapPainterPath *
+    QDeclarativeCircleMapItemPrivateCPU::m_painterPath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMapPainterPath
+    if not isinstance(value, (QDeclarativeGeoMapPainterPath, NoneType)):
+      raise TypeException(
+          'm_painterPath', value, QDeclarativeGeoMapPainterPath, NoneType)
+    #  writes the data member QDeclarativeGeoMapPainterPath *
+    #      QDeclarativeCircleMapItemPrivateCPU::m_painterPath
+    self.uglySide.call(
+        'ritual_set_35QDeclarativeCircleMapItemPrivateCPU13m_painterPath',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

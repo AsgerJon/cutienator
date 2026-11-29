@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,8 +53,9 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSGTextureReader that has a ritual and that Python
   can call so far, 3 names in all: 'read', 'isTexture',
-  'supportedFileFormats'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'supportedFileFormats'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSGTextureReader that Python can read
+  are attributes, 1 in all: 'm_reader'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +126,12 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGTextureReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_reader = Field()
 
   #  Virtual Variables
 
@@ -129,9 +139,34 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_reader.GET
+  def _getM_reader(self) -> Optional[QTextureFileReader]:
+    """
+    Reads Qt's data member 'QTextureFileReader * QSGTextureReader::m_reader'.
+    """
+    #  reads the data member QTextureFileReader * QSGTextureReader::m_reader
+    address = self.uglySide.call('ritual_get_16QSGTextureReader8m_reader')
+    from ..QtGui import QTextureFileReader
+    return QTextureFileReader._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_reader.SET
+  def _setM_reader(self, value: QTextureFileReader) -> None:
+    """
+    Writes Qt's data member 'QTextureFileReader *
+    QSGTextureReader::m_reader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QTextureFileReader
+    if not isinstance(value, (QTextureFileReader, NoneType)):
+      raise TypeException('m_reader', value, QTextureFileReader, NoneType)
+    #  writes the data member QTextureFileReader * QSGTextureReader::m_reader
+    self.uglySide.call(
+        'ritual_set_16QSGTextureReader8m_reader', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +175,18 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGTextureReader:
+    """
+    Gives a new QSGTextureReader made by Qt's copy constructor: a C++
+    QSGTextureReader of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSGTextureReader(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGTextureReader:
+    """As '__copy__': C++ copies a QSGTextureReader whole."""
+    return QSGTextureReader(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +225,27 @@ class QSGTextureReader(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSGTextureReader, lambda: Rituals.call(
         'ritual_ZN16QSGTextureReaderC1EP9QIODeviceRK7QString',
         self._addressOf(device), fileName,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGTextureReader) -> None:
+    """
+    Notes what was given, for Qt's 'QSGTextureReader::QSGTextureReader(const
+    QSGTextureReader &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgtexturereader.html#QSGTextureReader
+
+    Parameters
+    ----------
+
+    other : QSGTextureReader
+      Passed on as a value: Qt reads the C++ QSGTextureReader, which stays
+      Python's own.
+    """
+    #  QSGTextureReader::QSGTextureReader(const QSGTextureReader &other)
+    self._noteCreation(QSGTextureReader, lambda: Rituals.call(
+        'ritual_ZN16QSGTextureReaderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

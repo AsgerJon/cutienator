@@ -54,3 +54,91 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11SSAOMapPassD1Ev(SSAOMapPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgaosettings_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member const QSSGRhiRenderableTexture *
+//      SSAOMapPass::rhiDepthTexture
+extern "C" Q_DECL_EXPORT
+const QSSGRhiRenderableTexture *ritual_get_11SSAOMapPass15rhiDepthTexture(
+    SSAOMapPass *self) {
+  return self->rhiDepthTexture;
+}
+
+//  writes the data member const QSSGRhiRenderableTexture *
+//      SSAOMapPass::rhiDepthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SSAOMapPass15rhiDepthTexture(
+    SSAOMapPass *self,
+    const QSSGRhiRenderableTexture *value) {
+  self->rhiDepthTexture = value;
+}
+
+//  reads the data member const QSSGRenderCamera * SSAOMapPass::camera
+extern "C" Q_DECL_EXPORT
+const QSSGRenderCamera *ritual_get_11SSAOMapPass6camera(SSAOMapPass *self) {
+  return self->camera;
+}
+
+//  writes the data member const QSSGRenderCamera * SSAOMapPass::camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SSAOMapPass6camera(
+    SSAOMapPass *self,
+    const QSSGRenderCamera *value) {
+  self->camera = value;
+}
+
+//  reads the data member QSSGAmbientOcclusionSettings
+//      SSAOMapPass::aoSettings
+extern "C" Q_DECL_EXPORT
+QSSGAmbientOcclusionSettings *ritual_get_11SSAOMapPass10aoSettings(
+    SSAOMapPass *self) {
+  return &self->aoSettings;
+}
+
+//  writes the data member QSSGAmbientOcclusionSettings
+//      SSAOMapPass::aoSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SSAOMapPass10aoSettings(
+    SSAOMapPass *self,
+    const QSSGAmbientOcclusionSettings *value) {
+  self->aoSettings = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState SSAOMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_11SSAOMapPass2ps(
+    SSAOMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState SSAOMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SSAOMapPass2ps(
+    SSAOMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGRhiRenderableTexture *
+//      SSAOMapPass::rhiAoTexture
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_11SSAOMapPass12rhiAoTexture(
+    SSAOMapPass *self) {
+  return self->rhiAoTexture;
+}
+
+//  writes the data member QSSGRhiRenderableTexture *
+//      SSAOMapPass::rhiAoTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_11SSAOMapPass12rhiAoTexture(
+    SSAOMapPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->rhiAoTexture = value;
+}

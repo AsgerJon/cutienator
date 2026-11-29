@@ -412,6 +412,18 @@ class QOpcUaAddNodeItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaAddNodeItem:
+    """
+    Gives a new QOpcUaAddNodeItem made by Qt's copy constructor: a C++
+    QOpcUaAddNodeItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaAddNodeItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaAddNodeItem:
+    """As '__copy__': C++ copies a QOpcUaAddNodeItem whole."""
+    return QOpcUaAddNodeItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

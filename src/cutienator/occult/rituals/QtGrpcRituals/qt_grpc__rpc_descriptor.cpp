@@ -66,3 +66,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QtGrpc13RpcDescriptorD1Ev(QtGrpc::RpcDescriptor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlatin1stringview.h>
+
+//  QtGrpc::RpcDescriptor::RpcDescriptor()
+extern "C" Q_DECL_EXPORT
+QtGrpc::RpcDescriptor *ritual_ZN6QtGrpc13RpcDescriptorC1Ev() {
+  return new QtGrpc::RpcDescriptor();
+}
+
+//  QtGrpc::RpcDescriptor::RpcDescriptor(const QtGrpc::RpcDescriptor &other)
+extern "C" Q_DECL_EXPORT
+QtGrpc::RpcDescriptor *ritual_ZN6QtGrpc13RpcDescriptorC1ERKS0_(
+    const QtGrpc::RpcDescriptor *other) {
+  return new QtGrpc::RpcDescriptor(*other);
+}
+
+//  reads the data member QLatin1StringView QtGrpc::RpcDescriptor::service
+extern "C" Q_DECL_EXPORT
+QLatin1String *ritual_get_6QtGrpc13RpcDescriptor7service(
+    QtGrpc::RpcDescriptor *self) {
+  return &self->service;
+}
+
+//  writes the data member QLatin1StringView QtGrpc::RpcDescriptor::service
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QtGrpc13RpcDescriptor7service(
+    QtGrpc::RpcDescriptor *self,
+    const QLatin1String *value) {
+  self->service = *value;
+}
+
+//  reads the data member QLatin1StringView QtGrpc::RpcDescriptor::method
+extern "C" Q_DECL_EXPORT
+QLatin1String *ritual_get_6QtGrpc13RpcDescriptor6method(
+    QtGrpc::RpcDescriptor *self) {
+  return &self->method;
+}
+
+//  writes the data member QLatin1StringView QtGrpc::RpcDescriptor::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QtGrpc13RpcDescriptor6method(
+    QtGrpc::RpcDescriptor *self,
+    const QLatin1String *value) {
+  self->method = *value;
+}
+
+//  reads the data member RpcType QtGrpc::RpcDescriptor::type
+extern "C" Q_DECL_EXPORT
+QtGrpc::RpcType ritual_get_6QtGrpc13RpcDescriptor4type(
+    QtGrpc::RpcDescriptor *self) {
+  return self->type;
+}
+
+//  writes the data member RpcType QtGrpc::RpcDescriptor::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QtGrpc13RpcDescriptor4type(
+    QtGrpc::RpcDescriptor *self,
+    QtGrpc::RpcType value) {
+  self->type = value;
+}

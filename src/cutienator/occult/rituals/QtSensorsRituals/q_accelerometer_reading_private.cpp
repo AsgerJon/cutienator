@@ -19,3 +19,60 @@ void ritual_ZN28QAccelerometerReadingPrivateD1Ev(
     QAccelerometerReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAccelerometerReadingPrivate::QAccelerometerReadingPrivate(const
+//      QAccelerometerReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QAccelerometerReadingPrivate *ritual_ZN28QAccelerometerReadingPrivateC1ERKS_(
+    const QAccelerometerReadingPrivate *other) {
+  return new QAccelerometerReadingPrivate(*other);
+}
+
+//  reads the data member qreal QAccelerometerReadingPrivate::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QAccelerometerReadingPrivate1x(
+    QAccelerometerReadingPrivate *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QAccelerometerReadingPrivate::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QAccelerometerReadingPrivate1x(
+    QAccelerometerReadingPrivate *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QAccelerometerReadingPrivate::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QAccelerometerReadingPrivate1y(
+    QAccelerometerReadingPrivate *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QAccelerometerReadingPrivate::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QAccelerometerReadingPrivate1y(
+    QAccelerometerReadingPrivate *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QAccelerometerReadingPrivate::z
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QAccelerometerReadingPrivate1z(
+    QAccelerometerReadingPrivate *self) {
+  return self->z;
+}
+
+//  writes the data member qreal QAccelerometerReadingPrivate::z
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QAccelerometerReadingPrivate1z(
+    QAccelerometerReadingPrivate *self,
+    qreal value) {
+  self->z = value;
+}

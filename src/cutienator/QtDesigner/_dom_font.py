@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,11 @@ class DomFont(CuteMixin, metaclass=MetaCute):
   'setElementHintingPreference', 'hasElementHintingPreference',
   'clearElementHintingPreference', 'elementFontWeight',
   'setElementFontWeight', 'hasElementFontWeight', 'clearElementFontWeight'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's DomFont that Python can read are attributes, 13 in all: 'm_children',
+  'm_family', 'm_pointSize', 'm_weight', 'm_italic', 'm_bold', 'm_underline',
+  'm_strikeOut', 'm_antialiasing', 'm_styleStrategy', 'm_kerning',
+  'm_hintingPreference', 'm_fontWeight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +104,134 @@ class DomFont(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomFont, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_family = Field()
+  m_pointSize = Field()
+  m_weight = Field()
+  m_italic = Field()
+  m_bold = Field()
+  m_underline = Field()
+  m_strikeOut = Field()
+  m_antialiasing = Field()
+  m_styleStrategy = Field()
+  m_kerning = Field()
+  m_hintingPreference = Field()
+  m_fontWeight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomFont::m_children'.
+    """
+    #  reads the data member uint DomFont::m_children
+    return self.uglySide.call('ritual_get_7DomFont10m_children')
+
+  @m_family.GET
+  def _getM_family(self) -> str:
+    """
+    Reads Qt's data member 'QString DomFont::m_family'.
+    """
+    #  reads the data member QString DomFont::m_family
+    return self.uglySide.call('ritual_get_7DomFont8m_family')
+
+  @m_pointSize.GET
+  def _getM_pointSize(self) -> int:
+    """
+    Reads Qt's data member 'int DomFont::m_pointSize'.
+    """
+    #  reads the data member int DomFont::m_pointSize
+    return self.uglySide.call('ritual_get_7DomFont11m_pointSize')
+
+  @m_weight.GET
+  def _getM_weight(self) -> int:
+    """
+    Reads Qt's data member 'int DomFont::m_weight'.
+    """
+    #  reads the data member int DomFont::m_weight
+    return self.uglySide.call('ritual_get_7DomFont8m_weight')
+
+  @m_italic.GET
+  def _getM_italic(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomFont::m_italic'.
+    """
+    #  reads the data member bool DomFont::m_italic
+    return self.uglySide.call('ritual_get_7DomFont8m_italic')
+
+  @m_bold.GET
+  def _getM_bold(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomFont::m_bold'.
+    """
+    #  reads the data member bool DomFont::m_bold
+    return self.uglySide.call('ritual_get_7DomFont6m_bold')
+
+  @m_underline.GET
+  def _getM_underline(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomFont::m_underline'.
+    """
+    #  reads the data member bool DomFont::m_underline
+    return self.uglySide.call('ritual_get_7DomFont11m_underline')
+
+  @m_strikeOut.GET
+  def _getM_strikeOut(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomFont::m_strikeOut'.
+    """
+    #  reads the data member bool DomFont::m_strikeOut
+    return self.uglySide.call('ritual_get_7DomFont11m_strikeOut')
+
+  @m_antialiasing.GET
+  def _getM_antialiasing(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomFont::m_antialiasing'.
+    """
+    #  reads the data member bool DomFont::m_antialiasing
+    return self.uglySide.call('ritual_get_7DomFont14m_antialiasing')
+
+  @m_styleStrategy.GET
+  def _getM_styleStrategy(self) -> str:
+    """
+    Reads Qt's data member 'QString DomFont::m_styleStrategy'.
+    """
+    #  reads the data member QString DomFont::m_styleStrategy
+    return self.uglySide.call('ritual_get_7DomFont15m_styleStrategy')
+
+  @m_kerning.GET
+  def _getM_kerning(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomFont::m_kerning'.
+    """
+    #  reads the data member bool DomFont::m_kerning
+    return self.uglySide.call('ritual_get_7DomFont9m_kerning')
+
+  @m_hintingPreference.GET
+  def _getM_hintingPreference(self) -> str:
+    """
+    Reads Qt's data member 'QString DomFont::m_hintingPreference'.
+    """
+    #  reads the data member QString DomFont::m_hintingPreference
+    return self.uglySide.call('ritual_get_7DomFont19m_hintingPreference')
+
+  @m_fontWeight.GET
+  def _getM_fontWeight(self) -> str:
+    """
+    Reads Qt's data member 'QString DomFont::m_fontWeight'.
+    """
+    #  reads the data member QString DomFont::m_fontWeight
+    return self.uglySide.call('ritual_get_7DomFont12m_fontWeight')
 
   def elementFamily(self) -> str:
     """
@@ -358,6 +486,149 @@ class DomFont(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomFont::m_children'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomFont::m_children
+    self.uglySide.call('ritual_set_7DomFont10m_children', value)
+
+  @m_family.SET
+  def _setM_family(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomFont::m_family'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_family', value, str)
+    #  writes the data member QString DomFont::m_family
+    self.uglySide.call('ritual_set_7DomFont8m_family', value)
+
+  @m_pointSize.SET
+  def _setM_pointSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomFont::m_pointSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pointSize', value, int)
+    #  writes the data member int DomFont::m_pointSize
+    self.uglySide.call('ritual_set_7DomFont11m_pointSize', value)
+
+  @m_weight.SET
+  def _setM_weight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int DomFont::m_weight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_weight', value, int)
+    #  writes the data member int DomFont::m_weight
+    self.uglySide.call('ritual_set_7DomFont8m_weight', value)
+
+  @m_italic.SET
+  def _setM_italic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomFont::m_italic'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_italic', value, bool)
+    #  writes the data member bool DomFont::m_italic
+    self.uglySide.call('ritual_set_7DomFont8m_italic', value)
+
+  @m_bold.SET
+  def _setM_bold(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomFont::m_bold'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bold', value, bool)
+    #  writes the data member bool DomFont::m_bold
+    self.uglySide.call('ritual_set_7DomFont6m_bold', value)
+
+  @m_underline.SET
+  def _setM_underline(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomFont::m_underline'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_underline', value, bool)
+    #  writes the data member bool DomFont::m_underline
+    self.uglySide.call('ritual_set_7DomFont11m_underline', value)
+
+  @m_strikeOut.SET
+  def _setM_strikeOut(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomFont::m_strikeOut'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_strikeOut', value, bool)
+    #  writes the data member bool DomFont::m_strikeOut
+    self.uglySide.call('ritual_set_7DomFont11m_strikeOut', value)
+
+  @m_antialiasing.SET
+  def _setM_antialiasing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomFont::m_antialiasing'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_antialiasing', value, bool)
+    #  writes the data member bool DomFont::m_antialiasing
+    self.uglySide.call('ritual_set_7DomFont14m_antialiasing', value)
+
+  @m_styleStrategy.SET
+  def _setM_styleStrategy(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomFont::m_styleStrategy'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_styleStrategy', value, str)
+    #  writes the data member QString DomFont::m_styleStrategy
+    self.uglySide.call('ritual_set_7DomFont15m_styleStrategy', value)
+
+  @m_kerning.SET
+  def _setM_kerning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomFont::m_kerning'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_kerning', value, bool)
+    #  writes the data member bool DomFont::m_kerning
+    self.uglySide.call('ritual_set_7DomFont9m_kerning', value)
+
+  @m_hintingPreference.SET
+  def _setM_hintingPreference(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomFont::m_hintingPreference'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_hintingPreference', value, str)
+    #  writes the data member QString DomFont::m_hintingPreference
+    self.uglySide.call('ritual_set_7DomFont19m_hintingPreference', value)
+
+  @m_fontWeight.SET
+  def _setM_fontWeight(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomFont::m_fontWeight'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_fontWeight', value, str)
+    #  writes the data member QString DomFont::m_fontWeight
+    self.uglySide.call('ritual_set_7DomFont12m_fontWeight', value)
 
   @overload(str)
   def setElementFamily(self, a: str) -> None:

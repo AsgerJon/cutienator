@@ -104,3 +104,197 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QPicturePrivateD1Ev(QPicturePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qrect.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qpen.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QAtomicInt QPicturePrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_15QPicturePrivate3ref(QPicturePrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QPicturePrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate3ref(
+    QPicturePrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QByteArray QPicturePrivate::pictbData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_15QPicturePrivate9pictbData(QPicturePrivate *self) {
+  return &self->pictbData;
+}
+
+//  writes the data member QByteArray QPicturePrivate::pictbData
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate9pictbData(
+    QPicturePrivate *self,
+    const QByteArray *value) {
+  self->pictbData = *value;
+}
+
+//  reads the data member int QPicturePrivate::trecs
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPicturePrivate5trecs(QPicturePrivate *self) {
+  return self->trecs;
+}
+
+//  writes the data member int QPicturePrivate::trecs
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate5trecs(QPicturePrivate *self, int value) {
+  self->trecs = value;
+}
+
+//  reads the data member bool QPicturePrivate::formatOk
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QPicturePrivate8formatOk(QPicturePrivate *self) {
+  return self->formatOk;
+}
+
+//  writes the data member bool QPicturePrivate::formatOk
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate8formatOk(
+    QPicturePrivate *self,
+    bool value) {
+  self->formatOk = value;
+}
+
+//  reads the data member int QPicturePrivate::formatMajor
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPicturePrivate11formatMajor(QPicturePrivate *self) {
+  return self->formatMajor;
+}
+
+//  writes the data member int QPicturePrivate::formatMajor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate11formatMajor(
+    QPicturePrivate *self,
+    int value) {
+  self->formatMajor = value;
+}
+
+//  reads the data member int QPicturePrivate::formatMinor
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QPicturePrivate11formatMinor(QPicturePrivate *self) {
+  return self->formatMinor;
+}
+
+//  writes the data member int QPicturePrivate::formatMinor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate11formatMinor(
+    QPicturePrivate *self,
+    int value) {
+  self->formatMinor = value;
+}
+
+//  reads the data member QRect QPicturePrivate::brect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15QPicturePrivate5brect(QPicturePrivate *self) {
+  return &self->brect;
+}
+
+//  writes the data member QRect QPicturePrivate::brect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate5brect(
+    QPicturePrivate *self,
+    const QRect *value) {
+  self->brect = *value;
+}
+
+//  reads the data member QRect QPicturePrivate::override_rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15QPicturePrivate13override_rect(QPicturePrivate *self) {
+  return &self->override_rect;
+}
+
+//  writes the data member QRect QPicturePrivate::override_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate13override_rect(
+    QPicturePrivate *self,
+    const QRect *value) {
+  self->override_rect = *value;
+}
+
+//  reads the data member bool QPicturePrivate::in_memory_only
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QPicturePrivate14in_memory_only(QPicturePrivate *self) {
+  return self->in_memory_only;
+}
+
+//  writes the data member bool QPicturePrivate::in_memory_only
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate14in_memory_only(
+    QPicturePrivate *self,
+    bool value) {
+  self->in_memory_only = value;
+}
+
+//  reads the data member QList<QImage> QPicturePrivate::image_list
+extern "C" Q_DECL_EXPORT
+QList<QImage> *ritual_get_15QPicturePrivate10image_list(
+    QPicturePrivate *self) {
+  return &self->image_list;
+}
+
+//  writes the data member QList<QImage> QPicturePrivate::image_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate10image_list(
+    QPicturePrivate *self,
+    const QList<QImage> *value) {
+  self->image_list = *value;
+}
+
+//  reads the data member QList<QPixmap> QPicturePrivate::pixmap_list
+extern "C" Q_DECL_EXPORT
+QList<QPixmap> *ritual_get_15QPicturePrivate11pixmap_list(
+    QPicturePrivate *self) {
+  return &self->pixmap_list;
+}
+
+//  writes the data member QList<QPixmap> QPicturePrivate::pixmap_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate11pixmap_list(
+    QPicturePrivate *self,
+    const QList<QPixmap> *value) {
+  self->pixmap_list = *value;
+}
+
+//  reads the data member QList<QBrush> QPicturePrivate::brush_list
+extern "C" Q_DECL_EXPORT
+QList<QBrush> *ritual_get_15QPicturePrivate10brush_list(
+    QPicturePrivate *self) {
+  return &self->brush_list;
+}
+
+//  writes the data member QList<QBrush> QPicturePrivate::brush_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate10brush_list(
+    QPicturePrivate *self,
+    const QList<QBrush> *value) {
+  self->brush_list = *value;
+}
+
+//  reads the data member QList<QPen> QPicturePrivate::pen_list
+extern "C" Q_DECL_EXPORT
+QList<QPen> *ritual_get_15QPicturePrivate8pen_list(QPicturePrivate *self) {
+  return &self->pen_list;
+}
+
+//  writes the data member QList<QPen> QPicturePrivate::pen_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QPicturePrivate8pen_list(
+    QPicturePrivate *self,
+    const QList<QPen> *value) {
+  self->pen_list = *value;
+}

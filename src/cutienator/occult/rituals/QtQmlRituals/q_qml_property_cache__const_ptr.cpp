@@ -43,3 +43,15 @@ void ritual_ZN17QQmlPropertyCache8ConstPtrD1Ev(
     QQmlPropertyCache::ConstPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPropertyCache::ConstPtr::ConstPtr(const QQmlPropertyCache::ConstPtr
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_ZN17QQmlPropertyCache8ConstPtrC1ERKS0_(
+    const QQmlPropertyCache::ConstPtr *other) {
+  return new QQmlPropertyCache::ConstPtr(*other);
+}

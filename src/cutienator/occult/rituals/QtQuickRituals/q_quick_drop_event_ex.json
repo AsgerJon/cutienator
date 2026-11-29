@@ -18,6 +18,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN17QQuickDropEventExD1Ev": ["nothing", "address"],
-    "ritual_take_QQuickDropEventEx": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickDropEventEx": ["bool", "address", "chars", "address"],
+    "ritual_ZN17QQuickDropEventExC1ERKS_": ["address", "address"]
   }
 }

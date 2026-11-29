@@ -130,3 +130,180 @@ bool ritual_ZNK12QFontPrivate15hasVariableAxisEN5QFont3TagEf(
     float value) {
   return self->hasVariableAxis(*tag, value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtGui/6.12.0/QtGui/private/qfixed_p.h>
+
+//  reads the data member QAtomicInt QFontPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_12QFontPrivate3ref(QFontPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QFontPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate3ref(
+    QFontPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QFontDef QFontPrivate::request
+extern "C" Q_DECL_EXPORT
+QFontDef *ritual_get_12QFontPrivate7request(QFontPrivate *self) {
+  return &self->request;
+}
+
+//  writes the data member QFontDef QFontPrivate::request
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate7request(
+    QFontPrivate *self,
+    const QFontDef *value) {
+  self->request = *value;
+}
+
+//  reads the data member QFontEngineData * QFontPrivate::engineData
+extern "C" Q_DECL_EXPORT
+QFontEngineData *ritual_get_12QFontPrivate10engineData(QFontPrivate *self) {
+  return self->engineData;
+}
+
+//  writes the data member QFontEngineData * QFontPrivate::engineData
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate10engineData(
+    QFontPrivate *self,
+    QFontEngineData *value) {
+  self->engineData = value;
+}
+
+//  reads the data member int QFontPrivate::dpi
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QFontPrivate3dpi(QFontPrivate *self) {
+  return self->dpi;
+}
+
+//  writes the data member int QFontPrivate::dpi
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate3dpi(QFontPrivate *self, int value) {
+  self->dpi = value;
+}
+
+//  reads the data member uint QFontPrivate::underline
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QFontPrivate9underline(QFontPrivate *self) {
+  return self->underline;
+}
+
+//  writes the data member uint QFontPrivate::underline
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate9underline(QFontPrivate *self, uint value) {
+  self->underline = value;
+}
+
+//  reads the data member uint QFontPrivate::overline
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QFontPrivate8overline(QFontPrivate *self) {
+  return self->overline;
+}
+
+//  writes the data member uint QFontPrivate::overline
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate8overline(QFontPrivate *self, uint value) {
+  self->overline = value;
+}
+
+//  reads the data member uint QFontPrivate::strikeOut
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QFontPrivate9strikeOut(QFontPrivate *self) {
+  return self->strikeOut;
+}
+
+//  writes the data member uint QFontPrivate::strikeOut
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate9strikeOut(QFontPrivate *self, uint value) {
+  self->strikeOut = value;
+}
+
+//  reads the data member uint QFontPrivate::kerning
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QFontPrivate7kerning(QFontPrivate *self) {
+  return self->kerning;
+}
+
+//  writes the data member uint QFontPrivate::kerning
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate7kerning(QFontPrivate *self, uint value) {
+  self->kerning = value;
+}
+
+//  reads the data member uint QFontPrivate::capital
+extern "C" Q_DECL_EXPORT
+uint ritual_get_12QFontPrivate7capital(QFontPrivate *self) {
+  return self->capital;
+}
+
+//  writes the data member uint QFontPrivate::capital
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate7capital(QFontPrivate *self, uint value) {
+  self->capital = value;
+}
+
+//  reads the data member bool QFontPrivate::letterSpacingIsAbsolute
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QFontPrivate23letterSpacingIsAbsolute(QFontPrivate *self) {
+  return self->letterSpacingIsAbsolute;
+}
+
+//  writes the data member bool QFontPrivate::letterSpacingIsAbsolute
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate23letterSpacingIsAbsolute(
+    QFontPrivate *self,
+    bool value) {
+  self->letterSpacingIsAbsolute = value;
+}
+
+//  reads the data member QFixed QFontPrivate::letterSpacing
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_12QFontPrivate13letterSpacing(QFontPrivate *self) {
+  return &self->letterSpacing;
+}
+
+//  writes the data member QFixed QFontPrivate::letterSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate13letterSpacing(
+    QFontPrivate *self,
+    const QFixed *value) {
+  self->letterSpacing = *value;
+}
+
+//  reads the data member QFixed QFontPrivate::wordSpacing
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_12QFontPrivate11wordSpacing(QFontPrivate *self) {
+  return &self->wordSpacing;
+}
+
+//  writes the data member QFixed QFontPrivate::wordSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate11wordSpacing(
+    QFontPrivate *self,
+    const QFixed *value) {
+  self->wordSpacing = *value;
+}
+
+//  reads the data member QFontPrivate * QFontPrivate::scFont
+extern "C" Q_DECL_EXPORT
+QFontPrivate *ritual_get_12QFontPrivate6scFont(QFontPrivate *self) {
+  return self->scFont;
+}
+
+//  writes the data member QFontPrivate * QFontPrivate::scFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QFontPrivate6scFont(
+    QFontPrivate *self,
+    QFontPrivate *value) {
+  self->scFont = value;
+}

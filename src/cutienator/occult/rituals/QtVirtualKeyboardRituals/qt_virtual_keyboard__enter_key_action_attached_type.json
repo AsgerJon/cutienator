@@ -49,6 +49,24 @@
     ],
     "ritual_ZN17QtVirtualKeyboard26EnterKeyActionAttachedType14enabledChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType10m_actionId": [
+      "int", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType10m_actionId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType7m_label": [
+      "text", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType7m_label": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QtVirtualKeyboard26EnterKeyActionAttachedType9m_enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard26EnterKeyActionAttachedType9m_enabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

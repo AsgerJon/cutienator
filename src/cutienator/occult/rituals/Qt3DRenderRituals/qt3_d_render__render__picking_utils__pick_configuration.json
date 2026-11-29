@@ -10,6 +10,51 @@
     ],
     "ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12PickingUtils17PickConfigurationC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration24trianglePickingRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration24trianglePickingRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration20edgePickingRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration20edgePickingRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration21pointPickingRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration21pointPickingRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration25primitivePickingRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration25primitivePickingRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration18frontFaceRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration18frontFaceRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration17backFaceRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration17backFaceRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender6Render12PickingUtils17PickConfiguration23pickWorldSpaceTolerance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render12PickingUtils17PickConfiguration23pickWorldSpaceTolerance": [
+      "nothing", "address", "float"
     ]
   }
 }

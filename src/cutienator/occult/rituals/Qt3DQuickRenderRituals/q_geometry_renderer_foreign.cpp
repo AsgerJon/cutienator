@@ -20,3 +20,21 @@ void ritual_ZN24QGeometryRendererForeignD1Ev(
     QGeometryRendererForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGeometryRendererForeign::QGeometryRendererForeign()
+extern "C" Q_DECL_EXPORT
+QGeometryRendererForeign *ritual_ZN24QGeometryRendererForeignC1Ev() {
+  return new QGeometryRendererForeign();
+}
+
+//  QGeometryRendererForeign::QGeometryRendererForeign(const
+//      QGeometryRendererForeign &other)
+extern "C" Q_DECL_EXPORT
+QGeometryRendererForeign *ritual_ZN24QGeometryRendererForeignC1ERKS_(
+    const QGeometryRendererForeign *other) {
+  return new QGeometryRendererForeign(*other);
+}

@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +47,10 @@ class ESTable(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::ESTable that has a ritual and that Python can
   call so far, 11 names in all: 'markObjects', 'clear', 'set', 'has', 'get',
   'remove', 'size', 'iterate', 'removeUnmarkedKeys', 'observeShifts',
-  'stopObservingShifts'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'stopObservingShifts'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QV4::ESTable that Python can read are
+  attributes, 4 in all: 'm_keys', 'm_values', 'm_size', 'm_capacity'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +89,10 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QV4::ESTable::ShiftObserver that has a ritual and
-    that Python can call so far, 1 name in all: 'next'. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    that Python can call so far, 1 name in all: 'next'. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QV4::ESTable::ShiftObserver that Python can read are attributes, 1 in
+    all: 'pivot'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -130,6 +137,13 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QV4::ESTable::ShiftObserver, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    pivot = Field()
 
     #  Virtual Variables
 
@@ -137,9 +151,32 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pivot.GET
+    def _getPivot(self) -> int:
+      """
+      Reads Qt's data member 'uint QV4::ESTable::ShiftObserver::pivot'.
+      """
+      #  reads the data member uint QV4::ESTable::ShiftObserver::pivot
+      return self.uglySide.call(
+          'ritual_get_3QV47ESTable13ShiftObserver5pivot',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pivot.SET
+    def _setPivot(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QV4::ESTable::ShiftObserver::pivot'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pivot', value, int)
+      #  writes the data member uint QV4::ESTable::ShiftObserver::pivot
+      self.uglySide.call(
+          'ritual_set_3QV47ESTable13ShiftObserver5pivot', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,9 +186,60 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ShiftObserver:
+      """
+      Gives a new QV4::ESTable::ShiftObserver made by Qt's copy constructor:
+      a C++ QV4::ESTable::ShiftObserver of its own, which Python owns,
+      holding what this one holds.
+      """
+      return ESTable.ShiftObserver(self)
+
+    def __deepcopy__(self, memo: dict) -> ShiftObserver:
+      """As '__copy__': C++ copies a QV4::ESTable::ShiftObserver whole."""
+      return ESTable.ShiftObserver(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ESTable::ShiftObserver::ShiftObserver()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-estable-shiftobserver.html#ShiftObserver
+      """
+      #  QV4::ESTable::ShiftObserver::ShiftObserver()
+      self._noteCreation(ESTable.ShiftObserver, lambda: Rituals.call(
+          'ritual_ZN3QV47ESTable13ShiftObserverC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: ESTable.ShiftObserver) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::ESTable::ShiftObserver::ShiftObserver(const
+      QV4::ESTable::ShiftObserver &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-estable-shiftobserver.html#ShiftObserver
+
+      Parameters
+      ----------
+
+      other : ESTable.ShiftObserver
+        Passed on as a value: Qt reads the C++ QV4::ESTable::ShiftObserver,
+        which stays Python's own.
+      """
+      #  QV4::ESTable::ShiftObserver::ShiftObserver(const
+      #      QV4::ESTable::ShiftObserver &other)
+      self._noteCreation(ESTable.ShiftObserver, lambda: Rituals.call(
+          'ritual_ZN3QV47ESTable13ShiftObserverC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,12 +292,55 @@ class ESTable(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ESTable, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_keys = Field()
+  m_values = Field()
+  m_size = Field()
+  m_capacity = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keys.GET
+  def _getM_keys(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::ESTable::m_keys'.
+    """
+    #  reads the data member Value * QV4::ESTable::m_keys
+    address = self.uglySide.call('ritual_get_3QV47ESTable6m_keys')
+    return QV4.Value._cuteAt(address)
+
+  @m_values.GET
+  def _getM_values(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::ESTable::m_values'.
+    """
+    #  reads the data member Value * QV4::ESTable::m_values
+    address = self.uglySide.call('ritual_get_3QV47ESTable8m_values')
+    return QV4.Value._cuteAt(address)
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::ESTable::m_size'.
+    """
+    #  reads the data member uint QV4::ESTable::m_size
+    return self.uglySide.call('ritual_get_3QV47ESTable6m_size')
+
+  @m_capacity.GET
+  def _getM_capacity(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::ESTable::m_capacity'.
+    """
+    #  reads the data member uint QV4::ESTable::m_capacity
+    return self.uglySide.call('ritual_get_3QV47ESTable10m_capacity')
 
   @overload(WAIT['QV4.Value'])
   def has(self, k: QV4.Value) -> bool:
@@ -272,6 +403,54 @@ class ESTable(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_keys.SET
+  def _setM_keys(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::ESTable::m_keys'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('m_keys', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::ESTable::m_keys
+    self.uglySide.call(
+        'ritual_set_3QV47ESTable6m_keys', self._addressOf(value),
+    )
+
+  @m_values.SET
+  def _setM_values(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::ESTable::m_values'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('m_values', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::ESTable::m_values
+    self.uglySide.call(
+        'ritual_set_3QV47ESTable8m_values', self._addressOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::ESTable::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member uint QV4::ESTable::m_size
+    self.uglySide.call('ritual_set_3QV47ESTable6m_size', value)
+
+  @m_capacity.SET
+  def _setM_capacity(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::ESTable::m_capacity'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_capacity', value, int)
+    #  writes the data member uint QV4::ESTable::m_capacity
+    self.uglySide.call('ritual_set_3QV47ESTable10m_capacity', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,6 +458,17 @@ class ESTable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ESTable:
+    """
+    Gives a new QV4::ESTable made by Qt's copy constructor: a C++
+    QV4::ESTable of its own, which Python owns, holding what this one holds.
+    """
+    return ESTable(self)
+
+  def __deepcopy__(self, memo: dict) -> ESTable:
+    """As '__copy__': C++ copies a QV4::ESTable whole."""
+    return ESTable(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -295,6 +485,26 @@ class ESTable(CuteMixin, metaclass=MetaCute):
     #  QV4::ESTable::ESTable()
     self._noteCreation(ESTable, lambda: Rituals.call(
         'ritual_ZN3QV47ESTableC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ESTable) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::ESTable::ESTable(const QV4::ESTable
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-estable.html#ESTable
+
+    Parameters
+    ----------
+
+    other : ESTable
+      Passed on as a value: Qt reads the C++ QV4::ESTable, which stays
+      Python's own.
+    """
+    #  QV4::ESTable::ESTable(const QV4::ESTable &other)
+    self._noteCreation(ESTable, lambda: Rituals.call(
+        'ritual_ZN3QV47ESTableC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

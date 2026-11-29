@@ -199,6 +199,18 @@ class QCompressedHelpInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCompressedHelpInfo:
+    """
+    Gives a new QCompressedHelpInfo made by Qt's copy constructor: a C++
+    QCompressedHelpInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCompressedHelpInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QCompressedHelpInfo:
+    """As '__copy__': C++ copies a QCompressedHelpInfo whole."""
+    return QCompressedHelpInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

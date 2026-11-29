@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,8 +48,9 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
   'isIdentity', 'inverted', '__mul__', 'map', 'transposed', 'identity',
   'fromScale', 'chromaticAdaptation', 'toXyzFromSRgb', 'toXyzFromAdobeRgb',
   'toXyzFromDciP3D65', 'toXyzFromProPhotoRgb', 'toXyzFromBt2020', '__eq__',
-  '__ne__'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QColorMatrix that Python can read are attributes, 3 in all:
+  'r', 'g', 'b'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -254,12 +257,56 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorMatrix, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  r = Field()
+  g = Field()
+  b = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @r.GET
+  def _getR(self) -> QColorVector:
+    """
+    Reads Qt's data member 'QColorVector QColorMatrix::r' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QColorMatrix. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColorVector QColorMatrix::r
+    address = self.uglySide.call('ritual_get_12QColorMatrix1r')
+    from . import QColorVector
+    return QColorVector._cuteInside(address, self)
+
+  @g.GET
+  def _getG(self) -> QColorVector:
+    """
+    Reads Qt's data member 'QColorVector QColorMatrix::g' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QColorMatrix. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColorVector QColorMatrix::g
+    address = self.uglySide.call('ritual_get_12QColorMatrix1g')
+    from . import QColorVector
+    return QColorVector._cuteInside(address, self)
+
+  @b.GET
+  def _getB(self) -> QColorVector:
+    """
+    Reads Qt's data member 'QColorVector QColorMatrix::b' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QColorMatrix. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColorVector QColorMatrix::b
+    address = self.uglySide.call('ritual_get_12QColorMatrix1b')
+    from . import QColorVector
+    return QColorVector._cuteInside(address, self)
 
   def isNull(self) -> bool:
     """
@@ -360,6 +407,42 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @r.SET
+  def _setR(self, value: QColorVector) -> None:
+    """
+    Writes Qt's data member 'QColorVector QColorMatrix::r'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QColorVector
+    if not isinstance(value, QColorVector):
+      raise TypeException('r', value, QColorVector)
+    #  writes the data member QColorVector QColorMatrix::r
+    self.uglySide.call('ritual_set_12QColorMatrix1r', self._valueOf(value))
+
+  @g.SET
+  def _setG(self, value: QColorVector) -> None:
+    """
+    Writes Qt's data member 'QColorVector QColorMatrix::g'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QColorVector
+    if not isinstance(value, QColorVector):
+      raise TypeException('g', value, QColorVector)
+    #  writes the data member QColorVector QColorMatrix::g
+    self.uglySide.call('ritual_set_12QColorMatrix1g', self._valueOf(value))
+
+  @b.SET
+  def _setB(self, value: QColorVector) -> None:
+    """
+    Writes Qt's data member 'QColorVector QColorMatrix::b'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QColorVector
+    if not isinstance(value, QColorVector):
+      raise TypeException('b', value, QColorVector)
+    #  writes the data member QColorVector QColorMatrix::b
+    self.uglySide.call('ritual_set_12QColorMatrix1b', self._valueOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,6 +450,17 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QColorMatrix:
+    """
+    Gives a new QColorMatrix made by Qt's copy constructor: a C++
+    QColorMatrix of its own, which Python owns, holding what this one holds.
+    """
+    return QColorMatrix(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorMatrix:
+    """As '__copy__': C++ copies a QColorMatrix whole."""
+    return QColorMatrix(self)
 
   @overload(THIS)
   def __mul__(self, o: QColorMatrix) -> QColorMatrix:
@@ -468,6 +562,39 @@ class QColorMatrix(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QColorMatrix::QColorMatrix()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolormatrix.html#QColorMatrix
+    """
+    #  QColorMatrix::QColorMatrix()
+    self._noteCreation(QColorMatrix, lambda: Rituals.call(
+        'ritual_ZN12QColorMatrixC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QColorMatrix) -> None:
+    """
+    Notes what was given, for Qt's 'QColorMatrix::QColorMatrix(const
+    QColorMatrix &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolormatrix.html#QColorMatrix
+
+    Parameters
+    ----------
+
+    other : QColorMatrix
+      Passed on as a value: Qt reads the C++ QColorMatrix, which stays
+      Python's own.
+    """
+    #  QColorMatrix::QColorMatrix(const QColorMatrix &other)
+    self._noteCreation(QColorMatrix, lambda: Rituals.call(
+        'ritual_ZN12QColorMatrixC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

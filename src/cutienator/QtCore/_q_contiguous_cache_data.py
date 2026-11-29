@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -32,9 +34,10 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QContiguousCacheData that has a ritual and that
-  Python can call so far, 2 names in all: 'allocateData', 'freeData'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'allocateData', 'freeData'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QContiguousCacheData that Python can read are attributes, 4 in all:
+  'alloc', 'count', 'start', 'offset'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -126,6 +129,15 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QContiguousCacheData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  alloc = Field()
+  count = Field()
+  start = Field()
+  offset = Field()
 
   #  Virtual Variables
 
@@ -133,9 +145,85 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @alloc.GET
+  def _getAlloc(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QContiguousCacheData::alloc'.
+    """
+    #  reads the data member qsizetype QContiguousCacheData::alloc
+    return self.uglySide.call('ritual_get_20QContiguousCacheData5alloc')
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QContiguousCacheData::count'.
+    """
+    #  reads the data member qsizetype QContiguousCacheData::count
+    return self.uglySide.call('ritual_get_20QContiguousCacheData5count')
+
+  @start.GET
+  def _getStart(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QContiguousCacheData::start'.
+    """
+    #  reads the data member qsizetype QContiguousCacheData::start
+    return self.uglySide.call('ritual_get_20QContiguousCacheData5start')
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QContiguousCacheData::offset'.
+    """
+    #  reads the data member qsizetype QContiguousCacheData::offset
+    return self.uglySide.call('ritual_get_20QContiguousCacheData6offset')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @alloc.SET
+  def _setAlloc(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QContiguousCacheData::alloc'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('alloc', value, int)
+    #  writes the data member qsizetype QContiguousCacheData::alloc
+    self.uglySide.call('ritual_set_20QContiguousCacheData5alloc', value)
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QContiguousCacheData::count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member qsizetype QContiguousCacheData::count
+    self.uglySide.call('ritual_set_20QContiguousCacheData5count', value)
+
+  @start.SET
+  def _setStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QContiguousCacheData::start'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('start', value, int)
+    #  writes the data member qsizetype QContiguousCacheData::start
+    self.uglySide.call('ritual_set_20QContiguousCacheData5start', value)
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QContiguousCacheData::offset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member qsizetype QContiguousCacheData::offset
+    self.uglySide.call('ritual_set_20QContiguousCacheData6offset', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +236,21 @@ class QContiguousCacheData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QContiguousCacheData::QContiguousCacheData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcontiguouscachedata.html#QContiguousCacheData
+    """
+    #  QContiguousCacheData::QContiguousCacheData()
+    self._noteCreation(QContiguousCacheData, lambda: Rituals.call(
+        'ritual_ZN20QContiguousCacheDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

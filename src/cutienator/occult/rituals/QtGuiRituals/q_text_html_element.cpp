@@ -17,3 +17,53 @@ void ritual_ZN16QTextHtmlElementD1Ev(QTextHtmlElement *self) {
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#include <QtCore/qbytearrayview.h>
+
+//  QTextHtmlElement::QTextHtmlElement()
+extern "C" Q_DECL_EXPORT
+QTextHtmlElement *ritual_ZN16QTextHtmlElementC1Ev() {
+  return new QTextHtmlElement();
+}
+
+//  QTextHtmlElement::QTextHtmlElement(const QTextHtmlElement &other)
+extern "C" Q_DECL_EXPORT
+QTextHtmlElement *ritual_ZN16QTextHtmlElementC1ERKS_(
+    const QTextHtmlElement *other) {
+  return new QTextHtmlElement(*other);
+}
+
+//  reads the data member QByteArrayView QTextHtmlElement::name
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_get_16QTextHtmlElement4name(QTextHtmlElement *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArrayView QTextHtmlElement::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextHtmlElement4name(
+    QTextHtmlElement *self,
+    const QByteArrayView *value) {
+  self->name = *value;
+}
+
+//  reads the data member QTextHTMLElements QTextHtmlElement::id
+extern "C" Q_DECL_EXPORT
+QTextHTMLElements ritual_get_16QTextHtmlElement2id(QTextHtmlElement *self) {
+  return self->id;
+}
+
+//  writes the data member QTextHTMLElements QTextHtmlElement::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTextHtmlElement2id(
+    QTextHtmlElement *self,
+    QTextHTMLElements value) {
+  self->id = value;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

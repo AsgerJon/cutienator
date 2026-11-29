@@ -27,3 +27,19 @@ void ritual_ZN26QQmlHandlingSignalProfilerD1Ev(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlHandlingSignalProfiler::QQmlHandlingSignalProfiler(const
+//      QQmlHandlingSignalProfiler &other)
+extern "C" Q_DECL_EXPORT
+QQmlHandlingSignalProfiler *ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_(
+    const QQmlHandlingSignalProfiler *other) {
+  return new QQmlHandlingSignalProfiler(*other);
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

@@ -56,6 +56,28 @@
     ],
     "ritual_own_ZN20QQuick3DInfiniteGrid10classBeginEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuick3DInfiniteGrid9m_visible": ["bool", "address"],
+    "ritual_set_20QQuick3DInfiniteGrid9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuick3DInfiniteGrid14m_gridInterval": ["float", "address"],
+    "ritual_set_20QQuick3DInfiniteGrid14m_gridInterval": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_20QQuick3DInfiniteGrid10m_sceneEnv": ["address", "address"],
+    "ritual_set_20QQuick3DInfiniteGrid10m_sceneEnv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuick3DInfiniteGrid19m_componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuick3DInfiniteGrid19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuick3DInfiniteGrid10m_gridAxes": ["bool", "address"],
+    "ritual_set_20QQuick3DInfiniteGrid10m_gridAxes": [
+      "nothing", "address", "bool"
     ]
   }
 }

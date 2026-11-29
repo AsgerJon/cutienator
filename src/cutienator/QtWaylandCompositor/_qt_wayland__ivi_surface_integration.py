@@ -15,12 +15,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QWaylandQuickShellIntegration
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class IviSurfaceIntegration(QWaylandQuickShellIntegration):
@@ -38,7 +45,9 @@ class IviSurfaceIntegration(QWaylandQuickShellIntegration):
   Every function of Qt's QtWayland::IviSurfaceIntegration that has a ritual
   and that Python can call so far, 2 names in all: 'metaObject',
   'handleIviSurfaceDestroyed'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QtWayland::IviSurfaceIntegration that Python can read are attributes, 2 in
+  all: 'm_item', 'm_shellSurface'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +105,47 @@ class IviSurfaceIntegration(QWaylandQuickShellIntegration):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWayland::IviSurfaceIntegration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_shellSurface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QWaylandQuickShellSurfaceItem]:
+    """
+    Reads Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::IviSurfaceIntegration::m_item'.
+    """
+    #  reads the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::IviSurfaceIntegration::m_item
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland21IviSurfaceIntegration6m_item',
+    )
+    from . import QWaylandQuickShellSurfaceItem
+    return QWaylandQuickShellSurfaceItem._cuteAt(address)
+
+  @m_shellSurface.GET
+  def _getM_shellSurface(self) -> Optional[QWaylandIviSurface]:
+    """
+    Reads Qt's data member 'QWaylandIviSurface *
+    QtWayland::IviSurfaceIntegration::m_shellSurface'.
+    """
+    #  reads the data member QWaylandIviSurface *
+    #      QtWayland::IviSurfaceIntegration::m_shellSurface
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland21IviSurfaceIntegration14m_shellSurface',
+    )
+    from . import QWaylandIviSurface
+    return QWaylandIviSurface._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -129,6 +173,42 @@ class IviSurfaceIntegration(QWaylandQuickShellIntegration):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QWaylandQuickShellSurfaceItem) -> None:
+    """
+    Writes Qt's data member 'QWaylandQuickShellSurfaceItem *
+    QtWayland::IviSurfaceIntegration::m_item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandQuickShellSurfaceItem
+    if not isinstance(value, (QWaylandQuickShellSurfaceItem, NoneType)):
+      raise TypeException(
+          'm_item', value, QWaylandQuickShellSurfaceItem, NoneType)
+    #  writes the data member QWaylandQuickShellSurfaceItem *
+    #      QtWayland::IviSurfaceIntegration::m_item
+    self.uglySide.call(
+        'ritual_set_9QtWayland21IviSurfaceIntegration6m_item',
+        self._addressOf(value),
+    )
+
+  @m_shellSurface.SET
+  def _setM_shellSurface(self, value: QWaylandIviSurface) -> None:
+    """
+    Writes Qt's data member 'QWaylandIviSurface *
+    QtWayland::IviSurfaceIntegration::m_shellSurface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandIviSurface
+    if not isinstance(value, (QWaylandIviSurface, NoneType)):
+      raise TypeException(
+          'm_shellSurface', value, QWaylandIviSurface, NoneType)
+    #  writes the data member QWaylandIviSurface *
+    #      QtWayland::IviSurfaceIntegration::m_shellSurface
+    self.uglySide.call(
+        'ritual_set_9QtWayland21IviSurfaceIntegration14m_shellSurface',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime17GetTemplateObject4callEPNS_8FunctionEi": [
       "unsigned long long", "address", "int"
     ],
-    "ritual_ZN3QV47Runtime17GetTemplateObjectD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime17GetTemplateObjectD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime17GetTemplateObjectC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime17GetTemplateObjectC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

@@ -209,6 +209,17 @@ class QDomAttr(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomAttr:
+    """
+    Gives a new QDomAttr made by Qt's copy constructor: a C++ QDomAttr of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QDomAttr(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomAttr:
+    """As '__copy__': C++ copies a QDomAttr whole."""
+    return QDomAttr(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

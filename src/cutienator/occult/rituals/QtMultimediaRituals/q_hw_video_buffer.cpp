@@ -235,3 +235,22 @@ void ritual_drop_QHwVideoBuffer__QVideoFrameTexturesUPtr(
     QVideoFrameTexturesUPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVideoFrame::HandleType QHwVideoBuffer::m_type
+extern "C" Q_DECL_EXPORT
+QVideoFrame::HandleType ritual_get_14QHwVideoBuffer6m_type(
+    QHwVideoBuffer *self) {
+  return self->m_type;
+}
+
+//  writes the data member QVideoFrame::HandleType QHwVideoBuffer::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QHwVideoBuffer6m_type(
+    QHwVideoBuffer *self,
+    QVideoFrame::HandleType value) {
+  self->m_type = value;
+}

@@ -43,6 +43,44 @@
     ],
     "ritual_take_QAbstract3DGraphPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate5q_ptr": ["address", "address"],
+    "ritual_set_23QAbstract3DGraphPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate15m_updatePending": [
+      "bool", "address"
+    ],
+    "ritual_set_23QAbstract3DGraphPrivate15m_updatePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate9m_context": ["address", "address"],
+    "ritual_set_23QAbstract3DGraphPrivate9m_context": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate18m_visualController": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstract3DGraphPrivate18m_visualController": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate18m_devicePixelRatio": [
+      "float", "address"
+    ],
+    "ritual_set_23QAbstract3DGraphPrivate18m_devicePixelRatio": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate18m_offscreenSurface": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstract3DGraphPrivate18m_offscreenSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstract3DGraphPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_23QAbstract3DGraphPrivate13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

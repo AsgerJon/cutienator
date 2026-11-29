@@ -93,3 +93,82 @@ const QCoapConnection *ritual_ZNK22QCoapConnectionPrivate6q_funcEv(
     const QCoapConnectionPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCoap/qcoapsecurityconfiguration.h>
+#include <QtNetwork/qnetworkinterface.h>
+
+//  reads the data member QCoapSecurityConfiguration
+//      QCoapConnectionPrivate::securityConfiguration
+extern "C" Q_DECL_EXPORT
+QCoapSecurityConfiguration *ritual_get_22QCoapConnectionPrivate21securityConfiguration(
+    QCoapConnectionPrivate *self) {
+  return &self->securityConfiguration;
+}
+
+//  writes the data member QCoapSecurityConfiguration
+//      QCoapConnectionPrivate::securityConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCoapConnectionPrivate21securityConfiguration(
+    QCoapConnectionPrivate *self,
+    const QCoapSecurityConfiguration *value) {
+  self->securityConfiguration = *value;
+}
+
+//  reads the data member QtCoap::SecurityMode
+//      QCoapConnectionPrivate::securityMode
+extern "C" Q_DECL_EXPORT
+QtCoap::SecurityMode ritual_get_22QCoapConnectionPrivate12securityMode(
+    QCoapConnectionPrivate *self) {
+  return self->securityMode;
+}
+
+//  writes the data member QtCoap::SecurityMode
+//      QCoapConnectionPrivate::securityMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCoapConnectionPrivate12securityMode(
+    QCoapConnectionPrivate *self,
+    QtCoap::SecurityMode value) {
+  self->securityMode = value;
+}
+
+//  reads the data member QCoapConnection::ConnectionState
+//      QCoapConnectionPrivate::state
+extern "C" Q_DECL_EXPORT
+QCoapConnection::ConnectionState ritual_get_22QCoapConnectionPrivate5state(
+    QCoapConnectionPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QCoapConnection::ConnectionState
+//      QCoapConnectionPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCoapConnectionPrivate5state(
+    QCoapConnectionPrivate *self,
+    QCoapConnection::ConnectionState value) {
+  self->state = value;
+}
+
+#if QT_CONFIG(networkinterface)
+//  reads the data member QNetworkInterface
+//      QCoapConnectionPrivate::udpNetworkInterface
+extern "C" Q_DECL_EXPORT
+QNetworkInterface *ritual_get_22QCoapConnectionPrivate19udpNetworkInterface(
+    QCoapConnectionPrivate *self) {
+  return &self->udpNetworkInterface;
+}
+#endif  // QT_CONFIG(networkinterface)
+
+#if QT_CONFIG(networkinterface)
+//  writes the data member QNetworkInterface
+//      QCoapConnectionPrivate::udpNetworkInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCoapConnectionPrivate19udpNetworkInterface(
+    QCoapConnectionPrivate *self,
+    const QNetworkInterface *value) {
+  self->udpNetworkInterface = *value;
+}
+#endif  // QT_CONFIG(networkinterface)

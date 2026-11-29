@@ -63,6 +63,66 @@
     ],
     "ritual_ZN10Qt3DRender5Quick19Scene2DSharedObject7cleanupEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject15m_renderControl": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject15m_renderControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject13m_quickWindow": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject13m_quickWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject15m_renderManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject15m_renderManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject14m_renderThread": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject14m_renderThread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject14m_renderObject": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject14m_renderObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject12m_disallowed": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject12m_disallowed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject10m_quitting": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject10m_quitting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject13m_requestSync": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject13m_requestSync": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject10m_prepared": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject10m_prepared": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender5Quick19Scene2DSharedObject13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

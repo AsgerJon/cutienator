@@ -34,6 +34,10 @@
     ],
     "ritual_own_ZN14QScxmlInternal13EventLoopHook10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14QScxmlInternal13EventLoopHook3smp": ["address", "address"],
+    "ritual_set_14QScxmlInternal13EventLoopHook3smp": [
+      "nothing", "address", "address"
     ]
   }
 }

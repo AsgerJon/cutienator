@@ -7,6 +7,292 @@
   "sigils": {
     "ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndicesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndicesC1Ev": ["address"],
+    "ritual_ZN21QSSGRhiShaderPipeline20CommonUniformIndicesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices17cameraPositionIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices17cameraPositionIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices18cameraDirectionIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices18cameraDirectionIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23viewProjectionMatrixIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23viewProjectionMatrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices19projectionMatrixIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices19projectionMatrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices26inverseProjectionMatrixIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices26inverseProjectionMatrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices13viewMatrixIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices13viewMatrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices22modelViewProjectionIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices22modelViewProjectionIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices15normalMatrixIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices15normalMatrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices14modelMatrixIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices14modelMatrixIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices24lightProbeOrientationIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices24lightProbeOrientationIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23lightProbePropertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23lightProbePropertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices25material_emissiveColorIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices25material_emissiveColorIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices21material_baseColorIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices21material_baseColorIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices20material_specularIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices20material_specularIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices19cameraPropertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices19cameraPropertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices22light_ambient_totalIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices22light_ambient_totalIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices22material_propertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices22material_propertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties2Idx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties2Idx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties3Idx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties3Idx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties4Idx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties4Idx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties5Idx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23material_properties5Idx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23material_attenuationIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23material_attenuationIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices18thicknessFactorIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices18thicknessFactorIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices26clearcoatNormalStrengthIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices26clearcoatNormalStrengthIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices24clearcoatFresnelPowerIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices24clearcoatFresnelPowerIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices16rhiPropertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices16rhiPropertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices17displaceAmountIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices17displaceAmountIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices17boneTransformsIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices17boneTransformsIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23boneNormalTransformsIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23boneNormalTransformsIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices20shadowDepthAdjustIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices20shadowDepthAdjustIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices12pointSizeIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices12pointSizeIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices15morphWeightsIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices15morphWeightsIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices28reflectionProbeCubeMapCenter": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices28reflectionProbeCubeMapCenter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices21reflectionProbeBoxMax": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices21reflectionProbeBoxMax": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices21reflectionProbeBoxMin": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices21reflectionProbeBoxMin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices25reflectionProbeCorrection": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices25reflectionProbeCorrection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices13specularAAIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices13specularAAIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices11fogColorIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices11fogColorIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices14fogSunColorIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices14fogSunColorIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices21fogDepthPropertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices21fogDepthPropertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices22fogHeightPropertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices22fogHeightPropertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices24fogTransmitPropertiesIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices24fogTransmitPropertiesIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices23lightAndShadowCountsIdx": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices23lightAndShadowCountsIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices14abufImageWidth": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices14abufImageWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices13listNodeCount": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices13listNodeCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices8viewSize": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices8viewSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QSSGRhiShaderPipeline20CommonUniformIndices7samples": [
+      "int", "address"
+    ],
+    "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices7samples": [
+      "nothing", "address", "int"
     ]
   }
 }

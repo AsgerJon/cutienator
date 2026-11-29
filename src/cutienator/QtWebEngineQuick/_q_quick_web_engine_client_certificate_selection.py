@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -53,7 +55,9 @@ class QQuickWebEngineClientCertificateSelection(QObject):
   Every function of Qt's QQuickWebEngineClientCertificateSelection that has a
   ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
   'host', 'select', 'selectNone'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's
+  QQuickWebEngineClientCertificateSelection that Python can read are
+  attributes, 1 in all: 'm_certificates'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -172,12 +176,39 @@ class QQuickWebEngineClientCertificateSelection(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineClientCertificateSelection, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_certificates = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_certificates.GET
+  def _getM_certificates(
+      self,
+  ) -> QList[QQuickWebEngineClientCertificateOption]:
+    """
+    Reads Qt's data member 'QList<QQuickWebEngineClientCertificateOption *>
+    QQuickWebEngineClientCertificateSelection::m_certificates' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickWebEngineClientCertificateSelection. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<QQuickWebEngineClientCertificateOption *>
+    #      QQuickWebEngineClientCertificateSelection::m_certificates
+    address = self.uglySide.call(
+        'ritual_get_41QQuickWebEngineClientCertificateSelection14m_certific'
+        'ates',
+    )
+    from . import QQuickWebEngineClientCertificateOption
+    return QList[QQuickWebEngineClientCertificateOption]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -227,6 +258,30 @@ class QQuickWebEngineClientCertificateSelection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_certificates.SET
+  def _setM_certificates(
+      self,
+      value: QList[QQuickWebEngineClientCertificateOption],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickWebEngineClientCertificateOption *>
+    QQuickWebEngineClientCertificateSelection::m_certificates'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWebEngineClientCertificateOption
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickWebEngineClientCertificateOption](value)
+    if not isinstance(value, QList[QQuickWebEngineClientCertificateOption]):
+      raise TypeException(
+          'm_certificates', value, QList[QQuickWebEngineClientCertificateOption])
+    #  writes the data member QList<QQuickWebEngineClientCertificateOption *>
+    #      QQuickWebEngineClientCertificateSelection::m_certificates
+    self.uglySide.call(
+        'ritual_set_41QQuickWebEngineClientCertificateSelection14m_certific'
+        'ates',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

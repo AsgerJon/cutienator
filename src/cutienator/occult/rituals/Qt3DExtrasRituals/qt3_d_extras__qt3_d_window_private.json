@@ -14,6 +14,72 @@
     ],
     "ritual_take_Qt3DExtras_Qt3DWindowPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate14m_aspectEngine": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate14m_aspectEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate14m_renderAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate14m_renderAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate13m_inputAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_inputAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate13m_logicAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_logicAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate16m_renderSettings": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate16m_renderSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate17m_forwardRenderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate17m_forwardRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate15m_defaultCamera": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate15m_defaultCamera": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate15m_inputSettings": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate15m_inputSettings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate6m_root": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate6m_root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate10m_userRoot": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate10m_userRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras17Qt3DWindowPrivate13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_initialized": [
+      "nothing", "address", "bool"
     ]
   }
 }

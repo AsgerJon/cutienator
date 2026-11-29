@@ -10,6 +10,42 @@
     "ritual_ZNK8Qt3DCore13QJointPrivate6q_funcEv": ["address", "address"],
     "ritual_take_Qt3DCore_QJointPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate19m_inverseBindMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore13QJointPrivate19m_inverseBindMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate13m_childJoints": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore13QJointPrivate13m_childJoints": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate10m_rotation": ["address", "address"],
+    "ritual_set_8Qt3DCore13QJointPrivate10m_rotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate13m_translation": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore13QJointPrivate13m_translation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate7m_scale": ["address", "address"],
+    "ritual_set_8Qt3DCore13QJointPrivate7m_scale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate6m_name": ["text", "address"],
+    "ritual_set_8Qt3DCore13QJointPrivate6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_8Qt3DCore13QJointPrivate21m_eulerRotationAngles": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore13QJointPrivate21m_eulerRotationAngles": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -77,3 +77,39 @@ QMetaProperty *ritual_ZNK22QPropertyChangeTrigger8propertyEv(
     const QPropertyChangeTrigger *self) {
   return new QMetaProperty(self->property());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlJavaScriptExpression *
+//      QPropertyChangeTrigger::m_expression
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression *ritual_get_22QPropertyChangeTrigger12m_expression(
+    QPropertyChangeTrigger *self) {
+  return self->m_expression;
+}
+
+//  writes the data member QQmlJavaScriptExpression *
+//      QPropertyChangeTrigger::m_expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPropertyChangeTrigger12m_expression(
+    QPropertyChangeTrigger *self,
+    QQmlJavaScriptExpression *value) {
+  self->m_expression = value;
+}
+
+//  reads the data member int QPropertyChangeTrigger::propertyIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QPropertyChangeTrigger13propertyIndex(
+    QPropertyChangeTrigger *self) {
+  return self->propertyIndex;
+}
+
+//  writes the data member int QPropertyChangeTrigger::propertyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QPropertyChangeTrigger13propertyIndex(
+    QPropertyChangeTrigger *self,
+    int value) {
+  self->propertyIndex = value;
+}

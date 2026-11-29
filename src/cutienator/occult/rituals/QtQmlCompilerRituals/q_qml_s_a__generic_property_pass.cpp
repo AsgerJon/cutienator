@@ -301,3 +301,67 @@ void ritual_own_ZN6QQmlSA19GenericPropertyPass7onWriteERKNS_7ElementERK7QStringS
       *writeScope,
       *location);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member OnBinding QQmlSA::GenericPropertyPass::m_onBinding
+extern "C" Q_DECL_EXPORT
+void *ritual_get_6QQmlSA19GenericPropertyPass11m_onBinding(
+    QQmlSA::GenericPropertyPass *self) {
+  return reinterpret_cast<void *>(self->m_onBinding);
+}
+
+//  writes the data member OnBinding QQmlSA::GenericPropertyPass::m_onBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19GenericPropertyPass11m_onBinding(
+    QQmlSA::GenericPropertyPass *self,
+    void *value) {
+  self->m_onBinding = reinterpret_cast<QQmlSA::GenericPropertyPass::OnBinding>(value);
+}
+
+//  reads the data member OnRead QQmlSA::GenericPropertyPass::m_onRead
+extern "C" Q_DECL_EXPORT
+void *ritual_get_6QQmlSA19GenericPropertyPass8m_onRead(
+    QQmlSA::GenericPropertyPass *self) {
+  return reinterpret_cast<void *>(self->m_onRead);
+}
+
+//  writes the data member OnRead QQmlSA::GenericPropertyPass::m_onRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19GenericPropertyPass8m_onRead(
+    QQmlSA::GenericPropertyPass *self,
+    void *value) {
+  self->m_onRead = reinterpret_cast<QQmlSA::GenericPropertyPass::OnRead>(value);
+}
+
+//  reads the data member OnCall QQmlSA::GenericPropertyPass::m_onCall
+extern "C" Q_DECL_EXPORT
+void *ritual_get_6QQmlSA19GenericPropertyPass8m_onCall(
+    QQmlSA::GenericPropertyPass *self) {
+  return reinterpret_cast<void *>(self->m_onCall);
+}
+
+//  writes the data member OnCall QQmlSA::GenericPropertyPass::m_onCall
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19GenericPropertyPass8m_onCall(
+    QQmlSA::GenericPropertyPass *self,
+    void *value) {
+  self->m_onCall = reinterpret_cast<QQmlSA::GenericPropertyPass::OnCall>(value);
+}
+
+//  reads the data member OnWrite QQmlSA::GenericPropertyPass::m_onWrite
+extern "C" Q_DECL_EXPORT
+void *ritual_get_6QQmlSA19GenericPropertyPass9m_onWrite(
+    QQmlSA::GenericPropertyPass *self) {
+  return reinterpret_cast<void *>(self->m_onWrite);
+}
+
+//  writes the data member OnWrite QQmlSA::GenericPropertyPass::m_onWrite
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA19GenericPropertyPass9m_onWrite(
+    QQmlSA::GenericPropertyPass *self,
+    void *value) {
+  self->m_onWrite = reinterpret_cast<QQmlSA::GenericPropertyPass::OnWrite>(value);
+}

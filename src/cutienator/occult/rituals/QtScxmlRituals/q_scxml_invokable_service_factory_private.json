@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN36QScxmlInvokableServiceFactoryPrivateC1ERKN23QScxmlExecutableContent10InvokeInfoERK5QListIiERKS4_INS0_13ParameterInfoEE": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_36QScxmlInvokableServiceFactoryPrivate10invokeInfo": [
+      "address", "address"
+    ],
+    "ritual_set_36QScxmlInvokableServiceFactoryPrivate10invokeInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QScxmlInvokableServiceFactoryPrivate5names": [
+      "address", "address"
+    ],
+    "ritual_set_36QScxmlInvokableServiceFactoryPrivate5names": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QScxmlInvokableServiceFactoryPrivate10parameters": [
+      "address", "address"
+    ],
+    "ritual_set_36QScxmlInvokableServiceFactoryPrivate10parameters": [
+      "nothing", "address", "address"
     ]
   }
 }

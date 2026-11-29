@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   'setY', 'transposed', '__iadd__', '__isub__', '__imul__', '__itruediv__',
   'dotProduct', '__eq__', '__ne__', '__add__', '__sub__', '__mul__',
   '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPoint'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  from Python, in 4 ways; see '__init__'. The data members of Qt's QPointF
+  that Python can read are attributes, 2 in all: 'xp', 'yp'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +65,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 32 functions Qt declares: 2 takes or gives a type that cannot be
+  2 of the 33 functions Qt declares: 2 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -133,12 +137,35 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPointF, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  xp = Field()
+  yp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @xp.GET
+  def _getXp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPointF::xp'.
+    """
+    #  reads the data member qreal QPointF::xp
+    return self._callAs('QPointF', 'ritual_get_7QPointF2xp')
+
+  @yp.GET
+  def _getYp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPointF::yp'.
+    """
+    #  reads the data member qreal QPointF::yp
+    return self._callAs('QPointF', 'ritual_get_7QPointF2yp')
 
   def manhattanLength(self) -> float:
     """
@@ -213,6 +240,28 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @xp.SET
+  def _setXp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPointF::xp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xp', value, int, float)
+    #  writes the data member qreal QPointF::xp
+    self._callAs('QPointF', 'ritual_set_7QPointF2xp', value)
+
+  @yp.SET
+  def _setYp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPointF::yp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yp', value, int, float)
+    #  writes the data member qreal QPointF::yp
+    self._callAs('QPointF', 'ritual_set_7QPointF2yp', value)
+
   @overload(float)
   def setX(self, x: float) -> None:
     """
@@ -252,6 +301,17 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPointF:
+    """
+    Gives a new QPointF made by Qt's copy constructor: a C++ QPointF of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPointF(self)
+
+  def __deepcopy__(self, memo: dict) -> QPointF:
+    """As '__copy__': C++ copies a QPointF whole."""
+    return QPointF(self)
 
   @overload(THIS)
   def __iadd__(self, p: QPointF) -> QPointF:
@@ -733,6 +793,26 @@ class QPointF(CuteMixin, metaclass=MetaCute):
     #  QPointF::QPointF(qreal xpos, qreal ypos)
     self._noteCreation(QPointF, lambda: Rituals.call(
         'ritual_ZN7QPointFC1Edd', xpos, ypos,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPointF) -> None:
+    """
+    Notes what was given, for Qt's 'QPointF::QPointF(const QPointF &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpointf.html#QPointF
+
+    Parameters
+    ----------
+
+    other : QPointF
+      Passed on as a value: Qt reads the C++ QPointF, which stays Python's
+      own.
+    """
+    #  QPointF::QPointF(const QPointF &other)
+    self._noteCreation(QPointF, lambda: Rituals.call(
+        'ritual_ZN7QPointFC1ERKS_', self._valueOf(other, 'QPointF'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

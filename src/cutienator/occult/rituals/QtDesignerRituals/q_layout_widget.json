@@ -44,6 +44,22 @@
     ],
     "ritual_own_ZN13QLayoutWidget10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13QLayoutWidget12m_formWindow": ["address", "address"],
+    "ritual_set_13QLayoutWidget12m_formWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QLayoutWidget12m_leftMargin": ["int", "address"],
+    "ritual_set_13QLayoutWidget12m_leftMargin": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutWidget11m_topMargin": ["int", "address"],
+    "ritual_set_13QLayoutWidget11m_topMargin": ["nothing", "address", "int"],
+    "ritual_get_13QLayoutWidget13m_rightMargin": ["int", "address"],
+    "ritual_set_13QLayoutWidget13m_rightMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QLayoutWidget14m_bottomMargin": ["int", "address"],
+    "ritual_set_13QLayoutWidget14m_bottomMargin": [
+      "nothing", "address", "int"
     ]
   }
 }

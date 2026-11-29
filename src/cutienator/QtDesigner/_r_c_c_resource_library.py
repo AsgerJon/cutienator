@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,13 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   'reset', 'writeHeader', 'writeMangleNamespaceFunction',
   'writeAddNamespaceFunction', 'writeDecimal', 'writeHex', 'writeNumber2',
   'writeNumber4', 'writeNumber8', 'writeByteArray', 'write', 'writeString'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's RCCResourceLibrary that Python can read are attributes, 20 in all:
+  'm_fileNames', 'm_resourceRoot', 'm_initName', 'm_outputName', 'm_format',
+  'm_verbose', 'm_compressionAlgo', 'm_compressLevel', 'm_compressThreshold',
+  'm_treeOffset', 'm_namesOffset', 'm_dataOffset', 'm_overallFlags',
+  'm_useNameSpace', 'm_failedResources', 'm_errorDevice', 'm_outDevice',
+  'm_out', 'm_formatVersion', 'm_noZstd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +75,10 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     const': gives a type Python has no way to take yet.
   - Qt's 'void RCCResourceLibrary::writeChar(char c)': takes a single letter
     as C has it.
+  - Qt's 'reads the data member ZSTD_CCtx * RCCResourceLibrary::m_zstdCCtx':
+    gives 'struct ZSTD_CCtx_s', which has no cute class yet.
+  - Qt's 'reads the data member RCCFileInfo * RCCResourceLibrary::m_root':
+    gives 'RCCFileInfo', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -223,12 +235,250 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's RCCResourceLibrary, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fileNames = Field()
+  m_resourceRoot = Field()
+  m_initName = Field()
+  m_outputName = Field()
+  m_format = Field()
+  m_verbose = Field()
+  m_compressionAlgo = Field()
+  m_compressLevel = Field()
+  m_compressThreshold = Field()
+  m_treeOffset = Field()
+  m_namesOffset = Field()
+  m_dataOffset = Field()
+  m_overallFlags = Field()
+  m_useNameSpace = Field()
+  m_failedResources = Field()
+  m_errorDevice = Field()
+  m_outDevice = Field()
+  m_out = Field()
+  m_formatVersion = Field()
+  m_noZstd = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileNames.GET
+  def _getM_fileNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList RCCResourceLibrary::m_fileNames' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this RCCResourceLibrary. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList RCCResourceLibrary::m_fileNames
+    address = self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary11m_fileNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_resourceRoot.GET
+  def _getM_resourceRoot(self) -> str:
+    """
+    Reads Qt's data member 'QString RCCResourceLibrary::m_resourceRoot'.
+    """
+    #  reads the data member QString RCCResourceLibrary::m_resourceRoot
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary14m_resourceRoot',
+    )
+
+  @m_initName.GET
+  def _getM_initName(self) -> str:
+    """
+    Reads Qt's data member 'QString RCCResourceLibrary::m_initName'.
+    """
+    #  reads the data member QString RCCResourceLibrary::m_initName
+    return self.uglySide.call('ritual_get_18RCCResourceLibrary10m_initName')
+
+  @m_outputName.GET
+  def _getM_outputName(self) -> str:
+    """
+    Reads Qt's data member 'QString RCCResourceLibrary::m_outputName'.
+    """
+    #  reads the data member QString RCCResourceLibrary::m_outputName
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary12m_outputName',
+    )
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'RCCResourceLibrary::Format
+    RCCResourceLibrary::m_format'.
+    """
+    #  reads the data member Format RCCResourceLibrary::m_format
+    return RCCResourceLibrary.Format(self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary8m_format',
+    ))
+
+  @m_verbose.GET
+  def _getM_verbose(self) -> bool:
+    """
+    Reads Qt's data member 'bool RCCResourceLibrary::m_verbose'.
+    """
+    #  reads the data member bool RCCResourceLibrary::m_verbose
+    return self.uglySide.call('ritual_get_18RCCResourceLibrary9m_verbose')
+
+  @m_compressionAlgo.GET
+  def _getM_compressionAlgo(self) -> CompressionAlgorithm:
+    """
+    Reads Qt's data member 'RCCResourceLibrary::CompressionAlgorithm
+    RCCResourceLibrary::m_compressionAlgo'.
+    """
+    #  reads the data member CompressionAlgorithm
+    #      RCCResourceLibrary::m_compressionAlgo
+    return RCCResourceLibrary.CompressionAlgorithm(self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary17m_compressionAlgo',
+    ))
+
+  @m_compressLevel.GET
+  def _getM_compressLevel(self) -> int:
+    """
+    Reads Qt's data member 'int RCCResourceLibrary::m_compressLevel'.
+    """
+    #  reads the data member int RCCResourceLibrary::m_compressLevel
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary15m_compressLevel',
+    )
+
+  @m_compressThreshold.GET
+  def _getM_compressThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int RCCResourceLibrary::m_compressThreshold'.
+    """
+    #  reads the data member int RCCResourceLibrary::m_compressThreshold
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary19m_compressThreshold',
+    )
+
+  @m_treeOffset.GET
+  def _getM_treeOffset(self) -> int:
+    """
+    Reads Qt's data member 'int RCCResourceLibrary::m_treeOffset'.
+    """
+    #  reads the data member int RCCResourceLibrary::m_treeOffset
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary12m_treeOffset',
+    )
+
+  @m_namesOffset.GET
+  def _getM_namesOffset(self) -> int:
+    """
+    Reads Qt's data member 'int RCCResourceLibrary::m_namesOffset'.
+    """
+    #  reads the data member int RCCResourceLibrary::m_namesOffset
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary13m_namesOffset',
+    )
+
+  @m_dataOffset.GET
+  def _getM_dataOffset(self) -> int:
+    """
+    Reads Qt's data member 'int RCCResourceLibrary::m_dataOffset'.
+    """
+    #  reads the data member int RCCResourceLibrary::m_dataOffset
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary12m_dataOffset',
+    )
+
+  @m_overallFlags.GET
+  def _getM_overallFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint32 RCCResourceLibrary::m_overallFlags'.
+    """
+    #  reads the data member quint32 RCCResourceLibrary::m_overallFlags
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary14m_overallFlags',
+    )
+
+  @m_useNameSpace.GET
+  def _getM_useNameSpace(self) -> bool:
+    """
+    Reads Qt's data member 'bool RCCResourceLibrary::m_useNameSpace'.
+    """
+    #  reads the data member bool RCCResourceLibrary::m_useNameSpace
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary14m_useNameSpace',
+    )
+
+  @m_failedResources.GET
+  def _getM_failedResources(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    RCCResourceLibrary::m_failedResources' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    RCCResourceLibrary. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      RCCResourceLibrary::m_failedResources
+    address = self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary17m_failedResources',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_errorDevice.GET
+  def _getM_errorDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * RCCResourceLibrary::m_errorDevice'.
+    """
+    #  reads the data member QIODevice * RCCResourceLibrary::m_errorDevice
+    address = self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary13m_errorDevice',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_outDevice.GET
+  def _getM_outDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * RCCResourceLibrary::m_outDevice'.
+    """
+    #  reads the data member QIODevice * RCCResourceLibrary::m_outDevice
+    address = self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary11m_outDevice',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @m_out.GET
+  def _getM_out(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray RCCResourceLibrary::m_out' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this RCCResourceLibrary. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray RCCResourceLibrary::m_out
+    address = self.uglySide.call('ritual_get_18RCCResourceLibrary5m_out')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_formatVersion.GET
+  def _getM_formatVersion(self) -> int:
+    """
+    Reads Qt's data member 'quint8 RCCResourceLibrary::m_formatVersion'.
+    """
+    #  reads the data member quint8 RCCResourceLibrary::m_formatVersion
+    return self.uglySide.call(
+        'ritual_get_18RCCResourceLibrary15m_formatVersion',
+    )
+
+  @m_noZstd.GET
+  def _getM_noZstd(self) -> bool:
+    """
+    Reads Qt's data member 'bool RCCResourceLibrary::m_noZstd'.
+    """
+    #  reads the data member bool RCCResourceLibrary::m_noZstd
+    return self.uglySide.call('ritual_get_18RCCResourceLibrary8m_noZstd')
 
   def format(self) -> Format:
     """
@@ -423,6 +673,276 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fileNames.SET
+  def _setM_fileNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList RCCResourceLibrary::m_fileNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_fileNames', value, QStringList)
+    #  writes the data member QStringList RCCResourceLibrary::m_fileNames
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary11m_fileNames', self._valueOf(value),
+    )
+
+  @m_resourceRoot.SET
+  def _setM_resourceRoot(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString RCCResourceLibrary::m_resourceRoot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_resourceRoot', value, str)
+    #  writes the data member QString RCCResourceLibrary::m_resourceRoot
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary14m_resourceRoot', value,
+    )
+
+  @m_initName.SET
+  def _setM_initName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString RCCResourceLibrary::m_initName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_initName', value, str)
+    #  writes the data member QString RCCResourceLibrary::m_initName
+    self.uglySide.call('ritual_set_18RCCResourceLibrary10m_initName', value)
+
+  @m_outputName.SET
+  def _setM_outputName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString RCCResourceLibrary::m_outputName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_outputName', value, str)
+    #  writes the data member QString RCCResourceLibrary::m_outputName
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary12m_outputName', value,
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'RCCResourceLibrary::Format
+    RCCResourceLibrary::m_format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, RCCResourceLibrary.Format):
+      raise TypeException('m_format', value, RCCResourceLibrary.Format)
+    #  writes the data member Format RCCResourceLibrary::m_format
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary8m_format', value.value,
+    )
+
+  @m_verbose.SET
+  def _setM_verbose(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool RCCResourceLibrary::m_verbose'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_verbose', value, bool)
+    #  writes the data member bool RCCResourceLibrary::m_verbose
+    self.uglySide.call('ritual_set_18RCCResourceLibrary9m_verbose', value)
+
+  @m_compressionAlgo.SET
+  def _setM_compressionAlgo(self, value: CompressionAlgorithm) -> None:
+    """
+    Writes Qt's data member 'RCCResourceLibrary::CompressionAlgorithm
+    RCCResourceLibrary::m_compressionAlgo'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, RCCResourceLibrary.CompressionAlgorithm):
+      raise TypeException(
+          'm_compressionAlgo', value, RCCResourceLibrary.CompressionAlgorithm)
+    #  writes the data member CompressionAlgorithm
+    #      RCCResourceLibrary::m_compressionAlgo
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary17m_compressionAlgo', value.value,
+    )
+
+  @m_compressLevel.SET
+  def _setM_compressLevel(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RCCResourceLibrary::m_compressLevel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_compressLevel', value, int)
+    #  writes the data member int RCCResourceLibrary::m_compressLevel
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary15m_compressLevel', value,
+    )
+
+  @m_compressThreshold.SET
+  def _setM_compressThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RCCResourceLibrary::m_compressThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_compressThreshold', value, int)
+    #  writes the data member int RCCResourceLibrary::m_compressThreshold
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary19m_compressThreshold', value,
+    )
+
+  @m_treeOffset.SET
+  def _setM_treeOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RCCResourceLibrary::m_treeOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_treeOffset', value, int)
+    #  writes the data member int RCCResourceLibrary::m_treeOffset
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary12m_treeOffset', value,
+    )
+
+  @m_namesOffset.SET
+  def _setM_namesOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RCCResourceLibrary::m_namesOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_namesOffset', value, int)
+    #  writes the data member int RCCResourceLibrary::m_namesOffset
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary13m_namesOffset', value,
+    )
+
+  @m_dataOffset.SET
+  def _setM_dataOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int RCCResourceLibrary::m_dataOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dataOffset', value, int)
+    #  writes the data member int RCCResourceLibrary::m_dataOffset
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary12m_dataOffset', value,
+    )
+
+  @m_overallFlags.SET
+  def _setM_overallFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 RCCResourceLibrary::m_overallFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_overallFlags', value, int)
+    #  writes the data member quint32 RCCResourceLibrary::m_overallFlags
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary14m_overallFlags', value,
+    )
+
+  @m_useNameSpace.SET
+  def _setM_useNameSpace(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool RCCResourceLibrary::m_useNameSpace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useNameSpace', value, bool)
+    #  writes the data member bool RCCResourceLibrary::m_useNameSpace
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary14m_useNameSpace', value,
+    )
+
+  @m_failedResources.SET
+  def _setM_failedResources(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    RCCResourceLibrary::m_failedResources'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_failedResources', value, QStringList)
+    #  writes the data member QStringList
+    #      RCCResourceLibrary::m_failedResources
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary17m_failedResources',
+        self._valueOf(value),
+    )
+
+  @m_errorDevice.SET
+  def _setM_errorDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * RCCResourceLibrary::m_errorDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_errorDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * RCCResourceLibrary::m_errorDevice
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary13m_errorDevice',
+        self._addressOf(value),
+    )
+
+  @m_outDevice.SET
+  def _setM_outDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * RCCResourceLibrary::m_outDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('m_outDevice', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * RCCResourceLibrary::m_outDevice
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary11m_outDevice',
+        self._addressOf(value),
+    )
+
+  @m_out.SET
+  def _setM_out(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray RCCResourceLibrary::m_out'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_out', value, QByteArray)
+    #  writes the data member QByteArray RCCResourceLibrary::m_out
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary5m_out', self._valueOf(value),
+    )
+
+  @m_formatVersion.SET
+  def _setM_formatVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 RCCResourceLibrary::m_formatVersion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_formatVersion', value, int)
+    #  writes the data member quint8 RCCResourceLibrary::m_formatVersion
+    self.uglySide.call(
+        'ritual_set_18RCCResourceLibrary15m_formatVersion', value,
+    )
+
+  @m_noZstd.SET
+  def _setM_noZstd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool RCCResourceLibrary::m_noZstd'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_noZstd', value, bool)
+    #  writes the data member bool RCCResourceLibrary::m_noZstd
+    self.uglySide.call('ritual_set_18RCCResourceLibrary8m_noZstd', value)
 
   @overload(Format)
   def setFormat(self, f: Format) -> None:
@@ -867,9 +1387,8 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
         self._valueOf(other),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, str: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def write(self, str: bytes) -> None:
     """
     Calls Qt's 'void RCCResourceLibrary::write(const char *a0, int len)'.
 
@@ -878,15 +1397,13 @@ class RCCResourceLibrary(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void RCCResourceLibrary::write(const char *a0, int len)
     self.uglySide.call(
-        'ritual_ZN18RCCResourceLibrary5writeEPKci', self._bytesOf(str), len,
+        'ritual_ZN18RCCResourceLibrary5writeEPKci', str, len(str),
     )
 
   @overload(str)

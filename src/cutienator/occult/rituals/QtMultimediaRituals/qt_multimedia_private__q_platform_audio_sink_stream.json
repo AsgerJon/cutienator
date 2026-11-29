@@ -52,6 +52,36 @@
     ],
     "ritual_take_QtMultimediaPrivate_QPlatformAudioSinkStream": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream8m_device": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream8m_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream31m_streamIdleDetectionConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream31m_streamIdleDetectionConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_ringbufferHasSpaceConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_ringbufferHasSpaceConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_iodeviceHasNewDataConnection": [
+      "address", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream30m_iodeviceHasNewDataConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QtMultimediaPrivate24QPlatformAudioSinkStream29m_pullIODeviceReentrancyGuard": [
+      "bool", "address"
+    ],
+    "ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream29m_pullIODeviceReentrancyGuard": [
+      "nothing", "address", "bool"
     ]
   }
 }

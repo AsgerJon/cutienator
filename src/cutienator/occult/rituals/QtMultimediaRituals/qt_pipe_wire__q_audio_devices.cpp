@@ -338,3 +338,45 @@ bool ritual_own_ZNK10QtPipeWire13QAudioDevices14hasCallbackApiEv(
 }
 
 #endif  // QT_CONFIG(pipewire)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(pipewire)
+
+//  reads the data member QList<QAudioDevice>
+//      QtPipeWire::QAudioDevices::m_sourceDeviceList
+extern "C" Q_DECL_EXPORT
+QList<QAudioDevice> *ritual_get_10QtPipeWire13QAudioDevices18m_sourceDeviceList(
+    QtPipeWire::QAudioDevices *self) {
+  return &self->m_sourceDeviceList;
+}
+
+//  writes the data member QList<QAudioDevice>
+//      QtPipeWire::QAudioDevices::m_sourceDeviceList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QtPipeWire13QAudioDevices18m_sourceDeviceList(
+    QtPipeWire::QAudioDevices *self,
+    const QList<QAudioDevice> *value) {
+  self->m_sourceDeviceList = *value;
+}
+
+//  reads the data member QList<QAudioDevice>
+//      QtPipeWire::QAudioDevices::m_sinkDeviceList
+extern "C" Q_DECL_EXPORT
+QList<QAudioDevice> *ritual_get_10QtPipeWire13QAudioDevices16m_sinkDeviceList(
+    QtPipeWire::QAudioDevices *self) {
+  return &self->m_sinkDeviceList;
+}
+
+//  writes the data member QList<QAudioDevice>
+//      QtPipeWire::QAudioDevices::m_sinkDeviceList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QtPipeWire13QAudioDevices16m_sinkDeviceList(
+    QtPipeWire::QAudioDevices *self,
+    const QList<QAudioDevice> *value) {
+  self->m_sinkDeviceList = *value;
+}
+
+#endif  // QT_CONFIG(pipewire)

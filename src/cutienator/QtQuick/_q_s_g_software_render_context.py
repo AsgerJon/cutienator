@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGRenderContext, QSGRendererInterface
@@ -53,7 +55,9 @@ class QSGSoftwareRenderContext(QSGRenderContext):
   Python can call so far, 7 names in all: 'metaObject', 'initializeIfNeeded',
   'invalidate', 'renderNextFrame', 'createTexture', 'createRenderer',
   'maxTextureSize'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QSGSoftwareRenderContext that Python can read are attributes, 2 in all:
+  'm_initialized', 'm_activePainter'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +114,43 @@ class QSGSoftwareRenderContext(QSGRenderContext):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRenderContext, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_initialized = Field()
+  m_activePainter = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSGSoftwareRenderContext::m_initialized'.
+    """
+    #  reads the data member bool QSGSoftwareRenderContext::m_initialized
+    return self.uglySide.call(
+        'ritual_get_24QSGSoftwareRenderContext13m_initialized',
+    )
+
+  @m_activePainter.GET
+  def _getM_activePainter(self) -> Optional[QPainter]:
+    """
+    Reads Qt's data member 'QPainter *
+    QSGSoftwareRenderContext::m_activePainter'.
+    """
+    #  reads the data member QPainter *
+    #      QSGSoftwareRenderContext::m_activePainter
+    address = self.uglySide.call(
+        'ritual_get_24QSGSoftwareRenderContext15m_activePainter',
+    )
+    from ..QtGui import QPainter
+    return QPainter._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -195,6 +230,36 @@ class QSGSoftwareRenderContext(QSGRenderContext):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSGSoftwareRenderContext::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QSGSoftwareRenderContext::m_initialized
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareRenderContext13m_initialized', value,
+    )
+
+  @m_activePainter.SET
+  def _setM_activePainter(self, value: QPainter) -> None:
+    """
+    Writes Qt's data member 'QPainter *
+    QSGSoftwareRenderContext::m_activePainter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainter
+    if not isinstance(value, (QPainter, NoneType)):
+      raise TypeException('m_activePainter', value, QPainter, NoneType)
+    #  writes the data member QPainter *
+    #      QSGSoftwareRenderContext::m_activePainter
+    self.uglySide.call(
+        'ritual_set_24QSGSoftwareRenderContext15m_activePainter',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

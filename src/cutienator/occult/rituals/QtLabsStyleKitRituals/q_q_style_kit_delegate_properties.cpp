@@ -681,3 +681,58 @@ void ritual_ZN28QQStyleKitDelegateProperties17fillHeightChangedEv(
     QQStyleKitDelegateProperties *self) {
   self->fillHeightChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitBorderProperties *
+//      QQStyleKitDelegateProperties::m_border
+extern "C" Q_DECL_EXPORT
+QQStyleKitBorderProperties *ritual_get_28QQStyleKitDelegateProperties8m_border(
+    QQStyleKitDelegateProperties *self) {
+  return self->m_border;
+}
+
+//  writes the data member QQStyleKitBorderProperties *
+//      QQStyleKitDelegateProperties::m_border
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQStyleKitDelegateProperties8m_border(
+    QQStyleKitDelegateProperties *self,
+    QQStyleKitBorderProperties *value) {
+  self->m_border = value;
+}
+
+//  reads the data member QQStyleKitShadowProperties *
+//      QQStyleKitDelegateProperties::m_shadow
+extern "C" Q_DECL_EXPORT
+QQStyleKitShadowProperties *ritual_get_28QQStyleKitDelegateProperties8m_shadow(
+    QQStyleKitDelegateProperties *self) {
+  return self->m_shadow;
+}
+
+//  writes the data member QQStyleKitShadowProperties *
+//      QQStyleKitDelegateProperties::m_shadow
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQStyleKitDelegateProperties8m_shadow(
+    QQStyleKitDelegateProperties *self,
+    QQStyleKitShadowProperties *value) {
+  self->m_shadow = value;
+}
+
+//  reads the data member QQStyleKitImageProperties *
+//      QQStyleKitDelegateProperties::m_image
+extern "C" Q_DECL_EXPORT
+QQStyleKitImageProperties *ritual_get_28QQStyleKitDelegateProperties7m_image(
+    QQStyleKitDelegateProperties *self) {
+  return self->m_image;
+}
+
+//  writes the data member QQStyleKitImageProperties *
+//      QQStyleKitDelegateProperties::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQStyleKitDelegateProperties7m_image(
+    QQStyleKitDelegateProperties *self,
+    QQStyleKitImageProperties *value) {
+  self->m_image = value;
+}

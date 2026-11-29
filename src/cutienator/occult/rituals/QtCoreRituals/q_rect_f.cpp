@@ -598,3 +598,61 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QRectF(QList<QRectF> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRectF::QRectF(const QRectF &other)
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_ZN6QRectFC1ERKS_(const QRectF *other) {
+  return new QRectF(*other);
+}
+
+//  reads the data member qreal QRectF::xp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_6QRectF2xp(QRectF *self) {
+  return self->xp;
+}
+
+//  writes the data member qreal QRectF::xp
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QRectF2xp(QRectF *self, qreal value) {
+  self->xp = value;
+}
+
+//  reads the data member qreal QRectF::yp
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_6QRectF2yp(QRectF *self) {
+  return self->yp;
+}
+
+//  writes the data member qreal QRectF::yp
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QRectF2yp(QRectF *self, qreal value) {
+  self->yp = value;
+}
+
+//  reads the data member qreal QRectF::w
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_6QRectF1w(QRectF *self) {
+  return self->w;
+}
+
+//  writes the data member qreal QRectF::w
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QRectF1w(QRectF *self, qreal value) {
+  self->w = value;
+}
+
+//  reads the data member qreal QRectF::h
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_6QRectF1h(QRectF *self) {
+  return self->h;
+}
+
+//  writes the data member qreal QRectF::h
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QRectF1h(QRectF *self, qreal value) {
+  self->h = value;
+}

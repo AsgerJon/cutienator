@@ -38,6 +38,12 @@
     ],
     "ritual_take_QInotifyFileSystemWatcherEngine": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QInotifyFileSystemWatcherEngine9inotifyFd": [
+      "int", "address"
+    ],
+    "ritual_set_31QInotifyFileSystemWatcherEngine9inotifyFd": [
+      "nothing", "address", "int"
     ]
   }
 }

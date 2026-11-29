@@ -213,3 +213,22 @@ void ritual_ZN37QSSGLayerRenderPreparationResultFlagsD1Ev(
     QSSGLayerRenderPreparationResultFlags *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGLayerRenderPreparationResultFlags::QSSGLayerRenderPreparationResultFl
+//      ags()
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderPreparationResultFlags *ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1Ev() {
+  return new QSSGLayerRenderPreparationResultFlags();
+}
+
+//  QSSGLayerRenderPreparationResultFlags::QSSGLayerRenderPreparationResultFl
+//      ags(const QSSGLayerRenderPreparationResultFlags &other)
+extern "C" Q_DECL_EXPORT
+QSSGLayerRenderPreparationResultFlags *ritual_ZN37QSSGLayerRenderPreparationResultFlagsC1ERKS_(
+    const QSSGLayerRenderPreparationResultFlags *other) {
+  return new QSSGLayerRenderPreparationResultFlags(*other);
+}

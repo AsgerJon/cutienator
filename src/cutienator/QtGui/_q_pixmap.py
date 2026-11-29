@@ -7,6 +7,7 @@ QPixmap binding of the Qt C++
 #  Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
@@ -14,7 +15,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QPaintDevice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -89,9 +90,6 @@ class QPixmap(QPaintDevice):
     has no name for.
   - Qt's 'QPixmap QPixmap::fromImage(QImage &&image, Qt::ImageConversionFlags
     flags)': takes a type Python has no way to hand over yet.
-  - Qt's 'bool QPixmap::loadFromData(const uchar *buf, uint len, const char
-    *format, Qt::ImageConversionFlags flags)': names 'uchar', which has no
-    cute class yet.
   - Qt's 'bool QPixmap::operator!() const': an operator Python has no name
     for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPixmap &a1)': an operator
@@ -1064,6 +1062,17 @@ class QPixmap(QPaintDevice):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPixmap:
+    """
+    Gives a new QPixmap made by Qt's copy constructor: a C++ QPixmap of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPixmap(self)
+
+  def __deepcopy__(self, memo: dict) -> QPixmap:
+    """As '__copy__': C++ copies a QPixmap whole."""
+    return QPixmap(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1325,6 +1334,51 @@ class QPixmap(QPaintDevice):
         fileName, self._bytesOf(format), flags.value,
     )
 
+  @overload(list, int)
+  @overload(list, int, str)
+  @overload(list, int, NoneType)
+  @overload(list, int, str, Qt.ImageConversionFlags)
+  @overload(list, int, NoneType, Qt.ImageConversionFlags)
+  def loadFromData(
+      self,
+      buf: list,
+      len: int,
+      format: Optional[str] = None,
+      flags: Qt.ImageConversionFlags = Qt.ImageConversionFlags.AutoColor,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QPixmap::loadFromData(const uchar *buf, uint len, const
+    char *format, Qt::ImageConversionFlags flags)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixmap.html#loadFromData
+
+    Parameters
+    ----------
+
+    buf : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    len : int
+      Passed on as it is.
+
+    format : Optional[str]
+      Passed on as the bytes of the text. None is passed on as no text. May
+      be left out, as in Qt: it is then None.
+
+    flags : Qt.ImageConversionFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.ImageConversionFlags.AutoColor.
+    """
+    #  bool QPixmap::loadFromData(const uchar *buf, uint len, const char
+    #      *format, Qt::ImageConversionFlags flags)
+    buf = (ctypes.c_ubyte * len(buf))(*buf)
+    return self.uglySide.call(
+        'ritual_ZN7QPixmap12loadFromDataEPKhjPKc6QFlagsIN2Qt19ImageConversi'
+        'onFlagEE',
+        ctypes.addressof(buf), len, self._bytesOf(format), flags.value,
+    )
+
   @overload(QByteArray)
   @overload(QByteArray, str)
   @overload(QByteArray, NoneType)
@@ -1530,3 +1584,15 @@ class QPixmap(QPaintDevice):
         "&QPixmap::data_ptr()': gives "
         "'QExplicitlySharedDataPointer<QPlatformPixmap>', which has no cute "
         "class yet.")
+
+
+#  Qt's 'QList<QPixmap>': the list of QPixmap, which 'QList[QPixmap]' gives.
+#  It is made here, so that there is one as soon as there can be a QPixmap.
+QList.createKind(
+    QPixmap, 'value',
+    make='ritual_list_make_QPixmap',
+    add='ritual_list_add_QPixmap',
+    size='ritual_list_size_QPixmap',
+    at='ritual_list_at_QPixmap',
+    drop='ritual_list_drop_QPixmap',
+)

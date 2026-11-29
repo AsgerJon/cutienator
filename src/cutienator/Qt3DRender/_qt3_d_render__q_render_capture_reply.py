@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -333,3 +333,17 @@ class QRenderCaptureReply(QObject):
         'ritual_ZN10Qt3DRender19QRenderCaptureReply6d_funcEv',
     )
     return Qt3DRender.QRenderCaptureReplyPrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DRender::QRenderCaptureReply *>': the list of
+#  Qt3DRender::QRenderCaptureReply, which 'QList[QRenderCaptureReply]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::QRenderCaptureReply.
+QList.createKind(
+    QRenderCaptureReply, 'address',
+    make='ritual_list_make_Qt3DRender__QRenderCaptureReply_ptr',
+    add='ritual_list_add_Qt3DRender__QRenderCaptureReply_ptr',
+    size='ritual_list_size_Qt3DRender__QRenderCaptureReply_ptr',
+    at='ritual_list_at_Qt3DRender__QRenderCaptureReply_ptr',
+    drop='ritual_list_drop_Qt3DRender__QRenderCaptureReply_ptr',
+)

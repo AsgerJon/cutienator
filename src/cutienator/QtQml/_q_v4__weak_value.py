@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,6 +47,8 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
   call so far, 11 names in all: 'set', 'value', 'valueRef', 'asManaged',
   'engine', 'isUndefined', 'isNullOrUndefined', 'clear', 'markOnce',
   'allocVal', 'free'. It can be made from Python, in 3 ways; see '__init__'.
+  The data members of Qt's QV4::WeakValue that Python can read are
+  attributes, 1 in all: 'val'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,27 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::WeakValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  val = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @val.GET
+  def _getVal(self) -> Optional[QV4.Value]:
+    """
+    Reads Qt's data member 'QV4::Value * QV4::WeakValue::val'.
+    """
+    #  reads the data member Value * QV4::WeakValue::val
+    address = self.uglySide.call('ritual_get_3QV49WeakValue3val')
+    return QV4.Value._cuteAt(address)
 
   def value(self) -> int:
     """
@@ -190,6 +209,19 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @val.SET
+  def _setVal(self, value: QV4.Value) -> None:
+    """
+    Writes Qt's data member 'QV4::Value * QV4::WeakValue::val'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Value, NoneType)):
+      raise TypeException('val', value, QV4.Value, NoneType)
+    #  writes the data member Value * QV4::WeakValue::val
+    self.uglySide.call(
+        'ritual_set_3QV49WeakValue3val', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +229,18 @@ class WeakValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> WeakValue:
+    """
+    Gives a new QV4::WeakValue made by Qt's copy constructor: a C++
+    QV4::WeakValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return WeakValue(self)
+
+  def __deepcopy__(self, memo: dict) -> WeakValue:
+    """As '__copy__': C++ copies a QV4::WeakValue whole."""
+    return WeakValue(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

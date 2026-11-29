@@ -123,3 +123,39 @@ QScreenOrientationChangeEvent *ritual_own_ZNK29QScreenOrientationChangeEvent5clo
     const QScreenOrientationChangeEvent *self) {
   return self->QScreenOrientationChangeEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QScreen * QScreenOrientationChangeEvent::m_screen
+extern "C" Q_DECL_EXPORT
+QScreen *ritual_get_29QScreenOrientationChangeEvent8m_screen(
+    QScreenOrientationChangeEvent *self) {
+  return self->m_screen;
+}
+
+//  writes the data member QScreen * QScreenOrientationChangeEvent::m_screen
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QScreenOrientationChangeEvent8m_screen(
+    QScreenOrientationChangeEvent *self,
+    QScreen *value) {
+  self->m_screen = value;
+}
+
+//  reads the data member Qt::ScreenOrientation
+//      QScreenOrientationChangeEvent::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::ScreenOrientation ritual_get_29QScreenOrientationChangeEvent13m_orientation(
+    QScreenOrientationChangeEvent *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::ScreenOrientation
+//      QScreenOrientationChangeEvent::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QScreenOrientationChangeEvent13m_orientation(
+    QScreenOrientationChangeEvent *self,
+    Qt::ScreenOrientation value) {
+  self->m_orientation = value;
+}

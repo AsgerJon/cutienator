@@ -1477,3 +1477,63 @@ void ritual_drop_QToolBarAreaLayout__QList_int(QList<int> *self) {
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+
+//  QToolBarAreaLayout::QToolBarAreaLayout(const QToolBarAreaLayout &other)
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayout *ritual_ZN18QToolBarAreaLayoutC1ERKS_(
+    const QToolBarAreaLayout *other) {
+  return new QToolBarAreaLayout(*other);
+}
+
+//  reads the data member QRect QToolBarAreaLayout::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_18QToolBarAreaLayout4rect(QToolBarAreaLayout *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QToolBarAreaLayout::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QToolBarAreaLayout4rect(
+    QToolBarAreaLayout *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member const QMainWindow * QToolBarAreaLayout::mainWindow
+extern "C" Q_DECL_EXPORT
+const QMainWindow *ritual_get_18QToolBarAreaLayout10mainWindow(
+    QToolBarAreaLayout *self) {
+  return self->mainWindow;
+}
+
+//  writes the data member const QMainWindow * QToolBarAreaLayout::mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QToolBarAreaLayout10mainWindow(
+    QToolBarAreaLayout *self,
+    const QMainWindow *value) {
+  self->mainWindow = value;
+}
+
+//  reads the data member bool QToolBarAreaLayout::visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QToolBarAreaLayout7visible(QToolBarAreaLayout *self) {
+  return self->visible;
+}
+
+//  writes the data member bool QToolBarAreaLayout::visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QToolBarAreaLayout7visible(
+    QToolBarAreaLayout *self,
+    bool value) {
+  self->visible = value;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

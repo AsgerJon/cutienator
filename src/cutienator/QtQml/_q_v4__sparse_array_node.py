@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,8 +47,10 @@ class SparseArrayNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::SparseArrayNode that has a ritual and that
   Python can call so far, 10 names in all: 'nextNode', 'previousNode',
   'color', 'setColor', 'parent', 'setParent', 'key', 'copy', 'lowerBound',
-  'upperBound'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'upperBound'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QV4::SparseArrayNode that Python can read are
+  attributes, 5 in all: 'p', 'left', 'right', 'size_left', 'value'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +112,66 @@ class SparseArrayNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::SparseArrayNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  p = Field()
+  left = Field()
+  right = Field()
+  size_left = Field()
+  value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @p.GET
+  def _getP(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QV4::SparseArrayNode::p'.
+    """
+    #  reads the data member quintptr QV4::SparseArrayNode::p
+    return self.uglySide.call('ritual_get_3QV415SparseArrayNode1p')
+
+  @left.GET
+  def _getLeft(self) -> Optional[SparseArrayNode]:
+    """
+    Reads Qt's data member 'QV4::SparseArrayNode *
+    QV4::SparseArrayNode::left'.
+    """
+    #  reads the data member SparseArrayNode * QV4::SparseArrayNode::left
+    address = self.uglySide.call('ritual_get_3QV415SparseArrayNode4left')
+    return SparseArrayNode._cuteAt(address)
+
+  @right.GET
+  def _getRight(self) -> Optional[SparseArrayNode]:
+    """
+    Reads Qt's data member 'QV4::SparseArrayNode *
+    QV4::SparseArrayNode::right'.
+    """
+    #  reads the data member SparseArrayNode * QV4::SparseArrayNode::right
+    address = self.uglySide.call('ritual_get_3QV415SparseArrayNode5right')
+    return SparseArrayNode._cuteAt(address)
+
+  @size_left.GET
+  def _getSize_left(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::SparseArrayNode::size_left'.
+    """
+    #  reads the data member uint QV4::SparseArrayNode::size_left
+    return self.uglySide.call('ritual_get_3QV415SparseArrayNode9size_left')
+
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::SparseArrayNode::value'.
+    """
+    #  reads the data member uint QV4::SparseArrayNode::value
+    return self.uglySide.call('ritual_get_3QV415SparseArrayNode5value')
 
   def nextNode(self) -> Optional[SparseArrayNode]:
     """
@@ -233,6 +292,67 @@ class SparseArrayNode(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @p.SET
+  def _setP(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QV4::SparseArrayNode::p'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('p', value, int)
+    #  writes the data member quintptr QV4::SparseArrayNode::p
+    self.uglySide.call('ritual_set_3QV415SparseArrayNode1p', value)
+
+  @left.SET
+  def _setLeft(self, value: SparseArrayNode) -> None:
+    """
+    Writes Qt's data member 'QV4::SparseArrayNode *
+    QV4::SparseArrayNode::left'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (SparseArrayNode, NoneType)):
+      raise TypeException('left', value, SparseArrayNode, NoneType)
+    #  writes the data member SparseArrayNode * QV4::SparseArrayNode::left
+    self.uglySide.call(
+        'ritual_set_3QV415SparseArrayNode4left', self._addressOf(value),
+    )
+
+  @right.SET
+  def _setRight(self, value: SparseArrayNode) -> None:
+    """
+    Writes Qt's data member 'QV4::SparseArrayNode *
+    QV4::SparseArrayNode::right'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (SparseArrayNode, NoneType)):
+      raise TypeException('right', value, SparseArrayNode, NoneType)
+    #  writes the data member SparseArrayNode * QV4::SparseArrayNode::right
+    self.uglySide.call(
+        'ritual_set_3QV415SparseArrayNode5right', self._addressOf(value),
+    )
+
+  @size_left.SET
+  def _setSize_left(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::SparseArrayNode::size_left'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size_left', value, int)
+    #  writes the data member uint QV4::SparseArrayNode::size_left
+    self.uglySide.call('ritual_set_3QV415SparseArrayNode9size_left', value)
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::SparseArrayNode::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member uint QV4::SparseArrayNode::value
+    self.uglySide.call('ritual_set_3QV415SparseArrayNode5value', value)
+
   @overload(Color)
   def setColor(self, c: Color) -> None:
     """
@@ -279,9 +399,58 @@ class SparseArrayNode(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SparseArrayNode:
+    """
+    Gives a new QV4::SparseArrayNode made by Qt's copy constructor: a C++
+    QV4::SparseArrayNode of its own, which Python owns, holding what this one
+    holds.
+    """
+    return SparseArrayNode(self)
+
+  def __deepcopy__(self, memo: dict) -> SparseArrayNode:
+    """As '__copy__': C++ copies a QV4::SparseArrayNode whole."""
+    return SparseArrayNode(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::SparseArrayNode::SparseArrayNode()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sparsearraynode.html#SparseArrayNode
+    """
+    #  QV4::SparseArrayNode::SparseArrayNode()
+    self._noteCreation(SparseArrayNode, lambda: Rituals.call(
+        'ritual_ZN3QV415SparseArrayNodeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SparseArrayNode) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::SparseArrayNode::SparseArrayNode(const QV4::SparseArrayNode
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-sparsearraynode.html#SparseArrayNode
+
+    Parameters
+    ----------
+
+    other : SparseArrayNode
+      Passed on as a value: Qt reads the C++ QV4::SparseArrayNode, which
+      stays Python's own.
+    """
+    #  QV4::SparseArrayNode::SparseArrayNode(const QV4::SparseArrayNode
+    #      &other)
+    self._noteCreation(SparseArrayNode, lambda: Rituals.call(
+        'ritual_ZN3QV415SparseArrayNodeC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

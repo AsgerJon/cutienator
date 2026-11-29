@@ -17,6 +17,28 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QShortcutPrivate": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN16QShortcutPrivate15handleWhatsThisEv": ["bool", "address"]
+    "ritual_own_ZN16QShortcutPrivate15handleWhatsThisEv": ["bool", "address"],
+    "ritual_get_16QShortcutPrivate12sc_sequences": ["address", "address"],
+    "ritual_set_16QShortcutPrivate12sc_sequences": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QShortcutPrivate12sc_whatsthis": ["text", "address"],
+    "ritual_set_16QShortcutPrivate12sc_whatsthis": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QShortcutPrivate10sc_context": ["int", "address"],
+    "ritual_set_16QShortcutPrivate10sc_context": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QShortcutPrivate10sc_enabled": ["bool", "address"],
+    "ritual_set_16QShortcutPrivate10sc_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QShortcutPrivate13sc_autorepeat": ["bool", "address"],
+    "ritual_set_16QShortcutPrivate13sc_autorepeat": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QShortcutPrivate6sc_ids": ["address", "address"],
+    "ritual_set_16QShortcutPrivate6sc_ids": ["nothing", "address", "address"]
   }
 }

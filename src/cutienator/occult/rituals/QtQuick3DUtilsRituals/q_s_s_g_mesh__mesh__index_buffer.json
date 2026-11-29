@@ -5,6 +5,18 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN8QSSGMesh4Mesh11IndexBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN8QSSGMesh4Mesh11IndexBufferD1Ev": ["nothing", "address"],
+    "ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh4Mesh11IndexBufferC1ERKS1_": ["address", "address"],
+    "ritual_get_8QSSGMesh4Mesh11IndexBuffer13componentType": [
+      "int", "address"
+    ],
+    "ritual_set_8QSSGMesh4Mesh11IndexBuffer13componentType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8QSSGMesh4Mesh11IndexBuffer4data": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh11IndexBuffer4data": [
+      "nothing", "address", "address"
+    ]
   }
 }

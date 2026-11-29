@@ -266,6 +266,18 @@ class QWebEngineLoadingInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineLoadingInfo:
+    """
+    Gives a new QWebEngineLoadingInfo made by Qt's copy constructor: a C++
+    QWebEngineLoadingInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineLoadingInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineLoadingInfo:
+    """As '__copy__': C++ copies a QWebEngineLoadingInfo whole."""
+    return QWebEngineLoadingInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

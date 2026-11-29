@@ -11,6 +11,8 @@
     "ritual_ZN25QFontDialogOptionsForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QFontDialogOptionsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QFontDialogOptionsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QFontDialogOptionsForeignC1Ev": ["address"],
+    "ritual_ZN25QFontDialogOptionsForeignC1ERKS_": ["address", "address"]
   }
 }

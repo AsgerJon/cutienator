@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import QQmlDelegateModelItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -31,6 +34,10 @@ else:
   #  see 'WAIT'.
   QQmlAdaptorModel = WAIT['QQmlAdaptorModel']
   QVariant = WAIT['QVariant']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlDMAbstractItemModelData(QQmlDelegateModelItem):
@@ -49,7 +56,9 @@ class QQmlDMAbstractItemModelData(QQmlDelegateModelItem):
   that Python can call so far, 8 names in all: 'metaObject',
   'hasModelChildren', 'get', 'setValue', 'resolveIndex', 'type',
   'modelDataChanged', 'value'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QQmlDMAbstractItemModelData that Python can read are attributes, 2 in all:
+  'm_type', 'm_cachedData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +114,49 @@ class QQmlDMAbstractItemModelData(QQmlDelegateModelItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDMAbstractItemModelData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_cachedData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Optional[VDMAbstractItemModelDataType]:
+    """
+    Reads Qt's data member 'VDMAbstractItemModelDataType *
+    QQmlDMAbstractItemModelData::m_type'.
+    """
+    #  reads the data member VDMAbstractItemModelDataType *
+    #      QQmlDMAbstractItemModelData::m_type
+    address = self.uglySide.call(
+        'ritual_get_27QQmlDMAbstractItemModelData6m_type',
+    )
+    from . import VDMAbstractItemModelDataType
+    return VDMAbstractItemModelDataType._cuteAt(address)
+
+  @m_cachedData.GET
+  def _getM_cachedData(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QList<QVariant>
+    QQmlDMAbstractItemModelData::m_cachedData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlDMAbstractItemModelData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QVariant>
+    #      QQmlDMAbstractItemModelData::m_cachedData
+    address = self.uglySide.call(
+        'ritual_get_27QQmlDMAbstractItemModelData12m_cachedData',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -199,6 +245,43 @@ class QQmlDMAbstractItemModelData(QQmlDelegateModelItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: VDMAbstractItemModelDataType) -> None:
+    """
+    Writes Qt's data member 'VDMAbstractItemModelDataType *
+    QQmlDMAbstractItemModelData::m_type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import VDMAbstractItemModelDataType
+    if not isinstance(value, (VDMAbstractItemModelDataType, NoneType)):
+      raise TypeException(
+          'm_type', value, VDMAbstractItemModelDataType, NoneType)
+    #  writes the data member VDMAbstractItemModelDataType *
+    #      QQmlDMAbstractItemModelData::m_type
+    self.uglySide.call(
+        'ritual_set_27QQmlDMAbstractItemModelData6m_type',
+        self._addressOf(value),
+    )
+
+  @m_cachedData.SET
+  def _setM_cachedData(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QList<QVariant>
+    QQmlDMAbstractItemModelData::m_cachedData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_cachedData', value, QList[QVariant])
+    #  writes the data member QList<QVariant>
+    #      QQmlDMAbstractItemModelData::m_cachedData
+    self.uglySide.call(
+        'ritual_set_27QQmlDMAbstractItemModelData12m_cachedData',
+        self._valueOf(value),
+    )
 
   @overload(str, QVariant)
   def setValue(self, role: str, value: QVariant) -> None:

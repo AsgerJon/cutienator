@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,8 @@ class QDeclarativeGeoAddress(QObject):
   'stateChanged', 'countyChanged', 'cityChanged', 'districtChanged',
   'streetChanged', 'streetNumberChanged', 'postalCodeChanged',
   'isTextGeneratedChanged'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativeGeoAddress that Python can
+  read are attributes, 1 in all: 'm_address'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +158,33 @@ class QDeclarativeGeoAddress(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoAddress, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_address = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_address.GET
+  def _getM_address(self) -> QGeoAddress:
+    """
+    Reads Qt's data member 'QGeoAddress QDeclarativeGeoAddress::m_address' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoAddress. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoAddress QDeclarativeGeoAddress::m_address
+    address = self.uglySide.call(
+        'ritual_get_22QDeclarativeGeoAddress9m_address',
+    )
+    from ..QtPositioning import QGeoAddress
+    return QGeoAddress._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -382,6 +406,21 @@ class QDeclarativeGeoAddress(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_address.SET
+  def _setM_address(self, value: QGeoAddress) -> None:
+    """
+    Writes Qt's data member 'QGeoAddress QDeclarativeGeoAddress::m_address'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoAddress
+    if not isinstance(value, QGeoAddress):
+      raise TypeException('m_address', value, QGeoAddress)
+    #  writes the data member QGeoAddress QDeclarativeGeoAddress::m_address
+    self.uglySide.call(
+        'ritual_set_22QDeclarativeGeoAddress9m_address',
+        self._valueOf(value),
+    )
 
   @overload(QGeoAddress)
   def setAddress(self, address: QGeoAddress) -> None:

@@ -251,3 +251,21 @@ void ritual_ZN18QCommandLineParser18showMessageAndExitENS_11MessageTypeERK7QStri
 
 #endif  // QT_CONFIG(commandlineparser)
 #endif  // QT_CONFIG(commandlineparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(commandlineparser)
+#if QT_CONFIG(commandlineparser)
+
+//  reads the data member QCommandLineParserPrivate *const
+//      QCommandLineParser::d
+extern "C" Q_DECL_EXPORT
+QCommandLineParserPrivate *ritual_get_18QCommandLineParser1d(
+    QCommandLineParser *self) {
+  return self->d;
+}
+
+#endif  // QT_CONFIG(commandlineparser)
+#endif  // QT_CONFIG(commandlineparser)

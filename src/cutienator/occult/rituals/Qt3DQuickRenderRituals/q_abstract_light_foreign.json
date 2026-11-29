@@ -11,6 +11,8 @@
     "ritual_ZN21QAbstractLightForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QAbstractLightForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QAbstractLightForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QAbstractLightForeignC1Ev": ["address"],
+    "ritual_ZN21QAbstractLightForeignC1ERKS_": ["address", "address"]
   }
 }

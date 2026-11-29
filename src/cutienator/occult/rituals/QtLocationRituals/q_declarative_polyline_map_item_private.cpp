@@ -279,3 +279,15 @@ bool ritual_take_QDeclarativePolylineMapItemPrivate(
     void *call) {
   return static_cast<CuteQDeclarativePolylineMapItemPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDeclarativePolylineMapItem &
+//      QDeclarativePolylineMapItemPrivate::m_poly
+extern "C" Q_DECL_EXPORT
+QDeclarativePolylineMapItem *ritual_get_34QDeclarativePolylineMapItemPrivate6m_poly(
+    QDeclarativePolylineMapItemPrivate *self) {
+  return &(self->m_poly);
+}

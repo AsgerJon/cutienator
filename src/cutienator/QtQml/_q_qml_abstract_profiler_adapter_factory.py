@@ -46,8 +46,7 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
 
   Every function of Qt's QQmlAbstractProfilerAdapterFactory that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'create'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'create'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +60,7 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 not a gap.
+  2 of the 8 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -205,6 +204,23 @@ class QQmlAbstractProfilerAdapterFactory(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlAbstractProfilerAdapterFactory::QQmlAbstractProfilerAdapterFactory(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlabstractprofileradapterfactory.html
+    """
+    #  QQmlAbstractProfilerAdapterFactory::
+    #      QQmlAbstractProfilerAdapterFactory()
+    self._noteCreation(
+        QQmlAbstractProfilerAdapterFactory, lambda: Rituals.call(
+            'ritual_ZN34QQmlAbstractProfilerAdapterFactoryC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

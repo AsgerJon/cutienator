@@ -37,6 +37,58 @@
     "ritual_ZNK26QWebSocketHandshakeRequest4hostEv": ["text", "address"],
     "ritual_drop_QWebSocketHandshakeRequest__QList_QWebSocketProtocol_Version": [
       "nothing", "address"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest6m_port": ["int", "address"],
+    "ritual_set_26QWebSocketHandshakeRequest6m_port": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest10m_isSecure": [
+      "bool", "address"
+    ],
+    "ritual_set_26QWebSocketHandshakeRequest10m_isSecure": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest9m_isValid": ["bool", "address"],
+    "ritual_set_26QWebSocketHandshakeRequest9m_isValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest8m_parser": [
+      "address", "address"
+    ],
+    "ritual_set_26QWebSocketHandshakeRequest8m_parser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest10m_versions": [
+      "address", "address"
+    ],
+    "ritual_set_26QWebSocketHandshakeRequest10m_versions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest5m_key": ["text", "address"],
+    "ritual_set_26QWebSocketHandshakeRequest5m_key": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest8m_origin": ["text", "address"],
+    "ritual_set_26QWebSocketHandshakeRequest8m_origin": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest11m_protocols": [
+      "address", "address"
+    ],
+    "ritual_set_26QWebSocketHandshakeRequest11m_protocols": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest12m_extensions": [
+      "address", "address"
+    ],
+    "ritual_set_26QWebSocketHandshakeRequest12m_extensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QWebSocketHandshakeRequest12m_requestUrl": [
+      "address", "address"
+    ],
+    "ritual_set_26QWebSocketHandshakeRequest12m_requestUrl": [
+      "nothing", "address", "address"
     ]
   }
 }

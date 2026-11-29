@@ -24,6 +24,76 @@
     ],
     "ritual_own_ZN8Qt3DCore20QGeometryViewPrivate6updateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate15m_instanceCount": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate15m_instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate13m_vertexCount": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate13m_vertexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate13m_indexOffset": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate13m_indexOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate15m_firstInstance": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate15m_firstInstance": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate13m_firstVertex": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate13m_firstVertex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate23m_indexBufferByteOffset": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate23m_indexBufferByteOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate19m_restartIndexValue": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate19m_restartIndexValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate18m_verticesPerPatch": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate18m_verticesPerPatch": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate18m_primitiveRestart": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate18m_primitiveRestart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate10m_geometry": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate10m_geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate15m_primitiveType": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate15m_primitiveType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore20QGeometryViewPrivate7m_dirty": ["bool", "address"],
+    "ritual_set_8Qt3DCore20QGeometryViewPrivate7m_dirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

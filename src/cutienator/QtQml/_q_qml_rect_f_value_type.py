@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -47,7 +48,7 @@ class QQmlRectFValueType(QRectF):
   Every function of Qt's QQmlRectFValueType that has a ritual and that Python
   can call so far, 13 names in all: 'toString', 'x', 'y', 'setX', 'setY',
   'width', 'height', 'setWidth', 'setHeight', 'left', 'right', 'top',
-  'bottom'. It can be made from Python, in 3 ways; see '__init__'.
+  'bottom'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +63,7 @@ class QQmlRectFValueType(QRectF):
   What has no ritual
   ------------------
 
-  3 of the 22 functions Qt declares: 3 not a gap.
+  3 of the 23 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -276,6 +277,18 @@ class QQmlRectFValueType(QRectF):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlRectFValueType:
+    """
+    Gives a new QQmlRectFValueType made by Qt's copy constructor: a C++
+    QQmlRectFValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlRectFValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlRectFValueType:
+    """As '__copy__': C++ copies a QQmlRectFValueType whole."""
+    return QQmlRectFValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +306,29 @@ class QQmlRectFValueType(QRectF):
     #  QQmlRectFValueType::QQmlRectFValueType()
     self._noteCreation(QQmlRectFValueType, lambda: Rituals.call(
         'ritual_ZN18QQmlRectFValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlRectFValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlRectFValueType::QQmlRectFValueType(const QQmlRectFValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlrectfvaluetype.html#QQmlRectFValueType
+
+    Parameters
+    ----------
+
+    other : QQmlRectFValueType
+      Passed on as a value: Qt reads the C++ QQmlRectFValueType, which stays
+      Python's own.
+    """
+    #  QQmlRectFValueType::QQmlRectFValueType(const QQmlRectFValueType
+    #      &other)
+    self._noteCreation(QQmlRectFValueType, lambda: Rituals.call(
+        'ritual_ZN18QQmlRectFValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QRectF)

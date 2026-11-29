@@ -25,3 +25,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlJS14ContextualTypeD1Ev(QQmlJS::ContextualType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::ContextualType::ContextualType(const QQmlJS::ContextualType
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::ContextualType *ritual_ZN6QQmlJS14ContextualTypeC1ERKS0_(
+    const QQmlJS::ContextualType *other) {
+  return new QQmlJS::ContextualType(*other);
+}
+
+//  reads the data member quint8 QQmlJS::ContextualType::m_precedence
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_6QQmlJS14ContextualType12m_precedence(
+    QQmlJS::ContextualType *self) {
+  return self->m_precedence;
+}
+
+//  writes the data member quint8 QQmlJS::ContextualType::m_precedence
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS14ContextualType12m_precedence(
+    QQmlJS::ContextualType *self,
+    quint8 value) {
+  self->m_precedence = value;
+}

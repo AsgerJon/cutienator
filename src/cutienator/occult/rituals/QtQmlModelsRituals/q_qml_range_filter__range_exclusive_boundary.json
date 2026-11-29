@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1Ev": ["address"],
+    "ritual_ZN15QQmlRangeFilter22RangeExclusiveBoundaryC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QQmlRangeFilter22RangeExclusiveBoundary5value": [
+      "address", "address"
+    ],
+    "ritual_set_15QQmlRangeFilter22RangeExclusiveBoundary5value": [
+      "nothing", "address", "address"
     ]
   }
 }

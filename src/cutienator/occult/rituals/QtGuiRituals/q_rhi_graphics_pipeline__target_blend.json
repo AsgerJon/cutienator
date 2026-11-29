@@ -7,6 +7,58 @@
   "sigils": {
     "ritual_ZN20QRhiGraphicsPipeline11TargetBlendD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1Ev": ["address"],
+    "ritual_ZN20QRhiGraphicsPipeline11TargetBlendC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend10colorWrite": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend10colorWrite": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend6enable": [
+      "bool", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend6enable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend8srcColor": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend8srcColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend8dstColor": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend8dstColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend7opColor": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend7opColor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend8srcAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend8srcAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend8dstAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend8dstAlpha": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QRhiGraphicsPipeline11TargetBlend7opAlpha": [
+      "int", "address"
+    ],
+    "ritual_set_20QRhiGraphicsPipeline11TargetBlend7opAlpha": [
+      "nothing", "address", "int"
     ]
   }
 }

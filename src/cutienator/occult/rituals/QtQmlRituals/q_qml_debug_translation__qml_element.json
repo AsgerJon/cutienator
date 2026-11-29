@@ -12,6 +12,87 @@
     "ritual_ZN20QQmlDebugTranslationlsER11QDataStreamRKNS_10QmlElementE": [
       "address", "address", "address"
     ],
-    "ritual_ZN20QQmlDebugTranslation10QmlElementD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlDebugTranslation10QmlElementD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlDebugTranslation10QmlElementC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement10codeMarker": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement10codeMarker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement12propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement13translationId": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement13translationId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement14translatedText": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement14translatedText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement10fontFamily": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement10fontFamily": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement13fontStyleName": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement13fontStyleName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement9elementId": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement9elementId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement11elementType": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement11elementType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement13fontPointSize": [
+      "double", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement13fontPointSize": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement9stateName": [
+      "text", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement9stateName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement13fontPixelSize": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement13fontPixelSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement19horizontalAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement19horizontalAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlDebugTranslation10QmlElement17verticalAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10QmlElement17verticalAlignment": [
+      "nothing", "address", "int"
+    ]
   }
 }

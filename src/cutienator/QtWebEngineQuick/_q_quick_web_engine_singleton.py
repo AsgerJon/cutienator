@@ -45,8 +45,8 @@ class QQuickWebEngineSingleton(QObject):
 
   Every function of Qt's QQuickWebEngineSingleton that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'settings',
-  'defaultProfile', 'script'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'defaultProfile', 'script'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +61,7 @@ class QQuickWebEngineSingleton(QObject):
   What has no ritual
   ------------------
 
-  2 of the 10 functions Qt declares: 2 not a gap.
+  2 of the 11 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -255,6 +255,21 @@ class QQuickWebEngineSingleton(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickWebEngineSingleton::QQuickWebEngineSingleton()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebenginesingleton.html
+    """
+    #  QQuickWebEngineSingleton::QQuickWebEngineSingleton()
+    self._noteCreation(QQuickWebEngineSingleton, lambda: Rituals.call(
+        'ritual_ZN24QQuickWebEngineSingletonC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

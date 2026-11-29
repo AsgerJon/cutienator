@@ -24,6 +24,14 @@
     "ritual_ZN18QQStyleKitAttached25transitionsEnabledChangedEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQStyleKitAttached": ["bool", "address", "chars", "address"]
+    "ritual_take_QQStyleKitAttached": ["bool", "address", "chars", "address"],
+    "ritual_get_18QQStyleKitAttached11m_ownsStyle": ["bool", "address"],
+    "ritual_set_18QQStyleKitAttached11m_ownsStyle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQStyleKitAttached10m_styleUrl": ["address", "address"],
+    "ritual_set_18QQStyleKitAttached10m_styleUrl": [
+      "nothing", "address", "address"
+    ]
   }
 }

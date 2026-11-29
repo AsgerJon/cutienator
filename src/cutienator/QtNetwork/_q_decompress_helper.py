@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,13 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
   'isSupportedEncoding', 'acceptedEncoding', 'errorString',
   'isPotentialArchiveBomb', 'hasDataInternal', 'countInternal',
   'encodedBytesAvailable'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDecompressHelper that Python can read
+  are attributes, 12 in all: 'compressedDataBuffer',
+  'decompressedDataBuffer', 'MaxDecompressedDataBufferSize',
+  'decoderHasData', 'countDecompressed', 'errorStr',
+  'archiveBombCheckThreshold', 'totalUncompressedBytes',
+  'totalCompressedBytes', 'totalBytesRead', 'contentEncoding',
+  'brotliUnconsumedAmount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,15 +70,25 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QDecompressHelper::feed(QByteDataBuffer &&buffer)': takes a
     type Python has no way to hand over yet.
   - Qt's 'qsizetype QDecompressHelper::read(char *data, qsizetype maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
   - Qt's 'qsizetype QDecompressHelper::readInternal(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'qsizetype QDecompressHelper::readZLib(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'qsizetype QDecompressHelper::readBrotli(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
   - Qt's 'qsizetype QDecompressHelper::readZstandard(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
+  - Qt's 'reads the data member void * QDecompressHelper::decoderPointer':
+    gives 'void', which has no cute class yet.
+  - Qt's 'reads the data member const uint8_t *
+    QDecompressHelper::brotliUnconsumedDataPtr': gives 'unsigned char', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -164,12 +182,167 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDecompressHelper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  compressedDataBuffer = Field()
+  decompressedDataBuffer = Field()
+  MaxDecompressedDataBufferSize = Field()
+  decoderHasData = Field()
+  countDecompressed = Field()
+  errorStr = Field()
+  archiveBombCheckThreshold = Field()
+  totalUncompressedBytes = Field()
+  totalCompressedBytes = Field()
+  totalBytesRead = Field()
+  contentEncoding = Field()
+  brotliUnconsumedAmount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compressedDataBuffer.GET
+  def _getCompressedDataBuffer(self) -> QByteDataBuffer:
+    """
+    Reads Qt's data member 'QByteDataBuffer
+    QDecompressHelper::compressedDataBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDecompressHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteDataBuffer
+    #      QDecompressHelper::compressedDataBuffer
+    address = self.uglySide.call(
+        'ritual_get_17QDecompressHelper20compressedDataBuffer',
+    )
+    from . import QByteDataBuffer
+    return QByteDataBuffer._cuteInside(address, self)
+
+  @decompressedDataBuffer.GET
+  def _getDecompressedDataBuffer(self) -> QByteDataBuffer:
+    """
+    Reads Qt's data member 'QByteDataBuffer
+    QDecompressHelper::decompressedDataBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDecompressHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteDataBuffer
+    #      QDecompressHelper::decompressedDataBuffer
+    address = self.uglySide.call(
+        'ritual_get_17QDecompressHelper22decompressedDataBuffer',
+    )
+    from . import QByteDataBuffer
+    return QByteDataBuffer._cuteInside(address, self)
+
+  @MaxDecompressedDataBufferSize.GET
+  def _getMaxDecompressedDataBufferSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QDecompressHelper::MaxDecompressedDataBufferSize'.
+    """
+    #  reads the data member const qsizetype
+    #      QDecompressHelper::MaxDecompressedDataBufferSize
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper29MaxDecompressedDataBufferSize',
+    )
+
+  @decoderHasData.GET
+  def _getDecoderHasData(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDecompressHelper::decoderHasData'.
+    """
+    #  reads the data member bool QDecompressHelper::decoderHasData
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper14decoderHasData',
+    )
+
+  @countDecompressed.GET
+  def _getCountDecompressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDecompressHelper::countDecompressed'.
+    """
+    #  reads the data member bool QDecompressHelper::countDecompressed
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper17countDecompressed',
+    )
+
+  @errorStr.GET
+  def _getErrorStr(self) -> str:
+    """
+    Reads Qt's data member 'QString QDecompressHelper::errorStr'.
+    """
+    #  reads the data member QString QDecompressHelper::errorStr
+    return self.uglySide.call('ritual_get_17QDecompressHelper8errorStr')
+
+  @archiveBombCheckThreshold.GET
+  def _getArchiveBombCheckThreshold(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QDecompressHelper::archiveBombCheckThreshold'.
+    """
+    #  reads the data member qint64
+    #      QDecompressHelper::archiveBombCheckThreshold
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper25archiveBombCheckThreshold',
+    )
+
+  @totalUncompressedBytes.GET
+  def _getTotalUncompressedBytes(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QDecompressHelper::totalUncompressedBytes'.
+    """
+    #  reads the data member qint64 QDecompressHelper::totalUncompressedBytes
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper22totalUncompressedBytes',
+    )
+
+  @totalCompressedBytes.GET
+  def _getTotalCompressedBytes(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QDecompressHelper::totalCompressedBytes'.
+    """
+    #  reads the data member qint64 QDecompressHelper::totalCompressedBytes
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper20totalCompressedBytes',
+    )
+
+  @totalBytesRead.GET
+  def _getTotalBytesRead(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QDecompressHelper::totalBytesRead'.
+    """
+    #  reads the data member qint64 QDecompressHelper::totalBytesRead
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper14totalBytesRead',
+    )
+
+  @contentEncoding.GET
+  def _getContentEncoding(self) -> ContentEncoding:
+    """
+    Reads Qt's data member 'QDecompressHelper::ContentEncoding
+    QDecompressHelper::contentEncoding'.
+    """
+    #  reads the data member ContentEncoding
+    #      QDecompressHelper::contentEncoding
+    return QDecompressHelper.ContentEncoding(self.uglySide.call(
+        'ritual_get_17QDecompressHelper15contentEncoding',
+    ))
+
+  @brotliUnconsumedAmount.GET
+  def _getBrotliUnconsumedAmount(self) -> int:
+    """
+    Reads Qt's data member 'size_t
+    QDecompressHelper::brotliUnconsumedAmount'.
+    """
+    #  reads the data member size_t QDecompressHelper::brotliUnconsumedAmount
+    return self.uglySide.call(
+        'ritual_get_17QDecompressHelper22brotliUnconsumedAmount',
+    )
 
   def isCountingBytes(self) -> bool:
     """
@@ -267,6 +440,164 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compressedDataBuffer.SET
+  def _setCompressedDataBuffer(self, value: QByteDataBuffer) -> None:
+    """
+    Writes Qt's data member 'QByteDataBuffer
+    QDecompressHelper::compressedDataBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QByteDataBuffer
+    if not isinstance(value, QByteDataBuffer):
+      raise TypeException('compressedDataBuffer', value, QByteDataBuffer)
+    #  writes the data member QByteDataBuffer
+    #      QDecompressHelper::compressedDataBuffer
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper20compressedDataBuffer',
+        self._valueOf(value),
+    )
+
+  @decompressedDataBuffer.SET
+  def _setDecompressedDataBuffer(self, value: QByteDataBuffer) -> None:
+    """
+    Writes Qt's data member 'QByteDataBuffer
+    QDecompressHelper::decompressedDataBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QByteDataBuffer
+    if not isinstance(value, QByteDataBuffer):
+      raise TypeException('decompressedDataBuffer', value, QByteDataBuffer)
+    #  writes the data member QByteDataBuffer
+    #      QDecompressHelper::decompressedDataBuffer
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper22decompressedDataBuffer',
+        self._valueOf(value),
+    )
+
+  @decoderHasData.SET
+  def _setDecoderHasData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDecompressHelper::decoderHasData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('decoderHasData', value, bool)
+    #  writes the data member bool QDecompressHelper::decoderHasData
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper14decoderHasData', value,
+    )
+
+  @countDecompressed.SET
+  def _setCountDecompressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDecompressHelper::countDecompressed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('countDecompressed', value, bool)
+    #  writes the data member bool QDecompressHelper::countDecompressed
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper17countDecompressed', value,
+    )
+
+  @errorStr.SET
+  def _setErrorStr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDecompressHelper::errorStr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorStr', value, str)
+    #  writes the data member QString QDecompressHelper::errorStr
+    self.uglySide.call('ritual_set_17QDecompressHelper8errorStr', value)
+
+  @archiveBombCheckThreshold.SET
+  def _setArchiveBombCheckThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QDecompressHelper::archiveBombCheckThreshold'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('archiveBombCheckThreshold', value, int)
+    #  writes the data member qint64
+    #      QDecompressHelper::archiveBombCheckThreshold
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper25archiveBombCheckThreshold', value,
+    )
+
+  @totalUncompressedBytes.SET
+  def _setTotalUncompressedBytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QDecompressHelper::totalUncompressedBytes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('totalUncompressedBytes', value, int)
+    #  writes the data member qint64
+    #      QDecompressHelper::totalUncompressedBytes
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper22totalUncompressedBytes', value,
+    )
+
+  @totalCompressedBytes.SET
+  def _setTotalCompressedBytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QDecompressHelper::totalCompressedBytes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('totalCompressedBytes', value, int)
+    #  writes the data member qint64 QDecompressHelper::totalCompressedBytes
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper20totalCompressedBytes', value,
+    )
+
+  @totalBytesRead.SET
+  def _setTotalBytesRead(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QDecompressHelper::totalBytesRead'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('totalBytesRead', value, int)
+    #  writes the data member qint64 QDecompressHelper::totalBytesRead
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper14totalBytesRead', value,
+    )
+
+  @contentEncoding.SET
+  def _setContentEncoding(self, value: ContentEncoding) -> None:
+    """
+    Writes Qt's data member 'QDecompressHelper::ContentEncoding
+    QDecompressHelper::contentEncoding'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDecompressHelper.ContentEncoding):
+      raise TypeException(
+          'contentEncoding', value, QDecompressHelper.ContentEncoding)
+    #  writes the data member ContentEncoding
+    #      QDecompressHelper::contentEncoding
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper15contentEncoding', value.value,
+    )
+
+  @brotliUnconsumedAmount.SET
+  def _setBrotliUnconsumedAmount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t
+    QDecompressHelper::brotliUnconsumedAmount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('brotliUnconsumedAmount', value, int)
+    #  writes the data member size_t
+    #      QDecompressHelper::brotliUnconsumedAmount
+    self.uglySide.call(
+        'ritual_set_17QDecompressHelper22brotliUnconsumedAmount', value,
+    )
 
   @overload(QByteArrayView)
   def setEncoding(self, contentEncoding: QByteArrayView) -> bool:
@@ -509,53 +840,63 @@ class QDecompressHelper(CuteMixin, metaclass=MetaCute):
   def read(*__, **_) -> Never:
     """
     Qt's 'qsizetype QDecompressHelper::read(char *data, qsizetype maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
     """
     raise NotImplementedError(
         "'QDecompressHelper.read' has no cute function yet. Qt's 'qsizetype "
-        "QDecompressHelper::read(char *data, qsizetype maxSize)': names "
-        "'char', which has no cute class yet.")
+        "QDecompressHelper::read(char *data, qsizetype maxSize)': takes the "
+        "address of numbers Qt writes, 'char', and Python cannot know how "
+        "many Qt writes there.")
 
   @staticmethod
   def readBrotli(*__, **_) -> Never:
     """
     Qt's 'qsizetype QDecompressHelper::readBrotli(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QDecompressHelper.readBrotli' has no cute function yet. Qt's "
         "'qsizetype QDecompressHelper::readBrotli(char *data, qsizetype "
-        "maxSize)': names 'char', which has no cute class yet.")
+        "maxSize)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def readInternal(*__, **_) -> Never:
     """
     Qt's 'qsizetype QDecompressHelper::readInternal(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QDecompressHelper.readInternal' has no cute function yet. Qt's "
         "'qsizetype QDecompressHelper::readInternal(char *data, qsizetype "
-        "maxSize)': names 'char', which has no cute class yet.")
+        "maxSize)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def readZLib(*__, **_) -> Never:
     """
     Qt's 'qsizetype QDecompressHelper::readZLib(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QDecompressHelper.readZLib' has no cute function yet. Qt's "
         "'qsizetype QDecompressHelper::readZLib(char *data, qsizetype "
-        "maxSize)': names 'char', which has no cute class yet.")
+        "maxSize)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")
 
   @staticmethod
   def readZstandard(*__, **_) -> Never:
     """
     Qt's 'qsizetype QDecompressHelper::readZstandard(char *data, qsizetype
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
     """
     raise NotImplementedError(
         "'QDecompressHelper.readZstandard' has no cute function yet. Qt's "
         "'qsizetype QDecompressHelper::readZstandard(char *data, qsizetype "
-        "maxSize)': names 'char', which has no cute class yet.")
+        "maxSize)': takes the address of numbers Qt writes, 'char', and "
+        "Python cannot know how many Qt writes there.")

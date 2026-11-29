@@ -58,6 +58,54 @@
     ],
     "ritual_own_ZNK36QNonContiguousByteDeviceIoDeviceImpl3posEv": [
       "long long", "address"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl6device": [
+      "address", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl17currentReadBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl17currentReadBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl21currentReadBufferSize": [
+      "long long", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl21currentReadBufferSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl23currentReadBufferAmount": [
+      "long long", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl23currentReadBufferAmount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl25currentReadBufferPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl25currentReadBufferPosition": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl17totalAdvancements": [
+      "long long", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl17totalAdvancements": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl3eof": [
+      "bool", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl3eof": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_36QNonContiguousByteDeviceIoDeviceImpl15initialPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_36QNonContiguousByteDeviceIoDeviceImpl15initialPosition": [
+      "nothing", "address", "long long"
     ]
   }
 }

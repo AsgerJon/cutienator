@@ -285,3 +285,18 @@ QImage::Format ritual_own_ZNK16QRhiBackingStore6formatEv(
 }
 
 #endif  // (defined(Q_OS_DARWIN)) || (defined(Q_OS_QNX)) || (defined(Q_OS_ANDROID)) || (defined(Q_OS_HARMONY))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_DARWIN)) || (defined(Q_OS_QNX)) || (defined(Q_OS_ANDROID)) || (defined(Q_OS_HARMONY))
+
+//  QRhiBackingStore::QRhiBackingStore(const QRhiBackingStore &other)
+extern "C" Q_DECL_EXPORT
+QRhiBackingStore *ritual_ZN16QRhiBackingStoreC1ERKS_(
+    const QRhiBackingStore *other) {
+  return new CuteQRhiBackingStore(*other);
+}
+
+#endif  // (defined(Q_OS_DARWIN)) || (defined(Q_OS_QNX)) || (defined(Q_OS_ANDROID)) || (defined(Q_OS_HARMONY))

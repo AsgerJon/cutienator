@@ -8,6 +8,8 @@
     "ritual_ZN21QBlendEquationForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QBlendEquationForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QBlendEquationForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QBlendEquationForeignC1Ev": ["address"],
+    "ritual_ZN21QBlendEquationForeignC1ERKS_": ["address", "address"]
   }
 }

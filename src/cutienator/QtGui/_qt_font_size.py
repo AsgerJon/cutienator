@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QtFontSize(CuteMixin, metaclass=MetaCute):
@@ -29,14 +35,17 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtFontSize yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's QtFontSize yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QtFontSize that Python can read
+  are attributes, 1 in all: 'pixelSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtFontSize::~QtFontSize()': the destructor: Python removes its C++
     QtFontSize by it, and has no other use for it.
+  - Qt's 'reads the data member void * QtFontSize::handle': gives 'void',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -72,6 +81,12 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtFontSize, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  pixelSize = Field()
 
   #  Virtual Variables
 
@@ -79,9 +94,28 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pixelSize.GET
+  def _getPixelSize(self) -> int:
+    """
+    Reads Qt's data member 'unsigned short QtFontSize::pixelSize'.
+    """
+    #  reads the data member unsigned short QtFontSize::pixelSize
+    return self.uglySide.call('ritual_get_10QtFontSize9pixelSize')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned short QtFontSize::pixelSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pixelSize', value, int)
+    #  writes the data member unsigned short QtFontSize::pixelSize
+    self.uglySide.call('ritual_set_10QtFontSize9pixelSize', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +125,53 @@ class QtFontSize(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QtFontSize:
+    """
+    Gives a new QtFontSize made by Qt's copy constructor: a C++ QtFontSize of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QtFontSize(self)
+
+  def __deepcopy__(self, memo: dict) -> QtFontSize:
+    """As '__copy__': C++ copies a QtFontSize whole."""
+    return QtFontSize(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QtFontSize::QtFontSize()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtfontsize.html#QtFontSize
+    """
+    #  QtFontSize::QtFontSize()
+    self._noteCreation(QtFontSize, lambda: Rituals.call(
+        'ritual_ZN10QtFontSizeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QtFontSize) -> None:
+    """
+    Notes what was given, for Qt's 'QtFontSize::QtFontSize(const QtFontSize
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtfontsize.html#QtFontSize
+
+    Parameters
+    ----------
+
+    other : QtFontSize
+      Passed on as a value: Qt reads the C++ QtFontSize, which stays Python's
+      own.
+    """
+    #  QtFontSize::QtFontSize(const QtFontSize &other)
+    self._noteCreation(QtFontSize, lambda: Rituals.call(
+        'ritual_ZN10QtFontSizeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

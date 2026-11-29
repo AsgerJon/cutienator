@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,9 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlIRLoader that has a ritual and that Python can
   call so far, 2 names in all: 'load', 'loadObject'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QQmlIRLoader
+  that Python can read are attributes, 3 in all: 'unit', 'output', 'pool';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +58,7 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 a template.
+  1 of the 6 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -93,6 +98,14 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlIRLoader, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  unit = Field()
+  output = Field()
+  pool = Field()
 
   #  Virtual Variables
 
@@ -100,9 +113,79 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @unit.GET
+  def _getUnit(self) -> Optional[QV4.CompiledData.Unit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlIRLoader::unit'.
+    """
+    #  reads the data member const QV4::CompiledData::Unit *
+    #      QQmlIRLoader::unit
+    address = self.uglySide.call('ritual_get_12QQmlIRLoader4unit')
+    return QV4.CompiledData.Unit._cuteAt(address)
+
+  @output.GET
+  def _getOutput(self) -> Optional[QmlIR.Document]:
+    """
+    Reads Qt's data member 'QmlIR::Document * QQmlIRLoader::output'.
+    """
+    #  reads the data member QmlIR::Document * QQmlIRLoader::output
+    address = self.uglySide.call('ritual_get_12QQmlIRLoader6output')
+    return QmlIR.Document._cuteAt(address)
+
+  @pool.GET
+  def _getPool(self) -> Optional[QQmlJS.MemoryPool]:
+    """
+    Reads Qt's data member 'QQmlJS::MemoryPool * QQmlIRLoader::pool'.
+    """
+    #  reads the data member QQmlJS::MemoryPool * QQmlIRLoader::pool
+    address = self.uglySide.call('ritual_get_12QQmlIRLoader4pool')
+    return QQmlJS.MemoryPool._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unit.SET
+  def _setUnit(self, value: QV4.CompiledData.Unit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlIRLoader::unit'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+      raise TypeException('unit', value, QV4.CompiledData.Unit, NoneType)
+    #  writes the data member const QV4::CompiledData::Unit *
+    #      QQmlIRLoader::unit
+    self.uglySide.call(
+        'ritual_set_12QQmlIRLoader4unit', self._addressOf(value),
+    )
+
+  @output.SET
+  def _setOutput(self, value: QmlIR.Document) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Document * QQmlIRLoader::output'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QmlIR.Document, NoneType)):
+      raise TypeException('output', value, QmlIR.Document, NoneType)
+    #  writes the data member QmlIR::Document * QQmlIRLoader::output
+    self.uglySide.call(
+        'ritual_set_12QQmlIRLoader6output', self._addressOf(value),
+    )
+
+  @pool.SET
+  def _setPool(self, value: QQmlJS.MemoryPool) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::MemoryPool * QQmlIRLoader::pool'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.MemoryPool, NoneType)):
+      raise TypeException('pool', value, QQmlJS.MemoryPool, NoneType)
+    #  writes the data member QQmlJS::MemoryPool * QQmlIRLoader::pool
+    self.uglySide.call(
+        'ritual_set_12QQmlIRLoader4pool', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +194,17 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlIRLoader:
+    """
+    Gives a new QQmlIRLoader made by Qt's copy constructor: a C++
+    QQmlIRLoader of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlIRLoader(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlIRLoader:
+    """As '__copy__': C++ copies a QQmlIRLoader whole."""
+    return QQmlIRLoader(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,6 +243,26 @@ class QQmlIRLoader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN12QQmlIRLoaderC1EPKN3QV412CompiledData4UnitEPN5QmlIR8Docu'
         'mentE',
         self._addressOf(unit), self._addressOf(output),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlIRLoader) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlIRLoader::QQmlIRLoader(const
+    QQmlIRLoader &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlirloader.html#QQmlIRLoader
+
+    Parameters
+    ----------
+
+    other : QQmlIRLoader
+      Passed on as a value: Qt reads the C++ QQmlIRLoader, which stays
+      Python's own.
+    """
+    #  QQmlIRLoader::QQmlIRLoader(const QQmlIRLoader &other)
+    self._noteCreation(QQmlIRLoader, lambda: Rituals.call(
+        'ritual_ZN12QQmlIRLoaderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

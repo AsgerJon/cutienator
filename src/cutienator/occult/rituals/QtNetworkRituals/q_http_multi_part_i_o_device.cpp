@@ -874,3 +874,76 @@ qint64 ritual_own_ZN22QHttpMultiPartIODevice8readDataEPcx(
 
 #endif  // QT_CONFIG(http)
 #endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+#include <QtCore/qlist.h>
+
+//  reads the data member QHttpMultiPartPrivate *
+//      QHttpMultiPartIODevice::multiPart
+extern "C" Q_DECL_EXPORT
+QHttpMultiPartPrivate *ritual_get_22QHttpMultiPartIODevice9multiPart(
+    QHttpMultiPartIODevice *self) {
+  return self->multiPart;
+}
+
+//  writes the data member QHttpMultiPartPrivate *
+//      QHttpMultiPartIODevice::multiPart
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHttpMultiPartIODevice9multiPart(
+    QHttpMultiPartIODevice *self,
+    QHttpMultiPartPrivate *value) {
+  self->multiPart = value;
+}
+
+//  reads the data member qint64 QHttpMultiPartIODevice::readPointer
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QHttpMultiPartIODevice11readPointer(
+    QHttpMultiPartIODevice *self) {
+  return self->readPointer;
+}
+
+//  writes the data member qint64 QHttpMultiPartIODevice::readPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHttpMultiPartIODevice11readPointer(
+    QHttpMultiPartIODevice *self,
+    qint64 value) {
+  self->readPointer = value;
+}
+
+//  reads the data member QList<qint64> QHttpMultiPartIODevice::partOffsets
+extern "C" Q_DECL_EXPORT
+QList<long long> *ritual_get_22QHttpMultiPartIODevice11partOffsets(
+    QHttpMultiPartIODevice *self) {
+  return &self->partOffsets;
+}
+
+//  writes the data member QList<qint64> QHttpMultiPartIODevice::partOffsets
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHttpMultiPartIODevice11partOffsets(
+    QHttpMultiPartIODevice *self,
+    const QList<long long> *value) {
+  self->partOffsets = *value;
+}
+
+//  reads the data member qint64 QHttpMultiPartIODevice::deviceSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QHttpMultiPartIODevice10deviceSize(
+    QHttpMultiPartIODevice *self) {
+  return self->deviceSize;
+}
+
+//  writes the data member qint64 QHttpMultiPartIODevice::deviceSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QHttpMultiPartIODevice10deviceSize(
+    QHttpMultiPartIODevice *self,
+    qint64 value) {
+  self->deviceSize = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))

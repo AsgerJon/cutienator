@@ -8,6 +8,8 @@
     "ritual_ZN28QCylinderGeometryViewForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QCylinderGeometryViewForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QCylinderGeometryViewForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QCylinderGeometryViewForeignC1Ev": ["address"],
+    "ritual_ZN28QCylinderGeometryViewForeignC1ERKS_": ["address", "address"]
   }
 }

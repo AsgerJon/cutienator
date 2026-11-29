@@ -318,6 +318,17 @@ class QMimeType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMimeType:
+    """
+    Gives a new QMimeType made by Qt's copy constructor: a C++ QMimeType of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QMimeType(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeType:
+    """As '__copy__': C++ copies a QMimeType whole."""
+    return QMimeType(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QMimeType) -> bool:
     """

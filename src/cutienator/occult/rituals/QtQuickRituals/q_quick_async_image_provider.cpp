@@ -320,3 +320,24 @@ bool ritual_take_QQuickAsyncImageProvider(
     void *call) {
   return static_cast<CuteQQuickAsyncImageProvider *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickAsyncImageProviderPrivate *
+//      QQuickAsyncImageProvider::d
+extern "C" Q_DECL_EXPORT
+QQuickAsyncImageProviderPrivate *ritual_get_24QQuickAsyncImageProvider1d(
+    QQuickAsyncImageProvider *self) {
+  return self->d;
+}
+
+//  writes the data member QQuickAsyncImageProviderPrivate *
+//      QQuickAsyncImageProvider::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickAsyncImageProvider1d(
+    QQuickAsyncImageProvider *self,
+    QQuickAsyncImageProviderPrivate *value) {
+  self->d = value;
+}

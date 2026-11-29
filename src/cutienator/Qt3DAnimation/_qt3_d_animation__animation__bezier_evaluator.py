@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +43,10 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DAnimation::Animation::BezierEvaluator yet. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::BezierEvaluator that Python can read are
+  attributes, 4 in all: 'm_time0', 'm_time1', 'm_keyframe0', 'm_keyframe1';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +59,7 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 2 leans on 'Qt3DAnimation; 1 Qt's library
+  3 of the 6 functions Qt declares: 2 leans on 'Qt3DAnimation; 1 Qt's library
   has no name for it, and its code in Qt's source does not compile apart from
   its file.
 
@@ -100,6 +106,16 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::BezierEvaluator, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_time0 = Field()
+  m_time1 = Field()
+  m_keyframe0 = Field()
+  m_keyframe1 = Field()
 
   #  Virtual Variables
 
@@ -107,9 +123,91 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_time0.GET
+  def _getM_time0(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::BezierEvaluator::m_time0'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::BezierEvaluator::m_time0
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation15BezierEvaluator7m_time0',
+    )
+
+  @m_time1.GET
+  def _getM_time1(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::BezierEvaluator::m_time1'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::BezierEvaluator::m_time1
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation15BezierEvaluator7m_time1',
+    )
+
+  @m_keyframe0.GET
+  def _getM_keyframe0(self) -> Qt3DAnimation.Animation.Keyframe:
+    """
+    Reads Qt's data member 'const Qt3DAnimation::Animation::Keyframe &
+    Qt3DAnimation::Animation::BezierEvaluator::m_keyframe0'.
+    """
+    #  reads the data member const Keyframe &
+    #      Qt3DAnimation::Animation::BezierEvaluator::m_keyframe0
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation15BezierEvaluator11m_keyframe0',
+    )
+    return Qt3DAnimation.Animation.Keyframe._cuteOwning(address)
+
+  @m_keyframe1.GET
+  def _getM_keyframe1(self) -> Qt3DAnimation.Animation.Keyframe:
+    """
+    Reads Qt's data member 'const Qt3DAnimation::Animation::Keyframe &
+    Qt3DAnimation::Animation::BezierEvaluator::m_keyframe1'.
+    """
+    #  reads the data member const Keyframe &
+    #      Qt3DAnimation::Animation::BezierEvaluator::m_keyframe1
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation15BezierEvaluator11m_keyframe1',
+    )
+    return Qt3DAnimation.Animation.Keyframe._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_time0.SET
+  def _setM_time0(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::BezierEvaluator::m_time0'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_time0', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::BezierEvaluator::m_time0
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation15BezierEvaluator7m_time0',
+        value,
+    )
+
+  @m_time1.SET
+  def _setM_time1(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::BezierEvaluator::m_time1'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_time1', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::BezierEvaluator::m_time1
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation15BezierEvaluator7m_time1',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +216,18 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> BezierEvaluator:
+    """
+    Gives a new Qt3DAnimation::Animation::BezierEvaluator made by Qt's copy
+    constructor: a C++ Qt3DAnimation::Animation::BezierEvaluator of its own,
+    which Python owns, holding what this one holds.
+    """
+    return BezierEvaluator(self)
+
+  def __deepcopy__(self, memo: dict) -> BezierEvaluator:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::BezierEvaluator whole."""
+    return BezierEvaluator(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +277,31 @@ class BezierEvaluator(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation9Animation15BezierEvaluatorC1EfRKNS0_8Keyf'
         'rameEfS4_',
         time0, self._valueOf(keyframe0), time1, self._valueOf(keyframe1),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: BezierEvaluator) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::BezierEvaluator::BezierEvaluator(const
+    Qt3DAnimation::Animation::BezierEvaluator &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-bezierevaluator.html
+
+    Parameters
+    ----------
+
+    other : BezierEvaluator
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::BezierEvaluator, which stays Python's own.
+    """
+    #  Qt3DAnimation::Animation::BezierEvaluator::BezierEvaluator(const
+    #      Qt3DAnimation::Animation::BezierEvaluator &other)
+    self._noteCreation(BezierEvaluator, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation15BezierEvaluatorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

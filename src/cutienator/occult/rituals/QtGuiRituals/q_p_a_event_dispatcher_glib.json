@@ -29,6 +29,10 @@
     ],
     "ritual_own_ZN22QPAEventDispatcherGlib13processEventsE6QFlagsIN10QEventLoop17ProcessEventsFlagEE": [
       "bool", "address", "int"
+    ],
+    "ritual_get_22QPAEventDispatcherGlib7m_flags": ["int", "address"],
+    "ritual_set_22QPAEventDispatcherGlib7m_flags": [
+      "nothing", "address", "int"
     ]
   }
 }

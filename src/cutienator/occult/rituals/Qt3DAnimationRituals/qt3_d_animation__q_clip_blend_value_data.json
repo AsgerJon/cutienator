@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation19QClipBlendValueDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation19QClipBlendValueDataC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation19QClipBlendValueDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation19QClipBlendValueData6clipId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation19QClipBlendValueData6clipId": [
+      "nothing", "address", "address"
     ]
   }
 }

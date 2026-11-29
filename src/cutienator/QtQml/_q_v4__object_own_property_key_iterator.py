@@ -15,9 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -42,9 +46,11 @@ class ObjectOwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::ObjectOwnPropertyKeyIterator that has a ritual
-  and that Python can call so far, 1 name in all: 'next'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 1 name in all: 'next'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::ObjectOwnPropertyKeyIterator that Python can read are attributes, 3 in
+  all: 'arrayIndex', 'memberIndex', 'iterateOverSymbols'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +102,14 @@ class ObjectOwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ObjectOwnPropertyKeyIterator, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  arrayIndex = Field()
+  memberIndex = Field()
+  iterateOverSymbols = Field()
 
   #  Virtual Variables
 
@@ -103,9 +117,91 @@ class ObjectOwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @arrayIndex.GET
+  def _getArrayIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::ObjectOwnPropertyKeyIterator::arrayIndex'.
+    """
+    #  reads the data member uint
+    #      QV4::ObjectOwnPropertyKeyIterator::arrayIndex
+    return self.uglySide.call(
+        'ritual_get_3QV428ObjectOwnPropertyKeyIterator10arrayIndex',
+    )
+
+  @memberIndex.GET
+  def _getMemberIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QV4::ObjectOwnPropertyKeyIterator::memberIndex'.
+    """
+    #  reads the data member uint
+    #      QV4::ObjectOwnPropertyKeyIterator::memberIndex
+    return self.uglySide.call(
+        'ritual_get_3QV428ObjectOwnPropertyKeyIterator11memberIndex',
+    )
+
+  @iterateOverSymbols.GET
+  def _getIterateOverSymbols(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::ObjectOwnPropertyKeyIterator::iterateOverSymbols'.
+    """
+    #  reads the data member bool
+    #      QV4::ObjectOwnPropertyKeyIterator::iterateOverSymbols
+    return self.uglySide.call(
+        'ritual_get_3QV428ObjectOwnPropertyKeyIterator18iterateOverSymbols',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @arrayIndex.SET
+  def _setArrayIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::ObjectOwnPropertyKeyIterator::arrayIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('arrayIndex', value, int)
+    #  writes the data member uint
+    #      QV4::ObjectOwnPropertyKeyIterator::arrayIndex
+    self.uglySide.call(
+        'ritual_set_3QV428ObjectOwnPropertyKeyIterator10arrayIndex', value,
+    )
+
+  @memberIndex.SET
+  def _setMemberIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QV4::ObjectOwnPropertyKeyIterator::memberIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('memberIndex', value, int)
+    #  writes the data member uint
+    #      QV4::ObjectOwnPropertyKeyIterator::memberIndex
+    self.uglySide.call(
+        'ritual_set_3QV428ObjectOwnPropertyKeyIterator11memberIndex', value,
+    )
+
+  @iterateOverSymbols.SET
+  def _setIterateOverSymbols(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::ObjectOwnPropertyKeyIterator::iterateOverSymbols'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('iterateOverSymbols', value, bool)
+    #  writes the data member bool
+    #      QV4::ObjectOwnPropertyKeyIterator::iterateOverSymbols
+    self.uglySide.call(
+        'ritual_set_3QV428ObjectOwnPropertyKeyIterator18iterateOverSymbols',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,9 +211,61 @@ class ObjectOwnPropertyKeyIterator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ObjectOwnPropertyKeyIterator:
+    """
+    Gives a new QV4::ObjectOwnPropertyKeyIterator made by Qt's copy
+    constructor: a C++ QV4::ObjectOwnPropertyKeyIterator of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ObjectOwnPropertyKeyIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> ObjectOwnPropertyKeyIterator:
+    """As '__copy__': C++ copies a QV4::ObjectOwnPropertyKeyIterator whole."""
+    return ObjectOwnPropertyKeyIterator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-objectownpropertykeyiterator.html
+    """
+    #  QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator()
+    self._noteCreation(ObjectOwnPropertyKeyIterator, lambda: Rituals.call(
+        'ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ObjectOwnPropertyKeyIterator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator(const
+    QV4::ObjectOwnPropertyKeyIterator &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-objectownpropertykeyiterator.html
+
+    Parameters
+    ----------
+
+    other : ObjectOwnPropertyKeyIterator
+      Passed on as a value: Qt reads the C++
+      QV4::ObjectOwnPropertyKeyIterator, which stays Python's own.
+    """
+    #  QV4::ObjectOwnPropertyKeyIterator::ObjectOwnPropertyKeyIterator(const
+    #      QV4::ObjectOwnPropertyKeyIterator &other)
+    self._noteCreation(ObjectOwnPropertyKeyIterator, lambda: Rituals.call(
+        'ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

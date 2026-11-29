@@ -220,6 +220,172 @@
     ],
     "ritual_own_ZN17Surface3DRenderer17updateDepthBufferEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17Surface3DRenderer26m_cachedIsSlicingActivated": [
+      "bool", "address"
+    ],
+    "ritual_set_17Surface3DRenderer26m_cachedIsSlicingActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Surface3DRenderer13m_depthShader": ["address", "address"],
+    "ritual_set_17Surface3DRenderer13m_depthShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer18m_backgroundShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer18m_backgroundShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer19m_surfaceFlatShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer19m_surfaceFlatShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer21m_surfaceSmoothShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer21m_surfaceSmoothShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer29m_surfaceTexturedSmoothShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer29m_surfaceTexturedSmoothShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer27m_surfaceTexturedFlatShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer27m_surfaceTexturedFlatShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer19m_surfaceGridShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer19m_surfaceGridShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer24m_surfaceSliceFlatShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer24m_surfaceSliceFlatShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer26m_surfaceSliceSmoothShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer26m_surfaceSliceSmoothShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer17m_selectionShader": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer17m_selectionShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer18m_heightNormalizer": [
+      "float", "address"
+    ],
+    "ritual_set_17Surface3DRenderer18m_heightNormalizer": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Surface3DRenderer8m_scaleX": ["float", "address"],
+    "ritual_set_17Surface3DRenderer8m_scaleX": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Surface3DRenderer8m_scaleY": ["float", "address"],
+    "ritual_set_17Surface3DRenderer8m_scaleY": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Surface3DRenderer8m_scaleZ": ["float", "address"],
+    "ritual_set_17Surface3DRenderer8m_scaleZ": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Surface3DRenderer18m_depthFrameBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Surface3DRenderer18m_depthFrameBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Surface3DRenderer22m_selectionFrameBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Surface3DRenderer22m_selectionFrameBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Surface3DRenderer22m_selectionDepthBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Surface3DRenderer22m_selectionDepthBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Surface3DRenderer24m_selectionResultTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Surface3DRenderer24m_selectionResultTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Surface3DRenderer23m_shadowQualityToShader": [
+      "float", "address"
+    ],
+    "ritual_set_17Surface3DRenderer23m_shadowQualityToShader": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_17Surface3DRenderer15m_flatSupported": ["bool", "address"],
+    "ritual_set_17Surface3DRenderer15m_flatSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Surface3DRenderer17m_selectionActive": ["bool", "address"],
+    "ritual_set_17Surface3DRenderer17m_selectionActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Surface3DRenderer17m_dummyRenderItem": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer17m_dummyRenderItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer25m_shadowQualityMultiplier": [
+      "int", "address"
+    ],
+    "ritual_set_17Surface3DRenderer25m_shadowQualityMultiplier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17Surface3DRenderer15m_selectedPoint": ["address", "address"],
+    "ritual_set_17Surface3DRenderer15m_selectedPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer16m_selectedSeries": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer16m_selectedSeries": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer17m_clickedPosition": [
+      "address", "address"
+    ],
+    "ritual_set_17Surface3DRenderer17m_clickedPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17Surface3DRenderer24m_selectionTexturesDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_17Surface3DRenderer24m_selectionTexturesDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17Surface3DRenderer17m_noShadowTexture": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_17Surface3DRenderer17m_noShadowTexture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_17Surface3DRenderer20m_flipHorizontalGrid": [
+      "bool", "address"
+    ],
+    "ritual_set_17Surface3DRenderer20m_flipHorizontalGrid": [
+      "nothing", "address", "bool"
     ]
   }
 }

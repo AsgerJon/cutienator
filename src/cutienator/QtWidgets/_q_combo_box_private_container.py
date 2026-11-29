@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -67,7 +69,10 @@ class QComboBoxPrivateContainer(QFrame):
   'eventFilter', 'mousePressEvent', 'mouseReleaseEvent', 'showEvent',
   'hideEvent', 'timerEvent', 'resizeEvent', 'paintEvent', 'comboStyleOption',
   'itemSelected', 'resetButton'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QComboBoxPrivateContainer that Python
+  can read are attributes, 7 in all: 'initialClickPosition', 'combo', 'view',
+  'top', 'bottom', 'popupTimer', 'maybeIgnoreMouseButtonRelease'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +171,123 @@ class QComboBoxPrivateContainer(QFrame):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QComboBoxPrivateContainer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  initialClickPosition = Field()
+  combo = Field()
+  view = Field()
+  top = Field()
+  bottom = Field()
+  popupTimer = Field()
+  maybeIgnoreMouseButtonRelease = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @initialClickPosition.GET
+  def _getInitialClickPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QComboBoxPrivateContainer::initialClickPosition' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QComboBoxPrivateContainer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QComboBoxPrivateContainer::initialClickPosition
+    address = self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer20initialClickPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @combo.GET
+  def _getCombo(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox * QComboBoxPrivateContainer::combo'.
+    """
+    #  reads the data member QComboBox * QComboBoxPrivateContainer::combo
+    address = self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer5combo',
+    )
+    from . import QComboBox
+    return QComboBox._cuteAt(address)
+
+  @view.GET
+  def _getView(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QAbstractItemView *
+    QComboBoxPrivateContainer::view'.
+    """
+    #  reads the data member QAbstractItemView *
+    #      QComboBoxPrivateContainer::view
+    address = self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer4view',
+    )
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
+
+  @top.GET
+  def _getTop(self) -> Optional[QComboBoxPrivateScroller]:
+    """
+    Reads Qt's data member 'QComboBoxPrivateScroller *
+    QComboBoxPrivateContainer::top'.
+    """
+    #  reads the data member QComboBoxPrivateScroller *
+    #      QComboBoxPrivateContainer::top
+    address = self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer3top',
+    )
+    from . import QComboBoxPrivateScroller
+    return QComboBoxPrivateScroller._cuteAt(address)
+
+  @bottom.GET
+  def _getBottom(self) -> Optional[QComboBoxPrivateScroller]:
+    """
+    Reads Qt's data member 'QComboBoxPrivateScroller *
+    QComboBoxPrivateContainer::bottom'.
+    """
+    #  reads the data member QComboBoxPrivateScroller *
+    #      QComboBoxPrivateContainer::bottom
+    address = self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer6bottom',
+    )
+    from . import QComboBoxPrivateScroller
+    return QComboBoxPrivateScroller._cuteAt(address)
+
+  @popupTimer.GET
+  def _getPopupTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QComboBoxPrivateContainer::popupTimer' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QComboBoxPrivateContainer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QComboBoxPrivateContainer::popupTimer
+    address = self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer10popupTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @maybeIgnoreMouseButtonRelease.GET
+  def _getMaybeIgnoreMouseButtonRelease(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QComboBoxPrivateContainer::maybeIgnoreMouseButtonRelease'.
+    """
+    #  reads the data member bool
+    #      QComboBoxPrivateContainer::maybeIgnoreMouseButtonRelease
+    return self.uglySide.call(
+        'ritual_get_25QComboBoxPrivateContainer29maybeIgnoreMouseButtonRele'
+        'ase',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -279,6 +395,123 @@ class QComboBoxPrivateContainer(QFrame):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @initialClickPosition.SET
+  def _setInitialClickPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QComboBoxPrivateContainer::initialClickPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('initialClickPosition', value, QPointF)
+    #  writes the data member QPointF
+    #      QComboBoxPrivateContainer::initialClickPosition
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer20initialClickPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @combo.SET
+  def _setCombo(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox * QComboBoxPrivateContainer::combo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('combo', value, QComboBox, NoneType)
+    #  writes the data member QComboBox * QComboBoxPrivateContainer::combo
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer5combo',
+        self._addressOf(value),
+    )
+
+  @view.SET
+  def _setView(self, value: QAbstractItemView) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView *
+    QComboBoxPrivateContainer::view'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractItemView
+    if not isinstance(value, (QAbstractItemView, NoneType)):
+      raise TypeException('view', value, QAbstractItemView, NoneType)
+    #  writes the data member QAbstractItemView *
+    #      QComboBoxPrivateContainer::view
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer4view',
+        self._addressOf(value),
+    )
+
+  @top.SET
+  def _setTop(self, value: QComboBoxPrivateScroller) -> None:
+    """
+    Writes Qt's data member 'QComboBoxPrivateScroller *
+    QComboBoxPrivateContainer::top'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QComboBoxPrivateScroller
+    if not isinstance(value, (QComboBoxPrivateScroller, NoneType)):
+      raise TypeException('top', value, QComboBoxPrivateScroller, NoneType)
+    #  writes the data member QComboBoxPrivateScroller *
+    #      QComboBoxPrivateContainer::top
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer3top', self._addressOf(value),
+    )
+
+  @bottom.SET
+  def _setBottom(self, value: QComboBoxPrivateScroller) -> None:
+    """
+    Writes Qt's data member 'QComboBoxPrivateScroller *
+    QComboBoxPrivateContainer::bottom'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QComboBoxPrivateScroller
+    if not isinstance(value, (QComboBoxPrivateScroller, NoneType)):
+      raise TypeException(
+          'bottom', value, QComboBoxPrivateScroller, NoneType)
+    #  writes the data member QComboBoxPrivateScroller *
+    #      QComboBoxPrivateContainer::bottom
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer6bottom',
+        self._addressOf(value),
+    )
+
+  @popupTimer.SET
+  def _setPopupTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QComboBoxPrivateContainer::popupTimer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('popupTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QComboBoxPrivateContainer::popupTimer
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer10popupTimer',
+        self._valueOf(value),
+    )
+
+  @maybeIgnoreMouseButtonRelease.SET
+  def _setMaybeIgnoreMouseButtonRelease(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QComboBoxPrivateContainer::maybeIgnoreMouseButtonRelease'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('maybeIgnoreMouseButtonRelease', value, bool)
+    #  writes the data member bool
+    #      QComboBoxPrivateContainer::maybeIgnoreMouseButtonRelease
+    self.uglySide.call(
+        'ritual_set_25QComboBoxPrivateContainer29maybeIgnoreMouseButtonRele'
+        'ase',
+        value,
+    )
 
   @overload(QAbstractItemView)
   @overload(NoneType)

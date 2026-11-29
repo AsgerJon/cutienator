@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QOpenGLTextureGlyphCache(QImageTextureGlyphCache):
   'maxTextureHeight', 'texture', 'width', 'height', 'setPaintEnginePrivate',
   'contextGroup', 'serialNumber', 'filterMode', 'setFilterMode', 'clear',
   'paintEnginePrivate', 'setupVertexAttribs'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QOpenGLTextureGlyphCache
+  that Python can read are attributes, 6 in all: 'm_textureResource', 'pex',
+  'm_blitProgram', 'm_filterMode', 'm_serialNumber', 'm_buffer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,100 @@ class QOpenGLTextureGlyphCache(QImageTextureGlyphCache):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLTextureGlyphCache, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_textureResource = Field()
+  pex = Field()
+  m_blitProgram = Field()
+  m_filterMode = Field()
+  m_serialNumber = Field()
+  m_buffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureResource.GET
+  def _getM_textureResource(self) -> Optional[QOpenGLGlyphTexture]:
+    """
+    Reads Qt's data member 'QOpenGLGlyphTexture *
+    QOpenGLTextureGlyphCache::m_textureResource'.
+    """
+    #  reads the data member QOpenGLGlyphTexture *
+    #      QOpenGLTextureGlyphCache::m_textureResource
+    address = self.uglySide.call(
+        'ritual_get_24QOpenGLTextureGlyphCache17m_textureResource',
+    )
+    from . import QOpenGLGlyphTexture
+    return QOpenGLGlyphTexture._cuteAt(address)
+
+  @pex.GET
+  def _getPex(self) -> Optional[QOpenGL2PaintEngineExPrivate]:
+    """
+    Reads Qt's data member 'QOpenGL2PaintEngineExPrivate *
+    QOpenGLTextureGlyphCache::pex'.
+    """
+    #  reads the data member QOpenGL2PaintEngineExPrivate *
+    #      QOpenGLTextureGlyphCache::pex
+    address = self.uglySide.call('ritual_get_24QOpenGLTextureGlyphCache3pex')
+    from . import QOpenGL2PaintEngineExPrivate
+    return QOpenGL2PaintEngineExPrivate._cuteAt(address)
+
+  @m_blitProgram.GET
+  def _getM_blitProgram(self) -> Optional[QOpenGLShaderProgram]:
+    """
+    Reads Qt's data member 'QOpenGLShaderProgram *
+    QOpenGLTextureGlyphCache::m_blitProgram'.
+    """
+    #  reads the data member QOpenGLShaderProgram *
+    #      QOpenGLTextureGlyphCache::m_blitProgram
+    address = self.uglySide.call(
+        'ritual_get_24QOpenGLTextureGlyphCache13m_blitProgram',
+    )
+    from . import QOpenGLShaderProgram
+    return QOpenGLShaderProgram._cuteAt(address)
+
+  @m_filterMode.GET
+  def _getM_filterMode(self) -> FilterMode:
+    """
+    Reads Qt's data member 'QOpenGLTextureGlyphCache::FilterMode
+    QOpenGLTextureGlyphCache::m_filterMode'.
+    """
+    #  reads the data member FilterMode
+    #      QOpenGLTextureGlyphCache::m_filterMode
+    return QOpenGLTextureGlyphCache.FilterMode(self.uglySide.call(
+        'ritual_get_24QOpenGLTextureGlyphCache12m_filterMode',
+    ))
+
+  @m_serialNumber.GET
+  def _getM_serialNumber(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLTextureGlyphCache::m_serialNumber'.
+    """
+    #  reads the data member int QOpenGLTextureGlyphCache::m_serialNumber
+    return self.uglySide.call(
+        'ritual_get_24QOpenGLTextureGlyphCache14m_serialNumber',
+    )
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> QOpenGLBuffer:
+    """
+    Reads Qt's data member 'QOpenGLBuffer QOpenGLTextureGlyphCache::m_buffer'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLTextureGlyphCache. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QOpenGLBuffer QOpenGLTextureGlyphCache::m_buffer
+    address = self.uglySide.call(
+        'ritual_get_24QOpenGLTextureGlyphCache8m_buffer',
+    )
+    from . import QOpenGLBuffer
+    return QOpenGLBuffer._cuteInside(address, self)
 
   def glyphPadding(self) -> int:
     """
@@ -275,6 +368,105 @@ class QOpenGLTextureGlyphCache(QImageTextureGlyphCache):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_textureResource.SET
+  def _setM_textureResource(self, value: QOpenGLGlyphTexture) -> None:
+    """
+    Writes Qt's data member 'QOpenGLGlyphTexture *
+    QOpenGLTextureGlyphCache::m_textureResource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLGlyphTexture
+    if not isinstance(value, (QOpenGLGlyphTexture, NoneType)):
+      raise TypeException(
+          'm_textureResource', value, QOpenGLGlyphTexture, NoneType)
+    #  writes the data member QOpenGLGlyphTexture *
+    #      QOpenGLTextureGlyphCache::m_textureResource
+    self.uglySide.call(
+        'ritual_set_24QOpenGLTextureGlyphCache17m_textureResource',
+        self._addressOf(value),
+    )
+
+  @pex.SET
+  def _setPex(self, value: QOpenGL2PaintEngineExPrivate) -> None:
+    """
+    Writes Qt's data member 'QOpenGL2PaintEngineExPrivate *
+    QOpenGLTextureGlyphCache::pex'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGL2PaintEngineExPrivate
+    if not isinstance(value, (QOpenGL2PaintEngineExPrivate, NoneType)):
+      raise TypeException(
+          'pex', value, QOpenGL2PaintEngineExPrivate, NoneType)
+    #  writes the data member QOpenGL2PaintEngineExPrivate *
+    #      QOpenGLTextureGlyphCache::pex
+    self.uglySide.call(
+        'ritual_set_24QOpenGLTextureGlyphCache3pex', self._addressOf(value),
+    )
+
+  @m_blitProgram.SET
+  def _setM_blitProgram(self, value: QOpenGLShaderProgram) -> None:
+    """
+    Writes Qt's data member 'QOpenGLShaderProgram *
+    QOpenGLTextureGlyphCache::m_blitProgram'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLShaderProgram
+    if not isinstance(value, (QOpenGLShaderProgram, NoneType)):
+      raise TypeException(
+          'm_blitProgram', value, QOpenGLShaderProgram, NoneType)
+    #  writes the data member QOpenGLShaderProgram *
+    #      QOpenGLTextureGlyphCache::m_blitProgram
+    self.uglySide.call(
+        'ritual_set_24QOpenGLTextureGlyphCache13m_blitProgram',
+        self._addressOf(value),
+    )
+
+  @m_filterMode.SET
+  def _setM_filterMode(self, value: FilterMode) -> None:
+    """
+    Writes Qt's data member 'QOpenGLTextureGlyphCache::FilterMode
+    QOpenGLTextureGlyphCache::m_filterMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QOpenGLTextureGlyphCache.FilterMode):
+      raise TypeException(
+          'm_filterMode', value, QOpenGLTextureGlyphCache.FilterMode)
+    #  writes the data member FilterMode
+    #      QOpenGLTextureGlyphCache::m_filterMode
+    self.uglySide.call(
+        'ritual_set_24QOpenGLTextureGlyphCache12m_filterMode', value.value,
+    )
+
+  @m_serialNumber.SET
+  def _setM_serialNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLTextureGlyphCache::m_serialNumber'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_serialNumber', value, int)
+    #  writes the data member int QOpenGLTextureGlyphCache::m_serialNumber
+    self.uglySide.call(
+        'ritual_set_24QOpenGLTextureGlyphCache14m_serialNumber', value,
+    )
+
+  @m_buffer.SET
+  def _setM_buffer(self, value: QOpenGLBuffer) -> None:
+    """
+    Writes Qt's data member 'QOpenGLBuffer
+    QOpenGLTextureGlyphCache::m_buffer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QOpenGLBuffer
+    if not isinstance(value, QOpenGLBuffer):
+      raise TypeException('m_buffer', value, QOpenGLBuffer)
+    #  writes the data member QOpenGLBuffer
+    #      QOpenGLTextureGlyphCache::m_buffer
+    self.uglySide.call(
+        'ritual_set_24QOpenGLTextureGlyphCache8m_buffer',
+        self._valueOf(value),
+    )
 
   @overload(QOpenGL2PaintEngineExPrivate)
   @overload(NoneType)

@@ -11,6 +11,8 @@
     "ritual_ZN26QColorDialogOptionsForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QColorDialogOptionsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QColorDialogOptionsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QColorDialogOptionsForeignC1Ev": ["address"],
+    "ritual_ZN26QColorDialogOptionsForeignC1ERKS_": ["address", "address"]
   }
 }

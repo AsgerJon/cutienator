@@ -332,3 +332,98 @@ void ritual_own_ZN20QSGSoftwareGlyphNode7recycleEv(
     QSGSoftwareGlyphNode *self) {
   self->QSGSoftwareGlyphNode::recycle();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF QSGSoftwareGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_20QSGSoftwareGlyphNode10m_position(
+    QSGSoftwareGlyphNode *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPointF QSGSoftwareGlyphNode::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareGlyphNode10m_position(
+    QSGSoftwareGlyphNode *self,
+    const QPointF *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QGlyphRun QSGSoftwareGlyphNode::m_glyphRun
+extern "C" Q_DECL_EXPORT
+QGlyphRun *ritual_get_20QSGSoftwareGlyphNode10m_glyphRun(
+    QSGSoftwareGlyphNode *self) {
+  return &self->m_glyphRun;
+}
+
+//  writes the data member QGlyphRun QSGSoftwareGlyphNode::m_glyphRun
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareGlyphNode10m_glyphRun(
+    QSGSoftwareGlyphNode *self,
+    const QGlyphRun *value) {
+  self->m_glyphRun = *value;
+}
+
+//  reads the data member QColor QSGSoftwareGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QSGSoftwareGlyphNode7m_color(
+    QSGSoftwareGlyphNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGSoftwareGlyphNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareGlyphNode7m_color(
+    QSGSoftwareGlyphNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QQuickText::TextStyle QSGSoftwareGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+QQuickText::TextStyle ritual_get_20QSGSoftwareGlyphNode7m_style(
+    QSGSoftwareGlyphNode *self) {
+  return self->m_style;
+}
+
+//  writes the data member QQuickText::TextStyle
+//      QSGSoftwareGlyphNode::m_style
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareGlyphNode7m_style(
+    QSGSoftwareGlyphNode *self,
+    QQuickText::TextStyle value) {
+  self->m_style = value;
+}
+
+//  reads the data member QColor QSGSoftwareGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QSGSoftwareGlyphNode12m_styleColor(
+    QSGSoftwareGlyphNode *self) {
+  return &self->m_styleColor;
+}
+
+//  writes the data member QColor QSGSoftwareGlyphNode::m_styleColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareGlyphNode12m_styleColor(
+    QSGSoftwareGlyphNode *self,
+    const QColor *value) {
+  self->m_styleColor = *value;
+}
+
+//  reads the data member bool QSGSoftwareGlyphNode::m_recycled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QSGSoftwareGlyphNode10m_recycled(
+    QSGSoftwareGlyphNode *self) {
+  return self->m_recycled;
+}
+
+//  writes the data member bool QSGSoftwareGlyphNode::m_recycled
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGSoftwareGlyphNode10m_recycled(
+    QSGSoftwareGlyphNode *self,
+    bool value) {
+  self->m_recycled = value;
+}

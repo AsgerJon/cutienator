@@ -5,6 +5,20 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QSSGRhiShaderUniformD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSSGRhiShaderUniformD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSSGRhiShaderUniformC1Ev": ["address"],
+    "ritual_ZN20QSSGRhiShaderUniformC1ERKS_": ["address", "address"],
+    "ritual_get_20QSSGRhiShaderUniform4size": ["size_t", "address"],
+    "ritual_set_20QSSGRhiShaderUniform4size": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_20QSSGRhiShaderUniform6offset": ["size_t", "address"],
+    "ritual_set_20QSSGRhiShaderUniform6offset": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_20QSSGRhiShaderUniform11maybeExists": ["bool", "address"],
+    "ritual_set_20QSSGRhiShaderUniform11maybeExists": [
+      "nothing", "address", "bool"
+    ]
   }
 }

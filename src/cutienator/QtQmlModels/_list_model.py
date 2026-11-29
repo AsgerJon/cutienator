@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class ListModel(CuteMixin, metaclass=MetaCute):
   Every function of Qt's ListModel that has a ritual and that Python can call
   so far, 6 names in all: 'updateTranslations', 'roleCount',
   'getExistingRole', 'elementCount', 'move', 'updateCacheIndices'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  ListModel that Python can read are attributes, 2 in all: 'm_layout',
+  'm_modelCache'; see the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -104,12 +108,38 @@ class ListModel(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ListModel, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_layout = Field()
+  m_modelCache = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layout.GET
+  def _getM_layout(self) -> Optional[ListLayout]:
+    """
+    Reads Qt's data member 'ListLayout * ListModel::m_layout'.
+    """
+    #  reads the data member ListLayout * ListModel::m_layout
+    address = self.uglySide.call('ritual_get_9ListModel8m_layout')
+    return ListLayout._cuteAt(address)
+
+  @m_modelCache.GET
+  def _getM_modelCache(self) -> Optional[QQmlListModel]:
+    """
+    Reads Qt's data member 'QQmlListModel * ListModel::m_modelCache'.
+    """
+    #  reads the data member QQmlListModel * ListModel::m_modelCache
+    address = self.uglySide.call('ritual_get_9ListModel12m_modelCache')
+    from . import QQmlListModel
+    return QQmlListModel._cuteAt(address)
 
   def roleCount(self) -> int:
     """
@@ -159,6 +189,33 @@ class ListModel(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layout.SET
+  def _setM_layout(self, value: ListLayout) -> None:
+    """
+    Writes Qt's data member 'ListLayout * ListModel::m_layout'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (ListLayout, NoneType)):
+      raise TypeException('m_layout', value, ListLayout, NoneType)
+    #  writes the data member ListLayout * ListModel::m_layout
+    self.uglySide.call(
+        'ritual_set_9ListModel8m_layout', self._addressOf(value),
+    )
+
+  @m_modelCache.SET
+  def _setM_modelCache(self, value: QQmlListModel) -> None:
+    """
+    Writes Qt's data member 'QQmlListModel * ListModel::m_modelCache'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlListModel
+    if not isinstance(value, (QQmlListModel, NoneType)):
+      raise TypeException('m_modelCache', value, QQmlListModel, NoneType)
+    #  writes the data member QQmlListModel * ListModel::m_modelCache
+    self.uglySide.call(
+        'ritual_set_9ListModel12m_modelCache', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

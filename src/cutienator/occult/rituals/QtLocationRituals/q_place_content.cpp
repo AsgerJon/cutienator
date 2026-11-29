@@ -276,3 +276,45 @@ void ritual_drop_QPlaceContent__QList_QPlaceContent_DataTag(
     QList<QPlaceContent::DataTag> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QPlaceContent::DataTag>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPlaceContent::DataTag> *ritual_list_make_QPlaceContent__DataTag() {
+  return new QList<QPlaceContent::DataTag>();
+}
+
+//  void QList<QPlaceContent::DataTag>::append(const QPlaceContent::DataTag
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPlaceContent__DataTag(
+    QList<QPlaceContent::DataTag> *self,
+    QPlaceContent::DataTag element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QPlaceContent::DataTag>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPlaceContent__DataTag(
+    const QList<QPlaceContent::DataTag> *self) {
+  return self->size();
+}
+
+//  const QPlaceContent::DataTag &QList<QPlaceContent::DataTag>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QPlaceContent::DataTag ritual_list_at_QPlaceContent__DataTag(
+    const QList<QPlaceContent::DataTag> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QPlaceContent::DataTag>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPlaceContent__DataTag(
+    QList<QPlaceContent::DataTag> *self) {
+  delete self;
+}

@@ -86,3 +86,109 @@ void ritual_own_ZN10Qt3DRender6Render12ClearBuffers16syncFromFrontEndEPKN8Qt3DCo
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QClearBuffers::BufferType
+//      Qt3DRender::Render::ClearBuffers::m_type
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QClearBuffers::BufferType ritual_get_10Qt3DRender6Render12ClearBuffers6m_type(
+    Qt3DRender::Render::ClearBuffers *self) {
+  return self->m_type;
+}
+
+//  writes the data member QClearBuffers::BufferType
+//      Qt3DRender::Render::ClearBuffers::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ClearBuffers6m_type(
+    Qt3DRender::Render::ClearBuffers *self,
+    Qt3DRender::QClearBuffers::BufferType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QColor
+//      Qt3DRender::Render::ClearBuffers::m_clearColorAsColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_10Qt3DRender6Render12ClearBuffers19m_clearColorAsColor(
+    Qt3DRender::Render::ClearBuffers *self) {
+  return &self->m_clearColorAsColor;
+}
+
+//  writes the data member QColor
+//      Qt3DRender::Render::ClearBuffers::m_clearColorAsColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ClearBuffers19m_clearColorAsColor(
+    Qt3DRender::Render::ClearBuffers *self,
+    const QColor *value) {
+  self->m_clearColorAsColor = *value;
+}
+
+//  reads the data member QVector4D
+//      Qt3DRender::Render::ClearBuffers::m_clearColor
+extern "C" Q_DECL_EXPORT
+QVector4D *ritual_get_10Qt3DRender6Render12ClearBuffers12m_clearColor(
+    Qt3DRender::Render::ClearBuffers *self) {
+  return &self->m_clearColor;
+}
+
+//  writes the data member QVector4D
+//      Qt3DRender::Render::ClearBuffers::m_clearColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ClearBuffers12m_clearColor(
+    Qt3DRender::Render::ClearBuffers *self,
+    const QVector4D *value) {
+  self->m_clearColor = *value;
+}
+
+//  reads the data member float
+//      Qt3DRender::Render::ClearBuffers::m_clearDepthValue
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12ClearBuffers17m_clearDepthValue(
+    Qt3DRender::Render::ClearBuffers *self) {
+  return self->m_clearDepthValue;
+}
+
+//  writes the data member float
+//      Qt3DRender::Render::ClearBuffers::m_clearDepthValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ClearBuffers17m_clearDepthValue(
+    Qt3DRender::Render::ClearBuffers *self,
+    float value) {
+  self->m_clearDepthValue = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::ClearBuffers::m_clearStencilValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render12ClearBuffers19m_clearStencilValue(
+    Qt3DRender::Render::ClearBuffers *self) {
+  return self->m_clearStencilValue;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::ClearBuffers::m_clearStencilValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ClearBuffers19m_clearStencilValue(
+    Qt3DRender::Render::ClearBuffers *self,
+    int value) {
+  self->m_clearStencilValue = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ClearBuffers::m_colorBufferId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render12ClearBuffers15m_colorBufferId(
+    Qt3DRender::Render::ClearBuffers *self) {
+  return &self->m_colorBufferId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::ClearBuffers::m_colorBufferId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ClearBuffers15m_colorBufferId(
+    Qt3DRender::Render::ClearBuffers *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_colorBufferId = *value;
+}

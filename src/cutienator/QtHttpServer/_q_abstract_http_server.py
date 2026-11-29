@@ -50,11 +50,11 @@ class QAbstractHttpServer(QObject):
   -----------
 
   Every function of Qt's QAbstractHttpServer that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'bind',
-  'servers', 'localServers', 'http2Configuration', 'setHttp2Configuration',
-  'setConfiguration', 'configuration', 'handleRequest', 'missingHandler',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  Python can call so far, 13 names in all: 'metaObject', 'tr', 'serverPorts',
+  'bind', 'servers', 'localServers', 'http2Configuration',
+  'setHttp2Configuration', 'setConfiguration', 'configuration',
+  'handleRequest', 'missingHandler', 'd_func'. None can be made from Python:
+  one comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,6 @@ class QAbstractHttpServer(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractHttpServer::~QAbstractHttpServer()': the destructor:
     Python never removes a C++ QAbstractHttpServer.
-  - Qt's 'QList<quint16> QAbstractHttpServer::serverPorts() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QAbstractHttpServerPrivate *QAbstractHttpServer::d_func()
     const': takes in Python what 'QAbstractHttpServerPrivate
     *QAbstractHttpServer::d_func()' takes.
@@ -93,8 +91,8 @@ class QAbstractHttpServer(QObject):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QAbstractHttpServer that has no cute function yet,
-    '__init__', 'serverPorts', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,6 +202,25 @@ class QAbstractHttpServer(QObject):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def serverPorts(self) -> QList['quint16']:
+    """
+    Calls Qt's 'QList<quint16> QAbstractHttpServer::serverPorts() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstracthttpserver.html#serverPorts
+
+    Returns
+    -------
+
+    QList['quint16']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint16> QAbstractHttpServer::serverPorts() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QAbstractHttpServer11serverPortsEv',
+    )
+    return QList['quint16']._cuteOwning(address)
 
   def servers(self) -> QList[QTcpServer]:
     """
@@ -518,14 +535,3 @@ class QAbstractHttpServer(QObject):
     address = self.uglySide.call('ritual_ZN19QAbstractHttpServer6d_funcEv')
     from . import QAbstractHttpServerPrivate
     return QAbstractHttpServerPrivate._cuteAt(address)
-
-  @staticmethod
-  def serverPorts(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint16> QAbstractHttpServer::serverPorts() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAbstractHttpServer.serverPorts' has no cute function yet. Qt's "
-        "'QList<quint16> QAbstractHttpServer::serverPorts() const': gives a "
-        "type Python has no way to take yet.")

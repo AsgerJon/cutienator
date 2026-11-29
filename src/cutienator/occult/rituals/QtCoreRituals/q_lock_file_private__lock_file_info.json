@@ -5,6 +5,40 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QLockFilePrivate12LockFileInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN16QLockFilePrivate12LockFileInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN16QLockFilePrivate12LockFileInfoC1Ev": ["address"],
+    "ritual_ZN16QLockFilePrivate12LockFileInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QLockFilePrivate12LockFileInfo3pid": [
+      "long long", "address"
+    ],
+    "ritual_set_16QLockFilePrivate12LockFileInfo3pid": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QLockFilePrivate12LockFileInfo7appname": [
+      "text", "address"
+    ],
+    "ritual_set_16QLockFilePrivate12LockFileInfo7appname": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QLockFilePrivate12LockFileInfo8hostname": [
+      "text", "address"
+    ],
+    "ritual_set_16QLockFilePrivate12LockFileInfo8hostname": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QLockFilePrivate12LockFileInfo6hostid": [
+      "address", "address"
+    ],
+    "ritual_set_16QLockFilePrivate12LockFileInfo6hostid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLockFilePrivate12LockFileInfo6bootid": [
+      "address", "address"
+    ],
+    "ritual_set_16QLockFilePrivate12LockFileInfo6bootid": [
+      "nothing", "address", "address"
+    ]
   }
 }

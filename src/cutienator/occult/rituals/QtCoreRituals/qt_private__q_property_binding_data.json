@@ -57,6 +57,12 @@
     ],
     "ritual_ZNK9QtPrivate20QPropertyBindingData5d_refEv": [
       "address", "address"
+    ],
+    "ritual_get_9QtPrivate20QPropertyBindingData5d_ptr": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_9QtPrivate20QPropertyBindingData5d_ptr": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

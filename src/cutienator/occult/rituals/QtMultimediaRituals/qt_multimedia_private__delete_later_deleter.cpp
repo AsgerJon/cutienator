@@ -22,3 +22,21 @@ void ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterD1Ev(
     QtMultimediaPrivate::DeleteLaterDeleter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::DeleteLaterDeleter *ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1Ev() {
+  return new QtMultimediaPrivate::DeleteLaterDeleter();
+}
+
+//  QtMultimediaPrivate::DeleteLaterDeleter::DeleteLaterDeleter(const
+//      QtMultimediaPrivate::DeleteLaterDeleter &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::DeleteLaterDeleter *ritual_ZN19QtMultimediaPrivate18DeleteLaterDeleterC1ERKS0_(
+    const QtMultimediaPrivate::DeleteLaterDeleter *other) {
+  return new QtMultimediaPrivate::DeleteLaterDeleter(*other);
+}

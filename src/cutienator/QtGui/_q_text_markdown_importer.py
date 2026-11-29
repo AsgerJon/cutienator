@@ -14,11 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
 from ..occult import Rituals
-from . import QTextDocument
+from ..QtCore import QList
+from . import QTextBlockFormat, QTextDocument
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -42,7 +46,14 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextMarkdownImporter that has a ritual and that
   Python can call so far, 3 names in all: 'import_', 'cbText', 'insertBlock'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's QTextMarkdownImporter that Python can read are attributes, 23 in all:
+  'm_cursor', 'm_currentTable', 'm_htmlAccumulator', 'm_blockCodeLanguage',
+  'm_nonEmptyTableCells', 'm_monoFont', 'm_palette', 'm_htmlTagDepth',
+  'm_blockQuoteDepth', 'm_tableColumnCount', 'm_tableRowCount', 'm_tableCol',
+  'm_paragraphMargin', 'm_blockType', 'm_features', 'm_imageFormat',
+  'm_listFormat', 'm_markerType', 'm_needsInsertBlock', 'm_needsInsertList',
+  'm_listItem', 'm_codeBlock', 'm_imageSpan'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +69,9 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
   - Qt's 'QTextMarkdownImporter::~QTextMarkdownImporter()': the destructor:
     Python removes its C++ QTextMarkdownImporter by it, and has no other use
     for it.
+  - Qt's 'reads the data member char
+    QTextMarkdownImporter::m_blockCodeFence': gives a single letter as C has
+    it.
 
   What to expect
   --------------
@@ -128,6 +142,34 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextMarkdownImporter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_cursor = Field()
+  m_currentTable = Field()
+  m_htmlAccumulator = Field()
+  m_blockCodeLanguage = Field()
+  m_nonEmptyTableCells = Field()
+  m_monoFont = Field()
+  m_palette = Field()
+  m_htmlTagDepth = Field()
+  m_blockQuoteDepth = Field()
+  m_tableColumnCount = Field()
+  m_tableRowCount = Field()
+  m_tableCol = Field()
+  m_paragraphMargin = Field()
+  m_blockType = Field()
+  m_features = Field()
+  m_imageFormat = Field()
+  m_listFormat = Field()
+  m_markerType = Field()
+  m_needsInsertBlock = Field()
+  m_needsInsertList = Field()
+  m_listItem = Field()
+  m_codeBlock = Field()
+  m_imageSpan = Field()
 
   #  Virtual Variables
 
@@ -135,9 +177,609 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_cursor.GET
+  def _getM_cursor(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor QTextMarkdownImporter::m_cursor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextMarkdownImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTextCursor QTextMarkdownImporter::m_cursor
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter8m_cursor',
+    )
+    from . import QTextCursor
+    return QTextCursor._cuteInside(address, self)
+
+  @m_currentTable.GET
+  def _getM_currentTable(self) -> Optional[QTextTable]:
+    """
+    Reads Qt's data member 'QTextTable *
+    QTextMarkdownImporter::m_currentTable'.
+    """
+    #  reads the data member QTextTable *
+    #      QTextMarkdownImporter::m_currentTable
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter14m_currentTable',
+    )
+    from . import QTextTable
+    return QTextTable._cuteAt(address)
+
+  @m_htmlAccumulator.GET
+  def _getM_htmlAccumulator(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QTextMarkdownImporter::m_htmlAccumulator'.
+    """
+    #  reads the data member QString QTextMarkdownImporter::m_htmlAccumulator
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter17m_htmlAccumulator',
+    )
+
+  @m_blockCodeLanguage.GET
+  def _getM_blockCodeLanguage(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QTextMarkdownImporter::m_blockCodeLanguage'.
+    """
+    #  reads the data member QString
+    #      QTextMarkdownImporter::m_blockCodeLanguage
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter19m_blockCodeLanguage',
+    )
+
+  @m_nonEmptyTableCells.GET
+  def _getM_nonEmptyTableCells(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QTextMarkdownImporter::m_nonEmptyTableCells' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QTextMarkdownImporter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      QTextMarkdownImporter::m_nonEmptyTableCells
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter20m_nonEmptyTableCells',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_monoFont.GET
+  def _getM_monoFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QTextMarkdownImporter::m_monoFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextMarkdownImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QTextMarkdownImporter::m_monoFont
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter10m_monoFont',
+    )
+    from . import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_palette.GET
+  def _getM_palette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QTextMarkdownImporter::m_palette' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextMarkdownImporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPalette QTextMarkdownImporter::m_palette
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter9m_palette',
+    )
+    from . import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @m_htmlTagDepth.GET
+  def _getM_htmlTagDepth(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_htmlTagDepth'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_htmlTagDepth
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter14m_htmlTagDepth',
+    )
+
+  @m_blockQuoteDepth.GET
+  def _getM_blockQuoteDepth(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_blockQuoteDepth'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_blockQuoteDepth
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter17m_blockQuoteDepth',
+    )
+
+  @m_tableColumnCount.GET
+  def _getM_tableColumnCount(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_tableColumnCount'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_tableColumnCount
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter18m_tableColumnCount',
+    )
+
+  @m_tableRowCount.GET
+  def _getM_tableRowCount(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_tableRowCount'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_tableRowCount
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter15m_tableRowCount',
+    )
+
+  @m_tableCol.GET
+  def _getM_tableCol(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_tableCol'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_tableCol
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter10m_tableCol',
+    )
+
+  @m_paragraphMargin.GET
+  def _getM_paragraphMargin(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_paragraphMargin'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_paragraphMargin
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter17m_paragraphMargin',
+    )
+
+  @m_blockType.GET
+  def _getM_blockType(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownImporter::m_blockType'.
+    """
+    #  reads the data member int QTextMarkdownImporter::m_blockType
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter11m_blockType',
+    )
+
+  @m_features.GET
+  def _getM_features(self) -> Features:
+    """
+    Reads Qt's data member 'QTextMarkdownImporter::Features
+    QTextMarkdownImporter::m_features'.
+    """
+    #  reads the data member Features QTextMarkdownImporter::m_features
+    return QTextMarkdownImporter.Features(self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter10m_features',
+    ))
+
+  @m_imageFormat.GET
+  def _getM_imageFormat(self) -> QTextImageFormat:
+    """
+    Reads Qt's data member 'QTextImageFormat
+    QTextMarkdownImporter::m_imageFormat' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextMarkdownImporter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextImageFormat
+    #      QTextMarkdownImporter::m_imageFormat
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter13m_imageFormat',
+    )
+    from . import QTextImageFormat
+    return QTextImageFormat._cuteInside(address, self)
+
+  @m_listFormat.GET
+  def _getM_listFormat(self) -> QTextListFormat:
+    """
+    Reads Qt's data member 'QTextListFormat
+    QTextMarkdownImporter::m_listFormat' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextMarkdownImporter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextListFormat
+    #      QTextMarkdownImporter::m_listFormat
+    address = self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter12m_listFormat',
+    )
+    from . import QTextListFormat
+    return QTextListFormat._cuteInside(address, self)
+
+  @m_markerType.GET
+  def _getM_markerType(self) -> QTextBlockFormat.MarkerType:
+    """
+    Reads Qt's data member 'QTextBlockFormat::MarkerType
+    QTextMarkdownImporter::m_markerType'.
+    """
+    #  reads the data member QTextBlockFormat::MarkerType
+    #      QTextMarkdownImporter::m_markerType
+    return QTextBlockFormat.MarkerType(self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter12m_markerType',
+    ))
+
+  @m_needsInsertBlock.GET
+  def _getM_needsInsertBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownImporter::m_needsInsertBlock'.
+    """
+    #  reads the data member bool QTextMarkdownImporter::m_needsInsertBlock
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter18m_needsInsertBlock',
+    )
+
+  @m_needsInsertList.GET
+  def _getM_needsInsertList(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownImporter::m_needsInsertList'.
+    """
+    #  reads the data member bool QTextMarkdownImporter::m_needsInsertList
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter17m_needsInsertList',
+    )
+
+  @m_listItem.GET
+  def _getM_listItem(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownImporter::m_listItem'.
+    """
+    #  reads the data member bool QTextMarkdownImporter::m_listItem
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter10m_listItem',
+    )
+
+  @m_codeBlock.GET
+  def _getM_codeBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownImporter::m_codeBlock'.
+    """
+    #  reads the data member bool QTextMarkdownImporter::m_codeBlock
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter11m_codeBlock',
+    )
+
+  @m_imageSpan.GET
+  def _getM_imageSpan(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownImporter::m_imageSpan'.
+    """
+    #  reads the data member bool QTextMarkdownImporter::m_imageSpan
+    return self.uglySide.call(
+        'ritual_get_21QTextMarkdownImporter11m_imageSpan',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursor.SET
+  def _setM_cursor(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor QTextMarkdownImporter::m_cursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextCursor
+    if not isinstance(value, QTextCursor):
+      raise TypeException('m_cursor', value, QTextCursor)
+    #  writes the data member QTextCursor QTextMarkdownImporter::m_cursor
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter8m_cursor', self._valueOf(value),
+    )
+
+  @m_currentTable.SET
+  def _setM_currentTable(self, value: QTextTable) -> None:
+    """
+    Writes Qt's data member 'QTextTable *
+    QTextMarkdownImporter::m_currentTable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QTextTable
+    if not isinstance(value, (QTextTable, NoneType)):
+      raise TypeException('m_currentTable', value, QTextTable, NoneType)
+    #  writes the data member QTextTable *
+    #      QTextMarkdownImporter::m_currentTable
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter14m_currentTable',
+        self._addressOf(value),
+    )
+
+  @m_htmlAccumulator.SET
+  def _setM_htmlAccumulator(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QTextMarkdownImporter::m_htmlAccumulator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_htmlAccumulator', value, str)
+    #  writes the data member QString
+    #      QTextMarkdownImporter::m_htmlAccumulator
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter17m_htmlAccumulator', value,
+    )
+
+  @m_blockCodeLanguage.SET
+  def _setM_blockCodeLanguage(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QTextMarkdownImporter::m_blockCodeLanguage'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_blockCodeLanguage', value, str)
+    #  writes the data member QString
+    #      QTextMarkdownImporter::m_blockCodeLanguage
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter19m_blockCodeLanguage', value,
+    )
+
+  @m_nonEmptyTableCells.SET
+  def _setM_nonEmptyTableCells(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QTextMarkdownImporter::m_nonEmptyTableCells'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_nonEmptyTableCells', value, QList[int])
+    #  writes the data member QList<int>
+    #      QTextMarkdownImporter::m_nonEmptyTableCells
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter20m_nonEmptyTableCells',
+        self._valueOf(value),
+    )
+
+  @m_monoFont.SET
+  def _setM_monoFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QTextMarkdownImporter::m_monoFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_monoFont', value, QFont)
+    #  writes the data member QFont QTextMarkdownImporter::m_monoFont
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter10m_monoFont',
+        self._valueOf(value),
+    )
+
+  @m_palette.SET
+  def _setM_palette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QTextMarkdownImporter::m_palette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('m_palette', value, QPalette)
+    #  writes the data member QPalette QTextMarkdownImporter::m_palette
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter9m_palette', self._valueOf(value),
+    )
+
+  @m_htmlTagDepth.SET
+  def _setM_htmlTagDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_htmlTagDepth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_htmlTagDepth', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_htmlTagDepth
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter14m_htmlTagDepth', value,
+    )
+
+  @m_blockQuoteDepth.SET
+  def _setM_blockQuoteDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_blockQuoteDepth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blockQuoteDepth', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_blockQuoteDepth
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter17m_blockQuoteDepth', value,
+    )
+
+  @m_tableColumnCount.SET
+  def _setM_tableColumnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_tableColumnCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tableColumnCount', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_tableColumnCount
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter18m_tableColumnCount', value,
+    )
+
+  @m_tableRowCount.SET
+  def _setM_tableRowCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_tableRowCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tableRowCount', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_tableRowCount
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter15m_tableRowCount', value,
+    )
+
+  @m_tableCol.SET
+  def _setM_tableCol(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_tableCol'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tableCol', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_tableCol
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter10m_tableCol', value,
+    )
+
+  @m_paragraphMargin.SET
+  def _setM_paragraphMargin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_paragraphMargin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_paragraphMargin', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_paragraphMargin
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter17m_paragraphMargin', value,
+    )
+
+  @m_blockType.SET
+  def _setM_blockType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownImporter::m_blockType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_blockType', value, int)
+    #  writes the data member int QTextMarkdownImporter::m_blockType
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter11m_blockType', value,
+    )
+
+  @m_features.SET
+  def _setM_features(self, value: Features) -> None:
+    """
+    Writes Qt's data member 'QTextMarkdownImporter::Features
+    QTextMarkdownImporter::m_features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextMarkdownImporter.Features):
+      raise TypeException(
+          'm_features', value, QTextMarkdownImporter.Features)
+    #  writes the data member Features QTextMarkdownImporter::m_features
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter10m_features', value.value,
+    )
+
+  @m_imageFormat.SET
+  def _setM_imageFormat(self, value: QTextImageFormat) -> None:
+    """
+    Writes Qt's data member 'QTextImageFormat
+    QTextMarkdownImporter::m_imageFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTextImageFormat
+    if not isinstance(value, QTextImageFormat):
+      raise TypeException('m_imageFormat', value, QTextImageFormat)
+    #  writes the data member QTextImageFormat
+    #      QTextMarkdownImporter::m_imageFormat
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter13m_imageFormat',
+        self._valueOf(value),
+    )
+
+  @m_listFormat.SET
+  def _setM_listFormat(self, value: QTextListFormat) -> None:
+    """
+    Writes Qt's data member 'QTextListFormat
+    QTextMarkdownImporter::m_listFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTextListFormat
+    if not isinstance(value, QTextListFormat):
+      raise TypeException('m_listFormat', value, QTextListFormat)
+    #  writes the data member QTextListFormat
+    #      QTextMarkdownImporter::m_listFormat
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter12m_listFormat',
+        self._valueOf(value),
+    )
+
+  @m_markerType.SET
+  def _setM_markerType(self, value: QTextBlockFormat.MarkerType) -> None:
+    """
+    Writes Qt's data member 'QTextBlockFormat::MarkerType
+    QTextMarkdownImporter::m_markerType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextBlockFormat.MarkerType):
+      raise TypeException('m_markerType', value, QTextBlockFormat.MarkerType)
+    #  writes the data member QTextBlockFormat::MarkerType
+    #      QTextMarkdownImporter::m_markerType
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter12m_markerType', value.value,
+    )
+
+  @m_needsInsertBlock.SET
+  def _setM_needsInsertBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownImporter::m_needsInsertBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsInsertBlock', value, bool)
+    #  writes the data member bool QTextMarkdownImporter::m_needsInsertBlock
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter18m_needsInsertBlock', value,
+    )
+
+  @m_needsInsertList.SET
+  def _setM_needsInsertList(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownImporter::m_needsInsertList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsInsertList', value, bool)
+    #  writes the data member bool QTextMarkdownImporter::m_needsInsertList
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter17m_needsInsertList', value,
+    )
+
+  @m_listItem.SET
+  def _setM_listItem(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownImporter::m_listItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_listItem', value, bool)
+    #  writes the data member bool QTextMarkdownImporter::m_listItem
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter10m_listItem', value,
+    )
+
+  @m_codeBlock.SET
+  def _setM_codeBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownImporter::m_codeBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_codeBlock', value, bool)
+    #  writes the data member bool QTextMarkdownImporter::m_codeBlock
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter11m_codeBlock', value,
+    )
+
+  @m_imageSpan.SET
+  def _setM_imageSpan(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownImporter::m_imageSpan'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_imageSpan', value, bool)
+    #  writes the data member bool QTextMarkdownImporter::m_imageSpan
+    self.uglySide.call(
+        'ritual_set_21QTextMarkdownImporter11m_imageSpan', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +788,18 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextMarkdownImporter:
+    """
+    Gives a new QTextMarkdownImporter made by Qt's copy constructor: a C++
+    QTextMarkdownImporter of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTextMarkdownImporter(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextMarkdownImporter:
+    """As '__copy__': C++ copies a QTextMarkdownImporter whole."""
+    return QTextMarkdownImporter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +872,29 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
         self._addressOf(doc), features.value,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QTextMarkdownImporter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextMarkdownImporter::QTextMarkdownImporter(const QTextMarkdownImporter
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownimporter.html#QTextMarkdownImporter
+
+    Parameters
+    ----------
+
+    other : QTextMarkdownImporter
+      Passed on as a value: Qt reads the C++ QTextMarkdownImporter, which
+      stays Python's own.
+    """
+    #  QTextMarkdownImporter::QTextMarkdownImporter(const
+    #      QTextMarkdownImporter &other)
+    self._noteCreation(QTextMarkdownImporter, lambda: Rituals.call(
+        'ritual_ZN21QTextMarkdownImporterC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,9 +933,8 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN21QTextMarkdownImporter6importERK7QString', markdown,
     )
 
-  @overload(int, str, int)
-  @overload(int, NoneType, int)
-  def cbText(self, textType: int, text: Optional[str], size: int) -> int:
+  @overload(int, bytes)
+  def cbText(self, textType: int, text: bytes) -> int:
     """
     Calls Qt's 'int QTextMarkdownImporter::cbText(int textType, const char
     *text, unsigned int size)'.
@@ -271,17 +947,15 @@ class QTextMarkdownImporter(CuteMixin, metaclass=MetaCute):
     textType : int
       Passed on as it is.
 
-    text : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    text : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  int QTextMarkdownImporter::cbText(int textType, const char *text,
     #      unsigned int size)
     return self.uglySide.call(
         'ritual_ZN21QTextMarkdownImporter6cbTextEiPKcj',
-        textType, self._bytesOf(text), size,
+        textType, text, len(text),
     )
 
   def insertBlock(self) -> None:

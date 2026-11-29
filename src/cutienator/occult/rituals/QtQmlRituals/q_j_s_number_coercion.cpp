@@ -88,3 +88,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QJSNumberCoercionD1Ev(QJSNumberCoercion *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSNumberCoercion::QJSNumberCoercion(const QJSNumberCoercion &other)
+extern "C" Q_DECL_EXPORT
+QJSNumberCoercion *ritual_ZN17QJSNumberCoercionC1ERKS_(
+    const QJSNumberCoercion *other) {
+  return new QJSNumberCoercion(*other);
+}
+
+//  reads the data member quint64 QJSNumberCoercion::d
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_17QJSNumberCoercion1d(QJSNumberCoercion *self) {
+  return self->d;
+}
+
+//  writes the data member quint64 QJSNumberCoercion::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QJSNumberCoercion1d(
+    QJSNumberCoercion *self,
+    quint64 value) {
+  self->d = value;
+}

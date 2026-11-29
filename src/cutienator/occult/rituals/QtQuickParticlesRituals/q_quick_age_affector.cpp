@@ -120,3 +120,36 @@ bool ritual_own_ZN17QQuickAgeAffector14affectParticleEP18QQuickParticleDatad(
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickAgeAffector::m_lifeLeft
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQuickAgeAffector10m_lifeLeft(QQuickAgeAffector *self) {
+  return self->m_lifeLeft;
+}
+
+//  writes the data member int QQuickAgeAffector::m_lifeLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAgeAffector10m_lifeLeft(
+    QQuickAgeAffector *self,
+    int value) {
+  self->m_lifeLeft = value;
+}
+
+//  reads the data member bool QQuickAgeAffector::m_advancePosition
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickAgeAffector17m_advancePosition(
+    QQuickAgeAffector *self) {
+  return self->m_advancePosition;
+}
+
+//  writes the data member bool QQuickAgeAffector::m_advancePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickAgeAffector17m_advancePosition(
+    QQuickAgeAffector *self,
+    bool value) {
+  self->m_advancePosition = value;
+}

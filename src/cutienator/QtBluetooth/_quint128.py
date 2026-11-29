@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class quint128(CuteMixin, metaclass=MetaCute):
@@ -24,8 +28,8 @@ class quint128(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's quint128 yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's quint128 yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,9 +90,53 @@ class quint128(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> quint128:
+    """
+    Gives a new quint128 made by Qt's copy constructor: a C++ quint128 of its
+    own, which Python owns, holding what this one holds.
+    """
+    return quint128(self)
+
+  def __deepcopy__(self, memo: dict) -> quint128:
+    """As '__copy__': C++ copies a quint128 whole."""
+    return quint128(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'quint128::quint128()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/quint128.html#quint128
+    """
+    #  quint128::quint128()
+    self._noteCreation(quint128, lambda: Rituals.call(
+        'ritual_ZN8quint128C1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: quint128) -> None:
+    """
+    Notes what was given, for Qt's 'quint128::quint128(const quint128
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/quint128.html#quint128
+
+    Parameters
+    ----------
+
+    other : quint128
+      Passed on as a value: Qt reads the C++ quint128, which stays Python's
+      own.
+    """
+    #  quint128::quint128(const quint128 &other)
+    self._noteCreation(quint128, lambda: Rituals.call(
+        'ritual_ZN8quint128C1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 
@@ -41,9 +44,10 @@ class Binding(CuteMixin, metaclass=MetaCute):
   'isValueBinding', 'isValueBindingNoAlias', 'isValueBindingToAlias',
   'isSignalHandler', 'isAttachedProperty', 'isGroupProperty',
   'isFunctionExpression', 'escapedString', 'isTranslationBinding',
-  'evaluatesToString', 'isNumberBinding', 'valueAsBoolean'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'evaluatesToString', 'isNumberBinding', 'valueAsBoolean'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::Binding that Python can read are attributes, 2 in all:
+  'location', 'valueLocation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +164,48 @@ class Binding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::Binding, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  location = Field()
+  valueLocation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Binding::location' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::CompiledData::Binding. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location QV4::CompiledData::Binding::location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData7Binding8location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @valueLocation.GET
+  def _getValueLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Binding::valueLocation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::CompiledData::Binding. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location
+    #      QV4::CompiledData::Binding::valueLocation
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData7Binding13valueLocation',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
 
   @overload(Flag)
   def hasFlag(self, flag: Flag) -> bool:
@@ -377,6 +417,37 @@ class Binding(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Binding::location'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member Location QV4::CompiledData::Binding::location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData7Binding8location',
+        self._valueOf(value),
+    )
+
+  @valueLocation.SET
+  def _setValueLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Binding::valueLocation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('valueLocation', value, QV4.CompiledData.Location)
+    #  writes the data member Location
+    #      QV4::CompiledData::Binding::valueLocation
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData7Binding13valueLocation',
+        self._valueOf(value),
+    )
+
   @overload(Flag)
   def setFlag(self, flag: Flag) -> None:
     """
@@ -423,9 +494,57 @@ class Binding(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Binding:
+    """
+    Gives a new QV4::CompiledData::Binding made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Binding of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Binding(self)
+
+  def __deepcopy__(self, memo: dict) -> Binding:
+    """As '__copy__': C++ copies a QV4::CompiledData::Binding whole."""
+    return Binding(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Binding::Binding()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-binding.html#Binding
+    """
+    #  QV4::CompiledData::Binding::Binding()
+    self._noteCreation(Binding, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData7BindingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Binding) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Binding::Binding(const
+    QV4::CompiledData::Binding &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-binding.html#Binding
+
+    Parameters
+    ----------
+
+    other : Binding
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Binding,
+      which stays Python's own.
+    """
+    #  QV4::CompiledData::Binding::Binding(const QV4::CompiledData::Binding
+    #      &other)
+    self._noteCreation(Binding, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData7BindingC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

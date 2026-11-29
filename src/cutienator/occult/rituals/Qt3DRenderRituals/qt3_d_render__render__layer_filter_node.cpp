@@ -68,3 +68,44 @@ void ritual_drop_Qt3DRender_Render_LayerFilterNode__Qt3DCore_QNodeIdVector(
     Qt3DCore::QNodeIdVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::LayerFilterNode::m_layerIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render15LayerFilterNode10m_layerIds(
+    Qt3DRender::Render::LayerFilterNode *self) {
+  return &self->m_layerIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::LayerFilterNode::m_layerIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15LayerFilterNode10m_layerIds(
+    Qt3DRender::Render::LayerFilterNode *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_layerIds = *value;
+}
+
+//  reads the data member QLayerFilter::FilterMode
+//      Qt3DRender::Render::LayerFilterNode::m_filterMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLayerFilter::FilterMode ritual_get_10Qt3DRender6Render15LayerFilterNode12m_filterMode(
+    Qt3DRender::Render::LayerFilterNode *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member QLayerFilter::FilterMode
+//      Qt3DRender::Render::LayerFilterNode::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15LayerFilterNode12m_filterMode(
+    Qt3DRender::Render::LayerFilterNode *self,
+    Qt3DRender::QLayerFilter::FilterMode value) {
+  self->m_filterMode = value;
+}

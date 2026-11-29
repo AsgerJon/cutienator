@@ -23,6 +23,25 @@
     ],
     "ritual_drop_QQmlSorterCompositorPrivate__QPointer_QQmlSorterBase": [
       "nothing", "address"
+    ],
+    "ritual_ZN27QQmlSorterCompositorPrivateC1Ev": ["address"],
+    "ritual_get_27QQmlSorterCompositorPrivate9m_sorters": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlSorterCompositorPrivate9m_sorters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlSorterCompositorPrivate18m_effectiveSorters": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlSorterCompositorPrivate18m_effectiveSorters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlSorterCompositorPrivate11m_sfpmModel": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlSorterCompositorPrivate11m_sfpmModel": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -39,6 +39,14 @@
     ],
     "ritual_own_ZN23QQuickGroupGoalAffector14affectParticleEP18QQuickParticleDatad": [
       "bool", "address", "address", "double"
+    ],
+    "ritual_get_23QQuickGroupGoalAffector11m_goalState": ["text", "address"],
+    "ritual_set_23QQuickGroupGoalAffector11m_goalState": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QQuickGroupGoalAffector6m_jump": ["bool", "address"],
+    "ritual_set_23QQuickGroupGoalAffector6m_jump": [
+      "nothing", "address", "bool"
     ]
   }
 }

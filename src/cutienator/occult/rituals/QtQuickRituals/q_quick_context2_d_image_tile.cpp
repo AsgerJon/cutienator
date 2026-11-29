@@ -256,3 +256,28 @@ void ritual_own_ZN24QQuickContext2DImageTile7setRectERK5QRect(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  reads the data member QImage QQuickContext2DImageTile::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_24QQuickContext2DImageTile7m_image(
+    QQuickContext2DImageTile *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QQuickContext2DImageTile::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickContext2DImageTile7m_image(
+    QQuickContext2DImageTile *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

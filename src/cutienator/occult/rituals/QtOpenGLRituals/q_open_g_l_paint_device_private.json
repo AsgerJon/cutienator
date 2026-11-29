@@ -26,6 +26,37 @@
     ],
     "ritual_own_ZN25QOpenGLPaintDevicePrivate8endPaintEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QOpenGLPaintDevicePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_25QOpenGLPaintDevicePrivate4size": ["address", "address"],
+    "ritual_set_25QOpenGLPaintDevicePrivate4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QOpenGLPaintDevicePrivate3ctx": ["address", "address"],
+    "ritual_set_25QOpenGLPaintDevicePrivate3ctx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QOpenGLPaintDevicePrivate4dpmx": ["double", "address"],
+    "ritual_set_25QOpenGLPaintDevicePrivate4dpmx": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QOpenGLPaintDevicePrivate4dpmy": ["double", "address"],
+    "ritual_set_25QOpenGLPaintDevicePrivate4dpmy": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QOpenGLPaintDevicePrivate16devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_25QOpenGLPaintDevicePrivate16devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QOpenGLPaintDevicePrivate7flipped": ["bool", "address"],
+    "ritual_set_25QOpenGLPaintDevicePrivate7flipped": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QOpenGLPaintDevicePrivate6engine": ["address", "address"],
+    "ritual_set_25QOpenGLPaintDevicePrivate6engine": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -153,6 +153,75 @@
     "ritual_drop_QTextEngine__std_vector_int": ["nothing", "address"],
     "ritual_ZNK11QTextEngine11logClustersEPK11QScriptItem": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN11QTextEngineC1ERKS_": ["address", "address"],
+    "ritual_get_11QTextEngine5lines": ["address", "address"],
+    "ritual_set_11QTextEngine5lines": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine4text": ["text", "address"],
+    "ritual_set_11QTextEngine4text": ["nothing", "address", "text"],
+    "ritual_get_11QTextEngine3fnt": ["address", "address"],
+    "ritual_set_11QTextEngine3fnt": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine7rawFont": ["address", "address"],
+    "ritual_set_11QTextEngine7rawFont": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine5block": ["address", "address"],
+    "ritual_set_11QTextEngine5block": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine6option": ["address", "address"],
+    "ritual_set_11QTextEngine6option": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine8minWidth": ["address", "address"],
+    "ritual_set_11QTextEngine8minWidth": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine8maxWidth": ["address", "address"],
+    "ritual_set_11QTextEngine8maxWidth": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine8position": ["address", "address"],
+    "ritual_set_11QTextEngine8position": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine10ignoreBidi": ["unsigned int", "address"],
+    "ritual_set_11QTextEngine10ignoreBidi": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine11cacheGlyphs": ["unsigned int", "address"],
+    "ritual_set_11QTextEngine11cacheGlyphs": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine11stackEngine": ["unsigned int", "address"],
+    "ritual_set_11QTextEngine11stackEngine": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine18forceJustification": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QTextEngine18forceJustification": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine14visualMovement": ["unsigned int", "address"],
+    "ritual_set_11QTextEngine14visualMovement": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine16delayDecorations": ["unsigned int", "address"],
+    "ritual_set_11QTextEngine16delayDecorations": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine10useRawFont": ["unsigned int", "address"],
+    "ritual_set_11QTextEngine10useRawFont": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QTextEngine10layoutData": ["address", "address"],
+    "ritual_set_11QTextEngine10layoutData": ["nothing", "address", "address"],
+    "ritual_get_11QTextEngine13underlineList": ["address", "address"],
+    "ritual_set_11QTextEngine13underlineList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine13strikeOutList": ["address", "address"],
+    "ritual_set_11QTextEngine13strikeOutList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine12overlineList": ["address", "address"],
+    "ritual_set_11QTextEngine12overlineList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine11specialData": ["address", "address"],
+    "ritual_set_11QTextEngine11specialData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QTextEngine6buffer": ["address", "address"],
+    "ritual_set_11QTextEngine6buffer": ["nothing", "address", "address"]
   }
 }

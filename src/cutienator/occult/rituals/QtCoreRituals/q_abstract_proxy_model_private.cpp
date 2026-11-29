@@ -262,3 +262,81 @@ void ritual_own_ZN26QAbstractProxyModelPrivate23_q_sourceModelDestroyedEv(
 
 #endif  // QT_CONFIG(proxymodel)
 #endif  // QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(proxymodel)
+#if QT_CONFIG(proxymodel)
+
+//  reads the data member unsigned int
+//      QAbstractProxyModelPrivate::sourceHadZeroRows
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QAbstractProxyModelPrivate17sourceHadZeroRows(
+    QAbstractProxyModelPrivate *self) {
+  return self->sourceHadZeroRows;
+}
+
+//  writes the data member unsigned int
+//      QAbstractProxyModelPrivate::sourceHadZeroRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractProxyModelPrivate17sourceHadZeroRows(
+    QAbstractProxyModelPrivate *self,
+    unsigned int value) {
+  self->sourceHadZeroRows = value;
+}
+
+//  reads the data member unsigned int
+//      QAbstractProxyModelPrivate::sourceHadZeroColumns
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QAbstractProxyModelPrivate20sourceHadZeroColumns(
+    QAbstractProxyModelPrivate *self) {
+  return self->sourceHadZeroColumns;
+}
+
+//  writes the data member unsigned int
+//      QAbstractProxyModelPrivate::sourceHadZeroColumns
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractProxyModelPrivate20sourceHadZeroColumns(
+    QAbstractProxyModelPrivate *self,
+    unsigned int value) {
+  self->sourceHadZeroColumns = value;
+}
+
+//  reads the data member unsigned int
+//      QAbstractProxyModelPrivate::updateVerticalHeader
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QAbstractProxyModelPrivate20updateVerticalHeader(
+    QAbstractProxyModelPrivate *self) {
+  return self->updateVerticalHeader;
+}
+
+//  writes the data member unsigned int
+//      QAbstractProxyModelPrivate::updateVerticalHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractProxyModelPrivate20updateVerticalHeader(
+    QAbstractProxyModelPrivate *self,
+    unsigned int value) {
+  self->updateVerticalHeader = value;
+}
+
+//  reads the data member unsigned int
+//      QAbstractProxyModelPrivate::updateHorizontalHeader
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_26QAbstractProxyModelPrivate22updateHorizontalHeader(
+    QAbstractProxyModelPrivate *self) {
+  return self->updateHorizontalHeader;
+}
+
+//  writes the data member unsigned int
+//      QAbstractProxyModelPrivate::updateHorizontalHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QAbstractProxyModelPrivate22updateHorizontalHeader(
+    QAbstractProxyModelPrivate *self,
+    unsigned int value) {
+  self->updateHorizontalHeader = value;
+}
+
+#endif  // QT_CONFIG(proxymodel)
+#endif  // QT_CONFIG(proxymodel)

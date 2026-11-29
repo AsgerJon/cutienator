@@ -299,3 +299,124 @@ bool ritual_take_QQuickShapeStrokeRunnable(
     void *call) {
   return static_cast<CuteQQuickShapeStrokeRunnable *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpainterpath.h>
+#include <QtGui/qpen.h>
+#include <QtCore/qsize.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qsggeometry.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickShapeStrokeRunnable::orphaned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickShapeStrokeRunnable8orphaned(
+    QQuickShapeStrokeRunnable *self) {
+  return self->orphaned;
+}
+
+//  writes the data member bool QQuickShapeStrokeRunnable::orphaned
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable8orphaned(
+    QQuickShapeStrokeRunnable *self,
+    bool value) {
+  self->orphaned = value;
+}
+
+//  reads the data member QPainterPath QQuickShapeStrokeRunnable::path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_25QQuickShapeStrokeRunnable4path(
+    QQuickShapeStrokeRunnable *self) {
+  return &self->path;
+}
+
+//  writes the data member QPainterPath QQuickShapeStrokeRunnable::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable4path(
+    QQuickShapeStrokeRunnable *self,
+    const QPainterPath *value) {
+  self->path = *value;
+}
+
+//  reads the data member QPen QQuickShapeStrokeRunnable::pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_25QQuickShapeStrokeRunnable3pen(
+    QQuickShapeStrokeRunnable *self) {
+  return &self->pen;
+}
+
+//  writes the data member QPen QQuickShapeStrokeRunnable::pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable3pen(
+    QQuickShapeStrokeRunnable *self,
+    const QPen *value) {
+  self->pen = *value;
+}
+
+//  reads the data member QQuickShapeGenericRenderer::Color4ub
+//      QQuickShapeStrokeRunnable::strokeColor
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericRenderer::Color4ub *ritual_get_25QQuickShapeStrokeRunnable11strokeColor(
+    QQuickShapeStrokeRunnable *self) {
+  return &self->strokeColor;
+}
+
+//  writes the data member QQuickShapeGenericRenderer::Color4ub
+//      QQuickShapeStrokeRunnable::strokeColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable11strokeColor(
+    QQuickShapeStrokeRunnable *self,
+    const QQuickShapeGenericRenderer::Color4ub *value) {
+  self->strokeColor = *value;
+}
+
+//  reads the data member QSize QQuickShapeStrokeRunnable::clipSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QQuickShapeStrokeRunnable8clipSize(
+    QQuickShapeStrokeRunnable *self) {
+  return &self->clipSize;
+}
+
+//  writes the data member QSize QQuickShapeStrokeRunnable::clipSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable8clipSize(
+    QQuickShapeStrokeRunnable *self,
+    const QSize *value) {
+  self->clipSize = *value;
+}
+
+//  reads the data member qreal QQuickShapeStrokeRunnable::triangulationScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickShapeStrokeRunnable18triangulationScale(
+    QQuickShapeStrokeRunnable *self) {
+  return self->triangulationScale;
+}
+
+//  writes the data member qreal
+//      QQuickShapeStrokeRunnable::triangulationScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable18triangulationScale(
+    QQuickShapeStrokeRunnable *self,
+    qreal value) {
+  self->triangulationScale = value;
+}
+
+//  reads the data member QQuickShapeGenericRenderer::VertexContainerType
+//      QQuickShapeStrokeRunnable::strokeVertices
+extern "C" Q_DECL_EXPORT
+QList<QSGGeometry::ColoredPoint2D> *ritual_get_25QQuickShapeStrokeRunnable14strokeVertices(
+    QQuickShapeStrokeRunnable *self) {
+  return &self->strokeVertices;
+}
+
+//  writes the data member QQuickShapeGenericRenderer::VertexContainerType
+//      QQuickShapeStrokeRunnable::strokeVertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeStrokeRunnable14strokeVertices(
+    QQuickShapeStrokeRunnable *self,
+    const QList<QSGGeometry::ColoredPoint2D> *value) {
+  self->strokeVertices = *value;
+}

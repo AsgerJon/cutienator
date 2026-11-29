@@ -105,3 +105,100 @@ void ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImpl13getSecondImplISt4p
     void *dataPtr) {
   QtMetaTypePrivate::QPairVariantInterfaceImpl::getSecondImpl<std::pair<QString, QVariant>>(pair, dataPtr);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMetaTypePrivate::QPairVariantInterfaceImpl::QPairVariantInterfaceImpl(c
+//      onst QtMetaTypePrivate::QPairVariantInterfaceImpl &other)
+extern "C" Q_DECL_EXPORT
+QtMetaTypePrivate::QPairVariantInterfaceImpl *ritual_ZN17QtMetaTypePrivate25QPairVariantInterfaceImplC1ERKS0_(
+    const QtMetaTypePrivate::QPairVariantInterfaceImpl *other) {
+  return new QtMetaTypePrivate::QPairVariantInterfaceImpl(*other);
+}
+
+//  reads the data member const void *
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair
+extern "C" Q_DECL_EXPORT
+const void *ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl5_pair(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self) {
+  return self->_pair;
+}
+
+//  writes the data member const void *
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_pair
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl5_pair(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self,
+    const void *value) {
+  self->_pair = value;
+}
+
+//  reads the data member QMetaType
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_first
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl15_metaType_first(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self) {
+  return &self->_metaType_first;
+}
+
+//  writes the data member QMetaType
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl15_metaType_first(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self,
+    const QMetaType *value) {
+  self->_metaType_first = *value;
+}
+
+//  reads the data member QMetaType
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_second
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl16_metaType_second(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self) {
+  return &self->_metaType_second;
+}
+
+//  writes the data member QMetaType
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_metaType_second
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl16_metaType_second(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self,
+    const QMetaType *value) {
+  self->_metaType_second = *value;
+}
+
+//  reads the data member getFunc
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst
+extern "C" Q_DECL_EXPORT
+void *ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl9_getFirst(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self) {
+  return reinterpret_cast<void *>(self->_getFirst);
+}
+
+//  writes the data member getFunc
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_getFirst
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl9_getFirst(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self,
+    void *value) {
+  self->_getFirst = reinterpret_cast<QtMetaTypePrivate::QPairVariantInterfaceImpl::getFunc>(value);
+}
+
+//  reads the data member getFunc
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond
+extern "C" Q_DECL_EXPORT
+void *ritual_get_17QtMetaTypePrivate25QPairVariantInterfaceImpl10_getSecond(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self) {
+  return reinterpret_cast<void *>(self->_getSecond);
+}
+
+//  writes the data member getFunc
+//      QtMetaTypePrivate::QPairVariantInterfaceImpl::_getSecond
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl10_getSecond(
+    QtMetaTypePrivate::QPairVariantInterfaceImpl *self,
+    void *value) {
+  self->_getSecond = reinterpret_cast<QtMetaTypePrivate::QPairVariantInterfaceImpl::getFunc>(value);
+}

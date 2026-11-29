@@ -8,6 +8,8 @@
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN11CommonUtilsD1Ev": ["nothing", "address"]
+    "ritual_ZN11CommonUtilsD1Ev": ["nothing", "address"],
+    "ritual_ZN11CommonUtilsC1Ev": ["address"],
+    "ritual_ZN11CommonUtilsC1ERKS_": ["address", "address"]
   }
 }

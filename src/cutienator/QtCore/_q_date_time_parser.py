@@ -15,12 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QMetaType
+from . import QList, QMetaType, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -63,8 +66,12 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   'potentialValue', 'baseDate', 'sectionSize', 'sectionPos', 'sectionNode',
   'sectionType', 'getDigit', 'setDigit', 'absoluteMax', 'absoluteMin',
   'skipToNextSection', 'stateName', 'getMinimum', 'getMaximum',
-  'cursorPosition', 'locale'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'cursorPosition', 'locale'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QDateTimeParser that Python can read
+  are attributes, 13 in all: 'currentSectionIndex', 'defaultCenturyStart',
+  'display', 'cachedDay', 'm_text', 'sectionNodes', 'separators',
+  'displayFormat', 'defaultLocale', 'parserType', 'fixday', 'context',
+  'calendar'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -210,8 +217,10 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QDateTimeParser::SectionNode that has a ritual and
     that Python can call so far, 3 names in all: 'name', 'format',
-    'maxChange'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    'maxChange'. It can be made from Python, in 1 way; see '__init__'. The
+    data members of Qt's QDateTimeParser::SectionNode that Python can read
+    are attributes, 3 in all: 'pos', 'count', 'zeroesAdded'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -224,6 +233,9 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDateTimeParser::SectionNode::~SectionNode()': the destructor:
       Python removes its C++ QDateTimeParser::SectionNode by it, and has no
       other use for it.
+    - Qt's 'reads the data member Section
+      QDateTimeParser::SectionNode::type': gives the enum
+      'QDateTimeParser::Section', whose class cannot be named here.
 
     What to expect
     --------------
@@ -237,9 +249,6 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
       there is as in C++.
     - A function giving a QDateTimeParser::SectionNode back gives a copy the
       ritual made for Python, in a new cute QDateTimeParser::SectionNode.
-    - Each name of Qt's QDateTimeParser::SectionNode that has no cute
-      function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,12 +273,51 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDateTimeParser::SectionNode, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    pos = Field()
+    count = Field()
+    zeroesAdded = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pos.GET
+    def _getPos(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::SectionNode::pos'.
+      """
+      #  reads the data member int QDateTimeParser::SectionNode::pos
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser11SectionNode3pos',
+      )
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::SectionNode::count'.
+      """
+      #  reads the data member int QDateTimeParser::SectionNode::count
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser11SectionNode5count',
+      )
+
+    @zeroesAdded.GET
+    def _getZeroesAdded(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::SectionNode::zeroesAdded'.
+      """
+      #  reads the data member int QDateTimeParser::SectionNode::zeroesAdded
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser11SectionNode11zeroesAdded',
+      )
 
     def name(self) -> str:
       """
@@ -323,6 +371,46 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pos.SET
+    def _setPos(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDateTimeParser::SectionNode::pos'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pos', value, int)
+      #  writes the data member int QDateTimeParser::SectionNode::pos
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser11SectionNode3pos', value,
+      )
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDateTimeParser::SectionNode::count'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member int QDateTimeParser::SectionNode::count
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser11SectionNode5count', value,
+      )
+
+    @zeroesAdded.SET
+    def _setZeroesAdded(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QDateTimeParser::SectionNode::zeroesAdded'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('zeroesAdded', value, int)
+      #  writes the data member int QDateTimeParser::SectionNode::zeroesAdded
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser11SectionNode11zeroesAdded', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,22 +419,46 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SectionNode:
+      """
+      Gives a new QDateTimeParser::SectionNode made by Qt's copy constructor:
+      a C++ QDateTimeParser::SectionNode of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QDateTimeParser.SectionNode(self)
+
+    def __deepcopy__(self, memo: dict) -> SectionNode:
+      """As '__copy__': C++ copies a QDateTimeParser::SectionNode whole."""
+      return QDateTimeParser.SectionNode(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload(THIS)
+    def __init__(self, other: QDateTimeParser.SectionNode) -> None:
       """
-      Qt's 'QDateTimeParser::SectionNode::SectionNode(Section tp, int ps, int
-      ct, int zs)': names the enum 'QDateTimeParser::Section', whose class
-      cannot be named here.
+      Notes what was given, for Qt's
+      'QDateTimeParser::SectionNode::SectionNode(const
+      QDateTimeParser::SectionNode &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdatetimeparser-sectionnode.html#SectionNode
+
+      Parameters
+      ----------
+
+      other : QDateTimeParser.SectionNode
+        Passed on as a value: Qt reads the C++ QDateTimeParser::SectionNode,
+        which stays Python's own.
       """
-      raise NotImplementedError(
-          "'QDateTimeParser.SectionNode.__init__' has no cute function yet. "
-          "Qt's 'QDateTimeParser::SectionNode::SectionNode(Section tp, int "
-          "ps, int ct, int zs)': names the enum 'QDateTimeParser::Section', "
-          "whose class cannot be named here.")
+      #  QDateTimeParser::SectionNode::SectionNode(const
+      #      QDateTimeParser::SectionNode &other)
+      self._noteCreation(QDateTimeParser.SectionNode, lambda: Rituals.call(
+          'ritual_ZN15QDateTimeParser11SectionNodeC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -368,6 +480,19 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QDateTimeParser::SectionNode>': the list of
+  #  QDateTimeParser::SectionNode, which 'QList[SectionNode]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QDateTimeParser::SectionNode.
+  QList.createKind(
+      SectionNode, 'value',
+      make='ritual_list_make_QDateTimeParser__SectionNode',
+      add='ritual_list_add_QDateTimeParser__SectionNode',
+      size='ritual_list_size_QDateTimeParser__SectionNode',
+      at='ritual_list_at_QDateTimeParser__SectionNode',
+      drop='ritual_list_drop_QDateTimeParser__SectionNode',
+  )
+
   class StateNode(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QDateTimeParser::StateNode: a plain Python object
@@ -382,7 +507,9 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QDateTimeParser::StateNode yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDateTimeParser::StateNode that Python can read are attributes, 3 in all:
+    'value', 'padded', 'conflicts'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -393,6 +520,9 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     - Qt's 'QDateTimeParser::StateNode::~StateNode()': the destructor: Python
       removes its C++ QDateTimeParser::StateNode by it, and has no other use
       for it.
+    - Qt's 'reads the data member State QDateTimeParser::StateNode::state':
+      gives the enum 'QDateTimeParser::State', whose class cannot be named
+      here.
 
     What to expect
     --------------
@@ -430,6 +560,15 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDateTimeParser::StateNode, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    value = Field()
+    padded = Field()
+    conflicts = Field()
 
     #  Virtual Variables
 
@@ -437,9 +576,85 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @value.GET
+    def _getValue(self) -> QDateTime:
+      """
+      Reads Qt's data member 'QDateTime QDateTimeParser::StateNode::value' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QDateTimeParser::StateNode. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QDateTime QDateTimeParser::StateNode::value
+      address = self.uglySide.call(
+          'ritual_get_15QDateTimeParser9StateNode5value',
+      )
+      from . import QDateTime
+      return QDateTime._cuteInside(address, self)
+
+    @padded.GET
+    def _getPadded(self) -> int:
+      """
+      Reads Qt's data member 'int QDateTimeParser::StateNode::padded'.
+      """
+      #  reads the data member int QDateTimeParser::StateNode::padded
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser9StateNode6padded',
+      )
+
+    @conflicts.GET
+    def _getConflicts(self) -> bool:
+      """
+      Reads Qt's data member 'bool QDateTimeParser::StateNode::conflicts'.
+      """
+      #  reads the data member bool QDateTimeParser::StateNode::conflicts
+      return self.uglySide.call(
+          'ritual_get_15QDateTimeParser9StateNode9conflicts',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @value.SET
+    def _setValue(self, value: QDateTime) -> None:
+      """
+      Writes Qt's data member 'QDateTime QDateTimeParser::StateNode::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QDateTime
+      if not isinstance(value, QDateTime):
+        raise TypeException('value', value, QDateTime)
+      #  writes the data member QDateTime QDateTimeParser::StateNode::value
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser9StateNode5value',
+          self._valueOf(value),
+      )
+
+    @padded.SET
+    def _setPadded(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QDateTimeParser::StateNode::padded'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('padded', value, int)
+      #  writes the data member int QDateTimeParser::StateNode::padded
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser9StateNode6padded', value,
+      )
+
+    @conflicts.SET
+    def _setConflicts(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QDateTimeParser::StateNode::conflicts'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('conflicts', value, bool)
+      #  writes the data member bool QDateTimeParser::StateNode::conflicts
+      self.uglySide.call(
+          'ritual_set_15QDateTimeParser9StateNode9conflicts', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -448,6 +663,18 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> StateNode:
+      """
+      Gives a new QDateTimeParser::StateNode made by Qt's copy constructor: a
+      C++ QDateTimeParser::StateNode of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QDateTimeParser.StateNode(self)
+
+    def __deepcopy__(self, memo: dict) -> StateNode:
+      """As '__copy__': C++ copies a QDateTimeParser::StateNode whole."""
+      return QDateTimeParser.StateNode(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -466,6 +693,30 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
       #  QDateTimeParser::StateNode::StateNode()
       self._noteCreation(QDateTimeParser.StateNode, lambda: Rituals.call(
           'ritual_ZN15QDateTimeParser9StateNodeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QDateTimeParser.StateNode) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDateTimeParser::StateNode::StateNode(const QDateTimeParser::StateNode
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdatetimeparser-statenode.html#StateNode
+
+      Parameters
+      ----------
+
+      other : QDateTimeParser.StateNode
+        Passed on as a value: Qt reads the C++ QDateTimeParser::StateNode,
+        which stays Python's own.
+      """
+      #  QDateTimeParser::StateNode::StateNode(const
+      #      QDateTimeParser::StateNode &other)
+      self._noteCreation(QDateTimeParser.StateNode, lambda: Rituals.call(
+          'ritual_ZN15QDateTimeParser9StateNodeC1ERKS0_',
+          self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,12 +802,182 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDateTimeParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  currentSectionIndex = Field()
+  defaultCenturyStart = Field()
+  display = Field()
+  cachedDay = Field()
+  m_text = Field()
+  sectionNodes = Field()
+  separators = Field()
+  displayFormat = Field()
+  defaultLocale = Field()
+  parserType = Field()
+  fixday = Field()
+  context = Field()
+  calendar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @currentSectionIndex.GET
+  def _getCurrentSectionIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QDateTimeParser::currentSectionIndex'.
+    """
+    #  reads the data member int QDateTimeParser::currentSectionIndex
+    return self._callAs(
+        'QDateTimeParser',
+        'ritual_get_15QDateTimeParser19currentSectionIndex',
+    )
+
+  @defaultCenturyStart.GET
+  def _getDefaultCenturyStart(self) -> int:
+    """
+    Reads Qt's data member 'int QDateTimeParser::defaultCenturyStart'.
+    """
+    #  reads the data member int QDateTimeParser::defaultCenturyStart
+    return self._callAs(
+        'QDateTimeParser',
+        'ritual_get_15QDateTimeParser19defaultCenturyStart',
+    )
+
+  @display.GET
+  def _getDisplay(self) -> Sections:
+    """
+    Reads Qt's data member 'QDateTimeParser::Sections
+    QDateTimeParser::display'.
+    """
+    #  reads the data member Sections QDateTimeParser::display
+    return QDateTimeParser.Sections(self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser7display',
+    ))
+
+  @cachedDay.GET
+  def _getCachedDay(self) -> int:
+    """
+    Reads Qt's data member 'int QDateTimeParser::cachedDay'.
+    """
+    #  reads the data member int QDateTimeParser::cachedDay
+    return self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser9cachedDay',
+    )
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QDateTimeParser::m_text'.
+    """
+    #  reads the data member QString QDateTimeParser::m_text
+    return self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser6m_text',
+    )
+
+  @sectionNodes.GET
+  def _getSectionNodes(self) -> QList[SectionNode]:
+    """
+    Reads Qt's data member 'QList<QDateTimeParser::SectionNode>
+    QDateTimeParser::sectionNodes' in place: what it gives stands for the
+    member itself, and a change made through it changes this QDateTimeParser.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<SectionNode> QDateTimeParser::sectionNodes
+    address = self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser12sectionNodes',
+    )
+    return QList[QDateTimeParser.SectionNode]._cuteInside(address, self)
+
+  @separators.GET
+  def _getSeparators(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QDateTimeParser::separators' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDateTimeParser. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList QDateTimeParser::separators
+    address = self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser10separators',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @displayFormat.GET
+  def _getDisplayFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QDateTimeParser::displayFormat'.
+    """
+    #  reads the data member QString QDateTimeParser::displayFormat
+    return self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser13displayFormat',
+    )
+
+  @defaultLocale.GET
+  def _getDefaultLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QDateTimeParser::defaultLocale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDateTimeParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QDateTimeParser::defaultLocale
+    address = self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser13defaultLocale',
+    )
+    from . import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @parserType.GET
+  def _getParserType(self) -> QMetaType.Type:
+    """
+    Reads Qt's data member 'QMetaType::Type QDateTimeParser::parserType'.
+    """
+    #  reads the data member QMetaType::Type QDateTimeParser::parserType
+    return QMetaType.Type(self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser10parserType',
+    ))
+
+  @fixday.GET
+  def _getFixday(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDateTimeParser::fixday'.
+    """
+    #  reads the data member bool QDateTimeParser::fixday
+    return self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser6fixday',
+    )
+
+  @context.GET
+  def _getContext(self) -> Context:
+    """
+    Reads Qt's data member 'QDateTimeParser::Context
+    QDateTimeParser::context'.
+    """
+    #  reads the data member Context QDateTimeParser::context
+    return QDateTimeParser.Context(self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser7context',
+    ))
+
+  @calendar.GET
+  def _getCalendar(self) -> QCalendar:
+    """
+    Reads Qt's data member 'QCalendar QDateTimeParser::calendar' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDateTimeParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QCalendar QDateTimeParser::calendar
+    address = self._callAs(
+        'QDateTimeParser', 'ritual_get_15QDateTimeParser8calendar',
+    )
+    from . import QCalendar
+    return QCalendar._cuteInside(address, self)
 
   @overload(str, int, QDateTime, bool)
   def parse(
@@ -1396,6 +1817,198 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @currentSectionIndex.SET
+  def _setCurrentSectionIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDateTimeParser::currentSectionIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentSectionIndex', value, int)
+    #  writes the data member int QDateTimeParser::currentSectionIndex
+    self._callAs(
+        'QDateTimeParser',
+        'ritual_set_15QDateTimeParser19currentSectionIndex',
+        value,
+    )
+
+  @defaultCenturyStart.SET
+  def _setDefaultCenturyStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDateTimeParser::defaultCenturyStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('defaultCenturyStart', value, int)
+    #  writes the data member int QDateTimeParser::defaultCenturyStart
+    self._callAs(
+        'QDateTimeParser',
+        'ritual_set_15QDateTimeParser19defaultCenturyStart',
+        value,
+    )
+
+  @display.SET
+  def _setDisplay(self, value: Sections) -> None:
+    """
+    Writes Qt's data member 'QDateTimeParser::Sections
+    QDateTimeParser::display'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QDateTimeParser.Sections):
+      raise TypeException('display', value, QDateTimeParser.Sections)
+    #  writes the data member Sections QDateTimeParser::display
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser7display',
+        value.value,
+    )
+
+  @cachedDay.SET
+  def _setCachedDay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDateTimeParser::cachedDay'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cachedDay', value, int)
+    #  writes the data member int QDateTimeParser::cachedDay
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser9cachedDay', value,
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDateTimeParser::m_text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QDateTimeParser::m_text
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser6m_text', value,
+    )
+
+  @sectionNodes.SET
+  def _setSectionNodes(self, value: QList[SectionNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QDateTimeParser::SectionNode>
+    QDateTimeParser::sectionNodes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QDateTimeParser.SectionNode](value)
+    if not isinstance(value, QList[QDateTimeParser.SectionNode]):
+      raise TypeException(
+          'sectionNodes', value, QList[QDateTimeParser.SectionNode])
+    #  writes the data member QList<SectionNode>
+    #      QDateTimeParser::sectionNodes
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser12sectionNodes',
+        self._valueOf(value),
+    )
+
+  @separators.SET
+  def _setSeparators(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QDateTimeParser::separators'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('separators', value, QStringList)
+    #  writes the data member QStringList QDateTimeParser::separators
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser10separators',
+        self._valueOf(value),
+    )
+
+  @displayFormat.SET
+  def _setDisplayFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDateTimeParser::displayFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('displayFormat', value, str)
+    #  writes the data member QString QDateTimeParser::displayFormat
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser13displayFormat',
+        value,
+    )
+
+  @defaultLocale.SET
+  def _setDefaultLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QDateTimeParser::defaultLocale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('defaultLocale', value, QLocale)
+    #  writes the data member QLocale QDateTimeParser::defaultLocale
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser13defaultLocale',
+        self._valueOf(value),
+    )
+
+  @parserType.SET
+  def _setParserType(self, value: QMetaType.Type) -> None:
+    """
+    Writes Qt's data member 'QMetaType::Type QDateTimeParser::parserType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaType.Type):
+      raise TypeException('parserType', value, QMetaType.Type)
+    #  writes the data member QMetaType::Type QDateTimeParser::parserType
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser10parserType',
+        value.value,
+    )
+
+  @fixday.SET
+  def _setFixday(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDateTimeParser::fixday'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fixday', value, bool)
+    #  writes the data member bool QDateTimeParser::fixday
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser6fixday', value,
+    )
+
+  @context.SET
+  def _setContext(self, value: Context) -> None:
+    """
+    Writes Qt's data member 'QDateTimeParser::Context
+    QDateTimeParser::context'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QDateTimeParser.Context):
+      raise TypeException('context', value, QDateTimeParser.Context)
+    #  writes the data member Context QDateTimeParser::context
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser7context',
+        value.value,
+    )
+
+  @calendar.SET
+  def _setCalendar(self, value: QCalendar) -> None:
+    """
+    Writes Qt's data member 'QCalendar QDateTimeParser::calendar'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCalendar
+    if not isinstance(value, QCalendar):
+      raise TypeException('calendar', value, QCalendar)
+    #  writes the data member QCalendar QDateTimeParser::calendar
+    self._callAs(
+        'QDateTimeParser', 'ritual_set_15QDateTimeParser8calendar',
+        self._valueOf(value),
+    )
+
   @overload(QLocale)
   def setDefaultLocale(self, loc: QLocale) -> None:
     """
@@ -1476,6 +2089,18 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDateTimeParser:
+    """
+    Gives a new QDateTimeParser made by Qt's copy constructor: a C++
+    QDateTimeParser of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDateTimeParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QDateTimeParser:
+    """As '__copy__': C++ copies a QDateTimeParser whole."""
+    return QDateTimeParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1518,6 +2143,28 @@ class QDateTimeParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QDateTimeParserC1EN9QMetaType4TypeENS_7ContextE9QCalend'
         'ar',
         t.value, ctx.value, self._valueOf(cal),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDateTimeParser) -> None:
+    """
+    Notes what was given, for Qt's 'QDateTimeParser::QDateTimeParser(const
+    QDateTimeParser &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdatetimeparser.html#QDateTimeParser
+
+    Parameters
+    ----------
+
+    other : QDateTimeParser
+      Passed on as a value: Qt reads the C++ QDateTimeParser, which stays
+      Python's own.
+    """
+    #  QDateTimeParser::QDateTimeParser(const QDateTimeParser &other)
+    self._noteCreation(QDateTimeParser, lambda: Rituals.call(
+        'ritual_ZN15QDateTimeParserC1ERKS_',
+        self._valueOf(other, 'QDateTimeParser'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

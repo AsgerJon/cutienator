@@ -8,6 +8,8 @@
     "ritual_ZN26QQuick3DRenderLayerHelpers21updateLayerNodeHelperERK16QQuick3DViewportRKSt10shared_ptrI26QSSGRenderContextInterfaceER15QSSGRenderLayerRbSA_": [
       "nothing", "address", "address", "address", "address", "address"
     ],
-    "ritual_ZN26QQuick3DRenderLayerHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQuick3DRenderLayerHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQuick3DRenderLayerHelpersC1Ev": ["address"],
+    "ritual_ZN26QQuick3DRenderLayerHelpersC1ERKS_": ["address", "address"]
   }
 }

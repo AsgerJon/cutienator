@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZNK21QIslamicCivilCalendar15julianDayToDateEx": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_ZN21QIslamicCivilCalendarC1Ev": ["address"]
   }
 }

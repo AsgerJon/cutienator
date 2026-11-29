@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -61,7 +63,10 @@ class QOpenGLCompositor(QObject):
   'grabToFrameBufferObject', 'windows', 'addWindow', 'removeWindow',
   'moveToTop', 'changeWindowIndex', 'topWindowChanged',
   'handleRenderAllRequest', 'renderAll', 'render', 'ensureCorrectZOrder'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QOpenGLCompositor that Python can read are attributes, 6 in all:
+  'm_context', 'm_targetWindow', 'm_nativeTargetGeometry', 'm_rotation',
+  'm_rotationMatrix', 'm_windows'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -194,12 +199,97 @@ class QOpenGLCompositor(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLCompositor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_targetWindow = Field()
+  m_nativeTargetGeometry = Field()
+  m_rotation = Field()
+  m_rotationMatrix = Field()
+  m_windows = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext * QOpenGLCompositor::m_context'.
+    """
+    #  reads the data member QOpenGLContext * QOpenGLCompositor::m_context
+    address = self.uglySide.call('ritual_get_17QOpenGLCompositor9m_context')
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_targetWindow.GET
+  def _getM_targetWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QOpenGLCompositor::m_targetWindow'.
+    """
+    #  reads the data member QWindow * QOpenGLCompositor::m_targetWindow
+    address = self.uglySide.call(
+        'ritual_get_17QOpenGLCompositor14m_targetWindow',
+    )
+    from ..QtGui import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_nativeTargetGeometry.GET
+  def _getM_nativeTargetGeometry(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QOpenGLCompositor::m_nativeTargetGeometry'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLCompositor. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QOpenGLCompositor::m_nativeTargetGeometry
+    address = self.uglySide.call(
+        'ritual_get_17QOpenGLCompositor22m_nativeTargetGeometry',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGLCompositor::m_rotation'.
+    """
+    #  reads the data member int QOpenGLCompositor::m_rotation
+    return self.uglySide.call('ritual_get_17QOpenGLCompositor10m_rotation')
+
+  @m_rotationMatrix.GET
+  def _getM_rotationMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QOpenGLCompositor::m_rotationMatrix'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLCompositor. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QOpenGLCompositor::m_rotationMatrix
+    address = self.uglySide.call(
+        'ritual_get_17QOpenGLCompositor16m_rotationMatrix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_windows.GET
+  def _getM_windows(self) -> QList[QOpenGLCompositorWindow]:
+    """
+    Reads Qt's data member 'QList<QOpenGLCompositorWindow *>
+    QOpenGLCompositor::m_windows' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QOpenGLCompositor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QOpenGLCompositorWindow *>
+    #      QOpenGLCompositor::m_windows
+    address = self.uglySide.call('ritual_get_17QOpenGLCompositor9m_windows')
+    from . import QOpenGLCompositorWindow
+    return QList[QOpenGLCompositorWindow]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -301,6 +391,95 @@ class QOpenGLCompositor(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext * QOpenGLCompositor::m_context'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('m_context', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext * QOpenGLCompositor::m_context
+    self.uglySide.call(
+        'ritual_set_17QOpenGLCompositor9m_context', self._addressOf(value),
+    )
+
+  @m_targetWindow.SET
+  def _setM_targetWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QOpenGLCompositor::m_targetWindow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_targetWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow * QOpenGLCompositor::m_targetWindow
+    self.uglySide.call(
+        'ritual_set_17QOpenGLCompositor14m_targetWindow',
+        self._addressOf(value),
+    )
+
+  @m_nativeTargetGeometry.SET
+  def _setM_nativeTargetGeometry(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QOpenGLCompositor::m_nativeTargetGeometry'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_nativeTargetGeometry', value, QRect)
+    #  writes the data member QRect QOpenGLCompositor::m_nativeTargetGeometry
+    self.uglySide.call(
+        'ritual_set_17QOpenGLCompositor22m_nativeTargetGeometry',
+        self._valueOf(value),
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGLCompositor::m_rotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rotation', value, int)
+    #  writes the data member int QOpenGLCompositor::m_rotation
+    self.uglySide.call('ritual_set_17QOpenGLCompositor10m_rotation', value)
+
+  @m_rotationMatrix.SET
+  def _setM_rotationMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QOpenGLCompositor::m_rotationMatrix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_rotationMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QOpenGLCompositor::m_rotationMatrix
+    self.uglySide.call(
+        'ritual_set_17QOpenGLCompositor16m_rotationMatrix',
+        self._valueOf(value),
+    )
+
+  @m_windows.SET
+  def _setM_windows(self, value: QList[QOpenGLCompositorWindow]) -> None:
+    """
+    Writes Qt's data member 'QList<QOpenGLCompositorWindow *>
+    QOpenGLCompositor::m_windows'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLCompositorWindow
+    if isinstance(value, (list, tuple)):
+      value = QList[QOpenGLCompositorWindow](value)
+    if not isinstance(value, QList[QOpenGLCompositorWindow]):
+      raise TypeException('m_windows', value, QList[QOpenGLCompositorWindow])
+    #  writes the data member QList<QOpenGLCompositorWindow *>
+    #      QOpenGLCompositor::m_windows
+    self.uglySide.call(
+        'ritual_set_17QOpenGLCompositor9m_windows', self._valueOf(value),
+    )
 
   @overload(QWindow, QRect)
   @overload(NoneType, QRect)

@@ -7,6 +7,38 @@
   "sigils": {
     "ritual_ZN12QSGVideoNodeD1Ev": ["nothing", "address"],
     "ritual_ZNK12QSGVideoNode11pixelFormatEv": ["int", "address"],
-    "ritual_take_QSGVideoNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGVideoNode": ["bool", "address", "chars", "address"],
+    "ritual_get_12QSGVideoNode8m_parent": ["address", "address"],
+    "ritual_set_12QSGVideoNode8m_parent": ["nothing", "address", "address"],
+    "ritual_get_12QSGVideoNode6m_rect": ["address", "address"],
+    "ritual_set_12QSGVideoNode6m_rect": ["nothing", "address", "address"],
+    "ritual_get_12QSGVideoNode13m_textureRect": ["address", "address"],
+    "ritual_set_12QSGVideoNode13m_textureRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSGVideoNode27m_videoOutputTransformation": [
+      "address", "address"
+    ],
+    "ritual_set_12QSGVideoNode27m_videoOutputTransformation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSGVideoNode21m_frameTransformation": [
+      "address", "address"
+    ],
+    "ritual_set_12QSGVideoNode21m_frameTransformation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSGVideoNode13m_videoFormat": ["address", "address"],
+    "ritual_set_12QSGVideoNode13m_videoFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSGVideoNode10m_material": ["address", "address"],
+    "ritual_set_12QSGVideoNode10m_material": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QSGVideoNode18m_subtitleTextNode": ["address", "address"],
+    "ritual_set_12QSGVideoNode18m_subtitleTextNode": [
+      "nothing", "address", "address"
+    ]
   }
 }

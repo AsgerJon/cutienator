@@ -30,6 +30,50 @@
     "ritual_ZN26QCanvasImagePatternPrivateD1Ev": ["nothing", "address"],
     "ritual_take_QCanvasImagePatternPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate5image": ["address", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate5paint": ["address", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate5paint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate9tintColor": [
+      "address", "address"
+    ],
+    "ritual_set_26QCanvasImagePatternPrivate9tintColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate1x": ["double", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate1y": ["double", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate1y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate5width": ["double", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate5width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate6height": ["double", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate6height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate5angle": ["double", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate5angle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate7changed": ["bool", "address"],
+    "ritual_set_26QCanvasImagePatternPrivate7changed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QCanvasImagePatternPrivate12serialNumber": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QCanvasImagePatternPrivate12serialNumber": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

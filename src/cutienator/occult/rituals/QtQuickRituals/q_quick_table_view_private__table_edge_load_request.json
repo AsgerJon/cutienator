@@ -49,6 +49,54 @@
     ],
     "ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev": [
+      "address"
+    ],
+    "ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_edge": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_edge": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest20m_visibleCellsInEdge": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest20m_visibleCellsInEdge": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest11m_edgeIndex": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest11m_edgeIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest14m_currentIndex": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest14m_currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest8m_active": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest8m_active": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_mode": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_startPos": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_startPos": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,11 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QSharedData
+from ..QtCore import Qt, QList, QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QBrush
@@ -44,8 +47,11 @@ class QPenPrivate(QSharedData):
   What exists
   -----------
 
-  No function of Qt's QPenPrivate yet. It can be made from Python, in 1 way;
-  see '__init__'.
+  No function of Qt's QPenPrivate yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's QPenPrivate that Python can read
+  are attributes, 9 in all: 'width', 'brush', 'style', 'capStyle',
+  'joinStyle', 'dashPattern', 'dashOffset', 'miterLimit', 'cosmetic'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +94,20 @@ class QPenPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPenPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  width = Field()
+  brush = Field()
+  style = Field()
+  capStyle = Field()
+  joinStyle = Field()
+  dashPattern = Field()
+  dashOffset = Field()
+  miterLimit = Field()
+  cosmetic = Field()
 
   #  Virtual Variables
 
@@ -95,9 +115,198 @@ class QPenPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @width.GET
+  def _getWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPenPrivate::width'.
+    """
+    #  reads the data member qreal QPenPrivate::width
+    return self.uglySide.call('ritual_get_11QPenPrivate5width')
+
+  @brush.GET
+  def _getBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QPenPrivate::brush' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QPenPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QPenPrivate::brush
+    address = self.uglySide.call('ritual_get_11QPenPrivate5brush')
+    from . import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @style.GET
+  def _getStyle(self) -> Qt.PenStyle:
+    """
+    Reads Qt's data member 'Qt::PenStyle QPenPrivate::style'.
+    """
+    #  reads the data member Qt::PenStyle QPenPrivate::style
+    return Qt.PenStyle(self.uglySide.call('ritual_get_11QPenPrivate5style'))
+
+  @capStyle.GET
+  def _getCapStyle(self) -> Qt.PenCapStyle:
+    """
+    Reads Qt's data member 'Qt::PenCapStyle QPenPrivate::capStyle'.
+    """
+    #  reads the data member Qt::PenCapStyle QPenPrivate::capStyle
+    return Qt.PenCapStyle(self.uglySide.call(
+        'ritual_get_11QPenPrivate8capStyle',
+    ))
+
+  @joinStyle.GET
+  def _getJoinStyle(self) -> Qt.PenJoinStyle:
+    """
+    Reads Qt's data member 'Qt::PenJoinStyle QPenPrivate::joinStyle'.
+    """
+    #  reads the data member Qt::PenJoinStyle QPenPrivate::joinStyle
+    return Qt.PenJoinStyle(self.uglySide.call(
+        'ritual_get_11QPenPrivate9joinStyle',
+    ))
+
+  @dashPattern.GET
+  def _getDashPattern(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QPenPrivate::dashPattern' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPenPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<qreal> QPenPrivate::dashPattern
+    address = self.uglySide.call('ritual_get_11QPenPrivate11dashPattern')
+    return QList[float]._cuteInside(address, self)
+
+  @dashOffset.GET
+  def _getDashOffset(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPenPrivate::dashOffset'.
+    """
+    #  reads the data member qreal QPenPrivate::dashOffset
+    return self.uglySide.call('ritual_get_11QPenPrivate10dashOffset')
+
+  @miterLimit.GET
+  def _getMiterLimit(self) -> float:
+    """
+    Reads Qt's data member 'qreal QPenPrivate::miterLimit'.
+    """
+    #  reads the data member qreal QPenPrivate::miterLimit
+    return self.uglySide.call('ritual_get_11QPenPrivate10miterLimit')
+
+  @cosmetic.GET
+  def _getCosmetic(self) -> int:
+    """
+    Reads Qt's data member 'uint QPenPrivate::cosmetic'.
+    """
+    #  reads the data member uint QPenPrivate::cosmetic
+    return self.uglySide.call('ritual_get_11QPenPrivate8cosmetic')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPenPrivate::width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('width', value, int, float)
+    #  writes the data member qreal QPenPrivate::width
+    self.uglySide.call('ritual_set_11QPenPrivate5width', value)
+
+  @brush.SET
+  def _setBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QPenPrivate::brush'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('brush', value, QBrush)
+    #  writes the data member QBrush QPenPrivate::brush
+    self.uglySide.call(
+        'ritual_set_11QPenPrivate5brush', self._valueOf(value),
+    )
+
+  @style.SET
+  def _setStyle(self, value: Qt.PenStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenStyle QPenPrivate::style'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenStyle):
+      raise TypeException('style', value, Qt.PenStyle)
+    #  writes the data member Qt::PenStyle QPenPrivate::style
+    self.uglySide.call('ritual_set_11QPenPrivate5style', value.value)
+
+  @capStyle.SET
+  def _setCapStyle(self, value: Qt.PenCapStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenCapStyle QPenPrivate::capStyle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenCapStyle):
+      raise TypeException('capStyle', value, Qt.PenCapStyle)
+    #  writes the data member Qt::PenCapStyle QPenPrivate::capStyle
+    self.uglySide.call('ritual_set_11QPenPrivate8capStyle', value.value)
+
+  @joinStyle.SET
+  def _setJoinStyle(self, value: Qt.PenJoinStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenJoinStyle QPenPrivate::joinStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenJoinStyle):
+      raise TypeException('joinStyle', value, Qt.PenJoinStyle)
+    #  writes the data member Qt::PenJoinStyle QPenPrivate::joinStyle
+    self.uglySide.call('ritual_set_11QPenPrivate9joinStyle', value.value)
+
+  @dashPattern.SET
+  def _setDashPattern(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QPenPrivate::dashPattern'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('dashPattern', value, QList[float])
+    #  writes the data member QList<qreal> QPenPrivate::dashPattern
+    self.uglySide.call(
+        'ritual_set_11QPenPrivate11dashPattern', self._valueOf(value),
+    )
+
+  @dashOffset.SET
+  def _setDashOffset(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPenPrivate::dashOffset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dashOffset', value, int, float)
+    #  writes the data member qreal QPenPrivate::dashOffset
+    self.uglySide.call('ritual_set_11QPenPrivate10dashOffset', value)
+
+  @miterLimit.SET
+  def _setMiterLimit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QPenPrivate::miterLimit'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('miterLimit', value, int, float)
+    #  writes the data member qreal QPenPrivate::miterLimit
+    self.uglySide.call('ritual_set_11QPenPrivate10miterLimit', value)
+
+  @cosmetic.SET
+  def _setCosmetic(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPenPrivate::cosmetic'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cosmetic', value, int)
+    #  writes the data member uint QPenPrivate::cosmetic
+    self.uglySide.call('ritual_set_11QPenPrivate8cosmetic', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +315,17 @@ class QPenPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPenPrivate:
+    """
+    Gives a new QPenPrivate made by Qt's copy constructor: a C++ QPenPrivate
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QPenPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPenPrivate:
+    """As '__copy__': C++ copies a QPenPrivate whole."""
+    return QPenPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +373,26 @@ class QPenPrivate(QSharedData):
         'ENS3_12PenJoinStyleE',
         self._valueOf(brush), width, penStyle.value, _capStyle.value,
         _joinStyle.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPenPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QPenPrivate::QPenPrivate(const
+    QPenPrivate &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpenprivate.html#QPenPrivate
+
+    Parameters
+    ----------
+
+    other : QPenPrivate
+      Passed on as a value: Qt reads the C++ QPenPrivate, which stays
+      Python's own.
+    """
+    #  QPenPrivate::QPenPrivate(const QPenPrivate &other)
+    self._noteCreation(QPenPrivate, lambda: Rituals.call(
+        'ritual_ZN11QPenPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,5 +5,11 @@
     "p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_get_25QCDistanceFieldGlyphCache11FontKeyData16prevTextureState": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache11FontKeyData16prevTextureState": [
+      "nothing", "address", "address"
+    ]
   }
 }

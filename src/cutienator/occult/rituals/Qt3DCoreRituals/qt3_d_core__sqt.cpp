@@ -33,3 +33,117 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8Qt3DCore3SqtD1Ev(Qt3DCore::Sqt *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qquaternion.h>
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DCore::Sqt::Sqt(const Qt3DCore::Sqt &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Sqt *ritual_ZN8Qt3DCore3SqtC1ERKS0_(const Qt3DCore::Sqt *other) {
+  return new Qt3DCore::Sqt(*other);
+}
+
+//  reads the data member QQuaternion Qt3DCore::Sqt::rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_8Qt3DCore3Sqt8rotation(Qt3DCore::Sqt *self) {
+  return &self->rotation;
+}
+
+//  writes the data member QQuaternion Qt3DCore::Sqt::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore3Sqt8rotation(
+    Qt3DCore::Sqt *self,
+    const QQuaternion *value) {
+  self->rotation = *value;
+}
+
+//  reads the data member QVector3D Qt3DCore::Sqt::scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore3Sqt5scale(Qt3DCore::Sqt *self) {
+  return &self->scale;
+}
+
+//  writes the data member QVector3D Qt3DCore::Sqt::scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore3Sqt5scale(
+    Qt3DCore::Sqt *self,
+    const QVector3D *value) {
+  self->scale = *value;
+}
+
+//  reads the data member float Qt3DCore::Sqt::pad1
+extern "C" Q_DECL_EXPORT
+float ritual_get_8Qt3DCore3Sqt4pad1(Qt3DCore::Sqt *self) {
+  return self->pad1;
+}
+
+//  writes the data member float Qt3DCore::Sqt::pad1
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore3Sqt4pad1(Qt3DCore::Sqt *self, float value) {
+  self->pad1 = value;
+}
+
+//  reads the data member QVector3D Qt3DCore::Sqt::translation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore3Sqt11translation(Qt3DCore::Sqt *self) {
+  return &self->translation;
+}
+
+//  writes the data member QVector3D Qt3DCore::Sqt::translation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore3Sqt11translation(
+    Qt3DCore::Sqt *self,
+    const QVector3D *value) {
+  self->translation = *value;
+}
+
+//  reads the data member float Qt3DCore::Sqt::pad2
+extern "C" Q_DECL_EXPORT
+float ritual_get_8Qt3DCore3Sqt4pad2(Qt3DCore::Sqt *self) {
+  return self->pad2;
+}
+
+//  writes the data member float Qt3DCore::Sqt::pad2
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore3Sqt4pad2(Qt3DCore::Sqt *self, float value) {
+  self->pad2 = value;
+}
+
+//  QList<Qt3DCore::Sqt>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::Sqt> *ritual_list_make_Qt3DCore__Sqt() {
+  return new QList<Qt3DCore::Sqt>();
+}
+
+//  void QList<Qt3DCore::Sqt>::append(const Qt3DCore::Sqt &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__Sqt(
+    QList<Qt3DCore::Sqt> *self,
+    const Qt3DCore::Sqt *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DCore::Sqt>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__Sqt(const QList<Qt3DCore::Sqt> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::Sqt &QList<Qt3DCore::Sqt>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Sqt *ritual_list_at_Qt3DCore__Sqt(
+    const QList<Qt3DCore::Sqt> *self,
+    long long index) {
+  return new Qt3DCore::Sqt(self->at(index));
+}
+
+//  QList<Qt3DCore::Sqt>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__Sqt(QList<Qt3DCore::Sqt> *self) {
+  delete self;
+}

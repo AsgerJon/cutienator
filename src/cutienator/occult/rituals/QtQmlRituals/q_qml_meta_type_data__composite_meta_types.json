@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev": ["address"],
+    "ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData18CompositeMetaTypes4type": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlMetaTypeData18CompositeMetaTypes4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData18CompositeMetaTypes8listType": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlMetaTypeData18CompositeMetaTypes8listType": [
+      "nothing", "address", "address"
     ]
   }
 }

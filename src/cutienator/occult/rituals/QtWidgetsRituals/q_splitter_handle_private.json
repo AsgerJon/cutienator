@@ -13,6 +13,30 @@
     ],
     "ritual_take_QSplitterHandlePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QSplitterHandlePrivate1s": ["address", "address"],
+    "ritual_set_22QSplitterHandlePrivate1s": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSplitterHandlePrivate6orient": ["int", "address"],
+    "ritual_set_22QSplitterHandlePrivate6orient": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSplitterHandlePrivate11mouseOffset": ["int", "address"],
+    "ritual_set_22QSplitterHandlePrivate11mouseOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QSplitterHandlePrivate4opaq": ["bool", "address"],
+    "ritual_set_22QSplitterHandlePrivate4opaq": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSplitterHandlePrivate5hover": ["bool", "address"],
+    "ritual_set_22QSplitterHandlePrivate5hover": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSplitterHandlePrivate7pressed": ["bool", "address"],
+    "ritual_set_22QSplitterHandlePrivate7pressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

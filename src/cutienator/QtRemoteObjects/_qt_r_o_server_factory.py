@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -45,9 +46,8 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtROServerFactory that has a ritual and that Python
-  can call so far, 3 names in all: 'instance', 'create', 'isValid'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  can call so far, 3 names in all: 'instance', 'create', 'isValid'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +58,7 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 a template; 1 leans on 'vtable for
+  2 of the 7 functions Qt declares: 1 a template; 1 leans on 'vtable for
   TcpServerImpl', which Qt's source does not mark for use from outside Qt and
   has no code for that could be taken.
 
@@ -75,8 +75,8 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   - A function giving a QtROServerFactory back gives a copy the ritual made
     for Python, in a new cute QtROServerFactory.
   - Each name of Qt's QtROServerFactory that has no cute function yet,
-    '__init__', 'registerType', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'registerType', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,22 +138,43 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QtROServerFactory:
+    """
+    Gives a new QtROServerFactory made by Qt's copy constructor: a C++
+    QtROServerFactory of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QtROServerFactory(self)
+
+  def __deepcopy__(self, memo: dict) -> QtROServerFactory:
+    """As '__copy__': C++ copies a QtROServerFactory whole."""
+    return QtROServerFactory(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QtROServerFactory) -> None:
     """
-    Qt's 'QtROServerFactory::QtROServerFactory()': leans on 'vtable for
-    TcpServerImpl', which Qt's source does not mark for use from outside Qt
-    and has no code for that could be taken.
+    Notes what was given, for Qt's
+    'QtROServerFactory::QtROServerFactory(const QtROServerFactory &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtroserverfactory.html#QtROServerFactory
+
+    Parameters
+    ----------
+
+    other : QtROServerFactory
+      Passed on as a value: Qt reads the C++ QtROServerFactory, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QtROServerFactory.__init__' has no cute function yet. Qt's "
-        "'QtROServerFactory::QtROServerFactory()': leans on 'vtable for "
-        "TcpServerImpl', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken.")
+    #  QtROServerFactory::QtROServerFactory(const QtROServerFactory &other)
+    self._noteCreation(QtROServerFactory, lambda: Rituals.call(
+        'ritual_ZN17QtROServerFactoryC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

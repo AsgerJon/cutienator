@@ -26,6 +26,12 @@
     ],
     "ritual_own_ZN26QQuickTransformAnimatorJob10invalidateEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QQuickTransformAnimatorJob8m_helper": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickTransformAnimatorJob8m_helper": [
+      "nothing", "address", "address"
     ]
   }
 }

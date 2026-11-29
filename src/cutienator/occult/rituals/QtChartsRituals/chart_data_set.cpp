@@ -479,3 +479,67 @@ bool ritual_take_ChartDataSet(
     void *call) {
   return static_cast<CuteChartDataSet *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<QAbstractSeries *> ChartDataSet::m_seriesList
+extern "C" Q_DECL_EXPORT
+QList<QAbstractSeries *> *ritual_get_12ChartDataSet12m_seriesList(
+    ChartDataSet *self) {
+  return &self->m_seriesList;
+}
+
+//  writes the data member QList<QAbstractSeries *>
+//      ChartDataSet::m_seriesList
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartDataSet12m_seriesList(
+    ChartDataSet *self,
+    const QList<QAbstractSeries *> *value) {
+  self->m_seriesList = *value;
+}
+
+//  reads the data member QList<QAbstractAxis *> ChartDataSet::m_axisList
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAxis *> *ritual_get_12ChartDataSet10m_axisList(
+    ChartDataSet *self) {
+  return &self->m_axisList;
+}
+
+//  writes the data member QList<QAbstractAxis *> ChartDataSet::m_axisList
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartDataSet10m_axisList(
+    ChartDataSet *self,
+    const QList<QAbstractAxis *> *value) {
+  self->m_axisList = *value;
+}
+
+//  reads the data member QChart * ChartDataSet::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_12ChartDataSet7m_chart(ChartDataSet *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * ChartDataSet::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartDataSet7m_chart(ChartDataSet *self, QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member GLXYSeriesDataManager *
+//      ChartDataSet::m_glXYSeriesDataManager
+extern "C" Q_DECL_EXPORT
+GLXYSeriesDataManager *ritual_get_12ChartDataSet23m_glXYSeriesDataManager(
+    ChartDataSet *self) {
+  return self->m_glXYSeriesDataManager;
+}
+
+//  writes the data member GLXYSeriesDataManager *
+//      ChartDataSet::m_glXYSeriesDataManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ChartDataSet23m_glXYSeriesDataManager(
+    ChartDataSet *self,
+    GLXYSeriesDataManager *value) {
+  self->m_glXYSeriesDataManager = value;
+}

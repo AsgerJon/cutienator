@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QNoDepthMaskForeignD1Ev(QNoDepthMaskForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNoDepthMaskForeign::QNoDepthMaskForeign()
+extern "C" Q_DECL_EXPORT
+QNoDepthMaskForeign *ritual_ZN19QNoDepthMaskForeignC1Ev() {
+  return new QNoDepthMaskForeign();
+}
+
+//  QNoDepthMaskForeign::QNoDepthMaskForeign(const QNoDepthMaskForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QNoDepthMaskForeign *ritual_ZN19QNoDepthMaskForeignC1ERKS_(
+    const QNoDepthMaskForeign *other) {
+  return new QNoDepthMaskForeign(*other);
+}

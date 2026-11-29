@@ -77,3 +77,58 @@ void ritual_ZN33QWebChannelPropertyChangeNotifier6notifyEP17QPropertyObserverP20
     QUntypedPropertyData *a1) {
   QWebChannelPropertyChangeNotifier::notify(a0, a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMetaObjectPublisher *
+//      QWebChannelPropertyChangeNotifier::publisher
+extern "C" Q_DECL_EXPORT
+QMetaObjectPublisher *ritual_get_33QWebChannelPropertyChangeNotifier9publisher(
+    QWebChannelPropertyChangeNotifier *self) {
+  return self->publisher;
+}
+
+//  writes the data member QMetaObjectPublisher *
+//      QWebChannelPropertyChangeNotifier::publisher
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebChannelPropertyChangeNotifier9publisher(
+    QWebChannelPropertyChangeNotifier *self,
+    QMetaObjectPublisher *value) {
+  self->publisher = value;
+}
+
+//  reads the data member const QObject *
+//      QWebChannelPropertyChangeNotifier::object
+extern "C" Q_DECL_EXPORT
+const QObject *ritual_get_33QWebChannelPropertyChangeNotifier6object(
+    QWebChannelPropertyChangeNotifier *self) {
+  return self->object;
+}
+
+//  writes the data member const QObject *
+//      QWebChannelPropertyChangeNotifier::object
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebChannelPropertyChangeNotifier6object(
+    QWebChannelPropertyChangeNotifier *self,
+    const QObject *value) {
+  self->object = value;
+}
+
+//  reads the data member int
+//      QWebChannelPropertyChangeNotifier::propertyIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_33QWebChannelPropertyChangeNotifier13propertyIndex(
+    QWebChannelPropertyChangeNotifier *self) {
+  return self->propertyIndex;
+}
+
+//  writes the data member int
+//      QWebChannelPropertyChangeNotifier::propertyIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QWebChannelPropertyChangeNotifier13propertyIndex(
+    QWebChannelPropertyChangeNotifier *self,
+    int value) {
+  self->propertyIndex = value;
+}

@@ -315,3 +315,167 @@ void ritual_own_ZN13DocumentModel5Scxml6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::Scxml::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList DocumentModel::Scxml::initial
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_13DocumentModel5Scxml7initial(
+    DocumentModel::Scxml *self) {
+  return &self->initial;
+}
+
+//  writes the data member QStringList DocumentModel::Scxml::initial
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml7initial(
+    DocumentModel::Scxml *self,
+    const QList<QString> *value) {
+  self->initial = *value;
+}
+
+//  reads the data member QString DocumentModel::Scxml::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel5Scxml4name(DocumentModel::Scxml *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString DocumentModel::Scxml::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml4name(
+    DocumentModel::Scxml *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member DataModelType DocumentModel::Scxml::dataModel
+extern "C" Q_DECL_EXPORT
+DocumentModel::Scxml::DataModelType ritual_get_13DocumentModel5Scxml9dataModel(
+    DocumentModel::Scxml *self) {
+  return self->dataModel;
+}
+
+//  writes the data member DataModelType DocumentModel::Scxml::dataModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml9dataModel(
+    DocumentModel::Scxml *self,
+    DocumentModel::Scxml::DataModelType value) {
+  self->dataModel = value;
+}
+
+//  reads the data member QString DocumentModel::Scxml::cppDataModelClassName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel5Scxml21cppDataModelClassName(
+    DocumentModel::Scxml *self) {
+  return new QString(self->cppDataModelClassName);
+}
+
+//  writes the data member QString
+//      DocumentModel::Scxml::cppDataModelClassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml21cppDataModelClassName(
+    DocumentModel::Scxml *self,
+    const QString *value) {
+  self->cppDataModelClassName = *value;
+}
+
+//  reads the data member QString
+//      DocumentModel::Scxml::cppDataModelHeaderName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel5Scxml22cppDataModelHeaderName(
+    DocumentModel::Scxml *self) {
+  return new QString(self->cppDataModelHeaderName);
+}
+
+//  writes the data member QString
+//      DocumentModel::Scxml::cppDataModelHeaderName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml22cppDataModelHeaderName(
+    DocumentModel::Scxml *self,
+    const QString *value) {
+  self->cppDataModelHeaderName = *value;
+}
+
+//  reads the data member BindingMethod DocumentModel::Scxml::binding
+extern "C" Q_DECL_EXPORT
+DocumentModel::Scxml::BindingMethod ritual_get_13DocumentModel5Scxml7binding(
+    DocumentModel::Scxml *self) {
+  return self->binding;
+}
+
+//  writes the data member BindingMethod DocumentModel::Scxml::binding
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml7binding(
+    DocumentModel::Scxml *self,
+    DocumentModel::Scxml::BindingMethod value) {
+  self->binding = value;
+}
+
+//  reads the data member QList<StateOrTransition *>
+//      DocumentModel::Scxml::children
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::StateOrTransition *> *ritual_get_13DocumentModel5Scxml8children(
+    DocumentModel::Scxml *self) {
+  return &self->children;
+}
+
+//  writes the data member QList<StateOrTransition *>
+//      DocumentModel::Scxml::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml8children(
+    DocumentModel::Scxml *self,
+    const QList<DocumentModel::StateOrTransition *> *value) {
+  self->children = *value;
+}
+
+//  reads the data member QList<DataElement *>
+//      DocumentModel::Scxml::dataElements
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::DataElement *> *ritual_get_13DocumentModel5Scxml12dataElements(
+    DocumentModel::Scxml *self) {
+  return &self->dataElements;
+}
+
+//  writes the data member QList<DataElement *>
+//      DocumentModel::Scxml::dataElements
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml12dataElements(
+    DocumentModel::Scxml *self,
+    const QList<DocumentModel::DataElement *> *value) {
+  self->dataElements = *value;
+}
+
+//  reads the data member InstructionSequence
+//      DocumentModel::Scxml::initialSetup
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Instruction *> *ritual_get_13DocumentModel5Scxml12initialSetup(
+    DocumentModel::Scxml *self) {
+  return &self->initialSetup;
+}
+
+//  writes the data member InstructionSequence
+//      DocumentModel::Scxml::initialSetup
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml12initialSetup(
+    DocumentModel::Scxml *self,
+    const QList<DocumentModel::Instruction *> *value) {
+  self->initialSetup = *value;
+}
+
+//  reads the data member Transition *
+//      DocumentModel::Scxml::initialTransition
+extern "C" Q_DECL_EXPORT
+DocumentModel::Transition *ritual_get_13DocumentModel5Scxml17initialTransition(
+    DocumentModel::Scxml *self) {
+  return self->initialTransition;
+}
+
+//  writes the data member Transition *
+//      DocumentModel::Scxml::initialTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel5Scxml17initialTransition(
+    DocumentModel::Scxml *self,
+    DocumentModel::Transition *value) {
+  self->initialTransition = value;
+}

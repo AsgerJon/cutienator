@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QPolygonOffsetPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QPolygonOffsetPrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QPolygonOffsetPrivate that Python can read are attributes, 2 in
+  all: 'm_scaleFactor', 'm_depthSteps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,13 @@ class QPolygonOffsetPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QPolygonOffsetPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_scaleFactor = Field()
+  m_depthSteps = Field()
 
   #  Virtual Variables
 
@@ -90,9 +101,65 @@ class QPolygonOffsetPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_scaleFactor.GET
+  def _getM_scaleFactor(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QPolygonOffsetPrivate::m_scaleFactor'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::QPolygonOffsetPrivate::m_scaleFactor
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender21QPolygonOffsetPrivate13m_scaleFactor',
+    )
+
+  @m_depthSteps.GET
+  def _getM_depthSteps(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::QPolygonOffsetPrivate::m_depthSteps'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::QPolygonOffsetPrivate::m_depthSteps
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender21QPolygonOffsetPrivate12m_depthSteps',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scaleFactor.SET
+  def _setM_scaleFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QPolygonOffsetPrivate::m_scaleFactor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleFactor', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QPolygonOffsetPrivate::m_scaleFactor
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QPolygonOffsetPrivate13m_scaleFactor',
+        value,
+    )
+
+  @m_depthSteps.SET
+  def _setM_depthSteps(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::QPolygonOffsetPrivate::m_depthSteps'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthSteps', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::QPolygonOffsetPrivate::m_depthSteps
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QPolygonOffsetPrivate12m_depthSteps',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,13 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QRenderTargetSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
@@ -40,7 +47,9 @@ class QRenderTargetSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QRenderTargetSelectorPrivate that has a
   ritual and that Python can call so far, 1 name in all: 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderTargetSelectorPrivate that Python can read are
+  attributes, 2 in all: 'm_target', 'm_outputs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,6 +94,14 @@ class QRenderTargetSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderTargetSelectorPrivate, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_target = Field()
+  m_outputs = Field()
 
   #  Virtual Variables
 
@@ -92,9 +109,81 @@ class QRenderTargetSelectorPrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_target.GET
+  def _getM_target(self) -> Optional[Qt3DRender.QRenderTarget]:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderTarget *
+    Qt3DRender::QRenderTargetSelectorPrivate::m_target'.
+    """
+    #  reads the data member QRenderTarget *
+    #      Qt3DRender::QRenderTargetSelectorPrivate::m_target
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QRenderTargetSelectorPrivate8m_target',
+    )
+    return Qt3DRender.QRenderTarget._cuteAt(address)
+
+  @m_outputs.GET
+  def _getM_outputs(
+      self,
+  ) -> QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]:
+    """
+    Reads Qt's data member
+    'QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>
+    Qt3DRender::QRenderTargetSelectorPrivate::m_outputs' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::QRenderTargetSelectorPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QRenderTargetOutput::AttachmentPoint>
+    #      Qt3DRender::QRenderTargetSelectorPrivate::m_outputs
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender28QRenderTargetSelectorPrivate9m_outputs',
+    )
+    return QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.SET
+  def _setM_target(self, value: Qt3DRender.QRenderTarget) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderTarget *
+    Qt3DRender::QRenderTargetSelectorPrivate::m_target'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.QRenderTarget, NoneType)):
+      raise TypeException(
+          'm_target', value, Qt3DRender.QRenderTarget, NoneType)
+    #  writes the data member QRenderTarget *
+    #      Qt3DRender::QRenderTargetSelectorPrivate::m_target
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QRenderTargetSelectorPrivate8m_target',
+        self._addressOf(value),
+    )
+
+  @m_outputs.SET
+  def _setM_outputs(
+      self,
+      value: QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<Qt3DRender::QRenderTargetOutput::AttachmentPoint>
+    Qt3DRender::QRenderTargetSelectorPrivate::m_outputs'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint](value)
+    if not isinstance(value, QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint]):
+      raise TypeException(
+          'm_outputs', value, QList[Qt3DRender.QRenderTargetOutput.AttachmentPoint])
+    #  writes the data member QList<QRenderTargetOutput::AttachmentPoint>
+    #      Qt3DRender::QRenderTargetSelectorPrivate::m_outputs
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender28QRenderTargetSelectorPrivate9m_outputs',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

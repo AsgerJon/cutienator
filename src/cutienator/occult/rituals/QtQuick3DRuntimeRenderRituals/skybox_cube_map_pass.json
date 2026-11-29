@@ -7,6 +7,18 @@
   "sigils": {
     "ritual_ZNK17SkyboxCubeMapPass8passTypeEv": ["int", "address"],
     "ritual_ZN17SkyboxCubeMapPass13resetForFrameEv": ["nothing", "address"],
-    "ritual_ZN17SkyboxCubeMapPassD1Ev": ["nothing", "address"]
+    "ritual_ZN17SkyboxCubeMapPassD1Ev": ["nothing", "address"],
+    "ritual_get_17SkyboxCubeMapPass5layer": ["address", "address"],
+    "ritual_set_17SkyboxCubeMapPass5layer": ["nothing", "address", "address"],
+    "ritual_get_17SkyboxCubeMapPass6rpDesc": ["address", "address"],
+    "ritual_set_17SkyboxCubeMapPass6rpDesc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17SkyboxCubeMapPass2ps": ["address", "address"],
+    "ritual_set_17SkyboxCubeMapPass2ps": ["nothing", "address", "address"],
+    "ritual_get_17SkyboxCubeMapPass15skipTonemapping": ["bool", "address"],
+    "ritual_set_17SkyboxCubeMapPass15skipTonemapping": [
+      "nothing", "address", "bool"
+    ]
   }
 }

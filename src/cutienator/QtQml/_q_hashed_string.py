@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,8 @@ class QHashedString(QString):
   Every function of Qt's QHashedString that has a ritual and that Python can
   call so far, 6 names in all: '__eq__', 'hash', 'existingHash', 'compare',
   'stringHash', 'computeHash'. It can be made from Python, in 4 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QHashedString that Python can read are
+  attributes, 1 in all: 'm_hash'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,11 +88,9 @@ class QHashedString(QString):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(QChar, str, int)
-  @overload(QChar, NoneType, int)
-  @overload(NoneType, str, int)
-  @overload(NoneType, NoneType, int)
-  def compare(lhs: Optional[QChar], rhs: Optional[str], length: int) -> bool:
+  @overload(QChar, bytes)
+  @overload(NoneType, bytes)
+  def compare(lhs: Optional[QChar], rhs: bytes) -> bool:
     """
     Calls Qt's 'bool QHashedString::compare(const QChar *lhs, const char
     *rhs, int length)'.
@@ -103,23 +104,20 @@ class QHashedString(QString):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    rhs : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    rhs : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  bool QHashedString::compare(const QChar *lhs, const char *rhs, int
     #      length)
     return Rituals.call(
         'ritual_ZN13QHashedString7compareEPK5QCharPKci',
-        CuteMixin._addressOf(lhs), CuteMixin._bytesOf(rhs), length,
+        CuteMixin._addressOf(lhs), rhs, len(rhs),
     )
 
   @staticmethod
-  @overload(str, str, int)
-  @overload(str, NoneType, int)
-  def compare(lhs: Optional[str], rhs: Optional[str], length: int) -> bool:
+  @overload(str, bytes)
+  def compare(lhs: Optional[str], rhs: bytes) -> bool:
     """
     Calls Qt's 'bool QHashedString::compare(const char *lhs, const char *rhs,
     int length)'.
@@ -132,17 +130,15 @@ class QHashedString(QString):
     lhs : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
 
-    rhs : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    rhs : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  bool QHashedString::compare(const char *lhs, const char *rhs, int
     #      length)
     return Rituals.call(
         'ritual_ZN13QHashedString7compareEPKcS1_i',
-        CuteMixin._bytesOf(lhs), CuteMixin._bytesOf(rhs), length,
+        CuteMixin._bytesOf(lhs), rhs, len(rhs),
     )
 
   @staticmethod
@@ -172,8 +168,8 @@ class QHashedString(QString):
     )
 
   @staticmethod
-  @overload(str, int)
-  def stringHash(data: Optional[str], length: int) -> int:
+  @overload(bytes)
+  def stringHash(data: bytes) -> int:
     """
     Calls Qt's 'quint32 QHashedString::stringHash(const char *data, int
     length)'.
@@ -183,16 +179,13 @@ class QHashedString(QString):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  quint32 QHashedString::stringHash(const char *data, int length)
     return Rituals.call(
-        'ritual_ZN13QHashedString10stringHashEPKci',
-        CuteMixin._bytesOf(data), length,
+        'ritual_ZN13QHashedString10stringHashEPKci', data, len(data),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -219,12 +212,26 @@ class QHashedString(QString):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHashedString, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_hash = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hash.GET
+  def _getM_hash(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHashedString::m_hash'.
+    """
+    #  reads the data member quint32 QHashedString::m_hash
+    return self.uglySide.call('ritual_get_13QHashedString6m_hash')
 
   def hash(self) -> int:
     """
@@ -248,6 +255,17 @@ class QHashedString(QString):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_hash.SET
+  def _setM_hash(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHashedString::m_hash'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hash', value, int)
+    #  writes the data member quint32 QHashedString::m_hash
+    self.uglySide.call('ritual_set_13QHashedString6m_hash', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +273,17 @@ class QHashedString(QString):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHashedString:
+    """
+    Gives a new QHashedString made by Qt's copy constructor: a C++
+    QHashedString of its own, which Python owns, holding what this one holds.
+    """
+    return QHashedString(self)
+
+  def __deepcopy__(self, memo: dict) -> QHashedString:
+    """As '__copy__': C++ copies a QHashedString whole."""
+    return QHashedString(self)
 
   @overload(THIS)
   def __eq__(self, string: QHashedString) -> bool:

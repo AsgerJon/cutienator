@@ -5,6 +5,34 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QQuickKeysAttachedPrivateC1Ev": ["address"]
+    "ritual_ZN25QQuickKeysAttachedPrivateC1Ev": ["address"],
+    "ritual_get_25QQuickKeysAttachedPrivate7inPress": ["bool", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate7inPress": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickKeysAttachedPrivate9inRelease": ["bool", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate9inRelease": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickKeysAttachedPrivate4inIM": ["bool", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate4inIM": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickKeysAttachedPrivate7enabled": ["bool", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickKeysAttachedPrivate7imeItem": ["address", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate7imeItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickKeysAttachedPrivate7targets": ["address", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate7targets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickKeysAttachedPrivate4item": ["address", "address"],
+    "ritual_set_25QQuickKeysAttachedPrivate4item": [
+      "nothing", "address", "address"
+    ]
   }
 }

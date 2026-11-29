@@ -60,3 +60,32 @@ void ritual_drop_Qt3DRender_Render_FrameGraphVisitor__std_vector_Qt3DRender_Rend
     std::vector<Qt3DRender::Render::FrameGraphNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::FrameGraphVisitor::FrameGraphVisitor(const
+//      Qt3DRender::Render::FrameGraphVisitor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphVisitor *ritual_ZN10Qt3DRender6Render17FrameGraphVisitorC1ERKS1_(
+    const Qt3DRender::Render::FrameGraphVisitor *other) {
+  return new Qt3DRender::Render::FrameGraphVisitor(*other);
+}
+
+//  reads the data member const FrameGraphManager *
+//      Qt3DRender::Render::FrameGraphVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+const Qt3DRender::Render::FrameGraphManager *ritual_get_10Qt3DRender6Render17FrameGraphVisitor9m_manager(
+    Qt3DRender::Render::FrameGraphVisitor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member const FrameGraphManager *
+//      Qt3DRender::Render::FrameGraphVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render17FrameGraphVisitor9m_manager(
+    Qt3DRender::Render::FrameGraphVisitor *self,
+    const Qt3DRender::Render::FrameGraphManager *value) {
+  self->m_manager = value;
+}

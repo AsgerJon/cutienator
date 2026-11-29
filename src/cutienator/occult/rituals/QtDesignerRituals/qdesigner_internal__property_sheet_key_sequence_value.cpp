@@ -112,3 +112,50 @@ void ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueD1Ev(
     qdesigner_internal::PropertySheetKeySequenceValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::PropertySheetKeySequenceValue::PropertySheetKeySequen
+//      ceValue(const qdesigner_internal::PropertySheetKeySequenceValue
+//      &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PropertySheetKeySequenceValue *ritual_ZN18qdesigner_internal29PropertySheetKeySequenceValueC1ERKS0_(
+    const qdesigner_internal::PropertySheetKeySequenceValue *other) {
+  return new qdesigner_internal::PropertySheetKeySequenceValue(*other);
+}
+
+//  reads the data member QKeySequence
+//      qdesigner_internal::PropertySheetKeySequenceValue::m_value
+extern "C" Q_DECL_EXPORT
+QKeySequence *ritual_get_18qdesigner_internal29PropertySheetKeySequenceValue7m_value(
+    qdesigner_internal::PropertySheetKeySequenceValue *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QKeySequence
+//      qdesigner_internal::PropertySheetKeySequenceValue::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal29PropertySheetKeySequenceValue7m_value(
+    qdesigner_internal::PropertySheetKeySequenceValue *self,
+    const QKeySequence *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member QKeySequence::StandardKey
+//      qdesigner_internal::PropertySheetKeySequenceValue::m_standardKey
+extern "C" Q_DECL_EXPORT
+QKeySequence::StandardKey ritual_get_18qdesigner_internal29PropertySheetKeySequenceValue13m_standardKey(
+    qdesigner_internal::PropertySheetKeySequenceValue *self) {
+  return self->m_standardKey;
+}
+
+//  writes the data member QKeySequence::StandardKey
+//      qdesigner_internal::PropertySheetKeySequenceValue::m_standardKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal29PropertySheetKeySequenceValue13m_standardKey(
+    qdesigner_internal::PropertySheetKeySequenceValue *self,
+    QKeySequence::StandardKey value) {
+  self->m_standardKey = value;
+}

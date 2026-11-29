@@ -15,13 +15,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObject
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickLayoutItemProxy
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickLayoutItemProxyAttachedData(QObject):
@@ -41,7 +48,9 @@ class QQuickLayoutItemProxyAttachedData(QObject):
   'getControllingProxy', 'proxyHasControl', 'controlTaken',
   'controlReleased', 'controllingProxyChanged', 'proxiesChanged'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QQuickLayoutItemProxyAttachedData that
+  Python can read are attributes, 2 in all: 'proxies', 'controllingProxy';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +119,50 @@ class QQuickLayoutItemProxyAttachedData(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLayoutItemProxyAttachedData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  proxies = Field()
+  controllingProxy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxies.GET
+  def _getProxies(self) -> QList[QQuickLayoutItemProxy]:
+    """
+    Reads Qt's data member 'QList<QQuickLayoutItemProxy *>
+    QQuickLayoutItemProxyAttachedData::proxies' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickLayoutItemProxyAttachedData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuickLayoutItemProxy *>
+    #      QQuickLayoutItemProxyAttachedData::proxies
+    address = self.uglySide.call(
+        'ritual_get_33QQuickLayoutItemProxyAttachedData7proxies',
+    )
+    from . import QQuickLayoutItemProxy
+    return QList[QQuickLayoutItemProxy]._cuteInside(address, self)
+
+  @controllingProxy.GET
+  def _getControllingProxy(self) -> Optional[QQuickLayoutItemProxy]:
+    """
+    Reads Qt's data member 'QQuickLayoutItemProxy *
+    QQuickLayoutItemProxyAttachedData::controllingProxy'.
+    """
+    #  reads the data member QQuickLayoutItemProxy *
+    #      QQuickLayoutItemProxyAttachedData::controllingProxy
+    address = self.uglySide.call(
+        'ritual_get_33QQuickLayoutItemProxyAttachedData16controllingProxy',
+    )
+    from . import QQuickLayoutItemProxy
+    return QQuickLayoutItemProxy._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -180,6 +227,43 @@ class QQuickLayoutItemProxyAttachedData(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxies.SET
+  def _setProxies(self, value: QList[QQuickLayoutItemProxy]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickLayoutItemProxy *>
+    QQuickLayoutItemProxyAttachedData::proxies'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickLayoutItemProxy
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickLayoutItemProxy](value)
+    if not isinstance(value, QList[QQuickLayoutItemProxy]):
+      raise TypeException('proxies', value, QList[QQuickLayoutItemProxy])
+    #  writes the data member QList<QQuickLayoutItemProxy *>
+    #      QQuickLayoutItemProxyAttachedData::proxies
+    self.uglySide.call(
+        'ritual_set_33QQuickLayoutItemProxyAttachedData7proxies',
+        self._valueOf(value),
+    )
+
+  @controllingProxy.SET
+  def _setControllingProxy(self, value: QQuickLayoutItemProxy) -> None:
+    """
+    Writes Qt's data member 'QQuickLayoutItemProxy *
+    QQuickLayoutItemProxyAttachedData::controllingProxy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickLayoutItemProxy
+    if not isinstance(value, (QQuickLayoutItemProxy, NoneType)):
+      raise TypeException(
+          'controllingProxy', value, QQuickLayoutItemProxy, NoneType)
+    #  writes the data member QQuickLayoutItemProxy *
+    #      QQuickLayoutItemProxyAttachedData::controllingProxy
+    self.uglySide.call(
+        'ritual_set_33QQuickLayoutItemProxyAttachedData16controllingProxy',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

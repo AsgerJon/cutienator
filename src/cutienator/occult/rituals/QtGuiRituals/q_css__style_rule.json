@@ -6,6 +6,20 @@
   ],
   "sigils": {
     "ritual_ZN4QCss9StyleRuleC1Ev": ["address"],
-    "ritual_ZN4QCss9StyleRuleD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss9StyleRuleD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss9StyleRuleC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss9StyleRule9selectors": ["address", "address"],
+    "ritual_set_4QCss9StyleRule9selectors": ["nothing", "address", "address"],
+    "ritual_get_4QCss9StyleRule12declarations": ["address", "address"],
+    "ritual_set_4QCss9StyleRule12declarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss9StyleRule5order": ["int", "address"],
+    "ritual_set_4QCss9StyleRule5order": ["nothing", "address", "int"],
+    "ritual_list_make_QCss__StyleRule": ["address"],
+    "ritual_list_add_QCss__StyleRule": ["nothing", "address", "address"],
+    "ritual_list_size_QCss__StyleRule": ["long long", "address"],
+    "ritual_list_at_QCss__StyleRule": ["address", "address", "long long"],
+    "ritual_list_drop_QCss__StyleRule": ["nothing", "address"]
   }
 }

@@ -48,6 +48,39 @@
     "ritual_ZN19QRhiColorAttachment17setMultiViewCountEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN19QRhiColorAttachmentD1Ev": ["nothing", "address"]
+    "ritual_ZN19QRhiColorAttachmentD1Ev": ["nothing", "address"],
+    "ritual_ZN19QRhiColorAttachmentC1ERKS_": ["address", "address"],
+    "ritual_get_19QRhiColorAttachment9m_texture": ["address", "address"],
+    "ritual_set_19QRhiColorAttachment9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiColorAttachment14m_renderBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_19QRhiColorAttachment14m_renderBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiColorAttachment7m_layer": ["int", "address"],
+    "ritual_set_19QRhiColorAttachment7m_layer": ["nothing", "address", "int"],
+    "ritual_get_19QRhiColorAttachment7m_level": ["int", "address"],
+    "ritual_set_19QRhiColorAttachment7m_level": ["nothing", "address", "int"],
+    "ritual_get_19QRhiColorAttachment16m_resolveTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QRhiColorAttachment16m_resolveTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiColorAttachment14m_resolveLayer": ["int", "address"],
+    "ritual_set_19QRhiColorAttachment14m_resolveLayer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QRhiColorAttachment14m_resolveLevel": ["int", "address"],
+    "ritual_set_19QRhiColorAttachment14m_resolveLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QRhiColorAttachment16m_multiViewCount": ["int", "address"],
+    "ritual_set_19QRhiColorAttachment16m_multiViewCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

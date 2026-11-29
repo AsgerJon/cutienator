@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -63,7 +65,11 @@ class QQuick3DParticleWander(QQuick3DParticleAffector):
   'globalPaceStartChanged', 'uniqueAmountChanged', 'uniquePaceChanged',
   'uniqueAmountVariationChanged', 'uniquePaceVariationChanged',
   'fadeInDurationChanged', 'fadeOutDurationChanged', 'affectParticle'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleWander that Python can read are attributes, 9 in all:
+  'm_globalAmount', 'm_globalPace', 'm_globalPaceStart', 'm_uniqueAmount',
+  'm_uniquePace', 'm_uniqueAmountVariation', 'm_uniquePaceVariation',
+  'm_fadeInDuration', 'm_fadeOutDuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,12 +167,146 @@ class QQuick3DParticleWander(QQuick3DParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleWander, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_globalAmount = Field()
+  m_globalPace = Field()
+  m_globalPaceStart = Field()
+  m_uniqueAmount = Field()
+  m_uniquePace = Field()
+  m_uniqueAmountVariation = Field()
+  m_uniquePaceVariation = Field()
+  m_fadeInDuration = Field()
+  m_fadeOutDuration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_globalAmount.GET
+  def _getM_globalAmount(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleWander::m_globalAmount'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleWander. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleWander::m_globalAmount
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander14m_globalAmount',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_globalPace.GET
+  def _getM_globalPace(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleWander::m_globalPace'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleWander. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleWander::m_globalPace
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander12m_globalPace',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_globalPaceStart.GET
+  def _getM_globalPaceStart(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleWander::m_globalPaceStart' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleWander. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleWander::m_globalPaceStart
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander17m_globalPaceStart',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_uniqueAmount.GET
+  def _getM_uniqueAmount(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleWander::m_uniqueAmount'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleWander. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleWander::m_uniqueAmount
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander14m_uniqueAmount',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_uniquePace.GET
+  def _getM_uniquePace(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DParticleWander::m_uniquePace'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DParticleWander. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DParticleWander::m_uniquePace
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander12m_uniquePace',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_uniqueAmountVariation.GET
+  def _getM_uniqueAmountVariation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleWander::m_uniqueAmountVariation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleWander::m_uniqueAmountVariation
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander23m_uniqueAmountVariation',
+    )
+
+  @m_uniquePaceVariation.GET
+  def _getM_uniquePaceVariation(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleWander::m_uniquePaceVariation'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleWander::m_uniquePaceVariation
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander21m_uniquePaceVariation',
+    )
+
+  @m_fadeInDuration.GET
+  def _getM_fadeInDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleWander::m_fadeInDuration'.
+    """
+    #  reads the data member int QQuick3DParticleWander::m_fadeInDuration
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander16m_fadeInDuration',
+    )
+
+  @m_fadeOutDuration.GET
+  def _getM_fadeOutDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleWander::m_fadeOutDuration'.
+    """
+    #  reads the data member int QQuick3DParticleWander::m_fadeOutDuration
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleWander17m_fadeOutDuration',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -344,6 +484,144 @@ class QQuick3DParticleWander(QQuick3DParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_globalAmount.SET
+  def _setM_globalAmount(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleWander::m_globalAmount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_globalAmount', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleWander::m_globalAmount
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander14m_globalAmount',
+        self._valueOf(value),
+    )
+
+  @m_globalPace.SET
+  def _setM_globalPace(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DParticleWander::m_globalPace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_globalPace', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DParticleWander::m_globalPace
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander12m_globalPace',
+        self._valueOf(value),
+    )
+
+  @m_globalPaceStart.SET
+  def _setM_globalPaceStart(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleWander::m_globalPaceStart'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_globalPaceStart', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleWander::m_globalPaceStart
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander17m_globalPaceStart',
+        self._valueOf(value),
+    )
+
+  @m_uniqueAmount.SET
+  def _setM_uniqueAmount(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleWander::m_uniqueAmount'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_uniqueAmount', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleWander::m_uniqueAmount
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander14m_uniqueAmount',
+        self._valueOf(value),
+    )
+
+  @m_uniquePace.SET
+  def _setM_uniquePace(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DParticleWander::m_uniquePace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_uniquePace', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DParticleWander::m_uniquePace
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander12m_uniquePace',
+        self._valueOf(value),
+    )
+
+  @m_uniqueAmountVariation.SET
+  def _setM_uniqueAmountVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleWander::m_uniqueAmountVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_uniqueAmountVariation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleWander::m_uniqueAmountVariation
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander23m_uniqueAmountVariation',
+        value,
+    )
+
+  @m_uniquePaceVariation.SET
+  def _setM_uniquePaceVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleWander::m_uniquePaceVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_uniquePaceVariation', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleWander::m_uniquePaceVariation
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander21m_uniquePaceVariation', value,
+    )
+
+  @m_fadeInDuration.SET
+  def _setM_fadeInDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleWander::m_fadeInDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fadeInDuration', value, int)
+    #  writes the data member int QQuick3DParticleWander::m_fadeInDuration
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander16m_fadeInDuration', value,
+    )
+
+  @m_fadeOutDuration.SET
+  def _setM_fadeOutDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleWander::m_fadeOutDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fadeOutDuration', value, int)
+    #  writes the data member int QQuick3DParticleWander::m_fadeOutDuration
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleWander17m_fadeOutDuration', value,
+    )
 
   @overload(QVector3D)
   def setGlobalAmount(self, globalAmount: QVector3D) -> None:

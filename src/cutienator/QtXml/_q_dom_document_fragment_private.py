@@ -55,7 +55,7 @@ class QDomDocumentFragmentPrivate(QDomNodePrivate):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 leans on 'QDomNodePrivate.
+  3 of the 6 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -159,6 +159,11 @@ class QDomDocumentFragmentPrivate(QDomNodePrivate):
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomDocumentFragmentPrivate::QDomDocumentFragmentPrivate(const
+      QDomDocumentFragmentPrivate &other)': leans on
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     """
     raise NotImplementedError(
         "'QDomDocumentFragmentPrivate.__init__' has no cute function yet. "
@@ -170,6 +175,11 @@ class QDomDocumentFragmentPrivate(QDomNodePrivate):
         "outside Qt and has no code for that could be taken. Qt's "
         "'QDomDocumentFragmentPrivate::QDomDocumentFragmentPrivate(QDomNodeP"
         "rivate *n, bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomDocumentFragmentPrivate::QDomDocumentFragmentPrivate(const "
+        "QDomDocumentFragmentPrivate &other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

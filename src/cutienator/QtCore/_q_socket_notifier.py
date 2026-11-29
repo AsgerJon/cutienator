@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from . import QObject
+from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -411,3 +411,16 @@ class QSocketNotifier(QObject):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN15QSocketNotifier5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
+
+
+#  Qt's 'QList<QSocketNotifier *>': the list of QSocketNotifier, which
+#  'QList[QSocketNotifier]' gives. It is made here, so that there is one as
+#  soon as there can be a QSocketNotifier.
+QList.createKind(
+    QSocketNotifier, 'address',
+    make='ritual_list_make_QSocketNotifier_ptr',
+    add='ritual_list_add_QSocketNotifier_ptr',
+    size='ritual_list_size_QSocketNotifier_ptr',
+    at='ritual_list_at_QSocketNotifier_ptr',
+    drop='ritual_list_drop_QSocketNotifier_ptr',
+)

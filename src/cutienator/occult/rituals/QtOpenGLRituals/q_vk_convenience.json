@@ -9,6 +9,8 @@
       "address", "unsigned int"
     ],
     "ritual_ZN14QVkConvenienceD1Ev": ["nothing", "address"],
-    "ritual_drop_QVkConvenience__VkFormat": ["nothing", "address"]
+    "ritual_drop_QVkConvenience__VkFormat": ["nothing", "address"],
+    "ritual_ZN14QVkConvenienceC1Ev": ["address"],
+    "ritual_ZN14QVkConvenienceC1ERKS_": ["address", "address"]
   }
 }

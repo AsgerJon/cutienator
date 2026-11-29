@@ -27,3 +27,118 @@ void ritual_ZN28QCRhiDistanceFieldGlyphCache8TexCoordD1Ev(
     QCRhiDistanceFieldGlyphCache::TexCoord *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCRhiDistanceFieldGlyphCache::TexCoord::TexCoord()
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::TexCoord *ritual_ZN28QCRhiDistanceFieldGlyphCache8TexCoordC1Ev() {
+  return new QCRhiDistanceFieldGlyphCache::TexCoord();
+}
+
+//  QCRhiDistanceFieldGlyphCache::TexCoord::TexCoord(const
+//      QCRhiDistanceFieldGlyphCache::TexCoord &other)
+extern "C" Q_DECL_EXPORT
+QCRhiDistanceFieldGlyphCache::TexCoord *ritual_ZN28QCRhiDistanceFieldGlyphCache8TexCoordC1ERKS0_(
+    const QCRhiDistanceFieldGlyphCache::TexCoord *other) {
+  return new QCRhiDistanceFieldGlyphCache::TexCoord(*other);
+}
+
+//  reads the data member qreal QCRhiDistanceFieldGlyphCache::TexCoord::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache8TexCoord1x(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QCRhiDistanceFieldGlyphCache::TexCoord::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8TexCoord1x(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QCRhiDistanceFieldGlyphCache::TexCoord::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache8TexCoord1y(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QCRhiDistanceFieldGlyphCache::TexCoord::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8TexCoord1y(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QCRhiDistanceFieldGlyphCache::TexCoord::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache8TexCoord5width(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self) {
+  return self->width;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8TexCoord5width(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->width = value;
+}
+
+//  reads the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache8TexCoord6height(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self) {
+  return self->height;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8TexCoord6height(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->height = value;
+}
+
+//  reads the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::xMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache8TexCoord7xMargin(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self) {
+  return self->xMargin;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::xMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8TexCoord7xMargin(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->xMargin = value;
+}
+
+//  reads the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::yMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_28QCRhiDistanceFieldGlyphCache8TexCoord7yMargin(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self) {
+  return self->yMargin;
+}
+
+//  writes the data member qreal
+//      QCRhiDistanceFieldGlyphCache::TexCoord::yMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCRhiDistanceFieldGlyphCache8TexCoord7yMargin(
+    QCRhiDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->yMargin = value;
+}

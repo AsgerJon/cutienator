@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtQml import QQmlIncubator
@@ -60,7 +62,10 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
   'computeStatus', 'updateStatus', 'createComponent', 'getImplicitWidth',
   'getImplicitHeight', '_q_sourceLoaded', '_q_updateSize'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QQuickLoaderPrivate that Python can read are
+  attributes, 11 in all: 'source', 'item', 'object', 'itemContext',
+  'incubator', 'initialPropertyValues', 'qmlCallingContext', 'updatingSize',
+  'active', 'loadingFromSource', 'asynchronous'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +74,8 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
     Python what 'QQuickLoader *QQuickLoaderPrivate::q_func()' takes.
   - Qt's 'QQuickLoaderPrivate::~QQuickLoaderPrivate()': the destructor:
     Python never removes a C++ QQuickLoaderPrivate.
+  - Qt's 'reads the data member char QQuickLoaderPrivate::status': gives a
+    single letter as C has it.
 
   What has no ritual
   ------------------
@@ -148,12 +155,155 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLoaderPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  source = Field()
+  item = Field()
+  object = Field()
+  itemContext = Field()
+  incubator = Field()
+  initialPropertyValues = Field()
+  qmlCallingContext = Field()
+  updatingSize = Field()
+  active = Field()
+  loadingFromSource = Field()
+  asynchronous = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.GET
+  def _getSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickLoaderPrivate::source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickLoaderPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuickLoaderPrivate::source
+    address = self.uglySide.call('ritual_get_19QQuickLoaderPrivate6source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @item.GET
+  def _getItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickLoaderPrivate::item'.
+    """
+    #  reads the data member QQuickItem * QQuickLoaderPrivate::item
+    address = self.uglySide.call('ritual_get_19QQuickLoaderPrivate4item')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @object.GET
+  def _getObject(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QQuickLoaderPrivate::object'.
+    """
+    #  reads the data member QObject * QQuickLoaderPrivate::object
+    address = self.uglySide.call('ritual_get_19QQuickLoaderPrivate6object')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @itemContext.GET
+  def _getItemContext(self) -> Optional[QQmlContext]:
+    """
+    Reads Qt's data member 'QQmlContext * QQuickLoaderPrivate::itemContext'.
+    """
+    #  reads the data member QQmlContext * QQuickLoaderPrivate::itemContext
+    address = self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate11itemContext',
+    )
+    from ..QtQml import QQmlContext
+    return QQmlContext._cuteAt(address)
+
+  @incubator.GET
+  def _getIncubator(self) -> Optional[QQuickLoaderIncubator]:
+    """
+    Reads Qt's data member 'QQuickLoaderIncubator *
+    QQuickLoaderPrivate::incubator'.
+    """
+    #  reads the data member QQuickLoaderIncubator *
+    #      QQuickLoaderPrivate::incubator
+    address = self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate9incubator',
+    )
+    from . import QQuickLoaderIncubator
+    return QQuickLoaderIncubator._cuteAt(address)
+
+  @initialPropertyValues.GET
+  def _getInitialPropertyValues(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuickLoaderPrivate::initialPropertyValues' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickLoaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuickLoaderPrivate::initialPropertyValues
+    address = self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate21initialPropertyValues',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @qmlCallingContext.GET
+  def _getQmlCallingContext(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQuickLoaderPrivate::qmlCallingContext' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickLoaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQuickLoaderPrivate::qmlCallingContext
+    address = self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate17qmlCallingContext',
+    )
+    return QV4.PersistentValue._cuteInside(address, self)
+
+  @updatingSize.GET
+  def _getUpdatingSize(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLoaderPrivate::updatingSize'.
+    """
+    #  reads the data member bool QQuickLoaderPrivate::updatingSize
+    return self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate12updatingSize',
+    )
+
+  @active.GET
+  def _getActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLoaderPrivate::active'.
+    """
+    #  reads the data member bool QQuickLoaderPrivate::active
+    return self.uglySide.call('ritual_get_19QQuickLoaderPrivate6active')
+
+  @loadingFromSource.GET
+  def _getLoadingFromSource(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLoaderPrivate::loadingFromSource'.
+    """
+    #  reads the data member bool QQuickLoaderPrivate::loadingFromSource
+    return self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate17loadingFromSource',
+    )
+
+  @asynchronous.GET
+  def _getAsynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLoaderPrivate::asynchronous'.
+    """
+    #  reads the data member bool QQuickLoaderPrivate::asynchronous
+    return self.uglySide.call(
+        'ritual_get_19QQuickLoaderPrivate12asynchronous',
+    )
 
   def computeStatus(self) -> QQuickLoader.Status:
     """
@@ -205,6 +355,164 @@ class QQuickLoaderPrivate(QQuickImplicitSizeItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @source.SET
+  def _setSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickLoaderPrivate::source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('source', value, QUrl)
+    #  writes the data member QUrl QQuickLoaderPrivate::source
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate6source', self._valueOf(value),
+    )
+
+  @item.SET
+  def _setItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickLoaderPrivate::item'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickLoaderPrivate::item
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate4item', self._addressOf(value),
+    )
+
+  @object.SET
+  def _setObject(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QQuickLoaderPrivate::object'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('object', value, QObject, NoneType)
+    #  writes the data member QObject * QQuickLoaderPrivate::object
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate6object',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @itemContext.SET
+  def _setItemContext(self, value: QQmlContext) -> None:
+    """
+    Writes Qt's data member 'QQmlContext * QQuickLoaderPrivate::itemContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlContext
+    if not isinstance(value, (QQmlContext, NoneType)):
+      raise TypeException('itemContext', value, QQmlContext, NoneType)
+    #  writes the data member QQmlContext * QQuickLoaderPrivate::itemContext
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate11itemContext',
+        self._addressOf(value),
+    )
+
+  @incubator.SET
+  def _setIncubator(self, value: QQuickLoaderIncubator) -> None:
+    """
+    Writes Qt's data member 'QQuickLoaderIncubator *
+    QQuickLoaderPrivate::incubator'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickLoaderIncubator
+    if not isinstance(value, (QQuickLoaderIncubator, NoneType)):
+      raise TypeException(
+          'incubator', value, QQuickLoaderIncubator, NoneType)
+    #  writes the data member QQuickLoaderIncubator *
+    #      QQuickLoaderPrivate::incubator
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate9incubator', self._addressOf(value),
+    )
+
+  @initialPropertyValues.SET
+  def _setInitialPropertyValues(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickLoaderPrivate::initialPropertyValues'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException(
+          'initialPropertyValues', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuickLoaderPrivate::initialPropertyValues
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate21initialPropertyValues',
+        self._valueOf(value),
+    )
+
+  @qmlCallingContext.SET
+  def _setQmlCallingContext(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQuickLoaderPrivate::qmlCallingContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('qmlCallingContext', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQuickLoaderPrivate::qmlCallingContext
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate17qmlCallingContext',
+        self._valueOf(value),
+    )
+
+  @updatingSize.SET
+  def _setUpdatingSize(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLoaderPrivate::updatingSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updatingSize', value, bool)
+    #  writes the data member bool QQuickLoaderPrivate::updatingSize
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate12updatingSize', value,
+    )
+
+  @active.SET
+  def _setActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLoaderPrivate::active'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('active', value, bool)
+    #  writes the data member bool QQuickLoaderPrivate::active
+    self.uglySide.call('ritual_set_19QQuickLoaderPrivate6active', value)
+
+  @loadingFromSource.SET
+  def _setLoadingFromSource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLoaderPrivate::loadingFromSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('loadingFromSource', value, bool)
+    #  writes the data member bool QQuickLoaderPrivate::loadingFromSource
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate17loadingFromSource', value,
+    )
+
+  @asynchronous.SET
+  def _setAsynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLoaderPrivate::asynchronous'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('asynchronous', value, bool)
+    #  writes the data member bool QQuickLoaderPrivate::asynchronous
+    self.uglySide.call(
+        'ritual_set_19QQuickLoaderPrivate12asynchronous', value,
+    )
 
   @overload(QObject)
   @overload(NoneType)

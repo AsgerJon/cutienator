@@ -10,6 +10,7 @@
     "ritual_ZN21QSensorBackendFactoryD1Ev": ["nothing", "address"],
     "ritual_take_QSensorBackendFactory": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN21QSensorBackendFactoryC1Ev": ["address"]
   }
 }

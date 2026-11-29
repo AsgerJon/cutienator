@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN16QRhiRenderBuffer18NativeRenderBufferD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1Ev": ["address"],
+    "ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QRhiRenderBuffer18NativeRenderBuffer6object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_16QRhiRenderBuffer18NativeRenderBuffer6object": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

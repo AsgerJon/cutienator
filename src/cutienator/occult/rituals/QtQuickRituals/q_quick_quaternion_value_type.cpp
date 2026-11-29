@@ -229,3 +229,15 @@ void ritual_ZN25QQuickQuaternionValueTypeD1Ev(
     QQuickQuaternionValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickQuaternionValueType::QQuickQuaternionValueType(const
+//      QQuickQuaternionValueType &other)
+extern "C" Q_DECL_EXPORT
+QQuickQuaternionValueType *ritual_ZN25QQuickQuaternionValueTypeC1ERKS_(
+    const QQuickQuaternionValueType *other) {
+  return new QQuickQuaternionValueType(*other);
+}

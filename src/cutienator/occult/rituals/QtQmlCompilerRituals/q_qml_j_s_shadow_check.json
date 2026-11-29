@@ -75,6 +75,14 @@
     ],
     "ritual_own_ZN17QQmlJSShadowCheck14endInstructionEN3QV44Moth5Instr4TypeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_17QQmlJSShadowCheck11m_baseTypes": ["address", "address"],
+    "ritual_set_17QQmlJSShadowCheck11m_baseTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQmlJSShadowCheck7m_state": ["address", "address"],
+    "ritual_set_17QQmlJSShadowCheck7m_state": [
+      "nothing", "address", "address"
     ]
   }
 }

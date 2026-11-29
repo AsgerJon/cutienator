@@ -150,3 +150,112 @@ void ritual_drop_QSSGMesh_Mesh__QMap_quint32_QSSGMesh_Mesh(
     QMap<quint32, QSSGMesh::Mesh> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSSGMesh::Mesh::Mesh()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh *ritual_ZN8QSSGMesh4MeshC1Ev() {
+  return new QSSGMesh::Mesh();
+}
+
+//  QSSGMesh::Mesh::Mesh(const QSSGMesh::Mesh &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh *ritual_ZN8QSSGMesh4MeshC1ERKS0_(
+    const QSSGMesh::Mesh *other) {
+  return new QSSGMesh::Mesh(*other);
+}
+
+//  reads the data member DrawMode QSSGMesh::Mesh::m_drawMode
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::DrawMode ritual_get_8QSSGMesh4Mesh10m_drawMode(
+    QSSGMesh::Mesh *self) {
+  return self->m_drawMode;
+}
+
+//  writes the data member DrawMode QSSGMesh::Mesh::m_drawMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh10m_drawMode(
+    QSSGMesh::Mesh *self,
+    QSSGMesh::Mesh::DrawMode value) {
+  self->m_drawMode = value;
+}
+
+//  reads the data member Winding QSSGMesh::Mesh::m_winding
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::Winding ritual_get_8QSSGMesh4Mesh9m_winding(
+    QSSGMesh::Mesh *self) {
+  return self->m_winding;
+}
+
+//  writes the data member Winding QSSGMesh::Mesh::m_winding
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh9m_winding(
+    QSSGMesh::Mesh *self,
+    QSSGMesh::Mesh::Winding value) {
+  self->m_winding = value;
+}
+
+//  reads the data member VertexBuffer QSSGMesh::Mesh::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::VertexBuffer *ritual_get_8QSSGMesh4Mesh14m_vertexBuffer(
+    QSSGMesh::Mesh *self) {
+  return &self->m_vertexBuffer;
+}
+
+//  writes the data member VertexBuffer QSSGMesh::Mesh::m_vertexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh14m_vertexBuffer(
+    QSSGMesh::Mesh *self,
+    const QSSGMesh::Mesh::VertexBuffer *value) {
+  self->m_vertexBuffer = *value;
+}
+
+//  reads the data member IndexBuffer QSSGMesh::Mesh::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::IndexBuffer *ritual_get_8QSSGMesh4Mesh13m_indexBuffer(
+    QSSGMesh::Mesh *self) {
+  return &self->m_indexBuffer;
+}
+
+//  writes the data member IndexBuffer QSSGMesh::Mesh::m_indexBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh13m_indexBuffer(
+    QSSGMesh::Mesh *self,
+    const QSSGMesh::Mesh::IndexBuffer *value) {
+  self->m_indexBuffer = *value;
+}
+
+//  reads the data member TargetBuffer QSSGMesh::Mesh::m_targetBuffer
+extern "C" Q_DECL_EXPORT
+QSSGMesh::Mesh::TargetBuffer *ritual_get_8QSSGMesh4Mesh14m_targetBuffer(
+    QSSGMesh::Mesh *self) {
+  return &self->m_targetBuffer;
+}
+
+//  writes the data member TargetBuffer QSSGMesh::Mesh::m_targetBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh14m_targetBuffer(
+    QSSGMesh::Mesh *self,
+    const QSSGMesh::Mesh::TargetBuffer *value) {
+  self->m_targetBuffer = *value;
+}
+
+//  reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
+extern "C" Q_DECL_EXPORT
+QList<QSSGMesh::Mesh::Subset> *ritual_get_8QSSGMesh4Mesh9m_subsets(
+    QSSGMesh::Mesh *self) {
+  return &self->m_subsets;
+}
+
+//  writes the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh4Mesh9m_subsets(
+    QSSGMesh::Mesh *self,
+    const QList<QSSGMesh::Mesh::Subset> *value) {
+  self->m_subsets = *value;
+}

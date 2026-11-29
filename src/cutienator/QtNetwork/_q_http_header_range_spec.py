@@ -38,8 +38,7 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QHttpHeaderRangeSpec that has a ritual and that
   Python can call so far, 4 names in all: 'isValid', '__rlshift__', '__eq__',
-  '__ne__'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,6 +110,18 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpHeaderRangeSpec:
+    """
+    Gives a new QHttpHeaderRangeSpec made by Qt's copy constructor: a C++
+    QHttpHeaderRangeSpec of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpHeaderRangeSpec(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpHeaderRangeSpec:
+    """As '__copy__': C++ copies a QHttpHeaderRangeSpec whole."""
+    return QHttpHeaderRangeSpec(self)
 
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
@@ -218,6 +229,44 @@ class QHttpHeaderRangeSpec(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpHeaderRangeSpec::QHttpHeaderRangeSpec()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaderrangespec.html#QHttpHeaderRangeSpec
+    """
+    #  QHttpHeaderRangeSpec::QHttpHeaderRangeSpec()
+    self._noteCreation(QHttpHeaderRangeSpec, lambda: Rituals.call(
+        'ritual_ZN20QHttpHeaderRangeSpecC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHttpHeaderRangeSpec) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpHeaderRangeSpec::QHttpHeaderRangeSpec(const QHttpHeaderRangeSpec
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaderrangespec.html#QHttpHeaderRangeSpec
+
+    Parameters
+    ----------
+
+    other : QHttpHeaderRangeSpec
+      Passed on as a value: Qt reads the C++ QHttpHeaderRangeSpec, which
+      stays Python's own.
+    """
+    #  QHttpHeaderRangeSpec::QHttpHeaderRangeSpec(const QHttpHeaderRangeSpec
+    #      &other)
+    self._noteCreation(QHttpHeaderRangeSpec, lambda: Rituals.call(
+        'ritual_ZN20QHttpHeaderRangeSpecC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

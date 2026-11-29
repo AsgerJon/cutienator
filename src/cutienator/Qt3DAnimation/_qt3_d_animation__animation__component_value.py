@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ComponentValue(CuteMixin, metaclass=MetaCute):
@@ -32,9 +38,11 @@ class ComponentValue(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DAnimation::Animation::ComponentValue yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DAnimation::Animation::ComponentValue yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::ComponentValue that Python can read are
+  attributes, 2 in all: 'componentIndex', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +91,14 @@ class ComponentValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::ComponentValue, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  componentIndex = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -90,9 +106,66 @@ class ComponentValue(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @componentIndex.GET
+  def _getComponentIndex(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    Qt3DAnimation::Animation::ComponentValue::componentIndex'.
+    """
+    #  reads the data member qsizetype
+    #      Qt3DAnimation::Animation::ComponentValue::componentIndex
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ComponentValue14componentInd'
+        'ex',
+    )
+
+  @value.GET
+  def _getValue(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::ComponentValue::value'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::ComponentValue::value
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation14ComponentValue5value',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @componentIndex.SET
+  def _setComponentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    Qt3DAnimation::Animation::ComponentValue::componentIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('componentIndex', value, int)
+    #  writes the data member qsizetype
+    #      Qt3DAnimation::Animation::ComponentValue::componentIndex
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ComponentValue14componentInd'
+        'ex',
+        value,
+    )
+
+  @value.SET
+  def _setValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::ComponentValue::value'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('value', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::ComponentValue::value
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation14ComponentValue5value', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +175,61 @@ class ComponentValue(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ComponentValue:
+    """
+    Gives a new Qt3DAnimation::Animation::ComponentValue made by Qt's copy
+    constructor: a C++ Qt3DAnimation::Animation::ComponentValue of its own,
+    which Python owns, holding what this one holds.
+    """
+    return ComponentValue(self)
+
+  def __deepcopy__(self, memo: dict) -> ComponentValue:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::ComponentValue whole."""
+    return ComponentValue(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ComponentValue::ComponentValue()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-componentvalue.html
+    """
+    #  Qt3DAnimation::Animation::ComponentValue::ComponentValue()
+    self._noteCreation(ComponentValue, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation14ComponentValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ComponentValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ComponentValue::ComponentValue(const
+    Qt3DAnimation::Animation::ComponentValue &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-componentvalue.html
+
+    Parameters
+    ----------
+
+    other : ComponentValue
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::ComponentValue, which stays Python's own.
+    """
+    #  Qt3DAnimation::Animation::ComponentValue::ComponentValue(const
+    #      Qt3DAnimation::Animation::ComponentValue &other)
+    self._noteCreation(ComponentValue, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation14ComponentValueC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

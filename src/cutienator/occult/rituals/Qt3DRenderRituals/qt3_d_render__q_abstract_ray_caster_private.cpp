@@ -133,3 +133,166 @@ void ritual_drop_Qt3DRender_QAbstractRayCasterPrivate__Qt3DRender_QAbstractRayCa
     Qt3DRender::QAbstractRayCaster::Hits *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/qraycasterhit.h>
+#include <QtCore/qpoint.h>
+#include <QtGui/qvectornd.h>
+#include <Qt3DRender/qlayer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member RayCasterType
+//      Qt3DRender::QAbstractRayCasterPrivate::m_rayCasterType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCasterPrivate::RayCasterType ritual_get_10Qt3DRender25QAbstractRayCasterPrivate15m_rayCasterType(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return self->m_rayCasterType;
+}
+
+//  writes the data member RayCasterType
+//      Qt3DRender::QAbstractRayCasterPrivate::m_rayCasterType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate15m_rayCasterType(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    Qt3DRender::QAbstractRayCasterPrivate::RayCasterType value) {
+  self->m_rayCasterType = value;
+}
+
+//  reads the data member QAbstractRayCaster::RunMode
+//      Qt3DRender::QAbstractRayCasterPrivate::m_runMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCaster::RunMode ritual_get_10Qt3DRender25QAbstractRayCasterPrivate9m_runMode(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return self->m_runMode;
+}
+
+//  writes the data member QAbstractRayCaster::RunMode
+//      Qt3DRender::QAbstractRayCasterPrivate::m_runMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate9m_runMode(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    Qt3DRender::QAbstractRayCaster::RunMode value) {
+  self->m_runMode = value;
+}
+
+//  reads the data member QAbstractRayCaster::Hits
+//      Qt3DRender::QAbstractRayCasterPrivate::m_hits
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRayCasterHit> *ritual_get_10Qt3DRender25QAbstractRayCasterPrivate6m_hits(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return &self->m_hits;
+}
+
+//  writes the data member QAbstractRayCaster::Hits
+//      Qt3DRender::QAbstractRayCasterPrivate::m_hits
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate6m_hits(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    const QList<Qt3DRender::QRayCasterHit> *value) {
+  self->m_hits = *value;
+}
+
+//  reads the data member QPoint
+//      Qt3DRender::QAbstractRayCasterPrivate::m_position
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_10Qt3DRender25QAbstractRayCasterPrivate10m_position(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPoint
+//      Qt3DRender::QAbstractRayCasterPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate10m_position(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    const QPoint *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::QAbstractRayCasterPrivate::m_origin
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender25QAbstractRayCasterPrivate8m_origin(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return &self->m_origin;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::QAbstractRayCasterPrivate::m_origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate8m_origin(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    const QVector3D *value) {
+  self->m_origin = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::QAbstractRayCasterPrivate::m_direction
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender25QAbstractRayCasterPrivate11m_direction(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return &self->m_direction;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::QAbstractRayCasterPrivate::m_direction
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate11m_direction(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    const QVector3D *value) {
+  self->m_direction = *value;
+}
+
+//  reads the data member float
+//      Qt3DRender::QAbstractRayCasterPrivate::m_length
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender25QAbstractRayCasterPrivate8m_length(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return self->m_length;
+}
+
+//  writes the data member float
+//      Qt3DRender::QAbstractRayCasterPrivate::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate8m_length(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    float value) {
+  self->m_length = value;
+}
+
+//  reads the data member QAbstractRayCaster::FilterMode
+//      Qt3DRender::QAbstractRayCasterPrivate::m_filterMode
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractRayCaster::FilterMode ritual_get_10Qt3DRender25QAbstractRayCasterPrivate12m_filterMode(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return self->m_filterMode;
+}
+
+//  writes the data member QAbstractRayCaster::FilterMode
+//      Qt3DRender::QAbstractRayCasterPrivate::m_filterMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate12m_filterMode(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    Qt3DRender::QAbstractRayCaster::FilterMode value) {
+  self->m_filterMode = value;
+}
+
+//  reads the data member QList<QLayer *>
+//      Qt3DRender::QAbstractRayCasterPrivate::m_layers
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QLayer *> *ritual_get_10Qt3DRender25QAbstractRayCasterPrivate8m_layers(
+    Qt3DRender::QAbstractRayCasterPrivate *self) {
+  return &self->m_layers;
+}
+
+//  writes the data member QList<QLayer *>
+//      Qt3DRender::QAbstractRayCasterPrivate::m_layers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QAbstractRayCasterPrivate8m_layers(
+    Qt3DRender::QAbstractRayCasterPrivate *self,
+    const QList<Qt3DRender::QLayer *> *value) {
+  self->m_layers = *value;
+}

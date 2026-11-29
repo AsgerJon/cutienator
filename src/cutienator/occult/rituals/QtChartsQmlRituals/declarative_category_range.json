@@ -27,6 +27,16 @@
     "ritual_ZN24DeclarativeCategoryRange5labelEv": ["text", "address"],
     "ritual_ZN24DeclarativeCategoryRange8setLabelERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_24DeclarativeCategoryRange10m_endValue": [
+      "double", "address"
+    ],
+    "ritual_set_24DeclarativeCategoryRange10m_endValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_24DeclarativeCategoryRange7m_label": ["text", "address"],
+    "ritual_set_24DeclarativeCategoryRange7m_label": [
+      "nothing", "address", "text"
     ]
   }
 }

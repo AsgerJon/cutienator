@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QAbstractMetaCallEvent
@@ -52,6 +54,8 @@ class QDBusSpyCallEvent(QAbstractMetaCallEvent):
   Every function of Qt's QDBusSpyCallEvent that has a ritual and that Python
   can call so far, 1 name in all: 'placeMetaCall'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QDBusSpyCallEvent that Python can read are
+  attributes, 2 in all: 'conn', 'msg'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,9 +66,9 @@ class QDBusSpyCallEvent(QAbstractMetaCallEvent):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QDBusSpyCallEvent.
+  3 of the 5 functions Qt declares: 2 leans on 'QDBusSpyCallEvent; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -110,6 +114,13 @@ class QDBusSpyCallEvent(QAbstractMetaCallEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusSpyCallEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  conn = Field()
+  msg = Field()
 
   #  Virtual Variables
 
@@ -117,9 +128,63 @@ class QDBusSpyCallEvent(QAbstractMetaCallEvent):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @conn.GET
+  def _getConn(self) -> QDBusConnection:
+    """
+    Reads Qt's data member 'QDBusConnection QDBusSpyCallEvent::conn' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDBusSpyCallEvent. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QDBusConnection QDBusSpyCallEvent::conn
+    address = self.uglySide.call('ritual_get_17QDBusSpyCallEvent4conn')
+    from . import QDBusConnection
+    return QDBusConnection._cuteInside(address, self)
+
+  @msg.GET
+  def _getMsg(self) -> QDBusMessage:
+    """
+    Reads Qt's data member 'QDBusMessage QDBusSpyCallEvent::msg' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDBusSpyCallEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDBusMessage QDBusSpyCallEvent::msg
+    address = self.uglySide.call('ritual_get_17QDBusSpyCallEvent3msg')
+    from . import QDBusMessage
+    return QDBusMessage._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @conn.SET
+  def _setConn(self, value: QDBusConnection) -> None:
+    """
+    Writes Qt's data member 'QDBusConnection QDBusSpyCallEvent::conn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusConnection
+    if not isinstance(value, QDBusConnection):
+      raise TypeException('conn', value, QDBusConnection)
+    #  writes the data member QDBusConnection QDBusSpyCallEvent::conn
+    self.uglySide.call(
+        'ritual_set_17QDBusSpyCallEvent4conn', self._valueOf(value),
+    )
+
+  @msg.SET
+  def _setMsg(self, value: QDBusMessage) -> None:
+    """
+    Writes Qt's data member 'QDBusMessage QDBusSpyCallEvent::msg'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDBusMessage
+    if not isinstance(value, QDBusMessage):
+      raise TypeException('msg', value, QDBusMessage)
+    #  writes the data member QDBusMessage QDBusSpyCallEvent::msg
+    self.uglySide.call(
+        'ritual_set_17QDBusSpyCallEvent3msg', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,15 +201,23 @@ class QDBusSpyCallEvent(QAbstractMetaCallEvent):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QDBusSpyCallEvent::QDBusSpyCallEvent(QDBusConnectionPrivate *cp,
-    const QDBusConnection &c, const QDBusMessage &msg)': leans on
-    'QDBusSpyCallEvent::~QDBusSpyCallEvent()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QDBusSpyCallEvent::QDBusSpyCallEvent(QDBusConnectionPrivate *cp,
+      const QDBusConnection &c, const QDBusMessage &msg)': leans on
+      'QDBusSpyCallEvent::~QDBusSpyCallEvent()', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QDBusSpyCallEvent::QDBusSpyCallEvent(const QDBusSpyCallEvent
+      &other)': leans on 'QDBusSpyCallEvent::~QDBusSpyCallEvent()', which
+      Qt's source does not mark for use from outside Qt and has no code for
+      that could be taken.
     """
     raise NotImplementedError(
         "'QDBusSpyCallEvent.__init__' has no cute function yet. Qt's "
         "'QDBusSpyCallEvent::QDBusSpyCallEvent(QDBusConnectionPrivate *cp, "
         "const QDBusConnection &c, const QDBusMessage &msg)': leans on "
+        "'QDBusSpyCallEvent::~QDBusSpyCallEvent()', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'QDBusSpyCallEvent::QDBusSpyCallEvent(const "
+        "QDBusSpyCallEvent &other)': leans on "
         "'QDBusSpyCallEvent::~QDBusSpyCallEvent()', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "
         "taken.")

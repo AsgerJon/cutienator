@@ -1473,3 +1473,160 @@ bool ritual_take_QGraphsInputHandler(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  reads the data member QtGraphs3D::DragMode
+//      QGraphsInputHandler::m_dragMode
+extern "C" Q_DECL_EXPORT
+QtGraphs3D::DragMode ritual_get_19QGraphsInputHandler10m_dragMode(
+    QGraphsInputHandler *self) {
+  return self->m_dragMode;
+}
+
+//  writes the data member QtGraphs3D::DragMode
+//      QGraphsInputHandler::m_dragMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler10m_dragMode(
+    QGraphsInputHandler *self,
+    QtGraphs3D::DragMode value) {
+  self->m_dragMode = value;
+}
+
+//  reads the data member QPoint QGraphsInputHandler::m_pendingPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QGraphsInputHandler14m_pendingPoint(
+    QGraphsInputHandler *self) {
+  return &self->m_pendingPoint;
+}
+
+//  writes the data member QPoint QGraphsInputHandler::m_pendingPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler14m_pendingPoint(
+    QGraphsInputHandler *self,
+    const QPoint *value) {
+  self->m_pendingPoint = *value;
+}
+
+//  reads the data member qreal QGraphsInputHandler::m_pinchDiff
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QGraphsInputHandler11m_pinchDiff(
+    QGraphsInputHandler *self) {
+  return self->m_pinchDiff;
+}
+
+//  writes the data member qreal QGraphsInputHandler::m_pinchDiff
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler11m_pinchDiff(
+    QGraphsInputHandler *self,
+    qreal value) {
+  self->m_pinchDiff = value;
+}
+
+//  reads the data member QQuickTapHandler *
+//      QGraphsInputHandler::m_tapHandler
+extern "C" Q_DECL_EXPORT
+QQuickTapHandler *ritual_get_19QGraphsInputHandler12m_tapHandler(
+    QGraphsInputHandler *self) {
+  return self->m_tapHandler;
+}
+
+//  writes the data member QQuickTapHandler *
+//      QGraphsInputHandler::m_tapHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler12m_tapHandler(
+    QGraphsInputHandler *self,
+    QQuickTapHandler *value) {
+  self->m_tapHandler = value;
+}
+
+//  reads the data member QQuickPinchHandler *
+//      QGraphsInputHandler::m_pinchHandler
+extern "C" Q_DECL_EXPORT
+QQuickPinchHandler *ritual_get_19QGraphsInputHandler14m_pinchHandler(
+    QGraphsInputHandler *self) {
+  return self->m_pinchHandler;
+}
+
+//  writes the data member QQuickPinchHandler *
+//      QGraphsInputHandler::m_pinchHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler14m_pinchHandler(
+    QGraphsInputHandler *self,
+    QQuickPinchHandler *value) {
+  self->m_pinchHandler = value;
+}
+
+//  reads the data member QQuickWheelHandler *
+//      QGraphsInputHandler::m_wheelHandler
+extern "C" Q_DECL_EXPORT
+QQuickWheelHandler *ritual_get_19QGraphsInputHandler14m_wheelHandler(
+    QGraphsInputHandler *self) {
+  return self->m_wheelHandler;
+}
+
+//  writes the data member QQuickWheelHandler *
+//      QGraphsInputHandler::m_wheelHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler14m_wheelHandler(
+    QGraphsInputHandler *self,
+    QQuickWheelHandler *value) {
+  self->m_wheelHandler = value;
+}
+
+//  reads the data member QQuickDragHandler *
+//      QGraphsInputHandler::m_dragHandler
+extern "C" Q_DECL_EXPORT
+QQuickDragHandler *ritual_get_19QGraphsInputHandler13m_dragHandler(
+    QGraphsInputHandler *self) {
+  return self->m_dragHandler;
+}
+
+//  writes the data member QQuickDragHandler *
+//      QGraphsInputHandler::m_dragHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler13m_dragHandler(
+    QGraphsInputHandler *self,
+    QQuickDragHandler *value) {
+  self->m_dragHandler = value;
+}
+
+//  reads the data member QQuickDragHandler *
+//      QGraphsInputHandler::m_panHandler
+extern "C" Q_DECL_EXPORT
+QQuickDragHandler *ritual_get_19QGraphsInputHandler12m_panHandler(
+    QGraphsInputHandler *self) {
+  return self->m_panHandler;
+}
+
+//  writes the data member QQuickDragHandler *
+//      QGraphsInputHandler::m_panHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler12m_panHandler(
+    QGraphsInputHandler *self,
+    QQuickDragHandler *value) {
+  self->m_panHandler = value;
+}
+
+//  reads the data member QQuickGraphsItem *
+//      QGraphsInputHandler::m_graphsItem
+extern "C" Q_DECL_EXPORT
+QQuickGraphsItem *ritual_get_19QGraphsInputHandler12m_graphsItem(
+    QGraphsInputHandler *self) {
+  return self->m_graphsItem;
+}
+
+//  writes the data member QQuickGraphsItem *
+//      QGraphsInputHandler::m_graphsItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QGraphsInputHandler12m_graphsItem(
+    QGraphsInputHandler *self,
+    QQuickGraphsItem *value) {
+  self->m_graphsItem = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

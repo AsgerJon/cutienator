@@ -56,3 +56,53 @@ void ritual_ZN10QByteArray16FromBase64ResultD1Ev(
     QByteArray::FromBase64Result *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QByteArray::FromBase64Result::FromBase64Result()
+extern "C" Q_DECL_EXPORT
+QByteArray::FromBase64Result *ritual_ZN10QByteArray16FromBase64ResultC1Ev() {
+  return new QByteArray::FromBase64Result();
+}
+
+//  QByteArray::FromBase64Result::FromBase64Result(const
+//      QByteArray::FromBase64Result &other)
+extern "C" Q_DECL_EXPORT
+QByteArray::FromBase64Result *ritual_ZN10QByteArray16FromBase64ResultC1ERKS0_(
+    const QByteArray::FromBase64Result *other) {
+  return new QByteArray::FromBase64Result(*other);
+}
+
+//  reads the data member QByteArray QByteArray::FromBase64Result::decoded
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10QByteArray16FromBase64Result7decoded(
+    QByteArray::FromBase64Result *self) {
+  return &self->decoded;
+}
+
+//  writes the data member QByteArray QByteArray::FromBase64Result::decoded
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QByteArray16FromBase64Result7decoded(
+    QByteArray::FromBase64Result *self,
+    const QByteArray *value) {
+  self->decoded = *value;
+}
+
+//  reads the data member QByteArray::Base64DecodingStatus
+//      QByteArray::FromBase64Result::decodingStatus
+extern "C" Q_DECL_EXPORT
+QByteArray::Base64DecodingStatus ritual_get_10QByteArray16FromBase64Result14decodingStatus(
+    QByteArray::FromBase64Result *self) {
+  return self->decodingStatus;
+}
+
+//  writes the data member QByteArray::Base64DecodingStatus
+//      QByteArray::FromBase64Result::decodingStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QByteArray16FromBase64Result14decodingStatus(
+    QByteArray::FromBase64Result *self,
+    QByteArray::Base64DecodingStatus value) {
+  self->decodingStatus = value;
+}

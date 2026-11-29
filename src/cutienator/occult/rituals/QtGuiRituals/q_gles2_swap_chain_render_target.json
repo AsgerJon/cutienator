@@ -35,6 +35,10 @@
     ],
     "ritual_own_ZNK27QGles2SwapChainRenderTarget11sampleCountEv": [
       "int", "address"
+    ],
+    "ritual_get_27QGles2SwapChainRenderTarget1d": ["address", "address"],
+    "ritual_set_27QGles2SwapChainRenderTarget1d": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -173,3 +173,108 @@ void ritual_ZN22QToolBarAreaLayoutLineD1Ev(QToolBarAreaLayoutLine *self) {
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+#include <QtCore/qrect.h>
+#include <QtCore/qlist.h>
+
+//  QToolBarAreaLayoutLine::QToolBarAreaLayoutLine(const
+//      QToolBarAreaLayoutLine &other)
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayoutLine *ritual_ZN22QToolBarAreaLayoutLineC1ERKS_(
+    const QToolBarAreaLayoutLine *other) {
+  return new QToolBarAreaLayoutLine(*other);
+}
+
+//  reads the data member QRect QToolBarAreaLayoutLine::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QToolBarAreaLayoutLine4rect(
+    QToolBarAreaLayoutLine *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QToolBarAreaLayoutLine::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutLine4rect(
+    QToolBarAreaLayoutLine *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member Qt::Orientation QToolBarAreaLayoutLine::o
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QToolBarAreaLayoutLine1o(
+    QToolBarAreaLayoutLine *self) {
+  return self->o;
+}
+
+//  writes the data member Qt::Orientation QToolBarAreaLayoutLine::o
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutLine1o(
+    QToolBarAreaLayoutLine *self,
+    Qt::Orientation value) {
+  self->o = value;
+}
+
+//  reads the data member QList<QToolBarAreaLayoutItem>
+//      QToolBarAreaLayoutLine::toolBarItems
+extern "C" Q_DECL_EXPORT
+QList<QToolBarAreaLayoutItem> *ritual_get_22QToolBarAreaLayoutLine12toolBarItems(
+    QToolBarAreaLayoutLine *self) {
+  return &self->toolBarItems;
+}
+
+//  writes the data member QList<QToolBarAreaLayoutItem>
+//      QToolBarAreaLayoutLine::toolBarItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutLine12toolBarItems(
+    QToolBarAreaLayoutLine *self,
+    const QList<QToolBarAreaLayoutItem> *value) {
+  self->toolBarItems = *value;
+}
+
+//  QList<QToolBarAreaLayoutLine>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QToolBarAreaLayoutLine> *ritual_list_make_QToolBarAreaLayoutLine() {
+  return new QList<QToolBarAreaLayoutLine>();
+}
+
+//  void QList<QToolBarAreaLayoutLine>::append(const QToolBarAreaLayoutLine
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QToolBarAreaLayoutLine(
+    QList<QToolBarAreaLayoutLine> *self,
+    const QToolBarAreaLayoutLine *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QToolBarAreaLayoutLine>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QToolBarAreaLayoutLine(
+    const QList<QToolBarAreaLayoutLine> *self) {
+  return self->size();
+}
+
+//  const QToolBarAreaLayoutLine &QList<QToolBarAreaLayoutLine>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayoutLine *ritual_list_at_QToolBarAreaLayoutLine(
+    const QList<QToolBarAreaLayoutLine> *self,
+    long long index) {
+  return new QToolBarAreaLayoutLine(self->at(index));
+}
+
+//  QList<QToolBarAreaLayoutLine>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QToolBarAreaLayoutLine(
+    QList<QToolBarAreaLayoutLine> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

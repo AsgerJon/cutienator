@@ -13,6 +13,14 @@
     ],
     "ritual_ZN27QQuickGraphicsDevicePrivateC1Ev": ["address"],
     "ritual_ZN27QQuickGraphicsDevicePrivateC1ERKS_": ["address", "address"],
-    "ritual_ZN27QQuickGraphicsDevicePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQuickGraphicsDevicePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_27QQuickGraphicsDevicePrivate3ref": ["address", "address"],
+    "ritual_set_27QQuickGraphicsDevicePrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickGraphicsDevicePrivate4type": ["int", "address"],
+    "ritual_set_27QQuickGraphicsDevicePrivate4type": [
+      "nothing", "address", "int"
+    ]
   }
 }

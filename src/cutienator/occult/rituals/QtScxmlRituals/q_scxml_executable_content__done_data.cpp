@@ -19,3 +19,71 @@ void ritual_ZN23QScxmlExecutableContent8DoneDataD1Ev(
     QScxmlExecutableContent::DoneData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::DoneData::DoneData()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::DoneData *ritual_ZN23QScxmlExecutableContent8DoneDataC1Ev() {
+  return new QScxmlExecutableContent::DoneData();
+}
+
+//  QScxmlExecutableContent::DoneData::DoneData(const
+//      QScxmlExecutableContent::DoneData &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::DoneData *ritual_ZN23QScxmlExecutableContent8DoneDataC1ERKS0_(
+    const QScxmlExecutableContent::DoneData *other) {
+  return new QScxmlExecutableContent::DoneData(*other);
+}
+
+//  reads the data member StringId
+//      QScxmlExecutableContent::DoneData::location
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StringId ritual_get_23QScxmlExecutableContent8DoneData8location(
+    QScxmlExecutableContent::DoneData *self) {
+  return self->location;
+}
+
+//  writes the data member StringId
+//      QScxmlExecutableContent::DoneData::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent8DoneData8location(
+    QScxmlExecutableContent::DoneData *self,
+    QScxmlExecutableContent::StringId value) {
+  self->location = value;
+}
+
+//  reads the data member StringId
+//      QScxmlExecutableContent::DoneData::contents
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StringId ritual_get_23QScxmlExecutableContent8DoneData8contents(
+    QScxmlExecutableContent::DoneData *self) {
+  return self->contents;
+}
+
+//  writes the data member StringId
+//      QScxmlExecutableContent::DoneData::contents
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent8DoneData8contents(
+    QScxmlExecutableContent::DoneData *self,
+    QScxmlExecutableContent::StringId value) {
+  self->contents = value;
+}
+
+//  reads the data member EvaluatorId QScxmlExecutableContent::DoneData::expr
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::EvaluatorId ritual_get_23QScxmlExecutableContent8DoneData4expr(
+    QScxmlExecutableContent::DoneData *self) {
+  return self->expr;
+}
+
+//  writes the data member EvaluatorId
+//      QScxmlExecutableContent::DoneData::expr
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent8DoneData4expr(
+    QScxmlExecutableContent::DoneData *self,
+    QScxmlExecutableContent::EvaluatorId value) {
+  self->expr = value;
+}

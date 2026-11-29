@@ -75,3 +75,62 @@ void ritual_ZN11QMetaObject10Connection4swapERS0_(
     QMetaObject::Connection *other) {
   self->swap(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member void * QMetaObject::Connection::d_ptr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_11QMetaObject10Connection5d_ptr(
+    QMetaObject::Connection *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member void * QMetaObject::Connection::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QMetaObject10Connection5d_ptr(
+    QMetaObject::Connection *self,
+    void *value) {
+  self->d_ptr = value;
+}
+
+//  QList<QMetaObject::Connection>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMetaObject::Connection> *ritual_list_make_QMetaObject__Connection() {
+  return new QList<QMetaObject::Connection>();
+}
+
+//  void QList<QMetaObject::Connection>::append(const QMetaObject::Connection
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMetaObject__Connection(
+    QList<QMetaObject::Connection> *self,
+    const QMetaObject::Connection *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMetaObject::Connection>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMetaObject__Connection(
+    const QList<QMetaObject::Connection> *self) {
+  return self->size();
+}
+
+//  const QMetaObject::Connection
+//      &QList<QMetaObject::Connection>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_list_at_QMetaObject__Connection(
+    const QList<QMetaObject::Connection> *self,
+    long long index) {
+  return new QMetaObject::Connection(self->at(index));
+}
+
+//  QList<QMetaObject::Connection>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMetaObject__Connection(
+    QList<QMetaObject::Connection> *self) {
+  delete self;
+}

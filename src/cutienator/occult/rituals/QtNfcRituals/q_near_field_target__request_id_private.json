@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN16QNearFieldTarget16RequestIdPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QNearFieldTarget16RequestIdPrivateC1Ev": ["address"],
+    "ritual_ZN16QNearFieldTarget16RequestIdPrivateC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

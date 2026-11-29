@@ -407,3 +407,45 @@ bool ritual_take_QtWayland_IviSurfaceIntegration(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  reads the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::IviSurfaceIntegration::m_item
+extern "C" Q_DECL_EXPORT
+QWaylandQuickShellSurfaceItem *ritual_get_9QtWayland21IviSurfaceIntegration6m_item(
+    QtWayland::IviSurfaceIntegration *self) {
+  return self->m_item;
+}
+
+//  writes the data member QWaylandQuickShellSurfaceItem *
+//      QtWayland::IviSurfaceIntegration::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland21IviSurfaceIntegration6m_item(
+    QtWayland::IviSurfaceIntegration *self,
+    QWaylandQuickShellSurfaceItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QWaylandIviSurface *
+//      QtWayland::IviSurfaceIntegration::m_shellSurface
+extern "C" Q_DECL_EXPORT
+QWaylandIviSurface *ritual_get_9QtWayland21IviSurfaceIntegration14m_shellSurface(
+    QtWayland::IviSurfaceIntegration *self) {
+  return self->m_shellSurface;
+}
+
+//  writes the data member QWaylandIviSurface *
+//      QtWayland::IviSurfaceIntegration::m_shellSurface
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtWayland21IviSurfaceIntegration14m_shellSurface(
+    QtWayland::IviSurfaceIntegration *self,
+    QWaylandIviSurface *value) {
+  self->m_shellSurface = value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

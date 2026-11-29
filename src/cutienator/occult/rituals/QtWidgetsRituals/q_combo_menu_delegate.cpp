@@ -905,3 +905,41 @@ bool ritual_own_ZN18QComboMenuDelegate11editorEventEP6QEventP18QAbstractItemMode
 
 #endif  // QT_CONFIG(combobox)
 #endif  // QT_CONFIG(combobox)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(combobox)
+#if QT_CONFIG(combobox)
+
+//  reads the data member QComboBox * QComboMenuDelegate::mCombo
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_18QComboMenuDelegate6mCombo(QComboMenuDelegate *self) {
+  return self->mCombo;
+}
+
+//  writes the data member QComboBox * QComboMenuDelegate::mCombo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QComboMenuDelegate6mCombo(
+    QComboMenuDelegate *self,
+    QComboBox *value) {
+  self->mCombo = value;
+}
+
+//  reads the data member int QComboMenuDelegate::pressedIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QComboMenuDelegate12pressedIndex(QComboMenuDelegate *self) {
+  return self->pressedIndex;
+}
+
+//  writes the data member int QComboMenuDelegate::pressedIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QComboMenuDelegate12pressedIndex(
+    QComboMenuDelegate *self,
+    int value) {
+  self->pressedIndex = value;
+}
+
+#endif  // QT_CONFIG(combobox)
+#endif  // QT_CONFIG(combobox)

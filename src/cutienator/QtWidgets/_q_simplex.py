@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
   'setObjective', 'dumpMatrix', 'valueAt', 'setValueAt', 'clearRow',
   'clearColumns', 'combineRows', 'findPivotColumn', 'pivotRowForColumn',
   'reducedRowEchelon', 'iterate', 'clearDataStructures', 'solveMaxHelper',
-  'collectResults'. It can be made from Python, in 1 way; see '__init__'.
+  'collectResults'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QSimplex that Python can read are attributes, 6 in
+  all: 'constraints', 'variables', 'objective', 'rows', 'columns',
+  'firstArtificial'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +103,17 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSimplex, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  constraints = Field()
+  variables = Field()
+  objective = Field()
+  rows = Field()
+  columns = Field()
+  firstArtificial = Field()
 
   #  Virtual Variables
 
@@ -105,9 +121,151 @@ class QSimplex(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @constraints.GET
+  def _getConstraints(self) -> QList[QSimplexConstraint]:
+    """
+    Reads Qt's data member 'QList<QSimplexConstraint *>
+    QSimplex::constraints' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSimplex. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<QSimplexConstraint *>
+    #      QSimplex::constraints
+    address = self.uglySide.call('ritual_get_8QSimplex11constraints')
+    from . import QSimplexConstraint
+    return QList[QSimplexConstraint]._cuteInside(address, self)
+
+  @variables.GET
+  def _getVariables(self) -> QList[QSimplexVariable]:
+    """
+    Reads Qt's data member 'QList<QSimplexVariable *> QSimplex::variables' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSimplex. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QSimplexVariable *> QSimplex::variables
+    address = self.uglySide.call('ritual_get_8QSimplex9variables')
+    from . import QSimplexVariable
+    return QList[QSimplexVariable]._cuteInside(address, self)
+
+  @objective.GET
+  def _getObjective(self) -> Optional[QSimplexConstraint]:
+    """
+    Reads Qt's data member 'QSimplexConstraint * QSimplex::objective'.
+    """
+    #  reads the data member QSimplexConstraint * QSimplex::objective
+    address = self.uglySide.call('ritual_get_8QSimplex9objective')
+    from . import QSimplexConstraint
+    return QSimplexConstraint._cuteAt(address)
+
+  @rows.GET
+  def _getRows(self) -> int:
+    """
+    Reads Qt's data member 'int QSimplex::rows'.
+    """
+    #  reads the data member int QSimplex::rows
+    return self.uglySide.call('ritual_get_8QSimplex4rows')
+
+  @columns.GET
+  def _getColumns(self) -> int:
+    """
+    Reads Qt's data member 'int QSimplex::columns'.
+    """
+    #  reads the data member int QSimplex::columns
+    return self.uglySide.call('ritual_get_8QSimplex7columns')
+
+  @firstArtificial.GET
+  def _getFirstArtificial(self) -> int:
+    """
+    Reads Qt's data member 'int QSimplex::firstArtificial'.
+    """
+    #  reads the data member int QSimplex::firstArtificial
+    return self.uglySide.call('ritual_get_8QSimplex15firstArtificial')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @constraints.SET
+  def _setConstraints(self, value: QList[QSimplexConstraint]) -> None:
+    """
+    Writes Qt's data member 'QList<QSimplexConstraint *>
+    QSimplex::constraints'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSimplexConstraint
+    if isinstance(value, (list, tuple)):
+      value = QList[QSimplexConstraint](value)
+    if not isinstance(value, QList[QSimplexConstraint]):
+      raise TypeException('constraints', value, QList[QSimplexConstraint])
+    #  writes the data member QList<QSimplexConstraint *>
+    #      QSimplex::constraints
+    self.uglySide.call(
+        'ritual_set_8QSimplex11constraints', self._valueOf(value),
+    )
+
+  @variables.SET
+  def _setVariables(self, value: QList[QSimplexVariable]) -> None:
+    """
+    Writes Qt's data member 'QList<QSimplexVariable *> QSimplex::variables'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSimplexVariable
+    if isinstance(value, (list, tuple)):
+      value = QList[QSimplexVariable](value)
+    if not isinstance(value, QList[QSimplexVariable]):
+      raise TypeException('variables', value, QList[QSimplexVariable])
+    #  writes the data member QList<QSimplexVariable *> QSimplex::variables
+    self.uglySide.call(
+        'ritual_set_8QSimplex9variables', self._valueOf(value),
+    )
+
+  @objective.SET
+  def _setObjective(self, value: QSimplexConstraint) -> None:
+    """
+    Writes Qt's data member 'QSimplexConstraint * QSimplex::objective'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSimplexConstraint
+    if not isinstance(value, (QSimplexConstraint, NoneType)):
+      raise TypeException('objective', value, QSimplexConstraint, NoneType)
+    #  writes the data member QSimplexConstraint * QSimplex::objective
+    self.uglySide.call(
+        'ritual_set_8QSimplex9objective', self._addressOf(value),
+    )
+
+  @rows.SET
+  def _setRows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSimplex::rows'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rows', value, int)
+    #  writes the data member int QSimplex::rows
+    self.uglySide.call('ritual_set_8QSimplex4rows', value)
+
+  @columns.SET
+  def _setColumns(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSimplex::columns'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('columns', value, int)
+    #  writes the data member int QSimplex::columns
+    self.uglySide.call('ritual_set_8QSimplex7columns', value)
+
+  @firstArtificial.SET
+  def _setFirstArtificial(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSimplex::firstArtificial'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('firstArtificial', value, int)
+    #  writes the data member int QSimplex::firstArtificial
+    self.uglySide.call('ritual_set_8QSimplex15firstArtificial', value)
 
   @overload(QList[QSimplexConstraint])
   def setConstraints(self, constraints: QList[QSimplexConstraint]) -> bool:

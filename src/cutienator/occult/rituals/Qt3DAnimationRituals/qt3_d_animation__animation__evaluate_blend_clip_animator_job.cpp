@@ -269,3 +269,24 @@ void ritual_drop_Qt3DAnimation_Animation_EvaluateBlendClipAnimatorJob__Qt3DAnima
     Qt3DAnimation::Animation::HBlendedClipAnimator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Handler *
+//      Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::m_handler
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Handler *ritual_get_13Qt3DAnimation9Animation28EvaluateBlendClipAnimatorJob9m_handler(
+    Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob *self) {
+  return self->m_handler;
+}
+
+//  writes the data member Handler *
+//      Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob::m_handler
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation28EvaluateBlendClipAnimatorJob9m_handler(
+    Qt3DAnimation::Animation::EvaluateBlendClipAnimatorJob *self,
+    Qt3DAnimation::Animation::Handler *value) {
+  self->m_handler = value;
+}

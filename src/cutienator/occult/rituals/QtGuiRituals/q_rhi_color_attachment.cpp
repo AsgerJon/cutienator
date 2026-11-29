@@ -151,3 +151,136 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QRhiColorAttachmentD1Ev(QRhiColorAttachment *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiColorAttachment::QRhiColorAttachment(const QRhiColorAttachment
+//      &other)
+extern "C" Q_DECL_EXPORT
+QRhiColorAttachment *ritual_ZN19QRhiColorAttachmentC1ERKS_(
+    const QRhiColorAttachment *other) {
+  return new QRhiColorAttachment(*other);
+}
+
+//  reads the data member QRhiTexture * QRhiColorAttachment::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_19QRhiColorAttachment9m_texture(
+    QRhiColorAttachment *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture * QRhiColorAttachment::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment9m_texture(
+    QRhiColorAttachment *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QRhiColorAttachment::m_renderBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_19QRhiColorAttachment14m_renderBuffer(
+    QRhiColorAttachment *self) {
+  return self->m_renderBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QRhiColorAttachment::m_renderBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment14m_renderBuffer(
+    QRhiColorAttachment *self,
+    QRhiRenderBuffer *value) {
+  self->m_renderBuffer = value;
+}
+
+//  reads the data member int QRhiColorAttachment::m_layer
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QRhiColorAttachment7m_layer(QRhiColorAttachment *self) {
+  return self->m_layer;
+}
+
+//  writes the data member int QRhiColorAttachment::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment7m_layer(
+    QRhiColorAttachment *self,
+    int value) {
+  self->m_layer = value;
+}
+
+//  reads the data member int QRhiColorAttachment::m_level
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QRhiColorAttachment7m_level(QRhiColorAttachment *self) {
+  return self->m_level;
+}
+
+//  writes the data member int QRhiColorAttachment::m_level
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment7m_level(
+    QRhiColorAttachment *self,
+    int value) {
+  self->m_level = value;
+}
+
+//  reads the data member QRhiTexture * QRhiColorAttachment::m_resolveTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_19QRhiColorAttachment16m_resolveTexture(
+    QRhiColorAttachment *self) {
+  return self->m_resolveTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QRhiColorAttachment::m_resolveTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment16m_resolveTexture(
+    QRhiColorAttachment *self,
+    QRhiTexture *value) {
+  self->m_resolveTexture = value;
+}
+
+//  reads the data member int QRhiColorAttachment::m_resolveLayer
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QRhiColorAttachment14m_resolveLayer(
+    QRhiColorAttachment *self) {
+  return self->m_resolveLayer;
+}
+
+//  writes the data member int QRhiColorAttachment::m_resolveLayer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment14m_resolveLayer(
+    QRhiColorAttachment *self,
+    int value) {
+  self->m_resolveLayer = value;
+}
+
+//  reads the data member int QRhiColorAttachment::m_resolveLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QRhiColorAttachment14m_resolveLevel(
+    QRhiColorAttachment *self) {
+  return self->m_resolveLevel;
+}
+
+//  writes the data member int QRhiColorAttachment::m_resolveLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment14m_resolveLevel(
+    QRhiColorAttachment *self,
+    int value) {
+  self->m_resolveLevel = value;
+}
+
+//  reads the data member int QRhiColorAttachment::m_multiViewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QRhiColorAttachment16m_multiViewCount(
+    QRhiColorAttachment *self) {
+  return self->m_multiViewCount;
+}
+
+//  writes the data member int QRhiColorAttachment::m_multiViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QRhiColorAttachment16m_multiViewCount(
+    QRhiColorAttachment *self,
+    int value) {
+  self->m_multiViewCount = value;
+}

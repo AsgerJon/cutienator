@@ -40,3 +40,139 @@ void ritual_ZN22QStyleOptionToolButtonD1Ev(QStyleOptionToolButton *self) {
 }
 
 #endif  // QT_CONFIG(toolbutton)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbutton)
+#include <QtGui/qicon.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qpoint.h>
+#include <QtGui/qfont.h>
+
+//  reads the data member ToolButtonFeatures QStyleOptionToolButton::features
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QStyleOptionToolButton8features(
+    QStyleOptionToolButton *self) {
+  return static_cast<int>(self->features.toInt());
+}
+
+//  writes the data member ToolButtonFeatures
+//      QStyleOptionToolButton::features
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton8features(
+    QStyleOptionToolButton *self,
+    int value) {
+  self->features = QFlags<QStyleOptionToolButton::ToolButtonFeature>::fromInt(value);
+}
+
+//  reads the data member QIcon QStyleOptionToolButton::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_22QStyleOptionToolButton4icon(
+    QStyleOptionToolButton *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QStyleOptionToolButton::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton4icon(
+    QStyleOptionToolButton *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QSize QStyleOptionToolButton::iconSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QStyleOptionToolButton8iconSize(
+    QStyleOptionToolButton *self) {
+  return &self->iconSize;
+}
+
+//  writes the data member QSize QStyleOptionToolButton::iconSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton8iconSize(
+    QStyleOptionToolButton *self,
+    const QSize *value) {
+  self->iconSize = *value;
+}
+
+//  reads the data member QString QStyleOptionToolButton::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QStyleOptionToolButton4text(
+    QStyleOptionToolButton *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QStyleOptionToolButton::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton4text(
+    QStyleOptionToolButton *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member Qt::ArrowType QStyleOptionToolButton::arrowType
+extern "C" Q_DECL_EXPORT
+Qt::ArrowType ritual_get_22QStyleOptionToolButton9arrowType(
+    QStyleOptionToolButton *self) {
+  return self->arrowType;
+}
+
+//  writes the data member Qt::ArrowType QStyleOptionToolButton::arrowType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton9arrowType(
+    QStyleOptionToolButton *self,
+    Qt::ArrowType value) {
+  self->arrowType = value;
+}
+
+//  reads the data member Qt::ToolButtonStyle
+//      QStyleOptionToolButton::toolButtonStyle
+extern "C" Q_DECL_EXPORT
+Qt::ToolButtonStyle ritual_get_22QStyleOptionToolButton15toolButtonStyle(
+    QStyleOptionToolButton *self) {
+  return self->toolButtonStyle;
+}
+
+//  writes the data member Qt::ToolButtonStyle
+//      QStyleOptionToolButton::toolButtonStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton15toolButtonStyle(
+    QStyleOptionToolButton *self,
+    Qt::ToolButtonStyle value) {
+  self->toolButtonStyle = value;
+}
+
+//  reads the data member QPoint QStyleOptionToolButton::pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_22QStyleOptionToolButton3pos(
+    QStyleOptionToolButton *self) {
+  return &self->pos;
+}
+
+//  writes the data member QPoint QStyleOptionToolButton::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton3pos(
+    QStyleOptionToolButton *self,
+    const QPoint *value) {
+  self->pos = *value;
+}
+
+//  reads the data member QFont QStyleOptionToolButton::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_22QStyleOptionToolButton4font(
+    QStyleOptionToolButton *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QStyleOptionToolButton::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionToolButton4font(
+    QStyleOptionToolButton *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+#endif  // QT_CONFIG(toolbutton)

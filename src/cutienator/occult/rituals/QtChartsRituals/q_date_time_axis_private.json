@@ -63,6 +63,22 @@
     "ritual_own_ZN20QDateTimeAxisPrivate3maxEv": ["double", "address"],
     "ritual_own_ZN20QDateTimeAxisPrivate8setRangeEdd": [
       "nothing", "address", "double", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate5m_min": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate5m_min": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate5m_max": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate5m_max": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate11m_tickCount": ["int", "address"],
+    "ritual_set_20QDateTimeAxisPrivate11m_tickCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate8m_format": ["text", "address"],
+    "ritual_set_20QDateTimeAxisPrivate8m_format": [
+      "nothing", "address", "text"
     ]
   }
 }

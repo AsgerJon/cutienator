@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -51,7 +53,9 @@ class AutofillPopupEventFilter(QObject):
   Every function of Qt's QtWebEngineCore::AutofillPopupEventFilter that has a
   ritual and that Python can call so far, 2 names in all: 'metaObject',
   'eventFilter'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's
+  QtWebEngineCore::AutofillPopupEventFilter that Python can read are
+  attributes, 1 in all: 'm_manager'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,6 +65,9 @@ class AutofillPopupEventFilter(QObject):
   - Qt's 'int
     QtWebEngineCore::AutofillPopupEventFilter::qt_metacall(QMetaObject::Call
     a0, int a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member QtWebEngineCore::AutofillPopupController *
+    QtWebEngineCore::AutofillPopupEventFilter::m_controller': gives
+    'QtWebEngineCore::AutofillPopupController', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -105,12 +112,32 @@ class AutofillPopupEventFilter(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWebEngineCore::AutofillPopupEventFilter, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.GET
+  def _getM_manager(self) -> Optional[QtWebEngineCore.UIDelegatesManager]:
+    """
+    Reads Qt's data member 'QtWebEngineCore::UIDelegatesManager *
+    QtWebEngineCore::AutofillPopupEventFilter::m_manager'.
+    """
+    #  reads the data member UIDelegatesManager *
+    #      QtWebEngineCore::AutofillPopupEventFilter::m_manager
+    address = self.uglySide.call(
+        'ritual_get_15QtWebEngineCore24AutofillPopupEventFilter9m_manager',
+    )
+    return QtWebEngineCore.UIDelegatesManager._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -139,6 +166,23 @@ class AutofillPopupEventFilter(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(self, value: QtWebEngineCore.UIDelegatesManager) -> None:
+    """
+    Writes Qt's data member 'QtWebEngineCore::UIDelegatesManager *
+    QtWebEngineCore::AutofillPopupEventFilter::m_manager'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtWebEngineCore.UIDelegatesManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, QtWebEngineCore.UIDelegatesManager, NoneType)
+    #  writes the data member UIDelegatesManager *
+    #      QtWebEngineCore::AutofillPopupEventFilter::m_manager
+    self.uglySide.call(
+        'ritual_set_15QtWebEngineCore24AutofillPopupEventFilter9m_manager',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

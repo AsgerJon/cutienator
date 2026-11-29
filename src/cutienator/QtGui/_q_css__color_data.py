@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,8 +44,10 @@ class ColorData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QCss::ColorData yet. It can be made from Python, in 3
-  ways; see '__init__'.
+  No function of Qt's QCss::ColorData yet. It can be made from Python, in 4
+  ways; see '__init__'. The data members of Qt's QCss::ColorData that Python
+  can read are attributes, 2 in all: 'color', 'role'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,13 @@ class ColorData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCss::ColorData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  color = Field()
+  role = Field()
 
   #  Virtual Variables
 
@@ -99,9 +111,56 @@ class ColorData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCss::ColorData::color' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QCss::ColorData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor QCss::ColorData::color
+    address = self.uglySide.call('ritual_get_4QCss9ColorData5color')
+    from . import QColor
+    return QColor._cuteInside(address, self)
+
+  @role.GET
+  def _getRole(self) -> QPalette.ColorRole:
+    """
+    Reads Qt's data member 'QPalette::ColorRole QCss::ColorData::role'.
+    """
+    #  reads the data member QPalette::ColorRole QCss::ColorData::role
+    return QPalette.ColorRole(self.uglySide.call(
+        'ritual_get_4QCss9ColorData4role',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCss::ColorData::color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QCss::ColorData::color
+    self.uglySide.call(
+        'ritual_set_4QCss9ColorData5color', self._valueOf(value),
+    )
+
+  @role.SET
+  def _setRole(self, value: QPalette.ColorRole) -> None:
+    """
+    Writes Qt's data member 'QPalette::ColorRole QCss::ColorData::role'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette.ColorRole):
+      raise TypeException('role', value, QPalette.ColorRole)
+    #  writes the data member QPalette::ColorRole QCss::ColorData::role
+    self.uglySide.call('ritual_set_4QCss9ColorData4role', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +169,18 @@ class ColorData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ColorData:
+    """
+    Gives a new QCss::ColorData made by Qt's copy constructor: a C++
+    QCss::ColorData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return ColorData(self)
+
+  def __deepcopy__(self, memo: dict) -> ColorData:
+    """As '__copy__': C++ copies a QCss::ColorData whole."""
+    return ColorData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +237,26 @@ class ColorData(CuteMixin, metaclass=MetaCute):
     #  QCss::ColorData::ColorData(QPalette::ColorRole r)
     self._noteCreation(ColorData, lambda: Rituals.call(
         'ritual_ZN4QCss9ColorDataC1EN8QPalette9ColorRoleE', r.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ColorData) -> None:
+    """
+    Notes what was given, for Qt's 'QCss::ColorData::ColorData(const
+    QCss::ColorData &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcss-colordata.html#ColorData
+
+    Parameters
+    ----------
+
+    other : ColorData
+      Passed on as a value: Qt reads the C++ QCss::ColorData, which stays
+      Python's own.
+    """
+    #  QCss::ColorData::ColorData(const QCss::ColorData &other)
+    self._noteCreation(ColorData, lambda: Rituals.call(
+        'ritual_ZN4QCss9ColorDataC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

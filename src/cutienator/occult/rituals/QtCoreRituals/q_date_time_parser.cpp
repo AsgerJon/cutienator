@@ -660,3 +660,205 @@ void ritual_drop_QDateTimeParser__QDateTimeParser_ParsedSection(
 
 #endif  // QT_CONFIG(datetimeparser)
 #endif  // QT_CONFIG(datetimeparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(datetimeparser)
+#if QT_CONFIG(datetimeparser)
+#include <QtCore/qlist.h>
+
+//  QDateTimeParser::QDateTimeParser(const QDateTimeParser &other)
+extern "C" Q_DECL_EXPORT
+QDateTimeParser *ritual_ZN15QDateTimeParserC1ERKS_(
+    const QDateTimeParser *other) {
+  return new CuteQDateTimeParser(*other);
+}
+
+//  reads the data member int QDateTimeParser::currentSectionIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser19currentSectionIndex(
+    QDateTimeParser *self) {
+  return self->currentSectionIndex;
+}
+
+//  writes the data member int QDateTimeParser::currentSectionIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser19currentSectionIndex(
+    QDateTimeParser *self,
+    int value) {
+  self->currentSectionIndex = value;
+}
+
+//  reads the data member int QDateTimeParser::defaultCenturyStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser19defaultCenturyStart(
+    QDateTimeParser *self) {
+  return self->defaultCenturyStart;
+}
+
+//  writes the data member int QDateTimeParser::defaultCenturyStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser19defaultCenturyStart(
+    QDateTimeParser *self,
+    int value) {
+  self->defaultCenturyStart = value;
+}
+
+//  reads the data member Sections QDateTimeParser::display
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser7display(QDateTimeParser *self) {
+  return static_cast<int>(self->display.toInt());
+}
+
+//  writes the data member Sections QDateTimeParser::display
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser7display(QDateTimeParser *self, int value) {
+  self->display = QFlags<QDateTimeParser::Section>::fromInt(value);
+}
+
+//  reads the data member int QDateTimeParser::cachedDay
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDateTimeParser9cachedDay(QDateTimeParser *self) {
+  return self->cachedDay;
+}
+
+//  writes the data member int QDateTimeParser::cachedDay
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser9cachedDay(
+    QDateTimeParser *self,
+    int value) {
+  self->cachedDay = value;
+}
+
+//  reads the data member QString QDateTimeParser::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDateTimeParser6m_text(QDateTimeParser *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QDateTimeParser::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser6m_text(
+    QDateTimeParser *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QList<SectionNode> QDateTimeParser::sectionNodes
+extern "C" Q_DECL_EXPORT
+QList<QDateTimeParser::SectionNode> *ritual_get_15QDateTimeParser12sectionNodes(
+    QDateTimeParser *self) {
+  return &self->sectionNodes;
+}
+
+//  writes the data member QList<SectionNode> QDateTimeParser::sectionNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser12sectionNodes(
+    QDateTimeParser *self,
+    const QList<QDateTimeParser::SectionNode> *value) {
+  self->sectionNodes = *value;
+}
+
+//  reads the data member QStringList QDateTimeParser::separators
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_15QDateTimeParser10separators(
+    QDateTimeParser *self) {
+  return &self->separators;
+}
+
+//  writes the data member QStringList QDateTimeParser::separators
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser10separators(
+    QDateTimeParser *self,
+    const QList<QString> *value) {
+  self->separators = *value;
+}
+
+//  reads the data member QString QDateTimeParser::displayFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDateTimeParser13displayFormat(QDateTimeParser *self) {
+  return new QString(self->displayFormat);
+}
+
+//  writes the data member QString QDateTimeParser::displayFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser13displayFormat(
+    QDateTimeParser *self,
+    const QString *value) {
+  self->displayFormat = *value;
+}
+
+//  reads the data member QLocale QDateTimeParser::defaultLocale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_15QDateTimeParser13defaultLocale(QDateTimeParser *self) {
+  return &self->defaultLocale;
+}
+
+//  writes the data member QLocale QDateTimeParser::defaultLocale
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser13defaultLocale(
+    QDateTimeParser *self,
+    const QLocale *value) {
+  self->defaultLocale = *value;
+}
+
+//  reads the data member QMetaType::Type QDateTimeParser::parserType
+extern "C" Q_DECL_EXPORT
+QMetaType::Type ritual_get_15QDateTimeParser10parserType(
+    QDateTimeParser *self) {
+  return self->parserType;
+}
+
+//  writes the data member QMetaType::Type QDateTimeParser::parserType
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser10parserType(
+    QDateTimeParser *self,
+    QMetaType::Type value) {
+  self->parserType = value;
+}
+
+//  reads the data member bool QDateTimeParser::fixday
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDateTimeParser6fixday(QDateTimeParser *self) {
+  return self->fixday;
+}
+
+//  writes the data member bool QDateTimeParser::fixday
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser6fixday(QDateTimeParser *self, bool value) {
+  self->fixday = value;
+}
+
+//  reads the data member Context QDateTimeParser::context
+extern "C" Q_DECL_EXPORT
+QDateTimeParser::Context ritual_get_15QDateTimeParser7context(
+    QDateTimeParser *self) {
+  return self->context;
+}
+
+//  writes the data member Context QDateTimeParser::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser7context(
+    QDateTimeParser *self,
+    QDateTimeParser::Context value) {
+  self->context = value;
+}
+
+//  reads the data member QCalendar QDateTimeParser::calendar
+extern "C" Q_DECL_EXPORT
+QCalendar *ritual_get_15QDateTimeParser8calendar(QDateTimeParser *self) {
+  return &self->calendar;
+}
+
+//  writes the data member QCalendar QDateTimeParser::calendar
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDateTimeParser8calendar(
+    QDateTimeParser *self,
+    const QCalendar *value) {
+  self->calendar = *value;
+}
+
+#endif  // QT_CONFIG(datetimeparser)
+#endif  // QT_CONFIG(datetimeparser)

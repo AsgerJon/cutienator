@@ -27,6 +27,11 @@
     ],
     "ritual_ZN16QSGAreaAllocator22mergeNodeWithNeighborsEP20QSGAreaAllocatorNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN16QSGAreaAllocatorC1ERKS_": ["address", "address"],
+    "ritual_get_16QSGAreaAllocator6m_root": ["address", "address"],
+    "ritual_set_16QSGAreaAllocator6m_root": ["nothing", "address", "address"],
+    "ritual_get_16QSGAreaAllocator6m_size": ["address", "address"],
+    "ritual_set_16QSGAreaAllocator6m_size": ["nothing", "address", "address"]
   }
 }

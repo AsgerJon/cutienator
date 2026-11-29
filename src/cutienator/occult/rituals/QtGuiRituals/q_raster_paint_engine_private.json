@@ -54,6 +54,62 @@
     ],
     "ritual_own_ZN25QRasterPaintEnginePrivate18systemStateChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate6device": ["address", "address"],
+    "ritual_set_25QRasterPaintEnginePrivate6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate10deviceRect": [
+      "address", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate10deviceRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate19deviceRectUnclipped": [
+      "address", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate19deviceRectUnclipped": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate12image_filler": [
+      "address", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate12image_filler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate18image_filler_xform": [
+      "address", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate18image_filler_xform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate18solid_color_filler": [
+      "address", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate18solid_color_filler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate16glyphCacheFormat": [
+      "int", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate16glyphCacheFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate11deviceDepth": ["int", "address"],
+    "ritual_set_25QRasterPaintEnginePrivate11deviceDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate12mono_surface": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate12mono_surface": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QRasterPaintEnginePrivate25outlinemapper_xform_dirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QRasterPaintEnginePrivate25outlinemapper_xform_dirty": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

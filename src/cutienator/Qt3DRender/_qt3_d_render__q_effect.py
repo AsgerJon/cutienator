@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -38,9 +39,10 @@ class QEffect(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DRender::QEffect that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'addParameter',
-  'removeParameter', 'addTechnique', 'removeTechnique', 'd_func'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'addParameter',
+  'removeParameter', 'parameters', 'addTechnique', 'removeTechnique',
+  'techniques', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +53,6 @@ class QEffect(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QEffect::~QEffect()': the destructor: Python never
     removes a C++ Qt3DRender::QEffect.
-  - Qt's 'QList<QParameter *> Qt3DRender::QEffect::parameters() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<QTechnique *> Qt3DRender::QEffect::techniques() const': gives
-    a type Python has no way to take yet.
   - Qt's 'const QEffectPrivate *Qt3DRender::QEffect::d_func() const': takes
     in Python what 'QEffectPrivate *Qt3DRender::QEffect::d_func()' takes.
 
@@ -77,9 +75,6 @@ class QEffect(Qt3DCore.QNode):
   - Qt tells when it has removed the C++ Qt3DRender::QEffect. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QEffect that has no cute function yet,
-    'parameters', 'techniques', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +168,42 @@ class QEffect(Qt3DCore.QNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Calls Qt's 'QList<QParameter *> Qt3DRender::QEffect::parameters() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qeffect.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QParameter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QParameter *> Qt3DRender::QEffect::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender7QEffect10parametersEv',
+    )
+    return QList[Qt3DRender.QParameter]._cuteOwning(address)
+
+  def techniques(self) -> QList[Qt3DRender.QTechnique]:
+    """
+    Calls Qt's 'QList<QTechnique *> Qt3DRender::QEffect::techniques() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qeffect.html#techniques
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QTechnique]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QTechnique *> Qt3DRender::QEffect::techniques() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender7QEffect10techniquesEv',
+    )
+    return QList[Qt3DRender.QTechnique]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -377,25 +408,3 @@ class QEffect(Qt3DCore.QNode):
     #  QEffectPrivate *Qt3DRender::QEffect::d_func()
     address = self.uglySide.call('ritual_ZN10Qt3DRender7QEffect6d_funcEv')
     return Qt3DRender.QEffectPrivate._cuteAt(address)
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QParameter *> Qt3DRender::QEffect::parameters() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QEffect.parameters' has no cute function yet. Qt's "
-        "'QList<QParameter *> Qt3DRender::QEffect::parameters() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def techniques(*__, **_) -> Never:
-    """
-    Qt's 'QList<QTechnique *> Qt3DRender::QEffect::techniques() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QEffect.techniques' has no cute function yet. Qt's "
-        "'QList<QTechnique *> Qt3DRender::QEffect::techniques() const': "
-        "gives a type Python has no way to take yet.")

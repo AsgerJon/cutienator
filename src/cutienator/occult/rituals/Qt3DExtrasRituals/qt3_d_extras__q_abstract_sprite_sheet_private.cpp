@@ -268,3 +268,60 @@ void ritual_own_ZN10Qt3DExtras27QAbstractSpriteSheetPrivate4initEv(
     Qt3DExtras::QAbstractSpriteSheetPrivate *self) {
   self->Qt3DExtras::QAbstractSpriteSheetPrivate::init();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member Qt3DRender::QAbstractTexture *
+//      Qt3DExtras::QAbstractSpriteSheetPrivate::m_texture
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture *ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate9m_texture(
+    Qt3DExtras::QAbstractSpriteSheetPrivate *self) {
+  return self->m_texture;
+}
+
+//  writes the data member Qt3DRender::QAbstractTexture *
+//      Qt3DExtras::QAbstractSpriteSheetPrivate::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate9m_texture(
+    Qt3DExtras::QAbstractSpriteSheetPrivate *self,
+    Qt3DRender::QAbstractTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QSize
+//      Qt3DExtras::QAbstractSpriteSheetPrivate::m_textureSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate13m_textureSize(
+    Qt3DExtras::QAbstractSpriteSheetPrivate *self) {
+  return &self->m_textureSize;
+}
+
+//  writes the data member QSize
+//      Qt3DExtras::QAbstractSpriteSheetPrivate::m_textureSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate13m_textureSize(
+    Qt3DExtras::QAbstractSpriteSheetPrivate *self,
+    const QSize *value) {
+  self->m_textureSize = *value;
+}
+
+//  reads the data member int
+//      Qt3DExtras::QAbstractSpriteSheetPrivate::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentIndex(
+    Qt3DExtras::QAbstractSpriteSheetPrivate *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int
+//      Qt3DExtras::QAbstractSpriteSheetPrivate::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentIndex(
+    Qt3DExtras::QAbstractSpriteSheetPrivate *self,
+    int value) {
+  self->m_currentIndex = value;
+}

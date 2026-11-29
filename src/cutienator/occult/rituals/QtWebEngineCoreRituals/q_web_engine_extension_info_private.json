@@ -25,6 +25,21 @@
     ],
     "ritual_drop_QWebEngineExtensionInfoPrivate__std_string": [
       "nothing", "address"
+    ],
+    "ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QWebEngineExtensionInfoPrivate9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_30QWebEngineExtensionInfoPrivate9m_manager": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
-from . import QGraphicsItemPrivate
+from ..QtCore import Qt, QList
+from . import QGraphicsItemPrivate, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -72,7 +75,13 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
   'resetWidth', 'height', 'setHeight', 'resetHeight',
   'setGeometryFromSetPos', 'attributeToBitIndex', 'setAttribute',
   'testAttribute', 'ensureWindowData', 'ensureWindowFrameMargins'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsWidgetPrivate that Python can read are attributes, 16 in all:
+  'layout', 'palette', 'inheritedPaletteResolveMask', 'font',
+  'inheritedFontResolveMask', 'attributes', 'inSetGeometry', 'polished',
+  'inSetPos', 'autoFillBackground', 'focusPolicy', 'focusNext', 'focusPrev',
+  'windowFlags', 'setWindowFrameMargins', 'actions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,7 +127,11 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     -----------
 
     No function of Qt's QGraphicsWidgetPrivate::WindowData yet. It can be
-    made from Python, in 1 way; see '__init__'.
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QGraphicsWidgetPrivate::WindowData that Python can read are attributes, 7
+    in all: 'windowTitle', 'hoveredSubControl', 'grabbedSection',
+    'buttonMouseOver', 'buttonSunken', 'startGeometry', 'buttonRect'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -164,6 +177,19 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGraphicsWidgetPrivate::WindowData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    windowTitle = Field()
+    hoveredSubControl = Field()
+    grabbedSection = Field()
+    buttonMouseOver = Field()
+    buttonSunken = Field()
+    startGeometry = Field()
+    buttonRect = Field()
 
     #  Virtual Variables
 
@@ -171,9 +197,219 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @windowTitle.GET
+    def _getWindowTitle(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QGraphicsWidgetPrivate::WindowData::windowTitle'.
+      """
+      #  reads the data member QString
+      #      QGraphicsWidgetPrivate::WindowData::windowTitle
+      return self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData11windowTitle',
+      )
+
+    @hoveredSubControl.GET
+    def _getHoveredSubControl(self) -> QStyle.SubControl:
+      """
+      Reads Qt's data member 'QStyle::SubControl
+      QGraphicsWidgetPrivate::WindowData::hoveredSubControl'.
+      """
+      #  reads the data member QStyle::SubControl
+      #      QGraphicsWidgetPrivate::WindowData::hoveredSubControl
+      return QStyle.SubControl(self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData17hoveredSubContr'
+          'ol',
+      ))
+
+    @grabbedSection.GET
+    def _getGrabbedSection(self) -> Qt.WindowFrameSection:
+      """
+      Reads Qt's data member 'Qt::WindowFrameSection
+      QGraphicsWidgetPrivate::WindowData::grabbedSection'.
+      """
+      #  reads the data member Qt::WindowFrameSection
+      #      QGraphicsWidgetPrivate::WindowData::grabbedSection
+      return Qt.WindowFrameSection(self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData14grabbedSection',
+      ))
+
+    @buttonMouseOver.GET
+    def _getButtonMouseOver(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QGraphicsWidgetPrivate::WindowData::buttonMouseOver'.
+      """
+      #  reads the data member uint
+      #      QGraphicsWidgetPrivate::WindowData::buttonMouseOver
+      return self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData15buttonMouseOver',
+      )
+
+    @buttonSunken.GET
+    def _getButtonSunken(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QGraphicsWidgetPrivate::WindowData::buttonSunken'.
+      """
+      #  reads the data member uint
+      #      QGraphicsWidgetPrivate::WindowData::buttonSunken
+      return self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData12buttonSunken',
+      )
+
+    @startGeometry.GET
+    def _getStartGeometry(self) -> QRectF:
+      """
+      Reads Qt's data member 'QRectF
+      QGraphicsWidgetPrivate::WindowData::startGeometry' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QGraphicsWidgetPrivate::WindowData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QRectF
+      #      QGraphicsWidgetPrivate::WindowData::startGeometry
+      address = self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData13startGeometry',
+      )
+      from ..QtCore import QRectF
+      return QRectF._cuteInside(address, self)
+
+    @buttonRect.GET
+    def _getButtonRect(self) -> QRect:
+      """
+      Reads Qt's data member 'QRect
+      QGraphicsWidgetPrivate::WindowData::buttonRect' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGraphicsWidgetPrivate::WindowData. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QRect
+      #      QGraphicsWidgetPrivate::WindowData::buttonRect
+      address = self.uglySide.call(
+          'ritual_get_22QGraphicsWidgetPrivate10WindowData10buttonRect',
+      )
+      from ..QtCore import QRect
+      return QRect._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @windowTitle.SET
+    def _setWindowTitle(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QGraphicsWidgetPrivate::WindowData::windowTitle'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('windowTitle', value, str)
+      #  writes the data member QString
+      #      QGraphicsWidgetPrivate::WindowData::windowTitle
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData11windowTitle',
+          value,
+      )
+
+    @hoveredSubControl.SET
+    def _setHoveredSubControl(self, value: QStyle.SubControl) -> None:
+      """
+      Writes Qt's data member 'QStyle::SubControl
+      QGraphicsWidgetPrivate::WindowData::hoveredSubControl'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QStyle.SubControl):
+        raise TypeException('hoveredSubControl', value, QStyle.SubControl)
+      #  writes the data member QStyle::SubControl
+      #      QGraphicsWidgetPrivate::WindowData::hoveredSubControl
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData17hoveredSubContr'
+          'ol',
+          value.value,
+      )
+
+    @grabbedSection.SET
+    def _setGrabbedSection(self, value: Qt.WindowFrameSection) -> None:
+      """
+      Writes Qt's data member 'Qt::WindowFrameSection
+      QGraphicsWidgetPrivate::WindowData::grabbedSection'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.WindowFrameSection):
+        raise TypeException('grabbedSection', value, Qt.WindowFrameSection)
+      #  writes the data member Qt::WindowFrameSection
+      #      QGraphicsWidgetPrivate::WindowData::grabbedSection
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData14grabbedSection',
+          value.value,
+      )
+
+    @buttonMouseOver.SET
+    def _setButtonMouseOver(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QGraphicsWidgetPrivate::WindowData::buttonMouseOver'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('buttonMouseOver', value, int)
+      #  writes the data member uint
+      #      QGraphicsWidgetPrivate::WindowData::buttonMouseOver
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData15buttonMouseOver',
+          value,
+      )
+
+    @buttonSunken.SET
+    def _setButtonSunken(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QGraphicsWidgetPrivate::WindowData::buttonSunken'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('buttonSunken', value, int)
+      #  writes the data member uint
+      #      QGraphicsWidgetPrivate::WindowData::buttonSunken
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData12buttonSunken',
+          value,
+      )
+
+    @startGeometry.SET
+    def _setStartGeometry(self, value: QRectF) -> None:
+      """
+      Writes Qt's data member 'QRectF
+      QGraphicsWidgetPrivate::WindowData::startGeometry'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRectF
+      if not isinstance(value, QRectF):
+        raise TypeException('startGeometry', value, QRectF)
+      #  writes the data member QRectF
+      #      QGraphicsWidgetPrivate::WindowData::startGeometry
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData13startGeometry',
+          self._valueOf(value),
+      )
+
+    @buttonRect.SET
+    def _setButtonRect(self, value: QRect) -> None:
+      """
+      Writes Qt's data member 'QRect
+      QGraphicsWidgetPrivate::WindowData::buttonRect'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QRect
+      if not isinstance(value, QRect):
+        raise TypeException('buttonRect', value, QRect)
+      #  writes the data member QRect
+      #      QGraphicsWidgetPrivate::WindowData::buttonRect
+      self.uglySide.call(
+          'ritual_set_22QGraphicsWidgetPrivate10WindowData10buttonRect',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -182,6 +418,18 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> WindowData:
+      """
+      Gives a new QGraphicsWidgetPrivate::WindowData made by Qt's copy
+      constructor: a C++ QGraphicsWidgetPrivate::WindowData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QGraphicsWidgetPrivate.WindowData(self)
+
+    def __deepcopy__(self, memo: dict) -> WindowData:
+      """As '__copy__': C++ copies a QGraphicsWidgetPrivate::WindowData whole."""
+      return QGraphicsWidgetPrivate.WindowData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,6 +449,32 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
       self._noteCreation(
           QGraphicsWidgetPrivate.WindowData, lambda: Rituals.call(
               'ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QGraphicsWidgetPrivate.WindowData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphicsWidgetPrivate::WindowData::WindowData(const
+      QGraphicsWidgetPrivate::WindowData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicswidgetprivate-windowdata.html
+
+      Parameters
+      ----------
+
+      other : QGraphicsWidgetPrivate.WindowData
+        Passed on as a value: Qt reads the C++
+        QGraphicsWidgetPrivate::WindowData, which stays Python's own.
+      """
+      #  QGraphicsWidgetPrivate::WindowData::WindowData(const
+      #      QGraphicsWidgetPrivate::WindowData &other)
+      self._noteCreation(
+          QGraphicsWidgetPrivate.WindowData, lambda: Rituals.call(
+              'ritual_ZN22QGraphicsWidgetPrivate10WindowDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -245,12 +519,225 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsWidgetPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  layout = Field()
+  palette = Field()
+  inheritedPaletteResolveMask = Field()
+  font = Field()
+  inheritedFontResolveMask = Field()
+  attributes = Field()
+  inSetGeometry = Field()
+  polished = Field()
+  inSetPos = Field()
+  autoFillBackground = Field()
+  focusPolicy = Field()
+  focusNext = Field()
+  focusPrev = Field()
+  windowFlags = Field()
+  setWindowFrameMargins = Field()
+  actions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layout.GET
+  def _getLayout(self) -> Optional[QGraphicsLayout]:
+    """
+    Reads Qt's data member 'QGraphicsLayout *
+    QGraphicsWidgetPrivate::layout'.
+    """
+    #  reads the data member QGraphicsLayout * QGraphicsWidgetPrivate::layout
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate6layout',
+    )
+    from . import QGraphicsLayout
+    return QGraphicsLayout._cuteAt(address)
+
+  @palette.GET
+  def _getPalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QGraphicsWidgetPrivate::palette' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsWidgetPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPalette QGraphicsWidgetPrivate::palette
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate7palette',
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @inheritedPaletteResolveMask.GET
+  def _getInheritedPaletteResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QGraphicsWidgetPrivate::inheritedPaletteResolveMask'.
+    """
+    #  reads the data member uint
+    #      QGraphicsWidgetPrivate::inheritedPaletteResolveMask
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate27inheritedPaletteResolveMask',
+    )
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QGraphicsWidgetPrivate::font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QGraphicsWidgetPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QFont QGraphicsWidgetPrivate::font
+    address = self.uglySide.call('ritual_get_22QGraphicsWidgetPrivate4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @inheritedFontResolveMask.GET
+  def _getInheritedFontResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QGraphicsWidgetPrivate::inheritedFontResolveMask'.
+    """
+    #  reads the data member uint
+    #      QGraphicsWidgetPrivate::inheritedFontResolveMask
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate24inheritedFontResolveMask',
+    )
+
+  @attributes.GET
+  def _getAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsWidgetPrivate::attributes'.
+    """
+    #  reads the data member quint32 QGraphicsWidgetPrivate::attributes
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate10attributes',
+    )
+
+  @inSetGeometry.GET
+  def _getInSetGeometry(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsWidgetPrivate::inSetGeometry'.
+    """
+    #  reads the data member quint32 QGraphicsWidgetPrivate::inSetGeometry
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate13inSetGeometry',
+    )
+
+  @polished.GET
+  def _getPolished(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsWidgetPrivate::polished'.
+    """
+    #  reads the data member quint32 QGraphicsWidgetPrivate::polished
+    return self.uglySide.call('ritual_get_22QGraphicsWidgetPrivate8polished')
+
+  @inSetPos.GET
+  def _getInSetPos(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsWidgetPrivate::inSetPos'.
+    """
+    #  reads the data member quint32 QGraphicsWidgetPrivate::inSetPos
+    return self.uglySide.call('ritual_get_22QGraphicsWidgetPrivate8inSetPos')
+
+  @autoFillBackground.GET
+  def _getAutoFillBackground(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsWidgetPrivate::autoFillBackground'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsWidgetPrivate::autoFillBackground
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate18autoFillBackground',
+    )
+
+  @focusPolicy.GET
+  def _getFocusPolicy(self) -> Qt.FocusPolicy:
+    """
+    Reads Qt's data member 'Qt::FocusPolicy
+    QGraphicsWidgetPrivate::focusPolicy'.
+    """
+    #  reads the data member Qt::FocusPolicy
+    #      QGraphicsWidgetPrivate::focusPolicy
+    return Qt.FocusPolicy(self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate11focusPolicy',
+    ))
+
+  @focusNext.GET
+  def _getFocusNext(self) -> Optional[QGraphicsWidget]:
+    """
+    Reads Qt's data member 'QGraphicsWidget *
+    QGraphicsWidgetPrivate::focusNext'.
+    """
+    #  reads the data member QGraphicsWidget *
+    #      QGraphicsWidgetPrivate::focusNext
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate9focusNext',
+    )
+    from . import QGraphicsWidget
+    return QGraphicsWidget._cuteAt(address)
+
+  @focusPrev.GET
+  def _getFocusPrev(self) -> Optional[QGraphicsWidget]:
+    """
+    Reads Qt's data member 'QGraphicsWidget *
+    QGraphicsWidgetPrivate::focusPrev'.
+    """
+    #  reads the data member QGraphicsWidget *
+    #      QGraphicsWidgetPrivate::focusPrev
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate9focusPrev',
+    )
+    from . import QGraphicsWidget
+    return QGraphicsWidget._cuteAt(address)
+
+  @windowFlags.GET
+  def _getWindowFlags(self) -> Qt.WindowFlags:
+    """
+    Reads Qt's data member 'Qt::WindowFlags
+    QGraphicsWidgetPrivate::windowFlags'.
+    """
+    #  reads the data member Qt::WindowFlags
+    #      QGraphicsWidgetPrivate::windowFlags
+    return Qt.WindowFlags(self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate11windowFlags',
+    ))
+
+  @setWindowFrameMargins.GET
+  def _getSetWindowFrameMargins(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGraphicsWidgetPrivate::setWindowFrameMargins'.
+    """
+    #  reads the data member bool
+    #      QGraphicsWidgetPrivate::setWindowFrameMargins
+    return self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate21setWindowFrameMargins',
+    )
+
+  @actions.GET
+  def _getActions(self) -> QList[QAction]:
+    """
+    Reads Qt's data member 'QList<QAction *> QGraphicsWidgetPrivate::actions'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsWidgetPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QAction *> QGraphicsWidgetPrivate::actions
+    address = self.uglySide.call(
+        'ritual_get_22QGraphicsWidgetPrivate7actions',
+    )
+    from ..QtGui import QAction
+    return QList[QAction]._cuteInside(address, self)
 
   @overload(QStyleOptionTitleBar)
   def titleBarHeight(self, options: QStyleOptionTitleBar) -> float:
@@ -403,6 +890,242 @@ class QGraphicsWidgetPrivate(QGraphicsItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @layout.SET
+  def _setLayout(self, value: QGraphicsLayout) -> None:
+    """
+    Writes Qt's data member 'QGraphicsLayout *
+    QGraphicsWidgetPrivate::layout'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsLayout
+    if not isinstance(value, (QGraphicsLayout, NoneType)):
+      raise TypeException('layout', value, QGraphicsLayout, NoneType)
+    #  writes the data member QGraphicsLayout *
+    #      QGraphicsWidgetPrivate::layout
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate6layout', self._addressOf(value),
+    )
+
+  @palette.SET
+  def _setPalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QGraphicsWidgetPrivate::palette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('palette', value, QPalette)
+    #  writes the data member QPalette QGraphicsWidgetPrivate::palette
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate7palette', self._valueOf(value),
+    )
+
+  @inheritedPaletteResolveMask.SET
+  def _setInheritedPaletteResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QGraphicsWidgetPrivate::inheritedPaletteResolveMask'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritedPaletteResolveMask', value, int)
+    #  writes the data member uint
+    #      QGraphicsWidgetPrivate::inheritedPaletteResolveMask
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate27inheritedPaletteResolveMask',
+        value,
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QGraphicsWidgetPrivate::font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QGraphicsWidgetPrivate::font
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate4font', self._valueOf(value),
+    )
+
+  @inheritedFontResolveMask.SET
+  def _setInheritedFontResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QGraphicsWidgetPrivate::inheritedFontResolveMask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inheritedFontResolveMask', value, int)
+    #  writes the data member uint
+    #      QGraphicsWidgetPrivate::inheritedFontResolveMask
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate24inheritedFontResolveMask',
+        value,
+    )
+
+  @attributes.SET
+  def _setAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsWidgetPrivate::attributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('attributes', value, int)
+    #  writes the data member quint32 QGraphicsWidgetPrivate::attributes
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate10attributes', value,
+    )
+
+  @inSetGeometry.SET
+  def _setInSetGeometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsWidgetPrivate::inSetGeometry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inSetGeometry', value, int)
+    #  writes the data member quint32 QGraphicsWidgetPrivate::inSetGeometry
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate13inSetGeometry', value,
+    )
+
+  @polished.SET
+  def _setPolished(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsWidgetPrivate::polished'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('polished', value, int)
+    #  writes the data member quint32 QGraphicsWidgetPrivate::polished
+    self.uglySide.call('ritual_set_22QGraphicsWidgetPrivate8polished', value)
+
+  @inSetPos.SET
+  def _setInSetPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsWidgetPrivate::inSetPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inSetPos', value, int)
+    #  writes the data member quint32 QGraphicsWidgetPrivate::inSetPos
+    self.uglySide.call('ritual_set_22QGraphicsWidgetPrivate8inSetPos', value)
+
+  @autoFillBackground.SET
+  def _setAutoFillBackground(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsWidgetPrivate::autoFillBackground'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoFillBackground', value, int)
+    #  writes the data member quint32
+    #      QGraphicsWidgetPrivate::autoFillBackground
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate18autoFillBackground', value,
+    )
+
+  @focusPolicy.SET
+  def _setFocusPolicy(self, value: Qt.FocusPolicy) -> None:
+    """
+    Writes Qt's data member 'Qt::FocusPolicy
+    QGraphicsWidgetPrivate::focusPolicy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FocusPolicy):
+      raise TypeException('focusPolicy', value, Qt.FocusPolicy)
+    #  writes the data member Qt::FocusPolicy
+    #      QGraphicsWidgetPrivate::focusPolicy
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate11focusPolicy', value.value,
+    )
+
+  @focusNext.SET
+  def _setFocusNext(self, value: QGraphicsWidget) -> None:
+    """
+    Writes Qt's data member 'QGraphicsWidget *
+    QGraphicsWidgetPrivate::focusNext'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsWidget
+    if not isinstance(value, (QGraphicsWidget, NoneType)):
+      raise TypeException('focusNext', value, QGraphicsWidget, NoneType)
+    #  writes the data member QGraphicsWidget *
+    #      QGraphicsWidgetPrivate::focusNext
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate9focusNext',
+        self._addressOf(value),
+    )
+
+  @focusPrev.SET
+  def _setFocusPrev(self, value: QGraphicsWidget) -> None:
+    """
+    Writes Qt's data member 'QGraphicsWidget *
+    QGraphicsWidgetPrivate::focusPrev'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsWidget
+    if not isinstance(value, (QGraphicsWidget, NoneType)):
+      raise TypeException('focusPrev', value, QGraphicsWidget, NoneType)
+    #  writes the data member QGraphicsWidget *
+    #      QGraphicsWidgetPrivate::focusPrev
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate9focusPrev',
+        self._addressOf(value),
+    )
+
+  @windowFlags.SET
+  def _setWindowFlags(self, value: Qt.WindowFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowFlags
+    QGraphicsWidgetPrivate::windowFlags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowFlags):
+      raise TypeException('windowFlags', value, Qt.WindowFlags)
+    #  writes the data member Qt::WindowFlags
+    #      QGraphicsWidgetPrivate::windowFlags
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate11windowFlags', value.value,
+    )
+
+  @setWindowFrameMargins.SET
+  def _setSetWindowFrameMargins(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGraphicsWidgetPrivate::setWindowFrameMargins'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('setWindowFrameMargins', value, bool)
+    #  writes the data member bool
+    #      QGraphicsWidgetPrivate::setWindowFrameMargins
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate21setWindowFrameMargins', value,
+    )
+
+  @actions.SET
+  def _setActions(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QAction *>
+    QGraphicsWidgetPrivate::actions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('actions', value, QList[QAction])
+    #  writes the data member QList<QAction *>
+    #      QGraphicsWidgetPrivate::actions
+    self.uglySide.call(
+        'ritual_set_22QGraphicsWidgetPrivate7actions', self._valueOf(value),
+    )
 
   @overload(QGraphicsLayout)
   @overload(NoneType)

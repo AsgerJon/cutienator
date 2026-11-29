@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,7 +41,9 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWaylandSurfaceRole that has a ritual and that
   Python can call so far, 1 name in all: 'name'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QWaylandSurfaceRole
+  that Python can read are attributes, 1 in all: 'm_name'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +94,12 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandSurfaceRole, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
 
   #  Virtual Variables
 
@@ -96,9 +107,36 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QWaylandSurfaceRole::m_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWaylandSurfaceRole. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QWaylandSurfaceRole::m_name
+    address = self.uglySide.call('ritual_get_19QWaylandSurfaceRole6m_name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QWaylandSurfaceRole::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray QWaylandSurfaceRole::m_name
+    self.uglySide.call(
+        'ritual_set_19QWaylandSurfaceRole6m_name', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +145,18 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QWaylandSurfaceRole:
+    """
+    Gives a new QWaylandSurfaceRole made by Qt's copy constructor: a C++
+    QWaylandSurfaceRole of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWaylandSurfaceRole(self)
+
+  def __deepcopy__(self, memo: dict) -> QWaylandSurfaceRole:
+    """As '__copy__': C++ copies a QWaylandSurfaceRole whole."""
+    return QWaylandSurfaceRole(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +182,29 @@ class QWaylandSurfaceRole(CuteMixin, metaclass=MetaCute):
     #  QWaylandSurfaceRole::QWaylandSurfaceRole(const QByteArray &n)
     self._noteCreation(QWaylandSurfaceRole, lambda: Rituals.call(
         'ritual_ZN19QWaylandSurfaceRoleC1ERK10QByteArray', self._valueOf(n),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWaylandSurfaceRole) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWaylandSurfaceRole::QWaylandSurfaceRole(const QWaylandSurfaceRole
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwaylandsurfacerole.html#QWaylandSurfaceRole
+
+    Parameters
+    ----------
+
+    other : QWaylandSurfaceRole
+      Passed on as a value: Qt reads the C++ QWaylandSurfaceRole, which stays
+      Python's own.
+    """
+    #  QWaylandSurfaceRole::QWaylandSurfaceRole(const QWaylandSurfaceRole
+    #      &other)
+    self._noteCreation(QWaylandSurfaceRole, lambda: Rituals.call(
+        'ritual_ZN19QWaylandSurfaceRoleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,14 +16,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from . import QQuickAbstractAnimationPrivate
+from . import QQuickAbstractAnimationPrivate, QQuickPathAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QQuickPathAnimation
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
@@ -40,7 +44,10 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
 
   Every function of Qt's QQuickPathAnimationPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPathAnimationPrivate that Python can read are attributes, 8 in all:
+  'path', 'target', 'orientation', 'anchorPoint', 'entryDuration',
+  'exitDuration', 'duration', 'easingCurve'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +91,19 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPathAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  path = Field()
+  target = Field()
+  orientation = Field()
+  anchorPoint = Field()
+  entryDuration = Field()
+  exitDuration = Field()
+  duration = Field()
+  easingCurve = Field()
 
   #  Virtual Variables
 
@@ -91,9 +111,226 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @path.GET
+  def _getPath(self) -> Optional[QQuickPath]:
+    """
+    Reads Qt's data member 'QQuickPath * QQuickPathAnimationPrivate::path'.
+    """
+    #  reads the data member QQuickPath * QQuickPathAnimationPrivate::path
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate4path',
+    )
+    from . import QQuickPath
+    return QQuickPath._cuteAt(address)
+
+  @target.GET
+  def _getTarget(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickPathAnimationPrivate::target'.
+    """
+    #  reads the data member QQuickItem * QQuickPathAnimationPrivate::target
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate6target',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @orientation.GET
+  def _getOrientation(self) -> QQuickPathAnimation.Orientation:
+    """
+    Reads Qt's data member 'QQuickPathAnimation::Orientation
+    QQuickPathAnimationPrivate::orientation'.
+    """
+    #  reads the data member QQuickPathAnimation::Orientation
+    #      QQuickPathAnimationPrivate::orientation
+    return QQuickPathAnimation.Orientation(self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate11orientation',
+    ))
+
+  @anchorPoint.GET
+  def _getAnchorPoint(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickPathAnimationPrivate::anchorPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPathAnimationPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPointF QQuickPathAnimationPrivate::anchorPoint
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate11anchorPoint',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @entryDuration.GET
+  def _getEntryDuration(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAnimationPrivate::entryDuration'.
+    """
+    #  reads the data member qreal QQuickPathAnimationPrivate::entryDuration
+    return self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate13entryDuration',
+    )
+
+  @exitDuration.GET
+  def _getExitDuration(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPathAnimationPrivate::exitDuration'.
+    """
+    #  reads the data member qreal QQuickPathAnimationPrivate::exitDuration
+    return self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate12exitDuration',
+    )
+
+  @duration.GET
+  def _getDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPathAnimationPrivate::duration'.
+    """
+    #  reads the data member int QQuickPathAnimationPrivate::duration
+    return self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate8duration',
+    )
+
+  @easingCurve.GET
+  def _getEasingCurve(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve
+    QQuickPathAnimationPrivate::easingCurve' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickPathAnimationPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QEasingCurve
+    #      QQuickPathAnimationPrivate::easingCurve
+    address = self.uglySide.call(
+        'ritual_get_26QQuickPathAnimationPrivate11easingCurve',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @path.SET
+  def _setPath(self, value: QQuickPath) -> None:
+    """
+    Writes Qt's data member 'QQuickPath * QQuickPathAnimationPrivate::path'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickPath
+    if not isinstance(value, (QQuickPath, NoneType)):
+      raise TypeException('path', value, QQuickPath, NoneType)
+    #  writes the data member QQuickPath * QQuickPathAnimationPrivate::path
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate4path',
+        self._addressOf(value),
+    )
+
+  @target.SET
+  def _setTarget(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickPathAnimationPrivate::target'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('target', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickPathAnimationPrivate::target
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate6target',
+        self._addressOf(value),
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: QQuickPathAnimation.Orientation) -> None:
+    """
+    Writes Qt's data member 'QQuickPathAnimation::Orientation
+    QQuickPathAnimationPrivate::orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPathAnimation.Orientation):
+      raise TypeException(
+          'orientation', value, QQuickPathAnimation.Orientation)
+    #  writes the data member QQuickPathAnimation::Orientation
+    #      QQuickPathAnimationPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate11orientation', value.value,
+    )
+
+  @anchorPoint.SET
+  def _setAnchorPoint(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickPathAnimationPrivate::anchorPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('anchorPoint', value, QPointF)
+    #  writes the data member QPointF QQuickPathAnimationPrivate::anchorPoint
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate11anchorPoint',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @entryDuration.SET
+  def _setEntryDuration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickPathAnimationPrivate::entryDuration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('entryDuration', value, int, float)
+    #  writes the data member qreal QQuickPathAnimationPrivate::entryDuration
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate13entryDuration', value,
+    )
+
+  @exitDuration.SET
+  def _setExitDuration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPathAnimationPrivate::exitDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('exitDuration', value, int, float)
+    #  writes the data member qreal QQuickPathAnimationPrivate::exitDuration
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate12exitDuration', value,
+    )
+
+  @duration.SET
+  def _setDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPathAnimationPrivate::duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('duration', value, int)
+    #  writes the data member int QQuickPathAnimationPrivate::duration
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate8duration', value,
+    )
+
+  @easingCurve.SET
+  def _setEasingCurve(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve
+    QQuickPathAnimationPrivate::easingCurve'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('easingCurve', value, QEasingCurve)
+    #  writes the data member QEasingCurve
+    #      QQuickPathAnimationPrivate::easingCurve
+    self.uglySide.call(
+        'ritual_set_26QQuickPathAnimationPrivate11easingCurve',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,5 +397,4 @@ class QQuickPathAnimationPrivate(QQuickAbstractAnimationPrivate):
     address = self.uglySide.call(
         'ritual_ZN26QQuickPathAnimationPrivate6q_funcEv',
     )
-    from . import QQuickPathAnimation
     return QQuickPathAnimation._cuteAt(address)

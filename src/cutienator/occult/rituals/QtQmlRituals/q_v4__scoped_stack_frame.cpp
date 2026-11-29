@@ -21,3 +21,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV416ScopedStackFrameD1Ev(QV4::ScopedStackFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ScopedStackFrame::ScopedStackFrame(const QV4::ScopedStackFrame
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::ScopedStackFrame *ritual_ZN3QV416ScopedStackFrameC1ERKS0_(
+    const QV4::ScopedStackFrame *other) {
+  return new QV4::ScopedStackFrame(*other);
+}
+
+//  reads the data member ExecutionEngine * QV4::ScopedStackFrame::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV416ScopedStackFrame6engine(
+    QV4::ScopedStackFrame *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::ScopedStackFrame::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416ScopedStackFrame6engine(
+    QV4::ScopedStackFrame *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member MetaTypesStackFrame QV4::ScopedStackFrame::frame
+extern "C" Q_DECL_EXPORT
+QV4::MetaTypesStackFrame *ritual_get_3QV416ScopedStackFrame5frame(
+    QV4::ScopedStackFrame *self) {
+  return &self->frame;
+}
+
+//  writes the data member MetaTypesStackFrame QV4::ScopedStackFrame::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416ScopedStackFrame5frame(
+    QV4::ScopedStackFrame *self,
+    const QV4::MetaTypesStackFrame *value) {
+  self->frame = *value;
+}

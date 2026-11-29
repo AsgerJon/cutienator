@@ -56,6 +56,18 @@
     ],
     "ritual_own_ZN28QQuickLabsPlatformFontDialog6onShowEP21QPlatformDialogHelper": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformFontDialog6m_font": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFontDialog6m_font": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QQuickLabsPlatformFontDialog13m_currentFont": [
+      "address", "address"
+    ],
+    "ritual_set_28QQuickLabsPlatformFontDialog13m_currentFont": [
+      "nothing", "address", "address"
     ]
   }
 }

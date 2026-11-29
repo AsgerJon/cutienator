@@ -19,6 +19,12 @@
     "ritual_ZNK12QLottieImage5imageEv": ["address", "address"],
     "ritual_ZN12QLottieImageD1Ev": ["nothing", "address"],
     "ritual_take_QLottieImage": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QLottieImage5cloneEv": ["address", "address"]
+    "ritual_own_ZNK12QLottieImage5cloneEv": ["address", "address"],
+    "ritual_get_12QLottieImage5m_url": ["address", "address"],
+    "ritual_set_12QLottieImage5m_url": ["nothing", "address", "address"],
+    "ritual_get_12QLottieImage6m_size": ["address", "address"],
+    "ritual_set_12QLottieImage6m_size": ["nothing", "address", "address"],
+    "ritual_get_12QLottieImage7m_image": ["address", "address"],
+    "ritual_set_12QLottieImage7m_image": ["nothing", "address", "address"]
   }
 }

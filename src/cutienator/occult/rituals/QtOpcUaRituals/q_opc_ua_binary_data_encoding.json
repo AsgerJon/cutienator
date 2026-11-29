@@ -84,6 +84,15 @@
     ],
     "ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIxEET_v": [
       "long long", "address"
+    ],
+    "ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_": ["address", "address"],
+    "ritual_get_24QOpcUaBinaryDataEncoding6m_data": ["address", "address"],
+    "ritual_set_24QOpcUaBinaryDataEncoding6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpcUaBinaryDataEncoding8m_offset": ["int", "address"],
+    "ritual_set_24QOpcUaBinaryDataEncoding8m_offset": [
+      "nothing", "address", "int"
     ]
   }
 }

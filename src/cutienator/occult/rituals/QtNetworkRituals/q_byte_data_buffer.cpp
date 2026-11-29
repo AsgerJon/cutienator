@@ -180,3 +180,66 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN15QByteDataBufferD1Ev(QByteDataBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QByteDataBuffer::QByteDataBuffer()
+extern "C" Q_DECL_EXPORT
+QByteDataBuffer *ritual_ZN15QByteDataBufferC1Ev() {
+  return new QByteDataBuffer();
+}
+
+//  QByteDataBuffer::QByteDataBuffer(const QByteDataBuffer &other)
+extern "C" Q_DECL_EXPORT
+QByteDataBuffer *ritual_ZN15QByteDataBufferC1ERKS_(
+    const QByteDataBuffer *other) {
+  return new QByteDataBuffer(*other);
+}
+
+//  reads the data member QList<QByteArray> QByteDataBuffer::buffers
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_15QByteDataBuffer7buffers(
+    QByteDataBuffer *self) {
+  return &self->buffers;
+}
+
+//  writes the data member QList<QByteArray> QByteDataBuffer::buffers
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QByteDataBuffer7buffers(
+    QByteDataBuffer *self,
+    const QList<QByteArray> *value) {
+  self->buffers = *value;
+}
+
+//  reads the data member qint64 QByteDataBuffer::bufferCompleteSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_15QByteDataBuffer18bufferCompleteSize(
+    QByteDataBuffer *self) {
+  return self->bufferCompleteSize;
+}
+
+//  writes the data member qint64 QByteDataBuffer::bufferCompleteSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QByteDataBuffer18bufferCompleteSize(
+    QByteDataBuffer *self,
+    qint64 value) {
+  self->bufferCompleteSize = value;
+}
+
+//  reads the data member qint64 QByteDataBuffer::firstPos
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_15QByteDataBuffer8firstPos(QByteDataBuffer *self) {
+  return self->firstPos;
+}
+
+//  writes the data member qint64 QByteDataBuffer::firstPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QByteDataBuffer8firstPos(
+    QByteDataBuffer *self,
+    qint64 value) {
+  self->firstPos = value;
+}

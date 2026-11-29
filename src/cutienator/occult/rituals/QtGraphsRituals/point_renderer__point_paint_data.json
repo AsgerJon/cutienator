@@ -8,6 +8,45 @@
     "QtGraphs", "QtCore", "QtGui", "QtQuick", "QtQml", "QtQmlIntegration"
   ],
   "sigils": {
-    "ritual_ZN13PointRenderer14PointPaintDataD1Ev": ["nothing", "address"]
+    "ritual_ZN13PointRenderer14PointPaintDataD1Ev": ["nothing", "address"],
+    "ritual_ZN13PointRenderer14PointPaintDataC1Ev": ["address"],
+    "ritual_ZN13PointRenderer14PointPaintDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13PointRenderer14PointPaintData11painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer14PointPaintData11painterPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer14PointPaintData11strokeColor": [
+      "address", "address"
+    ],
+    "ritual_set_13PointRenderer14PointPaintData11strokeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13PointRenderer14PointPaintData9lineWidth": [
+      "double", "address"
+    ],
+    "ritual_set_13PointRenderer14PointPaintData9lineWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13PointRenderer14PointPaintData7lineCap": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_13PointRenderer14PointPaintData7lineCap": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_list_make_PointRenderer__PointPaintData": ["address"],
+    "ritual_list_add_PointRenderer__PointPaintData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_PointRenderer__PointPaintData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_PointRenderer__PointPaintData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_PointRenderer__PointPaintData": ["nothing", "address"]
   }
 }

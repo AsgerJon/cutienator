@@ -25,3 +25,24 @@ void ritual_ZN16CppQDateTimeAxisD1Ev(CppQDateTimeAxis *self) {
 }
 
 #endif  // QT_CONFIG(charts_datetime_axis)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_datetime_axis)
+
+//  CppQDateTimeAxis::CppQDateTimeAxis()
+extern "C" Q_DECL_EXPORT
+CppQDateTimeAxis *ritual_ZN16CppQDateTimeAxisC1Ev() {
+  return new CppQDateTimeAxis();
+}
+
+//  CppQDateTimeAxis::CppQDateTimeAxis(const CppQDateTimeAxis &other)
+extern "C" Q_DECL_EXPORT
+CppQDateTimeAxis *ritual_ZN16CppQDateTimeAxisC1ERKS_(
+    const CppQDateTimeAxis *other) {
+  return new CppQDateTimeAxis(*other);
+}
+
+#endif  // QT_CONFIG(charts_datetime_axis)

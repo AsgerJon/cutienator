@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtQml import QAbstractAnimationJob, QAnimationJobChangeListener
 
@@ -46,7 +48,9 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
   Python can call so far, 6 names in all: 'start', 'stop', 'complete',
   'isRunning', 'animationStateChanged', 'removeStateChangeListener'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQuickTransitionInstance that
+  Python can read are attributes, 1 in all: 'm_anim'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,7 +62,7 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 leans on 'QQuickTransitionInstance.
+  2 of the 9 functions Qt declares: 2 leans on 'QQuickTransitionInstance.
 
   What to expect
   --------------
@@ -104,12 +108,31 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTransitionInstance, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_anim = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_anim.GET
+  def _getM_anim(self) -> Optional[QAbstractAnimationJob]:
+    """
+    Reads Qt's data member 'QAbstractAnimationJob *
+    QQuickTransitionInstance::m_anim'.
+    """
+    #  reads the data member QAbstractAnimationJob *
+    #      QQuickTransitionInstance::m_anim
+    address = self.uglySide.call(
+        'ritual_get_24QQuickTransitionInstance6m_anim',
+    )
+    return QAbstractAnimationJob._cuteAt(address)
 
   def isRunning(self) -> bool:
     """
@@ -127,6 +150,22 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_anim.SET
+  def _setM_anim(self, value: QAbstractAnimationJob) -> None:
+    """
+    Writes Qt's data member 'QAbstractAnimationJob *
+    QQuickTransitionInstance::m_anim'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstractAnimationJob, NoneType)):
+      raise TypeException('m_anim', value, QAbstractAnimationJob, NoneType)
+    #  writes the data member QAbstractAnimationJob *
+    #      QQuickTransitionInstance::m_anim
+    self.uglySide.call(
+        'ritual_set_24QQuickTransitionInstance6m_anim',
+        self._addressOf(value, 'QAbstractAnimationJob'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,17 +181,30 @@ class QQuickTransitionInstance(QAnimationJobChangeListener):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QQuickTransitionInstance::QQuickTransitionInstance(QQuickTransition
-    *transition, QAbstractAnimationJob *anim)': leans on
-    'QQuickTransitionInstance::animationStateChanged(QAbstractAnimationJob*,
-    QAbstractAnimationJob::State, QAbstractAnimationJob::State)', which Qt's
-    source does not mark for use from outside Qt and has no code for that
-    could be taken.
+    - Qt's
+      'QQuickTransitionInstance::QQuickTransitionInstance(QQuickTransition
+      *transition, QAbstractAnimationJob *anim)': leans on
+      'QQuickTransitionInstance::animationStateChanged(
+      QAbstractAnimationJob*, QAbstractAnimationJob::State,
+      QAbstractAnimationJob::State)', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
+    - Qt's 'QQuickTransitionInstance::QQuickTransitionInstance(const
+      QQuickTransitionInstance &other)': leans on
+      'QQuickTransitionInstance::animationStateChanged(
+      QAbstractAnimationJob*, QAbstractAnimationJob::State,
+      QAbstractAnimationJob::State)', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QQuickTransitionInstance.__init__' has no cute function yet. Qt's "
         "'QQuickTransitionInstance::QQuickTransitionInstance(QQuickTransitio"
         "n *transition, QAbstractAnimationJob *anim)': leans on "
+        "'QQuickTransitionInstance::animationStateChanged(QAbstractAnimation"
+        "Job*, QAbstractAnimationJob::State, "
+        "QAbstractAnimationJob::State)', which Qt's source does not mark "
+        "for use from outside Qt and has no code for that could be taken. "
+        "Qt's 'QQuickTransitionInstance::QQuickTransitionInstance(const "
+        "QQuickTransitionInstance &other)': leans on "
         "'QQuickTransitionInstance::animationStateChanged(QAbstractAnimation"
         "Job*, QAbstractAnimationJob::State, "
         "QAbstractAnimationJob::State)', which Qt's source does not mark "

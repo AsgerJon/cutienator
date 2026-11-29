@@ -733,3 +733,28 @@ void ritual_drop_QAccessibleQuickItem__QList_QAccessible_Attribute(
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QTextDocument * QAccessibleQuickItem::m_doc
+extern "C" Q_DECL_EXPORT
+QTextDocument *ritual_get_20QAccessibleQuickItem5m_doc(
+    QAccessibleQuickItem *self) {
+  return self->m_doc;
+}
+
+//  writes the data member QTextDocument * QAccessibleQuickItem::m_doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAccessibleQuickItem5m_doc(
+    QAccessibleQuickItem *self,
+    QTextDocument *value) {
+  self->m_doc = value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

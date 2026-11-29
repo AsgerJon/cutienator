@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_2_1_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_2_1_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_2_1_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix4x3fv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix4x3fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix3x4fv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix3x4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix4x2fv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix4x2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix2x4fv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix2x4fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix3x2fv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix3x2fv": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix2x3fv": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_2_1_CoreBackend9Functions18UniformMatrix2x3fv": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -19,6 +19,27 @@
     ],
     "ritual_ZN10Qt3DRender6Render15SkeletonFunctorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render15SkeletonFunctorC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15SkeletonFunctor10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15SkeletonFunctor10m_renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15SkeletonFunctor17m_skeletonManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15SkeletonFunctor17m_skeletonManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render15SkeletonFunctor14m_jointManager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render15SkeletonFunctor14m_jointManager": [
+      "nothing", "address", "address"
     ]
   }
 }

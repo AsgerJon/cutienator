@@ -22,6 +22,36 @@
     ],
     "ritual_drop_QtBluezPeripheralDescriptor__InterfaceList": [
       "nothing", "address"
+    ],
+    "ritual_get_27QtBluezPeripheralDescriptor9m_adaptor": [
+      "address", "address"
+    ],
+    "ritual_set_27QtBluezPeripheralDescriptor9m_adaptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QtBluezPeripheralDescriptor20m_characteristicPath": [
+      "text", "address"
+    ],
+    "ritual_set_27QtBluezPeripheralDescriptor20m_characteristicPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QtBluezPeripheralDescriptor7m_value": [
+      "address", "address"
+    ],
+    "ritual_set_27QtBluezPeripheralDescriptor7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QtBluezPeripheralDescriptor7m_flags": [
+      "address", "address"
+    ],
+    "ritual_set_27QtBluezPeripheralDescriptor7m_flags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QtBluezPeripheralDescriptor22m_characteristicHandle": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_27QtBluezPeripheralDescriptor22m_characteristicHandle": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

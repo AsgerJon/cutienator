@@ -11,6 +11,8 @@
     "ritual_ZN21QTextureBufferForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QTextureBufferForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QTextureBufferForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QTextureBufferForeignC1Ev": ["address"],
+    "ritual_ZN21QTextureBufferForeignC1ERKS_": ["address", "address"]
   }
 }

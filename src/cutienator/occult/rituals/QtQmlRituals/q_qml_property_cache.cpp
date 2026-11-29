@@ -696,3 +696,245 @@ const QQmlPropertyData * ritual_ZNK17QQmlPropertyCache8propertyI7QStringEEPK16QQ
     const QQmlRefPointer<QQmlContextData> *context) {
   return self->property<QString>(*key, object, *context);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlenumdata_p.h>
+
+//  reads the data member int QQmlPropertyCache::propertyIndexCacheStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlPropertyCache23propertyIndexCacheStart(
+    QQmlPropertyCache *self) {
+  return self->propertyIndexCacheStart;
+}
+
+//  writes the data member int QQmlPropertyCache::propertyIndexCacheStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache23propertyIndexCacheStart(
+    QQmlPropertyCache *self,
+    int value) {
+  self->propertyIndexCacheStart = value;
+}
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QQmlPropertyCache::_parent
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_17QQmlPropertyCache7_parent(
+    QQmlPropertyCache *self) {
+  return &self->_parent;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlPropertyCache::_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache7_parent(
+    QQmlPropertyCache *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->_parent = *value;
+}
+
+//  reads the data member IndexCache QQmlPropertyCache::propertyIndexCache
+extern "C" Q_DECL_EXPORT
+QList<QQmlPropertyData> *ritual_get_17QQmlPropertyCache18propertyIndexCache(
+    QQmlPropertyCache *self) {
+  return &self->propertyIndexCache;
+}
+
+//  writes the data member IndexCache QQmlPropertyCache::propertyIndexCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache18propertyIndexCache(
+    QQmlPropertyCache *self,
+    const QList<QQmlPropertyData> *value) {
+  self->propertyIndexCache = *value;
+}
+
+//  reads the data member IndexCache QQmlPropertyCache::methodIndexCache
+extern "C" Q_DECL_EXPORT
+QList<QQmlPropertyData> *ritual_get_17QQmlPropertyCache16methodIndexCache(
+    QQmlPropertyCache *self) {
+  return &self->methodIndexCache;
+}
+
+//  writes the data member IndexCache QQmlPropertyCache::methodIndexCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache16methodIndexCache(
+    QQmlPropertyCache *self,
+    const QList<QQmlPropertyData> *value) {
+  self->methodIndexCache = *value;
+}
+
+//  reads the data member IndexCache
+//      QQmlPropertyCache::signalHandlerIndexCache
+extern "C" Q_DECL_EXPORT
+QList<QQmlPropertyData> *ritual_get_17QQmlPropertyCache23signalHandlerIndexCache(
+    QQmlPropertyCache *self) {
+  return &self->signalHandlerIndexCache;
+}
+
+//  writes the data member IndexCache
+//      QQmlPropertyCache::signalHandlerIndexCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache23signalHandlerIndexCache(
+    QQmlPropertyCache *self,
+    const QList<QQmlPropertyData> *value) {
+  self->signalHandlerIndexCache = *value;
+}
+
+//  reads the data member AllowedRevisionCache
+//      QQmlPropertyCache::allowedRevisionCache
+extern "C" Q_DECL_EXPORT
+QList<QTypeRevision> *ritual_get_17QQmlPropertyCache20allowedRevisionCache(
+    QQmlPropertyCache *self) {
+  return &self->allowedRevisionCache;
+}
+
+//  writes the data member AllowedRevisionCache
+//      QQmlPropertyCache::allowedRevisionCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache20allowedRevisionCache(
+    QQmlPropertyCache *self,
+    const QList<QTypeRevision> *value) {
+  self->allowedRevisionCache = *value;
+}
+
+//  reads the data member QList<QQmlEnumData> QQmlPropertyCache::enumCache
+extern "C" Q_DECL_EXPORT
+QList<QQmlEnumData> *ritual_get_17QQmlPropertyCache9enumCache(
+    QQmlPropertyCache *self) {
+  return &self->enumCache;
+}
+
+//  writes the data member QList<QQmlEnumData> QQmlPropertyCache::enumCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache9enumCache(
+    QQmlPropertyCache *self,
+    const QList<QQmlEnumData> *value) {
+  self->enumCache = *value;
+}
+
+//  reads the data member QByteArray QQmlPropertyCache::_dynamicClassName
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QQmlPropertyCache17_dynamicClassName(
+    QQmlPropertyCache *self) {
+  return &self->_dynamicClassName;
+}
+
+//  writes the data member QByteArray QQmlPropertyCache::_dynamicClassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache17_dynamicClassName(
+    QQmlPropertyCache *self,
+    const QByteArray *value) {
+  self->_dynamicClassName = *value;
+}
+
+//  reads the data member QByteArray QQmlPropertyCache::_dynamicStringData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QQmlPropertyCache18_dynamicStringData(
+    QQmlPropertyCache *self) {
+  return &self->_dynamicStringData;
+}
+
+//  writes the data member QByteArray QQmlPropertyCache::_dynamicStringData
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache18_dynamicStringData(
+    QQmlPropertyCache *self,
+    const QByteArray *value) {
+  self->_dynamicStringData = *value;
+}
+
+//  reads the data member QByteArray
+//      QQmlPropertyCache::_listPropertyAssignBehavior
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QQmlPropertyCache27_listPropertyAssignBehavior(
+    QQmlPropertyCache *self) {
+  return &self->_listPropertyAssignBehavior;
+}
+
+//  writes the data member QByteArray
+//      QQmlPropertyCache::_listPropertyAssignBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache27_listPropertyAssignBehavior(
+    QQmlPropertyCache *self,
+    const QByteArray *value) {
+  self->_listPropertyAssignBehavior = *value;
+}
+
+//  reads the data member QString QQmlPropertyCache::_defaultPropertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQmlPropertyCache20_defaultPropertyName(
+    QQmlPropertyCache *self) {
+  return new QString(self->_defaultPropertyName);
+}
+
+//  writes the data member QString QQmlPropertyCache::_defaultPropertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache20_defaultPropertyName(
+    QQmlPropertyCache *self,
+    const QString *value) {
+  self->_defaultPropertyName = *value;
+}
+
+//  reads the data member QQmlPropertyCacheMethodArguments *
+//      QQmlPropertyCache::argumentsCache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCacheMethodArguments *ritual_get_17QQmlPropertyCache14argumentsCache(
+    QQmlPropertyCache *self) {
+  return self->argumentsCache;
+}
+
+//  writes the data member QQmlPropertyCacheMethodArguments *
+//      QQmlPropertyCache::argumentsCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache14argumentsCache(
+    QQmlPropertyCache *self,
+    QQmlPropertyCacheMethodArguments *value) {
+  self->argumentsCache = value;
+}
+
+//  reads the data member int QQmlPropertyCache::methodIndexCacheStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlPropertyCache21methodIndexCacheStart(
+    QQmlPropertyCache *self) {
+  return self->methodIndexCacheStart;
+}
+
+//  writes the data member int QQmlPropertyCache::methodIndexCacheStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache21methodIndexCacheStart(
+    QQmlPropertyCache *self,
+    int value) {
+  self->methodIndexCacheStart = value;
+}
+
+//  reads the data member int QQmlPropertyCache::signalHandlerIndexCacheStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlPropertyCache28signalHandlerIndexCacheStart(
+    QQmlPropertyCache *self) {
+  return self->signalHandlerIndexCacheStart;
+}
+
+//  writes the data member int
+//      QQmlPropertyCache::signalHandlerIndexCacheStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache28signalHandlerIndexCacheStart(
+    QQmlPropertyCache *self,
+    int value) {
+  self->signalHandlerIndexCacheStart = value;
+}
+
+//  reads the data member int QQmlPropertyCache::_jsFactoryMethodIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlPropertyCache21_jsFactoryMethodIndex(
+    QQmlPropertyCache *self) {
+  return self->_jsFactoryMethodIndex;
+}
+
+//  writes the data member int QQmlPropertyCache::_jsFactoryMethodIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlPropertyCache21_jsFactoryMethodIndex(
+    QQmlPropertyCache *self,
+    int value) {
+  self->_jsFactoryMethodIndex = value;
+}

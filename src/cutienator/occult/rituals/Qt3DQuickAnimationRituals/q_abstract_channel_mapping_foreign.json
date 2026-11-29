@@ -11,6 +11,10 @@
     "ritual_ZN30QAbstractChannelMappingForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30QAbstractChannelMappingForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN30QAbstractChannelMappingForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN30QAbstractChannelMappingForeignC1Ev": ["address"],
+    "ritual_ZN30QAbstractChannelMappingForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

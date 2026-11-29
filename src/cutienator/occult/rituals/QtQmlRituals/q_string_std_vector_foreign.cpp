@@ -33,3 +33,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QStringStdVectorForeignD1Ev(QStringStdVectorForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStringStdVectorForeign::QStringStdVectorForeign()
+extern "C" Q_DECL_EXPORT
+QStringStdVectorForeign *ritual_ZN23QStringStdVectorForeignC1Ev() {
+  return new QStringStdVectorForeign();
+}
+
+//  QStringStdVectorForeign::QStringStdVectorForeign(const
+//      QStringStdVectorForeign &other)
+extern "C" Q_DECL_EXPORT
+QStringStdVectorForeign *ritual_ZN23QStringStdVectorForeignC1ERKS_(
+    const QStringStdVectorForeign *other) {
+  return new QStringStdVectorForeign(*other);
+}

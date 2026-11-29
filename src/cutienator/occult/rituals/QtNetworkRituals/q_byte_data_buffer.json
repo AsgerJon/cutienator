@@ -46,6 +46,20 @@
     "ritual_ZN15QByteDataBufferixEx": ["address", "address", "long long"],
     "ritual_ZNK15QByteDataBuffer11canReadLineEv": ["bool", "address"],
     "ritual_ZNK15QByteDataBuffer4lastEv": ["address", "address"],
-    "ritual_ZN15QByteDataBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN15QByteDataBufferD1Ev": ["nothing", "address"],
+    "ritual_ZN15QByteDataBufferC1Ev": ["address"],
+    "ritual_ZN15QByteDataBufferC1ERKS_": ["address", "address"],
+    "ritual_get_15QByteDataBuffer7buffers": ["address", "address"],
+    "ritual_set_15QByteDataBuffer7buffers": ["nothing", "address", "address"],
+    "ritual_get_15QByteDataBuffer18bufferCompleteSize": [
+      "long long", "address"
+    ],
+    "ritual_set_15QByteDataBuffer18bufferCompleteSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_15QByteDataBuffer8firstPos": ["long long", "address"],
+    "ritual_set_15QByteDataBuffer8firstPos": [
+      "nothing", "address", "long long"
+    ]
   }
 }

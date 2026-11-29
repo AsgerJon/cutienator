@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class ImportsList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ImportsList that has a ritual and that
   Python can call so far, 3 names in all: 'finish', 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::ImportsList that Python
+  can read are attributes, 3 in all: 'importSpecifierToken',
+  'importSpecifier', 'next'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,58 @@ class ImportsList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ImportsList, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  importSpecifierToken = Field()
+  importSpecifier = Field()
+  next = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importSpecifierToken.GET
+  def _getImportSpecifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportsList::importSpecifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ImportsList. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ImportsList::importSpecifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST11ImportsList20importSpecifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @importSpecifier.GET
+  def _getImportSpecifier(self) -> Optional[QQmlJS.AST.ImportSpecifier]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ImportSpecifier *
+    QQmlJS::AST::ImportsList::importSpecifier'.
+    """
+    #  reads the data member ImportSpecifier *
+    #      QQmlJS::AST::ImportsList::importSpecifier
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST11ImportsList15importSpecifier',
+    )
+    return QQmlJS.AST.ImportSpecifier._cuteAt(address)
+
+  @next.GET
+  def _getNext(self) -> Optional[ImportsList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ImportsList *
+    QQmlJS::AST::ImportsList::next'.
+    """
+    #  reads the data member ImportsList * QQmlJS::AST::ImportsList::next
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST11ImportsList4next')
+    return ImportsList._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -141,6 +191,54 @@ class ImportsList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @importSpecifierToken.SET
+  def _setImportSpecifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ImportsList::importSpecifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'importSpecifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ImportsList::importSpecifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11ImportsList20importSpecifierToken',
+        self._valueOf(value),
+    )
+
+  @importSpecifier.SET
+  def _setImportSpecifier(self, value: QQmlJS.AST.ImportSpecifier) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ImportSpecifier *
+    QQmlJS::AST::ImportsList::importSpecifier'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ImportSpecifier, NoneType)):
+      raise TypeException(
+          'importSpecifier', value, QQmlJS.AST.ImportSpecifier, NoneType)
+    #  writes the data member ImportSpecifier *
+    #      QQmlJS::AST::ImportsList::importSpecifier
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11ImportsList15importSpecifier',
+        self._addressOf(value),
+    )
+
+  @next.SET
+  def _setNext(self, value: ImportsList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ImportsList *
+    QQmlJS::AST::ImportsList::next'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (ImportsList, NoneType)):
+      raise TypeException('next', value, ImportsList, NoneType)
+    #  writes the data member ImportsList * QQmlJS::AST::ImportsList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST11ImportsList4next', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

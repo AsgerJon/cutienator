@@ -197,3 +197,58 @@ bool ritual_take_Qt3DInput_QMouseHandlerPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QMouseHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMouseDevice *
+//      Qt3DInput::QMouseHandlerPrivate::m_mouseDevice
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QMouseDevice *ritual_get_9Qt3DInput20QMouseHandlerPrivate13m_mouseDevice(
+    Qt3DInput::QMouseHandlerPrivate *self) {
+  return self->m_mouseDevice;
+}
+
+//  writes the data member QMouseDevice *
+//      Qt3DInput::QMouseHandlerPrivate::m_mouseDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput20QMouseHandlerPrivate13m_mouseDevice(
+    Qt3DInput::QMouseHandlerPrivate *self,
+    Qt3DInput::QMouseDevice *value) {
+  self->m_mouseDevice = value;
+}
+
+//  reads the data member bool
+//      Qt3DInput::QMouseHandlerPrivate::m_containsMouse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9Qt3DInput20QMouseHandlerPrivate15m_containsMouse(
+    Qt3DInput::QMouseHandlerPrivate *self) {
+  return self->m_containsMouse;
+}
+
+//  writes the data member bool
+//      Qt3DInput::QMouseHandlerPrivate::m_containsMouse
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput20QMouseHandlerPrivate15m_containsMouse(
+    Qt3DInput::QMouseHandlerPrivate *self,
+    bool value) {
+  self->m_containsMouse = value;
+}
+
+//  reads the data member QTimer *
+//      Qt3DInput::QMouseHandlerPrivate::m_pressAndHoldTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_9Qt3DInput20QMouseHandlerPrivate19m_pressAndHoldTimer(
+    Qt3DInput::QMouseHandlerPrivate *self) {
+  return self->m_pressAndHoldTimer;
+}
+
+//  writes the data member QTimer *
+//      Qt3DInput::QMouseHandlerPrivate::m_pressAndHoldTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput20QMouseHandlerPrivate19m_pressAndHoldTimer(
+    Qt3DInput::QMouseHandlerPrivate *self,
+    QTimer *value) {
+  self->m_pressAndHoldTimer = value;
+}

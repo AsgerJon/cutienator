@@ -88,6 +88,8 @@
     ],
     "ritual_drop_QAccessibleWidget__QList_std_pair_QAccessibleInterface_QAccessible_Relation": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_17QAccessibleWidget1d": ["address", "address"],
+    "ritual_set_17QAccessibleWidget1d": ["nothing", "address", "address"]
   }
 }

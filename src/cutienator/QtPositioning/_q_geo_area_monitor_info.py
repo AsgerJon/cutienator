@@ -488,6 +488,18 @@ class QGeoAreaMonitorInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoAreaMonitorInfo:
+    """
+    Gives a new QGeoAreaMonitorInfo made by Qt's copy constructor: a C++
+    QGeoAreaMonitorInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoAreaMonitorInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoAreaMonitorInfo:
+    """As '__copy__': C++ copies a QGeoAreaMonitorInfo whole."""
+    return QGeoAreaMonitorInfo(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGeoAreaMonitorInfo) -> bool:
     """

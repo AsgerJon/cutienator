@@ -31,6 +31,22 @@
     "ritual_ZN18qdesigner_internalneERKNS_8ItemDataES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18qdesigner_internal8ItemDataD1Ev": ["nothing", "address"]
+    "ritual_ZN18qdesigner_internal8ItemDataD1Ev": ["nothing", "address"],
+    "ritual_ZN18qdesigner_internal8ItemDataC1ERKS0_": ["address", "address"],
+    "ritual_get_18qdesigner_internal8ItemData12m_properties": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal8ItemData12m_properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_qdesigner_internal__ItemData": ["address"],
+    "ritual_list_add_qdesigner_internal__ItemData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_qdesigner_internal__ItemData": ["long long", "address"],
+    "ritual_list_at_qdesigner_internal__ItemData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_qdesigner_internal__ItemData": ["nothing", "address"]
   }
 }

@@ -32,3 +32,41 @@ const Qt3DCore::QAbstractServiceProvider *ritual_ZNK8Qt3DCore31QAbstractServiceP
     const Qt3DCore::QAbstractServiceProviderPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      Qt3DCore::QAbstractServiceProviderPrivate::m_type
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore31QAbstractServiceProviderPrivate6m_type(
+    Qt3DCore::QAbstractServiceProviderPrivate *self) {
+  return self->m_type;
+}
+
+//  writes the data member int
+//      Qt3DCore::QAbstractServiceProviderPrivate::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore31QAbstractServiceProviderPrivate6m_type(
+    Qt3DCore::QAbstractServiceProviderPrivate *self,
+    int value) {
+  self->m_type = value;
+}
+
+//  reads the data member QString
+//      Qt3DCore::QAbstractServiceProviderPrivate::m_description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8Qt3DCore31QAbstractServiceProviderPrivate13m_description(
+    Qt3DCore::QAbstractServiceProviderPrivate *self) {
+  return new QString(self->m_description);
+}
+
+//  writes the data member QString
+//      Qt3DCore::QAbstractServiceProviderPrivate::m_description
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore31QAbstractServiceProviderPrivate13m_description(
+    Qt3DCore::QAbstractServiceProviderPrivate *self,
+    const QString *value) {
+  self->m_description = *value;
+}

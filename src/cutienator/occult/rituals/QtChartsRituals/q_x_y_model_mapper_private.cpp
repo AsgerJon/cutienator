@@ -243,3 +243,158 @@ const QXYModelMapper *ritual_ZNK21QXYModelMapperPrivate6q_funcEv(
     const QXYModelMapperPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QXYSeries * QXYModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QXYSeries *ritual_get_21QXYModelMapperPrivate8m_series(
+    QXYModelMapperPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QXYSeries * QXYModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate8m_series(
+    QXYModelMapperPrivate *self,
+    QXYSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QAbstractItemModel * QXYModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_21QXYModelMapperPrivate7m_model(
+    QXYModelMapperPrivate *self) {
+  return self->m_model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QXYModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate7m_model(
+    QXYModelMapperPrivate *self,
+    QAbstractItemModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member int QXYModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QXYModelMapperPrivate7m_first(QXYModelMapperPrivate *self) {
+  return self->m_first;
+}
+
+//  writes the data member int QXYModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate7m_first(
+    QXYModelMapperPrivate *self,
+    int value) {
+  self->m_first = value;
+}
+
+//  reads the data member int QXYModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QXYModelMapperPrivate7m_count(QXYModelMapperPrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QXYModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate7m_count(
+    QXYModelMapperPrivate *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QXYModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_21QXYModelMapperPrivate13m_orientation(
+    QXYModelMapperPrivate *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QXYModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate13m_orientation(
+    QXYModelMapperPrivate *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member int QXYModelMapperPrivate::m_xSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QXYModelMapperPrivate10m_xSection(
+    QXYModelMapperPrivate *self) {
+  return self->m_xSection;
+}
+
+//  writes the data member int QXYModelMapperPrivate::m_xSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate10m_xSection(
+    QXYModelMapperPrivate *self,
+    int value) {
+  self->m_xSection = value;
+}
+
+//  reads the data member int QXYModelMapperPrivate::m_ySection
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QXYModelMapperPrivate10m_ySection(
+    QXYModelMapperPrivate *self) {
+  return self->m_ySection;
+}
+
+//  writes the data member int QXYModelMapperPrivate::m_ySection
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate10m_ySection(
+    QXYModelMapperPrivate *self,
+    int value) {
+  self->m_ySection = value;
+}
+
+//  reads the data member bool QXYModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QXYModelMapperPrivate20m_seriesSignalsBlock(
+    QXYModelMapperPrivate *self) {
+  return self->m_seriesSignalsBlock;
+}
+
+//  writes the data member bool QXYModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate20m_seriesSignalsBlock(
+    QXYModelMapperPrivate *self,
+    bool value) {
+  self->m_seriesSignalsBlock = value;
+}
+
+//  reads the data member bool QXYModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QXYModelMapperPrivate19m_modelSignalsBlock(
+    QXYModelMapperPrivate *self) {
+  return self->m_modelSignalsBlock;
+}
+
+//  writes the data member bool QXYModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate19m_modelSignalsBlock(
+    QXYModelMapperPrivate *self,
+    bool value) {
+  self->m_modelSignalsBlock = value;
+}
+
+//  reads the data member QXYModelMapper * QXYModelMapperPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QXYModelMapper *ritual_get_21QXYModelMapperPrivate5q_ptr(
+    QXYModelMapperPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QXYModelMapper * QXYModelMapperPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QXYModelMapperPrivate5q_ptr(
+    QXYModelMapperPrivate *self,
+    QXYModelMapper *value) {
+  self->q_ptr = value;
+}

@@ -20,6 +20,30 @@
     ],
     "ritual_take_Qt3DCore_QSkeletonLoaderPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_8Qt3DCore22QSkeletonLoaderPrivate8m_source": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QSkeletonLoaderPrivate8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore22QSkeletonLoaderPrivate14m_createJoints": [
+      "bool", "address"
+    ],
+    "ritual_set_8Qt3DCore22QSkeletonLoaderPrivate14m_createJoints": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_8Qt3DCore22QSkeletonLoaderPrivate8m_status": [
+      "int", "address"
+    ],
+    "ritual_set_8Qt3DCore22QSkeletonLoaderPrivate8m_status": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore22QSkeletonLoaderPrivate11m_rootJoint": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore22QSkeletonLoaderPrivate11m_rootJoint": [
+      "nothing", "address", "address"
     ]
   }
 }

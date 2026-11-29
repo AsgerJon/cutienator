@@ -45,3 +45,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QTextItemD1Ev(QTextItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextItem::QTextItem()
+extern "C" Q_DECL_EXPORT
+QTextItem *ritual_ZN9QTextItemC1Ev() {
+  return new QTextItem();
+}
+
+//  QTextItem::QTextItem(const QTextItem &other)
+extern "C" Q_DECL_EXPORT
+QTextItem *ritual_ZN9QTextItemC1ERKS_(const QTextItem *other) {
+  return new QTextItem(*other);
+}

@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -64,7 +66,12 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
   'valueMetaType', 'unlinkAndDeref', 'notifyNonRecursive', 'get',
   'makeUntyped', 'detachFromProperty', 'currentlyEvaluatingBinding',
   'hasCustomVTable', 'isQmlBinding', 'destroyAndFreeMemory'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPropertyBindingPrivate that Python can read are attributes, 12 in all:
+  'updating', 'hasStaticObserver', 'pendingNotify', 'hasBindingWrapper',
+  'isQQmlPropertyBinding', 'm_sticky', 'vtable', 'firstObserver',
+  'propertyDataPtr', 'm_error', 'metaType', 'dependencyObserverCount'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -264,12 +271,177 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPropertyBindingPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  updating = Field()
+  hasStaticObserver = Field()
+  pendingNotify = Field()
+  hasBindingWrapper = Field()
+  isQQmlPropertyBinding = Field()
+  m_sticky = Field()
+  vtable = Field()
+  firstObserver = Field()
+  propertyDataPtr = Field()
+  m_error = Field()
+  metaType = Field()
+  dependencyObserverCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @updating.GET
+  def _getUpdating(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPropertyBindingPrivate::updating'.
+    """
+    #  reads the data member bool QPropertyBindingPrivate::updating
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate8updating',
+    )
+
+  @hasStaticObserver.GET
+  def _getHasStaticObserver(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPropertyBindingPrivate::hasStaticObserver'.
+    """
+    #  reads the data member bool QPropertyBindingPrivate::hasStaticObserver
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate17hasStaticObserver',
+    )
+
+  @pendingNotify.GET
+  def _getPendingNotify(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPropertyBindingPrivate::pendingNotify'.
+    """
+    #  reads the data member bool QPropertyBindingPrivate::pendingNotify
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate13pendingNotify',
+    )
+
+  @hasBindingWrapper.GET
+  def _getHasBindingWrapper(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPropertyBindingPrivate::hasBindingWrapper'.
+    """
+    #  reads the data member bool QPropertyBindingPrivate::hasBindingWrapper
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate17hasBindingWrapper',
+    )
+
+  @isQQmlPropertyBinding.GET
+  def _getIsQQmlPropertyBinding(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPropertyBindingPrivate::isQQmlPropertyBinding'.
+    """
+    #  reads the data member bool
+    #      QPropertyBindingPrivate::isQQmlPropertyBinding
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate21isQQmlPropertyBinding',
+    )
+
+  @m_sticky.GET
+  def _getM_sticky(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPropertyBindingPrivate::m_sticky'.
+    """
+    #  reads the data member bool QPropertyBindingPrivate::m_sticky
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate8m_sticky',
+    )
+
+  @vtable.GET
+  def _getVtable(self) -> Optional[QtPrivate.BindingFunctionVTable]:
+    """
+    Reads Qt's data member 'const QtPrivate::BindingFunctionVTable *
+    QPropertyBindingPrivate::vtable'.
+    """
+    #  reads the data member const QtPrivate::BindingFunctionVTable *
+    #      QPropertyBindingPrivate::vtable
+    address = self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate6vtable',
+    )
+    return QtPrivate.BindingFunctionVTable._cuteAt(address)
+
+  @firstObserver.GET
+  def _getFirstObserver(self) -> QPropertyObserverPointer:
+    """
+    Reads Qt's data member 'QPropertyObserverPointer
+    QPropertyBindingPrivate::firstObserver' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QPropertyBindingPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPropertyObserverPointer
+    #      QPropertyBindingPrivate::firstObserver
+    address = self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate13firstObserver',
+    )
+    from . import QPropertyObserverPointer
+    return QPropertyObserverPointer._cuteInside(address, self)
+
+  @propertyDataPtr.GET
+  def _getPropertyDataPtr(self) -> Optional[QUntypedPropertyData]:
+    """
+    Reads Qt's data member 'QUntypedPropertyData *
+    QPropertyBindingPrivate::propertyDataPtr'.
+    """
+    #  reads the data member QUntypedPropertyData *
+    #      QPropertyBindingPrivate::propertyDataPtr
+    address = self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate15propertyDataPtr',
+    )
+    from . import QUntypedPropertyData
+    return QUntypedPropertyData._cuteAt(address)
+
+  @m_error.GET
+  def _getM_error(self) -> QPropertyBindingError:
+    """
+    Reads Qt's data member 'QPropertyBindingError
+    QPropertyBindingPrivate::m_error' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPropertyBindingPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPropertyBindingError
+    #      QPropertyBindingPrivate::m_error
+    address = self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate7m_error',
+    )
+    from . import QPropertyBindingError
+    return QPropertyBindingError._cuteInside(address, self)
+
+  @metaType.GET
+  def _getMetaType(self) -> QMetaType:
+    """
+    Reads Qt's data member 'QMetaType QPropertyBindingPrivate::metaType' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPropertyBindingPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMetaType QPropertyBindingPrivate::metaType
+    address = self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate8metaType',
+    )
+    from . import QMetaType
+    return QMetaType._cuteInside(address, self)
+
+  @dependencyObserverCount.GET
+  def _getDependencyObserverCount(self) -> int:
+    """
+    Reads Qt's data member 'size_t
+    QPropertyBindingPrivate::dependencyObserverCount'.
+    """
+    #  reads the data member size_t
+    #      QPropertyBindingPrivate::dependencyObserverCount
+    return self.uglySide.call(
+        'ritual_get_23QPropertyBindingPrivate23dependencyObserverCount',
+    )
 
   def bindingFunctionVTable(
       self,
@@ -387,6 +559,187 @@ class QPropertyBindingPrivate(QtPrivate.RefCounted):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @updating.SET
+  def _setUpdating(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPropertyBindingPrivate::updating'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updating', value, bool)
+    #  writes the data member bool QPropertyBindingPrivate::updating
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate8updating', value,
+    )
+
+  @hasStaticObserver.SET
+  def _setHasStaticObserver(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPropertyBindingPrivate::hasStaticObserver'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasStaticObserver', value, bool)
+    #  writes the data member bool QPropertyBindingPrivate::hasStaticObserver
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate17hasStaticObserver', value,
+    )
+
+  @pendingNotify.SET
+  def _setPendingNotify(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPropertyBindingPrivate::pendingNotify'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingNotify', value, bool)
+    #  writes the data member bool QPropertyBindingPrivate::pendingNotify
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate13pendingNotify', value,
+    )
+
+  @hasBindingWrapper.SET
+  def _setHasBindingWrapper(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPropertyBindingPrivate::hasBindingWrapper'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasBindingWrapper', value, bool)
+    #  writes the data member bool QPropertyBindingPrivate::hasBindingWrapper
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate17hasBindingWrapper', value,
+    )
+
+  @isQQmlPropertyBinding.SET
+  def _setIsQQmlPropertyBinding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPropertyBindingPrivate::isQQmlPropertyBinding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isQQmlPropertyBinding', value, bool)
+    #  writes the data member bool
+    #      QPropertyBindingPrivate::isQQmlPropertyBinding
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate21isQQmlPropertyBinding', value,
+    )
+
+  @m_sticky.SET
+  def _setM_sticky(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPropertyBindingPrivate::m_sticky'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sticky', value, bool)
+    #  writes the data member bool QPropertyBindingPrivate::m_sticky
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate8m_sticky', value,
+    )
+
+  @vtable.SET
+  def _setVtable(self, value: QtPrivate.BindingFunctionVTable) -> None:
+    """
+    Writes Qt's data member 'const QtPrivate::BindingFunctionVTable *
+    QPropertyBindingPrivate::vtable'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtPrivate.BindingFunctionVTable, NoneType)):
+      raise TypeException(
+          'vtable', value, QtPrivate.BindingFunctionVTable, NoneType)
+    #  writes the data member const QtPrivate::BindingFunctionVTable *
+    #      QPropertyBindingPrivate::vtable
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate6vtable',
+        self._addressOf(value),
+    )
+
+  @firstObserver.SET
+  def _setFirstObserver(self, value: QPropertyObserverPointer) -> None:
+    """
+    Writes Qt's data member 'QPropertyObserverPointer
+    QPropertyBindingPrivate::firstObserver'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QPropertyObserverPointer
+    if not isinstance(value, QPropertyObserverPointer):
+      raise TypeException('firstObserver', value, QPropertyObserverPointer)
+    #  writes the data member QPropertyObserverPointer
+    #      QPropertyBindingPrivate::firstObserver
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate13firstObserver',
+        self._valueOf(value),
+    )
+
+  @propertyDataPtr.SET
+  def _setPropertyDataPtr(self, value: QUntypedPropertyData) -> None:
+    """
+    Writes Qt's data member 'QUntypedPropertyData *
+    QPropertyBindingPrivate::propertyDataPtr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QUntypedPropertyData
+    if not isinstance(value, (QUntypedPropertyData, NoneType)):
+      raise TypeException(
+          'propertyDataPtr', value, QUntypedPropertyData, NoneType)
+    #  writes the data member QUntypedPropertyData *
+    #      QPropertyBindingPrivate::propertyDataPtr
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate15propertyDataPtr',
+        self._addressOf(value),
+    )
+
+  @m_error.SET
+  def _setM_error(self, value: QPropertyBindingError) -> None:
+    """
+    Writes Qt's data member 'QPropertyBindingError
+    QPropertyBindingPrivate::m_error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPropertyBindingError
+    if not isinstance(value, QPropertyBindingError):
+      raise TypeException('m_error', value, QPropertyBindingError)
+    #  writes the data member QPropertyBindingError
+    #      QPropertyBindingPrivate::m_error
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate7m_error', self._valueOf(value),
+    )
+
+  @metaType.SET
+  def _setMetaType(self, value: QMetaType) -> None:
+    """
+    Writes Qt's data member 'QMetaType QPropertyBindingPrivate::metaType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaType
+    if not isinstance(value, QMetaType):
+      raise TypeException('metaType', value, QMetaType)
+    #  writes the data member QMetaType QPropertyBindingPrivate::metaType
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate8metaType',
+        self._valueOf(value),
+    )
+
+  @dependencyObserverCount.SET
+  def _setDependencyObserverCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t
+    QPropertyBindingPrivate::dependencyObserverCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dependencyObserverCount', value, int)
+    #  writes the data member size_t
+    #      QPropertyBindingPrivate::dependencyObserverCount
+    self.uglySide.call(
+        'ritual_set_23QPropertyBindingPrivate23dependencyObserverCount',
+        value,
+    )
 
   @overload()
   @overload(bool)

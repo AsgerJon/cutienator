@@ -169,6 +169,18 @@ class QPropertyBindingError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPropertyBindingError:
+    """
+    Gives a new QPropertyBindingError made by Qt's copy constructor: a C++
+    QPropertyBindingError of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPropertyBindingError(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyBindingError:
+    """As '__copy__': C++ copies a QPropertyBindingError whole."""
+    return QPropertyBindingError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import QObject
+from ..QtCore import QList, QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,7 +51,10 @@ class QRemoteObjectSourceIo(QObject):
   Python can call so far, 7 names in all: 'metaObject', 'disableRemoting',
   'serverAddress', 'handleConnection', 'onServerDisconnect', 'onServerRead',
   'serverRemoved'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  of another class that gives one back. The data members of Qt's
+  QRemoteObjectSourceIo that Python can read are attributes, 5 in all:
+  'm_sourceObjects', 'm_sourceRoots', 'm_rxName', 'm_rxArgs', 'm_address';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +121,92 @@ class QRemoteObjectSourceIo(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectSourceIo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sourceObjects = Field()
+  m_sourceRoots = Field()
+  m_rxName = Field()
+  m_rxArgs = Field()
+  m_address = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceObjects.GET
+  def _getM_sourceObjects(self) -> QMap[str, QRemoteObjectSourceBase]:
+    """
+    Reads Qt's data member 'QMap<QString, QRemoteObjectSourceBase *>
+    QRemoteObjectSourceIo::m_sourceObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QRemoteObjectSourceIo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QRemoteObjectSourceBase *>
+    #      QRemoteObjectSourceIo::m_sourceObjects
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo15m_sourceObjects',
+    )
+    from . import QRemoteObjectSourceBase
+    return QMap[str, QRemoteObjectSourceBase]._cuteInside(address, self)
+
+  @m_sourceRoots.GET
+  def _getM_sourceRoots(self) -> QMap[str, QRemoteObjectRootSource]:
+    """
+    Reads Qt's data member 'QMap<QString, QRemoteObjectRootSource *>
+    QRemoteObjectSourceIo::m_sourceRoots' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QRemoteObjectSourceIo. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<QString, QRemoteObjectRootSource *>
+    #      QRemoteObjectSourceIo::m_sourceRoots
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo13m_sourceRoots',
+    )
+    from . import QRemoteObjectRootSource
+    return QMap[str, QRemoteObjectRootSource]._cuteInside(address, self)
+
+  @m_rxName.GET
+  def _getM_rxName(self) -> str:
+    """
+    Reads Qt's data member 'QString QRemoteObjectSourceIo::m_rxName'.
+    """
+    #  reads the data member QString QRemoteObjectSourceIo::m_rxName
+    return self.uglySide.call('ritual_get_21QRemoteObjectSourceIo8m_rxName')
+
+  @m_rxArgs.GET
+  def _getM_rxArgs(self) -> QList[QVariant]:
+    """
+    Reads Qt's data member 'QVariantList QRemoteObjectSourceIo::m_rxArgs' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QRemoteObjectSourceIo. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantList QRemoteObjectSourceIo::m_rxArgs
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo8m_rxArgs',
+    )
+    from ..QtCore import QVariant
+    return QList[QVariant]._cuteInside(address, self)
+
+  @m_address.GET
+  def _getM_address(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QRemoteObjectSourceIo::m_address' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRemoteObjectSourceIo. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QRemoteObjectSourceIo::m_address
+    address = self.uglySide.call(
+        'ritual_get_21QRemoteObjectSourceIo9m_address',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -168,6 +253,93 @@ class QRemoteObjectSourceIo(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceObjects.SET
+  def _setM_sourceObjects(
+      self,
+      value: QMap[str, QRemoteObjectSourceBase],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QRemoteObjectSourceBase *>
+    QRemoteObjectSourceIo::m_sourceObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectSourceBase
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QRemoteObjectSourceBase](value)
+    if not isinstance(value, QMap[str, QRemoteObjectSourceBase]):
+      raise TypeException(
+          'm_sourceObjects', value, QMap[str, QRemoteObjectSourceBase])
+    #  writes the data member QMap<QString, QRemoteObjectSourceBase *>
+    #      QRemoteObjectSourceIo::m_sourceObjects
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo15m_sourceObjects',
+        self._valueOf(value),
+    )
+
+  @m_sourceRoots.SET
+  def _setM_sourceRoots(
+      self,
+      value: QMap[str, QRemoteObjectRootSource],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<QString, QRemoteObjectRootSource *>
+    QRemoteObjectSourceIo::m_sourceRoots'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRemoteObjectRootSource
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QRemoteObjectRootSource](value)
+    if not isinstance(value, QMap[str, QRemoteObjectRootSource]):
+      raise TypeException(
+          'm_sourceRoots', value, QMap[str, QRemoteObjectRootSource])
+    #  writes the data member QMap<QString, QRemoteObjectRootSource *>
+    #      QRemoteObjectSourceIo::m_sourceRoots
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo13m_sourceRoots',
+        self._valueOf(value),
+    )
+
+  @m_rxName.SET
+  def _setM_rxName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QRemoteObjectSourceIo::m_rxName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rxName', value, str)
+    #  writes the data member QString QRemoteObjectSourceIo::m_rxName
+    self.uglySide.call('ritual_set_21QRemoteObjectSourceIo8m_rxName', value)
+
+  @m_rxArgs.SET
+  def _setM_rxArgs(self, value: QList[QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantList QRemoteObjectSourceIo::m_rxArgs'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QList[QVariant](value)
+    if not isinstance(value, QList[QVariant]):
+      raise TypeException('m_rxArgs', value, QList[QVariant])
+    #  writes the data member QVariantList QRemoteObjectSourceIo::m_rxArgs
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo8m_rxArgs', self._valueOf(value),
+    )
+
+  @m_address.SET
+  def _setM_address(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QRemoteObjectSourceIo::m_address'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_address', value, QUrl)
+    #  writes the data member QUrl QRemoteObjectSourceIo::m_address
+    self.uglySide.call(
+        'ritual_set_21QRemoteObjectSourceIo9m_address', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

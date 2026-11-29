@@ -7,6 +7,41 @@
   "sigils": {
     "ritual_ZN18QShaderDescription15BuiltinVariableD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QShaderDescription15BuiltinVariableC1Ev": ["address"],
+    "ritual_ZN18QShaderDescription15BuiltinVariableC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QShaderDescription15BuiltinVariable4type": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription15BuiltinVariable4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription15BuiltinVariable7varType": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription15BuiltinVariable7varType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription15BuiltinVariable9arrayDims": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription15BuiltinVariable9arrayDims": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QShaderDescription__BuiltinVariable": ["address"],
+    "ritual_list_add_QShaderDescription__BuiltinVariable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QShaderDescription__BuiltinVariable": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QShaderDescription__BuiltinVariable": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QShaderDescription__BuiltinVariable": [
+      "nothing", "address"
     ]
   }
 }

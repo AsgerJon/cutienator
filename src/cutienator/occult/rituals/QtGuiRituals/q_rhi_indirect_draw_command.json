@@ -5,6 +5,32 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN23QRhiIndirectDrawCommandD1Ev": ["nothing", "address"]
+    "ritual_ZN23QRhiIndirectDrawCommandD1Ev": ["nothing", "address"],
+    "ritual_ZN23QRhiIndirectDrawCommandC1Ev": ["address"],
+    "ritual_ZN23QRhiIndirectDrawCommandC1ERKS_": ["address", "address"],
+    "ritual_get_23QRhiIndirectDrawCommand11vertexCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRhiIndirectDrawCommand11vertexCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRhiIndirectDrawCommand13instanceCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRhiIndirectDrawCommand13instanceCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRhiIndirectDrawCommand11firstVertex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRhiIndirectDrawCommand11firstVertex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QRhiIndirectDrawCommand13firstInstance": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QRhiIndirectDrawCommand13firstInstance": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

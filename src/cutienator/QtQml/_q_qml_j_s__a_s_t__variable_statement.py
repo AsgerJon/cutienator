@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class VariableStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::VariableStatement that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::VariableStatement that Python can
+  read are attributes, 2 in all: 'declarations', 'declarationKindToken'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,48 @@ class VariableStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::VariableStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  declarations = Field()
+  declarationKindToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declarations.GET
+  def _getDeclarations(self) -> Optional[QQmlJS.AST.VariableDeclarationList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::VariableDeclarationList *
+    QQmlJS::AST::VariableStatement::declarations'.
+    """
+    #  reads the data member VariableDeclarationList *
+    #      QQmlJS::AST::VariableStatement::declarations
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17VariableStatement12declarations',
+    )
+    return QQmlJS.AST.VariableDeclarationList._cuteAt(address)
+
+  @declarationKindToken.GET
+  def _getDeclarationKindToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::VariableStatement::declarationKindToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::VariableStatement. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::VariableStatement::declarationKindToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17VariableStatement20declarationKindToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +188,43 @@ class VariableStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declarations.SET
+  def _setDeclarations(
+      self,
+      value: QQmlJS.AST.VariableDeclarationList,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::VariableDeclarationList *
+    QQmlJS::AST::VariableStatement::declarations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.VariableDeclarationList, NoneType)):
+      raise TypeException(
+          'declarations', value, QQmlJS.AST.VariableDeclarationList, NoneType)
+    #  writes the data member VariableDeclarationList *
+    #      QQmlJS::AST::VariableStatement::declarations
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17VariableStatement12declarations',
+        self._addressOf(value),
+    )
+
+  @declarationKindToken.SET
+  def _setDeclarationKindToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::VariableStatement::declarationKindToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'declarationKindToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::VariableStatement::declarationKindToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17VariableStatement20declarationKindToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,8 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCacheItem that has a ritual and that Python can
   call so far, 5 names in all: 'size', 'reset', 'writeHeader',
   'writeCompressedData', 'canCompress'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QCacheItem that Python can read
+  are attributes, 2 in all: 'metaData', 'file'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +93,42 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCacheItem, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  metaData = Field()
+  file = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metaData.GET
+  def _getMetaData(self) -> QNetworkCacheMetaData:
+    """
+    Reads Qt's data member 'QNetworkCacheMetaData QCacheItem::metaData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCacheItem. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QNetworkCacheMetaData QCacheItem::metaData
+    address = self.uglySide.call('ritual_get_10QCacheItem8metaData')
+    from . import QNetworkCacheMetaData
+    return QNetworkCacheMetaData._cuteInside(address, self)
+
+  @file.GET
+  def _getFile(self) -> Optional[QSaveFile]:
+    """
+    Reads Qt's data member 'QSaveFile * QCacheItem::file'.
+    """
+    #  reads the data member QSaveFile * QCacheItem::file
+    address = self.uglySide.call('ritual_get_10QCacheItem4file')
+    from ..QtCore import QSaveFile
+    return QSaveFile._cuteAt(address)
 
   def size(self) -> int:
     """
@@ -118,6 +151,34 @@ class QCacheItem(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metaData.SET
+  def _setMetaData(self, value: QNetworkCacheMetaData) -> None:
+    """
+    Writes Qt's data member 'QNetworkCacheMetaData QCacheItem::metaData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkCacheMetaData
+    if not isinstance(value, QNetworkCacheMetaData):
+      raise TypeException('metaData', value, QNetworkCacheMetaData)
+    #  writes the data member QNetworkCacheMetaData QCacheItem::metaData
+    self.uglySide.call(
+        'ritual_set_10QCacheItem8metaData', self._valueOf(value),
+    )
+
+  @file.SET
+  def _setFile(self, value: QSaveFile) -> None:
+    """
+    Writes Qt's data member 'QSaveFile * QCacheItem::file'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSaveFile
+    if not isinstance(value, (QSaveFile, NoneType)):
+      raise TypeException('file', value, QSaveFile, NoneType)
+    #  writes the data member QSaveFile * QCacheItem::file
+    self.uglySide.call(
+        'ritual_set_10QCacheItem4file', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

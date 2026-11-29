@@ -20,6 +20,10 @@
     "ritual_ZNK3QV412CompiledData14TemplateObject16rawStringIndexAtEj": [
       "unsigned int", "address", "unsigned int"
     ],
-    "ritual_ZN3QV412CompiledData14TemplateObjectD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData14TemplateObjectD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData14TemplateObjectC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData14TemplateObjectC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

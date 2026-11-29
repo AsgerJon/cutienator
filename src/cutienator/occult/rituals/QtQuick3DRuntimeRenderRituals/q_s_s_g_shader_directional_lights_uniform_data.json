@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN38QSSGShaderDirectionalLightsUniformDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QSSGShaderDirectionalLightsUniformDataC1Ev": ["address"],
+    "ritual_ZN38QSSGShaderDirectionalLightsUniformDataC1ERKS_": [
+      "address", "address"
     ]
   }
 }

@@ -5,6 +5,16 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QPdfViewPrivate14DocumentLayoutD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPdfViewPrivate14DocumentLayoutD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPdfViewPrivate14DocumentLayoutC1Ev": ["address"],
+    "ritual_ZN15QPdfViewPrivate14DocumentLayoutC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate14DocumentLayout12documentSize": [
+      "address", "address"
+    ],
+    "ritual_set_15QPdfViewPrivate14DocumentLayout12documentSize": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -25,6 +25,12 @@
     "ritual_Zls6QDebugRK18QSSGShaderFeatures": [
       "address", "address", "address"
     ],
-    "ritual_ZN18QSSGShaderFeaturesD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSSGShaderFeaturesD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSSGShaderFeaturesC1Ev": ["address"],
+    "ritual_ZN18QSSGShaderFeaturesC1ERKS_": ["address", "address"],
+    "ritual_get_18QSSGShaderFeatures5flags": ["unsigned int", "address"],
+    "ritual_set_18QSSGShaderFeatures5flags": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

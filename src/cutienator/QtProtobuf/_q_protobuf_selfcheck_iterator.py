@@ -84,6 +84,15 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufSelfcheckIterator::~QProtobufSelfcheckIterator()': the
     destructor: Python removes its C++ QProtobufSelfcheckIterator by it, and
     has no other use for it.
+  - Qt's 'reads the data member QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_containerBegin': gives 'value_type', which
+    has no cute class yet.
+  - Qt's 'reads the data member QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_containerEnd': gives 'value_type', which
+    has no cute class yet.
+  - Qt's 'reads the data member QByteArrayView::const_iterator
+    QProtobufSelfcheckIterator::m_it': gives 'value_type', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -214,6 +223,18 @@ class QProtobufSelfcheckIterator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QProtobufSelfcheckIterator:
+    """
+    Gives a new QProtobufSelfcheckIterator made by Qt's copy constructor: a
+    C++ QProtobufSelfcheckIterator of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QProtobufSelfcheckIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> QProtobufSelfcheckIterator:
+    """As '__copy__': C++ copies a QProtobufSelfcheckIterator whole."""
+    return QProtobufSelfcheckIterator(self)
 
   @overload(int)
   def __iadd__(self, count: int) -> QProtobufSelfcheckIterator:

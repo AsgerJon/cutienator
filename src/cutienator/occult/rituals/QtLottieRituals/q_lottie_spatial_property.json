@@ -35,6 +35,12 @@
     ],
     "ritual_drop_QLottieSpatialProperty__EasingSegment_QPointF": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QLottieSpatialPropertyC1Ev": ["address"],
+    "ritual_ZN22QLottieSpatialPropertyC1ERKS_": ["address", "address"],
+    "ritual_get_22QLottieSpatialProperty10m_subPaths": ["address", "address"],
+    "ritual_set_22QLottieSpatialProperty10m_subPaths": [
+      "nothing", "address", "address"
     ]
   }
 }

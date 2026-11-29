@@ -21,7 +21,7 @@ from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -44,6 +44,12 @@ class ReferenceErrorCtor(QV4.Heap.ErrorCtor):
   that Python can call so far, 1 name in all: 'init'. None can be made from
   Python: one comes out of a function of another class that gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 2 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -55,6 +61,9 @@ class ReferenceErrorCtor(QV4.Heap.ErrorCtor):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ReferenceErrorCtor.
+  - Each name of Qt's QV4::Heap::ReferenceErrorCtor that has no cute function
+    yet, '__init__', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +105,19 @@ class ReferenceErrorCtor(QV4.Heap.ErrorCtor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ReferenceErrorCtor::ReferenceErrorCtor()': the compiler
+    refuses its ritual as it would be written here: call to deleted function
+    'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ReferenceErrorCtor.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::ReferenceErrorCtor::ReferenceErrorCtor()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

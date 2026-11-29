@@ -14,3 +14,56 @@ void ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueueD1Ev(
     QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::DeviceAndCommandQueue
+//      ()
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueueC1Ev() {
+  return new QQuickGraphicsDevicePrivate::DeviceAndCommandQueue();
+}
+
+//  QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::DeviceAndCommandQueue
+//      (const QQuickGraphicsDevicePrivate::DeviceAndCommandQueue &other)
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *ritual_ZN27QQuickGraphicsDevicePrivate21DeviceAndCommandQueueC1ERKS0_(
+    const QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *other) {
+  return new QQuickGraphicsDevicePrivate::DeviceAndCommandQueue(*other);
+}
+
+//  reads the data member void *
+//      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::device
+extern "C" Q_DECL_EXPORT
+void *ritual_get_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue6device(
+    QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *self) {
+  return self->device;
+}
+
+//  writes the data member void *
+//      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue6device(
+    QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *self,
+    void *value) {
+  self->device = value;
+}
+
+//  reads the data member void *
+//      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::cmdQueue
+extern "C" Q_DECL_EXPORT
+void *ritual_get_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue8cmdQueue(
+    QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *self) {
+  return self->cmdQueue;
+}
+
+//  writes the data member void *
+//      QQuickGraphicsDevicePrivate::DeviceAndCommandQueue::cmdQueue
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGraphicsDevicePrivate21DeviceAndCommandQueue8cmdQueue(
+    QQuickGraphicsDevicePrivate::DeviceAndCommandQueue *self,
+    void *value) {
+  self->cmdQueue = value;
+}

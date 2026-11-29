@@ -23,6 +23,28 @@
     "ritual_own_ZNK13QWidgetItemV211maximumSizeEv": ["address", "address"],
     "ritual_own_ZNK13QWidgetItemV214heightForWidthEi": [
       "int", "address", "int"
-    ]
+    ],
+    "ritual_get_13QWidgetItemV219q_cachedMinimumSize": ["address", "address"],
+    "ritual_set_13QWidgetItemV219q_cachedMinimumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QWidgetItemV216q_cachedSizeHint": ["address", "address"],
+    "ritual_set_13QWidgetItemV216q_cachedSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QWidgetItemV219q_cachedMaximumSize": ["address", "address"],
+    "ritual_set_13QWidgetItemV219q_cachedMaximumSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QWidgetItemV216q_firstCachedHfw": ["short", "address"],
+    "ritual_set_13QWidgetItemV216q_firstCachedHfw": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_13QWidgetItemV214q_hfwCacheSize": ["short", "address"],
+    "ritual_set_13QWidgetItemV214q_hfwCacheSize": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_13QWidgetItemV21d": ["address", "address"],
+    "ritual_set_13QWidgetItemV21d": ["nothing", "address", "address"]
   }
 }

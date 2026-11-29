@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,10 @@ class QQuickBulkValueAnimator(QAbstractAnimationJob):
   Python can call so far, 10 names in all: 'setAnimValue', 'getAnimValue',
   'setFromIsSourcedValue', 'duration', 'setDuration', 'easingCurve',
   'setEasingCurve', 'updateCurrentTime', 'topLevelAnimationLoopChanged',
-  'debugAnimation'. It can be made from Python, in 1 way; see '__init__'.
+  'debugAnimation'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickBulkValueAnimator that Python can read are
+  attributes, 3 in all: 'animValue', 'm_duration', 'easing'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +108,59 @@ class QQuickBulkValueAnimator(QAbstractAnimationJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickBulkValueAnimator, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  animValue = Field()
+  m_duration = Field()
+  easing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animValue.GET
+  def _getAnimValue(self) -> Optional[QQuickBulkValueUpdater]:
+    """
+    Reads Qt's data member 'QQuickBulkValueUpdater *
+    QQuickBulkValueAnimator::animValue'.
+    """
+    #  reads the data member QQuickBulkValueUpdater *
+    #      QQuickBulkValueAnimator::animValue
+    address = self.uglySide.call(
+        'ritual_get_23QQuickBulkValueAnimator9animValue',
+    )
+    from . import QQuickBulkValueUpdater
+    return QQuickBulkValueUpdater._cuteAt(address)
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickBulkValueAnimator::m_duration'.
+    """
+    #  reads the data member int QQuickBulkValueAnimator::m_duration
+    return self.uglySide.call(
+        'ritual_get_23QQuickBulkValueAnimator10m_duration',
+    )
+
+  @easing.GET
+  def _getEasing(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve QQuickBulkValueAnimator::easing' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickBulkValueAnimator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QEasingCurve QQuickBulkValueAnimator::easing
+    address = self.uglySide.call(
+        'ritual_get_23QQuickBulkValueAnimator6easing',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
 
   def getAnimValue(self) -> Optional[QQuickBulkValueUpdater]:
     """
@@ -168,6 +220,51 @@ class QQuickBulkValueAnimator(QAbstractAnimationJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animValue.SET
+  def _setAnimValue(self, value: QQuickBulkValueUpdater) -> None:
+    """
+    Writes Qt's data member 'QQuickBulkValueUpdater *
+    QQuickBulkValueAnimator::animValue'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickBulkValueUpdater
+    if not isinstance(value, (QQuickBulkValueUpdater, NoneType)):
+      raise TypeException(
+          'animValue', value, QQuickBulkValueUpdater, NoneType)
+    #  writes the data member QQuickBulkValueUpdater *
+    #      QQuickBulkValueAnimator::animValue
+    self.uglySide.call(
+        'ritual_set_23QQuickBulkValueAnimator9animValue',
+        self._addressOf(value),
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickBulkValueAnimator::m_duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QQuickBulkValueAnimator::m_duration
+    self.uglySide.call(
+        'ritual_set_23QQuickBulkValueAnimator10m_duration', value,
+    )
+
+  @easing.SET
+  def _setEasing(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve QQuickBulkValueAnimator::easing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('easing', value, QEasingCurve)
+    #  writes the data member QEasingCurve QQuickBulkValueAnimator::easing
+    self.uglySide.call(
+        'ritual_set_23QQuickBulkValueAnimator6easing', self._valueOf(value),
+    )
 
   @overload(QQuickBulkValueUpdater)
   @overload(NoneType)

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
   Python can call so far, 11 names in all: 'description', 'location',
   'addDocumentEdit', 'setDocumentEdits', 'documentEdits', 'setFilename',
   'filename', 'setAutoApplicable', 'isAutoApplicable', '__eq__', '__ne__'. It
-  can be made from Python, in 3 ways; see '__init__'.
+  can be made from Python, in 4 ways; see '__init__'. The data members of
+  Qt's QQmlJSFixSuggestion that Python can read are attributes, 5 in all:
+  'm_description', 'm_filename', 'm_location', 'm_documentEdits',
+  'm_autoApplicable'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +97,81 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSFixSuggestion, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_description = Field()
+  m_filename = Field()
+  m_location = Field()
+  m_documentEdits = Field()
+  m_autoApplicable = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_description.GET
+  def _getM_description(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSFixSuggestion::m_description'.
+    """
+    #  reads the data member QString QQmlJSFixSuggestion::m_description
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSFixSuggestion13m_description',
+    )
+
+  @m_filename.GET
+  def _getM_filename(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSFixSuggestion::m_filename'.
+    """
+    #  reads the data member QString QQmlJSFixSuggestion::m_filename
+    return self.uglySide.call('ritual_get_19QQmlJSFixSuggestion10m_filename')
+
+  @m_location.GET
+  def _getM_location(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSFixSuggestion::m_location' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSFixSuggestion. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSFixSuggestion::m_location
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSFixSuggestion10m_location',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_documentEdits.GET
+  def _getM_documentEdits(self) -> QList[QQmlJSDocumentEdit]:
+    """
+    Reads Qt's data member 'QList<QQmlJSDocumentEdit>
+    QQmlJSFixSuggestion::m_documentEdits' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJSFixSuggestion. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSDocumentEdit>
+    #      QQmlJSFixSuggestion::m_documentEdits
+    address = self.uglySide.call(
+        'ritual_get_19QQmlJSFixSuggestion15m_documentEdits',
+    )
+    from . import QQmlJSDocumentEdit
+    return QList[QQmlJSDocumentEdit]._cuteInside(address, self)
+
+  @m_autoApplicable.GET
+  def _getM_autoApplicable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSFixSuggestion::m_autoApplicable'.
+    """
+    #  reads the data member bool QQmlJSFixSuggestion::m_autoApplicable
+    return self.uglySide.call(
+        'ritual_get_19QQmlJSFixSuggestion16m_autoApplicable',
+    )
 
   def description(self) -> str:
     """
@@ -189,6 +263,78 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_description.SET
+  def _setM_description(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSFixSuggestion::m_description'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_description', value, str)
+    #  writes the data member QString QQmlJSFixSuggestion::m_description
+    self.uglySide.call(
+        'ritual_set_19QQmlJSFixSuggestion13m_description', value,
+    )
+
+  @m_filename.SET
+  def _setM_filename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSFixSuggestion::m_filename'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filename', value, str)
+    #  writes the data member QString QQmlJSFixSuggestion::m_filename
+    self.uglySide.call('ritual_set_19QQmlJSFixSuggestion10m_filename', value)
+
+  @m_location.SET
+  def _setM_location(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSFixSuggestion::m_location'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_location', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSFixSuggestion::m_location
+    self.uglySide.call(
+        'ritual_set_19QQmlJSFixSuggestion10m_location', self._valueOf(value),
+    )
+
+  @m_documentEdits.SET
+  def _setM_documentEdits(self, value: QList[QQmlJSDocumentEdit]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSDocumentEdit>
+    QQmlJSFixSuggestion::m_documentEdits'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlJSDocumentEdit
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSDocumentEdit](value)
+    if not isinstance(value, QList[QQmlJSDocumentEdit]):
+      raise TypeException(
+          'm_documentEdits', value, QList[QQmlJSDocumentEdit])
+    #  writes the data member QList<QQmlJSDocumentEdit>
+    #      QQmlJSFixSuggestion::m_documentEdits
+    self.uglySide.call(
+        'ritual_set_19QQmlJSFixSuggestion15m_documentEdits',
+        self._valueOf(value),
+    )
+
+  @m_autoApplicable.SET
+  def _setM_autoApplicable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSFixSuggestion::m_autoApplicable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoApplicable', value, bool)
+    #  writes the data member bool QQmlJSFixSuggestion::m_autoApplicable
+    self.uglySide.call(
+        'ritual_set_19QQmlJSFixSuggestion16m_autoApplicable', value,
+    )
+
   @overload(QList[QQmlJSDocumentEdit])
   def setDocumentEdits(
       self,
@@ -264,6 +410,18 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlJSFixSuggestion:
+    """
+    Gives a new QQmlJSFixSuggestion made by Qt's copy constructor: a C++
+    QQmlJSFixSuggestion of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSFixSuggestion(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSFixSuggestion:
+    """As '__copy__': C++ copies a QQmlJSFixSuggestion whole."""
+    return QQmlJSFixSuggestion(self)
 
   @overload(THIS)
   def __eq__(self, other: QQmlJSFixSuggestion) -> bool:
@@ -423,6 +581,29 @@ class QQmlJSFixSuggestion(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QQmlJSFixSuggestionC1ERK7QStringRKN6QQmlJS14SourceLocat'
         'ionERK5QListI18QQmlJSDocumentEditE',
         description, self._valueOf(location), self._valueOf(a2),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSFixSuggestion) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSFixSuggestion::QQmlJSFixSuggestion(const QQmlJSFixSuggestion
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsfixsuggestion.html#QQmlJSFixSuggestion
+
+    Parameters
+    ----------
+
+    other : QQmlJSFixSuggestion
+      Passed on as a value: Qt reads the C++ QQmlJSFixSuggestion, which stays
+      Python's own.
+    """
+    #  QQmlJSFixSuggestion::QQmlJSFixSuggestion(const QQmlJSFixSuggestion
+    #      &other)
+    self._noteCreation(QQmlJSFixSuggestion, lambda: Rituals.call(
+        'ritual_ZN19QQmlJSFixSuggestionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -18,6 +18,14 @@
     ],
     "ritual_ZN15DomButtonGroups21setElementButtonGroupERK5QListIP14DomButtonGroupE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15DomButtonGroups10m_children": ["unsigned int", "address"],
+    "ritual_set_15DomButtonGroups10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15DomButtonGroups13m_buttonGroup": ["address", "address"],
+    "ritual_set_15DomButtonGroups13m_buttonGroup": [
+      "nothing", "address", "address"
     ]
   }
 }

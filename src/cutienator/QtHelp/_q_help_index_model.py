@@ -57,6 +57,8 @@ class QHelpIndexModel(QStringListModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpIndexModel::~QHelpIndexModel()': the destructor: Python never
     removes a C++ QHelpIndexModel.
+  - Qt's 'reads the data member QHelpIndexModelPrivate * QHelpIndexModel::d':
+    gives 'QHelpIndexModelPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

@@ -32,3 +32,46 @@ void ritual_ZN16QGenericArgumentD1Ev(QGenericArgument *self) {
 }
 
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
+
+//  QGenericArgument::QGenericArgument(const QGenericArgument &other)
+extern "C" Q_DECL_EXPORT
+QGenericArgument *ritual_ZN16QGenericArgumentC1ERKS_(
+    const QGenericArgument *other) {
+  return new QGenericArgument(*other);
+}
+
+//  reads the data member const void * QGenericArgument::_data
+extern "C" Q_DECL_EXPORT
+const void *ritual_get_16QGenericArgument5_data(QGenericArgument *self) {
+  return self->_data;
+}
+
+//  writes the data member const void * QGenericArgument::_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGenericArgument5_data(
+    QGenericArgument *self,
+    const void *value) {
+  self->_data = value;
+}
+
+//  reads the data member const char * QGenericArgument::_name
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_16QGenericArgument5_name(QGenericArgument *self) {
+  return self->_name;
+}
+
+//  writes the data member const char * QGenericArgument::_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGenericArgument5_name(
+    QGenericArgument *self,
+    const char *value) {
+  self->_name = value;
+}
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)

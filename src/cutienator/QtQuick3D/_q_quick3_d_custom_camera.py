@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuick3DCustomCamera(QQuick3DCamera):
   Every function of Qt's QQuick3DCustomCamera that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'projection',
   'setProjection', 'projectionChanged', 'updateSpatialNode'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DCustomCamera that Python can read are attributes, 1 in all:
+  'm_projection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,12 +147,33 @@ class QQuick3DCustomCamera(QQuick3DCamera):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DCustomCamera, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_projection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_projection.GET
+  def _getM_projection(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QQuick3DCustomCamera::m_projection' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DCustomCamera. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QQuick3DCustomCamera::m_projection
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DCustomCamera12m_projection',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -194,6 +219,21 @@ class QQuick3DCustomCamera(QQuick3DCamera):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_projection.SET
+  def _setM_projection(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QQuick3DCustomCamera::m_projection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_projection', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QQuick3DCustomCamera::m_projection
+    self.uglySide.call(
+        'ritual_set_20QQuick3DCustomCamera12m_projection',
+        self._valueOf(value),
+    )
 
   @overload(QMatrix4x4)
   def setProjection(self, projection: QMatrix4x4) -> None:

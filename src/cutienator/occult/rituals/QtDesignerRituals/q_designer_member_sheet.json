@@ -99,6 +99,8 @@
     ],
     "ritual_own_ZNK20QDesignerMemberSheet9signatureEi": [
       "text", "address", "int"
-    ]
+    ],
+    "ritual_get_20QDesignerMemberSheet1d": ["address", "address"],
+    "ritual_set_20QDesignerMemberSheet1d": ["nothing", "address", "address"]
   }
 }

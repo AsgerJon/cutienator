@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QList
@@ -43,7 +45,9 @@ class QIcuCodec(QTextCodec):
 
   Every function of Qt's QIcuCodec that has a ritual and that Python can call
   so far, 4 names in all: 'availableCodecs', 'name', 'aliases', 'mibEnum'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QIcuCodec that Python can read are attributes, 1 in all: 'm_name'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +123,27 @@ class QIcuCodec(QTextCodec):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIcuCodec, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QIcuCodec::m_name'.
+    """
+    #  reads the data member const char * QIcuCodec::m_name
+    chars = self.uglySide.call('ritual_get_9QIcuCodec6m_name')
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def name(self) -> QByteArray:
     """
@@ -175,6 +194,17 @@ class QIcuCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QIcuCodec::m_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member const char * QIcuCodec::m_name
+    self.uglySide.call('ritual_set_9QIcuCodec6m_name', self._bytesOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

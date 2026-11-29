@@ -60,6 +60,36 @@
     ],
     "ritual_drop_QQuick3DXrHapticFeedback__enum_QQuick3DXrHapticFeedback_Condition": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQuick3DXrHapticFeedback19m_triggerConnection": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuick3DXrHapticFeedback19m_triggerConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuick3DXrHapticFeedback12m_controller": ["int", "address"],
+    "ritual_set_24QQuick3DXrHapticFeedback12m_controller": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuick3DXrHapticFeedback11m_condition": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QQuick3DXrHapticFeedback11m_condition": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QQuick3DXrHapticFeedback9m_trigger": ["bool", "address"],
+    "ritual_set_24QQuick3DXrHapticFeedback9m_trigger": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DXrHapticFeedback19m_componentComplete": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuick3DXrHapticFeedback19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuick3DXrHapticFeedback9m_pending": ["bool", "address"],
+    "ritual_set_24QQuick3DXrHapticFeedback9m_pending": [
+      "nothing", "address", "bool"
     ]
   }
 }

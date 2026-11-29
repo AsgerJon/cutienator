@@ -773,3 +773,52 @@ void ritual_own_ZN19AbstractChartLayout8removeAtEi(
   static_cast<OwnAbstractChartLayout *>(self)->OwnAbstractChartLayout::removeAt(
       a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ChartPresenter * AbstractChartLayout::m_presenter
+extern "C" Q_DECL_EXPORT
+ChartPresenter *ritual_get_19AbstractChartLayout11m_presenter(
+    AbstractChartLayout *self) {
+  return self->m_presenter;
+}
+
+//  writes the data member ChartPresenter * AbstractChartLayout::m_presenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_19AbstractChartLayout11m_presenter(
+    AbstractChartLayout *self,
+    ChartPresenter *value) {
+  self->m_presenter = value;
+}
+
+//  reads the data member QMargins AbstractChartLayout::m_margins
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_get_19AbstractChartLayout9m_margins(
+    AbstractChartLayout *self) {
+  return &self->m_margins;
+}
+
+//  writes the data member QMargins AbstractChartLayout::m_margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_19AbstractChartLayout9m_margins(
+    AbstractChartLayout *self,
+    const QMargins *value) {
+  self->m_margins = *value;
+}
+
+//  reads the data member QRectF AbstractChartLayout::m_minAxisRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19AbstractChartLayout13m_minAxisRect(
+    AbstractChartLayout *self) {
+  return &self->m_minAxisRect;
+}
+
+//  writes the data member QRectF AbstractChartLayout::m_minAxisRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_19AbstractChartLayout13m_minAxisRect(
+    AbstractChartLayout *self,
+    const QRectF *value) {
+  self->m_minAxisRect = *value;
+}

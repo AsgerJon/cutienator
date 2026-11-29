@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,10 @@ class Scroller(CuteMixin, metaclass=MetaCute):
   so far, 11 names in all: 'setOffset', 'offset', 'move', 'scrollTo',
   'handleMousePressEvent', 'handleMouseMoveEvent', 'handleMouseReleaseEvent',
   'scrollTick', 'startTicker', 'stopTicker', 'lowerSpeed'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's Scroller
+  that Python can read are attributes, 9 in all: 'm_timeStamp', 'm_speed',
+  'm_fraction', 'm_timeTresholdMin', 'm_timeTresholdMax', 'm_state',
+  'm_pressPos', 'm_lastPos', 'm_treshold'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,12 +131,124 @@ class Scroller(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Scroller, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_timeStamp = Field()
+  m_speed = Field()
+  m_fraction = Field()
+  m_timeTresholdMin = Field()
+  m_timeTresholdMax = Field()
+  m_state = Field()
+  m_pressPos = Field()
+  m_lastPos = Field()
+  m_treshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timeStamp.GET
+  def _getM_timeStamp(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer Scroller::m_timeStamp' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Scroller. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer Scroller::m_timeStamp
+    address = self._callAs('Scroller', 'ritual_get_8Scroller11m_timeStamp')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_speed.GET
+  def _getM_speed(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF Scroller::m_speed' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Scroller. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF Scroller::m_speed
+    address = self._callAs('Scroller', 'ritual_get_8Scroller7m_speed')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_fraction.GET
+  def _getM_fraction(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF Scroller::m_fraction' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Scroller. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF Scroller::m_fraction
+    address = self._callAs('Scroller', 'ritual_get_8Scroller10m_fraction')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_timeTresholdMin.GET
+  def _getM_timeTresholdMin(self) -> int:
+    """
+    Reads Qt's data member 'int Scroller::m_timeTresholdMin'.
+    """
+    #  reads the data member int Scroller::m_timeTresholdMin
+    return self._callAs(
+        'Scroller', 'ritual_get_8Scroller17m_timeTresholdMin',
+    )
+
+  @m_timeTresholdMax.GET
+  def _getM_timeTresholdMax(self) -> int:
+    """
+    Reads Qt's data member 'int Scroller::m_timeTresholdMax'.
+    """
+    #  reads the data member int Scroller::m_timeTresholdMax
+    return self._callAs(
+        'Scroller', 'ritual_get_8Scroller17m_timeTresholdMax',
+    )
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'Scroller::State Scroller::m_state'.
+    """
+    #  reads the data member State Scroller::m_state
+    return Scroller.State(self._callAs(
+        'Scroller', 'ritual_get_8Scroller7m_state',
+    ))
+
+  @m_pressPos.GET
+  def _getM_pressPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF Scroller::m_pressPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Scroller. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF Scroller::m_pressPos
+    address = self._callAs('Scroller', 'ritual_get_8Scroller10m_pressPos')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_lastPos.GET
+  def _getM_lastPos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF Scroller::m_lastPos' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Scroller. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF Scroller::m_lastPos
+    address = self._callAs('Scroller', 'ritual_get_8Scroller9m_lastPos')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_treshold.GET
+  def _getM_treshold(self) -> float:
+    """
+    Reads Qt's data member 'qreal Scroller::m_treshold'.
+    """
+    #  reads the data member qreal Scroller::m_treshold
+    return self._callAs('Scroller', 'ritual_get_8Scroller10m_treshold')
 
   def offset(self) -> QPointF:
     """
@@ -153,6 +270,129 @@ class Scroller(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_timeStamp.SET
+  def _setM_timeStamp(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer Scroller::m_timeStamp'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timeStamp', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer Scroller::m_timeStamp
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller11m_timeStamp',
+        self._valueOf(value),
+    )
+
+  @m_speed.SET
+  def _setM_speed(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF Scroller::m_speed'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_speed', value, QPointF)
+    #  writes the data member QPointF Scroller::m_speed
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller7m_speed',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_fraction.SET
+  def _setM_fraction(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF Scroller::m_fraction'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_fraction', value, QPointF)
+    #  writes the data member QPointF Scroller::m_fraction
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller10m_fraction',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_timeTresholdMin.SET
+  def _setM_timeTresholdMin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Scroller::m_timeTresholdMin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeTresholdMin', value, int)
+    #  writes the data member int Scroller::m_timeTresholdMin
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller17m_timeTresholdMin', value,
+    )
+
+  @m_timeTresholdMax.SET
+  def _setM_timeTresholdMax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Scroller::m_timeTresholdMax'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeTresholdMax', value, int)
+    #  writes the data member int Scroller::m_timeTresholdMax
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller17m_timeTresholdMax', value,
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'Scroller::State Scroller::m_state'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Scroller.State):
+      raise TypeException('m_state', value, Scroller.State)
+    #  writes the data member State Scroller::m_state
+    self._callAs('Scroller', 'ritual_set_8Scroller7m_state', value.value)
+
+  @m_pressPos.SET
+  def _setM_pressPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF Scroller::m_pressPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_pressPos', value, QPointF)
+    #  writes the data member QPointF Scroller::m_pressPos
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller10m_pressPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_lastPos.SET
+  def _setM_lastPos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF Scroller::m_lastPos'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_lastPos', value, QPointF)
+    #  writes the data member QPointF Scroller::m_lastPos
+    self._callAs(
+        'Scroller', 'ritual_set_8Scroller9m_lastPos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_treshold.SET
+  def _setM_treshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal Scroller::m_treshold'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_treshold', value, int, float)
+    #  writes the data member qreal Scroller::m_treshold
+    self._callAs('Scroller', 'ritual_set_8Scroller10m_treshold', value)
 
   @overload(QPointF)
   def setOffset(self, point: QPointF) -> None:

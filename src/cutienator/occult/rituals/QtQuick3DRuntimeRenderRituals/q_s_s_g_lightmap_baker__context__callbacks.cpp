@@ -13,3 +13,21 @@ void ritual_ZN17QSSGLightmapBaker7Context9CallbacksD1Ev(
     QSSGLightmapBaker::Context::Callbacks *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGLightmapBaker::Context::Callbacks::Callbacks()
+extern "C" Q_DECL_EXPORT
+QSSGLightmapBaker::Context::Callbacks *ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1Ev() {
+  return new QSSGLightmapBaker::Context::Callbacks();
+}
+
+//  QSSGLightmapBaker::Context::Callbacks::Callbacks(const
+//      QSSGLightmapBaker::Context::Callbacks &other)
+extern "C" Q_DECL_EXPORT
+QSSGLightmapBaker::Context::Callbacks *ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1ERKS1_(
+    const QSSGLightmapBaker::Context::Callbacks *other) {
+  return new QSSGLightmapBaker::Context::Callbacks(*other);
+}

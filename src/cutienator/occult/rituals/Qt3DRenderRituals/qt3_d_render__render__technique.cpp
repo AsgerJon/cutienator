@@ -208,3 +208,112 @@ void ritual_drop_Qt3DRender_Render_Technique__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/6.12.0/Qt3DRender/private/qgraphicsapifilter_p.h>
+#include <Qt3DRender/6.12.0/Qt3DRender/private/parameterpack_p.h>
+
+//  reads the data member GraphicsApiFilterData
+//      Qt3DRender::Render::Technique::m_graphicsApiFilterData
+extern "C" Q_DECL_EXPORT
+Qt3DRender::GraphicsApiFilterData *ritual_get_10Qt3DRender6Render9Technique23m_graphicsApiFilterData(
+    Qt3DRender::Render::Technique *self) {
+  return &self->m_graphicsApiFilterData;
+}
+
+//  writes the data member GraphicsApiFilterData
+//      Qt3DRender::Render::Technique::m_graphicsApiFilterData
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Technique23m_graphicsApiFilterData(
+    Qt3DRender::Render::Technique *self,
+    const Qt3DRender::GraphicsApiFilterData *value) {
+  self->m_graphicsApiFilterData = *value;
+}
+
+//  reads the data member ParameterPack
+//      Qt3DRender::Render::Technique::m_parameterPack
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::ParameterPack *ritual_get_10Qt3DRender6Render9Technique15m_parameterPack(
+    Qt3DRender::Render::Technique *self) {
+  return &self->m_parameterPack;
+}
+
+//  writes the data member ParameterPack
+//      Qt3DRender::Render::Technique::m_parameterPack
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Technique15m_parameterPack(
+    Qt3DRender::Render::Technique *self,
+    const Qt3DRender::Render::ParameterPack *value) {
+  self->m_parameterPack = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Technique::m_filterKeyList
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render9Technique15m_filterKeyList(
+    Qt3DRender::Render::Technique *self) {
+  return &self->m_filterKeyList;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Technique::m_filterKeyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Technique15m_filterKeyList(
+    Qt3DRender::Render::Technique *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_filterKeyList = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Technique::m_renderPasses
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render9Technique14m_renderPasses(
+    Qt3DRender::Render::Technique *self) {
+  return &self->m_renderPasses;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Technique::m_renderPasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Technique14m_renderPasses(
+    Qt3DRender::Render::Technique *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_renderPasses = *value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::Technique::m_isCompatibleWithRenderer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render9Technique26m_isCompatibleWithRenderer(
+    Qt3DRender::Render::Technique *self) {
+  return self->m_isCompatibleWithRenderer;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::Technique::m_isCompatibleWithRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Technique26m_isCompatibleWithRenderer(
+    Qt3DRender::Render::Technique *self,
+    bool value) {
+  self->m_isCompatibleWithRenderer = value;
+}
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::Technique::m_nodeManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render9Technique13m_nodeManager(
+    Qt3DRender::Render::Technique *self) {
+  return self->m_nodeManager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::Technique::m_nodeManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9Technique13m_nodeManager(
+    Qt3DRender::Render::Technique *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManager = value;
+}

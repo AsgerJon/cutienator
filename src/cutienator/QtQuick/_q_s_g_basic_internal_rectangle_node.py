@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,14 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   'resetBottomLeftRadius', 'resetBottomRightRadius', 'setAntialiasing',
   'setAligned', 'update', 'supportsAntialiasing',
   'updateMaterialAntialiasing', 'updateGeometry'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QSGBasicInternalRectangleNode that Python can read are attributes, 18 in
+  all: 'm_rect', 'm_color', 'm_border_color', 'm_radius', 'm_topLeftRadius',
+  'm_topRightRadius', 'm_bottomLeftRadius', 'm_bottomRightRadius',
+  'm_pen_width', 'm_aligned', 'm_antialiasing', 'm_gradient_is_opaque',
+  'm_dirty_geometry', 'm_gradient_is_vertical', 'm_isTopLeftRadiusSet',
+  'm_isTopRightRadiusSet', 'm_isBottomLeftRadiusSet',
+  'm_isBottomRightRadiusSet'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,12 +150,259 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBasicInternalRectangleNode, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_color = Field()
+  m_border_color = Field()
+  m_radius = Field()
+  m_topLeftRadius = Field()
+  m_topRightRadius = Field()
+  m_bottomLeftRadius = Field()
+  m_bottomRightRadius = Field()
+  m_pen_width = Field()
+  m_aligned = Field()
+  m_antialiasing = Field()
+  m_gradient_is_opaque = Field()
+  m_dirty_geometry = Field()
+  m_gradient_is_vertical = Field()
+  m_isTopLeftRadiusSet = Field()
+  m_isTopRightRadiusSet = Field()
+  m_isBottomLeftRadiusSet = Field()
+  m_isBottomRightRadiusSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGBasicInternalRectangleNode::m_rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBasicInternalRectangleNode. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRectF QSGBasicInternalRectangleNode::m_rect
+    address = self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode6m_rect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSGBasicInternalRectangleNode::m_color' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGBasicInternalRectangleNode. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QColor QSGBasicInternalRectangleNode::m_color
+    address = self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode7m_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_border_color.GET
+  def _getM_border_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QSGBasicInternalRectangleNode::m_border_color' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSGBasicInternalRectangleNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor
+    #      QSGBasicInternalRectangleNode::m_border_color
+    address = self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode14m_border_color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_radius.GET
+  def _getM_radius(self) -> float:
+    """
+    Reads Qt's data member 'float QSGBasicInternalRectangleNode::m_radius'.
+    """
+    #  reads the data member float QSGBasicInternalRectangleNode::m_radius
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode8m_radius',
+    )
+
+  @m_topLeftRadius.GET
+  def _getM_topLeftRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_topLeftRadius'.
+    """
+    #  reads the data member float
+    #      QSGBasicInternalRectangleNode::m_topLeftRadius
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode15m_topLeftRadius',
+    )
+
+  @m_topRightRadius.GET
+  def _getM_topRightRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_topRightRadius'.
+    """
+    #  reads the data member float
+    #      QSGBasicInternalRectangleNode::m_topRightRadius
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode16m_topRightRadius',
+    )
+
+  @m_bottomLeftRadius.GET
+  def _getM_bottomLeftRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_bottomLeftRadius'.
+    """
+    #  reads the data member float
+    #      QSGBasicInternalRectangleNode::m_bottomLeftRadius
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode18m_bottomLeftRadius',
+    )
+
+  @m_bottomRightRadius.GET
+  def _getM_bottomRightRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_bottomRightRadius'.
+    """
+    #  reads the data member float
+    #      QSGBasicInternalRectangleNode::m_bottomRightRadius
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode19m_bottomRightRadius',
+    )
+
+  @m_pen_width.GET
+  def _getM_pen_width(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_pen_width'.
+    """
+    #  reads the data member float QSGBasicInternalRectangleNode::m_pen_width
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode11m_pen_width',
+    )
+
+  @m_aligned.GET
+  def _getM_aligned(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGBasicInternalRectangleNode::m_aligned'.
+    """
+    #  reads the data member uint QSGBasicInternalRectangleNode::m_aligned
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode9m_aligned',
+    )
+
+  @m_antialiasing.GET
+  def _getM_antialiasing(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_antialiasing'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_antialiasing
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode14m_antialiasing',
+    )
+
+  @m_gradient_is_opaque.GET
+  def _getM_gradient_is_opaque(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_gradient_is_opaque'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_gradient_is_opaque
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode20m_gradient_is_opaque',
+    )
+
+  @m_dirty_geometry.GET
+  def _getM_dirty_geometry(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_dirty_geometry'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_dirty_geometry
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode16m_dirty_geometry',
+    )
+
+  @m_gradient_is_vertical.GET
+  def _getM_gradient_is_vertical(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_gradient_is_vertical'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_gradient_is_vertical
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode22m_gradient_is_vertical',
+    )
+
+  @m_isTopLeftRadiusSet.GET
+  def _getM_isTopLeftRadiusSet(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isTopLeftRadiusSet'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_isTopLeftRadiusSet
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode20m_isTopLeftRadiusSet',
+    )
+
+  @m_isTopRightRadiusSet.GET
+  def _getM_isTopRightRadiusSet(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isTopRightRadiusSet'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_isTopRightRadiusSet
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode21m_isTopRightRadiusSet',
+    )
+
+  @m_isBottomLeftRadiusSet.GET
+  def _getM_isBottomLeftRadiusSet(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isBottomLeftRadiusSet'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_isBottomLeftRadiusSet
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode23m_isBottomLeftRadiusSe'
+        't',
+    )
+
+  @m_isBottomRightRadiusSet.GET
+  def _getM_isBottomRightRadiusSet(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isBottomRightRadiusSet'.
+    """
+    #  reads the data member uint
+    #      QSGBasicInternalRectangleNode::m_isBottomRightRadiusSet
+    return self.uglySide.call(
+        'ritual_get_29QSGBasicInternalRectangleNode24m_isBottomRightRadiusS'
+        'et',
+    )
 
   def supportsAntialiasing(self) -> bool:
     """
@@ -168,6 +424,286 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGBasicInternalRectangleNode::m_rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGBasicInternalRectangleNode::m_rect
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode6m_rect',
+        self._valueOf(value),
+    )
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSGBasicInternalRectangleNode::m_color'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QSGBasicInternalRectangleNode::m_color
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode7m_color',
+        self._valueOf(value),
+    )
+
+  @m_border_color.SET
+  def _setM_border_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QSGBasicInternalRectangleNode::m_border_color'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_border_color', value, QColor)
+    #  writes the data member QColor
+    #      QSGBasicInternalRectangleNode::m_border_color
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode14m_border_color',
+        self._valueOf(value),
+    )
+
+  @m_radius.SET
+  def _setM_radius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSGBasicInternalRectangleNode::m_radius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_radius', value, int, float)
+    #  writes the data member float QSGBasicInternalRectangleNode::m_radius
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode8m_radius', value,
+    )
+
+  @m_topLeftRadius.SET
+  def _setM_topLeftRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_topLeftRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_topLeftRadius', value, int, float)
+    #  writes the data member float
+    #      QSGBasicInternalRectangleNode::m_topLeftRadius
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode15m_topLeftRadius', value,
+    )
+
+  @m_topRightRadius.SET
+  def _setM_topRightRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_topRightRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_topRightRadius', value, int, float)
+    #  writes the data member float
+    #      QSGBasicInternalRectangleNode::m_topRightRadius
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode16m_topRightRadius',
+        value,
+    )
+
+  @m_bottomLeftRadius.SET
+  def _setM_bottomLeftRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_bottomLeftRadius'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bottomLeftRadius', value, int, float)
+    #  writes the data member float
+    #      QSGBasicInternalRectangleNode::m_bottomLeftRadius
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode18m_bottomLeftRadius',
+        value,
+    )
+
+  @m_bottomRightRadius.SET
+  def _setM_bottomRightRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_bottomRightRadius'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bottomRightRadius', value, int, float)
+    #  writes the data member float
+    #      QSGBasicInternalRectangleNode::m_bottomRightRadius
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode19m_bottomRightRadius',
+        value,
+    )
+
+  @m_pen_width.SET
+  def _setM_pen_width(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSGBasicInternalRectangleNode::m_pen_width'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pen_width', value, int, float)
+    #  writes the data member float
+    #      QSGBasicInternalRectangleNode::m_pen_width
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode11m_pen_width', value,
+    )
+
+  @m_aligned.SET
+  def _setM_aligned(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGBasicInternalRectangleNode::m_aligned'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_aligned', value, int)
+    #  writes the data member uint QSGBasicInternalRectangleNode::m_aligned
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode9m_aligned', value,
+    )
+
+  @m_antialiasing.SET
+  def _setM_antialiasing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_antialiasing'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_antialiasing', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_antialiasing
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode14m_antialiasing', value,
+    )
+
+  @m_gradient_is_opaque.SET
+  def _setM_gradient_is_opaque(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_gradient_is_opaque'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_gradient_is_opaque', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_gradient_is_opaque
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode20m_gradient_is_opaque',
+        value,
+    )
+
+  @m_dirty_geometry.SET
+  def _setM_dirty_geometry(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_dirty_geometry'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty_geometry', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_dirty_geometry
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode16m_dirty_geometry',
+        value,
+    )
+
+  @m_gradient_is_vertical.SET
+  def _setM_gradient_is_vertical(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_gradient_is_vertical'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_gradient_is_vertical', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_gradient_is_vertical
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode22m_gradient_is_vertical',
+        value,
+    )
+
+  @m_isTopLeftRadiusSet.SET
+  def _setM_isTopLeftRadiusSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isTopLeftRadiusSet'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isTopLeftRadiusSet', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_isTopLeftRadiusSet
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode20m_isTopLeftRadiusSet',
+        value,
+    )
+
+  @m_isTopRightRadiusSet.SET
+  def _setM_isTopRightRadiusSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isTopRightRadiusSet'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isTopRightRadiusSet', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_isTopRightRadiusSet
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode21m_isTopRightRadiusSet',
+        value,
+    )
+
+  @m_isBottomLeftRadiusSet.SET
+  def _setM_isBottomLeftRadiusSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isBottomLeftRadiusSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isBottomLeftRadiusSet', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_isBottomLeftRadiusSet
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode23m_isBottomLeftRadiusSe'
+        't',
+        value,
+    )
+
+  @m_isBottomRightRadiusSet.SET
+  def _setM_isBottomRightRadiusSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QSGBasicInternalRectangleNode::m_isBottomRightRadiusSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isBottomRightRadiusSet', value, int)
+    #  writes the data member uint
+    #      QSGBasicInternalRectangleNode::m_isBottomRightRadiusSet
+    self.uglySide.call(
+        'ritual_set_29QSGBasicInternalRectangleNode24m_isBottomRightRadiusS'
+        'et',
+        value,
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

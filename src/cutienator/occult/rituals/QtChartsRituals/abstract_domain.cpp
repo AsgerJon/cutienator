@@ -734,3 +734,179 @@ bool ritual_own_ZN14AbstractDomain10detachAxisEP13QAbstractAxis(
     QAbstractAxis *axis) {
   return self->AbstractDomain::detachAxis(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal AbstractDomain::m_minX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain6m_minX(AbstractDomain *self) {
+  return self->m_minX;
+}
+
+//  writes the data member qreal AbstractDomain::m_minX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain6m_minX(AbstractDomain *self, qreal value) {
+  self->m_minX = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_maxX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain6m_maxX(AbstractDomain *self) {
+  return self->m_maxX;
+}
+
+//  writes the data member qreal AbstractDomain::m_maxX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain6m_maxX(AbstractDomain *self, qreal value) {
+  self->m_maxX = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_minY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain6m_minY(AbstractDomain *self) {
+  return self->m_minY;
+}
+
+//  writes the data member qreal AbstractDomain::m_minY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain6m_minY(AbstractDomain *self, qreal value) {
+  self->m_minY = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_maxY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain6m_maxY(AbstractDomain *self) {
+  return self->m_maxY;
+}
+
+//  writes the data member qreal AbstractDomain::m_maxY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain6m_maxY(AbstractDomain *self, qreal value) {
+  self->m_maxY = value;
+}
+
+//  reads the data member QSizeF AbstractDomain::m_size
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_14AbstractDomain6m_size(AbstractDomain *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSizeF AbstractDomain::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain6m_size(
+    AbstractDomain *self,
+    const QSizeF *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member bool AbstractDomain::m_signalsBlocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14AbstractDomain16m_signalsBlocked(AbstractDomain *self) {
+  return self->m_signalsBlocked;
+}
+
+//  writes the data member bool AbstractDomain::m_signalsBlocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain16m_signalsBlocked(
+    AbstractDomain *self,
+    bool value) {
+  self->m_signalsBlocked = value;
+}
+
+//  reads the data member bool AbstractDomain::m_zoomed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14AbstractDomain8m_zoomed(AbstractDomain *self) {
+  return self->m_zoomed;
+}
+
+//  writes the data member bool AbstractDomain::m_zoomed
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain8m_zoomed(AbstractDomain *self, bool value) {
+  self->m_zoomed = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_zoomResetMinX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain15m_zoomResetMinX(AbstractDomain *self) {
+  return self->m_zoomResetMinX;
+}
+
+//  writes the data member qreal AbstractDomain::m_zoomResetMinX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain15m_zoomResetMinX(
+    AbstractDomain *self,
+    qreal value) {
+  self->m_zoomResetMinX = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_zoomResetMaxX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain15m_zoomResetMaxX(AbstractDomain *self) {
+  return self->m_zoomResetMaxX;
+}
+
+//  writes the data member qreal AbstractDomain::m_zoomResetMaxX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain15m_zoomResetMaxX(
+    AbstractDomain *self,
+    qreal value) {
+  self->m_zoomResetMaxX = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_zoomResetMinY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain15m_zoomResetMinY(AbstractDomain *self) {
+  return self->m_zoomResetMinY;
+}
+
+//  writes the data member qreal AbstractDomain::m_zoomResetMinY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain15m_zoomResetMinY(
+    AbstractDomain *self,
+    qreal value) {
+  self->m_zoomResetMinY = value;
+}
+
+//  reads the data member qreal AbstractDomain::m_zoomResetMaxY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14AbstractDomain15m_zoomResetMaxY(AbstractDomain *self) {
+  return self->m_zoomResetMaxY;
+}
+
+//  writes the data member qreal AbstractDomain::m_zoomResetMaxY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain15m_zoomResetMaxY(
+    AbstractDomain *self,
+    qreal value) {
+  self->m_zoomResetMaxY = value;
+}
+
+//  reads the data member bool AbstractDomain::m_reverseX
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14AbstractDomain10m_reverseX(AbstractDomain *self) {
+  return self->m_reverseX;
+}
+
+//  writes the data member bool AbstractDomain::m_reverseX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain10m_reverseX(
+    AbstractDomain *self,
+    bool value) {
+  self->m_reverseX = value;
+}
+
+//  reads the data member bool AbstractDomain::m_reverseY
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14AbstractDomain10m_reverseY(AbstractDomain *self) {
+  return self->m_reverseY;
+}
+
+//  writes the data member bool AbstractDomain::m_reverseY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14AbstractDomain10m_reverseY(
+    AbstractDomain *self,
+    bool value) {
+  self->m_reverseY = value;
+}

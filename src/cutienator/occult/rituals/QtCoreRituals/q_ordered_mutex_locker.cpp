@@ -76,3 +76,55 @@ bool ritual_ZN19QOrderedMutexLocker6relockEP11QBasicMutexS1_(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+
+//  reads the data member QBasicMutex * QOrderedMutexLocker::mtx1
+extern "C" Q_DECL_EXPORT
+QBasicMutex *ritual_get_19QOrderedMutexLocker4mtx1(
+    QOrderedMutexLocker *self) {
+  return self->mtx1;
+}
+
+//  writes the data member QBasicMutex * QOrderedMutexLocker::mtx1
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOrderedMutexLocker4mtx1(
+    QOrderedMutexLocker *self,
+    QBasicMutex *value) {
+  self->mtx1 = value;
+}
+
+//  reads the data member QBasicMutex * QOrderedMutexLocker::mtx2
+extern "C" Q_DECL_EXPORT
+QBasicMutex *ritual_get_19QOrderedMutexLocker4mtx2(
+    QOrderedMutexLocker *self) {
+  return self->mtx2;
+}
+
+//  writes the data member QBasicMutex * QOrderedMutexLocker::mtx2
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOrderedMutexLocker4mtx2(
+    QOrderedMutexLocker *self,
+    QBasicMutex *value) {
+  self->mtx2 = value;
+}
+
+//  reads the data member bool QOrderedMutexLocker::locked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QOrderedMutexLocker6locked(QOrderedMutexLocker *self) {
+  return self->locked;
+}
+
+//  writes the data member bool QOrderedMutexLocker::locked
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOrderedMutexLocker6locked(
+    QOrderedMutexLocker *self,
+    bool value) {
+  self->locked = value;
+}
+
+#endif  // QT_CONFIG(thread)

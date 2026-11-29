@@ -79,3 +79,26 @@ QHelpContentWidget *ritual_ZN18QHelpContentWidgetC1Ev() {
 }
 
 #endif  // QT_CONFIG(fullqthelp)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fullqthelp)
+
+//  reads the data member QModelIndex QHelpContentWidget::m_syncIndex
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_18QHelpContentWidget11m_syncIndex(
+    QHelpContentWidget *self) {
+  return &self->m_syncIndex;
+}
+
+//  writes the data member QModelIndex QHelpContentWidget::m_syncIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QHelpContentWidget11m_syncIndex(
+    QHelpContentWidget *self,
+    const QModelIndex *value) {
+  self->m_syncIndex = *value;
+}
+
+#endif  // QT_CONFIG(fullqthelp)

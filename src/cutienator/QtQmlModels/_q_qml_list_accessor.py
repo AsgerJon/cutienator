@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,10 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlListAccessor that has a ritual and that Python
   can call so far, 7 names in all: 'list', 'setList', 'isValid', 'count',
-  'at', 'set', 'type'. It can be made from Python, in 1 way; see '__init__'.
+  'at', 'set', 'type'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQmlListAccessor that Python can read are
+  attributes, 3 in all: 'm_type', 'm_metaSequence', 'd'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +113,57 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlListAccessor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_metaSequence = Field()
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QQmlListAccessor::Type QQmlListAccessor::m_type'.
+    """
+    #  reads the data member Type QQmlListAccessor::m_type
+    return QQmlListAccessor.Type(self.uglySide.call(
+        'ritual_get_16QQmlListAccessor6m_type',
+    ))
+
+  @m_metaSequence.GET
+  def _getM_metaSequence(self) -> QMetaSequence:
+    """
+    Reads Qt's data member 'QMetaSequence QQmlListAccessor::m_metaSequence'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlListAccessor. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMetaSequence QQmlListAccessor::m_metaSequence
+    address = self.uglySide.call(
+        'ritual_get_16QQmlListAccessor14m_metaSequence',
+    )
+    from ..QtCore import QMetaSequence
+    return QMetaSequence._cuteInside(address, self)
+
+  @d.GET
+  def _getD(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQmlListAccessor::d' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlListAccessor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariant QQmlListAccessor::d
+    address = self.uglySide.call('ritual_get_16QQmlListAccessor1d')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
 
   def list(self) -> QVariant:
     """
@@ -195,6 +246,47 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QQmlListAccessor::Type
+    QQmlListAccessor::m_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQmlListAccessor.Type):
+      raise TypeException('m_type', value, QQmlListAccessor.Type)
+    #  writes the data member Type QQmlListAccessor::m_type
+    self.uglySide.call('ritual_set_16QQmlListAccessor6m_type', value.value)
+
+  @m_metaSequence.SET
+  def _setM_metaSequence(self, value: QMetaSequence) -> None:
+    """
+    Writes Qt's data member 'QMetaSequence QQmlListAccessor::m_metaSequence'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaSequence
+    if not isinstance(value, QMetaSequence):
+      raise TypeException('m_metaSequence', value, QMetaSequence)
+    #  writes the data member QMetaSequence QQmlListAccessor::m_metaSequence
+    self.uglySide.call(
+        'ritual_set_16QQmlListAccessor14m_metaSequence',
+        self._valueOf(value),
+    )
+
+  @d.SET
+  def _setD(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQmlListAccessor::d'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('d', value, QVariant)
+    #  writes the data member QVariant QQmlListAccessor::d
+    self.uglySide.call(
+        'ritual_set_16QQmlListAccessor1d', self._valueOf(value),
+    )
+
   @overload(QVariant)
   def setList(self, v: QVariant) -> None:
     """
@@ -222,6 +314,18 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlListAccessor:
+    """
+    Gives a new QQmlListAccessor made by Qt's copy constructor: a C++
+    QQmlListAccessor of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlListAccessor(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlListAccessor:
+    """As '__copy__': C++ copies a QQmlListAccessor whole."""
+    return QQmlListAccessor(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,6 +342,27 @@ class QQmlListAccessor(CuteMixin, metaclass=MetaCute):
     #  QQmlListAccessor::QQmlListAccessor()
     self._noteCreation(QQmlListAccessor, lambda: Rituals.call(
         'ritual_ZN16QQmlListAccessorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlListAccessor) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlListAccessor::QQmlListAccessor(const
+    QQmlListAccessor &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmllistaccessor.html#QQmlListAccessor
+
+    Parameters
+    ----------
+
+    other : QQmlListAccessor
+      Passed on as a value: Qt reads the C++ QQmlListAccessor, which stays
+      Python's own.
+    """
+    #  QQmlListAccessor::QQmlListAccessor(const QQmlListAccessor &other)
+    self._noteCreation(QQmlListAccessor, lambda: Rituals.call(
+        'ritual_ZN16QQmlListAccessorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

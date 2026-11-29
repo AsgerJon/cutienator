@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,8 +53,10 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
 
   Every function of Qt's QMediaCaptureSessionPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'get', 'q_func',
-  'setVideoSink'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'setVideoSink'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QMediaCaptureSessionPrivate that Python can read are
+  attributes, 2 in all: 'audioInput', 'audioOutput'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +130,13 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMediaCaptureSessionPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  audioInput = Field()
+  audioOutput = Field()
 
   #  Virtual Variables
 
@@ -133,9 +144,71 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @audioInput.GET
+  def _getAudioInput(self) -> Optional[QAudioInput]:
+    """
+    Reads Qt's data member 'QAudioInput *
+    QMediaCaptureSessionPrivate::audioInput'.
+    """
+    #  reads the data member QAudioInput *
+    #      QMediaCaptureSessionPrivate::audioInput
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate10audioInput',
+    )
+    from . import QAudioInput
+    return QAudioInput._cuteAt(address)
+
+  @audioOutput.GET
+  def _getAudioOutput(self) -> Optional[QAudioOutput]:
+    """
+    Reads Qt's data member 'QAudioOutput *
+    QMediaCaptureSessionPrivate::audioOutput'.
+    """
+    #  reads the data member QAudioOutput *
+    #      QMediaCaptureSessionPrivate::audioOutput
+    address = self.uglySide.call(
+        'ritual_get_27QMediaCaptureSessionPrivate11audioOutput',
+    )
+    from . import QAudioOutput
+    return QAudioOutput._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @audioInput.SET
+  def _setAudioInput(self, value: QAudioInput) -> None:
+    """
+    Writes Qt's data member 'QAudioInput *
+    QMediaCaptureSessionPrivate::audioInput'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAudioInput
+    if not isinstance(value, (QAudioInput, NoneType)):
+      raise TypeException('audioInput', value, QAudioInput, NoneType)
+    #  writes the data member QAudioInput *
+    #      QMediaCaptureSessionPrivate::audioInput
+    self.uglySide.call(
+        'ritual_set_27QMediaCaptureSessionPrivate10audioInput',
+        self._addressOf(value),
+    )
+
+  @audioOutput.SET
+  def _setAudioOutput(self, value: QAudioOutput) -> None:
+    """
+    Writes Qt's data member 'QAudioOutput *
+    QMediaCaptureSessionPrivate::audioOutput'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAudioOutput
+    if not isinstance(value, (QAudioOutput, NoneType)):
+      raise TypeException('audioOutput', value, QAudioOutput, NoneType)
+    #  writes the data member QAudioOutput *
+    #      QMediaCaptureSessionPrivate::audioOutput
+    self.uglySide.call(
+        'ritual_set_27QMediaCaptureSessionPrivate11audioOutput',
+        self._addressOf(value),
+    )
 
   @overload(QVideoSink)
   @overload(NoneType)
@@ -171,6 +244,21 @@ class QMediaCaptureSessionPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMediaCaptureSessionPrivate::QMediaCaptureSessionPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmediacapturesessionprivate.html
+    """
+    #  QMediaCaptureSessionPrivate::QMediaCaptureSessionPrivate()
+    self._noteCreation(QMediaCaptureSessionPrivate, lambda: Rituals.call(
+        'ritual_ZN27QMediaCaptureSessionPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

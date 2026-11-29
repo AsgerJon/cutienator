@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -35,7 +37,9 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DCore::QBackendNode that has a ritual and that
   Python can call so far, 7 names in all: 'peerId', 'setEnabled',
   'isEnabled', 'mode', 'syncFromFrontEnd', 'd_func', 'setPeerId'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QBackendNode that Python can read are attributes, 1 in all:
+  'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +117,29 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QBackendNode, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[Qt3DCore.QBackendNodePrivate]:
+    """
+    Reads Qt's data member 'Qt3DCore::QBackendNodePrivate *
+    Qt3DCore::QBackendNode::d_ptr'.
+    """
+    #  reads the data member QBackendNodePrivate *
+    #      Qt3DCore::QBackendNode::d_ptr
+    address = self.uglySide.call('ritual_get_8Qt3DCore12QBackendNode5d_ptr')
+    return Qt3DCore.QBackendNodePrivate._cuteAt(address)
 
   def peerId(self) -> Qt3DCore.QNodeId:
     """
@@ -172,6 +193,22 @@ class QBackendNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: Qt3DCore.QBackendNodePrivate) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QBackendNodePrivate *
+    Qt3DCore::QBackendNode::d_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QBackendNodePrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, Qt3DCore.QBackendNodePrivate, NoneType)
+    #  writes the data member QBackendNodePrivate *
+    #      Qt3DCore::QBackendNode::d_ptr
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QBackendNode5d_ptr', self._addressOf(value),
+    )
 
   @overload(bool)
   def setEnabled(self, enabled: bool) -> None:

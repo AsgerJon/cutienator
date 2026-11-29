@@ -92,3 +92,135 @@ bool ritual_take_Qt3DRender_QCameraPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QCameraPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+#include <QtGui/qmatrix4x4.h>
+
+//  reads the data member QVector3D Qt3DRender::QCameraPrivate::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender14QCameraPrivate10m_position(
+    Qt3DRender::QCameraPrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D Qt3DRender::QCameraPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate10m_position(
+    Qt3DRender::QCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QVector3D Qt3DRender::QCameraPrivate::m_viewCenter
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender14QCameraPrivate12m_viewCenter(
+    Qt3DRender::QCameraPrivate *self) {
+  return &self->m_viewCenter;
+}
+
+//  writes the data member QVector3D Qt3DRender::QCameraPrivate::m_viewCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate12m_viewCenter(
+    Qt3DRender::QCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_viewCenter = *value;
+}
+
+//  reads the data member QVector3D Qt3DRender::QCameraPrivate::m_upVector
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender14QCameraPrivate10m_upVector(
+    Qt3DRender::QCameraPrivate *self) {
+  return &self->m_upVector;
+}
+
+//  writes the data member QVector3D Qt3DRender::QCameraPrivate::m_upVector
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate10m_upVector(
+    Qt3DRender::QCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_upVector = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::QCameraPrivate::m_cameraToCenter
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender14QCameraPrivate16m_cameraToCenter(
+    Qt3DRender::QCameraPrivate *self) {
+  return &self->m_cameraToCenter;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::QCameraPrivate::m_cameraToCenter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate16m_cameraToCenter(
+    Qt3DRender::QCameraPrivate *self,
+    const QVector3D *value) {
+  self->m_cameraToCenter = *value;
+}
+
+//  reads the data member bool Qt3DRender::QCameraPrivate::m_viewMatrixDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender14QCameraPrivate17m_viewMatrixDirty(
+    Qt3DRender::QCameraPrivate *self) {
+  return self->m_viewMatrixDirty;
+}
+
+//  writes the data member bool Qt3DRender::QCameraPrivate::m_viewMatrixDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate17m_viewMatrixDirty(
+    Qt3DRender::QCameraPrivate *self,
+    bool value) {
+  self->m_viewMatrixDirty = value;
+}
+
+//  reads the data member QCameraLens * Qt3DRender::QCameraPrivate::m_lens
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QCameraLens *ritual_get_10Qt3DRender14QCameraPrivate6m_lens(
+    Qt3DRender::QCameraPrivate *self) {
+  return self->m_lens;
+}
+
+//  writes the data member QCameraLens * Qt3DRender::QCameraPrivate::m_lens
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate6m_lens(
+    Qt3DRender::QCameraPrivate *self,
+    Qt3DRender::QCameraLens *value) {
+  self->m_lens = value;
+}
+
+//  reads the data member Qt3DCore::QTransform *
+//      Qt3DRender::QCameraPrivate::m_transform
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QTransform *ritual_get_10Qt3DRender14QCameraPrivate11m_transform(
+    Qt3DRender::QCameraPrivate *self) {
+  return self->m_transform;
+}
+
+//  writes the data member Qt3DCore::QTransform *
+//      Qt3DRender::QCameraPrivate::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate11m_transform(
+    Qt3DRender::QCameraPrivate *self,
+    Qt3DCore::QTransform *value) {
+  self->m_transform = value;
+}
+
+//  reads the data member QMatrix4x4 Qt3DRender::QCameraPrivate::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_10Qt3DRender14QCameraPrivate12m_viewMatrix(
+    Qt3DRender::QCameraPrivate *self) {
+  return &self->m_viewMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      Qt3DRender::QCameraPrivate::m_viewMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QCameraPrivate12m_viewMatrix(
+    Qt3DRender::QCameraPrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_viewMatrix = *value;
+}

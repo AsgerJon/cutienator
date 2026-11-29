@@ -318,3 +318,47 @@ void ritual_own_ZN36QQmlTableInstanceModelIncubationTask13statusChangedEN13QQmlI
 
 #endif  // QT_CONFIG(qml_table_model)
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_table_model)
+#if QT_CONFIG(qml_table_model)
+
+//  reads the data member QQmlDelegateModelItem *
+//      QQmlTableInstanceModelIncubationTask::modelItemToIncubate
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModelItem *ritual_get_36QQmlTableInstanceModelIncubationTask19modelItemToIncubate(
+    QQmlTableInstanceModelIncubationTask *self) {
+  return self->modelItemToIncubate;
+}
+
+//  writes the data member QQmlDelegateModelItem *
+//      QQmlTableInstanceModelIncubationTask::modelItemToIncubate
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQmlTableInstanceModelIncubationTask19modelItemToIncubate(
+    QQmlTableInstanceModelIncubationTask *self,
+    QQmlDelegateModelItem *value) {
+  self->modelItemToIncubate = value;
+}
+
+//  reads the data member QQmlTableInstanceModel *
+//      QQmlTableInstanceModelIncubationTask::tableInstanceModel
+extern "C" Q_DECL_EXPORT
+QQmlTableInstanceModel *ritual_get_36QQmlTableInstanceModelIncubationTask18tableInstanceModel(
+    QQmlTableInstanceModelIncubationTask *self) {
+  return self->tableInstanceModel;
+}
+
+//  writes the data member QQmlTableInstanceModel *
+//      QQmlTableInstanceModelIncubationTask::tableInstanceModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQmlTableInstanceModelIncubationTask18tableInstanceModel(
+    QQmlTableInstanceModelIncubationTask *self,
+    QQmlTableInstanceModel *value) {
+  self->tableInstanceModel = value;
+}
+
+#endif  // QT_CONFIG(qml_table_model)
+#endif  // QT_CONFIG(qml_table_model)

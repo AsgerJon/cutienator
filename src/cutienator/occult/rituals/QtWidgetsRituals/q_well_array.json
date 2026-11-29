@@ -109,6 +109,22 @@
     ],
     "ritual_own_ZN10QWellArray10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_10QWellArray5nrows": ["int", "address"],
+    "ritual_set_10QWellArray5nrows": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray5ncols": ["int", "address"],
+    "ritual_set_10QWellArray5ncols": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray5cellw": ["int", "address"],
+    "ritual_set_10QWellArray5cellw": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray5cellh": ["int", "address"],
+    "ritual_set_10QWellArray5cellh": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray6curRow": ["int", "address"],
+    "ritual_set_10QWellArray6curRow": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray6curCol": ["int", "address"],
+    "ritual_set_10QWellArray6curCol": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray6selRow": ["int", "address"],
+    "ritual_set_10QWellArray6selRow": ["nothing", "address", "int"],
+    "ritual_get_10QWellArray6selCol": ["int", "address"],
+    "ritual_set_10QWellArray6selCol": ["nothing", "address", "int"]
   }
 }

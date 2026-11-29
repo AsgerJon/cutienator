@@ -94,6 +94,15 @@
     "ritual_own_ZNK15QGridLayoutItem12controlTypesE10LayoutSide": [
       "int", "address", "int"
     ],
-    "ritual_own_ZNK15QGridLayoutItem8toStringEv": ["text", "address"]
+    "ritual_own_ZNK15QGridLayoutItem8toStringEv": ["text", "address"],
+    "ritual_get_15QGridLayoutItem11q_alignment": ["int", "address"],
+    "ritual_set_15QGridLayoutItem11q_alignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QGridLayoutItem_ptr": ["address"],
+    "ritual_list_add_QGridLayoutItem_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QGridLayoutItem_ptr": ["long long", "address"],
+    "ritual_list_at_QGridLayoutItem_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QGridLayoutItem_ptr": ["nothing", "address"]
   }
 }

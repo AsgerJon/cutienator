@@ -70,6 +70,8 @@
     "ritual_ZN3QV417JSTypesStackFrame3popEPNS_10EngineBaseE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN3QV417JSTypesStackFrameD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV417JSTypesStackFrameD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV417JSTypesStackFrameC1Ev": ["address"],
+    "ritual_ZN3QV417JSTypesStackFrameC1ERKS0_": ["address", "address"]
   }
 }

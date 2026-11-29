@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -66,7 +68,13 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
   'clicked', 'pressed', 'released', 'doubleClicked', 'updated',
   'updatedLayout', 'updatedCandlesticks', 'handleSeriesChange',
   'handleSeriesRemove', 'populateBarCategories', 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCandlestickSeriesPrivate that Python can read are attributes, 14 in all:
+  'm_sets', 'm_maximumColumnWidth', 'm_minimumColumnWidth', 'm_bodyWidth',
+  'm_bodyOutlineVisible', 'm_capsWidth', 'm_capsVisible',
+  'm_increasingColor', 'm_decreasingColor', 'm_customIncreasingColor',
+  'm_customDecreasingColor', 'm_brush', 'm_pen', 'm_animation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +182,213 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCandlestickSeriesPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sets = Field()
+  m_maximumColumnWidth = Field()
+  m_minimumColumnWidth = Field()
+  m_bodyWidth = Field()
+  m_bodyOutlineVisible = Field()
+  m_capsWidth = Field()
+  m_capsVisible = Field()
+  m_increasingColor = Field()
+  m_decreasingColor = Field()
+  m_customIncreasingColor = Field()
+  m_customDecreasingColor = Field()
+  m_brush = Field()
+  m_pen = Field()
+  m_animation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sets.GET
+  def _getM_sets(self) -> QList[QCandlestickSet]:
+    """
+    Reads Qt's data member 'QList<QCandlestickSet *>
+    QCandlestickSeriesPrivate::m_sets' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QCandlestickSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QCandlestickSet *>
+    #      QCandlestickSeriesPrivate::m_sets
+    address = self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate6m_sets',
+    )
+    from . import QCandlestickSet
+    return QList[QCandlestickSet]._cuteInside(address, self)
+
+  @m_maximumColumnWidth.GET
+  def _getM_maximumColumnWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QCandlestickSeriesPrivate::m_maximumColumnWidth'.
+    """
+    #  reads the data member qreal
+    #      QCandlestickSeriesPrivate::m_maximumColumnWidth
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate20m_maximumColumnWidth',
+    )
+
+  @m_minimumColumnWidth.GET
+  def _getM_minimumColumnWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QCandlestickSeriesPrivate::m_minimumColumnWidth'.
+    """
+    #  reads the data member qreal
+    #      QCandlestickSeriesPrivate::m_minimumColumnWidth
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate20m_minimumColumnWidth',
+    )
+
+  @m_bodyWidth.GET
+  def _getM_bodyWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSeriesPrivate::m_bodyWidth'.
+    """
+    #  reads the data member qreal QCandlestickSeriesPrivate::m_bodyWidth
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate11m_bodyWidth',
+    )
+
+  @m_bodyOutlineVisible.GET
+  def _getM_bodyOutlineVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCandlestickSeriesPrivate::m_bodyOutlineVisible'.
+    """
+    #  reads the data member bool
+    #      QCandlestickSeriesPrivate::m_bodyOutlineVisible
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate20m_bodyOutlineVisible',
+    )
+
+  @m_capsWidth.GET
+  def _getM_capsWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCandlestickSeriesPrivate::m_capsWidth'.
+    """
+    #  reads the data member qreal QCandlestickSeriesPrivate::m_capsWidth
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate11m_capsWidth',
+    )
+
+  @m_capsVisible.GET
+  def _getM_capsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCandlestickSeriesPrivate::m_capsVisible'.
+    """
+    #  reads the data member bool QCandlestickSeriesPrivate::m_capsVisible
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate13m_capsVisible',
+    )
+
+  @m_increasingColor.GET
+  def _getM_increasingColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QCandlestickSeriesPrivate::m_increasingColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCandlestickSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QCandlestickSeriesPrivate::m_increasingColor
+    address = self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate17m_increasingColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_decreasingColor.GET
+  def _getM_decreasingColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QCandlestickSeriesPrivate::m_decreasingColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCandlestickSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QCandlestickSeriesPrivate::m_decreasingColor
+    address = self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate17m_decreasingColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_customIncreasingColor.GET
+  def _getM_customIncreasingColor(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCandlestickSeriesPrivate::m_customIncreasingColor'.
+    """
+    #  reads the data member bool
+    #      QCandlestickSeriesPrivate::m_customIncreasingColor
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate23m_customIncreasingColor',
+    )
+
+  @m_customDecreasingColor.GET
+  def _getM_customDecreasingColor(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QCandlestickSeriesPrivate::m_customDecreasingColor'.
+    """
+    #  reads the data member bool
+    #      QCandlestickSeriesPrivate::m_customDecreasingColor
+    return self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate23m_customDecreasingColor',
+    )
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QCandlestickSeriesPrivate::m_brush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCandlestickSeriesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QBrush QCandlestickSeriesPrivate::m_brush
+    address = self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate7m_brush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QCandlestickSeriesPrivate::m_pen' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCandlestickSeriesPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPen QCandlestickSeriesPrivate::m_pen
+    address = self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate5m_pen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[CandlestickAnimation]:
+    """
+    Reads Qt's data member 'CandlestickAnimation *
+    QCandlestickSeriesPrivate::m_animation'.
+    """
+    #  reads the data member CandlestickAnimation *
+    #      QCandlestickSeriesPrivate::m_animation
+    address = self.uglySide.call(
+        'ritual_get_25QCandlestickSeriesPrivate11m_animation',
+    )
+    from . import CandlestickAnimation
+    return CandlestickAnimation._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -286,6 +495,225 @@ class QCandlestickSeriesPrivate(QAbstractSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sets.SET
+  def _setM_sets(self, value: QList[QCandlestickSet]) -> None:
+    """
+    Writes Qt's data member 'QList<QCandlestickSet *>
+    QCandlestickSeriesPrivate::m_sets'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCandlestickSet
+    if isinstance(value, (list, tuple)):
+      value = QList[QCandlestickSet](value)
+    if not isinstance(value, QList[QCandlestickSet]):
+      raise TypeException('m_sets', value, QList[QCandlestickSet])
+    #  writes the data member QList<QCandlestickSet *>
+    #      QCandlestickSeriesPrivate::m_sets
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate6m_sets',
+        self._valueOf(value),
+    )
+
+  @m_maximumColumnWidth.SET
+  def _setM_maximumColumnWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QCandlestickSeriesPrivate::m_maximumColumnWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maximumColumnWidth', value, int, float)
+    #  writes the data member qreal
+    #      QCandlestickSeriesPrivate::m_maximumColumnWidth
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate20m_maximumColumnWidth',
+        value,
+    )
+
+  @m_minimumColumnWidth.SET
+  def _setM_minimumColumnWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QCandlestickSeriesPrivate::m_minimumColumnWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumColumnWidth', value, int, float)
+    #  writes the data member qreal
+    #      QCandlestickSeriesPrivate::m_minimumColumnWidth
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate20m_minimumColumnWidth',
+        value,
+    )
+
+  @m_bodyWidth.SET
+  def _setM_bodyWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSeriesPrivate::m_bodyWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bodyWidth', value, int, float)
+    #  writes the data member qreal QCandlestickSeriesPrivate::m_bodyWidth
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate11m_bodyWidth', value,
+    )
+
+  @m_bodyOutlineVisible.SET
+  def _setM_bodyOutlineVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCandlestickSeriesPrivate::m_bodyOutlineVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bodyOutlineVisible', value, bool)
+    #  writes the data member bool
+    #      QCandlestickSeriesPrivate::m_bodyOutlineVisible
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate20m_bodyOutlineVisible',
+        value,
+    )
+
+  @m_capsWidth.SET
+  def _setM_capsWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCandlestickSeriesPrivate::m_capsWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_capsWidth', value, int, float)
+    #  writes the data member qreal QCandlestickSeriesPrivate::m_capsWidth
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate11m_capsWidth', value,
+    )
+
+  @m_capsVisible.SET
+  def _setM_capsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCandlestickSeriesPrivate::m_capsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_capsVisible', value, bool)
+    #  writes the data member bool QCandlestickSeriesPrivate::m_capsVisible
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate13m_capsVisible', value,
+    )
+
+  @m_increasingColor.SET
+  def _setM_increasingColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QCandlestickSeriesPrivate::m_increasingColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_increasingColor', value, QColor)
+    #  writes the data member QColor
+    #      QCandlestickSeriesPrivate::m_increasingColor
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate17m_increasingColor',
+        self._valueOf(value),
+    )
+
+  @m_decreasingColor.SET
+  def _setM_decreasingColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QCandlestickSeriesPrivate::m_decreasingColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_decreasingColor', value, QColor)
+    #  writes the data member QColor
+    #      QCandlestickSeriesPrivate::m_decreasingColor
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate17m_decreasingColor',
+        self._valueOf(value),
+    )
+
+  @m_customIncreasingColor.SET
+  def _setM_customIncreasingColor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCandlestickSeriesPrivate::m_customIncreasingColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_customIncreasingColor', value, bool)
+    #  writes the data member bool
+    #      QCandlestickSeriesPrivate::m_customIncreasingColor
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate23m_customIncreasingColor',
+        value,
+    )
+
+  @m_customDecreasingColor.SET
+  def _setM_customDecreasingColor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QCandlestickSeriesPrivate::m_customDecreasingColor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_customDecreasingColor', value, bool)
+    #  writes the data member bool
+    #      QCandlestickSeriesPrivate::m_customDecreasingColor
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate23m_customDecreasingColor',
+        value,
+    )
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QCandlestickSeriesPrivate::m_brush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush QCandlestickSeriesPrivate::m_brush
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate7m_brush',
+        self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QCandlestickSeriesPrivate::m_pen'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen QCandlestickSeriesPrivate::m_pen
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate5m_pen', self._valueOf(value),
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: CandlestickAnimation) -> None:
+    """
+    Writes Qt's data member 'CandlestickAnimation *
+    QCandlestickSeriesPrivate::m_animation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import CandlestickAnimation
+    if not isinstance(value, (CandlestickAnimation, NoneType)):
+      raise TypeException(
+          'm_animation', value, CandlestickAnimation, NoneType)
+    #  writes the data member CandlestickAnimation *
+    #      QCandlestickSeriesPrivate::m_animation
+    self.uglySide.call(
+        'ritual_set_25QCandlestickSeriesPrivate11m_animation',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,3 +27,24 @@ extern "C" Q_DECL_EXPORT
 QWaylandShellPrivate *ritual_ZN20QWaylandShellPrivateC1Ev() {
   return new QWaylandShellPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWaylandShell::FocusPolicy
+//      QWaylandShellPrivate::focusPolicy
+extern "C" Q_DECL_EXPORT
+QWaylandShell::FocusPolicy ritual_get_20QWaylandShellPrivate11focusPolicy(
+    QWaylandShellPrivate *self) {
+  return self->focusPolicy;
+}
+
+//  writes the data member QWaylandShell::FocusPolicy
+//      QWaylandShellPrivate::focusPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QWaylandShellPrivate11focusPolicy(
+    QWaylandShellPrivate *self,
+    QWaylandShell::FocusPolicy value) {
+  self->focusPolicy = value;
+}

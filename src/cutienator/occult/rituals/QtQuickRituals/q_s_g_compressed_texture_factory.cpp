@@ -317,3 +317,24 @@ QSize *ritual_own_ZNK27QSGCompressedTextureFactory11textureSizeEv(
     const QSGCompressedTextureFactory *self) {
   return new QSize(self->QSGCompressedTextureFactory::textureSize());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextureFileData
+//      QSGCompressedTextureFactory::m_textureData
+extern "C" Q_DECL_EXPORT
+QTextureFileData *ritual_get_27QSGCompressedTextureFactory13m_textureData(
+    QSGCompressedTextureFactory *self) {
+  return &self->m_textureData;
+}
+
+//  writes the data member QTextureFileData
+//      QSGCompressedTextureFactory::m_textureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QSGCompressedTextureFactory13m_textureData(
+    QSGCompressedTextureFactory *self,
+    const QTextureFileData *value) {
+  self->m_textureData = *value;
+}

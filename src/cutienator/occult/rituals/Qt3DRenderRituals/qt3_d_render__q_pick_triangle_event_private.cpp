@@ -28,3 +28,94 @@ Qt3DRender::QPickTriangleEvent *ritual_ZNK10Qt3DRender25QPickTriangleEventPrivat
     const Qt3DRender::QPickTriangleEventPrivate *self) {
   return self->clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  reads the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_triangleIndex
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender25QPickTriangleEventPrivate15m_triangleIndex(
+    Qt3DRender::QPickTriangleEventPrivate *self) {
+  return self->m_triangleIndex;
+}
+
+//  writes the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_triangleIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QPickTriangleEventPrivate15m_triangleIndex(
+    Qt3DRender::QPickTriangleEventPrivate *self,
+    uint value) {
+  self->m_triangleIndex = value;
+}
+
+//  reads the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_vertex1Index
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex1Index(
+    Qt3DRender::QPickTriangleEventPrivate *self) {
+  return self->m_vertex1Index;
+}
+
+//  writes the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_vertex1Index
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex1Index(
+    Qt3DRender::QPickTriangleEventPrivate *self,
+    uint value) {
+  self->m_vertex1Index = value;
+}
+
+//  reads the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_vertex2Index
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex2Index(
+    Qt3DRender::QPickTriangleEventPrivate *self) {
+  return self->m_vertex2Index;
+}
+
+//  writes the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_vertex2Index
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex2Index(
+    Qt3DRender::QPickTriangleEventPrivate *self,
+    uint value) {
+  self->m_vertex2Index = value;
+}
+
+//  reads the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_vertex3Index
+extern "C" Q_DECL_EXPORT
+uint ritual_get_10Qt3DRender25QPickTriangleEventPrivate14m_vertex3Index(
+    Qt3DRender::QPickTriangleEventPrivate *self) {
+  return self->m_vertex3Index;
+}
+
+//  writes the data member uint
+//      Qt3DRender::QPickTriangleEventPrivate::m_vertex3Index
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QPickTriangleEventPrivate14m_vertex3Index(
+    Qt3DRender::QPickTriangleEventPrivate *self,
+    uint value) {
+  self->m_vertex3Index = value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DRender::QPickTriangleEventPrivate::m_uvw
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender25QPickTriangleEventPrivate5m_uvw(
+    Qt3DRender::QPickTriangleEventPrivate *self) {
+  return &self->m_uvw;
+}
+
+//  writes the data member QVector3D
+//      Qt3DRender::QPickTriangleEventPrivate::m_uvw
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender25QPickTriangleEventPrivate5m_uvw(
+    Qt3DRender::QPickTriangleEventPrivate *self,
+    const QVector3D *value) {
+  self->m_uvw = *value;
+}

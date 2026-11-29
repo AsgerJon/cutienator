@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,8 +66,10 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   'update', 'printBindingLoopError', 'evaluate', 'expressionChanged',
   'sourceLocation', 'setSourceLocation', 'setBoundFunction',
   'hasBoundFunction', 'dependencies', 'hasDependencies', 'doUpdate', 'write',
-  'slowWrite', 'newBinding'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'slowWrite', 'newBinding'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQmlBinding that Python can read are
+  attributes, 2 in all: 'm_sourceLocation', 'm_boundFunction'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,7 +118,7 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   What has no ritual
   ------------------
 
-  1 of the 33 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 34 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -316,12 +320,46 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlBinding, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_sourceLocation = Field()
+  m_boundFunction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceLocation.GET
+  def _getM_sourceLocation(self) -> Optional[QQmlSourceLocation]:
+    """
+    Reads Qt's data member 'QQmlSourceLocation *
+    QQmlBinding::m_sourceLocation'.
+    """
+    #  reads the data member QQmlSourceLocation *
+    #      QQmlBinding::m_sourceLocation
+    address = self.uglySide.call(
+        'ritual_get_11QQmlBinding16m_sourceLocation',
+    )
+    from . import QQmlSourceLocation
+    return QQmlSourceLocation._cuteAt(address)
+
+  @m_boundFunction.GET
+  def _getM_boundFunction(self) -> QV4.PersistentValue:
+    """
+    Reads Qt's data member 'QV4::PersistentValue
+    QQmlBinding::m_boundFunction' in place: what it gives stands for the
+    member itself, and a change made through it changes this QQmlBinding. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QV4::PersistentValue
+    #      QQmlBinding::m_boundFunction
+    address = self.uglySide.call('ritual_get_11QQmlBinding15m_boundFunction')
+    return QV4.PersistentValue._cuteInside(address, self)
 
   def kind(self) -> QQmlAbstractBinding.Kind:
     """
@@ -435,6 +473,38 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sourceLocation.SET
+  def _setM_sourceLocation(self, value: QQmlSourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlSourceLocation *
+    QQmlBinding::m_sourceLocation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlSourceLocation
+    if not isinstance(value, (QQmlSourceLocation, NoneType)):
+      raise TypeException(
+          'm_sourceLocation', value, QQmlSourceLocation, NoneType)
+    #  writes the data member QQmlSourceLocation *
+    #      QQmlBinding::m_sourceLocation
+    self.uglySide.call(
+        'ritual_set_11QQmlBinding16m_sourceLocation', self._addressOf(value),
+    )
+
+  @m_boundFunction.SET
+  def _setM_boundFunction(self, value: QV4.PersistentValue) -> None:
+    """
+    Writes Qt's data member 'QV4::PersistentValue
+    QQmlBinding::m_boundFunction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PersistentValue):
+      raise TypeException('m_boundFunction', value, QV4.PersistentValue)
+    #  writes the data member QV4::PersistentValue
+    #      QQmlBinding::m_boundFunction
+    self.uglySide.call(
+        'ritual_set_11QQmlBinding15m_boundFunction', self._valueOf(value),
+    )
+
   @overload(bool)
   @overload(bool, QQmlPropertyData.WriteFlags)
   def setEnabled(
@@ -528,6 +598,19 @@ class QQmlBinding(QQmlJavaScriptExpression, QQmlAbstractBinding):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlBinding::QQmlBinding()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlbinding.html#QQmlBinding
+    """
+    #  QQmlBinding::QQmlBinding()
+    self._noteCreation(QQmlBinding, lambda: Rituals.call(
+        'ritual_ZN11QQmlBindingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

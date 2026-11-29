@@ -45,6 +45,9 @@ class QColorDialogOptions(CuteMixin, metaclass=MetaCute):
     gives a type Python has no way to take yet.
   - Qt's 'QSharedPointer<QColorDialogOptions> QColorDialogOptions::clone()
     const': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member QColorDialogOptionsPrivate *
+    QColorDialogOptions::d': gives 'QColorDialogOptionsPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

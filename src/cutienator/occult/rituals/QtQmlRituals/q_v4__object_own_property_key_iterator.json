@@ -16,6 +16,28 @@
     ],
     "ritual_own_ZN3QV428ObjectOwnPropertyKeyIterator4nextEPKNS_6ObjectEPNS_8PropertyEPNS_18PropertyAttributesE": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1Ev": ["address"],
+    "ritual_ZN3QV428ObjectOwnPropertyKeyIteratorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV428ObjectOwnPropertyKeyIterator10arrayIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV428ObjectOwnPropertyKeyIterator10arrayIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV428ObjectOwnPropertyKeyIterator11memberIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV428ObjectOwnPropertyKeyIterator11memberIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV428ObjectOwnPropertyKeyIterator18iterateOverSymbols": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV428ObjectOwnPropertyKeyIterator18iterateOverSymbols": [
+      "nothing", "address", "bool"
     ]
   }
 }

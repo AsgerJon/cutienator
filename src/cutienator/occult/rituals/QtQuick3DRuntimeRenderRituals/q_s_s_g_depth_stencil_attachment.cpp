@@ -27,3 +27,32 @@ void ritual_ZN26QSSGDepthStencilAttachmentD1Ev(
     QSSGDepthStencilAttachment *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGDepthStencilAttachment::QSSGDepthStencilAttachment(const
+//      QSSGDepthStencilAttachment &other)
+extern "C" Q_DECL_EXPORT
+QSSGDepthStencilAttachment *ritual_ZN26QSSGDepthStencilAttachmentC1ERKS_(
+    const QSSGDepthStencilAttachment *other) {
+  return new QSSGDepthStencilAttachment(*other);
+}
+
+//  reads the data member QRhiTexture::Format
+//      QSSGDepthStencilAttachment::m_format
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_26QSSGDepthStencilAttachment8m_format(
+    QSSGDepthStencilAttachment *self) {
+  return self->m_format;
+}
+
+//  writes the data member QRhiTexture::Format
+//      QSSGDepthStencilAttachment::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSSGDepthStencilAttachment8m_format(
+    QSSGDepthStencilAttachment *self,
+    QRhiTexture::Format value) {
+  self->m_format = value;
+}

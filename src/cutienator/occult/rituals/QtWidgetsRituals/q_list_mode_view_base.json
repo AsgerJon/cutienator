@@ -107,6 +107,35 @@
     ],
     "ritual_own_ZN17QListModeViewBase23updateVerticalScrollBarERK5QSize": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN17QListModeViewBaseC1ERKS_": ["address", "address"],
+    "ritual_get_17QListModeViewBase13flowPositions": ["address", "address"],
+    "ritual_set_17QListModeViewBase13flowPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QListModeViewBase16segmentPositions": [
+      "address", "address"
+    ],
+    "ritual_set_17QListModeViewBase16segmentPositions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QListModeViewBase16segmentStartRows": [
+      "address", "address"
+    ],
+    "ritual_set_17QListModeViewBase16segmentStartRows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QListModeViewBase14segmentExtents": ["address", "address"],
+    "ritual_set_17QListModeViewBase14segmentExtents": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QListModeViewBase14scrollValueMap": ["address", "address"],
+    "ritual_set_17QListModeViewBase14scrollValueMap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QListModeViewBase18batchSavedPosition": ["int", "address"],
+    "ritual_set_17QListModeViewBase18batchSavedPosition": [
+      "nothing", "address", "int"
     ]
   }
 }

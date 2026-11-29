@@ -135,3 +135,44 @@ void ritual_drop_Qt3DRender_Render_FilterLayerEntityJob__Qt3DCore_QNodeIdVector(
     Qt3DCore::QNodeIdVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::FilterLayerEntityJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render20FilterLayerEntityJob9m_manager(
+    Qt3DRender::Render::FilterLayerEntityJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::FilterLayerEntityJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render20FilterLayerEntityJob9m_manager(
+    Qt3DRender::Render::FilterLayerEntityJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::FilterLayerEntityJob::m_layerFilterIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render20FilterLayerEntityJob16m_layerFilterIds(
+    Qt3DRender::Render::FilterLayerEntityJob *self) {
+  return &self->m_layerFilterIds;
+}
+
+//  writes the data member Qt3DCore::QNodeIdVector
+//      Qt3DRender::Render::FilterLayerEntityJob::m_layerFilterIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render20FilterLayerEntityJob16m_layerFilterIds(
+    Qt3DRender::Render::FilterLayerEntityJob *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_layerFilterIds = *value;
+}

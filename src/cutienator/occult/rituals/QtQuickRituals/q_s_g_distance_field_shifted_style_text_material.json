@@ -35,6 +35,12 @@
     ],
     "ritual_own_ZNK40QSGDistanceFieldShiftedStyleTextMaterial7compareEPK11QSGMaterial": [
       "int", "address", "address"
+    ],
+    "ritual_get_40QSGDistanceFieldShiftedStyleTextMaterial7m_shift": [
+      "address", "address"
+    ],
+    "ritual_set_40QSGDistanceFieldShiftedStyleTextMaterial7m_shift": [
+      "nothing", "address", "address"
     ]
   }
 }

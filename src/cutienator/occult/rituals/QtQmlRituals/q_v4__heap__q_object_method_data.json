@@ -5,6 +5,8 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV44Heap17QObjectMethodDataD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV44Heap17QObjectMethodDataD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV44Heap17QObjectMethodDataC1Ev": ["address"],
+    "ritual_ZN3QV44Heap17QObjectMethodDataC1ERKS1_": ["address", "address"]
   }
 }

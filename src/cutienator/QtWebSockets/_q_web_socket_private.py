@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -70,7 +72,16 @@ class QWebSocketPrivate(QObjectPrivate):
   'setExtension', 'enableMasking', 'requestedSubProtocols',
   'calculateAcceptKey', 'upgradeFrom', 'generateMaskingKey', 'generateKey',
   'writeFrames', 'writeFrame'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  a function of another class that gives one back. The data members of Qt's
+  QWebSocketPrivate that Python can read are attributes, 27 in all:
+  'm_pSocket', 'm_errorString', 'm_version', 'm_resource', 'm_resourceName',
+  'm_request', 'm_options', 'm_origin', 'm_protocol', 'm_extension',
+  'm_socketState', 'm_pauseMode', 'm_readBufferSize', 'm_authenticator',
+  'm_bytesToSkipBeforeNewResponse', 'm_key', 'm_mustMask',
+  'm_isClosingHandshakeSent', 'm_isClosingHandshakeReceived',
+  'm_needsResendWithCredentials', 'm_needsReconnect', 'm_closeCode',
+  'm_closeReason', 'm_pingTimer', 'm_dataProcessor', 'm_pMaskGenerator',
+  'm_outgoingFrameSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -211,12 +222,355 @@ class QWebSocketPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pSocket = Field()
+  m_errorString = Field()
+  m_version = Field()
+  m_resource = Field()
+  m_resourceName = Field()
+  m_request = Field()
+  m_options = Field()
+  m_origin = Field()
+  m_protocol = Field()
+  m_extension = Field()
+  m_socketState = Field()
+  m_pauseMode = Field()
+  m_readBufferSize = Field()
+  m_authenticator = Field()
+  m_bytesToSkipBeforeNewResponse = Field()
+  m_key = Field()
+  m_mustMask = Field()
+  m_isClosingHandshakeSent = Field()
+  m_isClosingHandshakeReceived = Field()
+  m_needsResendWithCredentials = Field()
+  m_needsReconnect = Field()
+  m_closeCode = Field()
+  m_closeReason = Field()
+  m_pingTimer = Field()
+  m_dataProcessor = Field()
+  m_pMaskGenerator = Field()
+  m_outgoingFrameSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pSocket.GET
+  def _getM_pSocket(self) -> Optional[QTcpSocket]:
+    """
+    Reads Qt's data member 'QTcpSocket * QWebSocketPrivate::m_pSocket'.
+    """
+    #  reads the data member QTcpSocket * QWebSocketPrivate::m_pSocket
+    address = self.uglySide.call('ritual_get_17QWebSocketPrivate9m_pSocket')
+    from ..QtNetwork import QTcpSocket
+    return QTcpSocket._cuteAt(address)
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketPrivate::m_errorString'.
+    """
+    #  reads the data member QString QWebSocketPrivate::m_errorString
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate13m_errorString',
+    )
+
+  @m_version.GET
+  def _getM_version(self) -> QWebSocketProtocol.Version:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::Version
+    QWebSocketPrivate::m_version'.
+    """
+    #  reads the data member QWebSocketProtocol::Version
+    #      QWebSocketPrivate::m_version
+    return QWebSocketProtocol.Version(self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate9m_version',
+    ))
+
+  @m_resource.GET
+  def _getM_resource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QWebSocketPrivate::m_resource' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWebSocketPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QWebSocketPrivate::m_resource
+    address = self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate10m_resource',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_resourceName.GET
+  def _getM_resourceName(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketPrivate::m_resourceName'.
+    """
+    #  reads the data member QString QWebSocketPrivate::m_resourceName
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate14m_resourceName',
+    )
+
+  @m_request.GET
+  def _getM_request(self) -> QNetworkRequest:
+    """
+    Reads Qt's data member 'QNetworkRequest QWebSocketPrivate::m_request' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWebSocketPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QNetworkRequest QWebSocketPrivate::m_request
+    address = self.uglySide.call('ritual_get_17QWebSocketPrivate9m_request')
+    from ..QtNetwork import QNetworkRequest
+    return QNetworkRequest._cuteInside(address, self)
+
+  @m_options.GET
+  def _getM_options(self) -> QWebSocketHandshakeOptions:
+    """
+    Reads Qt's data member 'QWebSocketHandshakeOptions
+    QWebSocketPrivate::m_options' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QWebSocketPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QWebSocketHandshakeOptions
+    #      QWebSocketPrivate::m_options
+    address = self.uglySide.call('ritual_get_17QWebSocketPrivate9m_options')
+    from . import QWebSocketHandshakeOptions
+    return QWebSocketHandshakeOptions._cuteInside(address, self)
+
+  @m_origin.GET
+  def _getM_origin(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketPrivate::m_origin'.
+    """
+    #  reads the data member QString QWebSocketPrivate::m_origin
+    return self.uglySide.call('ritual_get_17QWebSocketPrivate8m_origin')
+
+  @m_protocol.GET
+  def _getM_protocol(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketPrivate::m_protocol'.
+    """
+    #  reads the data member QString QWebSocketPrivate::m_protocol
+    return self.uglySide.call('ritual_get_17QWebSocketPrivate10m_protocol')
+
+  @m_extension.GET
+  def _getM_extension(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketPrivate::m_extension'.
+    """
+    #  reads the data member QString QWebSocketPrivate::m_extension
+    return self.uglySide.call('ritual_get_17QWebSocketPrivate11m_extension')
+
+  @m_socketState.GET
+  def _getM_socketState(self) -> QAbstractSocket.SocketState:
+    """
+    Reads Qt's data member 'QAbstractSocket::SocketState
+    QWebSocketPrivate::m_socketState'.
+    """
+    #  reads the data member QAbstractSocket::SocketState
+    #      QWebSocketPrivate::m_socketState
+    return QAbstractSocket.SocketState(self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate13m_socketState',
+    ))
+
+  @m_pauseMode.GET
+  def _getM_pauseMode(self) -> QAbstractSocket.PauseModes:
+    """
+    Reads Qt's data member 'QAbstractSocket::PauseModes
+    QWebSocketPrivate::m_pauseMode'.
+    """
+    #  reads the data member QAbstractSocket::PauseModes
+    #      QWebSocketPrivate::m_pauseMode
+    return QAbstractSocket.PauseModes(self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate11m_pauseMode',
+    ))
+
+  @m_readBufferSize.GET
+  def _getM_readBufferSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QWebSocketPrivate::m_readBufferSize'.
+    """
+    #  reads the data member qint64 QWebSocketPrivate::m_readBufferSize
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate16m_readBufferSize',
+    )
+
+  @m_authenticator.GET
+  def _getM_authenticator(self) -> QAuthenticator:
+    """
+    Reads Qt's data member 'QAuthenticator
+    QWebSocketPrivate::m_authenticator' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QWebSocketPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAuthenticator
+    #      QWebSocketPrivate::m_authenticator
+    address = self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate15m_authenticator',
+    )
+    from ..QtNetwork import QAuthenticator
+    return QAuthenticator._cuteInside(address, self)
+
+  @m_bytesToSkipBeforeNewResponse.GET
+  def _getM_bytesToSkipBeforeNewResponse(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QWebSocketPrivate::m_bytesToSkipBeforeNewResponse'.
+    """
+    #  reads the data member qint64
+    #      QWebSocketPrivate::m_bytesToSkipBeforeNewResponse
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate30m_bytesToSkipBeforeNewResponse',
+    )
+
+  @m_key.GET
+  def _getM_key(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QWebSocketPrivate::m_key' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWebSocketPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QWebSocketPrivate::m_key
+    address = self.uglySide.call('ritual_get_17QWebSocketPrivate5m_key')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_mustMask.GET
+  def _getM_mustMask(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketPrivate::m_mustMask'.
+    """
+    #  reads the data member bool QWebSocketPrivate::m_mustMask
+    return self.uglySide.call('ritual_get_17QWebSocketPrivate10m_mustMask')
+
+  @m_isClosingHandshakeSent.GET
+  def _getM_isClosingHandshakeSent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWebSocketPrivate::m_isClosingHandshakeSent'.
+    """
+    #  reads the data member bool QWebSocketPrivate::m_isClosingHandshakeSent
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate24m_isClosingHandshakeSent',
+    )
+
+  @m_isClosingHandshakeReceived.GET
+  def _getM_isClosingHandshakeReceived(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWebSocketPrivate::m_isClosingHandshakeReceived'.
+    """
+    #  reads the data member bool
+    #      QWebSocketPrivate::m_isClosingHandshakeReceived
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate28m_isClosingHandshakeReceived',
+    )
+
+  @m_needsResendWithCredentials.GET
+  def _getM_needsResendWithCredentials(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWebSocketPrivate::m_needsResendWithCredentials'.
+    """
+    #  reads the data member bool
+    #      QWebSocketPrivate::m_needsResendWithCredentials
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate28m_needsResendWithCredentials',
+    )
+
+  @m_needsReconnect.GET
+  def _getM_needsReconnect(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketPrivate::m_needsReconnect'.
+    """
+    #  reads the data member bool QWebSocketPrivate::m_needsReconnect
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate16m_needsReconnect',
+    )
+
+  @m_closeCode.GET
+  def _getM_closeCode(self) -> QWebSocketProtocol.CloseCode:
+    """
+    Reads Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketPrivate::m_closeCode'.
+    """
+    #  reads the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketPrivate::m_closeCode
+    return QWebSocketProtocol.CloseCode(self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate11m_closeCode',
+    ))
+
+  @m_closeReason.GET
+  def _getM_closeReason(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketPrivate::m_closeReason'.
+    """
+    #  reads the data member QString QWebSocketPrivate::m_closeReason
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate13m_closeReason',
+    )
+
+  @m_pingTimer.GET
+  def _getM_pingTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QWebSocketPrivate::m_pingTimer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWebSocketPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QWebSocketPrivate::m_pingTimer
+    address = self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate11m_pingTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_dataProcessor.GET
+  def _getM_dataProcessor(self) -> Optional[QWebSocketDataProcessor]:
+    """
+    Reads Qt's data member 'QWebSocketDataProcessor *
+    QWebSocketPrivate::m_dataProcessor'.
+    """
+    #  reads the data member QWebSocketDataProcessor *
+    #      QWebSocketPrivate::m_dataProcessor
+    address = self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate15m_dataProcessor',
+    )
+    from . import QWebSocketDataProcessor
+    return QWebSocketDataProcessor._cuteAt(address)
+
+  @m_pMaskGenerator.GET
+  def _getM_pMaskGenerator(self) -> Optional[QMaskGenerator]:
+    """
+    Reads Qt's data member 'QMaskGenerator *
+    QWebSocketPrivate::m_pMaskGenerator'.
+    """
+    #  reads the data member QMaskGenerator *
+    #      QWebSocketPrivate::m_pMaskGenerator
+    address = self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate16m_pMaskGenerator',
+    )
+    from . import QMaskGenerator
+    return QMaskGenerator._cuteAt(address)
+
+  @m_outgoingFrameSize.GET
+  def _getM_outgoingFrameSize(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QWebSocketPrivate::m_outgoingFrameSize'.
+    """
+    #  reads the data member quint64 QWebSocketPrivate::m_outgoingFrameSize
+    return self.uglySide.call(
+        'ritual_get_17QWebSocketPrivate19m_outgoingFrameSize',
+    )
 
   def error(self) -> QAbstractSocket.SocketError:
     """
@@ -516,6 +870,391 @@ class QWebSocketPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pSocket.SET
+  def _setM_pSocket(self, value: QTcpSocket) -> None:
+    """
+    Writes Qt's data member 'QTcpSocket * QWebSocketPrivate::m_pSocket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpSocket
+    if not isinstance(value, (QTcpSocket, NoneType)):
+      raise TypeException('m_pSocket', value, QTcpSocket, NoneType)
+    #  writes the data member QTcpSocket * QWebSocketPrivate::m_pSocket
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate9m_pSocket', self._addressOf(value),
+    )
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketPrivate::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QWebSocketPrivate::m_errorString
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate13m_errorString', value,
+    )
+
+  @m_version.SET
+  def _setM_version(self, value: QWebSocketProtocol.Version) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::Version
+    QWebSocketPrivate::m_version'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.Version):
+      raise TypeException('m_version', value, QWebSocketProtocol.Version)
+    #  writes the data member QWebSocketProtocol::Version
+    #      QWebSocketPrivate::m_version
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate9m_version', value.value,
+    )
+
+  @m_resource.SET
+  def _setM_resource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QWebSocketPrivate::m_resource'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_resource', value, QUrl)
+    #  writes the data member QUrl QWebSocketPrivate::m_resource
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate10m_resource', self._valueOf(value),
+    )
+
+  @m_resourceName.SET
+  def _setM_resourceName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketPrivate::m_resourceName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_resourceName', value, str)
+    #  writes the data member QString QWebSocketPrivate::m_resourceName
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate14m_resourceName', value,
+    )
+
+  @m_request.SET
+  def _setM_request(self, value: QNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest QWebSocketPrivate::m_request'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QNetworkRequest
+    if not isinstance(value, QNetworkRequest):
+      raise TypeException('m_request', value, QNetworkRequest)
+    #  writes the data member QNetworkRequest QWebSocketPrivate::m_request
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate9m_request', self._valueOf(value),
+    )
+
+  @m_options.SET
+  def _setM_options(self, value: QWebSocketHandshakeOptions) -> None:
+    """
+    Writes Qt's data member 'QWebSocketHandshakeOptions
+    QWebSocketPrivate::m_options'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QWebSocketHandshakeOptions
+    if not isinstance(value, QWebSocketHandshakeOptions):
+      raise TypeException('m_options', value, QWebSocketHandshakeOptions)
+    #  writes the data member QWebSocketHandshakeOptions
+    #      QWebSocketPrivate::m_options
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate9m_options', self._valueOf(value),
+    )
+
+  @m_origin.SET
+  def _setM_origin(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketPrivate::m_origin'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_origin', value, str)
+    #  writes the data member QString QWebSocketPrivate::m_origin
+    self.uglySide.call('ritual_set_17QWebSocketPrivate8m_origin', value)
+
+  @m_protocol.SET
+  def _setM_protocol(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketPrivate::m_protocol'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_protocol', value, str)
+    #  writes the data member QString QWebSocketPrivate::m_protocol
+    self.uglySide.call('ritual_set_17QWebSocketPrivate10m_protocol', value)
+
+  @m_extension.SET
+  def _setM_extension(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketPrivate::m_extension'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_extension', value, str)
+    #  writes the data member QString QWebSocketPrivate::m_extension
+    self.uglySide.call('ritual_set_17QWebSocketPrivate11m_extension', value)
+
+  @m_socketState.SET
+  def _setM_socketState(self, value: QAbstractSocket.SocketState) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::SocketState
+    QWebSocketPrivate::m_socketState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.SocketState):
+      raise TypeException(
+          'm_socketState', value, QAbstractSocket.SocketState)
+    #  writes the data member QAbstractSocket::SocketState
+    #      QWebSocketPrivate::m_socketState
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate13m_socketState', value.value,
+    )
+
+  @m_pauseMode.SET
+  def _setM_pauseMode(self, value: QAbstractSocket.PauseModes) -> None:
+    """
+    Writes Qt's data member 'QAbstractSocket::PauseModes
+    QWebSocketPrivate::m_pauseMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSocket.PauseModes):
+      raise TypeException('m_pauseMode', value, QAbstractSocket.PauseModes)
+    #  writes the data member QAbstractSocket::PauseModes
+    #      QWebSocketPrivate::m_pauseMode
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate11m_pauseMode', value.value,
+    )
+
+  @m_readBufferSize.SET
+  def _setM_readBufferSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QWebSocketPrivate::m_readBufferSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_readBufferSize', value, int)
+    #  writes the data member qint64 QWebSocketPrivate::m_readBufferSize
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate16m_readBufferSize', value,
+    )
+
+  @m_authenticator.SET
+  def _setM_authenticator(self, value: QAuthenticator) -> None:
+    """
+    Writes Qt's data member 'QAuthenticator
+    QWebSocketPrivate::m_authenticator'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QAuthenticator
+    if not isinstance(value, QAuthenticator):
+      raise TypeException('m_authenticator', value, QAuthenticator)
+    #  writes the data member QAuthenticator
+    #      QWebSocketPrivate::m_authenticator
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate15m_authenticator',
+        self._valueOf(value),
+    )
+
+  @m_bytesToSkipBeforeNewResponse.SET
+  def _setM_bytesToSkipBeforeNewResponse(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QWebSocketPrivate::m_bytesToSkipBeforeNewResponse'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bytesToSkipBeforeNewResponse', value, int)
+    #  writes the data member qint64
+    #      QWebSocketPrivate::m_bytesToSkipBeforeNewResponse
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate30m_bytesToSkipBeforeNewResponse',
+        value,
+    )
+
+  @m_key.SET
+  def _setM_key(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QWebSocketPrivate::m_key'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_key', value, QByteArray)
+    #  writes the data member QByteArray QWebSocketPrivate::m_key
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate5m_key', self._valueOf(value),
+    )
+
+  @m_mustMask.SET
+  def _setM_mustMask(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketPrivate::m_mustMask'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_mustMask', value, bool)
+    #  writes the data member bool QWebSocketPrivate::m_mustMask
+    self.uglySide.call('ritual_set_17QWebSocketPrivate10m_mustMask', value)
+
+  @m_isClosingHandshakeSent.SET
+  def _setM_isClosingHandshakeSent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWebSocketPrivate::m_isClosingHandshakeSent'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isClosingHandshakeSent', value, bool)
+    #  writes the data member bool
+    #      QWebSocketPrivate::m_isClosingHandshakeSent
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate24m_isClosingHandshakeSent', value,
+    )
+
+  @m_isClosingHandshakeReceived.SET
+  def _setM_isClosingHandshakeReceived(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWebSocketPrivate::m_isClosingHandshakeReceived'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isClosingHandshakeReceived', value, bool)
+    #  writes the data member bool
+    #      QWebSocketPrivate::m_isClosingHandshakeReceived
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate28m_isClosingHandshakeReceived',
+        value,
+    )
+
+  @m_needsResendWithCredentials.SET
+  def _setM_needsResendWithCredentials(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWebSocketPrivate::m_needsResendWithCredentials'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsResendWithCredentials', value, bool)
+    #  writes the data member bool
+    #      QWebSocketPrivate::m_needsResendWithCredentials
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate28m_needsResendWithCredentials',
+        value,
+    )
+
+  @m_needsReconnect.SET
+  def _setM_needsReconnect(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketPrivate::m_needsReconnect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_needsReconnect', value, bool)
+    #  writes the data member bool QWebSocketPrivate::m_needsReconnect
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate16m_needsReconnect', value,
+    )
+
+  @m_closeCode.SET
+  def _setM_closeCode(self, value: QWebSocketProtocol.CloseCode) -> None:
+    """
+    Writes Qt's data member 'QWebSocketProtocol::CloseCode
+    QWebSocketPrivate::m_closeCode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebSocketProtocol.CloseCode):
+      raise TypeException('m_closeCode', value, QWebSocketProtocol.CloseCode)
+    #  writes the data member QWebSocketProtocol::CloseCode
+    #      QWebSocketPrivate::m_closeCode
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate11m_closeCode', value.value,
+    )
+
+  @m_closeReason.SET
+  def _setM_closeReason(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketPrivate::m_closeReason'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_closeReason', value, str)
+    #  writes the data member QString QWebSocketPrivate::m_closeReason
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate13m_closeReason', value,
+    )
+
+  @m_pingTimer.SET
+  def _setM_pingTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QWebSocketPrivate::m_pingTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_pingTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QWebSocketPrivate::m_pingTimer
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate11m_pingTimer', self._valueOf(value),
+    )
+
+  @m_dataProcessor.SET
+  def _setM_dataProcessor(self, value: QWebSocketDataProcessor) -> None:
+    """
+    Writes Qt's data member 'QWebSocketDataProcessor *
+    QWebSocketPrivate::m_dataProcessor'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QWebSocketDataProcessor
+    if not isinstance(value, (QWebSocketDataProcessor, NoneType)):
+      raise TypeException(
+          'm_dataProcessor', value, QWebSocketDataProcessor, NoneType)
+    #  writes the data member QWebSocketDataProcessor *
+    #      QWebSocketPrivate::m_dataProcessor
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate15m_dataProcessor',
+        self._addressOf(value),
+    )
+
+  @m_pMaskGenerator.SET
+  def _setM_pMaskGenerator(self, value: QMaskGenerator) -> None:
+    """
+    Writes Qt's data member 'QMaskGenerator *
+    QWebSocketPrivate::m_pMaskGenerator'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QMaskGenerator
+    if not isinstance(value, (QMaskGenerator, NoneType)):
+      raise TypeException(
+          'm_pMaskGenerator', value, QMaskGenerator, NoneType)
+    #  writes the data member QMaskGenerator *
+    #      QWebSocketPrivate::m_pMaskGenerator
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate16m_pMaskGenerator',
+        self._addressOf(value),
+    )
+
+  @m_outgoingFrameSize.SET
+  def _setM_outgoingFrameSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QWebSocketPrivate::m_outgoingFrameSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_outgoingFrameSize', value, int)
+    #  writes the data member quint64 QWebSocketPrivate::m_outgoingFrameSize
+    self.uglySide.call(
+        'ritual_set_17QWebSocketPrivate19m_outgoingFrameSize', value,
+    )
 
   @overload(QSslConfiguration)
   def setSslConfiguration(self, sslConfiguration: QSslConfiguration) -> None:

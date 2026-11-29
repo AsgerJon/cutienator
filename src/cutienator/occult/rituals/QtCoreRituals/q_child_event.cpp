@@ -122,3 +122,19 @@ extern "C" Q_DECL_EXPORT
 QChildEvent *ritual_own_ZNK11QChildEvent5cloneEv(const QChildEvent *self) {
   return self->QChildEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QObject * QChildEvent::c
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_11QChildEvent1c(QChildEvent *self) {
+  return self->c;
+}
+
+//  writes the data member QObject * QChildEvent::c
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QChildEvent1c(QChildEvent *self, QObject *value) {
+  self->c = value;
+}

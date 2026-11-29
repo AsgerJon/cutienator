@@ -67,3 +67,29 @@ void ritual_drop_QtPrivate_ExceptionStore__std_exception_ptr(
 #endif  // !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#if !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
+
+//  QtPrivate::ExceptionStore::ExceptionStore()
+extern "C" Q_DECL_EXPORT
+QtPrivate::ExceptionStore *ritual_ZN9QtPrivate14ExceptionStoreC1Ev() {
+  return new QtPrivate::ExceptionStore();
+}
+
+//  QtPrivate::ExceptionStore::ExceptionStore(const QtPrivate::ExceptionStore
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::ExceptionStore *ritual_ZN9QtPrivate14ExceptionStoreC1ERKS0_(
+    const QtPrivate::ExceptionStore *other) {
+  return new QtPrivate::ExceptionStore(*other);
+}
+
+#endif  // !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

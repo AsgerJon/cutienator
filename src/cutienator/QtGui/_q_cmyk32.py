@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QCmyk32 that has a ritual and that Python can call
   so far, 11 names in all: 'cyan', 'magenta', 'yellow', 'black', 'toColor',
   'toUint', 'fromCmyk32', 'fromRgba', 'fromColor', '__eq__', '__ne__'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QCmyk32 that Python can read are attributes, 1 in all: 'm_cmyk'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -161,12 +165,26 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCmyk32, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_cmyk = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cmyk.GET
+  def _getM_cmyk(self) -> int:
+    """
+    Reads Qt's data member 'uint QCmyk32::m_cmyk'.
+    """
+    #  reads the data member uint QCmyk32::m_cmyk
+    return self.uglySide.call('ritual_get_7QCmyk326m_cmyk')
 
   def cyan(self) -> int:
     """
@@ -234,6 +252,17 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_cmyk.SET
+  def _setM_cmyk(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QCmyk32::m_cmyk'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cmyk', value, int)
+    #  writes the data member uint QCmyk32::m_cmyk
+    self.uglySide.call('ritual_set_7QCmyk326m_cmyk', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,6 +270,17 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCmyk32:
+    """
+    Gives a new QCmyk32 made by Qt's copy constructor: a C++ QCmyk32 of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QCmyk32(self)
+
+  def __deepcopy__(self, memo: dict) -> QCmyk32:
+    """As '__copy__': C++ copies a QCmyk32 whole."""
+    return QCmyk32(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QCmyk32) -> bool:
@@ -349,6 +389,26 @@ class QCmyk32(CuteMixin, metaclass=MetaCute):
     #  QCmyk32::QCmyk32(int cyan, int magenta, int yellow, int black)
     self._noteCreation(QCmyk32, lambda: Rituals.call(
         'ritual_ZN7QCmyk32C1Eiiii', cyan, magenta, yellow, black,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCmyk32) -> None:
+    """
+    Notes what was given, for Qt's 'QCmyk32::QCmyk32(const QCmyk32 &other)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcmyk32.html#QCmyk32
+
+    Parameters
+    ----------
+
+    other : QCmyk32
+      Passed on as a value: Qt reads the C++ QCmyk32, which stays Python's
+      own.
+    """
+    #  QCmyk32::QCmyk32(const QCmyk32 &other)
+    self._noteCreation(QCmyk32, lambda: Rituals.call(
+        'ritual_ZN7QCmyk32C1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -20,6 +20,17 @@
     "ritual_ZN26QQmltcObjectCreationHelperD1Ev": ["nothing", "address"],
     "ritual_ZNK26QQmltcObjectCreationHelper3getI7QObjectEEPT_x": [
       "address", "address", "long long"
+    ],
+    "ritual_ZN26QQmltcObjectCreationHelperC1ERKS_": ["address", "address"],
+    "ritual_get_26QQmltcObjectCreationHelper6m_data": ["address", "address"],
+    "ritual_set_26QQmltcObjectCreationHelper6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQmltcObjectCreationHelper6m_size": [
+      "long long", "address"
+    ],
+    "ritual_get_26QQmltcObjectCreationHelper8m_offset": [
+      "long long", "address"
     ]
   }
 }

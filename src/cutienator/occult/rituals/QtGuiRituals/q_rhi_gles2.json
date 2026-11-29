@@ -212,6 +212,133 @@
     "ritual_own_ZN9QRhiGles220setQueueSubmitParamsEP17QRhiNativeHandles": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK9QRhiGles212isDeviceLostEv": ["bool", "address"]
+    "ritual_own_ZNK9QRhiGles212isDeviceLostEv": ["bool", "address"],
+    "ritual_get_9QRhiGles28rhiFlags": ["int", "address"],
+    "ritual_set_9QRhiGles28rhiFlags": ["nothing", "address", "int"],
+    "ritual_get_9QRhiGles23ctx": ["address", "address"],
+    "ritual_set_9QRhiGles23ctx": ["nothing", "address", "address"],
+    "ritual_get_9QRhiGles215importedContext": ["bool", "address"],
+    "ritual_set_9QRhiGles215importedContext": ["nothing", "address", "bool"],
+    "ritual_get_9QRhiGles215requestedFormat": ["address", "address"],
+    "ritual_set_9QRhiGles215requestedFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles215fallbackSurface": ["address", "address"],
+    "ritual_set_9QRhiGles215fallbackSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles217maybeShareContext": ["address", "address"],
+    "ritual_set_9QRhiGles217maybeShareContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles225needsMakeCurrentDueToSwap": ["bool", "address"],
+    "ritual_set_9QRhiGles225needsMakeCurrentDueToSwap": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9QRhiGles21f": ["address", "address"],
+    "ritual_set_9QRhiGles21f": ["nothing", "address", "address"],
+    "ritual_get_9QRhiGles213glPolygonMode": ["address", "address"],
+    "ritual_set_9QRhiGles213glPolygonMode": ["nothing", "address", "address"],
+    "ritual_get_9QRhiGles212glTexImage1D": ["address", "address"],
+    "ritual_set_9QRhiGles212glTexImage1D": ["nothing", "address", "address"],
+    "ritual_get_9QRhiGles214glTexStorage1D": ["address", "address"],
+    "ritual_set_9QRhiGles214glTexStorage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles215glTexSubImage1D": ["address", "address"],
+    "ritual_set_9QRhiGles215glTexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles219glCopyTexSubImage1D": ["address", "address"],
+    "ritual_set_9QRhiGles219glCopyTexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles222glCompressedTexImage1D": ["address", "address"],
+    "ritual_set_9QRhiGles222glCompressedTexImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles225glCompressedTexSubImage1D": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles225glCompressedTexSubImage1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles222glFramebufferTexture1D": ["address", "address"],
+    "ritual_set_9QRhiGles222glFramebufferTexture1D": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles232glFramebufferTextureMultiviewOVR": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles232glFramebufferTextureMultiviewOVR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles214glQueryCounter": ["address", "address"],
+    "ritual_set_9QRhiGles214glQueryCounter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles221glGetQueryObjectui64v": ["address", "address"],
+    "ritual_set_9QRhiGles221glGetQueryObjectui64v": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles213glObjectLabel": ["address", "address"],
+    "ritual_set_9QRhiGles213glObjectLabel": ["nothing", "address", "address"],
+    "ritual_get_9QRhiGles236glFramebufferTexture2DMultisampleEXT": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles236glFramebufferTexture2DMultisampleEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles243glFramebufferTextureMultisampleMultiviewOVR": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles243glFramebufferTextureMultisampleMultiviewOVR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles235glRenderbufferStorageMultisampleEXT": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles235glRenderbufferStorageMultisampleEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles225glMultiDrawArraysIndirect": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles225glMultiDrawArraysIndirect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles227glMultiDrawElementsIndirect": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiGles227glMultiDrawElementsIndirect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles23vao": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles23vao": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QRhiGles216currentSwapChain": ["address", "address"],
+    "ritual_set_9QRhiGles216currentSwapChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles224supportedSampleCountList": ["address", "address"],
+    "ritual_set_9QRhiGles224supportedSampleCountList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles219nativeHandlesStruct": ["address", "address"],
+    "ritual_set_9QRhiGles219nativeHandlesStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles216driverInfoStruct": ["address", "address"],
+    "ritual_set_9QRhiGles216driverInfoStruct": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QRhiGles211contextLost": ["bool", "address"],
+    "ritual_set_9QRhiGles211contextLost": ["nothing", "address", "bool"],
+    "ritual_get_9QRhiGles27frameNo": ["unsigned int", "address"],
+    "ritual_set_9QRhiGles27frameNo": ["nothing", "address", "unsigned int"],
+    "ritual_get_9QRhiGles212releaseQueue": ["address", "address"],
+    "ritual_set_9QRhiGles212releaseQueue": ["nothing", "address", "address"],
+    "ritual_drop_QRhiGles2__std_optional_QShaderVersion": [
+      "nothing", "address"
+    ]
   }
 }

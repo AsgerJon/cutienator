@@ -541,3 +541,73 @@ void ritual_own_ZN20QDesktopUnixServices27unregisterDBusMenuForWindowEP7QWindow(
 }
 
 #endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  reads the data member QString QDesktopUnixServices::m_webBrowser
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDesktopUnixServices12m_webBrowser(
+    QDesktopUnixServices *self) {
+  return new QString(self->m_webBrowser);
+}
+
+//  writes the data member QString QDesktopUnixServices::m_webBrowser
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDesktopUnixServices12m_webBrowser(
+    QDesktopUnixServices *self,
+    const QString *value) {
+  self->m_webBrowser = *value;
+}
+
+//  reads the data member QString QDesktopUnixServices::m_documentLauncher
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDesktopUnixServices18m_documentLauncher(
+    QDesktopUnixServices *self) {
+  return new QString(self->m_documentLauncher);
+}
+
+//  writes the data member QString QDesktopUnixServices::m_documentLauncher
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDesktopUnixServices18m_documentLauncher(
+    QDesktopUnixServices *self,
+    const QString *value) {
+  self->m_documentLauncher = *value;
+}
+
+//  reads the data member bool QDesktopUnixServices::m_hasNoPortal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDesktopUnixServices13m_hasNoPortal(
+    QDesktopUnixServices *self) {
+  return self->m_hasNoPortal;
+}
+
+//  writes the data member bool QDesktopUnixServices::m_hasNoPortal
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDesktopUnixServices13m_hasNoPortal(
+    QDesktopUnixServices *self,
+    bool value) {
+  self->m_hasNoPortal = value;
+}
+
+//  reads the data member bool
+//      QDesktopUnixServices::m_hasScreenshotPortalWithColorPicking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QDesktopUnixServices37m_hasScreenshotPortalWithColorPicking(
+    QDesktopUnixServices *self) {
+  return self->m_hasScreenshotPortalWithColorPicking;
+}
+
+//  writes the data member bool
+//      QDesktopUnixServices::m_hasScreenshotPortalWithColorPicking
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDesktopUnixServices37m_hasScreenshotPortalWithColorPicking(
+    QDesktopUnixServices *self,
+    bool value) {
+  self->m_hasScreenshotPortalWithColorPicking = value;
+}
+
+#endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

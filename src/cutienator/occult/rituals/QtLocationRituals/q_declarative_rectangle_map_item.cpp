@@ -1211,3 +1211,58 @@ void ritual_own_ZN28QDeclarativeRectangleMapItem20afterViewportChangedERK26QGeoM
   static_cast<OwnQDeclarativeRectangleMapItem *>(self)->OwnQDeclarativeRectangleMapItem::afterViewportChanged(
       *event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeorectangle.h>
+
+//  reads the data member QGeoRectangle
+//      QDeclarativeRectangleMapItem::m_rectangle
+extern "C" Q_DECL_EXPORT
+QGeoRectangle *ritual_get_28QDeclarativeRectangleMapItem11m_rectangle(
+    QDeclarativeRectangleMapItem *self) {
+  return &self->m_rectangle;
+}
+
+//  writes the data member QGeoRectangle
+//      QDeclarativeRectangleMapItem::m_rectangle
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QDeclarativeRectangleMapItem11m_rectangle(
+    QDeclarativeRectangleMapItem *self,
+    const QGeoRectangle *value) {
+  self->m_rectangle = *value;
+}
+
+//  reads the data member QColor QDeclarativeRectangleMapItem::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_28QDeclarativeRectangleMapItem7m_color(
+    QDeclarativeRectangleMapItem *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QDeclarativeRectangleMapItem::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QDeclarativeRectangleMapItem7m_color(
+    QDeclarativeRectangleMapItem *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member bool
+//      QDeclarativeRectangleMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QDeclarativeRectangleMapItem18m_updatingGeometry(
+    QDeclarativeRectangleMapItem *self) {
+  return self->m_updatingGeometry;
+}
+
+//  writes the data member bool
+//      QDeclarativeRectangleMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QDeclarativeRectangleMapItem18m_updatingGeometry(
+    QDeclarativeRectangleMapItem *self,
+    bool value) {
+  self->m_updatingGeometry = value;
+}

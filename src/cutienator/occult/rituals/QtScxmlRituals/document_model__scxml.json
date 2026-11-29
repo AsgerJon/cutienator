@@ -27,6 +27,48 @@
     "ritual_own_ZN13DocumentModel5Scxml7asScxmlEv": ["address", "address"],
     "ritual_own_ZN13DocumentModel5Scxml6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel5Scxml7initial": ["address", "address"],
+    "ritual_set_13DocumentModel5Scxml7initial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel5Scxml4name": ["text", "address"],
+    "ritual_set_13DocumentModel5Scxml4name": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel5Scxml9dataModel": ["int", "address"],
+    "ritual_set_13DocumentModel5Scxml9dataModel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13DocumentModel5Scxml21cppDataModelClassName": [
+      "text", "address"
+    ],
+    "ritual_set_13DocumentModel5Scxml21cppDataModelClassName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel5Scxml22cppDataModelHeaderName": [
+      "text", "address"
+    ],
+    "ritual_set_13DocumentModel5Scxml22cppDataModelHeaderName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel5Scxml7binding": ["int", "address"],
+    "ritual_set_13DocumentModel5Scxml7binding": ["nothing", "address", "int"],
+    "ritual_get_13DocumentModel5Scxml8children": ["address", "address"],
+    "ritual_set_13DocumentModel5Scxml8children": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel5Scxml12dataElements": ["address", "address"],
+    "ritual_set_13DocumentModel5Scxml12dataElements": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel5Scxml12initialSetup": ["address", "address"],
+    "ritual_set_13DocumentModel5Scxml12initialSetup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel5Scxml17initialTransition": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel5Scxml17initialTransition": [
+      "nothing", "address", "address"
     ]
   }
 }

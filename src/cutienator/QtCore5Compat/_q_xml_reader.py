@@ -63,6 +63,13 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QXmlReader::setProperty(const QString &name, void *value)':
     names 'void', which has no cute class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 22 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -73,9 +80,9 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlReader.
-  - Each name of Qt's QXmlReader that has no cute function yet, 'property',
-    'setProperty', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - Each name of Qt's QXmlReader that has no cute function yet, '__init__',
+    'property', 'setProperty', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,6 +581,19 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QXmlReader::QXmlReader()': the class is abstract, so C++ cannot
+    make one, and the C++ class of ours does not fill in every function it
+    leaves open.
+    """
+    raise NotImplementedError(
+        "'QXmlReader.__init__' has no cute function yet. Qt's "
+        "'QXmlReader::QXmlReader()': the class is abstract, so C++ cannot "
+        "make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

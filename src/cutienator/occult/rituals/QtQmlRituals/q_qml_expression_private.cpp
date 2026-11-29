@@ -339,3 +339,98 @@ void ritual_own_ZN21QQmlExpressionPrivate17expressionChangedEv(
     QQmlExpressionPrivate *self) {
   self->QQmlExpressionPrivate::expressionChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQmlExpressionPrivate::expressionFunctionValid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQmlExpressionPrivate23expressionFunctionValid(
+    QQmlExpressionPrivate *self) {
+  return self->expressionFunctionValid;
+}
+
+//  writes the data member bool
+//      QQmlExpressionPrivate::expressionFunctionValid
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlExpressionPrivate23expressionFunctionValid(
+    QQmlExpressionPrivate *self,
+    bool value) {
+  self->expressionFunctionValid = value;
+}
+
+//  reads the data member QString QQmlExpressionPrivate::expression
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQmlExpressionPrivate10expression(
+    QQmlExpressionPrivate *self) {
+  return new QString(self->expression);
+}
+
+//  writes the data member QString QQmlExpressionPrivate::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlExpressionPrivate10expression(
+    QQmlExpressionPrivate *self,
+    const QString *value) {
+  self->expression = *value;
+}
+
+//  reads the data member QString QQmlExpressionPrivate::url
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQmlExpressionPrivate3url(
+    QQmlExpressionPrivate *self) {
+  return new QString(self->url);
+}
+
+//  writes the data member QString QQmlExpressionPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlExpressionPrivate3url(
+    QQmlExpressionPrivate *self,
+    const QString *value) {
+  self->url = *value;
+}
+
+//  reads the data member quint16 QQmlExpressionPrivate::line
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_21QQmlExpressionPrivate4line(
+    QQmlExpressionPrivate *self) {
+  return self->line;
+}
+
+//  writes the data member quint16 QQmlExpressionPrivate::line
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlExpressionPrivate4line(
+    QQmlExpressionPrivate *self,
+    quint16 value) {
+  self->line = value;
+}
+
+//  reads the data member quint16 QQmlExpressionPrivate::column
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_21QQmlExpressionPrivate6column(
+    QQmlExpressionPrivate *self) {
+  return self->column;
+}
+
+//  writes the data member quint16 QQmlExpressionPrivate::column
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlExpressionPrivate6column(
+    QQmlExpressionPrivate *self,
+    quint16 value) {
+  self->column = value;
+}
+
+//  reads the data member QString QQmlExpressionPrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQmlExpressionPrivate4name(
+    QQmlExpressionPrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QQmlExpressionPrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlExpressionPrivate4name(
+    QQmlExpressionPrivate *self,
+    const QString *value) {
+  self->name = *value;
+}

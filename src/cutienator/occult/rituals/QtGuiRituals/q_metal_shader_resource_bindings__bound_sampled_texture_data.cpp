@@ -19,3 +19,44 @@ void ritual_ZN28QMetalShaderResourceBindings23BoundSampledTextureDataD1Ev(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  QMetalShaderResourceBindings::BoundSampledTextureData::BoundSampledTextur
+//      eData()
+extern "C" Q_DECL_EXPORT
+QMetalShaderResourceBindings::BoundSampledTextureData *ritual_ZN28QMetalShaderResourceBindings23BoundSampledTextureDataC1Ev() {
+  return new QMetalShaderResourceBindings::BoundSampledTextureData();
+}
+
+//  QMetalShaderResourceBindings::BoundSampledTextureData::BoundSampledTextur
+//      eData(const QMetalShaderResourceBindings::BoundSampledTextureData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMetalShaderResourceBindings::BoundSampledTextureData *ritual_ZN28QMetalShaderResourceBindings23BoundSampledTextureDataC1ERKS0_(
+    const QMetalShaderResourceBindings::BoundSampledTextureData *other) {
+  return new QMetalShaderResourceBindings::BoundSampledTextureData(*other);
+}
+
+//  reads the data member int
+//      QMetalShaderResourceBindings::BoundSampledTextureData::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QMetalShaderResourceBindings23BoundSampledTextureData5count(
+    QMetalShaderResourceBindings::BoundSampledTextureData *self) {
+  return self->count;
+}
+
+//  writes the data member int
+//      QMetalShaderResourceBindings::BoundSampledTextureData::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QMetalShaderResourceBindings23BoundSampledTextureData5count(
+    QMetalShaderResourceBindings::BoundSampledTextureData *self,
+    int value) {
+  self->count = value;
+}
+
+#endif  // QT_CONFIG(metal)

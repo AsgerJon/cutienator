@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 
@@ -36,9 +39,10 @@ class QPlaceAttributePrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlaceAttributePrivate that has a ritual and that
-  Python can call so far, 2 names in all: '__eq__', 'isEmpty'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  Python can call so far, 2 names in all: '__eq__', 'isEmpty'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPlaceAttributePrivate that Python can read are attributes, 2 in all:
+  'label', 'text'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,35 @@ class QPlaceAttributePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceAttributePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  label = Field()
+  text = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @label.GET
+  def _getLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceAttributePrivate::label'.
+    """
+    #  reads the data member QString QPlaceAttributePrivate::label
+    return self.uglySide.call('ritual_get_22QPlaceAttributePrivate5label')
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceAttributePrivate::text'.
+    """
+    #  reads the data member QString QPlaceAttributePrivate::text
+    return self.uglySide.call('ritual_get_22QPlaceAttributePrivate4text')
 
   def isEmpty(self) -> bool:
     """
@@ -104,6 +131,28 @@ class QPlaceAttributePrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @label.SET
+  def _setLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceAttributePrivate::label'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('label', value, str)
+    #  writes the data member QString QPlaceAttributePrivate::label
+    self.uglySide.call('ritual_set_22QPlaceAttributePrivate5label', value)
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceAttributePrivate::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QPlaceAttributePrivate::text
+    self.uglySide.call('ritual_set_22QPlaceAttributePrivate4text', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +160,18 @@ class QPlaceAttributePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceAttributePrivate:
+    """
+    Gives a new QPlaceAttributePrivate made by Qt's copy constructor: a C++
+    QPlaceAttributePrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlaceAttributePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceAttributePrivate:
+    """As '__copy__': C++ copies a QPlaceAttributePrivate whole."""
+    return QPlaceAttributePrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QPlaceAttributePrivate) -> bool:
@@ -146,6 +207,44 @@ class QPlaceAttributePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceAttributePrivate::QPlaceAttributePrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceattributeprivate.html#QPlaceAttributePrivate
+    """
+    #  QPlaceAttributePrivate::QPlaceAttributePrivate()
+    self._noteCreation(QPlaceAttributePrivate, lambda: Rituals.call(
+        'ritual_ZN22QPlaceAttributePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceAttributePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceAttributePrivate::QPlaceAttributePrivate(const
+    QPlaceAttributePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceattributeprivate.html#QPlaceAttributePrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceAttributePrivate
+      Passed on as a value: Qt reads the C++ QPlaceAttributePrivate, which
+      stays Python's own.
+    """
+    #  QPlaceAttributePrivate::QPlaceAttributePrivate(const
+    #      QPlaceAttributePrivate &other)
+    self._noteCreation(QPlaceAttributePrivate, lambda: Rituals.call(
+        'ritual_ZN22QPlaceAttributePrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

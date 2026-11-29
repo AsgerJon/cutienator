@@ -13,6 +13,19 @@
       "address", "address", "long long"
     ],
     "ritual_ZNK14QQsbCollection5Entry7isValidEv": ["bool", "address"],
-    "ritual_ZN14QQsbCollection5EntryD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQsbCollection5EntryD1Ev": ["nothing", "address"],
+    "ritual_ZN14QQsbCollection5EntryC1ERKS0_": ["address", "address"],
+    "ritual_get_14QQsbCollection5Entry3key": ["address", "address"],
+    "ritual_set_14QQsbCollection5Entry3key": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQsbCollection5Entry5value": ["long long", "address"],
+    "ritual_set_14QQsbCollection5Entry5value": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_14QQsbCollection5Entry7hashKey": ["size_t", "address"],
+    "ritual_set_14QQsbCollection5Entry7hashKey": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

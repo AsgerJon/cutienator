@@ -24,6 +24,20 @@
     "ritual_ZN18QQuickImageCapture16_q_imageCapturedEiRK6QImage": [
       "nothing", "address", "int", "address"
     ],
-    "ritual_take_QQuickImageCapture": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickImageCapture": ["bool", "address", "chars", "address"],
+    "ritual_get_18QQuickImageCapture12m_instanceId": ["address", "address"],
+    "ritual_set_18QQuickImageCapture12m_instanceId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickImageCapture11m_lastImage": ["address", "address"],
+    "ritual_set_18QQuickImageCapture11m_lastImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickImageCapture19m_capturedImagePath": [
+      "text", "address"
+    ],
+    "ritual_set_18QQuickImageCapture19m_capturedImagePath": [
+      "nothing", "address", "text"
+    ]
   }
 }

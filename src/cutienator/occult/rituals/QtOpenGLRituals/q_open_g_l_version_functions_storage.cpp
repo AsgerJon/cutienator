@@ -63,3 +63,36 @@ void ritual_ZN30QOpenGLVersionFunctionsStorageD1Ev(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_OPENGL)
+
+//  QOpenGLVersionFunctionsStorage::QOpenGLVersionFunctionsStorage(const
+//      QOpenGLVersionFunctionsStorage &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsStorage *ritual_ZN30QOpenGLVersionFunctionsStorageC1ERKS_(
+    const QOpenGLVersionFunctionsStorage *other) {
+  return new QOpenGLVersionFunctionsStorage(*other);
+}
+
+//  reads the data member QOpenGLVersionFunctionsBackend **
+//      QOpenGLVersionFunctionsStorage::backends
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsBackend **ritual_get_30QOpenGLVersionFunctionsStorage8backends(
+    QOpenGLVersionFunctionsStorage *self) {
+  return self->backends;
+}
+
+//  writes the data member QOpenGLVersionFunctionsBackend **
+//      QOpenGLVersionFunctionsStorage::backends
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QOpenGLVersionFunctionsStorage8backends(
+    QOpenGLVersionFunctionsStorage *self,
+    QOpenGLVersionFunctionsBackend **value) {
+  self->backends = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)

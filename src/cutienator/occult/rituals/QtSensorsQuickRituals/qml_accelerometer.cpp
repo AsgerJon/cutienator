@@ -350,3 +350,22 @@ QmlSensorReading *ritual_own_ZNK16QmlAccelerometer13createReadingEv(
     const QmlAccelerometer *self) {
   return self->QmlAccelerometer::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAccelerometer * QmlAccelerometer::m_sensor
+extern "C" Q_DECL_EXPORT
+QAccelerometer *ritual_get_16QmlAccelerometer8m_sensor(
+    QmlAccelerometer *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QAccelerometer * QmlAccelerometer::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QmlAccelerometer8m_sensor(
+    QmlAccelerometer *self,
+    QAccelerometer *value) {
+  self->m_sensor = value;
+}

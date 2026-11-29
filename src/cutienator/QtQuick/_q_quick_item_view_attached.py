@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -48,7 +50,10 @@ class QQuickItemViewAttached(QObject):
   'setNextSection', 'setSections', 'emitAdd', 'emitRemove', 'viewChanged',
   'currentItemChanged', 'delayRemoveChanged', 'add', 'remove',
   'sectionChanged', 'prevSectionChanged', 'nextSectionChanged', 'pooled',
-  'reused'. It can be made from Python, in 1 way; see '__init__'.
+  'reused'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QQuickItemViewAttached that Python can read are attributes,
+  5 in all: 'm_isCurrent', 'm_delayRemove', 'm_section', 'm_prevSection',
+  'm_nextSection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +158,72 @@ class QQuickItemViewAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemViewAttached, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isCurrent = Field()
+  m_delayRemove = Field()
+  m_section = Field()
+  m_prevSection = Field()
+  m_nextSection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isCurrent.GET
+  def _getM_isCurrent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewAttached::m_isCurrent'.
+    """
+    #  reads the data member bool QQuickItemViewAttached::m_isCurrent
+    return self.uglySide.call(
+        'ritual_get_22QQuickItemViewAttached11m_isCurrent',
+    )
+
+  @m_delayRemove.GET
+  def _getM_delayRemove(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewAttached::m_delayRemove'.
+    """
+    #  reads the data member bool QQuickItemViewAttached::m_delayRemove
+    return self.uglySide.call(
+        'ritual_get_22QQuickItemViewAttached13m_delayRemove',
+    )
+
+  @m_section.GET
+  def _getM_section(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickItemViewAttached::m_section'.
+    """
+    #  reads the data member QString QQuickItemViewAttached::m_section
+    return self.uglySide.call(
+        'ritual_get_22QQuickItemViewAttached9m_section',
+    )
+
+  @m_prevSection.GET
+  def _getM_prevSection(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickItemViewAttached::m_prevSection'.
+    """
+    #  reads the data member QString QQuickItemViewAttached::m_prevSection
+    return self.uglySide.call(
+        'ritual_get_22QQuickItemViewAttached13m_prevSection',
+    )
+
+  @m_nextSection.GET
+  def _getM_nextSection(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickItemViewAttached::m_nextSection'.
+    """
+    #  reads the data member QString QQuickItemViewAttached::m_nextSection
+    return self.uglySide.call(
+        'ritual_get_22QQuickItemViewAttached13m_nextSection',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -261,6 +326,71 @@ class QQuickItemViewAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isCurrent.SET
+  def _setM_isCurrent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewAttached::m_isCurrent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isCurrent', value, bool)
+    #  writes the data member bool QQuickItemViewAttached::m_isCurrent
+    self.uglySide.call(
+        'ritual_set_22QQuickItemViewAttached11m_isCurrent', value,
+    )
+
+  @m_delayRemove.SET
+  def _setM_delayRemove(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickItemViewAttached::m_delayRemove'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_delayRemove', value, bool)
+    #  writes the data member bool QQuickItemViewAttached::m_delayRemove
+    self.uglySide.call(
+        'ritual_set_22QQuickItemViewAttached13m_delayRemove', value,
+    )
+
+  @m_section.SET
+  def _setM_section(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickItemViewAttached::m_section'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_section', value, str)
+    #  writes the data member QString QQuickItemViewAttached::m_section
+    self.uglySide.call(
+        'ritual_set_22QQuickItemViewAttached9m_section', value,
+    )
+
+  @m_prevSection.SET
+  def _setM_prevSection(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickItemViewAttached::m_prevSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_prevSection', value, str)
+    #  writes the data member QString QQuickItemViewAttached::m_prevSection
+    self.uglySide.call(
+        'ritual_set_22QQuickItemViewAttached13m_prevSection', value,
+    )
+
+  @m_nextSection.SET
+  def _setM_nextSection(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickItemViewAttached::m_nextSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_nextSection', value, str)
+    #  writes the data member QString QQuickItemViewAttached::m_nextSection
+    self.uglySide.call(
+        'ritual_set_22QQuickItemViewAttached13m_nextSection', value,
+    )
 
   @overload(bool)
   def setIsCurrentItem(self, c: bool) -> None:

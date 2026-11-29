@@ -15,7 +15,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractListModel, QHash, QObject
+from ..QtCore import QAbstractListModel, QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -133,6 +133,19 @@ class QVirtualKeyboardSelectionListModel(QAbstractListModel):
     """
 
     WordCandidateList = Kee[int](0)
+
+  #  Qt's 'QList<QVirtualKeyboardSelectionListModel::Type>': the list of
+  #  QVirtualKeyboardSelectionListModel::Type, which 'QList[Type]' gives. It
+  #  is made here, so that there is one as soon as there can be a
+  #  QVirtualKeyboardSelectionListModel::Type.
+  QList.createKind(
+      Type, 'enum',
+      make='ritual_list_make_QVirtualKeyboardSelectionListModel__Type',
+      add='ritual_list_add_QVirtualKeyboardSelectionListModel__Type',
+      size='ritual_list_size_QVirtualKeyboardSelectionListModel__Type',
+      at='ritual_list_at_QVirtualKeyboardSelectionListModel__Type',
+      drop='ritual_list_drop_QVirtualKeyboardSelectionListModel__Type',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

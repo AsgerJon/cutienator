@@ -442,3 +442,26 @@ void ritual_drop_DeclarativeSplineSeries__QQmlListProperty_QObject(
 }
 
 #endif  // QT_CONFIG(charts_spline_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_spline_chart)
+
+//  reads the data member DeclarativeAxes * DeclarativeSplineSeries::m_axes
+extern "C" Q_DECL_EXPORT
+DeclarativeAxes *ritual_get_23DeclarativeSplineSeries6m_axes(
+    DeclarativeSplineSeries *self) {
+  return self->m_axes;
+}
+
+//  writes the data member DeclarativeAxes * DeclarativeSplineSeries::m_axes
+extern "C" Q_DECL_EXPORT
+void ritual_set_23DeclarativeSplineSeries6m_axes(
+    DeclarativeSplineSeries *self,
+    DeclarativeAxes *value) {
+  self->m_axes = value;
+}
+
+#endif  // QT_CONFIG(charts_spline_chart)

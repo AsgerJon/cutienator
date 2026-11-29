@@ -41,6 +41,70 @@
     "ritual_own_ZN23QCanvasBoxShadowPrivate5cloneEv": ["address", "address"],
     "ritual_own_ZNK23QCanvasBoxShadowPrivate11createPaintEP14QCanvasPainter": [
       "address", "address", "address"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate5paint": ["address", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate5paint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate1x": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate1x": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate1y": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate1y": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate5width": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate5width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate6height": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate6height": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate6radius": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate6radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate6spread": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate6spread": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate13topLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_23QCanvasBoxShadowPrivate13topLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate14topRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_23QCanvasBoxShadowPrivate14topRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate16bottomLeftRadius": [
+      "double", "address"
+    ],
+    "ritual_set_23QCanvasBoxShadowPrivate16bottomLeftRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate17bottomRightRadius": [
+      "double", "address"
+    ],
+    "ritual_set_23QCanvasBoxShadowPrivate17bottomRightRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate4blur": ["double", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate4blur": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate5color": ["address", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QCanvasBoxShadowPrivate7changed": ["bool", "address"],
+    "ritual_set_23QCanvasBoxShadowPrivate7changed": [
+      "nothing", "address", "bool"
     ]
   }
 }

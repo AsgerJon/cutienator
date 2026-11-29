@@ -23,6 +23,11 @@
     "ritual_ZeqRK14QSSGRenderFlagS1_": ["bool", "address", "address"],
     "ritual_ZneRK14QSSGRenderFlagS1_": ["bool", "address", "address"],
     "ritual_ZNK14QSSGRenderFlagcvjEv": ["unsigned int", "address"],
-    "ritual_ZN14QSSGRenderFlagD1Ev": ["nothing", "address"]
+    "ritual_ZN14QSSGRenderFlagD1Ev": ["nothing", "address"],
+    "ritual_ZN14QSSGRenderFlagC1ERKS_": ["address", "address"],
+    "ritual_get_14QSSGRenderFlag7m_value": ["unsigned int", "address"],
+    "ritual_set_14QSSGRenderFlag7m_value": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

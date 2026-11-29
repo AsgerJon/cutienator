@@ -117,3 +117,186 @@ bool ritual_take_QQuickWheelHandlerPrivate(
 }
 
 #endif  // QT_CONFIG(wheelevent)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wheelevent)
+#include <QtCore/qstring.h>
+#include <QtCore/qmetaobject.h>
+
+//  reads the data member qreal QQuickWheelHandlerPrivate::activeTimeout
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickWheelHandlerPrivate13activeTimeout(
+    QQuickWheelHandlerPrivate *self) {
+  return self->activeTimeout;
+}
+
+//  writes the data member qreal QQuickWheelHandlerPrivate::activeTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate13activeTimeout(
+    QQuickWheelHandlerPrivate *self,
+    qreal value) {
+  self->activeTimeout = value;
+}
+
+//  reads the data member qreal QQuickWheelHandlerPrivate::rotationScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickWheelHandlerPrivate13rotationScale(
+    QQuickWheelHandlerPrivate *self) {
+  return self->rotationScale;
+}
+
+//  writes the data member qreal QQuickWheelHandlerPrivate::rotationScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate13rotationScale(
+    QQuickWheelHandlerPrivate *self,
+    qreal value) {
+  self->rotationScale = value;
+}
+
+//  reads the data member qreal QQuickWheelHandlerPrivate::rotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickWheelHandlerPrivate8rotation(
+    QQuickWheelHandlerPrivate *self) {
+  return self->rotation;
+}
+
+//  writes the data member qreal QQuickWheelHandlerPrivate::rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate8rotation(
+    QQuickWheelHandlerPrivate *self,
+    qreal value) {
+  self->rotation = value;
+}
+
+//  reads the data member qreal
+//      QQuickWheelHandlerPrivate::targetScaleMultiplier
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickWheelHandlerPrivate21targetScaleMultiplier(
+    QQuickWheelHandlerPrivate *self) {
+  return self->targetScaleMultiplier;
+}
+
+//  writes the data member qreal
+//      QQuickWheelHandlerPrivate::targetScaleMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate21targetScaleMultiplier(
+    QQuickWheelHandlerPrivate *self,
+    qreal value) {
+  self->targetScaleMultiplier = value;
+}
+
+//  reads the data member QString QQuickWheelHandlerPrivate::propertyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QQuickWheelHandlerPrivate12propertyName(
+    QQuickWheelHandlerPrivate *self) {
+  return new QString(self->propertyName);
+}
+
+//  writes the data member QString QQuickWheelHandlerPrivate::propertyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate12propertyName(
+    QQuickWheelHandlerPrivate *self,
+    const QString *value) {
+  self->propertyName = *value;
+}
+
+//  reads the data member QMetaProperty
+//      QQuickWheelHandlerPrivate::metaProperty
+extern "C" Q_DECL_EXPORT
+QMetaProperty *ritual_get_25QQuickWheelHandlerPrivate12metaProperty(
+    QQuickWheelHandlerPrivate *self) {
+  return &self->metaProperty;
+}
+
+//  writes the data member QMetaProperty
+//      QQuickWheelHandlerPrivate::metaProperty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate12metaProperty(
+    QQuickWheelHandlerPrivate *self,
+    const QMetaProperty *value) {
+  self->metaProperty = *value;
+}
+
+//  reads the data member Qt::Orientation
+//      QQuickWheelHandlerPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_25QQuickWheelHandlerPrivate11orientation(
+    QQuickWheelHandlerPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QQuickWheelHandlerPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate11orientation(
+    QQuickWheelHandlerPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member bool QQuickWheelHandlerPrivate::metaPropertyDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickWheelHandlerPrivate17metaPropertyDirty(
+    QQuickWheelHandlerPrivate *self) {
+  return self->metaPropertyDirty;
+}
+
+//  writes the data member bool QQuickWheelHandlerPrivate::metaPropertyDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate17metaPropertyDirty(
+    QQuickWheelHandlerPrivate *self,
+    bool value) {
+  self->metaPropertyDirty = value;
+}
+
+//  reads the data member bool QQuickWheelHandlerPrivate::invertible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickWheelHandlerPrivate10invertible(
+    QQuickWheelHandlerPrivate *self) {
+  return self->invertible;
+}
+
+//  writes the data member bool QQuickWheelHandlerPrivate::invertible
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate10invertible(
+    QQuickWheelHandlerPrivate *self,
+    bool value) {
+  self->invertible = value;
+}
+
+//  reads the data member bool
+//      QQuickWheelHandlerPrivate::targetTransformAroundCursor
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickWheelHandlerPrivate27targetTransformAroundCursor(
+    QQuickWheelHandlerPrivate *self) {
+  return self->targetTransformAroundCursor;
+}
+
+//  writes the data member bool
+//      QQuickWheelHandlerPrivate::targetTransformAroundCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate27targetTransformAroundCursor(
+    QQuickWheelHandlerPrivate *self,
+    bool value) {
+  self->targetTransformAroundCursor = value;
+}
+
+//  reads the data member bool QQuickWheelHandlerPrivate::blocking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickWheelHandlerPrivate8blocking(
+    QQuickWheelHandlerPrivate *self) {
+  return self->blocking;
+}
+
+//  writes the data member bool QQuickWheelHandlerPrivate::blocking
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickWheelHandlerPrivate8blocking(
+    QQuickWheelHandlerPrivate *self,
+    bool value) {
+  self->blocking = value;
+}
+
+#endif  // QT_CONFIG(wheelevent)

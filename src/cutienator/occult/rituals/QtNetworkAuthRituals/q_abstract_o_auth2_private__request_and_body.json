@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN22QAbstractOAuth2Private14RequestAndBodyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1Ev": ["address"],
+    "ritual_ZN22QAbstractOAuth2Private14RequestAndBodyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private14RequestAndBody7request": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private14RequestAndBody7request": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QAbstractOAuth2Private14RequestAndBody4body": [
+      "address", "address"
+    ],
+    "ritual_set_22QAbstractOAuth2Private14RequestAndBody4body": [
+      "nothing", "address", "address"
     ]
   }
 }

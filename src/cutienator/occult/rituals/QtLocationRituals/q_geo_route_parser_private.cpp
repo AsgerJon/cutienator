@@ -95,3 +95,24 @@ bool ritual_take_QGeoRouteParserPrivate(
     void *call) {
   return static_cast<CuteQGeoRouteParserPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoRouteParser::TrafficSide
+//      QGeoRouteParserPrivate::trafficSide
+extern "C" Q_DECL_EXPORT
+QGeoRouteParser::TrafficSide ritual_get_22QGeoRouteParserPrivate11trafficSide(
+    QGeoRouteParserPrivate *self) {
+  return self->trafficSide;
+}
+
+//  writes the data member QGeoRouteParser::TrafficSide
+//      QGeoRouteParserPrivate::trafficSide
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGeoRouteParserPrivate11trafficSide(
+    QGeoRouteParserPrivate *self,
+    QGeoRouteParser::TrafficSide value) {
+  self->trafficSide = value;
+}

@@ -16,6 +16,16 @@
     ],
     "ritual_ZN21QQuick3DLightmapBaker13BakingControlD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QQuick3DLightmapBaker13BakingControlC1Ev": ["address"],
+    "ritual_ZN21QQuick3DLightmapBaker13BakingControlC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_21QQuick3DLightmapBaker13BakingControl10cancelFlag": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuick3DLightmapBaker13BakingControl10cancelFlag": [
+      "nothing", "address", "bool"
     ]
   }
 }

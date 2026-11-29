@@ -103,3 +103,24 @@ void ritual_ZN8Qt3DCore5Quick23QQmlAspectEnginePrivate18_q_continueExecuteEv(
     Qt3DCore::Quick::QQmlAspectEnginePrivate *self) {
   self->_q_continueExecute();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlComponent *
+//      Qt3DCore::Quick::QQmlAspectEnginePrivate::m_component
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component(
+    Qt3DCore::Quick::QQmlAspectEnginePrivate *self) {
+  return self->m_component;
+}
+
+//  writes the data member QQmlComponent *
+//      Qt3DCore::Quick::QQmlAspectEnginePrivate::m_component
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component(
+    Qt3DCore::Quick::QQmlAspectEnginePrivate *self,
+    QQmlComponent *value) {
+  self->m_component = value;
+}

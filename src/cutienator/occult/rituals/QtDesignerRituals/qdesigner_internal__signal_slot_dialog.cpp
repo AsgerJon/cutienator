@@ -1215,3 +1215,83 @@ bool ritual_take_qdesigner_internal_SignalSlotDialog(
     void *call) {
   return static_cast<Cuteqdesigner_internal_SignalSlotDialog *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const FocusMode
+//      qdesigner_internal::SignalSlotDialog::m_focusMode
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SignalSlotDialog::FocusMode ritual_get_18qdesigner_internal16SignalSlotDialog11m_focusMode(
+    qdesigner_internal::SignalSlotDialog *self) {
+  return self->m_focusMode;
+}
+
+//  reads the data member ::Ui::SignalSlotDialogClass *
+//      qdesigner_internal::SignalSlotDialog::m_ui
+extern "C" Q_DECL_EXPORT
+::Ui::SignalSlotDialogClass *ritual_get_18qdesigner_internal16SignalSlotDialog4m_ui(
+    qdesigner_internal::SignalSlotDialog *self) {
+  return self->m_ui;
+}
+
+//  writes the data member ::Ui::SignalSlotDialogClass *
+//      qdesigner_internal::SignalSlotDialog::m_ui
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16SignalSlotDialog4m_ui(
+    qdesigner_internal::SignalSlotDialog *self,
+    ::Ui::SignalSlotDialogClass *value) {
+  self->m_ui = value;
+}
+
+//  reads the data member QDesignerDialogGuiInterface *
+//      qdesigner_internal::SignalSlotDialog::m_dialogGui
+extern "C" Q_DECL_EXPORT
+QDesignerDialogGuiInterface *ritual_get_18qdesigner_internal16SignalSlotDialog11m_dialogGui(
+    qdesigner_internal::SignalSlotDialog *self) {
+  return self->m_dialogGui;
+}
+
+//  writes the data member QDesignerDialogGuiInterface *
+//      qdesigner_internal::SignalSlotDialog::m_dialogGui
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16SignalSlotDialog11m_dialogGui(
+    qdesigner_internal::SignalSlotDialog *self,
+    QDesignerDialogGuiInterface *value) {
+  self->m_dialogGui = value;
+}
+
+//  reads the data member SignaturePanel *
+//      qdesigner_internal::SignalSlotDialog::m_slotPanel
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SignaturePanel *ritual_get_18qdesigner_internal16SignalSlotDialog11m_slotPanel(
+    qdesigner_internal::SignalSlotDialog *self) {
+  return self->m_slotPanel;
+}
+
+//  writes the data member SignaturePanel *
+//      qdesigner_internal::SignalSlotDialog::m_slotPanel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16SignalSlotDialog11m_slotPanel(
+    qdesigner_internal::SignalSlotDialog *self,
+    qdesigner_internal::SignaturePanel *value) {
+  self->m_slotPanel = value;
+}
+
+//  reads the data member SignaturePanel *
+//      qdesigner_internal::SignalSlotDialog::m_signalPanel
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::SignaturePanel *ritual_get_18qdesigner_internal16SignalSlotDialog13m_signalPanel(
+    qdesigner_internal::SignalSlotDialog *self) {
+  return self->m_signalPanel;
+}
+
+//  writes the data member SignaturePanel *
+//      qdesigner_internal::SignalSlotDialog::m_signalPanel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal16SignalSlotDialog13m_signalPanel(
+    qdesigner_internal::SignalSlotDialog *self,
+    qdesigner_internal::SignaturePanel *value) {
+  self->m_signalPanel = value;
+}

@@ -56,6 +56,14 @@
     ],
     "ritual_own_ZN9QUrlModel7setDataERK11QModelIndexRK8QVarianti": [
       "bool", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_get_9QUrlModel12showFullPath": ["bool", "address"],
+    "ritual_set_9QUrlModel12showFullPath": ["nothing", "address", "bool"],
+    "ritual_get_9QUrlModel15fileSystemModel": ["address", "address"],
+    "ritual_set_9QUrlModel15fileSystemModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QUrlModel11invalidUrls": ["address", "address"],
+    "ritual_set_9QUrlModel11invalidUrls": ["nothing", "address", "address"]
   }
 }

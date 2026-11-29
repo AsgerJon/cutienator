@@ -848,3 +848,226 @@ bool ritual_take_QBluetoothSocketBasePrivate(
     void *call) {
   return static_cast<CuteQBluetoothSocketBasePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QBluetoothSocketBasePrivate::socket
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QBluetoothSocketBasePrivate6socket(
+    QBluetoothSocketBasePrivate *self) {
+  return self->socket;
+}
+
+//  writes the data member int QBluetoothSocketBasePrivate::socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate6socket(
+    QBluetoothSocketBasePrivate *self,
+    int value) {
+  self->socket = value;
+}
+
+//  reads the data member QBluetoothServiceInfo::Protocol
+//      QBluetoothSocketBasePrivate::socketType
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceInfo::Protocol ritual_get_27QBluetoothSocketBasePrivate10socketType(
+    QBluetoothSocketBasePrivate *self) {
+  return self->socketType;
+}
+
+//  writes the data member QBluetoothServiceInfo::Protocol
+//      QBluetoothSocketBasePrivate::socketType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate10socketType(
+    QBluetoothSocketBasePrivate *self,
+    QBluetoothServiceInfo::Protocol value) {
+  self->socketType = value;
+}
+
+//  reads the data member QBluetoothSocket::SocketState
+//      QBluetoothSocketBasePrivate::state
+extern "C" Q_DECL_EXPORT
+QBluetoothSocket::SocketState ritual_get_27QBluetoothSocketBasePrivate5state(
+    QBluetoothSocketBasePrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QBluetoothSocket::SocketState
+//      QBluetoothSocketBasePrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate5state(
+    QBluetoothSocketBasePrivate *self,
+    QBluetoothSocket::SocketState value) {
+  self->state = value;
+}
+
+//  reads the data member QBluetoothSocket::SocketError
+//      QBluetoothSocketBasePrivate::socketError
+extern "C" Q_DECL_EXPORT
+QBluetoothSocket::SocketError ritual_get_27QBluetoothSocketBasePrivate11socketError(
+    QBluetoothSocketBasePrivate *self) {
+  return self->socketError;
+}
+
+//  writes the data member QBluetoothSocket::SocketError
+//      QBluetoothSocketBasePrivate::socketError
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate11socketError(
+    QBluetoothSocketBasePrivate *self,
+    QBluetoothSocket::SocketError value) {
+  self->socketError = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QBluetoothSocketBasePrivate::readNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_27QBluetoothSocketBasePrivate12readNotifier(
+    QBluetoothSocketBasePrivate *self) {
+  return self->readNotifier;
+}
+
+//  writes the data member QSocketNotifier *
+//      QBluetoothSocketBasePrivate::readNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate12readNotifier(
+    QBluetoothSocketBasePrivate *self,
+    QSocketNotifier *value) {
+  self->readNotifier = value;
+}
+
+//  reads the data member QSocketNotifier *
+//      QBluetoothSocketBasePrivate::connectWriteNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_27QBluetoothSocketBasePrivate20connectWriteNotifier(
+    QBluetoothSocketBasePrivate *self) {
+  return self->connectWriteNotifier;
+}
+
+//  writes the data member QSocketNotifier *
+//      QBluetoothSocketBasePrivate::connectWriteNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate20connectWriteNotifier(
+    QBluetoothSocketBasePrivate *self,
+    QSocketNotifier *value) {
+  self->connectWriteNotifier = value;
+}
+
+//  reads the data member bool QBluetoothSocketBasePrivate::connecting
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QBluetoothSocketBasePrivate10connecting(
+    QBluetoothSocketBasePrivate *self) {
+  return self->connecting;
+}
+
+//  writes the data member bool QBluetoothSocketBasePrivate::connecting
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate10connecting(
+    QBluetoothSocketBasePrivate *self,
+    bool value) {
+  self->connecting = value;
+}
+
+//  reads the data member QBluetoothServiceDiscoveryAgent *
+//      QBluetoothSocketBasePrivate::discoveryAgent
+extern "C" Q_DECL_EXPORT
+QBluetoothServiceDiscoveryAgent *ritual_get_27QBluetoothSocketBasePrivate14discoveryAgent(
+    QBluetoothSocketBasePrivate *self) {
+  return self->discoveryAgent;
+}
+
+//  writes the data member QBluetoothServiceDiscoveryAgent *
+//      QBluetoothSocketBasePrivate::discoveryAgent
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate14discoveryAgent(
+    QBluetoothSocketBasePrivate *self,
+    QBluetoothServiceDiscoveryAgent *value) {
+  self->discoveryAgent = value;
+}
+
+//  reads the data member QBluetoothSocket::OpenMode
+//      QBluetoothSocketBasePrivate::openMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QBluetoothSocketBasePrivate8openMode(
+    QBluetoothSocketBasePrivate *self) {
+  return static_cast<int>(self->openMode.toInt());
+}
+
+//  writes the data member QBluetoothSocket::OpenMode
+//      QBluetoothSocketBasePrivate::openMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate8openMode(
+    QBluetoothSocketBasePrivate *self,
+    int value) {
+  self->openMode = QFlags<QIODeviceBase::OpenModeFlag>::fromInt(value);
+}
+
+//  reads the data member QBluetooth::SecurityFlags
+//      QBluetoothSocketBasePrivate::secFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QBluetoothSocketBasePrivate8secFlags(
+    QBluetoothSocketBasePrivate *self) {
+  return static_cast<int>(self->secFlags.toInt());
+}
+
+//  writes the data member QBluetooth::SecurityFlags
+//      QBluetoothSocketBasePrivate::secFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate8secFlags(
+    QBluetoothSocketBasePrivate *self,
+    int value) {
+  self->secFlags = QFlags<QBluetooth::Security>::fromInt(value);
+}
+
+//  reads the data member QString QBluetoothSocketBasePrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QBluetoothSocketBasePrivate11errorString(
+    QBluetoothSocketBasePrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QBluetoothSocketBasePrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate11errorString(
+    QBluetoothSocketBasePrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QBluetoothSocket *
+//      QBluetoothSocketBasePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QBluetoothSocket *ritual_get_27QBluetoothSocketBasePrivate5q_ptr(
+    QBluetoothSocketBasePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QBluetoothSocket *
+//      QBluetoothSocketBasePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate5q_ptr(
+    QBluetoothSocketBasePrivate *self,
+    QBluetoothSocket *value) {
+  self->q_ptr = value;
+}
+
+#if QT_CONFIG(bluez)
+//  reads the data member quint8
+//      QBluetoothSocketBasePrivate::lowEnergySocketType
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_27QBluetoothSocketBasePrivate19lowEnergySocketType(
+    QBluetoothSocketBasePrivate *self) {
+  return self->lowEnergySocketType;
+}
+#endif  // QT_CONFIG(bluez)
+
+#if QT_CONFIG(bluez)
+//  writes the data member quint8
+//      QBluetoothSocketBasePrivate::lowEnergySocketType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QBluetoothSocketBasePrivate19lowEnergySocketType(
+    QBluetoothSocketBasePrivate *self,
+    quint8 value) {
+  self->lowEnergySocketType = value;
+}
+#endif  // QT_CONFIG(bluez)

@@ -11,6 +11,8 @@
     "ritual_ZN24QQuickContextMenuForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QQuickContextMenuForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQuickContextMenuForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQuickContextMenuForeignC1Ev": ["address"],
+    "ritual_ZN24QQuickContextMenuForeignC1ERKS_": ["address", "address"]
   }
 }

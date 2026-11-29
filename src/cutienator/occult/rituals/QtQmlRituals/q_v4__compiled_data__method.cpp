@@ -13,3 +13,20 @@ void ritual_ZN3QV412CompiledData6MethodD1Ev(
     QV4::CompiledData::Method *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Method::Method()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Method *ritual_ZN3QV412CompiledData6MethodC1Ev() {
+  return new QV4::CompiledData::Method();
+}
+
+//  QV4::CompiledData::Method::Method(const QV4::CompiledData::Method &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Method *ritual_ZN3QV412CompiledData6MethodC1ERKS1_(
+    const QV4::CompiledData::Method *other) {
+  return new QV4::CompiledData::Method(*other);
+}

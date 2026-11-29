@@ -263,3 +263,58 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST13DefaultClause18lastSourceLoca
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::DefaultClause::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member StatementList *
+//      QQmlJS::AST::DefaultClause::statements
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::StatementList *ritual_get_6QQmlJS3AST13DefaultClause10statements(
+    QQmlJS::AST::DefaultClause *self) {
+  return self->statements;
+}
+
+//  writes the data member StatementList *
+//      QQmlJS::AST::DefaultClause::statements
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13DefaultClause10statements(
+    QQmlJS::AST::DefaultClause *self,
+    QQmlJS::AST::StatementList *value) {
+  self->statements = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DefaultClause::defaultToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13DefaultClause12defaultToken(
+    QQmlJS::AST::DefaultClause *self) {
+  return &self->defaultToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DefaultClause::defaultToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13DefaultClause12defaultToken(
+    QQmlJS::AST::DefaultClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->defaultToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DefaultClause::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST13DefaultClause10colonToken(
+    QQmlJS::AST::DefaultClause *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DefaultClause::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST13DefaultClause10colonToken(
+    QQmlJS::AST::DefaultClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

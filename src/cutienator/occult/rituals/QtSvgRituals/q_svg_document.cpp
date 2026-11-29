@@ -457,3 +457,172 @@ void ritual_drop_QSvgDocument__QSharedPointer_QSvgAbstractAnimator(
     QSharedPointer<QSvgAbstractAnimator> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtSvg/6.12.0/QtSvg/private/qsvgnode_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QSize QSvgDocument::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_12QSvgDocument6m_size(QSvgDocument *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSvgDocument::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument6m_size(
+    QSvgDocument *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member bool QSvgDocument::m_widthPercent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSvgDocument14m_widthPercent(QSvgDocument *self) {
+  return self->m_widthPercent;
+}
+
+//  writes the data member bool QSvgDocument::m_widthPercent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument14m_widthPercent(
+    QSvgDocument *self,
+    bool value) {
+  self->m_widthPercent = value;
+}
+
+//  reads the data member bool QSvgDocument::m_heightPercent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSvgDocument15m_heightPercent(QSvgDocument *self) {
+  return self->m_heightPercent;
+}
+
+//  writes the data member bool QSvgDocument::m_heightPercent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument15m_heightPercent(
+    QSvgDocument *self,
+    bool value) {
+  self->m_heightPercent = value;
+}
+
+//  reads the data member bool QSvgDocument::m_calculatingImplicitViewBox
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSvgDocument28m_calculatingImplicitViewBox(
+    QSvgDocument *self) {
+  return self->m_calculatingImplicitViewBox;
+}
+
+//  writes the data member bool QSvgDocument::m_calculatingImplicitViewBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument28m_calculatingImplicitViewBox(
+    QSvgDocument *self,
+    bool value) {
+  self->m_calculatingImplicitViewBox = value;
+}
+
+//  reads the data member bool QSvgDocument::m_implicitViewBox
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSvgDocument17m_implicitViewBox(QSvgDocument *self) {
+  return self->m_implicitViewBox;
+}
+
+//  writes the data member bool QSvgDocument::m_implicitViewBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument17m_implicitViewBox(
+    QSvgDocument *self,
+    bool value) {
+  self->m_implicitViewBox = value;
+}
+
+//  reads the data member QRectF QSvgDocument::m_viewBox
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_12QSvgDocument9m_viewBox(QSvgDocument *self) {
+  return &self->m_viewBox;
+}
+
+//  writes the data member QRectF QSvgDocument::m_viewBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument9m_viewBox(
+    QSvgDocument *self,
+    const QRectF *value) {
+  self->m_viewBox = *value;
+}
+
+//  reads the data member bool QSvgDocument::m_preserveAspectRatio
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSvgDocument21m_preserveAspectRatio(QSvgDocument *self) {
+  return self->m_preserveAspectRatio;
+}
+
+//  writes the data member bool QSvgDocument::m_preserveAspectRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument21m_preserveAspectRatio(
+    QSvgDocument *self,
+    bool value) {
+  self->m_preserveAspectRatio = value;
+}
+
+//  reads the data member QHash<QString, QSvgNode *>
+//      QSvgDocument::m_namedNodes
+extern "C" Q_DECL_EXPORT
+QHash<QString, QSvgNode *> *ritual_get_12QSvgDocument12m_namedNodes(
+    QSvgDocument *self) {
+  return &self->m_namedNodes;
+}
+
+//  writes the data member QHash<QString, QSvgNode *>
+//      QSvgDocument::m_namedNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument12m_namedNodes(
+    QSvgDocument *self,
+    const QHash<QString, QSvgNode *> *value) {
+  self->m_namedNodes = *value;
+}
+
+//  reads the data member bool QSvgDocument::m_animated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QSvgDocument10m_animated(QSvgDocument *self) {
+  return self->m_animated;
+}
+
+//  writes the data member bool QSvgDocument::m_animated
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument10m_animated(QSvgDocument *self, bool value) {
+  self->m_animated = value;
+}
+
+//  reads the data member int QSvgDocument::m_fps
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QSvgDocument5m_fps(QSvgDocument *self) {
+  return self->m_fps;
+}
+
+//  writes the data member int QSvgDocument::m_fps
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument5m_fps(QSvgDocument *self, int value) {
+  self->m_fps = value;
+}
+
+//  reads the data member QSvgExtraStates QSvgDocument::m_states
+extern "C" Q_DECL_EXPORT
+QSvgExtraStates *ritual_get_12QSvgDocument8m_states(QSvgDocument *self) {
+  return &self->m_states;
+}
+
+//  writes the data member QSvgExtraStates QSvgDocument::m_states
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSvgDocument8m_states(
+    QSvgDocument *self,
+    const QSvgExtraStates *value) {
+  self->m_states = *value;
+}
+
+//  reads the data member const QtSvg::Options QSvgDocument::m_options
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QSvgDocument9m_options(QSvgDocument *self) {
+  return static_cast<int>(self->m_options.toInt());
+}

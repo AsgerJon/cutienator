@@ -138,3 +138,39 @@ void ritual_ZN25QQuickShapeLinearGradient9y2ChangedEv(
     QQuickShapeLinearGradient *self) {
   self->y2Changed();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPointF QQuickShapeLinearGradient::m_start
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QQuickShapeLinearGradient7m_start(
+    QQuickShapeLinearGradient *self) {
+  return &self->m_start;
+}
+
+//  writes the data member QPointF QQuickShapeLinearGradient::m_start
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeLinearGradient7m_start(
+    QQuickShapeLinearGradient *self,
+    const QPointF *value) {
+  self->m_start = *value;
+}
+
+//  reads the data member QPointF QQuickShapeLinearGradient::m_end
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_25QQuickShapeLinearGradient5m_end(
+    QQuickShapeLinearGradient *self) {
+  return &self->m_end;
+}
+
+//  writes the data member QPointF QQuickShapeLinearGradient::m_end
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickShapeLinearGradient5m_end(
+    QQuickShapeLinearGradient *self,
+    const QPointF *value) {
+  self->m_end = *value;
+}

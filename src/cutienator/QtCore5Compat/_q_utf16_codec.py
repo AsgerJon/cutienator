@@ -50,6 +50,8 @@ class QUtf16Codec(QTextCodec):
   - Qt's 'QByteArray QUtf16Codec::convertFromUnicode(const QChar *a0, int a1,
     ConverterState *a2) const': names 'QTextCodec::ConverterState', which has
     no cute class yet.
+  - Qt's 'reads the data member DataEndianness QUtf16Codec::e': gives the
+    enum 'DataEndianness', whose class cannot be named here.
 
   What to expect
   --------------

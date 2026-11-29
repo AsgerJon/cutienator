@@ -172,3 +172,86 @@ void ritual_ZN20QQuick3DXrController15isActiveChangedEv(
     QQuick3DXrController *self) {
   self->isActiveChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member Controller QQuick3DXrController::m_controller
+extern "C" Q_DECL_EXPORT
+QQuick3DXrController::Controller ritual_get_20QQuick3DXrController12m_controller(
+    QQuick3DXrController *self) {
+  return self->m_controller;
+}
+
+//  writes the data member Controller QQuick3DXrController::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DXrController12m_controller(
+    QQuick3DXrController *self,
+    QQuick3DXrController::Controller value) {
+  self->m_controller = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QQuick3DXrController::m_isActiveConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_20QQuick3DXrController20m_isActiveConnection(
+    QQuick3DXrController *self) {
+  return &self->m_isActiveConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QQuick3DXrController::m_isActiveConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DXrController20m_isActiveConnection(
+    QQuick3DXrController *self,
+    const QMetaObject::Connection *value) {
+  self->m_isActiveConnection = *value;
+}
+
+//  reads the data member HandPoseSpace QQuick3DXrController::m_poseSpace
+extern "C" Q_DECL_EXPORT
+QQuick3DXrController::HandPoseSpace ritual_get_20QQuick3DXrController11m_poseSpace(
+    QQuick3DXrController *self) {
+  return self->m_poseSpace;
+}
+
+//  writes the data member HandPoseSpace QQuick3DXrController::m_poseSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DXrController11m_poseSpace(
+    QQuick3DXrController *self,
+    QQuick3DXrController::HandPoseSpace value) {
+  self->m_poseSpace = value;
+}
+
+//  reads the data member QVector3D QQuick3DXrController::m_pokePosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_20QQuick3DXrController14m_pokePosition(
+    QQuick3DXrController *self) {
+  return &self->m_pokePosition;
+}
+
+//  writes the data member QVector3D QQuick3DXrController::m_pokePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DXrController14m_pokePosition(
+    QQuick3DXrController *self,
+    const QVector3D *value) {
+  self->m_pokePosition = *value;
+}
+
+//  reads the data member bool QQuick3DXrController::m_isActive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuick3DXrController10m_isActive(
+    QQuick3DXrController *self) {
+  return self->m_isActive;
+}
+
+//  writes the data member bool QQuick3DXrController::m_isActive
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuick3DXrController10m_isActive(
+    QQuick3DXrController *self,
+    bool value) {
+  self->m_isActive = value;
+}

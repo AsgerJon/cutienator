@@ -289,6 +289,17 @@ class QNdefRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNdefRecord:
+    """
+    Gives a new QNdefRecord made by Qt's copy constructor: a C++ QNdefRecord
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QNdefRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefRecord:
+    """As '__copy__': C++ copies a QNdefRecord whole."""
+    return QNdefRecord(self)
+
   @overload(THIS)
   def __eq__(self, other: QNdefRecord) -> bool:
     """

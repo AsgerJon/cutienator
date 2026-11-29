@@ -193,6 +193,12 @@
       "nothing", "address", "address", "address", "int", "bool", "address",
       "address", "address", "address", "address"
     ],
-    "ritual_ZN31QSSGShaderCustomMaterialAdapterD1Ev": ["nothing", "address"]
+    "ritual_ZN31QSSGShaderCustomMaterialAdapterD1Ev": ["nothing", "address"],
+    "ritual_ZN31QSSGShaderCustomMaterialAdapterC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QSSGShaderCustomMaterialAdapter10m_material": [
+      "address", "address"
+    ]
   }
 }

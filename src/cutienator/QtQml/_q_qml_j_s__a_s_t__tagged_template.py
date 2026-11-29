@@ -15,11 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class TaggedTemplate(QQmlJS.AST.LeftHandSideExpression):
@@ -37,7 +44,9 @@ class TaggedTemplate(QQmlJS.AST.LeftHandSideExpression):
   Every function of Qt's QQmlJS::AST::TaggedTemplate that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::TaggedTemplate that Python can read are attributes, 1 in all:
+  'templateLiteral'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,6 +56,9 @@ class TaggedTemplate(QQmlJS.AST.LeftHandSideExpression):
     cute class yet.
   - Qt's 'void QQmlJS::AST::TaggedTemplate::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::TaggedTemplate::base': gives 'QQmlJS::AST::ExpressionNode',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -86,12 +98,31 @@ class TaggedTemplate(QQmlJS.AST.LeftHandSideExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::TaggedTemplate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  templateLiteral = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @templateLiteral.GET
+  def _getTemplateLiteral(self) -> Optional[QQmlJS.AST.TemplateLiteral]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::TemplateLiteral *
+    QQmlJS::AST::TaggedTemplate::templateLiteral'.
+    """
+    #  reads the data member TemplateLiteral *
+    #      QQmlJS::AST::TaggedTemplate::templateLiteral
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST14TaggedTemplate15templateLiteral',
+    )
+    return QQmlJS.AST.TemplateLiteral._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -143,6 +174,23 @@ class TaggedTemplate(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @templateLiteral.SET
+  def _setTemplateLiteral(self, value: QQmlJS.AST.TemplateLiteral) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::TemplateLiteral *
+    QQmlJS::AST::TaggedTemplate::templateLiteral'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.TemplateLiteral, NoneType)):
+      raise TypeException(
+          'templateLiteral', value, QQmlJS.AST.TemplateLiteral, NoneType)
+    #  writes the data member TemplateLiteral *
+    #      QQmlJS::AST::TaggedTemplate::templateLiteral
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST14TaggedTemplate15templateLiteral',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

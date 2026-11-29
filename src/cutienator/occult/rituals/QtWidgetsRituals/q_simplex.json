@@ -39,6 +39,18 @@
     "ritual_ZN8QSimplex6solverENS_12SolverFactorE": [
       "double", "address", "int"
     ],
-    "ritual_ZN8QSimplex14collectResultsEv": ["nothing", "address"]
+    "ritual_ZN8QSimplex14collectResultsEv": ["nothing", "address"],
+    "ritual_get_8QSimplex11constraints": ["address", "address"],
+    "ritual_set_8QSimplex11constraints": ["nothing", "address", "address"],
+    "ritual_get_8QSimplex9variables": ["address", "address"],
+    "ritual_set_8QSimplex9variables": ["nothing", "address", "address"],
+    "ritual_get_8QSimplex9objective": ["address", "address"],
+    "ritual_set_8QSimplex9objective": ["nothing", "address", "address"],
+    "ritual_get_8QSimplex4rows": ["int", "address"],
+    "ritual_set_8QSimplex4rows": ["nothing", "address", "int"],
+    "ritual_get_8QSimplex7columns": ["int", "address"],
+    "ritual_set_8QSimplex7columns": ["nothing", "address", "int"],
+    "ritual_get_8QSimplex15firstArtificial": ["int", "address"],
+    "ritual_set_8QSimplex15firstArtificial": ["nothing", "address", "int"]
   }
 }

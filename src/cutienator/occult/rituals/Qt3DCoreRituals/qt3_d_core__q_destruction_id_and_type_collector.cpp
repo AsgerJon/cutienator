@@ -70,3 +70,34 @@ void ritual_drop_Qt3DCore_QDestructionIdAndTypeCollector__QList_Qt3DCore_QNodeId
     QList<Qt3DCore::QNodeIdTypePair> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnode.h>
+
+//  Qt3DCore::QDestructionIdAndTypeCollector::QDestructionIdAndTypeCollector(
+//      const Qt3DCore::QDestructionIdAndTypeCollector &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QDestructionIdAndTypeCollector *ritual_ZN8Qt3DCore30QDestructionIdAndTypeCollectorC1ERKS0_(
+    const Qt3DCore::QDestructionIdAndTypeCollector *other) {
+  return new Qt3DCore::QDestructionIdAndTypeCollector(*other);
+}
+
+//  reads the data member QList<QNodeIdTypePair>
+//      Qt3DCore::QDestructionIdAndTypeCollector::m_subtreeIdsAndTypes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeIdTypePair> *ritual_get_8Qt3DCore30QDestructionIdAndTypeCollector20m_subtreeIdsAndTypes(
+    Qt3DCore::QDestructionIdAndTypeCollector *self) {
+  return &self->m_subtreeIdsAndTypes;
+}
+
+//  writes the data member QList<QNodeIdTypePair>
+//      Qt3DCore::QDestructionIdAndTypeCollector::m_subtreeIdsAndTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore30QDestructionIdAndTypeCollector20m_subtreeIdsAndTypes(
+    Qt3DCore::QDestructionIdAndTypeCollector *self,
+    const QList<Qt3DCore::QNodeIdTypePair> *value) {
+  self->m_subtreeIdsAndTypes = *value;
+}

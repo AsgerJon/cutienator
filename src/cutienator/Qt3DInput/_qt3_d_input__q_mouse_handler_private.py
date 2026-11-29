@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -24,6 +26,10 @@ from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
@@ -40,7 +46,10 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
 
   Every function of Qt's Qt3DInput::QMouseHandlerPrivate that has a ritual
   and that Python can call so far, 2 names in all: 'init', 'q_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QMouseHandlerPrivate that Python can read are attributes, 3 in
+  all: 'm_mouseDevice', 'm_containsMouse', 'm_pressAndHoldTimer'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +101,14 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QMouseHandlerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mouseDevice = Field()
+  m_containsMouse = Field()
+  m_pressAndHoldTimer = Field()
 
   #  Virtual Variables
 
@@ -99,9 +116,98 @@ class QMouseHandlerPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mouseDevice.GET
+  def _getM_mouseDevice(self) -> Optional[Qt3DInput.QMouseDevice]:
+    """
+    Reads Qt's data member 'Qt3DInput::QMouseDevice *
+    Qt3DInput::QMouseHandlerPrivate::m_mouseDevice'.
+    """
+    #  reads the data member QMouseDevice *
+    #      Qt3DInput::QMouseHandlerPrivate::m_mouseDevice
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput20QMouseHandlerPrivate13m_mouseDevice',
+    )
+    return Qt3DInput.QMouseDevice._cuteAt(address)
+
+  @m_containsMouse.GET
+  def _getM_containsMouse(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DInput::QMouseHandlerPrivate::m_containsMouse'.
+    """
+    #  reads the data member bool
+    #      Qt3DInput::QMouseHandlerPrivate::m_containsMouse
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput20QMouseHandlerPrivate15m_containsMouse',
+    )
+
+  @m_pressAndHoldTimer.GET
+  def _getM_pressAndHoldTimer(self) -> Optional[QTimer]:
+    """
+    Reads Qt's data member 'QTimer *
+    Qt3DInput::QMouseHandlerPrivate::m_pressAndHoldTimer'.
+    """
+    #  reads the data member QTimer *
+    #      Qt3DInput::QMouseHandlerPrivate::m_pressAndHoldTimer
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput20QMouseHandlerPrivate19m_pressAndHoldTimer',
+    )
+    from ..QtCore import QTimer
+    return QTimer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mouseDevice.SET
+  def _setM_mouseDevice(self, value: Qt3DInput.QMouseDevice) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QMouseDevice *
+    Qt3DInput::QMouseHandlerPrivate::m_mouseDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QMouseDevice, NoneType)):
+      raise TypeException(
+          'm_mouseDevice', value, Qt3DInput.QMouseDevice, NoneType)
+    #  writes the data member QMouseDevice *
+    #      Qt3DInput::QMouseHandlerPrivate::m_mouseDevice
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QMouseHandlerPrivate13m_mouseDevice',
+        self._addressOf(value),
+    )
+
+  @m_containsMouse.SET
+  def _setM_containsMouse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DInput::QMouseHandlerPrivate::m_containsMouse'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_containsMouse', value, bool)
+    #  writes the data member bool
+    #      Qt3DInput::QMouseHandlerPrivate::m_containsMouse
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QMouseHandlerPrivate15m_containsMouse',
+        value,
+    )
+
+  @m_pressAndHoldTimer.SET
+  def _setM_pressAndHoldTimer(self, value: QTimer) -> None:
+    """
+    Writes Qt's data member 'QTimer *
+    Qt3DInput::QMouseHandlerPrivate::m_pressAndHoldTimer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTimer
+    if not isinstance(value, (QTimer, NoneType)):
+      raise TypeException('m_pressAndHoldTimer', value, QTimer, NoneType)
+    #  writes the data member QTimer *
+    #      Qt3DInput::QMouseHandlerPrivate::m_pressAndHoldTimer
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QMouseHandlerPrivate19m_pressAndHoldTimer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -25,6 +25,14 @@
     ],
     "ritual_own_ZNK11QXbmHandler14supportsOptionEN15QImageIOHandler11ImageOptionE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_get_11QXbmHandler5state": ["int", "address"],
+    "ritual_set_11QXbmHandler5state": ["nothing", "address", "int"],
+    "ritual_get_11QXbmHandler5width": ["int", "address"],
+    "ritual_set_11QXbmHandler5width": ["nothing", "address", "int"],
+    "ritual_get_11QXbmHandler6height": ["int", "address"],
+    "ritual_set_11QXbmHandler6height": ["nothing", "address", "int"],
+    "ritual_get_11QXbmHandler8fileName": ["text", "address"],
+    "ritual_set_11QXbmHandler8fileName": ["nothing", "address", "text"]
   }
 }

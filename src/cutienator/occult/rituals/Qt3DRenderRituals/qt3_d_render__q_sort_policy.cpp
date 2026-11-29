@@ -318,3 +318,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DRender_QSortPolicy__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DRender::QSortPolicy::SortType>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QSortPolicy::SortType> *ritual_list_make_Qt3DRender__QSortPolicy__SortType() {
+  return new QList<Qt3DRender::QSortPolicy::SortType>();
+}
+
+//  void QList<Qt3DRender::QSortPolicy::SortType>::append(const
+//      Qt3DRender::QSortPolicy::SortType &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QSortPolicy__SortType(
+    QList<Qt3DRender::QSortPolicy::SortType> *self,
+    Qt3DRender::QSortPolicy::SortType element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QSortPolicy::SortType>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QSortPolicy__SortType(
+    const QList<Qt3DRender::QSortPolicy::SortType> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QSortPolicy::SortType
+//      &QList<Qt3DRender::QSortPolicy::SortType>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSortPolicy::SortType ritual_list_at_Qt3DRender__QSortPolicy__SortType(
+    const QList<Qt3DRender::QSortPolicy::SortType> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QSortPolicy::SortType>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QSortPolicy__SortType(
+    QList<Qt3DRender::QSortPolicy::SortType> *self) {
+  delete self;
+}

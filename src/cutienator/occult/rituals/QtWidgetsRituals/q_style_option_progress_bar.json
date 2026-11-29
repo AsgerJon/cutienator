@@ -10,6 +10,40 @@
       "address", "address", "address"
     ],
     "ritual_ZN23QStyleOptionProgressBarC1Ei": ["address", "int"],
-    "ritual_ZN23QStyleOptionProgressBarD1Ev": ["nothing", "address"]
+    "ritual_ZN23QStyleOptionProgressBarD1Ev": ["nothing", "address"],
+    "ritual_get_23QStyleOptionProgressBar7minimum": ["int", "address"],
+    "ritual_set_23QStyleOptionProgressBar7minimum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QStyleOptionProgressBar7maximum": ["int", "address"],
+    "ritual_set_23QStyleOptionProgressBar7maximum": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QStyleOptionProgressBar8progress": ["int", "address"],
+    "ritual_set_23QStyleOptionProgressBar8progress": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QStyleOptionProgressBar4text": ["text", "address"],
+    "ritual_set_23QStyleOptionProgressBar4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QStyleOptionProgressBar13textAlignment": ["int", "address"],
+    "ritual_set_23QStyleOptionProgressBar13textAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QStyleOptionProgressBar11textVisible": ["bool", "address"],
+    "ritual_set_23QStyleOptionProgressBar11textVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QStyleOptionProgressBar18invertedAppearance": [
+      "bool", "address"
+    ],
+    "ritual_set_23QStyleOptionProgressBar18invertedAppearance": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QStyleOptionProgressBar11bottomToTop": ["bool", "address"],
+    "ritual_set_23QStyleOptionProgressBar11bottomToTop": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -97,6 +97,13 @@
     ],
     "ritual_ZNK9QtPrivate18ResultIteratorBase5valueI8QVariantEERKT_v": [
       "address", "address"
+    ],
+    "ritual_ZN9QtPrivate18ResultIteratorBaseC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate18ResultIteratorBase13m_vectorIndex": [
+      "int", "address"
+    ],
+    "ritual_set_9QtPrivate18ResultIteratorBase13m_vectorIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

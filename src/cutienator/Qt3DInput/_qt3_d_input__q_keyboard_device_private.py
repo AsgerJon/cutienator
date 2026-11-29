@@ -16,13 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QStringList
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QKeyboardDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
@@ -40,7 +47,9 @@ class QKeyboardDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
 
   Every function of Qt's Qt3DInput::QKeyboardDevicePrivate that has a ritual
   and that Python can call so far, 1 name in all: 'q_func'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QKeyboardDevicePrivate that Python can read are attributes, 2 in
+  all: 'm_activeInput', 'm_keyNames'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +93,13 @@ class QKeyboardDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QKeyboardDevicePrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_activeInput = Field()
+  m_keyNames = Field()
 
   #  Virtual Variables
 
@@ -91,9 +107,73 @@ class QKeyboardDevicePrivate(Qt3DInput.QAbstractPhysicalDevicePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_activeInput.GET
+  def _getM_activeInput(self) -> Optional[Qt3DInput.QKeyboardHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::QKeyboardHandler *
+    Qt3DInput::QKeyboardDevicePrivate::m_activeInput'.
+    """
+    #  reads the data member QKeyboardHandler *
+    #      Qt3DInput::QKeyboardDevicePrivate::m_activeInput
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput22QKeyboardDevicePrivate13m_activeInput',
+    )
+    return Qt3DInput.QKeyboardHandler._cuteAt(address)
+
+  @m_keyNames.GET
+  def _getM_keyNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    Qt3DInput::QKeyboardDevicePrivate::m_keyNames' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::QKeyboardDevicePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      Qt3DInput::QKeyboardDevicePrivate::m_keyNames
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput22QKeyboardDevicePrivate10m_keyNames',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_activeInput.SET
+  def _setM_activeInput(self, value: Qt3DInput.QKeyboardHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QKeyboardHandler *
+    Qt3DInput::QKeyboardDevicePrivate::m_activeInput'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QKeyboardHandler, NoneType)):
+      raise TypeException(
+          'm_activeInput', value, Qt3DInput.QKeyboardHandler, NoneType)
+    #  writes the data member QKeyboardHandler *
+    #      Qt3DInput::QKeyboardDevicePrivate::m_activeInput
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput22QKeyboardDevicePrivate13m_activeInput',
+        self._addressOf(value),
+    )
+
+  @m_keyNames.SET
+  def _setM_keyNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DInput::QKeyboardDevicePrivate::m_keyNames'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_keyNames', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DInput::QKeyboardDevicePrivate::m_keyNames
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput22QKeyboardDevicePrivate10m_keyNames',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

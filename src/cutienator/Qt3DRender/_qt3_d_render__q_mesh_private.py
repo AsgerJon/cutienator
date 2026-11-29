@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QMeshPrivate(Qt3DRender.QGeometryRendererPrivate):
   Every function of Qt's Qt3DRender::QMeshPrivate that has a ritual and that
   Python can call so far, 5 names in all: 'q_func', 'get', 'setScene',
   'updateFunctor', 'setStatus'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::QMeshPrivate that Python
+  can read are attributes, 3 in all: 'm_source', 'm_meshName', 'm_status';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,6 +121,14 @@ class QMeshPrivate(Qt3DRender.QGeometryRendererPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QMeshPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_meshName = Field()
+  m_status = Field()
 
   #  Virtual Variables
 
@@ -124,9 +136,88 @@ class QMeshPrivate(Qt3DRender.QGeometryRendererPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::QMeshPrivate::m_source' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QMeshPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::QMeshPrivate::m_source
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender12QMeshPrivate8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_meshName.GET
+  def _getM_meshName(self) -> str:
+    """
+    Reads Qt's data member 'QString Qt3DRender::QMeshPrivate::m_meshName'.
+    """
+    #  reads the data member QString Qt3DRender::QMeshPrivate::m_meshName
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender12QMeshPrivate10m_meshName',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> Qt3DRender.QMesh.Status:
+    """
+    Reads Qt's data member 'Qt3DRender::QMesh::Status
+    Qt3DRender::QMeshPrivate::m_status'.
+    """
+    #  reads the data member QMesh::Status Qt3DRender::QMeshPrivate::m_status
+    return Qt3DRender.QMesh.Status(self.uglySide.call(
+        'ritual_get_10Qt3DRender12QMeshPrivate8m_status',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl Qt3DRender::QMeshPrivate::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl Qt3DRender::QMeshPrivate::m_source
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender12QMeshPrivate8m_source',
+        self._valueOf(value),
+    )
+
+  @m_meshName.SET
+  def _setM_meshName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString Qt3DRender::QMeshPrivate::m_meshName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_meshName', value, str)
+    #  writes the data member QString Qt3DRender::QMeshPrivate::m_meshName
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender12QMeshPrivate10m_meshName', value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Qt3DRender.QMesh.Status) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QMesh::Status
+    Qt3DRender::QMeshPrivate::m_status'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QMesh.Status):
+      raise TypeException('m_status', value, Qt3DRender.QMesh.Status)
+    #  writes the data member QMesh::Status
+    #      Qt3DRender::QMeshPrivate::m_status
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender12QMeshPrivate8m_status', value.value,
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)

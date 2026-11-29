@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,8 +52,11 @@ class QGeoMapTypePrivate(QSharedData):
   -----------
 
   Every function of Qt's QGeoMapTypePrivate that has a ritual and that Python
-  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QGeoMapTypePrivate that
+  Python can read are attributes, 9 in all: 'name_', 'description_',
+  'pluginName_', 'cameraCapabilities_', 'metadata_', 'style_', 'mapId_',
+  'mobile_', 'night_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +100,20 @@ class QGeoMapTypePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoMapTypePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name_ = Field()
+  description_ = Field()
+  pluginName_ = Field()
+  cameraCapabilities_ = Field()
+  metadata_ = Field()
+  style_ = Field()
+  mapId_ = Field()
+  mobile_ = Field()
+  night_ = Field()
 
   #  Virtual Variables
 
@@ -102,9 +121,224 @@ class QGeoMapTypePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name_.GET
+  def _getName_(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoMapTypePrivate::name_'.
+    """
+    #  reads the data member QString QGeoMapTypePrivate::name_
+    return self.uglySide.call('ritual_get_18QGeoMapTypePrivate5name_')
+
+  @description_.GET
+  def _getDescription_(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoMapTypePrivate::description_'.
+    """
+    #  reads the data member QString QGeoMapTypePrivate::description_
+    return self.uglySide.call(
+        'ritual_get_18QGeoMapTypePrivate12description_',
+    )
+
+  @pluginName_.GET
+  def _getPluginName_(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QGeoMapTypePrivate::pluginName_' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoMapTypePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QGeoMapTypePrivate::pluginName_
+    address = self.uglySide.call(
+        'ritual_get_18QGeoMapTypePrivate11pluginName_',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @cameraCapabilities_.GET
+  def _getCameraCapabilities_(self) -> QGeoCameraCapabilities:
+    """
+    Reads Qt's data member 'QGeoCameraCapabilities
+    QGeoMapTypePrivate::cameraCapabilities_' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoMapTypePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCameraCapabilities
+    #      QGeoMapTypePrivate::cameraCapabilities_
+    address = self.uglySide.call(
+        'ritual_get_18QGeoMapTypePrivate19cameraCapabilities_',
+    )
+    from . import QGeoCameraCapabilities
+    return QGeoCameraCapabilities._cuteInside(address, self)
+
+  @metadata_.GET
+  def _getMetadata_(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap QGeoMapTypePrivate::metadata_' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoMapTypePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariantMap QGeoMapTypePrivate::metadata_
+    address = self.uglySide.call('ritual_get_18QGeoMapTypePrivate9metadata_')
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @style_.GET
+  def _getStyle_(self) -> QGeoMapType.MapStyle:
+    """
+    Reads Qt's data member 'QGeoMapType::MapStyle
+    QGeoMapTypePrivate::style_'.
+    """
+    #  reads the data member QGeoMapType::MapStyle QGeoMapTypePrivate::style_
+    return QGeoMapType.MapStyle(self.uglySide.call(
+        'ritual_get_18QGeoMapTypePrivate6style_',
+    ))
+
+  @mapId_.GET
+  def _getMapId_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoMapTypePrivate::mapId_'.
+    """
+    #  reads the data member int QGeoMapTypePrivate::mapId_
+    return self.uglySide.call('ritual_get_18QGeoMapTypePrivate6mapId_')
+
+  @mobile_.GET
+  def _getMobile_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoMapTypePrivate::mobile_'.
+    """
+    #  reads the data member bool QGeoMapTypePrivate::mobile_
+    return self.uglySide.call('ritual_get_18QGeoMapTypePrivate7mobile_')
+
+  @night_.GET
+  def _getNight_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoMapTypePrivate::night_'.
+    """
+    #  reads the data member bool QGeoMapTypePrivate::night_
+    return self.uglySide.call('ritual_get_18QGeoMapTypePrivate6night_')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name_.SET
+  def _setName_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoMapTypePrivate::name_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name_', value, str)
+    #  writes the data member QString QGeoMapTypePrivate::name_
+    self.uglySide.call('ritual_set_18QGeoMapTypePrivate5name_', value)
+
+  @description_.SET
+  def _setDescription_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoMapTypePrivate::description_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('description_', value, str)
+    #  writes the data member QString QGeoMapTypePrivate::description_
+    self.uglySide.call(
+        'ritual_set_18QGeoMapTypePrivate12description_', value,
+    )
+
+  @pluginName_.SET
+  def _setPluginName_(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QGeoMapTypePrivate::pluginName_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('pluginName_', value, QByteArray)
+    #  writes the data member QByteArray QGeoMapTypePrivate::pluginName_
+    self.uglySide.call(
+        'ritual_set_18QGeoMapTypePrivate11pluginName_', self._valueOf(value),
+    )
+
+  @cameraCapabilities_.SET
+  def _setCameraCapabilities_(self, value: QGeoCameraCapabilities) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraCapabilities
+    QGeoMapTypePrivate::cameraCapabilities_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGeoCameraCapabilities
+    if not isinstance(value, QGeoCameraCapabilities):
+      raise TypeException(
+          'cameraCapabilities_', value, QGeoCameraCapabilities)
+    #  writes the data member QGeoCameraCapabilities
+    #      QGeoMapTypePrivate::cameraCapabilities_
+    self.uglySide.call(
+        'ritual_set_18QGeoMapTypePrivate19cameraCapabilities_',
+        self._valueOf(value),
+    )
+
+  @metadata_.SET
+  def _setMetadata_(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap QGeoMapTypePrivate::metadata_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('metadata_', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap QGeoMapTypePrivate::metadata_
+    self.uglySide.call(
+        'ritual_set_18QGeoMapTypePrivate9metadata_', self._valueOf(value),
+    )
+
+  @style_.SET
+  def _setStyle_(self, value: QGeoMapType.MapStyle) -> None:
+    """
+    Writes Qt's data member 'QGeoMapType::MapStyle
+    QGeoMapTypePrivate::style_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoMapType.MapStyle):
+      raise TypeException('style_', value, QGeoMapType.MapStyle)
+    #  writes the data member QGeoMapType::MapStyle
+    #      QGeoMapTypePrivate::style_
+    self.uglySide.call('ritual_set_18QGeoMapTypePrivate6style_', value.value)
+
+  @mapId_.SET
+  def _setMapId_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoMapTypePrivate::mapId_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mapId_', value, int)
+    #  writes the data member int QGeoMapTypePrivate::mapId_
+    self.uglySide.call('ritual_set_18QGeoMapTypePrivate6mapId_', value)
+
+  @mobile_.SET
+  def _setMobile_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoMapTypePrivate::mobile_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mobile_', value, bool)
+    #  writes the data member bool QGeoMapTypePrivate::mobile_
+    self.uglySide.call('ritual_set_18QGeoMapTypePrivate7mobile_', value)
+
+  @night_.SET
+  def _setNight_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoMapTypePrivate::night_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('night_', value, bool)
+    #  writes the data member bool QGeoMapTypePrivate::night_
+    self.uglySide.call('ritual_set_18QGeoMapTypePrivate6night_', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,6 +347,18 @@ class QGeoMapTypePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoMapTypePrivate:
+    """
+    Gives a new QGeoMapTypePrivate made by Qt's copy constructor: a C++
+    QGeoMapTypePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoMapTypePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoMapTypePrivate:
+    """As '__copy__': C++ copies a QGeoMapTypePrivate whole."""
+    return QGeoMapTypePrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QGeoMapTypePrivate) -> bool:
@@ -236,6 +482,29 @@ class QGeoMapTypePrivate(QSharedData):
         style.value, name, description, mobile, night, mapId,
         self._valueOf(pluginName), self._valueOf(cameraCapabilities),
         self._valueOf(metadata),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoMapTypePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoMapTypePrivate::QGeoMapTypePrivate(const QGeoMapTypePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomaptypeprivate.html#QGeoMapTypePrivate
+
+    Parameters
+    ----------
+
+    other : QGeoMapTypePrivate
+      Passed on as a value: Qt reads the C++ QGeoMapTypePrivate, which stays
+      Python's own.
+    """
+    #  QGeoMapTypePrivate::QGeoMapTypePrivate(const QGeoMapTypePrivate
+    #      &other)
+    self._noteCreation(QGeoMapTypePrivate, lambda: Rituals.call(
+        'ritual_ZN18QGeoMapTypePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

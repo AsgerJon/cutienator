@@ -295,3 +295,222 @@ const QCandlestickModelMapper *ritual_ZNK30QCandlestickModelMapperPrivate6q_func
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  reads the data member QAbstractItemModel *
+//      QCandlestickModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_30QCandlestickModelMapperPrivate7m_model(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QCandlestickModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate7m_model(
+    QCandlestickModelMapperPrivate *self,
+    QAbstractItemModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QCandlestickSeries *
+//      QCandlestickModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QCandlestickSeries *ritual_get_30QCandlestickModelMapperPrivate8m_series(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QCandlestickSeries *
+//      QCandlestickModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate8m_series(
+    QCandlestickModelMapperPrivate *self,
+    QCandlestickSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member int QCandlestickModelMapperPrivate::m_timestamp
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate11m_timestamp(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_timestamp;
+}
+
+//  writes the data member int QCandlestickModelMapperPrivate::m_timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate11m_timestamp(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_timestamp = value;
+}
+
+//  reads the data member int QCandlestickModelMapperPrivate::m_open
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate6m_open(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_open;
+}
+
+//  writes the data member int QCandlestickModelMapperPrivate::m_open
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate6m_open(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_open = value;
+}
+
+//  reads the data member int QCandlestickModelMapperPrivate::m_high
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate6m_high(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_high;
+}
+
+//  writes the data member int QCandlestickModelMapperPrivate::m_high
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate6m_high(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_high = value;
+}
+
+//  reads the data member int QCandlestickModelMapperPrivate::m_low
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate5m_low(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_low;
+}
+
+//  writes the data member int QCandlestickModelMapperPrivate::m_low
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate5m_low(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_low = value;
+}
+
+//  reads the data member int QCandlestickModelMapperPrivate::m_close
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate7m_close(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_close;
+}
+
+//  writes the data member int QCandlestickModelMapperPrivate::m_close
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate7m_close(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_close = value;
+}
+
+//  reads the data member int
+//      QCandlestickModelMapperPrivate::m_firstSetSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate17m_firstSetSection(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_firstSetSection;
+}
+
+//  writes the data member int
+//      QCandlestickModelMapperPrivate::m_firstSetSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate17m_firstSetSection(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_firstSetSection = value;
+}
+
+//  reads the data member int
+//      QCandlestickModelMapperPrivate::m_lastSetSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QCandlestickModelMapperPrivate16m_lastSetSection(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_lastSetSection;
+}
+
+//  writes the data member int
+//      QCandlestickModelMapperPrivate::m_lastSetSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate16m_lastSetSection(
+    QCandlestickModelMapperPrivate *self,
+    int value) {
+  self->m_lastSetSection = value;
+}
+
+//  reads the data member QList<QCandlestickSet *>
+//      QCandlestickModelMapperPrivate::m_sets
+extern "C" Q_DECL_EXPORT
+QList<QCandlestickSet *> *ritual_get_30QCandlestickModelMapperPrivate6m_sets(
+    QCandlestickModelMapperPrivate *self) {
+  return &self->m_sets;
+}
+
+//  writes the data member QList<QCandlestickSet *>
+//      QCandlestickModelMapperPrivate::m_sets
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate6m_sets(
+    QCandlestickModelMapperPrivate *self,
+    const QList<QCandlestickSet *> *value) {
+  self->m_sets = *value;
+}
+
+//  reads the data member bool
+//      QCandlestickModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QCandlestickModelMapperPrivate19m_modelSignalsBlock(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_modelSignalsBlock;
+}
+
+//  writes the data member bool
+//      QCandlestickModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate19m_modelSignalsBlock(
+    QCandlestickModelMapperPrivate *self,
+    bool value) {
+  self->m_modelSignalsBlock = value;
+}
+
+//  reads the data member bool
+//      QCandlestickModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QCandlestickModelMapperPrivate20m_seriesSignalsBlock(
+    QCandlestickModelMapperPrivate *self) {
+  return self->m_seriesSignalsBlock;
+}
+
+//  writes the data member bool
+//      QCandlestickModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate20m_seriesSignalsBlock(
+    QCandlestickModelMapperPrivate *self,
+    bool value) {
+  self->m_seriesSignalsBlock = value;
+}
+
+//  reads the data member QCandlestickModelMapper *
+//      QCandlestickModelMapperPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QCandlestickModelMapper *ritual_get_30QCandlestickModelMapperPrivate5q_ptr(
+    QCandlestickModelMapperPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QCandlestickModelMapper *
+//      QCandlestickModelMapperPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QCandlestickModelMapperPrivate5q_ptr(
+    QCandlestickModelMapperPrivate *self,
+    QCandlestickModelMapper *value) {
+  self->q_ptr = value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

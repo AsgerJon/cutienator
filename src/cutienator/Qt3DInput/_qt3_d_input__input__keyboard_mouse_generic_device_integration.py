@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -25,6 +28,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class KeyboardMouseGenericDeviceIntegration(Qt3DInput.QInputDeviceIntegration):
@@ -43,10 +50,12 @@ class KeyboardMouseGenericDeviceIntegration(Qt3DInput.QInputDeviceIntegration):
 
   Every function of Qt's
   Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration that has a ritual
-  and that Python can call so far, 4 names in all: 'metaObject',
-  'createPhysicalDevice', 'physicalDevice', 'onInitialize'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 5 names in all: 'metaObject',
+  'createPhysicalDevice', 'physicalDevices', 'physicalDevice',
+  'onInitialize'. None can be made from Python: one comes out of a function
+  of another class that gives one back. The data members of Qt's
+  Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration that Python can
+  read are attributes, 1 in all: 'm_handler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +73,6 @@ class KeyboardMouseGenericDeviceIntegration(Qt3DInput.QInputDeviceIntegration):
   - Qt's 'std::vector<Qt3DCore::QAspectJobPtr>
     Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::jobsToExecute(
     qint64 time)': gives a type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::physicalDevices(
-    ) const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -117,12 +123,33 @@ class KeyboardMouseGenericDeviceIntegration(Qt3DInput.QInputDeviceIntegration):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_handler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.GET
+  def _getM_handler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::m_handler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::m_handler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input37KeyboardMouseGenericDeviceIntegration'
+        '9m_handler',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -149,6 +176,30 @@ class KeyboardMouseGenericDeviceIntegration(Qt3DInput.QInputDeviceIntegration):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def physicalDevices(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::physicalDevices(
+    ) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-keyboardmousegenericdeviceintegration.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::
+    #      physicalDevices() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput5Input37KeyboardMouseGenericDeviceIntegration1'
+        '5physicalDevicesEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def physicalDevice(
@@ -190,6 +241,24 @@ class KeyboardMouseGenericDeviceIntegration(Qt3DInput.QInputDeviceIntegration):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handler.SET
+  def _setM_handler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::m_handler'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_handler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::KeyboardMouseGenericDeviceIntegration::m_handler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input37KeyboardMouseGenericDeviceIntegration'
+        '9m_handler',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -491,3 +491,78 @@ void ritual_ZN16QQmlMetaTypeData23clearCompositeMetaTypesEv(
     QQmlMetaTypeData *self) {
   self->clearCompositeMetaTypes();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmltype_p_p.h>
+#include <QtQml/6.12.0/QtQml/private/qqmlvaluetype_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QList<Type> QQmlMetaTypeData::types
+extern "C" Q_DECL_EXPORT
+QList<QQmlMetaTypeData::Type> *ritual_get_16QQmlMetaTypeData5types(
+    QQmlMetaTypeData *self) {
+  return &self->types;
+}
+
+//  writes the data member QList<Type> QQmlMetaTypeData::types
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData5types(
+    QQmlMetaTypeData *self,
+    const QList<QQmlMetaTypeData::Type> *value) {
+  self->types = *value;
+}
+
+//  reads the data member Ids QQmlMetaTypeData::idToType
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlTypePrivate *> *ritual_get_16QQmlMetaTypeData8idToType(
+    QQmlMetaTypeData *self) {
+  return &self->idToType;
+}
+
+//  writes the data member Ids QQmlMetaTypeData::idToType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData8idToType(
+    QQmlMetaTypeData *self,
+    const QHash<int, QQmlTypePrivate *> *value) {
+  self->idToType = *value;
+}
+
+//  reads the data member QHash<int, QQmlValueType *>
+//      QQmlMetaTypeData::metaTypeToValueType
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlValueType *> *ritual_get_16QQmlMetaTypeData19metaTypeToValueType(
+    QQmlMetaTypeData *self) {
+  return &self->metaTypeToValueType;
+}
+
+//  writes the data member QHash<int, QQmlValueType *>
+//      QQmlMetaTypeData::metaTypeToValueType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData19metaTypeToValueType(
+    QQmlMetaTypeData *self,
+    const QHash<int, QQmlValueType *> *value) {
+  self->metaTypeToValueType = *value;
+}
+
+//  reads the data member QStringList *
+//      QQmlMetaTypeData::m_typeRegistrationFailures
+extern "C" Q_DECL_EXPORT
+QStringList *ritual_get_16QQmlMetaTypeData26m_typeRegistrationFailures(
+    QQmlMetaTypeData *self) {
+  return self->m_typeRegistrationFailures;
+}
+
+//  writes the data member QStringList *
+//      QQmlMetaTypeData::m_typeRegistrationFailures
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlMetaTypeData26m_typeRegistrationFailures(
+    QQmlMetaTypeData *self,
+    QStringList *value) {
+  self->m_typeRegistrationFailures = value;
+}

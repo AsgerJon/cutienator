@@ -38,6 +38,111 @@
     ],
     "ritual_own_ZNK28QBasicPlatformVulkanInstance7isValidEv": [
       "bool", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance8m_vkInst": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance8m_vkInst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance23m_vkGetInstanceProcAddr": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance23m_vkGetInstanceProcAddr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance26m_getPhysDevSurfaceSupport": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance26m_getPhysDevSurfaceSupport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance16m_destroySurface": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance16m_destroySurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance12m_ownsVkInst": [
+      "bool", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance12m_ownsVkInst": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance21m_supportedApiVersion": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance21m_supportedApiVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance15m_enabledLayers": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance15m_enabledLayers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance19m_enabledExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance19m_enabledExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance18m_vkCreateInstance": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance18m_vkCreateInstance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance36m_vkEnumerateInstanceLayerProperties": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance36m_vkEnumerateInstanceLayerProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance40m_vkEnumerateInstanceExtensionProperties": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance40m_vkEnumerateInstanceExtensionProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance19m_vkDestroyInstance": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance19m_vkDestroyInstance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance16m_debugMessenger": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance16m_debugMessenger": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT": [
+      "address", "address"
+    ],
+    "ritual_set_28QBasicPlatformVulkanInstance33m_vkDestroyDebugUtilsMessengerEXT": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanLayer": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QVulkanInfoVector_QVulkanExtension": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__VkResult": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__VkInstance": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__PFN_vkVoidFunction": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugFilter": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter": [
+      "nothing", "address"
     ]
   }
 }

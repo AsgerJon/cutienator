@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QAbstractAnimationJob
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,8 +46,8 @@ class QAnimationJobChangeListener(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAnimationJobChangeListener that has a ritual and
   that Python can call so far, 4 names in all: 'animationFinished',
   'animationStateChanged', 'animationCurrentLoopChanged',
-  'animationCurrentTimeChanged'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'animationCurrentTimeChanged'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,9 +158,60 @@ class QAnimationJobChangeListener(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAnimationJobChangeListener:
+    """
+    Gives a new QAnimationJobChangeListener made by Qt's copy constructor: a
+    C++ QAnimationJobChangeListener of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QAnimationJobChangeListener(self)
+
+  def __deepcopy__(self, memo: dict) -> QAnimationJobChangeListener:
+    """As '__copy__': C++ copies a QAnimationJobChangeListener whole."""
+    return QAnimationJobChangeListener(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAnimationJobChangeListener::QAnimationJobChangeListener()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qanimationjobchangelistener.html
+    """
+    #  QAnimationJobChangeListener::QAnimationJobChangeListener()
+    self._noteCreation(QAnimationJobChangeListener, lambda: Rituals.call(
+        'ritual_ZN27QAnimationJobChangeListenerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAnimationJobChangeListener) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAnimationJobChangeListener::QAnimationJobChangeListener(const
+    QAnimationJobChangeListener &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qanimationjobchangelistener.html
+
+    Parameters
+    ----------
+
+    other : QAnimationJobChangeListener
+      Passed on as a value: Qt reads the C++ QAnimationJobChangeListener,
+      which stays Python's own.
+    """
+    #  QAnimationJobChangeListener::QAnimationJobChangeListener(const
+    #      QAnimationJobChangeListener &other)
+    self._noteCreation(QAnimationJobChangeListener, lambda: Rituals.call(
+        'ritual_ZN27QAnimationJobChangeListenerC1ERKS_',
+        self._valueOf(other, 'QAnimationJobChangeListener'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

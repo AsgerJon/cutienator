@@ -46,3 +46,55 @@ void ritual_ZN12QRowsRemovalD1Ev(QRowsRemoval *self) {
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  QRowsRemoval::QRowsRemoval(const QRowsRemoval &other)
+extern "C" Q_DECL_EXPORT
+QRowsRemoval *ritual_ZN12QRowsRemovalC1ERKS_(const QRowsRemoval *other) {
+  return new QRowsRemoval(*other);
+}
+
+//  reads the data member QModelIndex QRowsRemoval::parent_source
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_12QRowsRemoval13parent_source(QRowsRemoval *self) {
+  return &self->parent_source;
+}
+
+//  writes the data member QModelIndex QRowsRemoval::parent_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRowsRemoval13parent_source(
+    QRowsRemoval *self,
+    const QModelIndex *value) {
+  self->parent_source = *value;
+}
+
+//  reads the data member int QRowsRemoval::start
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QRowsRemoval5start(QRowsRemoval *self) {
+  return self->start;
+}
+
+//  writes the data member int QRowsRemoval::start
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRowsRemoval5start(QRowsRemoval *self, int value) {
+  self->start = value;
+}
+
+//  reads the data member int QRowsRemoval::end
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QRowsRemoval3end(QRowsRemoval *self) {
+  return self->end;
+}
+
+//  writes the data member int QRowsRemoval::end
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRowsRemoval3end(QRowsRemoval *self, int value) {
+  self->end = value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

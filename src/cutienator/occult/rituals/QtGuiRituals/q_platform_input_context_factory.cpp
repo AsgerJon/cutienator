@@ -49,3 +49,21 @@ void ritual_ZN28QPlatformInputContextFactoryD1Ev(
     QPlatformInputContextFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformInputContextFactory::QPlatformInputContextFactory()
+extern "C" Q_DECL_EXPORT
+QPlatformInputContextFactory *ritual_ZN28QPlatformInputContextFactoryC1Ev() {
+  return new QPlatformInputContextFactory();
+}
+
+//  QPlatformInputContextFactory::QPlatformInputContextFactory(const
+//      QPlatformInputContextFactory &other)
+extern "C" Q_DECL_EXPORT
+QPlatformInputContextFactory *ritual_ZN28QPlatformInputContextFactoryC1ERKS_(
+    const QPlatformInputContextFactory *other) {
+  return new QPlatformInputContextFactory(*other);
+}

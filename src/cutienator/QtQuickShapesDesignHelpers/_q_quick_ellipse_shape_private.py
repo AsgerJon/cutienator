@@ -14,23 +14,30 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from . import QQuickEllipseShape
 from ..QtQuick import QQuickPathArc
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from . import QQuickEllipseShape
   from ..QtGui import QVector2D
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QVector2D = WAIT['QVector2D']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
@@ -48,7 +55,10 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
   'drawInnerBeginCorner', 'drawOuterBeginCorner', 'drawOuterArcRounded',
   'drawInnerArcRounded', 'drawOuterArc', 'drawFullInnerArc',
   'drawWithInnerRadius', 'drawWithoutInnerRadius', 'updatePath'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickEllipseShapePrivate that Python can read are attributes, 6 in all:
+  'path', 'startAngle', 'sweepAngle', 'innerArcRatio', 'cornerRadius',
+  'borderMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,8 +118,10 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQuickEllipseShapePrivate::RoundedCorner that has
     a ritual and that Python can call so far, 2 names in all: 'update',
-    'reset'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    'reset'. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QQuickEllipseShapePrivate::RoundedCorner that Python can
+    read are attributes, 6 in all: 'A', 'B', 'C', 'alpha', 'radius', 'diff';
+    see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -164,6 +176,18 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickEllipseShapePrivate::RoundedCorner,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    A = Field()
+    B = Field()
+    C = Field()
+    alpha = Field()
+    radius = Field()
+    diff = Field()
 
     #  Virtual Variables
 
@@ -171,9 +195,195 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @A.GET
+    def _getA(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QQuickEllipseShapePrivate::RoundedCorner::A' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickEllipseShapePrivate::RoundedCorner. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector2D
+      #      QQuickEllipseShapePrivate::RoundedCorner::A
+      address = self.uglySide.call(
+          'ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1A',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @B.GET
+    def _getB(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QQuickEllipseShapePrivate::RoundedCorner::B' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickEllipseShapePrivate::RoundedCorner. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector2D
+      #      QQuickEllipseShapePrivate::RoundedCorner::B
+      address = self.uglySide.call(
+          'ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1B',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @C.GET
+    def _getC(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D
+      QQuickEllipseShapePrivate::RoundedCorner::C' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QQuickEllipseShapePrivate::RoundedCorner. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QVector2D
+      #      QQuickEllipseShapePrivate::RoundedCorner::C
+      address = self.uglySide.call(
+          'ritual_get_25QQuickEllipseShapePrivate13RoundedCorner1C',
+      )
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @alpha.GET
+    def _getAlpha(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickEllipseShapePrivate::RoundedCorner::alpha'.
+      """
+      #  reads the data member qreal
+      #      QQuickEllipseShapePrivate::RoundedCorner::alpha
+      return self.uglySide.call(
+          'ritual_get_25QQuickEllipseShapePrivate13RoundedCorner5alpha',
+      )
+
+    @radius.GET
+    def _getRadius(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickEllipseShapePrivate::RoundedCorner::radius'.
+      """
+      #  reads the data member qreal
+      #      QQuickEllipseShapePrivate::RoundedCorner::radius
+      return self.uglySide.call(
+          'ritual_get_25QQuickEllipseShapePrivate13RoundedCorner6radius',
+      )
+
+    @diff.GET
+    def _getDiff(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QQuickEllipseShapePrivate::RoundedCorner::diff'.
+      """
+      #  reads the data member qreal
+      #      QQuickEllipseShapePrivate::RoundedCorner::diff
+      return self.uglySide.call(
+          'ritual_get_25QQuickEllipseShapePrivate13RoundedCorner4diff',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @A.SET
+    def _setA(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QQuickEllipseShapePrivate::RoundedCorner::A'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('A', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QQuickEllipseShapePrivate::RoundedCorner::A
+      self.uglySide.call(
+          'ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1A',
+          self._valueOf(value),
+      )
+
+    @B.SET
+    def _setB(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QQuickEllipseShapePrivate::RoundedCorner::B'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('B', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QQuickEllipseShapePrivate::RoundedCorner::B
+      self.uglySide.call(
+          'ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1B',
+          self._valueOf(value),
+      )
+
+    @C.SET
+    def _setC(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D
+      QQuickEllipseShapePrivate::RoundedCorner::C'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('C', value, QVector2D)
+      #  writes the data member QVector2D
+      #      QQuickEllipseShapePrivate::RoundedCorner::C
+      self.uglySide.call(
+          'ritual_set_25QQuickEllipseShapePrivate13RoundedCorner1C',
+          self._valueOf(value),
+      )
+
+    @alpha.SET
+    def _setAlpha(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickEllipseShapePrivate::RoundedCorner::alpha'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('alpha', value, int, float)
+      #  writes the data member qreal
+      #      QQuickEllipseShapePrivate::RoundedCorner::alpha
+      self.uglySide.call(
+          'ritual_set_25QQuickEllipseShapePrivate13RoundedCorner5alpha',
+          value,
+      )
+
+    @radius.SET
+    def _setRadius(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickEllipseShapePrivate::RoundedCorner::radius'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('radius', value, int, float)
+      #  writes the data member qreal
+      #      QQuickEllipseShapePrivate::RoundedCorner::radius
+      self.uglySide.call(
+          'ritual_set_25QQuickEllipseShapePrivate13RoundedCorner6radius',
+          value,
+      )
+
+    @diff.SET
+    def _setDiff(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QQuickEllipseShapePrivate::RoundedCorner::diff'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('diff', value, int, float)
+      #  writes the data member qreal
+      #      QQuickEllipseShapePrivate::RoundedCorner::diff
+      self.uglySide.call(
+          'ritual_set_25QQuickEllipseShapePrivate13RoundedCorner4diff',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,9 +393,66 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RoundedCorner:
+      """
+      Gives a new QQuickEllipseShapePrivate::RoundedCorner made by Qt's copy
+      constructor: a C++ QQuickEllipseShapePrivate::RoundedCorner of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQuickEllipseShapePrivate.RoundedCorner(self)
+
+    def __deepcopy__(self, memo: dict) -> RoundedCorner:
+      """As '__copy__': C++ copies a QQuickEllipseShapePrivate::RoundedCorner whole."""
+      return QQuickEllipseShapePrivate.RoundedCorner(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickellipseshapeprivate-roundedcorner.html
+      """
+      #  QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner()
+      self._noteCreation(
+          QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.call(
+              'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickEllipseShapePrivate.RoundedCorner,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner(const
+      QQuickEllipseShapePrivate::RoundedCorner &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickellipseshapeprivate-roundedcorner.html
+
+      Parameters
+      ----------
+
+      other : QQuickEllipseShapePrivate.RoundedCorner
+        Passed on as a value: Qt reads the C++
+        QQuickEllipseShapePrivate::RoundedCorner, which stays Python's own.
+      """
+      #  QQuickEllipseShapePrivate::RoundedCorner::RoundedCorner(const
+      #      QQuickEllipseShapePrivate::RoundedCorner &other)
+      self._noteCreation(
+          QQuickEllipseShapePrivate.RoundedCorner, lambda: Rituals.call(
+              'ritual_ZN25QQuickEllipseShapePrivate13RoundedCornerC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,9 +553,8 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QQuickEllipseShapePrivate::RoundedCornerArray that
-    has a ritual and that Python can call so far, 1 name in all: 'reset'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    has a ritual and that Python can call so far, 1 name in all: 'reset'. It
+    can be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -362,9 +628,69 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> RoundedCornerArray:
+      """
+      Gives a new QQuickEllipseShapePrivate::RoundedCornerArray made by Qt's
+      copy constructor: a C++ QQuickEllipseShapePrivate::RoundedCornerArray
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QQuickEllipseShapePrivate.RoundedCornerArray(self)
+
+    def __deepcopy__(self, memo: dict) -> RoundedCornerArray:
+      """As '__copy__': C++ copies a QQuickEllipseShapePrivate::RoundedCornerArray whole."""
+      return QQuickEllipseShapePrivate.RoundedCornerArray(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickEllipseShapePrivate::RoundedCornerArray::RoundedCornerArray()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickellipseshapeprivate-roundedcornerarray.html
+      """
+      #  QQuickEllipseShapePrivate::RoundedCornerArray::RoundedCornerArray()
+      self._noteCreation(
+          QQuickEllipseShapePrivate.RoundedCornerArray, lambda: Rituals.call(
+              'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuickEllipseShapePrivate.RoundedCornerArray,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickEllipseShapePrivate::RoundedCornerArray::RoundedCornerArray(
+      const QQuickEllipseShapePrivate::RoundedCornerArray &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickellipseshapeprivate-roundedcornerarray.html
+
+      Parameters
+      ----------
+
+      other : QQuickEllipseShapePrivate.RoundedCornerArray
+        Passed on as a value: Qt reads the C++
+        QQuickEllipseShapePrivate::RoundedCornerArray, which stays Python's
+        own.
+      """
+      #  QQuickEllipseShapePrivate::RoundedCornerArray::
+      #      RoundedCornerArray(const
+      #      QQuickEllipseShapePrivate::RoundedCornerArray &other)
+      self._noteCreation(
+          QQuickEllipseShapePrivate.RoundedCornerArray, lambda: Rituals.call(
+              'ritual_ZN25QQuickEllipseShapePrivate18RoundedCornerArrayC1ER'
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -421,12 +747,89 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickEllipseShapePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  path = Field()
+  startAngle = Field()
+  sweepAngle = Field()
+  innerArcRatio = Field()
+  cornerRadius = Field()
+  borderMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @path.GET
+  def _getPath(self) -> Optional[QQuickShapePath]:
+    """
+    Reads Qt's data member 'QQuickShapePath *
+    QQuickEllipseShapePrivate::path'.
+    """
+    #  reads the data member QQuickShapePath *
+    #      QQuickEllipseShapePrivate::path
+    address = self.uglySide.call(
+        'ritual_get_25QQuickEllipseShapePrivate4path',
+    )
+    from ..QtQuickShapes import QQuickShapePath
+    return QQuickShapePath._cuteAt(address)
+
+  @startAngle.GET
+  def _getStartAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickEllipseShapePrivate::startAngle'.
+    """
+    #  reads the data member qreal QQuickEllipseShapePrivate::startAngle
+    return self.uglySide.call(
+        'ritual_get_25QQuickEllipseShapePrivate10startAngle',
+    )
+
+  @sweepAngle.GET
+  def _getSweepAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickEllipseShapePrivate::sweepAngle'.
+    """
+    #  reads the data member qreal QQuickEllipseShapePrivate::sweepAngle
+    return self.uglySide.call(
+        'ritual_get_25QQuickEllipseShapePrivate10sweepAngle',
+    )
+
+  @innerArcRatio.GET
+  def _getInnerArcRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickEllipseShapePrivate::innerArcRatio'.
+    """
+    #  reads the data member qreal QQuickEllipseShapePrivate::innerArcRatio
+    return self.uglySide.call(
+        'ritual_get_25QQuickEllipseShapePrivate13innerArcRatio',
+    )
+
+  @cornerRadius.GET
+  def _getCornerRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickEllipseShapePrivate::cornerRadius'.
+    """
+    #  reads the data member qreal QQuickEllipseShapePrivate::cornerRadius
+    return self.uglySide.call(
+        'ritual_get_25QQuickEllipseShapePrivate12cornerRadius',
+    )
+
+  @borderMode.GET
+  def _getBorderMode(self) -> QQuickEllipseShape.BorderMode:
+    """
+    Reads Qt's data member 'QQuickEllipseShape::BorderMode
+    QQuickEllipseShapePrivate::borderMode'.
+    """
+    #  reads the data member QQuickEllipseShape::BorderMode
+    #      QQuickEllipseShapePrivate::borderMode
+    return QQuickEllipseShape.BorderMode(self.uglySide.call(
+        'ritual_get_25QQuickEllipseShapePrivate10borderMode',
+    ))
 
   def getBorderOffset(self) -> float:
     """
@@ -443,6 +846,90 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @path.SET
+  def _setPath(self, value: QQuickShapePath) -> None:
+    """
+    Writes Qt's data member 'QQuickShapePath *
+    QQuickEllipseShapePrivate::path'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuickShapes import QQuickShapePath
+    if not isinstance(value, (QQuickShapePath, NoneType)):
+      raise TypeException('path', value, QQuickShapePath, NoneType)
+    #  writes the data member QQuickShapePath *
+    #      QQuickEllipseShapePrivate::path
+    self.uglySide.call(
+        'ritual_set_25QQuickEllipseShapePrivate4path',
+        self._addressOf(value),
+    )
+
+  @startAngle.SET
+  def _setStartAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickEllipseShapePrivate::startAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('startAngle', value, int, float)
+    #  writes the data member qreal QQuickEllipseShapePrivate::startAngle
+    self.uglySide.call(
+        'ritual_set_25QQuickEllipseShapePrivate10startAngle', value,
+    )
+
+  @sweepAngle.SET
+  def _setSweepAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickEllipseShapePrivate::sweepAngle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('sweepAngle', value, int, float)
+    #  writes the data member qreal QQuickEllipseShapePrivate::sweepAngle
+    self.uglySide.call(
+        'ritual_set_25QQuickEllipseShapePrivate10sweepAngle', value,
+    )
+
+  @innerArcRatio.SET
+  def _setInnerArcRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickEllipseShapePrivate::innerArcRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('innerArcRatio', value, int, float)
+    #  writes the data member qreal QQuickEllipseShapePrivate::innerArcRatio
+    self.uglySide.call(
+        'ritual_set_25QQuickEllipseShapePrivate13innerArcRatio', value,
+    )
+
+  @cornerRadius.SET
+  def _setCornerRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickEllipseShapePrivate::cornerRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('cornerRadius', value, int, float)
+    #  writes the data member qreal QQuickEllipseShapePrivate::cornerRadius
+    self.uglySide.call(
+        'ritual_set_25QQuickEllipseShapePrivate12cornerRadius', value,
+    )
+
+  @borderMode.SET
+  def _setBorderMode(self, value: QQuickEllipseShape.BorderMode) -> None:
+    """
+    Writes Qt's data member 'QQuickEllipseShape::BorderMode
+    QQuickEllipseShapePrivate::borderMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickEllipseShape.BorderMode):
+      raise TypeException('borderMode', value, QQuickEllipseShape.BorderMode)
+    #  writes the data member QQuickEllipseShape::BorderMode
+    #      QQuickEllipseShapePrivate::borderMode
+    self.uglySide.call(
+        'ritual_set_25QQuickEllipseShapePrivate10borderMode', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -509,7 +996,6 @@ class QQuickEllipseShapePrivate(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN25QQuickEllipseShapePrivate6q_funcEv',
     )
-    from . import QQuickEllipseShape
     return QQuickEllipseShape._cuteAt(address)
 
   @overload(QVector2D)

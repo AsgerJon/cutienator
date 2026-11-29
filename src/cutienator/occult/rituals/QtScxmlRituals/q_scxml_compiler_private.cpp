@@ -621,3 +621,103 @@ bool ritual_ZNK21QScxmlCompilerPrivate11hasPreviousEv(
     const QScxmlCompilerPrivate *self) {
   return self->hasPrevious();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QScxmlCompilerPrivate::m_fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QScxmlCompilerPrivate10m_fileName(
+    QScxmlCompilerPrivate *self) {
+  return new QString(self->m_fileName);
+}
+
+//  writes the data member QString QScxmlCompilerPrivate::m_fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate10m_fileName(
+    QScxmlCompilerPrivate *self,
+    const QString *value) {
+  self->m_fileName = *value;
+}
+
+//  reads the data member DocumentModel::StateContainer *
+//      QScxmlCompilerPrivate::m_currentState
+extern "C" Q_DECL_EXPORT
+DocumentModel::StateContainer *ritual_get_21QScxmlCompilerPrivate14m_currentState(
+    QScxmlCompilerPrivate *self) {
+  return self->m_currentState;
+}
+
+//  writes the data member DocumentModel::StateContainer *
+//      QScxmlCompilerPrivate::m_currentState
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate14m_currentState(
+    QScxmlCompilerPrivate *self,
+    DocumentModel::StateContainer *value) {
+  self->m_currentState = value;
+}
+
+//  reads the data member DefaultLoader
+//      QScxmlCompilerPrivate::m_defaultLoader
+extern "C" Q_DECL_EXPORT
+QScxmlCompilerPrivate::DefaultLoader *ritual_get_21QScxmlCompilerPrivate15m_defaultLoader(
+    QScxmlCompilerPrivate *self) {
+  return &self->m_defaultLoader;
+}
+
+//  writes the data member DefaultLoader
+//      QScxmlCompilerPrivate::m_defaultLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate15m_defaultLoader(
+    QScxmlCompilerPrivate *self,
+    const QScxmlCompilerPrivate::DefaultLoader *value) {
+  self->m_defaultLoader = *value;
+}
+
+//  reads the data member QScxmlCompiler::Loader *
+//      QScxmlCompilerPrivate::m_loader
+extern "C" Q_DECL_EXPORT
+QScxmlCompiler::Loader *ritual_get_21QScxmlCompilerPrivate8m_loader(
+    QScxmlCompilerPrivate *self) {
+  return self->m_loader;
+}
+
+//  writes the data member QScxmlCompiler::Loader *
+//      QScxmlCompilerPrivate::m_loader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate8m_loader(
+    QScxmlCompilerPrivate *self,
+    QScxmlCompiler::Loader *value) {
+  self->m_loader = value;
+}
+
+//  reads the data member QXmlStreamReader * QScxmlCompilerPrivate::m_reader
+extern "C" Q_DECL_EXPORT
+QXmlStreamReader *ritual_get_21QScxmlCompilerPrivate8m_reader(
+    QScxmlCompilerPrivate *self) {
+  return self->m_reader;
+}
+
+//  writes the data member QXmlStreamReader * QScxmlCompilerPrivate::m_reader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate8m_reader(
+    QScxmlCompilerPrivate *self,
+    QXmlStreamReader *value) {
+  self->m_reader = value;
+}
+
+//  reads the data member QList<QScxmlError> QScxmlCompilerPrivate::m_errors
+extern "C" Q_DECL_EXPORT
+QList<QScxmlError> *ritual_get_21QScxmlCompilerPrivate8m_errors(
+    QScxmlCompilerPrivate *self) {
+  return &self->m_errors;
+}
+
+//  writes the data member QList<QScxmlError> QScxmlCompilerPrivate::m_errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QScxmlCompilerPrivate8m_errors(
+    QScxmlCompilerPrivate *self,
+    const QList<QScxmlError> *value) {
+  self->m_errors = *value;
+}

@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN19QQmlPropertyPrivate13ResolvedAliasD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1Ev": ["address"],
+    "ritual_ZN19QQmlPropertyPrivate13ResolvedAliasC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyPrivate13ResolvedAlias12targetObject": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlPropertyPrivate13ResolvedAlias12targetObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyPrivate13ResolvedAlias11targetIndex": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlPropertyPrivate13ResolvedAlias11targetIndex": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from . import QQuick3DObject, QQuick3DPropertyChangedTracker
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -71,7 +73,12 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   'stencilClearValueChanged', 'renderTargetFlagsChanged',
   'updateSpatialNode', 'itemChange', 'markTrackedPropertyDirty',
   'onMaterialDestroyed', 'onCommandChanged', 'updateSceneManager'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DRenderPass that Python can read are attributes, 11 in all:
+  'm_dirtyAttributes', 'm_commands', 'm_clearColor', 'm_materialMode',
+  'm_overrideMaterial', 'm_overrideMaterialRefed', 'm_augmentShader',
+  'm_passMode', 'm_depthClearValue', 'm_stencilClearValue',
+  'm_renderTargetFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -239,12 +246,163 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DRenderPass, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirtyAttributes = Field()
+  m_commands = Field()
+  m_clearColor = Field()
+  m_materialMode = Field()
+  m_overrideMaterial = Field()
+  m_overrideMaterialRefed = Field()
+  m_augmentShader = Field()
+  m_passMode = Field()
+  m_depthClearValue = Field()
+  m_stencilClearValue = Field()
+  m_renderTargetFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.GET
+  def _getM_dirtyAttributes(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuick3DRenderPass::m_dirtyAttributes'.
+    """
+    #  reads the data member quint32 QQuick3DRenderPass::m_dirtyAttributes
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass17m_dirtyAttributes',
+    )
+
+  @m_commands.GET
+  def _getM_commands(self) -> QList[QQuick3DShaderUtilsRenderCommand]:
+    """
+    Reads Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DRenderPass::m_commands' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuick3DRenderPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DRenderPass::m_commands
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass10m_commands',
+    )
+    from . import QQuick3DShaderUtilsRenderCommand
+    return QList[QQuick3DShaderUtilsRenderCommand]._cuteInside(address, self)
+
+  @m_clearColor.GET
+  def _getM_clearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuick3DRenderPass::m_clearColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DRenderPass. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QQuick3DRenderPass::m_clearColor
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass12m_clearColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_materialMode.GET
+  def _getM_materialMode(self) -> MaterialModes:
+    """
+    Reads Qt's data member 'QQuick3DRenderPass::MaterialModes
+    QQuick3DRenderPass::m_materialMode'.
+    """
+    #  reads the data member MaterialModes QQuick3DRenderPass::m_materialMode
+    return QQuick3DRenderPass.MaterialModes(self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass14m_materialMode',
+    ))
+
+  @m_overrideMaterial.GET
+  def _getM_overrideMaterial(self) -> Optional[QQuick3DMaterial]:
+    """
+    Reads Qt's data member 'QQuick3DMaterial *
+    QQuick3DRenderPass::m_overrideMaterial'.
+    """
+    #  reads the data member QQuick3DMaterial *
+    #      QQuick3DRenderPass::m_overrideMaterial
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass18m_overrideMaterial',
+    )
+    from . import QQuick3DMaterial
+    return QQuick3DMaterial._cuteAt(address)
+
+  @m_overrideMaterialRefed.GET
+  def _getM_overrideMaterialRefed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DRenderPass::m_overrideMaterialRefed'.
+    """
+    #  reads the data member bool QQuick3DRenderPass::m_overrideMaterialRefed
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass23m_overrideMaterialRefed',
+    )
+
+  @m_augmentShader.GET
+  def _getM_augmentShader(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DRenderPass::m_augmentShader' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DRenderPass. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl QQuick3DRenderPass::m_augmentShader
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass15m_augmentShader',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_passMode.GET
+  def _getM_passMode(self) -> PassMode:
+    """
+    Reads Qt's data member 'QQuick3DRenderPass::PassMode
+    QQuick3DRenderPass::m_passMode'.
+    """
+    #  reads the data member PassMode QQuick3DRenderPass::m_passMode
+    return QQuick3DRenderPass.PassMode(self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass10m_passMode',
+    ))
+
+  @m_depthClearValue.GET
+  def _getM_depthClearValue(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DRenderPass::m_depthClearValue'.
+    """
+    #  reads the data member float QQuick3DRenderPass::m_depthClearValue
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass17m_depthClearValue',
+    )
+
+  @m_stencilClearValue.GET
+  def _getM_stencilClearValue(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQuick3DRenderPass::m_stencilClearValue'.
+    """
+    #  reads the data member quint32 QQuick3DRenderPass::m_stencilClearValue
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass19m_stencilClearValue',
+    )
+
+  @m_renderTargetFlags.GET
+  def _getM_renderTargetFlags(self) -> RenderTargetFlags:
+    """
+    Reads Qt's data member 'QQuick3DRenderPass::RenderTargetFlags
+    QQuick3DRenderPass::m_renderTargetFlags'.
+    """
+    #  reads the data member RenderTargetFlags
+    #      QQuick3DRenderPass::m_renderTargetFlags
+    return QQuick3DRenderPass.RenderTargetFlags(self.uglySide.call(
+        'ritual_get_18QQuick3DRenderPass19m_renderTargetFlags',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -411,6 +569,177 @@ class QQuick3DRenderPass(QQuick3DObject, QQuick3DPropertyChangedTracker):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirtyAttributes.SET
+  def _setM_dirtyAttributes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQuick3DRenderPass::m_dirtyAttributes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirtyAttributes', value, int)
+    #  writes the data member quint32 QQuick3DRenderPass::m_dirtyAttributes
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass17m_dirtyAttributes', value,
+    )
+
+  @m_commands.SET
+  def _setM_commands(
+      self,
+      value: QList[QQuick3DShaderUtilsRenderCommand],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QQuick3DShaderUtilsRenderCommand *>
+    QQuick3DRenderPass::m_commands'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsRenderCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DShaderUtilsRenderCommand](value)
+    if not isinstance(value, QList[QQuick3DShaderUtilsRenderCommand]):
+      raise TypeException(
+          'm_commands', value, QList[QQuick3DShaderUtilsRenderCommand])
+    #  writes the data member QVector<QQuick3DShaderUtilsRenderCommand *>
+    #      QQuick3DRenderPass::m_commands
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass10m_commands', self._valueOf(value),
+    )
+
+  @m_clearColor.SET
+  def _setM_clearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuick3DRenderPass::m_clearColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_clearColor', value, QColor)
+    #  writes the data member QColor QQuick3DRenderPass::m_clearColor
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass12m_clearColor',
+        self._valueOf(value),
+    )
+
+  @m_materialMode.SET
+  def _setM_materialMode(self, value: MaterialModes) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPass::MaterialModes
+    QQuick3DRenderPass::m_materialMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPass.MaterialModes):
+      raise TypeException(
+          'm_materialMode', value, QQuick3DRenderPass.MaterialModes)
+    #  writes the data member MaterialModes
+    #      QQuick3DRenderPass::m_materialMode
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass14m_materialMode', value.value,
+    )
+
+  @m_overrideMaterial.SET
+  def _setM_overrideMaterial(self, value: QQuick3DMaterial) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMaterial *
+    QQuick3DRenderPass::m_overrideMaterial'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DMaterial
+    if not isinstance(value, (QQuick3DMaterial, NoneType)):
+      raise TypeException(
+          'm_overrideMaterial', value, QQuick3DMaterial, NoneType)
+    #  writes the data member QQuick3DMaterial *
+    #      QQuick3DRenderPass::m_overrideMaterial
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass18m_overrideMaterial',
+        self._addressOf(value),
+    )
+
+  @m_overrideMaterialRefed.SET
+  def _setM_overrideMaterialRefed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DRenderPass::m_overrideMaterialRefed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_overrideMaterialRefed', value, bool)
+    #  writes the data member bool
+    #      QQuick3DRenderPass::m_overrideMaterialRefed
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass23m_overrideMaterialRefed', value,
+    )
+
+  @m_augmentShader.SET
+  def _setM_augmentShader(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DRenderPass::m_augmentShader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_augmentShader', value, QUrl)
+    #  writes the data member QUrl QQuick3DRenderPass::m_augmentShader
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass15m_augmentShader',
+        self._valueOf(value),
+    )
+
+  @m_passMode.SET
+  def _setM_passMode(self, value: PassMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPass::PassMode
+    QQuick3DRenderPass::m_passMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPass.PassMode):
+      raise TypeException('m_passMode', value, QQuick3DRenderPass.PassMode)
+    #  writes the data member PassMode QQuick3DRenderPass::m_passMode
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass10m_passMode', value.value,
+    )
+
+  @m_depthClearValue.SET
+  def _setM_depthClearValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DRenderPass::m_depthClearValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_depthClearValue', value, int, float)
+    #  writes the data member float QQuick3DRenderPass::m_depthClearValue
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass17m_depthClearValue', value,
+    )
+
+  @m_stencilClearValue.SET
+  def _setM_stencilClearValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QQuick3DRenderPass::m_stencilClearValue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stencilClearValue', value, int)
+    #  writes the data member quint32 QQuick3DRenderPass::m_stencilClearValue
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass19m_stencilClearValue', value,
+    )
+
+  @m_renderTargetFlags.SET
+  def _setM_renderTargetFlags(self, value: RenderTargetFlags) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderPass::RenderTargetFlags
+    QQuick3DRenderPass::m_renderTargetFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DRenderPass.RenderTargetFlags):
+      raise TypeException(
+          'm_renderTargetFlags', value, QQuick3DRenderPass.RenderTargetFlags)
+    #  writes the data member RenderTargetFlags
+    #      QQuick3DRenderPass::m_renderTargetFlags
+    self.uglySide.call(
+        'ritual_set_18QQuick3DRenderPass19m_renderTargetFlags', value.value,
+    )
 
   @overload(QColor)
   def setClearColor(self, newClearColor: QColor) -> None:

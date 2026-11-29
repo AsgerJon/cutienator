@@ -105,3 +105,75 @@ QStringView *ritual_ZN6QQmlJS6Engine12newStringRefEPK5QChari(
     int size) {
   return new QStringView(self->newStringRef(chars, size));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlJS::Engine::Engine()
+extern "C" Q_DECL_EXPORT
+QQmlJS::Engine *ritual_ZN6QQmlJS6EngineC1Ev() {
+  return new QQmlJS::Engine();
+}
+
+//  reads the data member Directives * QQmlJS::Engine::_directives
+extern "C" Q_DECL_EXPORT
+QQmlJS::Directives *ritual_get_6QQmlJS6Engine11_directives(
+    QQmlJS::Engine *self) {
+  return self->_directives;
+}
+
+//  writes the data member Directives * QQmlJS::Engine::_directives
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Engine11_directives(
+    QQmlJS::Engine *self,
+    QQmlJS::Directives *value) {
+  self->_directives = value;
+}
+
+//  reads the data member QList<SourceLocation> QQmlJS::Engine::_comments
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::SourceLocation> *ritual_get_6QQmlJS6Engine9_comments(
+    QQmlJS::Engine *self) {
+  return &self->_comments;
+}
+
+//  writes the data member QList<SourceLocation> QQmlJS::Engine::_comments
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Engine9_comments(
+    QQmlJS::Engine *self,
+    const QList<QQmlJS::SourceLocation> *value) {
+  self->_comments = *value;
+}
+
+//  reads the data member QStringList QQmlJS::Engine::_extraCode
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_6QQmlJS6Engine10_extraCode(QQmlJS::Engine *self) {
+  return &self->_extraCode;
+}
+
+//  writes the data member QStringList QQmlJS::Engine::_extraCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Engine10_extraCode(
+    QQmlJS::Engine *self,
+    const QList<QString> *value) {
+  self->_extraCode = *value;
+}
+
+//  reads the data member QString QQmlJS::Engine::_code
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS6Engine5_code(QQmlJS::Engine *self) {
+  return new QString(self->_code);
+}
+
+//  writes the data member QString QQmlJS::Engine::_code
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Engine5_code(
+    QQmlJS::Engine *self,
+    const QString *value) {
+  self->_code = *value;
+}

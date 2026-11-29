@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -30,7 +31,7 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQmlTriviallyDestructibleDebuggingEnabler yet. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +106,18 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlTriviallyDestructibleDebuggingEnabler:
+    """
+    Gives a new QQmlTriviallyDestructibleDebuggingEnabler made by Qt's copy
+    constructor: a C++ QQmlTriviallyDestructibleDebuggingEnabler of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QQmlTriviallyDestructibleDebuggingEnabler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlTriviallyDestructibleDebuggingEnabler:
+    """As '__copy__': C++ copies a QQmlTriviallyDestructibleDebuggingEnabler whole."""
+    return QQmlTriviallyDestructibleDebuggingEnabler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +147,38 @@ class QQmlTriviallyDestructibleDebuggingEnabler(CuteMixin, metaclass=MetaCute):
             'ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEna'
             'blerC1Eb',
             printWarning,
+        ))
+
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QQmlTriviallyDestructibleDebuggingEnabler,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlTriviallyDestructibleDebuggingEnabler::
+    QQmlTriviallyDestructibleDebuggingEnabler(const
+    QQmlTriviallyDestructibleDebuggingEnabler &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltriviallydestructibledebuggingenabler.html
+
+    Parameters
+    ----------
+
+    other : QQmlTriviallyDestructibleDebuggingEnabler
+      Passed on as a value: Qt reads the C++
+      QQmlTriviallyDestructibleDebuggingEnabler, which stays Python's own.
+    """
+    #  QQmlTriviallyDestructibleDebuggingEnabler::
+    #      QQmlTriviallyDestructibleDebuggingEnabler(const
+    #      QQmlTriviallyDestructibleDebuggingEnabler &other)
+    self._noteCreation(
+        QQmlTriviallyDestructibleDebuggingEnabler, lambda: Rituals.call(
+            'ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEna'
+            'blerC1ERKS0_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

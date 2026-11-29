@@ -19,3 +19,30 @@ void ritual_ZN26QIRProximityReadingPrivateD1Ev(
     QIRProximityReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QIRProximityReadingPrivate::QIRProximityReadingPrivate(const
+//      QIRProximityReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QIRProximityReadingPrivate *ritual_ZN26QIRProximityReadingPrivateC1ERKS_(
+    const QIRProximityReadingPrivate *other) {
+  return new QIRProximityReadingPrivate(*other);
+}
+
+//  reads the data member qreal QIRProximityReadingPrivate::reflectance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QIRProximityReadingPrivate11reflectance(
+    QIRProximityReadingPrivate *self) {
+  return self->reflectance;
+}
+
+//  writes the data member qreal QIRProximityReadingPrivate::reflectance
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIRProximityReadingPrivate11reflectance(
+    QIRProximityReadingPrivate *self,
+    qreal value) {
+  self->reflectance = value;
+}

@@ -6,6 +6,24 @@
   ],
   "sigils": {
     "ritual_ZNK18QTextureGlyphCache5Coord6isNullEv": ["bool", "address"],
-    "ritual_ZN18QTextureGlyphCache5CoordD1Ev": ["nothing", "address"]
+    "ritual_ZN18QTextureGlyphCache5CoordD1Ev": ["nothing", "address"],
+    "ritual_ZN18QTextureGlyphCache5CoordC1Ev": ["address"],
+    "ritual_ZN18QTextureGlyphCache5CoordC1ERKS0_": ["address", "address"],
+    "ritual_get_18QTextureGlyphCache5Coord1x": ["int", "address"],
+    "ritual_set_18QTextureGlyphCache5Coord1x": ["nothing", "address", "int"],
+    "ritual_get_18QTextureGlyphCache5Coord1y": ["int", "address"],
+    "ritual_set_18QTextureGlyphCache5Coord1y": ["nothing", "address", "int"],
+    "ritual_get_18QTextureGlyphCache5Coord1w": ["int", "address"],
+    "ritual_set_18QTextureGlyphCache5Coord1w": ["nothing", "address", "int"],
+    "ritual_get_18QTextureGlyphCache5Coord1h": ["int", "address"],
+    "ritual_set_18QTextureGlyphCache5Coord1h": ["nothing", "address", "int"],
+    "ritual_get_18QTextureGlyphCache5Coord9baseLineX": ["int", "address"],
+    "ritual_set_18QTextureGlyphCache5Coord9baseLineX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QTextureGlyphCache5Coord9baseLineY": ["int", "address"],
+    "ritual_set_18QTextureGlyphCache5Coord9baseLineY": [
+      "nothing", "address", "int"
+    ]
   }
 }

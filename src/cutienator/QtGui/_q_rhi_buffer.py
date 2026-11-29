@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +49,9 @@ class QRhiBuffer(QRhiResource):
   call so far, 10 names in all: 'resourceType', 'type', 'setType', 'usage',
   'setUsage', 'size', 'setSize', 'create', 'nativeBuffer',
   'endFullDynamicBufferUpdateForCurrentFrame'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QRhiBuffer that Python can
+  read are attributes, 3 in all: 'm_type', 'm_usage', 'm_size'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,8 +116,10 @@ class QRhiBuffer(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiBuffer::NativeBuffer yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QRhiBuffer::NativeBuffer yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiBuffer::NativeBuffer that Python can read are attributes, 1 in all:
+    'slotCount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -157,6 +164,13 @@ class QRhiBuffer(QRhiResource):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiBuffer::NativeBuffer, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    slotCount = Field()
 
     #  Virtual Variables
 
@@ -164,9 +178,32 @@ class QRhiBuffer(QRhiResource):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @slotCount.GET
+    def _getSlotCount(self) -> int:
+      """
+      Reads Qt's data member 'int QRhiBuffer::NativeBuffer::slotCount'.
+      """
+      #  reads the data member int QRhiBuffer::NativeBuffer::slotCount
+      return self.uglySide.call(
+          'ritual_get_10QRhiBuffer12NativeBuffer9slotCount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @slotCount.SET
+    def _setSlotCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QRhiBuffer::NativeBuffer::slotCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('slotCount', value, int)
+      #  writes the data member int QRhiBuffer::NativeBuffer::slotCount
+      self.uglySide.call(
+          'ritual_set_10QRhiBuffer12NativeBuffer9slotCount', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +213,60 @@ class QRhiBuffer(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NativeBuffer:
+      """
+      Gives a new QRhiBuffer::NativeBuffer made by Qt's copy constructor: a
+      C++ QRhiBuffer::NativeBuffer of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QRhiBuffer.NativeBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeBuffer:
+      """As '__copy__': C++ copies a QRhiBuffer::NativeBuffer whole."""
+      return QRhiBuffer.NativeBuffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiBuffer::NativeBuffer::NativeBuffer()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhibuffer-nativebuffer.html#NativeBuffer
+      """
+      #  QRhiBuffer::NativeBuffer::NativeBuffer()
+      self._noteCreation(QRhiBuffer.NativeBuffer, lambda: Rituals.call(
+          'ritual_ZN10QRhiBuffer12NativeBufferC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiBuffer.NativeBuffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiBuffer::NativeBuffer::NativeBuffer(const QRhiBuffer::NativeBuffer
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhibuffer-nativebuffer.html#NativeBuffer
+
+      Parameters
+      ----------
+
+      other : QRhiBuffer.NativeBuffer
+        Passed on as a value: Qt reads the C++ QRhiBuffer::NativeBuffer,
+        which stays Python's own.
+      """
+      #  QRhiBuffer::NativeBuffer::NativeBuffer(const
+      #      QRhiBuffer::NativeBuffer &other)
+      self._noteCreation(QRhiBuffer.NativeBuffer, lambda: Rituals.call(
+          'ritual_ZN10QRhiBuffer12NativeBufferC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,12 +346,48 @@ class QRhiBuffer(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiBuffer, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
+  m_usage = Field()
+  m_size = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QRhiBuffer::Type QRhiBuffer::m_type'.
+    """
+    #  reads the data member Type QRhiBuffer::m_type
+    return QRhiBuffer.Type(self.uglySide.call(
+        'ritual_get_10QRhiBuffer6m_type',
+    ))
+
+  @m_usage.GET
+  def _getM_usage(self) -> UsageFlags:
+    """
+    Reads Qt's data member 'QRhiBuffer::UsageFlags QRhiBuffer::m_usage'.
+    """
+    #  reads the data member UsageFlags QRhiBuffer::m_usage
+    return QRhiBuffer.UsageFlags(self.uglySide.call(
+        'ritual_get_10QRhiBuffer7m_usage',
+    ))
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QRhiBuffer::m_size'.
+    """
+    #  reads the data member quint32 QRhiBuffer::m_size
+    return self.uglySide.call('ritual_get_10QRhiBuffer6m_size')
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -332,6 +456,39 @@ class QRhiBuffer(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QRhiBuffer::Type QRhiBuffer::m_type'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiBuffer.Type):
+      raise TypeException('m_type', value, QRhiBuffer.Type)
+    #  writes the data member Type QRhiBuffer::m_type
+    self.uglySide.call('ritual_set_10QRhiBuffer6m_type', value.value)
+
+  @m_usage.SET
+  def _setM_usage(self, value: UsageFlags) -> None:
+    """
+    Writes Qt's data member 'QRhiBuffer::UsageFlags QRhiBuffer::m_usage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiBuffer.UsageFlags):
+      raise TypeException('m_usage', value, QRhiBuffer.UsageFlags)
+    #  writes the data member UsageFlags QRhiBuffer::m_usage
+    self.uglySide.call('ritual_set_10QRhiBuffer7m_usage', value.value)
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QRhiBuffer::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member quint32 QRhiBuffer::m_size
+    self.uglySide.call('ritual_set_10QRhiBuffer6m_size', value)
 
   @overload(Type)
   def setType(self, t: Type) -> None:

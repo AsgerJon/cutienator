@@ -124,3 +124,20 @@ void ritual_drop_QQmlJS_AotStats__std_optional_QQmlJS_AotStats(
     std::optional<QQmlJS::AotStats> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJS::AotStats::AotStats()
+extern "C" Q_DECL_EXPORT
+QQmlJS::AotStats *ritual_ZN6QQmlJS8AotStatsC1Ev() {
+  return new QQmlJS::AotStats();
+}
+
+//  QQmlJS::AotStats::AotStats(const QQmlJS::AotStats &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::AotStats *ritual_ZN6QQmlJS8AotStatsC1ERKS0_(
+    const QQmlJS::AotStats *other) {
+  return new QQmlJS::AotStats(*other);
+}

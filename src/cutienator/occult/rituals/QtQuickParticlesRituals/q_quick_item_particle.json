@@ -86,6 +86,56 @@
     ],
     "ritual_own_ZN18QQuickItemParticle10initializeEii": [
       "nothing", "address", "int", "int"
+    ],
+    "ritual_get_18QQuickItemParticle9m_managed": ["address", "address"],
+    "ritual_set_18QQuickItemParticle9m_managed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle6m_fade": ["bool", "address"],
+    "ritual_set_18QQuickItemParticle6m_fade": ["nothing", "address", "bool"],
+    "ritual_get_18QQuickItemParticle14m_pendingItems": ["address", "address"],
+    "ritual_set_18QQuickItemParticle14m_pendingItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle7m_lastT": ["double", "address"],
+    "ritual_set_18QQuickItemParticle7m_lastT": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QQuickItemParticle13m_activeCount": ["int", "address"],
+    "ritual_set_18QQuickItemParticle13m_activeCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickItemParticle10m_delegate": ["address", "address"],
+    "ritual_set_18QQuickItemParticle10m_delegate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle5clock": ["address", "address"],
+    "ritual_set_18QQuickItemParticle5clock": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle26m_systemRunStateConnection": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickItemParticle26m_systemRunStateConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle28m_systemPauseStateConnection": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickItemParticle28m_systemPauseStateConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle30m_systemEnabledStateConnection": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickItemParticle30m_systemEnabledStateConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickItemParticle30m_parentEnabledStateConnection": [
+      "address", "address"
+    ],
+    "ritual_set_18QQuickItemParticle30m_parentEnabledStateConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

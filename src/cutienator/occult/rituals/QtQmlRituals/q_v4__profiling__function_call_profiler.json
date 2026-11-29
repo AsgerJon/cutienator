@@ -10,6 +10,24 @@
     ],
     "ritual_ZN3QV49Profiling20FunctionCallProfilerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV49Profiling20FunctionCallProfiler8profiler": [
+      "address", "address"
+    ],
+    "ritual_set_3QV49Profiling20FunctionCallProfiler8profiler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling20FunctionCallProfiler8function": [
+      "address", "address"
+    ],
+    "ritual_set_3QV49Profiling20FunctionCallProfiler8function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV49Profiling20FunctionCallProfiler9startTime": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV49Profiling20FunctionCallProfiler9startTime": [
+      "nothing", "address", "long long"
     ]
   }
 }

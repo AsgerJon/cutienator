@@ -687,3 +687,193 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN11QSGRenderer10preprocessEv(QSGRenderer *self) {
   static_cast<OwnQSGRenderer *>(self)->OwnQSGRenderer::preprocess();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMatrix4x4 QSGRenderer::m_current_model_view_matrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_11QSGRenderer27m_current_model_view_matrix(
+    QSGRenderer *self) {
+  return &self->m_current_model_view_matrix;
+}
+
+//  writes the data member QMatrix4x4
+//      QSGRenderer::m_current_model_view_matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer27m_current_model_view_matrix(
+    QSGRenderer *self,
+    const QMatrix4x4 *value) {
+  self->m_current_model_view_matrix = *value;
+}
+
+//  reads the data member qreal QSGRenderer::m_current_opacity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QSGRenderer17m_current_opacity(QSGRenderer *self) {
+  return self->m_current_opacity;
+}
+
+//  writes the data member qreal QSGRenderer::m_current_opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer17m_current_opacity(
+    QSGRenderer *self,
+    qreal value) {
+  self->m_current_opacity = value;
+}
+
+//  reads the data member qreal QSGRenderer::m_current_determinant
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QSGRenderer21m_current_determinant(QSGRenderer *self) {
+  return self->m_current_determinant;
+}
+
+//  writes the data member qreal QSGRenderer::m_current_determinant
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer21m_current_determinant(
+    QSGRenderer *self,
+    qreal value) {
+  self->m_current_determinant = value;
+}
+
+//  reads the data member qreal QSGRenderer::m_device_pixel_ratio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QSGRenderer20m_device_pixel_ratio(QSGRenderer *self) {
+  return self->m_device_pixel_ratio;
+}
+
+//  writes the data member qreal QSGRenderer::m_device_pixel_ratio
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer20m_device_pixel_ratio(
+    QSGRenderer *self,
+    qreal value) {
+  self->m_device_pixel_ratio = value;
+}
+
+//  reads the data member QSGRenderContext * QSGRenderer::m_context
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_11QSGRenderer9m_context(QSGRenderer *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGRenderContext * QSGRenderer::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer9m_context(
+    QSGRenderer *self,
+    QSGRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QByteArray * QSGRenderer::m_current_uniform_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_11QSGRenderer22m_current_uniform_data(
+    QSGRenderer *self) {
+  return self->m_current_uniform_data;
+}
+
+//  writes the data member QByteArray * QSGRenderer::m_current_uniform_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer22m_current_uniform_data(
+    QSGRenderer *self,
+    QByteArray *value) {
+  self->m_current_uniform_data = value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QSGRenderer::m_current_resource_update_batch
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_11QSGRenderer31m_current_resource_update_batch(
+    QSGRenderer *self) {
+  return self->m_current_resource_update_batch;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QSGRenderer::m_current_resource_update_batch
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer31m_current_resource_update_batch(
+    QSGRenderer *self,
+    QRhiResourceUpdateBatch *value) {
+  self->m_current_resource_update_batch = value;
+}
+
+//  reads the data member QRhi * QSGRenderer::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_11QSGRenderer5m_rhi(QSGRenderer *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QSGRenderer::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer5m_rhi(QSGRenderer *self, QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QSGRenderTarget QSGRenderer::m_rt
+extern "C" Q_DECL_EXPORT
+QSGRenderTarget *ritual_get_11QSGRenderer4m_rt(QSGRenderer *self) {
+  return &self->m_rt;
+}
+
+//  writes the data member QSGRenderTarget QSGRenderer::m_rt
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer4m_rt(
+    QSGRenderer *self,
+    const QSGRenderTarget *value) {
+  self->m_rt = *value;
+}
+
+//  reads the data member QSGNodeUpdater * QSGRenderer::m_node_updater
+extern "C" Q_DECL_EXPORT
+QSGNodeUpdater *ritual_get_11QSGRenderer14m_node_updater(QSGRenderer *self) {
+  return self->m_node_updater;
+}
+
+//  writes the data member QSGNodeUpdater * QSGRenderer::m_node_updater
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer14m_node_updater(
+    QSGRenderer *self,
+    QSGNodeUpdater *value) {
+  self->m_node_updater = value;
+}
+
+//  reads the data member uint QSGRenderer::m_changed_emitted
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRenderer17m_changed_emitted(QSGRenderer *self) {
+  return self->m_changed_emitted;
+}
+
+//  writes the data member uint QSGRenderer::m_changed_emitted
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer17m_changed_emitted(
+    QSGRenderer *self,
+    uint value) {
+  self->m_changed_emitted = value;
+}
+
+//  reads the data member uint QSGRenderer::m_is_rendering
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRenderer14m_is_rendering(QSGRenderer *self) {
+  return self->m_is_rendering;
+}
+
+//  writes the data member uint QSGRenderer::m_is_rendering
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer14m_is_rendering(
+    QSGRenderer *self,
+    uint value) {
+  self->m_is_rendering = value;
+}
+
+//  reads the data member uint QSGRenderer::m_is_preprocessing
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QSGRenderer18m_is_preprocessing(QSGRenderer *self) {
+  return self->m_is_preprocessing;
+}
+
+//  writes the data member uint QSGRenderer::m_is_preprocessing
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSGRenderer18m_is_preprocessing(
+    QSGRenderer *self,
+    uint value) {
+  self->m_is_preprocessing = value;
+}

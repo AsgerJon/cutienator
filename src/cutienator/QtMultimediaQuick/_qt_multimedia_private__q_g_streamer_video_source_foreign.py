@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QGStreamerVideoSourceForeign(CuteMixin, metaclass=MetaCute):
@@ -33,8 +37,7 @@ class QGStreamerVideoSourceForeign(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QtMultimediaPrivate::QGStreamerVideoSourceForeign yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,7 +55,7 @@ class QGStreamerVideoSourceForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -113,9 +116,67 @@ class QGStreamerVideoSourceForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGStreamerVideoSourceForeign:
+    """
+    Gives a new QtMultimediaPrivate::QGStreamerVideoSourceForeign made by
+    Qt's copy constructor: a C++
+    QtMultimediaPrivate::QGStreamerVideoSourceForeign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QGStreamerVideoSourceForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QGStreamerVideoSourceForeign:
+    """As '__copy__': C++ copies a QtMultimediaPrivate::QGStreamerVideoSourceForeign whole."""
+    return QGStreamerVideoSourceForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QGStreamerVideoSourceForeign::
+    QGStreamerVideoSourceForeign()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qgstreamervideosourceforeign.html
+    """
+    #  QtMultimediaPrivate::QGStreamerVideoSourceForeign::
+    #      QGStreamerVideoSourceForeign()
+    self._noteCreation(QGStreamerVideoSourceForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGStreamerVideoSourceForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtMultimediaPrivate::QGStreamerVideoSourceForeign::
+    QGStreamerVideoSourceForeign(const
+    QtMultimediaPrivate::QGStreamerVideoSourceForeign &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmultimediaprivate-qgstreamervideosourceforeign.html
+
+    Parameters
+    ----------
+
+    other : QGStreamerVideoSourceForeign
+      Passed on as a value: Qt reads the C++
+      QtMultimediaPrivate::QGStreamerVideoSourceForeign, which stays Python's
+      own.
+    """
+    #  QtMultimediaPrivate::QGStreamerVideoSourceForeign::
+    #      QGStreamerVideoSourceForeign(const
+    #      QtMultimediaPrivate::QGStreamerVideoSourceForeign &other)
+    self._noteCreation(QGStreamerVideoSourceForeign, lambda: Rituals.call(
+        'ritual_ZN19QtMultimediaPrivate28QGStreamerVideoSourceForeignC1ERKS'
+        '0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

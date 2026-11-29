@@ -155,3 +155,88 @@ bool ritual_take_Qt3DInput_QAxisAccumulatorPrivate(
     void *call) {
   return static_cast<CuteQt3DInput_QAxisAccumulatorPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAxis *
+//      Qt3DInput::QAxisAccumulatorPrivate::m_sourceAxis
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAxis *ritual_get_9Qt3DInput23QAxisAccumulatorPrivate12m_sourceAxis(
+    Qt3DInput::QAxisAccumulatorPrivate *self) {
+  return self->m_sourceAxis;
+}
+
+//  writes the data member QAxis *
+//      Qt3DInput::QAxisAccumulatorPrivate::m_sourceAxis
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QAxisAccumulatorPrivate12m_sourceAxis(
+    Qt3DInput::QAxisAccumulatorPrivate *self,
+    Qt3DInput::QAxis *value) {
+  self->m_sourceAxis = value;
+}
+
+//  reads the data member QAxisAccumulator::SourceAxisType
+//      Qt3DInput::QAxisAccumulatorPrivate::m_sourceAxisType
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAxisAccumulator::SourceAxisType ritual_get_9Qt3DInput23QAxisAccumulatorPrivate16m_sourceAxisType(
+    Qt3DInput::QAxisAccumulatorPrivate *self) {
+  return self->m_sourceAxisType;
+}
+
+//  writes the data member QAxisAccumulator::SourceAxisType
+//      Qt3DInput::QAxisAccumulatorPrivate::m_sourceAxisType
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QAxisAccumulatorPrivate16m_sourceAxisType(
+    Qt3DInput::QAxisAccumulatorPrivate *self,
+    Qt3DInput::QAxisAccumulator::SourceAxisType value) {
+  self->m_sourceAxisType = value;
+}
+
+//  reads the data member float Qt3DInput::QAxisAccumulatorPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput23QAxisAccumulatorPrivate7m_scale(
+    Qt3DInput::QAxisAccumulatorPrivate *self) {
+  return self->m_scale;
+}
+
+//  writes the data member float Qt3DInput::QAxisAccumulatorPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QAxisAccumulatorPrivate7m_scale(
+    Qt3DInput::QAxisAccumulatorPrivate *self,
+    float value) {
+  self->m_scale = value;
+}
+
+//  reads the data member float Qt3DInput::QAxisAccumulatorPrivate::m_value
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput23QAxisAccumulatorPrivate7m_value(
+    Qt3DInput::QAxisAccumulatorPrivate *self) {
+  return self->m_value;
+}
+
+//  writes the data member float Qt3DInput::QAxisAccumulatorPrivate::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QAxisAccumulatorPrivate7m_value(
+    Qt3DInput::QAxisAccumulatorPrivate *self,
+    float value) {
+  self->m_value = value;
+}
+
+//  reads the data member float
+//      Qt3DInput::QAxisAccumulatorPrivate::m_velocity
+extern "C" Q_DECL_EXPORT
+float ritual_get_9Qt3DInput23QAxisAccumulatorPrivate10m_velocity(
+    Qt3DInput::QAxisAccumulatorPrivate *self) {
+  return self->m_velocity;
+}
+
+//  writes the data member float
+//      Qt3DInput::QAxisAccumulatorPrivate::m_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput23QAxisAccumulatorPrivate10m_velocity(
+    Qt3DInput::QAxisAccumulatorPrivate *self,
+    float value) {
+  self->m_velocity = value;
+}

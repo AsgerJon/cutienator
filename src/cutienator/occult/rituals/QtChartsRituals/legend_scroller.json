@@ -81,6 +81,20 @@
     ],
     "ritual_own_ZN14LegendScroller15hoverLeaveEventEP24QGraphicsSceneHoverEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14LegendScroller20m_forwardMouseEvents": ["bool", "address"],
+    "ritual_set_14LegendScroller20m_forwardMouseEvents": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14LegendScroller20m_forwardHoverEvents": ["bool", "address"],
+    "ritual_set_14LegendScroller20m_forwardHoverEvents": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14LegendScroller28m_cachedShouldShowMoveEvents": [
+      "bool", "address"
+    ],
+    "ritual_set_14LegendScroller28m_cachedShouldShowMoveEvents": [
+      "nothing", "address", "bool"
     ]
   }
 }

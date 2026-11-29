@@ -17,8 +17,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QFutureCallOutEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -46,6 +49,13 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
   - Qt's 'QFutureCallOutInterface::~QFutureCallOutInterface()': the
     destructor: Python never removes a C++ QFutureCallOutInterface.
 
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -57,6 +67,9 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFutureCallOutInterface.
+  - Each name of Qt's QFutureCallOutInterface that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +140,19 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QFutureCallOutInterface::QFutureCallOutInterface()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QFutureCallOutInterface.__init__' has no cute function yet. Qt's "
+        "'QFutureCallOutInterface::QFutureCallOutInterface()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,3 +211,17 @@ class QFutureCallOutInterface(CuteMixin, metaclass=MetaCute):
         'QFutureCallOutInterface',
         'ritual_ZN23QFutureCallOutInterface28callOutInterfaceDisconnectedEv',
     )
+
+
+#  Qt's 'QList<QFutureCallOutInterface *>': the list of
+#  QFutureCallOutInterface, which 'QList[QFutureCallOutInterface]' gives. It
+#  is made here, so that there is one as soon as there can be a
+#  QFutureCallOutInterface.
+QList.createKind(
+    QFutureCallOutInterface, 'address',
+    make='ritual_list_make_QFutureCallOutInterface_ptr',
+    add='ritual_list_add_QFutureCallOutInterface_ptr',
+    size='ritual_list_size_QFutureCallOutInterface_ptr',
+    at='ritual_list_at_QFutureCallOutInterface_ptr',
+    drop='ritual_list_drop_QFutureCallOutInterface_ptr',
+)

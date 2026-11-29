@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QAbstractPhysicalDeviceProxyPrivate(Qt3DInput.QAbstractPhysicalDevicePriva
   Every function of Qt's Qt3DInput::QAbstractPhysicalDeviceProxyPrivate that
   has a ritual and that Python can call so far, 4 names in all: 'q_func',
   'setDevice', 'resetDevice', 'setStatus'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  Qt3DInput::QAbstractPhysicalDeviceProxyPrivate that Python can read are
+  attributes, 3 in all: 'm_deviceName', 'm_status', 'm_device'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +100,15 @@ class QAbstractPhysicalDeviceProxyPrivate(Qt3DInput.QAbstractPhysicalDevicePriva
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAbstractPhysicalDeviceProxyPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_deviceName = Field()
+  m_status = Field()
+  m_device = Field()
 
   #  Virtual Variables
 
@@ -102,9 +116,110 @@ class QAbstractPhysicalDeviceProxyPrivate(Qt3DInput.QAbstractPhysicalDevicePriva
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_deviceName.GET
+  def _getM_deviceName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_deviceName'.
+    """
+    #  reads the data member QString
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_deviceName
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate12m_devi'
+        'ceName',
+    )
+
+  @m_status.GET
+  def _getM_status(
+      self,
+  ) -> Qt3DInput.QAbstractPhysicalDeviceProxy.DeviceStatus:
+    """
+    Reads Qt's data member
+    'Qt3DInput::QAbstractPhysicalDeviceProxy::DeviceStatus
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_status'.
+    """
+    #  reads the data member QAbstractPhysicalDeviceProxy::DeviceStatus
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_status
+    return Qt3DInput.QAbstractPhysicalDeviceProxy.DeviceStatus(
+        self.uglySide.call(
+            'ritual_get_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_s'
+            'tatus',
+        ))
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[Qt3DInput.QAbstractPhysicalDevice]:
+    """
+    Reads Qt's data member 'Qt3DInput::QAbstractPhysicalDevice *
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_device'.
+    """
+    #  reads the data member QAbstractPhysicalDevice *
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_device
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_devic'
+        'e',
+    )
+    return Qt3DInput.QAbstractPhysicalDevice._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_deviceName.SET
+  def _setM_deviceName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_deviceName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_deviceName', value, str)
+    #  writes the data member QString
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_deviceName
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate12m_devi'
+        'ceName',
+        value,
+    )
+
+  @m_status.SET
+  def _setM_status(
+      self,
+      value: Qt3DInput.QAbstractPhysicalDeviceProxy.DeviceStatus,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DInput::QAbstractPhysicalDeviceProxy::DeviceStatus
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_status'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DInput.QAbstractPhysicalDeviceProxy.DeviceStatus):
+      raise TypeException(
+          'm_status', value, Qt3DInput.QAbstractPhysicalDeviceProxy.DeviceStatus)
+    #  writes the data member QAbstractPhysicalDeviceProxy::DeviceStatus
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_status
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_statu'
+        's',
+        value.value,
+    )
+
+  @m_device.SET
+  def _setM_device(self, value: Qt3DInput.QAbstractPhysicalDevice) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QAbstractPhysicalDevice *
+    Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_device'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.QAbstractPhysicalDevice, NoneType)):
+      raise TypeException(
+          'm_device', value, Qt3DInput.QAbstractPhysicalDevice, NoneType)
+    #  writes the data member QAbstractPhysicalDevice *
+    #      Qt3DInput::QAbstractPhysicalDeviceProxyPrivate::m_device
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput35QAbstractPhysicalDeviceProxyPrivate8m_devic'
+        'e',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DInput.QAbstractPhysicalDevice'])
   @overload(NoneType)

@@ -95,3 +95,77 @@ QXmlStreamPrivateTagStack::Tag *ritual_ZN25QXmlStreamPrivateTagStack13tagStack_p
 }
 
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+
+//  reads the data member QString
+//      QXmlStreamPrivateTagStack::tagStackStringStorage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QXmlStreamPrivateTagStack21tagStackStringStorage(
+    QXmlStreamPrivateTagStack *self) {
+  return new QString(self->tagStackStringStorage);
+}
+
+//  writes the data member QString
+//      QXmlStreamPrivateTagStack::tagStackStringStorage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QXmlStreamPrivateTagStack21tagStackStringStorage(
+    QXmlStreamPrivateTagStack *self,
+    const QString *value) {
+  self->tagStackStringStorage = *value;
+}
+
+//  reads the data member qsizetype
+//      QXmlStreamPrivateTagStack::tagStackStringStorageSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_25QXmlStreamPrivateTagStack25tagStackStringStorageSize(
+    QXmlStreamPrivateTagStack *self) {
+  return self->tagStackStringStorageSize;
+}
+
+//  writes the data member qsizetype
+//      QXmlStreamPrivateTagStack::tagStackStringStorageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QXmlStreamPrivateTagStack25tagStackStringStorageSize(
+    QXmlStreamPrivateTagStack *self,
+    qsizetype value) {
+  self->tagStackStringStorageSize = value;
+}
+
+//  reads the data member qsizetype
+//      QXmlStreamPrivateTagStack::initialTagStackStringStorageSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_25QXmlStreamPrivateTagStack32initialTagStackStringStorageSize(
+    QXmlStreamPrivateTagStack *self) {
+  return self->initialTagStackStringStorageSize;
+}
+
+//  writes the data member qsizetype
+//      QXmlStreamPrivateTagStack::initialTagStackStringStorageSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QXmlStreamPrivateTagStack32initialTagStackStringStorageSize(
+    QXmlStreamPrivateTagStack *self,
+    qsizetype value) {
+  self->initialTagStackStringStorageSize = value;
+}
+
+//  reads the data member bool QXmlStreamPrivateTagStack::tagsDone
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QXmlStreamPrivateTagStack8tagsDone(
+    QXmlStreamPrivateTagStack *self) {
+  return self->tagsDone;
+}
+
+//  writes the data member bool QXmlStreamPrivateTagStack::tagsDone
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QXmlStreamPrivateTagStack8tagsDone(
+    QXmlStreamPrivateTagStack *self,
+    bool value) {
+  self->tagsDone = value;
+}
+
+#endif  // QT_CONFIG(xmlstream)

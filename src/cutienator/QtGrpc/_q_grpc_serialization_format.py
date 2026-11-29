@@ -152,6 +152,18 @@ class QGrpcSerializationFormat(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGrpcSerializationFormat:
+    """
+    Gives a new QGrpcSerializationFormat made by Qt's copy constructor: a C++
+    QGrpcSerializationFormat of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGrpcSerializationFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QGrpcSerializationFormat:
+    """As '__copy__': C++ copies a QGrpcSerializationFormat whole."""
+    return QGrpcSerializationFormat(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGrpcSerializationFormat) -> bool:
     """

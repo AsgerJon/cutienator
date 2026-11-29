@@ -34,6 +34,34 @@
     "ritual_ZN16QQuickWheelEvent10isAcceptedEv": ["bool", "address"],
     "ritual_ZN16QQuickWheelEvent11setAcceptedEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_get_16QQuickWheelEvent7_device": ["address", "address"],
+    "ritual_set_16QQuickWheelEvent7_device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickWheelEvent2_x": ["double", "address"],
+    "ritual_set_16QQuickWheelEvent2_x": ["nothing", "address", "double"],
+    "ritual_get_16QQuickWheelEvent2_y": ["double", "address"],
+    "ritual_set_16QQuickWheelEvent2_y": ["nothing", "address", "double"],
+    "ritual_get_16QQuickWheelEvent11_angleDelta": ["address", "address"],
+    "ritual_set_16QQuickWheelEvent11_angleDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickWheelEvent11_pixelDelta": ["address", "address"],
+    "ritual_set_16QQuickWheelEvent11_pixelDelta": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuickWheelEvent8_buttons": ["int", "address"],
+    "ritual_set_16QQuickWheelEvent8_buttons": ["nothing", "address", "int"],
+    "ritual_get_16QQuickWheelEvent10_modifiers": ["int", "address"],
+    "ritual_set_16QQuickWheelEvent10_modifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuickWheelEvent6_phase": ["int", "address"],
+    "ritual_set_16QQuickWheelEvent6_phase": ["nothing", "address", "int"],
+    "ritual_get_16QQuickWheelEvent9_inverted": ["bool", "address"],
+    "ritual_set_16QQuickWheelEvent9_inverted": ["nothing", "address", "bool"],
+    "ritual_get_16QQuickWheelEvent9_accepted": ["bool", "address"],
+    "ritual_set_16QQuickWheelEvent9_accepted": ["nothing", "address", "bool"]
   }
 }

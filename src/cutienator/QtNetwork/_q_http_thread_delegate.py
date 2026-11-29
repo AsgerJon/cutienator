@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList, QObject
@@ -70,7 +72,17 @@ class QHttpThreadDelegate(QObject):
   'preSharedKeyAuthenticationRequiredSlot',
   'synchronousAuthenticationRequiredSlot',
   'synchronousProxyAuthenticationRequiredSlot'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QHttpThreadDelegate that Python can read are attributes, 26
+  in all: 'ssl', 'httpRequest', 'downloadBufferMaximumSize',
+  'readBufferMaxSize', 'bytesEmitted', 'cacheProxy', 'transparentProxy',
+  'synchronous', 'synchronousDownloadData', 'incomingHeaders',
+  'incomingStatusCode', 'incomingReasonPhrase', 'isPipeliningUsed',
+  'isHttp2Used', 'isCompressed', 'incomingContentLength',
+  'removedContentLength', 'incomingErrorCode', 'incomingErrorDetail',
+  'http1Parameters', 'http2Parameters', 'tcpKeepAliveParameters', 'cacheKey',
+  'httpReply', 'notifiedFinished', 'synchronousRequestLoop'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +100,9 @@ class QHttpThreadDelegate(QObject):
     int a1, const QString &a2, bool a3, QSharedPointer<char> a4, qint64 a5,
     qint64 a6, bool a7, bool a8)': takes a type Python has no way to hand
     over yet.
+  - Qt's 'reads the data member QNetworkAccessCachedHttpConnection *
+    QHttpThreadDelegate::httpConnection': gives
+    'QNetworkAccessCachedHttpConnection', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -136,12 +151,369 @@ class QHttpThreadDelegate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpThreadDelegate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ssl = Field()
+  httpRequest = Field()
+  downloadBufferMaximumSize = Field()
+  readBufferMaxSize = Field()
+  bytesEmitted = Field()
+  cacheProxy = Field()
+  transparentProxy = Field()
+  synchronous = Field()
+  synchronousDownloadData = Field()
+  incomingHeaders = Field()
+  incomingStatusCode = Field()
+  incomingReasonPhrase = Field()
+  isPipeliningUsed = Field()
+  isHttp2Used = Field()
+  isCompressed = Field()
+  incomingContentLength = Field()
+  removedContentLength = Field()
+  incomingErrorCode = Field()
+  incomingErrorDetail = Field()
+  http1Parameters = Field()
+  http2Parameters = Field()
+  tcpKeepAliveParameters = Field()
+  cacheKey = Field()
+  httpReply = Field()
+  notifiedFinished = Field()
+  synchronousRequestLoop = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ssl.GET
+  def _getSsl(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpThreadDelegate::ssl'.
+    """
+    #  reads the data member bool QHttpThreadDelegate::ssl
+    return self.uglySide.call('ritual_get_19QHttpThreadDelegate3ssl')
+
+  @httpRequest.GET
+  def _getHttpRequest(self) -> QHttpNetworkRequest:
+    """
+    Reads Qt's data member 'QHttpNetworkRequest
+    QHttpThreadDelegate::httpRequest' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpNetworkRequest
+    #      QHttpThreadDelegate::httpRequest
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate11httpRequest',
+    )
+    from . import QHttpNetworkRequest
+    return QHttpNetworkRequest._cuteInside(address, self)
+
+  @downloadBufferMaximumSize.GET
+  def _getDownloadBufferMaximumSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QHttpThreadDelegate::downloadBufferMaximumSize'.
+    """
+    #  reads the data member qint64
+    #      QHttpThreadDelegate::downloadBufferMaximumSize
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate25downloadBufferMaximumSize',
+    )
+
+  @readBufferMaxSize.GET
+  def _getReadBufferMaxSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QHttpThreadDelegate::readBufferMaxSize'.
+    """
+    #  reads the data member qint64 QHttpThreadDelegate::readBufferMaxSize
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate17readBufferMaxSize',
+    )
+
+  @bytesEmitted.GET
+  def _getBytesEmitted(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QHttpThreadDelegate::bytesEmitted'.
+    """
+    #  reads the data member qint64 QHttpThreadDelegate::bytesEmitted
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate12bytesEmitted',
+    )
+
+  @cacheProxy.GET
+  def _getCacheProxy(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy QHttpThreadDelegate::cacheProxy' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpThreadDelegate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QNetworkProxy QHttpThreadDelegate::cacheProxy
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate10cacheProxy',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @transparentProxy.GET
+  def _getTransparentProxy(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy
+    QHttpThreadDelegate::transparentProxy' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNetworkProxy
+    #      QHttpThreadDelegate::transparentProxy
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate16transparentProxy',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @synchronous.GET
+  def _getSynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpThreadDelegate::synchronous'.
+    """
+    #  reads the data member bool QHttpThreadDelegate::synchronous
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate11synchronous',
+    )
+
+  @synchronousDownloadData.GET
+  def _getSynchronousDownloadData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QHttpThreadDelegate::synchronousDownloadData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QHttpThreadDelegate::synchronousDownloadData
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate23synchronousDownloadData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @incomingHeaders.GET
+  def _getIncomingHeaders(self) -> QHttpHeaders:
+    """
+    Reads Qt's data member 'QHttpHeaders
+    QHttpThreadDelegate::incomingHeaders' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpHeaders
+    #      QHttpThreadDelegate::incomingHeaders
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate15incomingHeaders',
+    )
+    from . import QHttpHeaders
+    return QHttpHeaders._cuteInside(address, self)
+
+  @incomingStatusCode.GET
+  def _getIncomingStatusCode(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpThreadDelegate::incomingStatusCode'.
+    """
+    #  reads the data member int QHttpThreadDelegate::incomingStatusCode
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate18incomingStatusCode',
+    )
+
+  @incomingReasonPhrase.GET
+  def _getIncomingReasonPhrase(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHttpThreadDelegate::incomingReasonPhrase'.
+    """
+    #  reads the data member QString
+    #      QHttpThreadDelegate::incomingReasonPhrase
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate20incomingReasonPhrase',
+    )
+
+  @isPipeliningUsed.GET
+  def _getIsPipeliningUsed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpThreadDelegate::isPipeliningUsed'.
+    """
+    #  reads the data member bool QHttpThreadDelegate::isPipeliningUsed
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate16isPipeliningUsed',
+    )
+
+  @isHttp2Used.GET
+  def _getIsHttp2Used(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpThreadDelegate::isHttp2Used'.
+    """
+    #  reads the data member bool QHttpThreadDelegate::isHttp2Used
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate11isHttp2Used',
+    )
+
+  @isCompressed.GET
+  def _getIsCompressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpThreadDelegate::isCompressed'.
+    """
+    #  reads the data member bool QHttpThreadDelegate::isCompressed
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate12isCompressed',
+    )
+
+  @incomingContentLength.GET
+  def _getIncomingContentLength(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QHttpThreadDelegate::incomingContentLength'.
+    """
+    #  reads the data member qint64
+    #      QHttpThreadDelegate::incomingContentLength
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate21incomingContentLength',
+    )
+
+  @removedContentLength.GET
+  def _getRemovedContentLength(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QHttpThreadDelegate::removedContentLength'.
+    """
+    #  reads the data member qint64 QHttpThreadDelegate::removedContentLength
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate20removedContentLength',
+    )
+
+  @incomingErrorCode.GET
+  def _getIncomingErrorCode(self) -> QNetworkReply.NetworkError:
+    """
+    Reads Qt's data member 'QNetworkReply::NetworkError
+    QHttpThreadDelegate::incomingErrorCode'.
+    """
+    #  reads the data member QNetworkReply::NetworkError
+    #      QHttpThreadDelegate::incomingErrorCode
+    return QNetworkReply.NetworkError(self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate17incomingErrorCode',
+    ))
+
+  @incomingErrorDetail.GET
+  def _getIncomingErrorDetail(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHttpThreadDelegate::incomingErrorDetail'.
+    """
+    #  reads the data member QString QHttpThreadDelegate::incomingErrorDetail
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate19incomingErrorDetail',
+    )
+
+  @http1Parameters.GET
+  def _getHttp1Parameters(self) -> QHttp1Configuration:
+    """
+    Reads Qt's data member 'QHttp1Configuration
+    QHttpThreadDelegate::http1Parameters' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttp1Configuration
+    #      QHttpThreadDelegate::http1Parameters
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate15http1Parameters',
+    )
+    from . import QHttp1Configuration
+    return QHttp1Configuration._cuteInside(address, self)
+
+  @http2Parameters.GET
+  def _getHttp2Parameters(self) -> QHttp2Configuration:
+    """
+    Reads Qt's data member 'QHttp2Configuration
+    QHttpThreadDelegate::http2Parameters' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttp2Configuration
+    #      QHttpThreadDelegate::http2Parameters
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate15http2Parameters',
+    )
+    from . import QHttp2Configuration
+    return QHttp2Configuration._cuteInside(address, self)
+
+  @tcpKeepAliveParameters.GET
+  def _getTcpKeepAliveParameters(self) -> QTcpKeepAliveConfiguration:
+    """
+    Reads Qt's data member 'QTcpKeepAliveConfiguration
+    QHttpThreadDelegate::tcpKeepAliveParameters' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QHttpThreadDelegate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTcpKeepAliveConfiguration
+    #      QHttpThreadDelegate::tcpKeepAliveParameters
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate22tcpKeepAliveParameters',
+    )
+    from . import QTcpKeepAliveConfiguration
+    return QTcpKeepAliveConfiguration._cuteInside(address, self)
+
+  @cacheKey.GET
+  def _getCacheKey(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpThreadDelegate::cacheKey' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpThreadDelegate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QHttpThreadDelegate::cacheKey
+    address = self.uglySide.call('ritual_get_19QHttpThreadDelegate8cacheKey')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @httpReply.GET
+  def _getHttpReply(self) -> Optional[QHttpNetworkReply]:
+    """
+    Reads Qt's data member 'QHttpNetworkReply *
+    QHttpThreadDelegate::httpReply'.
+    """
+    #  reads the data member QHttpNetworkReply *
+    #      QHttpThreadDelegate::httpReply
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate9httpReply',
+    )
+    from . import QHttpNetworkReply
+    return QHttpNetworkReply._cuteAt(address)
+
+  @notifiedFinished.GET
+  def _getNotifiedFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpThreadDelegate::notifiedFinished'.
+    """
+    #  reads the data member bool QHttpThreadDelegate::notifiedFinished
+    return self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate16notifiedFinished',
+    )
+
+  @synchronousRequestLoop.GET
+  def _getSynchronousRequestLoop(self) -> Optional[QEventLoop]:
+    """
+    Reads Qt's data member 'QEventLoop *
+    QHttpThreadDelegate::synchronousRequestLoop'.
+    """
+    #  reads the data member QEventLoop *
+    #      QHttpThreadDelegate::synchronousRequestLoop
+    address = self.uglySide.call(
+        'ritual_get_19QHttpThreadDelegate22synchronousRequestLoop',
+    )
+    from ..QtCore import QEventLoop
+    return QEventLoop._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -167,6 +539,397 @@ class QHttpThreadDelegate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ssl.SET
+  def _setSsl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpThreadDelegate::ssl'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ssl', value, bool)
+    #  writes the data member bool QHttpThreadDelegate::ssl
+    self.uglySide.call('ritual_set_19QHttpThreadDelegate3ssl', value)
+
+  @httpRequest.SET
+  def _setHttpRequest(self, value: QHttpNetworkRequest) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkRequest
+    QHttpThreadDelegate::httpRequest'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHttpNetworkRequest
+    if not isinstance(value, QHttpNetworkRequest):
+      raise TypeException('httpRequest', value, QHttpNetworkRequest)
+    #  writes the data member QHttpNetworkRequest
+    #      QHttpThreadDelegate::httpRequest
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate11httpRequest',
+        self._valueOf(value),
+    )
+
+  @downloadBufferMaximumSize.SET
+  def _setDownloadBufferMaximumSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QHttpThreadDelegate::downloadBufferMaximumSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('downloadBufferMaximumSize', value, int)
+    #  writes the data member qint64
+    #      QHttpThreadDelegate::downloadBufferMaximumSize
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate25downloadBufferMaximumSize', value,
+    )
+
+  @readBufferMaxSize.SET
+  def _setReadBufferMaxSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QHttpThreadDelegate::readBufferMaxSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readBufferMaxSize', value, int)
+    #  writes the data member qint64 QHttpThreadDelegate::readBufferMaxSize
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate17readBufferMaxSize', value,
+    )
+
+  @bytesEmitted.SET
+  def _setBytesEmitted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QHttpThreadDelegate::bytesEmitted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bytesEmitted', value, int)
+    #  writes the data member qint64 QHttpThreadDelegate::bytesEmitted
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate12bytesEmitted', value,
+    )
+
+  @cacheProxy.SET
+  def _setCacheProxy(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy QHttpThreadDelegate::cacheProxy'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('cacheProxy', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy QHttpThreadDelegate::cacheProxy
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate10cacheProxy', self._valueOf(value),
+    )
+
+  @transparentProxy.SET
+  def _setTransparentProxy(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QHttpThreadDelegate::transparentProxy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('transparentProxy', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QHttpThreadDelegate::transparentProxy
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate16transparentProxy',
+        self._valueOf(value),
+    )
+
+  @synchronous.SET
+  def _setSynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpThreadDelegate::synchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('synchronous', value, bool)
+    #  writes the data member bool QHttpThreadDelegate::synchronous
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate11synchronous', value,
+    )
+
+  @synchronousDownloadData.SET
+  def _setSynchronousDownloadData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QHttpThreadDelegate::synchronousDownloadData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('synchronousDownloadData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QHttpThreadDelegate::synchronousDownloadData
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate23synchronousDownloadData',
+        self._valueOf(value),
+    )
+
+  @incomingHeaders.SET
+  def _setIncomingHeaders(self, value: QHttpHeaders) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaders
+    QHttpThreadDelegate::incomingHeaders'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttpHeaders
+    if not isinstance(value, QHttpHeaders):
+      raise TypeException('incomingHeaders', value, QHttpHeaders)
+    #  writes the data member QHttpHeaders
+    #      QHttpThreadDelegate::incomingHeaders
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate15incomingHeaders',
+        self._valueOf(value),
+    )
+
+  @incomingStatusCode.SET
+  def _setIncomingStatusCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpThreadDelegate::incomingStatusCode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('incomingStatusCode', value, int)
+    #  writes the data member int QHttpThreadDelegate::incomingStatusCode
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate18incomingStatusCode', value,
+    )
+
+  @incomingReasonPhrase.SET
+  def _setIncomingReasonPhrase(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpThreadDelegate::incomingReasonPhrase'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('incomingReasonPhrase', value, str)
+    #  writes the data member QString
+    #      QHttpThreadDelegate::incomingReasonPhrase
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate20incomingReasonPhrase', value,
+    )
+
+  @isPipeliningUsed.SET
+  def _setIsPipeliningUsed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpThreadDelegate::isPipeliningUsed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isPipeliningUsed', value, bool)
+    #  writes the data member bool QHttpThreadDelegate::isPipeliningUsed
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate16isPipeliningUsed', value,
+    )
+
+  @isHttp2Used.SET
+  def _setIsHttp2Used(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpThreadDelegate::isHttp2Used'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isHttp2Used', value, bool)
+    #  writes the data member bool QHttpThreadDelegate::isHttp2Used
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate11isHttp2Used', value,
+    )
+
+  @isCompressed.SET
+  def _setIsCompressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpThreadDelegate::isCompressed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isCompressed', value, bool)
+    #  writes the data member bool QHttpThreadDelegate::isCompressed
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate12isCompressed', value,
+    )
+
+  @incomingContentLength.SET
+  def _setIncomingContentLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QHttpThreadDelegate::incomingContentLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('incomingContentLength', value, int)
+    #  writes the data member qint64
+    #      QHttpThreadDelegate::incomingContentLength
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate21incomingContentLength', value,
+    )
+
+  @removedContentLength.SET
+  def _setRemovedContentLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QHttpThreadDelegate::removedContentLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('removedContentLength', value, int)
+    #  writes the data member qint64
+    #      QHttpThreadDelegate::removedContentLength
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate20removedContentLength', value,
+    )
+
+  @incomingErrorCode.SET
+  def _setIncomingErrorCode(self, value: QNetworkReply.NetworkError) -> None:
+    """
+    Writes Qt's data member 'QNetworkReply::NetworkError
+    QHttpThreadDelegate::incomingErrorCode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkReply.NetworkError):
+      raise TypeException(
+          'incomingErrorCode', value, QNetworkReply.NetworkError)
+    #  writes the data member QNetworkReply::NetworkError
+    #      QHttpThreadDelegate::incomingErrorCode
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate17incomingErrorCode', value.value,
+    )
+
+  @incomingErrorDetail.SET
+  def _setIncomingErrorDetail(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpThreadDelegate::incomingErrorDetail'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('incomingErrorDetail', value, str)
+    #  writes the data member QString
+    #      QHttpThreadDelegate::incomingErrorDetail
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate19incomingErrorDetail', value,
+    )
+
+  @http1Parameters.SET
+  def _setHttp1Parameters(self, value: QHttp1Configuration) -> None:
+    """
+    Writes Qt's data member 'QHttp1Configuration
+    QHttpThreadDelegate::http1Parameters'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttp1Configuration
+    if not isinstance(value, QHttp1Configuration):
+      raise TypeException('http1Parameters', value, QHttp1Configuration)
+    #  writes the data member QHttp1Configuration
+    #      QHttpThreadDelegate::http1Parameters
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate15http1Parameters',
+        self._valueOf(value),
+    )
+
+  @http2Parameters.SET
+  def _setHttp2Parameters(self, value: QHttp2Configuration) -> None:
+    """
+    Writes Qt's data member 'QHttp2Configuration
+    QHttpThreadDelegate::http2Parameters'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QHttp2Configuration
+    if not isinstance(value, QHttp2Configuration):
+      raise TypeException('http2Parameters', value, QHttp2Configuration)
+    #  writes the data member QHttp2Configuration
+    #      QHttpThreadDelegate::http2Parameters
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate15http2Parameters',
+        self._valueOf(value),
+    )
+
+  @tcpKeepAliveParameters.SET
+  def _setTcpKeepAliveParameters(
+      self,
+      value: QTcpKeepAliveConfiguration,
+  ) -> None:
+    """
+    Writes Qt's data member 'QTcpKeepAliveConfiguration
+    QHttpThreadDelegate::tcpKeepAliveParameters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QTcpKeepAliveConfiguration
+    if not isinstance(value, QTcpKeepAliveConfiguration):
+      raise TypeException(
+          'tcpKeepAliveParameters', value, QTcpKeepAliveConfiguration)
+    #  writes the data member QTcpKeepAliveConfiguration
+    #      QHttpThreadDelegate::tcpKeepAliveParameters
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate22tcpKeepAliveParameters',
+        self._valueOf(value),
+    )
+
+  @cacheKey.SET
+  def _setCacheKey(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpThreadDelegate::cacheKey'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('cacheKey', value, QByteArray)
+    #  writes the data member QByteArray QHttpThreadDelegate::cacheKey
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate8cacheKey', self._valueOf(value),
+    )
+
+  @httpReply.SET
+  def _setHttpReply(self, value: QHttpNetworkReply) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkReply *
+    QHttpThreadDelegate::httpReply'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QHttpNetworkReply
+    if not isinstance(value, (QHttpNetworkReply, NoneType)):
+      raise TypeException('httpReply', value, QHttpNetworkReply, NoneType)
+    #  writes the data member QHttpNetworkReply *
+    #      QHttpThreadDelegate::httpReply
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate9httpReply', self._addressOf(value),
+    )
+
+  @notifiedFinished.SET
+  def _setNotifiedFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpThreadDelegate::notifiedFinished'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('notifiedFinished', value, bool)
+    #  writes the data member bool QHttpThreadDelegate::notifiedFinished
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate16notifiedFinished', value,
+    )
+
+  @synchronousRequestLoop.SET
+  def _setSynchronousRequestLoop(self, value: QEventLoop) -> None:
+    """
+    Writes Qt's data member 'QEventLoop *
+    QHttpThreadDelegate::synchronousRequestLoop'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEventLoop
+    if not isinstance(value, (QEventLoop, NoneType)):
+      raise TypeException(
+          'synchronousRequestLoop', value, QEventLoop, NoneType)
+    #  writes the data member QEventLoop *
+    #      QHttpThreadDelegate::synchronousRequestLoop
+    self.uglySide.call(
+        'ritual_set_19QHttpThreadDelegate22synchronousRequestLoop',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

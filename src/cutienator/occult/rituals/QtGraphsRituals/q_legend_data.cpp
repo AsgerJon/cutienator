@@ -47,3 +47,65 @@ void ritual_list_drop_QLegendData(QList<QLegendData> *self) {
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+#include <QtGui/qcolor.h>
+#include <QtCore/qstring.h>
+
+//  QLegendData::QLegendData()
+extern "C" Q_DECL_EXPORT
+QLegendData *ritual_ZN11QLegendDataC1Ev() {
+  return new QLegendData();
+}
+
+//  QLegendData::QLegendData(const QLegendData &other)
+extern "C" Q_DECL_EXPORT
+QLegendData *ritual_ZN11QLegendDataC1ERKS_(const QLegendData *other) {
+  return new QLegendData(*other);
+}
+
+//  reads the data member QColor QLegendData::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11QLegendData5color(QLegendData *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QLegendData::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLegendData5color(QLegendData *self, const QColor *value) {
+  self->color = *value;
+}
+
+//  reads the data member QColor QLegendData::borderColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11QLegendData11borderColor(QLegendData *self) {
+  return &self->borderColor;
+}
+
+//  writes the data member QColor QLegendData::borderColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLegendData11borderColor(
+    QLegendData *self,
+    const QColor *value) {
+  self->borderColor = *value;
+}
+
+//  reads the data member QString QLegendData::label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QLegendData5label(QLegendData *self) {
+  return new QString(self->label);
+}
+
+//  writes the data member QString QLegendData::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLegendData5label(
+    QLegendData *self,
+    const QString *value) {
+  self->label = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

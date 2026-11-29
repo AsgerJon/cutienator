@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class DateObjectData(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class DateObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::DateObjectData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::Heap::DateObjectData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,9 +98,60 @@ class DateObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DateObjectData:
+    """
+    Gives a new QV4::Heap::DateObjectData made by Qt's copy constructor: a
+    C++ QV4::Heap::DateObjectData of its own, which Python owns, holding what
+    this one holds.
+    """
+    return DateObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> DateObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::DateObjectData whole."""
+    return DateObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DateObjectData::DateObjectData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dateobjectdata.html#DateObjectData
+    """
+    #  QV4::Heap::DateObjectData::DateObjectData()
+    self._noteCreation(DateObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap14DateObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DateObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::DateObjectData::DateObjectData(const
+    QV4::Heap::DateObjectData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-dateobjectdata.html#DateObjectData
+
+    Parameters
+    ----------
+
+    other : DateObjectData
+      Passed on as a value: Qt reads the C++ QV4::Heap::DateObjectData, which
+      stays Python's own.
+    """
+    #  QV4::Heap::DateObjectData::DateObjectData(const
+    #      QV4::Heap::DateObjectData &other)
+    self._noteCreation(DateObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap14DateObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::DateObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

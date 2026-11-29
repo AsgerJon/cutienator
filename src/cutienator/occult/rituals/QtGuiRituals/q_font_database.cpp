@@ -308,3 +308,51 @@ void ritual_drop_QFontDatabase__QList_QFontDatabase_WritingSystem(
     QList<QFontDatabase::WritingSystem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFontDatabase::QFontDatabase(const QFontDatabase &other)
+extern "C" Q_DECL_EXPORT
+QFontDatabase *ritual_ZN13QFontDatabaseC1ERKS_(const QFontDatabase *other) {
+  return new QFontDatabase(*other);
+}
+
+//  QList<QFontDatabase::WritingSystem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QFontDatabase::WritingSystem> *ritual_list_make_QFontDatabase__WritingSystem() {
+  return new QList<QFontDatabase::WritingSystem>();
+}
+
+//  void QList<QFontDatabase::WritingSystem>::append(const
+//      QFontDatabase::WritingSystem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QFontDatabase__WritingSystem(
+    QList<QFontDatabase::WritingSystem> *self,
+    QFontDatabase::WritingSystem element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QFontDatabase::WritingSystem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QFontDatabase__WritingSystem(
+    const QList<QFontDatabase::WritingSystem> *self) {
+  return self->size();
+}
+
+//  const QFontDatabase::WritingSystem
+//      &QList<QFontDatabase::WritingSystem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QFontDatabase::WritingSystem ritual_list_at_QFontDatabase__WritingSystem(
+    const QList<QFontDatabase::WritingSystem> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QFontDatabase::WritingSystem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QFontDatabase__WritingSystem(
+    QList<QFontDatabase::WritingSystem> *self) {
+  delete self;
+}

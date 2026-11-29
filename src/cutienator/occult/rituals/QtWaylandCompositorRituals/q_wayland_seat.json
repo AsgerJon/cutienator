@@ -118,6 +118,11 @@
     "ritual_own_ZN12QWaylandSeat10initializeEv": ["nothing", "address"],
     "ritual_own_ZNK12QWaylandSeat7isOwnerEP11QInputEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QWaylandSeat_ptr": ["address"],
+    "ritual_list_add_QWaylandSeat_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QWaylandSeat_ptr": ["long long", "address"],
+    "ritual_list_at_QWaylandSeat_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QWaylandSeat_ptr": ["nothing", "address"]
   }
 }

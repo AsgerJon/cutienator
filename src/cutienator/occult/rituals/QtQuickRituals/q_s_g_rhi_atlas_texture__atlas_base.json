@@ -48,6 +48,44 @@
     ],
     "ritual_take_QSGRhiAtlasTexture_AtlasBase": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase4m_rc": ["address", "address"],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase4m_rc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase5m_rhi": ["address", "address"],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase11m_allocator": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase11m_allocator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase9m_texture": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase6m_size": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase17m_pending_uploads": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase17m_pending_uploads": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture9AtlasBase11m_allocated": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture9AtlasBase11m_allocated": [
+      "nothing", "address", "bool"
     ]
   }
 }

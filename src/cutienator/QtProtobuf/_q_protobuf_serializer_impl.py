@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QProtobufSerializerBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class QProtobufSerializerImpl(QProtobufSerializerBase):
   Every function of Qt's QProtobufSerializerImpl that has a ritual and that
   Python can call so far, 4 names in all: 'result', 'reset',
   'serializeUnknownFields', 'serializeMessageFieldBegin'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QProtobufSerializerImpl that Python can read are attributes, 3 in all:
+  'm_parent', 'm_result', 'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +104,65 @@ class QProtobufSerializerImpl(QProtobufSerializerBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProtobufSerializerImpl, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_parent = Field()
+  m_result = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.GET
+  def _getM_parent(self) -> Optional[QProtobufSerializerPrivate]:
+    """
+    Reads Qt's data member 'QProtobufSerializerPrivate *
+    QProtobufSerializerImpl::m_parent'.
+    """
+    #  reads the data member QProtobufSerializerPrivate *
+    #      QProtobufSerializerImpl::m_parent
+    address = self.uglySide.call(
+        'ritual_get_23QProtobufSerializerImpl8m_parent',
+    )
+    from . import QProtobufSerializerPrivate
+    return QProtobufSerializerPrivate._cuteAt(address)
+
+  @m_result.GET
+  def _getM_result(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QProtobufSerializerImpl::m_result' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QProtobufSerializerImpl. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QProtobufSerializerImpl::m_result
+    address = self.uglySide.call(
+        'ritual_get_23QProtobufSerializerImpl8m_result',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> QList[QByteArray]:
+    """
+    Reads Qt's data member 'QList<QByteArray>
+    QProtobufSerializerImpl::m_state' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QProtobufSerializerImpl. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QByteArray>
+    #      QProtobufSerializerImpl::m_state
+    address = self.uglySide.call(
+        'ritual_get_23QProtobufSerializerImpl7m_state',
+    )
+    from ..QtCore import QByteArray
+    return QList[QByteArray]._cuteInside(address, self)
 
   def result(self) -> QByteArray:
     """
@@ -129,6 +187,57 @@ class QProtobufSerializerImpl(QProtobufSerializerBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parent.SET
+  def _setM_parent(self, value: QProtobufSerializerPrivate) -> None:
+    """
+    Writes Qt's data member 'QProtobufSerializerPrivate *
+    QProtobufSerializerImpl::m_parent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QProtobufSerializerPrivate
+    if not isinstance(value, (QProtobufSerializerPrivate, NoneType)):
+      raise TypeException(
+          'm_parent', value, QProtobufSerializerPrivate, NoneType)
+    #  writes the data member QProtobufSerializerPrivate *
+    #      QProtobufSerializerImpl::m_parent
+    self.uglySide.call(
+        'ritual_set_23QProtobufSerializerImpl8m_parent',
+        self._addressOf(value),
+    )
+
+  @m_result.SET
+  def _setM_result(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QProtobufSerializerImpl::m_result'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_result', value, QByteArray)
+    #  writes the data member QByteArray QProtobufSerializerImpl::m_result
+    self.uglySide.call(
+        'ritual_set_23QProtobufSerializerImpl8m_result',
+        self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QList[QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QList<QByteArray>
+    QProtobufSerializerImpl::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QList[QByteArray](value)
+    if not isinstance(value, QList[QByteArray]):
+      raise TypeException('m_state', value, QList[QByteArray])
+    #  writes the data member QList<QByteArray>
+    #      QProtobufSerializerImpl::m_state
+    self.uglySide.call(
+        'ritual_set_23QProtobufSerializerImpl7m_state', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

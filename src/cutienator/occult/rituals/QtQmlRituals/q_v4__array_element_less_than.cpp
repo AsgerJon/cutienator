@@ -87,3 +87,40 @@ void ritual_ZN3QV420ArrayElementLessThanD1Ev(
     QV4::ArrayElementLessThan *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ArrayElementLessThan::ArrayElementLessThan(const
+//      QV4::ArrayElementLessThan &other)
+extern "C" Q_DECL_EXPORT
+QV4::ArrayElementLessThan *ritual_ZN3QV420ArrayElementLessThanC1ERKS0_(
+    const QV4::ArrayElementLessThan *other) {
+  return new QV4::ArrayElementLessThan(*other);
+}
+
+//  reads the data member ExecutionEngine *
+//      QV4::ArrayElementLessThan::m_engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV420ArrayElementLessThan8m_engine(
+    QV4::ArrayElementLessThan *self) {
+  return self->m_engine;
+}
+
+//  writes the data member ExecutionEngine *
+//      QV4::ArrayElementLessThan::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV420ArrayElementLessThan8m_engine(
+    QV4::ArrayElementLessThan *self,
+    QV4::ExecutionEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member const Value &
+//      QV4::ArrayElementLessThan::m_comparefn
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV420ArrayElementLessThan11m_comparefn(
+    QV4::ArrayElementLessThan *self) {
+  return new QV4::Value(self->m_comparefn);
+}

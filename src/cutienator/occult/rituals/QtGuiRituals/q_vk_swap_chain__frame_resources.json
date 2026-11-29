@@ -5,6 +5,50 @@
     "hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN12QVkSwapChain14FrameResourcesD1Ev": ["nothing", "address"]
+    "ritual_ZN12QVkSwapChain14FrameResourcesD1Ev": ["nothing", "address"],
+    "ritual_ZN12QVkSwapChain14FrameResourcesC1Ev": ["address"],
+    "ritual_ZN12QVkSwapChain14FrameResourcesC1ERKS0_": ["address", "address"],
+    "ritual_get_12QVkSwapChain14FrameResources8imageSem": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources8imageSem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14FrameResources13imageAcquired": [
+      "bool", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources13imageAcquired": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QVkSwapChain14FrameResources16imageSemWaitable": [
+      "bool", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources16imageSemWaitable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QVkSwapChain14FrameResources8cmdFence": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources8cmdFence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14FrameResources16cmdFenceWaitable": [
+      "bool", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources16cmdFenceWaitable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12QVkSwapChain14FrameResources6cmdBuf": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources6cmdBuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14FrameResources19timestampQueryIndex": [
+      "int", "address"
+    ],
+    "ritual_set_12QVkSwapChain14FrameResources19timestampQueryIndex": [
+      "nothing", "address", "int"
+    ]
   }
 }

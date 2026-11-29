@@ -10,6 +10,7 @@
     "ritual_ZN10QtTaskTree5GroupC1ESt16initializer_listINS_9GroupItemEE": [
       "address", "address"
     ],
-    "ritual_ZN10QtTaskTree5GroupD1Ev": ["nothing", "address"]
+    "ritual_ZN10QtTaskTree5GroupD1Ev": ["nothing", "address"],
+    "ritual_ZN10QtTaskTree5GroupC1ERKS0_": ["address", "address"]
   }
 }

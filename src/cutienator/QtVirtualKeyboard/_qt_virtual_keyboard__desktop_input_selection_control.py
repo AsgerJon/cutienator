@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -59,7 +61,14 @@ class DesktopInputSelectionControl(QObject):
   'handleImage', 'updateAnchorHandlePosition', 'updateCursorHandlePosition',
   'updateVisibility', 'reloadGraphics', 'eventFilter', 'anchorHandleRect',
   'cursorHandleRect', 'handleRectForCursorRect'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QtVirtualKeyboard::DesktopInputSelectionControl that Python can read are
+  attributes, 13 in all: 'm_inputContext', 'm_handleImage', 'm_handleState',
+  'm_currentDragHandle', 'm_enabled', 'm_anchorHandleVisible',
+  'm_cursorHandleVisible', 'm_eventFilterEnabled', 'm_otherSelectionPoint',
+  'm_eventQueue', 'm_distanceBetweenMouseAndCursor',
+  'm_handleDragStartedPosition', 'm_handleWindowSize'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -166,12 +175,240 @@ class DesktopInputSelectionControl(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtVirtualKeyboard::DesktopInputSelectionControl, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_inputContext = Field()
+  m_handleImage = Field()
+  m_handleState = Field()
+  m_currentDragHandle = Field()
+  m_enabled = Field()
+  m_anchorHandleVisible = Field()
+  m_cursorHandleVisible = Field()
+  m_eventFilterEnabled = Field()
+  m_otherSelectionPoint = Field()
+  m_eventQueue = Field()
+  m_distanceBetweenMouseAndCursor = Field()
+  m_handleDragStartedPosition = Field()
+  m_handleWindowSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputContext.GET
+  def _getM_inputContext(self) -> Optional[QVirtualKeyboardInputContext]:
+    """
+    Reads Qt's data member 'QVirtualKeyboardInputContext *
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_inputContext'.
+    """
+    #  reads the data member QVirtualKeyboardInputContext *
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_inputContext
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl14m_in'
+        'putContext',
+    )
+    from . import QVirtualKeyboardInputContext
+    return QVirtualKeyboardInputContext._cuteAt(address)
+
+  @m_handleImage.GET
+  def _getM_handleImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleImage' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtVirtualKeyboard::DesktopInputSelectionControl. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QImage
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleImage
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl13m_ha'
+        'ndleImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_handleState.GET
+  def _getM_handleState(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleState'.
+    """
+    #  reads the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleState
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl13m_ha'
+        'ndleState',
+    )
+
+  @m_currentDragHandle.GET
+  def _getM_currentDragHandle(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_currentDragHandle'.
+    """
+    #  reads the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_currentDragHandle
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl19m_cu'
+        'rrentDragHandle',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_enabled'.
+    """
+    #  reads the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_enabled
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl9m_ena'
+        'bled',
+    )
+
+  @m_anchorHandleVisible.GET
+  def _getM_anchorHandleVisible(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorHandleVisible'.
+    """
+    #  reads the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_anchorHandleVisible
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl21m_an'
+        'chorHandleVisible',
+    )
+
+  @m_cursorHandleVisible.GET
+  def _getM_cursorHandleVisible(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorHandleVisible'.
+    """
+    #  reads the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_cursorHandleVisible
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl21m_cu'
+        'rsorHandleVisible',
+    )
+
+  @m_eventFilterEnabled.GET
+  def _getM_eventFilterEnabled(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_eventFilterEnabled'.
+    """
+    #  reads the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_eventFilterEnabled
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl20m_ev'
+        'entFilterEnabled',
+    )
+
+  @m_otherSelectionPoint.GET
+  def _getM_otherSelectionPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_otherSelectionPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtVirtualKeyboard::DesktopInputSelectionControl.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_otherSelectionPoint
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl21m_ot'
+        'herSelectionPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_eventQueue.GET
+  def _getM_eventQueue(self) -> QList[QMouseEvent]:
+    """
+    Reads Qt's data member 'QList<QMouseEvent *>
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_eventQueue' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtVirtualKeyboard::DesktopInputSelectionControl. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<QMouseEvent *>
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_eventQueue
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl12m_ev'
+        'entQueue',
+    )
+    from ..QtGui import QMouseEvent
+    return QList[QMouseEvent]._cuteInside(address, self)
+
+  @m_distanceBetweenMouseAndCursor.GET
+  def _getM_distanceBetweenMouseAndCursor(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_distanceBetweenMouseAndCursor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtVirtualKeyboard::DesktopInputSelectionControl.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_distanceBetweenMouseAndCursor
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl31m_di'
+        'stanceBetweenMouseAndCursor',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_handleDragStartedPosition.GET
+  def _getM_handleDragStartedPosition(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleDragStartedPosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtVirtualKeyboard::DesktopInputSelectionControl.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QPoint
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_handleDragStartedPosition
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl27m_ha'
+        'ndleDragStartedPosition',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_handleWindowSize.GET
+  def _getM_handleWindowSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleWindowSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtVirtualKeyboard::DesktopInputSelectionControl.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_handleWindowSize
+    address = self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28DesktopInputSelectionControl18m_ha'
+        'ndleWindowSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -284,6 +521,245 @@ class DesktopInputSelectionControl(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputContext.SET
+  def _setM_inputContext(self, value: QVirtualKeyboardInputContext) -> None:
+    """
+    Writes Qt's data member 'QVirtualKeyboardInputContext *
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_inputContext'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVirtualKeyboardInputContext
+    if not isinstance(value, (QVirtualKeyboardInputContext, NoneType)):
+      raise TypeException(
+          'm_inputContext', value, QVirtualKeyboardInputContext, NoneType)
+    #  writes the data member QVirtualKeyboardInputContext *
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_inputContext
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl14m_in'
+        'putContext',
+        self._addressOf(value),
+    )
+
+  @m_handleImage.SET
+  def _setM_handleImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleImage'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_handleImage', value, QImage)
+    #  writes the data member QImage
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleImage
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl13m_ha'
+        'ndleImage',
+        self._valueOf(value),
+    )
+
+  @m_handleState.SET
+  def _setM_handleState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_handleState', value, int)
+    #  writes the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_handleState
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl13m_ha'
+        'ndleState',
+        value,
+    )
+
+  @m_currentDragHandle.SET
+  def _setM_currentDragHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_currentDragHandle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentDragHandle', value, int)
+    #  writes the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_currentDragHandle
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl19m_cu'
+        'rrentDragHandle',
+        value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_enabled', value, int)
+    #  writes the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_enabled
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl9m_ena'
+        'bled',
+        value,
+    )
+
+  @m_anchorHandleVisible.SET
+  def _setM_anchorHandleVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_anchorHandleVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_anchorHandleVisible', value, int)
+    #  writes the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_anchorHandleVisible
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl21m_an'
+        'chorHandleVisible',
+        value,
+    )
+
+  @m_cursorHandleVisible.SET
+  def _setM_cursorHandleVisible(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_cursorHandleVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursorHandleVisible', value, int)
+    #  writes the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_cursorHandleVisible
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl21m_cu'
+        'rsorHandleVisible',
+        value,
+    )
+
+  @m_eventFilterEnabled.SET
+  def _setM_eventFilterEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_eventFilterEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_eventFilterEnabled', value, int)
+    #  writes the data member unsigned int
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_eventFilterEnabled
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl20m_ev'
+        'entFilterEnabled',
+        value,
+    )
+
+  @m_otherSelectionPoint.SET
+  def _setM_otherSelectionPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_otherSelectionPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_otherSelectionPoint', value, QPoint)
+    #  writes the data member QPoint
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_otherSelectionPoint
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl21m_ot'
+        'herSelectionPoint',
+        self._valueOf(value),
+    )
+
+  @m_eventQueue.SET
+  def _setM_eventQueue(self, value: QList[QMouseEvent]) -> None:
+    """
+    Writes Qt's data member 'QList<QMouseEvent *>
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_eventQueue'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMouseEvent
+    if isinstance(value, (list, tuple)):
+      value = QList[QMouseEvent](value)
+    if not isinstance(value, QList[QMouseEvent]):
+      raise TypeException('m_eventQueue', value, QList[QMouseEvent])
+    #  writes the data member QList<QMouseEvent *>
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::m_eventQueue
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl12m_ev'
+        'entQueue',
+        self._valueOf(value),
+    )
+
+  @m_distanceBetweenMouseAndCursor.SET
+  def _setM_distanceBetweenMouseAndCursor(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_distanceBetweenMouseAndCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_distanceBetweenMouseAndCursor', value, QPoint)
+    #  writes the data member QPoint
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_distanceBetweenMouseAndCursor
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl31m_di'
+        'stanceBetweenMouseAndCursor',
+        self._valueOf(value),
+    )
+
+  @m_handleDragStartedPosition.SET
+  def _setM_handleDragStartedPosition(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleDragStartedPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_handleDragStartedPosition', value, QPoint)
+    #  writes the data member QPoint
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_handleDragStartedPosition
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl27m_ha'
+        'ndleDragStartedPosition',
+        self._valueOf(value),
+    )
+
+  @m_handleWindowSize.SET
+  def _setM_handleWindowSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize
+    QtVirtualKeyboard::DesktopInputSelectionControl::m_handleWindowSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_handleWindowSize', value, QSize)
+    #  writes the data member QSize
+    #      QtVirtualKeyboard::DesktopInputSelectionControl::
+    #      m_handleWindowSize
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28DesktopInputSelectionControl18m_ha'
+        'ndleWindowSize',
+        self._valueOf(value),
+    )
 
   @overload(bool)
   def setEnabled(self, enable: bool) -> None:

@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -44,10 +47,14 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   -----------
 
   Every function of Qt's Qt3DAnimation::Animation::AdditiveClipBlend that has
-  a ritual and that Python can call so far, 8 names in all: 'baseClipId',
+  a ritual and that Python can call so far, 10 names in all: 'baseClipId',
   'setBaseClipId', 'additiveClipId', 'setAdditiveClipId', 'additiveFactor',
-  'setAdditiveFactor', 'syncFromFrontEnd', 'duration'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'setAdditiveFactor', 'syncFromFrontEnd', 'allDependencyIds',
+  'currentDependencyIds', 'duration'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::AdditiveClipBlend that Python can read are
+  attributes, 3 in all: 'm_baseClipId', 'm_additiveClipId',
+  'm_additiveFactor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,12 +62,6 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   - Qt's 'Qt3DAnimation::Animation::AdditiveClipBlend::~AdditiveClipBlend()':
     the destructor: Python never removes a C++
     Qt3DAnimation::Animation::AdditiveClipBlend.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds() const':
-    gives a type Python has no way to take yet.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds()
-    const': gives a type Python has no way to take yet.
   - Qt's 'ClipResults
     Qt3DAnimation::Animation::AdditiveClipBlend::doBlend(const
     QList<ClipResults> &blendData) const': names
@@ -102,12 +103,68 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::AdditiveClipBlend,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_baseClipId = Field()
+  m_additiveClipId = Field()
+  m_additiveFactor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_baseClipId.GET
+  def _getM_baseClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::AdditiveClipBlend::m_baseClipId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::AdditiveClipBlend. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::m_baseClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation17AdditiveClipBlend12m_baseCli'
+        'pId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_additiveClipId.GET
+  def _getM_additiveClipId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveClipId' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::AdditiveClipBlend. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveClipId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation17AdditiveClipBlend16m_additiv'
+        'eClipId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_additiveFactor.GET
+  def _getM_additiveFactor(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveFactor'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveFactor
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation17AdditiveClipBlend16m_additiv'
+        'eFactor',
+    )
 
   def baseClipId(self) -> Qt3DCore.QNodeId:
     """
@@ -171,6 +228,53 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
         'ctorEv',
     )
 
+  def allDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-additiveclipblend.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::allDependencyIds()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend16allDepende'
+        'ncyIdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
+  def currentDependencyIds(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-additiveclipblend.html
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::currentDependencyIds(
+    #      ) const
+    address = self.uglySide.call(
+        'ritual_ZNK13Qt3DAnimation9Animation17AdditiveClipBlend20currentDep'
+        'endencyIdsEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   def duration(self) -> float:
     """
     Calls Qt's 'double
@@ -191,6 +295,57 @@ class AdditiveClipBlend(Qt3DAnimation.Animation.ClipBlendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_baseClipId.SET
+  def _setM_baseClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::AdditiveClipBlend::m_baseClipId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_baseClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::m_baseClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation17AdditiveClipBlend12m_baseCli'
+        'pId',
+        self._valueOf(value),
+    )
+
+  @m_additiveClipId.SET
+  def _setM_additiveClipId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveClipId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_additiveClipId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveClipId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation17AdditiveClipBlend16m_additiv'
+        'eClipId',
+        self._valueOf(value),
+    )
+
+  @m_additiveFactor.SET
+  def _setM_additiveFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveFactor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_additiveFactor', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::AdditiveClipBlend::m_additiveFactor
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation17AdditiveClipBlend16m_additiv'
+        'eFactor',
+        value,
+    )
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def setBaseClipId(self, baseClipId: Qt3DCore.QNodeId) -> None:

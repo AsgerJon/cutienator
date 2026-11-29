@@ -13,3 +13,53 @@ void ritual_ZN19QOpenGLTextureCache10BindResultD1Ev(
     QOpenGLTextureCache::BindResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLTextureCache::BindResult::BindResult()
+extern "C" Q_DECL_EXPORT
+QOpenGLTextureCache::BindResult *ritual_ZN19QOpenGLTextureCache10BindResultC1Ev() {
+  return new QOpenGLTextureCache::BindResult();
+}
+
+//  QOpenGLTextureCache::BindResult::BindResult(const
+//      QOpenGLTextureCache::BindResult &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLTextureCache::BindResult *ritual_ZN19QOpenGLTextureCache10BindResultC1ERKS0_(
+    const QOpenGLTextureCache::BindResult *other) {
+  return new QOpenGLTextureCache::BindResult(*other);
+}
+
+//  reads the data member GLuint QOpenGLTextureCache::BindResult::id
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_19QOpenGLTextureCache10BindResult2id(
+    QOpenGLTextureCache::BindResult *self) {
+  return self->id;
+}
+
+//  writes the data member GLuint QOpenGLTextureCache::BindResult::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpenGLTextureCache10BindResult2id(
+    QOpenGLTextureCache::BindResult *self,
+    GLuint value) {
+  self->id = value;
+}
+
+//  reads the data member BindResultFlags
+//      QOpenGLTextureCache::BindResult::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QOpenGLTextureCache10BindResult5flags(
+    QOpenGLTextureCache::BindResult *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member BindResultFlags
+//      QOpenGLTextureCache::BindResult::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QOpenGLTextureCache10BindResult5flags(
+    QOpenGLTextureCache::BindResult *self,
+    int value) {
+  self->flags = QFlags<QOpenGLTextureCache::BindResultFlag>::fromInt(value);
+}

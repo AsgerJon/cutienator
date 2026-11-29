@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QAbstractSliderPrivate, QStyle
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,8 +48,12 @@ class QScrollBarPrivate(QAbstractSliderPrivate):
   Every function of Qt's QScrollBarPrivate that has a ritual and that Python
   can call so far, 8 names in all: 'q_func', 'activateControl',
   'stopRepeatAction', 'pixelPosToRangeValue', 'init', 'updateHoverControl',
-  'newHoverControl', 'setTransient'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'newHoverControl', 'setTransient'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QScrollBarPrivate that Python can
+  read are attributes, 8 in all: 'pressedControl',
+  'pointerOutsidePressedControl', 'clickOffset', 'snapBackPosition',
+  'hoverControl', 'hoverRect', 'transient', 'flashed'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +64,7 @@ class QScrollBarPrivate(QAbstractSliderPrivate):
   What has no ritual
   ------------------
 
-  1 of the 10 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -98,12 +105,108 @@ class QScrollBarPrivate(QAbstractSliderPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScrollBarPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  pressedControl = Field()
+  pointerOutsidePressedControl = Field()
+  clickOffset = Field()
+  snapBackPosition = Field()
+  hoverControl = Field()
+  hoverRect = Field()
+  transient = Field()
+  flashed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pressedControl.GET
+  def _getPressedControl(self) -> QStyle.SubControl:
+    """
+    Reads Qt's data member 'QStyle::SubControl
+    QScrollBarPrivate::pressedControl'.
+    """
+    #  reads the data member QStyle::SubControl
+    #      QScrollBarPrivate::pressedControl
+    return QStyle.SubControl(self.uglySide.call(
+        'ritual_get_17QScrollBarPrivate14pressedControl',
+    ))
+
+  @pointerOutsidePressedControl.GET
+  def _getPointerOutsidePressedControl(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QScrollBarPrivate::pointerOutsidePressedControl'.
+    """
+    #  reads the data member bool
+    #      QScrollBarPrivate::pointerOutsidePressedControl
+    return self.uglySide.call(
+        'ritual_get_17QScrollBarPrivate28pointerOutsidePressedControl',
+    )
+
+  @clickOffset.GET
+  def _getClickOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QScrollBarPrivate::clickOffset'.
+    """
+    #  reads the data member int QScrollBarPrivate::clickOffset
+    return self.uglySide.call('ritual_get_17QScrollBarPrivate11clickOffset')
+
+  @snapBackPosition.GET
+  def _getSnapBackPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QScrollBarPrivate::snapBackPosition'.
+    """
+    #  reads the data member int QScrollBarPrivate::snapBackPosition
+    return self.uglySide.call(
+        'ritual_get_17QScrollBarPrivate16snapBackPosition',
+    )
+
+  @hoverControl.GET
+  def _getHoverControl(self) -> QStyle.SubControl:
+    """
+    Reads Qt's data member 'QStyle::SubControl
+    QScrollBarPrivate::hoverControl'.
+    """
+    #  reads the data member QStyle::SubControl
+    #      QScrollBarPrivate::hoverControl
+    return QStyle.SubControl(self.uglySide.call(
+        'ritual_get_17QScrollBarPrivate12hoverControl',
+    ))
+
+  @hoverRect.GET
+  def _getHoverRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QScrollBarPrivate::hoverRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QScrollBarPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QScrollBarPrivate::hoverRect
+    address = self.uglySide.call('ritual_get_17QScrollBarPrivate9hoverRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @transient.GET
+  def _getTransient(self) -> bool:
+    """
+    Reads Qt's data member 'bool QScrollBarPrivate::transient'.
+    """
+    #  reads the data member bool QScrollBarPrivate::transient
+    return self.uglySide.call('ritual_get_17QScrollBarPrivate9transient')
+
+  @flashed.GET
+  def _getFlashed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QScrollBarPrivate::flashed'.
+    """
+    #  reads the data member bool QScrollBarPrivate::flashed
+    return self.uglySide.call('ritual_get_17QScrollBarPrivate7flashed')
 
   @overload(int)
   def pixelPosToRangeValue(self, pos: int) -> int:
@@ -127,6 +230,112 @@ class QScrollBarPrivate(QAbstractSliderPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pressedControl.SET
+  def _setPressedControl(self, value: QStyle.SubControl) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControl
+    QScrollBarPrivate::pressedControl'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControl):
+      raise TypeException('pressedControl', value, QStyle.SubControl)
+    #  writes the data member QStyle::SubControl
+    #      QScrollBarPrivate::pressedControl
+    self.uglySide.call(
+        'ritual_set_17QScrollBarPrivate14pressedControl', value.value,
+    )
+
+  @pointerOutsidePressedControl.SET
+  def _setPointerOutsidePressedControl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QScrollBarPrivate::pointerOutsidePressedControl'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pointerOutsidePressedControl', value, bool)
+    #  writes the data member bool
+    #      QScrollBarPrivate::pointerOutsidePressedControl
+    self.uglySide.call(
+        'ritual_set_17QScrollBarPrivate28pointerOutsidePressedControl',
+        value,
+    )
+
+  @clickOffset.SET
+  def _setClickOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QScrollBarPrivate::clickOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('clickOffset', value, int)
+    #  writes the data member int QScrollBarPrivate::clickOffset
+    self.uglySide.call('ritual_set_17QScrollBarPrivate11clickOffset', value)
+
+  @snapBackPosition.SET
+  def _setSnapBackPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QScrollBarPrivate::snapBackPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('snapBackPosition', value, int)
+    #  writes the data member int QScrollBarPrivate::snapBackPosition
+    self.uglySide.call(
+        'ritual_set_17QScrollBarPrivate16snapBackPosition', value,
+    )
+
+  @hoverControl.SET
+  def _setHoverControl(self, value: QStyle.SubControl) -> None:
+    """
+    Writes Qt's data member 'QStyle::SubControl
+    QScrollBarPrivate::hoverControl'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyle.SubControl):
+      raise TypeException('hoverControl', value, QStyle.SubControl)
+    #  writes the data member QStyle::SubControl
+    #      QScrollBarPrivate::hoverControl
+    self.uglySide.call(
+        'ritual_set_17QScrollBarPrivate12hoverControl', value.value,
+    )
+
+  @hoverRect.SET
+  def _setHoverRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QScrollBarPrivate::hoverRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('hoverRect', value, QRect)
+    #  writes the data member QRect QScrollBarPrivate::hoverRect
+    self.uglySide.call(
+        'ritual_set_17QScrollBarPrivate9hoverRect', self._valueOf(value),
+    )
+
+  @transient.SET
+  def _setTransient(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QScrollBarPrivate::transient'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('transient', value, bool)
+    #  writes the data member bool QScrollBarPrivate::transient
+    self.uglySide.call('ritual_set_17QScrollBarPrivate9transient', value)
+
+  @flashed.SET
+  def _setFlashed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QScrollBarPrivate::flashed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('flashed', value, bool)
+    #  writes the data member bool QScrollBarPrivate::flashed
+    self.uglySide.call('ritual_set_17QScrollBarPrivate7flashed', value)
 
   @overload(bool)
   def setTransient(self, value: bool) -> None:
@@ -156,6 +365,20 @@ class QScrollBarPrivate(QAbstractSliderPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QScrollBarPrivate::QScrollBarPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscrollbarprivate.html#QScrollBarPrivate
+    """
+    #  QScrollBarPrivate::QScrollBarPrivate()
+    self._noteCreation(QScrollBarPrivate, lambda: Rituals.call(
+        'ritual_ZN17QScrollBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

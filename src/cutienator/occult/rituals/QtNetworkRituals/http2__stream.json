@@ -18,6 +18,19 @@
     "ritual_ZNK5Http26Stream8priorityEv": ["int", "address"],
     "ritual_ZNK5Http26Stream6weightEv": ["unsigned char", "address"],
     "ritual_ZNK5Http26Stream4dataEv": ["address", "address"],
-    "ritual_ZN5Http26StreamD1Ev": ["nothing", "address"]
+    "ritual_ZN5Http26StreamD1Ev": ["nothing", "address"],
+    "ritual_ZN5Http26StreamC1ERKS0_": ["address", "address"],
+    "ritual_get_5Http26Stream8streamID": ["unsigned int", "address"],
+    "ritual_set_5Http26Stream8streamID": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5Http26Stream10sendWindow": ["int", "address"],
+    "ritual_set_5Http26Stream10sendWindow": ["nothing", "address", "int"],
+    "ritual_get_5Http26Stream10recvWindow": ["int", "address"],
+    "ritual_set_5Http26Stream10recvWindow": ["nothing", "address", "int"],
+    "ritual_get_5Http26Stream5state": ["int", "address"],
+    "ritual_set_5Http26Stream5state": ["nothing", "address", "int"],
+    "ritual_get_5Http26Stream3key": ["text", "address"],
+    "ritual_set_5Http26Stream3key": ["nothing", "address", "text"]
   }
 }

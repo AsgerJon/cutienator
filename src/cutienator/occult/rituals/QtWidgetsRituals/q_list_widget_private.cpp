@@ -1508,3 +1508,43 @@ bool ritual_take_QListWidgetPrivate(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  reads the data member Qt::SortOrder QListWidgetPrivate::sortOrder
+extern "C" Q_DECL_EXPORT
+Qt::SortOrder ritual_get_18QListWidgetPrivate9sortOrder(
+    QListWidgetPrivate *self) {
+  return self->sortOrder;
+}
+
+//  writes the data member Qt::SortOrder QListWidgetPrivate::sortOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QListWidgetPrivate9sortOrder(
+    QListWidgetPrivate *self,
+    Qt::SortOrder value) {
+  self->sortOrder = value;
+}
+
+//  reads the data member bool QListWidgetPrivate::sortingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QListWidgetPrivate14sortingEnabled(
+    QListWidgetPrivate *self) {
+  return self->sortingEnabled;
+}
+
+//  writes the data member bool QListWidgetPrivate::sortingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QListWidgetPrivate14sortingEnabled(
+    QListWidgetPrivate *self,
+    bool value) {
+  self->sortingEnabled = value;
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

@@ -47,9 +47,9 @@ class BooleanPrototype(QV4.BooleanObject):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 2 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'QV4.
+  4 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 1 the
+  compiler refuses its ritual as it would be written here; 1 leans on 'QV4.
 
   What to expect
   --------------
@@ -63,8 +63,8 @@ class BooleanPrototype(QV4.BooleanObject):
     is as in C++.
   - Python never removes the C++ QV4::BooleanPrototype.
   - Each name of Qt's QV4::BooleanPrototype that has no cute function yet,
-    'init', 'method_toString', 'method_valueOf', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'init', 'method_toString', 'method_valueOf', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +142,19 @@ class BooleanPrototype(QV4.BooleanObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::BooleanPrototype::BooleanPrototype()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'QV4::BooleanPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.BooleanPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::BooleanPrototype::BooleanPrototype()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::BooleanPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

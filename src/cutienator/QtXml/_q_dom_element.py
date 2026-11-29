@@ -612,6 +612,17 @@ class QDomElement(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomElement:
+    """
+    Gives a new QDomElement made by Qt's copy constructor: a C++ QDomElement
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QDomElement(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomElement:
+    """As '__copy__': C++ copies a QDomElement whole."""
+    return QDomElement(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

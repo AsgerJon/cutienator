@@ -685,3 +685,85 @@ void ritual_drop_QPrinter__QList_int(QList<int> *self) {
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PRINTER)
+
+//  QList<QPrinter::DuplexMode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPrinter::DuplexMode> *ritual_list_make_QPrinter__DuplexMode() {
+  return new QList<QPrinter::DuplexMode>();
+}
+
+//  void QList<QPrinter::DuplexMode>::append(const QPrinter::DuplexMode
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPrinter__DuplexMode(
+    QList<QPrinter::DuplexMode> *self,
+    QPrinter::DuplexMode element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QPrinter::DuplexMode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPrinter__DuplexMode(
+    const QList<QPrinter::DuplexMode> *self) {
+  return self->size();
+}
+
+//  const QPrinter::DuplexMode &QList<QPrinter::DuplexMode>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QPrinter::DuplexMode ritual_list_at_QPrinter__DuplexMode(
+    const QList<QPrinter::DuplexMode> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QPrinter::DuplexMode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPrinter__DuplexMode(
+    QList<QPrinter::DuplexMode> *self) {
+  delete self;
+}
+
+//  QList<QPrinter::ColorMode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QPrinter::ColorMode> *ritual_list_make_QPrinter__ColorMode() {
+  return new QList<QPrinter::ColorMode>();
+}
+
+//  void QList<QPrinter::ColorMode>::append(const QPrinter::ColorMode &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QPrinter__ColorMode(
+    QList<QPrinter::ColorMode> *self,
+    QPrinter::ColorMode element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QPrinter::ColorMode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QPrinter__ColorMode(
+    const QList<QPrinter::ColorMode> *self) {
+  return self->size();
+}
+
+//  const QPrinter::ColorMode &QList<QPrinter::ColorMode>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QPrinter::ColorMode ritual_list_at_QPrinter__ColorMode(
+    const QList<QPrinter::ColorMode> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QPrinter::ColorMode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QPrinter__ColorMode(QList<QPrinter::ColorMode> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_PRINTER)

@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   so far, 10 names in all: 'type', 'setSpread', 'spread', 'setColorAt',
   'coordinateMode', 'setCoordinateMode', 'interpolationMode',
   'setInterpolationMode', '__eq__', '__ne__'. It can be made from Python, in
-  2 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's QGradient that Python can
+  read are attributes, 5 in all: 'm_type', 'm_spread', 'm_data',
+  'm_coordinateMode', 'm_interpolationMode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +63,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 18 functions Qt declares: 3 not a gap.
+  3 of the 19 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -307,8 +311,8 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QGradient::QGradientData yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QGradient::QGradientData yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -372,9 +376,59 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QGradientData:
+      """
+      Gives a new QGradient::QGradientData made by Qt's copy constructor: a
+      C++ QGradient::QGradientData of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QGradient.QGradientData(self)
+
+    def __deepcopy__(self, memo: dict) -> QGradientData:
+      """As '__copy__': C++ copies a QGradient::QGradientData whole."""
+      return QGradient.QGradientData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGradient::QGradientData::QGradientData()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgradient-qgradientdata.html#QGradientData
+      """
+      #  QGradient::QGradientData::QGradientData()
+      self._noteCreation(QGradient.QGradientData, lambda: Rituals.call(
+          'ritual_ZN9QGradient13QGradientDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QGradient.QGradientData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGradient::QGradientData::QGradientData(const QGradient::QGradientData
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgradient-qgradientdata.html#QGradientData
+
+      Parameters
+      ----------
+
+      other : QGradient.QGradientData
+        Passed on as a value: Qt reads the C++ QGradient::QGradientData,
+        which stays Python's own.
+      """
+      #  QGradient::QGradientData::QGradientData(const
+      #      QGradient::QGradientData &other)
+      self._noteCreation(QGradient.QGradientData, lambda: Rituals.call(
+          'ritual_ZN9QGradient13QGradientDataC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -423,12 +477,74 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGradient, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_type = Field()
+  m_spread = Field()
+  m_data = Field()
+  m_coordinateMode = Field()
+  m_interpolationMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QGradient::Type QGradient::m_type'.
+    """
+    #  reads the data member Type QGradient::m_type
+    return QGradient.Type(self.uglySide.call('ritual_get_9QGradient6m_type'))
+
+  @m_spread.GET
+  def _getM_spread(self) -> Spread:
+    """
+    Reads Qt's data member 'QGradient::Spread QGradient::m_spread'.
+    """
+    #  reads the data member Spread QGradient::m_spread
+    return QGradient.Spread(self.uglySide.call(
+        'ritual_get_9QGradient8m_spread',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> QGradientData:
+    """
+    Reads Qt's data member 'QGradient::QGradientData QGradient::m_data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGradient. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGradientData QGradient::m_data
+    address = self.uglySide.call('ritual_get_9QGradient6m_data')
+    return QGradient.QGradientData._cuteInside(address, self)
+
+  @m_coordinateMode.GET
+  def _getM_coordinateMode(self) -> CoordinateMode:
+    """
+    Reads Qt's data member 'QGradient::CoordinateMode
+    QGradient::m_coordinateMode'.
+    """
+    #  reads the data member CoordinateMode QGradient::m_coordinateMode
+    return QGradient.CoordinateMode(self.uglySide.call(
+        'ritual_get_9QGradient16m_coordinateMode',
+    ))
+
+  @m_interpolationMode.GET
+  def _getM_interpolationMode(self) -> InterpolationMode:
+    """
+    Reads Qt's data member 'QGradient::InterpolationMode
+    QGradient::m_interpolationMode'.
+    """
+    #  reads the data member InterpolationMode QGradient::m_interpolationMode
+    return QGradient.InterpolationMode(self.uglySide.call(
+        'ritual_get_9QGradient19m_interpolationMode',
+    ))
 
   def type(self) -> Type:
     """
@@ -505,6 +621,70 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QGradient::Type QGradient::m_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.Type):
+      raise TypeException('m_type', value, QGradient.Type)
+    #  writes the data member Type QGradient::m_type
+    self.uglySide.call('ritual_set_9QGradient6m_type', value.value)
+
+  @m_spread.SET
+  def _setM_spread(self, value: Spread) -> None:
+    """
+    Writes Qt's data member 'QGradient::Spread QGradient::m_spread'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.Spread):
+      raise TypeException('m_spread', value, QGradient.Spread)
+    #  writes the data member Spread QGradient::m_spread
+    self.uglySide.call('ritual_set_9QGradient8m_spread', value.value)
+
+  @m_data.SET
+  def _setM_data(self, value: QGradientData) -> None:
+    """
+    Writes Qt's data member 'QGradient::QGradientData QGradient::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.QGradientData):
+      raise TypeException('m_data', value, QGradient.QGradientData)
+    #  writes the data member QGradientData QGradient::m_data
+    self.uglySide.call('ritual_set_9QGradient6m_data', self._valueOf(value))
+
+  @m_coordinateMode.SET
+  def _setM_coordinateMode(self, value: CoordinateMode) -> None:
+    """
+    Writes Qt's data member 'QGradient::CoordinateMode
+    QGradient::m_coordinateMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.CoordinateMode):
+      raise TypeException(
+          'm_coordinateMode', value, QGradient.CoordinateMode)
+    #  writes the data member CoordinateMode QGradient::m_coordinateMode
+    self.uglySide.call(
+        'ritual_set_9QGradient16m_coordinateMode', value.value,
+    )
+
+  @m_interpolationMode.SET
+  def _setM_interpolationMode(self, value: InterpolationMode) -> None:
+    """
+    Writes Qt's data member 'QGradient::InterpolationMode
+    QGradient::m_interpolationMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGradient.InterpolationMode):
+      raise TypeException(
+          'm_interpolationMode', value, QGradient.InterpolationMode)
+    #  writes the data member InterpolationMode
+    #      QGradient::m_interpolationMode
+    self.uglySide.call(
+        'ritual_set_9QGradient19m_interpolationMode', value.value,
+    )
 
   @overload(Spread)
   def setSpread(self, spread: Spread) -> None:
@@ -594,6 +774,17 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGradient:
+    """
+    Gives a new QGradient made by Qt's copy constructor: a C++ QGradient of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QGradient:
+    """As '__copy__': C++ copies a QGradient whole."""
+    return QGradient(self)
 
   @overload(THIS)
   def __eq__(self, gradient: QGradient) -> bool:
@@ -685,6 +876,26 @@ class QGradient(CuteMixin, metaclass=MetaCute):
     #  QGradient::QGradient(Preset a0)
     self._noteCreation(QGradient, lambda: Rituals.call(
         'ritual_ZN9QGradientC1ENS_6PresetE', preset.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGradient) -> None:
+    """
+    Notes what was given, for Qt's 'QGradient::QGradient(const QGradient
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qgradient.html#QGradient
+
+    Parameters
+    ----------
+
+    other : QGradient
+      Passed on as a value: Qt reads the C++ QGradient, which stays Python's
+      own.
+    """
+    #  QGradient::QGradient(const QGradient &other)
+    self._noteCreation(QGradient, lambda: Rituals.call(
+        'ritual_ZN9QGradientC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

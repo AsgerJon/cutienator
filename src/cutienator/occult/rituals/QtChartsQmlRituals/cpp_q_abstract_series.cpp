@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18CppQAbstractSeriesD1Ev(CppQAbstractSeries *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQAbstractSeries::CppQAbstractSeries()
+extern "C" Q_DECL_EXPORT
+CppQAbstractSeries *ritual_ZN18CppQAbstractSeriesC1Ev() {
+  return new CppQAbstractSeries();
+}
+
+//  CppQAbstractSeries::CppQAbstractSeries(const CppQAbstractSeries &other)
+extern "C" Q_DECL_EXPORT
+CppQAbstractSeries *ritual_ZN18CppQAbstractSeriesC1ERKS_(
+    const CppQAbstractSeries *other) {
+  return new CppQAbstractSeries(*other);
+}

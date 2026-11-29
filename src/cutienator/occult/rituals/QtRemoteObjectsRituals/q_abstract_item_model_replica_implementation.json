@@ -142,6 +142,60 @@
     ],
     "ritual_drop_QAbstractItemModelReplicaImplementation__QRemoteObjectPendingReply_QtPrivate_MetaAndDataEntries": [
       "nothing", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation10m_rootItem": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation10m_rootItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation10m_initDone": [
+      "bool", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation10m_initDone": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation15m_requestedData": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation15m_requestedData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation21m_requestedHeaderData": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation21m_requestedHeaderData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation17m_pendingRequests": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation17m_pendingRequests": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation1q": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation1q": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation16m_availableRoles": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation16m_availableRoles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation15m_initialAction": [
+      "int", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation15m_initialAction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_39QAbstractItemModelReplicaImplementation23m_initialFetchRolesHint": [
+      "address", "address"
+    ],
+    "ritual_set_39QAbstractItemModelReplicaImplementation23m_initialFetchRolesHint": [
+      "nothing", "address", "address"
     ]
   }
 }

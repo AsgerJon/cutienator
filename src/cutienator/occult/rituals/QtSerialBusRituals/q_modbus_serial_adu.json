@@ -34,6 +34,15 @@
     ],
     "ritual_ZNK16QModbusSerialAdu8checksumItEEDTcvT__EEv": [
       "unsigned short", "address"
+    ],
+    "ritual_ZN16QModbusSerialAduC1ERKS_": ["address", "address"],
+    "ritual_get_16QModbusSerialAdu6m_type": ["int", "address"],
+    "ritual_set_16QModbusSerialAdu6m_type": ["nothing", "address", "int"],
+    "ritual_get_16QModbusSerialAdu6m_data": ["address", "address"],
+    "ritual_set_16QModbusSerialAdu6m_data": ["nothing", "address", "address"],
+    "ritual_get_16QModbusSerialAdu9m_rawData": ["address", "address"],
+    "ritual_set_16QModbusSerialAdu9m_rawData": [
+      "nothing", "address", "address"
     ]
   }
 }

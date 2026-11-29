@@ -374,3 +374,146 @@ bool ritual_ZNK14QMimeMagicRule11matchNumberIjEEbRK10QByteArray(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  QMimeMagicRule::QMimeMagicRule(const QMimeMagicRule &other)
+extern "C" Q_DECL_EXPORT
+QMimeMagicRule *ritual_ZN14QMimeMagicRuleC1ERKS_(
+    const QMimeMagicRule *other) {
+  return new QMimeMagicRule(*other);
+}
+
+//  reads the data member QList<QMimeMagicRule> QMimeMagicRule::m_subMatches
+extern "C" Q_DECL_EXPORT
+QList<QMimeMagicRule> *ritual_get_14QMimeMagicRule12m_subMatches(
+    QMimeMagicRule *self) {
+  return &self->m_subMatches;
+}
+
+//  writes the data member QList<QMimeMagicRule> QMimeMagicRule::m_subMatches
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule12m_subMatches(
+    QMimeMagicRule *self,
+    const QList<QMimeMagicRule> *value) {
+  self->m_subMatches = *value;
+}
+
+//  reads the data member Type QMimeMagicRule::m_type
+extern "C" Q_DECL_EXPORT
+QMimeMagicRule::Type ritual_get_14QMimeMagicRule6m_type(
+    QMimeMagicRule *self) {
+  return self->m_type;
+}
+
+//  writes the data member Type QMimeMagicRule::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule6m_type(
+    QMimeMagicRule *self,
+    QMimeMagicRule::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member QByteArray QMimeMagicRule::m_value
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QMimeMagicRule7m_value(QMimeMagicRule *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QByteArray QMimeMagicRule::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule7m_value(
+    QMimeMagicRule *self,
+    const QByteArray *value) {
+  self->m_value = *value;
+}
+
+//  reads the data member int QMimeMagicRule::m_startPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QMimeMagicRule10m_startPos(QMimeMagicRule *self) {
+  return self->m_startPos;
+}
+
+//  writes the data member int QMimeMagicRule::m_startPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule10m_startPos(
+    QMimeMagicRule *self,
+    int value) {
+  self->m_startPos = value;
+}
+
+//  reads the data member int QMimeMagicRule::m_endPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QMimeMagicRule8m_endPos(QMimeMagicRule *self) {
+  return self->m_endPos;
+}
+
+//  writes the data member int QMimeMagicRule::m_endPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule8m_endPos(QMimeMagicRule *self, int value) {
+  self->m_endPos = value;
+}
+
+//  reads the data member QByteArray QMimeMagicRule::m_mask
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QMimeMagicRule6m_mask(QMimeMagicRule *self) {
+  return &self->m_mask;
+}
+
+//  writes the data member QByteArray QMimeMagicRule::m_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule6m_mask(
+    QMimeMagicRule *self,
+    const QByteArray *value) {
+  self->m_mask = *value;
+}
+
+//  reads the data member QByteArray QMimeMagicRule::m_pattern
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QMimeMagicRule9m_pattern(QMimeMagicRule *self) {
+  return &self->m_pattern;
+}
+
+//  writes the data member QByteArray QMimeMagicRule::m_pattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule9m_pattern(
+    QMimeMagicRule *self,
+    const QByteArray *value) {
+  self->m_pattern = *value;
+}
+
+//  reads the data member quint32 QMimeMagicRule::m_number
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QMimeMagicRule8m_number(QMimeMagicRule *self) {
+  return self->m_number;
+}
+
+//  writes the data member quint32 QMimeMagicRule::m_number
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule8m_number(
+    QMimeMagicRule *self,
+    quint32 value) {
+  self->m_number = value;
+}
+
+//  reads the data member quint32 QMimeMagicRule::m_numberMask
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QMimeMagicRule12m_numberMask(QMimeMagicRule *self) {
+  return self->m_numberMask;
+}
+
+//  writes the data member quint32 QMimeMagicRule::m_numberMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QMimeMagicRule12m_numberMask(
+    QMimeMagicRule *self,
+    quint32 value) {
+  self->m_numberMask = value;
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

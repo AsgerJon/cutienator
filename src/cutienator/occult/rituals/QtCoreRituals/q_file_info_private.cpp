@@ -259,3 +259,103 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QFileInfoPrivateD1Ev(QFileInfoPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
+#include <QtCore/6.12.0/QtCore/private/qfilesystemmetadata_p.h>
+
+//  reads the data member QFileSystemEntry QFileInfoPrivate::fileEntry
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_get_16QFileInfoPrivate9fileEntry(
+    QFileInfoPrivate *self) {
+  return &self->fileEntry;
+}
+
+//  writes the data member QFileSystemEntry QFileInfoPrivate::fileEntry
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileInfoPrivate9fileEntry(
+    QFileInfoPrivate *self,
+    const QFileSystemEntry *value) {
+  self->fileEntry = *value;
+}
+
+//  reads the data member QFileSystemMetaData QFileInfoPrivate::metaData
+extern "C" Q_DECL_EXPORT
+QFileSystemMetaData *ritual_get_16QFileInfoPrivate8metaData(
+    QFileInfoPrivate *self) {
+  return &self->metaData;
+}
+
+//  writes the data member QFileSystemMetaData QFileInfoPrivate::metaData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileInfoPrivate8metaData(
+    QFileInfoPrivate *self,
+    const QFileSystemMetaData *value) {
+  self->metaData = *value;
+}
+
+//  reads the data member uint QFileInfoPrivate::cachedFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QFileInfoPrivate11cachedFlags(QFileInfoPrivate *self) {
+  return self->cachedFlags;
+}
+
+//  writes the data member uint QFileInfoPrivate::cachedFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileInfoPrivate11cachedFlags(
+    QFileInfoPrivate *self,
+    uint value) {
+  self->cachedFlags = value;
+}
+
+//  reads the data member const bool QFileInfoPrivate::isDefaultConstructed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QFileInfoPrivate20isDefaultConstructed(
+    QFileInfoPrivate *self) {
+  return self->isDefaultConstructed;
+}
+
+//  reads the data member bool QFileInfoPrivate::cache_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QFileInfoPrivate13cache_enabled(QFileInfoPrivate *self) {
+  return self->cache_enabled;
+}
+
+//  writes the data member bool QFileInfoPrivate::cache_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileInfoPrivate13cache_enabled(
+    QFileInfoPrivate *self,
+    bool value) {
+  self->cache_enabled = value;
+}
+
+//  reads the data member uint QFileInfoPrivate::fileFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QFileInfoPrivate9fileFlags(QFileInfoPrivate *self) {
+  return self->fileFlags;
+}
+
+//  writes the data member uint QFileInfoPrivate::fileFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileInfoPrivate9fileFlags(
+    QFileInfoPrivate *self,
+    uint value) {
+  self->fileFlags = value;
+}
+
+//  reads the data member qint64 QFileInfoPrivate::fileSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_16QFileInfoPrivate8fileSize(QFileInfoPrivate *self) {
+  return self->fileSize;
+}
+
+//  writes the data member qint64 QFileInfoPrivate::fileSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QFileInfoPrivate8fileSize(
+    QFileInfoPrivate *self,
+    qint64 value) {
+  self->fileSize = value;
+}

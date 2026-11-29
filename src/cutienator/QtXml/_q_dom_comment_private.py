@@ -60,7 +60,7 @@ class QDomCommentPrivate(QDomCharacterDataPrivate):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 2 leans on 'QDomNodePrivate.
+  3 of the 7 functions Qt declares: 3 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -154,24 +154,33 @@ class QDomCommentPrivate(QDomCharacterDataPrivate):
     """
     - Qt's 'QDomCommentPrivate::QDomCommentPrivate(QDomDocumentPrivate *a0,
       QDomNodePrivate *parent, const QString &val)': leans on
-      'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*,
-      QDomNodePrivate*)', which Qt's source does not mark for use from
-      outside Qt and has no code for that could be taken.
+      'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
     - Qt's 'QDomCommentPrivate::QDomCommentPrivate(QDomCommentPrivate *n,
       bool deep)': leans on
       'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which Qt's
       source does not mark for use from outside Qt and has no code for that
       could be taken.
+    - Qt's 'QDomCommentPrivate::QDomCommentPrivate(const QDomCommentPrivate
+      &other)': leans on 'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*,
+      bool)', which Qt's source does not mark for use from outside Qt and has
+      no code for that could be taken.
     """
     raise NotImplementedError(
         "'QDomCommentPrivate.__init__' has no cute function yet. Qt's "
         "'QDomCommentPrivate::QDomCommentPrivate(QDomDocumentPrivate *a0, "
         "QDomNodePrivate *parent, const QString &val)': leans on "
-        "'QDomNodePrivate::QDomNodePrivate(QDomDocumentPrivate*, "
-        "QDomNodePrivate*)', which Qt's source does not mark for use from "
-        "outside Qt and has no code for that could be taken. Qt's "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
         "'QDomCommentPrivate::QDomCommentPrivate(QDomCommentPrivate *n, "
         "bool deep)': leans on "
+        "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken. Qt's "
+        "'QDomCommentPrivate::QDomCommentPrivate(const QDomCommentPrivate "
+        "&other)': leans on "
         "'QDomNodePrivate::QDomNodePrivate(QDomNodePrivate*, bool)', which "
         "Qt's source does not mark for use from outside Qt and has no code "
         "for that could be taken.")

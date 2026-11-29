@@ -64,6 +64,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     its C++ QSurfaceFormat by it, and has no other use for it.
   - Qt's 'std::pair<int, int> QSurfaceFormat::version() const': gives a type
     Python has no way to take yet.
+  - Qt's 'reads the data member QSurfaceFormatPrivate * QSurfaceFormat::d':
+    gives 'QSurfaceFormatPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -849,6 +851,18 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSurfaceFormat:
+    """
+    Gives a new QSurfaceFormat made by Qt's copy constructor: a C++
+    QSurfaceFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSurfaceFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QSurfaceFormat:
+    """As '__copy__': C++ copies a QSurfaceFormat whole."""
+    return QSurfaceFormat(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QSurfaceFormat) -> bool:

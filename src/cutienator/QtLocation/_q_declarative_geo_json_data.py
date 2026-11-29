@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QDeclarativeGeoJsonData(QObject):
   'setModel', 'sourceUrl', 'clear', 'addItem', 'open', 'openUrl', 'save',
   'saveAs', 'setModelToMapContents', 'modelChanged', 'sourceUrlChanged',
   'toVariant', 'dumpGeoJSON', 'writeDebug', 'toString'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoJsonData that Python can read are attributes, 2 in all:
+  'm_content', 'm_url'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -278,12 +282,49 @@ class QDeclarativeGeoJsonData(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoJsonData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_content = Field()
+  m_url = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_content.GET
+  def _getM_content(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QDeclarativeGeoJsonData::m_content' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoJsonData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QDeclarativeGeoJsonData::m_content
+    address = self.uglySide.call(
+        'ritual_get_23QDeclarativeGeoJsonData9m_content',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_url.GET
+  def _getM_url(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QDeclarativeGeoJsonData::m_url' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDeclarativeGeoJsonData. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QUrl QDeclarativeGeoJsonData::m_url
+    address = self.uglySide.call(
+        'ritual_get_23QDeclarativeGeoJsonData5m_url',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -349,6 +390,35 @@ class QDeclarativeGeoJsonData(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_content.SET
+  def _setM_content(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QDeclarativeGeoJsonData::m_content'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_content', value, QVariant)
+    #  writes the data member QVariant QDeclarativeGeoJsonData::m_content
+    self.uglySide.call(
+        'ritual_set_23QDeclarativeGeoJsonData9m_content',
+        self._valueOf(value),
+    )
+
+  @m_url.SET
+  def _setM_url(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QDeclarativeGeoJsonData::m_url'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_url', value, QUrl)
+    #  writes the data member QUrl QDeclarativeGeoJsonData::m_url
+    self.uglySide.call(
+        'ritual_set_23QDeclarativeGeoJsonData5m_url', self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setModel(self, model: QVariant) -> None:

@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QParameterForeignD1Ev(QParameterForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QParameterForeign::QParameterForeign()
+extern "C" Q_DECL_EXPORT
+QParameterForeign *ritual_ZN17QParameterForeignC1Ev() {
+  return new QParameterForeign();
+}
+
+//  QParameterForeign::QParameterForeign(const QParameterForeign &other)
+extern "C" Q_DECL_EXPORT
+QParameterForeign *ritual_ZN17QParameterForeignC1ERKS_(
+    const QParameterForeign *other) {
+  return new QParameterForeign(*other);
+}

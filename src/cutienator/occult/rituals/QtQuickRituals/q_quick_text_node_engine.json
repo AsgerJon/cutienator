@@ -77,6 +77,87 @@
     "ritual_ZN20QQuickTextNodeEngine12mergeFormatsEP11QTextLayoutP15QVarLengthArrayINS0_11FormatRangeELx256EE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN20QQuickTextNodeEngineD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQuickTextNodeEngineD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQuickTextNodeEngineC1ERKS_": ["address", "address"],
+    "ritual_get_20QQuickTextNodeEngine16m_selectionColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine16m_selectionColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine11m_textColor": ["address", "address"],
+    "ritual_set_20QQuickTextNodeEngine11m_textColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine17m_backgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine17m_backgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine17m_decorationColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine17m_decorationColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine19m_selectedTextColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine19m_selectedTextColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine13m_anchorColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine13m_anchorColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine10m_position": ["address", "address"],
+    "ritual_set_20QQuickTextNodeEngine10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine16m_underlineStyle": ["int", "address"],
+    "ritual_set_20QQuickTextNodeEngine16m_underlineStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine13m_currentLine": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine13m_currentLine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine22m_currentTextDirection": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine22m_currentTextDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine16m_selectionRects": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine16m_selectionRects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine16m_processedNodes": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine16m_processedNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine18m_devicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine18m_devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14m_hasSelection": ["bool", "address"],
+    "ritual_set_20QQuickTextNodeEngine14m_hasSelection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QQuickTextNodeEngine13m_hasContents": ["bool", "address"],
+    "ritual_set_20QQuickTextNodeEngine13m_hasContents": [
+      "nothing", "address", "bool"
+    ]
   }
 }

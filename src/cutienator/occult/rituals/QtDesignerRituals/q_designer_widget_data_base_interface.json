@@ -82,6 +82,12 @@
     ],
     "ritual_own_ZNK32QDesignerWidgetDataBaseInterface4coreEv": [
       "address", "address"
+    ],
+    "ritual_get_32QDesignerWidgetDataBaseInterface7m_items": [
+      "address", "address"
+    ],
+    "ritual_set_32QDesignerWidgetDataBaseInterface7m_items": [
+      "nothing", "address", "address"
     ]
   }
 }

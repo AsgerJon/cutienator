@@ -325,3 +325,36 @@ bool ritual_take_QDeclarativeCircleMapItemPrivate(
     void *call) {
   return static_cast<CuteQDeclarativeCircleMapItemPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/QtPositioning>
+#include <QtPositioning/6.12.0/QtPositioning/private/qdoublevector2d_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QDeclarativeCircleMapItem &
+//      QDeclarativeCircleMapItemPrivate::m_circle
+extern "C" Q_DECL_EXPORT
+QDeclarativeCircleMapItem *ritual_get_32QDeclarativeCircleMapItemPrivate8m_circle(
+    QDeclarativeCircleMapItemPrivate *self) {
+  return &(self->m_circle);
+}
+
+//  reads the data member QList<QDoubleVector2D>
+//      QDeclarativeCircleMapItemPrivate::m_circlePath
+extern "C" Q_DECL_EXPORT
+QList<QDoubleVector2D> *ritual_get_32QDeclarativeCircleMapItemPrivate12m_circlePath(
+    QDeclarativeCircleMapItemPrivate *self) {
+  return &self->m_circlePath;
+}
+
+//  writes the data member QList<QDoubleVector2D>
+//      QDeclarativeCircleMapItemPrivate::m_circlePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QDeclarativeCircleMapItemPrivate12m_circlePath(
+    QDeclarativeCircleMapItemPrivate *self,
+    const QList<QDoubleVector2D> *value) {
+  self->m_circlePath = *value;
+}

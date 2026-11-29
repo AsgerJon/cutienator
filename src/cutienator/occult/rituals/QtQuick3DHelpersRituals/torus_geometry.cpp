@@ -517,3 +517,115 @@ void ritual_drop_TorusGeometry__TorusGeometry_GeometryData(
     TorusGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int TorusGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+int ritual_get_13TorusGeometry7m_rings(TorusGeometry *self) {
+  return self->m_rings;
+}
+
+//  writes the data member int TorusGeometry::m_rings
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry7m_rings(TorusGeometry *self, int value) {
+  self->m_rings = value;
+}
+
+//  reads the data member int TorusGeometry::m_segments
+extern "C" Q_DECL_EXPORT
+int ritual_get_13TorusGeometry10m_segments(TorusGeometry *self) {
+  return self->m_segments;
+}
+
+//  writes the data member int TorusGeometry::m_segments
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry10m_segments(TorusGeometry *self, int value) {
+  self->m_segments = value;
+}
+
+//  reads the data member float TorusGeometry::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_13TorusGeometry8m_radius(TorusGeometry *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float TorusGeometry::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry8m_radius(TorusGeometry *self, float value) {
+  self->m_radius = value;
+}
+
+//  reads the data member float TorusGeometry::m_tubeRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_13TorusGeometry12m_tubeRadius(TorusGeometry *self) {
+  return self->m_tubeRadius;
+}
+
+//  writes the data member float TorusGeometry::m_tubeRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry12m_tubeRadius(
+    TorusGeometry *self,
+    float value) {
+  self->m_tubeRadius = value;
+}
+
+//  reads the data member bool TorusGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13TorusGeometry14m_asynchronous(TorusGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool TorusGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry14m_asynchronous(
+    TorusGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status TorusGeometry::m_status
+extern "C" Q_DECL_EXPORT
+TorusGeometry::Status ritual_get_13TorusGeometry8m_status(
+    TorusGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status TorusGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry8m_status(
+    TorusGeometry *self,
+    TorusGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool TorusGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13TorusGeometry25m_geometryUpdateRequested(
+    TorusGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool TorusGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry25m_geometryUpdateRequested(
+    TorusGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool TorusGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13TorusGeometry20m_pendingAsyncUpdate(TorusGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool TorusGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_13TorusGeometry20m_pendingAsyncUpdate(
+    TorusGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

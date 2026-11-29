@@ -60,6 +60,11 @@
     "ritual_ZN25QRhiShaderResourceBinding15bufferLoadStoreEi6QFlagsINS_9StageFlagEEP10QRhiBufferjj": [
       "address", "int", "int", "address", "unsigned int", "unsigned int"
     ],
-    "ritual_ZN25QRhiShaderResourceBindingD1Ev": ["nothing", "address"]
+    "ritual_ZN25QRhiShaderResourceBindingD1Ev": ["nothing", "address"],
+    "ritual_ZN25QRhiShaderResourceBindingC1ERKS_": ["address", "address"],
+    "ritual_get_25QRhiShaderResourceBinding1d": ["address", "address"],
+    "ritual_set_25QRhiShaderResourceBinding1d": [
+      "nothing", "address", "address"
+    ]
   }
 }

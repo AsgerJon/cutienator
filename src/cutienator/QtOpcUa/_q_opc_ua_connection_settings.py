@@ -182,6 +182,18 @@ class QOpcUaConnectionSettings(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaConnectionSettings:
+    """
+    Gives a new QOpcUaConnectionSettings made by Qt's copy constructor: a C++
+    QOpcUaConnectionSettings of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaConnectionSettings(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaConnectionSettings:
+    """As '__copy__': C++ copies a QOpcUaConnectionSettings whole."""
+    return QOpcUaConnectionSettings(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaConnectionSettings) -> bool:
     """

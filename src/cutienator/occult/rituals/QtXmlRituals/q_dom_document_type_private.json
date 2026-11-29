@@ -47,6 +47,28 @@
     "ritual_own_ZN23QDomDocumentTypePrivate11appendChildEP15QDomNodePrivate": [
       "address", "address", "address"
     ],
-    "ritual_own_ZNK23QDomDocumentTypePrivate8nodeTypeEv": ["int", "address"]
+    "ritual_own_ZNK23QDomDocumentTypePrivate8nodeTypeEv": ["int", "address"],
+    "ritual_get_23QDomDocumentTypePrivate8entities": ["address", "address"],
+    "ritual_set_23QDomDocumentTypePrivate8entities": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDomDocumentTypePrivate9notations": ["address", "address"],
+    "ritual_set_23QDomDocumentTypePrivate9notations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDomDocumentTypePrivate8publicId": ["text", "address"],
+    "ritual_set_23QDomDocumentTypePrivate8publicId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QDomDocumentTypePrivate8systemId": ["text", "address"],
+    "ritual_set_23QDomDocumentTypePrivate8systemId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QDomDocumentTypePrivate14internalSubset": [
+      "text", "address"
+    ],
+    "ritual_set_23QDomDocumentTypePrivate14internalSubset": [
+      "nothing", "address", "text"
+    ]
   }
 }

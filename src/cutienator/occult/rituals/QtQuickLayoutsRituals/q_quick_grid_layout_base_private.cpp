@@ -372,3 +372,131 @@ void ritual_own_ZN27QQuickGridLayoutBasePrivate12mirrorChangeEv(
     QQuickGridLayoutBasePrivate *self) {
   self->QQuickGridLayoutBasePrivate::mirrorChange();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuickLayouts/6.12.0/QtQuickLayouts/private/qquickgridlayoutengine_p.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qquickitem.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickGridLayoutEngine
+//      QQuickGridLayoutBasePrivate::engine
+extern "C" Q_DECL_EXPORT
+QQuickGridLayoutEngine *ritual_get_27QQuickGridLayoutBasePrivate6engine(
+    QQuickGridLayoutBasePrivate *self) {
+  return &self->engine;
+}
+
+//  writes the data member QQuickGridLayoutEngine
+//      QQuickGridLayoutBasePrivate::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate6engine(
+    QQuickGridLayoutBasePrivate *self,
+    const QQuickGridLayoutEngine *value) {
+  self->engine = *value;
+}
+
+//  reads the data member Qt::Orientation
+//      QQuickGridLayoutBasePrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_27QQuickGridLayoutBasePrivate11orientation(
+    QQuickGridLayoutBasePrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QQuickGridLayoutBasePrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate11orientation(
+    QQuickGridLayoutBasePrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickGridLayoutBasePrivate::m_recurRearrangeCounter
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_27QQuickGridLayoutBasePrivate23m_recurRearrangeCounter(
+    QQuickGridLayoutBasePrivate *self) {
+  return self->m_recurRearrangeCounter;
+}
+
+//  writes the data member unsigned int
+//      QQuickGridLayoutBasePrivate::m_recurRearrangeCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate23m_recurRearrangeCounter(
+    QQuickGridLayoutBasePrivate *self,
+    unsigned int value) {
+  self->m_recurRearrangeCounter = value;
+}
+
+//  reads the data member unsigned int
+//      QQuickGridLayoutBasePrivate::m_rearranging
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_27QQuickGridLayoutBasePrivate13m_rearranging(
+    QQuickGridLayoutBasePrivate *self) {
+  return self->m_rearranging;
+}
+
+//  writes the data member unsigned int
+//      QQuickGridLayoutBasePrivate::m_rearranging
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate13m_rearranging(
+    QQuickGridLayoutBasePrivate *self,
+    unsigned int value) {
+  self->m_rearranging = value;
+}
+
+//  reads the data member QList<QQuickItem *>
+//      QQuickGridLayoutBasePrivate::m_invalidateAfterRearrange
+extern "C" Q_DECL_EXPORT
+QList<QQuickItem *> *ritual_get_27QQuickGridLayoutBasePrivate26m_invalidateAfterRearrange(
+    QQuickGridLayoutBasePrivate *self) {
+  return &self->m_invalidateAfterRearrange;
+}
+
+//  writes the data member QList<QQuickItem *>
+//      QQuickGridLayoutBasePrivate::m_invalidateAfterRearrange
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate26m_invalidateAfterRearrange(
+    QQuickGridLayoutBasePrivate *self,
+    const QList<QQuickItem *> *value) {
+  self->m_invalidateAfterRearrange = *value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QQuickGridLayoutBasePrivate::m_layoutDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_27QQuickGridLayoutBasePrivate17m_layoutDirection(
+    QQuickGridLayoutBasePrivate *self) {
+  return self->m_layoutDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QQuickGridLayoutBasePrivate::m_layoutDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate17m_layoutDirection(
+    QQuickGridLayoutBasePrivate *self,
+    Qt::LayoutDirection value) {
+  self->m_layoutDirection = value;
+}
+
+//  reads the data member QQuickLayoutStyleInfo *
+//      QQuickGridLayoutBasePrivate::styleInfo
+extern "C" Q_DECL_EXPORT
+QQuickLayoutStyleInfo *ritual_get_27QQuickGridLayoutBasePrivate9styleInfo(
+    QQuickGridLayoutBasePrivate *self) {
+  return self->styleInfo;
+}
+
+//  writes the data member QQuickLayoutStyleInfo *
+//      QQuickGridLayoutBasePrivate::styleInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGridLayoutBasePrivate9styleInfo(
+    QQuickGridLayoutBasePrivate *self,
+    QQuickLayoutStyleInfo *value) {
+  self->styleInfo = value;
+}

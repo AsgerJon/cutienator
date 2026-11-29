@@ -153,6 +153,17 @@ class QOcspResponse(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOcspResponse:
+    """
+    Gives a new QOcspResponse made by Qt's copy constructor: a C++
+    QOcspResponse of its own, which Python owns, holding what this one holds.
+    """
+    return QOcspResponse(self)
+
+  def __deepcopy__(self, memo: dict) -> QOcspResponse:
+    """As '__copy__': C++ copies a QOcspResponse whole."""
+    return QOcspResponse(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOcspResponse) -> bool:
     """

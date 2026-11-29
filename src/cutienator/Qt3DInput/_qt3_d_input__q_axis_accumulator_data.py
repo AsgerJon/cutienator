@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import Qt3DInput
 
 
 class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,11 @@ class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QAxisAccumulatorData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DInput::QAxisAccumulatorData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QAxisAccumulatorData that Python can read are attributes, 3 in
+  all: 'sourceAxisId', 'sourceAxisType', 'scale'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +87,14 @@ class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAxisAccumulatorData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sourceAxisId = Field()
+  sourceAxisType = Field()
+  scale = Field()
 
   #  Virtual Variables
 
@@ -85,9 +102,96 @@ class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sourceAxisId.GET
+  def _getSourceAxisId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::QAxisAccumulatorData::sourceAxisId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::QAxisAccumulatorData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::QAxisAccumulatorData::sourceAxisId
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput20QAxisAccumulatorData12sourceAxisId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @sourceAxisType.GET
+  def _getSourceAxisType(self) -> Qt3DInput.QAxisAccumulator.SourceAxisType:
+    """
+    Reads Qt's data member 'Qt3DInput::QAxisAccumulator::SourceAxisType
+    Qt3DInput::QAxisAccumulatorData::sourceAxisType'.
+    """
+    #  reads the data member QAxisAccumulator::SourceAxisType
+    #      Qt3DInput::QAxisAccumulatorData::sourceAxisType
+    return Qt3DInput.QAxisAccumulator.SourceAxisType(self.uglySide.call(
+        'ritual_get_9Qt3DInput20QAxisAccumulatorData14sourceAxisType',
+    ))
+
+  @scale.GET
+  def _getScale(self) -> float:
+    """
+    Reads Qt's data member 'float Qt3DInput::QAxisAccumulatorData::scale'.
+    """
+    #  reads the data member float Qt3DInput::QAxisAccumulatorData::scale
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput20QAxisAccumulatorData5scale',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceAxisId.SET
+  def _setSourceAxisId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::QAxisAccumulatorData::sourceAxisId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('sourceAxisId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::QAxisAccumulatorData::sourceAxisId
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QAxisAccumulatorData12sourceAxisId',
+        self._valueOf(value),
+    )
+
+  @sourceAxisType.SET
+  def _setSourceAxisType(
+      self,
+      value: Qt3DInput.QAxisAccumulator.SourceAxisType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::QAxisAccumulator::SourceAxisType
+    Qt3DInput::QAxisAccumulatorData::sourceAxisType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DInput.QAxisAccumulator.SourceAxisType):
+      raise TypeException(
+          'sourceAxisType', value, Qt3DInput.QAxisAccumulator.SourceAxisType)
+    #  writes the data member QAxisAccumulator::SourceAxisType
+    #      Qt3DInput::QAxisAccumulatorData::sourceAxisType
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QAxisAccumulatorData14sourceAxisType',
+        value.value,
+    )
+
+  @scale.SET
+  def _setScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float Qt3DInput::QAxisAccumulatorData::scale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('scale', value, int, float)
+    #  writes the data member float Qt3DInput::QAxisAccumulatorData::scale
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput20QAxisAccumulatorData5scale', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +201,61 @@ class QAxisAccumulatorData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAxisAccumulatorData:
+    """
+    Gives a new Qt3DInput::QAxisAccumulatorData made by Qt's copy
+    constructor: a C++ Qt3DInput::QAxisAccumulatorData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAxisAccumulatorData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAxisAccumulatorData:
+    """As '__copy__': C++ copies a Qt3DInput::QAxisAccumulatorData whole."""
+    return QAxisAccumulatorData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAxisAccumulatorData::QAxisAccumulatorData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qaxisaccumulatordata.html
+    """
+    #  Qt3DInput::QAxisAccumulatorData::QAxisAccumulatorData()
+    self._noteCreation(QAxisAccumulatorData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput20QAxisAccumulatorDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAxisAccumulatorData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAxisAccumulatorData::QAxisAccumulatorData(const
+    Qt3DInput::QAxisAccumulatorData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qaxisaccumulatordata.html
+
+    Parameters
+    ----------
+
+    other : QAxisAccumulatorData
+      Passed on as a value: Qt reads the C++ Qt3DInput::QAxisAccumulatorData,
+      which stays Python's own.
+    """
+    #  Qt3DInput::QAxisAccumulatorData::QAxisAccumulatorData(const
+    #      Qt3DInput::QAxisAccumulatorData &other)
+    self._noteCreation(QAxisAccumulatorData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput20QAxisAccumulatorDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

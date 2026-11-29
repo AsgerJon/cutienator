@@ -161,6 +161,18 @@ class QCalendarPermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCalendarPermission:
+    """
+    Gives a new QCalendarPermission made by Qt's copy constructor: a C++
+    QCalendarPermission of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCalendarPermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QCalendarPermission:
+    """As '__copy__': C++ copies a QCalendarPermission whole."""
+    return QCalendarPermission(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

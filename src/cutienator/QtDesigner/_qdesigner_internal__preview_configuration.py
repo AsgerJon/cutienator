@@ -258,6 +258,18 @@ class PreviewConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PreviewConfiguration:
+    """
+    Gives a new qdesigner_internal::PreviewConfiguration made by Qt's copy
+    constructor: a C++ qdesigner_internal::PreviewConfiguration of its own,
+    which Python owns, holding what this one holds.
+    """
+    return PreviewConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> PreviewConfiguration:
+    """As '__copy__': C++ copies a qdesigner_internal::PreviewConfiguration whole."""
+    return PreviewConfiguration(self)
+
   @overload(THIS)
   def __eq__(self, rhs: PreviewConfiguration) -> bool:
     """

@@ -11116,3 +11116,27 @@ QByteArray *ritual_own_ZNK11QEucJpCodec18convertFromUnicodeEPK5QChariPN20QString
 
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(big_codecs)
+
+//  reads the data member const QJpUnicodeConv * QEucJpCodec::conv
+extern "C" Q_DECL_EXPORT
+const QJpUnicodeConv *ritual_get_11QEucJpCodec4conv(QEucJpCodec *self) {
+  return self->conv;
+}
+
+//  writes the data member const QJpUnicodeConv * QEucJpCodec::conv
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QEucJpCodec4conv(
+    QEucJpCodec *self,
+    const QJpUnicodeConv *value) {
+  self->conv = value;
+}
+
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)

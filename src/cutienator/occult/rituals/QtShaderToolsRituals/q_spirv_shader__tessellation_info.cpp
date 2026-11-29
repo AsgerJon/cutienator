@@ -13,3 +13,21 @@ void ritual_ZN12QSpirvShader16TessellationInfoD1Ev(
     QSpirvShader::TessellationInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSpirvShader::TessellationInfo::TessellationInfo()
+extern "C" Q_DECL_EXPORT
+QSpirvShader::TessellationInfo *ritual_ZN12QSpirvShader16TessellationInfoC1Ev() {
+  return new QSpirvShader::TessellationInfo();
+}
+
+//  QSpirvShader::TessellationInfo::TessellationInfo(const
+//      QSpirvShader::TessellationInfo &other)
+extern "C" Q_DECL_EXPORT
+QSpirvShader::TessellationInfo *ritual_ZN12QSpirvShader16TessellationInfoC1ERKS0_(
+    const QSpirvShader::TessellationInfo *other) {
+  return new QSpirvShader::TessellationInfo(*other);
+}

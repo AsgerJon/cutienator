@@ -53,3 +53,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12ZPrePassPassD1Ev(ZPrePassPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QSSGRenderableObjectList
+//      ZPrePassPass::renderedDepthWriteObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_12ZPrePassPass25renderedDepthWriteObjects(
+    ZPrePassPass *self) {
+  return &self->renderedDepthWriteObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      ZPrePassPass::renderedDepthWriteObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ZPrePassPass25renderedDepthWriteObjects(
+    ZPrePassPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->renderedDepthWriteObjects = *value;
+}
+
+//  reads the data member QSSGRenderableObjectList
+//      ZPrePassPass::renderedOpaqueDepthPrepassObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_12ZPrePassPass33renderedOpaqueDepthPrepassObjects(
+    ZPrePassPass *self) {
+  return &self->renderedOpaqueDepthPrepassObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      ZPrePassPass::renderedOpaqueDepthPrepassObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ZPrePassPass33renderedOpaqueDepthPrepassObjects(
+    ZPrePassPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->renderedOpaqueDepthPrepassObjects = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState ZPrePassPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_12ZPrePassPass2ps(
+    ZPrePassPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState ZPrePassPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ZPrePassPass2ps(
+    ZPrePassPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member bool ZPrePassPass::active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12ZPrePassPass6active(ZPrePassPass *self) {
+  return self->active;
+}
+
+//  writes the data member bool ZPrePassPass::active
+extern "C" Q_DECL_EXPORT
+void ritual_set_12ZPrePassPass6active(ZPrePassPass *self, bool value) {
+  self->active = value;
+}

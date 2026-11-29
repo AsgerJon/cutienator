@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -39,8 +43,10 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QLoggingSettingsParser that has a ritual and that
   Python can call so far, 3 names in all: 'setImplicitRulesSection',
-  'setContent', 'rules'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'setContent', 'rules'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QLoggingSettingsParser that Python can
+  read are attributes, 2 in all: 'm_inRulesSection', '_rules'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,7 +60,7 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -96,12 +102,45 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLoggingSettingsParser, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_inRulesSection = Field()
+  _rules = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inRulesSection.GET
+  def _getM_inRulesSection(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLoggingSettingsParser::m_inRulesSection'.
+    """
+    #  reads the data member bool QLoggingSettingsParser::m_inRulesSection
+    return self.uglySide.call(
+        'ritual_get_22QLoggingSettingsParser16m_inRulesSection',
+    )
+
+  @_rules.GET
+  def _getRules(self) -> QList[QLoggingRule]:
+    """
+    Reads Qt's data member 'QList<QLoggingRule>
+    QLoggingSettingsParser::_rules' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QLoggingSettingsParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QLoggingRule>
+    #      QLoggingSettingsParser::_rules
+    address = self.uglySide.call(
+        'ritual_get_22QLoggingSettingsParser6_rules',
+    )
+    from . import QLoggingRule
+    return QList[QLoggingRule]._cuteInside(address, self)
 
   def rules(self) -> QList[QLoggingRule]:
     """
@@ -125,6 +164,37 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inRulesSection.SET
+  def _setM_inRulesSection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLoggingSettingsParser::m_inRulesSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_inRulesSection', value, bool)
+    #  writes the data member bool QLoggingSettingsParser::m_inRulesSection
+    self.uglySide.call(
+        'ritual_set_22QLoggingSettingsParser16m_inRulesSection', value,
+    )
+
+  @_rules.SET
+  def _setRules(self, value: QList[QLoggingRule]) -> None:
+    """
+    Writes Qt's data member 'QList<QLoggingRule>
+    QLoggingSettingsParser::_rules'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLoggingRule
+    if isinstance(value, (list, tuple)):
+      value = QList[QLoggingRule](value)
+    if not isinstance(value, QList[QLoggingRule]):
+      raise TypeException('_rules', value, QList[QLoggingRule])
+    #  writes the data member QList<QLoggingRule>
+    #      QLoggingSettingsParser::_rules
+    self.uglySide.call(
+        'ritual_set_22QLoggingSettingsParser6_rules', self._valueOf(value),
+    )
 
   @overload(bool)
   def setImplicitRulesSection(self, inRulesSection: bool) -> None:
@@ -181,9 +251,59 @@ class QLoggingSettingsParser(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLoggingSettingsParser:
+    """
+    Gives a new QLoggingSettingsParser made by Qt's copy constructor: a C++
+    QLoggingSettingsParser of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLoggingSettingsParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QLoggingSettingsParser:
+    """As '__copy__': C++ copies a QLoggingSettingsParser whole."""
+    return QLoggingSettingsParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLoggingSettingsParser::QLoggingSettingsParser()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingsettingsparser.html#QLoggingSettingsParser
+    """
+    #  QLoggingSettingsParser::QLoggingSettingsParser()
+    self._noteCreation(QLoggingSettingsParser, lambda: Rituals.call(
+        'ritual_ZN22QLoggingSettingsParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLoggingSettingsParser) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLoggingSettingsParser::QLoggingSettingsParser(const
+    QLoggingSettingsParser &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qloggingsettingsparser.html#QLoggingSettingsParser
+
+    Parameters
+    ----------
+
+    other : QLoggingSettingsParser
+      Passed on as a value: Qt reads the C++ QLoggingSettingsParser, which
+      stays Python's own.
+    """
+    #  QLoggingSettingsParser::QLoggingSettingsParser(const
+    #      QLoggingSettingsParser &other)
+    self._noteCreation(QLoggingSettingsParser, lambda: Rituals.call(
+        'ritual_ZN22QLoggingSettingsParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

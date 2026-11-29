@@ -12,6 +12,26 @@
     "ritual_ZN3QV418IdentifierHashDataD1Ev": ["nothing", "address"],
     "ritual_ZNK3QV418IdentifierHashData11markObjectsEPNS_9MarkStackE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_3QV418IdentifierHashData5alloc": ["int", "address"],
+    "ritual_set_3QV418IdentifierHashData5alloc": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV418IdentifierHashData4size": ["int", "address"],
+    "ritual_set_3QV418IdentifierHashData4size": ["nothing", "address", "int"],
+    "ritual_get_3QV418IdentifierHashData7numBits": ["int", "address"],
+    "ritual_set_3QV418IdentifierHashData7numBits": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV418IdentifierHashData15identifierTable": [
+      "address", "address"
+    ],
+    "ritual_set_3QV418IdentifierHashData15identifierTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV418IdentifierHashData7entries": ["address", "address"],
+    "ritual_set_3QV418IdentifierHashData7entries": [
+      "nothing", "address", "address"
     ]
   }
 }

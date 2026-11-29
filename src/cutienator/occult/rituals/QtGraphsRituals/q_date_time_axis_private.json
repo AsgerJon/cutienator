@@ -45,6 +45,50 @@
       "nothing", "address", "double", "double"
     ],
     "ritual_own_ZN20QDateTimeAxisPrivate3minEv": ["double", "address"],
-    "ritual_own_ZN20QDateTimeAxisPrivate3maxEv": ["double", "address"]
+    "ritual_own_ZN20QDateTimeAxisPrivate3maxEv": ["double", "address"],
+    "ritual_get_20QDateTimeAxisPrivate5m_min": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate5m_min": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate5m_max": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate5m_max": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate10m_timeZone": ["address", "address"],
+    "ritual_set_20QDateTimeAxisPrivate10m_timeZone": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate11m_tickCount": [
+      "long long", "address"
+    ],
+    "ritual_set_20QDateTimeAxisPrivate11m_tickCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate14m_subTickCount": [
+      "long long", "address"
+    ],
+    "ritual_set_20QDateTimeAxisPrivate14m_subTickCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate8m_format": ["text", "address"],
+    "ritual_set_20QDateTimeAxisPrivate8m_format": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate6m_zoom": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate6m_zoom": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate5m_pan": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate5m_pan": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate11m_visualMin": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate11m_visualMin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QDateTimeAxisPrivate11m_visualMax": ["double", "address"],
+    "ritual_set_20QDateTimeAxisPrivate11m_visualMax": [
+      "nothing", "address", "double"
+    ]
   }
 }

@@ -2332,3 +2332,463 @@ bool ritual_ZNK29QHttpNetworkConnectionChannel15isSocketReadingEv(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtNetwork/6.12.0/QtNetwork/private/qhttpnetworkrequest_p.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QIODevice * QHttpNetworkConnectionChannel::socket
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_29QHttpNetworkConnectionChannel6socket(
+    QHttpNetworkConnectionChannel *self) {
+  return self->socket;
+}
+
+//  writes the data member QIODevice * QHttpNetworkConnectionChannel::socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel6socket(
+    QHttpNetworkConnectionChannel *self,
+    QIODevice *value) {
+  self->socket = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionChannel::ssl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel3ssl(
+    QHttpNetworkConnectionChannel *self) {
+  return self->ssl;
+}
+
+//  writes the data member bool QHttpNetworkConnectionChannel::ssl
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel3ssl(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->ssl = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionChannel::isInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel13isInitialized(
+    QHttpNetworkConnectionChannel *self) {
+  return self->isInitialized;
+}
+
+//  writes the data member bool QHttpNetworkConnectionChannel::isInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel13isInitialized(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->isInitialized = value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::waitingForPotentialAbort
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel24waitingForPotentialAbort(
+    QHttpNetworkConnectionChannel *self) {
+  return self->waitingForPotentialAbort;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::waitingForPotentialAbort
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel24waitingForPotentialAbort(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->waitingForPotentialAbort = value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::needInvokeReceiveReply
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel22needInvokeReceiveReply(
+    QHttpNetworkConnectionChannel *self) {
+  return self->needInvokeReceiveReply;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::needInvokeReceiveReply
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel22needInvokeReceiveReply(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->needInvokeReceiveReply = value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::needInvokeReadyRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel19needInvokeReadyRead(
+    QHttpNetworkConnectionChannel *self) {
+  return self->needInvokeReadyRead;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::needInvokeReadyRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel19needInvokeReadyRead(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->needInvokeReadyRead = value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::needInvokeSendRequest
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel21needInvokeSendRequest(
+    QHttpNetworkConnectionChannel *self) {
+  return self->needInvokeSendRequest;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::needInvokeSendRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel21needInvokeSendRequest(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->needInvokeSendRequest = value;
+}
+
+//  reads the data member ChannelState QHttpNetworkConnectionChannel::state
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionChannel::ChannelState ritual_get_29QHttpNetworkConnectionChannel5state(
+    QHttpNetworkConnectionChannel *self) {
+  return self->state;
+}
+
+//  writes the data member ChannelState QHttpNetworkConnectionChannel::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel5state(
+    QHttpNetworkConnectionChannel *self,
+    QHttpNetworkConnectionChannel::ChannelState value) {
+  self->state = value;
+}
+
+//  reads the data member QHttpNetworkRequest
+//      QHttpNetworkConnectionChannel::request
+extern "C" Q_DECL_EXPORT
+QHttpNetworkRequest *ritual_get_29QHttpNetworkConnectionChannel7request(
+    QHttpNetworkConnectionChannel *self) {
+  return &self->request;
+}
+
+//  writes the data member QHttpNetworkRequest
+//      QHttpNetworkConnectionChannel::request
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel7request(
+    QHttpNetworkConnectionChannel *self,
+    const QHttpNetworkRequest *value) {
+  self->request = *value;
+}
+
+//  reads the data member QHttpNetworkReply *
+//      QHttpNetworkConnectionChannel::reply
+extern "C" Q_DECL_EXPORT
+QHttpNetworkReply *ritual_get_29QHttpNetworkConnectionChannel5reply(
+    QHttpNetworkConnectionChannel *self) {
+  return self->reply;
+}
+
+//  writes the data member QHttpNetworkReply *
+//      QHttpNetworkConnectionChannel::reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel5reply(
+    QHttpNetworkConnectionChannel *self,
+    QHttpNetworkReply *value) {
+  self->reply = value;
+}
+
+//  reads the data member qint64 QHttpNetworkConnectionChannel::written
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_29QHttpNetworkConnectionChannel7written(
+    QHttpNetworkConnectionChannel *self) {
+  return self->written;
+}
+
+//  writes the data member qint64 QHttpNetworkConnectionChannel::written
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel7written(
+    QHttpNetworkConnectionChannel *self,
+    qint64 value) {
+  self->written = value;
+}
+
+//  reads the data member qint64 QHttpNetworkConnectionChannel::bytesTotal
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_29QHttpNetworkConnectionChannel10bytesTotal(
+    QHttpNetworkConnectionChannel *self) {
+  return self->bytesTotal;
+}
+
+//  writes the data member qint64 QHttpNetworkConnectionChannel::bytesTotal
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel10bytesTotal(
+    QHttpNetworkConnectionChannel *self,
+    qint64 value) {
+  self->bytesTotal = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionChannel::resendCurrent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel13resendCurrent(
+    QHttpNetworkConnectionChannel *self) {
+  return self->resendCurrent;
+}
+
+//  writes the data member bool QHttpNetworkConnectionChannel::resendCurrent
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel13resendCurrent(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->resendCurrent = value;
+}
+
+//  reads the data member int QHttpNetworkConnectionChannel::lastStatus
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QHttpNetworkConnectionChannel10lastStatus(
+    QHttpNetworkConnectionChannel *self) {
+  return self->lastStatus;
+}
+
+//  writes the data member int QHttpNetworkConnectionChannel::lastStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel10lastStatus(
+    QHttpNetworkConnectionChannel *self,
+    int value) {
+  self->lastStatus = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionChannel::pendingEncrypt
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel14pendingEncrypt(
+    QHttpNetworkConnectionChannel *self) {
+  return self->pendingEncrypt;
+}
+
+//  writes the data member bool QHttpNetworkConnectionChannel::pendingEncrypt
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel14pendingEncrypt(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->pendingEncrypt = value;
+}
+
+//  reads the data member int
+//      QHttpNetworkConnectionChannel::reconnectAttempts
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QHttpNetworkConnectionChannel17reconnectAttempts(
+    QHttpNetworkConnectionChannel *self) {
+  return self->reconnectAttempts;
+}
+
+//  writes the data member int
+//      QHttpNetworkConnectionChannel::reconnectAttempts
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel17reconnectAttempts(
+    QHttpNetworkConnectionChannel *self,
+    int value) {
+  self->reconnectAttempts = value;
+}
+
+//  reads the data member QAuthenticator
+//      QHttpNetworkConnectionChannel::authenticator
+extern "C" Q_DECL_EXPORT
+QAuthenticator *ritual_get_29QHttpNetworkConnectionChannel13authenticator(
+    QHttpNetworkConnectionChannel *self) {
+  return &self->authenticator;
+}
+
+//  writes the data member QAuthenticator
+//      QHttpNetworkConnectionChannel::authenticator
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel13authenticator(
+    QHttpNetworkConnectionChannel *self,
+    const QAuthenticator *value) {
+  self->authenticator = *value;
+}
+
+//  reads the data member QAuthenticator
+//      QHttpNetworkConnectionChannel::proxyAuthenticator
+extern "C" Q_DECL_EXPORT
+QAuthenticator *ritual_get_29QHttpNetworkConnectionChannel18proxyAuthenticator(
+    QHttpNetworkConnectionChannel *self) {
+  return &self->proxyAuthenticator;
+}
+
+//  writes the data member QAuthenticator
+//      QHttpNetworkConnectionChannel::proxyAuthenticator
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel18proxyAuthenticator(
+    QHttpNetworkConnectionChannel *self,
+    const QAuthenticator *value) {
+  self->proxyAuthenticator = *value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::authenticationCredentialsSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel29authenticationCredentialsSent(
+    QHttpNetworkConnectionChannel *self) {
+  return self->authenticationCredentialsSent;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::authenticationCredentialsSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel29authenticationCredentialsSent(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->authenticationCredentialsSent = value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::proxyCredentialsSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel20proxyCredentialsSent(
+    QHttpNetworkConnectionChannel *self) {
+  return self->proxyCredentialsSent;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::proxyCredentialsSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel20proxyCredentialsSent(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->proxyCredentialsSent = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionChannel::switchedToHttp2
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel15switchedToHttp2(
+    QHttpNetworkConnectionChannel *self) {
+  return self->switchedToHttp2;
+}
+
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::switchedToHttp2
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel15switchedToHttp2(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->switchedToHttp2 = value;
+}
+
+#if !defined(QT_NO_SSL)
+//  reads the data member bool
+//      QHttpNetworkConnectionChannel::ignoreAllSslErrors
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionChannel18ignoreAllSslErrors(
+    QHttpNetworkConnectionChannel *self) {
+  return self->ignoreAllSslErrors;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member bool
+//      QHttpNetworkConnectionChannel::ignoreAllSslErrors
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel18ignoreAllSslErrors(
+    QHttpNetworkConnectionChannel *self,
+    bool value) {
+  self->ignoreAllSslErrors = value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  reads the data member QList<QSslError>
+//      QHttpNetworkConnectionChannel::ignoreSslErrorsList
+extern "C" Q_DECL_EXPORT
+QList<QSslError> *ritual_get_29QHttpNetworkConnectionChannel19ignoreSslErrorsList(
+    QHttpNetworkConnectionChannel *self) {
+  return &self->ignoreSslErrorsList;
+}
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+//  writes the data member QList<QSslError>
+//      QHttpNetworkConnectionChannel::ignoreSslErrorsList
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel19ignoreSslErrorsList(
+    QHttpNetworkConnectionChannel *self,
+    const QList<QSslError> *value) {
+  self->ignoreSslErrorsList = *value;
+}
+#endif  // !defined(QT_NO_SSL)
+
+//  reads the data member PipeliningSupport
+//      QHttpNetworkConnectionChannel::pipeliningSupported
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionChannel::PipeliningSupport ritual_get_29QHttpNetworkConnectionChannel19pipeliningSupported(
+    QHttpNetworkConnectionChannel *self) {
+  return self->pipeliningSupported;
+}
+
+//  writes the data member PipeliningSupport
+//      QHttpNetworkConnectionChannel::pipeliningSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel19pipeliningSupported(
+    QHttpNetworkConnectionChannel *self,
+    QHttpNetworkConnectionChannel::PipeliningSupport value) {
+  self->pipeliningSupported = value;
+}
+
+//  reads the data member QByteArray QHttpNetworkConnectionChannel::pipeline
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_29QHttpNetworkConnectionChannel8pipeline(
+    QHttpNetworkConnectionChannel *self) {
+  return &self->pipeline;
+}
+
+//  writes the data member QByteArray QHttpNetworkConnectionChannel::pipeline
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel8pipeline(
+    QHttpNetworkConnectionChannel *self,
+    const QByteArray *value) {
+  self->pipeline = *value;
+}
+
+//  reads the data member QAbstractSocket::NetworkLayerProtocol
+//      QHttpNetworkConnectionChannel::networkLayerPreference
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::NetworkLayerProtocol ritual_get_29QHttpNetworkConnectionChannel22networkLayerPreference(
+    QHttpNetworkConnectionChannel *self) {
+  return self->networkLayerPreference;
+}
+
+//  writes the data member QAbstractSocket::NetworkLayerProtocol
+//      QHttpNetworkConnectionChannel::networkLayerPreference
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel22networkLayerPreference(
+    QHttpNetworkConnectionChannel *self,
+    QAbstractSocket::NetworkLayerProtocol value) {
+  self->networkLayerPreference = value;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QHttpNetworkConnectionChannel::proxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_29QHttpNetworkConnectionChannel5proxy(
+    QHttpNetworkConnectionChannel *self) {
+  return &self->proxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QHttpNetworkConnectionChannel::proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionChannel5proxy(
+    QHttpNetworkConnectionChannel *self,
+    const QNetworkProxy *value) {
+  self->proxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

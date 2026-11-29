@@ -194,6 +194,149 @@
     ],
     "ritual_own_ZN15QQuick3DTexture19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_get_15QQuick3DTexture8m_source": ["address", "address"],
+    "ritual_set_15QQuick3DTexture8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture12m_sourceItem": ["address", "address"],
+    "ritual_set_15QQuick3DTexture12m_sourceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture22m_sourceItemReparented": [
+      "bool", "address"
+    ],
+    "ritual_set_15QQuick3DTexture22m_sourceItemReparented": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuick3DTexture17m_sourceItemRefed": ["bool", "address"],
+    "ritual_set_15QQuick3DTexture17m_sourceItemRefed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuick3DTexture7m_layer": ["address", "address"],
+    "ritual_set_15QQuick3DTexture7m_layer": ["nothing", "address", "address"],
+    "ritual_get_15QQuick3DTexture8m_scaleU": ["float", "address"],
+    "ritual_set_15QQuick3DTexture8m_scaleU": ["nothing", "address", "float"],
+    "ritual_get_15QQuick3DTexture8m_scaleV": ["float", "address"],
+    "ritual_set_15QQuick3DTexture8m_scaleV": ["nothing", "address", "float"],
+    "ritual_get_15QQuick3DTexture13m_mappingMode": ["int", "address"],
+    "ritual_set_15QQuick3DTexture13m_mappingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture22m_tilingModeHorizontal": [
+      "int", "address"
+    ],
+    "ritual_set_15QQuick3DTexture22m_tilingModeHorizontal": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture20m_tilingModeVertical": ["int", "address"],
+    "ritual_set_15QQuick3DTexture20m_tilingModeVertical": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture17m_tilingModeDepth": ["int", "address"],
+    "ritual_set_15QQuick3DTexture17m_tilingModeDepth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture12m_rotationUV": ["float", "address"],
+    "ritual_set_15QQuick3DTexture12m_rotationUV": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QQuick3DTexture11m_positionU": ["float", "address"],
+    "ritual_set_15QQuick3DTexture11m_positionU": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QQuick3DTexture11m_positionV": ["float", "address"],
+    "ritual_set_15QQuick3DTexture11m_positionV": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_15QQuick3DTexture8m_pivotU": ["float", "address"],
+    "ritual_set_15QQuick3DTexture8m_pivotU": ["nothing", "address", "float"],
+    "ritual_get_15QQuick3DTexture8m_pivotV": ["float", "address"],
+    "ritual_set_15QQuick3DTexture8m_pivotV": ["nothing", "address", "float"],
+    "ritual_get_15QQuick3DTexture7m_flipU": ["bool", "address"],
+    "ritual_set_15QQuick3DTexture7m_flipU": ["nothing", "address", "bool"],
+    "ritual_get_15QQuick3DTexture7m_flipV": ["bool", "address"],
+    "ritual_set_15QQuick3DTexture7m_flipV": ["nothing", "address", "bool"],
+    "ritual_get_15QQuick3DTexture9m_indexUV": ["int", "address"],
+    "ritual_set_15QQuick3DTexture9m_indexUV": ["nothing", "address", "int"],
+    "ritual_get_15QQuick3DTexture11m_magFilter": ["int", "address"],
+    "ritual_set_15QQuick3DTexture11m_magFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture11m_minFilter": ["int", "address"],
+    "ritual_set_15QQuick3DTexture11m_minFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture11m_mipFilter": ["int", "address"],
+    "ritual_set_15QQuick3DTexture11m_mipFilter": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture12m_dirtyFlags": ["int", "address"],
+    "ritual_set_15QQuick3DTexture12m_dirtyFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QQuick3DTexture27m_textureProviderConnection": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture27m_textureProviderConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture25m_textureUpdateConnection": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture25m_textureUpdateConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture22m_sceneManagerForLayer": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture22m_sceneManagerForLayer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture36m_sceneManagerWindowChangeConnection": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture36m_sceneManagerWindowChangeConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture23m_initializedSourceItem": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture23m_initializedSourceItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture27m_initializedSourceItemSize": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture27m_initializedSourceItemSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture23m_textureDataConnection": [
+      "address", "address"
+    ],
+    "ritual_set_15QQuick3DTexture23m_textureDataConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture13m_textureData": ["address", "address"],
+    "ritual_set_15QQuick3DTexture13m_textureData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQuick3DTexture17m_generateMipmaps": ["bool", "address"],
+    "ritual_set_15QQuick3DTexture17m_generateMipmaps": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuick3DTexture17m_autoOrientation": ["bool", "address"],
+    "ritual_set_15QQuick3DTexture17m_autoOrientation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQuick3DTexture17m_renderExtension": ["address", "address"],
+    "ritual_set_15QQuick3DTexture17m_renderExtension": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuick3DTexture_ptr": ["address"],
+    "ritual_list_add_QQuick3DTexture_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DTexture_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DTexture_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QQuick3DTexture_ptr": ["nothing", "address"]
   }
 }

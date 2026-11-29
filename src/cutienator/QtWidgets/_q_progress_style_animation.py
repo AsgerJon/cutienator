@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class QProgressStyleAnimation(QStyleAnimation):
   Every function of Qt's QProgressStyleAnimation that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr',
   'animationStep', 'progressStep', 'speed', 'setSpeed', 'isUpdateNeeded'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QProgressStyleAnimation that Python can read are attributes, 2 in all:
+  '_speed', '_step'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +141,35 @@ class QProgressStyleAnimation(QStyleAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProgressStyleAnimation, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _speed = Field()
+  _step = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_speed.GET
+  def _getSpeed(self) -> int:
+    """
+    Reads Qt's data member 'int QProgressStyleAnimation::_speed'.
+    """
+    #  reads the data member int QProgressStyleAnimation::_speed
+    return self.uglySide.call('ritual_get_23QProgressStyleAnimation6_speed')
+
+  @_step.GET
+  def _getStep(self) -> int:
+    """
+    Reads Qt's data member 'int QProgressStyleAnimation::_step'.
+    """
+    #  reads the data member int QProgressStyleAnimation::_step
+    return self.uglySide.call('ritual_get_23QProgressStyleAnimation5_step')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -222,6 +249,28 @@ class QProgressStyleAnimation(QStyleAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_speed.SET
+  def _setSpeed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QProgressStyleAnimation::_speed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_speed', value, int)
+    #  writes the data member int QProgressStyleAnimation::_speed
+    self.uglySide.call('ritual_set_23QProgressStyleAnimation6_speed', value)
+
+  @_step.SET
+  def _setStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QProgressStyleAnimation::_step'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_step', value, int)
+    #  writes the data member int QProgressStyleAnimation::_step
+    self.uglySide.call('ritual_set_23QProgressStyleAnimation5_step', value)
 
   @overload(int)
   def setSpeed(self, speed: int) -> None:

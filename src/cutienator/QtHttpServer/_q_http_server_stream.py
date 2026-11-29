@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -56,7 +58,9 @@ class QHttpServerStream(QObject):
   'startHandlingRequest', 'socketDisconnected', 'write', 'writeBeginChunked',
   'writeChunk', 'writeEndChunked', 'connectResponder', 'disconnectResponder'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QHttpServerStream that Python
+  can read are attributes, 3 in all: 'parser', 'sslConfiguration',
+  'clientSocket'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -196,12 +200,61 @@ class QHttpServerStream(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerStream, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  parser = Field()
+  sslConfiguration = Field()
+  clientSocket = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parser.GET
+  def _getParser(self) -> QHttpServerParser:
+    """
+    Reads Qt's data member 'QHttpServerParser QHttpServerStream::parser' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerStream. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHttpServerParser QHttpServerStream::parser
+    address = self.uglySide.call('ritual_get_17QHttpServerStream6parser')
+    from . import QHttpServerParser
+    return QHttpServerParser._cuteInside(address, self)
+
+  @sslConfiguration.GET
+  def _getSslConfiguration(self) -> QSslConfiguration:
+    """
+    Reads Qt's data member 'QSslConfiguration
+    QHttpServerStream::sslConfiguration' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QHttpServerStream. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslConfiguration
+    #      QHttpServerStream::sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_17QHttpServerStream16sslConfiguration',
+    )
+    from ..QtNetwork import QSslConfiguration
+    return QSslConfiguration._cuteInside(address, self)
+
+  @clientSocket.GET
+  def _getClientSocket(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QHttpServerStream::clientSocket'.
+    """
+    #  reads the data member QIODevice * QHttpServerStream::clientSocket
+    address = self.uglySide.call(
+        'ritual_get_17QHttpServerStream12clientSocket',
+    )
+    from ..QtCore import QIODevice
+    return QIODevice._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -226,6 +279,52 @@ class QHttpServerStream(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parser.SET
+  def _setParser(self, value: QHttpServerParser) -> None:
+    """
+    Writes Qt's data member 'QHttpServerParser QHttpServerStream::parser'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QHttpServerParser
+    if not isinstance(value, QHttpServerParser):
+      raise TypeException('parser', value, QHttpServerParser)
+    #  writes the data member QHttpServerParser QHttpServerStream::parser
+    self.uglySide.call(
+        'ritual_set_17QHttpServerStream6parser', self._valueOf(value),
+    )
+
+  @sslConfiguration.SET
+  def _setSslConfiguration(self, value: QSslConfiguration) -> None:
+    """
+    Writes Qt's data member 'QSslConfiguration
+    QHttpServerStream::sslConfiguration'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QSslConfiguration
+    if not isinstance(value, QSslConfiguration):
+      raise TypeException('sslConfiguration', value, QSslConfiguration)
+    #  writes the data member QSslConfiguration
+    #      QHttpServerStream::sslConfiguration
+    self.uglySide.call(
+        'ritual_set_17QHttpServerStream16sslConfiguration',
+        self._valueOf(value),
+    )
+
+  @clientSocket.SET
+  def _setClientSocket(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QHttpServerStream::clientSocket'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('clientSocket', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QHttpServerStream::clientSocket
+    self.uglySide.call(
+        'ritual_set_17QHttpServerStream12clientSocket',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

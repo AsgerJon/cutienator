@@ -580,3 +580,153 @@ void ritual_drop_CuboidGeometry__CuboidGeometry_GeometryData(
     CuboidGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float CuboidGeometry::m_xExtent
+extern "C" Q_DECL_EXPORT
+float ritual_get_14CuboidGeometry9m_xExtent(CuboidGeometry *self) {
+  return self->m_xExtent;
+}
+
+//  writes the data member float CuboidGeometry::m_xExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry9m_xExtent(
+    CuboidGeometry *self,
+    float value) {
+  self->m_xExtent = value;
+}
+
+//  reads the data member float CuboidGeometry::m_yExtent
+extern "C" Q_DECL_EXPORT
+float ritual_get_14CuboidGeometry9m_yExtent(CuboidGeometry *self) {
+  return self->m_yExtent;
+}
+
+//  writes the data member float CuboidGeometry::m_yExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry9m_yExtent(
+    CuboidGeometry *self,
+    float value) {
+  self->m_yExtent = value;
+}
+
+//  reads the data member float CuboidGeometry::m_zExtent
+extern "C" Q_DECL_EXPORT
+float ritual_get_14CuboidGeometry9m_zExtent(CuboidGeometry *self) {
+  return self->m_zExtent;
+}
+
+//  writes the data member float CuboidGeometry::m_zExtent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry9m_zExtent(
+    CuboidGeometry *self,
+    float value) {
+  self->m_zExtent = value;
+}
+
+//  reads the data member QSize CuboidGeometry::m_yzMeshResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14CuboidGeometry18m_yzMeshResolution(
+    CuboidGeometry *self) {
+  return &self->m_yzMeshResolution;
+}
+
+//  writes the data member QSize CuboidGeometry::m_yzMeshResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry18m_yzMeshResolution(
+    CuboidGeometry *self,
+    const QSize *value) {
+  self->m_yzMeshResolution = *value;
+}
+
+//  reads the data member QSize CuboidGeometry::m_xzMeshResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14CuboidGeometry18m_xzMeshResolution(
+    CuboidGeometry *self) {
+  return &self->m_xzMeshResolution;
+}
+
+//  writes the data member QSize CuboidGeometry::m_xzMeshResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry18m_xzMeshResolution(
+    CuboidGeometry *self,
+    const QSize *value) {
+  self->m_xzMeshResolution = *value;
+}
+
+//  reads the data member QSize CuboidGeometry::m_xyMeshResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14CuboidGeometry18m_xyMeshResolution(
+    CuboidGeometry *self) {
+  return &self->m_xyMeshResolution;
+}
+
+//  writes the data member QSize CuboidGeometry::m_xyMeshResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry18m_xyMeshResolution(
+    CuboidGeometry *self,
+    const QSize *value) {
+  self->m_xyMeshResolution = *value;
+}
+
+//  reads the data member bool CuboidGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14CuboidGeometry14m_asynchronous(CuboidGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool CuboidGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry14m_asynchronous(
+    CuboidGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status CuboidGeometry::m_status
+extern "C" Q_DECL_EXPORT
+CuboidGeometry::Status ritual_get_14CuboidGeometry8m_status(
+    CuboidGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status CuboidGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry8m_status(
+    CuboidGeometry *self,
+    CuboidGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool CuboidGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14CuboidGeometry25m_geometryUpdateRequested(
+    CuboidGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool CuboidGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry25m_geometryUpdateRequested(
+    CuboidGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool CuboidGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14CuboidGeometry20m_pendingAsyncUpdate(
+    CuboidGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool CuboidGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_14CuboidGeometry20m_pendingAsyncUpdate(
+    CuboidGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

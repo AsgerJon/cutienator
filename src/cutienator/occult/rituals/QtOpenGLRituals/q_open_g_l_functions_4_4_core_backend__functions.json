@@ -7,6 +7,64 @@
   "sigils": {
     "ritual_ZN32QOpenGLFunctions_4_4_CoreBackend9FunctionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN32QOpenGLFunctions_4_4_CoreBackend9FunctionsC1Ev": ["address"],
+    "ritual_ZN32QOpenGLFunctions_4_4_CoreBackend9FunctionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions17BindVertexBuffers": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions17BindVertexBuffers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions17BindImageTextures": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions17BindImageTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions12BindSamplers": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions12BindSamplers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions12BindTextures": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions12BindTextures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions16BindBuffersRange": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions16BindBuffersRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions15BindBuffersBase": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions15BindBuffersBase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions16ClearTexSubImage": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions16ClearTexSubImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions13ClearTexImage": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions13ClearTexImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QOpenGLFunctions_4_4_CoreBackend9Functions13BufferStorage": [
+      "address", "address"
+    ],
+    "ritual_set_32QOpenGLFunctions_4_4_CoreBackend9Functions13BufferStorage": [
+      "nothing", "address", "address"
     ]
   }
 }

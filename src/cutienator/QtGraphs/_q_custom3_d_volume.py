@@ -7,6 +7,7 @@ QCustom3DVolume binding of the Qt C++
 #  QtGraphs/qcustom3dvolume.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -47,26 +48,26 @@ class QCustom3DVolume(QCustom3DItem):
   -----------
 
   Every function of Qt's QCustom3DVolume that has a ritual and that Python
-  can call so far, 57 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 59 names in all: 'metaObject', 'tr', 'd_func',
   'setTextureWidth', 'textureWidth', 'setTextureHeight', 'textureHeight',
   'setTextureDepth', 'textureDepth', 'setTextureDimensions',
   'textureDataWidth', 'setSliceIndexX', 'sliceIndexX', 'setSliceIndexY',
   'sliceIndexY', 'setSliceIndexZ', 'sliceIndexZ', 'setSliceIndices',
-  'setSubTextureData', 'setTextureFormat', 'textureFormat',
-  'setAlphaMultiplier', 'alphaMultiplier', 'setPreserveOpacity',
-  'preserveOpacity', 'setUseHighDefShader', 'useHighDefShader',
-  'setDrawSlices', 'drawSlices', 'setDrawSliceFrames', 'drawSliceFrames',
-  'setSliceFrameColor', 'sliceFrameColor', 'setSliceFrameWidths',
-  'sliceFrameWidths', 'setSliceFrameGaps', 'sliceFrameGaps',
-  'setSliceFrameThicknesses', 'sliceFrameThicknesses', 'renderSlice',
-  'textureWidthChanged', 'textureHeightChanged', 'textureDepthChanged',
-  'sliceIndexXChanged', 'sliceIndexYChanged', 'sliceIndexZChanged',
-  'colorTableChanged', 'textureFormatChanged', 'alphaMultiplierChanged',
-  'preserveOpacityChanged', 'useHighDefShaderChanged', 'drawSlicesChanged',
-  'drawSliceFramesChanged', 'sliceFrameColorChanged',
-  'sliceFrameWidthsChanged', 'sliceFrameGapsChanged',
-  'sliceFrameThicknessesChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setColorTable', 'colorTable', 'setSubTextureData', 'setTextureFormat',
+  'textureFormat', 'setAlphaMultiplier', 'alphaMultiplier',
+  'setPreserveOpacity', 'preserveOpacity', 'setUseHighDefShader',
+  'useHighDefShader', 'setDrawSlices', 'drawSlices', 'setDrawSliceFrames',
+  'drawSliceFrames', 'setSliceFrameColor', 'sliceFrameColor',
+  'setSliceFrameWidths', 'sliceFrameWidths', 'setSliceFrameGaps',
+  'sliceFrameGaps', 'setSliceFrameThicknesses', 'sliceFrameThicknesses',
+  'renderSlice', 'textureWidthChanged', 'textureHeightChanged',
+  'textureDepthChanged', 'sliceIndexXChanged', 'sliceIndexYChanged',
+  'sliceIndexZChanged', 'colorTableChanged', 'textureFormatChanged',
+  'alphaMultiplierChanged', 'preserveOpacityChanged',
+  'useHighDefShaderChanged', 'drawSlicesChanged', 'drawSliceFramesChanged',
+  'sliceFrameColorChanged', 'sliceFrameWidthsChanged',
+  'sliceFrameGapsChanged', 'sliceFrameThicknessesChanged'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,18 +86,12 @@ class QCustom3DVolume(QCustom3DItem):
     *parent)': names 'QList<uchar>', which has no cute class yet.
   - Qt's 'QCustom3DVolume::~QCustom3DVolume()': the destructor: Python never
     removes a C++ QCustom3DVolume.
-  - Qt's 'void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)':
-    names 'QList<QRgb>', which has no cute class yet.
-  - Qt's 'QList<QRgb> QCustom3DVolume::colorTable() const': gives a type
-    Python has no way to take yet.
   - Qt's 'void QCustom3DVolume::setTextureData(QList<uchar> *data)': names
     'QList<uchar>', which has no cute class yet.
   - Qt's 'QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage
     *> &images)': gives 'QList<uchar>', which has no cute class yet.
   - Qt's 'QList<uchar> *QCustom3DVolume::textureData() const': gives
     'QList<uchar>', which has no cute class yet.
-  - Qt's 'void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
-    const uchar *data)': names 'uchar', which has no cute class yet.
   - Qt's 'void QCustom3DVolume::textureDataChanged(QList<uchar> *data)':
     names 'QList<uchar>', which has no cute class yet.
 
@@ -120,9 +115,9 @@ class QCustom3DVolume(QCustom3DItem):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QCustom3DVolume that has no cute function yet,
-    'colorTable', 'createTextureData', 'setColorTable', 'setTextureData',
-    'textureData', 'textureDataChanged', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'createTextureData', 'setTextureData', 'textureData',
+    'textureDataChanged', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -282,6 +277,22 @@ class QCustom3DVolume(QCustom3DItem):
     """
     #  int QCustom3DVolume::sliceIndexZ() const
     return self.uglySide.call('ritual_ZNK15QCustom3DVolume11sliceIndexZEv')
+
+  def colorTable(self) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<QRgb> QCustom3DVolume::colorTable() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcustom3dvolume.html#colorTable
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QRgb> QCustom3DVolume::colorTable() const
+    address = self.uglySide.call('ritual_ZNK15QCustom3DVolume10colorTableEv')
+    return QList['quint32']._cuteOwning(address)
 
   def textureFormat(self) -> QImage.Format:
     """
@@ -607,6 +618,58 @@ class QCustom3DVolume(QCustom3DItem):
     #  void QCustom3DVolume::setSliceIndices(int x, int y, int z)
     self.uglySide.call(
         'ritual_ZN15QCustom3DVolume15setSliceIndicesEiii', x, y, z,
+    )
+
+  @overload(QList['quint32'])
+  def setColorTable(self, colors: QList['quint32']) -> None:
+    """
+    Calls Qt's 'void QCustom3DVolume::setColorTable(const QList<QRgb>
+    &colors)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcustom3dvolume.html#setColorTable
+
+    Parameters
+    ----------
+
+    colors : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)
+    self.uglySide.call(
+        'ritual_ZN15QCustom3DVolume13setColorTableERK5QListIjE',
+        self._valueOf(colors),
+    )
+
+  @overload(Qt.Axis, int, list)
+  def setSubTextureData(self, axis: Qt.Axis, index: int, data: list) -> None:
+    """
+    Calls Qt's 'void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int
+    index, const uchar *data)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcustom3dvolume.html#setSubTextureData
+
+    Parameters
+    ----------
+
+    axis : Qt.Axis
+      Passed on as its number.
+
+    index : int
+      Passed on as it is.
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QCustom3DVolume::setSubTextureData(Qt::Axis axis, int index,
+    #      const uchar *data)
+    data = (ctypes.c_ubyte * len(data))(*data)
+    self.uglySide.call(
+        'ritual_ZN15QCustom3DVolume17setSubTextureDataEN2Qt4AxisEiPKh',
+        axis.value, index, ctypes.addressof(data),
     )
 
   @overload(Qt.Axis, int, QImage)
@@ -1274,17 +1337,6 @@ class QCustom3DVolume(QCustom3DItem):
     )
 
   @staticmethod
-  def colorTable(*__, **_) -> Never:
-    """
-    Qt's 'QList<QRgb> QCustom3DVolume::colorTable() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QCustom3DVolume.colorTable' has no cute function yet. Qt's "
-        "'QList<QRgb> QCustom3DVolume::colorTable() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
   def createTextureData(*__, **_) -> Never:
     """
     Qt's 'QList<uchar> *QCustom3DVolume::createTextureData(const QList<QImage
@@ -1295,17 +1347,6 @@ class QCustom3DVolume(QCustom3DItem):
         "'QList<uchar> *QCustom3DVolume::createTextureData(const "
         "QList<QImage *> &images)': gives 'QList<uchar>', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def setColorTable(*__, **_) -> Never:
-    """
-    Qt's 'void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)':
-    names 'QList<QRgb>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QCustom3DVolume.setColorTable' has no cute function yet. Qt's "
-        "'void QCustom3DVolume::setColorTable(const QList<QRgb> &colors)': "
-        "names 'QList<QRgb>', which has no cute class yet.")
 
   @staticmethod
   def setTextureData(*__, **_) -> Never:

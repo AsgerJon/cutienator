@@ -142,6 +142,68 @@
     ],
     "ritual_own_ZN22QQuick3DCustomMaterial12markAllDirtyEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial17m_dirtyAttributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial17m_dirtyAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial10m_srcBlend": ["int", "address"],
+    "ritual_set_22QQuick3DCustomMaterial10m_srcBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial10m_dstBlend": ["int", "address"],
+    "ritual_set_22QQuick3DCustomMaterial10m_dstBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial15m_srcAlphaBlend": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial15m_srcAlphaBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial15m_dstAlphaBlend": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial15m_dstAlphaBlend": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial13m_shadingMode": ["int", "address"],
+    "ritual_set_22QQuick3DCustomMaterial13m_shadingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial14m_vertexShader": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial14m_vertexShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial16m_fragmentShader": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial16m_fragmentShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial18m_vertexShaderCode": [
+      "text", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial18m_vertexShaderCode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial20m_fragmentShaderCode": [
+      "text", "address"
+    ],
+    "ritual_set_22QQuick3DCustomMaterial20m_fragmentShaderCode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial13m_alwaysDirty": ["bool", "address"],
+    "ritual_set_22QQuick3DCustomMaterial13m_alwaysDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuick3DCustomMaterial11m_lineWidth": ["float", "address"],
+    "ritual_set_22QQuick3DCustomMaterial11m_lineWidth": [
+      "nothing", "address", "float"
     ]
   }
 }

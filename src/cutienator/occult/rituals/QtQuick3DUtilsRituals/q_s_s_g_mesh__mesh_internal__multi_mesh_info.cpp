@@ -27,3 +27,55 @@ void ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoD1Ev(
     QSSGMesh::MeshInternal::MultiMeshInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGMesh::MeshInternal::MultiMeshInfo::MultiMeshInfo()
+extern "C" Q_DECL_EXPORT
+QSSGMesh::MeshInternal::MultiMeshInfo *ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1Ev() {
+  return new QSSGMesh::MeshInternal::MultiMeshInfo();
+}
+
+//  QSSGMesh::MeshInternal::MultiMeshInfo::MultiMeshInfo(const
+//      QSSGMesh::MeshInternal::MultiMeshInfo &other)
+extern "C" Q_DECL_EXPORT
+QSSGMesh::MeshInternal::MultiMeshInfo *ritual_ZN8QSSGMesh12MeshInternal13MultiMeshInfoC1ERKS1_(
+    const QSSGMesh::MeshInternal::MultiMeshInfo *other) {
+  return new QSSGMesh::MeshInternal::MultiMeshInfo(*other);
+}
+
+//  reads the data member quint32
+//      QSSGMesh::MeshInternal::MultiMeshInfo::fileId
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh12MeshInternal13MultiMeshInfo6fileId(
+    QSSGMesh::MeshInternal::MultiMeshInfo *self) {
+  return self->fileId;
+}
+
+//  writes the data member quint32
+//      QSSGMesh::MeshInternal::MultiMeshInfo::fileId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh12MeshInternal13MultiMeshInfo6fileId(
+    QSSGMesh::MeshInternal::MultiMeshInfo *self,
+    quint32 value) {
+  self->fileId = value;
+}
+
+//  reads the data member quint32
+//      QSSGMesh::MeshInternal::MultiMeshInfo::fileVersion
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_8QSSGMesh12MeshInternal13MultiMeshInfo11fileVersion(
+    QSSGMesh::MeshInternal::MultiMeshInfo *self) {
+  return self->fileVersion;
+}
+
+//  writes the data member quint32
+//      QSSGMesh::MeshInternal::MultiMeshInfo::fileVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSSGMesh12MeshInternal13MultiMeshInfo11fileVersion(
+    QSSGMesh::MeshInternal::MultiMeshInfo *self,
+    quint32 value) {
+  self->fileVersion = value;
+}

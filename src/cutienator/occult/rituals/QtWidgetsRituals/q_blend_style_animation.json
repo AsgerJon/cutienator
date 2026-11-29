@@ -34,6 +34,20 @@
     ],
     "ritual_own_ZN20QBlendStyleAnimation17updateCurrentTimeEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_20QBlendStyleAnimation5_type": ["int", "address"],
+    "ritual_set_20QBlendStyleAnimation5_type": ["nothing", "address", "int"],
+    "ritual_get_20QBlendStyleAnimation6_start": ["address", "address"],
+    "ritual_set_20QBlendStyleAnimation6_start": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QBlendStyleAnimation4_end": ["address", "address"],
+    "ritual_set_20QBlendStyleAnimation4_end": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QBlendStyleAnimation8_current": ["address", "address"],
+    "ritual_set_20QBlendStyleAnimation8_current": [
+      "nothing", "address", "address"
     ]
   }
 }

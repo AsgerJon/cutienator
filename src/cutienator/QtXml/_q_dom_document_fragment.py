@@ -140,6 +140,18 @@ class QDomDocumentFragment(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomDocumentFragment:
+    """
+    Gives a new QDomDocumentFragment made by Qt's copy constructor: a C++
+    QDomDocumentFragment of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDomDocumentFragment(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomDocumentFragment:
+    """As '__copy__': C++ copies a QDomDocumentFragment whole."""
+    return QDomDocumentFragment(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -34,7 +35,7 @@ class QFormBuilderStrings(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QFormBuilderStrings that has a ritual and that
   Python can call so far, 1 name in all: 'instance'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,6 +117,18 @@ class QFormBuilderStrings(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFormBuilderStrings:
+    """
+    Gives a new QFormBuilderStrings made by Qt's copy constructor: a C++
+    QFormBuilderStrings of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFormBuilderStrings(self)
+
+  def __deepcopy__(self, memo: dict) -> QFormBuilderStrings:
+    """As '__copy__': C++ copies a QFormBuilderStrings whole."""
+    return QFormBuilderStrings(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +146,29 @@ class QFormBuilderStrings(CuteMixin, metaclass=MetaCute):
     #  QFormBuilderStrings::QFormBuilderStrings()
     self._noteCreation(QFormBuilderStrings, lambda: Rituals.call(
         'ritual_ZN19QFormBuilderStringsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFormBuilderStrings) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFormBuilderStrings::QFormBuilderStrings(const QFormBuilderStrings
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qformbuilderstrings.html#QFormBuilderStrings
+
+    Parameters
+    ----------
+
+    other : QFormBuilderStrings
+      Passed on as a value: Qt reads the C++ QFormBuilderStrings, which stays
+      Python's own.
+    """
+    #  QFormBuilderStrings::QFormBuilderStrings(const QFormBuilderStrings
+    #      &other)
+    self._noteCreation(QFormBuilderStrings, lambda: Rituals.call(
+        'ritual_ZN19QFormBuilderStringsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

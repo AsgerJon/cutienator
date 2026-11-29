@@ -19,6 +19,64 @@
     ],
     "ritual_take_QQuickWheelHandlerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate13activeTimeout": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate13activeTimeout": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate13rotationScale": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate13rotationScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate8rotation": ["double", "address"],
+    "ritual_set_25QQuickWheelHandlerPrivate8rotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate21targetScaleMultiplier": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate21targetScaleMultiplier": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate12propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate12propertyName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate12metaProperty": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate12metaProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate11orientation": ["int", "address"],
+    "ritual_set_25QQuickWheelHandlerPrivate11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate17metaPropertyDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate17metaPropertyDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate10invertible": ["bool", "address"],
+    "ritual_set_25QQuickWheelHandlerPrivate10invertible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate27targetTransformAroundCursor": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuickWheelHandlerPrivate27targetTransformAroundCursor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickWheelHandlerPrivate8blocking": ["bool", "address"],
+    "ritual_set_25QQuickWheelHandlerPrivate8blocking": [
+      "nothing", "address", "bool"
     ]
   }
 }

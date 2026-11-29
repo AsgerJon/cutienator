@@ -166,3 +166,39 @@ QSGMaterialShader *ritual_own_ZNK20QSGCurveFillMaterial12createShaderEN20QSGRend
     QSGRendererInterface::RenderMode renderMode) {
   return self->QSGCurveFillMaterial::createShader(renderMode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGCurveFillNode * QSGCurveFillMaterial::m_node
+extern "C" Q_DECL_EXPORT
+QSGCurveFillNode *ritual_get_20QSGCurveFillMaterial6m_node(
+    QSGCurveFillMaterial *self) {
+  return self->m_node;
+}
+
+//  writes the data member QSGCurveFillNode * QSGCurveFillMaterial::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCurveFillMaterial6m_node(
+    QSGCurveFillMaterial *self,
+    QSGCurveFillNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member QSGPlainTexture *
+//      QSGCurveFillMaterial::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+QSGPlainTexture *ritual_get_20QSGCurveFillMaterial14m_dummyTexture(
+    QSGCurveFillMaterial *self) {
+  return self->m_dummyTexture;
+}
+
+//  writes the data member QSGPlainTexture *
+//      QSGCurveFillMaterial::m_dummyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSGCurveFillMaterial14m_dummyTexture(
+    QSGCurveFillMaterial *self,
+    QSGPlainTexture *value) {
+  self->m_dummyTexture = value;
+}

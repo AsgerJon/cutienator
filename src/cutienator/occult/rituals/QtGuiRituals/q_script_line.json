@@ -12,6 +12,56 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN11QScriptLinepLERKS_": ["nothing", "address", "address"],
-    "ritual_ZN11QScriptLineD1Ev": ["nothing", "address"]
+    "ritual_ZN11QScriptLineD1Ev": ["nothing", "address"],
+    "ritual_ZN11QScriptLineC1ERKS_": ["address", "address"],
+    "ritual_get_11QScriptLine7descent": ["address", "address"],
+    "ritual_set_11QScriptLine7descent": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine6ascent": ["address", "address"],
+    "ritual_set_11QScriptLine6ascent": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine7leading": ["address", "address"],
+    "ritual_set_11QScriptLine7leading": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine1x": ["address", "address"],
+    "ritual_set_11QScriptLine1x": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine1y": ["address", "address"],
+    "ritual_set_11QScriptLine1y": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine5width": ["address", "address"],
+    "ritual_set_11QScriptLine5width": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine9textWidth": ["address", "address"],
+    "ritual_set_11QScriptLine9textWidth": ["nothing", "address", "address"],
+    "ritual_get_11QScriptLine11textAdvance": ["address", "address"],
+    "ritual_set_11QScriptLine11textAdvance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QScriptLine4from": ["int", "address"],
+    "ritual_set_11QScriptLine4from": ["nothing", "address", "int"],
+    "ritual_get_11QScriptLine14trailingSpaces": ["unsigned short", "address"],
+    "ritual_set_11QScriptLine14trailingSpaces": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QScriptLine6length": ["int", "address"],
+    "ritual_set_11QScriptLine6length": ["nothing", "address", "int"],
+    "ritual_get_11QScriptLine9justified": ["unsigned int", "address"],
+    "ritual_set_11QScriptLine9justified": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QScriptLine10gridfitted": ["unsigned int", "address"],
+    "ritual_set_11QScriptLine10gridfitted": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QScriptLine17hasTrailingSpaces": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QScriptLine17hasTrailingSpaces": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QScriptLine15leadingIncluded": ["unsigned int", "address"],
+    "ritual_set_11QScriptLine15leadingIncluded": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_list_make_QScriptLine": ["address"],
+    "ritual_list_add_QScriptLine": ["nothing", "address", "address"],
+    "ritual_list_size_QScriptLine": ["long long", "address"],
+    "ritual_list_at_QScriptLine": ["address", "address", "long long"],
+    "ritual_list_drop_QScriptLine": ["nothing", "address"]
   }
 }

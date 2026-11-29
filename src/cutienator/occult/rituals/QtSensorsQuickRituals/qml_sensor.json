@@ -116,6 +116,14 @@
     ],
     "ritual_drop_QmlSensor__QBindable_QmlSensorReading": [
       "nothing", "address"
+    ],
+    "ritual_get_9QmlSensor19m_componentComplete": ["bool", "address"],
+    "ritual_set_9QmlSensor19m_componentComplete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9QmlSensor20m_activateOnComplete": ["bool", "address"],
+    "ritual_set_9QmlSensor20m_activateOnComplete": [
+      "nothing", "address", "bool"
     ]
   }
 }

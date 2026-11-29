@@ -68,3 +68,41 @@ bool ritual_ZN25QOpenGLProgramBinaryCache16setProgramBinaryEjjPKvj(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member QString QOpenGLProgramBinaryCache::m_cacheDir
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QOpenGLProgramBinaryCache10m_cacheDir(
+    QOpenGLProgramBinaryCache *self) {
+  return new QString(self->m_cacheDir);
+}
+
+//  writes the data member QString QOpenGLProgramBinaryCache::m_cacheDir
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLProgramBinaryCache10m_cacheDir(
+    QOpenGLProgramBinaryCache *self,
+    const QString *value) {
+  self->m_cacheDir = *value;
+}
+
+//  reads the data member bool QOpenGLProgramBinaryCache::m_cacheWritable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QOpenGLProgramBinaryCache15m_cacheWritable(
+    QOpenGLProgramBinaryCache *self) {
+  return self->m_cacheWritable;
+}
+
+//  writes the data member bool QOpenGLProgramBinaryCache::m_cacheWritable
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLProgramBinaryCache15m_cacheWritable(
+    QOpenGLProgramBinaryCache *self,
+    bool value) {
+  self->m_cacheWritable = value;
+}
+
+#endif  // QT_CONFIG(opengl)

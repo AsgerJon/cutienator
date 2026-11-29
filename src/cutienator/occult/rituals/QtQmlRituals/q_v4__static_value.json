@@ -104,6 +104,11 @@
       "address", "address"
     ],
     "ritual_ZN3QV411StaticValue8data_ptrEv": ["address", "address"],
-    "ritual_ZN3QV411StaticValue11rawValueRefEv": ["address", "address"]
+    "ritual_ZN3QV411StaticValue11rawValueRefEv": ["address", "address"],
+    "ritual_ZN3QV411StaticValueC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV411StaticValue4_val": ["unsigned long long", "address"],
+    "ritual_set_3QV411StaticValue4_val": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

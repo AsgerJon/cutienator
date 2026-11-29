@@ -25,6 +25,8 @@
     ],
     "ritual_ZN3QV48HeapItem2asINS_4Heap11ArrayObjectEEEPT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN3QV48HeapItemC1Ev": ["address"],
+    "ritual_ZN3QV48HeapItemC1ERKS0_": ["address", "address"]
   }
 }

@@ -28,3 +28,21 @@ void ritual_ZN33QQmlComponentAndAliasResolverBaseD1Ev(
     QQmlComponentAndAliasResolverBase *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlComponentAndAliasResolverBase::QQmlComponentAndAliasResolverBase()
+extern "C" Q_DECL_EXPORT
+QQmlComponentAndAliasResolverBase *ritual_ZN33QQmlComponentAndAliasResolverBaseC1Ev() {
+  return new QQmlComponentAndAliasResolverBase();
+}
+
+//  QQmlComponentAndAliasResolverBase::QQmlComponentAndAliasResolverBase(cons
+//      t QQmlComponentAndAliasResolverBase &other)
+extern "C" Q_DECL_EXPORT
+QQmlComponentAndAliasResolverBase *ritual_ZN33QQmlComponentAndAliasResolverBaseC1ERKS_(
+    const QQmlComponentAndAliasResolverBase *other) {
+  return new QQmlComponentAndAliasResolverBase(*other);
+}

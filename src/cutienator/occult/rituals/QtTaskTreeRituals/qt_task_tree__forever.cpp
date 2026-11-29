@@ -29,3 +29,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QtTaskTree7ForeverD1Ev(QtTaskTree::Forever *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtTaskTree::Forever::Forever(const QtTaskTree::Forever &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::Forever *ritual_ZN10QtTaskTree7ForeverC1ERKS0_(
+    const QtTaskTree::Forever *other) {
+  return new QtTaskTree::Forever(*other);
+}

@@ -7,10 +7,13 @@ QCborStreamReader binding of the Qt C++
 #  QtCore/qcborstreamreader.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,18 +56,16 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   'toFloat', 'toDouble', 'toInteger', 'readAllString', 'readAllUtf8String',
   'readAllByteArray', '_enterContainer_helper', '_currentStringChunkSize',
   '_readAndAppendToString_helper', '_readAndAppendToUtf8String_helper',
-  '_readAndAppendToByteArray_helper'. It can be made from Python, in 4 ways;
-  see '__init__'.
+  '_readAndAppendToByteArray_helper'. It can be made from Python, in 5 ways;
+  see '__init__'. The data members of Qt's QCborStreamReader that Python can
+  read are attributes, 2 in all: 'value64', 'type_'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
-    len)': names 'quint8', which has no cute class yet.
   - Qt's 'QCborStreamReader::~QCborStreamReader()': the destructor: Python
     never removes a C++ QCborStreamReader.
-  - Qt's 'void QCborStreamReader::addData(const quint8 *data, qsizetype
-    len)': names 'quint8', which has no cute class yet.
   - Qt's 'bool QCborStreamReader::isSimpleType(QCborSimpleType st) const':
     names the enum 'QCborSimpleType', whose class cannot be named here.
   - Qt's 'QCborTag QCborStreamReader::toTag() const': gives the enum
@@ -153,12 +154,35 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCborStreamReader, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  value64 = Field()
+  type_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value64.GET
+  def _getValue64(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QCborStreamReader::value64'.
+    """
+    #  reads the data member quint64 QCborStreamReader::value64
+    return self.uglySide.call('ritual_get_17QCborStreamReader7value64')
+
+  @type_.GET
+  def _getType_(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QCborStreamReader::type_'.
+    """
+    #  reads the data member quint8 QCborStreamReader::type_
+    return self.uglySide.call('ritual_get_17QCborStreamReader5type_')
 
   def device(self) -> Optional[QIODevice]:
     """
@@ -570,6 +594,28 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value64.SET
+  def _setValue64(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QCborStreamReader::value64'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value64', value, int)
+    #  writes the data member quint64 QCborStreamReader::value64
+    self.uglySide.call('ritual_set_17QCborStreamReader7value64', value)
+
+  @type_.SET
+  def _setType_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QCborStreamReader::type_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('type_', value, int)
+    #  writes the data member quint8 QCborStreamReader::type_
+    self.uglySide.call('ritual_set_17QCborStreamReader5type_', value)
+
   @overload(QIODevice)
   @overload(NoneType)
   def setDevice(self, device: Optional[QIODevice]) -> None:
@@ -617,9 +663,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QCborStreamReaderC1Ev',
     ))
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def __init__(self, data: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def __init__(self, data: bytes) -> None:
     """
     Notes what was given, for Qt's
     'QCborStreamReader::QCborStreamReader(const char *data, qsizetype len)',
@@ -631,15 +676,40 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+    """
+    #  QCborStreamReader::QCborStreamReader(const char *data, qsizetype len)
+    self._noteCreation(QCborStreamReader, lambda: Rituals.call(
+        'ritual_ZN17QCborStreamReaderC1EPKcx', data, len(data),
+    ))
+
+  @overload(list, int)
+  def __init__(self, data: list, len: int) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
+    len)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcborstreamreader.html#QCborStreamReader
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
 
     len : int
       Passed on as it is.
     """
-    #  QCborStreamReader::QCborStreamReader(const char *data, qsizetype len)
+    #  QCborStreamReader::QCborStreamReader(const quint8 *data, qsizetype
+    #      len)
+    data = (ctypes.c_ubyte * len(data))(*data)
     self._noteCreation(QCborStreamReader, lambda: Rituals.call(
-        'ritual_ZN17QCborStreamReaderC1EPKcx', self._bytesOf(data), len,
+        'ritual_ZN17QCborStreamReaderC1EPKhx', ctypes.addressof(data), len,
     ))
 
   @overload(QByteArray)
@@ -728,9 +798,8 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
         self._valueOf(data),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def addData(self, data: Optional[str], len: int) -> None:
+  @overload(bytes)
+  def addData(self, data: bytes) -> None:
     """
     Calls Qt's 'void QCborStreamReader::addData(const char *data, qsizetype
     len)'.
@@ -740,16 +809,38 @@ class QCborStreamReader(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
+    """
+    #  void QCborStreamReader::addData(const char *data, qsizetype len)
+    self.uglySide.call(
+        'ritual_ZN17QCborStreamReader7addDataEPKcx', data, len(data),
+    )
+
+  @overload(list, int)
+  def addData(self, data: list, len: int) -> None:
+    """
+    Calls Qt's 'void QCborStreamReader::addData(const quint8 *data, qsizetype
+    len)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcborstreamreader.html#addData
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
 
     len : int
       Passed on as it is.
     """
-    #  void QCborStreamReader::addData(const char *data, qsizetype len)
+    #  void QCborStreamReader::addData(const quint8 *data, qsizetype len)
+    data = (ctypes.c_ubyte * len(data))(*data)
     self.uglySide.call(
-        'ritual_ZN17QCborStreamReader7addDataEPKcx',
-        self._bytesOf(data), len,
+        'ritual_ZN17QCborStreamReader7addDataEPKhx',
+        ctypes.addressof(data), len,
     )
 
   def reparse(self) -> None:

@@ -5,6 +5,8 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN23QQmlProfilerDefinitionsD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlProfilerDefinitionsD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlProfilerDefinitionsC1Ev": ["address"],
+    "ritual_ZN23QQmlProfilerDefinitionsC1ERKS_": ["address", "address"]
   }
 }

@@ -48,6 +48,42 @@
     ],
     "ritual_take_QQuickStackViewPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuickStackViewPrivate4busy": ["bool", "address"],
+    "ritual_set_22QQuickStackViewPrivate4busy": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickStackViewPrivate17modifyingElements": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickStackViewPrivate17modifyingElements": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickStackViewPrivate9operation": ["text", "address"],
+    "ritual_set_22QQuickStackViewPrivate9operation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickStackViewPrivate11initialItem": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickStackViewPrivate11initialItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStackViewPrivate11currentItem": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickStackViewPrivate11currentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStackViewPrivate7removed": ["address", "address"],
+    "ritual_set_22QQuickStackViewPrivate7removed": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStackViewPrivate12transitioner": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickStackViewPrivate12transitioner": [
+      "nothing", "address", "address"
     ]
   }
 }

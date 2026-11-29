@@ -281,6 +281,18 @@ class QOpcUaApplicationIdentity(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaApplicationIdentity:
+    """
+    Gives a new QOpcUaApplicationIdentity made by Qt's copy constructor: a
+    C++ QOpcUaApplicationIdentity of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QOpcUaApplicationIdentity(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaApplicationIdentity:
+    """As '__copy__': C++ copies a QOpcUaApplicationIdentity whole."""
+    return QOpcUaApplicationIdentity(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

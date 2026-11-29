@@ -53,6 +53,8 @@ class QHelpEngine(QHelpEngineCore):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpEngine::~QHelpEngine()': the destructor: Python never removes
     a C++ QHelpEngine.
+  - Qt's 'reads the data member QHelpEnginePrivate * QHelpEngine::d': gives
+    'QHelpEnginePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

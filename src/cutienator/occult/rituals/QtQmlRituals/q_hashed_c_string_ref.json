@@ -23,6 +23,14 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK17QHashedCStringRef11computeHashEv": ["nothing", "address"],
-    "ritual_ZN17QHashedCStringRefD1Ev": ["nothing", "address"]
+    "ritual_ZN17QHashedCStringRefD1Ev": ["nothing", "address"],
+    "ritual_get_17QHashedCStringRef6m_data": ["chars", "address"],
+    "ritual_set_17QHashedCStringRef6m_data": ["nothing", "address", "chars"],
+    "ritual_get_17QHashedCStringRef8m_length": ["int", "address"],
+    "ritual_set_17QHashedCStringRef8m_length": ["nothing", "address", "int"],
+    "ritual_get_17QHashedCStringRef6m_hash": ["unsigned int", "address"],
+    "ritual_set_17QHashedCStringRef6m_hash": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -9,6 +9,11 @@
     "ritual_ZNK26QSSGDepthStencilAttachment8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN26QSSGDepthStencilAttachmentD1Ev": ["nothing", "address"]
+    "ritual_ZN26QSSGDepthStencilAttachmentD1Ev": ["nothing", "address"],
+    "ritual_ZN26QSSGDepthStencilAttachmentC1ERKS_": ["address", "address"],
+    "ritual_get_26QSSGDepthStencilAttachment8m_format": ["int", "address"],
+    "ritual_set_26QSSGDepthStencilAttachment8m_format": [
+      "nothing", "address", "int"
+    ]
   }
 }

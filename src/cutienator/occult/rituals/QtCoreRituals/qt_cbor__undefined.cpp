@@ -12,3 +12,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QtCbor9UndefinedD1Ev(QtCbor::Undefined *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtCbor::Undefined::Undefined()
+extern "C" Q_DECL_EXPORT
+QtCbor::Undefined *ritual_ZN6QtCbor9UndefinedC1Ev() {
+  return new QtCbor::Undefined();
+}
+
+//  QtCbor::Undefined::Undefined(const QtCbor::Undefined &other)
+extern "C" Q_DECL_EXPORT
+QtCbor::Undefined *ritual_ZN6QtCbor9UndefinedC1ERKS0_(
+    const QtCbor::Undefined *other) {
+  return new QtCbor::Undefined(*other);
+}

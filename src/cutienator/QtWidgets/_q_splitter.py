@@ -14,11 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QFrame, QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QChildEvent, QEvent, QMetaObject, QSize
   from ..QtGui import QResizeEvent
@@ -49,16 +49,16 @@ class QSplitter(QFrame):
   -----------
 
   Every function of Qt's QSplitter that has a ritual and that Python can call
-  so far, 36 names in all: 'metaObject', 'tr', 'addWidget', 'insertWidget',
+  so far, 38 names in all: 'metaObject', 'tr', 'addWidget', 'insertWidget',
   'replaceWidget', 'setOrientation', 'orientation', 'setChildrenCollapsible',
   'childrenCollapsible', 'setCollapsible', 'isCollapsible',
   'setOpaqueResize', 'opaqueResize', 'refresh', 'sizeHint',
-  'minimumSizeHint', 'saveState', 'restoreState', 'handleWidth',
-  'setHandleWidth', 'indexOf', 'widget', 'count', 'getRange', 'handle',
-  'setStretchFactor', 'splitterMoved', 'createHandle', 'childEvent', 'event',
-  'resizeEvent', 'changeEvent', 'moveSplitter', 'setRubberBand',
-  'closestLegalPosition', 'd_func'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'minimumSizeHint', 'sizes', 'setSizes', 'saveState', 'restoreState',
+  'handleWidth', 'setHandleWidth', 'indexOf', 'widget', 'count', 'getRange',
+  'handle', 'setStretchFactor', 'splitterMoved', 'createHandle',
+  'childEvent', 'event', 'resizeEvent', 'changeEvent', 'moveSplitter',
+  'setRubberBand', 'closestLegalPosition', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +69,6 @@ class QSplitter(QFrame):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplitter::~QSplitter()': the destructor: Python never removes a
     C++ QSplitter.
-  - Qt's 'QList<int> QSplitter::sizes() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'void QSplitter::setSizes(const QList<int> &list)': names
-    'QList<int>', which has no cute class yet.
   - Qt's 'const QSplitterPrivate *QSplitter::d_func() const': takes in Python
     what 'QSplitterPrivate *QSplitter::d_func()' takes.
 
@@ -94,9 +90,6 @@ class QSplitter(QFrame):
   - Qt tells when it has removed the C++ QSplitter. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QSplitter that has no cute function yet, 'setSizes',
-    'sizes', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,6 +286,22 @@ class QSplitter(QFrame):
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
 
+  def sizes(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QSplitter::sizes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplitter.html#sizes
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QSplitter::sizes() const
+    address = self.uglySide.call('ritual_ZNK9QSplitter5sizesEv')
+    return QList[int]._cuteOwning(address)
+
   def saveState(self) -> QByteArray:
     """
     Calls Qt's 'QByteArray QSplitter::saveState() const'.
@@ -476,6 +485,26 @@ class QSplitter(QFrame):
     """
     #  void QSplitter::setOpaqueResize(bool opaque)
     self.uglySide.call('ritual_ZN9QSplitter15setOpaqueResizeEb', opaque)
+
+  @overload(QList[int])
+  def setSizes(self, list: QList[int]) -> None:
+    """
+    Calls Qt's 'void QSplitter::setSizes(const QList<int> &list)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsplitter.html#setSizes
+
+    Parameters
+    ----------
+
+    list : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSplitter::setSizes(const QList<int> &list)
+    self.uglySide.call(
+        'ritual_ZN9QSplitter8setSizesERK5QListIiE', self._valueOf(list),
+    )
 
   @overload(int)
   def setHandleWidth(self, width: int) -> None:
@@ -934,25 +963,3 @@ class QSplitter(QFrame):
     address = self.uglySide.call('ritual_ZN9QSplitter6d_funcEv')
     from . import QSplitterPrivate
     return QSplitterPrivate._cuteAt(address)
-
-  @staticmethod
-  def setSizes(*__, **_) -> Never:
-    """
-    Qt's 'void QSplitter::setSizes(const QList<int> &list)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSplitter.setSizes' has no cute function yet. Qt's 'void "
-        "QSplitter::setSizes(const QList<int> &list)': names 'QList<int>', "
-        "which has no cute class yet.")
-
-  @staticmethod
-  def sizes(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QSplitter::sizes() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSplitter.sizes' has no cute function yet. Qt's 'QList<int> "
-        "QSplitter::sizes() const': gives a type Python has no way to take "
-        "yet.")

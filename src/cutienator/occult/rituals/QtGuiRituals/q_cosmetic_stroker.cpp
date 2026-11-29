@@ -278,3 +278,297 @@ bool ritual_ZN16QCosmeticStroker8clipLineERdS0_S0_S0_(
     qreal *y2) {
   return self->clipLine(*x1, *y1, *x2, *y2);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  QCosmeticStroker::QCosmeticStroker(const QCosmeticStroker &other)
+extern "C" Q_DECL_EXPORT
+QCosmeticStroker *ritual_ZN16QCosmeticStrokerC1ERKS_(
+    const QCosmeticStroker *other) {
+  return new QCosmeticStroker(*other);
+}
+
+//  reads the data member QRasterPaintEngineState * QCosmeticStroker::state
+extern "C" Q_DECL_EXPORT
+QRasterPaintEngineState *ritual_get_16QCosmeticStroker5state(
+    QCosmeticStroker *self) {
+  return self->state;
+}
+
+//  writes the data member QRasterPaintEngineState * QCosmeticStroker::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker5state(
+    QCosmeticStroker *self,
+    QRasterPaintEngineState *value) {
+  self->state = value;
+}
+
+//  reads the data member QRect QCosmeticStroker::deviceRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QCosmeticStroker10deviceRect(QCosmeticStroker *self) {
+  return &self->deviceRect;
+}
+
+//  writes the data member QRect QCosmeticStroker::deviceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker10deviceRect(
+    QCosmeticStroker *self,
+    const QRect *value) {
+  self->deviceRect = *value;
+}
+
+//  reads the data member QRect QCosmeticStroker::clip
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_16QCosmeticStroker4clip(QCosmeticStroker *self) {
+  return &self->clip;
+}
+
+//  writes the data member QRect QCosmeticStroker::clip
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker4clip(
+    QCosmeticStroker *self,
+    const QRect *value) {
+  self->clip = *value;
+}
+
+//  reads the data member qreal QCosmeticStroker::xmin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QCosmeticStroker4xmin(QCosmeticStroker *self) {
+  return self->xmin;
+}
+
+//  writes the data member qreal QCosmeticStroker::xmin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker4xmin(
+    QCosmeticStroker *self,
+    qreal value) {
+  self->xmin = value;
+}
+
+//  reads the data member qreal QCosmeticStroker::xmax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QCosmeticStroker4xmax(QCosmeticStroker *self) {
+  return self->xmax;
+}
+
+//  writes the data member qreal QCosmeticStroker::xmax
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker4xmax(
+    QCosmeticStroker *self,
+    qreal value) {
+  self->xmax = value;
+}
+
+//  reads the data member qreal QCosmeticStroker::ymin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QCosmeticStroker4ymin(QCosmeticStroker *self) {
+  return self->ymin;
+}
+
+//  writes the data member qreal QCosmeticStroker::ymin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker4ymin(
+    QCosmeticStroker *self,
+    qreal value) {
+  self->ymin = value;
+}
+
+//  reads the data member qreal QCosmeticStroker::ymax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QCosmeticStroker4ymax(QCosmeticStroker *self) {
+  return self->ymax;
+}
+
+//  writes the data member qreal QCosmeticStroker::ymax
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker4ymax(
+    QCosmeticStroker *self,
+    qreal value) {
+  self->ymax = value;
+}
+
+//  reads the data member StrokeLine QCosmeticStroker::stroke
+extern "C" Q_DECL_EXPORT
+void *ritual_get_16QCosmeticStroker6stroke(QCosmeticStroker *self) {
+  return reinterpret_cast<void *>(self->stroke);
+}
+
+//  writes the data member StrokeLine QCosmeticStroker::stroke
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker6stroke(
+    QCosmeticStroker *self,
+    void *value) {
+  self->stroke = reinterpret_cast<StrokeLine>(value);
+}
+
+//  reads the data member bool QCosmeticStroker::drawCaps
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QCosmeticStroker8drawCaps(QCosmeticStroker *self) {
+  return self->drawCaps;
+}
+
+//  writes the data member bool QCosmeticStroker::drawCaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker8drawCaps(
+    QCosmeticStroker *self,
+    bool value) {
+  self->drawCaps = value;
+}
+
+//  reads the data member int QCosmeticStroker::patternSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QCosmeticStroker11patternSize(QCosmeticStroker *self) {
+  return self->patternSize;
+}
+
+//  writes the data member int QCosmeticStroker::patternSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker11patternSize(
+    QCosmeticStroker *self,
+    int value) {
+  self->patternSize = value;
+}
+
+//  reads the data member int QCosmeticStroker::patternLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QCosmeticStroker13patternLength(QCosmeticStroker *self) {
+  return self->patternLength;
+}
+
+//  writes the data member int QCosmeticStroker::patternLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker13patternLength(
+    QCosmeticStroker *self,
+    int value) {
+  self->patternLength = value;
+}
+
+//  reads the data member int QCosmeticStroker::patternOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QCosmeticStroker13patternOffset(QCosmeticStroker *self) {
+  return self->patternOffset;
+}
+
+//  writes the data member int QCosmeticStroker::patternOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker13patternOffset(
+    QCosmeticStroker *self,
+    int value) {
+  self->patternOffset = value;
+}
+
+//  reads the data member int QCosmeticStroker::current_span
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QCosmeticStroker12current_span(QCosmeticStroker *self) {
+  return self->current_span;
+}
+
+//  writes the data member int QCosmeticStroker::current_span
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker12current_span(
+    QCosmeticStroker *self,
+    int value) {
+  self->current_span = value;
+}
+
+//  reads the data member ProcessSpans QCosmeticStroker::blend
+extern "C" Q_DECL_EXPORT
+void *ritual_get_16QCosmeticStroker5blend(QCosmeticStroker *self) {
+  return reinterpret_cast<void *>(self->blend);
+}
+
+//  writes the data member ProcessSpans QCosmeticStroker::blend
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker5blend(
+    QCosmeticStroker *self,
+    void *value) {
+  self->blend = reinterpret_cast<ProcessSpans>(value);
+}
+
+//  reads the data member int QCosmeticStroker::opacity
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QCosmeticStroker7opacity(QCosmeticStroker *self) {
+  return self->opacity;
+}
+
+//  writes the data member int QCosmeticStroker::opacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker7opacity(
+    QCosmeticStroker *self,
+    int value) {
+  self->opacity = value;
+}
+
+//  reads the data member uint QCosmeticStroker::color
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QCosmeticStroker5color(QCosmeticStroker *self) {
+  return self->color;
+}
+
+//  writes the data member uint QCosmeticStroker::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker5color(
+    QCosmeticStroker *self,
+    uint value) {
+  self->color = value;
+}
+
+//  reads the data member int QCosmeticStroker::ppl
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QCosmeticStroker3ppl(QCosmeticStroker *self) {
+  return self->ppl;
+}
+
+//  writes the data member int QCosmeticStroker::ppl
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker3ppl(QCosmeticStroker *self, int value) {
+  self->ppl = value;
+}
+
+//  reads the data member Direction QCosmeticStroker::lastDir
+extern "C" Q_DECL_EXPORT
+QCosmeticStroker::Direction ritual_get_16QCosmeticStroker7lastDir(
+    QCosmeticStroker *self) {
+  return self->lastDir;
+}
+
+//  writes the data member Direction QCosmeticStroker::lastDir
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker7lastDir(
+    QCosmeticStroker *self,
+    QCosmeticStroker::Direction value) {
+  self->lastDir = value;
+}
+
+//  reads the data member Point QCosmeticStroker::lastPixel
+extern "C" Q_DECL_EXPORT
+QCosmeticStroker::Point *ritual_get_16QCosmeticStroker9lastPixel(
+    QCosmeticStroker *self) {
+  return &self->lastPixel;
+}
+
+//  writes the data member Point QCosmeticStroker::lastPixel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker9lastPixel(
+    QCosmeticStroker *self,
+    const QCosmeticStroker::Point *value) {
+  self->lastPixel = *value;
+}
+
+//  reads the data member bool QCosmeticStroker::lastAxisAligned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QCosmeticStroker15lastAxisAligned(QCosmeticStroker *self) {
+  return self->lastAxisAligned;
+}
+
+//  writes the data member bool QCosmeticStroker::lastAxisAligned
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QCosmeticStroker15lastAxisAligned(
+    QCosmeticStroker *self,
+    bool value) {
+  self->lastAxisAligned = value;
+}

@@ -38,6 +38,10 @@
     "ritual_own_ZNK24QNullTextureRenderTarget11sampleCountEv": [
       "int", "address"
     ],
-    "ritual_own_ZN24QNullTextureRenderTarget6createEv": ["bool", "address"]
+    "ritual_own_ZN24QNullTextureRenderTarget6createEv": ["bool", "address"],
+    "ritual_get_24QNullTextureRenderTarget1d": ["address", "address"],
+    "ritual_set_24QNullTextureRenderTarget1d": [
+      "nothing", "address", "address"
+    ]
   }
 }

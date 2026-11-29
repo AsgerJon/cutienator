@@ -91,6 +91,68 @@
     ],
     "ritual_ZN23QPropertyBindingPrivate20destroyAndFreeMemoryEPS_": [
       "nothing", "address"
+    ],
+    "ritual_get_23QPropertyBindingPrivate8updating": ["bool", "address"],
+    "ritual_set_23QPropertyBindingPrivate8updating": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPropertyBindingPrivate17hasStaticObserver": [
+      "bool", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate17hasStaticObserver": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPropertyBindingPrivate13pendingNotify": [
+      "bool", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate13pendingNotify": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPropertyBindingPrivate17hasBindingWrapper": [
+      "bool", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate17hasBindingWrapper": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPropertyBindingPrivate21isQQmlPropertyBinding": [
+      "bool", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate21isQQmlPropertyBinding": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPropertyBindingPrivate8m_sticky": ["bool", "address"],
+    "ritual_set_23QPropertyBindingPrivate8m_sticky": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QPropertyBindingPrivate6vtable": ["address", "address"],
+    "ritual_set_23QPropertyBindingPrivate6vtable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPropertyBindingPrivate13firstObserver": [
+      "address", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate13firstObserver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPropertyBindingPrivate15propertyDataPtr": [
+      "address", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate15propertyDataPtr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPropertyBindingPrivate7m_error": ["address", "address"],
+    "ritual_set_23QPropertyBindingPrivate7m_error": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPropertyBindingPrivate8metaType": ["address", "address"],
+    "ritual_set_23QPropertyBindingPrivate8metaType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QPropertyBindingPrivate23dependencyObserverCount": [
+      "size_t", "address"
+    ],
+    "ritual_set_23QPropertyBindingPrivate23dependencyObserverCount": [
+      "nothing", "address", "size_t"
     ]
   }
 }

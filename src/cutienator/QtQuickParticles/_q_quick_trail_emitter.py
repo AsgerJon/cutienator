@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -60,7 +62,12 @@ class QQuickTrailEmitter(QQuickParticleEmitter):
   'setParticlesPerParticlePerSecond', 'setEmitterXVariation',
   'setEmitterYVariation', 'setFollow', 'setEmissionShape',
   'recalcParticlesPerSecond', 'isEmitFollowConnected'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTrailEmitter that Python can read are attributes, 9 in all:
+  'm_lastEmission', 'm_particlesPerParticlePerSecond', 'm_lastTimeStamp',
+  'm_emitterXVariation', 'm_emitterYVariation', 'm_follow', 'm_followCount',
+  'm_emissionExtruder', 'm_defaultEmissionExtruder'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +169,130 @@ class QQuickTrailEmitter(QQuickParticleEmitter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTrailEmitter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_lastEmission = Field()
+  m_particlesPerParticlePerSecond = Field()
+  m_lastTimeStamp = Field()
+  m_emitterXVariation = Field()
+  m_emitterYVariation = Field()
+  m_follow = Field()
+  m_followCount = Field()
+  m_emissionExtruder = Field()
+  m_defaultEmissionExtruder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastEmission.GET
+  def _getM_lastEmission(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QQuickTrailEmitter::m_lastEmission'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTrailEmitter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QQuickTrailEmitter::m_lastEmission
+    address = self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter14m_lastEmission',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @m_particlesPerParticlePerSecond.GET
+  def _getM_particlesPerParticlePerSecond(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickTrailEmitter::m_particlesPerParticlePerSecond'.
+    """
+    #  reads the data member int
+    #      QQuickTrailEmitter::m_particlesPerParticlePerSecond
+    return self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter31m_particlesPerParticlePerSecond',
+    )
+
+  @m_lastTimeStamp.GET
+  def _getM_lastTimeStamp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTrailEmitter::m_lastTimeStamp'.
+    """
+    #  reads the data member qreal QQuickTrailEmitter::m_lastTimeStamp
+    return self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter15m_lastTimeStamp',
+    )
+
+  @m_emitterXVariation.GET
+  def _getM_emitterXVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTrailEmitter::m_emitterXVariation'.
+    """
+    #  reads the data member qreal QQuickTrailEmitter::m_emitterXVariation
+    return self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter19m_emitterXVariation',
+    )
+
+  @m_emitterYVariation.GET
+  def _getM_emitterYVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTrailEmitter::m_emitterYVariation'.
+    """
+    #  reads the data member qreal QQuickTrailEmitter::m_emitterYVariation
+    return self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter19m_emitterYVariation',
+    )
+
+  @m_follow.GET
+  def _getM_follow(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickTrailEmitter::m_follow'.
+    """
+    #  reads the data member QString QQuickTrailEmitter::m_follow
+    return self.uglySide.call('ritual_get_18QQuickTrailEmitter8m_follow')
+
+  @m_followCount.GET
+  def _getM_followCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTrailEmitter::m_followCount'.
+    """
+    #  reads the data member int QQuickTrailEmitter::m_followCount
+    return self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter13m_followCount',
+    )
+
+  @m_emissionExtruder.GET
+  def _getM_emissionExtruder(self) -> Optional[QQuickParticleExtruder]:
+    """
+    Reads Qt's data member 'QQuickParticleExtruder *
+    QQuickTrailEmitter::m_emissionExtruder'.
+    """
+    #  reads the data member QQuickParticleExtruder *
+    #      QQuickTrailEmitter::m_emissionExtruder
+    address = self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter18m_emissionExtruder',
+    )
+    from . import QQuickParticleExtruder
+    return QQuickParticleExtruder._cuteAt(address)
+
+  @m_defaultEmissionExtruder.GET
+  def _getM_defaultEmissionExtruder(
+      self,
+  ) -> Optional[QQuickParticleExtruder]:
+    """
+    Reads Qt's data member 'QQuickParticleExtruder *
+    QQuickTrailEmitter::m_defaultEmissionExtruder'.
+    """
+    #  reads the data member QQuickParticleExtruder *
+    #      QQuickTrailEmitter::m_defaultEmissionExtruder
+    address = self.uglySide.call(
+        'ritual_get_18QQuickTrailEmitter25m_defaultEmissionExtruder',
+    )
+    from . import QQuickParticleExtruder
+    return QQuickParticleExtruder._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -266,6 +391,141 @@ class QQuickTrailEmitter(QQuickParticleEmitter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_lastEmission.SET
+  def _setM_lastEmission(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    QQuickTrailEmitter::m_lastEmission'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_lastEmission', value, QList[float])
+    #  writes the data member QList<qreal> QQuickTrailEmitter::m_lastEmission
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter14m_lastEmission',
+        self._valueOf(value),
+    )
+
+  @m_particlesPerParticlePerSecond.SET
+  def _setM_particlesPerParticlePerSecond(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickTrailEmitter::m_particlesPerParticlePerSecond'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particlesPerParticlePerSecond', value, int)
+    #  writes the data member int
+    #      QQuickTrailEmitter::m_particlesPerParticlePerSecond
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter31m_particlesPerParticlePerSecond',
+        value,
+    )
+
+  @m_lastTimeStamp.SET
+  def _setM_lastTimeStamp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTrailEmitter::m_lastTimeStamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lastTimeStamp', value, int, float)
+    #  writes the data member qreal QQuickTrailEmitter::m_lastTimeStamp
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter15m_lastTimeStamp', value,
+    )
+
+  @m_emitterXVariation.SET
+  def _setM_emitterXVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTrailEmitter::m_emitterXVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_emitterXVariation', value, int, float)
+    #  writes the data member qreal QQuickTrailEmitter::m_emitterXVariation
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter19m_emitterXVariation', value,
+    )
+
+  @m_emitterYVariation.SET
+  def _setM_emitterYVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTrailEmitter::m_emitterYVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_emitterYVariation', value, int, float)
+    #  writes the data member qreal QQuickTrailEmitter::m_emitterYVariation
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter19m_emitterYVariation', value,
+    )
+
+  @m_follow.SET
+  def _setM_follow(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickTrailEmitter::m_follow'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_follow', value, str)
+    #  writes the data member QString QQuickTrailEmitter::m_follow
+    self.uglySide.call('ritual_set_18QQuickTrailEmitter8m_follow', value)
+
+  @m_followCount.SET
+  def _setM_followCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTrailEmitter::m_followCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_followCount', value, int)
+    #  writes the data member int QQuickTrailEmitter::m_followCount
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter13m_followCount', value,
+    )
+
+  @m_emissionExtruder.SET
+  def _setM_emissionExtruder(self, value: QQuickParticleExtruder) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleExtruder *
+    QQuickTrailEmitter::m_emissionExtruder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickParticleExtruder
+    if not isinstance(value, (QQuickParticleExtruder, NoneType)):
+      raise TypeException(
+          'm_emissionExtruder', value, QQuickParticleExtruder, NoneType)
+    #  writes the data member QQuickParticleExtruder *
+    #      QQuickTrailEmitter::m_emissionExtruder
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter18m_emissionExtruder',
+        self._addressOf(value),
+    )
+
+  @m_defaultEmissionExtruder.SET
+  def _setM_defaultEmissionExtruder(
+      self,
+      value: QQuickParticleExtruder,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleExtruder *
+    QQuickTrailEmitter::m_defaultEmissionExtruder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQuickParticleExtruder
+    if not isinstance(value, (QQuickParticleExtruder, NoneType)):
+      raise TypeException(
+          'm_defaultEmissionExtruder', value, QQuickParticleExtruder, NoneType)
+    #  writes the data member QQuickParticleExtruder *
+    #      QQuickTrailEmitter::m_defaultEmissionExtruder
+    self.uglySide.call(
+        'ritual_set_18QQuickTrailEmitter25m_defaultEmissionExtruder',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setParticlesPerParticlePerSecond(self, arg: int) -> None:

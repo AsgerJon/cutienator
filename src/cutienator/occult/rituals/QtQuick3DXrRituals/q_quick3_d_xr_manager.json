@@ -37,6 +37,34 @@
     "ritual_ZN17QQuick3DXrManager18preSetupQuickSceneEv": [
       "nothing", "address"
     ],
-    "ritual_take_QQuick3DXrManager": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuick3DXrManager": ["bool", "address", "chars", "address"],
+    "ritual_get_17QQuick3DXrManager13m_quickWindow": ["address", "address"],
+    "ritual_set_17QQuick3DXrManager13m_quickWindow": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuick3DXrManager15m_renderControl": ["address", "address"],
+    "ritual_set_17QQuick3DXrManager15m_renderControl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuick3DXrManager12m_vrViewport": ["address", "address"],
+    "ritual_set_17QQuick3DXrManager12m_vrViewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuick3DXrManager10m_xrOrigin": ["address", "address"],
+    "ritual_set_17QQuick3DXrManager10m_xrOrigin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuick3DXrManager17m_animationDriver": [
+      "address", "address"
+    ],
+    "ritual_set_17QQuick3DXrManager17m_animationDriver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQuick3DXrManager22m_xrOriginWarningShown": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQuick3DXrManager22m_xrOriginWarningShown": [
+      "nothing", "address", "bool"
+    ]
   }
 }

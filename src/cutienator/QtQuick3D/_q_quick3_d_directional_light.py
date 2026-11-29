@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
   'csmSplit1Changed', 'csmSplit2Changed', 'csmSplit3Changed',
   'csmNumSplitsChanged', 'csmBlendRatioChanged',
   'lockShadowmapTexelsChanged', 'updateSpatialNode'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DDirectionalLight that Python can read are attributes, 6 in all:
+  'm_csmSplit1', 'm_csmSplit2', 'm_csmSplit3', 'm_csmNumSplits',
+  'm_csmBlendRatio', 'm_lockShadowmapTexels'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +160,85 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DDirectionalLight, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_csmSplit1 = Field()
+  m_csmSplit2 = Field()
+  m_csmSplit3 = Field()
+  m_csmNumSplits = Field()
+  m_csmBlendRatio = Field()
+  m_lockShadowmapTexels = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_csmSplit1.GET
+  def _getM_csmSplit1(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDirectionalLight::m_csmSplit1'.
+    """
+    #  reads the data member float QQuick3DDirectionalLight::m_csmSplit1
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DDirectionalLight11m_csmSplit1',
+    )
+
+  @m_csmSplit2.GET
+  def _getM_csmSplit2(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDirectionalLight::m_csmSplit2'.
+    """
+    #  reads the data member float QQuick3DDirectionalLight::m_csmSplit2
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DDirectionalLight11m_csmSplit2',
+    )
+
+  @m_csmSplit3.GET
+  def _getM_csmSplit3(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDirectionalLight::m_csmSplit3'.
+    """
+    #  reads the data member float QQuick3DDirectionalLight::m_csmSplit3
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DDirectionalLight11m_csmSplit3',
+    )
+
+  @m_csmNumSplits.GET
+  def _getM_csmNumSplits(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DDirectionalLight::m_csmNumSplits'.
+    """
+    #  reads the data member int QQuick3DDirectionalLight::m_csmNumSplits
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DDirectionalLight14m_csmNumSplits',
+    )
+
+  @m_csmBlendRatio.GET
+  def _getM_csmBlendRatio(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DDirectionalLight::m_csmBlendRatio'.
+    """
+    #  reads the data member float QQuick3DDirectionalLight::m_csmBlendRatio
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DDirectionalLight15m_csmBlendRatio',
+    )
+
+  @m_lockShadowmapTexels.GET
+  def _getM_lockShadowmapTexels(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DDirectionalLight::m_lockShadowmapTexels'.
+    """
+    #  reads the data member bool
+    #      QQuick3DDirectionalLight::m_lockShadowmapTexels
+    return self.uglySide.call(
+        'ritual_get_24QQuick3DDirectionalLight21m_lockShadowmapTexels',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -259,6 +337,88 @@ class QQuick3DDirectionalLight(QQuick3DAbstractLight):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_csmSplit1.SET
+  def _setM_csmSplit1(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDirectionalLight::m_csmSplit1'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_csmSplit1', value, int, float)
+    #  writes the data member float QQuick3DDirectionalLight::m_csmSplit1
+    self.uglySide.call(
+        'ritual_set_24QQuick3DDirectionalLight11m_csmSplit1', value,
+    )
+
+  @m_csmSplit2.SET
+  def _setM_csmSplit2(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDirectionalLight::m_csmSplit2'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_csmSplit2', value, int, float)
+    #  writes the data member float QQuick3DDirectionalLight::m_csmSplit2
+    self.uglySide.call(
+        'ritual_set_24QQuick3DDirectionalLight11m_csmSplit2', value,
+    )
+
+  @m_csmSplit3.SET
+  def _setM_csmSplit3(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DDirectionalLight::m_csmSplit3'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_csmSplit3', value, int, float)
+    #  writes the data member float QQuick3DDirectionalLight::m_csmSplit3
+    self.uglySide.call(
+        'ritual_set_24QQuick3DDirectionalLight11m_csmSplit3', value,
+    )
+
+  @m_csmNumSplits.SET
+  def _setM_csmNumSplits(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DDirectionalLight::m_csmNumSplits'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_csmNumSplits', value, int)
+    #  writes the data member int QQuick3DDirectionalLight::m_csmNumSplits
+    self.uglySide.call(
+        'ritual_set_24QQuick3DDirectionalLight14m_csmNumSplits', value,
+    )
+
+  @m_csmBlendRatio.SET
+  def _setM_csmBlendRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DDirectionalLight::m_csmBlendRatio'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_csmBlendRatio', value, int, float)
+    #  writes the data member float QQuick3DDirectionalLight::m_csmBlendRatio
+    self.uglySide.call(
+        'ritual_set_24QQuick3DDirectionalLight15m_csmBlendRatio', value,
+    )
+
+  @m_lockShadowmapTexels.SET
+  def _setM_lockShadowmapTexels(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DDirectionalLight::m_lockShadowmapTexels'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_lockShadowmapTexels', value, bool)
+    #  writes the data member bool
+    #      QQuick3DDirectionalLight::m_lockShadowmapTexels
+    self.uglySide.call(
+        'ritual_set_24QQuick3DDirectionalLight21m_lockShadowmapTexels',
+        value,
+    )
 
   @overload(float)
   def setCsmSplit1(self, newcsmSplit1: float) -> None:

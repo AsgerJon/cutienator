@@ -59,6 +59,30 @@
     ],
     "ritual_own_ZN32QQuickAbstractColorPickerPrivate25itemImplicitHeightChangedEP10QQuickItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickAbstractColorPickerPrivate6m_hsva": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickAbstractColorPickerPrivate6m_hsva": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickAbstractColorPickerPrivate12m_pressPoint": [
+      "address", "address"
+    ],
+    "ritual_set_32QQuickAbstractColorPickerPrivate12m_pressPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QQuickAbstractColorPickerPrivate9m_pressed": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickAbstractColorPickerPrivate9m_pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QQuickAbstractColorPickerPrivate5m_hsl": [
+      "bool", "address"
+    ],
+    "ritual_set_32QQuickAbstractColorPickerPrivate5m_hsl": [
+      "nothing", "address", "bool"
     ]
   }
 }

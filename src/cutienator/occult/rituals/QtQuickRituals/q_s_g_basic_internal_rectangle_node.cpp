@@ -723,3 +723,301 @@ bool ritual_own_ZNK29QSGBasicInternalRectangleNode20supportsAntialiasingEv(
     const QSGBasicInternalRectangleNode *self) {
   return static_cast<const OwnQSGBasicInternalRectangleNode *>(self)->OwnQSGBasicInternalRectangleNode::supportsAntialiasing();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSGBasicInternalRectangleNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_29QSGBasicInternalRectangleNode6m_rect(
+    QSGBasicInternalRectangleNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSGBasicInternalRectangleNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode6m_rect(
+    QSGBasicInternalRectangleNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QColor QSGBasicInternalRectangleNode::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_29QSGBasicInternalRectangleNode7m_color(
+    QSGBasicInternalRectangleNode *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QSGBasicInternalRectangleNode::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode7m_color(
+    QSGBasicInternalRectangleNode *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QColor
+//      QSGBasicInternalRectangleNode::m_border_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_29QSGBasicInternalRectangleNode14m_border_color(
+    QSGBasicInternalRectangleNode *self) {
+  return &self->m_border_color;
+}
+
+//  writes the data member QColor
+//      QSGBasicInternalRectangleNode::m_border_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode14m_border_color(
+    QSGBasicInternalRectangleNode *self,
+    const QColor *value) {
+  self->m_border_color = *value;
+}
+
+//  reads the data member float QSGBasicInternalRectangleNode::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QSGBasicInternalRectangleNode8m_radius(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float QSGBasicInternalRectangleNode::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode8m_radius(
+    QSGBasicInternalRectangleNode *self,
+    float value) {
+  self->m_radius = value;
+}
+
+//  reads the data member float
+//      QSGBasicInternalRectangleNode::m_topLeftRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QSGBasicInternalRectangleNode15m_topLeftRadius(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_topLeftRadius;
+}
+
+//  writes the data member float
+//      QSGBasicInternalRectangleNode::m_topLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode15m_topLeftRadius(
+    QSGBasicInternalRectangleNode *self,
+    float value) {
+  self->m_topLeftRadius = value;
+}
+
+//  reads the data member float
+//      QSGBasicInternalRectangleNode::m_topRightRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QSGBasicInternalRectangleNode16m_topRightRadius(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_topRightRadius;
+}
+
+//  writes the data member float
+//      QSGBasicInternalRectangleNode::m_topRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode16m_topRightRadius(
+    QSGBasicInternalRectangleNode *self,
+    float value) {
+  self->m_topRightRadius = value;
+}
+
+//  reads the data member float
+//      QSGBasicInternalRectangleNode::m_bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QSGBasicInternalRectangleNode18m_bottomLeftRadius(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_bottomLeftRadius;
+}
+
+//  writes the data member float
+//      QSGBasicInternalRectangleNode::m_bottomLeftRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode18m_bottomLeftRadius(
+    QSGBasicInternalRectangleNode *self,
+    float value) {
+  self->m_bottomLeftRadius = value;
+}
+
+//  reads the data member float
+//      QSGBasicInternalRectangleNode::m_bottomRightRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QSGBasicInternalRectangleNode19m_bottomRightRadius(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_bottomRightRadius;
+}
+
+//  writes the data member float
+//      QSGBasicInternalRectangleNode::m_bottomRightRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode19m_bottomRightRadius(
+    QSGBasicInternalRectangleNode *self,
+    float value) {
+  self->m_bottomRightRadius = value;
+}
+
+//  reads the data member float QSGBasicInternalRectangleNode::m_pen_width
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QSGBasicInternalRectangleNode11m_pen_width(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_pen_width;
+}
+
+//  writes the data member float QSGBasicInternalRectangleNode::m_pen_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode11m_pen_width(
+    QSGBasicInternalRectangleNode *self,
+    float value) {
+  self->m_pen_width = value;
+}
+
+//  reads the data member uint QSGBasicInternalRectangleNode::m_aligned
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode9m_aligned(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_aligned;
+}
+
+//  writes the data member uint QSGBasicInternalRectangleNode::m_aligned
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode9m_aligned(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_aligned = value;
+}
+
+//  reads the data member uint QSGBasicInternalRectangleNode::m_antialiasing
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode14m_antialiasing(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_antialiasing;
+}
+
+//  writes the data member uint QSGBasicInternalRectangleNode::m_antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode14m_antialiasing(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_antialiasing = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_gradient_is_opaque
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode20m_gradient_is_opaque(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_gradient_is_opaque;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_gradient_is_opaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode20m_gradient_is_opaque(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_gradient_is_opaque = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_dirty_geometry
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode16m_dirty_geometry(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_dirty_geometry;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_dirty_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode16m_dirty_geometry(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_dirty_geometry = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_gradient_is_vertical
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode22m_gradient_is_vertical(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_gradient_is_vertical;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_gradient_is_vertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode22m_gradient_is_vertical(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_gradient_is_vertical = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_isTopLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode20m_isTopLeftRadiusSet(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_isTopLeftRadiusSet;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_isTopLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode20m_isTopLeftRadiusSet(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_isTopLeftRadiusSet = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_isTopRightRadiusSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode21m_isTopRightRadiusSet(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_isTopRightRadiusSet;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_isTopRightRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode21m_isTopRightRadiusSet(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_isTopRightRadiusSet = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_isBottomLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode23m_isBottomLeftRadiusSet(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_isBottomLeftRadiusSet;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_isBottomLeftRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode23m_isBottomLeftRadiusSet(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_isBottomLeftRadiusSet = value;
+}
+
+//  reads the data member uint
+//      QSGBasicInternalRectangleNode::m_isBottomRightRadiusSet
+extern "C" Q_DECL_EXPORT
+uint ritual_get_29QSGBasicInternalRectangleNode24m_isBottomRightRadiusSet(
+    QSGBasicInternalRectangleNode *self) {
+  return self->m_isBottomRightRadiusSet;
+}
+
+//  writes the data member uint
+//      QSGBasicInternalRectangleNode::m_isBottomRightRadiusSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSGBasicInternalRectangleNode24m_isBottomRightRadiusSet(
+    QSGBasicInternalRectangleNode *self,
+    uint value) {
+  self->m_isBottomRightRadiusSet = value;
+}

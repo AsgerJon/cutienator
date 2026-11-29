@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -30,6 +32,10 @@ else:
   #  see 'WAIT'.
   QWindowCapture = WAIT['QWindowCapture']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QWindowCapturePrivate(QObjectPrivate):
   """
@@ -44,8 +50,10 @@ class QWindowCapturePrivate(QObjectPrivate):
 
   Every function of Qt's QWindowCapturePrivate that has a ritual and that
   Python can call so far, 3 names in all: 'get', 'setIgnoreCursor',
-  'setIgnoreDropShadow'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'setIgnoreDropShadow'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QWindowCapturePrivate that Python can
+  read are attributes, 1 in all: 'captureSession'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -108,6 +116,12 @@ class QWindowCapturePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWindowCapturePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  captureSession = Field()
 
   #  Virtual Variables
 
@@ -115,9 +129,41 @@ class QWindowCapturePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @captureSession.GET
+  def _getCaptureSession(self) -> Optional[QMediaCaptureSession]:
+    """
+    Reads Qt's data member 'QMediaCaptureSession *
+    QWindowCapturePrivate::captureSession'.
+    """
+    #  reads the data member QMediaCaptureSession *
+    #      QWindowCapturePrivate::captureSession
+    address = self.uglySide.call(
+        'ritual_get_21QWindowCapturePrivate14captureSession',
+    )
+    from . import QMediaCaptureSession
+    return QMediaCaptureSession._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @captureSession.SET
+  def _setCaptureSession(self, value: QMediaCaptureSession) -> None:
+    """
+    Writes Qt's data member 'QMediaCaptureSession *
+    QWindowCapturePrivate::captureSession'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMediaCaptureSession
+    if not isinstance(value, (QMediaCaptureSession, NoneType)):
+      raise TypeException(
+          'captureSession', value, QMediaCaptureSession, NoneType)
+    #  writes the data member QMediaCaptureSession *
+    #      QWindowCapturePrivate::captureSession
+    self.uglySide.call(
+        'ritual_set_21QWindowCapturePrivate14captureSession',
+        self._addressOf(value),
+    )
 
   @overload(bool)
   def setIgnoreCursor(self, ignore: bool) -> None:
@@ -168,6 +214,21 @@ class QWindowCapturePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWindowCapturePrivate::QWindowCapturePrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwindowcaptureprivate.html#QWindowCapturePrivate
+    """
+    #  QWindowCapturePrivate::QWindowCapturePrivate()
+    self._noteCreation(QWindowCapturePrivate, lambda: Rituals.call(
+        'ritual_ZN21QWindowCapturePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

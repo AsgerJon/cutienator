@@ -265,3 +265,17 @@ bool ritual_take_QQmlDebugConnectorFactory(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  QQmlDebugConnectorFactory::QQmlDebugConnectorFactory()
+extern "C" Q_DECL_EXPORT
+QQmlDebugConnectorFactory *ritual_ZN25QQmlDebugConnectorFactoryC1Ev() {
+  return new CuteQQmlDebugConnectorFactory();
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

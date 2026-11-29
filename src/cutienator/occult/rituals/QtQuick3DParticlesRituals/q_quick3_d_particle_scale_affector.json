@@ -74,6 +74,34 @@
     ],
     "ritual_own_ZN29QQuick3DParticleScaleAffector14affectParticleERK20QQuick3DParticleDataP27QQuick3DParticleDataCurrentf": [
       "nothing", "address", "address", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleScaleAffector9m_minSize": [
+      "float", "address"
+    ],
+    "ritual_set_29QQuick3DParticleScaleAffector9m_minSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleScaleAffector9m_maxSize": [
+      "float", "address"
+    ],
+    "ritual_set_29QQuick3DParticleScaleAffector9m_maxSize": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleScaleAffector10m_duration": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuick3DParticleScaleAffector10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DParticleScaleAffector6m_type": ["int", "address"],
+    "ritual_set_29QQuick3DParticleScaleAffector6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DParticleScaleAffector8m_easing": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DParticleScaleAffector8m_easing": [
+      "nothing", "address", "address"
     ]
   }
 }

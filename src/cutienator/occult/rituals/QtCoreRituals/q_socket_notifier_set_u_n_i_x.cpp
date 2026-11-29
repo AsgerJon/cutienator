@@ -37,3 +37,19 @@ void ritual_ZN22QSocketNotifierSetUNIXD1Ev(QSocketNotifierSetUNIX *self) {
 }
 
 #endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  QSocketNotifierSetUNIX::QSocketNotifierSetUNIX(const
+//      QSocketNotifierSetUNIX &other)
+extern "C" Q_DECL_EXPORT
+QSocketNotifierSetUNIX *ritual_ZN22QSocketNotifierSetUNIXC1ERKS_(
+    const QSocketNotifierSetUNIX *other) {
+  return new QSocketNotifierSetUNIX(*other);
+}
+
+#endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)

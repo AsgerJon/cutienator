@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -32,6 +35,10 @@ else:
   #  see 'WAIT'.
   QRectF = WAIT['QRectF']
   QSSGRenderLayer = WAIT['QSSGRenderLayer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
@@ -50,7 +57,10 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGLayerRenderPreparationResult that has a ritual
   and that Python can call so far, 8 names in all: 'setState', 'getState',
   'isNull', 'isLayerVisible', 'textureDimensions', 'getViewport', 'getFlags',
-  'getLayer'. It can be made from Python, in 2 ways; see '__init__'.
+  'getLayer'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QSSGLayerRenderPreparationResult that Python can read are
+  attributes, 4 in all: 'flags', 'viewport', 'layer', 'm_state'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +122,80 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGLayerRenderPreparationResult, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  flags = Field()
+  viewport = Field()
+  layer = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @flags.GET
+  def _getFlags(self) -> QSSGLayerRenderPreparationResultFlags:
+    """
+    Reads Qt's data member 'QSSGLayerRenderPreparationResultFlags
+    QSSGLayerRenderPreparationResult::flags' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderPreparationResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSSGLayerRenderPreparationResultFlags
+    #      QSSGLayerRenderPreparationResult::flags
+    address = self.uglySide.call(
+        'ritual_get_32QSSGLayerRenderPreparationResult5flags',
+    )
+    from . import QSSGLayerRenderPreparationResultFlags
+    return QSSGLayerRenderPreparationResultFlags._cuteInside(address, self)
+
+  @viewport.GET
+  def _getViewport(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QSSGLayerRenderPreparationResult::viewport' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLayerRenderPreparationResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF
+    #      QSSGLayerRenderPreparationResult::viewport
+    address = self.uglySide.call(
+        'ritual_get_32QSSGLayerRenderPreparationResult8viewport',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @layer.GET
+  def _getLayer(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer *
+    QSSGLayerRenderPreparationResult::layer'.
+    """
+    #  reads the data member QSSGRenderLayer *
+    #      QSSGLayerRenderPreparationResult::layer
+    address = self.uglySide.call(
+        'ritual_get_32QSSGLayerRenderPreparationResult5layer',
+    )
+    from . import QSSGRenderLayer
+    return QSSGRenderLayer._cuteAt(address)
+
+  @m_state.GET
+  def _getM_state(self) -> State:
+    """
+    Reads Qt's data member 'QSSGLayerRenderPreparationResult::State
+    QSSGLayerRenderPreparationResult::m_state'.
+    """
+    #  reads the data member State QSSGLayerRenderPreparationResult::m_state
+    return QSSGLayerRenderPreparationResult.State(self.uglySide.call(
+        'ritual_get_32QSSGLayerRenderPreparationResult7m_state',
+    ))
 
   def getState(self) -> State:
     """
@@ -254,6 +332,73 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @flags.SET
+  def _setFlags(self, value: QSSGLayerRenderPreparationResultFlags) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderPreparationResultFlags
+    QSSGLayerRenderPreparationResult::flags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGLayerRenderPreparationResultFlags
+    if not isinstance(value, QSSGLayerRenderPreparationResultFlags):
+      raise TypeException(
+          'flags', value, QSSGLayerRenderPreparationResultFlags)
+    #  writes the data member QSSGLayerRenderPreparationResultFlags
+    #      QSSGLayerRenderPreparationResult::flags
+    self.uglySide.call(
+        'ritual_set_32QSSGLayerRenderPreparationResult5flags',
+        self._valueOf(value),
+    )
+
+  @viewport.SET
+  def _setViewport(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QSSGLayerRenderPreparationResult::viewport'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('viewport', value, QRectF)
+    #  writes the data member QRectF
+    #      QSSGLayerRenderPreparationResult::viewport
+    self.uglySide.call(
+        'ritual_set_32QSSGLayerRenderPreparationResult8viewport',
+        self._valueOf(value),
+    )
+
+  @layer.SET
+  def _setLayer(self, value: QSSGRenderLayer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderLayer *
+    QSSGLayerRenderPreparationResult::layer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderLayer
+    if not isinstance(value, (QSSGRenderLayer, NoneType)):
+      raise TypeException('layer', value, QSSGRenderLayer, NoneType)
+    #  writes the data member QSSGRenderLayer *
+    #      QSSGLayerRenderPreparationResult::layer
+    self.uglySide.call(
+        'ritual_set_32QSSGLayerRenderPreparationResult5layer',
+        self._addressOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: State) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderPreparationResult::State
+    QSSGLayerRenderPreparationResult::m_state'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGLayerRenderPreparationResult.State):
+      raise TypeException(
+          'm_state', value, QSSGLayerRenderPreparationResult.State)
+    #  writes the data member State QSSGLayerRenderPreparationResult::m_state
+    self.uglySide.call(
+        'ritual_set_32QSSGLayerRenderPreparationResult7m_state', value.value,
+    )
+
   @overload(State)
   def setState(self, state: State) -> None:
     """
@@ -282,6 +427,18 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGLayerRenderPreparationResult:
+    """
+    Gives a new QSSGLayerRenderPreparationResult made by Qt's copy
+    constructor: a C++ QSSGLayerRenderPreparationResult of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QSSGLayerRenderPreparationResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGLayerRenderPreparationResult:
+    """As '__copy__': C++ copies a QSSGLayerRenderPreparationResult whole."""
+    return QSSGLayerRenderPreparationResult(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,6 +490,33 @@ class QSSGLayerRenderPreparationResult(CuteMixin, metaclass=MetaCute):
             'ritual_ZN32QSSGLayerRenderPreparationResultC1ERK6QRectFR15QSSG'
             'RenderLayer',
             self._valueOf(inViewport), self._addressOf(inLayer),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGLayerRenderPreparationResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLayerRenderPreparationResult::QSSGLayerRenderPreparationResult(const
+    QSSGLayerRenderPreparationResult &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglayerrenderpreparationresult.html
+
+    Parameters
+    ----------
+
+    other : QSSGLayerRenderPreparationResult
+      Passed on as a value: Qt reads the C++
+      QSSGLayerRenderPreparationResult, which stays Python's own.
+    """
+    #  QSSGLayerRenderPreparationResult::
+    #      QSSGLayerRenderPreparationResult(const
+    #      QSSGLayerRenderPreparationResult &other)
+    self._noteCreation(
+        QSSGLayerRenderPreparationResult, lambda: Rituals.call(
+            'ritual_ZN32QSSGLayerRenderPreparationResultC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -53,6 +53,12 @@
     ],
     "ritual_drop_QmlAmbientTemperatureReading__QBindable_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_28QmlAmbientTemperatureReading8m_sensor": [
+      "address", "address"
+    ],
+    "ritual_set_28QmlAmbientTemperatureReading8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,10 +15,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ControlFlowFinally(QV4.Compiler.ControlFlowUnwind):
@@ -41,7 +49,9 @@ class ControlFlowFinally(QV4.Compiler.ControlFlowUnwind):
   Every function of Qt's QV4::Compiler::ControlFlowFinally that has a ritual
   and that Python can call so far, 1 name in all: 'requiresUnwind'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QV4::Compiler::ControlFlowFinally
+  that Python can read are attributes, 2 in all: 'finally_', 'insideFinally';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +63,8 @@ class ControlFlowFinally(QV4.Compiler.ControlFlowUnwind):
   What has no ritual
   ------------------
 
-  2 of the 4 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here; 1 leans on 'QV4.
+  3 of the 5 functions Qt declares: 2 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -101,6 +111,13 @@ class ControlFlowFinally(QV4.Compiler.ControlFlowUnwind):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Compiler::ControlFlowFinally, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  finally_ = Field()
+  insideFinally = Field()
 
   #  Virtual Variables
 
@@ -108,9 +125,65 @@ class ControlFlowFinally(QV4.Compiler.ControlFlowUnwind):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @finally_.GET
+  def _getFinally_(self) -> Optional[QQmlJS.AST.Finally]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Finally *
+    QV4::Compiler::ControlFlowFinally::finally'.
+    """
+    #  reads the data member QQmlJS::AST::Finally *
+    #      QV4::Compiler::ControlFlowFinally::finally
+    address = self.uglySide.call(
+        'ritual_get_3QV48Compiler18ControlFlowFinally7finally',
+    )
+    return QQmlJS.AST.Finally._cuteAt(address)
+
+  @insideFinally.GET
+  def _getInsideFinally(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::Compiler::ControlFlowFinally::insideFinally'.
+    """
+    #  reads the data member bool
+    #      QV4::Compiler::ControlFlowFinally::insideFinally
+    return self.uglySide.call(
+        'ritual_get_3QV48Compiler18ControlFlowFinally13insideFinally',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @finally_.SET
+  def _setFinally_(self, value: QQmlJS.AST.Finally) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Finally *
+    QV4::Compiler::ControlFlowFinally::finally'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Finally, NoneType)):
+      raise TypeException('finally_', value, QQmlJS.AST.Finally, NoneType)
+    #  writes the data member QQmlJS::AST::Finally *
+    #      QV4::Compiler::ControlFlowFinally::finally
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler18ControlFlowFinally7finally',
+        self._addressOf(value),
+    )
+
+  @insideFinally.SET
+  def _setInsideFinally(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::Compiler::ControlFlowFinally::insideFinally'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('insideFinally', value, bool)
+    #  writes the data member bool
+    #      QV4::Compiler::ControlFlowFinally::insideFinally
+    self.uglySide.call(
+        'ritual_set_3QV48Compiler18ControlFlowFinally13insideFinally', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,16 +200,27 @@ class ControlFlowFinally(QV4.Compiler.ControlFlowUnwind):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::Compiler::ControlFlowFinally::ControlFlowFinally(Codegen *cg,
-    QQmlJS::AST::Finally *finally, bool hasCatchBlock)': leans on
-    'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source does not
-    mark for use from outside Qt and has no code for that could be taken.
+    - Qt's 'QV4::Compiler::ControlFlowFinally::ControlFlowFinally(Codegen
+      *cg, QQmlJS::AST::Finally *finally, bool hasCatchBlock)': leans on
+      'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'QV4::Compiler::ControlFlowFinally::ControlFlowFinally(const
+      QV4::Compiler::ControlFlowFinally &other)': leans on
+      'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ControlFlowFinally.__init__' has no cute function "
         "yet. Qt's "
         "'QV4::Compiler::ControlFlowFinally::ControlFlowFinally(Codegen "
         "*cg, QQmlJS::AST::Finally *finally, bool hasCatchBlock)': leans on "
+        "'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's "
+        "'QV4::Compiler::ControlFlowFinally::ControlFlowFinally(const "
+        "QV4::Compiler::ControlFlowFinally &other)': leans on "
         "'QV4::Moth::BytecodeGenerator::newRegister()', which Qt's source "
         "does not mark for use from outside Qt and has no code for that "
         "could be taken.")

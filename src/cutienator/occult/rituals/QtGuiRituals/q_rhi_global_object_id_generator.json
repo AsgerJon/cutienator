@@ -5,6 +5,8 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN27QRhiGlobalObjectIdGeneratorD1Ev": ["nothing", "address"]
+    "ritual_ZN27QRhiGlobalObjectIdGeneratorD1Ev": ["nothing", "address"],
+    "ritual_ZN27QRhiGlobalObjectIdGeneratorC1Ev": ["address"],
+    "ritual_ZN27QRhiGlobalObjectIdGeneratorC1ERKS_": ["address", "address"]
   }
 }

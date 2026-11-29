@@ -61,6 +61,14 @@
     ],
     "ritual_take_QDeclarativeGeoJsonData": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_23QDeclarativeGeoJsonData9m_content": ["address", "address"],
+    "ritual_set_23QDeclarativeGeoJsonData9m_content": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDeclarativeGeoJsonData5m_url": ["address", "address"],
+    "ritual_set_23QDeclarativeGeoJsonData5m_url": [
+      "nothing", "address", "address"
     ]
   }
 }

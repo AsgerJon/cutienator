@@ -7,6 +7,17 @@
   "sigils": {
     "ritual_ZN10QFontCache6EngineC1Ev": ["address"],
     "ritual_ZN10QFontCache6EngineC1EP11QFontEngine": ["address", "address"],
-    "ritual_ZN10QFontCache6EngineD1Ev": ["nothing", "address"]
+    "ritual_ZN10QFontCache6EngineD1Ev": ["nothing", "address"],
+    "ritual_ZN10QFontCache6EngineC1ERKS0_": ["address", "address"],
+    "ritual_get_10QFontCache6Engine4data": ["address", "address"],
+    "ritual_set_10QFontCache6Engine4data": ["nothing", "address", "address"],
+    "ritual_get_10QFontCache6Engine9timestamp": ["unsigned int", "address"],
+    "ritual_set_10QFontCache6Engine9timestamp": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QFontCache6Engine4hits": ["unsigned int", "address"],
+    "ritual_set_10QFontCache6Engine4hits": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

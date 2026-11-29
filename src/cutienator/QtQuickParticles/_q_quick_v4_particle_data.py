@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -64,7 +67,9 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
   'set_x', 'vx', 'set_vx', 'ax', 'set_ax', 'y', 'set_y', 'vy', 'set_vy',
   'ay', 'set_ay', 'red', 'set_red', 'green', 'set_green', 'blue', 'set_blue',
   'alpha', 'set_alpha', 'discard', 'lifeLeft', 'currentSize'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQuickV4ParticleData that Python can read are attributes, 2 in all:
+  'datum', 'particleSystem'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +81,7 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 75 functions Qt declares: 3 not a gap.
+  3 of the 76 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -114,12 +119,44 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickV4ParticleData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  datum = Field()
+  particleSystem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @datum.GET
+  def _getDatum(self) -> Optional[QQuickParticleData]:
+    """
+    Reads Qt's data member 'QQuickParticleData *
+    QQuickV4ParticleData::datum'.
+    """
+    #  reads the data member QQuickParticleData * QQuickV4ParticleData::datum
+    address = self.uglySide.call('ritual_get_20QQuickV4ParticleData5datum')
+    from . import QQuickParticleData
+    return QQuickParticleData._cuteAt(address)
+
+  @particleSystem.GET
+  def _getParticleSystem(self) -> Optional[QQuickParticleSystem]:
+    """
+    Reads Qt's data member 'QQuickParticleSystem *
+    QQuickV4ParticleData::particleSystem'.
+    """
+    #  reads the data member QQuickParticleSystem *
+    #      QQuickV4ParticleData::particleSystem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickV4ParticleData14particleSystem',
+    )
+    from . import QQuickParticleSystem
+    return QQuickParticleSystem._cuteAt(address)
 
   def initialX(self) -> float:
     """
@@ -478,6 +515,40 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @datum.SET
+  def _setDatum(self, value: QQuickParticleData) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleData *
+    QQuickV4ParticleData::datum'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleData
+    if not isinstance(value, (QQuickParticleData, NoneType)):
+      raise TypeException('datum', value, QQuickParticleData, NoneType)
+    #  writes the data member QQuickParticleData *
+    #      QQuickV4ParticleData::datum
+    self.uglySide.call(
+        'ritual_set_20QQuickV4ParticleData5datum', self._addressOf(value),
+    )
+
+  @particleSystem.SET
+  def _setParticleSystem(self, value: QQuickParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystem *
+    QQuickV4ParticleData::particleSystem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystem
+    if not isinstance(value, (QQuickParticleSystem, NoneType)):
+      raise TypeException(
+          'particleSystem', value, QQuickParticleSystem, NoneType)
+    #  writes the data member QQuickParticleSystem *
+    #      QQuickV4ParticleData::particleSystem
+    self.uglySide.call(
+        'ritual_set_20QQuickV4ParticleData14particleSystem',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -485,6 +556,18 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickV4ParticleData:
+    """
+    Gives a new QQuickV4ParticleData made by Qt's copy constructor: a C++
+    QQuickV4ParticleData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickV4ParticleData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickV4ParticleData:
+    """As '__copy__': C++ copies a QQuickV4ParticleData whole."""
+    return QQuickV4ParticleData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -539,6 +622,29 @@ class QQuickV4ParticleData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QQuickV4ParticleDataC1EP18QQuickParticleDataP20QQuickPa'
         'rticleSystem',
         self._addressOf(datum), self._addressOf(system),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickV4ParticleData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickV4ParticleData::QQuickV4ParticleData(const QQuickV4ParticleData
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickv4particledata.html#QQuickV4ParticleData
+
+    Parameters
+    ----------
+
+    other : QQuickV4ParticleData
+      Passed on as a value: Qt reads the C++ QQuickV4ParticleData, which
+      stays Python's own.
+    """
+    #  QQuickV4ParticleData::QQuickV4ParticleData(const QQuickV4ParticleData
+    #      &other)
+    self._noteCreation(QQuickV4ParticleData, lambda: Rituals.call(
+        'ritual_ZN20QQuickV4ParticleDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

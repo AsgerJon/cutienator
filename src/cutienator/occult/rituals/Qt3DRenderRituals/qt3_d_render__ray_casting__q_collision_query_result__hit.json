@@ -11,6 +11,45 @@
     ],
     "ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender10RayCasting21QCollisionQueryResult3HitC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_entityId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_entityId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14m_intersection": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit14m_intersection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_distance": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit10m_distance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16m_primitiveIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit16m_primitiveIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m_uvw": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender10RayCasting21QCollisionQueryResult3Hit5m_uvw": [
+      "nothing", "address", "address"
     ]
   }
 }

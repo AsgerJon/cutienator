@@ -11,6 +11,28 @@
     ],
     "ritual_take_QDBusActivateObjectEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QDBusActivateObjectEvent10connection": [
+      "address", "address"
+    ],
+    "ritual_set_24QDBusActivateObjectEvent10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDBusActivateObjectEvent4node": ["address", "address"],
+    "ritual_set_24QDBusActivateObjectEvent4node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDBusActivateObjectEvent12pathStartPos": ["int", "address"],
+    "ritual_set_24QDBusActivateObjectEvent12pathStartPos": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QDBusActivateObjectEvent7message": ["address", "address"],
+    "ritual_set_24QDBusActivateObjectEvent7message": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QDBusActivateObjectEvent7handled": ["bool", "address"],
+    "ritual_set_24QDBusActivateObjectEvent7handled": [
+      "nothing", "address", "bool"
     ]
   }
 }

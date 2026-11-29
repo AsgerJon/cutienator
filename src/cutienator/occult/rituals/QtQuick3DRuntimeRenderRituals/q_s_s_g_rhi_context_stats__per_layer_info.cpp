@@ -19,3 +19,68 @@ void ritual_ZN19QSSGRhiContextStats12PerLayerInfoD1Ev(
     QSSGRhiContextStats::PerLayerInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSSGRhiContextStats::PerLayerInfo::PerLayerInfo(const
+//      QSSGRhiContextStats::PerLayerInfo &other)
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats::PerLayerInfo *ritual_ZN19QSSGRhiContextStats12PerLayerInfoC1ERKS0_(
+    const QSSGRhiContextStats::PerLayerInfo *other) {
+  return new QSSGRhiContextStats::PerLayerInfo(*other);
+}
+
+//  reads the data member QVector<RenderPassInfo>
+//      QSSGRhiContextStats::PerLayerInfo::renderPasses
+extern "C" Q_DECL_EXPORT
+QList<QSSGRhiContextStats::RenderPassInfo> *ritual_get_19QSSGRhiContextStats12PerLayerInfo12renderPasses(
+    QSSGRhiContextStats::PerLayerInfo *self) {
+  return &self->renderPasses;
+}
+
+//  writes the data member QVector<RenderPassInfo>
+//      QSSGRhiContextStats::PerLayerInfo::renderPasses
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats12PerLayerInfo12renderPasses(
+    QSSGRhiContextStats::PerLayerInfo *self,
+    const QList<QSSGRhiContextStats::RenderPassInfo> *value) {
+  self->renderPasses = *value;
+}
+
+//  reads the data member RenderPassInfo
+//      QSSGRhiContextStats::PerLayerInfo::externalRenderPass
+extern "C" Q_DECL_EXPORT
+QSSGRhiContextStats::RenderPassInfo *ritual_get_19QSSGRhiContextStats12PerLayerInfo18externalRenderPass(
+    QSSGRhiContextStats::PerLayerInfo *self) {
+  return &self->externalRenderPass;
+}
+
+//  writes the data member RenderPassInfo
+//      QSSGRhiContextStats::PerLayerInfo::externalRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats12PerLayerInfo18externalRenderPass(
+    QSSGRhiContextStats::PerLayerInfo *self,
+    const QSSGRhiContextStats::RenderPassInfo *value) {
+  self->externalRenderPass = *value;
+}
+
+//  reads the data member int
+//      QSSGRhiContextStats::PerLayerInfo::currentRenderPassIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QSSGRhiContextStats12PerLayerInfo22currentRenderPassIndex(
+    QSSGRhiContextStats::PerLayerInfo *self) {
+  return self->currentRenderPassIndex;
+}
+
+//  writes the data member int
+//      QSSGRhiContextStats::PerLayerInfo::currentRenderPassIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGRhiContextStats12PerLayerInfo22currentRenderPassIndex(
+    QSSGRhiContextStats::PerLayerInfo *self,
+    int value) {
+  self->currentRenderPassIndex = value;
+}

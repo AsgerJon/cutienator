@@ -858,3 +858,635 @@ void ritual_drop_QQuick3DSceneRenderer__QList_const_QSSGRenderNode(
     QList<const QSSGRenderNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssglightmapper.h>
+
+//  QQuick3DSceneRenderer::QQuick3DSceneRenderer(const QQuick3DSceneRenderer
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DSceneRenderer *ritual_ZN21QQuick3DSceneRendererC1ERKS_(
+    const QQuick3DSceneRenderer *other) {
+  return new QQuick3DSceneRenderer(*other);
+}
+
+//  reads the data member QSSGRenderLayer * QQuick3DSceneRenderer::m_layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_21QQuick3DSceneRenderer7m_layer(
+    QQuick3DSceneRenderer *self) {
+  return self->m_layer;
+}
+
+//  writes the data member QSSGRenderLayer * QQuick3DSceneRenderer::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer7m_layer(
+    QQuick3DSceneRenderer *self,
+    QSSGRenderLayer *value) {
+  self->m_layer = value;
+}
+
+//  reads the data member QSize QQuick3DSceneRenderer::m_surfaceSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QQuick3DSceneRenderer13m_surfaceSize(
+    QQuick3DSceneRenderer *self) {
+  return &self->m_surfaceSize;
+}
+
+//  writes the data member QSize QQuick3DSceneRenderer::m_surfaceSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer13m_surfaceSize(
+    QQuick3DSceneRenderer *self,
+    const QSize *value) {
+  self->m_surfaceSize = *value;
+}
+
+//  reads the data member SGFramebufferObjectNode *
+//      QQuick3DSceneRenderer::fboNode
+extern "C" Q_DECL_EXPORT
+SGFramebufferObjectNode *ritual_get_21QQuick3DSceneRenderer7fboNode(
+    QQuick3DSceneRenderer *self) {
+  return self->fboNode;
+}
+
+//  writes the data member SGFramebufferObjectNode *
+//      QQuick3DSceneRenderer::fboNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer7fboNode(
+    QQuick3DSceneRenderer *self,
+    SGFramebufferObjectNode *value) {
+  self->fboNode = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_aaIsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer11m_aaIsDirty(
+    QQuick3DSceneRenderer *self) {
+  return self->m_aaIsDirty;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_aaIsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer11m_aaIsDirty(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_aaIsDirty = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_temporalIsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer17m_temporalIsDirty(
+    QQuick3DSceneRenderer *self) {
+  return self->m_temporalIsDirty;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_temporalIsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer17m_temporalIsDirty(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_temporalIsDirty = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_timeBasedAA
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer13m_timeBasedAA(
+    QQuick3DSceneRenderer *self) {
+  return self->m_timeBasedAA;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_timeBasedAA
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer13m_timeBasedAA(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_timeBasedAA = value;
+}
+
+//  reads the data member QRhiTexture * QQuick3DSceneRenderer::m_texture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer9m_texture(
+    QQuick3DSceneRenderer *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QRhiTexture * QQuick3DSceneRenderer::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer9m_texture(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_texture = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget *
+//      QQuick3DSceneRenderer::m_textureRenderTarget
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_21QQuick3DSceneRenderer21m_textureRenderTarget(
+    QQuick3DSceneRenderer *self) {
+  return self->m_textureRenderTarget;
+}
+
+//  writes the data member QRhiTextureRenderTarget *
+//      QQuick3DSceneRenderer::m_textureRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer21m_textureRenderTarget(
+    QQuick3DSceneRenderer *self,
+    QRhiTextureRenderTarget *value) {
+  self->m_textureRenderTarget = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QQuick3DSceneRenderer::m_textureRenderPassDescriptor
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_21QQuick3DSceneRenderer29m_textureRenderPassDescriptor(
+    QQuick3DSceneRenderer *self) {
+  return self->m_textureRenderPassDescriptor;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QQuick3DSceneRenderer::m_textureRenderPassDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer29m_textureRenderPassDescriptor(
+    QQuick3DSceneRenderer *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_textureRenderPassDescriptor = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget *
+//      QQuick3DSceneRenderer::m_ssaaTextureToTextureRenderTarget
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_21QQuick3DSceneRenderer34m_ssaaTextureToTextureRenderTarget(
+    QQuick3DSceneRenderer *self) {
+  return self->m_ssaaTextureToTextureRenderTarget;
+}
+
+//  writes the data member QRhiTextureRenderTarget *
+//      QQuick3DSceneRenderer::m_ssaaTextureToTextureRenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer34m_ssaaTextureToTextureRenderTarget(
+    QQuick3DSceneRenderer *self,
+    QRhiTextureRenderTarget *value) {
+  self->m_ssaaTextureToTextureRenderTarget = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QQuick3DSceneRenderer::m_ssaaTextureToTextureRenderPassDescriptor
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_21QQuick3DSceneRenderer42m_ssaaTextureToTextureRenderPassDescriptor(
+    QQuick3DSceneRenderer *self) {
+  return self->m_ssaaTextureToTextureRenderPassDescriptor;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QQuick3DSceneRenderer::m_ssaaTextureToTextureRenderPassDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer42m_ssaaTextureToTextureRenderPassDescriptor(
+    QQuick3DSceneRenderer *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_ssaaTextureToTextureRenderPassDescriptor = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QQuick3DSceneRenderer::m_msaaRenderBufferLegacy
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_21QQuick3DSceneRenderer24m_msaaRenderBufferLegacy(
+    QQuick3DSceneRenderer *self) {
+  return self->m_msaaRenderBufferLegacy;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QQuick3DSceneRenderer::m_msaaRenderBufferLegacy
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer24m_msaaRenderBufferLegacy(
+    QQuick3DSceneRenderer *self,
+    QRhiRenderBuffer *value) {
+  self->m_msaaRenderBufferLegacy = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_msaaRenderTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer19m_msaaRenderTexture(
+    QQuick3DSceneRenderer *self) {
+  return self->m_msaaRenderTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_msaaRenderTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer19m_msaaRenderTexture(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_msaaRenderTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_msaaMultiViewRenderBuffer
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer27m_msaaMultiViewRenderBuffer(
+    QQuick3DSceneRenderer *self) {
+  return self->m_msaaMultiViewRenderBuffer;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_msaaMultiViewRenderBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer27m_msaaMultiViewRenderBuffer(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_msaaMultiViewRenderBuffer = value;
+}
+
+//  reads the data member QRhiTexture * QQuick3DSceneRenderer::m_ssaaTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer13m_ssaaTexture(
+    QQuick3DSceneRenderer *self) {
+  return self->m_ssaaTexture;
+}
+
+//  writes the data member QRhiTexture * QQuick3DSceneRenderer::m_ssaaTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer13m_ssaaTexture(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_ssaaTexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_temporalAATexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer19m_temporalAATexture(
+    QQuick3DSceneRenderer *self) {
+  return self->m_temporalAATexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_temporalAATexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer19m_temporalAATexture(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_temporalAATexture = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_prevTempAATexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer19m_prevTempAATexture(
+    QQuick3DSceneRenderer *self) {
+  return self->m_prevTempAATexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_prevTempAATexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer19m_prevTempAATexture(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_prevTempAATexture = value;
+}
+
+//  reads the data member QRhiTextureRenderTarget *
+//      QQuick3DSceneRenderer::m_temporalAARenderTarget
+extern "C" Q_DECL_EXPORT
+QRhiTextureRenderTarget *ritual_get_21QQuick3DSceneRenderer24m_temporalAARenderTarget(
+    QQuick3DSceneRenderer *self) {
+  return self->m_temporalAARenderTarget;
+}
+
+//  writes the data member QRhiTextureRenderTarget *
+//      QQuick3DSceneRenderer::m_temporalAARenderTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer24m_temporalAARenderTarget(
+    QQuick3DSceneRenderer *self,
+    QRhiTextureRenderTarget *value) {
+  self->m_temporalAARenderTarget = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor *
+//      QQuick3DSceneRenderer::m_temporalAARenderPassDescriptor
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_21QQuick3DSceneRenderer32m_temporalAARenderPassDescriptor(
+    QQuick3DSceneRenderer *self) {
+  return self->m_temporalAARenderPassDescriptor;
+}
+
+//  writes the data member QRhiRenderPassDescriptor *
+//      QQuick3DSceneRenderer::m_temporalAARenderPassDescriptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer32m_temporalAARenderPassDescriptor(
+    QQuick3DSceneRenderer *self,
+    QRhiRenderPassDescriptor *value) {
+  self->m_temporalAARenderPassDescriptor = value;
+}
+
+//  reads the data member QRhiRenderBuffer *
+//      QQuick3DSceneRenderer::m_depthStencilBuffer
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_21QQuick3DSceneRenderer20m_depthStencilBuffer(
+    QQuick3DSceneRenderer *self) {
+  return self->m_depthStencilBuffer;
+}
+
+//  writes the data member QRhiRenderBuffer *
+//      QQuick3DSceneRenderer::m_depthStencilBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer20m_depthStencilBuffer(
+    QQuick3DSceneRenderer *self,
+    QRhiRenderBuffer *value) {
+  self->m_depthStencilBuffer = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_multiViewDepthStencilBuffer
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_21QQuick3DSceneRenderer29m_multiViewDepthStencilBuffer(
+    QQuick3DSceneRenderer *self) {
+  return self->m_multiViewDepthStencilBuffer;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuick3DSceneRenderer::m_multiViewDepthStencilBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer29m_multiViewDepthStencilBuffer(
+    QQuick3DSceneRenderer *self,
+    QRhiTexture *value) {
+  self->m_multiViewDepthStencilBuffer = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_textureNeedsFlip
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer18m_textureNeedsFlip(
+    QQuick3DSceneRenderer *self) {
+  return self->m_textureNeedsFlip;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_textureNeedsFlip
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer18m_textureNeedsFlip(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_textureNeedsFlip = value;
+}
+
+//  reads the data member QSSGRenderLayer::Background
+//      QQuick3DSceneRenderer::m_backgroundMode
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer::Background ritual_get_21QQuick3DSceneRenderer16m_backgroundMode(
+    QQuick3DSceneRenderer *self) {
+  return self->m_backgroundMode;
+}
+
+//  writes the data member QSSGRenderLayer::Background
+//      QQuick3DSceneRenderer::m_backgroundMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer16m_backgroundMode(
+    QQuick3DSceneRenderer *self,
+    QSSGRenderLayer::Background value) {
+  self->m_backgroundMode = value;
+}
+
+//  reads the data member QColor QQuick3DSceneRenderer::m_userBackgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuick3DSceneRenderer21m_userBackgroundColor(
+    QQuick3DSceneRenderer *self) {
+  return &self->m_userBackgroundColor;
+}
+
+//  writes the data member QColor
+//      QQuick3DSceneRenderer::m_userBackgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer21m_userBackgroundColor(
+    QQuick3DSceneRenderer *self,
+    const QColor *value) {
+  self->m_userBackgroundColor = *value;
+}
+
+//  reads the data member QColor
+//      QQuick3DSceneRenderer::m_linearBackgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuick3DSceneRenderer23m_linearBackgroundColor(
+    QQuick3DSceneRenderer *self) {
+  return &self->m_linearBackgroundColor;
+}
+
+//  writes the data member QColor
+//      QQuick3DSceneRenderer::m_linearBackgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer23m_linearBackgroundColor(
+    QQuick3DSceneRenderer *self,
+    const QColor *value) {
+  self->m_linearBackgroundColor = *value;
+}
+
+//  reads the data member QColor
+//      QQuick3DSceneRenderer::m_tonemappedBackgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_21QQuick3DSceneRenderer27m_tonemappedBackgroundColor(
+    QQuick3DSceneRenderer *self) {
+  return &self->m_tonemappedBackgroundColor;
+}
+
+//  writes the data member QColor
+//      QQuick3DSceneRenderer::m_tonemappedBackgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer27m_tonemappedBackgroundColor(
+    QQuick3DSceneRenderer *self,
+    const QColor *value) {
+  self->m_tonemappedBackgroundColor = *value;
+}
+
+//  reads the data member int QQuick3DSceneRenderer::m_samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DSceneRenderer9m_samples(
+    QQuick3DSceneRenderer *self) {
+  return self->m_samples;
+}
+
+//  writes the data member int QQuick3DSceneRenderer::m_samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer9m_samples(
+    QQuick3DSceneRenderer *self,
+    int value) {
+  self->m_samples = value;
+}
+
+//  reads the data member QSSGRhiEffectSystem *
+//      QQuick3DSceneRenderer::m_effectSystem
+extern "C" Q_DECL_EXPORT
+QSSGRhiEffectSystem *ritual_get_21QQuick3DSceneRenderer14m_effectSystem(
+    QQuick3DSceneRenderer *self) {
+  return self->m_effectSystem;
+}
+
+//  writes the data member QSSGRhiEffectSystem *
+//      QQuick3DSceneRenderer::m_effectSystem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer14m_effectSystem(
+    QQuick3DSceneRenderer *self,
+    QSSGRhiEffectSystem *value) {
+  self->m_effectSystem = value;
+}
+
+//  reads the data member QSSGRenderNode *
+//      QQuick3DSceneRenderer::m_sceneRootNode
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_21QQuick3DSceneRenderer15m_sceneRootNode(
+    QQuick3DSceneRenderer *self) {
+  return self->m_sceneRootNode;
+}
+
+//  writes the data member QSSGRenderNode *
+//      QQuick3DSceneRenderer::m_sceneRootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer15m_sceneRootNode(
+    QQuick3DSceneRenderer *self,
+    QSSGRenderNode *value) {
+  self->m_sceneRootNode = value;
+}
+
+//  reads the data member QSSGRenderNode *
+//      QQuick3DSceneRenderer::m_importSceneRootNode
+extern "C" Q_DECL_EXPORT
+QSSGRenderNode *ritual_get_21QQuick3DSceneRenderer21m_importSceneRootNode(
+    QQuick3DSceneRenderer *self) {
+  return self->m_importSceneRootNode;
+}
+
+//  writes the data member QSSGRenderNode *
+//      QQuick3DSceneRenderer::m_importSceneRootNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer21m_importSceneRootNode(
+    QQuick3DSceneRenderer *self,
+    QSSGRenderNode *value) {
+  self->m_importSceneRootNode = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_prepared
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer10m_prepared(
+    QQuick3DSceneRenderer *self) {
+  return self->m_prepared;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_prepared
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer10m_prepared(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_prepared = value;
+}
+
+//  reads the data member QSSGLightmapperOptions
+//      QQuick3DSceneRenderer::lmOptions
+extern "C" Q_DECL_EXPORT
+QSSGLightmapperOptions *ritual_get_21QQuick3DSceneRenderer9lmOptions(
+    QQuick3DSceneRenderer *self) {
+  return &self->lmOptions;
+}
+
+//  writes the data member QSSGLightmapperOptions
+//      QQuick3DSceneRenderer::lmOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer9lmOptions(
+    QQuick3DSceneRenderer *self,
+    const QSSGLightmapperOptions *value) {
+  self->lmOptions = *value;
+}
+
+//  reads the data member bool
+//      QQuick3DSceneRenderer::m_lightmapBakingFromCmdRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer32m_lightmapBakingFromCmdRequested(
+    QQuick3DSceneRenderer *self) {
+  return self->m_lightmapBakingFromCmdRequested;
+}
+
+//  writes the data member bool
+//      QQuick3DSceneRenderer::m_lightmapBakingFromCmdRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer32m_lightmapBakingFromCmdRequested(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_lightmapBakingFromCmdRequested = value;
+}
+
+//  reads the data member bool
+//      QQuick3DSceneRenderer::m_lightmapDenoisingFromCmdRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer35m_lightmapDenoisingFromCmdRequested(
+    QQuick3DSceneRenderer *self) {
+  return self->m_lightmapDenoisingFromCmdRequested;
+}
+
+//  writes the data member bool
+//      QQuick3DSceneRenderer::m_lightmapDenoisingFromCmdRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer35m_lightmapDenoisingFromCmdRequested(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_lightmapDenoisingFromCmdRequested = value;
+}
+
+//  reads the data member int QQuick3DSceneRenderer::m_requestedFramesCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DSceneRenderer22m_requestedFramesCount(
+    QQuick3DSceneRenderer *self) {
+  return self->m_requestedFramesCount;
+}
+
+//  writes the data member int QQuick3DSceneRenderer::m_requestedFramesCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer22m_requestedFramesCount(
+    QQuick3DSceneRenderer *self,
+    int value) {
+  self->m_requestedFramesCount = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_postProcessingStack
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer21m_postProcessingStack(
+    QQuick3DSceneRenderer *self) {
+  return self->m_postProcessingStack;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_postProcessingStack
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer21m_postProcessingStack(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_postProcessingStack = value;
+}
+
+//  reads the data member bool QQuick3DSceneRenderer::m_useFBO
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DSceneRenderer8m_useFBO(
+    QQuick3DSceneRenderer *self) {
+  return self->m_useFBO;
+}
+
+//  writes the data member bool QQuick3DSceneRenderer::m_useFBO
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer8m_useFBO(
+    QQuick3DSceneRenderer *self,
+    bool value) {
+  self->m_useFBO = value;
+}
+
+//  reads the data member int QQuick3DSceneRenderer::profilingId
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuick3DSceneRenderer11profilingId(
+    QQuick3DSceneRenderer *self) {
+  return self->profilingId;
+}
+
+//  writes the data member int QQuick3DSceneRenderer::profilingId
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DSceneRenderer11profilingId(
+    QQuick3DSceneRenderer *self,
+    int value) {
+  self->profilingId = value;
+}

@@ -308,3 +308,133 @@ void ritual_own_ZN10QQuickGrid24reportConflictingAnchorsEv(
 
 #endif  // QT_CONFIG(quick_positioners)
 #endif  // QT_CONFIG(quick_positioners)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_positioners)
+#if QT_CONFIG(quick_positioners)
+
+//  reads the data member int QQuickGrid::m_rows
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QQuickGrid6m_rows(QQuickGrid *self) {
+  return self->m_rows;
+}
+
+//  writes the data member int QQuickGrid::m_rows
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid6m_rows(QQuickGrid *self, int value) {
+  self->m_rows = value;
+}
+
+//  reads the data member int QQuickGrid::m_columns
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QQuickGrid9m_columns(QQuickGrid *self) {
+  return self->m_columns;
+}
+
+//  writes the data member int QQuickGrid::m_columns
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid9m_columns(QQuickGrid *self, int value) {
+  self->m_columns = value;
+}
+
+//  reads the data member qreal QQuickGrid::m_rowSpacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickGrid12m_rowSpacing(QQuickGrid *self) {
+  return self->m_rowSpacing;
+}
+
+//  writes the data member qreal QQuickGrid::m_rowSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid12m_rowSpacing(QQuickGrid *self, qreal value) {
+  self->m_rowSpacing = value;
+}
+
+//  reads the data member qreal QQuickGrid::m_columnSpacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_10QQuickGrid15m_columnSpacing(QQuickGrid *self) {
+  return self->m_columnSpacing;
+}
+
+//  writes the data member qreal QQuickGrid::m_columnSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid15m_columnSpacing(
+    QQuickGrid *self,
+    qreal value) {
+  self->m_columnSpacing = value;
+}
+
+//  reads the data member bool QQuickGrid::m_useRowSpacing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QQuickGrid15m_useRowSpacing(QQuickGrid *self) {
+  return self->m_useRowSpacing;
+}
+
+//  writes the data member bool QQuickGrid::m_useRowSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid15m_useRowSpacing(QQuickGrid *self, bool value) {
+  self->m_useRowSpacing = value;
+}
+
+//  reads the data member bool QQuickGrid::m_useColumnSpacing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QQuickGrid18m_useColumnSpacing(QQuickGrid *self) {
+  return self->m_useColumnSpacing;
+}
+
+//  writes the data member bool QQuickGrid::m_useColumnSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid18m_useColumnSpacing(
+    QQuickGrid *self,
+    bool value) {
+  self->m_useColumnSpacing = value;
+}
+
+//  reads the data member Flow QQuickGrid::m_flow
+extern "C" Q_DECL_EXPORT
+QQuickGrid::Flow ritual_get_10QQuickGrid6m_flow(QQuickGrid *self) {
+  return self->m_flow;
+}
+
+//  writes the data member Flow QQuickGrid::m_flow
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid6m_flow(
+    QQuickGrid *self,
+    QQuickGrid::Flow value) {
+  self->m_flow = value;
+}
+
+//  reads the data member HAlignment QQuickGrid::m_hItemAlign
+extern "C" Q_DECL_EXPORT
+QQuickGrid::HAlignment ritual_get_10QQuickGrid12m_hItemAlign(
+    QQuickGrid *self) {
+  return self->m_hItemAlign;
+}
+
+//  writes the data member HAlignment QQuickGrid::m_hItemAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid12m_hItemAlign(
+    QQuickGrid *self,
+    QQuickGrid::HAlignment value) {
+  self->m_hItemAlign = value;
+}
+
+//  reads the data member VAlignment QQuickGrid::m_vItemAlign
+extern "C" Q_DECL_EXPORT
+QQuickGrid::VAlignment ritual_get_10QQuickGrid12m_vItemAlign(
+    QQuickGrid *self) {
+  return self->m_vItemAlign;
+}
+
+//  writes the data member VAlignment QQuickGrid::m_vItemAlign
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QQuickGrid12m_vItemAlign(
+    QQuickGrid *self,
+    QQuickGrid::VAlignment value) {
+  self->m_vItemAlign = value;
+}
+
+#endif  // QT_CONFIG(quick_positioners)
+#endif  // QT_CONFIG(quick_positioners)

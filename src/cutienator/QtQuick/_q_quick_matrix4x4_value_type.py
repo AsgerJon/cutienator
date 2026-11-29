@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -59,7 +60,7 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
   'setM41', 'setM42', 'setM43', 'setM44', 'translate', 'rotate', 'scale',
   'lookAt', 'times', 'plus', 'minus', 'row', 'column', 'determinant',
   'inverted', 'transposed', 'map', 'mapRect', 'fuzzyEquals'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,7 +76,7 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
   What has no ritual
   ------------------
 
-  3 of the 62 functions Qt declares: 3 not a gap.
+  3 of the 63 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -962,6 +963,18 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickMatrix4x4ValueType:
+    """
+    Gives a new QQuickMatrix4x4ValueType made by Qt's copy constructor: a C++
+    QQuickMatrix4x4ValueType of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickMatrix4x4ValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickMatrix4x4ValueType:
+    """As '__copy__': C++ copies a QQuickMatrix4x4ValueType whole."""
+    return QQuickMatrix4x4ValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -979,6 +992,29 @@ class QQuickMatrix4x4ValueType(QMatrix4x4):
     #  QQuickMatrix4x4ValueType::QQuickMatrix4x4ValueType()
     self._noteCreation(QQuickMatrix4x4ValueType, lambda: Rituals.call(
         'ritual_ZN24QQuickMatrix4x4ValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickMatrix4x4ValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickMatrix4x4ValueType::QQuickMatrix4x4ValueType(const
+    QQuickMatrix4x4ValueType &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmatrix4x4valuetype.html
+
+    Parameters
+    ----------
+
+    other : QQuickMatrix4x4ValueType
+      Passed on as a value: Qt reads the C++ QQuickMatrix4x4ValueType, which
+      stays Python's own.
+    """
+    #  QQuickMatrix4x4ValueType::QQuickMatrix4x4ValueType(const
+    #      QQuickMatrix4x4ValueType &other)
+    self._noteCreation(QQuickMatrix4x4ValueType, lambda: Rituals.call(
+        'ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,6 +14,24 @@
     "ritual_ZneRK26QTcpKeepAliveConfigurationS1_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN26QTcpKeepAliveConfigurationD1Ev": ["nothing", "address"]
+    "ritual_ZN26QTcpKeepAliveConfigurationD1Ev": ["nothing", "address"],
+    "ritual_ZN26QTcpKeepAliveConfigurationC1Ev": ["address"],
+    "ritual_ZN26QTcpKeepAliveConfigurationC1ERKS_": ["address", "address"],
+    "ritual_get_26QTcpKeepAliveConfiguration20idleTimeBeforeProbes": [
+      "long long", "address"
+    ],
+    "ritual_set_26QTcpKeepAliveConfiguration20idleTimeBeforeProbes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_26QTcpKeepAliveConfiguration21intervalBetweenProbes": [
+      "long long", "address"
+    ],
+    "ritual_set_26QTcpKeepAliveConfiguration21intervalBetweenProbes": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_26QTcpKeepAliveConfiguration10probeCount": ["int", "address"],
+    "ritual_set_26QTcpKeepAliveConfiguration10probeCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -1332,3 +1332,162 @@ void ritual_drop_QAbstractItemModelReplicaImplementation__QRemoteObjectPendingRe
     QRemoteObjectPendingReply<QtPrivate::MetaAndDataEntries> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtRemoteObjects/qremoteobjectpendingcall.h>
+
+//  reads the data member CacheData
+//      QAbstractItemModelReplicaImplementation::m_rootItem
+extern "C" Q_DECL_EXPORT
+CacheData *ritual_get_39QAbstractItemModelReplicaImplementation10m_rootItem(
+    QAbstractItemModelReplicaImplementation *self) {
+  return &self->m_rootItem;
+}
+
+//  writes the data member CacheData
+//      QAbstractItemModelReplicaImplementation::m_rootItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation10m_rootItem(
+    QAbstractItemModelReplicaImplementation *self,
+    const CacheData *value) {
+  self->m_rootItem = *value;
+}
+
+//  reads the data member bool
+//      QAbstractItemModelReplicaImplementation::m_initDone
+extern "C" Q_DECL_EXPORT
+bool ritual_get_39QAbstractItemModelReplicaImplementation10m_initDone(
+    QAbstractItemModelReplicaImplementation *self) {
+  return self->m_initDone;
+}
+
+//  writes the data member bool
+//      QAbstractItemModelReplicaImplementation::m_initDone
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation10m_initDone(
+    QAbstractItemModelReplicaImplementation *self,
+    bool value) {
+  self->m_initDone = value;
+}
+
+//  reads the data member QList<RequestedData>
+//      QAbstractItemModelReplicaImplementation::m_requestedData
+extern "C" Q_DECL_EXPORT
+QList<RequestedData> *ritual_get_39QAbstractItemModelReplicaImplementation15m_requestedData(
+    QAbstractItemModelReplicaImplementation *self) {
+  return &self->m_requestedData;
+}
+
+//  writes the data member QList<RequestedData>
+//      QAbstractItemModelReplicaImplementation::m_requestedData
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation15m_requestedData(
+    QAbstractItemModelReplicaImplementation *self,
+    const QList<RequestedData> *value) {
+  self->m_requestedData = *value;
+}
+
+//  reads the data member QList<RequestedHeaderData>
+//      QAbstractItemModelReplicaImplementation::m_requestedHeaderData
+extern "C" Q_DECL_EXPORT
+QList<RequestedHeaderData> *ritual_get_39QAbstractItemModelReplicaImplementation21m_requestedHeaderData(
+    QAbstractItemModelReplicaImplementation *self) {
+  return &self->m_requestedHeaderData;
+}
+
+//  writes the data member QList<RequestedHeaderData>
+//      QAbstractItemModelReplicaImplementation::m_requestedHeaderData
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation21m_requestedHeaderData(
+    QAbstractItemModelReplicaImplementation *self,
+    const QList<RequestedHeaderData> *value) {
+  self->m_requestedHeaderData = *value;
+}
+
+//  reads the data member QList<QRemoteObjectPendingCallWatcher *>
+//      QAbstractItemModelReplicaImplementation::m_pendingRequests
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectPendingCallWatcher *> *ritual_get_39QAbstractItemModelReplicaImplementation17m_pendingRequests(
+    QAbstractItemModelReplicaImplementation *self) {
+  return &self->m_pendingRequests;
+}
+
+//  writes the data member QList<QRemoteObjectPendingCallWatcher *>
+//      QAbstractItemModelReplicaImplementation::m_pendingRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation17m_pendingRequests(
+    QAbstractItemModelReplicaImplementation *self,
+    const QList<QRemoteObjectPendingCallWatcher *> *value) {
+  self->m_pendingRequests = *value;
+}
+
+//  reads the data member QAbstractItemModelReplica *
+//      QAbstractItemModelReplicaImplementation::q
+extern "C" Q_DECL_EXPORT
+QAbstractItemModelReplica *ritual_get_39QAbstractItemModelReplicaImplementation1q(
+    QAbstractItemModelReplicaImplementation *self) {
+  return self->q;
+}
+
+//  writes the data member QAbstractItemModelReplica *
+//      QAbstractItemModelReplicaImplementation::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation1q(
+    QAbstractItemModelReplicaImplementation *self,
+    QAbstractItemModelReplica *value) {
+  self->q = value;
+}
+
+//  reads the data member QList<int>
+//      QAbstractItemModelReplicaImplementation::m_availableRoles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_39QAbstractItemModelReplicaImplementation16m_availableRoles(
+    QAbstractItemModelReplicaImplementation *self) {
+  return &self->m_availableRoles;
+}
+
+//  writes the data member QList<int>
+//      QAbstractItemModelReplicaImplementation::m_availableRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation16m_availableRoles(
+    QAbstractItemModelReplicaImplementation *self,
+    const QList<int> *value) {
+  self->m_availableRoles = *value;
+}
+
+//  reads the data member QtRemoteObjects::InitialAction
+//      QAbstractItemModelReplicaImplementation::m_initialAction
+extern "C" Q_DECL_EXPORT
+QtRemoteObjects::InitialAction ritual_get_39QAbstractItemModelReplicaImplementation15m_initialAction(
+    QAbstractItemModelReplicaImplementation *self) {
+  return self->m_initialAction;
+}
+
+//  writes the data member QtRemoteObjects::InitialAction
+//      QAbstractItemModelReplicaImplementation::m_initialAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation15m_initialAction(
+    QAbstractItemModelReplicaImplementation *self,
+    QtRemoteObjects::InitialAction value) {
+  self->m_initialAction = value;
+}
+
+//  reads the data member QList<int>
+//      QAbstractItemModelReplicaImplementation::m_initialFetchRolesHint
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_39QAbstractItemModelReplicaImplementation23m_initialFetchRolesHint(
+    QAbstractItemModelReplicaImplementation *self) {
+  return &self->m_initialFetchRolesHint;
+}
+
+//  writes the data member QList<int>
+//      QAbstractItemModelReplicaImplementation::m_initialFetchRolesHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QAbstractItemModelReplicaImplementation23m_initialFetchRolesHint(
+    QAbstractItemModelReplicaImplementation *self,
+    const QList<int> *value) {
+  self->m_initialFetchRolesHint = *value;
+}

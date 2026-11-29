@@ -32,6 +32,18 @@
     ],
     "ritual_own_ZNK10QtPipeWire13QAudioDevices14hasCallbackApiEv": [
       "bool", "address"
+    ],
+    "ritual_get_10QtPipeWire13QAudioDevices18m_sourceDeviceList": [
+      "address", "address"
+    ],
+    "ritual_set_10QtPipeWire13QAudioDevices18m_sourceDeviceList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QtPipeWire13QAudioDevices16m_sinkDeviceList": [
+      "address", "address"
+    ],
+    "ritual_set_10QtPipeWire13QAudioDevices16m_sinkDeviceList": [
+      "nothing", "address", "address"
     ]
   }
 }

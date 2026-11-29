@@ -71,3 +71,25 @@ QByteArray *ritual_ZN14QSslKeyPrivate7encryptEN11QTlsPrivate6CipherERK10QByteArr
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+
+//  reads the data member QAtomicInt QSslKeyPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QSslKeyPrivate3ref(QSslKeyPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QSslKeyPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSslKeyPrivate3ref(
+    QSslKeyPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+#endif  // QT_CONFIG(ssl)

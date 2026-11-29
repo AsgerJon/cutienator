@@ -64,3 +64,67 @@ void ritual_own_ZN21QQuickDefaultClipNode6updateEv(
     QQuickDefaultClipNode *self) {
   self->QQuickDefaultClipNode::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QQuickDefaultClipNode::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_21QQuickDefaultClipNode6m_rect(
+    QQuickDefaultClipNode *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QQuickDefaultClipNode::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickDefaultClipNode6m_rect(
+    QQuickDefaultClipNode *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member qreal QQuickDefaultClipNode::m_radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickDefaultClipNode8m_radius(
+    QQuickDefaultClipNode *self) {
+  return self->m_radius;
+}
+
+//  writes the data member qreal QQuickDefaultClipNode::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickDefaultClipNode8m_radius(
+    QQuickDefaultClipNode *self,
+    qreal value) {
+  self->m_radius = value;
+}
+
+//  reads the data member uint QQuickDefaultClipNode::m_dirty_geometry
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QQuickDefaultClipNode16m_dirty_geometry(
+    QQuickDefaultClipNode *self) {
+  return self->m_dirty_geometry;
+}
+
+//  writes the data member uint QQuickDefaultClipNode::m_dirty_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickDefaultClipNode16m_dirty_geometry(
+    QQuickDefaultClipNode *self,
+    uint value) {
+  self->m_dirty_geometry = value;
+}
+
+//  reads the data member uint QQuickDefaultClipNode::m_reserved
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QQuickDefaultClipNode10m_reserved(
+    QQuickDefaultClipNode *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member uint QQuickDefaultClipNode::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickDefaultClipNode10m_reserved(
+    QQuickDefaultClipNode *self,
+    uint value) {
+  self->m_reserved = value;
+}

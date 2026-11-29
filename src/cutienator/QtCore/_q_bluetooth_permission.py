@@ -166,6 +166,18 @@ class QBluetoothPermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBluetoothPermission:
+    """
+    Gives a new QBluetoothPermission made by Qt's copy constructor: a C++
+    QBluetoothPermission of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QBluetoothPermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QBluetoothPermission:
+    """As '__copy__': C++ copies a QBluetoothPermission whole."""
+    return QBluetoothPermission(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

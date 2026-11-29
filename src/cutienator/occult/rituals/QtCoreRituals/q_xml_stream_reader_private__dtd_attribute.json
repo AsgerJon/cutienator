@@ -7,6 +7,52 @@
   "sigils": {
     "ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1Ev": ["address"],
+    "ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute7tagName": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute7tagName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute22attributeQualifiedName": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute22attributeQualifiedName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute15attributePrefix": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute15attributePrefix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute13attributeName": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute13attributeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute12defaultValue": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute12defaultValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute7isCDATA": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute7isCDATA": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12DtdAttribute20isNamespaceAttribute": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12DtdAttribute20isNamespaceAttribute": [
+      "nothing", "address", "bool"
     ]
   }
 }

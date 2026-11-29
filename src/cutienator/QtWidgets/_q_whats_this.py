@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,9 +48,8 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWhatsThis that has a ritual and that Python can
   call so far, 6 names in all: 'enterWhatsThisMode', 'inWhatsThisMode',
-  'leaveWhatsThisMode', 'showText', 'hideText', 'createAction'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'leaveWhatsThisMode', 'showText', 'hideText', 'createAction'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +60,7 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 forbidden.
+  1 of the 9 functions Qt declares: 1 forbidden.
 
   What to expect
   --------------
@@ -219,9 +219,40 @@ class QWhatsThis(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWhatsThis:
+    """
+    Gives a new QWhatsThis made by Qt's copy constructor: a C++ QWhatsThis of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QWhatsThis(self)
+
+  def __deepcopy__(self, memo: dict) -> QWhatsThis:
+    """As '__copy__': C++ copies a QWhatsThis whole."""
+    return QWhatsThis(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QWhatsThis) -> None:
+    """
+    Notes what was given, for Qt's 'QWhatsThis::QWhatsThis(const QWhatsThis
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwhatsthis.html#QWhatsThis
+
+    Parameters
+    ----------
+
+    other : QWhatsThis
+      Passed on as a value: Qt reads the C++ QWhatsThis, which stays Python's
+      own.
+    """
+    #  QWhatsThis::QWhatsThis(const QWhatsThis &other)
+    self._noteCreation(QWhatsThis, lambda: Rituals.call(
+        'ritual_ZN10QWhatsThisC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

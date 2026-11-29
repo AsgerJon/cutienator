@@ -140,3 +140,35 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_QSurface(QSurface *self, const char *key, void *call) {
   return static_cast<CuteQSurface *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SurfaceClass QSurface::m_type
+extern "C" Q_DECL_EXPORT
+QSurface::SurfaceClass ritual_get_8QSurface6m_type(QSurface *self) {
+  return self->m_type;
+}
+
+//  writes the data member SurfaceClass QSurface::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSurface6m_type(
+    QSurface *self,
+    QSurface::SurfaceClass value) {
+  self->m_type = value;
+}
+
+//  reads the data member QSurfacePrivate * QSurface::m_reserved
+extern "C" Q_DECL_EXPORT
+QSurfacePrivate *ritual_get_8QSurface10m_reserved(QSurface *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member QSurfacePrivate * QSurface::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSurface10m_reserved(
+    QSurface *self,
+    QSurfacePrivate *value) {
+  self->m_reserved = value;
+}

@@ -88,6 +88,337 @@
     ],
     "ritual_cast_QXmlStreamReaderPrivate_QXmlStreamPrivateTagStack": [
       "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate5q_ptr": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate8dataInfo": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate8dataInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate13rawReadBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate13rawReadBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10nbytesread": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10nbytesread": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10readBuffer": ["text", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate10readBuffer": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate13readBufferPos": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate13readBufferPos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate20entityExpansionLimit": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate20entityExpansionLimit": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12entityLength": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12entityLength": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate6device": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12deleteDevice": ["bool", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate12deleteDevice": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate5atEnd": ["bool", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate5atEnd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate14currentContext": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate14currentContext": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate8foundDTD": ["bool", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate8foundDTD": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate4type": ["int", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate5error": ["int", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate5error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate11errorString": ["text", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate16unresolvedEntity": [
+      "text", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate16unresolvedEntity": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10lineNumber": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10lineNumber": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate13lastLineStart": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate13lastLineStart": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate15characterOffset": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate15characterOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10attributes": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10attributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate7scanDtd": ["bool", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate7scanDtd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate18lastAttributeValue": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate18lastAttributeValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate20lastAttributeIsCData": [
+      "bool", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate20lastAttributeIsCData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate26publicNotationDeclarations": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate26publicNotationDeclarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate27publicNamespaceDeclarations": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate27publicNamespaceDeclarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate24publicEntityDeclarations": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate24publicEntityDeclarations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate4text": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate4text": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate6prefix": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate6prefix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12namespaceUri": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12namespaceUri": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate13qualifiedName": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate13qualifiedName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate4name": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate27processingInstructionTarget": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate27processingInstructionTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate25processingInstructionData": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate25processingInstructionData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate7dtdName": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate7dtdName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate11dtdPublicId": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate11dtdPublicId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate11dtdSystemId": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate11dtdSystemId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate15documentVersion": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate15documentVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate16documentEncoding": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate16documentEncoding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate14isEmptyElement": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate14isEmptyElement": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12isWhitespace": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12isWhitespace": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate7isCDATA": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate7isCDATA": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10standalone": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10standalone": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate23hasCheckedStartDocument": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate23hasCheckedStartDocument": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate17normalizeLiterals": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate17normalizeLiterals": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10hasSeenTag": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10hasSeenTag": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate13inParseEntity": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate13inParseEntity": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate33referenceToUnparsedEntityDetected": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate33referenceToUnparsedEntityDetected": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate34referenceToParameterEntityDetected": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate34referenceToParameterEntityDetected": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate20hasExternalDtdSubset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate20hasExternalDtdSubset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate12lockEncoding": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate12lockEncoding": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate19namespaceProcessing": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate19namespaceProcessing": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate13hasStandalone": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate13hasStandalone": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate15resumeReduction": [
+      "int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate15resumeReduction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate3tos": ["long long", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate3tos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10stack_size": [
+      "long long", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10stack_size": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate9sym_stack": ["address", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate9sym_stack": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10textBuffer": ["text", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate10textBuffer": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate5token": ["short", "address"],
+    "ritual_set_23QXmlStreamReaderPrivate5token": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate10token_char": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate10token_char": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QXmlStreamReaderPrivate14entityResolver": [
+      "address", "address"
+    ],
+    "ritual_set_23QXmlStreamReaderPrivate14entityResolver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QXmlStreamReaderPrivate__std_optional_qsizetype": [
+      "nothing", "address"
     ]
   }
 }

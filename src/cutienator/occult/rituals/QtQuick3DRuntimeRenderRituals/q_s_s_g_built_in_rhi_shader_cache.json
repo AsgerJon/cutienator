@@ -86,6 +86,10 @@
     "ritual_ZN25QSSGBuiltInRhiShaderCacheD1Ev": ["nothing", "address"],
     "ritual_drop_QSSGBuiltInRhiShaderCache__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QSSGBuiltInRhiShaderCacheC1ERKS_": ["address", "address"],
+    "ritual_get_25QSSGBuiltInRhiShaderCache13m_shaderCache": [
+      "address", "address"
     ]
   }
 }

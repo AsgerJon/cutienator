@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,8 +61,14 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
   'setIsImplicitQmlPropertyChangeSignal', 'isConst', 'setIsConst', 'isValid',
   'annotations', 'setAnnotations', 'setJsFunctionIndex', 'jsFunctionIndex',
   'setConstructorIndex', 'constructorIndex', 'setMethodIndex', 'methodIndex',
-  'setOtherMethodIndex', 'otherMethodIndex'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'setOtherMethodIndex', 'otherMethodIndex'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QQmlJSMetaMethod that Python
+  can read are attributes, 15 in all: 'm_name', 'm_sourceLocation',
+  'm_returnType', 'm_parameters', 'm_annotations', 'm_methodType',
+  'm_methodAccess', 'm_revision', 'm_relativeFunctionIndex',
+  'm_otherFunctionIndex', 'm_isCloned', 'm_isConstructor',
+  'm_isJavaScriptFunction', 'm_isImplicitQmlPropertyChangeSignal',
+  'm_isConst'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,7 +87,7 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 46 functions Qt declares: 2 leans on 'operator==(QQmlJSAnnotation
+  2 of the 47 functions Qt declares: 2 leans on 'operator==(QQmlJSAnnotation
   const&, QQmlJSAnnotation const&)', which Qt's source does not mark for use
   from outside Qt and has no code for that could be taken.
 
@@ -130,6 +139,19 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
 
     Invalid = Kee[int](-1)
 
+  #  Qt's 'QList<QQmlJSMetaMethod::AbsoluteFunctionIndex>': the list of
+  #  QQmlJSMetaMethod::AbsoluteFunctionIndex, which
+  #  'QList[AbsoluteFunctionIndex]' gives. It is made here, so that there is
+  #  one as soon as there can be a QQmlJSMetaMethod::AbsoluteFunctionIndex.
+  QList.createKind(
+      AbsoluteFunctionIndex, 'enum',
+      make='ritual_list_make_QQmlJSMetaMethod__AbsoluteFunctionIndex',
+      add='ritual_list_add_QQmlJSMetaMethod__AbsoluteFunctionIndex',
+      size='ritual_list_size_QQmlJSMetaMethod__AbsoluteFunctionIndex',
+      at='ritual_list_at_QQmlJSMetaMethod__AbsoluteFunctionIndex',
+      drop='ritual_list_drop_QQmlJSMetaMethod__AbsoluteFunctionIndex',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,12 +174,205 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSMetaMethod, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
+  m_sourceLocation = Field()
+  m_returnType = Field()
+  m_parameters = Field()
+  m_annotations = Field()
+  m_methodType = Field()
+  m_methodAccess = Field()
+  m_revision = Field()
+  m_relativeFunctionIndex = Field()
+  m_otherFunctionIndex = Field()
+  m_isCloned = Field()
+  m_isConstructor = Field()
+  m_isJavaScriptFunction = Field()
+  m_isImplicitQmlPropertyChangeSignal = Field()
+  m_isConst = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaMethod::m_name'.
+    """
+    #  reads the data member QString QQmlJSMetaMethod::m_name
+    return self.uglySide.call('ritual_get_16QQmlJSMetaMethod6m_name')
+
+  @m_sourceLocation.GET
+  def _getM_sourceLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSMetaMethod::m_sourceLocation' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJSMetaMethod. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSMetaMethod::m_sourceLocation
+    address = self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod16m_sourceLocation',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_returnType.GET
+  def _getM_returnType(self) -> QQmlJSMetaParameter:
+    """
+    Reads Qt's data member 'QQmlJSMetaReturnType
+    QQmlJSMetaMethod::m_returnType' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSMetaMethod. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJSMetaReturnType
+    #      QQmlJSMetaMethod::m_returnType
+    address = self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod12m_returnType',
+    )
+    from . import QQmlJSMetaParameter
+    return QQmlJSMetaParameter._cuteInside(address, self)
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> QList[QQmlJSMetaParameter]:
+    """
+    Reads Qt's data member 'QList<QQmlJSMetaParameter>
+    QQmlJSMetaMethod::m_parameters' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSMetaMethod. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSMetaParameter>
+    #      QQmlJSMetaMethod::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod12m_parameters',
+    )
+    from . import QQmlJSMetaParameter
+    return QList[QQmlJSMetaParameter]._cuteInside(address, self)
+
+  @m_annotations.GET
+  def _getM_annotations(self) -> QList[QQmlJSAnnotation]:
+    """
+    Reads Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSMetaMethod::m_annotations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSMetaMethod. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSAnnotation>
+    #      QQmlJSMetaMethod::m_annotations
+    address = self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod13m_annotations',
+    )
+    from . import QQmlJSAnnotation
+    return QList[QQmlJSAnnotation]._cuteInside(address, self)
+
+  @m_methodType.GET
+  def _getM_methodType(self) -> QQmlSA.MethodType:
+    """
+    Reads Qt's data member 'QQmlJSMetaMethod::MethodType
+    QQmlJSMetaMethod::m_methodType'.
+    """
+    #  reads the data member MethodType QQmlJSMetaMethod::m_methodType
+    return QQmlSA.MethodType(self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod12m_methodType',
+    ))
+
+  @m_methodAccess.GET
+  def _getM_methodAccess(self) -> Access:
+    """
+    Reads Qt's data member 'QQmlJSMetaMethod::Access
+    QQmlJSMetaMethod::m_methodAccess'.
+    """
+    #  reads the data member Access QQmlJSMetaMethod::m_methodAccess
+    return QQmlJSMetaMethod.Access(self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod14m_methodAccess',
+    ))
+
+  @m_revision.GET
+  def _getM_revision(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJSMetaMethod::m_revision'.
+    """
+    #  reads the data member int QQmlJSMetaMethod::m_revision
+    return self.uglySide.call('ritual_get_16QQmlJSMetaMethod10m_revision')
+
+  @m_relativeFunctionIndex.GET
+  def _getM_relativeFunctionIndex(self) -> RelativeFunctionIndex:
+    """
+    Reads Qt's data member 'QQmlJSMetaMethod::RelativeFunctionIndex
+    QQmlJSMetaMethod::m_relativeFunctionIndex'.
+    """
+    #  reads the data member RelativeFunctionIndex
+    #      QQmlJSMetaMethod::m_relativeFunctionIndex
+    return QQmlJSMetaMethod.RelativeFunctionIndex(self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod23m_relativeFunctionIndex',
+    ))
+
+  @m_otherFunctionIndex.GET
+  def _getM_otherFunctionIndex(self) -> RelativeFunctionIndex:
+    """
+    Reads Qt's data member 'QQmlJSMetaMethod::RelativeFunctionIndex
+    QQmlJSMetaMethod::m_otherFunctionIndex'.
+    """
+    #  reads the data member RelativeFunctionIndex
+    #      QQmlJSMetaMethod::m_otherFunctionIndex
+    return QQmlJSMetaMethod.RelativeFunctionIndex(self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod20m_otherFunctionIndex',
+    ))
+
+  @m_isCloned.GET
+  def _getM_isCloned(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaMethod::m_isCloned'.
+    """
+    #  reads the data member bool QQmlJSMetaMethod::m_isCloned
+    return self.uglySide.call('ritual_get_16QQmlJSMetaMethod10m_isCloned')
+
+  @m_isConstructor.GET
+  def _getM_isConstructor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaMethod::m_isConstructor'.
+    """
+    #  reads the data member bool QQmlJSMetaMethod::m_isConstructor
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod15m_isConstructor',
+    )
+
+  @m_isJavaScriptFunction.GET
+  def _getM_isJavaScriptFunction(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaMethod::m_isJavaScriptFunction'.
+    """
+    #  reads the data member bool QQmlJSMetaMethod::m_isJavaScriptFunction
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod22m_isJavaScriptFunction',
+    )
+
+  @m_isImplicitQmlPropertyChangeSignal.GET
+  def _getM_isImplicitQmlPropertyChangeSignal(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJSMetaMethod::m_isImplicitQmlPropertyChangeSignal'.
+    """
+    #  reads the data member bool
+    #      QQmlJSMetaMethod::m_isImplicitQmlPropertyChangeSignal
+    return self.uglySide.call(
+        'ritual_get_16QQmlJSMetaMethod35m_isImplicitQmlPropertyChangeSignal',
+    )
+
+  @m_isConst.GET
+  def _getM_isConst(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaMethod::m_isConst'.
+    """
+    #  reads the data member bool QQmlJSMetaMethod::m_isConst
+    return self.uglySide.call('ritual_get_16QQmlJSMetaMethod9m_isConst')
 
   def methodName(self) -> str:
     """
@@ -487,6 +702,224 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaMethod::m_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQmlJSMetaMethod::m_name
+    self.uglySide.call('ritual_set_16QQmlJSMetaMethod6m_name', value)
+
+  @m_sourceLocation.SET
+  def _setM_sourceLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSMetaMethod::m_sourceLocation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_sourceLocation', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSMetaMethod::m_sourceLocation
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod16m_sourceLocation',
+        self._valueOf(value),
+    )
+
+  @m_returnType.SET
+  def _setM_returnType(self, value: QQmlJSMetaParameter) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaReturnType
+    QQmlJSMetaMethod::m_returnType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaParameter
+    if not isinstance(value, QQmlJSMetaParameter):
+      raise TypeException('m_returnType', value, QQmlJSMetaParameter)
+    #  writes the data member QQmlJSMetaReturnType
+    #      QQmlJSMetaMethod::m_returnType
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod12m_returnType', self._valueOf(value),
+    )
+
+  @m_parameters.SET
+  def _setM_parameters(self, value: QList[QQmlJSMetaParameter]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSMetaParameter>
+    QQmlJSMetaMethod::m_parameters'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSMetaParameter
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSMetaParameter](value)
+    if not isinstance(value, QList[QQmlJSMetaParameter]):
+      raise TypeException('m_parameters', value, QList[QQmlJSMetaParameter])
+    #  writes the data member QList<QQmlJSMetaParameter>
+    #      QQmlJSMetaMethod::m_parameters
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod12m_parameters', self._valueOf(value),
+    )
+
+  @m_annotations.SET
+  def _setM_annotations(self, value: QList[QQmlJSAnnotation]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSAnnotation>
+    QQmlJSMetaMethod::m_annotations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSAnnotation
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSAnnotation](value)
+    if not isinstance(value, QList[QQmlJSAnnotation]):
+      raise TypeException('m_annotations', value, QList[QQmlJSAnnotation])
+    #  writes the data member QList<QQmlJSAnnotation>
+    #      QQmlJSMetaMethod::m_annotations
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod13m_annotations', self._valueOf(value),
+    )
+
+  @m_methodType.SET
+  def _setM_methodType(self, value: QQmlSA.MethodType) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaMethod::MethodType
+    QQmlJSMetaMethod::m_methodType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlSA.MethodType):
+      raise TypeException('m_methodType', value, QQmlSA.MethodType)
+    #  writes the data member MethodType QQmlJSMetaMethod::m_methodType
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod12m_methodType', value.value,
+    )
+
+  @m_methodAccess.SET
+  def _setM_methodAccess(self, value: Access) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaMethod::Access
+    QQmlJSMetaMethod::m_methodAccess'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSMetaMethod.Access):
+      raise TypeException('m_methodAccess', value, QQmlJSMetaMethod.Access)
+    #  writes the data member Access QQmlJSMetaMethod::m_methodAccess
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod14m_methodAccess', value.value,
+    )
+
+  @m_revision.SET
+  def _setM_revision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJSMetaMethod::m_revision'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_revision', value, int)
+    #  writes the data member int QQmlJSMetaMethod::m_revision
+    self.uglySide.call('ritual_set_16QQmlJSMetaMethod10m_revision', value)
+
+  @m_relativeFunctionIndex.SET
+  def _setM_relativeFunctionIndex(
+      self,
+      value: RelativeFunctionIndex,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaMethod::RelativeFunctionIndex
+    QQmlJSMetaMethod::m_relativeFunctionIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSMetaMethod.RelativeFunctionIndex):
+      raise TypeException(
+          'm_relativeFunctionIndex', value, QQmlJSMetaMethod.RelativeFunctionIndex)
+    #  writes the data member RelativeFunctionIndex
+    #      QQmlJSMetaMethod::m_relativeFunctionIndex
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod23m_relativeFunctionIndex',
+        value.value,
+    )
+
+  @m_otherFunctionIndex.SET
+  def _setM_otherFunctionIndex(self, value: RelativeFunctionIndex) -> None:
+    """
+    Writes Qt's data member 'QQmlJSMetaMethod::RelativeFunctionIndex
+    QQmlJSMetaMethod::m_otherFunctionIndex'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSMetaMethod.RelativeFunctionIndex):
+      raise TypeException(
+          'm_otherFunctionIndex', value, QQmlJSMetaMethod.RelativeFunctionIndex)
+    #  writes the data member RelativeFunctionIndex
+    #      QQmlJSMetaMethod::m_otherFunctionIndex
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod20m_otherFunctionIndex', value.value,
+    )
+
+  @m_isCloned.SET
+  def _setM_isCloned(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaMethod::m_isCloned'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isCloned', value, bool)
+    #  writes the data member bool QQmlJSMetaMethod::m_isCloned
+    self.uglySide.call('ritual_set_16QQmlJSMetaMethod10m_isCloned', value)
+
+  @m_isConstructor.SET
+  def _setM_isConstructor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaMethod::m_isConstructor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isConstructor', value, bool)
+    #  writes the data member bool QQmlJSMetaMethod::m_isConstructor
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod15m_isConstructor', value,
+    )
+
+  @m_isJavaScriptFunction.SET
+  def _setM_isJavaScriptFunction(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaMethod::m_isJavaScriptFunction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isJavaScriptFunction', value, bool)
+    #  writes the data member bool QQmlJSMetaMethod::m_isJavaScriptFunction
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod22m_isJavaScriptFunction', value,
+    )
+
+  @m_isImplicitQmlPropertyChangeSignal.SET
+  def _setM_isImplicitQmlPropertyChangeSignal(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJSMetaMethod::m_isImplicitQmlPropertyChangeSignal'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isImplicitQmlPropertyChangeSignal', value, bool)
+    #  writes the data member bool
+    #      QQmlJSMetaMethod::m_isImplicitQmlPropertyChangeSignal
+    self.uglySide.call(
+        'ritual_set_16QQmlJSMetaMethod35m_isImplicitQmlPropertyChangeSignal',
+        value,
+    )
+
+  @m_isConst.SET
+  def _setM_isConst(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaMethod::m_isConst'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isConst', value, bool)
+    #  writes the data member bool QQmlJSMetaMethod::m_isConst
+    self.uglySide.call('ritual_set_16QQmlJSMetaMethod9m_isConst', value)
 
   @overload(str)
   def setMethodName(self, name: str) -> None:
@@ -861,6 +1294,18 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSMetaMethod:
+    """
+    Gives a new QQmlJSMetaMethod made by Qt's copy constructor: a C++
+    QQmlJSMetaMethod of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSMetaMethod(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSMetaMethod:
+    """As '__copy__': C++ copies a QQmlJSMetaMethod whole."""
+    return QQmlJSMetaMethod(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -903,6 +1348,27 @@ class QQmlJSMetaMethod(CuteMixin, metaclass=MetaCute):
     #  QQmlJSMetaMethod::QQmlJSMetaMethod(QString name, QString returnType)
     self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.call(
         'ritual_ZN16QQmlJSMetaMethodC1E7QStringS0_', name, returnType,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSMetaMethod) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSMetaMethod::QQmlJSMetaMethod(const
+    QQmlJSMetaMethod &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetamethod.html#QQmlJSMetaMethod
+
+    Parameters
+    ----------
+
+    other : QQmlJSMetaMethod
+      Passed on as a value: Qt reads the C++ QQmlJSMetaMethod, which stays
+      Python's own.
+    """
+    #  QQmlJSMetaMethod::QQmlJSMetaMethod(const QQmlJSMetaMethod &other)
+    self._noteCreation(QQmlJSMetaMethod, lambda: Rituals.call(
+        'ritual_ZN16QQmlJSMetaMethodC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -5,6 +5,33 @@
     "hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN10QRhiVulkan20DeferredReleaseEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN10QRhiVulkan20DeferredReleaseEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1Ev": ["address"],
+    "ritual_ZN10QRhiVulkan20DeferredReleaseEntryC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10QRhiVulkan20DeferredReleaseEntry4type": ["int", "address"],
+    "ritual_set_10QRhiVulkan20DeferredReleaseEntry4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10QRhiVulkan20DeferredReleaseEntry19lastActiveFrameSlot": [
+      "int", "address"
+    ],
+    "ritual_set_10QRhiVulkan20DeferredReleaseEntry19lastActiveFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QRhiVulkan__DeferredReleaseEntry": ["address"],
+    "ritual_list_add_QRhiVulkan__DeferredReleaseEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRhiVulkan__DeferredReleaseEntry": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QRhiVulkan__DeferredReleaseEntry": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRhiVulkan__DeferredReleaseEntry": [
+      "nothing", "address"
+    ]
   }
 }

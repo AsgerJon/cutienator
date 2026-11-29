@@ -10,6 +10,24 @@
     "ritual_ZNK3QV44Heap14StringOrSymbol9toQStringEv": ["text", "address"],
     "ritual_ZNK3QV44Heap14StringOrSymbol9hashValueEv": [
       "unsigned int", "address"
+    ],
+    "ritual_get_3QV44Heap14StringOrSymbol10identifier": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Heap14StringOrSymbol10identifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap14StringOrSymbol7subtype": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap14StringOrSymbol7subtype": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV44Heap14StringOrSymbol10stringHash": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV44Heap14StringOrSymbol10stringHash": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

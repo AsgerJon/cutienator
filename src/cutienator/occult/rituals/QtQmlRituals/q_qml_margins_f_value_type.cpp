@@ -122,3 +122,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQmlMarginsFValueTypeD1Ev(QQmlMarginsFValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlMarginsFValueType::QQmlMarginsFValueType(const QQmlMarginsFValueType
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlMarginsFValueType *ritual_ZN21QQmlMarginsFValueTypeC1ERKS_(
+    const QQmlMarginsFValueType *other) {
+  return new QQmlMarginsFValueType(*other);
+}

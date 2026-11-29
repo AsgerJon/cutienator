@@ -37,6 +37,18 @@
     ],
     "ritual_take_qdesigner_internal_PlainTextEditorDialog": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_18qdesigner_internal21PlainTextEditorDialog8m_editor": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21PlainTextEditorDialog8m_editor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal21PlainTextEditorDialog6m_core": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal21PlainTextEditorDialog6m_core": [
+      "nothing", "address", "address"
     ]
   }
 }

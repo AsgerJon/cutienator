@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QObject
 from ..QtQuickTemplates2 import QQuickTheme
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QMetaObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQStyleKitPalette(QObject):
@@ -43,7 +49,9 @@ class QQStyleKitPalette(QObject):
   'radioButtonChanged', 'spinBoxChanged', 'switchControlChanged',
   'tabBarChanged', 'textAreaChanged', 'textFieldChanged', 'toolBarChanged',
   'fallbackPaletteChanged', 'isSet', 'markSet'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQStyleKitPalette that Python can read are attributes, 2 in
+  all: 'm_fallbackPalette', 'm_setMask'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +107,40 @@ class QQStyleKitPalette(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitPalette, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_fallbackPalette = Field()
+  m_setMask = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fallbackPalette.GET
+  def _getM_fallbackPalette(self) -> Optional[QQStyleKitPalette]:
+    """
+    Reads Qt's data member 'QQStyleKitPalette *
+    QQStyleKitPalette::m_fallbackPalette'.
+    """
+    #  reads the data member QQStyleKitPalette *
+    #      QQStyleKitPalette::m_fallbackPalette
+    address = self.uglySide.call(
+        'ritual_get_17QQStyleKitPalette17m_fallbackPalette',
+    )
+    return QQStyleKitPalette._cuteAt(address)
+
+  @m_setMask.GET
+  def _getM_setMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QQStyleKitPalette::m_setMask'.
+    """
+    #  reads the data member quint32 QQStyleKitPalette::m_setMask
+    return self.uglySide.call('ritual_get_17QQStyleKitPalette9m_setMask')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -170,6 +206,34 @@ class QQStyleKitPalette(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fallbackPalette.SET
+  def _setM_fallbackPalette(self, value: QQStyleKitPalette) -> None:
+    """
+    Writes Qt's data member 'QQStyleKitPalette *
+    QQStyleKitPalette::m_fallbackPalette'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQStyleKitPalette, NoneType)):
+      raise TypeException(
+          'm_fallbackPalette', value, QQStyleKitPalette, NoneType)
+    #  writes the data member QQStyleKitPalette *
+    #      QQStyleKitPalette::m_fallbackPalette
+    self.uglySide.call(
+        'ritual_set_17QQStyleKitPalette17m_fallbackPalette',
+        self._addressOf(value),
+    )
+
+  @m_setMask.SET
+  def _setM_setMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QQStyleKitPalette::m_setMask'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_setMask', value, int)
+    #  writes the data member quint32 QQStyleKitPalette::m_setMask
+    self.uglySide.call('ritual_set_17QQStyleKitPalette9m_setMask', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

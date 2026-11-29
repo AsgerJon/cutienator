@@ -35,6 +35,42 @@
     ],
     "ritual_take_Qt3DRender_QObjectPickerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender20QObjectPickerPrivate14m_hoverEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QObjectPickerPrivate14m_hoverEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QObjectPickerPrivate13m_dragEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QObjectPickerPrivate13m_dragEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QObjectPickerPrivate9m_pressed": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QObjectPickerPrivate9m_pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QObjectPickerPrivate15m_containsMouse": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QObjectPickerPrivate15m_containsMouse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QObjectPickerPrivate26m_acceptedLastPressedEvent": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender20QObjectPickerPrivate26m_acceptedLastPressedEvent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender20QObjectPickerPrivate10m_priority": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender20QObjectPickerPrivate10m_priority": [
+      "nothing", "address", "int"
     ]
   }
 }

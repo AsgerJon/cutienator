@@ -14,10 +14,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
@@ -33,7 +43,9 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQuickTimeLineObject yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QQuickTimeLineObject
+  that Python can read are attributes, 1 in all: '_t'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +90,12 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTimeLineObject, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _t = Field()
 
   #  Virtual Variables
 
@@ -85,9 +103,33 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_t.GET
+  def _getT(self) -> Optional[QQuickTimeLine]:
+    """
+    Reads Qt's data member 'QQuickTimeLine * QQuickTimeLineObject::_t'.
+    """
+    #  reads the data member QQuickTimeLine * QQuickTimeLineObject::_t
+    address = self.uglySide.call('ritual_get_20QQuickTimeLineObject2_t')
+    from . import QQuickTimeLine
+    return QQuickTimeLine._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_t.SET
+  def _setT(self, value: QQuickTimeLine) -> None:
+    """
+    Writes Qt's data member 'QQuickTimeLine * QQuickTimeLineObject::_t'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickTimeLine
+    if not isinstance(value, (QQuickTimeLine, NoneType)):
+      raise TypeException('_t', value, QQuickTimeLine, NoneType)
+    #  writes the data member QQuickTimeLine * QQuickTimeLineObject::_t
+    self.uglySide.call(
+        'ritual_set_20QQuickTimeLineObject2_t', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +138,18 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickTimeLineObject:
+    """
+    Gives a new QQuickTimeLineObject made by Qt's copy constructor: a C++
+    QQuickTimeLineObject of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuickTimeLineObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickTimeLineObject:
+    """As '__copy__': C++ copies a QQuickTimeLineObject whole."""
+    return QQuickTimeLineObject(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +168,29 @@ class QQuickTimeLineObject(CuteMixin, metaclass=MetaCute):
     #  QQuickTimeLineObject::QQuickTimeLineObject()
     self._noteCreation(QQuickTimeLineObject, lambda: Rituals.call(
         'ritual_ZN20QQuickTimeLineObjectC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickTimeLineObject) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTimeLineObject::QQuickTimeLineObject(const QQuickTimeLineObject
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktimelineobject.html#QQuickTimeLineObject
+
+    Parameters
+    ----------
+
+    other : QQuickTimeLineObject
+      Passed on as a value: Qt reads the C++ QQuickTimeLineObject, which
+      stays Python's own.
+    """
+    #  QQuickTimeLineObject::QQuickTimeLineObject(const QQuickTimeLineObject
+    #      &other)
+    self._noteCreation(QQuickTimeLineObject, lambda: Rituals.call(
+        'ritual_ZN20QQuickTimeLineObjectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

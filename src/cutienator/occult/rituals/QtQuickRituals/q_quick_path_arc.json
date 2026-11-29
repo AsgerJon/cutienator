@@ -43,6 +43,20 @@
     "ritual_ZN13QQuickPathArc16directionChangedEv": ["nothing", "address"],
     "ritual_ZN13QQuickPathArc20xAxisRotationChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_13QQuickPathArc8_radiusX": ["double", "address"],
+    "ritual_set_13QQuickPathArc8_radiusX": ["nothing", "address", "double"],
+    "ritual_get_13QQuickPathArc8_radiusY": ["double", "address"],
+    "ritual_set_13QQuickPathArc8_radiusY": ["nothing", "address", "double"],
+    "ritual_get_13QQuickPathArc12_useLargeArc": ["bool", "address"],
+    "ritual_set_13QQuickPathArc12_useLargeArc": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuickPathArc10_direction": ["int", "address"],
+    "ritual_set_13QQuickPathArc10_direction": ["nothing", "address", "int"],
+    "ritual_get_13QQuickPathArc14_xAxisRotation": ["double", "address"],
+    "ritual_set_13QQuickPathArc14_xAxisRotation": [
+      "nothing", "address", "double"
     ]
   }
 }

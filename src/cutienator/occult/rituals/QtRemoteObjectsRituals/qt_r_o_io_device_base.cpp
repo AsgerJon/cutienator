@@ -543,3 +543,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QtROIoDeviceBase__QSet_QString(QSet<QString> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QtROIoDeviceBase *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QtROIoDeviceBase *> *ritual_list_make_QtROIoDeviceBase_ptr() {
+  return new QList<QtROIoDeviceBase *>();
+}
+
+//  void QList<QtROIoDeviceBase *>::append(const QtROIoDeviceBase * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QtROIoDeviceBase_ptr(
+    QList<QtROIoDeviceBase *> *self,
+    QtROIoDeviceBase *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QtROIoDeviceBase *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QtROIoDeviceBase_ptr(
+    const QList<QtROIoDeviceBase *> *self) {
+  return self->size();
+}
+
+//  const QtROIoDeviceBase * &QList<QtROIoDeviceBase *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QtROIoDeviceBase *ritual_list_at_QtROIoDeviceBase_ptr(
+    const QList<QtROIoDeviceBase *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QtROIoDeviceBase *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QtROIoDeviceBase_ptr(QList<QtROIoDeviceBase *> *self) {
+  delete self;
+}

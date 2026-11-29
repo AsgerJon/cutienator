@@ -616,3 +616,30 @@ qint64 ritual_own_ZNK39QRandomAccessAsyncFileThreadPoolBackend4sizeEv(
 
 #endif  // QT_CONFIG(future) && QT_CONFIG(thread)
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(async_io)
+#if QT_CONFIG(future) && QT_CONFIG(thread)
+
+//  reads the data member qsizetype
+//      QRandomAccessAsyncFileThreadPoolBackend::numProcessedBuffers
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_39QRandomAccessAsyncFileThreadPoolBackend19numProcessedBuffers(
+    QRandomAccessAsyncFileThreadPoolBackend *self) {
+  return self->numProcessedBuffers;
+}
+
+//  writes the data member qsizetype
+//      QRandomAccessAsyncFileThreadPoolBackend::numProcessedBuffers
+extern "C" Q_DECL_EXPORT
+void ritual_set_39QRandomAccessAsyncFileThreadPoolBackend19numProcessedBuffers(
+    QRandomAccessAsyncFileThreadPoolBackend *self,
+    qsizetype value) {
+  self->numProcessedBuffers = value;
+}
+
+#endif  // QT_CONFIG(future) && QT_CONFIG(thread)
+#endif  // QT_CONFIG(async_io)

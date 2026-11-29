@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -44,7 +45,9 @@ class QRenderStatePrivate(Qt3DCore.QNodePrivate):
 
   Every function of Qt's Qt3DRender::QRenderStatePrivate that has a ritual
   and that Python can call so far, 2 names in all: 'q_func', 'get'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderStatePrivate that Python can read are attributes, 1 in
+  all: 'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,12 +132,30 @@ class QRenderStatePrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderStatePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Qt3DRender.Render.StateMask:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::StateMask
+    Qt3DRender::QRenderStatePrivate::m_type'.
+    """
+    #  reads the data member const Render::StateMask
+    #      Qt3DRender::QRenderStatePrivate::m_type
+    return Qt3DRender.Render.StateMask(self.uglySide.call(
+        'ritual_get_10Qt3DRender19QRenderStatePrivate6m_type',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QQuickFusionThemeD1Ev(QQuickFusionTheme *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickFusionTheme::QQuickFusionTheme()
+extern "C" Q_DECL_EXPORT
+QQuickFusionTheme *ritual_ZN17QQuickFusionThemeC1Ev() {
+  return new QQuickFusionTheme();
+}
+
+//  QQuickFusionTheme::QQuickFusionTheme(const QQuickFusionTheme &other)
+extern "C" Q_DECL_EXPORT
+QQuickFusionTheme *ritual_ZN17QQuickFusionThemeC1ERKS_(
+    const QQuickFusionTheme *other) {
+  return new QQuickFusionTheme(*other);
+}

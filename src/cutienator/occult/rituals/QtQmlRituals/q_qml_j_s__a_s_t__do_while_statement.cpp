@@ -266,3 +266,126 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST16DoWhileStatement18lastSourceL
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::DoWhileStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Statement *
+//      QQmlJS::AST::DoWhileStatement::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST16DoWhileStatement9statement(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement *
+//      QQmlJS::AST::DoWhileStatement::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement9statement(
+    QQmlJS::AST::DoWhileStatement *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member ExpressionNode *
+//      QQmlJS::AST::DoWhileStatement::expression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::ExpressionNode *ritual_get_6QQmlJS3AST16DoWhileStatement10expression(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return self->expression;
+}
+
+//  writes the data member ExpressionNode *
+//      QQmlJS::AST::DoWhileStatement::expression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement10expression(
+    QQmlJS::AST::DoWhileStatement *self,
+    QQmlJS::AST::ExpressionNode *value) {
+  self->expression = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::doToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16DoWhileStatement7doToken(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return &self->doToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::doToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement7doToken(
+    QQmlJS::AST::DoWhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->doToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::whileToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16DoWhileStatement10whileToken(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return &self->whileToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::whileToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement10whileToken(
+    QQmlJS::AST::DoWhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->whileToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16DoWhileStatement11lparenToken(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return &self->lparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::lparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement11lparenToken(
+    QQmlJS::AST::DoWhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->lparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16DoWhileStatement11rparenToken(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return &self->rparenToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::rparenToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement11rparenToken(
+    QQmlJS::AST::DoWhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->rparenToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16DoWhileStatement14semicolonToken(
+    QQmlJS::AST::DoWhileStatement *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::DoWhileStatement::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16DoWhileStatement14semicolonToken(
+    QQmlJS::AST::DoWhileStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

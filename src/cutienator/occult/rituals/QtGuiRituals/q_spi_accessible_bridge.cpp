@@ -397,3 +397,77 @@ void ritual_own_ZN20QSpiAccessibleBridge25notifyAccessibilityUpdateEP16QAccessib
 
 #endif  // QT_CONFIG(accessibility)
 #endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspiaccessiblebridge_p.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if __has_include(<QtGui/6.12.0/QtGui/private/qspiaccessiblebridge_p.h>)
+#if QT_CONFIG(accessibility)
+
+//  reads the data member QSpiDBusCache * QSpiAccessibleBridge::cache
+extern "C" Q_DECL_EXPORT
+QSpiDBusCache *ritual_get_20QSpiAccessibleBridge5cache(
+    QSpiAccessibleBridge *self) {
+  return self->cache;
+}
+
+//  writes the data member QSpiDBusCache * QSpiAccessibleBridge::cache
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpiAccessibleBridge5cache(
+    QSpiAccessibleBridge *self,
+    QSpiDBusCache *value) {
+  self->cache = value;
+}
+
+//  reads the data member QtGuiPrivate::DeviceEventControllerAdaptor *
+//      QSpiAccessibleBridge::dec
+extern "C" Q_DECL_EXPORT
+QtGuiPrivate::DeviceEventControllerAdaptor *ritual_get_20QSpiAccessibleBridge3dec(
+    QSpiAccessibleBridge *self) {
+  return self->dec;
+}
+
+//  writes the data member QtGuiPrivate::DeviceEventControllerAdaptor *
+//      QSpiAccessibleBridge::dec
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpiAccessibleBridge3dec(
+    QSpiAccessibleBridge *self,
+    QtGuiPrivate::DeviceEventControllerAdaptor *value) {
+  self->dec = value;
+}
+
+//  reads the data member AtSpiAdaptor * QSpiAccessibleBridge::dbusAdaptor
+extern "C" Q_DECL_EXPORT
+AtSpiAdaptor *ritual_get_20QSpiAccessibleBridge11dbusAdaptor(
+    QSpiAccessibleBridge *self) {
+  return self->dbusAdaptor;
+}
+
+//  writes the data member AtSpiAdaptor * QSpiAccessibleBridge::dbusAdaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpiAccessibleBridge11dbusAdaptor(
+    QSpiAccessibleBridge *self,
+    AtSpiAdaptor *value) {
+  self->dbusAdaptor = value;
+}
+
+//  reads the data member QAtSpiDBusConnection *
+//      QSpiAccessibleBridge::dbusConnection
+extern "C" Q_DECL_EXPORT
+QAtSpiDBusConnection *ritual_get_20QSpiAccessibleBridge14dbusConnection(
+    QSpiAccessibleBridge *self) {
+  return self->dbusConnection;
+}
+
+//  writes the data member QAtSpiDBusConnection *
+//      QSpiAccessibleBridge::dbusConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSpiAccessibleBridge14dbusConnection(
+    QSpiAccessibleBridge *self,
+    QAtSpiDBusConnection *value) {
+  self->dbusConnection = value;
+}
+
+#endif  // QT_CONFIG(accessibility)
+#endif  // __has_include(<QtGui/6.12.0/QtGui/private/qspiaccessiblebridge_p.h>)

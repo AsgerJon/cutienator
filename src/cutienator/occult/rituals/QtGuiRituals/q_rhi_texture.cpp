@@ -345,3 +345,178 @@ void ritual_own_ZN11QRhiTexture15setNativeLayoutEi(
     int layout) {
   self->QRhiTexture::setNativeLayout(layout);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member Format QRhiTexture::m_format
+extern "C" Q_DECL_EXPORT
+QRhiTexture::Format ritual_get_11QRhiTexture8m_format(QRhiTexture *self) {
+  return self->m_format;
+}
+
+//  writes the data member Format QRhiTexture::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture8m_format(
+    QRhiTexture *self,
+    QRhiTexture::Format value) {
+  self->m_format = value;
+}
+
+//  reads the data member QSize QRhiTexture::m_pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_11QRhiTexture11m_pixelSize(QRhiTexture *self) {
+  return &self->m_pixelSize;
+}
+
+//  writes the data member QSize QRhiTexture::m_pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture11m_pixelSize(
+    QRhiTexture *self,
+    const QSize *value) {
+  self->m_pixelSize = *value;
+}
+
+//  reads the data member int QRhiTexture::m_depth
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRhiTexture7m_depth(QRhiTexture *self) {
+  return self->m_depth;
+}
+
+//  writes the data member int QRhiTexture::m_depth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture7m_depth(QRhiTexture *self, int value) {
+  self->m_depth = value;
+}
+
+//  reads the data member int QRhiTexture::m_arraySize
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRhiTexture11m_arraySize(QRhiTexture *self) {
+  return self->m_arraySize;
+}
+
+//  writes the data member int QRhiTexture::m_arraySize
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture11m_arraySize(QRhiTexture *self, int value) {
+  self->m_arraySize = value;
+}
+
+//  reads the data member int QRhiTexture::m_sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRhiTexture13m_sampleCount(QRhiTexture *self) {
+  return self->m_sampleCount;
+}
+
+//  writes the data member int QRhiTexture::m_sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture13m_sampleCount(QRhiTexture *self, int value) {
+  self->m_sampleCount = value;
+}
+
+//  reads the data member Flags QRhiTexture::m_flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRhiTexture7m_flags(QRhiTexture *self) {
+  return static_cast<int>(self->m_flags.toInt());
+}
+
+//  writes the data member Flags QRhiTexture::m_flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture7m_flags(QRhiTexture *self, int value) {
+  self->m_flags = QFlags<QRhiTexture::Flag>::fromInt(value);
+}
+
+//  reads the data member int QRhiTexture::m_arrayRangeStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRhiTexture17m_arrayRangeStart(QRhiTexture *self) {
+  return self->m_arrayRangeStart;
+}
+
+//  writes the data member int QRhiTexture::m_arrayRangeStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture17m_arrayRangeStart(
+    QRhiTexture *self,
+    int value) {
+  self->m_arrayRangeStart = value;
+}
+
+//  reads the data member int QRhiTexture::m_arrayRangeLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QRhiTexture18m_arrayRangeLength(QRhiTexture *self) {
+  return self->m_arrayRangeLength;
+}
+
+//  writes the data member int QRhiTexture::m_arrayRangeLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture18m_arrayRangeLength(
+    QRhiTexture *self,
+    int value) {
+  self->m_arrayRangeLength = value;
+}
+
+//  reads the data member ViewFormat QRhiTexture::m_readViewFormat
+extern "C" Q_DECL_EXPORT
+QRhiTexture::ViewFormat *ritual_get_11QRhiTexture16m_readViewFormat(
+    QRhiTexture *self) {
+  return &self->m_readViewFormat;
+}
+
+//  writes the data member ViewFormat QRhiTexture::m_readViewFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture16m_readViewFormat(
+    QRhiTexture *self,
+    const QRhiTexture::ViewFormat *value) {
+  self->m_readViewFormat = *value;
+}
+
+//  reads the data member ViewFormat QRhiTexture::m_writeViewFormat
+extern "C" Q_DECL_EXPORT
+QRhiTexture::ViewFormat *ritual_get_11QRhiTexture17m_writeViewFormat(
+    QRhiTexture *self) {
+  return &self->m_writeViewFormat;
+}
+
+//  writes the data member ViewFormat QRhiTexture::m_writeViewFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRhiTexture17m_writeViewFormat(
+    QRhiTexture *self,
+    const QRhiTexture::ViewFormat *value) {
+  self->m_writeViewFormat = *value;
+}
+
+//  QList<QRhiTexture *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRhiTexture *> *ritual_list_make_QRhiTexture_ptr() {
+  return new QList<QRhiTexture *>();
+}
+
+//  void QList<QRhiTexture *>::append(const QRhiTexture * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRhiTexture_ptr(
+    QList<QRhiTexture *> *self,
+    QRhiTexture *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QRhiTexture *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRhiTexture_ptr(
+    const QList<QRhiTexture *> *self) {
+  return self->size();
+}
+
+//  const QRhiTexture * &QList<QRhiTexture *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_list_at_QRhiTexture_ptr(
+    const QList<QRhiTexture *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QRhiTexture *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRhiTexture_ptr(QList<QRhiTexture *> *self) {
+  delete self;
+}

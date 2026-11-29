@@ -153,6 +153,18 @@ class QOpcUaComplexNumber(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaComplexNumber:
+    """
+    Gives a new QOpcUaComplexNumber made by Qt's copy constructor: a C++
+    QOpcUaComplexNumber of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaComplexNumber(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaComplexNumber:
+    """As '__copy__': C++ copies a QOpcUaComplexNumber whole."""
+    return QOpcUaComplexNumber(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaComplexNumber) -> bool:
     """

@@ -3484,3 +3484,16 @@ class QGraphicsScene(QObject):
         "QGraphicsItem **items, const QStyleOptionGraphicsItem *options, "
         "QWidget *widget)': takes a type Python has no way to hand over yet."
     )
+
+
+#  Qt's 'QList<QGraphicsScene *>': the list of QGraphicsScene, which
+#  'QList[QGraphicsScene]' gives. It is made here, so that there is one as
+#  soon as there can be a QGraphicsScene.
+QList.createKind(
+    QGraphicsScene, 'address',
+    make='ritual_list_make_QGraphicsScene_ptr',
+    add='ritual_list_add_QGraphicsScene_ptr',
+    size='ritual_list_size_QGraphicsScene_ptr',
+    at='ritual_list_at_QGraphicsScene_ptr',
+    drop='ritual_list_drop_QGraphicsScene_ptr',
+)

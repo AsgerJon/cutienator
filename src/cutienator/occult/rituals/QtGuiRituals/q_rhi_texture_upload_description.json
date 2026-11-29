@@ -27,6 +27,7 @@
     "ritual_ZNK28QRhiTextureUploadDescription10entryCountEv": [
       "long long", "address"
     ],
-    "ritual_ZN28QRhiTextureUploadDescriptionD1Ev": ["nothing", "address"]
+    "ritual_ZN28QRhiTextureUploadDescriptionD1Ev": ["nothing", "address"],
+    "ritual_ZN28QRhiTextureUploadDescriptionC1ERKS_": ["address", "address"]
   }
 }

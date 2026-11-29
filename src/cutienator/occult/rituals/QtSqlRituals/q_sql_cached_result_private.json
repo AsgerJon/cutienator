@@ -22,6 +22,23 @@
     "ritual_ZN23QSqlCachedResultPrivateD1Ev": ["nothing", "address"],
     "ritual_take_QSqlCachedResultPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN23QSqlCachedResultPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QSqlCachedResultPrivate5cache": ["address", "address"],
+    "ritual_set_23QSqlCachedResultPrivate5cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSqlCachedResultPrivate11rowCacheEnd": ["int", "address"],
+    "ritual_set_23QSqlCachedResultPrivate11rowCacheEnd": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSqlCachedResultPrivate8colCount": ["int", "address"],
+    "ritual_set_23QSqlCachedResultPrivate8colCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSqlCachedResultPrivate5atEnd": ["bool", "address"],
+    "ritual_set_23QSqlCachedResultPrivate5atEnd": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQStyleKitControls
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,6 +54,8 @@ class QQStyleKitVariation(QQStyleKitControls):
   Python can call so far, 5 names in all: 'metaObject', 'componentComplete',
   'name', 'nameChanged', 'resetVariationsForStyle'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQStyleKitVariation that Python can read are
+  attributes, 1 in all: 'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +139,26 @@ class QQStyleKitVariation(QQStyleKitControls):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitVariation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQStyleKitVariation::m_name'.
+    """
+    #  reads the data member QString QQStyleKitVariation::m_name
+    return self.uglySide.call('ritual_get_19QQStyleKitVariation6m_name')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -180,6 +199,17 @@ class QQStyleKitVariation(QQStyleKitControls):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQStyleKitVariation::m_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQStyleKitVariation::m_name
+    self.uglySide.call('ritual_set_19QQStyleKitVariation6m_name', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,3 +306,16 @@ class QQStyleKitVariation(QQStyleKitControls):
         "'QQStyleKitVariation::nameChanged()', which Qt's source does not "
         "mark for use from outside Qt and has no code for that could be "
         "taken.")
+
+
+#  Qt's 'QList<QQStyleKitVariation *>': the list of QQStyleKitVariation,
+#  which 'QList[QQStyleKitVariation]' gives. It is made here, so that there
+#  is one as soon as there can be a QQStyleKitVariation.
+QList.createKind(
+    QQStyleKitVariation, 'address',
+    make='ritual_list_make_QQStyleKitVariation_ptr',
+    add='ritual_list_add_QQStyleKitVariation_ptr',
+    size='ritual_list_size_QQStyleKitVariation_ptr',
+    at='ritual_list_at_QQStyleKitVariation_ptr',
+    drop='ritual_list_drop_QQStyleKitVariation_ptr',
+)

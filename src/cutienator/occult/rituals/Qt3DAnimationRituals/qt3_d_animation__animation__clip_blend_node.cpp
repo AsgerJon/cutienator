@@ -263,3 +263,58 @@ void ritual_drop_Qt3DAnimation_Animation_ClipBlendNode__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ClipBlendNodeManager *
+//      Qt3DAnimation::Animation::ClipBlendNode::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNodeManager *ritual_get_13Qt3DAnimation9Animation13ClipBlendNode9m_manager(
+    Qt3DAnimation::Animation::ClipBlendNode *self) {
+  return self->m_manager;
+}
+
+//  writes the data member ClipBlendNodeManager *
+//      Qt3DAnimation::Animation::ClipBlendNode::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13ClipBlendNode9m_manager(
+    Qt3DAnimation::Animation::ClipBlendNode *self,
+    Qt3DAnimation::Animation::ClipBlendNodeManager *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member BlendType
+//      Qt3DAnimation::Animation::ClipBlendNode::m_blendType
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipBlendNode::BlendType ritual_get_13Qt3DAnimation9Animation13ClipBlendNode11m_blendType(
+    Qt3DAnimation::Animation::ClipBlendNode *self) {
+  return self->m_blendType;
+}
+
+//  writes the data member BlendType
+//      Qt3DAnimation::Animation::ClipBlendNode::m_blendType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13ClipBlendNode11m_blendType(
+    Qt3DAnimation::Animation::ClipBlendNode *self,
+    Qt3DAnimation::Animation::ClipBlendNode::BlendType value) {
+  self->m_blendType = value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::ClipBlendNode::m_animatorIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_13Qt3DAnimation9Animation13ClipBlendNode13m_animatorIds(
+    Qt3DAnimation::Animation::ClipBlendNode *self) {
+  return &self->m_animatorIds;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::ClipBlendNode::m_animatorIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation13ClipBlendNode13m_animatorIds(
+    Qt3DAnimation::Animation::ClipBlendNode *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_animatorIds = *value;
+}

@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList
 from . import QQmlPropertyCache
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -59,7 +62,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   'setPropertyCacheForVersion', 'propertyCache',
   'findPropertyCacheInCompositeTypes', 'recordTypeRegFailure',
   'clearCompositeTypes', 'clearCompositeMetaTypes'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QQmlMetaTypeData
+  that Python can read are attributes, 3 in all: 'types', 'idToType',
+  'metaTypeToValueType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,12 +82,16 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> &cu)': names
     'QQmlRefPointer<QV4::CompiledData::CompilationUnit>', which has no cute
     class yet.
+  - Qt's 'reads the data member QStringList *
+    QQmlMetaTypeData::m_typeRegistrationFailures': gives 'QList<QString>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 17 functions Qt declares: 1 the compiler refuses its ritual as it
-  would be written here.
+  2 of the 18 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here; 1 the compiler refuses code it writes itself for the
+  class, where the file stands, and names no line of the ritual.
 
   What to expect
   --------------
@@ -120,9 +129,10 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlMetaTypeData::CompositeMetaTypes yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQmlMetaTypeData::CompositeMetaTypes yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlMetaTypeData::CompositeMetaTypes that Python can read are attributes,
+    2 in all: 'type', 'listType'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -169,6 +179,14 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlMetaTypeData::CompositeMetaTypes, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    type = Field()
+    listType = Field()
 
     #  Virtual Variables
 
@@ -176,9 +194,72 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Optional[QQmlMetaTypeInterface]:
+      """
+      Reads Qt's data member 'QQmlMetaTypeInterface *
+      QQmlMetaTypeData::CompositeMetaTypes::type'.
+      """
+      #  reads the data member QQmlMetaTypeInterface *
+      #      QQmlMetaTypeData::CompositeMetaTypes::type
+      address = self.uglySide.call(
+          'ritual_get_16QQmlMetaTypeData18CompositeMetaTypes4type',
+      )
+      from . import QQmlMetaTypeInterface
+      return QQmlMetaTypeInterface._cuteAt(address)
+
+    @listType.GET
+    def _getListType(self) -> Optional[QQmlListMetaTypeInterface]:
+      """
+      Reads Qt's data member 'QQmlListMetaTypeInterface *
+      QQmlMetaTypeData::CompositeMetaTypes::listType'.
+      """
+      #  reads the data member QQmlListMetaTypeInterface *
+      #      QQmlMetaTypeData::CompositeMetaTypes::listType
+      address = self.uglySide.call(
+          'ritual_get_16QQmlMetaTypeData18CompositeMetaTypes8listType',
+      )
+      from . import QQmlListMetaTypeInterface
+      return QQmlListMetaTypeInterface._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: QQmlMetaTypeInterface) -> None:
+      """
+      Writes Qt's data member 'QQmlMetaTypeInterface *
+      QQmlMetaTypeData::CompositeMetaTypes::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlMetaTypeInterface
+      if not isinstance(value, (QQmlMetaTypeInterface, NoneType)):
+        raise TypeException('type', value, QQmlMetaTypeInterface, NoneType)
+      #  writes the data member QQmlMetaTypeInterface *
+      #      QQmlMetaTypeData::CompositeMetaTypes::type
+      self.uglySide.call(
+          'ritual_set_16QQmlMetaTypeData18CompositeMetaTypes4type',
+          self._addressOf(value),
+      )
+
+    @listType.SET
+    def _setListType(self, value: QQmlListMetaTypeInterface) -> None:
+      """
+      Writes Qt's data member 'QQmlListMetaTypeInterface *
+      QQmlMetaTypeData::CompositeMetaTypes::listType'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQmlListMetaTypeInterface
+      if not isinstance(value, (QQmlListMetaTypeInterface, NoneType)):
+        raise TypeException(
+            'listType', value, QQmlListMetaTypeInterface, NoneType)
+      #  writes the data member QQmlListMetaTypeInterface *
+      #      QQmlMetaTypeData::CompositeMetaTypes::listType
+      self.uglySide.call(
+          'ritual_set_16QQmlMetaTypeData18CompositeMetaTypes8listType',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -188,9 +269,63 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> CompositeMetaTypes:
+      """
+      Gives a new QQmlMetaTypeData::CompositeMetaTypes made by Qt's copy
+      constructor: a C++ QQmlMetaTypeData::CompositeMetaTypes of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QQmlMetaTypeData.CompositeMetaTypes(self)
+
+    def __deepcopy__(self, memo: dict) -> CompositeMetaTypes:
+      """As '__copy__': C++ copies a QQmlMetaTypeData::CompositeMetaTypes whole."""
+      return QQmlMetaTypeData.CompositeMetaTypes(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlmetatypedata-compositemetatypes.html
+      """
+      #  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes()
+      self._noteCreation(
+          QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.call(
+              'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlMetaTypeData.CompositeMetaTypes) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes(const
+      QQmlMetaTypeData::CompositeMetaTypes &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlmetatypedata-compositemetatypes.html
+
+      Parameters
+      ----------
+
+      other : QQmlMetaTypeData.CompositeMetaTypes
+        Passed on as a value: Qt reads the C++
+        QQmlMetaTypeData::CompositeMetaTypes, which stays Python's own.
+      """
+      #  QQmlMetaTypeData::CompositeMetaTypes::CompositeMetaTypes(const
+      #      QQmlMetaTypeData::CompositeMetaTypes &other)
+      self._noteCreation(
+          QQmlMetaTypeData.CompositeMetaTypes, lambda: Rituals.call(
+              'ritual_ZN16QQmlMetaTypeData18CompositeMetaTypesC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,8 +359,10 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQmlMetaTypeData::Type yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QQmlMetaTypeData::Type yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlMetaTypeData::Type that Python can read are attributes, 1 in all:
+    'type'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -269,6 +406,12 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlMetaTypeData::Type, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    type = Field()
 
     #  Virtual Variables
 
@@ -276,9 +419,36 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> QQmlType:
+      """
+      Reads Qt's data member 'QQmlType QQmlMetaTypeData::Type::type' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlMetaTypeData::Type. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QQmlType QQmlMetaTypeData::Type::type
+      address = self.uglySide.call('ritual_get_16QQmlMetaTypeData4Type4type')
+      from . import QQmlType
+      return QQmlType._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: QQmlType) -> None:
+      """
+      Writes Qt's data member 'QQmlType QQmlMetaTypeData::Type::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QQmlType
+      if not isinstance(value, QQmlType):
+        raise TypeException('type', value, QQmlType)
+      #  writes the data member QQmlType QQmlMetaTypeData::Type::type
+      self.uglySide.call(
+          'ritual_set_16QQmlMetaTypeData4Type4type', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -288,9 +458,54 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Type:
+      """
+      Gives a new QQmlMetaTypeData::Type made by Qt's copy constructor: a C++
+      QQmlMetaTypeData::Type of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlMetaTypeData.Type(self)
+
+    def __deepcopy__(self, memo: dict) -> Type:
+      """As '__copy__': C++ copies a QQmlMetaTypeData::Type whole."""
+      return QQmlMetaTypeData.Type(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlMetaTypeData::Type::Type()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmlmetatypedata-type.html#Type
+      """
+      #  QQmlMetaTypeData::Type::Type()
+      self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.call(
+          'ritual_ZN16QQmlMetaTypeData4TypeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlMetaTypeData.Type) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlMetaTypeData::Type::Type(const
+      QQmlMetaTypeData::Type &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qqmlmetatypedata-type.html#Type
+
+      Parameters
+      ----------
+
+      other : QQmlMetaTypeData.Type
+        Passed on as a value: Qt reads the C++ QQmlMetaTypeData::Type, which
+        stays Python's own.
+      """
+      #  QQmlMetaTypeData::Type::Type(const QQmlMetaTypeData::Type &other)
+      self._noteCreation(QQmlMetaTypeData.Type, lambda: Rituals.call(
+          'ritual_ZN16QQmlMetaTypeData4TypeC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,6 +527,18 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QQmlMetaTypeData::Type>': the list of
+  #  QQmlMetaTypeData::Type, which 'QList[Type]' gives. It is made here, so
+  #  that there is one as soon as there can be a QQmlMetaTypeData::Type.
+  QList.createKind(
+      Type, 'value',
+      make='ritual_list_make_QQmlMetaTypeData__Type',
+      add='ritual_list_add_QQmlMetaTypeData__Type',
+      size='ritual_list_size_QQmlMetaTypeData__Type',
+      at='ritual_list_at_QQmlMetaTypeData__Type',
+      drop='ritual_list_drop_QQmlMetaTypeData__Type',
+  )
+
   class VersionedUri(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QQmlMetaTypeData::VersionedUri: a plain Python
@@ -327,7 +554,9 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QQmlMetaTypeData::VersionedUri that has a ritual
     and that Python can call so far, 2 names in all: '__eq__', '__lt__'. It
-    can be made from Python, in 2 ways; see '__init__'.
+    can be made from Python, in 3 ways; see '__init__'. The data members of
+    Qt's QQmlMetaTypeData::VersionedUri that Python can read are attributes,
+    2 in all: 'uri', 'majorVersion'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -382,6 +611,14 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlMetaTypeData::VersionedUri, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    uri = Field()
+    majorVersion = Field()
 
     #  Virtual Variables
 
@@ -389,9 +626,59 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @uri.GET
+    def _getUri(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlMetaTypeData::VersionedUri::uri'.
+      """
+      #  reads the data member QString QQmlMetaTypeData::VersionedUri::uri
+      return self.uglySide.call(
+          'ritual_get_16QQmlMetaTypeData12VersionedUri3uri',
+      )
+
+    @majorVersion.GET
+    def _getMajorVersion(self) -> int:
+      """
+      Reads Qt's data member 'quint8
+      QQmlMetaTypeData::VersionedUri::majorVersion'.
+      """
+      #  reads the data member quint8
+      #      QQmlMetaTypeData::VersionedUri::majorVersion
+      return self.uglySide.call(
+          'ritual_get_16QQmlMetaTypeData12VersionedUri12majorVersion',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @uri.SET
+    def _setUri(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlMetaTypeData::VersionedUri::uri'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('uri', value, str)
+      #  writes the data member QString QQmlMetaTypeData::VersionedUri::uri
+      self.uglySide.call(
+          'ritual_set_16QQmlMetaTypeData12VersionedUri3uri', value,
+      )
+
+    @majorVersion.SET
+    def _setMajorVersion(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8
+      QQmlMetaTypeData::VersionedUri::majorVersion'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('majorVersion', value, int)
+      #  writes the data member quint8
+      #      QQmlMetaTypeData::VersionedUri::majorVersion
+      self.uglySide.call(
+          'ritual_set_16QQmlMetaTypeData12VersionedUri12majorVersion', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -400,6 +687,18 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> VersionedUri:
+      """
+      Gives a new QQmlMetaTypeData::VersionedUri made by Qt's copy
+      constructor: a C++ QQmlMetaTypeData::VersionedUri of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQmlMetaTypeData.VersionedUri(self)
+
+    def __deepcopy__(self, memo: dict) -> VersionedUri:
+      """As '__copy__': C++ copies a QQmlMetaTypeData::VersionedUri whole."""
+      return QQmlMetaTypeData.VersionedUri(self)
 
     @overload(THIS)
     def __eq__(self, b: QQmlMetaTypeData.VersionedUri) -> bool:
@@ -511,6 +810,31 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
           uri, self._valueOf(version),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlMetaTypeData.VersionedUri) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlMetaTypeData::VersionedUri::VersionedUri(const
+      QQmlMetaTypeData::VersionedUri &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlmetatypedata-versioneduri.html#VersionedUri
+
+      Parameters
+      ----------
+
+      other : QQmlMetaTypeData.VersionedUri
+        Passed on as a value: Qt reads the C++
+        QQmlMetaTypeData::VersionedUri, which stays Python's own.
+      """
+      #  QQmlMetaTypeData::VersionedUri::VersionedUri(const
+      #      QQmlMetaTypeData::VersionedUri &other)
+      self._noteCreation(QQmlMetaTypeData.VersionedUri, lambda: Rituals.call(
+          'ritual_ZN16QQmlMetaTypeData12VersionedUriC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -553,12 +877,61 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlMetaTypeData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  types = Field()
+  idToType = Field()
+  metaTypeToValueType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @types.GET
+  def _getTypes(self) -> QList[Type]:
+    """
+    Reads Qt's data member 'QList<QQmlMetaTypeData::Type>
+    QQmlMetaTypeData::types' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlMetaTypeData. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Type> QQmlMetaTypeData::types
+    address = self.uglySide.call('ritual_get_16QQmlMetaTypeData5types')
+    return QList[QQmlMetaTypeData.Type]._cuteInside(address, self)
+
+  @idToType.GET
+  def _getIdToType(self) -> QHash[int, QQmlTypePrivate]:
+    """
+    Reads Qt's data member 'QQmlMetaTypeData::Ids QQmlMetaTypeData::idToType'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlMetaTypeData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Ids QQmlMetaTypeData::idToType
+    address = self.uglySide.call('ritual_get_16QQmlMetaTypeData8idToType')
+    from . import QQmlTypePrivate
+    return QHash[int, QQmlTypePrivate]._cuteInside(address, self)
+
+  @metaTypeToValueType.GET
+  def _getMetaTypeToValueType(self) -> QHash[int, QQmlValueType]:
+    """
+    Reads Qt's data member 'QHash<int, QQmlValueType *>
+    QQmlMetaTypeData::metaTypeToValueType' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlMetaTypeData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QQmlValueType *>
+    #      QQmlMetaTypeData::metaTypeToValueType
+    address = self.uglySide.call(
+        'ritual_get_16QQmlMetaTypeData19metaTypeToValueType',
+    )
+    from . import QQmlValueType
+    return QHash[int, QQmlValueType]._cuteInside(address, self)
 
   @overload(int, QTypeRevision)
   def propertyCacheForVersion(
@@ -640,6 +1013,62 @@ class QQmlMetaTypeData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @types.SET
+  def _setTypes(self, value: QList[Type]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlMetaTypeData::Type>
+    QQmlMetaTypeData::types'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlMetaTypeData.Type](value)
+    if not isinstance(value, QList[QQmlMetaTypeData.Type]):
+      raise TypeException('types', value, QList[QQmlMetaTypeData.Type])
+    #  writes the data member QList<Type> QQmlMetaTypeData::types
+    self.uglySide.call(
+        'ritual_set_16QQmlMetaTypeData5types', self._valueOf(value),
+    )
+
+  @idToType.SET
+  def _setIdToType(self, value: QHash[int, QQmlTypePrivate]) -> None:
+    """
+    Writes Qt's data member 'QQmlMetaTypeData::Ids
+    QQmlMetaTypeData::idToType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlTypePrivate
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QQmlTypePrivate](value)
+    if not isinstance(value, QHash[int, QQmlTypePrivate]):
+      raise TypeException('idToType', value, QHash[int, QQmlTypePrivate])
+    #  writes the data member Ids QQmlMetaTypeData::idToType
+    self.uglySide.call(
+        'ritual_set_16QQmlMetaTypeData8idToType', self._valueOf(value),
+    )
+
+  @metaTypeToValueType.SET
+  def _setMetaTypeToValueType(
+      self,
+      value: QHash[int, QQmlValueType],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QQmlValueType *>
+    QQmlMetaTypeData::metaTypeToValueType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlValueType
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QQmlValueType](value)
+    if not isinstance(value, QHash[int, QQmlValueType]):
+      raise TypeException(
+          'metaTypeToValueType', value, QHash[int, QQmlValueType])
+    #  writes the data member QHash<int, QQmlValueType *>
+    #      QQmlMetaTypeData::metaTypeToValueType
+    self.uglySide.call(
+        'ritual_set_16QQmlMetaTypeData19metaTypeToValueType',
+        self._valueOf(value),
+    )
 
   @overload(int, QTypeRevision, QQmlPropertyCache.ConstPtr)
   def setPropertyCacheForVersion(

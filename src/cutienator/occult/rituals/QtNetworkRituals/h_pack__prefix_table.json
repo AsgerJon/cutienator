@@ -10,6 +10,23 @@
       "address", "unsigned int", "unsigned int"
     ],
     "ritual_ZNK5HPack11PrefixTable4sizeEv": ["unsigned int", "address"],
-    "ritual_ZN5HPack11PrefixTableD1Ev": ["nothing", "address"]
+    "ritual_ZN5HPack11PrefixTableD1Ev": ["nothing", "address"],
+    "ritual_ZN5HPack11PrefixTableC1ERKS0_": ["address", "address"],
+    "ritual_get_5HPack11PrefixTable12prefixLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack11PrefixTable12prefixLength": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack11PrefixTable11indexLength": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_5HPack11PrefixTable11indexLength": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_5HPack11PrefixTable6offset": ["unsigned int", "address"],
+    "ritual_set_5HPack11PrefixTable6offset": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

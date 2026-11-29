@@ -13,3 +13,89 @@ void ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataD1Ev(
     Qt3DAnimation::Animation::ClipEvaluationData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipEvaluationData *ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1Ev() {
+  return new Qt3DAnimation::Animation::ClipEvaluationData();
+}
+
+//  Qt3DAnimation::Animation::ClipEvaluationData::ClipEvaluationData(const
+//      Qt3DAnimation::Animation::ClipEvaluationData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ClipEvaluationData *ritual_ZN13Qt3DAnimation9Animation18ClipEvaluationDataC1ERKS1_(
+    const Qt3DAnimation::Animation::ClipEvaluationData *other) {
+  return new Qt3DAnimation::Animation::ClipEvaluationData(*other);
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::ClipEvaluationData::currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData11currentLoop(
+    Qt3DAnimation::Animation::ClipEvaluationData *self) {
+  return self->currentLoop;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::ClipEvaluationData::currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData11currentLoop(
+    Qt3DAnimation::Animation::ClipEvaluationData *self,
+    int value) {
+  self->currentLoop = value;
+}
+
+//  reads the data member float
+//      Qt3DAnimation::Animation::ClipEvaluationData::normalizedLocalTime
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData19normalizedLocalTime(
+    Qt3DAnimation::Animation::ClipEvaluationData *self) {
+  return self->normalizedLocalTime;
+}
+
+//  writes the data member float
+//      Qt3DAnimation::Animation::ClipEvaluationData::normalizedLocalTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData19normalizedLocalTime(
+    Qt3DAnimation::Animation::ClipEvaluationData *self,
+    float value) {
+  self->normalizedLocalTime = value;
+}
+
+//  reads the data member double
+//      Qt3DAnimation::Animation::ClipEvaluationData::localTime
+extern "C" Q_DECL_EXPORT
+double ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData9localTime(
+    Qt3DAnimation::Animation::ClipEvaluationData *self) {
+  return self->localTime;
+}
+
+//  writes the data member double
+//      Qt3DAnimation::Animation::ClipEvaluationData::localTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData9localTime(
+    Qt3DAnimation::Animation::ClipEvaluationData *self,
+    double value) {
+  self->localTime = value;
+}
+
+//  reads the data member bool
+//      Qt3DAnimation::Animation::ClipEvaluationData::isFinalFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13Qt3DAnimation9Animation18ClipEvaluationData12isFinalFrame(
+    Qt3DAnimation::Animation::ClipEvaluationData *self) {
+  return self->isFinalFrame;
+}
+
+//  writes the data member bool
+//      Qt3DAnimation::Animation::ClipEvaluationData::isFinalFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ClipEvaluationData12isFinalFrame(
+    Qt3DAnimation::Animation::ClipEvaluationData *self,
+    bool value) {
+  self->isFinalFrame = value;
+}

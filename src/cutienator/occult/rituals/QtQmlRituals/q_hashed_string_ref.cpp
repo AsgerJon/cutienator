@@ -282,3 +282,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QHashedStringRef(QList<QHashedStringRef> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QChar * QHashedStringRef::m_data
+extern "C" Q_DECL_EXPORT
+const QChar *ritual_get_16QHashedStringRef6m_data(QHashedStringRef *self) {
+  return self->m_data;
+}
+
+//  writes the data member const QChar * QHashedStringRef::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHashedStringRef6m_data(
+    QHashedStringRef *self,
+    const QChar *value) {
+  self->m_data = value;
+}
+
+//  reads the data member int QHashedStringRef::m_length
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QHashedStringRef8m_length(QHashedStringRef *self) {
+  return self->m_length;
+}
+
+//  writes the data member int QHashedStringRef::m_length
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHashedStringRef8m_length(
+    QHashedStringRef *self,
+    int value) {
+  self->m_length = value;
+}
+
+//  reads the data member quint32 QHashedStringRef::m_hash
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_16QHashedStringRef6m_hash(QHashedStringRef *self) {
+  return self->m_hash;
+}
+
+//  writes the data member quint32 QHashedStringRef::m_hash
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QHashedStringRef6m_hash(
+    QHashedStringRef *self,
+    quint32 value) {
+  self->m_hash = value;
+}

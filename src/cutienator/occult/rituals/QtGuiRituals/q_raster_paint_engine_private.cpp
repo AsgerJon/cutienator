@@ -879,3 +879,169 @@ void ritual_own_ZN25QRasterPaintEnginePrivate18systemStateChangedEv(
     QRasterPaintEnginePrivate *self) {
   self->QRasterPaintEnginePrivate::systemStateChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/6.12.0/QtGui/private/qdrawhelper_p.h>
+
+//  reads the data member QPaintDevice * QRasterPaintEnginePrivate::device
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_25QRasterPaintEnginePrivate6device(
+    QRasterPaintEnginePrivate *self) {
+  return self->device;
+}
+
+//  writes the data member QPaintDevice * QRasterPaintEnginePrivate::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate6device(
+    QRasterPaintEnginePrivate *self,
+    QPaintDevice *value) {
+  self->device = value;
+}
+
+//  reads the data member QRect QRasterPaintEnginePrivate::deviceRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_25QRasterPaintEnginePrivate10deviceRect(
+    QRasterPaintEnginePrivate *self) {
+  return &self->deviceRect;
+}
+
+//  writes the data member QRect QRasterPaintEnginePrivate::deviceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate10deviceRect(
+    QRasterPaintEnginePrivate *self,
+    const QRect *value) {
+  self->deviceRect = *value;
+}
+
+//  reads the data member QRect
+//      QRasterPaintEnginePrivate::deviceRectUnclipped
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_25QRasterPaintEnginePrivate19deviceRectUnclipped(
+    QRasterPaintEnginePrivate *self) {
+  return &self->deviceRectUnclipped;
+}
+
+//  writes the data member QRect
+//      QRasterPaintEnginePrivate::deviceRectUnclipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate19deviceRectUnclipped(
+    QRasterPaintEnginePrivate *self,
+    const QRect *value) {
+  self->deviceRectUnclipped = *value;
+}
+
+//  reads the data member QSpanData QRasterPaintEnginePrivate::image_filler
+extern "C" Q_DECL_EXPORT
+QSpanData *ritual_get_25QRasterPaintEnginePrivate12image_filler(
+    QRasterPaintEnginePrivate *self) {
+  return &self->image_filler;
+}
+
+//  writes the data member QSpanData QRasterPaintEnginePrivate::image_filler
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate12image_filler(
+    QRasterPaintEnginePrivate *self,
+    const QSpanData *value) {
+  self->image_filler = *value;
+}
+
+//  reads the data member QSpanData
+//      QRasterPaintEnginePrivate::image_filler_xform
+extern "C" Q_DECL_EXPORT
+QSpanData *ritual_get_25QRasterPaintEnginePrivate18image_filler_xform(
+    QRasterPaintEnginePrivate *self) {
+  return &self->image_filler_xform;
+}
+
+//  writes the data member QSpanData
+//      QRasterPaintEnginePrivate::image_filler_xform
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate18image_filler_xform(
+    QRasterPaintEnginePrivate *self,
+    const QSpanData *value) {
+  self->image_filler_xform = *value;
+}
+
+//  reads the data member QSpanData
+//      QRasterPaintEnginePrivate::solid_color_filler
+extern "C" Q_DECL_EXPORT
+QSpanData *ritual_get_25QRasterPaintEnginePrivate18solid_color_filler(
+    QRasterPaintEnginePrivate *self) {
+  return &self->solid_color_filler;
+}
+
+//  writes the data member QSpanData
+//      QRasterPaintEnginePrivate::solid_color_filler
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate18solid_color_filler(
+    QRasterPaintEnginePrivate *self,
+    const QSpanData *value) {
+  self->solid_color_filler = *value;
+}
+
+//  reads the data member QFontEngine::GlyphFormat
+//      QRasterPaintEnginePrivate::glyphCacheFormat
+extern "C" Q_DECL_EXPORT
+QFontEngine::GlyphFormat ritual_get_25QRasterPaintEnginePrivate16glyphCacheFormat(
+    QRasterPaintEnginePrivate *self) {
+  return self->glyphCacheFormat;
+}
+
+//  writes the data member QFontEngine::GlyphFormat
+//      QRasterPaintEnginePrivate::glyphCacheFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate16glyphCacheFormat(
+    QRasterPaintEnginePrivate *self,
+    QFontEngine::GlyphFormat value) {
+  self->glyphCacheFormat = value;
+}
+
+//  reads the data member int QRasterPaintEnginePrivate::deviceDepth
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QRasterPaintEnginePrivate11deviceDepth(
+    QRasterPaintEnginePrivate *self) {
+  return self->deviceDepth;
+}
+
+//  writes the data member int QRasterPaintEnginePrivate::deviceDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate11deviceDepth(
+    QRasterPaintEnginePrivate *self,
+    int value) {
+  self->deviceDepth = value;
+}
+
+//  reads the data member uint QRasterPaintEnginePrivate::mono_surface
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QRasterPaintEnginePrivate12mono_surface(
+    QRasterPaintEnginePrivate *self) {
+  return self->mono_surface;
+}
+
+//  writes the data member uint QRasterPaintEnginePrivate::mono_surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate12mono_surface(
+    QRasterPaintEnginePrivate *self,
+    uint value) {
+  self->mono_surface = value;
+}
+
+//  reads the data member uint
+//      QRasterPaintEnginePrivate::outlinemapper_xform_dirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QRasterPaintEnginePrivate25outlinemapper_xform_dirty(
+    QRasterPaintEnginePrivate *self) {
+  return self->outlinemapper_xform_dirty;
+}
+
+//  writes the data member uint
+//      QRasterPaintEnginePrivate::outlinemapper_xform_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRasterPaintEnginePrivate25outlinemapper_xform_dirty(
+    QRasterPaintEnginePrivate *self,
+    uint value) {
+  self->outlinemapper_xform_dirty = value;
+}

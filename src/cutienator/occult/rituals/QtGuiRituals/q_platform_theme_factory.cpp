@@ -33,3 +33,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QPlatformThemeFactoryD1Ev(QPlatformThemeFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlatformThemeFactory::QPlatformThemeFactory()
+extern "C" Q_DECL_EXPORT
+QPlatformThemeFactory *ritual_ZN21QPlatformThemeFactoryC1Ev() {
+  return new QPlatformThemeFactory();
+}
+
+//  QPlatformThemeFactory::QPlatformThemeFactory(const QPlatformThemeFactory
+//      &other)
+extern "C" Q_DECL_EXPORT
+QPlatformThemeFactory *ritual_ZN21QPlatformThemeFactoryC1ERKS_(
+    const QPlatformThemeFactory *other) {
+  return new QPlatformThemeFactory(*other);
+}

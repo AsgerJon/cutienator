@@ -18,12 +18,13 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from ..QtGui import QAbstractTextDocumentLayout, QClipboard, QInputControl
 from ..QtGui import QTextCursor, QTextDocument
+from . import QTextEdit
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject, QMimeData, QPointF, QRectF
   from ..QtCore import QRegularExpression, QSizeF, QTimerEvent, QUrl
@@ -69,7 +70,7 @@ class QWidgetTextControl(QInputControl):
   -----------
 
   Every function of Qt's QWidgetTextControl that has a ritual and that Python
-  can call so far, 98 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 100 names in all: 'metaObject', 'tr', 'd_func',
   'setDocument', 'document', 'setTextCursor', 'textCursor',
   'setTextInteractionFlags', 'textInteractionFlags',
   'mergeCurrentCharFormat', 'setCurrentCharFormat', 'currentCharFormat',
@@ -78,21 +79,22 @@ class QWidgetTextControl(QInputControl):
   'cursorRect', 'selectionRect', 'anchorAt', 'anchorPosition',
   'anchorAtCursor', 'blockWithMarkerAt', 'overwriteMode', 'setOverwriteMode',
   'cursorWidth', 'setCursorWidth', 'acceptRichText', 'setAcceptRichText',
-  'setTextWidth', 'textWidth', 'size', 'setOpenExternalLinks',
-  'openExternalLinks', 'setIgnoreUnusedNavigationEvents',
-  'ignoreUnusedNavigationEvents', 'moveCursor', 'canPaste',
-  'setCursorIsFocusIndicator', 'cursorIsFocusIndicator', 'setDragEnabled',
-  'isDragEnabled', 'isWordSelectionEnabled', 'setWordSelectionEnabled',
-  'isPreediting', 'print', 'hitTest', 'blockBoundingRect', 'getPaintContext',
-  'setPlainText', 'setMarkdown', 'setHtml', 'cut', 'copy', 'paste', 'undo',
-  'redo', 'clear', 'selectAll', 'insertPlainText', 'insertHtml', 'append',
-  'appendHtml', 'appendPlainText', 'adjustSize', 'textChanged',
-  'undoAvailable', 'redoAvailable', 'currentCharFormatChanged',
-  'copyAvailable', 'selectionChanged', 'cursorPositionChanged',
-  'updateRequest', 'documentSizeChanged', 'blockCountChanged',
-  'visibilityRequest', 'microFocusChanged', 'linkActivated', 'linkHovered',
-  'blockMarkerHovered', 'modificationChanged', 'palette', 'setPalette',
-  'processEvent', 'drawContents', 'setFocus', 'inputMethodQuery',
+  'setExtraSelections', 'extraSelections', 'setTextWidth', 'textWidth',
+  'size', 'setOpenExternalLinks', 'openExternalLinks',
+  'setIgnoreUnusedNavigationEvents', 'ignoreUnusedNavigationEvents',
+  'moveCursor', 'canPaste', 'setCursorIsFocusIndicator',
+  'cursorIsFocusIndicator', 'setDragEnabled', 'isDragEnabled',
+  'isWordSelectionEnabled', 'setWordSelectionEnabled', 'isPreediting',
+  'print', 'hitTest', 'blockBoundingRect', 'getPaintContext', 'setPlainText',
+  'setMarkdown', 'setHtml', 'cut', 'copy', 'paste', 'undo', 'redo', 'clear',
+  'selectAll', 'insertPlainText', 'insertHtml', 'append', 'appendHtml',
+  'appendPlainText', 'adjustSize', 'textChanged', 'undoAvailable',
+  'redoAvailable', 'currentCharFormatChanged', 'copyAvailable',
+  'selectionChanged', 'cursorPositionChanged', 'updateRequest',
+  'documentSizeChanged', 'blockCountChanged', 'visibilityRequest',
+  'microFocusChanged', 'linkActivated', 'linkHovered', 'blockMarkerHovered',
+  'modificationChanged', 'palette', 'setPalette', 'processEvent',
+  'drawContents', 'setFocus', 'inputMethodQuery',
   'createMimeDataFromSelection', 'canInsertFromMimeData',
   'insertFromMimeData', 'setFocusToAnchor', 'setFocusToNextOrPreviousAnchor',
   'findNextPrevAnchor', 'timerEvent', 'event'. It can be made from Python, in
@@ -110,12 +112,6 @@ class QWidgetTextControl(QInputControl):
     *QWidgetTextControl::d_func()' takes.
   - Qt's 'QWidgetTextControl::~QWidgetTextControl()': the destructor: Python
     never removes a C++ QWidgetTextControl.
-  - Qt's 'void QWidgetTextControl::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': names
-    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
-  - Qt's 'QList<QTextEdit::ExtraSelection>
-    QWidgetTextControl::extraSelections() const': gives a type Python has no
-    way to take yet.
 
   What has no ritual
   ------------------
@@ -136,9 +132,6 @@ class QWidgetTextControl(QInputControl):
   - Qt tells when it has removed the C++ QWidgetTextControl. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QWidgetTextControl that has no cute function yet,
-    'extraSelections', 'setExtraSelections', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,6 +723,27 @@ class QWidgetTextControl(QInputControl):
         'ritual_ZNK18QWidgetTextControl14acceptRichTextEv',
     )
 
+  def extraSelections(self) -> QList[QTextEdit.ExtraSelection]:
+    """
+    Calls Qt's 'QList<QTextEdit::ExtraSelection>
+    QWidgetTextControl::extraSelections() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgettextcontrol.html#extraSelections
+
+    Returns
+    -------
+
+    QList[QTextEdit.ExtraSelection]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QTextEdit::ExtraSelection> QWidgetTextControl::extraSelections()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK18QWidgetTextControl15extraSelectionsEv',
+    )
+    return QList[QTextEdit.ExtraSelection]._cuteOwning(address)
+
   def textWidth(self) -> float:
     """
     Calls Qt's 'qreal QWidgetTextControl::textWidth() const'.
@@ -1201,6 +1215,34 @@ class QWidgetTextControl(QInputControl):
     #  void QWidgetTextControl::setAcceptRichText(bool accept)
     self.uglySide.call(
         'ritual_ZN18QWidgetTextControl17setAcceptRichTextEb', accept,
+    )
+
+  @overload(QList[QTextEdit.ExtraSelection])
+  def setExtraSelections(
+      self,
+      selections: QList[QTextEdit.ExtraSelection],
+  ) -> None:
+    """
+    Calls Qt's 'void QWidgetTextControl::setExtraSelections(const
+    QList<QTextEdit::ExtraSelection> &selections)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgettextcontrol.html#setExtraSelections
+
+    Parameters
+    ----------
+
+    selections : QList[QTextEdit.ExtraSelection]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QWidgetTextControl::setExtraSelections(const
+    #      QList<QTextEdit::ExtraSelection> &selections)
+    self.uglySide.call(
+        'ritual_ZN18QWidgetTextControl18setExtraSelectionsERK5QListIN9QText'
+        'Edit14ExtraSelectionEE',
+        self._valueOf(selections),
     )
 
   @overload(float)
@@ -2559,29 +2601,3 @@ class QWidgetTextControl(QInputControl):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN18QWidgetTextControl5eventEP6QEvent'
     return self.uglySide.call(ritual, self._addressOf(e))
-
-  @staticmethod
-  def extraSelections(*__, **_) -> Never:
-    """
-    Qt's 'QList<QTextEdit::ExtraSelection>
-    QWidgetTextControl::extraSelections() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetTextControl.extraSelections' has no cute function yet. "
-        "Qt's 'QList<QTextEdit::ExtraSelection> "
-        "QWidgetTextControl::extraSelections() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def setExtraSelections(*__, **_) -> Never:
-    """
-    Qt's 'void QWidgetTextControl::setExtraSelections(const
-    QList<QTextEdit::ExtraSelection> &selections)': names
-    'QList<QTextEdit::ExtraSelection>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QWidgetTextControl.setExtraSelections' has no cute function yet. "
-        "Qt's 'void QWidgetTextControl::setExtraSelections(const "
-        "QList<QTextEdit::ExtraSelection> &selections)': names "
-        "'QList<QTextEdit::ExtraSelection>', which has no cute class yet.")

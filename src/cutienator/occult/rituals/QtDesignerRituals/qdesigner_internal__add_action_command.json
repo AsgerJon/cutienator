@@ -22,6 +22,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal16AddActionCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal16AddActionCommand8m_action": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16AddActionCommand8m_action": [
+      "nothing", "address", "address"
     ]
   }
 }

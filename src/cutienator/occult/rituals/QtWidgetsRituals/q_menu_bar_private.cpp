@@ -1851,3 +1851,203 @@ bool ritual_take_QMenuBarPrivate(
 
 #endif  // QT_CONFIG(menubar)
 #endif  // QT_CONFIG(menubar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menubar)
+#if QT_CONFIG(menubar)
+#include <QtGui/qaction.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member uint QMenuBarPrivate::itemsDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate10itemsDirty(QMenuBarPrivate *self) {
+  return self->itemsDirty;
+}
+
+//  writes the data member uint QMenuBarPrivate::itemsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate10itemsDirty(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->itemsDirty = value;
+}
+
+//  reads the data member QList<int> QMenuBarPrivate::shortcutIndexMap
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_15QMenuBarPrivate16shortcutIndexMap(
+    QMenuBarPrivate *self) {
+  return &self->shortcutIndexMap;
+}
+
+//  writes the data member QList<int> QMenuBarPrivate::shortcutIndexMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate16shortcutIndexMap(
+    QMenuBarPrivate *self,
+    const QList<int> *value) {
+  self->shortcutIndexMap = *value;
+}
+
+//  reads the data member QList<QRect> QMenuBarPrivate::actionRects
+extern "C" Q_DECL_EXPORT
+QList<QRect> *ritual_get_15QMenuBarPrivate11actionRects(
+    QMenuBarPrivate *self) {
+  return &self->actionRects;
+}
+
+//  writes the data member QList<QRect> QMenuBarPrivate::actionRects
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate11actionRects(
+    QMenuBarPrivate *self,
+    const QList<QRect> *value) {
+  self->actionRects = *value;
+}
+
+//  reads the data member uint QMenuBarPrivate::mouseDown
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate9mouseDown(QMenuBarPrivate *self) {
+  return self->mouseDown;
+}
+
+//  writes the data member uint QMenuBarPrivate::mouseDown
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate9mouseDown(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->mouseDown = value;
+}
+
+//  reads the data member uint QMenuBarPrivate::closePopupMode
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate14closePopupMode(QMenuBarPrivate *self) {
+  return self->closePopupMode;
+}
+
+//  writes the data member uint QMenuBarPrivate::closePopupMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate14closePopupMode(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->closePopupMode = value;
+}
+
+//  reads the data member uint QMenuBarPrivate::defaultPopDown
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate14defaultPopDown(QMenuBarPrivate *self) {
+  return self->defaultPopDown;
+}
+
+//  writes the data member uint QMenuBarPrivate::defaultPopDown
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate14defaultPopDown(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->defaultPopDown = value;
+}
+
+//  reads the data member uint QMenuBarPrivate::popupState
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate10popupState(QMenuBarPrivate *self) {
+  return self->popupState;
+}
+
+//  writes the data member uint QMenuBarPrivate::popupState
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate10popupState(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->popupState = value;
+}
+
+//  reads the data member uint QMenuBarPrivate::keyboardState
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate13keyboardState(QMenuBarPrivate *self) {
+  return self->keyboardState;
+}
+
+//  writes the data member uint QMenuBarPrivate::keyboardState
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate13keyboardState(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->keyboardState = value;
+}
+
+//  reads the data member uint QMenuBarPrivate::altPressed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15QMenuBarPrivate10altPressed(QMenuBarPrivate *self) {
+  return self->altPressed;
+}
+
+//  writes the data member uint QMenuBarPrivate::altPressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate10altPressed(
+    QMenuBarPrivate *self,
+    uint value) {
+  self->altPressed = value;
+}
+
+//  reads the data member QMenuBarExtension * QMenuBarPrivate::extension
+extern "C" Q_DECL_EXPORT
+QMenuBarExtension *ritual_get_15QMenuBarPrivate9extension(
+    QMenuBarPrivate *self) {
+  return self->extension;
+}
+
+//  writes the data member QMenuBarExtension * QMenuBarPrivate::extension
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate9extension(
+    QMenuBarPrivate *self,
+    QMenuBarExtension *value) {
+  self->extension = value;
+}
+
+//  reads the data member bool QMenuBarPrivate::doChildEffects
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QMenuBarPrivate14doChildEffects(QMenuBarPrivate *self) {
+  return self->doChildEffects;
+}
+
+//  writes the data member bool QMenuBarPrivate::doChildEffects
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate14doChildEffects(
+    QMenuBarPrivate *self,
+    bool value) {
+  self->doChildEffects = value;
+}
+
+//  reads the data member QList<QAction *> QMenuBarPrivate::hiddenActions
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_get_15QMenuBarPrivate13hiddenActions(
+    QMenuBarPrivate *self) {
+  return &self->hiddenActions;
+}
+
+//  writes the data member QList<QAction *> QMenuBarPrivate::hiddenActions
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate13hiddenActions(
+    QMenuBarPrivate *self,
+    const QList<QAction *> *value) {
+  self->hiddenActions = *value;
+}
+
+//  reads the data member QPlatformMenuBar * QMenuBarPrivate::platformMenuBar
+extern "C" Q_DECL_EXPORT
+QPlatformMenuBar *ritual_get_15QMenuBarPrivate15platformMenuBar(
+    QMenuBarPrivate *self) {
+  return self->platformMenuBar;
+}
+
+//  writes the data member QPlatformMenuBar *
+//      QMenuBarPrivate::platformMenuBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QMenuBarPrivate15platformMenuBar(
+    QMenuBarPrivate *self,
+    QPlatformMenuBar *value) {
+  self->platformMenuBar = value;
+}
+
+#endif  // QT_CONFIG(menubar)
+#endif  // QT_CONFIG(menubar)

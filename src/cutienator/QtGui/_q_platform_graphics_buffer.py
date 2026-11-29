@@ -11,7 +11,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QPlatformGraphicsBuffer(QObject):
   Python can call so far, 14 names in all: 'metaObject', 'tr', 'isLocked',
   'lock', 'unlock', 'bindToTexture', 'bytesPerLine', 'byteCount', 'origin',
   'size', 'format', 'unlocked', 'doLock', 'doUnlock'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformGraphicsBuffer that Python can read are attributes, 3 in all:
+  'm_size', 'm_format', 'm_lock_access'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -231,12 +235,62 @@ class QPlatformGraphicsBuffer(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformGraphicsBuffer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_size = Field()
+  m_format = Field()
+  m_lock_access = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QPlatformGraphicsBuffer::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPlatformGraphicsBuffer. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QPlatformGraphicsBuffer::m_size
+    address = self.uglySide.call(
+        'ritual_get_23QPlatformGraphicsBuffer6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> QPixelFormat:
+    """
+    Reads Qt's data member 'QPixelFormat QPlatformGraphicsBuffer::m_format'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformGraphicsBuffer. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPixelFormat QPlatformGraphicsBuffer::m_format
+    address = self.uglySide.call(
+        'ritual_get_23QPlatformGraphicsBuffer8m_format',
+    )
+    from . import QPixelFormat
+    return QPixelFormat._cuteInside(address, self)
+
+  @m_lock_access.GET
+  def _getM_lock_access(self) -> AccessTypes:
+    """
+    Reads Qt's data member 'QPlatformGraphicsBuffer::AccessTypes
+    QPlatformGraphicsBuffer::m_lock_access'.
+    """
+    #  reads the data member AccessTypes
+    #      QPlatformGraphicsBuffer::m_lock_access
+    return QPlatformGraphicsBuffer.AccessTypes(self.uglySide.call(
+        'ritual_get_23QPlatformGraphicsBuffer13m_lock_access',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -392,6 +446,51 @@ class QPlatformGraphicsBuffer(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QPlatformGraphicsBuffer::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QPlatformGraphicsBuffer::m_size
+    self.uglySide.call(
+        'ritual_set_23QPlatformGraphicsBuffer6m_size', self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: QPixelFormat) -> None:
+    """
+    Writes Qt's data member 'QPixelFormat QPlatformGraphicsBuffer::m_format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPixelFormat
+    if not isinstance(value, QPixelFormat):
+      raise TypeException('m_format', value, QPixelFormat)
+    #  writes the data member QPixelFormat QPlatformGraphicsBuffer::m_format
+    self.uglySide.call(
+        'ritual_set_23QPlatformGraphicsBuffer8m_format',
+        self._valueOf(value),
+    )
+
+  @m_lock_access.SET
+  def _setM_lock_access(self, value: AccessTypes) -> None:
+    """
+    Writes Qt's data member 'QPlatformGraphicsBuffer::AccessTypes
+    QPlatformGraphicsBuffer::m_lock_access'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformGraphicsBuffer.AccessTypes):
+      raise TypeException(
+          'm_lock_access', value, QPlatformGraphicsBuffer.AccessTypes)
+    #  writes the data member AccessTypes
+    #      QPlatformGraphicsBuffer::m_lock_access
+    self.uglySide.call(
+        'ritual_set_23QPlatformGraphicsBuffer13m_lock_access', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

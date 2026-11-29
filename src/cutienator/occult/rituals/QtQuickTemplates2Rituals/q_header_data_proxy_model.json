@@ -92,6 +92,16 @@
     ],
     "ritual_drop_QHeaderDataProxyModel__QPointer_QAbstractItemModel": [
       "nothing", "address"
+    ],
+    "ritual_get_21QHeaderDataProxyModel12m_headerView": [
+      "address", "address"
+    ],
+    "ritual_set_21QHeaderDataProxyModel12m_headerView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QHeaderDataProxyModel13m_orientation": ["int", "address"],
+    "ritual_set_21QHeaderDataProxyModel13m_orientation": [
+      "nothing", "address", "int"
     ]
   }
 }

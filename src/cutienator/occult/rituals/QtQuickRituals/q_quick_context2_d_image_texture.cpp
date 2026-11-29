@@ -807,3 +807,44 @@ QSGTexture *ritual_own_ZN27QQuickContext2DImageTexture19textureForNextFrameEP10Q
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+#include <QtGui/qimage.h>
+
+//  reads the data member QImage QQuickContext2DImageTexture::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_27QQuickContext2DImageTexture7m_image(
+    QQuickContext2DImageTexture *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage QQuickContext2DImageTexture::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickContext2DImageTexture7m_image(
+    QQuickContext2DImageTexture *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QImage QQuickContext2DImageTexture::m_displayImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_27QQuickContext2DImageTexture14m_displayImage(
+    QQuickContext2DImageTexture *self) {
+  return &self->m_displayImage;
+}
+
+//  writes the data member QImage QQuickContext2DImageTexture::m_displayImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickContext2DImageTexture14m_displayImage(
+    QQuickContext2DImageTexture *self,
+    const QImage *value) {
+  self->m_displayImage = *value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

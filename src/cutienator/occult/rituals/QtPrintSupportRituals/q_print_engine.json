@@ -18,6 +18,7 @@
       "int", "address", "int"
     ],
     "ritual_ZNK12QPrintEngine12printerStateEv": ["int", "address"],
-    "ritual_take_QPrintEngine": ["bool", "address", "chars", "address"]
+    "ritual_take_QPrintEngine": ["bool", "address", "chars", "address"],
+    "ritual_ZN12QPrintEngineC1Ev": ["address"]
   }
 }

@@ -10,6 +10,21 @@
     "ritual_ZN31QWebEngineGlobalSettingsPrivate25configureStubHostResolverEv": [
       "nothing", "address"
     ],
-    "ritual_ZN31QWebEngineGlobalSettingsPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN31QWebEngineGlobalSettingsPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN31QWebEngineGlobalSettingsPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_31QWebEngineGlobalSettingsPrivate7dnsMode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_31QWebEngineGlobalSettingsPrivate7dnsMode": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_31QWebEngineGlobalSettingsPrivate24insecureDnsClientEnabled": [
+      "bool", "address"
+    ],
+    "ritual_get_31QWebEngineGlobalSettingsPrivate33additionalInsecureDnsTypesEnabled": [
+      "bool", "address"
+    ]
   }
 }

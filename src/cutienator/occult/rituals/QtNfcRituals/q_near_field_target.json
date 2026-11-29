@@ -52,6 +52,8 @@
     "ritual_ZN16QNearFieldTargetC1EP23QNearFieldTargetPrivateP7QObject": [
       "address", "address", "address"
     ],
-    "ritual_take_QNearFieldTarget": ["bool", "address", "chars", "address"]
+    "ritual_take_QNearFieldTarget": ["bool", "address", "chars", "address"],
+    "ritual_get_16QNearFieldTarget5d_ptr": ["address", "address"],
+    "ritual_set_16QNearFieldTarget5d_ptr": ["nothing", "address", "address"]
   }
 }

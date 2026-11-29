@@ -5,6 +5,71 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN18QShaderDescription12StorageBlockD1Ev": ["nothing", "address"]
+    "ritual_ZN18QShaderDescription12StorageBlockD1Ev": ["nothing", "address"],
+    "ritual_ZN18QShaderDescription12StorageBlockC1Ev": ["address"],
+    "ritual_ZN18QShaderDescription12StorageBlockC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock9blockName": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock9blockName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock12instanceName": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock12instanceName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock9knownSize": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock9knownSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock7binding": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock7binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock13descriptorSet": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock13descriptorSet": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock7members": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock7members": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock18runtimeArrayStride": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock18runtimeArrayStride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription12StorageBlock14qualifierFlags": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription12StorageBlock14qualifierFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QShaderDescription__StorageBlock": ["address"],
+    "ritual_list_add_QShaderDescription__StorageBlock": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QShaderDescription__StorageBlock": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QShaderDescription__StorageBlock": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QShaderDescription__StorageBlock": [
+      "nothing", "address"
+    ]
   }
 }

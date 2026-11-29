@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQml import QQmlComponent
 from . import QQmlAbstractDelegateComponent
 
@@ -51,8 +54,10 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
 
   Every function of Qt's QQmlDelegateChooser that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr', 'role',
-  'setRole', 'delegate', 'roleChanged'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setRole', 'delegate', 'roleChanged'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQmlDelegateChooser that Python
+  can read are attributes, 2 in all: 'm_role', 'm_choices'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,7 +96,7 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  2 of the 18 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -184,12 +189,43 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateChooser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_role = Field()
+  m_choices = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_role.GET
+  def _getM_role(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlDelegateChooser::m_role'.
+    """
+    #  reads the data member QString QQmlDelegateChooser::m_role
+    return self.uglySide.call('ritual_get_19QQmlDelegateChooser6m_role')
+
+  @m_choices.GET
+  def _getM_choices(self) -> QList[QQmlDelegateChoice]:
+    """
+    Reads Qt's data member 'QList<QQmlDelegateChoice *>
+    QQmlDelegateChooser::m_choices' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlDelegateChooser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlDelegateChoice *>
+    #      QQmlDelegateChooser::m_choices
+    address = self.uglySide.call(
+        'ritual_get_19QQmlDelegateChooser9m_choices',
+    )
+    from . import QQmlDelegateChoice
+    return QList[QQmlDelegateChoice]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -279,6 +315,35 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_role.SET
+  def _setM_role(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlDelegateChooser::m_role'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_role', value, str)
+    #  writes the data member QString QQmlDelegateChooser::m_role
+    self.uglySide.call('ritual_set_19QQmlDelegateChooser6m_role', value)
+
+  @m_choices.SET
+  def _setM_choices(self, value: QList[QQmlDelegateChoice]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlDelegateChoice *>
+    QQmlDelegateChooser::m_choices'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlDelegateChoice
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlDelegateChoice](value)
+    if not isinstance(value, QList[QQmlDelegateChoice]):
+      raise TypeException('m_choices', value, QList[QQmlDelegateChoice])
+    #  writes the data member QList<QQmlDelegateChoice *>
+    #      QQmlDelegateChooser::m_choices
+    self.uglySide.call(
+        'ritual_set_19QQmlDelegateChooser9m_choices', self._valueOf(value),
+    )
+
   @overload(str)
   def setRole(self, role: str) -> None:
     """
@@ -308,6 +373,21 @@ class QQmlDelegateChooser(QQmlAbstractDelegateComponent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDelegateChooser::QQmlDelegateChooser()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldelegatechooser.html#QQmlDelegateChooser
+    """
+    #  QQmlDelegateChooser::QQmlDelegateChooser()
+    self._noteCreation(QQmlDelegateChooser, lambda: Rituals.call(
+        'ritual_ZN19QQmlDelegateChooserC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

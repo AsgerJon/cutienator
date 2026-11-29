@@ -121,3 +121,49 @@ void ritual_own_ZN10Qt3DRender22TextureDownloadRequest11onCompletedEv(
     Qt3DRender::TextureDownloadRequest *self) {
   self->Qt3DRender::TextureDownloadRequest::onCompleted();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::TextureDownloadRequest::TextureDownloadRequest(const
+//      Qt3DRender::TextureDownloadRequest &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::TextureDownloadRequest *ritual_ZN10Qt3DRender22TextureDownloadRequestC1ERKS0_(
+    const Qt3DRender::TextureDownloadRequest *other) {
+  return new Qt3DRender::TextureDownloadRequest(*other);
+}
+
+//  reads the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::TextureDownloadRequest::m_engine
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_10Qt3DRender22TextureDownloadRequest8m_engine(
+    Qt3DRender::TextureDownloadRequest *self) {
+  return self->m_engine;
+}
+
+//  writes the data member Qt3DCore::QAspectEngine *
+//      Qt3DRender::TextureDownloadRequest::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22TextureDownloadRequest8m_engine(
+    Qt3DRender::TextureDownloadRequest *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_engine = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::TextureDownloadRequest::m_texNodeId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender22TextureDownloadRequest11m_texNodeId(
+    Qt3DRender::TextureDownloadRequest *self) {
+  return &self->m_texNodeId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::TextureDownloadRequest::m_texNodeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender22TextureDownloadRequest11m_texNodeId(
+    Qt3DRender::TextureDownloadRequest *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_texNodeId = *value;
+}

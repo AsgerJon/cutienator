@@ -19,6 +19,10 @@
     "ritual_ZN20QQmlCameraPermission7requestEv": ["nothing", "address"],
     "ritual_take_QQmlCameraPermission": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QQmlCameraPermission12m_permission": ["address", "address"],
+    "ritual_set_20QQmlCameraPermission12m_permission": [
+      "nothing", "address", "address"
     ]
   }
 }

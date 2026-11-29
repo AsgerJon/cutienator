@@ -349,3 +349,22 @@ bool ritual_take_QQmlGadgetPtrWrapper(
     void *call) {
   return static_cast<CuteQQmlGadgetPtrWrapper *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QQmlGadgetPtrWrapper::m_gadgetPtr
+extern "C" Q_DECL_EXPORT
+void *ritual_get_20QQmlGadgetPtrWrapper11m_gadgetPtr(
+    QQmlGadgetPtrWrapper *self) {
+  return self->m_gadgetPtr;
+}
+
+//  writes the data member void * QQmlGadgetPtrWrapper::m_gadgetPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlGadgetPtrWrapper11m_gadgetPtr(
+    QQmlGadgetPtrWrapper *self,
+    void *value) {
+  self->m_gadgetPtr = value;
+}

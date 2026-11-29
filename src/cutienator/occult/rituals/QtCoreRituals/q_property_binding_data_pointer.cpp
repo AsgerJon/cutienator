@@ -118,3 +118,38 @@ QPropertyBindingDataPointer * ritual_ZN27QPropertyBindingDataPointer3getI8QVaria
   return new QPropertyBindingDataPointer(
       QPropertyBindingDataPointer::get<QVariant>(*property));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPropertyBindingDataPointer::QPropertyBindingDataPointer()
+extern "C" Q_DECL_EXPORT
+QPropertyBindingDataPointer *ritual_ZN27QPropertyBindingDataPointerC1Ev() {
+  return new QPropertyBindingDataPointer();
+}
+
+//  QPropertyBindingDataPointer::QPropertyBindingDataPointer(const
+//      QPropertyBindingDataPointer &other)
+extern "C" Q_DECL_EXPORT
+QPropertyBindingDataPointer *ritual_ZN27QPropertyBindingDataPointerC1ERKS_(
+    const QPropertyBindingDataPointer *other) {
+  return new QPropertyBindingDataPointer(*other);
+}
+
+//  reads the data member const QtPrivate::QPropertyBindingData *
+//      QPropertyBindingDataPointer::ptr
+extern "C" Q_DECL_EXPORT
+const QtPrivate::QPropertyBindingData *ritual_get_27QPropertyBindingDataPointer3ptr(
+    QPropertyBindingDataPointer *self) {
+  return self->ptr;
+}
+
+//  writes the data member const QtPrivate::QPropertyBindingData *
+//      QPropertyBindingDataPointer::ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QPropertyBindingDataPointer3ptr(
+    QPropertyBindingDataPointer *self,
+    const QtPrivate::QPropertyBindingData *value) {
+  self->ptr = value;
+}

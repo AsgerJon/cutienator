@@ -7,6 +7,72 @@
   "sigils": {
     "ritual_ZN24QOpenGL2PaintEngineStateC1ERKS_": ["address", "address"],
     "ritual_ZN24QOpenGL2PaintEngineStateC1Ev": ["address"],
-    "ritual_ZN24QOpenGL2PaintEngineStateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QOpenGL2PaintEngineStateD1Ev": ["nothing", "address"],
+    "ritual_get_24QOpenGL2PaintEngineState5isNew": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState5isNew": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState20needsClipBufferClear": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState20needsClipBufferClear": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState15clipTestEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState15clipTestEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState14canRestoreClip": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState14canRestoreClip": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState13matrixChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState13matrixChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState22compositionModeChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState22compositionModeChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState14opacityChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState14opacityChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState18renderHintsChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState18renderHintsChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState11clipChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState11clipChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState11currentClip": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState11currentClip": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QOpenGL2PaintEngineState13rectangleClip": [
+      "address", "address"
+    ],
+    "ritual_set_24QOpenGL2PaintEngineState13rectangleClip": [
+      "nothing", "address", "address"
+    ]
   }
 }

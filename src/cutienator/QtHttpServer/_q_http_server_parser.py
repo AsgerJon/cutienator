@@ -15,12 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QHttpServerResponder
+from . import QHttpServerRequest, QHttpServerResponder
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -59,8 +62,14 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   can call so far, 11 names in all: 'parseRequestLine', 'sendContinue',
   'readBodyFast', 'readRequestBodyRaw', 'getChunkSize', 'sendError',
   'isUrlSizeAllowed', 'clear', 'contentLength', 'headerField',
-  'getClientIpAddressAndPort'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'getClientIpAddressAndPort'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QHttpServerParser that Python can read
+  are attributes, 23 in all: 'port', 'headerParser', 'remoteAddress',
+  'remotePort', 'localAddress', 'localPort', 'filter', 'url', 'method',
+  'headers', 'body', 'handling', 'bodyLength', 'contentRead',
+  'chunkedTransferEncoding', 'lastChunkRead', 'currentChunkRead',
+  'currentChunkSize', 'upgrade', 'majorVersion', 'minorVersion', 'fragment',
+  'bodyBuffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +80,7 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 18 functions Qt declares: 4 Qt's library has no name for it, and
+  5 of the 19 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 1 leans on
   'QHttpServerParser.
 
@@ -131,12 +140,288 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpServerParser, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  port = Field()
+  headerParser = Field()
+  remoteAddress = Field()
+  remotePort = Field()
+  localAddress = Field()
+  localPort = Field()
+  filter = Field()
+  url = Field()
+  method = Field()
+  headers = Field()
+  body = Field()
+  handling = Field()
+  bodyLength = Field()
+  contentRead = Field()
+  chunkedTransferEncoding = Field()
+  lastChunkRead = Field()
+  currentChunkRead = Field()
+  currentChunkSize = Field()
+  upgrade = Field()
+  majorVersion = Field()
+  minorVersion = Field()
+  fragment = Field()
+  bodyBuffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @port.GET
+  def _getPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QHttpServerParser::port'.
+    """
+    #  reads the data member quint16 QHttpServerParser::port
+    return self.uglySide.call('ritual_get_17QHttpServerParser4port')
+
+  @headerParser.GET
+  def _getHeaderParser(self) -> QHttpHeaderParser:
+    """
+    Reads Qt's data member 'QHttpHeaderParser
+    QHttpServerParser::headerParser' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QHttpServerParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpHeaderParser
+    #      QHttpServerParser::headerParser
+    address = self.uglySide.call(
+        'ritual_get_17QHttpServerParser12headerParser',
+    )
+    from ..QtNetwork import QHttpHeaderParser
+    return QHttpHeaderParser._cuteInside(address, self)
+
+  @remoteAddress.GET
+  def _getRemoteAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QHttpServerParser::remoteAddress' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerParser. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHostAddress QHttpServerParser::remoteAddress
+    address = self.uglySide.call(
+        'ritual_get_17QHttpServerParser13remoteAddress',
+    )
+    from ..QtNetwork import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @remotePort.GET
+  def _getRemotePort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QHttpServerParser::remotePort'.
+    """
+    #  reads the data member quint16 QHttpServerParser::remotePort
+    return self.uglySide.call('ritual_get_17QHttpServerParser10remotePort')
+
+  @localAddress.GET
+  def _getLocalAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress QHttpServerParser::localAddress' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerParser. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHostAddress QHttpServerParser::localAddress
+    address = self.uglySide.call(
+        'ritual_get_17QHttpServerParser12localAddress',
+    )
+    from ..QtNetwork import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @localPort.GET
+  def _getLocalPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QHttpServerParser::localPort'.
+    """
+    #  reads the data member quint16 QHttpServerParser::localPort
+    return self.uglySide.call('ritual_get_17QHttpServerParser9localPort')
+
+  @filter.GET
+  def _getFilter(self) -> Optional[QHttpServerRequestFilter]:
+    """
+    Reads Qt's data member 'QHttpServerRequestFilter *
+    QHttpServerParser::filter'.
+    """
+    #  reads the data member QHttpServerRequestFilter *
+    #      QHttpServerParser::filter
+    address = self.uglySide.call('ritual_get_17QHttpServerParser6filter')
+    from . import QHttpServerRequestFilter
+    return QHttpServerRequestFilter._cuteAt(address)
+
+  @url.GET
+  def _getUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QHttpServerParser::url' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QHttpServerParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QHttpServerParser::url
+    address = self.uglySide.call('ritual_get_17QHttpServerParser3url')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @method.GET
+  def _getMethod(self) -> QHttpServerRequest.Method:
+    """
+    Reads Qt's data member 'QHttpServerRequest::Method
+    QHttpServerParser::method'.
+    """
+    #  reads the data member QHttpServerRequest::Method
+    #      QHttpServerParser::method
+    return QHttpServerRequest.Method(self.uglySide.call(
+        'ritual_get_17QHttpServerParser6method',
+    ))
+
+  @headers.GET
+  def _getHeaders(self) -> QHttpHeaders:
+    """
+    Reads Qt's data member 'QHttpHeaders QHttpServerParser::headers' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerParser. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHttpHeaders QHttpServerParser::headers
+    address = self.uglySide.call('ritual_get_17QHttpServerParser7headers')
+    from ..QtNetwork import QHttpHeaders
+    return QHttpHeaders._cuteInside(address, self)
+
+  @body.GET
+  def _getBody(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpServerParser::body' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHttpServerParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QHttpServerParser::body
+    address = self.uglySide.call('ritual_get_17QHttpServerParser4body')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @handling.GET
+  def _getHandling(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpServerParser::handling'.
+    """
+    #  reads the data member bool QHttpServerParser::handling
+    return self.uglySide.call('ritual_get_17QHttpServerParser8handling')
+
+  @bodyLength.GET
+  def _getBodyLength(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerParser::bodyLength'.
+    """
+    #  reads the data member qsizetype QHttpServerParser::bodyLength
+    return self.uglySide.call('ritual_get_17QHttpServerParser10bodyLength')
+
+  @contentRead.GET
+  def _getContentRead(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerParser::contentRead'.
+    """
+    #  reads the data member qsizetype QHttpServerParser::contentRead
+    return self.uglySide.call('ritual_get_17QHttpServerParser11contentRead')
+
+  @chunkedTransferEncoding.GET
+  def _getChunkedTransferEncoding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpServerParser::chunkedTransferEncoding'.
+    """
+    #  reads the data member bool QHttpServerParser::chunkedTransferEncoding
+    return self.uglySide.call(
+        'ritual_get_17QHttpServerParser23chunkedTransferEncoding',
+    )
+
+  @lastChunkRead.GET
+  def _getLastChunkRead(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpServerParser::lastChunkRead'.
+    """
+    #  reads the data member bool QHttpServerParser::lastChunkRead
+    return self.uglySide.call(
+        'ritual_get_17QHttpServerParser13lastChunkRead',
+    )
+
+  @currentChunkRead.GET
+  def _getCurrentChunkRead(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerParser::currentChunkRead'.
+    """
+    #  reads the data member qsizetype QHttpServerParser::currentChunkRead
+    return self.uglySide.call(
+        'ritual_get_17QHttpServerParser16currentChunkRead',
+    )
+
+  @currentChunkSize.GET
+  def _getCurrentChunkSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QHttpServerParser::currentChunkSize'.
+    """
+    #  reads the data member qsizetype QHttpServerParser::currentChunkSize
+    return self.uglySide.call(
+        'ritual_get_17QHttpServerParser16currentChunkSize',
+    )
+
+  @upgrade.GET
+  def _getUpgrade(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpServerParser::upgrade'.
+    """
+    #  reads the data member bool QHttpServerParser::upgrade
+    return self.uglySide.call('ritual_get_17QHttpServerParser7upgrade')
+
+  @majorVersion.GET
+  def _getMajorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpServerParser::majorVersion'.
+    """
+    #  reads the data member int QHttpServerParser::majorVersion
+    return self.uglySide.call('ritual_get_17QHttpServerParser12majorVersion')
+
+  @minorVersion.GET
+  def _getMinorVersion(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpServerParser::minorVersion'.
+    """
+    #  reads the data member int QHttpServerParser::minorVersion
+    return self.uglySide.call('ritual_get_17QHttpServerParser12minorVersion')
+
+  @fragment.GET
+  def _getFragment(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QHttpServerParser::fragment' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHttpServerParser. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QHttpServerParser::fragment
+    address = self.uglySide.call('ritual_get_17QHttpServerParser8fragment')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @bodyBuffer.GET
+  def _getBodyBuffer(self) -> QByteDataBuffer:
+    """
+    Reads Qt's data member 'QByteDataBuffer QHttpServerParser::bodyBuffer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHttpServerParser. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteDataBuffer QHttpServerParser::bodyBuffer
+    address = self.uglySide.call(
+        'ritual_get_17QHttpServerParser10bodyBuffer',
+    )
+    from ..QtNetwork import QByteDataBuffer
+    return QByteDataBuffer._cuteInside(address, self)
 
   def contentLength(self) -> int:
     """
@@ -203,6 +488,303 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @port.SET
+  def _setPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QHttpServerParser::port'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('port', value, int)
+    #  writes the data member quint16 QHttpServerParser::port
+    self.uglySide.call('ritual_set_17QHttpServerParser4port', value)
+
+  @headerParser.SET
+  def _setHeaderParser(self, value: QHttpHeaderParser) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaderParser
+    QHttpServerParser::headerParser'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHttpHeaderParser
+    if not isinstance(value, QHttpHeaderParser):
+      raise TypeException('headerParser', value, QHttpHeaderParser)
+    #  writes the data member QHttpHeaderParser
+    #      QHttpServerParser::headerParser
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser12headerParser', self._valueOf(value),
+    )
+
+  @remoteAddress.SET
+  def _setRemoteAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress QHttpServerParser::remoteAddress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('remoteAddress', value, QHostAddress)
+    #  writes the data member QHostAddress QHttpServerParser::remoteAddress
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser13remoteAddress',
+        self._valueOf(value),
+    )
+
+  @remotePort.SET
+  def _setRemotePort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QHttpServerParser::remotePort'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('remotePort', value, int)
+    #  writes the data member quint16 QHttpServerParser::remotePort
+    self.uglySide.call('ritual_set_17QHttpServerParser10remotePort', value)
+
+  @localAddress.SET
+  def _setLocalAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress QHttpServerParser::localAddress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('localAddress', value, QHostAddress)
+    #  writes the data member QHostAddress QHttpServerParser::localAddress
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser12localAddress', self._valueOf(value),
+    )
+
+  @localPort.SET
+  def _setLocalPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QHttpServerParser::localPort'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('localPort', value, int)
+    #  writes the data member quint16 QHttpServerParser::localPort
+    self.uglySide.call('ritual_set_17QHttpServerParser9localPort', value)
+
+  @filter.SET
+  def _setFilter(self, value: QHttpServerRequestFilter) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequestFilter *
+    QHttpServerParser::filter'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QHttpServerRequestFilter
+    if not isinstance(value, (QHttpServerRequestFilter, NoneType)):
+      raise TypeException(
+          'filter', value, QHttpServerRequestFilter, NoneType)
+    #  writes the data member QHttpServerRequestFilter *
+    #      QHttpServerParser::filter
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser6filter', self._addressOf(value),
+    )
+
+  @url.SET
+  def _setUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QHttpServerParser::url'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('url', value, QUrl)
+    #  writes the data member QUrl QHttpServerParser::url
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser3url', self._valueOf(value),
+    )
+
+  @method.SET
+  def _setMethod(self, value: QHttpServerRequest.Method) -> None:
+    """
+    Writes Qt's data member 'QHttpServerRequest::Method
+    QHttpServerParser::method'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QHttpServerRequest.Method):
+      raise TypeException('method', value, QHttpServerRequest.Method)
+    #  writes the data member QHttpServerRequest::Method
+    #      QHttpServerParser::method
+    self.uglySide.call('ritual_set_17QHttpServerParser6method', value.value)
+
+  @headers.SET
+  def _setHeaders(self, value: QHttpHeaders) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaders QHttpServerParser::headers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHttpHeaders
+    if not isinstance(value, QHttpHeaders):
+      raise TypeException('headers', value, QHttpHeaders)
+    #  writes the data member QHttpHeaders QHttpServerParser::headers
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser7headers', self._valueOf(value),
+    )
+
+  @body.SET
+  def _setBody(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpServerParser::body'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('body', value, QByteArray)
+    #  writes the data member QByteArray QHttpServerParser::body
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser4body', self._valueOf(value),
+    )
+
+  @handling.SET
+  def _setHandling(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpServerParser::handling'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('handling', value, bool)
+    #  writes the data member bool QHttpServerParser::handling
+    self.uglySide.call('ritual_set_17QHttpServerParser8handling', value)
+
+  @bodyLength.SET
+  def _setBodyLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpServerParser::bodyLength'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bodyLength', value, int)
+    #  writes the data member qsizetype QHttpServerParser::bodyLength
+    self.uglySide.call('ritual_set_17QHttpServerParser10bodyLength', value)
+
+  @contentRead.SET
+  def _setContentRead(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpServerParser::contentRead'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('contentRead', value, int)
+    #  writes the data member qsizetype QHttpServerParser::contentRead
+    self.uglySide.call('ritual_set_17QHttpServerParser11contentRead', value)
+
+  @chunkedTransferEncoding.SET
+  def _setChunkedTransferEncoding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpServerParser::chunkedTransferEncoding'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('chunkedTransferEncoding', value, bool)
+    #  writes the data member bool QHttpServerParser::chunkedTransferEncoding
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser23chunkedTransferEncoding', value,
+    )
+
+  @lastChunkRead.SET
+  def _setLastChunkRead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpServerParser::lastChunkRead'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lastChunkRead', value, bool)
+    #  writes the data member bool QHttpServerParser::lastChunkRead
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser13lastChunkRead', value,
+    )
+
+  @currentChunkRead.SET
+  def _setCurrentChunkRead(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpServerParser::currentChunkRead'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentChunkRead', value, int)
+    #  writes the data member qsizetype QHttpServerParser::currentChunkRead
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser16currentChunkRead', value,
+    )
+
+  @currentChunkSize.SET
+  def _setCurrentChunkSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QHttpServerParser::currentChunkSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentChunkSize', value, int)
+    #  writes the data member qsizetype QHttpServerParser::currentChunkSize
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser16currentChunkSize', value,
+    )
+
+  @upgrade.SET
+  def _setUpgrade(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpServerParser::upgrade'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('upgrade', value, bool)
+    #  writes the data member bool QHttpServerParser::upgrade
+    self.uglySide.call('ritual_set_17QHttpServerParser7upgrade', value)
+
+  @majorVersion.SET
+  def _setMajorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpServerParser::majorVersion'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('majorVersion', value, int)
+    #  writes the data member int QHttpServerParser::majorVersion
+    self.uglySide.call('ritual_set_17QHttpServerParser12majorVersion', value)
+
+  @minorVersion.SET
+  def _setMinorVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpServerParser::minorVersion'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minorVersion', value, int)
+    #  writes the data member int QHttpServerParser::minorVersion
+    self.uglySide.call('ritual_set_17QHttpServerParser12minorVersion', value)
+
+  @fragment.SET
+  def _setFragment(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QHttpServerParser::fragment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('fragment', value, QByteArray)
+    #  writes the data member QByteArray QHttpServerParser::fragment
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser8fragment', self._valueOf(value),
+    )
+
+  @bodyBuffer.SET
+  def _setBodyBuffer(self, value: QByteDataBuffer) -> None:
+    """
+    Writes Qt's data member 'QByteDataBuffer QHttpServerParser::bodyBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QByteDataBuffer
+    if not isinstance(value, QByteDataBuffer):
+      raise TypeException('bodyBuffer', value, QByteDataBuffer)
+    #  writes the data member QByteDataBuffer QHttpServerParser::bodyBuffer
+    self.uglySide.call(
+        'ritual_set_17QHttpServerParser10bodyBuffer', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -210,6 +792,18 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpServerParser:
+    """
+    Gives a new QHttpServerParser made by Qt's copy constructor: a C++
+    QHttpServerParser of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpServerParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpServerParser:
+    """As '__copy__': C++ copies a QHttpServerParser whole."""
+    return QHttpServerParser(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,6 +858,28 @@ class QHttpServerParser(CuteMixin, metaclass=MetaCute):
         'RequestFilter',
         self._valueOf(remoteAddress), remotePort,
         self._valueOf(localAddress), localPort, self._addressOf(filter),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QHttpServerParser) -> None:
+    """
+    Notes what was given, for Qt's
+    'QHttpServerParser::QHttpServerParser(const QHttpServerParser &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpserverparser.html#QHttpServerParser
+
+    Parameters
+    ----------
+
+    other : QHttpServerParser
+      Passed on as a value: Qt reads the C++ QHttpServerParser, which stays
+      Python's own.
+    """
+    #  QHttpServerParser::QHttpServerParser(const QHttpServerParser &other)
+    self._noteCreation(QHttpServerParser, lambda: Rituals.call(
+        'ritual_ZN17QHttpServerParserC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

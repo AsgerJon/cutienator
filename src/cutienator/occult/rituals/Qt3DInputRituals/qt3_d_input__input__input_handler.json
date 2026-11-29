@@ -100,6 +100,133 @@
     ],
     "ritual_drop_Qt3DInput_Input_InputHandler__QList_Qt3DInput_QInputDeviceIntegration": [
       "nothing", "address"
+    ],
+    "ritual_ZN9Qt3DInput5Input12InputHandlerC1ERKS1_": ["address", "address"],
+    "ritual_get_9Qt3DInput5Input12InputHandler7m_scene": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler7m_scene": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler23m_keyboardDeviceManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler23m_keyboardDeviceManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler22m_keyboardInputManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler22m_keyboardInputManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler20m_mouseDeviceManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler20m_mouseDeviceManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler19m_mouseInputManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler19m_mouseInputManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler13m_axisManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler13m_axisManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler24m_axisAccumulatorManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler24m_axisAccumulatorManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler15m_actionManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler15m_actionManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler20m_axisSettingManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler20m_axisSettingManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler20m_actionInputManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler20m_actionInputManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler24m_analogAxisInputManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler24m_analogAxisInputManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler24m_buttonAxisInputManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler24m_buttonAxisInputManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler19m_inputChordManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler19m_inputChordManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler22m_inputSequenceManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler22m_inputSequenceManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler22m_logicalDeviceManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler22m_logicalDeviceManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler41m_genericPhysicalDeviceBackendNodeManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler41m_genericPhysicalDeviceBackendNodeManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler28m_physicalDeviceProxyManager": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler28m_physicalDeviceProxyManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler25m_inputDeviceIntegrations": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler25m_inputDeviceIntegrations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler10m_settings": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler10m_settings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler9m_service": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler9m_service": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input12InputHandler17m_lastEventSource": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input12InputHandler17m_lastEventSource": [
+      "nothing", "address", "address"
     ]
   }
 }

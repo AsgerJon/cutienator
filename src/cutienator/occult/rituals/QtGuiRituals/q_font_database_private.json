@@ -59,6 +59,22 @@
     ],
     "ritual_ZN20QFontDatabasePrivate10loadEngineEiRK8QFontDefP12QtFontFamilyP13QtFontFoundryP11QtFontStyleP10QtFontSize": [
       "address", "int", "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_20QFontDatabasePrivate5count": ["int", "address"],
+    "ritual_set_20QFontDatabasePrivate5count": ["nothing", "address", "int"],
+    "ritual_get_20QFontDatabasePrivate8families": ["address", "address"],
+    "ritual_set_20QFontDatabasePrivate8families": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QFontDatabasePrivate9populated": ["bool", "address"],
+    "ritual_set_20QFontDatabasePrivate9populated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QFontDatabasePrivate16applicationFonts": [
+      "address", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate16applicationFonts": [
+      "nothing", "address", "address"
     ]
   }
 }

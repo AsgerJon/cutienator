@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -27,6 +29,10 @@ else:
   #  see 'WAIT'.
   QDataStream = WAIT['QDataStream']
   QKeyCombination = WAIT['QKeyCombination']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QKeySequence(CuteMixin, metaclass=MetaCute):
@@ -46,7 +52,9 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   'listFromString', 'listToString', 'matches', 'mnemonic', 'keyBindings',
   '__getitem__', 'swap', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
   '__ge__', 'isDetached', 'assign', 'setKey', '__rlshift__'. It can be made
-  from Python, in 6 ways; see '__init__'.
+  from Python, in 6 ways; see '__init__'. The data members of Qt's
+  QKeySequence that Python can read are attributes, 1 in all: 'd'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -380,12 +388,28 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKeySequence, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QKeySequencePrivate]:
+    """
+    Reads Qt's data member 'QKeySequencePrivate * QKeySequence::d'.
+    """
+    #  reads the data member QKeySequencePrivate * QKeySequence::d
+    address = self.uglySide.call('ritual_get_12QKeySequence1d')
+    from . import QKeySequencePrivate
+    return QKeySequencePrivate._cuteAt(address)
 
   def count(self) -> int:
     """
@@ -476,6 +500,18 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QKeySequencePrivate) -> None:
+    """
+    Writes Qt's data member 'QKeySequencePrivate * QKeySequence::d'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QKeySequencePrivate
+    if not isinstance(value, (QKeySequencePrivate, NoneType)):
+      raise TypeException('d', value, QKeySequencePrivate, NoneType)
+    #  writes the data member QKeySequencePrivate * QKeySequence::d
+    self.uglySide.call('ritual_set_12QKeySequence1d', self._addressOf(value))
+
   @overload(QKeyCombination, int)
   def setKey(self, key: QKeyCombination, index: int) -> None:
     """
@@ -506,6 +542,17 @@ class QKeySequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QKeySequence:
+    """
+    Gives a new QKeySequence made by Qt's copy constructor: a C++
+    QKeySequence of its own, which Python owns, holding what this one holds.
+    """
+    return QKeySequence(self)
+
+  def __deepcopy__(self, memo: dict) -> QKeySequence:
+    """As '__copy__': C++ copies a QKeySequence whole."""
+    return QKeySequence(self)
 
   @overload(int)
   def __getitem__(self, i: int) -> QKeyCombination:

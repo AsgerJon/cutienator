@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DInput::QAbstractAxisInputData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DInput::QAbstractAxisInputData yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DInput::QAbstractAxisInputData that Python can read are attributes, 1 in
+  all: 'sourceDeviceId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +86,12 @@ class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QAbstractAxisInputData, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  sourceDeviceId = Field()
 
   #  Virtual Variables
 
@@ -86,9 +99,41 @@ class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sourceDeviceId.GET
+  def _getSourceDeviceId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::QAbstractAxisInputData::sourceDeviceId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DInput::QAbstractAxisInputData. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::QAbstractAxisInputData::sourceDeviceId
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput22QAbstractAxisInputData14sourceDeviceId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sourceDeviceId.SET
+  def _setSourceDeviceId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::QAbstractAxisInputData::sourceDeviceId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('sourceDeviceId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::QAbstractAxisInputData::sourceDeviceId
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput22QAbstractAxisInputData14sourceDeviceId',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +143,61 @@ class QAbstractAxisInputData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAbstractAxisInputData:
+    """
+    Gives a new Qt3DInput::QAbstractAxisInputData made by Qt's copy
+    constructor: a C++ Qt3DInput::QAbstractAxisInputData of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QAbstractAxisInputData(self)
+
+  def __deepcopy__(self, memo: dict) -> QAbstractAxisInputData:
+    """As '__copy__': C++ copies a Qt3DInput::QAbstractAxisInputData whole."""
+    return QAbstractAxisInputData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractAxisInputData::QAbstractAxisInputData()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinputdata.html
+    """
+    #  Qt3DInput::QAbstractAxisInputData::QAbstractAxisInputData()
+    self._noteCreation(QAbstractAxisInputData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAbstractAxisInputData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DInput::QAbstractAxisInputData::QAbstractAxisInputData(const
+    Qt3DInput::QAbstractAxisInputData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qabstractaxisinputdata.html
+
+    Parameters
+    ----------
+
+    other : QAbstractAxisInputData
+      Passed on as a value: Qt reads the C++
+      Qt3DInput::QAbstractAxisInputData, which stays Python's own.
+    """
+    #  Qt3DInput::QAbstractAxisInputData::QAbstractAxisInputData(const
+    #      Qt3DInput::QAbstractAxisInputData &other)
+    self._noteCreation(QAbstractAxisInputData, lambda: Rituals.call(
+        'ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

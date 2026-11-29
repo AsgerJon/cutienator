@@ -11,6 +11,8 @@
     "ritual_ZN28QStencilTestArgumentsForeign24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN28QStencilTestArgumentsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN28QStencilTestArgumentsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN28QStencilTestArgumentsForeignC1Ev": ["address"],
+    "ritual_ZN28QStencilTestArgumentsForeignC1ERKS_": ["address", "address"]
   }
 }

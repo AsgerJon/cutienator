@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from . import QLottieBase, QLottieBasicTransform
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -58,7 +61,9 @@ class QLottieRepeaterTransform(QLottieBasicTransform):
   Python can call so far, 8 names in all: 'clone', 'parse',
   'updateProperties', 'render', 'startOpacity', 'endOpacity',
   'setInstanceCount', 'opacityAtInstance'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QLottieRepeaterTransform
+  that Python can read are attributes, 2 in all: 'm_copies', 'm_opacities';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +119,44 @@ class QLottieRepeaterTransform(QLottieBasicTransform):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieRepeaterTransform, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_copies = Field()
+  m_opacities = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_copies.GET
+  def _getM_copies(self) -> int:
+    """
+    Reads Qt's data member 'int QLottieRepeaterTransform::m_copies'.
+    """
+    #  reads the data member int QLottieRepeaterTransform::m_copies
+    return self.uglySide.call(
+        'ritual_get_24QLottieRepeaterTransform8m_copies',
+    )
+
+  @m_opacities.GET
+  def _getM_opacities(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal>
+    QLottieRepeaterTransform::m_opacities' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QLottieRepeaterTransform. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<qreal>
+    #      QLottieRepeaterTransform::m_opacities
+    address = self.uglySide.call(
+        'ritual_get_24QLottieRepeaterTransform11m_opacities',
+    )
+    return QList[float]._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -191,6 +228,37 @@ class QLottieRepeaterTransform(QLottieBasicTransform):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_copies.SET
+  def _setM_copies(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLottieRepeaterTransform::m_copies'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_copies', value, int)
+    #  writes the data member int QLottieRepeaterTransform::m_copies
+    self.uglySide.call(
+        'ritual_set_24QLottieRepeaterTransform8m_copies', value,
+    )
+
+  @m_opacities.SET
+  def _setM_opacities(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    QLottieRepeaterTransform::m_opacities'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_opacities', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      QLottieRepeaterTransform::m_opacities
+    self.uglySide.call(
+        'ritual_set_24QLottieRepeaterTransform11m_opacities',
+        self._valueOf(value),
+    )
+
   @overload(int)
   def setInstanceCount(self, copies: int) -> None:
     """
@@ -217,6 +285,18 @@ class QLottieRepeaterTransform(QLottieBasicTransform):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieRepeaterTransform:
+    """
+    Gives a new QLottieRepeaterTransform made by Qt's copy constructor: a C++
+    QLottieRepeaterTransform of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QLottieRepeaterTransform(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieRepeaterTransform:
+    """As '__copy__': C++ copies a QLottieRepeaterTransform whole."""
+    return QLottieRepeaterTransform(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

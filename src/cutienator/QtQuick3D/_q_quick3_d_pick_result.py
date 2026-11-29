@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,8 +59,12 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuick3DPickResult that has a ritual and that Python
   can call so far, 10 names in all: 'objectHit', 'distance', 'uvPosition',
   'scenePosition', 'position', 'normal', 'sceneNormal', 'instanceIndex',
-  'itemHit', 'hitType'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'itemHit', 'hitType'. It can be made from Python, in 4 ways; see
+  '__init__'. The data members of Qt's QQuick3DPickResult that Python can
+  read are attributes, 10 in all: 'm_objectHit', 'm_distance',
+  'm_uvPosition', 'm_scenePosition', 'm_position', 'm_normal',
+  'm_sceneNormal', 'm_instanceIndex', 'm_itemHit', 'm_hitType'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,7 +75,7 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 17 functions Qt declares: 3 not a gap.
+  3 of the 18 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -106,12 +113,152 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DPickResult, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_objectHit = Field()
+  m_distance = Field()
+  m_uvPosition = Field()
+  m_scenePosition = Field()
+  m_position = Field()
+  m_normal = Field()
+  m_sceneNormal = Field()
+  m_instanceIndex = Field()
+  m_itemHit = Field()
+  m_hitType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_objectHit.GET
+  def _getM_objectHit(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel * QQuick3DPickResult::m_objectHit'.
+    """
+    #  reads the data member QQuick3DModel * QQuick3DPickResult::m_objectHit
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult11m_objectHit',
+    )
+    from . import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_distance.GET
+  def _getM_distance(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DPickResult::m_distance'.
+    """
+    #  reads the data member float QQuick3DPickResult::m_distance
+    return self.uglySide.call('ritual_get_18QQuick3DPickResult10m_distance')
+
+  @m_uvPosition.GET
+  def _getM_uvPosition(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QQuick3DPickResult::m_uvPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DPickResult. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D QQuick3DPickResult::m_uvPosition
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult12m_uvPosition',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_scenePosition.GET
+  def _getM_scenePosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DPickResult::m_scenePosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DPickResult. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DPickResult::m_scenePosition
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult15m_scenePosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_position.GET
+  def _getM_position(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DPickResult::m_position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DPickResult. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DPickResult::m_position
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult10m_position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_normal.GET
+  def _getM_normal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DPickResult::m_normal' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DPickResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QQuick3DPickResult::m_normal
+    address = self.uglySide.call('ritual_get_18QQuick3DPickResult8m_normal')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_sceneNormal.GET
+  def _getM_sceneNormal(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DPickResult::m_sceneNormal' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DPickResult. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DPickResult::m_sceneNormal
+    address = self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult13m_sceneNormal',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_instanceIndex.GET
+  def _getM_instanceIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DPickResult::m_instanceIndex'.
+    """
+    #  reads the data member int QQuick3DPickResult::m_instanceIndex
+    return self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult15m_instanceIndex',
+    )
+
+  @m_itemHit.GET
+  def _getM_itemHit(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuick3DPickResult::m_itemHit'.
+    """
+    #  reads the data member QQuickItem * QQuick3DPickResult::m_itemHit
+    address = self.uglySide.call('ritual_get_18QQuick3DPickResult9m_itemHit')
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_hitType.GET
+  def _getM_hitType(self) -> QQuick3DPickResultEnums.HitType:
+    """
+    Reads Qt's data member 'QQuick3DPickResultEnums::HitType
+    QQuick3DPickResult::m_hitType'.
+    """
+    #  reads the data member QQuick3DPickResultEnums::HitType
+    #      QQuick3DPickResult::m_hitType
+    return QQuick3DPickResultEnums.HitType(self.uglySide.call(
+        'ritual_get_18QQuick3DPickResult9m_hitType',
+    ))
 
   def objectHit(self) -> Optional[QQuick3DModel]:
     """
@@ -289,6 +436,149 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_objectHit.SET
+  def _setM_objectHit(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuick3DPickResult::m_objectHit'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_objectHit', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel * QQuick3DPickResult::m_objectHit
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult11m_objectHit',
+        self._addressOf(value),
+    )
+
+  @m_distance.SET
+  def _setM_distance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DPickResult::m_distance'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distance', value, int, float)
+    #  writes the data member float QQuick3DPickResult::m_distance
+    self.uglySide.call('ritual_set_18QQuick3DPickResult10m_distance', value)
+
+  @m_uvPosition.SET
+  def _setM_uvPosition(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QQuick3DPickResult::m_uvPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_uvPosition', value, QVector2D)
+    #  writes the data member QVector2D QQuick3DPickResult::m_uvPosition
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult12m_uvPosition',
+        self._valueOf(value),
+    )
+
+  @m_scenePosition.SET
+  def _setM_scenePosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DPickResult::m_scenePosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_scenePosition', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DPickResult::m_scenePosition
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult15m_scenePosition',
+        self._valueOf(value),
+    )
+
+  @m_position.SET
+  def _setM_position(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DPickResult::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_position', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DPickResult::m_position
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult10m_position', self._valueOf(value),
+    )
+
+  @m_normal.SET
+  def _setM_normal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DPickResult::m_normal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_normal', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DPickResult::m_normal
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult8m_normal', self._valueOf(value),
+    )
+
+  @m_sceneNormal.SET
+  def _setM_sceneNormal(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DPickResult::m_sceneNormal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_sceneNormal', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DPickResult::m_sceneNormal
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult13m_sceneNormal',
+        self._valueOf(value),
+    )
+
+  @m_instanceIndex.SET
+  def _setM_instanceIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DPickResult::m_instanceIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_instanceIndex', value, int)
+    #  writes the data member int QQuick3DPickResult::m_instanceIndex
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult15m_instanceIndex', value,
+    )
+
+  @m_itemHit.SET
+  def _setM_itemHit(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuick3DPickResult::m_itemHit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_itemHit', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuick3DPickResult::m_itemHit
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult9m_itemHit', self._addressOf(value),
+    )
+
+  @m_hitType.SET
+  def _setM_hitType(self, value: QQuick3DPickResultEnums.HitType) -> None:
+    """
+    Writes Qt's data member 'QQuick3DPickResultEnums::HitType
+    QQuick3DPickResult::m_hitType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DPickResultEnums.HitType):
+      raise TypeException(
+          'm_hitType', value, QQuick3DPickResultEnums.HitType)
+    #  writes the data member QQuick3DPickResultEnums::HitType
+    #      QQuick3DPickResult::m_hitType
+    self.uglySide.call(
+        'ritual_set_18QQuick3DPickResult9m_hitType', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,6 +586,18 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuick3DPickResult:
+    """
+    Gives a new QQuick3DPickResult made by Qt's copy constructor: a C++
+    QQuick3DPickResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQuick3DPickResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuick3DPickResult:
+    """As '__copy__': C++ copies a QQuick3DPickResult whole."""
+    return QQuick3DPickResult(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -471,6 +773,29 @@ class QQuick3DPickResult(CuteMixin, metaclass=MetaCute):
         self._addressOf(itemHit), distanceFromCamera,
         self._valueOf(uvPosition), self._valueOf(scenePosition),
         self._valueOf(position), self._valueOf(sceneNormal),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuick3DPickResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DPickResult::QQuick3DPickResult(const QQuick3DPickResult
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dpickresult.html#QQuick3DPickResult
+
+    Parameters
+    ----------
+
+    other : QQuick3DPickResult
+      Passed on as a value: Qt reads the C++ QQuick3DPickResult, which stays
+      Python's own.
+    """
+    #  QQuick3DPickResult::QQuick3DPickResult(const QQuick3DPickResult
+    #      &other)
+    self._noteCreation(QQuick3DPickResult, lambda: Rituals.call(
+        'ritual_ZN18QQuick3DPickResultC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

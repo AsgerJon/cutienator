@@ -104,3 +104,26 @@ bool ritual_take_Qt3DRender_QSortPolicyPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QSortPolicyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QSortPolicy::SortType>
+//      Qt3DRender::QSortPolicyPrivate::m_sortTypes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QSortPolicy::SortType> *ritual_get_10Qt3DRender18QSortPolicyPrivate11m_sortTypes(
+    Qt3DRender::QSortPolicyPrivate *self) {
+  return &self->m_sortTypes;
+}
+
+//  writes the data member QList<QSortPolicy::SortType>
+//      Qt3DRender::QSortPolicyPrivate::m_sortTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender18QSortPolicyPrivate11m_sortTypes(
+    Qt3DRender::QSortPolicyPrivate *self,
+    const QList<Qt3DRender::QSortPolicy::SortType> *value) {
+  self->m_sortTypes = *value;
+}

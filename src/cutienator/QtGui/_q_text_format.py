@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +61,9 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   'toTableCellFormat', '__eq__', '__ne__', 'setLayoutDirection',
   'layoutDirection', 'setBackground', 'background', 'clearBackground',
   'setForeground', 'foreground', 'clearForeground', '__rlshift__'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QTextFormat that Python can read are attributes, 1 in all: 'format_type';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -277,12 +281,26 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextFormat, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  format_type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format_type.GET
+  def _getFormat_type(self) -> int:
+    """
+    Reads Qt's data member 'qint32 QTextFormat::format_type'.
+    """
+    #  reads the data member qint32 QTextFormat::format_type
+    return self.uglySide.call('ritual_get_11QTextFormat11format_type')
 
   def isValid(self) -> bool:
     """
@@ -859,6 +877,17 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @format_type.SET
+  def _setFormat_type(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint32 QTextFormat::format_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('format_type', value, int)
+    #  writes the data member qint32 QTextFormat::format_type
+    self.uglySide.call('ritual_set_11QTextFormat11format_type', value)
+
   @overload(int)
   def setObjectIndex(self, object: int) -> None:
     """
@@ -1013,6 +1042,17 @@ class QTextFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextFormat:
+    """
+    Gives a new QTextFormat made by Qt's copy constructor: a C++ QTextFormat
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QTextFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextFormat:
+    """As '__copy__': C++ copies a QTextFormat whole."""
+    return QTextFormat(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QTextFormat) -> bool:

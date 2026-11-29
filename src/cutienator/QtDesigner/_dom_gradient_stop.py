@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,6 +53,9 @@ class DomGradientStop(CuteMixin, metaclass=MetaCute):
   'attributePosition', 'setAttributePosition', 'clearAttributePosition',
   'elementColor', 'takeElementColor', 'setElementColor', 'hasElementColor',
   'clearElementColor'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomGradientStop that Python can read are
+  attributes, 4 in all: 'm_attr_position', 'm_has_attr_position',
+  'm_children', 'm_color'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,59 @@ class DomGradientStop(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomGradientStop, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_attr_position = Field()
+  m_has_attr_position = Field()
+  m_children = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_position.GET
+  def _getM_attr_position(self) -> float:
+    """
+    Reads Qt's data member 'double DomGradientStop::m_attr_position'.
+    """
+    #  reads the data member double DomGradientStop::m_attr_position
+    return self.uglySide.call(
+        'ritual_get_15DomGradientStop15m_attr_position',
+    )
+
+  @m_has_attr_position.GET
+  def _getM_has_attr_position(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomGradientStop::m_has_attr_position'.
+    """
+    #  reads the data member bool DomGradientStop::m_has_attr_position
+    return self.uglySide.call(
+        'ritual_get_15DomGradientStop19m_has_attr_position',
+    )
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomGradientStop::m_children'.
+    """
+    #  reads the data member uint DomGradientStop::m_children
+    return self.uglySide.call('ritual_get_15DomGradientStop10m_children')
+
+  @m_color.GET
+  def _getM_color(self) -> Optional[DomColor]:
+    """
+    Reads Qt's data member 'DomColor * DomGradientStop::m_color'.
+    """
+    #  reads the data member DomColor * DomGradientStop::m_color
+    address = self.uglySide.call('ritual_get_15DomGradientStop7m_color')
+    from . import DomColor
+    return DomColor._cuteAt(address)
 
   def hasAttributePosition(self) -> bool:
     """
@@ -159,6 +211,57 @@ class DomGradientStop(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_position.SET
+  def _setM_attr_position(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double DomGradientStop::m_attr_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_attr_position', value, int, float)
+    #  writes the data member double DomGradientStop::m_attr_position
+    self.uglySide.call(
+        'ritual_set_15DomGradientStop15m_attr_position', value,
+    )
+
+  @m_has_attr_position.SET
+  def _setM_has_attr_position(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomGradientStop::m_has_attr_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_position', value, bool)
+    #  writes the data member bool DomGradientStop::m_has_attr_position
+    self.uglySide.call(
+        'ritual_set_15DomGradientStop19m_has_attr_position', value,
+    )
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomGradientStop::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomGradientStop::m_children
+    self.uglySide.call('ritual_set_15DomGradientStop10m_children', value)
+
+  @m_color.SET
+  def _setM_color(self, value: DomColor) -> None:
+    """
+    Writes Qt's data member 'DomColor * DomGradientStop::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomColor
+    if not isinstance(value, (DomColor, NoneType)):
+      raise TypeException('m_color', value, DomColor, NoneType)
+    #  writes the data member DomColor * DomGradientStop::m_color
+    self.uglySide.call(
+        'ritual_set_15DomGradientStop7m_color', self._addressOf(value),
+    )
 
   @overload(float)
   def setAttributePosition(self, a: float) -> None:

@@ -67,6 +67,17 @@
     ],
     "ritual_drop_QGeoRouteRequest__QList_QGeoRouteRequest_FeatureType": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_QGeoRouteRequest__FeatureType": ["address"],
+    "ritual_list_add_QGeoRouteRequest__FeatureType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_QGeoRouteRequest__FeatureType": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QGeoRouteRequest__FeatureType": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_QGeoRouteRequest__FeatureType": ["nothing", "address"]
   }
 }

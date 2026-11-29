@@ -7,6 +7,36 @@
   "sigils": {
     "ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMaskD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMaskC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QGles2CommandBuffer17GraphicsPassState9ColorMaskC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1r": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1r": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1g": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1g": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1b": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1b": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGles2CommandBuffer17GraphicsPassState9ColorMask1a": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1a": [
+      "nothing", "address", "bool"
     ]
   }
 }

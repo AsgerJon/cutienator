@@ -248,3 +248,36 @@ const QVariant * ritual_ZNK9QtPrivate18ResultIteratorBase5valueI8QVariantEERKT_v
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  QtPrivate::ResultIteratorBase::ResultIteratorBase(const
+//      QtPrivate::ResultIteratorBase &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::ResultIteratorBase *ritual_ZN9QtPrivate18ResultIteratorBaseC1ERKS0_(
+    const QtPrivate::ResultIteratorBase *other) {
+  return new QtPrivate::ResultIteratorBase(*other);
+}
+
+//  reads the data member int QtPrivate::ResultIteratorBase::m_vectorIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QtPrivate18ResultIteratorBase13m_vectorIndex(
+    QtPrivate::ResultIteratorBase *self) {
+  return self->m_vectorIndex;
+}
+
+//  writes the data member int QtPrivate::ResultIteratorBase::m_vectorIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate18ResultIteratorBase13m_vectorIndex(
+    QtPrivate::ResultIteratorBase *self,
+    int value) {
+  self->m_vectorIndex = value;
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

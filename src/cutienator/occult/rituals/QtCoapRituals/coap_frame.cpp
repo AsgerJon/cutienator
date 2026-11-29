@@ -24,3 +24,51 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9CoapFrameD1Ev(CoapFrame *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CoapFrame::CoapFrame(const CoapFrame &other)
+extern "C" Q_DECL_EXPORT
+CoapFrame *ritual_ZN9CoapFrameC1ERKS_(const CoapFrame *other) {
+  return new CoapFrame(*other);
+}
+
+//  reads the data member QByteArray CoapFrame::currentPdu
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_9CoapFrame10currentPdu(CoapFrame *self) {
+  return &self->currentPdu;
+}
+
+//  writes the data member QByteArray CoapFrame::currentPdu
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CoapFrame10currentPdu(
+    CoapFrame *self,
+    const QByteArray *value) {
+  self->currentPdu = *value;
+}
+
+//  reads the data member QString CoapFrame::host
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9CoapFrame4host(CoapFrame *self) {
+  return new QString(self->host);
+}
+
+//  writes the data member QString CoapFrame::host
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CoapFrame4host(CoapFrame *self, const QString *value) {
+  self->host = *value;
+}
+
+//  reads the data member quint16 CoapFrame::port
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_9CoapFrame4port(CoapFrame *self) {
+  return self->port;
+}
+
+//  writes the data member quint16 CoapFrame::port
+extern "C" Q_DECL_EXPORT
+void ritual_set_9CoapFrame4port(CoapFrame *self, quint16 value) {
+  self->port = value;
+}

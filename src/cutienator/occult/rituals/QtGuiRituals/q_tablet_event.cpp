@@ -327,3 +327,61 @@ QTabletEvent *ritual_own_ZNK12QTabletEvent5cloneEv(
 }
 
 #endif  // QT_CONFIG(tabletevent)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tabletevent)
+
+//  reads the data member float QTabletEvent::m_tangential
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QTabletEvent12m_tangential(QTabletEvent *self) {
+  return self->m_tangential;
+}
+
+//  writes the data member float QTabletEvent::m_tangential
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTabletEvent12m_tangential(
+    QTabletEvent *self,
+    float value) {
+  self->m_tangential = value;
+}
+
+//  reads the data member float QTabletEvent::m_xTilt
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QTabletEvent7m_xTilt(QTabletEvent *self) {
+  return self->m_xTilt;
+}
+
+//  writes the data member float QTabletEvent::m_xTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTabletEvent7m_xTilt(QTabletEvent *self, float value) {
+  self->m_xTilt = value;
+}
+
+//  reads the data member float QTabletEvent::m_yTilt
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QTabletEvent7m_yTilt(QTabletEvent *self) {
+  return self->m_yTilt;
+}
+
+//  writes the data member float QTabletEvent::m_yTilt
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTabletEvent7m_yTilt(QTabletEvent *self, float value) {
+  self->m_yTilt = value;
+}
+
+//  reads the data member float QTabletEvent::m_z
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QTabletEvent3m_z(QTabletEvent *self) {
+  return self->m_z;
+}
+
+//  writes the data member float QTabletEvent::m_z
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTabletEvent3m_z(QTabletEvent *self, float value) {
+  self->m_z = value;
+}
+
+#endif  // QT_CONFIG(tabletevent)

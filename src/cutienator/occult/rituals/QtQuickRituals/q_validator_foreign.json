@@ -11,6 +11,8 @@
     "ritual_ZN17QValidatorForeign22qt_qmlMarker_anonymousEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QValidatorForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QValidatorForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QValidatorForeignC1Ev": ["address"],
+    "ritual_ZN17QValidatorForeignC1ERKS_": ["address", "address"]
   }
 }

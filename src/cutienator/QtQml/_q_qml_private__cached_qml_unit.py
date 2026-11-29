@@ -9,7 +9,20 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
@@ -25,8 +38,10 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlPrivate::CachedQmlUnit yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQmlPrivate::CachedQmlUnit yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::CachedQmlUnit that Python can read are attributes, 2 in all:
+  'qmlData', 'aotCompiledFunctions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -34,6 +49,9 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlPrivate::CachedQmlUnit::~CachedQmlUnit()': the destructor:
     Python removes its C++ QQmlPrivate::CachedQmlUnit by it, and has no other
     use for it.
+  - Qt's 'reads the data member QV4::CompiledData::LookupValidationFn
+    QQmlPrivate::CachedQmlUnit::validateLookupSignatures': gives a type
+    Python has no way to take yet.
 
   What to expect
   --------------
@@ -71,6 +89,13 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::CachedQmlUnit, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qmlData = Field()
+  aotCompiledFunctions = Field()
 
   #  Virtual Variables
 
@@ -78,9 +103,73 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @qmlData.GET
+  def _getQmlData(self) -> Optional[QV4.CompiledData.Unit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlPrivate::CachedQmlUnit::qmlData'.
+    """
+    #  reads the data member const QV4::CompiledData::Unit *
+    #      QQmlPrivate::CachedQmlUnit::qmlData
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate13CachedQmlUnit7qmlData',
+    )
+    return QV4.CompiledData.Unit._cuteAt(address)
+
+  @aotCompiledFunctions.GET
+  def _getAotCompiledFunctions(
+      self,
+  ) -> Optional[QQmlPrivate.AOTCompiledFunction]:
+    """
+    Reads Qt's data member 'const QQmlPrivate::AOTCompiledFunction *
+    QQmlPrivate::CachedQmlUnit::aotCompiledFunctions'.
+    """
+    #  reads the data member const AOTCompiledFunction *
+    #      QQmlPrivate::CachedQmlUnit::aotCompiledFunctions
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate13CachedQmlUnit20aotCompiledFunctions',
+    )
+    return QQmlPrivate.AOTCompiledFunction._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qmlData.SET
+  def _setQmlData(self, value: QV4.CompiledData.Unit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Unit *
+    QQmlPrivate::CachedQmlUnit::qmlData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+      raise TypeException('qmlData', value, QV4.CompiledData.Unit, NoneType)
+    #  writes the data member const QV4::CompiledData::Unit *
+    #      QQmlPrivate::CachedQmlUnit::qmlData
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate13CachedQmlUnit7qmlData',
+        self._addressOf(value),
+    )
+
+  @aotCompiledFunctions.SET
+  def _setAotCompiledFunctions(
+      self,
+      value: QQmlPrivate.AOTCompiledFunction,
+  ) -> None:
+    """
+    Writes Qt's data member 'const QQmlPrivate::AOTCompiledFunction *
+    QQmlPrivate::CachedQmlUnit::aotCompiledFunctions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlPrivate.AOTCompiledFunction, NoneType)):
+      raise TypeException(
+          'aotCompiledFunctions', value, QQmlPrivate.AOTCompiledFunction, NoneType)
+    #  writes the data member const AOTCompiledFunction *
+    #      QQmlPrivate::CachedQmlUnit::aotCompiledFunctions
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate13CachedQmlUnit20aotCompiledFunctions',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,9 +179,60 @@ class CachedQmlUnit(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CachedQmlUnit:
+    """
+    Gives a new QQmlPrivate::CachedQmlUnit made by Qt's copy constructor: a
+    C++ QQmlPrivate::CachedQmlUnit of its own, which Python owns, holding
+    what this one holds.
+    """
+    return CachedQmlUnit(self)
+
+  def __deepcopy__(self, memo: dict) -> CachedQmlUnit:
+    """As '__copy__': C++ copies a QQmlPrivate::CachedQmlUnit whole."""
+    return CachedQmlUnit(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::CachedQmlUnit::CachedQmlUnit()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-cachedqmlunit.html#CachedQmlUnit
+    """
+    #  QQmlPrivate::CachedQmlUnit::CachedQmlUnit()
+    self._noteCreation(CachedQmlUnit, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate13CachedQmlUnitC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CachedQmlUnit) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::CachedQmlUnit::CachedQmlUnit(const
+    QQmlPrivate::CachedQmlUnit &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-cachedqmlunit.html#CachedQmlUnit
+
+    Parameters
+    ----------
+
+    other : CachedQmlUnit
+      Passed on as a value: Qt reads the C++ QQmlPrivate::CachedQmlUnit,
+      which stays Python's own.
+    """
+    #  QQmlPrivate::CachedQmlUnit::CachedQmlUnit(const
+    #      QQmlPrivate::CachedQmlUnit &other)
+    self._noteCreation(CachedQmlUnit, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate13CachedQmlUnitC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

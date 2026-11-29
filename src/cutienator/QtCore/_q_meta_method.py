@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   'methodType', 'attributes', 'methodIndex', 'relativeMethodIndex',
   'revision', 'isConst', 'enclosingMetaObject', 'invoke', 'isValid',
   'fromRelativeMethodIndex', 'fromRelativeConstructorIndex', '__eq__',
-  '__ne__'. It can be made from Python, in 1 way; see '__init__'.
+  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QMetaMethod that Python can read are attributes, 1 in all:
+  'mobj'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,7 +92,7 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 45 functions Qt declares: 7 a template.
+  7 of the 46 functions Qt declares: 7 a template.
 
   What to expect
   --------------
@@ -238,12 +242,28 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetaMethod, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mobj = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mobj.GET
+  def _getMobj(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject * QMetaMethod::mobj'.
+    """
+    #  reads the data member const QMetaObject * QMetaMethod::mobj
+    address = self.uglySide.call('ritual_get_11QMetaMethod4mobj')
+    from . import QMetaObject
+    return QMetaObject._cuteAt(address)
 
   def methodSignature(self) -> QByteArray:
     """
@@ -992,6 +1012,21 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mobj.SET
+  def _setMobj(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject * QMetaMethod::mobj'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('mobj', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject * QMetaMethod::mobj
+    self.uglySide.call(
+        'ritual_set_11QMetaMethod4mobj',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -999,6 +1034,17 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QMetaMethod:
+    """
+    Gives a new QMetaMethod made by Qt's copy constructor: a C++ QMetaMethod
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QMetaMethod(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaMethod:
+    """As '__copy__': C++ copies a QMetaMethod whole."""
+    return QMetaMethod(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QMetaMethod) -> bool:
@@ -1075,6 +1121,26 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
     #  QMetaMethod::QMetaMethod()
     self._noteCreation(QMetaMethod, lambda: Rituals.call(
         'ritual_ZN11QMetaMethodC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaMethod) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaMethod::QMetaMethod(const
+    QMetaMethod &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetamethod.html#QMetaMethod
+
+    Parameters
+    ----------
+
+    other : QMetaMethod
+      Passed on as a value: Qt reads the C++ QMetaMethod, which stays
+      Python's own.
+    """
+    #  QMetaMethod::QMetaMethod(const QMetaMethod &other)
+    self._noteCreation(QMetaMethod, lambda: Rituals.call(
+        'ritual_ZN11QMetaMethodC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
   ritual and that Python can call so far, 12 names in all: 'name', 'setName',
   'tabOrder', 'setTabOrder', 'enabled', 'setEnabled', 'customClassName',
   'setCustomClassName', 'fakeSlots', 'setFakeSlots', 'fakeSignals',
-  'setFakeSignals'. It can be made from Python, in 1 way; see '__init__'.
+  'setFakeSignals'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's qdesigner_internal::MetaDataBaseItem that Python can
+  read are attributes, 6 in all: 'm_object', 'm_tabOrder', 'm_enabled',
+  'm_customClassName', 'm_fakeSlots', 'm_fakeSignals'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +117,111 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::MetaDataBaseItem, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_object = Field()
+  m_tabOrder = Field()
+  m_enabled = Field()
+  m_customClassName = Field()
+  m_fakeSlots = Field()
+  m_fakeSignals = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.GET
+  def _getM_object(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    qdesigner_internal::MetaDataBaseItem::m_object'.
+    """
+    #  reads the data member QObject *
+    #      qdesigner_internal::MetaDataBaseItem::m_object
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16MetaDataBaseItem8m_object',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_tabOrder.GET
+  def _getM_tabOrder(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::MetaDataBaseItem::m_tabOrder' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    qdesigner_internal::MetaDataBaseItem. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::MetaDataBaseItem::m_tabOrder
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16MetaDataBaseItem10m_tabOrder',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::MetaDataBaseItem::m_enabled'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::MetaDataBaseItem::m_enabled
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16MetaDataBaseItem9m_enabled',
+    )
+
+  @m_customClassName.GET
+  def _getM_customClassName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::MetaDataBaseItem::m_customClassName'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::MetaDataBaseItem::m_customClassName
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal16MetaDataBaseItem17m_customClassNa'
+        'me',
+    )
+
+  @m_fakeSlots.GET
+  def _getM_fakeSlots(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    qdesigner_internal::MetaDataBaseItem::m_fakeSlots' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::MetaDataBaseItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList
+    #      qdesigner_internal::MetaDataBaseItem::m_fakeSlots
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16MetaDataBaseItem11m_fakeSlots',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_fakeSignals.GET
+  def _getM_fakeSignals(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    qdesigner_internal::MetaDataBaseItem::m_fakeSignals' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::MetaDataBaseItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList
+    #      qdesigner_internal::MetaDataBaseItem::m_fakeSignals
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals',
+    )
+    return QStringList._cuteInside(address, self)
 
   def name(self) -> str:
     """
@@ -235,6 +340,110 @@ class MetaDataBaseItem(QDesignerMetaDataBaseItemInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_object.SET
+  def _setM_object(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    qdesigner_internal::MetaDataBaseItem::m_object'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_object', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      qdesigner_internal::MetaDataBaseItem::m_object
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16MetaDataBaseItem8m_object',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_tabOrder.SET
+  def _setM_tabOrder(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::MetaDataBaseItem::m_tabOrder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_tabOrder', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::MetaDataBaseItem::m_tabOrder
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16MetaDataBaseItem10m_tabOrder',
+        self._valueOf(value),
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::MetaDataBaseItem::m_enabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::MetaDataBaseItem::m_enabled
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16MetaDataBaseItem9m_enabled', value,
+    )
+
+  @m_customClassName.SET
+  def _setM_customClassName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::MetaDataBaseItem::m_customClassName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_customClassName', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::MetaDataBaseItem::m_customClassName
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16MetaDataBaseItem17m_customClassNa'
+        'me',
+        value,
+    )
+
+  @m_fakeSlots.SET
+  def _setM_fakeSlots(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    qdesigner_internal::MetaDataBaseItem::m_fakeSlots'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_fakeSlots', value, QStringList)
+    #  writes the data member QStringList
+    #      qdesigner_internal::MetaDataBaseItem::m_fakeSlots
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16MetaDataBaseItem11m_fakeSlots',
+        self._valueOf(value),
+    )
+
+  @m_fakeSignals.SET
+  def _setM_fakeSignals(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    qdesigner_internal::MetaDataBaseItem::m_fakeSignals'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_fakeSignals', value, QStringList)
+    #  writes the data member QStringList
+    #      qdesigner_internal::MetaDataBaseItem::m_fakeSignals
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals',
+        self._valueOf(value),
+    )
 
   @overload(str)
   def setName(self, name: str) -> None:

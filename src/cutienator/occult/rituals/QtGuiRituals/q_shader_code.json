@@ -17,6 +17,13 @@
     "ritual_ZN11QShaderCode13setEntryPointERK10QByteArray": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QShaderCodeD1Ev": ["nothing", "address"]
+    "ritual_ZN11QShaderCodeD1Ev": ["nothing", "address"],
+    "ritual_ZN11QShaderCodeC1ERKS_": ["address", "address"],
+    "ritual_get_11QShaderCode8m_shader": ["address", "address"],
+    "ritual_set_11QShaderCode8m_shader": ["nothing", "address", "address"],
+    "ritual_get_11QShaderCode12m_entryPoint": ["address", "address"],
+    "ritual_set_11QShaderCode12m_entryPoint": [
+      "nothing", "address", "address"
+    ]
   }
 }

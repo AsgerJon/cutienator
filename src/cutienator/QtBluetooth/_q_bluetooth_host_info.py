@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -25,6 +27,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QBluetoothAddress = WAIT['QBluetoothAddress']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
@@ -42,7 +48,9 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QBluetoothHostInfo that has a ritual and that Python
   can call so far, 8 names in all: '__eq__', '__ne__', 'address',
   'setAddress', 'name', 'setName', 'equals', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBluetoothHostInfo that Python can read are attributes, 1 in all: 'd_ptr';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +127,30 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothHostInfo, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QBluetoothHostInfoPrivate]:
+    """
+    Reads Qt's data member 'QBluetoothHostInfoPrivate *
+    QBluetoothHostInfo::d_ptr'.
+    """
+    #  reads the data member QBluetoothHostInfoPrivate *
+    #      QBluetoothHostInfo::d_ptr
+    address = self.uglySide.call('ritual_get_18QBluetoothHostInfo5d_ptr')
+    from . import QBluetoothHostInfoPrivate
+    return QBluetoothHostInfoPrivate._cuteAt(address)
 
   def address(self) -> QBluetoothAddress:
     """
@@ -162,6 +188,23 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QBluetoothHostInfoPrivate) -> None:
+    """
+    Writes Qt's data member 'QBluetoothHostInfoPrivate *
+    QBluetoothHostInfo::d_ptr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QBluetoothHostInfoPrivate
+    if not isinstance(value, (QBluetoothHostInfoPrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QBluetoothHostInfoPrivate, NoneType)
+    #  writes the data member QBluetoothHostInfoPrivate *
+    #      QBluetoothHostInfo::d_ptr
+    self.uglySide.call(
+        'ritual_set_18QBluetoothHostInfo5d_ptr', self._addressOf(value),
+    )
 
   @overload(QBluetoothAddress)
   def setAddress(self, address: QBluetoothAddress) -> None:
@@ -209,6 +252,18 @@ class QBluetoothHostInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QBluetoothHostInfo:
+    """
+    Gives a new QBluetoothHostInfo made by Qt's copy constructor: a C++
+    QBluetoothHostInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QBluetoothHostInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QBluetoothHostInfo:
+    """As '__copy__': C++ copies a QBluetoothHostInfo whole."""
+    return QBluetoothHostInfo(self)
 
   @overload(THIS)
   def __eq__(self, b: QBluetoothHostInfo) -> bool:

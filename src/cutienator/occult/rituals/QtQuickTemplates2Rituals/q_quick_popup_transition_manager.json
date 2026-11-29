@@ -19,6 +19,10 @@
     ],
     "ritual_own_ZN28QQuickPopupTransitionManager8finishedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQuickPopupTransitionManager5popup": ["address", "address"],
+    "ritual_set_28QQuickPopupTransitionManager5popup": [
+      "nothing", "address", "address"
     ]
   }
 }

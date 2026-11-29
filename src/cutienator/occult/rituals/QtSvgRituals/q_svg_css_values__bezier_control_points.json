@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN13QSvgCssValues19BezierControlPointsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13QSvgCssValues19BezierControlPointsC1Ev": ["address"],
+    "ritual_ZN13QSvgCssValues19BezierControlPointsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_13QSvgCssValues19BezierControlPoints2c1": [
+      "address", "address"
+    ],
+    "ritual_set_13QSvgCssValues19BezierControlPoints2c1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSvgCssValues19BezierControlPoints2c2": [
+      "address", "address"
+    ],
+    "ritual_set_13QSvgCssValues19BezierControlPoints2c2": [
+      "nothing", "address", "address"
     ]
   }
 }

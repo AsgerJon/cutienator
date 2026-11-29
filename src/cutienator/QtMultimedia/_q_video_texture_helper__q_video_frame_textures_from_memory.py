@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QVideoTextureHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +49,10 @@ class QVideoFrameTexturesFromMemory(QVideoTextureHelper.QVideoFrameTexturesFromR
 
   Every function of Qt's QVideoTextureHelper::QVideoFrameTexturesFromMemory
   that has a ritual and that Python can call so far, 2 names in all:
-  'setMappedFrame', 'onFrameEndInvoked'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setMappedFrame', 'onFrameEndInvoked'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's
+  QVideoTextureHelper::QVideoFrameTexturesFromMemory that Python can read are
+  attributes, 1 in all: 'm_mappedFrame'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +98,13 @@ class QVideoFrameTexturesFromMemory(QVideoTextureHelper.QVideoFrameTexturesFromR
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QVideoTextureHelper::QVideoFrameTexturesFromMemory, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_mappedFrame = Field()
 
   #  Virtual Variables
 
@@ -100,9 +112,46 @@ class QVideoFrameTexturesFromMemory(QVideoTextureHelper.QVideoFrameTexturesFromR
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_mappedFrame.GET
+  def _getM_mappedFrame(self) -> QVideoFrame:
+    """
+    Reads Qt's data member 'QVideoFrame
+    QVideoTextureHelper::QVideoFrameTexturesFromMemory::m_mappedFrame' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QVideoTextureHelper::QVideoFrameTexturesFromMemory. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVideoFrame
+    #      QVideoTextureHelper::QVideoFrameTexturesFromMemory::m_mappedFrame
+    address = self.uglySide.call(
+        'ritual_get_19QVideoTextureHelper29QVideoFrameTexturesFromMemory13m'
+        '_mappedFrame',
+    )
+    from . import QVideoFrame
+    return QVideoFrame._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mappedFrame.SET
+  def _setM_mappedFrame(self, value: QVideoFrame) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame
+    QVideoTextureHelper::QVideoFrameTexturesFromMemory::m_mappedFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoFrame
+    if not isinstance(value, QVideoFrame):
+      raise TypeException('m_mappedFrame', value, QVideoFrame)
+    #  writes the data member QVideoFrame
+    #      QVideoTextureHelper::QVideoFrameTexturesFromMemory::m_mappedFrame
+    self.uglySide.call(
+        'ritual_set_19QVideoTextureHelper29QVideoFrameTexturesFromMemory13m'
+        '_mappedFrame',
+        self._valueOf(value),
+    )
 
   @overload(QVideoFrame)
   def setMappedFrame(self, mappedFrame: QVideoFrame) -> None:
@@ -140,6 +189,22 @@ class QVideoFrameTexturesFromMemory(QVideoTextureHelper.QVideoFrameTexturesFromR
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoTextureHelper::QVideoFrameTexturesFromMemory::
+    QVideoFrameTexturesFromMemory()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideotexturehelper-qvideoframetexturesfrommemory.html
+    """
+    #  QVideoTextureHelper::QVideoFrameTexturesFromMemory::
+    #      QVideoFrameTexturesFromMemory()
+    self._noteCreation(QVideoFrameTexturesFromMemory, lambda: Rituals.call(
+        'ritual_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

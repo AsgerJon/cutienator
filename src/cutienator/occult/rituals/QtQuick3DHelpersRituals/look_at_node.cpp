@@ -357,3 +357,21 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_LookAtNode(LookAtNode *self, const char *key, void *call) {
   return static_cast<CuteLookAtNode *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DNode * LookAtNode::m_target
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_10LookAtNode8m_target(LookAtNode *self) {
+  return self->m_target;
+}
+
+//  writes the data member QQuick3DNode * LookAtNode::m_target
+extern "C" Q_DECL_EXPORT
+void ritual_set_10LookAtNode8m_target(
+    LookAtNode *self,
+    QQuick3DNode *value) {
+  self->m_target = value;
+}

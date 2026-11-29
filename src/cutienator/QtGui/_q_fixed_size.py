@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QFixedSize that has a ritual and that Python can
   call so far, 2 names in all: 'toSizeF', 'fromSizeF'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's QFixedSize that
+  Python can read are attributes, 2 in all: 'width', 'height'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +118,43 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFixedSize, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.GET
+  def _getWidth(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFixedSize::width' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QFixedSize. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFixedSize::width
+    address = self.uglySide.call('ritual_get_10QFixedSize5width')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
+
+  @height.GET
+  def _getHeight(self) -> QFixed:
+    """
+    Reads Qt's data member 'QFixed QFixedSize::height' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QFixedSize. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFixed QFixedSize::height
+    address = self.uglySide.call('ritual_get_10QFixedSize6height')
+    from . import QFixed
+    return QFixed._cuteInside(address, self)
 
   def toSizeF(self) -> QSizeF:
     """
@@ -141,6 +177,32 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @width.SET
+  def _setWidth(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFixedSize::width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('width', value, QFixed)
+    #  writes the data member QFixed QFixedSize::width
+    self.uglySide.call('ritual_set_10QFixedSize5width', self._valueOf(value))
+
+  @height.SET
+  def _setHeight(self, value: QFixed) -> None:
+    """
+    Writes Qt's data member 'QFixed QFixedSize::height'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QFixed
+    if not isinstance(value, QFixed):
+      raise TypeException('height', value, QFixed)
+    #  writes the data member QFixed QFixedSize::height
+    self.uglySide.call(
+        'ritual_set_10QFixedSize6height', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,6 +210,17 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QFixedSize:
+    """
+    Gives a new QFixedSize made by Qt's copy constructor: a C++ QFixedSize of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QFixedSize(self)
+
+  def __deepcopy__(self, memo: dict) -> QFixedSize:
+    """As '__copy__': C++ copies a QFixedSize whole."""
+    return QFixedSize(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +262,26 @@ class QFixedSize(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QFixedSize, lambda: Rituals.call(
         'ritual_ZN10QFixedSizeC1E6QFixedS0_',
         self._valueOf(_width), self._valueOf(_height),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFixedSize) -> None:
+    """
+    Notes what was given, for Qt's 'QFixedSize::QFixedSize(const QFixedSize
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfixedsize.html#QFixedSize
+
+    Parameters
+    ----------
+
+    other : QFixedSize
+      Passed on as a value: Qt reads the C++ QFixedSize, which stays Python's
+      own.
+    """
+    #  QFixedSize::QFixedSize(const QFixedSize &other)
+    self._noteCreation(QFixedSize, lambda: Rituals.call(
+        'ritual_ZN10QFixedSizeC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

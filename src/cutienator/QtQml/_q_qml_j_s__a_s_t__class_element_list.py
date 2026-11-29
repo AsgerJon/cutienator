@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class ClassElementList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ClassElementList that has a ritual and
   that Python can call so far, 4 names in all: 'append',
   'firstSourceLocation', 'lastSourceLocation', 'finish'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::AST::ClassElementList that Python can read are attributes, 3 in
+  all: 'isStatic', 'next', 'property'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +91,56 @@ class ClassElementList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ClassElementList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  isStatic = Field()
+  next = Field()
+  property = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isStatic.GET
+  def _getIsStatic(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJS::AST::ClassElementList::isStatic'.
+    """
+    #  reads the data member bool QQmlJS::AST::ClassElementList::isStatic
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ClassElementList8isStatic',
+    )
+
+  @next.GET
+  def _getNext(self) -> Optional[ClassElementList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ClassElementList *
+    QQmlJS::AST::ClassElementList::next'.
+    """
+    #  reads the data member ClassElementList *
+    #      QQmlJS::AST::ClassElementList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ClassElementList4next',
+    )
+    return ClassElementList._cuteAt(address)
+
+  @property.GET
+  def _getProperty(self) -> Optional[QQmlJS.AST.PatternProperty]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::PatternProperty *
+    QQmlJS::AST::ClassElementList::property'.
+    """
+    #  reads the data member PatternProperty *
+    #      QQmlJS::AST::ClassElementList::property
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ClassElementList8property',
+    )
+    return QQmlJS.AST.PatternProperty._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +195,52 @@ class ClassElementList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isStatic.SET
+  def _setIsStatic(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJS::AST::ClassElementList::isStatic'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isStatic', value, bool)
+    #  writes the data member bool QQmlJS::AST::ClassElementList::isStatic
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ClassElementList8isStatic', value,
+    )
+
+  @next.SET
+  def _setNext(self, value: ClassElementList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ClassElementList *
+    QQmlJS::AST::ClassElementList::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (ClassElementList, NoneType)):
+      raise TypeException('next', value, ClassElementList, NoneType)
+    #  writes the data member ClassElementList *
+    #      QQmlJS::AST::ClassElementList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ClassElementList4next',
+        self._addressOf(value),
+    )
+
+  @property.SET
+  def _setProperty(self, value: QQmlJS.AST.PatternProperty) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::PatternProperty *
+    QQmlJS::AST::ClassElementList::property'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.PatternProperty, NoneType)):
+      raise TypeException(
+          'property', value, QQmlJS.AST.PatternProperty, NoneType)
+    #  writes the data member PatternProperty *
+    #      QQmlJS::AST::ClassElementList::property
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ClassElementList8property',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

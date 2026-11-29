@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QVideoOutputOrientationHandler(QObject):
   that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'currentOrientation', 'setIsRecording', 'isRecording',
   'orientationChanged', 'screenOrientationChanged'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QVideoOutputOrientationHandler that Python can read are attributes, 1 in
+  all: 'm_currentOrientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -174,12 +178,30 @@ class QVideoOutputOrientationHandler(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoOutputOrientationHandler, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_currentOrientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentOrientation.GET
+  def _getM_currentOrientation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QVideoOutputOrientationHandler::m_currentOrientation'.
+    """
+    #  reads the data member int
+    #      QVideoOutputOrientationHandler::m_currentOrientation
+    return self.uglySide.call(
+        'ritual_get_30QVideoOutputOrientationHandler20m_currentOrientation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -219,6 +241,22 @@ class QVideoOutputOrientationHandler(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_currentOrientation.SET
+  def _setM_currentOrientation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QVideoOutputOrientationHandler::m_currentOrientation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentOrientation', value, int)
+    #  writes the data member int
+    #      QVideoOutputOrientationHandler::m_currentOrientation
+    self.uglySide.call(
+        'ritual_set_30QVideoOutputOrientationHandler20m_currentOrientation',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

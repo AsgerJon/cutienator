@@ -703,3 +703,132 @@ qint64 ritual_own_ZNK41QNonContiguousByteDeviceThreadForwardImpl4sizeEv(
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  reads the data member bool
+//      QNonContiguousByteDeviceThreadForwardImpl::wantDataPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_41QNonContiguousByteDeviceThreadForwardImpl15wantDataPending(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return self->wantDataPending;
+}
+
+//  writes the data member bool
+//      QNonContiguousByteDeviceThreadForwardImpl::wantDataPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl15wantDataPending(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    bool value) {
+  self->wantDataPending = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceThreadForwardImpl::m_amount
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_41QNonContiguousByteDeviceThreadForwardImpl8m_amount(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return self->m_amount;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceThreadForwardImpl::m_amount
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl8m_amount(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    qint64 value) {
+  self->m_amount = value;
+}
+
+//  reads the data member char *
+//      QNonContiguousByteDeviceThreadForwardImpl::m_data
+extern "C" Q_DECL_EXPORT
+char *ritual_get_41QNonContiguousByteDeviceThreadForwardImpl6m_data(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return self->m_data;
+}
+
+//  writes the data member char *
+//      QNonContiguousByteDeviceThreadForwardImpl::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl6m_data(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    char *value) {
+  self->m_data = value;
+}
+
+//  reads the data member QByteArray
+//      QNonContiguousByteDeviceThreadForwardImpl::m_dataArray
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_41QNonContiguousByteDeviceThreadForwardImpl11m_dataArray(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return &self->m_dataArray;
+}
+
+//  writes the data member QByteArray
+//      QNonContiguousByteDeviceThreadForwardImpl::m_dataArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl11m_dataArray(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    const QByteArray *value) {
+  self->m_dataArray = *value;
+}
+
+//  reads the data member bool
+//      QNonContiguousByteDeviceThreadForwardImpl::m_atEnd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_41QNonContiguousByteDeviceThreadForwardImpl7m_atEnd(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return self->m_atEnd;
+}
+
+//  writes the data member bool
+//      QNonContiguousByteDeviceThreadForwardImpl::m_atEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl7m_atEnd(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    bool value) {
+  self->m_atEnd = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceThreadForwardImpl::m_size
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_41QNonContiguousByteDeviceThreadForwardImpl6m_size(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return self->m_size;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceThreadForwardImpl::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl6m_size(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    qint64 value) {
+  self->m_size = value;
+}
+
+//  reads the data member qint64
+//      QNonContiguousByteDeviceThreadForwardImpl::m_pos
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_41QNonContiguousByteDeviceThreadForwardImpl5m_pos(
+    QNonContiguousByteDeviceThreadForwardImpl *self) {
+  return self->m_pos;
+}
+
+//  writes the data member qint64
+//      QNonContiguousByteDeviceThreadForwardImpl::m_pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_41QNonContiguousByteDeviceThreadForwardImpl5m_pos(
+    QNonContiguousByteDeviceThreadForwardImpl *self,
+    qint64 value) {
+  self->m_pos = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

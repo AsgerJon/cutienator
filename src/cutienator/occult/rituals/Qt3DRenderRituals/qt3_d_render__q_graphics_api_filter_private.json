@@ -17,6 +17,12 @@
     ],
     "ritual_ZNK10Qt3DRender25QGraphicsApiFilterPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QGraphicsApiFilterPrivate6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QGraphicsApiFilterPrivate6m_data": [
+      "nothing", "address", "address"
     ]
   }
 }

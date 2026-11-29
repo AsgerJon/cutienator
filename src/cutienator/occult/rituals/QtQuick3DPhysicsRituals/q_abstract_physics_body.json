@@ -35,6 +35,18 @@
     ],
     "ritual_ZN20QAbstractPhysicsBody24simulationEnabledChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_20QAbstractPhysicsBody17m_physicsMaterial": [
+      "address", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsBody17m_physicsMaterial": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QAbstractPhysicsBody19m_simulationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_20QAbstractPhysicsBody19m_simulationEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -316,3 +316,75 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21SignalHandlerResolverD1Ev(SignalHandlerResolver *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlirbuilder_p.h>
+#include <QtQml/6.12.0/QtQml/private/qqmlcustomparser_p.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+
+//  SignalHandlerResolver::SignalHandlerResolver(const SignalHandlerResolver
+//      &other)
+extern "C" Q_DECL_EXPORT
+SignalHandlerResolver *ritual_ZN21SignalHandlerResolverC1ERKS_(
+    const SignalHandlerResolver *other) {
+  return new SignalHandlerResolver(*other);
+}
+
+//  reads the data member QQmlTypeLoader * SignalHandlerResolver::typeLoader
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_21SignalHandlerResolver10typeLoader(
+    SignalHandlerResolver *self) {
+  return self->typeLoader;
+}
+
+//  writes the data member QQmlTypeLoader * SignalHandlerResolver::typeLoader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21SignalHandlerResolver10typeLoader(
+    SignalHandlerResolver *self,
+    QQmlTypeLoader *value) {
+  self->typeLoader = value;
+}
+
+//  reads the data member const QList<QmlIR::Object *> &
+//      SignalHandlerResolver::qmlObjects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_21SignalHandlerResolver10qmlObjects(
+    SignalHandlerResolver *self) {
+  return new QList<QmlIR::Object *>(self->qmlObjects);
+}
+
+//  reads the data member const QQmlImports * SignalHandlerResolver::imports
+extern "C" Q_DECL_EXPORT
+const QQmlImports *ritual_get_21SignalHandlerResolver7imports(
+    SignalHandlerResolver *self) {
+  return self->imports;
+}
+
+//  writes the data member const QQmlImports * SignalHandlerResolver::imports
+extern "C" Q_DECL_EXPORT
+void ritual_set_21SignalHandlerResolver7imports(
+    SignalHandlerResolver *self,
+    const QQmlImports *value) {
+  self->imports = value;
+}
+
+//  reads the data member const QHash<int, QQmlCustomParser *> &
+//      SignalHandlerResolver::customParsers
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlCustomParser *> *ritual_get_21SignalHandlerResolver13customParsers(
+    SignalHandlerResolver *self) {
+  return new QHash<int, QQmlCustomParser *>(self->customParsers);
+}
+
+//  reads the data member const QQmlPropertyCacheVector *const
+//      SignalHandlerResolver::propertyCaches
+extern "C" Q_DECL_EXPORT
+const QQmlPropertyCacheVector *ritual_get_21SignalHandlerResolver14propertyCaches(
+    SignalHandlerResolver *self) {
+  return self->propertyCaches;
+}

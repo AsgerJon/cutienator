@@ -1205,3 +1205,54 @@ void ritual_own_ZN25QDeclarativeCircleMapItem20afterViewportChangedERK26QGeoMapV
   static_cast<OwnQDeclarativeCircleMapItem *>(self)->OwnQDeclarativeCircleMapItem::afterViewportChanged(
       *event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeocircle.h>
+
+//  reads the data member QGeoCircle QDeclarativeCircleMapItem::m_circle
+extern "C" Q_DECL_EXPORT
+QGeoCircle *ritual_get_25QDeclarativeCircleMapItem8m_circle(
+    QDeclarativeCircleMapItem *self) {
+  return &self->m_circle;
+}
+
+//  writes the data member QGeoCircle QDeclarativeCircleMapItem::m_circle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeCircleMapItem8m_circle(
+    QDeclarativeCircleMapItem *self,
+    const QGeoCircle *value) {
+  self->m_circle = *value;
+}
+
+//  reads the data member QColor QDeclarativeCircleMapItem::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QDeclarativeCircleMapItem7m_color(
+    QDeclarativeCircleMapItem *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QDeclarativeCircleMapItem::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeCircleMapItem7m_color(
+    QDeclarativeCircleMapItem *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member bool QDeclarativeCircleMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QDeclarativeCircleMapItem18m_updatingGeometry(
+    QDeclarativeCircleMapItem *self) {
+  return self->m_updatingGeometry;
+}
+
+//  writes the data member bool QDeclarativeCircleMapItem::m_updatingGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeCircleMapItem18m_updatingGeometry(
+    QDeclarativeCircleMapItem *self,
+    bool value) {
+  self->m_updatingGeometry = value;
+}

@@ -80,3 +80,22 @@ int ritual_own_ZN17QLottieShapeLayer5parseERK11QJsonObject(
     const QJsonObject *definition) {
   return self->QLottieShapeLayer::parse(*definition);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLottieTrimPath * QLottieShapeLayer::m_appliedTrim
+extern "C" Q_DECL_EXPORT
+QLottieTrimPath *ritual_get_17QLottieShapeLayer13m_appliedTrim(
+    QLottieShapeLayer *self) {
+  return self->m_appliedTrim;
+}
+
+//  writes the data member QLottieTrimPath * QLottieShapeLayer::m_appliedTrim
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QLottieShapeLayer13m_appliedTrim(
+    QLottieShapeLayer *self,
+    QLottieTrimPath *value) {
+  self->m_appliedTrim = value;
+}

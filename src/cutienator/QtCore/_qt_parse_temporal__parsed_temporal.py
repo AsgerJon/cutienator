@@ -15,9 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QtParseTimeZone
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,9 +55,11 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   -----------
 
   Every function of Qt's QtParseTemporal::ParsedTemporal that has a ritual
-  and that Python can call so far, 2 names in all: 'date', 'time'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'date', 'time'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtParseTemporal::ParsedTemporal that Python can read are attributes, 7 in
+  all: 'millis', 'second', 'minute', 'hour', 'dayOfWeek', 'dayOfMonth',
+  'month'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +104,94 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtParseTemporal::ParsedTemporal, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  millis = Field()
+  second = Field()
+  minute = Field()
+  hour = Field()
+  dayOfWeek = Field()
+  dayOfMonth = Field()
+  month = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @millis.GET
+  def _getMillis(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::millis'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::millis
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal6millis',
+    )
+
+  @second.GET
+  def _getSecond(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::second'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::second
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal6second',
+    )
+
+  @minute.GET
+  def _getMinute(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::minute'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::minute
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal6minute',
+    )
+
+  @hour.GET
+  def _getHour(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::hour'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::hour
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal4hour',
+    )
+
+  @dayOfWeek.GET
+  def _getDayOfWeek(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::dayOfWeek'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::dayOfWeek
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal9dayOfWeek',
+    )
+
+  @dayOfMonth.GET
+  def _getDayOfMonth(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::dayOfMonth'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::dayOfMonth
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal10dayOfMonth',
+    )
+
+  @month.GET
+  def _getMonth(self) -> int:
+    """
+    Reads Qt's data member 'int QtParseTemporal::ParsedTemporal::month'.
+    """
+    #  reads the data member int QtParseTemporal::ParsedTemporal::month
+    return self.uglySide.call(
+        'ritual_get_15QtParseTemporal14ParsedTemporal5month',
+    )
 
   @overload(QCalendar)
   @overload(QCalendar, QDate)
@@ -182,6 +270,98 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @millis.SET
+  def _setMillis(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtParseTemporal::ParsedTemporal::millis'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('millis', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::millis
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal6millis', value,
+    )
+
+  @second.SET
+  def _setSecond(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtParseTemporal::ParsedTemporal::second'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('second', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::second
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal6second', value,
+    )
+
+  @minute.SET
+  def _setMinute(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtParseTemporal::ParsedTemporal::minute'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minute', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::minute
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal6minute', value,
+    )
+
+  @hour.SET
+  def _setHour(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtParseTemporal::ParsedTemporal::hour'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hour', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::hour
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal4hour', value,
+    )
+
+  @dayOfWeek.SET
+  def _setDayOfWeek(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtParseTemporal::ParsedTemporal::dayOfWeek'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dayOfWeek', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::dayOfWeek
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal9dayOfWeek', value,
+    )
+
+  @dayOfMonth.SET
+  def _setDayOfMonth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtParseTemporal::ParsedTemporal::dayOfMonth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dayOfMonth', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::dayOfMonth
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal10dayOfMonth', value,
+    )
+
+  @month.SET
+  def _setMonth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QtParseTemporal::ParsedTemporal::month'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('month', value, int)
+    #  writes the data member int QtParseTemporal::ParsedTemporal::month
+    self.uglySide.call(
+        'ritual_set_15QtParseTemporal14ParsedTemporal5month', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,9 +370,61 @@ class ParsedTemporal(QtParseTimeZone.ParsedZone):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ParsedTemporal:
+    """
+    Gives a new QtParseTemporal::ParsedTemporal made by Qt's copy
+    constructor: a C++ QtParseTemporal::ParsedTemporal of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ParsedTemporal(self)
+
+  def __deepcopy__(self, memo: dict) -> ParsedTemporal:
+    """As '__copy__': C++ copies a QtParseTemporal::ParsedTemporal whole."""
+    return ParsedTemporal(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseTemporal::ParsedTemporal::ParsedTemporal()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparsetemporal-parsedtemporal.html#ParsedTemporal
+    """
+    #  QtParseTemporal::ParsedTemporal::ParsedTemporal()
+    self._noteCreation(ParsedTemporal, lambda: Rituals.call(
+        'ritual_ZN15QtParseTemporal14ParsedTemporalC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParsedTemporal) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtParseTemporal::ParsedTemporal::ParsedTemporal(const
+    QtParseTemporal::ParsedTemporal &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtparsetemporal-parsedtemporal.html#ParsedTemporal
+
+    Parameters
+    ----------
+
+    other : ParsedTemporal
+      Passed on as a value: Qt reads the C++ QtParseTemporal::ParsedTemporal,
+      which stays Python's own.
+    """
+    #  QtParseTemporal::ParsedTemporal::ParsedTemporal(const
+    #      QtParseTemporal::ParsedTemporal &other)
+    self._noteCreation(ParsedTemporal, lambda: Rituals.call(
+        'ritual_ZN15QtParseTemporal14ParsedTemporalC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

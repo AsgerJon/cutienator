@@ -80,6 +80,76 @@
     "ritual_take_QUnifiedTimer": ["bool", "address", "chars", "address"],
     "ritual_own_ZN13QUnifiedTimer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_13QUnifiedTimer6driver": ["address", "address"],
+    "ritual_set_13QUnifiedTimer6driver": ["nothing", "address", "address"],
+    "ritual_get_13QUnifiedTimer4time": ["address", "address"],
+    "ritual_set_13QUnifiedTimer4time": ["nothing", "address", "address"],
+    "ritual_get_13QUnifiedTimer8lastTick": ["long long", "address"],
+    "ritual_set_13QUnifiedTimer8lastTick": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13QUnifiedTimer14timingInterval": ["int", "address"],
+    "ritual_set_13QUnifiedTimer14timingInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QUnifiedTimer19currentAnimationIdx": ["int", "address"],
+    "ritual_set_13QUnifiedTimer19currentAnimationIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QUnifiedTimer10insideTick": ["bool", "address"],
+    "ritual_set_13QUnifiedTimer10insideTick": ["nothing", "address", "bool"],
+    "ritual_get_13QUnifiedTimer13insideRestart": ["bool", "address"],
+    "ritual_set_13QUnifiedTimer13insideRestart": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QUnifiedTimer16consistentTiming": ["bool", "address"],
+    "ritual_set_13QUnifiedTimer16consistentTiming": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QUnifiedTimer18startTimersPending": ["bool", "address"],
+    "ritual_set_13QUnifiedTimer18startTimersPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QUnifiedTimer16stopTimerPending": ["bool", "address"],
+    "ritual_set_13QUnifiedTimer16stopTimerPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QUnifiedTimer18allowNegativeDelta": ["bool", "address"],
+    "ritual_set_13QUnifiedTimer18allowNegativeDelta": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QUnifiedTimer13speedModifier": ["double", "address"],
+    "ritual_set_13QUnifiedTimer13speedModifier": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_13QUnifiedTimer15animationTimers": ["address", "address"],
+    "ritual_set_13QUnifiedTimer15animationTimers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QUnifiedTimer22animationTimersToStart": [
+      "address", "address"
+    ],
+    "ritual_set_13QUnifiedTimer22animationTimersToStart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QUnifiedTimer21pausedAnimationTimers": [
+      "address", "address"
+    ],
+    "ritual_set_13QUnifiedTimer21pausedAnimationTimers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QUnifiedTimer16profilerCallback": ["address", "address"],
+    "ritual_set_13QUnifiedTimer16profilerCallback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QUnifiedTimer15driverStartTime": ["long long", "address"],
+    "ritual_set_13QUnifiedTimer15driverStartTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13QUnifiedTimer13temporalDrift": ["long long", "address"],
+    "ritual_set_13QUnifiedTimer13temporalDrift": [
+      "nothing", "address", "long long"
     ]
   }
 }

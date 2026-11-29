@@ -20,6 +20,14 @@
     ],
     "ritual_drop_QQStyleKitControl__QQmlListProperty_QQStyleKitVariation": [
       "nothing", "address"
+    ],
+    "ritual_get_17QQStyleKitControl12m_variations": ["address", "address"],
+    "ritual_set_17QQStyleKitControl12m_variations": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QQStyleKitControl15m_writtenStates": ["int", "address"],
+    "ritual_set_17QQStyleKitControl15m_writtenStates": [
+      "nothing", "address", "int"
     ]
   }
 }

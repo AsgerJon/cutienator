@@ -554,3 +554,26 @@ bool ritual_own_ZN29QQuickTableViewPointerHandler15wantsEventPointEPK13QPointerE
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  reads the data member State QQuickTableViewPointerHandler::m_state
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPointerHandler::State ritual_get_29QQuickTableViewPointerHandler7m_state(
+    QQuickTableViewPointerHandler *self) {
+  return self->m_state;
+}
+
+//  writes the data member State QQuickTableViewPointerHandler::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickTableViewPointerHandler7m_state(
+    QQuickTableViewPointerHandler *self,
+    QQuickTableViewPointerHandler::State value) {
+  self->m_state = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

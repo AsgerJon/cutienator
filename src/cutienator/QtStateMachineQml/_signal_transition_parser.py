@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtQml import QQmlCustomParser
 
 
@@ -32,8 +36,8 @@ class SignalTransitionParser(QQmlCustomParser):
   What exists
   -----------
 
-  No function of Qt's SignalTransitionParser yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's SignalTransitionParser yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,9 +111,59 @@ class SignalTransitionParser(QQmlCustomParser):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SignalTransitionParser:
+    """
+    Gives a new SignalTransitionParser made by Qt's copy constructor: a C++
+    SignalTransitionParser of its own, which Python owns, holding what this
+    one holds.
+    """
+    return SignalTransitionParser(self)
+
+  def __deepcopy__(self, memo: dict) -> SignalTransitionParser:
+    """As '__copy__': C++ copies a SignalTransitionParser whole."""
+    return SignalTransitionParser(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'SignalTransitionParser::SignalTransitionParser()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/signaltransitionparser.html#SignalTransitionParser
+    """
+    #  SignalTransitionParser::SignalTransitionParser()
+    self._noteCreation(SignalTransitionParser, lambda: Rituals.call(
+        'ritual_ZN22SignalTransitionParserC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SignalTransitionParser) -> None:
+    """
+    Notes what was given, for Qt's
+    'SignalTransitionParser::SignalTransitionParser(const
+    SignalTransitionParser &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/signaltransitionparser.html#SignalTransitionParser
+
+    Parameters
+    ----------
+
+    other : SignalTransitionParser
+      Passed on as a value: Qt reads the C++ SignalTransitionParser, which
+      stays Python's own.
+    """
+    #  SignalTransitionParser::SignalTransitionParser(const
+    #      SignalTransitionParser &other)
+    self._noteCreation(SignalTransitionParser, lambda: Rituals.call(
+        'ritual_ZN22SignalTransitionParserC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

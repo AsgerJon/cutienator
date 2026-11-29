@@ -17,10 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from . import QOrderedMutexLocker, QSharedData, QStringList
+from . import QHash, QOrderedMutexLocker, QSharedData, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -57,7 +59,9 @@ class QProcessEnvironmentPrivate(QSharedData):
   Every function of Qt's QProcessEnvironmentPrivate that has a ritual and
   that Python can call so far, 8 names in all: 'prepareName', 'nameToString',
   'prepareValue', 'valueToString', 'fromList', 'toList', 'keys', 'insert'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QProcessEnvironmentPrivate that Python can read are attributes, 1 in
+  all: 'nameMap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -399,12 +403,33 @@ class QProcessEnvironmentPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProcessEnvironmentPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  nameMap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nameMap.GET
+  def _getNameMap(self) -> QHash[str, QByteArray]:
+    """
+    Reads Qt's data member 'QProcessEnvironmentPrivate::NameHash
+    QProcessEnvironmentPrivate::nameMap' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QProcessEnvironmentPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member NameHash QProcessEnvironmentPrivate::nameMap
+    address = self.uglySide.call(
+        'ritual_get_26QProcessEnvironmentPrivate7nameMap',
+    )
+    from . import QByteArray
+    return QHash[str, QByteArray]._cuteInside(address, self)
 
   @overload(str)
   def prepareName(self, name: str) -> QByteArray:
@@ -567,6 +592,24 @@ class QProcessEnvironmentPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nameMap.SET
+  def _setNameMap(self, value: QHash[str, QByteArray]) -> None:
+    """
+    Writes Qt's data member 'QProcessEnvironmentPrivate::NameHash
+    QProcessEnvironmentPrivate::nameMap'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QByteArray](value)
+    if not isinstance(value, QHash[str, QByteArray]):
+      raise TypeException('nameMap', value, QHash[str, QByteArray])
+    #  writes the data member NameHash QProcessEnvironmentPrivate::nameMap
+    self.uglySide.call(
+        'ritual_set_26QProcessEnvironmentPrivate7nameMap',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -574,6 +617,18 @@ class QProcessEnvironmentPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QProcessEnvironmentPrivate:
+    """
+    Gives a new QProcessEnvironmentPrivate made by Qt's copy constructor: a
+    C++ QProcessEnvironmentPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QProcessEnvironmentPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QProcessEnvironmentPrivate:
+    """As '__copy__': C++ copies a QProcessEnvironmentPrivate whole."""
+    return QProcessEnvironmentPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

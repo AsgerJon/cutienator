@@ -19,6 +19,30 @@
     ],
     "ritual_take_QNetworkAccessCache_CacheableObject": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QNetworkAccessCache15CacheableObject3key": [
+      "address", "address"
+    ],
+    "ritual_set_19QNetworkAccessCache15CacheableObject3key": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QNetworkAccessCache15CacheableObject7expires": [
+      "bool", "address"
+    ],
+    "ritual_set_19QNetworkAccessCache15CacheableObject7expires": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QNetworkAccessCache15CacheableObject9shareable": [
+      "bool", "address"
+    ],
+    "ritual_set_19QNetworkAccessCache15CacheableObject9shareable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QNetworkAccessCache15CacheableObject20expiryTimeoutSeconds": [
+      "long long", "address"
+    ],
+    "ritual_set_19QNetworkAccessCache15CacheableObject20expiryTimeoutSeconds": [
+      "nothing", "address", "long long"
     ]
   }
 }

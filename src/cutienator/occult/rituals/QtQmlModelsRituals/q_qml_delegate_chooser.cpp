@@ -166,3 +166,51 @@ void ritual_drop_QQmlDelegateChooser__QQmlListProperty_QQmlDelegateChoice(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtCore/qlist.h>
+
+//  QQmlDelegateChooser::QQmlDelegateChooser()
+extern "C" Q_DECL_EXPORT
+QQmlDelegateChooser *ritual_ZN19QQmlDelegateChooserC1Ev() {
+  return new QQmlDelegateChooser();
+}
+
+//  reads the data member QString QQmlDelegateChooser::m_role
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlDelegateChooser6m_role(QQmlDelegateChooser *self) {
+  return new QString(self->m_role);
+}
+
+//  writes the data member QString QQmlDelegateChooser::m_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlDelegateChooser6m_role(
+    QQmlDelegateChooser *self,
+    const QString *value) {
+  self->m_role = *value;
+}
+
+//  reads the data member QList<QQmlDelegateChoice *>
+//      QQmlDelegateChooser::m_choices
+extern "C" Q_DECL_EXPORT
+QList<QQmlDelegateChoice *> *ritual_get_19QQmlDelegateChooser9m_choices(
+    QQmlDelegateChooser *self) {
+  return &self->m_choices;
+}
+
+//  writes the data member QList<QQmlDelegateChoice *>
+//      QQmlDelegateChooser::m_choices
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlDelegateChooser9m_choices(
+    QQmlDelegateChooser *self,
+    const QList<QQmlDelegateChoice *> *value) {
+  self->m_choices = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

@@ -11,6 +11,8 @@
     "ritual_ZN24QFontVariableAxisForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QFontVariableAxisForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN24QFontVariableAxisForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN24QFontVariableAxisForeignC1Ev": ["address"],
+    "ritual_ZN24QFontVariableAxisForeignC1ERKS_": ["address", "address"]
   }
 }

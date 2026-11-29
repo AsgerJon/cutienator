@@ -11,6 +11,42 @@
     "ritual_ZNK3QV48Compiler7Context6Member16requiresTDZCheckERKN6QQmlJS14SourceLocationEb": [
       "bool", "address", "address", "bool"
     ],
-    "ritual_ZN3QV48Compiler7Context6MemberD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV48Compiler7Context6MemberD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV48Compiler7Context6MemberC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler7Context6MemberC1ERKS2_": ["address", "address"],
+    "ritual_get_3QV48Compiler7Context6Member4type": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context6Member4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context6Member5index": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context6Member5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context6Member5scope": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context6Member5scope": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context6Member9canEscape": ["bool", "address"],
+    "ritual_set_3QV48Compiler7Context6Member9canEscape": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context6Member10isInjected": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context6Member10isInjected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context6Member8function": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context6Member8function": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context6Member19declarationLocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context6Member19declarationLocation": [
+      "nothing", "address", "address"
+    ]
   }
 }

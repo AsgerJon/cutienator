@@ -525,3 +525,328 @@ bool ritual_take_QItemModelBarDataProxyPrivate(
     void *call) {
   return static_cast<CuteQItemModelBarDataProxyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qregularexpression.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member BarItemModelHandler *
+//      QItemModelBarDataProxyPrivate::m_itemModelHandler
+extern "C" Q_DECL_EXPORT
+BarItemModelHandler *ritual_get_29QItemModelBarDataProxyPrivate18m_itemModelHandler(
+    QItemModelBarDataProxyPrivate *self) {
+  return self->m_itemModelHandler;
+}
+
+//  writes the data member BarItemModelHandler *
+//      QItemModelBarDataProxyPrivate::m_itemModelHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate18m_itemModelHandler(
+    QItemModelBarDataProxyPrivate *self,
+    BarItemModelHandler *value) {
+  self->m_itemModelHandler = value;
+}
+
+//  reads the data member QString QItemModelBarDataProxyPrivate::m_rowRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate9m_rowRole(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_rowRole);
+}
+
+//  writes the data member QString QItemModelBarDataProxyPrivate::m_rowRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate9m_rowRole(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_rowRole = *value;
+}
+
+//  reads the data member QString QItemModelBarDataProxyPrivate::m_columnRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate12m_columnRole(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_columnRole);
+}
+
+//  writes the data member QString
+//      QItemModelBarDataProxyPrivate::m_columnRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate12m_columnRole(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_columnRole = *value;
+}
+
+//  reads the data member QString QItemModelBarDataProxyPrivate::m_valueRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate11m_valueRole(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_valueRole);
+}
+
+//  writes the data member QString QItemModelBarDataProxyPrivate::m_valueRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate11m_valueRole(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_valueRole = *value;
+}
+
+//  reads the data member QString
+//      QItemModelBarDataProxyPrivate::m_rotationRole
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate14m_rotationRole(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_rotationRole);
+}
+
+//  writes the data member QString
+//      QItemModelBarDataProxyPrivate::m_rotationRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate14m_rotationRole(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_rotationRole = *value;
+}
+
+//  reads the data member QStringList
+//      QItemModelBarDataProxyPrivate::m_rowCategories
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_29QItemModelBarDataProxyPrivate15m_rowCategories(
+    QItemModelBarDataProxyPrivate *self) {
+  return &self->m_rowCategories;
+}
+
+//  writes the data member QStringList
+//      QItemModelBarDataProxyPrivate::m_rowCategories
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate15m_rowCategories(
+    QItemModelBarDataProxyPrivate *self,
+    const QList<QString> *value) {
+  self->m_rowCategories = *value;
+}
+
+//  reads the data member QStringList
+//      QItemModelBarDataProxyPrivate::m_columnCategories
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_29QItemModelBarDataProxyPrivate18m_columnCategories(
+    QItemModelBarDataProxyPrivate *self) {
+  return &self->m_columnCategories;
+}
+
+//  writes the data member QStringList
+//      QItemModelBarDataProxyPrivate::m_columnCategories
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate18m_columnCategories(
+    QItemModelBarDataProxyPrivate *self,
+    const QList<QString> *value) {
+  self->m_columnCategories = *value;
+}
+
+//  reads the data member bool
+//      QItemModelBarDataProxyPrivate::m_useModelCategories
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QItemModelBarDataProxyPrivate20m_useModelCategories(
+    QItemModelBarDataProxyPrivate *self) {
+  return self->m_useModelCategories;
+}
+
+//  writes the data member bool
+//      QItemModelBarDataProxyPrivate::m_useModelCategories
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate20m_useModelCategories(
+    QItemModelBarDataProxyPrivate *self,
+    bool value) {
+  self->m_useModelCategories = value;
+}
+
+//  reads the data member bool
+//      QItemModelBarDataProxyPrivate::m_autoRowCategories
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QItemModelBarDataProxyPrivate19m_autoRowCategories(
+    QItemModelBarDataProxyPrivate *self) {
+  return self->m_autoRowCategories;
+}
+
+//  writes the data member bool
+//      QItemModelBarDataProxyPrivate::m_autoRowCategories
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate19m_autoRowCategories(
+    QItemModelBarDataProxyPrivate *self,
+    bool value) {
+  self->m_autoRowCategories = value;
+}
+
+//  reads the data member bool
+//      QItemModelBarDataProxyPrivate::m_autoColumnCategories
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QItemModelBarDataProxyPrivate22m_autoColumnCategories(
+    QItemModelBarDataProxyPrivate *self) {
+  return self->m_autoColumnCategories;
+}
+
+//  writes the data member bool
+//      QItemModelBarDataProxyPrivate::m_autoColumnCategories
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate22m_autoColumnCategories(
+    QItemModelBarDataProxyPrivate *self,
+    bool value) {
+  self->m_autoColumnCategories = value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_rowRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_29QItemModelBarDataProxyPrivate16m_rowRolePattern(
+    QItemModelBarDataProxyPrivate *self) {
+  return &self->m_rowRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_rowRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate16m_rowRolePattern(
+    QItemModelBarDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_rowRolePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_columnRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_29QItemModelBarDataProxyPrivate19m_columnRolePattern(
+    QItemModelBarDataProxyPrivate *self) {
+  return &self->m_columnRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_columnRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate19m_columnRolePattern(
+    QItemModelBarDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_columnRolePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_valueRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_29QItemModelBarDataProxyPrivate18m_valueRolePattern(
+    QItemModelBarDataProxyPrivate *self) {
+  return &self->m_valueRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_valueRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate18m_valueRolePattern(
+    QItemModelBarDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_valueRolePattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_rotationRolePattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_29QItemModelBarDataProxyPrivate21m_rotationRolePattern(
+    QItemModelBarDataProxyPrivate *self) {
+  return &self->m_rotationRolePattern;
+}
+
+//  writes the data member QRegularExpression
+//      QItemModelBarDataProxyPrivate::m_rotationRolePattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate21m_rotationRolePattern(
+    QItemModelBarDataProxyPrivate *self,
+    const QRegularExpression *value) {
+  self->m_rotationRolePattern = *value;
+}
+
+//  reads the data member QString
+//      QItemModelBarDataProxyPrivate::m_rowRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate16m_rowRoleReplace(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_rowRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelBarDataProxyPrivate::m_rowRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate16m_rowRoleReplace(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_rowRoleReplace = *value;
+}
+
+//  reads the data member QString
+//      QItemModelBarDataProxyPrivate::m_columnRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate19m_columnRoleReplace(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_columnRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelBarDataProxyPrivate::m_columnRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate19m_columnRoleReplace(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_columnRoleReplace = *value;
+}
+
+//  reads the data member QString
+//      QItemModelBarDataProxyPrivate::m_valueRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate18m_valueRoleReplace(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_valueRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelBarDataProxyPrivate::m_valueRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate18m_valueRoleReplace(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_valueRoleReplace = *value;
+}
+
+//  reads the data member QString
+//      QItemModelBarDataProxyPrivate::m_rotationRoleReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QItemModelBarDataProxyPrivate21m_rotationRoleReplace(
+    QItemModelBarDataProxyPrivate *self) {
+  return new QString(self->m_rotationRoleReplace);
+}
+
+//  writes the data member QString
+//      QItemModelBarDataProxyPrivate::m_rotationRoleReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate21m_rotationRoleReplace(
+    QItemModelBarDataProxyPrivate *self,
+    const QString *value) {
+  self->m_rotationRoleReplace = *value;
+}
+
+//  reads the data member QItemModelBarDataProxy::MultiMatchBehavior
+//      QItemModelBarDataProxyPrivate::m_multiMatchBehavior
+extern "C" Q_DECL_EXPORT
+QItemModelBarDataProxy::MultiMatchBehavior ritual_get_29QItemModelBarDataProxyPrivate20m_multiMatchBehavior(
+    QItemModelBarDataProxyPrivate *self) {
+  return self->m_multiMatchBehavior;
+}
+
+//  writes the data member QItemModelBarDataProxy::MultiMatchBehavior
+//      QItemModelBarDataProxyPrivate::m_multiMatchBehavior
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QItemModelBarDataProxyPrivate20m_multiMatchBehavior(
+    QItemModelBarDataProxyPrivate *self,
+    QItemModelBarDataProxy::MultiMatchBehavior value) {
+  self->m_multiMatchBehavior = value;
+}

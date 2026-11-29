@@ -6,6 +6,28 @@
   ],
   "sigils": {
     "ritual_ZN11QFontEngine5GlyphC1Ev": ["address"],
-    "ritual_ZN11QFontEngine5GlyphD1Ev": ["nothing", "address"]
+    "ritual_ZN11QFontEngine5GlyphD1Ev": ["nothing", "address"],
+    "ritual_get_11QFontEngine5Glyph13linearAdvance": ["short", "address"],
+    "ritual_set_11QFontEngine5Glyph13linearAdvance": [
+      "nothing", "address", "short"
+    ],
+    "ritual_get_11QFontEngine5Glyph5width": ["unsigned short", "address"],
+    "ritual_set_11QFontEngine5Glyph5width": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QFontEngine5Glyph6height": ["unsigned short", "address"],
+    "ritual_set_11QFontEngine5Glyph6height": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_11QFontEngine5Glyph1x": ["short", "address"],
+    "ritual_set_11QFontEngine5Glyph1x": ["nothing", "address", "short"],
+    "ritual_get_11QFontEngine5Glyph1y": ["short", "address"],
+    "ritual_set_11QFontEngine5Glyph1y": ["nothing", "address", "short"],
+    "ritual_get_11QFontEngine5Glyph7advance": ["short", "address"],
+    "ritual_set_11QFontEngine5Glyph7advance": ["nothing", "address", "short"],
+    "ritual_get_11QFontEngine5Glyph6format": ["signed char", "address"],
+    "ritual_set_11QFontEngine5Glyph6format": [
+      "nothing", "address", "signed char"
+    ]
   }
 }

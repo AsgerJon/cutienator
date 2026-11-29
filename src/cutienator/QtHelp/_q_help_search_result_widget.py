@@ -59,6 +59,9 @@ class QHelpSearchResultWidget(QWidget):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpSearchResultWidget::~QHelpSearchResultWidget()': the
     destructor: Python never removes a C++ QHelpSearchResultWidget.
+  - Qt's 'reads the data member QHelpSearchResultWidgetPrivate *
+    QHelpSearchResultWidget::d': gives 'QHelpSearchResultWidgetPrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

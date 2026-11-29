@@ -44,3 +44,59 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16Q3DObjectPrivateD1Ev(Q3DObjectPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+
+//  Q3DObjectPrivate::Q3DObjectPrivate(const Q3DObjectPrivate &other)
+extern "C" Q_DECL_EXPORT
+Q3DObjectPrivate *ritual_ZN16Q3DObjectPrivateC1ERKS_(
+    const Q3DObjectPrivate *other) {
+  return new Q3DObjectPrivate(*other);
+}
+
+//  reads the data member Q3DObject * Q3DObjectPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Q3DObject *ritual_get_16Q3DObjectPrivate5q_ptr(Q3DObjectPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Q3DObject * Q3DObjectPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DObjectPrivate5q_ptr(
+    Q3DObjectPrivate *self,
+    Q3DObject *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QVector3D Q3DObjectPrivate::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16Q3DObjectPrivate10m_position(
+    Q3DObjectPrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D Q3DObjectPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DObjectPrivate10m_position(
+    Q3DObjectPrivate *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member bool Q3DObjectPrivate::m_isDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16Q3DObjectPrivate9m_isDirty(Q3DObjectPrivate *self) {
+  return self->m_isDirty;
+}
+
+//  writes the data member bool Q3DObjectPrivate::m_isDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16Q3DObjectPrivate9m_isDirty(
+    Q3DObjectPrivate *self,
+    bool value) {
+  self->m_isDirty = value;
+}

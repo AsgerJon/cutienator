@@ -23,6 +23,72 @@
     ],
     "ritual_take_Qt3DExtras_QSphereGeometryPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate18m_generateTangents": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate18m_generateTangents": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate7m_rings": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate7m_rings": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate8m_slices": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate8m_slices": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate8m_radius": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate8m_radius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate19m_positionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate19m_positionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate17m_normalAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate17m_normalAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate19m_texCoordAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate19m_texCoordAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate18m_tangentAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate18m_tangentAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate16m_indexAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate16m_indexAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate14m_vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras22QSphereGeometryPrivate13m_indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras22QSphereGeometryPrivate13m_indexBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

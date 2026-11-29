@@ -162,3 +162,37 @@ void ritual_ZN20QQuickWindowAttached12windowChangeEP12QQuickWindow(
     QQuickWindow *a0) {
   self->windowChange(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWindow * QQuickWindowAttached::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_20QQuickWindowAttached8m_window(
+    QQuickWindowAttached *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuickWindowAttached::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWindowAttached8m_window(
+    QQuickWindowAttached *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QQuickItem * QQuickWindowAttached::m_attachee
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickWindowAttached10m_attachee(
+    QQuickWindowAttached *self) {
+  return self->m_attachee;
+}
+
+//  writes the data member QQuickItem * QQuickWindowAttached::m_attachee
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickWindowAttached10m_attachee(
+    QQuickWindowAttached *self,
+    QQuickItem *value) {
+  self->m_attachee = value;
+}

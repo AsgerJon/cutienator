@@ -176,3 +176,49 @@ QDebug *ritual_Zls6QDebugPK11QQuickCurve(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+#include <QtCore/qlist.h>
+
+//  QList<QQuickCurve *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickCurve *> *ritual_list_make_QQuickCurve_ptr() {
+  return new QList<QQuickCurve *>();
+}
+
+//  void QList<QQuickCurve *>::append(const QQuickCurve * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickCurve_ptr(
+    QList<QQuickCurve *> *self,
+    QQuickCurve *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickCurve *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickCurve_ptr(
+    const QList<QQuickCurve *> *self) {
+  return self->size();
+}
+
+//  const QQuickCurve * &QList<QQuickCurve *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickCurve *ritual_list_at_QQuickCurve_ptr(
+    const QList<QQuickCurve *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickCurve *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickCurve_ptr(QList<QQuickCurve *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

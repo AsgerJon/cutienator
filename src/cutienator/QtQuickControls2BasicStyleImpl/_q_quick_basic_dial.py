@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 
@@ -47,7 +49,10 @@ class QQuickBasicDial(CuteMixin, metaclass=MetaCute):
   can call so far, 10 names in all: 'metaObject', 'progress', 'setProgress',
   'startAngle', 'setStartAngle', 'endAngle', 'setEndAngle', 'color',
   'setColor', 'paint'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickBasicDial that Python can read are attributes, 4 in all:
+  'm_progress', 'm_startAngle', 'm_endAngle', 'm_color'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,58 @@ class QQuickBasicDial(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickBasicDial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_progress = Field()
+  m_startAngle = Field()
+  m_endAngle = Field()
+  m_color = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_progress.GET
+  def _getM_progress(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickBasicDial::m_progress'.
+    """
+    #  reads the data member qreal QQuickBasicDial::m_progress
+    return self.uglySide.call('ritual_get_15QQuickBasicDial10m_progress')
+
+  @m_startAngle.GET
+  def _getM_startAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickBasicDial::m_startAngle'.
+    """
+    #  reads the data member qreal QQuickBasicDial::m_startAngle
+    return self.uglySide.call('ritual_get_15QQuickBasicDial12m_startAngle')
+
+  @m_endAngle.GET
+  def _getM_endAngle(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickBasicDial::m_endAngle'.
+    """
+    #  reads the data member qreal QQuickBasicDial::m_endAngle
+    return self.uglySide.call('ritual_get_15QQuickBasicDial10m_endAngle')
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickBasicDial::m_color' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickBasicDial. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickBasicDial::m_color
+    address = self.uglySide.call('ritual_get_15QQuickBasicDial7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -173,6 +224,53 @@ class QQuickBasicDial(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_progress.SET
+  def _setM_progress(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickBasicDial::m_progress'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_progress', value, int, float)
+    #  writes the data member qreal QQuickBasicDial::m_progress
+    self.uglySide.call('ritual_set_15QQuickBasicDial10m_progress', value)
+
+  @m_startAngle.SET
+  def _setM_startAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickBasicDial::m_startAngle'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_startAngle', value, int, float)
+    #  writes the data member qreal QQuickBasicDial::m_startAngle
+    self.uglySide.call('ritual_set_15QQuickBasicDial12m_startAngle', value)
+
+  @m_endAngle.SET
+  def _setM_endAngle(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickBasicDial::m_endAngle'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_endAngle', value, int, float)
+    #  writes the data member qreal QQuickBasicDial::m_endAngle
+    self.uglySide.call('ritual_set_15QQuickBasicDial10m_endAngle', value)
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickBasicDial::m_color'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickBasicDial::m_color
+    self.uglySide.call(
+        'ritual_set_15QQuickBasicDial7m_color', self._valueOf(value),
+    )
 
   @overload(float)
   def setProgress(self, progress: float) -> None:

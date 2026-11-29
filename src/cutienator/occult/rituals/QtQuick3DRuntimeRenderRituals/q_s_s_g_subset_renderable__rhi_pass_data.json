@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN20QSSGSubsetRenderable11RhiPassDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QSSGSubsetRenderable11RhiPassDataC1Ev": ["address"],
+    "ritual_ZN20QSSGSubsetRenderable11RhiPassDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QSSGSubsetRenderable11RhiPassData8pipeline": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable11RhiPassData8pipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSSGSubsetRenderable11RhiPassData3srb": [
+      "address", "address"
+    ],
+    "ritual_set_20QSSGSubsetRenderable11RhiPassData3srb": [
+      "nothing", "address", "address"
     ]
   }
 }

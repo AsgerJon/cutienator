@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -54,8 +55,8 @@ class Value(CuteMixin, metaclass=MetaCute):
   'toBoolean', 'toDouble', 'toString', 'asString', 'asLatin1String', 'base',
   'toScalarJsonValue', 'requiredStorage', 'valueToStore', 'setIsLatinKey',
   'isLatinKey', 'setIsLatinOrIntValue', 'isLatinOrIntValue', 'setType',
-  'type', 'setValue', 'value'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'type', 'setValue', 'value'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +68,7 @@ class Value(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 23 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 25 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -574,9 +575,57 @@ class Value(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Value:
+    """
+    Gives a new QBinaryJsonPrivate::Value made by Qt's copy constructor: a
+    C++ QBinaryJsonPrivate::Value of its own, which Python owns, holding what
+    this one holds.
+    """
+    return Value(self)
+
+  def __deepcopy__(self, memo: dict) -> Value:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::Value whole."""
+    return Value(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Value::Value()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-value.html#Value
+    """
+    #  QBinaryJsonPrivate::Value::Value()
+    self._noteCreation(Value, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5ValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Value) -> None:
+    """
+    Notes what was given, for Qt's 'QBinaryJsonPrivate::Value::Value(const
+    QBinaryJsonPrivate::Value &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-value.html#Value
+
+    Parameters
+    ----------
+
+    other : Value
+      Passed on as a value: Qt reads the C++ QBinaryJsonPrivate::Value, which
+      stays Python's own.
+    """
+    #  QBinaryJsonPrivate::Value::Value(const QBinaryJsonPrivate::Value
+    #      &other)
+    self._noteCreation(Value, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate5ValueC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

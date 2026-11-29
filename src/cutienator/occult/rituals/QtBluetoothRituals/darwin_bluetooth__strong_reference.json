@@ -12,6 +12,12 @@
     "ritual_ZNK15DarwinBluetooth15StrongReferencecvbEv": ["bool", "address"],
     "ritual_ZNK15DarwinBluetooth15StrongReference5getAsIvEEPT_v": [
       "address", "address"
+    ],
+    "ritual_get_15DarwinBluetooth15StrongReference12objCInstance": [
+      "address", "address"
+    ],
+    "ritual_set_15DarwinBluetooth15StrongReference12objCInstance": [
+      "nothing", "address", "address"
     ]
   }
 }

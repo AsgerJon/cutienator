@@ -9,8 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +51,10 @@ class QRhiRenderBuffer(QRhiResource):
   can call so far, 12 names in all: 'resourceType', 'type', 'setType',
   'pixelSize', 'setPixelSize', 'sampleCount', 'setSampleCount', 'flags',
   'setFlags', 'create', 'createFrom', 'backingFormat'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QRhiRenderBuffer
+  that Python can read are attributes, 5 in all: 'm_type', 'm_pixelSize',
+  'm_sampleCount', 'm_flags', 'm_backingFormatHint'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -101,9 +107,10 @@ class QRhiRenderBuffer(QRhiResource):
     What exists
     -----------
 
-    No function of Qt's QRhiRenderBuffer::NativeRenderBuffer yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QRhiRenderBuffer::NativeRenderBuffer yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QRhiRenderBuffer::NativeRenderBuffer that Python can read are attributes,
+    1 in all: 'object'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -150,6 +157,13 @@ class QRhiRenderBuffer(QRhiResource):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiRenderBuffer::NativeRenderBuffer, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    object = Field()
 
     #  Virtual Variables
 
@@ -157,9 +171,36 @@ class QRhiRenderBuffer(QRhiResource):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @object.GET
+    def _getObject(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QRhiRenderBuffer::NativeRenderBuffer::object'.
+      """
+      #  reads the data member quint64
+      #      QRhiRenderBuffer::NativeRenderBuffer::object
+      return self.uglySide.call(
+          'ritual_get_16QRhiRenderBuffer18NativeRenderBuffer6object',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @object.SET
+    def _setObject(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QRhiRenderBuffer::NativeRenderBuffer::object'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('object', value, int)
+      #  writes the data member quint64
+      #      QRhiRenderBuffer::NativeRenderBuffer::object
+      self.uglySide.call(
+          'ritual_set_16QRhiRenderBuffer18NativeRenderBuffer6object', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,9 +210,63 @@ class QRhiRenderBuffer(QRhiResource):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NativeRenderBuffer:
+      """
+      Gives a new QRhiRenderBuffer::NativeRenderBuffer made by Qt's copy
+      constructor: a C++ QRhiRenderBuffer::NativeRenderBuffer of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRhiRenderBuffer.NativeRenderBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> NativeRenderBuffer:
+      """As '__copy__': C++ copies a QRhiRenderBuffer::NativeRenderBuffer whole."""
+      return QRhiRenderBuffer.NativeRenderBuffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhirenderbuffer-nativerenderbuffer.html
+      """
+      #  QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer()
+      self._noteCreation(
+          QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.call(
+              'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QRhiRenderBuffer.NativeRenderBuffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer(const
+      QRhiRenderBuffer::NativeRenderBuffer &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhirenderbuffer-nativerenderbuffer.html
+
+      Parameters
+      ----------
+
+      other : QRhiRenderBuffer.NativeRenderBuffer
+        Passed on as a value: Qt reads the C++
+        QRhiRenderBuffer::NativeRenderBuffer, which stays Python's own.
+      """
+      #  QRhiRenderBuffer::NativeRenderBuffer::NativeRenderBuffer(const
+      #      QRhiRenderBuffer::NativeRenderBuffer &other)
+      self._noteCreation(
+          QRhiRenderBuffer.NativeRenderBuffer, lambda: Rituals.call(
+              'ritual_ZN16QRhiRenderBuffer18NativeRenderBufferC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -240,12 +335,78 @@ class QRhiRenderBuffer(QRhiResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiRenderBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_pixelSize = Field()
+  m_sampleCount = Field()
+  m_flags = Field()
+  m_backingFormatHint = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer::Type QRhiRenderBuffer::m_type'.
+    """
+    #  reads the data member Type QRhiRenderBuffer::m_type
+    return QRhiRenderBuffer.Type(self.uglySide.call(
+        'ritual_get_16QRhiRenderBuffer6m_type',
+    ))
+
+  @m_pixelSize.GET
+  def _getM_pixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QRhiRenderBuffer::m_pixelSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRhiRenderBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QRhiRenderBuffer::m_pixelSize
+    address = self.uglySide.call(
+        'ritual_get_16QRhiRenderBuffer11m_pixelSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_sampleCount.GET
+  def _getM_sampleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiRenderBuffer::m_sampleCount'.
+    """
+    #  reads the data member int QRhiRenderBuffer::m_sampleCount
+    return self.uglySide.call('ritual_get_16QRhiRenderBuffer13m_sampleCount')
+
+  @m_flags.GET
+  def _getM_flags(self) -> Flags:
+    """
+    Reads Qt's data member 'QRhiRenderBuffer::Flags
+    QRhiRenderBuffer::m_flags'.
+    """
+    #  reads the data member Flags QRhiRenderBuffer::m_flags
+    return QRhiRenderBuffer.Flags(self.uglySide.call(
+        'ritual_get_16QRhiRenderBuffer7m_flags',
+    ))
+
+  @m_backingFormatHint.GET
+  def _getM_backingFormatHint(self) -> QRhiTexture.Format:
+    """
+    Reads Qt's data member 'QRhiTexture::Format
+    QRhiRenderBuffer::m_backingFormatHint'.
+    """
+    #  reads the data member QRhiTexture::Format
+    #      QRhiRenderBuffer::m_backingFormatHint
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_get_16QRhiRenderBuffer19m_backingFormatHint',
+    ))
 
   def resourceType(self) -> QRhiResource.Type:
     """
@@ -351,6 +512,70 @@ class QRhiRenderBuffer(QRhiResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer::Type
+    QRhiRenderBuffer::m_type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QRhiRenderBuffer.Type):
+      raise TypeException('m_type', value, QRhiRenderBuffer.Type)
+    #  writes the data member Type QRhiRenderBuffer::m_type
+    self.uglySide.call('ritual_set_16QRhiRenderBuffer6m_type', value.value)
+
+  @m_pixelSize.SET
+  def _setM_pixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QRhiRenderBuffer::m_pixelSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_pixelSize', value, QSize)
+    #  writes the data member QSize QRhiRenderBuffer::m_pixelSize
+    self.uglySide.call(
+        'ritual_set_16QRhiRenderBuffer11m_pixelSize', self._valueOf(value),
+    )
+
+  @m_sampleCount.SET
+  def _setM_sampleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiRenderBuffer::m_sampleCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sampleCount', value, int)
+    #  writes the data member int QRhiRenderBuffer::m_sampleCount
+    self.uglySide.call('ritual_set_16QRhiRenderBuffer13m_sampleCount', value)
+
+  @m_flags.SET
+  def _setM_flags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderBuffer::Flags
+    QRhiRenderBuffer::m_flags'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QRhiRenderBuffer.Flags):
+      raise TypeException('m_flags', value, QRhiRenderBuffer.Flags)
+    #  writes the data member Flags QRhiRenderBuffer::m_flags
+    self.uglySide.call('ritual_set_16QRhiRenderBuffer7m_flags', value.value)
+
+  @m_backingFormatHint.SET
+  def _setM_backingFormatHint(self, value: QRhiTexture.Format) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Format
+    QRhiRenderBuffer::m_backingFormatHint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Format):
+      raise TypeException('m_backingFormatHint', value, QRhiTexture.Format)
+    #  writes the data member QRhiTexture::Format
+    #      QRhiRenderBuffer::m_backingFormatHint
+    self.uglySide.call(
+        'ritual_set_16QRhiRenderBuffer19m_backingFormatHint', value.value,
+    )
 
   @overload(Type)
   def setType(self, t: Type) -> None:

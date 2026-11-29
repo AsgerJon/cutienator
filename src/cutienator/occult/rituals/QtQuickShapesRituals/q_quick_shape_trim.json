@@ -31,6 +31,12 @@
     ],
     "ritual_ZN15QQuickShapeTrim12startChangedEv": ["nothing", "address"],
     "ritual_ZN15QQuickShapeTrim10endChangedEv": ["nothing", "address"],
-    "ritual_ZN15QQuickShapeTrim13offsetChangedEv": ["nothing", "address"]
+    "ritual_ZN15QQuickShapeTrim13offsetChangedEv": ["nothing", "address"],
+    "ritual_get_15QQuickShapeTrim7m_start": ["double", "address"],
+    "ritual_set_15QQuickShapeTrim7m_start": ["nothing", "address", "double"],
+    "ritual_get_15QQuickShapeTrim5m_end": ["double", "address"],
+    "ritual_set_15QQuickShapeTrim5m_end": ["nothing", "address", "double"],
+    "ritual_get_15QQuickShapeTrim8m_offset": ["double", "address"],
+    "ritual_set_15QQuickShapeTrim8m_offset": ["nothing", "address", "double"]
   }
 }

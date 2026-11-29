@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,8 +50,9 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QPlatformAccessibility that has a ritual and that
   Python can call so far, 7 names in all: 'notifyAccessibilityUpdate',
   'setRootObject', 'initialize', 'cleanup', 'isActive', 'setActive',
-  'clearActiveNotificationState'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'clearActiveNotificationState'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QPlatformAccessibility that Python can
+  read are attributes, 1 in all: 'm_active'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -130,12 +134,29 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformAccessibility, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_active = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformAccessibility::m_active'.
+    """
+    #  reads the data member bool QPlatformAccessibility::m_active
+    return self._callAs(
+        'QPlatformAccessibility',
+        'ritual_get_22QPlatformAccessibility8m_active',
+    )
 
   def isActive(self) -> bool:
     """
@@ -153,6 +174,21 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformAccessibility::m_active'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool QPlatformAccessibility::m_active
+    self._callAs(
+        'QPlatformAccessibility',
+        'ritual_set_22QPlatformAccessibility8m_active',
+        value,
+    )
 
   @overload(QObject)
   @overload(NoneType)
@@ -208,6 +244,18 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformAccessibility:
+    """
+    Gives a new QPlatformAccessibility made by Qt's copy constructor: a C++
+    QPlatformAccessibility of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPlatformAccessibility(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformAccessibility:
+    """As '__copy__': C++ copies a QPlatformAccessibility whole."""
+    return QPlatformAccessibility(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +273,30 @@ class QPlatformAccessibility(CuteMixin, metaclass=MetaCute):
     #  QPlatformAccessibility::QPlatformAccessibility()
     self._noteCreation(QPlatformAccessibility, lambda: Rituals.call(
         'ritual_ZN22QPlatformAccessibilityC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformAccessibility) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformAccessibility::QPlatformAccessibility(const
+    QPlatformAccessibility &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformaccessibility.html#QPlatformAccessibility
+
+    Parameters
+    ----------
+
+    other : QPlatformAccessibility
+      Passed on as a value: Qt reads the C++ QPlatformAccessibility, which
+      stays Python's own.
+    """
+    #  QPlatformAccessibility::QPlatformAccessibility(const
+    #      QPlatformAccessibility &other)
+    self._noteCreation(QPlatformAccessibility, lambda: Rituals.call(
+        'ritual_ZN22QPlatformAccessibilityC1ERKS_',
+        self._valueOf(other, 'QPlatformAccessibility'),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

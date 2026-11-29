@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from . import QMimeProviderBase, QStringList
+from . import QHash, QList, QMimeProviderBase, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -54,7 +56,9 @@ class QMimeXMLProvider(QMimeProviderBase):
   'hasGlobDeleteAll', 'globPatterns', 'icon', 'genericIcon', 'addMimeType',
   'addGlobPattern', 'addParent', 'addAlias', 'addMagicMatcher'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QMimeXMLProvider that Python can read
+  are attributes, 4 in all: 'm_nameMimeTypeMap', 'm_mimeTypeGlobs',
+  'm_magicMatchers', 'm_allFiles'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,12 +126,81 @@ class QMimeXMLProvider(QMimeProviderBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeXMLProvider, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_nameMimeTypeMap = Field()
+  m_mimeTypeGlobs = Field()
+  m_magicMatchers = Field()
+  m_allFiles = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nameMimeTypeMap.GET
+  def _getM_nameMimeTypeMap(self) -> QHash[str, QMimeTypeXMLData]:
+    """
+    Reads Qt's data member 'QMimeXMLProvider::NameMimeTypeMap
+    QMimeXMLProvider::m_nameMimeTypeMap' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QMimeXMLProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member NameMimeTypeMap
+    #      QMimeXMLProvider::m_nameMimeTypeMap
+    address = self.uglySide.call(
+        'ritual_get_16QMimeXMLProvider17m_nameMimeTypeMap',
+    )
+    from . import QMimeTypeXMLData
+    return QHash[str, QMimeTypeXMLData]._cuteInside(address, self)
+
+  @m_mimeTypeGlobs.GET
+  def _getM_mimeTypeGlobs(self) -> QMimeAllGlobPatterns:
+    """
+    Reads Qt's data member 'QMimeAllGlobPatterns
+    QMimeXMLProvider::m_mimeTypeGlobs' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QMimeXMLProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMimeAllGlobPatterns
+    #      QMimeXMLProvider::m_mimeTypeGlobs
+    address = self.uglySide.call(
+        'ritual_get_16QMimeXMLProvider15m_mimeTypeGlobs',
+    )
+    from . import QMimeAllGlobPatterns
+    return QMimeAllGlobPatterns._cuteInside(address, self)
+
+  @m_magicMatchers.GET
+  def _getM_magicMatchers(self) -> QList[QMimeMagicRuleMatcher]:
+    """
+    Reads Qt's data member 'QList<QMimeMagicRuleMatcher>
+    QMimeXMLProvider::m_magicMatchers' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QMimeXMLProvider. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMimeMagicRuleMatcher>
+    #      QMimeXMLProvider::m_magicMatchers
+    address = self.uglySide.call(
+        'ritual_get_16QMimeXMLProvider15m_magicMatchers',
+    )
+    from . import QMimeMagicRuleMatcher
+    return QList[QMimeMagicRuleMatcher]._cuteInside(address, self)
+
+  @m_allFiles.GET
+  def _getM_allFiles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QMimeXMLProvider::m_allFiles' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMimeXMLProvider. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QMimeXMLProvider::m_allFiles
+    address = self.uglySide.call('ritual_get_16QMimeXMLProvider10m_allFiles')
+    return QStringList._cuteInside(address, self)
 
   def isInternalDatabase(self) -> bool:
     """
@@ -144,6 +217,81 @@ class QMimeXMLProvider(QMimeProviderBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_nameMimeTypeMap.SET
+  def _setM_nameMimeTypeMap(
+      self,
+      value: QHash[str, QMimeTypeXMLData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMimeXMLProvider::NameMimeTypeMap
+    QMimeXMLProvider::m_nameMimeTypeMap'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QMimeTypeXMLData
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QMimeTypeXMLData](value)
+    if not isinstance(value, QHash[str, QMimeTypeXMLData]):
+      raise TypeException(
+          'm_nameMimeTypeMap', value, QHash[str, QMimeTypeXMLData])
+    #  writes the data member NameMimeTypeMap
+    #      QMimeXMLProvider::m_nameMimeTypeMap
+    self.uglySide.call(
+        'ritual_set_16QMimeXMLProvider17m_nameMimeTypeMap',
+        self._valueOf(value),
+    )
+
+  @m_mimeTypeGlobs.SET
+  def _setM_mimeTypeGlobs(self, value: QMimeAllGlobPatterns) -> None:
+    """
+    Writes Qt's data member 'QMimeAllGlobPatterns
+    QMimeXMLProvider::m_mimeTypeGlobs'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMimeAllGlobPatterns
+    if not isinstance(value, QMimeAllGlobPatterns):
+      raise TypeException('m_mimeTypeGlobs', value, QMimeAllGlobPatterns)
+    #  writes the data member QMimeAllGlobPatterns
+    #      QMimeXMLProvider::m_mimeTypeGlobs
+    self.uglySide.call(
+        'ritual_set_16QMimeXMLProvider15m_mimeTypeGlobs',
+        self._valueOf(value),
+    )
+
+  @m_magicMatchers.SET
+  def _setM_magicMatchers(self, value: QList[QMimeMagicRuleMatcher]) -> None:
+    """
+    Writes Qt's data member 'QList<QMimeMagicRuleMatcher>
+    QMimeXMLProvider::m_magicMatchers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMimeMagicRuleMatcher
+    if isinstance(value, (list, tuple)):
+      value = QList[QMimeMagicRuleMatcher](value)
+    if not isinstance(value, QList[QMimeMagicRuleMatcher]):
+      raise TypeException(
+          'm_magicMatchers', value, QList[QMimeMagicRuleMatcher])
+    #  writes the data member QList<QMimeMagicRuleMatcher>
+    #      QMimeXMLProvider::m_magicMatchers
+    self.uglySide.call(
+        'ritual_set_16QMimeXMLProvider15m_magicMatchers',
+        self._valueOf(value),
+    )
+
+  @m_allFiles.SET
+  def _setM_allFiles(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QMimeXMLProvider::m_allFiles'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_allFiles', value, QStringList)
+    #  writes the data member QStringList QMimeXMLProvider::m_allFiles
+    self.uglySide.call(
+        'ritual_set_16QMimeXMLProvider10m_allFiles', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

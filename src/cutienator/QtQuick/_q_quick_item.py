@@ -12,7 +12,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -76,7 +78,7 @@ class QQuickItem(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickItem that has a ritual and that Python can
-  call so far, 182 names in all: 'metaObject', 'tr', 'window', 'parentItem',
+  call so far, 183 names in all: 'metaObject', 'tr', 'window', 'parentItem',
   'setParentItem', 'stackBefore', 'stackAfter', 'childrenRect', 'childItems',
   'clip', 'setClip', 'state', 'setState', 'baselineOffset',
   'setBaselineOffset', 'x', 'y', 'position', 'setX', 'setY', 'setPosition',
@@ -95,19 +97,19 @@ class QQuickItem(QObject, QQmlParserStatus):
   'acceptTouchEvents', 'setAcceptTouchEvents', 'cursor', 'setCursor',
   'unsetCursor', 'isUnderMouse', 'grabMouse', 'ungrabMouse', 'keepMouseGrab',
   'setKeepMouseGrab', 'filtersChildMouseEvents',
-  'setFiltersChildMouseEvents', 'ungrabTouchPoints', 'keepTouchGrab',
-  'setKeepTouchGrab', 'grabToImage', 'contains', 'containmentMask',
-  'setContainmentMask', 'itemTransform', 'mapToScene', 'mapRectToItem',
-  'mapRectToScene', 'mapFromScene', 'mapRectFromItem', 'mapRectFromScene',
-  'polish', 'mapFromItem', 'mapToItem', 'mapFromGlobal', 'mapToGlobal',
-  'forceActiveFocus', 'nextItemInFocusChain', 'childAt', 'ensurePolished',
-  'dumpItemTree', 'inputMethodQuery', 'isTextureProvider', 'textureProvider',
-  'setMutabilityGroup', 'mutabilityGroup', 'update', 'childrenRectChanged',
-  'baselineOffsetChanged', 'stateChanged', 'focusChanged',
-  'activeFocusChanged', 'focusPolicyChanged', 'activeFocusOnTabChanged',
-  'parentChanged', 'transformOriginChanged', 'smoothChanged',
-  'antialiasingChanged', 'clipChanged', 'windowChanged', 'childrenChanged',
-  'opacityChanged', 'enabledChanged', 'visibleChanged',
+  'setFiltersChildMouseEvents', 'grabTouchPoints', 'ungrabTouchPoints',
+  'keepTouchGrab', 'setKeepTouchGrab', 'grabToImage', 'contains',
+  'containmentMask', 'setContainmentMask', 'itemTransform', 'mapToScene',
+  'mapRectToItem', 'mapRectToScene', 'mapFromScene', 'mapRectFromItem',
+  'mapRectFromScene', 'polish', 'mapFromItem', 'mapToItem', 'mapFromGlobal',
+  'mapToGlobal', 'forceActiveFocus', 'nextItemInFocusChain', 'childAt',
+  'ensurePolished', 'dumpItemTree', 'inputMethodQuery', 'isTextureProvider',
+  'textureProvider', 'setMutabilityGroup', 'mutabilityGroup', 'update',
+  'childrenRectChanged', 'baselineOffsetChanged', 'stateChanged',
+  'focusChanged', 'activeFocusChanged', 'focusPolicyChanged',
+  'activeFocusOnTabChanged', 'parentChanged', 'transformOriginChanged',
+  'smoothChanged', 'antialiasingChanged', 'clipChanged', 'windowChanged',
+  'childrenChanged', 'opacityChanged', 'enabledChanged', 'visibleChanged',
   'visibleChildrenChanged', 'rotationChanged', 'scaleChanged', 'xChanged',
   'yChanged', 'widthChanged', 'heightChanged', 'zChanged',
   'implicitWidthChanged', 'implicitHeightChanged', 'containmentMaskChanged',
@@ -142,8 +144,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     has no way to take yet.
   - Qt's 'QBindable<qreal> QQuickItem::bindableHeight()': gives a type Python
     has no way to take yet.
-  - Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)': names
-    'QList<int>', which has no cute class yet.
   - Qt's 'QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
     QSize &targetSize)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, QQuickItem *item)': an operator
@@ -170,9 +170,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's QQuickItem that has no cute function yet,
-    'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY',
-    'grabTouchPoints', 'transform', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', 'transform',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QQuickItem, each a class in here as in C++,
@@ -257,7 +257,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     -----------
 
     No function of Qt's QQuickItem::ItemChangeData yet. It can be made from
-    Python, in 4 ways; see '__init__'.
+    Python, in 5 ways; see '__init__'. The data members of Qt's
+    QQuickItem::ItemChangeData that Python can read are attributes, 4 in all:
+    'item', 'window', 'realValue', 'boolValue'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -316,6 +318,16 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickItem::ItemChangeData, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    item = Field()
+    window = Field()
+    realValue = Field()
+    boolValue = Field()
 
     #  Virtual Variables
 
@@ -323,9 +335,112 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @item.GET
+    def _getItem(self) -> Optional[QQuickItem]:
+      """
+      Reads Qt's data member 'QQuickItem * QQuickItem::ItemChangeData::item'.
+      """
+      #  reads the data member QQuickItem * QQuickItem::ItemChangeData::item
+      address = self.uglySide.call(
+          'ritual_get_10QQuickItem14ItemChangeData4item',
+      )
+      return QQuickItem._cuteAt(address)
+
+    @window.GET
+    def _getWindow(self) -> Optional[QQuickWindow]:
+      """
+      Reads Qt's data member 'QQuickWindow *
+      QQuickItem::ItemChangeData::window'.
+      """
+      #  reads the data member QQuickWindow *
+      #      QQuickItem::ItemChangeData::window
+      address = self.uglySide.call(
+          'ritual_get_10QQuickItem14ItemChangeData6window',
+      )
+      from . import QQuickWindow
+      return QQuickWindow._cuteAt(address)
+
+    @realValue.GET
+    def _getRealValue(self) -> float:
+      """
+      Reads Qt's data member 'qreal QQuickItem::ItemChangeData::realValue'.
+      """
+      #  reads the data member qreal QQuickItem::ItemChangeData::realValue
+      return self.uglySide.call(
+          'ritual_get_10QQuickItem14ItemChangeData9realValue',
+      )
+
+    @boolValue.GET
+    def _getBoolValue(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQuickItem::ItemChangeData::boolValue'.
+      """
+      #  reads the data member bool QQuickItem::ItemChangeData::boolValue
+      return self.uglySide.call(
+          'ritual_get_10QQuickItem14ItemChangeData9boolValue',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @item.SET
+    def _setItem(self, value: QQuickItem) -> None:
+      """
+      Writes Qt's data member 'QQuickItem *
+      QQuickItem::ItemChangeData::item'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QQuickItem, NoneType)):
+        raise TypeException('item', value, QQuickItem, NoneType)
+      #  writes the data member QQuickItem * QQuickItem::ItemChangeData::item
+      self.uglySide.call(
+          'ritual_set_10QQuickItem14ItemChangeData4item',
+          self._addressOf(value),
+      )
+
+    @window.SET
+    def _setWindow(self, value: QQuickWindow) -> None:
+      """
+      Writes Qt's data member 'QQuickWindow *
+      QQuickItem::ItemChangeData::window'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QQuickWindow
+      if not isinstance(value, (QQuickWindow, NoneType)):
+        raise TypeException('window', value, QQuickWindow, NoneType)
+      #  writes the data member QQuickWindow *
+      #      QQuickItem::ItemChangeData::window
+      self.uglySide.call(
+          'ritual_set_10QQuickItem14ItemChangeData6window',
+          self._addressOf(value),
+      )
+
+    @realValue.SET
+    def _setRealValue(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QQuickItem::ItemChangeData::realValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('realValue', value, int, float)
+      #  writes the data member qreal QQuickItem::ItemChangeData::realValue
+      self.uglySide.call(
+          'ritual_set_10QQuickItem14ItemChangeData9realValue', value,
+      )
+
+    @boolValue.SET
+    def _setBoolValue(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQuickItem::ItemChangeData::boolValue'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('boolValue', value, bool)
+      #  writes the data member bool QQuickItem::ItemChangeData::boolValue
+      self.uglySide.call(
+          'ritual_set_10QQuickItem14ItemChangeData9boolValue', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -334,6 +449,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ItemChangeData:
+      """
+      Gives a new QQuickItem::ItemChangeData made by Qt's copy constructor: a
+      C++ QQuickItem::ItemChangeData of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQuickItem.ItemChangeData(self)
+
+    def __deepcopy__(self, memo: dict) -> ItemChangeData:
+      """As '__copy__': C++ copies a QQuickItem::ItemChangeData whole."""
+      return QQuickItem.ItemChangeData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,6 +554,30 @@ class QQuickItem(QObject, QQmlParserStatus):
           'ritual_ZN10QQuickItem14ItemChangeDataC1Eb', v,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQuickItem.ItemChangeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickItem::ItemChangeData::ItemChangeData(const
+      QQuickItem::ItemChangeData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickitem-itemchangedata.html#ItemChangeData
+
+      Parameters
+      ----------
+
+      other : QQuickItem.ItemChangeData
+        Passed on as a value: Qt reads the C++ QQuickItem::ItemChangeData,
+        which stays Python's own.
+      """
+      #  QQuickItem::ItemChangeData::ItemChangeData(const
+      #      QQuickItem::ItemChangeData &other)
+      self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.call(
+          'ritual_ZN10QQuickItem14ItemChangeDataC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -461,7 +612,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     -----------
 
     No function of Qt's QQuickItem::UpdatePaintNodeData yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickItem::UpdatePaintNodeData that Python can read are attributes, 1 in
+    all: 'transformNode'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -507,6 +660,13 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickItem::UpdatePaintNodeData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    transformNode = Field()
 
     #  Virtual Variables
 
@@ -514,9 +674,41 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @transformNode.GET
+    def _getTransformNode(self) -> Optional[QSGTransformNode]:
+      """
+      Reads Qt's data member 'QSGTransformNode *
+      QQuickItem::UpdatePaintNodeData::transformNode'.
+      """
+      #  reads the data member QSGTransformNode *
+      #      QQuickItem::UpdatePaintNodeData::transformNode
+      address = self.uglySide.call(
+          'ritual_get_10QQuickItem19UpdatePaintNodeData13transformNode',
+      )
+      from . import QSGTransformNode
+      return QSGTransformNode._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @transformNode.SET
+    def _setTransformNode(self, value: QSGTransformNode) -> None:
+      """
+      Writes Qt's data member 'QSGTransformNode *
+      QQuickItem::UpdatePaintNodeData::transformNode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QSGTransformNode
+      if not isinstance(value, (QSGTransformNode, NoneType)):
+        raise TypeException(
+            'transformNode', value, QSGTransformNode, NoneType)
+      #  writes the data member QSGTransformNode *
+      #      QQuickItem::UpdatePaintNodeData::transformNode
+      self.uglySide.call(
+          'ritual_set_10QQuickItem19UpdatePaintNodeData13transformNode',
+          self._addressOf(value, 'QSGTransformNode'),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -525,6 +717,18 @@ class QQuickItem(QObject, QQmlParserStatus):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> UpdatePaintNodeData:
+      """
+      Gives a new QQuickItem::UpdatePaintNodeData made by Qt's copy
+      constructor: a C++ QQuickItem::UpdatePaintNodeData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickItem.UpdatePaintNodeData(self)
+
+    def __deepcopy__(self, memo: dict) -> UpdatePaintNodeData:
+      """As '__copy__': C++ copies a QQuickItem::UpdatePaintNodeData whole."""
+      return QQuickItem.UpdatePaintNodeData(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -544,6 +748,32 @@ class QQuickItem(QObject, QQmlParserStatus):
       self._noteCreation(
           QQuickItem.UpdatePaintNodeData, lambda: Rituals.call(
               'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickItem.UpdatePaintNodeData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData(const
+      QQuickItem::UpdatePaintNodeData &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickitem-updatepaintnodedata.html
+
+      Parameters
+      ----------
+
+      other : QQuickItem.UpdatePaintNodeData
+        Passed on as a value: Qt reads the C++
+        QQuickItem::UpdatePaintNodeData, which stays Python's own.
+      """
+      #  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData(const
+      #      QQuickItem::UpdatePaintNodeData &other)
+      self._noteCreation(
+          QQuickItem.UpdatePaintNodeData, lambda: Rituals.call(
+              'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2705,6 +2935,27 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  void QQuickItem::ungrabMouse()
     self.uglySide.call('ritual_ZN10QQuickItem11ungrabMouseEv')
 
+  @overload(QList[int])
+  def grabTouchPoints(self, ids: QList[int]) -> None:
+    """
+    Calls Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#grabTouchPoints
+
+    Parameters
+    ----------
+
+    ids : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickItem::grabTouchPoints(const QList<int> &ids)
+    self.uglySide.call(
+        'ritual_ZN10QQuickItem15grabTouchPointsERK5QListIiE',
+        self._valueOf(ids),
+    )
+
   def ungrabTouchPoints(self) -> None:
     """
     Calls Qt's 'void QQuickItem::ungrabTouchPoints()'.
@@ -4484,17 +4735,6 @@ class QQuickItem(QObject, QQmlParserStatus):
         "'QQuickItem.bindableY' has no cute function yet. Qt's "
         "'QBindable<qreal> QQuickItem::bindableY()': gives a type Python "
         "has no way to take yet.")
-
-  @staticmethod
-  def grabTouchPoints(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickItem::grabTouchPoints(const QList<int> &ids)': names
-    'QList<int>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItem.grabTouchPoints' has no cute function yet. Qt's 'void "
-        "QQuickItem::grabTouchPoints(const QList<int> &ids)': names "
-        "'QList<int>', which has no cute class yet.")
 
   @staticmethod
   def transform(*__, **_) -> Never:

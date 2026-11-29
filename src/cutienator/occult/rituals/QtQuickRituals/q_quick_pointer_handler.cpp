@@ -934,3 +934,47 @@ bool ritual_own_ZN20QQuickPointerHandler21approveGrabTransitionEP13QPointerEvent
       *point,
       proposedGrabber);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuickPointerHandler *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickPointerHandler *> *ritual_list_make_QQuickPointerHandler_ptr() {
+  return new QList<QQuickPointerHandler *>();
+}
+
+//  void QList<QQuickPointerHandler *>::append(const QQuickPointerHandler *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickPointerHandler_ptr(
+    QList<QQuickPointerHandler *> *self,
+    QQuickPointerHandler *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickPointerHandler *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickPointerHandler_ptr(
+    const QList<QQuickPointerHandler *> *self) {
+  return self->size();
+}
+
+//  const QQuickPointerHandler * &QList<QQuickPointerHandler *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuickPointerHandler *ritual_list_at_QQuickPointerHandler_ptr(
+    const QList<QQuickPointerHandler *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickPointerHandler *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickPointerHandler_ptr(
+    QList<QQuickPointerHandler *> *self) {
+  delete self;
+}

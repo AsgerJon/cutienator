@@ -115,3 +115,52 @@ bool ritual_take_QAbstractMetaCallEvent(
     void *call) {
   return static_cast<CuteQAbstractMetaCallEvent *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QAbstractMetaCallEvent::signalId_
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractMetaCallEvent9signalId_(
+    QAbstractMetaCallEvent *self) {
+  return self->signalId_;
+}
+
+//  writes the data member int QAbstractMetaCallEvent::signalId_
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractMetaCallEvent9signalId_(
+    QAbstractMetaCallEvent *self,
+    int value) {
+  self->signalId_ = value;
+}
+
+//  reads the data member const QObject * QAbstractMetaCallEvent::sender_
+extern "C" Q_DECL_EXPORT
+const QObject *ritual_get_22QAbstractMetaCallEvent7sender_(
+    QAbstractMetaCallEvent *self) {
+  return self->sender_;
+}
+
+//  writes the data member const QObject * QAbstractMetaCallEvent::sender_
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractMetaCallEvent7sender_(
+    QAbstractMetaCallEvent *self,
+    const QObject *value) {
+  self->sender_ = value;
+}
+
+//  reads the data member QLatch * QAbstractMetaCallEvent::latch
+extern "C" Q_DECL_EXPORT
+QLatch *ritual_get_22QAbstractMetaCallEvent5latch(
+    QAbstractMetaCallEvent *self) {
+  return self->latch;
+}
+
+//  writes the data member QLatch * QAbstractMetaCallEvent::latch
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractMetaCallEvent5latch(
+    QAbstractMetaCallEvent *self,
+    QLatch *value) {
+  self->latch = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
   'setElementAction', 'elementActionGroup', 'setElementActionGroup',
   'elementProperty', 'setElementProperty', 'elementAttribute',
   'setElementAttribute'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's DomActionGroup that Python can read
+  are attributes, 7 in all: 'm_attr_name', 'm_has_attr_name', 'm_children',
+  'm_action', 'm_actionGroup', 'm_property', 'm_attribute'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +95,102 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomActionGroup, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_attr_name = Field()
+  m_has_attr_name = Field()
+  m_children = Field()
+  m_action = Field()
+  m_actionGroup = Field()
+  m_property = Field()
+  m_attribute = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.GET
+  def _getM_attr_name(self) -> str:
+    """
+    Reads Qt's data member 'QString DomActionGroup::m_attr_name'.
+    """
+    #  reads the data member QString DomActionGroup::m_attr_name
+    return self.uglySide.call('ritual_get_14DomActionGroup11m_attr_name')
+
+  @m_has_attr_name.GET
+  def _getM_has_attr_name(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomActionGroup::m_has_attr_name'.
+    """
+    #  reads the data member bool DomActionGroup::m_has_attr_name
+    return self.uglySide.call('ritual_get_14DomActionGroup15m_has_attr_name')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomActionGroup::m_children'.
+    """
+    #  reads the data member uint DomActionGroup::m_children
+    return self.uglySide.call('ritual_get_14DomActionGroup10m_children')
+
+  @m_action.GET
+  def _getM_action(self) -> QList[DomAction]:
+    """
+    Reads Qt's data member 'QList<DomAction *> DomActionGroup::m_action' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DomActionGroup. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomAction *> DomActionGroup::m_action
+    address = self.uglySide.call('ritual_get_14DomActionGroup8m_action')
+    from . import DomAction
+    return QList[DomAction]._cuteInside(address, self)
+
+  @m_actionGroup.GET
+  def _getM_actionGroup(self) -> QList[DomActionGroup]:
+    """
+    Reads Qt's data member 'QList<DomActionGroup *>
+    DomActionGroup::m_actionGroup' in place: what it gives stands for the
+    member itself, and a change made through it changes this DomActionGroup.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<DomActionGroup *>
+    #      DomActionGroup::m_actionGroup
+    address = self.uglySide.call(
+        'ritual_get_14DomActionGroup13m_actionGroup',
+    )
+    return QList[DomActionGroup]._cuteInside(address, self)
+
+  @m_property.GET
+  def _getM_property(self) -> QList[DomProperty]:
+    """
+    Reads Qt's data member 'QList<DomProperty *> DomActionGroup::m_property'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DomActionGroup. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomProperty *> DomActionGroup::m_property
+    address = self.uglySide.call('ritual_get_14DomActionGroup10m_property')
+    from . import DomProperty
+    return QList[DomProperty]._cuteInside(address, self)
+
+  @m_attribute.GET
+  def _getM_attribute(self) -> QList[DomProperty]:
+    """
+    Reads Qt's data member 'QList<DomProperty *> DomActionGroup::m_attribute'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this DomActionGroup. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<DomProperty *> DomActionGroup::m_attribute
+    address = self.uglySide.call('ritual_get_14DomActionGroup11m_attribute')
+    from . import DomProperty
+    return QList[DomProperty]._cuteInside(address, self)
 
   def hasAttributeName(self) -> bool:
     """
@@ -208,6 +303,107 @@ class DomActionGroup(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.SET
+  def _setM_attr_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomActionGroup::m_attr_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_name', value, str)
+    #  writes the data member QString DomActionGroup::m_attr_name
+    self.uglySide.call('ritual_set_14DomActionGroup11m_attr_name', value)
+
+  @m_has_attr_name.SET
+  def _setM_has_attr_name(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomActionGroup::m_has_attr_name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_name', value, bool)
+    #  writes the data member bool DomActionGroup::m_has_attr_name
+    self.uglySide.call('ritual_set_14DomActionGroup15m_has_attr_name', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomActionGroup::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomActionGroup::m_children
+    self.uglySide.call('ritual_set_14DomActionGroup10m_children', value)
+
+  @m_action.SET
+  def _setM_action(self, value: QList[DomAction]) -> None:
+    """
+    Writes Qt's data member 'QList<DomAction *> DomActionGroup::m_action'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DomAction
+    if isinstance(value, (list, tuple)):
+      value = QList[DomAction](value)
+    if not isinstance(value, QList[DomAction]):
+      raise TypeException('m_action', value, QList[DomAction])
+    #  writes the data member QList<DomAction *> DomActionGroup::m_action
+    self.uglySide.call(
+        'ritual_set_14DomActionGroup8m_action', self._valueOf(value),
+    )
+
+  @m_actionGroup.SET
+  def _setM_actionGroup(self, value: QList[DomActionGroup]) -> None:
+    """
+    Writes Qt's data member 'QList<DomActionGroup *>
+    DomActionGroup::m_actionGroup'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[DomActionGroup](value)
+    if not isinstance(value, QList[DomActionGroup]):
+      raise TypeException('m_actionGroup', value, QList[DomActionGroup])
+    #  writes the data member QList<DomActionGroup *>
+    #      DomActionGroup::m_actionGroup
+    self.uglySide.call(
+        'ritual_set_14DomActionGroup13m_actionGroup', self._valueOf(value),
+    )
+
+  @m_property.SET
+  def _setM_property(self, value: QList[DomProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<DomProperty *>
+    DomActionGroup::m_property'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[DomProperty](value)
+    if not isinstance(value, QList[DomProperty]):
+      raise TypeException('m_property', value, QList[DomProperty])
+    #  writes the data member QList<DomProperty *> DomActionGroup::m_property
+    self.uglySide.call(
+        'ritual_set_14DomActionGroup10m_property', self._valueOf(value),
+    )
+
+  @m_attribute.SET
+  def _setM_attribute(self, value: QList[DomProperty]) -> None:
+    """
+    Writes Qt's data member 'QList<DomProperty *>
+    DomActionGroup::m_attribute'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[DomProperty](value)
+    if not isinstance(value, QList[DomProperty]):
+      raise TypeException('m_attribute', value, QList[DomProperty])
+    #  writes the data member QList<DomProperty *>
+    #      DomActionGroup::m_attribute
+    self.uglySide.call(
+        'ritual_set_14DomActionGroup11m_attribute', self._valueOf(value),
+    )
 
   @overload(str)
   def setAttributeName(self, a: str) -> None:

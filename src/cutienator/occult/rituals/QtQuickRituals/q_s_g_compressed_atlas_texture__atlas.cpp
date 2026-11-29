@@ -438,3 +438,22 @@ bool ritual_take_QSGCompressedAtlasTexture_Atlas(
     void *call) {
   return static_cast<CuteQSGCompressedAtlasTexture_Atlas *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QSGCompressedAtlasTexture::Atlas::m_format
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QSGCompressedAtlasTexture5Atlas8m_format(
+    QSGCompressedAtlasTexture::Atlas *self) {
+  return self->m_format;
+}
+
+//  writes the data member uint QSGCompressedAtlasTexture::Atlas::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSGCompressedAtlasTexture5Atlas8m_format(
+    QSGCompressedAtlasTexture::Atlas *self,
+    uint value) {
+  self->m_format = value;
+}

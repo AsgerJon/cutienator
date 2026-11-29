@@ -268,3 +268,99 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST8UiPragma18lastSourceLocationEv
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiPragma::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::UiPragma::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST8UiPragma4name(QQmlJS::AST::UiPragma *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiPragma::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiPragma4name(
+    QQmlJS::AST::UiPragma *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member UiPragmaValueList * QQmlJS::AST::UiPragma::values
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiPragmaValueList *ritual_get_6QQmlJS3AST8UiPragma6values(
+    QQmlJS::AST::UiPragma *self) {
+  return self->values;
+}
+
+//  writes the data member UiPragmaValueList * QQmlJS::AST::UiPragma::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiPragma6values(
+    QQmlJS::AST::UiPragma *self,
+    QQmlJS::AST::UiPragmaValueList *value) {
+  self->values = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiPragma::pragmaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiPragma11pragmaToken(
+    QQmlJS::AST::UiPragma *self) {
+  return &self->pragmaToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::UiPragma::pragmaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiPragma11pragmaToken(
+    QQmlJS::AST::UiPragma *self,
+    const QQmlJS::SourceLocation *value) {
+  self->pragmaToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiPragma::pragmaIdToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiPragma13pragmaIdToken(
+    QQmlJS::AST::UiPragma *self) {
+  return &self->pragmaIdToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPragma::pragmaIdToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiPragma13pragmaIdToken(
+    QQmlJS::AST::UiPragma *self,
+    const QQmlJS::SourceLocation *value) {
+  self->pragmaIdToken = *value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::UiPragma::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiPragma10colonToken(
+    QQmlJS::AST::UiPragma *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::UiPragma::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiPragma10colonToken(
+    QQmlJS::AST::UiPragma *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPragma::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST8UiPragma14semicolonToken(
+    QQmlJS::AST::UiPragma *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPragma::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST8UiPragma14semicolonToken(
+    QQmlJS::AST::UiPragma *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

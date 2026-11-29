@@ -242,3 +242,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QLocationUtilsD1Ev(QLocationUtils *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLocationUtils::QLocationUtils()
+extern "C" Q_DECL_EXPORT
+QLocationUtils *ritual_ZN14QLocationUtilsC1Ev() {
+  return new QLocationUtils();
+}
+
+//  QLocationUtils::QLocationUtils(const QLocationUtils &other)
+extern "C" Q_DECL_EXPORT
+QLocationUtils *ritual_ZN14QLocationUtilsC1ERKS_(
+    const QLocationUtils *other) {
+  return new QLocationUtils(*other);
+}

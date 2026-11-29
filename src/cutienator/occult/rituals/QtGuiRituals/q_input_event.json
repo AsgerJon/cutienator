@@ -31,6 +31,20 @@
     "ritual_own_ZNK11QInputEvent5cloneEv": ["address", "address"],
     "ritual_own_ZN11QInputEvent12setTimestampEy": [
       "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QInputEvent5m_dev": ["address", "address"],
+    "ritual_set_11QInputEvent5m_dev": ["nothing", "address", "address"],
+    "ritual_get_11QInputEvent11m_timeStamp": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_11QInputEvent11m_timeStamp": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_11QInputEvent10m_modState": ["int", "address"],
+    "ritual_set_11QInputEvent10m_modState": ["nothing", "address", "int"],
+    "ritual_get_11QInputEvent10m_reserved": ["unsigned int", "address"],
+    "ritual_set_11QInputEvent10m_reserved": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

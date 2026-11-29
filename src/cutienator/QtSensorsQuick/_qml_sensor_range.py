@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -44,7 +46,8 @@ class QmlSensorRange(QObject):
   Every function of Qt's QmlSensorRange that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'minimum', 'setMinumum',
   'maximum', 'setMaximum'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QmlSensorRange that Python can read
+  are attributes, 2 in all: 'min', 'max'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +147,35 @@ class QmlSensorRange(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlSensorRange, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  min = Field()
+  max = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @min.GET
+  def _getMin(self) -> int:
+    """
+    Reads Qt's data member 'int QmlSensorRange::min'.
+    """
+    #  reads the data member int QmlSensorRange::min
+    return self.uglySide.call('ritual_get_14QmlSensorRange3min')
+
+  @max.GET
+  def _getMax(self) -> int:
+    """
+    Reads Qt's data member 'int QmlSensorRange::max'.
+    """
+    #  reads the data member int QmlSensorRange::max
+    return self.uglySide.call('ritual_get_14QmlSensorRange3max')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -190,6 +216,28 @@ class QmlSensorRange(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @min.SET
+  def _setMin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QmlSensorRange::min'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('min', value, int)
+    #  writes the data member int QmlSensorRange::min
+    self.uglySide.call('ritual_set_14QmlSensorRange3min', value)
+
+  @max.SET
+  def _setMax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QmlSensorRange::max'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('max', value, int)
+    #  writes the data member int QmlSensorRange::max
+    self.uglySide.call('ritual_set_14QmlSensorRange3max', value)
 
   @overload(int)
   def setMinumum(self, mini: int) -> None:

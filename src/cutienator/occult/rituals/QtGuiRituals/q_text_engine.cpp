@@ -624,3 +624,325 @@ unsigned short *ritual_ZNK11QTextEngine11logClustersEPK11QScriptItem(
     const QScriptItem *si) {
   return self->logClusters(si);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qrawfont.h>
+#include <QtGui/qtextobject.h>
+#include <QtGui/qtextoption.h>
+#include <QtCore/qpoint.h>
+
+//  QTextEngine::QTextEngine(const QTextEngine &other)
+extern "C" Q_DECL_EXPORT
+QTextEngine *ritual_ZN11QTextEngineC1ERKS_(const QTextEngine *other) {
+  return new QTextEngine(*other);
+}
+
+//  reads the data member QScriptLineArray QTextEngine::lines
+extern "C" Q_DECL_EXPORT
+QList<QScriptLine> *ritual_get_11QTextEngine5lines(QTextEngine *self) {
+  return &self->lines;
+}
+
+//  writes the data member QScriptLineArray QTextEngine::lines
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine5lines(
+    QTextEngine *self,
+    const QList<QScriptLine> *value) {
+  self->lines = *value;
+}
+
+//  reads the data member QString QTextEngine::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QTextEngine4text(QTextEngine *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QTextEngine::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine4text(QTextEngine *self, const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QFont QTextEngine::fnt
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_11QTextEngine3fnt(QTextEngine *self) {
+  return &self->fnt;
+}
+
+//  writes the data member QFont QTextEngine::fnt
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine3fnt(QTextEngine *self, const QFont *value) {
+  self->fnt = *value;
+}
+
+#if !defined(QT_NO_RAWFONT)
+//  reads the data member QRawFont QTextEngine::rawFont
+extern "C" Q_DECL_EXPORT
+QRawFont *ritual_get_11QTextEngine7rawFont(QTextEngine *self) {
+  return &self->rawFont;
+}
+#endif  // !defined(QT_NO_RAWFONT)
+
+#if !defined(QT_NO_RAWFONT)
+//  writes the data member QRawFont QTextEngine::rawFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine7rawFont(
+    QTextEngine *self,
+    const QRawFont *value) {
+  self->rawFont = *value;
+}
+#endif  // !defined(QT_NO_RAWFONT)
+
+//  reads the data member QTextBlock QTextEngine::block
+extern "C" Q_DECL_EXPORT
+QTextBlock *ritual_get_11QTextEngine5block(QTextEngine *self) {
+  return &self->block;
+}
+
+//  writes the data member QTextBlock QTextEngine::block
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine5block(
+    QTextEngine *self,
+    const QTextBlock *value) {
+  self->block = *value;
+}
+
+//  reads the data member QTextOption QTextEngine::option
+extern "C" Q_DECL_EXPORT
+QTextOption *ritual_get_11QTextEngine6option(QTextEngine *self) {
+  return &self->option;
+}
+
+//  writes the data member QTextOption QTextEngine::option
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine6option(
+    QTextEngine *self,
+    const QTextOption *value) {
+  self->option = *value;
+}
+
+//  reads the data member QFixed QTextEngine::minWidth
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QTextEngine8minWidth(QTextEngine *self) {
+  return &self->minWidth;
+}
+
+//  writes the data member QFixed QTextEngine::minWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine8minWidth(
+    QTextEngine *self,
+    const QFixed *value) {
+  self->minWidth = *value;
+}
+
+//  reads the data member QFixed QTextEngine::maxWidth
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_11QTextEngine8maxWidth(QTextEngine *self) {
+  return &self->maxWidth;
+}
+
+//  writes the data member QFixed QTextEngine::maxWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine8maxWidth(
+    QTextEngine *self,
+    const QFixed *value) {
+  self->maxWidth = *value;
+}
+
+//  reads the data member QPointF QTextEngine::position
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_11QTextEngine8position(QTextEngine *self) {
+  return &self->position;
+}
+
+//  writes the data member QPointF QTextEngine::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine8position(
+    QTextEngine *self,
+    const QPointF *value) {
+  self->position = *value;
+}
+
+//  reads the data member uint QTextEngine::ignoreBidi
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine10ignoreBidi(QTextEngine *self) {
+  return self->ignoreBidi;
+}
+
+//  writes the data member uint QTextEngine::ignoreBidi
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine10ignoreBidi(QTextEngine *self, uint value) {
+  self->ignoreBidi = value;
+}
+
+//  reads the data member uint QTextEngine::cacheGlyphs
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine11cacheGlyphs(QTextEngine *self) {
+  return self->cacheGlyphs;
+}
+
+//  writes the data member uint QTextEngine::cacheGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine11cacheGlyphs(QTextEngine *self, uint value) {
+  self->cacheGlyphs = value;
+}
+
+//  reads the data member uint QTextEngine::stackEngine
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine11stackEngine(QTextEngine *self) {
+  return self->stackEngine;
+}
+
+//  writes the data member uint QTextEngine::stackEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine11stackEngine(QTextEngine *self, uint value) {
+  self->stackEngine = value;
+}
+
+//  reads the data member uint QTextEngine::forceJustification
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine18forceJustification(QTextEngine *self) {
+  return self->forceJustification;
+}
+
+//  writes the data member uint QTextEngine::forceJustification
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine18forceJustification(
+    QTextEngine *self,
+    uint value) {
+  self->forceJustification = value;
+}
+
+//  reads the data member uint QTextEngine::visualMovement
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine14visualMovement(QTextEngine *self) {
+  return self->visualMovement;
+}
+
+//  writes the data member uint QTextEngine::visualMovement
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine14visualMovement(
+    QTextEngine *self,
+    uint value) {
+  self->visualMovement = value;
+}
+
+//  reads the data member uint QTextEngine::delayDecorations
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine16delayDecorations(QTextEngine *self) {
+  return self->delayDecorations;
+}
+
+//  writes the data member uint QTextEngine::delayDecorations
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine16delayDecorations(
+    QTextEngine *self,
+    uint value) {
+  self->delayDecorations = value;
+}
+
+#if !defined(QT_NO_RAWFONT)
+//  reads the data member uint QTextEngine::useRawFont
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QTextEngine10useRawFont(QTextEngine *self) {
+  return self->useRawFont;
+}
+#endif  // !defined(QT_NO_RAWFONT)
+
+#if !defined(QT_NO_RAWFONT)
+//  writes the data member uint QTextEngine::useRawFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine10useRawFont(QTextEngine *self, uint value) {
+  self->useRawFont = value;
+}
+#endif  // !defined(QT_NO_RAWFONT)
+
+//  reads the data member LayoutData * QTextEngine::layoutData
+extern "C" Q_DECL_EXPORT
+QTextEngine::LayoutData *ritual_get_11QTextEngine10layoutData(
+    QTextEngine *self) {
+  return self->layoutData;
+}
+
+//  writes the data member LayoutData * QTextEngine::layoutData
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine10layoutData(
+    QTextEngine *self,
+    QTextEngine::LayoutData *value) {
+  self->layoutData = value;
+}
+
+//  reads the data member ItemDecorationList QTextEngine::underlineList
+extern "C" Q_DECL_EXPORT
+QList<QTextEngine::ItemDecoration> *ritual_get_11QTextEngine13underlineList(
+    QTextEngine *self) {
+  return &self->underlineList;
+}
+
+//  writes the data member ItemDecorationList QTextEngine::underlineList
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine13underlineList(
+    QTextEngine *self,
+    const QList<QTextEngine::ItemDecoration> *value) {
+  self->underlineList = *value;
+}
+
+//  reads the data member ItemDecorationList QTextEngine::strikeOutList
+extern "C" Q_DECL_EXPORT
+QList<QTextEngine::ItemDecoration> *ritual_get_11QTextEngine13strikeOutList(
+    QTextEngine *self) {
+  return &self->strikeOutList;
+}
+
+//  writes the data member ItemDecorationList QTextEngine::strikeOutList
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine13strikeOutList(
+    QTextEngine *self,
+    const QList<QTextEngine::ItemDecoration> *value) {
+  self->strikeOutList = *value;
+}
+
+//  reads the data member ItemDecorationList QTextEngine::overlineList
+extern "C" Q_DECL_EXPORT
+QList<QTextEngine::ItemDecoration> *ritual_get_11QTextEngine12overlineList(
+    QTextEngine *self) {
+  return &self->overlineList;
+}
+
+//  writes the data member ItemDecorationList QTextEngine::overlineList
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine12overlineList(
+    QTextEngine *self,
+    const QList<QTextEngine::ItemDecoration> *value) {
+  self->overlineList = *value;
+}
+
+//  reads the data member SpecialData * QTextEngine::specialData
+extern "C" Q_DECL_EXPORT
+QTextEngine::SpecialData *ritual_get_11QTextEngine11specialData(
+    QTextEngine *self) {
+  return self->specialData;
+}
+
+//  writes the data member SpecialData * QTextEngine::specialData
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine11specialData(
+    QTextEngine *self,
+    QTextEngine::SpecialData *value) {
+  self->specialData = value;
+}
+
+//  reads the data member hb_buffer_t * QTextEngine::buffer
+extern "C" Q_DECL_EXPORT
+hb_buffer_t *ritual_get_11QTextEngine6buffer(QTextEngine *self) {
+  return self->buffer;
+}
+
+//  writes the data member hb_buffer_t * QTextEngine::buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QTextEngine6buffer(QTextEngine *self, hb_buffer_t *value) {
+  self->buffer = value;
+}

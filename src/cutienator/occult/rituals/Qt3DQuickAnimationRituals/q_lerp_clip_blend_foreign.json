@@ -8,6 +8,8 @@
     "ritual_ZN21QLerpClipBlendForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QLerpClipBlendForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QLerpClipBlendForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QLerpClipBlendForeignC1Ev": ["address"],
+    "ritual_ZN21QLerpClipBlendForeignC1ERKS_": ["address", "address"]
   }
 }

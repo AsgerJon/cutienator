@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,11 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's qdesigner_internal::ManageWidgetCommandHelper that
   has a ritual and that Python can call so far, 4 names in all: 'init',
-  'manage', 'unmanage', 'managedChildren'. It can be made from Python, in 1
-  way; see '__init__'.
+  'manage', 'unmanage', 'managedChildren'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::ManageWidgetCommandHelper that Python can read are
+  attributes, 2 in all: 'm_widget', 'm_managedChildren'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +110,53 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ManageWidgetCommandHelper,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_widget = Field()
+  m_managedChildren = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widget.GET
+  def _getM_widget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::ManageWidgetCommandHelper::m_widget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::ManageWidgetCommandHelper::m_widget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ManageWidgetCommandHelper8m_widge'
+        't',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_managedChildren.GET
+  def _getM_managedChildren(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::ManageWidgetCommandHelper::m_managedChildren' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this qdesigner_internal::ManageWidgetCommandHelper. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::ManageWidgetCommandHelper::m_managedChildren
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal25ManageWidgetCommandHelper17m_mana'
+        'gedChildren',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
 
   def managedChildren(self) -> QList[QWidget]:
     """
@@ -139,6 +186,44 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_widget.SET
+  def _setM_widget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::ManageWidgetCommandHelper::m_widget'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_widget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::ManageWidgetCommandHelper::m_widget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal25ManageWidgetCommandHelper8m_widge'
+        't',
+        self._addressOf(value),
+    )
+
+  @m_managedChildren.SET
+  def _setM_managedChildren(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::ManageWidgetCommandHelper::m_managedChildren'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_managedChildren', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::ManageWidgetCommandHelper::m_managedChildren
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal25ManageWidgetCommandHelper17m_mana'
+        'gedChildren',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,6 +231,18 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ManageWidgetCommandHelper:
+    """
+    Gives a new qdesigner_internal::ManageWidgetCommandHelper made by Qt's
+    copy constructor: a C++ qdesigner_internal::ManageWidgetCommandHelper of
+    its own, which Python owns, holding what this one holds.
+    """
+    return ManageWidgetCommandHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> ManageWidgetCommandHelper:
+    """As '__copy__': C++ copies a qdesigner_internal::ManageWidgetCommandHelper whole."""
+    return ManageWidgetCommandHelper(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +262,34 @@ class ManageWidgetCommandHelper(CuteMixin, metaclass=MetaCute):
     #      ManageWidgetCommandHelper()
     self._noteCreation(ManageWidgetCommandHelper, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ManageWidgetCommandHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::ManageWidgetCommandHelper::
+    ManageWidgetCommandHelper(const
+    qdesigner_internal::ManageWidgetCommandHelper &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-managewidgetcommandhelper.html
+
+    Parameters
+    ----------
+
+    other : ManageWidgetCommandHelper
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::ManageWidgetCommandHelper, which stays Python's
+      own.
+    """
+    #  qdesigner_internal::ManageWidgetCommandHelper::
+    #      ManageWidgetCommandHelper(const
+    #      qdesigner_internal::ManageWidgetCommandHelper &other)
+    self._noteCreation(ManageWidgetCommandHelper, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal25ManageWidgetCommandHelperC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

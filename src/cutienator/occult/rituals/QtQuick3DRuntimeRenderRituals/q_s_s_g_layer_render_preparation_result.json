@@ -33,6 +33,33 @@
     "ritual_ZNK32QSSGLayerRenderPreparationResult8getLayerEv": [
       "address", "address"
     ],
-    "ritual_ZN32QSSGLayerRenderPreparationResultD1Ev": ["nothing", "address"]
+    "ritual_ZN32QSSGLayerRenderPreparationResultD1Ev": ["nothing", "address"],
+    "ritual_ZN32QSSGLayerRenderPreparationResultC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_32QSSGLayerRenderPreparationResult5flags": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGLayerRenderPreparationResult5flags": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGLayerRenderPreparationResult8viewport": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGLayerRenderPreparationResult8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGLayerRenderPreparationResult5layer": [
+      "address", "address"
+    ],
+    "ritual_set_32QSSGLayerRenderPreparationResult5layer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QSSGLayerRenderPreparationResult7m_state": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_32QSSGLayerRenderPreparationResult7m_state": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

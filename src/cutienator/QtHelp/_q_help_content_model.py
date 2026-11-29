@@ -59,6 +59,9 @@ class QHelpContentModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpContentModel::~QHelpContentModel()': the destructor: Python
     never removes a C++ QHelpContentModel.
+  - Qt's 'reads the data member QHelpContentModelPrivate *
+    QHelpContentModel::d': gives 'QHelpContentModelPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

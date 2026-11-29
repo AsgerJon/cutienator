@@ -1256,3 +1256,87 @@ void ritual_drop_QCommonListViewBase__QListView_ScrollMode(
 
 #endif  // QT_CONFIG(listview)
 #endif  // QT_CONFIG(listview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listview)
+#if QT_CONFIG(listview)
+
+//  reads the data member QListViewPrivate * QCommonListViewBase::dd
+extern "C" Q_DECL_EXPORT
+QListViewPrivate *ritual_get_19QCommonListViewBase2dd(
+    QCommonListViewBase *self) {
+  return self->dd;
+}
+
+//  writes the data member QListViewPrivate * QCommonListViewBase::dd
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonListViewBase2dd(
+    QCommonListViewBase *self,
+    QListViewPrivate *value) {
+  self->dd = value;
+}
+
+//  reads the data member QListView * QCommonListViewBase::qq
+extern "C" Q_DECL_EXPORT
+QListView *ritual_get_19QCommonListViewBase2qq(QCommonListViewBase *self) {
+  return self->qq;
+}
+
+//  writes the data member QListView * QCommonListViewBase::qq
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonListViewBase2qq(
+    QCommonListViewBase *self,
+    QListView *value) {
+  self->qq = value;
+}
+
+//  reads the data member QSize QCommonListViewBase::contentsSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QCommonListViewBase12contentsSize(
+    QCommonListViewBase *self) {
+  return &self->contentsSize;
+}
+
+//  writes the data member QSize QCommonListViewBase::contentsSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonListViewBase12contentsSize(
+    QCommonListViewBase *self,
+    const QSize *value) {
+  self->contentsSize = *value;
+}
+
+//  reads the data member int QCommonListViewBase::batchStartRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QCommonListViewBase13batchStartRow(
+    QCommonListViewBase *self) {
+  return self->batchStartRow;
+}
+
+//  writes the data member int QCommonListViewBase::batchStartRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonListViewBase13batchStartRow(
+    QCommonListViewBase *self,
+    int value) {
+  self->batchStartRow = value;
+}
+
+//  reads the data member int QCommonListViewBase::batchSavedDeltaSeg
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QCommonListViewBase18batchSavedDeltaSeg(
+    QCommonListViewBase *self) {
+  return self->batchSavedDeltaSeg;
+}
+
+//  writes the data member int QCommonListViewBase::batchSavedDeltaSeg
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCommonListViewBase18batchSavedDeltaSeg(
+    QCommonListViewBase *self,
+    int value) {
+  self->batchSavedDeltaSeg = value;
+}
+
+#endif  // QT_CONFIG(listview)
+#endif  // QT_CONFIG(listview)

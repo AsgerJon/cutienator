@@ -115,3 +115,20 @@ void ritual_drop_QQuickStylePrivate__QSharedPointer_QSettings(
     QSharedPointer<QSettings> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickStylePrivate::QQuickStylePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickStylePrivate *ritual_ZN18QQuickStylePrivateC1Ev() {
+  return new QQuickStylePrivate();
+}
+
+//  QQuickStylePrivate::QQuickStylePrivate(const QQuickStylePrivate &other)
+extern "C" Q_DECL_EXPORT
+QQuickStylePrivate *ritual_ZN18QQuickStylePrivateC1ERKS_(
+    const QQuickStylePrivate *other) {
+  return new QQuickStylePrivate(*other);
+}

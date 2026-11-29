@@ -9,6 +9,31 @@
     "ritual_ZN18QScxmlEventPrivate11debugStringEP11QScxmlEvent": [
       "address", "address"
     ],
-    "ritual_ZN18QScxmlEventPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QScxmlEventPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN18QScxmlEventPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_18QScxmlEventPrivate4name": ["text", "address"],
+    "ritual_set_18QScxmlEventPrivate4name": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventPrivate9eventType": ["int", "address"],
+    "ritual_set_18QScxmlEventPrivate9eventType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QScxmlEventPrivate4data": ["address", "address"],
+    "ritual_set_18QScxmlEventPrivate4data": ["nothing", "address", "address"],
+    "ritual_get_18QScxmlEventPrivate6sendid": ["text", "address"],
+    "ritual_set_18QScxmlEventPrivate6sendid": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventPrivate6origin": ["text", "address"],
+    "ritual_set_18QScxmlEventPrivate6origin": ["nothing", "address", "text"],
+    "ritual_get_18QScxmlEventPrivate10originType": ["text", "address"],
+    "ritual_set_18QScxmlEventPrivate10originType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QScxmlEventPrivate8invokeId": ["text", "address"],
+    "ritual_set_18QScxmlEventPrivate8invokeId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QScxmlEventPrivate15delayInMiliSecs": ["int", "address"],
+    "ritual_set_18QScxmlEventPrivate15delayInMiliSecs": [
+      "nothing", "address", "int"
+    ]
   }
 }

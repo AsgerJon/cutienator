@@ -2280,3 +2280,26 @@ void ritual_own_ZN19QQmlJSOptimizations14endInstructionEN3QV44Moth5Instr4TypeE(
     QV4::Moth::Instr::Type a0) {
   self->QQmlJSOptimizations::endInstruction(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<ObjectOrArrayDefinition>
+//      QQmlJSOptimizations::m_objectAndArrayDefinitions
+extern "C" Q_DECL_EXPORT
+QList<QQmlJSCompilePass::ObjectOrArrayDefinition> *ritual_get_19QQmlJSOptimizations27m_objectAndArrayDefinitions(
+    QQmlJSOptimizations *self) {
+  return &self->m_objectAndArrayDefinitions;
+}
+
+//  writes the data member QList<ObjectOrArrayDefinition>
+//      QQmlJSOptimizations::m_objectAndArrayDefinitions
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSOptimizations27m_objectAndArrayDefinitions(
+    QQmlJSOptimizations *self,
+    const QList<QQmlJSCompilePass::ObjectOrArrayDefinition> *value) {
+  self->m_objectAndArrayDefinitions = *value;
+}

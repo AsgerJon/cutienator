@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QQuick3DXrManager(QObject):
   'initialized', 'sessionEnded', 'xrOriginChanged', 'frameReady',
   'referenceSpaceChanged', 'multiViewRenderingEnabledChanged', 'event',
   'preSetupQuickScene'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DXrManager that Python can read are attributes, 6 in all:
+  'm_quickWindow', 'm_renderControl', 'm_vrViewport', 'm_xrOrigin',
+  'm_animationDriver', 'm_xrOriginWarningShown'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,12 +139,100 @@ class QQuick3DXrManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_quickWindow = Field()
+  m_renderControl = Field()
+  m_vrViewport = Field()
+  m_xrOrigin = Field()
+  m_animationDriver = Field()
+  m_xrOriginWarningShown = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quickWindow.GET
+  def _getM_quickWindow(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuick3DXrManager::m_quickWindow'.
+    """
+    #  reads the data member QQuickWindow * QQuick3DXrManager::m_quickWindow
+    address = self.uglySide.call(
+        'ritual_get_17QQuick3DXrManager13m_quickWindow',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_renderControl.GET
+  def _getM_renderControl(self) -> Optional[QQuickRenderControl]:
+    """
+    Reads Qt's data member 'QQuickRenderControl *
+    QQuick3DXrManager::m_renderControl'.
+    """
+    #  reads the data member QQuickRenderControl *
+    #      QQuick3DXrManager::m_renderControl
+    address = self.uglySide.call(
+        'ritual_get_17QQuick3DXrManager15m_renderControl',
+    )
+    from ..QtQuick import QQuickRenderControl
+    return QQuickRenderControl._cuteAt(address)
+
+  @m_vrViewport.GET
+  def _getM_vrViewport(self) -> Optional[QQuick3DViewport]:
+    """
+    Reads Qt's data member 'QQuick3DViewport *
+    QQuick3DXrManager::m_vrViewport'.
+    """
+    #  reads the data member QQuick3DViewport *
+    #      QQuick3DXrManager::m_vrViewport
+    address = self.uglySide.call(
+        'ritual_get_17QQuick3DXrManager12m_vrViewport',
+    )
+    from ..QtQuick3D import QQuick3DViewport
+    return QQuick3DViewport._cuteAt(address)
+
+  @m_xrOrigin.GET
+  def _getM_xrOrigin(self) -> Optional[QQuick3DXrOrigin]:
+    """
+    Reads Qt's data member 'QQuick3DXrOrigin *
+    QQuick3DXrManager::m_xrOrigin'.
+    """
+    #  reads the data member QQuick3DXrOrigin * QQuick3DXrManager::m_xrOrigin
+    address = self.uglySide.call(
+        'ritual_get_17QQuick3DXrManager10m_xrOrigin',
+    )
+    from . import QQuick3DXrOrigin
+    return QQuick3DXrOrigin._cuteAt(address)
+
+  @m_animationDriver.GET
+  def _getM_animationDriver(self) -> Optional[QQuick3DXrAnimationDriver]:
+    """
+    Reads Qt's data member 'QQuick3DXrAnimationDriver *
+    QQuick3DXrManager::m_animationDriver'.
+    """
+    #  reads the data member QQuick3DXrAnimationDriver *
+    #      QQuick3DXrManager::m_animationDriver
+    address = self.uglySide.call(
+        'ritual_get_17QQuick3DXrManager17m_animationDriver',
+    )
+    from . import QQuick3DXrAnimationDriver
+    return QQuick3DXrAnimationDriver._cuteAt(address)
+
+  @m_xrOriginWarningShown.GET
+  def _getM_xrOriginWarningShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrManager::m_xrOriginWarningShown'.
+    """
+    #  reads the data member bool QQuick3DXrManager::m_xrOriginWarningShown
+    return self.uglySide.call(
+        'ritual_get_17QQuick3DXrManager22m_xrOriginWarningShown',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -177,6 +270,104 @@ class QQuick3DXrManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_quickWindow.SET
+  def _setM_quickWindow(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow *
+    QQuick3DXrManager::m_quickWindow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_quickWindow', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuick3DXrManager::m_quickWindow
+    self.uglySide.call(
+        'ritual_set_17QQuick3DXrManager13m_quickWindow',
+        self._addressOf(value),
+    )
+
+  @m_renderControl.SET
+  def _setM_renderControl(self, value: QQuickRenderControl) -> None:
+    """
+    Writes Qt's data member 'QQuickRenderControl *
+    QQuick3DXrManager::m_renderControl'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickRenderControl
+    if not isinstance(value, (QQuickRenderControl, NoneType)):
+      raise TypeException(
+          'm_renderControl', value, QQuickRenderControl, NoneType)
+    #  writes the data member QQuickRenderControl *
+    #      QQuick3DXrManager::m_renderControl
+    self.uglySide.call(
+        'ritual_set_17QQuick3DXrManager15m_renderControl',
+        self._addressOf(value),
+    )
+
+  @m_vrViewport.SET
+  def _setM_vrViewport(self, value: QQuick3DViewport) -> None:
+    """
+    Writes Qt's data member 'QQuick3DViewport *
+    QQuick3DXrManager::m_vrViewport'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DViewport
+    if not isinstance(value, (QQuick3DViewport, NoneType)):
+      raise TypeException('m_vrViewport', value, QQuick3DViewport, NoneType)
+    #  writes the data member QQuick3DViewport *
+    #      QQuick3DXrManager::m_vrViewport
+    self.uglySide.call(
+        'ritual_set_17QQuick3DXrManager12m_vrViewport',
+        self._addressOf(value),
+    )
+
+  @m_xrOrigin.SET
+  def _setM_xrOrigin(self, value: QQuick3DXrOrigin) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrOrigin *
+    QQuick3DXrManager::m_xrOrigin'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DXrOrigin
+    if not isinstance(value, (QQuick3DXrOrigin, NoneType)):
+      raise TypeException('m_xrOrigin', value, QQuick3DXrOrigin, NoneType)
+    #  writes the data member QQuick3DXrOrigin *
+    #      QQuick3DXrManager::m_xrOrigin
+    self.uglySide.call(
+        'ritual_set_17QQuick3DXrManager10m_xrOrigin', self._addressOf(value),
+    )
+
+  @m_animationDriver.SET
+  def _setM_animationDriver(self, value: QQuick3DXrAnimationDriver) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrAnimationDriver *
+    QQuick3DXrManager::m_animationDriver'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DXrAnimationDriver
+    if not isinstance(value, (QQuick3DXrAnimationDriver, NoneType)):
+      raise TypeException(
+          'm_animationDriver', value, QQuick3DXrAnimationDriver, NoneType)
+    #  writes the data member QQuick3DXrAnimationDriver *
+    #      QQuick3DXrManager::m_animationDriver
+    self.uglySide.call(
+        'ritual_set_17QQuick3DXrManager17m_animationDriver',
+        self._addressOf(value),
+    )
+
+  @m_xrOriginWarningShown.SET
+  def _setM_xrOriginWarningShown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrManager::m_xrOriginWarningShown'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_xrOriginWarningShown', value, bool)
+    #  writes the data member bool QQuick3DXrManager::m_xrOriginWarningShown
+    self.uglySide.call(
+        'ritual_set_17QQuick3DXrManager22m_xrOriginWarningShown', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

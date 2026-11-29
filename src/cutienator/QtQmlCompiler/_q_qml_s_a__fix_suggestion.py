@@ -14,10 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQmlSA
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class FixSuggestion(CuteMixin, metaclass=MetaCute):
@@ -33,10 +34,10 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlSA::FixSuggestion that has a ritual and that
-  Python can call so far, 10 names in all: 'd_func', 'description',
-  'location', 'addDocumentEdit', 'setFileName', 'fileName',
+  Python can call so far, 11 names in all: 'd_func', 'description',
+  'location', 'addDocumentEdit', 'documentEdits', 'setFileName', 'fileName',
   'setAutoApplicable', 'isAutoApplicable', '__eq__', '__ne__'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,10 +45,6 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   - Qt's 'const FixSuggestionPrivate *QQmlSA::FixSuggestion::d_func() const':
     takes in Python what 'FixSuggestionPrivate
     *QQmlSA::FixSuggestion::d_func()' takes.
-  - Qt's 'QQmlSA::FixSuggestion::FixSuggestion(const QString &description,
-    const QQmlSA::SourceLocation &location, const QList<DocumentEdit>
-    &documentEdits)': names 'QList<QQmlSA::DocumentEdit>', which has no cute
-    class yet.
   - Qt's 'QQmlSA::FixSuggestion::FixSuggestion(FixSuggestion &&a0)': takes a
     type Python has no way to hand over yet.
   - Qt's 'FixSuggestion &QQmlSA::FixSuggestion::operator=(const FixSuggestion
@@ -56,8 +53,6 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     &&a0)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QQmlSA::FixSuggestion::~FixSuggestion()': the destructor: Python
     removes its C++ QQmlSA::FixSuggestion by it, and has no other use for it.
-  - Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestion::documentEdits() const':
-    gives a type Python has no way to take yet.
   - Qt's 'bool QQmlSA::FixSuggestion::operatorEqualsImpl(const FixSuggestion
     &a0, const FixSuggestion &a1)': an operator Python has no name for.
 
@@ -73,9 +68,6 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlSA::FixSuggestion back gives a copy the ritual
     made for Python, in a new cute QQmlSA::FixSuggestion.
-  - Each name of Qt's QQmlSA::FixSuggestion that has no cute function yet,
-    'documentEdits', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +136,26 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK6QQmlSA13FixSuggestion8locationEv',
     )
     return QQmlSA.SourceLocation._cuteOwning(address)
+
+  def documentEdits(self) -> QList[QQmlSA.DocumentEdit]:
+    """
+    Calls Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestion::documentEdits()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-fixsuggestion.html#documentEdits
+
+    Returns
+    -------
+
+    QList[QQmlSA.DocumentEdit]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<DocumentEdit> QQmlSA::FixSuggestion::documentEdits() const
+    address = self.uglySide.call(
+        'ritual_ZNK6QQmlSA13FixSuggestion13documentEditsEv',
+    )
+    return QList[QQmlSA.DocumentEdit]._cuteOwning(address)
 
   def fileName(self) -> str:
     """
@@ -224,6 +236,18 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> FixSuggestion:
+    """
+    Gives a new QQmlSA::FixSuggestion made by Qt's copy constructor: a C++
+    QQmlSA::FixSuggestion of its own, which Python owns, holding what this
+    one holds.
+    """
+    return FixSuggestion(self)
+
+  def __deepcopy__(self, memo: dict) -> FixSuggestion:
+    """As '__copy__': C++ copies a QQmlSA::FixSuggestion whole."""
+    return FixSuggestion(self)
 
   @overload(THIS)
   def __eq__(self, rhs: FixSuggestion) -> bool:
@@ -330,6 +354,48 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
         description, self._valueOf(location), self._valueOf(documentEdit),
     ))
 
+  @overload(
+      str, WAIT['QQmlSA.SourceLocation'], QList[WAIT['QQmlSA.DocumentEdit']],
+  )
+  def __init__(
+      self,
+      description: str,
+      location: QQmlSA.SourceLocation,
+      documentEdits: QList[QQmlSA.DocumentEdit],
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSA::FixSuggestion::FixSuggestion(const QString &description, const
+    QQmlSA::SourceLocation &location, const QList<DocumentEdit>
+    &documentEdits)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsa-fixsuggestion.html#FixSuggestion
+
+    Parameters
+    ----------
+
+    description : str
+      Passed on as it is: a QString is made of it for the call.
+
+    location : QQmlSA.SourceLocation
+      Passed on as a value: Qt reads the C++ QQmlSA::SourceLocation, which
+      stays Python's own.
+
+    documentEdits : QList[QQmlSA.DocumentEdit]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QQmlSA::FixSuggestion::FixSuggestion(const QString &description, const
+    #      QQmlSA::SourceLocation &location, const QList<DocumentEdit>
+    #      &documentEdits)
+    self._noteCreation(FixSuggestion, lambda: Rituals.call(
+        'ritual_ZN6QQmlSA13FixSuggestionC1ERK7QStringRKNS_14SourceLocationE'
+        'RK5QListINS_12DocumentEditEE',
+        description, self._valueOf(location), self._valueOf(documentEdits),
+    ))
+
   @overload(THIS)
   def __init__(self, other: FixSuggestion) -> None:
     """
@@ -411,14 +477,3 @@ class FixSuggestion(CuteMixin, metaclass=MetaCute):
         'itE',
         self._valueOf(edit),
     )
-
-  @staticmethod
-  def documentEdits(*__, **_) -> Never:
-    """
-    Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestion::documentEdits() const':
-    gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlSA.FixSuggestion.documentEdits' has no cute function yet. "
-        "Qt's 'QList<DocumentEdit> QQmlSA::FixSuggestion::documentEdits() "
-        "const': gives a type Python has no way to take yet.")

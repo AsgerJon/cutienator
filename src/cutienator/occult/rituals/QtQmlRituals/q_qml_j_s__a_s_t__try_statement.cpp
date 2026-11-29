@@ -283,3 +283,69 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST12TryStatement18lastSourceLocat
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::TryStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Statement * QQmlJS::AST::TryStatement::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST12TryStatement9statement(
+    QQmlJS::AST::TryStatement *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement * QQmlJS::AST::TryStatement::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12TryStatement9statement(
+    QQmlJS::AST::TryStatement *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member Catch * QQmlJS::AST::TryStatement::catchExpression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Catch *ritual_get_6QQmlJS3AST12TryStatement15catchExpression(
+    QQmlJS::AST::TryStatement *self) {
+  return self->catchExpression;
+}
+
+//  writes the data member Catch * QQmlJS::AST::TryStatement::catchExpression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12TryStatement15catchExpression(
+    QQmlJS::AST::TryStatement *self,
+    QQmlJS::AST::Catch *value) {
+  self->catchExpression = value;
+}
+
+//  reads the data member Finally *
+//      QQmlJS::AST::TryStatement::finallyExpression
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Finally *ritual_get_6QQmlJS3AST12TryStatement17finallyExpression(
+    QQmlJS::AST::TryStatement *self) {
+  return self->finallyExpression;
+}
+
+//  writes the data member Finally *
+//      QQmlJS::AST::TryStatement::finallyExpression
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12TryStatement17finallyExpression(
+    QQmlJS::AST::TryStatement *self,
+    QQmlJS::AST::Finally *value) {
+  self->finallyExpression = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::TryStatement::tryToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12TryStatement8tryToken(
+    QQmlJS::AST::TryStatement *self) {
+  return &self->tryToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::TryStatement::tryToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12TryStatement8tryToken(
+    QQmlJS::AST::TryStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->tryToken = *value;
+}

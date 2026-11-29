@@ -24,3 +24,25 @@ QObject * ritual_ZN9QtPrivate18EnableInternalData12internalDataI7QObjectEEPT_RK1
 }
 
 #endif  // !defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(Q_QDOC)
+
+//  QtPrivate::EnableInternalData::EnableInternalData()
+extern "C" Q_DECL_EXPORT
+QtPrivate::EnableInternalData *ritual_ZN9QtPrivate18EnableInternalDataC1Ev() {
+  return new QtPrivate::EnableInternalData();
+}
+
+//  QtPrivate::EnableInternalData::EnableInternalData(const
+//      QtPrivate::EnableInternalData &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::EnableInternalData *ritual_ZN9QtPrivate18EnableInternalDataC1ERKS0_(
+    const QtPrivate::EnableInternalData *other) {
+  return new QtPrivate::EnableInternalData(*other);
+}
+
+#endif  // !defined(Q_QDOC)

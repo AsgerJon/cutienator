@@ -48,3 +48,28 @@ void ritual_ZN16LeCmacCalculatorD1Ev(LeCmacCalculator *self) {
 }
 
 #endif  // QT_CONFIG(bluez_le)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  LeCmacCalculator::LeCmacCalculator(const LeCmacCalculator &other)
+extern "C" Q_DECL_EXPORT
+LeCmacCalculator *ritual_ZN16LeCmacCalculatorC1ERKS_(
+    const LeCmacCalculator *other) {
+  return new LeCmacCalculator(*other);
+}
+
+//  reads the data member int LeCmacCalculator::m_baseSocket
+extern "C" Q_DECL_EXPORT
+int ritual_get_16LeCmacCalculator12m_baseSocket(LeCmacCalculator *self) {
+  return self->m_baseSocket;
+}
+
+//  writes the data member int LeCmacCalculator::m_baseSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_16LeCmacCalculator12m_baseSocket(
+    LeCmacCalculator *self,
+    int value) {
+  self->m_baseSocket = value;
+}

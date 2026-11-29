@@ -15,6 +15,18 @@
     "ritual_take_QSvgSolidColorPaint": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QSvgSolidColorPaint4typeEv": ["signed char", "address"]
+    "ritual_own_ZNK19QSvgSolidColorPaint4typeEv": ["signed char", "address"],
+    "ritual_get_19QSvgSolidColorPaint12m_solidColor": ["address", "address"],
+    "ritual_set_19QSvgSolidColorPaint12m_solidColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSvgSolidColorPaint9m_oldFill": ["address", "address"],
+    "ritual_set_19QSvgSolidColorPaint9m_oldFill": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSvgSolidColorPaint11m_oldStroke": ["address", "address"],
+    "ritual_set_19QSvgSolidColorPaint11m_oldStroke": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -301,3 +301,71 @@ bool ritual_take_QQuickWebEngineFileDialogRequest(
     void *call) {
   return static_cast<CuteQQuickWebEngineFileDialogRequest *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      QQuickWebEngineFileDialogRequest::m_filename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_32QQuickWebEngineFileDialogRequest10m_filename(
+    QQuickWebEngineFileDialogRequest *self) {
+  return new QString(self->m_filename);
+}
+
+//  writes the data member QString
+//      QQuickWebEngineFileDialogRequest::m_filename
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickWebEngineFileDialogRequest10m_filename(
+    QQuickWebEngineFileDialogRequest *self,
+    const QString *value) {
+  self->m_filename = *value;
+}
+
+//  reads the data member QStringList
+//      QQuickWebEngineFileDialogRequest::m_acceptedMimeTypes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_32QQuickWebEngineFileDialogRequest19m_acceptedMimeTypes(
+    QQuickWebEngineFileDialogRequest *self) {
+  return &self->m_acceptedMimeTypes;
+}
+
+//  writes the data member QStringList
+//      QQuickWebEngineFileDialogRequest::m_acceptedMimeTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickWebEngineFileDialogRequest19m_acceptedMimeTypes(
+    QQuickWebEngineFileDialogRequest *self,
+    const QList<QString> *value) {
+  self->m_acceptedMimeTypes = *value;
+}
+
+//  reads the data member FileMode QQuickWebEngineFileDialogRequest::m_mode
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineFileDialogRequest::FileMode ritual_get_32QQuickWebEngineFileDialogRequest6m_mode(
+    QQuickWebEngineFileDialogRequest *self) {
+  return self->m_mode;
+}
+
+//  writes the data member FileMode QQuickWebEngineFileDialogRequest::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickWebEngineFileDialogRequest6m_mode(
+    QQuickWebEngineFileDialogRequest *self,
+    QQuickWebEngineFileDialogRequest::FileMode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member bool QQuickWebEngineFileDialogRequest::m_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuickWebEngineFileDialogRequest10m_accepted(
+    QQuickWebEngineFileDialogRequest *self) {
+  return self->m_accepted;
+}
+
+//  writes the data member bool QQuickWebEngineFileDialogRequest::m_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickWebEngineFileDialogRequest10m_accepted(
+    QQuickWebEngineFileDialogRequest *self,
+    bool value) {
+  self->m_accepted = value;
+}

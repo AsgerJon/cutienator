@@ -198,3 +198,111 @@ void ritual_own_ZN18QQuickAnimatedNode17updateCurrentTimeEi(
   static_cast<OwnQQuickAnimatedNode *>(self)->OwnQQuickAnimatedNode::updateCurrentTime(
       time);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member bool QQuickAnimatedNode::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickAnimatedNode9m_running(QQuickAnimatedNode *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuickAnimatedNode::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode9m_running(
+    QQuickAnimatedNode *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member int QQuickAnimatedNode::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickAnimatedNode10m_duration(QQuickAnimatedNode *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuickAnimatedNode::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode10m_duration(
+    QQuickAnimatedNode *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member int QQuickAnimatedNode::m_loopCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickAnimatedNode11m_loopCount(QQuickAnimatedNode *self) {
+  return self->m_loopCount;
+}
+
+//  writes the data member int QQuickAnimatedNode::m_loopCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode11m_loopCount(
+    QQuickAnimatedNode *self,
+    int value) {
+  self->m_loopCount = value;
+}
+
+//  reads the data member int QQuickAnimatedNode::m_currentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickAnimatedNode13m_currentTime(
+    QQuickAnimatedNode *self) {
+  return self->m_currentTime;
+}
+
+//  writes the data member int QQuickAnimatedNode::m_currentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode13m_currentTime(
+    QQuickAnimatedNode *self,
+    int value) {
+  self->m_currentTime = value;
+}
+
+//  reads the data member int QQuickAnimatedNode::m_currentLoop
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickAnimatedNode13m_currentLoop(
+    QQuickAnimatedNode *self) {
+  return self->m_currentLoop;
+}
+
+//  writes the data member int QQuickAnimatedNode::m_currentLoop
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode13m_currentLoop(
+    QQuickAnimatedNode *self,
+    int value) {
+  self->m_currentLoop = value;
+}
+
+//  reads the data member QElapsedTimer QQuickAnimatedNode::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_18QQuickAnimatedNode7m_timer(
+    QQuickAnimatedNode *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer QQuickAnimatedNode::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode7m_timer(
+    QQuickAnimatedNode *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member QQuickWindow * QQuickAnimatedNode::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_18QQuickAnimatedNode8m_window(
+    QQuickAnimatedNode *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuickAnimatedNode::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickAnimatedNode8m_window(
+    QQuickAnimatedNode *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}

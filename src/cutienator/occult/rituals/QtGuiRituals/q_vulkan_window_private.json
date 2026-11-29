@@ -52,6 +52,215 @@
     ],
     "ritual_take_QVulkanWindowPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN20QVulkanWindowPrivateC1Ev": ["address"],
+    "ritual_get_20QVulkanWindowPrivate6status": ["int", "address"],
+    "ritual_set_20QVulkanWindowPrivate6status": ["nothing", "address", "int"],
+    "ritual_get_20QVulkanWindowPrivate8renderer": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate4inst": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate4inst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate7surface": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate7surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate12physDevIndex": ["int", "address"],
+    "ritual_set_20QVulkanWindowPrivate12physDevIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate5flags": ["int", "address"],
+    "ritual_set_20QVulkanWindowPrivate5flags": ["nothing", "address", "int"],
+    "ritual_get_20QVulkanWindowPrivate22requestedDevExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate22requestedDevExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate3dev": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate3dev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate8devFuncs": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate8devFuncs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate17gfxQueueFamilyIdx": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate17gfxQueueFamilyIdx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate18presQueueFamilyIdx": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate18presQueueFamilyIdx": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate8gfxQueue": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate8gfxQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate9presQueue": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate9presQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate7cmdPool": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate7cmdPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate11presCmdPool": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate11presCmdPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate19hostVisibleMemIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate19hostVisibleMemIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate19deviceLocalMemIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate19deviceLocalMemIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate20vkCreateSwapchainKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate20vkCreateSwapchainKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate21vkDestroySwapchainKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate21vkDestroySwapchainKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate23vkGetSwapchainImagesKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate23vkGetSwapchainImagesKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate21vkAcquireNextImageKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate21vkAcquireNextImageKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate17vkQueuePresentKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate17vkQueuePresentKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate41vkGetPhysicalDeviceSurfaceCapabilitiesKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate41vkGetPhysicalDeviceSurfaceCapabilitiesKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate36vkGetPhysicalDeviceSurfaceFormatsKHR": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate36vkGetPhysicalDeviceSurfaceFormatsKHR": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate20swapChainBufferCount": [
+      "int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate20swapChainBufferCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate8frameLag": ["int", "address"],
+    "ritual_set_20QVulkanWindowPrivate8frameLag": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate18swapChainImageSize": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate18swapChainImageSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate9swapChain": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate9swapChain": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate25swapChainSupportsReadBack": [
+      "bool", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate25swapChainSupportsReadBack": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QVulkanWindowPrivate12msaaImageMem": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate12msaaImageMem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate12currentImage": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate12currentImage": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate12currentFrame": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate12currentFrame": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QVulkanWindowPrivate17defaultRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate17defaultRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate5dsMem": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate5dsMem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate7dsImage": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate7dsImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate6dsView": ["address", "address"],
+    "ritual_set_20QVulkanWindowPrivate6dsView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate12framePending": ["bool", "address"],
+    "ritual_set_20QVulkanWindowPrivate12framePending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QVulkanWindowPrivate13frameGrabbing": ["bool", "address"],
+    "ritual_set_20QVulkanWindowPrivate13frameGrabbing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QVulkanWindowPrivate20frameGrabTargetImage": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate20frameGrabTargetImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14frameGrabImage": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14frameGrabImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate17frameGrabImageMem": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate17frameGrabImageMem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate13m_clipCorrect": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate13m_clipCorrect": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -61,6 +61,42 @@
     ],
     "ritual_own_ZN18qdesigner_internal16MetaDataBaseItem10setEnabledEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal16MetaDataBaseItem8m_object": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16MetaDataBaseItem8m_object": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16MetaDataBaseItem10m_tabOrder": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16MetaDataBaseItem10m_tabOrder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16MetaDataBaseItem9m_enabled": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal16MetaDataBaseItem9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal16MetaDataBaseItem17m_customClassName": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal16MetaDataBaseItem17m_customClassName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal16MetaDataBaseItem11m_fakeSlots": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16MetaDataBaseItem11m_fakeSlots": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal16MetaDataBaseItem13m_fakeSignals": [
+      "nothing", "address", "address"
     ]
   }
 }

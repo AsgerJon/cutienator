@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +46,9 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::IdentifierHash that has a ritual and that
   Python can call so far, 9 names in all: 'swap', 'isValid', 'size', 'add',
   'value', 'addEntry', 'lookup', 'reverseLookup', 'toIdentifier'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QV4::IdentifierHash that Python can read are attributes, 1 in all: 'd'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +111,28 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::IdentifierHash, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QV4.IdentifierHashData]:
+    """
+    Reads Qt's data member 'QV4::IdentifierHashData *
+    QV4::IdentifierHash::d'.
+    """
+    #  reads the data member IdentifierHashData * QV4::IdentifierHash::d
+    address = self.uglySide.call('ritual_get_3QV414IdentifierHash1d')
+    return QV4.IdentifierHashData._cuteAt(address)
 
   def isValid(self) -> bool:
     """
@@ -284,6 +304,20 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QV4.IdentifierHashData) -> None:
+    """
+    Writes Qt's data member 'QV4::IdentifierHashData *
+    QV4::IdentifierHash::d'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.IdentifierHashData, NoneType)):
+      raise TypeException('d', value, QV4.IdentifierHashData, NoneType)
+    #  writes the data member IdentifierHashData * QV4::IdentifierHash::d
+    self.uglySide.call(
+        'ritual_set_3QV414IdentifierHash1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +325,18 @@ class IdentifierHash(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> IdentifierHash:
+    """
+    Gives a new QV4::IdentifierHash made by Qt's copy constructor: a C++
+    QV4::IdentifierHash of its own, which Python owns, holding what this one
+    holds.
+    """
+    return IdentifierHash(self)
+
+  def __deepcopy__(self, memo: dict) -> IdentifierHash:
+    """As '__copy__': C++ copies a QV4::IdentifierHash whole."""
+    return IdentifierHash(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -53,6 +53,45 @@
     ],
     "ritual_ZN39QRhiTextureSubresourceUploadDescriptionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN39QRhiTextureSubresourceUploadDescriptionC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_39QRhiTextureSubresourceUploadDescription7m_image": [
+      "address", "address"
+    ],
+    "ritual_set_39QRhiTextureSubresourceUploadDescription7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QRhiTextureSubresourceUploadDescription6m_data": [
+      "address", "address"
+    ],
+    "ritual_set_39QRhiTextureSubresourceUploadDescription6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QRhiTextureSubresourceUploadDescription12m_dataStride": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_39QRhiTextureSubresourceUploadDescription12m_dataStride": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_39QRhiTextureSubresourceUploadDescription20m_destinationTopLeft": [
+      "address", "address"
+    ],
+    "ritual_set_39QRhiTextureSubresourceUploadDescription20m_destinationTopLeft": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QRhiTextureSubresourceUploadDescription12m_sourceSize": [
+      "address", "address"
+    ],
+    "ritual_set_39QRhiTextureSubresourceUploadDescription12m_sourceSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QRhiTextureSubresourceUploadDescription15m_sourceTopLeft": [
+      "address", "address"
+    ],
+    "ritual_set_39QRhiTextureSubresourceUploadDescription15m_sourceTopLeft": [
+      "nothing", "address", "address"
     ]
   }
 }

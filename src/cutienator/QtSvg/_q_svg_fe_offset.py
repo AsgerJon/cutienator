@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QSvgFeOffset(QSvgFeFilterPrimitive):
 
   Every function of Qt's QSvgFeOffset that has a ritual and that Python can
   call so far, 4 names in all: 'type', 'apply', 'dx', 'dy'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgFeOffset that Python can read are attributes, 2 in all: 'm_dx', 'm_dy';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,35 @@ class QSvgFeOffset(QSvgFeFilterPrimitive):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFeOffset, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_dx = Field()
+  m_dy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dx.GET
+  def _getM_dx(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFeOffset::m_dx'.
+    """
+    #  reads the data member qreal QSvgFeOffset::m_dx
+    return self.uglySide.call('ritual_get_12QSvgFeOffset4m_dx')
+
+  @m_dy.GET
+  def _getM_dy(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFeOffset::m_dy'.
+    """
+    #  reads the data member qreal QSvgFeOffset::m_dy
+    return self.uglySide.call('ritual_get_12QSvgFeOffset4m_dy')
 
   def type(self) -> QSvgNode.Type:
     """
@@ -216,6 +243,28 @@ class QSvgFeOffset(QSvgFeFilterPrimitive):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dx.SET
+  def _setM_dx(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFeOffset::m_dx'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dx', value, int, float)
+    #  writes the data member qreal QSvgFeOffset::m_dx
+    self.uglySide.call('ritual_set_12QSvgFeOffset4m_dx', value)
+
+  @m_dy.SET
+  def _setM_dy(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFeOffset::m_dy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dy', value, int, float)
+    #  writes the data member qreal QSvgFeOffset::m_dy
+    self.uglySide.call('ritual_set_12QSvgFeOffset4m_dy', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

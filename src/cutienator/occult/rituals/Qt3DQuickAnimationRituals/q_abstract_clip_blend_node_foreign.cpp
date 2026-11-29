@@ -27,3 +27,21 @@ void ritual_ZN29QAbstractClipBlendNodeForeignD1Ev(
     QAbstractClipBlendNodeForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign()
+extern "C" Q_DECL_EXPORT
+QAbstractClipBlendNodeForeign *ritual_ZN29QAbstractClipBlendNodeForeignC1Ev() {
+  return new QAbstractClipBlendNodeForeign();
+}
+
+//  QAbstractClipBlendNodeForeign::QAbstractClipBlendNodeForeign(const
+//      QAbstractClipBlendNodeForeign &other)
+extern "C" Q_DECL_EXPORT
+QAbstractClipBlendNodeForeign *ritual_ZN29QAbstractClipBlendNodeForeignC1ERKS_(
+    const QAbstractClipBlendNodeForeign *other) {
+  return new QAbstractClipBlendNodeForeign(*other);
+}

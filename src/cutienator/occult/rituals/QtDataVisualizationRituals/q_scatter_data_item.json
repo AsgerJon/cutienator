@@ -32,6 +32,16 @@
     "ritual_list_add_QScatterDataItem": ["nothing", "address", "address"],
     "ritual_list_size_QScatterDataItem": ["long long", "address"],
     "ritual_list_at_QScatterDataItem": ["address", "address", "long long"],
-    "ritual_list_drop_QScatterDataItem": ["nothing", "address"]
+    "ritual_list_drop_QScatterDataItem": ["nothing", "address"],
+    "ritual_get_16QScatterDataItem5d_ptr": ["address", "address"],
+    "ritual_set_16QScatterDataItem5d_ptr": ["nothing", "address", "address"],
+    "ritual_get_16QScatterDataItem10m_position": ["address", "address"],
+    "ritual_set_16QScatterDataItem10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QScatterDataItem10m_rotation": ["address", "address"],
+    "ritual_set_16QScatterDataItem10m_rotation": [
+      "nothing", "address", "address"
+    ]
   }
 }

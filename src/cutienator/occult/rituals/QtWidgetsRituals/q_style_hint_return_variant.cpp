@@ -13,3 +13,32 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QStyleHintReturnVariantD1Ev(QStyleHintReturnVariant *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+
+//  QStyleHintReturnVariant::QStyleHintReturnVariant(const
+//      QStyleHintReturnVariant &other)
+extern "C" Q_DECL_EXPORT
+QStyleHintReturnVariant *ritual_ZN23QStyleHintReturnVariantC1ERKS_(
+    const QStyleHintReturnVariant *other) {
+  return new QStyleHintReturnVariant(*other);
+}
+
+//  reads the data member QVariant QStyleHintReturnVariant::variant
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_23QStyleHintReturnVariant7variant(
+    QStyleHintReturnVariant *self) {
+  return &self->variant;
+}
+
+//  writes the data member QVariant QStyleHintReturnVariant::variant
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QStyleHintReturnVariant7variant(
+    QStyleHintReturnVariant *self,
+    const QVariant *value) {
+  self->variant = *value;
+}

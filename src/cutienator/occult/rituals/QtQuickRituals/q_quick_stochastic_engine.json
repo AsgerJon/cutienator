@@ -88,6 +88,58 @@
     ],
     "ritual_drop_QQuickStochasticEngine__QQmlListProperty_QQuickStochasticState": [
       "nothing", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine8m_states": ["address", "address"],
+    "ritual_set_22QQuickStochasticEngine8m_states": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine8m_things": ["address", "address"],
+    "ritual_set_22QQuickStochasticEngine8m_things": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine7m_goals": ["address", "address"],
+    "ritual_set_22QQuickStochasticEngine7m_goals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine10m_duration": ["address", "address"],
+    "ritual_set_22QQuickStochasticEngine10m_duration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine12m_startTimes": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickStochasticEngine12m_startTimes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine14m_advanceTimer": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickStochasticEngine14m_advanceTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickStochasticEngine12m_timeOffset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_22QQuickStochasticEngine12m_timeOffset": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_22QQuickStochasticEngine12m_globalGoal": ["text", "address"],
+    "ritual_set_22QQuickStochasticEngine12m_globalGoal": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickStochasticEngine11m_maxFrames": ["int", "address"],
+    "ritual_set_22QQuickStochasticEngine11m_maxFrames": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickStochasticEngine17m_imageStateCount": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickStochasticEngine17m_imageStateCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickStochasticEngine12m_addAdvance": ["bool", "address"],
+    "ritual_set_22QQuickStochasticEngine12m_addAdvance": [
+      "nothing", "address", "bool"
     ]
   }
 }

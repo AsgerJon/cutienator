@@ -103,3 +103,79 @@ QFileSystemWatcherPrivate *ritual_ZN25QFileSystemWatcherPrivateC1Ev() {
 
 #endif  // QT_CONFIG(filesystemwatcher)
 #endif  // QT_CONFIG(filesystemwatcher)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemwatcher)
+#if QT_CONFIG(filesystemwatcher)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QFileSystemWatcherEngine *
+//      QFileSystemWatcherPrivate::native
+extern "C" Q_DECL_EXPORT
+QFileSystemWatcherEngine *ritual_get_25QFileSystemWatcherPrivate6native(
+    QFileSystemWatcherPrivate *self) {
+  return self->native;
+}
+
+//  writes the data member QFileSystemWatcherEngine *
+//      QFileSystemWatcherPrivate::native
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFileSystemWatcherPrivate6native(
+    QFileSystemWatcherPrivate *self,
+    QFileSystemWatcherEngine *value) {
+  self->native = value;
+}
+
+//  reads the data member QFileSystemWatcherEngine *
+//      QFileSystemWatcherPrivate::poller
+extern "C" Q_DECL_EXPORT
+QFileSystemWatcherEngine *ritual_get_25QFileSystemWatcherPrivate6poller(
+    QFileSystemWatcherPrivate *self) {
+  return self->poller;
+}
+
+//  writes the data member QFileSystemWatcherEngine *
+//      QFileSystemWatcherPrivate::poller
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFileSystemWatcherPrivate6poller(
+    QFileSystemWatcherPrivate *self,
+    QFileSystemWatcherEngine *value) {
+  self->poller = value;
+}
+
+//  reads the data member QStringList QFileSystemWatcherPrivate::files
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_25QFileSystemWatcherPrivate5files(
+    QFileSystemWatcherPrivate *self) {
+  return &self->files;
+}
+
+//  writes the data member QStringList QFileSystemWatcherPrivate::files
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFileSystemWatcherPrivate5files(
+    QFileSystemWatcherPrivate *self,
+    const QList<QString> *value) {
+  self->files = *value;
+}
+
+//  reads the data member QStringList QFileSystemWatcherPrivate::directories
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_25QFileSystemWatcherPrivate11directories(
+    QFileSystemWatcherPrivate *self) {
+  return &self->directories;
+}
+
+//  writes the data member QStringList QFileSystemWatcherPrivate::directories
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QFileSystemWatcherPrivate11directories(
+    QFileSystemWatcherPrivate *self,
+    const QList<QString> *value) {
+  self->directories = *value;
+}
+
+#endif  // QT_CONFIG(filesystemwatcher)
+#endif  // QT_CONFIG(filesystemwatcher)

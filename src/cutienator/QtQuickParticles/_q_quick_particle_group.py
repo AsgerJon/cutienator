@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 from ..QtQuick import QQuickStochasticState
 
@@ -56,7 +58,9 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
   Python can call so far, 9 names in all: 'metaObject', 'tr', 'system',
   'setSystem', 'delayRedirect', 'systemChanged', 'componentComplete',
   'classBegin', 'performDelayedRedirects'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickParticleGroup that
+  Python can read are attributes, 2 in all: 'm_system', 'm_delayedRedirects';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +164,46 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleGroup, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_system = Field()
+  m_delayedRedirects = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuickParticleSystem]:
+    """
+    Reads Qt's data member 'QQuickParticleSystem *
+    QQuickParticleGroup::m_system'.
+    """
+    #  reads the data member QQuickParticleSystem *
+    #      QQuickParticleGroup::m_system
+    address = self.uglySide.call('ritual_get_19QQuickParticleGroup8m_system')
+    from . import QQuickParticleSystem
+    return QQuickParticleSystem._cuteAt(address)
+
+  @m_delayedRedirects.GET
+  def _getM_delayedRedirects(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickParticleGroup::m_delayedRedirects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickParticleGroup. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickParticleGroup::m_delayedRedirects
+    address = self.uglySide.call(
+        'ritual_get_19QQuickParticleGroup18m_delayedRedirects',
+    )
+    return QList[QObject]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -209,6 +247,40 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_system.SET
+  def _setM_system(self, value: QQuickParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystem *
+    QQuickParticleGroup::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystem
+    if not isinstance(value, (QQuickParticleSystem, NoneType)):
+      raise TypeException('m_system', value, QQuickParticleSystem, NoneType)
+    #  writes the data member QQuickParticleSystem *
+    #      QQuickParticleGroup::m_system
+    self.uglySide.call(
+        'ritual_set_19QQuickParticleGroup8m_system', self._addressOf(value),
+    )
+
+  @m_delayedRedirects.SET
+  def _setM_delayedRedirects(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickParticleGroup::m_delayedRedirects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_delayedRedirects', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickParticleGroup::m_delayedRedirects
+    self.uglySide.call(
+        'ritual_set_19QQuickParticleGroup18m_delayedRedirects',
+        self._valueOf(value),
+    )
 
   @overload(QQuickParticleSystem)
   @overload(NoneType)
@@ -384,3 +456,16 @@ class QQuickParticleGroup(QQuickStochasticState, QQmlParserStatus):
         "Qt's 'QQmlListProperty<QObject> "
         "QQuickParticleGroup::particleChildren()': gives a type Python has "
         "no way to take yet.")
+
+
+#  Qt's 'QList<QQuickParticleGroup *>': the list of QQuickParticleGroup,
+#  which 'QList[QQuickParticleGroup]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuickParticleGroup.
+QList.createKind(
+    QQuickParticleGroup, 'address',
+    make='ritual_list_make_QQuickParticleGroup_ptr',
+    add='ritual_list_add_QQuickParticleGroup_ptr',
+    size='ritual_list_size_QQuickParticleGroup_ptr',
+    at='ritual_list_at_QQuickParticleGroup_ptr',
+    drop='ritual_list_drop_QQuickParticleGroup_ptr',
+)

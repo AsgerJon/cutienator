@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractListModel, QHash, QLocale, QObject
+from ..QtCore import QAbstractListModel, QHash, QList, QLocale, QObject
 from ..QtQml import QQmlParserStatus
 from . import QGeoRouteReply
 
@@ -66,7 +68,10 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
   'errorChanged', 'routesChanged', 'measurementSystemChanged',
   'abortRequested', 'update', 'routingFinished', 'routingError',
   'queryDetailsChanged', 'pluginReady', 'setStatus', 'setError'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoRouteModel that Python can read are attributes, 8 in all:
+  'complete_', 'plugin_', 'routeQuery_', 'routes_', 'autoUpdate_', 'status_',
+  'errorString_', 'error_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -205,12 +210,121 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoRouteModel, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  complete_ = Field()
+  plugin_ = Field()
+  routeQuery_ = Field()
+  routes_ = Field()
+  autoUpdate_ = Field()
+  status_ = Field()
+  errorString_ = Field()
+  error_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @complete_.GET
+  def _getComplete_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoRouteModel::complete_'.
+    """
+    #  reads the data member bool QDeclarativeGeoRouteModel::complete_
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel9complete_',
+    )
+
+  @plugin_.GET
+  def _getPlugin_(self) -> Optional[QDeclarativeGeoServiceProvider]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeGeoRouteModel::plugin_'.
+    """
+    #  reads the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeGeoRouteModel::plugin_
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel7plugin_',
+    )
+    from . import QDeclarativeGeoServiceProvider
+    return QDeclarativeGeoServiceProvider._cuteAt(address)
+
+  @routeQuery_.GET
+  def _getRouteQuery_(self) -> Optional[QDeclarativeGeoRouteQuery]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoRouteQuery *
+    QDeclarativeGeoRouteModel::routeQuery_'.
+    """
+    #  reads the data member QDeclarativeGeoRouteQuery *
+    #      QDeclarativeGeoRouteModel::routeQuery_
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel11routeQuery_',
+    )
+    from . import QDeclarativeGeoRouteQuery
+    return QDeclarativeGeoRouteQuery._cuteAt(address)
+
+  @routes_.GET
+  def _getRoutes_(self) -> QList[QGeoRoute]:
+    """
+    Reads Qt's data member 'QList<QGeoRoute>
+    QDeclarativeGeoRouteModel::routes_' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QDeclarativeGeoRouteModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoRoute>
+    #      QDeclarativeGeoRouteModel::routes_
+    address = self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel7routes_',
+    )
+    from . import QGeoRoute
+    return QList[QGeoRoute]._cuteInside(address, self)
+
+  @autoUpdate_.GET
+  def _getAutoUpdate_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoRouteModel::autoUpdate_'.
+    """
+    #  reads the data member bool QDeclarativeGeoRouteModel::autoUpdate_
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel11autoUpdate_',
+    )
+
+  @status_.GET
+  def _getStatus_(self) -> Status:
+    """
+    Reads Qt's data member 'QDeclarativeGeoRouteModel::Status
+    QDeclarativeGeoRouteModel::status_'.
+    """
+    #  reads the data member Status QDeclarativeGeoRouteModel::status_
+    return QDeclarativeGeoRouteModel.Status(self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel7status_',
+    ))
+
+  @errorString_.GET
+  def _getErrorString_(self) -> str:
+    """
+    Reads Qt's data member 'QString QDeclarativeGeoRouteModel::errorString_'.
+    """
+    #  reads the data member QString QDeclarativeGeoRouteModel::errorString_
+    return self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel12errorString_',
+    )
+
+  @error_.GET
+  def _getError_(self) -> RouteError:
+    """
+    Reads Qt's data member 'QDeclarativeGeoRouteModel::RouteError
+    QDeclarativeGeoRouteModel::error_'.
+    """
+    #  reads the data member RouteError QDeclarativeGeoRouteModel::error_
+    return QDeclarativeGeoRouteModel.RouteError(self.uglySide.call(
+        'ritual_get_25QDeclarativeGeoRouteModel6error_',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -466,6 +580,130 @@ class QDeclarativeGeoRouteModel(QAbstractListModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @complete_.SET
+  def _setComplete_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoRouteModel::complete_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('complete_', value, bool)
+    #  writes the data member bool QDeclarativeGeoRouteModel::complete_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel9complete_', value,
+    )
+
+  @plugin_.SET
+  def _setPlugin_(self, value: QDeclarativeGeoServiceProvider) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoServiceProvider *
+    QDeclarativeGeoRouteModel::plugin_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoServiceProvider
+    if not isinstance(value, (QDeclarativeGeoServiceProvider, NoneType)):
+      raise TypeException(
+          'plugin_', value, QDeclarativeGeoServiceProvider, NoneType)
+    #  writes the data member QDeclarativeGeoServiceProvider *
+    #      QDeclarativeGeoRouteModel::plugin_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel7plugin_',
+        self._addressOf(value),
+    )
+
+  @routeQuery_.SET
+  def _setRouteQuery_(self, value: QDeclarativeGeoRouteQuery) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoRouteQuery *
+    QDeclarativeGeoRouteModel::routeQuery_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoRouteQuery
+    if not isinstance(value, (QDeclarativeGeoRouteQuery, NoneType)):
+      raise TypeException(
+          'routeQuery_', value, QDeclarativeGeoRouteQuery, NoneType)
+    #  writes the data member QDeclarativeGeoRouteQuery *
+    #      QDeclarativeGeoRouteModel::routeQuery_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel11routeQuery_',
+        self._addressOf(value),
+    )
+
+  @routes_.SET
+  def _setRoutes_(self, value: QList[QGeoRoute]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoRoute>
+    QDeclarativeGeoRouteModel::routes_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGeoRoute
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoRoute](value)
+    if not isinstance(value, QList[QGeoRoute]):
+      raise TypeException('routes_', value, QList[QGeoRoute])
+    #  writes the data member QList<QGeoRoute>
+    #      QDeclarativeGeoRouteModel::routes_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel7routes_',
+        self._valueOf(value),
+    )
+
+  @autoUpdate_.SET
+  def _setAutoUpdate_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoRouteModel::autoUpdate_'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoUpdate_', value, bool)
+    #  writes the data member bool QDeclarativeGeoRouteModel::autoUpdate_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel11autoUpdate_', value,
+    )
+
+  @status_.SET
+  def _setStatus_(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoRouteModel::Status
+    QDeclarativeGeoRouteModel::status_'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoRouteModel.Status):
+      raise TypeException('status_', value, QDeclarativeGeoRouteModel.Status)
+    #  writes the data member Status QDeclarativeGeoRouteModel::status_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel7status_', value.value,
+    )
+
+  @errorString_.SET
+  def _setErrorString_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QDeclarativeGeoRouteModel::errorString_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString_', value, str)
+    #  writes the data member QString QDeclarativeGeoRouteModel::errorString_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel12errorString_', value,
+    )
+
+  @error_.SET
+  def _setError_(self, value: RouteError) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoRouteModel::RouteError
+    QDeclarativeGeoRouteModel::error_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativeGeoRouteModel.RouteError):
+      raise TypeException(
+          'error_', value, QDeclarativeGeoRouteModel.RouteError)
+    #  writes the data member RouteError QDeclarativeGeoRouteModel::error_
+    self.uglySide.call(
+        'ritual_set_25QDeclarativeGeoRouteModel6error_', value.value,
+    )
 
   @overload(QDeclarativeGeoServiceProvider)
   @overload(NoneType)

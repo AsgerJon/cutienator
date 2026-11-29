@@ -15,13 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtGui import QOpenGLContext
 else:
@@ -48,19 +49,52 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLQueryHelper that has a ritual and that Python
-  can call so far, 11 names in all: 'glGetQueryObjectuiv',
+  can call so far, 12 names in all: 'glGetQueryObjectuiv',
   'glGetQueryObjectiv', 'glGetQueryiv', 'glEndQuery', 'glBeginQuery',
-  'glIsQuery', 'glGenQueries', 'glGetInteger64v', 'glGetQueryObjectui64v',
-  'glGetQueryObjecti64v', 'glQueryCounter'. It can be made from Python, in 1
-  way; see '__init__'.
+  'glIsQuery', 'glDeleteQueries', 'glGenQueries', 'glGetInteger64v',
+  'glGetQueryObjectui64v', 'glGetQueryObjecti64v', 'glQueryCounter'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const GLuint
-    *ids)': names 'GLuint', which has no cute class yet.
   - Qt's 'QOpenGLQueryHelper::~QOpenGLQueryHelper()': the destructor: Python
     removes its C++ QOpenGLQueryHelper by it, and has no other use for it.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLuint *)
+    QOpenGLQueryHelper::GetQueryObjectuiv': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint *)
+    QOpenGLQueryHelper::GetQueryObjectiv': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLint *)
+    QOpenGLQueryHelper::GetQueryiv': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member void (*)(GLenum)
+    QOpenGLQueryHelper::EndQuery': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLuint)
+    QOpenGLQueryHelper::BeginQuery': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member GLboolean (*)(GLuint)
+    QOpenGLQueryHelper::IsQuery': gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLsizei, const GLuint *)
+    QOpenGLQueryHelper::DeleteQueries': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLsizei, GLuint *)
+    QOpenGLQueryHelper::GenQueries': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint64 *)
+    QOpenGLQueryHelper::GetInteger64v': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLuint64 *)
+    QOpenGLQueryHelper::GetQueryObjectui64v': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint64 *)
+    QOpenGLQueryHelper::GetQueryObjecti64v': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum)
+    QOpenGLQueryHelper::QueryCounter': gives a type Python has no way to take
+    yet.
 
   What to expect
   --------------
@@ -74,9 +108,6 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLQueryHelper back gives a copy the ritual made
     for Python, in a new cute QOpenGLQueryHelper.
-  - Each name of Qt's QOpenGLQueryHelper that has no cute function yet,
-    'glDeleteQueries', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +157,18 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLQueryHelper:
+    """
+    Gives a new QOpenGLQueryHelper made by Qt's copy constructor: a C++
+    QOpenGLQueryHelper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpenGLQueryHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLQueryHelper:
+    """As '__copy__': C++ copies a QOpenGLQueryHelper whole."""
+    return QOpenGLQueryHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +195,29 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLQueryHelper, lambda: Rituals.call(
         'ritual_ZN18QOpenGLQueryHelperC1EP14QOpenGLContext',
         self._addressOf(context),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLQueryHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLQueryHelper::QOpenGLQueryHelper(const QOpenGLQueryHelper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#QOpenGLQueryHelper
+
+    Parameters
+    ----------
+
+    other : QOpenGLQueryHelper
+      Passed on as a value: Qt reads the C++ QOpenGLQueryHelper, which stays
+      Python's own.
+    """
+    #  QOpenGLQueryHelper::QOpenGLQueryHelper(const QOpenGLQueryHelper
+    #      &other)
+    self._noteCreation(QOpenGLQueryHelper, lambda: Rituals.call(
+        'ritual_ZN18QOpenGLQueryHelperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -330,6 +396,32 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
         'ritual_ZN18QOpenGLQueryHelper9glIsQueryEj', id,
     )
 
+  @overload(int, list)
+  def glDeleteQueries(self, n: int, ids: list) -> None:
+    """
+    Calls Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const
+    GLuint *ids)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglqueryhelper.html#glDeleteQueries
+
+    Parameters
+    ----------
+
+    n : int
+      Passed on as it is.
+
+    ids : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const GLuint *ids)
+    ids = (ctypes.c_uint * len(ids))(*ids)
+    self.uglySide.call(
+        'ritual_ZN18QOpenGLQueryHelper15glDeleteQueriesEiPKj',
+        n, ctypes.addressof(ids),
+    )
+
   @overload(int)
   def glGenQueries(self, n: int) -> int:
     """
@@ -477,14 +569,3 @@ class QOpenGLQueryHelper(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN18QOpenGLQueryHelper14glQueryCounterEjj', id, target,
     )
-
-  @staticmethod
-  def glDeleteQueries(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const GLuint
-    *ids)': names 'GLuint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLQueryHelper.glDeleteQueries' has no cute function yet. "
-        "Qt's 'void QOpenGLQueryHelper::glDeleteQueries(GLsizei n, const "
-        "GLuint *ids)': names 'GLuint', which has no cute class yet.")

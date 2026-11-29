@@ -1094,3 +1094,59 @@ bool ritual_take_QQmlListModelWorkerAgent(
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QQmlListModelWorkerAgent::m_ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_24QQmlListModelWorkerAgent5m_ref(
+    QQmlListModelWorkerAgent *self) {
+  return &self->m_ref;
+}
+
+//  writes the data member QAtomicInt QQmlListModelWorkerAgent::m_ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListModelWorkerAgent5m_ref(
+    QQmlListModelWorkerAgent *self,
+    const QAtomicInt *value) {
+  self->m_ref = *value;
+}
+
+//  reads the data member QQmlListModel * QQmlListModelWorkerAgent::m_orig
+extern "C" Q_DECL_EXPORT
+QQmlListModel *ritual_get_24QQmlListModelWorkerAgent6m_orig(
+    QQmlListModelWorkerAgent *self) {
+  return self->m_orig;
+}
+
+//  writes the data member QQmlListModel * QQmlListModelWorkerAgent::m_orig
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListModelWorkerAgent6m_orig(
+    QQmlListModelWorkerAgent *self,
+    QQmlListModel *value) {
+  self->m_orig = value;
+}
+
+//  reads the data member QQmlListModel * QQmlListModelWorkerAgent::m_copy
+extern "C" Q_DECL_EXPORT
+QQmlListModel *ritual_get_24QQmlListModelWorkerAgent6m_copy(
+    QQmlListModelWorkerAgent *self) {
+  return self->m_copy;
+}
+
+//  writes the data member QQmlListModel * QQmlListModelWorkerAgent::m_copy
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlListModelWorkerAgent6m_copy(
+    QQmlListModelWorkerAgent *self,
+    QQmlListModel *value) {
+  self->m_copy = value;
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

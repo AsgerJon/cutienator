@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -62,8 +63,8 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   'autoCreatesProperties', 'setAutoCreatesProperties', 'type', 'parent',
   'emitPropertyNotification', 'unparent', 'createProperty', 'propertyRead',
   'propertyWrite', 'propertyWriteValue', 'propertyWritten',
-  'propertyCreated', 'checkedSetValue'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'propertyCreated', 'checkedSetValue'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +79,9 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     has no cute class yet.
   - Qt's 'int QQmlOpenMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
     int _id, void **_a)': takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member QQmlOpenMetaObjectPrivate *
+    QQmlOpenMetaObject::d': gives 'QQmlOpenMetaObjectPrivate', which has no
+    cute class yet.
 
   What to expect
   --------------
@@ -471,6 +475,18 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlOpenMetaObject:
+    """
+    Gives a new QQmlOpenMetaObject made by Qt's copy constructor: a C++
+    QQmlOpenMetaObject of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlOpenMetaObject(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlOpenMetaObject:
+    """As '__copy__': C++ copies a QQmlOpenMetaObject whole."""
+    return QQmlOpenMetaObject(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -510,6 +526,29 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.call(
         'ritual_ZN18QQmlOpenMetaObjectC1EP7QObjectPK11QMetaObject',
         self._addressOf(obj, 'QObject'), self._addressOf(a1, 'QMetaObject'),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlOpenMetaObject) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlOpenMetaObject::QQmlOpenMetaObject(const QQmlOpenMetaObject
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlopenmetaobject.html#QQmlOpenMetaObject
+
+    Parameters
+    ----------
+
+    other : QQmlOpenMetaObject
+      Passed on as a value: Qt reads the C++ QQmlOpenMetaObject, which stays
+      Python's own.
+    """
+    #  QQmlOpenMetaObject::QQmlOpenMetaObject(const QQmlOpenMetaObject
+    #      &other)
+    self._noteCreation(QQmlOpenMetaObject, lambda: Rituals.call(
+        'ritual_ZN18QQmlOpenMetaObjectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

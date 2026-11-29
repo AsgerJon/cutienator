@@ -28,6 +28,42 @@
     "ritual_ZNK18QSSGParticleBuffer10bufferSizeEv": ["int", "address"],
     "ritual_ZNK18QSSGParticleBuffer6serialEv": ["int", "address"],
     "ritual_ZNK18QSSGParticleBuffer8segmentsEv": ["int", "address"],
-    "ritual_ZN18QSSGParticleBufferD1Ev": ["nothing", "address"]
+    "ritual_ZN18QSSGParticleBufferD1Ev": ["nothing", "address"],
+    "ritual_ZN18QSSGParticleBufferC1Ev": ["address"],
+    "ritual_ZN18QSSGParticleBufferC1ERKS_": ["address", "address"],
+    "ritual_get_18QSSGParticleBuffer19m_particlesPerSlice": [
+      "int", "address"
+    ],
+    "ritual_set_18QSSGParticleBuffer19m_particlesPerSlice": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGParticleBuffer13m_sliceStride": ["int", "address"],
+    "ritual_set_18QSSGParticleBuffer13m_sliceStride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGParticleBuffer15m_particleCount": ["int", "address"],
+    "ritual_set_18QSSGParticleBuffer15m_particleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGParticleBuffer8m_serial": ["int", "address"],
+    "ritual_set_18QSSGParticleBuffer8m_serial": ["nothing", "address", "int"],
+    "ritual_get_18QSSGParticleBuffer10m_segments": ["int", "address"],
+    "ritual_set_18QSSGParticleBuffer10m_segments": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSSGParticleBuffer6m_size": ["address", "address"],
+    "ritual_set_18QSSGParticleBuffer6m_size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGParticleBuffer16m_particleBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_18QSSGParticleBuffer16m_particleBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSSGParticleBuffer8m_bounds": ["address", "address"],
+    "ritual_set_18QSSGParticleBuffer8m_bounds": [
+      "nothing", "address", "address"
+    ]
   }
 }

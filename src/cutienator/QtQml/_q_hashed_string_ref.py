@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
   can call so far, 17 names in all: '__eq__', '__ne__', 'hash', 'data', 'at',
   'constData', 'startsWith', 'endsWith', 'indexOf', 'mid', 'split',
   'isEmpty', 'length', 'startsWithUpper', 'toString', 'isLatin1',
-  'computeHash'. It can be made from Python, in 6 ways; see '__init__'.
+  'computeHash'. It can be made from Python, in 6 ways; see '__init__'. The
+  data members of Qt's QHashedStringRef that Python can read are attributes,
+  3 in all: 'm_data', 'm_length', 'm_hash'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +115,46 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHashedStringRef, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_data = Field()
+  m_length = Field()
+  m_hash = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> Optional[QChar]:
+    """
+    Reads Qt's data member 'const QChar * QHashedStringRef::m_data'.
+    """
+    #  reads the data member const QChar * QHashedStringRef::m_data
+    address = self.uglySide.call('ritual_get_16QHashedStringRef6m_data')
+    from ..QtCore import QChar
+    return QChar._cuteAt(address)
+
+  @m_length.GET
+  def _getM_length(self) -> int:
+    """
+    Reads Qt's data member 'int QHashedStringRef::m_length'.
+    """
+    #  reads the data member int QHashedStringRef::m_length
+    return self.uglySide.call('ritual_get_16QHashedStringRef8m_length')
+
+  @m_hash.GET
+  def _getM_hash(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QHashedStringRef::m_hash'.
+    """
+    #  reads the data member quint32 QHashedStringRef::m_hash
+    return self.uglySide.call('ritual_get_16QHashedStringRef6m_hash')
 
   def hash(self) -> int:
     """
@@ -343,6 +381,42 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_data.SET
+  def _setM_data(self, value: QChar) -> None:
+    """
+    Writes Qt's data member 'const QChar * QHashedStringRef::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QChar
+    if not isinstance(value, (QChar, NoneType)):
+      raise TypeException('m_data', value, QChar, NoneType)
+    #  writes the data member const QChar * QHashedStringRef::m_data
+    self.uglySide.call(
+        'ritual_set_16QHashedStringRef6m_data', self._addressOf(value),
+    )
+
+  @m_length.SET
+  def _setM_length(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHashedStringRef::m_length'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_length', value, int)
+    #  writes the data member int QHashedStringRef::m_length
+    self.uglySide.call('ritual_set_16QHashedStringRef8m_length', value)
+
+  @m_hash.SET
+  def _setM_hash(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QHashedStringRef::m_hash'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hash', value, int)
+    #  writes the data member quint32 QHashedStringRef::m_hash
+    self.uglySide.call('ritual_set_16QHashedStringRef6m_hash', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,6 +424,18 @@ class QHashedStringRef(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHashedStringRef:
+    """
+    Gives a new QHashedStringRef made by Qt's copy constructor: a C++
+    QHashedStringRef of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHashedStringRef(self)
+
+  def __deepcopy__(self, memo: dict) -> QHashedStringRef:
+    """As '__copy__': C++ copies a QHashedStringRef whole."""
+    return QHashedStringRef(self)
 
   @overload(str)
   def __eq__(self, string: str) -> bool:

@@ -51,3 +51,132 @@ void ritual_ZN30QAbstract3DInputHandlerPrivateD1Ev(
     QAbstract3DInputHandlerPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qpoint.h>
+
+//  QAbstract3DInputHandlerPrivate::QAbstract3DInputHandlerPrivate(const
+//      QAbstract3DInputHandlerPrivate &other)
+extern "C" Q_DECL_EXPORT
+QAbstract3DInputHandlerPrivate *ritual_ZN30QAbstract3DInputHandlerPrivateC1ERKS_(
+    const QAbstract3DInputHandlerPrivate *other) {
+  return new QAbstract3DInputHandlerPrivate(*other);
+}
+
+//  reads the data member QAbstract3DInputHandler *
+//      QAbstract3DInputHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAbstract3DInputHandler *ritual_get_30QAbstract3DInputHandlerPrivate5q_ptr(
+    QAbstract3DInputHandlerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAbstract3DInputHandler *
+//      QAbstract3DInputHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate5q_ptr(
+    QAbstract3DInputHandlerPrivate *self,
+    QAbstract3DInputHandler *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member int QAbstract3DInputHandlerPrivate::m_prevDistance
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QAbstract3DInputHandlerPrivate14m_prevDistance(
+    QAbstract3DInputHandlerPrivate *self) {
+  return self->m_prevDistance;
+}
+
+//  writes the data member int QAbstract3DInputHandlerPrivate::m_prevDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate14m_prevDistance(
+    QAbstract3DInputHandlerPrivate *self,
+    int value) {
+  self->m_prevDistance = value;
+}
+
+//  reads the data member QPoint
+//      QAbstract3DInputHandlerPrivate::m_previousInputPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_30QAbstract3DInputHandlerPrivate18m_previousInputPos(
+    QAbstract3DInputHandlerPrivate *self) {
+  return &self->m_previousInputPos;
+}
+
+//  writes the data member QPoint
+//      QAbstract3DInputHandlerPrivate::m_previousInputPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate18m_previousInputPos(
+    QAbstract3DInputHandlerPrivate *self,
+    const QPoint *value) {
+  self->m_previousInputPos = *value;
+}
+
+//  reads the data member QAbstract3DInputHandler::InputView
+//      QAbstract3DInputHandlerPrivate::m_inputView
+extern "C" Q_DECL_EXPORT
+QAbstract3DInputHandler::InputView ritual_get_30QAbstract3DInputHandlerPrivate11m_inputView(
+    QAbstract3DInputHandlerPrivate *self) {
+  return self->m_inputView;
+}
+
+//  writes the data member QAbstract3DInputHandler::InputView
+//      QAbstract3DInputHandlerPrivate::m_inputView
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate11m_inputView(
+    QAbstract3DInputHandlerPrivate *self,
+    QAbstract3DInputHandler::InputView value) {
+  self->m_inputView = value;
+}
+
+//  reads the data member QPoint
+//      QAbstract3DInputHandlerPrivate::m_inputPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_30QAbstract3DInputHandlerPrivate15m_inputPosition(
+    QAbstract3DInputHandlerPrivate *self) {
+  return &self->m_inputPosition;
+}
+
+//  writes the data member QPoint
+//      QAbstract3DInputHandlerPrivate::m_inputPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate15m_inputPosition(
+    QAbstract3DInputHandlerPrivate *self,
+    const QPoint *value) {
+  self->m_inputPosition = *value;
+}
+
+//  reads the data member Q3DScene * QAbstract3DInputHandlerPrivate::m_scene
+extern "C" Q_DECL_EXPORT
+Q3DScene *ritual_get_30QAbstract3DInputHandlerPrivate7m_scene(
+    QAbstract3DInputHandlerPrivate *self) {
+  return self->m_scene;
+}
+
+//  writes the data member Q3DScene * QAbstract3DInputHandlerPrivate::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate7m_scene(
+    QAbstract3DInputHandlerPrivate *self,
+    Q3DScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member bool
+//      QAbstract3DInputHandlerPrivate::m_isDefaultHandler
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QAbstract3DInputHandlerPrivate18m_isDefaultHandler(
+    QAbstract3DInputHandlerPrivate *self) {
+  return self->m_isDefaultHandler;
+}
+
+//  writes the data member bool
+//      QAbstract3DInputHandlerPrivate::m_isDefaultHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QAbstract3DInputHandlerPrivate18m_isDefaultHandler(
+    QAbstract3DInputHandlerPrivate *self,
+    bool value) {
+  self->m_isDefaultHandler = value;
+}

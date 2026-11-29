@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,7 +38,9 @@ class QWebEngineDesktopMediaRequestPrivate(QSharedData):
 
   No function of Qt's QWebEngineDesktopMediaRequestPrivate yet. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QWebEngineDesktopMediaRequestPrivate
+  that Python can read are attributes, 1 in all: 'didSelectOrCancel'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -76,6 +81,12 @@ class QWebEngineDesktopMediaRequestPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineDesktopMediaRequestPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  didSelectOrCancel = Field()
 
   #  Virtual Variables
 
@@ -83,9 +94,39 @@ class QWebEngineDesktopMediaRequestPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @didSelectOrCancel.GET
+  def _getDidSelectOrCancel(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QWebEngineDesktopMediaRequestPrivate::didSelectOrCancel'.
+    """
+    #  reads the data member bool
+    #      QWebEngineDesktopMediaRequestPrivate::didSelectOrCancel
+    return self.uglySide.call(
+        'ritual_get_36QWebEngineDesktopMediaRequestPrivate17didSelectOrCanc'
+        'el',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @didSelectOrCancel.SET
+  def _setDidSelectOrCancel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWebEngineDesktopMediaRequestPrivate::didSelectOrCancel'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('didSelectOrCancel', value, bool)
+    #  writes the data member bool
+    #      QWebEngineDesktopMediaRequestPrivate::didSelectOrCancel
+    self.uglySide.call(
+        'ritual_set_36QWebEngineDesktopMediaRequestPrivate17didSelectOrCanc'
+        'el',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

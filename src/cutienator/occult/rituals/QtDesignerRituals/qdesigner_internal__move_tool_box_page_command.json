@@ -28,6 +28,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal22MoveToolBoxPageCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal22MoveToolBoxPageCommand10m_newIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal22MoveToolBoxPageCommand10m_newIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal22MoveToolBoxPageCommand10m_oldIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal22MoveToolBoxPageCommand10m_oldIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

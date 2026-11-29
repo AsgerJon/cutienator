@@ -11,6 +11,32 @@
     "ritual_ZNK20QSwipeGesturePrivate8velocityEv": ["double", "address"],
     "ritual_ZN20QSwipeGesturePrivate11setVelocityEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_get_20QSwipeGesturePrivate19horizontalDirection": [
+      "int", "address"
+    ],
+    "ritual_set_20QSwipeGesturePrivate19horizontalDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSwipeGesturePrivate17verticalDirection": [
+      "int", "address"
+    ],
+    "ritual_set_20QSwipeGesturePrivate17verticalDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSwipeGesturePrivate10swipeAngle": ["double", "address"],
+    "ritual_set_20QSwipeGesturePrivate10swipeAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QSwipeGesturePrivate5state": ["int", "address"],
+    "ritual_set_20QSwipeGesturePrivate5state": ["nothing", "address", "int"],
+    "ritual_get_20QSwipeGesturePrivate13velocityValue": ["double", "address"],
+    "ritual_set_20QSwipeGesturePrivate13velocityValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QSwipeGesturePrivate4time": ["address", "address"],
+    "ritual_set_20QSwipeGesturePrivate4time": [
+      "nothing", "address", "address"
     ]
   }
 }

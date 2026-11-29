@@ -199,6 +199,17 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAudioBuffer:
+    """
+    Gives a new QAudioBuffer made by Qt's copy constructor: a C++
+    QAudioBuffer of its own, which Python owns, holding what this one holds.
+    """
+    return QAudioBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioBuffer:
+    """As '__copy__': C++ copies a QAudioBuffer whole."""
+    return QAudioBuffer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

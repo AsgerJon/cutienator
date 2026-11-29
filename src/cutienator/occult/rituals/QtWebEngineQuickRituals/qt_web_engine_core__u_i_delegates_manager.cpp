@@ -186,3 +186,279 @@ void ritual_own_ZN15QtWebEngineCore18UIDelegatesManager8showMenuEP7QObject(
     QObject *menu) {
   self->QtWebEngineCore::UIDelegatesManager::showMenu(menu);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWebEngineView *
+//      QtWebEngineCore::UIDelegatesManager::m_view
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineView *ritual_get_15QtWebEngineCore18UIDelegatesManager6m_view(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->m_view;
+}
+
+//  writes the data member QQuickWebEngineView *
+//      QtWebEngineCore::UIDelegatesManager::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager6m_view(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQuickWebEngineView *value) {
+  self->m_view = value;
+}
+
+//  reads the data member QStringList
+//      QtWebEngineCore::UIDelegatesManager::m_moduleList
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_15QtWebEngineCore18UIDelegatesManager12m_moduleList(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return &self->m_moduleList;
+}
+
+//  writes the data member QStringList
+//      QtWebEngineCore::UIDelegatesManager::m_moduleList
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager12m_moduleList(
+    QtWebEngineCore::UIDelegatesManager *self,
+    const QList<QString> *value) {
+  self->m_moduleList = *value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::menuComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager13menuComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->menuComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::menuComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager13menuComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->menuComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::menuItemComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager17menuItemComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->menuItemComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::menuItemComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager17menuItemComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->menuItemComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::menuSeparatorComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager22menuSeparatorComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->menuSeparatorComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::menuSeparatorComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager22menuSeparatorComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->menuSeparatorComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::alertDialogComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager20alertDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->alertDialogComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::alertDialogComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager20alertDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->alertDialogComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::colorDialogComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager20colorDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->colorDialogComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::colorDialogComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager20colorDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->colorDialogComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::confirmDialogComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager22confirmDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->confirmDialogComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::confirmDialogComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager22confirmDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->confirmDialogComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::promptDialogComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager21promptDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->promptDialogComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::promptDialogComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager21promptDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->promptDialogComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::filePickerComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager19filePickerComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->filePickerComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::filePickerComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager19filePickerComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->filePickerComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::directoryPickerComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager24directoryPickerComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->directoryPickerComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::directoryPickerComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager24directoryPickerComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->directoryPickerComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::authenticationDialogComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager29authenticationDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->authenticationDialogComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::authenticationDialogComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager29authenticationDialogComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->authenticationDialogComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::toolTipComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager16toolTipComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->toolTipComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::toolTipComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager16toolTipComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->toolTipComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::touchHandleComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager20touchHandleComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->touchHandleComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::touchHandleComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager20touchHandleComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->touchHandleComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::touchSelectionMenuComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager27touchSelectionMenuComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->touchSelectionMenuComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::touchSelectionMenuComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager27touchSelectionMenuComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->touchSelectionMenuComponent = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::autofillPopupComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_15QtWebEngineCore18UIDelegatesManager22autofillPopupComponent(
+    QtWebEngineCore::UIDelegatesManager *self) {
+  return self->autofillPopupComponent;
+}
+
+//  writes the data member QQmlComponent *
+//      QtWebEngineCore::UIDelegatesManager::autofillPopupComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QtWebEngineCore18UIDelegatesManager22autofillPopupComponent(
+    QtWebEngineCore::UIDelegatesManager *self,
+    QQmlComponent *value) {
+  self->autofillPopupComponent = value;
+}

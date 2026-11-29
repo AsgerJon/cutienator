@@ -40,6 +40,15 @@
     ],
     "ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QGuiApplicationPrivate19QLastCursorPosition8thePoint": [
+      "address", "address"
+    ],
+    "ritual_set_22QGuiApplicationPrivate19QLastCursorPosition8thePoint": [
+      "nothing", "address", "address"
     ]
   }
 }

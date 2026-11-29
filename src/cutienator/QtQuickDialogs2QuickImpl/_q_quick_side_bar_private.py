@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QStandardPaths
+from ..QtCore import QList, QMap, QStandardPaths
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -63,8 +65,15 @@ class QQuickSideBarPrivate(CuteMixin, metaclass=MetaCute):
   'setAddFavoriteDelegateHovered', 'addFavoriteIconUrl', 'initContextMenu',
   'handleContextMenuRequested', 'handleRemoveAction', 'getContentWidth',
   'getContentHeight', 'itemGeometryChanged', 'itemImplicitWidthChanged',
-  'itemImplicitHeightChanged'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'itemImplicitHeightChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuickSideBarPrivate that Python can
+  read are attributes, 19 in all: 'dialog', 'buttonDelegate',
+  'separatorDelegate', 'addFavoriteDelegate', 'contextMenu', 'menu',
+  'removeAction', 'urlToBeRemoved', 'folderPaths', 'favoritePaths',
+  'currentButtonClickedUrl', 'addFavoriteButtonImplicitSize',
+  'separatorImplicitSize', 'folderPathsValid', 'favoritePathsValid',
+  'repopulating', 'addFavoriteDelegateVisible', 'addFavoriteHovered',
+  'showSeparator'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +145,273 @@ class QQuickSideBarPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSideBarPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dialog = Field()
+  buttonDelegate = Field()
+  separatorDelegate = Field()
+  addFavoriteDelegate = Field()
+  contextMenu = Field()
+  menu = Field()
+  removeAction = Field()
+  urlToBeRemoved = Field()
+  folderPaths = Field()
+  favoritePaths = Field()
+  currentButtonClickedUrl = Field()
+  addFavoriteButtonImplicitSize = Field()
+  separatorImplicitSize = Field()
+  folderPathsValid = Field()
+  favoritePathsValid = Field()
+  repopulating = Field()
+  addFavoriteDelegateVisible = Field()
+  addFavoriteHovered = Field()
+  showSeparator = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dialog.GET
+  def _getDialog(self) -> Optional[QQuickDialog]:
+    """
+    Reads Qt's data member 'QQuickDialog * QQuickSideBarPrivate::dialog'.
+    """
+    #  reads the data member QQuickDialog * QQuickSideBarPrivate::dialog
+    address = self.uglySide.call('ritual_get_20QQuickSideBarPrivate6dialog')
+    from ..QtQuickTemplates2 import QQuickDialog
+    return QQuickDialog._cuteAt(address)
+
+  @buttonDelegate.GET
+  def _getButtonDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickSideBarPrivate::buttonDelegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickSideBarPrivate::buttonDelegate
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate14buttonDelegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @separatorDelegate.GET
+  def _getSeparatorDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickSideBarPrivate::separatorDelegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickSideBarPrivate::separatorDelegate
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate17separatorDelegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @addFavoriteDelegate.GET
+  def _getAddFavoriteDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuickSideBarPrivate::addFavoriteDelegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuickSideBarPrivate::addFavoriteDelegate
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate19addFavoriteDelegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @contextMenu.GET
+  def _getContextMenu(self) -> Optional[QQuickContextMenu]:
+    """
+    Reads Qt's data member 'QQuickContextMenu *
+    QQuickSideBarPrivate::contextMenu'.
+    """
+    #  reads the data member QQuickContextMenu *
+    #      QQuickSideBarPrivate::contextMenu
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate11contextMenu',
+    )
+    from ..QtQuickTemplates2 import QQuickContextMenu
+    return QQuickContextMenu._cuteAt(address)
+
+  @menu.GET
+  def _getMenu(self) -> Optional[QQuickMenu]:
+    """
+    Reads Qt's data member 'QQuickMenu * QQuickSideBarPrivate::menu'.
+    """
+    #  reads the data member QQuickMenu * QQuickSideBarPrivate::menu
+    address = self.uglySide.call('ritual_get_20QQuickSideBarPrivate4menu')
+    from ..QtQuickTemplates2 import QQuickMenu
+    return QQuickMenu._cuteAt(address)
+
+  @removeAction.GET
+  def _getRemoveAction(self) -> Optional[QQuickAction]:
+    """
+    Reads Qt's data member 'QQuickAction *
+    QQuickSideBarPrivate::removeAction'.
+    """
+    #  reads the data member QQuickAction *
+    #      QQuickSideBarPrivate::removeAction
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate12removeAction',
+    )
+    from ..QtQuickTemplates2 import QQuickAction
+    return QQuickAction._cuteAt(address)
+
+  @urlToBeRemoved.GET
+  def _getUrlToBeRemoved(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuickSideBarPrivate::urlToBeRemoved' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickSideBarPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl QQuickSideBarPrivate::urlToBeRemoved
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate14urlToBeRemoved',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @folderPaths.GET
+  def _getFolderPaths(self) -> QList[QStandardPaths.StandardLocation]:
+    """
+    Reads Qt's data member 'QList<QStandardPaths::StandardLocation>
+    QQuickSideBarPrivate::folderPaths' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickSideBarPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStandardPaths::StandardLocation>
+    #      QQuickSideBarPrivate::folderPaths
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate11folderPaths',
+    )
+    return QList[QStandardPaths.StandardLocation]._cuteInside(address, self)
+
+  @favoritePaths.GET
+  def _getFavoritePaths(self) -> QList[QUrl]:
+    """
+    Reads Qt's data member 'QList<QUrl> QQuickSideBarPrivate::favoritePaths'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickSideBarPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QUrl> QQuickSideBarPrivate::favoritePaths
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate13favoritePaths',
+    )
+    from ..QtCore import QUrl
+    return QList[QUrl]._cuteInside(address, self)
+
+  @currentButtonClickedUrl.GET
+  def _getCurrentButtonClickedUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl
+    QQuickSideBarPrivate::currentButtonClickedUrl' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickSideBarPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl
+    #      QQuickSideBarPrivate::currentButtonClickedUrl
+    address = self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate23currentButtonClickedUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @addFavoriteButtonImplicitSize.GET
+  def _getAddFavoriteButtonImplicitSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickSideBarPrivate::addFavoriteButtonImplicitSize'.
+    """
+    #  reads the data member qreal
+    #      QQuickSideBarPrivate::addFavoriteButtonImplicitSize
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate29addFavoriteButtonImplicitSize',
+    )
+
+  @separatorImplicitSize.GET
+  def _getSeparatorImplicitSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickSideBarPrivate::separatorImplicitSize'.
+    """
+    #  reads the data member qreal
+    #      QQuickSideBarPrivate::separatorImplicitSize
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate21separatorImplicitSize',
+    )
+
+  @folderPathsValid.GET
+  def _getFolderPathsValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSideBarPrivate::folderPathsValid'.
+    """
+    #  reads the data member bool QQuickSideBarPrivate::folderPathsValid
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate16folderPathsValid',
+    )
+
+  @favoritePathsValid.GET
+  def _getFavoritePathsValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSideBarPrivate::favoritePathsValid'.
+    """
+    #  reads the data member bool QQuickSideBarPrivate::favoritePathsValid
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate18favoritePathsValid',
+    )
+
+  @repopulating.GET
+  def _getRepopulating(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSideBarPrivate::repopulating'.
+    """
+    #  reads the data member bool QQuickSideBarPrivate::repopulating
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate12repopulating',
+    )
+
+  @addFavoriteDelegateVisible.GET
+  def _getAddFavoriteDelegateVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickSideBarPrivate::addFavoriteDelegateVisible'.
+    """
+    #  reads the data member bool
+    #      QQuickSideBarPrivate::addFavoriteDelegateVisible
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate26addFavoriteDelegateVisible',
+    )
+
+  @addFavoriteHovered.GET
+  def _getAddFavoriteHovered(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSideBarPrivate::addFavoriteHovered'.
+    """
+    #  reads the data member bool QQuickSideBarPrivate::addFavoriteHovered
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate18addFavoriteHovered',
+    )
+
+  @showSeparator.GET
+  def _getShowSeparator(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSideBarPrivate::showSeparator'.
+    """
+    #  reads the data member bool QQuickSideBarPrivate::showSeparator
+    return self.uglySide.call(
+        'ritual_get_20QQuickSideBarPrivate13showSeparator',
+    )
 
   def dialogFolder(self) -> QUrl:
     """
@@ -314,6 +584,305 @@ class QQuickSideBarPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dialog.SET
+  def _setDialog(self, value: QQuickDialog) -> None:
+    """
+    Writes Qt's data member 'QQuickDialog * QQuickSideBarPrivate::dialog'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickDialog
+    if not isinstance(value, (QQuickDialog, NoneType)):
+      raise TypeException('dialog', value, QQuickDialog, NoneType)
+    #  writes the data member QQuickDialog * QQuickSideBarPrivate::dialog
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate6dialog', self._addressOf(value),
+    )
+
+  @buttonDelegate.SET
+  def _setButtonDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickSideBarPrivate::buttonDelegate'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('buttonDelegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickSideBarPrivate::buttonDelegate
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate14buttonDelegate',
+        self._addressOf(value),
+    )
+
+  @separatorDelegate.SET
+  def _setSeparatorDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickSideBarPrivate::separatorDelegate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'separatorDelegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickSideBarPrivate::separatorDelegate
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate17separatorDelegate',
+        self._addressOf(value),
+    )
+
+  @addFavoriteDelegate.SET
+  def _setAddFavoriteDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuickSideBarPrivate::addFavoriteDelegate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException(
+          'addFavoriteDelegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuickSideBarPrivate::addFavoriteDelegate
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate19addFavoriteDelegate',
+        self._addressOf(value),
+    )
+
+  @contextMenu.SET
+  def _setContextMenu(self, value: QQuickContextMenu) -> None:
+    """
+    Writes Qt's data member 'QQuickContextMenu *
+    QQuickSideBarPrivate::contextMenu'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickContextMenu
+    if not isinstance(value, (QQuickContextMenu, NoneType)):
+      raise TypeException('contextMenu', value, QQuickContextMenu, NoneType)
+    #  writes the data member QQuickContextMenu *
+    #      QQuickSideBarPrivate::contextMenu
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate11contextMenu',
+        self._addressOf(value),
+    )
+
+  @menu.SET
+  def _setMenu(self, value: QQuickMenu) -> None:
+    """
+    Writes Qt's data member 'QQuickMenu * QQuickSideBarPrivate::menu'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickMenu
+    if not isinstance(value, (QQuickMenu, NoneType)):
+      raise TypeException('menu', value, QQuickMenu, NoneType)
+    #  writes the data member QQuickMenu * QQuickSideBarPrivate::menu
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate4menu', self._addressOf(value),
+    )
+
+  @removeAction.SET
+  def _setRemoveAction(self, value: QQuickAction) -> None:
+    """
+    Writes Qt's data member 'QQuickAction *
+    QQuickSideBarPrivate::removeAction'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickAction
+    if not isinstance(value, (QQuickAction, NoneType)):
+      raise TypeException('removeAction', value, QQuickAction, NoneType)
+    #  writes the data member QQuickAction *
+    #      QQuickSideBarPrivate::removeAction
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate12removeAction',
+        self._addressOf(value),
+    )
+
+  @urlToBeRemoved.SET
+  def _setUrlToBeRemoved(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuickSideBarPrivate::urlToBeRemoved'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('urlToBeRemoved', value, QUrl)
+    #  writes the data member QUrl QQuickSideBarPrivate::urlToBeRemoved
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate14urlToBeRemoved',
+        self._valueOf(value),
+    )
+
+  @folderPaths.SET
+  def _setFolderPaths(
+      self,
+      value: QList[QStandardPaths.StandardLocation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QStandardPaths::StandardLocation>
+    QQuickSideBarPrivate::folderPaths'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QStandardPaths.StandardLocation](value)
+    if not isinstance(value, QList[QStandardPaths.StandardLocation]):
+      raise TypeException(
+          'folderPaths', value, QList[QStandardPaths.StandardLocation])
+    #  writes the data member QList<QStandardPaths::StandardLocation>
+    #      QQuickSideBarPrivate::folderPaths
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate11folderPaths',
+        self._valueOf(value),
+    )
+
+  @favoritePaths.SET
+  def _setFavoritePaths(self, value: QList[QUrl]) -> None:
+    """
+    Writes Qt's data member 'QList<QUrl>
+    QQuickSideBarPrivate::favoritePaths'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if isinstance(value, (list, tuple)):
+      value = QList[QUrl](value)
+    if not isinstance(value, QList[QUrl]):
+      raise TypeException('favoritePaths', value, QList[QUrl])
+    #  writes the data member QList<QUrl> QQuickSideBarPrivate::favoritePaths
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate13favoritePaths',
+        self._valueOf(value),
+    )
+
+  @currentButtonClickedUrl.SET
+  def _setCurrentButtonClickedUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl
+    QQuickSideBarPrivate::currentButtonClickedUrl'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('currentButtonClickedUrl', value, QUrl)
+    #  writes the data member QUrl
+    #      QQuickSideBarPrivate::currentButtonClickedUrl
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate23currentButtonClickedUrl',
+        self._valueOf(value),
+    )
+
+  @addFavoriteButtonImplicitSize.SET
+  def _setAddFavoriteButtonImplicitSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickSideBarPrivate::addFavoriteButtonImplicitSize'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('addFavoriteButtonImplicitSize', value, int, float)
+    #  writes the data member qreal
+    #      QQuickSideBarPrivate::addFavoriteButtonImplicitSize
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate29addFavoriteButtonImplicitSize',
+        value,
+    )
+
+  @separatorImplicitSize.SET
+  def _setSeparatorImplicitSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickSideBarPrivate::separatorImplicitSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('separatorImplicitSize', value, int, float)
+    #  writes the data member qreal
+    #      QQuickSideBarPrivate::separatorImplicitSize
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate21separatorImplicitSize', value,
+    )
+
+  @folderPathsValid.SET
+  def _setFolderPathsValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSideBarPrivate::folderPathsValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('folderPathsValid', value, bool)
+    #  writes the data member bool QQuickSideBarPrivate::folderPathsValid
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate16folderPathsValid', value,
+    )
+
+  @favoritePathsValid.SET
+  def _setFavoritePathsValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSideBarPrivate::favoritePathsValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('favoritePathsValid', value, bool)
+    #  writes the data member bool QQuickSideBarPrivate::favoritePathsValid
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate18favoritePathsValid', value,
+    )
+
+  @repopulating.SET
+  def _setRepopulating(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSideBarPrivate::repopulating'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('repopulating', value, bool)
+    #  writes the data member bool QQuickSideBarPrivate::repopulating
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate12repopulating', value,
+    )
+
+  @addFavoriteDelegateVisible.SET
+  def _setAddFavoriteDelegateVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickSideBarPrivate::addFavoriteDelegateVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('addFavoriteDelegateVisible', value, bool)
+    #  writes the data member bool
+    #      QQuickSideBarPrivate::addFavoriteDelegateVisible
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate26addFavoriteDelegateVisible',
+        value,
+    )
+
+  @addFavoriteHovered.SET
+  def _setAddFavoriteHovered(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSideBarPrivate::addFavoriteHovered'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('addFavoriteHovered', value, bool)
+    #  writes the data member bool QQuickSideBarPrivate::addFavoriteHovered
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate18addFavoriteHovered', value,
+    )
+
+  @showSeparator.SET
+  def _setShowSeparator(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSideBarPrivate::showSeparator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showSeparator', value, bool)
+    #  writes the data member bool QQuickSideBarPrivate::showSeparator
+    self.uglySide.call(
+        'ritual_set_20QQuickSideBarPrivate13showSeparator', value,
+    )
+
   @overload(QUrl)
   def setDialogFolder(self, folder: QUrl) -> None:
     """
@@ -388,6 +957,21 @@ class QQuickSideBarPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickSideBarPrivate::QQuickSideBarPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicksidebarprivate.html#QQuickSideBarPrivate
+    """
+    #  QQuickSideBarPrivate::QQuickSideBarPrivate()
+    self._noteCreation(QQuickSideBarPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQuickSideBarPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

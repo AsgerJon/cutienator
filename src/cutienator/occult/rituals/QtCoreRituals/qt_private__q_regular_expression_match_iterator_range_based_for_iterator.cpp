@@ -119,3 +119,77 @@ void ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIteratorD1
 
 #endif  // QT_CONFIG(regularexpression)
 #endif  // QT_CONFIG(regularexpression)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(regularexpression)
+#if QT_CONFIG(regularexpression)
+
+//  QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::QRegular
+//      ExpressionMatchIteratorRangeBasedForIterator(const
+//      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *ritual_ZN9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIteratorC1ERKS0_(
+    const QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *other) {
+  return new QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator(
+      *other);
+}
+
+//  reads the data member QRegularExpressionMatchIterator QtPrivate::QRegular
+//      ExpressionMatchIteratorRangeBasedForIterator::m_matchIterator
+extern "C" Q_DECL_EXPORT
+QRegularExpressionMatchIterator *ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator15m_matchIterator(
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *self) {
+  return &self->m_matchIterator;
+}
+
+//  writes the data member QRegularExpressionMatchIterator QtPrivate::QRegula
+//      rExpressionMatchIteratorRangeBasedForIterator::m_matchIterator
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator15m_matchIterator(
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *self,
+    const QRegularExpressionMatchIterator *value) {
+  self->m_matchIterator = *value;
+}
+
+//  reads the data member QRegularExpressionMatch QtPrivate::QRegularExpressi
+//      onMatchIteratorRangeBasedForIterator::m_currentMatch
+extern "C" Q_DECL_EXPORT
+QRegularExpressionMatch *ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator14m_currentMatch(
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *self) {
+  return &self->m_currentMatch;
+}
+
+//  writes the data member QRegularExpressionMatch QtPrivate::QRegularExpress
+//      ionMatchIteratorRangeBasedForIterator::m_currentMatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator14m_currentMatch(
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *self,
+    const QRegularExpressionMatch *value) {
+  self->m_currentMatch = *value;
+}
+
+//  reads the data member bool
+//      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_at
+//      End
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator7m_atEnd(
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *self) {
+  return self->m_atEnd;
+}
+
+//  writes the data member bool
+//      QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator::m_at
+//      End
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator7m_atEnd(
+    QtPrivate::QRegularExpressionMatchIteratorRangeBasedForIterator *self,
+    bool value) {
+  self->m_atEnd = value;
+}
+
+#endif  // QT_CONFIG(regularexpression)
+#endif  // QT_CONFIG(regularexpression)

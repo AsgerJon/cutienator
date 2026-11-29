@@ -63,6 +63,29 @@
     ],
     "ritual_own_ZN20QQuickOverlayPrivate19itemRotationChangedEP10QQuickItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN20QQuickOverlayPrivateC1Ev": ["address"],
+    "ritual_get_20QQuickOverlayPrivate5modal": ["address", "address"],
+    "ritual_set_20QQuickOverlayPrivate5modal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate8modeless": ["address", "address"],
+    "ritual_set_20QQuickOverlayPrivate8modeless": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate9allPopups": ["address", "address"],
+    "ritual_set_20QQuickOverlayPrivate9allPopups": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate10allDrawers": ["address", "address"],
+    "ritual_set_20QQuickOverlayPrivate10allDrawers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickOverlayPrivate19closeCascadeStopped": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQuickOverlayPrivate19closeCascadeStopped": [
+      "nothing", "address", "bool"
     ]
   }
 }

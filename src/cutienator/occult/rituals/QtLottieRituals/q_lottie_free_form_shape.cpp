@@ -201,3 +201,28 @@ void ritual_drop_QLottieFreeFormShape__QLottieProperty2D_QPointF(
     QLottieProperty2D<QPointF> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QHash<int, QJsonObject>
+//      QLottieFreeFormShape::m_vertexMap
+extern "C" Q_DECL_EXPORT
+QHash<int, QJsonObject> *ritual_get_20QLottieFreeFormShape11m_vertexMap(
+    QLottieFreeFormShape *self) {
+  return &self->m_vertexMap;
+}
+
+//  writes the data member QHash<int, QJsonObject>
+//      QLottieFreeFormShape::m_vertexMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QLottieFreeFormShape11m_vertexMap(
+    QLottieFreeFormShape *self,
+    const QHash<int, QJsonObject> *value) {
+  self->m_vertexMap = *value;
+}

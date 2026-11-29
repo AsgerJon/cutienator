@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,10 @@ class ExportDeclaration(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ExportDeclaration that has a ritual and
   that Python can call so far, 3 names in all: 'exportsAll',
   'firstSourceLocation', 'lastSourceLocation'. It can be made from Python, in
-  3 ways; see '__init__'.
+  3 ways; see '__init__'. The data members of Qt's
+  QQmlJS::AST::ExportDeclaration that Python can read are attributes, 4 in
+  all: 'exportToken', 'exportClause', 'fromClause', 'exportDefault'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,6 +56,9 @@ class ExportDeclaration(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlJS::AST::ExportDeclaration::accept0(BaseVisitor
     *visitor)': names 'QQmlJS::AST::BaseVisitor', which has no cute class
     yet.
+  - Qt's 'reads the data member Node *
+    QQmlJS::AST::ExportDeclaration::variableStatementOrDeclaration': gives
+    'QQmlJS::AST::Node', which has no cute class yet.
 
   What to expect
   --------------
@@ -90,12 +98,75 @@ class ExportDeclaration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ExportDeclaration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  exportToken = Field()
+  exportClause = Field()
+  fromClause = Field()
+  exportDefault = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exportToken.GET
+  def _getExportToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ExportDeclaration::exportToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ExportDeclaration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ExportDeclaration::exportToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ExportDeclaration11exportToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @exportClause.GET
+  def _getExportClause(self) -> Optional[QQmlJS.AST.ExportClause]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ExportClause *
+    QQmlJS::AST::ExportDeclaration::exportClause'.
+    """
+    #  reads the data member ExportClause *
+    #      QQmlJS::AST::ExportDeclaration::exportClause
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ExportDeclaration12exportClause',
+    )
+    return QQmlJS.AST.ExportClause._cuteAt(address)
+
+  @fromClause.GET
+  def _getFromClause(self) -> Optional[QQmlJS.AST.FromClause]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::FromClause *
+    QQmlJS::AST::ExportDeclaration::fromClause'.
+    """
+    #  reads the data member FromClause *
+    #      QQmlJS::AST::ExportDeclaration::fromClause
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ExportDeclaration10fromClause',
+    )
+    return QQmlJS.AST.FromClause._cuteAt(address)
+
+  @exportDefault.GET
+  def _getExportDefault(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlJS::AST::ExportDeclaration::exportDefault'.
+    """
+    #  reads the data member bool
+    #      QQmlJS::AST::ExportDeclaration::exportDefault
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17ExportDeclaration13exportDefault',
+    )
 
   def exportsAll(self) -> bool:
     """
@@ -163,6 +234,71 @@ class ExportDeclaration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exportToken.SET
+  def _setExportToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ExportDeclaration::exportToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('exportToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ExportDeclaration::exportToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ExportDeclaration11exportToken',
+        self._valueOf(value),
+    )
+
+  @exportClause.SET
+  def _setExportClause(self, value: QQmlJS.AST.ExportClause) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ExportClause *
+    QQmlJS::AST::ExportDeclaration::exportClause'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.ExportClause, NoneType)):
+      raise TypeException(
+          'exportClause', value, QQmlJS.AST.ExportClause, NoneType)
+    #  writes the data member ExportClause *
+    #      QQmlJS::AST::ExportDeclaration::exportClause
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ExportDeclaration12exportClause',
+        self._addressOf(value),
+    )
+
+  @fromClause.SET
+  def _setFromClause(self, value: QQmlJS.AST.FromClause) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::FromClause *
+    QQmlJS::AST::ExportDeclaration::fromClause'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.FromClause, NoneType)):
+      raise TypeException(
+          'fromClause', value, QQmlJS.AST.FromClause, NoneType)
+    #  writes the data member FromClause *
+    #      QQmlJS::AST::ExportDeclaration::fromClause
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ExportDeclaration10fromClause',
+        self._addressOf(value),
+    )
+
+  @exportDefault.SET
+  def _setExportDefault(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlJS::AST::ExportDeclaration::exportDefault'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('exportDefault', value, bool)
+    #  writes the data member bool
+    #      QQmlJS::AST::ExportDeclaration::exportDefault
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17ExportDeclaration13exportDefault', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

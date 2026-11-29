@@ -70,3 +70,24 @@ void ritual_own_ZN24QQuickOpacityAnimatorJob8postSyncEv(
     QQuickOpacityAnimatorJob *self) {
   self->QQuickOpacityAnimatorJob::postSync();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGOpacityNode *
+//      QQuickOpacityAnimatorJob::m_opacityNode
+extern "C" Q_DECL_EXPORT
+QSGOpacityNode *ritual_get_24QQuickOpacityAnimatorJob13m_opacityNode(
+    QQuickOpacityAnimatorJob *self) {
+  return self->m_opacityNode;
+}
+
+//  writes the data member QSGOpacityNode *
+//      QQuickOpacityAnimatorJob::m_opacityNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickOpacityAnimatorJob13m_opacityNode(
+    QQuickOpacityAnimatorJob *self,
+    QSGOpacityNode *value) {
+  self->m_opacityNode = value;
+}

@@ -42,3 +42,36 @@ void ritual_ZNK16QMetaStringTable9writeBlobEPc(
     char *out) {
   self->writeBlob(out);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QMetaStringTable::m_index
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QMetaStringTable7m_index(QMetaStringTable *self) {
+  return self->m_index;
+}
+
+//  writes the data member int QMetaStringTable::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMetaStringTable7m_index(
+    QMetaStringTable *self,
+    int value) {
+  self->m_index = value;
+}
+
+//  reads the data member QByteArray QMetaStringTable::m_className
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QMetaStringTable11m_className(
+    QMetaStringTable *self) {
+  return &self->m_className;
+}
+
+//  writes the data member QByteArray QMetaStringTable::m_className
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QMetaStringTable11m_className(
+    QMetaStringTable *self,
+    const QByteArray *value) {
+  self->m_className = *value;
+}

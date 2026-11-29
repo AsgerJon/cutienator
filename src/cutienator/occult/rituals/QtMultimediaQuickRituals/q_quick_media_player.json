@@ -25,6 +25,14 @@
     ],
     "ritual_ZN17QQuickMediaPlayer15autoPlayChangedEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickMediaPlayer10m_autoPlay": ["bool", "address"],
+    "ritual_set_17QQuickMediaPlayer10m_autoPlay": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQuickMediaPlayer16m_wasMediaLoaded": ["bool", "address"],
+    "ritual_set_17QQuickMediaPlayer16m_wasMediaLoaded": [
+      "nothing", "address", "bool"
     ]
   }
 }

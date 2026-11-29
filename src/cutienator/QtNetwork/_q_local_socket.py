@@ -63,10 +63,12 @@ class QLocalSocket(QIODevice):
     removes a C++ QLocalSocket.
   - Qt's 'QBindable<SocketOptions> QLocalSocket::bindableSocketOptions()':
     gives a type Python has no way to take yet.
-  - Qt's 'qint64 QLocalSocket::readData(char *a0, qint64 a1)': names 'char',
-    which has no cute class yet.
+  - Qt's 'qint64 QLocalSocket::readData(char *a0, qint64 a1)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'qint64 QLocalSocket::readLineData(char *data, qint64 maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
 
   What has no ritual
   ------------------

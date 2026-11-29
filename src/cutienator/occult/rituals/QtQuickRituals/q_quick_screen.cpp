@@ -241,3 +241,13 @@ bool ritual_take_QQuickScreen(
     void *call) {
   return static_cast<CuteQQuickScreen *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickScreen::QQuickScreen()
+extern "C" Q_DECL_EXPORT
+QQuickScreen *ritual_ZN12QQuickScreenC1Ev() {
+  return new CuteQQuickScreen();
+}

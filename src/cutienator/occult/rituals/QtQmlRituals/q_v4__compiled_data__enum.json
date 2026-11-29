@@ -18,6 +18,12 @@
     "ritual_ZNK3QV412CompiledData4Enum14enumValueCountEv": [
       "int", "address"
     ],
-    "ritual_ZN3QV412CompiledData4EnumD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData4EnumD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData4EnumC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData4EnumC1ERKS1_": ["address", "address"],
+    "ritual_get_3QV412CompiledData4Enum8location": ["address", "address"],
+    "ritual_set_3QV412CompiledData4Enum8location": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -50,7 +51,7 @@ class QGrpcCommonOptions(QSharedData):
   Every function of Qt's QGrpcCommonOptions that has a ritual and that Python
   can call so far, 4 names in all: 'containsMetadata',
   'setFilterServerMetadata', 'setMaximumReceiveMessageSize',
-  'setRequestCompression'. It can be made from Python, in 1 way; see
+  'setRequestCompression'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -94,7 +95,7 @@ class QGrpcCommonOptions(QSharedData):
   What has no ritual
   ------------------
 
-  2 of the 20 functions Qt declares: 2 not a gap.
+  2 of the 21 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -256,6 +257,18 @@ class QGrpcCommonOptions(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGrpcCommonOptions:
+    """
+    Gives a new QGrpcCommonOptions made by Qt's copy constructor: a C++
+    QGrpcCommonOptions of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGrpcCommonOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QGrpcCommonOptions:
+    """As '__copy__': C++ copies a QGrpcCommonOptions whole."""
+    return QGrpcCommonOptions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,6 +286,29 @@ class QGrpcCommonOptions(QSharedData):
     #  QGrpcCommonOptions::QGrpcCommonOptions()
     self._noteCreation(QGrpcCommonOptions, lambda: Rituals.call(
         'ritual_ZN18QGrpcCommonOptionsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGrpcCommonOptions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGrpcCommonOptions::QGrpcCommonOptions(const QGrpcCommonOptions
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgrpccommonoptions.html#QGrpcCommonOptions
+
+    Parameters
+    ----------
+
+    other : QGrpcCommonOptions
+      Passed on as a value: Qt reads the C++ QGrpcCommonOptions, which stays
+      Python's own.
+    """
+    #  QGrpcCommonOptions::QGrpcCommonOptions(const QGrpcCommonOptions
+    #      &other)
+    self._noteCreation(QGrpcCommonOptions, lambda: Rituals.call(
+        'ritual_ZN18QGrpcCommonOptionsC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -83,6 +83,44 @@
     ],
     "ritual_own_ZN27QQuickBasePositionerPrivate30effectiveLayoutDirectionChangeEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate7spacing": ["double", "address"],
+    "ritual_set_27QQuickBasePositionerPrivate7spacing": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate4type": ["int", "address"],
+    "ritual_set_27QQuickBasePositionerPrivate4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate12transitioner": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickBasePositionerPrivate12transitioner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate16positioningDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickBasePositionerPrivate16positioningDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate16doingPositioning": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickBasePositionerPrivate16doingPositioning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate14anchorConflict": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickBasePositionerPrivate14anchorConflict": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickBasePositionerPrivate15layoutDirection": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickBasePositionerPrivate15layoutDirection": [
+      "nothing", "address", "int"
     ]
   }
 }

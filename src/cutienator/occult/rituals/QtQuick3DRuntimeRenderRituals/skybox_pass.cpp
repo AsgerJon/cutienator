@@ -259,3 +259,75 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10SkyboxPassD1Ev(SkyboxPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRenderLayer * SkyboxPass::layer
+extern "C" Q_DECL_EXPORT
+QSSGRenderLayer *ritual_get_10SkyboxPass5layer(SkyboxPass *self) {
+  return self->layer;
+}
+
+//  writes the data member QSSGRenderLayer * SkyboxPass::layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10SkyboxPass5layer(
+    SkyboxPass *self,
+    QSSGRenderLayer *value) {
+  self->layer = value;
+}
+
+//  reads the data member QRhiRenderPassDescriptor * SkyboxPass::rpDesc
+extern "C" Q_DECL_EXPORT
+QRhiRenderPassDescriptor *ritual_get_10SkyboxPass6rpDesc(SkyboxPass *self) {
+  return self->rpDesc;
+}
+
+//  writes the data member QRhiRenderPassDescriptor * SkyboxPass::rpDesc
+extern "C" Q_DECL_EXPORT
+void ritual_set_10SkyboxPass6rpDesc(
+    SkyboxPass *self,
+    QRhiRenderPassDescriptor *value) {
+  self->rpDesc = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState SkyboxPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_10SkyboxPass2ps(SkyboxPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState SkyboxPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_10SkyboxPass2ps(
+    SkyboxPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member bool SkyboxPass::skipTonemapping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10SkyboxPass15skipTonemapping(SkyboxPass *self) {
+  return self->skipTonemapping;
+}
+
+//  writes the data member bool SkyboxPass::skipTonemapping
+extern "C" Q_DECL_EXPORT
+void ritual_set_10SkyboxPass15skipTonemapping(SkyboxPass *self, bool value) {
+  self->skipTonemapping = value;
+}
+
+//  reads the data member bool SkyboxPass::skipPrep
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10SkyboxPass8skipPrep(SkyboxPass *self) {
+  return self->skipPrep;
+}
+
+//  writes the data member bool SkyboxPass::skipPrep
+extern "C" Q_DECL_EXPORT
+void ritual_set_10SkyboxPass8skipPrep(SkyboxPass *self, bool value) {
+  self->skipPrep = value;
+}

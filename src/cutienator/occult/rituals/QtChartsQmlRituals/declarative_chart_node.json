@@ -15,6 +15,22 @@
     ],
     "ritual_take_DeclarativeChartNode": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20DeclarativeChartNode6m_rect": ["address", "address"],
+    "ritual_set_20DeclarativeChartNode6m_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20DeclarativeChartNode8m_window": ["address", "address"],
+    "ritual_set_20DeclarativeChartNode8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20DeclarativeChartNode12m_renderNode": ["address", "address"],
+    "ritual_set_20DeclarativeChartNode12m_renderNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20DeclarativeChartNode11m_imageNode": ["address", "address"],
+    "ritual_set_20DeclarativeChartNode11m_imageNode": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -8,6 +8,124 @@
     "ritual_ZNK26QScrollerPropertiesPrivateeqERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN26QScrollerPropertiesPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QScrollerPropertiesPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN26QScrollerPropertiesPrivateC1Ev": ["address"],
+    "ritual_ZN26QScrollerPropertiesPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_26QScrollerPropertiesPrivate20mousePressEventDelay": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate20mousePressEventDelay": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate17dragStartDistance": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate17dragStartDistance": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate27dragVelocitySmoothingFactor": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate27dragVelocitySmoothingFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate17axisLockThreshold": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate17axisLockThreshold": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate14scrollingCurve": [
+      "address", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate14scrollingCurve": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate18decelerationFactor": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate18decelerationFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate15minimumVelocity": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate15minimumVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate15maximumVelocity": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate15maximumVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate27maximumClickThroughVelocity": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate27maximumClickThroughVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate28acceleratingFlickMaximumTime": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate28acceleratingFlickMaximumTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate30acceleratingFlickSpeedupFactor": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate30acceleratingFlickSpeedupFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate17snapPositionRatio": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate17snapPositionRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate8snapTime": ["double", "address"],
+    "ritual_set_26QScrollerPropertiesPrivate8snapTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate29overshootDragResistanceFactor": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate29overshootDragResistanceFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate27overshootDragDistanceFactor": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate27overshootDragDistanceFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate29overshootScrollDistanceFactor": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate29overshootScrollDistanceFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate19overshootScrollTime": [
+      "double", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate19overshootScrollTime": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate16hOvershootPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate16hOvershootPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate16vOvershootPolicy": [
+      "int", "address"
+    ],
+    "ritual_set_26QScrollerPropertiesPrivate16vOvershootPolicy": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QScrollerPropertiesPrivate9frameRate": ["int", "address"],
+    "ritual_set_26QScrollerPropertiesPrivate9frameRate": [
+      "nothing", "address", "int"
+    ]
   }
 }

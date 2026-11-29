@@ -17,6 +17,10 @@
     "ritual_own_ZN17QVkShadingRateMap7destroyEv": ["nothing", "address"],
     "ritual_own_ZN17QVkShadingRateMap10createFromEP11QRhiTexture": [
       "bool", "address", "address"
+    ],
+    "ritual_get_17QVkShadingRateMap7texture": ["address", "address"],
+    "ritual_set_17QVkShadingRateMap7texture": [
+      "nothing", "address", "address"
     ]
   }
 }

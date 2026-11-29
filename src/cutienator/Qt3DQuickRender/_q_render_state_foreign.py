@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QRenderStateForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QRenderStateForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRenderStateForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QRenderStateForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QRenderStateForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QRenderStateForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRenderStateForeign:
+    """
+    Gives a new QRenderStateForeign made by Qt's copy constructor: a C++
+    QRenderStateForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRenderStateForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QRenderStateForeign:
+    """As '__copy__': C++ copies a QRenderStateForeign whole."""
+    return QRenderStateForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRenderStateForeign::QRenderStateForeign()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrenderstateforeign.html#QRenderStateForeign
+    """
+    #  QRenderStateForeign::QRenderStateForeign()
+    self._noteCreation(QRenderStateForeign, lambda: Rituals.call(
+        'ritual_ZN19QRenderStateForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRenderStateForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRenderStateForeign::QRenderStateForeign(const QRenderStateForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrenderstateforeign.html#QRenderStateForeign
+
+    Parameters
+    ----------
+
+    other : QRenderStateForeign
+      Passed on as a value: Qt reads the C++ QRenderStateForeign, which stays
+      Python's own.
+    """
+    #  QRenderStateForeign::QRenderStateForeign(const QRenderStateForeign
+    #      &other)
+    self._noteCreation(QRenderStateForeign, lambda: Rituals.call(
+        'ritual_ZN19QRenderStateForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

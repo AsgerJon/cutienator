@@ -11,6 +11,16 @@
     "ritual_ZNK3QV415JSCallArguments8callDataERKNS_5ScopeEPKNS_14FunctionObjectE": [
       "address", "address", "address", "address"
     ],
-    "ritual_ZN3QV415JSCallArgumentsD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV415JSCallArgumentsD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV415JSCallArgumentsC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV415JSCallArguments10thisObject": ["address", "address"],
+    "ritual_set_3QV415JSCallArguments10thisObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415JSCallArguments4args": ["address", "address"],
+    "ritual_set_3QV415JSCallArguments4args": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV415JSCallArguments4argc": ["int", "address"]
   }
 }

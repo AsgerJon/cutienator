@@ -123,6 +123,47 @@
     "ritual_own_ZNK15QDateTimeParser6localeEv": ["address", "address"],
     "ritual_drop_QDateTimeParser__QDateTimeParser_ParsedSection": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QDateTimeParserC1ERKS_": ["address", "address"],
+    "ritual_get_15QDateTimeParser19currentSectionIndex": ["int", "address"],
+    "ritual_set_15QDateTimeParser19currentSectionIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser19defaultCenturyStart": ["int", "address"],
+    "ritual_set_15QDateTimeParser19defaultCenturyStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser7display": ["int", "address"],
+    "ritual_set_15QDateTimeParser7display": ["nothing", "address", "int"],
+    "ritual_get_15QDateTimeParser9cachedDay": ["int", "address"],
+    "ritual_set_15QDateTimeParser9cachedDay": ["nothing", "address", "int"],
+    "ritual_get_15QDateTimeParser6m_text": ["text", "address"],
+    "ritual_set_15QDateTimeParser6m_text": ["nothing", "address", "text"],
+    "ritual_get_15QDateTimeParser12sectionNodes": ["address", "address"],
+    "ritual_set_15QDateTimeParser12sectionNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDateTimeParser10separators": ["address", "address"],
+    "ritual_set_15QDateTimeParser10separators": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDateTimeParser13displayFormat": ["text", "address"],
+    "ritual_set_15QDateTimeParser13displayFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QDateTimeParser13defaultLocale": ["address", "address"],
+    "ritual_set_15QDateTimeParser13defaultLocale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDateTimeParser10parserType": ["int", "address"],
+    "ritual_set_15QDateTimeParser10parserType": ["nothing", "address", "int"],
+    "ritual_get_15QDateTimeParser6fixday": ["bool", "address"],
+    "ritual_set_15QDateTimeParser6fixday": ["nothing", "address", "bool"],
+    "ritual_get_15QDateTimeParser7context": ["int", "address"],
+    "ritual_set_15QDateTimeParser7context": ["nothing", "address", "int"],
+    "ritual_get_15QDateTimeParser8calendar": ["address", "address"],
+    "ritual_set_15QDateTimeParser8calendar": [
+      "nothing", "address", "address"
     ]
   }
 }

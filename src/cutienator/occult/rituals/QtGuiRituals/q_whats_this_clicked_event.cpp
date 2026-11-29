@@ -120,3 +120,26 @@ QWhatsThisClickedEvent *ritual_own_ZNK22QWhatsThisClickedEvent5cloneEv(
 }
 
 #endif  // QT_CONFIG(whatsthis)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(whatsthis)
+
+//  reads the data member QString QWhatsThisClickedEvent::m_href
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QWhatsThisClickedEvent6m_href(
+    QWhatsThisClickedEvent *self) {
+  return new QString(self->m_href);
+}
+
+//  writes the data member QString QWhatsThisClickedEvent::m_href
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QWhatsThisClickedEvent6m_href(
+    QWhatsThisClickedEvent *self,
+    const QString *value) {
+  self->m_href = *value;
+}
+
+#endif  // QT_CONFIG(whatsthis)

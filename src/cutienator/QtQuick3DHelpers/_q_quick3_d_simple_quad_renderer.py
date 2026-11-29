@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtQuick3D import QQuick3DObject
@@ -48,6 +50,8 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 5 names in all: 'metaObject', 'texture',
   'textureChanged', 'itemChange', 'updateSceneManager'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuick3DSimpleQuadRenderer that Python can read
+  are attributes, 1 in all: 'm_source'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,32 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSimpleQuadRenderer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_source = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DSimpleQuadRenderer::m_source'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DSimpleQuadRenderer::m_source
+    address = self.uglySide.call(
+        'ritual_get_26QQuick3DSimpleQuadRenderer8m_source',
+    )
+    from ..QtQuick3D import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -155,6 +179,23 @@ class QQuick3DSimpleQuadRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DSimpleQuadRenderer::m_source'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_source', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DSimpleQuadRenderer::m_source
+    self.uglySide.call(
+        'ritual_set_26QQuick3DSimpleQuadRenderer8m_source',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

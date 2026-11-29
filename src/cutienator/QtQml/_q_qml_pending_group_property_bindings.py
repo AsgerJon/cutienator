@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -49,8 +51,8 @@ class QQmlPendingGroupPropertyBindings(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlPendingGroupPropertyBindings that has a ritual
   and that Python can call so far, 1 name in all:
-  'resolveMissingPropertyCaches'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'resolveMissingPropertyCaches'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,9 +118,64 @@ class QQmlPendingGroupPropertyBindings(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlPendingGroupPropertyBindings:
+    """
+    Gives a new QQmlPendingGroupPropertyBindings made by Qt's copy
+    constructor: a C++ QQmlPendingGroupPropertyBindings of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQmlPendingGroupPropertyBindings(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPendingGroupPropertyBindings:
+    """As '__copy__': C++ copies a QQmlPendingGroupPropertyBindings whole."""
+    return QQmlPendingGroupPropertyBindings(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPendingGroupPropertyBindings::QQmlPendingGroupPropertyBindings()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpendinggrouppropertybindings.html
+    """
+    #  QQmlPendingGroupPropertyBindings::QQmlPendingGroupPropertyBindings()
+    self._noteCreation(
+        QQmlPendingGroupPropertyBindings, lambda: Rituals.call(
+            'ritual_ZN32QQmlPendingGroupPropertyBindingsC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPendingGroupPropertyBindings) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPendingGroupPropertyBindings::QQmlPendingGroupPropertyBindings(const
+    QQmlPendingGroupPropertyBindings &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpendinggrouppropertybindings.html
+
+    Parameters
+    ----------
+
+    other : QQmlPendingGroupPropertyBindings
+      Passed on as a value: Qt reads the C++
+      QQmlPendingGroupPropertyBindings, which stays Python's own.
+    """
+    #  QQmlPendingGroupPropertyBindings::
+    #      QQmlPendingGroupPropertyBindings(const
+    #      QQmlPendingGroupPropertyBindings &other)
+    self._noteCreation(
+        QQmlPendingGroupPropertyBindings, lambda: Rituals.call(
+            'ritual_ZN32QQmlPendingGroupPropertyBindingsC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

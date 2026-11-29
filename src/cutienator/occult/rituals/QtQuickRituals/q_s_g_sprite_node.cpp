@@ -370,3 +370,17 @@ void ritual_own_ZN13QSGSpriteNode6acceptEP16QSGNodeVisitorEx(
 }
 
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+
+//  QSGSpriteNode::QSGSpriteNode()
+extern "C" Q_DECL_EXPORT
+QSGSpriteNode *ritual_ZN13QSGSpriteNodeC1Ev() {
+  return new CuteQSGSpriteNode();
+}
+
+#endif  // QT_CONFIG(quick_sprite)

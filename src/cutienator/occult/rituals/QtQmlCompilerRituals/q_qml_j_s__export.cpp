@@ -46,3 +46,107 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QQmlJS6ExportD1Ev(QQmlJS::Export *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlJS::Export::Export(const QQmlJS::Export &other)
+extern "C" Q_DECL_EXPORT
+QQmlJS::Export *ritual_ZN6QQmlJS6ExportC1ERKS0_(
+    const QQmlJS::Export *other) {
+  return new QQmlJS::Export(*other);
+}
+
+//  reads the data member QString QQmlJS::Export::m_package
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS6Export9m_package(QQmlJS::Export *self) {
+  return new QString(self->m_package);
+}
+
+//  writes the data member QString QQmlJS::Export::m_package
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Export9m_package(
+    QQmlJS::Export *self,
+    const QString *value) {
+  self->m_package = *value;
+}
+
+//  reads the data member QString QQmlJS::Export::m_type
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS6Export6m_type(QQmlJS::Export *self) {
+  return new QString(self->m_type);
+}
+
+//  writes the data member QString QQmlJS::Export::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Export6m_type(
+    QQmlJS::Export *self,
+    const QString *value) {
+  self->m_type = *value;
+}
+
+//  reads the data member QTypeRevision QQmlJS::Export::m_version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_6QQmlJS6Export9m_version(QQmlJS::Export *self) {
+  return &self->m_version;
+}
+
+//  writes the data member QTypeRevision QQmlJS::Export::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Export9m_version(
+    QQmlJS::Export *self,
+    const QTypeRevision *value) {
+  self->m_version = *value;
+}
+
+//  reads the data member QTypeRevision QQmlJS::Export::m_revision
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_6QQmlJS6Export10m_revision(QQmlJS::Export *self) {
+  return &self->m_revision;
+}
+
+//  writes the data member QTypeRevision QQmlJS::Export::m_revision
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS6Export10m_revision(
+    QQmlJS::Export *self,
+    const QTypeRevision *value) {
+  self->m_revision = *value;
+}
+
+//  QList<QQmlJS::Export>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::Export> *ritual_list_make_QQmlJS__Export() {
+  return new QList<QQmlJS::Export>();
+}
+
+//  void QList<QQmlJS::Export>::append(const QQmlJS::Export &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlJS__Export(
+    QList<QQmlJS::Export> *self,
+    const QQmlJS::Export *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlJS::Export>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlJS__Export(
+    const QList<QQmlJS::Export> *self) {
+  return self->size();
+}
+
+//  const QQmlJS::Export &QList<QQmlJS::Export>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlJS::Export *ritual_list_at_QQmlJS__Export(
+    const QList<QQmlJS::Export> *self,
+    long long index) {
+  return new QQmlJS::Export(self->at(index));
+}
+
+//  QList<QQmlJS::Export>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlJS__Export(QList<QQmlJS::Export> *self) {
+  delete self;
+}

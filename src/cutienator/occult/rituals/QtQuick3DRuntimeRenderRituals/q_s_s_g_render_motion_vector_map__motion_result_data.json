@@ -7,6 +7,52 @@
   "sigils": {
     "ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1Ev": ["address"],
+    "ritual_ZN25QSSGRenderMotionVectorMap16MotionResultDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData23prevModelViewProjection": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData23prevModelViewProjection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData17prevInstanceLocal": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData17prevInstanceLocal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData18prevInstanceGlobal": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData18prevInstanceGlobal": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData15prevBoneTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData15prevBoneTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData19prevInstanceTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData19prevInstanceTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData25currentMorphWeightTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData25currentMorphWeightTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap16MotionResultData22prevMorphWeightTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData22prevMorphWeightTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

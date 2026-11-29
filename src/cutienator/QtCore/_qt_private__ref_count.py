@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class RefCount(CuteMixin, metaclass=MetaCute):
@@ -22,9 +25,8 @@ class RefCount(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QtPrivate::RefCount that has a ritual and that
   Python can call so far, 6 names in all: 'ref', 'deref', 'isStatic',
-  'isShared', 'initializeOwned', 'initializeUnsharable'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'isShared', 'initializeOwned', 'initializeUnsharable'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -96,6 +98,19 @@ class RefCount(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QtPrivate::RefCount::RefCount()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtprivate-refcount.html#RefCount
+    """
+    #  QtPrivate::RefCount::RefCount()
+    self._noteCreation(RefCount, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate8RefCountC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -632,3 +632,88 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QDeclarativeGeoRouteQuery__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoRouteRequest
+//      QDeclarativeGeoRouteQuery::request_
+extern "C" Q_DECL_EXPORT
+QGeoRouteRequest *ritual_get_25QDeclarativeGeoRouteQuery8request_(
+    QDeclarativeGeoRouteQuery *self) {
+  return &self->request_;
+}
+
+//  writes the data member QGeoRouteRequest
+//      QDeclarativeGeoRouteQuery::request_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteQuery8request_(
+    QDeclarativeGeoRouteQuery *self,
+    const QGeoRouteRequest *value) {
+  self->request_ = *value;
+}
+
+//  reads the data member bool QDeclarativeGeoRouteQuery::complete_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QDeclarativeGeoRouteQuery9complete_(
+    QDeclarativeGeoRouteQuery *self) {
+  return self->complete_;
+}
+
+//  writes the data member bool QDeclarativeGeoRouteQuery::complete_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteQuery9complete_(
+    QDeclarativeGeoRouteQuery *self,
+    bool value) {
+  self->complete_ = value;
+}
+
+//  reads the data member bool
+//      QDeclarativeGeoRouteQuery::m_excludedAreaCoordinateChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QDeclarativeGeoRouteQuery31m_excludedAreaCoordinateChanged(
+    QDeclarativeGeoRouteQuery *self) {
+  return self->m_excludedAreaCoordinateChanged;
+}
+
+//  writes the data member bool
+//      QDeclarativeGeoRouteQuery::m_excludedAreaCoordinateChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteQuery31m_excludedAreaCoordinateChanged(
+    QDeclarativeGeoRouteQuery *self,
+    bool value) {
+  self->m_excludedAreaCoordinateChanged = value;
+}
+
+//  reads the data member bool QDeclarativeGeoRouteQuery::m_waypointsChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QDeclarativeGeoRouteQuery18m_waypointsChanged(
+    QDeclarativeGeoRouteQuery *self) {
+  return self->m_waypointsChanged;
+}
+
+//  writes the data member bool QDeclarativeGeoRouteQuery::m_waypointsChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteQuery18m_waypointsChanged(
+    QDeclarativeGeoRouteQuery *self,
+    bool value) {
+  self->m_waypointsChanged = value;
+}
+
+//  reads the data member QList<QGeoCoordinate>
+//      QDeclarativeGeoRouteQuery::m_waypoints
+extern "C" Q_DECL_EXPORT
+QList<QGeoCoordinate> *ritual_get_25QDeclarativeGeoRouteQuery11m_waypoints(
+    QDeclarativeGeoRouteQuery *self) {
+  return &self->m_waypoints;
+}
+
+//  writes the data member QList<QGeoCoordinate>
+//      QDeclarativeGeoRouteQuery::m_waypoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteQuery11m_waypoints(
+    QDeclarativeGeoRouteQuery *self,
+    const QList<QGeoCoordinate> *value) {
+  self->m_waypoints = *value;
+}

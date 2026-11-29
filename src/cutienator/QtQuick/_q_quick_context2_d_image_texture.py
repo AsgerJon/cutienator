@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQuickCanvasItem, QQuickContext2DTexture
@@ -56,7 +58,9 @@ class QQuickContext2DImageTexture(QQuickContext2DTexture):
   that Python can call so far, 8 names in all: 'metaObject', 'renderTarget',
   'createTile', 'beginPainting', 'endPainting', 'compositeTile',
   'textureForNextFrame', 'grabImage'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QQuickContext2DImageTexture that Python can read are attributes, 2 in
+  all: 'm_image', 'm_displayImage'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,50 @@ class QQuickContext2DImageTexture(QQuickContext2DTexture):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContext2DImageTexture, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_image = Field()
+  m_displayImage = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QQuickContext2DImageTexture::m_image' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DImageTexture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QImage QQuickContext2DImageTexture::m_image
+    address = self.uglySide.call(
+        'ritual_get_27QQuickContext2DImageTexture7m_image',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_displayImage.GET
+  def _getM_displayImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QQuickContext2DImageTexture::m_displayImage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickContext2DImageTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QImage
+    #      QQuickContext2DImageTexture::m_displayImage
+    address = self.uglySide.call(
+        'ritual_get_27QQuickContext2DImageTexture14m_displayImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -193,6 +235,38 @@ class QQuickContext2DImageTexture(QQuickContext2DTexture):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QQuickContext2DImageTexture::m_image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QQuickContext2DImageTexture::m_image
+    self.uglySide.call(
+        'ritual_set_27QQuickContext2DImageTexture7m_image',
+        self._valueOf(value),
+    )
+
+  @m_displayImage.SET
+  def _setM_displayImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QQuickContext2DImageTexture::m_displayImage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_displayImage', value, QImage)
+    #  writes the data member QImage
+    #      QQuickContext2DImageTexture::m_displayImage
+    self.uglySide.call(
+        'ritual_set_27QQuickContext2DImageTexture14m_displayImage',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

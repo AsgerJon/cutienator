@@ -282,3 +282,75 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST15ImportSpecifier18lastSourceLo
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ImportSpecifier::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ImportSpecifier::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ImportSpecifier15identifierToken(
+    QQmlJS::AST::ImportSpecifier *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ImportSpecifier::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ImportSpecifier15identifierToken(
+    QQmlJS::AST::ImportSpecifier *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ImportSpecifier::importedBindingToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST15ImportSpecifier20importedBindingToken(
+    QQmlJS::AST::ImportSpecifier *self) {
+  return &self->importedBindingToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ImportSpecifier::importedBindingToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ImportSpecifier20importedBindingToken(
+    QQmlJS::AST::ImportSpecifier *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importedBindingToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::ImportSpecifier::identifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15ImportSpecifier10identifier(
+    QQmlJS::AST::ImportSpecifier *self) {
+  return new QString(self->identifier.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::ImportSpecifier::identifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ImportSpecifier10identifier(
+    QQmlJS::AST::ImportSpecifier *self,
+    const QString *value) {
+  self->identifier = QStringView(*value);
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::ImportSpecifier::importedBinding
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST15ImportSpecifier15importedBinding(
+    QQmlJS::AST::ImportSpecifier *self) {
+  return new QString(self->importedBinding.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::ImportSpecifier::importedBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST15ImportSpecifier15importedBinding(
+    QQmlJS::AST::ImportSpecifier *self,
+    const QString *value) {
+  self->importedBinding = QStringView(*value);
+}

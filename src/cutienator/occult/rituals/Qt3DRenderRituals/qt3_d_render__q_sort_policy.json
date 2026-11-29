@@ -49,6 +49,19 @@
     "ritual_drop_Qt3DRender_QSortPolicy__QList_Qt3DRender_QSortPolicy_SortType": [
       "nothing", "address"
     ],
-    "ritual_drop_Qt3DRender_QSortPolicy__QList_int": ["nothing", "address"]
+    "ritual_drop_Qt3DRender_QSortPolicy__QList_int": ["nothing", "address"],
+    "ritual_list_make_Qt3DRender__QSortPolicy__SortType": ["address"],
+    "ritual_list_add_Qt3DRender__QSortPolicy__SortType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_size_Qt3DRender__QSortPolicy__SortType": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QSortPolicy__SortType": [
+      "int", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QSortPolicy__SortType": [
+      "nothing", "address"
+    ]
   }
 }

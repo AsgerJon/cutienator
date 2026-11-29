@@ -186,6 +186,27 @@
     ],
     "ritual_own_ZN19QBlitterPaintEngine16drawCachedGlyphsEiPKjPK11QFixedPointP11QFontEngine": [
       "bool", "address", "int", "address", "address", "address"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine9drawRectsEPK5QRecti": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine9drawRectsEPK6QRectFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine11drawPolygonEPK6QPointiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine11fillPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
+      "nothing", "address", "address", "int"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK7QPointFi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_listed_ZN19QBlitterPaintEngine10drawPointsEPK6QPointi": [
+      "nothing", "address", "address"
     ]
   }
 }

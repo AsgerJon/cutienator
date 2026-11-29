@@ -539,3 +539,75 @@ void ritual_own_ZN21QQuickPopupPositioner16itemChildRemovedEP10QQuickItemS1_(
       a0,
       child);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickPopupPositioner::QQuickPopupPositioner(const QQuickPopupPositioner
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickPopupPositioner *ritual_ZN21QQuickPopupPositionerC1ERKS_(
+    const QQuickPopupPositioner *other) {
+  return new CuteQQuickPopupPositioner(*other);
+}
+
+//  reads the data member bool QQuickPopupPositioner::m_positioning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickPopupPositioner13m_positioning(
+    QQuickPopupPositioner *self) {
+  return self->m_positioning;
+}
+
+//  writes the data member bool QQuickPopupPositioner::m_positioning
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPopupPositioner13m_positioning(
+    QQuickPopupPositioner *self,
+    bool value) {
+  self->m_positioning = value;
+}
+
+//  reads the data member QQuickItem * QQuickPopupPositioner::m_parentItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_21QQuickPopupPositioner12m_parentItem(
+    QQuickPopupPositioner *self) {
+  return self->m_parentItem;
+}
+
+//  writes the data member QQuickItem * QQuickPopupPositioner::m_parentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPopupPositioner12m_parentItem(
+    QQuickPopupPositioner *self,
+    QQuickItem *value) {
+  self->m_parentItem = value;
+}
+
+//  reads the data member QQuickPopup * QQuickPopupPositioner::m_popup
+extern "C" Q_DECL_EXPORT
+QQuickPopup *ritual_get_21QQuickPopupPositioner7m_popup(
+    QQuickPopupPositioner *self) {
+  return self->m_popup;
+}
+
+//  writes the data member QQuickPopup * QQuickPopupPositioner::m_popup
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPopupPositioner7m_popup(
+    QQuickPopupPositioner *self,
+    QQuickPopup *value) {
+  self->m_popup = value;
+}
+
+//  reads the data member qreal QQuickPopupPositioner::m_popupScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickPopupPositioner12m_popupScale(
+    QQuickPopupPositioner *self) {
+  return self->m_popupScale;
+}
+
+//  writes the data member qreal QQuickPopupPositioner::m_popupScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickPopupPositioner12m_popupScale(
+    QQuickPopupPositioner *self,
+    qreal value) {
+  self->m_popupScale = value;
+}

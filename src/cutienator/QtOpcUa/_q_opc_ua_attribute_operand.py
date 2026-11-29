@@ -322,6 +322,18 @@ class QOpcUaAttributeOperand(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaAttributeOperand:
+    """
+    Gives a new QOpcUaAttributeOperand made by Qt's copy constructor: a C++
+    QOpcUaAttributeOperand of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QOpcUaAttributeOperand(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaAttributeOperand:
+    """As '__copy__': C++ copies a QOpcUaAttributeOperand whole."""
+    return QOpcUaAttributeOperand(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaAttributeOperand) -> bool:
     """

@@ -12,3 +12,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QQQmlJSDeprecationD1Ev(QQQmlJSDeprecation *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QQQmlJSDeprecation::QQQmlJSDeprecation()
+extern "C" Q_DECL_EXPORT
+QQQmlJSDeprecation *ritual_ZN18QQQmlJSDeprecationC1Ev() {
+  return new QQQmlJSDeprecation();
+}
+
+//  QQQmlJSDeprecation::QQQmlJSDeprecation(const QQQmlJSDeprecation &other)
+extern "C" Q_DECL_EXPORT
+QQQmlJSDeprecation *ritual_ZN18QQQmlJSDeprecationC1ERKS_(
+    const QQQmlJSDeprecation *other) {
+  return new QQQmlJSDeprecation(*other);
+}
+
+//  reads the data member QString QQQmlJSDeprecation::reason
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQQmlJSDeprecation6reason(QQQmlJSDeprecation *self) {
+  return new QString(self->reason);
+}
+
+//  writes the data member QString QQQmlJSDeprecation::reason
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQQmlJSDeprecation6reason(
+    QQQmlJSDeprecation *self,
+    const QString *value) {
+  self->reason = *value;
+}

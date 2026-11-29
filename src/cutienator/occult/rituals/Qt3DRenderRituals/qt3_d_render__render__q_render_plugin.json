@@ -19,6 +19,20 @@
     ],
     "ritual_take_Qt3DRender_Render_QRenderPlugin": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render13QRenderPluginC1Ev": ["address"],
+    "ritual_list_make_Qt3DRender__Render__QRenderPlugin_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__Render__QRenderPlugin_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__Render__QRenderPlugin_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__Render__QRenderPlugin_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__Render__QRenderPlugin_ptr": [
+      "nothing", "address"
     ]
   }
 }

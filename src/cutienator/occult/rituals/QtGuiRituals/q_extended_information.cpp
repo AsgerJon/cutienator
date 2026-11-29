@@ -130,3 +130,67 @@ void ritual_drop_QExtendedInformation__QFile_Permissions(
 
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(filesystemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(filesystemmodel)
+#if QT_CONFIG(filesystemmodel)
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+
+//  QExtendedInformation::QExtendedInformation(const QExtendedInformation
+//      &other)
+extern "C" Q_DECL_EXPORT
+QExtendedInformation *ritual_ZN20QExtendedInformationC1ERKS_(
+    const QExtendedInformation *other) {
+  return new QExtendedInformation(*other);
+}
+
+//  reads the data member QString QExtendedInformation::displayType
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QExtendedInformation11displayType(
+    QExtendedInformation *self) {
+  return new QString(self->displayType);
+}
+
+//  writes the data member QString QExtendedInformation::displayType
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QExtendedInformation11displayType(
+    QExtendedInformation *self,
+    const QString *value) {
+  self->displayType = *value;
+}
+
+//  reads the data member QIcon QExtendedInformation::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_20QExtendedInformation4icon(QExtendedInformation *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QExtendedInformation::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QExtendedInformation4icon(
+    QExtendedInformation *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member QFileInfo QExtendedInformation::mFileInfo
+extern "C" Q_DECL_EXPORT
+QFileInfo *ritual_get_20QExtendedInformation9mFileInfo(
+    QExtendedInformation *self) {
+  return &self->mFileInfo;
+}
+
+//  writes the data member QFileInfo QExtendedInformation::mFileInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QExtendedInformation9mFileInfo(
+    QExtendedInformation *self,
+    const QFileInfo *value) {
+  self->mFileInfo = *value;
+}
+
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(filesystemmodel)

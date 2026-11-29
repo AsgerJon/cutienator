@@ -8,6 +8,22 @@
     "ritual_ZN14QTextBlockData10initializeEv": ["nothing", "address"],
     "ritual_ZNK14QTextBlockData10invalidateEv": ["nothing", "address"],
     "ritual_ZN14QTextBlockData4freeEv": ["nothing", "address"],
-    "ritual_ZN14QTextBlockDataD1Ev": ["nothing", "address"]
+    "ritual_ZN14QTextBlockDataD1Ev": ["nothing", "address"],
+    "ritual_ZN14QTextBlockDataC1Ev": ["address"],
+    "ritual_ZN14QTextBlockDataC1ERKS_": ["address", "address"],
+    "ritual_get_14QTextBlockData6format": ["int", "address"],
+    "ritual_set_14QTextBlockData6format": ["nothing", "address", "int"],
+    "ritual_get_14QTextBlockData6layout": ["address", "address"],
+    "ritual_set_14QTextBlockData6layout": ["nothing", "address", "address"],
+    "ritual_get_14QTextBlockData8userData": ["address", "address"],
+    "ritual_set_14QTextBlockData8userData": ["nothing", "address", "address"],
+    "ritual_get_14QTextBlockData9userState": ["int", "address"],
+    "ritual_set_14QTextBlockData9userState": ["nothing", "address", "int"],
+    "ritual_get_14QTextBlockData8revision": ["int", "address"],
+    "ritual_set_14QTextBlockData8revision": ["nothing", "address", "int"],
+    "ritual_get_14QTextBlockData6hidden": ["unsigned int", "address"],
+    "ritual_set_14QTextBlockData6hidden": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

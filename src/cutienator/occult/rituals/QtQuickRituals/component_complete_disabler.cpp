@@ -24,3 +24,19 @@ void ritual_ZN25ComponentCompleteDisablerD1Ev(
 }
 
 #endif  // QT_CONFIG(quick_designer)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_designer)
+
+//  ComponentCompleteDisabler::ComponentCompleteDisabler(const
+//      ComponentCompleteDisabler &other)
+extern "C" Q_DECL_EXPORT
+ComponentCompleteDisabler *ritual_ZN25ComponentCompleteDisablerC1ERKS_(
+    const ComponentCompleteDisabler *other) {
+  return new ComponentCompleteDisabler(*other);
+}
+
+#endif  // QT_CONFIG(quick_designer)

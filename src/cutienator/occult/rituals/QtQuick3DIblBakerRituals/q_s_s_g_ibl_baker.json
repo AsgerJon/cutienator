@@ -10,6 +10,12 @@
     "ritual_ZN12QSSGIblBaker6importERK7QStringRK4QDirP5QListIS0_E": [
       "text", "address", "text", "address", "address"
     ],
-    "ritual_ZN12QSSGIblBakerD1Ev": ["nothing", "address"]
+    "ritual_ZN12QSSGIblBakerD1Ev": ["nothing", "address"],
+    "ritual_ZN12QSSGIblBakerC1Ev": ["address"],
+    "ritual_ZN12QSSGIblBakerC1ERKS_": ["address", "address"],
+    "ritual_get_12QSSGIblBaker16m_generatedFiles": ["address", "address"],
+    "ritual_set_12QSSGIblBaker16m_generatedFiles": [
+      "nothing", "address", "address"
+    ]
   }
 }

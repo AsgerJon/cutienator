@@ -629,3 +629,24 @@ void ritual_drop_QPlatformAudioSink__std_optional_QPlatformAudioEndpointBase_Nat
     std::optional<QPlatformAudioEndpointBase::NativePeriodFrames> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QElapsedTimer QPlatformAudioSink::elapsedTime
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_18QPlatformAudioSink11elapsedTime(
+    QPlatformAudioSink *self) {
+  return &self->elapsedTime;
+}
+
+//  writes the data member QElapsedTimer QPlatformAudioSink::elapsedTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPlatformAudioSink11elapsedTime(
+    QPlatformAudioSink *self,
+    const QElapsedTimer *value) {
+  self->elapsedTime = *value;
+}

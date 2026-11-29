@@ -20,6 +20,17 @@
     ],
     "ritual_own_ZNK21QSvgViewportFillStyle4typeEv": [
       "unsigned char", "address"
+    ],
+    "ritual_ZN21QSvgViewportFillStyleC1ERKS_": ["address", "address"],
+    "ritual_get_21QSvgViewportFillStyle14m_viewportFill": [
+      "address", "address"
+    ],
+    "ritual_set_21QSvgViewportFillStyle14m_viewportFill": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSvgViewportFillStyle9m_oldFill": ["address", "address"],
+    "ritual_set_21QSvgViewportFillStyle9m_oldFill": [
+      "nothing", "address", "address"
     ]
   }
 }

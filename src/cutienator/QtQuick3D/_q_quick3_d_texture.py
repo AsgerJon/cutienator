@@ -15,18 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QMetaObject, QObject
 from ..QtQuick import QQuickItemChangeListener
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QRectF, QUrl
+  from ..QtCore import QRectF, QUrl
   from ..QtQuick import QQuickGeometryChange, QQuickItem, QQuickWindow
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject, QSSGRenderImage
   from . import QQuick3DObjectPrivate, QQuick3DRenderExtension
@@ -89,7 +91,18 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   'textureInternalChange', 'updateSpatialNode', 'markAllDirty', 'itemChange',
   'itemGeometryChanged', 'sourceItemDestroyed', 'sourceItemWindowChanged',
   'trySetSourceParent', 'effectiveFlipV'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QQuick3DTexture that Python
+  can read are attributes, 33 in all: 'm_source', 'm_sourceItem',
+  'm_sourceItemReparented', 'm_sourceItemRefed', 'm_layer', 'm_scaleU',
+  'm_scaleV', 'm_mappingMode', 'm_tilingModeHorizontal',
+  'm_tilingModeVertical', 'm_tilingModeDepth', 'm_rotationUV', 'm_positionU',
+  'm_positionV', 'm_pivotU', 'm_pivotV', 'm_flipU', 'm_flipV', 'm_indexUV',
+  'm_magFilter', 'm_minFilter', 'm_mipFilter', 'm_textureProviderConnection',
+  'm_textureUpdateConnection', 'm_sceneManagerForLayer',
+  'm_sceneManagerWindowChangeConnection', 'm_initializedSourceItem',
+  'm_initializedSourceItemSize', 'm_textureDataConnection', 'm_textureData',
+  'm_generateMipmaps', 'm_autoOrientation', 'm_renderExtension'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,6 +116,9 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   - Qt's 'void QQuick3DTexture::markDirty(DirtyFlag type, bool
     requestSecondaryUpdate)': names the enum 'QQuick3DTexture::DirtyFlag',
     whose class cannot be named here.
+  - Qt's 'reads the data member DirtyFlags QQuick3DTexture::m_dirtyFlags':
+    gives the enum 'QQuick3DTexture::DirtyFlag', whose class cannot be named
+    here.
 
   What has no ritual
   ------------------
@@ -235,12 +251,416 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source = Field()
+  m_sourceItem = Field()
+  m_sourceItemReparented = Field()
+  m_sourceItemRefed = Field()
+  m_layer = Field()
+  m_scaleU = Field()
+  m_scaleV = Field()
+  m_mappingMode = Field()
+  m_tilingModeHorizontal = Field()
+  m_tilingModeVertical = Field()
+  m_tilingModeDepth = Field()
+  m_rotationUV = Field()
+  m_positionU = Field()
+  m_positionV = Field()
+  m_pivotU = Field()
+  m_pivotV = Field()
+  m_flipU = Field()
+  m_flipV = Field()
+  m_indexUV = Field()
+  m_magFilter = Field()
+  m_minFilter = Field()
+  m_mipFilter = Field()
+  m_textureProviderConnection = Field()
+  m_textureUpdateConnection = Field()
+  m_sceneManagerForLayer = Field()
+  m_sceneManagerWindowChangeConnection = Field()
+  m_initializedSourceItem = Field()
+  m_initializedSourceItemSize = Field()
+  m_textureDataConnection = Field()
+  m_textureData = Field()
+  m_generateMipmaps = Field()
+  m_autoOrientation = Field()
+  m_renderExtension = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DTexture::m_source' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QUrl QQuick3DTexture::m_source
+    address = self.uglySide.call('ritual_get_15QQuick3DTexture8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_sourceItem.GET
+  def _getM_sourceItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuick3DTexture::m_sourceItem'.
+    """
+    #  reads the data member QQuickItem * QQuick3DTexture::m_sourceItem
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture12m_sourceItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_sourceItemReparented.GET
+  def _getM_sourceItemReparented(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DTexture::m_sourceItemReparented'.
+    """
+    #  reads the data member bool QQuick3DTexture::m_sourceItemReparented
+    return self.uglySide.call(
+        'ritual_get_15QQuick3DTexture22m_sourceItemReparented',
+    )
+
+  @m_sourceItemRefed.GET
+  def _getM_sourceItemRefed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DTexture::m_sourceItemRefed'.
+    """
+    #  reads the data member bool QQuick3DTexture::m_sourceItemRefed
+    return self.uglySide.call(
+        'ritual_get_15QQuick3DTexture17m_sourceItemRefed',
+    )
+
+  @m_layer.GET
+  def _getM_layer(self) -> Optional[QSGLayer]:
+    """
+    Reads Qt's data member 'QSGLayer * QQuick3DTexture::m_layer'.
+    """
+    #  reads the data member QSGLayer * QQuick3DTexture::m_layer
+    address = self.uglySide.call('ritual_get_15QQuick3DTexture7m_layer')
+    from ..QtQuick import QSGLayer
+    return QSGLayer._cuteAt(address)
+
+  @m_scaleU.GET
+  def _getM_scaleU(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_scaleU'.
+    """
+    #  reads the data member float QQuick3DTexture::m_scaleU
+    return self.uglySide.call('ritual_get_15QQuick3DTexture8m_scaleU')
+
+  @m_scaleV.GET
+  def _getM_scaleV(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_scaleV'.
+    """
+    #  reads the data member float QQuick3DTexture::m_scaleV
+    return self.uglySide.call('ritual_get_15QQuick3DTexture8m_scaleV')
+
+  @m_mappingMode.GET
+  def _getM_mappingMode(self) -> MappingMode:
+    """
+    Reads Qt's data member 'QQuick3DTexture::MappingMode
+    QQuick3DTexture::m_mappingMode'.
+    """
+    #  reads the data member MappingMode QQuick3DTexture::m_mappingMode
+    return QQuick3DTexture.MappingMode(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture13m_mappingMode',
+    ))
+
+  @m_tilingModeHorizontal.GET
+  def _getM_tilingModeHorizontal(self) -> TilingMode:
+    """
+    Reads Qt's data member 'QQuick3DTexture::TilingMode
+    QQuick3DTexture::m_tilingModeHorizontal'.
+    """
+    #  reads the data member TilingMode
+    #      QQuick3DTexture::m_tilingModeHorizontal
+    return QQuick3DTexture.TilingMode(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture22m_tilingModeHorizontal',
+    ))
+
+  @m_tilingModeVertical.GET
+  def _getM_tilingModeVertical(self) -> TilingMode:
+    """
+    Reads Qt's data member 'QQuick3DTexture::TilingMode
+    QQuick3DTexture::m_tilingModeVertical'.
+    """
+    #  reads the data member TilingMode QQuick3DTexture::m_tilingModeVertical
+    return QQuick3DTexture.TilingMode(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture20m_tilingModeVertical',
+    ))
+
+  @m_tilingModeDepth.GET
+  def _getM_tilingModeDepth(self) -> TilingMode:
+    """
+    Reads Qt's data member 'QQuick3DTexture::TilingMode
+    QQuick3DTexture::m_tilingModeDepth'.
+    """
+    #  reads the data member TilingMode QQuick3DTexture::m_tilingModeDepth
+    return QQuick3DTexture.TilingMode(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture17m_tilingModeDepth',
+    ))
+
+  @m_rotationUV.GET
+  def _getM_rotationUV(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_rotationUV'.
+    """
+    #  reads the data member float QQuick3DTexture::m_rotationUV
+    return self.uglySide.call('ritual_get_15QQuick3DTexture12m_rotationUV')
+
+  @m_positionU.GET
+  def _getM_positionU(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_positionU'.
+    """
+    #  reads the data member float QQuick3DTexture::m_positionU
+    return self.uglySide.call('ritual_get_15QQuick3DTexture11m_positionU')
+
+  @m_positionV.GET
+  def _getM_positionV(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_positionV'.
+    """
+    #  reads the data member float QQuick3DTexture::m_positionV
+    return self.uglySide.call('ritual_get_15QQuick3DTexture11m_positionV')
+
+  @m_pivotU.GET
+  def _getM_pivotU(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_pivotU'.
+    """
+    #  reads the data member float QQuick3DTexture::m_pivotU
+    return self.uglySide.call('ritual_get_15QQuick3DTexture8m_pivotU')
+
+  @m_pivotV.GET
+  def _getM_pivotV(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DTexture::m_pivotV'.
+    """
+    #  reads the data member float QQuick3DTexture::m_pivotV
+    return self.uglySide.call('ritual_get_15QQuick3DTexture8m_pivotV')
+
+  @m_flipU.GET
+  def _getM_flipU(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DTexture::m_flipU'.
+    """
+    #  reads the data member bool QQuick3DTexture::m_flipU
+    return self.uglySide.call('ritual_get_15QQuick3DTexture7m_flipU')
+
+  @m_flipV.GET
+  def _getM_flipV(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DTexture::m_flipV'.
+    """
+    #  reads the data member bool QQuick3DTexture::m_flipV
+    return self.uglySide.call('ritual_get_15QQuick3DTexture7m_flipV')
+
+  @m_indexUV.GET
+  def _getM_indexUV(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DTexture::m_indexUV'.
+    """
+    #  reads the data member int QQuick3DTexture::m_indexUV
+    return self.uglySide.call('ritual_get_15QQuick3DTexture9m_indexUV')
+
+  @m_magFilter.GET
+  def _getM_magFilter(self) -> Filter:
+    """
+    Reads Qt's data member 'QQuick3DTexture::Filter
+    QQuick3DTexture::m_magFilter'.
+    """
+    #  reads the data member Filter QQuick3DTexture::m_magFilter
+    return QQuick3DTexture.Filter(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture11m_magFilter',
+    ))
+
+  @m_minFilter.GET
+  def _getM_minFilter(self) -> Filter:
+    """
+    Reads Qt's data member 'QQuick3DTexture::Filter
+    QQuick3DTexture::m_minFilter'.
+    """
+    #  reads the data member Filter QQuick3DTexture::m_minFilter
+    return QQuick3DTexture.Filter(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture11m_minFilter',
+    ))
+
+  @m_mipFilter.GET
+  def _getM_mipFilter(self) -> Filter:
+    """
+    Reads Qt's data member 'QQuick3DTexture::Filter
+    QQuick3DTexture::m_mipFilter'.
+    """
+    #  reads the data member Filter QQuick3DTexture::m_mipFilter
+    return QQuick3DTexture.Filter(self.uglySide.call(
+        'ritual_get_15QQuick3DTexture11m_mipFilter',
+    ))
+
+  @m_textureProviderConnection.GET
+  def _getM_textureProviderConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_textureProviderConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_textureProviderConnection
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture27m_textureProviderConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_textureUpdateConnection.GET
+  def _getM_textureUpdateConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_textureUpdateConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_textureUpdateConnection
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture25m_textureUpdateConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_sceneManagerForLayer.GET
+  def _getM_sceneManagerForLayer(self) -> Optional[QQuick3DSceneManager]:
+    """
+    Reads Qt's data member 'QQuick3DSceneManager *
+    QQuick3DTexture::m_sceneManagerForLayer'.
+    """
+    #  reads the data member QQuick3DSceneManager *
+    #      QQuick3DTexture::m_sceneManagerForLayer
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture22m_sceneManagerForLayer',
+    )
+    from . import QQuick3DSceneManager
+    return QQuick3DSceneManager._cuteAt(address)
+
+  @m_sceneManagerWindowChangeConnection.GET
+  def _getM_sceneManagerWindowChangeConnection(
+      self,
+  ) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_sceneManagerWindowChangeConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_sceneManagerWindowChangeConnection
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture36m_sceneManagerWindowChangeConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_initializedSourceItem.GET
+  def _getM_initializedSourceItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuick3DTexture::m_initializedSourceItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuick3DTexture::m_initializedSourceItem
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture23m_initializedSourceItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_initializedSourceItemSize.GET
+  def _getM_initializedSourceItemSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF
+    QQuick3DTexture::m_initializedSourceItemSize' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizeF
+    #      QQuick3DTexture::m_initializedSourceItemSize
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture27m_initializedSourceItemSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_textureDataConnection.GET
+  def _getM_textureDataConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_textureDataConnection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_textureDataConnection
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture23m_textureDataConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_textureData.GET
+  def _getM_textureData(self) -> Optional[QQuick3DTextureData]:
+    """
+    Reads Qt's data member 'QQuick3DTextureData *
+    QQuick3DTexture::m_textureData'.
+    """
+    #  reads the data member QQuick3DTextureData *
+    #      QQuick3DTexture::m_textureData
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture13m_textureData',
+    )
+    from . import QQuick3DTextureData
+    return QQuick3DTextureData._cuteAt(address)
+
+  @m_generateMipmaps.GET
+  def _getM_generateMipmaps(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DTexture::m_generateMipmaps'.
+    """
+    #  reads the data member bool QQuick3DTexture::m_generateMipmaps
+    return self.uglySide.call(
+        'ritual_get_15QQuick3DTexture17m_generateMipmaps',
+    )
+
+  @m_autoOrientation.GET
+  def _getM_autoOrientation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DTexture::m_autoOrientation'.
+    """
+    #  reads the data member bool QQuick3DTexture::m_autoOrientation
+    return self.uglySide.call(
+        'ritual_get_15QQuick3DTexture17m_autoOrientation',
+    )
+
+  @m_renderExtension.GET
+  def _getM_renderExtension(self) -> Optional[QQuick3DRenderExtension]:
+    """
+    Reads Qt's data member 'QQuick3DRenderExtension *
+    QQuick3DTexture::m_renderExtension'.
+    """
+    #  reads the data member QQuick3DRenderExtension *
+    #      QQuick3DTexture::m_renderExtension
+    address = self.uglySide.call(
+        'ritual_get_15QQuick3DTexture17m_renderExtension',
+    )
+    from . import QQuick3DRenderExtension
+    return QQuick3DRenderExtension._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -257,7 +677,6 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
     """
     #  const QMetaObject *QQuick3DTexture::metaObject() const
     address = self.uglySide.call('ritual_ZNK15QQuick3DTexture10metaObjectEv')
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def source(self) -> QUrl:
@@ -618,6 +1037,483 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DTexture::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DTexture::m_source
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture8m_source', self._valueOf(value),
+    )
+
+  @m_sourceItem.SET
+  def _setM_sourceItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuick3DTexture::m_sourceItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_sourceItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuick3DTexture::m_sourceItem
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture12m_sourceItem', self._addressOf(value),
+    )
+
+  @m_sourceItemReparented.SET
+  def _setM_sourceItemReparented(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DTexture::m_sourceItemReparented'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sourceItemReparented', value, bool)
+    #  writes the data member bool QQuick3DTexture::m_sourceItemReparented
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture22m_sourceItemReparented', value,
+    )
+
+  @m_sourceItemRefed.SET
+  def _setM_sourceItemRefed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DTexture::m_sourceItemRefed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_sourceItemRefed', value, bool)
+    #  writes the data member bool QQuick3DTexture::m_sourceItemRefed
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture17m_sourceItemRefed', value,
+    )
+
+  @m_layer.SET
+  def _setM_layer(self, value: QSGLayer) -> None:
+    """
+    Writes Qt's data member 'QSGLayer * QQuick3DTexture::m_layer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGLayer
+    if not isinstance(value, (QSGLayer, NoneType)):
+      raise TypeException('m_layer', value, QSGLayer, NoneType)
+    #  writes the data member QSGLayer * QQuick3DTexture::m_layer
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture7m_layer', self._addressOf(value),
+    )
+
+  @m_scaleU.SET
+  def _setM_scaleU(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_scaleU'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleU', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_scaleU
+    self.uglySide.call('ritual_set_15QQuick3DTexture8m_scaleU', value)
+
+  @m_scaleV.SET
+  def _setM_scaleV(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_scaleV'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleV', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_scaleV
+    self.uglySide.call('ritual_set_15QQuick3DTexture8m_scaleV', value)
+
+  @m_mappingMode.SET
+  def _setM_mappingMode(self, value: MappingMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::MappingMode
+    QQuick3DTexture::m_mappingMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.MappingMode):
+      raise TypeException(
+          'm_mappingMode', value, QQuick3DTexture.MappingMode)
+    #  writes the data member MappingMode QQuick3DTexture::m_mappingMode
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture13m_mappingMode', value.value,
+    )
+
+  @m_tilingModeHorizontal.SET
+  def _setM_tilingModeHorizontal(self, value: TilingMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::TilingMode
+    QQuick3DTexture::m_tilingModeHorizontal'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.TilingMode):
+      raise TypeException(
+          'm_tilingModeHorizontal', value, QQuick3DTexture.TilingMode)
+    #  writes the data member TilingMode
+    #      QQuick3DTexture::m_tilingModeHorizontal
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture22m_tilingModeHorizontal', value.value,
+    )
+
+  @m_tilingModeVertical.SET
+  def _setM_tilingModeVertical(self, value: TilingMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::TilingMode
+    QQuick3DTexture::m_tilingModeVertical'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.TilingMode):
+      raise TypeException(
+          'm_tilingModeVertical', value, QQuick3DTexture.TilingMode)
+    #  writes the data member TilingMode
+    #      QQuick3DTexture::m_tilingModeVertical
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture20m_tilingModeVertical', value.value,
+    )
+
+  @m_tilingModeDepth.SET
+  def _setM_tilingModeDepth(self, value: TilingMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::TilingMode
+    QQuick3DTexture::m_tilingModeDepth'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.TilingMode):
+      raise TypeException(
+          'm_tilingModeDepth', value, QQuick3DTexture.TilingMode)
+    #  writes the data member TilingMode QQuick3DTexture::m_tilingModeDepth
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture17m_tilingModeDepth', value.value,
+    )
+
+  @m_rotationUV.SET
+  def _setM_rotationUV(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_rotationUV'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotationUV', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_rotationUV
+    self.uglySide.call('ritual_set_15QQuick3DTexture12m_rotationUV', value)
+
+  @m_positionU.SET
+  def _setM_positionU(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_positionU'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_positionU', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_positionU
+    self.uglySide.call('ritual_set_15QQuick3DTexture11m_positionU', value)
+
+  @m_positionV.SET
+  def _setM_positionV(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_positionV'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_positionV', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_positionV
+    self.uglySide.call('ritual_set_15QQuick3DTexture11m_positionV', value)
+
+  @m_pivotU.SET
+  def _setM_pivotU(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_pivotU'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pivotU', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_pivotU
+    self.uglySide.call('ritual_set_15QQuick3DTexture8m_pivotU', value)
+
+  @m_pivotV.SET
+  def _setM_pivotV(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DTexture::m_pivotV'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pivotV', value, int, float)
+    #  writes the data member float QQuick3DTexture::m_pivotV
+    self.uglySide.call('ritual_set_15QQuick3DTexture8m_pivotV', value)
+
+  @m_flipU.SET
+  def _setM_flipU(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DTexture::m_flipU'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipU', value, bool)
+    #  writes the data member bool QQuick3DTexture::m_flipU
+    self.uglySide.call('ritual_set_15QQuick3DTexture7m_flipU', value)
+
+  @m_flipV.SET
+  def _setM_flipV(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DTexture::m_flipV'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipV', value, bool)
+    #  writes the data member bool QQuick3DTexture::m_flipV
+    self.uglySide.call('ritual_set_15QQuick3DTexture7m_flipV', value)
+
+  @m_indexUV.SET
+  def _setM_indexUV(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DTexture::m_indexUV'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_indexUV', value, int)
+    #  writes the data member int QQuick3DTexture::m_indexUV
+    self.uglySide.call('ritual_set_15QQuick3DTexture9m_indexUV', value)
+
+  @m_magFilter.SET
+  def _setM_magFilter(self, value: Filter) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::Filter
+    QQuick3DTexture::m_magFilter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.Filter):
+      raise TypeException('m_magFilter', value, QQuick3DTexture.Filter)
+    #  writes the data member Filter QQuick3DTexture::m_magFilter
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture11m_magFilter', value.value,
+    )
+
+  @m_minFilter.SET
+  def _setM_minFilter(self, value: Filter) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::Filter
+    QQuick3DTexture::m_minFilter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.Filter):
+      raise TypeException('m_minFilter', value, QQuick3DTexture.Filter)
+    #  writes the data member Filter QQuick3DTexture::m_minFilter
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture11m_minFilter', value.value,
+    )
+
+  @m_mipFilter.SET
+  def _setM_mipFilter(self, value: Filter) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture::Filter
+    QQuick3DTexture::m_mipFilter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DTexture.Filter):
+      raise TypeException('m_mipFilter', value, QQuick3DTexture.Filter)
+    #  writes the data member Filter QQuick3DTexture::m_mipFilter
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture11m_mipFilter', value.value,
+    )
+
+  @m_textureProviderConnection.SET
+  def _setM_textureProviderConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_textureProviderConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_textureProviderConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_textureProviderConnection
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture27m_textureProviderConnection',
+        self._valueOf(value),
+    )
+
+  @m_textureUpdateConnection.SET
+  def _setM_textureUpdateConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_textureUpdateConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_textureUpdateConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_textureUpdateConnection
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture25m_textureUpdateConnection',
+        self._valueOf(value),
+    )
+
+  @m_sceneManagerForLayer.SET
+  def _setM_sceneManagerForLayer(self, value: QQuick3DSceneManager) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSceneManager *
+    QQuick3DTexture::m_sceneManagerForLayer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DSceneManager
+    if not isinstance(value, (QQuick3DSceneManager, NoneType)):
+      raise TypeException(
+          'm_sceneManagerForLayer', value, QQuick3DSceneManager, NoneType)
+    #  writes the data member QQuick3DSceneManager *
+    #      QQuick3DTexture::m_sceneManagerForLayer
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture22m_sceneManagerForLayer',
+        self._addressOf(value),
+    )
+
+  @m_sceneManagerWindowChangeConnection.SET
+  def _setM_sceneManagerWindowChangeConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_sceneManagerWindowChangeConnection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_sceneManagerWindowChangeConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_sceneManagerWindowChangeConnection
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture36m_sceneManagerWindowChangeConnection',
+        self._valueOf(value),
+    )
+
+  @m_initializedSourceItem.SET
+  def _setM_initializedSourceItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuick3DTexture::m_initializedSourceItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException(
+          'm_initializedSourceItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuick3DTexture::m_initializedSourceItem
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture23m_initializedSourceItem',
+        self._addressOf(value),
+    )
+
+  @m_initializedSourceItemSize.SET
+  def _setM_initializedSourceItemSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    QQuick3DTexture::m_initializedSourceItemSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_initializedSourceItemSize', value, QSizeF)
+    #  writes the data member QSizeF
+    #      QQuick3DTexture::m_initializedSourceItemSize
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture27m_initializedSourceItemSize',
+        self._valueOf(value),
+    )
+
+  @m_textureDataConnection.SET
+  def _setM_textureDataConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DTexture::m_textureDataConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_textureDataConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DTexture::m_textureDataConnection
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture23m_textureDataConnection',
+        self._valueOf(value),
+    )
+
+  @m_textureData.SET
+  def _setM_textureData(self, value: QQuick3DTextureData) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTextureData *
+    QQuick3DTexture::m_textureData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DTextureData
+    if not isinstance(value, (QQuick3DTextureData, NoneType)):
+      raise TypeException(
+          'm_textureData', value, QQuick3DTextureData, NoneType)
+    #  writes the data member QQuick3DTextureData *
+    #      QQuick3DTexture::m_textureData
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture13m_textureData',
+        self._addressOf(value),
+    )
+
+  @m_generateMipmaps.SET
+  def _setM_generateMipmaps(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DTexture::m_generateMipmaps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_generateMipmaps', value, bool)
+    #  writes the data member bool QQuick3DTexture::m_generateMipmaps
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture17m_generateMipmaps', value,
+    )
+
+  @m_autoOrientation.SET
+  def _setM_autoOrientation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DTexture::m_autoOrientation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoOrientation', value, bool)
+    #  writes the data member bool QQuick3DTexture::m_autoOrientation
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture17m_autoOrientation', value,
+    )
+
+  @m_renderExtension.SET
+  def _setM_renderExtension(self, value: QQuick3DRenderExtension) -> None:
+    """
+    Writes Qt's data member 'QQuick3DRenderExtension *
+    QQuick3DTexture::m_renderExtension'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DRenderExtension
+    if not isinstance(value, (QQuick3DRenderExtension, NoneType)):
+      raise TypeException(
+          'm_renderExtension', value, QQuick3DRenderExtension, NoneType)
+    #  writes the data member QQuick3DRenderExtension *
+    #      QQuick3DTexture::m_renderExtension
+    self.uglySide.call(
+        'ritual_set_15QQuick3DTexture17m_renderExtension',
+        self._addressOf(value),
+    )
 
   @overload(QQuick3DRenderExtension)
   @overload(NoneType)
@@ -1639,3 +2535,16 @@ class QQuick3DTexture(QQuick3DObject, QQuickItemChangeListener):
         "QQuick3DTexture::markDirty(DirtyFlag type, bool "
         "requestSecondaryUpdate)': names the enum "
         "'QQuick3DTexture::DirtyFlag', whose class cannot be named here.")
+
+
+#  Qt's 'QList<QQuick3DTexture *>': the list of QQuick3DTexture, which
+#  'QList[QQuick3DTexture]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DTexture.
+QList.createKind(
+    QQuick3DTexture, 'address',
+    make='ritual_list_make_QQuick3DTexture_ptr',
+    add='ritual_list_add_QQuick3DTexture_ptr',
+    size='ritual_list_size_QQuick3DTexture_ptr',
+    at='ritual_list_at_QQuick3DTexture_ptr',
+    drop='ritual_list_drop_QQuick3DTexture_ptr',
+)

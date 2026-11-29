@@ -104,3 +104,255 @@ void ritual_ZN17QQuickPathPrivate18disablePathElementEP17QQuickPathElement(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+#include <QtGui/qpainterpath.h>
+#include <QtCore/qpoint.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qsize.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QPainterPath QQuickPathPrivate::_path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_17QQuickPathPrivate5_path(QQuickPathPrivate *self) {
+  return &self->_path;
+}
+
+//  writes the data member QPainterPath QQuickPathPrivate::_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate5_path(
+    QQuickPathPrivate *self,
+    const QPainterPath *value) {
+  self->_path = *value;
+}
+
+//  reads the data member QList<QQuickPathElement *>
+//      QQuickPathPrivate::_pathElements
+extern "C" Q_DECL_EXPORT
+QList<QQuickPathElement *> *ritual_get_17QQuickPathPrivate13_pathElements(
+    QQuickPathPrivate *self) {
+  return &self->_pathElements;
+}
+
+//  writes the data member QList<QQuickPathElement *>
+//      QQuickPathPrivate::_pathElements
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate13_pathElements(
+    QQuickPathPrivate *self,
+    const QList<QQuickPathElement *> *value) {
+  self->_pathElements = *value;
+}
+
+//  reads the data member QList<QPointF> QQuickPathPrivate::_pointCache
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_17QQuickPathPrivate11_pointCache(
+    QQuickPathPrivate *self) {
+  return &self->_pointCache;
+}
+
+//  writes the data member QList<QPointF> QQuickPathPrivate::_pointCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate11_pointCache(
+    QQuickPathPrivate *self,
+    const QList<QPointF> *value) {
+  self->_pointCache = *value;
+}
+
+//  reads the data member QStringList QQuickPathPrivate::_attributes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QQuickPathPrivate11_attributes(
+    QQuickPathPrivate *self) {
+  return &self->_attributes;
+}
+
+//  writes the data member QStringList QQuickPathPrivate::_attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate11_attributes(
+    QQuickPathPrivate *self,
+    const QList<QString> *value) {
+  self->_attributes = *value;
+}
+
+//  reads the data member QList<QQuickCurve *> QQuickPathPrivate::_pathCurves
+extern "C" Q_DECL_EXPORT
+QList<QQuickCurve *> *ritual_get_17QQuickPathPrivate11_pathCurves(
+    QQuickPathPrivate *self) {
+  return &self->_pathCurves;
+}
+
+//  writes the data member QList<QQuickCurve *>
+//      QQuickPathPrivate::_pathCurves
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate11_pathCurves(
+    QQuickPathPrivate *self,
+    const QList<QQuickCurve *> *value) {
+  self->_pathCurves = *value;
+}
+
+//  reads the data member QList<QQuickPathText *>
+//      QQuickPathPrivate::_pathTexts
+extern "C" Q_DECL_EXPORT
+QList<QQuickPathText *> *ritual_get_17QQuickPathPrivate10_pathTexts(
+    QQuickPathPrivate *self) {
+  return &self->_pathTexts;
+}
+
+//  writes the data member QList<QQuickPathText *>
+//      QQuickPathPrivate::_pathTexts
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate10_pathTexts(
+    QQuickPathPrivate *self,
+    const QList<QQuickPathText *> *value) {
+  self->_pathTexts = *value;
+}
+
+//  reads the data member QQuickCachedBezier QQuickPathPrivate::prevBez
+extern "C" Q_DECL_EXPORT
+QQuickCachedBezier *ritual_get_17QQuickPathPrivate7prevBez(
+    QQuickPathPrivate *self) {
+  return &self->prevBez;
+}
+
+//  writes the data member QQuickCachedBezier QQuickPathPrivate::prevBez
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate7prevBez(
+    QQuickPathPrivate *self,
+    const QQuickCachedBezier *value) {
+  self->prevBez = *value;
+}
+
+//  reads the data member qreal QQuickPathPrivate::pathLength
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickPathPrivate10pathLength(QQuickPathPrivate *self) {
+  return self->pathLength;
+}
+
+//  writes the data member qreal QQuickPathPrivate::pathLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate10pathLength(
+    QQuickPathPrivate *self,
+    qreal value) {
+  self->pathLength = value;
+}
+
+//  reads the data member QSizeF QQuickPathPrivate::scale
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_17QQuickPathPrivate5scale(QQuickPathPrivate *self) {
+  return &self->scale;
+}
+
+//  writes the data member QSizeF QQuickPathPrivate::scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate5scale(
+    QQuickPathPrivate *self,
+    const QSizeF *value) {
+  self->scale = *value;
+}
+
+//  reads the data member bool QQuickPathPrivate::closed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate6closed(QQuickPathPrivate *self) {
+  return self->closed;
+}
+
+//  writes the data member bool QQuickPathPrivate::closed
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate6closed(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->closed = value;
+}
+
+//  reads the data member bool QQuickPathPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate17componentComplete(
+    QQuickPathPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member bool QQuickPathPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate17componentComplete(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member bool QQuickPathPrivate::isShapePath
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate11isShapePath(QQuickPathPrivate *self) {
+  return self->isShapePath;
+}
+
+//  writes the data member bool QQuickPathPrivate::isShapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate11isShapePath(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->isShapePath = value;
+}
+
+//  reads the data member bool QQuickPathPrivate::simplify
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate8simplify(QQuickPathPrivate *self) {
+  return self->simplify;
+}
+
+//  writes the data member bool QQuickPathPrivate::simplify
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate8simplify(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->simplify = value;
+}
+
+//  reads the data member bool QQuickPathPrivate::processPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate14processPending(
+    QQuickPathPrivate *self) {
+  return self->processPending;
+}
+
+//  writes the data member bool QQuickPathPrivate::processPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate14processPending(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->processPending = value;
+}
+
+//  reads the data member bool QQuickPathPrivate::asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate12asynchronous(QQuickPathPrivate *self) {
+  return self->asynchronous;
+}
+
+//  writes the data member bool QQuickPathPrivate::asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate12asynchronous(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->asynchronous = value;
+}
+
+//  reads the data member bool QQuickPathPrivate::useCustomPath
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPathPrivate13useCustomPath(QQuickPathPrivate *self) {
+  return self->useCustomPath;
+}
+
+//  writes the data member bool QQuickPathPrivate::useCustomPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPathPrivate13useCustomPath(
+    QQuickPathPrivate *self,
+    bool value) {
+  self->useCustomPath = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

@@ -354,3 +354,160 @@ void ritual_ZN18qdesigner_internal24QDesignerPromotionDialog20slotEditSignalsSlo
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Mode
+//      qdesigner_internal::QDesignerPromotionDialog::m_mode
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::QDesignerPromotionDialog::Mode ritual_get_18qdesigner_internal24QDesignerPromotionDialog6m_mode(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_mode;
+}
+
+//  reads the data member const QString
+//      qdesigner_internal::QDesignerPromotionDialog::m_promotableWidgetClass
+//      Name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal24QDesignerPromotionDialog27m_promotableWidgetClassName(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return new QString(self->m_promotableWidgetClassName);
+}
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QDesignerPromotionDialog::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal24QDesignerPromotionDialog6m_core(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QDesignerPromotionDialog::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog6m_core(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}
+
+//  reads the data member QString *
+//      qdesigner_internal::QDesignerPromotionDialog::m_promoteTo
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_promoteTo(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_promoteTo;
+}
+
+//  writes the data member QString *
+//      qdesigner_internal::QDesignerPromotionDialog::m_promoteTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_promoteTo(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    QString *value) {
+  self->m_promoteTo = value;
+}
+
+//  reads the data member QDesignerPromotionInterface *
+//      qdesigner_internal::QDesignerPromotionDialog::m_promotion
+extern "C" Q_DECL_EXPORT
+QDesignerPromotionInterface *ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_promotion(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_promotion;
+}
+
+//  writes the data member QDesignerPromotionInterface *
+//      qdesigner_internal::QDesignerPromotionDialog::m_promotion
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_promotion(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    QDesignerPromotionInterface *value) {
+  self->m_promotion = value;
+}
+
+//  reads the data member PromotionModel *
+//      qdesigner_internal::QDesignerPromotionDialog::m_model
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionModel *ritual_get_18qdesigner_internal24QDesignerPromotionDialog7m_model(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_model;
+}
+
+//  writes the data member PromotionModel *
+//      qdesigner_internal::QDesignerPromotionDialog::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog7m_model(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    qdesigner_internal::PromotionModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QTreeView *
+//      qdesigner_internal::QDesignerPromotionDialog::m_treeView
+extern "C" Q_DECL_EXPORT
+QTreeView *ritual_get_18qdesigner_internal24QDesignerPromotionDialog10m_treeView(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_treeView;
+}
+
+//  writes the data member QTreeView *
+//      qdesigner_internal::QDesignerPromotionDialog::m_treeView
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog10m_treeView(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    QTreeView *value) {
+  self->m_treeView = value;
+}
+
+//  reads the data member QDialogButtonBox *
+//      qdesigner_internal::QDesignerPromotionDialog::m_buttonBox
+extern "C" Q_DECL_EXPORT
+QDialogButtonBox *ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_buttonBox(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_buttonBox;
+}
+
+//  writes the data member QDialogButtonBox *
+//      qdesigner_internal::QDesignerPromotionDialog::m_buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_buttonBox(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    QDialogButtonBox *value) {
+  self->m_buttonBox = value;
+}
+
+//  reads the data member QPushButton *
+//      qdesigner_internal::QDesignerPromotionDialog::m_removeButton
+extern "C" Q_DECL_EXPORT
+QPushButton *ritual_get_18qdesigner_internal24QDesignerPromotionDialog14m_removeButton(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return self->m_removeButton;
+}
+
+//  writes the data member QPushButton *
+//      qdesigner_internal::QDesignerPromotionDialog::m_removeButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog14m_removeButton(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    QPushButton *value) {
+  self->m_removeButton = value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::QDesignerPromotionDialog::m_lastSelectedBaseClass
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal24QDesignerPromotionDialog23m_lastSelectedBaseClass(
+    qdesigner_internal::QDesignerPromotionDialog *self) {
+  return new QString(self->m_lastSelectedBaseClass);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::QDesignerPromotionDialog::m_lastSelectedBaseClass
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal24QDesignerPromotionDialog23m_lastSelectedBaseClass(
+    qdesigner_internal::QDesignerPromotionDialog *self,
+    const QString *value) {
+  self->m_lastSelectedBaseClass = *value;
+}

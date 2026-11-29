@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -58,6 +60,8 @@ class QLottieEllipse(QLottieShape):
   call so far, 10 names in all: 'clone', 'updateProperties', 'render',
   'parse', 'acceptsTrim', 'position', 'size', 'isAnimated', 'fallbackPath',
   'positionProperty'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QLottieEllipse that Python can read are
+  attributes, 1 in all: 'm_position'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +121,32 @@ class QLottieEllipse(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieEllipse, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_position = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QLottieSpatialProperty:
+    """
+    Reads Qt's data member 'QLottieSpatialProperty
+    QLottieEllipse::m_position' in place: what it gives stands for the member
+    itself, and a change made through it changes this QLottieEllipse. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QLottieSpatialProperty
+    #      QLottieEllipse::m_position
+    address = self.uglySide.call('ritual_get_14QLottieEllipse10m_position')
+    from . import QLottieSpatialProperty
+    return QLottieSpatialProperty._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -248,6 +272,22 @@ class QLottieEllipse(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_position.SET
+  def _setM_position(self, value: QLottieSpatialProperty) -> None:
+    """
+    Writes Qt's data member 'QLottieSpatialProperty
+    QLottieEllipse::m_position'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLottieSpatialProperty
+    if not isinstance(value, QLottieSpatialProperty):
+      raise TypeException('m_position', value, QLottieSpatialProperty)
+    #  writes the data member QLottieSpatialProperty
+    #      QLottieEllipse::m_position
+    self.uglySide.call(
+        'ritual_set_14QLottieEllipse10m_position', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +295,18 @@ class QLottieEllipse(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieEllipse:
+    """
+    Gives a new QLottieEllipse made by Qt's copy constructor: a C++
+    QLottieEllipse of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieEllipse(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieEllipse:
+    """As '__copy__': C++ copies a QLottieEllipse whole."""
+    return QLottieEllipse(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

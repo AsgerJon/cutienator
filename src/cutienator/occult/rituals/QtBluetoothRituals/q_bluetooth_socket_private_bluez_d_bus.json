@@ -31,6 +31,42 @@
     ],
     "ritual_ZNK32QBluetoothSocketPrivateBluezDBus12bytesToWriteEv": [
       "long long", "address"
+    ],
+    "ritual_get_32QBluetoothSocketPrivateBluezDBus14profileManager": [
+      "address", "address"
+    ],
+    "ritual_set_32QBluetoothSocketPrivateBluezDBus14profileManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QBluetoothSocketPrivateBluezDBus14profileContext": [
+      "address", "address"
+    ],
+    "ritual_set_32QBluetoothSocketPrivateBluezDBus14profileContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QBluetoothSocketPrivateBluezDBus16remoteDevicePath": [
+      "text", "address"
+    ],
+    "ritual_set_32QBluetoothSocketPrivateBluezDBus16remoteDevicePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_32QBluetoothSocketPrivateBluezDBus11profileUuid": [
+      "text", "address"
+    ],
+    "ritual_set_32QBluetoothSocketPrivateBluezDBus11profileUuid": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_32QBluetoothSocketPrivateBluezDBus11profilePath": [
+      "text", "address"
+    ],
+    "ritual_set_32QBluetoothSocketPrivateBluezDBus11profilePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_32QBluetoothSocketPrivateBluezDBus11localSocket": [
+      "address", "address"
+    ],
+    "ritual_set_32QBluetoothSocketPrivateBluezDBus11localSocket": [
+      "nothing", "address", "address"
     ]
   }
 }

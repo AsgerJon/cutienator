@@ -66,3 +66,67 @@ bool ritual_ZNK34QOAuthUriSchemeReplyHandlerPrivate19hasValidRedirectUrlEv(
 }
 
 #endif  // QT_CONFIG(urischeme_replyhandler)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(urischeme_replyhandler)
+#include <QtCore/qurl.h>
+
+//  QOAuthUriSchemeReplyHandlerPrivate::QOAuthUriSchemeReplyHandlerPrivate()
+extern "C" Q_DECL_EXPORT
+QOAuthUriSchemeReplyHandlerPrivate *ritual_ZN34QOAuthUriSchemeReplyHandlerPrivateC1Ev() {
+  return new QOAuthUriSchemeReplyHandlerPrivate();
+}
+
+//  reads the data member QUrl
+//      QOAuthUriSchemeReplyHandlerPrivate::redirectUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_34QOAuthUriSchemeReplyHandlerPrivate11redirectUrl(
+    QOAuthUriSchemeReplyHandlerPrivate *self) {
+  return &self->redirectUrl;
+}
+
+//  writes the data member QUrl
+//      QOAuthUriSchemeReplyHandlerPrivate::redirectUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QOAuthUriSchemeReplyHandlerPrivate11redirectUrl(
+    QOAuthUriSchemeReplyHandlerPrivate *self,
+    const QUrl *value) {
+  self->redirectUrl = *value;
+}
+
+//  reads the data member bool
+//      QOAuthUriSchemeReplyHandlerPrivate::forwardUnhandledUrls
+extern "C" Q_DECL_EXPORT
+bool ritual_get_34QOAuthUriSchemeReplyHandlerPrivate20forwardUnhandledUrls(
+    QOAuthUriSchemeReplyHandlerPrivate *self) {
+  return self->forwardUnhandledUrls;
+}
+
+//  writes the data member bool
+//      QOAuthUriSchemeReplyHandlerPrivate::forwardUnhandledUrls
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QOAuthUriSchemeReplyHandlerPrivate20forwardUnhandledUrls(
+    QOAuthUriSchemeReplyHandlerPrivate *self,
+    bool value) {
+  self->forwardUnhandledUrls = value;
+}
+
+//  reads the data member bool QOAuthUriSchemeReplyHandlerPrivate::listening
+extern "C" Q_DECL_EXPORT
+bool ritual_get_34QOAuthUriSchemeReplyHandlerPrivate9listening(
+    QOAuthUriSchemeReplyHandlerPrivate *self) {
+  return self->listening;
+}
+
+//  writes the data member bool QOAuthUriSchemeReplyHandlerPrivate::listening
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QOAuthUriSchemeReplyHandlerPrivate9listening(
+    QOAuthUriSchemeReplyHandlerPrivate *self,
+    bool value) {
+  self->listening = value;
+}
+
+#endif  // QT_CONFIG(urischeme_replyhandler)

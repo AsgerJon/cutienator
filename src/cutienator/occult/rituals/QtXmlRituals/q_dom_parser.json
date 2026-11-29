@@ -10,6 +10,11 @@
       "address", "address", "address", "int"
     ],
     "ritual_ZNK10QDomParser6resultEv": ["address", "address"],
-    "ritual_ZN10QDomParserD1Ev": ["nothing", "address"]
+    "ritual_ZN10QDomParserD1Ev": ["nothing", "address"],
+    "ritual_ZN10QDomParserC1ERKS_": ["address", "address"],
+    "ritual_get_10QDomParser6reader": ["address", "address"],
+    "ritual_set_10QDomParser6reader": ["nothing", "address", "address"],
+    "ritual_get_10QDomParser10domBuilder": ["address", "address"],
+    "ritual_set_10QDomParser10domBuilder": ["nothing", "address", "address"]
   }
 }

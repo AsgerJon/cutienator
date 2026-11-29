@@ -18,7 +18,7 @@ from ..QtCore import QList, QObject, QStringList
 from . import QAbstractSeries, QPieSlice
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from ..QtCharts import QPieSeriesPrivate
@@ -45,21 +45,22 @@ class QPieSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QPieSeries that has a ritual and that Python can
-  call so far, 58 names in all: 'metaObject', 'tr', 'type', 'append',
+  call so far, 61 names in all: 'metaObject', 'tr', 'type', 'append',
   'insert', 'remove', 'clear', 'at', 'find', 'replace', 'removeMultiple',
   'take', '__lshift__', 'slices', 'count', 'isEmpty', 'sum',
   'setHorizontalPosition', 'horizontalPosition', 'setVerticalPosition',
   'verticalPosition', 'setPieSize', 'pieSize', 'setStartAngle', 'startAngle',
   'setEndAngle', 'endAngle', 'setHoleSize', 'holeSize', 'setLabelsVisible',
   'setLabelsPosition', 'angleSpanVisibleLimit', 'setAngleSpanVisibleLimit',
-  'angleSpanLabelVisibility', 'setAngleSpanLabelVisibility', 'sliceLabels',
-  'setSliceLabels', 'handleSliceChange', 'componentComplete', 'added',
-  'removed', 'replaced', 'countChanged', 'sumChanged', 'pieSizeChanged',
-  'startAngleChanged', 'endAngleChanged', 'horizontalPositionChanged',
-  'verticalPositionChanged', 'holeSizeChanged', 'clicked', 'doubleClicked',
-  'pressed', 'released', 'angleSpanVisibleLimitChanged',
-  'angleSpanLabelVisibilityChanged', 'sliceLabelsChanged', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'angleSpanLabelVisibility', 'setAngleSpanLabelVisibility', 'sliceData',
+  'setSliceData', 'sliceLabels', 'setSliceLabels', 'handleSliceChange',
+  'componentComplete', 'added', 'removed', 'replaced', 'countChanged',
+  'sumChanged', 'pieSizeChanged', 'startAngleChanged', 'endAngleChanged',
+  'horizontalPositionChanged', 'verticalPositionChanged', 'holeSizeChanged',
+  'clicked', 'doubleClicked', 'pressed', 'released',
+  'angleSpanVisibleLimitChanged', 'angleSpanLabelVisibilityChanged',
+  'sliceDataChanged', 'sliceLabelsChanged', 'd_func'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,12 +71,6 @@ class QPieSeries(QAbstractSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSeries::~QPieSeries()': the destructor: Python never removes a
     C++ QPieSeries.
-  - Qt's 'QList<qreal> QPieSeries::sliceData() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'void QPieSeries::setSliceData(const QList<qreal> &newSliceData)':
-    names 'QList<qreal>', which has no cute class yet.
-  - Qt's 'void QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)':
-    names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QPieSeriesPrivate *QPieSeries::d_func() const': takes in
     Python what 'QPieSeriesPrivate *QPieSeries::d_func()' takes.
 
@@ -97,9 +92,6 @@ class QPieSeries(QAbstractSeries):
   - Qt tells when it has removed the C++ QPieSeries. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QPieSeries that has no cute function yet,
-    'setSliceData', 'sliceData', 'sliceDataChanged', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPieSeries, each a class in here as in C++,
@@ -364,6 +356,22 @@ class QPieSeries(QAbstractSeries):
         'ritual_ZNK10QPieSeries24angleSpanLabelVisibilityEv',
     ))
 
+  def sliceData(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QPieSeries::sliceData() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#sliceData
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QPieSeries::sliceData() const
+    address = self.uglySide.call('ritual_ZNK10QPieSeries9sliceDataEv')
+    return QList[float]._cuteOwning(address)
+
   def sliceLabels(self) -> QStringList:
     """
     Calls Qt's 'const QStringList &QPieSeries::sliceLabels() const'.
@@ -574,6 +582,28 @@ class QPieSeries(QAbstractSeries):
         'ritual_ZN10QPieSeries27setAngleSpanLabelVisibilityENS_15LabelVisib'
         'ilityE',
         newAngleSpanVisibleMode.value,
+    )
+
+  @overload(QList[float])
+  def setSliceData(self, newSliceData: QList[float]) -> None:
+    """
+    Calls Qt's 'void QPieSeries::setSliceData(const QList<qreal>
+    &newSliceData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#setSliceData
+
+    Parameters
+    ----------
+
+    newSliceData : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPieSeries::setSliceData(const QList<qreal> &newSliceData)
+    self.uglySide.call(
+        'ritual_ZN10QPieSeries12setSliceDataERK5QListIdE',
+        self._valueOf(newSliceData),
     )
 
   @overload(QStringList)
@@ -1312,6 +1342,28 @@ class QPieSeries(QAbstractSeries):
         visibility.value,
     )
 
+  @overload(QList[float])
+  def sliceDataChanged(self, sliceData: QList[float]) -> None:
+    """
+    Calls Qt's 'void QPieSeries::sliceDataChanged(const QList<qreal>
+    &sliceData)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpieseries.html#sliceDataChanged
+
+    Parameters
+    ----------
+
+    sliceData : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)
+    self.uglySide.call(
+        'ritual_ZN10QPieSeries16sliceDataChangedERK5QListIdE',
+        self._valueOf(sliceData),
+    )
+
   @overload(QStringList)
   def sliceLabelsChanged(self, sliceLabels: QStringList) -> None:
     """
@@ -1351,36 +1403,3 @@ class QPieSeries(QAbstractSeries):
     address = self.uglySide.call('ritual_ZN10QPieSeries6d_funcEv')
     from ..QtCharts import QPieSeriesPrivate
     return QPieSeriesPrivate._cuteAt(address)
-
-  @staticmethod
-  def setSliceData(*__, **_) -> Never:
-    """
-    Qt's 'void QPieSeries::setSliceData(const QList<qreal> &newSliceData)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPieSeries.setSliceData' has no cute function yet. Qt's 'void "
-        "QPieSeries::setSliceData(const QList<qreal> &newSliceData)': names "
-        "'QList<qreal>', which has no cute class yet.")
-
-  @staticmethod
-  def sliceData(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QPieSeries::sliceData() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPieSeries.sliceData' has no cute function yet. Qt's "
-        "'QList<qreal> QPieSeries::sliceData() const': gives a type Python "
-        "has no way to take yet.")
-
-  @staticmethod
-  def sliceDataChanged(*__, **_) -> Never:
-    """
-    Qt's 'void QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)':
-    names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPieSeries.sliceDataChanged' has no cute function yet. Qt's 'void "
-        "QPieSeries::sliceDataChanged(const QList<qreal> &sliceData)': "
-        "names 'QList<qreal>', which has no cute class yet.")

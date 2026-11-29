@@ -79,3 +79,250 @@ QV4::Compiler::Context *ritual_ZN3QV48Compiler6Module10newContextEPN6QQmlJS3AST4
     QV4::Compiler::ContextType compilationMode) {
   return self->newContext(node, parent, compilationMode);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qdatetime.h>
+#include <QtCore/qlist.h>
+
+//  QV4::Compiler::Module::Module(const QV4::Compiler::Module &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Module *ritual_ZN3QV48Compiler6ModuleC1ERKS1_(
+    const QV4::Compiler::Module *other) {
+  return new QV4::Compiler::Module(*other);
+}
+
+//  reads the data member QList<Context *> QV4::Compiler::Module::functions
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::Context *> *ritual_get_3QV48Compiler6Module9functions(
+    QV4::Compiler::Module *self) {
+  return &self->functions;
+}
+
+//  writes the data member QList<Context *> QV4::Compiler::Module::functions
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module9functions(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::Context *> *value) {
+  self->functions = *value;
+}
+
+//  reads the data member QList<Context *> QV4::Compiler::Module::blocks
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::Context *> *ritual_get_3QV48Compiler6Module6blocks(
+    QV4::Compiler::Module *self) {
+  return &self->blocks;
+}
+
+//  writes the data member QList<Context *> QV4::Compiler::Module::blocks
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module6blocks(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::Context *> *value) {
+  self->blocks = *value;
+}
+
+//  reads the data member QList<Class> QV4::Compiler::Module::classes
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::Class> *ritual_get_3QV48Compiler6Module7classes(
+    QV4::Compiler::Module *self) {
+  return &self->classes;
+}
+
+//  writes the data member QList<Class> QV4::Compiler::Module::classes
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module7classes(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::Class> *value) {
+  self->classes = *value;
+}
+
+//  reads the data member QList<TemplateObject>
+//      QV4::Compiler::Module::templateObjects
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::TemplateObject> *ritual_get_3QV48Compiler6Module15templateObjects(
+    QV4::Compiler::Module *self) {
+  return &self->templateObjects;
+}
+
+//  writes the data member QList<TemplateObject>
+//      QV4::Compiler::Module::templateObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module15templateObjects(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::TemplateObject> *value) {
+  self->templateObjects = *value;
+}
+
+//  reads the data member Context * QV4::Compiler::Module::rootContext
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context *ritual_get_3QV48Compiler6Module11rootContext(
+    QV4::Compiler::Module *self) {
+  return self->rootContext;
+}
+
+//  writes the data member Context * QV4::Compiler::Module::rootContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module11rootContext(
+    QV4::Compiler::Module *self,
+    QV4::Compiler::Context *value) {
+  self->rootContext = value;
+}
+
+//  reads the data member QString QV4::Compiler::Module::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV48Compiler6Module8fileName(
+    QV4::Compiler::Module *self) {
+  return new QString(self->fileName);
+}
+
+//  writes the data member QString QV4::Compiler::Module::fileName
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module8fileName(
+    QV4::Compiler::Module *self,
+    const QString *value) {
+  self->fileName = *value;
+}
+
+//  reads the data member QString QV4::Compiler::Module::finalUrl
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV48Compiler6Module8finalUrl(
+    QV4::Compiler::Module *self) {
+  return new QString(self->finalUrl);
+}
+
+//  writes the data member QString QV4::Compiler::Module::finalUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module8finalUrl(
+    QV4::Compiler::Module *self,
+    const QString *value) {
+  self->finalUrl = *value;
+}
+
+//  reads the data member QDateTime QV4::Compiler::Module::sourceTimeStamp
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_3QV48Compiler6Module15sourceTimeStamp(
+    QV4::Compiler::Module *self) {
+  return &self->sourceTimeStamp;
+}
+
+//  writes the data member QDateTime QV4::Compiler::Module::sourceTimeStamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module15sourceTimeStamp(
+    QV4::Compiler::Module *self,
+    const QDateTime *value) {
+  self->sourceTimeStamp = *value;
+}
+
+//  reads the data member uint QV4::Compiler::Module::unitFlags
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV48Compiler6Module9unitFlags(QV4::Compiler::Module *self) {
+  return self->unitFlags;
+}
+
+//  writes the data member uint QV4::Compiler::Module::unitFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module9unitFlags(
+    QV4::Compiler::Module *self,
+    uint value) {
+  self->unitFlags = value;
+}
+
+//  reads the data member bool QV4::Compiler::Module::debugMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler6Module9debugMode(QV4::Compiler::Module *self) {
+  return self->debugMode;
+}
+
+//  writes the data member bool QV4::Compiler::Module::debugMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module9debugMode(
+    QV4::Compiler::Module *self,
+    bool value) {
+  self->debugMode = value;
+}
+
+//  reads the data member QList<ExportEntry>
+//      QV4::Compiler::Module::localExportEntries
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::ExportEntry> *ritual_get_3QV48Compiler6Module18localExportEntries(
+    QV4::Compiler::Module *self) {
+  return &self->localExportEntries;
+}
+
+//  writes the data member QList<ExportEntry>
+//      QV4::Compiler::Module::localExportEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module18localExportEntries(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::ExportEntry> *value) {
+  self->localExportEntries = *value;
+}
+
+//  reads the data member QList<ExportEntry>
+//      QV4::Compiler::Module::indirectExportEntries
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::ExportEntry> *ritual_get_3QV48Compiler6Module21indirectExportEntries(
+    QV4::Compiler::Module *self) {
+  return &self->indirectExportEntries;
+}
+
+//  writes the data member QList<ExportEntry>
+//      QV4::Compiler::Module::indirectExportEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module21indirectExportEntries(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::ExportEntry> *value) {
+  self->indirectExportEntries = *value;
+}
+
+//  reads the data member QList<ExportEntry>
+//      QV4::Compiler::Module::starExportEntries
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::ExportEntry> *ritual_get_3QV48Compiler6Module17starExportEntries(
+    QV4::Compiler::Module *self) {
+  return &self->starExportEntries;
+}
+
+//  writes the data member QList<ExportEntry>
+//      QV4::Compiler::Module::starExportEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module17starExportEntries(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::ExportEntry> *value) {
+  self->starExportEntries = *value;
+}
+
+//  reads the data member QList<ImportEntry>
+//      QV4::Compiler::Module::importEntries
+extern "C" Q_DECL_EXPORT
+QList<QV4::Compiler::ImportEntry> *ritual_get_3QV48Compiler6Module13importEntries(
+    QV4::Compiler::Module *self) {
+  return &self->importEntries;
+}
+
+//  writes the data member QList<ImportEntry>
+//      QV4::Compiler::Module::importEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module13importEntries(
+    QV4::Compiler::Module *self,
+    const QList<QV4::Compiler::ImportEntry> *value) {
+  self->importEntries = *value;
+}
+
+//  reads the data member QStringList QV4::Compiler::Module::moduleRequests
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_3QV48Compiler6Module14moduleRequests(
+    QV4::Compiler::Module *self) {
+  return &self->moduleRequests;
+}
+
+//  writes the data member QStringList QV4::Compiler::Module::moduleRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler6Module14moduleRequests(
+    QV4::Compiler::Module *self,
+    const QList<QString> *value) {
+  self->moduleRequests = *value;
+}

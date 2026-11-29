@@ -49,6 +49,10 @@
     "ritual_own_ZN25QQuickPlatformColorDialog4showE6QFlagsIN2Qt10WindowTypeEENS1_14WindowModalityEP7QWindow": [
       "bool", "address", "int", "int", "address"
     ],
-    "ritual_own_ZN25QQuickPlatformColorDialog4hideEv": ["nothing", "address"]
+    "ritual_own_ZN25QQuickPlatformColorDialog4hideEv": ["nothing", "address"],
+    "ritual_get_25QQuickPlatformColorDialog8m_dialog": ["address", "address"],
+    "ritual_set_25QQuickPlatformColorDialog8m_dialog": [
+      "nothing", "address", "address"
+    ]
   }
 }

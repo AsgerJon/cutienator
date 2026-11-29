@@ -196,6 +196,18 @@ class QOpcUaX509DistinguishedName(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaX509DistinguishedName:
+    """
+    Gives a new QOpcUaX509DistinguishedName made by Qt's copy constructor: a
+    C++ QOpcUaX509DistinguishedName of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QOpcUaX509DistinguishedName(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaX509DistinguishedName:
+    """As '__copy__': C++ copies a QOpcUaX509DistinguishedName whole."""
+    return QOpcUaX509DistinguishedName(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaX509DistinguishedName) -> bool:
     """

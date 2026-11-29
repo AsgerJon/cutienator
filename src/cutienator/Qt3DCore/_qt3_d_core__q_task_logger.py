@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,9 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QTaskLogger that has a ritual and that
   Python can call so far, 2 names in all: 'end', 'restart'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  Qt3DCore::QTaskLogger that Python can read are attributes, 3 in all:
+  'm_service', 'm_stats', 'm_type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +104,14 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QTaskLogger, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_service = Field()
+  m_stats = Field()
+  m_type = Field()
 
   #  Virtual Variables
 
@@ -106,9 +119,100 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_service.GET
+  def _getM_service(self) -> Optional[Qt3DCore.QSystemInformationService]:
+    """
+    Reads Qt's data member 'Qt3DCore::QSystemInformationService *
+    Qt3DCore::QTaskLogger::m_service'.
+    """
+    #  reads the data member QSystemInformationService *
+    #      Qt3DCore::QTaskLogger::m_service
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore11QTaskLogger9m_service',
+    )
+    return Qt3DCore.QSystemInformationService._cuteAt(address)
+
+  @m_stats.GET
+  def _getM_stats(
+      self,
+  ) -> Qt3DCore.QSystemInformationServicePrivate.JobRunStats:
+    """
+    Reads Qt's data member
+    'Qt3DCore::QSystemInformationServicePrivate::JobRunStats
+    Qt3DCore::QTaskLogger::m_stats' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Qt3DCore::QTaskLogger. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSystemInformationServicePrivate::JobRunStats
+    #      Qt3DCore::QTaskLogger::m_stats
+    address = self.uglySide.call('ritual_get_8Qt3DCore11QTaskLogger7m_stats')
+    return Qt3DCore.QSystemInformationServicePrivate.JobRunStats._cuteInside(address, self)
+
+  @m_type.GET
+  def _getM_type(self) -> Type:
+    """
+    Reads Qt's data member 'Qt3DCore::QTaskLogger::Type
+    Qt3DCore::QTaskLogger::m_type'.
+    """
+    #  reads the data member Type Qt3DCore::QTaskLogger::m_type
+    return QTaskLogger.Type(self.uglySide.call(
+        'ritual_get_8Qt3DCore11QTaskLogger6m_type',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_service.SET
+  def _setM_service(self, value: Qt3DCore.QSystemInformationService) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QSystemInformationService *
+    Qt3DCore::QTaskLogger::m_service'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QSystemInformationService, NoneType)):
+      raise TypeException(
+          'm_service', value, Qt3DCore.QSystemInformationService, NoneType)
+    #  writes the data member QSystemInformationService *
+    #      Qt3DCore::QTaskLogger::m_service
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore11QTaskLogger9m_service',
+        self._addressOf(value),
+    )
+
+  @m_stats.SET
+  def _setM_stats(
+      self,
+      value: Qt3DCore.QSystemInformationServicePrivate.JobRunStats,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DCore::QSystemInformationServicePrivate::JobRunStats
+    Qt3DCore::QTaskLogger::m_stats'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QSystemInformationServicePrivate.JobRunStats):
+      raise TypeException(
+          'm_stats', value, Qt3DCore.QSystemInformationServicePrivate.JobRunStats)
+    #  writes the data member QSystemInformationServicePrivate::JobRunStats
+    #      Qt3DCore::QTaskLogger::m_stats
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore11QTaskLogger7m_stats', self._valueOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: Type) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QTaskLogger::Type
+    Qt3DCore::QTaskLogger::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTaskLogger.Type):
+      raise TypeException('m_type', value, QTaskLogger.Type)
+    #  writes the data member Type Qt3DCore::QTaskLogger::m_type
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore11QTaskLogger6m_type', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +221,18 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTaskLogger:
+    """
+    Gives a new Qt3DCore::QTaskLogger made by Qt's copy constructor: a C++
+    Qt3DCore::QTaskLogger of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QTaskLogger(self)
+
+  def __deepcopy__(self, memo: dict) -> QTaskLogger:
+    """As '__copy__': C++ copies a Qt3DCore::QTaskLogger whole."""
+    return QTaskLogger(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +322,27 @@ class QTaskLogger(CuteMixin, metaclass=MetaCute):
         'ritual_ZN8Qt3DCore11QTaskLoggerC1EPNS_25QSystemInformationServiceE'
         'jjNS0_4TypeE',
         self._addressOf(service), jobType, instance, type.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTaskLogger) -> None:
+    """
+    Notes what was given, for Qt's 'Qt3DCore::QTaskLogger::QTaskLogger(const
+    Qt3DCore::QTaskLogger &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qtasklogger.html#QTaskLogger
+
+    Parameters
+    ----------
+
+    other : QTaskLogger
+      Passed on as a value: Qt reads the C++ Qt3DCore::QTaskLogger, which
+      stays Python's own.
+    """
+    #  Qt3DCore::QTaskLogger::QTaskLogger(const Qt3DCore::QTaskLogger &other)
+    self._noteCreation(QTaskLogger, lambda: Rituals.call(
+        'ritual_ZN8Qt3DCore11QTaskLoggerC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

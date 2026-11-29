@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,7 +61,12 @@ class QSSGRenderCamera(QSSGRenderNode):
   'computeCustomFrustum', 'calculateViewProjectionMatrix',
   'calculateViewProjectionWithoutTranslation', 'unproject', 'isDirty',
   'markDirty', 'clearDirty', 'getLevelOfDetailMultiplier', 'getDpr'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRenderCamera that Python can read are attributes, 12 in all:
+  'clipPlanes', 'fov', 'customFrustum', 'magnification', 'projection',
+  'levelOfDetailPixelThreshold', 'layerMask', 'enableFrustumClipping',
+  'frustumScale', 'previousInViewport', 'dpr', 'cameraDirtyFlags'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -117,7 +124,7 @@ class QSSGRenderCamera(QSSGRenderNode):
 
     Every function of Qt's QSSGRenderCamera::ClipPlanes that has a ritual and
     that Python can call so far, 4 names in all: 'clipNear', 'clipFar',
-    'setClipNear', 'setClipFar'. It can be made from Python, in 2 ways; see
+    'setClipNear', 'setClipFar'. It can be made from Python, in 3 ways; see
     '__init__'.
 
     What has a ritual and is left out, and why
@@ -244,6 +251,18 @@ class QSSGRenderCamera(QSSGRenderNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ClipPlanes:
+      """
+      Gives a new QSSGRenderCamera::ClipPlanes made by Qt's copy constructor:
+      a C++ QSSGRenderCamera::ClipPlanes of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSSGRenderCamera.ClipPlanes(self)
+
+    def __deepcopy__(self, memo: dict) -> ClipPlanes:
+      """As '__copy__': C++ copies a QSSGRenderCamera::ClipPlanes whole."""
+      return QSSGRenderCamera.ClipPlanes(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,6 +306,31 @@ class QSSGRenderCamera(QSSGRenderNode):
           'ritual_ZN16QSSGRenderCamera10ClipPlanesC1Eff', n, f,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderCamera.ClipPlanes) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderCamera::ClipPlanes::ClipPlanes(const
+      QSSGRenderCamera::ClipPlanes &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercamera-clipplanes.html#ClipPlanes
+
+      Parameters
+      ----------
+
+      other : QSSGRenderCamera.ClipPlanes
+        Passed on as a value: Qt reads the C++ QSSGRenderCamera::ClipPlanes,
+        which stays Python's own.
+      """
+      #  QSSGRenderCamera::ClipPlanes::ClipPlanes(const
+      #      QSSGRenderCamera::ClipPlanes &other)
+      self._noteCreation(QSSGRenderCamera.ClipPlanes, lambda: Rituals.call(
+          'ritual_ZN16QSSGRenderCamera10ClipPlanesC1ERKS0_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,8 +364,10 @@ class QSSGRenderCamera(QSSGRenderNode):
     What exists
     -----------
 
-    No function of Qt's QSSGRenderCamera::Frustum yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QSSGRenderCamera::Frustum yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGRenderCamera::Frustum that Python can read are attributes, 4 in all:
+    'top', 'bottom', 'left', 'right'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -366,6 +412,16 @@ class QSSGRenderCamera(QSSGRenderNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGRenderCamera::Frustum, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    top = Field()
+    bottom = Field()
+    left = Field()
+    right = Field()
 
     #  Virtual Variables
 
@@ -373,9 +429,93 @@ class QSSGRenderCamera(QSSGRenderNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @top.GET
+    def _getTop(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGRenderCamera::Frustum::top'.
+      """
+      #  reads the data member float QSSGRenderCamera::Frustum::top
+      return self.uglySide.call('ritual_get_16QSSGRenderCamera7Frustum3top')
+
+    @bottom.GET
+    def _getBottom(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGRenderCamera::Frustum::bottom'.
+      """
+      #  reads the data member float QSSGRenderCamera::Frustum::bottom
+      return self.uglySide.call(
+          'ritual_get_16QSSGRenderCamera7Frustum6bottom',
+      )
+
+    @left.GET
+    def _getLeft(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGRenderCamera::Frustum::left'.
+      """
+      #  reads the data member float QSSGRenderCamera::Frustum::left
+      return self.uglySide.call('ritual_get_16QSSGRenderCamera7Frustum4left')
+
+    @right.GET
+    def _getRight(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGRenderCamera::Frustum::right'.
+      """
+      #  reads the data member float QSSGRenderCamera::Frustum::right
+      return self.uglySide.call(
+          'ritual_get_16QSSGRenderCamera7Frustum5right',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @top.SET
+    def _setTop(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGRenderCamera::Frustum::top'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('top', value, int, float)
+      #  writes the data member float QSSGRenderCamera::Frustum::top
+      self.uglySide.call('ritual_set_16QSSGRenderCamera7Frustum3top', value)
+
+    @bottom.SET
+    def _setBottom(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGRenderCamera::Frustum::bottom'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('bottom', value, int, float)
+      #  writes the data member float QSSGRenderCamera::Frustum::bottom
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderCamera7Frustum6bottom', value,
+      )
+
+    @left.SET
+    def _setLeft(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGRenderCamera::Frustum::left'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('left', value, int, float)
+      #  writes the data member float QSSGRenderCamera::Frustum::left
+      self.uglySide.call('ritual_set_16QSSGRenderCamera7Frustum4left', value)
+
+    @right.SET
+    def _setRight(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGRenderCamera::Frustum::right'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('right', value, int, float)
+      #  writes the data member float QSSGRenderCamera::Frustum::right
+      self.uglySide.call(
+          'ritual_set_16QSSGRenderCamera7Frustum5right', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -385,9 +525,59 @@ class QSSGRenderCamera(QSSGRenderNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Frustum:
+      """
+      Gives a new QSSGRenderCamera::Frustum made by Qt's copy constructor: a
+      C++ QSSGRenderCamera::Frustum of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QSSGRenderCamera.Frustum(self)
+
+    def __deepcopy__(self, memo: dict) -> Frustum:
+      """As '__copy__': C++ copies a QSSGRenderCamera::Frustum whole."""
+      return QSSGRenderCamera.Frustum(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGRenderCamera::Frustum::Frustum()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercamera-frustum.html#Frustum
+      """
+      #  QSSGRenderCamera::Frustum::Frustum()
+      self._noteCreation(QSSGRenderCamera.Frustum, lambda: Rituals.call(
+          'ritual_ZN16QSSGRenderCamera7FrustumC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderCamera.Frustum) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderCamera::Frustum::Frustum(const QSSGRenderCamera::Frustum
+      &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercamera-frustum.html#Frustum
+
+      Parameters
+      ----------
+
+      other : QSSGRenderCamera.Frustum
+        Passed on as a value: Qt reads the C++ QSSGRenderCamera::Frustum,
+        which stays Python's own.
+      """
+      #  QSSGRenderCamera::Frustum::Frustum(const QSSGRenderCamera::Frustum
+      #      &other)
+      self._noteCreation(QSSGRenderCamera.Frustum, lambda: Rituals.call(
+          'ritual_ZN16QSSGRenderCamera7FrustumC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -429,7 +619,7 @@ class QSSGRenderCamera(QSSGRenderNode):
     Every function of Qt's QSSGRenderCamera::Magnification that has a ritual
     and that Python can call so far, 4 names in all: 'horizontal',
     'vertical', 'setHorizontal', 'setVertical'. It can be made from Python,
-    in 2 ways; see '__init__'.
+    in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -558,6 +748,18 @@ class QSSGRenderCamera(QSSGRenderNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Magnification:
+      """
+      Gives a new QSSGRenderCamera::Magnification made by Qt's copy
+      constructor: a C++ QSSGRenderCamera::Magnification of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSSGRenderCamera.Magnification(self)
+
+    def __deepcopy__(self, memo: dict) -> Magnification:
+      """As '__copy__': C++ copies a QSSGRenderCamera::Magnification whole."""
+      return QSSGRenderCamera.Magnification(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -601,6 +803,32 @@ class QSSGRenderCamera(QSSGRenderNode):
       self._noteCreation(
           QSSGRenderCamera.Magnification, lambda: Rituals.call(
               'ritual_ZN16QSSGRenderCamera13MagnificationC1Eff', h, v,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QSSGRenderCamera.Magnification) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGRenderCamera::Magnification::Magnification(const
+      QSSGRenderCamera::Magnification &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgrendercamera-magnification.html
+
+      Parameters
+      ----------
+
+      other : QSSGRenderCamera.Magnification
+        Passed on as a value: Qt reads the C++
+        QSSGRenderCamera::Magnification, which stays Python's own.
+      """
+      #  QSSGRenderCamera::Magnification::Magnification(const
+      #      QSSGRenderCamera::Magnification &other)
+      self._noteCreation(
+          QSSGRenderCamera.Magnification, lambda: Rituals.call(
+              'ritual_ZN16QSSGRenderCamera13MagnificationC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -892,12 +1120,174 @@ class QSSGRenderCamera(QSSGRenderNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderCamera, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  clipPlanes = Field()
+  fov = Field()
+  customFrustum = Field()
+  magnification = Field()
+  projection = Field()
+  levelOfDetailPixelThreshold = Field()
+  layerMask = Field()
+  enableFrustumClipping = Field()
+  frustumScale = Field()
+  previousInViewport = Field()
+  dpr = Field()
+  cameraDirtyFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clipPlanes.GET
+  def _getClipPlanes(self) -> ClipPlanes:
+    """
+    Reads Qt's data member 'QSSGRenderCamera::ClipPlanes
+    QSSGRenderCamera::clipPlanes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderCamera. It keeps this object alive while it is held.
+    """
+    #  reads the data member ClipPlanes QSSGRenderCamera::clipPlanes
+    address = self.uglySide.call('ritual_get_16QSSGRenderCamera10clipPlanes')
+    return QSSGRenderCamera.ClipPlanes._cuteInside(address, self)
+
+  @fov.GET
+  def _getFov(self) -> QSSGRenderCameraFieldOfView:
+    """
+    Reads Qt's data member 'QSSGRenderCamera::FieldOfView
+    QSSGRenderCamera::fov' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGRenderCamera. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member FieldOfView QSSGRenderCamera::fov
+    address = self.uglySide.call('ritual_get_16QSSGRenderCamera3fov')
+    from . import QSSGRenderCameraFieldOfView
+    return QSSGRenderCameraFieldOfView._cuteInside(address, self)
+
+  @customFrustum.GET
+  def _getCustomFrustum(self) -> Frustum:
+    """
+    Reads Qt's data member 'QSSGRenderCamera::Frustum
+    QSSGRenderCamera::customFrustum' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderCamera. It keeps this object alive while it is held.
+    """
+    #  reads the data member Frustum QSSGRenderCamera::customFrustum
+    address = self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera13customFrustum',
+    )
+    return QSSGRenderCamera.Frustum._cuteInside(address, self)
+
+  @magnification.GET
+  def _getMagnification(self) -> Magnification:
+    """
+    Reads Qt's data member 'QSSGRenderCamera::Magnification
+    QSSGRenderCamera::magnification' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGRenderCamera. It keeps this object alive while it is held.
+    """
+    #  reads the data member Magnification QSSGRenderCamera::magnification
+    address = self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera13magnification',
+    )
+    return QSSGRenderCamera.Magnification._cuteInside(address, self)
+
+  @projection.GET
+  def _getProjection(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4 QSSGRenderCamera::projection' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderCamera. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMatrix4x4 QSSGRenderCamera::projection
+    address = self.uglySide.call('ritual_get_16QSSGRenderCamera10projection')
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @levelOfDetailPixelThreshold.GET
+  def _getLevelOfDetailPixelThreshold(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSSGRenderCamera::levelOfDetailPixelThreshold'.
+    """
+    #  reads the data member float
+    #      QSSGRenderCamera::levelOfDetailPixelThreshold
+    return self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera27levelOfDetailPixelThreshold',
+    )
+
+  @layerMask.GET
+  def _getLayerMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QSSGRenderCamera::layerMask'.
+    """
+    #  reads the data member quint32 QSSGRenderCamera::layerMask
+    return self.uglySide.call('ritual_get_16QSSGRenderCamera9layerMask')
+
+  @enableFrustumClipping.GET
+  def _getEnableFrustumClipping(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGRenderCamera::enableFrustumClipping'.
+    """
+    #  reads the data member bool QSSGRenderCamera::enableFrustumClipping
+    return self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera21enableFrustumClipping',
+    )
+
+  @frustumScale.GET
+  def _getFrustumScale(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QSSGRenderCamera::frustumScale' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderCamera. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D QSSGRenderCamera::frustumScale
+    address = self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera12frustumScale',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @previousInViewport.GET
+  def _getPreviousInViewport(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSSGRenderCamera::previousInViewport' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRenderCamera. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QSSGRenderCamera::previousInViewport
+    address = self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera18previousInViewport',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @dpr.GET
+  def _getDpr(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderCamera::dpr'.
+    """
+    #  reads the data member float QSSGRenderCamera::dpr
+    return self.uglySide.call('ritual_get_16QSSGRenderCamera3dpr')
+
+  @cameraDirtyFlags.GET
+  def _getCameraDirtyFlags(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderCamera::FlagT
+    QSSGRenderCamera::cameraDirtyFlags'.
+    """
+    #  reads the data member FlagT QSSGRenderCamera::cameraDirtyFlags
+    return self.uglySide.call(
+        'ritual_get_16QSSGRenderCamera16cameraDirtyFlags',
+    )
 
   @overload(QMatrix4x4, QVector2D, QRectF)
   def unproject(
@@ -989,6 +1379,171 @@ class QSSGRenderCamera(QSSGRenderNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @clipPlanes.SET
+  def _setClipPlanes(self, value: ClipPlanes) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCamera::ClipPlanes
+    QSSGRenderCamera::clipPlanes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCamera.ClipPlanes):
+      raise TypeException('clipPlanes', value, QSSGRenderCamera.ClipPlanes)
+    #  writes the data member ClipPlanes QSSGRenderCamera::clipPlanes
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera10clipPlanes', self._valueOf(value),
+    )
+
+  @fov.SET
+  def _setFov(self, value: QSSGRenderCameraFieldOfView) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCamera::FieldOfView
+    QSSGRenderCamera::fov'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRenderCameraFieldOfView
+    if not isinstance(value, QSSGRenderCameraFieldOfView):
+      raise TypeException('fov', value, QSSGRenderCameraFieldOfView)
+    #  writes the data member FieldOfView QSSGRenderCamera::fov
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera3fov', self._valueOf(value),
+    )
+
+  @customFrustum.SET
+  def _setCustomFrustum(self, value: Frustum) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCamera::Frustum
+    QSSGRenderCamera::customFrustum'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCamera.Frustum):
+      raise TypeException('customFrustum', value, QSSGRenderCamera.Frustum)
+    #  writes the data member Frustum QSSGRenderCamera::customFrustum
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera13customFrustum', self._valueOf(value),
+    )
+
+  @magnification.SET
+  def _setMagnification(self, value: Magnification) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCamera::Magnification
+    QSSGRenderCamera::magnification'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCamera.Magnification):
+      raise TypeException(
+          'magnification', value, QSSGRenderCamera.Magnification)
+    #  writes the data member Magnification QSSGRenderCamera::magnification
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera13magnification', self._valueOf(value),
+    )
+
+  @projection.SET
+  def _setProjection(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4 QSSGRenderCamera::projection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('projection', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4 QSSGRenderCamera::projection
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera10projection', self._valueOf(value),
+    )
+
+  @levelOfDetailPixelThreshold.SET
+  def _setLevelOfDetailPixelThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSSGRenderCamera::levelOfDetailPixelThreshold'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('levelOfDetailPixelThreshold', value, int, float)
+    #  writes the data member float
+    #      QSSGRenderCamera::levelOfDetailPixelThreshold
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera27levelOfDetailPixelThreshold', value,
+    )
+
+  @layerMask.SET
+  def _setLayerMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QSSGRenderCamera::layerMask'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('layerMask', value, int)
+    #  writes the data member quint32 QSSGRenderCamera::layerMask
+    self.uglySide.call('ritual_set_16QSSGRenderCamera9layerMask', value)
+
+  @enableFrustumClipping.SET
+  def _setEnableFrustumClipping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGRenderCamera::enableFrustumClipping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('enableFrustumClipping', value, bool)
+    #  writes the data member bool QSSGRenderCamera::enableFrustumClipping
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera21enableFrustumClipping', value,
+    )
+
+  @frustumScale.SET
+  def _setFrustumScale(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QSSGRenderCamera::frustumScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('frustumScale', value, QVector2D)
+    #  writes the data member QVector2D QSSGRenderCamera::frustumScale
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera12frustumScale', self._valueOf(value),
+    )
+
+  @previousInViewport.SET
+  def _setPreviousInViewport(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSSGRenderCamera::previousInViewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('previousInViewport', value, QRectF)
+    #  writes the data member QRectF QSSGRenderCamera::previousInViewport
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera18previousInViewport',
+        self._valueOf(value),
+    )
+
+  @dpr.SET
+  def _setDpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderCamera::dpr'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('dpr', value, int, float)
+    #  writes the data member float QSSGRenderCamera::dpr
+    self.uglySide.call('ritual_set_16QSSGRenderCamera3dpr', value)
+
+  @cameraDirtyFlags.SET
+  def _setCameraDirtyFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCamera::FlagT
+    QSSGRenderCamera::cameraDirtyFlags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cameraDirtyFlags', value, int)
+    #  writes the data member FlagT QSSGRenderCamera::cameraDirtyFlags
+    self.uglySide.call(
+        'ritual_set_16QSSGRenderCamera16cameraDirtyFlags', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

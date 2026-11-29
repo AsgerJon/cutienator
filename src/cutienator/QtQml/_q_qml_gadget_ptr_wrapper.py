@@ -18,7 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMetaObject, QObject
+from ..QtCore import QHash, QMetaObject, QObject
 from . import QQmlPropertyData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -72,6 +72,8 @@ class QQmlGadgetPtrWrapper(QObject):
   - Qt's 'void QQmlGadgetPtrWrapper::writeOnGadget(const QMetaProperty
     &property, QVariant &&value)': takes a type Python has no way to hand
     over yet.
+  - Qt's 'reads the data member void * QQmlGadgetPtrWrapper::m_gadgetPtr':
+    gives 'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -545,3 +547,19 @@ class QQmlGadgetPtrWrapper(QObject):
         "'int QQmlGadgetPtrWrapper::metaCall(QMetaObject::Call type, int "
         "id, void **argv)': takes a type Python has no way to hand over yet."
     )
+
+
+#  Qt's 'QHash<int, QQmlGadgetPtrWrapper *>': the QHash from a number to
+#  QQmlGadgetPtrWrapper, which 'QHash[int, QQmlGadgetPtrWrapper]' gives. It
+#  is completed here, in the file of the class of its values.
+QHash.createKind(
+    int, QQmlGadgetPtrWrapper, 'address',
+    make='ritual_map_make_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    put='ritual_map_put_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    size='ritual_map_size_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    key='ritual_map_key_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    value='ritual_map_value_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    has='ritual_map_has_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    get='ritual_map_get_QHash_int_QQmlGadgetPtrWrapper_ptr',
+    drop='ritual_map_drop_QHash_int_QQmlGadgetPtrWrapper_ptr',
+)

@@ -50,6 +50,31 @@
     ],
     "ritual_own_ZNK18QSGRhiAtlasTexture11TextureBase14isAtlasTextureEv": [
       "bool", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture11TextureBase16m_allocated_rect": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture11TextureBase16m_allocated_rect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSGRhiAtlasTexture11TextureBase7m_atlas": [
+      "address", "address"
+    ],
+    "ritual_set_18QSGRhiAtlasTexture11TextureBase7m_atlas": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSGRhiAtlasTexture__TextureBase_ptr": ["address"],
+    "ritual_list_add_QSGRhiAtlasTexture__TextureBase_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGRhiAtlasTexture__TextureBase_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSGRhiAtlasTexture__TextureBase_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGRhiAtlasTexture__TextureBase_ptr": [
+      "nothing", "address"
     ]
   }
 }

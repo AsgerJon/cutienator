@@ -42,6 +42,19 @@
     "ritual_drop_QDateTimePattern__std_optional_int": ["nothing", "address"],
     "ritual_drop_QDateTimePattern__QtTemporalPattern_ParseResult_QDateTime": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QDateTimePatternC1ERKS_": ["address", "address"],
+    "ritual_get_16QDateTimePattern8m_fields": ["address", "address"],
+    "ritual_set_16QDateTimePattern8m_fields": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QDateTimePattern8m_locale": ["address", "address"],
+    "ritual_set_16QDateTimePattern8m_locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QDateTimePattern10m_calendar": ["address", "address"],
+    "ritual_set_16QDateTimePattern10m_calendar": [
+      "nothing", "address", "address"
     ]
   }
 }

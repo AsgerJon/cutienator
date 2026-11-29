@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,7 +47,7 @@ class QQmlPointFValueType(QPointF):
 
   Every function of Qt's QQmlPointFValueType that has a ritual and that
   Python can call so far, 5 names in all: 'toString', 'x', 'y', 'setX',
-  'setY'. It can be made from Python, in 3 ways; see '__init__'.
+  'setY'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +63,7 @@ class QQmlPointFValueType(QPointF):
   What has no ritual
   ------------------
 
-  3 of the 14 functions Qt declares: 3 not a gap.
+  3 of the 15 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -190,6 +191,18 @@ class QQmlPointFValueType(QPointF):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlPointFValueType:
+    """
+    Gives a new QQmlPointFValueType made by Qt's copy constructor: a C++
+    QQmlPointFValueType of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlPointFValueType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlPointFValueType:
+    """As '__copy__': C++ copies a QQmlPointFValueType whole."""
+    return QQmlPointFValueType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +220,29 @@ class QQmlPointFValueType(QPointF):
     #  QQmlPointFValueType::QQmlPointFValueType()
     self._noteCreation(QQmlPointFValueType, lambda: Rituals.call(
         'ritual_ZN19QQmlPointFValueTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlPointFValueType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPointFValueType::QQmlPointFValueType(const QQmlPointFValueType
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlpointfvaluetype.html#QQmlPointFValueType
+
+    Parameters
+    ----------
+
+    other : QQmlPointFValueType
+      Passed on as a value: Qt reads the C++ QQmlPointFValueType, which stays
+      Python's own.
+    """
+    #  QQmlPointFValueType::QQmlPointFValueType(const QQmlPointFValueType
+    #      &other)
+    self._noteCreation(QQmlPointFValueType, lambda: Rituals.call(
+        'ritual_ZN19QQmlPointFValueTypeC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QPointF)

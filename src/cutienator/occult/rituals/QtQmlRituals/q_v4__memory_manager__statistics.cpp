@@ -13,3 +13,72 @@ void ritual_ZN3QV413MemoryManager10StatisticsD1Ev(
     QV4::MemoryManager::Statistics *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::MemoryManager::Statistics::Statistics()
+extern "C" Q_DECL_EXPORT
+QV4::MemoryManager::Statistics *ritual_ZN3QV413MemoryManager10StatisticsC1Ev() {
+  return new QV4::MemoryManager::Statistics();
+}
+
+//  QV4::MemoryManager::Statistics::Statistics(const
+//      QV4::MemoryManager::Statistics &other)
+extern "C" Q_DECL_EXPORT
+QV4::MemoryManager::Statistics *ritual_ZN3QV413MemoryManager10StatisticsC1ERKS1_(
+    const QV4::MemoryManager::Statistics *other) {
+  return new QV4::MemoryManager::Statistics(*other);
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::Statistics::maxAllocatedMem
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager10Statistics15maxAllocatedMem(
+    QV4::MemoryManager::Statistics *self) {
+  return self->maxAllocatedMem;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::Statistics::maxAllocatedMem
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager10Statistics15maxAllocatedMem(
+    QV4::MemoryManager::Statistics *self,
+    size_t value) {
+  self->maxAllocatedMem = value;
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::Statistics::maxUsedBeforeGC
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager10Statistics15maxUsedBeforeGC(
+    QV4::MemoryManager::Statistics *self) {
+  return self->maxUsedBeforeGC;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::Statistics::maxUsedBeforeGC
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager10Statistics15maxUsedBeforeGC(
+    QV4::MemoryManager::Statistics *self,
+    size_t value) {
+  self->maxUsedBeforeGC = value;
+}
+
+//  reads the data member size_t
+//      QV4::MemoryManager::Statistics::maxUsedAfterGC
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_3QV413MemoryManager10Statistics14maxUsedAfterGC(
+    QV4::MemoryManager::Statistics *self) {
+  return self->maxUsedAfterGC;
+}
+
+//  writes the data member size_t
+//      QV4::MemoryManager::Statistics::maxUsedAfterGC
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV413MemoryManager10Statistics14maxUsedAfterGC(
+    QV4::MemoryManager::Statistics *self,
+    size_t value) {
+  self->maxUsedAfterGC = value;
+}

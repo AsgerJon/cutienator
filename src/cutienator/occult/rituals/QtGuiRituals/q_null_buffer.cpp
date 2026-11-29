@@ -265,3 +265,19 @@ char *ritual_own_ZN11QNullBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv(
     QNullBuffer *self) {
   return self->QNullBuffer::beginFullDynamicBufferUpdateForCurrentFrame();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member char * QNullBuffer::data
+extern "C" Q_DECL_EXPORT
+char *ritual_get_11QNullBuffer4data(QNullBuffer *self) {
+  return self->data;
+}
+
+//  writes the data member char * QNullBuffer::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QNullBuffer4data(QNullBuffer *self, char *value) {
+  self->data = value;
+}

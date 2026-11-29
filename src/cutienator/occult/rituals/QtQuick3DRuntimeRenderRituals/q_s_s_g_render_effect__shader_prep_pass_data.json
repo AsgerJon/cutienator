@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1Ev": ["address"],
+    "ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect18ShaderPrepPassData19shaderPathKeyPrefix": [
+      "address", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect18ShaderPrepPassData19shaderPathKeyPrefix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSSGRenderEffect18ShaderPrepPassData18bindShaderCmdIndex": [
+      "int", "address"
+    ],
+    "ritual_set_16QSSGRenderEffect18ShaderPrepPassData18bindShaderCmdIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

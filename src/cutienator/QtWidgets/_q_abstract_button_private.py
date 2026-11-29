@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QList
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from . import QAbstractButton
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAbstractButtonPrivate(QWidgetPrivate):
@@ -42,7 +48,12 @@ class QAbstractButtonPrivate(QWidgetPrivate):
   'refresh', 'queryButtonList', 'queryCheckedButton', 'notifyChecked',
   'fixFocusPolicy', 'emitPressed', 'emitReleased', 'emitClicked',
   'emitToggled', 'styleButtonState'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QAbstractButtonPrivate that Python
+  can read are attributes, 17 in all: 'text', 'icon', 'iconSize', 'shortcut',
+  'shortcutId', 'checkable', 'checked', 'autoRepeat', 'autoExclusive',
+  'down', 'blockRefresh', 'pressed', 'group', 'autoRepeatDelay',
+  'autoRepeatInterval', 'controlType', 'sizeHint'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +127,216 @@ class QAbstractButtonPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractButtonPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  text = Field()
+  icon = Field()
+  iconSize = Field()
+  shortcut = Field()
+  shortcutId = Field()
+  checkable = Field()
+  checked = Field()
+  autoRepeat = Field()
+  autoExclusive = Field()
+  down = Field()
+  blockRefresh = Field()
+  pressed = Field()
+  group = Field()
+  autoRepeatDelay = Field()
+  autoRepeatInterval = Field()
+  controlType = Field()
+  sizeHint = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstractButtonPrivate::text'.
+    """
+    #  reads the data member QString QAbstractButtonPrivate::text
+    return self.uglySide.call('ritual_get_22QAbstractButtonPrivate4text')
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QAbstractButtonPrivate::icon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAbstractButtonPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QIcon QAbstractButtonPrivate::icon
+    address = self.uglySide.call('ritual_get_22QAbstractButtonPrivate4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QAbstractButtonPrivate::iconSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAbstractButtonPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QAbstractButtonPrivate::iconSize
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate8iconSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @shortcut.GET
+  def _getShortcut(self) -> QKeySequence:
+    """
+    Reads Qt's data member 'QKeySequence QAbstractButtonPrivate::shortcut' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstractButtonPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QKeySequence QAbstractButtonPrivate::shortcut
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate8shortcut',
+    )
+    from ..QtGui import QKeySequence
+    return QKeySequence._cuteInside(address, self)
+
+  @shortcutId.GET
+  def _getShortcutId(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractButtonPrivate::shortcutId'.
+    """
+    #  reads the data member int QAbstractButtonPrivate::shortcutId
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate10shortcutId',
+    )
+
+  @checkable.GET
+  def _getCheckable(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::checkable'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::checkable
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate9checkable',
+    )
+
+  @checked.GET
+  def _getChecked(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::checked'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::checked
+    return self.uglySide.call('ritual_get_22QAbstractButtonPrivate7checked')
+
+  @autoRepeat.GET
+  def _getAutoRepeat(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::autoRepeat'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::autoRepeat
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate10autoRepeat',
+    )
+
+  @autoExclusive.GET
+  def _getAutoExclusive(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::autoExclusive'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::autoExclusive
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate13autoExclusive',
+    )
+
+  @down.GET
+  def _getDown(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::down'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::down
+    return self.uglySide.call('ritual_get_22QAbstractButtonPrivate4down')
+
+  @blockRefresh.GET
+  def _getBlockRefresh(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::blockRefresh'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::blockRefresh
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate12blockRefresh',
+    )
+
+  @pressed.GET
+  def _getPressed(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractButtonPrivate::pressed'.
+    """
+    #  reads the data member uint QAbstractButtonPrivate::pressed
+    return self.uglySide.call('ritual_get_22QAbstractButtonPrivate7pressed')
+
+  @group.GET
+  def _getGroup(self) -> Optional[QButtonGroup]:
+    """
+    Reads Qt's data member 'QButtonGroup * QAbstractButtonPrivate::group'.
+    """
+    #  reads the data member QButtonGroup * QAbstractButtonPrivate::group
+    address = self.uglySide.call('ritual_get_22QAbstractButtonPrivate5group')
+    from . import QButtonGroup
+    return QButtonGroup._cuteAt(address)
+
+  @autoRepeatDelay.GET
+  def _getAutoRepeatDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractButtonPrivate::autoRepeatDelay'.
+    """
+    #  reads the data member int QAbstractButtonPrivate::autoRepeatDelay
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate15autoRepeatDelay',
+    )
+
+  @autoRepeatInterval.GET
+  def _getAutoRepeatInterval(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractButtonPrivate::autoRepeatInterval'.
+    """
+    #  reads the data member int QAbstractButtonPrivate::autoRepeatInterval
+    return self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate18autoRepeatInterval',
+    )
+
+  @controlType.GET
+  def _getControlType(self) -> QSizePolicy.ControlType:
+    """
+    Reads Qt's data member 'QSizePolicy::ControlType
+    QAbstractButtonPrivate::controlType'.
+    """
+    #  reads the data member QSizePolicy::ControlType
+    #      QAbstractButtonPrivate::controlType
+    return QSizePolicy.ControlType(self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate11controlType',
+    ))
+
+  @sizeHint.GET
+  def _getSizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QAbstractButtonPrivate::sizeHint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAbstractButtonPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QAbstractButtonPrivate::sizeHint
+    address = self.uglySide.call(
+        'ritual_get_22QAbstractButtonPrivate8sizeHint',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
 
   def queryButtonList(self) -> QList[QAbstractButton]:
     """
@@ -202,6 +417,226 @@ class QAbstractButtonPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstractButtonPrivate::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QAbstractButtonPrivate::text
+    self.uglySide.call('ritual_set_22QAbstractButtonPrivate4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QAbstractButtonPrivate::icon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QAbstractButtonPrivate::icon
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate4icon', self._valueOf(value),
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QAbstractButtonPrivate::iconSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QAbstractButtonPrivate::iconSize
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate8iconSize', self._valueOf(value),
+    )
+
+  @shortcut.SET
+  def _setShortcut(self, value: QKeySequence) -> None:
+    """
+    Writes Qt's data member 'QKeySequence QAbstractButtonPrivate::shortcut'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QKeySequence
+    if not isinstance(value, QKeySequence):
+      raise TypeException('shortcut', value, QKeySequence)
+    #  writes the data member QKeySequence QAbstractButtonPrivate::shortcut
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate8shortcut', self._valueOf(value),
+    )
+
+  @shortcutId.SET
+  def _setShortcutId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractButtonPrivate::shortcutId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('shortcutId', value, int)
+    #  writes the data member int QAbstractButtonPrivate::shortcutId
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate10shortcutId', value,
+    )
+
+  @checkable.SET
+  def _setCheckable(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::checkable'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('checkable', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::checkable
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate9checkable', value,
+    )
+
+  @checked.SET
+  def _setChecked(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::checked'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('checked', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::checked
+    self.uglySide.call('ritual_set_22QAbstractButtonPrivate7checked', value)
+
+  @autoRepeat.SET
+  def _setAutoRepeat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::autoRepeat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoRepeat', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::autoRepeat
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate10autoRepeat', value,
+    )
+
+  @autoExclusive.SET
+  def _setAutoExclusive(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::autoExclusive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoExclusive', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::autoExclusive
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate13autoExclusive', value,
+    )
+
+  @down.SET
+  def _setDown(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::down'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('down', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::down
+    self.uglySide.call('ritual_set_22QAbstractButtonPrivate4down', value)
+
+  @blockRefresh.SET
+  def _setBlockRefresh(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::blockRefresh'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('blockRefresh', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::blockRefresh
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate12blockRefresh', value,
+    )
+
+  @pressed.SET
+  def _setPressed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractButtonPrivate::pressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressed', value, int)
+    #  writes the data member uint QAbstractButtonPrivate::pressed
+    self.uglySide.call('ritual_set_22QAbstractButtonPrivate7pressed', value)
+
+  @group.SET
+  def _setGroup(self, value: QButtonGroup) -> None:
+    """
+    Writes Qt's data member 'QButtonGroup * QAbstractButtonPrivate::group'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QButtonGroup
+    if not isinstance(value, (QButtonGroup, NoneType)):
+      raise TypeException('group', value, QButtonGroup, NoneType)
+    #  writes the data member QButtonGroup * QAbstractButtonPrivate::group
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate5group', self._addressOf(value),
+    )
+
+  @autoRepeatDelay.SET
+  def _setAutoRepeatDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractButtonPrivate::autoRepeatDelay'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoRepeatDelay', value, int)
+    #  writes the data member int QAbstractButtonPrivate::autoRepeatDelay
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate15autoRepeatDelay', value,
+    )
+
+  @autoRepeatInterval.SET
+  def _setAutoRepeatInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractButtonPrivate::autoRepeatInterval'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('autoRepeatInterval', value, int)
+    #  writes the data member int QAbstractButtonPrivate::autoRepeatInterval
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate18autoRepeatInterval', value,
+    )
+
+  @controlType.SET
+  def _setControlType(self, value: QSizePolicy.ControlType) -> None:
+    """
+    Writes Qt's data member 'QSizePolicy::ControlType
+    QAbstractButtonPrivate::controlType'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSizePolicy.ControlType):
+      raise TypeException('controlType', value, QSizePolicy.ControlType)
+    #  writes the data member QSizePolicy::ControlType
+    #      QAbstractButtonPrivate::controlType
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate11controlType', value.value,
+    )
+
+  @sizeHint.SET
+  def _setSizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QAbstractButtonPrivate::sizeHint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('sizeHint', value, QSize)
+    #  writes the data member QSize QAbstractButtonPrivate::sizeHint
+    self.uglySide.call(
+        'ritual_set_22QAbstractButtonPrivate8sizeHint', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

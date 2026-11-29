@@ -503,6 +503,7 @@ __all__ = (
     'QVariantList',
     'QVariantHash',
     'QVariantMap',
+    'QTranslatorList',
     'QFileInfoList',
     'QHashPrivate',
     'QHooks',
@@ -1026,6 +1027,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_variant import QVariantList
   from ._q_variant import QVariantHash
   from ._q_variant import QVariantMap
+  from ._q_translator import QTranslatorList
   from ._q_file_info import QFileInfoList
   from . import QHashPrivate
   from . import QHooks
@@ -1548,6 +1550,7 @@ else:
       'QVariantList': '_q_variant',
       'QVariantHash': '_q_variant',
       'QVariantMap': '_q_variant',
+      'QTranslatorList': '_q_translator',
       'QFileInfoList': '_q_file_info',
   }
   #  The namespaces of the part, each a package of its own.

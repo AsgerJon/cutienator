@@ -7,6 +7,58 @@
   "sigils": {
     "ritual_ZN20QVulkanWindowPrivate14FrameResourcesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1Ev": ["address"],
+    "ritual_ZN20QVulkanWindowPrivate14FrameResourcesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources8imageSem": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources8imageSem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources7drawSem": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources7drawSem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources12presTransSem": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources12presTransSem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources8cmdFence": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources8cmdFence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources6cmdBuf": [
+      "address", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources6cmdBuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources13imageAcquired": [
+      "bool", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources13imageAcquired": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources16imageSemWaitable": [
+      "bool", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources16imageSemWaitable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QVulkanWindowPrivate14FrameResources16cmdFenceWaitable": [
+      "bool", "address"
+    ],
+    "ritual_set_20QVulkanWindowPrivate14FrameResources16cmdFenceWaitable": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -28,6 +28,10 @@
     ],
     "ritual_take_QQuick3DParticleDirection": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuick3DParticleDirection8m_system": ["address", "address"],
+    "ritual_set_25QQuick3DParticleDirection8m_system": [
+      "nothing", "address", "address"
     ]
   }
 }

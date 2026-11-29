@@ -159,3 +159,62 @@ int ritual_ZNK37QAbstractScrollAreaScrollBarContainer20scrollBarLayoutIndexEv(
 #endif  // QT_CONFIG(scrollarea)
 
 #endif  // QT_CONFIG(scrollarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scrollarea)
+
+//  reads the data member QScrollBar *
+//      QAbstractScrollAreaScrollBarContainer::scrollBar
+extern "C" Q_DECL_EXPORT
+QScrollBar *ritual_get_37QAbstractScrollAreaScrollBarContainer9scrollBar(
+    QAbstractScrollAreaScrollBarContainer *self) {
+  return self->scrollBar;
+}
+
+//  writes the data member QScrollBar *
+//      QAbstractScrollAreaScrollBarContainer::scrollBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QAbstractScrollAreaScrollBarContainer9scrollBar(
+    QAbstractScrollAreaScrollBarContainer *self,
+    QScrollBar *value) {
+  self->scrollBar = value;
+}
+
+//  reads the data member QBoxLayout *
+//      QAbstractScrollAreaScrollBarContainer::layout
+extern "C" Q_DECL_EXPORT
+QBoxLayout *ritual_get_37QAbstractScrollAreaScrollBarContainer6layout(
+    QAbstractScrollAreaScrollBarContainer *self) {
+  return self->layout;
+}
+
+//  writes the data member QBoxLayout *
+//      QAbstractScrollAreaScrollBarContainer::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QAbstractScrollAreaScrollBarContainer6layout(
+    QAbstractScrollAreaScrollBarContainer *self,
+    QBoxLayout *value) {
+  self->layout = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QAbstractScrollAreaScrollBarContainer::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_37QAbstractScrollAreaScrollBarContainer11orientation(
+    QAbstractScrollAreaScrollBarContainer *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QAbstractScrollAreaScrollBarContainer::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_37QAbstractScrollAreaScrollBarContainer11orientation(
+    QAbstractScrollAreaScrollBarContainer *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+#endif  // QT_CONFIG(scrollarea)

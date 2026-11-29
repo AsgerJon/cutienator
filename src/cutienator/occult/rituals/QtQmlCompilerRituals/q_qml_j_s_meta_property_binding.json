@@ -153,6 +153,19 @@
     "ritual_list_drop_QQmlJSMetaPropertyBinding": ["nothing", "address"],
     "ritual_drop_QQmlJSMetaPropertyBinding__QSharedPointer_const_QQmlJSScope": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QQmlJSMetaPropertyBindingC1ERKS_": ["address", "address"],
+    "ritual_get_25QQmlJSMetaPropertyBinding16m_sourceLocation": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlJSMetaPropertyBinding16m_sourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlJSMetaPropertyBinding14m_propertyName": [
+      "text", "address"
+    ],
+    "ritual_set_25QQmlJSMetaPropertyBinding14m_propertyName": [
+      "nothing", "address", "text"
     ]
   }
 }

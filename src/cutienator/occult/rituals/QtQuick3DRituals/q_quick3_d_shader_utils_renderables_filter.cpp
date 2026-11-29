@@ -422,3 +422,27 @@ QSSGCommand *ritual_own_ZN36QQuick3DShaderUtilsRenderablesFilter12cloneCommandEv
     QQuick3DShaderUtilsRenderablesFilter *self) {
   return self->QQuick3DShaderUtilsRenderablesFilter::cloneCommand();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/QtQuick3DRuntimeRender>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendercommands_p.h>
+
+//  reads the data member QSSGRenderablesFilterCommand
+//      QQuick3DShaderUtilsRenderablesFilter::command
+extern "C" Q_DECL_EXPORT
+QSSGRenderablesFilterCommand *ritual_get_36QQuick3DShaderUtilsRenderablesFilter7command(
+    QQuick3DShaderUtilsRenderablesFilter *self) {
+  return &self->command;
+}
+
+//  writes the data member QSSGRenderablesFilterCommand
+//      QQuick3DShaderUtilsRenderablesFilter::command
+extern "C" Q_DECL_EXPORT
+void ritual_set_36QQuick3DShaderUtilsRenderablesFilter7command(
+    QQuick3DShaderUtilsRenderablesFilter *self,
+    const QSSGRenderablesFilterCommand *value) {
+  self->command = *value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,14 +54,17 @@ class XYChart(ChartItem):
   -----------
 
   Every function of Qt's XYChart that has a ritual and that Python can call
-  so far, 28 names in all: 'metaObject', 'tr', 'setGeometryPoints',
+  so far, 29 names in all: 'metaObject', 'tr', 'setGeometryPoints',
   'geometryPoints', 'setAnimation', 'animation', 'updateGeometry', 'isDirty',
-  'setDirty', 'handlePointAdded', 'handlePointRemoved',
-  'handlePointsRemoved', 'handlePointReplaced', 'handlePointsReplaced',
-  'handleDomainUpdated', 'handleSeriesUpdated', 'clicked', 'hovered',
-  'pressed', 'released', 'doubleClicked', 'updateChart', 'updateGlChart',
-  'refreshGlChart', 'matchForLightMarker', 'isEmpty', 'hoverPoint',
-  'fuzzyComparePointF'. It can be made from Python, in 1 way; see '__init__'.
+  'setDirty', 'offGridStatusVector', 'handlePointAdded',
+  'handlePointRemoved', 'handlePointsRemoved', 'handlePointReplaced',
+  'handlePointsReplaced', 'handleDomainUpdated', 'handleSeriesUpdated',
+  'clicked', 'hovered', 'pressed', 'released', 'doubleClicked',
+  'updateChart', 'updateGlChart', 'refreshGlChart', 'matchForLightMarker',
+  'isEmpty', 'hoverPoint', 'fuzzyComparePointF'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's XYChart that Python can
+  read are attributes, 6 in all: 'm_series', 'm_points', 'm_selectedPoints',
+  'm_selectedColor', 'm_animation', 'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +75,6 @@ class XYChart(ChartItem):
     one of Qt's own inner workings.
   - Qt's 'XYChart::~XYChart()': the destructor: Python never removes a C++
     XYChart.
-  - Qt's 'QList<bool> XYChart::offGridStatusVector()': gives a type Python
-    has no way to take yet.
 
   What has no ritual
   ------------------
@@ -93,8 +96,8 @@ class XYChart(ChartItem):
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
   - Each name of Qt's XYChart that has no cute function yet,
-    'getSeriesRanges', 'offGridStatusVector', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'getSeriesRanges', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,12 +228,86 @@ class XYChart(ChartItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's XYChart, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_series = Field()
+  m_points = Field()
+  m_selectedPoints = Field()
+  m_selectedColor = Field()
+  m_animation = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QXYSeries]:
+    """
+    Reads Qt's data member 'QXYSeries * XYChart::m_series'.
+    """
+    #  reads the data member QXYSeries * XYChart::m_series
+    address = self.uglySide.call('ritual_get_7XYChart8m_series')
+    from . import QXYSeries
+    return QXYSeries._cuteAt(address)
+
+  @m_points.GET
+  def _getM_points(self) -> QList[QPointF]:
+    """
+    Reads Qt's data member 'QList<QPointF> XYChart::m_points' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this XYChart. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QPointF> XYChart::m_points
+    address = self.uglySide.call('ritual_get_7XYChart8m_points')
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteInside(address, self)
+
+  @m_selectedPoints.GET
+  def _getM_selectedPoints(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> XYChart::m_selectedPoints' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this XYChart. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int> XYChart::m_selectedPoints
+    address = self.uglySide.call('ritual_get_7XYChart16m_selectedPoints')
+    return QList[int]._cuteInside(address, self)
+
+  @m_selectedColor.GET
+  def _getM_selectedColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor XYChart::m_selectedColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this XYChart. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor XYChart::m_selectedColor
+    address = self.uglySide.call('ritual_get_7XYChart15m_selectedColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[XYAnimation]:
+    """
+    Reads Qt's data member 'XYAnimation * XYChart::m_animation'.
+    """
+    #  reads the data member XYAnimation * XYChart::m_animation
+    address = self.uglySide.call('ritual_get_7XYChart11m_animation')
+    from . import XYAnimation
+    return XYAnimation._cuteAt(address)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool XYChart::m_dirty'.
+    """
+    #  reads the data member bool XYChart::m_dirty
+    return self.uglySide.call('ritual_get_7XYChart7m_dirty')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -357,6 +434,88 @@ class XYChart(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.SET
+  def _setM_series(self, value: QXYSeries) -> None:
+    """
+    Writes Qt's data member 'QXYSeries * XYChart::m_series'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QXYSeries
+    if not isinstance(value, (QXYSeries, NoneType)):
+      raise TypeException('m_series', value, QXYSeries, NoneType)
+    #  writes the data member QXYSeries * XYChart::m_series
+    self.uglySide.call(
+        'ritual_set_7XYChart8m_series', self._addressOf(value),
+    )
+
+  @m_points.SET
+  def _setM_points(self, value: QList[QPointF]) -> None:
+    """
+    Writes Qt's data member 'QList<QPointF> XYChart::m_points'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if isinstance(value, (list, tuple)):
+      value = QList[QPointF](value)
+    if not isinstance(value, QList[QPointF]):
+      raise TypeException('m_points', value, QList[QPointF])
+    #  writes the data member QList<QPointF> XYChart::m_points
+    self.uglySide.call('ritual_set_7XYChart8m_points', self._valueOf(value))
+
+  @m_selectedPoints.SET
+  def _setM_selectedPoints(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> XYChart::m_selectedPoints'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_selectedPoints', value, QList[int])
+    #  writes the data member QList<int> XYChart::m_selectedPoints
+    self.uglySide.call(
+        'ritual_set_7XYChart16m_selectedPoints', self._valueOf(value),
+    )
+
+  @m_selectedColor.SET
+  def _setM_selectedColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor XYChart::m_selectedColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectedColor', value, QColor)
+    #  writes the data member QColor XYChart::m_selectedColor
+    self.uglySide.call(
+        'ritual_set_7XYChart15m_selectedColor', self._valueOf(value),
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: XYAnimation) -> None:
+    """
+    Writes Qt's data member 'XYAnimation * XYChart::m_animation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import XYAnimation
+    if not isinstance(value, (XYAnimation, NoneType)):
+      raise TypeException('m_animation', value, XYAnimation, NoneType)
+    #  writes the data member XYAnimation * XYChart::m_animation
+    self.uglySide.call(
+        'ritual_set_7XYChart11m_animation', self._addressOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool XYChart::m_dirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool XYChart::m_dirty
+    self.uglySide.call('ritual_set_7XYChart7m_dirty', value)
 
   @overload(QList[QPointF])
   def setGeometryPoints(self, points: QList[QPointF]) -> None:
@@ -491,6 +650,22 @@ class XYChart(ChartItem):
     """
     #  void XYChart::updateGeometry()
     self.uglySide.call('ritual_ZN7XYChart14updateGeometryEv')
+
+  def offGridStatusVector(self) -> QList['bool']:
+    """
+    Calls Qt's 'QList<bool> XYChart::offGridStatusVector()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/xychart.html#offGridStatusVector
+
+    Returns
+    -------
+
+    QList['bool']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<bool> XYChart::offGridStatusVector()
+    address = self.uglySide.call('ritual_ZN7XYChart19offGridStatusVectorEv')
+    return QList['bool']._cuteOwning(address)
 
   @overload(int)
   def handlePointAdded(self, index: int) -> None:
@@ -788,14 +963,3 @@ class XYChart(ChartItem):
         "invokable function giving back nothing, of a class built on "
         "QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def offGridStatusVector(*__, **_) -> Never:
-    """
-    Qt's 'QList<bool> XYChart::offGridStatusVector()': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'XYChart.offGridStatusVector' has no cute function yet. Qt's "
-        "'QList<bool> XYChart::offGridStatusVector()': gives a type Python "
-        "has no way to take yet.")

@@ -153,3 +153,147 @@ void ritual_drop_QV4_Script__QQmlRefPointer_QV4_ExecutableCompilationUnit(
     QQmlRefPointer<QV4::ExecutableCompilationUnit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  reads the data member QString QV4::Script::m_sourceFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV46Script12m_sourceFile(QV4::Script *self) {
+  return new QString(self->m_sourceFile);
+}
+
+//  writes the data member QString QV4::Script::m_sourceFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script12m_sourceFile(
+    QV4::Script *self,
+    const QString *value) {
+  self->m_sourceFile = *value;
+}
+
+//  reads the data member QString QV4::Script::m_sourceCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV46Script12m_sourceCode(QV4::Script *self) {
+  return new QString(self->m_sourceCode);
+}
+
+//  writes the data member QString QV4::Script::m_sourceCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script12m_sourceCode(
+    QV4::Script *self,
+    const QString *value) {
+  self->m_sourceCode = *value;
+}
+
+//  reads the data member QV4::PersistentValue QV4::Script::m_qmlContext
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_3QV46Script12m_qmlContext(
+    QV4::Script *self) {
+  return &self->m_qmlContext;
+}
+
+//  writes the data member QV4::PersistentValue QV4::Script::m_qmlContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script12m_qmlContext(
+    QV4::Script *self,
+    const QV4::PersistentValue *value) {
+  self->m_qmlContext = *value;
+}
+
+//  reads the data member ExecutionContext * QV4::Script::m_context
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionContext *ritual_get_3QV46Script9m_context(QV4::Script *self) {
+  return self->m_context;
+}
+
+//  writes the data member ExecutionContext * QV4::Script::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script9m_context(
+    QV4::Script *self,
+    QV4::ExecutionContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member int QV4::Script::m_line
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV46Script6m_line(QV4::Script *self) {
+  return self->m_line;
+}
+
+//  writes the data member int QV4::Script::m_line
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script6m_line(QV4::Script *self, int value) {
+  self->m_line = value;
+}
+
+//  reads the data member QV4::Compiler::ContextType
+//      QV4::Script::m_contextType
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::ContextType ritual_get_3QV46Script13m_contextType(
+    QV4::Script *self) {
+  return self->m_contextType;
+}
+
+//  writes the data member QV4::Compiler::ContextType
+//      QV4::Script::m_contextType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script13m_contextType(
+    QV4::Script *self,
+    QV4::Compiler::ContextType value) {
+  self->m_contextType = value;
+}
+
+//  reads the data member bool QV4::Script::m_strictMode
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV46Script12m_strictMode(QV4::Script *self) {
+  return self->m_strictMode;
+}
+
+//  writes the data member bool QV4::Script::m_strictMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script12m_strictMode(QV4::Script *self, bool value) {
+  self->m_strictMode = value;
+}
+
+//  reads the data member bool QV4::Script::m_parseAsBinding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV46Script16m_parseAsBinding(QV4::Script *self) {
+  return self->m_parseAsBinding;
+}
+
+//  writes the data member bool QV4::Script::m_parseAsBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script16m_parseAsBinding(
+    QV4::Script *self,
+    bool value) {
+  self->m_parseAsBinding = value;
+}
+
+//  reads the data member bool QV4::Script::m_inheritContext
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV46Script16m_inheritContext(QV4::Script *self) {
+  return self->m_inheritContext;
+}
+
+//  writes the data member bool QV4::Script::m_inheritContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script16m_inheritContext(
+    QV4::Script *self,
+    bool value) {
+  self->m_inheritContext = value;
+}
+
+//  reads the data member bool QV4::Script::m_parsed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV46Script8m_parsed(QV4::Script *self) {
+  return self->m_parsed;
+}
+
+//  writes the data member bool QV4::Script::m_parsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV46Script8m_parsed(QV4::Script *self, bool value) {
+  self->m_parsed = value;
+}

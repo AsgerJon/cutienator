@@ -15,8 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList, QStringList
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,22 +47,23 @@ class Engine(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJS::Engine that has a ritual and that Python can
-  call so far, 8 names in all: 'setCode', 'code', 'addComment', 'directives',
-  'setDirectives', 'pool', 'midRef', 'newStringRef'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  call so far, 9 names in all: 'setCode', 'code', 'addComment', 'comments',
+  'directives', 'setDirectives', 'pool', 'midRef', 'newStringRef'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJS::Engine that Python can read are attributes, 4 in all:
+  '_directives', '_comments', '_extraCode', '_code'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<SourceLocation> QQmlJS::Engine::comments() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const MemoryPool *QQmlJS::Engine::pool() const': takes in Python
     what 'MemoryPool *QQmlJS::Engine::pool()' takes.
 
   What has no ritual
   ------------------
 
-  2 of the 13 functions Qt declares: 2 the compiler refuses its ritual as it
+  2 of the 14 functions Qt declares: 2 the compiler refuses its ritual as it
   would be written here.
 
   What to expect
@@ -72,9 +77,9 @@ class Engine(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::Engine.
-  - Each name of Qt's QQmlJS::Engine that has no cute function yet,
-    'comments', 'lexer', 'setLexer', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QQmlJS::Engine that has no cute function yet, 'lexer',
+    'setLexer', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,12 +99,62 @@ class Engine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::Engine, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _directives = Field()
+  _comments = Field()
+  _extraCode = Field()
+  _code = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_directives.GET
+  def _getDirectives(self) -> Optional[QQmlJS.Directives]:
+    """
+    Reads Qt's data member 'QQmlJS::Directives *
+    QQmlJS::Engine::_directives'.
+    """
+    #  reads the data member Directives * QQmlJS::Engine::_directives
+    address = self.uglySide.call('ritual_get_6QQmlJS6Engine11_directives')
+    return QQmlJS.Directives._cuteAt(address)
+
+  @_comments.GET
+  def _getComments(self) -> QList[QQmlJS.SourceLocation]:
+    """
+    Reads Qt's data member 'QList<QQmlJS::SourceLocation>
+    QQmlJS::Engine::_comments' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlJS::Engine. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QList<SourceLocation> QQmlJS::Engine::_comments
+    address = self.uglySide.call('ritual_get_6QQmlJS6Engine9_comments')
+    return QList[QQmlJS.SourceLocation]._cuteInside(address, self)
+
+  @_extraCode.GET
+  def _getExtraCode(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJS::Engine::_extraCode' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlJS::Engine. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QQmlJS::Engine::_extraCode
+    address = self.uglySide.call('ritual_get_6QQmlJS6Engine10_extraCode')
+    return QStringList._cuteInside(address, self)
+
+  @_code.GET
+  def _getCode(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::Engine::_code'.
+    """
+    #  reads the data member QString QQmlJS::Engine::_code
+    return self.uglySide.call('ritual_get_6QQmlJS6Engine5_code')
 
   def code(self) -> str:
     """
@@ -115,6 +170,22 @@ class Engine(CuteMixin, metaclass=MetaCute):
     """
     #  const QString &QQmlJS::Engine::code() const
     return self.uglySide.call('ritual_ZNK6QQmlJS6Engine4codeEv')
+
+  def comments(self) -> QList[QQmlJS.SourceLocation]:
+    """
+    Calls Qt's 'QList<SourceLocation> QQmlJS::Engine::comments() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-engine.html#comments
+
+    Returns
+    -------
+
+    QList[QQmlJS.SourceLocation]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<SourceLocation> QQmlJS::Engine::comments() const
+    address = self.uglySide.call('ritual_ZNK6QQmlJS6Engine8commentsEv')
+    return QList[QQmlJS.SourceLocation]._cuteOwning(address)
 
   def directives(self) -> Optional[QQmlJS.Directives]:
     """
@@ -136,6 +207,62 @@ class Engine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_directives.SET
+  def _setDirectives(self, value: QQmlJS.Directives) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::Directives *
+    QQmlJS::Engine::_directives'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.Directives, NoneType)):
+      raise TypeException('_directives', value, QQmlJS.Directives, NoneType)
+    #  writes the data member Directives * QQmlJS::Engine::_directives
+    self.uglySide.call(
+        'ritual_set_6QQmlJS6Engine11_directives', self._addressOf(value),
+    )
+
+  @_comments.SET
+  def _setComments(self, value: QList[QQmlJS.SourceLocation]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJS::SourceLocation>
+    QQmlJS::Engine::_comments'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJS.SourceLocation](value)
+    if not isinstance(value, QList[QQmlJS.SourceLocation]):
+      raise TypeException('_comments', value, QList[QQmlJS.SourceLocation])
+    #  writes the data member QList<SourceLocation> QQmlJS::Engine::_comments
+    self.uglySide.call(
+        'ritual_set_6QQmlJS6Engine9_comments', self._valueOf(value),
+    )
+
+  @_extraCode.SET
+  def _setExtraCode(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJS::Engine::_extraCode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('_extraCode', value, QStringList)
+    #  writes the data member QStringList QQmlJS::Engine::_extraCode
+    self.uglySide.call(
+        'ritual_set_6QQmlJS6Engine10_extraCode', self._valueOf(value),
+    )
+
+  @_code.SET
+  def _setCode(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::Engine::_code'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_code', value, str)
+    #  writes the data member QString QQmlJS::Engine::_code
+    self.uglySide.call('ritual_set_6QQmlJS6Engine5_code', value)
 
   @overload(str)
   def setCode(self, code: str) -> None:
@@ -185,6 +312,19 @@ class Engine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJS::Engine::Engine()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-engine.html#Engine
+    """
+    #  QQmlJS::Engine::Engine()
+    self._noteCreation(Engine, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS6EngineC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -333,17 +473,6 @@ class Engine(CuteMixin, metaclass=MetaCute):
         'ritual_ZN6QQmlJS6Engine12newStringRefEPK5QChari',
         self._addressOf(chars), size,
     )
-
-  @staticmethod
-  def comments(*__, **_) -> Never:
-    """
-    Qt's 'QList<SourceLocation> QQmlJS::Engine::comments() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJS.Engine.comments' has no cute function yet. Qt's "
-        "'QList<SourceLocation> QQmlJS::Engine::comments() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def lexer(*__, **_) -> Never:

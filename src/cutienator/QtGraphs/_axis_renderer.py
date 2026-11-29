@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import Qt
@@ -59,7 +61,13 @@ class AxisRenderer(QQuickItem):
   'getValueStepsFromRange', 'getValueDecimalsFromRange',
   'setLabelTextProperties', 'windowToAxisCoords', 'calculateZoom', 'zoom',
   'theme'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  another class that gives one back. The data members of Qt's AxisRenderer
+  that Python can read are attributes, 14 in all: 'm_graph', 'm_initialized',
+  'm_wasVertical', 'm_axisGrid', 'm_axisGridShadow',
+  'm_gridHorizontalLinesVisible', 'm_gridVerticalLinesVisible',
+  'm_gridHorizontalSubLinesVisible', 'm_gridVerticalSubLinesVisible',
+  'm_y1AxisWidth', 'm_y2AxisWidth', 'm_x1AxisHeight', 'm_x2AxisHeight',
+  'm_dragHandler'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +92,12 @@ class AxisRenderer(QQuickItem):
   - Qt's 'const AxisProperties &AxisRenderer::getAxisY(QAbstractSeries
     *series) const': gives 'AxisRenderer::AxisProperties', which has no cute
     class yet.
+  - Qt's 'reads the data member QList<AxisProperties> *
+    AxisRenderer::m_horzAxes': gives 'QList<AxisRenderer::AxisProperties>',
+    which has no cute class yet.
+  - Qt's 'reads the data member QList<AxisProperties> *
+    AxisRenderer::m_vertAxes': gives 'QList<AxisRenderer::AxisProperties>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -141,12 +155,164 @@ class AxisRenderer(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AxisRenderer, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_graph = Field()
+  m_initialized = Field()
+  m_wasVertical = Field()
+  m_axisGrid = Field()
+  m_axisGridShadow = Field()
+  m_gridHorizontalLinesVisible = Field()
+  m_gridVerticalLinesVisible = Field()
+  m_gridHorizontalSubLinesVisible = Field()
+  m_gridVerticalSubLinesVisible = Field()
+  m_y1AxisWidth = Field()
+  m_y2AxisWidth = Field()
+  m_x1AxisHeight = Field()
+  m_x2AxisHeight = Field()
+  m_dragHandler = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graph.GET
+  def _getM_graph(self) -> Optional[QGraphsView]:
+    """
+    Reads Qt's data member 'QGraphsView * AxisRenderer::m_graph'.
+    """
+    #  reads the data member QGraphsView * AxisRenderer::m_graph
+    address = self.uglySide.call('ritual_get_12AxisRenderer7m_graph')
+    from . import QGraphsView
+    return QGraphsView._cuteAt(address)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderer::m_initialized'.
+    """
+    #  reads the data member bool AxisRenderer::m_initialized
+    return self.uglySide.call('ritual_get_12AxisRenderer13m_initialized')
+
+  @m_wasVertical.GET
+  def _getM_wasVertical(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderer::m_wasVertical'.
+    """
+    #  reads the data member bool AxisRenderer::m_wasVertical
+    return self.uglySide.call('ritual_get_12AxisRenderer13m_wasVertical')
+
+  @m_axisGrid.GET
+  def _getM_axisGrid(self) -> Optional[AxisGrid]:
+    """
+    Reads Qt's data member 'AxisGrid * AxisRenderer::m_axisGrid'.
+    """
+    #  reads the data member AxisGrid * AxisRenderer::m_axisGrid
+    address = self.uglySide.call('ritual_get_12AxisRenderer10m_axisGrid')
+    from . import AxisGrid
+    return AxisGrid._cuteAt(address)
+
+  @m_axisGridShadow.GET
+  def _getM_axisGridShadow(self) -> Optional[AxisGrid]:
+    """
+    Reads Qt's data member 'AxisGrid * AxisRenderer::m_axisGridShadow'.
+    """
+    #  reads the data member AxisGrid * AxisRenderer::m_axisGridShadow
+    address = self.uglySide.call(
+        'ritual_get_12AxisRenderer16m_axisGridShadow',
+    )
+    from . import AxisGrid
+    return AxisGrid._cuteAt(address)
+
+  @m_gridHorizontalLinesVisible.GET
+  def _getM_gridHorizontalLinesVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderer::m_gridHorizontalLinesVisible'.
+    """
+    #  reads the data member bool AxisRenderer::m_gridHorizontalLinesVisible
+    return self.uglySide.call(
+        'ritual_get_12AxisRenderer28m_gridHorizontalLinesVisible',
+    )
+
+  @m_gridVerticalLinesVisible.GET
+  def _getM_gridVerticalLinesVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool AxisRenderer::m_gridVerticalLinesVisible'.
+    """
+    #  reads the data member bool AxisRenderer::m_gridVerticalLinesVisible
+    return self.uglySide.call(
+        'ritual_get_12AxisRenderer26m_gridVerticalLinesVisible',
+    )
+
+  @m_gridHorizontalSubLinesVisible.GET
+  def _getM_gridHorizontalSubLinesVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    AxisRenderer::m_gridHorizontalSubLinesVisible'.
+    """
+    #  reads the data member bool
+    #      AxisRenderer::m_gridHorizontalSubLinesVisible
+    return self.uglySide.call(
+        'ritual_get_12AxisRenderer31m_gridHorizontalSubLinesVisible',
+    )
+
+  @m_gridVerticalSubLinesVisible.GET
+  def _getM_gridVerticalSubLinesVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    AxisRenderer::m_gridVerticalSubLinesVisible'.
+    """
+    #  reads the data member bool AxisRenderer::m_gridVerticalSubLinesVisible
+    return self.uglySide.call(
+        'ritual_get_12AxisRenderer29m_gridVerticalSubLinesVisible',
+    )
+
+  @m_y1AxisWidth.GET
+  def _getM_y1AxisWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisRenderer::m_y1AxisWidth'.
+    """
+    #  reads the data member qreal AxisRenderer::m_y1AxisWidth
+    return self.uglySide.call('ritual_get_12AxisRenderer13m_y1AxisWidth')
+
+  @m_y2AxisWidth.GET
+  def _getM_y2AxisWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisRenderer::m_y2AxisWidth'.
+    """
+    #  reads the data member qreal AxisRenderer::m_y2AxisWidth
+    return self.uglySide.call('ritual_get_12AxisRenderer13m_y2AxisWidth')
+
+  @m_x1AxisHeight.GET
+  def _getM_x1AxisHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisRenderer::m_x1AxisHeight'.
+    """
+    #  reads the data member qreal AxisRenderer::m_x1AxisHeight
+    return self.uglySide.call('ritual_get_12AxisRenderer14m_x1AxisHeight')
+
+  @m_x2AxisHeight.GET
+  def _getM_x2AxisHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal AxisRenderer::m_x2AxisHeight'.
+    """
+    #  reads the data member qreal AxisRenderer::m_x2AxisHeight
+    return self.uglySide.call('ritual_get_12AxisRenderer14m_x2AxisHeight')
+
+  @m_dragHandler.GET
+  def _getM_dragHandler(self) -> Optional[QQuickDragHandler]:
+    """
+    Reads Qt's data member 'QQuickDragHandler * AxisRenderer::m_dragHandler'.
+    """
+    #  reads the data member QQuickDragHandler * AxisRenderer::m_dragHandler
+    address = self.uglySide.call('ritual_get_12AxisRenderer13m_dragHandler')
+    from ..QtQuick import QQuickDragHandler
+    return QQuickDragHandler._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -227,6 +393,188 @@ class AxisRenderer(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graph.SET
+  def _setM_graph(self, value: QGraphsView) -> None:
+    """
+    Writes Qt's data member 'QGraphsView * AxisRenderer::m_graph'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphsView
+    if not isinstance(value, (QGraphsView, NoneType)):
+      raise TypeException('m_graph', value, QGraphsView, NoneType)
+    #  writes the data member QGraphsView * AxisRenderer::m_graph
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer7m_graph', self._addressOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderer::m_initialized'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool AxisRenderer::m_initialized
+    self.uglySide.call('ritual_set_12AxisRenderer13m_initialized', value)
+
+  @m_wasVertical.SET
+  def _setM_wasVertical(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderer::m_wasVertical'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_wasVertical', value, bool)
+    #  writes the data member bool AxisRenderer::m_wasVertical
+    self.uglySide.call('ritual_set_12AxisRenderer13m_wasVertical', value)
+
+  @m_axisGrid.SET
+  def _setM_axisGrid(self, value: AxisGrid) -> None:
+    """
+    Writes Qt's data member 'AxisGrid * AxisRenderer::m_axisGrid'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import AxisGrid
+    if not isinstance(value, (AxisGrid, NoneType)):
+      raise TypeException('m_axisGrid', value, AxisGrid, NoneType)
+    #  writes the data member AxisGrid * AxisRenderer::m_axisGrid
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer10m_axisGrid', self._addressOf(value),
+    )
+
+  @m_axisGridShadow.SET
+  def _setM_axisGridShadow(self, value: AxisGrid) -> None:
+    """
+    Writes Qt's data member 'AxisGrid * AxisRenderer::m_axisGridShadow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import AxisGrid
+    if not isinstance(value, (AxisGrid, NoneType)):
+      raise TypeException('m_axisGridShadow', value, AxisGrid, NoneType)
+    #  writes the data member AxisGrid * AxisRenderer::m_axisGridShadow
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer16m_axisGridShadow',
+        self._addressOf(value),
+    )
+
+  @m_gridHorizontalLinesVisible.SET
+  def _setM_gridHorizontalLinesVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    AxisRenderer::m_gridHorizontalLinesVisible'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridHorizontalLinesVisible', value, bool)
+    #  writes the data member bool AxisRenderer::m_gridHorizontalLinesVisible
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer28m_gridHorizontalLinesVisible', value,
+    )
+
+  @m_gridVerticalLinesVisible.SET
+  def _setM_gridVerticalLinesVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AxisRenderer::m_gridVerticalLinesVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridVerticalLinesVisible', value, bool)
+    #  writes the data member bool AxisRenderer::m_gridVerticalLinesVisible
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer26m_gridVerticalLinesVisible', value,
+    )
+
+  @m_gridHorizontalSubLinesVisible.SET
+  def _setM_gridHorizontalSubLinesVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    AxisRenderer::m_gridHorizontalSubLinesVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridHorizontalSubLinesVisible', value, bool)
+    #  writes the data member bool
+    #      AxisRenderer::m_gridHorizontalSubLinesVisible
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer31m_gridHorizontalSubLinesVisible', value,
+    )
+
+  @m_gridVerticalSubLinesVisible.SET
+  def _setM_gridVerticalSubLinesVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    AxisRenderer::m_gridVerticalSubLinesVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_gridVerticalSubLinesVisible', value, bool)
+    #  writes the data member bool
+    #      AxisRenderer::m_gridVerticalSubLinesVisible
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer29m_gridVerticalSubLinesVisible', value,
+    )
+
+  @m_y1AxisWidth.SET
+  def _setM_y1AxisWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisRenderer::m_y1AxisWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y1AxisWidth', value, int, float)
+    #  writes the data member qreal AxisRenderer::m_y1AxisWidth
+    self.uglySide.call('ritual_set_12AxisRenderer13m_y1AxisWidth', value)
+
+  @m_y2AxisWidth.SET
+  def _setM_y2AxisWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisRenderer::m_y2AxisWidth'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_y2AxisWidth', value, int, float)
+    #  writes the data member qreal AxisRenderer::m_y2AxisWidth
+    self.uglySide.call('ritual_set_12AxisRenderer13m_y2AxisWidth', value)
+
+  @m_x1AxisHeight.SET
+  def _setM_x1AxisHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisRenderer::m_x1AxisHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x1AxisHeight', value, int, float)
+    #  writes the data member qreal AxisRenderer::m_x1AxisHeight
+    self.uglySide.call('ritual_set_12AxisRenderer14m_x1AxisHeight', value)
+
+  @m_x2AxisHeight.SET
+  def _setM_x2AxisHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AxisRenderer::m_x2AxisHeight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_x2AxisHeight', value, int, float)
+    #  writes the data member qreal AxisRenderer::m_x2AxisHeight
+    self.uglySide.call('ritual_set_12AxisRenderer14m_x2AxisHeight', value)
+
+  @m_dragHandler.SET
+  def _setM_dragHandler(self, value: QQuickDragHandler) -> None:
+    """
+    Writes Qt's data member 'QQuickDragHandler *
+    AxisRenderer::m_dragHandler'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickDragHandler
+    if not isinstance(value, (QQuickDragHandler, NoneType)):
+      raise TypeException(
+          'm_dragHandler', value, QQuickDragHandler, NoneType)
+    #  writes the data member QQuickDragHandler * AxisRenderer::m_dragHandler
+    self.uglySide.call(
+        'ritual_set_12AxisRenderer13m_dragHandler', self._addressOf(value),
+    )
 
   @overload(QQuickItem, str, bool)
   @overload(NoneType, str, bool)

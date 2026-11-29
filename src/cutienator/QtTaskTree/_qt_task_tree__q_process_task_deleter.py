@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -43,9 +44,8 @@ class QProcessTaskDeleter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::QProcessTaskDeleter that has a ritual
-  and that Python can call so far, 2 names in all: 'syncAll', '__call__'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  and that Python can call so far, 2 names in all: 'syncAll', '__call__'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,6 +120,18 @@ class QProcessTaskDeleter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QProcessTaskDeleter:
+    """
+    Gives a new QtTaskTree::QProcessTaskDeleter made by Qt's copy
+    constructor: a C++ QtTaskTree::QProcessTaskDeleter of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QProcessTaskDeleter(self)
+
+  def __deepcopy__(self, memo: dict) -> QProcessTaskDeleter:
+    """As '__copy__': C++ copies a QtTaskTree::QProcessTaskDeleter whole."""
+    return QProcessTaskDeleter(self)
+
   @overload(QProcess)
   @overload(NoneType)
   def __call__(self, process: Optional[QProcess]) -> None:
@@ -147,6 +159,46 @@ class QProcessTaskDeleter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::QProcessTaskDeleter::QProcessTaskDeleter()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qprocesstaskdeleter.html
+    """
+    #  QtTaskTree::QProcessTaskDeleter::QProcessTaskDeleter()
+    self._noteCreation(QProcessTaskDeleter, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree19QProcessTaskDeleterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProcessTaskDeleter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtTaskTree::QProcessTaskDeleter::QProcessTaskDeleter(const
+    QtTaskTree::QProcessTaskDeleter &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-qprocesstaskdeleter.html
+
+    Parameters
+    ----------
+
+    other : QProcessTaskDeleter
+      Passed on as a value: Qt reads the C++ QtTaskTree::QProcessTaskDeleter,
+      which stays Python's own.
+    """
+    #  QtTaskTree::QProcessTaskDeleter::QProcessTaskDeleter(const
+    #      QtTaskTree::QProcessTaskDeleter &other)
+    self._noteCreation(QProcessTaskDeleter, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree19QProcessTaskDeleterC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

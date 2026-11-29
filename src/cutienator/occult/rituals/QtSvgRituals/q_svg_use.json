@@ -31,6 +31,14 @@
     "ritual_ZNK7QSvgUse5startEv": ["address", "address"],
     "ritual_ZNK7QSvgUse11isRecursingEv": ["bool", "address"],
     "ritual_take_QSvgUse": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK7QSvgUse4typeEv": ["int", "address"]
+    "ritual_own_ZNK7QSvgUse4typeEv": ["int", "address"],
+    "ritual_get_7QSvgUse6m_link": ["address", "address"],
+    "ritual_set_7QSvgUse6m_link": ["nothing", "address", "address"],
+    "ritual_get_7QSvgUse7m_start": ["address", "address"],
+    "ritual_set_7QSvgUse7m_start": ["nothing", "address", "address"],
+    "ritual_get_7QSvgUse8m_linkId": ["text", "address"],
+    "ritual_set_7QSvgUse8m_linkId": ["nothing", "address", "text"],
+    "ritual_get_7QSvgUse11m_recursing": ["bool", "address"],
+    "ritual_set_7QSvgUse11m_recursing": ["nothing", "address", "bool"]
   }
 }

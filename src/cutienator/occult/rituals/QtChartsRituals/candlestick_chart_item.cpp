@@ -1245,3 +1245,119 @@ void ritual_own_ZN20CandlestickChartItem19handleDomainUpdatedEv(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  reads the data member QRectF CandlestickChartItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_20CandlestickChartItem14m_boundingRect(
+    CandlestickChartItem *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF CandlestickChartItem::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem14m_boundingRect(
+    CandlestickChartItem *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member QCandlestickSeries * CandlestickChartItem::m_series
+extern "C" Q_DECL_EXPORT
+QCandlestickSeries *ritual_get_20CandlestickChartItem8m_series(
+    CandlestickChartItem *self) {
+  return self->m_series;
+}
+
+//  writes the data member QCandlestickSeries *
+//      CandlestickChartItem::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem8m_series(
+    CandlestickChartItem *self,
+    QCandlestickSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member int CandlestickChartItem::m_seriesIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20CandlestickChartItem13m_seriesIndex(
+    CandlestickChartItem *self) {
+  return self->m_seriesIndex;
+}
+
+//  writes the data member int CandlestickChartItem::m_seriesIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem13m_seriesIndex(
+    CandlestickChartItem *self,
+    int value) {
+  self->m_seriesIndex = value;
+}
+
+//  reads the data member int CandlestickChartItem::m_seriesCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20CandlestickChartItem13m_seriesCount(
+    CandlestickChartItem *self) {
+  return self->m_seriesCount;
+}
+
+//  writes the data member int CandlestickChartItem::m_seriesCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem13m_seriesCount(
+    CandlestickChartItem *self,
+    int value) {
+  self->m_seriesCount = value;
+}
+
+//  reads the data member QList<qreal> CandlestickChartItem::m_timestamps
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_20CandlestickChartItem12m_timestamps(
+    CandlestickChartItem *self) {
+  return &self->m_timestamps;
+}
+
+//  writes the data member QList<qreal> CandlestickChartItem::m_timestamps
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem12m_timestamps(
+    CandlestickChartItem *self,
+    const QList<double> *value) {
+  self->m_timestamps = *value;
+}
+
+//  reads the data member qreal CandlestickChartItem::m_timePeriod
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20CandlestickChartItem12m_timePeriod(
+    CandlestickChartItem *self) {
+  return self->m_timePeriod;
+}
+
+//  writes the data member qreal CandlestickChartItem::m_timePeriod
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem12m_timePeriod(
+    CandlestickChartItem *self,
+    qreal value) {
+  self->m_timePeriod = value;
+}
+
+//  reads the data member CandlestickAnimation *
+//      CandlestickChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+CandlestickAnimation *ritual_get_20CandlestickChartItem11m_animation(
+    CandlestickChartItem *self) {
+  return self->m_animation;
+}
+
+//  writes the data member CandlestickAnimation *
+//      CandlestickChartItem::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20CandlestickChartItem11m_animation(
+    CandlestickChartItem *self,
+    CandlestickAnimation *value) {
+  self->m_animation = value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

@@ -114,6 +114,200 @@
     ],
     "ritual_own_ZNK23QAbstractSpinBoxPrivate28calculateAdaptiveDecimalStepEi": [
       "address", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate6prefix": ["text", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate6prefix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate6suffix": ["text", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate6suffix": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate16specialValueText": [
+      "text", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate16specialValueText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate5value": ["address", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate7minimum": ["address", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate7minimum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate7maximum": ["address", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate7maximum": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate10singleStep": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate10singleStep": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate9hoverRect": ["address", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate9hoverRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate10cachedText": ["text", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate10cachedText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate11cachedValue": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate11cachedValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate14cachedSizeHint": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate14cachedSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate21cachedMinimumSizeHint": [
+      "address", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate21cachedMinimumSizeHint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate4edit": ["address", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate4edit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate9validator": ["address", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate9validator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate4type": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate22spinClickTimerInterval": [
+      "int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate22spinClickTimerInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate31spinClickThresholdTimerInterval": [
+      "int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate31spinClickThresholdTimerInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate23effectiveSpinRepeatRate": [
+      "double", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate23effectiveSpinRepeatRate": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate12acceleration": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate12acceleration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate19wheelDeltaRemainder": [
+      "int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate19wheelDeltaRemainder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate17keyboardModifiers": [
+      "int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate17keyboardModifiers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate12stepModifier": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate12stepModifier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate14correctionMode": [
+      "int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate14correctionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate8stepType": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate8stepType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate13buttonSymbols": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate13buttonSymbols": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate12hoverControl": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate12hoverControl": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate11cachedState": ["int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate11cachedState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate11buttonState": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate11buttonState": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate11pendingEmit": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate11pendingEmit": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate8readOnly": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate8readOnly": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate8wrapping": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate8wrapping": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate27ignoreCursorPositionChanged": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate27ignoreCursorPositionChanged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate5frame": ["unsigned int", "address"],
+    "ritual_set_23QAbstractSpinBoxPrivate5frame": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate10accelerate": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate10accelerate": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate16keyboardTracking": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate16keyboardTracking": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate7cleared": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate7cleared": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate16ignoreUpdateEdit": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate16ignoreUpdateEdit": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_23QAbstractSpinBoxPrivate18showGroupSeparator": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_23QAbstractSpinBoxPrivate18showGroupSeparator": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

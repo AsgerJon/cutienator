@@ -193,3 +193,24 @@ void ritual_own_ZN9Qt3DInput5Input17AbstractAxisInput16syncFromFrontEndEPKN8Qt3D
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::AbstractAxisInput::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_9Qt3DInput5Input17AbstractAxisInput14m_sourceDevice(
+    Qt3DInput::Input::AbstractAxisInput *self) {
+  return &self->m_sourceDevice;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DInput::Input::AbstractAxisInput::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input17AbstractAxisInput14m_sourceDevice(
+    Qt3DInput::Input::AbstractAxisInput *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_sourceDevice = *value;
+}

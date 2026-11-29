@@ -5,6 +5,29 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN24DeferredQPropertyBindingD1Ev": ["nothing", "address"]
+    "ritual_ZN24DeferredQPropertyBindingD1Ev": ["nothing", "address"],
+    "ritual_ZN24DeferredQPropertyBindingC1Ev": ["address"],
+    "ritual_ZN24DeferredQPropertyBindingC1ERKS_": ["address", "address"],
+    "ritual_get_24DeferredQPropertyBinding6target": ["address", "address"],
+    "ritual_set_24DeferredQPropertyBinding6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24DeferredQPropertyBinding12properyIndex": ["int", "address"],
+    "ritual_set_24DeferredQPropertyBinding12properyIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24DeferredQPropertyBinding7binding": ["address", "address"],
+    "ritual_set_24DeferredQPropertyBinding7binding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_DeferredQPropertyBinding": ["address"],
+    "ritual_list_add_DeferredQPropertyBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DeferredQPropertyBinding": ["long long", "address"],
+    "ritual_list_at_DeferredQPropertyBinding": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DeferredQPropertyBinding": ["nothing", "address"]
   }
 }

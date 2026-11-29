@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -60,7 +62,9 @@ class QSvgText(QSvgNode):
   'type', 'separateFillStroke', 'addTspan', 'tspans', 'addText',
   'addLineBreak', 'setWhitespaceMode', 'internalFastBounds',
   'internalBounds', 'position', 'size', 'whitespaceMode', 'draw_helper'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgText that Python can read are attributes, 5 in all: 'm_coord',
+  'm_size', 'm_tspans', 'm_type', 'm_mode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,12 +118,76 @@ class QSvgText(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgText, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_coord = Field()
+  m_size = Field()
+  m_tspans = Field()
+  m_type = Field()
+  m_mode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_coord.GET
+  def _getM_coord(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QSvgText::m_coord' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgText. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF QSvgText::m_coord
+    address = self.uglySide.call('ritual_get_8QSvgText7m_coord')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_size.GET
+  def _getM_size(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QSvgText::m_size' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSvgText. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizeF QSvgText::m_size
+    address = self.uglySide.call('ritual_get_8QSvgText6m_size')
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_tspans.GET
+  def _getM_tspans(self) -> QList[QSvgTspan]:
+    """
+    Reads Qt's data member 'QList<QSvgTspan *> QSvgText::m_tspans' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgText. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSvgTspan *> QSvgText::m_tspans
+    address = self.uglySide.call('ritual_get_8QSvgText8m_tspans')
+    from . import QSvgTspan
+    return QList[QSvgTspan]._cuteInside(address, self)
+
+  @m_type.GET
+  def _getM_type(self) -> QSvgNode.Type:
+    """
+    Reads Qt's data member 'QSvgNode::Type QSvgText::m_type'.
+    """
+    #  reads the data member Type QSvgText::m_type
+    return QSvgNode.Type(self.uglySide.call('ritual_get_8QSvgText6m_type'))
+
+  @m_mode.GET
+  def _getM_mode(self) -> WhitespaceMode:
+    """
+    Reads Qt's data member 'QSvgText::WhitespaceMode QSvgText::m_mode'.
+    """
+    #  reads the data member WhitespaceMode QSvgText::m_mode
+    return QSvgText.WhitespaceMode(self.uglySide.call(
+        'ritual_get_8QSvgText6m_mode',
+    ))
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -359,6 +427,68 @@ class QSvgText(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_coord.SET
+  def _setM_coord(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QSvgText::m_coord'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_coord', value, QPointF)
+    #  writes the data member QPointF QSvgText::m_coord
+    self.uglySide.call(
+        'ritual_set_8QSvgText7m_coord', self._valueOf(value, 'QPointF'),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QSvgText::m_size'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_size', value, QSizeF)
+    #  writes the data member QSizeF QSvgText::m_size
+    self.uglySide.call('ritual_set_8QSvgText6m_size', self._valueOf(value))
+
+  @m_tspans.SET
+  def _setM_tspans(self, value: QList[QSvgTspan]) -> None:
+    """
+    Writes Qt's data member 'QList<QSvgTspan *> QSvgText::m_tspans'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSvgTspan
+    if isinstance(value, (list, tuple)):
+      value = QList[QSvgTspan](value)
+    if not isinstance(value, QList[QSvgTspan]):
+      raise TypeException('m_tspans', value, QList[QSvgTspan])
+    #  writes the data member QList<QSvgTspan *> QSvgText::m_tspans
+    self.uglySide.call('ritual_set_8QSvgText8m_tspans', self._valueOf(value))
+
+  @m_type.SET
+  def _setM_type(self, value: QSvgNode.Type) -> None:
+    """
+    Writes Qt's data member 'QSvgNode::Type QSvgText::m_type'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgNode.Type):
+      raise TypeException('m_type', value, QSvgNode.Type)
+    #  writes the data member Type QSvgText::m_type
+    self.uglySide.call('ritual_set_8QSvgText6m_type', value.value)
+
+  @m_mode.SET
+  def _setM_mode(self, value: WhitespaceMode) -> None:
+    """
+    Writes Qt's data member 'QSvgText::WhitespaceMode QSvgText::m_mode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSvgText.WhitespaceMode):
+      raise TypeException('m_mode', value, QSvgText.WhitespaceMode)
+    #  writes the data member WhitespaceMode QSvgText::m_mode
+    self.uglySide.call('ritual_set_8QSvgText6m_mode', value.value)
 
   @overload(QSizeF)
   def setTextArea(self, size: QSizeF) -> None:

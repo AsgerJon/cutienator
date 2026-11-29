@@ -37,8 +37,8 @@ class QIslamicCivilCalendar(QHijriCalendar):
 
   Every function of Qt's QIslamicCivilCalendar that has a ritual and that
   Python can call so far, 5 names in all: 'name', 'nameList', 'isLeapYear',
-  'dateToJulianDay', 'julianDayToDate'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'dateToJulianDay', 'julianDayToDate'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What to expect
   --------------
@@ -224,6 +224,21 @@ class QIslamicCivilCalendar(QHijriCalendar):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QIslamicCivilCalendar::QIslamicCivilCalendar()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qislamiccivilcalendar.html#QIslamicCivilCalendar
+    """
+    #  QIslamicCivilCalendar::QIslamicCivilCalendar()
+    self._noteCreation(QIslamicCivilCalendar, lambda: Rituals.call(
+        'ritual_ZN21QIslamicCivilCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

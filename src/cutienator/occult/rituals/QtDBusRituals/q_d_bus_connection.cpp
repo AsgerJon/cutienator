@@ -447,3 +447,26 @@ QDBusConnection *ritual_ZN15QDBusConnectionC1EP22QDBusConnectionPrivate(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  reads the data member QDBusConnectionPrivate * QDBusConnection::d
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate *ritual_get_15QDBusConnection1d(
+    QDBusConnection *self) {
+  return self->d;
+}
+
+//  writes the data member QDBusConnectionPrivate * QDBusConnection::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusConnection1d(
+    QDBusConnection *self,
+    QDBusConnectionPrivate *value) {
+  self->d = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

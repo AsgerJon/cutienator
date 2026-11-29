@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QSharedMemoryPrivate(QObjectPrivate):
   Python can call so far, 10 names in all: 'q_func', 'constructBackend',
   'destructBackend', 'handle', 'cleanHandle', 'attach', 'detach', 'setError',
   'setUnixErrorString', 'tryLocker'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSharedMemoryPrivate that Python
+  can read are attributes, 5 in all: 'size', 'nativeKey', 'errorString',
+  'lockedByMe', 'error'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,6 +64,8 @@ class QSharedMemoryPrivate(QObjectPrivate):
     in Python what 'QSharedMemory *QSharedMemoryPrivate::q_func()' takes.
   - Qt's 'QSharedMemoryPrivate::~QSharedMemoryPrivate()': the destructor:
     Python never removes a C++ QSharedMemoryPrivate.
+  - Qt's 'reads the data member void * QSharedMemoryPrivate::memory': gives
+    'void', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -97,7 +103,9 @@ class QSharedMemoryPrivate(QObjectPrivate):
     -----------
 
     No function of Qt's QSharedMemoryPrivate::Backend yet. It can be made
-    from Python, in 1 way; see '__init__'.
+    from Python, in 1 way; see '__init__'. The data members of Qt's
+    QSharedMemoryPrivate::Backend that Python can read are attributes, 3 in
+    all: 'posix', 'sysv', 'win32'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -135,6 +143,15 @@ class QSharedMemoryPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSharedMemoryPrivate::Backend, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    posix = Field()
+    sysv = Field()
+    win32 = Field()
 
     #  Virtual Variables
 
@@ -142,9 +159,111 @@ class QSharedMemoryPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @posix.GET
+    def _getPosix(self) -> QSharedMemoryPosix:
+      """
+      Reads Qt's data member 'QSharedMemoryPosix
+      QSharedMemoryPrivate::Backend::posix' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSharedMemoryPrivate::Backend. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSharedMemoryPosix
+      #      QSharedMemoryPrivate::Backend::posix
+      address = self.uglySide.call(
+          'ritual_get_20QSharedMemoryPrivate7Backend5posix',
+      )
+      from . import QSharedMemoryPosix
+      return QSharedMemoryPosix._cuteInside(address, self)
+
+    @sysv.GET
+    def _getSysv(self) -> QSharedMemorySystemV:
+      """
+      Reads Qt's data member 'QSharedMemorySystemV
+      QSharedMemoryPrivate::Backend::sysv' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QSharedMemoryPrivate::Backend. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSharedMemorySystemV
+      #      QSharedMemoryPrivate::Backend::sysv
+      address = self.uglySide.call(
+          'ritual_get_20QSharedMemoryPrivate7Backend4sysv',
+      )
+      from . import QSharedMemorySystemV
+      return QSharedMemorySystemV._cuteInside(address, self)
+
+    @win32.GET
+    def _getWin32(self) -> QSharedMemoryWin32:
+      """
+      Reads Qt's data member 'QSharedMemoryWin32
+      QSharedMemoryPrivate::Backend::win32' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSharedMemoryPrivate::Backend. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QSharedMemoryWin32
+      #      QSharedMemoryPrivate::Backend::win32
+      address = self.uglySide.call(
+          'ritual_get_20QSharedMemoryPrivate7Backend5win32',
+      )
+      from . import QSharedMemoryWin32
+      return QSharedMemoryWin32._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @posix.SET
+    def _setPosix(self, value: QSharedMemoryPosix) -> None:
+      """
+      Writes Qt's data member 'QSharedMemoryPosix
+      QSharedMemoryPrivate::Backend::posix'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSharedMemoryPosix
+      if not isinstance(value, QSharedMemoryPosix):
+        raise TypeException('posix', value, QSharedMemoryPosix)
+      #  writes the data member QSharedMemoryPosix
+      #      QSharedMemoryPrivate::Backend::posix
+      self.uglySide.call(
+          'ritual_set_20QSharedMemoryPrivate7Backend5posix',
+          self._valueOf(value),
+      )
+
+    @sysv.SET
+    def _setSysv(self, value: QSharedMemorySystemV) -> None:
+      """
+      Writes Qt's data member 'QSharedMemorySystemV
+      QSharedMemoryPrivate::Backend::sysv'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSharedMemorySystemV
+      if not isinstance(value, QSharedMemorySystemV):
+        raise TypeException('sysv', value, QSharedMemorySystemV)
+      #  writes the data member QSharedMemorySystemV
+      #      QSharedMemoryPrivate::Backend::sysv
+      self.uglySide.call(
+          'ritual_set_20QSharedMemoryPrivate7Backend4sysv',
+          self._valueOf(value),
+      )
+
+    @win32.SET
+    def _setWin32(self, value: QSharedMemoryWin32) -> None:
+      """
+      Writes Qt's data member 'QSharedMemoryWin32
+      QSharedMemoryPrivate::Backend::win32'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSharedMemoryWin32
+      if not isinstance(value, QSharedMemoryWin32):
+        raise TypeException('win32', value, QSharedMemoryWin32)
+      #  writes the data member QSharedMemoryWin32
+      #      QSharedMemoryPrivate::Backend::win32
+      self.uglySide.call(
+          'ritual_set_20QSharedMemoryPrivate7Backend5win32',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +335,16 @@ class QSharedMemoryPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSharedMemoryPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  size = Field()
+  nativeKey = Field()
+  errorString = Field()
+  lockedByMe = Field()
+  error = Field()
 
   #  Virtual Variables
 
@@ -223,9 +352,128 @@ class QSharedMemoryPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @size.GET
+  def _getSize(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QSharedMemoryPrivate::size'.
+    """
+    #  reads the data member qsizetype QSharedMemoryPrivate::size
+    return self.uglySide.call('ritual_get_20QSharedMemoryPrivate4size')
+
+  @nativeKey.GET
+  def _getNativeKey(self) -> QNativeIpcKey:
+    """
+    Reads Qt's data member 'QNativeIpcKey QSharedMemoryPrivate::nativeKey' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSharedMemoryPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QNativeIpcKey QSharedMemoryPrivate::nativeKey
+    address = self.uglySide.call(
+        'ritual_get_20QSharedMemoryPrivate9nativeKey',
+    )
+    return QNativeIpcKey._cuteInside(address, self)
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QSharedMemoryPrivate::errorString'.
+    """
+    #  reads the data member QString QSharedMemoryPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_20QSharedMemoryPrivate11errorString',
+    )
+
+  @lockedByMe.GET
+  def _getLockedByMe(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSharedMemoryPrivate::lockedByMe'.
+    """
+    #  reads the data member bool QSharedMemoryPrivate::lockedByMe
+    return self.uglySide.call(
+        'ritual_get_20QSharedMemoryPrivate10lockedByMe',
+    )
+
+  @error.GET
+  def _getError(self) -> QSharedMemory.SharedMemoryError:
+    """
+    Reads Qt's data member 'QSharedMemory::SharedMemoryError
+    QSharedMemoryPrivate::error'.
+    """
+    #  reads the data member QSharedMemory::SharedMemoryError
+    #      QSharedMemoryPrivate::error
+    return QSharedMemory.SharedMemoryError(self.uglySide.call(
+        'ritual_get_20QSharedMemoryPrivate5error',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @size.SET
+  def _setSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QSharedMemoryPrivate::size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('size', value, int)
+    #  writes the data member qsizetype QSharedMemoryPrivate::size
+    self.uglySide.call('ritual_set_20QSharedMemoryPrivate4size', value)
+
+  @nativeKey.SET
+  def _setNativeKey(self, value: QNativeIpcKey) -> None:
+    """
+    Writes Qt's data member 'QNativeIpcKey QSharedMemoryPrivate::nativeKey'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNativeIpcKey):
+      raise TypeException('nativeKey', value, QNativeIpcKey)
+    #  writes the data member QNativeIpcKey QSharedMemoryPrivate::nativeKey
+    self.uglySide.call(
+        'ritual_set_20QSharedMemoryPrivate9nativeKey', self._valueOf(value),
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSharedMemoryPrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QSharedMemoryPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_20QSharedMemoryPrivate11errorString', value,
+    )
+
+  @lockedByMe.SET
+  def _setLockedByMe(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSharedMemoryPrivate::lockedByMe'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lockedByMe', value, bool)
+    #  writes the data member bool QSharedMemoryPrivate::lockedByMe
+    self.uglySide.call(
+        'ritual_set_20QSharedMemoryPrivate10lockedByMe', value,
+    )
+
+  @error.SET
+  def _setError(self, value: QSharedMemory.SharedMemoryError) -> None:
+    """
+    Writes Qt's data member 'QSharedMemory::SharedMemoryError
+    QSharedMemoryPrivate::error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSharedMemory.SharedMemoryError):
+      raise TypeException('error', value, QSharedMemory.SharedMemoryError)
+    #  writes the data member QSharedMemory::SharedMemoryError
+    #      QSharedMemoryPrivate::error
+    self.uglySide.call(
+        'ritual_set_20QSharedMemoryPrivate5error', value.value,
+    )
 
   @overload(QSharedMemory.SharedMemoryError, str)
   def setError(

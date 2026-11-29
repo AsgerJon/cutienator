@@ -21,7 +21,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QMetaObject
+from ..QtCore import QList, QMetaObject
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -2397,17 +2397,11 @@ class Object(QV4.Managed):
         index, self._valueOf(value),
     )
 
-  @overload(int, QV4.Value, int)
-  @overload(int, NoneType, int)
-  def arrayPut(
-      self,
-      index: int,
-      values: Optional[QV4.Value],
-      n: int,
-  ) -> bool:
+  @overload(int, QList[QV4.Value])
+  def arrayPut(self, index: int, values: QList[QV4.Value]) -> bool:
     """
-    Calls Qt's 'bool QV4::Object::arrayPut(uint index, const Value *values,
-    uint n)'.
+    Calls Qt's 'bool QV4::Object::arrayPut(uint index, const
+    QList<QV4::Value> &values)'.
 
     Qt's own words: https://doc.qt.io/qt-6/qv4-object.html#arrayPut
 
@@ -2417,17 +2411,16 @@ class Object(QV4.Managed):
     index : int
       Passed on as it is.
 
-    values : Optional[QV4.Value]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    n : int
-      Passed on as it is.
+    values : QList[QV4.Value]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
     """
-    #  bool QV4::Object::arrayPut(uint index, const Value *values, uint n)
+    #  bool QV4::Object::arrayPut(uint index, const QList<QV4::Value>
+    #      &values)
     return self.uglySide.call(
-        'ritual_ZN3QV46Object8arrayPutEjPKNS_5ValueEj',
-        index, self._addressOf(values), n,
+        'ritual_listed_ZN3QV46Object8arrayPutEjPKNS_5ValueEj',
+        index, self._valueOf(values),
     )
 
   @overload(QV4.Value)

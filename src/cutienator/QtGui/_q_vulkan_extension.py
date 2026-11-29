@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QVulkanExtension(CuteMixin, metaclass=MetaCute):
@@ -24,8 +30,10 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QVulkanExtension yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QVulkanExtension yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QVulkanExtension that Python
+  can read are attributes, 2 in all: 'name', 'version'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +77,13 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVulkanExtension, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  version = Field()
 
   #  Virtual Variables
 
@@ -76,9 +91,55 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QVulkanExtension::name' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QVulkanExtension. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QVulkanExtension::name
+    address = self.uglySide.call('ritual_get_16QVulkanExtension4name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'uint32_t QVulkanExtension::version'.
+    """
+    #  reads the data member uint32_t QVulkanExtension::version
+    return self.uglySide.call('ritual_get_16QVulkanExtension7version')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QVulkanExtension::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray QVulkanExtension::name
+    self.uglySide.call(
+        'ritual_set_16QVulkanExtension4name', self._valueOf(value),
+    )
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint32_t QVulkanExtension::version'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member uint32_t QVulkanExtension::version
+    self.uglySide.call('ritual_set_16QVulkanExtension7version', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,9 +149,56 @@ class QVulkanExtension(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVulkanExtension:
+    """
+    Gives a new QVulkanExtension made by Qt's copy constructor: a C++
+    QVulkanExtension of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QVulkanExtension(self)
+
+  def __deepcopy__(self, memo: dict) -> QVulkanExtension:
+    """As '__copy__': C++ copies a QVulkanExtension whole."""
+    return QVulkanExtension(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QVulkanExtension::QVulkanExtension()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkanextension.html#QVulkanExtension
+    """
+    #  QVulkanExtension::QVulkanExtension()
+    self._noteCreation(QVulkanExtension, lambda: Rituals.call(
+        'ritual_ZN16QVulkanExtensionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVulkanExtension) -> None:
+    """
+    Notes what was given, for Qt's 'QVulkanExtension::QVulkanExtension(const
+    QVulkanExtension &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvulkanextension.html#QVulkanExtension
+
+    Parameters
+    ----------
+
+    other : QVulkanExtension
+      Passed on as a value: Qt reads the C++ QVulkanExtension, which stays
+      Python's own.
+    """
+    #  QVulkanExtension::QVulkanExtension(const QVulkanExtension &other)
+    self._noteCreation(QVulkanExtension, lambda: Rituals.call(
+        'ritual_ZN16QVulkanExtensionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

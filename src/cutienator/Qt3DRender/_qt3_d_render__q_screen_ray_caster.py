@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QPoint
 else:
@@ -44,9 +45,9 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
   -----------
 
   Every function of Qt's Qt3DRender::QScreenRayCaster that has a ritual and
-  that Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'position', 'setPosition', 'trigger', 'positionChanged'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 7 names in all: 'metaObject', 'tr',
+  'position', 'setPosition', 'trigger', 'pick', 'positionChanged'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +58,6 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QScreenRayCaster::~QScreenRayCaster()': the destructor:
     Python never removes a C++ Qt3DRender::QScreenRayCaster.
-  - Qt's 'Qt3DRender::QAbstractRayCaster::Hits
-    Qt3DRender::QScreenRayCaster::pick(const QPoint &position)': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -80,9 +78,6 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
   - Qt tells when it has removed the C++ Qt3DRender::QScreenRayCaster. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QScreenRayCaster that has no cute function
-    yet, 'pick', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,6 +348,36 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
     )
 
   @overload(QPoint)
+  def pick(self, position: QPoint) -> QList[Qt3DRender.QRayCasterHit]:
+    """
+    Calls Qt's 'Qt3DRender::QAbstractRayCaster::Hits
+    Qt3DRender::QScreenRayCaster::pick(const QPoint &position)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qscreenraycaster.html#pick
+
+    Parameters
+    ----------
+
+    position : QPoint
+      Passed on as a value: Qt reads the C++ QPoint, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRayCasterHit]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  Qt3DRender::QAbstractRayCaster::Hits
+    #      Qt3DRender::QScreenRayCaster::pick(const QPoint &position)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender16QScreenRayCaster4pickERK6QPoint',
+        self._valueOf(position),
+    )
+    return QList[Qt3DRender.QRayCasterHit]._cuteOwning(address)
+
+  @overload(QPoint)
   def positionChanged(self, position: QPoint) -> None:
     """
     Calls Qt's 'void Qt3DRender::QScreenRayCaster::positionChanged(const
@@ -374,16 +399,3 @@ class QScreenRayCaster(Qt3DRender.QAbstractRayCaster):
         'ritual_ZN10Qt3DRender16QScreenRayCaster15positionChangedERK6QPoint',
         self._valueOf(position),
     )
-
-  @staticmethod
-  def pick(*__, **_) -> Never:
-    """
-    Qt's 'Qt3DRender::QAbstractRayCaster::Hits
-    Qt3DRender::QScreenRayCaster::pick(const QPoint &position)': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QScreenRayCaster.pick' has no cute function yet. Qt's "
-        "'Qt3DRender::QAbstractRayCaster::Hits "
-        "Qt3DRender::QScreenRayCaster::pick(const QPoint &position)': gives "
-        "a type Python has no way to take yet.")

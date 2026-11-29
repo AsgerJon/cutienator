@@ -102,3 +102,24 @@ bool ritual_take_Qt3DRender_Render_UpdateShaderDataTransformJob(
     void *call) {
   return static_cast<CuteQt3DRender_Render_UpdateShaderDataTransformJob *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::UpdateShaderDataTransformJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render28UpdateShaderDataTransformJob9m_manager(
+    Qt3DRender::Render::UpdateShaderDataTransformJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::UpdateShaderDataTransformJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render28UpdateShaderDataTransformJob9m_manager(
+    Qt3DRender::Render::UpdateShaderDataTransformJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}

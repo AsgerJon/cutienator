@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QQuickLayoutPrivate
@@ -39,7 +41,10 @@ class QQuickStackLayoutPrivate(QQuickLayoutPrivate):
 
   Every function of Qt's QQuickStackLayoutPrivate that has a ritual and that
   Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickStackLayoutPrivate that Python can read are attributes, 3 in all:
+  'count', 'currentIndex', 'explicitCurrentIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,14 @@ class QQuickStackLayoutPrivate(QQuickLayoutPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStackLayoutPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  count = Field()
+  currentIndex = Field()
+  explicitCurrentIndex = Field()
 
   #  Virtual Variables
 
@@ -85,9 +98,78 @@ class QQuickStackLayoutPrivate(QQuickLayoutPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStackLayoutPrivate::count'.
+    """
+    #  reads the data member int QQuickStackLayoutPrivate::count
+    return self.uglySide.call('ritual_get_24QQuickStackLayoutPrivate5count')
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickStackLayoutPrivate::currentIndex'.
+    """
+    #  reads the data member int QQuickStackLayoutPrivate::currentIndex
+    return self.uglySide.call(
+        'ritual_get_24QQuickStackLayoutPrivate12currentIndex',
+    )
+
+  @explicitCurrentIndex.GET
+  def _getExplicitCurrentIndex(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickStackLayoutPrivate::explicitCurrentIndex'.
+    """
+    #  reads the data member bool
+    #      QQuickStackLayoutPrivate::explicitCurrentIndex
+    return self.uglySide.call(
+        'ritual_get_24QQuickStackLayoutPrivate20explicitCurrentIndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStackLayoutPrivate::count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member int QQuickStackLayoutPrivate::count
+    self.uglySide.call('ritual_set_24QQuickStackLayoutPrivate5count', value)
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickStackLayoutPrivate::currentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int QQuickStackLayoutPrivate::currentIndex
+    self.uglySide.call(
+        'ritual_set_24QQuickStackLayoutPrivate12currentIndex', value,
+    )
+
+  @explicitCurrentIndex.SET
+  def _setExplicitCurrentIndex(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickStackLayoutPrivate::explicitCurrentIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitCurrentIndex', value, bool)
+    #  writes the data member bool
+    #      QQuickStackLayoutPrivate::explicitCurrentIndex
+    self.uglySide.call(
+        'ritual_set_24QQuickStackLayoutPrivate20explicitCurrentIndex', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

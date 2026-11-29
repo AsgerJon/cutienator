@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QKeySequencePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'keyName'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QKeySequencePrivate that Python can read are attributes, 1 in all: 'ref';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -126,6 +130,12 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKeySequencePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
 
   #  Virtual Variables
 
@@ -133,9 +143,36 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QKeySequencePrivate::ref' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QKeySequencePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QKeySequencePrivate::ref
+    address = self.uglySide.call('ritual_get_19QKeySequencePrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QKeySequencePrivate::ref'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QKeySequencePrivate::ref
+    self.uglySide.call(
+        'ritual_set_19QKeySequencePrivate3ref', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +181,18 @@ class QKeySequencePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QKeySequencePrivate:
+    """
+    Gives a new QKeySequencePrivate made by Qt's copy constructor: a C++
+    QKeySequencePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QKeySequencePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QKeySequencePrivate:
+    """As '__copy__': C++ copies a QKeySequencePrivate whole."""
+    return QKeySequencePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

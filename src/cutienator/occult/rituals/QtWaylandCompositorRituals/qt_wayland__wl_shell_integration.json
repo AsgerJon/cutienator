@@ -83,6 +83,44 @@
     ],
     "ritual_own_ZN9QtWayland18WlShellIntegration11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland18WlShellIntegration6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration12grabberState": [
+      "int", "address"
+    ],
+    "ritual_set_9QtWayland18WlShellIntegration12grabberState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration7isPopup": ["bool", "address"],
+    "ritual_set_9QtWayland18WlShellIntegration7isPopup": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration12currentState": [
+      "int", "address"
+    ],
+    "ritual_set_9QtWayland18WlShellIntegration12currentState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration9nextState": ["int", "address"],
+    "ritual_set_9QtWayland18WlShellIntegration9nextState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration14normalPosition": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland18WlShellIntegration14normalPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland18WlShellIntegration13finalPosition": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland18WlShellIntegration13finalPosition": [
+      "nothing", "address", "address"
     ]
   }
 }

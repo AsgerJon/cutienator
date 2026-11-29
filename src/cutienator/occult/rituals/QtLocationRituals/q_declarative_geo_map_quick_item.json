@@ -110,6 +110,54 @@
     ],
     "ritual_own_ZN27QDeclarativeGeoMapQuickItem20afterViewportChangedERK26QGeoMapViewportChangeEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem11coordinate_": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem11coordinate_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem9geoshape_": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem9geoshape_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem17opacityContainer_": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem17opacityContainer_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem12anchorPoint_": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem12anchorPoint_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem10zoomLevel_": [
+      "double", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem10zoomLevel_": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem20mapAndSourceItemSet_": [
+      "bool", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem20mapAndSourceItemSet_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem17updatingGeometry_": [
+      "bool", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem17updatingGeometry_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QDeclarativeGeoMapQuickItem7matrix_": [
+      "address", "address"
+    ],
+    "ritual_set_27QDeclarativeGeoMapQuickItem7matrix_": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -188,3 +188,106 @@ bool ritual_take_QSqlQueryModelPrivate(
 
 #endif  // QT_CONFIG(sqlmodel)
 #endif  // QT_CONFIG(sqlmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(sqlmodel)
+#if QT_CONFIG(sqlmodel)
+#include <QtSql/qsqlquery.h>
+#include <QtSql/qsqlerror.h>
+#include <QtCore/qabstractitemmodel.h>
+#include <QtSql/qsqlrecord.h>
+
+//  reads the data member QSqlQuery QSqlQueryModelPrivate::query
+extern "C" Q_DECL_EXPORT
+QSqlQuery *ritual_get_21QSqlQueryModelPrivate5query(
+    QSqlQueryModelPrivate *self) {
+  return &self->query;
+}
+
+//  writes the data member QSqlQuery QSqlQueryModelPrivate::query
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlQueryModelPrivate5query(
+    QSqlQueryModelPrivate *self,
+    const QSqlQuery *value) {
+  self->query = *value;
+}
+
+//  reads the data member QSqlError QSqlQueryModelPrivate::error
+extern "C" Q_DECL_EXPORT
+QSqlError *ritual_get_21QSqlQueryModelPrivate5error(
+    QSqlQueryModelPrivate *self) {
+  return &self->error;
+}
+
+//  writes the data member QSqlError QSqlQueryModelPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlQueryModelPrivate5error(
+    QSqlQueryModelPrivate *self,
+    const QSqlError *value) {
+  self->error = *value;
+}
+
+//  reads the data member QModelIndex QSqlQueryModelPrivate::bottom
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_21QSqlQueryModelPrivate6bottom(
+    QSqlQueryModelPrivate *self) {
+  return &self->bottom;
+}
+
+//  writes the data member QModelIndex QSqlQueryModelPrivate::bottom
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlQueryModelPrivate6bottom(
+    QSqlQueryModelPrivate *self,
+    const QModelIndex *value) {
+  self->bottom = *value;
+}
+
+//  reads the data member QSqlRecord QSqlQueryModelPrivate::rec
+extern "C" Q_DECL_EXPORT
+QSqlRecord *ritual_get_21QSqlQueryModelPrivate3rec(
+    QSqlQueryModelPrivate *self) {
+  return &self->rec;
+}
+
+//  writes the data member QSqlRecord QSqlQueryModelPrivate::rec
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlQueryModelPrivate3rec(
+    QSqlQueryModelPrivate *self,
+    const QSqlRecord *value) {
+  self->rec = *value;
+}
+
+//  reads the data member uint QSqlQueryModelPrivate::atEnd
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QSqlQueryModelPrivate5atEnd(QSqlQueryModelPrivate *self) {
+  return self->atEnd;
+}
+
+//  writes the data member uint QSqlQueryModelPrivate::atEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlQueryModelPrivate5atEnd(
+    QSqlQueryModelPrivate *self,
+    uint value) {
+  self->atEnd = value;
+}
+
+//  reads the data member int QSqlQueryModelPrivate::nestedResetLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSqlQueryModelPrivate16nestedResetLevel(
+    QSqlQueryModelPrivate *self) {
+  return self->nestedResetLevel;
+}
+
+//  writes the data member int QSqlQueryModelPrivate::nestedResetLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSqlQueryModelPrivate16nestedResetLevel(
+    QSqlQueryModelPrivate *self,
+    int value) {
+  self->nestedResetLevel = value;
+}
+
+#endif  // QT_CONFIG(sqlmodel)
+#endif  // QT_CONFIG(sqlmodel)

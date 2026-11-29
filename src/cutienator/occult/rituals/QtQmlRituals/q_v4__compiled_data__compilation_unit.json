@@ -130,6 +130,66 @@
     ],
     "ritual_ZNK3QV412CompiledData15CompilationUnit8metaTypeEv": [
       "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit4data": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit7qmlData": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit7qmlData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit14dynamicStrings": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit14dynamicStrings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit20aotCompiledFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit20aotCompiledFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit24validateLookupSignatures": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit24validateLookupSignatures": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit9constants": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit9constants": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit13resolvedTypes": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit13resolvedTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit7qmlType": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit7qmlType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit10m_fileName": [
+      "text", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit10m_fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_3QV412CompiledData15CompilationUnit16m_finalUrlString": [
+      "text", "address"
+    ],
+    "ritual_set_3QV412CompiledData15CompilationUnit16m_finalUrlString": [
+      "nothing", "address", "text"
     ]
   }
 }

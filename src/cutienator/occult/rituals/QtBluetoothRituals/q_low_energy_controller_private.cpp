@@ -936,3 +936,193 @@ void ritual_drop_QLowEnergyControllerPrivate__QSharedPointer_QLowEnergyServicePr
     QSharedPointer<QLowEnergyServicePrivate> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtBluetooth/qbluetoothaddress.h>
+
+//  reads the data member QLowEnergyController::Role
+//      QLowEnergyControllerPrivate::role
+extern "C" Q_DECL_EXPORT
+QLowEnergyController::Role ritual_get_27QLowEnergyControllerPrivate4role(
+    QLowEnergyControllerPrivate *self) {
+  return self->role;
+}
+
+//  writes the data member QLowEnergyController::Role
+//      QLowEnergyControllerPrivate::role
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate4role(
+    QLowEnergyControllerPrivate *self,
+    QLowEnergyController::Role value) {
+  self->role = value;
+}
+
+//  reads the data member QLowEnergyController::RemoteAddressType
+//      QLowEnergyControllerPrivate::addressType
+extern "C" Q_DECL_EXPORT
+QLowEnergyController::RemoteAddressType ritual_get_27QLowEnergyControllerPrivate11addressType(
+    QLowEnergyControllerPrivate *self) {
+  return self->addressType;
+}
+
+//  writes the data member QLowEnergyController::RemoteAddressType
+//      QLowEnergyControllerPrivate::addressType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate11addressType(
+    QLowEnergyControllerPrivate *self,
+    QLowEnergyController::RemoteAddressType value) {
+  self->addressType = value;
+}
+
+//  reads the data member QLowEnergyController::ControllerState
+//      QLowEnergyControllerPrivate::state
+extern "C" Q_DECL_EXPORT
+QLowEnergyController::ControllerState ritual_get_27QLowEnergyControllerPrivate5state(
+    QLowEnergyControllerPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QLowEnergyController::ControllerState
+//      QLowEnergyControllerPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate5state(
+    QLowEnergyControllerPrivate *self,
+    QLowEnergyController::ControllerState value) {
+  self->state = value;
+}
+
+//  reads the data member QLowEnergyController::Error
+//      QLowEnergyControllerPrivate::error
+extern "C" Q_DECL_EXPORT
+QLowEnergyController::Error ritual_get_27QLowEnergyControllerPrivate5error(
+    QLowEnergyControllerPrivate *self) {
+  return self->error;
+}
+
+//  writes the data member QLowEnergyController::Error
+//      QLowEnergyControllerPrivate::error
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate5error(
+    QLowEnergyControllerPrivate *self,
+    QLowEnergyController::Error value) {
+  self->error = value;
+}
+
+//  reads the data member QString QLowEnergyControllerPrivate::errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QLowEnergyControllerPrivate11errorString(
+    QLowEnergyControllerPrivate *self) {
+  return new QString(self->errorString);
+}
+
+//  writes the data member QString QLowEnergyControllerPrivate::errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate11errorString(
+    QLowEnergyControllerPrivate *self,
+    const QString *value) {
+  self->errorString = *value;
+}
+
+//  reads the data member QBluetoothAddress
+//      QLowEnergyControllerPrivate::remoteDevice
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_27QLowEnergyControllerPrivate12remoteDevice(
+    QLowEnergyControllerPrivate *self) {
+  return &self->remoteDevice;
+}
+
+//  writes the data member QBluetoothAddress
+//      QLowEnergyControllerPrivate::remoteDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate12remoteDevice(
+    QLowEnergyControllerPrivate *self,
+    const QBluetoothAddress *value) {
+  self->remoteDevice = *value;
+}
+
+//  reads the data member QBluetoothAddress
+//      QLowEnergyControllerPrivate::localAdapter
+extern "C" Q_DECL_EXPORT
+QBluetoothAddress *ritual_get_27QLowEnergyControllerPrivate12localAdapter(
+    QLowEnergyControllerPrivate *self) {
+  return &self->localAdapter;
+}
+
+//  writes the data member QBluetoothAddress
+//      QLowEnergyControllerPrivate::localAdapter
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate12localAdapter(
+    QLowEnergyControllerPrivate *self,
+    const QBluetoothAddress *value) {
+  self->localAdapter = *value;
+}
+
+//  reads the data member QLowEnergyHandle
+//      QLowEnergyControllerPrivate::lastLocalHandle
+extern "C" Q_DECL_EXPORT
+QLowEnergyHandle ritual_get_27QLowEnergyControllerPrivate15lastLocalHandle(
+    QLowEnergyControllerPrivate *self) {
+  return self->lastLocalHandle;
+}
+
+//  writes the data member QLowEnergyHandle
+//      QLowEnergyControllerPrivate::lastLocalHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate15lastLocalHandle(
+    QLowEnergyControllerPrivate *self,
+    QLowEnergyHandle value) {
+  self->lastLocalHandle = value;
+}
+
+//  reads the data member QString QLowEnergyControllerPrivate::remoteName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QLowEnergyControllerPrivate10remoteName(
+    QLowEnergyControllerPrivate *self) {
+  return new QString(self->remoteName);
+}
+
+//  writes the data member QString QLowEnergyControllerPrivate::remoteName
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate10remoteName(
+    QLowEnergyControllerPrivate *self,
+    const QString *value) {
+  self->remoteName = *value;
+}
+
+//  reads the data member QBluetoothUuid
+//      QLowEnergyControllerPrivate::deviceUuid
+extern "C" Q_DECL_EXPORT
+QBluetoothUuid *ritual_get_27QLowEnergyControllerPrivate10deviceUuid(
+    QLowEnergyControllerPrivate *self) {
+  return &self->deviceUuid;
+}
+
+//  writes the data member QBluetoothUuid
+//      QLowEnergyControllerPrivate::deviceUuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate10deviceUuid(
+    QLowEnergyControllerPrivate *self,
+    const QBluetoothUuid *value) {
+  self->deviceUuid = *value;
+}
+
+//  reads the data member QLowEnergyController *
+//      QLowEnergyControllerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QLowEnergyController *ritual_get_27QLowEnergyControllerPrivate5q_ptr(
+    QLowEnergyControllerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QLowEnergyController *
+//      QLowEnergyControllerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QLowEnergyControllerPrivate5q_ptr(
+    QLowEnergyControllerPrivate *self,
+    QLowEnergyController *value) {
+  self->q_ptr = value;
+}

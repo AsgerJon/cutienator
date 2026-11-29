@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -48,7 +51,9 @@ class QSSGColorAttachment(QSSGCommand):
 
   Every function of Qt's QSSGColorAttachment that has a ritual and that
   Python can call so far, 2 names in all: 'addDebug', 'format'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGColorAttachment that Python can read are attributes, 1 in all:
+  'm_name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,31 @@ class QSSGColorAttachment(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGColorAttachment, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_name.GET
+  def _getM_name(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGColorAttachment::m_name' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGColorAttachment. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QSSGColorAttachment::m_name
+    address = self.uglySide.call('ritual_get_19QSSGColorAttachment6m_name')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def format(self) -> QSSGRenderTextureFormat:
     """
@@ -131,6 +155,20 @@ class QSSGColorAttachment(QSSGCommand):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_name.SET
+  def _setM_name(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QSSGColorAttachment::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_name', value, QByteArray)
+    #  writes the data member QByteArray QSSGColorAttachment::m_name
+    self.uglySide.call(
+        'ritual_set_19QSSGColorAttachment6m_name', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +176,18 @@ class QSSGColorAttachment(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGColorAttachment:
+    """
+    Gives a new QSSGColorAttachment made by Qt's copy constructor: a C++
+    QSSGColorAttachment of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGColorAttachment(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGColorAttachment:
+    """As '__copy__': C++ copies a QSSGColorAttachment whole."""
+    return QSSGColorAttachment(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +214,29 @@ class QSSGColorAttachment(QSSGCommand):
     self._noteCreation(QSSGColorAttachment, lambda: Rituals.call(
         'ritual_ZN19QSSGColorAttachmentC1ERK10QByteArray',
         self._valueOf(name),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGColorAttachment) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGColorAttachment::QSSGColorAttachment(const QSSGColorAttachment
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgcolorattachment.html#QSSGColorAttachment
+
+    Parameters
+    ----------
+
+    other : QSSGColorAttachment
+      Passed on as a value: Qt reads the C++ QSSGColorAttachment, which stays
+      Python's own.
+    """
+    #  QSSGColorAttachment::QSSGColorAttachment(const QSSGColorAttachment
+    #      &other)
+    self._noteCreation(QSSGColorAttachment, lambda: Rituals.call(
+        'ritual_ZN19QSSGColorAttachmentC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

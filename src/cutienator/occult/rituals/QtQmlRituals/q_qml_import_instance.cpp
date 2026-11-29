@@ -92,3 +92,179 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQmlImportInstance__QQmlDirScripts(QQmlDirScripts *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtQml/6.12.0/QtQml/private/qqmldirparser_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlImportInstance::QQmlImportInstance()
+extern "C" Q_DECL_EXPORT
+QQmlImportInstance *ritual_ZN18QQmlImportInstanceC1Ev() {
+  return new QQmlImportInstance();
+}
+
+//  QQmlImportInstance::QQmlImportInstance(const QQmlImportInstance &other)
+extern "C" Q_DECL_EXPORT
+QQmlImportInstance *ritual_ZN18QQmlImportInstanceC1ERKS_(
+    const QQmlImportInstance *other) {
+  return new QQmlImportInstance(*other);
+}
+
+//  reads the data member QString QQmlImportInstance::uri
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlImportInstance3uri(QQmlImportInstance *self) {
+  return new QString(self->uri);
+}
+
+//  writes the data member QString QQmlImportInstance::uri
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance3uri(
+    QQmlImportInstance *self,
+    const QString *value) {
+  self->uri = *value;
+}
+
+//  reads the data member QString QQmlImportInstance::url
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlImportInstance3url(QQmlImportInstance *self) {
+  return new QString(self->url);
+}
+
+//  writes the data member QString QQmlImportInstance::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance3url(
+    QQmlImportInstance *self,
+    const QString *value) {
+  self->url = *value;
+}
+
+//  reads the data member QTypeRevision QQmlImportInstance::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_18QQmlImportInstance7version(
+    QQmlImportInstance *self) {
+  return &self->version;
+}
+
+//  writes the data member QTypeRevision QQmlImportInstance::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance7version(
+    QQmlImportInstance *self,
+    const QTypeRevision *value) {
+  self->version = *value;
+}
+
+//  reads the data member bool QQmlImportInstance::isLibrary
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlImportInstance9isLibrary(QQmlImportInstance *self) {
+  return self->isLibrary;
+}
+
+//  writes the data member bool QQmlImportInstance::isLibrary
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance9isLibrary(
+    QQmlImportInstance *self,
+    bool value) {
+  self->isLibrary = value;
+}
+
+//  reads the data member bool QQmlImportInstance::implicitlyImported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlImportInstance18implicitlyImported(
+    QQmlImportInstance *self) {
+  return self->implicitlyImported;
+}
+
+//  writes the data member bool QQmlImportInstance::implicitlyImported
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance18implicitlyImported(
+    QQmlImportInstance *self,
+    bool value) {
+  self->implicitlyImported = value;
+}
+
+//  reads the data member bool QQmlImportInstance::isInlineComponent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQmlImportInstance17isInlineComponent(
+    QQmlImportInstance *self) {
+  return self->isInlineComponent;
+}
+
+//  writes the data member bool QQmlImportInstance::isInlineComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance17isInlineComponent(
+    QQmlImportInstance *self,
+    bool value) {
+  self->isInlineComponent = value;
+}
+
+//  reads the data member quint8 QQmlImportInstance::precedence
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_18QQmlImportInstance10precedence(
+    QQmlImportInstance *self) {
+  return self->precedence;
+}
+
+//  writes the data member quint8 QQmlImportInstance::precedence
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance10precedence(
+    QQmlImportInstance *self,
+    quint8 value) {
+  self->precedence = value;
+}
+
+//  reads the data member QQmlDirScripts QQmlImportInstance::qmlDirScripts
+extern "C" Q_DECL_EXPORT
+QList<QQmlDirParser::Script> *ritual_get_18QQmlImportInstance13qmlDirScripts(
+    QQmlImportInstance *self) {
+  return &self->qmlDirScripts;
+}
+
+//  writes the data member QQmlDirScripts QQmlImportInstance::qmlDirScripts
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlImportInstance13qmlDirScripts(
+    QQmlImportInstance *self,
+    const QList<QQmlDirParser::Script> *value) {
+  self->qmlDirScripts = *value;
+}
+
+//  QList<QQmlImportInstance *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlImportInstance *> *ritual_list_make_QQmlImportInstance_ptr() {
+  return new QList<QQmlImportInstance *>();
+}
+
+//  void QList<QQmlImportInstance *>::append(const QQmlImportInstance *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlImportInstance_ptr(
+    QList<QQmlImportInstance *> *self,
+    QQmlImportInstance *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlImportInstance *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlImportInstance_ptr(
+    const QList<QQmlImportInstance *> *self) {
+  return self->size();
+}
+
+//  const QQmlImportInstance * &QList<QQmlImportInstance *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQmlImportInstance *ritual_list_at_QQmlImportInstance_ptr(
+    const QList<QQmlImportInstance *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlImportInstance *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlImportInstance_ptr(
+    QList<QQmlImportInstance *> *self) {
+  delete self;
+}

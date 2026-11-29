@@ -12,6 +12,8 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -39,8 +41,7 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QItemEditorCreatorBase that has a ritual and that
   Python can call so far, 2 names in all: 'createWidget',
-  'valuePropertyName'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'valuePropertyName'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,6 +179,21 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QItemEditorCreatorBase::QItemEditorCreatorBase()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qitemeditorcreatorbase.html#QItemEditorCreatorBase
+    """
+    #  QItemEditorCreatorBase::QItemEditorCreatorBase()
+    self._noteCreation(QItemEditorCreatorBase, lambda: Rituals.call(
+        'ritual_ZN22QItemEditorCreatorBaseC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,3 +213,19 @@ class QItemEditorCreatorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QHash<int, QItemEditorCreatorBase *>': the QHash from a number to
+#  QItemEditorCreatorBase, which 'QHash[int, QItemEditorCreatorBase]' gives.
+#  It is completed here, in the file of the class of its values.
+QHash.createKind(
+    int, QItemEditorCreatorBase, 'address',
+    make='ritual_map_make_QHash_int_QItemEditorCreatorBase_ptr',
+    put='ritual_map_put_QHash_int_QItemEditorCreatorBase_ptr',
+    size='ritual_map_size_QHash_int_QItemEditorCreatorBase_ptr',
+    key='ritual_map_key_QHash_int_QItemEditorCreatorBase_ptr',
+    value='ritual_map_value_QHash_int_QItemEditorCreatorBase_ptr',
+    has='ritual_map_has_QHash_int_QItemEditorCreatorBase_ptr',
+    get='ritual_map_get_QHash_int_QItemEditorCreatorBase_ptr',
+    drop='ritual_map_drop_QHash_int_QItemEditorCreatorBase_ptr',
+)

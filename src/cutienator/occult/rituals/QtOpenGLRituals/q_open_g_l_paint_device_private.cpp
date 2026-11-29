@@ -114,3 +114,120 @@ void ritual_own_ZN25QOpenGLPaintDevicePrivate8endPaintEv(
     QOpenGLPaintDevicePrivate *self) {
   self->QOpenGLPaintDevicePrivate::endPaint();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLPaintDevicePrivate::QOpenGLPaintDevicePrivate(const
+//      QOpenGLPaintDevicePrivate &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLPaintDevicePrivate *ritual_ZN25QOpenGLPaintDevicePrivateC1ERKS_(
+    const QOpenGLPaintDevicePrivate *other) {
+  return new CuteQOpenGLPaintDevicePrivate(*other);
+}
+
+//  reads the data member QSize QOpenGLPaintDevicePrivate::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QOpenGLPaintDevicePrivate4size(
+    QOpenGLPaintDevicePrivate *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize QOpenGLPaintDevicePrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate4size(
+    QOpenGLPaintDevicePrivate *self,
+    const QSize *value) {
+  self->size = *value;
+}
+
+//  reads the data member QOpenGLContext * QOpenGLPaintDevicePrivate::ctx
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_25QOpenGLPaintDevicePrivate3ctx(
+    QOpenGLPaintDevicePrivate *self) {
+  return self->ctx;
+}
+
+//  writes the data member QOpenGLContext * QOpenGLPaintDevicePrivate::ctx
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate3ctx(
+    QOpenGLPaintDevicePrivate *self,
+    QOpenGLContext *value) {
+  self->ctx = value;
+}
+
+//  reads the data member qreal QOpenGLPaintDevicePrivate::dpmx
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QOpenGLPaintDevicePrivate4dpmx(
+    QOpenGLPaintDevicePrivate *self) {
+  return self->dpmx;
+}
+
+//  writes the data member qreal QOpenGLPaintDevicePrivate::dpmx
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate4dpmx(
+    QOpenGLPaintDevicePrivate *self,
+    qreal value) {
+  self->dpmx = value;
+}
+
+//  reads the data member qreal QOpenGLPaintDevicePrivate::dpmy
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QOpenGLPaintDevicePrivate4dpmy(
+    QOpenGLPaintDevicePrivate *self) {
+  return self->dpmy;
+}
+
+//  writes the data member qreal QOpenGLPaintDevicePrivate::dpmy
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate4dpmy(
+    QOpenGLPaintDevicePrivate *self,
+    qreal value) {
+  self->dpmy = value;
+}
+
+//  reads the data member qreal QOpenGLPaintDevicePrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QOpenGLPaintDevicePrivate16devicePixelRatio(
+    QOpenGLPaintDevicePrivate *self) {
+  return self->devicePixelRatio;
+}
+
+//  writes the data member qreal QOpenGLPaintDevicePrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate16devicePixelRatio(
+    QOpenGLPaintDevicePrivate *self,
+    qreal value) {
+  self->devicePixelRatio = value;
+}
+
+//  reads the data member bool QOpenGLPaintDevicePrivate::flipped
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QOpenGLPaintDevicePrivate7flipped(
+    QOpenGLPaintDevicePrivate *self) {
+  return self->flipped;
+}
+
+//  writes the data member bool QOpenGLPaintDevicePrivate::flipped
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate7flipped(
+    QOpenGLPaintDevicePrivate *self,
+    bool value) {
+  self->flipped = value;
+}
+
+//  reads the data member QPaintEngine * QOpenGLPaintDevicePrivate::engine
+extern "C" Q_DECL_EXPORT
+QPaintEngine *ritual_get_25QOpenGLPaintDevicePrivate6engine(
+    QOpenGLPaintDevicePrivate *self) {
+  return self->engine;
+}
+
+//  writes the data member QPaintEngine * QOpenGLPaintDevicePrivate::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QOpenGLPaintDevicePrivate6engine(
+    QOpenGLPaintDevicePrivate *self,
+    QPaintEngine *value) {
+  self->engine = value;
+}

@@ -13,3 +13,38 @@ void ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceD1Ev(
     QQuickGraphicsDevicePrivate::PhysicalDevice *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickGraphicsDevicePrivate::PhysicalDevice::PhysicalDevice()
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevicePrivate::PhysicalDevice *ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1Ev() {
+  return new QQuickGraphicsDevicePrivate::PhysicalDevice();
+}
+
+//  QQuickGraphicsDevicePrivate::PhysicalDevice::PhysicalDevice(const
+//      QQuickGraphicsDevicePrivate::PhysicalDevice &other)
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevicePrivate::PhysicalDevice *ritual_ZN27QQuickGraphicsDevicePrivate14PhysicalDeviceC1ERKS0_(
+    const QQuickGraphicsDevicePrivate::PhysicalDevice *other) {
+  return new QQuickGraphicsDevicePrivate::PhysicalDevice(*other);
+}
+
+//  reads the data member void *
+//      QQuickGraphicsDevicePrivate::PhysicalDevice::physicalDevice
+extern "C" Q_DECL_EXPORT
+void *ritual_get_27QQuickGraphicsDevicePrivate14PhysicalDevice14physicalDevice(
+    QQuickGraphicsDevicePrivate::PhysicalDevice *self) {
+  return self->physicalDevice;
+}
+
+//  writes the data member void *
+//      QQuickGraphicsDevicePrivate::PhysicalDevice::physicalDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGraphicsDevicePrivate14PhysicalDevice14physicalDevice(
+    QQuickGraphicsDevicePrivate::PhysicalDevice *self,
+    void *value) {
+  self->physicalDevice = value;
+}

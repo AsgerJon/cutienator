@@ -53,6 +53,101 @@
     "ritual_ZNK15QSvgStrokeStyle12paintStyleIdEv": ["text", "address"],
     "ritual_ZNK15QSvgStrokeStyle6strokeEv": ["address", "address"],
     "ritual_take_QSvgStrokeStyle": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK15QSvgStrokeStyle4typeEv": ["unsigned char", "address"]
+    "ritual_own_ZNK15QSvgStrokeStyle4typeEv": ["unsigned char", "address"],
+    "ritual_ZN15QSvgStrokeStyleC1ERKS_": ["address", "address"],
+    "ritual_get_15QSvgStrokeStyle8m_stroke": ["address", "address"],
+    "ritual_set_15QSvgStrokeStyle8m_stroke": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSvgStrokeStyle11m_oldStroke": ["address", "address"],
+    "ritual_set_15QSvgStrokeStyle11m_oldStroke": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSvgStrokeStyle15m_strokeOpacity": ["double", "address"],
+    "ritual_set_15QSvgStrokeStyle15m_strokeOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgStrokeStyle18m_oldStrokeOpacity": ["double", "address"],
+    "ritual_set_15QSvgStrokeStyle18m_oldStrokeOpacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgStrokeStyle18m_strokeDashOffset": ["double", "address"],
+    "ritual_set_15QSvgStrokeStyle18m_strokeDashOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgStrokeStyle21m_oldStrokeDashOffset": [
+      "double", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle21m_oldStrokeDashOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QSvgStrokeStyle14m_paintStyleId": ["text", "address"],
+    "ritual_set_15QSvgStrokeStyle14m_paintStyleId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QSvgStrokeStyle14m_vectorEffect": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle14m_vectorEffect": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle17m_oldVectorEffect": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle17m_oldVectorEffect": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle11m_strokeSet": ["unsigned int", "address"],
+    "ritual_set_15QSvgStrokeStyle11m_strokeSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle20m_strokeDashArraySet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle20m_strokeDashArraySet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle21m_strokeDashOffsetSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle21m_strokeDashOffsetSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle18m_strokeLineCapSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle18m_strokeLineCapSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle19m_strokeLineJoinSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle19m_strokeLineJoinSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle21m_strokeMiterLimitSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle21m_strokeMiterLimitSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle18m_strokeOpacitySet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle18m_strokeOpacitySet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle16m_strokeWidthSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle16m_strokeWidthSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QSvgStrokeStyle17m_vectorEffectSet": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QSvgStrokeStyle17m_vectorEffectSet": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

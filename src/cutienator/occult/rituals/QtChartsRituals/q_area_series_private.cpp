@@ -209,3 +209,163 @@ QAbstractAxis *ritual_own_ZNK18QAreaSeriesPrivate17createDefaultAxisEN2Qt11Orien
 }
 
 #endif  // QT_CONFIG(charts_area_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_area_chart)
+#include <QtGui/qbrush.h>
+#include <QtGui/qpen.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qcolor.h>
+
+//  reads the data member QBrush QAreaSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_18QAreaSeriesPrivate7m_brush(QAreaSeriesPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QAreaSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate7m_brush(
+    QAreaSeriesPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen QAreaSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_18QAreaSeriesPrivate5m_pen(QAreaSeriesPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QAreaSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate5m_pen(
+    QAreaSeriesPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QLineSeries * QAreaSeriesPrivate::m_upperSeries
+extern "C" Q_DECL_EXPORT
+QLineSeries *ritual_get_18QAreaSeriesPrivate13m_upperSeries(
+    QAreaSeriesPrivate *self) {
+  return self->m_upperSeries;
+}
+
+//  writes the data member QLineSeries * QAreaSeriesPrivate::m_upperSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate13m_upperSeries(
+    QAreaSeriesPrivate *self,
+    QLineSeries *value) {
+  self->m_upperSeries = value;
+}
+
+//  reads the data member QLineSeries * QAreaSeriesPrivate::m_lowerSeries
+extern "C" Q_DECL_EXPORT
+QLineSeries *ritual_get_18QAreaSeriesPrivate13m_lowerSeries(
+    QAreaSeriesPrivate *self) {
+  return self->m_lowerSeries;
+}
+
+//  writes the data member QLineSeries * QAreaSeriesPrivate::m_lowerSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate13m_lowerSeries(
+    QAreaSeriesPrivate *self,
+    QLineSeries *value) {
+  self->m_lowerSeries = value;
+}
+
+//  reads the data member bool QAreaSeriesPrivate::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QAreaSeriesPrivate15m_pointsVisible(
+    QAreaSeriesPrivate *self) {
+  return self->m_pointsVisible;
+}
+
+//  writes the data member bool QAreaSeriesPrivate::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate15m_pointsVisible(
+    QAreaSeriesPrivate *self,
+    bool value) {
+  self->m_pointsVisible = value;
+}
+
+//  reads the data member QString QAreaSeriesPrivate::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QAreaSeriesPrivate19m_pointLabelsFormat(
+    QAreaSeriesPrivate *self) {
+  return new QString(self->m_pointLabelsFormat);
+}
+
+//  writes the data member QString QAreaSeriesPrivate::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate19m_pointLabelsFormat(
+    QAreaSeriesPrivate *self,
+    const QString *value) {
+  self->m_pointLabelsFormat = *value;
+}
+
+//  reads the data member bool QAreaSeriesPrivate::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QAreaSeriesPrivate20m_pointLabelsVisible(
+    QAreaSeriesPrivate *self) {
+  return self->m_pointLabelsVisible;
+}
+
+//  writes the data member bool QAreaSeriesPrivate::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate20m_pointLabelsVisible(
+    QAreaSeriesPrivate *self,
+    bool value) {
+  self->m_pointLabelsVisible = value;
+}
+
+//  reads the data member QFont QAreaSeriesPrivate::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QAreaSeriesPrivate17m_pointLabelsFont(
+    QAreaSeriesPrivate *self) {
+  return &self->m_pointLabelsFont;
+}
+
+//  writes the data member QFont QAreaSeriesPrivate::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate17m_pointLabelsFont(
+    QAreaSeriesPrivate *self,
+    const QFont *value) {
+  self->m_pointLabelsFont = *value;
+}
+
+//  reads the data member QColor QAreaSeriesPrivate::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_18QAreaSeriesPrivate18m_pointLabelsColor(
+    QAreaSeriesPrivate *self) {
+  return &self->m_pointLabelsColor;
+}
+
+//  writes the data member QColor QAreaSeriesPrivate::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate18m_pointLabelsColor(
+    QAreaSeriesPrivate *self,
+    const QColor *value) {
+  self->m_pointLabelsColor = *value;
+}
+
+//  reads the data member bool QAreaSeriesPrivate::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QAreaSeriesPrivate21m_pointLabelsClipping(
+    QAreaSeriesPrivate *self) {
+  return self->m_pointLabelsClipping;
+}
+
+//  writes the data member bool QAreaSeriesPrivate::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QAreaSeriesPrivate21m_pointLabelsClipping(
+    QAreaSeriesPrivate *self,
+    bool value) {
+  self->m_pointLabelsClipping = value;
+}
+
+#endif  // QT_CONFIG(charts_area_chart)

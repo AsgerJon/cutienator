@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QIODevicePrivate, QProcess
+from . import QIODevicePrivate, QProcess, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -45,7 +48,12 @@ class QProcessPrivate(QIODevicePrivate):
   Every function of Qt's QProcessPrivate that has a ritual and that Python
   can call so far, 5 names in all: 'q_func', 'commitChannels', 'setError',
   'setErrorAndEmit', 'environmentPrivate'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QProcessPrivate that Python
+  can read are attributes, 18 in all: 'stdinChannel', 'stdoutChannel',
+  'stderrChannel', 'program', 'arguments', 'workingDirectory', 'environment',
+  'stateNotifier', 'pid', 'forkfd', 'exitCode', 'processState', 'exitStatus',
+  'processError', 'processChannelMode', 'inputChannelMode',
+  'emittedReadyRead', 'emittedBytesWritten'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,8 +113,10 @@ class QProcessPrivate(QIODevicePrivate):
 
     Every function of Qt's QProcessPrivate::Channel that has a ritual and
     that Python can call so far, 3 names in all: 'clear', 'pipeTo',
-    'pipeFrom'. None can be made from Python: one comes out of a function of
-    another class that gives one back.
+    'pipeFrom'. It can be made from Python, in 2 ways; see '__init__'. The
+    data members of Qt's QProcessPrivate::Channel that Python can read are
+    attributes, 6 in all: 'file', 'process', 'notifier', 'type', 'closed',
+    'append'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -175,6 +185,18 @@ class QProcessPrivate(QIODevicePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QProcessPrivate::Channel, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    file = Field()
+    process = Field()
+    notifier = Field()
+    type = Field()
+    closed = Field()
+    append = Field()
 
     #  Virtual Variables
 
@@ -182,9 +204,162 @@ class QProcessPrivate(QIODevicePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @file.GET
+    def _getFile(self) -> str:
+      """
+      Reads Qt's data member 'QString QProcessPrivate::Channel::file'.
+      """
+      #  reads the data member QString QProcessPrivate::Channel::file
+      return self.uglySide.call('ritual_get_15QProcessPrivate7Channel4file')
+
+    @process.GET
+    def _getProcess(self) -> Optional[QProcessPrivate]:
+      """
+      Reads Qt's data member 'QProcessPrivate *
+      QProcessPrivate::Channel::process'.
+      """
+      #  reads the data member QProcessPrivate *
+      #      QProcessPrivate::Channel::process
+      address = self.uglySide.call(
+          'ritual_get_15QProcessPrivate7Channel7process',
+      )
+      return QProcessPrivate._cuteAt(address)
+
+    @notifier.GET
+    def _getNotifier(self) -> Optional[QSocketNotifier]:
+      """
+      Reads Qt's data member 'QSocketNotifier *
+      QProcessPrivate::Channel::notifier'.
+      """
+      #  reads the data member QSocketNotifier *
+      #      QProcessPrivate::Channel::notifier
+      address = self.uglySide.call(
+          'ritual_get_15QProcessPrivate7Channel8notifier',
+      )
+      from . import QSocketNotifier
+      return QSocketNotifier._cuteAt(address)
+
+    @type.GET
+    def _getType(self) -> ProcessChannelType:
+      """
+      Reads Qt's data member 'QProcessPrivate::Channel::ProcessChannelType
+      QProcessPrivate::Channel::type'.
+      """
+      #  reads the data member ProcessChannelType
+      #      QProcessPrivate::Channel::type
+      return QProcessPrivate.Channel.ProcessChannelType(self.uglySide.call(
+          'ritual_get_15QProcessPrivate7Channel4type',
+      ))
+
+    @closed.GET
+    def _getClosed(self) -> bool:
+      """
+      Reads Qt's data member 'bool QProcessPrivate::Channel::closed'.
+      """
+      #  reads the data member bool QProcessPrivate::Channel::closed
+      return self.uglySide.call(
+          'ritual_get_15QProcessPrivate7Channel6closed',
+      )
+
+    @append.GET
+    def _getAppend(self) -> bool:
+      """
+      Reads Qt's data member 'bool QProcessPrivate::Channel::append'.
+      """
+      #  reads the data member bool QProcessPrivate::Channel::append
+      return self.uglySide.call(
+          'ritual_get_15QProcessPrivate7Channel6append',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @file.SET
+    def _setFile(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QProcessPrivate::Channel::file'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('file', value, str)
+      #  writes the data member QString QProcessPrivate::Channel::file
+      self.uglySide.call('ritual_set_15QProcessPrivate7Channel4file', value)
+
+    @process.SET
+    def _setProcess(self, value: QProcessPrivate) -> None:
+      """
+      Writes Qt's data member 'QProcessPrivate *
+      QProcessPrivate::Channel::process'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, (QProcessPrivate, NoneType)):
+        raise TypeException('process', value, QProcessPrivate, NoneType)
+      #  writes the data member QProcessPrivate *
+      #      QProcessPrivate::Channel::process
+      self.uglySide.call(
+          'ritual_set_15QProcessPrivate7Channel7process',
+          self._addressOf(value),
+      )
+
+    @notifier.SET
+    def _setNotifier(self, value: QSocketNotifier) -> None:
+      """
+      Writes Qt's data member 'QSocketNotifier *
+      QProcessPrivate::Channel::notifier'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QSocketNotifier
+      if not isinstance(value, (QSocketNotifier, NoneType)):
+        raise TypeException('notifier', value, QSocketNotifier, NoneType)
+      #  writes the data member QSocketNotifier *
+      #      QProcessPrivate::Channel::notifier
+      self.uglySide.call(
+          'ritual_set_15QProcessPrivate7Channel8notifier',
+          self._addressOf(value),
+      )
+
+    @type.SET
+    def _setType(self, value: ProcessChannelType) -> None:
+      """
+      Writes Qt's data member 'QProcessPrivate::Channel::ProcessChannelType
+      QProcessPrivate::Channel::type'. Anything but what the member holds is
+      refused with 'TypeException'.
+      """
+      if not isinstance(value, QProcessPrivate.Channel.ProcessChannelType):
+        raise TypeException(
+            'type', value, QProcessPrivate.Channel.ProcessChannelType)
+      #  writes the data member ProcessChannelType
+      #      QProcessPrivate::Channel::type
+      self.uglySide.call(
+          'ritual_set_15QProcessPrivate7Channel4type', value.value,
+      )
+
+    @closed.SET
+    def _setClosed(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QProcessPrivate::Channel::closed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('closed', value, bool)
+      #  writes the data member bool QProcessPrivate::Channel::closed
+      self.uglySide.call(
+          'ritual_set_15QProcessPrivate7Channel6closed', value,
+      )
+
+    @append.SET
+    def _setAppend(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QProcessPrivate::Channel::append'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('append', value, bool)
+      #  writes the data member bool QProcessPrivate::Channel::append
+      self.uglySide.call(
+          'ritual_set_15QProcessPrivate7Channel6append', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,9 +369,57 @@ class QProcessPrivate(QIODevicePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Channel:
+      """
+      Gives a new QProcessPrivate::Channel made by Qt's copy constructor: a
+      C++ QProcessPrivate::Channel of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QProcessPrivate.Channel(self)
+
+    def __deepcopy__(self, memo: dict) -> Channel:
+      """As '__copy__': C++ copies a QProcessPrivate::Channel whole."""
+      return QProcessPrivate.Channel(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QProcessPrivate::Channel::Channel()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocessprivate-channel.html#Channel
+      """
+      #  QProcessPrivate::Channel::Channel()
+      self._noteCreation(QProcessPrivate.Channel, lambda: Rituals.call(
+          'ritual_ZN15QProcessPrivate7ChannelC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QProcessPrivate.Channel) -> None:
+      """
+      Notes what was given, for Qt's 'QProcessPrivate::Channel::Channel(const
+      QProcessPrivate::Channel &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocessprivate-channel.html#Channel
+
+      Parameters
+      ----------
+
+      other : QProcessPrivate.Channel
+        Passed on as a value: Qt reads the C++ QProcessPrivate::Channel,
+        which stays Python's own.
+      """
+      #  QProcessPrivate::Channel::Channel(const QProcessPrivate::Channel
+      #      &other)
+      self._noteCreation(QProcessPrivate.Channel, lambda: Rituals.call(
+          'ritual_ZN15QProcessPrivate7ChannelC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -287,9 +510,10 @@ class QProcessPrivate(QIODevicePrivate):
     What exists
     -----------
 
-    No function of Qt's QProcessPrivate::UnixExtras yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QProcessPrivate::UnixExtras yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QProcessPrivate::UnixExtras that Python can read are attributes, 1 in
+    all: 'processParameters'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -334,6 +558,13 @@ class QProcessPrivate(QIODevicePrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QProcessPrivate::UnixExtras, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    processParameters = Field()
 
     #  Virtual Variables
 
@@ -341,9 +572,45 @@ class QProcessPrivate(QIODevicePrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @processParameters.GET
+    def _getProcessParameters(self) -> QProcess.UnixProcessParameters:
+      """
+      Reads Qt's data member 'QProcess::UnixProcessParameters
+      QProcessPrivate::UnixExtras::processParameters' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QProcessPrivate::UnixExtras. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QProcess::UnixProcessParameters
+      #      QProcessPrivate::UnixExtras::processParameters
+      address = self.uglySide.call(
+          'ritual_get_15QProcessPrivate10UnixExtras17processParameters',
+      )
+      return QProcess.UnixProcessParameters._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @processParameters.SET
+    def _setProcessParameters(
+        self,
+        value: QProcess.UnixProcessParameters,
+    ) -> None:
+      """
+      Writes Qt's data member 'QProcess::UnixProcessParameters
+      QProcessPrivate::UnixExtras::processParameters'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QProcess.UnixProcessParameters):
+        raise TypeException(
+            'processParameters', value, QProcess.UnixProcessParameters)
+      #  writes the data member QProcess::UnixProcessParameters
+      #      QProcessPrivate::UnixExtras::processParameters
+      self.uglySide.call(
+          'ritual_set_15QProcessPrivate10UnixExtras17processParameters',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,9 +620,60 @@ class QProcessPrivate(QIODevicePrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UnixExtras:
+      """
+      Gives a new QProcessPrivate::UnixExtras made by Qt's copy constructor:
+      a C++ QProcessPrivate::UnixExtras of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QProcessPrivate.UnixExtras(self)
+
+    def __deepcopy__(self, memo: dict) -> UnixExtras:
+      """As '__copy__': C++ copies a QProcessPrivate::UnixExtras whole."""
+      return QProcessPrivate.UnixExtras(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProcessPrivate::UnixExtras::UnixExtras()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocessprivate-unixextras.html#UnixExtras
+      """
+      #  QProcessPrivate::UnixExtras::UnixExtras()
+      self._noteCreation(QProcessPrivate.UnixExtras, lambda: Rituals.call(
+          'ritual_ZN15QProcessPrivate10UnixExtrasC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QProcessPrivate.UnixExtras) -> None:
+      """
+      Notes what was given, for Qt's
+      'QProcessPrivate::UnixExtras::UnixExtras(const
+      QProcessPrivate::UnixExtras &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qprocessprivate-unixextras.html#UnixExtras
+
+      Parameters
+      ----------
+
+      other : QProcessPrivate.UnixExtras
+        Passed on as a value: Qt reads the C++ QProcessPrivate::UnixExtras,
+        which stays Python's own.
+      """
+      #  QProcessPrivate::UnixExtras::UnixExtras(const
+      #      QProcessPrivate::UnixExtras &other)
+      self._noteCreation(QProcessPrivate.UnixExtras, lambda: Rituals.call(
+          'ritual_ZN15QProcessPrivate10UnixExtrasC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,12 +717,221 @@ class QProcessPrivate(QIODevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QProcessPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  stdinChannel = Field()
+  stdoutChannel = Field()
+  stderrChannel = Field()
+  program = Field()
+  arguments = Field()
+  workingDirectory = Field()
+  environment = Field()
+  stateNotifier = Field()
+  pid = Field()
+  forkfd = Field()
+  exitCode = Field()
+  processState = Field()
+  exitStatus = Field()
+  processError = Field()
+  processChannelMode = Field()
+  inputChannelMode = Field()
+  emittedReadyRead = Field()
+  emittedBytesWritten = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stdinChannel.GET
+  def _getStdinChannel(self) -> Channel:
+    """
+    Reads Qt's data member 'QProcessPrivate::Channel
+    QProcessPrivate::stdinChannel' in place: what it gives stands for the
+    member itself, and a change made through it changes this QProcessPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member Channel QProcessPrivate::stdinChannel
+    address = self.uglySide.call(
+        'ritual_get_15QProcessPrivate12stdinChannel',
+    )
+    return QProcessPrivate.Channel._cuteInside(address, self)
+
+  @stdoutChannel.GET
+  def _getStdoutChannel(self) -> Channel:
+    """
+    Reads Qt's data member 'QProcessPrivate::Channel
+    QProcessPrivate::stdoutChannel' in place: what it gives stands for the
+    member itself, and a change made through it changes this QProcessPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member Channel QProcessPrivate::stdoutChannel
+    address = self.uglySide.call(
+        'ritual_get_15QProcessPrivate13stdoutChannel',
+    )
+    return QProcessPrivate.Channel._cuteInside(address, self)
+
+  @stderrChannel.GET
+  def _getStderrChannel(self) -> Channel:
+    """
+    Reads Qt's data member 'QProcessPrivate::Channel
+    QProcessPrivate::stderrChannel' in place: what it gives stands for the
+    member itself, and a change made through it changes this QProcessPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member Channel QProcessPrivate::stderrChannel
+    address = self.uglySide.call(
+        'ritual_get_15QProcessPrivate13stderrChannel',
+    )
+    return QProcessPrivate.Channel._cuteInside(address, self)
+
+  @program.GET
+  def _getProgram(self) -> str:
+    """
+    Reads Qt's data member 'QString QProcessPrivate::program'.
+    """
+    #  reads the data member QString QProcessPrivate::program
+    return self.uglySide.call('ritual_get_15QProcessPrivate7program')
+
+  @arguments.GET
+  def _getArguments(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QProcessPrivate::arguments' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QProcessPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList QProcessPrivate::arguments
+    address = self.uglySide.call('ritual_get_15QProcessPrivate9arguments')
+    return QStringList._cuteInside(address, self)
+
+  @workingDirectory.GET
+  def _getWorkingDirectory(self) -> str:
+    """
+    Reads Qt's data member 'QString QProcessPrivate::workingDirectory'.
+    """
+    #  reads the data member QString QProcessPrivate::workingDirectory
+    return self.uglySide.call(
+        'ritual_get_15QProcessPrivate16workingDirectory',
+    )
+
+  @environment.GET
+  def _getEnvironment(self) -> QProcessEnvironment:
+    """
+    Reads Qt's data member 'QProcessEnvironment QProcessPrivate::environment'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QProcessPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QProcessEnvironment QProcessPrivate::environment
+    address = self.uglySide.call('ritual_get_15QProcessPrivate11environment')
+    from . import QProcessEnvironment
+    return QProcessEnvironment._cuteInside(address, self)
+
+  @stateNotifier.GET
+  def _getStateNotifier(self) -> Optional[QSocketNotifier]:
+    """
+    Reads Qt's data member 'QSocketNotifier *
+    QProcessPrivate::stateNotifier'.
+    """
+    #  reads the data member QSocketNotifier * QProcessPrivate::stateNotifier
+    address = self.uglySide.call(
+        'ritual_get_15QProcessPrivate13stateNotifier',
+    )
+    from . import QSocketNotifier
+    return QSocketNotifier._cuteAt(address)
+
+  @pid.GET
+  def _getPid(self) -> int:
+    """
+    Reads Qt's data member 'pid_t QProcessPrivate::pid'.
+    """
+    #  reads the data member pid_t QProcessPrivate::pid
+    return self.uglySide.call('ritual_get_15QProcessPrivate3pid')
+
+  @forkfd.GET
+  def _getForkfd(self) -> int:
+    """
+    Reads Qt's data member 'int QProcessPrivate::forkfd'.
+    """
+    #  reads the data member int QProcessPrivate::forkfd
+    return self.uglySide.call('ritual_get_15QProcessPrivate6forkfd')
+
+  @exitCode.GET
+  def _getExitCode(self) -> int:
+    """
+    Reads Qt's data member 'int QProcessPrivate::exitCode'.
+    """
+    #  reads the data member int QProcessPrivate::exitCode
+    return self.uglySide.call('ritual_get_15QProcessPrivate8exitCode')
+
+  @processState.GET
+  def _getProcessState(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QProcessPrivate::processState'.
+    """
+    #  reads the data member quint8 QProcessPrivate::processState
+    return self.uglySide.call('ritual_get_15QProcessPrivate12processState')
+
+  @exitStatus.GET
+  def _getExitStatus(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QProcessPrivate::exitStatus'.
+    """
+    #  reads the data member quint8 QProcessPrivate::exitStatus
+    return self.uglySide.call('ritual_get_15QProcessPrivate10exitStatus')
+
+  @processError.GET
+  def _getProcessError(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QProcessPrivate::processError'.
+    """
+    #  reads the data member quint8 QProcessPrivate::processError
+    return self.uglySide.call('ritual_get_15QProcessPrivate12processError')
+
+  @processChannelMode.GET
+  def _getProcessChannelMode(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QProcessPrivate::processChannelMode'.
+    """
+    #  reads the data member quint8 QProcessPrivate::processChannelMode
+    return self.uglySide.call(
+        'ritual_get_15QProcessPrivate18processChannelMode',
+    )
+
+  @inputChannelMode.GET
+  def _getInputChannelMode(self) -> int:
+    """
+    Reads Qt's data member 'quint8 QProcessPrivate::inputChannelMode'.
+    """
+    #  reads the data member quint8 QProcessPrivate::inputChannelMode
+    return self.uglySide.call(
+        'ritual_get_15QProcessPrivate16inputChannelMode',
+    )
+
+  @emittedReadyRead.GET
+  def _getEmittedReadyRead(self) -> bool:
+    """
+    Reads Qt's data member 'bool QProcessPrivate::emittedReadyRead'.
+    """
+    #  reads the data member bool QProcessPrivate::emittedReadyRead
+    return self.uglySide.call(
+        'ritual_get_15QProcessPrivate16emittedReadyRead',
+    )
+
+  @emittedBytesWritten.GET
+  def _getEmittedBytesWritten(self) -> bool:
+    """
+    Reads Qt's data member 'bool QProcessPrivate::emittedBytesWritten'.
+    """
+    #  reads the data member bool QProcessPrivate::emittedBytesWritten
+    return self.uglySide.call(
+        'ritual_get_15QProcessPrivate19emittedBytesWritten',
+    )
 
   def environmentPrivate(self) -> Optional[QProcessEnvironmentPrivate]:
     """
@@ -432,6 +959,238 @@ class QProcessPrivate(QIODevicePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stdinChannel.SET
+  def _setStdinChannel(self, value: Channel) -> None:
+    """
+    Writes Qt's data member 'QProcessPrivate::Channel
+    QProcessPrivate::stdinChannel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QProcessPrivate.Channel):
+      raise TypeException('stdinChannel', value, QProcessPrivate.Channel)
+    #  writes the data member Channel QProcessPrivate::stdinChannel
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate12stdinChannel', self._valueOf(value),
+    )
+
+  @stdoutChannel.SET
+  def _setStdoutChannel(self, value: Channel) -> None:
+    """
+    Writes Qt's data member 'QProcessPrivate::Channel
+    QProcessPrivate::stdoutChannel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QProcessPrivate.Channel):
+      raise TypeException('stdoutChannel', value, QProcessPrivate.Channel)
+    #  writes the data member Channel QProcessPrivate::stdoutChannel
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate13stdoutChannel', self._valueOf(value),
+    )
+
+  @stderrChannel.SET
+  def _setStderrChannel(self, value: Channel) -> None:
+    """
+    Writes Qt's data member 'QProcessPrivate::Channel
+    QProcessPrivate::stderrChannel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QProcessPrivate.Channel):
+      raise TypeException('stderrChannel', value, QProcessPrivate.Channel)
+    #  writes the data member Channel QProcessPrivate::stderrChannel
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate13stderrChannel', self._valueOf(value),
+    )
+
+  @program.SET
+  def _setProgram(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QProcessPrivate::program'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('program', value, str)
+    #  writes the data member QString QProcessPrivate::program
+    self.uglySide.call('ritual_set_15QProcessPrivate7program', value)
+
+  @arguments.SET
+  def _setArguments(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QProcessPrivate::arguments'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('arguments', value, QStringList)
+    #  writes the data member QStringList QProcessPrivate::arguments
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate9arguments', self._valueOf(value),
+    )
+
+  @workingDirectory.SET
+  def _setWorkingDirectory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QProcessPrivate::workingDirectory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('workingDirectory', value, str)
+    #  writes the data member QString QProcessPrivate::workingDirectory
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate16workingDirectory', value,
+    )
+
+  @environment.SET
+  def _setEnvironment(self, value: QProcessEnvironment) -> None:
+    """
+    Writes Qt's data member 'QProcessEnvironment
+    QProcessPrivate::environment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QProcessEnvironment
+    if not isinstance(value, QProcessEnvironment):
+      raise TypeException('environment', value, QProcessEnvironment)
+    #  writes the data member QProcessEnvironment
+    #      QProcessPrivate::environment
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate11environment', self._valueOf(value),
+    )
+
+  @stateNotifier.SET
+  def _setStateNotifier(self, value: QSocketNotifier) -> None:
+    """
+    Writes Qt's data member 'QSocketNotifier *
+    QProcessPrivate::stateNotifier'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSocketNotifier
+    if not isinstance(value, (QSocketNotifier, NoneType)):
+      raise TypeException('stateNotifier', value, QSocketNotifier, NoneType)
+    #  writes the data member QSocketNotifier *
+    #      QProcessPrivate::stateNotifier
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate13stateNotifier',
+        self._addressOf(value),
+    )
+
+  @pid.SET
+  def _setPid(self, value: int) -> None:
+    """
+    Writes Qt's data member 'pid_t QProcessPrivate::pid'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pid', value, int)
+    #  writes the data member pid_t QProcessPrivate::pid
+    self.uglySide.call('ritual_set_15QProcessPrivate3pid', value)
+
+  @forkfd.SET
+  def _setForkfd(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QProcessPrivate::forkfd'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('forkfd', value, int)
+    #  writes the data member int QProcessPrivate::forkfd
+    self.uglySide.call('ritual_set_15QProcessPrivate6forkfd', value)
+
+  @exitCode.SET
+  def _setExitCode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QProcessPrivate::exitCode'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('exitCode', value, int)
+    #  writes the data member int QProcessPrivate::exitCode
+    self.uglySide.call('ritual_set_15QProcessPrivate8exitCode', value)
+
+  @processState.SET
+  def _setProcessState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QProcessPrivate::processState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('processState', value, int)
+    #  writes the data member quint8 QProcessPrivate::processState
+    self.uglySide.call('ritual_set_15QProcessPrivate12processState', value)
+
+  @exitStatus.SET
+  def _setExitStatus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QProcessPrivate::exitStatus'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('exitStatus', value, int)
+    #  writes the data member quint8 QProcessPrivate::exitStatus
+    self.uglySide.call('ritual_set_15QProcessPrivate10exitStatus', value)
+
+  @processError.SET
+  def _setProcessError(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QProcessPrivate::processError'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('processError', value, int)
+    #  writes the data member quint8 QProcessPrivate::processError
+    self.uglySide.call('ritual_set_15QProcessPrivate12processError', value)
+
+  @processChannelMode.SET
+  def _setProcessChannelMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QProcessPrivate::processChannelMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('processChannelMode', value, int)
+    #  writes the data member quint8 QProcessPrivate::processChannelMode
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate18processChannelMode', value,
+    )
+
+  @inputChannelMode.SET
+  def _setInputChannelMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8 QProcessPrivate::inputChannelMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inputChannelMode', value, int)
+    #  writes the data member quint8 QProcessPrivate::inputChannelMode
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate16inputChannelMode', value,
+    )
+
+  @emittedReadyRead.SET
+  def _setEmittedReadyRead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QProcessPrivate::emittedReadyRead'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittedReadyRead', value, bool)
+    #  writes the data member bool QProcessPrivate::emittedReadyRead
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate16emittedReadyRead', value,
+    )
+
+  @emittedBytesWritten.SET
+  def _setEmittedBytesWritten(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QProcessPrivate::emittedBytesWritten'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('emittedBytesWritten', value, bool)
+    #  writes the data member bool QProcessPrivate::emittedBytesWritten
+    self.uglySide.call(
+        'ritual_set_15QProcessPrivate19emittedBytesWritten', value,
+    )
 
   @overload(QProcess.ProcessError)
   @overload(QProcess.ProcessError, str)

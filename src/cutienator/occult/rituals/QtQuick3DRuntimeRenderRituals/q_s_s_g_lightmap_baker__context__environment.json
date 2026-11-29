@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN17QSSGLightmapBaker7Context11EnvironmentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1Ev": ["address"],
+    "ritual_ZN17QSSGLightmapBaker7Context11EnvironmentC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_17QSSGLightmapBaker7Context11Environment6rhiCtx": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGLightmapBaker7Context11Environment6rhiCtx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGLightmapBaker7Context11Environment8renderer": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGLightmapBaker7Context11Environment8renderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QSSGLightmapBaker7Context11Environment9lmOptions": [
+      "address", "address"
+    ],
+    "ritual_set_17QSSGLightmapBaker7Context11Environment9lmOptions": [
+      "nothing", "address", "address"
     ]
   }
 }

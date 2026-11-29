@@ -20,6 +20,68 @@
     "ritual_ZN23QScxmlExecutableContent4Send18calculateExtraSizeEii": [
       "int", "int", "int"
     ],
-    "ritual_ZN23QScxmlExecutableContent4SendD1Ev": ["nothing", "address"]
+    "ritual_ZN23QScxmlExecutableContent4SendD1Ev": ["nothing", "address"],
+    "ritual_ZN23QScxmlExecutableContent4SendC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent4SendC1ERKS0_": ["address", "address"],
+    "ritual_get_23QScxmlExecutableContent4Send19instructionLocation": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent4Send19instructionLocation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send5event": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send5event": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send9eventexpr": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send9eventexpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send4type": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send8typeexpr": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send8typeexpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send6target": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send6target": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send10targetexpr": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent4Send10targetexpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send2id": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send2id": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send10idLocation": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent4Send10idLocation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send5delay": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send5delay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send9delayexpr": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send9delayexpr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send7content": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent4Send7content": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent4Send11contentexpr": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent4Send11contentexpr": [
+      "nothing", "address", "int"
+    ]
   }
 }

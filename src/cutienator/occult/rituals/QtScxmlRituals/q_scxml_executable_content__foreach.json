@@ -10,6 +10,20 @@
     "ritual_ZNK23QScxmlExecutableContent7Foreach10blockstartEv": [
       "address", "address"
     ],
-    "ritual_ZN23QScxmlExecutableContent7ForeachD1Ev": ["nothing", "address"]
+    "ritual_ZN23QScxmlExecutableContent7ForeachD1Ev": ["nothing", "address"],
+    "ritual_ZN23QScxmlExecutableContent7ForeachC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent7ForeachC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent7Foreach4doIt": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent7Foreach4doIt": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent7Foreach5block": [
+      "address", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent7Foreach5block": [
+      "nothing", "address", "address"
+    ]
   }
 }

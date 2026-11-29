@@ -14,9 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
@@ -31,8 +43,11 @@ class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CppStackFrameBase yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::CppStackFrameBase yet. It can be made from Python,
+  in 2 ways; see '__init__'. The data members of Qt's QV4::CppStackFrameBase
+  that Python can read are attributes, 5 in all: 'parent', 'v4Function',
+  'originalArgumentsCount', 'instructionPointer', 'kind'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +105,16 @@ class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CppStackFrameBase, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  parent = Field()
+  v4Function = Field()
+  originalArgumentsCount = Field()
+  instructionPointer = Field()
+  kind = Field()
 
   #  Virtual Variables
 
@@ -97,9 +122,135 @@ class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parent.GET
+  def _getParent(self) -> Optional[QV4.CppStackFrame]:
+    """
+    Reads Qt's data member 'QV4::CppStackFrame *
+    QV4::CppStackFrameBase::parent'.
+    """
+    #  reads the data member CppStackFrame * QV4::CppStackFrameBase::parent
+    address = self.uglySide.call('ritual_get_3QV417CppStackFrameBase6parent')
+    return QV4.CppStackFrame._cuteAt(address)
+
+  @v4Function.GET
+  def _getV4Function(self) -> Optional[QV4.Function]:
+    """
+    Reads Qt's data member 'QV4::Function *
+    QV4::CppStackFrameBase::v4Function'.
+    """
+    #  reads the data member Function * QV4::CppStackFrameBase::v4Function
+    address = self.uglySide.call(
+        'ritual_get_3QV417CppStackFrameBase10v4Function',
+    )
+    return QV4.Function._cuteAt(address)
+
+  @originalArgumentsCount.GET
+  def _getOriginalArgumentsCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QV4::CppStackFrameBase::originalArgumentsCount'.
+    """
+    #  reads the data member int
+    #      QV4::CppStackFrameBase::originalArgumentsCount
+    return self.uglySide.call(
+        'ritual_get_3QV417CppStackFrameBase22originalArgumentsCount',
+    )
+
+  @instructionPointer.GET
+  def _getInstructionPointer(self) -> int:
+    """
+    Reads Qt's data member 'int QV4::CppStackFrameBase::instructionPointer'.
+    """
+    #  reads the data member int QV4::CppStackFrameBase::instructionPointer
+    return self.uglySide.call(
+        'ritual_get_3QV417CppStackFrameBase18instructionPointer',
+    )
+
+  @kind.GET
+  def _getKind(self) -> Kind:
+    """
+    Reads Qt's data member 'QV4::CppStackFrameBase::Kind
+    QV4::CppStackFrameBase::kind'.
+    """
+    #  reads the data member Kind QV4::CppStackFrameBase::kind
+    return CppStackFrameBase.Kind(self.uglySide.call(
+        'ritual_get_3QV417CppStackFrameBase4kind',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parent.SET
+  def _setParent(self, value: QV4.CppStackFrame) -> None:
+    """
+    Writes Qt's data member 'QV4::CppStackFrame *
+    QV4::CppStackFrameBase::parent'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CppStackFrame, NoneType)):
+      raise TypeException('parent', value, QV4.CppStackFrame, NoneType)
+    #  writes the data member CppStackFrame * QV4::CppStackFrameBase::parent
+    self.uglySide.call(
+        'ritual_set_3QV417CppStackFrameBase6parent', self._addressOf(value),
+    )
+
+  @v4Function.SET
+  def _setV4Function(self, value: QV4.Function) -> None:
+    """
+    Writes Qt's data member 'QV4::Function *
+    QV4::CppStackFrameBase::v4Function'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Function, NoneType)):
+      raise TypeException('v4Function', value, QV4.Function, NoneType)
+    #  writes the data member Function * QV4::CppStackFrameBase::v4Function
+    self.uglySide.call(
+        'ritual_set_3QV417CppStackFrameBase10v4Function',
+        self._addressOf(value),
+    )
+
+  @originalArgumentsCount.SET
+  def _setOriginalArgumentsCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QV4::CppStackFrameBase::originalArgumentsCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('originalArgumentsCount', value, int)
+    #  writes the data member int
+    #      QV4::CppStackFrameBase::originalArgumentsCount
+    self.uglySide.call(
+        'ritual_set_3QV417CppStackFrameBase22originalArgumentsCount', value,
+    )
+
+  @instructionPointer.SET
+  def _setInstructionPointer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QV4::CppStackFrameBase::instructionPointer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('instructionPointer', value, int)
+    #  writes the data member int QV4::CppStackFrameBase::instructionPointer
+    self.uglySide.call(
+        'ritual_set_3QV417CppStackFrameBase18instructionPointer', value,
+    )
+
+  @kind.SET
+  def _setKind(self, value: Kind) -> None:
+    """
+    Writes Qt's data member 'QV4::CppStackFrameBase::Kind
+    QV4::CppStackFrameBase::kind'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, CppStackFrameBase.Kind):
+      raise TypeException('kind', value, CppStackFrameBase.Kind)
+    #  writes the data member Kind QV4::CppStackFrameBase::kind
+    self.uglySide.call(
+        'ritual_set_3QV417CppStackFrameBase4kind', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,9 +260,59 @@ class CppStackFrameBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CppStackFrameBase:
+    """
+    Gives a new QV4::CppStackFrameBase made by Qt's copy constructor: a C++
+    QV4::CppStackFrameBase of its own, which Python owns, holding what this
+    one holds.
+    """
+    return CppStackFrameBase(self)
+
+  def __deepcopy__(self, memo: dict) -> CppStackFrameBase:
+    """As '__copy__': C++ copies a QV4::CppStackFrameBase whole."""
+    return CppStackFrameBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CppStackFrameBase::CppStackFrameBase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-cppstackframebase.html#CppStackFrameBase
+    """
+    #  QV4::CppStackFrameBase::CppStackFrameBase()
+    self._noteCreation(CppStackFrameBase, lambda: Rituals.call(
+        'ritual_ZN3QV417CppStackFrameBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CppStackFrameBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CppStackFrameBase::CppStackFrameBase(const QV4::CppStackFrameBase
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-cppstackframebase.html#CppStackFrameBase
+
+    Parameters
+    ----------
+
+    other : CppStackFrameBase
+      Passed on as a value: Qt reads the C++ QV4::CppStackFrameBase, which
+      stays Python's own.
+    """
+    #  QV4::CppStackFrameBase::CppStackFrameBase(const QV4::CppStackFrameBase
+    #      &other)
+    self._noteCreation(CppStackFrameBase, lambda: Rituals.call(
+        'ritual_ZN3QV417CppStackFrameBaseC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

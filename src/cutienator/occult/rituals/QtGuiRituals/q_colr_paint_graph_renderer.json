@@ -61,6 +61,46 @@
       "nothing", "address", "double", "address"
     ],
     "ritual_ZN23QColrPaintGraphRenderer9endRenderEv": ["address", "address"],
-    "ritual_ZNK23QColrPaintGraphRenderer11isRenderingEv": ["bool", "address"]
+    "ritual_ZNK23QColrPaintGraphRenderer11isRenderingEv": ["bool", "address"],
+    "ritual_ZN23QColrPaintGraphRendererC1Ev": ["address"],
+    "ritual_ZN23QColrPaintGraphRendererC1ERKS_": ["address", "address"],
+    "ritual_get_23QColrPaintGraphRenderer7m_image": ["address", "address"],
+    "ritual_set_23QColrPaintGraphRenderer7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QColrPaintGraphRenderer9m_painter": ["address", "address"],
+    "ritual_set_23QColrPaintGraphRenderer9m_painter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QColrPaintGraphRenderer18m_currentTransform": [
+      "address", "address"
+    ],
+    "ritual_set_23QColrPaintGraphRenderer18m_currentTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QColrPaintGraphRenderer14m_boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_23QColrPaintGraphRenderer14m_boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QColrPaintGraphRenderer13m_currentPath": [
+      "address", "address"
+    ],
+    "ritual_set_23QColrPaintGraphRenderer13m_currentPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QColrPaintGraphRenderer10m_oldPaths": [
+      "address", "address"
+    ],
+    "ritual_set_23QColrPaintGraphRenderer10m_oldPaths": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QColrPaintGraphRenderer15m_oldTransforms": [
+      "address", "address"
+    ],
+    "ritual_set_23QColrPaintGraphRenderer15m_oldTransforms": [
+      "nothing", "address", "address"
+    ]
   }
 }

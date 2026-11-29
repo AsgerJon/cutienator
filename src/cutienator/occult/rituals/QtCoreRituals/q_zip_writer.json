@@ -35,6 +35,8 @@
       "nothing", "address", "text", "text"
     ],
     "ritual_ZN10QZipWriter5closeEv": ["nothing", "address"],
-    "ritual_drop_QZipWriter__QFile_Permissions": ["nothing", "address"]
+    "ritual_drop_QZipWriter__QFile_Permissions": ["nothing", "address"],
+    "ritual_get_10QZipWriter1d": ["address", "address"],
+    "ritual_set_10QZipWriter1d": ["nothing", "address", "address"]
   }
 }

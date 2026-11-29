@@ -40,3 +40,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QNdefNfcUriRecordD1Ev(QNdefNfcUriRecord *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNdefNfcUriRecord::QNdefNfcUriRecord(const QNdefNfcUriRecord &other)
+extern "C" Q_DECL_EXPORT
+QNdefNfcUriRecord *ritual_ZN17QNdefNfcUriRecordC1ERKS_(
+    const QNdefNfcUriRecord *other) {
+  return new QNdefNfcUriRecord(*other);
+}

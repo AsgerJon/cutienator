@@ -202,3 +202,13 @@ bool ritual_take_QPixmapStylePrivate(
     void *call) {
   return static_cast<CuteQPixmapStylePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPixmapStylePrivate::QPixmapStylePrivate()
+extern "C" Q_DECL_EXPORT
+QPixmapStylePrivate *ritual_ZN19QPixmapStylePrivateC1Ev() {
+  return new CuteQPixmapStylePrivate();
+}

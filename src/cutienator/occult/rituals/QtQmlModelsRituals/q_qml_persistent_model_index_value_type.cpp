@@ -133,3 +133,42 @@ void ritual_ZN33QQmlPersistentModelIndexValueTypeD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_itemmodel)
+
+//  QQmlPersistentModelIndexValueType::QQmlPersistentModelIndexValueType()
+extern "C" Q_DECL_EXPORT
+QQmlPersistentModelIndexValueType *ritual_ZN33QQmlPersistentModelIndexValueTypeC1Ev() {
+  return new QQmlPersistentModelIndexValueType();
+}
+
+//  QQmlPersistentModelIndexValueType::QQmlPersistentModelIndexValueType(cons
+//      t QQmlPersistentModelIndexValueType &other)
+extern "C" Q_DECL_EXPORT
+QQmlPersistentModelIndexValueType *ritual_ZN33QQmlPersistentModelIndexValueTypeC1ERKS_(
+    const QQmlPersistentModelIndexValueType *other) {
+  return new QQmlPersistentModelIndexValueType(*other);
+}
+
+//  reads the data member QPersistentModelIndex
+//      QQmlPersistentModelIndexValueType::v
+extern "C" Q_DECL_EXPORT
+QPersistentModelIndex *ritual_get_33QQmlPersistentModelIndexValueType1v(
+    QQmlPersistentModelIndexValueType *self) {
+  return &self->v;
+}
+
+//  writes the data member QPersistentModelIndex
+//      QQmlPersistentModelIndexValueType::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_33QQmlPersistentModelIndexValueType1v(
+    QQmlPersistentModelIndexValueType *self,
+    const QPersistentModelIndex *value) {
+  self->v = *value;
+}
+
+#endif  // QT_CONFIG(qml_itemmodel)

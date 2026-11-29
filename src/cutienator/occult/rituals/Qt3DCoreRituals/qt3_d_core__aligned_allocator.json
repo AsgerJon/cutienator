@@ -11,6 +11,8 @@
     "ritual_ZN8Qt3DCore16AlignedAllocator7releaseEPv": [
       "nothing", "address"
     ],
-    "ritual_ZN8Qt3DCore16AlignedAllocatorD1Ev": ["nothing", "address"]
+    "ritual_ZN8Qt3DCore16AlignedAllocatorD1Ev": ["nothing", "address"],
+    "ritual_ZN8Qt3DCore16AlignedAllocatorC1Ev": ["address"],
+    "ritual_ZN8Qt3DCore16AlignedAllocatorC1ERKS0_": ["address", "address"]
   }
 }

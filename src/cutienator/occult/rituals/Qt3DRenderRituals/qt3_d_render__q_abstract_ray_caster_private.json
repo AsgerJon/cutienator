@@ -32,6 +32,60 @@
     ],
     "ritual_drop_Qt3DRender_QAbstractRayCasterPrivate__Qt3DRender_QAbstractRayCaster_Hits": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate15m_rayCasterType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate15m_rayCasterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate9m_runMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate9m_runMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate6m_hits": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate6m_hits": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate10m_position": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate10m_position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate8m_origin": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate8m_origin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate11m_direction": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate11m_direction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate8m_length": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate8m_length": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate12m_filterMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate12m_filterMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QAbstractRayCasterPrivate8m_layers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender25QAbstractRayCasterPrivate8m_layers": [
+      "nothing", "address", "address"
     ]
   }
 }

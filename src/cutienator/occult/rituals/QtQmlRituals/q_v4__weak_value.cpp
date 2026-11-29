@@ -178,3 +178,19 @@ QV4::QObjectWrapper * ritual_ZNK3QV49WeakValue2asINS_14QObjectWrapperEEEPT_v(
     const QV4::WeakValue *self) {
   return self->as<QV4::QObjectWrapper>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Value * QV4::WeakValue::val
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV49WeakValue3val(QV4::WeakValue *self) {
+  return self->val;
+}
+
+//  writes the data member Value * QV4::WeakValue::val
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV49WeakValue3val(QV4::WeakValue *self, QV4::Value *value) {
+  self->val = value;
+}

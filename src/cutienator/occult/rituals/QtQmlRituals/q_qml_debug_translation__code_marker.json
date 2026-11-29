@@ -17,6 +17,26 @@
     "ritual_ZN20QQmlDebugTranslationeqERKNS_10CodeMarkerES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN20QQmlDebugTranslation10CodeMarkerD1Ev": ["nothing", "address"]
+    "ritual_ZN20QQmlDebugTranslation10CodeMarkerD1Ev": ["nothing", "address"],
+    "ritual_ZN20QQmlDebugTranslation10CodeMarkerC1Ev": ["address"],
+    "ritual_ZN20QQmlDebugTranslation10CodeMarkerC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQmlDebugTranslation10CodeMarker3url": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10CodeMarker3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDebugTranslation10CodeMarker4line": ["int", "address"],
+    "ritual_set_20QQmlDebugTranslation10CodeMarker4line": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQmlDebugTranslation10CodeMarker6column": [
+      "int", "address"
+    ],
+    "ritual_set_20QQmlDebugTranslation10CodeMarker6column": [
+      "nothing", "address", "int"
+    ]
   }
 }

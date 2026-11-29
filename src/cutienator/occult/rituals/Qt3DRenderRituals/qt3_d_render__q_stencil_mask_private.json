@@ -8,6 +8,18 @@
     "ritual_ZN10Qt3DRender19QStencilMaskPrivateC1Ev": ["address"],
     "ritual_take_Qt3DRender_QStencilMaskPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender19QStencilMaskPrivate17m_frontOutputMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QStencilMaskPrivate17m_frontOutputMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender19QStencilMaskPrivate16m_backOutputMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QStencilMaskPrivate16m_backOutputMask": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

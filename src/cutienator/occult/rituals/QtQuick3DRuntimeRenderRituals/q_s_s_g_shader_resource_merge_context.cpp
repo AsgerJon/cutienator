@@ -90,3 +90,64 @@ void ritual_ZN30QSSGShaderResourceMergeContextD1Ev(
     QSSGShaderResourceMergeContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGShaderResourceMergeContext::QSSGShaderResourceMergeContext(const
+//      QSSGShaderResourceMergeContext &other)
+extern "C" Q_DECL_EXPORT
+QSSGShaderResourceMergeContext *ritual_ZN30QSSGShaderResourceMergeContextC1ERKS_(
+    const QSSGShaderResourceMergeContext *other) {
+  return new QSSGShaderResourceMergeContext(*other);
+}
+
+//  reads the data member int
+//      QSSGShaderResourceMergeContext::m_nextFreeResourceBinding
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QSSGShaderResourceMergeContext25m_nextFreeResourceBinding(
+    QSSGShaderResourceMergeContext *self) {
+  return self->m_nextFreeResourceBinding;
+}
+
+//  writes the data member int
+//      QSSGShaderResourceMergeContext::m_nextFreeResourceBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSSGShaderResourceMergeContext25m_nextFreeResourceBinding(
+    QSSGShaderResourceMergeContext *self,
+    int value) {
+  self->m_nextFreeResourceBinding = value;
+}
+
+//  reads the data member int
+//      QSSGShaderResourceMergeContext::m_nextFreeImageBinding
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QSSGShaderResourceMergeContext22m_nextFreeImageBinding(
+    QSSGShaderResourceMergeContext *self) {
+  return self->m_nextFreeImageBinding;
+}
+
+//  writes the data member int
+//      QSSGShaderResourceMergeContext::m_nextFreeImageBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSSGShaderResourceMergeContext22m_nextFreeImageBinding(
+    QSSGShaderResourceMergeContext *self,
+    int value) {
+  self->m_nextFreeImageBinding = value;
+}
+
+//  reads the data member int QSSGShaderResourceMergeContext::viewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QSSGShaderResourceMergeContext9viewCount(
+    QSSGShaderResourceMergeContext *self) {
+  return self->viewCount;
+}
+
+//  writes the data member int QSSGShaderResourceMergeContext::viewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QSSGShaderResourceMergeContext9viewCount(
+    QSSGShaderResourceMergeContext *self,
+    int value) {
+  self->viewCount = value;
+}

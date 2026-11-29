@@ -23,6 +23,7 @@
       "nothing", "address", "unsigned long long"
     ],
     "ritual_ZN17QSSGRenderHelpersC1Ev": ["address"],
-    "ritual_ZN17QSSGRenderHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN17QSSGRenderHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN17QSSGRenderHelpersC1ERKS_": ["address", "address"]
   }
 }

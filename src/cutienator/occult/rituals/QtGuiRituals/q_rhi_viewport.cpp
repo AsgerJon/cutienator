@@ -100,3 +100,37 @@ void ritual_drop_QRhiViewport__std_array_float_4(
     std::array<float, 4> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiViewport::QRhiViewport(const QRhiViewport &other)
+extern "C" Q_DECL_EXPORT
+QRhiViewport *ritual_ZN12QRhiViewportC1ERKS_(const QRhiViewport *other) {
+  return new QRhiViewport(*other);
+}
+
+//  reads the data member float QRhiViewport::m_minDepth
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QRhiViewport10m_minDepth(QRhiViewport *self) {
+  return self->m_minDepth;
+}
+
+//  writes the data member float QRhiViewport::m_minDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRhiViewport10m_minDepth(QRhiViewport *self, float value) {
+  self->m_minDepth = value;
+}
+
+//  reads the data member float QRhiViewport::m_maxDepth
+extern "C" Q_DECL_EXPORT
+float ritual_get_12QRhiViewport10m_maxDepth(QRhiViewport *self) {
+  return self->m_maxDepth;
+}
+
+//  writes the data member float QRhiViewport::m_maxDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QRhiViewport10m_maxDepth(QRhiViewport *self, float value) {
+  self->m_maxDepth = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtGui import QOpenGLFunctions
@@ -37,8 +40,11 @@ class AbstractObjectHelper(QOpenGLFunctions):
 
   Every function of Qt's AbstractObjectHelper that has a ritual and that
   Python can call so far, 5 names in all: 'vertexBuf', 'normalBuf', 'uvBuf',
-  'elementBuf', 'indexCount'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'elementBuf', 'indexCount'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's AbstractObjectHelper that Python can
+  read are attributes, 6 in all: 'm_vertexbuffer', 'm_normalbuffer',
+  'm_uvbuffer', 'm_elementbuffer', 'm_indexCount', 'm_meshDataLoaded'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,6 +106,17 @@ class AbstractObjectHelper(QOpenGLFunctions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AbstractObjectHelper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_vertexbuffer = Field()
+  m_normalbuffer = Field()
+  m_uvbuffer = Field()
+  m_elementbuffer = Field()
+  m_indexCount = Field()
+  m_meshDataLoaded = Field()
 
   #  Virtual Variables
 
@@ -107,9 +124,150 @@ class AbstractObjectHelper(QOpenGLFunctions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vertexbuffer.GET
+  def _getM_vertexbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint AbstractObjectHelper::m_vertexbuffer'.
+    """
+    #  reads the data member GLuint AbstractObjectHelper::m_vertexbuffer
+    return self.uglySide.call(
+        'ritual_get_20AbstractObjectHelper14m_vertexbuffer',
+    )
+
+  @m_normalbuffer.GET
+  def _getM_normalbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint AbstractObjectHelper::m_normalbuffer'.
+    """
+    #  reads the data member GLuint AbstractObjectHelper::m_normalbuffer
+    return self.uglySide.call(
+        'ritual_get_20AbstractObjectHelper14m_normalbuffer',
+    )
+
+  @m_uvbuffer.GET
+  def _getM_uvbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint AbstractObjectHelper::m_uvbuffer'.
+    """
+    #  reads the data member GLuint AbstractObjectHelper::m_uvbuffer
+    return self.uglySide.call(
+        'ritual_get_20AbstractObjectHelper10m_uvbuffer',
+    )
+
+  @m_elementbuffer.GET
+  def _getM_elementbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint AbstractObjectHelper::m_elementbuffer'.
+    """
+    #  reads the data member GLuint AbstractObjectHelper::m_elementbuffer
+    return self.uglySide.call(
+        'ritual_get_20AbstractObjectHelper15m_elementbuffer',
+    )
+
+  @m_indexCount.GET
+  def _getM_indexCount(self) -> int:
+    """
+    Reads Qt's data member 'GLuint AbstractObjectHelper::m_indexCount'.
+    """
+    #  reads the data member GLuint AbstractObjectHelper::m_indexCount
+    return self.uglySide.call(
+        'ritual_get_20AbstractObjectHelper12m_indexCount',
+    )
+
+  @m_meshDataLoaded.GET
+  def _getM_meshDataLoaded(self) -> int:
+    """
+    Reads Qt's data member 'GLboolean
+    AbstractObjectHelper::m_meshDataLoaded'.
+    """
+    #  reads the data member GLboolean AbstractObjectHelper::m_meshDataLoaded
+    return self.uglySide.call(
+        'ritual_get_20AbstractObjectHelper16m_meshDataLoaded',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vertexbuffer.SET
+  def _setM_vertexbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint AbstractObjectHelper::m_vertexbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vertexbuffer', value, int)
+    #  writes the data member GLuint AbstractObjectHelper::m_vertexbuffer
+    self.uglySide.call(
+        'ritual_set_20AbstractObjectHelper14m_vertexbuffer', value,
+    )
+
+  @m_normalbuffer.SET
+  def _setM_normalbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint AbstractObjectHelper::m_normalbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_normalbuffer', value, int)
+    #  writes the data member GLuint AbstractObjectHelper::m_normalbuffer
+    self.uglySide.call(
+        'ritual_set_20AbstractObjectHelper14m_normalbuffer', value,
+    )
+
+  @m_uvbuffer.SET
+  def _setM_uvbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint AbstractObjectHelper::m_uvbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_uvbuffer', value, int)
+    #  writes the data member GLuint AbstractObjectHelper::m_uvbuffer
+    self.uglySide.call(
+        'ritual_set_20AbstractObjectHelper10m_uvbuffer', value,
+    )
+
+  @m_elementbuffer.SET
+  def _setM_elementbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint AbstractObjectHelper::m_elementbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_elementbuffer', value, int)
+    #  writes the data member GLuint AbstractObjectHelper::m_elementbuffer
+    self.uglySide.call(
+        'ritual_set_20AbstractObjectHelper15m_elementbuffer', value,
+    )
+
+  @m_indexCount.SET
+  def _setM_indexCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint AbstractObjectHelper::m_indexCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_indexCount', value, int)
+    #  writes the data member GLuint AbstractObjectHelper::m_indexCount
+    self.uglySide.call(
+        'ritual_set_20AbstractObjectHelper12m_indexCount', value,
+    )
+
+  @m_meshDataLoaded.SET
+  def _setM_meshDataLoaded(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLboolean
+    AbstractObjectHelper::m_meshDataLoaded'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_meshDataLoaded', value, int)
+    #  writes the data member GLboolean
+    #      AbstractObjectHelper::m_meshDataLoaded
+    self.uglySide.call(
+        'ritual_set_20AbstractObjectHelper16m_meshDataLoaded', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +276,18 @@ class AbstractObjectHelper(QOpenGLFunctions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> AbstractObjectHelper:
+    """
+    Gives a new AbstractObjectHelper made by Qt's copy constructor: a C++
+    AbstractObjectHelper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return AbstractObjectHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> AbstractObjectHelper:
+    """As '__copy__': C++ copies a AbstractObjectHelper whole."""
+    return AbstractObjectHelper(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,6 +306,29 @@ class AbstractObjectHelper(QOpenGLFunctions):
     #  AbstractObjectHelper::AbstractObjectHelper()
     self._noteCreation(AbstractObjectHelper, lambda: Rituals.call(
         'ritual_ZN20AbstractObjectHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AbstractObjectHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'AbstractObjectHelper::AbstractObjectHelper(const AbstractObjectHelper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/abstractobjecthelper.html#AbstractObjectHelper
+
+    Parameters
+    ----------
+
+    other : AbstractObjectHelper
+      Passed on as a value: Qt reads the C++ AbstractObjectHelper, which
+      stays Python's own.
+    """
+    #  AbstractObjectHelper::AbstractObjectHelper(const AbstractObjectHelper
+    #      &other)
+    self._noteCreation(AbstractObjectHelper, lambda: Rituals.call(
+        'ritual_ZN20AbstractObjectHelperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

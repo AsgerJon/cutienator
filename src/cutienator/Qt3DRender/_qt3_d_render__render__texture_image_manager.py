@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class TextureImageManager(CuteMixin, metaclass=MetaCute):
@@ -27,9 +30,8 @@ class TextureImageManager(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Render::TextureImageManager yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DRender::Render::TextureImageManager yet. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -83,6 +85,21 @@ class TextureImageManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::TextureImageManager::TextureImageManager()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-textureimagemanager.html
+    """
+    #  Qt3DRender::Render::TextureImageManager::TextureImageManager()
+    self._noteCreation(TextureImageManager, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render19TextureImageManagerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

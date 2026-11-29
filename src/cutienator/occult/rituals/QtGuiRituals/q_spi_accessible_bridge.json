@@ -44,6 +44,24 @@
     ],
     "ritual_own_ZN20QSpiAccessibleBridge25notifyAccessibilityUpdateEP16QAccessibleEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QSpiAccessibleBridge5cache": ["address", "address"],
+    "ritual_set_20QSpiAccessibleBridge5cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSpiAccessibleBridge3dec": ["address", "address"],
+    "ritual_set_20QSpiAccessibleBridge3dec": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSpiAccessibleBridge11dbusAdaptor": ["address", "address"],
+    "ritual_set_20QSpiAccessibleBridge11dbusAdaptor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QSpiAccessibleBridge14dbusConnection": [
+      "address", "address"
+    ],
+    "ritual_set_20QSpiAccessibleBridge14dbusConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -26,6 +26,12 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST14ThisExpression18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST14ThisExpression9thisToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST14ThisExpression9thisToken": [
+      "nothing", "address", "address"
     ]
   }
 }

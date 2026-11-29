@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGMesh
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,8 +58,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGMesh::Mesh that has a ritual and that Python can
   call so far, 9 names in all: 'vertexBuffer', 'indexBuffer', 'targetBuffer',
   'loadMesh', 'fromRuntimeData', 'isValid', 'save', 'hasLightmapUVChannel',
-  'createLightmapUVChannel'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'createLightmapUVChannel'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSSGMesh::Mesh that Python can read
+  are attributes, 4 in all: 'm_vertexBuffer', 'm_indexBuffer',
+  'm_targetBuffer', 'm_subsets'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +81,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     'QSSGRenderWinding', whose class cannot be named here.
   - Qt's 'QSSGMesh::Mesh::~Mesh()': the destructor: Python removes its C++
     QSSGMesh::Mesh by it, and has no other use for it.
+  - Qt's 'reads the data member DrawMode QSSGMesh::Mesh::m_drawMode': gives
+    the enum 'QSSGRenderDrawMode', whose class cannot be named here.
+  - Qt's 'reads the data member Winding QSSGMesh::Mesh::m_winding': gives the
+    enum 'QSSGRenderWinding', whose class cannot be named here.
 
   What to expect
   --------------
@@ -109,9 +119,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::Mesh::IndexBuffer yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGMesh::Mesh::IndexBuffer yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGMesh::Mesh::IndexBuffer that Python can read are attributes, 1 in
+    all: 'data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -119,6 +130,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::IndexBuffer::~IndexBuffer()': the destructor:
       Python removes its C++ QSSGMesh::Mesh::IndexBuffer by it, and has no
       other use for it.
+    - Qt's 'reads the data member ComponentType
+      QSSGMesh::Mesh::IndexBuffer::componentType': gives the enum
+      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -156,6 +170,13 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::IndexBuffer, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    data = Field()
 
     #  Virtual Variables
 
@@ -163,9 +184,39 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QSSGMesh::Mesh::IndexBuffer::data'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGMesh::Mesh::IndexBuffer. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QSSGMesh::Mesh::IndexBuffer::data
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh11IndexBuffer4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QSSGMesh::Mesh::IndexBuffer::data'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray QSSGMesh::Mesh::IndexBuffer::data
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh11IndexBuffer4data',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,9 +226,60 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> IndexBuffer:
+      """
+      Gives a new QSSGMesh::Mesh::IndexBuffer made by Qt's copy constructor:
+      a C++ QSSGMesh::Mesh::IndexBuffer of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Mesh.IndexBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> IndexBuffer:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::IndexBuffer whole."""
+      return Mesh.IndexBuffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::IndexBuffer::IndexBuffer()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-indexbuffer.html#IndexBuffer
+      """
+      #  QSSGMesh::Mesh::IndexBuffer::IndexBuffer()
+      self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.IndexBuffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::IndexBuffer::IndexBuffer(const
+      QSSGMesh::Mesh::IndexBuffer &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-indexbuffer.html#IndexBuffer
+
+      Parameters
+      ----------
+
+      other : Mesh.IndexBuffer
+        Passed on as a value: Qt reads the C++ QSSGMesh::Mesh::IndexBuffer,
+        which stays Python's own.
+      """
+      #  QSSGMesh::Mesh::IndexBuffer::IndexBuffer(const
+      #      QSSGMesh::Mesh::IndexBuffer &other)
+      self._noteCreation(Mesh.IndexBuffer, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh11IndexBufferC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,8 +313,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::Mesh::Lod yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QSSGMesh::Mesh::Lod yet. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's QSSGMesh::Mesh::Lod
+    that Python can read are attributes, 3 in all: 'count', 'offset',
+    'distance'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -256,6 +360,14 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::Lod, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    count = Field()
+    offset = Field()
+    distance = Field()
 
     #  Virtual Variables
 
@@ -263,9 +375,66 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSSGMesh::Mesh::Lod::count'.
+      """
+      #  reads the data member quint32 QSSGMesh::Mesh::Lod::count
+      return self.uglySide.call('ritual_get_8QSSGMesh4Mesh3Lod5count')
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSSGMesh::Mesh::Lod::offset'.
+      """
+      #  reads the data member quint32 QSSGMesh::Mesh::Lod::offset
+      return self.uglySide.call('ritual_get_8QSSGMesh4Mesh3Lod6offset')
+
+    @distance.GET
+    def _getDistance(self) -> float:
+      """
+      Reads Qt's data member 'float QSSGMesh::Mesh::Lod::distance'.
+      """
+      #  reads the data member float QSSGMesh::Mesh::Lod::distance
+      return self.uglySide.call('ritual_get_8QSSGMesh4Mesh3Lod8distance')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSSGMesh::Mesh::Lod::count'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member quint32 QSSGMesh::Mesh::Lod::count
+      self.uglySide.call('ritual_set_8QSSGMesh4Mesh3Lod5count', value)
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSSGMesh::Mesh::Lod::offset'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member quint32 QSSGMesh::Mesh::Lod::offset
+      self.uglySide.call('ritual_set_8QSSGMesh4Mesh3Lod6offset', value)
+
+    @distance.SET
+    def _setDistance(self, value: float) -> None:
+      """
+      Writes Qt's data member 'float QSSGMesh::Mesh::Lod::distance'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('distance', value, int, float)
+      #  writes the data member float QSSGMesh::Mesh::Lod::distance
+      self.uglySide.call('ritual_set_8QSSGMesh4Mesh3Lod8distance', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -275,9 +444,54 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Lod:
+      """
+      Gives a new QSSGMesh::Mesh::Lod made by Qt's copy constructor: a C++
+      QSSGMesh::Mesh::Lod of its own, which Python owns, holding what this
+      one holds.
+      """
+      return Mesh.Lod(self)
+
+    def __deepcopy__(self, memo: dict) -> Lod:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::Lod whole."""
+      return Mesh.Lod(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGMesh::Mesh::Lod::Lod()', which is
+      called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh-lod.html#Lod
+      """
+      #  QSSGMesh::Mesh::Lod::Lod()
+      self._noteCreation(Mesh.Lod, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh3LodC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.Lod) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGMesh::Mesh::Lod::Lod(const
+      QSSGMesh::Mesh::Lod &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh-lod.html#Lod
+
+      Parameters
+      ----------
+
+      other : Mesh.Lod
+        Passed on as a value: Qt reads the C++ QSSGMesh::Mesh::Lod, which
+        stays Python's own.
+      """
+      #  QSSGMesh::Mesh::Lod::Lod(const QSSGMesh::Mesh::Lod &other)
+      self._noteCreation(Mesh.Lod, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh3LodC1ERKS1_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,8 +525,11 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::Mesh::Subset yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QSSGMesh::Mesh::Subset yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGMesh::Mesh::Subset that Python can read are attributes, 4 in all:
+    'name', 'count', 'offset', 'lightmapSizeHint'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -320,6 +537,14 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::Subset::~Subset()': the destructor: Python
       removes its C++ QSSGMesh::Mesh::Subset by it, and has no other use for
       it.
+    - Qt's 'reads the data member SubsetBounds
+      QSSGMesh::Mesh::Subset::bounds': names 'QSSGMesh::Mesh::SubsetBounds',
+      which stands beside this class inside 'QSSGMesh::Mesh' and cannot be
+      named from here.
+    - Qt's 'reads the data member QVector<Lod> QSSGMesh::Mesh::Subset::lods':
+      a list of 'QSSGMesh::Mesh::Lod': names 'QSSGMesh::Mesh::Lod', which
+      stands beside this class inside 'QSSGMesh::Mesh' and cannot be named
+      from here.
 
     What to expect
     --------------
@@ -357,6 +582,15 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::Subset, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    name = Field()
+    count = Field()
+    offset = Field()
+    lightmapSizeHint = Field()
 
     #  Virtual Variables
 
@@ -364,9 +598,98 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QSSGMesh::Mesh::Subset::name'.
+      """
+      #  reads the data member QString QSSGMesh::Mesh::Subset::name
+      return self.uglySide.call('ritual_get_8QSSGMesh4Mesh6Subset4name')
+
+    @count.GET
+    def _getCount(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSSGMesh::Mesh::Subset::count'.
+      """
+      #  reads the data member quint32 QSSGMesh::Mesh::Subset::count
+      return self.uglySide.call('ritual_get_8QSSGMesh4Mesh6Subset5count')
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSSGMesh::Mesh::Subset::offset'.
+      """
+      #  reads the data member quint32 QSSGMesh::Mesh::Subset::offset
+      return self.uglySide.call('ritual_get_8QSSGMesh4Mesh6Subset6offset')
+
+    @lightmapSizeHint.GET
+    def _getLightmapSizeHint(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize QSSGMesh::Mesh::Subset::lightmapSizeHint'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGMesh::Mesh::Subset. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QSize QSSGMesh::Mesh::Subset::lightmapSizeHint
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh6Subset16lightmapSizeHint',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QSSGMesh::Mesh::Subset::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QSSGMesh::Mesh::Subset::name
+      self.uglySide.call('ritual_set_8QSSGMesh4Mesh6Subset4name', value)
+
+    @count.SET
+    def _setCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSSGMesh::Mesh::Subset::count'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('count', value, int)
+      #  writes the data member quint32 QSSGMesh::Mesh::Subset::count
+      self.uglySide.call('ritual_set_8QSSGMesh4Mesh6Subset5count', value)
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSSGMesh::Mesh::Subset::offset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member quint32 QSSGMesh::Mesh::Subset::offset
+      self.uglySide.call('ritual_set_8QSSGMesh4Mesh6Subset6offset', value)
+
+    @lightmapSizeHint.SET
+    def _setLightmapSizeHint(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QSSGMesh::Mesh::Subset::lightmapSizeHint'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('lightmapSizeHint', value, QSize)
+      #  writes the data member QSize
+      #      QSSGMesh::Mesh::Subset::lightmapSizeHint
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh6Subset16lightmapSizeHint',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,9 +699,54 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Subset:
+      """
+      Gives a new QSSGMesh::Mesh::Subset made by Qt's copy constructor: a C++
+      QSSGMesh::Mesh::Subset of its own, which Python owns, holding what this
+      one holds.
+      """
+      return Mesh.Subset(self)
+
+    def __deepcopy__(self, memo: dict) -> Subset:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::Subset whole."""
+      return Mesh.Subset(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGMesh::Mesh::Subset::Subset()',
+      which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh-subset.html#Subset
+      """
+      #  QSSGMesh::Mesh::Subset::Subset()
+      self._noteCreation(Mesh.Subset, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh6SubsetC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.Subset) -> None:
+      """
+      Notes what was given, for Qt's 'QSSGMesh::Mesh::Subset::Subset(const
+      QSSGMesh::Mesh::Subset &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh-subset.html#Subset
+
+      Parameters
+      ----------
+
+      other : Mesh.Subset
+        Passed on as a value: Qt reads the C++ QSSGMesh::Mesh::Subset, which
+        stays Python's own.
+      """
+      #  QSSGMesh::Mesh::Subset::Subset(const QSSGMesh::Mesh::Subset &other)
+      self._noteCreation(Mesh.Subset, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh6SubsetC1ERKS1_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -413,9 +781,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::Mesh::SubsetBounds yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGMesh::Mesh::SubsetBounds yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGMesh::Mesh::SubsetBounds that Python can read are attributes, 2 in
+    all: 'min', 'max'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -460,6 +829,14 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::SubsetBounds, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    min = Field()
+    max = Field()
 
     #  Virtual Variables
 
@@ -467,9 +844,69 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @min.GET
+    def _getMin(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D QSSGMesh::Mesh::SubsetBounds::min' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGMesh::Mesh::SubsetBounds. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D QSSGMesh::Mesh::SubsetBounds::min
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh12SubsetBounds3min',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
+    @max.GET
+    def _getMax(self) -> QVector3D:
+      """
+      Reads Qt's data member 'QVector3D QSSGMesh::Mesh::SubsetBounds::max' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGMesh::Mesh::SubsetBounds. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QVector3D QSSGMesh::Mesh::SubsetBounds::max
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh12SubsetBounds3max',
+      )
+      from ..QtGui import QVector3D
+      return QVector3D._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @min.SET
+    def _setMin(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D QSSGMesh::Mesh::SubsetBounds::min'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('min', value, QVector3D)
+      #  writes the data member QVector3D QSSGMesh::Mesh::SubsetBounds::min
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh12SubsetBounds3min',
+          self._valueOf(value),
+      )
+
+    @max.SET
+    def _setMax(self, value: QVector3D) -> None:
+      """
+      Writes Qt's data member 'QVector3D QSSGMesh::Mesh::SubsetBounds::max'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector3D
+      if not isinstance(value, QVector3D):
+        raise TypeException('max', value, QVector3D)
+      #  writes the data member QVector3D QSSGMesh::Mesh::SubsetBounds::max
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh12SubsetBounds3max',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -479,9 +916,61 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SubsetBounds:
+      """
+      Gives a new QSSGMesh::Mesh::SubsetBounds made by Qt's copy constructor:
+      a C++ QSSGMesh::Mesh::SubsetBounds of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Mesh.SubsetBounds(self)
+
+    def __deepcopy__(self, memo: dict) -> SubsetBounds:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::SubsetBounds whole."""
+      return Mesh.SubsetBounds(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::SubsetBounds::SubsetBounds()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-subsetbounds.html#SubsetBounds
+      """
+      #  QSSGMesh::Mesh::SubsetBounds::SubsetBounds()
+      self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.SubsetBounds) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::SubsetBounds::SubsetBounds(const
+      QSSGMesh::Mesh::SubsetBounds &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-subsetbounds.html#SubsetBounds
+
+      Parameters
+      ----------
+
+      other : Mesh.SubsetBounds
+        Passed on as a value: Qt reads the C++ QSSGMesh::Mesh::SubsetBounds,
+        which stays Python's own.
+      """
+      #  QSSGMesh::Mesh::SubsetBounds::SubsetBounds(const
+      #      QSSGMesh::Mesh::SubsetBounds &other)
+      self._noteCreation(Mesh.SubsetBounds, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh12SubsetBoundsC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -516,9 +1005,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::Mesh::TargetBuffer yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGMesh::Mesh::TargetBuffer yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGMesh::Mesh::TargetBuffer that Python can read are attributes, 2 in
+    all: 'numTargets', 'data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -526,6 +1016,11 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::TargetBuffer::~TargetBuffer()': the destructor:
       Python removes its C++ QSSGMesh::Mesh::TargetBuffer by it, and has no
       other use for it.
+    - Qt's 'reads the data member QVector<VertexBufferEntry>
+      QSSGMesh::Mesh::TargetBuffer::entries': a list of
+      'QSSGMesh::Mesh::VertexBufferEntry': names
+      'QSSGMesh::Mesh::VertexBufferEntry', which stands beside this class
+      inside 'QSSGMesh::Mesh' and cannot be named from here.
 
     What to expect
     --------------
@@ -563,6 +1058,14 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::TargetBuffer, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    numTargets = Field()
+    data = Field()
 
     #  Virtual Variables
 
@@ -570,9 +1073,67 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @numTargets.GET
+    def _getNumTargets(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QSSGMesh::Mesh::TargetBuffer::numTargets'.
+      """
+      #  reads the data member quint32
+      #      QSSGMesh::Mesh::TargetBuffer::numTargets
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh12TargetBuffer10numTargets',
+      )
+
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QSSGMesh::Mesh::TargetBuffer::data'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGMesh::Mesh::TargetBuffer. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QSSGMesh::Mesh::TargetBuffer::data
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh12TargetBuffer4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @numTargets.SET
+    def _setNumTargets(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QSSGMesh::Mesh::TargetBuffer::numTargets'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('numTargets', value, int)
+      #  writes the data member quint32
+      #      QSSGMesh::Mesh::TargetBuffer::numTargets
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh12TargetBuffer10numTargets', value,
+      )
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGMesh::Mesh::TargetBuffer::data'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray QSSGMesh::Mesh::TargetBuffer::data
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh12TargetBuffer4data',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,9 +1143,61 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TargetBuffer:
+      """
+      Gives a new QSSGMesh::Mesh::TargetBuffer made by Qt's copy constructor:
+      a C++ QSSGMesh::Mesh::TargetBuffer of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Mesh.TargetBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> TargetBuffer:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::TargetBuffer whole."""
+      return Mesh.TargetBuffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::TargetBuffer::TargetBuffer()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-targetbuffer.html#TargetBuffer
+      """
+      #  QSSGMesh::Mesh::TargetBuffer::TargetBuffer()
+      self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.TargetBuffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::TargetBuffer::TargetBuffer(const
+      QSSGMesh::Mesh::TargetBuffer &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-targetbuffer.html#TargetBuffer
+
+      Parameters
+      ----------
+
+      other : Mesh.TargetBuffer
+        Passed on as a value: Qt reads the C++ QSSGMesh::Mesh::TargetBuffer,
+        which stays Python's own.
+      """
+      #  QSSGMesh::Mesh::TargetBuffer::TargetBuffer(const
+      #      QSSGMesh::Mesh::TargetBuffer &other)
+      self._noteCreation(Mesh.TargetBuffer, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh12TargetBufferC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -619,9 +1232,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGMesh::Mesh::VertexBuffer yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSSGMesh::Mesh::VertexBuffer yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSSGMesh::Mesh::VertexBuffer that Python can read are attributes, 2 in
+    all: 'stride', 'data'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -629,6 +1243,11 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::VertexBuffer::~VertexBuffer()': the destructor:
       Python removes its C++ QSSGMesh::Mesh::VertexBuffer by it, and has no
       other use for it.
+    - Qt's 'reads the data member QVector<VertexBufferEntry>
+      QSSGMesh::Mesh::VertexBuffer::entries': a list of
+      'QSSGMesh::Mesh::VertexBufferEntry': names
+      'QSSGMesh::Mesh::VertexBufferEntry', which stands beside this class
+      inside 'QSSGMesh::Mesh' and cannot be named from here.
 
     What to expect
     --------------
@@ -666,6 +1285,14 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::VertexBuffer, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    stride = Field()
+    data = Field()
 
     #  Virtual Variables
 
@@ -673,9 +1300,63 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @stride.GET
+    def _getStride(self) -> int:
+      """
+      Reads Qt's data member 'quint32 QSSGMesh::Mesh::VertexBuffer::stride'.
+      """
+      #  reads the data member quint32 QSSGMesh::Mesh::VertexBuffer::stride
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh12VertexBuffer6stride',
+      )
+
+    @data.GET
+    def _getData(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QSSGMesh::Mesh::VertexBuffer::data'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QSSGMesh::Mesh::VertexBuffer. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray QSSGMesh::Mesh::VertexBuffer::data
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh12VertexBuffer4data',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @stride.SET
+    def _setStride(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32 QSSGMesh::Mesh::VertexBuffer::stride'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('stride', value, int)
+      #  writes the data member quint32 QSSGMesh::Mesh::VertexBuffer::stride
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh12VertexBuffer6stride', value,
+      )
+
+    @data.SET
+    def _setData(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGMesh::Mesh::VertexBuffer::data'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('data', value, QByteArray)
+      #  writes the data member QByteArray QSSGMesh::Mesh::VertexBuffer::data
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh12VertexBuffer4data',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -685,9 +1366,61 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> VertexBuffer:
+      """
+      Gives a new QSSGMesh::Mesh::VertexBuffer made by Qt's copy constructor:
+      a C++ QSSGMesh::Mesh::VertexBuffer of its own, which Python owns,
+      holding what this one holds.
+      """
+      return Mesh.VertexBuffer(self)
+
+    def __deepcopy__(self, memo: dict) -> VertexBuffer:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::VertexBuffer whole."""
+      return Mesh.VertexBuffer(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::VertexBuffer::VertexBuffer()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-vertexbuffer.html#VertexBuffer
+      """
+      #  QSSGMesh::Mesh::VertexBuffer::VertexBuffer()
+      self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.VertexBuffer) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::VertexBuffer::VertexBuffer(const
+      QSSGMesh::Mesh::VertexBuffer &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-vertexbuffer.html#VertexBuffer
+
+      Parameters
+      ----------
+
+      other : Mesh.VertexBuffer
+        Passed on as a value: Qt reads the C++ QSSGMesh::Mesh::VertexBuffer,
+        which stays Python's own.
+      """
+      #  QSSGMesh::Mesh::VertexBuffer::VertexBuffer(const
+      #      QSSGMesh::Mesh::VertexBuffer &other)
+      self._noteCreation(Mesh.VertexBuffer, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh12VertexBufferC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -724,8 +1457,10 @@ class Mesh(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QSSGMesh::Mesh::VertexBufferEntry that has a
     ritual and that Python can call so far, 1 name in all:
-    'toRenderVertexBufferEntry'. None can be made from Python: one comes out
-    of a function of another class that gives one back.
+    'toRenderVertexBufferEntry'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's QSSGMesh::Mesh::VertexBufferEntry
+    that Python can read are attributes, 3 in all: 'componentCount',
+    'offset', 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -733,6 +1468,9 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     - Qt's 'QSSGMesh::Mesh::VertexBufferEntry::~VertexBufferEntry()': the
       destructor: Python removes its C++ QSSGMesh::Mesh::VertexBufferEntry by
       it, and has no other use for it.
+    - Qt's 'reads the data member ComponentType
+      QSSGMesh::Mesh::VertexBufferEntry::componentType': gives the enum
+      'QSSGRenderComponentType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -771,12 +1509,62 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGMesh::Mesh::VertexBufferEntry, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    componentCount = Field()
+    offset = Field()
+    name = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @componentCount.GET
+    def _getComponentCount(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QSSGMesh::Mesh::VertexBufferEntry::componentCount'.
+      """
+      #  reads the data member quint32
+      #      QSSGMesh::Mesh::VertexBufferEntry::componentCount
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh17VertexBufferEntry14componentCount',
+      )
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QSSGMesh::Mesh::VertexBufferEntry::offset'.
+      """
+      #  reads the data member quint32
+      #      QSSGMesh::Mesh::VertexBufferEntry::offset
+      return self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh17VertexBufferEntry6offset',
+      )
+
+    @name.GET
+    def _getName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSSGMesh::Mesh::VertexBufferEntry::name' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QSSGMesh::Mesh::VertexBufferEntry. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QByteArray
+      #      QSSGMesh::Mesh::VertexBufferEntry::name
+      address = self.uglySide.call(
+          'ritual_get_8QSSGMesh4Mesh17VertexBufferEntry4name',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
 
     def toRenderVertexBufferEntry(self) -> QSSGRenderVertexBufferEntry:
       """
@@ -807,6 +1595,54 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @componentCount.SET
+    def _setComponentCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QSSGMesh::Mesh::VertexBufferEntry::componentCount'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('componentCount', value, int)
+      #  writes the data member quint32
+      #      QSSGMesh::Mesh::VertexBufferEntry::componentCount
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh17VertexBufferEntry14componentCount',
+          value,
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QSSGMesh::Mesh::VertexBufferEntry::offset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member quint32
+      #      QSSGMesh::Mesh::VertexBufferEntry::offset
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh17VertexBufferEntry6offset', value,
+      )
+
+    @name.SET
+    def _setName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSSGMesh::Mesh::VertexBufferEntry::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('name', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSSGMesh::Mesh::VertexBufferEntry::name
+      self.uglySide.call(
+          'ritual_set_8QSSGMesh4Mesh17VertexBufferEntry4name',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -815,9 +1651,61 @@ class Mesh(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> VertexBufferEntry:
+      """
+      Gives a new QSSGMesh::Mesh::VertexBufferEntry made by Qt's copy
+      constructor: a C++ QSSGMesh::Mesh::VertexBufferEntry of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Mesh.VertexBufferEntry(self)
+
+    def __deepcopy__(self, memo: dict) -> VertexBufferEntry:
+      """As '__copy__': C++ copies a QSSGMesh::Mesh::VertexBufferEntry whole."""
+      return Mesh.VertexBufferEntry(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-vertexbufferentry.html
+      """
+      #  QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry()
+      self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Mesh.VertexBufferEntry) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry(const
+      QSSGMesh::Mesh::VertexBufferEntry &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgmesh-mesh-vertexbufferentry.html
+
+      Parameters
+      ----------
+
+      other : Mesh.VertexBufferEntry
+        Passed on as a value: Qt reads the C++
+        QSSGMesh::Mesh::VertexBufferEntry, which stays Python's own.
+      """
+      #  QSSGMesh::Mesh::VertexBufferEntry::VertexBufferEntry(const
+      #      QSSGMesh::Mesh::VertexBufferEntry &other)
+      self._noteCreation(Mesh.VertexBufferEntry, lambda: Rituals.call(
+          'ritual_ZN8QSSGMesh4Mesh17VertexBufferEntryC1ERKS1_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -935,12 +1823,69 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGMesh::Mesh, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_vertexBuffer = Field()
+  m_indexBuffer = Field()
+  m_targetBuffer = Field()
+  m_subsets = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vertexBuffer.GET
+  def _getM_vertexBuffer(self) -> VertexBuffer:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::VertexBuffer
+    QSSGMesh::Mesh::m_vertexBuffer' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSSGMesh::Mesh.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member VertexBuffer QSSGMesh::Mesh::m_vertexBuffer
+    address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh14m_vertexBuffer')
+    return QSSGMesh.Mesh.VertexBuffer._cuteInside(address, self)
+
+  @m_indexBuffer.GET
+  def _getM_indexBuffer(self) -> IndexBuffer:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::IndexBuffer
+    QSSGMesh::Mesh::m_indexBuffer' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSSGMesh::Mesh.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member IndexBuffer QSSGMesh::Mesh::m_indexBuffer
+    address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh13m_indexBuffer')
+    return QSSGMesh.Mesh.IndexBuffer._cuteInside(address, self)
+
+  @m_targetBuffer.GET
+  def _getM_targetBuffer(self) -> TargetBuffer:
+    """
+    Reads Qt's data member 'QSSGMesh::Mesh::TargetBuffer
+    QSSGMesh::Mesh::m_targetBuffer' in place: what it gives stands for the
+    member itself, and a change made through it changes this QSSGMesh::Mesh.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member TargetBuffer QSSGMesh::Mesh::m_targetBuffer
+    address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh14m_targetBuffer')
+    return QSSGMesh.Mesh.TargetBuffer._cuteInside(address, self)
+
+  @m_subsets.GET
+  def _getM_subsets(self) -> QList[Subset]:
+    """
+    Reads Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
+    QSSGMesh::Mesh::m_subsets' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGMesh::Mesh. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
+    address = self.uglySide.call('ritual_get_8QSSGMesh4Mesh9m_subsets')
+    return QList[QSSGMesh.Mesh.Subset]._cuteInside(address, self)
 
   def vertexBuffer(self) -> VertexBuffer:
     """
@@ -1045,6 +1990,66 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vertexBuffer.SET
+  def _setM_vertexBuffer(self, value: VertexBuffer) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::VertexBuffer
+    QSSGMesh::Mesh::m_vertexBuffer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGMesh.Mesh.VertexBuffer):
+      raise TypeException(
+          'm_vertexBuffer', value, QSSGMesh.Mesh.VertexBuffer)
+    #  writes the data member VertexBuffer QSSGMesh::Mesh::m_vertexBuffer
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh4Mesh14m_vertexBuffer', self._valueOf(value),
+    )
+
+  @m_indexBuffer.SET
+  def _setM_indexBuffer(self, value: IndexBuffer) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::IndexBuffer
+    QSSGMesh::Mesh::m_indexBuffer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGMesh.Mesh.IndexBuffer):
+      raise TypeException('m_indexBuffer', value, QSSGMesh.Mesh.IndexBuffer)
+    #  writes the data member IndexBuffer QSSGMesh::Mesh::m_indexBuffer
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh4Mesh13m_indexBuffer', self._valueOf(value),
+    )
+
+  @m_targetBuffer.SET
+  def _setM_targetBuffer(self, value: TargetBuffer) -> None:
+    """
+    Writes Qt's data member 'QSSGMesh::Mesh::TargetBuffer
+    QSSGMesh::Mesh::m_targetBuffer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGMesh.Mesh.TargetBuffer):
+      raise TypeException(
+          'm_targetBuffer', value, QSSGMesh.Mesh.TargetBuffer)
+    #  writes the data member TargetBuffer QSSGMesh::Mesh::m_targetBuffer
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh4Mesh14m_targetBuffer', self._valueOf(value),
+    )
+
+  @m_subsets.SET
+  def _setM_subsets(self, value: QList[Subset]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGMesh::Mesh::Subset>
+    QSSGMesh::Mesh::m_subsets'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGMesh.Mesh.Subset](value)
+    if not isinstance(value, QList[QSSGMesh.Mesh.Subset]):
+      raise TypeException('m_subsets', value, QList[QSSGMesh.Mesh.Subset])
+    #  writes the data member QVector<Subset> QSSGMesh::Mesh::m_subsets
+    self.uglySide.call(
+        'ritual_set_8QSSGMesh4Mesh9m_subsets', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1053,9 +2058,54 @@ class Mesh(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Mesh:
+    """
+    Gives a new QSSGMesh::Mesh made by Qt's copy constructor: a C++
+    QSSGMesh::Mesh of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Mesh(self)
+
+  def __deepcopy__(self, memo: dict) -> Mesh:
+    """As '__copy__': C++ copies a QSSGMesh::Mesh whole."""
+    return Mesh(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGMesh::Mesh::Mesh()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#Mesh
+    """
+    #  QSSGMesh::Mesh::Mesh()
+    self._noteCreation(Mesh, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh4MeshC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Mesh) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGMesh::Mesh::Mesh(const QSSGMesh::Mesh
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgmesh-mesh.html#Mesh
+
+    Parameters
+    ----------
+
+    other : Mesh
+      Passed on as a value: Qt reads the C++ QSSGMesh::Mesh, which stays
+      Python's own.
+    """
+    #  QSSGMesh::Mesh::Mesh(const QSSGMesh::Mesh &other)
+    self._noteCreation(Mesh, lambda: Rituals.call(
+        'ritual_ZN8QSSGMesh4MeshC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

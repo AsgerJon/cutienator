@@ -55,6 +55,30 @@
     ],
     "ritual_own_ZN32QStackedWidgetPreviewEventFilter8gotoPageEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_32QStackedWidgetPreviewEventFilter22m_buttonToolTipEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_32QStackedWidgetPreviewEventFilter22m_buttonToolTipEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_32QStackedWidgetPreviewEventFilter15m_stackedWidget": [
+      "address", "address"
+    ],
+    "ritual_set_32QStackedWidgetPreviewEventFilter15m_stackedWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QStackedWidgetPreviewEventFilter6m_prev": [
+      "address", "address"
+    ],
+    "ritual_set_32QStackedWidgetPreviewEventFilter6m_prev": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QStackedWidgetPreviewEventFilter6m_next": [
+      "address", "address"
+    ],
+    "ritual_set_32QStackedWidgetPreviewEventFilter6m_next": [
+      "nothing", "address", "address"
     ]
   }
 }

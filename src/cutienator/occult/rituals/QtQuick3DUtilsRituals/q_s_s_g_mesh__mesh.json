@@ -36,6 +36,26 @@
     ],
     "ritual_drop_QSSGMesh_Mesh__QMap_quint32_QSSGMesh_Mesh": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN8QSSGMesh4MeshC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh4MeshC1ERKS0_": ["address", "address"],
+    "ritual_get_8QSSGMesh4Mesh10m_drawMode": ["int", "address"],
+    "ritual_set_8QSSGMesh4Mesh10m_drawMode": ["nothing", "address", "int"],
+    "ritual_get_8QSSGMesh4Mesh9m_winding": ["int", "address"],
+    "ritual_set_8QSSGMesh4Mesh9m_winding": ["nothing", "address", "int"],
+    "ritual_get_8QSSGMesh4Mesh14m_vertexBuffer": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh4Mesh13m_indexBuffer": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh13m_indexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh4Mesh14m_targetBuffer": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh14m_targetBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8QSSGMesh4Mesh9m_subsets": ["address", "address"],
+    "ritual_set_8QSSGMesh4Mesh9m_subsets": ["nothing", "address", "address"]
   }
 }

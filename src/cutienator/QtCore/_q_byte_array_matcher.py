@@ -11,13 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from . import QByteArray, QByteArrayView
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -25,10 +25,6 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QByteArrayView = WAIT['QByteArrayView']
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
 
 
 class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
@@ -45,7 +41,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QByteArrayMatcher that has a ritual and that Python
   can call so far, 3 names in all: 'setPattern', 'indexIn', 'pattern'. It can
-  be made from Python, in 5 ways; see '__init__'.
+  be made from Python, in 5 ways; see '__init__'. The data members of Qt's
+  QByteArrayMatcher that Python can read are attributes, 1 in all:
+  'q_pattern'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,6 +53,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   - Qt's 'QByteArrayMatcher &QByteArrayMatcher::operator=(const
     QByteArrayMatcher &other)': assignment: Python binds a name and has no
     operator for it.
+  - Qt's 'reads the data member QByteArrayMatcherPrivate *
+    QByteArrayMatcher::d': gives 'QByteArrayMatcherPrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -97,6 +98,12 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QByteArrayMatcher, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_pattern = Field()
 
   #  Virtual Variables
 
@@ -104,11 +111,22 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  @overload(str, int, int)
-  @overload(NoneType, int, int)
-  def indexIn(self, str: Optional[str], len: int, from_: int = 0) -> int:
+  @q_pattern.GET
+  def _getQ_pattern(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QByteArrayMatcher::q_pattern' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QByteArrayMatcher. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QByteArrayMatcher::q_pattern
+    address = self.uglySide.call('ritual_get_17QByteArrayMatcher9q_pattern')
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @overload(bytes)
+  @overload(bytes, int)
+  def indexIn(self, str: bytes, from_: int = 0) -> int:
     """
     Calls Qt's 'qsizetype QByteArrayMatcher::indexIn(const char *str,
     qsizetype len, qsizetype from) const'.
@@ -118,11 +136,9 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    str : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    str : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     from_ : int
       Passed on as it is. May be left out, as in Qt: it is then 0.
@@ -130,8 +146,7 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
     #  qsizetype QByteArrayMatcher::indexIn(const char *str, qsizetype len,
     #      qsizetype from) const
     return self.uglySide.call(
-        'ritual_ZNK17QByteArrayMatcher7indexInEPKcxx',
-        self._bytesOf(str), len, from_,
+        'ritual_ZNK17QByteArrayMatcher7indexInEPKcxx', str, len(str), from_,
     )
 
   @overload(QByteArrayView)
@@ -181,6 +196,20 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_pattern.SET
+  def _setQ_pattern(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QByteArrayMatcher::q_pattern'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('q_pattern', value, QByteArray)
+    #  writes the data member QByteArray QByteArrayMatcher::q_pattern
+    self.uglySide.call(
+        'ritual_set_17QByteArrayMatcher9q_pattern', self._valueOf(value),
+    )
+
   @overload(QByteArray)
   def setPattern(self, pattern: QByteArray) -> None:
     """
@@ -209,6 +238,18 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QByteArrayMatcher:
+    """
+    Gives a new QByteArrayMatcher made by Qt's copy constructor: a C++
+    QByteArrayMatcher of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QByteArrayMatcher(self)
+
+  def __deepcopy__(self, memo: dict) -> QByteArrayMatcher:
+    """As '__copy__': C++ copies a QByteArrayMatcher whole."""
+    return QByteArrayMatcher(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -274,11 +315,8 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
         self._valueOf(pattern),
     ))
 
-  @overload(str)
-  @overload(NoneType)
-  @overload(str, int)
-  @overload(NoneType, int)
-  def __init__(self, pattern: Optional[str], length: int = -1) -> None:
+  @overload(bytes)
+  def __init__(self, pattern: bytes) -> None:
     """
     Notes what was given, for Qt's
     'QByteArrayMatcher::QByteArrayMatcher(const char *pattern, qsizetype
@@ -290,17 +328,14 @@ class QByteArrayMatcher(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    pattern : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    length : int
-      Passed on as it is. May be left out, as in Qt: it is then -1.
+    pattern : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  QByteArrayMatcher::QByteArrayMatcher(const char *pattern, qsizetype
     #      length)
     self._noteCreation(QByteArrayMatcher, lambda: Rituals.call(
-        'ritual_ZN17QByteArrayMatcherC1EPKcx',
-        self._bytesOf(pattern), length,
+        'ritual_ZN17QByteArrayMatcherC1EPKcx', pattern, len(pattern),
     ))
 
   @overload(THIS)

@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,8 +57,11 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRhiResourceUpdateBatchPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'free', 'merge',
-  'hasOptimalCapacity', 'trimOpLists', 'get'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  'hasOptimalCapacity', 'trimOpLists', 'get'. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's
+  QRhiResourceUpdateBatchPrivate that Python can read are attributes, 5 in
+  all: 'activeBufferOpCount', 'activeTextureOpCount', 'q', 'rhi',
+  'poolIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,8 +104,11 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     Every function of Qt's QRhiResourceUpdateBatchPrivate::BufferOp that has
     a ritual and that Python can call so far, 5 names in all:
     'dynamicUpdate', 'changeToDynamicUpdate', 'staticUpload',
-    'changeToStaticUpload', 'read'. None can be made from Python: one comes
-    out of a function of another class that gives one back.
+    'changeToStaticUpload', 'read'. It can be made from Python, in 2 ways;
+    see '__init__'. The data members of Qt's
+    QRhiResourceUpdateBatchPrivate::BufferOp that Python can read are
+    attributes, 6 in all: 'type', 'buf', 'offset', 'data', 'readSize',
+    'result'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -425,6 +433,18 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiResourceUpdateBatchPrivate::BufferOp,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    type = Field()
+    buf = Field()
+    offset = Field()
+    data = Field()
+    readSize = Field()
+    result = Field()
 
     #  Virtual Variables
 
@@ -432,9 +452,190 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QRhiResourceUpdateBatchPrivate::BufferOp::Type
+      QRhiResourceUpdateBatchPrivate::BufferOp::type'.
+      """
+      #  reads the data member Type
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::type
+      return QRhiResourceUpdateBatchPrivate.BufferOp.Type(self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp4type',
+      ))
+
+    @buf.GET
+    def _getBuf(self) -> Optional[QRhiBuffer]:
+      """
+      Reads Qt's data member 'QRhiBuffer *
+      QRhiResourceUpdateBatchPrivate::BufferOp::buf'.
+      """
+      #  reads the data member QRhiBuffer *
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::buf
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp3buf',
+      )
+      from . import QRhiBuffer
+      return QRhiBuffer._cuteAt(address)
+
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QRhiResourceUpdateBatchPrivate::BufferOp::offset'.
+      """
+      #  reads the data member quint32
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::offset
+      return self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp6offset',
+      )
+
+    @data.GET
+    def _getData(self) -> QRhiBufferData:
+      """
+      Reads Qt's data member 'QRhiBufferData
+      QRhiResourceUpdateBatchPrivate::BufferOp::data' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QRhiResourceUpdateBatchPrivate::BufferOp. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QRhiBufferData
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::data
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp4data',
+      )
+      from . import QRhiBufferData
+      return QRhiBufferData._cuteInside(address, self)
+
+    @readSize.GET
+    def _getReadSize(self) -> int:
+      """
+      Reads Qt's data member 'quint32
+      QRhiResourceUpdateBatchPrivate::BufferOp::readSize'.
+      """
+      #  reads the data member quint32
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::readSize
+      return self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp8readSize',
+      )
+
+    @result.GET
+    def _getResult(self) -> Optional[QRhiReadbackResult]:
+      """
+      Reads Qt's data member 'QRhiReadbackResult *
+      QRhiResourceUpdateBatchPrivate::BufferOp::result'.
+      """
+      #  reads the data member QRhiReadbackResult *
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::result
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate8BufferOp6result',
+      )
+      from . import QRhiReadbackResult
+      return QRhiReadbackResult._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'QRhiResourceUpdateBatchPrivate::BufferOp::Type
+      QRhiResourceUpdateBatchPrivate::BufferOp::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiResourceUpdateBatchPrivate.BufferOp.Type):
+        raise TypeException(
+            'type', value, QRhiResourceUpdateBatchPrivate.BufferOp.Type)
+      #  writes the data member Type
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::type
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp4type',
+          value.value,
+      )
+
+    @buf.SET
+    def _setBuf(self, value: QRhiBuffer) -> None:
+      """
+      Writes Qt's data member 'QRhiBuffer *
+      QRhiResourceUpdateBatchPrivate::BufferOp::buf'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QRhiBuffer
+      if not isinstance(value, (QRhiBuffer, NoneType)):
+        raise TypeException('buf', value, QRhiBuffer, NoneType)
+      #  writes the data member QRhiBuffer *
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::buf
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp3buf',
+          self._addressOf(value),
+      )
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QRhiResourceUpdateBatchPrivate::BufferOp::offset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member quint32
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::offset
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6offset',
+          value,
+      )
+
+    @data.SET
+    def _setData(self, value: QRhiBufferData) -> None:
+      """
+      Writes Qt's data member 'QRhiBufferData
+      QRhiResourceUpdateBatchPrivate::BufferOp::data'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QRhiBufferData
+      if not isinstance(value, QRhiBufferData):
+        raise TypeException('data', value, QRhiBufferData)
+      #  writes the data member QRhiBufferData
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::data
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp4data',
+          self._valueOf(value),
+      )
+
+    @readSize.SET
+    def _setReadSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint32
+      QRhiResourceUpdateBatchPrivate::BufferOp::readSize'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('readSize', value, int)
+      #  writes the data member quint32
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::readSize
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp8readSize',
+          value,
+      )
+
+    @result.SET
+    def _setResult(self, value: QRhiReadbackResult) -> None:
+      """
+      Writes Qt's data member 'QRhiReadbackResult *
+      QRhiResourceUpdateBatchPrivate::BufferOp::result'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QRhiReadbackResult
+      if not isinstance(value, (QRhiReadbackResult, NoneType)):
+        raise TypeException('result', value, QRhiReadbackResult, NoneType)
+      #  writes the data member QRhiReadbackResult *
+      #      QRhiResourceUpdateBatchPrivate::BufferOp::result
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6result',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,9 +645,66 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BufferOp:
+      """
+      Gives a new QRhiResourceUpdateBatchPrivate::BufferOp made by Qt's copy
+      constructor: a C++ QRhiResourceUpdateBatchPrivate::BufferOp of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QRhiResourceUpdateBatchPrivate.BufferOp(self)
+
+    def __deepcopy__(self, memo: dict) -> BufferOp:
+      """As '__copy__': C++ copies a QRhiResourceUpdateBatchPrivate::BufferOp whole."""
+      return QRhiResourceUpdateBatchPrivate.BufferOp(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiResourceUpdateBatchPrivate::BufferOp::BufferOp()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-bufferop.html
+      """
+      #  QRhiResourceUpdateBatchPrivate::BufferOp::BufferOp()
+      self._noteCreation(
+          QRhiResourceUpdateBatchPrivate.BufferOp, lambda: Rituals.call(
+              'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QRhiResourceUpdateBatchPrivate.BufferOp,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiResourceUpdateBatchPrivate::BufferOp::BufferOp(const
+      QRhiResourceUpdateBatchPrivate::BufferOp &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-bufferop.html
+
+      Parameters
+      ----------
+
+      other : QRhiResourceUpdateBatchPrivate.BufferOp
+        Passed on as a value: Qt reads the C++
+        QRhiResourceUpdateBatchPrivate::BufferOp, which stays Python's own.
+      """
+      #  QRhiResourceUpdateBatchPrivate::BufferOp::BufferOp(const
+      #      QRhiResourceUpdateBatchPrivate::BufferOp &other)
+      self._noteCreation(
+          QRhiResourceUpdateBatchPrivate.BufferOp, lambda: Rituals.call(
+              'ritual_ZN30QRhiResourceUpdateBatchPrivate8BufferOpC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,8 +742,11 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QRhiResourceUpdateBatchPrivate::TextureOp that has
     a ritual and that Python can call so far, 4 names in all: 'upload',
-    'copy', 'read', 'genMips'. None can be made from Python: one comes out of
-    a function of another class that gives one back.
+    'copy', 'read', 'genMips'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's
+    QRhiResourceUpdateBatchPrivate::TextureOp that Python can read are
+    attributes, 6 in all: 'type', 'dst', 'src', 'desc', 'rb', 'result'; see
+    the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -732,6 +993,18 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QRhiResourceUpdateBatchPrivate::TextureOp,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    type = Field()
+    dst = Field()
+    src = Field()
+    desc = Field()
+    rb = Field()
+    result = Field()
 
     #  Virtual Variables
 
@@ -739,9 +1012,201 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'QRhiResourceUpdateBatchPrivate::TextureOp::Type
+      QRhiResourceUpdateBatchPrivate::TextureOp::type'.
+      """
+      #  reads the data member Type
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::type
+      return QRhiResourceUpdateBatchPrivate.TextureOp.Type(
+          self.uglySide.call(
+              'ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp4type',
+          ))
+
+    @dst.GET
+    def _getDst(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QRhiResourceUpdateBatchPrivate::TextureOp::dst'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::dst
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp3dst',
+      )
+      from . import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @src.GET
+    def _getSrc(self) -> Optional[QRhiTexture]:
+      """
+      Reads Qt's data member 'QRhiTexture *
+      QRhiResourceUpdateBatchPrivate::TextureOp::src'.
+      """
+      #  reads the data member QRhiTexture *
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::src
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp3src',
+      )
+      from . import QRhiTexture
+      return QRhiTexture._cuteAt(address)
+
+    @desc.GET
+    def _getDesc(self) -> QRhiTextureCopyDescription:
+      """
+      Reads Qt's data member 'QRhiTextureCopyDescription
+      QRhiResourceUpdateBatchPrivate::TextureOp::desc' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QRhiResourceUpdateBatchPrivate::TextureOp. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QRhiTextureCopyDescription
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::desc
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp4desc',
+      )
+      from . import QRhiTextureCopyDescription
+      return QRhiTextureCopyDescription._cuteInside(address, self)
+
+    @rb.GET
+    def _getRb(self) -> QRhiReadbackDescription:
+      """
+      Reads Qt's data member 'QRhiReadbackDescription
+      QRhiResourceUpdateBatchPrivate::TextureOp::rb' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QRhiResourceUpdateBatchPrivate::TextureOp. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QRhiReadbackDescription
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::rb
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp2rb',
+      )
+      from . import QRhiReadbackDescription
+      return QRhiReadbackDescription._cuteInside(address, self)
+
+    @result.GET
+    def _getResult(self) -> Optional[QRhiReadbackResult]:
+      """
+      Reads Qt's data member 'QRhiReadbackResult *
+      QRhiResourceUpdateBatchPrivate::TextureOp::result'.
+      """
+      #  reads the data member QRhiReadbackResult *
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::result
+      address = self.uglySide.call(
+          'ritual_get_30QRhiResourceUpdateBatchPrivate9TextureOp6result',
+      )
+      from . import QRhiReadbackResult
+      return QRhiReadbackResult._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member
+      'QRhiResourceUpdateBatchPrivate::TextureOp::Type
+      QRhiResourceUpdateBatchPrivate::TextureOp::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QRhiResourceUpdateBatchPrivate.TextureOp.Type):
+        raise TypeException(
+            'type', value, QRhiResourceUpdateBatchPrivate.TextureOp.Type)
+      #  writes the data member Type
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::type
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp4type',
+          value.value,
+      )
+
+    @dst.SET
+    def _setDst(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QRhiResourceUpdateBatchPrivate::TextureOp::dst'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('dst', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::dst
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp3dst',
+          self._addressOf(value),
+      )
+
+    @src.SET
+    def _setSrc(self, value: QRhiTexture) -> None:
+      """
+      Writes Qt's data member 'QRhiTexture *
+      QRhiResourceUpdateBatchPrivate::TextureOp::src'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QRhiTexture
+      if not isinstance(value, (QRhiTexture, NoneType)):
+        raise TypeException('src', value, QRhiTexture, NoneType)
+      #  writes the data member QRhiTexture *
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::src
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp3src',
+          self._addressOf(value),
+      )
+
+    @desc.SET
+    def _setDesc(self, value: QRhiTextureCopyDescription) -> None:
+      """
+      Writes Qt's data member 'QRhiTextureCopyDescription
+      QRhiResourceUpdateBatchPrivate::TextureOp::desc'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QRhiTextureCopyDescription
+      if not isinstance(value, QRhiTextureCopyDescription):
+        raise TypeException('desc', value, QRhiTextureCopyDescription)
+      #  writes the data member QRhiTextureCopyDescription
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::desc
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp4desc',
+          self._valueOf(value),
+      )
+
+    @rb.SET
+    def _setRb(self, value: QRhiReadbackDescription) -> None:
+      """
+      Writes Qt's data member 'QRhiReadbackDescription
+      QRhiResourceUpdateBatchPrivate::TextureOp::rb'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QRhiReadbackDescription
+      if not isinstance(value, QRhiReadbackDescription):
+        raise TypeException('rb', value, QRhiReadbackDescription)
+      #  writes the data member QRhiReadbackDescription
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::rb
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp2rb',
+          self._valueOf(value),
+      )
+
+    @result.SET
+    def _setResult(self, value: QRhiReadbackResult) -> None:
+      """
+      Writes Qt's data member 'QRhiReadbackResult *
+      QRhiResourceUpdateBatchPrivate::TextureOp::result'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QRhiReadbackResult
+      if not isinstance(value, (QRhiReadbackResult, NoneType)):
+        raise TypeException('result', value, QRhiReadbackResult, NoneType)
+      #  writes the data member QRhiReadbackResult *
+      #      QRhiResourceUpdateBatchPrivate::TextureOp::result
+      self.uglySide.call(
+          'ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp6result',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -751,9 +1216,66 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TextureOp:
+      """
+      Gives a new QRhiResourceUpdateBatchPrivate::TextureOp made by Qt's copy
+      constructor: a C++ QRhiResourceUpdateBatchPrivate::TextureOp of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QRhiResourceUpdateBatchPrivate.TextureOp(self)
+
+    def __deepcopy__(self, memo: dict) -> TextureOp:
+      """As '__copy__': C++ copies a QRhiResourceUpdateBatchPrivate::TextureOp whole."""
+      return QRhiResourceUpdateBatchPrivate.TextureOp(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiResourceUpdateBatchPrivate::TextureOp::TextureOp()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-textureop.html
+      """
+      #  QRhiResourceUpdateBatchPrivate::TextureOp::TextureOp()
+      self._noteCreation(
+          QRhiResourceUpdateBatchPrivate.TextureOp, lambda: Rituals.call(
+              'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QRhiResourceUpdateBatchPrivate.TextureOp,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QRhiResourceUpdateBatchPrivate::TextureOp::TextureOp(const
+      QRhiResourceUpdateBatchPrivate::TextureOp &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate-textureop.html
+
+      Parameters
+      ----------
+
+      other : QRhiResourceUpdateBatchPrivate.TextureOp
+        Passed on as a value: Qt reads the C++
+        QRhiResourceUpdateBatchPrivate::TextureOp, which stays Python's own.
+      """
+      #  QRhiResourceUpdateBatchPrivate::TextureOp::TextureOp(const
+      #      QRhiResourceUpdateBatchPrivate::TextureOp &other)
+      self._noteCreation(
+          QRhiResourceUpdateBatchPrivate.TextureOp, lambda: Rituals.call(
+              'ritual_ZN30QRhiResourceUpdateBatchPrivate9TextureOpC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -833,12 +1355,84 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiResourceUpdateBatchPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  activeBufferOpCount = Field()
+  activeTextureOpCount = Field()
+  q = Field()
+  rhi = Field()
+  poolIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @activeBufferOpCount.GET
+  def _getActiveBufferOpCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRhiResourceUpdateBatchPrivate::activeBufferOpCount'.
+    """
+    #  reads the data member int
+    #      QRhiResourceUpdateBatchPrivate::activeBufferOpCount
+    return self.uglySide.call(
+        'ritual_get_30QRhiResourceUpdateBatchPrivate19activeBufferOpCount',
+    )
+
+  @activeTextureOpCount.GET
+  def _getActiveTextureOpCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QRhiResourceUpdateBatchPrivate::activeTextureOpCount'.
+    """
+    #  reads the data member int
+    #      QRhiResourceUpdateBatchPrivate::activeTextureOpCount
+    return self.uglySide.call(
+        'ritual_get_30QRhiResourceUpdateBatchPrivate20activeTextureOpCount',
+    )
+
+  @q.GET
+  def _getQ(self) -> Optional[QRhiResourceUpdateBatch]:
+    """
+    Reads Qt's data member 'QRhiResourceUpdateBatch *
+    QRhiResourceUpdateBatchPrivate::q'.
+    """
+    #  reads the data member QRhiResourceUpdateBatch *
+    #      QRhiResourceUpdateBatchPrivate::q
+    address = self.uglySide.call(
+        'ritual_get_30QRhiResourceUpdateBatchPrivate1q',
+    )
+    from . import QRhiResourceUpdateBatch
+    return QRhiResourceUpdateBatch._cuteAt(address)
+
+  @rhi.GET
+  def _getRhi(self) -> Optional[QRhiImplementation]:
+    """
+    Reads Qt's data member 'QRhiImplementation *
+    QRhiResourceUpdateBatchPrivate::rhi'.
+    """
+    #  reads the data member QRhiImplementation *
+    #      QRhiResourceUpdateBatchPrivate::rhi
+    address = self.uglySide.call(
+        'ritual_get_30QRhiResourceUpdateBatchPrivate3rhi',
+    )
+    from . import QRhiImplementation
+    return QRhiImplementation._cuteAt(address)
+
+  @poolIndex.GET
+  def _getPoolIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QRhiResourceUpdateBatchPrivate::poolIndex'.
+    """
+    #  reads the data member int QRhiResourceUpdateBatchPrivate::poolIndex
+    return self.uglySide.call(
+        'ritual_get_30QRhiResourceUpdateBatchPrivate9poolIndex',
+    )
 
   def hasOptimalCapacity(self) -> bool:
     """
@@ -857,6 +1451,85 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @activeBufferOpCount.SET
+  def _setActiveBufferOpCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRhiResourceUpdateBatchPrivate::activeBufferOpCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activeBufferOpCount', value, int)
+    #  writes the data member int
+    #      QRhiResourceUpdateBatchPrivate::activeBufferOpCount
+    self.uglySide.call(
+        'ritual_set_30QRhiResourceUpdateBatchPrivate19activeBufferOpCount',
+        value,
+    )
+
+  @activeTextureOpCount.SET
+  def _setActiveTextureOpCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QRhiResourceUpdateBatchPrivate::activeTextureOpCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activeTextureOpCount', value, int)
+    #  writes the data member int
+    #      QRhiResourceUpdateBatchPrivate::activeTextureOpCount
+    self.uglySide.call(
+        'ritual_set_30QRhiResourceUpdateBatchPrivate20activeTextureOpCount',
+        value,
+    )
+
+  @q.SET
+  def _setQ(self, value: QRhiResourceUpdateBatch) -> None:
+    """
+    Writes Qt's data member 'QRhiResourceUpdateBatch *
+    QRhiResourceUpdateBatchPrivate::q'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QRhiResourceUpdateBatch
+    if not isinstance(value, (QRhiResourceUpdateBatch, NoneType)):
+      raise TypeException('q', value, QRhiResourceUpdateBatch, NoneType)
+    #  writes the data member QRhiResourceUpdateBatch *
+    #      QRhiResourceUpdateBatchPrivate::q
+    self.uglySide.call(
+        'ritual_set_30QRhiResourceUpdateBatchPrivate1q',
+        self._addressOf(value),
+    )
+
+  @rhi.SET
+  def _setRhi(self, value: QRhiImplementation) -> None:
+    """
+    Writes Qt's data member 'QRhiImplementation *
+    QRhiResourceUpdateBatchPrivate::rhi'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiImplementation
+    if not isinstance(value, (QRhiImplementation, NoneType)):
+      raise TypeException('rhi', value, QRhiImplementation, NoneType)
+    #  writes the data member QRhiImplementation *
+    #      QRhiResourceUpdateBatchPrivate::rhi
+    self.uglySide.call(
+        'ritual_set_30QRhiResourceUpdateBatchPrivate3rhi',
+        self._addressOf(value),
+    )
+
+  @poolIndex.SET
+  def _setPoolIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QRhiResourceUpdateBatchPrivate::poolIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('poolIndex', value, int)
+    #  writes the data member int QRhiResourceUpdateBatchPrivate::poolIndex
+    self.uglySide.call(
+        'ritual_set_30QRhiResourceUpdateBatchPrivate9poolIndex', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -865,9 +1538,61 @@ class QRhiResourceUpdateBatchPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiResourceUpdateBatchPrivate:
+    """
+    Gives a new QRhiResourceUpdateBatchPrivate made by Qt's copy constructor:
+    a C++ QRhiResourceUpdateBatchPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QRhiResourceUpdateBatchPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiResourceUpdateBatchPrivate:
+    """As '__copy__': C++ copies a QRhiResourceUpdateBatchPrivate whole."""
+    return QRhiResourceUpdateBatchPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate.html
+    """
+    #  QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate()
+    self._noteCreation(QRhiResourceUpdateBatchPrivate, lambda: Rituals.call(
+        'ritual_ZN30QRhiResourceUpdateBatchPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiResourceUpdateBatchPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate(const
+    QRhiResourceUpdateBatchPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiresourceupdatebatchprivate.html
+
+    Parameters
+    ----------
+
+    other : QRhiResourceUpdateBatchPrivate
+      Passed on as a value: Qt reads the C++ QRhiResourceUpdateBatchPrivate,
+      which stays Python's own.
+    """
+    #  QRhiResourceUpdateBatchPrivate::QRhiResourceUpdateBatchPrivate(const
+    #      QRhiResourceUpdateBatchPrivate &other)
+    self._noteCreation(QRhiResourceUpdateBatchPrivate, lambda: Rituals.call(
+        'ritual_ZN30QRhiResourceUpdateBatchPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

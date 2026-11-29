@@ -732,3 +732,497 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomProperty_ptr(QList<DomProperty *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomProperty::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomProperty11m_attr_name(DomProperty *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomProperty::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty11m_attr_name(
+    DomProperty *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomProperty::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11DomProperty15m_has_attr_name(DomProperty *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomProperty::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty15m_has_attr_name(
+    DomProperty *self,
+    bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member int DomProperty::m_attr_stdset
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomProperty13m_attr_stdset(DomProperty *self) {
+  return self->m_attr_stdset;
+}
+
+//  writes the data member int DomProperty::m_attr_stdset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty13m_attr_stdset(DomProperty *self, int value) {
+  self->m_attr_stdset = value;
+}
+
+//  reads the data member bool DomProperty::m_has_attr_stdset
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11DomProperty17m_has_attr_stdset(DomProperty *self) {
+  return self->m_has_attr_stdset;
+}
+
+//  writes the data member bool DomProperty::m_has_attr_stdset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty17m_has_attr_stdset(
+    DomProperty *self,
+    bool value) {
+  self->m_has_attr_stdset = value;
+}
+
+//  reads the data member Kind DomProperty::m_kind
+extern "C" Q_DECL_EXPORT
+DomProperty::Kind ritual_get_11DomProperty6m_kind(DomProperty *self) {
+  return self->m_kind;
+}
+
+//  writes the data member Kind DomProperty::m_kind
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_kind(
+    DomProperty *self,
+    DomProperty::Kind value) {
+  self->m_kind = value;
+}
+
+//  reads the data member QString DomProperty::m_bool
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomProperty6m_bool(DomProperty *self) {
+  return new QString(self->m_bool);
+}
+
+//  writes the data member QString DomProperty::m_bool
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_bool(
+    DomProperty *self,
+    const QString *value) {
+  self->m_bool = *value;
+}
+
+//  reads the data member DomColor * DomProperty::m_color
+extern "C" Q_DECL_EXPORT
+DomColor *ritual_get_11DomProperty7m_color(DomProperty *self) {
+  return self->m_color;
+}
+
+//  writes the data member DomColor * DomProperty::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty7m_color(DomProperty *self, DomColor *value) {
+  self->m_color = value;
+}
+
+//  reads the data member QString DomProperty::m_cstring
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomProperty9m_cstring(DomProperty *self) {
+  return new QString(self->m_cstring);
+}
+
+//  writes the data member QString DomProperty::m_cstring
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty9m_cstring(
+    DomProperty *self,
+    const QString *value) {
+  self->m_cstring = *value;
+}
+
+//  reads the data member int DomProperty::m_cursor
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomProperty8m_cursor(DomProperty *self) {
+  return self->m_cursor;
+}
+
+//  writes the data member int DomProperty::m_cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_cursor(DomProperty *self, int value) {
+  self->m_cursor = value;
+}
+
+//  reads the data member QString DomProperty::m_cursorShape
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomProperty13m_cursorShape(DomProperty *self) {
+  return new QString(self->m_cursorShape);
+}
+
+//  writes the data member QString DomProperty::m_cursorShape
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty13m_cursorShape(
+    DomProperty *self,
+    const QString *value) {
+  self->m_cursorShape = *value;
+}
+
+//  reads the data member QString DomProperty::m_enum
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomProperty6m_enum(DomProperty *self) {
+  return new QString(self->m_enum);
+}
+
+//  writes the data member QString DomProperty::m_enum
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_enum(
+    DomProperty *self,
+    const QString *value) {
+  self->m_enum = *value;
+}
+
+//  reads the data member DomFont * DomProperty::m_font
+extern "C" Q_DECL_EXPORT
+DomFont *ritual_get_11DomProperty6m_font(DomProperty *self) {
+  return self->m_font;
+}
+
+//  writes the data member DomFont * DomProperty::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_font(DomProperty *self, DomFont *value) {
+  self->m_font = value;
+}
+
+//  reads the data member DomResourceIcon * DomProperty::m_iconSet
+extern "C" Q_DECL_EXPORT
+DomResourceIcon *ritual_get_11DomProperty9m_iconSet(DomProperty *self) {
+  return self->m_iconSet;
+}
+
+//  writes the data member DomResourceIcon * DomProperty::m_iconSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty9m_iconSet(
+    DomProperty *self,
+    DomResourceIcon *value) {
+  self->m_iconSet = value;
+}
+
+//  reads the data member DomResourcePixmap * DomProperty::m_pixmap
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_11DomProperty8m_pixmap(DomProperty *self) {
+  return self->m_pixmap;
+}
+
+//  writes the data member DomResourcePixmap * DomProperty::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_pixmap(
+    DomProperty *self,
+    DomResourcePixmap *value) {
+  self->m_pixmap = value;
+}
+
+//  reads the data member DomPalette * DomProperty::m_palette
+extern "C" Q_DECL_EXPORT
+DomPalette *ritual_get_11DomProperty9m_palette(DomProperty *self) {
+  return self->m_palette;
+}
+
+//  writes the data member DomPalette * DomProperty::m_palette
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty9m_palette(
+    DomProperty *self,
+    DomPalette *value) {
+  self->m_palette = value;
+}
+
+//  reads the data member DomPoint * DomProperty::m_point
+extern "C" Q_DECL_EXPORT
+DomPoint *ritual_get_11DomProperty7m_point(DomProperty *self) {
+  return self->m_point;
+}
+
+//  writes the data member DomPoint * DomProperty::m_point
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty7m_point(DomProperty *self, DomPoint *value) {
+  self->m_point = value;
+}
+
+//  reads the data member DomRect * DomProperty::m_rect
+extern "C" Q_DECL_EXPORT
+DomRect *ritual_get_11DomProperty6m_rect(DomProperty *self) {
+  return self->m_rect;
+}
+
+//  writes the data member DomRect * DomProperty::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_rect(DomProperty *self, DomRect *value) {
+  self->m_rect = value;
+}
+
+//  reads the data member QString DomProperty::m_set
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomProperty5m_set(DomProperty *self) {
+  return new QString(self->m_set);
+}
+
+//  writes the data member QString DomProperty::m_set
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty5m_set(
+    DomProperty *self,
+    const QString *value) {
+  self->m_set = *value;
+}
+
+//  reads the data member DomLocale * DomProperty::m_locale
+extern "C" Q_DECL_EXPORT
+DomLocale *ritual_get_11DomProperty8m_locale(DomProperty *self) {
+  return self->m_locale;
+}
+
+//  writes the data member DomLocale * DomProperty::m_locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_locale(DomProperty *self, DomLocale *value) {
+  self->m_locale = value;
+}
+
+//  reads the data member DomSizePolicy * DomProperty::m_sizePolicy
+extern "C" Q_DECL_EXPORT
+DomSizePolicy *ritual_get_11DomProperty12m_sizePolicy(DomProperty *self) {
+  return self->m_sizePolicy;
+}
+
+//  writes the data member DomSizePolicy * DomProperty::m_sizePolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty12m_sizePolicy(
+    DomProperty *self,
+    DomSizePolicy *value) {
+  self->m_sizePolicy = value;
+}
+
+//  reads the data member DomSize * DomProperty::m_size
+extern "C" Q_DECL_EXPORT
+DomSize *ritual_get_11DomProperty6m_size(DomProperty *self) {
+  return self->m_size;
+}
+
+//  writes the data member DomSize * DomProperty::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_size(DomProperty *self, DomSize *value) {
+  self->m_size = value;
+}
+
+//  reads the data member DomString * DomProperty::m_string
+extern "C" Q_DECL_EXPORT
+DomString *ritual_get_11DomProperty8m_string(DomProperty *self) {
+  return self->m_string;
+}
+
+//  writes the data member DomString * DomProperty::m_string
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_string(DomProperty *self, DomString *value) {
+  self->m_string = value;
+}
+
+//  reads the data member DomStringList * DomProperty::m_stringList
+extern "C" Q_DECL_EXPORT
+DomStringList *ritual_get_11DomProperty12m_stringList(DomProperty *self) {
+  return self->m_stringList;
+}
+
+//  writes the data member DomStringList * DomProperty::m_stringList
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty12m_stringList(
+    DomProperty *self,
+    DomStringList *value) {
+  self->m_stringList = value;
+}
+
+//  reads the data member int DomProperty::m_number
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomProperty8m_number(DomProperty *self) {
+  return self->m_number;
+}
+
+//  writes the data member int DomProperty::m_number
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_number(DomProperty *self, int value) {
+  self->m_number = value;
+}
+
+//  reads the data member float DomProperty::m_float
+extern "C" Q_DECL_EXPORT
+float ritual_get_11DomProperty7m_float(DomProperty *self) {
+  return self->m_float;
+}
+
+//  writes the data member float DomProperty::m_float
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty7m_float(DomProperty *self, float value) {
+  self->m_float = value;
+}
+
+//  reads the data member double DomProperty::m_double
+extern "C" Q_DECL_EXPORT
+double ritual_get_11DomProperty8m_double(DomProperty *self) {
+  return self->m_double;
+}
+
+//  writes the data member double DomProperty::m_double
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_double(DomProperty *self, double value) {
+  self->m_double = value;
+}
+
+//  reads the data member DomDate * DomProperty::m_date
+extern "C" Q_DECL_EXPORT
+DomDate *ritual_get_11DomProperty6m_date(DomProperty *self) {
+  return self->m_date;
+}
+
+//  writes the data member DomDate * DomProperty::m_date
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_date(DomProperty *self, DomDate *value) {
+  self->m_date = value;
+}
+
+//  reads the data member DomTime * DomProperty::m_time
+extern "C" Q_DECL_EXPORT
+DomTime *ritual_get_11DomProperty6m_time(DomProperty *self) {
+  return self->m_time;
+}
+
+//  writes the data member DomTime * DomProperty::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_time(DomProperty *self, DomTime *value) {
+  self->m_time = value;
+}
+
+//  reads the data member DomDateTime * DomProperty::m_dateTime
+extern "C" Q_DECL_EXPORT
+DomDateTime *ritual_get_11DomProperty10m_dateTime(DomProperty *self) {
+  return self->m_dateTime;
+}
+
+//  writes the data member DomDateTime * DomProperty::m_dateTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty10m_dateTime(
+    DomProperty *self,
+    DomDateTime *value) {
+  self->m_dateTime = value;
+}
+
+//  reads the data member DomPointF * DomProperty::m_pointF
+extern "C" Q_DECL_EXPORT
+DomPointF *ritual_get_11DomProperty8m_pointF(DomProperty *self) {
+  return self->m_pointF;
+}
+
+//  writes the data member DomPointF * DomProperty::m_pointF
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty8m_pointF(DomProperty *self, DomPointF *value) {
+  self->m_pointF = value;
+}
+
+//  reads the data member DomRectF * DomProperty::m_rectF
+extern "C" Q_DECL_EXPORT
+DomRectF *ritual_get_11DomProperty7m_rectF(DomProperty *self) {
+  return self->m_rectF;
+}
+
+//  writes the data member DomRectF * DomProperty::m_rectF
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty7m_rectF(DomProperty *self, DomRectF *value) {
+  self->m_rectF = value;
+}
+
+//  reads the data member DomSizeF * DomProperty::m_sizeF
+extern "C" Q_DECL_EXPORT
+DomSizeF *ritual_get_11DomProperty7m_sizeF(DomProperty *self) {
+  return self->m_sizeF;
+}
+
+//  writes the data member DomSizeF * DomProperty::m_sizeF
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty7m_sizeF(DomProperty *self, DomSizeF *value) {
+  self->m_sizeF = value;
+}
+
+//  reads the data member qlonglong DomProperty::m_longLong
+extern "C" Q_DECL_EXPORT
+qlonglong ritual_get_11DomProperty10m_longLong(DomProperty *self) {
+  return self->m_longLong;
+}
+
+//  writes the data member qlonglong DomProperty::m_longLong
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty10m_longLong(
+    DomProperty *self,
+    qlonglong value) {
+  self->m_longLong = value;
+}
+
+//  reads the data member DomChar * DomProperty::m_char
+extern "C" Q_DECL_EXPORT
+DomChar *ritual_get_11DomProperty6m_char(DomProperty *self) {
+  return self->m_char;
+}
+
+//  writes the data member DomChar * DomProperty::m_char
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_char(DomProperty *self, DomChar *value) {
+  self->m_char = value;
+}
+
+//  reads the data member DomUrl * DomProperty::m_url
+extern "C" Q_DECL_EXPORT
+DomUrl *ritual_get_11DomProperty5m_url(DomProperty *self) {
+  return self->m_url;
+}
+
+//  writes the data member DomUrl * DomProperty::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty5m_url(DomProperty *self, DomUrl *value) {
+  self->m_url = value;
+}
+
+//  reads the data member uint DomProperty::m_UInt
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11DomProperty6m_UInt(DomProperty *self) {
+  return self->m_UInt;
+}
+
+//  writes the data member uint DomProperty::m_UInt
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty6m_UInt(DomProperty *self, uint value) {
+  self->m_UInt = value;
+}
+
+//  reads the data member qulonglong DomProperty::m_uLongLong
+extern "C" Q_DECL_EXPORT
+qulonglong ritual_get_11DomProperty11m_uLongLong(DomProperty *self) {
+  return self->m_uLongLong;
+}
+
+//  writes the data member qulonglong DomProperty::m_uLongLong
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty11m_uLongLong(
+    DomProperty *self,
+    qulonglong value) {
+  self->m_uLongLong = value;
+}
+
+//  reads the data member DomBrush * DomProperty::m_brush
+extern "C" Q_DECL_EXPORT
+DomBrush *ritual_get_11DomProperty7m_brush(DomProperty *self) {
+  return self->m_brush;
+}
+
+//  writes the data member DomBrush * DomProperty::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomProperty7m_brush(DomProperty *self, DomBrush *value) {
+  self->m_brush = value;
+}

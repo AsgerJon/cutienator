@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -70,7 +73,9 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
 
   Every function of Qt's QSGSoftwareRenderListBuilder that has a ritual and
   that Python can call so far, 3 names in all: 'visit', 'endVisit',
-  'addRenderableNode'. It can be made from Python, in 1 way; see '__init__'.
+  'addRenderableNode'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QSGSoftwareRenderListBuilder that Python can read
+  are attributes, 1 in all: 'm_renderer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -122,6 +127,12 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGSoftwareRenderListBuilder, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderer = Field()
 
   #  Virtual Variables
 
@@ -129,9 +140,41 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[QSGAbstractSoftwareRenderer]:
+    """
+    Reads Qt's data member 'QSGAbstractSoftwareRenderer *
+    QSGSoftwareRenderListBuilder::m_renderer'.
+    """
+    #  reads the data member QSGAbstractSoftwareRenderer *
+    #      QSGSoftwareRenderListBuilder::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_28QSGSoftwareRenderListBuilder10m_renderer',
+    )
+    from . import QSGAbstractSoftwareRenderer
+    return QSGAbstractSoftwareRenderer._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: QSGAbstractSoftwareRenderer) -> None:
+    """
+    Writes Qt's data member 'QSGAbstractSoftwareRenderer *
+    QSGSoftwareRenderListBuilder::m_renderer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSGAbstractSoftwareRenderer
+    if not isinstance(value, (QSGAbstractSoftwareRenderer, NoneType)):
+      raise TypeException(
+          'm_renderer', value, QSGAbstractSoftwareRenderer, NoneType)
+    #  writes the data member QSGAbstractSoftwareRenderer *
+    #      QSGSoftwareRenderListBuilder::m_renderer
+    self.uglySide.call(
+        'ritual_set_28QSGSoftwareRenderListBuilder10m_renderer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +183,18 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSGSoftwareRenderListBuilder:
+    """
+    Gives a new QSGSoftwareRenderListBuilder made by Qt's copy constructor: a
+    C++ QSGSoftwareRenderListBuilder of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSGSoftwareRenderListBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QSGSoftwareRenderListBuilder:
+    """As '__copy__': C++ copies a QSGSoftwareRenderListBuilder whole."""
+    return QSGSoftwareRenderListBuilder(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +228,30 @@ class QSGSoftwareRenderListBuilder(QSGNodeVisitorEx):
         'ritual_ZN28QSGSoftwareRenderListBuilderC1EP27QSGAbstractSoftwareRe'
         'nderer',
         self._addressOf(renderer),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSGSoftwareRenderListBuilder) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGSoftwareRenderListBuilder::QSGSoftwareRenderListBuilder(const
+    QSGSoftwareRenderListBuilder &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgsoftwarerenderlistbuilder.html
+
+    Parameters
+    ----------
+
+    other : QSGSoftwareRenderListBuilder
+      Passed on as a value: Qt reads the C++ QSGSoftwareRenderListBuilder,
+      which stays Python's own.
+    """
+    #  QSGSoftwareRenderListBuilder::QSGSoftwareRenderListBuilder(const
+    #      QSGSoftwareRenderListBuilder &other)
+    self._noteCreation(QSGSoftwareRenderListBuilder, lambda: Rituals.call(
+        'ritual_ZN28QSGSoftwareRenderListBuilderC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

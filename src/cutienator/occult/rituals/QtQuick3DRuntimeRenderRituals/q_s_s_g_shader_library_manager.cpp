@@ -115,3 +115,37 @@ void ritual_drop_QSSGShaderLibraryManager__QQsbCollection_EntryMap(
     QQsbCollection::EntryMap *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGShaderLibraryManager::m_vertShader
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGShaderLibraryManager12m_vertShader(
+    QSSGShaderLibraryManager *self) {
+  return &self->m_vertShader;
+}
+
+//  writes the data member QByteArray QSSGShaderLibraryManager::m_vertShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGShaderLibraryManager12m_vertShader(
+    QSSGShaderLibraryManager *self,
+    const QByteArray *value) {
+  self->m_vertShader = *value;
+}
+
+//  reads the data member QByteArray QSSGShaderLibraryManager::m_fragShader
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QSSGShaderLibraryManager12m_fragShader(
+    QSSGShaderLibraryManager *self) {
+  return &self->m_fragShader;
+}
+
+//  writes the data member QByteArray QSSGShaderLibraryManager::m_fragShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGShaderLibraryManager12m_fragShader(
+    QSSGShaderLibraryManager *self,
+    const QByteArray *value) {
+  self->m_fragShader = *value;
+}

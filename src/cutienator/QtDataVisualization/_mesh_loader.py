@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's MeshLoader yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's MeshLoader yet. It can be made from Python, in 2 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 4 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -103,9 +107,53 @@ class MeshLoader(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MeshLoader:
+    """
+    Gives a new MeshLoader made by Qt's copy constructor: a C++ MeshLoader of
+    its own, which Python owns, holding what this one holds.
+    """
+    return MeshLoader(self)
+
+  def __deepcopy__(self, memo: dict) -> MeshLoader:
+    """As '__copy__': C++ copies a MeshLoader whole."""
+    return MeshLoader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'MeshLoader::MeshLoader()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/meshloader.html#MeshLoader
+    """
+    #  MeshLoader::MeshLoader()
+    self._noteCreation(MeshLoader, lambda: Rituals.call(
+        'ritual_ZN10MeshLoaderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MeshLoader) -> None:
+    """
+    Notes what was given, for Qt's 'MeshLoader::MeshLoader(const MeshLoader
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/meshloader.html#MeshLoader
+
+    Parameters
+    ----------
+
+    other : MeshLoader
+      Passed on as a value: Qt reads the C++ MeshLoader, which stays Python's
+      own.
+    """
+    #  MeshLoader::MeshLoader(const MeshLoader &other)
+    self._noteCreation(MeshLoader, lambda: Rituals.call(
+        'ritual_ZN10MeshLoaderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

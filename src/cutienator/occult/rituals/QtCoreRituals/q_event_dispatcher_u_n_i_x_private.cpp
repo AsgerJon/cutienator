@@ -71,3 +71,117 @@ void ritual_ZN27QEventDispatcherUNIXPrivate24setSocketNotifierPendingEP15QSocket
 }
 
 #endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+#include <QtCore/qsocketnotifier.h>
+#include <QtCore/6.12.0/QtCore/private/qtimerinfo_unix_p.h>
+#include <QtCore/qatomic.h>
+#include <QtCore/qlist.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QThreadPipe QEventDispatcherUNIXPrivate::threadPipe
+extern "C" Q_DECL_EXPORT
+QThreadPipe *ritual_get_27QEventDispatcherUNIXPrivate10threadPipe(
+    QEventDispatcherUNIXPrivate *self) {
+  return &self->threadPipe;
+}
+
+//  writes the data member QThreadPipe
+//      QEventDispatcherUNIXPrivate::threadPipe
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QEventDispatcherUNIXPrivate10threadPipe(
+    QEventDispatcherUNIXPrivate *self,
+    const QThreadPipe *value) {
+  self->threadPipe = *value;
+}
+
+//  reads the data member QHash<int, QSocketNotifierSetUNIX>
+//      QEventDispatcherUNIXPrivate::socketNotifiers
+extern "C" Q_DECL_EXPORT
+QHash<int, QSocketNotifierSetUNIX> *ritual_get_27QEventDispatcherUNIXPrivate15socketNotifiers(
+    QEventDispatcherUNIXPrivate *self) {
+  return &self->socketNotifiers;
+}
+
+//  writes the data member QHash<int, QSocketNotifierSetUNIX>
+//      QEventDispatcherUNIXPrivate::socketNotifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QEventDispatcherUNIXPrivate15socketNotifiers(
+    QEventDispatcherUNIXPrivate *self,
+    const QHash<int, QSocketNotifierSetUNIX> *value) {
+  self->socketNotifiers = *value;
+}
+
+//  reads the data member QList<QSocketNotifier *>
+//      QEventDispatcherUNIXPrivate::pendingNotifiers
+extern "C" Q_DECL_EXPORT
+QList<QSocketNotifier *> *ritual_get_27QEventDispatcherUNIXPrivate16pendingNotifiers(
+    QEventDispatcherUNIXPrivate *self) {
+  return &self->pendingNotifiers;
+}
+
+//  writes the data member QList<QSocketNotifier *>
+//      QEventDispatcherUNIXPrivate::pendingNotifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QEventDispatcherUNIXPrivate16pendingNotifiers(
+    QEventDispatcherUNIXPrivate *self,
+    const QList<QSocketNotifier *> *value) {
+  self->pendingNotifiers = *value;
+}
+
+//  reads the data member QTimerInfoList
+//      QEventDispatcherUNIXPrivate::timerList
+extern "C" Q_DECL_EXPORT
+QTimerInfoList *ritual_get_27QEventDispatcherUNIXPrivate9timerList(
+    QEventDispatcherUNIXPrivate *self) {
+  return &self->timerList;
+}
+
+//  writes the data member QTimerInfoList
+//      QEventDispatcherUNIXPrivate::timerList
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QEventDispatcherUNIXPrivate9timerList(
+    QEventDispatcherUNIXPrivate *self,
+    const QTimerInfoList *value) {
+  self->timerList = *value;
+}
+
+//  reads the data member QAtomicInt QEventDispatcherUNIXPrivate::interrupt
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_27QEventDispatcherUNIXPrivate9interrupt(
+    QEventDispatcherUNIXPrivate *self) {
+  return &self->interrupt;
+}
+
+//  writes the data member QAtomicInt QEventDispatcherUNIXPrivate::interrupt
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QEventDispatcherUNIXPrivate9interrupt(
+    QEventDispatcherUNIXPrivate *self,
+    const QAtomicInt *value) {
+  self->interrupt = *value;
+}
+
+//  reads the data member QAtomicInt
+//      QEventDispatcherUNIXPrivate::wakeUpCalledDuringProcessEvents
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_27QEventDispatcherUNIXPrivate31wakeUpCalledDuringProcessEvents(
+    QEventDispatcherUNIXPrivate *self) {
+  return &self->wakeUpCalledDuringProcessEvents;
+}
+
+//  writes the data member QAtomicInt
+//      QEventDispatcherUNIXPrivate::wakeUpCalledDuringProcessEvents
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QEventDispatcherUNIXPrivate31wakeUpCalledDuringProcessEvents(
+    QEventDispatcherUNIXPrivate *self,
+    const QAtomicInt *value) {
+  self->wakeUpCalledDuringProcessEvents = *value;
+}
+
+#endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)

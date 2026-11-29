@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -30,7 +33,9 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QJSNumberCoercion that has a ritual and that Python
   can call so far, 9 names in all: 'isInteger', 'isArrayIndex', 'toInteger',
   'equals', 'roundTowards0', 'sign', 'isDenormal', 'exponent', 'significant'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QJSNumberCoercion that Python can read are attributes, 1 in all: 'd';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -200,12 +205,26 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJSNumberCoercion, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QJSNumberCoercion::d'.
+    """
+    #  reads the data member quint64 QJSNumberCoercion::d
+    return self.uglySide.call('ritual_get_17QJSNumberCoercion1d')
 
   def sign(self) -> int:
     """
@@ -247,6 +266,17 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QJSNumberCoercion::d'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('d', value, int)
+    #  writes the data member quint64 QJSNumberCoercion::d
+    self.uglySide.call('ritual_set_17QJSNumberCoercion1d', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -254,6 +284,18 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QJSNumberCoercion:
+    """
+    Gives a new QJSNumberCoercion made by Qt's copy constructor: a C++
+    QJSNumberCoercion of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QJSNumberCoercion(self)
+
+  def __deepcopy__(self, memo: dict) -> QJSNumberCoercion:
+    """As '__copy__': C++ copies a QJSNumberCoercion whole."""
+    return QJSNumberCoercion(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -278,6 +320,28 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
     #  QJSNumberCoercion::QJSNumberCoercion(double dbl)
     self._noteCreation(QJSNumberCoercion, lambda: Rituals.call(
         'ritual_ZN17QJSNumberCoercionC1Ed', dbl,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QJSNumberCoercion) -> None:
+    """
+    Notes what was given, for Qt's
+    'QJSNumberCoercion::QJSNumberCoercion(const QJSNumberCoercion &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qjsnumbercoercion.html#QJSNumberCoercion
+
+    Parameters
+    ----------
+
+    other : QJSNumberCoercion
+      Passed on as a value: Qt reads the C++ QJSNumberCoercion, which stays
+      Python's own.
+    """
+    #  QJSNumberCoercion::QJSNumberCoercion(const QJSNumberCoercion &other)
+    self._noteCreation(QJSNumberCoercion, lambda: Rituals.call(
+        'ritual_ZN17QJSNumberCoercionC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

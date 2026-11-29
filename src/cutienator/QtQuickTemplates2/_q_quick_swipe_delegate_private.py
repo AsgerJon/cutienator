@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QQuickItemDelegatePrivate
@@ -56,7 +58,9 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   that Python can call so far, 6 names in all: 'q_func', 'forwardMouseEvent',
   'getPressedItem', 'resizeContent', 'resizeBackground', 'defaultPalette'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QQuickSwipeDelegatePrivate
+  that Python can read are attributes, 1 in all: 'pressedItem'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +115,32 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSwipeDelegatePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  pressedItem = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pressedItem.GET
+  def _getPressedItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickSwipeDelegatePrivate::pressedItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickSwipeDelegatePrivate::pressedItem
+    address = self.uglySide.call(
+        'ritual_get_26QQuickSwipeDelegatePrivate11pressedItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   @overload(QQuickItem, QMouseEvent)
   @overload(QQuickItem, NoneType)
@@ -187,6 +211,23 @@ class QQuickSwipeDelegatePrivate(QQuickItemDelegatePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pressedItem.SET
+  def _setPressedItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickSwipeDelegatePrivate::pressedItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('pressedItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickSwipeDelegatePrivate::pressedItem
+    self.uglySide.call(
+        'ritual_set_26QQuickSwipeDelegatePrivate11pressedItem',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

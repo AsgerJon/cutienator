@@ -130,3 +130,37 @@ void ritual_drop_QWaylandQuickCompositorQuickExtensionContainer__QQmlListPropert
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QWaylandQuickCompositorQuickExtensionContainer::QWaylandQuickCompositorQu
+//      ickExtensionContainer()
+extern "C" Q_DECL_EXPORT
+QWaylandQuickCompositorQuickExtensionContainer *ritual_ZN46QWaylandQuickCompositorQuickExtensionContainerC1Ev() {
+  return new QWaylandQuickCompositorQuickExtensionContainer();
+}
+
+//  reads the data member QList<QObject *>
+//      QWaylandQuickCompositorQuickExtensionContainer::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_46QWaylandQuickCompositorQuickExtensionContainer9m_objects(
+    QWaylandQuickCompositorQuickExtensionContainer *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QList<QObject *>
+//      QWaylandQuickCompositorQuickExtensionContainer::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_46QWaylandQuickCompositorQuickExtensionContainer9m_objects(
+    QWaylandQuickCompositorQuickExtensionContainer *self,
+    const QList<QObject *> *value) {
+  self->m_objects = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

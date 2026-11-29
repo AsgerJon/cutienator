@@ -270,3 +270,71 @@ void ritual_drop_Qt3DInput_Input_InputChord__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputChord::m_chords
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input10InputChord8m_chords(
+    Qt3DInput::Input::InputChord *self) {
+  return &self->m_chords;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputChord::m_chords
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input10InputChord8m_chords(
+    Qt3DInput::Input::InputChord *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_chords = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputChord::m_inputsToTrigger
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_9Qt3DInput5Input10InputChord17m_inputsToTrigger(
+    Qt3DInput::Input::InputChord *self) {
+  return &self->m_inputsToTrigger;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DInput::Input::InputChord::m_inputsToTrigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input10InputChord17m_inputsToTrigger(
+    Qt3DInput::Input::InputChord *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_inputsToTrigger = *value;
+}
+
+//  reads the data member qint64 Qt3DInput::Input::InputChord::m_timeout
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DInput5Input10InputChord9m_timeout(
+    Qt3DInput::Input::InputChord *self) {
+  return self->m_timeout;
+}
+
+//  writes the data member qint64 Qt3DInput::Input::InputChord::m_timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input10InputChord9m_timeout(
+    Qt3DInput::Input::InputChord *self,
+    qint64 value) {
+  self->m_timeout = value;
+}
+
+//  reads the data member qint64 Qt3DInput::Input::InputChord::m_startTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_9Qt3DInput5Input10InputChord11m_startTime(
+    Qt3DInput::Input::InputChord *self) {
+  return self->m_startTime;
+}
+
+//  writes the data member qint64 Qt3DInput::Input::InputChord::m_startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input10InputChord11m_startTime(
+    Qt3DInput::Input::InputChord *self,
+    qint64 value) {
+  self->m_startTime = value;
+}

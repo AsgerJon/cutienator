@@ -807,3 +807,438 @@ bool ritual_take_QScrollerPrivate(
 }
 
 #endif  // QT_CONFIG(scroller)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(scroller)
+#include <QtCore/qsize.h>
+#include <QtCore/qrect.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QObject * QScrollerPrivate::target
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_16QScrollerPrivate6target(QScrollerPrivate *self) {
+  return self->target;
+}
+
+//  writes the data member QObject * QScrollerPrivate::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate6target(
+    QScrollerPrivate *self,
+    QObject *value) {
+  self->target = value;
+}
+
+//  reads the data member QScrollerProperties QScrollerPrivate::properties
+extern "C" Q_DECL_EXPORT
+QScrollerProperties *ritual_get_16QScrollerPrivate10properties(
+    QScrollerPrivate *self) {
+  return &self->properties;
+}
+
+//  writes the data member QScrollerProperties QScrollerPrivate::properties
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate10properties(
+    QScrollerPrivate *self,
+    const QScrollerProperties *value) {
+  self->properties = *value;
+}
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member QFlickGestureRecognizer *
+//      QScrollerPrivate::recognizer
+extern "C" Q_DECL_EXPORT
+QFlickGestureRecognizer *ritual_get_16QScrollerPrivate10recognizer(
+    QScrollerPrivate *self) {
+  return self->recognizer;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member QFlickGestureRecognizer *
+//      QScrollerPrivate::recognizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate10recognizer(
+    QScrollerPrivate *self,
+    QFlickGestureRecognizer *value) {
+  self->recognizer = value;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  reads the data member Qt::GestureType QScrollerPrivate::recognizerType
+extern "C" Q_DECL_EXPORT
+Qt::GestureType ritual_get_16QScrollerPrivate14recognizerType(
+    QScrollerPrivate *self) {
+  return self->recognizerType;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  writes the data member Qt::GestureType QScrollerPrivate::recognizerType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate14recognizerType(
+    QScrollerPrivate *self,
+    Qt::GestureType value) {
+  self->recognizerType = value;
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+//  reads the data member QSizeF QScrollerPrivate::viewportSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QScrollerPrivate12viewportSize(QScrollerPrivate *self) {
+  return &self->viewportSize;
+}
+
+//  writes the data member QSizeF QScrollerPrivate::viewportSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate12viewportSize(
+    QScrollerPrivate *self,
+    const QSizeF *value) {
+  self->viewportSize = *value;
+}
+
+//  reads the data member QRectF QScrollerPrivate::contentPosRange
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QScrollerPrivate15contentPosRange(
+    QScrollerPrivate *self) {
+  return &self->contentPosRange;
+}
+
+//  writes the data member QRectF QScrollerPrivate::contentPosRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate15contentPosRange(
+    QScrollerPrivate *self,
+    const QRectF *value) {
+  self->contentPosRange = *value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::contentPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate15contentPosition(
+    QScrollerPrivate *self) {
+  return &self->contentPosition;
+}
+
+//  writes the data member QPointF QScrollerPrivate::contentPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate15contentPosition(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->contentPosition = *value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::overshootPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate17overshootPosition(
+    QScrollerPrivate *self) {
+  return &self->overshootPosition;
+}
+
+//  writes the data member QPointF QScrollerPrivate::overshootPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate17overshootPosition(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->overshootPosition = *value;
+}
+
+//  reads the data member bool QScrollerPrivate::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QScrollerPrivate7enabled(QScrollerPrivate *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool QScrollerPrivate::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate7enabled(
+    QScrollerPrivate *self,
+    bool value) {
+  self->enabled = value;
+}
+
+//  reads the data member QScroller::State QScrollerPrivate::state
+extern "C" Q_DECL_EXPORT
+QScroller::State ritual_get_16QScrollerPrivate5state(
+    QScrollerPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member QScroller::State QScrollerPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate5state(
+    QScrollerPrivate *self,
+    QScroller::State value) {
+  self->state = value;
+}
+
+//  reads the data member bool QScrollerPrivate::firstScroll
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QScrollerPrivate11firstScroll(QScrollerPrivate *self) {
+  return self->firstScroll;
+}
+
+//  writes the data member bool QScrollerPrivate::firstScroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate11firstScroll(
+    QScrollerPrivate *self,
+    bool value) {
+  self->firstScroll = value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::oldVelocity
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate11oldVelocity(QScrollerPrivate *self) {
+  return &self->oldVelocity;
+}
+
+//  writes the data member QPointF QScrollerPrivate::oldVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate11oldVelocity(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->oldVelocity = *value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::pressPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate13pressPosition(
+    QScrollerPrivate *self) {
+  return &self->pressPosition;
+}
+
+//  writes the data member QPointF QScrollerPrivate::pressPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate13pressPosition(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->pressPosition = *value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::lastPosition
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate12lastPosition(
+    QScrollerPrivate *self) {
+  return &self->lastPosition;
+}
+
+//  writes the data member QPointF QScrollerPrivate::lastPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate12lastPosition(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->lastPosition = *value;
+}
+
+//  reads the data member qint64 QScrollerPrivate::pressTimestamp
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_16QScrollerPrivate14pressTimestamp(
+    QScrollerPrivate *self) {
+  return self->pressTimestamp;
+}
+
+//  writes the data member qint64 QScrollerPrivate::pressTimestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate14pressTimestamp(
+    QScrollerPrivate *self,
+    qint64 value) {
+  self->pressTimestamp = value;
+}
+
+//  reads the data member qint64 QScrollerPrivate::lastTimestamp
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_16QScrollerPrivate13lastTimestamp(QScrollerPrivate *self) {
+  return self->lastTimestamp;
+}
+
+//  writes the data member qint64 QScrollerPrivate::lastTimestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate13lastTimestamp(
+    QScrollerPrivate *self,
+    qint64 value) {
+  self->lastTimestamp = value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::dragDistance
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate12dragDistance(
+    QScrollerPrivate *self) {
+  return &self->dragDistance;
+}
+
+//  writes the data member QPointF QScrollerPrivate::dragDistance
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate12dragDistance(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->dragDistance = *value;
+}
+
+//  reads the data member QList<qreal> QScrollerPrivate::snapPositionsX
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_16QScrollerPrivate14snapPositionsX(
+    QScrollerPrivate *self) {
+  return &self->snapPositionsX;
+}
+
+//  writes the data member QList<qreal> QScrollerPrivate::snapPositionsX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate14snapPositionsX(
+    QScrollerPrivate *self,
+    const QList<double> *value) {
+  self->snapPositionsX = *value;
+}
+
+//  reads the data member qreal QScrollerPrivate::snapFirstX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QScrollerPrivate10snapFirstX(QScrollerPrivate *self) {
+  return self->snapFirstX;
+}
+
+//  writes the data member qreal QScrollerPrivate::snapFirstX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate10snapFirstX(
+    QScrollerPrivate *self,
+    qreal value) {
+  self->snapFirstX = value;
+}
+
+//  reads the data member qreal QScrollerPrivate::snapIntervalX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QScrollerPrivate13snapIntervalX(QScrollerPrivate *self) {
+  return self->snapIntervalX;
+}
+
+//  writes the data member qreal QScrollerPrivate::snapIntervalX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate13snapIntervalX(
+    QScrollerPrivate *self,
+    qreal value) {
+  self->snapIntervalX = value;
+}
+
+//  reads the data member QList<qreal> QScrollerPrivate::snapPositionsY
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_16QScrollerPrivate14snapPositionsY(
+    QScrollerPrivate *self) {
+  return &self->snapPositionsY;
+}
+
+//  writes the data member QList<qreal> QScrollerPrivate::snapPositionsY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate14snapPositionsY(
+    QScrollerPrivate *self,
+    const QList<double> *value) {
+  self->snapPositionsY = *value;
+}
+
+//  reads the data member qreal QScrollerPrivate::snapFirstY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QScrollerPrivate10snapFirstY(QScrollerPrivate *self) {
+  return self->snapFirstY;
+}
+
+//  writes the data member qreal QScrollerPrivate::snapFirstY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate10snapFirstY(
+    QScrollerPrivate *self,
+    qreal value) {
+  self->snapFirstY = value;
+}
+
+//  reads the data member qreal QScrollerPrivate::snapIntervalY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QScrollerPrivate13snapIntervalY(QScrollerPrivate *self) {
+  return self->snapIntervalY;
+}
+
+//  writes the data member qreal QScrollerPrivate::snapIntervalY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate13snapIntervalY(
+    QScrollerPrivate *self,
+    qreal value) {
+  self->snapIntervalY = value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::pixelPerMeter
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate13pixelPerMeter(
+    QScrollerPrivate *self) {
+  return &self->pixelPerMeter;
+}
+
+//  writes the data member QPointF QScrollerPrivate::pixelPerMeter
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate13pixelPerMeter(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->pixelPerMeter = *value;
+}
+
+//  reads the data member QElapsedTimer QScrollerPrivate::monotonicTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_16QScrollerPrivate14monotonicTimer(
+    QScrollerPrivate *self) {
+  return &self->monotonicTimer;
+}
+
+//  writes the data member QElapsedTimer QScrollerPrivate::monotonicTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate14monotonicTimer(
+    QScrollerPrivate *self,
+    const QElapsedTimer *value) {
+  self->monotonicTimer = *value;
+}
+
+//  reads the data member QPointF QScrollerPrivate::releaseVelocity
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_16QScrollerPrivate15releaseVelocity(
+    QScrollerPrivate *self) {
+  return &self->releaseVelocity;
+}
+
+//  writes the data member QPointF QScrollerPrivate::releaseVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate15releaseVelocity(
+    QScrollerPrivate *self,
+    const QPointF *value) {
+  self->releaseVelocity = *value;
+}
+
+#if QT_CONFIG(animation)
+//  reads the data member QScrollTimer * QScrollerPrivate::scrollTimer
+extern "C" Q_DECL_EXPORT
+QScrollTimer *ritual_get_16QScrollerPrivate11scrollTimer(
+    QScrollerPrivate *self) {
+  return self->scrollTimer;
+}
+#endif  // QT_CONFIG(animation)
+
+#if QT_CONFIG(animation)
+//  writes the data member QScrollTimer * QScrollerPrivate::scrollTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate11scrollTimer(
+    QScrollerPrivate *self,
+    QScrollTimer *value) {
+  self->scrollTimer = value;
+}
+#endif  // QT_CONFIG(animation)
+
+//  reads the data member QScroller * QScrollerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QScroller *ritual_get_16QScrollerPrivate5q_ptr(QScrollerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QScroller * QScrollerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScrollerPrivate5q_ptr(
+    QScrollerPrivate *self,
+    QScroller *value) {
+  self->q_ptr = value;
+}
+
+#endif  // QT_CONFIG(scroller)

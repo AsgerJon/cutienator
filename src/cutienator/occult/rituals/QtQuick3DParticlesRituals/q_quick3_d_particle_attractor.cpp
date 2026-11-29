@@ -266,3 +266,185 @@ void ritual_own_ZN25QQuick3DParticleAttractor14affectParticleERK20QQuick3DPartic
       d,
       time);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuick3DParticleAbstractShape *
+//      QQuick3DParticleAttractor::m_shape
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleAbstractShape *ritual_get_25QQuick3DParticleAttractor7m_shape(
+    QQuick3DParticleAttractor *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QQuick3DParticleAbstractShape *
+//      QQuick3DParticleAttractor::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor7m_shape(
+    QQuick3DParticleAttractor *self,
+    QQuick3DParticleAbstractShape *value) {
+  self->m_shape = value;
+}
+
+//  reads the data member QList<QVector3D>
+//      QQuick3DParticleAttractor::m_shapePositionList
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_25QQuick3DParticleAttractor19m_shapePositionList(
+    QQuick3DParticleAttractor *self) {
+  return &self->m_shapePositionList;
+}
+
+//  writes the data member QList<QVector3D>
+//      QQuick3DParticleAttractor::m_shapePositionList
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor19m_shapePositionList(
+    QQuick3DParticleAttractor *self,
+    const QList<QVector3D> *value) {
+  self->m_shapePositionList = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleAttractor::m_centerPos
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DParticleAttractor11m_centerPos(
+    QQuick3DParticleAttractor *self) {
+  return &self->m_centerPos;
+}
+
+//  writes the data member QVector3D QQuick3DParticleAttractor::m_centerPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor11m_centerPos(
+    QQuick3DParticleAttractor *self,
+    const QVector3D *value) {
+  self->m_centerPos = *value;
+}
+
+//  reads the data member QMatrix4x4
+//      QQuick3DParticleAttractor::m_particleTransform
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_25QQuick3DParticleAttractor19m_particleTransform(
+    QQuick3DParticleAttractor *self) {
+  return &self->m_particleTransform;
+}
+
+//  writes the data member QMatrix4x4
+//      QQuick3DParticleAttractor::m_particleTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor19m_particleTransform(
+    QQuick3DParticleAttractor *self,
+    const QMatrix4x4 *value) {
+  self->m_particleTransform = *value;
+}
+
+//  reads the data member bool QQuick3DParticleAttractor::m_shapeDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DParticleAttractor12m_shapeDirty(
+    QQuick3DParticleAttractor *self) {
+  return self->m_shapeDirty;
+}
+
+//  writes the data member bool QQuick3DParticleAttractor::m_shapeDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor12m_shapeDirty(
+    QQuick3DParticleAttractor *self,
+    bool value) {
+  self->m_shapeDirty = value;
+}
+
+//  reads the data member int QQuick3DParticleAttractor::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuick3DParticleAttractor10m_duration(
+    QQuick3DParticleAttractor *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuick3DParticleAttractor::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor10m_duration(
+    QQuick3DParticleAttractor *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member int QQuick3DParticleAttractor::m_durationVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuick3DParticleAttractor19m_durationVariation(
+    QQuick3DParticleAttractor *self) {
+  return self->m_durationVariation;
+}
+
+//  writes the data member int QQuick3DParticleAttractor::m_durationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor19m_durationVariation(
+    QQuick3DParticleAttractor *self,
+    int value) {
+  self->m_durationVariation = value;
+}
+
+//  reads the data member QVector3D
+//      QQuick3DParticleAttractor::m_positionVariation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_25QQuick3DParticleAttractor19m_positionVariation(
+    QQuick3DParticleAttractor *self) {
+  return &self->m_positionVariation;
+}
+
+//  writes the data member QVector3D
+//      QQuick3DParticleAttractor::m_positionVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor19m_positionVariation(
+    QQuick3DParticleAttractor *self,
+    const QVector3D *value) {
+  self->m_positionVariation = *value;
+}
+
+//  reads the data member bool QQuick3DParticleAttractor::m_hideAtEnd
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DParticleAttractor11m_hideAtEnd(
+    QQuick3DParticleAttractor *self) {
+  return self->m_hideAtEnd;
+}
+
+//  writes the data member bool QQuick3DParticleAttractor::m_hideAtEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor11m_hideAtEnd(
+    QQuick3DParticleAttractor *self,
+    bool value) {
+  self->m_hideAtEnd = value;
+}
+
+//  reads the data member bool
+//      QQuick3DParticleAttractor::m_useCachedPositions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuick3DParticleAttractor20m_useCachedPositions(
+    QQuick3DParticleAttractor *self) {
+  return self->m_useCachedPositions;
+}
+
+//  writes the data member bool
+//      QQuick3DParticleAttractor::m_useCachedPositions
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor20m_useCachedPositions(
+    QQuick3DParticleAttractor *self,
+    bool value) {
+  self->m_useCachedPositions = value;
+}
+
+//  reads the data member int QQuick3DParticleAttractor::m_positionsAmount
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuick3DParticleAttractor17m_positionsAmount(
+    QQuick3DParticleAttractor *self) {
+  return self->m_positionsAmount;
+}
+
+//  writes the data member int QQuick3DParticleAttractor::m_positionsAmount
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuick3DParticleAttractor17m_positionsAmount(
+    QQuick3DParticleAttractor *self,
+    int value) {
+  self->m_positionsAmount = value;
+}

@@ -16,6 +16,12 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render28UpdateWorldBoundingVolumeJob3runEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_manager": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -6,6 +6,21 @@
   ],
   "sigils": {
     "ritual_ZN11QFontEngine6FaceIdC1Ev": ["address"],
-    "ritual_ZN11QFontEngine6FaceIdD1Ev": ["nothing", "address"]
+    "ritual_ZN11QFontEngine6FaceIdD1Ev": ["nothing", "address"],
+    "ritual_ZN11QFontEngine6FaceIdC1ERKS0_": ["address", "address"],
+    "ritual_get_11QFontEngine6FaceId8filename": ["address", "address"],
+    "ritual_set_11QFontEngine6FaceId8filename": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine6FaceId4uuid": ["address", "address"],
+    "ritual_set_11QFontEngine6FaceId4uuid": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine6FaceId5index": ["int", "address"],
+    "ritual_set_11QFontEngine6FaceId5index": ["nothing", "address", "int"],
+    "ritual_get_11QFontEngine6FaceId13instanceIndex": ["int", "address"],
+    "ritual_set_11QFontEngine6FaceId13instanceIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QFontEngine6FaceId8encoding": ["int", "address"],
+    "ritual_set_11QFontEngine6FaceId8encoding": ["nothing", "address", "int"]
   }
 }

@@ -613,3 +613,336 @@ void ritual_drop_QQuickContext2DCommandBuffer__QQmlRefPointer_QQuickCanvasPixmap
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+#include <QtCore/qlist.h>
+
+//  reads the data member int QQuickContext2DCommandBuffer::cmdIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer6cmdIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->cmdIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::cmdIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer6cmdIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->cmdIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::intIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer6intIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->intIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::intIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer6intIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->intIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::boolIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer7boolIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->boolIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::boolIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer7boolIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->boolIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::realIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer7realIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->realIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::realIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer7realIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->realIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::rectIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer7rectIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->rectIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::rectIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer7rectIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->rectIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::colorIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer8colorIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->colorIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::colorIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer8colorIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->colorIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::matrixIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer9matrixIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->matrixIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::matrixIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer9matrixIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->matrixIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::brushIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer8brushIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->brushIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::brushIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer8brushIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->brushIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::pathIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer7pathIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->pathIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::pathIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer7pathIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->pathIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::imageIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer8imageIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->imageIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::imageIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer8imageIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->imageIdx = value;
+}
+
+//  reads the data member int QQuickContext2DCommandBuffer::pixmapIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QQuickContext2DCommandBuffer9pixmapIdx(
+    QQuickContext2DCommandBuffer *self) {
+  return self->pixmapIdx;
+}
+
+//  writes the data member int QQuickContext2DCommandBuffer::pixmapIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer9pixmapIdx(
+    QQuickContext2DCommandBuffer *self,
+    int value) {
+  self->pixmapIdx = value;
+}
+
+//  reads the data member QList<QQuickContext2D::PaintCommand>
+//      QQuickContext2DCommandBuffer::commands
+extern "C" Q_DECL_EXPORT
+QList<QQuickContext2D::PaintCommand> *ritual_get_28QQuickContext2DCommandBuffer8commands(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->commands;
+}
+
+//  writes the data member QList<QQuickContext2D::PaintCommand>
+//      QQuickContext2DCommandBuffer::commands
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer8commands(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QQuickContext2D::PaintCommand> *value) {
+  self->commands = *value;
+}
+
+//  reads the data member QList<int> QQuickContext2DCommandBuffer::ints
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_28QQuickContext2DCommandBuffer4ints(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->ints;
+}
+
+//  writes the data member QList<int> QQuickContext2DCommandBuffer::ints
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer4ints(
+    QQuickContext2DCommandBuffer *self,
+    const QList<int> *value) {
+  self->ints = *value;
+}
+
+//  reads the data member QList<bool> QQuickContext2DCommandBuffer::bools
+extern "C" Q_DECL_EXPORT
+QList<bool> *ritual_get_28QQuickContext2DCommandBuffer5bools(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->bools;
+}
+
+//  writes the data member QList<bool> QQuickContext2DCommandBuffer::bools
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer5bools(
+    QQuickContext2DCommandBuffer *self,
+    const QList<bool> *value) {
+  self->bools = *value;
+}
+
+//  reads the data member QList<qreal> QQuickContext2DCommandBuffer::reals
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_28QQuickContext2DCommandBuffer5reals(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->reals;
+}
+
+//  writes the data member QList<qreal> QQuickContext2DCommandBuffer::reals
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer5reals(
+    QQuickContext2DCommandBuffer *self,
+    const QList<double> *value) {
+  self->reals = *value;
+}
+
+//  reads the data member QList<QRectF> QQuickContext2DCommandBuffer::rects
+extern "C" Q_DECL_EXPORT
+QList<QRectF> *ritual_get_28QQuickContext2DCommandBuffer5rects(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->rects;
+}
+
+//  writes the data member QList<QRectF> QQuickContext2DCommandBuffer::rects
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer5rects(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QRectF> *value) {
+  self->rects = *value;
+}
+
+//  reads the data member QList<QColor> QQuickContext2DCommandBuffer::colors
+extern "C" Q_DECL_EXPORT
+QList<QColor> *ritual_get_28QQuickContext2DCommandBuffer6colors(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->colors;
+}
+
+//  writes the data member QList<QColor> QQuickContext2DCommandBuffer::colors
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer6colors(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QColor> *value) {
+  self->colors = *value;
+}
+
+//  reads the data member QList<QTransform>
+//      QQuickContext2DCommandBuffer::matrixes
+extern "C" Q_DECL_EXPORT
+QList<QTransform> *ritual_get_28QQuickContext2DCommandBuffer8matrixes(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->matrixes;
+}
+
+//  writes the data member QList<QTransform>
+//      QQuickContext2DCommandBuffer::matrixes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer8matrixes(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QTransform> *value) {
+  self->matrixes = *value;
+}
+
+//  reads the data member QList<QBrush> QQuickContext2DCommandBuffer::brushes
+extern "C" Q_DECL_EXPORT
+QList<QBrush> *ritual_get_28QQuickContext2DCommandBuffer7brushes(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->brushes;
+}
+
+//  writes the data member QList<QBrush>
+//      QQuickContext2DCommandBuffer::brushes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer7brushes(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QBrush> *value) {
+  self->brushes = *value;
+}
+
+//  reads the data member QList<QPainterPath>
+//      QQuickContext2DCommandBuffer::pathes
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath> *ritual_get_28QQuickContext2DCommandBuffer6pathes(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->pathes;
+}
+
+//  writes the data member QList<QPainterPath>
+//      QQuickContext2DCommandBuffer::pathes
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer6pathes(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QPainterPath> *value) {
+  self->pathes = *value;
+}
+
+//  reads the data member QList<QImage> QQuickContext2DCommandBuffer::images
+extern "C" Q_DECL_EXPORT
+QList<QImage> *ritual_get_28QQuickContext2DCommandBuffer6images(
+    QQuickContext2DCommandBuffer *self) {
+  return &self->images;
+}
+
+//  writes the data member QList<QImage> QQuickContext2DCommandBuffer::images
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickContext2DCommandBuffer6images(
+    QQuickContext2DCommandBuffer *self,
+    const QList<QImage> *value) {
+  self->images = *value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

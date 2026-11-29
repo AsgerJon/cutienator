@@ -38,6 +38,8 @@
       "address", "address", "address", "unsigned int", "address", "int",
       "unsigned int", "unsigned int"
     ],
-    "ritual_ZN8QSSGMesh12MeshInternalD1Ev": ["nothing", "address"]
+    "ritual_ZN8QSSGMesh12MeshInternalD1Ev": ["nothing", "address"],
+    "ritual_ZN8QSSGMesh12MeshInternalC1Ev": ["address"],
+    "ritual_ZN8QSSGMesh12MeshInternalC1ERKS0_": ["address", "address"]
   }
 }

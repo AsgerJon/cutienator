@@ -4,6 +4,8 @@
     "QtCore/qhash.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QHashPrivate13SpanConstantsD1Ev": ["nothing", "address"]
+    "ritual_ZN12QHashPrivate13SpanConstantsD1Ev": ["nothing", "address"],
+    "ritual_ZN12QHashPrivate13SpanConstantsC1Ev": ["address"],
+    "ritual_ZN12QHashPrivate13SpanConstantsC1ERKS0_": ["address", "address"]
   }
 }

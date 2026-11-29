@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,11 @@ class RenderSettings(Qt3DRender.Render.BackendNode):
   'activeFrameGraphID', 'renderPolicy', 'pickMethod', 'pickResultMode',
   'faceOrientationPickingMode', 'pickWorldSpaceTolerance', 'capabilities',
   'setActiveFrameGraphId'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::RenderSettings
+  that Python can read are attributes, 7 in all: 'm_renderPolicy',
+  'm_pickMethod', 'm_pickResultMode', 'm_faceOrientationPickingMode',
+  'm_pickWorldSpaceTolerance', 'm_activeFrameGraph', 'm_capabilities'; see
+  the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -79,12 +85,120 @@ class RenderSettings(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderSettings, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_renderPolicy = Field()
+  m_pickMethod = Field()
+  m_pickResultMode = Field()
+  m_faceOrientationPickingMode = Field()
+  m_pickWorldSpaceTolerance = Field()
+  m_activeFrameGraph = Field()
+  m_capabilities = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderPolicy.GET
+  def _getM_renderPolicy(self) -> Qt3DRender.QRenderSettings.RenderPolicy:
+    """
+    Reads Qt's data member 'Qt3DRender::QRenderSettings::RenderPolicy
+    Qt3DRender::Render::RenderSettings::m_renderPolicy'.
+    """
+    #  reads the data member QRenderSettings::RenderPolicy
+    #      Qt3DRender::Render::RenderSettings::m_renderPolicy
+    return Qt3DRender.QRenderSettings.RenderPolicy(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderSettings14m_renderPolicy',
+    ))
+
+  @m_pickMethod.GET
+  def _getM_pickMethod(self) -> Qt3DRender.QPickingSettings.PickMethod:
+    """
+    Reads Qt's data member 'Qt3DRender::QPickingSettings::PickMethod
+    Qt3DRender::Render::RenderSettings::m_pickMethod'.
+    """
+    #  reads the data member QPickingSettings::PickMethod
+    #      Qt3DRender::Render::RenderSettings::m_pickMethod
+    return Qt3DRender.QPickingSettings.PickMethod(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderSettings12m_pickMethod',
+    ))
+
+  @m_pickResultMode.GET
+  def _getM_pickResultMode(
+      self,
+  ) -> Qt3DRender.QPickingSettings.PickResultMode:
+    """
+    Reads Qt's data member 'Qt3DRender::QPickingSettings::PickResultMode
+    Qt3DRender::Render::RenderSettings::m_pickResultMode'.
+    """
+    #  reads the data member QPickingSettings::PickResultMode
+    #      Qt3DRender::Render::RenderSettings::m_pickResultMode
+    return Qt3DRender.QPickingSettings.PickResultMode(self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderSettings16m_pickResultMode',
+    ))
+
+  @m_faceOrientationPickingMode.GET
+  def _getM_faceOrientationPickingMode(
+      self,
+  ) -> Qt3DRender.QPickingSettings.FaceOrientationPickingMode:
+    """
+    Reads Qt's data member
+    'Qt3DRender::QPickingSettings::FaceOrientationPickingMode
+    Qt3DRender::Render::RenderSettings::m_faceOrientationPickingMode'.
+    """
+    #  reads the data member QPickingSettings::FaceOrientationPickingMode
+    #      Qt3DRender::Render::RenderSettings::m_faceOrientationPickingMode
+    return Qt3DRender.QPickingSettings.FaceOrientationPickingMode(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender6Render14RenderSettings28m_faceOrientat'
+            'ionPickingMode',
+        ))
+
+  @m_pickWorldSpaceTolerance.GET
+  def _getM_pickWorldSpaceTolerance(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DRender::Render::RenderSettings::m_pickWorldSpaceTolerance'.
+    """
+    #  reads the data member float
+    #      Qt3DRender::Render::RenderSettings::m_pickWorldSpaceTolerance
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderSettings25m_pickWorldSpaceTo'
+        'lerance',
+    )
+
+  @m_activeFrameGraph.GET
+  def _getM_activeFrameGraph(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::RenderSettings::m_activeFrameGraph' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::RenderSettings. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::RenderSettings::m_activeFrameGraph
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderSettings18m_activeFrameGraph',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_capabilities.GET
+  def _getM_capabilities(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DRender::Render::RenderSettings::m_capabilities'.
+    """
+    #  reads the data member QString
+    #      Qt3DRender::Render::RenderSettings::m_capabilities
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render14RenderSettings14m_capabilities',
+    )
 
   def activeFrameGraphID(self) -> Qt3DCore.QNodeId:
     """
@@ -239,6 +353,137 @@ class RenderSettings(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_renderPolicy.SET
+  def _setM_renderPolicy(
+      self,
+      value: Qt3DRender.QRenderSettings.RenderPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QRenderSettings::RenderPolicy
+    Qt3DRender::Render::RenderSettings::m_renderPolicy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QRenderSettings.RenderPolicy):
+      raise TypeException(
+          'm_renderPolicy', value, Qt3DRender.QRenderSettings.RenderPolicy)
+    #  writes the data member QRenderSettings::RenderPolicy
+    #      Qt3DRender::Render::RenderSettings::m_renderPolicy
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings14m_renderPolicy',
+        value.value,
+    )
+
+  @m_pickMethod.SET
+  def _setM_pickMethod(
+      self,
+      value: Qt3DRender.QPickingSettings.PickMethod,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QPickingSettings::PickMethod
+    Qt3DRender::Render::RenderSettings::m_pickMethod'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QPickingSettings.PickMethod):
+      raise TypeException(
+          'm_pickMethod', value, Qt3DRender.QPickingSettings.PickMethod)
+    #  writes the data member QPickingSettings::PickMethod
+    #      Qt3DRender::Render::RenderSettings::m_pickMethod
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings12m_pickMethod',
+        value.value,
+    )
+
+  @m_pickResultMode.SET
+  def _setM_pickResultMode(
+      self,
+      value: Qt3DRender.QPickingSettings.PickResultMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QPickingSettings::PickResultMode
+    Qt3DRender::Render::RenderSettings::m_pickResultMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QPickingSettings.PickResultMode):
+      raise TypeException(
+          'm_pickResultMode', value, Qt3DRender.QPickingSettings.PickResultMode)
+    #  writes the data member QPickingSettings::PickResultMode
+    #      Qt3DRender::Render::RenderSettings::m_pickResultMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings16m_pickResultMode',
+        value.value,
+    )
+
+  @m_faceOrientationPickingMode.SET
+  def _setM_faceOrientationPickingMode(
+      self,
+      value: Qt3DRender.QPickingSettings.FaceOrientationPickingMode,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QPickingSettings::FaceOrientationPickingMode
+    Qt3DRender::Render::RenderSettings::m_faceOrientationPickingMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QPickingSettings.FaceOrientationPickingMode):
+      raise TypeException(
+          'm_faceOrientationPickingMode', value, Qt3DRender.QPickingSettings.FaceOrientationPickingMode)
+    #  writes the data member QPickingSettings::FaceOrientationPickingMode
+    #      Qt3DRender::Render::RenderSettings::m_faceOrientationPickingMode
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings28m_faceOrientationP'
+        'ickingMode',
+        value.value,
+    )
+
+  @m_pickWorldSpaceTolerance.SET
+  def _setM_pickWorldSpaceTolerance(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DRender::Render::RenderSettings::m_pickWorldSpaceTolerance'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pickWorldSpaceTolerance', value, int, float)
+    #  writes the data member float
+    #      Qt3DRender::Render::RenderSettings::m_pickWorldSpaceTolerance
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings25m_pickWorldSpaceTo'
+        'lerance',
+        value,
+    )
+
+  @m_activeFrameGraph.SET
+  def _setM_activeFrameGraph(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::RenderSettings::m_activeFrameGraph'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_activeFrameGraph', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::RenderSettings::m_activeFrameGraph
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings18m_activeFrameGraph',
+        self._valueOf(value),
+    )
+
+  @m_capabilities.SET
+  def _setM_capabilities(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DRender::Render::RenderSettings::m_capabilities'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_capabilities', value, str)
+    #  writes the data member QString
+    #      Qt3DRender::Render::RenderSettings::m_capabilities
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render14RenderSettings14m_capabilities',
+        value,
+    )
 
   @overload(WAIT['Qt3DCore.QNodeId'])
   def setActiveFrameGraphId(

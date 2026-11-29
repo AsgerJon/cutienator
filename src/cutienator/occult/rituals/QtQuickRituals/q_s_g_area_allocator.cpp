@@ -95,3 +95,43 @@ void ritual_ZN16QSGAreaAllocator22mergeNodeWithNeighborsEP20QSGAreaAllocatorNode
     QSGAreaAllocatorNode *node) {
   self->mergeNodeWithNeighbors(node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGAreaAllocator::QSGAreaAllocator(const QSGAreaAllocator &other)
+extern "C" Q_DECL_EXPORT
+QSGAreaAllocator *ritual_ZN16QSGAreaAllocatorC1ERKS_(
+    const QSGAreaAllocator *other) {
+  return new QSGAreaAllocator(*other);
+}
+
+//  reads the data member QSGAreaAllocatorNode * QSGAreaAllocator::m_root
+extern "C" Q_DECL_EXPORT
+QSGAreaAllocatorNode *ritual_get_16QSGAreaAllocator6m_root(
+    QSGAreaAllocator *self) {
+  return self->m_root;
+}
+
+//  writes the data member QSGAreaAllocatorNode * QSGAreaAllocator::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGAreaAllocator6m_root(
+    QSGAreaAllocator *self,
+    QSGAreaAllocatorNode *value) {
+  self->m_root = value;
+}
+
+//  reads the data member QSize QSGAreaAllocator::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QSGAreaAllocator6m_size(QSGAreaAllocator *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGAreaAllocator::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGAreaAllocator6m_size(
+    QSGAreaAllocator *self,
+    const QSize *value) {
+  self->m_size = *value;
+}

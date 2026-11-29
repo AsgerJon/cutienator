@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -29,6 +31,10 @@ else:
   QModelIndex = WAIT['QModelIndex']
   QModelRoleDataSpan = WAIT['QModelRoleDataSpan']
 
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
+
 
 class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   """
@@ -46,7 +52,9 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   Python can call so far, 18 names in all: 'swap', 'row', 'column',
   'internalId', 'parent', 'sibling', 'data', 'multiData', 'flags', 'model',
   'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'. The
+  data members of Qt's QPersistentModelIndex that Python can read are
+  attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,12 +143,30 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPersistentModelIndex, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPersistentModelIndexData]:
+    """
+    Reads Qt's data member 'QPersistentModelIndexData *
+    QPersistentModelIndex::d'.
+    """
+    #  reads the data member QPersistentModelIndexData *
+    #      QPersistentModelIndex::d
+    address = self.uglySide.call('ritual_get_21QPersistentModelIndex1d')
+    from . import QPersistentModelIndexData
+    return QPersistentModelIndexData._cuteAt(address)
 
   def row(self) -> int:
     """
@@ -297,6 +323,22 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QPersistentModelIndexData) -> None:
+    """
+    Writes Qt's data member 'QPersistentModelIndexData *
+    QPersistentModelIndex::d'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QPersistentModelIndexData
+    if not isinstance(value, (QPersistentModelIndexData, NoneType)):
+      raise TypeException('d', value, QPersistentModelIndexData, NoneType)
+    #  writes the data member QPersistentModelIndexData *
+    #      QPersistentModelIndex::d
+    self.uglySide.call(
+        'ritual_set_21QPersistentModelIndex1d', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -304,6 +346,18 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPersistentModelIndex:
+    """
+    Gives a new QPersistentModelIndex made by Qt's copy constructor: a C++
+    QPersistentModelIndex of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPersistentModelIndex(self)
+
+  def __deepcopy__(self, memo: dict) -> QPersistentModelIndex:
+    """As '__copy__': C++ copies a QPersistentModelIndex whole."""
+    return QPersistentModelIndex(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QPersistentModelIndex) -> bool:

@@ -156,3 +156,21 @@ int ritual_own_ZN12QLottieGFill5parseERK11QJsonObject(
     const QJsonObject *definition) {
   return self->QLottieGFill::parse(*definition);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::FillRule QLottieGFill::m_fillRule
+extern "C" Q_DECL_EXPORT
+Qt::FillRule ritual_get_12QLottieGFill10m_fillRule(QLottieGFill *self) {
+  return self->m_fillRule;
+}
+
+//  writes the data member Qt::FillRule QLottieGFill::m_fillRule
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QLottieGFill10m_fillRule(
+    QLottieGFill *self,
+    Qt::FillRule value) {
+  self->m_fillRule = value;
+}

@@ -8,6 +8,14 @@
     "ritual_ZN17QTextFragmentData10initializeEv": ["nothing", "address"],
     "ritual_ZNK17QTextFragmentData10invalidateEv": ["nothing", "address"],
     "ritual_ZN17QTextFragmentData4freeEv": ["nothing", "address"],
-    "ritual_ZN17QTextFragmentDataD1Ev": ["nothing", "address"]
+    "ritual_ZN17QTextFragmentDataD1Ev": ["nothing", "address"],
+    "ritual_ZN17QTextFragmentDataC1Ev": ["address"],
+    "ritual_ZN17QTextFragmentDataC1ERKS_": ["address", "address"],
+    "ritual_get_17QTextFragmentData14stringPosition": ["int", "address"],
+    "ritual_set_17QTextFragmentData14stringPosition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QTextFragmentData6format": ["int", "address"],
+    "ritual_set_17QTextFragmentData6format": ["nothing", "address", "int"]
   }
 }

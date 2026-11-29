@@ -117,3 +117,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QHashedStringD1Ev(QHashedString *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QHashedString::m_hash
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_13QHashedString6m_hash(QHashedString *self) {
+  return self->m_hash;
+}
+
+//  writes the data member quint32 QHashedString::m_hash
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHashedString6m_hash(QHashedString *self, quint32 value) {
+  self->m_hash = value;
+}

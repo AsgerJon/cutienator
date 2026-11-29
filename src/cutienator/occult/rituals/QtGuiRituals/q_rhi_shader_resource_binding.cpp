@@ -301,3 +301,30 @@ void ritual_ZN25QRhiShaderResourceBindingD1Ev(
     QRhiShaderResourceBinding *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiShaderResourceBinding::QRhiShaderResourceBinding(const
+//      QRhiShaderResourceBinding &other)
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding *ritual_ZN25QRhiShaderResourceBindingC1ERKS_(
+    const QRhiShaderResourceBinding *other) {
+  return new QRhiShaderResourceBinding(*other);
+}
+
+//  reads the data member Data QRhiShaderResourceBinding::d
+extern "C" Q_DECL_EXPORT
+QRhiShaderResourceBinding::Data *ritual_get_25QRhiShaderResourceBinding1d(
+    QRhiShaderResourceBinding *self) {
+  return &self->d;
+}
+
+//  writes the data member Data QRhiShaderResourceBinding::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QRhiShaderResourceBinding1d(
+    QRhiShaderResourceBinding *self,
+    const QRhiShaderResourceBinding::Data *value) {
+  self->d = *value;
+}

@@ -36,6 +36,18 @@
     ],
     "ritual_ZN16QPhysicsMaterial18restitutionChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16QPhysicsMaterial16m_staticFriction": ["float", "address"],
+    "ritual_set_16QPhysicsMaterial16m_staticFriction": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QPhysicsMaterial17m_dynamicFriction": ["float", "address"],
+    "ritual_set_16QPhysicsMaterial17m_dynamicFriction": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QPhysicsMaterial13m_restitution": ["float", "address"],
+    "ritual_set_16QPhysicsMaterial13m_restitution": [
+      "nothing", "address", "float"
     ]
   }
 }

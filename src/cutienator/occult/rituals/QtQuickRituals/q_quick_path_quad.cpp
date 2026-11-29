@@ -160,3 +160,41 @@ void ritual_ZN14QQuickPathQuad23relativeControlYChangedEv(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  reads the data member qreal QQuickPathQuad::_controlX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QQuickPathQuad9_controlX(QQuickPathQuad *self) {
+  return self->_controlX;
+}
+
+//  writes the data member qreal QQuickPathQuad::_controlX
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathQuad9_controlX(
+    QQuickPathQuad *self,
+    qreal value) {
+  self->_controlX = value;
+}
+
+//  reads the data member qreal QQuickPathQuad::_controlY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_14QQuickPathQuad9_controlY(QQuickPathQuad *self) {
+  return self->_controlY;
+}
+
+//  writes the data member qreal QQuickPathQuad::_controlY
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickPathQuad9_controlY(
+    QQuickPathQuad *self,
+    qreal value) {
+  self->_controlY = value;
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

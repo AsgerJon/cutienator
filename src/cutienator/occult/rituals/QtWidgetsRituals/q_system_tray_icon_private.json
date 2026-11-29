@@ -15,6 +15,32 @@
     ],
     "ritual_ZNK22QSystemTrayIconPrivate15addPlatformMenuEP5QMenu": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate4icon": ["address", "address"],
+    "ritual_set_22QSystemTrayIconPrivate4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate7toolTip": ["text", "address"],
+    "ritual_set_22QSystemTrayIconPrivate7toolTip": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate3sys": ["address", "address"],
+    "ritual_set_22QSystemTrayIconPrivate3sys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate7qpa_sys": ["address", "address"],
+    "ritual_set_22QSystemTrayIconPrivate7qpa_sys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate7visible": ["bool", "address"],
+    "ritual_set_22QSystemTrayIconPrivate7visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QSystemTrayIconPrivate11trayWatcher": [
+      "address", "address"
+    ],
+    "ritual_set_22QSystemTrayIconPrivate11trayWatcher": [
+      "nothing", "address", "address"
     ]
   }
 }

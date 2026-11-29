@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -43,6 +45,8 @@ class FalseLiteral(QQmlJS.AST.LeftHandSideExpression):
   Every function of Qt's QQmlJS::AST::FalseLiteral that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::FalseLiteral that Python can read are
+  attributes, 1 in all: 'falseToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +98,33 @@ class FalseLiteral(QQmlJS.AST.LeftHandSideExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::FalseLiteral, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  falseToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @falseToken.GET
+  def _getFalseToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FalseLiteral::falseToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::FalseLiteral. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::FalseLiteral::falseToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12FalseLiteral10falseToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -150,6 +175,22 @@ class FalseLiteral(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @falseToken.SET
+  def _setFalseToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::FalseLiteral::falseToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('falseToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::FalseLiteral::falseToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12FalseLiteral10falseToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

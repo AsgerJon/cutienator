@@ -31,6 +31,16 @@
     ],
     "ritual_drop_Qt3DRender_QShaderGraph__QList_Qt3DRender_QShaderGraph_Statement": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender12QShaderGraphC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender12QShaderGraphC1ERKS0_": ["address", "address"],
+    "ritual_get_10Qt3DRender12QShaderGraph7m_nodes": ["address", "address"],
+    "ritual_set_10Qt3DRender12QShaderGraph7m_nodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph7m_edges": ["address", "address"],
+    "ritual_set_10Qt3DRender12QShaderGraph7m_edges": [
+      "nothing", "address", "address"
     ]
   }
 }

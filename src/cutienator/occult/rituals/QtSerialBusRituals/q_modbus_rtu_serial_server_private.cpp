@@ -142,3 +142,87 @@ QIODevice *ritual_own_ZNK29QModbusRtuSerialServerPrivate6deviceEv(
 }
 
 #endif  // QT_CONFIG(modbus_serialport)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(modbus_serialport)
+#include <QtCore/qbytearray.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  QModbusRtuSerialServerPrivate::QModbusRtuSerialServerPrivate()
+extern "C" Q_DECL_EXPORT
+QModbusRtuSerialServerPrivate *ritual_ZN29QModbusRtuSerialServerPrivateC1Ev() {
+  return new CuteQModbusRtuSerialServerPrivate();
+}
+
+//  reads the data member QByteArray
+//      QModbusRtuSerialServerPrivate::m_requestBuffer
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_29QModbusRtuSerialServerPrivate15m_requestBuffer(
+    QModbusRtuSerialServerPrivate *self) {
+  return &self->m_requestBuffer;
+}
+
+//  writes the data member QByteArray
+//      QModbusRtuSerialServerPrivate::m_requestBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialServerPrivate15m_requestBuffer(
+    QModbusRtuSerialServerPrivate *self,
+    const QByteArray *value) {
+  self->m_requestBuffer = *value;
+}
+
+//  reads the data member bool
+//      QModbusRtuSerialServerPrivate::m_processesBroadcast
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QModbusRtuSerialServerPrivate20m_processesBroadcast(
+    QModbusRtuSerialServerPrivate *self) {
+  return self->m_processesBroadcast;
+}
+
+//  writes the data member bool
+//      QModbusRtuSerialServerPrivate::m_processesBroadcast
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialServerPrivate20m_processesBroadcast(
+    QModbusRtuSerialServerPrivate *self,
+    bool value) {
+  self->m_processesBroadcast = value;
+}
+
+//  reads the data member QSerialPort *
+//      QModbusRtuSerialServerPrivate::m_serialPort
+extern "C" Q_DECL_EXPORT
+QSerialPort *ritual_get_29QModbusRtuSerialServerPrivate12m_serialPort(
+    QModbusRtuSerialServerPrivate *self) {
+  return self->m_serialPort;
+}
+
+//  writes the data member QSerialPort *
+//      QModbusRtuSerialServerPrivate::m_serialPort
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialServerPrivate12m_serialPort(
+    QModbusRtuSerialServerPrivate *self,
+    QSerialPort *value) {
+  self->m_serialPort = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QModbusRtuSerialServerPrivate::m_interFrameTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_29QModbusRtuSerialServerPrivate17m_interFrameTimer(
+    QModbusRtuSerialServerPrivate *self) {
+  return &self->m_interFrameTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QModbusRtuSerialServerPrivate::m_interFrameTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QModbusRtuSerialServerPrivate17m_interFrameTimer(
+    QModbusRtuSerialServerPrivate *self,
+    const QElapsedTimer *value) {
+  self->m_interFrameTimer = *value;
+}
+
+#endif  // QT_CONFIG(modbus_serialport)

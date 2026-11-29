@@ -588,3 +588,174 @@ void ritual_own_ZN27QQuickFileDialogImplPrivate11handleClickEP20QQuickAbstractBu
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl QQuickFileDialogImplPrivate::currentFolder
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_27QQuickFileDialogImplPrivate13currentFolder(
+    QQuickFileDialogImplPrivate *self) {
+  return &self->currentFolder;
+}
+
+//  writes the data member QUrl QQuickFileDialogImplPrivate::currentFolder
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate13currentFolder(
+    QQuickFileDialogImplPrivate *self,
+    const QUrl *value) {
+  self->currentFolder = *value;
+}
+
+//  reads the data member QUrl QQuickFileDialogImplPrivate::selectedFile
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_27QQuickFileDialogImplPrivate12selectedFile(
+    QQuickFileDialogImplPrivate *self) {
+  return &self->selectedFile;
+}
+
+//  writes the data member QUrl QQuickFileDialogImplPrivate::selectedFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate12selectedFile(
+    QQuickFileDialogImplPrivate *self,
+    const QUrl *value) {
+  self->selectedFile = *value;
+}
+
+//  reads the data member QQuickAbstractButton *
+//      QQuickFileDialogImplPrivate::lastButtonClicked
+extern "C" Q_DECL_EXPORT
+QQuickAbstractButton *ritual_get_27QQuickFileDialogImplPrivate17lastButtonClicked(
+    QQuickFileDialogImplPrivate *self) {
+  return self->lastButtonClicked;
+}
+
+//  writes the data member QQuickAbstractButton *
+//      QQuickFileDialogImplPrivate::lastButtonClicked
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate17lastButtonClicked(
+    QQuickFileDialogImplPrivate *self,
+    QQuickAbstractButton *value) {
+  self->lastButtonClicked = value;
+}
+
+//  reads the data member QStringList
+//      QQuickFileDialogImplPrivate::nameFilters
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_27QQuickFileDialogImplPrivate11nameFilters(
+    QQuickFileDialogImplPrivate *self) {
+  return &self->nameFilters;
+}
+
+//  writes the data member QStringList
+//      QQuickFileDialogImplPrivate::nameFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate11nameFilters(
+    QQuickFileDialogImplPrivate *self,
+    const QList<QString> *value) {
+  self->nameFilters = *value;
+}
+
+//  reads the data member QQuickFileNameFilter *
+//      QQuickFileDialogImplPrivate::selectedNameFilter
+extern "C" Q_DECL_EXPORT
+QQuickFileNameFilter *ritual_get_27QQuickFileDialogImplPrivate18selectedNameFilter(
+    QQuickFileDialogImplPrivate *self) {
+  return self->selectedNameFilter;
+}
+
+//  writes the data member QQuickFileNameFilter *
+//      QQuickFileDialogImplPrivate::selectedNameFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate18selectedNameFilter(
+    QQuickFileDialogImplPrivate *self,
+    QQuickFileNameFilter *value) {
+  self->selectedNameFilter = value;
+}
+
+//  reads the data member QString QQuickFileDialogImplPrivate::acceptLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickFileDialogImplPrivate11acceptLabel(
+    QQuickFileDialogImplPrivate *self) {
+  return new QString(self->acceptLabel);
+}
+
+//  writes the data member QString QQuickFileDialogImplPrivate::acceptLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate11acceptLabel(
+    QQuickFileDialogImplPrivate *self,
+    const QString *value) {
+  self->acceptLabel = *value;
+}
+
+//  reads the data member QString QQuickFileDialogImplPrivate::rejectLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QQuickFileDialogImplPrivate11rejectLabel(
+    QQuickFileDialogImplPrivate *self) {
+  return new QString(self->rejectLabel);
+}
+
+//  writes the data member QString QQuickFileDialogImplPrivate::rejectLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate11rejectLabel(
+    QQuickFileDialogImplPrivate *self,
+    const QString *value) {
+  self->rejectLabel = *value;
+}
+
+//  reads the data member bool
+//      QQuickFileDialogImplPrivate::setCurrentIndexToInitiallySelectedFile
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickFileDialogImplPrivate38setCurrentIndexToInitiallySelectedFile(
+    QQuickFileDialogImplPrivate *self) {
+  return self->setCurrentIndexToInitiallySelectedFile;
+}
+
+//  writes the data member bool
+//      QQuickFileDialogImplPrivate::setCurrentIndexToInitiallySelectedFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate38setCurrentIndexToInitiallySelectedFile(
+    QQuickFileDialogImplPrivate *self,
+    bool value) {
+  self->setCurrentIndexToInitiallySelectedFile = value;
+}
+
+//  reads the data member QFileInfoList
+//      QQuickFileDialogImplPrivate::cachedFileList
+extern "C" Q_DECL_EXPORT
+QList<QFileInfo> *ritual_get_27QQuickFileDialogImplPrivate14cachedFileList(
+    QQuickFileDialogImplPrivate *self) {
+  return &self->cachedFileList;
+}
+
+//  writes the data member QFileInfoList
+//      QQuickFileDialogImplPrivate::cachedFileList
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate14cachedFileList(
+    QQuickFileDialogImplPrivate *self,
+    const QList<QFileInfo> *value) {
+  self->cachedFileList = *value;
+}
+
+//  reads the data member int
+//      QQuickFileDialogImplPrivate::pendingCurrentIndexToSet
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet(
+    QQuickFileDialogImplPrivate *self) {
+  return self->pendingCurrentIndexToSet;
+}
+
+//  writes the data member int
+//      QQuickFileDialogImplPrivate::pendingCurrentIndexToSet
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickFileDialogImplPrivate24pendingCurrentIndexToSet(
+    QQuickFileDialogImplPrivate *self,
+    int value) {
+  self->pendingCurrentIndexToSet = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

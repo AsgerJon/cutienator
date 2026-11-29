@@ -28,6 +28,24 @@
     ],
     "ritual_own_ZN18qdesigner_internal15TabOrderCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal15TabOrderCommand12m_widgetItem": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal15TabOrderCommand12m_widgetItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal15TabOrderCommand13m_oldTabOrder": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal15TabOrderCommand13m_oldTabOrder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal15TabOrderCommand13m_newTabOrder": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal15TabOrderCommand13m_newTabOrder": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -32,6 +32,36 @@
     ],
     "ritual_ZN3QV419ExecutableAllocator10Allocation13mergePreviousEPS0_": [
       "bool", "address", "address"
+    ],
+    "ritual_get_3QV419ExecutableAllocator10Allocation4addr": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator10Allocation4addr": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_3QV419ExecutableAllocator10Allocation4size": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator10Allocation4size": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV419ExecutableAllocator10Allocation4free": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator10Allocation4free": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_3QV419ExecutableAllocator10Allocation4next": [
+      "address", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator10Allocation4next": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV419ExecutableAllocator10Allocation4prev": [
+      "address", "address"
+    ],
+    "ritual_set_3QV419ExecutableAllocator10Allocation4prev": [
+      "nothing", "address", "address"
     ]
   }
 }

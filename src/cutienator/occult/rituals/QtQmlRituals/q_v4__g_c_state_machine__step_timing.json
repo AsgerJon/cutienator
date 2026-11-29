@@ -5,6 +5,22 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV414GCStateMachine10StepTimingD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV414GCStateMachine10StepTimingD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV414GCStateMachine10StepTimingC1Ev": ["address"],
+    "ritual_ZN3QV414GCStateMachine10StepTimingC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV414GCStateMachine10StepTiming11rolling_sum": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV414GCStateMachine10StepTiming11rolling_sum": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_3QV414GCStateMachine10StepTiming5count": [
+      "long long", "address"
+    ],
+    "ritual_set_3QV414GCStateMachine10StepTiming5count": [
+      "nothing", "address", "long long"
+    ]
   }
 }

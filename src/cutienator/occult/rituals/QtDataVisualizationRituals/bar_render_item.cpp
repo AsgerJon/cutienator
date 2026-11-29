@@ -125,3 +125,47 @@ extern "C" Q_DECL_EXPORT
 GLfloat ritual_ZNK13BarRenderItem6heightEv(const BarRenderItem *self) {
   return self->height();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float BarRenderItem::m_value
+extern "C" Q_DECL_EXPORT
+float ritual_get_13BarRenderItem7m_value(BarRenderItem *self) {
+  return self->m_value;
+}
+
+//  writes the data member float BarRenderItem::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarRenderItem7m_value(BarRenderItem *self, float value) {
+  self->m_value = value;
+}
+
+//  reads the data member QPoint BarRenderItem::m_position
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_13BarRenderItem10m_position(BarRenderItem *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QPoint BarRenderItem::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarRenderItem10m_position(
+    BarRenderItem *self,
+    const QPoint *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member GLfloat BarRenderItem::m_height
+extern "C" Q_DECL_EXPORT
+GLfloat ritual_get_13BarRenderItem8m_height(BarRenderItem *self) {
+  return self->m_height;
+}
+
+//  writes the data member GLfloat BarRenderItem::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_13BarRenderItem8m_height(
+    BarRenderItem *self,
+    GLfloat value) {
+  self->m_height = value;
+}

@@ -67,3 +67,71 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlJSDocumentEdit(QList<QQmlJSDocumentEdit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qqmljssourcelocation_p.h>
+
+//  QQmlJSDocumentEdit::QQmlJSDocumentEdit()
+extern "C" Q_DECL_EXPORT
+QQmlJSDocumentEdit *ritual_ZN18QQmlJSDocumentEditC1Ev() {
+  return new QQmlJSDocumentEdit();
+}
+
+//  QQmlJSDocumentEdit::QQmlJSDocumentEdit(const QQmlJSDocumentEdit &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSDocumentEdit *ritual_ZN18QQmlJSDocumentEditC1ERKS_(
+    const QQmlJSDocumentEdit *other) {
+  return new QQmlJSDocumentEdit(*other);
+}
+
+//  reads the data member QString QQmlJSDocumentEdit::m_filename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSDocumentEdit10m_filename(
+    QQmlJSDocumentEdit *self) {
+  return new QString(self->m_filename);
+}
+
+//  writes the data member QString QQmlJSDocumentEdit::m_filename
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSDocumentEdit10m_filename(
+    QQmlJSDocumentEdit *self,
+    const QString *value) {
+  self->m_filename = *value;
+}
+
+//  reads the data member QQmlJS::SourceLocation
+//      QQmlJSDocumentEdit::m_location
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_18QQmlJSDocumentEdit10m_location(
+    QQmlJSDocumentEdit *self) {
+  return &self->m_location;
+}
+
+//  writes the data member QQmlJS::SourceLocation
+//      QQmlJSDocumentEdit::m_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSDocumentEdit10m_location(
+    QQmlJSDocumentEdit *self,
+    const QQmlJS::SourceLocation *value) {
+  self->m_location = *value;
+}
+
+//  reads the data member QString QQmlJSDocumentEdit::m_replacement
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQmlJSDocumentEdit13m_replacement(
+    QQmlJSDocumentEdit *self) {
+  return new QString(self->m_replacement);
+}
+
+//  writes the data member QString QQmlJSDocumentEdit::m_replacement
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQmlJSDocumentEdit13m_replacement(
+    QQmlJSDocumentEdit *self,
+    const QString *value) {
+  self->m_replacement = *value;
+}

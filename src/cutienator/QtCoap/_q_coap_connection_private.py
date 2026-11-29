@@ -15,17 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
-from . import QtCoap
+from . import QtCoap, QCoapConnection
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QByteArray
-  from . import QCoapConnection
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -46,7 +47,10 @@ class QCoapConnectionPrivate(QObjectPrivate):
 
   Every function of Qt's QCoapConnectionPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'sendRequest', 'q_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QCoapConnectionPrivate that Python can read are attributes, 4 in all:
+  'securityConfiguration', 'securityMode', 'state', 'udpNetworkInterface';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +97,15 @@ class QCoapConnectionPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapConnectionPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  securityConfiguration = Field()
+  securityMode = Field()
+  state = Field()
+  udpNetworkInterface = Field()
 
   #  Virtual Variables
 
@@ -100,9 +113,133 @@ class QCoapConnectionPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @securityConfiguration.GET
+  def _getSecurityConfiguration(self) -> QCoapSecurityConfiguration:
+    """
+    Reads Qt's data member 'QCoapSecurityConfiguration
+    QCoapConnectionPrivate::securityConfiguration' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCoapConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCoapSecurityConfiguration
+    #      QCoapConnectionPrivate::securityConfiguration
+    address = self.uglySide.call(
+        'ritual_get_22QCoapConnectionPrivate21securityConfiguration',
+    )
+    from . import QCoapSecurityConfiguration
+    return QCoapSecurityConfiguration._cuteInside(address, self)
+
+  @securityMode.GET
+  def _getSecurityMode(self) -> QtCoap.SecurityMode:
+    """
+    Reads Qt's data member 'QtCoap::SecurityMode
+    QCoapConnectionPrivate::securityMode'.
+    """
+    #  reads the data member QtCoap::SecurityMode
+    #      QCoapConnectionPrivate::securityMode
+    return QtCoap.SecurityMode(self.uglySide.call(
+        'ritual_get_22QCoapConnectionPrivate12securityMode',
+    ))
+
+  @state.GET
+  def _getState(self) -> QCoapConnection.ConnectionState:
+    """
+    Reads Qt's data member 'QCoapConnection::ConnectionState
+    QCoapConnectionPrivate::state'.
+    """
+    #  reads the data member QCoapConnection::ConnectionState
+    #      QCoapConnectionPrivate::state
+    return QCoapConnection.ConnectionState(self.uglySide.call(
+        'ritual_get_22QCoapConnectionPrivate5state',
+    ))
+
+  @udpNetworkInterface.GET
+  def _getUdpNetworkInterface(self) -> QNetworkInterface:
+    """
+    Reads Qt's data member 'QNetworkInterface
+    QCoapConnectionPrivate::udpNetworkInterface' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QCoapConnectionPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNetworkInterface
+    #      QCoapConnectionPrivate::udpNetworkInterface
+    address = self.uglySide.call(
+        'ritual_get_22QCoapConnectionPrivate19udpNetworkInterface',
+    )
+    from ..QtNetwork import QNetworkInterface
+    return QNetworkInterface._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @securityConfiguration.SET
+  def _setSecurityConfiguration(
+      self,
+      value: QCoapSecurityConfiguration,
+  ) -> None:
+    """
+    Writes Qt's data member 'QCoapSecurityConfiguration
+    QCoapConnectionPrivate::securityConfiguration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QCoapSecurityConfiguration
+    if not isinstance(value, QCoapSecurityConfiguration):
+      raise TypeException(
+          'securityConfiguration', value, QCoapSecurityConfiguration)
+    #  writes the data member QCoapSecurityConfiguration
+    #      QCoapConnectionPrivate::securityConfiguration
+    self.uglySide.call(
+        'ritual_set_22QCoapConnectionPrivate21securityConfiguration',
+        self._valueOf(value),
+    )
+
+  @securityMode.SET
+  def _setSecurityMode(self, value: QtCoap.SecurityMode) -> None:
+    """
+    Writes Qt's data member 'QtCoap::SecurityMode
+    QCoapConnectionPrivate::securityMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtCoap.SecurityMode):
+      raise TypeException('securityMode', value, QtCoap.SecurityMode)
+    #  writes the data member QtCoap::SecurityMode
+    #      QCoapConnectionPrivate::securityMode
+    self.uglySide.call(
+        'ritual_set_22QCoapConnectionPrivate12securityMode', value.value,
+    )
+
+  @state.SET
+  def _setState(self, value: QCoapConnection.ConnectionState) -> None:
+    """
+    Writes Qt's data member 'QCoapConnection::ConnectionState
+    QCoapConnectionPrivate::state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QCoapConnection.ConnectionState):
+      raise TypeException('state', value, QCoapConnection.ConnectionState)
+    #  writes the data member QCoapConnection::ConnectionState
+    #      QCoapConnectionPrivate::state
+    self.uglySide.call(
+        'ritual_set_22QCoapConnectionPrivate5state', value.value,
+    )
+
+  @udpNetworkInterface.SET
+  def _setUdpNetworkInterface(self, value: QNetworkInterface) -> None:
+    """
+    Writes Qt's data member 'QNetworkInterface
+    QCoapConnectionPrivate::udpNetworkInterface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QNetworkInterface
+    if not isinstance(value, QNetworkInterface):
+      raise TypeException('udpNetworkInterface', value, QNetworkInterface)
+    #  writes the data member QNetworkInterface
+    #      QCoapConnectionPrivate::udpNetworkInterface
+    self.uglySide.call(
+        'ritual_set_22QCoapConnectionPrivate19udpNetworkInterface',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,5 +348,4 @@ class QCoapConnectionPrivate(QObjectPrivate):
     address = self.uglySide.call(
         'ritual_ZN22QCoapConnectionPrivate6q_funcEv',
     )
-    from . import QCoapConnection
     return QCoapConnection._cuteAt(address)

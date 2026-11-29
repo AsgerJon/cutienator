@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class Parameter(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class Parameter(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::CompiledData::Parameter yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::CompiledData::Parameter yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::Parameter that Python can read are attributes, 1 in all:
+  'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,6 +85,12 @@ class Parameter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::Parameter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
@@ -84,9 +98,39 @@ class Parameter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> QV4.CompiledData.ParameterType:
+    """
+    Reads Qt's data member 'QV4::CompiledData::ParameterType
+    QV4::CompiledData::Parameter::type' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::CompiledData::Parameter. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member ParameterType QV4::CompiledData::Parameter::type
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData9Parameter4type',
+    )
+    return QV4.CompiledData.ParameterType._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QV4.CompiledData.ParameterType) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::ParameterType
+    QV4::CompiledData::Parameter::type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.ParameterType):
+      raise TypeException('type', value, QV4.CompiledData.ParameterType)
+    #  writes the data member ParameterType
+    #      QV4::CompiledData::Parameter::type
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData9Parameter4type', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,9 +140,60 @@ class Parameter(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Parameter:
+    """
+    Gives a new QV4::CompiledData::Parameter made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Parameter of its own, which Python owns, holding
+    what this one holds.
+    """
+    return Parameter(self)
+
+  def __deepcopy__(self, memo: dict) -> Parameter:
+    """As '__copy__': C++ copies a QV4::CompiledData::Parameter whole."""
+    return Parameter(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::Parameter::Parameter()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-parameter.html#Parameter
+    """
+    #  QV4::CompiledData::Parameter::Parameter()
+    self._noteCreation(Parameter, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData9ParameterC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Parameter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::Parameter::Parameter(const
+    QV4::CompiledData::Parameter &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-parameter.html#Parameter
+
+    Parameters
+    ----------
+
+    other : Parameter
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Parameter,
+      which stays Python's own.
+    """
+    #  QV4::CompiledData::Parameter::Parameter(const
+    #      QV4::CompiledData::Parameter &other)
+    self._noteCreation(Parameter, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData9ParameterC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

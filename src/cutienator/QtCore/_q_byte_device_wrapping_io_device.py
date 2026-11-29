@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QIODevice
 
@@ -43,7 +45,9 @@ class QByteDeviceWrappingIoDevice(QIODevice):
   Every function of Qt's QByteDeviceWrappingIoDevice that has a ritual and
   that Python can call so far, 6 names in all: 'metaObject', 'isSequential',
   'atEnd', 'reset', 'size', 'writeData'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QByteDeviceWrappingIoDevice that Python can read are
+  attributes, 1 in all: 'byteDevice'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +59,8 @@ class QByteDeviceWrappingIoDevice(QIODevice):
   - Qt's 'QByteDeviceWrappingIoDevice::~QByteDeviceWrappingIoDevice()': the
     destructor: Python never removes a C++ QByteDeviceWrappingIoDevice.
   - Qt's 'qint64 QByteDeviceWrappingIoDevice::readData(char *data, qint64
-    maxSize)': names 'char', which has no cute class yet.
+    maxSize)': takes the address of numbers Qt writes, 'char', and Python
+    cannot know how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -104,12 +109,32 @@ class QByteDeviceWrappingIoDevice(QIODevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QByteDeviceWrappingIoDevice, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  byteDevice = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @byteDevice.GET
+  def _getByteDevice(self) -> Optional[QNonContiguousByteDevice]:
+    """
+    Reads Qt's data member 'QNonContiguousByteDevice *
+    QByteDeviceWrappingIoDevice::byteDevice'.
+    """
+    #  reads the data member QNonContiguousByteDevice *
+    #      QByteDeviceWrappingIoDevice::byteDevice
+    address = self.uglySide.call(
+        'ritual_get_27QByteDeviceWrappingIoDevice10byteDevice',
+    )
+    from . import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -176,6 +201,24 @@ class QByteDeviceWrappingIoDevice(QIODevice):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @byteDevice.SET
+  def _setByteDevice(self, value: QNonContiguousByteDevice) -> None:
+    """
+    Writes Qt's data member 'QNonContiguousByteDevice *
+    QByteDeviceWrappingIoDevice::byteDevice'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNonContiguousByteDevice
+    if not isinstance(value, (QNonContiguousByteDevice, NoneType)):
+      raise TypeException(
+          'byteDevice', value, QNonContiguousByteDevice, NoneType)
+    #  writes the data member QNonContiguousByteDevice *
+    #      QByteDeviceWrappingIoDevice::byteDevice
+    self.uglySide.call(
+        'ritual_set_27QByteDeviceWrappingIoDevice10byteDevice',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -239,9 +282,8 @@ class QByteDeviceWrappingIoDevice(QIODevice):
       ritual = 'ritual_own_ZN27QByteDeviceWrappingIoDevice5resetEv'
     return self.uglySide.call(ritual)
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QByteDeviceWrappingIoDevice::writeData(const char
     *data, qint64 maxSize)'.
@@ -252,15 +294,13 @@ class QByteDeviceWrappingIoDevice(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QByteDeviceWrappingIoDevice::writeData(const char *data, qint64
     #      maxSize)
     return self.uglySide.call(
         'ritual_ZN27QByteDeviceWrappingIoDevice9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        data, len(data),
     )

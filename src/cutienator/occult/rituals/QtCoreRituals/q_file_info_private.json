@@ -21,6 +21,33 @@
     "ritual_ZNK16QFileInfoPrivate13setCachedFlagEj": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN16QFileInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QFileInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_16QFileInfoPrivate9fileEntry": ["address", "address"],
+    "ritual_set_16QFileInfoPrivate9fileEntry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QFileInfoPrivate8metaData": ["address", "address"],
+    "ritual_set_16QFileInfoPrivate8metaData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QFileInfoPrivate11cachedFlags": ["unsigned int", "address"],
+    "ritual_set_16QFileInfoPrivate11cachedFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QFileInfoPrivate20isDefaultConstructed": [
+      "bool", "address"
+    ],
+    "ritual_get_16QFileInfoPrivate13cache_enabled": ["bool", "address"],
+    "ritual_set_16QFileInfoPrivate13cache_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QFileInfoPrivate9fileFlags": ["unsigned int", "address"],
+    "ritual_set_16QFileInfoPrivate9fileFlags": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QFileInfoPrivate8fileSize": ["long long", "address"],
+    "ritual_set_16QFileInfoPrivate8fileSize": [
+      "nothing", "address", "long long"
+    ]
   }
 }

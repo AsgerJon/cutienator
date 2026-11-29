@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -42,7 +43,7 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   'debuggerServices', 'inspectorServices', 'profilerServices',
   'nativeDebuggerServices', 'setServices', 'startTcpDebugServer',
   'connectToLocalDebugger', 'startDebugConnector'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -345,6 +346,18 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlDebuggingEnabler:
+    """
+    Gives a new QQmlDebuggingEnabler made by Qt's copy constructor: a C++
+    QQmlDebuggingEnabler of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlDebuggingEnabler(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlDebuggingEnabler:
+    """As '__copy__': C++ copies a QQmlDebuggingEnabler whole."""
+    return QQmlDebuggingEnabler(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -369,6 +382,29 @@ class QQmlDebuggingEnabler(CuteMixin, metaclass=MetaCute):
     #  QQmlDebuggingEnabler::QQmlDebuggingEnabler(bool printWarning)
     self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.call(
         'ritual_ZN20QQmlDebuggingEnablerC1Eb', printWarning,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlDebuggingEnabler) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlDebuggingEnabler::QQmlDebuggingEnabler(const QQmlDebuggingEnabler
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebuggingenabler.html#QQmlDebuggingEnabler
+
+    Parameters
+    ----------
+
+    other : QQmlDebuggingEnabler
+      Passed on as a value: Qt reads the C++ QQmlDebuggingEnabler, which
+      stays Python's own.
+    """
+    #  QQmlDebuggingEnabler::QQmlDebuggingEnabler(const QQmlDebuggingEnabler
+    #      &other)
+    self._noteCreation(QQmlDebuggingEnabler, lambda: Rituals.call(
+        'ritual_ZN20QQmlDebuggingEnablerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

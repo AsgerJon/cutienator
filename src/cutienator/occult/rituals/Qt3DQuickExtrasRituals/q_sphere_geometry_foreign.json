@@ -8,6 +8,8 @@
     "ritual_ZN22QSphereGeometryForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QSphereGeometryForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QSphereGeometryForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QSphereGeometryForeignC1Ev": ["address"],
+    "ritual_ZN22QSphereGeometryForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -817,3 +817,24 @@ bool ritual_take_qdesigner_internal_QSimpleResource(
     void *call) {
   return static_cast<Cuteqdesigner_internal_QSimpleResource *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QSimpleResource::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal15QSimpleResource6m_core(
+    qdesigner_internal::QSimpleResource *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::QSimpleResource::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal15QSimpleResource6m_core(
+    qdesigner_internal::QSimpleResource *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}

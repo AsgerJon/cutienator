@@ -13,16 +13,20 @@ QOpenGL2PaintEngineExPrivate binding of the Qt C++
 #  have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtGui import QPaintEngineExPrivate
+from ..QtCore import QList
+from ..QtGui import QFontEngine, QPaintEngineExPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
 
   from ..QtCore import QRect
   from ..QtGui import QBrush, QVectorPath
@@ -36,6 +40,10 @@ else:
   QOpenGLRect = WAIT['QOpenGLRect']
   QRect = WAIT['QRect']
   QVectorPath = WAIT['QVectorPath']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
@@ -51,14 +59,25 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   -----------
 
   Every function of Qt's QOpenGL2PaintEngineExPrivate that has a ritual and
-  that Python can call so far, 18 names in all: 'updateMatrix',
+  that Python can call so far, 19 names in all: 'updateMatrix',
   'updateCompositionMode', 'activateTextureUnit', 'resetGLState',
-  'drawVertexArrays', 'composite', 'fillStencilWithVertexArray', 'setBrush',
-  'useSimpleShader', 'clearClip', 'writeClip', 'resetClipIfNeeded',
-  'updateClipScissorTest', 'setScissor', 'regenerateClip',
-  'systemStateChanged', 'setVertexAttribArrayEnabled', 'syncGlState'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'uploadData', 'drawVertexArrays', 'composite',
+  'fillStencilWithVertexArray', 'setBrush', 'useSimpleShader', 'clearClip',
+  'writeClip', 'resetClipIfNeeded', 'updateClipScissorTest', 'setScissor',
+  'regenerateClip', 'systemStateChanged', 'setVertexAttribArrayEnabled',
+  'syncGlState'. None can be made from Python: one comes out of a function of
+  another class that gives one back. The data members of Qt's
+  QOpenGL2PaintEngineExPrivate that Python can read are attributes, 33 in
+  all: 'funcs', 'shaderManager', 'device', 'width', 'height',
+  'glyphCacheFormat', 'matrixDirty', 'compositionModeDirty',
+  'brushTextureDirty', 'brushUniformsDirty', 'opacityUniformDirty',
+  'matrixUniformDirty', 'stencilClean', 'useSystemClip',
+  'dirtyStencilRegion', 'currentScissorBounds', 'maxClip', 'currentBrush',
+  'noBrush', 'currentBrushImage', 'elementIndices', 'elementIndicesVBOId',
+  'snapToPixelGrid', 'nativePaintingActive', 'inverseScale',
+  'lastTextureUnitUsed', 'lastTextureUsed', 'vertexBuffer', 'texCoordBuffer',
+  'opacityBuffer', 'indexBuffer', 'needsSync', 'multisamplingAlwaysEnabled';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,19 +91,9 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     no cute class yet.
   - Qt's 'QOpenGL2PaintEngineExPrivate::~QOpenGL2PaintEngineExPrivate()': the
     destructor: Python never removes a C++ QOpenGL2PaintEngineExPrivate.
-  - Qt's 'void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int
-    arrayIndex, const GLfloat *data, GLuint count)': names 'GLfloat', which
-    has no cute class yet.
   - Qt's 'bool QOpenGL2PaintEngineExPrivate::uploadIndexData(const void
     *data, GLenum indexValueType, GLuint count)': names 'void', which has no
     cute class yet.
-  - Qt's 'void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float
-    *data, int *stops, int stopCount, GLenum primitive)': names 'float',
-    which has no cute class yet.
-  - Qt's 'void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const
-    float *data, int count, int *stops, int stopCount, const QOpenGLRect
-    &bounds, StencilFillMode mode)': names 'float', which has no cute class
-    yet.
   - Qt's 'void QOpenGL2PaintEngineExPrivate::transferMode(EngineMode
     newMode)': names the enum 'EngineMode', whose class cannot be named here.
   - Qt's 'GLuint QOpenGL2PaintEngineExPrivate::location(const
@@ -97,13 +106,19 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   - Qt's 'QOpenGL2PaintEngineExPrivate
     *QOpenGL2PaintEngineExPrivate::getData(QOpenGL2PaintEngineEx *engine)':
     names 'QOpenGL2PaintEngineEx', which has no cute class yet.
+  - Qt's 'reads the data member QOpenGL2PaintEngineEx *
+    QOpenGL2PaintEngineExPrivate::q': gives 'QOpenGL2PaintEngineEx', which
+    has no cute class yet.
+  - Qt's 'reads the data member EngineMode
+    QOpenGL2PaintEngineExPrivate::mode': gives the enum 'EngineMode', whose
+    class cannot be named here.
 
   What has no ritual
   ------------------
 
-  12 of the 42 functions Qt declares: 6 Qt's library has no name for it, and
+  13 of the 43 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file; 3 leans on
-  'QOpenGL2PaintEngineExPrivate; 2 a template; 1 cannot be called and cannot
+  'QOpenGL2PaintEngineExPrivate; 2 a template; 2 cannot be called and cannot
   be called through the meta-object and cannot be copied.
 
   What to expect
@@ -122,8 +137,8 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
     'drawPixmapFragments', 'drawTexture', 'fill', 'getData', 'location',
     'prepareForCachedGlyphDraw', 'prepareForDraw', 'shaderManagerForEngine',
     'stroke', 'transferMode', 'updateBrushTexture', 'updateBrushUniforms',
-    'updateTexture', 'uploadData', 'uploadIndexData', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'updateTexture', 'uploadIndexData', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QOpenGL2PaintEngineExPrivate, each a class in
@@ -171,6 +186,44 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGL2PaintEngineExPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  funcs = Field()
+  shaderManager = Field()
+  device = Field()
+  width = Field()
+  height = Field()
+  glyphCacheFormat = Field()
+  matrixDirty = Field()
+  compositionModeDirty = Field()
+  brushTextureDirty = Field()
+  brushUniformsDirty = Field()
+  opacityUniformDirty = Field()
+  matrixUniformDirty = Field()
+  stencilClean = Field()
+  useSystemClip = Field()
+  dirtyStencilRegion = Field()
+  currentScissorBounds = Field()
+  maxClip = Field()
+  currentBrush = Field()
+  noBrush = Field()
+  currentBrushImage = Field()
+  elementIndices = Field()
+  elementIndicesVBOId = Field()
+  snapToPixelGrid = Field()
+  nativePaintingActive = Field()
+  inverseScale = Field()
+  lastTextureUnitUsed = Field()
+  lastTextureUsed = Field()
+  vertexBuffer = Field()
+  texCoordBuffer = Field()
+  opacityBuffer = Field()
+  indexBuffer = Field()
+  needsSync = Field()
+  multisamplingAlwaysEnabled = Field()
 
   #  Virtual Variables
 
@@ -178,9 +231,953 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @funcs.GET
+  def _getFuncs(self) -> QOpenGLExtensions:
+    """
+    Reads Qt's data member 'QOpenGLExtensions
+    QOpenGL2PaintEngineExPrivate::funcs' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QOpenGLExtensions
+    #      QOpenGL2PaintEngineExPrivate::funcs
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate5funcs',
+    )
+    from ..QtGui import QOpenGLExtensions
+    return QOpenGLExtensions._cuteInside(address, self)
+
+  @shaderManager.GET
+  def _getShaderManager(self) -> Optional[QOpenGLEngineShaderManager]:
+    """
+    Reads Qt's data member 'QOpenGLEngineShaderManager *
+    QOpenGL2PaintEngineExPrivate::shaderManager'.
+    """
+    #  reads the data member QOpenGLEngineShaderManager *
+    #      QOpenGL2PaintEngineExPrivate::shaderManager
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate13shaderManager',
+    )
+    from . import QOpenGLEngineShaderManager
+    return QOpenGLEngineShaderManager._cuteAt(address)
+
+  @device.GET
+  def _getDevice(self) -> Optional[QOpenGLPaintDevice]:
+    """
+    Reads Qt's data member 'QOpenGLPaintDevice *
+    QOpenGL2PaintEngineExPrivate::device'.
+    """
+    #  reads the data member QOpenGLPaintDevice *
+    #      QOpenGL2PaintEngineExPrivate::device
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate6device',
+    )
+    from . import QOpenGLPaintDevice
+    return QOpenGLPaintDevice._cuteAt(address)
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGL2PaintEngineExPrivate::width'.
+    """
+    #  reads the data member int QOpenGL2PaintEngineExPrivate::width
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate5width',
+    )
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QOpenGL2PaintEngineExPrivate::height'.
+    """
+    #  reads the data member int QOpenGL2PaintEngineExPrivate::height
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate6height',
+    )
+
+  @glyphCacheFormat.GET
+  def _getGlyphCacheFormat(self) -> QFontEngine.GlyphFormat:
+    """
+    Reads Qt's data member 'QFontEngine::GlyphFormat
+    QOpenGL2PaintEngineExPrivate::glyphCacheFormat'.
+    """
+    #  reads the data member QFontEngine::GlyphFormat
+    #      QOpenGL2PaintEngineExPrivate::glyphCacheFormat
+    return QFontEngine.GlyphFormat(self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate16glyphCacheFormat',
+    ))
+
+  @matrixDirty.GET
+  def _getMatrixDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGL2PaintEngineExPrivate::matrixDirty'.
+    """
+    #  reads the data member bool QOpenGL2PaintEngineExPrivate::matrixDirty
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate11matrixDirty',
+    )
+
+  @compositionModeDirty.GET
+  def _getCompositionModeDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::compositionModeDirty'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::compositionModeDirty
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate20compositionModeDirty',
+    )
+
+  @brushTextureDirty.GET
+  def _getBrushTextureDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::brushTextureDirty'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::brushTextureDirty
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate17brushTextureDirty',
+    )
+
+  @brushUniformsDirty.GET
+  def _getBrushUniformsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::brushUniformsDirty'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::brushUniformsDirty
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate18brushUniformsDirty',
+    )
+
+  @opacityUniformDirty.GET
+  def _getOpacityUniformDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::opacityUniformDirty'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::opacityUniformDirty
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate19opacityUniformDirty',
+    )
+
+  @matrixUniformDirty.GET
+  def _getMatrixUniformDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::matrixUniformDirty'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::matrixUniformDirty
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate18matrixUniformDirty',
+    )
+
+  @stencilClean.GET
+  def _getStencilClean(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGL2PaintEngineExPrivate::stencilClean'.
+    """
+    #  reads the data member bool QOpenGL2PaintEngineExPrivate::stencilClean
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate12stencilClean',
+    )
+
+  @useSystemClip.GET
+  def _getUseSystemClip(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::useSystemClip'.
+    """
+    #  reads the data member bool QOpenGL2PaintEngineExPrivate::useSystemClip
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate13useSystemClip',
+    )
+
+  @dirtyStencilRegion.GET
+  def _getDirtyStencilRegion(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion
+    QOpenGL2PaintEngineExPrivate::dirtyStencilRegion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRegion
+    #      QOpenGL2PaintEngineExPrivate::dirtyStencilRegion
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate18dirtyStencilRegion',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @currentScissorBounds.GET
+  def _getCurrentScissorBounds(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QOpenGL2PaintEngineExPrivate::currentScissorBounds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect
+    #      QOpenGL2PaintEngineExPrivate::currentScissorBounds
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate20currentScissorBounds',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @maxClip.GET
+  def _getMaxClip(self) -> int:
+    """
+    Reads Qt's data member 'uint QOpenGL2PaintEngineExPrivate::maxClip'.
+    """
+    #  reads the data member uint QOpenGL2PaintEngineExPrivate::maxClip
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate7maxClip',
+    )
+
+  @currentBrush.GET
+  def _getCurrentBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush
+    QOpenGL2PaintEngineExPrivate::currentBrush' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush
+    #      QOpenGL2PaintEngineExPrivate::currentBrush
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate12currentBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @noBrush.GET
+  def _getNoBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QOpenGL2PaintEngineExPrivate::noBrush'.
+    """
+    #  reads the data member const QBrush
+    #      QOpenGL2PaintEngineExPrivate::noBrush
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate7noBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteOwning(address)
+
+  @currentBrushImage.GET
+  def _getCurrentBrushImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QOpenGL2PaintEngineExPrivate::currentBrushImage' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QImage
+    #      QOpenGL2PaintEngineExPrivate::currentBrushImage
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate17currentBrushImage',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @elementIndices.GET
+  def _getElementIndices(self) -> QList['quint16']:
+    """
+    Reads Qt's data member 'QList<GLushort>
+    QOpenGL2PaintEngineExPrivate::elementIndices' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<GLushort>
+    #      QOpenGL2PaintEngineExPrivate::elementIndices
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate14elementIndices',
+    )
+    return QList['quint16']._cuteInside(address, self)
+
+  @elementIndicesVBOId.GET
+  def _getElementIndicesVBOId(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    QOpenGL2PaintEngineExPrivate::elementIndicesVBOId'.
+    """
+    #  reads the data member GLuint
+    #      QOpenGL2PaintEngineExPrivate::elementIndicesVBOId
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate19elementIndicesVBOId',
+    )
+
+  @snapToPixelGrid.GET
+  def _getSnapToPixelGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::snapToPixelGrid'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::snapToPixelGrid
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate15snapToPixelGrid',
+    )
+
+  @nativePaintingActive.GET
+  def _getNativePaintingActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::nativePaintingActive'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::nativePaintingActive
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate20nativePaintingActive',
+    )
+
+  @inverseScale.GET
+  def _getInverseScale(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat
+    QOpenGL2PaintEngineExPrivate::inverseScale'.
+    """
+    #  reads the data member GLfloat
+    #      QOpenGL2PaintEngineExPrivate::inverseScale
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate12inverseScale',
+    )
+
+  @lastTextureUnitUsed.GET
+  def _getLastTextureUnitUsed(self) -> int:
+    """
+    Reads Qt's data member 'GLenum
+    QOpenGL2PaintEngineExPrivate::lastTextureUnitUsed'.
+    """
+    #  reads the data member GLenum
+    #      QOpenGL2PaintEngineExPrivate::lastTextureUnitUsed
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate19lastTextureUnitUsed',
+    )
+
+  @lastTextureUsed.GET
+  def _getLastTextureUsed(self) -> int:
+    """
+    Reads Qt's data member 'GLuint
+    QOpenGL2PaintEngineExPrivate::lastTextureUsed'.
+    """
+    #  reads the data member GLuint
+    #      QOpenGL2PaintEngineExPrivate::lastTextureUsed
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate15lastTextureUsed',
+    )
+
+  @vertexBuffer.GET
+  def _getVertexBuffer(self) -> QOpenGLBuffer:
+    """
+    Reads Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::vertexBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::vertexBuffer
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate12vertexBuffer',
+    )
+    from . import QOpenGLBuffer
+    return QOpenGLBuffer._cuteInside(address, self)
+
+  @texCoordBuffer.GET
+  def _getTexCoordBuffer(self) -> QOpenGLBuffer:
+    """
+    Reads Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::texCoordBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::texCoordBuffer
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate14texCoordBuffer',
+    )
+    from . import QOpenGLBuffer
+    return QOpenGLBuffer._cuteInside(address, self)
+
+  @opacityBuffer.GET
+  def _getOpacityBuffer(self) -> QOpenGLBuffer:
+    """
+    Reads Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::opacityBuffer' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::opacityBuffer
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate13opacityBuffer',
+    )
+    from . import QOpenGLBuffer
+    return QOpenGLBuffer._cuteInside(address, self)
+
+  @indexBuffer.GET
+  def _getIndexBuffer(self) -> QOpenGLBuffer:
+    """
+    Reads Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::indexBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QOpenGL2PaintEngineExPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::indexBuffer
+    address = self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate11indexBuffer',
+    )
+    from . import QOpenGLBuffer
+    return QOpenGLBuffer._cuteInside(address, self)
+
+  @needsSync.GET
+  def _getNeedsSync(self) -> bool:
+    """
+    Reads Qt's data member 'bool QOpenGL2PaintEngineExPrivate::needsSync'.
+    """
+    #  reads the data member bool QOpenGL2PaintEngineExPrivate::needsSync
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate9needsSync',
+    )
+
+  @multisamplingAlwaysEnabled.GET
+  def _getMultisamplingAlwaysEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::multisamplingAlwaysEnabled'.
+    """
+    #  reads the data member bool
+    #      QOpenGL2PaintEngineExPrivate::multisamplingAlwaysEnabled
+    return self.uglySide.call(
+        'ritual_get_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnab'
+        'led',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @funcs.SET
+  def _setFuncs(self, value: QOpenGLExtensions) -> None:
+    """
+    Writes Qt's data member 'QOpenGLExtensions
+    QOpenGL2PaintEngineExPrivate::funcs'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLExtensions
+    if not isinstance(value, QOpenGLExtensions):
+      raise TypeException('funcs', value, QOpenGLExtensions)
+    #  writes the data member QOpenGLExtensions
+    #      QOpenGL2PaintEngineExPrivate::funcs
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate5funcs',
+        self._valueOf(value),
+    )
+
+  @shaderManager.SET
+  def _setShaderManager(self, value: QOpenGLEngineShaderManager) -> None:
+    """
+    Writes Qt's data member 'QOpenGLEngineShaderManager *
+    QOpenGL2PaintEngineExPrivate::shaderManager'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLEngineShaderManager
+    if not isinstance(value, (QOpenGLEngineShaderManager, NoneType)):
+      raise TypeException(
+          'shaderManager', value, QOpenGLEngineShaderManager, NoneType)
+    #  writes the data member QOpenGLEngineShaderManager *
+    #      QOpenGL2PaintEngineExPrivate::shaderManager
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate13shaderManager',
+        self._addressOf(value),
+    )
+
+  @device.SET
+  def _setDevice(self, value: QOpenGLPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QOpenGLPaintDevice *
+    QOpenGL2PaintEngineExPrivate::device'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QOpenGLPaintDevice
+    if not isinstance(value, (QOpenGLPaintDevice, NoneType)):
+      raise TypeException('device', value, QOpenGLPaintDevice, NoneType)
+    #  writes the data member QOpenGLPaintDevice *
+    #      QOpenGL2PaintEngineExPrivate::device
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate6device',
+        self._addressOf(value),
+    )
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGL2PaintEngineExPrivate::width'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QOpenGL2PaintEngineExPrivate::width
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate5width', value,
+    )
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QOpenGL2PaintEngineExPrivate::height'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QOpenGL2PaintEngineExPrivate::height
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate6height', value,
+    )
+
+  @glyphCacheFormat.SET
+  def _setGlyphCacheFormat(self, value: QFontEngine.GlyphFormat) -> None:
+    """
+    Writes Qt's data member 'QFontEngine::GlyphFormat
+    QOpenGL2PaintEngineExPrivate::glyphCacheFormat'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QFontEngine.GlyphFormat):
+      raise TypeException('glyphCacheFormat', value, QFontEngine.GlyphFormat)
+    #  writes the data member QFontEngine::GlyphFormat
+    #      QOpenGL2PaintEngineExPrivate::glyphCacheFormat
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate16glyphCacheFormat',
+        value.value,
+    )
+
+  @matrixDirty.SET
+  def _setMatrixDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpenGL2PaintEngineExPrivate::matrixDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('matrixDirty', value, bool)
+    #  writes the data member bool QOpenGL2PaintEngineExPrivate::matrixDirty
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate11matrixDirty', value,
+    )
+
+  @compositionModeDirty.SET
+  def _setCompositionModeDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::compositionModeDirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('compositionModeDirty', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::compositionModeDirty
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate20compositionModeDirty',
+        value,
+    )
+
+  @brushTextureDirty.SET
+  def _setBrushTextureDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::brushTextureDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('brushTextureDirty', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::brushTextureDirty
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate17brushTextureDirty',
+        value,
+    )
+
+  @brushUniformsDirty.SET
+  def _setBrushUniformsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::brushUniformsDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('brushUniformsDirty', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::brushUniformsDirty
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate18brushUniformsDirty',
+        value,
+    )
+
+  @opacityUniformDirty.SET
+  def _setOpacityUniformDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::opacityUniformDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('opacityUniformDirty', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::opacityUniformDirty
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate19opacityUniformDirty',
+        value,
+    )
+
+  @matrixUniformDirty.SET
+  def _setMatrixUniformDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::matrixUniformDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('matrixUniformDirty', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::matrixUniformDirty
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate18matrixUniformDirty',
+        value,
+    )
+
+  @stencilClean.SET
+  def _setStencilClean(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::stencilClean'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stencilClean', value, bool)
+    #  writes the data member bool QOpenGL2PaintEngineExPrivate::stencilClean
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate12stencilClean', value,
+    )
+
+  @useSystemClip.SET
+  def _setUseSystemClip(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::useSystemClip'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('useSystemClip', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::useSystemClip
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate13useSystemClip', value,
+    )
+
+  @dirtyStencilRegion.SET
+  def _setDirtyStencilRegion(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QOpenGL2PaintEngineExPrivate::dirtyStencilRegion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('dirtyStencilRegion', value, QRegion)
+    #  writes the data member QRegion
+    #      QOpenGL2PaintEngineExPrivate::dirtyStencilRegion
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate18dirtyStencilRegion',
+        self._valueOf(value),
+    )
+
+  @currentScissorBounds.SET
+  def _setCurrentScissorBounds(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QOpenGL2PaintEngineExPrivate::currentScissorBounds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('currentScissorBounds', value, QRect)
+    #  writes the data member QRect
+    #      QOpenGL2PaintEngineExPrivate::currentScissorBounds
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate20currentScissorBounds',
+        self._valueOf(value),
+    )
+
+  @maxClip.SET
+  def _setMaxClip(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QOpenGL2PaintEngineExPrivate::maxClip'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxClip', value, int)
+    #  writes the data member uint QOpenGL2PaintEngineExPrivate::maxClip
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate7maxClip', value,
+    )
+
+  @currentBrush.SET
+  def _setCurrentBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush
+    QOpenGL2PaintEngineExPrivate::currentBrush'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('currentBrush', value, QBrush)
+    #  writes the data member QBrush
+    #      QOpenGL2PaintEngineExPrivate::currentBrush
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate12currentBrush',
+        self._valueOf(value),
+    )
+
+  @currentBrushImage.SET
+  def _setCurrentBrushImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QOpenGL2PaintEngineExPrivate::currentBrushImage'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('currentBrushImage', value, QImage)
+    #  writes the data member QImage
+    #      QOpenGL2PaintEngineExPrivate::currentBrushImage
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate17currentBrushImage',
+        self._valueOf(value),
+    )
+
+  @elementIndices.SET
+  def _setElementIndices(self, value: QList['quint16']) -> None:
+    """
+    Writes Qt's data member 'QList<GLushort>
+    QOpenGL2PaintEngineExPrivate::elementIndices'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint16'](value)
+    if not isinstance(value, QList['quint16']):
+      raise TypeException('elementIndices', value, QList['quint16'])
+    #  writes the data member QList<GLushort>
+    #      QOpenGL2PaintEngineExPrivate::elementIndices
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate14elementIndices',
+        self._valueOf(value),
+    )
+
+  @elementIndicesVBOId.SET
+  def _setElementIndicesVBOId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    QOpenGL2PaintEngineExPrivate::elementIndicesVBOId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('elementIndicesVBOId', value, int)
+    #  writes the data member GLuint
+    #      QOpenGL2PaintEngineExPrivate::elementIndicesVBOId
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate19elementIndicesVBOId',
+        value,
+    )
+
+  @snapToPixelGrid.SET
+  def _setSnapToPixelGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::snapToPixelGrid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('snapToPixelGrid', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::snapToPixelGrid
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate15snapToPixelGrid', value,
+    )
+
+  @nativePaintingActive.SET
+  def _setNativePaintingActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::nativePaintingActive'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('nativePaintingActive', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::nativePaintingActive
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate20nativePaintingActive',
+        value,
+    )
+
+  @inverseScale.SET
+  def _setInverseScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat
+    QOpenGL2PaintEngineExPrivate::inverseScale'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('inverseScale', value, int, float)
+    #  writes the data member GLfloat
+    #      QOpenGL2PaintEngineExPrivate::inverseScale
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate12inverseScale', value,
+    )
+
+  @lastTextureUnitUsed.SET
+  def _setLastTextureUnitUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLenum
+    QOpenGL2PaintEngineExPrivate::lastTextureUnitUsed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTextureUnitUsed', value, int)
+    #  writes the data member GLenum
+    #      QOpenGL2PaintEngineExPrivate::lastTextureUnitUsed
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate19lastTextureUnitUsed',
+        value,
+    )
+
+  @lastTextureUsed.SET
+  def _setLastTextureUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint
+    QOpenGL2PaintEngineExPrivate::lastTextureUsed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTextureUsed', value, int)
+    #  writes the data member GLuint
+    #      QOpenGL2PaintEngineExPrivate::lastTextureUsed
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate15lastTextureUsed', value,
+    )
+
+  @vertexBuffer.SET
+  def _setVertexBuffer(self, value: QOpenGLBuffer) -> None:
+    """
+    Writes Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::vertexBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLBuffer
+    if not isinstance(value, QOpenGLBuffer):
+      raise TypeException('vertexBuffer', value, QOpenGLBuffer)
+    #  writes the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::vertexBuffer
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate12vertexBuffer',
+        self._valueOf(value),
+    )
+
+  @texCoordBuffer.SET
+  def _setTexCoordBuffer(self, value: QOpenGLBuffer) -> None:
+    """
+    Writes Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::texCoordBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLBuffer
+    if not isinstance(value, QOpenGLBuffer):
+      raise TypeException('texCoordBuffer', value, QOpenGLBuffer)
+    #  writes the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::texCoordBuffer
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate14texCoordBuffer',
+        self._valueOf(value),
+    )
+
+  @opacityBuffer.SET
+  def _setOpacityBuffer(self, value: QOpenGLBuffer) -> None:
+    """
+    Writes Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::opacityBuffer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLBuffer
+    if not isinstance(value, QOpenGLBuffer):
+      raise TypeException('opacityBuffer', value, QOpenGLBuffer)
+    #  writes the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::opacityBuffer
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate13opacityBuffer',
+        self._valueOf(value),
+    )
+
+  @indexBuffer.SET
+  def _setIndexBuffer(self, value: QOpenGLBuffer) -> None:
+    """
+    Writes Qt's data member 'QOpenGLBuffer
+    QOpenGL2PaintEngineExPrivate::indexBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOpenGLBuffer
+    if not isinstance(value, QOpenGLBuffer):
+      raise TypeException('indexBuffer', value, QOpenGLBuffer)
+    #  writes the data member QOpenGLBuffer
+    #      QOpenGL2PaintEngineExPrivate::indexBuffer
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate11indexBuffer',
+        self._valueOf(value),
+    )
+
+  @needsSync.SET
+  def _setNeedsSync(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QOpenGL2PaintEngineExPrivate::needsSync'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needsSync', value, bool)
+    #  writes the data member bool QOpenGL2PaintEngineExPrivate::needsSync
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate9needsSync', value,
+    )
+
+  @multisamplingAlwaysEnabled.SET
+  def _setMultisamplingAlwaysEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGL2PaintEngineExPrivate::multisamplingAlwaysEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('multisamplingAlwaysEnabled', value, bool)
+    #  writes the data member bool
+    #      QOpenGL2PaintEngineExPrivate::multisamplingAlwaysEnabled
+    self.uglySide.call(
+        'ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnab'
+        'led',
+        value,
+    )
 
   @overload(QBrush)
   def setBrush(self, brush: QBrush) -> None:
@@ -361,6 +1358,80 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         'ritual_ZN28QOpenGL2PaintEngineExPrivate12resetGLStateEv',
     )
 
+  @overload(int, list, int)
+  def uploadData(self, arrayIndex: int, data: list, count: int) -> None:
+    """
+    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int
+    arrayIndex, const GLfloat *data, GLuint count)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#uploadData
+
+    Parameters
+    ----------
+
+    arrayIndex : int
+      Passed on as it is.
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    count : int
+      Passed on as it is.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int arrayIndex,
+    #      const GLfloat *data, GLuint count)
+    data = (ctypes.c_float * len(data))(*data)
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate10uploadDataEjPKfj',
+        arrayIndex, ctypes.addressof(data), count,
+    )
+
+  @overload(list, int, int)
+  def drawVertexArrays(
+      self,
+      data: list,
+      stopCount: int,
+      primitive: int,
+  ) -> int:
+    """
+    Calls Qt's 'void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const
+    float *data, int *stops, int stopCount, GLenum primitive)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html#drawVertexArrays
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    stopCount : int
+      Passed on as it is.
+
+    primitive : int
+      Passed on as it is.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'stops', in that order.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::drawVertexArrays(const float *data,
+    #      int *stops, int stopCount, GLenum primitive)
+    data = (ctypes.c_float * len(data))(*data)
+    stops = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate16drawVertexArraysEPKfPiij',
+        ctypes.addressof(data), ctypes.addressof(stops), stopCount,
+        primitive,
+    )
+    return stops.value
+
   @overload(QOpenGL2PEXVertexArray, int)
   def drawVertexArrays(
       self,
@@ -415,6 +1486,63 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         'ritual_ZN28QOpenGL2PaintEngineExPrivate9compositeERK11QOpenGLRect',
         self._valueOf(boundingRect),
     )
+
+  @overload(list, int, int, QOpenGLRect, StencilFillMode)
+  def fillStencilWithVertexArray(
+      self,
+      data: list,
+      count: int,
+      stopCount: int,
+      bounds: QOpenGLRect,
+      mode: StencilFillMode,
+  ) -> int:
+    """
+    Calls Qt's 'void
+    QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const float
+    *data, int count, int *stops, int stopCount, const QOpenGLRect &bounds,
+    StencilFillMode mode)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengl2paintengineexprivate.html
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    count : int
+      Passed on as it is.
+
+    stopCount : int
+      Passed on as it is.
+
+    bounds : QOpenGLRect
+      Passed on as a value: Qt reads the C++ QOpenGLRect, which stays
+      Python's own.
+
+    mode : StencilFillMode
+      Passed on as its number.
+
+    Returns
+    -------
+
+    int
+      What Qt left in 'stops', in that order.
+    """
+    #  void QOpenGL2PaintEngineExPrivate::fillStencilWithVertexArray(const
+    #      float *data, int count, int *stops, int stopCount, const
+    #      QOpenGLRect &bounds, StencilFillMode mode)
+    data = (ctypes.c_float * len(data))(*data)
+    stops = ctypes.c_int()
+    self.uglySide.call(
+        'ritual_ZN28QOpenGL2PaintEngineExPrivate26fillStencilWithVertexArra'
+        'yEPKfiPiiRK11QOpenGLRectNS_15StencilFillModeE',
+        ctypes.addressof(data), count, ctypes.addressof(stops), stopCount,
+        self._valueOf(bounds), mode.value,
+    )
+    return stops.value
 
   @overload(QOpenGL2PEXVertexArray, bool)
   def fillStencilWithVertexArray(
@@ -616,15 +1744,32 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
   @staticmethod
   def drawPixmapFragments(*__, **_) -> Never:
     """
-    Qt's 'void QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const
-    QPainter::PixmapFragment *fragments, int fragmentCount, const QPixmap
-    &pixmap, QPainter::PixmapFragmentHints hints)': Qt's library has no name
-    for it, and its code in Qt's source does not compile apart from its file:
-    use of undeclared identifier 'qt_premultiplyColor'.
+    - Qt's 'void QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const
+      QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap,
+      QPainter::PixmapFragmentHints hints)': cannot be called and cannot be
+      called through the meta-object and cannot be copied: no header file has
+      its code, Qt's source does not mark it or its class for use from
+      outside Qt or writes it 'inline' or nowhere, and it is no signal, slot
+      or invokable function giving back nothing, of a class built on QObject,
+      and Qt's source has no code for it that could be told from the rest.
+    - Qt's 'void QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const
+      QPainter::PixmapFragment *fragments, int fragmentCount, const QPixmap
+      &pixmap, QPainter::PixmapFragmentHints hints)': Qt's library has no
+      name for it, and its code in Qt's source does not compile apart from
+      its file: use of undeclared identifier 'qt_premultiplyColor'.
     """
     raise NotImplementedError(
         "'QOpenGL2PaintEngineExPrivate.drawPixmapFragments' has no cute "
         "function yet. Qt's 'void "
+        "QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const "
+        "QList<QPainter::PixmapFragment> &fragments, const QPixmap &pixmap, "
+        "QPainter::PixmapFragmentHints hints)': cannot be called and cannot "
+        "be called through the meta-object and cannot be copied: no header "
+        "file has its code, Qt's source does not mark it or its class for "
+        "use from outside Qt or writes it 'inline' or nowhere, and it is no "
+        "signal, slot or invokable function giving back nothing, of a class "
+        "built on QObject, and Qt's source has no code for it that could be "
+        "told from the rest. Qt's 'void "
         "QOpenGL2PaintEngineExPrivate::drawPixmapFragments(const "
         "QPainter::PixmapFragment *fragments, int fragmentCount, const "
         "QPixmap &pixmap, QPainter::PixmapFragmentHints hints)': Qt's "
@@ -817,19 +1962,6 @@ class QOpenGL2PaintEngineExPrivate(QPaintEngineExPrivate):
         "'QOpenGL2PaintEngineExPrivate.updateTexture' has no cute function "
         "yet. Qt's 'QOpenGL2PaintEngineExPrivate::updateTexture': a "
         "template: a pattern and no single function.")
-
-  @staticmethod
-  def uploadData(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGL2PaintEngineExPrivate::uploadData(unsigned int
-    arrayIndex, const GLfloat *data, GLuint count)': names 'GLfloat', which
-    has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGL2PaintEngineExPrivate.uploadData' has no cute function "
-        "yet. Qt's 'void QOpenGL2PaintEngineExPrivate::uploadData(unsigned "
-        "int arrayIndex, const GLfloat *data, GLuint count)': names "
-        "'GLfloat', which has no cute class yet.")
 
   @staticmethod
   def uploadIndexData(*__, **_) -> Never:

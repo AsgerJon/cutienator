@@ -34,6 +34,7 @@
     "ritual_ZrsR11QDataStreamR15QTextListFormat": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QTextImageFormatD1Ev": ["nothing", "address"]
+    "ritual_ZN16QTextImageFormatD1Ev": ["nothing", "address"],
+    "ritual_ZN16QTextImageFormatC1ERKS_": ["address", "address"]
   }
 }

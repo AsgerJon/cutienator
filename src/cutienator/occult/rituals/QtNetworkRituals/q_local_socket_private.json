@@ -18,6 +18,38 @@
     ],
     "ritual_take_QLocalSocketPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_19QLocalSocketPrivate12delayConnect": ["address", "address"],
+    "ritual_set_19QLocalSocketPrivate12delayConnect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QLocalSocketPrivate12connectTimer": ["address", "address"],
+    "ritual_set_19QLocalSocketPrivate12connectTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QLocalSocketPrivate14connectingName": ["text", "address"],
+    "ritual_set_19QLocalSocketPrivate14connectingName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLocalSocketPrivate16connectingSocket": ["int", "address"],
+    "ritual_set_19QLocalSocketPrivate16connectingSocket": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QLocalSocketPrivate18connectingOpenMode": [
+      "int", "address"
+    ],
+    "ritual_set_19QLocalSocketPrivate18connectingOpenMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QLocalSocketPrivate5state": ["int", "address"],
+    "ritual_set_19QLocalSocketPrivate5state": ["nothing", "address", "int"],
+    "ritual_get_19QLocalSocketPrivate10serverName": ["text", "address"],
+    "ritual_set_19QLocalSocketPrivate10serverName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QLocalSocketPrivate14fullServerName": ["text", "address"],
+    "ritual_set_19QLocalSocketPrivate14fullServerName": [
+      "nothing", "address", "text"
     ]
   }
 }

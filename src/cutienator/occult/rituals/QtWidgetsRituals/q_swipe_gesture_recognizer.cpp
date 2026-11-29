@@ -365,3 +365,21 @@ void ritual_own_ZN23QSwipeGestureRecognizer5resetEP8QGesture(
 #endif  // !defined(QT_NO_GESTURES)
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+
+#if !defined(QT_NO_GESTURES)
+//  QSwipeGestureRecognizer::QSwipeGestureRecognizer(const
+//      QSwipeGestureRecognizer &other)
+extern "C" Q_DECL_EXPORT
+QSwipeGestureRecognizer *ritual_ZN23QSwipeGestureRecognizerC1ERKS_(
+    const QSwipeGestureRecognizer *other) {
+  return new CuteQSwipeGestureRecognizer(*other);
+}
+#endif  // !defined(QT_NO_GESTURES)
+
+#endif  // !defined(QT_NO_GESTURES)

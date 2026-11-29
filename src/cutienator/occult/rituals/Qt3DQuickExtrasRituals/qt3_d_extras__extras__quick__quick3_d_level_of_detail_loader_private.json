@@ -16,6 +16,24 @@
     ],
     "ritual_take_Qt3DExtras_Extras_Quick_Quick3DLevelOfDetailLoaderPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate9m_sources": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate9m_sources": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate8m_loader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate8m_loader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate5m_lod": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras6Extras5Quick33Quick3DLevelOfDetailLoaderPrivate5m_lod": [
+      "nothing", "address", "address"
     ]
   }
 }

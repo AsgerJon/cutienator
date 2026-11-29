@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,11 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
   'initializeAxes', 'initializeGraphics', 'initializeTheme',
   'initializeAnimations', 'createLegendMarkers', 'defaultAxisType',
   'createDefaultAxis', 'updated', 'q_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QAreaSeriesPrivate that
+  Python can read are attributes, 10 in all: 'm_brush', 'm_pen',
+  'm_upperSeries', 'm_lowerSeries', 'm_pointsVisible', 'm_pointLabelsFormat',
+  'm_pointLabelsVisible', 'm_pointLabelsFont', 'm_pointLabelsColor',
+  'm_pointLabelsClipping'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +159,146 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAreaSeriesPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_brush = Field()
+  m_pen = Field()
+  m_upperSeries = Field()
+  m_lowerSeries = Field()
+  m_pointsVisible = Field()
+  m_pointLabelsFormat = Field()
+  m_pointLabelsVisible = Field()
+  m_pointLabelsFont = Field()
+  m_pointLabelsColor = Field()
+  m_pointLabelsClipping = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QAreaSeriesPrivate::m_brush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QAreaSeriesPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush QAreaSeriesPrivate::m_brush
+    address = self.uglySide.call('ritual_get_18QAreaSeriesPrivate7m_brush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QAreaSeriesPrivate::m_pen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAreaSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen QAreaSeriesPrivate::m_pen
+    address = self.uglySide.call('ritual_get_18QAreaSeriesPrivate5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_upperSeries.GET
+  def _getM_upperSeries(self) -> Optional[QLineSeries]:
+    """
+    Reads Qt's data member 'QLineSeries * QAreaSeriesPrivate::m_upperSeries'.
+    """
+    #  reads the data member QLineSeries * QAreaSeriesPrivate::m_upperSeries
+    address = self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate13m_upperSeries',
+    )
+    from . import QLineSeries
+    return QLineSeries._cuteAt(address)
+
+  @m_lowerSeries.GET
+  def _getM_lowerSeries(self) -> Optional[QLineSeries]:
+    """
+    Reads Qt's data member 'QLineSeries * QAreaSeriesPrivate::m_lowerSeries'.
+    """
+    #  reads the data member QLineSeries * QAreaSeriesPrivate::m_lowerSeries
+    address = self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate13m_lowerSeries',
+    )
+    from . import QLineSeries
+    return QLineSeries._cuteAt(address)
+
+  @m_pointsVisible.GET
+  def _getM_pointsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAreaSeriesPrivate::m_pointsVisible'.
+    """
+    #  reads the data member bool QAreaSeriesPrivate::m_pointsVisible
+    return self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate15m_pointsVisible',
+    )
+
+  @m_pointLabelsFormat.GET
+  def _getM_pointLabelsFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QAreaSeriesPrivate::m_pointLabelsFormat'.
+    """
+    #  reads the data member QString QAreaSeriesPrivate::m_pointLabelsFormat
+    return self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate19m_pointLabelsFormat',
+    )
+
+  @m_pointLabelsVisible.GET
+  def _getM_pointLabelsVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAreaSeriesPrivate::m_pointLabelsVisible'.
+    """
+    #  reads the data member bool QAreaSeriesPrivate::m_pointLabelsVisible
+    return self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate20m_pointLabelsVisible',
+    )
+
+  @m_pointLabelsFont.GET
+  def _getM_pointLabelsFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QAreaSeriesPrivate::m_pointLabelsFont' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAreaSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QAreaSeriesPrivate::m_pointLabelsFont
+    address = self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate17m_pointLabelsFont',
+    )
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_pointLabelsColor.GET
+  def _getM_pointLabelsColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QAreaSeriesPrivate::m_pointLabelsColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAreaSeriesPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QAreaSeriesPrivate::m_pointLabelsColor
+    address = self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate18m_pointLabelsColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_pointLabelsClipping.GET
+  def _getM_pointLabelsClipping(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAreaSeriesPrivate::m_pointLabelsClipping'.
+    """
+    #  reads the data member bool QAreaSeriesPrivate::m_pointLabelsClipping
+    return self.uglySide.call(
+        'ritual_get_18QAreaSeriesPrivate21m_pointLabelsClipping',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -259,6 +399,149 @@ class QAreaSeriesPrivate(QAbstractSeriesPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QAreaSeriesPrivate::m_brush'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush QAreaSeriesPrivate::m_brush
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate7m_brush', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QAreaSeriesPrivate::m_pen'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen QAreaSeriesPrivate::m_pen
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate5m_pen', self._valueOf(value),
+    )
+
+  @m_upperSeries.SET
+  def _setM_upperSeries(self, value: QLineSeries) -> None:
+    """
+    Writes Qt's data member 'QLineSeries *
+    QAreaSeriesPrivate::m_upperSeries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLineSeries
+    if not isinstance(value, (QLineSeries, NoneType)):
+      raise TypeException('m_upperSeries', value, QLineSeries, NoneType)
+    #  writes the data member QLineSeries * QAreaSeriesPrivate::m_upperSeries
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate13m_upperSeries',
+        self._addressOf(value),
+    )
+
+  @m_lowerSeries.SET
+  def _setM_lowerSeries(self, value: QLineSeries) -> None:
+    """
+    Writes Qt's data member 'QLineSeries *
+    QAreaSeriesPrivate::m_lowerSeries'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLineSeries
+    if not isinstance(value, (QLineSeries, NoneType)):
+      raise TypeException('m_lowerSeries', value, QLineSeries, NoneType)
+    #  writes the data member QLineSeries * QAreaSeriesPrivate::m_lowerSeries
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate13m_lowerSeries',
+        self._addressOf(value),
+    )
+
+  @m_pointsVisible.SET
+  def _setM_pointsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAreaSeriesPrivate::m_pointsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointsVisible', value, bool)
+    #  writes the data member bool QAreaSeriesPrivate::m_pointsVisible
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate15m_pointsVisible', value,
+    )
+
+  @m_pointLabelsFormat.SET
+  def _setM_pointLabelsFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAreaSeriesPrivate::m_pointLabelsFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_pointLabelsFormat', value, str)
+    #  writes the data member QString QAreaSeriesPrivate::m_pointLabelsFormat
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate19m_pointLabelsFormat', value,
+    )
+
+  @m_pointLabelsVisible.SET
+  def _setM_pointLabelsVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAreaSeriesPrivate::m_pointLabelsVisible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsVisible', value, bool)
+    #  writes the data member bool QAreaSeriesPrivate::m_pointLabelsVisible
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate20m_pointLabelsVisible', value,
+    )
+
+  @m_pointLabelsFont.SET
+  def _setM_pointLabelsFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QAreaSeriesPrivate::m_pointLabelsFont'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_pointLabelsFont', value, QFont)
+    #  writes the data member QFont QAreaSeriesPrivate::m_pointLabelsFont
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate17m_pointLabelsFont',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsColor.SET
+  def _setM_pointLabelsColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QAreaSeriesPrivate::m_pointLabelsColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_pointLabelsColor', value, QColor)
+    #  writes the data member QColor QAreaSeriesPrivate::m_pointLabelsColor
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate18m_pointLabelsColor',
+        self._valueOf(value),
+    )
+
+  @m_pointLabelsClipping.SET
+  def _setM_pointLabelsClipping(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAreaSeriesPrivate::m_pointLabelsClipping'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pointLabelsClipping', value, bool)
+    #  writes the data member bool QAreaSeriesPrivate::m_pointLabelsClipping
+    self.uglySide.call(
+        'ritual_set_18QAreaSeriesPrivate21m_pointLabelsClipping', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

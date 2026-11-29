@@ -12,3 +12,62 @@ extern "C" Q_DECL_EXPORT
 QSSGRenderResourceLoader *ritual_ZN24QSSGRenderResourceLoaderC1Ev() {
   return new QSSGRenderResourceLoader();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrendergraphobject.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrendererutil_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QSSGRenderGraphObject *>
+//      QSSGRenderResourceLoader::geometries
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderGraphObject *> *ritual_get_24QSSGRenderResourceLoader10geometries(
+    QSSGRenderResourceLoader *self) {
+  return &self->geometries;
+}
+
+//  writes the data member QVector<QSSGRenderGraphObject *>
+//      QSSGRenderResourceLoader::geometries
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderResourceLoader10geometries(
+    QSSGRenderResourceLoader *self,
+    const QList<QSSGRenderGraphObject *> *value) {
+  self->geometries = *value;
+}
+
+//  reads the data member QVector<QSSGRenderGraphObject *>
+//      QSSGRenderResourceLoader::textures
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderGraphObject *> *ritual_get_24QSSGRenderResourceLoader8textures(
+    QSSGRenderResourceLoader *self) {
+  return &self->textures;
+}
+
+//  writes the data member QVector<QSSGRenderGraphObject *>
+//      QSSGRenderResourceLoader::textures
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderResourceLoader8textures(
+    QSSGRenderResourceLoader *self,
+    const QList<QSSGRenderGraphObject *> *value) {
+  self->textures = *value;
+}
+
+//  reads the data member QVector<QSSGRenderPath>
+//      QSSGRenderResourceLoader::meshes
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderPath> *ritual_get_24QSSGRenderResourceLoader6meshes(
+    QSSGRenderResourceLoader *self) {
+  return &self->meshes;
+}
+
+//  writes the data member QVector<QSSGRenderPath>
+//      QSSGRenderResourceLoader::meshes
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSSGRenderResourceLoader6meshes(
+    QSSGRenderResourceLoader *self,
+    const QList<QSSGRenderPath> *value) {
+  self->meshes = *value;
+}

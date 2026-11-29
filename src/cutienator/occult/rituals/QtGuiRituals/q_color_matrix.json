@@ -29,6 +29,14 @@
     "ritual_ZN12QColorMatrix15toXyzFromBt2020Ev": ["address"],
     "ritual_ZeqRK12QColorMatrixS1_": ["bool", "address", "address"],
     "ritual_ZneRK12QColorMatrixS1_": ["bool", "address", "address"],
-    "ritual_ZN12QColorMatrixD1Ev": ["nothing", "address"]
+    "ritual_ZN12QColorMatrixD1Ev": ["nothing", "address"],
+    "ritual_ZN12QColorMatrixC1Ev": ["address"],
+    "ritual_ZN12QColorMatrixC1ERKS_": ["address", "address"],
+    "ritual_get_12QColorMatrix1r": ["address", "address"],
+    "ritual_set_12QColorMatrix1r": ["nothing", "address", "address"],
+    "ritual_get_12QColorMatrix1g": ["address", "address"],
+    "ritual_set_12QColorMatrix1g": ["nothing", "address", "address"],
+    "ritual_get_12QColorMatrix1b": ["address", "address"],
+    "ritual_set_12QColorMatrix1b": ["nothing", "address", "address"]
   }
 }

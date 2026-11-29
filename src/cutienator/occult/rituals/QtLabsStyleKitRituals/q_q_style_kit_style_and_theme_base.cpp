@@ -154,3 +154,27 @@ void ritual_ZN27QQStyleKitStyleAndThemeBase15palettesChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitvariation_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQStyleKitVariation *>
+//      QQStyleKitStyleAndThemeBase::m_styleVariations
+extern "C" Q_DECL_EXPORT
+QList<QQStyleKitVariation *> *ritual_get_27QQStyleKitStyleAndThemeBase17m_styleVariations(
+    QQStyleKitStyleAndThemeBase *self) {
+  return &self->m_styleVariations;
+}
+
+//  writes the data member QList<QQStyleKitVariation *>
+//      QQStyleKitStyleAndThemeBase::m_styleVariations
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitStyleAndThemeBase17m_styleVariations(
+    QQStyleKitStyleAndThemeBase *self,
+    const QList<QQStyleKitVariation *> *value) {
+  self->m_styleVariations = *value;
+}

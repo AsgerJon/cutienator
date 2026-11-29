@@ -49,6 +49,26 @@
     ],
     "ritual_ZN15QSSGShaderCacheC1ER14QSSGRhiContextPFvP12QShaderBakerP4QRhiE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_get_15QSSGShaderCache12m_rhiContext": ["address", "address"],
+    "ritual_get_15QSSGShaderCache11m_insertStr": ["address", "address"],
+    "ritual_set_15QSSGShaderCache11m_insertStr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGShaderCache13m_cacheKeyStr": ["address", "address"],
+    "ritual_set_15QSSGShaderCache13m_cacheKeyStr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGShaderCache11m_initBaker": ["address", "address"],
+    "ritual_set_15QSSGShaderCache11m_initBaker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QSSGShaderCache33m_persistentShaderStorageFileName": [
+      "text", "address"
+    ],
+    "ritual_set_15QSSGShaderCache33m_persistentShaderStorageFileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QSSGShaderCache16m_builtInShaders": ["address", "address"]
   }
 }

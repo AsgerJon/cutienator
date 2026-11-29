@@ -20,6 +20,9 @@ from worktoy.dispatch import overload
 from ..cute import WAIT
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class ReferenceErrorObject(QV4.Heap.ErrorObject):
   """
@@ -38,6 +41,12 @@ class ReferenceErrorObject(QV4.Heap.ErrorObject):
   from Python: one comes out of a function of another class that gives one
   back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -49,6 +58,9 @@ class ReferenceErrorObject(QV4.Heap.ErrorObject):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Heap::ReferenceErrorObject.
+  - Each name of Qt's QV4::Heap::ReferenceErrorObject that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,6 +102,19 @@ class ReferenceErrorObject(QV4.Heap.ErrorObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::ReferenceErrorObject::ReferenceErrorObject()': the
+    compiler refuses its ritual as it would be written here: call to deleted
+    function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.ReferenceErrorObject.__init__' has no cute function yet. "
+        "Qt's 'QV4::Heap::ReferenceErrorObject::ReferenceErrorObject()': "
+        "the compiler refuses its ritual as it would be written here: call "
+        "to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -58,3 +58,54 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QQmlChangeSet6ChangeD1Ev(QQmlChangeSet::Change *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQmlChangeSet::Change::Change(const QQmlChangeSet::Change &other)
+extern "C" Q_DECL_EXPORT
+QQmlChangeSet::Change *ritual_ZN13QQmlChangeSet6ChangeC1ERKS0_(
+    const QQmlChangeSet::Change *other) {
+  return new QQmlChangeSet::Change(*other);
+}
+
+//  QList<QQmlChangeSet::Change>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlChangeSet::Change> *ritual_list_make_QQmlChangeSet__Change() {
+  return new QList<QQmlChangeSet::Change>();
+}
+
+//  void QList<QQmlChangeSet::Change>::append(const QQmlChangeSet::Change
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlChangeSet__Change(
+    QList<QQmlChangeSet::Change> *self,
+    const QQmlChangeSet::Change *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlChangeSet::Change>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlChangeSet__Change(
+    const QList<QQmlChangeSet::Change> *self) {
+  return self->size();
+}
+
+//  const QQmlChangeSet::Change &QList<QQmlChangeSet::Change>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQmlChangeSet::Change *ritual_list_at_QQmlChangeSet__Change(
+    const QList<QQmlChangeSet::Change> *self,
+    long long index) {
+  return new QQmlChangeSet::Change(self->at(index));
+}
+
+//  QList<QQmlChangeSet::Change>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlChangeSet__Change(
+    QList<QQmlChangeSet::Change> *self) {
+  delete self;
+}

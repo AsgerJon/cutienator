@@ -345,3 +345,127 @@ bool ritual_take_QQuickItemViewFxItem(
 
 #endif  // QT_CONFIG(quick_itemview)
 #endif  // QT_CONFIG(quick_itemview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_itemview)
+#if QT_CONFIG(quick_itemview)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qanimationjobutil_p.h>
+
+//  reads the data member SelfDeletable QQuickItemViewFxItem::m_selfDeletable
+extern "C" Q_DECL_EXPORT
+SelfDeletable *ritual_get_20QQuickItemViewFxItem15m_selfDeletable(
+    QQuickItemViewFxItem *self) {
+  return &self->m_selfDeletable;
+}
+
+//  writes the data member SelfDeletable
+//      QQuickItemViewFxItem::m_selfDeletable
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem15m_selfDeletable(
+    QQuickItemViewFxItem *self,
+    const SelfDeletable *value) {
+  self->m_selfDeletable = *value;
+}
+
+//  reads the data member QQuickItemChangeListener *
+//      QQuickItemViewFxItem::changeListener
+extern "C" Q_DECL_EXPORT
+QQuickItemChangeListener *ritual_get_20QQuickItemViewFxItem14changeListener(
+    QQuickItemViewFxItem *self) {
+  return self->changeListener;
+}
+
+//  writes the data member QQuickItemChangeListener *
+//      QQuickItemViewFxItem::changeListener
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem14changeListener(
+    QQuickItemViewFxItem *self,
+    QQuickItemChangeListener *value) {
+  self->changeListener = value;
+}
+
+#if QT_CONFIG(quick_viewtransitions)
+//  reads the data member QQuickItemViewTransitionableItem *
+//      QQuickItemViewFxItem::transitionableItem
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitionableItem *ritual_get_20QQuickItemViewFxItem18transitionableItem(
+    QQuickItemViewFxItem *self) {
+  return self->transitionableItem;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  writes the data member QQuickItemViewTransitionableItem *
+//      QQuickItemViewFxItem::transitionableItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem18transitionableItem(
+    QQuickItemViewFxItem *self,
+    QQuickItemViewTransitionableItem *value) {
+  self->transitionableItem = value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+//  reads the data member int QQuickItemViewFxItem::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickItemViewFxItem5index(QQuickItemViewFxItem *self) {
+  return self->index;
+}
+
+//  writes the data member int QQuickItemViewFxItem::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem5index(
+    QQuickItemViewFxItem *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member bool QQuickItemViewFxItem::ownItem
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickItemViewFxItem7ownItem(QQuickItemViewFxItem *self) {
+  return self->ownItem;
+}
+
+//  writes the data member bool QQuickItemViewFxItem::ownItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem7ownItem(
+    QQuickItemViewFxItem *self,
+    bool value) {
+  self->ownItem = value;
+}
+
+//  reads the data member bool QQuickItemViewFxItem::releaseAfterTransition
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickItemViewFxItem22releaseAfterTransition(
+    QQuickItemViewFxItem *self) {
+  return self->releaseAfterTransition;
+}
+
+//  writes the data member bool QQuickItemViewFxItem::releaseAfterTransition
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem22releaseAfterTransition(
+    QQuickItemViewFxItem *self,
+    bool value) {
+  self->releaseAfterTransition = value;
+}
+
+//  reads the data member bool QQuickItemViewFxItem::trackGeom
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickItemViewFxItem9trackGeom(
+    QQuickItemViewFxItem *self) {
+  return self->trackGeom;
+}
+
+//  writes the data member bool QQuickItemViewFxItem::trackGeom
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickItemViewFxItem9trackGeom(
+    QQuickItemViewFxItem *self,
+    bool value) {
+  self->trackGeom = value;
+}
+
+#endif  // QT_CONFIG(quick_itemview)
+#endif  // QT_CONFIG(quick_itemview)

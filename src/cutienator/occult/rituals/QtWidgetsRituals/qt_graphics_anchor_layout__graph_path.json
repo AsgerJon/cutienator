@@ -6,6 +6,9 @@
   ],
   "sigils": {
     "ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1Ev": ["address"],
-    "ritual_ZN22QtGraphicsAnchorLayout9GraphPathD1Ev": ["nothing", "address"]
+    "ritual_ZN22QtGraphicsAnchorLayout9GraphPathD1Ev": ["nothing", "address"],
+    "ritual_ZN22QtGraphicsAnchorLayout9GraphPathC1ERKS0_": [
+      "address", "address"
+    ]
   }
 }

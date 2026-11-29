@@ -45,8 +45,8 @@ class QPlatformServiceColorPicker(QObject):
 
   Every function of Qt's QPlatformServiceColorPicker that has a ritual and
   that Python can call so far, 4 names in all: 'metaObject', 'tr',
-  'pickColor', 'colorPicked'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'pickColor', 'colorPicked'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +59,7 @@ class QPlatformServiceColorPicker(QObject):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 not a gap.
+  2 of the 9 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -200,6 +200,21 @@ class QPlatformServiceColorPicker(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformServiceColorPicker::QPlatformServiceColorPicker()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformservicecolorpicker.html
+    """
+    #  QPlatformServiceColorPicker::QPlatformServiceColorPicker()
+    self._noteCreation(QPlatformServiceColorPicker, lambda: Rituals.call(
+        'ritual_ZN27QPlatformServiceColorPickerC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

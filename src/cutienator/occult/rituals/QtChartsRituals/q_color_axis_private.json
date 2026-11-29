@@ -60,6 +60,24 @@
     ],
     "ritual_own_ZN17QColorAxisPrivate8setRangeERK8QVariantS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_17QColorAxisPrivate5m_min": ["double", "address"],
+    "ritual_set_17QColorAxisPrivate5m_min": ["nothing", "address", "double"],
+    "ritual_get_17QColorAxisPrivate5m_max": ["double", "address"],
+    "ritual_set_17QColorAxisPrivate5m_max": ["nothing", "address", "double"],
+    "ritual_get_17QColorAxisPrivate11m_tickCount": ["int", "address"],
+    "ritual_set_17QColorAxisPrivate11m_tickCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QColorAxisPrivate6m_size": ["double", "address"],
+    "ritual_set_17QColorAxisPrivate6m_size": ["nothing", "address", "double"],
+    "ritual_get_17QColorAxisPrivate11m_autoRange": ["bool", "address"],
+    "ritual_set_17QColorAxisPrivate11m_autoRange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QColorAxisPrivate10m_gradient": ["address", "address"],
+    "ritual_set_17QColorAxisPrivate10m_gradient": [
+      "nothing", "address", "address"
     ]
   }
 }

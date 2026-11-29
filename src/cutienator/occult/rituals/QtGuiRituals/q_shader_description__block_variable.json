@@ -7,6 +7,73 @@
   "sigils": {
     "ritual_ZN18QShaderDescription13BlockVariableD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QShaderDescription13BlockVariableC1Ev": ["address"],
+    "ritual_ZN18QShaderDescription13BlockVariableC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable4name": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable4type": ["int", "address"],
+    "ritual_set_18QShaderDescription13BlockVariable4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable6offset": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable6offset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable4size": ["int", "address"],
+    "ritual_set_18QShaderDescription13BlockVariable4size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable9arrayDims": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable9arrayDims": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable11arrayStride": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable11arrayStride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable12matrixStride": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable12matrixStride": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable16matrixIsRowMajor": [
+      "bool", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable16matrixIsRowMajor": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QShaderDescription13BlockVariable13structMembers": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription13BlockVariable13structMembers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QShaderDescription__BlockVariable": ["address"],
+    "ritual_list_add_QShaderDescription__BlockVariable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QShaderDescription__BlockVariable": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QShaderDescription__BlockVariable": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QShaderDescription__BlockVariable": [
+      "nothing", "address"
     ]
   }
 }

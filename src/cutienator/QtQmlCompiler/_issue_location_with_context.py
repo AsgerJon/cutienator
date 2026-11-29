@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -35,7 +38,10 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's IssueLocationWithContext that has a ritual and that
   Python can call so far, 3 names in all: 'beforeText', 'issueText',
-  'afterText'. It can be made from Python, in 1 way; see '__init__'.
+  'afterText'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's IssueLocationWithContext that Python can read are
+  attributes, 3 in all: 'm_beforeText', 'm_issueText', 'm_afterText'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,12 +86,56 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's IssueLocationWithContext, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_beforeText = Field()
+  m_issueText = Field()
+  m_afterText = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_beforeText.GET
+  def _getM_beforeText(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    IssueLocationWithContext::m_beforeText'.
+    """
+    #  reads the data member QStringView
+    #      IssueLocationWithContext::m_beforeText
+    return self.uglySide.call(
+        'ritual_get_24IssueLocationWithContext12m_beforeText',
+    )
+
+  @m_issueText.GET
+  def _getM_issueText(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    IssueLocationWithContext::m_issueText'.
+    """
+    #  reads the data member QStringView
+    #      IssueLocationWithContext::m_issueText
+    return self.uglySide.call(
+        'ritual_get_24IssueLocationWithContext11m_issueText',
+    )
+
+  @m_afterText.GET
+  def _getM_afterText(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    IssueLocationWithContext::m_afterText'.
+    """
+    #  reads the data member QStringView
+    #      IssueLocationWithContext::m_afterText
+    return self.uglySide.call(
+        'ritual_get_24IssueLocationWithContext11m_afterText',
+    )
 
   def beforeText(self) -> str:
     """
@@ -145,6 +195,51 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_beforeText.SET
+  def _setM_beforeText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    IssueLocationWithContext::m_beforeText'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_beforeText', value, str)
+    #  writes the data member QStringView
+    #      IssueLocationWithContext::m_beforeText
+    self.uglySide.call(
+        'ritual_set_24IssueLocationWithContext12m_beforeText', value,
+    )
+
+  @m_issueText.SET
+  def _setM_issueText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    IssueLocationWithContext::m_issueText'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_issueText', value, str)
+    #  writes the data member QStringView
+    #      IssueLocationWithContext::m_issueText
+    self.uglySide.call(
+        'ritual_set_24IssueLocationWithContext11m_issueText', value,
+    )
+
+  @m_afterText.SET
+  def _setM_afterText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    IssueLocationWithContext::m_afterText'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_afterText', value, str)
+    #  writes the data member QStringView
+    #      IssueLocationWithContext::m_afterText
+    self.uglySide.call(
+        'ritual_set_24IssueLocationWithContext11m_afterText', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -152,6 +247,18 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> IssueLocationWithContext:
+    """
+    Gives a new IssueLocationWithContext made by Qt's copy constructor: a C++
+    IssueLocationWithContext of its own, which Python owns, holding what this
+    one holds.
+    """
+    return IssueLocationWithContext(self)
+
+  def __deepcopy__(self, memo: dict) -> IssueLocationWithContext:
+    """As '__copy__': C++ copies a IssueLocationWithContext whole."""
+    return IssueLocationWithContext(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +291,29 @@ class IssueLocationWithContext(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24IssueLocationWithContextC1E11QStringViewRKN6QQmlJS14Sou'
         'rceLocationE',
         code, self._valueOf(location),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: IssueLocationWithContext) -> None:
+    """
+    Notes what was given, for Qt's
+    'IssueLocationWithContext::IssueLocationWithContext(const
+    IssueLocationWithContext &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/issuelocationwithcontext.html
+
+    Parameters
+    ----------
+
+    other : IssueLocationWithContext
+      Passed on as a value: Qt reads the C++ IssueLocationWithContext, which
+      stays Python's own.
+    """
+    #  IssueLocationWithContext::IssueLocationWithContext(const
+    #      IssueLocationWithContext &other)
+    self._noteCreation(IssueLocationWithContext, lambda: Rituals.call(
+        'ritual_ZN24IssueLocationWithContextC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -32,6 +32,8 @@
     ],
     "ritual_own_ZN27QAnimationJobChangeListener27animationCurrentTimeChangedEP21QAbstractAnimationJobi": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_ZN27QAnimationJobChangeListenerC1Ev": ["address"],
+    "ritual_ZN27QAnimationJobChangeListenerC1ERKS_": ["address", "address"]
   }
 }

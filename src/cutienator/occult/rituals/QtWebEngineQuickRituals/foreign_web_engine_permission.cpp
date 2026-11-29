@@ -20,3 +20,21 @@ void ritual_ZN26ForeignWebEnginePermissionD1Ev(
     ForeignWebEnginePermission *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEnginePermission::ForeignWebEnginePermission()
+extern "C" Q_DECL_EXPORT
+ForeignWebEnginePermission *ritual_ZN26ForeignWebEnginePermissionC1Ev() {
+  return new ForeignWebEnginePermission();
+}
+
+//  ForeignWebEnginePermission::ForeignWebEnginePermission(const
+//      ForeignWebEnginePermission &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEnginePermission *ritual_ZN26ForeignWebEnginePermissionC1ERKS_(
+    const ForeignWebEnginePermission *other) {
+  return new ForeignWebEnginePermission(*other);
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,6 +59,8 @@ class SheetDelegate(QStyledItemDelegate):
   Every function of Qt's qdesigner_internal::SheetDelegate that has a ritual
   and that Python can call so far, 4 names in all: 'metaObject', 'tr',
   'paint', 'sizeHint'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's qdesigner_internal::SheetDelegate that Python can
+  read are attributes, 1 in all: 'm_view'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -150,12 +154,32 @@ class SheetDelegate(QStyledItemDelegate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::SheetDelegate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_view = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.GET
+  def _getM_view(self) -> Optional[QTreeView]:
+    """
+    Reads Qt's data member 'QTreeView *
+    qdesigner_internal::SheetDelegate::m_view'.
+    """
+    #  reads the data member QTreeView *
+    #      qdesigner_internal::SheetDelegate::m_view
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal13SheetDelegate6m_view',
+    )
+    from ..QtWidgets import QTreeView
+    return QTreeView._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -224,6 +248,23 @@ class SheetDelegate(QStyledItemDelegate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_view.SET
+  def _setM_view(self, value: QTreeView) -> None:
+    """
+    Writes Qt's data member 'QTreeView *
+    qdesigner_internal::SheetDelegate::m_view'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTreeView
+    if not isinstance(value, (QTreeView, NoneType)):
+      raise TypeException('m_view', value, QTreeView, NoneType)
+    #  writes the data member QTreeView *
+    #      qdesigner_internal::SheetDelegate::m_view
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal13SheetDelegate6m_view',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

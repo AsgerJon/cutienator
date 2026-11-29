@@ -303,3 +303,44 @@ bool ritual_take_QQuickTransform(
     void *call) {
   return static_cast<CuteQQuickTransform *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QQuickTransform *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickTransform *> *ritual_list_make_QQuickTransform_ptr() {
+  return new QList<QQuickTransform *>();
+}
+
+//  void QList<QQuickTransform *>::append(const QQuickTransform * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickTransform_ptr(
+    QList<QQuickTransform *> *self,
+    QQuickTransform *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickTransform *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickTransform_ptr(
+    const QList<QQuickTransform *> *self) {
+  return self->size();
+}
+
+//  const QQuickTransform * &QList<QQuickTransform *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickTransform *ritual_list_at_QQuickTransform_ptr(
+    const QList<QQuickTransform *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickTransform *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickTransform_ptr(QList<QQuickTransform *> *self) {
+  delete self;
+}

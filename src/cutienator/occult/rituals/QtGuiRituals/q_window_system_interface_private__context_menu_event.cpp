@@ -37,3 +37,87 @@ void ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventD1Ev(
 }
 
 #endif  // !defined(QT_NO_CONTEXTMENU)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_CONTEXTMENU)
+
+//  QWindowSystemInterfacePrivate::ContextMenuEvent::ContextMenuEvent(const
+//      QWindowSystemInterfacePrivate::ContextMenuEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::ContextMenuEvent *ritual_ZN29QWindowSystemInterfacePrivate16ContextMenuEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::ContextMenuEvent *other) {
+  return new QWindowSystemInterfacePrivate::ContextMenuEvent(*other);
+}
+
+//  reads the data member bool
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::mouseTriggered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent14mouseTriggered(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self) {
+  return self->mouseTriggered;
+}
+
+//  writes the data member bool
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::mouseTriggered
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent14mouseTriggered(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self,
+    bool value) {
+  self->mouseTriggered = value;
+}
+
+//  reads the data member QPoint
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::pos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent3pos(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self) {
+  return &self->pos;
+}
+
+//  writes the data member QPoint
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent3pos(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self,
+    const QPoint *value) {
+  self->pos = *value;
+}
+
+//  reads the data member QPoint
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::globalPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent9globalPos(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self) {
+  return &self->globalPos;
+}
+
+//  writes the data member QPoint
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::globalPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9globalPos(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self,
+    const QPoint *value) {
+  self->globalPos = *value;
+}
+
+//  reads the data member Qt::KeyboardModifiers
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::modifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QWindowSystemInterfacePrivate16ContextMenuEvent9modifiers(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self) {
+  return static_cast<int>(self->modifiers.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers
+//      QWindowSystemInterfacePrivate::ContextMenuEvent::modifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate16ContextMenuEvent9modifiers(
+    QWindowSystemInterfacePrivate::ContextMenuEvent *self,
+    int value) {
+  self->modifiers = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+#endif  // !defined(QT_NO_CONTEXTMENU)

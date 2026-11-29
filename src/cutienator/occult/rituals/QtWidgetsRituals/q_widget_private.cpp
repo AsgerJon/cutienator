@@ -2104,3 +2104,870 @@ void ritual_ZN14QWidgetPrivate22invalidateBackingStoreI5QRectEEvRKT_(
     const QRect *t) {
   self->invalidateBackingStore<QRect>(*t);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtWidgets/qsizepolicy.h>
+#include <QtGui/qaction.h>
+
+//  reads the data member QWidget * QWidgetPrivate::focus_next
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QWidgetPrivate10focus_next(QWidgetPrivate *self) {
+  return self->focus_next;
+}
+
+//  writes the data member QWidget * QWidgetPrivate::focus_next
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate10focus_next(
+    QWidgetPrivate *self,
+    QWidget *value) {
+  self->focus_next = value;
+}
+
+//  reads the data member QWidget * QWidgetPrivate::focus_prev
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QWidgetPrivate10focus_prev(QWidgetPrivate *self) {
+  return self->focus_prev;
+}
+
+//  writes the data member QWidget * QWidgetPrivate::focus_prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate10focus_prev(
+    QWidgetPrivate *self,
+    QWidget *value) {
+  self->focus_prev = value;
+}
+
+//  reads the data member QWidget * QWidgetPrivate::focus_child
+extern "C" Q_DECL_EXPORT
+QWidget *ritual_get_14QWidgetPrivate11focus_child(QWidgetPrivate *self) {
+  return self->focus_child;
+}
+
+//  writes the data member QWidget * QWidgetPrivate::focus_child
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11focus_child(
+    QWidgetPrivate *self,
+    QWidget *value) {
+  self->focus_child = value;
+}
+
+//  reads the data member QLayout * QWidgetPrivate::layout
+extern "C" Q_DECL_EXPORT
+QLayout *ritual_get_14QWidgetPrivate6layout(QWidgetPrivate *self) {
+  return self->layout;
+}
+
+//  writes the data member QLayout * QWidgetPrivate::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate6layout(
+    QWidgetPrivate *self,
+    QLayout *value) {
+  self->layout = value;
+}
+
+//  reads the data member QRegion * QWidgetPrivate::needsFlush
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_14QWidgetPrivate10needsFlush(QWidgetPrivate *self) {
+  return self->needsFlush;
+}
+
+//  writes the data member QRegion * QWidgetPrivate::needsFlush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate10needsFlush(
+    QWidgetPrivate *self,
+    QRegion *value) {
+  self->needsFlush = value;
+}
+
+//  reads the data member QPaintDevice * QWidgetPrivate::redirectDev
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_14QWidgetPrivate11redirectDev(
+    QWidgetPrivate *self) {
+  return self->redirectDev;
+}
+
+//  writes the data member QPaintDevice * QWidgetPrivate::redirectDev
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11redirectDev(
+    QWidgetPrivate *self,
+    QPaintDevice *value) {
+  self->redirectDev = value;
+}
+
+//  reads the data member QWidgetItemV2 * QWidgetPrivate::widgetItem
+extern "C" Q_DECL_EXPORT
+QWidgetItemV2 *ritual_get_14QWidgetPrivate10widgetItem(
+    QWidgetPrivate *self) {
+  return self->widgetItem;
+}
+
+//  writes the data member QWidgetItemV2 * QWidgetPrivate::widgetItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate10widgetItem(
+    QWidgetPrivate *self,
+    QWidgetItemV2 *value) {
+  self->widgetItem = value;
+}
+
+//  reads the data member QPaintEngine * QWidgetPrivate::extraPaintEngine
+extern "C" Q_DECL_EXPORT
+QPaintEngine *ritual_get_14QWidgetPrivate16extraPaintEngine(
+    QWidgetPrivate *self) {
+  return self->extraPaintEngine;
+}
+
+//  writes the data member QPaintEngine * QWidgetPrivate::extraPaintEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate16extraPaintEngine(
+    QWidgetPrivate *self,
+    QPaintEngine *value) {
+  self->extraPaintEngine = value;
+}
+
+//  reads the data member const QMetaObject * QWidgetPrivate::polished
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_14QWidgetPrivate8polished(
+    QWidgetPrivate *self) {
+  return self->polished;
+}
+
+//  writes the data member const QMetaObject * QWidgetPrivate::polished
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate8polished(
+    QWidgetPrivate *self,
+    const QMetaObject *value) {
+  self->polished = value;
+}
+
+//  reads the data member QGraphicsEffect * QWidgetPrivate::graphicsEffect
+extern "C" Q_DECL_EXPORT
+QGraphicsEffect *ritual_get_14QWidgetPrivate14graphicsEffect(
+    QWidgetPrivate *self) {
+  return self->graphicsEffect;
+}
+
+//  writes the data member QGraphicsEffect * QWidgetPrivate::graphicsEffect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate14graphicsEffect(
+    QWidgetPrivate *self,
+    QGraphicsEffect *value) {
+  self->graphicsEffect = value;
+}
+
+#if !defined(QT_NO_IM)
+//  reads the data member Qt::InputMethodHints QWidgetPrivate::imHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QWidgetPrivate7imHints(QWidgetPrivate *self) {
+  return static_cast<int>(self->imHints.toInt());
+}
+#endif  // !defined(QT_NO_IM)
+
+#if !defined(QT_NO_IM)
+//  writes the data member Qt::InputMethodHints QWidgetPrivate::imHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate7imHints(QWidgetPrivate *self, int value) {
+  self->imHints = QFlags<Qt::InputMethodHint>::fromInt(value);
+}
+#endif  // !defined(QT_NO_IM)
+
+//  reads the data member QRegion QWidgetPrivate::opaqueChildren
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_14QWidgetPrivate14opaqueChildren(QWidgetPrivate *self) {
+  return &self->opaqueChildren;
+}
+
+//  writes the data member QRegion QWidgetPrivate::opaqueChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate14opaqueChildren(
+    QWidgetPrivate *self,
+    const QRegion *value) {
+  self->opaqueChildren = *value;
+}
+
+//  reads the data member QRegion QWidgetPrivate::dirty
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_14QWidgetPrivate5dirty(QWidgetPrivate *self) {
+  return &self->dirty;
+}
+
+//  writes the data member QRegion QWidgetPrivate::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate5dirty(
+    QWidgetPrivate *self,
+    const QRegion *value) {
+  self->dirty = *value;
+}
+
+#if QT_CONFIG(tooltip)
+//  reads the data member QString QWidgetPrivate::toolTip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWidgetPrivate7toolTip(QWidgetPrivate *self) {
+  return new QString(self->toolTip);
+}
+#endif  // QT_CONFIG(tooltip)
+
+#if QT_CONFIG(tooltip)
+//  writes the data member QString QWidgetPrivate::toolTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate7toolTip(
+    QWidgetPrivate *self,
+    const QString *value) {
+  self->toolTip = *value;
+}
+#endif  // QT_CONFIG(tooltip)
+
+#if QT_CONFIG(tooltip)
+//  reads the data member int QWidgetPrivate::toolTipDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QWidgetPrivate15toolTipDuration(QWidgetPrivate *self) {
+  return self->toolTipDuration;
+}
+#endif  // QT_CONFIG(tooltip)
+
+#if QT_CONFIG(tooltip)
+//  writes the data member int QWidgetPrivate::toolTipDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate15toolTipDuration(
+    QWidgetPrivate *self,
+    int value) {
+  self->toolTipDuration = value;
+}
+#endif  // QT_CONFIG(tooltip)
+
+#if QT_CONFIG(statustip)
+//  reads the data member QString QWidgetPrivate::statusTip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWidgetPrivate9statusTip(QWidgetPrivate *self) {
+  return new QString(self->statusTip);
+}
+#endif  // QT_CONFIG(statustip)
+
+#if QT_CONFIG(statustip)
+//  writes the data member QString QWidgetPrivate::statusTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate9statusTip(
+    QWidgetPrivate *self,
+    const QString *value) {
+  self->statusTip = *value;
+}
+#endif  // QT_CONFIG(statustip)
+
+#if QT_CONFIG(whatsthis)
+//  reads the data member QString QWidgetPrivate::whatsThis
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWidgetPrivate9whatsThis(QWidgetPrivate *self) {
+  return new QString(self->whatsThis);
+}
+#endif  // QT_CONFIG(whatsthis)
+
+#if QT_CONFIG(whatsthis)
+//  writes the data member QString QWidgetPrivate::whatsThis
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate9whatsThis(
+    QWidgetPrivate *self,
+    const QString *value) {
+  self->whatsThis = *value;
+}
+#endif  // QT_CONFIG(whatsthis)
+
+#if QT_CONFIG(accessibility)
+//  reads the data member QString QWidgetPrivate::accessibleName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWidgetPrivate14accessibleName(QWidgetPrivate *self) {
+  return new QString(self->accessibleName);
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  writes the data member QString QWidgetPrivate::accessibleName
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate14accessibleName(
+    QWidgetPrivate *self,
+    const QString *value) {
+  self->accessibleName = *value;
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  reads the data member QString QWidgetPrivate::accessibleDescription
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWidgetPrivate21accessibleDescription(
+    QWidgetPrivate *self) {
+  return new QString(self->accessibleDescription);
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  writes the data member QString QWidgetPrivate::accessibleDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate21accessibleDescription(
+    QWidgetPrivate *self,
+    const QString *value) {
+  self->accessibleDescription = *value;
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  reads the data member QString QWidgetPrivate::accessibleIdentifier
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QWidgetPrivate20accessibleIdentifier(
+    QWidgetPrivate *self) {
+  return new QString(self->accessibleIdentifier);
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  writes the data member QString QWidgetPrivate::accessibleIdentifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate20accessibleIdentifier(
+    QWidgetPrivate *self,
+    const QString *value) {
+  self->accessibleIdentifier = *value;
+}
+#endif  // QT_CONFIG(accessibility)
+
+//  reads the data member uint QWidgetPrivate::directFontResolveMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate21directFontResolveMask(
+    QWidgetPrivate *self) {
+  return self->directFontResolveMask;
+}
+
+//  writes the data member uint QWidgetPrivate::directFontResolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate21directFontResolveMask(
+    QWidgetPrivate *self,
+    uint value) {
+  self->directFontResolveMask = value;
+}
+
+//  reads the data member uint QWidgetPrivate::inheritedFontResolveMask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate24inheritedFontResolveMask(
+    QWidgetPrivate *self) {
+  return self->inheritedFontResolveMask;
+}
+
+//  writes the data member uint QWidgetPrivate::inheritedFontResolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate24inheritedFontResolveMask(
+    QWidgetPrivate *self,
+    uint value) {
+  self->inheritedFontResolveMask = value;
+}
+
+//  reads the data member decltype(std::declval<QPalette>().resolveMask())
+//      QWidgetPrivate::directPaletteResolveMask
+extern "C" Q_DECL_EXPORT
+decltype(std::declval<QPalette>().resolveMask()) ritual_get_14QWidgetPrivate24directPaletteResolveMask(
+    QWidgetPrivate *self) {
+  return self->directPaletteResolveMask;
+}
+
+//  writes the data member decltype(std::declval<QPalette>().resolveMask())
+//      QWidgetPrivate::directPaletteResolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate24directPaletteResolveMask(
+    QWidgetPrivate *self,
+    decltype(std::declval<QPalette>().resolveMask()) value) {
+  self->directPaletteResolveMask = value;
+}
+
+//  reads the data member QPalette::ResolveMask
+//      QWidgetPrivate::inheritedPaletteResolveMask
+extern "C" Q_DECL_EXPORT
+QPalette::ResolveMask ritual_get_14QWidgetPrivate27inheritedPaletteResolveMask(
+    QWidgetPrivate *self) {
+  return self->inheritedPaletteResolveMask;
+}
+
+//  writes the data member QPalette::ResolveMask
+//      QWidgetPrivate::inheritedPaletteResolveMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate27inheritedPaletteResolveMask(
+    QWidgetPrivate *self,
+    QPalette::ResolveMask value) {
+  self->inheritedPaletteResolveMask = value;
+}
+
+//  reads the data member short QWidgetPrivate::leftmargin
+extern "C" Q_DECL_EXPORT
+short ritual_get_14QWidgetPrivate10leftmargin(QWidgetPrivate *self) {
+  return self->leftmargin;
+}
+
+//  writes the data member short QWidgetPrivate::leftmargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate10leftmargin(
+    QWidgetPrivate *self,
+    short value) {
+  self->leftmargin = value;
+}
+
+//  reads the data member short QWidgetPrivate::topmargin
+extern "C" Q_DECL_EXPORT
+short ritual_get_14QWidgetPrivate9topmargin(QWidgetPrivate *self) {
+  return self->topmargin;
+}
+
+//  writes the data member short QWidgetPrivate::topmargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate9topmargin(
+    QWidgetPrivate *self,
+    short value) {
+  self->topmargin = value;
+}
+
+//  reads the data member short QWidgetPrivate::rightmargin
+extern "C" Q_DECL_EXPORT
+short ritual_get_14QWidgetPrivate11rightmargin(QWidgetPrivate *self) {
+  return self->rightmargin;
+}
+
+//  writes the data member short QWidgetPrivate::rightmargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11rightmargin(
+    QWidgetPrivate *self,
+    short value) {
+  self->rightmargin = value;
+}
+
+//  reads the data member short QWidgetPrivate::bottommargin
+extern "C" Q_DECL_EXPORT
+short ritual_get_14QWidgetPrivate12bottommargin(QWidgetPrivate *self) {
+  return self->bottommargin;
+}
+
+//  writes the data member short QWidgetPrivate::bottommargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate12bottommargin(
+    QWidgetPrivate *self,
+    short value) {
+  self->bottommargin = value;
+}
+
+//  reads the data member signed char QWidgetPrivate::leftLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+signed char ritual_get_14QWidgetPrivate20leftLayoutItemMargin(
+    QWidgetPrivate *self) {
+  return self->leftLayoutItemMargin;
+}
+
+//  writes the data member signed char QWidgetPrivate::leftLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate20leftLayoutItemMargin(
+    QWidgetPrivate *self,
+    signed char value) {
+  self->leftLayoutItemMargin = value;
+}
+
+//  reads the data member signed char QWidgetPrivate::topLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+signed char ritual_get_14QWidgetPrivate19topLayoutItemMargin(
+    QWidgetPrivate *self) {
+  return self->topLayoutItemMargin;
+}
+
+//  writes the data member signed char QWidgetPrivate::topLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate19topLayoutItemMargin(
+    QWidgetPrivate *self,
+    signed char value) {
+  self->topLayoutItemMargin = value;
+}
+
+//  reads the data member signed char QWidgetPrivate::rightLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+signed char ritual_get_14QWidgetPrivate21rightLayoutItemMargin(
+    QWidgetPrivate *self) {
+  return self->rightLayoutItemMargin;
+}
+
+//  writes the data member signed char QWidgetPrivate::rightLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate21rightLayoutItemMargin(
+    QWidgetPrivate *self,
+    signed char value) {
+  self->rightLayoutItemMargin = value;
+}
+
+//  reads the data member signed char QWidgetPrivate::bottomLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+signed char ritual_get_14QWidgetPrivate22bottomLayoutItemMargin(
+    QWidgetPrivate *self) {
+  return self->bottomLayoutItemMargin;
+}
+
+//  writes the data member signed char QWidgetPrivate::bottomLayoutItemMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate22bottomLayoutItemMargin(
+    QWidgetPrivate *self,
+    signed char value) {
+  self->bottomLayoutItemMargin = value;
+}
+
+//  reads the data member Qt::HANDLE QWidgetPrivate::hd
+extern "C" Q_DECL_EXPORT
+Qt::HANDLE ritual_get_14QWidgetPrivate2hd(QWidgetPrivate *self) {
+  return self->hd;
+}
+
+//  writes the data member Qt::HANDLE QWidgetPrivate::hd
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate2hd(QWidgetPrivate *self, Qt::HANDLE value) {
+  self->hd = value;
+}
+
+//  reads the data member QWidgetData QWidgetPrivate::data
+extern "C" Q_DECL_EXPORT
+QWidgetData *ritual_get_14QWidgetPrivate4data(QWidgetPrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QWidgetData QWidgetPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate4data(
+    QWidgetPrivate *self,
+    const QWidgetData *value) {
+  self->data = *value;
+}
+
+//  reads the data member QSizePolicy QWidgetPrivate::size_policy
+extern "C" Q_DECL_EXPORT
+QSizePolicy *ritual_get_14QWidgetPrivate11size_policy(QWidgetPrivate *self) {
+  return &self->size_policy;
+}
+
+//  writes the data member QSizePolicy QWidgetPrivate::size_policy
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11size_policy(
+    QWidgetPrivate *self,
+    const QSizePolicy *value) {
+  self->size_policy = *value;
+}
+
+//  reads the data member QLocale QWidgetPrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_14QWidgetPrivate6locale(QWidgetPrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QWidgetPrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate6locale(
+    QWidgetPrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member QPoint QWidgetPrivate::redirectOffset
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_14QWidgetPrivate14redirectOffset(QWidgetPrivate *self) {
+  return &self->redirectOffset;
+}
+
+//  writes the data member QPoint QWidgetPrivate::redirectOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate14redirectOffset(
+    QWidgetPrivate *self,
+    const QPoint *value) {
+  self->redirectOffset = *value;
+}
+
+#if !defined(QT_NO_ACTION)
+//  reads the data member QList<QAction *> QWidgetPrivate::actions
+extern "C" Q_DECL_EXPORT
+QList<QAction *> *ritual_get_14QWidgetPrivate7actions(QWidgetPrivate *self) {
+  return &self->actions;
+}
+#endif  // !defined(QT_NO_ACTION)
+
+#if !defined(QT_NO_ACTION)
+//  writes the data member QList<QAction *> QWidgetPrivate::actions
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate7actions(
+    QWidgetPrivate *self,
+    const QList<QAction *> *value) {
+  self->actions = *value;
+}
+#endif  // !defined(QT_NO_ACTION)
+
+//  reads the data member QPalette::ColorRole QWidgetPrivate::fg_role
+extern "C" Q_DECL_EXPORT
+QPalette::ColorRole ritual_get_14QWidgetPrivate7fg_role(
+    QWidgetPrivate *self) {
+  return self->fg_role;
+}
+
+//  writes the data member QPalette::ColorRole QWidgetPrivate::fg_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate7fg_role(
+    QWidgetPrivate *self,
+    QPalette::ColorRole value) {
+  self->fg_role = value;
+}
+
+//  reads the data member QPalette::ColorRole QWidgetPrivate::bg_role
+extern "C" Q_DECL_EXPORT
+QPalette::ColorRole ritual_get_14QWidgetPrivate7bg_role(
+    QWidgetPrivate *self) {
+  return self->bg_role;
+}
+
+//  writes the data member QPalette::ColorRole QWidgetPrivate::bg_role
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate7bg_role(
+    QWidgetPrivate *self,
+    QPalette::ColorRole value) {
+  self->bg_role = value;
+}
+
+//  reads the data member uint QWidgetPrivate::dirtyOpaqueChildren
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate19dirtyOpaqueChildren(QWidgetPrivate *self) {
+  return self->dirtyOpaqueChildren;
+}
+
+//  writes the data member uint QWidgetPrivate::dirtyOpaqueChildren
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate19dirtyOpaqueChildren(
+    QWidgetPrivate *self,
+    uint value) {
+  self->dirtyOpaqueChildren = value;
+}
+
+//  reads the data member uint QWidgetPrivate::isOpaque
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate8isOpaque(QWidgetPrivate *self) {
+  return self->isOpaque;
+}
+
+//  writes the data member uint QWidgetPrivate::isOpaque
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate8isOpaque(QWidgetPrivate *self, uint value) {
+  self->isOpaque = value;
+}
+
+//  reads the data member uint QWidgetPrivate::retainSizeWhenHiddenChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate27retainSizeWhenHiddenChanged(
+    QWidgetPrivate *self) {
+  return self->retainSizeWhenHiddenChanged;
+}
+
+//  writes the data member uint QWidgetPrivate::retainSizeWhenHiddenChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate27retainSizeWhenHiddenChanged(
+    QWidgetPrivate *self,
+    uint value) {
+  self->retainSizeWhenHiddenChanged = value;
+}
+
+//  reads the data member uint QWidgetPrivate::inDirtyList
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate11inDirtyList(QWidgetPrivate *self) {
+  return self->inDirtyList;
+}
+
+//  writes the data member uint QWidgetPrivate::inDirtyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate11inDirtyList(
+    QWidgetPrivate *self,
+    uint value) {
+  self->inDirtyList = value;
+}
+
+//  reads the data member uint QWidgetPrivate::isScrolled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate10isScrolled(QWidgetPrivate *self) {
+  return self->isScrolled;
+}
+
+//  writes the data member uint QWidgetPrivate::isScrolled
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate10isScrolled(
+    QWidgetPrivate *self,
+    uint value) {
+  self->isScrolled = value;
+}
+
+//  reads the data member uint QWidgetPrivate::isMoved
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate7isMoved(QWidgetPrivate *self) {
+  return self->isMoved;
+}
+
+//  writes the data member uint QWidgetPrivate::isMoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate7isMoved(QWidgetPrivate *self, uint value) {
+  self->isMoved = value;
+}
+
+//  reads the data member uint QWidgetPrivate::usesDoubleBufferedGLContext
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate27usesDoubleBufferedGLContext(
+    QWidgetPrivate *self) {
+  return self->usesDoubleBufferedGLContext;
+}
+
+//  writes the data member uint QWidgetPrivate::usesDoubleBufferedGLContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate27usesDoubleBufferedGLContext(
+    QWidgetPrivate *self,
+    uint value) {
+  self->usesDoubleBufferedGLContext = value;
+}
+
+//  reads the data member uint QWidgetPrivate::mustHaveWindowHandle
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate20mustHaveWindowHandle(
+    QWidgetPrivate *self) {
+  return self->mustHaveWindowHandle;
+}
+
+//  writes the data member uint QWidgetPrivate::mustHaveWindowHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate20mustHaveWindowHandle(
+    QWidgetPrivate *self,
+    uint value) {
+  self->mustHaveWindowHandle = value;
+}
+
+//  reads the data member uint QWidgetPrivate::renderToTexture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate15renderToTexture(QWidgetPrivate *self) {
+  return self->renderToTexture;
+}
+
+//  writes the data member uint QWidgetPrivate::renderToTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate15renderToTexture(
+    QWidgetPrivate *self,
+    uint value) {
+  self->renderToTexture = value;
+}
+
+//  reads the data member uint QWidgetPrivate::textureChildSeen
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate16textureChildSeen(QWidgetPrivate *self) {
+  return self->textureChildSeen;
+}
+
+//  writes the data member uint QWidgetPrivate::textureChildSeen
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate16textureChildSeen(
+    QWidgetPrivate *self,
+    uint value) {
+  self->textureChildSeen = value;
+}
+
+#if !defined(QT_NO_IM)
+//  reads the data member uint QWidgetPrivate::inheritsInputMethodHints
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate24inheritsInputMethodHints(
+    QWidgetPrivate *self) {
+  return self->inheritsInputMethodHints;
+}
+#endif  // !defined(QT_NO_IM)
+
+#if !defined(QT_NO_IM)
+//  writes the data member uint QWidgetPrivate::inheritsInputMethodHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate24inheritsInputMethodHints(
+    QWidgetPrivate *self,
+    uint value) {
+  self->inheritsInputMethodHints = value;
+}
+#endif  // !defined(QT_NO_IM)
+
+//  reads the data member uint QWidgetPrivate::renderToTextureReallyDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate26renderToTextureReallyDirty(
+    QWidgetPrivate *self) {
+  return self->renderToTextureReallyDirty;
+}
+
+//  writes the data member uint QWidgetPrivate::renderToTextureReallyDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate26renderToTextureReallyDirty(
+    QWidgetPrivate *self,
+    uint value) {
+  self->renderToTextureReallyDirty = value;
+}
+
+//  reads the data member uint QWidgetPrivate::usesRhiFlush
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate12usesRhiFlush(QWidgetPrivate *self) {
+  return self->usesRhiFlush;
+}
+
+//  writes the data member uint QWidgetPrivate::usesRhiFlush
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate12usesRhiFlush(
+    QWidgetPrivate *self,
+    uint value) {
+  self->usesRhiFlush = value;
+}
+
+//  reads the data member uint QWidgetPrivate::childrenHiddenByWState
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate22childrenHiddenByWState(
+    QWidgetPrivate *self) {
+  return self->childrenHiddenByWState;
+}
+
+//  writes the data member uint QWidgetPrivate::childrenHiddenByWState
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate22childrenHiddenByWState(
+    QWidgetPrivate *self,
+    uint value) {
+  self->childrenHiddenByWState = value;
+}
+
+//  reads the data member uint QWidgetPrivate::childrenShownByExpose
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate21childrenShownByExpose(
+    QWidgetPrivate *self) {
+  return self->childrenShownByExpose;
+}
+
+//  writes the data member uint QWidgetPrivate::childrenShownByExpose
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate21childrenShownByExpose(
+    QWidgetPrivate *self,
+    uint value) {
+  self->childrenShownByExpose = value;
+}
+
+//  reads the data member uint QWidgetPrivate::dontSetExplicitShowHide
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate23dontSetExplicitShowHide(
+    QWidgetPrivate *self) {
+  return self->dontSetExplicitShowHide;
+}
+
+//  writes the data member uint QWidgetPrivate::dontSetExplicitShowHide
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate23dontSetExplicitShowHide(
+    QWidgetPrivate *self,
+    uint value) {
+  self->dontSetExplicitShowHide = value;
+}
+
+//  reads the data member uint QWidgetPrivate::inheritStyleRecursionGuard
+extern "C" Q_DECL_EXPORT
+uint ritual_get_14QWidgetPrivate26inheritStyleRecursionGuard(
+    QWidgetPrivate *self) {
+  return self->inheritStyleRecursionGuard;
+}
+
+//  writes the data member uint QWidgetPrivate::inheritStyleRecursionGuard
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QWidgetPrivate26inheritStyleRecursionGuard(
+    QWidgetPrivate *self,
+    uint value) {
+  self->inheritStyleRecursionGuard = value;
+}

@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
+from ..occult import Rituals
 from . import QSGTexture, QSGTransformNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,8 +54,8 @@ class QSGTextNode(QSGTransformNode):
   'selectionTextColor', 'setRenderType', 'renderType',
   'setRenderTypeQuality', 'renderTypeQuality', 'setFiltering', 'filtering',
   'clear', 'setViewport', 'viewport', 'addTextLayout', 'addTextDocument',
-  'doAddTextLayout', 'doAddTextDocument'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'doAddTextLayout', 'doAddTextDocument'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -646,6 +647,19 @@ class QSGTextNode(QSGTransformNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGTextNode::QSGTextNode()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsgtextnode.html#QSGTextNode
+    """
+    #  QSGTextNode::QSGTextNode()
+    self._noteCreation(QSGTextNode, lambda: Rituals.call(
+        'ritual_ZN11QSGTextNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

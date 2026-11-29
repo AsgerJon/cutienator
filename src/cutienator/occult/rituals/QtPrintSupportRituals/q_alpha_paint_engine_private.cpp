@@ -363,3 +363,361 @@ bool ritual_take_QAlphaPaintEnginePrivate(
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_PRINTER)
+#include <QtGui/qregion.h>
+#include <QtGui/qtransform.h>
+#include <QtGui/qpen.h>
+#include <QtCore/qlist.h>
+
+//  QAlphaPaintEnginePrivate::QAlphaPaintEnginePrivate(const
+//      QAlphaPaintEnginePrivate &other)
+extern "C" Q_DECL_EXPORT
+QAlphaPaintEnginePrivate *ritual_ZN24QAlphaPaintEnginePrivateC1ERKS_(
+    const QAlphaPaintEnginePrivate *other) {
+  return new CuteQAlphaPaintEnginePrivate(*other);
+}
+
+//  reads the data member int QAlphaPaintEnginePrivate::m_pass
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAlphaPaintEnginePrivate6m_pass(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_pass;
+}
+
+//  writes the data member int QAlphaPaintEnginePrivate::m_pass
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate6m_pass(
+    QAlphaPaintEnginePrivate *self,
+    int value) {
+  self->m_pass = value;
+}
+
+//  reads the data member QPicture * QAlphaPaintEnginePrivate::m_pic
+extern "C" Q_DECL_EXPORT
+QPicture *ritual_get_24QAlphaPaintEnginePrivate5m_pic(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_pic;
+}
+
+//  writes the data member QPicture * QAlphaPaintEnginePrivate::m_pic
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate5m_pic(
+    QAlphaPaintEnginePrivate *self,
+    QPicture *value) {
+  self->m_pic = value;
+}
+
+//  reads the data member QPaintEngine *
+//      QAlphaPaintEnginePrivate::m_picengine
+extern "C" Q_DECL_EXPORT
+QPaintEngine *ritual_get_24QAlphaPaintEnginePrivate11m_picengine(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_picengine;
+}
+
+//  writes the data member QPaintEngine *
+//      QAlphaPaintEnginePrivate::m_picengine
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate11m_picengine(
+    QAlphaPaintEnginePrivate *self,
+    QPaintEngine *value) {
+  self->m_picengine = value;
+}
+
+//  reads the data member QPainter * QAlphaPaintEnginePrivate::m_picpainter
+extern "C" Q_DECL_EXPORT
+QPainter *ritual_get_24QAlphaPaintEnginePrivate12m_picpainter(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_picpainter;
+}
+
+//  writes the data member QPainter * QAlphaPaintEnginePrivate::m_picpainter
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate12m_picpainter(
+    QAlphaPaintEnginePrivate *self,
+    QPainter *value) {
+  self->m_picpainter = value;
+}
+
+//  reads the data member QPaintEngine::PaintEngineFeatures
+//      QAlphaPaintEnginePrivate::m_savedcaps
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAlphaPaintEnginePrivate11m_savedcaps(
+    QAlphaPaintEnginePrivate *self) {
+  return static_cast<int>(self->m_savedcaps.toInt());
+}
+
+//  writes the data member QPaintEngine::PaintEngineFeatures
+//      QAlphaPaintEnginePrivate::m_savedcaps
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate11m_savedcaps(
+    QAlphaPaintEnginePrivate *self,
+    int value) {
+  self->m_savedcaps = QFlags<QPaintEngine::PaintEngineFeature>::fromInt(value);
+}
+
+//  reads the data member QPaintDevice * QAlphaPaintEnginePrivate::m_pdev
+extern "C" Q_DECL_EXPORT
+QPaintDevice *ritual_get_24QAlphaPaintEnginePrivate6m_pdev(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_pdev;
+}
+
+//  writes the data member QPaintDevice * QAlphaPaintEnginePrivate::m_pdev
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate6m_pdev(
+    QAlphaPaintEnginePrivate *self,
+    QPaintDevice *value) {
+  self->m_pdev = value;
+}
+
+//  reads the data member QRegion QAlphaPaintEnginePrivate::m_alphargn
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_24QAlphaPaintEnginePrivate10m_alphargn(
+    QAlphaPaintEnginePrivate *self) {
+  return &self->m_alphargn;
+}
+
+//  writes the data member QRegion QAlphaPaintEnginePrivate::m_alphargn
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate10m_alphargn(
+    QAlphaPaintEnginePrivate *self,
+    const QRegion *value) {
+  self->m_alphargn = *value;
+}
+
+//  reads the data member QRegion QAlphaPaintEnginePrivate::m_cliprgn
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_24QAlphaPaintEnginePrivate9m_cliprgn(
+    QAlphaPaintEnginePrivate *self) {
+  return &self->m_cliprgn;
+}
+
+//  writes the data member QRegion QAlphaPaintEnginePrivate::m_cliprgn
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate9m_cliprgn(
+    QAlphaPaintEnginePrivate *self,
+    const QRegion *value) {
+  self->m_cliprgn = *value;
+}
+
+//  reads the data member QRegion QAlphaPaintEnginePrivate::m_cachedDirtyRgn
+extern "C" Q_DECL_EXPORT
+QRegion *ritual_get_24QAlphaPaintEnginePrivate16m_cachedDirtyRgn(
+    QAlphaPaintEnginePrivate *self) {
+  return &self->m_cachedDirtyRgn;
+}
+
+//  writes the data member QRegion QAlphaPaintEnginePrivate::m_cachedDirtyRgn
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate16m_cachedDirtyRgn(
+    QAlphaPaintEnginePrivate *self,
+    const QRegion *value) {
+  self->m_cachedDirtyRgn = *value;
+}
+
+//  reads the data member int QAlphaPaintEnginePrivate::m_numberOfCachedRects
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAlphaPaintEnginePrivate21m_numberOfCachedRects(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_numberOfCachedRects;
+}
+
+//  writes the data member int
+//      QAlphaPaintEnginePrivate::m_numberOfCachedRects
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate21m_numberOfCachedRects(
+    QAlphaPaintEnginePrivate *self,
+    int value) {
+  self->m_numberOfCachedRects = value;
+}
+
+//  reads the data member QList<QRect> QAlphaPaintEnginePrivate::m_dirtyRects
+extern "C" Q_DECL_EXPORT
+QList<QRect> *ritual_get_24QAlphaPaintEnginePrivate12m_dirtyRects(
+    QAlphaPaintEnginePrivate *self) {
+  return &self->m_dirtyRects;
+}
+
+//  writes the data member QList<QRect>
+//      QAlphaPaintEnginePrivate::m_dirtyRects
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate12m_dirtyRects(
+    QAlphaPaintEnginePrivate *self,
+    const QList<QRect> *value) {
+  self->m_dirtyRects = *value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_hasalpha
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate10m_hasalpha(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_hasalpha;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_hasalpha
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate10m_hasalpha(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_hasalpha = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_alphaPen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate10m_alphaPen(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_alphaPen;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_alphaPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate10m_alphaPen(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_alphaPen = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_alphaBrush
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate12m_alphaBrush(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_alphaBrush;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_alphaBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate12m_alphaBrush(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_alphaBrush = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_alphaOpacity
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate14m_alphaOpacity(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_alphaOpacity;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_alphaOpacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate14m_alphaOpacity(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_alphaOpacity = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_advancedPen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate13m_advancedPen(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_advancedPen;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_advancedPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate13m_advancedPen(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_advancedPen = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_advancedBrush
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate15m_advancedBrush(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_advancedBrush;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_advancedBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate15m_advancedBrush(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_advancedBrush = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_complexTransform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate18m_complexTransform(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_complexTransform;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_complexTransform
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate18m_complexTransform(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_complexTransform = value;
+}
+
+//  reads the data member bool
+//      QAlphaPaintEnginePrivate::m_emulateProjectiveTransforms
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate29m_emulateProjectiveTransforms(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_emulateProjectiveTransforms;
+}
+
+//  writes the data member bool
+//      QAlphaPaintEnginePrivate::m_emulateProjectiveTransforms
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate29m_emulateProjectiveTransforms(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_emulateProjectiveTransforms = value;
+}
+
+//  reads the data member bool QAlphaPaintEnginePrivate::m_continueCall
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QAlphaPaintEnginePrivate14m_continueCall(
+    QAlphaPaintEnginePrivate *self) {
+  return self->m_continueCall;
+}
+
+//  writes the data member bool QAlphaPaintEnginePrivate::m_continueCall
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate14m_continueCall(
+    QAlphaPaintEnginePrivate *self,
+    bool value) {
+  self->m_continueCall = value;
+}
+
+//  reads the data member QTransform QAlphaPaintEnginePrivate::m_transform
+extern "C" Q_DECL_EXPORT
+QTransform *ritual_get_24QAlphaPaintEnginePrivate11m_transform(
+    QAlphaPaintEnginePrivate *self) {
+  return &self->m_transform;
+}
+
+//  writes the data member QTransform QAlphaPaintEnginePrivate::m_transform
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate11m_transform(
+    QAlphaPaintEnginePrivate *self,
+    const QTransform *value) {
+  self->m_transform = *value;
+}
+
+//  reads the data member QPen QAlphaPaintEnginePrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_24QAlphaPaintEnginePrivate5m_pen(
+    QAlphaPaintEnginePrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QAlphaPaintEnginePrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAlphaPaintEnginePrivate5m_pen(
+    QAlphaPaintEnginePrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+#endif  // !defined(QT_NO_PRINTER)

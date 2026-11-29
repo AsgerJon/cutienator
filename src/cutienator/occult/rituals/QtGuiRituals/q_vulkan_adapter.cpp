@@ -102,3 +102,53 @@ QRhiDriverInfo *ritual_own_ZNK14QVulkanAdapter4infoEv(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVulkanAdapter::QVulkanAdapter()
+extern "C" Q_DECL_EXPORT
+QVulkanAdapter *ritual_ZN14QVulkanAdapterC1Ev() {
+  return new CuteQVulkanAdapter();
+}
+
+//  QVulkanAdapter::QVulkanAdapter(const QVulkanAdapter &other)
+extern "C" Q_DECL_EXPORT
+QVulkanAdapter *ritual_ZN14QVulkanAdapterC1ERKS_(
+    const QVulkanAdapter *other) {
+  return new CuteQVulkanAdapter(*other);
+}
+
+//  reads the data member VkPhysicalDevice QVulkanAdapter::physDev
+extern "C" Q_DECL_EXPORT
+VkPhysicalDevice ritual_get_14QVulkanAdapter7physDev(QVulkanAdapter *self) {
+  return self->physDev;
+}
+
+//  writes the data member VkPhysicalDevice QVulkanAdapter::physDev
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QVulkanAdapter7physDev(
+    QVulkanAdapter *self,
+    VkPhysicalDevice value) {
+  self->physDev = value;
+}
+
+//  reads the data member QRhiDriverInfo QVulkanAdapter::adapterInfo
+extern "C" Q_DECL_EXPORT
+QRhiDriverInfo *ritual_get_14QVulkanAdapter11adapterInfo(
+    QVulkanAdapter *self) {
+  return &self->adapterInfo;
+}
+
+//  writes the data member QRhiDriverInfo QVulkanAdapter::adapterInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QVulkanAdapter11adapterInfo(
+    QVulkanAdapter *self,
+    const QRhiDriverInfo *value) {
+  self->adapterInfo = *value;
+}
+
+#endif  // QT_CONFIG(vulkan)

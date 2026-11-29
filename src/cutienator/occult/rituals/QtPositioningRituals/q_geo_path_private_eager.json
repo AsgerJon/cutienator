@@ -18,6 +18,26 @@
     "ritual_ZN20QGeoPathPrivateEager9markDirtyEv": ["nothing", "address"],
     "ritual_ZN20QGeoPathPrivateEager13addCoordinateERK14QGeoCoordinate": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoPathPrivateEager9m_deltaXs": ["address", "address"],
+    "ritual_set_20QGeoPathPrivateEager9m_deltaXs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QGeoPathPrivateEager6m_minX": ["double", "address"],
+    "ritual_set_20QGeoPathPrivateEager6m_minX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGeoPathPrivateEager6m_maxX": ["double", "address"],
+    "ritual_set_20QGeoPathPrivateEager6m_maxX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGeoPathPrivateEager9m_minLati": ["double", "address"],
+    "ritual_set_20QGeoPathPrivateEager9m_minLati": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QGeoPathPrivateEager9m_maxLati": ["double", "address"],
+    "ritual_set_20QGeoPathPrivateEager9m_maxLati": [
+      "nothing", "address", "double"
     ]
   }
 }

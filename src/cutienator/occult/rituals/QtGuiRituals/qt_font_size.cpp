@@ -12,3 +12,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QtFontSizeD1Ev(QtFontSize *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtFontSize::QtFontSize()
+extern "C" Q_DECL_EXPORT
+QtFontSize *ritual_ZN10QtFontSizeC1Ev() {
+  return new QtFontSize();
+}
+
+//  QtFontSize::QtFontSize(const QtFontSize &other)
+extern "C" Q_DECL_EXPORT
+QtFontSize *ritual_ZN10QtFontSizeC1ERKS_(const QtFontSize *other) {
+  return new QtFontSize(*other);
+}
+
+//  reads the data member void * QtFontSize::handle
+extern "C" Q_DECL_EXPORT
+void *ritual_get_10QtFontSize6handle(QtFontSize *self) {
+  return self->handle;
+}
+
+//  writes the data member void * QtFontSize::handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QtFontSize6handle(QtFontSize *self, void *value) {
+  self->handle = value;
+}
+
+//  reads the data member unsigned short QtFontSize::pixelSize
+extern "C" Q_DECL_EXPORT
+unsigned short ritual_get_10QtFontSize9pixelSize(QtFontSize *self) {
+  return self->pixelSize;
+}
+
+//  writes the data member unsigned short QtFontSize::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QtFontSize9pixelSize(
+    QtFontSize *self,
+    unsigned short value) {
+  self->pixelSize = value;
+}

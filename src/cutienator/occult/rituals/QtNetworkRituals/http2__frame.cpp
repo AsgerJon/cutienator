@@ -431,3 +431,17 @@ void ritual_ZN5Http25FrameD1Ev(Http2::Frame *self) {
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  Http2::Frame::Frame(const Http2::Frame &other)
+extern "C" Q_DECL_EXPORT
+Http2::Frame *ritual_ZN5Http25FrameC1ERKS0_(const Http2::Frame *other) {
+  return new Http2::Frame(*other);
+}
+
+#endif  // QT_CONFIG(http)

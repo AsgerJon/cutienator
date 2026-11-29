@@ -77,3 +77,24 @@ void ritual_ZN18qdesigner_internal17DesignerIconCache8reloadedEv(
     qdesigner_internal::DesignerIconCache *self) {
   self->reloaded();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member DesignerPixmapCache *
+//      qdesigner_internal::DesignerIconCache::m_pixmapCache
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerPixmapCache *ritual_get_18qdesigner_internal17DesignerIconCache13m_pixmapCache(
+    qdesigner_internal::DesignerIconCache *self) {
+  return self->m_pixmapCache;
+}
+
+//  writes the data member DesignerPixmapCache *
+//      qdesigner_internal::DesignerIconCache::m_pixmapCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17DesignerIconCache13m_pixmapCache(
+    qdesigner_internal::DesignerIconCache *self,
+    qdesigner_internal::DesignerPixmapCache *value) {
+  self->m_pixmapCache = value;
+}

@@ -7,6 +7,81 @@
   "sigils": {
     "ritual_ZN18QShaderDescription13InOutVariableD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QShaderDescription13InOutVariableC1Ev": ["address"],
+    "ritual_ZN18QShaderDescription13InOutVariableC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable4name": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable4type": ["int", "address"],
+    "ritual_set_18QShaderDescription13InOutVariable4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable8location": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable8location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable7binding": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable7binding": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable13descriptorSet": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable13descriptorSet": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable11imageFormat": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable11imageFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable10imageFlags": [
+      "int", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable10imageFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable9arrayDims": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable9arrayDims": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable8perPatch": [
+      "bool", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable8perPatch": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QShaderDescription13InOutVariable13structMembers": [
+      "address", "address"
+    ],
+    "ritual_set_18QShaderDescription13InOutVariable13structMembers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QShaderDescription__InOutVariable": ["address"],
+    "ritual_list_add_QShaderDescription__InOutVariable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QShaderDescription__InOutVariable": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QShaderDescription__InOutVariable": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QShaderDescription__InOutVariable": [
+      "nothing", "address"
     ]
   }
 }

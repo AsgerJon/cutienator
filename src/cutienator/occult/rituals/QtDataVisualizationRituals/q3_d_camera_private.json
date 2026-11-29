@@ -79,6 +79,78 @@
     "ritual_ZN16Q3DCameraPrivate27viewMatrixAutoUpdateChangedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_take_Q3DCameraPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_Q3DCameraPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_16Q3DCameraPrivate5q_ptr": ["address", "address"],
+    "ritual_set_16Q3DCameraPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_16Q3DCameraPrivate14m_actualTarget": ["address", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_actualTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Q3DCameraPrivate4m_up": ["address", "address"],
+    "ritual_set_16Q3DCameraPrivate4m_up": ["nothing", "address", "address"],
+    "ritual_get_16Q3DCameraPrivate12m_viewMatrix": ["address", "address"],
+    "ritual_set_16Q3DCameraPrivate12m_viewMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16Q3DCameraPrivate26m_isViewMatrixUpdateActive": [
+      "bool", "address"
+    ],
+    "ritual_set_16Q3DCameraPrivate26m_isViewMatrixUpdateActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16Q3DCameraPrivate11m_xRotation": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate11m_xRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate11m_yRotation": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate11m_yRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_minXRotation": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_minXRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_minYRotation": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_minYRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_maxXRotation": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_maxXRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_maxYRotation": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_maxYRotation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate11m_zoomLevel": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate11m_zoomLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_minZoomLevel": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_minZoomLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_maxZoomLevel": ["float", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_maxZoomLevel": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16Q3DCameraPrivate15m_wrapXRotation": ["bool", "address"],
+    "ritual_set_16Q3DCameraPrivate15m_wrapXRotation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16Q3DCameraPrivate15m_wrapYRotation": ["bool", "address"],
+    "ritual_set_16Q3DCameraPrivate15m_wrapYRotation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16Q3DCameraPrivate14m_activePreset": ["int", "address"],
+    "ritual_set_16Q3DCameraPrivate14m_activePreset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16Q3DCameraPrivate17m_requestedTarget": [
+      "address", "address"
+    ],
+    "ritual_set_16Q3DCameraPrivate17m_requestedTarget": [
+      "nothing", "address", "address"
+    ]
   }
 }

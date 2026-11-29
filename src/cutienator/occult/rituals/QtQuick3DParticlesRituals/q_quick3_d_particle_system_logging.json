@@ -71,6 +71,52 @@
     ],
     "ritual_ZN29QQuick3DParticleSystemLogging9resetDataEv": [
       "nothing", "address"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging17m_loggingInterval": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging17m_loggingInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging9m_updates": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging9m_updates": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging14m_particlesMax": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging14m_particlesMax": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging15m_particlesUsed": [
+      "int", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging15m_particlesUsed": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging6m_time": ["float", "address"],
+    "ritual_set_29QQuick3DParticleSystemLogging6m_time": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging13m_timeAverage": [
+      "float", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging13m_timeAverage": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging15m_timeDeviation": [
+      "float", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging15m_timeDeviation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_29QQuick3DParticleSystemLogging16m_totalTimesList": [
+      "address", "address"
+    ],
+    "ritual_set_29QQuick3DParticleSystemLogging16m_totalTimesList": [
+      "nothing", "address", "address"
     ]
   }
 }

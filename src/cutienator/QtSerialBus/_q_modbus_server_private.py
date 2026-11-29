@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 from . import QModbusDataUnit, QModbusDevicePrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +57,9 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   'processReadHoldingRegistersRequest', 'processReadInputRegistersRequest',
   'processWriteSingleCoilRequest', 'processWriteSingleRegisterRequest',
   'processWriteMultipleCoilsRequest', 'storeModbusCommEvent'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QModbusServerPrivate that Python can read are attributes, 2 in all:
+  'm_serverAddress', 'm_serverOptions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,6 +141,13 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QModbusServerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_serverAddress = Field()
+  m_serverOptions = Field()
 
   #  Virtual Variables
 
@@ -143,9 +155,67 @@ class QModbusServerPrivate(QModbusDevicePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_serverAddress.GET
+  def _getM_serverAddress(self) -> int:
+    """
+    Reads Qt's data member 'int QModbusServerPrivate::m_serverAddress'.
+    """
+    #  reads the data member int QModbusServerPrivate::m_serverAddress
+    return self.uglySide.call(
+        'ritual_get_20QModbusServerPrivate15m_serverAddress',
+    )
+
+  @m_serverOptions.GET
+  def _getM_serverOptions(self) -> QHash[int, QVariant]:
+    """
+    Reads Qt's data member 'QHash<int, QVariant>
+    QModbusServerPrivate::m_serverOptions' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QModbusServerPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QVariant>
+    #      QModbusServerPrivate::m_serverOptions
+    address = self.uglySide.call(
+        'ritual_get_20QModbusServerPrivate15m_serverOptions',
+    )
+    from ..QtCore import QVariant
+    return QHash[int, QVariant]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_serverAddress.SET
+  def _setM_serverAddress(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QModbusServerPrivate::m_serverAddress'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_serverAddress', value, int)
+    #  writes the data member int QModbusServerPrivate::m_serverAddress
+    self.uglySide.call(
+        'ritual_set_20QModbusServerPrivate15m_serverAddress', value,
+    )
+
+  @m_serverOptions.SET
+  def _setM_serverOptions(self, value: QHash[int, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QVariant>
+    QModbusServerPrivate::m_serverOptions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QVariant](value)
+    if not isinstance(value, QHash[int, QVariant]):
+      raise TypeException('m_serverOptions', value, QHash[int, QVariant])
+    #  writes the data member QHash<int, QVariant>
+    #      QModbusServerPrivate::m_serverOptions
+    self.uglySide.call(
+        'ritual_set_20QModbusServerPrivate15m_serverOptions',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

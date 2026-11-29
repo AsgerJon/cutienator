@@ -6,6 +6,33 @@
   ],
   "sigils": {
     "ritual_ZN16QSGBatchRenderer13BatchRootInfoC1Ev": ["address"],
-    "ritual_ZN16QSGBatchRenderer13BatchRootInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer13BatchRootInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer13BatchRootInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13BatchRootInfo10parentRoot": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13BatchRootInfo10parentRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer13BatchRootInfo9lastOrder": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13BatchRootInfo9lastOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13BatchRootInfo10firstOrder": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13BatchRootInfo10firstOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer13BatchRootInfo15availableOrders": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer13BatchRootInfo15availableOrders": [
+      "nothing", "address", "int"
+    ]
   }
 }

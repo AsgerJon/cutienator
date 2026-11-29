@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -57,6 +59,9 @@ class QQuickNativeMenuItem(QObject):
   'sync', 'effectiveIcon', 'iconLoader', 'reloadIcon', 'debugText',
   'updateIcon', 'addShortcut', 'removeShortcut'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickNativeMenuItem that Python can read are
+  attributes, 5 in all: 'm_parentMenu', 'm_nonNativeItem', 'm_iconLoader',
+  'm_shortcutId', 'm_syncing'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +75,8 @@ class QQuickNativeMenuItem(QObject):
   - Qt's 'QQuickNativeMenuItem::QQuickNativeMenuItem(QQuickMenu *parentMenu,
     QQuickItem *nonNativeItem, Type type)': names the enum
     'QQuickNativeMenuItem::Type', whose class cannot be named here.
+  - Qt's 'reads the data member Type QQuickNativeMenuItem::m_type': gives the
+    enum 'QQuickNativeMenuItem::Type', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -206,12 +213,80 @@ class QQuickNativeMenuItem(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickNativeMenuItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_parentMenu = Field()
+  m_nonNativeItem = Field()
+  m_iconLoader = Field()
+  m_shortcutId = Field()
+  m_syncing = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_parentMenu.GET
+  def _getM_parentMenu(self) -> Optional[QQuickMenu]:
+    """
+    Reads Qt's data member 'QQuickMenu * QQuickNativeMenuItem::m_parentMenu'.
+    """
+    #  reads the data member QQuickMenu * QQuickNativeMenuItem::m_parentMenu
+    address = self.uglySide.call(
+        'ritual_get_20QQuickNativeMenuItem12m_parentMenu',
+    )
+    from . import QQuickMenu
+    return QQuickMenu._cuteAt(address)
+
+  @m_nonNativeItem.GET
+  def _getM_nonNativeItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickNativeMenuItem::m_nonNativeItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickNativeMenuItem::m_nonNativeItem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickNativeMenuItem15m_nonNativeItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_iconLoader.GET
+  def _getM_iconLoader(self) -> Optional[QQuickNativeIconLoader]:
+    """
+    Reads Qt's data member 'QQuickNativeIconLoader *
+    QQuickNativeMenuItem::m_iconLoader'.
+    """
+    #  reads the data member QQuickNativeIconLoader *
+    #      QQuickNativeMenuItem::m_iconLoader
+    address = self.uglySide.call(
+        'ritual_get_20QQuickNativeMenuItem12m_iconLoader',
+    )
+    from . import QQuickNativeIconLoader
+    return QQuickNativeIconLoader._cuteAt(address)
+
+  @m_shortcutId.GET
+  def _getM_shortcutId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickNativeMenuItem::m_shortcutId'.
+    """
+    #  reads the data member int QQuickNativeMenuItem::m_shortcutId
+    return self.uglySide.call(
+        'ritual_get_20QQuickNativeMenuItem12m_shortcutId',
+    )
+
+  @m_syncing.GET
+  def _getM_syncing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickNativeMenuItem::m_syncing'.
+    """
+    #  reads the data member bool QQuickNativeMenuItem::m_syncing
+    return self.uglySide.call('ritual_get_20QQuickNativeMenuItem9m_syncing')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -374,6 +449,81 @@ class QQuickNativeMenuItem(QObject):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_parentMenu.SET
+  def _setM_parentMenu(self, value: QQuickMenu) -> None:
+    """
+    Writes Qt's data member 'QQuickMenu *
+    QQuickNativeMenuItem::m_parentMenu'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickMenu
+    if not isinstance(value, (QQuickMenu, NoneType)):
+      raise TypeException('m_parentMenu', value, QQuickMenu, NoneType)
+    #  writes the data member QQuickMenu * QQuickNativeMenuItem::m_parentMenu
+    self.uglySide.call(
+        'ritual_set_20QQuickNativeMenuItem12m_parentMenu',
+        self._addressOf(value),
+    )
+
+  @m_nonNativeItem.SET
+  def _setM_nonNativeItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickNativeMenuItem::m_nonNativeItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_nonNativeItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickNativeMenuItem::m_nonNativeItem
+    self.uglySide.call(
+        'ritual_set_20QQuickNativeMenuItem15m_nonNativeItem',
+        self._addressOf(value),
+    )
+
+  @m_iconLoader.SET
+  def _setM_iconLoader(self, value: QQuickNativeIconLoader) -> None:
+    """
+    Writes Qt's data member 'QQuickNativeIconLoader *
+    QQuickNativeMenuItem::m_iconLoader'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickNativeIconLoader
+    if not isinstance(value, (QQuickNativeIconLoader, NoneType)):
+      raise TypeException(
+          'm_iconLoader', value, QQuickNativeIconLoader, NoneType)
+    #  writes the data member QQuickNativeIconLoader *
+    #      QQuickNativeMenuItem::m_iconLoader
+    self.uglySide.call(
+        'ritual_set_20QQuickNativeMenuItem12m_iconLoader',
+        self._addressOf(value),
+    )
+
+  @m_shortcutId.SET
+  def _setM_shortcutId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickNativeMenuItem::m_shortcutId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_shortcutId', value, int)
+    #  writes the data member int QQuickNativeMenuItem::m_shortcutId
+    self.uglySide.call(
+        'ritual_set_20QQuickNativeMenuItem12m_shortcutId', value,
+    )
+
+  @m_syncing.SET
+  def _setM_syncing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickNativeMenuItem::m_syncing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_syncing', value, bool)
+    #  writes the data member bool QQuickNativeMenuItem::m_syncing
+    self.uglySide.call('ritual_set_20QQuickNativeMenuItem9m_syncing', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -468,3 +618,16 @@ class QQuickNativeMenuItem(QObject):
     """
     #  void QQuickNativeMenuItem::removeShortcut()
     self.uglySide.call('ritual_ZN20QQuickNativeMenuItem14removeShortcutEv')
+
+
+#  Qt's 'QList<QQuickNativeMenuItem *>': the list of QQuickNativeMenuItem,
+#  which 'QList[QQuickNativeMenuItem]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuickNativeMenuItem.
+QList.createKind(
+    QQuickNativeMenuItem, 'address',
+    make='ritual_list_make_QQuickNativeMenuItem_ptr',
+    add='ritual_list_add_QQuickNativeMenuItem_ptr',
+    size='ritual_list_size_QQuickNativeMenuItem_ptr',
+    at='ritual_list_at_QQuickNativeMenuItem_ptr',
+    drop='ritual_list_drop_QQuickNativeMenuItem_ptr',
+)

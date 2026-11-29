@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN35QOpenGLContextVersionFunctionHelperD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN35QOpenGLContextVersionFunctionHelperC1Ev": ["address"],
+    "ritual_ZN35QOpenGLContextVersionFunctionHelperC1ERKS_": [
+      "address", "address"
     ]
   }
 }

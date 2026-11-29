@@ -130,3 +130,57 @@ void ritual_drop_QQmlJSLookupSignaturesRecorder__std_optional_QQmlPrivate_AOTLoo
     std::optional<QQmlPrivate::AOTLookupValidation::Type> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSLookupSignaturesRecorder::QQmlJSLookupSignaturesRecorder(const
+//      QQmlJSLookupSignaturesRecorder &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSLookupSignaturesRecorder *ritual_ZN30QQmlJSLookupSignaturesRecorderC1ERKS_(
+    const QQmlJSLookupSignaturesRecorder *other) {
+  return new QQmlJSLookupSignaturesRecorder(*other);
+}
+
+//  reads the data member const QString
+//      QQmlJSLookupSignaturesRecorder::m_currentFilePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QQmlJSLookupSignaturesRecorder17m_currentFilePath(
+    QQmlJSLookupSignaturesRecorder *self) {
+  return new QString(self->m_currentFilePath);
+}
+
+//  reads the data member const QQmlJSTypeResolver *
+//      QQmlJSLookupSignaturesRecorder::m_typeResolver
+extern "C" Q_DECL_EXPORT
+const QQmlJSTypeResolver *ritual_get_30QQmlJSLookupSignaturesRecorder14m_typeResolver(
+    QQmlJSLookupSignaturesRecorder *self) {
+  return self->m_typeResolver;
+}
+
+//  writes the data member const QQmlJSTypeResolver *
+//      QQmlJSLookupSignaturesRecorder::m_typeResolver
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQmlJSLookupSignaturesRecorder14m_typeResolver(
+    QQmlJSLookupSignaturesRecorder *self,
+    const QQmlJSTypeResolver *value) {
+  self->m_typeResolver = value;
+}
+
+//  reads the data member QString
+//      QQmlJSLookupSignaturesRecorder::m_rejectMessage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_30QQmlJSLookupSignaturesRecorder15m_rejectMessage(
+    QQmlJSLookupSignaturesRecorder *self) {
+  return new QString(self->m_rejectMessage);
+}
+
+//  writes the data member QString
+//      QQmlJSLookupSignaturesRecorder::m_rejectMessage
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQmlJSLookupSignaturesRecorder15m_rejectMessage(
+    QQmlJSLookupSignaturesRecorder *self,
+    const QString *value) {
+  self->m_rejectMessage = *value;
+}

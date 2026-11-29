@@ -5,6 +5,12 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN5Http211PushPromiseD1Ev": ["nothing", "address"]
+    "ritual_ZN5Http211PushPromiseD1Ev": ["nothing", "address"],
+    "ritual_ZN5Http211PushPromiseC1Ev": ["address"],
+    "ritual_ZN5Http211PushPromiseC1ERKS0_": ["address", "address"],
+    "ritual_get_5Http211PushPromise10reservedID": ["unsigned int", "address"],
+    "ritual_set_5Http211PushPromise10reservedID": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

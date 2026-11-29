@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1Ev": [
+      "address"
+    ],
+    "ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_17QQmlJSBasicBlocks27BasicBlocksValidationResult7success": [
+      "bool", "address"
+    ],
+    "ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult7success": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QQmlJSBasicBlocks27BasicBlocksValidationResult12errorMessage": [
+      "text", "address"
+    ],
+    "ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult12errorMessage": [
+      "nothing", "address", "text"
     ]
   }
 }

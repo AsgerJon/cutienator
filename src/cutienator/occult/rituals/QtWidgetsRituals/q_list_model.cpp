@@ -2065,3 +2065,42 @@ void ritual_drop_QListModel__QList_QListWidgetItem_iterator(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  reads the data member QList<QListWidgetItem *> QListModel::items
+extern "C" Q_DECL_EXPORT
+QList<QListWidgetItem *> *ritual_get_10QListModel5items(QListModel *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QListWidgetItem *> QListModel::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QListModel5items(
+    QListModel *self,
+    const QList<QListWidgetItem *> *value) {
+  self->items = *value;
+}
+
+//  reads the data member QModelIndexList QListModel::cachedIndexes
+extern "C" Q_DECL_EXPORT
+QList<QModelIndex> *ritual_get_10QListModel13cachedIndexes(
+    QListModel *self) {
+  return &self->cachedIndexes;
+}
+
+//  writes the data member QModelIndexList QListModel::cachedIndexes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QListModel13cachedIndexes(
+    QListModel *self,
+    const QList<QModelIndex> *value) {
+  self->cachedIndexes = *value;
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

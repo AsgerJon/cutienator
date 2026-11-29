@@ -15,6 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..occult import Rituals
 from . import QScxmlExecutableContent
 
@@ -37,9 +42,10 @@ class Assign(QScxmlExecutableContent.Instruction):
   -----------
 
   Every function of Qt's QScxmlExecutableContent::Assign that has a ritual
-  and that Python can call so far, 2 names in all: 'kind', 'size'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  and that Python can call so far, 2 names in all: 'kind', 'size'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QScxmlExecutableContent::Assign that Python can read are attributes, 1 in
+  all: 'expression'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +111,30 @@ class Assign(QScxmlExecutableContent.Instruction):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlExecutableContent::Assign, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  expression = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expression.GET
+  def _getExpression(self) -> int:
+    """
+    Reads Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::Assign::expression'.
+    """
+    #  reads the data member EvaluatorId
+    #      QScxmlExecutableContent::Assign::expression
+    return self.uglySide.call(
+        'ritual_get_23QScxmlExecutableContent6Assign10expression',
+    )
 
   def size(self) -> int:
     """
@@ -128,6 +152,21 @@ class Assign(QScxmlExecutableContent.Instruction):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @expression.SET
+  def _setExpression(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QScxmlExecutableContent::EvaluatorId
+    QScxmlExecutableContent::Assign::expression'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('expression', value, int)
+    #  writes the data member EvaluatorId
+    #      QScxmlExecutableContent::Assign::expression
+    self.uglySide.call(
+        'ritual_set_23QScxmlExecutableContent6Assign10expression', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -136,9 +175,61 @@ class Assign(QScxmlExecutableContent.Instruction):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Assign:
+    """
+    Gives a new QScxmlExecutableContent::Assign made by Qt's copy
+    constructor: a C++ QScxmlExecutableContent::Assign of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Assign(self)
+
+  def __deepcopy__(self, memo: dict) -> Assign:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::Assign whole."""
+    return Assign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::Assign::Assign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-assign.html#Assign
+    """
+    #  QScxmlExecutableContent::Assign::Assign()
+    self._noteCreation(Assign, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent6AssignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Assign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::Assign::Assign(const
+    QScxmlExecutableContent::Assign &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-assign.html#Assign
+
+    Parameters
+    ----------
+
+    other : Assign
+      Passed on as a value: Qt reads the C++ QScxmlExecutableContent::Assign,
+      which stays Python's own.
+    """
+    #  QScxmlExecutableContent::Assign::Assign(const
+    #      QScxmlExecutableContent::Assign &other)
+    self._noteCreation(Assign, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent6AssignC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

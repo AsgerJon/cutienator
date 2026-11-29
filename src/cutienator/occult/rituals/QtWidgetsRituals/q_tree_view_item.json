@@ -6,6 +6,44 @@
   ],
   "sigils": {
     "ritual_ZN13QTreeViewItemC1Ev": ["address"],
-    "ritual_ZN13QTreeViewItemD1Ev": ["nothing", "address"]
+    "ritual_ZN13QTreeViewItemD1Ev": ["nothing", "address"],
+    "ritual_ZN13QTreeViewItemC1ERKS_": ["address", "address"],
+    "ritual_get_13QTreeViewItem5index": ["address", "address"],
+    "ritual_set_13QTreeViewItem5index": ["nothing", "address", "address"],
+    "ritual_get_13QTreeViewItem10parentItem": ["int", "address"],
+    "ritual_set_13QTreeViewItem10parentItem": ["nothing", "address", "int"],
+    "ritual_get_13QTreeViewItem8expanded": ["unsigned int", "address"],
+    "ritual_set_13QTreeViewItem8expanded": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QTreeViewItem8spanning": ["unsigned int", "address"],
+    "ritual_set_13QTreeViewItem8spanning": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QTreeViewItem11hasChildren": ["unsigned int", "address"],
+    "ritual_set_13QTreeViewItem11hasChildren": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QTreeViewItem15hasMoreSiblings": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QTreeViewItem15hasMoreSiblings": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QTreeViewItem5total": ["unsigned int", "address"],
+    "ritual_set_13QTreeViewItem5total": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QTreeViewItem5level": ["unsigned int", "address"],
+    "ritual_set_13QTreeViewItem5level": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QTreeViewItem6height": ["int", "address"],
+    "ritual_set_13QTreeViewItem6height": ["nothing", "address", "int"],
+    "ritual_list_make_QTreeViewItem": ["address"],
+    "ritual_list_add_QTreeViewItem": ["nothing", "address", "address"],
+    "ritual_list_size_QTreeViewItem": ["long long", "address"],
+    "ritual_list_at_QTreeViewItem": ["address", "address", "long long"],
+    "ritual_list_drop_QTreeViewItem": ["nothing", "address"]
   }
 }

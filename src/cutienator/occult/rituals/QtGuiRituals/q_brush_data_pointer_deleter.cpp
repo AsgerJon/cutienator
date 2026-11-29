@@ -148,3 +148,21 @@ void ritual_ZN24QBrushDataPointerDeleterD1Ev(
     QBrushDataPointerDeleter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBrushDataPointerDeleter::QBrushDataPointerDeleter()
+extern "C" Q_DECL_EXPORT
+QBrushDataPointerDeleter *ritual_ZN24QBrushDataPointerDeleterC1Ev() {
+  return new QBrushDataPointerDeleter();
+}
+
+//  QBrushDataPointerDeleter::QBrushDataPointerDeleter(const
+//      QBrushDataPointerDeleter &other)
+extern "C" Q_DECL_EXPORT
+QBrushDataPointerDeleter *ritual_ZN24QBrushDataPointerDeleterC1ERKS_(
+    const QBrushDataPointerDeleter *other) {
+  return new QBrushDataPointerDeleter(*other);
+}

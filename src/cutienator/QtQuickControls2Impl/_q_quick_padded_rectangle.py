@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class QQuickPaddedRectangle(QQuickRectangle):
   'setBottomPadding', 'resetBottomPadding', 'paddingChanged',
   'topPaddingChanged', 'leftPaddingChanged', 'rightPaddingChanged',
   'bottomPaddingChanged', 'updatePaintNode'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickPaddedRectangle that
+  Python can read are attributes, 9 in all: 'm_padding', 'm_topPadding',
+  'm_leftPadding', 'm_rightPadding', 'm_bottomPadding', 'm_hasTopPadding',
+  'm_hasLeftPadding', 'm_hasRightPadding', 'm_hasBottomPadding'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +158,114 @@ class QQuickPaddedRectangle(QQuickRectangle):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPaddedRectangle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_padding = Field()
+  m_topPadding = Field()
+  m_leftPadding = Field()
+  m_rightPadding = Field()
+  m_bottomPadding = Field()
+  m_hasTopPadding = Field()
+  m_hasLeftPadding = Field()
+  m_hasRightPadding = Field()
+  m_hasBottomPadding = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_padding.GET
+  def _getM_padding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPaddedRectangle::m_padding'.
+    """
+    #  reads the data member qreal QQuickPaddedRectangle::m_padding
+    return self.uglySide.call('ritual_get_21QQuickPaddedRectangle9m_padding')
+
+  @m_topPadding.GET
+  def _getM_topPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPaddedRectangle::m_topPadding'.
+    """
+    #  reads the data member qreal QQuickPaddedRectangle::m_topPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle12m_topPadding',
+    )
+
+  @m_leftPadding.GET
+  def _getM_leftPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPaddedRectangle::m_leftPadding'.
+    """
+    #  reads the data member qreal QQuickPaddedRectangle::m_leftPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle13m_leftPadding',
+    )
+
+  @m_rightPadding.GET
+  def _getM_rightPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPaddedRectangle::m_rightPadding'.
+    """
+    #  reads the data member qreal QQuickPaddedRectangle::m_rightPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle14m_rightPadding',
+    )
+
+  @m_bottomPadding.GET
+  def _getM_bottomPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPaddedRectangle::m_bottomPadding'.
+    """
+    #  reads the data member qreal QQuickPaddedRectangle::m_bottomPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle15m_bottomPadding',
+    )
+
+  @m_hasTopPadding.GET
+  def _getM_hasTopPadding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPaddedRectangle::m_hasTopPadding'.
+    """
+    #  reads the data member bool QQuickPaddedRectangle::m_hasTopPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle15m_hasTopPadding',
+    )
+
+  @m_hasLeftPadding.GET
+  def _getM_hasLeftPadding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPaddedRectangle::m_hasLeftPadding'.
+    """
+    #  reads the data member bool QQuickPaddedRectangle::m_hasLeftPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle16m_hasLeftPadding',
+    )
+
+  @m_hasRightPadding.GET
+  def _getM_hasRightPadding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPaddedRectangle::m_hasRightPadding'.
+    """
+    #  reads the data member bool QQuickPaddedRectangle::m_hasRightPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle17m_hasRightPadding',
+    )
+
+  @m_hasBottomPadding.GET
+  def _getM_hasBottomPadding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPaddedRectangle::m_hasBottomPadding'.
+    """
+    #  reads the data member bool QQuickPaddedRectangle::m_hasBottomPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickPaddedRectangle18m_hasBottomPadding',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -241,6 +349,121 @@ class QQuickPaddedRectangle(QQuickRectangle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_padding.SET
+  def _setM_padding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPaddedRectangle::m_padding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_padding', value, int, float)
+    #  writes the data member qreal QQuickPaddedRectangle::m_padding
+    self.uglySide.call('ritual_set_21QQuickPaddedRectangle9m_padding', value)
+
+  @m_topPadding.SET
+  def _setM_topPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPaddedRectangle::m_topPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_topPadding', value, int, float)
+    #  writes the data member qreal QQuickPaddedRectangle::m_topPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle12m_topPadding', value,
+    )
+
+  @m_leftPadding.SET
+  def _setM_leftPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPaddedRectangle::m_leftPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_leftPadding', value, int, float)
+    #  writes the data member qreal QQuickPaddedRectangle::m_leftPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle13m_leftPadding', value,
+    )
+
+  @m_rightPadding.SET
+  def _setM_rightPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPaddedRectangle::m_rightPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rightPadding', value, int, float)
+    #  writes the data member qreal QQuickPaddedRectangle::m_rightPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle14m_rightPadding', value,
+    )
+
+  @m_bottomPadding.SET
+  def _setM_bottomPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPaddedRectangle::m_bottomPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bottomPadding', value, int, float)
+    #  writes the data member qreal QQuickPaddedRectangle::m_bottomPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle15m_bottomPadding', value,
+    )
+
+  @m_hasTopPadding.SET
+  def _setM_hasTopPadding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPaddedRectangle::m_hasTopPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasTopPadding', value, bool)
+    #  writes the data member bool QQuickPaddedRectangle::m_hasTopPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle15m_hasTopPadding', value,
+    )
+
+  @m_hasLeftPadding.SET
+  def _setM_hasLeftPadding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPaddedRectangle::m_hasLeftPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasLeftPadding', value, bool)
+    #  writes the data member bool QQuickPaddedRectangle::m_hasLeftPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle16m_hasLeftPadding', value,
+    )
+
+  @m_hasRightPadding.SET
+  def _setM_hasRightPadding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPaddedRectangle::m_hasRightPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasRightPadding', value, bool)
+    #  writes the data member bool QQuickPaddedRectangle::m_hasRightPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle17m_hasRightPadding', value,
+    )
+
+  @m_hasBottomPadding.SET
+  def _setM_hasBottomPadding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPaddedRectangle::m_hasBottomPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasBottomPadding', value, bool)
+    #  writes the data member bool QQuickPaddedRectangle::m_hasBottomPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickPaddedRectangle18m_hasBottomPadding', value,
+    )
 
   @overload(float)
   def setPadding(self, padding: float) -> None:

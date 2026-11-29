@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -44,6 +46,9 @@ class RegExpLiteral(QQmlJS.AST.LeftHandSideExpression):
   Every function of Qt's QQmlJS::AST::RegExpLiteral that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::RegExpLiteral that Python can read
+  are attributes, 3 in all: 'pattern', 'flags', 'literalToken'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,53 @@ class RegExpLiteral(QQmlJS.AST.LeftHandSideExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::RegExpLiteral, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  pattern = Field()
+  flags = Field()
+  literalToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pattern.GET
+  def _getPattern(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QQmlJS::AST::RegExpLiteral::pattern'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::RegExpLiteral::pattern
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13RegExpLiteral7pattern',
+    )
+
+  @flags.GET
+  def _getFlags(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJS::AST::RegExpLiteral::flags'.
+    """
+    #  reads the data member int QQmlJS::AST::RegExpLiteral::flags
+    return self.uglySide.call('ritual_get_6QQmlJS3AST13RegExpLiteral5flags')
+
+  @literalToken.GET
+  def _getLiteralToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::RegExpLiteral::literalToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::RegExpLiteral. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::RegExpLiteral::literalToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST13RegExpLiteral12literalToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -145,6 +191,47 @@ class RegExpLiteral(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pattern.SET
+  def _setPattern(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::RegExpLiteral::pattern'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('pattern', value, str)
+    #  writes the data member QStringView QQmlJS::AST::RegExpLiteral::pattern
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13RegExpLiteral7pattern', value,
+    )
+
+  @flags.SET
+  def _setFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJS::AST::RegExpLiteral::flags'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('flags', value, int)
+    #  writes the data member int QQmlJS::AST::RegExpLiteral::flags
+    self.uglySide.call('ritual_set_6QQmlJS3AST13RegExpLiteral5flags', value)
+
+  @literalToken.SET
+  def _setLiteralToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::RegExpLiteral::literalToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('literalToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::RegExpLiteral::literalToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST13RegExpLiteral12literalToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

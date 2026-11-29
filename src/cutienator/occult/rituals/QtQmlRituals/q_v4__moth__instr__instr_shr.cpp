@@ -13,3 +13,36 @@ void ritual_ZN3QV44Moth5Instr9instr_ShrD1Ev(
     QV4::Moth::Instr::instr_Shr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_Shr::instr_Shr()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_Shr *ritual_ZN3QV44Moth5Instr9instr_ShrC1Ev() {
+  return new QV4::Moth::Instr::instr_Shr();
+}
+
+//  QV4::Moth::Instr::instr_Shr::instr_Shr(const QV4::Moth::Instr::instr_Shr
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_Shr *ritual_ZN3QV44Moth5Instr9instr_ShrC1ERKS2_(
+    const QV4::Moth::Instr::instr_Shr *other) {
+  return new QV4::Moth::Instr::instr_Shr(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_Shr::lhs
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr9instr_Shr3lhs(
+    QV4::Moth::Instr::instr_Shr *self) {
+  return self->lhs;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_Shr::lhs
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr9instr_Shr3lhs(
+    QV4::Moth::Instr::instr_Shr *self,
+    int value) {
+  self->lhs = value;
+}

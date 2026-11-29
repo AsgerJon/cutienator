@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QFontDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QFontDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QFontDialogOptionsForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QFontDialogOptionsForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,7 +50,7 @@ class QFontDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -103,9 +107,59 @@ class QFontDialogOptionsForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFontDialogOptionsForeign:
+    """
+    Gives a new QFontDialogOptionsForeign made by Qt's copy constructor: a
+    C++ QFontDialogOptionsForeign of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QFontDialogOptionsForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontDialogOptionsForeign:
+    """As '__copy__': C++ copies a QFontDialogOptionsForeign whole."""
+    return QFontDialogOptionsForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFontDialogOptionsForeign::QFontDialogOptionsForeign()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogoptionsforeign.html
+    """
+    #  QFontDialogOptionsForeign::QFontDialogOptionsForeign()
+    self._noteCreation(QFontDialogOptionsForeign, lambda: Rituals.call(
+        'ritual_ZN25QFontDialogOptionsForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFontDialogOptionsForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFontDialogOptionsForeign::QFontDialogOptionsForeign(const
+    QFontDialogOptionsForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfontdialogoptionsforeign.html
+
+    Parameters
+    ----------
+
+    other : QFontDialogOptionsForeign
+      Passed on as a value: Qt reads the C++ QFontDialogOptionsForeign, which
+      stays Python's own.
+    """
+    #  QFontDialogOptionsForeign::QFontDialogOptionsForeign(const
+    #      QFontDialogOptionsForeign &other)
+    self._noteCreation(QFontDialogOptionsForeign, lambda: Rituals.call(
+        'ritual_ZN25QFontDialogOptionsForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

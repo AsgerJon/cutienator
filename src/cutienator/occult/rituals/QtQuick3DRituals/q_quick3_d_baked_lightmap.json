@@ -36,6 +36,19 @@
     "ritual_ZN21QQuick3DBakedLightmap10keyChangedEv": ["nothing", "address"],
     "ritual_ZN21QQuick3DBakedLightmap17loadPrefixChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN21QQuick3DBakedLightmapC1Ev": ["address"],
+    "ritual_get_21QQuick3DBakedLightmap9m_enabled": ["bool", "address"],
+    "ritual_set_21QQuick3DBakedLightmap9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuick3DBakedLightmap5m_key": ["text", "address"],
+    "ritual_set_21QQuick3DBakedLightmap5m_key": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QQuick3DBakedLightmap12m_loadPrefix": ["text", "address"],
+    "ritual_set_21QQuick3DBakedLightmap12m_loadPrefix": [
+      "nothing", "address", "text"
     ]
   }
 }

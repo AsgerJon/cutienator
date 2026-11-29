@@ -303,3 +303,122 @@ void ritual_own_ZN6QQmlJS3AST16UiEnumMemberList7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::UiEnumMemberList::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member UiEnumMemberList *
+//      QQmlJS::AST::UiEnumMemberList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiEnumMemberList *ritual_get_6QQmlJS3AST16UiEnumMemberList4next(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return self->next;
+}
+
+//  writes the data member UiEnumMemberList *
+//      QQmlJS::AST::UiEnumMemberList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList4next(
+    QQmlJS::AST::UiEnumMemberList *self,
+    QQmlJS::AST::UiEnumMemberList *value) {
+  self->next = value;
+}
+
+//  reads the data member QStringView QQmlJS::AST::UiEnumMemberList::member
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST16UiEnumMemberList6member(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return new QString(self->member.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiEnumMemberList::member
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList6member(
+    QQmlJS::AST::UiEnumMemberList *self,
+    const QString *value) {
+  self->member = QStringView(*value);
+}
+
+//  reads the data member double QQmlJS::AST::UiEnumMemberList::value
+extern "C" Q_DECL_EXPORT
+double ritual_get_6QQmlJS3AST16UiEnumMemberList5value(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return self->value;
+}
+
+//  writes the data member double QQmlJS::AST::UiEnumMemberList::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList5value(
+    QQmlJS::AST::UiEnumMemberList *self,
+    double value) {
+  self->value = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::commaToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16UiEnumMemberList10commaToken(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return &self->commaToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::commaToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList10commaToken(
+    QQmlJS::AST::UiEnumMemberList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->commaToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::memberToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16UiEnumMemberList11memberToken(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return &self->memberToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::memberToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList11memberToken(
+    QQmlJS::AST::UiEnumMemberList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->memberToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::equalToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16UiEnumMemberList10equalToken(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return &self->equalToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::equalToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList10equalToken(
+    QQmlJS::AST::UiEnumMemberList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->equalToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::valueToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST16UiEnumMemberList10valueToken(
+    QQmlJS::AST::UiEnumMemberList *self) {
+  return &self->valueToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiEnumMemberList::valueToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST16UiEnumMemberList10valueToken(
+    QQmlJS::AST::UiEnumMemberList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->valueToken = *value;
+}

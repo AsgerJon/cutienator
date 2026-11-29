@@ -35,6 +35,12 @@
     "ritual_ZN24QPropertyObserverPointer13unlink_commonEv": [
       "nothing", "address"
     ],
-    "ritual_ZN24QPropertyObserverPointerD1Ev": ["nothing", "address"]
+    "ritual_ZN24QPropertyObserverPointerD1Ev": ["nothing", "address"],
+    "ritual_ZN24QPropertyObserverPointerC1Ev": ["address"],
+    "ritual_ZN24QPropertyObserverPointerC1ERKS_": ["address", "address"],
+    "ritual_get_24QPropertyObserverPointer3ptr": ["address", "address"],
+    "ritual_set_24QPropertyObserverPointer3ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

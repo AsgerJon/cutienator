@@ -36,10 +36,6 @@ else:
   QNetworkInterface = WAIT['QNetworkInterface']
   QNetworkProxy = WAIT['QNetworkProxy']
 
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
 
 class QSocks5SocketEngine(QAbstractSocketEngine):
   """
@@ -74,11 +70,13 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     Qt's own inner workings.
   - Qt's 'int QSocks5SocketEngine::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'qint64 QSocks5SocketEngine::read(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QSocks5SocketEngine::read(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'qint64 QSocks5SocketEngine::readDatagram(char *data, qint64 maxlen,
-    QIpPacketHeader *a2, PacketHeaderOptions a3)': names 'char', which has no
-    cute class yet.
+    QIpPacketHeader *a2, PacketHeaderOptions a3)': takes the address of
+    numbers Qt writes, 'char', and Python cannot know how many Qt writes
+    there.
   - Qt's 'const QSocks5SocketEnginePrivate *QSocks5SocketEngine::d_func()
     const': takes in Python what 'QSocks5SocketEnginePrivate
     *QSocks5SocketEngine::d_func()' takes.
@@ -702,9 +700,8 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     #  void QSocks5SocketEngine::close()
     self.uglySide.call('ritual_ZN19QSocks5SocketEngine5closeEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def write(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def write(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QSocks5SocketEngine::write(const char *data, qint64
     len)'.
@@ -714,16 +711,13 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QSocks5SocketEngine::write(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN19QSocks5SocketEngine5writeEPKcx',
-        self._bytesOf(data), len,
+        'ritual_ZN19QSocks5SocketEngine5writeEPKcx', data, len(data),
     )
 
   @overload(QHostAddress, QNetworkInterface)
@@ -800,14 +794,8 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
         ritual, self._valueOf(groupAddress), self._valueOf(iface),
     )
 
-  @overload(str, int, QIpPacketHeader)
-  @overload(NoneType, int, QIpPacketHeader)
-  def writeDatagram(
-      self,
-      data: Optional[str],
-      len: int,
-      header: QIpPacketHeader,
-  ) -> int:
+  @overload(bytes, QIpPacketHeader)
+  def writeDatagram(self, data: bytes, header: QIpPacketHeader) -> int:
     """
     Calls Qt's 'qint64 QSocks5SocketEngine::writeDatagram(const char *data,
     qint64 len, const QIpPacketHeader &a2)'.
@@ -818,11 +806,9 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     header : QIpPacketHeader
       Passed on as a value: Qt reads the C++ QIpPacketHeader, which stays
@@ -833,7 +819,7 @@ class QSocks5SocketEngine(QAbstractSocketEngine):
     return self.uglySide.call(
         'ritual_ZN19QSocks5SocketEngine13writeDatagramEPKcxRK15QIpPacketHea'
         'der',
-        self._bytesOf(data), len, self._valueOf(header),
+        data, len(data), self._valueOf(header),
     )
 
   @overload(QDeadlineTimer)

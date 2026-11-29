@@ -14,6 +14,10 @@
     ],
     "ritual_ZN22QSslCertificatePrivate19subjectInfoToStringEN15QSslCertificate11SubjectInfoE": [
       "address", "int"
+    ],
+    "ritual_get_22QSslCertificatePrivate3ref": ["address", "address"],
+    "ritual_set_22QSslCertificatePrivate3ref": [
+      "nothing", "address", "address"
     ]
   }
 }

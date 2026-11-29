@@ -13,3 +13,36 @@ void ritual_ZN12QSpirvShader13MultiViewInfoD1Ev(
     QSpirvShader::MultiViewInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSpirvShader::MultiViewInfo::MultiViewInfo()
+extern "C" Q_DECL_EXPORT
+QSpirvShader::MultiViewInfo *ritual_ZN12QSpirvShader13MultiViewInfoC1Ev() {
+  return new QSpirvShader::MultiViewInfo();
+}
+
+//  QSpirvShader::MultiViewInfo::MultiViewInfo(const
+//      QSpirvShader::MultiViewInfo &other)
+extern "C" Q_DECL_EXPORT
+QSpirvShader::MultiViewInfo *ritual_ZN12QSpirvShader13MultiViewInfoC1ERKS0_(
+    const QSpirvShader::MultiViewInfo *other) {
+  return new QSpirvShader::MultiViewInfo(*other);
+}
+
+//  reads the data member int QSpirvShader::MultiViewInfo::viewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QSpirvShader13MultiViewInfo9viewCount(
+    QSpirvShader::MultiViewInfo *self) {
+  return self->viewCount;
+}
+
+//  writes the data member int QSpirvShader::MultiViewInfo::viewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSpirvShader13MultiViewInfo9viewCount(
+    QSpirvShader::MultiViewInfo *self,
+    int value) {
+  self->viewCount = value;
+}

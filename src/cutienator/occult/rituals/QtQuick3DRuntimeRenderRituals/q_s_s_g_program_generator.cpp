@@ -117,3 +117,58 @@ void ritual_drop_QSSGProgramGenerator__QSSGRhiShaderPipelinePtr(
     QSSGRhiShaderPipelinePtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSSGVertexShaderGenerator
+//      QSSGProgramGenerator::m_vs
+extern "C" Q_DECL_EXPORT
+QSSGVertexShaderGenerator *ritual_get_20QSSGProgramGenerator4m_vs(
+    QSSGProgramGenerator *self) {
+  return &self->m_vs;
+}
+
+//  writes the data member QSSGVertexShaderGenerator
+//      QSSGProgramGenerator::m_vs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGProgramGenerator4m_vs(
+    QSSGProgramGenerator *self,
+    const QSSGVertexShaderGenerator *value) {
+  self->m_vs = *value;
+}
+
+//  reads the data member QSSGFragmentShaderGenerator
+//      QSSGProgramGenerator::m_fs
+extern "C" Q_DECL_EXPORT
+QSSGFragmentShaderGenerator *ritual_get_20QSSGProgramGenerator4m_fs(
+    QSSGProgramGenerator *self) {
+  return &self->m_fs;
+}
+
+//  writes the data member QSSGFragmentShaderGenerator
+//      QSSGProgramGenerator::m_fs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGProgramGenerator4m_fs(
+    QSSGProgramGenerator *self,
+    const QSSGFragmentShaderGenerator *value) {
+  self->m_fs = *value;
+}
+
+//  reads the data member QSSGShaderGeneratorStageFlags
+//      QSSGProgramGenerator::m_enabledStages
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QSSGProgramGenerator15m_enabledStages(
+    QSSGProgramGenerator *self) {
+  return static_cast<int>(self->m_enabledStages.toInt());
+}
+
+//  writes the data member QSSGShaderGeneratorStageFlags
+//      QSSGProgramGenerator::m_enabledStages
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGProgramGenerator15m_enabledStages(
+    QSSGProgramGenerator *self,
+    int value) {
+  self->m_enabledStages = QFlags<QSSGShaderGeneratorStage>::fromInt(value);
+}

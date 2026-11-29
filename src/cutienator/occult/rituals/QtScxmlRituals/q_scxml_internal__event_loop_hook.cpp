@@ -441,3 +441,24 @@ void ritual_own_ZN14QScxmlInternal13EventLoopHook10timerEventEP11QTimerEvent(
   static_cast<OwnQScxmlInternal_EventLoopHook *>(self)->OwnQScxmlInternal_EventLoopHook::timerEvent(
       timerEvent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QScxmlStateMachinePrivate *
+//      QScxmlInternal::EventLoopHook::smp
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachinePrivate *ritual_get_14QScxmlInternal13EventLoopHook3smp(
+    QScxmlInternal::EventLoopHook *self) {
+  return self->smp;
+}
+
+//  writes the data member QScxmlStateMachinePrivate *
+//      QScxmlInternal::EventLoopHook::smp
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QScxmlInternal13EventLoopHook3smp(
+    QScxmlInternal::EventLoopHook *self,
+    QScxmlStateMachinePrivate *value) {
+  self->smp = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,8 +43,10 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QOpenGLRect yet. It can be made from Python, in 2 ways;
-  see '__init__'.
+  No function of Qt's QOpenGLRect yet. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QOpenGLRect that Python can read
+  are attributes, 4 in all: 'left', 'top', 'right', 'bottom'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,15 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLRect, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  left = Field()
+  top = Field()
+  right = Field()
+  bottom = Field()
 
   #  Virtual Variables
 
@@ -99,9 +113,85 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @left.GET
+  def _getLeft(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGLRect::left'.
+    """
+    #  reads the data member GLfloat QOpenGLRect::left
+    return self.uglySide.call('ritual_get_11QOpenGLRect4left')
+
+  @top.GET
+  def _getTop(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGLRect::top'.
+    """
+    #  reads the data member GLfloat QOpenGLRect::top
+    return self.uglySide.call('ritual_get_11QOpenGLRect3top')
+
+  @right.GET
+  def _getRight(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGLRect::right'.
+    """
+    #  reads the data member GLfloat QOpenGLRect::right
+    return self.uglySide.call('ritual_get_11QOpenGLRect5right')
+
+  @bottom.GET
+  def _getBottom(self) -> float:
+    """
+    Reads Qt's data member 'GLfloat QOpenGLRect::bottom'.
+    """
+    #  reads the data member GLfloat QOpenGLRect::bottom
+    return self.uglySide.call('ritual_get_11QOpenGLRect6bottom')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @left.SET
+  def _setLeft(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGLRect::left'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('left', value, int, float)
+    #  writes the data member GLfloat QOpenGLRect::left
+    self.uglySide.call('ritual_set_11QOpenGLRect4left', value)
+
+  @top.SET
+  def _setTop(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGLRect::top'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('top', value, int, float)
+    #  writes the data member GLfloat QOpenGLRect::top
+    self.uglySide.call('ritual_set_11QOpenGLRect3top', value)
+
+  @right.SET
+  def _setRight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGLRect::right'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('right', value, int, float)
+    #  writes the data member GLfloat QOpenGLRect::right
+    self.uglySide.call('ritual_set_11QOpenGLRect5right', value)
+
+  @bottom.SET
+  def _setBottom(self, value: float) -> None:
+    """
+    Writes Qt's data member 'GLfloat QOpenGLRect::bottom'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('bottom', value, int, float)
+    #  writes the data member GLfloat QOpenGLRect::bottom
+    self.uglySide.call('ritual_set_11QOpenGLRect6bottom', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +200,17 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLRect:
+    """
+    Gives a new QOpenGLRect made by Qt's copy constructor: a C++ QOpenGLRect
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QOpenGLRect(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLRect:
+    """As '__copy__': C++ copies a QOpenGLRect whole."""
+    return QOpenGLRect(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +262,26 @@ class QOpenGLRect(CuteMixin, metaclass=MetaCute):
     #  QOpenGLRect::QOpenGLRect(GLfloat l, GLfloat t, GLfloat r, GLfloat b)
     self._noteCreation(QOpenGLRect, lambda: Rituals.call(
         'ritual_ZN11QOpenGLRectC1Effff', l, t, r, b,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLRect) -> None:
+    """
+    Notes what was given, for Qt's 'QOpenGLRect::QOpenGLRect(const
+    QOpenGLRect &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qopenglrect.html#QOpenGLRect
+
+    Parameters
+    ----------
+
+    other : QOpenGLRect
+      Passed on as a value: Qt reads the C++ QOpenGLRect, which stays
+      Python's own.
+    """
+    #  QOpenGLRect::QOpenGLRect(const QOpenGLRect &other)
+    self._noteCreation(QOpenGLRect, lambda: Rituals.call(
+        'ritual_ZN11QOpenGLRectC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -41,3 +41,35 @@ QScxmlEvent *ritual_ZN25QScxmlStateMachinePrivate5Queue7dequeueEv(
     QScxmlStateMachinePrivate::Queue *self) {
   return self->dequeue();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtScxml/qscxmlevent.h>
+#include <QtCore/qlist.h>
+
+//  QScxmlStateMachinePrivate::Queue::Queue(const
+//      QScxmlStateMachinePrivate::Queue &other)
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachinePrivate::Queue *ritual_ZN25QScxmlStateMachinePrivate5QueueC1ERKS0_(
+    const QScxmlStateMachinePrivate::Queue *other) {
+  return new QScxmlStateMachinePrivate::Queue(*other);
+}
+
+//  reads the data member QList<QScxmlEvent *>
+//      QScxmlStateMachinePrivate::Queue::storage
+extern "C" Q_DECL_EXPORT
+QList<QScxmlEvent *> *ritual_get_25QScxmlStateMachinePrivate5Queue7storage(
+    QScxmlStateMachinePrivate::Queue *self) {
+  return &self->storage;
+}
+
+//  writes the data member QList<QScxmlEvent *>
+//      QScxmlStateMachinePrivate::Queue::storage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QScxmlStateMachinePrivate5Queue7storage(
+    QScxmlStateMachinePrivate::Queue *self,
+    const QList<QScxmlEvent *> *value) {
+  self->storage = *value;
+}

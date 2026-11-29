@@ -24,6 +24,14 @@
     "ritual_ZNK7DomTime13elementSecondEv": ["int", "address"],
     "ritual_ZN7DomTime16setElementSecondEi": ["nothing", "address", "int"],
     "ritual_ZNK7DomTime16hasElementSecondEv": ["bool", "address"],
-    "ritual_ZN7DomTime18clearElementSecondEv": ["nothing", "address"]
+    "ritual_ZN7DomTime18clearElementSecondEv": ["nothing", "address"],
+    "ritual_get_7DomTime10m_children": ["unsigned int", "address"],
+    "ritual_set_7DomTime10m_children": ["nothing", "address", "unsigned int"],
+    "ritual_get_7DomTime6m_hour": ["int", "address"],
+    "ritual_set_7DomTime6m_hour": ["nothing", "address", "int"],
+    "ritual_get_7DomTime8m_minute": ["int", "address"],
+    "ritual_set_7DomTime8m_minute": ["nothing", "address", "int"],
+    "ritual_get_7DomTime8m_second": ["int", "address"],
+    "ritual_set_7DomTime8m_second": ["nothing", "address", "int"]
   }
 }

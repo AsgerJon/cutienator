@@ -1252,3 +1252,24 @@ QPalette *ritual_own_ZNK26QQuickSwipeDelegatePrivate14defaultPaletteEv(
     const QQuickSwipeDelegatePrivate *self) {
   return new QPalette(self->QQuickSwipeDelegatePrivate::defaultPalette());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickItem *
+//      QQuickSwipeDelegatePrivate::pressedItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_26QQuickSwipeDelegatePrivate11pressedItem(
+    QQuickSwipeDelegatePrivate *self) {
+  return self->pressedItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickSwipeDelegatePrivate::pressedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickSwipeDelegatePrivate11pressedItem(
+    QQuickSwipeDelegatePrivate *self,
+    QQuickItem *value) {
+  self->pressedItem = value;
+}

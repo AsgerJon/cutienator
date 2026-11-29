@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN17QDnsRecordPrivateC1Ev": ["address"],
-    "ritual_ZN17QDnsRecordPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN17QDnsRecordPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN17QDnsRecordPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_17QDnsRecordPrivate4name": ["text", "address"],
+    "ritual_set_17QDnsRecordPrivate4name": ["nothing", "address", "text"],
+    "ritual_get_17QDnsRecordPrivate10timeToLive": ["unsigned int", "address"],
+    "ritual_set_17QDnsRecordPrivate10timeToLive": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

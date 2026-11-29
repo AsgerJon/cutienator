@@ -34,3 +34,21 @@ void ritual_ZN25QScxmlStateMachineForeignD1Ev(
     QScxmlStateMachineForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlStateMachineForeign::QScxmlStateMachineForeign()
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachineForeign *ritual_ZN25QScxmlStateMachineForeignC1Ev() {
+  return new QScxmlStateMachineForeign();
+}
+
+//  QScxmlStateMachineForeign::QScxmlStateMachineForeign(const
+//      QScxmlStateMachineForeign &other)
+extern "C" Q_DECL_EXPORT
+QScxmlStateMachineForeign *ritual_ZN25QScxmlStateMachineForeignC1ERKS_(
+    const QScxmlStateMachineForeign *other) {
+  return new QScxmlStateMachineForeign(*other);
+}

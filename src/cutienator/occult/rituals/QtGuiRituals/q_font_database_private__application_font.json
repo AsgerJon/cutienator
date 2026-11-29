@@ -13,6 +13,41 @@
     ],
     "ritual_ZN20QFontDatabasePrivate15ApplicationFontD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QFontDatabasePrivate15ApplicationFontC1Ev": ["address"],
+    "ritual_ZN20QFontDatabasePrivate15ApplicationFontC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont8fileName": [
+      "text", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont8fileName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont4data": [
+      "address", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont4data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QFontDatabasePrivate15ApplicationFont10properties": [
+      "address", "address"
+    ],
+    "ritual_set_20QFontDatabasePrivate15ApplicationFont10properties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QFontDatabasePrivate__ApplicationFont": ["address"],
+    "ritual_list_add_QFontDatabasePrivate__ApplicationFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QFontDatabasePrivate__ApplicationFont": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QFontDatabasePrivate__ApplicationFont": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QFontDatabasePrivate__ApplicationFont": [
+      "nothing", "address"
     ]
   }
 }

@@ -802,3 +802,97 @@ void ritual_list_drop_QTreeWidgetItem_ptr(QList<QTreeWidgetItem *> *self) {
 
 #endif  // QT_CONFIG(treewidget)
 #endif  // QT_CONFIG(treewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treewidget)
+#if QT_CONFIG(treewidget)
+
+//  reads the data member int QTreeWidgetItem::rtti
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QTreeWidgetItem4rtti(QTreeWidgetItem *self) {
+  return self->rtti;
+}
+
+//  writes the data member int QTreeWidgetItem::rtti
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTreeWidgetItem4rtti(QTreeWidgetItem *self, int value) {
+  self->rtti = value;
+}
+
+//  reads the data member QTreeWidget * QTreeWidgetItem::view
+extern "C" Q_DECL_EXPORT
+QTreeWidget *ritual_get_15QTreeWidgetItem4view(QTreeWidgetItem *self) {
+  return self->view;
+}
+
+//  writes the data member QTreeWidget * QTreeWidgetItem::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTreeWidgetItem4view(
+    QTreeWidgetItem *self,
+    QTreeWidget *value) {
+  self->view = value;
+}
+
+//  reads the data member QTreeWidgetItemPrivate * QTreeWidgetItem::d
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItemPrivate *ritual_get_15QTreeWidgetItem1d(
+    QTreeWidgetItem *self) {
+  return self->d;
+}
+
+//  writes the data member QTreeWidgetItemPrivate * QTreeWidgetItem::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTreeWidgetItem1d(
+    QTreeWidgetItem *self,
+    QTreeWidgetItemPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member QTreeWidgetItem * QTreeWidgetItem::par
+extern "C" Q_DECL_EXPORT
+QTreeWidgetItem *ritual_get_15QTreeWidgetItem3par(QTreeWidgetItem *self) {
+  return self->par;
+}
+
+//  writes the data member QTreeWidgetItem * QTreeWidgetItem::par
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTreeWidgetItem3par(
+    QTreeWidgetItem *self,
+    QTreeWidgetItem *value) {
+  self->par = value;
+}
+
+//  reads the data member QList<QTreeWidgetItem *> QTreeWidgetItem::children
+extern "C" Q_DECL_EXPORT
+QList<QTreeWidgetItem *> *ritual_get_15QTreeWidgetItem8children(
+    QTreeWidgetItem *self) {
+  return &self->children;
+}
+
+//  writes the data member QList<QTreeWidgetItem *> QTreeWidgetItem::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTreeWidgetItem8children(
+    QTreeWidgetItem *self,
+    const QList<QTreeWidgetItem *> *value) {
+  self->children = *value;
+}
+
+//  reads the data member Qt::ItemFlags QTreeWidgetItem::itemFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QTreeWidgetItem9itemFlags(QTreeWidgetItem *self) {
+  return static_cast<int>(self->itemFlags.toInt());
+}
+
+//  writes the data member Qt::ItemFlags QTreeWidgetItem::itemFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QTreeWidgetItem9itemFlags(
+    QTreeWidgetItem *self,
+    int value) {
+  self->itemFlags = QFlags<Qt::ItemFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(treewidget)
+#endif  // QT_CONFIG(treewidget)

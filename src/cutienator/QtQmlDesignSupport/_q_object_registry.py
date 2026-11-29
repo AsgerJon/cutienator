@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,8 @@ class QObjectRegistry(QObject):
   can call so far, 9 names in all: 'metaObject', 'tr',
   'qmlAttachedProperties', 'key', 'setKey', 'target', 'setTarget',
   'keyChanged', 'targetChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QObjectRegistry that Python can read
+  are attributes, 1 in all: 'm_key'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -188,12 +191,26 @@ class QObjectRegistry(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QObjectRegistry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_key = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.GET
+  def _getM_key(self) -> str:
+    """
+    Reads Qt's data member 'QString QObjectRegistry::m_key'.
+    """
+    #  reads the data member QString QObjectRegistry::m_key
+    return self.uglySide.call('ritual_get_15QObjectRegistry5m_key')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -248,6 +265,17 @@ class QObjectRegistry(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_key.SET
+  def _setM_key(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QObjectRegistry::m_key'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_key', value, str)
+    #  writes the data member QString QObjectRegistry::m_key
+    self.uglySide.call('ritual_set_15QObjectRegistry5m_key', value)
 
   @overload(str)
   def setKey(self, key: str) -> None:

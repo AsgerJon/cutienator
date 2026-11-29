@@ -264,3 +264,56 @@ void ritual_ZN8QBspTreeD1Ev(QBspTree *self) {
 }
 
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#include <QtCore/qlist.h>
+
+//  QBspTree::QBspTree(const QBspTree &other)
+extern "C" Q_DECL_EXPORT
+QBspTree *ritual_ZN8QBspTreeC1ERKS_(const QBspTree *other) {
+  return new QBspTree(*other);
+}
+
+//  reads the data member uint QBspTree::depth
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QBspTree5depth(QBspTree *self) {
+  return self->depth;
+}
+
+//  writes the data member uint QBspTree::depth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QBspTree5depth(QBspTree *self, uint value) {
+  self->depth = value;
+}
+
+//  reads the data member uint QBspTree::visited
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8QBspTree7visited(QBspTree *self) {
+  return self->visited;
+}
+
+//  writes the data member uint QBspTree::visited
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QBspTree7visited(QBspTree *self, uint value) {
+  self->visited = value;
+}
+
+//  reads the data member QList<Node> QBspTree::nodes
+extern "C" Q_DECL_EXPORT
+QList<QBspTree::Node> *ritual_get_8QBspTree5nodes(QBspTree *self) {
+  return &self->nodes;
+}
+
+//  writes the data member QList<Node> QBspTree::nodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QBspTree5nodes(
+    QBspTree *self,
+    const QList<QBspTree::Node> *value) {
+  self->nodes = *value;
+}
+
+#endif  // QT_CONFIG(itemviews)

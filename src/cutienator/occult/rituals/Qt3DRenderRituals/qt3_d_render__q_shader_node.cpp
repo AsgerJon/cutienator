@@ -165,3 +165,127 @@ void ritual_drop_Qt3DRender_QShaderNode__QList_Qt3DRender_QShaderFormat(
     QList<Qt3DRender::QShaderFormat> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  Qt3DRender::QShaderNode::QShaderNode()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderNode *ritual_ZN10Qt3DRender11QShaderNodeC1Ev() {
+  return new Qt3DRender::QShaderNode();
+}
+
+//  Qt3DRender::QShaderNode::QShaderNode(const Qt3DRender::QShaderNode
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderNode *ritual_ZN10Qt3DRender11QShaderNodeC1ERKS0_(
+    const Qt3DRender::QShaderNode *other) {
+  return new Qt3DRender::QShaderNode(*other);
+}
+
+//  reads the data member QUuid Qt3DRender::QShaderNode::m_uuid
+extern "C" Q_DECL_EXPORT
+QUuid *ritual_get_10Qt3DRender11QShaderNode6m_uuid(
+    Qt3DRender::QShaderNode *self) {
+  return &self->m_uuid;
+}
+
+//  writes the data member QUuid Qt3DRender::QShaderNode::m_uuid
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11QShaderNode6m_uuid(
+    Qt3DRender::QShaderNode *self,
+    const QUuid *value) {
+  self->m_uuid = *value;
+}
+
+//  reads the data member QStringList Qt3DRender::QShaderNode::m_layers
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender11QShaderNode8m_layers(
+    Qt3DRender::QShaderNode *self) {
+  return &self->m_layers;
+}
+
+//  writes the data member QStringList Qt3DRender::QShaderNode::m_layers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11QShaderNode8m_layers(
+    Qt3DRender::QShaderNode *self,
+    const QList<QString> *value) {
+  self->m_layers = *value;
+}
+
+//  reads the data member QList<QShaderNodePort>
+//      Qt3DRender::QShaderNode::m_ports
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QShaderNodePort> *ritual_get_10Qt3DRender11QShaderNode7m_ports(
+    Qt3DRender::QShaderNode *self) {
+  return &self->m_ports;
+}
+
+//  writes the data member QList<QShaderNodePort>
+//      Qt3DRender::QShaderNode::m_ports
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11QShaderNode7m_ports(
+    Qt3DRender::QShaderNode *self,
+    const QList<Qt3DRender::QShaderNodePort> *value) {
+  self->m_ports = *value;
+}
+
+//  reads the data member QHash<QString, QVariant>
+//      Qt3DRender::QShaderNode::m_parameters
+extern "C" Q_DECL_EXPORT
+QHash<QString, QVariant> *ritual_get_10Qt3DRender11QShaderNode12m_parameters(
+    Qt3DRender::QShaderNode *self) {
+  return &self->m_parameters;
+}
+
+//  writes the data member QHash<QString, QVariant>
+//      Qt3DRender::QShaderNode::m_parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender11QShaderNode12m_parameters(
+    Qt3DRender::QShaderNode *self,
+    const QHash<QString, QVariant> *value) {
+  self->m_parameters = *value;
+}
+
+//  QList<Qt3DRender::QShaderNode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QShaderNode> *ritual_list_make_Qt3DRender__QShaderNode() {
+  return new QList<Qt3DRender::QShaderNode>();
+}
+
+//  void QList<Qt3DRender::QShaderNode>::append(const Qt3DRender::QShaderNode
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QShaderNode(
+    QList<Qt3DRender::QShaderNode> *self,
+    const Qt3DRender::QShaderNode *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DRender::QShaderNode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QShaderNode(
+    const QList<Qt3DRender::QShaderNode> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QShaderNode
+//      &QList<Qt3DRender::QShaderNode>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderNode *ritual_list_at_Qt3DRender__QShaderNode(
+    const QList<Qt3DRender::QShaderNode> *self,
+    long long index) {
+  return new Qt3DRender::QShaderNode(self->at(index));
+}
+
+//  QList<Qt3DRender::QShaderNode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QShaderNode(
+    QList<Qt3DRender::QShaderNode> *self) {
+  delete self;
+}

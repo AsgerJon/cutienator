@@ -12,3 +12,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QJsonPrivate7VariantD1Ev(QJsonPrivate::Variant *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJsonPrivate::Variant::Variant()
+extern "C" Q_DECL_EXPORT
+QJsonPrivate::Variant *ritual_ZN12QJsonPrivate7VariantC1Ev() {
+  return new QJsonPrivate::Variant();
+}
+
+//  QJsonPrivate::Variant::Variant(const QJsonPrivate::Variant &other)
+extern "C" Q_DECL_EXPORT
+QJsonPrivate::Variant *ritual_ZN12QJsonPrivate7VariantC1ERKS0_(
+    const QJsonPrivate::Variant *other) {
+  return new QJsonPrivate::Variant(*other);
+}

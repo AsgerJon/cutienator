@@ -124,3 +124,37 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK10QSvgSwitch4typeEv(const QSvgSwitch *self) {
   return self->QSvgSwitch::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QSvgSwitch::m_systemLanguage
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10QSvgSwitch16m_systemLanguage(QSvgSwitch *self) {
+  return new QString(self->m_systemLanguage);
+}
+
+//  writes the data member QString QSvgSwitch::m_systemLanguage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QSvgSwitch16m_systemLanguage(
+    QSvgSwitch *self,
+    const QString *value) {
+  self->m_systemLanguage = *value;
+}
+
+//  reads the data member QString QSvgSwitch::m_systemLanguagePrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10QSvgSwitch22m_systemLanguagePrefix(QSvgSwitch *self) {
+  return new QString(self->m_systemLanguagePrefix);
+}
+
+//  writes the data member QString QSvgSwitch::m_systemLanguagePrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QSvgSwitch22m_systemLanguagePrefix(
+    QSvgSwitch *self,
+    const QString *value) {
+  self->m_systemLanguagePrefix = *value;
+}

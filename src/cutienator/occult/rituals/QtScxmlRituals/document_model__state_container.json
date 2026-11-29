@@ -30,6 +30,12 @@
     ],
     "ritual_own_ZN13DocumentModel14StateContainer7asScxmlEv": [
       "address", "address"
+    ],
+    "ritual_get_13DocumentModel14StateContainer6parent": [
+      "address", "address"
+    ],
+    "ritual_set_13DocumentModel14StateContainer6parent": [
+      "nothing", "address", "address"
     ]
   }
 }

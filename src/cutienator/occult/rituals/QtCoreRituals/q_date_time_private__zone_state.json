@@ -9,6 +9,23 @@
     "ritual_ZN16QDateTimePrivate9ZoneStateC1ExiNS_14DaylightStatusEb": [
       "address", "long long", "int", "int", "bool"
     ],
-    "ritual_ZN16QDateTimePrivate9ZoneStateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QDateTimePrivate9ZoneStateD1Ev": ["nothing", "address"],
+    "ritual_ZN16QDateTimePrivate9ZoneStateC1ERKS0_": ["address", "address"],
+    "ritual_get_16QDateTimePrivate9ZoneState4when": ["long long", "address"],
+    "ritual_set_16QDateTimePrivate9ZoneState4when": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QDateTimePrivate9ZoneState6offset": ["int", "address"],
+    "ritual_set_16QDateTimePrivate9ZoneState6offset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QDateTimePrivate9ZoneState3dst": ["int", "address"],
+    "ritual_set_16QDateTimePrivate9ZoneState3dst": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QDateTimePrivate9ZoneState5valid": ["bool", "address"],
+    "ritual_set_16QDateTimePrivate9ZoneState5valid": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -430,3 +430,68 @@ void ritual_own_ZN19QQuick3DMorphTarget12markAllDirtyEv(
     QQuick3DMorphTarget *self) {
   self->QQuick3DMorphTarget::markAllDirty();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QQuick3DMorphTarget::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_19QQuick3DMorphTarget17m_dirtyAttributes(
+    QQuick3DMorphTarget *self) {
+  return self->m_dirtyAttributes;
+}
+
+//  writes the data member quint32 QQuick3DMorphTarget::m_dirtyAttributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DMorphTarget17m_dirtyAttributes(
+    QQuick3DMorphTarget *self,
+    quint32 value) {
+  self->m_dirtyAttributes = value;
+}
+
+//  reads the data member float QQuick3DMorphTarget::m_weight
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DMorphTarget8m_weight(QQuick3DMorphTarget *self) {
+  return self->m_weight;
+}
+
+//  writes the data member float QQuick3DMorphTarget::m_weight
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DMorphTarget8m_weight(
+    QQuick3DMorphTarget *self,
+    float value) {
+  self->m_weight = value;
+}
+
+//  reads the data member MorphTargetAttributes
+//      QQuick3DMorphTarget::m_attributes
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuick3DMorphTarget12m_attributes(
+    QQuick3DMorphTarget *self) {
+  return static_cast<int>(self->m_attributes.toInt());
+}
+
+//  writes the data member MorphTargetAttributes
+//      QQuick3DMorphTarget::m_attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DMorphTarget12m_attributes(
+    QQuick3DMorphTarget *self,
+    int value) {
+  self->m_attributes = QFlags<QQuick3DMorphTarget::MorphTargetAttribute>::fromInt(value);
+}
+
+//  reads the data member size_t QQuick3DMorphTarget::m_numAttribs
+extern "C" Q_DECL_EXPORT
+size_t ritual_get_19QQuick3DMorphTarget12m_numAttribs(
+    QQuick3DMorphTarget *self) {
+  return self->m_numAttribs;
+}
+
+//  writes the data member size_t QQuick3DMorphTarget::m_numAttribs
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DMorphTarget12m_numAttribs(
+    QQuick3DMorphTarget *self,
+    size_t value) {
+  self->m_numAttribs = value;
+}

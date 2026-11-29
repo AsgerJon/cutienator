@@ -171,3 +171,75 @@ void ritual_ZN27QOperatingSystemVersionBaseD1Ev(
     QOperatingSystemVersionBase *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOperatingSystemVersionBase::QOperatingSystemVersionBase(const
+//      QOperatingSystemVersionBase &other)
+extern "C" Q_DECL_EXPORT
+QOperatingSystemVersionBase *ritual_ZN27QOperatingSystemVersionBaseC1ERKS_(
+    const QOperatingSystemVersionBase *other) {
+  return new QOperatingSystemVersionBase(*other);
+}
+
+//  reads the data member OSType QOperatingSystemVersionBase::m_os
+extern "C" Q_DECL_EXPORT
+QOperatingSystemVersionBase::OSType ritual_get_27QOperatingSystemVersionBase4m_os(
+    QOperatingSystemVersionBase *self) {
+  return self->m_os;
+}
+
+//  writes the data member OSType QOperatingSystemVersionBase::m_os
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QOperatingSystemVersionBase4m_os(
+    QOperatingSystemVersionBase *self,
+    QOperatingSystemVersionBase::OSType value) {
+  self->m_os = value;
+}
+
+//  reads the data member int QOperatingSystemVersionBase::m_major
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QOperatingSystemVersionBase7m_major(
+    QOperatingSystemVersionBase *self) {
+  return self->m_major;
+}
+
+//  writes the data member int QOperatingSystemVersionBase::m_major
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QOperatingSystemVersionBase7m_major(
+    QOperatingSystemVersionBase *self,
+    int value) {
+  self->m_major = value;
+}
+
+//  reads the data member int QOperatingSystemVersionBase::m_minor
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QOperatingSystemVersionBase7m_minor(
+    QOperatingSystemVersionBase *self) {
+  return self->m_minor;
+}
+
+//  writes the data member int QOperatingSystemVersionBase::m_minor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QOperatingSystemVersionBase7m_minor(
+    QOperatingSystemVersionBase *self,
+    int value) {
+  self->m_minor = value;
+}
+
+//  reads the data member int QOperatingSystemVersionBase::m_micro
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QOperatingSystemVersionBase7m_micro(
+    QOperatingSystemVersionBase *self) {
+  return self->m_micro;
+}
+
+//  writes the data member int QOperatingSystemVersionBase::m_micro
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QOperatingSystemVersionBase7m_micro(
+    QOperatingSystemVersionBase *self,
+    int value) {
+  self->m_micro = value;
+}

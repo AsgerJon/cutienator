@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN15QGesturePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK15QGesturePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN15QGesturePrivateC1Ev": ["address"]
+    "ritual_ZN15QGesturePrivateC1Ev": ["address"],
+    "ritual_get_15QGesturePrivate11gestureType": ["int", "address"],
+    "ritual_set_15QGesturePrivate11gestureType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QGesturePrivate5state": ["int", "address"],
+    "ritual_set_15QGesturePrivate5state": ["nothing", "address", "int"],
+    "ritual_get_15QGesturePrivate7hotSpot": ["address", "address"],
+    "ritual_set_15QGesturePrivate7hotSpot": ["nothing", "address", "address"],
+    "ritual_get_15QGesturePrivate12sceneHotSpot": ["address", "address"],
+    "ritual_set_15QGesturePrivate12sceneHotSpot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QGesturePrivate12isHotSpotSet": ["unsigned int", "address"],
+    "ritual_set_15QGesturePrivate12isHotSpotSet": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QGesturePrivate19gestureCancelPolicy": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QGesturePrivate19gestureCancelPolicy": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

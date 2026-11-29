@@ -244,3 +244,503 @@ const Qt3DExtras::QSkyboxEntity *ritual_ZNK10Qt3DExtras20QSkyboxEntityPrivate6q_
     const Qt3DExtras::QSkyboxEntityPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_effect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QEffect *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate8m_effect(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_effect;
+}
+
+//  writes the data member Qt3DRender::QEffect *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_effect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate8m_effect(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QEffect *value) {
+  self->m_effect = value;
+}
+
+//  reads the data member Qt3DRender::QMaterial *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_material
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QMaterial *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate10m_material(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_material;
+}
+
+//  writes the data member Qt3DRender::QMaterial *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_material
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate10m_material(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QMaterial *value) {
+  self->m_material = value;
+}
+
+//  reads the data member Qt3DRender::QTextureCubeMap *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_skyboxTexture
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureCubeMap *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_skyboxTexture(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_skyboxTexture;
+}
+
+//  writes the data member Qt3DRender::QTextureCubeMap *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_skyboxTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_skyboxTexture(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureCubeMap *value) {
+  self->m_skyboxTexture = value;
+}
+
+//  reads the data member Qt3DRender::QTextureLoader *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_loadedTexture
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureLoader *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_loadedTexture(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_loadedTexture;
+}
+
+//  writes the data member Qt3DRender::QTextureLoader *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_loadedTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_loadedTexture(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureLoader *value) {
+  self->m_loadedTexture = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl3Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_gl3Shader(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gl3Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl3Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_gl3Shader(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_gl3Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl2es2Shader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2es2Shader(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gl2es2Shader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl2es2Shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2es2Shader(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_gl2es2Shader = value;
+}
+
+//  reads the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_rhiShader
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QShaderProgram *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_rhiShader(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_rhiShader;
+}
+
+//  writes the data member Qt3DRender::QShaderProgram *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_rhiShader
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_rhiShader(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QShaderProgram *value) {
+  self->m_rhiShader = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2Technique(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gl2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_gl2Technique(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_gl2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_es2Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_es2Technique(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_es2Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_es2Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_es2Technique(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_es2Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl3Technique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_gl3Technique(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gl3Technique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl3Technique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_gl3Technique(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_gl3Technique = value;
+}
+
+//  reads the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_rhiTechnique
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTechnique *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate14m_rhiTechnique(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_rhiTechnique;
+}
+
+//  writes the data member Qt3DRender::QTechnique *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_rhiTechnique
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate14m_rhiTechnique(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTechnique *value) {
+  self->m_rhiTechnique = value;
+}
+
+//  reads the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QFilterKey *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_filterKey(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_filterKey;
+}
+
+//  writes the data member Qt3DRender::QFilterKey *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_filterKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_filterKey(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QFilterKey *value) {
+  self->m_filterKey = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_gl2RenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gl2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_gl2RenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_gl2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_es2RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_es2RenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_es2RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_es2RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_es2RenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_es2RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl3RenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_gl3RenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gl3RenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gl3RenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_gl3RenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_gl3RenderPass = value;
+}
+
+//  reads the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_rhiRenderPass
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderPass *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate15m_rhiRenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_rhiRenderPass;
+}
+
+//  writes the data member Qt3DRender::QRenderPass *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_rhiRenderPass
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate15m_rhiRenderPass(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QRenderPass *value) {
+  self->m_rhiRenderPass = value;
+}
+
+//  reads the data member QCuboidMesh *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_mesh
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QCuboidMesh *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate6m_mesh(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_mesh;
+}
+
+//  writes the data member QCuboidMesh *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate6m_mesh(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DExtras::QCuboidMesh *value) {
+  self->m_mesh = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gammaStrengthParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate24m_gammaStrengthParameter(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_gammaStrengthParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_gammaStrengthParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate24m_gammaStrengthParameter(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_gammaStrengthParameter = value;
+}
+
+//  reads the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_textureParameter
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QParameter *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate18m_textureParameter(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_textureParameter;
+}
+
+//  writes the data member Qt3DRender::QParameter *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_textureParameter
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate18m_textureParameter(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QParameter *value) {
+  self->m_textureParameter = value;
+}
+
+//  reads the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_posXImage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_posXImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_posXImage;
+}
+
+//  writes the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_posXImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_posXImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureImage *value) {
+  self->m_posXImage = value;
+}
+
+//  reads the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_posYImage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_posYImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_posYImage;
+}
+
+//  writes the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_posYImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_posYImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureImage *value) {
+  self->m_posYImage = value;
+}
+
+//  reads the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_posZImage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_posZImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_posZImage;
+}
+
+//  writes the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_posZImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_posZImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureImage *value) {
+  self->m_posZImage = value;
+}
+
+//  reads the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_negXImage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_negXImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_negXImage;
+}
+
+//  writes the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_negXImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_negXImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureImage *value) {
+  self->m_negXImage = value;
+}
+
+//  reads the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_negYImage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_negYImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_negYImage;
+}
+
+//  writes the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_negYImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_negYImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureImage *value) {
+  self->m_negYImage = value;
+}
+
+//  reads the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_negZImage
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_negZImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_negZImage;
+}
+
+//  writes the data member Qt3DRender::QTextureImage *
+//      Qt3DExtras::QSkyboxEntityPrivate::m_negZImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_negZImage(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    Qt3DRender::QTextureImage *value) {
+  self->m_negZImage = value;
+}
+
+//  reads the data member QString
+//      Qt3DExtras::QSkyboxEntityPrivate::m_extension
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate11m_extension(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return new QString(self->m_extension);
+}
+
+//  writes the data member QString
+//      Qt3DExtras::QSkyboxEntityPrivate::m_extension
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate11m_extension(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    const QString *value) {
+  self->m_extension = *value;
+}
+
+//  reads the data member QString
+//      Qt3DExtras::QSkyboxEntityPrivate::m_baseName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate10m_baseName(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return new QString(self->m_baseName);
+}
+
+//  writes the data member QString
+//      Qt3DExtras::QSkyboxEntityPrivate::m_baseName
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate10m_baseName(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    const QString *value) {
+  self->m_baseName = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DExtras::QSkyboxEntityPrivate::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DExtras20QSkyboxEntityPrivate10m_position(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D
+//      Qt3DExtras::QSkyboxEntityPrivate::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate10m_position(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member bool
+//      Qt3DExtras::QSkyboxEntityPrivate::m_hasPendingReloadTextureCall
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras20QSkyboxEntityPrivate29m_hasPendingReloadTextureCall(
+    Qt3DExtras::QSkyboxEntityPrivate *self) {
+  return self->m_hasPendingReloadTextureCall;
+}
+
+//  writes the data member bool
+//      Qt3DExtras::QSkyboxEntityPrivate::m_hasPendingReloadTextureCall
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QSkyboxEntityPrivate29m_hasPendingReloadTextureCall(
+    Qt3DExtras::QSkyboxEntityPrivate *self,
+    bool value) {
+  self->m_hasPendingReloadTextureCall = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSensorReadingPrivate
@@ -37,7 +40,9 @@ class QLightReadingPrivate(QSensorReadingPrivate):
   -----------
 
   No function of Qt's QLightReadingPrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QLightReadingPrivate
+  that Python can read are attributes, 1 in all: 'lux'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,12 @@ class QLightReadingPrivate(QSensorReadingPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLightReadingPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  lux = Field()
 
   #  Virtual Variables
 
@@ -89,9 +100,28 @@ class QLightReadingPrivate(QSensorReadingPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lux.GET
+  def _getLux(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLightReadingPrivate::lux'.
+    """
+    #  reads the data member qreal QLightReadingPrivate::lux
+    return self.uglySide.call('ritual_get_20QLightReadingPrivate3lux')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lux.SET
+  def _setLux(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLightReadingPrivate::lux'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lux', value, int, float)
+    #  writes the data member qreal QLightReadingPrivate::lux
+    self.uglySide.call('ritual_set_20QLightReadingPrivate3lux', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +130,18 @@ class QLightReadingPrivate(QSensorReadingPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLightReadingPrivate:
+    """
+    Gives a new QLightReadingPrivate made by Qt's copy constructor: a C++
+    QLightReadingPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLightReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QLightReadingPrivate:
+    """As '__copy__': C++ copies a QLightReadingPrivate whole."""
+    return QLightReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -118,6 +160,29 @@ class QLightReadingPrivate(QSensorReadingPrivate):
     #  QLightReadingPrivate::QLightReadingPrivate()
     self._noteCreation(QLightReadingPrivate, lambda: Rituals.call(
         'ritual_ZN20QLightReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLightReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLightReadingPrivate::QLightReadingPrivate(const QLightReadingPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlightreadingprivate.html#QLightReadingPrivate
+
+    Parameters
+    ----------
+
+    other : QLightReadingPrivate
+      Passed on as a value: Qt reads the C++ QLightReadingPrivate, which
+      stays Python's own.
+    """
+    #  QLightReadingPrivate::QLightReadingPrivate(const QLightReadingPrivate
+    #      &other)
+    self._noteCreation(QLightReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN20QLightReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

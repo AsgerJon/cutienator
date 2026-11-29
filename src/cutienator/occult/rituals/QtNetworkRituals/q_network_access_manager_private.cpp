@@ -359,3 +359,212 @@ const QNetworkAccessManager *ritual_ZNK28QNetworkAccessManagerPrivate6q_funcEv(
     const QNetworkAccessManagerPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/6.12.0/QtNetwork/private/qhsts_p.h>
+
+//  reads the data member QAbstractNetworkCache *
+//      QNetworkAccessManagerPrivate::networkCache
+extern "C" Q_DECL_EXPORT
+QAbstractNetworkCache *ritual_get_28QNetworkAccessManagerPrivate12networkCache(
+    QNetworkAccessManagerPrivate *self) {
+  return self->networkCache;
+}
+
+//  writes the data member QAbstractNetworkCache *
+//      QNetworkAccessManagerPrivate::networkCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate12networkCache(
+    QNetworkAccessManagerPrivate *self,
+    QAbstractNetworkCache *value) {
+  self->networkCache = value;
+}
+
+//  reads the data member QNetworkCookieJar *
+//      QNetworkAccessManagerPrivate::cookieJar
+extern "C" Q_DECL_EXPORT
+QNetworkCookieJar *ritual_get_28QNetworkAccessManagerPrivate9cookieJar(
+    QNetworkAccessManagerPrivate *self) {
+  return self->cookieJar;
+}
+
+//  writes the data member QNetworkCookieJar *
+//      QNetworkAccessManagerPrivate::cookieJar
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate9cookieJar(
+    QNetworkAccessManagerPrivate *self,
+    QNetworkCookieJar *value) {
+  self->cookieJar = value;
+}
+
+//  reads the data member QThread * QNetworkAccessManagerPrivate::thread
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_28QNetworkAccessManagerPrivate6thread(
+    QNetworkAccessManagerPrivate *self) {
+  return self->thread;
+}
+
+//  writes the data member QThread * QNetworkAccessManagerPrivate::thread
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate6thread(
+    QNetworkAccessManagerPrivate *self,
+    QThread *value) {
+  self->thread = value;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy QNetworkAccessManagerPrivate::proxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_28QNetworkAccessManagerPrivate5proxy(
+    QNetworkAccessManagerPrivate *self) {
+  return &self->proxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy QNetworkAccessManagerPrivate::proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate5proxy(
+    QNetworkAccessManagerPrivate *self,
+    const QNetworkProxy *value) {
+  self->proxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxyFactory *
+//      QNetworkAccessManagerPrivate::proxyFactory
+extern "C" Q_DECL_EXPORT
+QNetworkProxyFactory *ritual_get_28QNetworkAccessManagerPrivate12proxyFactory(
+    QNetworkAccessManagerPrivate *self) {
+  return self->proxyFactory;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxyFactory *
+//      QNetworkAccessManagerPrivate::proxyFactory
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate12proxyFactory(
+    QNetworkAccessManagerPrivate *self,
+    QNetworkProxyFactory *value) {
+  self->proxyFactory = value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  reads the data member bool QNetworkAccessManagerPrivate::cookieJarCreated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkAccessManagerPrivate16cookieJarCreated(
+    QNetworkAccessManagerPrivate *self) {
+  return self->cookieJarCreated;
+}
+
+//  writes the data member bool
+//      QNetworkAccessManagerPrivate::cookieJarCreated
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate16cookieJarCreated(
+    QNetworkAccessManagerPrivate *self,
+    bool value) {
+  self->cookieJarCreated = value;
+}
+
+//  reads the data member bool
+//      QNetworkAccessManagerPrivate::defaultAccessControl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkAccessManagerPrivate20defaultAccessControl(
+    QNetworkAccessManagerPrivate *self) {
+  return self->defaultAccessControl;
+}
+
+//  writes the data member bool
+//      QNetworkAccessManagerPrivate::defaultAccessControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate20defaultAccessControl(
+    QNetworkAccessManagerPrivate *self,
+    bool value) {
+  self->defaultAccessControl = value;
+}
+
+//  reads the data member QNetworkRequest::RedirectPolicy
+//      QNetworkAccessManagerPrivate::redirectPolicy
+extern "C" Q_DECL_EXPORT
+QNetworkRequest::RedirectPolicy ritual_get_28QNetworkAccessManagerPrivate14redirectPolicy(
+    QNetworkAccessManagerPrivate *self) {
+  return self->redirectPolicy;
+}
+
+//  writes the data member QNetworkRequest::RedirectPolicy
+//      QNetworkAccessManagerPrivate::redirectPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate14redirectPolicy(
+    QNetworkAccessManagerPrivate *self,
+    QNetworkRequest::RedirectPolicy value) {
+  self->redirectPolicy = value;
+}
+
+//  reads the data member QHstsCache QNetworkAccessManagerPrivate::stsCache
+extern "C" Q_DECL_EXPORT
+QHstsCache *ritual_get_28QNetworkAccessManagerPrivate8stsCache(
+    QNetworkAccessManagerPrivate *self) {
+  return &self->stsCache;
+}
+
+//  writes the data member QHstsCache QNetworkAccessManagerPrivate::stsCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate8stsCache(
+    QNetworkAccessManagerPrivate *self,
+    const QHstsCache *value) {
+  self->stsCache = *value;
+}
+
+//  reads the data member bool QNetworkAccessManagerPrivate::stsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkAccessManagerPrivate10stsEnabled(
+    QNetworkAccessManagerPrivate *self) {
+  return self->stsEnabled;
+}
+
+//  writes the data member bool QNetworkAccessManagerPrivate::stsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate10stsEnabled(
+    QNetworkAccessManagerPrivate *self,
+    bool value) {
+  self->stsEnabled = value;
+}
+
+//  reads the data member bool
+//      QNetworkAccessManagerPrivate::autoDeleteReplies
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QNetworkAccessManagerPrivate17autoDeleteReplies(
+    QNetworkAccessManagerPrivate *self) {
+  return self->autoDeleteReplies;
+}
+
+//  writes the data member bool
+//      QNetworkAccessManagerPrivate::autoDeleteReplies
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate17autoDeleteReplies(
+    QNetworkAccessManagerPrivate *self,
+    bool value) {
+  self->autoDeleteReplies = value;
+}
+
+//  reads the data member std::chrono::milliseconds
+//      QNetworkAccessManagerPrivate::transferTimeout
+extern "C" Q_DECL_EXPORT
+long long ritual_get_28QNetworkAccessManagerPrivate15transferTimeout(
+    QNetworkAccessManagerPrivate *self) {
+  return static_cast<long long>(self->transferTimeout.count());
+}
+
+//  writes the data member std::chrono::milliseconds
+//      QNetworkAccessManagerPrivate::transferTimeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QNetworkAccessManagerPrivate15transferTimeout(
+    QNetworkAccessManagerPrivate *self,
+    long long value) {
+  self->transferTimeout = std::chrono::milliseconds(value);
+}

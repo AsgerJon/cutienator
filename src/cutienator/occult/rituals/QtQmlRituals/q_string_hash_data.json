@@ -15,6 +15,14 @@
     ],
     "ritual_ZN15QStringHashData10rehashNodeEPP15QStringHashNodeiS1_": [
       "nothing", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_get_15QStringHashData7buckets": ["address", "address"],
+    "ritual_set_15QStringHashData7buckets": ["nothing", "address", "address"],
+    "ritual_get_15QStringHashData10numBuckets": ["int", "address"],
+    "ritual_set_15QStringHashData10numBuckets": ["nothing", "address", "int"],
+    "ritual_get_15QStringHashData4size": ["int", "address"],
+    "ritual_set_15QStringHashData4size": ["nothing", "address", "int"],
+    "ritual_get_15QStringHashData7numBits": ["short", "address"],
+    "ritual_set_15QStringHashData7numBits": ["nothing", "address", "short"]
   }
 }

@@ -10,6 +10,35 @@
     ],
     "ritual_ZN26QSGDistanceFieldGlyphCache7TextureD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QSGDistanceFieldGlyphCache7TextureC1Ev": ["address"],
+    "ritual_ZN26QSGDistanceFieldGlyphCache7TextureC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache7Texture7texture": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache7Texture7texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGDistanceFieldGlyphCache7Texture4size": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGDistanceFieldGlyphCache7Texture4size": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QSGDistanceFieldGlyphCache__Texture": ["address"],
+    "ritual_list_add_QSGDistanceFieldGlyphCache__Texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QSGDistanceFieldGlyphCache__Texture": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QSGDistanceFieldGlyphCache__Texture": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QSGDistanceFieldGlyphCache__Texture": [
+      "nothing", "address"
     ]
   }
 }

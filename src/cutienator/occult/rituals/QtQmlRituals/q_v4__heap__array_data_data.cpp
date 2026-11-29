@@ -12,3 +12,98 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV44Heap13ArrayDataDataD1Ev(QV4::Heap::ArrayDataData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ArrayDataData::ArrayDataData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ArrayDataData *ritual_ZN3QV44Heap13ArrayDataDataC1Ev() {
+  return new QV4::Heap::ArrayDataData();
+}
+
+//  QV4::Heap::ArrayDataData::ArrayDataData(const QV4::Heap::ArrayDataData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ArrayDataData *ritual_ZN3QV44Heap13ArrayDataDataC1ERKS1_(
+    const QV4::Heap::ArrayDataData *other) {
+  return new QV4::Heap::ArrayDataData(*other);
+}
+
+//  reads the data member ushort QV4::Heap::ArrayDataData::type
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_3QV44Heap13ArrayDataData4type(
+    QV4::Heap::ArrayDataData *self) {
+  return self->type;
+}
+
+//  writes the data member ushort QV4::Heap::ArrayDataData::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ArrayDataData4type(
+    QV4::Heap::ArrayDataData *self,
+    ushort value) {
+  self->type = value;
+}
+
+//  reads the data member ushort QV4::Heap::ArrayDataData::unused
+extern "C" Q_DECL_EXPORT
+ushort ritual_get_3QV44Heap13ArrayDataData6unused(
+    QV4::Heap::ArrayDataData *self) {
+  return self->unused;
+}
+
+//  writes the data member ushort QV4::Heap::ArrayDataData::unused
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ArrayDataData6unused(
+    QV4::Heap::ArrayDataData *self,
+    ushort value) {
+  self->unused = value;
+}
+
+//  reads the data member uint QV4::Heap::ArrayDataData::offset
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap13ArrayDataData6offset(
+    QV4::Heap::ArrayDataData *self) {
+  return self->offset;
+}
+
+//  writes the data member uint QV4::Heap::ArrayDataData::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ArrayDataData6offset(
+    QV4::Heap::ArrayDataData *self,
+    uint value) {
+  self->offset = value;
+}
+
+//  reads the data member PropertyAttributes *
+//      QV4::Heap::ArrayDataData::attrs
+extern "C" Q_DECL_EXPORT
+QV4::PropertyAttributes *ritual_get_3QV44Heap13ArrayDataData5attrs(
+    QV4::Heap::ArrayDataData *self) {
+  return self->attrs;
+}
+
+//  writes the data member PropertyAttributes *
+//      QV4::Heap::ArrayDataData::attrs
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ArrayDataData5attrs(
+    QV4::Heap::ArrayDataData *self,
+    QV4::PropertyAttributes *value) {
+  self->attrs = value;
+}
+
+//  reads the data member SparseArray * QV4::Heap::ArrayDataData::sparse
+extern "C" Q_DECL_EXPORT
+QV4::SparseArray *ritual_get_3QV44Heap13ArrayDataData6sparse(
+    QV4::Heap::ArrayDataData *self) {
+  return self->sparse;
+}
+
+//  writes the data member SparseArray * QV4::Heap::ArrayDataData::sparse
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13ArrayDataData6sparse(
+    QV4::Heap::ArrayDataData *self,
+    QV4::SparseArray *value) {
+  self->sparse = value;
+}

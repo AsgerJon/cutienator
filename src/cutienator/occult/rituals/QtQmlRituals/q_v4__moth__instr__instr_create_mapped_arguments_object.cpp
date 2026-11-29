@@ -14,3 +14,23 @@ void ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectD1Ev(
     QV4::Moth::Instr::instr_CreateMappedArgumentsObject *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_CreateMappedArgumentsObject::instr_CreateMappedAr
+//      gumentsObject()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CreateMappedArgumentsObject *ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectC1Ev() {
+  return new QV4::Moth::Instr::instr_CreateMappedArgumentsObject();
+}
+
+//  QV4::Moth::Instr::instr_CreateMappedArgumentsObject::instr_CreateMappedAr
+//      gumentsObject(const
+//      QV4::Moth::Instr::instr_CreateMappedArgumentsObject &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CreateMappedArgumentsObject *ritual_ZN3QV44Moth5Instr33instr_CreateMappedArgumentsObjectC1ERKS2_(
+    const QV4::Moth::Instr::instr_CreateMappedArgumentsObject *other) {
+  return new QV4::Moth::Instr::instr_CreateMappedArgumentsObject(*other);
+}

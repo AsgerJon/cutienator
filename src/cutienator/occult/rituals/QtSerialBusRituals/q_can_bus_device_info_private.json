@@ -6,6 +6,43 @@
   ],
   "sigils": {
     "ritual_ZN24QCanBusDeviceInfoPrivateC1Ev": ["address"],
-    "ritual_ZN24QCanBusDeviceInfoPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN24QCanBusDeviceInfoPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN24QCanBusDeviceInfoPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_24QCanBusDeviceInfoPrivate6plugin": ["text", "address"],
+    "ritual_set_24QCanBusDeviceInfoPrivate6plugin": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate4name": ["text", "address"],
+    "ritual_set_24QCanBusDeviceInfoPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate11description": ["text", "address"],
+    "ritual_set_24QCanBusDeviceInfoPrivate11description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate12serialNumber": [
+      "text", "address"
+    ],
+    "ritual_set_24QCanBusDeviceInfoPrivate12serialNumber": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate5alias": ["text", "address"],
+    "ritual_set_24QCanBusDeviceInfoPrivate5alias": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate7channel": ["int", "address"],
+    "ritual_set_24QCanBusDeviceInfoPrivate7channel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate19hasFlexibleDataRate": [
+      "bool", "address"
+    ],
+    "ritual_set_24QCanBusDeviceInfoPrivate19hasFlexibleDataRate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QCanBusDeviceInfoPrivate9isVirtual": ["bool", "address"],
+    "ritual_set_24QCanBusDeviceInfoPrivate9isVirtual": [
+      "nothing", "address", "bool"
+    ]
   }
 }

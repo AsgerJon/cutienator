@@ -53,3 +53,69 @@ void ritual_ZN19QtMultimediaPrivate16DmaBufEglContextD1Ev(
 }
 
 #endif  // QT_CONFIG(linux_dmabuf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(linux_dmabuf)
+
+//  QtMultimediaPrivate::DmaBufEglContext::DmaBufEglContext(const
+//      QtMultimediaPrivate::DmaBufEglContext &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::DmaBufEglContext *ritual_ZN19QtMultimediaPrivate16DmaBufEglContextC1ERKS0_(
+    const QtMultimediaPrivate::DmaBufEglContext *other) {
+  return new QtMultimediaPrivate::DmaBufEglContext(*other);
+}
+
+//  reads the data member QOpenGLContext *
+//      QtMultimediaPrivate::DmaBufEglContext::m_glContext
+extern "C" Q_DECL_EXPORT
+QOpenGLContext *ritual_get_19QtMultimediaPrivate16DmaBufEglContext11m_glContext(
+    QtMultimediaPrivate::DmaBufEglContext *self) {
+  return self->m_glContext;
+}
+
+//  writes the data member QOpenGLContext *
+//      QtMultimediaPrivate::DmaBufEglContext::m_glContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate16DmaBufEglContext11m_glContext(
+    QtMultimediaPrivate::DmaBufEglContext *self,
+    QOpenGLContext *value) {
+  self->m_glContext = value;
+}
+
+//  reads the data member EGLDisplay
+//      QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay
+extern "C" Q_DECL_EXPORT
+EGLDisplay ritual_get_19QtMultimediaPrivate16DmaBufEglContext12m_eglDisplay(
+    QtMultimediaPrivate::DmaBufEglContext *self) {
+  return self->m_eglDisplay;
+}
+
+//  writes the data member EGLDisplay
+//      QtMultimediaPrivate::DmaBufEglContext::m_eglDisplay
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate16DmaBufEglContext12m_eglDisplay(
+    QtMultimediaPrivate::DmaBufEglContext *self,
+    EGLDisplay value) {
+  self->m_eglDisplay = value;
+}
+
+//  reads the data member bool QtMultimediaPrivate::DmaBufEglContext::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QtMultimediaPrivate16DmaBufEglContext7m_valid(
+    QtMultimediaPrivate::DmaBufEglContext *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool
+//      QtMultimediaPrivate::DmaBufEglContext::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QtMultimediaPrivate16DmaBufEglContext7m_valid(
+    QtMultimediaPrivate::DmaBufEglContext *self,
+    bool value) {
+  self->m_valid = value;
+}
+
+#endif  // QT_CONFIG(linux_dmabuf)

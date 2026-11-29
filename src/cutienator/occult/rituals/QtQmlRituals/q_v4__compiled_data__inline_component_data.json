@@ -11,6 +11,27 @@
     ],
     "ritual_ZN3QV412CompiledData19InlineComponentDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData19InlineComponentDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData19InlineComponentData7qmlType": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData19InlineComponentData7qmlType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData19InlineComponentData11objectIndex": [
+      "int", "address"
+    ],
+    "ritual_set_3QV412CompiledData19InlineComponentData11objectIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV412CompiledData19InlineComponentData9nameIndex": [
+      "int", "address"
+    ],
+    "ritual_set_3QV412CompiledData19InlineComponentData9nameIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

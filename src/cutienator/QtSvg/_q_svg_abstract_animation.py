@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
   'evaluateAnimation', 'setRunningTime', 'start', 'duration',
   'setIterationCount', 'iterationCount', 'easing', 'appendProperty',
   'properties', 'finished', 'isActive'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSvgAbstractAnimation that Python
+  can read are attributes, 5 in all: 'm_start', 'm_duration', 'm_finished',
+  'm_iterationCount', 'm_properties'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,12 +142,83 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAbstractAnimation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_start = Field()
+  m_duration = Field()
+  m_finished = Field()
+  m_iterationCount = Field()
+  m_properties = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_start.GET
+  def _getM_start(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgAbstractAnimation::m_start'.
+    """
+    #  reads the data member int QSvgAbstractAnimation::m_start
+    return self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_get_21QSvgAbstractAnimation7m_start',
+    )
+
+  @m_duration.GET
+  def _getM_duration(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgAbstractAnimation::m_duration'.
+    """
+    #  reads the data member int QSvgAbstractAnimation::m_duration
+    return self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_get_21QSvgAbstractAnimation10m_duration',
+    )
+
+  @m_finished.GET
+  def _getM_finished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSvgAbstractAnimation::m_finished'.
+    """
+    #  reads the data member bool QSvgAbstractAnimation::m_finished
+    return self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_get_21QSvgAbstractAnimation10m_finished',
+    )
+
+  @m_iterationCount.GET
+  def _getM_iterationCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSvgAbstractAnimation::m_iterationCount'.
+    """
+    #  reads the data member int QSvgAbstractAnimation::m_iterationCount
+    return self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_get_21QSvgAbstractAnimation16m_iterationCount',
+    )
+
+  @m_properties.GET
+  def _getM_properties(self) -> QList[QSvgAbstractAnimatedProperty]:
+    """
+    Reads Qt's data member 'QList<QSvgAbstractAnimatedProperty *>
+    QSvgAbstractAnimation::m_properties' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSvgAbstractAnimation. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSvgAbstractAnimatedProperty *>
+    #      QSvgAbstractAnimation::m_properties
+    address = self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_get_21QSvgAbstractAnimation12m_properties',
+    )
+    from . import QSvgAbstractAnimatedProperty
+    return QList[QSvgAbstractAnimatedProperty]._cuteInside(address, self)
 
   def animationType(self) -> AnimationType:
     """
@@ -276,6 +351,90 @@ class QSvgAbstractAnimation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_start.SET
+  def _setM_start(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgAbstractAnimation::m_start'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_start', value, int)
+    #  writes the data member int QSvgAbstractAnimation::m_start
+    self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_set_21QSvgAbstractAnimation7m_start',
+        value,
+    )
+
+  @m_duration.SET
+  def _setM_duration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgAbstractAnimation::m_duration'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_duration', value, int)
+    #  writes the data member int QSvgAbstractAnimation::m_duration
+    self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_set_21QSvgAbstractAnimation10m_duration',
+        value,
+    )
+
+  @m_finished.SET
+  def _setM_finished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSvgAbstractAnimation::m_finished'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_finished', value, bool)
+    #  writes the data member bool QSvgAbstractAnimation::m_finished
+    self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_set_21QSvgAbstractAnimation10m_finished',
+        value,
+    )
+
+  @m_iterationCount.SET
+  def _setM_iterationCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSvgAbstractAnimation::m_iterationCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_iterationCount', value, int)
+    #  writes the data member int QSvgAbstractAnimation::m_iterationCount
+    self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_set_21QSvgAbstractAnimation16m_iterationCount',
+        value,
+    )
+
+  @m_properties.SET
+  def _setM_properties(
+      self,
+      value: QList[QSvgAbstractAnimatedProperty],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSvgAbstractAnimatedProperty *>
+    QSvgAbstractAnimation::m_properties'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSvgAbstractAnimatedProperty
+    if isinstance(value, (list, tuple)):
+      value = QList[QSvgAbstractAnimatedProperty](value)
+    if not isinstance(value, QList[QSvgAbstractAnimatedProperty]):
+      raise TypeException(
+          'm_properties', value, QList[QSvgAbstractAnimatedProperty])
+    #  writes the data member QList<QSvgAbstractAnimatedProperty *>
+    #      QSvgAbstractAnimation::m_properties
+    self._callAs(
+        'QSvgAbstractAnimation',
+        'ritual_set_21QSvgAbstractAnimation12m_properties',
+        self._valueOf(value),
+    )
 
   @overload(int, int)
   def setRunningTime(self, startMs: int, durationMs: int) -> None:

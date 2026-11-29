@@ -1266,3 +1266,279 @@ void ritual_own_ZN11Candlestick5paintEP8QPainterPK24QStyleOptionGraphicsItemP7QW
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  reads the data member QCandlestickSet * Candlestick::m_set
+extern "C" Q_DECL_EXPORT
+QCandlestickSet *ritual_get_11Candlestick5m_set(Candlestick *self) {
+  return self->m_set;
+}
+
+//  writes the data member QCandlestickSet * Candlestick::m_set
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick5m_set(
+    Candlestick *self,
+    QCandlestickSet *value) {
+  self->m_set = value;
+}
+
+//  reads the data member AbstractDomain * Candlestick::m_domain
+extern "C" Q_DECL_EXPORT
+AbstractDomain *ritual_get_11Candlestick8m_domain(Candlestick *self) {
+  return self->m_domain;
+}
+
+//  writes the data member AbstractDomain * Candlestick::m_domain
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick8m_domain(
+    Candlestick *self,
+    AbstractDomain *value) {
+  self->m_domain = value;
+}
+
+//  reads the data member qreal Candlestick::m_timePeriod
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11Candlestick12m_timePeriod(Candlestick *self) {
+  return self->m_timePeriod;
+}
+
+//  writes the data member qreal Candlestick::m_timePeriod
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick12m_timePeriod(Candlestick *self, qreal value) {
+  self->m_timePeriod = value;
+}
+
+//  reads the data member qreal Candlestick::m_maximumColumnWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11Candlestick20m_maximumColumnWidth(Candlestick *self) {
+  return self->m_maximumColumnWidth;
+}
+
+//  writes the data member qreal Candlestick::m_maximumColumnWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick20m_maximumColumnWidth(
+    Candlestick *self,
+    qreal value) {
+  self->m_maximumColumnWidth = value;
+}
+
+//  reads the data member qreal Candlestick::m_minimumColumnWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11Candlestick20m_minimumColumnWidth(Candlestick *self) {
+  return self->m_minimumColumnWidth;
+}
+
+//  writes the data member qreal Candlestick::m_minimumColumnWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick20m_minimumColumnWidth(
+    Candlestick *self,
+    qreal value) {
+  self->m_minimumColumnWidth = value;
+}
+
+//  reads the data member qreal Candlestick::m_bodyWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11Candlestick11m_bodyWidth(Candlestick *self) {
+  return self->m_bodyWidth;
+}
+
+//  writes the data member qreal Candlestick::m_bodyWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick11m_bodyWidth(Candlestick *self, qreal value) {
+  self->m_bodyWidth = value;
+}
+
+//  reads the data member bool Candlestick::m_bodyOutlineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11Candlestick20m_bodyOutlineVisible(Candlestick *self) {
+  return self->m_bodyOutlineVisible;
+}
+
+//  writes the data member bool Candlestick::m_bodyOutlineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick20m_bodyOutlineVisible(
+    Candlestick *self,
+    bool value) {
+  self->m_bodyOutlineVisible = value;
+}
+
+//  reads the data member qreal Candlestick::m_capsWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11Candlestick11m_capsWidth(Candlestick *self) {
+  return self->m_capsWidth;
+}
+
+//  writes the data member qreal Candlestick::m_capsWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick11m_capsWidth(Candlestick *self, qreal value) {
+  self->m_capsWidth = value;
+}
+
+//  reads the data member bool Candlestick::m_capsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11Candlestick13m_capsVisible(Candlestick *self) {
+  return self->m_capsVisible;
+}
+
+//  writes the data member bool Candlestick::m_capsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick13m_capsVisible(Candlestick *self, bool value) {
+  self->m_capsVisible = value;
+}
+
+//  reads the data member QColor Candlestick::m_increasingColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11Candlestick17m_increasingColor(Candlestick *self) {
+  return &self->m_increasingColor;
+}
+
+//  writes the data member QColor Candlestick::m_increasingColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick17m_increasingColor(
+    Candlestick *self,
+    const QColor *value) {
+  self->m_increasingColor = *value;
+}
+
+//  reads the data member QColor Candlestick::m_decreasingColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_11Candlestick17m_decreasingColor(Candlestick *self) {
+  return &self->m_decreasingColor;
+}
+
+//  writes the data member QColor Candlestick::m_decreasingColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick17m_decreasingColor(
+    Candlestick *self,
+    const QColor *value) {
+  self->m_decreasingColor = *value;
+}
+
+//  reads the data member QBrush Candlestick::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_11Candlestick7m_brush(Candlestick *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush Candlestick::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick7m_brush(
+    Candlestick *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member QPen Candlestick::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_11Candlestick5m_pen(Candlestick *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen Candlestick::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick5m_pen(Candlestick *self, const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member CandlestickData Candlestick::m_data
+extern "C" Q_DECL_EXPORT
+CandlestickData *ritual_get_11Candlestick6m_data(Candlestick *self) {
+  return &self->m_data;
+}
+
+//  writes the data member CandlestickData Candlestick::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick6m_data(
+    Candlestick *self,
+    const CandlestickData *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member bool Candlestick::m_hovering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11Candlestick10m_hovering(Candlestick *self) {
+  return self->m_hovering;
+}
+
+//  writes the data member bool Candlestick::m_hovering
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick10m_hovering(Candlestick *self, bool value) {
+  self->m_hovering = value;
+}
+
+//  reads the data member bool Candlestick::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11Candlestick14m_mousePressed(Candlestick *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool Candlestick::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick14m_mousePressed(
+    Candlestick *self,
+    bool value) {
+  self->m_mousePressed = value;
+}
+
+//  reads the data member QRectF Candlestick::m_boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11Candlestick14m_boundingRect(Candlestick *self) {
+  return &self->m_boundingRect;
+}
+
+//  writes the data member QRectF Candlestick::m_boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick14m_boundingRect(
+    Candlestick *self,
+    const QRectF *value) {
+  self->m_boundingRect = *value;
+}
+
+//  reads the data member QRectF Candlestick::m_bodyRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11Candlestick10m_bodyRect(Candlestick *self) {
+  return &self->m_bodyRect;
+}
+
+//  writes the data member QRectF Candlestick::m_bodyRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick10m_bodyRect(
+    Candlestick *self,
+    const QRectF *value) {
+  self->m_bodyRect = *value;
+}
+
+//  reads the data member QPainterPath Candlestick::m_wicksPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_11Candlestick11m_wicksPath(Candlestick *self) {
+  return &self->m_wicksPath;
+}
+
+//  writes the data member QPainterPath Candlestick::m_wicksPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick11m_wicksPath(
+    Candlestick *self,
+    const QPainterPath *value) {
+  self->m_wicksPath = *value;
+}
+
+//  reads the data member QPainterPath Candlestick::m_capsPath
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_11Candlestick10m_capsPath(Candlestick *self) {
+  return &self->m_capsPath;
+}
+
+//  writes the data member QPainterPath Candlestick::m_capsPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_11Candlestick10m_capsPath(
+    Candlestick *self,
+    const QPainterPath *value) {
+  self->m_capsPath = *value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

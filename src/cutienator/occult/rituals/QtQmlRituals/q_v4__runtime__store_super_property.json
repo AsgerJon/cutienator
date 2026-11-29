@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime18StoreSuperProperty4callEPNS_15ExecutionEngineERKNS_5ValueES6_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime18StoreSuperPropertyD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime18StoreSuperPropertyD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime18StoreSuperPropertyC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime18StoreSuperPropertyC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

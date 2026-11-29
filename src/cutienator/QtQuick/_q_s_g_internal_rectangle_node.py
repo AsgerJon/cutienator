@@ -68,6 +68,13 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     QGradientStops &stops)': names 'QGradientStops', which has no cute class
     yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 21 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -80,8 +87,8 @@ class QSGInternalRectangleNode(QSGVisitableNode):
     is as in C++.
   - Python never removes the C++ QSGInternalRectangleNode.
   - Each name of Qt's QSGInternalRectangleNode that has no cute function yet,
-    'setGradientStops', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'setGradientStops', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,6 +507,19 @@ class QSGInternalRectangleNode(QSGVisitableNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QSGInternalRectangleNode::QSGInternalRectangleNode()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QSGInternalRectangleNode.__init__' has no cute function yet. Qt's "
+        "'QSGInternalRectangleNode::QSGInternalRectangleNode()': the class "
+        "is abstract, so C++ cannot make one, and the C++ class of ours "
+        "does not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

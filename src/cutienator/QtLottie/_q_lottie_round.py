@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QLottieRound(QLottieShape):
   Every function of Qt's QLottieRound that has a ritual and that Python can
   call so far, 7 names in all: 'clone', 'parse', 'updateProperties',
   'render', 'acceptsTrim', 'position', 'radius'. It can be made from Python,
-  in 2 ways; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QLottieRound that
+  Python can read are attributes, 1 in all: 'm_position'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,12 +114,31 @@ class QLottieRound(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieRound, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_position = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_position.GET
+  def _getM_position(self) -> QLottieSpatialProperty:
+    """
+    Reads Qt's data member 'QLottieSpatialProperty QLottieRound::m_position'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QLottieRound. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QLottieSpatialProperty QLottieRound::m_position
+    address = self.uglySide.call('ritual_get_12QLottieRound10m_position')
+    from . import QLottieSpatialProperty
+    return QLottieSpatialProperty._cuteInside(address, self)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -179,6 +202,21 @@ class QLottieRound(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_position.SET
+  def _setM_position(self, value: QLottieSpatialProperty) -> None:
+    """
+    Writes Qt's data member 'QLottieSpatialProperty
+    QLottieRound::m_position'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QLottieSpatialProperty
+    if not isinstance(value, QLottieSpatialProperty):
+      raise TypeException('m_position', value, QLottieSpatialProperty)
+    #  writes the data member QLottieSpatialProperty QLottieRound::m_position
+    self.uglySide.call(
+        'ritual_set_12QLottieRound10m_position', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +224,17 @@ class QLottieRound(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieRound:
+    """
+    Gives a new QLottieRound made by Qt's copy constructor: a C++
+    QLottieRound of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieRound(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieRound:
+    """As '__copy__': C++ copies a QLottieRound whole."""
+    return QLottieRound(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

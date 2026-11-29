@@ -435,3 +435,261 @@ bool ritual_take_FileInfoThread(
     void *call) {
   return static_cast<CuteFileInfoThread *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool FileInfoThread::scanPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread11scanPending(FileInfoThread *self) {
+  return self->scanPending;
+}
+
+//  writes the data member bool FileInfoThread::scanPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread11scanPending(
+    FileInfoThread *self,
+    bool value) {
+  self->scanPending = value;
+}
+
+#if QT_CONFIG(filesystemwatcher)
+//  reads the data member QFileSystemWatcher * FileInfoThread::watcher
+extern "C" Q_DECL_EXPORT
+QFileSystemWatcher *ritual_get_14FileInfoThread7watcher(
+    FileInfoThread *self) {
+  return self->watcher;
+}
+#endif  // QT_CONFIG(filesystemwatcher)
+
+#if QT_CONFIG(filesystemwatcher)
+//  writes the data member QFileSystemWatcher * FileInfoThread::watcher
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread7watcher(
+    FileInfoThread *self,
+    QFileSystemWatcher *value) {
+  self->watcher = value;
+}
+#endif  // QT_CONFIG(filesystemwatcher)
+
+//  reads the data member QList<FileProperty> FileInfoThread::currentFileList
+extern "C" Q_DECL_EXPORT
+QList<FileProperty> *ritual_get_14FileInfoThread15currentFileList(
+    FileInfoThread *self) {
+  return &self->currentFileList;
+}
+
+//  writes the data member QList<FileProperty>
+//      FileInfoThread::currentFileList
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread15currentFileList(
+    FileInfoThread *self,
+    const QList<FileProperty> *value) {
+  self->currentFileList = *value;
+}
+
+//  reads the data member QDir::SortFlags FileInfoThread::sortFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_14FileInfoThread9sortFlags(FileInfoThread *self) {
+  return static_cast<int>(self->sortFlags.toInt());
+}
+
+//  writes the data member QDir::SortFlags FileInfoThread::sortFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread9sortFlags(FileInfoThread *self, int value) {
+  self->sortFlags = QFlags<QDir::SortFlag>::fromInt(value);
+}
+
+//  reads the data member QString FileInfoThread::currentPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14FileInfoThread11currentPath(FileInfoThread *self) {
+  return new QString(self->currentPath);
+}
+
+//  writes the data member QString FileInfoThread::currentPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread11currentPath(
+    FileInfoThread *self,
+    const QString *value) {
+  self->currentPath = *value;
+}
+
+//  reads the data member QString FileInfoThread::rootPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14FileInfoThread8rootPath(FileInfoThread *self) {
+  return new QString(self->rootPath);
+}
+
+//  writes the data member QString FileInfoThread::rootPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread8rootPath(
+    FileInfoThread *self,
+    const QString *value) {
+  self->rootPath = *value;
+}
+
+//  reads the data member QStringList FileInfoThread::nameFilters
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_14FileInfoThread11nameFilters(
+    FileInfoThread *self) {
+  return &self->nameFilters;
+}
+
+//  writes the data member QStringList FileInfoThread::nameFilters
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread11nameFilters(
+    FileInfoThread *self,
+    const QList<QString> *value) {
+  self->nameFilters = *value;
+}
+
+//  reads the data member bool FileInfoThread::needUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread10needUpdate(FileInfoThread *self) {
+  return self->needUpdate;
+}
+
+//  writes the data member bool FileInfoThread::needUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread10needUpdate(
+    FileInfoThread *self,
+    bool value) {
+  self->needUpdate = value;
+}
+
+//  reads the data member UpdateTypes FileInfoThread::updateTypes
+extern "C" Q_DECL_EXPORT
+int ritual_get_14FileInfoThread11updateTypes(FileInfoThread *self) {
+  return static_cast<int>(self->updateTypes.toInt());
+}
+
+//  writes the data member UpdateTypes FileInfoThread::updateTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread11updateTypes(
+    FileInfoThread *self,
+    int value) {
+  self->updateTypes = QFlags<FileInfoThread::UpdateType>::fromInt(value);
+}
+
+//  reads the data member bool FileInfoThread::showFiles
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread9showFiles(FileInfoThread *self) {
+  return self->showFiles;
+}
+
+//  writes the data member bool FileInfoThread::showFiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread9showFiles(
+    FileInfoThread *self,
+    bool value) {
+  self->showFiles = value;
+}
+
+//  reads the data member bool FileInfoThread::showDirs
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread8showDirs(FileInfoThread *self) {
+  return self->showDirs;
+}
+
+//  writes the data member bool FileInfoThread::showDirs
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread8showDirs(FileInfoThread *self, bool value) {
+  self->showDirs = value;
+}
+
+//  reads the data member bool FileInfoThread::showDirsFirst
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread13showDirsFirst(FileInfoThread *self) {
+  return self->showDirsFirst;
+}
+
+//  writes the data member bool FileInfoThread::showDirsFirst
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread13showDirsFirst(
+    FileInfoThread *self,
+    bool value) {
+  self->showDirsFirst = value;
+}
+
+//  reads the data member bool FileInfoThread::showDotAndDotDot
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread16showDotAndDotDot(FileInfoThread *self) {
+  return self->showDotAndDotDot;
+}
+
+//  writes the data member bool FileInfoThread::showDotAndDotDot
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread16showDotAndDotDot(
+    FileInfoThread *self,
+    bool value) {
+  self->showDotAndDotDot = value;
+}
+
+//  reads the data member bool FileInfoThread::showDot
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread7showDot(FileInfoThread *self) {
+  return self->showDot;
+}
+
+//  writes the data member bool FileInfoThread::showDot
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread7showDot(FileInfoThread *self, bool value) {
+  self->showDot = value;
+}
+
+//  reads the data member bool FileInfoThread::showDotDot
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread10showDotDot(FileInfoThread *self) {
+  return self->showDotDot;
+}
+
+//  writes the data member bool FileInfoThread::showDotDot
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread10showDotDot(
+    FileInfoThread *self,
+    bool value) {
+  self->showDotDot = value;
+}
+
+//  reads the data member bool FileInfoThread::showHidden
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread10showHidden(FileInfoThread *self) {
+  return self->showHidden;
+}
+
+//  writes the data member bool FileInfoThread::showHidden
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread10showHidden(
+    FileInfoThread *self,
+    bool value) {
+  self->showHidden = value;
+}
+
+//  reads the data member bool FileInfoThread::showOnlyReadable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread16showOnlyReadable(FileInfoThread *self) {
+  return self->showOnlyReadable;
+}
+
+//  writes the data member bool FileInfoThread::showOnlyReadable
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread16showOnlyReadable(
+    FileInfoThread *self,
+    bool value) {
+  self->showOnlyReadable = value;
+}
+
+//  reads the data member bool FileInfoThread::caseSensitive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14FileInfoThread13caseSensitive(FileInfoThread *self) {
+  return self->caseSensitive;
+}
+
+//  writes the data member bool FileInfoThread::caseSensitive
+extern "C" Q_DECL_EXPORT
+void ritual_set_14FileInfoThread13caseSensitive(
+    FileInfoThread *self,
+    bool value) {
+  self->caseSensitive = value;
+}

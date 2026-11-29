@@ -71,3 +71,58 @@ void ritual_ZN14QSettingsGroupD1Ev(QSettingsGroup *self) {
 }
 
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(settings)
+
+//  QSettingsGroup::QSettingsGroup(const QSettingsGroup &other)
+extern "C" Q_DECL_EXPORT
+QSettingsGroup *ritual_ZN14QSettingsGroupC1ERKS_(
+    const QSettingsGroup *other) {
+  return new QSettingsGroup(*other);
+}
+
+//  reads the data member QString QSettingsGroup::str
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QSettingsGroup3str(QSettingsGroup *self) {
+  return new QString(self->str);
+}
+
+//  writes the data member QString QSettingsGroup::str
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSettingsGroup3str(
+    QSettingsGroup *self,
+    const QString *value) {
+  self->str = *value;
+}
+
+//  reads the data member qsizetype QSettingsGroup::num
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_14QSettingsGroup3num(QSettingsGroup *self) {
+  return self->num;
+}
+
+//  writes the data member qsizetype QSettingsGroup::num
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSettingsGroup3num(QSettingsGroup *self, qsizetype value) {
+  self->num = value;
+}
+
+//  reads the data member qsizetype QSettingsGroup::maxNum
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_14QSettingsGroup6maxNum(QSettingsGroup *self) {
+  return self->maxNum;
+}
+
+//  writes the data member qsizetype QSettingsGroup::maxNum
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSettingsGroup6maxNum(
+    QSettingsGroup *self,
+    qsizetype value) {
+  self->maxNum = value;
+}
+
+#endif  // QT_CONFIG(settings)

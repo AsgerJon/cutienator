@@ -58,6 +58,13 @@
     ],
     "ritual_drop_QAudioDevicePrivate__QAudioDeviceExpected_bool": [
       "nothing", "address"
+    ],
+    "ritual_get_19QAudioDevicePrivate2id": ["address", "address"],
+    "ritual_get_19QAudioDevicePrivate4mode": ["int", "address"],
+    "ritual_get_19QAudioDevicePrivate11description": ["text", "address"],
+    "ritual_get_19QAudioDevicePrivate9isDefault": ["bool", "address"],
+    "ritual_set_19QAudioDevicePrivate9isDefault": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -14,6 +14,8 @@
     "ritual_ZN21QItemSelectionForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QItemSelectionForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QItemSelectionForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QItemSelectionForeignC1Ev": ["address"],
+    "ritual_ZN21QItemSelectionForeignC1ERKS_": ["address", "address"]
   }
 }

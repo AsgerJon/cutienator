@@ -542,3 +542,41 @@ QQmlRefPointer<QV4::ExecutableCompilationUnit> *ritual_ZNK3QV425ExecutableCompil
   return new QQmlRefPointer<QV4::ExecutableCompilationUnit>(
       self->dependentModule<QV4::ExecutionEngine>(*relative));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExecutionEngine *
+//      QV4::ExecutableCompilationUnit::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV425ExecutableCompilationUnit6engine(
+    QV4::ExecutableCompilationUnit *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine *
+//      QV4::ExecutableCompilationUnit::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV425ExecutableCompilationUnit6engine(
+    QV4::ExecutableCompilationUnit *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member Value
+//      QV4::ExecutableCompilationUnit::m_valueOrModule
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV425ExecutableCompilationUnit15m_valueOrModule(
+    QV4::ExecutableCompilationUnit *self) {
+  return &self->m_valueOrModule;
+}
+
+//  writes the data member Value
+//      QV4::ExecutableCompilationUnit::m_valueOrModule
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV425ExecutableCompilationUnit15m_valueOrModule(
+    QV4::ExecutableCompilationUnit *self,
+    const QV4::Value *value) {
+  self->m_valueOrModule = *value;
+}

@@ -162,3 +162,159 @@ DocumentModel::Transition * ritual_ZN13DocumentModel13ScxmlDocument7newNodeINS_1
     const DocumentModel::XmlLocation *xmlLocation) {
   return self->newNode<DocumentModel::Transition>(*xmlLocation);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  DocumentModel::ScxmlDocument::ScxmlDocument(const
+//      DocumentModel::ScxmlDocument &other)
+extern "C" Q_DECL_EXPORT
+DocumentModel::ScxmlDocument *ritual_ZN13DocumentModel13ScxmlDocumentC1ERKS0_(
+    const DocumentModel::ScxmlDocument *other) {
+  return new DocumentModel::ScxmlDocument(*other);
+}
+
+//  reads the data member const QString
+//      DocumentModel::ScxmlDocument::fileName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel13ScxmlDocument8fileName(
+    DocumentModel::ScxmlDocument *self) {
+  return new QString(self->fileName);
+}
+
+//  reads the data member Scxml * DocumentModel::ScxmlDocument::root
+extern "C" Q_DECL_EXPORT
+DocumentModel::Scxml *ritual_get_13DocumentModel13ScxmlDocument4root(
+    DocumentModel::ScxmlDocument *self) {
+  return self->root;
+}
+
+//  writes the data member Scxml * DocumentModel::ScxmlDocument::root
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13ScxmlDocument4root(
+    DocumentModel::ScxmlDocument *self,
+    DocumentModel::Scxml *value) {
+  self->root = value;
+}
+
+//  reads the data member QList<AbstractState *>
+//      DocumentModel::ScxmlDocument::allStates
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::AbstractState *> *ritual_get_13DocumentModel13ScxmlDocument9allStates(
+    DocumentModel::ScxmlDocument *self) {
+  return &self->allStates;
+}
+
+//  writes the data member QList<AbstractState *>
+//      DocumentModel::ScxmlDocument::allStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13ScxmlDocument9allStates(
+    DocumentModel::ScxmlDocument *self,
+    const QList<DocumentModel::AbstractState *> *value) {
+  self->allStates = *value;
+}
+
+//  reads the data member QList<Transition *>
+//      DocumentModel::ScxmlDocument::allTransitions
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Transition *> *ritual_get_13DocumentModel13ScxmlDocument14allTransitions(
+    DocumentModel::ScxmlDocument *self) {
+  return &self->allTransitions;
+}
+
+//  writes the data member QList<Transition *>
+//      DocumentModel::ScxmlDocument::allTransitions
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13ScxmlDocument14allTransitions(
+    DocumentModel::ScxmlDocument *self,
+    const QList<DocumentModel::Transition *> *value) {
+  self->allTransitions = *value;
+}
+
+//  reads the data member QList<Node *>
+//      DocumentModel::ScxmlDocument::allNodes
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::Node *> *ritual_get_13DocumentModel13ScxmlDocument8allNodes(
+    DocumentModel::ScxmlDocument *self) {
+  return &self->allNodes;
+}
+
+//  writes the data member QList<Node *>
+//      DocumentModel::ScxmlDocument::allNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13ScxmlDocument8allNodes(
+    DocumentModel::ScxmlDocument *self,
+    const QList<DocumentModel::Node *> *value) {
+  self->allNodes = *value;
+}
+
+//  reads the data member QList<ScxmlDocument *>
+//      DocumentModel::ScxmlDocument::allSubDocuments
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::ScxmlDocument *> *ritual_get_13DocumentModel13ScxmlDocument15allSubDocuments(
+    DocumentModel::ScxmlDocument *self) {
+  return &self->allSubDocuments;
+}
+
+//  writes the data member QList<ScxmlDocument *>
+//      DocumentModel::ScxmlDocument::allSubDocuments
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13ScxmlDocument15allSubDocuments(
+    DocumentModel::ScxmlDocument *self,
+    const QList<DocumentModel::ScxmlDocument *> *value) {
+  self->allSubDocuments = *value;
+}
+
+//  reads the data member bool DocumentModel::ScxmlDocument::isVerified
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13DocumentModel13ScxmlDocument10isVerified(
+    DocumentModel::ScxmlDocument *self) {
+  return self->isVerified;
+}
+
+//  writes the data member bool DocumentModel::ScxmlDocument::isVerified
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13ScxmlDocument10isVerified(
+    DocumentModel::ScxmlDocument *self,
+    bool value) {
+  self->isVerified = value;
+}
+
+//  QList<DocumentModel::ScxmlDocument *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::ScxmlDocument *> *ritual_list_make_DocumentModel__ScxmlDocument_ptr() {
+  return new QList<DocumentModel::ScxmlDocument *>();
+}
+
+//  void QList<DocumentModel::ScxmlDocument *>::append(const
+//      DocumentModel::ScxmlDocument * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__ScxmlDocument_ptr(
+    QList<DocumentModel::ScxmlDocument *> *self,
+    DocumentModel::ScxmlDocument *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::ScxmlDocument *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__ScxmlDocument_ptr(
+    const QList<DocumentModel::ScxmlDocument *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::ScxmlDocument * &QList<DocumentModel::ScxmlDocument
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::ScxmlDocument *ritual_list_at_DocumentModel__ScxmlDocument_ptr(
+    const QList<DocumentModel::ScxmlDocument *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::ScxmlDocument *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__ScxmlDocument_ptr(
+    QList<DocumentModel::ScxmlDocument *> *self) {
+  delete self;
+}

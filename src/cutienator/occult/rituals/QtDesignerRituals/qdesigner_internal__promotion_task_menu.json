@@ -82,6 +82,48 @@
     ],
     "ritual_drop_qdesigner_internal_PromotionTaskMenu__qdesigner_internal_PromotionTaskMenu_PromotionSelectionList": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu6m_mode": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu6m_mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu18m_promotionActions": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu18m_promotionActions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu18m_globalEditAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu18m_globalEditAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu21m_EditPromoteToAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu21m_EditPromoteToAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu24m_EditSignalsSlotsAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu24m_EditSignalsSlotsAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu14m_promoteLabel": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu14m_promoteLabel": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal17PromotionTaskMenu13m_demoteLabel": [
+      "nothing", "address", "text"
     ]
   }
 }

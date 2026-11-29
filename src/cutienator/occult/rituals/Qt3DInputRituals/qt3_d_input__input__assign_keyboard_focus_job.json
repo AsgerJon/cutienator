@@ -5,6 +5,15 @@
     "Qt 6.12.0, from Qt's source."
   ],
   "sigils": {
-    "ritual_ZN9Qt3DInput5Input22AssignKeyboardFocusJob3runEv": ["nothing", "address"]
+    "ritual_ZN9Qt3DInput5Input22AssignKeyboardFocusJob3runEv": ["nothing", "address"],
+    "ritual_get_9Qt3DInput5Input22AssignKeyboardFocusJob14m_inputHandler": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput5Input22AssignKeyboardFocusJob14m_inputHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9Qt3DInput5Input22AssignKeyboardFocusJob16m_keyboardDevice": [
+      "address", "address"
+    ]
   }
 }

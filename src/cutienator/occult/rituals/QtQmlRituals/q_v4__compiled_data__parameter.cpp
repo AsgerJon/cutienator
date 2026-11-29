@@ -13,3 +13,36 @@ void ritual_ZN3QV412CompiledData9ParameterD1Ev(
     QV4::CompiledData::Parameter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::Parameter::Parameter()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Parameter *ritual_ZN3QV412CompiledData9ParameterC1Ev() {
+  return new QV4::CompiledData::Parameter();
+}
+
+//  QV4::CompiledData::Parameter::Parameter(const
+//      QV4::CompiledData::Parameter &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Parameter *ritual_ZN3QV412CompiledData9ParameterC1ERKS1_(
+    const QV4::CompiledData::Parameter *other) {
+  return new QV4::CompiledData::Parameter(*other);
+}
+
+//  reads the data member ParameterType QV4::CompiledData::Parameter::type
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::ParameterType *ritual_get_3QV412CompiledData9Parameter4type(
+    QV4::CompiledData::Parameter *self) {
+  return &self->type;
+}
+
+//  writes the data member ParameterType QV4::CompiledData::Parameter::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData9Parameter4type(
+    QV4::CompiledData::Parameter *self,
+    const QV4::CompiledData::ParameterType *value) {
+  self->type = *value;
+}

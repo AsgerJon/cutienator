@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DInput
 
 
@@ -34,7 +37,10 @@ class QButtonAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   -----------
 
   No function of Qt's Qt3DInput::QButtonAxisInputPrivate yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::QButtonAxisInputPrivate that Python can read are attributes, 4
+  in all: 'm_buttons', 'm_scale', 'm_acceleration', 'm_deceleration'; see the
+  section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -71,6 +77,15 @@ class QButtonAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::QButtonAxisInputPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_buttons = Field()
+  m_scale = Field()
+  m_acceleration = Field()
+  m_deceleration = Field()
 
   #  Virtual Variables
 
@@ -78,9 +93,126 @@ class QButtonAxisInputPrivate(Qt3DInput.QAbstractAxisInputPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_buttons.GET
+  def _getM_buttons(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    Qt3DInput::QButtonAxisInputPrivate::m_buttons' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::QButtonAxisInputPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<int>
+    #      Qt3DInput::QButtonAxisInputPrivate::m_buttons
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput23QButtonAxisInputPrivate9m_buttons',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_scale.GET
+  def _getM_scale(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QButtonAxisInputPrivate::m_scale'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QButtonAxisInputPrivate::m_scale
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput23QButtonAxisInputPrivate7m_scale',
+    )
+
+  @m_acceleration.GET
+  def _getM_acceleration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QButtonAxisInputPrivate::m_acceleration'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QButtonAxisInputPrivate::m_acceleration
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput23QButtonAxisInputPrivate14m_acceleration',
+    )
+
+  @m_deceleration.GET
+  def _getM_deceleration(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DInput::QButtonAxisInputPrivate::m_deceleration'.
+    """
+    #  reads the data member float
+    #      Qt3DInput::QButtonAxisInputPrivate::m_deceleration
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput23QButtonAxisInputPrivate14m_deceleration',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buttons.SET
+  def _setM_buttons(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    Qt3DInput::QButtonAxisInputPrivate::m_buttons'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_buttons', value, QList[int])
+    #  writes the data member QList<int>
+    #      Qt3DInput::QButtonAxisInputPrivate::m_buttons
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QButtonAxisInputPrivate9m_buttons',
+        self._valueOf(value),
+    )
+
+  @m_scale.SET
+  def _setM_scale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QButtonAxisInputPrivate::m_scale'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scale', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QButtonAxisInputPrivate::m_scale
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QButtonAxisInputPrivate7m_scale', value,
+    )
+
+  @m_acceleration.SET
+  def _setM_acceleration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QButtonAxisInputPrivate::m_acceleration'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_acceleration', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QButtonAxisInputPrivate::m_acceleration
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QButtonAxisInputPrivate14m_acceleration',
+        value,
+    )
+
+  @m_deceleration.SET
+  def _setM_deceleration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DInput::QButtonAxisInputPrivate::m_deceleration'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_deceleration', value, int, float)
+    #  writes the data member float
+    #      Qt3DInput::QButtonAxisInputPrivate::m_deceleration
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput23QButtonAxisInputPrivate14m_deceleration',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QQuickTimeLineObject
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
@@ -40,7 +46,9 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickTimeLineCallback that has a ritual and that
   Python can call so far, 1 name in all: 'callbackObject'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickTimeLineCallback that Python can read are attributes, 1 in all: 'd2';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,6 +62,10 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickTimeLineCallback::~QQuickTimeLineCallback()': the destructor:
     Python removes its C++ QQuickTimeLineCallback by it, and has no other use
     for it.
+  - Qt's 'reads the data member Callback QQuickTimeLineCallback::d0': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member void * QQuickTimeLineCallback::d1': gives
+    'void', which has no cute class yet.
 
   What to expect
   --------------
@@ -91,12 +103,30 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTimeLineCallback, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d2.GET
+  def _getD2(self) -> Optional[QQuickTimeLineObject]:
+    """
+    Reads Qt's data member 'QQuickTimeLineObject *
+    QQuickTimeLineCallback::d2'.
+    """
+    #  reads the data member QQuickTimeLineObject *
+    #      QQuickTimeLineCallback::d2
+    address = self.uglySide.call('ritual_get_22QQuickTimeLineCallback2d2')
+    from . import QQuickTimeLineObject
+    return QQuickTimeLineObject._cuteAt(address)
 
   def callbackObject(self) -> Optional[QQuickTimeLineObject]:
     """
@@ -124,6 +154,22 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d2.SET
+  def _setD2(self, value: QQuickTimeLineObject) -> None:
+    """
+    Writes Qt's data member 'QQuickTimeLineObject *
+    QQuickTimeLineCallback::d2'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickTimeLineObject
+    if not isinstance(value, (QQuickTimeLineObject, NoneType)):
+      raise TypeException('d2', value, QQuickTimeLineObject, NoneType)
+    #  writes the data member QQuickTimeLineObject *
+    #      QQuickTimeLineCallback::d2
+    self.uglySide.call(
+        'ritual_set_22QQuickTimeLineCallback2d2', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -131,6 +177,18 @@ class QQuickTimeLineCallback(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickTimeLineCallback:
+    """
+    Gives a new QQuickTimeLineCallback made by Qt's copy constructor: a C++
+    QQuickTimeLineCallback of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickTimeLineCallback(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickTimeLineCallback:
+    """As '__copy__': C++ copies a QQuickTimeLineCallback whole."""
+    return QQuickTimeLineCallback(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

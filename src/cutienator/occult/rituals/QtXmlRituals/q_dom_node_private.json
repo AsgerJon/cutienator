@@ -97,6 +97,50 @@
     ],
     "ritual_own_ZN15QDomNodePrivate9normalizeEv": ["nothing", "address"],
     "ritual_own_ZN15QDomNodePrivate5clearEv": ["nothing", "address"],
-    "ritual_own_ZNK15QDomNodePrivate8nodeTypeEv": ["int", "address"]
+    "ritual_own_ZNK15QDomNodePrivate8nodeTypeEv": ["int", "address"],
+    "ritual_ZN15QDomNodePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_15QDomNodePrivate3ref": ["address", "address"],
+    "ritual_set_15QDomNodePrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_15QDomNodePrivate4prev": ["address", "address"],
+    "ritual_set_15QDomNodePrivate4prev": ["nothing", "address", "address"],
+    "ritual_get_15QDomNodePrivate4next": ["address", "address"],
+    "ritual_set_15QDomNodePrivate4next": ["nothing", "address", "address"],
+    "ritual_get_15QDomNodePrivate9ownerNode": ["address", "address"],
+    "ritual_set_15QDomNodePrivate9ownerNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDomNodePrivate5first": ["address", "address"],
+    "ritual_set_15QDomNodePrivate5first": ["nothing", "address", "address"],
+    "ritual_get_15QDomNodePrivate4last": ["address", "address"],
+    "ritual_set_15QDomNodePrivate4last": ["nothing", "address", "address"],
+    "ritual_get_15QDomNodePrivate4name": ["text", "address"],
+    "ritual_set_15QDomNodePrivate4name": ["nothing", "address", "text"],
+    "ritual_get_15QDomNodePrivate5value": ["text", "address"],
+    "ritual_set_15QDomNodePrivate5value": ["nothing", "address", "text"],
+    "ritual_get_15QDomNodePrivate6prefix": ["text", "address"],
+    "ritual_set_15QDomNodePrivate6prefix": ["nothing", "address", "text"],
+    "ritual_get_15QDomNodePrivate12namespaceURI": ["text", "address"],
+    "ritual_set_15QDomNodePrivate12namespaceURI": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QDomNodePrivate24createdWithDom1Interface": [
+      "bool", "address"
+    ],
+    "ritual_set_15QDomNodePrivate24createdWithDom1Interface": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QDomNodePrivate9hasParent": ["bool", "address"],
+    "ritual_set_15QDomNodePrivate9hasParent": ["nothing", "address", "bool"],
+    "ritual_get_15QDomNodePrivate10lineNumber": ["int", "address"],
+    "ritual_set_15QDomNodePrivate10lineNumber": ["nothing", "address", "int"],
+    "ritual_get_15QDomNodePrivate12columnNumber": ["int", "address"],
+    "ritual_set_15QDomNodePrivate12columnNumber": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QDomNodePrivate_ptr": ["address"],
+    "ritual_list_add_QDomNodePrivate_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QDomNodePrivate_ptr": ["long long", "address"],
+    "ritual_list_at_QDomNodePrivate_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QDomNodePrivate_ptr": ["nothing", "address"]
   }
 }

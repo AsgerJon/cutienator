@@ -60,3 +60,90 @@ void ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeD1Ev(
 
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+#include <QtCore/qlist.h>
+
+//  QDBusConnectionPrivate::ObjectTreeNode::ObjectTreeNode(const
+//      QDBusConnectionPrivate::ObjectTreeNode &other)
+extern "C" Q_DECL_EXPORT
+QDBusConnectionPrivate::ObjectTreeNode *ritual_ZN22QDBusConnectionPrivate14ObjectTreeNodeC1ERKS0_(
+    const QDBusConnectionPrivate::ObjectTreeNode *other) {
+  return new QDBusConnectionPrivate::ObjectTreeNode(*other);
+}
+
+//  reads the data member QString
+//      QDBusConnectionPrivate::ObjectTreeNode::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QDBusConnectionPrivate14ObjectTreeNode4name(
+    QDBusConnectionPrivate::ObjectTreeNode *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      QDBusConnectionPrivate::ObjectTreeNode::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate14ObjectTreeNode4name(
+    QDBusConnectionPrivate::ObjectTreeNode *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString
+//      QDBusConnectionPrivate::ObjectTreeNode::interfaceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QDBusConnectionPrivate14ObjectTreeNode13interfaceName(
+    QDBusConnectionPrivate::ObjectTreeNode *self) {
+  return new QString(self->interfaceName);
+}
+
+//  writes the data member QString
+//      QDBusConnectionPrivate::ObjectTreeNode::interfaceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate14ObjectTreeNode13interfaceName(
+    QDBusConnectionPrivate::ObjectTreeNode *self,
+    const QString *value) {
+  self->interfaceName = *value;
+}
+
+//  reads the data member QDBusConnection::RegisterOptions
+//      QDBusConnectionPrivate::ObjectTreeNode::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QDBusConnectionPrivate14ObjectTreeNode5flags(
+    QDBusConnectionPrivate::ObjectTreeNode *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QDBusConnection::RegisterOptions
+//      QDBusConnectionPrivate::ObjectTreeNode::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate14ObjectTreeNode5flags(
+    QDBusConnectionPrivate::ObjectTreeNode *self,
+    int value) {
+  self->flags = QFlags<QDBusConnection::RegisterOption>::fromInt(value);
+}
+
+//  reads the data member DataList
+//      QDBusConnectionPrivate::ObjectTreeNode::children
+extern "C" Q_DECL_EXPORT
+QList<QDBusConnectionPrivate::ObjectTreeNode> *ritual_get_22QDBusConnectionPrivate14ObjectTreeNode8children(
+    QDBusConnectionPrivate::ObjectTreeNode *self) {
+  return &self->children;
+}
+
+//  writes the data member DataList
+//      QDBusConnectionPrivate::ObjectTreeNode::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QDBusConnectionPrivate14ObjectTreeNode8children(
+    QDBusConnectionPrivate::ObjectTreeNode *self,
+    const QList<QDBusConnectionPrivate::ObjectTreeNode> *value) {
+  self->children = *value;
+}
+
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)

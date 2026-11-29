@@ -56,7 +56,7 @@ class ControlFlowUnwindCleanup(QV4.Compiler.ControlFlowUnwind):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 leans on 'QV4.
+  2 of the 4 functions Qt declares: 2 leans on 'QV4.
 
   What to expect
   --------------
@@ -130,17 +130,30 @@ class ControlFlowUnwindCleanup(QV4.Compiler.ControlFlowUnwind):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QV4::Compiler::ControlFlowUnwindCleanup::ControlFlowUnwindCleanup(
-    Codegen *cg, std::function<void ()> cleanup, Type type)': leans on
-    'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
-    Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark for
-    use from outside Qt and has no code for that could be taken.
+    - Qt's
+      'QV4::Compiler::ControlFlowUnwindCleanup::ControlFlowUnwindCleanup(
+      Codegen *cg, std::function<void ()> cleanup, Type type)': leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
+    - Qt's
+      'QV4::Compiler::ControlFlowUnwindCleanup::ControlFlowUnwindCleanup(
+      const QV4::Compiler::ControlFlowUnwindCleanup &other)': leans on
+      'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Instr::
+      Type, QV4::Moth::Instr const&, int)', which Qt's source does not mark
+      for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QV4.Compiler.ControlFlowUnwindCleanup.__init__' has no cute "
         "function yet. Qt's "
         "'QV4::Compiler::ControlFlowUnwindCleanup::ControlFlowUnwindCleanup("
         "Codegen *cg, std::function<void ()> cleanup, Type type)': leans on "
+        "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
+        "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's "
+        "'QV4::Compiler::ControlFlowUnwindCleanup::ControlFlowUnwindCleanup("
+        "const QV4::Compiler::ControlFlowUnwindCleanup &other)': leans on "
         "'QV4::Moth::BytecodeGenerator::addInstructionHelper(QV4::Moth::Inst"
         "r::Type, QV4::Moth::Instr const&, int)', which Qt's source does "
         "not mark for use from outside Qt and has no code for that could be "

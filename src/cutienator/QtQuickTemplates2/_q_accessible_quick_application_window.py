@@ -19,6 +19,7 @@ from worktoy.dispatch import overload
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QAccessible, QAccessibleAttributesInterface
 from ..QtQuick import QAccessibleQuickWindow
 
@@ -54,8 +55,9 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
   -----------
 
   Every function of Qt's QAccessibleQuickApplicationWindow that has a ritual
-  and that Python can call so far, 2 names in all: 'attributeValue',
-  'applicationWindow'. It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 3 names in all: 'attributeKeys',
+  'attributeValue', 'applicationWindow'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +65,6 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
   - Qt's 'void
     *QAccessibleQuickApplicationWindow::interface_cast(QAccessible::
     InterfaceType t)': gives 'void', which has no cute class yet.
-  - Qt's 'QList<QAccessible::Attribute>
-    QAccessibleQuickApplicationWindow::attributeKeys() const': gives a type
-    Python has no way to take yet.
 
   What to expect
   --------------
@@ -119,6 +118,27 @@ class QAccessibleQuickApplicationWindow(QAccessibleQuickWindow, QAccessibleAttri
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def attributeKeys(self) -> QList[QAccessible.Attribute]:
+    """
+    Calls Qt's 'QList<QAccessible::Attribute>
+    QAccessibleQuickApplicationWindow::attributeKeys() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblequickapplicationwindow.html
+
+    Returns
+    -------
+
+    QList[QAccessible.Attribute]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAccessible::Attribute>
+    #      QAccessibleQuickApplicationWindow::attributeKeys() const
+    address = self.uglySide.call(
+        'ritual_ZNK33QAccessibleQuickApplicationWindow13attributeKeysEv',
+    )
+    return QList[QAccessible.Attribute]._cuteOwning(address)
 
   @overload(QAccessible.Attribute)
   def attributeValue(self, key: QAccessible.Attribute) -> QVariant:

@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,8 +55,9 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'unlink', 'unlink_fast',
   'setBindingToNotify', 'setBindingToNotify_unsafe', 'notify',
   'noSelfDependencies', '__bool__', 'nextObserver', 'binding',
-  'unlink_common'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'unlink_common'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QPropertyObserverPointer that Python can read are
+  attributes, 1 in all: 'ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +76,7 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 14 functions Qt declares: 1 leans on 'QPropertyBindingDataPointer.
+  1 of the 16 functions Qt declares: 1 leans on 'QPropertyBindingDataPointer.
 
   What to expect
   --------------
@@ -126,12 +131,30 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPropertyObserverPointer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ptr.GET
+  def _getPtr(self) -> Optional[QPropertyObserver]:
+    """
+    Reads Qt's data member 'QPropertyObserver *
+    QPropertyObserverPointer::ptr'.
+    """
+    #  reads the data member QPropertyObserver *
+    #      QPropertyObserverPointer::ptr
+    address = self.uglySide.call('ritual_get_24QPropertyObserverPointer3ptr')
+    from . import QPropertyObserver
+    return QPropertyObserver._cuteAt(address)
 
   def nextObserver(self) -> QPropertyObserverPointer:
     """
@@ -180,6 +203,22 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ptr.SET
+  def _setPtr(self, value: QPropertyObserver) -> None:
+    """
+    Writes Qt's data member 'QPropertyObserver *
+    QPropertyObserverPointer::ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPropertyObserver
+    if not isinstance(value, (QPropertyObserver, NoneType)):
+      raise TypeException('ptr', value, QPropertyObserver, NoneType)
+    #  writes the data member QPropertyObserver *
+    #      QPropertyObserverPointer::ptr
+    self.uglySide.call(
+        'ritual_set_24QPropertyObserverPointer3ptr', self._addressOf(value),
+    )
 
   @overload(QPropertyBindingPrivate)
   @overload(NoneType)
@@ -246,6 +285,18 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPropertyObserverPointer:
+    """
+    Gives a new QPropertyObserverPointer made by Qt's copy constructor: a C++
+    QPropertyObserverPointer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QPropertyObserverPointer(self)
+
+  def __deepcopy__(self, memo: dict) -> QPropertyObserverPointer:
+    """As '__copy__': C++ copies a QPropertyObserverPointer whole."""
+    return QPropertyObserverPointer(self)
+
   def __bool__(self) -> bool:
     """
     Calls Qt's 'bool QPropertyObserverPointer::operator bool() const'.
@@ -259,6 +310,44 @@ class QPropertyObserverPointer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyObserverPointer::QPropertyObserverPointer()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserverpointer.html
+    """
+    #  QPropertyObserverPointer::QPropertyObserverPointer()
+    self._noteCreation(QPropertyObserverPointer, lambda: Rituals.call(
+        'ritual_ZN24QPropertyObserverPointerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPropertyObserverPointer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPropertyObserverPointer::QPropertyObserverPointer(const
+    QPropertyObserverPointer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpropertyobserverpointer.html
+
+    Parameters
+    ----------
+
+    other : QPropertyObserverPointer
+      Passed on as a value: Qt reads the C++ QPropertyObserverPointer, which
+      stays Python's own.
+    """
+    #  QPropertyObserverPointer::QPropertyObserverPointer(const
+    #      QPropertyObserverPointer &other)
+    self._noteCreation(QPropertyObserverPointer, lambda: Rituals.call(
+        'ritual_ZN24QPropertyObserverPointerC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

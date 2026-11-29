@@ -18,3 +18,59 @@ void ritual_ZN18QDBusIntrospection14SourceLocationD1Ev(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusIntrospection::SourceLocation::SourceLocation()
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::SourceLocation *ritual_ZN18QDBusIntrospection14SourceLocationC1Ev() {
+  return new QDBusIntrospection::SourceLocation();
+}
+
+//  QDBusIntrospection::SourceLocation::SourceLocation(const
+//      QDBusIntrospection::SourceLocation &other)
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::SourceLocation *ritual_ZN18QDBusIntrospection14SourceLocationC1ERKS0_(
+    const QDBusIntrospection::SourceLocation *other) {
+  return new QDBusIntrospection::SourceLocation(*other);
+}
+
+//  reads the data member qint64
+//      QDBusIntrospection::SourceLocation::lineNumber
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QDBusIntrospection14SourceLocation10lineNumber(
+    QDBusIntrospection::SourceLocation *self) {
+  return self->lineNumber;
+}
+
+//  writes the data member qint64
+//      QDBusIntrospection::SourceLocation::lineNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection14SourceLocation10lineNumber(
+    QDBusIntrospection::SourceLocation *self,
+    qint64 value) {
+  self->lineNumber = value;
+}
+
+//  reads the data member qint64
+//      QDBusIntrospection::SourceLocation::columnNumber
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QDBusIntrospection14SourceLocation12columnNumber(
+    QDBusIntrospection::SourceLocation *self) {
+  return self->columnNumber;
+}
+
+//  writes the data member qint64
+//      QDBusIntrospection::SourceLocation::columnNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection14SourceLocation12columnNumber(
+    QDBusIntrospection::SourceLocation *self,
+    qint64 value) {
+  self->columnNumber = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

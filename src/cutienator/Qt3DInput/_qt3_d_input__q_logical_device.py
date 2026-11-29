@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,9 @@ class QLogicalDevice(Qt3DCore.QComponent):
   -----------
 
   Every function of Qt's Qt3DInput::QLogicalDevice that has a ritual and that
-  Python can call so far, 7 names in all: 'metaObject', 'tr', 'addAction',
-  'removeAction', 'addAxis', 'removeAxis', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python can call so far, 9 names in all: 'metaObject', 'tr', 'addAction',
+  'removeAction', 'actions', 'addAxis', 'removeAxis', 'axes', 'd_func'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,10 +53,6 @@ class QLogicalDevice(Qt3DCore.QComponent):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DInput::QLogicalDevice::~QLogicalDevice()': the destructor:
     Python never removes a C++ Qt3DInput::QLogicalDevice.
-  - Qt's 'QList<QAction *> Qt3DInput::QLogicalDevice::actions() const': gives
-    a type Python has no way to take yet.
-  - Qt's 'QList<QAxis *> Qt3DInput::QLogicalDevice::axes() const': gives a
-    type Python has no way to take yet.
   - Qt's 'const QLogicalDevicePrivate *Qt3DInput::QLogicalDevice::d_func()
     const': takes in Python what 'QLogicalDevicePrivate
     *Qt3DInput::QLogicalDevice::d_func()' takes.
@@ -79,9 +76,6 @@ class QLogicalDevice(Qt3DCore.QComponent):
   - Qt tells when it has removed the C++ Qt3DInput::QLogicalDevice. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DInput::QLogicalDevice that has no cute function
-    yet, 'actions', 'axes', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -178,6 +172,43 @@ class QLogicalDevice(Qt3DCore.QComponent):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def actions(self) -> QList[Qt3DInput.QAction]:
+    """
+    Calls Qt's 'QList<QAction *> Qt3DInput::QLogicalDevice::actions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-qlogicaldevice.html#actions
+
+    Returns
+    -------
+
+    QList[Qt3DInput.QAction]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAction *> Qt3DInput::QLogicalDevice::actions() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput14QLogicalDevice7actionsEv',
+    )
+    return QList[Qt3DInput.QAction]._cuteOwning(address)
+
+  def axes(self) -> QList[Qt3DInput.QAxis]:
+    """
+    Calls Qt's 'QList<QAxis *> Qt3DInput::QLogicalDevice::axes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dinput-qlogicaldevice.html#axes
+
+    Returns
+    -------
+
+    QList[Qt3DInput.QAxis]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAxis *> Qt3DInput::QLogicalDevice::axes() const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput14QLogicalDevice4axesEv',
+    )
+    return QList[Qt3DInput.QAxis]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -348,25 +379,3 @@ class QLogicalDevice(Qt3DCore.QComponent):
         'ritual_ZN9Qt3DInput14QLogicalDevice6d_funcEv',
     )
     return Qt3DInput.QLogicalDevicePrivate._cuteAt(address)
-
-  @staticmethod
-  def actions(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAction *> Qt3DInput::QLogicalDevice::actions() const': gives
-    a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QLogicalDevice.actions' has no cute function yet. Qt's "
-        "'QList<QAction *> Qt3DInput::QLogicalDevice::actions() const': "
-        "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def axes(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAxis *> Qt3DInput::QLogicalDevice::axes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.QLogicalDevice.axes' has no cute function yet. Qt's "
-        "'QList<QAxis *> Qt3DInput::QLogicalDevice::axes() const': gives a "
-        "type Python has no way to take yet.")

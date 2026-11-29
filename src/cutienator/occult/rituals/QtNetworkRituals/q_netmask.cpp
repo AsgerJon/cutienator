@@ -199,3 +199,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8QNetmaskD1Ev(QNetmask *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QNetmask::QNetmask(const QNetmask &other)
+extern "C" Q_DECL_EXPORT
+QNetmask *ritual_ZN8QNetmaskC1ERKS_(const QNetmask *other) {
+  return new QNetmask(*other);
+}
+
+//  reads the data member quint8 QNetmask::length
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_8QNetmask6length(QNetmask *self) {
+  return self->length;
+}
+
+//  writes the data member quint8 QNetmask::length
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QNetmask6length(QNetmask *self, quint8 value) {
+  self->length = value;
+}

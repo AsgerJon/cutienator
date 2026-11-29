@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
@@ -35,7 +37,9 @@ class QStyleOptionButton(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionButton yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionButton that Python can read are attributes, 4 in all:
+  'features', 'text', 'icon', 'iconSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -125,6 +129,15 @@ class QStyleOptionButton(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionButton, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  features = Field()
+  text = Field()
+  icon = Field()
+  iconSize = Field()
 
   #  Virtual Variables
 
@@ -132,9 +145,113 @@ class QStyleOptionButton(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @features.GET
+  def _getFeatures(self) -> ButtonFeatures:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionButton::ButtonFeatures
+    QQC2::QStyleOptionButton::features'.
+    """
+    #  reads the data member ButtonFeatures
+    #      QQC2::QStyleOptionButton::features
+    return QStyleOptionButton.ButtonFeatures(self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionButton8features',
+    ))
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQC2::QStyleOptionButton::text'.
+    """
+    #  reads the data member QString QQC2::QStyleOptionButton::text
+    return self.uglySide.call('ritual_get_4QQC218QStyleOptionButton4text')
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QQC2::QStyleOptionButton::icon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQC2::QStyleOptionButton. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QIcon QQC2::QStyleOptionButton::icon
+    address = self.uglySide.call('ritual_get_4QQC218QStyleOptionButton4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @iconSize.GET
+  def _getIconSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQC2::QStyleOptionButton::iconSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionButton. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSize QQC2::QStyleOptionButton::iconSize
+    address = self.uglySide.call(
+        'ritual_get_4QQC218QStyleOptionButton8iconSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @features.SET
+  def _setFeatures(self, value: ButtonFeatures) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionButton::ButtonFeatures
+    QQC2::QStyleOptionButton::features'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionButton.ButtonFeatures):
+      raise TypeException(
+          'features', value, QStyleOptionButton.ButtonFeatures)
+    #  writes the data member ButtonFeatures
+    #      QQC2::QStyleOptionButton::features
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionButton8features', value.value,
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQC2::QStyleOptionButton::text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QQC2::QStyleOptionButton::text
+    self.uglySide.call('ritual_set_4QQC218QStyleOptionButton4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QQC2::QStyleOptionButton::icon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QQC2::QStyleOptionButton::icon
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionButton4icon', self._valueOf(value),
+    )
+
+  @iconSize.SET
+  def _setIconSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQC2::QStyleOptionButton::iconSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('iconSize', value, QSize)
+    #  writes the data member QSize QQC2::QStyleOptionButton::iconSize
+    self.uglySide.call(
+        'ritual_set_4QQC218QStyleOptionButton8iconSize',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +260,18 @@ class QStyleOptionButton(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionButton:
+    """
+    Gives a new QQC2::QStyleOptionButton made by Qt's copy constructor: a C++
+    QQC2::QStyleOptionButton of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionButton(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionButton:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionButton whole."""
+    return QStyleOptionButton(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

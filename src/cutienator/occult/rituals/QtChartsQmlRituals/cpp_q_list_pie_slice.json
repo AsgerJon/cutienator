@@ -14,6 +14,8 @@
     "ritual_ZN16CppQListPieSlice21qt_qmlMarker_sequenceEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16CppQListPieSliceD1Ev": ["nothing", "address"]
+    "ritual_ZN16CppQListPieSliceD1Ev": ["nothing", "address"],
+    "ritual_ZN16CppQListPieSliceC1Ev": ["address"],
+    "ritual_ZN16CppQListPieSliceC1ERKS_": ["address", "address"]
   }
 }

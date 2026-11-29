@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QTextureCubeMapArrayForeign(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class QTextureCubeMapArrayForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QTextureCubeMapArrayForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QTextureCubeMapArrayForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QTextureCubeMapArrayForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,60 @@ class QTextureCubeMapArrayForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextureCubeMapArrayForeign:
+    """
+    Gives a new QTextureCubeMapArrayForeign made by Qt's copy constructor: a
+    C++ QTextureCubeMapArrayForeign of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QTextureCubeMapArrayForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextureCubeMapArrayForeign:
+    """As '__copy__': C++ copies a QTextureCubeMapArrayForeign whole."""
+    return QTextureCubeMapArrayForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexturecubemaparrayforeign.html
+    """
+    #  QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign()
+    self._noteCreation(QTextureCubeMapArrayForeign, lambda: Rituals.call(
+        'ritual_ZN27QTextureCubeMapArrayForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextureCubeMapArrayForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign(const
+    QTextureCubeMapArrayForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexturecubemaparrayforeign.html
+
+    Parameters
+    ----------
+
+    other : QTextureCubeMapArrayForeign
+      Passed on as a value: Qt reads the C++ QTextureCubeMapArrayForeign,
+      which stays Python's own.
+    """
+    #  QTextureCubeMapArrayForeign::QTextureCubeMapArrayForeign(const
+    #      QTextureCubeMapArrayForeign &other)
+    self._noteCreation(QTextureCubeMapArrayForeign, lambda: Rituals.call(
+        'ritual_ZN27QTextureCubeMapArrayForeignC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

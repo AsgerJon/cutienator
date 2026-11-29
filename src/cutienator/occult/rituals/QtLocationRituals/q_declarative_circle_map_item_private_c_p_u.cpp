@@ -336,3 +336,58 @@ bool ritual_own_ZNK35QDeclarativeCircleMapItemPrivateCPU8containsERK7QPointF(
     const QPointF *point) {
   return self->QDeclarativeCircleMapItemPrivateCPU::contains(*point);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickShape *
+//      QDeclarativeCircleMapItemPrivateCPU::m_shape
+extern "C" Q_DECL_EXPORT
+QQuickShape *ritual_get_35QDeclarativeCircleMapItemPrivateCPU7m_shape(
+    QDeclarativeCircleMapItemPrivateCPU *self) {
+  return self->m_shape;
+}
+
+//  writes the data member QQuickShape *
+//      QDeclarativeCircleMapItemPrivateCPU::m_shape
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QDeclarativeCircleMapItemPrivateCPU7m_shape(
+    QDeclarativeCircleMapItemPrivateCPU *self,
+    QQuickShape *value) {
+  self->m_shape = value;
+}
+
+//  reads the data member QQuickShapePath *
+//      QDeclarativeCircleMapItemPrivateCPU::m_shapePath
+extern "C" Q_DECL_EXPORT
+QQuickShapePath *ritual_get_35QDeclarativeCircleMapItemPrivateCPU11m_shapePath(
+    QDeclarativeCircleMapItemPrivateCPU *self) {
+  return self->m_shapePath;
+}
+
+//  writes the data member QQuickShapePath *
+//      QDeclarativeCircleMapItemPrivateCPU::m_shapePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QDeclarativeCircleMapItemPrivateCPU11m_shapePath(
+    QDeclarativeCircleMapItemPrivateCPU *self,
+    QQuickShapePath *value) {
+  self->m_shapePath = value;
+}
+
+//  reads the data member QDeclarativeGeoMapPainterPath *
+//      QDeclarativeCircleMapItemPrivateCPU::m_painterPath
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoMapPainterPath *ritual_get_35QDeclarativeCircleMapItemPrivateCPU13m_painterPath(
+    QDeclarativeCircleMapItemPrivateCPU *self) {
+  return self->m_painterPath;
+}
+
+//  writes the data member QDeclarativeGeoMapPainterPath *
+//      QDeclarativeCircleMapItemPrivateCPU::m_painterPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_35QDeclarativeCircleMapItemPrivateCPU13m_painterPath(
+    QDeclarativeCircleMapItemPrivateCPU *self,
+    QDeclarativeGeoMapPainterPath *value) {
+  self->m_painterPath = value;
+}

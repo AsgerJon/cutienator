@@ -15,15 +15,15 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import Qt
-from . import QWidgetPrivate
+from . import QAbstractSlider, QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from . import QAbstractSlider
 
 
 class QAbstractSliderPrivate(QWidgetPrivate):
@@ -41,7 +41,13 @@ class QAbstractSliderPrivate(QWidgetPrivate):
   Python can call so far, 8 names in all: 'q_func', 'setSteps',
   'effectiveSingleStep', 'itemviewChangeSingleStep', 'bound',
   'overflowSafeAdd', 'setAdjustedSliderPosition', 'scrollByDelta'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QAbstractSliderPrivate that Python can read are attributes, 18 in all:
+  'minimum', 'maximum', 'pageStep', 'value', 'position', 'pressValue',
+  'singleStep', 'singleStepFromItemView', 'viewMayChangeSingleStep',
+  'offset_accumulated', 'tracking', 'blocktracking', 'pressed',
+  'invertedAppearance', 'invertedControls', 'orientation',
+  'repeatActionTime', 'repeatAction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +107,210 @@ class QAbstractSliderPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractSliderPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  minimum = Field()
+  maximum = Field()
+  pageStep = Field()
+  value = Field()
+  position = Field()
+  pressValue = Field()
+  singleStep = Field()
+  singleStepFromItemView = Field()
+  viewMayChangeSingleStep = Field()
+  offset_accumulated = Field()
+  tracking = Field()
+  blocktracking = Field()
+  pressed = Field()
+  invertedAppearance = Field()
+  invertedControls = Field()
+  orientation = Field()
+  repeatActionTime = Field()
+  repeatAction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @minimum.GET
+  def _getMinimum(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::minimum'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::minimum
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate7minimum')
+
+  @maximum.GET
+  def _getMaximum(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::maximum'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::maximum
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate7maximum')
+
+  @pageStep.GET
+  def _getPageStep(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::pageStep'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::pageStep
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate8pageStep')
+
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::value'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::value
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate5value')
+
+  @position.GET
+  def _getPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::position'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::position
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate8position')
+
+  @pressValue.GET
+  def _getPressValue(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::pressValue'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::pressValue
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate10pressValue',
+    )
+
+  @singleStep.GET
+  def _getSingleStep(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::singleStep'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::singleStep
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate10singleStep',
+    )
+
+  @singleStepFromItemView.GET
+  def _getSingleStepFromItemView(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAbstractSliderPrivate::singleStepFromItemView'.
+    """
+    #  reads the data member int
+    #      QAbstractSliderPrivate::singleStepFromItemView
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate22singleStepFromItemView',
+    )
+
+  @viewMayChangeSingleStep.GET
+  def _getViewMayChangeSingleStep(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstractSliderPrivate::viewMayChangeSingleStep'.
+    """
+    #  reads the data member bool
+    #      QAbstractSliderPrivate::viewMayChangeSingleStep
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate23viewMayChangeSingleStep',
+    )
+
+  @offset_accumulated.GET
+  def _getOffset_accumulated(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QAbstractSliderPrivate::offset_accumulated'.
+    """
+    #  reads the data member float QAbstractSliderPrivate::offset_accumulated
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate18offset_accumulated',
+    )
+
+  @tracking.GET
+  def _getTracking(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSliderPrivate::tracking'.
+    """
+    #  reads the data member uint QAbstractSliderPrivate::tracking
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate8tracking')
+
+  @blocktracking.GET
+  def _getBlocktracking(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSliderPrivate::blocktracking'.
+    """
+    #  reads the data member uint QAbstractSliderPrivate::blocktracking
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate13blocktracking',
+    )
+
+  @pressed.GET
+  def _getPressed(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSliderPrivate::pressed'.
+    """
+    #  reads the data member uint QAbstractSliderPrivate::pressed
+    return self.uglySide.call('ritual_get_22QAbstractSliderPrivate7pressed')
+
+  @invertedAppearance.GET
+  def _getInvertedAppearance(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSliderPrivate::invertedAppearance'.
+    """
+    #  reads the data member uint QAbstractSliderPrivate::invertedAppearance
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate18invertedAppearance',
+    )
+
+  @invertedControls.GET
+  def _getInvertedControls(self) -> int:
+    """
+    Reads Qt's data member 'uint QAbstractSliderPrivate::invertedControls'.
+    """
+    #  reads the data member uint QAbstractSliderPrivate::invertedControls
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate16invertedControls',
+    )
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QAbstractSliderPrivate::orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QAbstractSliderPrivate::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate11orientation',
+    ))
+
+  @repeatActionTime.GET
+  def _getRepeatActionTime(self) -> int:
+    """
+    Reads Qt's data member 'int QAbstractSliderPrivate::repeatActionTime'.
+    """
+    #  reads the data member int QAbstractSliderPrivate::repeatActionTime
+    return self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate16repeatActionTime',
+    )
+
+  @repeatAction.GET
+  def _getRepeatAction(self) -> QAbstractSlider.SliderAction:
+    """
+    Reads Qt's data member 'QAbstractSlider::SliderAction
+    QAbstractSliderPrivate::repeatAction'.
+    """
+    #  reads the data member QAbstractSlider::SliderAction
+    #      QAbstractSliderPrivate::repeatAction
+    return QAbstractSlider.SliderAction(self.uglySide.call(
+        'ritual_get_22QAbstractSliderPrivate12repeatAction',
+    ))
 
   def effectiveSingleStep(self) -> int:
     """
@@ -161,6 +365,239 @@ class QAbstractSliderPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @minimum.SET
+  def _setMinimum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::minimum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minimum', value, int)
+    #  writes the data member int QAbstractSliderPrivate::minimum
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate7minimum', value)
+
+  @maximum.SET
+  def _setMaximum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::maximum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximum', value, int)
+    #  writes the data member int QAbstractSliderPrivate::maximum
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate7maximum', value)
+
+  @pageStep.SET
+  def _setPageStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::pageStep'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pageStep', value, int)
+    #  writes the data member int QAbstractSliderPrivate::pageStep
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate8pageStep', value)
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member int QAbstractSliderPrivate::value
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate5value', value)
+
+  @position.SET
+  def _setPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('position', value, int)
+    #  writes the data member int QAbstractSliderPrivate::position
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate8position', value)
+
+  @pressValue.SET
+  def _setPressValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::pressValue'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressValue', value, int)
+    #  writes the data member int QAbstractSliderPrivate::pressValue
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate10pressValue', value,
+    )
+
+  @singleStep.SET
+  def _setSingleStep(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::singleStep'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('singleStep', value, int)
+    #  writes the data member int QAbstractSliderPrivate::singleStep
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate10singleStep', value,
+    )
+
+  @singleStepFromItemView.SET
+  def _setSingleStepFromItemView(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAbstractSliderPrivate::singleStepFromItemView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('singleStepFromItemView', value, int)
+    #  writes the data member int
+    #      QAbstractSliderPrivate::singleStepFromItemView
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate22singleStepFromItemView', value,
+    )
+
+  @viewMayChangeSingleStep.SET
+  def _setViewMayChangeSingleStep(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstractSliderPrivate::viewMayChangeSingleStep'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('viewMayChangeSingleStep', value, bool)
+    #  writes the data member bool
+    #      QAbstractSliderPrivate::viewMayChangeSingleStep
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate23viewMayChangeSingleStep',
+        value,
+    )
+
+  @offset_accumulated.SET
+  def _setOffset_accumulated(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QAbstractSliderPrivate::offset_accumulated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('offset_accumulated', value, int, float)
+    #  writes the data member float
+    #      QAbstractSliderPrivate::offset_accumulated
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate18offset_accumulated', value,
+    )
+
+  @tracking.SET
+  def _setTracking(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSliderPrivate::tracking'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tracking', value, int)
+    #  writes the data member uint QAbstractSliderPrivate::tracking
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate8tracking', value)
+
+  @blocktracking.SET
+  def _setBlocktracking(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSliderPrivate::blocktracking'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('blocktracking', value, int)
+    #  writes the data member uint QAbstractSliderPrivate::blocktracking
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate13blocktracking', value,
+    )
+
+  @pressed.SET
+  def _setPressed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSliderPrivate::pressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressed', value, int)
+    #  writes the data member uint QAbstractSliderPrivate::pressed
+    self.uglySide.call('ritual_set_22QAbstractSliderPrivate7pressed', value)
+
+  @invertedAppearance.SET
+  def _setInvertedAppearance(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QAbstractSliderPrivate::invertedAppearance'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('invertedAppearance', value, int)
+    #  writes the data member uint QAbstractSliderPrivate::invertedAppearance
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate18invertedAppearance', value,
+    )
+
+  @invertedControls.SET
+  def _setInvertedControls(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QAbstractSliderPrivate::invertedControls'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('invertedControls', value, int)
+    #  writes the data member uint QAbstractSliderPrivate::invertedControls
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate16invertedControls', value,
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QAbstractSliderPrivate::orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QAbstractSliderPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate11orientation', value.value,
+    )
+
+  @repeatActionTime.SET
+  def _setRepeatActionTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAbstractSliderPrivate::repeatActionTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('repeatActionTime', value, int)
+    #  writes the data member int QAbstractSliderPrivate::repeatActionTime
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate16repeatActionTime', value,
+    )
+
+  @repeatAction.SET
+  def _setRepeatAction(self, value: QAbstractSlider.SliderAction) -> None:
+    """
+    Writes Qt's data member 'QAbstractSlider::SliderAction
+    QAbstractSliderPrivate::repeatAction'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstractSlider.SliderAction):
+      raise TypeException(
+          'repeatAction', value, QAbstractSlider.SliderAction)
+    #  writes the data member QAbstractSlider::SliderAction
+    #      QAbstractSliderPrivate::repeatAction
+    self.uglySide.call(
+        'ritual_set_22QAbstractSliderPrivate12repeatAction', value.value,
+    )
 
   @overload(int, int)
   def setSteps(self, single: int, page: int) -> None:
@@ -269,7 +706,6 @@ class QAbstractSliderPrivate(QWidgetPrivate):
     address = self.uglySide.call(
         'ritual_ZN22QAbstractSliderPrivate6q_funcEv',
     )
-    from . import QAbstractSlider
     return QAbstractSlider._cuteAt(address)
 
   @overload(int)

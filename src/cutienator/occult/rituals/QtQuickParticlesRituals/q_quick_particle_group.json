@@ -47,6 +47,25 @@
     ],
     "ritual_drop_QQuickParticleGroup__QQmlListProperty_QObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_19QQuickParticleGroup8m_system": ["address", "address"],
+    "ritual_set_19QQuickParticleGroup8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQuickParticleGroup18m_delayedRedirects": [
+      "address", "address"
+    ],
+    "ritual_set_19QQuickParticleGroup18m_delayedRedirects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQuickParticleGroup_ptr": ["address"],
+    "ritual_list_add_QQuickParticleGroup_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickParticleGroup_ptr": ["long long", "address"],
+    "ritual_list_at_QQuickParticleGroup_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickParticleGroup_ptr": ["nothing", "address"]
   }
 }

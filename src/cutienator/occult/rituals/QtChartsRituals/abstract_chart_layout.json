@@ -96,6 +96,18 @@
     ],
     "ritual_own_ZN19AbstractChartLayout8removeAtEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_19AbstractChartLayout11m_presenter": ["address", "address"],
+    "ritual_set_19AbstractChartLayout11m_presenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19AbstractChartLayout9m_margins": ["address", "address"],
+    "ritual_set_19AbstractChartLayout9m_margins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19AbstractChartLayout13m_minAxisRect": ["address", "address"],
+    "ritual_set_19AbstractChartLayout13m_minAxisRect": [
+      "nothing", "address", "address"
     ]
   }
 }

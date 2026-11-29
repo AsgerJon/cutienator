@@ -11,6 +11,8 @@
     "ritual_ZN21QQmlQulonglongForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QQmlQulonglongForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlQulonglongForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN21QQmlQulonglongForeignC1Ev": ["address"],
+    "ritual_ZN21QQmlQulonglongForeignC1ERKS_": ["address", "address"]
   }
 }

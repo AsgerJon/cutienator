@@ -14,6 +14,26 @@
       "long long", "address", "unsigned int"
     ],
     "ritual_ZNK11QFontSubset7nGlyphsEv": ["long long", "address"],
-    "ritual_drop_QFontSubset__QList_int": ["nothing", "address"]
+    "ritual_drop_QFontSubset__QList_int": ["nothing", "address"],
+    "ritual_ZN11QFontSubsetC1ERKS_": ["address", "address"],
+    "ritual_get_11QFontSubset9object_id": ["unsigned int", "address"],
+    "ritual_get_11QFontSubset7noEmbed": ["bool", "address"],
+    "ritual_set_11QFontSubset7noEmbed": ["nothing", "address", "bool"],
+    "ritual_get_11QFontSubset10fontEngine": ["address", "address"],
+    "ritual_set_11QFontSubset10fontEngine": ["nothing", "address", "address"],
+    "ritual_get_11QFontSubset13glyph_indices": ["address", "address"],
+    "ritual_set_11QFontSubset13glyph_indices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontSubset17downloaded_glyphs": ["int", "address"],
+    "ritual_set_11QFontSubset17downloaded_glyphs": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QFontSubset13standard_font": ["bool", "address"],
+    "ritual_set_11QFontSubset13standard_font": ["nothing", "address", "bool"],
+    "ritual_get_11QFontSubset8emSquare": ["address", "address"],
+    "ritual_set_11QFontSubset8emSquare": ["nothing", "address", "address"],
+    "ritual_get_11QFontSubset6widths": ["address", "address"],
+    "ritual_set_11QFontSubset6widths": ["nothing", "address", "address"]
   }
 }

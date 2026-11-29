@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -35,6 +38,8 @@ class QPhysicsCommandApplyTorque(QPhysicsCommand):
 
   No function of Qt's QPhysicsCommandApplyTorque yet. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QPhysicsCommandApplyTorque that Python can read
+  are attributes, 1 in all: 'torque'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,12 @@ class QPhysicsCommandApplyTorque(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandApplyTorque, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  torque = Field()
 
   #  Virtual Variables
 
@@ -90,9 +101,39 @@ class QPhysicsCommandApplyTorque(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @torque.GET
+  def _getTorque(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsCommandApplyTorque::torque' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsCommandApplyTorque. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsCommandApplyTorque::torque
+    address = self.uglySide.call(
+        'ritual_get_26QPhysicsCommandApplyTorque6torque',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @torque.SET
+  def _setTorque(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsCommandApplyTorque::torque'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('torque', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsCommandApplyTorque::torque
+    self.uglySide.call(
+        'ritual_set_26QPhysicsCommandApplyTorque6torque',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

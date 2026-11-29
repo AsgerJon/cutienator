@@ -126,3 +126,46 @@ QV4::Heap::ObjectData *ritual_cast_QV4_Heap_Object_QV4_Heap_ObjectData(
     QV4::Heap::Object *self) {
   return static_cast<QV4::Heap::ObjectData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QV4::Heap::Object *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QV4::Heap::Object *> *ritual_list_make_QV4__Heap__Object_ptr() {
+  return new QList<QV4::Heap::Object *>();
+}
+
+//  void QList<QV4::Heap::Object *>::append(const QV4::Heap::Object * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QV4__Heap__Object_ptr(
+    QList<QV4::Heap::Object *> *self,
+    QV4::Heap::Object *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QV4::Heap::Object *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QV4__Heap__Object_ptr(
+    const QList<QV4::Heap::Object *> *self) {
+  return self->size();
+}
+
+//  const QV4::Heap::Object * &QList<QV4::Heap::Object *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QV4::Heap::Object *ritual_list_at_QV4__Heap__Object_ptr(
+    const QList<QV4::Heap::Object *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QV4::Heap::Object *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QV4__Heap__Object_ptr(
+    QList<QV4::Heap::Object *> *self) {
+  delete self;
+}

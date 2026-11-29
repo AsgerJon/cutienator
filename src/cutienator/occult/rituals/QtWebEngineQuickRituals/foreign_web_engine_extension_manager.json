@@ -11,6 +11,10 @@
     "ritual_ZN32ForeignWebEngineExtensionManager24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN32ForeignWebEngineExtensionManagerD1Ev": ["nothing", "address"]
+    "ritual_ZN32ForeignWebEngineExtensionManagerD1Ev": ["nothing", "address"],
+    "ritual_ZN32ForeignWebEngineExtensionManagerC1Ev": ["address"],
+    "ritual_ZN32ForeignWebEngineExtensionManagerC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

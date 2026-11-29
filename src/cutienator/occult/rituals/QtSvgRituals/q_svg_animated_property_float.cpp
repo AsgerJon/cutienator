@@ -110,3 +110,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QSvgAnimatedPropertyFloat__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<qreal> QSvgAnimatedPropertyFloat::m_values
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_25QSvgAnimatedPropertyFloat8m_values(
+    QSvgAnimatedPropertyFloat *self) {
+  return &self->m_values;
+}
+
+//  writes the data member QList<qreal> QSvgAnimatedPropertyFloat::m_values
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QSvgAnimatedPropertyFloat8m_values(
+    QSvgAnimatedPropertyFloat *self,
+    const QList<double> *value) {
+  self->m_values = *value;
+}

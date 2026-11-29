@@ -1000,3 +1000,243 @@ extern "C" Q_DECL_EXPORT
 GLuint ritual_own_ZN13SurfaceObject5uvBufEv(SurfaceObject *self) {
   return self->SurfaceObject::uvBuf();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  SurfaceObject::SurfaceObject(const SurfaceObject &other)
+extern "C" Q_DECL_EXPORT
+SurfaceObject *ritual_ZN13SurfaceObjectC1ERKS_(const SurfaceObject *other) {
+  return new CuteSurfaceObject(*other);
+}
+
+//  reads the data member SurfaceType SurfaceObject::m_surfaceType
+extern "C" Q_DECL_EXPORT
+SurfaceObject::SurfaceType ritual_get_13SurfaceObject13m_surfaceType(
+    SurfaceObject *self) {
+  return self->m_surfaceType;
+}
+
+//  writes the data member SurfaceType SurfaceObject::m_surfaceType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject13m_surfaceType(
+    SurfaceObject *self,
+    SurfaceObject::SurfaceType value) {
+  self->m_surfaceType = value;
+}
+
+//  reads the data member int SurfaceObject::m_columns
+extern "C" Q_DECL_EXPORT
+int ritual_get_13SurfaceObject9m_columns(SurfaceObject *self) {
+  return self->m_columns;
+}
+
+//  writes the data member int SurfaceObject::m_columns
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject9m_columns(SurfaceObject *self, int value) {
+  self->m_columns = value;
+}
+
+//  reads the data member int SurfaceObject::m_rows
+extern "C" Q_DECL_EXPORT
+int ritual_get_13SurfaceObject6m_rows(SurfaceObject *self) {
+  return self->m_rows;
+}
+
+//  writes the data member int SurfaceObject::m_rows
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject6m_rows(SurfaceObject *self, int value) {
+  self->m_rows = value;
+}
+
+//  reads the data member GLuint SurfaceObject::m_gridElementbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_13SurfaceObject19m_gridElementbuffer(SurfaceObject *self) {
+  return self->m_gridElementbuffer;
+}
+
+//  writes the data member GLuint SurfaceObject::m_gridElementbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject19m_gridElementbuffer(
+    SurfaceObject *self,
+    GLuint value) {
+  self->m_gridElementbuffer = value;
+}
+
+//  reads the data member GLuint SurfaceObject::m_gridIndexCount
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_13SurfaceObject16m_gridIndexCount(SurfaceObject *self) {
+  return self->m_gridIndexCount;
+}
+
+//  writes the data member GLuint SurfaceObject::m_gridIndexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject16m_gridIndexCount(
+    SurfaceObject *self,
+    GLuint value) {
+  self->m_gridIndexCount = value;
+}
+
+//  reads the data member QList<QVector3D> SurfaceObject::m_vertices
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_13SurfaceObject10m_vertices(
+    SurfaceObject *self) {
+  return &self->m_vertices;
+}
+
+//  writes the data member QList<QVector3D> SurfaceObject::m_vertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject10m_vertices(
+    SurfaceObject *self,
+    const QList<QVector3D> *value) {
+  self->m_vertices = *value;
+}
+
+//  reads the data member QList<QVector3D> SurfaceObject::m_normals
+extern "C" Q_DECL_EXPORT
+QList<QVector3D> *ritual_get_13SurfaceObject9m_normals(SurfaceObject *self) {
+  return &self->m_normals;
+}
+
+//  writes the data member QList<QVector3D> SurfaceObject::m_normals
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject9m_normals(
+    SurfaceObject *self,
+    const QList<QVector3D> *value) {
+  self->m_normals = *value;
+}
+
+//  reads the data member AxisRenderCache & SurfaceObject::m_axisCacheX
+extern "C" Q_DECL_EXPORT
+AxisRenderCache *ritual_get_13SurfaceObject12m_axisCacheX(
+    SurfaceObject *self) {
+  return &(self->m_axisCacheX);
+}
+
+//  reads the data member AxisRenderCache & SurfaceObject::m_axisCacheY
+extern "C" Q_DECL_EXPORT
+AxisRenderCache *ritual_get_13SurfaceObject12m_axisCacheY(
+    SurfaceObject *self) {
+  return &(self->m_axisCacheY);
+}
+
+//  reads the data member AxisRenderCache & SurfaceObject::m_axisCacheZ
+extern "C" Q_DECL_EXPORT
+AxisRenderCache *ritual_get_13SurfaceObject12m_axisCacheZ(
+    SurfaceObject *self) {
+  return &(self->m_axisCacheZ);
+}
+
+//  reads the data member Surface3DRenderer * SurfaceObject::m_renderer
+extern "C" Q_DECL_EXPORT
+Surface3DRenderer *ritual_get_13SurfaceObject10m_renderer(
+    SurfaceObject *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Surface3DRenderer * SurfaceObject::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject10m_renderer(
+    SurfaceObject *self,
+    Surface3DRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member float SurfaceObject::m_minY
+extern "C" Q_DECL_EXPORT
+float ritual_get_13SurfaceObject6m_minY(SurfaceObject *self) {
+  return self->m_minY;
+}
+
+//  writes the data member float SurfaceObject::m_minY
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject6m_minY(SurfaceObject *self, float value) {
+  self->m_minY = value;
+}
+
+//  reads the data member float SurfaceObject::m_maxY
+extern "C" Q_DECL_EXPORT
+float ritual_get_13SurfaceObject6m_maxY(SurfaceObject *self) {
+  return self->m_maxY;
+}
+
+//  writes the data member float SurfaceObject::m_maxY
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject6m_maxY(SurfaceObject *self, float value) {
+  self->m_maxY = value;
+}
+
+//  reads the data member GLuint SurfaceObject::m_uvTextureBuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_13SurfaceObject17m_uvTextureBuffer(SurfaceObject *self) {
+  return self->m_uvTextureBuffer;
+}
+
+//  writes the data member GLuint SurfaceObject::m_uvTextureBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject17m_uvTextureBuffer(
+    SurfaceObject *self,
+    GLuint value) {
+  self->m_uvTextureBuffer = value;
+}
+
+//  reads the data member bool SurfaceObject::m_returnTextureBuffer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13SurfaceObject21m_returnTextureBuffer(SurfaceObject *self) {
+  return self->m_returnTextureBuffer;
+}
+
+//  writes the data member bool SurfaceObject::m_returnTextureBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject21m_returnTextureBuffer(
+    SurfaceObject *self,
+    bool value) {
+  self->m_returnTextureBuffer = value;
+}
+
+//  reads the data member SurfaceObject::DataDimensions
+//      SurfaceObject::m_dataDimension
+extern "C" Q_DECL_EXPORT
+int ritual_get_13SurfaceObject15m_dataDimension(SurfaceObject *self) {
+  return static_cast<int>(self->m_dataDimension.toInt());
+}
+
+//  writes the data member SurfaceObject::DataDimensions
+//      SurfaceObject::m_dataDimension
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject15m_dataDimension(
+    SurfaceObject *self,
+    int value) {
+  self->m_dataDimension = QFlags<SurfaceObject::DataDimension>::fromInt(value);
+}
+
+//  reads the data member SurfaceObject::DataDimensions
+//      SurfaceObject::m_oldDataDimension
+extern "C" Q_DECL_EXPORT
+int ritual_get_13SurfaceObject18m_oldDataDimension(SurfaceObject *self) {
+  return static_cast<int>(self->m_oldDataDimension.toInt());
+}
+
+//  writes the data member SurfaceObject::DataDimensions
+//      SurfaceObject::m_oldDataDimension
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject18m_oldDataDimension(
+    SurfaceObject *self,
+    int value) {
+  self->m_oldDataDimension = QFlags<SurfaceObject::DataDimension>::fromInt(value);
+}
+
+//  reads the data member QColor SurfaceObject::m_wireframeColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_13SurfaceObject16m_wireframeColor(SurfaceObject *self) {
+  return &self->m_wireframeColor;
+}
+
+//  writes the data member QColor SurfaceObject::m_wireframeColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13SurfaceObject16m_wireframeColor(
+    SurfaceObject *self,
+    const QColor *value) {
+  self->m_wireframeColor = *value;
+}

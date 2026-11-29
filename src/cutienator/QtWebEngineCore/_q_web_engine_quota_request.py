@@ -34,7 +34,7 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebEngineQuotaRequest that has a ritual and that
   Python can call so far, 6 names in all: 'accept', 'reject', 'origin',
-  'requestedSize', '__eq__', '__ne__'. It can be made from Python, in 1 way;
+  'requestedSize', '__eq__', '__ne__'. It can be made from Python, in 2 ways;
   see '__init__'.
 
   What has a ritual and is left out, and why
@@ -47,7 +47,7 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 3 not a gap.
+  3 of the 12 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -135,6 +135,18 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineQuotaRequest:
+    """
+    Gives a new QWebEngineQuotaRequest made by Qt's copy constructor: a C++
+    QWebEngineQuotaRequest of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineQuotaRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineQuotaRequest:
+    """As '__copy__': C++ copies a QWebEngineQuotaRequest whole."""
+    return QWebEngineQuotaRequest(self)
+
   @overload(THIS)
   def __eq__(self, a0: QWebEngineQuotaRequest) -> bool:
     """
@@ -214,6 +226,29 @@ class QWebEngineQuotaRequest(CuteMixin, metaclass=MetaCute):
     #  QWebEngineQuotaRequest::QWebEngineQuotaRequest()
     self._noteCreation(QWebEngineQuotaRequest, lambda: Rituals.call(
         'ritual_ZN22QWebEngineQuotaRequestC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebEngineQuotaRequest) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineQuotaRequest::QWebEngineQuotaRequest(const
+    QWebEngineQuotaRequest &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginequotarequest.html#QWebEngineQuotaRequest
+
+    Parameters
+    ----------
+
+    other : QWebEngineQuotaRequest
+      Passed on as a value: Qt reads the C++ QWebEngineQuotaRequest, which
+      stays Python's own.
+    """
+    #  QWebEngineQuotaRequest::QWebEngineQuotaRequest(const
+    #      QWebEngineQuotaRequest &other)
+    self._noteCreation(QWebEngineQuotaRequest, lambda: Rituals.call(
+        'ritual_ZN22QWebEngineQuotaRequestC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

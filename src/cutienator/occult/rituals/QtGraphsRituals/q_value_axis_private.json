@@ -43,6 +43,46 @@
     ],
     "ritual_own_ZN17QValueAxisPrivate8setRangeERK8QVariantS2_": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_get_17QValueAxisPrivate5m_min": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate5m_min": ["nothing", "address", "double"],
+    "ritual_get_17QValueAxisPrivate5m_max": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate5m_max": ["nothing", "address", "double"],
+    "ritual_get_17QValueAxisPrivate14m_subTickCount": [
+      "long long", "address"
+    ],
+    "ritual_set_17QValueAxisPrivate14m_subTickCount": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_17QValueAxisPrivate8m_format": ["text", "address"],
+    "ritual_set_17QValueAxisPrivate8m_format": ["nothing", "address", "text"],
+    "ritual_get_17QValueAxisPrivate12m_postFormat": ["text", "address"],
+    "ritual_set_17QValueAxisPrivate12m_postFormat": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QValueAxisPrivate10m_decimals": ["int", "address"],
+    "ritual_set_17QValueAxisPrivate10m_decimals": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QValueAxisPrivate12m_tickAnchor": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate12m_tickAnchor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QValueAxisPrivate14m_tickInterval": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate14m_tickInterval": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QValueAxisPrivate6m_zoom": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate6m_zoom": ["nothing", "address", "double"],
+    "ritual_get_17QValueAxisPrivate5m_pan": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate5m_pan": ["nothing", "address", "double"],
+    "ritual_get_17QValueAxisPrivate11m_visualMin": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate11m_visualMin": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_17QValueAxisPrivate11m_visualMax": ["double", "address"],
+    "ritual_set_17QValueAxisPrivate11m_visualMax": [
+      "nothing", "address", "double"
     ]
   }
 }

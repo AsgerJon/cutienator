@@ -19,6 +19,30 @@
       "nothing", "address"
     ],
     "ritual_ZN24QNetworkDiskCachePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK24QNetworkDiskCachePrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK24QNetworkDiskCachePrivate6q_funcEv": ["address", "address"],
+    "ritual_get_24QNetworkDiskCachePrivate14cacheDirectory": [
+      "text", "address"
+    ],
+    "ritual_set_24QNetworkDiskCachePrivate14cacheDirectory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QNetworkDiskCachePrivate13dataDirectory": [
+      "text", "address"
+    ],
+    "ritual_set_24QNetworkDiskCachePrivate13dataDirectory": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QNetworkDiskCachePrivate16maximumCacheSize": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkDiskCachePrivate16maximumCacheSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QNetworkDiskCachePrivate16currentCacheSize": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkDiskCachePrivate16currentCacheSize": [
+      "nothing", "address", "long long"
+    ]
   }
 }

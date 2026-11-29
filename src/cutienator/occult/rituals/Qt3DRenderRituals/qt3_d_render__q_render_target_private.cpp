@@ -82,3 +82,27 @@ bool ritual_take_Qt3DRender_QRenderTargetPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QRenderTargetPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/qrendertargetoutput.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QRenderTargetOutput *>
+//      Qt3DRender::QRenderTargetPrivate::m_outputs
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QRenderTargetOutput *> *ritual_get_10Qt3DRender20QRenderTargetPrivate9m_outputs(
+    Qt3DRender::QRenderTargetPrivate *self) {
+  return &self->m_outputs;
+}
+
+//  writes the data member QList<QRenderTargetOutput *>
+//      Qt3DRender::QRenderTargetPrivate::m_outputs
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender20QRenderTargetPrivate9m_outputs(
+    Qt3DRender::QRenderTargetPrivate *self,
+    const QList<Qt3DRender::QRenderTargetOutput *> *value) {
+  self->m_outputs = *value;
+}

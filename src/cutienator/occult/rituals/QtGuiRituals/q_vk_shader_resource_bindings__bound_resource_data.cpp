@@ -22,3 +22,25 @@ void ritual_ZN25QVkShaderResourceBindings17BoundResourceDataD1Ev(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  QVkShaderResourceBindings::BoundResourceData::BoundResourceData()
+extern "C" Q_DECL_EXPORT
+QVkShaderResourceBindings::BoundResourceData *ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1Ev() {
+  return new QVkShaderResourceBindings::BoundResourceData();
+}
+
+//  QVkShaderResourceBindings::BoundResourceData::BoundResourceData(const
+//      QVkShaderResourceBindings::BoundResourceData &other)
+extern "C" Q_DECL_EXPORT
+QVkShaderResourceBindings::BoundResourceData *ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1ERKS0_(
+    const QVkShaderResourceBindings::BoundResourceData *other) {
+  return new QVkShaderResourceBindings::BoundResourceData(*other);
+}
+
+#endif  // QT_CONFIG(vulkan)

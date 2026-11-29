@@ -5,5 +5,11 @@
     "est_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_get_36QWebEngineDesktopMediaRequestPrivate17didSelectOrCancel": [
+      "bool", "address"
+    ],
+    "ritual_set_36QWebEngineDesktopMediaRequestPrivate17didSelectOrCancel": [
+      "nothing", "address", "bool"
+    ]
   }
 }

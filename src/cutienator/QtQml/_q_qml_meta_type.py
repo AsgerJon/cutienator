@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -22,6 +23,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QStringList
 from . import QQmlDirParser, QQmlPrivate, QQmlPropertyCache
+from . import QQmlProxyMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -64,13 +66,13 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlMetaType that has a ritual and that Python can
-  call so far, 55 names in all: 'inlineComponentUrl', 'equalBaseUrls',
+  call so far, 57 names in all: 'inlineComponentUrl', 'equalBaseUrls',
   'normalizedUrl', 'registerType', 'registerInterface',
   'registerCompositeType', 'findOrCreateSpeculativeInlineComponentType',
   'unregisterType', 'registerMetaObjectForType', 'registerModule',
   'protectModule', 'registerModuleImport', 'unregisterModuleImport',
-  'typeId', 'registerUndeletableType', 'qmlTypeNames', 'qmlTypes',
-  'qmlSingletonTypes', 'qmlAllTypes', 'qmlType', 'qmlTypeById',
+  'moduleImports', 'typeId', 'registerUndeletableType', 'qmlTypeNames',
+  'qmlTypes', 'qmlSingletonTypes', 'qmlAllTypes', 'qmlType', 'qmlTypeById',
   'firstQmlTypeForAttachmentMetaObject', 'qmlListType', 'propertyCache',
   'rawMetaObjectForType', 'metaObjectForType', 'propertyCacheForType',
   'rawPropertyCacheForType', 'canConvert', 'freeUnusedTypesAndCaches',
@@ -79,11 +81,10 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   'isStronglyLockedModule', 'matchingModuleVersion', 'typeModule',
   'prettyTypeName', 'registerTypeAlias', 'registerAutoParentFunction',
   'registerSequentialContainer', 'unregisterSequentialContainer',
-  'registerUnitCacheHook', 'clearTypeRegistrations', 'clone',
+  'registerUnitCacheHook', 'clearTypeRegistrations', 'proxyData', 'clone',
   'qmlRemoveModuleRegistration', 'qmlRegisterModuleTypes', 'isValueType',
   'valueType', 'metaObjectForValueType', 'findPropertyCacheInCompositeTypes'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,9 +120,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     QHashedStringRef &typeName, CompositeTypeLookupMode mode,
     QList<QQmlError> *errors, QTypeRevision version)': names
     'QList<QQmlError>', which has no cute class yet.
-  - Qt's 'QList<QQmlDirParser::Import> QQmlMetaType::moduleImports(const
-    QString &uri, QTypeRevision version)': gives a type Python has no way to
-    take yet.
   - Qt's 'QQmlAttachedPropertiesFunc
     QQmlMetaType::attachedPropertiesFunc(QQmlTypeLoader *typeLoader, const
     QMetaObject *a1)': gives a type Python has no way to take yet.
@@ -144,9 +142,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQmlMetaType::unregisterAutoParentFunction(const
     QQmlPrivate::AutoParentFunction &function)': names
     'QQmlPrivate::AutoParentFunction', which has no cute class yet.
-  - Qt's 'QList<QQmlProxyMetaObject::ProxyData> QQmlMetaType::proxyData(const
-    QMetaObject *mo, const QMetaObject *baseMetaObject, QMetaObject
-    *lastMetaObject)': gives a type Python has no way to take yet.
   - Qt's 'void QQmlMetaType::qmlInsertModuleRegistration(const QString &uri,
     void (*)() registerFunction)': takes a type Python has no way to hand
     over yet.
@@ -172,7 +167,7 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 93 functions Qt declares: 2 a template; 2 the compiler refuses its
+  4 of the 95 functions Qt declares: 2 a template; 2 the compiler refuses its
   ritual as it would be written here.
 
   What to expect
@@ -191,14 +186,14 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     'attachedPropertiesFunc', 'countInternalCompositeTypeSelfReferences',
     'deepClearCompositeType', 'findCachedCompilationUnit',
     'findCompositeType', 'findOrCreateFactualInlineComponentType',
-    'moduleImports', 'obtainCompilationUnit', 'parentFunctions',
-    'prependCachedUnitLookupFunction', 'proxyData',
-    'qmlInsertModuleRegistration', 'registerCompositeSingletonType',
-    'registerInternalCompositeType', 'registerPluginTypes',
-    'registerSingletonType', 'removeCachedUnitLookupFunction',
-    'removeFromInlineComponents', 'removeQQmlTypePrivate', 'typeForUrl',
-    'unregisterAutoParentFunction', 'unregisterInternalCompositeType', holds
-    a function that raises 'NotImplementedError', and its docstring says why.
+    'obtainCompilationUnit', 'parentFunctions',
+    'prependCachedUnitLookupFunction', 'qmlInsertModuleRegistration',
+    'registerCompositeSingletonType', 'registerInternalCompositeType',
+    'registerPluginTypes', 'registerSingletonType',
+    'removeCachedUnitLookupFunction', 'removeFromInlineComponents',
+    'removeQQmlTypePrivate', 'typeForUrl', 'unregisterAutoParentFunction',
+    'unregisterInternalCompositeType', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQmlMetaType, each a class in here as in C++,
@@ -707,6 +702,42 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         'evisionRKN13QQmlDirParser6ImportE',
         uri, CuteMixin._valueOf(version), CuteMixin._valueOf(import_),
     )
+
+  @staticmethod
+  @overload(str, QTypeRevision)
+  def moduleImports(
+      uri: str,
+      version: QTypeRevision,
+  ) -> QList[QQmlDirParser.Import]:
+    """
+    Calls Qt's 'QList<QQmlDirParser::Import>
+    QQmlMetaType::moduleImports(const QString &uri, QTypeRevision version)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlmetatype.html#moduleImports
+
+    Parameters
+    ----------
+
+    uri : str
+      Passed on as it is: a QString is made of it for the call.
+
+    version : QTypeRevision
+      Passed on as a value: Qt reads the C++ QTypeRevision, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[QQmlDirParser.Import]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlDirParser::Import> QQmlMetaType::moduleImports(const QString
+    #      &uri, QTypeRevision version)
+    address = Rituals.call(
+        'ritual_ZN12QQmlMetaType13moduleImportsERK7QString13QTypeRevision',
+        uri, CuteMixin._valueOf(version),
+    )
+    return QList[QQmlDirParser.Import]._cuteOwning(address)
 
   @staticmethod
   @overload(str, QTypeRevision, str)
@@ -2074,6 +2105,59 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
     Rituals.call('ritual_ZN12QQmlMetaType22clearTypeRegistrationsEv')
 
   @staticmethod
+  @overload(QMetaObject, QMetaObject, QMetaObject)
+  @overload(QMetaObject, QMetaObject, NoneType)
+  @overload(QMetaObject, NoneType, QMetaObject)
+  @overload(QMetaObject, NoneType, NoneType)
+  @overload(NoneType, QMetaObject, QMetaObject)
+  @overload(NoneType, QMetaObject, NoneType)
+  @overload(NoneType, NoneType, QMetaObject)
+  @overload(NoneType, NoneType, NoneType)
+  def proxyData(
+      mo: Optional[QMetaObject],
+      baseMetaObject: Optional[QMetaObject],
+      lastMetaObject: Optional[QMetaObject],
+  ) -> QList[QQmlProxyMetaObject.ProxyData]:
+    """
+    Calls Qt's 'QList<QQmlProxyMetaObject::ProxyData>
+    QQmlMetaType::proxyData(const QMetaObject *mo, const QMetaObject
+    *baseMetaObject, QMetaObject *lastMetaObject)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlmetatype.html#proxyData
+
+    Parameters
+    ----------
+
+    mo : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    baseMetaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    lastMetaObject : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QQmlProxyMetaObject.ProxyData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQmlProxyMetaObject::ProxyData> QQmlMetaType::proxyData(const
+    #      QMetaObject *mo, const QMetaObject *baseMetaObject, QMetaObject
+    #      *lastMetaObject)
+    address = Rituals.call(
+        'ritual_ZN12QQmlMetaType9proxyDataEPK11QMetaObjectS2_PS0_',
+        CuteMixin._addressOf(mo, 'QMetaObject'),
+        CuteMixin._addressOf(baseMetaObject, 'QMetaObject'),
+        CuteMixin._addressOf(lastMetaObject, 'QMetaObject'),
+    )
+    return QList[QQmlProxyMetaObject.ProxyData]._cuteOwning(address)
+
+  @staticmethod
   @overload(
       QMetaObjectBuilder, QMetaObject, QMetaObject, QMetaObject, ClonePolicy,
   )
@@ -2335,9 +2419,53 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlMetaType:
+    """
+    Gives a new QQmlMetaType made by Qt's copy constructor: a C++
+    QQmlMetaType of its own, which Python owns, holding what this one holds.
+    """
+    return QQmlMetaType(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlMetaType:
+    """As '__copy__': C++ copies a QQmlMetaType whole."""
+    return QQmlMetaType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlMetaType::QQmlMetaType()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlmetatype.html#QQmlMetaType
+    """
+    #  QQmlMetaType::QQmlMetaType()
+    self._noteCreation(QQmlMetaType, lambda: Rituals.call(
+        'ritual_ZN12QQmlMetaTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlMetaType) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlMetaType::QQmlMetaType(const
+    QQmlMetaType &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmlmetatype.html#QQmlMetaType
+
+    Parameters
+    ----------
+
+    other : QQmlMetaType
+      Passed on as a value: Qt reads the C++ QQmlMetaType, which stays
+      Python's own.
+    """
+    #  QQmlMetaType::QQmlMetaType(const QQmlMetaType &other)
+    self._noteCreation(QQmlMetaType, lambda: Rituals.call(
+        'ritual_ZN12QQmlMetaTypeC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2470,19 +2598,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "cute class yet.")
 
   @staticmethod
-  def moduleImports(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlDirParser::Import> QQmlMetaType::moduleImports(const
-    QString &uri, QTypeRevision version)': gives a type Python has no way to
-    take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.moduleImports' has no cute function yet. Qt's "
-        "'QList<QQmlDirParser::Import> QQmlMetaType::moduleImports(const "
-        "QString &uri, QTypeRevision version)': gives a type Python has no "
-        "way to take yet.")
-
-  @staticmethod
   def obtainCompilationUnit(*__, **_) -> Never:
     """
     - Qt's 'QQmlRefPointer<QV4::CompiledData::CompilationUnit>
@@ -2531,20 +2646,6 @@ class QQmlMetaType(CuteMixin, metaclass=MetaCute):
         "QQmlMetaType::prependCachedUnitLookupFunction(QQmlPrivate::QmlUnitC"
         "acheLookupFunction handler)': takes a type Python has no way to "
         "hand over yet.")
-
-  @staticmethod
-  def proxyData(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQmlProxyMetaObject::ProxyData> QQmlMetaType::proxyData(const
-    QMetaObject *mo, const QMetaObject *baseMetaObject, QMetaObject
-    *lastMetaObject)': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlMetaType.proxyData' has no cute function yet. Qt's "
-        "'QList<QQmlProxyMetaObject::ProxyData> "
-        "QQmlMetaType::proxyData(const QMetaObject *mo, const QMetaObject "
-        "*baseMetaObject, QMetaObject *lastMetaObject)': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def qmlInsertModuleRegistration(*__, **_) -> Never:

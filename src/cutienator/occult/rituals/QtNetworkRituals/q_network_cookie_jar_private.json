@@ -6,6 +6,13 @@
   ],
   "sigils": {
     "ritual_ZN24QNetworkCookieJarPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK24QNetworkCookieJarPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK24QNetworkCookieJarPrivate6q_funcEv": ["address", "address"],
+    "ritual_ZN24QNetworkCookieJarPrivateC1Ev": ["address"],
+    "ritual_get_24QNetworkCookieJarPrivate10allCookies": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkCookieJarPrivate10allCookies": [
+      "nothing", "address", "address"
+    ]
   }
 }

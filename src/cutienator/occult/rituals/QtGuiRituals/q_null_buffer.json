@@ -19,6 +19,8 @@
     "ritual_own_ZN11QNullBuffer6createEv": ["bool", "address"],
     "ritual_own_ZN11QNullBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_get_11QNullBuffer4data": ["address", "address"],
+    "ritual_set_11QNullBuffer4data": ["nothing", "address", "address"]
   }
 }

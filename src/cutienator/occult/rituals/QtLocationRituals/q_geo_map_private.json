@@ -82,6 +82,48 @@
     "ritual_own_ZN14QGeoMapPrivate14setVisibleAreaERK6QRectF": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK14QGeoMapPrivate11visibleAreaEv": ["address", "address"]
+    "ritual_own_ZNK14QGeoMapPrivate11visibleAreaEv": ["address", "address"],
+    "ritual_get_14QGeoMapPrivate14m_viewportSize": ["address", "address"],
+    "ritual_set_14QGeoMapPrivate14m_viewportSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoMapPrivate15m_geoProjection": ["address", "address"],
+    "ritual_set_14QGeoMapPrivate15m_geoProjection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoMapPrivate12m_cameraData": ["address", "address"],
+    "ritual_set_14QGeoMapPrivate12m_cameraData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoMapPrivate15m_activeMapType": ["address", "address"],
+    "ritual_set_14QGeoMapPrivate15m_activeMapType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoMapPrivate10m_mapItems": ["address", "address"],
+    "ritual_set_14QGeoMapPrivate10m_mapItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoMapPrivate20m_cameraCapabilities": [
+      "address", "address"
+    ],
+    "ritual_set_14QGeoMapPrivate20m_cameraCapabilities": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QGeoMapPrivate18m_copyrightVisible": ["bool", "address"],
+    "ritual_set_14QGeoMapPrivate18m_copyrightVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QGeoMapPrivate25m_maximumViewportLatitude": [
+      "double", "address"
+    ],
+    "ritual_set_14QGeoMapPrivate25m_maximumViewportLatitude": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_14QGeoMapPrivate25m_minimumViewportLatitude": [
+      "double", "address"
+    ],
+    "ritual_set_14QGeoMapPrivate25m_minimumViewportLatitude": [
+      "nothing", "address", "double"
+    ]
   }
 }

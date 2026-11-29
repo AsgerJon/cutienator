@@ -43,3 +43,24 @@ void ritual_own_ZN18qdesigner_internal20AddConnectionCommand4undoEv(
     qdesigner_internal::AddConnectionCommand *self) {
   self->qdesigner_internal::AddConnectionCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Connection *
+//      qdesigner_internal::AddConnectionCommand::m_con
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::Connection *ritual_get_18qdesigner_internal20AddConnectionCommand5m_con(
+    qdesigner_internal::AddConnectionCommand *self) {
+  return self->m_con;
+}
+
+//  writes the data member Connection *
+//      qdesigner_internal::AddConnectionCommand::m_con
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal20AddConnectionCommand5m_con(
+    qdesigner_internal::AddConnectionCommand *self,
+    qdesigner_internal::Connection *value) {
+  self->m_con = value;
+}

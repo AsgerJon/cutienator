@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QLibraryPrivate7DeleterD1Ev": ["nothing", "address"]
+    "ritual_ZN15QLibraryPrivate7DeleterD1Ev": ["nothing", "address"],
+    "ritual_ZN15QLibraryPrivate7DeleterC1Ev": ["address"],
+    "ritual_ZN15QLibraryPrivate7DeleterC1ERKS0_": ["address", "address"]
   }
 }

@@ -16,6 +16,12 @@
     "ritual_ZN10RowWatcherC1E5QListIN9QtPrivate10ModelIndexEES3_S0_IiERK25QRemoteObjectPendingReplyINS1_11DataEntriesEE": [
       "address", "address", "address", "address", "address"
     ],
-    "ritual_take_RowWatcher": ["bool", "address", "chars", "address"]
+    "ritual_take_RowWatcher": ["bool", "address", "chars", "address"],
+    "ritual_get_10RowWatcher5start": ["address", "address"],
+    "ritual_set_10RowWatcher5start": ["nothing", "address", "address"],
+    "ritual_get_10RowWatcher3end": ["address", "address"],
+    "ritual_set_10RowWatcher3end": ["nothing", "address", "address"],
+    "ritual_get_10RowWatcher5roles": ["address", "address"],
+    "ritual_set_10RowWatcher5roles": ["nothing", "address", "address"]
   }
 }

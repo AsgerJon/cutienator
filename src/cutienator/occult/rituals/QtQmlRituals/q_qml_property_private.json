@@ -127,6 +127,18 @@
     ],
     "ritual_ZN19QQmlPropertyPrivate6createEP7QObjectRK7QStringRK14QQmlRefPointerI15QQmlContextDataE6QFlagsINS_8InitFlagEE": [
       "address", "address", "text", "address", "int"
+    ],
+    "ritual_get_19QQmlPropertyPrivate4core": ["address", "address"],
+    "ritual_set_19QQmlPropertyPrivate4core": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyPrivate13valueTypeData": ["address", "address"],
+    "ritual_set_19QQmlPropertyPrivate13valueTypeData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlPropertyPrivate9nameCache": ["text", "address"],
+    "ritual_set_19QQmlPropertyPrivate9nameCache": [
+      "nothing", "address", "text"
     ]
   }
 }

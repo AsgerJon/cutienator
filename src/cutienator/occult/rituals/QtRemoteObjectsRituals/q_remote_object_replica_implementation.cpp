@@ -777,3 +777,164 @@ void ritual_own_ZN34QRemoteObjectReplicaImplementation20setDynamicMetaObjectEPK1
     const QMetaObject *meta) {
   self->QRemoteObjectReplicaImplementation::setDynamicMetaObject(meta);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qbytearray.h>
+#include <QtCore/qatomic.h>
+
+//  reads the data member QString
+//      QRemoteObjectReplicaImplementation::m_objectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_34QRemoteObjectReplicaImplementation12m_objectName(
+    QRemoteObjectReplicaImplementation *self) {
+  return new QString(self->m_objectName);
+}
+
+//  writes the data member QString
+//      QRemoteObjectReplicaImplementation::m_objectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation12m_objectName(
+    QRemoteObjectReplicaImplementation *self,
+    const QString *value) {
+  self->m_objectName = *value;
+}
+
+//  reads the data member const QMetaObject *
+//      QRemoteObjectReplicaImplementation::m_metaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_34QRemoteObjectReplicaImplementation12m_metaObject(
+    QRemoteObjectReplicaImplementation *self) {
+  return self->m_metaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QRemoteObjectReplicaImplementation::m_metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation12m_metaObject(
+    QRemoteObjectReplicaImplementation *self,
+    const QMetaObject *value) {
+  self->m_metaObject = value;
+}
+
+//  reads the data member int
+//      QRemoteObjectReplicaImplementation::m_numSignals
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QRemoteObjectReplicaImplementation12m_numSignals(
+    QRemoteObjectReplicaImplementation *self) {
+  return self->m_numSignals;
+}
+
+//  writes the data member int
+//      QRemoteObjectReplicaImplementation::m_numSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation12m_numSignals(
+    QRemoteObjectReplicaImplementation *self,
+    int value) {
+  self->m_numSignals = value;
+}
+
+//  reads the data member int
+//      QRemoteObjectReplicaImplementation::m_methodOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QRemoteObjectReplicaImplementation14m_methodOffset(
+    QRemoteObjectReplicaImplementation *self) {
+  return self->m_methodOffset;
+}
+
+//  writes the data member int
+//      QRemoteObjectReplicaImplementation::m_methodOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation14m_methodOffset(
+    QRemoteObjectReplicaImplementation *self,
+    int value) {
+  self->m_methodOffset = value;
+}
+
+//  reads the data member int
+//      QRemoteObjectReplicaImplementation::m_signalOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QRemoteObjectReplicaImplementation14m_signalOffset(
+    QRemoteObjectReplicaImplementation *self) {
+  return self->m_signalOffset;
+}
+
+//  writes the data member int
+//      QRemoteObjectReplicaImplementation::m_signalOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation14m_signalOffset(
+    QRemoteObjectReplicaImplementation *self,
+    int value) {
+  self->m_signalOffset = value;
+}
+
+//  reads the data member int
+//      QRemoteObjectReplicaImplementation::m_propertyOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_34QRemoteObjectReplicaImplementation16m_propertyOffset(
+    QRemoteObjectReplicaImplementation *self) {
+  return self->m_propertyOffset;
+}
+
+//  writes the data member int
+//      QRemoteObjectReplicaImplementation::m_propertyOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation16m_propertyOffset(
+    QRemoteObjectReplicaImplementation *self,
+    int value) {
+  self->m_propertyOffset = value;
+}
+
+//  reads the data member QRemoteObjectNode *
+//      QRemoteObjectReplicaImplementation::m_node
+extern "C" Q_DECL_EXPORT
+QRemoteObjectNode *ritual_get_34QRemoteObjectReplicaImplementation6m_node(
+    QRemoteObjectReplicaImplementation *self) {
+  return self->m_node;
+}
+
+//  writes the data member QRemoteObjectNode *
+//      QRemoteObjectReplicaImplementation::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation6m_node(
+    QRemoteObjectReplicaImplementation *self,
+    QRemoteObjectNode *value) {
+  self->m_node = value;
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectReplicaImplementation::m_objectSignature
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_34QRemoteObjectReplicaImplementation17m_objectSignature(
+    QRemoteObjectReplicaImplementation *self) {
+  return &self->m_objectSignature;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectReplicaImplementation::m_objectSignature
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation17m_objectSignature(
+    QRemoteObjectReplicaImplementation *self,
+    const QByteArray *value) {
+  self->m_objectSignature = *value;
+}
+
+//  reads the data member QAtomicInt
+//      QRemoteObjectReplicaImplementation::m_state
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_34QRemoteObjectReplicaImplementation7m_state(
+    QRemoteObjectReplicaImplementation *self) {
+  return &self->m_state;
+}
+
+//  writes the data member QAtomicInt
+//      QRemoteObjectReplicaImplementation::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_34QRemoteObjectReplicaImplementation7m_state(
+    QRemoteObjectReplicaImplementation *self,
+    const QAtomicInt *value) {
+  self->m_state = *value;
+}

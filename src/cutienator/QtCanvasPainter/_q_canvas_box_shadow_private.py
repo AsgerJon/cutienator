@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,12 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
   Every function of Qt's QCanvasBoxShadowPrivate that has a ritual and that
   Python can call so far, 9 names in all: 'clone', 'equals', 'get', 'create',
   'getFromCanvasBrush', 'createPaint', 'createBoxShadow', 'clampedRadius',
-  'clampedColor'. It can be made from Python, in 2 ways; see '__init__'.
+  'clampedColor'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QCanvasBoxShadowPrivate that Python can read are
+  attributes, 14 in all: 'paint', 'x', 'y', 'width', 'height', 'radius',
+  'spread', 'topLeftRadius', 'topRightRadius', 'bottomLeftRadius',
+  'bottomRightRadius', 'blur', 'color', 'changed'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -215,12 +222,166 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasBoxShadowPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  paint = Field()
+  x = Field()
+  y = Field()
+  width = Field()
+  height = Field()
+  radius = Field()
+  spread = Field()
+  topLeftRadius = Field()
+  topRightRadius = Field()
+  bottomLeftRadius = Field()
+  bottomRightRadius = Field()
+  blur = Field()
+  color = Field()
+  changed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @paint.GET
+  def _getPaint(self) -> QCPaint:
+    """
+    Reads Qt's data member 'QCPaint QCanvasBoxShadowPrivate::paint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCanvasBoxShadowPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QCPaint QCanvasBoxShadowPrivate::paint
+    address = self.uglySide.call(
+        'ritual_get_23QCanvasBoxShadowPrivate5paint',
+    )
+    from . import QCPaint
+    return QCPaint._cuteInside(address, self)
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::x'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::x
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate1x')
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::y'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::y
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate1y')
+
+  @width.GET
+  def _getWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::width'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::width
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate5width')
+
+  @height.GET
+  def _getHeight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::height'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::height
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate6height')
+
+  @radius.GET
+  def _getRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::radius'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::radius
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate6radius')
+
+  @spread.GET
+  def _getSpread(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::spread'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::spread
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate6spread')
+
+  @topLeftRadius.GET
+  def _getTopLeftRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::topLeftRadius'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::topLeftRadius
+    return self.uglySide.call(
+        'ritual_get_23QCanvasBoxShadowPrivate13topLeftRadius',
+    )
+
+  @topRightRadius.GET
+  def _getTopRightRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::topRightRadius'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::topRightRadius
+    return self.uglySide.call(
+        'ritual_get_23QCanvasBoxShadowPrivate14topRightRadius',
+    )
+
+  @bottomLeftRadius.GET
+  def _getBottomLeftRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::bottomLeftRadius'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::bottomLeftRadius
+    return self.uglySide.call(
+        'ritual_get_23QCanvasBoxShadowPrivate16bottomLeftRadius',
+    )
+
+  @bottomRightRadius.GET
+  def _getBottomRightRadius(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QCanvasBoxShadowPrivate::bottomRightRadius'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::bottomRightRadius
+    return self.uglySide.call(
+        'ritual_get_23QCanvasBoxShadowPrivate17bottomRightRadius',
+    )
+
+  @blur.GET
+  def _getBlur(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasBoxShadowPrivate::blur'.
+    """
+    #  reads the data member qreal QCanvasBoxShadowPrivate::blur
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate4blur')
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCanvasBoxShadowPrivate::color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCanvasBoxShadowPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QColor QCanvasBoxShadowPrivate::color
+    address = self.uglySide.call(
+        'ritual_get_23QCanvasBoxShadowPrivate5color',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @changed.GET
+  def _getChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCanvasBoxShadowPrivate::changed'.
+    """
+    #  reads the data member bool QCanvasBoxShadowPrivate::changed
+    return self.uglySide.call('ritual_get_23QCanvasBoxShadowPrivate7changed')
 
   @overload(QCanvasBrushPrivate)
   def equals(self, other: QCanvasBrushPrivate) -> bool:
@@ -337,6 +498,177 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @paint.SET
+  def _setPaint(self, value: QCPaint) -> None:
+    """
+    Writes Qt's data member 'QCPaint QCanvasBoxShadowPrivate::paint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QCPaint
+    if not isinstance(value, QCPaint):
+      raise TypeException('paint', value, QCPaint)
+    #  writes the data member QCPaint QCanvasBoxShadowPrivate::paint
+    self.uglySide.call(
+        'ritual_set_23QCanvasBoxShadowPrivate5paint', self._valueOf(value),
+    )
+
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::x'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::x
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate1x', value)
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::y'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::y
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate1y', value)
+
+  @width.SET
+  def _setWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::width'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('width', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::width
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate5width', value)
+
+  @height.SET
+  def _setHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::height'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('height', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::height
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate6height', value)
+
+  @radius.SET
+  def _setRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::radius'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('radius', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::radius
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate6radius', value)
+
+  @spread.SET
+  def _setSpread(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::spread'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('spread', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::spread
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate6spread', value)
+
+  @topLeftRadius.SET
+  def _setTopLeftRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::topLeftRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('topLeftRadius', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::topLeftRadius
+    self.uglySide.call(
+        'ritual_set_23QCanvasBoxShadowPrivate13topLeftRadius', value,
+    )
+
+  @topRightRadius.SET
+  def _setTopRightRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::topRightRadius'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('topRightRadius', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::topRightRadius
+    self.uglySide.call(
+        'ritual_set_23QCanvasBoxShadowPrivate14topRightRadius', value,
+    )
+
+  @bottomLeftRadius.SET
+  def _setBottomLeftRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QCanvasBoxShadowPrivate::bottomLeftRadius'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('bottomLeftRadius', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::bottomLeftRadius
+    self.uglySide.call(
+        'ritual_set_23QCanvasBoxShadowPrivate16bottomLeftRadius', value,
+    )
+
+  @bottomRightRadius.SET
+  def _setBottomRightRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QCanvasBoxShadowPrivate::bottomRightRadius'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('bottomRightRadius', value, int, float)
+    #  writes the data member qreal
+    #      QCanvasBoxShadowPrivate::bottomRightRadius
+    self.uglySide.call(
+        'ritual_set_23QCanvasBoxShadowPrivate17bottomRightRadius', value,
+    )
+
+  @blur.SET
+  def _setBlur(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasBoxShadowPrivate::blur'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('blur', value, int, float)
+    #  writes the data member qreal QCanvasBoxShadowPrivate::blur
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate4blur', value)
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCanvasBoxShadowPrivate::color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QCanvasBoxShadowPrivate::color
+    self.uglySide.call(
+        'ritual_set_23QCanvasBoxShadowPrivate5color', self._valueOf(value),
+    )
+
+  @changed.SET
+  def _setChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCanvasBoxShadowPrivate::changed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('changed', value, bool)
+    #  writes the data member bool QCanvasBoxShadowPrivate::changed
+    self.uglySide.call('ritual_set_23QCanvasBoxShadowPrivate7changed', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,6 +676,18 @@ class QCanvasBoxShadowPrivate(QCanvasBrushPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanvasBoxShadowPrivate:
+    """
+    Gives a new QCanvasBoxShadowPrivate made by Qt's copy constructor: a C++
+    QCanvasBoxShadowPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanvasBoxShadowPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasBoxShadowPrivate:
+    """As '__copy__': C++ copies a QCanvasBoxShadowPrivate whole."""
+    return QCanvasBoxShadowPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

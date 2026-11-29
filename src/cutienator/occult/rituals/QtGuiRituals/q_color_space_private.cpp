@@ -677,3 +677,214 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QColorSpacePrivateD1Ev(QColorSpacePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/6.12.0/QtGui/private/qcolormatrix_p.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QColorSpace::NamedColorSpace
+//      QColorSpacePrivate::namedColorSpace
+extern "C" Q_DECL_EXPORT
+QColorSpace::NamedColorSpace ritual_get_18QColorSpacePrivate15namedColorSpace(
+    QColorSpacePrivate *self) {
+  return self->namedColorSpace;
+}
+
+//  writes the data member QColorSpace::NamedColorSpace
+//      QColorSpacePrivate::namedColorSpace
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate15namedColorSpace(
+    QColorSpacePrivate *self,
+    QColorSpace::NamedColorSpace value) {
+  self->namedColorSpace = value;
+}
+
+//  reads the data member QColorSpace::Primaries
+//      QColorSpacePrivate::primaries
+extern "C" Q_DECL_EXPORT
+QColorSpace::Primaries ritual_get_18QColorSpacePrivate9primaries(
+    QColorSpacePrivate *self) {
+  return self->primaries;
+}
+
+//  writes the data member QColorSpace::Primaries
+//      QColorSpacePrivate::primaries
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate9primaries(
+    QColorSpacePrivate *self,
+    QColorSpace::Primaries value) {
+  self->primaries = value;
+}
+
+//  reads the data member QColorSpace::TransferFunction
+//      QColorSpacePrivate::transferFunction
+extern "C" Q_DECL_EXPORT
+QColorSpace::TransferFunction ritual_get_18QColorSpacePrivate16transferFunction(
+    QColorSpacePrivate *self) {
+  return self->transferFunction;
+}
+
+//  writes the data member QColorSpace::TransferFunction
+//      QColorSpacePrivate::transferFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate16transferFunction(
+    QColorSpacePrivate *self,
+    QColorSpace::TransferFunction value) {
+  self->transferFunction = value;
+}
+
+//  reads the data member QColorSpace::TransformModel
+//      QColorSpacePrivate::transformModel
+extern "C" Q_DECL_EXPORT
+QColorSpace::TransformModel ritual_get_18QColorSpacePrivate14transformModel(
+    QColorSpacePrivate *self) {
+  return self->transformModel;
+}
+
+//  writes the data member QColorSpace::TransformModel
+//      QColorSpacePrivate::transformModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate14transformModel(
+    QColorSpacePrivate *self,
+    QColorSpace::TransformModel value) {
+  self->transformModel = value;
+}
+
+//  reads the data member QColorSpace::ColorModel
+//      QColorSpacePrivate::colorModel
+extern "C" Q_DECL_EXPORT
+QColorSpace::ColorModel ritual_get_18QColorSpacePrivate10colorModel(
+    QColorSpacePrivate *self) {
+  return self->colorModel;
+}
+
+//  writes the data member QColorSpace::ColorModel
+//      QColorSpacePrivate::colorModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate10colorModel(
+    QColorSpacePrivate *self,
+    QColorSpace::ColorModel value) {
+  self->colorModel = value;
+}
+
+//  reads the data member float QColorSpacePrivate::gamma
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QColorSpacePrivate5gamma(QColorSpacePrivate *self) {
+  return self->gamma;
+}
+
+//  writes the data member float QColorSpacePrivate::gamma
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate5gamma(
+    QColorSpacePrivate *self,
+    float value) {
+  self->gamma = value;
+}
+
+//  reads the data member QColorVector QColorSpacePrivate::whitePoint
+extern "C" Q_DECL_EXPORT
+QColorVector *ritual_get_18QColorSpacePrivate10whitePoint(
+    QColorSpacePrivate *self) {
+  return &self->whitePoint;
+}
+
+//  writes the data member QColorVector QColorSpacePrivate::whitePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate10whitePoint(
+    QColorSpacePrivate *self,
+    const QColorVector *value) {
+  self->whitePoint = *value;
+}
+
+//  reads the data member QColorMatrix QColorSpacePrivate::toXyz
+extern "C" Q_DECL_EXPORT
+QColorMatrix *ritual_get_18QColorSpacePrivate5toXyz(
+    QColorSpacePrivate *self) {
+  return &self->toXyz;
+}
+
+//  writes the data member QColorMatrix QColorSpacePrivate::toXyz
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate5toXyz(
+    QColorSpacePrivate *self,
+    const QColorMatrix *value) {
+  self->toXyz = *value;
+}
+
+//  reads the data member QColorMatrix QColorSpacePrivate::chad
+extern "C" Q_DECL_EXPORT
+QColorMatrix *ritual_get_18QColorSpacePrivate4chad(
+    QColorSpacePrivate *self) {
+  return &self->chad;
+}
+
+//  writes the data member QColorMatrix QColorSpacePrivate::chad
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate4chad(
+    QColorSpacePrivate *self,
+    const QColorMatrix *value) {
+  self->chad = *value;
+}
+
+//  reads the data member bool QColorSpacePrivate::isPcsLab
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QColorSpacePrivate8isPcsLab(QColorSpacePrivate *self) {
+  return self->isPcsLab;
+}
+
+//  writes the data member bool QColorSpacePrivate::isPcsLab
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate8isPcsLab(
+    QColorSpacePrivate *self,
+    bool value) {
+  self->isPcsLab = value;
+}
+
+//  reads the data member QString QColorSpacePrivate::description
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QColorSpacePrivate11description(
+    QColorSpacePrivate *self) {
+  return new QString(self->description);
+}
+
+//  writes the data member QString QColorSpacePrivate::description
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate11description(
+    QColorSpacePrivate *self,
+    const QString *value) {
+  self->description = *value;
+}
+
+//  reads the data member QString QColorSpacePrivate::userDescription
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QColorSpacePrivate15userDescription(
+    QColorSpacePrivate *self) {
+  return new QString(self->userDescription);
+}
+
+//  writes the data member QString QColorSpacePrivate::userDescription
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate15userDescription(
+    QColorSpacePrivate *self,
+    const QString *value) {
+  self->userDescription = *value;
+}
+
+//  reads the data member QByteArray QColorSpacePrivate::iccProfile
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QColorSpacePrivate10iccProfile(
+    QColorSpacePrivate *self) {
+  return &self->iccProfile;
+}
+
+//  writes the data member QByteArray QColorSpacePrivate::iccProfile
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QColorSpacePrivate10iccProfile(
+    QColorSpacePrivate *self,
+    const QByteArray *value) {
+  self->iccProfile = *value;
+}

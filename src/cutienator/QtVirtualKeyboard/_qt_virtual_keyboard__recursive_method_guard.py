@@ -15,6 +15,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -33,7 +35,9 @@ class RecursiveMethodGuard(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtVirtualKeyboard::RecursiveMethodGuard that has a
   ritual and that Python can call so far, 1 name in all: 'locked'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's
+  QtVirtualKeyboard::RecursiveMethodGuard that Python can read are
+  attributes, 1 in all: 'm_acquired'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,31 @@ class RecursiveMethodGuard(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtVirtualKeyboard::RecursiveMethodGuard, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_acquired = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_acquired.GET
+  def _getM_acquired(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtVirtualKeyboard::RecursiveMethodGuard::m_acquired'.
+    """
+    #  reads the data member const bool
+    #      QtVirtualKeyboard::RecursiveMethodGuard::m_acquired
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard20RecursiveMethodGuard10m_acquired',
+    )
 
   def locked(self) -> bool:
     """

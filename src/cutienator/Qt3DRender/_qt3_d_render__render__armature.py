@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,9 @@ class Armature(Qt3DRender.Render.BackendNode):
   Every function of Qt's Qt3DRender::Render::Armature that has a ritual and
   that Python can call so far, 4 names in all: 'syncFromFrontEnd', 'cleanup',
   'skeletonId', 'skinningPaletteUniform'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's Qt3DRender::Render::Armature
+  that Python can read are attributes, 2 in all: 'm_skeletonId',
+  'm_skinningPaletteUniform'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +89,51 @@ class Armature(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Armature, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_skeletonId = Field()
+  m_skinningPaletteUniform = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_skeletonId.GET
+  def _getM_skeletonId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Armature::m_skeletonId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::Armature. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Armature::m_skeletonId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Armature12m_skeletonId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_skinningPaletteUniform.GET
+  def _getM_skinningPaletteUniform(self) -> Qt3DRender.Render.UniformValue:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::UniformValue
+    Qt3DRender::Render::Armature::m_skinningPaletteUniform' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::Armature. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member UniformValue
+    #      Qt3DRender::Render::Armature::m_skinningPaletteUniform
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render8Armature24m_skinningPaletteUniform',
+    )
+    return Qt3DRender.Render.UniformValue._cuteInside(address, self)
 
   def skeletonId(self) -> Qt3DCore.QNodeId:
     """
@@ -116,6 +159,42 @@ class Armature(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_skeletonId.SET
+  def _setM_skeletonId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::Armature::m_skeletonId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_skeletonId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::Armature::m_skeletonId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Armature12m_skeletonId',
+        self._valueOf(value),
+    )
+
+  @m_skinningPaletteUniform.SET
+  def _setM_skinningPaletteUniform(
+      self,
+      value: Qt3DRender.Render.UniformValue,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::UniformValue
+    Qt3DRender::Render::Armature::m_skinningPaletteUniform'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.Render.UniformValue):
+      raise TypeException(
+          'm_skinningPaletteUniform', value, Qt3DRender.Render.UniformValue)
+    #  writes the data member UniformValue
+    #      Qt3DRender::Render::Armature::m_skinningPaletteUniform
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render8Armature24m_skinningPaletteUniform',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QContextMenuEvent(QInputEvent):
   Every function of Qt's QContextMenuEvent that has a ritual and that Python
   can call so far, 8 names in all: 'clone', 'x', 'y', 'globalX', 'globalY',
   'pos', 'globalPos', 'reason'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QContextMenuEvent that Python can read
+  are attributes, 3 in all: 'm_pos', 'm_globalPos', 'm_reason'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,12 +111,56 @@ class QContextMenuEvent(QInputEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QContextMenuEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pos = Field()
+  m_globalPos = Field()
+  m_reason = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pos.GET
+  def _getM_pos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QContextMenuEvent::m_pos' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QContextMenuEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QContextMenuEvent::m_pos
+    address = self.uglySide.call('ritual_get_17QContextMenuEvent5m_pos')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_globalPos.GET
+  def _getM_globalPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QContextMenuEvent::m_globalPos' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QContextMenuEvent. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QContextMenuEvent::m_globalPos
+    address = self.uglySide.call(
+        'ritual_get_17QContextMenuEvent11m_globalPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_reason.GET
+  def _getM_reason(self) -> int:
+    """
+    Reads Qt's data member 'uint QContextMenuEvent::m_reason'.
+    """
+    #  reads the data member uint QContextMenuEvent::m_reason
+    return self.uglySide.call('ritual_get_17QContextMenuEvent8m_reason')
 
   def clone(self) -> Optional[QContextMenuEvent]:
     """
@@ -225,6 +273,45 @@ class QContextMenuEvent(QInputEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pos.SET
+  def _setM_pos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QContextMenuEvent::m_pos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_pos', value, QPoint)
+    #  writes the data member QPoint QContextMenuEvent::m_pos
+    self.uglySide.call(
+        'ritual_set_17QContextMenuEvent5m_pos', self._valueOf(value),
+    )
+
+  @m_globalPos.SET
+  def _setM_globalPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QContextMenuEvent::m_globalPos'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_globalPos', value, QPoint)
+    #  writes the data member QPoint QContextMenuEvent::m_globalPos
+    self.uglySide.call(
+        'ritual_set_17QContextMenuEvent11m_globalPos', self._valueOf(value),
+    )
+
+  @m_reason.SET
+  def _setM_reason(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QContextMenuEvent::m_reason'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reason', value, int)
+    #  writes the data member uint QContextMenuEvent::m_reason
+    self.uglySide.call('ritual_set_17QContextMenuEvent8m_reason', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

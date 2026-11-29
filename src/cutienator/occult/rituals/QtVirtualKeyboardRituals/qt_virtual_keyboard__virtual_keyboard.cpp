@@ -245,3 +245,13 @@ bool ritual_take_QtVirtualKeyboard_VirtualKeyboard(
     void *call) {
   return static_cast<CuteQtVirtualKeyboard_VirtualKeyboard *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtVirtualKeyboard::VirtualKeyboard::VirtualKeyboard()
+extern "C" Q_DECL_EXPORT
+QtVirtualKeyboard::VirtualKeyboard *ritual_ZN17QtVirtualKeyboard15VirtualKeyboardC1Ev() {
+  return new CuteQtVirtualKeyboard_VirtualKeyboard();
+}

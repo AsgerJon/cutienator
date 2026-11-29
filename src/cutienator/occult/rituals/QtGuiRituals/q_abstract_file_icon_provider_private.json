@@ -34,6 +34,18 @@
     ],
     "ritual_ZN32QAbstractFileIconProviderPrivate11getFileTypeERK9QFileInfo": [
       "text", "address"
+    ],
+    "ritual_get_32QAbstractFileIconProviderPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_32QAbstractFileIconProviderPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QAbstractFileIconProviderPrivate7options": [
+      "int", "address"
+    ],
+    "ritual_set_32QAbstractFileIconProviderPrivate7options": [
+      "nothing", "address", "int"
     ]
   }
 }

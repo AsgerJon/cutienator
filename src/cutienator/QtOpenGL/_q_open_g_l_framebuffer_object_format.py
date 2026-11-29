@@ -12,10 +12,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 from . import QOpenGLFramebufferObject
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
@@ -36,7 +45,8 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   'setMipmap', 'mipmap', 'setAttachment', 'attachment', 'setTextureTarget',
   'textureTarget', 'setInternalTextureFormat', 'internalTextureFormat',
   '__eq__', '__ne__', 'detach'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QOpenGLFramebufferObjectFormat that
+  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,12 +95,32 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLFramebufferObjectFormat, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QOpenGLFramebufferObjectFormatPrivate]:
+    """
+    Reads Qt's data member 'QOpenGLFramebufferObjectFormatPrivate *
+    QOpenGLFramebufferObjectFormat::d'.
+    """
+    #  reads the data member QOpenGLFramebufferObjectFormatPrivate *
+    #      QOpenGLFramebufferObjectFormat::d
+    address = self.uglySide.call(
+        'ritual_get_30QOpenGLFramebufferObjectFormat1d',
+    )
+    from . import QOpenGLFramebufferObjectFormatPrivate
+    return QOpenGLFramebufferObjectFormatPrivate._cuteAt(address)
 
   def samples(self) -> int:
     """
@@ -168,6 +198,24 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QOpenGLFramebufferObjectFormatPrivate) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFramebufferObjectFormatPrivate *
+    QOpenGLFramebufferObjectFormat::d'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QOpenGLFramebufferObjectFormatPrivate
+    if not isinstance(value, (QOpenGLFramebufferObjectFormatPrivate, NoneType)):
+      raise TypeException(
+          'd', value, QOpenGLFramebufferObjectFormatPrivate, NoneType)
+    #  writes the data member QOpenGLFramebufferObjectFormatPrivate *
+    #      QOpenGLFramebufferObjectFormat::d
+    self.uglySide.call(
+        'ritual_set_30QOpenGLFramebufferObjectFormat1d',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setSamples(self, samples: int) -> None:
@@ -288,6 +336,18 @@ class QOpenGLFramebufferObjectFormat(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLFramebufferObjectFormat:
+    """
+    Gives a new QOpenGLFramebufferObjectFormat made by Qt's copy constructor:
+    a C++ QOpenGLFramebufferObjectFormat of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QOpenGLFramebufferObjectFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLFramebufferObjectFormat:
+    """As '__copy__': C++ copies a QOpenGLFramebufferObjectFormat whole."""
+    return QOpenGLFramebufferObjectFormat(self)
 
   @overload(THIS)
   def __eq__(self, other: QOpenGLFramebufferObjectFormat) -> bool:

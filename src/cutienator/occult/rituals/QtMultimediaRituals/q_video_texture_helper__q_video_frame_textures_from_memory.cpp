@@ -134,3 +134,31 @@ void ritual_own_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemory17onFrameE
     QVideoTextureHelper::QVideoFrameTexturesFromMemory *self) {
   self->QVideoTextureHelper::QVideoFrameTexturesFromMemory::onFrameEndInvoked();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QVideoTextureHelper::QVideoFrameTexturesFromMemory::QVideoFrameTexturesFr
+//      omMemory()
+extern "C" Q_DECL_EXPORT
+QVideoTextureHelper::QVideoFrameTexturesFromMemory *ritual_ZN19QVideoTextureHelper29QVideoFrameTexturesFromMemoryC1Ev() {
+  return new CuteQVideoTextureHelper_QVideoFrameTexturesFromMemory();
+}
+
+//  reads the data member QVideoFrame
+//      QVideoTextureHelper::QVideoFrameTexturesFromMemory::m_mappedFrame
+extern "C" Q_DECL_EXPORT
+QVideoFrame *ritual_get_19QVideoTextureHelper29QVideoFrameTexturesFromMemory13m_mappedFrame(
+    QVideoTextureHelper::QVideoFrameTexturesFromMemory *self) {
+  return &self->m_mappedFrame;
+}
+
+//  writes the data member QVideoFrame
+//      QVideoTextureHelper::QVideoFrameTexturesFromMemory::m_mappedFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVideoTextureHelper29QVideoFrameTexturesFromMemory13m_mappedFrame(
+    QVideoTextureHelper::QVideoFrameTexturesFromMemory *self,
+    const QVideoFrame *value) {
+  self->m_mappedFrame = *value;
+}

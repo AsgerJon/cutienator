@@ -1992,3 +1992,233 @@ void ritual_drop_QQmlSortFilterProxyModelPrivate__QList_std_pair_int_QList_int(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+#include <QtQmlModels/6.12.0/QtQmlModels/private/qsortfilterproxymodelhelper_p.h>
+
+//  reads the data member QModelIndex
+//      QQmlSortFilterProxyModelPrivate::m_lastTopSource
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_31QQmlSortFilterProxyModelPrivate15m_lastTopSource(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return &self->m_lastTopSource;
+}
+
+//  writes the data member QModelIndex
+//      QQmlSortFilterProxyModelPrivate::m_lastTopSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate15m_lastTopSource(
+    QQmlSortFilterProxyModelPrivate *self,
+    const QModelIndex *value) {
+  self->m_lastTopSource = *value;
+}
+
+//  reads the data member QRowsRemoval
+//      QQmlSortFilterProxyModelPrivate::m_itemsBeingRemoved
+extern "C" Q_DECL_EXPORT
+QRowsRemoval *ritual_get_31QQmlSortFilterProxyModelPrivate19m_itemsBeingRemoved(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return &self->m_itemsBeingRemoved;
+}
+
+//  writes the data member QRowsRemoval
+//      QQmlSortFilterProxyModelPrivate::m_itemsBeingRemoved
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate19m_itemsBeingRemoved(
+    QQmlSortFilterProxyModelPrivate *self,
+    const QRowsRemoval *value) {
+  self->m_itemsBeingRemoved = *value;
+}
+
+//  reads the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_completeInsert
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQmlSortFilterProxyModelPrivate16m_completeInsert(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_completeInsert;
+}
+
+//  writes the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_completeInsert
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate16m_completeInsert(
+    QQmlSortFilterProxyModelPrivate *self,
+    bool value) {
+  self->m_completeInsert = value;
+}
+
+//  reads the data member QList<QPersistentModelIndex>
+//      QQmlSortFilterProxyModelPrivate::m_savedLayoutChangeParents
+extern "C" Q_DECL_EXPORT
+QList<QPersistentModelIndex> *ritual_get_31QQmlSortFilterProxyModelPrivate26m_savedLayoutChangeParents(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return &self->m_savedLayoutChangeParents;
+}
+
+//  writes the data member QList<QPersistentModelIndex>
+//      QQmlSortFilterProxyModelPrivate::m_savedLayoutChangeParents
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate26m_savedLayoutChangeParents(
+    QQmlSortFilterProxyModelPrivate *self,
+    const QList<QPersistentModelIndex> *value) {
+  self->m_savedLayoutChangeParents = *value;
+}
+
+//  reads the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_componentCompleted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQmlSortFilterProxyModelPrivate20m_componentCompleted(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_componentCompleted;
+}
+
+//  writes the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_componentCompleted
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate20m_componentCompleted(
+    QQmlSortFilterProxyModelPrivate *self,
+    bool value) {
+  self->m_componentCompleted = value;
+}
+
+//  reads the data member QQmlFilterCompositor *
+//      QQmlSortFilterProxyModelPrivate::m_filters
+extern "C" Q_DECL_EXPORT
+QQmlFilterCompositor *ritual_get_31QQmlSortFilterProxyModelPrivate9m_filters(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_filters;
+}
+
+//  writes the data member QQmlFilterCompositor *
+//      QQmlSortFilterProxyModelPrivate::m_filters
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate9m_filters(
+    QQmlSortFilterProxyModelPrivate *self,
+    QQmlFilterCompositor *value) {
+  self->m_filters = value;
+}
+
+//  reads the data member QQmlSorterCompositor *
+//      QQmlSortFilterProxyModelPrivate::m_sorters
+extern "C" Q_DECL_EXPORT
+QQmlSorterCompositor *ritual_get_31QQmlSortFilterProxyModelPrivate9m_sorters(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_sorters;
+}
+
+//  writes the data member QQmlSorterCompositor *
+//      QQmlSortFilterProxyModelPrivate::m_sorters
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate9m_sorters(
+    QQmlSortFilterProxyModelPrivate *self,
+    QQmlSorterCompositor *value) {
+  self->m_sorters = value;
+}
+
+//  reads the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_dynamicSortFilter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQmlSortFilterProxyModelPrivate19m_dynamicSortFilter(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_dynamicSortFilter;
+}
+
+//  writes the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_dynamicSortFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate19m_dynamicSortFilter(
+    QQmlSortFilterProxyModelPrivate *self,
+    bool value) {
+  self->m_dynamicSortFilter = value;
+}
+
+//  reads the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_recursiveFiltering
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQmlSortFilterProxyModelPrivate20m_recursiveFiltering(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_recursiveFiltering;
+}
+
+//  writes the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_recursiveFiltering
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate20m_recursiveFiltering(
+    QQmlSortFilterProxyModelPrivate *self,
+    bool value) {
+  self->m_recursiveFiltering = value;
+}
+
+//  reads the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_autoAcceptChildRows
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQmlSortFilterProxyModelPrivate21m_autoAcceptChildRows(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_autoAcceptChildRows;
+}
+
+//  writes the data member bool
+//      QQmlSortFilterProxyModelPrivate::m_autoAcceptChildRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate21m_autoAcceptChildRows(
+    QQmlSortFilterProxyModelPrivate *self,
+    bool value) {
+  self->m_autoAcceptChildRows = value;
+}
+
+//  reads the data member int
+//      QQmlSortFilterProxyModelPrivate::m_primarySortColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QQmlSortFilterProxyModelPrivate19m_primarySortColumn(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_primarySortColumn;
+}
+
+//  writes the data member int
+//      QQmlSortFilterProxyModelPrivate::m_primarySortColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate19m_primarySortColumn(
+    QQmlSortFilterProxyModelPrivate *self,
+    int value) {
+  self->m_primarySortColumn = value;
+}
+
+//  reads the data member int
+//      QQmlSortFilterProxyModelPrivate::m_proxySortColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_31QQmlSortFilterProxyModelPrivate17m_proxySortColumn(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_proxySortColumn;
+}
+
+//  writes the data member int
+//      QQmlSortFilterProxyModelPrivate::m_proxySortColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate17m_proxySortColumn(
+    QQmlSortFilterProxyModelPrivate *self,
+    int value) {
+  self->m_proxySortColumn = value;
+}
+
+//  reads the data member Qt::SortOrder
+//      QQmlSortFilterProxyModelPrivate::m_sortOrder
+extern "C" Q_DECL_EXPORT
+Qt::SortOrder ritual_get_31QQmlSortFilterProxyModelPrivate11m_sortOrder(
+    QQmlSortFilterProxyModelPrivate *self) {
+  return self->m_sortOrder;
+}
+
+//  writes the data member Qt::SortOrder
+//      QQmlSortFilterProxyModelPrivate::m_sortOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlSortFilterProxyModelPrivate11m_sortOrder(
+    QQmlSortFilterProxyModelPrivate *self,
+    Qt::SortOrder value) {
+  self->m_sortOrder = value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

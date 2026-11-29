@@ -35,6 +35,9 @@ class qt_sockaddr(CuteMixin, metaclass=MetaCute):
   What has a ritual and is left out, and why
   ------------------------------------------
 
+  - Qt's 'qt_sockaddr::qt_sockaddr()': one of Qt's own inner workings.
+  - Qt's 'qt_sockaddr::qt_sockaddr(const qt_sockaddr &other)': one of Qt's
+    own inner workings.
   - Qt's 'qt_sockaddr::~qt_sockaddr()': the destructor: Python removes its
     C++ qt_sockaddr by it, and has no other use for it.
 

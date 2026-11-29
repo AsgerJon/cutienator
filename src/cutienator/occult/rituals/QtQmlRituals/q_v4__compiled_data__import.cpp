@@ -19,3 +19,46 @@ void ritual_ZN3QV412CompiledData6ImportD1Ev(
     QV4::CompiledData::Import *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qtyperevision.h>
+
+//  QV4::CompiledData::Import::Import(const QV4::CompiledData::Import &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Import *ritual_ZN3QV412CompiledData6ImportC1ERKS1_(
+    const QV4::CompiledData::Import *other) {
+  return new QV4::CompiledData::Import(*other);
+}
+
+//  reads the data member Location QV4::CompiledData::Import::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData6Import8location(
+    QV4::CompiledData::Import *self) {
+  return &self->location;
+}
+
+//  writes the data member Location QV4::CompiledData::Import::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData6Import8location(
+    QV4::CompiledData::Import *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member QTypeRevision QV4::CompiledData::Import::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_3QV412CompiledData6Import7version(
+    QV4::CompiledData::Import *self) {
+  return &self->version;
+}
+
+//  writes the data member QTypeRevision QV4::CompiledData::Import::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData6Import7version(
+    QV4::CompiledData::Import *self,
+    const QTypeRevision *value) {
+  self->version = *value;
+}

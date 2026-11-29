@@ -21,6 +21,7 @@
     "ritual_ZN12QPlaceResult12setSponsoredEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK12QPlaceResult6d_funcEv": ["address", "address"]
+    "ritual_ZNK12QPlaceResult6d_funcEv": ["address", "address"],
+    "ritual_ZN12QPlaceResultC1ERKS_": ["address", "address"]
   }
 }

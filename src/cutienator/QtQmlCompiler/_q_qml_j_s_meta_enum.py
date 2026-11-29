@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from ..QtCore import QHash, QStringList
+from ..QtCore import QHash, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -38,17 +40,19 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlJSMetaEnum that has a ritual and that Python can
-  call so far, 23 names in all: 'isValid', 'name', 'setName', 'alias',
+  call so far, 24 names in all: 'isValid', 'name', 'setName', 'alias',
   'setAlias', 'isFlag', 'setIsFlag', 'isScoped', 'setIsScoped', 'isQml',
-  'setIsQml', 'addKey', 'keys', 'addValue', 'hasValues', 'value', 'hasKey',
-  'typeName', 'setTypeName', 'lineNumber', 'setLineNumber', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'.
+  'setIsQml', 'addKey', 'keys', 'addValue', 'values', 'hasValues', 'value',
+  'hasKey', 'typeName', 'setTypeName', 'lineNumber', 'setLineNumber',
+  '__eq__', '__ne__'. It can be made from Python, in 3 ways; see '__init__'.
+  The data members of Qt's QQmlJSMetaEnum that Python can read are
+  attributes, 9 in all: 'm_keys', 'm_values', 'm_name', 'm_alias',
+  'm_typeName', 'm_lineNumber', 'm_isFlag', 'm_isScoped', 'm_isQml'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<int> QQmlJSMetaEnum::values() const': gives a type Python has
-    no way to take yet.
   - Qt's 'QSharedPointer<const QQmlJSScope> QQmlJSMetaEnum::type() const':
     gives a type Python has no way to take yet.
   - Qt's 'void QQmlJSMetaEnum::setType(const QSharedPointer<const
@@ -70,8 +74,8 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   - A function giving a QQmlJSMetaEnum back gives a copy the ritual made for
     Python, in a new cute QQmlJSMetaEnum.
   - Each name of Qt's QQmlJSMetaEnum that has no cute function yet,
-    'setType', 'type', 'values', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'setType', 'type', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,12 +100,104 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSMetaEnum, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_keys = Field()
+  m_values = Field()
+  m_name = Field()
+  m_alias = Field()
+  m_typeName = Field()
+  m_lineNumber = Field()
+  m_isFlag = Field()
+  m_isScoped = Field()
+  m_isQml = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keys.GET
+  def _getM_keys(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlJSMetaEnum::m_keys' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlJSMetaEnum. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QQmlJSMetaEnum::m_keys
+    address = self.uglySide.call('ritual_get_14QQmlJSMetaEnum6m_keys')
+    return QStringList._cuteInside(address, self)
+
+  @m_values.GET
+  def _getM_values(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQmlJSMetaEnum::m_values' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlJSMetaEnum. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int> QQmlJSMetaEnum::m_values
+    address = self.uglySide.call('ritual_get_14QQmlJSMetaEnum8m_values')
+    return QList[int]._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaEnum::m_name'.
+    """
+    #  reads the data member QString QQmlJSMetaEnum::m_name
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum6m_name')
+
+  @m_alias.GET
+  def _getM_alias(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaEnum::m_alias'.
+    """
+    #  reads the data member QString QQmlJSMetaEnum::m_alias
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum7m_alias')
+
+  @m_typeName.GET
+  def _getM_typeName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJSMetaEnum::m_typeName'.
+    """
+    #  reads the data member QString QQmlJSMetaEnum::m_typeName
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum10m_typeName')
+
+  @m_lineNumber.GET
+  def _getM_lineNumber(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJSMetaEnum::m_lineNumber'.
+    """
+    #  reads the data member int QQmlJSMetaEnum::m_lineNumber
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum12m_lineNumber')
+
+  @m_isFlag.GET
+  def _getM_isFlag(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaEnum::m_isFlag'.
+    """
+    #  reads the data member bool QQmlJSMetaEnum::m_isFlag
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum8m_isFlag')
+
+  @m_isScoped.GET
+  def _getM_isScoped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaEnum::m_isScoped'.
+    """
+    #  reads the data member bool QQmlJSMetaEnum::m_isScoped
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum10m_isScoped')
+
+  @m_isQml.GET
+  def _getM_isQml(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSMetaEnum::m_isQml'.
+    """
+    #  reads the data member bool QQmlJSMetaEnum::m_isQml
+    return self.uglySide.call('ritual_get_14QQmlJSMetaEnum7m_isQml')
 
   def isValid(self) -> bool:
     """
@@ -185,6 +281,22 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK14QQmlJSMetaEnum4keysEv')
     return QStringList._cuteOwning(address)
 
+  def values(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QQmlJSMetaEnum::values() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsmetaenum.html#values
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QQmlJSMetaEnum::values() const
+    address = self.uglySide.call('ritual_ZNK14QQmlJSMetaEnum6valuesEv')
+    return QList[int]._cuteOwning(address)
+
   def hasValues(self) -> bool:
     """
     Calls Qt's 'bool QQmlJSMetaEnum::hasValues() const'.
@@ -257,6 +369,113 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_keys.SET
+  def _setM_keys(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlJSMetaEnum::m_keys'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_keys', value, QStringList)
+    #  writes the data member QStringList QQmlJSMetaEnum::m_keys
+    self.uglySide.call(
+        'ritual_set_14QQmlJSMetaEnum6m_keys', self._valueOf(value),
+    )
+
+  @m_values.SET
+  def _setM_values(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QQmlJSMetaEnum::m_values'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_values', value, QList[int])
+    #  writes the data member QList<int> QQmlJSMetaEnum::m_values
+    self.uglySide.call(
+        'ritual_set_14QQmlJSMetaEnum8m_values', self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaEnum::m_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQmlJSMetaEnum::m_name
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum6m_name', value)
+
+  @m_alias.SET
+  def _setM_alias(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaEnum::m_alias'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_alias', value, str)
+    #  writes the data member QString QQmlJSMetaEnum::m_alias
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum7m_alias', value)
+
+  @m_typeName.SET
+  def _setM_typeName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJSMetaEnum::m_typeName'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_typeName', value, str)
+    #  writes the data member QString QQmlJSMetaEnum::m_typeName
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum10m_typeName', value)
+
+  @m_lineNumber.SET
+  def _setM_lineNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJSMetaEnum::m_lineNumber'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lineNumber', value, int)
+    #  writes the data member int QQmlJSMetaEnum::m_lineNumber
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum12m_lineNumber', value)
+
+  @m_isFlag.SET
+  def _setM_isFlag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaEnum::m_isFlag'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFlag', value, bool)
+    #  writes the data member bool QQmlJSMetaEnum::m_isFlag
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum8m_isFlag', value)
+
+  @m_isScoped.SET
+  def _setM_isScoped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaEnum::m_isScoped'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isScoped', value, bool)
+    #  writes the data member bool QQmlJSMetaEnum::m_isScoped
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum10m_isScoped', value)
+
+  @m_isQml.SET
+  def _setM_isQml(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSMetaEnum::m_isQml'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isQml', value, bool)
+    #  writes the data member bool QQmlJSMetaEnum::m_isQml
+    self.uglySide.call('ritual_set_14QQmlJSMetaEnum7m_isQml', value)
 
   @overload(str)
   def setName(self, name: str) -> None:
@@ -384,6 +603,18 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSMetaEnum:
+    """
+    Gives a new QQmlJSMetaEnum made by Qt's copy constructor: a C++
+    QQmlJSMetaEnum of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlJSMetaEnum(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSMetaEnum:
+    """As '__copy__': C++ copies a QQmlJSMetaEnum whole."""
+    return QQmlJSMetaEnum(self)
+
   @overload(THIS)
   def __eq__(self, b: QQmlJSMetaEnum) -> bool:
     """
@@ -480,6 +711,26 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
         'ritual_ZN14QQmlJSMetaEnumC1E7QString', name,
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QQmlJSMetaEnum) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJSMetaEnum::QQmlJSMetaEnum(const
+    QQmlJSMetaEnum &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljsmetaenum.html#QQmlJSMetaEnum
+
+    Parameters
+    ----------
+
+    other : QQmlJSMetaEnum
+      Passed on as a value: Qt reads the C++ QQmlJSMetaEnum, which stays
+      Python's own.
+    """
+    #  QQmlJSMetaEnum::QQmlJSMetaEnum(const QQmlJSMetaEnum &other)
+    self._noteCreation(QQmlJSMetaEnum, lambda: Rituals.call(
+        'ritual_ZN14QQmlJSMetaEnumC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -555,17 +806,6 @@ class QQmlJSMetaEnum(CuteMixin, metaclass=MetaCute):
         "'QQmlJSMetaEnum.type' has no cute function yet. Qt's "
         "'QSharedPointer<const QQmlJSScope> QQmlJSMetaEnum::type() const': "
         "gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def values(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QQmlJSMetaEnum::values() const': gives a type Python has
-    no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSMetaEnum.values' has no cute function yet. Qt's 'QList<int> "
-        "QQmlJSMetaEnum::values() const': gives a type Python has no way to "
-        "take yet.")
 
 
 #  Qt's 'QHash<QString, QQmlJSMetaEnum>': the QHash from text to

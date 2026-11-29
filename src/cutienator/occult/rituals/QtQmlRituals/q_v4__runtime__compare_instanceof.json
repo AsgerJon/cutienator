@@ -8,6 +8,10 @@
     "ritual_ZN3QV47Runtime17CompareInstanceof4callEPNS_15ExecutionEngineERKNS_5ValueES6_": [
       "unsigned int", "address", "address", "address"
     ],
-    "ritual_ZN3QV47Runtime17CompareInstanceofD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime17CompareInstanceofD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime17CompareInstanceofC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime17CompareInstanceofC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

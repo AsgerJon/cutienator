@@ -362,3 +362,58 @@ void ritual_drop_Qt3DAnimation_Animation_ClipBlendValue__Qt3DAnimation_Animation
     Qt3DAnimation::Animation::ClipResults *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ClipBlendValue::m_clipId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation14ClipBlendValue8m_clipId(
+    Qt3DAnimation::Animation::ClipBlendValue *self) {
+  return &self->m_clipId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ClipBlendValue::m_clipId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ClipBlendValue8m_clipId(
+    Qt3DAnimation::Animation::ClipBlendValue *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_clipId = *value;
+}
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::ClipBlendValue::m_animatorIds
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_13Qt3DAnimation9Animation14ClipBlendValue13m_animatorIds(
+    Qt3DAnimation::Animation::ClipBlendValue *self) {
+  return &self->m_animatorIds;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DAnimation::Animation::ClipBlendValue::m_animatorIds
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ClipBlendValue13m_animatorIds(
+    Qt3DAnimation::Animation::ClipBlendValue *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_animatorIds = *value;
+}
+
+//  reads the data member QList<ClipFormat>
+//      Qt3DAnimation::Animation::ClipBlendValue::m_clipFormats
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::ClipFormat> *ritual_get_13Qt3DAnimation9Animation14ClipBlendValue13m_clipFormats(
+    Qt3DAnimation::Animation::ClipBlendValue *self) {
+  return &self->m_clipFormats;
+}
+
+//  writes the data member QList<ClipFormat>
+//      Qt3DAnimation::Animation::ClipBlendValue::m_clipFormats
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation14ClipBlendValue13m_clipFormats(
+    Qt3DAnimation::Animation::ClipBlendValue *self,
+    const QList<Qt3DAnimation::Animation::ClipFormat> *value) {
+  self->m_clipFormats = *value;
+}

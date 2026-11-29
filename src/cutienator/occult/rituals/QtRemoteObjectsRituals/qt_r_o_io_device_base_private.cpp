@@ -28,3 +28,37 @@ const QtROIoDeviceBase *ritual_ZNK23QtROIoDeviceBasePrivate6q_funcEv(
     const QtROIoDeviceBasePrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QtROIoDeviceBasePrivate::m_isClosing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QtROIoDeviceBasePrivate11m_isClosing(
+    QtROIoDeviceBasePrivate *self) {
+  return self->m_isClosing;
+}
+
+//  writes the data member bool QtROIoDeviceBasePrivate::m_isClosing
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QtROIoDeviceBasePrivate11m_isClosing(
+    QtROIoDeviceBasePrivate *self,
+    bool value) {
+  self->m_isClosing = value;
+}
+
+//  reads the data member quint32 QtROIoDeviceBasePrivate::m_curReadSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_23QtROIoDeviceBasePrivate13m_curReadSize(
+    QtROIoDeviceBasePrivate *self) {
+  return self->m_curReadSize;
+}
+
+//  writes the data member quint32 QtROIoDeviceBasePrivate::m_curReadSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QtROIoDeviceBasePrivate13m_curReadSize(
+    QtROIoDeviceBasePrivate *self,
+    quint32 value) {
+  self->m_curReadSize = value;
+}

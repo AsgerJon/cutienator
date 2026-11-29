@@ -509,3 +509,37 @@ size_t ritual_own_ZNK20QGeoRectanglePrivate4hashEm(
     size_t seed) {
   return self->QGeoRectanglePrivate::hash(seed);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoCoordinate QGeoRectanglePrivate::topLeft
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_20QGeoRectanglePrivate7topLeft(
+    QGeoRectanglePrivate *self) {
+  return &self->topLeft;
+}
+
+//  writes the data member QGeoCoordinate QGeoRectanglePrivate::topLeft
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoRectanglePrivate7topLeft(
+    QGeoRectanglePrivate *self,
+    const QGeoCoordinate *value) {
+  self->topLeft = *value;
+}
+
+//  reads the data member QGeoCoordinate QGeoRectanglePrivate::bottomRight
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_20QGeoRectanglePrivate11bottomRight(
+    QGeoRectanglePrivate *self) {
+  return &self->bottomRight;
+}
+
+//  writes the data member QGeoCoordinate QGeoRectanglePrivate::bottomRight
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoRectanglePrivate11bottomRight(
+    QGeoRectanglePrivate *self,
+    const QGeoCoordinate *value) {
+  self->bottomRight = *value;
+}

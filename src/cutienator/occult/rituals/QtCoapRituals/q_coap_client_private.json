@@ -10,6 +10,22 @@
     ],
     "ritual_ZN18QCoapClientPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN18QCoapClientPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK18QCoapClientPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK18QCoapClientPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_18QCoapClientPrivate8protocol": ["address", "address"],
+    "ritual_set_18QCoapClientPrivate8protocol": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QCoapClientPrivate10connection": ["address", "address"],
+    "ritual_set_18QCoapClientPrivate10connection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QCoapClientPrivate12workerThread": ["address", "address"],
+    "ritual_set_18QCoapClientPrivate12workerThread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QCoapClientPrivate9interface": ["address", "address"],
+    "ritual_set_18QCoapClientPrivate9interface": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -91,6 +91,18 @@
     ],
     "ritual_drop_QSequentialAnimationGroupJob__QSequentialAnimationGroupJob_AnimationIndex": [
       "nothing", "address"
+    ],
+    "ritual_get_28QSequentialAnimationGroupJob18m_currentAnimation": [
+      "address", "address"
+    ],
+    "ritual_set_28QSequentialAnimationGroupJob18m_currentAnimation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QSequentialAnimationGroupJob14m_previousLoop": [
+      "int", "address"
+    ],
+    "ritual_set_28QSequentialAnimationGroupJob14m_previousLoop": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,7 +15,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +46,11 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::Render::RenderPassParameterData yet. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's Qt3DRender::Render::RenderPassParameterData yet. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::RenderPassParameterData that Python can read are
+  attributes, 2 in all: 'pass_', 'parameterInfo'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +100,14 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RenderPassParameterData,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  pass_ = Field()
+  parameterInfo = Field()
 
   #  Virtual Variables
 
@@ -91,9 +115,79 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @pass_.GET
+  def _getPass_(self) -> Optional[Qt3DRender.Render.RenderPass]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::RenderPass *
+    Qt3DRender::Render::RenderPassParameterData::pass'.
+    """
+    #  reads the data member RenderPass *
+    #      Qt3DRender::Render::RenderPassParameterData::pass
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render23RenderPassParameterData4pass',
+    )
+    return Qt3DRender.Render.RenderPass._cuteAt(address)
+
+  @parameterInfo.GET
+  def _getParameterInfo(self) -> QList[Qt3DRender.Render.ParameterInfo]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::ParameterInfoList
+    Qt3DRender::Render::RenderPassParameterData::parameterInfo' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DRender::Render::RenderPassParameterData. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member ParameterInfoList
+    #      Qt3DRender::Render::RenderPassParameterData::parameterInfo
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render23RenderPassParameterData13parameter'
+        'Info',
+    )
+    return QList[Qt3DRender.Render.ParameterInfo]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @pass_.SET
+  def _setPass_(self, value: Qt3DRender.Render.RenderPass) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::RenderPass *
+    Qt3DRender::Render::RenderPassParameterData::pass'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.RenderPass, NoneType)):
+      raise TypeException(
+          'pass_', value, Qt3DRender.Render.RenderPass, NoneType)
+    #  writes the data member RenderPass *
+    #      Qt3DRender::Render::RenderPassParameterData::pass
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render23RenderPassParameterData4pass',
+        self._addressOf(value),
+    )
+
+  @parameterInfo.SET
+  def _setParameterInfo(
+      self,
+      value: QList[Qt3DRender.Render.ParameterInfo],
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::ParameterInfoList
+    Qt3DRender::Render::RenderPassParameterData::parameterInfo'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DRender.Render.ParameterInfo](value)
+    if not isinstance(value, QList[Qt3DRender.Render.ParameterInfo]):
+      raise TypeException(
+          'parameterInfo', value, QList[Qt3DRender.Render.ParameterInfo])
+    #  writes the data member ParameterInfoList
+    #      Qt3DRender::Render::RenderPassParameterData::parameterInfo
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render23RenderPassParameterData13parameter'
+        'Info',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -103,9 +197,62 @@ class RenderPassParameterData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RenderPassParameterData:
+    """
+    Gives a new Qt3DRender::Render::RenderPassParameterData made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::RenderPassParameterData of its
+    own, which Python owns, holding what this one holds.
+    """
+    return RenderPassParameterData(self)
+
+  def __deepcopy__(self, memo: dict) -> RenderPassParameterData:
+    """As '__copy__': C++ copies a Qt3DRender::Render::RenderPassParameterData whole."""
+    return RenderPassParameterData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::RenderPassParameterData::RenderPassParameterData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderpassparameterdata.html
+    """
+    #  Qt3DRender::Render::RenderPassParameterData::RenderPassParameterData()
+    self._noteCreation(RenderPassParameterData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RenderPassParameterData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::RenderPassParameterData::RenderPassParameterData(
+    const Qt3DRender::Render::RenderPassParameterData &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-renderpassparameterdata.html
+
+    Parameters
+    ----------
+
+    other : RenderPassParameterData
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::RenderPassParameterData, which stays Python's own.
+    """
+    #  Qt3DRender::Render::RenderPassParameterData::
+    #      RenderPassParameterData(const
+    #      Qt3DRender::Render::RenderPassParameterData &other)
+    self._noteCreation(RenderPassParameterData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render23RenderPassParameterDataC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

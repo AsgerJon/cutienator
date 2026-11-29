@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QObjectPrivate
+from . import QObjectPrivate, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,7 +50,9 @@ class QFileSystemWatcherPrivate(QObjectPrivate):
 
   Every function of Qt's QFileSystemWatcherPrivate that has a ritual and that
   Python can call so far, 2 names in all: 'q_func', 'createNativeEngine'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFileSystemWatcherPrivate that Python can read are attributes, 4 in all:
+  'native', 'poller', 'files', 'directories'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -134,6 +138,15 @@ class QFileSystemWatcherPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFileSystemWatcherPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  native = Field()
+  poller = Field()
+  files = Field()
+  directories = Field()
 
   #  Virtual Variables
 
@@ -141,9 +154,135 @@ class QFileSystemWatcherPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @native.GET
+  def _getNative(self) -> Optional[QFileSystemWatcherEngine]:
+    """
+    Reads Qt's data member 'QFileSystemWatcherEngine *
+    QFileSystemWatcherPrivate::native'.
+    """
+    #  reads the data member QFileSystemWatcherEngine *
+    #      QFileSystemWatcherPrivate::native
+    address = self.uglySide.call(
+        'ritual_get_25QFileSystemWatcherPrivate6native',
+    )
+    from . import QFileSystemWatcherEngine
+    return QFileSystemWatcherEngine._cuteAt(address)
+
+  @poller.GET
+  def _getPoller(self) -> Optional[QFileSystemWatcherEngine]:
+    """
+    Reads Qt's data member 'QFileSystemWatcherEngine *
+    QFileSystemWatcherPrivate::poller'.
+    """
+    #  reads the data member QFileSystemWatcherEngine *
+    #      QFileSystemWatcherPrivate::poller
+    address = self.uglySide.call(
+        'ritual_get_25QFileSystemWatcherPrivate6poller',
+    )
+    from . import QFileSystemWatcherEngine
+    return QFileSystemWatcherEngine._cuteAt(address)
+
+  @files.GET
+  def _getFiles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QFileSystemWatcherPrivate::files' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QFileSystemWatcherPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QFileSystemWatcherPrivate::files
+    address = self.uglySide.call(
+        'ritual_get_25QFileSystemWatcherPrivate5files',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @directories.GET
+  def _getDirectories(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QFileSystemWatcherPrivate::directories' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QFileSystemWatcherPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QFileSystemWatcherPrivate::directories
+    address = self.uglySide.call(
+        'ritual_get_25QFileSystemWatcherPrivate11directories',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @native.SET
+  def _setNative(self, value: QFileSystemWatcherEngine) -> None:
+    """
+    Writes Qt's data member 'QFileSystemWatcherEngine *
+    QFileSystemWatcherPrivate::native'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFileSystemWatcherEngine
+    if not isinstance(value, (QFileSystemWatcherEngine, NoneType)):
+      raise TypeException(
+          'native', value, QFileSystemWatcherEngine, NoneType)
+    #  writes the data member QFileSystemWatcherEngine *
+    #      QFileSystemWatcherPrivate::native
+    self.uglySide.call(
+        'ritual_set_25QFileSystemWatcherPrivate6native',
+        self._addressOf(value),
+    )
+
+  @poller.SET
+  def _setPoller(self, value: QFileSystemWatcherEngine) -> None:
+    """
+    Writes Qt's data member 'QFileSystemWatcherEngine *
+    QFileSystemWatcherPrivate::poller'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFileSystemWatcherEngine
+    if not isinstance(value, (QFileSystemWatcherEngine, NoneType)):
+      raise TypeException(
+          'poller', value, QFileSystemWatcherEngine, NoneType)
+    #  writes the data member QFileSystemWatcherEngine *
+    #      QFileSystemWatcherPrivate::poller
+    self.uglySide.call(
+        'ritual_set_25QFileSystemWatcherPrivate6poller',
+        self._addressOf(value),
+    )
+
+  @files.SET
+  def _setFiles(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QFileSystemWatcherPrivate::files'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('files', value, QStringList)
+    #  writes the data member QStringList QFileSystemWatcherPrivate::files
+    self.uglySide.call(
+        'ritual_set_25QFileSystemWatcherPrivate5files', self._valueOf(value),
+    )
+
+  @directories.SET
+  def _setDirectories(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QFileSystemWatcherPrivate::directories'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('directories', value, QStringList)
+    #  writes the data member QStringList
+    #      QFileSystemWatcherPrivate::directories
+    self.uglySide.call(
+        'ritual_set_25QFileSystemWatcherPrivate11directories',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

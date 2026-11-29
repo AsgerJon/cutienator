@@ -63,3 +63,97 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QPathEdgeD1Ev(QPathEdge *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPathEdge::QPathEdge(const QPathEdge &other)
+extern "C" Q_DECL_EXPORT
+QPathEdge *ritual_ZN9QPathEdgeC1ERKS_(const QPathEdge *other) {
+  return new QPathEdge(*other);
+}
+
+//  reads the data member int QPathEdge::flag
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QPathEdge4flag(QPathEdge *self) {
+  return self->flag;
+}
+
+//  writes the data member int QPathEdge::flag
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge4flag(QPathEdge *self, int value) {
+  self->flag = value;
+}
+
+//  reads the data member int QPathEdge::windingA
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QPathEdge8windingA(QPathEdge *self) {
+  return self->windingA;
+}
+
+//  writes the data member int QPathEdge::windingA
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge8windingA(QPathEdge *self, int value) {
+  self->windingA = value;
+}
+
+//  reads the data member int QPathEdge::windingB
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QPathEdge8windingB(QPathEdge *self) {
+  return self->windingB;
+}
+
+//  writes the data member int QPathEdge::windingB
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge8windingB(QPathEdge *self, int value) {
+  self->windingB = value;
+}
+
+//  reads the data member int QPathEdge::first
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QPathEdge5first(QPathEdge *self) {
+  return self->first;
+}
+
+//  writes the data member int QPathEdge::first
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge5first(QPathEdge *self, int value) {
+  self->first = value;
+}
+
+//  reads the data member int QPathEdge::second
+extern "C" Q_DECL_EXPORT
+int ritual_get_9QPathEdge6second(QPathEdge *self) {
+  return self->second;
+}
+
+//  writes the data member int QPathEdge::second
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge6second(QPathEdge *self, int value) {
+  self->second = value;
+}
+
+//  reads the data member double QPathEdge::angle
+extern "C" Q_DECL_EXPORT
+double ritual_get_9QPathEdge5angle(QPathEdge *self) {
+  return self->angle;
+}
+
+//  writes the data member double QPathEdge::angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge5angle(QPathEdge *self, double value) {
+  self->angle = value;
+}
+
+//  reads the data member double QPathEdge::invAngle
+extern "C" Q_DECL_EXPORT
+double ritual_get_9QPathEdge8invAngle(QPathEdge *self) {
+  return self->invAngle;
+}
+
+//  writes the data member double QPathEdge::invAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QPathEdge8invAngle(QPathEdge *self, double value) {
+  self->invAngle = value;
+}

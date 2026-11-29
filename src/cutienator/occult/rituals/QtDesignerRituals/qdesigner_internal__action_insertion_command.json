@@ -10,6 +10,30 @@
     ],
     "ritual_ZN18qdesigner_internal22ActionInsertionCommand4initEP7QWidgetP7QActionS4_b": [
       "nothing", "address", "address", "address", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal22ActionInsertionCommand14m_parentWidget": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22ActionInsertionCommand14m_parentWidget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22ActionInsertionCommand8m_action": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22ActionInsertionCommand8m_action": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22ActionInsertionCommand14m_beforeAction": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal22ActionInsertionCommand14m_beforeAction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal22ActionInsertionCommand8m_update": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal22ActionInsertionCommand8m_update": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -329,3 +329,156 @@ void ritual_own_ZN32QQuickFolderBreadcrumbBarPrivate25itemImplicitHeightChangedE
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  QQuickFolderBreadcrumbBarPrivate::QQuickFolderBreadcrumbBarPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickFolderBreadcrumbBarPrivate *ritual_ZN32QQuickFolderBreadcrumbBarPrivateC1Ev() {
+  return new QQuickFolderBreadcrumbBarPrivate();
+}
+
+//  reads the data member QQuickDialog *
+//      QQuickFolderBreadcrumbBarPrivate::dialog
+extern "C" Q_DECL_EXPORT
+QQuickDialog *ritual_get_32QQuickFolderBreadcrumbBarPrivate6dialog(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->dialog;
+}
+
+//  writes the data member QQuickDialog *
+//      QQuickFolderBreadcrumbBarPrivate::dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate6dialog(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    QQuickDialog *value) {
+  self->dialog = value;
+}
+
+//  reads the data member QList<QString>
+//      QQuickFolderBreadcrumbBarPrivate::folderPaths
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_32QQuickFolderBreadcrumbBarPrivate11folderPaths(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return &self->folderPaths;
+}
+
+//  writes the data member QList<QString>
+//      QQuickFolderBreadcrumbBarPrivate::folderPaths
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate11folderPaths(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    const QList<QString> *value) {
+  self->folderPaths = *value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickFolderBreadcrumbBarPrivate::buttonDelegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_32QQuickFolderBreadcrumbBarPrivate14buttonDelegate(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->buttonDelegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickFolderBreadcrumbBarPrivate::buttonDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate14buttonDelegate(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    QQmlComponent *value) {
+  self->buttonDelegate = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickFolderBreadcrumbBarPrivate::separatorDelegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_32QQuickFolderBreadcrumbBarPrivate17separatorDelegate(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->separatorDelegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickFolderBreadcrumbBarPrivate::separatorDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate17separatorDelegate(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    QQmlComponent *value) {
+  self->separatorDelegate = value;
+}
+
+//  reads the data member int
+//      QQuickFolderBreadcrumbBarPrivate::editPathToggleShortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QQuickFolderBreadcrumbBarPrivate24editPathToggleShortcutId(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->editPathToggleShortcutId;
+}
+
+//  writes the data member int
+//      QQuickFolderBreadcrumbBarPrivate::editPathToggleShortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate24editPathToggleShortcutId(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    int value) {
+  self->editPathToggleShortcutId = value;
+}
+
+#if QT_CONFIG(shortcut)
+//  reads the data member int
+//      QQuickFolderBreadcrumbBarPrivate::goUpShortcutId
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QQuickFolderBreadcrumbBarPrivate14goUpShortcutId(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->goUpShortcutId;
+}
+#endif  // QT_CONFIG(shortcut)
+
+#if QT_CONFIG(shortcut)
+//  writes the data member int
+//      QQuickFolderBreadcrumbBarPrivate::goUpShortcutId
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate14goUpShortcutId(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    int value) {
+  self->goUpShortcutId = value;
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  reads the data member int
+//      QQuickFolderBreadcrumbBarPrivate::upButtonSpacing
+extern "C" Q_DECL_EXPORT
+int ritual_get_32QQuickFolderBreadcrumbBarPrivate15upButtonSpacing(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->upButtonSpacing;
+}
+
+//  writes the data member int
+//      QQuickFolderBreadcrumbBarPrivate::upButtonSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate15upButtonSpacing(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    int value) {
+  self->upButtonSpacing = value;
+}
+
+//  reads the data member bool QQuickFolderBreadcrumbBarPrivate::repopulating
+extern "C" Q_DECL_EXPORT
+bool ritual_get_32QQuickFolderBreadcrumbBarPrivate12repopulating(
+    QQuickFolderBreadcrumbBarPrivate *self) {
+  return self->repopulating;
+}
+
+//  writes the data member bool
+//      QQuickFolderBreadcrumbBarPrivate::repopulating
+extern "C" Q_DECL_EXPORT
+void ritual_set_32QQuickFolderBreadcrumbBarPrivate12repopulating(
+    QQuickFolderBreadcrumbBarPrivate *self,
+    bool value) {
+  self->repopulating = value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

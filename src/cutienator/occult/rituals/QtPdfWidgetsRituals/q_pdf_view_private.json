@@ -48,6 +48,72 @@
     ],
     "ritual_ZN15QPdfViewPrivate20updateDocumentLayoutEv": [
       "nothing", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate5q_ptr": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate5q_ptr": ["nothing", "address", "address"],
+    "ritual_get_15QPdfViewPrivate15m_pageNavigator": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate15m_pageNavigator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate14m_pageRenderer": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate14m_pageRenderer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate10m_pageMode": ["int", "address"],
+    "ritual_set_15QPdfViewPrivate10m_pageMode": ["nothing", "address", "int"],
+    "ritual_get_15QPdfViewPrivate10m_zoomMode": ["int", "address"],
+    "ritual_set_15QPdfViewPrivate10m_zoomMode": ["nothing", "address", "int"],
+    "ritual_get_15QPdfViewPrivate12m_zoomFactor": ["double", "address"],
+    "ritual_set_15QPdfViewPrivate12m_zoomFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_15QPdfViewPrivate26m_currentSearchResultIndex": [
+      "int", "address"
+    ],
+    "ritual_set_15QPdfViewPrivate26m_currentSearchResultIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPdfViewPrivate13m_pageSpacing": ["int", "address"],
+    "ritual_set_15QPdfViewPrivate13m_pageSpacing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPdfViewPrivate17m_documentMargins": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate17m_documentMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate20m_blockPageScrolling": ["bool", "address"],
+    "ritual_set_15QPdfViewPrivate20m_blockPageScrolling": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QPdfViewPrivate33m_documentStatusChangedConnection": [
+      "address", "address"
+    ],
+    "ritual_set_15QPdfViewPrivate33m_documentStatusChangedConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate10m_viewport": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate10m_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate11m_pageCache": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate11m_pageCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate16m_cachedPagesLRU": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate16m_cachedPagesLRU": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate16m_pageCacheLimit": ["int", "address"],
+    "ritual_set_15QPdfViewPrivate16m_pageCacheLimit": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QPdfViewPrivate16m_documentLayout": ["address", "address"],
+    "ritual_set_15QPdfViewPrivate16m_documentLayout": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QPdfViewPrivate18m_screenResolution": ["double", "address"],
+    "ritual_set_15QPdfViewPrivate18m_screenResolution": [
+      "nothing", "address", "double"
     ]
   }
 }

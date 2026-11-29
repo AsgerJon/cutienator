@@ -8,6 +8,8 @@
     "ritual_ZN24QQuickWindowRenderTarget5resetEP4QRhi6QFlagsINS_9ResetFlagEE": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZN24QQuickWindowRenderTargetD1Ev": ["nothing", "address"]
+    "ritual_ZN24QQuickWindowRenderTargetD1Ev": ["nothing", "address"],
+    "ritual_ZN24QQuickWindowRenderTargetC1Ev": ["address"],
+    "ritual_ZN24QQuickWindowRenderTargetC1ERKS_": ["address", "address"]
   }
 }

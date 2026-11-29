@@ -55,6 +55,18 @@
     ],
     "ritual_own_ZNK24QSGSoftwareRenderContext14maxTextureSizeEv": [
       "int", "address"
+    ],
+    "ritual_get_24QSGSoftwareRenderContext13m_initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_24QSGSoftwareRenderContext13m_initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QSGSoftwareRenderContext15m_activePainter": [
+      "address", "address"
+    ],
+    "ritual_set_24QSGSoftwareRenderContext15m_activePainter": [
+      "nothing", "address", "address"
     ]
   }
 }

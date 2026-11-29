@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -67,9 +69,14 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
   'setPendingCurrentIndex', 'propertyChangeReasonToString',
   'setCurrentIndex', 'setCount', 'setWrapBasedOnCount', 'setWrap',
   'effectiveFlickDeceleration', 'beginSetModel', 'endSetModel',
-  'itemChildAdded', 'itemChildRemoved', 'itemGeometryChanged'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'itemChildAdded', 'itemChildRemoved', 'itemGeometryChanged'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTumblerPrivate that Python can read are attributes, 16 in all:
+  'model', 'delegate', 'visibleItemCount', 'wrap', 'explicitWrap',
+  'flickDeceleration', 'modelBeingSet', 'currentIndexSetDuringModelChange',
+  'view', 'viewContentItem', 'viewContentItemType', 'currentIndex',
+  'pendingCurrentIndex', 'ignoreCurrentIndexChanges', 'count',
+  'ignoreSignals'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -225,12 +232,205 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTumblerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
+  delegate = Field()
+  visibleItemCount = Field()
+  wrap = Field()
+  explicitWrap = Field()
+  flickDeceleration = Field()
+  modelBeingSet = Field()
+  currentIndexSetDuringModelChange = Field()
+  view = Field()
+  viewContentItem = Field()
+  viewContentItemType = Field()
+  currentIndex = Field()
+  pendingCurrentIndex = Field()
+  ignoreCurrentIndexChanges = Field()
+  count = Field()
+  ignoreSignals = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickTumblerPrivate::model' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTumblerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QQuickTumblerPrivate::model
+    address = self.uglySide.call('ritual_get_20QQuickTumblerPrivate5model')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @delegate.GET
+  def _getDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickTumblerPrivate::delegate'.
+    """
+    #  reads the data member QQmlComponent * QQuickTumblerPrivate::delegate
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate8delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @visibleItemCount.GET
+  def _getVisibleItemCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTumblerPrivate::visibleItemCount'.
+    """
+    #  reads the data member int QQuickTumblerPrivate::visibleItemCount
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate16visibleItemCount',
+    )
+
+  @wrap.GET
+  def _getWrap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTumblerPrivate::wrap'.
+    """
+    #  reads the data member bool QQuickTumblerPrivate::wrap
+    return self.uglySide.call('ritual_get_20QQuickTumblerPrivate4wrap')
+
+  @explicitWrap.GET
+  def _getExplicitWrap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTumblerPrivate::explicitWrap'.
+    """
+    #  reads the data member bool QQuickTumblerPrivate::explicitWrap
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate12explicitWrap',
+    )
+
+  @flickDeceleration.GET
+  def _getFlickDeceleration(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTumblerPrivate::flickDeceleration'.
+    """
+    #  reads the data member qreal QQuickTumblerPrivate::flickDeceleration
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate17flickDeceleration',
+    )
+
+  @modelBeingSet.GET
+  def _getModelBeingSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTumblerPrivate::modelBeingSet'.
+    """
+    #  reads the data member bool QQuickTumblerPrivate::modelBeingSet
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate13modelBeingSet',
+    )
+
+  @currentIndexSetDuringModelChange.GET
+  def _getCurrentIndexSetDuringModelChange(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTumblerPrivate::currentIndexSetDuringModelChange'.
+    """
+    #  reads the data member bool
+    #      QQuickTumblerPrivate::currentIndexSetDuringModelChange
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate32currentIndexSetDuringModelChang'
+        'e',
+    )
+
+  @view.GET
+  def _getView(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickTumblerPrivate::view'.
+    """
+    #  reads the data member QQuickItem * QQuickTumblerPrivate::view
+    address = self.uglySide.call('ritual_get_20QQuickTumblerPrivate4view')
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @viewContentItem.GET
+  def _getViewContentItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickTumblerPrivate::viewContentItem'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickTumblerPrivate::viewContentItem
+    address = self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate15viewContentItem',
+    )
+    from ..QtQuick import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @viewContentItemType.GET
+  def _getViewContentItemType(self) -> ContentItemType:
+    """
+    Reads Qt's data member 'QQuickTumblerPrivate::ContentItemType
+    QQuickTumblerPrivate::viewContentItemType'.
+    """
+    #  reads the data member ContentItemType
+    #      QQuickTumblerPrivate::viewContentItemType
+    return QQuickTumblerPrivate.ContentItemType(self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate19viewContentItemType',
+    ))
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTumblerPrivate::currentIndex'.
+    """
+    #  reads the data member int QQuickTumblerPrivate::currentIndex
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate12currentIndex',
+    )
+
+  @pendingCurrentIndex.GET
+  def _getPendingCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTumblerPrivate::pendingCurrentIndex'.
+    """
+    #  reads the data member int QQuickTumblerPrivate::pendingCurrentIndex
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate19pendingCurrentIndex',
+    )
+
+  @ignoreCurrentIndexChanges.GET
+  def _getIgnoreCurrentIndexChanges(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickTumblerPrivate::ignoreCurrentIndexChanges'.
+    """
+    #  reads the data member bool
+    #      QQuickTumblerPrivate::ignoreCurrentIndexChanges
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate25ignoreCurrentIndexChanges',
+    )
+
+  @count.GET
+  def _getCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTumblerPrivate::count'.
+    """
+    #  reads the data member int QQuickTumblerPrivate::count
+    return self.uglySide.call('ritual_get_20QQuickTumblerPrivate5count')
+
+  @ignoreSignals.GET
+  def _getIgnoreSignals(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTumblerPrivate::ignoreSignals'.
+    """
+    #  reads the data member bool QQuickTumblerPrivate::ignoreSignals
+    return self.uglySide.call(
+        'ritual_get_20QQuickTumblerPrivate13ignoreSignals',
+    )
 
   def viewContentItemChildItems(self) -> QList[QQuickItem]:
     """
@@ -291,6 +491,228 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickTumblerPrivate::model'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('model', value, QVariant)
+    #  writes the data member QVariant QQuickTumblerPrivate::model
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate5model', self._valueOf(value),
+    )
+
+  @delegate.SET
+  def _setDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickTumblerPrivate::delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickTumblerPrivate::delegate
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate8delegate', self._addressOf(value),
+    )
+
+  @visibleItemCount.SET
+  def _setVisibleItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTumblerPrivate::visibleItemCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visibleItemCount', value, int)
+    #  writes the data member int QQuickTumblerPrivate::visibleItemCount
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate16visibleItemCount', value,
+    )
+
+  @wrap.SET
+  def _setWrap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTumblerPrivate::wrap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wrap', value, bool)
+    #  writes the data member bool QQuickTumblerPrivate::wrap
+    self.uglySide.call('ritual_set_20QQuickTumblerPrivate4wrap', value)
+
+  @explicitWrap.SET
+  def _setExplicitWrap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTumblerPrivate::explicitWrap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitWrap', value, bool)
+    #  writes the data member bool QQuickTumblerPrivate::explicitWrap
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate12explicitWrap', value,
+    )
+
+  @flickDeceleration.SET
+  def _setFlickDeceleration(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTumblerPrivate::flickDeceleration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('flickDeceleration', value, int, float)
+    #  writes the data member qreal QQuickTumblerPrivate::flickDeceleration
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate17flickDeceleration', value,
+    )
+
+  @modelBeingSet.SET
+  def _setModelBeingSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTumblerPrivate::modelBeingSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('modelBeingSet', value, bool)
+    #  writes the data member bool QQuickTumblerPrivate::modelBeingSet
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate13modelBeingSet', value,
+    )
+
+  @currentIndexSetDuringModelChange.SET
+  def _setCurrentIndexSetDuringModelChange(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTumblerPrivate::currentIndexSetDuringModelChange'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('currentIndexSetDuringModelChange', value, bool)
+    #  writes the data member bool
+    #      QQuickTumblerPrivate::currentIndexSetDuringModelChange
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate32currentIndexSetDuringModelChang'
+        'e',
+        value,
+    )
+
+  @view.SET
+  def _setView(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickTumblerPrivate::view'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('view', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickTumblerPrivate::view
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate4view', self._addressOf(value),
+    )
+
+  @viewContentItem.SET
+  def _setViewContentItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickTumblerPrivate::viewContentItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('viewContentItem', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickTumblerPrivate::viewContentItem
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate15viewContentItem',
+        self._addressOf(value),
+    )
+
+  @viewContentItemType.SET
+  def _setViewContentItemType(self, value: ContentItemType) -> None:
+    """
+    Writes Qt's data member 'QQuickTumblerPrivate::ContentItemType
+    QQuickTumblerPrivate::viewContentItemType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickTumblerPrivate.ContentItemType):
+      raise TypeException(
+          'viewContentItemType', value, QQuickTumblerPrivate.ContentItemType)
+    #  writes the data member ContentItemType
+    #      QQuickTumblerPrivate::viewContentItemType
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate19viewContentItemType',
+        value.value,
+    )
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTumblerPrivate::currentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int QQuickTumblerPrivate::currentIndex
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate12currentIndex', value,
+    )
+
+  @pendingCurrentIndex.SET
+  def _setPendingCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTumblerPrivate::pendingCurrentIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pendingCurrentIndex', value, int)
+    #  writes the data member int QQuickTumblerPrivate::pendingCurrentIndex
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate19pendingCurrentIndex', value,
+    )
+
+  @ignoreCurrentIndexChanges.SET
+  def _setIgnoreCurrentIndexChanges(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickTumblerPrivate::ignoreCurrentIndexChanges'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreCurrentIndexChanges', value, bool)
+    #  writes the data member bool
+    #      QQuickTumblerPrivate::ignoreCurrentIndexChanges
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate25ignoreCurrentIndexChanges',
+        value,
+    )
+
+  @count.SET
+  def _setCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTumblerPrivate::count'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('count', value, int)
+    #  writes the data member int QQuickTumblerPrivate::count
+    self.uglySide.call('ritual_set_20QQuickTumblerPrivate5count', value)
+
+  @ignoreSignals.SET
+  def _setIgnoreSignals(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTumblerPrivate::ignoreSignals'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignoreSignals', value, bool)
+    #  writes the data member bool QQuickTumblerPrivate::ignoreSignals
+    self.uglySide.call(
+        'ritual_set_20QQuickTumblerPrivate13ignoreSignals', value,
+    )
 
   @overload(int)
   def setPendingCurrentIndex(self, index: int) -> None:
@@ -415,6 +837,21 @@ class QQuickTumblerPrivate(QQuickControlPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTumblerPrivate::QQuickTumblerPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktumblerprivate.html#QQuickTumblerPrivate
+    """
+    #  QQuickTumblerPrivate::QQuickTumblerPrivate()
+    self._noteCreation(QQuickTumblerPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQuickTumblerPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

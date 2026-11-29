@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -35,7 +36,7 @@ class QQuickLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQuickLayoutStyleInfo that has a ritual and that
   Python can call so far, 3 names in all: 'spacing', 'windowMargin',
-  'hasChangedCore'. It can be made from Python, in 1 way; see '__init__'.
+  'hasChangedCore'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,6 +165,18 @@ class QQuickLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickLayoutStyleInfo:
+    """
+    Gives a new QQuickLayoutStyleInfo made by Qt's copy constructor: a C++
+    QQuickLayoutStyleInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickLayoutStyleInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickLayoutStyleInfo:
+    """As '__copy__': C++ copies a QQuickLayoutStyleInfo whole."""
+    return QQuickLayoutStyleInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +194,29 @@ class QQuickLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
     #  QQuickLayoutStyleInfo::QQuickLayoutStyleInfo()
     self._noteCreation(QQuickLayoutStyleInfo, lambda: Rituals.call(
         'ritual_ZN21QQuickLayoutStyleInfoC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickLayoutStyleInfo) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickLayoutStyleInfo::QQuickLayoutStyleInfo(const QQuickLayoutStyleInfo
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicklayoutstyleinfo.html#QQuickLayoutStyleInfo
+
+    Parameters
+    ----------
+
+    other : QQuickLayoutStyleInfo
+      Passed on as a value: Qt reads the C++ QQuickLayoutStyleInfo, which
+      stays Python's own.
+    """
+    #  QQuickLayoutStyleInfo::QQuickLayoutStyleInfo(const
+    #      QQuickLayoutStyleInfo &other)
+    self._noteCreation(QQuickLayoutStyleInfo, lambda: Rituals.call(
+        'ritual_ZN21QQuickLayoutStyleInfoC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

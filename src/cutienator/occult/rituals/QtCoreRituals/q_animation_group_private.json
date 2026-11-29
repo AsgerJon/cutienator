@@ -27,6 +27,10 @@
     ],
     "ritual_own_ZN22QAnimationGroupPrivate16animationRemovedExP18QAbstractAnimation": [
       "nothing", "address", "long long", "address"
+    ],
+    "ritual_get_22QAnimationGroupPrivate10animations": ["address", "address"],
+    "ritual_set_22QAnimationGroupPrivate10animations": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -315,6 +316,18 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextureDataUpdate:
+    """
+    Gives a new Qt3DRender::QTextureDataUpdate made by Qt's copy constructor:
+    a C++ Qt3DRender::QTextureDataUpdate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QTextureDataUpdate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextureDataUpdate:
+    """As '__copy__': C++ copies a Qt3DRender::QTextureDataUpdate whole."""
+    return QTextureDataUpdate(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QTextureDataUpdate) -> bool:
     """
@@ -476,3 +489,17 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
         "Qt's 'void Qt3DRender::QTextureDataUpdate::setData(const "
         "QTextureImageDataPtr &data)': names "
         "'Qt3DRender::QTextureImageDataPtr', which has no cute class yet.")
+
+
+#  Qt's 'QList<Qt3DRender::QTextureDataUpdate>': the list of
+#  Qt3DRender::QTextureDataUpdate, which 'QList[QTextureDataUpdate]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::QTextureDataUpdate.
+QList.createKind(
+    QTextureDataUpdate, 'value',
+    make='ritual_list_make_Qt3DRender__QTextureDataUpdate',
+    add='ritual_list_add_Qt3DRender__QTextureDataUpdate',
+    size='ritual_list_size_Qt3DRender__QTextureDataUpdate',
+    at='ritual_list_at_Qt3DRender__QTextureDataUpdate',
+    drop='ritual_list_drop_Qt3DRender__QTextureDataUpdate',
+)

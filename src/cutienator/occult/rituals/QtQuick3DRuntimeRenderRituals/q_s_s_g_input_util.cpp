@@ -54,3 +54,19 @@ void ritual_drop_QSSGInputUtil__QSharedPointer_QIODevice(
     QSharedPointer<QIODevice> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGInputUtil::QSSGInputUtil()
+extern "C" Q_DECL_EXPORT
+QSSGInputUtil *ritual_ZN13QSSGInputUtilC1Ev() {
+  return new QSSGInputUtil();
+}
+
+//  QSSGInputUtil::QSSGInputUtil(const QSSGInputUtil &other)
+extern "C" Q_DECL_EXPORT
+QSSGInputUtil *ritual_ZN13QSSGInputUtilC1ERKS_(const QSSGInputUtil *other) {
+  return new QSSGInputUtil(*other);
+}

@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QStringList
 from . import QtBluezPeripheralGattObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
@@ -47,6 +54,10 @@ class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
   and that Python can call so far, 4 names in all: 'metaObject',
   'StartNotify', 'StopNotify', 'valueUpdatedByRemote'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QtBluezPeripheralCharacteristic that Python can
+  read are attributes, 7 in all: 'm_adaptor', 'm_servicePath', 'm_notifying',
+  'm_value', 'm_flags', 'm_minimumValueLength', 'm_maximumValueLength'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +113,122 @@ class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezPeripheralCharacteristic, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_adaptor = Field()
+  m_servicePath = Field()
+  m_notifying = Field()
+  m_value = Field()
+  m_flags = Field()
+  m_minimumValueLength = Field()
+  m_maximumValueLength = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_adaptor.GET
+  def _getM_adaptor(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezGattCharacteristic1Adaptor]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *
+    QtBluezPeripheralCharacteristic::m_adaptor'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *
+    #      QtBluezPeripheralCharacteristic::m_adaptor
+    address = self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic9m_adaptor',
+    )
+    return QtBluetoothPrivate.OrgBluezGattCharacteristic1Adaptor._cuteAt(address)
+
+  @m_servicePath.GET
+  def _getM_servicePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtBluezPeripheralCharacteristic::m_servicePath'.
+    """
+    #  reads the data member QString
+    #      QtBluezPeripheralCharacteristic::m_servicePath
+    return self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic13m_servicePath',
+    )
+
+  @m_notifying.GET
+  def _getM_notifying(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QtBluezPeripheralCharacteristic::m_notifying'.
+    """
+    #  reads the data member bool
+    #      QtBluezPeripheralCharacteristic::m_notifying
+    return self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic11m_notifying',
+    )
+
+  @m_value.GET
+  def _getM_value(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QtBluezPeripheralCharacteristic::m_value' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtBluezPeripheralCharacteristic. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QtBluezPeripheralCharacteristic::m_value
+    address = self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic7m_value',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_flags.GET
+  def _getM_flags(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QtBluezPeripheralCharacteristic::m_flags' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QtBluezPeripheralCharacteristic. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QtBluezPeripheralCharacteristic::m_flags
+    address = self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic7m_flags',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_minimumValueLength.GET
+  def _getM_minimumValueLength(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtBluezPeripheralCharacteristic::m_minimumValueLength'.
+    """
+    #  reads the data member int
+    #      QtBluezPeripheralCharacteristic::m_minimumValueLength
+    return self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic20m_minimumValueLength',
+    )
+
+  @m_maximumValueLength.GET
+  def _getM_maximumValueLength(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtBluezPeripheralCharacteristic::m_maximumValueLength'.
+    """
+    #  reads the data member int
+    #      QtBluezPeripheralCharacteristic::m_maximumValueLength
+    return self.uglySide.call(
+        'ritual_get_31QtBluezPeripheralCharacteristic20m_maximumValueLength',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -134,6 +255,125 @@ class QtBluezPeripheralCharacteristic(QtBluezPeripheralGattObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_adaptor.SET
+  def _setM_adaptor(
+      self,
+      value: QtBluetoothPrivate.OrgBluezGattCharacteristic1Adaptor,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *
+    QtBluezPeripheralCharacteristic::m_adaptor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezGattCharacteristic1Adaptor, NoneType)):
+      raise TypeException(
+          'm_adaptor', value, QtBluetoothPrivate.OrgBluezGattCharacteristic1Adaptor, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgBluezGattCharacteristic1Adaptor *
+    #      QtBluezPeripheralCharacteristic::m_adaptor
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic9m_adaptor',
+        self._addressOf(value),
+    )
+
+  @m_servicePath.SET
+  def _setM_servicePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtBluezPeripheralCharacteristic::m_servicePath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_servicePath', value, str)
+    #  writes the data member QString
+    #      QtBluezPeripheralCharacteristic::m_servicePath
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic13m_servicePath', value,
+    )
+
+  @m_notifying.SET
+  def _setM_notifying(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QtBluezPeripheralCharacteristic::m_notifying'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_notifying', value, bool)
+    #  writes the data member bool
+    #      QtBluezPeripheralCharacteristic::m_notifying
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic11m_notifying', value,
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QtBluezPeripheralCharacteristic::m_value'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_value', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QtBluezPeripheralCharacteristic::m_value
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic7m_value',
+        self._valueOf(value),
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QtBluezPeripheralCharacteristic::m_flags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_flags', value, QStringList)
+    #  writes the data member QStringList
+    #      QtBluezPeripheralCharacteristic::m_flags
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic7m_flags',
+        self._valueOf(value),
+    )
+
+  @m_minimumValueLength.SET
+  def _setM_minimumValueLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtBluezPeripheralCharacteristic::m_minimumValueLength'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minimumValueLength', value, int)
+    #  writes the data member int
+    #      QtBluezPeripheralCharacteristic::m_minimumValueLength
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic20m_minimumValueLength',
+        value,
+    )
+
+  @m_maximumValueLength.SET
+  def _setM_maximumValueLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtBluezPeripheralCharacteristic::m_maximumValueLength'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maximumValueLength', value, int)
+    #  writes the data member int
+    #      QtBluezPeripheralCharacteristic::m_maximumValueLength
+    self.uglySide.call(
+        'ritual_set_31QtBluezPeripheralCharacteristic20m_maximumValueLength',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

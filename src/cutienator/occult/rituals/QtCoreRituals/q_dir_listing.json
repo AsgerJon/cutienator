@@ -26,6 +26,8 @@
     "ritual_ZN11QDirListing4nextENS_8DirEntryE": ["address", "address"],
     "ritual_drop_QDirListing__QDirListing_const_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_11QDirListing1d": ["address", "address"],
+    "ritual_set_11QDirListing1d": ["nothing", "address", "address"]
   }
 }

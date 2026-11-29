@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QPointF
@@ -42,8 +46,9 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QBezierEasing that has a ritual and that Python can
   call so far, 4 names in all: 'addCubicBezierSegment', 'valueForProgress',
-  'bezier', 'tForX'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'bezier', 'tForX'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QBezierEasing that Python can read are attributes,
+  1 in all: 'mBezier'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +92,30 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBezierEasing, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  mBezier = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mBezier.GET
+  def _getMBezier(self) -> QBezier:
+    """
+    Reads Qt's data member 'QBezier QBezierEasing::mBezier' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBezierEasing. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBezier QBezierEasing::mBezier
+    address = self.uglySide.call('ritual_get_13QBezierEasing7mBezier')
+    from ..QtGui import QBezier
+    return QBezier._cuteInside(address, self)
 
   @overload(float)
   def valueForProgress(self, progress: float) -> float:
@@ -150,6 +173,20 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mBezier.SET
+  def _setMBezier(self, value: QBezier) -> None:
+    """
+    Writes Qt's data member 'QBezier QBezierEasing::mBezier'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBezier
+    if not isinstance(value, QBezier):
+      raise TypeException('mBezier', value, QBezier)
+    #  writes the data member QBezier QBezierEasing::mBezier
+    self.uglySide.call(
+        'ritual_set_13QBezierEasing7mBezier', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -158,9 +195,53 @@ class QBezierEasing(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBezierEasing:
+    """
+    Gives a new QBezierEasing made by Qt's copy constructor: a C++
+    QBezierEasing of its own, which Python owns, holding what this one holds.
+    """
+    return QBezierEasing(self)
+
+  def __deepcopy__(self, memo: dict) -> QBezierEasing:
+    """As '__copy__': C++ copies a QBezierEasing whole."""
+    return QBezierEasing(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBezierEasing::QBezierEasing()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbeziereasing.html#QBezierEasing
+    """
+    #  QBezierEasing::QBezierEasing()
+    self._noteCreation(QBezierEasing, lambda: Rituals.call(
+        'ritual_ZN13QBezierEasingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBezierEasing) -> None:
+    """
+    Notes what was given, for Qt's 'QBezierEasing::QBezierEasing(const
+    QBezierEasing &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbeziereasing.html#QBezierEasing
+
+    Parameters
+    ----------
+
+    other : QBezierEasing
+      Passed on as a value: Qt reads the C++ QBezierEasing, which stays
+      Python's own.
+    """
+    #  QBezierEasing::QBezierEasing(const QBezierEasing &other)
+    self._noteCreation(QBezierEasing, lambda: Rituals.call(
+        'ritual_ZN13QBezierEasingC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

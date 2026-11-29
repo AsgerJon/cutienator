@@ -147,3 +147,41 @@ void ritual_own_ZN10Qt3DRender6Render24UpdateSkinningPaletteJob3runEv(
     Qt3DRender::Render::UpdateSkinningPaletteJob *self) {
   static_cast<OwnQt3DRender_Render_UpdateSkinningPaletteJob *>(self)->OwnQt3DRender_Render_UpdateSkinningPaletteJob::run();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::UpdateSkinningPaletteJob::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render24UpdateSkinningPaletteJob14m_nodeManagers(
+    Qt3DRender::Render::UpdateSkinningPaletteJob *self) {
+  return self->m_nodeManagers;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::UpdateSkinningPaletteJob::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render24UpdateSkinningPaletteJob14m_nodeManagers(
+    Qt3DRender::Render::UpdateSkinningPaletteJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManagers = value;
+}
+
+//  reads the data member Entity *
+//      Qt3DRender::Render::UpdateSkinningPaletteJob::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Entity *ritual_get_10Qt3DRender6Render24UpdateSkinningPaletteJob6m_root(
+    Qt3DRender::Render::UpdateSkinningPaletteJob *self) {
+  return self->m_root;
+}
+
+//  writes the data member Entity *
+//      Qt3DRender::Render::UpdateSkinningPaletteJob::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render24UpdateSkinningPaletteJob6m_root(
+    Qt3DRender::Render::UpdateSkinningPaletteJob *self,
+    Qt3DRender::Render::Entity *value) {
+  self->m_root = value;
+}

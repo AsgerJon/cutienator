@@ -90,8 +90,9 @@ class QWebSocketServer(QObject):
   - Qt's 'std::chrono::milliseconds QWebSocketServer::handshakeTimeout()
     const': gives a type Python has no way to take yet.
   - Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketServer::supportedVersions() const': gives a type Python has no
-    way to take yet.
+    QWebSocketServer::supportedVersions() const': gives a list of the enum
+    'QWebSocketProtocol::Version', which no class declares, so no class has
+    the rituals of its list.
 
   What has no ritual
   ------------------
@@ -1139,11 +1140,13 @@ class QWebSocketServer(QObject):
   def supportedVersions(*__, **_) -> Never:
     """
     Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketServer::supportedVersions() const': gives a type Python has no
-    way to take yet.
+    QWebSocketServer::supportedVersions() const': gives a list of the enum
+    'QWebSocketProtocol::Version', which no class declares, so no class has
+    the rituals of its list.
     """
     raise NotImplementedError(
         "'QWebSocketServer.supportedVersions' has no cute function yet. "
         "Qt's 'QList<QWebSocketProtocol::Version> "
-        "QWebSocketServer::supportedVersions() const': gives a type Python "
-        "has no way to take yet.")
+        "QWebSocketServer::supportedVersions() const': gives a list of the "
+        "enum 'QWebSocketProtocol::Version', which no class declares, so no "
+        "class has the rituals of its list.")

@@ -80,3 +80,39 @@ extern "C" Q_DECL_EXPORT
 QPainterPathStrokerPrivate *ritual_ZN26QPainterPathStrokerPrivateC1Ev() {
   return new QPainterPathStrokerPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<qfixed>
+//      QPainterPathStrokerPrivate::dashPattern
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_26QPainterPathStrokerPrivate11dashPattern(
+    QPainterPathStrokerPrivate *self) {
+  return &self->dashPattern;
+}
+
+//  writes the data member QList<qfixed>
+//      QPainterPathStrokerPrivate::dashPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPainterPathStrokerPrivate11dashPattern(
+    QPainterPathStrokerPrivate *self,
+    const QList<double> *value) {
+  self->dashPattern = *value;
+}
+
+//  reads the data member qreal QPainterPathStrokerPrivate::dashOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QPainterPathStrokerPrivate10dashOffset(
+    QPainterPathStrokerPrivate *self) {
+  return self->dashOffset;
+}
+
+//  writes the data member qreal QPainterPathStrokerPrivate::dashOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QPainterPathStrokerPrivate10dashOffset(
+    QPainterPathStrokerPrivate *self,
+    qreal value) {
+  self->dashOffset = value;
+}

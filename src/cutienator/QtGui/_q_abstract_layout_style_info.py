@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -34,7 +36,9 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
   Python can call so far, 7 names in all: 'combinedLayoutSpacing',
   'perItemSpacing', 'spacing', 'hasChangedCore', 'invalidate',
   'windowMargin', 'isWindow'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QAbstractLayoutStyleInfo that Python
+  can read are attributes, 3 in all: 'm_isWindow', 'm_hSpacingState',
+  'm_vSpacingState'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -128,12 +132,56 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstractLayoutStyleInfo, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_isWindow = Field()
+  m_hSpacingState = Field()
+  m_vSpacingState = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isWindow.GET
+  def _getM_isWindow(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractLayoutStyleInfo::m_isWindow'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractLayoutStyleInfo::m_isWindow
+    return self.uglySide.call(
+        'ritual_get_24QAbstractLayoutStyleInfo10m_isWindow',
+    )
+
+  @m_hSpacingState.GET
+  def _getM_hSpacingState(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractLayoutStyleInfo::m_hSpacingState'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractLayoutStyleInfo::m_hSpacingState
+    return self.uglySide.call(
+        'ritual_get_24QAbstractLayoutStyleInfo15m_hSpacingState',
+    )
+
+  @m_vSpacingState.GET
+  def _getM_vSpacingState(self) -> int:
+    """
+    Reads Qt's data member 'unsigned int
+    QAbstractLayoutStyleInfo::m_vSpacingState'.
+    """
+    #  reads the data member unsigned int
+    #      QAbstractLayoutStyleInfo::m_vSpacingState
+    return self.uglySide.call(
+        'ritual_get_24QAbstractLayoutStyleInfo15m_vSpacingState',
+    )
 
   @overload(
       QLayoutPolicy.ControlTypes, QLayoutPolicy.ControlTypes, Qt.Orientation,
@@ -291,6 +339,51 @@ class QAbstractLayoutStyleInfo(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_isWindow.SET
+  def _setM_isWindow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractLayoutStyleInfo::m_isWindow'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isWindow', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractLayoutStyleInfo::m_isWindow
+    self.uglySide.call(
+        'ritual_set_24QAbstractLayoutStyleInfo10m_isWindow', value,
+    )
+
+  @m_hSpacingState.SET
+  def _setM_hSpacingState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractLayoutStyleInfo::m_hSpacingState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_hSpacingState', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractLayoutStyleInfo::m_hSpacingState
+    self.uglySide.call(
+        'ritual_set_24QAbstractLayoutStyleInfo15m_hSpacingState', value,
+    )
+
+  @m_vSpacingState.SET
+  def _setM_vSpacingState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned int
+    QAbstractLayoutStyleInfo::m_vSpacingState'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vSpacingState', value, int)
+    #  writes the data member unsigned int
+    #      QAbstractLayoutStyleInfo::m_vSpacingState
+    self.uglySide.call(
+        'ritual_set_24QAbstractLayoutStyleInfo15m_vSpacingState', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

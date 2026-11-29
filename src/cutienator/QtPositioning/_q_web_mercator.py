@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -43,8 +44,8 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QWebMercator that has a ritual and that Python can
   call so far, 4 names in all: 'coordToMercator', 'mercatorToCoord',
-  'coordinateInterpolation', 'realmod'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'coordinateInterpolation', 'realmod'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -234,9 +235,53 @@ class QWebMercator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebMercator:
+    """
+    Gives a new QWebMercator made by Qt's copy constructor: a C++
+    QWebMercator of its own, which Python owns, holding what this one holds.
+    """
+    return QWebMercator(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebMercator:
+    """As '__copy__': C++ copies a QWebMercator whole."""
+    return QWebMercator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QWebMercator::QWebMercator()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebmercator.html#QWebMercator
+    """
+    #  QWebMercator::QWebMercator()
+    self._noteCreation(QWebMercator, lambda: Rituals.call(
+        'ritual_ZN12QWebMercatorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebMercator) -> None:
+    """
+    Notes what was given, for Qt's 'QWebMercator::QWebMercator(const
+    QWebMercator &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwebmercator.html#QWebMercator
+
+    Parameters
+    ----------
+
+    other : QWebMercator
+      Passed on as a value: Qt reads the C++ QWebMercator, which stays
+      Python's own.
+    """
+    #  QWebMercator::QWebMercator(const QWebMercator &other)
+    self._noteCreation(QWebMercator, lambda: Rituals.call(
+        'ritual_ZN12QWebMercatorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

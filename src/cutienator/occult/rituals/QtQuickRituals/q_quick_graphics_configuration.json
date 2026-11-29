@@ -73,6 +73,10 @@
     ],
     "ritual_Zls6QDebugRK27QQuickGraphicsConfiguration": [
       "address", "address", "address"
+    ],
+    "ritual_get_27QQuickGraphicsConfiguration1d": ["address", "address"],
+    "ritual_set_27QQuickGraphicsConfiguration1d": [
+      "nothing", "address", "address"
     ]
   }
 }

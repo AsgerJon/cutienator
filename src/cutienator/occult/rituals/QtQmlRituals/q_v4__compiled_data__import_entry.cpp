@@ -13,3 +13,36 @@ void ritual_ZN3QV412CompiledData11ImportEntryD1Ev(
     QV4::CompiledData::ImportEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::CompiledData::ImportEntry::ImportEntry()
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::ImportEntry *ritual_ZN3QV412CompiledData11ImportEntryC1Ev() {
+  return new QV4::CompiledData::ImportEntry();
+}
+
+//  QV4::CompiledData::ImportEntry::ImportEntry(const
+//      QV4::CompiledData::ImportEntry &other)
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::ImportEntry *ritual_ZN3QV412CompiledData11ImportEntryC1ERKS1_(
+    const QV4::CompiledData::ImportEntry *other) {
+  return new QV4::CompiledData::ImportEntry(*other);
+}
+
+//  reads the data member Location QV4::CompiledData::ImportEntry::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_3QV412CompiledData11ImportEntry8location(
+    QV4::CompiledData::ImportEntry *self) {
+  return &self->location;
+}
+
+//  writes the data member Location QV4::CompiledData::ImportEntry::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV412CompiledData11ImportEntry8location(
+    QV4::CompiledData::ImportEntry *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}

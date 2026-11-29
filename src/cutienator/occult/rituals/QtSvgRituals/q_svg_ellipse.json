@@ -30,6 +30,8 @@
     "ritual_own_ZNK11QSvgEllipse18separateFillStrokeEPK8QPainterRK15QSvgExtraStates": [
       "bool", "address", "address", "address"
     ],
-    "ritual_own_ZNK11QSvgEllipse4typeEv": ["int", "address"]
+    "ritual_own_ZNK11QSvgEllipse4typeEv": ["int", "address"],
+    "ritual_get_11QSvgEllipse8m_bounds": ["address", "address"],
+    "ritual_set_11QSvgEllipse8m_bounds": ["nothing", "address", "address"]
   }
 }

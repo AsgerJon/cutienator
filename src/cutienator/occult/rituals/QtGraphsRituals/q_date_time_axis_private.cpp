@@ -365,3 +365,159 @@ qreal ritual_own_ZN20QDateTimeAxisPrivate3maxEv(QDateTimeAxisPrivate *self) {
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+#include <QtCore/qtimezone.h>
+#include <QtCore/qstring.h>
+
+//  reads the data member qreal QDateTimeAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QDateTimeAxisPrivate5m_min(QDateTimeAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member qreal QDateTimeAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate5m_min(
+    QDateTimeAxisPrivate *self,
+    qreal value) {
+  self->m_min = value;
+}
+
+//  reads the data member qreal QDateTimeAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QDateTimeAxisPrivate5m_max(QDateTimeAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member qreal QDateTimeAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate5m_max(
+    QDateTimeAxisPrivate *self,
+    qreal value) {
+  self->m_max = value;
+}
+
+//  reads the data member QTimeZone QDateTimeAxisPrivate::m_timeZone
+extern "C" Q_DECL_EXPORT
+QTimeZone *ritual_get_20QDateTimeAxisPrivate10m_timeZone(
+    QDateTimeAxisPrivate *self) {
+  return &self->m_timeZone;
+}
+
+//  writes the data member QTimeZone QDateTimeAxisPrivate::m_timeZone
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate10m_timeZone(
+    QDateTimeAxisPrivate *self,
+    const QTimeZone *value) {
+  self->m_timeZone = *value;
+}
+
+//  reads the data member qsizetype QDateTimeAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QDateTimeAxisPrivate11m_tickCount(
+    QDateTimeAxisPrivate *self) {
+  return self->m_tickCount;
+}
+
+//  writes the data member qsizetype QDateTimeAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate11m_tickCount(
+    QDateTimeAxisPrivate *self,
+    qsizetype value) {
+  self->m_tickCount = value;
+}
+
+//  reads the data member qsizetype QDateTimeAxisPrivate::m_subTickCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QDateTimeAxisPrivate14m_subTickCount(
+    QDateTimeAxisPrivate *self) {
+  return self->m_subTickCount;
+}
+
+//  writes the data member qsizetype QDateTimeAxisPrivate::m_subTickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate14m_subTickCount(
+    QDateTimeAxisPrivate *self,
+    qsizetype value) {
+  self->m_subTickCount = value;
+}
+
+//  reads the data member QString QDateTimeAxisPrivate::m_format
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QDateTimeAxisPrivate8m_format(
+    QDateTimeAxisPrivate *self) {
+  return new QString(self->m_format);
+}
+
+//  writes the data member QString QDateTimeAxisPrivate::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate8m_format(
+    QDateTimeAxisPrivate *self,
+    const QString *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member qreal QDateTimeAxisPrivate::m_zoom
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QDateTimeAxisPrivate6m_zoom(QDateTimeAxisPrivate *self) {
+  return self->m_zoom;
+}
+
+//  writes the data member qreal QDateTimeAxisPrivate::m_zoom
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate6m_zoom(
+    QDateTimeAxisPrivate *self,
+    qreal value) {
+  self->m_zoom = value;
+}
+
+//  reads the data member qreal QDateTimeAxisPrivate::m_pan
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QDateTimeAxisPrivate5m_pan(QDateTimeAxisPrivate *self) {
+  return self->m_pan;
+}
+
+//  writes the data member qreal QDateTimeAxisPrivate::m_pan
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate5m_pan(
+    QDateTimeAxisPrivate *self,
+    qreal value) {
+  self->m_pan = value;
+}
+
+//  reads the data member qreal QDateTimeAxisPrivate::m_visualMin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QDateTimeAxisPrivate11m_visualMin(
+    QDateTimeAxisPrivate *self) {
+  return self->m_visualMin;
+}
+
+//  writes the data member qreal QDateTimeAxisPrivate::m_visualMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate11m_visualMin(
+    QDateTimeAxisPrivate *self,
+    qreal value) {
+  self->m_visualMin = value;
+}
+
+//  reads the data member qreal QDateTimeAxisPrivate::m_visualMax
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QDateTimeAxisPrivate11m_visualMax(
+    QDateTimeAxisPrivate *self) {
+  return self->m_visualMax;
+}
+
+//  writes the data member qreal QDateTimeAxisPrivate::m_visualMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QDateTimeAxisPrivate11m_visualMax(
+    QDateTimeAxisPrivate *self,
+    qreal value) {
+  self->m_visualMax = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

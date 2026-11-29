@@ -15,9 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class Instruction(CuteMixin, metaclass=MetaCute):
@@ -33,9 +36,8 @@ class Instruction(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QScxmlExecutableContent::Instruction yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QScxmlExecutableContent::Instruction yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,9 +125,61 @@ class Instruction(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Instruction:
+    """
+    Gives a new QScxmlExecutableContent::Instruction made by Qt's copy
+    constructor: a C++ QScxmlExecutableContent::Instruction of its own, which
+    Python owns, holding what this one holds.
+    """
+    return Instruction(self)
+
+  def __deepcopy__(self, memo: dict) -> Instruction:
+    """As '__copy__': C++ copies a QScxmlExecutableContent::Instruction whole."""
+    return Instruction(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::Instruction::Instruction()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-instruction.html
+    """
+    #  QScxmlExecutableContent::Instruction::Instruction()
+    self._noteCreation(Instruction, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent11InstructionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Instruction) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlExecutableContent::Instruction::Instruction(const
+    QScxmlExecutableContent::Instruction &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlexecutablecontent-instruction.html
+
+    Parameters
+    ----------
+
+    other : Instruction
+      Passed on as a value: Qt reads the C++
+      QScxmlExecutableContent::Instruction, which stays Python's own.
+    """
+    #  QScxmlExecutableContent::Instruction::Instruction(const
+    #      QScxmlExecutableContent::Instruction &other)
+    self._noteCreation(Instruction, lambda: Rituals.call(
+        'ritual_ZN23QScxmlExecutableContent11InstructionC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

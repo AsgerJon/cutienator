@@ -793,3 +793,30 @@ bool ritual_take_QStatusNotifierItemAdaptor(
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(systemtrayicon)
+
+//  reads the data member QDBusTrayIcon *
+//      QStatusNotifierItemAdaptor::m_trayIcon
+extern "C" Q_DECL_EXPORT
+QDBusTrayIcon *ritual_get_26QStatusNotifierItemAdaptor10m_trayIcon(
+    QStatusNotifierItemAdaptor *self) {
+  return self->m_trayIcon;
+}
+
+//  writes the data member QDBusTrayIcon *
+//      QStatusNotifierItemAdaptor::m_trayIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QStatusNotifierItemAdaptor10m_trayIcon(
+    QStatusNotifierItemAdaptor *self,
+    QDBusTrayIcon *value) {
+  self->m_trayIcon = value;
+}
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

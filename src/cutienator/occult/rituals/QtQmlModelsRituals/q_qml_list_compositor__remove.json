@@ -9,6 +9,7 @@
     "ritual_ZN18QQmlListCompositor6RemoveC1ERKNS_8iteratorEiji": [
       "address", "address", "int", "unsigned int", "int"
     ],
-    "ritual_ZN18QQmlListCompositor6RemoveD1Ev": ["nothing", "address"]
+    "ritual_ZN18QQmlListCompositor6RemoveD1Ev": ["nothing", "address"],
+    "ritual_ZN18QQmlListCompositor6RemoveC1ERKS0_": ["address", "address"]
   }
 }

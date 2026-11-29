@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +50,9 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QScopedScopeLevelCounter yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QScopedScopeLevelCounter that Python can read are attributes, 1 in all:
+  'threadData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,6 +103,12 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScopedScopeLevelCounter, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  threadData = Field()
 
   #  Virtual Variables
 
@@ -105,9 +116,40 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @threadData.GET
+  def _getThreadData(self) -> Optional[QThreadData]:
+    """
+    Reads Qt's data member 'QThreadData *
+    QScopedScopeLevelCounter::threadData'.
+    """
+    #  reads the data member QThreadData *
+    #      QScopedScopeLevelCounter::threadData
+    address = self.uglySide.call(
+        'ritual_get_24QScopedScopeLevelCounter10threadData',
+    )
+    from . import QThreadData
+    return QThreadData._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @threadData.SET
+  def _setThreadData(self, value: QThreadData) -> None:
+    """
+    Writes Qt's data member 'QThreadData *
+    QScopedScopeLevelCounter::threadData'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QThreadData
+    if not isinstance(value, (QThreadData, NoneType)):
+      raise TypeException('threadData', value, QThreadData, NoneType)
+    #  writes the data member QThreadData *
+    #      QScopedScopeLevelCounter::threadData
+    self.uglySide.call(
+        'ritual_set_24QScopedScopeLevelCounter10threadData',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,6 +158,18 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QScopedScopeLevelCounter:
+    """
+    Gives a new QScopedScopeLevelCounter made by Qt's copy constructor: a C++
+    QScopedScopeLevelCounter of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QScopedScopeLevelCounter(self)
+
+  def __deepcopy__(self, memo: dict) -> QScopedScopeLevelCounter:
+    """As '__copy__': C++ copies a QScopedScopeLevelCounter whole."""
+    return QScopedScopeLevelCounter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +198,29 @@ class QScopedScopeLevelCounter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QScopedScopeLevelCounter, lambda: Rituals.call(
         'ritual_ZN24QScopedScopeLevelCounterC1EP11QThreadData',
         self._addressOf(threadData),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QScopedScopeLevelCounter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScopedScopeLevelCounter::QScopedScopeLevelCounter(const
+    QScopedScopeLevelCounter &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscopedscopelevelcounter.html
+
+    Parameters
+    ----------
+
+    other : QScopedScopeLevelCounter
+      Passed on as a value: Qt reads the C++ QScopedScopeLevelCounter, which
+      stays Python's own.
+    """
+    #  QScopedScopeLevelCounter::QScopedScopeLevelCounter(const
+    #      QScopedScopeLevelCounter &other)
+    self._noteCreation(QScopedScopeLevelCounter, lambda: Rituals.call(
+        'ritual_ZN24QScopedScopeLevelCounterC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

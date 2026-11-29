@@ -13,3 +13,21 @@ void ritual_ZN14QObjectPrivate14ConnectionListD1Ev(
     QObjectPrivate::ConnectionList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QObjectPrivate::ConnectionList::ConnectionList()
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::ConnectionList *ritual_ZN14QObjectPrivate14ConnectionListC1Ev() {
+  return new QObjectPrivate::ConnectionList();
+}
+
+//  QObjectPrivate::ConnectionList::ConnectionList(const
+//      QObjectPrivate::ConnectionList &other)
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::ConnectionList *ritual_ZN14QObjectPrivate14ConnectionListC1ERKS0_(
+    const QObjectPrivate::ConnectionList *other) {
+  return new QObjectPrivate::ConnectionList(*other);
+}

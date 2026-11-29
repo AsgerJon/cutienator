@@ -101,6 +101,108 @@
     "ritual_ZNK24QNetworkReplyImplPrivate6q_funcEv": ["address", "address"],
     "ritual_take_QNetworkReplyImplPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate7backend": ["address", "address"],
+    "ritual_set_24QNetworkReplyImplPrivate7backend": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate12outgoingData": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate12outgoingData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate10copyDevice": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate10copyDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate12cacheEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate12cacheEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate15cacheSaveDevice": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate15cacheSaveDevice": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate26notificationHandlingPaused": [
+      "bool", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate26notificationHandlingPaused": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate24urlForLastAuthentication": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate24urlForLastAuthentication": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate23lastProxyAuthentication": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate23lastProxyAuthentication": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate9proxyList": ["address", "address"],
+    "ritual_set_24QNetworkReplyImplPrivate9proxyList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate15bytesDownloaded": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate15bytesDownloaded": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate13bytesUploaded": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate13bytesUploaded": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate16httpReasonPhrase": [
+      "text", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate16httpReasonPhrase": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate14httpStatusCode": [
+      "int", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate14httpStatusCode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate5state": ["int", "address"],
+    "ritual_set_24QNetworkReplyImplPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate26downloadBufferReadPosition": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate26downloadBufferReadPosition": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate25downloadBufferCurrentSize": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate25downloadBufferCurrentSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate25downloadBufferMaximumSize": [
+      "long long", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate25downloadBufferMaximumSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_24QNetworkReplyImplPrivate14downloadBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_24QNetworkReplyImplPrivate14downloadBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

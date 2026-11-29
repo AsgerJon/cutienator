@@ -36,3 +36,36 @@ QObject * ritual_ZN20QJSListForOfIterator4nextI16QQmlListPropertyI7QObjectEPS2_E
     const CuteQJSListOfObject *list) {
   return self->next<QQmlListProperty<QObject>, QObject *>(*list);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QJSListForOfIterator::QJSListForOfIterator()
+extern "C" Q_DECL_EXPORT
+QJSListForOfIterator *ritual_ZN20QJSListForOfIteratorC1Ev() {
+  return new QJSListForOfIterator();
+}
+
+//  QJSListForOfIterator::QJSListForOfIterator(const QJSListForOfIterator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QJSListForOfIterator *ritual_ZN20QJSListForOfIteratorC1ERKS_(
+    const QJSListForOfIterator *other) {
+  return new QJSListForOfIterator(*other);
+}
+
+//  reads the data member qsizetype QJSListForOfIterator::m_index
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QJSListForOfIterator7m_index(
+    QJSListForOfIterator *self) {
+  return self->m_index;
+}
+
+//  writes the data member qsizetype QJSListForOfIterator::m_index
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QJSListForOfIterator7m_index(
+    QJSListForOfIterator *self,
+    qsizetype value) {
+  self->m_index = value;
+}

@@ -11,6 +11,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,7 +42,9 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPlatformSurface that has a ritual and that Python
   can call so far, 3 names in all: 'format', 'surface', 'screen'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPlatformSurface that Python can read are attributes, 1 in all:
+  'm_surface'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +109,28 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformSurface, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_surface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surface.GET
+  def _getM_surface(self) -> Optional[QSurface]:
+    """
+    Reads Qt's data member 'QSurface * QPlatformSurface::m_surface'.
+    """
+    #  reads the data member QSurface * QPlatformSurface::m_surface
+    address = self.uglySide.call('ritual_get_16QPlatformSurface9m_surface')
+    from . import QSurface
+    return QSurface._cuteAt(address)
 
   def format(self) -> QSurfaceFormat:
     """
@@ -168,6 +188,21 @@ class QPlatformSurface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_surface.SET
+  def _setM_surface(self, value: QSurface) -> None:
+    """
+    Writes Qt's data member 'QSurface * QPlatformSurface::m_surface'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSurface
+    if not isinstance(value, (QSurface, NoneType)):
+      raise TypeException('m_surface', value, QSurface, NoneType)
+    #  writes the data member QSurface * QPlatformSurface::m_surface
+    self.uglySide.call(
+        'ritual_set_16QPlatformSurface9m_surface',
+        self._addressOf(value, 'QSurface'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

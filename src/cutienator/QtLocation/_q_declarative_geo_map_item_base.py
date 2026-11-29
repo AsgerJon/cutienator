@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick import QQuickItem
 from . import QLocation, QGeoMap
 
@@ -72,7 +75,11 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   'referenceSurfaceChanged', 'lodThresholdChanged', 'afterChildrenChanged',
   'afterViewportChanged', 'polishAndUpdate', 'zoomLevelOpacity',
   'isPolishScheduled', 'baseCameraDataChanged', 'visibleAreaChanged'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoMapItemBase that Python can read are attributes, 8 in all:
+  'm_itemType', 'quickMap_', 'lastMapSize_', 'lastCameraData_',
+  'parentGroup_', 'm_autoFadeIn', 'm_referenceSurface', 'm_lodThreshold'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -236,12 +243,128 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapItemBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_itemType = Field()
+  quickMap_ = Field()
+  lastMapSize_ = Field()
+  lastCameraData_ = Field()
+  parentGroup_ = Field()
+  m_autoFadeIn = Field()
+  m_referenceSurface = Field()
+  m_lodThreshold = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemType.GET
+  def _getM_itemType(self) -> QGeoMap.ItemType:
+    """
+    Reads Qt's data member 'QGeoMap::ItemType
+    QDeclarativeGeoMapItemBase::m_itemType'.
+    """
+    #  reads the data member QGeoMap::ItemType
+    #      QDeclarativeGeoMapItemBase::m_itemType
+    return QGeoMap.ItemType(self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase10m_itemType',
+    ))
+
+  @quickMap_.GET
+  def _getQuickMap_(self) -> Optional[QDeclarativeGeoMap]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMap *
+    QDeclarativeGeoMapItemBase::quickMap_'.
+    """
+    #  reads the data member QDeclarativeGeoMap *
+    #      QDeclarativeGeoMapItemBase::quickMap_
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase9quickMap_',
+    )
+    from . import QDeclarativeGeoMap
+    return QDeclarativeGeoMap._cuteAt(address)
+
+  @lastMapSize_.GET
+  def _getLastMapSize_(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QDeclarativeGeoMapItemBase::lastMapSize_'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoMapItemBase. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSizeF QDeclarativeGeoMapItemBase::lastMapSize_
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase12lastMapSize_',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @lastCameraData_.GET
+  def _getLastCameraData_(self) -> QGeoCameraData:
+    """
+    Reads Qt's data member 'QGeoCameraData
+    QDeclarativeGeoMapItemBase::lastCameraData_' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeGeoMapItemBase. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCameraData
+    #      QDeclarativeGeoMapItemBase::lastCameraData_
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase15lastCameraData_',
+    )
+    from . import QGeoCameraData
+    return QGeoCameraData._cuteInside(address, self)
+
+  @parentGroup_.GET
+  def _getParentGroup_(self) -> Optional[QDeclarativeGeoMapItemGroup]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMapItemGroup *
+    QDeclarativeGeoMapItemBase::parentGroup_'.
+    """
+    #  reads the data member QDeclarativeGeoMapItemGroup *
+    #      QDeclarativeGeoMapItemBase::parentGroup_
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase12parentGroup_',
+    )
+    from . import QDeclarativeGeoMapItemGroup
+    return QDeclarativeGeoMapItemGroup._cuteAt(address)
+
+  @m_autoFadeIn.GET
+  def _getM_autoFadeIn(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMapItemBase::m_autoFadeIn'.
+    """
+    #  reads the data member bool QDeclarativeGeoMapItemBase::m_autoFadeIn
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase12m_autoFadeIn',
+    )
+
+  @m_referenceSurface.GET
+  def _getM_referenceSurface(self) -> QLocation.ReferenceSurface:
+    """
+    Reads Qt's data member 'QLocation::ReferenceSurface
+    QDeclarativeGeoMapItemBase::m_referenceSurface'.
+    """
+    #  reads the data member QLocation::ReferenceSurface
+    #      QDeclarativeGeoMapItemBase::m_referenceSurface
+    return QLocation.ReferenceSurface(self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase18m_referenceSurface',
+    ))
+
+  @m_lodThreshold.GET
+  def _getM_lodThreshold(self) -> int:
+    """
+    Reads Qt's data member 'int QDeclarativeGeoMapItemBase::m_lodThreshold'.
+    """
+    #  reads the data member int QDeclarativeGeoMapItemBase::m_lodThreshold
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemBase14m_lodThreshold',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -454,6 +577,135 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemType.SET
+  def _setM_itemType(self, value: QGeoMap.ItemType) -> None:
+    """
+    Writes Qt's data member 'QGeoMap::ItemType
+    QDeclarativeGeoMapItemBase::m_itemType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoMap.ItemType):
+      raise TypeException('m_itemType', value, QGeoMap.ItemType)
+    #  writes the data member QGeoMap::ItemType
+    #      QDeclarativeGeoMapItemBase::m_itemType
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase10m_itemType', value.value,
+    )
+
+  @quickMap_.SET
+  def _setQuickMap_(self, value: QDeclarativeGeoMap) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMap *
+    QDeclarativeGeoMapItemBase::quickMap_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMap
+    if not isinstance(value, (QDeclarativeGeoMap, NoneType)):
+      raise TypeException('quickMap_', value, QDeclarativeGeoMap, NoneType)
+    #  writes the data member QDeclarativeGeoMap *
+    #      QDeclarativeGeoMapItemBase::quickMap_
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase9quickMap_',
+        self._addressOf(value),
+    )
+
+  @lastMapSize_.SET
+  def _setLastMapSize_(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    QDeclarativeGeoMapItemBase::lastMapSize_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('lastMapSize_', value, QSizeF)
+    #  writes the data member QSizeF QDeclarativeGeoMapItemBase::lastMapSize_
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase12lastMapSize_',
+        self._valueOf(value),
+    )
+
+  @lastCameraData_.SET
+  def _setLastCameraData_(self, value: QGeoCameraData) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraData
+    QDeclarativeGeoMapItemBase::lastCameraData_'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGeoCameraData
+    if not isinstance(value, QGeoCameraData):
+      raise TypeException('lastCameraData_', value, QGeoCameraData)
+    #  writes the data member QGeoCameraData
+    #      QDeclarativeGeoMapItemBase::lastCameraData_
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase15lastCameraData_',
+        self._valueOf(value),
+    )
+
+  @parentGroup_.SET
+  def _setParentGroup_(self, value: QDeclarativeGeoMapItemGroup) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMapItemGroup *
+    QDeclarativeGeoMapItemBase::parentGroup_'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMapItemGroup
+    if not isinstance(value, (QDeclarativeGeoMapItemGroup, NoneType)):
+      raise TypeException(
+          'parentGroup_', value, QDeclarativeGeoMapItemGroup, NoneType)
+    #  writes the data member QDeclarativeGeoMapItemGroup *
+    #      QDeclarativeGeoMapItemBase::parentGroup_
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase12parentGroup_',
+        self._addressOf(value),
+    )
+
+  @m_autoFadeIn.SET
+  def _setM_autoFadeIn(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMapItemBase::m_autoFadeIn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoFadeIn', value, bool)
+    #  writes the data member bool QDeclarativeGeoMapItemBase::m_autoFadeIn
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase12m_autoFadeIn', value,
+    )
+
+  @m_referenceSurface.SET
+  def _setM_referenceSurface(
+      self,
+      value: QLocation.ReferenceSurface,
+  ) -> None:
+    """
+    Writes Qt's data member 'QLocation::ReferenceSurface
+    QDeclarativeGeoMapItemBase::m_referenceSurface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QLocation.ReferenceSurface):
+      raise TypeException(
+          'm_referenceSurface', value, QLocation.ReferenceSurface)
+    #  writes the data member QLocation::ReferenceSurface
+    #      QDeclarativeGeoMapItemBase::m_referenceSurface
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase18m_referenceSurface',
+        value.value,
+    )
+
+  @m_lodThreshold.SET
+  def _setM_lodThreshold(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QDeclarativeGeoMapItemBase::m_lodThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lodThreshold', value, int)
+    #  writes the data member int QDeclarativeGeoMapItemBase::m_lodThreshold
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemBase14m_lodThreshold', value,
+    )
 
   @overload(QDeclarativeGeoMap, QGeoMap)
   @overload(QDeclarativeGeoMap, NoneType)
@@ -992,3 +1244,17 @@ class QDeclarativeGeoMapItemBase(QQuickItem):
         "'QDeclarativeGeoMapItemBase.quickChildren' has no cute function "
         "yet. Qt's 'QDeclarativeGeoMapItemBase::quickChildren': a template: "
         "a pattern and no single function.")
+
+
+#  Qt's 'QList<QDeclarativeGeoMapItemBase *>': the list of
+#  QDeclarativeGeoMapItemBase, which 'QList[QDeclarativeGeoMapItemBase]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QDeclarativeGeoMapItemBase.
+QList.createKind(
+    QDeclarativeGeoMapItemBase, 'address',
+    make='ritual_list_make_QDeclarativeGeoMapItemBase_ptr',
+    add='ritual_list_add_QDeclarativeGeoMapItemBase_ptr',
+    size='ritual_list_size_QDeclarativeGeoMapItemBase_ptr',
+    at='ritual_list_at_QDeclarativeGeoMapItemBase_ptr',
+    drop='ritual_list_drop_QDeclarativeGeoMapItemBase_ptr',
+)

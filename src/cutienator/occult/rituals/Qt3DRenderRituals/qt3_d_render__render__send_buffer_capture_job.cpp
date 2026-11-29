@@ -102,3 +102,24 @@ bool ritual_take_Qt3DRender_Render_SendBufferCaptureJob(
     void *call) {
   return static_cast<CuteQt3DRender_Render_SendBufferCaptureJob *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::SendBufferCaptureJob::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render20SendBufferCaptureJob14m_nodeManagers(
+    Qt3DRender::Render::SendBufferCaptureJob *self) {
+  return self->m_nodeManagers;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::SendBufferCaptureJob::m_nodeManagers
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render20SendBufferCaptureJob14m_nodeManagers(
+    Qt3DRender::Render::SendBufferCaptureJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_nodeManagers = value;
+}

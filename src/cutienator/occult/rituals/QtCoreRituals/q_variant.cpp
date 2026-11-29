@@ -1406,3 +1406,19 @@ extern "C" Q_DECL_EXPORT
 QString * ritual_ZN8QVariant4viewI7QStringEET_v(QVariant *self) {
   return new QString(self->view<QString>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Private QVariant::d
+extern "C" Q_DECL_EXPORT
+QVariant::Private *ritual_get_8QVariant1d(QVariant *self) {
+  return &self->d;
+}
+
+//  writes the data member Private QVariant::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QVariant1d(QVariant *self, const QVariant::Private *value) {
+  self->d = *value;
+}

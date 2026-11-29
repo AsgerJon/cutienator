@@ -15,7 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
+from . import Qt3DRender
 
 
 class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +39,11 @@ class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QLevelOfDetailData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DRender::QLevelOfDetailData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QLevelOfDetailData that Python can read are attributes, 5 in
+  all: 'camera', 'currentIndex', 'thresholdType', 'thresholds',
+  'volumeOverride'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +88,16 @@ class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QLevelOfDetailData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  camera = Field()
+  currentIndex = Field()
+  thresholdType = Field()
+  thresholds = Field()
+  volumeOverride = Field()
 
   #  Virtual Variables
 
@@ -85,9 +105,169 @@ class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @camera.GET
+  def _getCamera(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::QLevelOfDetailData::camera' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DRender::QLevelOfDetailData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::QLevelOfDetailData::camera
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QLevelOfDetailData6camera',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QLevelOfDetailData::currentIndex'.
+    """
+    #  reads the data member int Qt3DRender::QLevelOfDetailData::currentIndex
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender18QLevelOfDetailData12currentIndex',
+    )
+
+  @thresholdType.GET
+  def _getThresholdType(self) -> Qt3DRender.QLevelOfDetail.ThresholdType:
+    """
+    Reads Qt's data member 'Qt3DRender::QLevelOfDetail::ThresholdType
+    Qt3DRender::QLevelOfDetailData::thresholdType'.
+    """
+    #  reads the data member QLevelOfDetail::ThresholdType
+    #      Qt3DRender::QLevelOfDetailData::thresholdType
+    return Qt3DRender.QLevelOfDetail.ThresholdType(self.uglySide.call(
+        'ritual_get_10Qt3DRender18QLevelOfDetailData13thresholdType',
+    ))
+
+  @thresholds.GET
+  def _getThresholds(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal>
+    Qt3DRender::QLevelOfDetailData::thresholds' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QLevelOfDetailData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<qreal>
+    #      Qt3DRender::QLevelOfDetailData::thresholds
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QLevelOfDetailData10thresholds',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @volumeOverride.GET
+  def _getVolumeOverride(self) -> Qt3DRender.QLevelOfDetailBoundingSphere:
+    """
+    Reads Qt's data member 'Qt3DRender::QLevelOfDetailBoundingSphere
+    Qt3DRender::QLevelOfDetailData::volumeOverride' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::QLevelOfDetailData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLevelOfDetailBoundingSphere
+    #      Qt3DRender::QLevelOfDetailData::volumeOverride
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender18QLevelOfDetailData14volumeOverride',
+    )
+    return Qt3DRender.QLevelOfDetailBoundingSphere._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @camera.SET
+  def _setCamera(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::QLevelOfDetailData::camera'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('camera', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::QLevelOfDetailData::camera
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QLevelOfDetailData6camera',
+        self._valueOf(value),
+    )
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QLevelOfDetailData::currentIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QLevelOfDetailData::currentIndex
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QLevelOfDetailData12currentIndex', value,
+    )
+
+  @thresholdType.SET
+  def _setThresholdType(
+      self,
+      value: Qt3DRender.QLevelOfDetail.ThresholdType,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QLevelOfDetail::ThresholdType
+    Qt3DRender::QLevelOfDetailData::thresholdType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QLevelOfDetail.ThresholdType):
+      raise TypeException(
+          'thresholdType', value, Qt3DRender.QLevelOfDetail.ThresholdType)
+    #  writes the data member QLevelOfDetail::ThresholdType
+    #      Qt3DRender::QLevelOfDetailData::thresholdType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QLevelOfDetailData13thresholdType',
+        value.value,
+    )
+
+  @thresholds.SET
+  def _setThresholds(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    Qt3DRender::QLevelOfDetailData::thresholds'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('thresholds', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      Qt3DRender::QLevelOfDetailData::thresholds
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QLevelOfDetailData10thresholds',
+        self._valueOf(value),
+    )
+
+  @volumeOverride.SET
+  def _setVolumeOverride(
+      self,
+      value: Qt3DRender.QLevelOfDetailBoundingSphere,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QLevelOfDetailBoundingSphere
+    Qt3DRender::QLevelOfDetailData::volumeOverride'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QLevelOfDetailBoundingSphere):
+      raise TypeException(
+          'volumeOverride', value, Qt3DRender.QLevelOfDetailBoundingSphere)
+    #  writes the data member QLevelOfDetailBoundingSphere
+    #      Qt3DRender::QLevelOfDetailData::volumeOverride
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender18QLevelOfDetailData14volumeOverride',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +277,61 @@ class QLevelOfDetailData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLevelOfDetailData:
+    """
+    Gives a new Qt3DRender::QLevelOfDetailData made by Qt's copy constructor:
+    a C++ Qt3DRender::QLevelOfDetailData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QLevelOfDetailData(self)
+
+  def __deepcopy__(self, memo: dict) -> QLevelOfDetailData:
+    """As '__copy__': C++ copies a Qt3DRender::QLevelOfDetailData whole."""
+    return QLevelOfDetailData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QLevelOfDetailData::QLevelOfDetailData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetaildata.html
+    """
+    #  Qt3DRender::QLevelOfDetailData::QLevelOfDetailData()
+    self._noteCreation(QLevelOfDetailData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender18QLevelOfDetailDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLevelOfDetailData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QLevelOfDetailData::QLevelOfDetailData(const
+    Qt3DRender::QLevelOfDetailData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qlevelofdetaildata.html
+
+    Parameters
+    ----------
+
+    other : QLevelOfDetailData
+      Passed on as a value: Qt reads the C++ Qt3DRender::QLevelOfDetailData,
+      which stays Python's own.
+    """
+    #  Qt3DRender::QLevelOfDetailData::QLevelOfDetailData(const
+    #      Qt3DRender::QLevelOfDetailData &other)
+    self._noteCreation(QLevelOfDetailData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender18QLevelOfDetailDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -138,3 +138,27 @@ QQmlTypeNameCache::Result *ritual_ZNK17QQmlTypeNameCache5queryILNS_15QueryNamesp
       self->query<QQmlTypeNameCache::QueryNamespaced::Yes>(
           key, importNamespace, typeLoader));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmltypemoduleversion_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQmlTypeModuleVersion>
+//      QQmlTypeNameCache::m_anonymousImports
+extern "C" Q_DECL_EXPORT
+QList<QQmlTypeModuleVersion> *ritual_get_17QQmlTypeNameCache18m_anonymousImports(
+    QQmlTypeNameCache *self) {
+  return &self->m_anonymousImports;
+}
+
+//  writes the data member QList<QQmlTypeModuleVersion>
+//      QQmlTypeNameCache::m_anonymousImports
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlTypeNameCache18m_anonymousImports(
+    QQmlTypeNameCache *self,
+    const QList<QQmlTypeModuleVersion> *value) {
+  self->m_anonymousImports = *value;
+}

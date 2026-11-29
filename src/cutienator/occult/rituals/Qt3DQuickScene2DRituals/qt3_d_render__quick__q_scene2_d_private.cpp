@@ -261,3 +261,78 @@ bool ritual_take_Qt3DRender_Quick_QScene2DPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_Quick_QScene2DPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobjectdefs.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Scene2DManager *
+//      Qt3DRender::Quick::QScene2DPrivate::m_renderManager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Quick::Scene2DManager *ritual_get_10Qt3DRender5Quick15QScene2DPrivate15m_renderManager(
+    Qt3DRender::Quick::QScene2DPrivate *self) {
+  return self->m_renderManager;
+}
+
+//  writes the data member Scene2DManager *
+//      Qt3DRender::Quick::QScene2DPrivate::m_renderManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick15QScene2DPrivate15m_renderManager(
+    Qt3DRender::Quick::QScene2DPrivate *self,
+    Qt3DRender::Quick::Scene2DManager *value) {
+  self->m_renderManager = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      Qt3DRender::Quick::QScene2DPrivate::m_textureDestroyedConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_10Qt3DRender5Quick15QScene2DPrivate28m_textureDestroyedConnection(
+    Qt3DRender::Quick::QScene2DPrivate *self) {
+  return &self->m_textureDestroyedConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      Qt3DRender::Quick::QScene2DPrivate::m_textureDestroyedConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick15QScene2DPrivate28m_textureDestroyedConnection(
+    Qt3DRender::Quick::QScene2DPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_textureDestroyedConnection = *value;
+}
+
+//  reads the data member Qt3DRender::QRenderTargetOutput *
+//      Qt3DRender::Quick::QScene2DPrivate::m_output
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderTargetOutput *ritual_get_10Qt3DRender5Quick15QScene2DPrivate8m_output(
+    Qt3DRender::Quick::QScene2DPrivate *self) {
+  return self->m_output;
+}
+
+//  writes the data member Qt3DRender::QRenderTargetOutput *
+//      Qt3DRender::Quick::QScene2DPrivate::m_output
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick15QScene2DPrivate8m_output(
+    Qt3DRender::Quick::QScene2DPrivate *self,
+    Qt3DRender::QRenderTargetOutput *value) {
+  self->m_output = value;
+}
+
+//  reads the data member QList<Qt3DCore::QEntity *>
+//      Qt3DRender::Quick::QScene2DPrivate::m_entities
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QEntity *> *ritual_get_10Qt3DRender5Quick15QScene2DPrivate10m_entities(
+    Qt3DRender::Quick::QScene2DPrivate *self) {
+  return &self->m_entities;
+}
+
+//  writes the data member QList<Qt3DCore::QEntity *>
+//      Qt3DRender::Quick::QScene2DPrivate::m_entities
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender5Quick15QScene2DPrivate10m_entities(
+    Qt3DRender::Quick::QScene2DPrivate *self,
+    const QList<Qt3DCore::QEntity *> *value) {
+  self->m_entities = *value;
+}

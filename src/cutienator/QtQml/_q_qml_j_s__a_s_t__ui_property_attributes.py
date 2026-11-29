@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,6 +45,10 @@ class UiPropertyAttributes(CuteMixin, metaclass=MetaCute):
   'isReadonly', 'finalToken', 'isFinal', 'virtualToken', 'isVirtual',
   'overrideToken', 'isOverride', 'propertyToken', 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiPropertyAttributes that Python can
+  read are attributes, 7 in all: 'm_defaultToken', 'm_readonlyToken',
+  'm_requiredToken', 'm_finalToken', 'm_virtualToken', 'm_overrideToken',
+  'm_propertyToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +101,136 @@ class UiPropertyAttributes(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiPropertyAttributes, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_defaultToken = Field()
+  m_readonlyToken = Field()
+  m_requiredToken = Field()
+  m_finalToken = Field()
+  m_virtualToken = Field()
+  m_overrideToken = Field()
+  m_propertyToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_defaultToken.GET
+  def _getM_defaultToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_defaultToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_defaultToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes14m_defaultToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_readonlyToken.GET
+  def _getM_readonlyToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_readonlyToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_readonlyToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_readonlyToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_requiredToken.GET
+  def _getM_requiredToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_requiredToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_requiredToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_requiredToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_finalToken.GET
+  def _getM_finalToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_finalToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_finalToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes12m_finalToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_virtualToken.GET
+  def _getM_virtualToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_virtualToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_virtualToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes14m_virtualToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_overrideToken.GET
+  def _getM_overrideToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_overrideToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_overrideToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_overrideToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_propertyToken.GET
+  def _getM_propertyToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_propertyToken' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQmlJS::AST::UiPropertyAttributes. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_propertyToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST20UiPropertyAttributes15m_propertyToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def defaultToken(self) -> QQmlJS.SourceLocation:
     """
@@ -381,6 +511,118 @@ class UiPropertyAttributes(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_defaultToken.SET
+  def _setM_defaultToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_defaultToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_defaultToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_defaultToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes14m_defaultToken',
+        self._valueOf(value),
+    )
+
+  @m_readonlyToken.SET
+  def _setM_readonlyToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_readonlyToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_readonlyToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_readonlyToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_readonlyToken',
+        self._valueOf(value),
+    )
+
+  @m_requiredToken.SET
+  def _setM_requiredToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_requiredToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_requiredToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_requiredToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_requiredToken',
+        self._valueOf(value),
+    )
+
+  @m_finalToken.SET
+  def _setM_finalToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_finalToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_finalToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_finalToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes12m_finalToken',
+        self._valueOf(value),
+    )
+
+  @m_virtualToken.SET
+  def _setM_virtualToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_virtualToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_virtualToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_virtualToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes14m_virtualToken',
+        self._valueOf(value),
+    )
+
+  @m_overrideToken.SET
+  def _setM_overrideToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_overrideToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_overrideToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_overrideToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_overrideToken',
+        self._valueOf(value),
+    )
+
+  @m_propertyToken.SET
+  def _setM_propertyToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiPropertyAttributes::m_propertyToken'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_propertyToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiPropertyAttributes::m_propertyToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST20UiPropertyAttributes15m_propertyToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

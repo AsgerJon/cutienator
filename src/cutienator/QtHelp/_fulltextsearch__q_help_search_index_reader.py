@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..QtCore import QList, QThread
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from . import QHelpSearchResult
@@ -44,6 +46,10 @@ class QHelpSearchIndexReader(QThread):
   'cancelSearching', 'search', 'searchResultCount', 'searchResults',
   'searchingStarted', 'searchingFinished', 'run'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's fulltextsearch::QHelpSearchIndexReader that Python
+  can read are attributes, 6 in all: 'm_searchResults', 'm_cancel',
+  'm_collectionFile', 'm_searchInput', 'm_indexFilesFolder',
+  'm_usesFilterEngine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,7 +66,7 @@ class QHelpSearchIndexReader(QThread):
   What has no ritual
   ------------------
 
-  3 of the 14 functions Qt declares: 2 not a gap; 1 leans on 'fulltextsearch.
+  4 of the 15 functions Qt declares: 2 not a gap; 2 leans on 'fulltextsearch.
 
   What to expect
   --------------
@@ -77,6 +83,9 @@ class QHelpSearchIndexReader(QThread):
     fulltextsearch::QHelpSearchIndexReader. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
+  - Each name of Qt's fulltextsearch::QHelpSearchIndexReader that has no cute
+    function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,12 +110,105 @@ class QHelpSearchIndexReader(QThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's fulltextsearch::QHelpSearchIndexReader, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_searchResults = Field()
+  m_cancel = Field()
+  m_collectionFile = Field()
+  m_searchInput = Field()
+  m_indexFilesFolder = Field()
+  m_usesFilterEngine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_searchResults.GET
+  def _getM_searchResults(self) -> QList[QHelpSearchResult]:
+    """
+    Reads Qt's data member 'QList<QHelpSearchResult>
+    fulltextsearch::QHelpSearchIndexReader::m_searchResults' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this fulltextsearch::QHelpSearchIndexReader. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QHelpSearchResult>
+    #      fulltextsearch::QHelpSearchIndexReader::m_searchResults
+    address = self.uglySide.call(
+        'ritual_get_14fulltextsearch22QHelpSearchIndexReader15m_searchResul'
+        'ts',
+    )
+    from . import QHelpSearchResult
+    return QList[QHelpSearchResult]._cuteInside(address, self)
+
+  @m_cancel.GET
+  def _getM_cancel(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    fulltextsearch::QHelpSearchIndexReader::m_cancel'.
+    """
+    #  reads the data member bool
+    #      fulltextsearch::QHelpSearchIndexReader::m_cancel
+    return self.uglySide.call(
+        'ritual_get_14fulltextsearch22QHelpSearchIndexReader8m_cancel',
+    )
+
+  @m_collectionFile.GET
+  def _getM_collectionFile(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    fulltextsearch::QHelpSearchIndexReader::m_collectionFile'.
+    """
+    #  reads the data member QString
+    #      fulltextsearch::QHelpSearchIndexReader::m_collectionFile
+    return self.uglySide.call(
+        'ritual_get_14fulltextsearch22QHelpSearchIndexReader16m_collectionF'
+        'ile',
+    )
+
+  @m_searchInput.GET
+  def _getM_searchInput(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    fulltextsearch::QHelpSearchIndexReader::m_searchInput'.
+    """
+    #  reads the data member QString
+    #      fulltextsearch::QHelpSearchIndexReader::m_searchInput
+    return self.uglySide.call(
+        'ritual_get_14fulltextsearch22QHelpSearchIndexReader13m_searchInput',
+    )
+
+  @m_indexFilesFolder.GET
+  def _getM_indexFilesFolder(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    fulltextsearch::QHelpSearchIndexReader::m_indexFilesFolder'.
+    """
+    #  reads the data member QString
+    #      fulltextsearch::QHelpSearchIndexReader::m_indexFilesFolder
+    return self.uglySide.call(
+        'ritual_get_14fulltextsearch22QHelpSearchIndexReader18m_indexFilesF'
+        'older',
+    )
+
+  @m_usesFilterEngine.GET
+  def _getM_usesFilterEngine(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    fulltextsearch::QHelpSearchIndexReader::m_usesFilterEngine'.
+    """
+    #  reads the data member bool
+    #      fulltextsearch::QHelpSearchIndexReader::m_usesFilterEngine
+    return self.uglySide.call(
+        'ritual_get_14fulltextsearch22QHelpSearchIndexReader18m_usesFilterE'
+        'ngine',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -185,6 +287,109 @@ class QHelpSearchIndexReader(QThread):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_searchResults.SET
+  def _setM_searchResults(self, value: QList[QHelpSearchResult]) -> None:
+    """
+    Writes Qt's data member 'QList<QHelpSearchResult>
+    fulltextsearch::QHelpSearchIndexReader::m_searchResults'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QHelpSearchResult
+    if isinstance(value, (list, tuple)):
+      value = QList[QHelpSearchResult](value)
+    if not isinstance(value, QList[QHelpSearchResult]):
+      raise TypeException('m_searchResults', value, QList[QHelpSearchResult])
+    #  writes the data member QList<QHelpSearchResult>
+    #      fulltextsearch::QHelpSearchIndexReader::m_searchResults
+    self.uglySide.call(
+        'ritual_set_14fulltextsearch22QHelpSearchIndexReader15m_searchResul'
+        'ts',
+        self._valueOf(value),
+    )
+
+  @m_cancel.SET
+  def _setM_cancel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    fulltextsearch::QHelpSearchIndexReader::m_cancel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_cancel', value, bool)
+    #  writes the data member bool
+    #      fulltextsearch::QHelpSearchIndexReader::m_cancel
+    self.uglySide.call(
+        'ritual_set_14fulltextsearch22QHelpSearchIndexReader8m_cancel',
+        value,
+    )
+
+  @m_collectionFile.SET
+  def _setM_collectionFile(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    fulltextsearch::QHelpSearchIndexReader::m_collectionFile'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_collectionFile', value, str)
+    #  writes the data member QString
+    #      fulltextsearch::QHelpSearchIndexReader::m_collectionFile
+    self.uglySide.call(
+        'ritual_set_14fulltextsearch22QHelpSearchIndexReader16m_collectionF'
+        'ile',
+        value,
+    )
+
+  @m_searchInput.SET
+  def _setM_searchInput(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    fulltextsearch::QHelpSearchIndexReader::m_searchInput'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_searchInput', value, str)
+    #  writes the data member QString
+    #      fulltextsearch::QHelpSearchIndexReader::m_searchInput
+    self.uglySide.call(
+        'ritual_set_14fulltextsearch22QHelpSearchIndexReader13m_searchInput',
+        value,
+    )
+
+  @m_indexFilesFolder.SET
+  def _setM_indexFilesFolder(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    fulltextsearch::QHelpSearchIndexReader::m_indexFilesFolder'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_indexFilesFolder', value, str)
+    #  writes the data member QString
+    #      fulltextsearch::QHelpSearchIndexReader::m_indexFilesFolder
+    self.uglySide.call(
+        'ritual_set_14fulltextsearch22QHelpSearchIndexReader18m_indexFilesF'
+        'older',
+        value,
+    )
+
+  @m_usesFilterEngine.SET
+  def _setM_usesFilterEngine(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    fulltextsearch::QHelpSearchIndexReader::m_usesFilterEngine'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_usesFilterEngine', value, bool)
+    #  writes the data member bool
+    #      fulltextsearch::QHelpSearchIndexReader::m_usesFilterEngine
+    self.uglySide.call(
+        'ritual_set_14fulltextsearch22QHelpSearchIndexReader18m_usesFilterE'
+        'ngine',
+        value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +401,24 @@ class QHelpSearchIndexReader(QThread):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'fulltextsearch::QHelpSearchIndexReader::QHelpSearchIndexReader()':
+    leans on
+    'fulltextsearch::QHelpSearchIndexReader::qt_metacall(QMetaObject::Call,
+    int, void**)', which Qt's source does not mark for use from outside Qt
+    and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'fulltextsearch.QHelpSearchIndexReader.__init__' has no cute "
+        "function yet. Qt's "
+        "'fulltextsearch::QHelpSearchIndexReader::QHelpSearchIndexReader()':"
+        " leans on "
+        "'fulltextsearch::QHelpSearchIndexReader::qt_metacall(QMetaObject::C"
+        "all, int, void**)', which Qt's source does not mark for use from "
+        "outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

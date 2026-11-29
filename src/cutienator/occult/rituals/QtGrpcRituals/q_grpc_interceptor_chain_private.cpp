@@ -87,3 +87,13 @@ void ritual_ZN28QGrpcInterceptorChainPrivateD1Ev(
     QGrpcInterceptorChainPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()
+extern "C" Q_DECL_EXPORT
+QGrpcInterceptorChainPrivate *ritual_ZN28QGrpcInterceptorChainPrivateC1Ev() {
+  return new QGrpcInterceptorChainPrivate();
+}

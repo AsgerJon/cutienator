@@ -399,6 +399,18 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanMessageDescription:
+    """
+    Gives a new QCanMessageDescription made by Qt's copy constructor: a C++
+    QCanMessageDescription of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanMessageDescription(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanMessageDescription:
+    """As '__copy__': C++ copies a QCanMessageDescription whole."""
+    return QCanMessageDescription(self)
+
   @overload(QDebug)
   def __rlshift__(self, dbg: QDebug) -> QDebug:
     """

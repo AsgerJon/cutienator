@@ -55,6 +55,13 @@ class QPermissionPlugin(QObject):
     names 'QPermissions::Private::PermissionCallback', which has no cute
     class yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 4 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -70,8 +77,8 @@ class QPermissionPlugin(QObject):
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QPermissionPlugin that has no cute function yet,
-    'requestPermission', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    '__init__', 'requestPermission', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +150,19 @@ class QPermissionPlugin(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QPermissionPlugin::QPermissionPlugin()': the class is abstract, so
+    C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QPermissionPlugin.__init__' has no cute function yet. Qt's "
+        "'QPermissionPlugin::QPermissionPlugin()': the class is abstract, "
+        "so C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

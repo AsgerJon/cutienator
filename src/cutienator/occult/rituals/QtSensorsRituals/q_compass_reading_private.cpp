@@ -18,3 +18,45 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QCompassReadingPrivateD1Ev(QCompassReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCompassReadingPrivate::QCompassReadingPrivate(const
+//      QCompassReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QCompassReadingPrivate *ritual_ZN22QCompassReadingPrivateC1ERKS_(
+    const QCompassReadingPrivate *other) {
+  return new QCompassReadingPrivate(*other);
+}
+
+//  reads the data member qreal QCompassReadingPrivate::azimuth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCompassReadingPrivate7azimuth(
+    QCompassReadingPrivate *self) {
+  return self->azimuth;
+}
+
+//  writes the data member qreal QCompassReadingPrivate::azimuth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCompassReadingPrivate7azimuth(
+    QCompassReadingPrivate *self,
+    qreal value) {
+  self->azimuth = value;
+}
+
+//  reads the data member qreal QCompassReadingPrivate::calibrationLevel
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QCompassReadingPrivate16calibrationLevel(
+    QCompassReadingPrivate *self) {
+  return self->calibrationLevel;
+}
+
+//  writes the data member qreal QCompassReadingPrivate::calibrationLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QCompassReadingPrivate16calibrationLevel(
+    QCompassReadingPrivate *self,
+    qreal value) {
+  self->calibrationLevel = value;
+}

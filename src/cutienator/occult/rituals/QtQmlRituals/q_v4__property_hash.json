@@ -17,6 +17,8 @@
     ],
     "ritual_ZN3QV412PropertyHash6detachEbi": [
       "nothing", "address", "bool", "int"
-    ]
+    ],
+    "ritual_get_3QV412PropertyHash1d": ["address", "address"],
+    "ritual_set_3QV412PropertyHash1d": ["nothing", "address", "address"]
   }
 }

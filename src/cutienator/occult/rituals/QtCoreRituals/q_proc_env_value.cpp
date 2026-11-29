@@ -62,3 +62,49 @@ void ritual_ZN13QProcEnvValueD1Ev(QProcEnvValue *self) {
 #endif  // !(defined(Q_OS_WIN))
 #endif  // QT_CONFIG(processenvironment)
 #endif  // QT_CONFIG(processenvironment)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(processenvironment)
+#if !(defined(Q_OS_WIN))
+
+//  QProcEnvValue::QProcEnvValue(const QProcEnvValue &other)
+extern "C" Q_DECL_EXPORT
+QProcEnvValue *ritual_ZN13QProcEnvValueC1ERKS_(const QProcEnvValue *other) {
+  return new QProcEnvValue(*other);
+}
+
+//  reads the data member QByteArray QProcEnvValue::byteValue
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_13QProcEnvValue9byteValue(QProcEnvValue *self) {
+  return &self->byteValue;
+}
+
+//  writes the data member QByteArray QProcEnvValue::byteValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QProcEnvValue9byteValue(
+    QProcEnvValue *self,
+    const QByteArray *value) {
+  self->byteValue = *value;
+}
+
+//  reads the data member QString QProcEnvValue::stringValue
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QProcEnvValue11stringValue(QProcEnvValue *self) {
+  return new QString(self->stringValue);
+}
+
+//  writes the data member QString QProcEnvValue::stringValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QProcEnvValue11stringValue(
+    QProcEnvValue *self,
+    const QString *value) {
+  self->stringValue = *value;
+}
+
+#endif  // !(defined(Q_OS_WIN))
+#endif  // QT_CONFIG(processenvironment)
+#endif  // QT_CONFIG(processenvironment)

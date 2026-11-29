@@ -14,13 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from . import QRhiCommandBuffer
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QMetalCommandBuffer(QRhiCommandBuffer):
@@ -37,6 +43,23 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   Every function of Qt's QMetalCommandBuffer that has a ritual and that
   Python can call so far, 1 name in all: 'destroy'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QMetalCommandBuffer that Python can read are
+  attributes, 24 in all: 'nativeHandlesStruct', 'recordingPass',
+  'currentTarget', 'currentGraphicsPipeline', 'currentComputePipeline',
+  'currentPipelineGeneration', 'currentGraphicsSrb', 'currentComputeSrb',
+  'currentSrbGeneration', 'currentResSlot', 'currentIndexBuffer',
+  'currentIndexOffset', 'currentIndexFormat', 'currentCullMode',
+  'currentTriangleFillMode', 'currentDepthClipMode',
+  'currentFrontFaceWinding', 'hasCustomScissorSet', 'currentScissor',
+  'currentViewport', 'hasBlendConstantsSet', 'currentBlendConstants',
+  'hasStencilRefSet', 'currentStencilRef'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member QMetalCommandBufferData *
+    QMetalCommandBuffer::d': gives 'QMetalCommandBufferData', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -96,6 +119,35 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMetalCommandBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  nativeHandlesStruct = Field()
+  recordingPass = Field()
+  currentTarget = Field()
+  currentGraphicsPipeline = Field()
+  currentComputePipeline = Field()
+  currentPipelineGeneration = Field()
+  currentGraphicsSrb = Field()
+  currentComputeSrb = Field()
+  currentSrbGeneration = Field()
+  currentResSlot = Field()
+  currentIndexBuffer = Field()
+  currentIndexOffset = Field()
+  currentIndexFormat = Field()
+  currentCullMode = Field()
+  currentTriangleFillMode = Field()
+  currentDepthClipMode = Field()
+  currentFrontFaceWinding = Field()
+  hasCustomScissorSet = Field()
+  currentScissor = Field()
+  currentViewport = Field()
+  hasBlendConstantsSet = Field()
+  currentBlendConstants = Field()
+  hasStencilRefSet = Field()
+  currentStencilRef = Field()
 
   #  Virtual Variables
 
@@ -103,9 +155,687 @@ class QMetalCommandBuffer(QRhiCommandBuffer):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nativeHandlesStruct.GET
+  def _getNativeHandlesStruct(self) -> QRhiMetalCommandBufferNativeHandles:
+    """
+    Reads Qt's data member 'QRhiMetalCommandBufferNativeHandles
+    QMetalCommandBuffer::nativeHandlesStruct' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMetalCommandBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiMetalCommandBufferNativeHandles
+    #      QMetalCommandBuffer::nativeHandlesStruct
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer19nativeHandlesStruct',
+    )
+    from . import QRhiMetalCommandBufferNativeHandles
+    return QRhiMetalCommandBufferNativeHandles._cuteInside(address, self)
+
+  @recordingPass.GET
+  def _getRecordingPass(self) -> PassType:
+    """
+    Reads Qt's data member 'QMetalCommandBuffer::PassType
+    QMetalCommandBuffer::recordingPass'.
+    """
+    #  reads the data member PassType QMetalCommandBuffer::recordingPass
+    return QMetalCommandBuffer.PassType(self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer13recordingPass',
+    ))
+
+  @currentTarget.GET
+  def _getCurrentTarget(self) -> Optional[QRhiRenderTarget]:
+    """
+    Reads Qt's data member 'QRhiRenderTarget *
+    QMetalCommandBuffer::currentTarget'.
+    """
+    #  reads the data member QRhiRenderTarget *
+    #      QMetalCommandBuffer::currentTarget
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer13currentTarget',
+    )
+    from . import QRhiRenderTarget
+    return QRhiRenderTarget._cuteAt(address)
+
+  @currentGraphicsPipeline.GET
+  def _getCurrentGraphicsPipeline(self) -> Optional[QMetalGraphicsPipeline]:
+    """
+    Reads Qt's data member 'QMetalGraphicsPipeline *
+    QMetalCommandBuffer::currentGraphicsPipeline'.
+    """
+    #  reads the data member QMetalGraphicsPipeline *
+    #      QMetalCommandBuffer::currentGraphicsPipeline
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer23currentGraphicsPipeline',
+    )
+    from . import QMetalGraphicsPipeline
+    return QMetalGraphicsPipeline._cuteAt(address)
+
+  @currentComputePipeline.GET
+  def _getCurrentComputePipeline(self) -> Optional[QMetalComputePipeline]:
+    """
+    Reads Qt's data member 'QMetalComputePipeline *
+    QMetalCommandBuffer::currentComputePipeline'.
+    """
+    #  reads the data member QMetalComputePipeline *
+    #      QMetalCommandBuffer::currentComputePipeline
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer22currentComputePipeline',
+    )
+    from . import QMetalComputePipeline
+    return QMetalComputePipeline._cuteAt(address)
+
+  @currentPipelineGeneration.GET
+  def _getCurrentPipelineGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QMetalCommandBuffer::currentPipelineGeneration'.
+    """
+    #  reads the data member uint
+    #      QMetalCommandBuffer::currentPipelineGeneration
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer25currentPipelineGeneration',
+    )
+
+  @currentGraphicsSrb.GET
+  def _getCurrentGraphicsSrb(self) -> Optional[QMetalShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QMetalShaderResourceBindings *
+    QMetalCommandBuffer::currentGraphicsSrb'.
+    """
+    #  reads the data member QMetalShaderResourceBindings *
+    #      QMetalCommandBuffer::currentGraphicsSrb
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer18currentGraphicsSrb',
+    )
+    from . import QMetalShaderResourceBindings
+    return QMetalShaderResourceBindings._cuteAt(address)
+
+  @currentComputeSrb.GET
+  def _getCurrentComputeSrb(self) -> Optional[QMetalShaderResourceBindings]:
+    """
+    Reads Qt's data member 'QMetalShaderResourceBindings *
+    QMetalCommandBuffer::currentComputeSrb'.
+    """
+    #  reads the data member QMetalShaderResourceBindings *
+    #      QMetalCommandBuffer::currentComputeSrb
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer17currentComputeSrb',
+    )
+    from . import QMetalShaderResourceBindings
+    return QMetalShaderResourceBindings._cuteAt(address)
+
+  @currentSrbGeneration.GET
+  def _getCurrentSrbGeneration(self) -> int:
+    """
+    Reads Qt's data member 'uint QMetalCommandBuffer::currentSrbGeneration'.
+    """
+    #  reads the data member uint QMetalCommandBuffer::currentSrbGeneration
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer20currentSrbGeneration',
+    )
+
+  @currentResSlot.GET
+  def _getCurrentResSlot(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalCommandBuffer::currentResSlot'.
+    """
+    #  reads the data member int QMetalCommandBuffer::currentResSlot
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer14currentResSlot',
+    )
+
+  @currentIndexBuffer.GET
+  def _getCurrentIndexBuffer(self) -> Optional[QMetalBuffer]:
+    """
+    Reads Qt's data member 'QMetalBuffer *
+    QMetalCommandBuffer::currentIndexBuffer'.
+    """
+    #  reads the data member QMetalBuffer *
+    #      QMetalCommandBuffer::currentIndexBuffer
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer18currentIndexBuffer',
+    )
+    from . import QMetalBuffer
+    return QMetalBuffer._cuteAt(address)
+
+  @currentIndexOffset.GET
+  def _getCurrentIndexOffset(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QMetalCommandBuffer::currentIndexOffset'.
+    """
+    #  reads the data member quint32 QMetalCommandBuffer::currentIndexOffset
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer18currentIndexOffset',
+    )
+
+  @currentIndexFormat.GET
+  def _getCurrentIndexFormat(self) -> QRhiCommandBuffer.IndexFormat:
+    """
+    Reads Qt's data member 'QRhiCommandBuffer::IndexFormat
+    QMetalCommandBuffer::currentIndexFormat'.
+    """
+    #  reads the data member QRhiCommandBuffer::IndexFormat
+    #      QMetalCommandBuffer::currentIndexFormat
+    return QRhiCommandBuffer.IndexFormat(self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer18currentIndexFormat',
+    ))
+
+  @currentCullMode.GET
+  def _getCurrentCullMode(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalCommandBuffer::currentCullMode'.
+    """
+    #  reads the data member int QMetalCommandBuffer::currentCullMode
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer15currentCullMode',
+    )
+
+  @currentTriangleFillMode.GET
+  def _getCurrentTriangleFillMode(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QMetalCommandBuffer::currentTriangleFillMode'.
+    """
+    #  reads the data member int QMetalCommandBuffer::currentTriangleFillMode
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer23currentTriangleFillMode',
+    )
+
+  @currentDepthClipMode.GET
+  def _getCurrentDepthClipMode(self) -> int:
+    """
+    Reads Qt's data member 'int QMetalCommandBuffer::currentDepthClipMode'.
+    """
+    #  reads the data member int QMetalCommandBuffer::currentDepthClipMode
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer20currentDepthClipMode',
+    )
+
+  @currentFrontFaceWinding.GET
+  def _getCurrentFrontFaceWinding(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QMetalCommandBuffer::currentFrontFaceWinding'.
+    """
+    #  reads the data member int QMetalCommandBuffer::currentFrontFaceWinding
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer23currentFrontFaceWinding',
+    )
+
+  @hasCustomScissorSet.GET
+  def _getHasCustomScissorSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMetalCommandBuffer::hasCustomScissorSet'.
+    """
+    #  reads the data member bool QMetalCommandBuffer::hasCustomScissorSet
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer19hasCustomScissorSet',
+    )
+
+  @currentScissor.GET
+  def _getCurrentScissor(self) -> QRhiScissor:
+    """
+    Reads Qt's data member 'QRhiScissor QMetalCommandBuffer::currentScissor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMetalCommandBuffer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRhiScissor QMetalCommandBuffer::currentScissor
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer14currentScissor',
+    )
+    from . import QRhiScissor
+    return QRhiScissor._cuteInside(address, self)
+
+  @currentViewport.GET
+  def _getCurrentViewport(self) -> QRhiViewport:
+    """
+    Reads Qt's data member 'QRhiViewport
+    QMetalCommandBuffer::currentViewport' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QMetalCommandBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRhiViewport
+    #      QMetalCommandBuffer::currentViewport
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer15currentViewport',
+    )
+    from . import QRhiViewport
+    return QRhiViewport._cuteInside(address, self)
+
+  @hasBlendConstantsSet.GET
+  def _getHasBlendConstantsSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMetalCommandBuffer::hasBlendConstantsSet'.
+    """
+    #  reads the data member bool QMetalCommandBuffer::hasBlendConstantsSet
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer20hasBlendConstantsSet',
+    )
+
+  @currentBlendConstants.GET
+  def _getCurrentBlendConstants(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QMetalCommandBuffer::currentBlendConstants' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QMetalCommandBuffer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QMetalCommandBuffer::currentBlendConstants
+    address = self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer21currentBlendConstants',
+    )
+    from . import QColor
+    return QColor._cuteInside(address, self)
+
+  @hasStencilRefSet.GET
+  def _getHasStencilRefSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMetalCommandBuffer::hasStencilRefSet'.
+    """
+    #  reads the data member bool QMetalCommandBuffer::hasStencilRefSet
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer16hasStencilRefSet',
+    )
+
+  @currentStencilRef.GET
+  def _getCurrentStencilRef(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QMetalCommandBuffer::currentStencilRef'.
+    """
+    #  reads the data member quint32 QMetalCommandBuffer::currentStencilRef
+    return self.uglySide.call(
+        'ritual_get_19QMetalCommandBuffer17currentStencilRef',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nativeHandlesStruct.SET
+  def _setNativeHandlesStruct(
+      self,
+      value: QRhiMetalCommandBufferNativeHandles,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiMetalCommandBufferNativeHandles
+    QMetalCommandBuffer::nativeHandlesStruct'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QRhiMetalCommandBufferNativeHandles
+    if not isinstance(value, QRhiMetalCommandBufferNativeHandles):
+      raise TypeException(
+          'nativeHandlesStruct', value, QRhiMetalCommandBufferNativeHandles)
+    #  writes the data member QRhiMetalCommandBufferNativeHandles
+    #      QMetalCommandBuffer::nativeHandlesStruct
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer19nativeHandlesStruct',
+        self._valueOf(value),
+    )
+
+  @recordingPass.SET
+  def _setRecordingPass(self, value: PassType) -> None:
+    """
+    Writes Qt's data member 'QMetalCommandBuffer::PassType
+    QMetalCommandBuffer::recordingPass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetalCommandBuffer.PassType):
+      raise TypeException(
+          'recordingPass', value, QMetalCommandBuffer.PassType)
+    #  writes the data member PassType QMetalCommandBuffer::recordingPass
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer13recordingPass', value.value,
+    )
+
+  @currentTarget.SET
+  def _setCurrentTarget(self, value: QRhiRenderTarget) -> None:
+    """
+    Writes Qt's data member 'QRhiRenderTarget *
+    QMetalCommandBuffer::currentTarget'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiRenderTarget
+    if not isinstance(value, (QRhiRenderTarget, NoneType)):
+      raise TypeException('currentTarget', value, QRhiRenderTarget, NoneType)
+    #  writes the data member QRhiRenderTarget *
+    #      QMetalCommandBuffer::currentTarget
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer13currentTarget',
+        self._addressOf(value),
+    )
+
+  @currentGraphicsPipeline.SET
+  def _setCurrentGraphicsPipeline(
+      self,
+      value: QMetalGraphicsPipeline,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetalGraphicsPipeline *
+    QMetalCommandBuffer::currentGraphicsPipeline'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMetalGraphicsPipeline
+    if not isinstance(value, (QMetalGraphicsPipeline, NoneType)):
+      raise TypeException(
+          'currentGraphicsPipeline', value, QMetalGraphicsPipeline, NoneType)
+    #  writes the data member QMetalGraphicsPipeline *
+    #      QMetalCommandBuffer::currentGraphicsPipeline
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer23currentGraphicsPipeline',
+        self._addressOf(value),
+    )
+
+  @currentComputePipeline.SET
+  def _setCurrentComputePipeline(self, value: QMetalComputePipeline) -> None:
+    """
+    Writes Qt's data member 'QMetalComputePipeline *
+    QMetalCommandBuffer::currentComputePipeline'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QMetalComputePipeline
+    if not isinstance(value, (QMetalComputePipeline, NoneType)):
+      raise TypeException(
+          'currentComputePipeline', value, QMetalComputePipeline, NoneType)
+    #  writes the data member QMetalComputePipeline *
+    #      QMetalCommandBuffer::currentComputePipeline
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer22currentComputePipeline',
+        self._addressOf(value),
+    )
+
+  @currentPipelineGeneration.SET
+  def _setCurrentPipelineGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QMetalCommandBuffer::currentPipelineGeneration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentPipelineGeneration', value, int)
+    #  writes the data member uint
+    #      QMetalCommandBuffer::currentPipelineGeneration
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer25currentPipelineGeneration', value,
+    )
+
+  @currentGraphicsSrb.SET
+  def _setCurrentGraphicsSrb(
+      self,
+      value: QMetalShaderResourceBindings,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetalShaderResourceBindings *
+    QMetalCommandBuffer::currentGraphicsSrb'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMetalShaderResourceBindings
+    if not isinstance(value, (QMetalShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'currentGraphicsSrb', value, QMetalShaderResourceBindings, NoneType)
+    #  writes the data member QMetalShaderResourceBindings *
+    #      QMetalCommandBuffer::currentGraphicsSrb
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer18currentGraphicsSrb',
+        self._addressOf(value),
+    )
+
+  @currentComputeSrb.SET
+  def _setCurrentComputeSrb(
+      self,
+      value: QMetalShaderResourceBindings,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetalShaderResourceBindings *
+    QMetalCommandBuffer::currentComputeSrb'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMetalShaderResourceBindings
+    if not isinstance(value, (QMetalShaderResourceBindings, NoneType)):
+      raise TypeException(
+          'currentComputeSrb', value, QMetalShaderResourceBindings, NoneType)
+    #  writes the data member QMetalShaderResourceBindings *
+    #      QMetalCommandBuffer::currentComputeSrb
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer17currentComputeSrb',
+        self._addressOf(value),
+    )
+
+  @currentSrbGeneration.SET
+  def _setCurrentSrbGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMetalCommandBuffer::currentSrbGeneration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentSrbGeneration', value, int)
+    #  writes the data member uint QMetalCommandBuffer::currentSrbGeneration
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer20currentSrbGeneration', value,
+    )
+
+  @currentResSlot.SET
+  def _setCurrentResSlot(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalCommandBuffer::currentResSlot'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentResSlot', value, int)
+    #  writes the data member int QMetalCommandBuffer::currentResSlot
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer14currentResSlot', value,
+    )
+
+  @currentIndexBuffer.SET
+  def _setCurrentIndexBuffer(self, value: QMetalBuffer) -> None:
+    """
+    Writes Qt's data member 'QMetalBuffer *
+    QMetalCommandBuffer::currentIndexBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QMetalBuffer
+    if not isinstance(value, (QMetalBuffer, NoneType)):
+      raise TypeException(
+          'currentIndexBuffer', value, QMetalBuffer, NoneType)
+    #  writes the data member QMetalBuffer *
+    #      QMetalCommandBuffer::currentIndexBuffer
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer18currentIndexBuffer',
+        self._addressOf(value),
+    )
+
+  @currentIndexOffset.SET
+  def _setCurrentIndexOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QMetalCommandBuffer::currentIndexOffset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndexOffset', value, int)
+    #  writes the data member quint32 QMetalCommandBuffer::currentIndexOffset
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer18currentIndexOffset', value,
+    )
+
+  @currentIndexFormat.SET
+  def _setCurrentIndexFormat(
+      self,
+      value: QRhiCommandBuffer.IndexFormat,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiCommandBuffer::IndexFormat
+    QMetalCommandBuffer::currentIndexFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiCommandBuffer.IndexFormat):
+      raise TypeException(
+          'currentIndexFormat', value, QRhiCommandBuffer.IndexFormat)
+    #  writes the data member QRhiCommandBuffer::IndexFormat
+    #      QMetalCommandBuffer::currentIndexFormat
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer18currentIndexFormat', value.value,
+    )
+
+  @currentCullMode.SET
+  def _setCurrentCullMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalCommandBuffer::currentCullMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentCullMode', value, int)
+    #  writes the data member int QMetalCommandBuffer::currentCullMode
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer15currentCullMode', value,
+    )
+
+  @currentTriangleFillMode.SET
+  def _setCurrentTriangleFillMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QMetalCommandBuffer::currentTriangleFillMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentTriangleFillMode', value, int)
+    #  writes the data member int
+    #      QMetalCommandBuffer::currentTriangleFillMode
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer23currentTriangleFillMode', value,
+    )
+
+  @currentDepthClipMode.SET
+  def _setCurrentDepthClipMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMetalCommandBuffer::currentDepthClipMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentDepthClipMode', value, int)
+    #  writes the data member int QMetalCommandBuffer::currentDepthClipMode
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer20currentDepthClipMode', value,
+    )
+
+  @currentFrontFaceWinding.SET
+  def _setCurrentFrontFaceWinding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QMetalCommandBuffer::currentFrontFaceWinding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentFrontFaceWinding', value, int)
+    #  writes the data member int
+    #      QMetalCommandBuffer::currentFrontFaceWinding
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer23currentFrontFaceWinding', value,
+    )
+
+  @hasCustomScissorSet.SET
+  def _setHasCustomScissorSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMetalCommandBuffer::hasCustomScissorSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasCustomScissorSet', value, bool)
+    #  writes the data member bool QMetalCommandBuffer::hasCustomScissorSet
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer19hasCustomScissorSet', value,
+    )
+
+  @currentScissor.SET
+  def _setCurrentScissor(self, value: QRhiScissor) -> None:
+    """
+    Writes Qt's data member 'QRhiScissor
+    QMetalCommandBuffer::currentScissor'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiScissor
+    if not isinstance(value, QRhiScissor):
+      raise TypeException('currentScissor', value, QRhiScissor)
+    #  writes the data member QRhiScissor QMetalCommandBuffer::currentScissor
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer14currentScissor',
+        self._valueOf(value),
+    )
+
+  @currentViewport.SET
+  def _setCurrentViewport(self, value: QRhiViewport) -> None:
+    """
+    Writes Qt's data member 'QRhiViewport
+    QMetalCommandBuffer::currentViewport'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QRhiViewport
+    if not isinstance(value, QRhiViewport):
+      raise TypeException('currentViewport', value, QRhiViewport)
+    #  writes the data member QRhiViewport
+    #      QMetalCommandBuffer::currentViewport
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer15currentViewport',
+        self._valueOf(value),
+    )
+
+  @hasBlendConstantsSet.SET
+  def _setHasBlendConstantsSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMetalCommandBuffer::hasBlendConstantsSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasBlendConstantsSet', value, bool)
+    #  writes the data member bool QMetalCommandBuffer::hasBlendConstantsSet
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer20hasBlendConstantsSet', value,
+    )
+
+  @currentBlendConstants.SET
+  def _setCurrentBlendConstants(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QMetalCommandBuffer::currentBlendConstants'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('currentBlendConstants', value, QColor)
+    #  writes the data member QColor
+    #      QMetalCommandBuffer::currentBlendConstants
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer21currentBlendConstants',
+        self._valueOf(value),
+    )
+
+  @hasStencilRefSet.SET
+  def _setHasStencilRefSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMetalCommandBuffer::hasStencilRefSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasStencilRefSet', value, bool)
+    #  writes the data member bool QMetalCommandBuffer::hasStencilRefSet
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer16hasStencilRefSet', value,
+    )
+
+  @currentStencilRef.SET
+  def _setCurrentStencilRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QMetalCommandBuffer::currentStencilRef'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentStencilRef', value, int)
+    #  writes the data member quint32 QMetalCommandBuffer::currentStencilRef
+    self.uglySide.call(
+        'ritual_set_19QMetalCommandBuffer17currentStencilRef', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -308,3 +308,33 @@ void ritual_drop_QTextBlock__QList_QTextLayout_FormatRange(
     QList<QTextLayout::FormatRange> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextDocumentPrivate * QTextBlock::p
+extern "C" Q_DECL_EXPORT
+QTextDocumentPrivate *ritual_get_10QTextBlock1p(QTextBlock *self) {
+  return self->p;
+}
+
+//  writes the data member QTextDocumentPrivate * QTextBlock::p
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextBlock1p(
+    QTextBlock *self,
+    QTextDocumentPrivate *value) {
+  self->p = value;
+}
+
+//  reads the data member int QTextBlock::n
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextBlock1n(QTextBlock *self) {
+  return self->n;
+}
+
+//  writes the data member int QTextBlock::n
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextBlock1n(QTextBlock *self, int value) {
+  self->n = value;
+}

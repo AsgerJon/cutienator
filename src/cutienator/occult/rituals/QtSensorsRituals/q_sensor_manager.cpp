@@ -52,3 +52,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QSensorManagerD1Ev(QSensorManager *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSensorManager::QSensorManager()
+extern "C" Q_DECL_EXPORT
+QSensorManager *ritual_ZN14QSensorManagerC1Ev() {
+  return new QSensorManager();
+}
+
+//  QSensorManager::QSensorManager(const QSensorManager &other)
+extern "C" Q_DECL_EXPORT
+QSensorManager *ritual_ZN14QSensorManagerC1ERKS_(
+    const QSensorManager *other) {
+  return new QSensorManager(*other);
+}

@@ -129,3 +129,41 @@ bool ritual_take_QQuickStackViewAttachedPrivate(
     void *call) {
   return static_cast<CuteQQuickStackViewAttachedPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool
+//      QQuickStackViewAttachedPrivate::explicitVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickStackViewAttachedPrivate15explicitVisible(
+    QQuickStackViewAttachedPrivate *self) {
+  return self->explicitVisible;
+}
+
+//  writes the data member bool
+//      QQuickStackViewAttachedPrivate::explicitVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickStackViewAttachedPrivate15explicitVisible(
+    QQuickStackViewAttachedPrivate *self,
+    bool value) {
+  self->explicitVisible = value;
+}
+
+//  reads the data member QQuickStackElement *
+//      QQuickStackViewAttachedPrivate::element
+extern "C" Q_DECL_EXPORT
+QQuickStackElement *ritual_get_30QQuickStackViewAttachedPrivate7element(
+    QQuickStackViewAttachedPrivate *self) {
+  return self->element;
+}
+
+//  writes the data member QQuickStackElement *
+//      QQuickStackViewAttachedPrivate::element
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickStackViewAttachedPrivate7element(
+    QQuickStackViewAttachedPrivate *self,
+    QQuickStackElement *value) {
+  self->element = value;
+}

@@ -1740,3 +1740,77 @@ void ritual_own_ZN3QV48Compiler13ScanFunctions24throwRecursionDepthErrorEv(
     QV4::Compiler::ScanFunctions *self) {
   static_cast<OwnQV4_Compiler_ScanFunctions *>(self)->OwnQV4_Compiler_ScanFunctions::throwRecursionDepthError();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Codegen * QV4::Compiler::ScanFunctions::_cg
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Codegen *ritual_get_3QV48Compiler13ScanFunctions3_cg(
+    QV4::Compiler::ScanFunctions *self) {
+  return self->_cg;
+}
+
+//  writes the data member Codegen * QV4::Compiler::ScanFunctions::_cg
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler13ScanFunctions3_cg(
+    QV4::Compiler::ScanFunctions *self,
+    QV4::Compiler::Codegen *value) {
+  self->_cg = value;
+}
+
+//  reads the data member const QString
+//      QV4::Compiler::ScanFunctions::_sourceCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_3QV48Compiler13ScanFunctions11_sourceCode(
+    QV4::Compiler::ScanFunctions *self) {
+  return new QString(self->_sourceCode);
+}
+
+//  reads the data member Context * QV4::Compiler::ScanFunctions::_context
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::Context *ritual_get_3QV48Compiler13ScanFunctions8_context(
+    QV4::Compiler::ScanFunctions *self) {
+  return self->_context;
+}
+
+//  writes the data member Context * QV4::Compiler::ScanFunctions::_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler13ScanFunctions8_context(
+    QV4::Compiler::ScanFunctions *self,
+    QV4::Compiler::Context *value) {
+  self->_context = value;
+}
+
+//  reads the data member bool QV4::Compiler::ScanFunctions::_allowFuncDecls
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV48Compiler13ScanFunctions15_allowFuncDecls(
+    QV4::Compiler::ScanFunctions *self) {
+  return self->_allowFuncDecls;
+}
+
+//  writes the data member bool QV4::Compiler::ScanFunctions::_allowFuncDecls
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler13ScanFunctions15_allowFuncDecls(
+    QV4::Compiler::ScanFunctions *self,
+    bool value) {
+  self->_allowFuncDecls = value;
+}
+
+//  reads the data member ContextType
+//      QV4::Compiler::ScanFunctions::defaultProgramType
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::ContextType ritual_get_3QV48Compiler13ScanFunctions18defaultProgramType(
+    QV4::Compiler::ScanFunctions *self) {
+  return self->defaultProgramType;
+}
+
+//  writes the data member ContextType
+//      QV4::Compiler::ScanFunctions::defaultProgramType
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV48Compiler13ScanFunctions18defaultProgramType(
+    QV4::Compiler::ScanFunctions *self,
+    QV4::Compiler::ContextType value) {
+  self->defaultProgramType = value;
+}

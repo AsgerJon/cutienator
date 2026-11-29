@@ -3315,3 +3315,282 @@ QVector3D *ritual_ZN19QQuickGraphsSurface12pickSurfacesE9QVector3DS0_RPNS_12Surf
 }
 
 #endif  // (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+#include <QtQml/QQmlListProperty>
+#include <QtGraphs/QSurface3DSeries>
+#include <QtGraphs/QSurfaceDataArray>
+
+//  reads the data member bool QQuickGraphsSurface::m_isIndexDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickGraphsSurface14m_isIndexDirty(
+    QQuickGraphsSurface *self) {
+  return self->m_isIndexDirty;
+}
+
+//  writes the data member bool QQuickGraphsSurface::m_isIndexDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface14m_isIndexDirty(
+    QQuickGraphsSurface *self,
+    bool value) {
+  self->m_isIndexDirty = value;
+}
+
+//  reads the data member bool QQuickGraphsSurface::m_selectionDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickGraphsSurface16m_selectionDirty(
+    QQuickGraphsSurface *self) {
+  return self->m_selectionDirty;
+}
+
+//  writes the data member bool QQuickGraphsSurface::m_selectionDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface16m_selectionDirty(
+    QQuickGraphsSurface *self,
+    bool value) {
+  self->m_selectionDirty = value;
+}
+
+//  reads the data member Surface3DChangeBitField
+//      QQuickGraphsSurface::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Surface3DChangeBitField *ritual_get_19QQuickGraphsSurface15m_changeTracker(
+    QQuickGraphsSurface *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Surface3DChangeBitField
+//      QQuickGraphsSurface::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface15m_changeTracker(
+    QQuickGraphsSurface *self,
+    const Surface3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QPoint QQuickGraphsSurface::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_19QQuickGraphsSurface15m_selectedPoint(
+    QQuickGraphsSurface *self) {
+  return &self->m_selectedPoint;
+}
+
+//  writes the data member QPoint QQuickGraphsSurface::m_selectedPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface15m_selectedPoint(
+    QQuickGraphsSurface *self,
+    const QPoint *value) {
+  self->m_selectedPoint = *value;
+}
+
+//  reads the data member QSurface3DSeries *
+//      QQuickGraphsSurface::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+QSurface3DSeries *ritual_get_19QQuickGraphsSurface16m_selectedSeries(
+    QQuickGraphsSurface *self) {
+  return self->m_selectedSeries;
+}
+
+//  writes the data member QSurface3DSeries *
+//      QQuickGraphsSurface::m_selectedSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface16m_selectedSeries(
+    QQuickGraphsSurface *self,
+    QSurface3DSeries *value) {
+  self->m_selectedSeries = value;
+}
+
+//  reads the data member bool QQuickGraphsSurface::m_flatShadingSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickGraphsSurface22m_flatShadingSupported(
+    QQuickGraphsSurface *self) {
+  return self->m_flatShadingSupported;
+}
+
+//  writes the data member bool QQuickGraphsSurface::m_flatShadingSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface22m_flatShadingSupported(
+    QQuickGraphsSurface *self,
+    bool value) {
+  self->m_flatShadingSupported = value;
+}
+
+//  reads the data member QList<ChangeItem>
+//      QQuickGraphsSurface::m_changedItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsSurface::ChangeItem> *ritual_get_19QQuickGraphsSurface14m_changedItems(
+    QQuickGraphsSurface *self) {
+  return &self->m_changedItems;
+}
+
+//  writes the data member QList<ChangeItem>
+//      QQuickGraphsSurface::m_changedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface14m_changedItems(
+    QQuickGraphsSurface *self,
+    const QList<QQuickGraphsSurface::ChangeItem> *value) {
+  self->m_changedItems = *value;
+}
+
+//  reads the data member QList<ChangeRow> QQuickGraphsSurface::m_changedRows
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsSurface::ChangeRow> *ritual_get_19QQuickGraphsSurface13m_changedRows(
+    QQuickGraphsSurface *self) {
+  return &self->m_changedRows;
+}
+
+//  writes the data member QList<ChangeRow>
+//      QQuickGraphsSurface::m_changedRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface13m_changedRows(
+    QQuickGraphsSurface *self,
+    const QList<QQuickGraphsSurface::ChangeRow> *value) {
+  self->m_changedRows = *value;
+}
+
+//  reads the data member bool QQuickGraphsSurface::m_flipHorizontalGrid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickGraphsSurface20m_flipHorizontalGrid(
+    QQuickGraphsSurface *self) {
+  return self->m_flipHorizontalGrid;
+}
+
+//  writes the data member bool QQuickGraphsSurface::m_flipHorizontalGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface20m_flipHorizontalGrid(
+    QQuickGraphsSurface *self,
+    bool value) {
+  self->m_flipHorizontalGrid = value;
+}
+
+//  reads the data member QList<QSurface3DSeries *>
+//      QQuickGraphsSurface::m_changedTextures
+extern "C" Q_DECL_EXPORT
+QList<QSurface3DSeries *> *ritual_get_19QQuickGraphsSurface17m_changedTextures(
+    QQuickGraphsSurface *self) {
+  return &self->m_changedTextures;
+}
+
+//  writes the data member QList<QSurface3DSeries *>
+//      QQuickGraphsSurface::m_changedTextures
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface17m_changedTextures(
+    QQuickGraphsSurface *self,
+    const QList<QSurface3DSeries *> *value) {
+  self->m_changedTextures = *value;
+}
+
+//  reads the data member bool QQuickGraphsSurface::m_isSeriesVisibilityDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQuickGraphsSurface25m_isSeriesVisibilityDirty(
+    QQuickGraphsSurface *self) {
+  return self->m_isSeriesVisibilityDirty;
+}
+
+//  writes the data member bool
+//      QQuickGraphsSurface::m_isSeriesVisibilityDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface25m_isSeriesVisibilityDirty(
+    QQuickGraphsSurface *self,
+    bool value) {
+  self->m_isSeriesVisibilityDirty = value;
+}
+
+//  reads the data member QQuick3DModel * QQuickGraphsSurface::m_topGrid
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_19QQuickGraphsSurface9m_topGrid(
+    QQuickGraphsSurface *self) {
+  return self->m_topGrid;
+}
+
+//  writes the data member QQuick3DModel * QQuickGraphsSurface::m_topGrid
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface9m_topGrid(
+    QQuickGraphsSurface *self,
+    QQuick3DModel *value) {
+  self->m_topGrid = value;
+}
+
+//  reads the data member QQuick3DNode * QQuickGraphsSurface::m_topGridScale
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_19QQuickGraphsSurface14m_topGridScale(
+    QQuickGraphsSurface *self) {
+  return self->m_topGridScale;
+}
+
+//  writes the data member QQuick3DNode * QQuickGraphsSurface::m_topGridScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface14m_topGridScale(
+    QQuickGraphsSurface *self,
+    QQuick3DNode *value) {
+  self->m_topGridScale = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuickGraphsSurface::m_topGridRotation
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_19QQuickGraphsSurface17m_topGridRotation(
+    QQuickGraphsSurface *self) {
+  return self->m_topGridRotation;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuickGraphsSurface::m_topGridRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface17m_topGridRotation(
+    QQuickGraphsSurface *self,
+    QQuick3DNode *value) {
+  self->m_topGridRotation = value;
+}
+
+//  reads the data member DataDimensions
+//      QQuickGraphsSurface::m_dataDimensions
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickGraphsSurface16m_dataDimensions(
+    QQuickGraphsSurface *self) {
+  return static_cast<int>(self->m_dataDimensions.toInt());
+}
+
+//  writes the data member DataDimensions
+//      QQuickGraphsSurface::m_dataDimensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface16m_dataDimensions(
+    QQuickGraphsSurface *self,
+    int value) {
+  self->m_dataDimensions = QFlags<QQuickGraphsSurface::DataDimension>::fromInt(value);
+}
+
+//  reads the data member QImage * QQuickGraphsSurface::m_grabresult
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_19QQuickGraphsSurface12m_grabresult(
+    QQuickGraphsSurface *self) {
+  return self->m_grabresult;
+}
+
+//  writes the data member QImage * QQuickGraphsSurface::m_grabresult
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickGraphsSurface12m_grabresult(
+    QQuickGraphsSurface *self,
+    QImage *value) {
+  self->m_grabresult = value;
+}
+
+//  a QQmlListProperty<QSurface3DSeries> a ritual of QQuickGraphsSurface gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickGraphsSurface__QQmlListProperty_QSurface3DSeries(
+    QQmlListProperty<QSurface3DSeries> *self) {
+  delete self;
+}
+
+//  a QSurfaceDataArray a ritual of QQuickGraphsSurface gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QQuickGraphsSurface__QSurfaceDataArray(
+    QSurfaceDataArray *self) {
+  delete self;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

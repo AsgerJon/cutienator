@@ -8,6 +8,8 @@
     "ritual_ZN17QPointSizeForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QPointSizeForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN17QPointSizeForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN17QPointSizeForeignC1Ev": ["address"],
+    "ritual_ZN17QPointSizeForeignC1ERKS_": ["address", "address"]
   }
 }

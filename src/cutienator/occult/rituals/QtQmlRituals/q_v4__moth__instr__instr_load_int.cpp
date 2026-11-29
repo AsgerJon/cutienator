@@ -13,3 +13,36 @@ void ritual_ZN3QV44Moth5Instr13instr_LoadIntD1Ev(
     QV4::Moth::Instr::instr_LoadInt *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_LoadInt::instr_LoadInt()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadInt *ritual_ZN3QV44Moth5Instr13instr_LoadIntC1Ev() {
+  return new QV4::Moth::Instr::instr_LoadInt();
+}
+
+//  QV4::Moth::Instr::instr_LoadInt::instr_LoadInt(const
+//      QV4::Moth::Instr::instr_LoadInt &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadInt *ritual_ZN3QV44Moth5Instr13instr_LoadIntC1ERKS2_(
+    const QV4::Moth::Instr::instr_LoadInt *other) {
+  return new QV4::Moth::Instr::instr_LoadInt(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_LoadInt::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr13instr_LoadInt5value(
+    QV4::Moth::Instr::instr_LoadInt *self) {
+  return self->value;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_LoadInt::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr13instr_LoadInt5value(
+    QV4::Moth::Instr::instr_LoadInt *self,
+    int value) {
+  self->value = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +53,10 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
   'version', 'stateGeneration', 'bumpStateGeneration', 'nodeCount',
   'storageSize', 'getGlobalTransform', 'getGlobalOpacity',
   'getInstanceTransforms', 'threadPool', 'collectNodes', 'updateGlobalState'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSSGGlobalRenderNodeData that Python can read are attributes, 5 in
+  all: 'm_rootNode', 'm_size', 'm_nodeCount', 'm_version',
+  'm_stateGeneration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,9 +121,11 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGGlobalRenderNodeData::InstanceTransforms yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QSSGGlobalRenderNodeData::InstanceTransforms yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSSGGlobalRenderNodeData::InstanceTransforms that Python can read
+    are attributes, 2 in all: 'local', 'global_'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -167,6 +175,14 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGGlobalRenderNodeData::InstanceTransforms,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    local = Field()
+    global_ = Field()
 
     #  Virtual Variables
 
@@ -174,9 +190,77 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @local.GET
+    def _getLocal(self) -> QMatrix4x4:
+      """
+      Reads Qt's data member 'QMatrix4x4
+      QSSGGlobalRenderNodeData::InstanceTransforms::local' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGGlobalRenderNodeData::InstanceTransforms. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QMatrix4x4
+      #      QSSGGlobalRenderNodeData::InstanceTransforms::local
+      address = self.uglySide.call(
+          'ritual_get_24QSSGGlobalRenderNodeData18InstanceTransforms5local',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteInside(address, self)
+
+    @global_.GET
+    def _getGlobal_(self) -> QMatrix4x4:
+      """
+      Reads Qt's data member 'QMatrix4x4
+      QSSGGlobalRenderNodeData::InstanceTransforms::global' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QSSGGlobalRenderNodeData::InstanceTransforms. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QMatrix4x4
+      #      QSSGGlobalRenderNodeData::InstanceTransforms::global
+      address = self.uglySide.call(
+          'ritual_get_24QSSGGlobalRenderNodeData18InstanceTransforms6global',
+      )
+      from ..QtGui import QMatrix4x4
+      return QMatrix4x4._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @local.SET
+    def _setLocal(self, value: QMatrix4x4) -> None:
+      """
+      Writes Qt's data member 'QMatrix4x4
+      QSSGGlobalRenderNodeData::InstanceTransforms::local'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QMatrix4x4
+      if not isinstance(value, QMatrix4x4):
+        raise TypeException('local', value, QMatrix4x4)
+      #  writes the data member QMatrix4x4
+      #      QSSGGlobalRenderNodeData::InstanceTransforms::local
+      self.uglySide.call(
+          'ritual_set_24QSSGGlobalRenderNodeData18InstanceTransforms5local',
+          self._valueOf(value),
+      )
+
+    @global_.SET
+    def _setGlobal_(self, value: QMatrix4x4) -> None:
+      """
+      Writes Qt's data member 'QMatrix4x4
+      QSSGGlobalRenderNodeData::InstanceTransforms::global'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QMatrix4x4
+      if not isinstance(value, QMatrix4x4):
+        raise TypeException('global_', value, QMatrix4x4)
+      #  writes the data member QMatrix4x4
+      #      QSSGGlobalRenderNodeData::InstanceTransforms::global
+      self.uglySide.call(
+          'ritual_set_24QSSGGlobalRenderNodeData18InstanceTransforms6global',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,9 +270,69 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> InstanceTransforms:
+      """
+      Gives a new QSSGGlobalRenderNodeData::InstanceTransforms made by Qt's
+      copy constructor: a C++ QSSGGlobalRenderNodeData::InstanceTransforms of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSSGGlobalRenderNodeData.InstanceTransforms(self)
+
+    def __deepcopy__(self, memo: dict) -> InstanceTransforms:
+      """As '__copy__': C++ copies a QSSGGlobalRenderNodeData::InstanceTransforms whole."""
+      return QSSGGlobalRenderNodeData.InstanceTransforms(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGGlobalRenderNodeData::InstanceTransforms::InstanceTransforms()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgglobalrendernodedata-instancetransforms.html
+      """
+      #  QSSGGlobalRenderNodeData::InstanceTransforms::InstanceTransforms()
+      self._noteCreation(
+          QSSGGlobalRenderNodeData.InstanceTransforms, lambda: Rituals.call(
+              'ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGGlobalRenderNodeData.InstanceTransforms,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGGlobalRenderNodeData::InstanceTransforms::InstanceTransforms(const
+      QSSGGlobalRenderNodeData::InstanceTransforms &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgglobalrendernodedata-instancetransforms.html
+
+      Parameters
+      ----------
+
+      other : QSSGGlobalRenderNodeData.InstanceTransforms
+        Passed on as a value: Qt reads the C++
+        QSSGGlobalRenderNodeData::InstanceTransforms, which stays Python's
+        own.
+      """
+      #  QSSGGlobalRenderNodeData::InstanceTransforms::
+      #      InstanceTransforms(const
+      #      QSSGGlobalRenderNodeData::InstanceTransforms &other)
+      self._noteCreation(
+          QSSGGlobalRenderNodeData.InstanceTransforms, lambda: Rituals.call(
+              'ritual_ZN24QSSGGlobalRenderNodeData18InstanceTransformsC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,9 +368,10 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGGlobalRenderNodeData::LayerNodeSection yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSSGGlobalRenderNodeData::LayerNodeSection yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSSGGlobalRenderNodeData::LayerNodeSection that Python can read are
+    attributes, 2 in all: 'offset', 'size'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -275,6 +420,14 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGGlobalRenderNodeData::LayerNodeSection,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    offset = Field()
+    size = Field()
 
     #  Virtual Variables
 
@@ -282,9 +435,65 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @offset.GET
+    def _getOffset(self) -> int:
+      """
+      Reads Qt's data member 'size_t
+      QSSGGlobalRenderNodeData::LayerNodeSection::offset'.
+      """
+      #  reads the data member size_t
+      #      QSSGGlobalRenderNodeData::LayerNodeSection::offset
+      return self.uglySide.call(
+          'ritual_get_24QSSGGlobalRenderNodeData16LayerNodeSection6offset',
+      )
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'size_t
+      QSSGGlobalRenderNodeData::LayerNodeSection::size'.
+      """
+      #  reads the data member size_t
+      #      QSSGGlobalRenderNodeData::LayerNodeSection::size
+      return self.uglySide.call(
+          'ritual_get_24QSSGGlobalRenderNodeData16LayerNodeSection4size',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @offset.SET
+    def _setOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'size_t
+      QSSGGlobalRenderNodeData::LayerNodeSection::offset'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offset', value, int)
+      #  writes the data member size_t
+      #      QSSGGlobalRenderNodeData::LayerNodeSection::offset
+      self.uglySide.call(
+          'ritual_set_24QSSGGlobalRenderNodeData16LayerNodeSection6offset',
+          value,
+      )
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'size_t
+      QSSGGlobalRenderNodeData::LayerNodeSection::size'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member size_t
+      #      QSSGGlobalRenderNodeData::LayerNodeSection::size
+      self.uglySide.call(
+          'ritual_set_24QSSGGlobalRenderNodeData16LayerNodeSection4size',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,9 +503,67 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> LayerNodeSection:
+      """
+      Gives a new QSSGGlobalRenderNodeData::LayerNodeSection made by Qt's
+      copy constructor: a C++ QSSGGlobalRenderNodeData::LayerNodeSection of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSSGGlobalRenderNodeData.LayerNodeSection(self)
+
+    def __deepcopy__(self, memo: dict) -> LayerNodeSection:
+      """As '__copy__': C++ copies a QSSGGlobalRenderNodeData::LayerNodeSection whole."""
+      return QSSGGlobalRenderNodeData.LayerNodeSection(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGGlobalRenderNodeData::LayerNodeSection::LayerNodeSection()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgglobalrendernodedata-layernodesection.html
+      """
+      #  QSSGGlobalRenderNodeData::LayerNodeSection::LayerNodeSection()
+      self._noteCreation(
+          QSSGGlobalRenderNodeData.LayerNodeSection, lambda: Rituals.call(
+              'ritual_ZN24QSSGGlobalRenderNodeData16LayerNodeSectionC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGGlobalRenderNodeData.LayerNodeSection,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGGlobalRenderNodeData::LayerNodeSection::LayerNodeSection(const
+      QSSGGlobalRenderNodeData::LayerNodeSection &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssgglobalrendernodedata-layernodesection.html
+
+      Parameters
+      ----------
+
+      other : QSSGGlobalRenderNodeData.LayerNodeSection
+        Passed on as a value: Qt reads the C++
+        QSSGGlobalRenderNodeData::LayerNodeSection, which stays Python's own.
+      """
+      #  QSSGGlobalRenderNodeData::LayerNodeSection::LayerNodeSection(const
+      #      QSSGGlobalRenderNodeData::LayerNodeSection &other)
+      self._noteCreation(
+          QSSGGlobalRenderNodeData.LayerNodeSection, lambda: Rituals.call(
+              'ritual_ZN24QSSGGlobalRenderNodeData16LayerNodeSectionC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,12 +602,77 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGGlobalRenderNodeData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rootNode = Field()
+  m_size = Field()
+  m_nodeCount = Field()
+  m_version = Field()
+  m_stateGeneration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.GET
+  def _getM_rootNode(self) -> Optional[QSSGRenderRoot]:
+    """
+    Reads Qt's data member 'QSSGRenderRoot *
+    QSSGGlobalRenderNodeData::m_rootNode'.
+    """
+    #  reads the data member QSSGRenderRoot *
+    #      QSSGGlobalRenderNodeData::m_rootNode
+    address = self.uglySide.call(
+        'ritual_get_24QSSGGlobalRenderNodeData10m_rootNode',
+    )
+    from . import QSSGRenderRoot
+    return QSSGRenderRoot._cuteAt(address)
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGGlobalRenderNodeData::m_size'.
+    """
+    #  reads the data member size_t QSSGGlobalRenderNodeData::m_size
+    return self.uglySide.call('ritual_get_24QSSGGlobalRenderNodeData6m_size')
+
+  @m_nodeCount.GET
+  def _getM_nodeCount(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGGlobalRenderNodeData::m_nodeCount'.
+    """
+    #  reads the data member size_t QSSGGlobalRenderNodeData::m_nodeCount
+    return self.uglySide.call(
+        'ritual_get_24QSSGGlobalRenderNodeData11m_nodeCount',
+    )
+
+  @m_version.GET
+  def _getM_version(self) -> int:
+    """
+    Reads Qt's data member 'QSSGGlobalRenderNodeData::VersionType
+    QSSGGlobalRenderNodeData::m_version'.
+    """
+    #  reads the data member VersionType QSSGGlobalRenderNodeData::m_version
+    return self.uglySide.call(
+        'ritual_get_24QSSGGlobalRenderNodeData9m_version',
+    )
+
+  @m_stateGeneration.GET
+  def _getM_stateGeneration(self) -> int:
+    """
+    Reads Qt's data member 'QSSGGlobalRenderNodeData::VersionType
+    QSSGGlobalRenderNodeData::m_stateGeneration'.
+    """
+    #  reads the data member VersionType
+    #      QSSGGlobalRenderNodeData::m_stateGeneration
+    return self.uglySide.call(
+        'ritual_get_24QSSGGlobalRenderNodeData17m_stateGeneration',
+    )
 
   def version(self) -> int:
     """
@@ -508,6 +840,76 @@ class QSSGGlobalRenderNodeData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rootNode.SET
+  def _setM_rootNode(self, value: QSSGRenderRoot) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderRoot *
+    QSSGGlobalRenderNodeData::m_rootNode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRenderRoot
+    if not isinstance(value, (QSSGRenderRoot, NoneType)):
+      raise TypeException('m_rootNode', value, QSSGRenderRoot, NoneType)
+    #  writes the data member QSSGRenderRoot *
+    #      QSSGGlobalRenderNodeData::m_rootNode
+    self.uglySide.call(
+        'ritual_set_24QSSGGlobalRenderNodeData10m_rootNode',
+        self._addressOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGGlobalRenderNodeData::m_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member size_t QSSGGlobalRenderNodeData::m_size
+    self.uglySide.call('ritual_set_24QSSGGlobalRenderNodeData6m_size', value)
+
+  @m_nodeCount.SET
+  def _setM_nodeCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGGlobalRenderNodeData::m_nodeCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nodeCount', value, int)
+    #  writes the data member size_t QSSGGlobalRenderNodeData::m_nodeCount
+    self.uglySide.call(
+        'ritual_set_24QSSGGlobalRenderNodeData11m_nodeCount', value,
+    )
+
+  @m_version.SET
+  def _setM_version(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGGlobalRenderNodeData::VersionType
+    QSSGGlobalRenderNodeData::m_version'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_version', value, int)
+    #  writes the data member VersionType QSSGGlobalRenderNodeData::m_version
+    self.uglySide.call(
+        'ritual_set_24QSSGGlobalRenderNodeData9m_version', value,
+    )
+
+  @m_stateGeneration.SET
+  def _setM_stateGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGGlobalRenderNodeData::VersionType
+    QSSGGlobalRenderNodeData::m_stateGeneration'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_stateGeneration', value, int)
+    #  writes the data member VersionType
+    #      QSSGGlobalRenderNodeData::m_stateGeneration
+    self.uglySide.call(
+        'ritual_set_24QSSGGlobalRenderNodeData17m_stateGeneration', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

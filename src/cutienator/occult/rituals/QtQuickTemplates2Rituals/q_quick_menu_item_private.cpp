@@ -946,3 +946,62 @@ QPalette *ritual_own_ZNK21QQuickMenuItemPrivate14defaultPaletteEv(
 }
 
 #endif  // QT_CONFIG(qml_object_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_object_model)
+
+//  QQuickMenuItemPrivate::QQuickMenuItemPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickMenuItemPrivate *ritual_ZN21QQuickMenuItemPrivateC1Ev() {
+  return new CuteQQuickMenuItemPrivate();
+}
+
+//  reads the data member bool QQuickMenuItemPrivate::highlighted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickMenuItemPrivate11highlighted(
+    QQuickMenuItemPrivate *self) {
+  return self->highlighted;
+}
+
+//  writes the data member bool QQuickMenuItemPrivate::highlighted
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickMenuItemPrivate11highlighted(
+    QQuickMenuItemPrivate *self,
+    bool value) {
+  self->highlighted = value;
+}
+
+//  reads the data member QQuickMenu * QQuickMenuItemPrivate::menu
+extern "C" Q_DECL_EXPORT
+QQuickMenu *ritual_get_21QQuickMenuItemPrivate4menu(
+    QQuickMenuItemPrivate *self) {
+  return self->menu;
+}
+
+//  writes the data member QQuickMenu * QQuickMenuItemPrivate::menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickMenuItemPrivate4menu(
+    QQuickMenuItemPrivate *self,
+    QQuickMenu *value) {
+  self->menu = value;
+}
+
+//  reads the data member qreal QQuickMenuItemPrivate::implicitTextPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickMenuItemPrivate19implicitTextPadding(
+    QQuickMenuItemPrivate *self) {
+  return self->implicitTextPadding;
+}
+
+//  writes the data member qreal QQuickMenuItemPrivate::implicitTextPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickMenuItemPrivate19implicitTextPadding(
+    QQuickMenuItemPrivate *self,
+    qreal value) {
+  self->implicitTextPadding = value;
+}
+
+#endif  // QT_CONFIG(qml_object_model)

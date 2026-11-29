@@ -10,6 +10,36 @@
     ],
     "ritual_ZN28QCRhiDistanceFieldGlyphCache15TexturedPoint2DD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache15TexturedPoint2DC1Ev": [
+      "address"
+    ],
+    "ritual_ZN28QCRhiDistanceFieldGlyphCache15TexturedPoint2DC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D1x": [
+      "float", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D1x": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D1y": [
+      "float", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D1y": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D2tx": [
+      "float", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D2tx": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D2ty": [
+      "float", "address"
+    ],
+    "ritual_set_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D2ty": [
+      "nothing", "address", "float"
     ]
   }
 }

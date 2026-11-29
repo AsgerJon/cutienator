@@ -8,6 +8,10 @@
     "ritual_ZN30QPerVertexColorMaterialForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN30QPerVertexColorMaterialForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN30QPerVertexColorMaterialForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN30QPerVertexColorMaterialForeignC1Ev": ["address"],
+    "ritual_ZN30QPerVertexColorMaterialForeignC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

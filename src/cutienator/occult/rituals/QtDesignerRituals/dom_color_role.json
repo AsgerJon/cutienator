@@ -30,6 +30,18 @@
     "ritual_list_add_DomColorRole_ptr": ["nothing", "address", "address"],
     "ritual_list_size_DomColorRole_ptr": ["long long", "address"],
     "ritual_list_at_DomColorRole_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_DomColorRole_ptr": ["nothing", "address"]
+    "ritual_list_drop_DomColorRole_ptr": ["nothing", "address"],
+    "ritual_get_12DomColorRole11m_attr_role": ["text", "address"],
+    "ritual_set_12DomColorRole11m_attr_role": ["nothing", "address", "text"],
+    "ritual_get_12DomColorRole15m_has_attr_role": ["bool", "address"],
+    "ritual_set_12DomColorRole15m_has_attr_role": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_12DomColorRole10m_children": ["unsigned int", "address"],
+    "ritual_set_12DomColorRole10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_12DomColorRole7m_brush": ["address", "address"],
+    "ritual_set_12DomColorRole7m_brush": ["nothing", "address", "address"]
   }
 }

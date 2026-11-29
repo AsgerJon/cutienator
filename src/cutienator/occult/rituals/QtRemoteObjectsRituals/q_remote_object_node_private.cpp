@@ -448,3 +448,186 @@ bool ritual_take_QRemoteObjectNodePrivate(
     void *call) {
   return static_cast<CuteQRemoteObjectNodePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtRemoteObjects/6.12.0/QtRemoteObjects/private/qremoteobjectpacket_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QUrl QRemoteObjectNodePrivate::registryAddress
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_24QRemoteObjectNodePrivate15registryAddress(
+    QRemoteObjectNodePrivate *self) {
+  return &self->registryAddress;
+}
+
+//  writes the data member QUrl QRemoteObjectNodePrivate::registryAddress
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate15registryAddress(
+    QRemoteObjectNodePrivate *self,
+    const QUrl *value) {
+  self->registryAddress = *value;
+}
+
+//  reads the data member QRemoteObjectRegistry *
+//      QRemoteObjectNodePrivate::registry
+extern "C" Q_DECL_EXPORT
+QRemoteObjectRegistry *ritual_get_24QRemoteObjectNodePrivate8registry(
+    QRemoteObjectNodePrivate *self) {
+  return self->registry;
+}
+
+//  writes the data member QRemoteObjectRegistry *
+//      QRemoteObjectNodePrivate::registry
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate8registry(
+    QRemoteObjectNodePrivate *self,
+    QRemoteObjectRegistry *value) {
+  self->registry = value;
+}
+
+//  reads the data member int QRemoteObjectNodePrivate::retryInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QRemoteObjectNodePrivate13retryInterval(
+    QRemoteObjectNodePrivate *self) {
+  return self->retryInterval;
+}
+
+//  writes the data member int QRemoteObjectNodePrivate::retryInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate13retryInterval(
+    QRemoteObjectNodePrivate *self,
+    int value) {
+  self->retryInterval = value;
+}
+
+//  reads the data member QRemoteObjectNode::ErrorCode
+//      QRemoteObjectNodePrivate::lastError
+extern "C" Q_DECL_EXPORT
+QRemoteObjectNode::ErrorCode ritual_get_24QRemoteObjectNodePrivate9lastError(
+    QRemoteObjectNodePrivate *self) {
+  return self->lastError;
+}
+
+//  writes the data member QRemoteObjectNode::ErrorCode
+//      QRemoteObjectNodePrivate::lastError
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate9lastError(
+    QRemoteObjectNodePrivate *self,
+    QRemoteObjectNode::ErrorCode value) {
+  self->lastError = value;
+}
+
+//  reads the data member QString QRemoteObjectNodePrivate::rxName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QRemoteObjectNodePrivate6rxName(
+    QRemoteObjectNodePrivate *self) {
+  return new QString(self->rxName);
+}
+
+//  writes the data member QString QRemoteObjectNodePrivate::rxName
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate6rxName(
+    QRemoteObjectNodePrivate *self,
+    const QString *value) {
+  self->rxName = *value;
+}
+
+//  reads the data member QRemoteObjectPackets::ObjectInfoList
+//      QRemoteObjectNodePrivate::rxObjects
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectPackets::ObjectInfo> *ritual_get_24QRemoteObjectNodePrivate9rxObjects(
+    QRemoteObjectNodePrivate *self) {
+  return &self->rxObjects;
+}
+
+//  writes the data member QRemoteObjectPackets::ObjectInfoList
+//      QRemoteObjectNodePrivate::rxObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate9rxObjects(
+    QRemoteObjectNodePrivate *self,
+    const QList<QRemoteObjectPackets::ObjectInfo> *value) {
+  self->rxObjects = *value;
+}
+
+//  reads the data member QVariantList QRemoteObjectNodePrivate::rxArgs
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_24QRemoteObjectNodePrivate6rxArgs(
+    QRemoteObjectNodePrivate *self) {
+  return &self->rxArgs;
+}
+
+//  writes the data member QVariantList QRemoteObjectNodePrivate::rxArgs
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate6rxArgs(
+    QRemoteObjectNodePrivate *self,
+    const QList<QVariant> *value) {
+  self->rxArgs = *value;
+}
+
+//  reads the data member QVariant QRemoteObjectNodePrivate::rxValue
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_24QRemoteObjectNodePrivate7rxValue(
+    QRemoteObjectNodePrivate *self) {
+  return &self->rxValue;
+}
+
+//  writes the data member QVariant QRemoteObjectNodePrivate::rxValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate7rxValue(
+    QRemoteObjectNodePrivate *self,
+    const QVariant *value) {
+  self->rxValue = *value;
+}
+
+//  reads the data member QRemoteObjectAbstractPersistedStore *
+//      QRemoteObjectNodePrivate::persistedStore
+extern "C" Q_DECL_EXPORT
+QRemoteObjectAbstractPersistedStore *ritual_get_24QRemoteObjectNodePrivate14persistedStore(
+    QRemoteObjectNodePrivate *self) {
+  return self->persistedStore;
+}
+
+//  writes the data member QRemoteObjectAbstractPersistedStore *
+//      QRemoteObjectNodePrivate::persistedStore
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate14persistedStore(
+    QRemoteObjectNodePrivate *self,
+    QRemoteObjectAbstractPersistedStore *value) {
+  self->persistedStore = value;
+}
+
+//  reads the data member int QRemoteObjectNodePrivate::m_heartbeatInterval
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QRemoteObjectNodePrivate19m_heartbeatInterval(
+    QRemoteObjectNodePrivate *self) {
+  return self->m_heartbeatInterval;
+}
+
+//  writes the data member int QRemoteObjectNodePrivate::m_heartbeatInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate19m_heartbeatInterval(
+    QRemoteObjectNodePrivate *self,
+    int value) {
+  self->m_heartbeatInterval = value;
+}
+
+//  reads the data member QRemoteObjectMetaObjectManager
+//      QRemoteObjectNodePrivate::dynamicTypeManager
+extern "C" Q_DECL_EXPORT
+QRemoteObjectMetaObjectManager *ritual_get_24QRemoteObjectNodePrivate18dynamicTypeManager(
+    QRemoteObjectNodePrivate *self) {
+  return &self->dynamicTypeManager;
+}
+
+//  writes the data member QRemoteObjectMetaObjectManager
+//      QRemoteObjectNodePrivate::dynamicTypeManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QRemoteObjectNodePrivate18dynamicTypeManager(
+    QRemoteObjectNodePrivate *self,
+    const QRemoteObjectMetaObjectManager *value) {
+  self->dynamicTypeManager = *value;
+}

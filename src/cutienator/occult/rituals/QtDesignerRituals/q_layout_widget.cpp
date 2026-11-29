@@ -155,3 +155,80 @@ void ritual_own_ZN13QLayoutWidget10paintEventEP11QPaintEvent(
     QPaintEvent *e) {
   static_cast<OwnQLayoutWidget *>(self)->OwnQLayoutWidget::paintEvent(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormWindowInterface *
+//      QLayoutWidget::m_formWindow
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_get_13QLayoutWidget12m_formWindow(
+    QLayoutWidget *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member QDesignerFormWindowInterface *
+//      QLayoutWidget::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLayoutWidget12m_formWindow(
+    QLayoutWidget *self,
+    QDesignerFormWindowInterface *value) {
+  self->m_formWindow = value;
+}
+
+//  reads the data member int QLayoutWidget::m_leftMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLayoutWidget12m_leftMargin(QLayoutWidget *self) {
+  return self->m_leftMargin;
+}
+
+//  writes the data member int QLayoutWidget::m_leftMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLayoutWidget12m_leftMargin(
+    QLayoutWidget *self,
+    int value) {
+  self->m_leftMargin = value;
+}
+
+//  reads the data member int QLayoutWidget::m_topMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLayoutWidget11m_topMargin(QLayoutWidget *self) {
+  return self->m_topMargin;
+}
+
+//  writes the data member int QLayoutWidget::m_topMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLayoutWidget11m_topMargin(
+    QLayoutWidget *self,
+    int value) {
+  self->m_topMargin = value;
+}
+
+//  reads the data member int QLayoutWidget::m_rightMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLayoutWidget13m_rightMargin(QLayoutWidget *self) {
+  return self->m_rightMargin;
+}
+
+//  writes the data member int QLayoutWidget::m_rightMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLayoutWidget13m_rightMargin(
+    QLayoutWidget *self,
+    int value) {
+  self->m_rightMargin = value;
+}
+
+//  reads the data member int QLayoutWidget::m_bottomMargin
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QLayoutWidget14m_bottomMargin(QLayoutWidget *self) {
+  return self->m_bottomMargin;
+}
+
+//  writes the data member int QLayoutWidget::m_bottomMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QLayoutWidget14m_bottomMargin(
+    QLayoutWidget *self,
+    int value) {
+  self->m_bottomMargin = value;
+}

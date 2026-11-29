@@ -223,6 +223,18 @@ class QCanBusDeviceInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanBusDeviceInfo:
+    """
+    Gives a new QCanBusDeviceInfo made by Qt's copy constructor: a C++
+    QCanBusDeviceInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanBusDeviceInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanBusDeviceInfo:
+    """As '__copy__': C++ copies a QCanBusDeviceInfo whole."""
+    return QCanBusDeviceInfo(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -144,3 +144,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQuickStackViewArg(QList<QQuickStackViewArg> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickStackViewArg::QQuickStackViewArg(const QQuickStackViewArg &other)
+extern "C" Q_DECL_EXPORT
+QQuickStackViewArg *ritual_ZN18QQuickStackViewArgC1ERKS_(
+    const QQuickStackViewArg *other) {
+  return new QQuickStackViewArg(*other);
+}
+
+//  reads the data member QQuickItem * QQuickStackViewArg::mItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_18QQuickStackViewArg5mItem(QQuickStackViewArg *self) {
+  return self->mItem;
+}
+
+//  writes the data member QQuickItem * QQuickStackViewArg::mItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackViewArg5mItem(
+    QQuickStackViewArg *self,
+    QQuickItem *value) {
+  self->mItem = value;
+}
+
+//  reads the data member QQmlComponent * QQuickStackViewArg::mComponent
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_18QQuickStackViewArg10mComponent(
+    QQuickStackViewArg *self) {
+  return self->mComponent;
+}
+
+//  writes the data member QQmlComponent * QQuickStackViewArg::mComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackViewArg10mComponent(
+    QQuickStackViewArg *self,
+    QQmlComponent *value) {
+  self->mComponent = value;
+}
+
+//  reads the data member QUrl QQuickStackViewArg::mUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QQuickStackViewArg4mUrl(QQuickStackViewArg *self) {
+  return &self->mUrl;
+}
+
+//  writes the data member QUrl QQuickStackViewArg::mUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackViewArg4mUrl(
+    QQuickStackViewArg *self,
+    const QUrl *value) {
+  self->mUrl = *value;
+}
+
+//  reads the data member QVariantMap QQuickStackViewArg::mProperties
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_18QQuickStackViewArg11mProperties(
+    QQuickStackViewArg *self) {
+  return &self->mProperties;
+}
+
+//  writes the data member QVariantMap QQuickStackViewArg::mProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickStackViewArg11mProperties(
+    QQuickStackViewArg *self,
+    const QMap<QString, QVariant> *value) {
+  self->mProperties = *value;
+}

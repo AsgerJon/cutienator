@@ -13,6 +13,24 @@
     "ritual_ZNK18QGnomeThemePrivate11colorSchemeEv": ["int", "address"],
     "ritual_ZNK18QGnomeThemePrivate23hasRequestedColorSchemeEv": [
       "bool", "address"
+    ],
+    "ritual_get_18QGnomeThemePrivate10systemFont": ["address", "address"],
+    "ritual_set_18QGnomeThemePrivate10systemFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGnomeThemePrivate9fixedFont": ["address", "address"],
+    "ritual_set_18QGnomeThemePrivate9fixedFont": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QGnomeThemePrivate22m_requestedColorScheme": [
+      "int", "address"
+    ],
+    "ritual_set_18QGnomeThemePrivate22m_requestedColorScheme": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QGnomeThemePrivate11m_themeName": ["text", "address"],
+    "ritual_set_18QGnomeThemePrivate11m_themeName": [
+      "nothing", "address", "text"
     ]
   }
 }

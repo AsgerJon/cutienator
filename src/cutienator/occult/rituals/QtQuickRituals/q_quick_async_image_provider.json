@@ -12,6 +12,10 @@
     ],
     "ritual_take_QQuickAsyncImageProvider": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickAsyncImageProvider1d": ["address", "address"],
+    "ritual_set_24QQuickAsyncImageProvider1d": [
+      "nothing", "address", "address"
     ]
   }
 }

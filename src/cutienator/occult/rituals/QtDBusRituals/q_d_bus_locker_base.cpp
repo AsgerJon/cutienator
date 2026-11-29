@@ -34,3 +34,24 @@ void ritual_ZN15QDBusLockerBaseD1Ev(QDBusLockerBase *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusLockerBase::QDBusLockerBase()
+extern "C" Q_DECL_EXPORT
+QDBusLockerBase *ritual_ZN15QDBusLockerBaseC1Ev() {
+  return new QDBusLockerBase();
+}
+
+//  QDBusLockerBase::QDBusLockerBase(const QDBusLockerBase &other)
+extern "C" Q_DECL_EXPORT
+QDBusLockerBase *ritual_ZN15QDBusLockerBaseC1ERKS_(
+    const QDBusLockerBase *other) {
+  return new QDBusLockerBase(*other);
+}
+
+#endif  // !defined(QT_NO_DBUS)

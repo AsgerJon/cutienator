@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QSGDistanceFieldShiftedStyleTextMaterial(QSGDistanceFieldStyledTextMateria
   Every function of Qt's QSGDistanceFieldShiftedStyleTextMaterial that has a
   ritual and that Python can call so far, 5 names in all: 'type',
   'createShader', 'compare', 'setShift', 'shift'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's
+  QSGDistanceFieldShiftedStyleTextMaterial that Python can read are
+  attributes, 1 in all: 'm_shift'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,12 +102,36 @@ class QSGDistanceFieldShiftedStyleTextMaterial(QSGDistanceFieldStyledTextMateria
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDistanceFieldShiftedStyleTextMaterial, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_shift = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shift.GET
+  def _getM_shift(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QSGDistanceFieldShiftedStyleTextMaterial::m_shift' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSGDistanceFieldShiftedStyleTextMaterial. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF
+    #      QSGDistanceFieldShiftedStyleTextMaterial::m_shift
+    address = self.uglySide.call(
+        'ritual_get_40QSGDistanceFieldShiftedStyleTextMaterial7m_shift',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -222,6 +250,23 @@ class QSGDistanceFieldShiftedStyleTextMaterial(QSGDistanceFieldStyledTextMateria
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_shift.SET
+  def _setM_shift(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QSGDistanceFieldShiftedStyleTextMaterial::m_shift'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_shift', value, QPointF)
+    #  writes the data member QPointF
+    #      QSGDistanceFieldShiftedStyleTextMaterial::m_shift
+    self.uglySide.call(
+        'ritual_set_40QSGDistanceFieldShiftedStyleTextMaterial7m_shift',
+        self._valueOf(value, 'QPointF'),
+    )
 
   @overload(QPointF)
   def setShift(self, shift: QPointF) -> None:

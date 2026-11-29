@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class AtlasTexture(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class AtlasTexture(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DExtras::AtlasTexture yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's Qt3DExtras::AtlasTexture yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DExtras::AtlasTexture that Python can read are attributes, 2 in all:
+  'position', 'padding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +83,13 @@ class AtlasTexture(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DExtras::AtlasTexture, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  position = Field()
+  padding = Field()
 
   #  Virtual Variables
 
@@ -82,9 +97,62 @@ class AtlasTexture(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @position.GET
+  def _getPosition(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect Qt3DExtras::AtlasTexture::position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DExtras::AtlasTexture. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect Qt3DExtras::AtlasTexture::position
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DExtras12AtlasTexture8position',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @padding.GET
+  def _getPadding(self) -> int:
+    """
+    Reads Qt's data member 'int Qt3DExtras::AtlasTexture::padding'.
+    """
+    #  reads the data member int Qt3DExtras::AtlasTexture::padding
+    return self.uglySide.call(
+        'ritual_get_10Qt3DExtras12AtlasTexture7padding',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @position.SET
+  def _setPosition(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect Qt3DExtras::AtlasTexture::position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('position', value, QRect)
+    #  writes the data member QRect Qt3DExtras::AtlasTexture::position
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras12AtlasTexture8position',
+        self._valueOf(value),
+    )
+
+  @padding.SET
+  def _setPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Qt3DExtras::AtlasTexture::padding'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('padding', value, int)
+    #  writes the data member int Qt3DExtras::AtlasTexture::padding
+    self.uglySide.call(
+        'ritual_set_10Qt3DExtras12AtlasTexture7padding', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,9 +162,59 @@ class AtlasTexture(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> AtlasTexture:
+    """
+    Gives a new Qt3DExtras::AtlasTexture made by Qt's copy constructor: a C++
+    Qt3DExtras::AtlasTexture of its own, which Python owns, holding what this
+    one holds.
+    """
+    return AtlasTexture(self)
+
+  def __deepcopy__(self, memo: dict) -> AtlasTexture:
+    """As '__copy__': C++ copies a Qt3DExtras::AtlasTexture whole."""
+    return AtlasTexture(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::AtlasTexture::AtlasTexture()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-atlastexture.html#AtlasTexture
+    """
+    #  Qt3DExtras::AtlasTexture::AtlasTexture()
+    self._noteCreation(AtlasTexture, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras12AtlasTextureC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: AtlasTexture) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DExtras::AtlasTexture::AtlasTexture(const Qt3DExtras::AtlasTexture
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-atlastexture.html#AtlasTexture
+
+    Parameters
+    ----------
+
+    other : AtlasTexture
+      Passed on as a value: Qt reads the C++ Qt3DExtras::AtlasTexture, which
+      stays Python's own.
+    """
+    #  Qt3DExtras::AtlasTexture::AtlasTexture(const Qt3DExtras::AtlasTexture
+    #      &other)
+    self._noteCreation(AtlasTexture, lambda: Rituals.call(
+        'ritual_ZN10Qt3DExtras12AtlasTextureC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

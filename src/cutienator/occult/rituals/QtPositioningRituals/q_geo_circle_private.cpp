@@ -566,3 +566,51 @@ size_t ritual_own_ZNK17QGeoCirclePrivate4hashEm(
     size_t seed) {
   return self->QGeoCirclePrivate::hash(seed);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoCoordinate QGeoCirclePrivate::m_center
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_17QGeoCirclePrivate8m_center(
+    QGeoCirclePrivate *self) {
+  return &self->m_center;
+}
+
+//  writes the data member QGeoCoordinate QGeoCirclePrivate::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoCirclePrivate8m_center(
+    QGeoCirclePrivate *self,
+    const QGeoCoordinate *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member qreal QGeoCirclePrivate::m_radius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QGeoCirclePrivate8m_radius(QGeoCirclePrivate *self) {
+  return self->m_radius;
+}
+
+//  writes the data member qreal QGeoCirclePrivate::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoCirclePrivate8m_radius(
+    QGeoCirclePrivate *self,
+    qreal value) {
+  self->m_radius = value;
+}
+
+//  reads the data member QGeoRectangle QGeoCirclePrivate::m_bbox
+extern "C" Q_DECL_EXPORT
+QGeoRectangle *ritual_get_17QGeoCirclePrivate6m_bbox(
+    QGeoCirclePrivate *self) {
+  return &self->m_bbox;
+}
+
+//  writes the data member QGeoRectangle QGeoCirclePrivate::m_bbox
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QGeoCirclePrivate6m_bbox(
+    QGeoCirclePrivate *self,
+    const QGeoRectangle *value) {
+  self->m_bbox = *value;
+}

@@ -330,6 +330,258 @@
     ],
     "ritual_own_ZN21QQuickItemViewPrivate19itemGeometryChangedEP10QQuickItem20QQuickGeometryChangeRK6QRectF": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate9itemCount": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate9itemCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate6buffer": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate6buffer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate10bufferMode": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate10bufferMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate22displayMarginBeginning": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate22displayMarginBeginning": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate16displayMarginEnd": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate16displayMarginEnd": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate15layoutDirection": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate15layoutDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate23verticalLayoutDirection": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate23verticalLayoutDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate12visibleItems": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate12visibleItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate24firstVisibleItemPosition": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate24firstVisibleItemPosition": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickItemViewPrivate12visibleIndex": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate12visibleIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate12currentIndex": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate12currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate11currentItem": ["address", "address"],
+    "ritual_set_21QQuickItemViewPrivate11currentItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate11trackedItem": ["address", "address"],
+    "ritual_set_21QQuickItemViewPrivate11trackedItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate14requestedIndex": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate14requestedIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate14currentChanges": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate14currentChanges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate15bufferedChanges": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate15bufferedChanges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate18highlightComponent": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate18highlightComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate14highlightRange": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate14highlightRange": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate19highlightRangeStart": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate19highlightRangeStart": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickItemViewPrivate17highlightRangeEnd": [
+      "double", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate17highlightRangeEnd": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickItemViewPrivate21highlightMoveDuration": [
+      "int", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate21highlightMoveDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate15headerComponent": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate15headerComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate6header": ["address", "address"],
+    "ritual_set_21QQuickItemViewPrivate6header": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate15footerComponent": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate15footerComponent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate6footer": ["address", "address"],
+    "ritual_set_21QQuickItemViewPrivate6footer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate12reusableFlag": ["int", "address"],
+    "ritual_set_21QQuickItemViewPrivate12reusableFlag": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQuickItemViewPrivate12transitioner": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate12transitioner": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate24releasePendingTransition": [
+      "address", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate24releasePendingTransition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QQuickItemViewPrivate9minExtent": ["double", "address"],
+    "ritual_set_21QQuickItemViewPrivate9minExtent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickItemViewPrivate9maxExtent": ["double", "address"],
+    "ritual_set_21QQuickItemViewPrivate9maxExtent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_21QQuickItemViewPrivate8ownModel": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate8ownModel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate4wrap": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate4wrap": ["nothing", "address", "bool"],
+    "ritual_get_21QQuickItemViewPrivate20keyNavigationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate20keyNavigationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate28explicitKeyNavigationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate28explicitKeyNavigationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate8inLayout": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate8inLayout": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate15inViewportMoved": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate15inViewportMoved": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate11forceLayout": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate11forceLayout": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate19currentIndexCleared": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate19currentIndexCleared": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate18haveHighlightRange": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate18haveHighlightRange": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate13autoHighlight": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate13autoHighlight": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate24highlightRangeStartValid": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate24highlightRangeStartValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate22highlightRangeEndValid": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate22highlightRangeEndValid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate15fillCacheBuffer": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate15fillCacheBuffer": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate9inRequest": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate9inRequest": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate26runDelayedRemoveTransition": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate26runDelayedRemoveTransition": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate17delegateValidated": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate17delegateValidated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate10isClearing": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate10isClearing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate16explicitDelegate": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate16explicitDelegate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate27explicitDelegateModelAccess": [
+      "bool", "address"
+    ],
+    "ritual_set_21QQuickItemViewPrivate27explicitDelegateModelAccess": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQuickItemViewPrivate8inRefill": ["bool", "address"],
+    "ritual_set_21QQuickItemViewPrivate8inRefill": [
+      "nothing", "address", "bool"
     ]
   }
 }

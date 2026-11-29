@@ -216,3 +216,42 @@ void ritual_ZN31QQmlItemSelectionRangeValueTypeD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_itemmodel)
+
+//  QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType()
+extern "C" Q_DECL_EXPORT
+QQmlItemSelectionRangeValueType *ritual_ZN31QQmlItemSelectionRangeValueTypeC1Ev() {
+  return new QQmlItemSelectionRangeValueType();
+}
+
+//  QQmlItemSelectionRangeValueType::QQmlItemSelectionRangeValueType(const
+//      QQmlItemSelectionRangeValueType &other)
+extern "C" Q_DECL_EXPORT
+QQmlItemSelectionRangeValueType *ritual_ZN31QQmlItemSelectionRangeValueTypeC1ERKS_(
+    const QQmlItemSelectionRangeValueType *other) {
+  return new QQmlItemSelectionRangeValueType(*other);
+}
+
+//  reads the data member QItemSelectionRange
+//      QQmlItemSelectionRangeValueType::v
+extern "C" Q_DECL_EXPORT
+QItemSelectionRange *ritual_get_31QQmlItemSelectionRangeValueType1v(
+    QQmlItemSelectionRangeValueType *self) {
+  return &self->v;
+}
+
+//  writes the data member QItemSelectionRange
+//      QQmlItemSelectionRangeValueType::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQmlItemSelectionRangeValueType1v(
+    QQmlItemSelectionRangeValueType *self,
+    const QItemSelectionRange *value) {
+  self->v = *value;
+}
+
+#endif  // QT_CONFIG(qml_itemmodel)

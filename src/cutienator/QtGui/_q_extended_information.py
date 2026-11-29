@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,8 +50,10 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QExtendedInformation that has a ritual and that
   Python can call so far, 11 names in all: 'isDir', 'isFile', 'isSystem',
   '__eq__', 'isCaseSensitive', 'type', 'isSymLink', 'isHidden', 'fileInfo',
-  'lastModified', 'size'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'lastModified', 'size'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QExtendedInformation that Python can
+  read are attributes, 3 in all: 'displayType', 'icon', 'mFileInfo'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,12 +122,58 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QExtendedInformation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  displayType = Field()
+  icon = Field()
+  mFileInfo = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @displayType.GET
+  def _getDisplayType(self) -> str:
+    """
+    Reads Qt's data member 'QString QExtendedInformation::displayType'.
+    """
+    #  reads the data member QString QExtendedInformation::displayType
+    return self.uglySide.call(
+        'ritual_get_20QExtendedInformation11displayType',
+    )
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QExtendedInformation::icon' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QExtendedInformation. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon QExtendedInformation::icon
+    address = self.uglySide.call('ritual_get_20QExtendedInformation4icon')
+    from . import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @mFileInfo.GET
+  def _getMFileInfo(self) -> QFileInfo:
+    """
+    Reads Qt's data member 'QFileInfo QExtendedInformation::mFileInfo' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QExtendedInformation. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFileInfo QExtendedInformation::mFileInfo
+    address = self.uglySide.call(
+        'ritual_get_20QExtendedInformation9mFileInfo',
+    )
+    from ..QtCore import QFileInfo
+    return QFileInfo._cuteInside(address, self)
 
   def isCaseSensitive(self) -> bool:
     """
@@ -248,6 +298,47 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @displayType.SET
+  def _setDisplayType(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QExtendedInformation::displayType'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('displayType', value, str)
+    #  writes the data member QString QExtendedInformation::displayType
+    self.uglySide.call(
+        'ritual_set_20QExtendedInformation11displayType', value,
+    )
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QExtendedInformation::icon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QExtendedInformation::icon
+    self.uglySide.call(
+        'ritual_set_20QExtendedInformation4icon', self._valueOf(value),
+    )
+
+  @mFileInfo.SET
+  def _setMFileInfo(self, value: QFileInfo) -> None:
+    """
+    Writes Qt's data member 'QFileInfo QExtendedInformation::mFileInfo'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QFileInfo
+    if not isinstance(value, QFileInfo):
+      raise TypeException('mFileInfo', value, QFileInfo)
+    #  writes the data member QFileInfo QExtendedInformation::mFileInfo
+    self.uglySide.call(
+        'ritual_set_20QExtendedInformation9mFileInfo', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -255,6 +346,18 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QExtendedInformation:
+    """
+    Gives a new QExtendedInformation made by Qt's copy constructor: a C++
+    QExtendedInformation of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QExtendedInformation(self)
+
+  def __deepcopy__(self, memo: dict) -> QExtendedInformation:
+    """As '__copy__': C++ copies a QExtendedInformation whole."""
+    return QExtendedInformation(self)
 
   @overload(THIS)
   def __eq__(self, fileInfo: QExtendedInformation) -> bool:
@@ -327,6 +430,29 @@ class QExtendedInformation(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QExtendedInformation, lambda: Rituals.call(
         'ritual_ZN20QExtendedInformationC1ERK9QFileInfo',
         self._valueOf(info),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QExtendedInformation) -> None:
+    """
+    Notes what was given, for Qt's
+    'QExtendedInformation::QExtendedInformation(const QExtendedInformation
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qextendedinformation.html#QExtendedInformation
+
+    Parameters
+    ----------
+
+    other : QExtendedInformation
+      Passed on as a value: Qt reads the C++ QExtendedInformation, which
+      stays Python's own.
+    """
+    #  QExtendedInformation::QExtendedInformation(const QExtendedInformation
+    #      &other)
+    self._noteCreation(QExtendedInformation, lambda: Rituals.call(
+        'ritual_ZN20QExtendedInformationC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

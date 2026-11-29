@@ -15,9 +15,11 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,8 +56,8 @@ class Unit(CuteMixin, metaclass=MetaCute):
   'stringAtInternal', 'functionAt', 'classAt', 'templateObjectAt', 'blockAt',
   'lookupTable', 'regexpAt', 'jsClassAt', 'translations', 'importEntryTable',
   'localExportEntryTable', 'indirectExportEntryTable',
-  'starExportEntryTable', 'verifyHeader'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'starExportEntryTable', 'verifyHeader'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -578,9 +580,54 @@ class Unit(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Unit:
+    """
+    Gives a new QV4::CompiledData::Unit made by Qt's copy constructor: a C++
+    QV4::CompiledData::Unit of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Unit(self)
+
+  def __deepcopy__(self, memo: dict) -> Unit:
+    """As '__copy__': C++ copies a QV4::CompiledData::Unit whole."""
+    return Unit(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Unit::Unit()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-unit.html#Unit
+    """
+    #  QV4::CompiledData::Unit::Unit()
+    self._noteCreation(Unit, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData4UnitC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Unit) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Unit::Unit(const
+    QV4::CompiledData::Unit &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-unit.html#Unit
+
+    Parameters
+    ----------
+
+    other : Unit
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Unit, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::Unit::Unit(const QV4::CompiledData::Unit &other)
+    self._noteCreation(Unit, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData4UnitC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

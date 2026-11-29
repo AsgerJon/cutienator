@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -51,7 +53,11 @@ class QSettingsPrivate(QObjectPrivate):
   'setStatus', 'requestUpdate', 'update', 'variantListToStringList',
   'stringListToVariantList', 'variantToString', 'stringToVariant',
   'iniUnescapedKey', 'splitArgs'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QSettingsPrivate that Python can read are attributes, 9 in all:
+  'format', 'scope', 'organizationName', 'applicationName', 'groupPrefix',
+  'fallbacks', 'pendingChanges', 'atomicSyncOnly', 'status'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -384,12 +390,112 @@ class QSettingsPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSettingsPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  format = Field()
+  scope = Field()
+  organizationName = Field()
+  applicationName = Field()
+  groupPrefix = Field()
+  fallbacks = Field()
+  pendingChanges = Field()
+  atomicSyncOnly = Field()
+  status = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format.GET
+  def _getFormat(self) -> QSettings.Format:
+    """
+    Reads Qt's data member 'QSettings::Format QSettingsPrivate::format'.
+    """
+    #  reads the data member QSettings::Format QSettingsPrivate::format
+    return QSettings.Format(self.uglySide.call(
+        'ritual_get_16QSettingsPrivate6format',
+    ))
+
+  @scope.GET
+  def _getScope(self) -> QSettings.Scope:
+    """
+    Reads Qt's data member 'QSettings::Scope QSettingsPrivate::scope'.
+    """
+    #  reads the data member QSettings::Scope QSettingsPrivate::scope
+    return QSettings.Scope(self.uglySide.call(
+        'ritual_get_16QSettingsPrivate5scope',
+    ))
+
+  @organizationName.GET
+  def _getOrganizationName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSettingsPrivate::organizationName'.
+    """
+    #  reads the data member QString QSettingsPrivate::organizationName
+    return self.uglySide.call(
+        'ritual_get_16QSettingsPrivate16organizationName',
+    )
+
+  @applicationName.GET
+  def _getApplicationName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSettingsPrivate::applicationName'.
+    """
+    #  reads the data member QString QSettingsPrivate::applicationName
+    return self.uglySide.call(
+        'ritual_get_16QSettingsPrivate15applicationName',
+    )
+
+  @groupPrefix.GET
+  def _getGroupPrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QSettingsPrivate::groupPrefix'.
+    """
+    #  reads the data member QString QSettingsPrivate::groupPrefix
+    return self.uglySide.call('ritual_get_16QSettingsPrivate11groupPrefix')
+
+  @fallbacks.GET
+  def _getFallbacks(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSettingsPrivate::fallbacks'.
+    """
+    #  reads the data member bool QSettingsPrivate::fallbacks
+    return self.uglySide.call('ritual_get_16QSettingsPrivate9fallbacks')
+
+  @pendingChanges.GET
+  def _getPendingChanges(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSettingsPrivate::pendingChanges'.
+    """
+    #  reads the data member bool QSettingsPrivate::pendingChanges
+    return self.uglySide.call(
+        'ritual_get_16QSettingsPrivate14pendingChanges',
+    )
+
+  @atomicSyncOnly.GET
+  def _getAtomicSyncOnly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSettingsPrivate::atomicSyncOnly'.
+    """
+    #  reads the data member bool QSettingsPrivate::atomicSyncOnly
+    return self.uglySide.call(
+        'ritual_get_16QSettingsPrivate14atomicSyncOnly',
+    )
+
+  @status.GET
+  def _getStatus(self) -> QSettings.Status:
+    """
+    Reads Qt's data member 'QSettings::Status QSettingsPrivate::status'.
+    """
+    #  reads the data member QSettings::Status QSettingsPrivate::status
+    return QSettings.Status(self.uglySide.call(
+        'ritual_get_16QSettingsPrivate6status',
+    ))
 
   @overload(str, ChildSpec)
   def children(self, prefix: str, spec: ChildSpec) -> QStringList:
@@ -449,6 +555,113 @@ class QSettingsPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format.SET
+  def _setFormat(self, value: QSettings.Format) -> None:
+    """
+    Writes Qt's data member 'QSettings::Format QSettingsPrivate::format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSettings.Format):
+      raise TypeException('format', value, QSettings.Format)
+    #  writes the data member QSettings::Format QSettingsPrivate::format
+    self.uglySide.call('ritual_set_16QSettingsPrivate6format', value.value)
+
+  @scope.SET
+  def _setScope(self, value: QSettings.Scope) -> None:
+    """
+    Writes Qt's data member 'QSettings::Scope QSettingsPrivate::scope'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSettings.Scope):
+      raise TypeException('scope', value, QSettings.Scope)
+    #  writes the data member QSettings::Scope QSettingsPrivate::scope
+    self.uglySide.call('ritual_set_16QSettingsPrivate5scope', value.value)
+
+  @organizationName.SET
+  def _setOrganizationName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSettingsPrivate::organizationName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('organizationName', value, str)
+    #  writes the data member QString QSettingsPrivate::organizationName
+    self.uglySide.call(
+        'ritual_set_16QSettingsPrivate16organizationName', value,
+    )
+
+  @applicationName.SET
+  def _setApplicationName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSettingsPrivate::applicationName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('applicationName', value, str)
+    #  writes the data member QString QSettingsPrivate::applicationName
+    self.uglySide.call(
+        'ritual_set_16QSettingsPrivate15applicationName', value,
+    )
+
+  @groupPrefix.SET
+  def _setGroupPrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSettingsPrivate::groupPrefix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('groupPrefix', value, str)
+    #  writes the data member QString QSettingsPrivate::groupPrefix
+    self.uglySide.call('ritual_set_16QSettingsPrivate11groupPrefix', value)
+
+  @fallbacks.SET
+  def _setFallbacks(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSettingsPrivate::fallbacks'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fallbacks', value, bool)
+    #  writes the data member bool QSettingsPrivate::fallbacks
+    self.uglySide.call('ritual_set_16QSettingsPrivate9fallbacks', value)
+
+  @pendingChanges.SET
+  def _setPendingChanges(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSettingsPrivate::pendingChanges'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingChanges', value, bool)
+    #  writes the data member bool QSettingsPrivate::pendingChanges
+    self.uglySide.call(
+        'ritual_set_16QSettingsPrivate14pendingChanges', value,
+    )
+
+  @atomicSyncOnly.SET
+  def _setAtomicSyncOnly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSettingsPrivate::atomicSyncOnly'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('atomicSyncOnly', value, bool)
+    #  writes the data member bool QSettingsPrivate::atomicSyncOnly
+    self.uglySide.call(
+        'ritual_set_16QSettingsPrivate14atomicSyncOnly', value,
+    )
+
+  @status.SET
+  def _setStatus(self, value: QSettings.Status) -> None:
+    """
+    Writes Qt's data member 'QSettings::Status QSettingsPrivate::status'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSettings.Status):
+      raise TypeException('status', value, QSettings.Status)
+    #  writes the data member QSettings::Status QSettingsPrivate::status
+    self.uglySide.call('ritual_set_16QSettingsPrivate6status', value.value)
 
   @overload(QSettings.Status)
   def setStatus(self, status: QSettings.Status) -> None:

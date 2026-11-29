@@ -47,8 +47,8 @@ class EnterKeyAction(QObject):
 
   Every function of Qt's QtVirtualKeyboard::EnterKeyAction that has a ritual
   and that Python can call so far, 3 names in all: 'metaObject', 'tr',
-  'qmlAttachedProperties'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'qmlAttachedProperties'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +67,7 @@ class EnterKeyAction(QObject):
   What has no ritual
   ------------------
 
-  2 of the 9 functions Qt declares: 2 not a gap.
+  2 of the 10 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -252,6 +252,21 @@ class EnterKeyAction(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtVirtualKeyboard::EnterKeyAction::EnterKeyAction()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtvirtualkeyboard-enterkeyaction.html
+    """
+    #  QtVirtualKeyboard::EnterKeyAction::EnterKeyAction()
+    self._noteCreation(EnterKeyAction, lambda: Rituals.call(
+        'ritual_ZN17QtVirtualKeyboard14EnterKeyActionC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

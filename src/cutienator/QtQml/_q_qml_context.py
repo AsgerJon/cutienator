@@ -11,13 +11,15 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl, QVariant
   from . import QJSValue, QQmlContextPrivate, QQmlEngine
@@ -47,12 +49,13 @@ class QQmlContext(QObject):
   -----------
 
   Every function of Qt's QQmlContext that has a ritual and that Python can
-  call so far, 19 names in all: 'metaObject', 'tr', 'd_func', 'isValid',
+  call so far, 20 names in all: 'metaObject', 'tr', 'd_func', 'isValid',
   'engine', 'parentContext', 'childContexts', 'contextObject',
   'setContextObject', 'contextProperty', 'setContextProperty',
-  'nameForObject', 'objectForName', 'findObjectRecursively',
-  'findObjectsRecursively', 'resolvedUrl', 'setBaseUrl', 'baseUrl',
-  'importedScript'. It can be made from Python, in 4 ways; see '__init__'.
+  'setContextProperties', 'nameForObject', 'objectForName',
+  'findObjectRecursively', 'findObjectsRecursively', 'resolvedUrl',
+  'setBaseUrl', 'baseUrl', 'importedScript'. It can be made from Python, in 4
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +68,6 @@ class QQmlContext(QObject):
     Python what 'QQmlContextPrivate *QQmlContext::d_func()' takes.
   - Qt's 'QQmlContext::~QQmlContext()': the destructor: Python never removes
     a C++ QQmlContext.
-  - Qt's 'void QQmlContext::setContextProperties(const QList<PropertyPair>
-    &properties)': names 'QList<QQmlContext::PropertyPair>', which has no
-    cute class yet.
 
   What has no ritual
   ------------------
@@ -88,9 +88,6 @@ class QQmlContext(QObject):
   - Qt tells when it has removed the C++ QQmlContext. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QQmlContext that has no cute function yet,
-    'setContextProperties', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlContext, each a class in here as in
@@ -109,8 +106,10 @@ class QQmlContext(QObject):
     What exists
     -----------
 
-    No function of Qt's QQmlContext::PropertyPair yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QQmlContext::PropertyPair yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlContext::PropertyPair that Python can read are attributes, 2 in all:
+    'name', 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -155,6 +154,14 @@ class QQmlContext(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlContext::PropertyPair, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    value = Field()
 
     #  Virtual Variables
 
@@ -162,9 +169,62 @@ class QQmlContext(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QQmlContext::PropertyPair::name'.
+      """
+      #  reads the data member QString QQmlContext::PropertyPair::name
+      return self.uglySide.call(
+          'ritual_get_11QQmlContext12PropertyPair4name',
+      )
+
+    @value.GET
+    def _getValue(self) -> QVariant:
+      """
+      Reads Qt's data member 'QVariant QQmlContext::PropertyPair::value' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QQmlContext::PropertyPair. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QVariant QQmlContext::PropertyPair::value
+      address = self.uglySide.call(
+          'ritual_get_11QQmlContext12PropertyPair5value',
+      )
+      from ..QtCore import QVariant
+      return QVariant._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QQmlContext::PropertyPair::name'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QQmlContext::PropertyPair::name
+      self.uglySide.call(
+          'ritual_set_11QQmlContext12PropertyPair4name', value,
+      )
+
+    @value.SET
+    def _setValue(self, value: QVariant) -> None:
+      """
+      Writes Qt's data member 'QVariant QQmlContext::PropertyPair::value'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QVariant
+      if not isinstance(value, QVariant):
+        raise TypeException('value', value, QVariant)
+      #  writes the data member QVariant QQmlContext::PropertyPair::value
+      self.uglySide.call(
+          'ritual_set_11QQmlContext12PropertyPair5value',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,9 +234,60 @@ class QQmlContext(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PropertyPair:
+      """
+      Gives a new QQmlContext::PropertyPair made by Qt's copy constructor: a
+      C++ QQmlContext::PropertyPair of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlContext.PropertyPair(self)
+
+    def __deepcopy__(self, memo: dict) -> PropertyPair:
+      """As '__copy__': C++ copies a QQmlContext::PropertyPair whole."""
+      return QQmlContext.PropertyPair(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlContext::PropertyPair::PropertyPair()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontext-propertypair.html#PropertyPair
+      """
+      #  QQmlContext::PropertyPair::PropertyPair()
+      self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.call(
+          'ritual_ZN11QQmlContext12PropertyPairC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QQmlContext.PropertyPair) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlContext::PropertyPair::PropertyPair(const
+      QQmlContext::PropertyPair &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlcontext-propertypair.html#PropertyPair
+
+      Parameters
+      ----------
+
+      other : QQmlContext.PropertyPair
+        Passed on as a value: Qt reads the C++ QQmlContext::PropertyPair,
+        which stays Python's own.
+      """
+      #  QQmlContext::PropertyPair::PropertyPair(const
+      #      QQmlContext::PropertyPair &other)
+      self._noteCreation(QQmlContext.PropertyPair, lambda: Rituals.call(
+          'ritual_ZN11QQmlContext12PropertyPairC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,6 +308,19 @@ class QQmlContext(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQmlContext::PropertyPair>': the list of
+  #  QQmlContext::PropertyPair, which 'QList[PropertyPair]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQmlContext::PropertyPair.
+  QList.createKind(
+      PropertyPair, 'value',
+      make='ritual_list_make_QQmlContext__PropertyPair',
+      add='ritual_list_add_QQmlContext__PropertyPair',
+      size='ritual_list_size_QQmlContext__PropertyPair',
+      at='ritual_list_at_QQmlContext__PropertyPair',
+      drop='ritual_list_drop_QQmlContext__PropertyPair',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -655,6 +779,31 @@ class QQmlContext(QObject):
         name, self._valueOf(value),
     )
 
+  @overload(QList[PropertyPair])
+  def setContextProperties(self, properties: QList[PropertyPair]) -> None:
+    """
+    Calls Qt's 'void QQmlContext::setContextProperties(const
+    QList<PropertyPair> &properties)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlcontext.html#setContextProperties
+
+    Parameters
+    ----------
+
+    properties : QList[PropertyPair]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQmlContext::setContextProperties(const QList<PropertyPair>
+    #      &properties)
+    self.uglySide.call(
+        'ritual_ZN11QQmlContext20setContextPropertiesERK5QListINS_12Propert'
+        'yPairEE',
+        self._valueOf(properties),
+    )
+
   @overload(QUrl)
   def setBaseUrl(self, baseUrl: QUrl) -> None:
     """
@@ -844,19 +993,6 @@ class QQmlContext(QObject):
     address = self.uglySide.call('ritual_ZN11QQmlContext6d_funcEv')
     from . import QQmlContextPrivate
     return QQmlContextPrivate._cuteAt(address)
-
-  @staticmethod
-  def setContextProperties(*__, **_) -> Never:
-    """
-    Qt's 'void QQmlContext::setContextProperties(const QList<PropertyPair>
-    &properties)': names 'QList<QQmlContext::PropertyPair>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQmlContext.setContextProperties' has no cute function yet. Qt's "
-        "'void QQmlContext::setContextProperties(const QList<PropertyPair> "
-        "&properties)': names 'QList<QQmlContext::PropertyPair>', which has "
-        "no cute class yet.")
 
 
 #  Qt's 'QList<QQmlContext *>': the list of QQmlContext, which

@@ -265,3 +265,23 @@ bool ritual_ZNK19QtMultimediaPrivate22QPlatformAudioIOStream15isStopRequestedESt
     const std::memory_order *memory_order) {
   return self->isStopRequested(*memory_order);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QAudioDevice
+//      QtMultimediaPrivate::QPlatformAudioIOStream::m_audioDevice
+extern "C" Q_DECL_EXPORT
+QAudioDevice *ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream13m_audioDevice(
+    QtMultimediaPrivate::QPlatformAudioIOStream *self) {
+  return new QAudioDevice(self->m_audioDevice);
+}
+
+//  reads the data member const QAudioFormat
+//      QtMultimediaPrivate::QPlatformAudioIOStream::m_format
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream8m_format(
+    QtMultimediaPrivate::QPlatformAudioIOStream *self) {
+  return new QAudioFormat(self->m_format);
+}

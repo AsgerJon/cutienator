@@ -176,3 +176,21 @@ extern "C" Q_DECL_EXPORT
 QSvgNode::Type ritual_own_ZNK11QSvgEllipse4typeEv(const QSvgEllipse *self) {
   return self->QSvgEllipse::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QSvgEllipse::m_bounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_11QSvgEllipse8m_bounds(QSvgEllipse *self) {
+  return &self->m_bounds;
+}
+
+//  writes the data member QRectF QSvgEllipse::m_bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QSvgEllipse8m_bounds(
+    QSvgEllipse *self,
+    const QRectF *value) {
+  self->m_bounds = *value;
+}

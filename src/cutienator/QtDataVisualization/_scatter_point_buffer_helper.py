@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import AbstractObjectHelper
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -53,8 +57,10 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
 
   Every function of Qt's ScatterPointBufferHelper that has a ritual and that
   Python can call so far, 4 names in all: 'pointBuf', 'popPoint',
-  'setScaleY', 'updateUVs'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setScaleY', 'updateUVs'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's ScatterPointBufferHelper that Python
+  can read are attributes, 4 in all: 'm_pointbuffer', 'm_bufferedPoints',
+  'm_oldRemoveIndex', 'm_scaleY'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +76,7 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   What has no ritual
   ------------------
 
-  3 of the 10 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 11 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -117,6 +123,15 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterPointBufferHelper, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_pointbuffer = Field()
+  m_bufferedPoints = Field()
+  m_oldRemoveIndex = Field()
+  m_scaleY = Field()
 
   #  Virtual Variables
 
@@ -124,9 +139,113 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_pointbuffer.GET
+  def _getM_pointbuffer(self) -> int:
+    """
+    Reads Qt's data member 'GLuint ScatterPointBufferHelper::m_pointbuffer'.
+    """
+    #  reads the data member GLuint ScatterPointBufferHelper::m_pointbuffer
+    return self.uglySide.call(
+        'ritual_get_24ScatterPointBufferHelper13m_pointbuffer',
+    )
+
+  @m_bufferedPoints.GET
+  def _getM_bufferedPoints(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QList<QVector3D>
+    ScatterPointBufferHelper::m_bufferedPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    ScatterPointBufferHelper. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QVector3D>
+    #      ScatterPointBufferHelper::m_bufferedPoints
+    address = self.uglySide.call(
+        'ritual_get_24ScatterPointBufferHelper16m_bufferedPoints',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_oldRemoveIndex.GET
+  def _getM_oldRemoveIndex(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterPointBufferHelper::m_oldRemoveIndex'.
+    """
+    #  reads the data member int ScatterPointBufferHelper::m_oldRemoveIndex
+    return self.uglySide.call(
+        'ritual_get_24ScatterPointBufferHelper16m_oldRemoveIndex',
+    )
+
+  @m_scaleY.GET
+  def _getM_scaleY(self) -> float:
+    """
+    Reads Qt's data member 'float ScatterPointBufferHelper::m_scaleY'.
+    """
+    #  reads the data member float ScatterPointBufferHelper::m_scaleY
+    return self.uglySide.call(
+        'ritual_get_24ScatterPointBufferHelper8m_scaleY',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_pointbuffer.SET
+  def _setM_pointbuffer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'GLuint ScatterPointBufferHelper::m_pointbuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pointbuffer', value, int)
+    #  writes the data member GLuint ScatterPointBufferHelper::m_pointbuffer
+    self.uglySide.call(
+        'ritual_set_24ScatterPointBufferHelper13m_pointbuffer', value,
+    )
+
+  @m_bufferedPoints.SET
+  def _setM_bufferedPoints(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QList<QVector3D>
+    ScatterPointBufferHelper::m_bufferedPoints'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_bufferedPoints', value, QList[QVector3D])
+    #  writes the data member QList<QVector3D>
+    #      ScatterPointBufferHelper::m_bufferedPoints
+    self.uglySide.call(
+        'ritual_set_24ScatterPointBufferHelper16m_bufferedPoints',
+        self._valueOf(value),
+    )
+
+  @m_oldRemoveIndex.SET
+  def _setM_oldRemoveIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterPointBufferHelper::m_oldRemoveIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_oldRemoveIndex', value, int)
+    #  writes the data member int ScatterPointBufferHelper::m_oldRemoveIndex
+    self.uglySide.call(
+        'ritual_set_24ScatterPointBufferHelper16m_oldRemoveIndex', value,
+    )
+
+  @m_scaleY.SET
+  def _setM_scaleY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ScatterPointBufferHelper::m_scaleY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleY', value, int, float)
+    #  writes the data member float ScatterPointBufferHelper::m_scaleY
+    self.uglySide.call(
+        'ritual_set_24ScatterPointBufferHelper8m_scaleY', value,
+    )
 
   @overload(float)
   def setScaleY(self, scale: float) -> None:
@@ -155,6 +274,18 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ScatterPointBufferHelper:
+    """
+    Gives a new ScatterPointBufferHelper made by Qt's copy constructor: a C++
+    ScatterPointBufferHelper of its own, which Python owns, holding what this
+    one holds.
+    """
+    return ScatterPointBufferHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> ScatterPointBufferHelper:
+    """As '__copy__': C++ copies a ScatterPointBufferHelper whole."""
+    return ScatterPointBufferHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -172,6 +303,29 @@ class ScatterPointBufferHelper(AbstractObjectHelper):
     #  ScatterPointBufferHelper::ScatterPointBufferHelper()
     self._noteCreation(ScatterPointBufferHelper, lambda: Rituals.call(
         'ritual_ZN24ScatterPointBufferHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScatterPointBufferHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'ScatterPointBufferHelper::ScatterPointBufferHelper(const
+    ScatterPointBufferHelper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterpointbufferhelper.html
+
+    Parameters
+    ----------
+
+    other : ScatterPointBufferHelper
+      Passed on as a value: Qt reads the C++ ScatterPointBufferHelper, which
+      stays Python's own.
+    """
+    #  ScatterPointBufferHelper::ScatterPointBufferHelper(const
+    #      ScatterPointBufferHelper &other)
+    self._noteCreation(ScatterPointBufferHelper, lambda: Rituals.call(
+        'ritual_ZN24ScatterPointBufferHelperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

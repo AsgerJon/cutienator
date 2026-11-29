@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,6 +54,9 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
   Python can call so far, 6 names in all: 'q_func', 'requestItems',
   'applyDelegateChange', 'applyDelegateModelAccessChange', 'connectModel',
   'disconnectModel'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickRepeaterPrivate that Python can read are
+  attributes, 5 in all: 'ownModel', 'delegateValidated', 'explicitDelegate',
+  'explicitDelegateModelAccess', 'itemCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +101,16 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRepeaterPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ownModel = Field()
+  delegateValidated = Field()
+  explicitDelegate = Field()
+  explicitDelegateModelAccess = Field()
+  itemCount = Field()
 
   #  Virtual Variables
 
@@ -103,9 +118,121 @@ class QQuickRepeaterPrivate(QQuickItemPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ownModel.GET
+  def _getOwnModel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRepeaterPrivate::ownModel'.
+    """
+    #  reads the data member bool QQuickRepeaterPrivate::ownModel
+    return self.uglySide.call('ritual_get_21QQuickRepeaterPrivate8ownModel')
+
+  @delegateValidated.GET
+  def _getDelegateValidated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRepeaterPrivate::delegateValidated'.
+    """
+    #  reads the data member bool QQuickRepeaterPrivate::delegateValidated
+    return self.uglySide.call(
+        'ritual_get_21QQuickRepeaterPrivate17delegateValidated',
+    )
+
+  @explicitDelegate.GET
+  def _getExplicitDelegate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRepeaterPrivate::explicitDelegate'.
+    """
+    #  reads the data member bool QQuickRepeaterPrivate::explicitDelegate
+    return self.uglySide.call(
+        'ritual_get_21QQuickRepeaterPrivate16explicitDelegate',
+    )
+
+  @explicitDelegateModelAccess.GET
+  def _getExplicitDelegateModelAccess(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickRepeaterPrivate::explicitDelegateModelAccess'.
+    """
+    #  reads the data member bool
+    #      QQuickRepeaterPrivate::explicitDelegateModelAccess
+    return self.uglySide.call(
+        'ritual_get_21QQuickRepeaterPrivate27explicitDelegateModelAccess',
+    )
+
+  @itemCount.GET
+  def _getItemCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickRepeaterPrivate::itemCount'.
+    """
+    #  reads the data member int QQuickRepeaterPrivate::itemCount
+    return self.uglySide.call('ritual_get_21QQuickRepeaterPrivate9itemCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ownModel.SET
+  def _setOwnModel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRepeaterPrivate::ownModel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ownModel', value, bool)
+    #  writes the data member bool QQuickRepeaterPrivate::ownModel
+    self.uglySide.call('ritual_set_21QQuickRepeaterPrivate8ownModel', value)
+
+  @delegateValidated.SET
+  def _setDelegateValidated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRepeaterPrivate::delegateValidated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('delegateValidated', value, bool)
+    #  writes the data member bool QQuickRepeaterPrivate::delegateValidated
+    self.uglySide.call(
+        'ritual_set_21QQuickRepeaterPrivate17delegateValidated', value,
+    )
+
+  @explicitDelegate.SET
+  def _setExplicitDelegate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRepeaterPrivate::explicitDelegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitDelegate', value, bool)
+    #  writes the data member bool QQuickRepeaterPrivate::explicitDelegate
+    self.uglySide.call(
+        'ritual_set_21QQuickRepeaterPrivate16explicitDelegate', value,
+    )
+
+  @explicitDelegateModelAccess.SET
+  def _setExplicitDelegateModelAccess(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickRepeaterPrivate::explicitDelegateModelAccess'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitDelegateModelAccess', value, bool)
+    #  writes the data member bool
+    #      QQuickRepeaterPrivate::explicitDelegateModelAccess
+    self.uglySide.call(
+        'ritual_set_21QQuickRepeaterPrivate27explicitDelegateModelAccess',
+        value,
+    )
+
+  @itemCount.SET
+  def _setItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickRepeaterPrivate::itemCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemCount', value, int)
+    #  writes the data member int QQuickRepeaterPrivate::itemCount
+    self.uglySide.call('ritual_set_21QQuickRepeaterPrivate9itemCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

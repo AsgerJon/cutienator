@@ -43,3 +43,39 @@ void ritual_ZN27QQuickGraphicsDevicePrivateD1Ev(
     QQuickGraphicsDevicePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QAtomicInt QQuickGraphicsDevicePrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_27QQuickGraphicsDevicePrivate3ref(
+    QQuickGraphicsDevicePrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QQuickGraphicsDevicePrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGraphicsDevicePrivate3ref(
+    QQuickGraphicsDevicePrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member Type QQuickGraphicsDevicePrivate::type
+extern "C" Q_DECL_EXPORT
+QQuickGraphicsDevicePrivate::Type ritual_get_27QQuickGraphicsDevicePrivate4type(
+    QQuickGraphicsDevicePrivate *self) {
+  return self->type;
+}
+
+//  writes the data member Type QQuickGraphicsDevicePrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickGraphicsDevicePrivate4type(
+    QQuickGraphicsDevicePrivate *self,
+    QQuickGraphicsDevicePrivate::Type value) {
+  self->type = value;
+}

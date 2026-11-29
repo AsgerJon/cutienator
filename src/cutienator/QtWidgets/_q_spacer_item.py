@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,8 +48,10 @@ class QSpacerItem(QLayoutItem):
   Every function of Qt's QSpacerItem that has a ritual and that Python can
   call so far, 10 names in all: 'changeSize', 'sizeHint', 'minimumSize',
   'maximumSize', 'expandingDirections', 'isEmpty', 'setGeometry', 'geometry',
-  'spacerItem', 'sizePolicy'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'spacerItem', 'sizePolicy'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QSpacerItem that Python can read are
+  attributes, 4 in all: 'width', 'height', 'sizeP', 'rect'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,60 @@ class QSpacerItem(QLayoutItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSpacerItem, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
+  sizeP = Field()
+  rect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QSpacerItem::width'.
+    """
+    #  reads the data member int QSpacerItem::width
+    return self.uglySide.call('ritual_get_11QSpacerItem5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QSpacerItem::height'.
+    """
+    #  reads the data member int QSpacerItem::height
+    return self.uglySide.call('ritual_get_11QSpacerItem6height')
+
+  @sizeP.GET
+  def _getSizeP(self) -> QSizePolicy:
+    """
+    Reads Qt's data member 'QSizePolicy QSpacerItem::sizeP' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSpacerItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSizePolicy QSpacerItem::sizeP
+    address = self.uglySide.call('ritual_get_11QSpacerItem5sizeP')
+    return QSizePolicy._cuteInside(address, self)
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QSpacerItem::rect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSpacerItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QSpacerItem::rect
+    address = self.uglySide.call('ritual_get_11QSpacerItem4rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def sizeHint(self) -> QSize:
     """
@@ -232,6 +285,53 @@ class QSpacerItem(QLayoutItem):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpacerItem::width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QSpacerItem::width
+    self.uglySide.call('ritual_set_11QSpacerItem5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSpacerItem::height'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QSpacerItem::height
+    self.uglySide.call('ritual_set_11QSpacerItem6height', value)
+
+  @sizeP.SET
+  def _setSizeP(self, value: QSizePolicy) -> None:
+    """
+    Writes Qt's data member 'QSizePolicy QSpacerItem::sizeP'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSizePolicy):
+      raise TypeException('sizeP', value, QSizePolicy)
+    #  writes the data member QSizePolicy QSpacerItem::sizeP
+    self.uglySide.call(
+        'ritual_set_11QSpacerItem5sizeP', self._valueOf(value),
+    )
+
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QSpacerItem::rect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect QSpacerItem::rect
+    self.uglySide.call('ritual_set_11QSpacerItem4rect', self._valueOf(value))
+
   @overload(QRect)
   def setGeometry(self, r: QRect) -> None:
     """
@@ -258,6 +358,17 @@ class QSpacerItem(QLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSpacerItem:
+    """
+    Gives a new QSpacerItem made by Qt's copy constructor: a C++ QSpacerItem
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QSpacerItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QSpacerItem:
+    """As '__copy__': C++ copies a QSpacerItem whole."""
+    return QSpacerItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,6 +413,26 @@ class QSpacerItem(QLayoutItem):
     self._noteCreation(QSpacerItem, lambda: Rituals.call(
         'ritual_ZN11QSpacerItemC1EiiN11QSizePolicy6PolicyES1_',
         w, h, hData.value, vData.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSpacerItem) -> None:
+    """
+    Notes what was given, for Qt's 'QSpacerItem::QSpacerItem(const
+    QSpacerItem &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qspaceritem.html#QSpacerItem
+
+    Parameters
+    ----------
+
+    other : QSpacerItem
+      Passed on as a value: Qt reads the C++ QSpacerItem, which stays
+      Python's own.
+    """
+    #  QSpacerItem::QSpacerItem(const QSpacerItem &other)
+    self._noteCreation(QSpacerItem, lambda: Rituals.call(
+        'ritual_ZN11QSpacerItemC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

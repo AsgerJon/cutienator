@@ -265,3 +265,67 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QV4_SparseArray__QList_int(QList<int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4value_p.h>
+
+//  reads the data member Value QV4::SparseArray::freeList
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV411SparseArray8freeList(QV4::SparseArray *self) {
+  return &self->freeList;
+}
+
+//  writes the data member Value QV4::SparseArray::freeList
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411SparseArray8freeList(
+    QV4::SparseArray *self,
+    const QV4::Value *value) {
+  self->freeList = *value;
+}
+
+//  reads the data member int QV4::SparseArray::numEntries
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV411SparseArray10numEntries(QV4::SparseArray *self) {
+  return self->numEntries;
+}
+
+//  writes the data member int QV4::SparseArray::numEntries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411SparseArray10numEntries(
+    QV4::SparseArray *self,
+    int value) {
+  self->numEntries = value;
+}
+
+//  reads the data member SparseArrayNode QV4::SparseArray::header
+extern "C" Q_DECL_EXPORT
+QV4::SparseArrayNode *ritual_get_3QV411SparseArray6header(
+    QV4::SparseArray *self) {
+  return &self->header;
+}
+
+//  writes the data member SparseArrayNode QV4::SparseArray::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411SparseArray6header(
+    QV4::SparseArray *self,
+    const QV4::SparseArrayNode *value) {
+  self->header = *value;
+}
+
+//  reads the data member SparseArrayNode * QV4::SparseArray::mostLeftNode
+extern "C" Q_DECL_EXPORT
+QV4::SparseArrayNode *ritual_get_3QV411SparseArray12mostLeftNode(
+    QV4::SparseArray *self) {
+  return self->mostLeftNode;
+}
+
+//  writes the data member SparseArrayNode * QV4::SparseArray::mostLeftNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV411SparseArray12mostLeftNode(
+    QV4::SparseArray *self,
+    QV4::SparseArrayNode *value) {
+  self->mostLeftNode = value;
+}

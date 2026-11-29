@@ -13,6 +13,30 @@
     ],
     "ritual_ZNK10Qt3DRender28QStencilTestArgumentsPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DRender28QStencilTestArgumentsPrivate6m_face": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender28QStencilTestArgumentsPrivate6m_face": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender28QStencilTestArgumentsPrivate16m_comparisonMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender28QStencilTestArgumentsPrivate16m_comparisonMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender28QStencilTestArgumentsPrivate16m_referenceValue": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender28QStencilTestArgumentsPrivate16m_referenceValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender28QStencilTestArgumentsPrivate17m_stencilFunction": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender28QStencilTestArgumentsPrivate17m_stencilFunction": [
+      "nothing", "address", "int"
     ]
   }
 }

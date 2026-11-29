@@ -11,6 +11,23 @@
     "ritual_ZN14QObjectPrivate6SenderD1Ev": ["nothing", "address"],
     "ritual_ZN14QObjectPrivate6Sender15receiverDeletedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN14QObjectPrivate6SenderC1ERKS0_": ["address", "address"],
+    "ritual_get_14QObjectPrivate6Sender8previous": ["address", "address"],
+    "ritual_set_14QObjectPrivate6Sender8previous": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate6Sender8receiver": ["address", "address"],
+    "ritual_set_14QObjectPrivate6Sender8receiver": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate6Sender6sender": ["address", "address"],
+    "ritual_set_14QObjectPrivate6Sender6sender": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QObjectPrivate6Sender6signal": ["int", "address"],
+    "ritual_set_14QObjectPrivate6Sender6signal": [
+      "nothing", "address", "int"
     ]
   }
 }

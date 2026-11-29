@@ -236,3 +236,126 @@ QSSGRenderGraphObject *ritual_own_ZN19QQuick3DXrEyeCamera17updateSpatialNodeEP21
   return static_cast<OwnQQuick3DXrEyeCamera *>(self)->OwnQQuick3DXrEyeCamera::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QMatrix4x4 QQuick3DXrEyeCamera::m_projection
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_19QQuick3DXrEyeCamera12m_projection(
+    QQuick3DXrEyeCamera *self) {
+  return &self->m_projection;
+}
+
+//  writes the data member QMatrix4x4 QQuick3DXrEyeCamera::m_projection
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera12m_projection(
+    QQuick3DXrEyeCamera *self,
+    const QMatrix4x4 *value) {
+  self->m_projection = *value;
+}
+
+//  reads the data member float QQuick3DXrEyeCamera::m_leftTangent
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DXrEyeCamera13m_leftTangent(
+    QQuick3DXrEyeCamera *self) {
+  return self->m_leftTangent;
+}
+
+//  writes the data member float QQuick3DXrEyeCamera::m_leftTangent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera13m_leftTangent(
+    QQuick3DXrEyeCamera *self,
+    float value) {
+  self->m_leftTangent = value;
+}
+
+//  reads the data member float QQuick3DXrEyeCamera::m_rightTangent
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DXrEyeCamera14m_rightTangent(
+    QQuick3DXrEyeCamera *self) {
+  return self->m_rightTangent;
+}
+
+//  writes the data member float QQuick3DXrEyeCamera::m_rightTangent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera14m_rightTangent(
+    QQuick3DXrEyeCamera *self,
+    float value) {
+  self->m_rightTangent = value;
+}
+
+//  reads the data member float QQuick3DXrEyeCamera::m_upTangent
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DXrEyeCamera11m_upTangent(
+    QQuick3DXrEyeCamera *self) {
+  return self->m_upTangent;
+}
+
+//  writes the data member float QQuick3DXrEyeCamera::m_upTangent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera11m_upTangent(
+    QQuick3DXrEyeCamera *self,
+    float value) {
+  self->m_upTangent = value;
+}
+
+//  reads the data member float QQuick3DXrEyeCamera::m_downTangent
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DXrEyeCamera13m_downTangent(
+    QQuick3DXrEyeCamera *self) {
+  return self->m_downTangent;
+}
+
+//  writes the data member float QQuick3DXrEyeCamera::m_downTangent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera13m_downTangent(
+    QQuick3DXrEyeCamera *self,
+    float value) {
+  self->m_downTangent = value;
+}
+
+//  reads the data member float QQuick3DXrEyeCamera::m_clipNear
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DXrEyeCamera10m_clipNear(
+    QQuick3DXrEyeCamera *self) {
+  return self->m_clipNear;
+}
+
+//  writes the data member float QQuick3DXrEyeCamera::m_clipNear
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera10m_clipNear(
+    QQuick3DXrEyeCamera *self,
+    float value) {
+  self->m_clipNear = value;
+}
+
+//  reads the data member float QQuick3DXrEyeCamera::m_clipFar
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QQuick3DXrEyeCamera9m_clipFar(QQuick3DXrEyeCamera *self) {
+  return self->m_clipFar;
+}
+
+//  writes the data member float QQuick3DXrEyeCamera::m_clipFar
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera9m_clipFar(
+    QQuick3DXrEyeCamera *self,
+    float value) {
+  self->m_clipFar = value;
+}
+
+//  reads the data member DirtyFlagT QQuick3DXrEyeCamera::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+QQuick3DXrEyeCamera::DirtyFlagT ritual_get_19QQuick3DXrEyeCamera12m_dirtyFlags(
+    QQuick3DXrEyeCamera *self) {
+  return self->m_dirtyFlags;
+}
+
+//  writes the data member DirtyFlagT QQuick3DXrEyeCamera::m_dirtyFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuick3DXrEyeCamera12m_dirtyFlags(
+    QQuick3DXrEyeCamera *self,
+    QQuick3DXrEyeCamera::DirtyFlagT value) {
+  self->m_dirtyFlags = value;
+}

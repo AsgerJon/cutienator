@@ -14,12 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
 
   from . import QTextFormat
 else:
@@ -27,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QTextFormat = WAIT['QTextFormat']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
@@ -43,9 +51,11 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextCopyHelper that has a ritual and that Python
   can call so far, 5 names in all: 'copy', 'appendFragments',
-  'appendFragment', 'convertFormatIndex', 'convertFormat'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  'appendFragment', 'convertFormatIndex', 'convertFormat'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTextCopyHelper that Python can read are attributes, 8 in all: 'insertPos',
+  'forceCharFormat', 'primaryCharFormatIndex', 'cursor', 'dst', 'src',
+  'formatCollection', 'originalText'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +66,7 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 8 functions Qt declares: 1 cannot be called and cannot be called
+  1 of the 9 functions Qt declares: 1 cannot be called and cannot be called
   through the meta-object and cannot be copied.
 
   What to expect
@@ -71,9 +81,6 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTextCopyHelper back gives a copy the ritual made for
     Python, in a new cute QTextCopyHelper.
-  - Each name of Qt's QTextCopyHelper that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,6 +105,19 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextCopyHelper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  insertPos = Field()
+  forceCharFormat = Field()
+  primaryCharFormatIndex = Field()
+  cursor = Field()
+  dst = Field()
+  src = Field()
+  formatCollection = Field()
+  originalText = Field()
 
   #  Virtual Variables
 
@@ -105,9 +125,171 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @insertPos.GET
+  def _getInsertPos(self) -> int:
+    """
+    Reads Qt's data member 'int QTextCopyHelper::insertPos'.
+    """
+    #  reads the data member int QTextCopyHelper::insertPos
+    return self.uglySide.call('ritual_get_15QTextCopyHelper9insertPos')
+
+  @forceCharFormat.GET
+  def _getForceCharFormat(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextCopyHelper::forceCharFormat'.
+    """
+    #  reads the data member bool QTextCopyHelper::forceCharFormat
+    return self.uglySide.call(
+        'ritual_get_15QTextCopyHelper15forceCharFormat',
+    )
+
+  @primaryCharFormatIndex.GET
+  def _getPrimaryCharFormatIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QTextCopyHelper::primaryCharFormatIndex'.
+    """
+    #  reads the data member int QTextCopyHelper::primaryCharFormatIndex
+    return self.uglySide.call(
+        'ritual_get_15QTextCopyHelper22primaryCharFormatIndex',
+    )
+
+  @cursor.GET
+  def _getCursor(self) -> QTextCursor:
+    """
+    Reads Qt's data member 'QTextCursor QTextCopyHelper::cursor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QTextCopyHelper. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTextCursor QTextCopyHelper::cursor
+    address = self.uglySide.call('ritual_get_15QTextCopyHelper6cursor')
+    from . import QTextCursor
+    return QTextCursor._cuteInside(address, self)
+
+  @dst.GET
+  def _getDst(self) -> Optional[QTextDocumentPrivate]:
+    """
+    Reads Qt's data member 'QTextDocumentPrivate * QTextCopyHelper::dst'.
+    """
+    #  reads the data member QTextDocumentPrivate * QTextCopyHelper::dst
+    address = self.uglySide.call('ritual_get_15QTextCopyHelper3dst')
+    from . import QTextDocumentPrivate
+    return QTextDocumentPrivate._cuteAt(address)
+
+  @src.GET
+  def _getSrc(self) -> Optional[QTextDocumentPrivate]:
+    """
+    Reads Qt's data member 'QTextDocumentPrivate * QTextCopyHelper::src'.
+    """
+    #  reads the data member QTextDocumentPrivate * QTextCopyHelper::src
+    address = self.uglySide.call('ritual_get_15QTextCopyHelper3src')
+    from . import QTextDocumentPrivate
+    return QTextDocumentPrivate._cuteAt(address)
+
+  @formatCollection.GET
+  def _getFormatCollection(self) -> Optional[QTextFormatCollection]:
+    """
+    Reads Qt's data member 'QTextFormatCollection &
+    QTextCopyHelper::formatCollection'.
+    """
+    #  reads the data member QTextFormatCollection &
+    #      QTextCopyHelper::formatCollection
+    address = self.uglySide.call(
+        'ritual_get_15QTextCopyHelper16formatCollection',
+    )
+    from . import QTextFormatCollection
+    return QTextFormatCollection._cuteAt(address)
+
+  @originalText.GET
+  def _getOriginalText(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextCopyHelper::originalText'.
+    """
+    #  reads the data member const QString QTextCopyHelper::originalText
+    return self.uglySide.call('ritual_get_15QTextCopyHelper12originalText')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @insertPos.SET
+  def _setInsertPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextCopyHelper::insertPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('insertPos', value, int)
+    #  writes the data member int QTextCopyHelper::insertPos
+    self.uglySide.call('ritual_set_15QTextCopyHelper9insertPos', value)
+
+  @forceCharFormat.SET
+  def _setForceCharFormat(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextCopyHelper::forceCharFormat'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('forceCharFormat', value, bool)
+    #  writes the data member bool QTextCopyHelper::forceCharFormat
+    self.uglySide.call(
+        'ritual_set_15QTextCopyHelper15forceCharFormat', value,
+    )
+
+  @primaryCharFormatIndex.SET
+  def _setPrimaryCharFormatIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextCopyHelper::primaryCharFormatIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('primaryCharFormatIndex', value, int)
+    #  writes the data member int QTextCopyHelper::primaryCharFormatIndex
+    self.uglySide.call(
+        'ritual_set_15QTextCopyHelper22primaryCharFormatIndex', value,
+    )
+
+  @cursor.SET
+  def _setCursor(self, value: QTextCursor) -> None:
+    """
+    Writes Qt's data member 'QTextCursor QTextCopyHelper::cursor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextCursor
+    if not isinstance(value, QTextCursor):
+      raise TypeException('cursor', value, QTextCursor)
+    #  writes the data member QTextCursor QTextCopyHelper::cursor
+    self.uglySide.call(
+        'ritual_set_15QTextCopyHelper6cursor', self._valueOf(value),
+    )
+
+  @dst.SET
+  def _setDst(self, value: QTextDocumentPrivate) -> None:
+    """
+    Writes Qt's data member 'QTextDocumentPrivate * QTextCopyHelper::dst'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextDocumentPrivate
+    if not isinstance(value, (QTextDocumentPrivate, NoneType)):
+      raise TypeException('dst', value, QTextDocumentPrivate, NoneType)
+    #  writes the data member QTextDocumentPrivate * QTextCopyHelper::dst
+    self.uglySide.call(
+        'ritual_set_15QTextCopyHelper3dst', self._addressOf(value),
+    )
+
+  @src.SET
+  def _setSrc(self, value: QTextDocumentPrivate) -> None:
+    """
+    Writes Qt's data member 'QTextDocumentPrivate * QTextCopyHelper::src'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextDocumentPrivate
+    if not isinstance(value, (QTextDocumentPrivate, NoneType)):
+      raise TypeException('src', value, QTextDocumentPrivate, NoneType)
+    #  writes the data member QTextDocumentPrivate * QTextCopyHelper::src
+    self.uglySide.call(
+        'ritual_set_15QTextCopyHelper3src', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,33 +299,42 @@ class QTextCopyHelper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextCopyHelper:
+    """
+    Gives a new QTextCopyHelper made by Qt's copy constructor: a C++
+    QTextCopyHelper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextCopyHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextCopyHelper:
+    """As '__copy__': C++ copies a QTextCopyHelper whole."""
+    return QTextCopyHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QTextCopyHelper) -> None:
     """
-    Qt's 'QTextCopyHelper::QTextCopyHelper(const QTextCursor &_source, const
-    QTextCursor &_destination, bool forceCharFormat, const QTextCharFormat
-    &fmt)': cannot be called and cannot be called through the meta-object and
-    cannot be copied: no header file has its code, Qt's source does not mark
-    it or its class for use from outside Qt or writes it 'inline' or nowhere,
-    and it is no signal, slot or invokable function giving back nothing, of a
-    class built on QObject, and Qt's source has no code for it that could be
-    told from the rest.
+    Notes what was given, for Qt's 'QTextCopyHelper::QTextCopyHelper(const
+    QTextCopyHelper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextcopyhelper.html#QTextCopyHelper
+
+    Parameters
+    ----------
+
+    other : QTextCopyHelper
+      Passed on as a value: Qt reads the C++ QTextCopyHelper, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QTextCopyHelper.__init__' has no cute function yet. Qt's "
-        "'QTextCopyHelper::QTextCopyHelper(const QTextCursor &_source, "
-        "const QTextCursor &_destination, bool forceCharFormat, const "
-        "QTextCharFormat &fmt)': cannot be called and cannot be called "
-        "through the meta-object and cannot be copied: no header file has "
-        "its code, Qt's source does not mark it or its class for use from "
-        "outside Qt or writes it 'inline' or nowhere, and it is no signal, "
-        "slot or invokable function giving back nothing, of a class built "
-        "on QObject, and Qt's source has no code for it that could be told "
-        "from the rest.")
+    #  QTextCopyHelper::QTextCopyHelper(const QTextCopyHelper &other)
+    self._noteCreation(QTextCopyHelper, lambda: Rituals.call(
+        'ritual_ZN15QTextCopyHelperC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

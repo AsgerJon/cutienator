@@ -64,3 +64,24 @@ void ritual_ZN29QQStyleKitIndicatorProperties17foregroundChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitDelegateProperties *
+//      QQStyleKitIndicatorProperties::m_foreground
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_get_29QQStyleKitIndicatorProperties12m_foreground(
+    QQStyleKitIndicatorProperties *self) {
+  return self->m_foreground;
+}
+
+//  writes the data member QQStyleKitDelegateProperties *
+//      QQStyleKitIndicatorProperties::m_foreground
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQStyleKitIndicatorProperties12m_foreground(
+    QQStyleKitIndicatorProperties *self,
+    QQStyleKitDelegateProperties *value) {
+  self->m_foreground = value;
+}

@@ -502,3 +502,22 @@ void ritual_own_ZN14Q3DBarsPrivate18handleAxisZChangedEP15QAbstract3DAxis(
     QAbstract3DAxis *axis) {
   self->Q3DBarsPrivate::handleAxisZChanged(axis);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Bars3DController * Q3DBarsPrivate::m_shared
+extern "C" Q_DECL_EXPORT
+Bars3DController *ritual_get_14Q3DBarsPrivate8m_shared(
+    Q3DBarsPrivate *self) {
+  return self->m_shared;
+}
+
+//  writes the data member Bars3DController * Q3DBarsPrivate::m_shared
+extern "C" Q_DECL_EXPORT
+void ritual_set_14Q3DBarsPrivate8m_shared(
+    Q3DBarsPrivate *self,
+    Bars3DController *value) {
+  self->m_shared = value;
+}

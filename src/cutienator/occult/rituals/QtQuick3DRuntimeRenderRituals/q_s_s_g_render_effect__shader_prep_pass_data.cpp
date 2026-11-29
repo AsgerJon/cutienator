@@ -13,3 +13,57 @@ void ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataD1Ev(
     QSSGRenderEffect::ShaderPrepPassData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QSSGRenderEffect::ShaderPrepPassData::ShaderPrepPassData()
+extern "C" Q_DECL_EXPORT
+QSSGRenderEffect::ShaderPrepPassData *ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1Ev() {
+  return new QSSGRenderEffect::ShaderPrepPassData();
+}
+
+//  QSSGRenderEffect::ShaderPrepPassData::ShaderPrepPassData(const
+//      QSSGRenderEffect::ShaderPrepPassData &other)
+extern "C" Q_DECL_EXPORT
+QSSGRenderEffect::ShaderPrepPassData *ritual_ZN16QSSGRenderEffect18ShaderPrepPassDataC1ERKS0_(
+    const QSSGRenderEffect::ShaderPrepPassData *other) {
+  return new QSSGRenderEffect::ShaderPrepPassData(*other);
+}
+
+//  reads the data member QByteArray
+//      QSSGRenderEffect::ShaderPrepPassData::shaderPathKeyPrefix
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_16QSSGRenderEffect18ShaderPrepPassData19shaderPathKeyPrefix(
+    QSSGRenderEffect::ShaderPrepPassData *self) {
+  return &self->shaderPathKeyPrefix;
+}
+
+//  writes the data member QByteArray
+//      QSSGRenderEffect::ShaderPrepPassData::shaderPathKeyPrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect18ShaderPrepPassData19shaderPathKeyPrefix(
+    QSSGRenderEffect::ShaderPrepPassData *self,
+    const QByteArray *value) {
+  self->shaderPathKeyPrefix = *value;
+}
+
+//  reads the data member int
+//      QSSGRenderEffect::ShaderPrepPassData::bindShaderCmdIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSSGRenderEffect18ShaderPrepPassData18bindShaderCmdIndex(
+    QSSGRenderEffect::ShaderPrepPassData *self) {
+  return self->bindShaderCmdIndex;
+}
+
+//  writes the data member int
+//      QSSGRenderEffect::ShaderPrepPassData::bindShaderCmdIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSSGRenderEffect18ShaderPrepPassData18bindShaderCmdIndex(
+    QSSGRenderEffect::ShaderPrepPassData *self,
+    int value) {
+  self->bindShaderCmdIndex = value;
+}

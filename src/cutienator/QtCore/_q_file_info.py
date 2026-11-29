@@ -946,6 +946,17 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFileInfo:
+    """
+    Gives a new QFileInfo made by Qt's copy constructor: a C++ QFileInfo of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QFileInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QFileInfo:
+    """As '__copy__': C++ copies a QFileInfo whole."""
+    return QFileInfo(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QFileInfo) -> bool:
     """

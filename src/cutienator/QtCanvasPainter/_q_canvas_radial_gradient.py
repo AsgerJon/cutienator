@@ -377,6 +377,18 @@ class QCanvasRadialGradient(QCanvasGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasRadialGradient:
+    """
+    Gives a new QCanvasRadialGradient made by Qt's copy constructor: a C++
+    QCanvasRadialGradient of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanvasRadialGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasRadialGradient:
+    """As '__copy__': C++ copies a QCanvasRadialGradient whole."""
+    return QCanvasRadialGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

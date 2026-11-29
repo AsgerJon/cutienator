@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
   Every function of Qt's QQuick3DShaderUtilsTextureInput that has a ritual
   and that Python can call so far, 6 names in all: 'metaObject', 'tr',
   'texture', 'setTexture', 'textureChanged', 'enabledChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DShaderUtilsTextureInput that Python can read are attributes, 3 in
+  all: 'm_texture', 'enabled', 'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,59 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsTextureInput, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_texture = Field()
+  enabled = Field()
+  name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.GET
+  def _getM_texture(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture *
+    QQuick3DShaderUtilsTextureInput::m_texture'.
+    """
+    #  reads the data member QQuick3DTexture *
+    #      QQuick3DShaderUtilsTextureInput::m_texture
+    address = self.uglySide.call(
+        'ritual_get_31QQuick3DShaderUtilsTextureInput9m_texture',
+    )
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @enabled.GET
+  def _getEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DShaderUtilsTextureInput::enabled'.
+    """
+    #  reads the data member bool QQuick3DShaderUtilsTextureInput::enabled
+    return self.uglySide.call(
+        'ritual_get_31QQuick3DShaderUtilsTextureInput7enabled',
+    )
+
+  @name.GET
+  def _getName(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QQuick3DShaderUtilsTextureInput::name'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DShaderUtilsTextureInput. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QByteArray QQuick3DShaderUtilsTextureInput::name
+    address = self.uglySide.call(
+        'ritual_get_31QQuick3DShaderUtilsTextureInput4name',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -208,6 +259,53 @@ class QQuick3DShaderUtilsTextureInput(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_texture.SET
+  def _setM_texture(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture *
+    QQuick3DShaderUtilsTextureInput::m_texture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_texture', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture *
+    #      QQuick3DShaderUtilsTextureInput::m_texture
+    self.uglySide.call(
+        'ritual_set_31QQuick3DShaderUtilsTextureInput9m_texture',
+        self._addressOf(value),
+    )
+
+  @enabled.SET
+  def _setEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DShaderUtilsTextureInput::enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('enabled', value, bool)
+    #  writes the data member bool QQuick3DShaderUtilsTextureInput::enabled
+    self.uglySide.call(
+        'ritual_set_31QQuick3DShaderUtilsTextureInput7enabled', value,
+    )
+
+  @name.SET
+  def _setName(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QQuick3DShaderUtilsTextureInput::name'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('name', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QQuick3DShaderUtilsTextureInput::name
+    self.uglySide.call(
+        'ritual_set_31QQuick3DShaderUtilsTextureInput4name',
+        self._valueOf(value),
+    )
 
   @overload(QQuick3DTexture)
   @overload(NoneType)

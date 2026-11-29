@@ -42,3 +42,46 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QHelpLink(QList<QHelpLink> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qstring.h>
+
+//  QHelpLink::QHelpLink()
+extern "C" Q_DECL_EXPORT
+QHelpLink *ritual_ZN9QHelpLinkC1Ev() {
+  return new QHelpLink();
+}
+
+//  QHelpLink::QHelpLink(const QHelpLink &other)
+extern "C" Q_DECL_EXPORT
+QHelpLink *ritual_ZN9QHelpLinkC1ERKS_(const QHelpLink *other) {
+  return new QHelpLink(*other);
+}
+
+//  reads the data member QUrl QHelpLink::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_9QHelpLink3url(QHelpLink *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QHelpLink::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QHelpLink3url(QHelpLink *self, const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member QString QHelpLink::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9QHelpLink5title(QHelpLink *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QHelpLink::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QHelpLink5title(QHelpLink *self, const QString *value) {
+  self->title = *value;
+}

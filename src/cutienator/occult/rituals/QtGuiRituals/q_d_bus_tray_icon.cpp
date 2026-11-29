@@ -1241,3 +1241,292 @@ QRect *ritual_own_ZNK13QDBusTrayIcon8geometryEv(const QDBusTrayIcon *self) {
 
 #endif  // QT_CONFIG(systemtrayicon)
 #endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(systemtrayicon)
+
+//  reads the data member QDBusMenuConnection *
+//      QDBusTrayIcon::m_dbusConnection
+extern "C" Q_DECL_EXPORT
+QDBusMenuConnection *ritual_get_13QDBusTrayIcon16m_dbusConnection(
+    QDBusTrayIcon *self) {
+  return self->m_dbusConnection;
+}
+
+//  writes the data member QDBusMenuConnection *
+//      QDBusTrayIcon::m_dbusConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon16m_dbusConnection(
+    QDBusTrayIcon *self,
+    QDBusMenuConnection *value) {
+  self->m_dbusConnection = value;
+}
+
+//  reads the data member QStatusNotifierItemAdaptor *
+//      QDBusTrayIcon::m_adaptor
+extern "C" Q_DECL_EXPORT
+QStatusNotifierItemAdaptor *ritual_get_13QDBusTrayIcon9m_adaptor(
+    QDBusTrayIcon *self) {
+  return self->m_adaptor;
+}
+
+//  writes the data member QStatusNotifierItemAdaptor *
+//      QDBusTrayIcon::m_adaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon9m_adaptor(
+    QDBusTrayIcon *self,
+    QStatusNotifierItemAdaptor *value) {
+  self->m_adaptor = value;
+}
+
+//  reads the data member QDBusMenuAdaptor * QDBusTrayIcon::m_menuAdaptor
+extern "C" Q_DECL_EXPORT
+QDBusMenuAdaptor *ritual_get_13QDBusTrayIcon13m_menuAdaptor(
+    QDBusTrayIcon *self) {
+  return self->m_menuAdaptor;
+}
+
+//  writes the data member QDBusMenuAdaptor * QDBusTrayIcon::m_menuAdaptor
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon13m_menuAdaptor(
+    QDBusTrayIcon *self,
+    QDBusMenuAdaptor *value) {
+  self->m_menuAdaptor = value;
+}
+
+//  reads the data member QDBusPlatformMenu * QDBusTrayIcon::m_menu
+extern "C" Q_DECL_EXPORT
+QDBusPlatformMenu *ritual_get_13QDBusTrayIcon6m_menu(QDBusTrayIcon *self) {
+  return self->m_menu;
+}
+
+//  writes the data member QDBusPlatformMenu * QDBusTrayIcon::m_menu
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon6m_menu(
+    QDBusTrayIcon *self,
+    QDBusPlatformMenu *value) {
+  self->m_menu = value;
+}
+
+//  reads the data member QXdgNotificationInterface *
+//      QDBusTrayIcon::m_notifier
+extern "C" Q_DECL_EXPORT
+QXdgNotificationInterface *ritual_get_13QDBusTrayIcon10m_notifier(
+    QDBusTrayIcon *self) {
+  return self->m_notifier;
+}
+
+//  writes the data member QXdgNotificationInterface *
+//      QDBusTrayIcon::m_notifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon10m_notifier(
+    QDBusTrayIcon *self,
+    QXdgNotificationInterface *value) {
+  self->m_notifier = value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_instanceId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon12m_instanceId(QDBusTrayIcon *self) {
+  return new QString(self->m_instanceId);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_instanceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon12m_instanceId(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_instanceId = *value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_category
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon10m_category(QDBusTrayIcon *self) {
+  return new QString(self->m_category);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_category
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon10m_category(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_category = *value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_defaultStatus
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon15m_defaultStatus(QDBusTrayIcon *self) {
+  return new QString(self->m_defaultStatus);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_defaultStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon15m_defaultStatus(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_defaultStatus = *value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_status
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon8m_status(QDBusTrayIcon *self) {
+  return new QString(self->m_status);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon8m_status(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_status = *value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_tooltip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon9m_tooltip(QDBusTrayIcon *self) {
+  return new QString(self->m_tooltip);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_tooltip
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon9m_tooltip(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_tooltip = *value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_messageTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon14m_messageTitle(QDBusTrayIcon *self) {
+  return new QString(self->m_messageTitle);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_messageTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon14m_messageTitle(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_messageTitle = *value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_message
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon9m_message(QDBusTrayIcon *self) {
+  return new QString(self->m_message);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_message
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon9m_message(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_message = *value;
+}
+
+//  reads the data member QIcon QDBusTrayIcon::m_icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_13QDBusTrayIcon6m_icon(QDBusTrayIcon *self) {
+  return &self->m_icon;
+}
+
+//  writes the data member QIcon QDBusTrayIcon::m_icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon6m_icon(
+    QDBusTrayIcon *self,
+    const QIcon *value) {
+  self->m_icon = *value;
+}
+
+//  reads the data member QTemporaryFile * QDBusTrayIcon::m_tempIcon
+extern "C" Q_DECL_EXPORT
+QTemporaryFile *ritual_get_13QDBusTrayIcon10m_tempIcon(QDBusTrayIcon *self) {
+  return self->m_tempIcon;
+}
+
+//  writes the data member QTemporaryFile * QDBusTrayIcon::m_tempIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon10m_tempIcon(
+    QDBusTrayIcon *self,
+    QTemporaryFile *value) {
+  self->m_tempIcon = value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_iconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon10m_iconName(QDBusTrayIcon *self) {
+  return new QString(self->m_iconName);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_iconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon10m_iconName(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_iconName = *value;
+}
+
+//  reads the data member QIcon QDBusTrayIcon::m_attentionIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_13QDBusTrayIcon15m_attentionIcon(QDBusTrayIcon *self) {
+  return &self->m_attentionIcon;
+}
+
+//  writes the data member QIcon QDBusTrayIcon::m_attentionIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon15m_attentionIcon(
+    QDBusTrayIcon *self,
+    const QIcon *value) {
+  self->m_attentionIcon = *value;
+}
+
+//  reads the data member QTemporaryFile * QDBusTrayIcon::m_tempAttentionIcon
+extern "C" Q_DECL_EXPORT
+QTemporaryFile *ritual_get_13QDBusTrayIcon19m_tempAttentionIcon(
+    QDBusTrayIcon *self) {
+  return self->m_tempAttentionIcon;
+}
+
+//  writes the data member QTemporaryFile *
+//      QDBusTrayIcon::m_tempAttentionIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon19m_tempAttentionIcon(
+    QDBusTrayIcon *self,
+    QTemporaryFile *value) {
+  self->m_tempAttentionIcon = value;
+}
+
+//  reads the data member QString QDBusTrayIcon::m_attentionIconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QDBusTrayIcon19m_attentionIconName(
+    QDBusTrayIcon *self) {
+  return new QString(self->m_attentionIconName);
+}
+
+//  writes the data member QString QDBusTrayIcon::m_attentionIconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon19m_attentionIconName(
+    QDBusTrayIcon *self,
+    const QString *value) {
+  self->m_attentionIconName = *value;
+}
+
+//  reads the data member bool QDBusTrayIcon::m_registered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QDBusTrayIcon12m_registered(QDBusTrayIcon *self) {
+  return self->m_registered;
+}
+
+//  writes the data member bool QDBusTrayIcon::m_registered
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QDBusTrayIcon12m_registered(
+    QDBusTrayIcon *self,
+    bool value) {
+  self->m_registered = value;
+}
+
+#endif  // QT_CONFIG(systemtrayicon)
+#endif  // QT_CONFIG(systemtrayicon) && 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

@@ -11,13 +11,19 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
@@ -38,7 +44,8 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   'fromString', 'isSlowPath', 'copy_internal', 'assign_internal',
   'destroy_internal', 'setType_internal', 'setNativeKey_internal',
   'compare_internal', '__eq__', '__ne__'. It can be made from Python, in 4
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QNativeIpcKey that Python
+  can read are attributes, 2 in all: 'd', 'key'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -187,12 +194,37 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNativeIpcKey, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
+  key = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QNativeIpcKeyPrivate]:
+    """
+    Reads Qt's data member 'QNativeIpcKeyPrivate * QNativeIpcKey::d'.
+    """
+    #  reads the data member QNativeIpcKeyPrivate * QNativeIpcKey::d
+    address = self.uglySide.call('ritual_get_13QNativeIpcKey1d')
+    from . import QNativeIpcKeyPrivate
+    return QNativeIpcKeyPrivate._cuteAt(address)
+
+  @key.GET
+  def _getKey(self) -> str:
+    """
+    Reads Qt's data member 'QString QNativeIpcKey::key'.
+    """
+    #  reads the data member QString QNativeIpcKey::key
+    return self.uglySide.call('ritual_get_13QNativeIpcKey3key')
 
   def isEmpty(self) -> bool:
     """
@@ -272,6 +304,31 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.SET
+  def _setD(self, value: QNativeIpcKeyPrivate) -> None:
+    """
+    Writes Qt's data member 'QNativeIpcKeyPrivate * QNativeIpcKey::d'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QNativeIpcKeyPrivate
+    if not isinstance(value, (QNativeIpcKeyPrivate, NoneType)):
+      raise TypeException('d', value, QNativeIpcKeyPrivate, NoneType)
+    #  writes the data member QNativeIpcKeyPrivate * QNativeIpcKey::d
+    self.uglySide.call(
+        'ritual_set_13QNativeIpcKey1d', self._addressOf(value),
+    )
+
+  @key.SET
+  def _setKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QNativeIpcKey::key'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('key', value, str)
+    #  writes the data member QString QNativeIpcKey::key
+    self.uglySide.call('ritual_set_13QNativeIpcKey3key', value)
 
   @overload(Type)
   def setType(self, type: Type) -> None:
@@ -355,6 +412,17 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNativeIpcKey:
+    """
+    Gives a new QNativeIpcKey made by Qt's copy constructor: a C++
+    QNativeIpcKey of its own, which Python owns, holding what this one holds.
+    """
+    return QNativeIpcKey(self)
+
+  def __deepcopy__(self, memo: dict) -> QNativeIpcKey:
+    """As '__copy__': C++ copies a QNativeIpcKey whole."""
+    return QNativeIpcKey(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QNativeIpcKey) -> bool:

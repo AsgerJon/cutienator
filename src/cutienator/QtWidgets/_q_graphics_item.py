@@ -16,7 +16,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList
+from ..QtCore import Qt, QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -5667,4 +5667,20 @@ QList.createKind(
     size='ritual_list_size_QGraphicsItem_ptr',
     at='ritual_list_at_QGraphicsItem_ptr',
     drop='ritual_list_drop_QGraphicsItem_ptr',
+)
+
+
+#  Qt's 'QMap<int, QGraphicsItem *>': the QMap from a number to
+#  QGraphicsItem, which 'QMap[int, QGraphicsItem]' gives. It is completed
+#  here, in the file of the class of its values.
+QMap.createKind(
+    int, QGraphicsItem, 'address',
+    make='ritual_map_make_QMap_int_QGraphicsItem_ptr',
+    put='ritual_map_put_QMap_int_QGraphicsItem_ptr',
+    size='ritual_map_size_QMap_int_QGraphicsItem_ptr',
+    key='ritual_map_key_QMap_int_QGraphicsItem_ptr',
+    value='ritual_map_value_QMap_int_QGraphicsItem_ptr',
+    has='ritual_map_has_QMap_int_QGraphicsItem_ptr',
+    get='ritual_map_get_QMap_int_QGraphicsItem_ptr',
+    drop='ritual_map_drop_QMap_int_QGraphicsItem_ptr',
 )

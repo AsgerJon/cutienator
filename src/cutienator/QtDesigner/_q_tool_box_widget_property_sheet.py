@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
   Every function of Qt's QToolBoxWidgetPropertySheet that has a ritual and
   that Python can call so far, 5 names in all: 'setProperty', 'property',
   'reset', 'isEnabled', 'checkProperty'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QToolBoxWidgetPropertySheet
+  that Python can read are attributes, 1 in all: 'm_toolBox'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,12 +127,32 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBoxWidgetPropertySheet, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_toolBox = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolBox.GET
+  def _getM_toolBox(self) -> Optional[QToolBox]:
+    """
+    Reads Qt's data member 'QToolBox *
+    QToolBoxWidgetPropertySheet::m_toolBox'.
+    """
+    #  reads the data member QToolBox *
+    #      QToolBoxWidgetPropertySheet::m_toolBox
+    address = self.uglySide.call(
+        'ritual_get_27QToolBoxWidgetPropertySheet9m_toolBox',
+    )
+    from ..QtWidgets import QToolBox
+    return QToolBox._cuteAt(address)
 
   @overload(int)
   def property(self, index: int) -> QVariant:
@@ -183,6 +207,23 @@ class QToolBoxWidgetPropertySheet(QDesignerPropertySheet):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolBox.SET
+  def _setM_toolBox(self, value: QToolBox) -> None:
+    """
+    Writes Qt's data member 'QToolBox *
+    QToolBoxWidgetPropertySheet::m_toolBox'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QToolBox
+    if not isinstance(value, (QToolBox, NoneType)):
+      raise TypeException('m_toolBox', value, QToolBox, NoneType)
+    #  writes the data member QToolBox *
+    #      QToolBoxWidgetPropertySheet::m_toolBox
+    self.uglySide.call(
+        'ritual_set_27QToolBoxWidgetPropertySheet9m_toolBox',
+        self._addressOf(value),
+    )
 
   @overload(int, QVariant)
   def setProperty(self, index: int, value: QVariant) -> None:

@@ -131,3 +131,80 @@ bool ritual_own_ZN21QQuickGravityAffector14affectParticleEP18QQuickParticleDatad
       d,
       dt);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickGravityAffector::m_magnitude
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickGravityAffector11m_magnitude(
+    QQuickGravityAffector *self) {
+  return self->m_magnitude;
+}
+
+//  writes the data member qreal QQuickGravityAffector::m_magnitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGravityAffector11m_magnitude(
+    QQuickGravityAffector *self,
+    qreal value) {
+  self->m_magnitude = value;
+}
+
+//  reads the data member qreal QQuickGravityAffector::m_angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickGravityAffector7m_angle(
+    QQuickGravityAffector *self) {
+  return self->m_angle;
+}
+
+//  writes the data member qreal QQuickGravityAffector::m_angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGravityAffector7m_angle(
+    QQuickGravityAffector *self,
+    qreal value) {
+  self->m_angle = value;
+}
+
+//  reads the data member bool QQuickGravityAffector::m_needRecalc
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickGravityAffector12m_needRecalc(
+    QQuickGravityAffector *self) {
+  return self->m_needRecalc;
+}
+
+//  writes the data member bool QQuickGravityAffector::m_needRecalc
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGravityAffector12m_needRecalc(
+    QQuickGravityAffector *self,
+    bool value) {
+  self->m_needRecalc = value;
+}
+
+//  reads the data member qreal QQuickGravityAffector::m_dx
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickGravityAffector4m_dx(QQuickGravityAffector *self) {
+  return self->m_dx;
+}
+
+//  writes the data member qreal QQuickGravityAffector::m_dx
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGravityAffector4m_dx(
+    QQuickGravityAffector *self,
+    qreal value) {
+  self->m_dx = value;
+}
+
+//  reads the data member qreal QQuickGravityAffector::m_dy
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickGravityAffector4m_dy(QQuickGravityAffector *self) {
+  return self->m_dy;
+}
+
+//  writes the data member qreal QQuickGravityAffector::m_dy
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickGravityAffector4m_dy(
+    QQuickGravityAffector *self,
+    qreal value) {
+  self->m_dy = value;
+}

@@ -13,6 +13,18 @@
     ],
     "ritual_ZN24QGeoSatelliteInfoPrivate3getERK17QGeoSatelliteInfo": [
       "address", "address"
+    ],
+    "ritual_get_24QGeoSatelliteInfoPrivate6signal": ["int", "address"],
+    "ritual_set_24QGeoSatelliteInfoPrivate6signal": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoSatelliteInfoPrivate5satId": ["int", "address"],
+    "ritual_set_24QGeoSatelliteInfoPrivate5satId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QGeoSatelliteInfoPrivate6system": ["int", "address"],
+    "ritual_set_24QGeoSatelliteInfoPrivate6system": [
+      "nothing", "address", "int"
     ]
   }
 }

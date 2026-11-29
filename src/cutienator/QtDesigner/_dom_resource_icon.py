@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -63,7 +65,12 @@ class DomResourceIcon(CuteMixin, metaclass=MetaCute):
   'takeElementSelectedOff', 'setElementSelectedOff', 'hasElementSelectedOff',
   'clearElementSelectedOff', 'elementSelectedOn', 'takeElementSelectedOn',
   'setElementSelectedOn', 'hasElementSelectedOn', 'clearElementSelectedOn'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's DomResourceIcon that Python can read are attributes, 14 in all:
+  'm_text', 'm_attr_theme', 'm_has_attr_theme', 'm_attr_resource',
+  'm_has_attr_resource', 'm_children', 'm_normalOff', 'm_normalOn',
+  'm_disabledOff', 'm_disabledOn', 'm_activeOff', 'm_activeOn',
+  'm_selectedOff', 'm_selectedOn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,12 +113,183 @@ class DomResourceIcon(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomResourceIcon, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_text = Field()
+  m_attr_theme = Field()
+  m_has_attr_theme = Field()
+  m_attr_resource = Field()
+  m_has_attr_resource = Field()
+  m_children = Field()
+  m_normalOff = Field()
+  m_normalOn = Field()
+  m_disabledOff = Field()
+  m_disabledOn = Field()
+  m_activeOff = Field()
+  m_activeOn = Field()
+  m_selectedOff = Field()
+  m_selectedOn = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString DomResourceIcon::m_text'.
+    """
+    #  reads the data member QString DomResourceIcon::m_text
+    return self.uglySide.call('ritual_get_15DomResourceIcon6m_text')
+
+  @m_attr_theme.GET
+  def _getM_attr_theme(self) -> str:
+    """
+    Reads Qt's data member 'QString DomResourceIcon::m_attr_theme'.
+    """
+    #  reads the data member QString DomResourceIcon::m_attr_theme
+    return self.uglySide.call('ritual_get_15DomResourceIcon12m_attr_theme')
+
+  @m_has_attr_theme.GET
+  def _getM_has_attr_theme(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomResourceIcon::m_has_attr_theme'.
+    """
+    #  reads the data member bool DomResourceIcon::m_has_attr_theme
+    return self.uglySide.call(
+        'ritual_get_15DomResourceIcon16m_has_attr_theme',
+    )
+
+  @m_attr_resource.GET
+  def _getM_attr_resource(self) -> str:
+    """
+    Reads Qt's data member 'QString DomResourceIcon::m_attr_resource'.
+    """
+    #  reads the data member QString DomResourceIcon::m_attr_resource
+    return self.uglySide.call(
+        'ritual_get_15DomResourceIcon15m_attr_resource',
+    )
+
+  @m_has_attr_resource.GET
+  def _getM_has_attr_resource(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomResourceIcon::m_has_attr_resource'.
+    """
+    #  reads the data member bool DomResourceIcon::m_has_attr_resource
+    return self.uglySide.call(
+        'ritual_get_15DomResourceIcon19m_has_attr_resource',
+    )
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomResourceIcon::m_children'.
+    """
+    #  reads the data member uint DomResourceIcon::m_children
+    return self.uglySide.call('ritual_get_15DomResourceIcon10m_children')
+
+  @m_normalOff.GET
+  def _getM_normalOff(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_normalOff'.
+    """
+    #  reads the data member DomResourcePixmap * DomResourceIcon::m_normalOff
+    address = self.uglySide.call('ritual_get_15DomResourceIcon11m_normalOff')
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_normalOn.GET
+  def _getM_normalOn(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap * DomResourceIcon::m_normalOn'.
+    """
+    #  reads the data member DomResourcePixmap * DomResourceIcon::m_normalOn
+    address = self.uglySide.call('ritual_get_15DomResourceIcon10m_normalOn')
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_disabledOff.GET
+  def _getM_disabledOff(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_disabledOff'.
+    """
+    #  reads the data member DomResourcePixmap *
+    #      DomResourceIcon::m_disabledOff
+    address = self.uglySide.call(
+        'ritual_get_15DomResourceIcon13m_disabledOff',
+    )
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_disabledOn.GET
+  def _getM_disabledOn(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_disabledOn'.
+    """
+    #  reads the data member DomResourcePixmap *
+    #      DomResourceIcon::m_disabledOn
+    address = self.uglySide.call(
+        'ritual_get_15DomResourceIcon12m_disabledOn',
+    )
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_activeOff.GET
+  def _getM_activeOff(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_activeOff'.
+    """
+    #  reads the data member DomResourcePixmap * DomResourceIcon::m_activeOff
+    address = self.uglySide.call('ritual_get_15DomResourceIcon11m_activeOff')
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_activeOn.GET
+  def _getM_activeOn(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap * DomResourceIcon::m_activeOn'.
+    """
+    #  reads the data member DomResourcePixmap * DomResourceIcon::m_activeOn
+    address = self.uglySide.call('ritual_get_15DomResourceIcon10m_activeOn')
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_selectedOff.GET
+  def _getM_selectedOff(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_selectedOff'.
+    """
+    #  reads the data member DomResourcePixmap *
+    #      DomResourceIcon::m_selectedOff
+    address = self.uglySide.call(
+        'ritual_get_15DomResourceIcon13m_selectedOff',
+    )
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
+
+  @m_selectedOn.GET
+  def _getM_selectedOn(self) -> Optional[DomResourcePixmap]:
+    """
+    Reads Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_selectedOn'.
+    """
+    #  reads the data member DomResourcePixmap *
+    #      DomResourceIcon::m_selectedOn
+    address = self.uglySide.call(
+        'ritual_get_15DomResourceIcon12m_selectedOn',
+    )
+    from . import DomResourcePixmap
+    return DomResourcePixmap._cuteAt(address)
 
   def text(self) -> str:
     """
@@ -461,6 +639,208 @@ class DomResourceIcon(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomResourceIcon::m_text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString DomResourceIcon::m_text
+    self.uglySide.call('ritual_set_15DomResourceIcon6m_text', value)
+
+  @m_attr_theme.SET
+  def _setM_attr_theme(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomResourceIcon::m_attr_theme'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_theme', value, str)
+    #  writes the data member QString DomResourceIcon::m_attr_theme
+    self.uglySide.call('ritual_set_15DomResourceIcon12m_attr_theme', value)
+
+  @m_has_attr_theme.SET
+  def _setM_has_attr_theme(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomResourceIcon::m_has_attr_theme'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_theme', value, bool)
+    #  writes the data member bool DomResourceIcon::m_has_attr_theme
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon16m_has_attr_theme', value,
+    )
+
+  @m_attr_resource.SET
+  def _setM_attr_resource(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomResourceIcon::m_attr_resource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_resource', value, str)
+    #  writes the data member QString DomResourceIcon::m_attr_resource
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon15m_attr_resource', value,
+    )
+
+  @m_has_attr_resource.SET
+  def _setM_has_attr_resource(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomResourceIcon::m_has_attr_resource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_resource', value, bool)
+    #  writes the data member bool DomResourceIcon::m_has_attr_resource
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon19m_has_attr_resource', value,
+    )
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomResourceIcon::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomResourceIcon::m_children
+    self.uglySide.call('ritual_set_15DomResourceIcon10m_children', value)
+
+  @m_normalOff.SET
+  def _setM_normalOff(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_normalOff'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_normalOff', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap *
+    #      DomResourceIcon::m_normalOff
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon11m_normalOff', self._addressOf(value),
+    )
+
+  @m_normalOn.SET
+  def _setM_normalOn(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_normalOn'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_normalOn', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap * DomResourceIcon::m_normalOn
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon10m_normalOn', self._addressOf(value),
+    )
+
+  @m_disabledOff.SET
+  def _setM_disabledOff(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_disabledOff'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException(
+          'm_disabledOff', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap *
+    #      DomResourceIcon::m_disabledOff
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon13m_disabledOff',
+        self._addressOf(value),
+    )
+
+  @m_disabledOn.SET
+  def _setM_disabledOn(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_disabledOn'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_disabledOn', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap *
+    #      DomResourceIcon::m_disabledOn
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon12m_disabledOn', self._addressOf(value),
+    )
+
+  @m_activeOff.SET
+  def _setM_activeOff(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_activeOff'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_activeOff', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap *
+    #      DomResourceIcon::m_activeOff
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon11m_activeOff', self._addressOf(value),
+    )
+
+  @m_activeOn.SET
+  def _setM_activeOn(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_activeOn'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_activeOn', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap * DomResourceIcon::m_activeOn
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon10m_activeOn', self._addressOf(value),
+    )
+
+  @m_selectedOff.SET
+  def _setM_selectedOff(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_selectedOff'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException(
+          'm_selectedOff', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap *
+    #      DomResourceIcon::m_selectedOff
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon13m_selectedOff',
+        self._addressOf(value),
+    )
+
+  @m_selectedOn.SET
+  def _setM_selectedOn(self, value: DomResourcePixmap) -> None:
+    """
+    Writes Qt's data member 'DomResourcePixmap *
+    DomResourceIcon::m_selectedOn'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import DomResourcePixmap
+    if not isinstance(value, (DomResourcePixmap, NoneType)):
+      raise TypeException('m_selectedOn', value, DomResourcePixmap, NoneType)
+    #  writes the data member DomResourcePixmap *
+    #      DomResourceIcon::m_selectedOn
+    self.uglySide.call(
+        'ritual_set_15DomResourceIcon12m_selectedOn', self._addressOf(value),
+    )
 
   @overload(str)
   def setText(self, s: str) -> None:

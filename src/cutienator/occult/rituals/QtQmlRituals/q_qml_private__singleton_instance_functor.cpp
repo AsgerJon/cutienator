@@ -19,3 +19,38 @@ void ritual_ZN11QQmlPrivate24SingletonInstanceFunctorD1Ev(
     QQmlPrivate::SingletonInstanceFunctor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor()
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::SingletonInstanceFunctor *ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1Ev() {
+  return new QQmlPrivate::SingletonInstanceFunctor();
+}
+
+//  QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor(const
+//      QQmlPrivate::SingletonInstanceFunctor &other)
+extern "C" Q_DECL_EXPORT
+QQmlPrivate::SingletonInstanceFunctor *ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1ERKS0_(
+    const QQmlPrivate::SingletonInstanceFunctor *other) {
+  return new QQmlPrivate::SingletonInstanceFunctor(*other);
+}
+
+//  reads the data member QQmlEngine *
+//      QQmlPrivate::SingletonInstanceFunctor::m_engine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_11QQmlPrivate24SingletonInstanceFunctor8m_engine(
+    QQmlPrivate::SingletonInstanceFunctor *self) {
+  return self->m_engine;
+}
+
+//  writes the data member QQmlEngine *
+//      QQmlPrivate::SingletonInstanceFunctor::m_engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlPrivate24SingletonInstanceFunctor8m_engine(
+    QQmlPrivate::SingletonInstanceFunctor *self,
+    QQmlEngine *value) {
+  self->m_engine = value;
+}

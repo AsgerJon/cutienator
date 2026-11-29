@@ -819,3 +819,75 @@ void ritual_drop_Qt3DRender_QImageTextureDataFunctor__Qt3DRender_QTextureImageDa
     Qt3DRender::QTextureImageDataPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qdatetime.h>
+
+//  reads the data member QUrl Qt3DRender::QImageTextureDataFunctor::m_url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10Qt3DRender24QImageTextureDataFunctor5m_url(
+    Qt3DRender::QImageTextureDataFunctor *self) {
+  return &self->m_url;
+}
+
+//  writes the data member QUrl Qt3DRender::QImageTextureDataFunctor::m_url
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QImageTextureDataFunctor5m_url(
+    Qt3DRender::QImageTextureDataFunctor *self,
+    const QUrl *value) {
+  self->m_url = *value;
+}
+
+//  reads the data member QDateTime
+//      Qt3DRender::QImageTextureDataFunctor::m_lastModified
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_10Qt3DRender24QImageTextureDataFunctor14m_lastModified(
+    Qt3DRender::QImageTextureDataFunctor *self) {
+  return &self->m_lastModified;
+}
+
+//  writes the data member QDateTime
+//      Qt3DRender::QImageTextureDataFunctor::m_lastModified
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QImageTextureDataFunctor14m_lastModified(
+    Qt3DRender::QImageTextureDataFunctor *self,
+    const QDateTime *value) {
+  self->m_lastModified = *value;
+}
+
+//  reads the data member QTextureImage::Status
+//      Qt3DRender::QImageTextureDataFunctor::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QTextureImage::Status ritual_get_10Qt3DRender24QImageTextureDataFunctor8m_status(
+    Qt3DRender::QImageTextureDataFunctor *self) {
+  return self->m_status;
+}
+
+//  writes the data member QTextureImage::Status
+//      Qt3DRender::QImageTextureDataFunctor::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QImageTextureDataFunctor8m_status(
+    Qt3DRender::QImageTextureDataFunctor *self,
+    Qt3DRender::QTextureImage::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::QImageTextureDataFunctor::m_mirrored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender24QImageTextureDataFunctor10m_mirrored(
+    Qt3DRender::QImageTextureDataFunctor *self) {
+  return self->m_mirrored;
+}
+
+//  writes the data member bool
+//      Qt3DRender::QImageTextureDataFunctor::m_mirrored
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender24QImageTextureDataFunctor10m_mirrored(
+    Qt3DRender::QImageTextureDataFunctor *self,
+    bool value) {
+  self->m_mirrored = value;
+}

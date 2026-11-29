@@ -265,6 +265,18 @@ class QOpcUaEUInformation(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaEUInformation:
+    """
+    Gives a new QOpcUaEUInformation made by Qt's copy constructor: a C++
+    QOpcUaEUInformation of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaEUInformation(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaEUInformation:
+    """As '__copy__': C++ copies a QOpcUaEUInformation whole."""
+    return QOpcUaEUInformation(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaEUInformation) -> bool:
     """

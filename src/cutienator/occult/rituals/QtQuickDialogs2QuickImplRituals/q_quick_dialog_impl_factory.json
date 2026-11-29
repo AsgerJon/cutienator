@@ -11,6 +11,8 @@
     "ritual_ZN23QQuickDialogImplFactoryD1Ev": ["nothing", "address"],
     "ritual_drop_QQuickDialogImplFactory__std_unique_ptr_QPlatformDialogHelper": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN23QQuickDialogImplFactoryC1Ev": ["address"],
+    "ritual_ZN23QQuickDialogImplFactoryC1ERKS_": ["address", "address"]
   }
 }

@@ -48,3 +48,19 @@ void ritual_drop_QOpenGLExtensionMatcher__QSet_QByteArray(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  QOpenGLExtensionMatcher::QOpenGLExtensionMatcher(const
+//      QOpenGLExtensionMatcher &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLExtensionMatcher *ritual_ZN23QOpenGLExtensionMatcherC1ERKS_(
+    const QOpenGLExtensionMatcher *other) {
+  return new QOpenGLExtensionMatcher(*other);
+}
+
+#endif  // QT_CONFIG(opengl)

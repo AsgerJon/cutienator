@@ -28,6 +28,22 @@
     "ritual_ZN21QImageEncoderSettings10setQualityEN13QImageCapture7QualityE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN21QImageEncoderSettingsD1Ev": ["nothing", "address"]
+    "ritual_ZN21QImageEncoderSettingsD1Ev": ["nothing", "address"],
+    "ritual_ZN21QImageEncoderSettingsC1Ev": ["address"],
+    "ritual_ZN21QImageEncoderSettingsC1ERKS_": ["address", "address"],
+    "ritual_get_21QImageEncoderSettings8m_format": ["int", "address"],
+    "ritual_set_21QImageEncoderSettings8m_format": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QImageEncoderSettings12m_resolution": [
+      "address", "address"
+    ],
+    "ritual_set_21QImageEncoderSettings12m_resolution": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QImageEncoderSettings9m_quality": ["int", "address"],
+    "ritual_set_21QImageEncoderSettings9m_quality": [
+      "nothing", "address", "int"
+    ]
   }
 }

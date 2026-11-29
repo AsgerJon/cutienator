@@ -8,6 +8,8 @@
     "ritual_ZN19QScissorTestForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN19QScissorTestForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN19QScissorTestForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN19QScissorTestForeignC1Ev": ["address"],
+    "ritual_ZN19QScissorTestForeignC1ERKS_": ["address", "address"]
   }
 }

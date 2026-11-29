@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -61,7 +63,11 @@ class StyleSheetEditorDialog(QDialog):
   'slotContextMenuRequested', 'slotAddResource', 'slotAddGradient',
   'slotAddColor', 'slotAddFont', 'slotRequestHelp', 'keyPressEvent',
   'buttonBox', 'setOkButtonEnabled', 'insertCssProperty'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  qdesigner_internal::StyleSheetEditorDialog that Python can read are
+  attributes, 9 in all: 'm_buttonBox', 'm_editor', 'm_validityLabel',
+  'm_core', 'm_addResourceAction', 'm_addGradientAction', 'm_addColorAction',
+  'm_addFontAction', 'm_findAction'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,6 +81,9 @@ class StyleSheetEditorDialog(QDialog):
     'qdesigner_internal::StyleSheetEditorDialog::~StyleSheetEditorDialog()':
     the destructor: Python never removes a C++
     qdesigner_internal::StyleSheetEditorDialog.
+  - Qt's 'reads the data member TextEditFindWidget *
+    qdesigner_internal::StyleSheetEditorDialog::m_findWidget': gives
+    'TextEditFindWidget', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -203,12 +212,159 @@ class StyleSheetEditorDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::StyleSheetEditorDialog,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_buttonBox = Field()
+  m_editor = Field()
+  m_validityLabel = Field()
+  m_core = Field()
+  m_addResourceAction = Field()
+  m_addGradientAction = Field()
+  m_addColorAction = Field()
+  m_addFontAction = Field()
+  m_findAction = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buttonBox.GET
+  def _getM_buttonBox(self) -> Optional[QDialogButtonBox]:
+    """
+    Reads Qt's data member 'QDialogButtonBox *
+    qdesigner_internal::StyleSheetEditorDialog::m_buttonBox'.
+    """
+    #  reads the data member QDialogButtonBox *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_buttonBox
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog11m_buttonB'
+        'ox',
+    )
+    from ..QtWidgets import QDialogButtonBox
+    return QDialogButtonBox._cuteAt(address)
+
+  @m_editor.GET
+  def _getM_editor(self) -> Optional[qdesigner_internal.StyleSheetEditor]:
+    """
+    Reads Qt's data member 'qdesigner_internal::StyleSheetEditor *
+    qdesigner_internal::StyleSheetEditorDialog::m_editor'.
+    """
+    #  reads the data member StyleSheetEditor *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_editor
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog8m_editor',
+    )
+    return qdesigner_internal.StyleSheetEditor._cuteAt(address)
+
+  @m_validityLabel.GET
+  def _getM_validityLabel(self) -> Optional[QLabel]:
+    """
+    Reads Qt's data member 'QLabel *
+    qdesigner_internal::StyleSheetEditorDialog::m_validityLabel'.
+    """
+    #  reads the data member QLabel *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_validityLabel
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog15m_validit'
+        'yLabel',
+    )
+    from ..QtWidgets import QLabel
+    return QLabel._cuteAt(address)
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::StyleSheetEditorDialog::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_addResourceAction.GET
+  def _getM_addResourceAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addResourceAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addResourceAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog19m_addReso'
+        'urceAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_addGradientAction.GET
+  def _getM_addGradientAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addGradientAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addGradientAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog19m_addGrad'
+        'ientAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_addColorAction.GET
+  def _getM_addColorAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addColorAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addColorAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog16m_addColo'
+        'rAction',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_addFontAction.GET
+  def _getM_addFontAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addFontAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addFontAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog15m_addFont'
+        'Action',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_findAction.GET
+  def _getM_findAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_findAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_findAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22StyleSheetEditorDialog12m_findAct'
+        'ion',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -279,6 +435,167 @@ class StyleSheetEditorDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_buttonBox.SET
+  def _setM_buttonBox(self, value: QDialogButtonBox) -> None:
+    """
+    Writes Qt's data member 'QDialogButtonBox *
+    qdesigner_internal::StyleSheetEditorDialog::m_buttonBox'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QDialogButtonBox
+    if not isinstance(value, (QDialogButtonBox, NoneType)):
+      raise TypeException('m_buttonBox', value, QDialogButtonBox, NoneType)
+    #  writes the data member QDialogButtonBox *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_buttonBox
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog11m_buttonB'
+        'ox',
+        self._addressOf(value),
+    )
+
+  @m_editor.SET
+  def _setM_editor(self, value: qdesigner_internal.StyleSheetEditor) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::StyleSheetEditor *
+    qdesigner_internal::StyleSheetEditorDialog::m_editor'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.StyleSheetEditor, NoneType)):
+      raise TypeException(
+          'm_editor', value, qdesigner_internal.StyleSheetEditor, NoneType)
+    #  writes the data member StyleSheetEditor *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_editor
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog8m_editor',
+        self._addressOf(value),
+    )
+
+  @m_validityLabel.SET
+  def _setM_validityLabel(self, value: QLabel) -> None:
+    """
+    Writes Qt's data member 'QLabel *
+    qdesigner_internal::StyleSheetEditorDialog::m_validityLabel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QLabel
+    if not isinstance(value, (QLabel, NoneType)):
+      raise TypeException('m_validityLabel', value, QLabel, NoneType)
+    #  writes the data member QLabel *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_validityLabel
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog15m_validit'
+        'yLabel',
+        self._addressOf(value),
+    )
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::StyleSheetEditorDialog::m_core'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog6m_core',
+        self._addressOf(value),
+    )
+
+  @m_addResourceAction.SET
+  def _setM_addResourceAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addResourceAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_addResourceAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addResourceAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog19m_addReso'
+        'urceAction',
+        self._addressOf(value),
+    )
+
+  @m_addGradientAction.SET
+  def _setM_addGradientAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addGradientAction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_addGradientAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addGradientAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog19m_addGrad'
+        'ientAction',
+        self._addressOf(value),
+    )
+
+  @m_addColorAction.SET
+  def _setM_addColorAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addColorAction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_addColorAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addColorAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog16m_addColo'
+        'rAction',
+        self._addressOf(value),
+    )
+
+  @m_addFontAction.SET
+  def _setM_addFontAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_addFontAction'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_addFontAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_addFontAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog15m_addFont'
+        'Action',
+        self._addressOf(value),
+    )
+
+  @m_findAction.SET
+  def _setM_findAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::StyleSheetEditorDialog::m_findAction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_findAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::StyleSheetEditorDialog::m_findAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22StyleSheetEditorDialog12m_findAct'
+        'ion',
+        self._addressOf(value),
+    )
 
   @overload(str)
   def setText(self, t: str) -> None:

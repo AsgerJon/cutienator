@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QTabletEvent(QSinglePointEvent):
   'globalPosF', 'x', 'y', 'globalX', 'globalY', 'hiResGlobalX',
   'hiResGlobalY', 'uniqueId', 'pressure', 'rotation', 'z',
   'tangentialPressure', 'xTilt', 'yTilt'. It can be made from Python, in 2
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QTabletEvent that Python can
+  read are attributes, 4 in all: 'm_tangential', 'm_xTilt', 'm_yTilt', 'm_z';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +104,53 @@ class QTabletEvent(QSinglePointEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTabletEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_tangential = Field()
+  m_xTilt = Field()
+  m_yTilt = Field()
+  m_z = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tangential.GET
+  def _getM_tangential(self) -> float:
+    """
+    Reads Qt's data member 'float QTabletEvent::m_tangential'.
+    """
+    #  reads the data member float QTabletEvent::m_tangential
+    return self.uglySide.call('ritual_get_12QTabletEvent12m_tangential')
+
+  @m_xTilt.GET
+  def _getM_xTilt(self) -> float:
+    """
+    Reads Qt's data member 'float QTabletEvent::m_xTilt'.
+    """
+    #  reads the data member float QTabletEvent::m_xTilt
+    return self.uglySide.call('ritual_get_12QTabletEvent7m_xTilt')
+
+  @m_yTilt.GET
+  def _getM_yTilt(self) -> float:
+    """
+    Reads Qt's data member 'float QTabletEvent::m_yTilt'.
+    """
+    #  reads the data member float QTabletEvent::m_yTilt
+    return self.uglySide.call('ritual_get_12QTabletEvent7m_yTilt')
+
+  @m_z.GET
+  def _getM_z(self) -> float:
+    """
+    Reads Qt's data member 'float QTabletEvent::m_z'.
+    """
+    #  reads the data member float QTabletEvent::m_z
+    return self.uglySide.call('ritual_get_12QTabletEvent3m_z')
 
   def clone(self) -> Optional[QTabletEvent]:
     """
@@ -318,6 +363,50 @@ class QTabletEvent(QSinglePointEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_tangential.SET
+  def _setM_tangential(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTabletEvent::m_tangential'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_tangential', value, int, float)
+    #  writes the data member float QTabletEvent::m_tangential
+    self.uglySide.call('ritual_set_12QTabletEvent12m_tangential', value)
+
+  @m_xTilt.SET
+  def _setM_xTilt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTabletEvent::m_xTilt'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xTilt', value, int, float)
+    #  writes the data member float QTabletEvent::m_xTilt
+    self.uglySide.call('ritual_set_12QTabletEvent7m_xTilt', value)
+
+  @m_yTilt.SET
+  def _setM_yTilt(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTabletEvent::m_yTilt'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yTilt', value, int, float)
+    #  writes the data member float QTabletEvent::m_yTilt
+    self.uglySide.call('ritual_set_12QTabletEvent7m_yTilt', value)
+
+  @m_z.SET
+  def _setM_z(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QTabletEvent::m_z'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_z', value, int, float)
+    #  writes the data member float QTabletEvent::m_z
+    self.uglySide.call('ritual_set_12QTabletEvent3m_z', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

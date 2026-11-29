@@ -15,15 +15,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QSvgAbstractAnimatedProperty
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
@@ -39,22 +40,17 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   -----------
 
   Every function of Qt's QSvgAnimatedPropertyTransform that has a ritual and
-  that Python can call so far, 3 names in all: 'setTransformCount',
-  'transformCount', 'interpolate'. It can be made from Python, in 1 way; see
-  '__init__'.
+  that Python can call so far, 5 names in all: 'setTransformCount',
+  'transformCount', 'appendComponents', 'components', 'interpolate'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgAnimatedPropertyTransform that Python can read are attributes, 2 in
+  all: 'm_components', 'm_transformCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSvgAnimatedPropertyTransform::~QSvgAnimatedPropertyTransform()':
     the destructor: Python never removes a C++ QSvgAnimatedPropertyTransform.
-  - Qt's 'void QSvgAnimatedPropertyTransform::appendComponents(const
-    QList<TransformComponent> &components)': names
-    'QList<QSvgAnimatedPropertyTransform::TransformComponent>', which has no
-    cute class yet.
-  - Qt's 'QList<TransformComponent>
-    QSvgAnimatedPropertyTransform::components() const': gives a type Python
-    has no way to take yet.
 
   What to expect
   --------------
@@ -67,9 +63,6 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSvgAnimatedPropertyTransform.
-  - Each name of Qt's QSvgAnimatedPropertyTransform that has no cute function
-    yet, 'appendComponents', 'components', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QSvgAnimatedPropertyTransform, each a class
@@ -90,8 +83,10 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     -----------
 
     No function of Qt's QSvgAnimatedPropertyTransform::TransformComponent
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QSvgAnimatedPropertyTransform::TransformComponent that
+    Python can read are attributes, 1 in all: 'type'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -158,6 +153,14 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QSvgAnimatedPropertyTransform::TransformComponent, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    type = Field()
 
     #  Virtual Variables
 
@@ -165,9 +168,43 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member
+      'QSvgAnimatedPropertyTransform::TransformComponent::Type
+      QSvgAnimatedPropertyTransform::TransformComponent::type'.
+      """
+      #  reads the data member Type
+      #      QSvgAnimatedPropertyTransform::TransformComponent::type
+      return QSvgAnimatedPropertyTransform.TransformComponent.Type(
+          self.uglySide.call(
+              'ritual_get_29QSvgAnimatedPropertyTransform18TransformCompone'
+              'nt4type',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member
+      'QSvgAnimatedPropertyTransform::TransformComponent::Type
+      QSvgAnimatedPropertyTransform::TransformComponent::type'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QSvgAnimatedPropertyTransform.TransformComponent.Type):
+        raise TypeException(
+            'type', value, QSvgAnimatedPropertyTransform.TransformComponent.Type)
+      #  writes the data member Type
+      #      QSvgAnimatedPropertyTransform::TransformComponent::type
+      self.uglySide.call(
+          'ritual_set_29QSvgAnimatedPropertyTransform18TransformComponent4t'
+          'ype',
+          value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,9 +214,72 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TransformComponent:
+      """
+      Gives a new QSvgAnimatedPropertyTransform::TransformComponent made by
+      Qt's copy constructor: a C++
+      QSvgAnimatedPropertyTransform::TransformComponent of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSvgAnimatedPropertyTransform.TransformComponent(self)
+
+    def __deepcopy__(self, memo: dict) -> TransformComponent:
+      """As '__copy__': C++ copies a QSvgAnimatedPropertyTransform::TransformComponent whole."""
+      return QSvgAnimatedPropertyTransform.TransformComponent(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSvgAnimatedPropertyTransform::TransformComponent::TransformComponent(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsvganimatedpropertytransform-transformcomponent.html
+      """
+      #  QSvgAnimatedPropertyTransform::TransformComponent::
+      #      TransformComponent()
+      self._noteCreation(
+          QSvgAnimatedPropertyTransform.TransformComponent, lambda: Rituals.call(
+              'ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponent'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSvgAnimatedPropertyTransform.TransformComponent,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSvgAnimatedPropertyTransform::TransformComponent::TransformComponent(
+      const QSvgAnimatedPropertyTransform::TransformComponent &other)', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qsvganimatedpropertytransform-transformcomponent.html
+
+      Parameters
+      ----------
+
+      other : QSvgAnimatedPropertyTransform.TransformComponent
+        Passed on as a value: Qt reads the C++
+        QSvgAnimatedPropertyTransform::TransformComponent, which stays
+        Python's own.
+      """
+      #  QSvgAnimatedPropertyTransform::TransformComponent::
+      #      TransformComponent(const
+      #      QSvgAnimatedPropertyTransform::TransformComponent &other)
+      self._noteCreation(
+          QSvgAnimatedPropertyTransform.TransformComponent, lambda: Rituals.call(
+              'ritual_ZN29QSvgAnimatedPropertyTransform18TransformComponent'
+              'C1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,6 +300,20 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QSvgAnimatedPropertyTransform::TransformComponent>': the
+  #  list of QSvgAnimatedPropertyTransform::TransformComponent, which
+  #  'QList[TransformComponent]' gives. It is made here, so that there is one
+  #  as soon as there can be a
+  #  QSvgAnimatedPropertyTransform::TransformComponent.
+  QList.createKind(
+      TransformComponent, 'value',
+      make='ritual_list_make_QSvgAnimatedPropertyTransform__TransformComponent',
+      add='ritual_list_add_QSvgAnimatedPropertyTransform__TransformComponent',
+      size='ritual_list_size_QSvgAnimatedPropertyTransform__TransformComponent',
+      at='ritual_list_at_QSvgAnimatedPropertyTransform__TransformComponent',
+      drop='ritual_list_drop_QSvgAnimatedPropertyTransform__TransformComponent',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -230,12 +344,48 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgAnimatedPropertyTransform, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_components = Field()
+  m_transformCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_components.GET
+  def _getM_components(self) -> QList[TransformComponent]:
+    """
+    Reads Qt's data member
+    'QList<QSvgAnimatedPropertyTransform::TransformComponent>
+    QSvgAnimatedPropertyTransform::m_components' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSvgAnimatedPropertyTransform. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<TransformComponent>
+    #      QSvgAnimatedPropertyTransform::m_components
+    address = self.uglySide.call(
+        'ritual_get_29QSvgAnimatedPropertyTransform12m_components',
+    )
+    return QList[QSvgAnimatedPropertyTransform.TransformComponent]._cuteInside(address, self)
+
+  @m_transformCount.GET
+  def _getM_transformCount(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSvgAnimatedPropertyTransform::m_transformCount'.
+    """
+    #  reads the data member quint32
+    #      QSvgAnimatedPropertyTransform::m_transformCount
+    return self.uglySide.call(
+        'ritual_get_29QSvgAnimatedPropertyTransform16m_transformCount',
+    )
 
   def transformCount(self) -> int:
     """
@@ -250,9 +400,66 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
         'ritual_ZNK29QSvgAnimatedPropertyTransform14transformCountEv',
     )
 
+  def components(self) -> QList[TransformComponent]:
+    """
+    Calls Qt's 'QList<TransformComponent>
+    QSvgAnimatedPropertyTransform::components() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvganimatedpropertytransform.html#components
+
+    Returns
+    -------
+
+    QList[TransformComponent]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<TransformComponent> QSvgAnimatedPropertyTransform::components()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK29QSvgAnimatedPropertyTransform10componentsEv',
+    )
+    return QList[QSvgAnimatedPropertyTransform.TransformComponent]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_components.SET
+  def _setM_components(self, value: QList[TransformComponent]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QSvgAnimatedPropertyTransform::TransformComponent>
+    QSvgAnimatedPropertyTransform::m_components'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSvgAnimatedPropertyTransform.TransformComponent](value)
+    if not isinstance(value, QList[QSvgAnimatedPropertyTransform.TransformComponent]):
+      raise TypeException(
+          'm_components', value, QList[QSvgAnimatedPropertyTransform.TransformComponent])
+    #  writes the data member QList<TransformComponent>
+    #      QSvgAnimatedPropertyTransform::m_components
+    self.uglySide.call(
+        'ritual_set_29QSvgAnimatedPropertyTransform12m_components',
+        self._valueOf(value),
+    )
+
+  @m_transformCount.SET
+  def _setM_transformCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSvgAnimatedPropertyTransform::m_transformCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_transformCount', value, int)
+    #  writes the data member quint32
+    #      QSvgAnimatedPropertyTransform::m_transformCount
+    self.uglySide.call(
+        'ritual_set_29QSvgAnimatedPropertyTransform16m_transformCount',
+        value,
+    )
 
   @overload(int)
   def setTransformCount(self, count: int) -> None:
@@ -329,6 +536,31 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload(QList[TransformComponent])
+  def appendComponents(self, components: QList[TransformComponent]) -> None:
+    """
+    Calls Qt's 'void QSvgAnimatedPropertyTransform::appendComponents(const
+    QList<TransformComponent> &components)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvganimatedpropertytransform.html
+
+    Parameters
+    ----------
+
+    components : QList[TransformComponent]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QSvgAnimatedPropertyTransform::appendComponents(const
+    #      QList<TransformComponent> &components)
+    self.uglySide.call(
+        'ritual_ZN29QSvgAnimatedPropertyTransform16appendComponentsERK5QLis'
+        'tINS_18TransformComponentEE',
+        self._valueOf(components),
+    )
+
   @overload(int, float)
   def interpolate(self, index: int, t: float) -> None:
     """
@@ -354,32 +586,3 @@ class QSvgAnimatedPropertyTransform(QSvgAbstractAnimatedProperty):
       ritual = (
           'ritual_own_ZNK29QSvgAnimatedPropertyTransform11interpolateEjd')
     self.uglySide.call(ritual, index, t)
-
-  @staticmethod
-  def appendComponents(*__, **_) -> Never:
-    """
-    Qt's 'void QSvgAnimatedPropertyTransform::appendComponents(const
-    QList<TransformComponent> &components)': names
-    'QList<QSvgAnimatedPropertyTransform::TransformComponent>', which has no
-    cute class yet.
-    """
-    raise NotImplementedError(
-        "'QSvgAnimatedPropertyTransform.appendComponents' has no cute "
-        "function yet. Qt's 'void "
-        "QSvgAnimatedPropertyTransform::appendComponents(const "
-        "QList<TransformComponent> &components)': names "
-        "'QList<QSvgAnimatedPropertyTransform::TransformComponent>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def components(*__, **_) -> Never:
-    """
-    Qt's 'QList<TransformComponent>
-    QSvgAnimatedPropertyTransform::components() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QSvgAnimatedPropertyTransform.components' has no cute function "
-        "yet. Qt's 'QList<TransformComponent> "
-        "QSvgAnimatedPropertyTransform::components() const': gives a type "
-        "Python has no way to take yet.")

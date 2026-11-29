@@ -37,6 +37,8 @@
     "ritual_ZN13QAmbientSound4stopEv": ["nothing", "address"],
     "ritual_ZN13QAmbientSound6d_funcEv": ["address", "address"],
     "ritual_ZNK13QAmbientSound6d_funcEv": ["address", "address"],
-    "ritual_take_QAmbientSound": ["bool", "address", "chars", "address"]
+    "ritual_take_QAmbientSound": ["bool", "address", "chars", "address"],
+    "ritual_get_13QAmbientSound6unused": ["address", "address"],
+    "ritual_set_13QAmbientSound6unused": ["nothing", "address", "address"]
   }
 }

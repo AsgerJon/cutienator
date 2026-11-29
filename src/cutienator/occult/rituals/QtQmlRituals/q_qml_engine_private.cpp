@@ -392,3 +392,245 @@ QObject * ritual_ZN17QQmlEnginePrivate17singletonInstanceIP7QObjectEET_RK8QQmlTy
     const QQmlType *type) {
   return self->singletonInstance<QObject *>(*type);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmlvaluetype_p.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QQmlEnginePrivate::QQmlEnginePrivate()
+extern "C" Q_DECL_EXPORT
+QQmlEnginePrivate *ritual_ZN17QQmlEnginePrivateC1Ev() {
+  return new QQmlEnginePrivate();
+}
+
+//  reads the data member QQmlPropertyCapture *
+//      QQmlEnginePrivate::propertyCapture
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCapture *ritual_get_17QQmlEnginePrivate15propertyCapture(
+    QQmlEnginePrivate *self) {
+  return self->propertyCapture;
+}
+
+//  writes the data member QQmlPropertyCapture *
+//      QQmlEnginePrivate::propertyCapture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate15propertyCapture(
+    QQmlEnginePrivate *self,
+    QQmlPropertyCapture *value) {
+  self->propertyCapture = value;
+}
+
+//  reads the data member QQmlContext * QQmlEnginePrivate::rootContext
+extern "C" Q_DECL_EXPORT
+QQmlContext *ritual_get_17QQmlEnginePrivate11rootContext(
+    QQmlEnginePrivate *self) {
+  return self->rootContext;
+}
+
+//  writes the data member QQmlContext * QQmlEnginePrivate::rootContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate11rootContext(
+    QQmlEnginePrivate *self,
+    QQmlContext *value) {
+  self->rootContext = value;
+}
+
+#if !(!QT_CONFIG(qml_debug))
+//  reads the data member QQmlProfiler * QQmlEnginePrivate::profiler
+extern "C" Q_DECL_EXPORT
+QQmlProfiler *ritual_get_17QQmlEnginePrivate8profiler(
+    QQmlEnginePrivate *self) {
+  return self->profiler;
+}
+#endif  // !(!QT_CONFIG(qml_debug))
+
+#if !(!QT_CONFIG(qml_debug))
+//  writes the data member QQmlProfiler * QQmlEnginePrivate::profiler
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate8profiler(
+    QQmlEnginePrivate *self,
+    QQmlProfiler *value) {
+  self->profiler = value;
+}
+#endif  // !(!QT_CONFIG(qml_debug))
+
+//  reads the data member bool QQmlEnginePrivate::outputWarningsToMsgLog
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQmlEnginePrivate22outputWarningsToMsgLog(
+    QQmlEnginePrivate *self) {
+  return self->outputWarningsToMsgLog;
+}
+
+//  writes the data member bool QQmlEnginePrivate::outputWarningsToMsgLog
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate22outputWarningsToMsgLog(
+    QQmlEnginePrivate *self,
+    bool value) {
+  self->outputWarningsToMsgLog = value;
+}
+
+//  reads the data member QQmlDelayedError *
+//      QQmlEnginePrivate::erroredBindings
+extern "C" Q_DECL_EXPORT
+QQmlDelayedError *ritual_get_17QQmlEnginePrivate15erroredBindings(
+    QQmlEnginePrivate *self) {
+  return self->erroredBindings;
+}
+
+//  writes the data member QQmlDelayedError *
+//      QQmlEnginePrivate::erroredBindings
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate15erroredBindings(
+    QQmlEnginePrivate *self,
+    QQmlDelayedError *value) {
+  self->erroredBindings = value;
+}
+
+//  reads the data member int QQmlEnginePrivate::inProgressCreations
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlEnginePrivate19inProgressCreations(
+    QQmlEnginePrivate *self) {
+  return self->inProgressCreations;
+}
+
+//  writes the data member int QQmlEnginePrivate::inProgressCreations
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate19inProgressCreations(
+    QQmlEnginePrivate *self,
+    int value) {
+  self->inProgressCreations = value;
+}
+
+#if QT_CONFIG(qml_worker_script)
+//  reads the data member QThread * QQmlEnginePrivate::workerScriptEngine
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_17QQmlEnginePrivate18workerScriptEngine(
+    QQmlEnginePrivate *self) {
+  return self->workerScriptEngine;
+}
+#endif  // QT_CONFIG(qml_worker_script)
+
+#if QT_CONFIG(qml_worker_script)
+//  writes the data member QThread * QQmlEnginePrivate::workerScriptEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate18workerScriptEngine(
+    QQmlEnginePrivate *self,
+    QThread *value) {
+  self->workerScriptEngine = value;
+}
+#endif  // QT_CONFIG(qml_worker_script)
+
+//  reads the data member QUrl QQmlEnginePrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_17QQmlEnginePrivate7baseUrl(QQmlEnginePrivate *self) {
+  return &self->baseUrl;
+}
+
+//  writes the data member QUrl QQmlEnginePrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate7baseUrl(
+    QQmlEnginePrivate *self,
+    const QUrl *value) {
+  self->baseUrl = *value;
+}
+
+//  reads the data member QQmlObjectCreator *
+//      QQmlEnginePrivate::activeObjectCreator
+extern "C" Q_DECL_EXPORT
+QQmlObjectCreator *ritual_get_17QQmlEnginePrivate19activeObjectCreator(
+    QQmlEnginePrivate *self) {
+  return self->activeObjectCreator;
+}
+
+//  writes the data member QQmlObjectCreator *
+//      QQmlEnginePrivate::activeObjectCreator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate19activeObjectCreator(
+    QQmlEnginePrivate *self,
+    QQmlObjectCreator *value) {
+  self->activeObjectCreator = value;
+}
+
+//  reads the data member int QQmlEnginePrivate::scarceResourcesRefCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQmlEnginePrivate23scarceResourcesRefCount(
+    QQmlEnginePrivate *self) {
+  return self->scarceResourcesRefCount;
+}
+
+//  writes the data member int QQmlEnginePrivate::scarceResourcesRefCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate23scarceResourcesRefCount(
+    QQmlEnginePrivate *self,
+    int value) {
+  self->scarceResourcesRefCount = value;
+}
+
+//  reads the data member QString QQmlEnginePrivate::offlineStoragePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQmlEnginePrivate18offlineStoragePath(
+    QQmlEnginePrivate *self) {
+  return new QString(self->offlineStoragePath);
+}
+
+//  writes the data member QString QQmlEnginePrivate::offlineStoragePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate18offlineStoragePath(
+    QQmlEnginePrivate *self,
+    const QString *value) {
+  self->offlineStoragePath = *value;
+}
+
+//  reads the data member unsigned int QQmlEnginePrivate::incubatorCount
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_get_17QQmlEnginePrivate14incubatorCount(
+    QQmlEnginePrivate *self) {
+  return self->incubatorCount;
+}
+
+//  writes the data member unsigned int QQmlEnginePrivate::incubatorCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate14incubatorCount(
+    QQmlEnginePrivate *self,
+    unsigned int value) {
+  self->incubatorCount = value;
+}
+
+//  reads the data member QQmlIncubationController *
+//      QQmlEnginePrivate::incubationController
+extern "C" Q_DECL_EXPORT
+QQmlIncubationController *ritual_get_17QQmlEnginePrivate20incubationController(
+    QQmlEnginePrivate *self) {
+  return self->incubationController;
+}
+
+//  writes the data member QQmlIncubationController *
+//      QQmlEnginePrivate::incubationController
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate20incubationController(
+    QQmlEnginePrivate *self,
+    QQmlIncubationController *value) {
+  self->incubationController = value;
+}
+
+//  reads the data member QHash<int, QQmlGadgetPtrWrapper *>
+//      QQmlEnginePrivate::cachedValueTypeInstances
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlGadgetPtrWrapper *> *ritual_get_17QQmlEnginePrivate24cachedValueTypeInstances(
+    QQmlEnginePrivate *self) {
+  return &self->cachedValueTypeInstances;
+}
+
+//  writes the data member QHash<int, QQmlGadgetPtrWrapper *>
+//      QQmlEnginePrivate::cachedValueTypeInstances
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQmlEnginePrivate24cachedValueTypeInstances(
+    QQmlEnginePrivate *self,
+    const QHash<int, QQmlGadgetPtrWrapper *> *value) {
+  self->cachedValueTypeInstances = *value;
+}

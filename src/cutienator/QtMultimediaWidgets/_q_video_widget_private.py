@@ -14,12 +14,23 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QVideoWidget
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
@@ -35,8 +46,11 @@ class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoWidgetPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QVideoWidgetPrivate that Python can read are attributes, 8 in all: 'q_ptr',
+  'nonFullScreenFlags', 'wasFullScreen', 'nonFullscreenPos', 'videoWindow',
+  'fakeVideoSink', 'windowContainer', 'isEglfs'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +97,19 @@ class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoWidgetPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  nonFullScreenFlags = Field()
+  wasFullScreen = Field()
+  nonFullscreenPos = Field()
+  videoWindow = Field()
+  fakeVideoSink = Field()
+  windowContainer = Field()
+  isEglfs = Field()
 
   #  Virtual Variables
 
@@ -90,9 +117,215 @@ class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QVideoWidget]:
+    """
+    Reads Qt's data member 'QVideoWidget * QVideoWidgetPrivate::q_ptr'.
+    """
+    #  reads the data member QVideoWidget * QVideoWidgetPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_19QVideoWidgetPrivate5q_ptr')
+    from . import QVideoWidget
+    return QVideoWidget._cuteAt(address)
+
+  @nonFullScreenFlags.GET
+  def _getNonFullScreenFlags(self) -> Qt.WindowFlags:
+    """
+    Reads Qt's data member 'Qt::WindowFlags
+    QVideoWidgetPrivate::nonFullScreenFlags'.
+    """
+    #  reads the data member Qt::WindowFlags
+    #      QVideoWidgetPrivate::nonFullScreenFlags
+    return Qt.WindowFlags(self.uglySide.call(
+        'ritual_get_19QVideoWidgetPrivate18nonFullScreenFlags',
+    ))
+
+  @wasFullScreen.GET
+  def _getWasFullScreen(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWidgetPrivate::wasFullScreen'.
+    """
+    #  reads the data member bool QVideoWidgetPrivate::wasFullScreen
+    return self.uglySide.call(
+        'ritual_get_19QVideoWidgetPrivate13wasFullScreen',
+    )
+
+  @nonFullscreenPos.GET
+  def _getNonFullscreenPos(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QVideoWidgetPrivate::nonFullscreenPos' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QVideoWidgetPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint QVideoWidgetPrivate::nonFullscreenPos
+    address = self.uglySide.call(
+        'ritual_get_19QVideoWidgetPrivate16nonFullscreenPos',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @videoWindow.GET
+  def _getVideoWindow(self) -> Optional[QVideoWindow]:
+    """
+    Reads Qt's data member 'QVideoWindow * QVideoWidgetPrivate::videoWindow'.
+    """
+    #  reads the data member QVideoWindow * QVideoWidgetPrivate::videoWindow
+    address = self.uglySide.call(
+        'ritual_get_19QVideoWidgetPrivate11videoWindow',
+    )
+    from ..QtMultimedia import QVideoWindow
+    return QVideoWindow._cuteAt(address)
+
+  @fakeVideoSink.GET
+  def _getFakeVideoSink(self) -> Optional[QVideoSink]:
+    """
+    Reads Qt's data member 'QVideoSink * QVideoWidgetPrivate::fakeVideoSink'.
+    """
+    #  reads the data member QVideoSink * QVideoWidgetPrivate::fakeVideoSink
+    address = self.uglySide.call(
+        'ritual_get_19QVideoWidgetPrivate13fakeVideoSink',
+    )
+    from ..QtMultimedia import QVideoSink
+    return QVideoSink._cuteAt(address)
+
+  @windowContainer.GET
+  def _getWindowContainer(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QVideoWidgetPrivate::windowContainer'.
+    """
+    #  reads the data member QWidget * QVideoWidgetPrivate::windowContainer
+    address = self.uglySide.call(
+        'ritual_get_19QVideoWidgetPrivate15windowContainer',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @isEglfs.GET
+  def _getIsEglfs(self) -> bool:
+    """
+    Reads Qt's data member 'bool QVideoWidgetPrivate::isEglfs'.
+    """
+    #  reads the data member bool QVideoWidgetPrivate::isEglfs
+    return self.uglySide.call('ritual_get_19QVideoWidgetPrivate7isEglfs')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QVideoWidget) -> None:
+    """
+    Writes Qt's data member 'QVideoWidget * QVideoWidgetPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoWidget
+    if not isinstance(value, (QVideoWidget, NoneType)):
+      raise TypeException('q_ptr', value, QVideoWidget, NoneType)
+    #  writes the data member QVideoWidget * QVideoWidgetPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @nonFullScreenFlags.SET
+  def _setNonFullScreenFlags(self, value: Qt.WindowFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowFlags
+    QVideoWidgetPrivate::nonFullScreenFlags'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowFlags):
+      raise TypeException('nonFullScreenFlags', value, Qt.WindowFlags)
+    #  writes the data member Qt::WindowFlags
+    #      QVideoWidgetPrivate::nonFullScreenFlags
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate18nonFullScreenFlags', value.value,
+    )
+
+  @wasFullScreen.SET
+  def _setWasFullScreen(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWidgetPrivate::wasFullScreen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wasFullScreen', value, bool)
+    #  writes the data member bool QVideoWidgetPrivate::wasFullScreen
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate13wasFullScreen', value,
+    )
+
+  @nonFullscreenPos.SET
+  def _setNonFullscreenPos(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QVideoWidgetPrivate::nonFullscreenPos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('nonFullscreenPos', value, QPoint)
+    #  writes the data member QPoint QVideoWidgetPrivate::nonFullscreenPos
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate16nonFullscreenPos',
+        self._valueOf(value),
+    )
+
+  @videoWindow.SET
+  def _setVideoWindow(self, value: QVideoWindow) -> None:
+    """
+    Writes Qt's data member 'QVideoWindow *
+    QVideoWidgetPrivate::videoWindow'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QVideoWindow
+    if not isinstance(value, (QVideoWindow, NoneType)):
+      raise TypeException('videoWindow', value, QVideoWindow, NoneType)
+    #  writes the data member QVideoWindow * QVideoWidgetPrivate::videoWindow
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate11videoWindow',
+        self._addressOf(value),
+    )
+
+  @fakeVideoSink.SET
+  def _setFakeVideoSink(self, value: QVideoSink) -> None:
+    """
+    Writes Qt's data member 'QVideoSink *
+    QVideoWidgetPrivate::fakeVideoSink'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtMultimedia import QVideoSink
+    if not isinstance(value, (QVideoSink, NoneType)):
+      raise TypeException('fakeVideoSink', value, QVideoSink, NoneType)
+    #  writes the data member QVideoSink * QVideoWidgetPrivate::fakeVideoSink
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate13fakeVideoSink',
+        self._addressOf(value),
+    )
+
+  @windowContainer.SET
+  def _setWindowContainer(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QVideoWidgetPrivate::windowContainer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('windowContainer', value, QWidget, NoneType)
+    #  writes the data member QWidget * QVideoWidgetPrivate::windowContainer
+    self.uglySide.call(
+        'ritual_set_19QVideoWidgetPrivate15windowContainer',
+        self._addressOf(value),
+    )
+
+  @isEglfs.SET
+  def _setIsEglfs(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QVideoWidgetPrivate::isEglfs'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isEglfs', value, bool)
+    #  writes the data member bool QVideoWidgetPrivate::isEglfs
+    self.uglySide.call('ritual_set_19QVideoWidgetPrivate7isEglfs', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,9 +335,59 @@ class QVideoWidgetPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVideoWidgetPrivate:
+    """
+    Gives a new QVideoWidgetPrivate made by Qt's copy constructor: a C++
+    QVideoWidgetPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QVideoWidgetPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QVideoWidgetPrivate:
+    """As '__copy__': C++ copies a QVideoWidgetPrivate whole."""
+    return QVideoWidgetPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoWidgetPrivate::QVideoWidgetPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideowidgetprivate.html#QVideoWidgetPrivate
+    """
+    #  QVideoWidgetPrivate::QVideoWidgetPrivate()
+    self._noteCreation(QVideoWidgetPrivate, lambda: Rituals.call(
+        'ritual_ZN19QVideoWidgetPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVideoWidgetPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoWidgetPrivate::QVideoWidgetPrivate(const QVideoWidgetPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideowidgetprivate.html#QVideoWidgetPrivate
+
+    Parameters
+    ----------
+
+    other : QVideoWidgetPrivate
+      Passed on as a value: Qt reads the C++ QVideoWidgetPrivate, which stays
+      Python's own.
+    """
+    #  QVideoWidgetPrivate::QVideoWidgetPrivate(const QVideoWidgetPrivate
+    #      &other)
+    self._noteCreation(QVideoWidgetPrivate, lambda: Rituals.call(
+        'ritual_ZN19QVideoWidgetPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

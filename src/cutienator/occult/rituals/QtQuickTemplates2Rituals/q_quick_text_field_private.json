@@ -138,6 +138,32 @@
     ],
     "ritual_own_ZN22QQuickTextFieldPrivate24setLastFocusChangeReasonEN2Qt11FocusReasonE": [
       "bool", "address", "int"
+    ],
+    "ritual_get_22QQuickTextFieldPrivate7hovered": ["bool", "address"],
+    "ritual_set_22QQuickTextFieldPrivate7hovered": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextFieldPrivate20explicitHoverEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextFieldPrivate20explicitHoverEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextFieldPrivate18resizingBackground": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTextFieldPrivate18resizingBackground": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTextFieldPrivate11placeholder": ["text", "address"],
+    "ritual_set_22QQuickTextFieldPrivate11placeholder": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickTextFieldPrivate16placeholderColor": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTextFieldPrivate16placeholderColor": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -69,6 +69,8 @@
     ],
     "ritual_ZN15QStringHashBase6hashOfI13QLatin1StringEEjRKT_": [
       "unsigned int", "address"
-    ]
+    ],
+    "ritual_ZN15QStringHashBaseC1Ev": ["address"],
+    "ritual_ZN15QStringHashBaseC1ERKS_": ["address", "address"]
   }
 }

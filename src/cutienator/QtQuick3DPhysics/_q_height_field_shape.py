@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class QHeightFieldShape(QAbstractCollisionShape):
   'setSource', 'hfOffset', 'extents', 'setExtents', 'isStaticShape', 'image',
   'setImage', 'sourceChanged', 'extentsChanged', 'imageChanged',
   'imageDestroyed', 'imageGeometryChanged', 'updatePhysXGeometry',
-  'updateExtents'. It can be made from Python, in 1 way; see '__init__'.
+  'updateExtents'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QHeightFieldShape that Python can read are attributes,
+  6 in all: 'm_hfOffset', 'm_heightMapSource', 'm_dirtyPhysx', 'm_extents',
+  'm_extentsSetExplicitly', 'm_image'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +75,12 @@ class QHeightFieldShape(QAbstractCollisionShape):
     never removes a C++ QHeightFieldShape.
   - Qt's 'physx::PxGeometry *QHeightFieldShape::getPhysXGeometry()': gives
     'physx::PxGeometry', which has no cute class yet.
+  - Qt's 'reads the data member QQuick3DPhysicsHeightField *
+    QHeightFieldShape::m_heightField': gives 'QQuick3DPhysicsHeightField',
+    which has no cute class yet.
+  - Qt's 'reads the data member physx::PxHeightFieldGeometry *
+    QHeightFieldShape::m_heightFieldGeometry': gives
+    'physx::PxHeightFieldGeometry', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -157,12 +168,94 @@ class QHeightFieldShape(QAbstractCollisionShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHeightFieldShape, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_hfOffset = Field()
+  m_heightMapSource = Field()
+  m_dirtyPhysx = Field()
+  m_extents = Field()
+  m_extentsSetExplicitly = Field()
+  m_image = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hfOffset.GET
+  def _getM_hfOffset(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QHeightFieldShape::m_hfOffset' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHeightFieldShape. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QHeightFieldShape::m_hfOffset
+    address = self.uglySide.call(
+        'ritual_get_17QHeightFieldShape10m_hfOffset',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_heightMapSource.GET
+  def _getM_heightMapSource(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QHeightFieldShape::m_heightMapSource' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHeightFieldShape. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QUrl QHeightFieldShape::m_heightMapSource
+    address = self.uglySide.call(
+        'ritual_get_17QHeightFieldShape17m_heightMapSource',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_dirtyPhysx.GET
+  def _getM_dirtyPhysx(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeightFieldShape::m_dirtyPhysx'.
+    """
+    #  reads the data member bool QHeightFieldShape::m_dirtyPhysx
+    return self.uglySide.call('ritual_get_17QHeightFieldShape12m_dirtyPhysx')
+
+  @m_extents.GET
+  def _getM_extents(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QHeightFieldShape::m_extents' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QHeightFieldShape. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector3D QHeightFieldShape::m_extents
+    address = self.uglySide.call('ritual_get_17QHeightFieldShape9m_extents')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_extentsSetExplicitly.GET
+  def _getM_extentsSetExplicitly(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeightFieldShape::m_extentsSetExplicitly'.
+    """
+    #  reads the data member bool QHeightFieldShape::m_extentsSetExplicitly
+    return self.uglySide.call(
+        'ritual_get_17QHeightFieldShape22m_extentsSetExplicitly',
+    )
+
+  @m_image.GET
+  def _getM_image(self) -> Optional[QQuickImage]:
+    """
+    Reads Qt's data member 'QQuickImage * QHeightFieldShape::m_image'.
+    """
+    #  reads the data member QQuickImage * QHeightFieldShape::m_image
+    address = self.uglySide.call('ritual_get_17QHeightFieldShape7m_image')
+    from ..QtQuick import QQuickImage
+    return QQuickImage._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -269,6 +362,87 @@ class QHeightFieldShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hfOffset.SET
+  def _setM_hfOffset(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QHeightFieldShape::m_hfOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_hfOffset', value, QVector3D)
+    #  writes the data member QVector3D QHeightFieldShape::m_hfOffset
+    self.uglySide.call(
+        'ritual_set_17QHeightFieldShape10m_hfOffset', self._valueOf(value),
+    )
+
+  @m_heightMapSource.SET
+  def _setM_heightMapSource(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QHeightFieldShape::m_heightMapSource'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_heightMapSource', value, QUrl)
+    #  writes the data member QUrl QHeightFieldShape::m_heightMapSource
+    self.uglySide.call(
+        'ritual_set_17QHeightFieldShape17m_heightMapSource',
+        self._valueOf(value),
+    )
+
+  @m_dirtyPhysx.SET
+  def _setM_dirtyPhysx(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeightFieldShape::m_dirtyPhysx'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirtyPhysx', value, bool)
+    #  writes the data member bool QHeightFieldShape::m_dirtyPhysx
+    self.uglySide.call('ritual_set_17QHeightFieldShape12m_dirtyPhysx', value)
+
+  @m_extents.SET
+  def _setM_extents(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QHeightFieldShape::m_extents'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_extents', value, QVector3D)
+    #  writes the data member QVector3D QHeightFieldShape::m_extents
+    self.uglySide.call(
+        'ritual_set_17QHeightFieldShape9m_extents', self._valueOf(value),
+    )
+
+  @m_extentsSetExplicitly.SET
+  def _setM_extentsSetExplicitly(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeightFieldShape::m_extentsSetExplicitly'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_extentsSetExplicitly', value, bool)
+    #  writes the data member bool QHeightFieldShape::m_extentsSetExplicitly
+    self.uglySide.call(
+        'ritual_set_17QHeightFieldShape22m_extentsSetExplicitly', value,
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QQuickImage) -> None:
+    """
+    Writes Qt's data member 'QQuickImage * QHeightFieldShape::m_image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickImage
+    if not isinstance(value, (QQuickImage, NoneType)):
+      raise TypeException('m_image', value, QQuickImage, NoneType)
+    #  writes the data member QQuickImage * QHeightFieldShape::m_image
+    self.uglySide.call(
+        'ritual_set_17QHeightFieldShape7m_image', self._addressOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, newSource: QUrl) -> None:

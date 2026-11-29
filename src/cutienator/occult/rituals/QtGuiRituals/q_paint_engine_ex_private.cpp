@@ -118,3 +118,72 @@ bool ritual_take_QPaintEngineExPrivate(
     void *call) {
   return static_cast<CuteQPaintEngineExPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpen.h>
+#include <QtCore/qrect.h>
+
+//  reads the data member StrokeHandler *
+//      QPaintEngineExPrivate::strokeHandler
+extern "C" Q_DECL_EXPORT
+StrokeHandler *ritual_get_21QPaintEngineExPrivate13strokeHandler(
+    QPaintEngineExPrivate *self) {
+  return self->strokeHandler;
+}
+
+//  writes the data member StrokeHandler *
+//      QPaintEngineExPrivate::strokeHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPaintEngineExPrivate13strokeHandler(
+    QPaintEngineExPrivate *self,
+    StrokeHandler *value) {
+  self->strokeHandler = value;
+}
+
+//  reads the data member QStrokerOps * QPaintEngineExPrivate::activeStroker
+extern "C" Q_DECL_EXPORT
+QStrokerOps *ritual_get_21QPaintEngineExPrivate13activeStroker(
+    QPaintEngineExPrivate *self) {
+  return self->activeStroker;
+}
+
+//  writes the data member QStrokerOps * QPaintEngineExPrivate::activeStroker
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPaintEngineExPrivate13activeStroker(
+    QPaintEngineExPrivate *self,
+    QStrokerOps *value) {
+  self->activeStroker = value;
+}
+
+//  reads the data member QPen QPaintEngineExPrivate::strokerPen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_21QPaintEngineExPrivate10strokerPen(
+    QPaintEngineExPrivate *self) {
+  return &self->strokerPen;
+}
+
+//  writes the data member QPen QPaintEngineExPrivate::strokerPen
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPaintEngineExPrivate10strokerPen(
+    QPaintEngineExPrivate *self,
+    const QPen *value) {
+  self->strokerPen = *value;
+}
+
+//  reads the data member QRect QPaintEngineExPrivate::exDeviceRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_21QPaintEngineExPrivate12exDeviceRect(
+    QPaintEngineExPrivate *self) {
+  return &self->exDeviceRect;
+}
+
+//  writes the data member QRect QPaintEngineExPrivate::exDeviceRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPaintEngineExPrivate12exDeviceRect(
+    QPaintEngineExPrivate *self,
+    const QRect *value) {
+  self->exDeviceRect = *value;
+}

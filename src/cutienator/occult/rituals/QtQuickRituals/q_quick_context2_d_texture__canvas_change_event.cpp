@@ -100,3 +100,123 @@ bool ritual_take_QQuickContext2DTexture_CanvasChangeEvent(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  QQuickContext2DTexture::CanvasChangeEvent::CanvasChangeEvent(const
+//      QQuickContext2DTexture::CanvasChangeEvent &other)
+extern "C" Q_DECL_EXPORT
+QQuickContext2DTexture::CanvasChangeEvent *ritual_ZN22QQuickContext2DTexture17CanvasChangeEventC1ERKS0_(
+    const QQuickContext2DTexture::CanvasChangeEvent *other) {
+  return new CuteQQuickContext2DTexture_CanvasChangeEvent(*other);
+}
+
+//  reads the data member QSize
+//      QQuickContext2DTexture::CanvasChangeEvent::canvasSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickContext2DTexture17CanvasChangeEvent10canvasSize(
+    QQuickContext2DTexture::CanvasChangeEvent *self) {
+  return &self->canvasSize;
+}
+
+//  writes the data member QSize
+//      QQuickContext2DTexture::CanvasChangeEvent::canvasSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture17CanvasChangeEvent10canvasSize(
+    QQuickContext2DTexture::CanvasChangeEvent *self,
+    const QSize *value) {
+  self->canvasSize = *value;
+}
+
+//  reads the data member QSize
+//      QQuickContext2DTexture::CanvasChangeEvent::tileSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickContext2DTexture17CanvasChangeEvent8tileSize(
+    QQuickContext2DTexture::CanvasChangeEvent *self) {
+  return &self->tileSize;
+}
+
+//  writes the data member QSize
+//      QQuickContext2DTexture::CanvasChangeEvent::tileSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture17CanvasChangeEvent8tileSize(
+    QQuickContext2DTexture::CanvasChangeEvent *self,
+    const QSize *value) {
+  self->tileSize = *value;
+}
+
+//  reads the data member QRect
+//      QQuickContext2DTexture::CanvasChangeEvent::canvasWindow
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QQuickContext2DTexture17CanvasChangeEvent12canvasWindow(
+    QQuickContext2DTexture::CanvasChangeEvent *self) {
+  return &self->canvasWindow;
+}
+
+//  writes the data member QRect
+//      QQuickContext2DTexture::CanvasChangeEvent::canvasWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12canvasWindow(
+    QQuickContext2DTexture::CanvasChangeEvent *self,
+    const QRect *value) {
+  self->canvasWindow = *value;
+}
+
+//  reads the data member QRect
+//      QQuickContext2DTexture::CanvasChangeEvent::dirtyRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QQuickContext2DTexture17CanvasChangeEvent9dirtyRect(
+    QQuickContext2DTexture::CanvasChangeEvent *self) {
+  return &self->dirtyRect;
+}
+
+//  writes the data member QRect
+//      QQuickContext2DTexture::CanvasChangeEvent::dirtyRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture17CanvasChangeEvent9dirtyRect(
+    QQuickContext2DTexture::CanvasChangeEvent *self,
+    const QRect *value) {
+  self->dirtyRect = *value;
+}
+
+//  reads the data member bool
+//      QQuickContext2DTexture::CanvasChangeEvent::smooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickContext2DTexture17CanvasChangeEvent6smooth(
+    QQuickContext2DTexture::CanvasChangeEvent *self) {
+  return self->smooth;
+}
+
+//  writes the data member bool
+//      QQuickContext2DTexture::CanvasChangeEvent::smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture17CanvasChangeEvent6smooth(
+    QQuickContext2DTexture::CanvasChangeEvent *self,
+    bool value) {
+  self->smooth = value;
+}
+
+//  reads the data member bool
+//      QQuickContext2DTexture::CanvasChangeEvent::antialiasing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickContext2DTexture17CanvasChangeEvent12antialiasing(
+    QQuickContext2DTexture::CanvasChangeEvent *self) {
+  return self->antialiasing;
+}
+
+//  writes the data member bool
+//      QQuickContext2DTexture::CanvasChangeEvent::antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12antialiasing(
+    QQuickContext2DTexture::CanvasChangeEvent *self,
+    bool value) {
+  self->antialiasing = value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

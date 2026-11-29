@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QSharedData
@@ -38,7 +40,10 @@ class QGeoTileSpecPrivate(QSharedData):
 
   Every function of Qt's QGeoTileSpecPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'hash', '__eq__', '__lt__'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoTileSpecPrivate that Python can read are attributes, 6 in all:
+  'plugin_', 'mapId_', 'zoom_', 'x_', 'y_', 'version_'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,71 @@ class QGeoTileSpecPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTileSpecPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  plugin_ = Field()
+  mapId_ = Field()
+  zoom_ = Field()
+  x_ = Field()
+  y_ = Field()
+  version_ = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @plugin_.GET
+  def _getPlugin_(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoTileSpecPrivate::plugin_'.
+    """
+    #  reads the data member QString QGeoTileSpecPrivate::plugin_
+    return self.uglySide.call('ritual_get_19QGeoTileSpecPrivate7plugin_')
+
+  @mapId_.GET
+  def _getMapId_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTileSpecPrivate::mapId_'.
+    """
+    #  reads the data member int QGeoTileSpecPrivate::mapId_
+    return self.uglySide.call('ritual_get_19QGeoTileSpecPrivate6mapId_')
+
+  @zoom_.GET
+  def _getZoom_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTileSpecPrivate::zoom_'.
+    """
+    #  reads the data member int QGeoTileSpecPrivate::zoom_
+    return self.uglySide.call('ritual_get_19QGeoTileSpecPrivate5zoom_')
+
+  @x_.GET
+  def _getX_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTileSpecPrivate::x_'.
+    """
+    #  reads the data member int QGeoTileSpecPrivate::x_
+    return self.uglySide.call('ritual_get_19QGeoTileSpecPrivate2x_')
+
+  @y_.GET
+  def _getY_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTileSpecPrivate::y_'.
+    """
+    #  reads the data member int QGeoTileSpecPrivate::y_
+    return self.uglySide.call('ritual_get_19QGeoTileSpecPrivate2y_')
+
+  @version_.GET
+  def _getVersion_(self) -> int:
+    """
+    Reads Qt's data member 'int QGeoTileSpecPrivate::version_'.
+    """
+    #  reads the data member int QGeoTileSpecPrivate::version_
+    return self.uglySide.call('ritual_get_19QGeoTileSpecPrivate8version_')
 
   @overload(int)
   def hash(self, seed: int) -> int:
@@ -116,6 +180,72 @@ class QGeoTileSpecPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @plugin_.SET
+  def _setPlugin_(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoTileSpecPrivate::plugin_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('plugin_', value, str)
+    #  writes the data member QString QGeoTileSpecPrivate::plugin_
+    self.uglySide.call('ritual_set_19QGeoTileSpecPrivate7plugin_', value)
+
+  @mapId_.SET
+  def _setMapId_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTileSpecPrivate::mapId_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mapId_', value, int)
+    #  writes the data member int QGeoTileSpecPrivate::mapId_
+    self.uglySide.call('ritual_set_19QGeoTileSpecPrivate6mapId_', value)
+
+  @zoom_.SET
+  def _setZoom_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTileSpecPrivate::zoom_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('zoom_', value, int)
+    #  writes the data member int QGeoTileSpecPrivate::zoom_
+    self.uglySide.call('ritual_set_19QGeoTileSpecPrivate5zoom_', value)
+
+  @x_.SET
+  def _setX_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTileSpecPrivate::x_'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('x_', value, int)
+    #  writes the data member int QGeoTileSpecPrivate::x_
+    self.uglySide.call('ritual_set_19QGeoTileSpecPrivate2x_', value)
+
+  @y_.SET
+  def _setY_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTileSpecPrivate::y_'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('y_', value, int)
+    #  writes the data member int QGeoTileSpecPrivate::y_
+    self.uglySide.call('ritual_set_19QGeoTileSpecPrivate2y_', value)
+
+  @version_.SET
+  def _setVersion_(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGeoTileSpecPrivate::version_'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version_', value, int)
+    #  writes the data member int QGeoTileSpecPrivate::version_
+    self.uglySide.call('ritual_set_19QGeoTileSpecPrivate8version_', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +253,18 @@ class QGeoTileSpecPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoTileSpecPrivate:
+    """
+    Gives a new QGeoTileSpecPrivate made by Qt's copy constructor: a C++
+    QGeoTileSpecPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoTileSpecPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoTileSpecPrivate:
+    """As '__copy__': C++ copies a QGeoTileSpecPrivate whole."""
+    return QGeoTileSpecPrivate(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QGeoTileSpecPrivate) -> bool:
@@ -241,6 +383,29 @@ class QGeoTileSpecPrivate(QSharedData):
     self._noteCreation(QGeoTileSpecPrivate, lambda: Rituals.call(
         'ritual_ZN19QGeoTileSpecPrivateC1ERK7QStringiiiii',
         plugin, mapId, zoom, x, y, version,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoTileSpecPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoTileSpecPrivate::QGeoTileSpecPrivate(const QGeoTileSpecPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotilespecprivate.html#QGeoTileSpecPrivate
+
+    Parameters
+    ----------
+
+    other : QGeoTileSpecPrivate
+      Passed on as a value: Qt reads the C++ QGeoTileSpecPrivate, which stays
+      Python's own.
+    """
+    #  QGeoTileSpecPrivate::QGeoTileSpecPrivate(const QGeoTileSpecPrivate
+    #      &other)
+    self._noteCreation(QGeoTileSpecPrivate, lambda: Rituals.call(
+        'ritual_ZN19QGeoTileSpecPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

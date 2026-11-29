@@ -5,6 +5,40 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender19QComputeCommandDataD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender19QComputeCommandDataD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender19QComputeCommandDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender19QComputeCommandDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender19QComputeCommandData10workGroupX": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QComputeCommandData10workGroupX": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QComputeCommandData10workGroupY": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QComputeCommandData10workGroupY": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QComputeCommandData10workGroupZ": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QComputeCommandData10workGroupZ": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QComputeCommandData7runType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QComputeCommandData7runType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender19QComputeCommandData10frameCount": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender19QComputeCommandData10frameCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

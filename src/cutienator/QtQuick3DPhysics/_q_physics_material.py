@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QPhysicsMaterial(QObject):
   'setStaticFriction', 'dynamicFriction', 'setDynamicFriction',
   'restitution', 'setRestitution', 'staticFrictionChanged',
   'dynamicFrictionChanged', 'restitutionChanged'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QPhysicsMaterial that
+  Python can read are attributes, 3 in all: 'm_staticFriction',
+  'm_dynamicFriction', 'm_restitution'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +141,48 @@ class QPhysicsMaterial(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsMaterial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_staticFriction = Field()
+  m_dynamicFriction = Field()
+  m_restitution = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_staticFriction.GET
+  def _getM_staticFriction(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsMaterial::m_staticFriction'.
+    """
+    #  reads the data member float QPhysicsMaterial::m_staticFriction
+    return self.uglySide.call(
+        'ritual_get_16QPhysicsMaterial16m_staticFriction',
+    )
+
+  @m_dynamicFriction.GET
+  def _getM_dynamicFriction(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsMaterial::m_dynamicFriction'.
+    """
+    #  reads the data member float QPhysicsMaterial::m_dynamicFriction
+    return self.uglySide.call(
+        'ritual_get_16QPhysicsMaterial17m_dynamicFriction',
+    )
+
+  @m_restitution.GET
+  def _getM_restitution(self) -> float:
+    """
+    Reads Qt's data member 'float QPhysicsMaterial::m_restitution'.
+    """
+    #  reads the data member float QPhysicsMaterial::m_restitution
+    return self.uglySide.call('ritual_get_16QPhysicsMaterial13m_restitution')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -200,6 +240,43 @@ class QPhysicsMaterial(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_staticFriction.SET
+  def _setM_staticFriction(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsMaterial::m_staticFriction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_staticFriction', value, int, float)
+    #  writes the data member float QPhysicsMaterial::m_staticFriction
+    self.uglySide.call(
+        'ritual_set_16QPhysicsMaterial16m_staticFriction', value,
+    )
+
+  @m_dynamicFriction.SET
+  def _setM_dynamicFriction(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsMaterial::m_dynamicFriction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dynamicFriction', value, int, float)
+    #  writes the data member float QPhysicsMaterial::m_dynamicFriction
+    self.uglySide.call(
+        'ritual_set_16QPhysicsMaterial17m_dynamicFriction', value,
+    )
+
+  @m_restitution.SET
+  def _setM_restitution(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QPhysicsMaterial::m_restitution'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_restitution', value, int, float)
+    #  writes the data member float QPhysicsMaterial::m_restitution
+    self.uglySide.call('ritual_set_16QPhysicsMaterial13m_restitution', value)
 
   @overload(float)
   def setStaticFriction(self, staticFriction: float) -> None:

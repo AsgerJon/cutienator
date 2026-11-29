@@ -32,3 +32,25 @@ void ritual_ZN22CppQBoxPlotModelMapperD1Ev(CppQBoxPlotModelMapper *self) {
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  CppQBoxPlotModelMapper::CppQBoxPlotModelMapper()
+extern "C" Q_DECL_EXPORT
+CppQBoxPlotModelMapper *ritual_ZN22CppQBoxPlotModelMapperC1Ev() {
+  return new CppQBoxPlotModelMapper();
+}
+
+//  CppQBoxPlotModelMapper::CppQBoxPlotModelMapper(const
+//      CppQBoxPlotModelMapper &other)
+extern "C" Q_DECL_EXPORT
+CppQBoxPlotModelMapper *ritual_ZN22CppQBoxPlotModelMapperC1ERKS_(
+    const CppQBoxPlotModelMapper *other) {
+  return new CppQBoxPlotModelMapper(*other);
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

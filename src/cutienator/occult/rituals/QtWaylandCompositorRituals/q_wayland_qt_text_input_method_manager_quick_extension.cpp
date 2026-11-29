@@ -108,3 +108,37 @@ void ritual_drop_QWaylandQtTextInputMethodManagerQuickExtension__QQmlListPropert
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wayland_compositor_quick)
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  QWaylandQtTextInputMethodManagerQuickExtension::QWaylandQtTextInputMethod
+//      ManagerQuickExtension()
+extern "C" Q_DECL_EXPORT
+QWaylandQtTextInputMethodManagerQuickExtension *ritual_ZN46QWaylandQtTextInputMethodManagerQuickExtensionC1Ev() {
+  return new QWaylandQtTextInputMethodManagerQuickExtension();
+}
+
+//  reads the data member QList<QObject *>
+//      QWaylandQtTextInputMethodManagerQuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_46QWaylandQtTextInputMethodManagerQuickExtension9m_objects(
+    QWaylandQtTextInputMethodManagerQuickExtension *self) {
+  return &self->m_objects;
+}
+
+//  writes the data member QList<QObject *>
+//      QWaylandQtTextInputMethodManagerQuickExtension::m_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_46QWaylandQtTextInputMethodManagerQuickExtension9m_objects(
+    QWaylandQtTextInputMethodManagerQuickExtension *self,
+    const QList<QObject *> *value) {
+  self->m_objects = *value;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

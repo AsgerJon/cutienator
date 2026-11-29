@@ -113,6 +113,86 @@
     ],
     "ritual_own_ZN16QLottieAnimation5parseERK10QByteArray": [
       "int", "address", "address"
+    ],
+    "ritual_get_16QLottieAnimation19m_frameRenderThread": [
+      "address", "address"
+    ],
+    "ritual_set_16QLottieAnimation19m_frameRenderThread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLottieAnimation18m_waitForFrameConn": [
+      "address", "address"
+    ],
+    "ritual_set_16QLottieAnimation18m_waitForFrameConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLottieAnimation8m_status": ["int", "address"],
+    "ritual_set_16QLottieAnimation8m_status": ["nothing", "address", "int"],
+    "ritual_get_16QLottieAnimation9m_version": ["address", "address"],
+    "ritual_set_16QLottieAnimation9m_version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLottieAnimation12m_startFrame": ["int", "address"],
+    "ritual_set_16QLottieAnimation12m_startFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation10m_endFrame": ["int", "address"],
+    "ritual_set_16QLottieAnimation10m_endFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation14m_currentFrame": ["int", "address"],
+    "ritual_set_16QLottieAnimation14m_currentFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation21m_currentPaintedFrame": [
+      "int", "address"
+    ],
+    "ritual_set_16QLottieAnimation21m_currentPaintedFrame": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation11m_frameRate": ["int", "address"],
+    "ritual_set_16QLottieAnimation11m_frameRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation15m_animFrameRate": ["int", "address"],
+    "ritual_set_16QLottieAnimation15m_animFrameRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation11m_animWidth": ["double", "address"],
+    "ritual_set_16QLottieAnimation11m_animWidth": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QLottieAnimation12m_animHeight": ["double", "address"],
+    "ritual_set_16QLottieAnimation12m_animHeight": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_16QLottieAnimation8m_source": ["address", "address"],
+    "ritual_set_16QLottieAnimation8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLottieAnimation14m_frameAdvance": ["address", "address"],
+    "ritual_set_16QLottieAnimation14m_frameAdvance": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLottieAnimation9m_quality": ["int", "address"],
+    "ritual_set_16QLottieAnimation9m_quality": ["nothing", "address", "int"],
+    "ritual_get_16QLottieAnimation10m_autoPlay": ["bool", "address"],
+    "ritual_set_16QLottieAnimation10m_autoPlay": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QLottieAnimation7m_loops": ["int", "address"],
+    "ritual_set_16QLottieAnimation7m_loops": ["nothing", "address", "int"],
+    "ritual_get_16QLottieAnimation13m_currentLoop": ["int", "address"],
+    "ritual_set_16QLottieAnimation13m_currentLoop": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation11m_direction": ["int", "address"],
+    "ritual_set_16QLottieAnimation11m_direction": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLottieAnimation12m_jsonSource": ["address", "address"],
+    "ritual_set_16QLottieAnimation12m_jsonSource": [
+      "nothing", "address", "address"
     ]
   }
 }

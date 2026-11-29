@@ -496,3 +496,161 @@ bool ritual_take_Q3DInputHandlerPrivate(
     void *call) {
   return static_cast<CuteQ3DInputHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Q3DInputHandler * Q3DInputHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Q3DInputHandler *ritual_get_22Q3DInputHandlerPrivate5q_ptr(
+    Q3DInputHandlerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Q3DInputHandler * Q3DInputHandlerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate5q_ptr(
+    Q3DInputHandlerPrivate *self,
+    Q3DInputHandler *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QAbstract3DInputHandlerPrivate::InputState
+//      Q3DInputHandlerPrivate::m_inputState
+extern "C" Q_DECL_EXPORT
+QAbstract3DInputHandlerPrivate::InputState ritual_get_22Q3DInputHandlerPrivate12m_inputState(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_inputState;
+}
+
+//  writes the data member QAbstract3DInputHandlerPrivate::InputState
+//      Q3DInputHandlerPrivate::m_inputState
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate12m_inputState(
+    Q3DInputHandlerPrivate *self,
+    QAbstract3DInputHandlerPrivate::InputState value) {
+  self->m_inputState = value;
+}
+
+//  reads the data member bool Q3DInputHandlerPrivate::m_rotationEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22Q3DInputHandlerPrivate17m_rotationEnabled(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_rotationEnabled;
+}
+
+//  writes the data member bool Q3DInputHandlerPrivate::m_rotationEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate17m_rotationEnabled(
+    Q3DInputHandlerPrivate *self,
+    bool value) {
+  self->m_rotationEnabled = value;
+}
+
+//  reads the data member bool Q3DInputHandlerPrivate::m_zoomEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22Q3DInputHandlerPrivate13m_zoomEnabled(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_zoomEnabled;
+}
+
+//  writes the data member bool Q3DInputHandlerPrivate::m_zoomEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate13m_zoomEnabled(
+    Q3DInputHandlerPrivate *self,
+    bool value) {
+  self->m_zoomEnabled = value;
+}
+
+//  reads the data member bool Q3DInputHandlerPrivate::m_selectionEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22Q3DInputHandlerPrivate18m_selectionEnabled(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_selectionEnabled;
+}
+
+//  writes the data member bool Q3DInputHandlerPrivate::m_selectionEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate18m_selectionEnabled(
+    Q3DInputHandlerPrivate *self,
+    bool value) {
+  self->m_selectionEnabled = value;
+}
+
+//  reads the data member bool Q3DInputHandlerPrivate::m_zoomAtTargetEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22Q3DInputHandlerPrivate21m_zoomAtTargetEnabled(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_zoomAtTargetEnabled;
+}
+
+//  writes the data member bool Q3DInputHandlerPrivate::m_zoomAtTargetEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate21m_zoomAtTargetEnabled(
+    Q3DInputHandlerPrivate *self,
+    bool value) {
+  self->m_zoomAtTargetEnabled = value;
+}
+
+//  reads the data member bool Q3DInputHandlerPrivate::m_zoomAtTargetPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22Q3DInputHandlerPrivate21m_zoomAtTargetPending(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_zoomAtTargetPending;
+}
+
+//  writes the data member bool Q3DInputHandlerPrivate::m_zoomAtTargetPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate21m_zoomAtTargetPending(
+    Q3DInputHandlerPrivate *self,
+    bool value) {
+  self->m_zoomAtTargetPending = value;
+}
+
+//  reads the data member Abstract3DController *
+//      Q3DInputHandlerPrivate::m_controller
+extern "C" Q_DECL_EXPORT
+Abstract3DController *ritual_get_22Q3DInputHandlerPrivate12m_controller(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_controller;
+}
+
+//  writes the data member Abstract3DController *
+//      Q3DInputHandlerPrivate::m_controller
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate12m_controller(
+    Q3DInputHandlerPrivate *self,
+    Abstract3DController *value) {
+  self->m_controller = value;
+}
+
+//  reads the data member float Q3DInputHandlerPrivate::m_requestedZoomLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_22Q3DInputHandlerPrivate20m_requestedZoomLevel(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_requestedZoomLevel;
+}
+
+//  writes the data member float Q3DInputHandlerPrivate::m_requestedZoomLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate20m_requestedZoomLevel(
+    Q3DInputHandlerPrivate *self,
+    float value) {
+  self->m_requestedZoomLevel = value;
+}
+
+//  reads the data member float Q3DInputHandlerPrivate::m_driftMultiplier
+extern "C" Q_DECL_EXPORT
+float ritual_get_22Q3DInputHandlerPrivate17m_driftMultiplier(
+    Q3DInputHandlerPrivate *self) {
+  return self->m_driftMultiplier;
+}
+
+//  writes the data member float Q3DInputHandlerPrivate::m_driftMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_22Q3DInputHandlerPrivate17m_driftMultiplier(
+    Q3DInputHandlerPrivate *self,
+    float value) {
+  self->m_driftMultiplier = value;
+}

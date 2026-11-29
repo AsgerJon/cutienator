@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN25QVkShaderResourceBindings17BoundResourceDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1Ev": [
+      "address"
+    ],
+    "ritual_ZN25QVkShaderResourceBindings17BoundResourceDataC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

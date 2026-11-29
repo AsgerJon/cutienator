@@ -272,3 +272,73 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17LabelledStatement18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::LabelledStatement::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::LabelledStatement::label
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST17LabelledStatement5label(
+    QQmlJS::AST::LabelledStatement *self) {
+  return new QString(self->label.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::LabelledStatement::label
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17LabelledStatement5label(
+    QQmlJS::AST::LabelledStatement *self,
+    const QString *value) {
+  self->label = QStringView(*value);
+}
+
+//  reads the data member Statement *
+//      QQmlJS::AST::LabelledStatement::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Statement *ritual_get_6QQmlJS3AST17LabelledStatement9statement(
+    QQmlJS::AST::LabelledStatement *self) {
+  return self->statement;
+}
+
+//  writes the data member Statement *
+//      QQmlJS::AST::LabelledStatement::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17LabelledStatement9statement(
+    QQmlJS::AST::LabelledStatement *self,
+    QQmlJS::AST::Statement *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::LabelledStatement::identifierToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17LabelledStatement15identifierToken(
+    QQmlJS::AST::LabelledStatement *self) {
+  return &self->identifierToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::LabelledStatement::identifierToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17LabelledStatement15identifierToken(
+    QQmlJS::AST::LabelledStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->identifierToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::LabelledStatement::colonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17LabelledStatement10colonToken(
+    QQmlJS::AST::LabelledStatement *self) {
+  return &self->colonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::LabelledStatement::colonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17LabelledStatement10colonToken(
+    QQmlJS::AST::LabelledStatement *self,
+    const QQmlJS::SourceLocation *value) {
+  self->colonToken = *value;
+}

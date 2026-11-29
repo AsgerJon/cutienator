@@ -10,6 +10,15 @@
     ],
     "ritual_ZN20QOpenGLCachedTextureD1Ev": ["nothing", "address"],
     "ritual_ZNK20QOpenGLCachedTexture2idEv": ["unsigned int", "address"],
-    "ritual_ZNK20QOpenGLCachedTexture7optionsEv": ["int", "address"]
+    "ritual_ZNK20QOpenGLCachedTexture7optionsEv": ["int", "address"],
+    "ritual_ZN20QOpenGLCachedTextureC1ERKS_": ["address", "address"],
+    "ritual_get_20QOpenGLCachedTexture10m_resource": ["address", "address"],
+    "ritual_set_20QOpenGLCachedTexture10m_resource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QOpenGLCachedTexture9m_options": ["int", "address"],
+    "ritual_set_20QOpenGLCachedTexture9m_options": [
+      "nothing", "address", "int"
+    ]
   }
 }

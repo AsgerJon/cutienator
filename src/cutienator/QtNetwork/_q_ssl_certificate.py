@@ -776,6 +776,18 @@ class QSslCertificate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSslCertificate:
+    """
+    Gives a new QSslCertificate made by Qt's copy constructor: a C++
+    QSslCertificate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSslCertificate(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslCertificate:
+    """As '__copy__': C++ copies a QSslCertificate whole."""
+    return QSslCertificate(self)
+
   @overload(THIS)
   def __eq__(self, other: QSslCertificate) -> bool:
     """

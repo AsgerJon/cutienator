@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
   'enabledLayers', 'graphicsApi', 'setGraphicsApi', 'shaderGraph',
   'setShaderGraph', 'shaderCode', 'isShaderCodeDirty', 'generateCode',
   'syncFromFrontEnd', 'hashKeyForShaderGraph', 'setEnabledLayers'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ShaderBuilder that Python can read are attributes, 3 in
+  all: 'm_graphicsApi', 'm_shaderProgramId', 'm_enabledLayers'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +176,68 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ShaderBuilder, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_graphicsApi = Field()
+  m_shaderProgramId = Field()
+  m_enabledLayers = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graphicsApi.GET
+  def _getM_graphicsApi(self) -> Qt3DRender.GraphicsApiFilterData:
+    """
+    Reads Qt's data member 'Qt3DRender::GraphicsApiFilterData
+    Qt3DRender::Render::ShaderBuilder::m_graphicsApi' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::ShaderBuilder. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member GraphicsApiFilterData
+    #      Qt3DRender::Render::ShaderBuilder::m_graphicsApi
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ShaderBuilder13m_graphicsApi',
+    )
+    return Qt3DRender.GraphicsApiFilterData._cuteInside(address, self)
+
+  @m_shaderProgramId.GET
+  def _getM_shaderProgramId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::ShaderBuilder::m_shaderProgramId' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::ShaderBuilder. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::ShaderBuilder::m_shaderProgramId
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ShaderBuilder17m_shaderProgramId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_enabledLayers.GET
+  def _getM_enabledLayers(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    Qt3DRender::Render::ShaderBuilder::m_enabledLayers' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DRender::Render::ShaderBuilder. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList
+    #      Qt3DRender::Render::ShaderBuilder::m_enabledLayers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers',
+    )
+    return QStringList._cuteInside(address, self)
 
   def shaderProgramId(self) -> Qt3DCore.QNodeId:
     """
@@ -375,6 +436,60 @@ class ShaderBuilder(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_graphicsApi.SET
+  def _setM_graphicsApi(
+      self,
+      value: Qt3DRender.GraphicsApiFilterData,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::GraphicsApiFilterData
+    Qt3DRender::Render::ShaderBuilder::m_graphicsApi'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.GraphicsApiFilterData):
+      raise TypeException(
+          'm_graphicsApi', value, Qt3DRender.GraphicsApiFilterData)
+    #  writes the data member GraphicsApiFilterData
+    #      Qt3DRender::Render::ShaderBuilder::m_graphicsApi
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ShaderBuilder13m_graphicsApi',
+        self._valueOf(value),
+    )
+
+  @m_shaderProgramId.SET
+  def _setM_shaderProgramId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DRender::Render::ShaderBuilder::m_shaderProgramId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_shaderProgramId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DRender::Render::ShaderBuilder::m_shaderProgramId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ShaderBuilder17m_shaderProgramId',
+        self._valueOf(value),
+    )
+
+  @m_enabledLayers.SET
+  def _setM_enabledLayers(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    Qt3DRender::Render::ShaderBuilder::m_enabledLayers'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_enabledLayers', value, QStringList)
+    #  writes the data member QStringList
+    #      Qt3DRender::Render::ShaderBuilder::m_enabledLayers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ShaderBuilder15m_enabledLayers',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.GraphicsApiFilterData'])
   def setGraphicsApi(

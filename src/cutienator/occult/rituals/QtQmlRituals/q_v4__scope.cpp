@@ -95,3 +95,33 @@ QV4::Value *ritual_ZNK3QV45Scope5allocEi(
     int nValues) {
   return self->alloc(nValues);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ExecutionEngine * QV4::Scope::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV45Scope6engine(QV4::Scope *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine * QV4::Scope::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV45Scope6engine(
+    QV4::Scope *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member Value * QV4::Scope::mark
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV45Scope4mark(QV4::Scope *self) {
+  return self->mark;
+}
+
+//  writes the data member Value * QV4::Scope::mark
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV45Scope4mark(QV4::Scope *self, QV4::Value *value) {
+  self->mark = value;
+}

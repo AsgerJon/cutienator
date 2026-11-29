@@ -13,3 +13,21 @@ void ritual_ZN22QWindowSystemInterface19SynchronousDeliveryD1Ev(
     QWindowSystemInterface::SynchronousDelivery *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterface::SynchronousDelivery::SynchronousDelivery()
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterface::SynchronousDelivery *ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1Ev() {
+  return new QWindowSystemInterface::SynchronousDelivery();
+}
+
+//  QWindowSystemInterface::SynchronousDelivery::SynchronousDelivery(const
+//      QWindowSystemInterface::SynchronousDelivery &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterface::SynchronousDelivery *ritual_ZN22QWindowSystemInterface19SynchronousDeliveryC1ERKS0_(
+    const QWindowSystemInterface::SynchronousDelivery *other) {
+  return new QWindowSystemInterface::SynchronousDelivery(*other);
+}

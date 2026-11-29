@@ -95,3 +95,43 @@ bool ritual_take_Qt3DRender_Render_SegmentsVisitor(
     void *call) {
   return static_cast<CuteQt3DRender_Render_SegmentsVisitor *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnodeid.h>
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::SegmentsVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render15SegmentsVisitor9m_manager(
+    Qt3DRender::Render::SegmentsVisitor *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::SegmentsVisitor::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15SegmentsVisitor9m_manager(
+    Qt3DRender::Render::SegmentsVisitor *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::SegmentsVisitor::m_nodeId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render15SegmentsVisitor8m_nodeId(
+    Qt3DRender::Render::SegmentsVisitor *self) {
+  return &self->m_nodeId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::SegmentsVisitor::m_nodeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render15SegmentsVisitor8m_nodeId(
+    Qt3DRender::Render::SegmentsVisitor *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_nodeId = *value;
+}

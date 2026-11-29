@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from . import QAbstractAnimationTimer
+from . import QAbstractAnimationTimer, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +53,12 @@ class QAnimationTimer(QAbstractAnimationTimer):
   'updateAnimationsTime', 'runningAnimationCount', 'startAnimations',
   'stopTimer', 'registerRunningAnimation', 'unregisterRunningAnimation',
   'closestPauseAnimationTimeToFinish'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QAnimationTimer that Python can read are attributes, 9 in
+  all: 'lastTick', 'currentAnimationIdx', 'insideTick',
+  'startAnimationPending', 'stopTimerPending', 'animations',
+  'animationsToStart', 'runningLeafAnimations', 'runningPauseAnimations'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +120,128 @@ class QAnimationTimer(QAbstractAnimationTimer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAnimationTimer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  lastTick = Field()
+  currentAnimationIdx = Field()
+  insideTick = Field()
+  startAnimationPending = Field()
+  stopTimerPending = Field()
+  animations = Field()
+  animationsToStart = Field()
+  runningLeafAnimations = Field()
+  runningPauseAnimations = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lastTick.GET
+  def _getLastTick(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QAnimationTimer::lastTick'.
+    """
+    #  reads the data member qint64 QAnimationTimer::lastTick
+    return self.uglySide.call('ritual_get_15QAnimationTimer8lastTick')
+
+  @currentAnimationIdx.GET
+  def _getCurrentAnimationIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QAnimationTimer::currentAnimationIdx'.
+    """
+    #  reads the data member int QAnimationTimer::currentAnimationIdx
+    return self.uglySide.call(
+        'ritual_get_15QAnimationTimer19currentAnimationIdx',
+    )
+
+  @insideTick.GET
+  def _getInsideTick(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAnimationTimer::insideTick'.
+    """
+    #  reads the data member bool QAnimationTimer::insideTick
+    return self.uglySide.call('ritual_get_15QAnimationTimer10insideTick')
+
+  @startAnimationPending.GET
+  def _getStartAnimationPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAnimationTimer::startAnimationPending'.
+    """
+    #  reads the data member bool QAnimationTimer::startAnimationPending
+    return self.uglySide.call(
+        'ritual_get_15QAnimationTimer21startAnimationPending',
+    )
+
+  @stopTimerPending.GET
+  def _getStopTimerPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAnimationTimer::stopTimerPending'.
+    """
+    #  reads the data member bool QAnimationTimer::stopTimerPending
+    return self.uglySide.call(
+        'ritual_get_15QAnimationTimer16stopTimerPending',
+    )
+
+  @animations.GET
+  def _getAnimations(self) -> QList[QAbstractAnimation]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationTimer::animations' in place: what it gives stands for the
+    member itself, and a change made through it changes this QAnimationTimer.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimation *>
+    #      QAnimationTimer::animations
+    address = self.uglySide.call('ritual_get_15QAnimationTimer10animations')
+    from . import QAbstractAnimation
+    return QList[QAbstractAnimation]._cuteInside(address, self)
+
+  @animationsToStart.GET
+  def _getAnimationsToStart(self) -> QList[QAbstractAnimation]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationTimer::animationsToStart' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QAnimationTimer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimation *>
+    #      QAnimationTimer::animationsToStart
+    address = self.uglySide.call(
+        'ritual_get_15QAnimationTimer17animationsToStart',
+    )
+    from . import QAbstractAnimation
+    return QList[QAbstractAnimation]._cuteInside(address, self)
+
+  @runningLeafAnimations.GET
+  def _getRunningLeafAnimations(self) -> int:
+    """
+    Reads Qt's data member 'int QAnimationTimer::runningLeafAnimations'.
+    """
+    #  reads the data member int QAnimationTimer::runningLeafAnimations
+    return self.uglySide.call(
+        'ritual_get_15QAnimationTimer21runningLeafAnimations',
+    )
+
+  @runningPauseAnimations.GET
+  def _getRunningPauseAnimations(self) -> QList[QAbstractAnimation]:
+    """
+    Reads Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationTimer::runningPauseAnimations' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAnimationTimer. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractAnimation *>
+    #      QAnimationTimer::runningPauseAnimations
+    address = self.uglySide.call(
+        'ritual_get_15QAnimationTimer22runningPauseAnimations',
+    )
+    from . import QAbstractAnimation
+    return QList[QAbstractAnimation]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -154,6 +277,141 @@ class QAnimationTimer(QAbstractAnimationTimer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lastTick.SET
+  def _setLastTick(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QAnimationTimer::lastTick'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTick', value, int)
+    #  writes the data member qint64 QAnimationTimer::lastTick
+    self.uglySide.call('ritual_set_15QAnimationTimer8lastTick', value)
+
+  @currentAnimationIdx.SET
+  def _setCurrentAnimationIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAnimationTimer::currentAnimationIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentAnimationIdx', value, int)
+    #  writes the data member int QAnimationTimer::currentAnimationIdx
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer19currentAnimationIdx', value,
+    )
+
+  @insideTick.SET
+  def _setInsideTick(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAnimationTimer::insideTick'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('insideTick', value, bool)
+    #  writes the data member bool QAnimationTimer::insideTick
+    self.uglySide.call('ritual_set_15QAnimationTimer10insideTick', value)
+
+  @startAnimationPending.SET
+  def _setStartAnimationPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAnimationTimer::startAnimationPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('startAnimationPending', value, bool)
+    #  writes the data member bool QAnimationTimer::startAnimationPending
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer21startAnimationPending', value,
+    )
+
+  @stopTimerPending.SET
+  def _setStopTimerPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAnimationTimer::stopTimerPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stopTimerPending', value, bool)
+    #  writes the data member bool QAnimationTimer::stopTimerPending
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer16stopTimerPending', value,
+    )
+
+  @animations.SET
+  def _setAnimations(self, value: QList[QAbstractAnimation]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationTimer::animations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractAnimation
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimation](value)
+    if not isinstance(value, QList[QAbstractAnimation]):
+      raise TypeException('animations', value, QList[QAbstractAnimation])
+    #  writes the data member QList<QAbstractAnimation *>
+    #      QAnimationTimer::animations
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer10animations', self._valueOf(value),
+    )
+
+  @animationsToStart.SET
+  def _setAnimationsToStart(self, value: QList[QAbstractAnimation]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationTimer::animationsToStart'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAbstractAnimation
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimation](value)
+    if not isinstance(value, QList[QAbstractAnimation]):
+      raise TypeException(
+          'animationsToStart', value, QList[QAbstractAnimation])
+    #  writes the data member QList<QAbstractAnimation *>
+    #      QAnimationTimer::animationsToStart
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer17animationsToStart',
+        self._valueOf(value),
+    )
+
+  @runningLeafAnimations.SET
+  def _setRunningLeafAnimations(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QAnimationTimer::runningLeafAnimations'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('runningLeafAnimations', value, int)
+    #  writes the data member int QAnimationTimer::runningLeafAnimations
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer21runningLeafAnimations', value,
+    )
+
+  @runningPauseAnimations.SET
+  def _setRunningPauseAnimations(
+      self,
+      value: QList[QAbstractAnimation],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractAnimation *>
+    QAnimationTimer::runningPauseAnimations'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractAnimation
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractAnimation](value)
+    if not isinstance(value, QList[QAbstractAnimation]):
+      raise TypeException(
+          'runningPauseAnimations', value, QList[QAbstractAnimation])
+    #  writes the data member QList<QAbstractAnimation *>
+    #      QAnimationTimer::runningPauseAnimations
+    self.uglySide.call(
+        'ritual_set_15QAnimationTimer22runningPauseAnimations',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

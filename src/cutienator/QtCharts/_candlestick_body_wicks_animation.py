@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
   Every function of Qt's CandlestickBodyWicksAnimation that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr', 'setup',
   'setStartData', 'setEndData', 'updateCurrentValue', 'interpolated'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  CandlestickBodyWicksAnimation that Python can read are attributes, 3 in
+  all: 'm_candlestick', 'm_candlestickAnimation', 'm_changeAnimation'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +161,60 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CandlestickBodyWicksAnimation, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_candlestick = Field()
+  m_candlestickAnimation = Field()
+  m_changeAnimation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_candlestick.GET
+  def _getM_candlestick(self) -> Optional[Candlestick]:
+    """
+    Reads Qt's data member 'Candlestick *
+    CandlestickBodyWicksAnimation::m_candlestick'.
+    """
+    #  reads the data member Candlestick *
+    #      CandlestickBodyWicksAnimation::m_candlestick
+    address = self.uglySide.call(
+        'ritual_get_29CandlestickBodyWicksAnimation13m_candlestick',
+    )
+    from . import Candlestick
+    return Candlestick._cuteAt(address)
+
+  @m_candlestickAnimation.GET
+  def _getM_candlestickAnimation(self) -> Optional[CandlestickAnimation]:
+    """
+    Reads Qt's data member 'CandlestickAnimation *
+    CandlestickBodyWicksAnimation::m_candlestickAnimation'.
+    """
+    #  reads the data member CandlestickAnimation *
+    #      CandlestickBodyWicksAnimation::m_candlestickAnimation
+    address = self.uglySide.call(
+        'ritual_get_29CandlestickBodyWicksAnimation22m_candlestickAnimation',
+    )
+    from . import CandlestickAnimation
+    return CandlestickAnimation._cuteAt(address)
+
+  @m_changeAnimation.GET
+  def _getM_changeAnimation(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    CandlestickBodyWicksAnimation::m_changeAnimation'.
+    """
+    #  reads the data member bool
+    #      CandlestickBodyWicksAnimation::m_changeAnimation
+    return self.uglySide.call(
+        'ritual_get_29CandlestickBodyWicksAnimation17m_changeAnimation',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -237,6 +290,57 @@ class CandlestickBodyWicksAnimation(ChartAnimation):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_candlestick.SET
+  def _setM_candlestick(self, value: Candlestick) -> None:
+    """
+    Writes Qt's data member 'Candlestick *
+    CandlestickBodyWicksAnimation::m_candlestick'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import Candlestick
+    if not isinstance(value, (Candlestick, NoneType)):
+      raise TypeException('m_candlestick', value, Candlestick, NoneType)
+    #  writes the data member Candlestick *
+    #      CandlestickBodyWicksAnimation::m_candlestick
+    self.uglySide.call(
+        'ritual_set_29CandlestickBodyWicksAnimation13m_candlestick',
+        self._addressOf(value),
+    )
+
+  @m_candlestickAnimation.SET
+  def _setM_candlestickAnimation(self, value: CandlestickAnimation) -> None:
+    """
+    Writes Qt's data member 'CandlestickAnimation *
+    CandlestickBodyWicksAnimation::m_candlestickAnimation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import CandlestickAnimation
+    if not isinstance(value, (CandlestickAnimation, NoneType)):
+      raise TypeException(
+          'm_candlestickAnimation', value, CandlestickAnimation, NoneType)
+    #  writes the data member CandlestickAnimation *
+    #      CandlestickBodyWicksAnimation::m_candlestickAnimation
+    self.uglySide.call(
+        'ritual_set_29CandlestickBodyWicksAnimation22m_candlestickAnimation',
+        self._addressOf(value),
+    )
+
+  @m_changeAnimation.SET
+  def _setM_changeAnimation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    CandlestickBodyWicksAnimation::m_changeAnimation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_changeAnimation', value, bool)
+    #  writes the data member bool
+    #      CandlestickBodyWicksAnimation::m_changeAnimation
+    self.uglySide.call(
+        'ritual_set_29CandlestickBodyWicksAnimation17m_changeAnimation',
+        value,
+    )
 
   @overload(CandlestickData)
   def setStartData(self, startData: CandlestickData) -> None:

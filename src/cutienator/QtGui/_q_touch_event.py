@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QTouchEvent(QPointerEvent):
   Every function of Qt's QTouchEvent that has a ritual and that Python can
   call so far, 7 names in all: 'clone', 'target', 'touchPointStates',
   'touchPoints', 'isBeginEvent', 'isUpdateEvent', 'isEndEvent'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QTouchEvent that Python can read are attributes, 3 in all: 'm_target',
+  'm_touchPointStates', 'm_reserved'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +101,50 @@ class QTouchEvent(QPointerEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTouchEvent, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_target = Field()
+  m_touchPointStates = Field()
+  m_reserved = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QTouchEvent::m_target'.
+    """
+    #  reads the data member QObject * QTouchEvent::m_target
+    address = self.uglySide.call('ritual_get_11QTouchEvent8m_target')
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @m_touchPointStates.GET
+  def _getM_touchPointStates(self) -> QEventPoint.States:
+    """
+    Reads Qt's data member 'QEventPoint::States
+    QTouchEvent::m_touchPointStates'.
+    """
+    #  reads the data member QEventPoint::States
+    #      QTouchEvent::m_touchPointStates
+    return QEventPoint.States(self.uglySide.call(
+        'ritual_get_11QTouchEvent18m_touchPointStates',
+    ))
+
+  @m_reserved.GET
+  def _getM_reserved(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QTouchEvent::m_reserved'.
+    """
+    #  reads the data member quint32 QTouchEvent::m_reserved
+    return self.uglySide.call('ritual_get_11QTouchEvent10m_reserved')
 
   def clone(self) -> Optional[QTouchEvent]:
     """
@@ -214,6 +256,47 @@ class QTouchEvent(QPointerEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.SET
+  def _setM_target(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QTouchEvent::m_target'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('m_target', value, QObject, NoneType)
+    #  writes the data member QObject * QTouchEvent::m_target
+    self.uglySide.call(
+        'ritual_set_11QTouchEvent8m_target',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @m_touchPointStates.SET
+  def _setM_touchPointStates(self, value: QEventPoint.States) -> None:
+    """
+    Writes Qt's data member 'QEventPoint::States
+    QTouchEvent::m_touchPointStates'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QEventPoint.States):
+      raise TypeException('m_touchPointStates', value, QEventPoint.States)
+    #  writes the data member QEventPoint::States
+    #      QTouchEvent::m_touchPointStates
+    self.uglySide.call(
+        'ritual_set_11QTouchEvent18m_touchPointStates', value.value,
+    )
+
+  @m_reserved.SET
+  def _setM_reserved(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QTouchEvent::m_reserved'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_reserved', value, int)
+    #  writes the data member quint32 QTouchEvent::m_reserved
+    self.uglySide.call('ritual_set_11QTouchEvent10m_reserved', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

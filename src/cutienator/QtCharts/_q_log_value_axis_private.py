@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QLogValueAxisPrivate(QAbstractAxisPrivate):
   Python can call so far, 11 names in all: 'metaObject', 'tr',
   'initializeGraphics', 'initializeDomain', 'min', 'max', 'setRange',
   'updateTickCount', 'setMin', 'setMax', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QLogValueAxisPrivate that Python can read are attributes, 6 in all:
+  'm_min', 'm_max', 'm_base', 'm_tickCount', 'm_minorTickCount',
+  'm_labelFormat'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -164,12 +169,77 @@ class QLogValueAxisPrivate(QAbstractAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLogValueAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_min = Field()
+  m_max = Field()
+  m_base = Field()
+  m_tickCount = Field()
+  m_minorTickCount = Field()
+  m_labelFormat = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLogValueAxisPrivate::m_min'.
+    """
+    #  reads the data member qreal QLogValueAxisPrivate::m_min
+    return self.uglySide.call('ritual_get_20QLogValueAxisPrivate5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLogValueAxisPrivate::m_max'.
+    """
+    #  reads the data member qreal QLogValueAxisPrivate::m_max
+    return self.uglySide.call('ritual_get_20QLogValueAxisPrivate5m_max')
+
+  @m_base.GET
+  def _getM_base(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLogValueAxisPrivate::m_base'.
+    """
+    #  reads the data member qreal QLogValueAxisPrivate::m_base
+    return self.uglySide.call('ritual_get_20QLogValueAxisPrivate6m_base')
+
+  @m_tickCount.GET
+  def _getM_tickCount(self) -> int:
+    """
+    Reads Qt's data member 'int QLogValueAxisPrivate::m_tickCount'.
+    """
+    #  reads the data member int QLogValueAxisPrivate::m_tickCount
+    return self.uglySide.call(
+        'ritual_get_20QLogValueAxisPrivate11m_tickCount',
+    )
+
+  @m_minorTickCount.GET
+  def _getM_minorTickCount(self) -> int:
+    """
+    Reads Qt's data member 'int QLogValueAxisPrivate::m_minorTickCount'.
+    """
+    #  reads the data member int QLogValueAxisPrivate::m_minorTickCount
+    return self.uglySide.call(
+        'ritual_get_20QLogValueAxisPrivate16m_minorTickCount',
+    )
+
+  @m_labelFormat.GET
+  def _getM_labelFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QLogValueAxisPrivate::m_labelFormat'.
+    """
+    #  reads the data member QString QLogValueAxisPrivate::m_labelFormat
+    return self.uglySide.call(
+        'ritual_get_20QLogValueAxisPrivate13m_labelFormat',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -195,6 +265,78 @@ class QLogValueAxisPrivate(QAbstractAxisPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLogValueAxisPrivate::m_min'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member qreal QLogValueAxisPrivate::m_min
+    self.uglySide.call('ritual_set_20QLogValueAxisPrivate5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLogValueAxisPrivate::m_max'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member qreal QLogValueAxisPrivate::m_max
+    self.uglySide.call('ritual_set_20QLogValueAxisPrivate5m_max', value)
+
+  @m_base.SET
+  def _setM_base(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLogValueAxisPrivate::m_base'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_base', value, int, float)
+    #  writes the data member qreal QLogValueAxisPrivate::m_base
+    self.uglySide.call('ritual_set_20QLogValueAxisPrivate6m_base', value)
+
+  @m_tickCount.SET
+  def _setM_tickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLogValueAxisPrivate::m_tickCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_tickCount', value, int)
+    #  writes the data member int QLogValueAxisPrivate::m_tickCount
+    self.uglySide.call(
+        'ritual_set_20QLogValueAxisPrivate11m_tickCount', value,
+    )
+
+  @m_minorTickCount.SET
+  def _setM_minorTickCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QLogValueAxisPrivate::m_minorTickCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_minorTickCount', value, int)
+    #  writes the data member int QLogValueAxisPrivate::m_minorTickCount
+    self.uglySide.call(
+        'ritual_set_20QLogValueAxisPrivate16m_minorTickCount', value,
+    )
+
+  @m_labelFormat.SET
+  def _setM_labelFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLogValueAxisPrivate::m_labelFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_labelFormat', value, str)
+    #  writes the data member QString QLogValueAxisPrivate::m_labelFormat
+    self.uglySide.call(
+        'ritual_set_20QLogValueAxisPrivate13m_labelFormat', value,
+    )
 
   @overload(float, float)
   def setRange(self, min: float, max: float) -> None:

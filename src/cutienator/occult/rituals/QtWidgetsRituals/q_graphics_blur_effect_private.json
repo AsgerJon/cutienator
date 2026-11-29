@@ -10,6 +10,10 @@
       "address", "address"
     ],
     "ritual_ZN26QGraphicsBlurEffectPrivateC1Ev": ["address"],
-    "ritual_ZN26QGraphicsBlurEffectPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QGraphicsBlurEffectPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_26QGraphicsBlurEffectPrivate6filter": ["address", "address"],
+    "ritual_set_26QGraphicsBlurEffectPrivate6filter": [
+      "nothing", "address", "address"
+    ]
   }
 }

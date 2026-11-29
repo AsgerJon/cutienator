@@ -18,6 +18,7 @@
     "ritual_ZN18QAudioBufferSource14newAudioBufferERK12QAudioBuffer": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QAudioBufferSource": ["bool", "address", "chars", "address"]
+    "ritual_take_QAudioBufferSource": ["bool", "address", "chars", "address"],
+    "ritual_ZN18QAudioBufferSourceC1Ev": ["address"]
   }
 }

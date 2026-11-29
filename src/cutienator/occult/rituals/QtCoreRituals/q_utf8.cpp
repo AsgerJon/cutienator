@@ -189,3 +189,19 @@ char16_t *ritual_ZN5QUtf816convertToUnicodeEPDs14QByteArrayView(
     const QByteArrayView *in) {
   return QUtf8::convertToUnicode(dst, *in);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUtf8::QUtf8()
+extern "C" Q_DECL_EXPORT
+QUtf8 *ritual_ZN5QUtf8C1Ev() {
+  return new QUtf8();
+}
+
+//  QUtf8::QUtf8(const QUtf8 &other)
+extern "C" Q_DECL_EXPORT
+QUtf8 *ritual_ZN5QUtf8C1ERKS_(const QUtf8 *other) {
+  return new QUtf8(*other);
+}

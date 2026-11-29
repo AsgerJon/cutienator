@@ -502,3 +502,125 @@ void ritual_own_ZN20QQuickMaterialRipple10timerEventEP11QTimerEvent(
   static_cast<OwnQQuickMaterialRipple *>(self)->OwnQQuickMaterialRipple::timerEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickMaterialRipple::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickMaterialRipple8m_active(QQuickMaterialRipple *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool QQuickMaterialRipple::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple8m_active(
+    QQuickMaterialRipple *self,
+    bool value) {
+  self->m_active = value;
+}
+
+//  reads the data member bool QQuickMaterialRipple::m_pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QQuickMaterialRipple9m_pressed(
+    QQuickMaterialRipple *self) {
+  return self->m_pressed;
+}
+
+//  writes the data member bool QQuickMaterialRipple::m_pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple9m_pressed(
+    QQuickMaterialRipple *self,
+    bool value) {
+  self->m_pressed = value;
+}
+
+//  reads the data member int QQuickMaterialRipple::m_waves
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickMaterialRipple7m_waves(QQuickMaterialRipple *self) {
+  return self->m_waves;
+}
+
+//  writes the data member int QQuickMaterialRipple::m_waves
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple7m_waves(
+    QQuickMaterialRipple *self,
+    int value) {
+  self->m_waves = value;
+}
+
+//  reads the data member int QQuickMaterialRipple::m_enterDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQuickMaterialRipple12m_enterDelay(
+    QQuickMaterialRipple *self) {
+  return self->m_enterDelay;
+}
+
+//  writes the data member int QQuickMaterialRipple::m_enterDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple12m_enterDelay(
+    QQuickMaterialRipple *self,
+    int value) {
+  self->m_enterDelay = value;
+}
+
+//  reads the data member Trigger QQuickMaterialRipple::m_trigger
+extern "C" Q_DECL_EXPORT
+QQuickMaterialRipple::Trigger ritual_get_20QQuickMaterialRipple9m_trigger(
+    QQuickMaterialRipple *self) {
+  return self->m_trigger;
+}
+
+//  writes the data member Trigger QQuickMaterialRipple::m_trigger
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple9m_trigger(
+    QQuickMaterialRipple *self,
+    QQuickMaterialRipple::Trigger value) {
+  self->m_trigger = value;
+}
+
+//  reads the data member qreal QQuickMaterialRipple::m_clipRadius
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickMaterialRipple12m_clipRadius(
+    QQuickMaterialRipple *self) {
+  return self->m_clipRadius;
+}
+
+//  writes the data member qreal QQuickMaterialRipple::m_clipRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple12m_clipRadius(
+    QQuickMaterialRipple *self,
+    qreal value) {
+  self->m_clipRadius = value;
+}
+
+//  reads the data member QColor QQuickMaterialRipple::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_20QQuickMaterialRipple7m_color(
+    QQuickMaterialRipple *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickMaterialRipple::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple7m_color(
+    QQuickMaterialRipple *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QQuickItem * QQuickMaterialRipple::m_anchor
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickMaterialRipple8m_anchor(
+    QQuickMaterialRipple *self) {
+  return self->m_anchor;
+}
+
+//  writes the data member QQuickItem * QQuickMaterialRipple::m_anchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickMaterialRipple8m_anchor(
+    QQuickMaterialRipple *self,
+    QQuickItem *value) {
+  self->m_anchor = value;
+}

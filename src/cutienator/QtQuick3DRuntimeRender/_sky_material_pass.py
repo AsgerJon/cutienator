@@ -20,6 +20,8 @@ from ..cute import WAIT
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QSSGLayerRenderData, QSSGRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -58,8 +60,9 @@ class SkyMaterialPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file.
+  3 of the 7 functions Qt declares: 2 leans on 'SkyMaterialPass; 1 Qt's
+  library has no name for it, and its code in Qt's source does not compile
+  apart from its file.
 
   What to expect
   --------------
@@ -73,6 +76,9 @@ class SkyMaterialPass(QSSGRenderPass):
     is as in C++.
   - A function giving a SkyMaterialPass back gives a copy the ritual made for
     Python, in a new cute SkyMaterialPass.
+  - Each name of Qt's SkyMaterialPass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -138,6 +144,29 @@ class SkyMaterialPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'SkyMaterialPass::SkyMaterialPass()': leans on
+      'SkyMaterialPass::renderPass(QSSGRenderer&)', which Qt's source does
+      not mark for use from outside Qt and has no code for that could be
+      taken.
+    - Qt's 'SkyMaterialPass::SkyMaterialPass(const SkyMaterialPass &other)':
+      leans on 'SkyMaterialPass::renderPass(QSSGRenderer&)', which Qt's
+      source does not mark for use from outside Qt and has no code for that
+      could be taken.
+    """
+    raise NotImplementedError(
+        "'SkyMaterialPass.__init__' has no cute function yet. Qt's "
+        "'SkyMaterialPass::SkyMaterialPass()': leans on "
+        "'SkyMaterialPass::renderPass(QSSGRenderer&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken. Qt's 'SkyMaterialPass::SkyMaterialPass(const "
+        "SkyMaterialPass &other)': leans on "
+        "'SkyMaterialPass::renderPass(QSSGRenderer&)', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

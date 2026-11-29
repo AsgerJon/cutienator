@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
@@ -45,7 +46,7 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
 
   Every function of Qt's QSSGShaderKeyBoolean that has a ritual and that
   Python can call so far, 1 name in all: 'getMask'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -132,6 +133,18 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGShaderKeyBoolean:
+    """
+    Gives a new QSSGShaderKeyBoolean made by Qt's copy constructor: a C++
+    QSSGShaderKeyBoolean of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGShaderKeyBoolean(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGShaderKeyBoolean:
+    """As '__copy__': C++ copies a QSSGShaderKeyBoolean whole."""
+    return QSSGShaderKeyBoolean(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -156,6 +169,29 @@ class QSSGShaderKeyBoolean(QSSGShaderKeyPropertyBase):
     #  QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const char *inName)
     self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.call(
         'ritual_ZN20QSSGShaderKeyBooleanC1EPKc', self._bytesOf(inName),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGShaderKeyBoolean) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const QSSGShaderKeyBoolean
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgshaderkeyboolean.html#QSSGShaderKeyBoolean
+
+    Parameters
+    ----------
+
+    other : QSSGShaderKeyBoolean
+      Passed on as a value: Qt reads the C++ QSSGShaderKeyBoolean, which
+      stays Python's own.
+    """
+    #  QSSGShaderKeyBoolean::QSSGShaderKeyBoolean(const QSSGShaderKeyBoolean
+    #      &other)
+    self._noteCreation(QSSGShaderKeyBoolean, lambda: Rituals.call(
+        'ritual_ZN20QSSGShaderKeyBooleanC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

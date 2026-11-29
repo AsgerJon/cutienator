@@ -162,3 +162,197 @@ void ritual_drop_QTextToSpeechPrivate__QMultiHash_QString_QCborMap(
     QMultiHash<QString, QCborMap> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qcbormap.h>
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QTextToSpeech * QTextToSpeechPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QTextToSpeech *ritual_get_20QTextToSpeechPrivate5q_ptr(
+    QTextToSpeechPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QTextToSpeech * QTextToSpeechPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate5q_ptr(
+    QTextToSpeechPrivate *self,
+    QTextToSpeech *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QTextToSpeechPlugin *
+//      QTextToSpeechPrivate::m_plugin
+extern "C" Q_DECL_EXPORT
+QTextToSpeechPlugin *ritual_get_20QTextToSpeechPrivate8m_plugin(
+    QTextToSpeechPrivate *self) {
+  return self->m_plugin;
+}
+
+//  writes the data member QTextToSpeechPlugin *
+//      QTextToSpeechPrivate::m_plugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate8m_plugin(
+    QTextToSpeechPrivate *self,
+    QTextToSpeechPlugin *value) {
+  self->m_plugin = value;
+}
+
+//  reads the data member QString QTextToSpeechPrivate::m_providerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QTextToSpeechPrivate14m_providerName(
+    QTextToSpeechPrivate *self) {
+  return new QString(self->m_providerName);
+}
+
+//  writes the data member QString QTextToSpeechPrivate::m_providerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate14m_providerName(
+    QTextToSpeechPrivate *self,
+    const QString *value) {
+  self->m_providerName = *value;
+}
+
+//  reads the data member QCborMap QTextToSpeechPrivate::m_metaData
+extern "C" Q_DECL_EXPORT
+QCborMap *ritual_get_20QTextToSpeechPrivate10m_metaData(
+    QTextToSpeechPrivate *self) {
+  return &self->m_metaData;
+}
+
+//  writes the data member QCborMap QTextToSpeechPrivate::m_metaData
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate10m_metaData(
+    QTextToSpeechPrivate *self,
+    const QCborMap *value) {
+  self->m_metaData = *value;
+}
+
+//  reads the data member QTextToSpeech::State QTextToSpeechPrivate::m_state
+extern "C" Q_DECL_EXPORT
+QTextToSpeech::State ritual_get_20QTextToSpeechPrivate7m_state(
+    QTextToSpeechPrivate *self) {
+  return self->m_state;
+}
+
+//  writes the data member QTextToSpeech::State QTextToSpeechPrivate::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate7m_state(
+    QTextToSpeechPrivate *self,
+    QTextToSpeech::State value) {
+  self->m_state = value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QTextToSpeechPrivate::m_synthesizeConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_20QTextToSpeechPrivate22m_synthesizeConnection(
+    QTextToSpeechPrivate *self) {
+  return &self->m_synthesizeConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTextToSpeechPrivate::m_synthesizeConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate22m_synthesizeConnection(
+    QTextToSpeechPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->m_synthesizeConnection = *value;
+}
+
+//  reads the data member QtPrivate::QSlotObjectBase *
+//      QTextToSpeechPrivate::m_slotObject
+extern "C" Q_DECL_EXPORT
+QtPrivate::QSlotObjectBase *ritual_get_20QTextToSpeechPrivate12m_slotObject(
+    QTextToSpeechPrivate *self) {
+  return self->m_slotObject;
+}
+
+//  writes the data member QtPrivate::QSlotObjectBase *
+//      QTextToSpeechPrivate::m_slotObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate12m_slotObject(
+    QTextToSpeechPrivate *self,
+    QtPrivate::QSlotObjectBase *value) {
+  self->m_slotObject = value;
+}
+
+//  reads the data member qsizetype QTextToSpeechPrivate::m_utteranceCounter
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QTextToSpeechPrivate18m_utteranceCounter(
+    QTextToSpeechPrivate *self) {
+  return self->m_utteranceCounter;
+}
+
+//  writes the data member qsizetype QTextToSpeechPrivate::m_utteranceCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate18m_utteranceCounter(
+    QTextToSpeechPrivate *self,
+    qsizetype value) {
+  self->m_utteranceCounter = value;
+}
+
+//  reads the data member qsizetype QTextToSpeechPrivate::m_currentUtterance
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_20QTextToSpeechPrivate18m_currentUtterance(
+    QTextToSpeechPrivate *self) {
+  return self->m_currentUtterance;
+}
+
+//  writes the data member qsizetype QTextToSpeechPrivate::m_currentUtterance
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate18m_currentUtterance(
+    QTextToSpeechPrivate *self,
+    qsizetype value) {
+  self->m_currentUtterance = value;
+}
+
+//  reads the data member double QTextToSpeechPrivate::m_storedPitch
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QTextToSpeechPrivate13m_storedPitch(
+    QTextToSpeechPrivate *self) {
+  return self->m_storedPitch;
+}
+
+//  writes the data member double QTextToSpeechPrivate::m_storedPitch
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate13m_storedPitch(
+    QTextToSpeechPrivate *self,
+    double value) {
+  self->m_storedPitch = value;
+}
+
+//  reads the data member double QTextToSpeechPrivate::m_storedVolume
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QTextToSpeechPrivate14m_storedVolume(
+    QTextToSpeechPrivate *self) {
+  return self->m_storedVolume;
+}
+
+//  writes the data member double QTextToSpeechPrivate::m_storedVolume
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate14m_storedVolume(
+    QTextToSpeechPrivate *self,
+    double value) {
+  self->m_storedVolume = value;
+}
+
+//  reads the data member double QTextToSpeechPrivate::m_storedRate
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QTextToSpeechPrivate12m_storedRate(
+    QTextToSpeechPrivate *self) {
+  return self->m_storedRate;
+}
+
+//  writes the data member double QTextToSpeechPrivate::m_storedRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QTextToSpeechPrivate12m_storedRate(
+    QTextToSpeechPrivate *self,
+    double value) {
+  self->m_storedRate = value;
+}

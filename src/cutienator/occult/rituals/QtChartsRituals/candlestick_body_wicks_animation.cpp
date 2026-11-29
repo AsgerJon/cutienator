@@ -478,3 +478,62 @@ QVariant *ritual_own_ZNK29CandlestickBodyWicksAnimation12interpolatedERK8QVarian
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+
+//  reads the data member Candlestick *
+//      CandlestickBodyWicksAnimation::m_candlestick
+extern "C" Q_DECL_EXPORT
+Candlestick *ritual_get_29CandlestickBodyWicksAnimation13m_candlestick(
+    CandlestickBodyWicksAnimation *self) {
+  return self->m_candlestick;
+}
+
+//  writes the data member Candlestick *
+//      CandlestickBodyWicksAnimation::m_candlestick
+extern "C" Q_DECL_EXPORT
+void ritual_set_29CandlestickBodyWicksAnimation13m_candlestick(
+    CandlestickBodyWicksAnimation *self,
+    Candlestick *value) {
+  self->m_candlestick = value;
+}
+
+//  reads the data member CandlestickAnimation *
+//      CandlestickBodyWicksAnimation::m_candlestickAnimation
+extern "C" Q_DECL_EXPORT
+CandlestickAnimation *ritual_get_29CandlestickBodyWicksAnimation22m_candlestickAnimation(
+    CandlestickBodyWicksAnimation *self) {
+  return self->m_candlestickAnimation;
+}
+
+//  writes the data member CandlestickAnimation *
+//      CandlestickBodyWicksAnimation::m_candlestickAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29CandlestickBodyWicksAnimation22m_candlestickAnimation(
+    CandlestickBodyWicksAnimation *self,
+    CandlestickAnimation *value) {
+  self->m_candlestickAnimation = value;
+}
+
+//  reads the data member bool
+//      CandlestickBodyWicksAnimation::m_changeAnimation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29CandlestickBodyWicksAnimation17m_changeAnimation(
+    CandlestickBodyWicksAnimation *self) {
+  return self->m_changeAnimation;
+}
+
+//  writes the data member bool
+//      CandlestickBodyWicksAnimation::m_changeAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_29CandlestickBodyWicksAnimation17m_changeAnimation(
+    CandlestickBodyWicksAnimation *self,
+    bool value) {
+  self->m_changeAnimation = value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

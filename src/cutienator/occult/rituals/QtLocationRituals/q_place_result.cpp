@@ -92,3 +92,13 @@ const QPlaceResultPrivate *ritual_ZNK12QPlaceResult6d_funcEv(
     const QPlaceResult *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPlaceResult::QPlaceResult(const QPlaceResult &other)
+extern "C" Q_DECL_EXPORT
+QPlaceResult *ritual_ZN12QPlaceResultC1ERKS_(const QPlaceResult *other) {
+  return new QPlaceResult(*other);
+}

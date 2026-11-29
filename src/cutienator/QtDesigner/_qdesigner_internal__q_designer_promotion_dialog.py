@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -63,6 +65,11 @@ class QDesignerPromotionDialog(QDialog):
   'slotClassNameChanged', 'slotUpdateFromWidgetDatabase',
   'slotTreeViewContextMenu', 'slotEditSignalsSlots'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's qdesigner_internal::QDesignerPromotionDialog that
+  Python can read are attributes, 10 in all: 'm_mode',
+  'm_promotableWidgetClassName', 'm_core', 'm_promoteTo', 'm_promotion',
+  'm_model', 'm_treeView', 'm_buttonBox', 'm_removeButton',
+  'm_lastSelectedBaseClass'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -170,12 +177,171 @@ class QDesignerPromotionDialog(QDialog):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerPromotionDialog,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_mode = Field()
+  m_promotableWidgetClassName = Field()
+  m_core = Field()
+  m_promoteTo = Field()
+  m_promotion = Field()
+  m_model = Field()
+  m_treeView = Field()
+  m_buttonBox = Field()
+  m_removeButton = Field()
+  m_lastSelectedBaseClass = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_mode.GET
+  def _getM_mode(self) -> Mode:
+    """
+    Reads Qt's data member
+    'qdesigner_internal::QDesignerPromotionDialog::Mode
+    qdesigner_internal::QDesignerPromotionDialog::m_mode'.
+    """
+    #  reads the data member const Mode
+    #      qdesigner_internal::QDesignerPromotionDialog::m_mode
+    return QDesignerPromotionDialog.Mode(self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog6m_mode',
+    ))
+
+  @m_promotableWidgetClassName.GET
+  def _getM_promotableWidgetClassName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::QDesignerPromotionDialog::m_promotableWidgetClassName'.
+    """
+    #  reads the data member const QString
+    #      qdesigner_internal::QDesignerPromotionDialog::
+    #      m_promotableWidgetClassName
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog27m_promo'
+        'tableWidgetClassName',
+    )
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::QDesignerPromotionDialog::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  @m_promoteTo.GET
+  def _getM_promoteTo(self) -> Optional[QString]:
+    """
+    Reads Qt's data member 'QString *
+    qdesigner_internal::QDesignerPromotionDialog::m_promoteTo'.
+    """
+    #  reads the data member QString *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_promoteTo
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_promo'
+        'teTo',
+    )
+    from ..QtCore import QString
+    return QString._cuteAt(address)
+
+  @m_promotion.GET
+  def _getM_promotion(self) -> Optional[QDesignerPromotionInterface]:
+    """
+    Reads Qt's data member 'QDesignerPromotionInterface *
+    qdesigner_internal::QDesignerPromotionDialog::m_promotion'.
+    """
+    #  reads the data member QDesignerPromotionInterface *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_promotion
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_promo'
+        'tion',
+    )
+    from . import QDesignerPromotionInterface
+    return QDesignerPromotionInterface._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[qdesigner_internal.PromotionModel]:
+    """
+    Reads Qt's data member 'qdesigner_internal::PromotionModel *
+    qdesigner_internal::QDesignerPromotionDialog::m_model'.
+    """
+    #  reads the data member PromotionModel *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_model
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog7m_model',
+    )
+    return qdesigner_internal.PromotionModel._cuteAt(address)
+
+  @m_treeView.GET
+  def _getM_treeView(self) -> Optional[QTreeView]:
+    """
+    Reads Qt's data member 'QTreeView *
+    qdesigner_internal::QDesignerPromotionDialog::m_treeView'.
+    """
+    #  reads the data member QTreeView *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_treeView
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog10m_treeV'
+        'iew',
+    )
+    from ..QtWidgets import QTreeView
+    return QTreeView._cuteAt(address)
+
+  @m_buttonBox.GET
+  def _getM_buttonBox(self) -> Optional[QDialogButtonBox]:
+    """
+    Reads Qt's data member 'QDialogButtonBox *
+    qdesigner_internal::QDesignerPromotionDialog::m_buttonBox'.
+    """
+    #  reads the data member QDialogButtonBox *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_buttonBox
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog11m_butto'
+        'nBox',
+    )
+    from ..QtWidgets import QDialogButtonBox
+    return QDialogButtonBox._cuteAt(address)
+
+  @m_removeButton.GET
+  def _getM_removeButton(self) -> Optional[QPushButton]:
+    """
+    Reads Qt's data member 'QPushButton *
+    qdesigner_internal::QDesignerPromotionDialog::m_removeButton'.
+    """
+    #  reads the data member QPushButton *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_removeButton
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog14m_remov'
+        'eButton',
+    )
+    from ..QtWidgets import QPushButton
+    return QPushButton._cuteAt(address)
+
+  @m_lastSelectedBaseClass.GET
+  def _getM_lastSelectedBaseClass(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    qdesigner_internal::QDesignerPromotionDialog::m_lastSelectedBaseClass'.
+    """
+    #  reads the data member QString
+    #      qdesigner_internal::QDesignerPromotionDialog::
+    #      m_lastSelectedBaseClass
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal24QDesignerPromotionDialog23m_lastS'
+        'electedBaseClass',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -204,6 +370,150 @@ class QDesignerPromotionDialog(QDialog):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::QDesignerPromotionDialog::m_core'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog6m_core',
+        self._addressOf(value),
+    )
+
+  @m_promoteTo.SET
+  def _setM_promoteTo(self, value: QString) -> None:
+    """
+    Writes Qt's data member 'QString *
+    qdesigner_internal::QDesignerPromotionDialog::m_promoteTo'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QString
+    if not isinstance(value, (QString, NoneType)):
+      raise TypeException('m_promoteTo', value, QString, NoneType)
+    #  writes the data member QString *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_promoteTo
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_promo'
+        'teTo',
+        self._addressOf(value),
+    )
+
+  @m_promotion.SET
+  def _setM_promotion(self, value: QDesignerPromotionInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerPromotionInterface *
+    qdesigner_internal::QDesignerPromotionDialog::m_promotion'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerPromotionInterface
+    if not isinstance(value, (QDesignerPromotionInterface, NoneType)):
+      raise TypeException(
+          'm_promotion', value, QDesignerPromotionInterface, NoneType)
+    #  writes the data member QDesignerPromotionInterface *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_promotion
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_promo'
+        'tion',
+        self._addressOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: qdesigner_internal.PromotionModel) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PromotionModel *
+    qdesigner_internal::QDesignerPromotionDialog::m_model'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.PromotionModel, NoneType)):
+      raise TypeException(
+          'm_model', value, qdesigner_internal.PromotionModel, NoneType)
+    #  writes the data member PromotionModel *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_model
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog7m_model',
+        self._addressOf(value),
+    )
+
+  @m_treeView.SET
+  def _setM_treeView(self, value: QTreeView) -> None:
+    """
+    Writes Qt's data member 'QTreeView *
+    qdesigner_internal::QDesignerPromotionDialog::m_treeView'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QTreeView
+    if not isinstance(value, (QTreeView, NoneType)):
+      raise TypeException('m_treeView', value, QTreeView, NoneType)
+    #  writes the data member QTreeView *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_treeView
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog10m_treeV'
+        'iew',
+        self._addressOf(value),
+    )
+
+  @m_buttonBox.SET
+  def _setM_buttonBox(self, value: QDialogButtonBox) -> None:
+    """
+    Writes Qt's data member 'QDialogButtonBox *
+    qdesigner_internal::QDesignerPromotionDialog::m_buttonBox'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QDialogButtonBox
+    if not isinstance(value, (QDialogButtonBox, NoneType)):
+      raise TypeException('m_buttonBox', value, QDialogButtonBox, NoneType)
+    #  writes the data member QDialogButtonBox *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_buttonBox
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog11m_butto'
+        'nBox',
+        self._addressOf(value),
+    )
+
+  @m_removeButton.SET
+  def _setM_removeButton(self, value: QPushButton) -> None:
+    """
+    Writes Qt's data member 'QPushButton *
+    qdesigner_internal::QDesignerPromotionDialog::m_removeButton'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QPushButton
+    if not isinstance(value, (QPushButton, NoneType)):
+      raise TypeException('m_removeButton', value, QPushButton, NoneType)
+    #  writes the data member QPushButton *
+    #      qdesigner_internal::QDesignerPromotionDialog::m_removeButton
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog14m_remov'
+        'eButton',
+        self._addressOf(value),
+    )
+
+  @m_lastSelectedBaseClass.SET
+  def _setM_lastSelectedBaseClass(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    qdesigner_internal::QDesignerPromotionDialog::m_lastSelectedBaseClass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_lastSelectedBaseClass', value, str)
+    #  writes the data member QString
+    #      qdesigner_internal::QDesignerPromotionDialog::
+    #      m_lastSelectedBaseClass
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal24QDesignerPromotionDialog23m_lastS'
+        'electedBaseClass',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

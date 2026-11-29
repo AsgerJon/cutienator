@@ -591,6 +591,386 @@
     ],
     "ritual_own_ZNK22QQuickTableViewPrivate17visualColumnIndexEi": [
       "int", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate11loadedItems": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate11loadedItems": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate5model": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate13assignedModel": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate13assignedModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20loadedTableOuterRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20loadedTableOuterRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20loadedTableInnerRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20loadedTableInnerRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate6origin": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate6origin": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9endExtent": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate9endExtent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate12viewportRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate12viewportRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9tableSize": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate9tableSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate12rebuildState": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate12rebuildState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate14rebuildOptions": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate14rebuildOptions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate23scheduledRebuildOptions": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate23scheduledRebuildOptions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate11loadRequest": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate11loadRequest": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate11cellSpacing": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate11cellSpacing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate24blockItemCreatedCallback": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate24blockItemCreatedCallback": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate19layoutWarningIssued": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate19layoutWarningIssued": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9polishing": ["bool", "address"],
+    "ritual_set_22QQuickTableViewPrivate9polishing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate14syncVertically": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate14syncVertically": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate16syncHorizontally": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate16syncHorizontally": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate21inSetLocalViewportPos": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate21inSetLocalViewportPos": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate26inSyncViewportPosRecursive": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate26inSyncViewportPosRecursive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate19inUpdateContentSize": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate19inUpdateContentSize": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate7animate": ["bool", "address"],
+    "ritual_set_22QQuickTableViewPrivate7animate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20keyNavigationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20keyNavigationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate24pointerNavigationEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate24pointerNavigationEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate15alternatingRows": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate15alternatingRows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate16resizableColumns": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate16resizableColumns": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate13resizableRows": ["bool", "address"],
+    "ritual_set_22QQuickTableViewPrivate13resizableRows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate11m_cursorSet": ["bool", "address"],
+    "ritual_set_22QQuickTableViewPrivate11m_cursorSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate12isTransposed": ["bool", "address"],
+    "ritual_set_22QQuickTableViewPrivate12isTransposed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20warnNoSelectionModel": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20warnNoSelectionModel": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate27assignedDelegateModelAccess": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate27assignedDelegateModelAccess": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_22QQuickTableViewPrivate17rowHeightProvider": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate17rowHeightProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate19columnWidthProvider": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate19columnWidthProvider": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate17cachedColumnWidth": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate17cachedColumnWidth": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate15cachedRowHeight": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate15cachedRowHeight": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate15averageEdgeSize": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate15averageEdgeSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate21assignedSyncDirection": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate21assignedSyncDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate17selectionBehavior": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate17selectionBehavior": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate13selectionMode": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate13selectionMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate13selectionFlag": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate13selectionFlag": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate22inSelectionModelUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate22inSelectionModelUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate25needsModelSynchronization": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate25needsModelSynchronization": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickTableViewPrivate37assignedPositionViewAtRowAfterRebuild": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate37assignedPositionViewAtRowAfterRebuild": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate40assignedPositionViewAtColumnAfterRebuild": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate40assignedPositionViewAtColumnAfterRebuild": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate29positionViewAtRowAfterRebuild": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate29positionViewAtRowAfterRebuild": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate32positionViewAtColumnAfterRebuild": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate32positionViewAtColumnAfterRebuild": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate23positionViewAtRowOffset": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate23positionViewAtRowOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTableViewPrivate26positionViewAtColumnOffset": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate26positionViewAtColumnOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickTableViewPrivate24positionViewAtRowSubRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate24positionViewAtRowSubRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate27positionViewAtColumnSubRect": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate27positionViewAtColumnSubRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate26positionViewAtRowAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate26positionViewAtRowAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate29positionViewAtColumnAlignment": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate29positionViewAtColumnAlignment": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate18selectionStartCell": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate18selectionStartCell": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate16selectionEndCell": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate16selectionEndCell": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate17existingSelection": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate17existingSelection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate18edgesBeforeRebuild": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate18edgesBeforeRebuild": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate22tableSizeBeforeRebuild": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate22tableSizeBeforeRebuild": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate10currentRow": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate10currentRow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate13currentColumn": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate13currentColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate12hoverHandler": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate12hoverHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate13resizeHandler": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate13resizeHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate18sectionDragHandler": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate18sectionDragHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate16activePtrHandler": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate16activePtrHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9editModel": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate9editModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate8editItem": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate8editItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate9editIndex": ["address", "address"],
+    "ritual_set_22QQuickTableViewPrivate9editIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickTableViewPrivate12editTriggers": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate12editTriggers": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickTableViewPrivate20forcedIncubationMode": [
+      "text", "address"
+    ],
+    "ritual_set_22QQuickTableViewPrivate20forcedIncubationMode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickTableViewPrivate14m_sectionState": ["int", "address"],
+    "ritual_set_22QQuickTableViewPrivate14m_sectionState": [
+      "nothing", "address", "int"
     ]
   }
 }

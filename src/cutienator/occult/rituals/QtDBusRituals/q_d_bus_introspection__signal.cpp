@@ -26,3 +26,73 @@ void ritual_ZN18QDBusIntrospection6SignalD1Ev(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QDBusIntrospection::Signal::Signal()
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::Signal *ritual_ZN18QDBusIntrospection6SignalC1Ev() {
+  return new QDBusIntrospection::Signal();
+}
+
+//  QDBusIntrospection::Signal::Signal(const QDBusIntrospection::Signal
+//      &other)
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::Signal *ritual_ZN18QDBusIntrospection6SignalC1ERKS0_(
+    const QDBusIntrospection::Signal *other) {
+  return new QDBusIntrospection::Signal(*other);
+}
+
+//  reads the data member SourceLocation QDBusIntrospection::Signal::location
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::SourceLocation *ritual_get_18QDBusIntrospection6Signal8location(
+    QDBusIntrospection::Signal *self) {
+  return &self->location;
+}
+
+//  writes the data member SourceLocation
+//      QDBusIntrospection::Signal::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection6Signal8location(
+    QDBusIntrospection::Signal *self,
+    const QDBusIntrospection::SourceLocation *value) {
+  self->location = *value;
+}
+
+//  reads the data member QString QDBusIntrospection::Signal::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QDBusIntrospection6Signal4name(
+    QDBusIntrospection::Signal *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QDBusIntrospection::Signal::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection6Signal4name(
+    QDBusIntrospection::Signal *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member Arguments QDBusIntrospection::Signal::outputArgs
+extern "C" Q_DECL_EXPORT
+QList<QDBusIntrospection::Argument> *ritual_get_18QDBusIntrospection6Signal10outputArgs(
+    QDBusIntrospection::Signal *self) {
+  return &self->outputArgs;
+}
+
+//  writes the data member Arguments QDBusIntrospection::Signal::outputArgs
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection6Signal10outputArgs(
+    QDBusIntrospection::Signal *self,
+    const QList<QDBusIntrospection::Argument> *value) {
+  self->outputArgs = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

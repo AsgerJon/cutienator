@@ -19,6 +19,12 @@
     "ritual_own_ZN12QNullTexture6createEv": ["bool", "address"],
     "ritual_own_ZN12QNullTexture10createFromEN11QRhiTexture13NativeTextureE": [
       "bool", "address", "address"
+    ],
+    "ritual_get_12QNullTexture5valid": ["bool", "address"],
+    "ritual_set_12QNullTexture5valid": ["nothing", "address", "bool"],
+    "ritual_get_12QNullTexture10generation": ["unsigned int", "address"],
+    "ritual_set_12QNullTexture10generation": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

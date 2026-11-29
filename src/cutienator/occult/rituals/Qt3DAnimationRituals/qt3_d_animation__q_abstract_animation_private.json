@@ -13,6 +13,30 @@
     ],
     "ritual_ZNK13Qt3DAnimation25QAbstractAnimationPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationType": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate15m_animationType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate10m_position": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate10m_position": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13Qt3DAnimation25QAbstractAnimationPrivate10m_duration": [
+      "float", "address"
+    ],
+    "ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate10m_duration": [
+      "nothing", "address", "float"
     ]
   }
 }

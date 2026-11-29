@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -68,7 +72,14 @@ class QQuick3DParticleSystem(QQuick3DNode):
   'refresh', 'markDirty', 'processParticleCommon',
   'processParticleFadeInOut', 'processParticleAlignment',
   'isGloballyDisabled', 'isEditorModeOn'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuick3DParticleSystem that
+  Python can read are attributes, 25 in all: 'm_running', 'm_paused',
+  'm_initialized', 'm_componentComplete', 'm_animation', 'm_updateAnimation',
+  'm_particles', 'm_emitters', 'm_trailEmitters', 'm_affectors',
+  'm_startTime', 'm_time', 'm_currentTime', 'm_editorTime', 'm_perfTimer',
+  'm_timeAnimation', 'm_particlesMax', 'm_particlesUsed', 'm_updates',
+  'm_useRandomSeed', 'm_seed', 'm_logging', 'm_loggingData', 'm_rand',
+  'm_particleIdIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,9 +147,10 @@ class QQuick3DParticleSystem(QQuick3DNode):
     What exists
     -----------
 
-    No function of Qt's QQuick3DParticleSystem::TrailEmits yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QQuick3DParticleSystem::TrailEmits yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuick3DParticleSystem::TrailEmits that Python can read are attributes, 2
+    in all: 'emitter', 'amount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -184,6 +196,14 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DParticleSystem::TrailEmits, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    emitter = Field()
+    amount = Field()
 
     #  Virtual Variables
 
@@ -191,9 +211,67 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @emitter.GET
+    def _getEmitter(self) -> Optional[QQuick3DParticleTrailEmitter]:
+      """
+      Reads Qt's data member 'QQuick3DParticleTrailEmitter *
+      QQuick3DParticleSystem::TrailEmits::emitter'.
+      """
+      #  reads the data member QQuick3DParticleTrailEmitter *
+      #      QQuick3DParticleSystem::TrailEmits::emitter
+      address = self.uglySide.call(
+          'ritual_get_22QQuick3DParticleSystem10TrailEmits7emitter',
+      )
+      from . import QQuick3DParticleTrailEmitter
+      return QQuick3DParticleTrailEmitter._cuteAt(address)
+
+    @amount.GET
+    def _getAmount(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QQuick3DParticleSystem::TrailEmits::amount'.
+      """
+      #  reads the data member int QQuick3DParticleSystem::TrailEmits::amount
+      return self.uglySide.call(
+          'ritual_get_22QQuick3DParticleSystem10TrailEmits6amount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @emitter.SET
+    def _setEmitter(self, value: QQuick3DParticleTrailEmitter) -> None:
+      """
+      Writes Qt's data member 'QQuick3DParticleTrailEmitter *
+      QQuick3DParticleSystem::TrailEmits::emitter'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QQuick3DParticleTrailEmitter
+      if not isinstance(value, (QQuick3DParticleTrailEmitter, NoneType)):
+        raise TypeException(
+            'emitter', value, QQuick3DParticleTrailEmitter, NoneType)
+      #  writes the data member QQuick3DParticleTrailEmitter *
+      #      QQuick3DParticleSystem::TrailEmits::emitter
+      self.uglySide.call(
+          'ritual_set_22QQuick3DParticleSystem10TrailEmits7emitter',
+          self._addressOf(value),
+      )
+
+    @amount.SET
+    def _setAmount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QQuick3DParticleSystem::TrailEmits::amount'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('amount', value, int)
+      #  writes the data member int
+      #      QQuick3DParticleSystem::TrailEmits::amount
+      self.uglySide.call(
+          'ritual_set_22QQuick3DParticleSystem10TrailEmits6amount', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,9 +281,63 @@ class QQuick3DParticleSystem(QQuick3DNode):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TrailEmits:
+      """
+      Gives a new QQuick3DParticleSystem::TrailEmits made by Qt's copy
+      constructor: a C++ QQuick3DParticleSystem::TrailEmits of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuick3DParticleSystem.TrailEmits(self)
+
+    def __deepcopy__(self, memo: dict) -> TrailEmits:
+      """As '__copy__': C++ copies a QQuick3DParticleSystem::TrailEmits whole."""
+      return QQuick3DParticleSystem.TrailEmits(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSystem::TrailEmits::TrailEmits()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlesystem-trailemits.html
+      """
+      #  QQuick3DParticleSystem::TrailEmits::TrailEmits()
+      self._noteCreation(
+          QQuick3DParticleSystem.TrailEmits, lambda: Rituals.call(
+              'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuick3DParticleSystem.TrailEmits) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DParticleSystem::TrailEmits::TrailEmits(const
+      QQuick3DParticleSystem::TrailEmits &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dparticlesystem-trailemits.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DParticleSystem.TrailEmits
+        Passed on as a value: Qt reads the C++
+        QQuick3DParticleSystem::TrailEmits, which stays Python's own.
+      """
+      #  QQuick3DParticleSystem::TrailEmits::TrailEmits(const
+      #      QQuick3DParticleSystem::TrailEmits &other)
+      self._noteCreation(
+          QQuick3DParticleSystem.TrailEmits, lambda: Rituals.call(
+              'ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,12 +457,334 @@ class QQuick3DParticleSystem(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleSystem, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_running = Field()
+  m_paused = Field()
+  m_initialized = Field()
+  m_componentComplete = Field()
+  m_animation = Field()
+  m_updateAnimation = Field()
+  m_particles = Field()
+  m_emitters = Field()
+  m_trailEmitters = Field()
+  m_affectors = Field()
+  m_startTime = Field()
+  m_time = Field()
+  m_currentTime = Field()
+  m_editorTime = Field()
+  m_perfTimer = Field()
+  m_timeAnimation = Field()
+  m_particlesMax = Field()
+  m_particlesUsed = Field()
+  m_updates = Field()
+  m_useRandomSeed = Field()
+  m_seed = Field()
+  m_logging = Field()
+  m_loggingData = Field()
+  m_rand = Field()
+  m_particleIdIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleSystem::m_running'.
+    """
+    #  reads the data member bool QQuick3DParticleSystem::m_running
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem9m_running',
+    )
+
+  @m_paused.GET
+  def _getM_paused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleSystem::m_paused'.
+    """
+    #  reads the data member bool QQuick3DParticleSystem::m_paused
+    return self.uglySide.call('ritual_get_22QQuick3DParticleSystem8m_paused')
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleSystem::m_initialized'.
+    """
+    #  reads the data member bool QQuick3DParticleSystem::m_initialized
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem13m_initialized',
+    )
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleSystem::m_componentComplete'.
+    """
+    #  reads the data member bool QQuick3DParticleSystem::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem19m_componentComplete',
+    )
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[QQuick3DParticleSystemAnimation]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystemAnimation *
+    QQuick3DParticleSystem::m_animation'.
+    """
+    #  reads the data member QQuick3DParticleSystemAnimation *
+    #      QQuick3DParticleSystem::m_animation
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem11m_animation',
+    )
+    from . import QQuick3DParticleSystemAnimation
+    return QQuick3DParticleSystemAnimation._cuteAt(address)
+
+  @m_updateAnimation.GET
+  def _getM_updateAnimation(self) -> Optional[QQuick3DParticleSystemUpdate]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystemUpdate *
+    QQuick3DParticleSystem::m_updateAnimation'.
+    """
+    #  reads the data member QQuick3DParticleSystemUpdate *
+    #      QQuick3DParticleSystem::m_updateAnimation
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem17m_updateAnimation',
+    )
+    from . import QQuick3DParticleSystemUpdate
+    return QQuick3DParticleSystemUpdate._cuteAt(address)
+
+  @m_particles.GET
+  def _getM_particles(self) -> QList[QQuick3DParticle]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticle *>
+    QQuick3DParticleSystem::m_particles' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticle *>
+    #      QQuick3DParticleSystem::m_particles
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem11m_particles',
+    )
+    from . import QQuick3DParticle
+    return QList[QQuick3DParticle]._cuteInside(address, self)
+
+  @m_emitters.GET
+  def _getM_emitters(self) -> QList[QQuick3DParticleEmitter]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleEmitter *>
+    QQuick3DParticleSystem::m_emitters' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticleEmitter *>
+    #      QQuick3DParticleSystem::m_emitters
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem10m_emitters',
+    )
+    from . import QQuick3DParticleEmitter
+    return QList[QQuick3DParticleEmitter]._cuteInside(address, self)
+
+  @m_trailEmitters.GET
+  def _getM_trailEmitters(self) -> QList[QQuick3DParticleTrailEmitter]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleTrailEmitter *>
+    QQuick3DParticleSystem::m_trailEmitters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticleTrailEmitter *>
+    #      QQuick3DParticleSystem::m_trailEmitters
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem15m_trailEmitters',
+    )
+    from . import QQuick3DParticleTrailEmitter
+    return QList[QQuick3DParticleTrailEmitter]._cuteInside(address, self)
+
+  @m_affectors.GET
+  def _getM_affectors(self) -> QList[QQuick3DParticleAffector]:
+    """
+    Reads Qt's data member 'QList<QQuick3DParticleAffector *>
+    QQuick3DParticleSystem::m_affectors' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DParticleAffector *>
+    #      QQuick3DParticleSystem::m_affectors
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem11m_affectors',
+    )
+    from . import QQuick3DParticleAffector
+    return QList[QQuick3DParticleAffector]._cuteInside(address, self)
+
+  @m_startTime.GET
+  def _getM_startTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_startTime'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_startTime
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem11m_startTime',
+    )
+
+  @m_time.GET
+  def _getM_time(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_time'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_time
+    return self.uglySide.call('ritual_get_22QQuick3DParticleSystem6m_time')
+
+  @m_currentTime.GET
+  def _getM_currentTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_currentTime'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_currentTime
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem13m_currentTime',
+    )
+
+  @m_editorTime.GET
+  def _getM_editorTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_editorTime'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_editorTime
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem12m_editorTime',
+    )
+
+  @m_perfTimer.GET
+  def _getM_perfTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer
+    QQuick3DParticleSystem::m_perfTimer' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer
+    #      QQuick3DParticleSystem::m_perfTimer
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem11m_perfTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_timeAnimation.GET
+  def _getM_timeAnimation(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQuick3DParticleSystem::m_timeAnimation'.
+    """
+    #  reads the data member qint64 QQuick3DParticleSystem::m_timeAnimation
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem15m_timeAnimation',
+    )
+
+  @m_particlesMax.GET
+  def _getM_particlesMax(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_particlesMax'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_particlesMax
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem14m_particlesMax',
+    )
+
+  @m_particlesUsed.GET
+  def _getM_particlesUsed(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_particlesUsed'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_particlesUsed
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem15m_particlesUsed',
+    )
+
+  @m_updates.GET
+  def _getM_updates(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_updates'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_updates
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem9m_updates',
+    )
+
+  @m_useRandomSeed.GET
+  def _getM_useRandomSeed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleSystem::m_useRandomSeed'.
+    """
+    #  reads the data member bool QQuick3DParticleSystem::m_useRandomSeed
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem15m_useRandomSeed',
+    )
+
+  @m_seed.GET
+  def _getM_seed(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_seed'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_seed
+    return self.uglySide.call('ritual_get_22QQuick3DParticleSystem6m_seed')
+
+  @m_logging.GET
+  def _getM_logging(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DParticleSystem::m_logging'.
+    """
+    #  reads the data member bool QQuick3DParticleSystem::m_logging
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem9m_logging',
+    )
+
+  @m_loggingData.GET
+  def _getM_loggingData(self) -> Optional[QQuick3DParticleSystemLogging]:
+    """
+    Reads Qt's data member 'QQuick3DParticleSystemLogging *
+    QQuick3DParticleSystem::m_loggingData'.
+    """
+    #  reads the data member QQuick3DParticleSystemLogging *
+    #      QQuick3DParticleSystem::m_loggingData
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem13m_loggingData',
+    )
+    from . import QQuick3DParticleSystemLogging
+    return QQuick3DParticleSystemLogging._cuteAt(address)
+
+  @m_rand.GET
+  def _getM_rand(self) -> QPRand:
+    """
+    Reads Qt's data member 'QPRand QQuick3DParticleSystem::m_rand' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DParticleSystem. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPRand QQuick3DParticleSystem::m_rand
+    address = self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem6m_rand',
+    )
+    from . import QPRand
+    return QPRand._cuteInside(address, self)
+
+  @m_particleIdIndex.GET
+  def _getM_particleIdIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DParticleSystem::m_particleIdIndex'.
+    """
+    #  reads the data member int QQuick3DParticleSystem::m_particleIdIndex
+    return self.uglySide.call(
+        'ritual_get_22QQuick3DParticleSystem17m_particleIdIndex',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -504,6 +958,380 @@ class QQuick3DParticleSystem(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleSystem::m_running'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool QQuick3DParticleSystem::m_running
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem9m_running', value,
+    )
+
+  @m_paused.SET
+  def _setM_paused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleSystem::m_paused'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_paused', value, bool)
+    #  writes the data member bool QQuick3DParticleSystem::m_paused
+    self.uglySide.call('ritual_set_22QQuick3DParticleSystem8m_paused', value)
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleSystem::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QQuick3DParticleSystem::m_initialized
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem13m_initialized', value,
+    )
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleSystem::m_componentComplete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleSystem::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem19m_componentComplete', value,
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: QQuick3DParticleSystemAnimation) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystemAnimation *
+    QQuick3DParticleSystem::m_animation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystemAnimation
+    if not isinstance(value, (QQuick3DParticleSystemAnimation, NoneType)):
+      raise TypeException(
+          'm_animation', value, QQuick3DParticleSystemAnimation, NoneType)
+    #  writes the data member QQuick3DParticleSystemAnimation *
+    #      QQuick3DParticleSystem::m_animation
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem11m_animation',
+        self._addressOf(value),
+    )
+
+  @m_updateAnimation.SET
+  def _setM_updateAnimation(
+      self,
+      value: QQuick3DParticleSystemUpdate,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystemUpdate *
+    QQuick3DParticleSystem::m_updateAnimation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystemUpdate
+    if not isinstance(value, (QQuick3DParticleSystemUpdate, NoneType)):
+      raise TypeException(
+          'm_updateAnimation', value, QQuick3DParticleSystemUpdate, NoneType)
+    #  writes the data member QQuick3DParticleSystemUpdate *
+    #      QQuick3DParticleSystem::m_updateAnimation
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem17m_updateAnimation',
+        self._addressOf(value),
+    )
+
+  @m_particles.SET
+  def _setM_particles(self, value: QList[QQuick3DParticle]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticle *>
+    QQuick3DParticleSystem::m_particles'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticle
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticle](value)
+    if not isinstance(value, QList[QQuick3DParticle]):
+      raise TypeException('m_particles', value, QList[QQuick3DParticle])
+    #  writes the data member QList<QQuick3DParticle *>
+    #      QQuick3DParticleSystem::m_particles
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem11m_particles',
+        self._valueOf(value),
+    )
+
+  @m_emitters.SET
+  def _setM_emitters(self, value: QList[QQuick3DParticleEmitter]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleEmitter *>
+    QQuick3DParticleSystem::m_emitters'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleEmitter
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleEmitter](value)
+    if not isinstance(value, QList[QQuick3DParticleEmitter]):
+      raise TypeException(
+          'm_emitters', value, QList[QQuick3DParticleEmitter])
+    #  writes the data member QList<QQuick3DParticleEmitter *>
+    #      QQuick3DParticleSystem::m_emitters
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem10m_emitters',
+        self._valueOf(value),
+    )
+
+  @m_trailEmitters.SET
+  def _setM_trailEmitters(
+      self,
+      value: QList[QQuick3DParticleTrailEmitter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleTrailEmitter *>
+    QQuick3DParticleSystem::m_trailEmitters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleTrailEmitter
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleTrailEmitter](value)
+    if not isinstance(value, QList[QQuick3DParticleTrailEmitter]):
+      raise TypeException(
+          'm_trailEmitters', value, QList[QQuick3DParticleTrailEmitter])
+    #  writes the data member QList<QQuick3DParticleTrailEmitter *>
+    #      QQuick3DParticleSystem::m_trailEmitters
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem15m_trailEmitters',
+        self._valueOf(value),
+    )
+
+  @m_affectors.SET
+  def _setM_affectors(self, value: QList[QQuick3DParticleAffector]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DParticleAffector *>
+    QQuick3DParticleSystem::m_affectors'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleAffector
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DParticleAffector](value)
+    if not isinstance(value, QList[QQuick3DParticleAffector]):
+      raise TypeException(
+          'm_affectors', value, QList[QQuick3DParticleAffector])
+    #  writes the data member QList<QQuick3DParticleAffector *>
+    #      QQuick3DParticleSystem::m_affectors
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem11m_affectors',
+        self._valueOf(value),
+    )
+
+  @m_startTime.SET
+  def _setM_startTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_startTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startTime', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_startTime
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem11m_startTime', value,
+    )
+
+  @m_time.SET
+  def _setM_time(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_time'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_time', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_time
+    self.uglySide.call('ritual_set_22QQuick3DParticleSystem6m_time', value)
+
+  @m_currentTime.SET
+  def _setM_currentTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_currentTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentTime', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_currentTime
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem13m_currentTime', value,
+    )
+
+  @m_editorTime.SET
+  def _setM_editorTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_editorTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_editorTime', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_editorTime
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem12m_editorTime', value,
+    )
+
+  @m_perfTimer.SET
+  def _setM_perfTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer
+    QQuick3DParticleSystem::m_perfTimer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_perfTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer
+    #      QQuick3DParticleSystem::m_perfTimer
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem11m_perfTimer',
+        self._valueOf(value),
+    )
+
+  @m_timeAnimation.SET
+  def _setM_timeAnimation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQuick3DParticleSystem::m_timeAnimation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeAnimation', value, int)
+    #  writes the data member qint64 QQuick3DParticleSystem::m_timeAnimation
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem15m_timeAnimation', value,
+    )
+
+  @m_particlesMax.SET
+  def _setM_particlesMax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_particlesMax'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particlesMax', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_particlesMax
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem14m_particlesMax', value,
+    )
+
+  @m_particlesUsed.SET
+  def _setM_particlesUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_particlesUsed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particlesUsed', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_particlesUsed
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem15m_particlesUsed', value,
+    )
+
+  @m_updates.SET
+  def _setM_updates(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_updates'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_updates', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_updates
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem9m_updates', value,
+    )
+
+  @m_useRandomSeed.SET
+  def _setM_useRandomSeed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleSystem::m_useRandomSeed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useRandomSeed', value, bool)
+    #  writes the data member bool QQuick3DParticleSystem::m_useRandomSeed
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem15m_useRandomSeed', value,
+    )
+
+  @m_seed.SET
+  def _setM_seed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_seed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_seed', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_seed
+    self.uglySide.call('ritual_set_22QQuick3DParticleSystem6m_seed', value)
+
+  @m_logging.SET
+  def _setM_logging(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DParticleSystem::m_logging'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_logging', value, bool)
+    #  writes the data member bool QQuick3DParticleSystem::m_logging
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem9m_logging', value,
+    )
+
+  @m_loggingData.SET
+  def _setM_loggingData(self, value: QQuick3DParticleSystemLogging) -> None:
+    """
+    Writes Qt's data member 'QQuick3DParticleSystemLogging *
+    QQuick3DParticleSystem::m_loggingData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DParticleSystemLogging
+    if not isinstance(value, (QQuick3DParticleSystemLogging, NoneType)):
+      raise TypeException(
+          'm_loggingData', value, QQuick3DParticleSystemLogging, NoneType)
+    #  writes the data member QQuick3DParticleSystemLogging *
+    #      QQuick3DParticleSystem::m_loggingData
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem13m_loggingData',
+        self._addressOf(value),
+    )
+
+  @m_rand.SET
+  def _setM_rand(self, value: QPRand) -> None:
+    """
+    Writes Qt's data member 'QPRand QQuick3DParticleSystem::m_rand'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPRand
+    if not isinstance(value, QPRand):
+      raise TypeException('m_rand', value, QPRand)
+    #  writes the data member QPRand QQuick3DParticleSystem::m_rand
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem6m_rand', self._valueOf(value),
+    )
+
+  @m_particleIdIndex.SET
+  def _setM_particleIdIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DParticleSystem::m_particleIdIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particleIdIndex', value, int)
+    #  writes the data member int QQuick3DParticleSystem::m_particleIdIndex
+    self.uglySide.call(
+        'ritual_set_22QQuick3DParticleSystem17m_particleIdIndex', value,
+    )
 
   @overload(bool)
   def setRunning(self, running: bool) -> None:

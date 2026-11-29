@@ -39,6 +39,110 @@
       "nothing",
       "address",
       "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate15requestedFormat": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate15requestedFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate17platformGLContext": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate17platformGLContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate12shareContext": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate12shareContext": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate10shareGroup": ["address", "address"],
+    "ritual_set_21QOpenGLContextPrivate10shareGroup": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate6screen": ["address", "address"],
+    "ritual_set_21QOpenGLContextPrivate6screen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate7surface": ["address", "address"],
+    "ritual_set_21QOpenGLContextPrivate7surface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate9functions": ["address", "address"],
+    "ritual_set_21QOpenGLContextPrivate9functions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate16textureFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate16textureFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate16versionFunctions": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate16versionFunctions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate9vaoHelper": ["address", "address"],
+    "ritual_set_21QOpenGLContextPrivate9vaoHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate24vaoHelperDestroyCallback": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate24vaoHelperDestroyCallback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate16max_texture_size": [
+      "int", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate16max_texture_size": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QOpenGLContextPrivate28workaround_brokenFBOReadBack": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate28workaround_brokenFBOReadBack": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLContextPrivate28workaround_brokenTexSubImage": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate28workaround_brokenTexSubImage": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLContextPrivate37workaround_missingPrecisionQualifiers": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate37workaround_missingPrecisionQualifiers": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLContextPrivate13active_engine": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate13active_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate23qgl_current_fbo_invalid": [
+      "bool", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate23qgl_current_fbo_invalid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QOpenGLContextPrivate15qgl_current_fbo": [
+      "address", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate15qgl_current_fbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QOpenGLContextPrivate18defaultFboRedirect": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_21QOpenGLContextPrivate18defaultFboRedirect": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

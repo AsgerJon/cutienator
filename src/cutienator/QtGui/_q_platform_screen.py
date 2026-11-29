@@ -10,8 +10,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,13 +49,13 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPlatformScreen that has a ritual and that Python
-  can call so far, 33 names in all: 'd_func', 'isPlaceholder', 'grabWindow',
+  can call so far, 34 names in all: 'd_func', 'isPlaceholder', 'grabWindow',
   'geometry', 'availableGeometry', 'depth', 'format', 'colorSpace',
   'physicalSize', 'devicePixelRatio', 'refreshRate', 'nativeOrientation',
   'orientation', 'topLevelAt', 'windows', 'virtualSiblings',
   'screenForPosition', 'screen', 'platformScreenForWindow', 'name',
   'manufacturer', 'model', 'serialNumber', 'cursor',
-  'subpixelAntialiasingTypeHint', 'powerState', 'setPowerState',
+  'subpixelAntialiasingTypeHint', 'powerState', 'setPowerState', 'modes',
   'currentMode', 'preferredMode', 'angleBetween', 'transformBetween',
   'mapBetween', 'resizeMaximizedWindows'. It can be made from Python, in 1
   way; see '__init__'.
@@ -68,8 +71,6 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
   - Qt's 'QDpi QPlatformScreen::logicalDpi() const': gives a type Python has
     no way to take yet.
   - Qt's 'QDpi QPlatformScreen::logicalBaseDpi() const': gives a type Python
-    has no way to take yet.
-  - Qt's 'QList<Mode> QPlatformScreen::modes() const': gives a type Python
     has no way to take yet.
   - Qt's 'QDpi QPlatformScreen::overrideDpi(const QDpi &in)': names 'QDpi',
     which has no cute class yet.
@@ -91,8 +92,8 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QPlatformScreen.
   - Each name of Qt's QPlatformScreen that has no cute function yet,
-    'logicalBaseDpi', 'logicalDpi', 'modes', 'overrideDpi', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'logicalBaseDpi', 'logicalDpi', 'overrideDpi', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QPlatformScreen, each a class in here as in
@@ -136,8 +137,10 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QPlatformScreen::Mode yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QPlatformScreen::Mode yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPlatformScreen::Mode that Python can read are attributes, 2 in all:
+    'size', 'refreshRate'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -181,6 +184,13 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPlatformScreen::Mode, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    size = Field()
+    refreshRate = Field()
 
     #  Virtual Variables
 
@@ -188,9 +198,59 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @size.GET
+    def _getSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize QPlatformScreen::Mode::size' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QPlatformScreen::Mode. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QSize QPlatformScreen::Mode::size
+      address = self.uglySide.call('ritual_get_15QPlatformScreen4Mode4size')
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @refreshRate.GET
+    def _getRefreshRate(self) -> float:
+      """
+      Reads Qt's data member 'qreal QPlatformScreen::Mode::refreshRate'.
+      """
+      #  reads the data member qreal QPlatformScreen::Mode::refreshRate
+      return self.uglySide.call(
+          'ritual_get_15QPlatformScreen4Mode11refreshRate',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @size.SET
+    def _setSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize QPlatformScreen::Mode::size'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('size', value, QSize)
+      #  writes the data member QSize QPlatformScreen::Mode::size
+      self.uglySide.call(
+          'ritual_set_15QPlatformScreen4Mode4size', self._valueOf(value),
+      )
+
+    @refreshRate.SET
+    def _setRefreshRate(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal QPlatformScreen::Mode::refreshRate'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('refreshRate', value, int, float)
+      #  writes the data member qreal QPlatformScreen::Mode::refreshRate
+      self.uglySide.call(
+          'ritual_set_15QPlatformScreen4Mode11refreshRate', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +260,54 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Mode:
+      """
+      Gives a new QPlatformScreen::Mode made by Qt's copy constructor: a C++
+      QPlatformScreen::Mode of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QPlatformScreen.Mode(self)
+
+    def __deepcopy__(self, memo: dict) -> Mode:
+      """As '__copy__': C++ copies a QPlatformScreen::Mode whole."""
+      return QPlatformScreen.Mode(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QPlatformScreen::Mode::Mode()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qplatformscreen-mode.html#Mode
+      """
+      #  QPlatformScreen::Mode::Mode()
+      self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.call(
+          'ritual_ZN15QPlatformScreen4ModeC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QPlatformScreen.Mode) -> None:
+      """
+      Notes what was given, for Qt's 'QPlatformScreen::Mode::Mode(const
+      QPlatformScreen::Mode &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qplatformscreen-mode.html#Mode
+
+      Parameters
+      ----------
+
+      other : QPlatformScreen.Mode
+        Passed on as a value: Qt reads the C++ QPlatformScreen::Mode, which
+        stays Python's own.
+      """
+      #  QPlatformScreen::Mode::Mode(const QPlatformScreen::Mode &other)
+      self._noteCreation(QPlatformScreen.Mode, lambda: Rituals.call(
+          'ritual_ZN15QPlatformScreen4ModeC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,6 +328,18 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QPlatformScreen::Mode>': the list of QPlatformScreen::Mode,
+  #  which 'QList[Mode]' gives. It is made here, so that there is one as soon
+  #  as there can be a QPlatformScreen::Mode.
+  QList.createKind(
+      Mode, 'value',
+      make='ritual_list_make_QPlatformScreen__Mode',
+      add='ritual_list_add_QPlatformScreen__Mode',
+      size='ritual_list_size_QPlatformScreen__Mode',
+      at='ritual_list_at_QPlatformScreen__Mode',
+      drop='ritual_list_drop_QPlatformScreen__Mode',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1038,6 +1155,22 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZNK15QPlatformScreen10powerStateEv'
     return QPlatformScreen.PowerState(self.uglySide.call(ritual))
 
+  def modes(self) -> QList[Mode]:
+    """
+    Calls Qt's 'QList<Mode> QPlatformScreen::modes() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformscreen.html#modes
+
+    Returns
+    -------
+
+    QList[Mode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Mode> QPlatformScreen::modes() const
+    address = self.uglySide.call('ritual_ZNK15QPlatformScreen5modesEv')
+    return QList[QPlatformScreen.Mode]._cuteOwning(address)
+
   def currentMode(self) -> int:
     """
     Calls Qt's 'int QPlatformScreen::currentMode() const'.
@@ -1183,17 +1316,6 @@ class QPlatformScreen(CuteMixin, metaclass=MetaCute):
         "'QPlatformScreen.logicalDpi' has no cute function yet. Qt's 'QDpi "
         "QPlatformScreen::logicalDpi() const': gives a type Python has no "
         "way to take yet.")
-
-  @staticmethod
-  def modes(*__, **_) -> Never:
-    """
-    Qt's 'QList<Mode> QPlatformScreen::modes() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPlatformScreen.modes' has no cute function yet. Qt's "
-        "'QList<Mode> QPlatformScreen::modes() const': gives a type Python "
-        "has no way to take yet.")
 
   @staticmethod
   def overrideDpi(*__, **_) -> Never:

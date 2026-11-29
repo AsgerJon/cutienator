@@ -278,3 +278,22 @@ bool ritual_take_Qt3DRender_QSceneExporter(
     void *call) {
   return static_cast<CuteQt3DRender_QSceneExporter *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList Qt3DRender::QSceneExporter::m_errors
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender14QSceneExporter8m_errors(
+    Qt3DRender::QSceneExporter *self) {
+  return &self->m_errors;
+}
+
+//  writes the data member QStringList Qt3DRender::QSceneExporter::m_errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QSceneExporter8m_errors(
+    Qt3DRender::QSceneExporter *self,
+    const QList<QString> *value) {
+  self->m_errors = *value;
+}

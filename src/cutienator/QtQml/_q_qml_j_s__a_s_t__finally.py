@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -39,6 +41,9 @@ class Finally(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::Finally that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::Finally that Python can read are
+  attributes, 2 in all: 'statement', 'finallyToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,12 +89,44 @@ class Finally(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::Finally, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  statement = Field()
+  finallyToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statement.GET
+  def _getStatement(self) -> Optional[QQmlJS.AST.Block]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::Block *
+    QQmlJS::AST::Finally::statement'.
+    """
+    #  reads the data member Block * QQmlJS::AST::Finally::statement
+    address = self.uglySide.call('ritual_get_6QQmlJS3AST7Finally9statement')
+    return QQmlJS.AST.Block._cuteAt(address)
+
+  @finallyToken.GET
+  def _getFinallyToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Finally::finallyToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::Finally. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::Finally::finallyToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST7Finally12finallyToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -138,6 +175,35 @@ class Finally(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @statement.SET
+  def _setStatement(self, value: QQmlJS.AST.Block) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::Block *
+    QQmlJS::AST::Finally::statement'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.Block, NoneType)):
+      raise TypeException('statement', value, QQmlJS.AST.Block, NoneType)
+    #  writes the data member Block * QQmlJS::AST::Finally::statement
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST7Finally9statement', self._addressOf(value),
+    )
+
+  @finallyToken.SET
+  def _setFinallyToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::Finally::finallyToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('finallyToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::Finally::finallyToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST7Finally12finallyToken', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

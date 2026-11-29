@@ -1459,3 +1459,113 @@ void ritual_own_ZN16QDesignerMenuBar15keyReleaseEventEP9QKeyEvent(
   static_cast<OwnQDesignerMenuBar *>(self)->OwnQDesignerMenuBar::keyReleaseEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAction * QDesignerMenuBar::m_addMenu
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_16QDesignerMenuBar9m_addMenu(QDesignerMenuBar *self) {
+  return self->m_addMenu;
+}
+
+//  writes the data member QAction * QDesignerMenuBar::m_addMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar9m_addMenu(
+    QDesignerMenuBar *self,
+    QAction *value) {
+  self->m_addMenu = value;
+}
+
+//  reads the data member QPoint QDesignerMenuBar::m_startPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QDesignerMenuBar15m_startPosition(
+    QDesignerMenuBar *self) {
+  return &self->m_startPosition;
+}
+
+//  writes the data member QPoint QDesignerMenuBar::m_startPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar15m_startPosition(
+    QDesignerMenuBar *self,
+    const QPoint *value) {
+  self->m_startPosition = *value;
+}
+
+//  reads the data member int QDesignerMenuBar::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QDesignerMenuBar14m_currentIndex(QDesignerMenuBar *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int QDesignerMenuBar::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar14m_currentIndex(
+    QDesignerMenuBar *self,
+    int value) {
+  self->m_currentIndex = value;
+}
+
+//  reads the data member qdesigner_internal::MenuActionLineEdit *
+//      QDesignerMenuBar::m_editor
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::MenuActionLineEdit *ritual_get_16QDesignerMenuBar8m_editor(
+    QDesignerMenuBar *self) {
+  return self->m_editor;
+}
+
+//  writes the data member qdesigner_internal::MenuActionLineEdit *
+//      QDesignerMenuBar::m_editor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar8m_editor(
+    QDesignerMenuBar *self,
+    qdesigner_internal::MenuActionLineEdit *value) {
+  self->m_editor = value;
+}
+
+//  reads the data member bool QDesignerMenuBar::m_dragging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QDesignerMenuBar10m_dragging(QDesignerMenuBar *self) {
+  return self->m_dragging;
+}
+
+//  writes the data member bool QDesignerMenuBar::m_dragging
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar10m_dragging(
+    QDesignerMenuBar *self,
+    bool value) {
+  self->m_dragging = value;
+}
+
+//  reads the data member int QDesignerMenuBar::m_lastMenuActionIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QDesignerMenuBar21m_lastMenuActionIndex(
+    QDesignerMenuBar *self) {
+  return self->m_lastMenuActionIndex;
+}
+
+//  writes the data member int QDesignerMenuBar::m_lastMenuActionIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar21m_lastMenuActionIndex(
+    QDesignerMenuBar *self,
+    int value) {
+  self->m_lastMenuActionIndex = value;
+}
+
+//  reads the data member qdesigner_internal::PromotionTaskMenu *
+//      QDesignerMenuBar::m_promotionTaskMenu
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::PromotionTaskMenu *ritual_get_16QDesignerMenuBar19m_promotionTaskMenu(
+    QDesignerMenuBar *self) {
+  return self->m_promotionTaskMenu;
+}
+
+//  writes the data member qdesigner_internal::PromotionTaskMenu *
+//      QDesignerMenuBar::m_promotionTaskMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDesignerMenuBar19m_promotionTaskMenu(
+    QDesignerMenuBar *self,
+    qdesigner_internal::PromotionTaskMenu *value) {
+  self->m_promotionTaskMenu = value;
+}

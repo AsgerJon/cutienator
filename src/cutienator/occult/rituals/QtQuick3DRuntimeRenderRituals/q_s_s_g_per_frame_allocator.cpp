@@ -32,3 +32,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSSGPerFrameAllocatorD1Ev(QSSGPerFrameAllocator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGPerFrameAllocator::QSSGPerFrameAllocator(const QSSGPerFrameAllocator
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGPerFrameAllocator *ritual_ZN21QSSGPerFrameAllocatorC1ERKS_(
+    const QSSGPerFrameAllocator *other) {
+  return new QSSGPerFrameAllocator(*other);
+}

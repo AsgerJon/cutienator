@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -36,7 +37,7 @@ class QTextListFormat(QTextFormat):
   can call so far, 11 names in all: 'isValid', 'setStyle', 'style',
   'setIndent', 'indent', 'setNumberPrefix', 'numberPrefix',
   'setNumberSuffix', 'numberSuffix', 'setStart', 'start'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -284,6 +285,18 @@ class QTextListFormat(QTextFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextListFormat:
+    """
+    Gives a new QTextListFormat made by Qt's copy constructor: a C++
+    QTextListFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextListFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextListFormat:
+    """As '__copy__': C++ copies a QTextListFormat whole."""
+    return QTextListFormat(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -300,6 +313,27 @@ class QTextListFormat(QTextFormat):
     #  QTextListFormat::QTextListFormat()
     self._noteCreation(QTextListFormat, lambda: Rituals.call(
         'ritual_ZN15QTextListFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextListFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QTextListFormat::QTextListFormat(const
+    QTextListFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextlistformat.html#QTextListFormat
+
+    Parameters
+    ----------
+
+    other : QTextListFormat
+      Passed on as a value: Qt reads the C++ QTextListFormat, which stays
+      Python's own.
+    """
+    #  QTextListFormat::QTextListFormat(const QTextListFormat &other)
+    self._noteCreation(QTextListFormat, lambda: Rituals.call(
+        'ritual_ZN15QTextListFormatC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QTextFormat)

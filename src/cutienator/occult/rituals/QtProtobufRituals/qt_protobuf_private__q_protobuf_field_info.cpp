@@ -54,3 +54,31 @@ void ritual_drop_QtProtobufPrivate_QProtobufFieldInfo__QUtf8StringView(
     QUtf8StringView *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtProtobufPrivate::QProtobufFieldInfo::QProtobufFieldInfo(const
+//      QtProtobufPrivate::QProtobufFieldInfo &other)
+extern "C" Q_DECL_EXPORT
+QtProtobufPrivate::QProtobufFieldInfo *ritual_ZN17QtProtobufPrivate18QProtobufFieldInfoC1ERKS0_(
+    const QtProtobufPrivate::QProtobufFieldInfo *other) {
+  return new QtProtobufPrivate::QProtobufFieldInfo(*other);
+}
+
+//  reads the data member const QProtobufPropertyOrdering
+//      QtProtobufPrivate::QProtobufFieldInfo::ordering
+extern "C" Q_DECL_EXPORT
+QtProtobufPrivate::QProtobufPropertyOrdering *ritual_get_17QtProtobufPrivate18QProtobufFieldInfo8ordering(
+    QtProtobufPrivate::QProtobufFieldInfo *self) {
+  return new QtProtobufPrivate::QProtobufPropertyOrdering(self->ordering);
+}
+
+//  reads the data member const int
+//      QtProtobufPrivate::QProtobufFieldInfo::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QtProtobufPrivate18QProtobufFieldInfo5index(
+    QtProtobufPrivate::QProtobufFieldInfo *self) {
+  return self->index;
+}

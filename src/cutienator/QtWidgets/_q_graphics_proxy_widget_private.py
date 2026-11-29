@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -64,7 +66,12 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
   'unembedSubWindow', 'isProxyWidget', 'updateWidgetGeometryFromProxy',
   'updateProxyGeometryFromWidget',
   'updateProxyInputMethodAcceptanceFromWidget', 'mapToReceiver'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsProxyWidgetPrivate that Python can read are attributes, 11 in all:
+  'dragDropWidget', 'lastDropAction', 'posChangeMode', 'sizeChangeMode',
+  'visibleChangeMode', 'enabledChangeMode', 'styleChangeMode',
+  'paletteChangeMode', 'tooltipChangeMode', 'focusFromWidgetToProxy',
+  'proxyIsGivingFocus'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,12 +140,162 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsProxyWidgetPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dragDropWidget = Field()
+  lastDropAction = Field()
+  posChangeMode = Field()
+  sizeChangeMode = Field()
+  visibleChangeMode = Field()
+  enabledChangeMode = Field()
+  styleChangeMode = Field()
+  paletteChangeMode = Field()
+  tooltipChangeMode = Field()
+  focusFromWidgetToProxy = Field()
+  proxyIsGivingFocus = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dragDropWidget.GET
+  def _getDragDropWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    QGraphicsProxyWidgetPrivate::dragDropWidget'.
+    """
+    #  reads the data member QWidget *
+    #      QGraphicsProxyWidgetPrivate::dragDropWidget
+    address = self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate14dragDropWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @lastDropAction.GET
+  def _getLastDropAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction
+    QGraphicsProxyWidgetPrivate::lastDropAction'.
+    """
+    #  reads the data member Qt::DropAction
+    #      QGraphicsProxyWidgetPrivate::lastDropAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate14lastDropAction',
+    ))
+
+  @posChangeMode.GET
+  def _getPosChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::posChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::posChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate13posChangeMode',
+    )
+
+  @sizeChangeMode.GET
+  def _getSizeChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::sizeChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::sizeChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate14sizeChangeMode',
+    )
+
+  @visibleChangeMode.GET
+  def _getVisibleChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::visibleChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::visibleChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate17visibleChangeMode',
+    )
+
+  @enabledChangeMode.GET
+  def _getEnabledChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::enabledChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::enabledChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate17enabledChangeMode',
+    )
+
+  @styleChangeMode.GET
+  def _getStyleChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::styleChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::styleChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate15styleChangeMode',
+    )
+
+  @paletteChangeMode.GET
+  def _getPaletteChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::paletteChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::paletteChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate17paletteChangeMode',
+    )
+
+  @tooltipChangeMode.GET
+  def _getTooltipChangeMode(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::tooltipChangeMode'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::tooltipChangeMode
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate17tooltipChangeMode',
+    )
+
+  @focusFromWidgetToProxy.GET
+  def _getFocusFromWidgetToProxy(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::focusFromWidgetToProxy'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::focusFromWidgetToProxy
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate22focusFromWidgetToProxy',
+    )
+
+  @proxyIsGivingFocus.GET
+  def _getProxyIsGivingFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::proxyIsGivingFocus'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsProxyWidgetPrivate::proxyIsGivingFocus
+    return self.uglySide.call(
+        'ritual_get_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus',
+    )
 
   def isProxyWidget(self) -> bool:
     """
@@ -197,6 +354,176 @@ class QGraphicsProxyWidgetPrivate(QGraphicsWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dragDropWidget.SET
+  def _setDragDropWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    QGraphicsProxyWidgetPrivate::dragDropWidget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('dragDropWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      QGraphicsProxyWidgetPrivate::dragDropWidget
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate14dragDropWidget',
+        self._addressOf(value),
+    )
+
+  @lastDropAction.SET
+  def _setLastDropAction(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction
+    QGraphicsProxyWidgetPrivate::lastDropAction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('lastDropAction', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction
+    #      QGraphicsProxyWidgetPrivate::lastDropAction
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate14lastDropAction',
+        value.value,
+    )
+
+  @posChangeMode.SET
+  def _setPosChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::posChangeMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('posChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::posChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate13posChangeMode', value,
+    )
+
+  @sizeChangeMode.SET
+  def _setSizeChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::sizeChangeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sizeChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::sizeChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate14sizeChangeMode', value,
+    )
+
+  @visibleChangeMode.SET
+  def _setVisibleChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::visibleChangeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('visibleChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::visibleChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate17visibleChangeMode', value,
+    )
+
+  @enabledChangeMode.SET
+  def _setEnabledChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::enabledChangeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('enabledChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::enabledChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate17enabledChangeMode', value,
+    )
+
+  @styleChangeMode.SET
+  def _setStyleChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::styleChangeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('styleChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::styleChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate15styleChangeMode', value,
+    )
+
+  @paletteChangeMode.SET
+  def _setPaletteChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::paletteChangeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('paletteChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::paletteChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate17paletteChangeMode', value,
+    )
+
+  @tooltipChangeMode.SET
+  def _setTooltipChangeMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::tooltipChangeMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tooltipChangeMode', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::tooltipChangeMode
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate17tooltipChangeMode', value,
+    )
+
+  @focusFromWidgetToProxy.SET
+  def _setFocusFromWidgetToProxy(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::focusFromWidgetToProxy'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('focusFromWidgetToProxy', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::focusFromWidgetToProxy
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate22focusFromWidgetToProxy',
+        value,
+    )
+
+  @proxyIsGivingFocus.SET
+  def _setProxyIsGivingFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsProxyWidgetPrivate::proxyIsGivingFocus'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('proxyIsGivingFocus', value, int)
+    #  writes the data member quint32
+    #      QGraphicsProxyWidgetPrivate::proxyIsGivingFocus
+    self.uglySide.call(
+        'ritual_set_27QGraphicsProxyWidgetPrivate18proxyIsGivingFocus',
+        value,
+    )
 
   @overload(QWidget, bool)
   @overload(NoneType, bool)

@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -63,7 +65,12 @@ class QQuickTouchPoint(QObject):
   'yChanged', 'ellipseDiametersChanged', 'pressureChanged',
   'rotationChanged', 'velocityChanged', 'areaChanged', 'startXChanged',
   'startYChanged', 'previousXChanged', 'previousYChanged', 'sceneXChanged',
-  'sceneYChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'sceneYChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickTouchPoint that Python can read are attributes,
+  18 in all: '_id', '_x', '_y', '_pressure', '_rotation',
+  '_ellipseDiameters', '_velocity', '_area', '_qmlDefined', '_inUse',
+  '_pressed', '_startX', '_startY', '_previousX', '_previousY', '_sceneX',
+  '_sceneY', '_uniqueId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +167,201 @@ class QQuickTouchPoint(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTouchPoint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _id = Field()
+  _x = Field()
+  _y = Field()
+  _pressure = Field()
+  _rotation = Field()
+  _ellipseDiameters = Field()
+  _velocity = Field()
+  _area = Field()
+  _qmlDefined = Field()
+  _inUse = Field()
+  _pressed = Field()
+  _startX = Field()
+  _startY = Field()
+  _previousX = Field()
+  _previousY = Field()
+  _sceneX = Field()
+  _sceneY = Field()
+  _uniqueId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTouchPoint::_id'.
+    """
+    #  reads the data member int QQuickTouchPoint::_id
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint3_id')
+
+  @_x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_x'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_x
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint2_x')
+
+  @_y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_y'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_y
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint2_y')
+
+  @_pressure.GET
+  def _getPressure(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_pressure'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_pressure
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint9_pressure')
+
+  @_rotation.GET
+  def _getRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_rotation'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_rotation
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint9_rotation')
+
+  @_ellipseDiameters.GET
+  def _getEllipseDiameters(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QQuickTouchPoint::_ellipseDiameters' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTouchPoint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF QQuickTouchPoint::_ellipseDiameters
+    address = self.uglySide.call(
+        'ritual_get_16QQuickTouchPoint17_ellipseDiameters',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @_velocity.GET
+  def _getVelocity(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QQuickTouchPoint::_velocity' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickTouchPoint. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector2D QQuickTouchPoint::_velocity
+    address = self.uglySide.call('ritual_get_16QQuickTouchPoint9_velocity')
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @_area.GET
+  def _getArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QQuickTouchPoint::_area' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickTouchPoint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QQuickTouchPoint::_area
+    address = self.uglySide.call('ritual_get_16QQuickTouchPoint5_area')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @_qmlDefined.GET
+  def _getQmlDefined(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTouchPoint::_qmlDefined'.
+    """
+    #  reads the data member bool QQuickTouchPoint::_qmlDefined
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint11_qmlDefined')
+
+  @_inUse.GET
+  def _getInUse(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTouchPoint::_inUse'.
+    """
+    #  reads the data member bool QQuickTouchPoint::_inUse
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint6_inUse')
+
+  @_pressed.GET
+  def _getPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickTouchPoint::_pressed'.
+    """
+    #  reads the data member bool QQuickTouchPoint::_pressed
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint8_pressed')
+
+  @_startX.GET
+  def _getStartX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_startX'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_startX
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint7_startX')
+
+  @_startY.GET
+  def _getStartY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_startY'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_startY
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint7_startY')
+
+  @_previousX.GET
+  def _getPreviousX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_previousX'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_previousX
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint10_previousX')
+
+  @_previousY.GET
+  def _getPreviousY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_previousY'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_previousY
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint10_previousY')
+
+  @_sceneX.GET
+  def _getSceneX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_sceneX'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_sceneX
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint7_sceneX')
+
+  @_sceneY.GET
+  def _getSceneY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickTouchPoint::_sceneY'.
+    """
+    #  reads the data member qreal QQuickTouchPoint::_sceneY
+    return self.uglySide.call('ritual_get_16QQuickTouchPoint7_sceneY')
+
+  @_uniqueId.GET
+  def _getUniqueId(self) -> QPointingDeviceUniqueId:
+    """
+    Reads Qt's data member 'QPointingDeviceUniqueId
+    QQuickTouchPoint::_uniqueId' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickTouchPoint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointingDeviceUniqueId
+    #      QQuickTouchPoint::_uniqueId
+    address = self.uglySide.call('ritual_get_16QQuickTouchPoint9_uniqueId')
+    from ..QtGui import QPointingDeviceUniqueId
+    return QPointingDeviceUniqueId._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -388,6 +584,219 @@ class QQuickTouchPoint(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTouchPoint::_id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_id', value, int)
+    #  writes the data member int QQuickTouchPoint::_id
+    self.uglySide.call('ritual_set_16QQuickTouchPoint3_id', value)
+
+  @_x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_x'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_x', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_x
+    self.uglySide.call('ritual_set_16QQuickTouchPoint2_x', value)
+
+  @_y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_y'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_y', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_y
+    self.uglySide.call('ritual_set_16QQuickTouchPoint2_y', value)
+
+  @_pressure.SET
+  def _setPressure(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_pressure'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_pressure', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_pressure
+    self.uglySide.call('ritual_set_16QQuickTouchPoint9_pressure', value)
+
+  @_rotation.SET
+  def _setRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_rotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_rotation', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_rotation
+    self.uglySide.call('ritual_set_16QQuickTouchPoint9_rotation', value)
+
+  @_ellipseDiameters.SET
+  def _setEllipseDiameters(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QQuickTouchPoint::_ellipseDiameters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('_ellipseDiameters', value, QSizeF)
+    #  writes the data member QSizeF QQuickTouchPoint::_ellipseDiameters
+    self.uglySide.call(
+        'ritual_set_16QQuickTouchPoint17_ellipseDiameters',
+        self._valueOf(value),
+    )
+
+  @_velocity.SET
+  def _setVelocity(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QQuickTouchPoint::_velocity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('_velocity', value, QVector2D)
+    #  writes the data member QVector2D QQuickTouchPoint::_velocity
+    self.uglySide.call(
+        'ritual_set_16QQuickTouchPoint9_velocity', self._valueOf(value),
+    )
+
+  @_area.SET
+  def _setArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QQuickTouchPoint::_area'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('_area', value, QRectF)
+    #  writes the data member QRectF QQuickTouchPoint::_area
+    self.uglySide.call(
+        'ritual_set_16QQuickTouchPoint5_area', self._valueOf(value),
+    )
+
+  @_qmlDefined.SET
+  def _setQmlDefined(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTouchPoint::_qmlDefined'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_qmlDefined', value, bool)
+    #  writes the data member bool QQuickTouchPoint::_qmlDefined
+    self.uglySide.call('ritual_set_16QQuickTouchPoint11_qmlDefined', value)
+
+  @_inUse.SET
+  def _setInUse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTouchPoint::_inUse'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_inUse', value, bool)
+    #  writes the data member bool QQuickTouchPoint::_inUse
+    self.uglySide.call('ritual_set_16QQuickTouchPoint6_inUse', value)
+
+  @_pressed.SET
+  def _setPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickTouchPoint::_pressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('_pressed', value, bool)
+    #  writes the data member bool QQuickTouchPoint::_pressed
+    self.uglySide.call('ritual_set_16QQuickTouchPoint8_pressed', value)
+
+  @_startX.SET
+  def _setStartX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_startX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_startX', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_startX
+    self.uglySide.call('ritual_set_16QQuickTouchPoint7_startX', value)
+
+  @_startY.SET
+  def _setStartY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_startY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_startY', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_startY
+    self.uglySide.call('ritual_set_16QQuickTouchPoint7_startY', value)
+
+  @_previousX.SET
+  def _setPreviousX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_previousX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_previousX', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_previousX
+    self.uglySide.call('ritual_set_16QQuickTouchPoint10_previousX', value)
+
+  @_previousY.SET
+  def _setPreviousY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_previousY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_previousY', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_previousY
+    self.uglySide.call('ritual_set_16QQuickTouchPoint10_previousY', value)
+
+  @_sceneX.SET
+  def _setSceneX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_sceneX'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_sceneX', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_sceneX
+    self.uglySide.call('ritual_set_16QQuickTouchPoint7_sceneX', value)
+
+  @_sceneY.SET
+  def _setSceneY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickTouchPoint::_sceneY'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('_sceneY', value, int, float)
+    #  writes the data member qreal QQuickTouchPoint::_sceneY
+    self.uglySide.call('ritual_set_16QQuickTouchPoint7_sceneY', value)
+
+  @_uniqueId.SET
+  def _setUniqueId(self, value: QPointingDeviceUniqueId) -> None:
+    """
+    Writes Qt's data member 'QPointingDeviceUniqueId
+    QQuickTouchPoint::_uniqueId'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPointingDeviceUniqueId
+    if not isinstance(value, QPointingDeviceUniqueId):
+      raise TypeException('_uniqueId', value, QPointingDeviceUniqueId)
+    #  writes the data member QPointingDeviceUniqueId
+    #      QQuickTouchPoint::_uniqueId
+    self.uglySide.call(
+        'ritual_set_16QQuickTouchPoint9_uniqueId', self._valueOf(value),
+    )
 
   @overload(int)
   def setPointId(self, id: int) -> None:
@@ -885,3 +1294,19 @@ class QQuickTouchPoint(QObject):
     """
     #  void QQuickTouchPoint::sceneYChanged()
     self.uglySide.call('ritual_ZN16QQuickTouchPoint13sceneYChangedEv')
+
+
+#  Qt's 'QMap<int, QQuickTouchPoint *>': the QMap from a number to
+#  QQuickTouchPoint, which 'QMap[int, QQuickTouchPoint]' gives. It is
+#  completed here, in the file of the class of its values.
+QMap.createKind(
+    int, QQuickTouchPoint, 'address',
+    make='ritual_map_make_QMap_int_QQuickTouchPoint_ptr',
+    put='ritual_map_put_QMap_int_QQuickTouchPoint_ptr',
+    size='ritual_map_size_QMap_int_QQuickTouchPoint_ptr',
+    key='ritual_map_key_QMap_int_QQuickTouchPoint_ptr',
+    value='ritual_map_value_QMap_int_QQuickTouchPoint_ptr',
+    has='ritual_map_has_QMap_int_QQuickTouchPoint_ptr',
+    get='ritual_map_get_QMap_int_QQuickTouchPoint_ptr',
+    drop='ritual_map_drop_QMap_int_QQuickTouchPoint_ptr',
+)

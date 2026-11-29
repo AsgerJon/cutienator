@@ -394,3 +394,75 @@ bool ritual_take_Qt3DRender_QSceneImporter(
     void *call) {
   return static_cast<CuteQt3DRender_QSceneImporter *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ParserStatus Qt3DRender::QSceneImporter::m_status
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSceneImporter::ParserStatus ritual_get_10Qt3DRender14QSceneImporter8m_status(
+    Qt3DRender::QSceneImporter *self) {
+  return self->m_status;
+}
+
+//  writes the data member ParserStatus Qt3DRender::QSceneImporter::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QSceneImporter8m_status(
+    Qt3DRender::QSceneImporter *self,
+    Qt3DRender::QSceneImporter::ParserStatus value) {
+  self->m_status = value;
+}
+
+//  reads the data member QStringList Qt3DRender::QSceneImporter::m_errors
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender14QSceneImporter8m_errors(
+    Qt3DRender::QSceneImporter *self) {
+  return &self->m_errors;
+}
+
+//  writes the data member QStringList Qt3DRender::QSceneImporter::m_errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender14QSceneImporter8m_errors(
+    Qt3DRender::QSceneImporter *self,
+    const QList<QString> *value) {
+  self->m_errors = *value;
+}
+
+//  QList<Qt3DRender::QSceneImporter *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::QSceneImporter *> *ritual_list_make_Qt3DRender__QSceneImporter_ptr() {
+  return new QList<Qt3DRender::QSceneImporter *>();
+}
+
+//  void QList<Qt3DRender::QSceneImporter *>::append(const
+//      Qt3DRender::QSceneImporter * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DRender__QSceneImporter_ptr(
+    QList<Qt3DRender::QSceneImporter *> *self,
+    Qt3DRender::QSceneImporter *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DRender::QSceneImporter *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DRender__QSceneImporter_ptr(
+    const QList<Qt3DRender::QSceneImporter *> *self) {
+  return self->size();
+}
+
+//  const Qt3DRender::QSceneImporter * &QList<Qt3DRender::QSceneImporter
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QSceneImporter *ritual_list_at_Qt3DRender__QSceneImporter_ptr(
+    const QList<Qt3DRender::QSceneImporter *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DRender::QSceneImporter *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DRender__QSceneImporter_ptr(
+    QList<Qt3DRender::QSceneImporter *> *self) {
+  delete self;
+}

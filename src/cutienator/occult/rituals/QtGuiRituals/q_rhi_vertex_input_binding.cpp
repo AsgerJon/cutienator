@@ -90,3 +90,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QRhiVertexInputBindingD1Ev(QRhiVertexInputBinding *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiVertexInputBinding::QRhiVertexInputBinding(const
+//      QRhiVertexInputBinding &other)
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputBinding *ritual_ZN22QRhiVertexInputBindingC1ERKS_(
+    const QRhiVertexInputBinding *other) {
+  return new QRhiVertexInputBinding(*other);
+}
+
+//  reads the data member quint32 QRhiVertexInputBinding::m_stride
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QRhiVertexInputBinding8m_stride(
+    QRhiVertexInputBinding *self) {
+  return self->m_stride;
+}
+
+//  writes the data member quint32 QRhiVertexInputBinding::m_stride
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiVertexInputBinding8m_stride(
+    QRhiVertexInputBinding *self,
+    quint32 value) {
+  self->m_stride = value;
+}
+
+//  reads the data member Classification
+//      QRhiVertexInputBinding::m_classification
+extern "C" Q_DECL_EXPORT
+QRhiVertexInputBinding::Classification ritual_get_22QRhiVertexInputBinding16m_classification(
+    QRhiVertexInputBinding *self) {
+  return self->m_classification;
+}
+
+//  writes the data member Classification
+//      QRhiVertexInputBinding::m_classification
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiVertexInputBinding16m_classification(
+    QRhiVertexInputBinding *self,
+    QRhiVertexInputBinding::Classification value) {
+  self->m_classification = value;
+}
+
+//  reads the data member quint32 QRhiVertexInputBinding::m_instanceStepRate
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QRhiVertexInputBinding18m_instanceStepRate(
+    QRhiVertexInputBinding *self) {
+  return self->m_instanceStepRate;
+}
+
+//  writes the data member quint32 QRhiVertexInputBinding::m_instanceStepRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QRhiVertexInputBinding18m_instanceStepRate(
+    QRhiVertexInputBinding *self,
+    quint32 value) {
+  self->m_instanceStepRate = value;
+}

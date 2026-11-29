@@ -66,3 +66,41 @@ void ritual_own_ZN10Qt3DRender6Render8Armature16syncFromFrontEndEPKN8Qt3DCore5QN
     bool firstTime) {
   self->Qt3DRender::Render::Armature::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Armature::m_skeletonId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render8Armature12m_skeletonId(
+    Qt3DRender::Render::Armature *self) {
+  return &self->m_skeletonId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Armature::m_skeletonId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Armature12m_skeletonId(
+    Qt3DRender::Render::Armature *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_skeletonId = *value;
+}
+
+//  reads the data member UniformValue
+//      Qt3DRender::Render::Armature::m_skinningPaletteUniform
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::UniformValue *ritual_get_10Qt3DRender6Render8Armature24m_skinningPaletteUniform(
+    Qt3DRender::Render::Armature *self) {
+  return &self->m_skinningPaletteUniform;
+}
+
+//  writes the data member UniformValue
+//      Qt3DRender::Render::Armature::m_skinningPaletteUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Armature24m_skinningPaletteUniform(
+    Qt3DRender::Render::Armature *self,
+    const Qt3DRender::Render::UniformValue *value) {
+  self->m_skinningPaletteUniform = *value;
+}

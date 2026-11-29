@@ -35,6 +35,12 @@
     "ritual_ZNK23QQmlModelIndexValueTypecv11QModelIndexEv": [
       "address", "address"
     ],
-    "ritual_ZN23QQmlModelIndexValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN23QQmlModelIndexValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN23QQmlModelIndexValueTypeC1Ev": ["address"],
+    "ritual_ZN23QQmlModelIndexValueTypeC1ERKS_": ["address", "address"],
+    "ritual_get_23QQmlModelIndexValueType1v": ["address", "address"],
+    "ritual_set_23QQmlModelIndexValueType1v": [
+      "nothing", "address", "address"
+    ]
   }
 }

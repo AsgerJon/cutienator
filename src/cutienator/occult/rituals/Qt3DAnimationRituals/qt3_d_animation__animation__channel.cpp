@@ -197,3 +197,73 @@ void ritual_ZN13Qt3DAnimation9Animation7ChannelD1Ev(
     Qt3DAnimation::Animation::Channel *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::Channel::Channel()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Channel *ritual_ZN13Qt3DAnimation9Animation7ChannelC1Ev() {
+  return new Qt3DAnimation::Animation::Channel();
+}
+
+//  Qt3DAnimation::Animation::Channel::Channel(const
+//      Qt3DAnimation::Animation::Channel &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Channel *ritual_ZN13Qt3DAnimation9Animation7ChannelC1ERKS1_(
+    const Qt3DAnimation::Animation::Channel *other) {
+  return new Qt3DAnimation::Animation::Channel(*other);
+}
+
+//  reads the data member QString Qt3DAnimation::Animation::Channel::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation7Channel4name(
+    Qt3DAnimation::Animation::Channel *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString Qt3DAnimation::Animation::Channel::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Channel4name(
+    Qt3DAnimation::Animation::Channel *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DAnimation::Animation::Channel::jointIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13Qt3DAnimation9Animation7Channel10jointIndex(
+    Qt3DAnimation::Animation::Channel *self) {
+  return self->jointIndex;
+}
+
+//  writes the data member qsizetype
+//      Qt3DAnimation::Animation::Channel::jointIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Channel10jointIndex(
+    Qt3DAnimation::Animation::Channel *self,
+    qsizetype value) {
+  self->jointIndex = value;
+}
+
+//  reads the data member QVector<ChannelComponent>
+//      Qt3DAnimation::Animation::Channel::channelComponents
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::ChannelComponent> *ritual_get_13Qt3DAnimation9Animation7Channel17channelComponents(
+    Qt3DAnimation::Animation::Channel *self) {
+  return &self->channelComponents;
+}
+
+//  writes the data member QVector<ChannelComponent>
+//      Qt3DAnimation::Animation::Channel::channelComponents
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation7Channel17channelComponents(
+    Qt3DAnimation::Animation::Channel *self,
+    const QList<Qt3DAnimation::Animation::ChannelComponent> *value) {
+  self->channelComponents = *value;
+}

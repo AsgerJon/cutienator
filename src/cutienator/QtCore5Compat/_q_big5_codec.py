@@ -14,6 +14,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextCodec
@@ -35,8 +37,7 @@ class QBig5Codec(QTextCodec):
 
   Every function of Qt's QBig5Codec that has a ritual and that Python can
   call so far, 6 names in all: '_name', '_aliases', '_mibEnum', 'name',
-  'aliases', 'mibEnum'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'aliases', 'mibEnum'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -199,6 +200,19 @@ class QBig5Codec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QBig5Codec::QBig5Codec()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qbig5codec.html#QBig5Codec
+    """
+    #  QBig5Codec::QBig5Codec()
+    self._noteCreation(QBig5Codec, lambda: Rituals.call(
+        'ritual_ZN10QBig5CodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

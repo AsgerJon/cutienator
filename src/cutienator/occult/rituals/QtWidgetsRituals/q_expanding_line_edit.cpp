@@ -329,3 +329,45 @@ void ritual_own_ZN18QExpandingLineEdit11changeEventEP6QEvent(
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(lineedit)
+
+//  reads the data member int QExpandingLineEdit::originalWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QExpandingLineEdit13originalWidth(
+    QExpandingLineEdit *self) {
+  return self->originalWidth;
+}
+
+//  writes the data member int QExpandingLineEdit::originalWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QExpandingLineEdit13originalWidth(
+    QExpandingLineEdit *self,
+    int value) {
+  self->originalWidth = value;
+}
+
+//  reads the data member bool QExpandingLineEdit::widgetOwnsGeometry
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QExpandingLineEdit18widgetOwnsGeometry(
+    QExpandingLineEdit *self) {
+  return self->widgetOwnsGeometry;
+}
+
+//  writes the data member bool QExpandingLineEdit::widgetOwnsGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QExpandingLineEdit18widgetOwnsGeometry(
+    QExpandingLineEdit *self,
+    bool value) {
+  self->widgetOwnsGeometry = value;
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -94,7 +97,26 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   'prepareDefaultMaterialForRender', 'prepareCustomMaterialForRender',
   'updateFilteredLayerNodes', 'ensureCachedCameraDatas',
   'updateSortedDepthObjectsListImp'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSSGLayerRenderData that Python
+  can read are attributes, 52 in all: 'reflectionMapPass', 'zPrePassPass',
+  'ssaoMapPass', 'depthMapPass', 'depthMapPassMS', 'skyMaterialPass',
+  'screenMapPass', 'reflectionPass', 'item2DPass', 'skyboxPass',
+  'skyMaterialBackgroundPass', 'skyboxCubeMapPass', 'userRenderPasses',
+  'opaquePass', 'transparentPass', 'oitRenderPass', 'oitCompositePass',
+  'infiniteGridPass', 'debugDrawPass', 'normalPass', 'motionVectorMapPass',
+  'layer', 'renderer', 'renderableModels', 'renderableParticles',
+  'bakedLightingModels', 'renderedBakedLightingModels', 'renderedItem2Ds',
+  'layerPrepResult', 'modelContexts',
+  'nonExplicitCameraWithLayerMaskWarningShown', 'tooManyLightsWarningShown',
+  'tooManyDirectionalLightsWarningShown', 'oitWarningUnsupportedShown',
+  'oitWarningInvalidBlendModeShown', 'orderIndependentTransparencyEnabled',
+  'disableMainPasses', 'skyMaterialTexture', 'generatedShaderString',
+  'defaultMaterialShaderKeyProperties',
+  'particleMaterialShaderKeyProperties', 'frameData', 'ps', 'features',
+  'version', 'stateGeneration', 'particlesEnabled', 'hasDepthWriteObjects',
+  'zPrePassActive', 'renderablesModifiedByExtension',
+  'depthPrepassObjectsState', 'oitRenderContext'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -256,6 +278,27 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   - Qt's 'const QSSGRenderCameraDataList
     &QSSGLayerRenderData::getCachedCameraDatas()': gives
     'QVarLengthArray<QSSGRenderCameraData, 2>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGModelsView &
+    QSSGLayerRenderData::modelsView': gives 'QSSGDataView<QSSGRenderModel
+    *>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGParticlesView &
+    QSSGLayerRenderData::particlesView': gives
+    'QSSGDataView<QSSGRenderParticles *>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGItem2DsView &
+    QSSGLayerRenderData::item2DsView': gives 'QSSGDataView<QSSGRenderItem2D
+    *>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGCamerasView &
+    QSSGLayerRenderData::camerasView': gives 'QSSGDataView<QSSGRenderCamera
+    *>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGLightsView &
+    QSSGLayerRenderData::lightsView': gives 'QSSGDataView<QSSGRenderLight
+    *>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGReflectionProbesView &
+    QSSGLayerRenderData::reflectionProbesView': gives
+    'QSSGDataView<QSSGRenderReflectionProbe *>', which has no cute class yet.
+  - Qt's 'reads the data member QSSGNonCategorizedView &
+    QSSGLayerRenderData::nonCategorizedView': gives
+    'QSSGDataView<QSSGRenderNode *>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -324,9 +367,11 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSSGLayerRenderData::GlobalRenderProperties yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QSSGLayerRenderData::GlobalRenderProperties yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QSSGLayerRenderData::GlobalRenderProperties that Python can read are
+    attributes, 3 in all: 'isYUpInFramebuffer', 'isYUpInNDC',
+    'isClipDepthZeroToOne'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -376,6 +421,15 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSSGLayerRenderData::GlobalRenderProperties,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    isYUpInFramebuffer = Field()
+    isYUpInNDC = Field()
+    isClipDepthZeroToOne = Field()
 
     #  Virtual Variables
 
@@ -383,9 +437,101 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @isYUpInFramebuffer.GET
+    def _getIsYUpInFramebuffer(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGLayerRenderData::GlobalRenderProperties::isYUpInFramebuffer'.
+      """
+      #  reads the data member bool
+      #      QSSGLayerRenderData::GlobalRenderProperties::isYUpInFramebuffer
+      return self.uglySide.call(
+          'ritual_get_19QSSGLayerRenderData22GlobalRenderProperties18isYUpI'
+          'nFramebuffer',
+      )
+
+    @isYUpInNDC.GET
+    def _getIsYUpInNDC(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGLayerRenderData::GlobalRenderProperties::isYUpInNDC'.
+      """
+      #  reads the data member bool
+      #      QSSGLayerRenderData::GlobalRenderProperties::isYUpInNDC
+      return self.uglySide.call(
+          'ritual_get_19QSSGLayerRenderData22GlobalRenderProperties10isYUpI'
+          'nNDC',
+      )
+
+    @isClipDepthZeroToOne.GET
+    def _getIsClipDepthZeroToOne(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QSSGLayerRenderData::GlobalRenderProperties::isClipDepthZeroToOne'.
+      """
+      #  reads the data member bool
+      #      QSSGLayerRenderData::GlobalRenderProperties::
+      #      isClipDepthZeroToOne
+      return self.uglySide.call(
+          'ritual_get_19QSSGLayerRenderData22GlobalRenderProperties20isClip'
+          'DepthZeroToOne',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @isYUpInFramebuffer.SET
+    def _setIsYUpInFramebuffer(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGLayerRenderData::GlobalRenderProperties::isYUpInFramebuffer'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isYUpInFramebuffer', value, bool)
+      #  writes the data member bool
+      #      QSSGLayerRenderData::GlobalRenderProperties::isYUpInFramebuffer
+      self.uglySide.call(
+          'ritual_set_19QSSGLayerRenderData22GlobalRenderProperties18isYUpI'
+          'nFramebuffer',
+          value,
+      )
+
+    @isYUpInNDC.SET
+    def _setIsYUpInNDC(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGLayerRenderData::GlobalRenderProperties::isYUpInNDC'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isYUpInNDC', value, bool)
+      #  writes the data member bool
+      #      QSSGLayerRenderData::GlobalRenderProperties::isYUpInNDC
+      self.uglySide.call(
+          'ritual_set_19QSSGLayerRenderData22GlobalRenderProperties10isYUpI'
+          'nNDC',
+          value,
+      )
+
+    @isClipDepthZeroToOne.SET
+    def _setIsClipDepthZeroToOne(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QSSGLayerRenderData::GlobalRenderProperties::isClipDepthZeroToOne'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isClipDepthZeroToOne', value, bool)
+      #  writes the data member bool
+      #      QSSGLayerRenderData::GlobalRenderProperties::
+      #      isClipDepthZeroToOne
+      self.uglySide.call(
+          'ritual_set_19QSSGLayerRenderData22GlobalRenderProperties20isClip'
+          'DepthZeroToOne',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -395,9 +541,70 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GlobalRenderProperties:
+      """
+      Gives a new QSSGLayerRenderData::GlobalRenderProperties made by Qt's
+      copy constructor: a C++ QSSGLayerRenderData::GlobalRenderProperties of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QSSGLayerRenderData.GlobalRenderProperties(self)
+
+    def __deepcopy__(self, memo: dict) -> GlobalRenderProperties:
+      """As '__copy__': C++ copies a QSSGLayerRenderData::GlobalRenderProperties whole."""
+      return QSSGLayerRenderData.GlobalRenderProperties(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGLayerRenderData::GlobalRenderProperties::GlobalRenderProperties(
+      )', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssglayerrenderdata-globalrenderproperties.html
+      """
+      #  QSSGLayerRenderData::GlobalRenderProperties::
+      #      GlobalRenderProperties()
+      self._noteCreation(
+          QSSGLayerRenderData.GlobalRenderProperties, lambda: Rituals.call(
+              'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSSGLayerRenderData.GlobalRenderProperties,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSSGLayerRenderData::GlobalRenderProperties::GlobalRenderProperties(
+      const QSSGLayerRenderData::GlobalRenderProperties &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qssglayerrenderdata-globalrenderproperties.html
+
+      Parameters
+      ----------
+
+      other : QSSGLayerRenderData.GlobalRenderProperties
+        Passed on as a value: Qt reads the C++
+        QSSGLayerRenderData::GlobalRenderProperties, which stays Python's
+        own.
+      """
+      #  QSSGLayerRenderData::GlobalRenderProperties::
+      #      GlobalRenderProperties(const
+      #      QSSGLayerRenderData::GlobalRenderProperties &other)
+      self._noteCreation(
+          QSSGLayerRenderData.GlobalRenderProperties, lambda: Rituals.call(
+              'ritual_ZN19QSSGLayerRenderData22GlobalRenderPropertiesC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,12 +945,816 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGLayerRenderData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  reflectionMapPass = Field()
+  zPrePassPass = Field()
+  ssaoMapPass = Field()
+  depthMapPass = Field()
+  depthMapPassMS = Field()
+  skyMaterialPass = Field()
+  screenMapPass = Field()
+  reflectionPass = Field()
+  item2DPass = Field()
+  skyboxPass = Field()
+  skyMaterialBackgroundPass = Field()
+  skyboxCubeMapPass = Field()
+  userRenderPasses = Field()
+  opaquePass = Field()
+  transparentPass = Field()
+  oitRenderPass = Field()
+  oitCompositePass = Field()
+  infiniteGridPass = Field()
+  debugDrawPass = Field()
+  normalPass = Field()
+  motionVectorMapPass = Field()
+  layer = Field()
+  renderer = Field()
+  renderableModels = Field()
+  renderableParticles = Field()
+  bakedLightingModels = Field()
+  renderedBakedLightingModels = Field()
+  renderedItem2Ds = Field()
+  layerPrepResult = Field()
+  modelContexts = Field()
+  nonExplicitCameraWithLayerMaskWarningShown = Field()
+  tooManyLightsWarningShown = Field()
+  tooManyDirectionalLightsWarningShown = Field()
+  oitWarningUnsupportedShown = Field()
+  oitWarningInvalidBlendModeShown = Field()
+  orderIndependentTransparencyEnabled = Field()
+  disableMainPasses = Field()
+  skyMaterialTexture = Field()
+  generatedShaderString = Field()
+  defaultMaterialShaderKeyProperties = Field()
+  particleMaterialShaderKeyProperties = Field()
+  frameData = Field()
+  ps = Field()
+  features = Field()
+  version = Field()
+  stateGeneration = Field()
+  particlesEnabled = Field()
+  hasDepthWriteObjects = Field()
+  zPrePassActive = Field()
+  renderablesModifiedByExtension = Field()
+  depthPrepassObjectsState = Field()
+  oitRenderContext = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reflectionMapPass.GET
+  def _getReflectionMapPass(self) -> ReflectionMapPass:
+    """
+    Reads Qt's data member 'ReflectionMapPass
+    QSSGLayerRenderData::reflectionMapPass' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member ReflectionMapPass
+    #      QSSGLayerRenderData::reflectionMapPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData17reflectionMapPass',
+    )
+    from . import ReflectionMapPass
+    return ReflectionMapPass._cuteInside(address, self)
+
+  @zPrePassPass.GET
+  def _getZPrePassPass(self) -> ZPrePassPass:
+    """
+    Reads Qt's data member 'ZPrePassPass QSSGLayerRenderData::zPrePassPass'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ZPrePassPass QSSGLayerRenderData::zPrePassPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData12zPrePassPass',
+    )
+    from . import ZPrePassPass
+    return ZPrePassPass._cuteInside(address, self)
+
+  @ssaoMapPass.GET
+  def _getSsaoMapPass(self) -> SSAOMapPass:
+    """
+    Reads Qt's data member 'SSAOMapPass QSSGLayerRenderData::ssaoMapPass' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member SSAOMapPass QSSGLayerRenderData::ssaoMapPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData11ssaoMapPass',
+    )
+    from . import SSAOMapPass
+    return SSAOMapPass._cuteInside(address, self)
+
+  @depthMapPass.GET
+  def _getDepthMapPass(self) -> DepthMapPass:
+    """
+    Reads Qt's data member 'DepthMapPass QSSGLayerRenderData::depthMapPass'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member DepthMapPass QSSGLayerRenderData::depthMapPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData12depthMapPass',
+    )
+    from . import DepthMapPass
+    return DepthMapPass._cuteInside(address, self)
+
+  @depthMapPassMS.GET
+  def _getDepthMapPassMS(self) -> DepthMapPass:
+    """
+    Reads Qt's data member 'DepthMapPass QSSGLayerRenderData::depthMapPassMS'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member DepthMapPass QSSGLayerRenderData::depthMapPassMS
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData14depthMapPassMS',
+    )
+    from . import DepthMapPass
+    return DepthMapPass._cuteInside(address, self)
+
+  @skyMaterialPass.GET
+  def _getSkyMaterialPass(self) -> SkyMaterialPass:
+    """
+    Reads Qt's data member 'SkyMaterialPass
+    QSSGLayerRenderData::skyMaterialPass' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member SkyMaterialPass
+    #      QSSGLayerRenderData::skyMaterialPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData15skyMaterialPass',
+    )
+    from . import SkyMaterialPass
+    return SkyMaterialPass._cuteInside(address, self)
+
+  @screenMapPass.GET
+  def _getScreenMapPass(self) -> ScreenMapPass:
+    """
+    Reads Qt's data member 'ScreenMapPass QSSGLayerRenderData::screenMapPass'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member ScreenMapPass QSSGLayerRenderData::screenMapPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData13screenMapPass',
+    )
+    from . import ScreenMapPass
+    return ScreenMapPass._cuteInside(address, self)
+
+  @reflectionPass.GET
+  def _getReflectionPass(self) -> ScreenReflectionPass:
+    """
+    Reads Qt's data member 'ScreenReflectionPass
+    QSSGLayerRenderData::reflectionPass' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member ScreenReflectionPass
+    #      QSSGLayerRenderData::reflectionPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData14reflectionPass',
+    )
+    from . import ScreenReflectionPass
+    return ScreenReflectionPass._cuteInside(address, self)
+
+  @item2DPass.GET
+  def _getItem2DPass(self) -> Item2DPass:
+    """
+    Reads Qt's data member 'Item2DPass QSSGLayerRenderData::item2DPass' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member Item2DPass QSSGLayerRenderData::item2DPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData10item2DPass',
+    )
+    from . import Item2DPass
+    return Item2DPass._cuteInside(address, self)
+
+  @skyboxPass.GET
+  def _getSkyboxPass(self) -> SkyboxPass:
+    """
+    Reads Qt's data member 'SkyboxPass QSSGLayerRenderData::skyboxPass' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member SkyboxPass QSSGLayerRenderData::skyboxPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData10skyboxPass',
+    )
+    from . import SkyboxPass
+    return SkyboxPass._cuteInside(address, self)
+
+  @skyMaterialBackgroundPass.GET
+  def _getSkyMaterialBackgroundPass(self) -> SkyMaterialBackgroundPass:
+    """
+    Reads Qt's data member 'SkyMaterialBackgroundPass
+    QSSGLayerRenderData::skyMaterialBackgroundPass' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member SkyMaterialBackgroundPass
+    #      QSSGLayerRenderData::skyMaterialBackgroundPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData25skyMaterialBackgroundPass',
+    )
+    from . import SkyMaterialBackgroundPass
+    return SkyMaterialBackgroundPass._cuteInside(address, self)
+
+  @skyboxCubeMapPass.GET
+  def _getSkyboxCubeMapPass(self) -> SkyboxCubeMapPass:
+    """
+    Reads Qt's data member 'SkyboxCubeMapPass
+    QSSGLayerRenderData::skyboxCubeMapPass' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member SkyboxCubeMapPass
+    #      QSSGLayerRenderData::skyboxCubeMapPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData17skyboxCubeMapPass',
+    )
+    from . import SkyboxCubeMapPass
+    return SkyboxCubeMapPass._cuteInside(address, self)
+
+  @userRenderPasses.GET
+  def _getUserRenderPasses(self) -> UserRenderPass:
+    """
+    Reads Qt's data member 'UserRenderPass
+    QSSGLayerRenderData::userRenderPasses' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member UserRenderPass
+    #      QSSGLayerRenderData::userRenderPasses
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16userRenderPasses',
+    )
+    from . import UserRenderPass
+    return UserRenderPass._cuteInside(address, self)
+
+  @opaquePass.GET
+  def _getOpaquePass(self) -> OpaquePass:
+    """
+    Reads Qt's data member 'OpaquePass QSSGLayerRenderData::opaquePass' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member OpaquePass QSSGLayerRenderData::opaquePass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData10opaquePass',
+    )
+    from . import OpaquePass
+    return OpaquePass._cuteInside(address, self)
+
+  @transparentPass.GET
+  def _getTransparentPass(self) -> TransparentPass:
+    """
+    Reads Qt's data member 'TransparentPass
+    QSSGLayerRenderData::transparentPass' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member TransparentPass
+    #      QSSGLayerRenderData::transparentPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData15transparentPass',
+    )
+    from . import TransparentPass
+    return TransparentPass._cuteInside(address, self)
+
+  @oitRenderPass.GET
+  def _getOitRenderPass(self) -> OITRenderPass:
+    """
+    Reads Qt's data member 'OITRenderPass QSSGLayerRenderData::oitRenderPass'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member OITRenderPass QSSGLayerRenderData::oitRenderPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData13oitRenderPass',
+    )
+    from . import OITRenderPass
+    return OITRenderPass._cuteInside(address, self)
+
+  @oitCompositePass.GET
+  def _getOitCompositePass(self) -> OITCompositePass:
+    """
+    Reads Qt's data member 'OITCompositePass
+    QSSGLayerRenderData::oitCompositePass' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member OITCompositePass
+    #      QSSGLayerRenderData::oitCompositePass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16oitCompositePass',
+    )
+    from . import OITCompositePass
+    return OITCompositePass._cuteInside(address, self)
+
+  @infiniteGridPass.GET
+  def _getInfiniteGridPass(self) -> InfiniteGridPass:
+    """
+    Reads Qt's data member 'InfiniteGridPass
+    QSSGLayerRenderData::infiniteGridPass' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member InfiniteGridPass
+    #      QSSGLayerRenderData::infiniteGridPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16infiniteGridPass',
+    )
+    from . import InfiniteGridPass
+    return InfiniteGridPass._cuteInside(address, self)
+
+  @debugDrawPass.GET
+  def _getDebugDrawPass(self) -> DebugDrawPass:
+    """
+    Reads Qt's data member 'DebugDrawPass QSSGLayerRenderData::debugDrawPass'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member DebugDrawPass QSSGLayerRenderData::debugDrawPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData13debugDrawPass',
+    )
+    from . import DebugDrawPass
+    return DebugDrawPass._cuteInside(address, self)
+
+  @normalPass.GET
+  def _getNormalPass(self) -> NormalPass:
+    """
+    Reads Qt's data member 'NormalPass QSSGLayerRenderData::normalPass' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member NormalPass QSSGLayerRenderData::normalPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData10normalPass',
+    )
+    from . import NormalPass
+    return NormalPass._cuteInside(address, self)
+
+  @motionVectorMapPass.GET
+  def _getMotionVectorMapPass(self) -> MotionVectorMapPass:
+    """
+    Reads Qt's data member 'MotionVectorMapPass
+    QSSGLayerRenderData::motionVectorMapPass' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member MotionVectorMapPass
+    #      QSSGLayerRenderData::motionVectorMapPass
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData19motionVectorMapPass',
+    )
+    from . import MotionVectorMapPass
+    return MotionVectorMapPass._cuteInside(address, self)
+
+  @layer.GET
+  def _getLayer(self) -> Optional[QSSGRenderLayer]:
+    """
+    Reads Qt's data member 'QSSGRenderLayer & QSSGLayerRenderData::layer'.
+    """
+    #  reads the data member QSSGRenderLayer & QSSGLayerRenderData::layer
+    address = self.uglySide.call('ritual_get_19QSSGLayerRenderData5layer')
+    return QSSGRenderLayer._cuteAt(address)
+
+  @renderer.GET
+  def _getRenderer(self) -> Optional[QSSGRenderer]:
+    """
+    Reads Qt's data member 'QSSGRenderer * QSSGLayerRenderData::renderer'.
+    """
+    #  reads the data member QSSGRenderer * QSSGLayerRenderData::renderer
+    address = self.uglySide.call('ritual_get_19QSSGLayerRenderData8renderer')
+    from . import QSSGRenderer
+    return QSSGRenderer._cuteAt(address)
+
+  @renderableModels.GET
+  def _getRenderableModels(self) -> QList[QSSGRenderableNodeEntry]:
+    """
+    Reads Qt's data member 'QSSGLayerRenderData::RenderableNodeEntries
+    QSSGLayerRenderData::renderableModels' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member RenderableNodeEntries
+    #      QSSGLayerRenderData::renderableModels
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16renderableModels',
+    )
+    from . import QSSGRenderableNodeEntry
+    return QList[QSSGRenderableNodeEntry]._cuteInside(address, self)
+
+  @renderableParticles.GET
+  def _getRenderableParticles(self) -> QList[QSSGRenderableNodeEntry]:
+    """
+    Reads Qt's data member 'QSSGLayerRenderData::RenderableNodeEntries
+    QSSGLayerRenderData::renderableParticles' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member RenderableNodeEntries
+    #      QSSGLayerRenderData::renderableParticles
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData19renderableParticles',
+    )
+    from . import QSSGRenderableNodeEntry
+    return QList[QSSGRenderableNodeEntry]._cuteInside(address, self)
+
+  @bakedLightingModels.GET
+  def _getBakedLightingModels(self) -> QList[QSSGBakedLightingModel]:
+    """
+    Reads Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::bakedLightingModels' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::bakedLightingModels
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData19bakedLightingModels',
+    )
+    from . import QSSGBakedLightingModel
+    return QList[QSSGBakedLightingModel]._cuteInside(address, self)
+
+  @renderedBakedLightingModels.GET
+  def _getRenderedBakedLightingModels(self) -> QList[QSSGBakedLightingModel]:
+    """
+    Reads Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::renderedBakedLightingModels' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::renderedBakedLightingModels
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData27renderedBakedLightingModels',
+    )
+    from . import QSSGBakedLightingModel
+    return QList[QSSGBakedLightingModel]._cuteInside(address, self)
+
+  @renderedItem2Ds.GET
+  def _getRenderedItem2Ds(self) -> QList[QSSGRenderItem2D]:
+    """
+    Reads Qt's data member 'QSSGLayerRenderData::RenderableItem2DEntries
+    QSSGLayerRenderData::renderedItem2Ds' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member RenderableItem2DEntries
+    #      QSSGLayerRenderData::renderedItem2Ds
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData15renderedItem2Ds',
+    )
+    from . import QSSGRenderItem2D
+    return QList[QSSGRenderItem2D]._cuteInside(address, self)
+
+  @layerPrepResult.GET
+  def _getLayerPrepResult(self) -> QSSGLayerRenderPreparationResult:
+    """
+    Reads Qt's data member 'QSSGLayerRenderPreparationResult
+    QSSGLayerRenderData::layerPrepResult' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGLayerRenderPreparationResult
+    #      QSSGLayerRenderData::layerPrepResult
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData15layerPrepResult',
+    )
+    from . import QSSGLayerRenderPreparationResult
+    return QSSGLayerRenderPreparationResult._cuteInside(address, self)
+
+  @modelContexts.GET
+  def _getModelContexts(self) -> QList[QSSGModelContext]:
+    """
+    Reads Qt's data member 'QSSGLayerRenderData::TModelContextPtrList
+    QSSGLayerRenderData::modelContexts' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member TModelContextPtrList
+    #      QSSGLayerRenderData::modelContexts
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData13modelContexts',
+    )
+    from . import QSSGModelContext
+    return QList[QSSGModelContext]._cuteInside(address, self)
+
+  @nonExplicitCameraWithLayerMaskWarningShown.GET
+  def _getNonExplicitCameraWithLayerMaskWarningShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::nonExplicitCameraWithLayerMaskWarningShown'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::nonExplicitCameraWithLayerMaskWarningShown
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData42nonExplicitCameraWithLayerMaskWa'
+        'rningShown',
+    )
+
+  @tooManyLightsWarningShown.GET
+  def _getTooManyLightsWarningShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::tooManyLightsWarningShown'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::tooManyLightsWarningShown
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData25tooManyLightsWarningShown',
+    )
+
+  @tooManyDirectionalLightsWarningShown.GET
+  def _getTooManyDirectionalLightsWarningShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::tooManyDirectionalLightsWarningShown'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::tooManyDirectionalLightsWarningShown
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData36tooManyDirectionalLightsWarningS'
+        'hown',
+    )
+
+  @oitWarningUnsupportedShown.GET
+  def _getOitWarningUnsupportedShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::oitWarningUnsupportedShown'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::oitWarningUnsupportedShown
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData26oitWarningUnsupportedShown',
+    )
+
+  @oitWarningInvalidBlendModeShown.GET
+  def _getOitWarningInvalidBlendModeShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::oitWarningInvalidBlendModeShown'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::oitWarningInvalidBlendModeShown
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData31oitWarningInvalidBlendModeShown',
+    )
+
+  @orderIndependentTransparencyEnabled.GET
+  def _getOrderIndependentTransparencyEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::orderIndependentTransparencyEnabled'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::orderIndependentTransparencyEnabled
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData35orderIndependentTransparencyEnab'
+        'led',
+    )
+
+  @disableMainPasses.GET
+  def _getDisableMainPasses(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGLayerRenderData::disableMainPasses'.
+    """
+    #  reads the data member bool QSSGLayerRenderData::disableMainPasses
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData17disableMainPasses',
+    )
+
+  @skyMaterialTexture.GET
+  def _getSkyMaterialTexture(self) -> QSSGRenderImageTexture:
+    """
+    Reads Qt's data member 'QSSGRenderImageTexture
+    QSSGLayerRenderData::skyMaterialTexture' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderImageTexture
+    #      QSSGLayerRenderData::skyMaterialTexture
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData18skyMaterialTexture',
+    )
+    from . import QSSGRenderImageTexture
+    return QSSGRenderImageTexture._cuteInside(address, self)
+
+  @generatedShaderString.GET
+  def _getGeneratedShaderString(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGLayerRenderData::generatedShaderString' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGLayerRenderData::generatedShaderString
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData21generatedShaderString',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @defaultMaterialShaderKeyProperties.GET
+  def _getDefaultMaterialShaderKeyProperties(
+      self,
+  ) -> QSSGShaderDefaultMaterialKeyProperties:
+    """
+    Reads Qt's data member 'QSSGShaderDefaultMaterialKeyProperties
+    QSSGLayerRenderData::defaultMaterialShaderKeyProperties' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGLayerRenderData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSSGShaderDefaultMaterialKeyProperties
+    #      QSSGLayerRenderData::defaultMaterialShaderKeyProperties
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData34defaultMaterialShaderKeyProperti'
+        'es',
+    )
+    from . import QSSGShaderDefaultMaterialKeyProperties
+    return QSSGShaderDefaultMaterialKeyProperties._cuteInside(address, self)
+
+  @particleMaterialShaderKeyProperties.GET
+  def _getParticleMaterialShaderKeyProperties(
+      self,
+  ) -> QSSGShaderParticleMaterialKeyProperties:
+    """
+    Reads Qt's data member 'QSSGShaderParticleMaterialKeyProperties
+    QSSGLayerRenderData::particleMaterialShaderKeyProperties' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGLayerRenderData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSSGShaderParticleMaterialKeyProperties
+    #      QSSGLayerRenderData::particleMaterialShaderKeyProperties
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData35particleMaterialShaderKeyPropert'
+        'ies',
+    )
+    from . import QSSGShaderParticleMaterialKeyProperties
+    return QSSGShaderParticleMaterialKeyProperties._cuteInside(address, self)
+
+  @frameData.GET
+  def _getFrameData(self) -> QSSGFrameData:
+    """
+    Reads Qt's data member 'QSSGFrameData QSSGLayerRenderData::frameData' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGFrameData QSSGLayerRenderData::frameData
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData9frameData',
+    )
+    from . import QSSGFrameData
+    return QSSGFrameData._cuteInside(address, self)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState
+    QSSGLayerRenderData::ps' in place: what it gives stands for the member
+    itself, and a change made through it changes this QSSGLayerRenderData. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState
+    #      QSSGLayerRenderData::ps
+    address = self.uglySide.call('ritual_get_19QSSGLayerRenderData2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @features.GET
+  def _getFeatures(self) -> QSSGShaderFeatures:
+    """
+    Reads Qt's data member 'QSSGShaderFeatures QSSGLayerRenderData::features'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGLayerRenderData. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGShaderFeatures QSSGLayerRenderData::features
+    address = self.uglySide.call('ritual_get_19QSSGLayerRenderData8features')
+    from . import QSSGShaderFeatures
+    return QSSGShaderFeatures._cuteInside(address, self)
+
+  @version.GET
+  def _getVersion(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderNodeVersionType
+    QSSGLayerRenderData::version'.
+    """
+    #  reads the data member QSSGRenderNodeVersionType
+    #      QSSGLayerRenderData::version
+    return self.uglySide.call('ritual_get_19QSSGLayerRenderData7version')
+
+  @stateGeneration.GET
+  def _getStateGeneration(self) -> int:
+    """
+    Reads Qt's data member 'QSSGRenderNodeVersionType
+    QSSGLayerRenderData::stateGeneration'.
+    """
+    #  reads the data member QSSGRenderNodeVersionType
+    #      QSSGLayerRenderData::stateGeneration
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData15stateGeneration',
+    )
+
+  @particlesEnabled.GET
+  def _getParticlesEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGLayerRenderData::particlesEnabled'.
+    """
+    #  reads the data member bool QSSGLayerRenderData::particlesEnabled
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16particlesEnabled',
+    )
+
+  @hasDepthWriteObjects.GET
+  def _getHasDepthWriteObjects(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGLayerRenderData::hasDepthWriteObjects'.
+    """
+    #  reads the data member bool QSSGLayerRenderData::hasDepthWriteObjects
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData20hasDepthWriteObjects',
+    )
+
+  @zPrePassActive.GET
+  def _getZPrePassActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QSSGLayerRenderData::zPrePassActive'.
+    """
+    #  reads the data member bool QSSGLayerRenderData::zPrePassActive
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData14zPrePassActive',
+    )
+
+  @renderablesModifiedByExtension.GET
+  def _getRenderablesModifiedByExtension(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGLayerRenderData::renderablesModifiedByExtension'.
+    """
+    #  reads the data member bool
+    #      QSSGLayerRenderData::renderablesModifiedByExtension
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData30renderablesModifiedByExtension',
+    )
+
+  @depthPrepassObjectsState.GET
+  def _getDepthPrepassObjectsState(self) -> int:
+    """
+    Reads Qt's data member 'QSSGLayerRenderData::DepthPrepassObjectStateT
+    QSSGLayerRenderData::depthPrepassObjectsState'.
+    """
+    #  reads the data member DepthPrepassObjectStateT
+    #      QSSGLayerRenderData::depthPrepassObjectsState
+    return self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData24depthPrepassObjectsState',
+    )
+
+  @oitRenderContext.GET
+  def _getOitRenderContext(self) -> QSSGOITRenderContext:
+    """
+    Reads Qt's data member 'QSSGOITRenderContext
+    QSSGLayerRenderData::oitRenderContext' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGLayerRenderData. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGOITRenderContext
+    #      QSSGLayerRenderData::oitRenderContext
+    address = self.uglySide.call(
+        'ritual_get_19QSSGLayerRenderData16oitRenderContext',
+    )
+    from . import QSSGOITRenderContext
+    return QSSGOITRenderContext._cuteInside(address, self)
 
   def getShaderFeatures(self) -> QSSGShaderFeatures:
     """
@@ -1125,6 +2136,836 @@ class QSSGLayerRenderData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reflectionMapPass.SET
+  def _setReflectionMapPass(self, value: ReflectionMapPass) -> None:
+    """
+    Writes Qt's data member 'ReflectionMapPass
+    QSSGLayerRenderData::reflectionMapPass'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import ReflectionMapPass
+    if not isinstance(value, ReflectionMapPass):
+      raise TypeException('reflectionMapPass', value, ReflectionMapPass)
+    #  writes the data member ReflectionMapPass
+    #      QSSGLayerRenderData::reflectionMapPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData17reflectionMapPass',
+        self._valueOf(value),
+    )
+
+  @zPrePassPass.SET
+  def _setZPrePassPass(self, value: ZPrePassPass) -> None:
+    """
+    Writes Qt's data member 'ZPrePassPass QSSGLayerRenderData::zPrePassPass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import ZPrePassPass
+    if not isinstance(value, ZPrePassPass):
+      raise TypeException('zPrePassPass', value, ZPrePassPass)
+    #  writes the data member ZPrePassPass QSSGLayerRenderData::zPrePassPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData12zPrePassPass',
+        self._valueOf(value),
+    )
+
+  @ssaoMapPass.SET
+  def _setSsaoMapPass(self, value: SSAOMapPass) -> None:
+    """
+    Writes Qt's data member 'SSAOMapPass QSSGLayerRenderData::ssaoMapPass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import SSAOMapPass
+    if not isinstance(value, SSAOMapPass):
+      raise TypeException('ssaoMapPass', value, SSAOMapPass)
+    #  writes the data member SSAOMapPass QSSGLayerRenderData::ssaoMapPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData11ssaoMapPass',
+        self._valueOf(value),
+    )
+
+  @depthMapPass.SET
+  def _setDepthMapPass(self, value: DepthMapPass) -> None:
+    """
+    Writes Qt's data member 'DepthMapPass QSSGLayerRenderData::depthMapPass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import DepthMapPass
+    if not isinstance(value, DepthMapPass):
+      raise TypeException('depthMapPass', value, DepthMapPass)
+    #  writes the data member DepthMapPass QSSGLayerRenderData::depthMapPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData12depthMapPass',
+        self._valueOf(value),
+    )
+
+  @depthMapPassMS.SET
+  def _setDepthMapPassMS(self, value: DepthMapPass) -> None:
+    """
+    Writes Qt's data member 'DepthMapPass
+    QSSGLayerRenderData::depthMapPassMS'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import DepthMapPass
+    if not isinstance(value, DepthMapPass):
+      raise TypeException('depthMapPassMS', value, DepthMapPass)
+    #  writes the data member DepthMapPass
+    #      QSSGLayerRenderData::depthMapPassMS
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData14depthMapPassMS',
+        self._valueOf(value),
+    )
+
+  @skyMaterialPass.SET
+  def _setSkyMaterialPass(self, value: SkyMaterialPass) -> None:
+    """
+    Writes Qt's data member 'SkyMaterialPass
+    QSSGLayerRenderData::skyMaterialPass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import SkyMaterialPass
+    if not isinstance(value, SkyMaterialPass):
+      raise TypeException('skyMaterialPass', value, SkyMaterialPass)
+    #  writes the data member SkyMaterialPass
+    #      QSSGLayerRenderData::skyMaterialPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData15skyMaterialPass',
+        self._valueOf(value),
+    )
+
+  @reflectionPass.SET
+  def _setReflectionPass(self, value: ScreenReflectionPass) -> None:
+    """
+    Writes Qt's data member 'ScreenReflectionPass
+    QSSGLayerRenderData::reflectionPass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import ScreenReflectionPass
+    if not isinstance(value, ScreenReflectionPass):
+      raise TypeException('reflectionPass', value, ScreenReflectionPass)
+    #  writes the data member ScreenReflectionPass
+    #      QSSGLayerRenderData::reflectionPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData14reflectionPass',
+        self._valueOf(value),
+    )
+
+  @item2DPass.SET
+  def _setItem2DPass(self, value: Item2DPass) -> None:
+    """
+    Writes Qt's data member 'Item2DPass QSSGLayerRenderData::item2DPass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import Item2DPass
+    if not isinstance(value, Item2DPass):
+      raise TypeException('item2DPass', value, Item2DPass)
+    #  writes the data member Item2DPass QSSGLayerRenderData::item2DPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData10item2DPass', self._valueOf(value),
+    )
+
+  @skyboxPass.SET
+  def _setSkyboxPass(self, value: SkyboxPass) -> None:
+    """
+    Writes Qt's data member 'SkyboxPass QSSGLayerRenderData::skyboxPass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import SkyboxPass
+    if not isinstance(value, SkyboxPass):
+      raise TypeException('skyboxPass', value, SkyboxPass)
+    #  writes the data member SkyboxPass QSSGLayerRenderData::skyboxPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData10skyboxPass', self._valueOf(value),
+    )
+
+  @skyMaterialBackgroundPass.SET
+  def _setSkyMaterialBackgroundPass(
+      self,
+      value: SkyMaterialBackgroundPass,
+  ) -> None:
+    """
+    Writes Qt's data member 'SkyMaterialBackgroundPass
+    QSSGLayerRenderData::skyMaterialBackgroundPass'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import SkyMaterialBackgroundPass
+    if not isinstance(value, SkyMaterialBackgroundPass):
+      raise TypeException(
+          'skyMaterialBackgroundPass', value, SkyMaterialBackgroundPass)
+    #  writes the data member SkyMaterialBackgroundPass
+    #      QSSGLayerRenderData::skyMaterialBackgroundPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData25skyMaterialBackgroundPass',
+        self._valueOf(value),
+    )
+
+  @skyboxCubeMapPass.SET
+  def _setSkyboxCubeMapPass(self, value: SkyboxCubeMapPass) -> None:
+    """
+    Writes Qt's data member 'SkyboxCubeMapPass
+    QSSGLayerRenderData::skyboxCubeMapPass'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import SkyboxCubeMapPass
+    if not isinstance(value, SkyboxCubeMapPass):
+      raise TypeException('skyboxCubeMapPass', value, SkyboxCubeMapPass)
+    #  writes the data member SkyboxCubeMapPass
+    #      QSSGLayerRenderData::skyboxCubeMapPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData17skyboxCubeMapPass',
+        self._valueOf(value),
+    )
+
+  @opaquePass.SET
+  def _setOpaquePass(self, value: OpaquePass) -> None:
+    """
+    Writes Qt's data member 'OpaquePass QSSGLayerRenderData::opaquePass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import OpaquePass
+    if not isinstance(value, OpaquePass):
+      raise TypeException('opaquePass', value, OpaquePass)
+    #  writes the data member OpaquePass QSSGLayerRenderData::opaquePass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData10opaquePass', self._valueOf(value),
+    )
+
+  @transparentPass.SET
+  def _setTransparentPass(self, value: TransparentPass) -> None:
+    """
+    Writes Qt's data member 'TransparentPass
+    QSSGLayerRenderData::transparentPass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import TransparentPass
+    if not isinstance(value, TransparentPass):
+      raise TypeException('transparentPass', value, TransparentPass)
+    #  writes the data member TransparentPass
+    #      QSSGLayerRenderData::transparentPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData15transparentPass',
+        self._valueOf(value),
+    )
+
+  @oitRenderPass.SET
+  def _setOitRenderPass(self, value: OITRenderPass) -> None:
+    """
+    Writes Qt's data member 'OITRenderPass
+    QSSGLayerRenderData::oitRenderPass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import OITRenderPass
+    if not isinstance(value, OITRenderPass):
+      raise TypeException('oitRenderPass', value, OITRenderPass)
+    #  writes the data member OITRenderPass
+    #      QSSGLayerRenderData::oitRenderPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData13oitRenderPass',
+        self._valueOf(value),
+    )
+
+  @oitCompositePass.SET
+  def _setOitCompositePass(self, value: OITCompositePass) -> None:
+    """
+    Writes Qt's data member 'OITCompositePass
+    QSSGLayerRenderData::oitCompositePass'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import OITCompositePass
+    if not isinstance(value, OITCompositePass):
+      raise TypeException('oitCompositePass', value, OITCompositePass)
+    #  writes the data member OITCompositePass
+    #      QSSGLayerRenderData::oitCompositePass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData16oitCompositePass',
+        self._valueOf(value),
+    )
+
+  @infiniteGridPass.SET
+  def _setInfiniteGridPass(self, value: InfiniteGridPass) -> None:
+    """
+    Writes Qt's data member 'InfiniteGridPass
+    QSSGLayerRenderData::infiniteGridPass'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import InfiniteGridPass
+    if not isinstance(value, InfiniteGridPass):
+      raise TypeException('infiniteGridPass', value, InfiniteGridPass)
+    #  writes the data member InfiniteGridPass
+    #      QSSGLayerRenderData::infiniteGridPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData16infiniteGridPass',
+        self._valueOf(value),
+    )
+
+  @debugDrawPass.SET
+  def _setDebugDrawPass(self, value: DebugDrawPass) -> None:
+    """
+    Writes Qt's data member 'DebugDrawPass
+    QSSGLayerRenderData::debugDrawPass'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import DebugDrawPass
+    if not isinstance(value, DebugDrawPass):
+      raise TypeException('debugDrawPass', value, DebugDrawPass)
+    #  writes the data member DebugDrawPass
+    #      QSSGLayerRenderData::debugDrawPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData13debugDrawPass',
+        self._valueOf(value),
+    )
+
+  @normalPass.SET
+  def _setNormalPass(self, value: NormalPass) -> None:
+    """
+    Writes Qt's data member 'NormalPass QSSGLayerRenderData::normalPass'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import NormalPass
+    if not isinstance(value, NormalPass):
+      raise TypeException('normalPass', value, NormalPass)
+    #  writes the data member NormalPass QSSGLayerRenderData::normalPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData10normalPass', self._valueOf(value),
+    )
+
+  @motionVectorMapPass.SET
+  def _setMotionVectorMapPass(self, value: MotionVectorMapPass) -> None:
+    """
+    Writes Qt's data member 'MotionVectorMapPass
+    QSSGLayerRenderData::motionVectorMapPass'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import MotionVectorMapPass
+    if not isinstance(value, MotionVectorMapPass):
+      raise TypeException('motionVectorMapPass', value, MotionVectorMapPass)
+    #  writes the data member MotionVectorMapPass
+    #      QSSGLayerRenderData::motionVectorMapPass
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData19motionVectorMapPass',
+        self._valueOf(value),
+    )
+
+  @renderer.SET
+  def _setRenderer(self, value: QSSGRenderer) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderer * QSSGLayerRenderData::renderer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderer
+    if not isinstance(value, (QSSGRenderer, NoneType)):
+      raise TypeException('renderer', value, QSSGRenderer, NoneType)
+    #  writes the data member QSSGRenderer * QSSGLayerRenderData::renderer
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData8renderer', self._addressOf(value),
+    )
+
+  @renderableModels.SET
+  def _setRenderableModels(
+      self,
+      value: QList[QSSGRenderableNodeEntry],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderData::RenderableNodeEntries
+    QSSGLayerRenderData::renderableModels'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableNodeEntry
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableNodeEntry](value)
+    if not isinstance(value, QList[QSSGRenderableNodeEntry]):
+      raise TypeException(
+          'renderableModels', value, QList[QSSGRenderableNodeEntry])
+    #  writes the data member RenderableNodeEntries
+    #      QSSGLayerRenderData::renderableModels
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData16renderableModels',
+        self._valueOf(value),
+    )
+
+  @renderableParticles.SET
+  def _setRenderableParticles(
+      self,
+      value: QList[QSSGRenderableNodeEntry],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderData::RenderableNodeEntries
+    QSSGLayerRenderData::renderableParticles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableNodeEntry
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableNodeEntry](value)
+    if not isinstance(value, QList[QSSGRenderableNodeEntry]):
+      raise TypeException(
+          'renderableParticles', value, QList[QSSGRenderableNodeEntry])
+    #  writes the data member RenderableNodeEntries
+    #      QSSGLayerRenderData::renderableParticles
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData19renderableParticles',
+        self._valueOf(value),
+    )
+
+  @bakedLightingModels.SET
+  def _setBakedLightingModels(
+      self,
+      value: QList[QSSGBakedLightingModel],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::bakedLightingModels'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGBakedLightingModel
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGBakedLightingModel](value)
+    if not isinstance(value, QList[QSSGBakedLightingModel]):
+      raise TypeException(
+          'bakedLightingModels', value, QList[QSSGBakedLightingModel])
+    #  writes the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::bakedLightingModels
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData19bakedLightingModels',
+        self._valueOf(value),
+    )
+
+  @renderedBakedLightingModels.SET
+  def _setRenderedBakedLightingModels(
+      self,
+      value: QList[QSSGBakedLightingModel],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGBakedLightingModel>
+    QSSGLayerRenderData::renderedBakedLightingModels'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGBakedLightingModel
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGBakedLightingModel](value)
+    if not isinstance(value, QList[QSSGBakedLightingModel]):
+      raise TypeException(
+          'renderedBakedLightingModels', value, QList[QSSGBakedLightingModel])
+    #  writes the data member QVector<QSSGBakedLightingModel>
+    #      QSSGLayerRenderData::renderedBakedLightingModels
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData27renderedBakedLightingModels',
+        self._valueOf(value),
+    )
+
+  @renderedItem2Ds.SET
+  def _setRenderedItem2Ds(self, value: QList[QSSGRenderItem2D]) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderData::RenderableItem2DEntries
+    QSSGLayerRenderData::renderedItem2Ds'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRenderItem2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderItem2D](value)
+    if not isinstance(value, QList[QSSGRenderItem2D]):
+      raise TypeException('renderedItem2Ds', value, QList[QSSGRenderItem2D])
+    #  writes the data member RenderableItem2DEntries
+    #      QSSGLayerRenderData::renderedItem2Ds
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData15renderedItem2Ds',
+        self._valueOf(value),
+    )
+
+  @layerPrepResult.SET
+  def _setLayerPrepResult(
+      self,
+      value: QSSGLayerRenderPreparationResult,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderPreparationResult
+    QSSGLayerRenderData::layerPrepResult'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGLayerRenderPreparationResult
+    if not isinstance(value, QSSGLayerRenderPreparationResult):
+      raise TypeException(
+          'layerPrepResult', value, QSSGLayerRenderPreparationResult)
+    #  writes the data member QSSGLayerRenderPreparationResult
+    #      QSSGLayerRenderData::layerPrepResult
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData15layerPrepResult',
+        self._valueOf(value),
+    )
+
+  @modelContexts.SET
+  def _setModelContexts(self, value: QList[QSSGModelContext]) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderData::TModelContextPtrList
+    QSSGLayerRenderData::modelContexts'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGModelContext
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGModelContext](value)
+    if not isinstance(value, QList[QSSGModelContext]):
+      raise TypeException('modelContexts', value, QList[QSSGModelContext])
+    #  writes the data member TModelContextPtrList
+    #      QSSGLayerRenderData::modelContexts
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData13modelContexts',
+        self._valueOf(value),
+    )
+
+  @nonExplicitCameraWithLayerMaskWarningShown.SET
+  def _setNonExplicitCameraWithLayerMaskWarningShown(
+      self,
+      value: bool,
+  ) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::nonExplicitCameraWithLayerMaskWarningShown'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'nonExplicitCameraWithLayerMaskWarningShown', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::nonExplicitCameraWithLayerMaskWarningShown
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData42nonExplicitCameraWithLayerMaskWa'
+        'rningShown',
+        value,
+    )
+
+  @tooManyLightsWarningShown.SET
+  def _setTooManyLightsWarningShown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::tooManyLightsWarningShown'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('tooManyLightsWarningShown', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::tooManyLightsWarningShown
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData25tooManyLightsWarningShown', value,
+    )
+
+  @tooManyDirectionalLightsWarningShown.SET
+  def _setTooManyDirectionalLightsWarningShown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::tooManyDirectionalLightsWarningShown'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException(
+          'tooManyDirectionalLightsWarningShown', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::tooManyDirectionalLightsWarningShown
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData36tooManyDirectionalLightsWarningS'
+        'hown',
+        value,
+    )
+
+  @oitWarningUnsupportedShown.SET
+  def _setOitWarningUnsupportedShown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::oitWarningUnsupportedShown'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('oitWarningUnsupportedShown', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::oitWarningUnsupportedShown
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData26oitWarningUnsupportedShown',
+        value,
+    )
+
+  @oitWarningInvalidBlendModeShown.SET
+  def _setOitWarningInvalidBlendModeShown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::oitWarningInvalidBlendModeShown'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('oitWarningInvalidBlendModeShown', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::oitWarningInvalidBlendModeShown
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData31oitWarningInvalidBlendModeShown',
+        value,
+    )
+
+  @orderIndependentTransparencyEnabled.SET
+  def _setOrderIndependentTransparencyEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::orderIndependentTransparencyEnabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('orderIndependentTransparencyEnabled', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::orderIndependentTransparencyEnabled
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData35orderIndependentTransparencyEnab'
+        'led',
+        value,
+    )
+
+  @disableMainPasses.SET
+  def _setDisableMainPasses(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGLayerRenderData::disableMainPasses'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('disableMainPasses', value, bool)
+    #  writes the data member bool QSSGLayerRenderData::disableMainPasses
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData17disableMainPasses', value,
+    )
+
+  @skyMaterialTexture.SET
+  def _setSkyMaterialTexture(self, value: QSSGRenderImageTexture) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderImageTexture
+    QSSGLayerRenderData::skyMaterialTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderImageTexture
+    if not isinstance(value, QSSGRenderImageTexture):
+      raise TypeException(
+          'skyMaterialTexture', value, QSSGRenderImageTexture)
+    #  writes the data member QSSGRenderImageTexture
+    #      QSSGLayerRenderData::skyMaterialTexture
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData18skyMaterialTexture',
+        self._valueOf(value),
+    )
+
+  @generatedShaderString.SET
+  def _setGeneratedShaderString(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGLayerRenderData::generatedShaderString'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('generatedShaderString', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGLayerRenderData::generatedShaderString
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData21generatedShaderString',
+        self._valueOf(value),
+    )
+
+  @defaultMaterialShaderKeyProperties.SET
+  def _setDefaultMaterialShaderKeyProperties(
+      self,
+      value: QSSGShaderDefaultMaterialKeyProperties,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderDefaultMaterialKeyProperties
+    QSSGLayerRenderData::defaultMaterialShaderKeyProperties'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGShaderDefaultMaterialKeyProperties
+    if not isinstance(value, QSSGShaderDefaultMaterialKeyProperties):
+      raise TypeException(
+          'defaultMaterialShaderKeyProperties', value, QSSGShaderDefaultMaterialKeyProperties)
+    #  writes the data member QSSGShaderDefaultMaterialKeyProperties
+    #      QSSGLayerRenderData::defaultMaterialShaderKeyProperties
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData34defaultMaterialShaderKeyProperti'
+        'es',
+        self._valueOf(value),
+    )
+
+  @particleMaterialShaderKeyProperties.SET
+  def _setParticleMaterialShaderKeyProperties(
+      self,
+      value: QSSGShaderParticleMaterialKeyProperties,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderParticleMaterialKeyProperties
+    QSSGLayerRenderData::particleMaterialShaderKeyProperties'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGShaderParticleMaterialKeyProperties
+    if not isinstance(value, QSSGShaderParticleMaterialKeyProperties):
+      raise TypeException(
+          'particleMaterialShaderKeyProperties', value, QSSGShaderParticleMaterialKeyProperties)
+    #  writes the data member QSSGShaderParticleMaterialKeyProperties
+    #      QSSGLayerRenderData::particleMaterialShaderKeyProperties
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData35particleMaterialShaderKeyPropert'
+        'ies',
+        self._valueOf(value),
+    )
+
+  @frameData.SET
+  def _setFrameData(self, value: QSSGFrameData) -> None:
+    """
+    Writes Qt's data member 'QSSGFrameData QSSGLayerRenderData::frameData'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGFrameData
+    if not isinstance(value, QSSGFrameData):
+      raise TypeException('frameData', value, QSSGFrameData)
+    #  writes the data member QSSGFrameData QSSGLayerRenderData::frameData
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData9frameData', self._valueOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState
+    QSSGLayerRenderData::ps'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState
+    #      QSSGLayerRenderData::ps
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData2ps', self._valueOf(value),
+    )
+
+  @features.SET
+  def _setFeatures(self, value: QSSGShaderFeatures) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderFeatures
+    QSSGLayerRenderData::features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGShaderFeatures
+    if not isinstance(value, QSSGShaderFeatures):
+      raise TypeException('features', value, QSSGShaderFeatures)
+    #  writes the data member QSSGShaderFeatures
+    #      QSSGLayerRenderData::features
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData8features', self._valueOf(value),
+    )
+
+  @version.SET
+  def _setVersion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNodeVersionType
+    QSSGLayerRenderData::version'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('version', value, int)
+    #  writes the data member QSSGRenderNodeVersionType
+    #      QSSGLayerRenderData::version
+    self.uglySide.call('ritual_set_19QSSGLayerRenderData7version', value)
+
+  @stateGeneration.SET
+  def _setStateGeneration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderNodeVersionType
+    QSSGLayerRenderData::stateGeneration'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stateGeneration', value, int)
+    #  writes the data member QSSGRenderNodeVersionType
+    #      QSSGLayerRenderData::stateGeneration
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData15stateGeneration', value,
+    )
+
+  @particlesEnabled.SET
+  def _setParticlesEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGLayerRenderData::particlesEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('particlesEnabled', value, bool)
+    #  writes the data member bool QSSGLayerRenderData::particlesEnabled
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData16particlesEnabled', value,
+    )
+
+  @hasDepthWriteObjects.SET
+  def _setHasDepthWriteObjects(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGLayerRenderData::hasDepthWriteObjects'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasDepthWriteObjects', value, bool)
+    #  writes the data member bool QSSGLayerRenderData::hasDepthWriteObjects
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData20hasDepthWriteObjects', value,
+    )
+
+  @zPrePassActive.SET
+  def _setZPrePassActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QSSGLayerRenderData::zPrePassActive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('zPrePassActive', value, bool)
+    #  writes the data member bool QSSGLayerRenderData::zPrePassActive
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData14zPrePassActive', value,
+    )
+
+  @renderablesModifiedByExtension.SET
+  def _setRenderablesModifiedByExtension(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGLayerRenderData::renderablesModifiedByExtension'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('renderablesModifiedByExtension', value, bool)
+    #  writes the data member bool
+    #      QSSGLayerRenderData::renderablesModifiedByExtension
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData30renderablesModifiedByExtension',
+        value,
+    )
+
+  @depthPrepassObjectsState.SET
+  def _setDepthPrepassObjectsState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QSSGLayerRenderData::DepthPrepassObjectStateT
+    QSSGLayerRenderData::depthPrepassObjectsState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('depthPrepassObjectsState', value, int)
+    #  writes the data member DepthPrepassObjectStateT
+    #      QSSGLayerRenderData::depthPrepassObjectsState
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData24depthPrepassObjectsState', value,
+    )
+
+  @oitRenderContext.SET
+  def _setOitRenderContext(self, value: QSSGOITRenderContext) -> None:
+    """
+    Writes Qt's data member 'QSSGOITRenderContext
+    QSSGLayerRenderData::oitRenderContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGOITRenderContext
+    if not isinstance(value, QSSGOITRenderContext):
+      raise TypeException('oitRenderContext', value, QSSGOITRenderContext)
+    #  writes the data member QSSGOITRenderContext
+    #      QSSGLayerRenderData::oitRenderContext
+    self.uglySide.call(
+        'ritual_set_19QSSGLayerRenderData16oitRenderContext',
+        self._valueOf(value),
+    )
 
   @overload(QSSGModelContext, QRhiTexture)
   @overload(QSSGModelContext, NoneType)

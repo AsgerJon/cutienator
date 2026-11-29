@@ -12,6 +12,30 @@
     "ritual_ZN26QAbstractHttpServerPrivateC1Ev": ["address"],
     "ritual_ZN26QAbstractHttpServerPrivate21restartHeartbeatTimerEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QAbstractHttpServerPrivate15h2Configuration": [
+      "address", "address"
+    ],
+    "ritual_set_26QAbstractHttpServerPrivate15h2Configuration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QAbstractHttpServerPrivate13configuration": [
+      "address", "address"
+    ],
+    "ritual_set_26QAbstractHttpServerPrivate13configuration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QAbstractHttpServerPrivate13requestFilter": [
+      "address", "address"
+    ],
+    "ritual_set_26QAbstractHttpServerPrivate13requestFilter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QAbstractHttpServerPrivate16totalConnections": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_26QAbstractHttpServerPrivate16totalConnections": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

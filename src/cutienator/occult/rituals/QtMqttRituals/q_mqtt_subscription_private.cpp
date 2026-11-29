@@ -55,3 +55,154 @@ void ritual_ZN24QMqttSubscriptionPrivateD1Ev(
     QMqttSubscriptionPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtMqtt/qmqtttopicfilter.h>
+#include <QtCore/qstring.h>
+#include <QtMqtt/qmqtttype.h>
+
+//  reads the data member QMqttClient * QMqttSubscriptionPrivate::m_client
+extern "C" Q_DECL_EXPORT
+QMqttClient *ritual_get_24QMqttSubscriptionPrivate8m_client(
+    QMqttSubscriptionPrivate *self) {
+  return self->m_client;
+}
+
+//  writes the data member QMqttClient * QMqttSubscriptionPrivate::m_client
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate8m_client(
+    QMqttSubscriptionPrivate *self,
+    QMqttClient *value) {
+  self->m_client = value;
+}
+
+//  reads the data member QMqttTopicFilter QMqttSubscriptionPrivate::m_topic
+extern "C" Q_DECL_EXPORT
+QMqttTopicFilter *ritual_get_24QMqttSubscriptionPrivate7m_topic(
+    QMqttSubscriptionPrivate *self) {
+  return &self->m_topic;
+}
+
+//  writes the data member QMqttTopicFilter QMqttSubscriptionPrivate::m_topic
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate7m_topic(
+    QMqttSubscriptionPrivate *self,
+    const QMqttTopicFilter *value) {
+  self->m_topic = *value;
+}
+
+//  reads the data member QString QMqttSubscriptionPrivate::m_reasonString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QMqttSubscriptionPrivate14m_reasonString(
+    QMqttSubscriptionPrivate *self) {
+  return new QString(self->m_reasonString);
+}
+
+//  writes the data member QString QMqttSubscriptionPrivate::m_reasonString
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate14m_reasonString(
+    QMqttSubscriptionPrivate *self,
+    const QString *value) {
+  self->m_reasonString = *value;
+}
+
+//  reads the data member QMqttUserProperties
+//      QMqttSubscriptionPrivate::m_userProperties
+extern "C" Q_DECL_EXPORT
+QMqttUserProperties *ritual_get_24QMqttSubscriptionPrivate16m_userProperties(
+    QMqttSubscriptionPrivate *self) {
+  return &self->m_userProperties;
+}
+
+//  writes the data member QMqttUserProperties
+//      QMqttSubscriptionPrivate::m_userProperties
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate16m_userProperties(
+    QMqttSubscriptionPrivate *self,
+    const QMqttUserProperties *value) {
+  self->m_userProperties = *value;
+}
+
+//  reads the data member QString
+//      QMqttSubscriptionPrivate::m_sharedSubscriptionName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QMqttSubscriptionPrivate24m_sharedSubscriptionName(
+    QMqttSubscriptionPrivate *self) {
+  return new QString(self->m_sharedSubscriptionName);
+}
+
+//  writes the data member QString
+//      QMqttSubscriptionPrivate::m_sharedSubscriptionName
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate24m_sharedSubscriptionName(
+    QMqttSubscriptionPrivate *self,
+    const QString *value) {
+  self->m_sharedSubscriptionName = *value;
+}
+
+//  reads the data member QMqttSubscription::SubscriptionState
+//      QMqttSubscriptionPrivate::m_state
+extern "C" Q_DECL_EXPORT
+QMqttSubscription::SubscriptionState ritual_get_24QMqttSubscriptionPrivate7m_state(
+    QMqttSubscriptionPrivate *self) {
+  return self->m_state;
+}
+
+//  writes the data member QMqttSubscription::SubscriptionState
+//      QMqttSubscriptionPrivate::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate7m_state(
+    QMqttSubscriptionPrivate *self,
+    QMqttSubscription::SubscriptionState value) {
+  self->m_state = value;
+}
+
+//  reads the data member QMqtt::ReasonCode
+//      QMqttSubscriptionPrivate::m_reasonCode
+extern "C" Q_DECL_EXPORT
+QMqtt::ReasonCode ritual_get_24QMqttSubscriptionPrivate12m_reasonCode(
+    QMqttSubscriptionPrivate *self) {
+  return self->m_reasonCode;
+}
+
+//  writes the data member QMqtt::ReasonCode
+//      QMqttSubscriptionPrivate::m_reasonCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate12m_reasonCode(
+    QMqttSubscriptionPrivate *self,
+    QMqtt::ReasonCode value) {
+  self->m_reasonCode = value;
+}
+
+//  reads the data member quint8 QMqttSubscriptionPrivate::m_qos
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_24QMqttSubscriptionPrivate5m_qos(
+    QMqttSubscriptionPrivate *self) {
+  return self->m_qos;
+}
+
+//  writes the data member quint8 QMqttSubscriptionPrivate::m_qos
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate5m_qos(
+    QMqttSubscriptionPrivate *self,
+    quint8 value) {
+  self->m_qos = value;
+}
+
+//  reads the data member bool QMqttSubscriptionPrivate::m_shared
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QMqttSubscriptionPrivate8m_shared(
+    QMqttSubscriptionPrivate *self) {
+  return self->m_shared;
+}
+
+//  writes the data member bool QMqttSubscriptionPrivate::m_shared
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMqttSubscriptionPrivate8m_shared(
+    QMqttSubscriptionPrivate *self,
+    bool value) {
+  self->m_shared = value;
+}

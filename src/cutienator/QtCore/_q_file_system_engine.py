@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -49,8 +50,7 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QFileSystemEngine that has a ritual and that Python
   can call so far, 8 names in all: 'getJunctionTarget', 'resolveUserName',
   'resolveGroupName', 'bundleName', 'cloneFile', 'id', 'setPermissions',
-  'slowCanonicalized'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'slowCanonicalized'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +64,7 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  32 of the 42 functions Qt declares: 25 cannot be called and cannot be
+  32 of the 44 functions Qt declares: 25 cannot be called and cannot be
   called through the meta-object and cannot be copied; 4 leans on
   'QFileSystemEngine; 1 Qt's library has no name for it, and its code in Qt's
   source does not compile apart from its file; 1 leans on
@@ -383,9 +383,57 @@ class QFileSystemEngine(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFileSystemEngine:
+    """
+    Gives a new QFileSystemEngine made by Qt's copy constructor: a C++
+    QFileSystemEngine of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFileSystemEngine(self)
+
+  def __deepcopy__(self, memo: dict) -> QFileSystemEngine:
+    """As '__copy__': C++ copies a QFileSystemEngine whole."""
+    return QFileSystemEngine(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QFileSystemEngine::QFileSystemEngine()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemengine.html#QFileSystemEngine
+    """
+    #  QFileSystemEngine::QFileSystemEngine()
+    self._noteCreation(QFileSystemEngine, lambda: Rituals.call(
+        'ritual_ZN17QFileSystemEngineC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QFileSystemEngine) -> None:
+    """
+    Notes what was given, for Qt's
+    'QFileSystemEngine::QFileSystemEngine(const QFileSystemEngine &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qfilesystemengine.html#QFileSystemEngine
+
+    Parameters
+    ----------
+
+    other : QFileSystemEngine
+      Passed on as a value: Qt reads the C++ QFileSystemEngine, which stays
+      Python's own.
+    """
+    #  QFileSystemEngine::QFileSystemEngine(const QFileSystemEngine &other)
+    self._noteCreation(QFileSystemEngine, lambda: Rituals.call(
+        'ritual_ZN17QFileSystemEngineC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

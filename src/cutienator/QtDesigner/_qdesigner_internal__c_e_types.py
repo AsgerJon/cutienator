@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,8 +46,8 @@ class CETypes(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's qdesigner_internal::CETypes yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's qdesigner_internal::CETypes yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,7 +104,10 @@ class CETypes(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's qdesigner_internal::CETypes::EndPoint that has a
     ritual and that Python can call so far, 3 names in all: 'isNull',
-    '__eq__', '__ne__'. It can be made from Python, in 1 way; see '__init__'.
+    '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
+    '__init__'. The data members of Qt's
+    qdesigner_internal::CETypes::EndPoint that Python can read are
+    attributes, 2 in all: 'con', 'type'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -163,12 +168,45 @@ class CETypes(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's qdesigner_internal::CETypes::EndPoint, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    con = Field()
+    type = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @con.GET
+    def _getCon(self) -> Optional[qdesigner_internal.Connection]:
+      """
+      Reads Qt's data member 'qdesigner_internal::Connection *
+      qdesigner_internal::CETypes::EndPoint::con'.
+      """
+      #  reads the data member Connection *
+      #      qdesigner_internal::CETypes::EndPoint::con
+      address = self.uglySide.call(
+          'ritual_get_18qdesigner_internal7CETypes8EndPoint3con',
+      )
+      return qdesigner_internal.Connection._cuteAt(address)
+
+    @type.GET
+    def _getType(self) -> Type:
+      """
+      Reads Qt's data member 'qdesigner_internal::CETypes::EndPoint::Type
+      qdesigner_internal::CETypes::EndPoint::type'.
+      """
+      #  reads the data member Type
+      #      qdesigner_internal::CETypes::EndPoint::type
+      return CETypes.EndPoint.Type(self.uglySide.call(
+          'ritual_get_18qdesigner_internal7CETypes8EndPoint4type',
+      ))
 
     def isNull(self) -> bool:
       """
@@ -187,6 +225,39 @@ class CETypes(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @con.SET
+    def _setCon(self, value: qdesigner_internal.Connection) -> None:
+      """
+      Writes Qt's data member 'qdesigner_internal::Connection *
+      qdesigner_internal::CETypes::EndPoint::con'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (qdesigner_internal.Connection, NoneType)):
+        raise TypeException(
+            'con', value, qdesigner_internal.Connection, NoneType)
+      #  writes the data member Connection *
+      #      qdesigner_internal::CETypes::EndPoint::con
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal7CETypes8EndPoint3con',
+          self._addressOf(value),
+      )
+
+    @type.SET
+    def _setType(self, value: Type) -> None:
+      """
+      Writes Qt's data member 'qdesigner_internal::CETypes::EndPoint::Type
+      qdesigner_internal::CETypes::EndPoint::type'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, CETypes.EndPoint.Type):
+        raise TypeException('type', value, CETypes.EndPoint.Type)
+      #  writes the data member Type
+      #      qdesigner_internal::CETypes::EndPoint::type
+      self.uglySide.call(
+          'ritual_set_18qdesigner_internal7CETypes8EndPoint4type',
+          value.value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +265,18 @@ class CETypes(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> EndPoint:
+      """
+      Gives a new qdesigner_internal::CETypes::EndPoint made by Qt's copy
+      constructor: a C++ qdesigner_internal::CETypes::EndPoint of its own,
+      which Python owns, holding what this one holds.
+      """
+      return CETypes.EndPoint(self)
+
+    def __deepcopy__(self, memo: dict) -> EndPoint:
+      """As '__copy__': C++ copies a qdesigner_internal::CETypes::EndPoint whole."""
+      return CETypes.EndPoint(self)
 
     @overload(THIS)
     def __eq__(self, other: CETypes.EndPoint) -> bool:
@@ -302,6 +385,31 @@ class CETypes(CuteMixin, metaclass=MetaCute):
           self._addressOf(_con), _type.value,
       ))
 
+    @overload(THIS)
+    def __init__(self, other: CETypes.EndPoint) -> None:
+      """
+      Notes what was given, for Qt's
+      'qdesigner_internal::CETypes::EndPoint::EndPoint(const
+      qdesigner_internal::CETypes::EndPoint &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdesigner_internal-cetypes-endpoint.html
+
+      Parameters
+      ----------
+
+      other : CETypes.EndPoint
+        Passed on as a value: Qt reads the C++
+        qdesigner_internal::CETypes::EndPoint, which stays Python's own.
+      """
+      #  qdesigner_internal::CETypes::EndPoint::EndPoint(const
+      #      qdesigner_internal::CETypes::EndPoint &other)
+      self._noteCreation(CETypes.EndPoint, lambda: Rituals.call(
+          'ritual_ZN18qdesigner_internal7CETypes8EndPointC1ERKS1_',
+          self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,9 +471,59 @@ class CETypes(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> CETypes:
+    """
+    Gives a new qdesigner_internal::CETypes made by Qt's copy constructor: a
+    C++ qdesigner_internal::CETypes of its own, which Python owns, holding
+    what this one holds.
+    """
+    return CETypes(self)
+
+  def __deepcopy__(self, memo: dict) -> CETypes:
+    """As '__copy__': C++ copies a qdesigner_internal::CETypes whole."""
+    return CETypes(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'qdesigner_internal::CETypes::CETypes()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-cetypes.html#CETypes
+    """
+    #  qdesigner_internal::CETypes::CETypes()
+    self._noteCreation(CETypes, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal7CETypesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: CETypes) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::CETypes::CETypes(const qdesigner_internal::CETypes
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-cetypes.html#CETypes
+
+    Parameters
+    ----------
+
+    other : CETypes
+      Passed on as a value: Qt reads the C++ qdesigner_internal::CETypes,
+      which stays Python's own.
+    """
+    #  qdesigner_internal::CETypes::CETypes(const qdesigner_internal::CETypes
+    #      &other)
+    self._noteCreation(CETypes, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal7CETypesC1ERKS0_',
+        self._valueOf(other, 'qdesigner_internal::CETypes'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

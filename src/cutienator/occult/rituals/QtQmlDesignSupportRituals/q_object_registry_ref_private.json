@@ -33,6 +33,10 @@
     ],
     "ritual_own_ZN25QObjectRegistryRefPrivate20handleInitialObjectsEv": [
       "nothing", "address"
+    ],
+    "ritual_get_25QObjectRegistryRefPrivate8m_object": ["address", "address"],
+    "ritual_set_25QObjectRegistryRefPrivate8m_object": [
+      "nothing", "address", "address"
     ]
   }
 }

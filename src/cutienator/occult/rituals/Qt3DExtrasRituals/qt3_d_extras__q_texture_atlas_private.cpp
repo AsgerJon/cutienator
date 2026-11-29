@@ -139,3 +139,56 @@ bool ritual_take_Qt3DExtras_QTextureAtlasPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_QTextureAtlasPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QTextureAtlas::TextureId
+//      Qt3DExtras::QTextureAtlasPrivate::m_currId
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QTextureAtlas::TextureId ritual_get_10Qt3DExtras20QTextureAtlasPrivate8m_currId(
+    Qt3DExtras::QTextureAtlasPrivate *self) {
+  return self->m_currId;
+}
+
+//  writes the data member QTextureAtlas::TextureId
+//      Qt3DExtras::QTextureAtlasPrivate::m_currId
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QTextureAtlasPrivate8m_currId(
+    Qt3DExtras::QTextureAtlasPrivate *self,
+    Qt3DExtras::QTextureAtlas::TextureId value) {
+  self->m_currId = value;
+}
+
+//  reads the data member int Qt3DExtras::QTextureAtlasPrivate::m_currGen
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DExtras20QTextureAtlasPrivate9m_currGen(
+    Qt3DExtras::QTextureAtlasPrivate *self) {
+  return self->m_currGen;
+}
+
+//  writes the data member int Qt3DExtras::QTextureAtlasPrivate::m_currGen
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QTextureAtlasPrivate9m_currGen(
+    Qt3DExtras::QTextureAtlasPrivate *self,
+    int value) {
+  self->m_currGen = value;
+}
+
+//  reads the data member QOpenGLTexture::PixelFormat
+//      Qt3DExtras::QTextureAtlasPrivate::m_pixelFormat
+extern "C" Q_DECL_EXPORT
+QOpenGLTexture::PixelFormat ritual_get_10Qt3DExtras20QTextureAtlasPrivate13m_pixelFormat(
+    Qt3DExtras::QTextureAtlasPrivate *self) {
+  return self->m_pixelFormat;
+}
+
+//  writes the data member QOpenGLTexture::PixelFormat
+//      Qt3DExtras::QTextureAtlasPrivate::m_pixelFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras20QTextureAtlasPrivate13m_pixelFormat(
+    Qt3DExtras::QTextureAtlasPrivate *self,
+    QOpenGLTexture::PixelFormat value) {
+  self->m_pixelFormat = value;
+}

@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -32,6 +34,10 @@ else:
   #  see 'WAIT'.
   QJsonObject = WAIT['QJsonObject']
   QLottieRenderer = WAIT['QLottieRenderer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QLottieShapeLayer(QLottieLayer):
@@ -51,7 +57,9 @@ class QLottieShapeLayer(QLottieLayer):
 
   Every function of Qt's QLottieShapeLayer that has a ritual and that Python
   can call so far, 4 names in all: 'clone', 'updateProperties', 'render',
-  'parse'. It can be made from Python, in 2 ways; see '__init__'.
+  'parse'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QLottieShapeLayer that Python can read are attributes, 1 in
+  all: 'm_appliedTrim'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +103,32 @@ class QLottieShapeLayer(QLottieLayer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieShapeLayer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_appliedTrim = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_appliedTrim.GET
+  def _getM_appliedTrim(self) -> Optional[QLottieTrimPath]:
+    """
+    Reads Qt's data member 'QLottieTrimPath *
+    QLottieShapeLayer::m_appliedTrim'.
+    """
+    #  reads the data member QLottieTrimPath *
+    #      QLottieShapeLayer::m_appliedTrim
+    address = self.uglySide.call(
+        'ritual_get_17QLottieShapeLayer13m_appliedTrim',
+    )
+    from . import QLottieTrimPath
+    return QLottieTrimPath._cuteAt(address)
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -126,6 +154,23 @@ class QLottieShapeLayer(QLottieLayer):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_appliedTrim.SET
+  def _setM_appliedTrim(self, value: QLottieTrimPath) -> None:
+    """
+    Writes Qt's data member 'QLottieTrimPath *
+    QLottieShapeLayer::m_appliedTrim'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLottieTrimPath
+    if not isinstance(value, (QLottieTrimPath, NoneType)):
+      raise TypeException('m_appliedTrim', value, QLottieTrimPath, NoneType)
+    #  writes the data member QLottieTrimPath *
+    #      QLottieShapeLayer::m_appliedTrim
+    self.uglySide.call(
+        'ritual_set_17QLottieShapeLayer13m_appliedTrim',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +178,18 @@ class QLottieShapeLayer(QLottieLayer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieShapeLayer:
+    """
+    Gives a new QLottieShapeLayer made by Qt's copy constructor: a C++
+    QLottieShapeLayer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLottieShapeLayer(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieShapeLayer:
+    """As '__copy__': C++ copies a QLottieShapeLayer whole."""
+    return QLottieShapeLayer(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList, QMetaObject
 from . import QAbstractItemViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +57,11 @@ class QColumnViewPrivate(QAbstractItemViewPrivate):
   can call so far, 9 names in all: 'q_func', 'updateScrollbars',
   'disconnectView', 'doLayout', 'setPreviewWidget', 'createPreviewColumn',
   'gripMoved', 'clicked', 'columnsInserted'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QColumnViewPrivate that Python can read are attributes, 8
+  in all: 'columns', 'columnSizes', 'showResizeGrips', 'showPreviewColumn',
+  'offset', 'animationConnection', 'previewWidget', 'previewColumn'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,6 +116,19 @@ class QColumnViewPrivate(QAbstractItemViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColumnViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  columns = Field()
+  columnSizes = Field()
+  showResizeGrips = Field()
+  showPreviewColumn = Field()
+  offset = Field()
+  animationConnection = Field()
+  previewWidget = Field()
+  previewColumn = Field()
 
   #  Virtual Variables
 
@@ -116,9 +136,226 @@ class QColumnViewPrivate(QAbstractItemViewPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @columns.GET
+  def _getColumns(self) -> QList[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QList<QAbstractItemView *>
+    QColumnViewPrivate::columns' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QColumnViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QAbstractItemView *>
+    #      QColumnViewPrivate::columns
+    address = self.uglySide.call('ritual_get_18QColumnViewPrivate7columns')
+    from . import QAbstractItemView
+    return QList[QAbstractItemView]._cuteInside(address, self)
+
+  @columnSizes.GET
+  def _getColumnSizes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QColumnViewPrivate::columnSizes' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QColumnViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QColumnViewPrivate::columnSizes
+    address = self.uglySide.call(
+        'ritual_get_18QColumnViewPrivate11columnSizes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @showResizeGrips.GET
+  def _getShowResizeGrips(self) -> bool:
+    """
+    Reads Qt's data member 'bool QColumnViewPrivate::showResizeGrips'.
+    """
+    #  reads the data member bool QColumnViewPrivate::showResizeGrips
+    return self.uglySide.call(
+        'ritual_get_18QColumnViewPrivate15showResizeGrips',
+    )
+
+  @showPreviewColumn.GET
+  def _getShowPreviewColumn(self) -> bool:
+    """
+    Reads Qt's data member 'bool QColumnViewPrivate::showPreviewColumn'.
+    """
+    #  reads the data member bool QColumnViewPrivate::showPreviewColumn
+    return self.uglySide.call(
+        'ritual_get_18QColumnViewPrivate17showPreviewColumn',
+    )
+
+  @offset.GET
+  def _getOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QColumnViewPrivate::offset'.
+    """
+    #  reads the data member int QColumnViewPrivate::offset
+    return self.uglySide.call('ritual_get_18QColumnViewPrivate6offset')
+
+  @animationConnection.GET
+  def _getAnimationConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QColumnViewPrivate::animationConnection' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QColumnViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QColumnViewPrivate::animationConnection
+    address = self.uglySide.call(
+        'ritual_get_18QColumnViewPrivate19animationConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @previewWidget.GET
+  def _getPreviewWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QColumnViewPrivate::previewWidget'.
+    """
+    #  reads the data member QWidget * QColumnViewPrivate::previewWidget
+    address = self.uglySide.call(
+        'ritual_get_18QColumnViewPrivate13previewWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @previewColumn.GET
+  def _getPreviewColumn(self) -> Optional[QAbstractItemView]:
+    """
+    Reads Qt's data member 'QAbstractItemView *
+    QColumnViewPrivate::previewColumn'.
+    """
+    #  reads the data member QAbstractItemView *
+    #      QColumnViewPrivate::previewColumn
+    address = self.uglySide.call(
+        'ritual_get_18QColumnViewPrivate13previewColumn',
+    )
+    from . import QAbstractItemView
+    return QAbstractItemView._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @columns.SET
+  def _setColumns(self, value: QList[QAbstractItemView]) -> None:
+    """
+    Writes Qt's data member 'QList<QAbstractItemView *>
+    QColumnViewPrivate::columns'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractItemView
+    if isinstance(value, (list, tuple)):
+      value = QList[QAbstractItemView](value)
+    if not isinstance(value, QList[QAbstractItemView]):
+      raise TypeException('columns', value, QList[QAbstractItemView])
+    #  writes the data member QList<QAbstractItemView *>
+    #      QColumnViewPrivate::columns
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate7columns', self._valueOf(value),
+    )
+
+  @columnSizes.SET
+  def _setColumnSizes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QColumnViewPrivate::columnSizes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('columnSizes', value, QList[int])
+    #  writes the data member QList<int> QColumnViewPrivate::columnSizes
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate11columnSizes', self._valueOf(value),
+    )
+
+  @showResizeGrips.SET
+  def _setShowResizeGrips(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QColumnViewPrivate::showResizeGrips'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showResizeGrips', value, bool)
+    #  writes the data member bool QColumnViewPrivate::showResizeGrips
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate15showResizeGrips', value,
+    )
+
+  @showPreviewColumn.SET
+  def _setShowPreviewColumn(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QColumnViewPrivate::showPreviewColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showPreviewColumn', value, bool)
+    #  writes the data member bool QColumnViewPrivate::showPreviewColumn
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate17showPreviewColumn', value,
+    )
+
+  @offset.SET
+  def _setOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QColumnViewPrivate::offset'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('offset', value, int)
+    #  writes the data member int QColumnViewPrivate::offset
+    self.uglySide.call('ritual_set_18QColumnViewPrivate6offset', value)
+
+  @animationConnection.SET
+  def _setAnimationConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QColumnViewPrivate::animationConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'animationConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QColumnViewPrivate::animationConnection
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate19animationConnection',
+        self._valueOf(value),
+    )
+
+  @previewWidget.SET
+  def _setPreviewWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QColumnViewPrivate::previewWidget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('previewWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget * QColumnViewPrivate::previewWidget
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate13previewWidget',
+        self._addressOf(value),
+    )
+
+  @previewColumn.SET
+  def _setPreviewColumn(self, value: QAbstractItemView) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemView *
+    QColumnViewPrivate::previewColumn'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractItemView
+    if not isinstance(value, (QAbstractItemView, NoneType)):
+      raise TypeException(
+          'previewColumn', value, QAbstractItemView, NoneType)
+    #  writes the data member QAbstractItemView *
+    #      QColumnViewPrivate::previewColumn
+    self.uglySide.call(
+        'ritual_set_18QColumnViewPrivate13previewColumn',
+        self._addressOf(value),
+    )
 
   @overload(QWidget)
   @overload(NoneType)

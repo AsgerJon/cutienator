@@ -20,6 +20,18 @@
     ],
     "ritual_ZN28QGrpcInterceptorChainPrivate5Entry4swapERS0_": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcInterceptorChainPrivate5Entry7storage": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcInterceptorChainPrivate5Entry7storage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QGrpcInterceptorChainPrivate5Entry7deleter": [
+      "address", "address"
+    ],
+    "ritual_set_28QGrpcInterceptorChainPrivate5Entry7deleter": [
+      "nothing", "address", "address"
     ]
   }
 }

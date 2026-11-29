@@ -6,6 +6,145 @@
   "sigils": {
     "ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsC1Ev": ["address"],
+    "ritual_ZN11QQmlPrivate24RegisterTypeAndRevisionsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions13structVersion": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions13structVersion": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions6typeId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions6typeId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions6listId": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions6listId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions10objectSize": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions10objectSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions6create": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions6create": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions8userdata": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions8userdata": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions15createValueType": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions15createValueType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions3uri": [
+      "chars", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions3uri": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions7version": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions10metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions10metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions19classInfoMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions19classInfoMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions26attachedPropertiesFunction": [
+      "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions28attachedPropertiesMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions28attachedPropertiesMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions16parserStatusCast": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions16parserStatusCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions15valueSourceCast": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions15valueSourceCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions20valueInterceptorCast": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions20valueInterceptorCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions21extensionObjectCreate": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions21extensionObjectCreate": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions19extensionMetaObject": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions19extensionMetaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions19customParserFactory": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions19customParserFactory": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions10qmlTypeIds": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions10qmlTypeIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions13finalizerCast": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions13finalizerCast": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions14forceAnonymous": [
+      "bool", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions14forceAnonymous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11QQmlPrivate24RegisterTypeAndRevisions16listMetaSequence": [
+      "address", "address"
+    ],
+    "ritual_set_11QQmlPrivate24RegisterTypeAndRevisions16listMetaSequence": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -51,7 +53,10 @@ class QAbstract3DGraphPrivate(QObject):
   'handleDevicePixelRatioChange', 'render', 'renderLater', 'renderNow',
   'handleAxisXChanged', 'handleAxisYChanged', 'handleAxisZChanged'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QAbstract3DGraphPrivate that
+  Python can read are attributes, 7 in all: 'q_ptr', 'm_updatePending',
+  'm_context', 'm_visualController', 'm_devicePixelRatio',
+  'm_offscreenSurface', 'm_initialized'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,12 +146,112 @@ class QAbstract3DGraphPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstract3DGraphPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_updatePending = Field()
+  m_context = Field()
+  m_visualController = Field()
+  m_devicePixelRatio = Field()
+  m_offscreenSurface = Field()
+  m_initialized = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstract3DGraph]:
+    """
+    Reads Qt's data member 'QAbstract3DGraph *
+    QAbstract3DGraphPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstract3DGraph *
+    #      QAbstract3DGraphPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate5q_ptr',
+    )
+    from . import QAbstract3DGraph
+    return QAbstract3DGraph._cuteAt(address)
+
+  @m_updatePending.GET
+  def _getM_updatePending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DGraphPrivate::m_updatePending'.
+    """
+    #  reads the data member bool QAbstract3DGraphPrivate::m_updatePending
+    return self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate15m_updatePending',
+    )
+
+  @m_context.GET
+  def _getM_context(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QAbstract3DGraphPrivate::m_context'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      QAbstract3DGraphPrivate::m_context
+    address = self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate9m_context',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_visualController.GET
+  def _getM_visualController(self) -> Optional[Abstract3DController]:
+    """
+    Reads Qt's data member 'Abstract3DController *
+    QAbstract3DGraphPrivate::m_visualController'.
+    """
+    #  reads the data member Abstract3DController *
+    #      QAbstract3DGraphPrivate::m_visualController
+    address = self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate18m_visualController',
+    )
+    from . import Abstract3DController
+    return Abstract3DController._cuteAt(address)
+
+  @m_devicePixelRatio.GET
+  def _getM_devicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QAbstract3DGraphPrivate::m_devicePixelRatio'.
+    """
+    #  reads the data member float
+    #      QAbstract3DGraphPrivate::m_devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate18m_devicePixelRatio',
+    )
+
+  @m_offscreenSurface.GET
+  def _getM_offscreenSurface(self) -> Optional[QOffscreenSurface]:
+    """
+    Reads Qt's data member 'QOffscreenSurface *
+    QAbstract3DGraphPrivate::m_offscreenSurface'.
+    """
+    #  reads the data member QOffscreenSurface *
+    #      QAbstract3DGraphPrivate::m_offscreenSurface
+    address = self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate18m_offscreenSurface',
+    )
+    from ..QtGui import QOffscreenSurface
+    return QOffscreenSurface._cuteAt(address)
+
+  @m_initialized.GET
+  def _getM_initialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DGraphPrivate::m_initialized'.
+    """
+    #  reads the data member bool QAbstract3DGraphPrivate::m_initialized
+    return self.uglySide.call(
+        'ritual_get_23QAbstract3DGraphPrivate13m_initialized',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -173,6 +278,116 @@ class QAbstract3DGraphPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstract3DGraph) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DGraph *
+    QAbstract3DGraphPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstract3DGraph
+    if not isinstance(value, (QAbstract3DGraph, NoneType)):
+      raise TypeException('q_ptr', value, QAbstract3DGraph, NoneType)
+    #  writes the data member QAbstract3DGraph *
+    #      QAbstract3DGraphPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @m_updatePending.SET
+  def _setM_updatePending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DGraphPrivate::m_updatePending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_updatePending', value, bool)
+    #  writes the data member bool QAbstract3DGraphPrivate::m_updatePending
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate15m_updatePending', value,
+    )
+
+  @m_context.SET
+  def _setM_context(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QAbstract3DGraphPrivate::m_context'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException('m_context', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QAbstract3DGraphPrivate::m_context
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate9m_context',
+        self._addressOf(value),
+    )
+
+  @m_visualController.SET
+  def _setM_visualController(self, value: Abstract3DController) -> None:
+    """
+    Writes Qt's data member 'Abstract3DController *
+    QAbstract3DGraphPrivate::m_visualController'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import Abstract3DController
+    if not isinstance(value, (Abstract3DController, NoneType)):
+      raise TypeException(
+          'm_visualController', value, Abstract3DController, NoneType)
+    #  writes the data member Abstract3DController *
+    #      QAbstract3DGraphPrivate::m_visualController
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate18m_visualController',
+        self._addressOf(value),
+    )
+
+  @m_devicePixelRatio.SET
+  def _setM_devicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QAbstract3DGraphPrivate::m_devicePixelRatio'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_devicePixelRatio', value, int, float)
+    #  writes the data member float
+    #      QAbstract3DGraphPrivate::m_devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate18m_devicePixelRatio', value,
+    )
+
+  @m_offscreenSurface.SET
+  def _setM_offscreenSurface(self, value: QOffscreenSurface) -> None:
+    """
+    Writes Qt's data member 'QOffscreenSurface *
+    QAbstract3DGraphPrivate::m_offscreenSurface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOffscreenSurface
+    if not isinstance(value, (QOffscreenSurface, NoneType)):
+      raise TypeException(
+          'm_offscreenSurface', value, QOffscreenSurface, NoneType)
+    #  writes the data member QOffscreenSurface *
+    #      QAbstract3DGraphPrivate::m_offscreenSurface
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate18m_offscreenSurface',
+        self._addressOf(value),
+    )
+
+  @m_initialized.SET
+  def _setM_initialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DGraphPrivate::m_initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_initialized', value, bool)
+    #  writes the data member bool QAbstract3DGraphPrivate::m_initialized
+    self.uglySide.call(
+        'ritual_set_23QAbstract3DGraphPrivate13m_initialized', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

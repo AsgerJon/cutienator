@@ -18,6 +18,18 @@
     "ritual_ZNK26QUiTranslatableStringValue9translateERK10QByteArrayb": [
       "text", "address", "address", "bool"
     ],
-    "ritual_ZN26QUiTranslatableStringValueD1Ev": ["nothing", "address"]
+    "ritual_ZN26QUiTranslatableStringValueD1Ev": ["nothing", "address"],
+    "ritual_ZN26QUiTranslatableStringValueC1Ev": ["address"],
+    "ritual_ZN26QUiTranslatableStringValueC1ERKS_": ["address", "address"],
+    "ritual_get_26QUiTranslatableStringValue7m_value": ["address", "address"],
+    "ritual_set_26QUiTranslatableStringValue7m_value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QUiTranslatableStringValue11m_qualifier": [
+      "address", "address"
+    ],
+    "ritual_set_26QUiTranslatableStringValue11m_qualifier": [
+      "nothing", "address", "address"
+    ]
   }
 }

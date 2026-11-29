@@ -75,3 +75,43 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN13QStylePrivate21useFullScreenForPopupEv() {
   return QStylePrivate::useFullScreenForPopup();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QStylePrivate::QStylePrivate()
+extern "C" Q_DECL_EXPORT
+QStylePrivate *ritual_ZN13QStylePrivateC1Ev() {
+  return new QStylePrivate();
+}
+
+//  reads the data member QStyle * QStylePrivate::proxyStyle
+extern "C" Q_DECL_EXPORT
+QStyle *ritual_get_13QStylePrivate10proxyStyle(QStylePrivate *self) {
+  return self->proxyStyle;
+}
+
+//  writes the data member QStyle * QStylePrivate::proxyStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStylePrivate10proxyStyle(
+    QStylePrivate *self,
+    QStyle *value) {
+  self->proxyStyle = value;
+}
+
+//  reads the data member QString QStylePrivate::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QStylePrivate4name(QStylePrivate *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QStylePrivate::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QStylePrivate4name(
+    QStylePrivate *self,
+    const QString *value) {
+  self->name = *value;
+}

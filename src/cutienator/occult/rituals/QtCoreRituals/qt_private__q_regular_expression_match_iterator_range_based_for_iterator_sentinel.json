@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN9QtPrivate60QRegularExpressionMatchIteratorRangeBasedForIteratorSentinelD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QtPrivate60QRegularExpressionMatchIteratorRangeBasedForIteratorSentinelC1Ev": [
+      "address"
+    ],
+    "ritual_ZN9QtPrivate60QRegularExpressionMatchIteratorRangeBasedForIteratorSentinelC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

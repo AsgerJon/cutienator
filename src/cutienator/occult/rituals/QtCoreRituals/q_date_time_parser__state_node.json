@@ -9,6 +9,23 @@
     "ritual_ZN15QDateTimeParser9StateNodeC1ERK9QDateTimeNS_5StateEib": [
       "address", "address", "int", "int", "bool"
     ],
-    "ritual_ZN15QDateTimeParser9StateNodeD1Ev": ["nothing", "address"]
+    "ritual_ZN15QDateTimeParser9StateNodeD1Ev": ["nothing", "address"],
+    "ritual_ZN15QDateTimeParser9StateNodeC1ERKS0_": ["address", "address"],
+    "ritual_get_15QDateTimeParser9StateNode5value": ["address", "address"],
+    "ritual_set_15QDateTimeParser9StateNode5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDateTimeParser9StateNode5state": ["int", "address"],
+    "ritual_set_15QDateTimeParser9StateNode5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser9StateNode6padded": ["int", "address"],
+    "ritual_set_15QDateTimeParser9StateNode6padded": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_15QDateTimeParser9StateNode9conflicts": ["bool", "address"],
+    "ritual_set_15QDateTimeParser9StateNode9conflicts": [
+      "nothing", "address", "bool"
+    ]
   }
 }

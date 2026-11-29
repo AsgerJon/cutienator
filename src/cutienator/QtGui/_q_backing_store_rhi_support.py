@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,8 +54,10 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QBackingStoreRhiSupport that has a ritual and that
   Python can call so far, 9 names in all: 'reset', 'setFormat', 'setWindow',
   'setConfig', 'create', 'swapChainForWindow', 'surfaceTypeForConfig',
-  'apiToRhiBackend', 'rhi'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'apiToRhiBackend', 'rhi'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QBackingStoreRhiSupport that Python
+  can read are attributes, 5 in all: 'm_format', 'm_window', 'm_config',
+  'm_rhi', 'm_openGLFallbackSurface'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -176,12 +181,89 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBackingStoreRhiSupport, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_format = Field()
+  m_window = Field()
+  m_config = Field()
+  m_rhi = Field()
+  m_openGLFallbackSurface = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> QSurfaceFormat:
+    """
+    Reads Qt's data member 'QSurfaceFormat QBackingStoreRhiSupport::m_format'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QBackingStoreRhiSupport. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QSurfaceFormat QBackingStoreRhiSupport::m_format
+    address = self.uglySide.call(
+        'ritual_get_23QBackingStoreRhiSupport8m_format',
+    )
+    from . import QSurfaceFormat
+    return QSurfaceFormat._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QBackingStoreRhiSupport::m_window'.
+    """
+    #  reads the data member QWindow * QBackingStoreRhiSupport::m_window
+    address = self.uglySide.call(
+        'ritual_get_23QBackingStoreRhiSupport8m_window',
+    )
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_config.GET
+  def _getM_config(self) -> QPlatformBackingStoreRhiConfig:
+    """
+    Reads Qt's data member 'QPlatformBackingStoreRhiConfig
+    QBackingStoreRhiSupport::m_config' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QBackingStoreRhiSupport. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPlatformBackingStoreRhiConfig
+    #      QBackingStoreRhiSupport::m_config
+    address = self.uglySide.call(
+        'ritual_get_23QBackingStoreRhiSupport8m_config',
+    )
+    return QPlatformBackingStoreRhiConfig._cuteInside(address, self)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QBackingStoreRhiSupport::m_rhi'.
+    """
+    #  reads the data member QRhi * QBackingStoreRhiSupport::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_23QBackingStoreRhiSupport5m_rhi',
+    )
+    return QRhi._cuteAt(address)
+
+  @m_openGLFallbackSurface.GET
+  def _getM_openGLFallbackSurface(self) -> Optional[QOffscreenSurface]:
+    """
+    Reads Qt's data member 'QOffscreenSurface *
+    QBackingStoreRhiSupport::m_openGLFallbackSurface'.
+    """
+    #  reads the data member QOffscreenSurface *
+    #      QBackingStoreRhiSupport::m_openGLFallbackSurface
+    address = self.uglySide.call(
+        'ritual_get_23QBackingStoreRhiSupport23m_openGLFallbackSurface',
+    )
+    from . import QOffscreenSurface
+    return QOffscreenSurface._cuteAt(address)
 
   def rhi(self) -> Optional[QRhi]:
     """
@@ -203,6 +285,85 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.SET
+  def _setM_format(self, value: QSurfaceFormat) -> None:
+    """
+    Writes Qt's data member 'QSurfaceFormat
+    QBackingStoreRhiSupport::m_format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSurfaceFormat
+    if not isinstance(value, QSurfaceFormat):
+      raise TypeException('m_format', value, QSurfaceFormat)
+    #  writes the data member QSurfaceFormat
+    #      QBackingStoreRhiSupport::m_format
+    self.uglySide.call(
+        'ritual_set_23QBackingStoreRhiSupport8m_format',
+        self._valueOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QBackingStoreRhiSupport::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QBackingStoreRhiSupport::m_window
+    self.uglySide.call(
+        'ritual_set_23QBackingStoreRhiSupport8m_window',
+        self._addressOf(value),
+    )
+
+  @m_config.SET
+  def _setM_config(self, value: QPlatformBackingStoreRhiConfig) -> None:
+    """
+    Writes Qt's data member 'QPlatformBackingStoreRhiConfig
+    QBackingStoreRhiSupport::m_config'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformBackingStoreRhiConfig):
+      raise TypeException('m_config', value, QPlatformBackingStoreRhiConfig)
+    #  writes the data member QPlatformBackingStoreRhiConfig
+    #      QBackingStoreRhiSupport::m_config
+    self.uglySide.call(
+        'ritual_set_23QBackingStoreRhiSupport8m_config',
+        self._valueOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QBackingStoreRhiSupport::m_rhi'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QBackingStoreRhiSupport::m_rhi
+    self.uglySide.call(
+        'ritual_set_23QBackingStoreRhiSupport5m_rhi', self._addressOf(value),
+    )
+
+  @m_openGLFallbackSurface.SET
+  def _setM_openGLFallbackSurface(self, value: QOffscreenSurface) -> None:
+    """
+    Writes Qt's data member 'QOffscreenSurface *
+    QBackingStoreRhiSupport::m_openGLFallbackSurface'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QOffscreenSurface
+    if not isinstance(value, (QOffscreenSurface, NoneType)):
+      raise TypeException(
+          'm_openGLFallbackSurface', value, QOffscreenSurface, NoneType)
+    #  writes the data member QOffscreenSurface *
+    #      QBackingStoreRhiSupport::m_openGLFallbackSurface
+    self.uglySide.call(
+        'ritual_set_23QBackingStoreRhiSupport23m_openGLFallbackSurface',
+        self._addressOf(value),
+    )
 
   @overload(QSurfaceFormat)
   def setFormat(self, format: QSurfaceFormat) -> None:
@@ -280,9 +441,59 @@ class QBackingStoreRhiSupport(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBackingStoreRhiSupport:
+    """
+    Gives a new QBackingStoreRhiSupport made by Qt's copy constructor: a C++
+    QBackingStoreRhiSupport of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QBackingStoreRhiSupport(self)
+
+  def __deepcopy__(self, memo: dict) -> QBackingStoreRhiSupport:
+    """As '__copy__': C++ copies a QBackingStoreRhiSupport whole."""
+    return QBackingStoreRhiSupport(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBackingStoreRhiSupport::QBackingStoreRhiSupport()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbackingstorerhisupport.html
+    """
+    #  QBackingStoreRhiSupport::QBackingStoreRhiSupport()
+    self._noteCreation(QBackingStoreRhiSupport, lambda: Rituals.call(
+        'ritual_ZN23QBackingStoreRhiSupportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QBackingStoreRhiSupport) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBackingStoreRhiSupport::QBackingStoreRhiSupport(const
+    QBackingStoreRhiSupport &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbackingstorerhisupport.html
+
+    Parameters
+    ----------
+
+    other : QBackingStoreRhiSupport
+      Passed on as a value: Qt reads the C++ QBackingStoreRhiSupport, which
+      stays Python's own.
+    """
+    #  QBackingStoreRhiSupport::QBackingStoreRhiSupport(const
+    #      QBackingStoreRhiSupport &other)
+    self._noteCreation(QBackingStoreRhiSupport, lambda: Rituals.call(
+        'ritual_ZN23QBackingStoreRhiSupportC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

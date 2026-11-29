@@ -78,3 +78,21 @@ QOpenGLFunctions_4_5_Compatibility *ritual_ZN30QOpenGLVersionFunctionsFactory3ge
       context);
 }
 #endif
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory()
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsFactory *ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev() {
+  return new QOpenGLVersionFunctionsFactory();
+}
+
+//  QOpenGLVersionFunctionsFactory::QOpenGLVersionFunctionsFactory(const
+//      QOpenGLVersionFunctionsFactory &other)
+extern "C" Q_DECL_EXPORT
+QOpenGLVersionFunctionsFactory *ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_(
+    const QOpenGLVersionFunctionsFactory *other) {
+  return new QOpenGLVersionFunctionsFactory(*other);
+}

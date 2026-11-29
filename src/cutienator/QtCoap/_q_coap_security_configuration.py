@@ -401,6 +401,18 @@ class QCoapSecurityConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoapSecurityConfiguration:
+    """
+    Gives a new QCoapSecurityConfiguration made by Qt's copy constructor: a
+    C++ QCoapSecurityConfiguration of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QCoapSecurityConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapSecurityConfiguration:
+    """As '__copy__': C++ copies a QCoapSecurityConfiguration whole."""
+    return QCoapSecurityConfiguration(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

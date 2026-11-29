@@ -13,3 +13,53 @@ void ritual_ZN22QQuick3DParticleSystem10TrailEmitsD1Ev(
     QQuick3DParticleSystem::TrailEmits *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuick3DParticleSystem::TrailEmits::TrailEmits()
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem::TrailEmits *ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1Ev() {
+  return new QQuick3DParticleSystem::TrailEmits();
+}
+
+//  QQuick3DParticleSystem::TrailEmits::TrailEmits(const
+//      QQuick3DParticleSystem::TrailEmits &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem::TrailEmits *ritual_ZN22QQuick3DParticleSystem10TrailEmitsC1ERKS0_(
+    const QQuick3DParticleSystem::TrailEmits *other) {
+  return new QQuick3DParticleSystem::TrailEmits(*other);
+}
+
+//  reads the data member QQuick3DParticleTrailEmitter *
+//      QQuick3DParticleSystem::TrailEmits::emitter
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleTrailEmitter *ritual_get_22QQuick3DParticleSystem10TrailEmits7emitter(
+    QQuick3DParticleSystem::TrailEmits *self) {
+  return self->emitter;
+}
+
+//  writes the data member QQuick3DParticleTrailEmitter *
+//      QQuick3DParticleSystem::TrailEmits::emitter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem10TrailEmits7emitter(
+    QQuick3DParticleSystem::TrailEmits *self,
+    QQuick3DParticleTrailEmitter *value) {
+  self->emitter = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::TrailEmits::amount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem10TrailEmits6amount(
+    QQuick3DParticleSystem::TrailEmits *self) {
+  return self->amount;
+}
+
+//  writes the data member int QQuick3DParticleSystem::TrailEmits::amount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem10TrailEmits6amount(
+    QQuick3DParticleSystem::TrailEmits *self,
+    int value) {
+  self->amount = value;
+}

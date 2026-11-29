@@ -428,3 +428,52 @@ QSSGRenderGraphObject *ritual_own_ZN18QQuick3DPointLight17updateSpatialNodeEP21Q
   return static_cast<OwnQQuick3DPointLight *>(self)->OwnQQuick3DPointLight::updateSpatialNode(
       node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DPointLight::m_constantFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QQuick3DPointLight14m_constantFade(
+    QQuick3DPointLight *self) {
+  return self->m_constantFade;
+}
+
+//  writes the data member float QQuick3DPointLight::m_constantFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPointLight14m_constantFade(
+    QQuick3DPointLight *self,
+    float value) {
+  self->m_constantFade = value;
+}
+
+//  reads the data member float QQuick3DPointLight::m_linearFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QQuick3DPointLight12m_linearFade(
+    QQuick3DPointLight *self) {
+  return self->m_linearFade;
+}
+
+//  writes the data member float QQuick3DPointLight::m_linearFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPointLight12m_linearFade(
+    QQuick3DPointLight *self,
+    float value) {
+  self->m_linearFade = value;
+}
+
+//  reads the data member float QQuick3DPointLight::m_quadraticFade
+extern "C" Q_DECL_EXPORT
+float ritual_get_18QQuick3DPointLight15m_quadraticFade(
+    QQuick3DPointLight *self) {
+  return self->m_quadraticFade;
+}
+
+//  writes the data member float QQuick3DPointLight::m_quadraticFade
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuick3DPointLight15m_quadraticFade(
+    QQuick3DPointLight *self,
+    float value) {
+  self->m_quadraticFade = value;
+}

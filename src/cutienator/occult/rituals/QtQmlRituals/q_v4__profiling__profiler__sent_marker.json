@@ -20,6 +20,12 @@
     ],
     "ritual_ZNK3QV49Profiling8Profiler10SentMarker7isValidEv": [
       "bool", "address"
+    ],
+    "ritual_get_3QV49Profiling8Profiler10SentMarker10m_function": [
+      "address", "address"
+    ],
+    "ritual_set_3QV49Profiling8Profiler10SentMarker10m_function": [
+      "nothing", "address", "address"
     ]
   }
 }

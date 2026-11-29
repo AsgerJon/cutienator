@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlDelegateModelPointer that has a ritual and that
   Python can call so far, 3 names in all: 'delegateModel', 'instanceModel',
-  '__bool__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__bool__'. It can be made from Python, in 4 ways; see '__init__'. The data
+  members of Qt's QQmlDelegateModelPointer that Python can read are
+  attributes, 1 in all: 'model'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +77,10 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlDelegateModelPointer::~QQmlDelegateModelPointer()': the
     destructor: Python removes its C++ QQmlDelegateModelPointer by it, and
     has no other use for it.
+  - Qt's 'reads the data member ConcreteType
+    QQmlDelegateModelPointer::concrete': gives the enum
+    'QQmlDelegateModelPointer::ConcreteType', whose class cannot be named
+    here.
 
   What to expect
   --------------
@@ -116,6 +124,12 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelPointer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
 
   #  Virtual Variables
 
@@ -123,9 +137,40 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @model.GET
+  def _getModel(self) -> Optional[QQmlInstanceModel]:
+    """
+    Reads Qt's data member 'QQmlInstanceModel *
+    QQmlDelegateModelPointer::model'.
+    """
+    #  reads the data member QQmlInstanceModel *
+    #      QQmlDelegateModelPointer::model
+    address = self.uglySide.call(
+        'ritual_get_24QQmlDelegateModelPointer5model',
+    )
+    from . import QQmlInstanceModel
+    return QQmlInstanceModel._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QQmlInstanceModel) -> None:
+    """
+    Writes Qt's data member 'QQmlInstanceModel *
+    QQmlDelegateModelPointer::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlInstanceModel
+    if not isinstance(value, (QQmlInstanceModel, NoneType)):
+      raise TypeException('model', value, QQmlInstanceModel, NoneType)
+    #  writes the data member QQmlInstanceModel *
+    #      QQmlDelegateModelPointer::model
+    self.uglySide.call(
+        'ritual_set_24QQmlDelegateModelPointer5model',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -134,6 +179,18 @@ class QQmlDelegateModelPointer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlDelegateModelPointer:
+    """
+    Gives a new QQmlDelegateModelPointer made by Qt's copy constructor: a C++
+    QQmlDelegateModelPointer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlDelegateModelPointer(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlDelegateModelPointer:
+    """As '__copy__': C++ copies a QQmlDelegateModelPointer whole."""
+    return QQmlDelegateModelPointer(self)
 
   def __bool__(self) -> bool:
     """

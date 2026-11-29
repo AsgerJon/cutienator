@@ -392,3 +392,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN13QGeoCodeReply5abortEv(QGeoCodeReply *self) {
   self->QGeoCodeReply::abort();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoCodeReplyPrivate * QGeoCodeReply::d_ptr
+extern "C" Q_DECL_EXPORT
+QGeoCodeReplyPrivate *ritual_get_13QGeoCodeReply5d_ptr(QGeoCodeReply *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGeoCodeReplyPrivate * QGeoCodeReply::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QGeoCodeReply5d_ptr(
+    QGeoCodeReply *self,
+    QGeoCodeReplyPrivate *value) {
+  self->d_ptr = value;
+}

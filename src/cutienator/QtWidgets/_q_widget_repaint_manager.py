@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -59,13 +61,20 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
   'resetWidget', 'addDirtyRenderToTextureWidget', 'sendUpdateRequest',
   'syncAllowed', 'paintAndFlush', 'flush', 'hasStaticContents',
   'updateStaticContentsSize'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QWidgetRepaintManager that Python can
+  read are attributes, 11 in all: 'tlw', 'store', 'dirty', 'dirtyWidgets',
+  'dirtyRenderToTextureWidgets', 'topLevelNeedsFlush', 'needsFlushWidgets',
+  'staticWidgets', 'updateRequestSent', 'perfTime', 'perfFrames'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QWidgetRepaintManager::~QWidgetRepaintManager()': the destructor:
     Python never removes a C++ QWidgetRepaintManager.
+  - Qt's 'reads the data member QPlatformTextureListWatcher *
+    QWidgetRepaintManager::textureListWatcher': gives
+    'QPlatformTextureListWatcher', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -132,12 +141,176 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetRepaintManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  tlw = Field()
+  store = Field()
+  dirty = Field()
+  dirtyWidgets = Field()
+  dirtyRenderToTextureWidgets = Field()
+  topLevelNeedsFlush = Field()
+  needsFlushWidgets = Field()
+  staticWidgets = Field()
+  updateRequestSent = Field()
+  perfTime = Field()
+  perfFrames = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tlw.GET
+  def _getTlw(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget * QWidgetRepaintManager::tlw'.
+    """
+    #  reads the data member QWidget * QWidgetRepaintManager::tlw
+    address = self.uglySide.call('ritual_get_21QWidgetRepaintManager3tlw')
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @store.GET
+  def _getStore(self) -> Optional[QBackingStore]:
+    """
+    Reads Qt's data member 'QBackingStore * QWidgetRepaintManager::store'.
+    """
+    #  reads the data member QBackingStore * QWidgetRepaintManager::store
+    address = self.uglySide.call('ritual_get_21QWidgetRepaintManager5store')
+    from ..QtGui import QBackingStore
+    return QBackingStore._cuteAt(address)
+
+  @dirty.GET
+  def _getDirty(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QWidgetRepaintManager::dirty' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QWidgetRepaintManager. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QRegion QWidgetRepaintManager::dirty
+    address = self.uglySide.call('ritual_get_21QWidgetRepaintManager5dirty')
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @dirtyWidgets.GET
+  def _getDirtyWidgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::dirtyWidgets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QWidgetRepaintManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWidget *>
+    #      QWidgetRepaintManager::dirtyWidgets
+    address = self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager12dirtyWidgets',
+    )
+    from . import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @dirtyRenderToTextureWidgets.GET
+  def _getDirtyRenderToTextureWidgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::dirtyRenderToTextureWidgets' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QWidgetRepaintManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWidget *>
+    #      QWidgetRepaintManager::dirtyRenderToTextureWidgets
+    address = self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager27dirtyRenderToTextureWidgets',
+    )
+    from . import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @topLevelNeedsFlush.GET
+  def _getTopLevelNeedsFlush(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion
+    QWidgetRepaintManager::topLevelNeedsFlush' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWidgetRepaintManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegion
+    #      QWidgetRepaintManager::topLevelNeedsFlush
+    address = self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager18topLevelNeedsFlush',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @needsFlushWidgets.GET
+  def _getNeedsFlushWidgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::needsFlushWidgets' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWidgetRepaintManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWidget *>
+    #      QWidgetRepaintManager::needsFlushWidgets
+    address = self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager17needsFlushWidgets',
+    )
+    from . import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @staticWidgets.GET
+  def _getStaticWidgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::staticWidgets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QWidgetRepaintManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QWidget *>
+    #      QWidgetRepaintManager::staticWidgets
+    address = self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager13staticWidgets',
+    )
+    from . import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @updateRequestSent.GET
+  def _getUpdateRequestSent(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWidgetRepaintManager::updateRequestSent'.
+    """
+    #  reads the data member bool QWidgetRepaintManager::updateRequestSent
+    return self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager17updateRequestSent',
+    )
+
+  @perfTime.GET
+  def _getPerfTime(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QWidgetRepaintManager::perfTime' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWidgetRepaintManager. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QWidgetRepaintManager::perfTime
+    address = self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager8perfTime',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @perfFrames.GET
+  def _getPerfFrames(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetRepaintManager::perfFrames'.
+    """
+    #  reads the data member int QWidgetRepaintManager::perfFrames
+    return self.uglySide.call(
+        'ritual_get_21QWidgetRepaintManager10perfFrames',
+    )
 
   def backingStore(self) -> Optional[QBackingStore]:
     """
@@ -272,6 +445,182 @@ class QWidgetRepaintManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tlw.SET
+  def _setTlw(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget * QWidgetRepaintManager::tlw'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('tlw', value, QWidget, NoneType)
+    #  writes the data member QWidget * QWidgetRepaintManager::tlw
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager3tlw', self._addressOf(value),
+    )
+
+  @store.SET
+  def _setStore(self, value: QBackingStore) -> None:
+    """
+    Writes Qt's data member 'QBackingStore * QWidgetRepaintManager::store'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBackingStore
+    if not isinstance(value, (QBackingStore, NoneType)):
+      raise TypeException('store', value, QBackingStore, NoneType)
+    #  writes the data member QBackingStore * QWidgetRepaintManager::store
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager5store', self._addressOf(value),
+    )
+
+  @dirty.SET
+  def _setDirty(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QWidgetRepaintManager::dirty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('dirty', value, QRegion)
+    #  writes the data member QRegion QWidgetRepaintManager::dirty
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager5dirty', self._valueOf(value),
+    )
+
+  @dirtyWidgets.SET
+  def _setDirtyWidgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::dirtyWidgets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('dirtyWidgets', value, QList[QWidget])
+    #  writes the data member QList<QWidget *>
+    #      QWidgetRepaintManager::dirtyWidgets
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager12dirtyWidgets',
+        self._valueOf(value),
+    )
+
+  @dirtyRenderToTextureWidgets.SET
+  def _setDirtyRenderToTextureWidgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::dirtyRenderToTextureWidgets'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException(
+          'dirtyRenderToTextureWidgets', value, QList[QWidget])
+    #  writes the data member QList<QWidget *>
+    #      QWidgetRepaintManager::dirtyRenderToTextureWidgets
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager27dirtyRenderToTextureWidgets',
+        self._valueOf(value),
+    )
+
+  @topLevelNeedsFlush.SET
+  def _setTopLevelNeedsFlush(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion
+    QWidgetRepaintManager::topLevelNeedsFlush'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('topLevelNeedsFlush', value, QRegion)
+    #  writes the data member QRegion
+    #      QWidgetRepaintManager::topLevelNeedsFlush
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager18topLevelNeedsFlush',
+        self._valueOf(value),
+    )
+
+  @needsFlushWidgets.SET
+  def _setNeedsFlushWidgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::needsFlushWidgets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('needsFlushWidgets', value, QList[QWidget])
+    #  writes the data member QList<QWidget *>
+    #      QWidgetRepaintManager::needsFlushWidgets
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager17needsFlushWidgets',
+        self._valueOf(value),
+    )
+
+  @staticWidgets.SET
+  def _setStaticWidgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<QWidget *>
+    QWidgetRepaintManager::staticWidgets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('staticWidgets', value, QList[QWidget])
+    #  writes the data member QList<QWidget *>
+    #      QWidgetRepaintManager::staticWidgets
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager13staticWidgets',
+        self._valueOf(value),
+    )
+
+  @updateRequestSent.SET
+  def _setUpdateRequestSent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWidgetRepaintManager::updateRequestSent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updateRequestSent', value, bool)
+    #  writes the data member bool QWidgetRepaintManager::updateRequestSent
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager17updateRequestSent', value,
+    )
+
+  @perfTime.SET
+  def _setPerfTime(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QWidgetRepaintManager::perfTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('perfTime', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QWidgetRepaintManager::perfTime
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager8perfTime', self._valueOf(value),
+    )
+
+  @perfFrames.SET
+  def _setPerfFrames(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetRepaintManager::perfFrames'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('perfFrames', value, int)
+    #  writes the data member int QWidgetRepaintManager::perfFrames
+    self.uglySide.call(
+        'ritual_set_21QWidgetRepaintManager10perfFrames', value,
+    )
 
   @overload(QBackingStore)
   @overload(NoneType)

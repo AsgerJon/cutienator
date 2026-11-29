@@ -5,6 +5,20 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QSSGRhiContextStats8DrawInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRhiContextStats8DrawInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRhiContextStats8DrawInfoC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiContextStats8DrawInfoC1ERKS0_": ["address", "address"],
+    "ritual_get_19QSSGRhiContextStats8DrawInfo9callCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats8DrawInfo9callCount": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QSSGRhiContextStats8DrawInfo18vertexOrIndexCount": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QSSGRhiContextStats8DrawInfo18vertexOrIndexCount": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

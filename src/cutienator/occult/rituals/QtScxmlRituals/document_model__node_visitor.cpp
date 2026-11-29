@@ -881,3 +881,21 @@ void ritual_own_ZN13DocumentModel11NodeVisitor8endVisitEPNS_5ScxmlE(
     DocumentModel::Scxml *a0) {
   self->DocumentModel::NodeVisitor::endVisit(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  DocumentModel::NodeVisitor::NodeVisitor()
+extern "C" Q_DECL_EXPORT
+DocumentModel::NodeVisitor *ritual_ZN13DocumentModel11NodeVisitorC1Ev() {
+  return new CuteDocumentModel_NodeVisitor();
+}
+
+//  DocumentModel::NodeVisitor::NodeVisitor(const DocumentModel::NodeVisitor
+//      &other)
+extern "C" Q_DECL_EXPORT
+DocumentModel::NodeVisitor *ritual_ZN13DocumentModel11NodeVisitorC1ERKS0_(
+    const DocumentModel::NodeVisitor *other) {
+  return new CuteDocumentModel_NodeVisitor(*other);
+}

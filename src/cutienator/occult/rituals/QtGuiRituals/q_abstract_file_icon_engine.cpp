@@ -147,3 +147,22 @@ QString *ritual_own_ZNK23QAbstractFileIconEngine8cacheKeyEv(
   return new QString(
       static_cast<const OwnQAbstractFileIconEngine *>(self)->OwnQAbstractFileIconEngine::cacheKey());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QFileInfo QAbstractFileIconEngine::m_fileInfo
+extern "C" Q_DECL_EXPORT
+QFileInfo *ritual_get_23QAbstractFileIconEngine10m_fileInfo(
+    QAbstractFileIconEngine *self) {
+  return new QFileInfo(self->m_fileInfo);
+}
+
+//  reads the data member const QPlatformTheme::IconOptions
+//      QAbstractFileIconEngine::m_options
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractFileIconEngine9m_options(
+    QAbstractFileIconEngine *self) {
+  return static_cast<int>(self->m_options.toInt());
+}

@@ -632,3 +632,71 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QMetaObjectD1Ev(QMetaObject *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject> &mobj,
+//      const void **parameters, const char **typeNames, const
+//      QtPrivate::QMetaTypeInterface **metaTypes)
+extern "C" Q_DECL_EXPORT
+QObject *ritual_listed_ZN11QMetaObject15newInstanceImplEPKS_xPPKvPPKcPPKN9QtPrivate18QMetaTypeInterfaceE(
+    const QList<QMetaObject> *mobj,
+    const void **parameters,
+    const char **typeNames,
+    const QtPrivate::QMetaTypeInterface **metaTypes) {
+  return QMetaObject::newInstanceImpl(
+      mobj->constData(), qsizetype(mobj->size()),
+      parameters,
+      typeNames,
+      metaTypes);
+}
+
+//  QMetaObject::QMetaObject()
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_ZN11QMetaObjectC1Ev() {
+  return new QMetaObject();
+}
+
+//  QMetaObject::QMetaObject(const QMetaObject &other)
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_ZN11QMetaObjectC1ERKS_(const QMetaObject *other) {
+  return new QMetaObject(*other);
+}
+
+//  QList<QMetaObject>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMetaObject> *ritual_list_make_QMetaObject() {
+  return new QList<QMetaObject>();
+}
+
+//  void QList<QMetaObject>::append(const QMetaObject &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMetaObject(
+    QList<QMetaObject> *self,
+    const QMetaObject *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QMetaObject>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMetaObject(const QList<QMetaObject> *self) {
+  return self->size();
+}
+
+//  const QMetaObject &QList<QMetaObject>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMetaObject *ritual_list_at_QMetaObject(
+    const QList<QMetaObject> *self,
+    long long index) {
+  return new QMetaObject(self->at(index));
+}
+
+//  QList<QMetaObject>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMetaObject(QList<QMetaObject> *self) {
+  delete self;
+}

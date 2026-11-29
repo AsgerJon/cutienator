@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class StackProperties(CuteMixin, metaclass=MetaCute):
@@ -29,14 +33,22 @@ class StackProperties(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::StackProperties yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::StackProperties yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::StackProperties::~StackProperties()': the destructor: Python
     removes its C++ QV4::StackProperties by it, and has no other use for it.
+  - Qt's 'reads the data member const void * QV4::StackProperties::base':
+    gives 'void', which has no cute class yet.
+  - Qt's 'reads the data member const void *
+    QV4::StackProperties::softLimit': gives 'void', which has no cute class
+    yet.
+  - Qt's 'reads the data member const void *
+    QV4::StackProperties::hardLimit': gives 'void', which has no cute class
+    yet.
 
   What to expect
   --------------
@@ -93,9 +105,58 @@ class StackProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StackProperties:
+    """
+    Gives a new QV4::StackProperties made by Qt's copy constructor: a C++
+    QV4::StackProperties of its own, which Python owns, holding what this one
+    holds.
+    """
+    return StackProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> StackProperties:
+    """As '__copy__': C++ copies a QV4::StackProperties whole."""
+    return StackProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::StackProperties::StackProperties()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-stackproperties.html#StackProperties
+    """
+    #  QV4::StackProperties::StackProperties()
+    self._noteCreation(StackProperties, lambda: Rituals.call(
+        'ritual_ZN3QV415StackPropertiesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StackProperties) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::StackProperties::StackProperties(const QV4::StackProperties
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-stackproperties.html#StackProperties
+
+    Parameters
+    ----------
+
+    other : StackProperties
+      Passed on as a value: Qt reads the C++ QV4::StackProperties, which
+      stays Python's own.
+    """
+    #  QV4::StackProperties::StackProperties(const QV4::StackProperties
+    #      &other)
+    self._noteCreation(StackProperties, lambda: Rituals.call(
+        'ritual_ZN3QV415StackPropertiesC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

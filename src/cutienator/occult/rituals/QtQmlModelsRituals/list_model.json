@@ -18,6 +18,10 @@
     "ritual_ZN9ListModel18updateCacheIndicesEii": [
       "nothing", "address", "int", "int"
     ],
-    "ritual_drop_ListModel__QList_std_function_void": ["nothing", "address"]
+    "ritual_drop_ListModel__QList_std_function_void": ["nothing", "address"],
+    "ritual_get_9ListModel8m_layout": ["address", "address"],
+    "ritual_set_9ListModel8m_layout": ["nothing", "address", "address"],
+    "ritual_get_9ListModel12m_modelCache": ["address", "address"],
+    "ritual_set_9ListModel12m_modelCache": ["nothing", "address", "address"]
   }
 }

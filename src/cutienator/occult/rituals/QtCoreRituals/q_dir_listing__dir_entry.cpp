@@ -194,3 +194,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QDirListing8DirEntryD1Ev(QDirListing::DirEntry *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QDirListing::DirEntry::DirEntry()
+extern "C" Q_DECL_EXPORT
+QDirListing::DirEntry *ritual_ZN11QDirListing8DirEntryC1Ev() {
+  return new QDirListing::DirEntry();
+}
+
+//  QDirListing::DirEntry::DirEntry(const QDirListing::DirEntry &other)
+extern "C" Q_DECL_EXPORT
+QDirListing::DirEntry *ritual_ZN11QDirListing8DirEntryC1ERKS0_(
+    const QDirListing::DirEntry *other) {
+  return new QDirListing::DirEntry(*other);
+}
+
+//  reads the data member QDirListingPrivate *
+//      QDirListing::DirEntry::dirListPtr
+extern "C" Q_DECL_EXPORT
+QDirListingPrivate *ritual_get_11QDirListing8DirEntry10dirListPtr(
+    QDirListing::DirEntry *self) {
+  return self->dirListPtr;
+}
+
+//  writes the data member QDirListingPrivate *
+//      QDirListing::DirEntry::dirListPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QDirListing8DirEntry10dirListPtr(
+    QDirListing::DirEntry *self,
+    QDirListingPrivate *value) {
+  self->dirListPtr = value;
+}

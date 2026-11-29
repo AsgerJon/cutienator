@@ -13,3 +13,76 @@ void ritual_ZN26QQuickParticleDataHeapNodeD1Ev(
     QQuickParticleDataHeapNode *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QQuickParticleDataHeapNode::QQuickParticleDataHeapNode()
+extern "C" Q_DECL_EXPORT
+QQuickParticleDataHeapNode *ritual_ZN26QQuickParticleDataHeapNodeC1Ev() {
+  return new QQuickParticleDataHeapNode();
+}
+
+//  QQuickParticleDataHeapNode::QQuickParticleDataHeapNode(const
+//      QQuickParticleDataHeapNode &other)
+extern "C" Q_DECL_EXPORT
+QQuickParticleDataHeapNode *ritual_ZN26QQuickParticleDataHeapNodeC1ERKS_(
+    const QQuickParticleDataHeapNode *other) {
+  return new QQuickParticleDataHeapNode(*other);
+}
+
+//  reads the data member int QQuickParticleDataHeapNode::time
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickParticleDataHeapNode4time(
+    QQuickParticleDataHeapNode *self) {
+  return self->time;
+}
+
+//  writes the data member int QQuickParticleDataHeapNode::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickParticleDataHeapNode4time(
+    QQuickParticleDataHeapNode *self,
+    int value) {
+  self->time = value;
+}
+
+//  QList<QQuickParticleDataHeapNode>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickParticleDataHeapNode> *ritual_list_make_QQuickParticleDataHeapNode() {
+  return new QList<QQuickParticleDataHeapNode>();
+}
+
+//  void QList<QQuickParticleDataHeapNode>::append(const
+//      QQuickParticleDataHeapNode &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickParticleDataHeapNode(
+    QList<QQuickParticleDataHeapNode> *self,
+    const QQuickParticleDataHeapNode *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuickParticleDataHeapNode>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickParticleDataHeapNode(
+    const QList<QQuickParticleDataHeapNode> *self) {
+  return self->size();
+}
+
+//  const QQuickParticleDataHeapNode
+//      &QList<QQuickParticleDataHeapNode>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuickParticleDataHeapNode *ritual_list_at_QQuickParticleDataHeapNode(
+    const QList<QQuickParticleDataHeapNode> *self,
+    long long index) {
+  return new QQuickParticleDataHeapNode(self->at(index));
+}
+
+//  QList<QQuickParticleDataHeapNode>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickParticleDataHeapNode(
+    QList<QQuickParticleDataHeapNode> *self) {
+  delete self;
+}

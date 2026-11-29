@@ -814,3 +814,237 @@ bool ritual_take_QDynamicRigidBody(
     void *call) {
   return static_cast<CuteQDynamicRigidBody *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DUtils/QtQuick3DUtils>
+#include <QtQuick3DUtils/6.12.0/QtQuick3DUtils/private/qssgutils_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member float QDynamicRigidBody::m_mass
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QDynamicRigidBody6m_mass(QDynamicRigidBody *self) {
+  return self->m_mass;
+}
+
+//  writes the data member float QDynamicRigidBody::m_mass
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody6m_mass(
+    QDynamicRigidBody *self,
+    float value) {
+  self->m_mass = value;
+}
+
+//  reads the data member float QDynamicRigidBody::m_density
+extern "C" Q_DECL_EXPORT
+float ritual_get_17QDynamicRigidBody9m_density(QDynamicRigidBody *self) {
+  return self->m_density;
+}
+
+//  writes the data member float QDynamicRigidBody::m_density
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody9m_density(
+    QDynamicRigidBody *self,
+    float value) {
+  self->m_density = value;
+}
+
+//  reads the data member QVector3D QDynamicRigidBody::m_centerOfMassPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17QDynamicRigidBody22m_centerOfMassPosition(
+    QDynamicRigidBody *self) {
+  return &self->m_centerOfMassPosition;
+}
+
+//  writes the data member QVector3D
+//      QDynamicRigidBody::m_centerOfMassPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody22m_centerOfMassPosition(
+    QDynamicRigidBody *self,
+    const QVector3D *value) {
+  self->m_centerOfMassPosition = *value;
+}
+
+//  reads the data member QQuaternion
+//      QDynamicRigidBody::m_centerOfMassRotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_17QDynamicRigidBody22m_centerOfMassRotation(
+    QDynamicRigidBody *self) {
+  return &self->m_centerOfMassRotation;
+}
+
+//  writes the data member QQuaternion
+//      QDynamicRigidBody::m_centerOfMassRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody22m_centerOfMassRotation(
+    QDynamicRigidBody *self,
+    const QQuaternion *value) {
+  self->m_centerOfMassRotation = *value;
+}
+
+//  reads the data member QList<float> QDynamicRigidBody::m_inertiaMatrixList
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_17QDynamicRigidBody19m_inertiaMatrixList(
+    QDynamicRigidBody *self) {
+  return &self->m_inertiaMatrixList;
+}
+
+//  writes the data member QList<float>
+//      QDynamicRigidBody::m_inertiaMatrixList
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody19m_inertiaMatrixList(
+    QDynamicRigidBody *self,
+    const QList<float> *value) {
+  self->m_inertiaMatrixList = *value;
+}
+
+//  reads the data member QVector3D QDynamicRigidBody::m_inertiaTensor
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17QDynamicRigidBody15m_inertiaTensor(
+    QDynamicRigidBody *self) {
+  return &self->m_inertiaTensor;
+}
+
+//  writes the data member QVector3D QDynamicRigidBody::m_inertiaTensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody15m_inertiaTensor(
+    QDynamicRigidBody *self,
+    const QVector3D *value) {
+  self->m_inertiaTensor = *value;
+}
+
+//  reads the data member bool QDynamicRigidBody::m_isKinematic
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDynamicRigidBody13m_isKinematic(QDynamicRigidBody *self) {
+  return self->m_isKinematic;
+}
+
+//  writes the data member bool QDynamicRigidBody::m_isKinematic
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody13m_isKinematic(
+    QDynamicRigidBody *self,
+    bool value) {
+  self->m_isKinematic = value;
+}
+
+//  reads the data member AxisLock QDynamicRigidBody::m_linearAxisLock
+extern "C" Q_DECL_EXPORT
+QDynamicRigidBody::AxisLock ritual_get_17QDynamicRigidBody16m_linearAxisLock(
+    QDynamicRigidBody *self) {
+  return self->m_linearAxisLock;
+}
+
+//  writes the data member AxisLock QDynamicRigidBody::m_linearAxisLock
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody16m_linearAxisLock(
+    QDynamicRigidBody *self,
+    QDynamicRigidBody::AxisLock value) {
+  self->m_linearAxisLock = value;
+}
+
+//  reads the data member AxisLock QDynamicRigidBody::m_angularAxisLock
+extern "C" Q_DECL_EXPORT
+QDynamicRigidBody::AxisLock ritual_get_17QDynamicRigidBody17m_angularAxisLock(
+    QDynamicRigidBody *self) {
+  return self->m_angularAxisLock;
+}
+
+//  writes the data member AxisLock QDynamicRigidBody::m_angularAxisLock
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody17m_angularAxisLock(
+    QDynamicRigidBody *self,
+    QDynamicRigidBody::AxisLock value) {
+  self->m_angularAxisLock = value;
+}
+
+//  reads the data member bool QDynamicRigidBody::m_gravityEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDynamicRigidBody16m_gravityEnabled(
+    QDynamicRigidBody *self) {
+  return self->m_gravityEnabled;
+}
+
+//  writes the data member bool QDynamicRigidBody::m_gravityEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody16m_gravityEnabled(
+    QDynamicRigidBody *self,
+    bool value) {
+  self->m_gravityEnabled = value;
+}
+
+//  reads the data member MassMode QDynamicRigidBody::m_massMode
+extern "C" Q_DECL_EXPORT
+QDynamicRigidBody::MassMode ritual_get_17QDynamicRigidBody10m_massMode(
+    QDynamicRigidBody *self) {
+  return self->m_massMode;
+}
+
+//  writes the data member MassMode QDynamicRigidBody::m_massMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody10m_massMode(
+    QDynamicRigidBody *self,
+    QDynamicRigidBody::MassMode value) {
+  self->m_massMode = value;
+}
+
+//  reads the data member QVector3D QDynamicRigidBody::m_kinematicPosition
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17QDynamicRigidBody19m_kinematicPosition(
+    QDynamicRigidBody *self) {
+  return &self->m_kinematicPosition;
+}
+
+//  writes the data member QVector3D QDynamicRigidBody::m_kinematicPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody19m_kinematicPosition(
+    QDynamicRigidBody *self,
+    const QVector3D *value) {
+  self->m_kinematicPosition = *value;
+}
+
+//  reads the data member RotationData QDynamicRigidBody::m_kinematicRotation
+extern "C" Q_DECL_EXPORT
+RotationData *ritual_get_17QDynamicRigidBody19m_kinematicRotation(
+    QDynamicRigidBody *self) {
+  return &self->m_kinematicRotation;
+}
+
+//  writes the data member RotationData
+//      QDynamicRigidBody::m_kinematicRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody19m_kinematicRotation(
+    QDynamicRigidBody *self,
+    const RotationData *value) {
+  self->m_kinematicRotation = *value;
+}
+
+//  reads the data member QVector3D QDynamicRigidBody::m_kinematicPivot
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_17QDynamicRigidBody16m_kinematicPivot(
+    QDynamicRigidBody *self) {
+  return &self->m_kinematicPivot;
+}
+
+//  writes the data member QVector3D QDynamicRigidBody::m_kinematicPivot
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody16m_kinematicPivot(
+    QDynamicRigidBody *self,
+    const QVector3D *value) {
+  self->m_kinematicPivot = *value;
+}
+
+//  reads the data member bool QDynamicRigidBody::m_isSleeping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QDynamicRigidBody12m_isSleeping(QDynamicRigidBody *self) {
+  return self->m_isSleeping;
+}
+
+//  writes the data member bool QDynamicRigidBody::m_isSleeping
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QDynamicRigidBody12m_isSleeping(
+    QDynamicRigidBody *self,
+    bool value) {
+  self->m_isSleeping = value;
+}

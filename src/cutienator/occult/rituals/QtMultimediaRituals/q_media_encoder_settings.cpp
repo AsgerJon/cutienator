@@ -219,3 +219,160 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QMediaEncoderSettingsD1Ev(QMediaEncoderSettings *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMediaEncoderSettings::QMediaEncoderSettings()
+extern "C" Q_DECL_EXPORT
+QMediaEncoderSettings *ritual_ZN21QMediaEncoderSettingsC1Ev() {
+  return new QMediaEncoderSettings();
+}
+
+//  QMediaEncoderSettings::QMediaEncoderSettings(const QMediaEncoderSettings
+//      &other)
+extern "C" Q_DECL_EXPORT
+QMediaEncoderSettings *ritual_ZN21QMediaEncoderSettingsC1ERKS_(
+    const QMediaEncoderSettings *other) {
+  return new QMediaEncoderSettings(*other);
+}
+
+//  reads the data member QMediaRecorder::EncodingMode
+//      QMediaEncoderSettings::m_encodingMode
+extern "C" Q_DECL_EXPORT
+QMediaRecorder::EncodingMode ritual_get_21QMediaEncoderSettings14m_encodingMode(
+    QMediaEncoderSettings *self) {
+  return self->m_encodingMode;
+}
+
+//  writes the data member QMediaRecorder::EncodingMode
+//      QMediaEncoderSettings::m_encodingMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings14m_encodingMode(
+    QMediaEncoderSettings *self,
+    QMediaRecorder::EncodingMode value) {
+  self->m_encodingMode = value;
+}
+
+//  reads the data member QMediaRecorder::Quality
+//      QMediaEncoderSettings::m_quality
+extern "C" Q_DECL_EXPORT
+QMediaRecorder::Quality ritual_get_21QMediaEncoderSettings9m_quality(
+    QMediaEncoderSettings *self) {
+  return self->m_quality;
+}
+
+//  writes the data member QMediaRecorder::Quality
+//      QMediaEncoderSettings::m_quality
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings9m_quality(
+    QMediaEncoderSettings *self,
+    QMediaRecorder::Quality value) {
+  self->m_quality = value;
+}
+
+//  reads the data member QMediaFormat QMediaEncoderSettings::m_format
+extern "C" Q_DECL_EXPORT
+QMediaFormat *ritual_get_21QMediaEncoderSettings8m_format(
+    QMediaEncoderSettings *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QMediaFormat QMediaEncoderSettings::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings8m_format(
+    QMediaEncoderSettings *self,
+    const QMediaFormat *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member int QMediaEncoderSettings::m_audioBitrate
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QMediaEncoderSettings14m_audioBitrate(
+    QMediaEncoderSettings *self) {
+  return self->m_audioBitrate;
+}
+
+//  writes the data member int QMediaEncoderSettings::m_audioBitrate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings14m_audioBitrate(
+    QMediaEncoderSettings *self,
+    int value) {
+  self->m_audioBitrate = value;
+}
+
+//  reads the data member int QMediaEncoderSettings::m_audioSampleRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QMediaEncoderSettings17m_audioSampleRate(
+    QMediaEncoderSettings *self) {
+  return self->m_audioSampleRate;
+}
+
+//  writes the data member int QMediaEncoderSettings::m_audioSampleRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings17m_audioSampleRate(
+    QMediaEncoderSettings *self,
+    int value) {
+  self->m_audioSampleRate = value;
+}
+
+//  reads the data member int QMediaEncoderSettings::m_audioChannels
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QMediaEncoderSettings15m_audioChannels(
+    QMediaEncoderSettings *self) {
+  return self->m_audioChannels;
+}
+
+//  writes the data member int QMediaEncoderSettings::m_audioChannels
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings15m_audioChannels(
+    QMediaEncoderSettings *self,
+    int value) {
+  self->m_audioChannels = value;
+}
+
+//  reads the data member QSize QMediaEncoderSettings::m_videoResolution
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QMediaEncoderSettings17m_videoResolution(
+    QMediaEncoderSettings *self) {
+  return &self->m_videoResolution;
+}
+
+//  writes the data member QSize QMediaEncoderSettings::m_videoResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings17m_videoResolution(
+    QMediaEncoderSettings *self,
+    const QSize *value) {
+  self->m_videoResolution = *value;
+}
+
+//  reads the data member int QMediaEncoderSettings::m_videoFrameRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QMediaEncoderSettings16m_videoFrameRate(
+    QMediaEncoderSettings *self) {
+  return self->m_videoFrameRate;
+}
+
+//  writes the data member int QMediaEncoderSettings::m_videoFrameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings16m_videoFrameRate(
+    QMediaEncoderSettings *self,
+    int value) {
+  self->m_videoFrameRate = value;
+}
+
+//  reads the data member int QMediaEncoderSettings::m_videoBitRate
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QMediaEncoderSettings14m_videoBitRate(
+    QMediaEncoderSettings *self) {
+  return self->m_videoBitRate;
+}
+
+//  writes the data member int QMediaEncoderSettings::m_videoBitRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QMediaEncoderSettings14m_videoBitRate(
+    QMediaEncoderSettings *self,
+    int value) {
+  self->m_videoBitRate = value;
+}

@@ -17,10 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
+from . import QQC2
 
 
 class QStyleOptionTabBarBase(CuteMixin, metaclass=MetaCute):
@@ -37,7 +40,10 @@ class QStyleOptionTabBarBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QQC2::QStyleOptionTabBarBase yet. It can be made from
-  Python, in 3 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QQC2::QStyleOptionTabBarBase that Python can read are attributes, 4 in all:
+  'tabBarRect', 'selectedTabRect', 'documentMode', 'shape'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +130,15 @@ class QStyleOptionTabBarBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQC2::QStyleOptionTabBarBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  tabBarRect = Field()
+  selectedTabRect = Field()
+  documentMode = Field()
+  shape = Field()
 
   #  Virtual Variables
 
@@ -131,9 +146,124 @@ class QStyleOptionTabBarBase(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @tabBarRect.GET
+  def _getTabBarRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQC2::QStyleOptionTabBarBase::tabBarRect'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQC2::QStyleOptionTabBarBase. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRect QQC2::QStyleOptionTabBarBase::tabBarRect
+    address = self.uglySide.call(
+        'ritual_get_4QQC222QStyleOptionTabBarBase10tabBarRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @selectedTabRect.GET
+  def _getSelectedTabRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QQC2::QStyleOptionTabBarBase::selectedTabRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQC2::QStyleOptionTabBarBase. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect
+    #      QQC2::QStyleOptionTabBarBase::selectedTabRect
+    address = self.uglySide.call(
+        'ritual_get_4QQC222QStyleOptionTabBarBase15selectedTabRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @documentMode.GET
+  def _getDocumentMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQC2::QStyleOptionTabBarBase::documentMode'.
+    """
+    #  reads the data member bool QQC2::QStyleOptionTabBarBase::documentMode
+    return self.uglySide.call(
+        'ritual_get_4QQC222QStyleOptionTabBarBase12documentMode',
+    )
+
+  @shape.GET
+  def _getShape(self) -> QQC2.QStyleOptionTab.Shape:
+    """
+    Reads Qt's data member 'QQC2::QStyleOptionTab::Shape
+    QQC2::QStyleOptionTabBarBase::shape'.
+    """
+    #  reads the data member QStyleOptionTab::Shape
+    #      QQC2::QStyleOptionTabBarBase::shape
+    return QQC2.QStyleOptionTab.Shape(self.uglySide.call(
+        'ritual_get_4QQC222QStyleOptionTabBarBase5shape',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @tabBarRect.SET
+  def _setTabBarRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQC2::QStyleOptionTabBarBase::tabBarRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('tabBarRect', value, QRect)
+    #  writes the data member QRect QQC2::QStyleOptionTabBarBase::tabBarRect
+    self.uglySide.call(
+        'ritual_set_4QQC222QStyleOptionTabBarBase10tabBarRect',
+        self._valueOf(value),
+    )
+
+  @selectedTabRect.SET
+  def _setSelectedTabRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QQC2::QStyleOptionTabBarBase::selectedTabRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('selectedTabRect', value, QRect)
+    #  writes the data member QRect
+    #      QQC2::QStyleOptionTabBarBase::selectedTabRect
+    self.uglySide.call(
+        'ritual_set_4QQC222QStyleOptionTabBarBase15selectedTabRect',
+        self._valueOf(value),
+    )
+
+  @documentMode.SET
+  def _setDocumentMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQC2::QStyleOptionTabBarBase::documentMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('documentMode', value, bool)
+    #  writes the data member bool QQC2::QStyleOptionTabBarBase::documentMode
+    self.uglySide.call(
+        'ritual_set_4QQC222QStyleOptionTabBarBase12documentMode', value,
+    )
+
+  @shape.SET
+  def _setShape(self, value: QQC2.QStyleOptionTab.Shape) -> None:
+    """
+    Writes Qt's data member 'QQC2::QStyleOptionTab::Shape
+    QQC2::QStyleOptionTabBarBase::shape'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQC2.QStyleOptionTab.Shape):
+      raise TypeException('shape', value, QQC2.QStyleOptionTab.Shape)
+    #  writes the data member QStyleOptionTab::Shape
+    #      QQC2::QStyleOptionTabBarBase::shape
+    self.uglySide.call(
+        'ritual_set_4QQC222QStyleOptionTabBarBase5shape', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,6 +272,18 @@ class QStyleOptionTabBarBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionTabBarBase:
+    """
+    Gives a new QQC2::QStyleOptionTabBarBase made by Qt's copy constructor: a
+    C++ QQC2::QStyleOptionTabBarBase of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QStyleOptionTabBarBase(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionTabBarBase:
+    """As '__copy__': C++ copies a QQC2::QStyleOptionTabBarBase whole."""
+    return QStyleOptionTabBarBase(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

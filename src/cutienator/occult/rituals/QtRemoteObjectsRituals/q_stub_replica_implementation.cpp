@@ -176,3 +176,32 @@ QRemoteObjectPendingCall *ritual_ZN26QStubReplicaImplementation16_q_sendWithRepl
           index,
           *args));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QStubReplicaImplementation::QStubReplicaImplementation(const
+//      QStubReplicaImplementation &other)
+extern "C" Q_DECL_EXPORT
+QStubReplicaImplementation *ritual_ZN26QStubReplicaImplementationC1ERKS_(
+    const QStubReplicaImplementation *other) {
+  return new QStubReplicaImplementation(*other);
+}
+
+//  reads the data member QVariantList
+//      QStubReplicaImplementation::m_propertyStorage
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_26QStubReplicaImplementation17m_propertyStorage(
+    QStubReplicaImplementation *self) {
+  return &self->m_propertyStorage;
+}
+
+//  writes the data member QVariantList
+//      QStubReplicaImplementation::m_propertyStorage
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QStubReplicaImplementation17m_propertyStorage(
+    QStubReplicaImplementation *self,
+    const QList<QVariant> *value) {
+  self->m_propertyStorage = *value;
+}

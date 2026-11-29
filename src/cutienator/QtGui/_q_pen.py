@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -43,13 +43,14 @@ class QPen(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPen that has a ritual and that Python can call so
-  far, 30 names in all: 'swap', 'style', 'setStyle', 'dashOffset',
-  'setDashOffset', 'miterLimit', 'setMiterLimit', 'widthF', 'setWidthF',
-  'width', 'setWidth', 'color', 'setColor', 'brush', 'setBrush', 'isSolid',
-  'capStyle', 'setCapStyle', 'joinStyle', 'setJoinStyle', 'isCosmetic',
-  'setCosmetic', '__eq__', '__ne__', 'isDetached', '__rlshift__',
-  'isSolidDefaultLine', 'doCompareEqualColor', 'doCompareEqualStyle',
-  'detach'. It can be made from Python, in 5 ways; see '__init__'.
+  far, 32 names in all: 'swap', 'style', 'setStyle', 'dashPattern',
+  'setDashPattern', 'dashOffset', 'setDashOffset', 'miterLimit',
+  'setMiterLimit', 'widthF', 'setWidthF', 'width', 'setWidth', 'color',
+  'setColor', 'brush', 'setBrush', 'isSolid', 'capStyle', 'setCapStyle',
+  'joinStyle', 'setJoinStyle', 'isCosmetic', 'setCosmetic', '__eq__',
+  '__ne__', 'isDetached', '__rlshift__', 'isSolidDefaultLine',
+  'doCompareEqualColor', 'doCompareEqualStyle', 'detach'. It can be made from
+  Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +67,6 @@ class QPen(CuteMixin, metaclass=MetaCute):
     name and has no operator for it.
   - Qt's 'QPen &QPen::operator=(Qt::PenStyle style)': assignment: Python
     binds a name and has no operator for it.
-  - Qt's 'QList<qreal> QPen::dashPattern() const': gives a type Python has no
-    way to take yet.
-  - Qt's 'void QPen::setDashPattern(const QList<qreal> &pattern)': names
-    'QList<qreal>', which has no cute class yet.
   - Qt's 'QVariant QPen::operator QVariant() const': an operator Python has
     no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QPen &a1)': an operator
@@ -100,9 +97,8 @@ class QPen(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPen back gives a copy the ritual made for Python, in
     a new cute QPen.
-  - Each name of Qt's QPen that has no cute function yet, 'dashPattern',
-    'data_ptr', 'setDashPattern', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QPen that has no cute function yet, 'data_ptr', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +151,22 @@ class QPen(CuteMixin, metaclass=MetaCute):
     """
     #  Qt::PenStyle QPen::style() const
     return Qt.PenStyle(self.uglySide.call('ritual_ZNK4QPen5styleEv'))
+
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QPen::dashPattern() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpen.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QPen::dashPattern() const
+    address = self.uglySide.call('ritual_ZNK4QPen11dashPatternEv')
+    return QList[float]._cuteOwning(address)
 
   def dashOffset(self) -> float:
     """
@@ -344,6 +356,26 @@ class QPen(CuteMixin, metaclass=MetaCute):
     #  void QPen::setStyle(Qt::PenStyle a0)
     self.uglySide.call('ritual_ZN4QPen8setStyleEN2Qt8PenStyleE', s.value)
 
+  @overload(QList[float])
+  def setDashPattern(self, pattern: QList[float]) -> None:
+    """
+    Calls Qt's 'void QPen::setDashPattern(const QList<qreal> &pattern)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpen.html#setDashPattern
+
+    Parameters
+    ----------
+
+    pattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPen::setDashPattern(const QList<qreal> &pattern)
+    self.uglySide.call(
+        'ritual_ZN4QPen14setDashPatternERK5QListIdE', self._valueOf(pattern),
+    )
+
   @overload(float)
   def setDashOffset(self, doffset: float) -> None:
     """
@@ -505,6 +537,17 @@ class QPen(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPen:
+    """
+    Gives a new QPen made by Qt's copy constructor: a C++ QPen of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QPen(self)
+
+  def __deepcopy__(self, memo: dict) -> QPen:
+    """As '__copy__': C++ copies a QPen whole."""
+    return QPen(self)
 
   @overload(THIS)
   def __eq__(self, p: QPen) -> bool:
@@ -812,17 +855,6 @@ class QPen(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN4QPen6detachEv')
 
   @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QPen::dashPattern() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QPen.dashPattern' has no cute function yet. Qt's 'QList<qreal> "
-        "QPen::dashPattern() const': gives a type Python has no way to take "
-        "yet.")
-
-  @staticmethod
   def data_ptr(*__, **_) -> Never:
     """
     Qt's 'DataPtr &QPen::data_ptr()': gives
@@ -834,13 +866,14 @@ class QPen(CuteMixin, metaclass=MetaCute):
         "'QExplicitlySharedDataPointer<QPenPrivate>', which has no cute "
         "class yet.")
 
-  @staticmethod
-  def setDashPattern(*__, **_) -> Never:
-    """
-    Qt's 'void QPen::setDashPattern(const QList<qreal> &pattern)': names
-    'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QPen.setDashPattern' has no cute function yet. Qt's 'void "
-        "QPen::setDashPattern(const QList<qreal> &pattern)': names "
-        "'QList<qreal>', which has no cute class yet.")
+
+#  Qt's 'QList<QPen>': the list of QPen, which 'QList[QPen]' gives. It is
+#  made here, so that there is one as soon as there can be a QPen.
+QList.createKind(
+    QPen, 'value',
+    make='ritual_list_make_QPen',
+    add='ritual_list_add_QPen',
+    size='ritual_list_size_QPen',
+    at='ritual_list_at_QPen',
+    drop='ritual_list_drop_QPen',
+)

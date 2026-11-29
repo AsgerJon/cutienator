@@ -26,3 +26,53 @@ extern "C" Q_DECL_EXPORT
 QQuickStackLayoutPrivate *ritual_ZN24QQuickStackLayoutPrivateC1Ev() {
   return new QQuickStackLayoutPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickStackLayoutPrivate::count
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickStackLayoutPrivate5count(
+    QQuickStackLayoutPrivate *self) {
+  return self->count;
+}
+
+//  writes the data member int QQuickStackLayoutPrivate::count
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickStackLayoutPrivate5count(
+    QQuickStackLayoutPrivate *self,
+    int value) {
+  self->count = value;
+}
+
+//  reads the data member int QQuickStackLayoutPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QQuickStackLayoutPrivate12currentIndex(
+    QQuickStackLayoutPrivate *self) {
+  return self->currentIndex;
+}
+
+//  writes the data member int QQuickStackLayoutPrivate::currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickStackLayoutPrivate12currentIndex(
+    QQuickStackLayoutPrivate *self,
+    int value) {
+  self->currentIndex = value;
+}
+
+//  reads the data member bool QQuickStackLayoutPrivate::explicitCurrentIndex
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickStackLayoutPrivate20explicitCurrentIndex(
+    QQuickStackLayoutPrivate *self) {
+  return self->explicitCurrentIndex;
+}
+
+//  writes the data member bool
+//      QQuickStackLayoutPrivate::explicitCurrentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickStackLayoutPrivate20explicitCurrentIndex(
+    QQuickStackLayoutPrivate *self,
+    bool value) {
+  self->explicitCurrentIndex = value;
+}

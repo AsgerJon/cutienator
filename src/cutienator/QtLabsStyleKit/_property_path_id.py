@@ -14,14 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 from . import QQSK
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class PropertyPathId(CuteMixin, metaclass=MetaCute):
@@ -37,9 +38,10 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's PropertyPathId that has a ritual and that Python can
-  call so far, 3 names in all: 'property', 'pathId', 'storageId'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 3 names in all: 'property', 'pathId', 'storageId'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  PropertyPathId that Python can read are attributes, 2 in all: 'm_property',
+  'm_groupStart'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +55,7 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -67,9 +69,6 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a PropertyPathId back gives a copy the ritual made for
     Python, in a new cute PropertyPathId.
-  - Each name of Qt's PropertyPathId that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside PropertyPathId, each a class in here as in
@@ -107,12 +106,37 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's PropertyPathId, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_property = Field()
+  m_groupStart = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_property.GET
+  def _getM_property(self) -> QQSK.Property:
+    """
+    Reads Qt's data member 'QQSK::Property PropertyPathId::m_property'.
+    """
+    #  reads the data member QQSK::Property PropertyPathId::m_property
+    return QQSK.Property(self.uglySide.call(
+        'ritual_get_14PropertyPathId10m_property',
+    ))
+
+  @m_groupStart.GET
+  def _getM_groupStart(self) -> int:
+    """
+    Reads Qt's data member 'PropertyPathId_t PropertyPathId::m_groupStart'.
+    """
+    #  reads the data member PropertyPathId_t PropertyPathId::m_groupStart
+    return self.uglySide.call('ritual_get_14PropertyPathId12m_groupStart')
 
   def property(self) -> QQSK.Property:
     """
@@ -166,6 +190,30 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_property.SET
+  def _setM_property(self, value: QQSK.Property) -> None:
+    """
+    Writes Qt's data member 'QQSK::Property PropertyPathId::m_property'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQSK.Property):
+      raise TypeException('m_property', value, QQSK.Property)
+    #  writes the data member QQSK::Property PropertyPathId::m_property
+    self.uglySide.call(
+        'ritual_set_14PropertyPathId10m_property', value.value,
+    )
+
+  @m_groupStart.SET
+  def _setM_groupStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'PropertyPathId_t PropertyPathId::m_groupStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_groupStart', value, int)
+    #  writes the data member PropertyPathId_t PropertyPathId::m_groupStart
+    self.uglySide.call('ritual_set_14PropertyPathId12m_groupStart', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,22 +222,41 @@ class PropertyPathId(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> PropertyPathId:
+    """
+    Gives a new PropertyPathId made by Qt's copy constructor: a C++
+    PropertyPathId of its own, which Python owns, holding what this one
+    holds.
+    """
+    return PropertyPathId(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertyPathId:
+    """As '__copy__': C++ copies a PropertyPathId whole."""
+    return PropertyPathId(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: PropertyPathId) -> None:
     """
-    Qt's 'PropertyPathId::PropertyPathId(const QQSK::Property property, const
-    PropertyPathId_t groupStart, QQSK::PropertyGroup subtype)': takes a type
-    Python has no way to hand over yet.
+    Notes what was given, for Qt's 'PropertyPathId::PropertyPathId(const
+    PropertyPathId &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/propertypathid.html#PropertyPathId
+
+    Parameters
+    ----------
+
+    other : PropertyPathId
+      Passed on as a value: Qt reads the C++ PropertyPathId, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'PropertyPathId.__init__' has no cute function yet. Qt's "
-        "'PropertyPathId::PropertyPathId(const QQSK::Property property, "
-        "const PropertyPathId_t groupStart, QQSK::PropertyGroup subtype)': "
-        "takes a type Python has no way to hand over yet.")
+    #  PropertyPathId::PropertyPathId(const PropertyPathId &other)
+    self._noteCreation(PropertyPathId, lambda: Rituals.call(
+        'ritual_ZN14PropertyPathIdC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

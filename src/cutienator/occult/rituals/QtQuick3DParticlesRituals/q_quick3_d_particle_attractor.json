@@ -91,6 +91,68 @@
     ],
     "ritual_own_ZN25QQuick3DParticleAttractor14affectParticleERK20QQuick3DParticleDataP27QQuick3DParticleDataCurrentf": [
       "nothing", "address", "address", "address", "float"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor7m_shape": ["address", "address"],
+    "ritual_set_25QQuick3DParticleAttractor7m_shape": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor19m_shapePositionList": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor19m_shapePositionList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor11m_centerPos": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor11m_centerPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor19m_particleTransform": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor19m_particleTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor12m_shapeDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor12m_shapeDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor10m_duration": ["int", "address"],
+    "ritual_set_25QQuick3DParticleAttractor10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor19m_durationVariation": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor19m_durationVariation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor19m_positionVariation": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor19m_positionVariation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor11m_hideAtEnd": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor11m_hideAtEnd": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor20m_useCachedPositions": [
+      "bool", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor20m_useCachedPositions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuick3DParticleAttractor17m_positionsAmount": [
+      "int", "address"
+    ],
+    "ritual_set_25QQuick3DParticleAttractor17m_positionsAmount": [
+      "nothing", "address", "int"
     ]
   }
 }

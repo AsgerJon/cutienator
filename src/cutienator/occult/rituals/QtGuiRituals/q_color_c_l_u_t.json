@@ -15,6 +15,26 @@
     "ritual_ZNK10QColorCLUT5applyERK12QColorVector": [
       "address", "address", "address"
     ],
-    "ritual_ZN10QColorCLUTD1Ev": ["nothing", "address"]
+    "ritual_ZN10QColorCLUTD1Ev": ["nothing", "address"],
+    "ritual_ZN10QColorCLUTC1Ev": ["address"],
+    "ritual_ZN10QColorCLUTC1ERKS_": ["address", "address"],
+    "ritual_get_10QColorCLUT11gridPointsX": ["unsigned int", "address"],
+    "ritual_set_10QColorCLUT11gridPointsX": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QColorCLUT11gridPointsY": ["unsigned int", "address"],
+    "ritual_set_10QColorCLUT11gridPointsY": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QColorCLUT11gridPointsZ": ["unsigned int", "address"],
+    "ritual_set_10QColorCLUT11gridPointsZ": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QColorCLUT11gridPointsW": ["unsigned int", "address"],
+    "ritual_set_10QColorCLUT11gridPointsW": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QColorCLUT5table": ["address", "address"],
+    "ritual_set_10QColorCLUT5table": ["nothing", "address", "address"]
   }
 }

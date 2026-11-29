@@ -72,6 +72,26 @@
     "ritual_ZN22QQuickItemViewAttached6reusedEv": ["nothing", "address"],
     "ritual_take_QQuickItemViewAttached": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuickItemViewAttached11m_isCurrent": ["bool", "address"],
+    "ritual_set_22QQuickItemViewAttached11m_isCurrent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickItemViewAttached13m_delayRemove": ["bool", "address"],
+    "ritual_set_22QQuickItemViewAttached13m_delayRemove": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickItemViewAttached9m_section": ["text", "address"],
+    "ritual_set_22QQuickItemViewAttached9m_section": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickItemViewAttached13m_prevSection": ["text", "address"],
+    "ritual_set_22QQuickItemViewAttached13m_prevSection": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QQuickItemViewAttached13m_nextSection": ["text", "address"],
+    "ritual_set_22QQuickItemViewAttached13m_nextSection": [
+      "nothing", "address", "text"
     ]
   }
 }

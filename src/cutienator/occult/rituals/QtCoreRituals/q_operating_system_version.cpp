@@ -65,3 +65,19 @@ void ritual_ZN23QOperatingSystemVersionD1Ev(QOperatingSystemVersion *self) {
 }
 
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED) && !defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED) && !defined(Q_QDOC)
+
+//  QOperatingSystemVersion::QOperatingSystemVersion(const
+//      QOperatingSystemVersion &other)
+extern "C" Q_DECL_EXPORT
+QOperatingSystemVersion *ritual_ZN23QOperatingSystemVersionC1ERKS_(
+    const QOperatingSystemVersion *other) {
+  return new QOperatingSystemVersion(*other);
+}
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(QT_BOOTSTRAPPED) && !defined(Q_QDOC)

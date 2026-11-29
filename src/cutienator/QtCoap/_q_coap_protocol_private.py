@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +58,11 @@ class QCoapProtocolPrivate(QObjectPrivate):
   'isTokenRegistered', 'isRequestRegistered', 'requestForToken',
   'lastReplyForToken', 'findRequestByMessageId', 'findRequestByUserReply',
   'forgetExchange', 'forgetExchangeReplies', 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QCoapProtocolPrivate that Python can read are attributes, 6 in all:
+  'blockSize', 'maximumRetransmitCount', 'ackTimeout',
+  'maximumServerResponseDelay', 'minimumTokenSize', 'ackRandomFactor'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +122,85 @@ class QCoapProtocolPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapProtocolPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  blockSize = Field()
+  maximumRetransmitCount = Field()
+  ackTimeout = Field()
+  maximumServerResponseDelay = Field()
+  minimumTokenSize = Field()
+  ackRandomFactor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blockSize.GET
+  def _getBlockSize(self) -> int:
+    """
+    Reads Qt's data member 'quint16 QCoapProtocolPrivate::blockSize'.
+    """
+    #  reads the data member quint16 QCoapProtocolPrivate::blockSize
+    return self.uglySide.call('ritual_get_20QCoapProtocolPrivate9blockSize')
+
+  @maximumRetransmitCount.GET
+  def _getMaximumRetransmitCount(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QCoapProtocolPrivate::maximumRetransmitCount'.
+    """
+    #  reads the data member uint
+    #      QCoapProtocolPrivate::maximumRetransmitCount
+    return self.uglySide.call(
+        'ritual_get_20QCoapProtocolPrivate22maximumRetransmitCount',
+    )
+
+  @ackTimeout.GET
+  def _getAckTimeout(self) -> int:
+    """
+    Reads Qt's data member 'uint QCoapProtocolPrivate::ackTimeout'.
+    """
+    #  reads the data member uint QCoapProtocolPrivate::ackTimeout
+    return self.uglySide.call(
+        'ritual_get_20QCoapProtocolPrivate10ackTimeout',
+    )
+
+  @maximumServerResponseDelay.GET
+  def _getMaximumServerResponseDelay(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QCoapProtocolPrivate::maximumServerResponseDelay'.
+    """
+    #  reads the data member uint
+    #      QCoapProtocolPrivate::maximumServerResponseDelay
+    return self.uglySide.call(
+        'ritual_get_20QCoapProtocolPrivate26maximumServerResponseDelay',
+    )
+
+  @minimumTokenSize.GET
+  def _getMinimumTokenSize(self) -> int:
+    """
+    Reads Qt's data member 'int QCoapProtocolPrivate::minimumTokenSize'.
+    """
+    #  reads the data member int QCoapProtocolPrivate::minimumTokenSize
+    return self.uglySide.call(
+        'ritual_get_20QCoapProtocolPrivate16minimumTokenSize',
+    )
+
+  @ackRandomFactor.GET
+  def _getAckRandomFactor(self) -> float:
+    """
+    Reads Qt's data member 'double QCoapProtocolPrivate::ackRandomFactor'.
+    """
+    #  reads the data member double QCoapProtocolPrivate::ackRandomFactor
+    return self.uglySide.call(
+        'ritual_get_20QCoapProtocolPrivate15ackRandomFactor',
+    )
 
   def generateUniqueMessageId(self) -> int:
     """
@@ -375,6 +454,87 @@ class QCoapProtocolPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @blockSize.SET
+  def _setBlockSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 QCoapProtocolPrivate::blockSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('blockSize', value, int)
+    #  writes the data member quint16 QCoapProtocolPrivate::blockSize
+    self.uglySide.call('ritual_set_20QCoapProtocolPrivate9blockSize', value)
+
+  @maximumRetransmitCount.SET
+  def _setMaximumRetransmitCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QCoapProtocolPrivate::maximumRetransmitCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumRetransmitCount', value, int)
+    #  writes the data member uint
+    #      QCoapProtocolPrivate::maximumRetransmitCount
+    self.uglySide.call(
+        'ritual_set_20QCoapProtocolPrivate22maximumRetransmitCount', value,
+    )
+
+  @ackTimeout.SET
+  def _setAckTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QCoapProtocolPrivate::ackTimeout'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ackTimeout', value, int)
+    #  writes the data member uint QCoapProtocolPrivate::ackTimeout
+    self.uglySide.call(
+        'ritual_set_20QCoapProtocolPrivate10ackTimeout', value,
+    )
+
+  @maximumServerResponseDelay.SET
+  def _setMaximumServerResponseDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QCoapProtocolPrivate::maximumServerResponseDelay'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumServerResponseDelay', value, int)
+    #  writes the data member uint
+    #      QCoapProtocolPrivate::maximumServerResponseDelay
+    self.uglySide.call(
+        'ritual_set_20QCoapProtocolPrivate26maximumServerResponseDelay',
+        value,
+    )
+
+  @minimumTokenSize.SET
+  def _setMinimumTokenSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCoapProtocolPrivate::minimumTokenSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minimumTokenSize', value, int)
+    #  writes the data member int QCoapProtocolPrivate::minimumTokenSize
+    self.uglySide.call(
+        'ritual_set_20QCoapProtocolPrivate16minimumTokenSize', value,
+    )
+
+  @ackRandomFactor.SET
+  def _setAckRandomFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QCoapProtocolPrivate::ackRandomFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('ackRandomFactor', value, int, float)
+    #  writes the data member double QCoapProtocolPrivate::ackRandomFactor
+    self.uglySide.call(
+        'ritual_set_20QCoapProtocolPrivate15ackRandomFactor', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

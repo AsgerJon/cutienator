@@ -107,3 +107,26 @@ void ritual_own_ZN24QQuickUniformAnimatorJob10invalidateEv(
 }
 
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+
+//  reads the data member QByteArray QQuickUniformAnimatorJob::m_uniform
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QQuickUniformAnimatorJob9m_uniform(
+    QQuickUniformAnimatorJob *self) {
+  return &self->m_uniform;
+}
+
+//  writes the data member QByteArray QQuickUniformAnimatorJob::m_uniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickUniformAnimatorJob9m_uniform(
+    QQuickUniformAnimatorJob *self,
+    const QByteArray *value) {
+  self->m_uniform = *value;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)

@@ -258,6 +258,18 @@ class QOpcUaErrorState(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaErrorState:
+    """
+    Gives a new QOpcUaErrorState made by Qt's copy constructor: a C++
+    QOpcUaErrorState of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaErrorState(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaErrorState:
+    """As '__copy__': C++ copies a QOpcUaErrorState whole."""
+    return QOpcUaErrorState(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

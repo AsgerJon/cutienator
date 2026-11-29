@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN33QWebEngineCertificateErrorDerivedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QWebEngineCertificateErrorDerivedC1Ev": ["address"],
+    "ritual_ZN33QWebEngineCertificateErrorDerivedC1ERKS_": [
+      "address", "address"
     ]
   }
 }

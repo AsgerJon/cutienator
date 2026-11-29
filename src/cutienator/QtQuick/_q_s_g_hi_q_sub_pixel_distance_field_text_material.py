@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSGDistanceFieldTextMaterial, QSGRendererInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -47,8 +48,8 @@ class QSGHiQSubPixelDistanceFieldTextMaterial(QSGDistanceFieldTextMaterial):
 
   Every function of Qt's QSGHiQSubPixelDistanceFieldTextMaterial that has a
   ritual and that Python can call so far, 3 names in all: 'type',
-  'createShader', 'setColor'. None can be made from Python: one comes out of
-  a function of another class that gives one back.
+  'createShader', 'setColor'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What to expect
   --------------
@@ -198,6 +199,23 @@ class QSGHiQSubPixelDistanceFieldTextMaterial(QSGDistanceFieldTextMaterial):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGHiQSubPixelDistanceFieldTextMaterial::
+    QSGHiQSubPixelDistanceFieldTextMaterial()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsghiqsubpixeldistancefieldtextmaterial.html
+    """
+    #  QSGHiQSubPixelDistanceFieldTextMaterial::
+    #      QSGHiQSubPixelDistanceFieldTextMaterial()
+    self._noteCreation(
+        QSGHiQSubPixelDistanceFieldTextMaterial, lambda: Rituals.call(
+            'ritual_ZN39QSGHiQSubPixelDistanceFieldTextMaterialC1Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

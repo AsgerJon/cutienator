@@ -14,10 +14,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,12 +42,15 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuick3DXrInputAction that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'value', 'pressed',
-  'actionName', 'classBegin', 'componentComplete', 'hand', 'enabled',
-  'controller', 'valueChanged', 'pressedChanged', 'triggered',
+  Python can call so far, 18 names in all: 'metaObject', 'value', 'pressed',
+  'actionName', 'actionId', 'classBegin', 'componentComplete', 'hand',
+  'enabled', 'controller', 'valueChanged', 'pressedChanged', 'triggered',
   'actionNameChanged', 'actionIdChanged', 'handChanged', 'enabledChanged',
   'controllerChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuick3DXrInputAction that Python can read are attributes, 7 in all:
+  'm_actionName', 'm_value', 'm_pressed', 'm_componentComplete', 'm_enabled',
+  'm_controller', 'm_actionIds'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,8 +61,6 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuick3DXrInputAction::~QQuick3DXrInputAction()': the destructor:
     Python never removes a C++ QQuick3DXrInputAction.
-  - Qt's 'QList<Action> QQuick3DXrInputAction::actionId() const': gives a
-    type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -80,7 +83,7 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QQuick3DXrInputAction that has no cute function yet,
-    '__init__', 'actionId', 'setActionId', 'setActionName', 'setController',
+    '__init__', 'setActionId', 'setActionName', 'setController',
     'setEnabled', 'setHand', 'setPressed', 'setValue', holds a function that
     raises 'NotImplementedError', and its docstring says why.
   """
@@ -143,6 +146,19 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
     ControllerRight = Kee[int](1)
     ControllerNone = Kee[int](2)
 
+  #  Qt's 'QList<QQuick3DXrInputAction::Action>': the list of
+  #  QQuick3DXrInputAction::Action, which 'QList[Action]' gives. It is made
+  #  here, so that there is one as soon as there can be a
+  #  QQuick3DXrInputAction::Action.
+  QList.createKind(
+      Action, 'enum',
+      make='ritual_list_make_QQuick3DXrInputAction__Action',
+      add='ritual_list_add_QQuick3DXrInputAction__Action',
+      size='ritual_list_size_QQuick3DXrInputAction__Action',
+      at='ritual_list_at_QQuick3DXrInputAction__Action',
+      drop='ritual_list_drop_QQuick3DXrInputAction__Action',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,12 +190,93 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrInputAction, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_actionName = Field()
+  m_value = Field()
+  m_pressed = Field()
+  m_componentComplete = Field()
+  m_enabled = Field()
+  m_controller = Field()
+  m_actionIds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionName.GET
+  def _getM_actionName(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuick3DXrInputAction::m_actionName'.
+    """
+    #  reads the data member QString QQuick3DXrInputAction::m_actionName
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DXrInputAction12m_actionName',
+    )
+
+  @m_value.GET
+  def _getM_value(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DXrInputAction::m_value'.
+    """
+    #  reads the data member float QQuick3DXrInputAction::m_value
+    return self.uglySide.call('ritual_get_21QQuick3DXrInputAction7m_value')
+
+  @m_pressed.GET
+  def _getM_pressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrInputAction::m_pressed'.
+    """
+    #  reads the data member bool QQuick3DXrInputAction::m_pressed
+    return self.uglySide.call('ritual_get_21QQuick3DXrInputAction9m_pressed')
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrInputAction::m_componentComplete'.
+    """
+    #  reads the data member bool QQuick3DXrInputAction::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_21QQuick3DXrInputAction19m_componentComplete',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrInputAction::m_enabled'.
+    """
+    #  reads the data member bool QQuick3DXrInputAction::m_enabled
+    return self.uglySide.call('ritual_get_21QQuick3DXrInputAction9m_enabled')
+
+  @m_controller.GET
+  def _getM_controller(self) -> Controller:
+    """
+    Reads Qt's data member 'QQuick3DXrInputAction::Controller
+    QQuick3DXrInputAction::m_controller'.
+    """
+    #  reads the data member Controller QQuick3DXrInputAction::m_controller
+    return QQuick3DXrInputAction.Controller(self.uglySide.call(
+        'ritual_get_21QQuick3DXrInputAction12m_controller',
+    ))
+
+  @m_actionIds.GET
+  def _getM_actionIds(self) -> QList[Action]:
+    """
+    Reads Qt's data member 'QList<QQuick3DXrInputAction::Action>
+    QQuick3DXrInputAction::m_actionIds' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DXrInputAction. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<Action> QQuick3DXrInputAction::m_actionIds
+    address = self.uglySide.call(
+        'ritual_get_21QQuick3DXrInputAction11m_actionIds',
+    )
+    return QList[QQuick3DXrInputAction.Action]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -239,6 +336,25 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
         'ritual_ZNK21QQuick3DXrInputAction10actionNameEv',
     )
 
+  def actionId(self) -> QList[Action]:
+    """
+    Calls Qt's 'QList<Action> QQuick3DXrInputAction::actionId() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dxrinputaction.html#actionId
+
+    Returns
+    -------
+
+    QList[Action]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Action> QQuick3DXrInputAction::actionId() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QQuick3DXrInputAction8actionIdEv',
+    )
+    return QList[QQuick3DXrInputAction.Action]._cuteOwning(address)
+
   def hand(self) -> Controller:
     """
     Calls Qt's 'Controller QQuick3DXrInputAction::hand() const'.
@@ -290,6 +406,100 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_actionName.SET
+  def _setM_actionName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuick3DXrInputAction::m_actionName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_actionName', value, str)
+    #  writes the data member QString QQuick3DXrInputAction::m_actionName
+    self.uglySide.call(
+        'ritual_set_21QQuick3DXrInputAction12m_actionName', value,
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DXrInputAction::m_value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_value', value, int, float)
+    #  writes the data member float QQuick3DXrInputAction::m_value
+    self.uglySide.call('ritual_set_21QQuick3DXrInputAction7m_value', value)
+
+  @m_pressed.SET
+  def _setM_pressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrInputAction::m_pressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressed', value, bool)
+    #  writes the data member bool QQuick3DXrInputAction::m_pressed
+    self.uglySide.call('ritual_set_21QQuick3DXrInputAction9m_pressed', value)
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DXrInputAction::m_componentComplete'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool QQuick3DXrInputAction::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_21QQuick3DXrInputAction19m_componentComplete', value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrInputAction::m_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuick3DXrInputAction::m_enabled
+    self.uglySide.call('ritual_set_21QQuick3DXrInputAction9m_enabled', value)
+
+  @m_controller.SET
+  def _setM_controller(self, value: Controller) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrInputAction::Controller
+    QQuick3DXrInputAction::m_controller'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrInputAction.Controller):
+      raise TypeException(
+          'm_controller', value, QQuick3DXrInputAction.Controller)
+    #  writes the data member Controller QQuick3DXrInputAction::m_controller
+    self.uglySide.call(
+        'ritual_set_21QQuick3DXrInputAction12m_controller', value.value,
+    )
+
+  @m_actionIds.SET
+  def _setM_actionIds(self, value: QList[Action]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DXrInputAction::Action>
+    QQuick3DXrInputAction::m_actionIds'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DXrInputAction.Action](value)
+    if not isinstance(value, QList[QQuick3DXrInputAction.Action]):
+      raise TypeException(
+          'm_actionIds', value, QList[QQuick3DXrInputAction.Action])
+    #  writes the data member QList<Action>
+    #      QQuick3DXrInputAction::m_actionIds
+    self.uglySide.call(
+        'ritual_set_21QQuick3DXrInputAction11m_actionIds',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,17 +656,6 @@ class QQuick3DXrInputAction(QObject, QQmlParserStatus):
     self.uglySide.call(
         'ritual_ZN21QQuick3DXrInputAction17controllerChangedEv',
     )
-
-  @staticmethod
-  def actionId(*__, **_) -> Never:
-    """
-    Qt's 'QList<Action> QQuick3DXrInputAction::actionId() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuick3DXrInputAction.actionId' has no cute function yet. Qt's "
-        "'QList<Action> QQuick3DXrInputAction::actionId() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def setActionId(*__, **_) -> Never:

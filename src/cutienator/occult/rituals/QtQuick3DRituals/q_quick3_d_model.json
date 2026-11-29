@@ -235,6 +235,124 @@
     ],
     "ritual_drop_QQuick3DModel__QQmlListProperty_QQuick3DMorphTarget": [
       "nothing", "address"
+    ],
+    "ritual_get_13QQuick3DModel8m_source": ["address", "address"],
+    "ritual_set_13QQuick3DModel8m_source": ["nothing", "address", "address"],
+    "ritual_get_13QQuick3DModel17m_dirtyAttributes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QQuick3DModel17m_dirtyAttributes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QQuick3DModel14m_morphTargets": ["address", "address"],
+    "ritual_set_13QQuick3DModel14m_morphTargets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel10m_geometry": ["address", "address"],
+    "ritual_set_13QQuick3DModel10m_geometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel8m_bounds": ["address", "address"],
+    "ritual_set_13QQuick3DModel8m_bounds": ["nothing", "address", "address"],
+    "ritual_get_13QQuick3DModel10m_skeleton": ["address", "address"],
+    "ritual_set_13QQuick3DModel10m_skeleton": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel18m_inverseBindPoses": ["address", "address"],
+    "ritual_set_13QQuick3DModel18m_inverseBindPoses": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel12m_instancing": ["address", "address"],
+    "ritual_set_13QQuick3DModel12m_instancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel14m_instanceRoot": ["address", "address"],
+    "ritual_set_13QQuick3DModel14m_instanceRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel20m_geometryConnection": [
+      "address", "address"
+    ],
+    "ritual_set_13QQuick3DModel20m_geometryConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel22m_instancingConnection": [
+      "address", "address"
+    ],
+    "ritual_set_13QQuick3DModel22m_instancingConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel11m_depthBias": ["float", "address"],
+    "ritual_set_13QQuick3DModel11m_depthBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QQuick3DModel14m_castsShadows": ["bool", "address"],
+    "ritual_set_13QQuick3DModel14m_castsShadows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DModel17m_receivesShadows": ["bool", "address"],
+    "ritual_set_13QQuick3DModel17m_receivesShadows": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DModel10m_pickable": ["bool", "address"],
+    "ritual_set_13QQuick3DModel10m_pickable": ["nothing", "address", "bool"],
+    "ritual_get_13QQuick3DModel21m_receivesReflections": ["bool", "address"],
+    "ritual_set_13QQuick3DModel21m_receivesReflections": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DModel18m_castsReflections": ["bool", "address"],
+    "ritual_set_13QQuick3DModel18m_castsReflections": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DModel21m_usedInBakedLighting": ["bool", "address"],
+    "ritual_set_13QQuick3DModel21m_usedInBakedLighting": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DModel24m_lightmapBaseResolution": [
+      "int", "address"
+    ],
+    "ritual_set_13QQuick3DModel24m_lightmapBaseResolution": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QQuick3DModel15m_bakedLightmap": ["address", "address"],
+    "ritual_set_13QQuick3DModel15m_bakedLightmap": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel31m_bakedLightmapSignalConnection": [
+      "address", "address"
+    ],
+    "ritual_set_13QQuick3DModel31m_bakedLightmapSignalConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQuick3DModel6m_skin": ["address", "address"],
+    "ritual_set_13QQuick3DModel6m_skin": ["nothing", "address", "address"],
+    "ritual_get_13QQuick3DModel18m_instancingLodMin": ["float", "address"],
+    "ritual_set_13QQuick3DModel18m_instancingLodMin": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QQuick3DModel18m_instancingLodMax": ["float", "address"],
+    "ritual_set_13QQuick3DModel18m_instancingLodMax": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QQuick3DModel21m_instancingLodFactor": ["float", "address"],
+    "ritual_set_13QQuick3DModel21m_instancingLodFactor": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QQuick3DModel19m_levelOfDetailBias": ["float", "address"],
+    "ritual_set_13QQuick3DModel19m_levelOfDetailBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QQuick3DModel15m_texelsPerUnit": ["float", "address"],
+    "ritual_set_13QQuick3DModel15m_texelsPerUnit": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QQuick3DModel21m_motionVectorEnabled": ["bool", "address"],
+    "ritual_set_13QQuick3DModel21m_motionVectorEnabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQuick3DModel19m_motionVectorScale": ["float", "address"],
+    "ritual_set_13QQuick3DModel19m_motionVectorScale": [
+      "nothing", "address", "float"
     ]
   }
 }

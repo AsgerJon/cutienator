@@ -15,6 +15,23 @@
     "ritual_ZNK26QQmlInstantiationInterrupt15shouldInterruptEv": [
       "bool", "address"
     ],
-    "ritual_ZN26QQmlInstantiationInterruptD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQmlInstantiationInterruptD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQmlInstantiationInterruptC1ERKS_": ["address", "address"],
+    "ritual_get_26QQmlInstantiationInterrupt4mode": ["int", "address"],
+    "ritual_set_26QQmlInstantiationInterrupt4mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQmlInstantiationInterrupt8deadline": [
+      "address", "address"
+    ],
+    "ritual_set_26QQmlInstantiationInterrupt8deadline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQmlInstantiationInterrupt8runWhile": [
+      "address", "address"
+    ],
+    "ritual_set_26QQmlInstantiationInterrupt8runWhile": [
+      "nothing", "address", "address"
+    ]
   }
 }

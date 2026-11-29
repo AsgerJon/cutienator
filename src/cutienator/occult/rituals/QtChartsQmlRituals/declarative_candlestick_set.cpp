@@ -76,3 +76,42 @@ void ritual_ZN25DeclarativeCandlestickSet18handleBrushChangedEv(
 }
 
 #endif  // QT_CONFIG(charts_candlestick_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_candlestick_chart)
+#include <QtGui/qimage.h>
+
+//  reads the data member QString DeclarativeCandlestickSet::m_brushFilename
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25DeclarativeCandlestickSet15m_brushFilename(
+    DeclarativeCandlestickSet *self) {
+  return new QString(self->m_brushFilename);
+}
+
+//  writes the data member QString DeclarativeCandlestickSet::m_brushFilename
+extern "C" Q_DECL_EXPORT
+void ritual_set_25DeclarativeCandlestickSet15m_brushFilename(
+    DeclarativeCandlestickSet *self,
+    const QString *value) {
+  self->m_brushFilename = *value;
+}
+
+//  reads the data member QImage DeclarativeCandlestickSet::m_brushImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_25DeclarativeCandlestickSet12m_brushImage(
+    DeclarativeCandlestickSet *self) {
+  return &self->m_brushImage;
+}
+
+//  writes the data member QImage DeclarativeCandlestickSet::m_brushImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_25DeclarativeCandlestickSet12m_brushImage(
+    DeclarativeCandlestickSet *self,
+    const QImage *value) {
+  self->m_brushImage = *value;
+}
+
+#endif  // QT_CONFIG(charts_candlestick_chart)

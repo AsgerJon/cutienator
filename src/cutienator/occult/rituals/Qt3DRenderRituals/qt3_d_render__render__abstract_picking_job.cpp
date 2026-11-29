@@ -85,3 +85,92 @@ bool ritual_take_Qt3DRender_Render_AbstractPickingJob(
     void *call) {
   return static_cast<CuteQt3DRender_Render_AbstractPickingJob *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member NodeManagers *
+//      Qt3DRender::Render::AbstractPickingJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::NodeManagers *ritual_get_10Qt3DRender6Render18AbstractPickingJob9m_manager(
+    Qt3DRender::Render::AbstractPickingJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member NodeManagers *
+//      Qt3DRender::Render::AbstractPickingJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18AbstractPickingJob9m_manager(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::NodeManagers *value) {
+  self->m_manager = value;
+}
+
+//  reads the data member Entity *
+//      Qt3DRender::Render::AbstractPickingJob::m_node
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Entity *ritual_get_10Qt3DRender6Render18AbstractPickingJob6m_node(
+    Qt3DRender::Render::AbstractPickingJob *self) {
+  return self->m_node;
+}
+
+//  writes the data member Entity *
+//      Qt3DRender::Render::AbstractPickingJob::m_node
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18AbstractPickingJob6m_node(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::Entity *value) {
+  self->m_node = value;
+}
+
+//  reads the data member FrameGraphNode *
+//      Qt3DRender::Render::AbstractPickingJob::m_frameGraphRoot
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::FrameGraphNode *ritual_get_10Qt3DRender6Render18AbstractPickingJob16m_frameGraphRoot(
+    Qt3DRender::Render::AbstractPickingJob *self) {
+  return self->m_frameGraphRoot;
+}
+
+//  writes the data member FrameGraphNode *
+//      Qt3DRender::Render::AbstractPickingJob::m_frameGraphRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18AbstractPickingJob16m_frameGraphRoot(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::FrameGraphNode *value) {
+  self->m_frameGraphRoot = value;
+}
+
+//  reads the data member RenderSettings *
+//      Qt3DRender::Render::AbstractPickingJob::m_renderSettings
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::RenderSettings *ritual_get_10Qt3DRender6Render18AbstractPickingJob16m_renderSettings(
+    Qt3DRender::Render::AbstractPickingJob *self) {
+  return self->m_renderSettings;
+}
+
+//  writes the data member RenderSettings *
+//      Qt3DRender::Render::AbstractPickingJob::m_renderSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18AbstractPickingJob16m_renderSettings(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    Qt3DRender::Render::RenderSettings *value) {
+  self->m_renderSettings = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::AbstractPickingJob::m_oneEnabledAtLeast
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAtLeast(
+    Qt3DRender::Render::AbstractPickingJob *self) {
+  return self->m_oneEnabledAtLeast;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::AbstractPickingJob::m_oneEnabledAtLeast
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render18AbstractPickingJob19m_oneEnabledAtLeast(
+    Qt3DRender::Render::AbstractPickingJob *self,
+    bool value) {
+  self->m_oneEnabledAtLeast = value;
+}

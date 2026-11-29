@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime22CallPossiblyDirectEvalD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime22CallPossiblyDirectEvalC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime22CallPossiblyDirectEvalC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

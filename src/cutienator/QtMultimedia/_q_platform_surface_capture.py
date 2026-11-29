@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -55,6 +57,9 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   'setIgnoreDropShadow', 'ignoreDropShadow', 'setActiveInternal',
   'updateError', 'sourceChanged', 'errorOccurred'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QPlatformSurfaceCapture that Python can read are
+  attributes, 3 in all: 'm_active', 'm_ignoreCursor', 'm_ignoreDropShadow';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -197,12 +202,51 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformSurfaceCapture, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_active = Field()
+  m_ignoreCursor = Field()
+  m_ignoreDropShadow = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformSurfaceCapture::m_active'.
+    """
+    #  reads the data member bool QPlatformSurfaceCapture::m_active
+    return self.uglySide.call(
+        'ritual_get_23QPlatformSurfaceCapture8m_active',
+    )
+
+  @m_ignoreCursor.GET
+  def _getM_ignoreCursor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlatformSurfaceCapture::m_ignoreCursor'.
+    """
+    #  reads the data member bool QPlatformSurfaceCapture::m_ignoreCursor
+    return self.uglySide.call(
+        'ritual_get_23QPlatformSurfaceCapture14m_ignoreCursor',
+    )
+
+  @m_ignoreDropShadow.GET
+  def _getM_ignoreDropShadow(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPlatformSurfaceCapture::m_ignoreDropShadow'.
+    """
+    #  reads the data member bool QPlatformSurfaceCapture::m_ignoreDropShadow
+    return self.uglySide.call(
+        'ritual_get_23QPlatformSurfaceCapture18m_ignoreDropShadow',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -302,6 +346,47 @@ class QPlatformSurfaceCapture(QPlatformVideoSource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformSurfaceCapture::m_active'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool QPlatformSurfaceCapture::m_active
+    self.uglySide.call(
+        'ritual_set_23QPlatformSurfaceCapture8m_active', value,
+    )
+
+  @m_ignoreCursor.SET
+  def _setM_ignoreCursor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlatformSurfaceCapture::m_ignoreCursor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ignoreCursor', value, bool)
+    #  writes the data member bool QPlatformSurfaceCapture::m_ignoreCursor
+    self.uglySide.call(
+        'ritual_set_23QPlatformSurfaceCapture14m_ignoreCursor', value,
+    )
+
+  @m_ignoreDropShadow.SET
+  def _setM_ignoreDropShadow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPlatformSurfaceCapture::m_ignoreDropShadow'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_ignoreDropShadow', value, bool)
+    #  writes the data member bool
+    #      QPlatformSurfaceCapture::m_ignoreDropShadow
+    self.uglySide.call(
+        'ritual_set_23QPlatformSurfaceCapture18m_ignoreDropShadow', value,
+    )
 
   @overload(bool)
   def setActive(self, active: bool) -> None:

@@ -179,3 +179,88 @@ void ritual_drop_QQmlJSMetaParameter__QSharedPointer_const_QQmlJSScope(
     QSharedPointer<const QQmlJSScope> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSMetaParameter::QQmlJSMetaParameter(const QQmlJSMetaParameter
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaParameter *ritual_ZN19QQmlJSMetaParameterC1ERKS_(
+    const QQmlJSMetaParameter *other) {
+  return new QQmlJSMetaParameter(*other);
+}
+
+//  reads the data member QString QQmlJSMetaParameter::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlJSMetaParameter6m_name(QQmlJSMetaParameter *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQmlJSMetaParameter::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSMetaParameter6m_name(
+    QQmlJSMetaParameter *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QQmlJSMetaParameter::m_typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QQmlJSMetaParameter10m_typeName(
+    QQmlJSMetaParameter *self) {
+  return new QString(self->m_typeName);
+}
+
+//  writes the data member QString QQmlJSMetaParameter::m_typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSMetaParameter10m_typeName(
+    QQmlJSMetaParameter *self,
+    const QString *value) {
+  self->m_typeName = *value;
+}
+
+//  reads the data member Constness QQmlJSMetaParameter::m_typeQualifier
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaParameter::Constness ritual_get_19QQmlJSMetaParameter15m_typeQualifier(
+    QQmlJSMetaParameter *self) {
+  return self->m_typeQualifier;
+}
+
+//  writes the data member Constness QQmlJSMetaParameter::m_typeQualifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSMetaParameter15m_typeQualifier(
+    QQmlJSMetaParameter *self,
+    QQmlJSMetaParameter::Constness value) {
+  self->m_typeQualifier = value;
+}
+
+//  reads the data member bool QQmlJSMetaParameter::m_isPointer
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSMetaParameter11m_isPointer(
+    QQmlJSMetaParameter *self) {
+  return self->m_isPointer;
+}
+
+//  writes the data member bool QQmlJSMetaParameter::m_isPointer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSMetaParameter11m_isPointer(
+    QQmlJSMetaParameter *self,
+    bool value) {
+  self->m_isPointer = value;
+}
+
+//  reads the data member bool QQmlJSMetaParameter::m_isList
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QQmlJSMetaParameter8m_isList(QQmlJSMetaParameter *self) {
+  return self->m_isList;
+}
+
+//  writes the data member bool QQmlJSMetaParameter::m_isList
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlJSMetaParameter8m_isList(
+    QQmlJSMetaParameter *self,
+    bool value) {
+  self->m_isList = value;
+}

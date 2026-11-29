@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class RegExpObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class RegExpObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::RegExpObjectOffsetStruct yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's QV4::Heap::RegExpObjectOffsetStruct yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,9 +101,61 @@ class RegExpObjectOffsetStruct(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> RegExpObjectOffsetStruct:
+    """
+    Gives a new QV4::Heap::RegExpObjectOffsetStruct made by Qt's copy
+    constructor: a C++ QV4::Heap::RegExpObjectOffsetStruct of its own, which
+    Python owns, holding what this one holds.
+    """
+    return RegExpObjectOffsetStruct(self)
+
+  def __deepcopy__(self, memo: dict) -> RegExpObjectOffsetStruct:
+    """As '__copy__': C++ copies a QV4::Heap::RegExpObjectOffsetStruct whole."""
+    return RegExpObjectOffsetStruct(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::RegExpObjectOffsetStruct::RegExpObjectOffsetStruct()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-regexpobjectoffsetstruct.html
+    """
+    #  QV4::Heap::RegExpObjectOffsetStruct::RegExpObjectOffsetStruct()
+    self._noteCreation(RegExpObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap24RegExpObjectOffsetStructC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RegExpObjectOffsetStruct) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::RegExpObjectOffsetStruct::RegExpObjectOffsetStruct(const
+    QV4::Heap::RegExpObjectOffsetStruct &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-regexpobjectoffsetstruct.html
+
+    Parameters
+    ----------
+
+    other : RegExpObjectOffsetStruct
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::RegExpObjectOffsetStruct, which stays Python's own.
+    """
+    #  QV4::Heap::RegExpObjectOffsetStruct::RegExpObjectOffsetStruct(const
+    #      QV4::Heap::RegExpObjectOffsetStruct &other)
+    self._noteCreation(RegExpObjectOffsetStruct, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap24RegExpObjectOffsetStructC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::RegExpObjectOffsetStruct'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

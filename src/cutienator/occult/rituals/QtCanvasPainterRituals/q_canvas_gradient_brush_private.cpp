@@ -197,3 +197,118 @@ QCanvasBoxGradient * ritual_ZN27QCanvasGradientBrushPrivate6createI18QCanvasBoxG
     const QCanvasBrush *brush) {
   return new QCanvasBoxGradient(QCanvasGradientBrushPrivate::create<QCanvasBoxGradient>(*brush));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QCanvasGradientStops
+//      QCanvasGradientBrushPrivate::gradientStops
+extern "C" Q_DECL_EXPORT
+QList<QCanvasGradientStop> *ritual_get_27QCanvasGradientBrushPrivate13gradientStops(
+    QCanvasGradientBrushPrivate *self) {
+  return &self->gradientStops;
+}
+
+//  writes the data member QCanvasGradientStops
+//      QCanvasGradientBrushPrivate::gradientStops
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate13gradientStops(
+    QCanvasGradientBrushPrivate *self,
+    const QList<QCanvasGradientStop> *value) {
+  self->gradientStops = *value;
+}
+
+//  reads the data member QCanvasGradientData
+//      QCanvasGradientBrushPrivate::data
+extern "C" Q_DECL_EXPORT
+QCanvasGradientBrushPrivate::QCanvasGradientData *ritual_get_27QCanvasGradientBrushPrivate4data(
+    QCanvasGradientBrushPrivate *self) {
+  return &self->data;
+}
+
+//  writes the data member QCanvasGradientData
+//      QCanvasGradientBrushPrivate::data
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate4data(
+    QCanvasGradientBrushPrivate *self,
+    const QCanvasGradientBrushPrivate::QCanvasGradientData *value) {
+  self->data = *value;
+}
+
+//  reads the data member int QCanvasGradientBrushPrivate::imageId
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QCanvasGradientBrushPrivate7imageId(
+    QCanvasGradientBrushPrivate *self) {
+  return self->imageId;
+}
+
+//  writes the data member int QCanvasGradientBrushPrivate::imageId
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate7imageId(
+    QCanvasGradientBrushPrivate *self,
+    int value) {
+  self->imageId = value;
+}
+
+//  reads the data member qreal QCanvasGradientBrushPrivate::imageY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QCanvasGradientBrushPrivate6imageY(
+    QCanvasGradientBrushPrivate *self) {
+  return self->imageY;
+}
+
+//  writes the data member qreal QCanvasGradientBrushPrivate::imageY
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate6imageY(
+    QCanvasGradientBrushPrivate *self,
+    qreal value) {
+  self->imageY = value;
+}
+
+//  reads the data member QCPaint QCanvasGradientBrushPrivate::paint
+extern "C" Q_DECL_EXPORT
+QCPaint *ritual_get_27QCanvasGradientBrushPrivate5paint(
+    QCanvasGradientBrushPrivate *self) {
+  return &self->paint;
+}
+
+//  writes the data member QCPaint QCanvasGradientBrushPrivate::paint
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate5paint(
+    QCanvasGradientBrushPrivate *self,
+    const QCPaint *value) {
+  self->paint = *value;
+}
+
+//  reads the data member DirtyFlags QCanvasGradientBrushPrivate::dirty
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QCanvasGradientBrushPrivate5dirty(
+    QCanvasGradientBrushPrivate *self) {
+  return static_cast<int>(self->dirty.toInt());
+}
+
+//  writes the data member DirtyFlags QCanvasGradientBrushPrivate::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate5dirty(
+    QCanvasGradientBrushPrivate *self,
+    int value) {
+  self->dirty = QFlags<QCanvasGradientBrushPrivate::DirtyFlag>::fromInt(value);
+}
+
+//  reads the data member int QCanvasGradientBrushPrivate::textureId
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QCanvasGradientBrushPrivate9textureId(
+    QCanvasGradientBrushPrivate *self) {
+  return self->textureId;
+}
+
+//  writes the data member int QCanvasGradientBrushPrivate::textureId
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCanvasGradientBrushPrivate9textureId(
+    QCanvasGradientBrushPrivate *self,
+    int value) {
+  self->textureId = value;
+}

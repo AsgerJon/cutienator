@@ -391,3 +391,84 @@ bool ritual_take_QCanvasPainterItemPrivate(
 }
 
 #endif  // 1
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1
+#include <QtGui/qcolor.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  QCanvasPainterItemPrivate::QCanvasPainterItemPrivate()
+extern "C" Q_DECL_EXPORT
+QCanvasPainterItemPrivate *ritual_ZN25QCanvasPainterItemPrivateC1Ev() {
+  return new CuteQCanvasPainterItemPrivate();
+}
+
+//  reads the data member QCanvasPainterItemRenderer *
+//      QCanvasPainterItemPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+QCanvasPainterItemRenderer *ritual_get_25QCanvasPainterItemPrivate10m_renderer(
+    QCanvasPainterItemPrivate *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QCanvasPainterItemRenderer *
+//      QCanvasPainterItemPrivate::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasPainterItemPrivate10m_renderer(
+    QCanvasPainterItemPrivate *self,
+    QCanvasPainterItemRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member QColor QCanvasPainterItemPrivate::m_fillColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QCanvasPainterItemPrivate11m_fillColor(
+    QCanvasPainterItemPrivate *self) {
+  return &self->m_fillColor;
+}
+
+//  writes the data member QColor QCanvasPainterItemPrivate::m_fillColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasPainterItemPrivate11m_fillColor(
+    QCanvasPainterItemPrivate *self,
+    const QColor *value) {
+  self->m_fillColor = *value;
+}
+
+//  reads the data member QVariantMap QCanvasPainterItemPrivate::m_debugData
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_25QCanvasPainterItemPrivate11m_debugData(
+    QCanvasPainterItemPrivate *self) {
+  return &self->m_debugData;
+}
+
+//  writes the data member QVariantMap QCanvasPainterItemPrivate::m_debugData
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasPainterItemPrivate11m_debugData(
+    QCanvasPainterItemPrivate *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_debugData = *value;
+}
+
+//  reads the data member bool QCanvasPainterItemPrivate::m_debugDataChanged
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCanvasPainterItemPrivate18m_debugDataChanged(
+    QCanvasPainterItemPrivate *self) {
+  return self->m_debugDataChanged;
+}
+
+//  writes the data member bool QCanvasPainterItemPrivate::m_debugDataChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasPainterItemPrivate18m_debugDataChanged(
+    QCanvasPainterItemPrivate *self,
+    bool value) {
+  self->m_debugDataChanged = value;
+}
+
+#endif  // 1

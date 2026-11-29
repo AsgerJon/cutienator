@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -36,9 +37,8 @@ class Block(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::CompiledData::Block that has a ritual and that
-  Python can call so far, 2 names in all: 'calculateSize', 'align'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 2 names in all: 'calculateSize', 'align'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,9 +144,54 @@ class Block(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Block:
+    """
+    Gives a new QV4::CompiledData::Block made by Qt's copy constructor: a C++
+    QV4::CompiledData::Block of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Block(self)
+
+  def __deepcopy__(self, memo: dict) -> Block:
+    """As '__copy__': C++ copies a QV4::CompiledData::Block whole."""
+    return Block(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Block::Block()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-block.html#Block
+    """
+    #  QV4::CompiledData::Block::Block()
+    self._noteCreation(Block, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData5BlockC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Block) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Block::Block(const
+    QV4::CompiledData::Block &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-compileddata-block.html#Block
+
+    Parameters
+    ----------
+
+    other : Block
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Block, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::Block::Block(const QV4::CompiledData::Block &other)
+    self._noteCreation(Block, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData5BlockC1ERKS1_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

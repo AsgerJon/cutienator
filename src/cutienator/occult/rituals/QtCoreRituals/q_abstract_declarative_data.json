@@ -5,6 +5,8 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN24QAbstractDeclarativeDataD1Ev": ["nothing", "address"]
+    "ritual_ZN24QAbstractDeclarativeDataD1Ev": ["nothing", "address"],
+    "ritual_ZN24QAbstractDeclarativeDataC1Ev": ["address"],
+    "ritual_ZN24QAbstractDeclarativeDataC1ERKS_": ["address", "address"]
   }
 }

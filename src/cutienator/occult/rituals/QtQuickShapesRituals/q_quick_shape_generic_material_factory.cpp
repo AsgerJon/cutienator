@@ -705,3 +705,21 @@ void ritual_ZN33QQuickShapeGenericMaterialFactoryD1Ev(
     QQuickShapeGenericMaterialFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickShapeGenericMaterialFactory::QQuickShapeGenericMaterialFactory()
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericMaterialFactory *ritual_ZN33QQuickShapeGenericMaterialFactoryC1Ev() {
+  return new QQuickShapeGenericMaterialFactory();
+}
+
+//  QQuickShapeGenericMaterialFactory::QQuickShapeGenericMaterialFactory(cons
+//      t QQuickShapeGenericMaterialFactory &other)
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericMaterialFactory *ritual_ZN33QQuickShapeGenericMaterialFactoryC1ERKS_(
+    const QQuickShapeGenericMaterialFactory *other) {
+  return new QQuickShapeGenericMaterialFactory(*other);
+}

@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,11 +57,16 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickItemViewTransitioner that has a ritual and
-  that Python can call so far, 9 names in all: 'canTransition',
+  that Python can call so far, 10 names in all: 'canTransition',
   'transitionNextReposition', 'addToTargetLists', 'resetTargetLists',
-  'transitionObject', 'targetItems', 'setPopulateTransitionEnabled',
-  'populateTransitionEnabled', 'setChangeListener'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'transitionObject', 'targetIndexes', 'targetItems',
+  'setPopulateTransitionEnabled', 'populateTransitionEnabled',
+  'setChangeListener'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QQuickItemViewTransitioner that Python can read
+  are attributes, 8 in all: 'addTransitionIndexes', 'moveTransitionIndexes',
+  'removeTransitionIndexes', 'addTransitionTargets', 'moveTransitionTargets',
+  'removeTransitionTargets', 'changeListener', 'usePopulateTransition'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,10 +74,6 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQuickItemViewTransitioner::~QQuickItemViewTransitioner()': the
     destructor: Python removes its C++ QQuickItemViewTransitioner by it, and
     has no other use for it.
-  - Qt's 'const QList<int>
-    &QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransitioner::
-    TransitionType type) const': gives 'QList<int>', which has no cute class
-    yet.
   - Qt's 'void QQuickItemViewTransitioner::finishedTransition(
     QQuickItemViewTransitionJob *job, QQuickItemViewTransitionableItem
     *item)': names 'QQuickItemViewTransitionJob', which has no cute class
@@ -88,7 +92,7 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuickItemViewTransitioner back gives a copy the
     ritual made for Python, in a new cute QQuickItemViewTransitioner.
   - Each name of Qt's QQuickItemViewTransitioner that has no cute function
-    yet, 'finishedTransition', 'targetIndexes', holds a function that raises
+    yet, 'finishedTransition', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -130,12 +134,150 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemViewTransitioner, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  addTransitionIndexes = Field()
+  moveTransitionIndexes = Field()
+  removeTransitionIndexes = Field()
+  addTransitionTargets = Field()
+  moveTransitionTargets = Field()
+  removeTransitionTargets = Field()
+  changeListener = Field()
+  usePopulateTransition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @addTransitionIndexes.GET
+  def _getAddTransitionIndexes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQuickItemViewTransitioner::addTransitionIndexes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickItemViewTransitioner. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<int>
+    #      QQuickItemViewTransitioner::addTransitionIndexes
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner20addTransitionIndexes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @moveTransitionIndexes.GET
+  def _getMoveTransitionIndexes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQuickItemViewTransitioner::moveTransitionIndexes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitioner. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      QQuickItemViewTransitioner::moveTransitionIndexes
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner21moveTransitionIndexes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @removeTransitionIndexes.GET
+  def _getRemoveTransitionIndexes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QQuickItemViewTransitioner::removeTransitionIndexes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitioner. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int>
+    #      QQuickItemViewTransitioner::removeTransitionIndexes
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner23removeTransitionIndexes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @addTransitionTargets.GET
+  def _getAddTransitionTargets(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickItemViewTransitioner::addTransitionTargets' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickItemViewTransitioner. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickItemViewTransitioner::addTransitionTargets
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner20addTransitionTargets',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @moveTransitionTargets.GET
+  def _getMoveTransitionTargets(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickItemViewTransitioner::moveTransitionTargets' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitioner. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickItemViewTransitioner::moveTransitionTargets
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner21moveTransitionTargets',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @removeTransitionTargets.GET
+  def _getRemoveTransitionTargets(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickItemViewTransitioner::removeTransitionTargets' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitioner. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickItemViewTransitioner::removeTransitionTargets
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner23removeTransitionTargets',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @changeListener.GET
+  def _getChangeListener(
+      self,
+  ) -> Optional[QQuickItemViewTransitionChangeListener]:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitionChangeListener *
+    QQuickItemViewTransitioner::changeListener'.
+    """
+    #  reads the data member QQuickItemViewTransitionChangeListener *
+    #      QQuickItemViewTransitioner::changeListener
+    address = self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner14changeListener',
+    )
+    from . import QQuickItemViewTransitionChangeListener
+    return QQuickItemViewTransitionChangeListener._cuteAt(address)
+
+  @usePopulateTransition.GET
+  def _getUsePopulateTransition(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewTransitioner::usePopulateTransition'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewTransitioner::usePopulateTransition
+    return self.uglySide.call(
+        'ritual_get_26QQuickItemViewTransitioner21usePopulateTransition',
+    )
 
   @overload(TransitionType, bool)
   def canTransition(self, type: TransitionType, asTarget: bool) -> bool:
@@ -207,6 +349,37 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     return QQuickTransition._cuteAt(address)
 
   @overload(TransitionType)
+  def targetIndexes(self, type: TransitionType) -> QList[int]:
+    """
+    Calls Qt's 'const QList<int>
+    &QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransitioner::
+    TransitionType type) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewtransitioner.html#targetIndexes
+
+    Parameters
+    ----------
+
+    type : TransitionType
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  const QList<int> &QQuickItemViewTransitioner::targetIndexes(
+    #      QQuickItemViewTransitioner::TransitionType type) const
+    address = self.uglySide.call(
+        'ritual_ZNK26QQuickItemViewTransitioner13targetIndexesENS_14Transit'
+        'ionTypeE',
+        type.value,
+    )
+    return QList[int]._cuteOwning(address)
+
+  @overload(TransitionType)
   def targetItems(self, type: TransitionType) -> QList[QObject]:
     """
     Calls Qt's 'const QList<QObject *>
@@ -255,6 +428,154 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @addTransitionIndexes.SET
+  def _setAddTransitionIndexes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickItemViewTransitioner::addTransitionIndexes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('addTransitionIndexes', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQuickItemViewTransitioner::addTransitionIndexes
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner20addTransitionIndexes',
+        self._valueOf(value),
+    )
+
+  @moveTransitionIndexes.SET
+  def _setMoveTransitionIndexes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickItemViewTransitioner::moveTransitionIndexes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('moveTransitionIndexes', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQuickItemViewTransitioner::moveTransitionIndexes
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner21moveTransitionIndexes',
+        self._valueOf(value),
+    )
+
+  @removeTransitionIndexes.SET
+  def _setRemoveTransitionIndexes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QQuickItemViewTransitioner::removeTransitionIndexes'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('removeTransitionIndexes', value, QList[int])
+    #  writes the data member QList<int>
+    #      QQuickItemViewTransitioner::removeTransitionIndexes
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner23removeTransitionIndexes',
+        self._valueOf(value),
+    )
+
+  @addTransitionTargets.SET
+  def _setAddTransitionTargets(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickItemViewTransitioner::addTransitionTargets'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('addTransitionTargets', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickItemViewTransitioner::addTransitionTargets
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner20addTransitionTargets',
+        self._valueOf(value),
+    )
+
+  @moveTransitionTargets.SET
+  def _setMoveTransitionTargets(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickItemViewTransitioner::moveTransitionTargets'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('moveTransitionTargets', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickItemViewTransitioner::moveTransitionTargets
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner21moveTransitionTargets',
+        self._valueOf(value),
+    )
+
+  @removeTransitionTargets.SET
+  def _setRemoveTransitionTargets(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickItemViewTransitioner::removeTransitionTargets'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('removeTransitionTargets', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickItemViewTransitioner::removeTransitionTargets
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner23removeTransitionTargets',
+        self._valueOf(value),
+    )
+
+  @changeListener.SET
+  def _setChangeListener(
+      self,
+      value: QQuickItemViewTransitionChangeListener,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewTransitionChangeListener *
+    QQuickItemViewTransitioner::changeListener'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItemViewTransitionChangeListener
+    if not isinstance(value, (QQuickItemViewTransitionChangeListener, NoneType)):
+      raise TypeException(
+          'changeListener', value, QQuickItemViewTransitionChangeListener, NoneType)
+    #  writes the data member QQuickItemViewTransitionChangeListener *
+    #      QQuickItemViewTransitioner::changeListener
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner14changeListener',
+        self._addressOf(value, 'QQuickItemViewTransitionChangeListener'),
+    )
+
+  @usePopulateTransition.SET
+  def _setUsePopulateTransition(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewTransitioner::usePopulateTransition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('usePopulateTransition', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewTransitioner::usePopulateTransition
+    self.uglySide.call(
+        'ritual_set_26QQuickItemViewTransitioner21usePopulateTransition',
+        value,
+    )
 
   @overload(bool)
   def setPopulateTransitionEnabled(self, b: bool) -> None:
@@ -314,6 +635,18 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickItemViewTransitioner:
+    """
+    Gives a new QQuickItemViewTransitioner made by Qt's copy constructor: a
+    C++ QQuickItemViewTransitioner of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QQuickItemViewTransitioner(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickItemViewTransitioner:
+    """As '__copy__': C++ copies a QQuickItemViewTransitioner whole."""
+    return QQuickItemViewTransitioner(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -331,6 +664,29 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
     #  QQuickItemViewTransitioner::QQuickItemViewTransitioner()
     self._noteCreation(QQuickItemViewTransitioner, lambda: Rituals.call(
         'ritual_ZN26QQuickItemViewTransitionerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickItemViewTransitioner) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickItemViewTransitioner::QQuickItemViewTransitioner(const
+    QQuickItemViewTransitioner &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewtransitioner.html
+
+    Parameters
+    ----------
+
+    other : QQuickItemViewTransitioner
+      Passed on as a value: Qt reads the C++ QQuickItemViewTransitioner,
+      which stays Python's own.
+    """
+    #  QQuickItemViewTransitioner::QQuickItemViewTransitioner(const
+    #      QQuickItemViewTransitioner &other)
+    self._noteCreation(QQuickItemViewTransitioner, lambda: Rituals.call(
+        'ritual_ZN26QQuickItemViewTransitionerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -455,18 +811,3 @@ class QQuickItemViewTransitioner(CuteMixin, metaclass=MetaCute):
         "QQuickItemViewTransitioner::finishedTransition(QQuickItemViewTransi"
         "tionJob *job, QQuickItemViewTransitionableItem *item)': names "
         "'QQuickItemViewTransitionJob', which has no cute class yet.")
-
-  @staticmethod
-  def targetIndexes(*__, **_) -> Never:
-    """
-    Qt's 'const QList<int>
-    &QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransitioner::
-    TransitionType type) const': gives 'QList<int>', which has no cute class
-    yet.
-    """
-    raise NotImplementedError(
-        "'QQuickItemViewTransitioner.targetIndexes' has no cute function "
-        "yet. Qt's 'const QList<int> "
-        "&QQuickItemViewTransitioner::targetIndexes(QQuickItemViewTransition"
-        "er::TransitionType type) const': gives 'QList<int>', which has no "
-        "cute class yet.")

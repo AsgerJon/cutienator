@@ -279,3 +279,285 @@ bool ritual_take_QProcessPrivate(
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // QT_CONFIG(processenvironment)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(processenvironment)
+#if QT_CONFIG(process)
+
+//  reads the data member Channel QProcessPrivate::stdinChannel
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::Channel *ritual_get_15QProcessPrivate12stdinChannel(
+    QProcessPrivate *self) {
+  return &self->stdinChannel;
+}
+
+//  writes the data member Channel QProcessPrivate::stdinChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate12stdinChannel(
+    QProcessPrivate *self,
+    const QProcessPrivate::Channel *value) {
+  self->stdinChannel = *value;
+}
+
+//  reads the data member Channel QProcessPrivate::stdoutChannel
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::Channel *ritual_get_15QProcessPrivate13stdoutChannel(
+    QProcessPrivate *self) {
+  return &self->stdoutChannel;
+}
+
+//  writes the data member Channel QProcessPrivate::stdoutChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate13stdoutChannel(
+    QProcessPrivate *self,
+    const QProcessPrivate::Channel *value) {
+  self->stdoutChannel = *value;
+}
+
+//  reads the data member Channel QProcessPrivate::stderrChannel
+extern "C" Q_DECL_EXPORT
+QProcessPrivate::Channel *ritual_get_15QProcessPrivate13stderrChannel(
+    QProcessPrivate *self) {
+  return &self->stderrChannel;
+}
+
+//  writes the data member Channel QProcessPrivate::stderrChannel
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate13stderrChannel(
+    QProcessPrivate *self,
+    const QProcessPrivate::Channel *value) {
+  self->stderrChannel = *value;
+}
+
+//  reads the data member QString QProcessPrivate::program
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QProcessPrivate7program(QProcessPrivate *self) {
+  return new QString(self->program);
+}
+
+//  writes the data member QString QProcessPrivate::program
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate7program(
+    QProcessPrivate *self,
+    const QString *value) {
+  self->program = *value;
+}
+
+//  reads the data member QStringList QProcessPrivate::arguments
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_15QProcessPrivate9arguments(
+    QProcessPrivate *self) {
+  return &self->arguments;
+}
+
+//  writes the data member QStringList QProcessPrivate::arguments
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate9arguments(
+    QProcessPrivate *self,
+    const QList<QString> *value) {
+  self->arguments = *value;
+}
+
+//  reads the data member QString QProcessPrivate::workingDirectory
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QProcessPrivate16workingDirectory(
+    QProcessPrivate *self) {
+  return new QString(self->workingDirectory);
+}
+
+//  writes the data member QString QProcessPrivate::workingDirectory
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate16workingDirectory(
+    QProcessPrivate *self,
+    const QString *value) {
+  self->workingDirectory = *value;
+}
+
+//  reads the data member QProcessEnvironment QProcessPrivate::environment
+extern "C" Q_DECL_EXPORT
+QProcessEnvironment *ritual_get_15QProcessPrivate11environment(
+    QProcessPrivate *self) {
+  return &self->environment;
+}
+
+//  writes the data member QProcessEnvironment QProcessPrivate::environment
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate11environment(
+    QProcessPrivate *self,
+    const QProcessEnvironment *value) {
+  self->environment = *value;
+}
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member QSocketNotifier * QProcessPrivate::stateNotifier
+extern "C" Q_DECL_EXPORT
+QSocketNotifier *ritual_get_15QProcessPrivate13stateNotifier(
+    QProcessPrivate *self) {
+  return self->stateNotifier;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member QSocketNotifier * QProcessPrivate::stateNotifier
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate13stateNotifier(
+    QProcessPrivate *self,
+    QSocketNotifier *value) {
+  self->stateNotifier = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member pid_t QProcessPrivate::pid
+extern "C" Q_DECL_EXPORT
+pid_t ritual_get_15QProcessPrivate3pid(QProcessPrivate *self) {
+  return self->pid;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member pid_t QProcessPrivate::pid
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate3pid(QProcessPrivate *self, pid_t value) {
+  self->pid = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  reads the data member int QProcessPrivate::forkfd
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QProcessPrivate6forkfd(QProcessPrivate *self) {
+  return self->forkfd;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+#if !(defined(Q_OS_WIN))
+//  writes the data member int QProcessPrivate::forkfd
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate6forkfd(QProcessPrivate *self, int value) {
+  self->forkfd = value;
+}
+#endif  // !(defined(Q_OS_WIN))
+
+//  reads the data member int QProcessPrivate::exitCode
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QProcessPrivate8exitCode(QProcessPrivate *self) {
+  return self->exitCode;
+}
+
+//  writes the data member int QProcessPrivate::exitCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate8exitCode(
+    QProcessPrivate *self,
+    int value) {
+  self->exitCode = value;
+}
+
+//  reads the data member quint8 QProcessPrivate::processState
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_15QProcessPrivate12processState(QProcessPrivate *self) {
+  return self->processState;
+}
+
+//  writes the data member quint8 QProcessPrivate::processState
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate12processState(
+    QProcessPrivate *self,
+    quint8 value) {
+  self->processState = value;
+}
+
+//  reads the data member quint8 QProcessPrivate::exitStatus
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_15QProcessPrivate10exitStatus(QProcessPrivate *self) {
+  return self->exitStatus;
+}
+
+//  writes the data member quint8 QProcessPrivate::exitStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate10exitStatus(
+    QProcessPrivate *self,
+    quint8 value) {
+  self->exitStatus = value;
+}
+
+//  reads the data member quint8 QProcessPrivate::processError
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_15QProcessPrivate12processError(QProcessPrivate *self) {
+  return self->processError;
+}
+
+//  writes the data member quint8 QProcessPrivate::processError
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate12processError(
+    QProcessPrivate *self,
+    quint8 value) {
+  self->processError = value;
+}
+
+//  reads the data member quint8 QProcessPrivate::processChannelMode
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_15QProcessPrivate18processChannelMode(
+    QProcessPrivate *self) {
+  return self->processChannelMode;
+}
+
+//  writes the data member quint8 QProcessPrivate::processChannelMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate18processChannelMode(
+    QProcessPrivate *self,
+    quint8 value) {
+  self->processChannelMode = value;
+}
+
+//  reads the data member quint8 QProcessPrivate::inputChannelMode
+extern "C" Q_DECL_EXPORT
+quint8 ritual_get_15QProcessPrivate16inputChannelMode(
+    QProcessPrivate *self) {
+  return self->inputChannelMode;
+}
+
+//  writes the data member quint8 QProcessPrivate::inputChannelMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate16inputChannelMode(
+    QProcessPrivate *self,
+    quint8 value) {
+  self->inputChannelMode = value;
+}
+
+//  reads the data member bool QProcessPrivate::emittedReadyRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QProcessPrivate16emittedReadyRead(QProcessPrivate *self) {
+  return self->emittedReadyRead;
+}
+
+//  writes the data member bool QProcessPrivate::emittedReadyRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate16emittedReadyRead(
+    QProcessPrivate *self,
+    bool value) {
+  self->emittedReadyRead = value;
+}
+
+//  reads the data member bool QProcessPrivate::emittedBytesWritten
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QProcessPrivate19emittedBytesWritten(
+    QProcessPrivate *self) {
+  return self->emittedBytesWritten;
+}
+
+//  writes the data member bool QProcessPrivate::emittedBytesWritten
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QProcessPrivate19emittedBytesWritten(
+    QProcessPrivate *self,
+    bool value) {
+  self->emittedBytesWritten = value;
+}
+
+#endif  // QT_CONFIG(process)
+#endif  // QT_CONFIG(processenvironment)
+#endif  // QT_CONFIG(processenvironment)

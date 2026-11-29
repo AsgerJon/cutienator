@@ -999,3 +999,74 @@ void ritual_own_ZN17QQuickPagePrivate13itemDestroyedEP10QQuickItem(
     QQuickItem *item) {
   self->QQuickPagePrivate::itemDestroyed(item);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  QQuickPagePrivate::QQuickPagePrivate()
+extern "C" Q_DECL_EXPORT
+QQuickPagePrivate *ritual_ZN17QQuickPagePrivateC1Ev() {
+  return new CuteQQuickPagePrivate();
+}
+
+//  reads the data member QString QQuickPagePrivate::title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QQuickPagePrivate5title(QQuickPagePrivate *self) {
+  return new QString(self->title);
+}
+
+//  writes the data member QString QQuickPagePrivate::title
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPagePrivate5title(
+    QQuickPagePrivate *self,
+    const QString *value) {
+  self->title = *value;
+}
+
+//  reads the data member QQuickItem * QQuickPagePrivate::header
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickPagePrivate6header(QQuickPagePrivate *self) {
+  return self->header;
+}
+
+//  writes the data member QQuickItem * QQuickPagePrivate::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPagePrivate6header(
+    QQuickPagePrivate *self,
+    QQuickItem *value) {
+  self->header = value;
+}
+
+//  reads the data member QQuickItem * QQuickPagePrivate::footer
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_17QQuickPagePrivate6footer(QQuickPagePrivate *self) {
+  return self->footer;
+}
+
+//  writes the data member QQuickItem * QQuickPagePrivate::footer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPagePrivate6footer(
+    QQuickPagePrivate *self,
+    QQuickItem *value) {
+  self->footer = value;
+}
+
+//  reads the data member bool
+//      QQuickPagePrivate::emittingImplicitSizeChangedSignals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickPagePrivate34emittingImplicitSizeChangedSignals(
+    QQuickPagePrivate *self) {
+  return self->emittingImplicitSizeChangedSignals;
+}
+
+//  writes the data member bool
+//      QQuickPagePrivate::emittingImplicitSizeChangedSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickPagePrivate34emittingImplicitSizeChangedSignals(
+    QQuickPagePrivate *self,
+    bool value) {
+  self->emittingImplicitSizeChangedSignals = value;
+}

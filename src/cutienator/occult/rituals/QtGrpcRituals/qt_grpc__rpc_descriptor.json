@@ -25,6 +25,20 @@
     "ritual_ZN6QtGrpclsE6QDebugRKNS_13RpcDescriptorE": [
       "address", "address", "address"
     ],
-    "ritual_ZN6QtGrpc13RpcDescriptorD1Ev": ["nothing", "address"]
+    "ritual_ZN6QtGrpc13RpcDescriptorD1Ev": ["nothing", "address"],
+    "ritual_ZN6QtGrpc13RpcDescriptorC1Ev": ["address"],
+    "ritual_ZN6QtGrpc13RpcDescriptorC1ERKS0_": ["address", "address"],
+    "ritual_get_6QtGrpc13RpcDescriptor7service": ["address", "address"],
+    "ritual_set_6QtGrpc13RpcDescriptor7service": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QtGrpc13RpcDescriptor6method": ["address", "address"],
+    "ritual_set_6QtGrpc13RpcDescriptor6method": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QtGrpc13RpcDescriptor4type": ["unsigned char", "address"],
+    "ritual_set_6QtGrpc13RpcDescriptor4type": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

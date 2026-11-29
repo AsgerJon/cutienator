@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -40,7 +42,10 @@ class QBlendEquationArgumentsPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QBlendEquationArgumentsPrivate that has
   a ritual and that Python can call so far, 1 name in all: 'q_func'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QBlendEquationArgumentsPrivate that Python can read are
+  attributes, 5 in all: 'm_sourceRgb', 'm_sourceAlpha', 'm_destinationRgb',
+  'm_destinationAlpha', 'm_bufferIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +97,17 @@ class QBlendEquationArgumentsPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QBlendEquationArgumentsPrivate,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_sourceRgb = Field()
+  m_sourceAlpha = Field()
+  m_destinationRgb = Field()
+  m_destinationAlpha = Field()
+  m_bufferIndex = Field()
 
   #  Virtual Variables
 
@@ -99,9 +115,179 @@ class QBlendEquationArgumentsPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sourceRgb.GET
+  def _getM_sourceRgb(self) -> Qt3DRender.QBlendEquationArguments.Blending:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceRgb'.
+    """
+    #  reads the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceRgb
+    return Qt3DRender.QBlendEquationArguments.Blending(self.uglySide.call(
+        'ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate11m_sourceR'
+        'gb',
+    ))
+
+  @m_sourceAlpha.GET
+  def _getM_sourceAlpha(self) -> Qt3DRender.QBlendEquationArguments.Blending:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceAlpha'.
+    """
+    #  reads the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceAlpha
+    return Qt3DRender.QBlendEquationArguments.Blending(self.uglySide.call(
+        'ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate13m_sourceA'
+        'lpha',
+    ))
+
+  @m_destinationRgb.GET
+  def _getM_destinationRgb(
+      self,
+  ) -> Qt3DRender.QBlendEquationArguments.Blending:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationRgb'.
+    """
+    #  reads the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationRgb
+    return Qt3DRender.QBlendEquationArguments.Blending(self.uglySide.call(
+        'ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate16m_destina'
+        'tionRgb',
+    ))
+
+  @m_destinationAlpha.GET
+  def _getM_destinationAlpha(
+      self,
+  ) -> Qt3DRender.QBlendEquationArguments.Blending:
+    """
+    Reads Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationAlpha'.
+    """
+    #  reads the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationAlpha
+    return Qt3DRender.QBlendEquationArguments.Blending(self.uglySide.call(
+        'ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate18m_destina'
+        'tionAlpha',
+    ))
+
+  @m_bufferIndex.GET
+  def _getM_bufferIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_bufferIndex'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_bufferIndex
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferI'
+        'ndex',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceRgb.SET
+  def _setM_sourceRgb(
+      self,
+      value: Qt3DRender.QBlendEquationArguments.Blending,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceRgb'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlendEquationArguments.Blending):
+      raise TypeException(
+          'm_sourceRgb', value, Qt3DRender.QBlendEquationArguments.Blending)
+    #  writes the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceRgb
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate11m_sourceR'
+        'gb',
+        value.value,
+    )
+
+  @m_sourceAlpha.SET
+  def _setM_sourceAlpha(
+      self,
+      value: Qt3DRender.QBlendEquationArguments.Blending,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceAlpha'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlendEquationArguments.Blending):
+      raise TypeException(
+          'm_sourceAlpha', value, Qt3DRender.QBlendEquationArguments.Blending)
+    #  writes the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_sourceAlpha
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_sourceA'
+        'lpha',
+        value.value,
+    )
+
+  @m_destinationRgb.SET
+  def _setM_destinationRgb(
+      self,
+      value: Qt3DRender.QBlendEquationArguments.Blending,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationRgb'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlendEquationArguments.Blending):
+      raise TypeException(
+          'm_destinationRgb', value, Qt3DRender.QBlendEquationArguments.Blending)
+    #  writes the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationRgb
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate16m_destina'
+        'tionRgb',
+        value.value,
+    )
+
+  @m_destinationAlpha.SET
+  def _setM_destinationAlpha(
+      self,
+      value: Qt3DRender.QBlendEquationArguments.Blending,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QBlendEquationArguments::Blending
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationAlpha'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QBlendEquationArguments.Blending):
+      raise TypeException(
+          'm_destinationAlpha', value, Qt3DRender.QBlendEquationArguments.Blending)
+    #  writes the data member QBlendEquationArguments::Blending
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_destinationAlpha
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate18m_destina'
+        'tionAlpha',
+        value.value,
+    )
+
+  @m_bufferIndex.SET
+  def _setM_bufferIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QBlendEquationArgumentsPrivate::m_bufferIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bufferIndex', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QBlendEquationArgumentsPrivate::m_bufferIndex
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferI'
+        'ndex',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

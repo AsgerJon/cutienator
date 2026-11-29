@@ -27,6 +27,18 @@
     "ritual_ZN9QtPrivate19QAutoResetEventPipe3setEv": ["nothing", "address"],
     "ritual_ZN9QtPrivate19QAutoResetEventPipe9activatedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_9QtPrivate19QAutoResetEventPipe12m_fdProducer": [
+      "int", "address"
+    ],
+    "ritual_set_9QtPrivate19QAutoResetEventPipe12m_fdProducer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QtPrivate19QAutoResetEventPipe12m_fdConsumer": [
+      "int", "address"
+    ],
+    "ritual_set_9QtPrivate19QAutoResetEventPipe12m_fdConsumer": [
+      "nothing", "address", "int"
     ]
   }
 }

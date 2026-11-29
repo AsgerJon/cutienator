@@ -26,3 +26,37 @@ void ritual_ZN23QScxmlExecutableContent10JavaScriptD1Ev(
     QScxmlExecutableContent::JavaScript *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::JavaScript::JavaScript()
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::JavaScript *ritual_ZN23QScxmlExecutableContent10JavaScriptC1Ev() {
+  return new QScxmlExecutableContent::JavaScript();
+}
+
+//  QScxmlExecutableContent::JavaScript::JavaScript(const
+//      QScxmlExecutableContent::JavaScript &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::JavaScript *ritual_ZN23QScxmlExecutableContent10JavaScriptC1ERKS0_(
+    const QScxmlExecutableContent::JavaScript *other) {
+  return new QScxmlExecutableContent::JavaScript(*other);
+}
+
+//  reads the data member EvaluatorId QScxmlExecutableContent::JavaScript::go
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::EvaluatorId ritual_get_23QScxmlExecutableContent10JavaScript2go(
+    QScxmlExecutableContent::JavaScript *self) {
+  return self->go;
+}
+
+//  writes the data member EvaluatorId
+//      QScxmlExecutableContent::JavaScript::go
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10JavaScript2go(
+    QScxmlExecutableContent::JavaScript *self,
+    QScxmlExecutableContent::EvaluatorId value) {
+  self->go = value;
+}

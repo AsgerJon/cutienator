@@ -133,3 +133,132 @@ void ritual_ZN22QToolBarAreaLayoutItemD1Ev(QToolBarAreaLayoutItem *self) {
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+#include <QtCore/qlist.h>
+
+//  QToolBarAreaLayoutItem::QToolBarAreaLayoutItem(const
+//      QToolBarAreaLayoutItem &other)
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayoutItem *ritual_ZN22QToolBarAreaLayoutItemC1ERKS_(
+    const QToolBarAreaLayoutItem *other) {
+  return new QToolBarAreaLayoutItem(*other);
+}
+
+//  reads the data member QLayoutItem * QToolBarAreaLayoutItem::widgetItem
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_22QToolBarAreaLayoutItem10widgetItem(
+    QToolBarAreaLayoutItem *self) {
+  return self->widgetItem;
+}
+
+//  writes the data member QLayoutItem * QToolBarAreaLayoutItem::widgetItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutItem10widgetItem(
+    QToolBarAreaLayoutItem *self,
+    QLayoutItem *value) {
+  self->widgetItem = value;
+}
+
+//  reads the data member int QToolBarAreaLayoutItem::pos
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QToolBarAreaLayoutItem3pos(QToolBarAreaLayoutItem *self) {
+  return self->pos;
+}
+
+//  writes the data member int QToolBarAreaLayoutItem::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutItem3pos(
+    QToolBarAreaLayoutItem *self,
+    int value) {
+  self->pos = value;
+}
+
+//  reads the data member int QToolBarAreaLayoutItem::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QToolBarAreaLayoutItem4size(QToolBarAreaLayoutItem *self) {
+  return self->size;
+}
+
+//  writes the data member int QToolBarAreaLayoutItem::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutItem4size(
+    QToolBarAreaLayoutItem *self,
+    int value) {
+  self->size = value;
+}
+
+//  reads the data member int QToolBarAreaLayoutItem::preferredSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QToolBarAreaLayoutItem13preferredSize(
+    QToolBarAreaLayoutItem *self) {
+  return self->preferredSize;
+}
+
+//  writes the data member int QToolBarAreaLayoutItem::preferredSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutItem13preferredSize(
+    QToolBarAreaLayoutItem *self,
+    int value) {
+  self->preferredSize = value;
+}
+
+//  reads the data member bool QToolBarAreaLayoutItem::gap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QToolBarAreaLayoutItem3gap(QToolBarAreaLayoutItem *self) {
+  return self->gap;
+}
+
+//  writes the data member bool QToolBarAreaLayoutItem::gap
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QToolBarAreaLayoutItem3gap(
+    QToolBarAreaLayoutItem *self,
+    bool value) {
+  self->gap = value;
+}
+
+//  QList<QToolBarAreaLayoutItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QToolBarAreaLayoutItem> *ritual_list_make_QToolBarAreaLayoutItem() {
+  return new QList<QToolBarAreaLayoutItem>();
+}
+
+//  void QList<QToolBarAreaLayoutItem>::append(const QToolBarAreaLayoutItem
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QToolBarAreaLayoutItem(
+    QList<QToolBarAreaLayoutItem> *self,
+    const QToolBarAreaLayoutItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QToolBarAreaLayoutItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QToolBarAreaLayoutItem(
+    const QList<QToolBarAreaLayoutItem> *self) {
+  return self->size();
+}
+
+//  const QToolBarAreaLayoutItem &QList<QToolBarAreaLayoutItem>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QToolBarAreaLayoutItem *ritual_list_at_QToolBarAreaLayoutItem(
+    const QList<QToolBarAreaLayoutItem> *self,
+    long long index) {
+  return new QToolBarAreaLayoutItem(self->at(index));
+}
+
+//  QList<QToolBarAreaLayoutItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QToolBarAreaLayoutItem(
+    QList<QToolBarAreaLayoutItem> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

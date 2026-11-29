@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZNK12QTextBuilder8saveTextERK8QVariant": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN12QTextBuilderC1ERKS_": ["address", "address"]
   }
 }

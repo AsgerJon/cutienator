@@ -171,3 +171,19 @@ extern "C" Q_DECL_EXPORT
 QQmlInfo *ritual_ZN8QQmlInfoC1EP15QQmlInfoPrivate(QQmlInfoPrivate *a0) {
   return new QQmlInfo(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlInfoPrivate * QQmlInfo::d
+extern "C" Q_DECL_EXPORT
+QQmlInfoPrivate *ritual_get_8QQmlInfo1d(QQmlInfo *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlInfoPrivate * QQmlInfo::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QQmlInfo1d(QQmlInfo *self, QQmlInfoPrivate *value) {
+  self->d = value;
+}

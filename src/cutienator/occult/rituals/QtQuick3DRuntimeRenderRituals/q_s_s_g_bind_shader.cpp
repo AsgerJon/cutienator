@@ -41,3 +41,22 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QSSGBindShaderD1Ev(QSSGBindShader *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArray QSSGBindShader::m_shaderPathKey
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_14QSSGBindShader15m_shaderPathKey(
+    QSSGBindShader *self) {
+  return &self->m_shaderPathKey;
+}
+
+//  writes the data member QByteArray QSSGBindShader::m_shaderPathKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QSSGBindShader15m_shaderPathKey(
+    QSSGBindShader *self,
+    const QByteArray *value) {
+  self->m_shaderPathKey = *value;
+}

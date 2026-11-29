@@ -38,6 +38,18 @@
     ],
     "ritual_take_QQmlDelegateModelAttached": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQmlDelegateModelAttached11m_cacheItem": [
+      "address", "address"
+    ],
+    "ritual_set_25QQmlDelegateModelAttached11m_cacheItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQmlDelegateModelAttached16m_previousGroups": [
+      "int", "address"
+    ],
+    "ritual_set_25QQmlDelegateModelAttached16m_previousGroups": [
+      "nothing", "address", "int"
     ]
   }
 }

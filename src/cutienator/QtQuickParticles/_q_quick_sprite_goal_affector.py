@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
   'jump', 'systemStates', 'affectParticle', 'goalStateChanged',
   'jumpChanged', 'systemStatesChanged', 'setGoalState', 'setJump',
   'setSystemStates', 'updateStateIndex'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickSpriteGoalAffector that
+  Python can read are attributes, 6 in all: 'm_goalState', 'm_goalIdx',
+  'm_lastEngine', 'm_jump', 'm_systemStates', 'm_notUsingEngine'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,12 +153,85 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSpriteGoalAffector, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_goalState = Field()
+  m_goalIdx = Field()
+  m_lastEngine = Field()
+  m_jump = Field()
+  m_systemStates = Field()
+  m_notUsingEngine = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_goalState.GET
+  def _getM_goalState(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickSpriteGoalAffector::m_goalState'.
+    """
+    #  reads the data member QString QQuickSpriteGoalAffector::m_goalState
+    return self.uglySide.call(
+        'ritual_get_24QQuickSpriteGoalAffector11m_goalState',
+    )
+
+  @m_goalIdx.GET
+  def _getM_goalIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickSpriteGoalAffector::m_goalIdx'.
+    """
+    #  reads the data member int QQuickSpriteGoalAffector::m_goalIdx
+    return self.uglySide.call(
+        'ritual_get_24QQuickSpriteGoalAffector9m_goalIdx',
+    )
+
+  @m_lastEngine.GET
+  def _getM_lastEngine(self) -> Optional[QQuickStochasticEngine]:
+    """
+    Reads Qt's data member 'QQuickStochasticEngine *
+    QQuickSpriteGoalAffector::m_lastEngine'.
+    """
+    #  reads the data member QQuickStochasticEngine *
+    #      QQuickSpriteGoalAffector::m_lastEngine
+    address = self.uglySide.call(
+        'ritual_get_24QQuickSpriteGoalAffector12m_lastEngine',
+    )
+    from ..QtQuick import QQuickStochasticEngine
+    return QQuickStochasticEngine._cuteAt(address)
+
+  @m_jump.GET
+  def _getM_jump(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSpriteGoalAffector::m_jump'.
+    """
+    #  reads the data member bool QQuickSpriteGoalAffector::m_jump
+    return self.uglySide.call('ritual_get_24QQuickSpriteGoalAffector6m_jump')
+
+  @m_systemStates.GET
+  def _getM_systemStates(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSpriteGoalAffector::m_systemStates'.
+    """
+    #  reads the data member bool QQuickSpriteGoalAffector::m_systemStates
+    return self.uglySide.call(
+        'ritual_get_24QQuickSpriteGoalAffector14m_systemStates',
+    )
+
+  @m_notUsingEngine.GET
+  def _getM_notUsingEngine(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickSpriteGoalAffector::m_notUsingEngine'.
+    """
+    #  reads the data member bool QQuickSpriteGoalAffector::m_notUsingEngine
+    return self.uglySide.call(
+        'ritual_get_24QQuickSpriteGoalAffector16m_notUsingEngine',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -219,6 +297,88 @@ class QQuickSpriteGoalAffector(QQuickParticleAffector):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_goalState.SET
+  def _setM_goalState(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickSpriteGoalAffector::m_goalState'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_goalState', value, str)
+    #  writes the data member QString QQuickSpriteGoalAffector::m_goalState
+    self.uglySide.call(
+        'ritual_set_24QQuickSpriteGoalAffector11m_goalState', value,
+    )
+
+  @m_goalIdx.SET
+  def _setM_goalIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickSpriteGoalAffector::m_goalIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_goalIdx', value, int)
+    #  writes the data member int QQuickSpriteGoalAffector::m_goalIdx
+    self.uglySide.call(
+        'ritual_set_24QQuickSpriteGoalAffector9m_goalIdx', value,
+    )
+
+  @m_lastEngine.SET
+  def _setM_lastEngine(self, value: QQuickStochasticEngine) -> None:
+    """
+    Writes Qt's data member 'QQuickStochasticEngine *
+    QQuickSpriteGoalAffector::m_lastEngine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickStochasticEngine
+    if not isinstance(value, (QQuickStochasticEngine, NoneType)):
+      raise TypeException(
+          'm_lastEngine', value, QQuickStochasticEngine, NoneType)
+    #  writes the data member QQuickStochasticEngine *
+    #      QQuickSpriteGoalAffector::m_lastEngine
+    self.uglySide.call(
+        'ritual_set_24QQuickSpriteGoalAffector12m_lastEngine',
+        self._addressOf(value),
+    )
+
+  @m_jump.SET
+  def _setM_jump(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSpriteGoalAffector::m_jump'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_jump', value, bool)
+    #  writes the data member bool QQuickSpriteGoalAffector::m_jump
+    self.uglySide.call('ritual_set_24QQuickSpriteGoalAffector6m_jump', value)
+
+  @m_systemStates.SET
+  def _setM_systemStates(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickSpriteGoalAffector::m_systemStates'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_systemStates', value, bool)
+    #  writes the data member bool QQuickSpriteGoalAffector::m_systemStates
+    self.uglySide.call(
+        'ritual_set_24QQuickSpriteGoalAffector14m_systemStates', value,
+    )
+
+  @m_notUsingEngine.SET
+  def _setM_notUsingEngine(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickSpriteGoalAffector::m_notUsingEngine'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_notUsingEngine', value, bool)
+    #  writes the data member bool QQuickSpriteGoalAffector::m_notUsingEngine
+    self.uglySide.call(
+        'ritual_set_24QQuickSpriteGoalAffector16m_notUsingEngine', value,
+    )
 
   @overload(str)
   def setGoalState(self, arg: str) -> None:

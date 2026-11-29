@@ -1119,3 +1119,292 @@ void ritual_own_ZN23ScatterItemModelHandler12resolveModelEv(
     ScatterItemModelHandler *self) {
   static_cast<OwnScatterItemModelHandler *>(self)->OwnScatterItemModelHandler::resolveModel();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qregularexpression.h>
+
+//  reads the data member QItemModelScatterDataProxy *
+//      ScatterItemModelHandler::m_proxy
+extern "C" Q_DECL_EXPORT
+QItemModelScatterDataProxy *ritual_get_23ScatterItemModelHandler7m_proxy(
+    ScatterItemModelHandler *self) {
+  return self->m_proxy;
+}
+
+//  writes the data member QItemModelScatterDataProxy *
+//      ScatterItemModelHandler::m_proxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler7m_proxy(
+    ScatterItemModelHandler *self,
+    QItemModelScatterDataProxy *value) {
+  self->m_proxy = value;
+}
+
+//  reads the data member QScatterDataArray *
+//      ScatterItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+QScatterDataArray *ritual_get_23ScatterItemModelHandler12m_proxyArray(
+    ScatterItemModelHandler *self) {
+  return self->m_proxyArray;
+}
+
+//  writes the data member QScatterDataArray *
+//      ScatterItemModelHandler::m_proxyArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler12m_proxyArray(
+    ScatterItemModelHandler *self,
+    QScatterDataArray *value) {
+  self->m_proxyArray = value;
+}
+
+//  reads the data member int ScatterItemModelHandler::m_xPosRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23ScatterItemModelHandler10m_xPosRole(
+    ScatterItemModelHandler *self) {
+  return self->m_xPosRole;
+}
+
+//  writes the data member int ScatterItemModelHandler::m_xPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler10m_xPosRole(
+    ScatterItemModelHandler *self,
+    int value) {
+  self->m_xPosRole = value;
+}
+
+//  reads the data member int ScatterItemModelHandler::m_yPosRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23ScatterItemModelHandler10m_yPosRole(
+    ScatterItemModelHandler *self) {
+  return self->m_yPosRole;
+}
+
+//  writes the data member int ScatterItemModelHandler::m_yPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler10m_yPosRole(
+    ScatterItemModelHandler *self,
+    int value) {
+  self->m_yPosRole = value;
+}
+
+//  reads the data member int ScatterItemModelHandler::m_zPosRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23ScatterItemModelHandler10m_zPosRole(
+    ScatterItemModelHandler *self) {
+  return self->m_zPosRole;
+}
+
+//  writes the data member int ScatterItemModelHandler::m_zPosRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler10m_zPosRole(
+    ScatterItemModelHandler *self,
+    int value) {
+  self->m_zPosRole = value;
+}
+
+//  reads the data member int ScatterItemModelHandler::m_rotationRole
+extern "C" Q_DECL_EXPORT
+int ritual_get_23ScatterItemModelHandler14m_rotationRole(
+    ScatterItemModelHandler *self) {
+  return self->m_rotationRole;
+}
+
+//  writes the data member int ScatterItemModelHandler::m_rotationRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler14m_rotationRole(
+    ScatterItemModelHandler *self,
+    int value) {
+  self->m_rotationRole = value;
+}
+
+//  reads the data member QRegularExpression
+//      ScatterItemModelHandler::m_xPosPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23ScatterItemModelHandler13m_xPosPattern(
+    ScatterItemModelHandler *self) {
+  return &self->m_xPosPattern;
+}
+
+//  writes the data member QRegularExpression
+//      ScatterItemModelHandler::m_xPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler13m_xPosPattern(
+    ScatterItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_xPosPattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      ScatterItemModelHandler::m_yPosPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23ScatterItemModelHandler13m_yPosPattern(
+    ScatterItemModelHandler *self) {
+  return &self->m_yPosPattern;
+}
+
+//  writes the data member QRegularExpression
+//      ScatterItemModelHandler::m_yPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler13m_yPosPattern(
+    ScatterItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_yPosPattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      ScatterItemModelHandler::m_zPosPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23ScatterItemModelHandler13m_zPosPattern(
+    ScatterItemModelHandler *self) {
+  return &self->m_zPosPattern;
+}
+
+//  writes the data member QRegularExpression
+//      ScatterItemModelHandler::m_zPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler13m_zPosPattern(
+    ScatterItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_zPosPattern = *value;
+}
+
+//  reads the data member QRegularExpression
+//      ScatterItemModelHandler::m_rotationPattern
+extern "C" Q_DECL_EXPORT
+QRegularExpression *ritual_get_23ScatterItemModelHandler17m_rotationPattern(
+    ScatterItemModelHandler *self) {
+  return &self->m_rotationPattern;
+}
+
+//  writes the data member QRegularExpression
+//      ScatterItemModelHandler::m_rotationPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler17m_rotationPattern(
+    ScatterItemModelHandler *self,
+    const QRegularExpression *value) {
+  self->m_rotationPattern = *value;
+}
+
+//  reads the data member QString ScatterItemModelHandler::m_xPosReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23ScatterItemModelHandler13m_xPosReplace(
+    ScatterItemModelHandler *self) {
+  return new QString(self->m_xPosReplace);
+}
+
+//  writes the data member QString ScatterItemModelHandler::m_xPosReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler13m_xPosReplace(
+    ScatterItemModelHandler *self,
+    const QString *value) {
+  self->m_xPosReplace = *value;
+}
+
+//  reads the data member QString ScatterItemModelHandler::m_yPosReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23ScatterItemModelHandler13m_yPosReplace(
+    ScatterItemModelHandler *self) {
+  return new QString(self->m_yPosReplace);
+}
+
+//  writes the data member QString ScatterItemModelHandler::m_yPosReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler13m_yPosReplace(
+    ScatterItemModelHandler *self,
+    const QString *value) {
+  self->m_yPosReplace = *value;
+}
+
+//  reads the data member QString ScatterItemModelHandler::m_zPosReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23ScatterItemModelHandler13m_zPosReplace(
+    ScatterItemModelHandler *self) {
+  return new QString(self->m_zPosReplace);
+}
+
+//  writes the data member QString ScatterItemModelHandler::m_zPosReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler13m_zPosReplace(
+    ScatterItemModelHandler *self,
+    const QString *value) {
+  self->m_zPosReplace = *value;
+}
+
+//  reads the data member QString ScatterItemModelHandler::m_rotationReplace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23ScatterItemModelHandler17m_rotationReplace(
+    ScatterItemModelHandler *self) {
+  return new QString(self->m_rotationReplace);
+}
+
+//  writes the data member QString ScatterItemModelHandler::m_rotationReplace
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler17m_rotationReplace(
+    ScatterItemModelHandler *self,
+    const QString *value) {
+  self->m_rotationReplace = *value;
+}
+
+//  reads the data member bool ScatterItemModelHandler::m_haveXPosPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23ScatterItemModelHandler17m_haveXPosPattern(
+    ScatterItemModelHandler *self) {
+  return self->m_haveXPosPattern;
+}
+
+//  writes the data member bool ScatterItemModelHandler::m_haveXPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler17m_haveXPosPattern(
+    ScatterItemModelHandler *self,
+    bool value) {
+  self->m_haveXPosPattern = value;
+}
+
+//  reads the data member bool ScatterItemModelHandler::m_haveYPosPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23ScatterItemModelHandler17m_haveYPosPattern(
+    ScatterItemModelHandler *self) {
+  return self->m_haveYPosPattern;
+}
+
+//  writes the data member bool ScatterItemModelHandler::m_haveYPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler17m_haveYPosPattern(
+    ScatterItemModelHandler *self,
+    bool value) {
+  self->m_haveYPosPattern = value;
+}
+
+//  reads the data member bool ScatterItemModelHandler::m_haveZPosPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23ScatterItemModelHandler17m_haveZPosPattern(
+    ScatterItemModelHandler *self) {
+  return self->m_haveZPosPattern;
+}
+
+//  writes the data member bool ScatterItemModelHandler::m_haveZPosPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler17m_haveZPosPattern(
+    ScatterItemModelHandler *self,
+    bool value) {
+  self->m_haveZPosPattern = value;
+}
+
+//  reads the data member bool ScatterItemModelHandler::m_haveRotationPattern
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23ScatterItemModelHandler21m_haveRotationPattern(
+    ScatterItemModelHandler *self) {
+  return self->m_haveRotationPattern;
+}
+
+//  writes the data member bool
+//      ScatterItemModelHandler::m_haveRotationPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_23ScatterItemModelHandler21m_haveRotationPattern(
+    ScatterItemModelHandler *self,
+    bool value) {
+  self->m_haveRotationPattern = value;
+}

@@ -121,3 +121,37 @@ void ritual_drop_QArrayData__std_pair_QArrayData_void(
     std::pair<QArrayData *, void *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QArrayData::QArrayData()
+extern "C" Q_DECL_EXPORT
+QArrayData *ritual_ZN10QArrayDataC1Ev() {
+  return new QArrayData();
+}
+
+//  reads the data member ArrayOptions QArrayData::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QArrayData5flags(QArrayData *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member ArrayOptions QArrayData::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QArrayData5flags(QArrayData *self, int value) {
+  self->flags = QFlags<QArrayData::ArrayOption>::fromInt(value);
+}
+
+//  reads the data member qsizetype QArrayData::alloc
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_10QArrayData5alloc(QArrayData *self) {
+  return self->alloc;
+}
+
+//  writes the data member qsizetype QArrayData::alloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QArrayData5alloc(QArrayData *self, qsizetype value) {
+  self->alloc = value;
+}

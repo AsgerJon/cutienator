@@ -612,6 +612,18 @@ class QOpcUaDiagnosticInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaDiagnosticInfo:
+    """
+    Gives a new QOpcUaDiagnosticInfo made by Qt's copy constructor: a C++
+    QOpcUaDiagnosticInfo of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaDiagnosticInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaDiagnosticInfo:
+    """As '__copy__': C++ copies a QOpcUaDiagnosticInfo whole."""
+    return QOpcUaDiagnosticInfo(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaDiagnosticInfo) -> bool:
     """

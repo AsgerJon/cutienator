@@ -21,6 +21,10 @@
     "ritual_ZN25QMetalTextureRenderTarget6createEv": ["bool", "address"],
     "ritual_take_QMetalTextureRenderTarget": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QMetalTextureRenderTarget1d": ["address", "address"],
+    "ritual_set_25QMetalTextureRenderTarget1d": [
+      "nothing", "address", "address"
     ]
   }
 }

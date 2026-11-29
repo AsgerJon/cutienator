@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QSvgSolidColorPaint(QSvgPaintServer):
 
   Every function of Qt's QSvgSolidColorPaint that has a ritual and that
   Python can call so far, 3 names in all: 'type', 'qcolor', 'brush'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSvgSolidColorPaint that Python can read are attributes, 3 in all:
+  'm_solidColor', 'm_oldFill', 'm_oldStroke'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,65 @@ class QSvgSolidColorPaint(QSvgPaintServer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgSolidColorPaint, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_solidColor = Field()
+  m_oldFill = Field()
+  m_oldStroke = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_solidColor.GET
+  def _getM_solidColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QSvgSolidColorPaint::m_solidColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgSolidColorPaint. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QColor QSvgSolidColorPaint::m_solidColor
+    address = self.uglySide.call(
+        'ritual_get_19QSvgSolidColorPaint12m_solidColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_oldFill.GET
+  def _getM_oldFill(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QSvgSolidColorPaint::m_oldFill' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgSolidColorPaint. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush QSvgSolidColorPaint::m_oldFill
+    address = self.uglySide.call(
+        'ritual_get_19QSvgSolidColorPaint9m_oldFill',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_oldStroke.GET
+  def _getM_oldStroke(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QSvgSolidColorPaint::m_oldStroke' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSvgSolidColorPaint. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPen QSvgSolidColorPaint::m_oldStroke
+    address = self.uglySide.call(
+        'ritual_get_19QSvgSolidColorPaint11m_oldStroke',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
 
   def type(self) -> QSvgPaintServer.Type:
     """
@@ -148,6 +205,50 @@ class QSvgSolidColorPaint(QSvgPaintServer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_solidColor.SET
+  def _setM_solidColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QSvgSolidColorPaint::m_solidColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_solidColor', value, QColor)
+    #  writes the data member QColor QSvgSolidColorPaint::m_solidColor
+    self.uglySide.call(
+        'ritual_set_19QSvgSolidColorPaint12m_solidColor',
+        self._valueOf(value),
+    )
+
+  @m_oldFill.SET
+  def _setM_oldFill(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QSvgSolidColorPaint::m_oldFill'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_oldFill', value, QBrush)
+    #  writes the data member QBrush QSvgSolidColorPaint::m_oldFill
+    self.uglySide.call(
+        'ritual_set_19QSvgSolidColorPaint9m_oldFill', self._valueOf(value),
+    )
+
+  @m_oldStroke.SET
+  def _setM_oldStroke(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QSvgSolidColorPaint::m_oldStroke'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_oldStroke', value, QPen)
+    #  writes the data member QPen QSvgSolidColorPaint::m_oldStroke
+    self.uglySide.call(
+        'ritual_set_19QSvgSolidColorPaint11m_oldStroke',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

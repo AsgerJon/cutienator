@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -60,7 +62,10 @@ class QQuickGrid(QQuickBasePositioner):
   'columnSpacingChanged', 'horizontalAlignmentChanged',
   'effectiveHorizontalAlignmentChanged', 'verticalAlignmentChanged',
   'doPositioning', 'reportConflictingAnchors'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuickGrid that Python can
+  read are attributes, 9 in all: 'm_rows', 'm_columns', 'm_rowSpacing',
+  'm_columnSpacing', 'm_useRowSpacing', 'm_useColumnSpacing', 'm_flow',
+  'm_hItemAlign', 'm_vItemAlign'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -186,12 +191,104 @@ class QQuickGrid(QQuickBasePositioner):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGrid, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_rows = Field()
+  m_columns = Field()
+  m_rowSpacing = Field()
+  m_columnSpacing = Field()
+  m_useRowSpacing = Field()
+  m_useColumnSpacing = Field()
+  m_flow = Field()
+  m_hItemAlign = Field()
+  m_vItemAlign = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rows.GET
+  def _getM_rows(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGrid::m_rows'.
+    """
+    #  reads the data member int QQuickGrid::m_rows
+    return self.uglySide.call('ritual_get_10QQuickGrid6m_rows')
+
+  @m_columns.GET
+  def _getM_columns(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGrid::m_columns'.
+    """
+    #  reads the data member int QQuickGrid::m_columns
+    return self.uglySide.call('ritual_get_10QQuickGrid9m_columns')
+
+  @m_rowSpacing.GET
+  def _getM_rowSpacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGrid::m_rowSpacing'.
+    """
+    #  reads the data member qreal QQuickGrid::m_rowSpacing
+    return self.uglySide.call('ritual_get_10QQuickGrid12m_rowSpacing')
+
+  @m_columnSpacing.GET
+  def _getM_columnSpacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickGrid::m_columnSpacing'.
+    """
+    #  reads the data member qreal QQuickGrid::m_columnSpacing
+    return self.uglySide.call('ritual_get_10QQuickGrid15m_columnSpacing')
+
+  @m_useRowSpacing.GET
+  def _getM_useRowSpacing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGrid::m_useRowSpacing'.
+    """
+    #  reads the data member bool QQuickGrid::m_useRowSpacing
+    return self.uglySide.call('ritual_get_10QQuickGrid15m_useRowSpacing')
+
+  @m_useColumnSpacing.GET
+  def _getM_useColumnSpacing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGrid::m_useColumnSpacing'.
+    """
+    #  reads the data member bool QQuickGrid::m_useColumnSpacing
+    return self.uglySide.call('ritual_get_10QQuickGrid18m_useColumnSpacing')
+
+  @m_flow.GET
+  def _getM_flow(self) -> Flow:
+    """
+    Reads Qt's data member 'QQuickGrid::Flow QQuickGrid::m_flow'.
+    """
+    #  reads the data member Flow QQuickGrid::m_flow
+    return QQuickGrid.Flow(self.uglySide.call(
+        'ritual_get_10QQuickGrid6m_flow',
+    ))
+
+  @m_hItemAlign.GET
+  def _getM_hItemAlign(self) -> HAlignment:
+    """
+    Reads Qt's data member 'QQuickGrid::HAlignment QQuickGrid::m_hItemAlign'.
+    """
+    #  reads the data member HAlignment QQuickGrid::m_hItemAlign
+    return QQuickGrid.HAlignment(self.uglySide.call(
+        'ritual_get_10QQuickGrid12m_hItemAlign',
+    ))
+
+  @m_vItemAlign.GET
+  def _getM_vItemAlign(self) -> VAlignment:
+    """
+    Reads Qt's data member 'QQuickGrid::VAlignment QQuickGrid::m_vItemAlign'.
+    """
+    #  reads the data member VAlignment QQuickGrid::m_vItemAlign
+    return QQuickGrid.VAlignment(self.uglySide.call(
+        'ritual_get_10QQuickGrid12m_vItemAlign',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -365,6 +462,107 @@ class QQuickGrid(QQuickBasePositioner):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rows.SET
+  def _setM_rows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGrid::m_rows'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rows', value, int)
+    #  writes the data member int QQuickGrid::m_rows
+    self.uglySide.call('ritual_set_10QQuickGrid6m_rows', value)
+
+  @m_columns.SET
+  def _setM_columns(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGrid::m_columns'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_columns', value, int)
+    #  writes the data member int QQuickGrid::m_columns
+    self.uglySide.call('ritual_set_10QQuickGrid9m_columns', value)
+
+  @m_rowSpacing.SET
+  def _setM_rowSpacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGrid::m_rowSpacing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rowSpacing', value, int, float)
+    #  writes the data member qreal QQuickGrid::m_rowSpacing
+    self.uglySide.call('ritual_set_10QQuickGrid12m_rowSpacing', value)
+
+  @m_columnSpacing.SET
+  def _setM_columnSpacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickGrid::m_columnSpacing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_columnSpacing', value, int, float)
+    #  writes the data member qreal QQuickGrid::m_columnSpacing
+    self.uglySide.call('ritual_set_10QQuickGrid15m_columnSpacing', value)
+
+  @m_useRowSpacing.SET
+  def _setM_useRowSpacing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGrid::m_useRowSpacing'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useRowSpacing', value, bool)
+    #  writes the data member bool QQuickGrid::m_useRowSpacing
+    self.uglySide.call('ritual_set_10QQuickGrid15m_useRowSpacing', value)
+
+  @m_useColumnSpacing.SET
+  def _setM_useColumnSpacing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGrid::m_useColumnSpacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_useColumnSpacing', value, bool)
+    #  writes the data member bool QQuickGrid::m_useColumnSpacing
+    self.uglySide.call('ritual_set_10QQuickGrid18m_useColumnSpacing', value)
+
+  @m_flow.SET
+  def _setM_flow(self, value: Flow) -> None:
+    """
+    Writes Qt's data member 'QQuickGrid::Flow QQuickGrid::m_flow'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGrid.Flow):
+      raise TypeException('m_flow', value, QQuickGrid.Flow)
+    #  writes the data member Flow QQuickGrid::m_flow
+    self.uglySide.call('ritual_set_10QQuickGrid6m_flow', value.value)
+
+  @m_hItemAlign.SET
+  def _setM_hItemAlign(self, value: HAlignment) -> None:
+    """
+    Writes Qt's data member 'QQuickGrid::HAlignment
+    QQuickGrid::m_hItemAlign'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGrid.HAlignment):
+      raise TypeException('m_hItemAlign', value, QQuickGrid.HAlignment)
+    #  writes the data member HAlignment QQuickGrid::m_hItemAlign
+    self.uglySide.call('ritual_set_10QQuickGrid12m_hItemAlign', value.value)
+
+  @m_vItemAlign.SET
+  def _setM_vItemAlign(self, value: VAlignment) -> None:
+    """
+    Writes Qt's data member 'QQuickGrid::VAlignment
+    QQuickGrid::m_vItemAlign'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickGrid.VAlignment):
+      raise TypeException('m_vItemAlign', value, QQuickGrid.VAlignment)
+    #  writes the data member VAlignment QQuickGrid::m_vItemAlign
+    self.uglySide.call('ritual_set_10QQuickGrid12m_vItemAlign', value.value)
 
   @overload(int)
   def setRows(self, rows: int) -> None:

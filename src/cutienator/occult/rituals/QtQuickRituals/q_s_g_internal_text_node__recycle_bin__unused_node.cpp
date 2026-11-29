@@ -13,3 +13,55 @@ void ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeD1Ev(
     QSGInternalTextNode::RecycleBin::UnusedNode *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode()
+extern "C" Q_DECL_EXPORT
+QSGInternalTextNode::RecycleBin::UnusedNode *ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1Ev() {
+  return new QSGInternalTextNode::RecycleBin::UnusedNode();
+}
+
+//  QSGInternalTextNode::RecycleBin::UnusedNode::UnusedNode(const
+//      QSGInternalTextNode::RecycleBin::UnusedNode &other)
+extern "C" Q_DECL_EXPORT
+QSGInternalTextNode::RecycleBin::UnusedNode *ritual_ZN19QSGInternalTextNode10RecycleBin10UnusedNodeC1ERKS1_(
+    const QSGInternalTextNode::RecycleBin::UnusedNode *other) {
+  return new QSGInternalTextNode::RecycleBin::UnusedNode(*other);
+}
+
+//  reads the data member QSGVisitableNode *
+//      QSGInternalTextNode::RecycleBin::UnusedNode::node
+extern "C" Q_DECL_EXPORT
+QSGVisitableNode *ritual_get_19QSGInternalTextNode10RecycleBin10UnusedNode4node(
+    QSGInternalTextNode::RecycleBin::UnusedNode *self) {
+  return self->node;
+}
+
+//  writes the data member QSGVisitableNode *
+//      QSGInternalTextNode::RecycleBin::UnusedNode::node
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10RecycleBin10UnusedNode4node(
+    QSGInternalTextNode::RecycleBin::UnusedNode *self,
+    QSGVisitableNode *value) {
+  self->node = value;
+}
+
+//  reads the data member NodeType
+//      QSGInternalTextNode::RecycleBin::UnusedNode::type
+extern "C" Q_DECL_EXPORT
+QSGInternalTextNode::RecycleBin::NodeType ritual_get_19QSGInternalTextNode10RecycleBin10UnusedNode4type(
+    QSGInternalTextNode::RecycleBin::UnusedNode *self) {
+  return self->type;
+}
+
+//  writes the data member NodeType
+//      QSGInternalTextNode::RecycleBin::UnusedNode::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGInternalTextNode10RecycleBin10UnusedNode4type(
+    QSGInternalTextNode::RecycleBin::UnusedNode *self,
+    QSGInternalTextNode::RecycleBin::NodeType value) {
+  self->type = value;
+}

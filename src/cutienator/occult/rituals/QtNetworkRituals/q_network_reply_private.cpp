@@ -144,3 +144,172 @@ bool ritual_take_QNetworkReplyPrivate(
     void *call) {
   return static_cast<CuteQNetworkReplyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtNetwork/qnetworkrequest.h>
+#include <QtCore/qurl.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QNetworkRequest QNetworkReplyPrivate::request
+extern "C" Q_DECL_EXPORT
+QNetworkRequest *ritual_get_20QNetworkReplyPrivate7request(
+    QNetworkReplyPrivate *self) {
+  return &self->request;
+}
+
+//  writes the data member QNetworkRequest QNetworkReplyPrivate::request
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate7request(
+    QNetworkReplyPrivate *self,
+    const QNetworkRequest *value) {
+  self->request = *value;
+}
+
+//  reads the data member QNetworkRequest
+//      QNetworkReplyPrivate::originalRequest
+extern "C" Q_DECL_EXPORT
+QNetworkRequest *ritual_get_20QNetworkReplyPrivate15originalRequest(
+    QNetworkReplyPrivate *self) {
+  return &self->originalRequest;
+}
+
+//  writes the data member QNetworkRequest
+//      QNetworkReplyPrivate::originalRequest
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate15originalRequest(
+    QNetworkReplyPrivate *self,
+    const QNetworkRequest *value) {
+  self->originalRequest = *value;
+}
+
+//  reads the data member QUrl QNetworkReplyPrivate::url
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_20QNetworkReplyPrivate3url(QNetworkReplyPrivate *self) {
+  return &self->url;
+}
+
+//  writes the data member QUrl QNetworkReplyPrivate::url
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate3url(
+    QNetworkReplyPrivate *self,
+    const QUrl *value) {
+  self->url = *value;
+}
+
+//  reads the data member qint64 QNetworkReplyPrivate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_20QNetworkReplyPrivate17readBufferMaxSize(
+    QNetworkReplyPrivate *self) {
+  return self->readBufferMaxSize;
+}
+
+//  writes the data member qint64 QNetworkReplyPrivate::readBufferMaxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate17readBufferMaxSize(
+    QNetworkReplyPrivate *self,
+    qint64 value) {
+  self->readBufferMaxSize = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QNetworkReplyPrivate::downloadProgressSignalChoke
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_20QNetworkReplyPrivate27downloadProgressSignalChoke(
+    QNetworkReplyPrivate *self) {
+  return &self->downloadProgressSignalChoke;
+}
+
+//  writes the data member QElapsedTimer
+//      QNetworkReplyPrivate::downloadProgressSignalChoke
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate27downloadProgressSignalChoke(
+    QNetworkReplyPrivate *self,
+    const QElapsedTimer *value) {
+  self->downloadProgressSignalChoke = *value;
+}
+
+//  reads the data member QElapsedTimer
+//      QNetworkReplyPrivate::uploadProgressSignalChoke
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_20QNetworkReplyPrivate25uploadProgressSignalChoke(
+    QNetworkReplyPrivate *self) {
+  return &self->uploadProgressSignalChoke;
+}
+
+//  writes the data member QElapsedTimer
+//      QNetworkReplyPrivate::uploadProgressSignalChoke
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate25uploadProgressSignalChoke(
+    QNetworkReplyPrivate *self,
+    const QElapsedTimer *value) {
+  self->uploadProgressSignalChoke = *value;
+}
+
+//  reads the data member bool
+//      QNetworkReplyPrivate::emitAllUploadProgressSignals
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QNetworkReplyPrivate28emitAllUploadProgressSignals(
+    QNetworkReplyPrivate *self) {
+  return self->emitAllUploadProgressSignals;
+}
+
+//  writes the data member bool
+//      QNetworkReplyPrivate::emitAllUploadProgressSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate28emitAllUploadProgressSignals(
+    QNetworkReplyPrivate *self,
+    bool value) {
+  self->emitAllUploadProgressSignals = value;
+}
+
+//  reads the data member QNetworkAccessManager::Operation
+//      QNetworkReplyPrivate::operation
+extern "C" Q_DECL_EXPORT
+QNetworkAccessManager::Operation ritual_get_20QNetworkReplyPrivate9operation(
+    QNetworkReplyPrivate *self) {
+  return self->operation;
+}
+
+//  writes the data member QNetworkAccessManager::Operation
+//      QNetworkReplyPrivate::operation
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate9operation(
+    QNetworkReplyPrivate *self,
+    QNetworkAccessManager::Operation value) {
+  self->operation = value;
+}
+
+//  reads the data member QNetworkReply::NetworkError
+//      QNetworkReplyPrivate::errorCode
+extern "C" Q_DECL_EXPORT
+QNetworkReply::NetworkError ritual_get_20QNetworkReplyPrivate9errorCode(
+    QNetworkReplyPrivate *self) {
+  return self->errorCode;
+}
+
+//  writes the data member QNetworkReply::NetworkError
+//      QNetworkReplyPrivate::errorCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate9errorCode(
+    QNetworkReplyPrivate *self,
+    QNetworkReply::NetworkError value) {
+  self->errorCode = value;
+}
+
+//  reads the data member bool QNetworkReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QNetworkReplyPrivate10isFinished(
+    QNetworkReplyPrivate *self) {
+  return self->isFinished;
+}
+
+//  writes the data member bool QNetworkReplyPrivate::isFinished
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QNetworkReplyPrivate10isFinished(
+    QNetworkReplyPrivate *self,
+    bool value) {
+  self->isFinished = value;
+}

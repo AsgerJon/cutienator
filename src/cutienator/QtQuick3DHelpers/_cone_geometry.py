@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,11 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
   'topRadiusChanged', 'bottomRadiusChanged', 'lengthChanged', 'ringsChanged',
   'segmentsChanged', 'asynchronousChanged', 'statusChanged',
   'scheduleGeometryUpdate'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's ConeGeometry that Python can read are
+  attributes, 9 in all: 'm_topRadius', 'm_bottomRadius', 'm_length',
+  'm_rings', 'm_segments', 'm_asynchronous', 'm_status',
+  'm_geometryUpdateRequested', 'm_pendingAsyncUpdate'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,12 +184,104 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ConeGeometry, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_topRadius = Field()
+  m_bottomRadius = Field()
+  m_length = Field()
+  m_rings = Field()
+  m_segments = Field()
+  m_asynchronous = Field()
+  m_status = Field()
+  m_geometryUpdateRequested = Field()
+  m_pendingAsyncUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_topRadius.GET
+  def _getM_topRadius(self) -> float:
+    """
+    Reads Qt's data member 'float ConeGeometry::m_topRadius'.
+    """
+    #  reads the data member float ConeGeometry::m_topRadius
+    return self.uglySide.call('ritual_get_12ConeGeometry11m_topRadius')
+
+  @m_bottomRadius.GET
+  def _getM_bottomRadius(self) -> float:
+    """
+    Reads Qt's data member 'float ConeGeometry::m_bottomRadius'.
+    """
+    #  reads the data member float ConeGeometry::m_bottomRadius
+    return self.uglySide.call('ritual_get_12ConeGeometry14m_bottomRadius')
+
+  @m_length.GET
+  def _getM_length(self) -> float:
+    """
+    Reads Qt's data member 'float ConeGeometry::m_length'.
+    """
+    #  reads the data member float ConeGeometry::m_length
+    return self.uglySide.call('ritual_get_12ConeGeometry8m_length')
+
+  @m_rings.GET
+  def _getM_rings(self) -> int:
+    """
+    Reads Qt's data member 'int ConeGeometry::m_rings'.
+    """
+    #  reads the data member int ConeGeometry::m_rings
+    return self.uglySide.call('ritual_get_12ConeGeometry7m_rings')
+
+  @m_segments.GET
+  def _getM_segments(self) -> int:
+    """
+    Reads Qt's data member 'int ConeGeometry::m_segments'.
+    """
+    #  reads the data member int ConeGeometry::m_segments
+    return self.uglySide.call('ritual_get_12ConeGeometry10m_segments')
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool ConeGeometry::m_asynchronous'.
+    """
+    #  reads the data member bool ConeGeometry::m_asynchronous
+    return self.uglySide.call('ritual_get_12ConeGeometry14m_asynchronous')
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'ConeGeometry::Status ConeGeometry::m_status'.
+    """
+    #  reads the data member Status ConeGeometry::m_status
+    return ConeGeometry.Status(self.uglySide.call(
+        'ritual_get_12ConeGeometry8m_status',
+    ))
+
+  @m_geometryUpdateRequested.GET
+  def _getM_geometryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool ConeGeometry::m_geometryUpdateRequested'.
+    """
+    #  reads the data member bool ConeGeometry::m_geometryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_12ConeGeometry25m_geometryUpdateRequested',
+    )
+
+  @m_pendingAsyncUpdate.GET
+  def _getM_pendingAsyncUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool ConeGeometry::m_pendingAsyncUpdate'.
+    """
+    #  reads the data member bool ConeGeometry::m_pendingAsyncUpdate
+    return self.uglySide.call(
+        'ritual_get_12ConeGeometry20m_pendingAsyncUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -278,6 +376,109 @@ class ConeGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_topRadius.SET
+  def _setM_topRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ConeGeometry::m_topRadius'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_topRadius', value, int, float)
+    #  writes the data member float ConeGeometry::m_topRadius
+    self.uglySide.call('ritual_set_12ConeGeometry11m_topRadius', value)
+
+  @m_bottomRadius.SET
+  def _setM_bottomRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ConeGeometry::m_bottomRadius'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bottomRadius', value, int, float)
+    #  writes the data member float ConeGeometry::m_bottomRadius
+    self.uglySide.call('ritual_set_12ConeGeometry14m_bottomRadius', value)
+
+  @m_length.SET
+  def _setM_length(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ConeGeometry::m_length'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_length', value, int, float)
+    #  writes the data member float ConeGeometry::m_length
+    self.uglySide.call('ritual_set_12ConeGeometry8m_length', value)
+
+  @m_rings.SET
+  def _setM_rings(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ConeGeometry::m_rings'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rings', value, int)
+    #  writes the data member int ConeGeometry::m_rings
+    self.uglySide.call('ritual_set_12ConeGeometry7m_rings', value)
+
+  @m_segments.SET
+  def _setM_segments(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ConeGeometry::m_segments'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_segments', value, int)
+    #  writes the data member int ConeGeometry::m_segments
+    self.uglySide.call('ritual_set_12ConeGeometry10m_segments', value)
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ConeGeometry::m_asynchronous'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool ConeGeometry::m_asynchronous
+    self.uglySide.call('ritual_set_12ConeGeometry14m_asynchronous', value)
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'ConeGeometry::Status ConeGeometry::m_status'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ConeGeometry.Status):
+      raise TypeException('m_status', value, ConeGeometry.Status)
+    #  writes the data member Status ConeGeometry::m_status
+    self.uglySide.call('ritual_set_12ConeGeometry8m_status', value.value)
+
+  @m_geometryUpdateRequested.SET
+  def _setM_geometryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ConeGeometry::m_geometryUpdateRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryUpdateRequested', value, bool)
+    #  writes the data member bool ConeGeometry::m_geometryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_12ConeGeometry25m_geometryUpdateRequested', value,
+    )
+
+  @m_pendingAsyncUpdate.SET
+  def _setM_pendingAsyncUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ConeGeometry::m_pendingAsyncUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingAsyncUpdate', value, bool)
+    #  writes the data member bool ConeGeometry::m_pendingAsyncUpdate
+    self.uglySide.call(
+        'ritual_set_12ConeGeometry20m_pendingAsyncUpdate', value,
+    )
 
   @overload(float)
   def setTopRadius(self, newTopRadius: float) -> None:

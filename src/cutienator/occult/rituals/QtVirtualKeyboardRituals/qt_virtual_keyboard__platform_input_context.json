@@ -143,6 +143,36 @@
     ],
     "ritual_own_ZN17QtVirtualKeyboard20PlatformInputContext11eventFilterEP7QObjectP6QEvent": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext8m_locale": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext8m_locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext16m_inputDirection": [
+      "int", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext16m_inputDirection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext13m_filterEvent": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext13m_filterEvent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext9m_visible": [
+      "bool", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext9m_visible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled": [
+      "bool", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard20PlatformInputContext21m_desktopModeDisabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

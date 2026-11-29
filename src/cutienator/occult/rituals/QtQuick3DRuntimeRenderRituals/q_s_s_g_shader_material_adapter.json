@@ -192,6 +192,7 @@
     ],
     "ritual_own_ZN25QSSGShaderMaterialAdapter19usesSharedVariablesEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_ZN25QSSGShaderMaterialAdapterC1Ev": ["address"]
   }
 }

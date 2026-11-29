@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class QComboBoxDelegate(QStyledItemDelegate):
   Every function of Qt's QComboBoxDelegate that has a ritual and that Python
   can call so far, 5 names in all: 'metaObject', 'isSeparator',
   'setSeparator', 'paint', 'sizeHint'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QComboBoxDelegate that Python can read are attributes, 1 in
+  all: 'mCombo'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -168,12 +172,28 @@ class QComboBoxDelegate(QStyledItemDelegate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QComboBoxDelegate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mCombo = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mCombo.GET
+  def _getMCombo(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox * QComboBoxDelegate::mCombo'.
+    """
+    #  reads the data member QComboBox * QComboBoxDelegate::mCombo
+    address = self.uglySide.call('ritual_get_17QComboBoxDelegate6mCombo')
+    from . import QComboBox
+    return QComboBox._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -242,6 +262,20 @@ class QComboBoxDelegate(QStyledItemDelegate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mCombo.SET
+  def _setMCombo(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox * QComboBoxDelegate::mCombo'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('mCombo', value, QComboBox, NoneType)
+    #  writes the data member QComboBox * QComboBoxDelegate::mCombo
+    self.uglySide.call(
+        'ritual_set_17QComboBoxDelegate6mCombo', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

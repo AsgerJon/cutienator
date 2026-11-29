@@ -62,6 +62,203 @@
     ],
     "ritual_take_QOpenGL2PaintEngineExPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate5funcs": ["address", "address"],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate5funcs": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate1q": ["address", "address"],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate1q": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate13shaderManager": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate13shaderManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate6device": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate5width": ["int", "address"],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate5width": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate6height": ["int", "address"],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate6height": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate4mode": ["int", "address"],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate4mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate16glyphCacheFormat": [
+      "int", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate16glyphCacheFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate11matrixDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate11matrixDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate20compositionModeDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate20compositionModeDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate17brushTextureDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate17brushTextureDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate18brushUniformsDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate18brushUniformsDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate19opacityUniformDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate19opacityUniformDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate18matrixUniformDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate18matrixUniformDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate12stencilClean": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate12stencilClean": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate13useSystemClip": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate13useSystemClip": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate18dirtyStencilRegion": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate18dirtyStencilRegion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate20currentScissorBounds": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate20currentScissorBounds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate7maxClip": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate7maxClip": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate12currentBrush": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate12currentBrush": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate7noBrush": [
+      "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate17currentBrushImage": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate17currentBrushImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate14elementIndices": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate14elementIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate19elementIndicesVBOId": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate19elementIndicesVBOId": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate15snapToPixelGrid": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate15snapToPixelGrid": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate20nativePaintingActive": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate20nativePaintingActive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate12inverseScale": [
+      "float", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate12inverseScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate19lastTextureUnitUsed": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate19lastTextureUnitUsed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate15lastTextureUsed": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate15lastTextureUsed": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate12vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate12vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate14texCoordBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate14texCoordBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate13opacityBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate13opacityBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate11indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate11indexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate9needsSync": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate9needsSync": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled": [
+      "bool", "address"
+    ],
+    "ritual_set_28QOpenGL2PaintEngineExPrivate26multisamplingAlwaysEnabled": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -8,6 +8,8 @@
     "ritual_ZN20QHistoryStateForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20QHistoryStateForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN20QHistoryStateForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN20QHistoryStateForeignC1Ev": ["address"],
+    "ritual_ZN20QHistoryStateForeignC1ERKS_": ["address", "address"]
   }
 }

@@ -49,3 +49,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QSocketDescriptorD1Ev(QSocketDescriptor *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSocketDescriptor::QSocketDescriptor(const QSocketDescriptor &other)
+extern "C" Q_DECL_EXPORT
+QSocketDescriptor *ritual_ZN17QSocketDescriptorC1ERKS_(
+    const QSocketDescriptor *other) {
+  return new QSocketDescriptor(*other);
+}
+
+//  reads the data member DescriptorType QSocketDescriptor::sockfd
+extern "C" Q_DECL_EXPORT
+QSocketDescriptor::DescriptorType ritual_get_17QSocketDescriptor6sockfd(
+    QSocketDescriptor *self) {
+  return self->sockfd;
+}
+
+//  writes the data member DescriptorType QSocketDescriptor::sockfd
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSocketDescriptor6sockfd(
+    QSocketDescriptor *self,
+    QSocketDescriptor::DescriptorType value) {
+  self->sockfd = value;
+}

@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QPickingSettingsForeignD1Ev(QPickingSettingsForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPickingSettingsForeign::QPickingSettingsForeign()
+extern "C" Q_DECL_EXPORT
+QPickingSettingsForeign *ritual_ZN23QPickingSettingsForeignC1Ev() {
+  return new QPickingSettingsForeign();
+}
+
+//  QPickingSettingsForeign::QPickingSettingsForeign(const
+//      QPickingSettingsForeign &other)
+extern "C" Q_DECL_EXPORT
+QPickingSettingsForeign *ritual_ZN23QPickingSettingsForeignC1ERKS_(
+    const QPickingSettingsForeign *other) {
+  return new QPickingSettingsForeign(*other);
+}

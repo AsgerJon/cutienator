@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -38,7 +40,9 @@ class QPostEventList(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPostEventList that has a ritual and that Python can
   call so far, 1 name in all: 'addEvent'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QPostEventList that Python
+  can read are attributes, 3 in all: 'recursion', 'startOffset',
+  'insertionOffset'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -70,6 +74,14 @@ class QPostEventList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPostEventList, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  recursion = Field()
+  startOffset = Field()
+  insertionOffset = Field()
 
   #  Virtual Variables
 
@@ -77,9 +89,66 @@ class QPostEventList(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @recursion.GET
+  def _getRecursion(self) -> int:
+    """
+    Reads Qt's data member 'int QPostEventList::recursion'.
+    """
+    #  reads the data member int QPostEventList::recursion
+    return self.uglySide.call('ritual_get_14QPostEventList9recursion')
+
+  @startOffset.GET
+  def _getStartOffset(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QPostEventList::startOffset'.
+    """
+    #  reads the data member qsizetype QPostEventList::startOffset
+    return self.uglySide.call('ritual_get_14QPostEventList11startOffset')
+
+  @insertionOffset.GET
+  def _getInsertionOffset(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QPostEventList::insertionOffset'.
+    """
+    #  reads the data member qsizetype QPostEventList::insertionOffset
+    return self.uglySide.call('ritual_get_14QPostEventList15insertionOffset')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @recursion.SET
+  def _setRecursion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPostEventList::recursion'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('recursion', value, int)
+    #  writes the data member int QPostEventList::recursion
+    self.uglySide.call('ritual_set_14QPostEventList9recursion', value)
+
+  @startOffset.SET
+  def _setStartOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QPostEventList::startOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('startOffset', value, int)
+    #  writes the data member qsizetype QPostEventList::startOffset
+    self.uglySide.call('ritual_set_14QPostEventList11startOffset', value)
+
+  @insertionOffset.SET
+  def _setInsertionOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QPostEventList::insertionOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('insertionOffset', value, int)
+    #  writes the data member qsizetype QPostEventList::insertionOffset
+    self.uglySide.call('ritual_set_14QPostEventList15insertionOffset', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

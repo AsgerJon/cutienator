@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QDesignerPropertySheet
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
 
@@ -58,7 +58,8 @@ class QDockWidgetPropertySheet(QDesignerPropertySheet):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 not a gap.
+  3 of the 8 functions Qt declares: 2 not a gap; 1 the compiler refuses its
+  ritual as it would be written here.
 
   What to expect
   --------------
@@ -74,6 +75,9 @@ class QDockWidgetPropertySheet(QDesignerPropertySheet):
   - Qt tells when it has removed the C++ QDockWidgetPropertySheet. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Each name of Qt's QDockWidgetPropertySheet that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -206,6 +210,20 @@ class QDockWidgetPropertySheet(QDesignerPropertySheet):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QDockWidgetPropertySheet::QDockWidgetPropertySheet()': the compiler
+    refuses its ritual as it would be written here: call to
+    implicitly-deleted default constructor of 'CuteQDockWidgetPropertySheet'.
+    """
+    raise NotImplementedError(
+        "'QDockWidgetPropertySheet.__init__' has no cute function yet. Qt's "
+        "'QDockWidgetPropertySheet::QDockWidgetPropertySheet()': the "
+        "compiler refuses its ritual as it would be written here: call to "
+        "implicitly-deleted default constructor of "
+        "'CuteQDockWidgetPropertySheet'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -811,3 +811,77 @@ void ritual_drop_QHelpDBReader__QMultiMap_QString_QByteArray(
     QMultiMap<QString, QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QHelpDBReader::m_initDone
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QHelpDBReader10m_initDone(QHelpDBReader *self) {
+  return self->m_initDone;
+}
+
+//  writes the data member bool QHelpDBReader::m_initDone
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader10m_initDone(
+    QHelpDBReader *self,
+    bool value) {
+  self->m_initDone = value;
+}
+
+//  reads the data member QString QHelpDBReader::m_dbName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QHelpDBReader8m_dbName(QHelpDBReader *self) {
+  return new QString(self->m_dbName);
+}
+
+//  writes the data member QString QHelpDBReader::m_dbName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader8m_dbName(
+    QHelpDBReader *self,
+    const QString *value) {
+  self->m_dbName = *value;
+}
+
+//  reads the data member QString QHelpDBReader::m_uniqueId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QHelpDBReader10m_uniqueId(QHelpDBReader *self) {
+  return new QString(self->m_uniqueId);
+}
+
+//  writes the data member QString QHelpDBReader::m_uniqueId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader10m_uniqueId(
+    QHelpDBReader *self,
+    const QString *value) {
+  self->m_uniqueId = *value;
+}
+
+//  reads the data member QString QHelpDBReader::m_error
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QHelpDBReader7m_error(QHelpDBReader *self) {
+  return new QString(self->m_error);
+}
+
+//  writes the data member QString QHelpDBReader::m_error
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader7m_error(
+    QHelpDBReader *self,
+    const QString *value) {
+  self->m_error = *value;
+}
+
+//  reads the data member QString QHelpDBReader::m_namespace
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13QHelpDBReader11m_namespace(QHelpDBReader *self) {
+  return new QString(self->m_namespace);
+}
+
+//  writes the data member QString QHelpDBReader::m_namespace
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QHelpDBReader11m_namespace(
+    QHelpDBReader *self,
+    const QString *value) {
+  self->m_namespace = *value;
+}

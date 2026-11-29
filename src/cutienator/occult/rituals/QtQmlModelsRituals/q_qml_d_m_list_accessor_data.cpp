@@ -433,3 +433,41 @@ void ritual_own_ZN22QQmlDMListAccessorData8setValueERK7QStringRK8QVariant(
 }
 
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QVariant QQmlDMListAccessorData::cachedData
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_22QQmlDMListAccessorData10cachedData(
+    QQmlDMListAccessorData *self) {
+  return &self->cachedData;
+}
+
+//  writes the data member QVariant QQmlDMListAccessorData::cachedData
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlDMListAccessorData10cachedData(
+    QQmlDMListAccessorData *self,
+    const QVariant *value) {
+  self->cachedData = *value;
+}
+
+//  reads the data member bool QQmlDMListAccessorData::cachedDataClean
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQmlDMListAccessorData15cachedDataClean(
+    QQmlDMListAccessorData *self) {
+  return self->cachedDataClean;
+}
+
+//  writes the data member bool QQmlDMListAccessorData::cachedDataClean
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQmlDMListAccessorData15cachedDataClean(
+    QQmlDMListAccessorData *self,
+    bool value) {
+  self->cachedDataClean = value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)

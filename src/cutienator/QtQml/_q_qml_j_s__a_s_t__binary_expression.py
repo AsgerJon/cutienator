@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
@@ -33,7 +36,9 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::BinaryExpression that has a ritual and
   that Python can call so far, 3 names in all: 'binaryExpressionCast',
   'firstSourceLocation', 'lastSourceLocation'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlJS::AST::BinaryExpression that Python can read are
+  attributes, 2 in all: 'op', 'operatorToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,6 +48,12 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
     has no cute class yet.
   - Qt's 'void QQmlJS::AST::BinaryExpression::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::BinaryExpression::left': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::BinaryExpression::right': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -82,12 +93,43 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::BinaryExpression, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  op = Field()
+  operatorToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @op.GET
+  def _getOp(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlJS::AST::BinaryExpression::op'.
+    """
+    #  reads the data member int QQmlJS::AST::BinaryExpression::op
+    return self.uglySide.call('ritual_get_6QQmlJS3AST16BinaryExpression2op')
+
+  @operatorToken.GET
+  def _getOperatorToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::BinaryExpression::operatorToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::BinaryExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::BinaryExpression::operatorToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16BinaryExpression13operatorToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -142,6 +184,33 @@ class BinaryExpression(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @op.SET
+  def _setOp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlJS::AST::BinaryExpression::op'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('op', value, int)
+    #  writes the data member int QQmlJS::AST::BinaryExpression::op
+    self.uglySide.call('ritual_set_6QQmlJS3AST16BinaryExpression2op', value)
+
+  @operatorToken.SET
+  def _setOperatorToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::BinaryExpression::operatorToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('operatorToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::BinaryExpression::operatorToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16BinaryExpression13operatorToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

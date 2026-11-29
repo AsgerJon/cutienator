@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QListView
@@ -52,7 +54,9 @@ class QComboBoxListView(QListView):
   Every function of Qt's QComboBoxListView that has a ritual and that Python
   can call so far, 4 names in all: 'metaObject', 'resizeEvent',
   'initViewItemOption', 'paintEvent'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QComboBoxListView that Python can read are attributes, 1 in all:
+  'combo'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,12 +115,28 @@ class QComboBoxListView(QListView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QComboBoxListView, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  combo = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @combo.GET
+  def _getCombo(self) -> Optional[QComboBox]:
+    """
+    Reads Qt's data member 'QComboBox * QComboBoxListView::combo'.
+    """
+    #  reads the data member QComboBox * QComboBoxListView::combo
+    address = self.uglySide.call('ritual_get_17QComboBoxListView5combo')
+    from . import QComboBox
+    return QComboBox._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -141,6 +161,20 @@ class QComboBoxListView(QListView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @combo.SET
+  def _setCombo(self, value: QComboBox) -> None:
+    """
+    Writes Qt's data member 'QComboBox * QComboBoxListView::combo'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QComboBox
+    if not isinstance(value, (QComboBox, NoneType)):
+      raise TypeException('combo', value, QComboBox, NoneType)
+    #  writes the data member QComboBox * QComboBoxListView::combo
+    self.uglySide.call(
+        'ritual_set_17QComboBoxListView5combo', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

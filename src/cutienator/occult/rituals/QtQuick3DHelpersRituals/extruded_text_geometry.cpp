@@ -539,3 +539,126 @@ void ritual_drop_ExtrudedTextGeometry__ExtrudedTextGeometry_GeometryData(
     ExtrudedTextGeometry::GeometryData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString ExtrudedTextGeometry::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20ExtrudedTextGeometry6m_text(
+    ExtrudedTextGeometry *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString ExtrudedTextGeometry::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry6m_text(
+    ExtrudedTextGeometry *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QFont ExtrudedTextGeometry::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_20ExtrudedTextGeometry6m_font(ExtrudedTextGeometry *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont ExtrudedTextGeometry::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry6m_font(
+    ExtrudedTextGeometry *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member float ExtrudedTextGeometry::m_depth
+extern "C" Q_DECL_EXPORT
+float ritual_get_20ExtrudedTextGeometry7m_depth(ExtrudedTextGeometry *self) {
+  return self->m_depth;
+}
+
+//  writes the data member float ExtrudedTextGeometry::m_depth
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry7m_depth(
+    ExtrudedTextGeometry *self,
+    float value) {
+  self->m_depth = value;
+}
+
+//  reads the data member float ExtrudedTextGeometry::m_scale
+extern "C" Q_DECL_EXPORT
+float ritual_get_20ExtrudedTextGeometry7m_scale(ExtrudedTextGeometry *self) {
+  return self->m_scale;
+}
+
+//  writes the data member float ExtrudedTextGeometry::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry7m_scale(
+    ExtrudedTextGeometry *self,
+    float value) {
+  self->m_scale = value;
+}
+
+//  reads the data member bool ExtrudedTextGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20ExtrudedTextGeometry14m_asynchronous(
+    ExtrudedTextGeometry *self) {
+  return self->m_asynchronous;
+}
+
+//  writes the data member bool ExtrudedTextGeometry::m_asynchronous
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry14m_asynchronous(
+    ExtrudedTextGeometry *self,
+    bool value) {
+  self->m_asynchronous = value;
+}
+
+//  reads the data member Status ExtrudedTextGeometry::m_status
+extern "C" Q_DECL_EXPORT
+ExtrudedTextGeometry::Status ritual_get_20ExtrudedTextGeometry8m_status(
+    ExtrudedTextGeometry *self) {
+  return self->m_status;
+}
+
+//  writes the data member Status ExtrudedTextGeometry::m_status
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry8m_status(
+    ExtrudedTextGeometry *self,
+    ExtrudedTextGeometry::Status value) {
+  self->m_status = value;
+}
+
+//  reads the data member bool
+//      ExtrudedTextGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20ExtrudedTextGeometry25m_geometryUpdateRequested(
+    ExtrudedTextGeometry *self) {
+  return self->m_geometryUpdateRequested;
+}
+
+//  writes the data member bool
+//      ExtrudedTextGeometry::m_geometryUpdateRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry25m_geometryUpdateRequested(
+    ExtrudedTextGeometry *self,
+    bool value) {
+  self->m_geometryUpdateRequested = value;
+}
+
+//  reads the data member bool ExtrudedTextGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20ExtrudedTextGeometry20m_pendingAsyncUpdate(
+    ExtrudedTextGeometry *self) {
+  return self->m_pendingAsyncUpdate;
+}
+
+//  writes the data member bool ExtrudedTextGeometry::m_pendingAsyncUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_20ExtrudedTextGeometry20m_pendingAsyncUpdate(
+    ExtrudedTextGeometry *self,
+    bool value) {
+  self->m_pendingAsyncUpdate = value;
+}

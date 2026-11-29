@@ -13,3 +13,21 @@ void ritual_ZN16QFileSystemEntry16FromInternalPathD1Ev(
     QFileSystemEntry::FromInternalPath *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFileSystemEntry::FromInternalPath::FromInternalPath()
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry::FromInternalPath *ritual_ZN16QFileSystemEntry16FromInternalPathC1Ev() {
+  return new QFileSystemEntry::FromInternalPath();
+}
+
+//  QFileSystemEntry::FromInternalPath::FromInternalPath(const
+//      QFileSystemEntry::FromInternalPath &other)
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry::FromInternalPath *ritual_ZN16QFileSystemEntry16FromInternalPathC1ERKS0_(
+    const QFileSystemEntry::FromInternalPath *other) {
+  return new QFileSystemEntry::FromInternalPath(*other);
+}

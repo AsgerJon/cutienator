@@ -156,3 +156,88 @@ void ritual_own_ZN10Qt3DRender6Render6Buffer16syncFromFrontEndEPKN8Qt3DCore5QNod
     bool firstTime) {
   self->Qt3DRender::Render::Buffer::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QBuffer::UsageType
+//      Qt3DRender::Render::Buffer::m_usage
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer::UsageType ritual_get_10Qt3DRender6Render6Buffer7m_usage(
+    Qt3DRender::Render::Buffer *self) {
+  return self->m_usage;
+}
+
+//  writes the data member Qt3DCore::QBuffer::UsageType
+//      Qt3DRender::Render::Buffer::m_usage
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Buffer7m_usage(
+    Qt3DRender::Render::Buffer *self,
+    Qt3DCore::QBuffer::UsageType value) {
+  self->m_usage = value;
+}
+
+//  reads the data member QByteArray Qt3DRender::Render::Buffer::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_10Qt3DRender6Render6Buffer6m_data(
+    Qt3DRender::Render::Buffer *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray Qt3DRender::Render::Buffer::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Buffer6m_data(
+    Qt3DRender::Render::Buffer *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}
+
+//  reads the data member bool Qt3DRender::Render::Buffer::m_bufferDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render6Buffer13m_bufferDirty(
+    Qt3DRender::Render::Buffer *self) {
+  return self->m_bufferDirty;
+}
+
+//  writes the data member bool Qt3DRender::Render::Buffer::m_bufferDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Buffer13m_bufferDirty(
+    Qt3DRender::Render::Buffer *self,
+    bool value) {
+  self->m_bufferDirty = value;
+}
+
+//  reads the data member Qt3DCore::QBuffer::AccessType
+//      Qt3DRender::Render::Buffer::m_access
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBuffer::AccessType ritual_get_10Qt3DRender6Render6Buffer8m_access(
+    Qt3DRender::Render::Buffer *self) {
+  return self->m_access;
+}
+
+//  writes the data member Qt3DCore::QBuffer::AccessType
+//      Qt3DRender::Render::Buffer::m_access
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Buffer8m_access(
+    Qt3DRender::Render::Buffer *self,
+    Qt3DCore::QBuffer::AccessType value) {
+  self->m_access = value;
+}
+
+//  reads the data member BufferManager *
+//      Qt3DRender::Render::Buffer::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::BufferManager *ritual_get_10Qt3DRender6Render6Buffer9m_manager(
+    Qt3DRender::Render::Buffer *self) {
+  return self->m_manager;
+}
+
+//  writes the data member BufferManager *
+//      Qt3DRender::Render::Buffer::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Buffer9m_manager(
+    Qt3DRender::Render::Buffer *self,
+    Qt3DRender::Render::BufferManager *value) {
+  self->m_manager = value;
+}

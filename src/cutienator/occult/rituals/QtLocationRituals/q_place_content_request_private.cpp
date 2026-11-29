@@ -58,3 +58,88 @@ void ritual_ZN27QPlaceContentRequestPrivateD1Ev(
     QPlaceContentRequestPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qvariant.h>
+
+//  QPlaceContentRequestPrivate::QPlaceContentRequestPrivate()
+extern "C" Q_DECL_EXPORT
+QPlaceContentRequestPrivate *ritual_ZN27QPlaceContentRequestPrivateC1Ev() {
+  return new QPlaceContentRequestPrivate();
+}
+
+//  QPlaceContentRequestPrivate::QPlaceContentRequestPrivate(const
+//      QPlaceContentRequestPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPlaceContentRequestPrivate *ritual_ZN27QPlaceContentRequestPrivateC1ERKS_(
+    const QPlaceContentRequestPrivate *other) {
+  return new QPlaceContentRequestPrivate(*other);
+}
+
+//  reads the data member QPlaceContent::Type
+//      QPlaceContentRequestPrivate::contentType
+extern "C" Q_DECL_EXPORT
+QPlaceContent::Type ritual_get_27QPlaceContentRequestPrivate11contentType(
+    QPlaceContentRequestPrivate *self) {
+  return self->contentType;
+}
+
+//  writes the data member QPlaceContent::Type
+//      QPlaceContentRequestPrivate::contentType
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QPlaceContentRequestPrivate11contentType(
+    QPlaceContentRequestPrivate *self,
+    QPlaceContent::Type value) {
+  self->contentType = value;
+}
+
+//  reads the data member QString QPlaceContentRequestPrivate::placeId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QPlaceContentRequestPrivate7placeId(
+    QPlaceContentRequestPrivate *self) {
+  return new QString(self->placeId);
+}
+
+//  writes the data member QString QPlaceContentRequestPrivate::placeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QPlaceContentRequestPrivate7placeId(
+    QPlaceContentRequestPrivate *self,
+    const QString *value) {
+  self->placeId = *value;
+}
+
+//  reads the data member QVariant
+//      QPlaceContentRequestPrivate::contentContext
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_27QPlaceContentRequestPrivate14contentContext(
+    QPlaceContentRequestPrivate *self) {
+  return &self->contentContext;
+}
+
+//  writes the data member QVariant
+//      QPlaceContentRequestPrivate::contentContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QPlaceContentRequestPrivate14contentContext(
+    QPlaceContentRequestPrivate *self,
+    const QVariant *value) {
+  self->contentContext = *value;
+}
+
+//  reads the data member int QPlaceContentRequestPrivate::limit
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QPlaceContentRequestPrivate5limit(
+    QPlaceContentRequestPrivate *self) {
+  return self->limit;
+}
+
+//  writes the data member int QPlaceContentRequestPrivate::limit
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QPlaceContentRequestPrivate5limit(
+    QPlaceContentRequestPrivate *self,
+    int value) {
+  self->limit = value;
+}

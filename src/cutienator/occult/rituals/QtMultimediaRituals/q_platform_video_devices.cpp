@@ -265,3 +265,24 @@ bool ritual_take_QPlatformVideoDevices(
     void *call) {
   return static_cast<CuteQPlatformVideoDevices *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPlatformMediaIntegration *
+//      QPlatformVideoDevices::m_integration
+extern "C" Q_DECL_EXPORT
+QPlatformMediaIntegration *ritual_get_21QPlatformVideoDevices13m_integration(
+    QPlatformVideoDevices *self) {
+  return self->m_integration;
+}
+
+//  writes the data member QPlatformMediaIntegration *
+//      QPlatformVideoDevices::m_integration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlatformVideoDevices13m_integration(
+    QPlatformVideoDevices *self,
+    QPlatformMediaIntegration *value) {
+  self->m_integration = value;
+}

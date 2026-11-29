@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QSSGAllocateTexture(QSSGCommand):
 
   Every function of Qt's QSSGAllocateTexture that has a ritual and that
   Python can call so far, 3 names in all: 'format', 'setFormat', 'addDebug'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGAllocateTexture that Python can read are attributes, 1 in all:
+  'm_format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,32 @@ class QSSGAllocateTexture(QSSGCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGAllocateTexture, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.GET
+  def _getM_format(self) -> QSSGRenderTextureFormat:
+    """
+    Reads Qt's data member 'QSSGRenderTextureFormat
+    QSSGAllocateTexture::m_format' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSSGAllocateTexture. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderTextureFormat
+    #      QSSGAllocateTexture::m_format
+    address = self.uglySide.call('ritual_get_19QSSGAllocateTexture8m_format')
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    return QSSGRenderTextureFormat._cuteInside(address, self)
 
   def format(self) -> QSSGRenderTextureFormat:
     """
@@ -129,6 +153,22 @@ class QSSGAllocateTexture(QSSGCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_format.SET
+  def _setM_format(self, value: QSSGRenderTextureFormat) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderTextureFormat
+    QSSGAllocateTexture::m_format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGRenderTextureFormat
+    if not isinstance(value, QSSGRenderTextureFormat):
+      raise TypeException('m_format', value, QSSGRenderTextureFormat)
+    #  writes the data member QSSGRenderTextureFormat
+    #      QSSGAllocateTexture::m_format
+    self.uglySide.call(
+        'ritual_set_19QSSGAllocateTexture8m_format', self._valueOf(value),
+    )
 
   @overload(QSSGRenderTextureFormat)
   def setFormat(self, format: QSSGRenderTextureFormat) -> None:

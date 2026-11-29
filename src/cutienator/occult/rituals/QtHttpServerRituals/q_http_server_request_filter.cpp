@@ -167,3 +167,38 @@ void ritual_ZN24QHttpServerRequestFilterD1Ev(
     QHttpServerRequestFilter *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QHttpServerRequestFilter::QHttpServerRequestFilter()
+extern "C" Q_DECL_EXPORT
+QHttpServerRequestFilter *ritual_ZN24QHttpServerRequestFilterC1Ev() {
+  return new QHttpServerRequestFilter();
+}
+
+//  QHttpServerRequestFilter::QHttpServerRequestFilter(const
+//      QHttpServerRequestFilter &other)
+extern "C" Q_DECL_EXPORT
+QHttpServerRequestFilter *ritual_ZN24QHttpServerRequestFilterC1ERKS_(
+    const QHttpServerRequestFilter *other) {
+  return new QHttpServerRequestFilter(*other);
+}
+
+//  reads the data member QHttpServerConfiguration
+//      QHttpServerRequestFilter::m_config
+extern "C" Q_DECL_EXPORT
+QHttpServerConfiguration *ritual_get_24QHttpServerRequestFilter8m_config(
+    QHttpServerRequestFilter *self) {
+  return &self->m_config;
+}
+
+//  writes the data member QHttpServerConfiguration
+//      QHttpServerRequestFilter::m_config
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QHttpServerRequestFilter8m_config(
+    QHttpServerRequestFilter *self,
+    const QHttpServerConfiguration *value) {
+  self->m_config = *value;
+}

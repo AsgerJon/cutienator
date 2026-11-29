@@ -39,6 +39,24 @@
     "ritual_own_ZN12QDashStroker21processCurrentSubpathEv": [
       "nothing", "address"
     ],
-    "ritual_drop_QDashStroker__QList_qfixed": ["nothing", "address"]
+    "ritual_drop_QDashStroker__QList_qfixed": ["nothing", "address"],
+    "ritual_get_12QDashStroker9m_stroker": ["address", "address"],
+    "ritual_set_12QDashStroker9m_stroker": ["nothing", "address", "address"],
+    "ritual_get_12QDashStroker13m_dashPattern": ["address", "address"],
+    "ritual_set_12QDashStroker13m_dashPattern": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QDashStroker12m_dashOffset": ["double", "address"],
+    "ritual_set_12QDashStroker12m_dashOffset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12QDashStroker14m_stroke_width": ["double", "address"],
+    "ritual_set_12QDashStroker14m_stroke_width": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_12QDashStroker13m_miter_limit": ["double", "address"],
+    "ritual_set_12QDashStroker13m_miter_limit": [
+      "nothing", "address", "double"
+    ]
   }
 }

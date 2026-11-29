@@ -35,6 +35,12 @@
     ],
     "ritual_take_QPlatformVideoDevices": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_21QPlatformVideoDevices13m_integration": [
+      "address", "address"
+    ],
+    "ritual_set_21QPlatformVideoDevices13m_integration": [
+      "nothing", "address", "address"
     ]
   }
 }

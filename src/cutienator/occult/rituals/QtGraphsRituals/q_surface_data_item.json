@@ -28,6 +28,11 @@
     "ritual_list_add_QSurfaceDataItem": ["nothing", "address", "address"],
     "ritual_list_size_QSurfaceDataItem": ["long long", "address"],
     "ritual_list_at_QSurfaceDataItem": ["address", "address", "long long"],
-    "ritual_list_drop_QSurfaceDataItem": ["nothing", "address"]
+    "ritual_list_drop_QSurfaceDataItem": ["nothing", "address"],
+    "ritual_ZN16QSurfaceDataItemC1ERKS_": ["address", "address"],
+    "ritual_get_16QSurfaceDataItem10m_position": ["address", "address"],
+    "ritual_set_16QSurfaceDataItem10m_position": [
+      "nothing", "address", "address"
+    ]
   }
 }

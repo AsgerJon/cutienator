@@ -13,3 +13,55 @@ void ritual_ZN26QQuickImageProviderPrivateD1Ev(
     QQuickImageProviderPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickImageProviderPrivate::QQuickImageProviderPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickImageProviderPrivate *ritual_ZN26QQuickImageProviderPrivateC1Ev() {
+  return new QQuickImageProviderPrivate();
+}
+
+//  QQuickImageProviderPrivate::QQuickImageProviderPrivate(const
+//      QQuickImageProviderPrivate &other)
+extern "C" Q_DECL_EXPORT
+QQuickImageProviderPrivate *ritual_ZN26QQuickImageProviderPrivateC1ERKS_(
+    const QQuickImageProviderPrivate *other) {
+  return new QQuickImageProviderPrivate(*other);
+}
+
+//  reads the data member QQuickImageProvider::Flags
+//      QQuickImageProviderPrivate::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QQuickImageProviderPrivate5flags(
+    QQuickImageProviderPrivate *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QQuickImageProvider::Flags
+//      QQuickImageProviderPrivate::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickImageProviderPrivate5flags(
+    QQuickImageProviderPrivate *self,
+    int value) {
+  self->flags = QFlags<QQmlImageProviderBase::Flag>::fromInt(value);
+}
+
+//  reads the data member bool
+//      QQuickImageProviderPrivate::isProviderWithOptions
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QQuickImageProviderPrivate21isProviderWithOptions(
+    QQuickImageProviderPrivate *self) {
+  return self->isProviderWithOptions;
+}
+
+//  writes the data member bool
+//      QQuickImageProviderPrivate::isProviderWithOptions
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQuickImageProviderPrivate21isProviderWithOptions(
+    QQuickImageProviderPrivate *self,
+    bool value) {
+  self->isProviderWithOptions = value;
+}

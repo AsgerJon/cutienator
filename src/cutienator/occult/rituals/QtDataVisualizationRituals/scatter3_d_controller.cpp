@@ -1414,3 +1414,105 @@ void ritual_own_ZN19Scatter3DController31startRecordingRemovesAndInsertsEv(
     Scatter3DController *self) {
   static_cast<OwnScatter3DController *>(self)->OwnScatter3DController::startRecordingRemovesAndInserts();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Scatter3DChangeBitField
+//      Scatter3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Scatter3DChangeBitField *ritual_get_19Scatter3DController15m_changeTracker(
+    Scatter3DController *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Scatter3DChangeBitField
+//      Scatter3DController::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController15m_changeTracker(
+    Scatter3DController *self,
+    const Scatter3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QList<ChangeItem>
+//      Scatter3DController::m_changedItems
+extern "C" Q_DECL_EXPORT
+QList<Scatter3DController::ChangeItem> *ritual_get_19Scatter3DController14m_changedItems(
+    Scatter3DController *self) {
+  return &self->m_changedItems;
+}
+
+//  writes the data member QList<ChangeItem>
+//      Scatter3DController::m_changedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController14m_changedItems(
+    Scatter3DController *self,
+    const QList<Scatter3DController::ChangeItem> *value) {
+  self->m_changedItems = *value;
+}
+
+//  reads the data member Scatter3DRenderer * Scatter3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+Scatter3DRenderer *ritual_get_19Scatter3DController10m_renderer(
+    Scatter3DController *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member Scatter3DRenderer *
+//      Scatter3DController::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController10m_renderer(
+    Scatter3DController *self,
+    Scatter3DRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member int Scatter3DController::m_selectedItem
+extern "C" Q_DECL_EXPORT
+int ritual_get_19Scatter3DController14m_selectedItem(
+    Scatter3DController *self) {
+  return self->m_selectedItem;
+}
+
+//  writes the data member int Scatter3DController::m_selectedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController14m_selectedItem(
+    Scatter3DController *self,
+    int value) {
+  self->m_selectedItem = value;
+}
+
+//  reads the data member QScatter3DSeries *
+//      Scatter3DController::m_selectedItemSeries
+extern "C" Q_DECL_EXPORT
+QScatter3DSeries *ritual_get_19Scatter3DController20m_selectedItemSeries(
+    Scatter3DController *self) {
+  return self->m_selectedItemSeries;
+}
+
+//  writes the data member QScatter3DSeries *
+//      Scatter3DController::m_selectedItemSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController20m_selectedItemSeries(
+    Scatter3DController *self,
+    QScatter3DSeries *value) {
+  self->m_selectedItemSeries = value;
+}
+
+//  reads the data member bool Scatter3DController::m_recordInsertsAndRemoves
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19Scatter3DController25m_recordInsertsAndRemoves(
+    Scatter3DController *self) {
+  return self->m_recordInsertsAndRemoves;
+}
+
+//  writes the data member bool
+//      Scatter3DController::m_recordInsertsAndRemoves
+extern "C" Q_DECL_EXPORT
+void ritual_set_19Scatter3DController25m_recordInsertsAndRemoves(
+    Scatter3DController *self,
+    bool value) {
+  self->m_recordInsertsAndRemoves = value;
+}

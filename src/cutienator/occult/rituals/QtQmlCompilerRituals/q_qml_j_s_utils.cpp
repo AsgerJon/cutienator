@@ -262,3 +262,19 @@ void ritual_ZN11QQmlJSUtils11deduplicateI5QListIdEEEvRT_(
     QList<double> *container) {
   QQmlJSUtils::deduplicate<QList<double>>(*container);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJSUtils::QQmlJSUtils()
+extern "C" Q_DECL_EXPORT
+QQmlJSUtils *ritual_ZN11QQmlJSUtilsC1Ev() {
+  return new QQmlJSUtils();
+}
+
+//  QQmlJSUtils::QQmlJSUtils(const QQmlJSUtils &other)
+extern "C" Q_DECL_EXPORT
+QQmlJSUtils *ritual_ZN11QQmlJSUtilsC1ERKS_(const QQmlJSUtils *other) {
+  return new QQmlJSUtils(*other);
+}

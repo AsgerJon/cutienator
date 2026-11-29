@@ -20,7 +20,7 @@ from ..QtCore import QList
 from . import QBluetoothUuid
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QDebug, QVariant
   from . import QBluetoothAddress, QBluetoothDeviceInfo
@@ -47,9 +47,9 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBluetoothServiceInfo that has a ritual and that
-  Python can call so far, 28 names in all: 'isValid', 'isComplete',
-  'setDevice', 'device', 'setAttribute', 'attribute', 'contains',
-  'removeAttribute', 'setServiceName', 'serviceName',
+  Python can call so far, 29 names in all: 'isValid', 'isComplete',
+  'setDevice', 'device', 'setAttribute', 'attribute', 'attributes',
+  'contains', 'removeAttribute', 'setServiceName', 'serviceName',
   'setServiceDescription', 'serviceDescription', 'setServiceProvider',
   'serviceProvider', 'socketProtocol', 'protocolServiceMultiplexer',
   'serverChannel', 'protocolDescriptor', 'setServiceAvailability',
@@ -64,8 +64,6 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   - Qt's 'QBluetoothServiceInfo::~QBluetoothServiceInfo()': the destructor:
     Python removes its C++ QBluetoothServiceInfo by it, and has no other use
     for it.
-  - Qt's 'QList<quint16> QBluetoothServiceInfo::attributes() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QBluetoothServiceInfo &QBluetoothServiceInfo::operator=(const
     QBluetoothServiceInfo &other)': assignment: Python binds a name and has
     no operator for it.
@@ -82,9 +80,6 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QBluetoothServiceInfo back gives a copy the ritual
     made for Python, in a new cute QBluetoothServiceInfo.
-  - Each name of Qt's QBluetoothServiceInfo that has no cute function yet,
-    'attributes', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   #  The enums Qt writes inside QBluetoothServiceInfo, each a class in here
@@ -142,7 +137,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QBluetoothServiceInfo::Alternative yet. It can be
-    made from Python, in 2 ways; see '__init__'.
+    made from Python, in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -213,6 +208,18 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Alternative:
+      """
+      Gives a new QBluetoothServiceInfo::Alternative made by Qt's copy
+      constructor: a C++ QBluetoothServiceInfo::Alternative of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QBluetoothServiceInfo.Alternative(self)
+
+    def __deepcopy__(self, memo: dict) -> Alternative:
+      """As '__copy__': C++ copies a QBluetoothServiceInfo::Alternative whole."""
+      return QBluetoothServiceInfo.Alternative(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,6 +267,32 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
               self._valueOf(list),
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QBluetoothServiceInfo.Alternative) -> None:
+      """
+      Notes what was given, for Qt's
+      'QBluetoothServiceInfo::Alternative::Alternative(const
+      QBluetoothServiceInfo::Alternative &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbluetoothserviceinfo-alternative.html
+
+      Parameters
+      ----------
+
+      other : QBluetoothServiceInfo.Alternative
+        Passed on as a value: Qt reads the C++
+        QBluetoothServiceInfo::Alternative, which stays Python's own.
+      """
+      #  QBluetoothServiceInfo::Alternative::Alternative(const
+      #      QBluetoothServiceInfo::Alternative &other)
+      self._noteCreation(
+          QBluetoothServiceInfo.Alternative, lambda: Rituals.call(
+              'ritual_ZN21QBluetoothServiceInfo11AlternativeC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +327,7 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QBluetoothServiceInfo::Sequence yet. It can be made
-    from Python, in 2 ways; see '__init__'.
+    from Python, in 3 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -365,6 +398,18 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Sequence:
+      """
+      Gives a new QBluetoothServiceInfo::Sequence made by Qt's copy
+      constructor: a C++ QBluetoothServiceInfo::Sequence of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QBluetoothServiceInfo.Sequence(self)
+
+    def __deepcopy__(self, memo: dict) -> Sequence:
+      """As '__copy__': C++ copies a QBluetoothServiceInfo::Sequence whole."""
+      return QBluetoothServiceInfo.Sequence(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -410,6 +455,32 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
               'ritual_ZN21QBluetoothServiceInfo8SequenceC1ERK5QListI8QVaria'
               'ntE',
               self._valueOf(list),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QBluetoothServiceInfo.Sequence) -> None:
+      """
+      Notes what was given, for Qt's
+      'QBluetoothServiceInfo::Sequence::Sequence(const
+      QBluetoothServiceInfo::Sequence &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qbluetoothserviceinfo-sequence.html#Sequence
+
+      Parameters
+      ----------
+
+      other : QBluetoothServiceInfo.Sequence
+        Passed on as a value: Qt reads the C++
+        QBluetoothServiceInfo::Sequence, which stays Python's own.
+      """
+      #  QBluetoothServiceInfo::Sequence::Sequence(const
+      #      QBluetoothServiceInfo::Sequence &other)
+      self._noteCreation(
+          QBluetoothServiceInfo.Sequence, lambda: Rituals.call(
+              'ritual_ZN21QBluetoothServiceInfo8SequenceC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -565,6 +636,25 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
+
+  def attributes(self) -> QList['quint16']:
+    """
+    Calls Qt's 'QList<quint16> QBluetoothServiceInfo::attributes() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbluetoothserviceinfo.html#attributes
+
+    Returns
+    -------
+
+    QList['quint16']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint16> QBluetoothServiceInfo::attributes() const
+    address = self.uglySide.call(
+        'ritual_ZNK21QBluetoothServiceInfo10attributesEv',
+    )
+    return QList['quint16']._cuteOwning(address)
 
   @overload(int)
   def contains(self, attributeId: int) -> bool:
@@ -1035,6 +1125,18 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QBluetoothServiceInfo:
+    """
+    Gives a new QBluetoothServiceInfo made by Qt's copy constructor: a C++
+    QBluetoothServiceInfo of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QBluetoothServiceInfo(self)
+
+  def __deepcopy__(self, memo: dict) -> QBluetoothServiceInfo:
+    """As '__copy__': C++ copies a QBluetoothServiceInfo whole."""
+    return QBluetoothServiceInfo(self)
+
   @overload(QDebug)
   def __rlshift__(self, d: QDebug) -> QDebug:
     """
@@ -1198,17 +1300,6 @@ class QBluetoothServiceInfo(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZN21QBluetoothServiceInfo17unregisterServiceEv',
     )
-
-  @staticmethod
-  def attributes(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint16> QBluetoothServiceInfo::attributes() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QBluetoothServiceInfo.attributes' has no cute function yet. Qt's "
-        "'QList<quint16> QBluetoothServiceInfo::attributes() const': gives "
-        "a type Python has no way to take yet.")
 
 
 #  Qt's 'QList<QBluetoothServiceInfo>': the list of QBluetoothServiceInfo,

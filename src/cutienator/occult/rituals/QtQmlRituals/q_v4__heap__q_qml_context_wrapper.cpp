@@ -93,3 +93,24 @@ QV4::Heap::QQmlContextWrapperData *ritual_cast_QV4_Heap_QQmlContextWrapper_QV4_H
     QV4::Heap::QQmlContextWrapper *self) {
   return static_cast<QV4::Heap::QQmlContextWrapperData *>(self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlContextData *
+//      QV4::Heap::QQmlContextWrapper::context
+extern "C" Q_DECL_EXPORT
+QQmlContextData *ritual_get_3QV44Heap18QQmlContextWrapper7context(
+    QV4::Heap::QQmlContextWrapper *self) {
+  return self->context;
+}
+
+//  writes the data member QQmlContextData *
+//      QV4::Heap::QQmlContextWrapper::context
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap18QQmlContextWrapper7context(
+    QV4::Heap::QQmlContextWrapper *self,
+    QQmlContextData *value) {
+  self->context = value;
+}

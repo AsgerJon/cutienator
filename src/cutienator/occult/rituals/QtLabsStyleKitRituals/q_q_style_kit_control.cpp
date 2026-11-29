@@ -334,3 +334,42 @@ void ritual_drop_QQStyleKitControl__QQmlListProperty_QQStyleKitVariation(
     QQmlListProperty<QQStyleKitVariation> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLabsStyleKit/6.12.0/QtLabsStyleKit/private/qqstylekitvariation_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQStyleKitVariation *>
+//      QQStyleKitControl::m_variations
+extern "C" Q_DECL_EXPORT
+QList<QQStyleKitVariation *> *ritual_get_17QQStyleKitControl12m_variations(
+    QQStyleKitControl *self) {
+  return &self->m_variations;
+}
+
+//  writes the data member QList<QQStyleKitVariation *>
+//      QQStyleKitControl::m_variations
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQStyleKitControl12m_variations(
+    QQStyleKitControl *self,
+    const QList<QQStyleKitVariation *> *value) {
+  self->m_variations = *value;
+}
+
+//  reads the data member QQSK::State QQStyleKitControl::m_writtenStates
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QQStyleKitControl15m_writtenStates(
+    QQStyleKitControl *self) {
+  return static_cast<int>(self->m_writtenStates.toInt());
+}
+
+//  writes the data member QQSK::State QQStyleKitControl::m_writtenStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQStyleKitControl15m_writtenStates(
+    QQStyleKitControl *self,
+    int value) {
+  self->m_writtenStates = QFlags<QQSK::StateFlag>::fromInt(value);
+}

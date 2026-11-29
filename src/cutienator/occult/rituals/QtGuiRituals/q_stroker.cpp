@@ -250,3 +250,119 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN8QStroker21processCurrentSubpathEv(QStroker *self) {
   static_cast<OwnQStroker *>(self)->OwnQStroker::processCurrentSubpath();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qfixed QStroker::m_strokeWidth
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_8QStroker13m_strokeWidth(QStroker *self) {
+  return self->m_strokeWidth;
+}
+
+//  writes the data member qfixed QStroker::m_strokeWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker13m_strokeWidth(QStroker *self, qfixed value) {
+  self->m_strokeWidth = value;
+}
+
+//  reads the data member qfixed QStroker::m_miterLimit
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_8QStroker12m_miterLimit(QStroker *self) {
+  return self->m_miterLimit;
+}
+
+//  writes the data member qfixed QStroker::m_miterLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker12m_miterLimit(QStroker *self, qfixed value) {
+  self->m_miterLimit = value;
+}
+
+//  reads the data member LineJoinMode QStroker::m_capStyle
+extern "C" Q_DECL_EXPORT
+QStroker::LineJoinMode ritual_get_8QStroker10m_capStyle(QStroker *self) {
+  return self->m_capStyle;
+}
+
+//  writes the data member LineJoinMode QStroker::m_capStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker10m_capStyle(
+    QStroker *self,
+    QStroker::LineJoinMode value) {
+  self->m_capStyle = value;
+}
+
+//  reads the data member LineJoinMode QStroker::m_joinStyle
+extern "C" Q_DECL_EXPORT
+QStroker::LineJoinMode ritual_get_8QStroker11m_joinStyle(QStroker *self) {
+  return self->m_joinStyle;
+}
+
+//  writes the data member LineJoinMode QStroker::m_joinStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker11m_joinStyle(
+    QStroker *self,
+    QStroker::LineJoinMode value) {
+  self->m_joinStyle = value;
+}
+
+//  reads the data member qfixed QStroker::m_back1X
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_8QStroker8m_back1X(QStroker *self) {
+  return self->m_back1X;
+}
+
+//  writes the data member qfixed QStroker::m_back1X
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker8m_back1X(QStroker *self, qfixed value) {
+  self->m_back1X = value;
+}
+
+//  reads the data member qfixed QStroker::m_back1Y
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_8QStroker8m_back1Y(QStroker *self) {
+  return self->m_back1Y;
+}
+
+//  writes the data member qfixed QStroker::m_back1Y
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker8m_back1Y(QStroker *self, qfixed value) {
+  self->m_back1Y = value;
+}
+
+//  reads the data member qfixed QStroker::m_back2X
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_8QStroker8m_back2X(QStroker *self) {
+  return self->m_back2X;
+}
+
+//  writes the data member qfixed QStroker::m_back2X
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker8m_back2X(QStroker *self, qfixed value) {
+  self->m_back2X = value;
+}
+
+//  reads the data member qfixed QStroker::m_back2Y
+extern "C" Q_DECL_EXPORT
+qfixed ritual_get_8QStroker8m_back2Y(QStroker *self) {
+  return self->m_back2Y;
+}
+
+//  writes the data member qfixed QStroker::m_back2Y
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker8m_back2Y(QStroker *self, qfixed value) {
+  self->m_back2Y = value;
+}
+
+//  reads the data member bool QStroker::m_forceOpen
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8QStroker11m_forceOpen(QStroker *self) {
+  return self->m_forceOpen;
+}
+
+//  writes the data member bool QStroker::m_forceOpen
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QStroker11m_forceOpen(QStroker *self, bool value) {
+  self->m_forceOpen = value;
+}

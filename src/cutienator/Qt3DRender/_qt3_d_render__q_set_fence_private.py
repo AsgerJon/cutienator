@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class QSetFencePrivate(Qt3DRender.QFrameGraphNodePrivate):
 
   Every function of Qt's Qt3DRender::QSetFencePrivate that has a ritual and
   that Python can call so far, 3 names in all: 'setHandleType', 'setHandle',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DRender::QSetFencePrivate that Python can read are
+  attributes, 2 in all: 'm_handleType', 'm_handle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,6 +95,13 @@ class QSetFencePrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QSetFencePrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_handleType = Field()
+  m_handle = Field()
 
   #  Virtual Variables
 
@@ -97,9 +109,69 @@ class QSetFencePrivate(Qt3DRender.QFrameGraphNodePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_handleType.GET
+  def _getM_handleType(self) -> Qt3DRender.QSetFence.HandleType:
+    """
+    Reads Qt's data member 'Qt3DRender::QSetFence::HandleType
+    Qt3DRender::QSetFencePrivate::m_handleType'.
+    """
+    #  reads the data member QSetFence::HandleType
+    #      Qt3DRender::QSetFencePrivate::m_handleType
+    return Qt3DRender.QSetFence.HandleType(self.uglySide.call(
+        'ritual_get_10Qt3DRender16QSetFencePrivate12m_handleType',
+    ))
+
+  @m_handle.GET
+  def _getM_handle(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant Qt3DRender::QSetFencePrivate::m_handle'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QSetFencePrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVariant Qt3DRender::QSetFencePrivate::m_handle
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender16QSetFencePrivate8m_handle',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_handleType.SET
+  def _setM_handleType(self, value: Qt3DRender.QSetFence.HandleType) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::QSetFence::HandleType
+    Qt3DRender::QSetFencePrivate::m_handleType'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QSetFence.HandleType):
+      raise TypeException(
+          'm_handleType', value, Qt3DRender.QSetFence.HandleType)
+    #  writes the data member QSetFence::HandleType
+    #      Qt3DRender::QSetFencePrivate::m_handleType
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender16QSetFencePrivate12m_handleType',
+        value.value,
+    )
+
+  @m_handle.SET
+  def _setM_handle(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    Qt3DRender::QSetFencePrivate::m_handle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_handle', value, QVariant)
+    #  writes the data member QVariant Qt3DRender::QSetFencePrivate::m_handle
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender16QSetFencePrivate8m_handle',
+        self._valueOf(value),
+    )
 
   @overload(Qt3DRender.QSetFence.HandleType)
   def setHandleType(self, type: Qt3DRender.QSetFence.HandleType) -> None:

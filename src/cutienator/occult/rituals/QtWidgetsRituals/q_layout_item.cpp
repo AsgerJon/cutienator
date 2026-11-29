@@ -442,3 +442,56 @@ extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK11QLayoutItem12controlTypesEv(const QLayoutItem *self) {
   return static_cast<int>(self->QLayoutItem::controlTypes().toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt::Alignment QLayoutItem::align
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLayoutItem5align(QLayoutItem *self) {
+  return static_cast<int>(self->align.toInt());
+}
+
+//  writes the data member Qt::Alignment QLayoutItem::align
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLayoutItem5align(QLayoutItem *self, int value) {
+  self->align = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  QList<QLayoutItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QLayoutItem *> *ritual_list_make_QLayoutItem_ptr() {
+  return new QList<QLayoutItem *>();
+}
+
+//  void QList<QLayoutItem *>::append(const QLayoutItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QLayoutItem_ptr(
+    QList<QLayoutItem *> *self,
+    QLayoutItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QLayoutItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QLayoutItem_ptr(
+    const QList<QLayoutItem *> *self) {
+  return self->size();
+}
+
+//  const QLayoutItem * &QList<QLayoutItem *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_list_at_QLayoutItem_ptr(
+    const QList<QLayoutItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QLayoutItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QLayoutItem_ptr(QList<QLayoutItem *> *self) {
+  delete self;
+}

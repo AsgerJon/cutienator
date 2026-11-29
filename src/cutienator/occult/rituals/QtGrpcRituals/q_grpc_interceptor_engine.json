@@ -40,6 +40,9 @@
     ],
     "ritual_ZN22QGrpcInterceptorEngine14addInterceptorE5QSpanIKN13QtGrpcPrivate28InterceptorCapabilityBindingELm18446744073709551615EE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QGrpcInterceptorEngine15m_parentChannel": [
+      "address", "address"
     ]
   }
 }

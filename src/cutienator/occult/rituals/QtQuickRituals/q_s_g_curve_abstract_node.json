@@ -16,6 +16,11 @@
     ],
     "ritual_take_QSGCurveAbstractNode": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN20QSGCurveAbstractNodeC1Ev": ["address"],
+    "ritual_get_20QSGCurveAbstractNode11isDebugNode": ["bool", "address"],
+    "ritual_set_20QSGCurveAbstractNode11isDebugNode": [
+      "nothing", "address", "bool"
     ]
   }
 }

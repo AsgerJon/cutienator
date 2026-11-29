@@ -14,12 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -63,7 +66,12 @@ class QQuick3DSceneManager(QObject):
   'updateDirtyResource', 'updateDirtySpatialNode', 'updateBoundingBoxes',
   'lookUpNode', 'resourceListIndex', 'nodeListIndex', 'extensionListIndex',
   'getOrSetWindowAttachment', 'needsUpdate', 'windowChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DSceneManager that Python can read are attributes, 9 in all:
+  'dirtyBoundingBoxList', 'resourceCleanupQueue', 'qsgDynamicTextures',
+  'autoRegisteredExtensions', 'userRenderPasses', 'm_window',
+  'inputHandlingEnabled', 'sharedResourceRemoved',
+  'autoRegisteredExtensionsDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,9 +168,11 @@ class QQuick3DSceneManager(QObject):
     What exists
     -----------
 
-    No function of Qt's QQuick3DSceneManager::LightmapSourceTracker yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QQuick3DSceneManager::LightmapSourceTracker yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QQuick3DSceneManager::LightmapSourceTracker that Python can read are
+    attributes, 2 in all: 'lightmapSource', 'isDirty'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -212,6 +222,14 @@ class QQuick3DSceneManager(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuick3DSceneManager::LightmapSourceTracker,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    lightmapSource = Field()
+    isDirty = Field()
 
     #  Virtual Variables
 
@@ -219,9 +237,67 @@ class QQuick3DSceneManager(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @lightmapSource.GET
+    def _getLightmapSource(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQuick3DSceneManager::LightmapSourceTracker::lightmapSource'.
+      """
+      #  reads the data member QString
+      #      QQuick3DSceneManager::LightmapSourceTracker::lightmapSource
+      return self.uglySide.call(
+          'ritual_get_20QQuick3DSceneManager21LightmapSourceTracker14lightm'
+          'apSource',
+      )
+
+    @isDirty.GET
+    def _getIsDirty(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQuick3DSceneManager::LightmapSourceTracker::isDirty'.
+      """
+      #  reads the data member bool
+      #      QQuick3DSceneManager::LightmapSourceTracker::isDirty
+      return self.uglySide.call(
+          'ritual_get_20QQuick3DSceneManager21LightmapSourceTracker7isDirty',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @lightmapSource.SET
+    def _setLightmapSource(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQuick3DSceneManager::LightmapSourceTracker::lightmapSource'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('lightmapSource', value, str)
+      #  writes the data member QString
+      #      QQuick3DSceneManager::LightmapSourceTracker::lightmapSource
+      self.uglySide.call(
+          'ritual_set_20QQuick3DSceneManager21LightmapSourceTracker14lightm'
+          'apSource',
+          value,
+      )
+
+    @isDirty.SET
+    def _setIsDirty(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQuick3DSceneManager::LightmapSourceTracker::isDirty'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isDirty', value, bool)
+      #  writes the data member bool
+      #      QQuick3DSceneManager::LightmapSourceTracker::isDirty
+      self.uglySide.call(
+          'ritual_set_20QQuick3DSceneManager21LightmapSourceTracker7isDirty',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,9 +307,69 @@ class QQuick3DSceneManager(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> LightmapSourceTracker:
+      """
+      Gives a new QQuick3DSceneManager::LightmapSourceTracker made by Qt's
+      copy constructor: a C++ QQuick3DSceneManager::LightmapSourceTracker of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QQuick3DSceneManager.LightmapSourceTracker(self)
+
+    def __deepcopy__(self, memo: dict) -> LightmapSourceTracker:
+      """As '__copy__': C++ copies a QQuick3DSceneManager::LightmapSourceTracker whole."""
+      return QQuick3DSceneManager.LightmapSourceTracker(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DSceneManager::LightmapSourceTracker::LightmapSourceTracker()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dscenemanager-lightmapsourcetracker.html
+      """
+      #  QQuick3DSceneManager::LightmapSourceTracker::LightmapSourceTracker()
+      self._noteCreation(
+          QQuick3DSceneManager.LightmapSourceTracker, lambda: Rituals.call(
+              'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQuick3DSceneManager.LightmapSourceTracker,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuick3DSceneManager::LightmapSourceTracker::LightmapSourceTracker(
+      const QQuick3DSceneManager::LightmapSourceTracker &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquick3dscenemanager-lightmapsourcetracker.html
+
+      Parameters
+      ----------
+
+      other : QQuick3DSceneManager.LightmapSourceTracker
+        Passed on as a value: Qt reads the C++
+        QQuick3DSceneManager::LightmapSourceTracker, which stays Python's
+        own.
+      """
+      #  QQuick3DSceneManager::LightmapSourceTracker::
+      #      LightmapSourceTracker(const
+      #      QQuick3DSceneManager::LightmapSourceTracker &other)
+      self._noteCreation(
+          QQuick3DSceneManager.LightmapSourceTracker, lambda: Rituals.call(
+              'ritual_ZN20QQuick3DSceneManager21LightmapSourceTrackerC1ERKS'
+              '0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -432,12 +568,150 @@ class QQuick3DSceneManager(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DSceneManager, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dirtyBoundingBoxList = Field()
+  resourceCleanupQueue = Field()
+  qsgDynamicTextures = Field()
+  autoRegisteredExtensions = Field()
+  userRenderPasses = Field()
+  m_window = Field()
+  inputHandlingEnabled = Field()
+  sharedResourceRemoved = Field()
+  autoRegisteredExtensionsDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirtyBoundingBoxList.GET
+  def _getDirtyBoundingBoxList(self) -> QList[QQuick3DObject]:
+    """
+    Reads Qt's data member 'QList<QQuick3DObject *>
+    QQuick3DSceneManager::dirtyBoundingBoxList' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuick3DObject *>
+    #      QQuick3DSceneManager::dirtyBoundingBoxList
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager20dirtyBoundingBoxList',
+    )
+    from . import QQuick3DObject
+    return QList[QQuick3DObject]._cuteInside(address, self)
+
+  @resourceCleanupQueue.GET
+  def _getResourceCleanupQueue(self) -> QList[QSSGRenderGraphObject]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderGraphObject *>
+    QQuick3DSceneManager::resourceCleanupQueue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSSGRenderGraphObject *>
+    #      QQuick3DSceneManager::resourceCleanupQueue
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager20resourceCleanupQueue',
+    )
+    return QList[QSSGRenderGraphObject]._cuteInside(address, self)
+
+  @qsgDynamicTextures.GET
+  def _getQsgDynamicTextures(self) -> QList[QSGDynamicTexture]:
+    """
+    Reads Qt's data member 'QVector<QSGDynamicTexture *>
+    QQuick3DSceneManager::qsgDynamicTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSGDynamicTexture *>
+    #      QQuick3DSceneManager::qsgDynamicTextures
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager18qsgDynamicTextures',
+    )
+    from ..QtQuick import QSGDynamicTexture
+    return QList[QSGDynamicTexture]._cuteInside(address, self)
+
+  @autoRegisteredExtensions.GET
+  def _getAutoRegisteredExtensions(self) -> QList[QSSGRenderExtension]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderExtension *>
+    QQuick3DSceneManager::autoRegisteredExtensions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSSGRenderExtension *>
+    #      QQuick3DSceneManager::autoRegisteredExtensions
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager24autoRegisteredExtensions',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderExtension
+    return QList[QSSGRenderExtension]._cuteInside(address, self)
+
+  @userRenderPasses.GET
+  def _getUserRenderPasses(self) -> QList[QSSGRenderUserPass]:
+    """
+    Reads Qt's data member 'QList<QSSGRenderUserPass *>
+    QQuick3DSceneManager::userRenderPasses' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DSceneManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSSGRenderUserPass *>
+    #      QQuick3DSceneManager::userRenderPasses
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager16userRenderPasses',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGRenderUserPass
+    return QList[QSSGRenderUserPass]._cuteInside(address, self)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuick3DSceneManager::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuick3DSceneManager::m_window
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager8m_window',
+    )
+    from ..QtQuick import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @inputHandlingEnabled.GET
+  def _getInputHandlingEnabled(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DSceneManager::inputHandlingEnabled'.
+    """
+    #  reads the data member int QQuick3DSceneManager::inputHandlingEnabled
+    return self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager20inputHandlingEnabled',
+    )
+
+  @sharedResourceRemoved.GET
+  def _getSharedResourceRemoved(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DSceneManager::sharedResourceRemoved'.
+    """
+    #  reads the data member bool QQuick3DSceneManager::sharedResourceRemoved
+    return self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager21sharedResourceRemoved',
+    )
+
+  @autoRegisteredExtensionsDirty.GET
+  def _getAutoRegisteredExtensionsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DSceneManager::autoRegisteredExtensionsDirty'.
+    """
+    #  reads the data member bool
+    #      QQuick3DSceneManager::autoRegisteredExtensionsDirty
+    return self.uglySide.call(
+        'ritual_get_20QQuick3DSceneManager29autoRegisteredExtensionsDirty',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -500,6 +774,169 @@ class QQuick3DSceneManager(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirtyBoundingBoxList.SET
+  def _setDirtyBoundingBoxList(self, value: QList[QQuick3DObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuick3DObject *>
+    QQuick3DSceneManager::dirtyBoundingBoxList'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuick3DObject](value)
+    if not isinstance(value, QList[QQuick3DObject]):
+      raise TypeException(
+          'dirtyBoundingBoxList', value, QList[QQuick3DObject])
+    #  writes the data member QList<QQuick3DObject *>
+    #      QQuick3DSceneManager::dirtyBoundingBoxList
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager20dirtyBoundingBoxList',
+        self._valueOf(value),
+    )
+
+  @resourceCleanupQueue.SET
+  def _setResourceCleanupQueue(
+      self,
+      value: QList[QSSGRenderGraphObject],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderGraphObject *>
+    QQuick3DSceneManager::resourceCleanupQueue'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderGraphObject](value)
+    if not isinstance(value, QList[QSSGRenderGraphObject]):
+      raise TypeException(
+          'resourceCleanupQueue', value, QList[QSSGRenderGraphObject])
+    #  writes the data member QList<QSSGRenderGraphObject *>
+    #      QQuick3DSceneManager::resourceCleanupQueue
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager20resourceCleanupQueue',
+        self._valueOf(value),
+    )
+
+  @qsgDynamicTextures.SET
+  def _setQsgDynamicTextures(self, value: QList[QSGDynamicTexture]) -> None:
+    """
+    Writes Qt's data member 'QVector<QSGDynamicTexture *>
+    QQuick3DSceneManager::qsgDynamicTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGDynamicTexture
+    if isinstance(value, (list, tuple)):
+      value = QList[QSGDynamicTexture](value)
+    if not isinstance(value, QList[QSGDynamicTexture]):
+      raise TypeException(
+          'qsgDynamicTextures', value, QList[QSGDynamicTexture])
+    #  writes the data member QVector<QSGDynamicTexture *>
+    #      QQuick3DSceneManager::qsgDynamicTextures
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager18qsgDynamicTextures',
+        self._valueOf(value),
+    )
+
+  @autoRegisteredExtensions.SET
+  def _setAutoRegisteredExtensions(
+      self,
+      value: QList[QSSGRenderExtension],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderExtension *>
+    QQuick3DSceneManager::autoRegisteredExtensions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderExtension
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderExtension](value)
+    if not isinstance(value, QList[QSSGRenderExtension]):
+      raise TypeException(
+          'autoRegisteredExtensions', value, QList[QSSGRenderExtension])
+    #  writes the data member QList<QSSGRenderExtension *>
+    #      QQuick3DSceneManager::autoRegisteredExtensions
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager24autoRegisteredExtensions',
+        self._valueOf(value),
+    )
+
+  @userRenderPasses.SET
+  def _setUserRenderPasses(self, value: QList[QSSGRenderUserPass]) -> None:
+    """
+    Writes Qt's data member 'QList<QSSGRenderUserPass *>
+    QQuick3DSceneManager::userRenderPasses'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGRenderUserPass
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderUserPass](value)
+    if not isinstance(value, QList[QSSGRenderUserPass]):
+      raise TypeException(
+          'userRenderPasses', value, QList[QSSGRenderUserPass])
+    #  writes the data member QList<QSSGRenderUserPass *>
+    #      QQuick3DSceneManager::userRenderPasses
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager16userRenderPasses',
+        self._valueOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuick3DSceneManager::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuick3DSceneManager::m_window
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager8m_window', self._addressOf(value),
+    )
+
+  @inputHandlingEnabled.SET
+  def _setInputHandlingEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DSceneManager::inputHandlingEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inputHandlingEnabled', value, int)
+    #  writes the data member int QQuick3DSceneManager::inputHandlingEnabled
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager20inputHandlingEnabled', value,
+    )
+
+  @sharedResourceRemoved.SET
+  def _setSharedResourceRemoved(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DSceneManager::sharedResourceRemoved'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sharedResourceRemoved', value, bool)
+    #  writes the data member bool
+    #      QQuick3DSceneManager::sharedResourceRemoved
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager21sharedResourceRemoved', value,
+    )
+
+  @autoRegisteredExtensionsDirty.SET
+  def _setAutoRegisteredExtensionsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DSceneManager::autoRegisteredExtensionsDirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoRegisteredExtensionsDirty', value, bool)
+    #  writes the data member bool
+    #      QQuick3DSceneManager::autoRegisteredExtensionsDirty
+    self.uglySide.call(
+        'ritual_set_20QQuick3DSceneManager29autoRegisteredExtensionsDirty',
+        value,
+    )
 
   @overload(QQuickWindow)
   @overload(NoneType)
@@ -884,3 +1321,16 @@ class QQuick3DSceneManager(QObject):
         "Qt's 'SyncResult "
         "QQuick3DSceneManager::updateResources(QQuick3DObject **listHead)': "
         "takes a type Python has no way to hand over yet.")
+
+
+#  Qt's 'QList<QQuick3DSceneManager *>': the list of QQuick3DSceneManager,
+#  which 'QList[QQuick3DSceneManager]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuick3DSceneManager.
+QList.createKind(
+    QQuick3DSceneManager, 'address',
+    make='ritual_list_make_QQuick3DSceneManager_ptr',
+    add='ritual_list_add_QQuick3DSceneManager_ptr',
+    size='ritual_list_size_QQuick3DSceneManager_ptr',
+    at='ritual_list_at_QQuick3DSceneManager_ptr',
+    drop='ritual_list_drop_QQuick3DSceneManager_ptr',
+)

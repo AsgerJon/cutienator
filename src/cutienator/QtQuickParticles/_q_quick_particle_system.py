@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -70,7 +72,12 @@ class QQuickParticleSystem(QQuickItem):
   'unregisterParticleEmitter', 'unregisterParticleAffector', 'stateRedirect',
   'isPaused', 'isEmpty', 'searchNextFreeGroupId', 'emitterAdded',
   'postProcessEmitters', 'initGroups'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickParticleSystem that Python
+  can read are attributes, 15 in all: 'bySysIdx', 'stateEngine',
+  'nextFreeGroupId', 'm_animation', 'm_running', 'm_debugMode', 'timeInt',
+  'initialized', 'particleCount', 'm_groups', 'm_nextIndex',
+  'm_componentComplete', 'm_paused', 'm_allDead', 'm_empty'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -232,12 +239,192 @@ class QQuickParticleSystem(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleSystem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  bySysIdx = Field()
+  stateEngine = Field()
+  nextFreeGroupId = Field()
+  m_animation = Field()
+  m_running = Field()
+  m_debugMode = Field()
+  timeInt = Field()
+  initialized = Field()
+  particleCount = Field()
+  m_groups = Field()
+  m_nextIndex = Field()
+  m_componentComplete = Field()
+  m_paused = Field()
+  m_allDead = Field()
+  m_empty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @bySysIdx.GET
+  def _getBySysIdx(self) -> QList[QQuickParticleData]:
+    """
+    Reads Qt's data member 'QList<QQuickParticleData *>
+    QQuickParticleSystem::bySysIdx' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickParticleData *>
+    #      QQuickParticleSystem::bySysIdx
+    address = self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem8bySysIdx',
+    )
+    from . import QQuickParticleData
+    return QList[QQuickParticleData]._cuteInside(address, self)
+
+  @stateEngine.GET
+  def _getStateEngine(self) -> Optional[QQuickStochasticEngine]:
+    """
+    Reads Qt's data member 'QQuickStochasticEngine *
+    QQuickParticleSystem::stateEngine'.
+    """
+    #  reads the data member QQuickStochasticEngine *
+    #      QQuickParticleSystem::stateEngine
+    address = self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem11stateEngine',
+    )
+    from ..QtQuick import QQuickStochasticEngine
+    return QQuickStochasticEngine._cuteAt(address)
+
+  @nextFreeGroupId.GET
+  def _getNextFreeGroupId(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleSystem::nextFreeGroupId'.
+    """
+    #  reads the data member int QQuickParticleSystem::nextFreeGroupId
+    return self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem15nextFreeGroupId',
+    )
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[QQuickParticleSystemAnimation]:
+    """
+    Reads Qt's data member 'QQuickParticleSystemAnimation *
+    QQuickParticleSystem::m_animation'.
+    """
+    #  reads the data member QQuickParticleSystemAnimation *
+    #      QQuickParticleSystem::m_animation
+    address = self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem11m_animation',
+    )
+    from . import QQuickParticleSystemAnimation
+    return QQuickParticleSystemAnimation._cuteAt(address)
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::m_running'.
+    """
+    #  reads the data member bool QQuickParticleSystem::m_running
+    return self.uglySide.call('ritual_get_20QQuickParticleSystem9m_running')
+
+  @m_debugMode.GET
+  def _getM_debugMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::m_debugMode'.
+    """
+    #  reads the data member bool QQuickParticleSystem::m_debugMode
+    return self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem11m_debugMode',
+    )
+
+  @timeInt.GET
+  def _getTimeInt(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleSystem::timeInt'.
+    """
+    #  reads the data member int QQuickParticleSystem::timeInt
+    return self.uglySide.call('ritual_get_20QQuickParticleSystem7timeInt')
+
+  @initialized.GET
+  def _getInitialized(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::initialized'.
+    """
+    #  reads the data member bool QQuickParticleSystem::initialized
+    return self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem11initialized',
+    )
+
+  @particleCount.GET
+  def _getParticleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleSystem::particleCount'.
+    """
+    #  reads the data member int QQuickParticleSystem::particleCount
+    return self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem13particleCount',
+    )
+
+  @m_groups.GET
+  def _getM_groups(self) -> QList[QQuickParticleGroup]:
+    """
+    Reads Qt's data member 'QList<QQuickParticleGroup *>
+    QQuickParticleSystem::m_groups' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleSystem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickParticleGroup *>
+    #      QQuickParticleSystem::m_groups
+    address = self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem8m_groups',
+    )
+    from . import QQuickParticleGroup
+    return QList[QQuickParticleGroup]._cuteInside(address, self)
+
+  @m_nextIndex.GET
+  def _getM_nextIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleSystem::m_nextIndex'.
+    """
+    #  reads the data member int QQuickParticleSystem::m_nextIndex
+    return self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem11m_nextIndex',
+    )
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::m_componentComplete'.
+    """
+    #  reads the data member bool QQuickParticleSystem::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_20QQuickParticleSystem19m_componentComplete',
+    )
+
+  @m_paused.GET
+  def _getM_paused(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::m_paused'.
+    """
+    #  reads the data member bool QQuickParticleSystem::m_paused
+    return self.uglySide.call('ritual_get_20QQuickParticleSystem8m_paused')
+
+  @m_allDead.GET
+  def _getM_allDead(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::m_allDead'.
+    """
+    #  reads the data member bool QQuickParticleSystem::m_allDead
+    return self.uglySide.call('ritual_get_20QQuickParticleSystem9m_allDead')
+
+  @m_empty.GET
+  def _getM_empty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleSystem::m_empty'.
+    """
+    #  reads the data member bool QQuickParticleSystem::m_empty
+    return self.uglySide.call('ritual_get_20QQuickParticleSystem7m_empty')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -312,6 +499,211 @@ class QQuickParticleSystem(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @bySysIdx.SET
+  def _setBySysIdx(self, value: QList[QQuickParticleData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickParticleData *>
+    QQuickParticleSystem::bySysIdx'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickParticleData](value)
+    if not isinstance(value, QList[QQuickParticleData]):
+      raise TypeException('bySysIdx', value, QList[QQuickParticleData])
+    #  writes the data member QList<QQuickParticleData *>
+    #      QQuickParticleSystem::bySysIdx
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem8bySysIdx', self._valueOf(value),
+    )
+
+  @stateEngine.SET
+  def _setStateEngine(self, value: QQuickStochasticEngine) -> None:
+    """
+    Writes Qt's data member 'QQuickStochasticEngine *
+    QQuickParticleSystem::stateEngine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickStochasticEngine
+    if not isinstance(value, (QQuickStochasticEngine, NoneType)):
+      raise TypeException(
+          'stateEngine', value, QQuickStochasticEngine, NoneType)
+    #  writes the data member QQuickStochasticEngine *
+    #      QQuickParticleSystem::stateEngine
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem11stateEngine',
+        self._addressOf(value),
+    )
+
+  @nextFreeGroupId.SET
+  def _setNextFreeGroupId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleSystem::nextFreeGroupId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nextFreeGroupId', value, int)
+    #  writes the data member int QQuickParticleSystem::nextFreeGroupId
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem15nextFreeGroupId', value,
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: QQuickParticleSystemAnimation) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystemAnimation *
+    QQuickParticleSystem::m_animation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystemAnimation
+    if not isinstance(value, (QQuickParticleSystemAnimation, NoneType)):
+      raise TypeException(
+          'm_animation', value, QQuickParticleSystemAnimation, NoneType)
+    #  writes the data member QQuickParticleSystemAnimation *
+    #      QQuickParticleSystem::m_animation
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem11m_animation',
+        self._addressOf(value),
+    )
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::m_running'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool QQuickParticleSystem::m_running
+    self.uglySide.call('ritual_set_20QQuickParticleSystem9m_running', value)
+
+  @m_debugMode.SET
+  def _setM_debugMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::m_debugMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_debugMode', value, bool)
+    #  writes the data member bool QQuickParticleSystem::m_debugMode
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem11m_debugMode', value,
+    )
+
+  @timeInt.SET
+  def _setTimeInt(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleSystem::timeInt'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timeInt', value, int)
+    #  writes the data member int QQuickParticleSystem::timeInt
+    self.uglySide.call('ritual_set_20QQuickParticleSystem7timeInt', value)
+
+  @initialized.SET
+  def _setInitialized(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::initialized'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('initialized', value, bool)
+    #  writes the data member bool QQuickParticleSystem::initialized
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem11initialized', value,
+    )
+
+  @particleCount.SET
+  def _setParticleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleSystem::particleCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('particleCount', value, int)
+    #  writes the data member int QQuickParticleSystem::particleCount
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem13particleCount', value,
+    )
+
+  @m_groups.SET
+  def _setM_groups(self, value: QList[QQuickParticleGroup]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickParticleGroup *>
+    QQuickParticleSystem::m_groups'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleGroup
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickParticleGroup](value)
+    if not isinstance(value, QList[QQuickParticleGroup]):
+      raise TypeException('m_groups', value, QList[QQuickParticleGroup])
+    #  writes the data member QList<QQuickParticleGroup *>
+    #      QQuickParticleSystem::m_groups
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem8m_groups', self._valueOf(value),
+    )
+
+  @m_nextIndex.SET
+  def _setM_nextIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleSystem::m_nextIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextIndex', value, int)
+    #  writes the data member int QQuickParticleSystem::m_nextIndex
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem11m_nextIndex', value,
+    )
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::m_componentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentComplete', value, bool)
+    #  writes the data member bool QQuickParticleSystem::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_20QQuickParticleSystem19m_componentComplete', value,
+    )
+
+  @m_paused.SET
+  def _setM_paused(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::m_paused'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_paused', value, bool)
+    #  writes the data member bool QQuickParticleSystem::m_paused
+    self.uglySide.call('ritual_set_20QQuickParticleSystem8m_paused', value)
+
+  @m_allDead.SET
+  def _setM_allDead(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::m_allDead'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_allDead', value, bool)
+    #  writes the data member bool QQuickParticleSystem::m_allDead
+    self.uglySide.call('ritual_set_20QQuickParticleSystem9m_allDead', value)
+
+  @m_empty.SET
+  def _setM_empty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleSystem::m_empty'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_empty', value, bool)
+    #  writes the data member bool QQuickParticleSystem::m_empty
+    self.uglySide.call('ritual_set_20QQuickParticleSystem7m_empty', value)
 
   @overload(bool)
   def setRunning(self, arg: bool) -> None:

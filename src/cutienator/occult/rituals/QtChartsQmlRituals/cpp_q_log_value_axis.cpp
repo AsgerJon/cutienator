@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16CppQLogValueAxisD1Ev(CppQLogValueAxis *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  CppQLogValueAxis::CppQLogValueAxis()
+extern "C" Q_DECL_EXPORT
+CppQLogValueAxis *ritual_ZN16CppQLogValueAxisC1Ev() {
+  return new CppQLogValueAxis();
+}
+
+//  CppQLogValueAxis::CppQLogValueAxis(const CppQLogValueAxis &other)
+extern "C" Q_DECL_EXPORT
+CppQLogValueAxis *ritual_ZN16CppQLogValueAxisC1ERKS_(
+    const CppQLogValueAxis *other) {
+  return new CppQLogValueAxis(*other);
+}

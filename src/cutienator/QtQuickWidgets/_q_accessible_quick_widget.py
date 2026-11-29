@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QMetaObject
 from ..QtGui import QAccessibleInterface
 from ..QtWidgets import QAccessibleWidgetV2
 
@@ -51,7 +54,9 @@ class QAccessibleQuickWidget(QAccessibleWidgetV2):
   Every function of Qt's QAccessibleQuickWidget that has a ritual and that
   Python can call so far, 5 names in all: 'child', 'childCount',
   'indexOfChild', 'childAt', 'repairWindow'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QAccessibleQuickWidget that
+  Python can read are attributes, 1 in all: 'm_connection'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,12 +110,33 @@ class QAccessibleQuickWidget(QAccessibleWidgetV2):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleQuickWidget, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_connection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connection.GET
+  def _getM_connection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QAccessibleQuickWidget::m_connection' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QAccessibleQuickWidget. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QAccessibleQuickWidget::m_connection
+    address = self.uglySide.call(
+        'ritual_get_22QAccessibleQuickWidget12m_connection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   @overload(int)
   def child(self, index: int) -> Optional[QAccessibleInterface]:
@@ -219,6 +245,22 @@ class QAccessibleQuickWidget(QAccessibleWidgetV2):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_connection.SET
+  def _setM_connection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QAccessibleQuickWidget::m_connection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException('m_connection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QAccessibleQuickWidget::m_connection
+    self.uglySide.call(
+        'ritual_set_22QAccessibleQuickWidget12m_connection',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

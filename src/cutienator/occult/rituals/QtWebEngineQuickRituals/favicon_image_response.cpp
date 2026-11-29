@@ -122,3 +122,69 @@ QQuickTextureFactory *ritual_own_ZNK20FaviconImageResponse14textureFactoryEv(
     const FaviconImageResponse *self) {
   return self->FaviconImageResponse::textureFactory();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qimage.h>
+
+//  reads the data member QImage FaviconImageResponse::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20FaviconImageResponse7m_image(
+    FaviconImageResponse *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage FaviconImageResponse::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_20FaviconImageResponse7m_image(
+    FaviconImageResponse *self,
+    const QImage *value) {
+  self->m_image = *value;
+}
+
+//  reads the data member QUrl FaviconImageResponse::m_imageSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_20FaviconImageResponse13m_imageSource(
+    FaviconImageResponse *self) {
+  return &self->m_imageSource;
+}
+
+//  writes the data member QUrl FaviconImageResponse::m_imageSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_20FaviconImageResponse13m_imageSource(
+    FaviconImageResponse *self,
+    const QUrl *value) {
+  self->m_imageSource = *value;
+}
+
+//  reads the data member QSize FaviconImageResponse::m_requestedSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_20FaviconImageResponse15m_requestedSize(
+    FaviconImageResponse *self) {
+  return &self->m_requestedSize;
+}
+
+//  writes the data member QSize FaviconImageResponse::m_requestedSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20FaviconImageResponse15m_requestedSize(
+    FaviconImageResponse *self,
+    const QSize *value) {
+  self->m_requestedSize = *value;
+}
+
+//  reads the data member bool FaviconImageResponse::m_isIconUrl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20FaviconImageResponse11m_isIconUrl(
+    FaviconImageResponse *self) {
+  return self->m_isIconUrl;
+}
+
+//  writes the data member bool FaviconImageResponse::m_isIconUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_20FaviconImageResponse11m_isIconUrl(
+    FaviconImageResponse *self,
+    bool value) {
+  self->m_isIconUrl = value;
+}

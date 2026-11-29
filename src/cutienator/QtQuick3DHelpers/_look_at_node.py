@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +48,8 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's LookAtNode that has a ritual and that Python can
   call so far, 6 names in all: 'metaObject', 'tr', 'target', 'setTarget',
   'targetChanged', 'updateLookAt'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's LookAtNode that Python can read are
+  attributes, 1 in all: 'm_target'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,12 +145,28 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LookAtNode, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_target = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode * LookAtNode::m_target'.
+    """
+    #  reads the data member QQuick3DNode * LookAtNode::m_target
+    address = self.uglySide.call('ritual_get_10LookAtNode8m_target')
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -188,6 +207,20 @@ class LookAtNode(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.SET
+  def _setM_target(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode * LookAtNode::m_target'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_target', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode * LookAtNode::m_target
+    self.uglySide.call(
+        'ritual_set_10LookAtNode8m_target', self._addressOf(value),
+    )
 
   @overload(QQuick3DNode)
   @overload(NoneType)

@@ -10,6 +10,15 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate22ScreenRefreshRateEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate22ScreenRefreshRateEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate22ScreenRefreshRateEvent4rate": [
+      "double", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate22ScreenRefreshRateEvent4rate": [
+      "nothing", "address", "double"
     ]
   }
 }

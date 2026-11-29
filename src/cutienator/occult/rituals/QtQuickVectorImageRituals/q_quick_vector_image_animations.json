@@ -25,6 +25,14 @@
     ],
     "ritual_ZN27QQuickVectorImageAnimations7restartEv": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQuickVectorImageAnimations7m_loops": ["int", "address"],
+    "ritual_set_27QQuickVectorImageAnimations7m_loops": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickVectorImageAnimations8m_paused": ["bool", "address"],
+    "ritual_set_27QQuickVectorImageAnimations8m_paused": [
+      "nothing", "address", "bool"
     ]
   }
 }

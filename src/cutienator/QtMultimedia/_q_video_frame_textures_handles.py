@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtGui import QRhi
@@ -42,9 +44,8 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVideoFrameTexturesHandles that has a ritual and
-  that Python can call so far, 1 name in all: 'textureHandle'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 1 name in all: 'textureHandle'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,9 +120,60 @@ class QVideoFrameTexturesHandles(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QVideoFrameTexturesHandles:
+    """
+    Gives a new QVideoFrameTexturesHandles made by Qt's copy constructor: a
+    C++ QVideoFrameTexturesHandles of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QVideoFrameTexturesHandles(self)
+
+  def __deepcopy__(self, memo: dict) -> QVideoFrameTexturesHandles:
+    """As '__copy__': C++ copies a QVideoFrameTexturesHandles whole."""
+    return QVideoFrameTexturesHandles(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoFrameTexturesHandles::QVideoFrameTexturesHandles()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideoframetextureshandles.html
+    """
+    #  QVideoFrameTexturesHandles::QVideoFrameTexturesHandles()
+    self._noteCreation(QVideoFrameTexturesHandles, lambda: Rituals.call(
+        'ritual_ZN26QVideoFrameTexturesHandlesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QVideoFrameTexturesHandles) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoFrameTexturesHandles::QVideoFrameTexturesHandles(const
+    QVideoFrameTexturesHandles &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideoframetextureshandles.html
+
+    Parameters
+    ----------
+
+    other : QVideoFrameTexturesHandles
+      Passed on as a value: Qt reads the C++ QVideoFrameTexturesHandles,
+      which stays Python's own.
+    """
+    #  QVideoFrameTexturesHandles::QVideoFrameTexturesHandles(const
+    #      QVideoFrameTexturesHandles &other)
+    self._noteCreation(QVideoFrameTexturesHandles, lambda: Rituals.call(
+        'ritual_ZN26QVideoFrameTexturesHandlesC1ERKS_',
+        self._valueOf(other, 'QVideoFrameTexturesHandles'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,6 +43,8 @@ class DomTabStops(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomTabStops that has a ritual and that Python can
   call so far, 4 names in all: 'read', 'write', 'elementTabStop',
   'setElementTabStop'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomTabStops that Python can read are attributes, 2
+  in all: 'm_children', 'm_tabStop'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,12 +87,38 @@ class DomTabStops(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomTabStops, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_tabStop = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomTabStops::m_children'.
+    """
+    #  reads the data member uint DomTabStops::m_children
+    return self.uglySide.call('ritual_get_11DomTabStops10m_children')
+
+  @m_tabStop.GET
+  def _getM_tabStop(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList DomTabStops::m_tabStop' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this DomTabStops. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList DomTabStops::m_tabStop
+    address = self.uglySide.call('ritual_get_11DomTabStops9m_tabStop')
+    return QStringList._cuteInside(address, self)
 
   def elementTabStop(self) -> QStringList:
     """
@@ -109,6 +139,32 @@ class DomTabStops(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomTabStops::m_children'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomTabStops::m_children
+    self.uglySide.call('ritual_set_11DomTabStops10m_children', value)
+
+  @m_tabStop.SET
+  def _setM_tabStop(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList DomTabStops::m_tabStop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_tabStop', value, QStringList)
+    #  writes the data member QStringList DomTabStops::m_tabStop
+    self.uglySide.call(
+        'ritual_set_11DomTabStops9m_tabStop', self._valueOf(value),
+    )
 
   @overload(QStringList)
   def setElementTabStop(self, a: QStringList) -> None:

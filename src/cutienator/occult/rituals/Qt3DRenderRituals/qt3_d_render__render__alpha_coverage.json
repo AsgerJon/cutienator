@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender6Render13AlphaCoverageD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender6Render13AlphaCoverageD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender6Render13AlphaCoverageC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render13AlphaCoverageC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

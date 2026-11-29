@@ -15,12 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QGraphicsLayoutPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -65,7 +68,10 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   'getAnchor', 'styleInfo', 'restoreSimplifiedGraph', 'findPaths',
   'updateAnchorSizes', 'getGraphParts', 'setItemsGeometries',
   'calculateVertexPositions', 'setupEdgesInterpolation', 'dumpGraph'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGraphicsAnchorLayoutPrivate that Python can read are attributes, 4 in all:
+  'items', 'calculateGraphCacheDirty', 'styleInfoDirty', 'cachedStyleInfo';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,7 +121,7 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   What has no ritual
   ------------------
 
-  29 of the 58 functions Qt declares: 21 leans on 'QtGraphicsAnchorLayout; 7
+  29 of the 59 functions Qt declares: 21 leans on 'QtGraphicsAnchorLayout; 7
   Qt's library has no name for it, and its code in Qt's source does not
   compile apart from its file; 1 takes or gives a type that cannot be passed
   yet.
@@ -181,9 +187,11 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     What exists
     -----------
 
-    No function of Qt's QGraphicsAnchorLayoutPrivate::GraphParts yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QGraphicsAnchorLayoutPrivate::GraphParts yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QGraphicsAnchorLayoutPrivate::GraphParts that Python can read are
+    attributes, 2 in all: 'trunkConstraints', 'nonTrunkConstraints'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -232,6 +240,14 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGraphicsAnchorLayoutPrivate::GraphParts,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    trunkConstraints = Field()
+    nonTrunkConstraints = Field()
 
     #  Virtual Variables
 
@@ -239,9 +255,90 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @trunkConstraints.GET
+    def _getTrunkConstraints(self) -> QList[QSimplexConstraint]:
+      """
+      Reads Qt's data member 'QList<QSimplexConstraint *>
+      QGraphicsAnchorLayoutPrivate::GraphParts::trunkConstraints' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QGraphicsAnchorLayoutPrivate::GraphParts. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QList<QSimplexConstraint *>
+      #      QGraphicsAnchorLayoutPrivate::GraphParts::trunkConstraints
+      address = self.uglySide.call(
+          'ritual_get_28QGraphicsAnchorLayoutPrivate10GraphParts16trunkCons'
+          'traints',
+      )
+      from . import QSimplexConstraint
+      return QList[QSimplexConstraint]._cuteInside(address, self)
+
+    @nonTrunkConstraints.GET
+    def _getNonTrunkConstraints(self) -> QList[QSimplexConstraint]:
+      """
+      Reads Qt's data member 'QList<QSimplexConstraint *>
+      QGraphicsAnchorLayoutPrivate::GraphParts::nonTrunkConstraints' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QGraphicsAnchorLayoutPrivate::GraphParts. It
+      keeps this object alive while it is held.
+      """
+      #  reads the data member QList<QSimplexConstraint *>
+      #      QGraphicsAnchorLayoutPrivate::GraphParts::nonTrunkConstraints
+      address = self.uglySide.call(
+          'ritual_get_28QGraphicsAnchorLayoutPrivate10GraphParts19nonTrunkC'
+          'onstraints',
+      )
+      from . import QSimplexConstraint
+      return QList[QSimplexConstraint]._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @trunkConstraints.SET
+    def _setTrunkConstraints(self, value: QList[QSimplexConstraint]) -> None:
+      """
+      Writes Qt's data member 'QList<QSimplexConstraint *>
+      QGraphicsAnchorLayoutPrivate::GraphParts::trunkConstraints'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSimplexConstraint
+      if isinstance(value, (list, tuple)):
+        value = QList[QSimplexConstraint](value)
+      if not isinstance(value, QList[QSimplexConstraint]):
+        raise TypeException(
+            'trunkConstraints', value, QList[QSimplexConstraint])
+      #  writes the data member QList<QSimplexConstraint *>
+      #      QGraphicsAnchorLayoutPrivate::GraphParts::trunkConstraints
+      self.uglySide.call(
+          'ritual_set_28QGraphicsAnchorLayoutPrivate10GraphParts16trunkCons'
+          'traints',
+          self._valueOf(value),
+      )
+
+    @nonTrunkConstraints.SET
+    def _setNonTrunkConstraints(
+        self,
+        value: QList[QSimplexConstraint],
+    ) -> None:
+      """
+      Writes Qt's data member 'QList<QSimplexConstraint *>
+      QGraphicsAnchorLayoutPrivate::GraphParts::nonTrunkConstraints'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QSimplexConstraint
+      if isinstance(value, (list, tuple)):
+        value = QList[QSimplexConstraint](value)
+      if not isinstance(value, QList[QSimplexConstraint]):
+        raise TypeException(
+            'nonTrunkConstraints', value, QList[QSimplexConstraint])
+      #  writes the data member QList<QSimplexConstraint *>
+      #      QGraphicsAnchorLayoutPrivate::GraphParts::nonTrunkConstraints
+      self.uglySide.call(
+          'ritual_set_28QGraphicsAnchorLayoutPrivate10GraphParts19nonTrunkC'
+          'onstraints',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -251,9 +348,66 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> GraphParts:
+      """
+      Gives a new QGraphicsAnchorLayoutPrivate::GraphParts made by Qt's copy
+      constructor: a C++ QGraphicsAnchorLayoutPrivate::GraphParts of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QGraphicsAnchorLayoutPrivate.GraphParts(self)
+
+    def __deepcopy__(self, memo: dict) -> GraphParts:
+      """As '__copy__': C++ copies a QGraphicsAnchorLayoutPrivate::GraphParts whole."""
+      return QGraphicsAnchorLayoutPrivate.GraphParts(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphicsAnchorLayoutPrivate::GraphParts::GraphParts()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate-graphparts.html
+      """
+      #  QGraphicsAnchorLayoutPrivate::GraphParts::GraphParts()
+      self._noteCreation(
+          QGraphicsAnchorLayoutPrivate.GraphParts, lambda: Rituals.call(
+              'ritual_ZN28QGraphicsAnchorLayoutPrivate10GraphPartsC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QGraphicsAnchorLayoutPrivate.GraphParts,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphicsAnchorLayoutPrivate::GraphParts::GraphParts(const
+      QGraphicsAnchorLayoutPrivate::GraphParts &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate-graphparts.html
+
+      Parameters
+      ----------
+
+      other : QGraphicsAnchorLayoutPrivate.GraphParts
+        Passed on as a value: Qt reads the C++
+        QGraphicsAnchorLayoutPrivate::GraphParts, which stays Python's own.
+      """
+      #  QGraphicsAnchorLayoutPrivate::GraphParts::GraphParts(const
+      #      QGraphicsAnchorLayoutPrivate::GraphParts &other)
+      self._noteCreation(
+          QGraphicsAnchorLayoutPrivate.GraphParts, lambda: Rituals.call(
+              'ritual_ZN28QGraphicsAnchorLayoutPrivate10GraphPartsC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -437,12 +591,80 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsAnchorLayoutPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  items = Field()
+  calculateGraphCacheDirty = Field()
+  styleInfoDirty = Field()
+  cachedStyleInfo = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.GET
+  def _getItems(self) -> QList[QGraphicsLayoutItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsLayoutItem *>
+    QGraphicsAnchorLayoutPrivate::items' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsAnchorLayoutPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QGraphicsLayoutItem *>
+    #      QGraphicsAnchorLayoutPrivate::items
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsAnchorLayoutPrivate5items',
+    )
+    from . import QGraphicsLayoutItem
+    return QList[QGraphicsLayoutItem]._cuteInside(address, self)
+
+  @calculateGraphCacheDirty.GET
+  def _getCalculateGraphCacheDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QGraphicsAnchorLayoutPrivate::calculateGraphCacheDirty'.
+    """
+    #  reads the data member uint
+    #      QGraphicsAnchorLayoutPrivate::calculateGraphCacheDirty
+    return self.uglySide.call(
+        'ritual_get_28QGraphicsAnchorLayoutPrivate24calculateGraphCacheDirt'
+        'y',
+    )
+
+  @styleInfoDirty.GET
+  def _getStyleInfoDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QGraphicsAnchorLayoutPrivate::styleInfoDirty'.
+    """
+    #  reads the data member uint
+    #      QGraphicsAnchorLayoutPrivate::styleInfoDirty
+    return self.uglySide.call(
+        'ritual_get_28QGraphicsAnchorLayoutPrivate14styleInfoDirty',
+    )
+
+  @cachedStyleInfo.GET
+  def _getCachedStyleInfo(self) -> QLayoutStyleInfo:
+    """
+    Reads Qt's data member 'QLayoutStyleInfo
+    QGraphicsAnchorLayoutPrivate::cachedStyleInfo' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsAnchorLayoutPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLayoutStyleInfo
+    #      QGraphicsAnchorLayoutPrivate::cachedStyleInfo
+    address = self.uglySide.call(
+        'ritual_get_28QGraphicsAnchorLayoutPrivate15cachedStyleInfo',
+    )
+    from . import QLayoutStyleInfo
+    return QLayoutStyleInfo._cuteInside(address, self)
 
   def styleInfo(self) -> Optional[QLayoutStyleInfo]:
     """
@@ -469,6 +691,74 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @items.SET
+  def _setItems(self, value: QList[QGraphicsLayoutItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsLayoutItem *>
+    QGraphicsAnchorLayoutPrivate::items'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsLayoutItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsLayoutItem](value)
+    if not isinstance(value, QList[QGraphicsLayoutItem]):
+      raise TypeException('items', value, QList[QGraphicsLayoutItem])
+    #  writes the data member QList<QGraphicsLayoutItem *>
+    #      QGraphicsAnchorLayoutPrivate::items
+    self.uglySide.call(
+        'ritual_set_28QGraphicsAnchorLayoutPrivate5items',
+        self._valueOf(value),
+    )
+
+  @calculateGraphCacheDirty.SET
+  def _setCalculateGraphCacheDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QGraphicsAnchorLayoutPrivate::calculateGraphCacheDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('calculateGraphCacheDirty', value, int)
+    #  writes the data member uint
+    #      QGraphicsAnchorLayoutPrivate::calculateGraphCacheDirty
+    self.uglySide.call(
+        'ritual_set_28QGraphicsAnchorLayoutPrivate24calculateGraphCacheDirt'
+        'y',
+        value,
+    )
+
+  @styleInfoDirty.SET
+  def _setStyleInfoDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QGraphicsAnchorLayoutPrivate::styleInfoDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('styleInfoDirty', value, int)
+    #  writes the data member uint
+    #      QGraphicsAnchorLayoutPrivate::styleInfoDirty
+    self.uglySide.call(
+        'ritual_set_28QGraphicsAnchorLayoutPrivate14styleInfoDirty', value,
+    )
+
+  @cachedStyleInfo.SET
+  def _setCachedStyleInfo(self, value: QLayoutStyleInfo) -> None:
+    """
+    Writes Qt's data member 'QLayoutStyleInfo
+    QGraphicsAnchorLayoutPrivate::cachedStyleInfo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QLayoutStyleInfo
+    if not isinstance(value, QLayoutStyleInfo):
+      raise TypeException('cachedStyleInfo', value, QLayoutStyleInfo)
+    #  writes the data member QLayoutStyleInfo
+    #      QGraphicsAnchorLayoutPrivate::cachedStyleInfo
+    self.uglySide.call(
+        'ritual_set_28QGraphicsAnchorLayoutPrivate15cachedStyleInfo',
+        self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setItemsGeometries(self, geom: QRectF) -> None:
@@ -502,6 +792,18 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGraphicsAnchorLayoutPrivate:
+    """
+    Gives a new QGraphicsAnchorLayoutPrivate made by Qt's copy constructor: a
+    C++ QGraphicsAnchorLayoutPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QGraphicsAnchorLayoutPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGraphicsAnchorLayoutPrivate:
+    """As '__copy__': C++ copies a QGraphicsAnchorLayoutPrivate whole."""
+    return QGraphicsAnchorLayoutPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -519,6 +821,30 @@ class QGraphicsAnchorLayoutPrivate(QGraphicsLayoutPrivate):
     #  QGraphicsAnchorLayoutPrivate::QGraphicsAnchorLayoutPrivate()
     self._noteCreation(QGraphicsAnchorLayoutPrivate, lambda: Rituals.call(
         'ritual_ZN28QGraphicsAnchorLayoutPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGraphicsAnchorLayoutPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGraphicsAnchorLayoutPrivate::QGraphicsAnchorLayoutPrivate(const
+    QGraphicsAnchorLayoutPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgraphicsanchorlayoutprivate.html
+
+    Parameters
+    ----------
+
+    other : QGraphicsAnchorLayoutPrivate
+      Passed on as a value: Qt reads the C++ QGraphicsAnchorLayoutPrivate,
+      which stays Python's own.
+    """
+    #  QGraphicsAnchorLayoutPrivate::QGraphicsAnchorLayoutPrivate(const
+    #      QGraphicsAnchorLayoutPrivate &other)
+    self._noteCreation(QGraphicsAnchorLayoutPrivate, lambda: Rituals.call(
+        'ritual_ZN28QGraphicsAnchorLayoutPrivateC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

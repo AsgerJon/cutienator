@@ -18,3 +18,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QQmlMetaDependenciesD1Ev(QQmlMetaDependencies *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlMetaDependencies::QQmlMetaDependencies()
+extern "C" Q_DECL_EXPORT
+QQmlMetaDependencies *ritual_ZN20QQmlMetaDependenciesC1Ev() {
+  return new QQmlMetaDependencies();
+}
+
+//  QQmlMetaDependencies::QQmlMetaDependencies(const QQmlMetaDependencies
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlMetaDependencies *ritual_ZN20QQmlMetaDependenciesC1ERKS_(
+    const QQmlMetaDependencies *other) {
+  return new QQmlMetaDependencies(*other);
+}

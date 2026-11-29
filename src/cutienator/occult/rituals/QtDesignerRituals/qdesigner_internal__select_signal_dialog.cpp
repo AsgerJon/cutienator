@@ -1186,3 +1186,58 @@ bool ritual_take_qdesigner_internal_SelectSignalDialog(
     void *call) {
   return static_cast<Cuteqdesigner_internal_SelectSignalDialog *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ::Ui::SelectSignalDialog *
+//      qdesigner_internal::SelectSignalDialog::m_ui
+extern "C" Q_DECL_EXPORT
+::Ui::SelectSignalDialog *ritual_get_18qdesigner_internal18SelectSignalDialog4m_ui(
+    qdesigner_internal::SelectSignalDialog *self) {
+  return self->m_ui;
+}
+
+//  writes the data member ::Ui::SelectSignalDialog *
+//      qdesigner_internal::SelectSignalDialog::m_ui
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18SelectSignalDialog4m_ui(
+    qdesigner_internal::SelectSignalDialog *self,
+    ::Ui::SelectSignalDialog *value) {
+  self->m_ui = value;
+}
+
+//  reads the data member QPushButton *
+//      qdesigner_internal::SelectSignalDialog::m_okButton
+extern "C" Q_DECL_EXPORT
+QPushButton *ritual_get_18qdesigner_internal18SelectSignalDialog10m_okButton(
+    qdesigner_internal::SelectSignalDialog *self) {
+  return self->m_okButton;
+}
+
+//  writes the data member QPushButton *
+//      qdesigner_internal::SelectSignalDialog::m_okButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18SelectSignalDialog10m_okButton(
+    qdesigner_internal::SelectSignalDialog *self,
+    QPushButton *value) {
+  self->m_okButton = value;
+}
+
+//  reads the data member QStandardItemModel *
+//      qdesigner_internal::SelectSignalDialog::m_model
+extern "C" Q_DECL_EXPORT
+QStandardItemModel *ritual_get_18qdesigner_internal18SelectSignalDialog7m_model(
+    qdesigner_internal::SelectSignalDialog *self) {
+  return self->m_model;
+}
+
+//  writes the data member QStandardItemModel *
+//      qdesigner_internal::SelectSignalDialog::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18SelectSignalDialog7m_model(
+    qdesigner_internal::SelectSignalDialog *self,
+    QStandardItemModel *value) {
+  self->m_model = value;
+}

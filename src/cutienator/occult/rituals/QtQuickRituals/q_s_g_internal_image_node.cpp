@@ -393,3 +393,13 @@ void ritual_own_ZN20QSGInternalImageNode6acceptEP16QSGNodeVisitorEx(
     QSGNodeVisitorEx *visitor) {
   self->QSGInternalImageNode::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGInternalImageNode::QSGInternalImageNode()
+extern "C" Q_DECL_EXPORT
+QSGInternalImageNode *ritual_ZN20QSGInternalImageNodeC1Ev() {
+  return new CuteQSGInternalImageNode();
+}

@@ -105,3 +105,19 @@ void ritual_drop_QNetworkInterfaceManager__QList_QSharedDataPointer_QNetworkInte
 }
 
 #endif  // !defined(QT_NO_NETWORKINTERFACE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_NETWORKINTERFACE)
+
+//  QNetworkInterfaceManager::QNetworkInterfaceManager(const
+//      QNetworkInterfaceManager &other)
+extern "C" Q_DECL_EXPORT
+QNetworkInterfaceManager *ritual_ZN24QNetworkInterfaceManagerC1ERKS_(
+    const QNetworkInterfaceManager *other) {
+  return new QNetworkInterfaceManager(*other);
+}
+
+#endif  // !defined(QT_NO_NETWORKINTERFACE)

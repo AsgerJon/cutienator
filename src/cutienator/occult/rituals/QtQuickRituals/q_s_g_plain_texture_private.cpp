@@ -27,3 +27,24 @@ QSGPlainTexturePrivate *ritual_ZN22QSGPlainTexturePrivateC1EP10QSGTexture(
     QSGTexture *t) {
   return new QSGPlainTexturePrivate(t);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGTexture::Filtering
+//      QSGPlainTexturePrivate::m_last_mipmap_filter
+extern "C" Q_DECL_EXPORT
+QSGTexture::Filtering ritual_get_22QSGPlainTexturePrivate20m_last_mipmap_filter(
+    QSGPlainTexturePrivate *self) {
+  return self->m_last_mipmap_filter;
+}
+
+//  writes the data member QSGTexture::Filtering
+//      QSGPlainTexturePrivate::m_last_mipmap_filter
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QSGPlainTexturePrivate20m_last_mipmap_filter(
+    QSGPlainTexturePrivate *self,
+    QSGTexture::Filtering value) {
+  self->m_last_mipmap_filter = value;
+}

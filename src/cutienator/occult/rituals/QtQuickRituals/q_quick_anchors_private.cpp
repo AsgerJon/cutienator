@@ -539,3 +539,599 @@ QQuickAnchorsPrivate *ritual_own_ZN20QQuickAnchorsPrivate13anchorPrivateEv(
     QQuickAnchorsPrivate *self) {
   return self->QQuickAnchorsPrivate::anchorPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickAnchorsPrivate::leftMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate10leftMargin(
+    QQuickAnchorsPrivate *self) {
+  return self->leftMargin;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::leftMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate10leftMargin(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->leftMargin = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::rightMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate11rightMargin(
+    QQuickAnchorsPrivate *self) {
+  return self->rightMargin;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::rightMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate11rightMargin(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->rightMargin = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::topMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate9topMargin(
+    QQuickAnchorsPrivate *self) {
+  return self->topMargin;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::topMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate9topMargin(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->topMargin = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::bottomMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate12bottomMargin(
+    QQuickAnchorsPrivate *self) {
+  return self->bottomMargin;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::bottomMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate12bottomMargin(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->bottomMargin = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::margins
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate7margins(QQuickAnchorsPrivate *self) {
+  return self->margins;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::margins
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate7margins(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->margins = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::vCenterOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate13vCenterOffset(
+    QQuickAnchorsPrivate *self) {
+  return self->vCenterOffset;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::vCenterOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate13vCenterOffset(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->vCenterOffset = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::hCenterOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate13hCenterOffset(
+    QQuickAnchorsPrivate *self) {
+  return self->hCenterOffset;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::hCenterOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate13hCenterOffset(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->hCenterOffset = value;
+}
+
+//  reads the data member qreal QQuickAnchorsPrivate::baselineOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_20QQuickAnchorsPrivate14baselineOffset(
+    QQuickAnchorsPrivate *self) {
+  return self->baselineOffset;
+}
+
+//  writes the data member qreal QQuickAnchorsPrivate::baselineOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate14baselineOffset(
+    QQuickAnchorsPrivate *self,
+    qreal value) {
+  self->baselineOffset = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::item
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate4item(
+    QQuickAnchorsPrivate *self) {
+  return self->item;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorsPrivate::item
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate4item(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->item = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::fill
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate4fill(
+    QQuickAnchorsPrivate *self) {
+  return self->fill;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorsPrivate::fill
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate4fill(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->fill = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::centerIn
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate8centerIn(
+    QQuickAnchorsPrivate *self) {
+  return self->centerIn;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorsPrivate::centerIn
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate8centerIn(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->centerIn = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::leftAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate14leftAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->leftAnchorItem;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorsPrivate::leftAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate14leftAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->leftAnchorItem = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::rightAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate15rightAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->rightAnchorItem;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorsPrivate::rightAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate15rightAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->rightAnchorItem = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::topAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate13topAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->topAnchorItem;
+}
+
+//  writes the data member QQuickItem * QQuickAnchorsPrivate::topAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate13topAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->topAnchorItem = value;
+}
+
+//  reads the data member QQuickItem * QQuickAnchorsPrivate::bottomAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate16bottomAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->bottomAnchorItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickAnchorsPrivate::bottomAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate16bottomAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->bottomAnchorItem = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickAnchorsPrivate::vCenterAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate17vCenterAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->vCenterAnchorItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickAnchorsPrivate::vCenterAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate17vCenterAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->vCenterAnchorItem = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickAnchorsPrivate::hCenterAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate17hCenterAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->hCenterAnchorItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickAnchorsPrivate::hCenterAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate17hCenterAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->hCenterAnchorItem = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickAnchorsPrivate::baselineAnchorItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickAnchorsPrivate18baselineAnchorItem(
+    QQuickAnchorsPrivate *self) {
+  return self->baselineAnchorItem;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickAnchorsPrivate::baselineAnchorItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate18baselineAnchorItem(
+    QQuickAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->baselineAnchorItem = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::leftAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate14leftAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->leftAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::leftAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate14leftAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->leftAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::leftMarginExplicit
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate18leftMarginExplicit(
+    QQuickAnchorsPrivate *self) {
+  return self->leftMarginExplicit;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::leftMarginExplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate18leftMarginExplicit(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->leftMarginExplicit = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::rightAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate15rightAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->rightAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::rightAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate15rightAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->rightAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::rightMarginExplicit
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate19rightMarginExplicit(
+    QQuickAnchorsPrivate *self) {
+  return self->rightMarginExplicit;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::rightMarginExplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate19rightMarginExplicit(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->rightMarginExplicit = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::topAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate13topAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->topAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::topAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate13topAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->topAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::topMarginExplicit
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate17topMarginExplicit(
+    QQuickAnchorsPrivate *self) {
+  return self->topMarginExplicit;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::topMarginExplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate17topMarginExplicit(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->topMarginExplicit = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::bottomAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate16bottomAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->bottomAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::bottomAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate16bottomAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->bottomAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::bottomMarginExplicit
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate20bottomMarginExplicit(
+    QQuickAnchorsPrivate *self) {
+  return self->bottomMarginExplicit;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::bottomMarginExplicit
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate20bottomMarginExplicit(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->bottomMarginExplicit = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::vCenterAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate17vCenterAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->vCenterAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::vCenterAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate17vCenterAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->vCenterAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::updatingMe
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate10updatingMe(
+    QQuickAnchorsPrivate *self) {
+  return self->updatingMe;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::updatingMe
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate10updatingMe(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->updatingMe = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::hCenterAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate17hCenterAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->hCenterAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::hCenterAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate17hCenterAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->hCenterAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate12inDestructor(
+    QQuickAnchorsPrivate *self) {
+  return self->inDestructor;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::inDestructor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate12inDestructor(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->inDestructor = value;
+}
+
+//  reads the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::baselineAnchorLine
+extern "C" Q_DECL_EXPORT
+QQuickAnchors::Anchor ritual_get_20QQuickAnchorsPrivate18baselineAnchorLine(
+    QQuickAnchorsPrivate *self) {
+  return self->baselineAnchorLine;
+}
+
+//  writes the data member QQuickAnchors::Anchor
+//      QQuickAnchorsPrivate::baselineAnchorLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate18baselineAnchorLine(
+    QQuickAnchorsPrivate *self,
+    QQuickAnchors::Anchor value) {
+  self->baselineAnchorLine = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::centerAligned
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate13centerAligned(
+    QQuickAnchorsPrivate *self) {
+  return self->centerAligned;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::centerAligned
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate13centerAligned(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->centerAligned = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::usedAnchors
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate11usedAnchors(
+    QQuickAnchorsPrivate *self) {
+  return self->usedAnchors;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::usedAnchors
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate11usedAnchors(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->usedAnchors = value;
+}
+
+//  reads the data member uint QQuickAnchorsPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QQuickAnchorsPrivate17componentComplete(
+    QQuickAnchorsPrivate *self) {
+  return self->componentComplete;
+}
+
+//  writes the data member uint QQuickAnchorsPrivate::componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate17componentComplete(
+    QQuickAnchorsPrivate *self,
+    uint value) {
+  self->componentComplete = value;
+}
+
+//  reads the data member qint8 QQuickAnchorsPrivate::updatingFill
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_20QQuickAnchorsPrivate12updatingFill(
+    QQuickAnchorsPrivate *self) {
+  return self->updatingFill;
+}
+
+//  writes the data member qint8 QQuickAnchorsPrivate::updatingFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate12updatingFill(
+    QQuickAnchorsPrivate *self,
+    qint8 value) {
+  self->updatingFill = value;
+}
+
+//  reads the data member qint8 QQuickAnchorsPrivate::updatingCenterIn
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_20QQuickAnchorsPrivate16updatingCenterIn(
+    QQuickAnchorsPrivate *self) {
+  return self->updatingCenterIn;
+}
+
+//  writes the data member qint8 QQuickAnchorsPrivate::updatingCenterIn
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate16updatingCenterIn(
+    QQuickAnchorsPrivate *self,
+    qint8 value) {
+  self->updatingCenterIn = value;
+}
+
+//  reads the data member qint8
+//      QQuickAnchorsPrivate::updatingHorizontalAnchor
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_20QQuickAnchorsPrivate24updatingHorizontalAnchor(
+    QQuickAnchorsPrivate *self) {
+  return self->updatingHorizontalAnchor;
+}
+
+//  writes the data member qint8
+//      QQuickAnchorsPrivate::updatingHorizontalAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate24updatingHorizontalAnchor(
+    QQuickAnchorsPrivate *self,
+    qint8 value) {
+  self->updatingHorizontalAnchor = value;
+}
+
+//  reads the data member qint8 QQuickAnchorsPrivate::updatingVerticalAnchor
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_20QQuickAnchorsPrivate22updatingVerticalAnchor(
+    QQuickAnchorsPrivate *self) {
+  return self->updatingVerticalAnchor;
+}
+
+//  writes the data member qint8 QQuickAnchorsPrivate::updatingVerticalAnchor
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickAnchorsPrivate22updatingVerticalAnchor(
+    QQuickAnchorsPrivate *self,
+    qint8 value) {
+  self->updatingVerticalAnchor = value;
+}

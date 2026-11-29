@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
   'setBearing', 'projectionTransformation',
   'projectionTransformation_centered', 'qsgTransform', 'centerMercator',
   'setItemToWindowTransform', 'itemToWindowTransform'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QGeoProjection
+  that Python can read are attributes, 2 in all: 'm_itemToWindowTransform',
+  'm_qsgTransformDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -270,12 +274,45 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoProjection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_itemToWindowTransform = Field()
+  m_qsgTransformDirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemToWindowTransform.GET
+  def _getM_itemToWindowTransform(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform
+    QGeoProjection::m_itemToWindowTransform' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTransform
+    #      QGeoProjection::m_itemToWindowTransform
+    address = self.uglySide.call(
+        'ritual_get_14QGeoProjection23m_itemToWindowTransform',
+    )
+    from ..QtGui import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @m_qsgTransformDirty.GET
+  def _getM_qsgTransformDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoProjection::m_qsgTransformDirty'.
+    """
+    #  reads the data member bool QGeoProjection::m_qsgTransformDirty
+    return self.uglySide.call(
+        'ritual_get_14QGeoProjection19m_qsgTransformDirty',
+    )
 
   def cameraData(self) -> QGeoCameraData:
     """
@@ -660,6 +697,36 @@ class QGeoProjection(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_itemToWindowTransform.SET
+  def _setM_itemToWindowTransform(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform
+    QGeoProjection::m_itemToWindowTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('m_itemToWindowTransform', value, QTransform)
+    #  writes the data member QTransform
+    #      QGeoProjection::m_itemToWindowTransform
+    self.uglySide.call(
+        'ritual_set_14QGeoProjection23m_itemToWindowTransform',
+        self._valueOf(value),
+    )
+
+  @m_qsgTransformDirty.SET
+  def _setM_qsgTransformDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoProjection::m_qsgTransformDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_qsgTransformDirty', value, bool)
+    #  writes the data member bool QGeoProjection::m_qsgTransformDirty
+    self.uglySide.call(
+        'ritual_set_14QGeoProjection19m_qsgTransformDirty', value,
+    )
 
   @overload(QRectF)
   def setVisibleArea(self, visibleArea: QRectF) -> None:

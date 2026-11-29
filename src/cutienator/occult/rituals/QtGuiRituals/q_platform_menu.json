@@ -80,6 +80,10 @@
     "ritual_own_ZNK13QPlatformMenu14createMenuItemEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK13QPlatformMenu13createSubMenuEv": ["address", "address"]
+    "ritual_own_ZNK13QPlatformMenu13createSubMenuEv": ["address", "address"],
+    "ritual_get_13QPlatformMenu5m_tag": ["unsigned long long", "address"],
+    "ritual_set_13QPlatformMenu5m_tag": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

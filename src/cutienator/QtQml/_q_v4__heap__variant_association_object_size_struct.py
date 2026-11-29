@@ -17,6 +17,9 @@ from typing import TYPE_CHECKING
 
 from . import QV4
 
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
 
 class VariantAssociationObjectSizeStruct(QV4.Heap.ReferenceObject, QV4.Heap.VariantAssociationObjectOffsetStruct):
   """
@@ -39,6 +42,12 @@ class VariantAssociationObjectSizeStruct(QV4.Heap.ReferenceObject, QV4.Heap.Vari
   can be made from Python: one comes out of a function of another class that
   gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 1 functions Qt declares: 1 the compiler refuses its ritual as it
+  would be written here.
+
   What to expect
   --------------
 
@@ -51,6 +60,9 @@ class VariantAssociationObjectSizeStruct(QV4.Heap.ReferenceObject, QV4.Heap.Vari
     is as in C++.
   - Python never removes the C++
     QV4::Heap::VariantAssociationObjectSizeStruct.
+  - Each name of Qt's QV4::Heap::VariantAssociationObjectSizeStruct that has
+    no cute function yet, '__init__', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,6 +114,20 @@ class VariantAssociationObjectSizeStruct(QV4.Heap.ReferenceObject, QV4.Heap.Vari
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::Heap::VariantAssociationObjectSizeStruct::
+    VariantAssociationObjectSizeStruct()': the compiler refuses its ritual as
+    it would be written here: call to deleted function 'operator new'.
+    """
+    raise NotImplementedError(
+        "'QV4.Heap.VariantAssociationObjectSizeStruct.__init__' has no cute "
+        "function yet. Qt's "
+        "'QV4::Heap::VariantAssociationObjectSizeStruct::VariantAssociationO"
+        "bjectSizeStruct()': the compiler refuses its ritual as it would be "
+        "written here: call to deleted function 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

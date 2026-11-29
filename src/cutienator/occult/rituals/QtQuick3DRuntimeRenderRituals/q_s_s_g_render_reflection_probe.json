@@ -5,6 +5,52 @@
     "flectionprobe_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QSSGRenderReflectionProbeC1Ev": ["address"]
+    "ritual_ZN25QSSGRenderReflectionProbeC1Ev": ["address"],
+    "ritual_get_25QSSGRenderReflectionProbe16reflectionMapRes": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_25QSSGRenderReflectionProbe16reflectionMapRes": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe10clearColor": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderReflectionProbe10clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe11refreshMode": ["int", "address"],
+    "ritual_set_25QSSGRenderReflectionProbe11refreshMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe11timeSlicing": ["int", "address"],
+    "ritual_set_25QSSGRenderReflectionProbe11timeSlicing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe18parallaxCorrection": [
+      "bool", "address"
+    ],
+    "ritual_set_25QSSGRenderReflectionProbe18parallaxCorrection": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe7boxSize": ["address", "address"],
+    "ritual_set_25QSSGRenderReflectionProbe7boxSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe9boxOffset": [
+      "address", "address"
+    ],
+    "ritual_set_25QSSGRenderReflectionProbe9boxOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe18hasScheduledUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_25QSSGRenderReflectionProbe18hasScheduledUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QSSGRenderReflectionProbe7texture": ["address", "address"],
+    "ritual_set_25QSSGRenderReflectionProbe7texture": [
+      "nothing", "address", "address"
+    ]
   }
 }

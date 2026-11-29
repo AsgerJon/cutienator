@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,9 @@ class QScxmlStateMachineLoader(QObject):
   'stateMachineChanged', 'dataModelChanged', 'parse', 'setStateMachine',
   '_qt_property_m_source_offset', '_qt_property_m_initialValues_offset',
   '_qt_property_m_dataModel_offset', '_qt_property_m_stateMachine_offset'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QScxmlStateMachineLoader that Python can read are attributes, 1 in all:
+  'm_implicitDataModel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -224,12 +228,32 @@ class QScxmlStateMachineLoader(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScxmlStateMachineLoader, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_implicitDataModel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_implicitDataModel.GET
+  def _getM_implicitDataModel(self) -> Optional[QScxmlDataModel]:
+    """
+    Reads Qt's data member 'QScxmlDataModel *
+    QScxmlStateMachineLoader::m_implicitDataModel'.
+    """
+    #  reads the data member QScxmlDataModel *
+    #      QScxmlStateMachineLoader::m_implicitDataModel
+    address = self.uglySide.call(
+        'ritual_get_24QScxmlStateMachineLoader19m_implicitDataModel',
+    )
+    from ..QtScxml import QScxmlDataModel
+    return QScxmlDataModel._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -320,6 +344,24 @@ class QScxmlStateMachineLoader(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_implicitDataModel.SET
+  def _setM_implicitDataModel(self, value: QScxmlDataModel) -> None:
+    """
+    Writes Qt's data member 'QScxmlDataModel *
+    QScxmlStateMachineLoader::m_implicitDataModel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtScxml import QScxmlDataModel
+    if not isinstance(value, (QScxmlDataModel, NoneType)):
+      raise TypeException(
+          'm_implicitDataModel', value, QScxmlDataModel, NoneType)
+    #  writes the data member QScxmlDataModel *
+    #      QScxmlStateMachineLoader::m_implicitDataModel
+    self.uglySide.call(
+        'ritual_set_24QScxmlStateMachineLoader19m_implicitDataModel',
+        self._addressOf(value),
+    )
 
   @overload(QUrl)
   def setSource(self, source: QUrl) -> None:

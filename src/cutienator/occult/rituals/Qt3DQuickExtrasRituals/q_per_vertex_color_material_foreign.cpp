@@ -20,3 +20,21 @@ void ritual_ZN30QPerVertexColorMaterialForeignD1Ev(
     QPerVertexColorMaterialForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPerVertexColorMaterialForeign::QPerVertexColorMaterialForeign()
+extern "C" Q_DECL_EXPORT
+QPerVertexColorMaterialForeign *ritual_ZN30QPerVertexColorMaterialForeignC1Ev() {
+  return new QPerVertexColorMaterialForeign();
+}
+
+//  QPerVertexColorMaterialForeign::QPerVertexColorMaterialForeign(const
+//      QPerVertexColorMaterialForeign &other)
+extern "C" Q_DECL_EXPORT
+QPerVertexColorMaterialForeign *ritual_ZN30QPerVertexColorMaterialForeignC1ERKS_(
+    const QPerVertexColorMaterialForeign *other) {
+  return new QPerVertexColorMaterialForeign(*other);
+}

@@ -26,3 +26,21 @@ void ritual_ZN3QV47Runtime12CallPropertyD1Ev(
     QV4::Runtime::CallProperty *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Runtime::CallProperty::CallProperty()
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::CallProperty *ritual_ZN3QV47Runtime12CallPropertyC1Ev() {
+  return new QV4::Runtime::CallProperty();
+}
+
+//  QV4::Runtime::CallProperty::CallProperty(const QV4::Runtime::CallProperty
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::Runtime::CallProperty *ritual_ZN3QV47Runtime12CallPropertyC1ERKS1_(
+    const QV4::Runtime::CallProperty *other) {
+  return new QV4::Runtime::CallProperty(*other);
+}

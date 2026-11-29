@@ -19,6 +19,28 @@
     ],
     "ritual_ZN13QSSGSceneDesc9Animation11KeyPositionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1Ev": ["address"],
+    "ritual_ZN13QSSGSceneDesc9Animation11KeyPositionC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation11KeyPosition5value": [
+      "address", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation11KeyPosition5value": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation11KeyPosition4time": [
+      "float", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation11KeyPosition4time": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QSSGSceneDesc9Animation11KeyPosition4flag": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_13QSSGSceneDesc9Animation11KeyPosition4flag": [
+      "nothing", "address", "unsigned short"
     ]
   }
 }

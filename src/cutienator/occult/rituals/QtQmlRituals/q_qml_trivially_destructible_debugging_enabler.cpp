@@ -22,3 +22,19 @@ void ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_debug)
+
+//  QQmlTriviallyDestructibleDebuggingEnabler::QQmlTriviallyDestructibleDebug
+//      gingEnabler(const QQmlTriviallyDestructibleDebuggingEnabler &other)
+extern "C" Q_DECL_EXPORT
+QQmlTriviallyDestructibleDebuggingEnabler *ritual_ZN12_GLOBAL__N_141QQmlTriviallyDestructibleDebuggingEnablerC1ERKS0_(
+    const QQmlTriviallyDestructibleDebuggingEnabler *other) {
+  return new QQmlTriviallyDestructibleDebuggingEnabler(*other);
+}
+
+#endif  // QT_CONFIG(qml_debug)

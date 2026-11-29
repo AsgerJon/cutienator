@@ -13,3 +13,21 @@ void ritual_ZN3QV44Moth5Instr21instr_PushWithContextD1Ev(
     QV4::Moth::Instr::instr_PushWithContext *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_PushWithContext *ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1Ev() {
+  return new QV4::Moth::Instr::instr_PushWithContext();
+}
+
+//  QV4::Moth::Instr::instr_PushWithContext::instr_PushWithContext(const
+//      QV4::Moth::Instr::instr_PushWithContext &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_PushWithContext *ritual_ZN3QV44Moth5Instr21instr_PushWithContextC1ERKS2_(
+    const QV4::Moth::Instr::instr_PushWithContext *other) {
+  return new QV4::Moth::Instr::instr_PushWithContext(*other);
+}

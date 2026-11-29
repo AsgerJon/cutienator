@@ -86,3 +86,21 @@ void ritual_ZN20QXmlStreamAttributesD1Ev(QXmlStreamAttributes *self) {
 
 #endif  // QT_CONFIG(xmlstream)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstream)
+
+//  QXmlStreamAttributes::QXmlStreamAttributes(const QXmlStreamAttributes
+//      &other)
+extern "C" Q_DECL_EXPORT
+QXmlStreamAttributes *ritual_ZN20QXmlStreamAttributesC1ERKS_(
+    const QXmlStreamAttributes *other) {
+  return new QXmlStreamAttributes(*other);
+}
+
+#endif  // QT_CONFIG(xmlstream)
+#endif  // QT_CONFIG(xmlstream)

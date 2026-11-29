@@ -144,3 +144,26 @@ void ritual_drop_QStringConverter__std_optional_QStringConverter_Encoding(
 }
 
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(Q_QDOC) && !defined(QT_BOOTSTRAPPED)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(Q_QDOC) && !defined(QT_BOOTSTRAPPED)
+
+//  reads the data member const Interface * QStringConverter::iface
+extern "C" Q_DECL_EXPORT
+const QStringConverter::Interface *ritual_get_16QStringConverter5iface(
+    QStringConverter *self) {
+  return self->iface;
+}
+
+//  writes the data member const Interface * QStringConverter::iface
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QStringConverter5iface(
+    QStringConverter *self,
+    const QStringConverter::Interface *value) {
+  self->iface = value;
+}
+
+#endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0) && !defined(Q_QDOC) && !defined(QT_BOOTSTRAPPED)

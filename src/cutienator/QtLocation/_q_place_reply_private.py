@@ -14,7 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QPlaceReply
 
 
 class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
@@ -29,8 +36,10 @@ class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPlaceReplyPrivate yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QPlaceReplyPrivate yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QPlaceReplyPrivate that
+  Python can read are attributes, 3 in all: 'isFinished', 'error',
+  'errorString'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +83,14 @@ class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceReplyPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  isFinished = Field()
+  error = Field()
+  errorString = Field()
 
   #  Virtual Variables
 
@@ -81,9 +98,68 @@ class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @isFinished.GET
+  def _getIsFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPlaceReplyPrivate::isFinished'.
+    """
+    #  reads the data member bool QPlaceReplyPrivate::isFinished
+    return self.uglySide.call('ritual_get_18QPlaceReplyPrivate10isFinished')
+
+  @error.GET
+  def _getError(self) -> QPlaceReply.Error:
+    """
+    Reads Qt's data member 'QPlaceReply::Error QPlaceReplyPrivate::error'.
+    """
+    #  reads the data member QPlaceReply::Error QPlaceReplyPrivate::error
+    return QPlaceReply.Error(self.uglySide.call(
+        'ritual_get_18QPlaceReplyPrivate5error',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceReplyPrivate::errorString'.
+    """
+    #  reads the data member QString QPlaceReplyPrivate::errorString
+    return self.uglySide.call('ritual_get_18QPlaceReplyPrivate11errorString')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @isFinished.SET
+  def _setIsFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPlaceReplyPrivate::isFinished'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isFinished', value, bool)
+    #  writes the data member bool QPlaceReplyPrivate::isFinished
+    self.uglySide.call('ritual_set_18QPlaceReplyPrivate10isFinished', value)
+
+  @error.SET
+  def _setError(self, value: QPlaceReply.Error) -> None:
+    """
+    Writes Qt's data member 'QPlaceReply::Error QPlaceReplyPrivate::error'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlaceReply.Error):
+      raise TypeException('error', value, QPlaceReply.Error)
+    #  writes the data member QPlaceReply::Error QPlaceReplyPrivate::error
+    self.uglySide.call('ritual_set_18QPlaceReplyPrivate5error', value.value)
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceReplyPrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QPlaceReplyPrivate::errorString
+    self.uglySide.call('ritual_set_18QPlaceReplyPrivate11errorString', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -93,9 +169,59 @@ class QPlaceReplyPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceReplyPrivate:
+    """
+    Gives a new QPlaceReplyPrivate made by Qt's copy constructor: a C++
+    QPlaceReplyPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceReplyPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceReplyPrivate:
+    """As '__copy__': C++ copies a QPlaceReplyPrivate whole."""
+    return QPlaceReplyPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceReplyPrivate::QPlaceReplyPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacereplyprivate.html#QPlaceReplyPrivate
+    """
+    #  QPlaceReplyPrivate::QPlaceReplyPrivate()
+    self._noteCreation(QPlaceReplyPrivate, lambda: Rituals.call(
+        'ritual_ZN18QPlaceReplyPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceReplyPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceReplyPrivate::QPlaceReplyPrivate(const QPlaceReplyPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplacereplyprivate.html#QPlaceReplyPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceReplyPrivate
+      Passed on as a value: Qt reads the C++ QPlaceReplyPrivate, which stays
+      Python's own.
+    """
+    #  QPlaceReplyPrivate::QPlaceReplyPrivate(const QPlaceReplyPrivate
+    #      &other)
+    self._noteCreation(QPlaceReplyPrivate, lambda: Rituals.call(
+        'ritual_ZN18QPlaceReplyPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

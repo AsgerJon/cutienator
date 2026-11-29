@@ -20,6 +20,10 @@
     ],
     "ritual_ZN5HPack7Encoder18setCompressStringsEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_get_5HPack7Encoder15compressStrings": ["bool", "address"],
+    "ritual_set_5HPack7Encoder15compressStrings": [
+      "nothing", "address", "bool"
     ]
   }
 }

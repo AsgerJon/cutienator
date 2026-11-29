@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuickScreenAttached(QQuickScreenInfo):
   Every function of Qt's QQuickScreenAttached that has a ritual and that
   Python can call so far, 5 names in all: 'metaObject', 'tr', 'angleBetween',
   'windowChanged', 'screenChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickScreenAttached that Python can
+  read are attributes, 2 in all: 'm_window', 'm_attachee'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,43 @@ class QQuickScreenAttached(QQuickScreenInfo):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickScreenAttached, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_window = Field()
+  m_attachee = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuickScreenAttached::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuickScreenAttached::m_window
+    address = self.uglySide.call(
+        'ritual_get_20QQuickScreenAttached8m_window',
+    )
+    from . import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_attachee.GET
+  def _getM_attachee(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickScreenAttached::m_attachee'.
+    """
+    #  reads the data member QQuickItem * QQuickScreenAttached::m_attachee
+    address = self.uglySide.call(
+        'ritual_get_20QQuickScreenAttached10m_attachee',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -183,6 +218,35 @@ class QQuickScreenAttached(QQuickScreenInfo):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuickScreenAttached::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuickScreenAttached::m_window
+    self.uglySide.call(
+        'ritual_set_20QQuickScreenAttached8m_window', self._addressOf(value),
+    )
+
+  @m_attachee.SET
+  def _setM_attachee(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickScreenAttached::m_attachee'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_attachee', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickScreenAttached::m_attachee
+    self.uglySide.call(
+        'ritual_set_20QQuickScreenAttached10m_attachee',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

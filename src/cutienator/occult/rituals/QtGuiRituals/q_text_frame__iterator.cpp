@@ -98,3 +98,84 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTextFrame8iteratorD1Ev(QTextFrame::iterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextFrame::iterator::iterator(const QTextFrame::iterator &other)
+extern "C" Q_DECL_EXPORT
+QTextFrame::iterator *ritual_ZN10QTextFrame8iteratorC1ERKS0_(
+    const QTextFrame::iterator *other) {
+  return new QTextFrame::iterator(*other);
+}
+
+//  reads the data member QTextFrame * QTextFrame::iterator::f
+extern "C" Q_DECL_EXPORT
+QTextFrame *ritual_get_10QTextFrame8iterator1f(QTextFrame::iterator *self) {
+  return self->f;
+}
+
+//  writes the data member QTextFrame * QTextFrame::iterator::f
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextFrame8iterator1f(
+    QTextFrame::iterator *self,
+    QTextFrame *value) {
+  self->f = value;
+}
+
+//  reads the data member int QTextFrame::iterator::b
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextFrame8iterator1b(QTextFrame::iterator *self) {
+  return self->b;
+}
+
+//  writes the data member int QTextFrame::iterator::b
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextFrame8iterator1b(
+    QTextFrame::iterator *self,
+    int value) {
+  self->b = value;
+}
+
+//  reads the data member int QTextFrame::iterator::e
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextFrame8iterator1e(QTextFrame::iterator *self) {
+  return self->e;
+}
+
+//  writes the data member int QTextFrame::iterator::e
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextFrame8iterator1e(
+    QTextFrame::iterator *self,
+    int value) {
+  self->e = value;
+}
+
+//  reads the data member QTextFrame * QTextFrame::iterator::cf
+extern "C" Q_DECL_EXPORT
+QTextFrame *ritual_get_10QTextFrame8iterator2cf(QTextFrame::iterator *self) {
+  return self->cf;
+}
+
+//  writes the data member QTextFrame * QTextFrame::iterator::cf
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextFrame8iterator2cf(
+    QTextFrame::iterator *self,
+    QTextFrame *value) {
+  self->cf = value;
+}
+
+//  reads the data member int QTextFrame::iterator::cb
+extern "C" Q_DECL_EXPORT
+int ritual_get_10QTextFrame8iterator2cb(QTextFrame::iterator *self) {
+  return self->cb;
+}
+
+//  writes the data member int QTextFrame::iterator::cb
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QTextFrame8iterator2cb(
+    QTextFrame::iterator *self,
+    int value) {
+  self->cb = value;
+}

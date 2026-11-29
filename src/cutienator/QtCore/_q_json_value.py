@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   'isArray', 'isObject', 'isUndefined', 'toBool', 'toInt', 'toInteger',
   'toDouble', 'toString', 'toStringView', 'toArray', 'toObject',
   '__getitem__', '__eq__', '__ne__', '__rlshift__'. It can be made from
-  Python, in 10 ways; see '__init__'.
+  Python, in 10 ways; see '__init__'. The data members of Qt's QJsonValue
+  that Python can read are attributes, 1 in all: 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -210,12 +214,30 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QJsonValue, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  value = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.GET
+  def _getValue(self) -> QCborValue:
+    """
+    Reads Qt's data member 'QCborValue QJsonValue::value' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QJsonValue. It keeps this object alive while it is held.
+    """
+    #  reads the data member QCborValue QJsonValue::value
+    address = self.uglySide.call('ritual_get_10QJsonValue5value')
+    from . import QCborValue
+    return QCborValue._cuteInside(address, self)
 
   def toVariant(self) -> QVariant:
     """
@@ -590,6 +612,18 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.SET
+  def _setValue(self, value: QCborValue) -> None:
+    """
+    Writes Qt's data member 'QCborValue QJsonValue::value'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QCborValue
+    if not isinstance(value, QCborValue):
+      raise TypeException('value', value, QCborValue)
+    #  writes the data member QCborValue QJsonValue::value
+    self.uglySide.call('ritual_set_10QJsonValue5value', self._valueOf(value))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,6 +631,17 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QJsonValue:
+    """
+    Gives a new QJsonValue made by Qt's copy constructor: a C++ QJsonValue of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QJsonValue(self)
+
+  def __deepcopy__(self, memo: dict) -> QJsonValue:
+    """As '__copy__': C++ copies a QJsonValue whole."""
+    return QJsonValue(self)
 
   @overload(str)
   def __getitem__(self, key: str) -> QJsonValue:

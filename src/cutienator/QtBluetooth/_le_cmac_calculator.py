@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +38,10 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's LeCmacCalculator yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's LeCmacCalculator yet. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's LeCmacCalculator that Python
+  can read are attributes, 1 in all: 'm_baseSocket'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +52,7 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 5 functions Qt declares: 4 Qt's library has no name for it, and
+  4 of the 6 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -60,8 +68,8 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
   - A function giving a LeCmacCalculator back gives a copy the ritual made
     for Python, in a new cute LeCmacCalculator.
   - Each name of Qt's LeCmacCalculator that has no cute function yet,
-    '__init__', 'calculateMac', 'createFullMessage', 'verify', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'calculateMac', 'createFullMessage', 'verify', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,6 +94,12 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LeCmacCalculator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_baseSocket = Field()
 
   #  Virtual Variables
 
@@ -93,9 +107,28 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_baseSocket.GET
+  def _getM_baseSocket(self) -> int:
+    """
+    Reads Qt's data member 'int LeCmacCalculator::m_baseSocket'.
+    """
+    #  reads the data member int LeCmacCalculator::m_baseSocket
+    return self.uglySide.call('ritual_get_16LeCmacCalculator12m_baseSocket')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_baseSocket.SET
+  def _setM_baseSocket(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int LeCmacCalculator::m_baseSocket'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_baseSocket', value, int)
+    #  writes the data member int LeCmacCalculator::m_baseSocket
+    self.uglySide.call('ritual_set_16LeCmacCalculator12m_baseSocket', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,22 +138,42 @@ class LeCmacCalculator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> LeCmacCalculator:
+    """
+    Gives a new LeCmacCalculator made by Qt's copy constructor: a C++
+    LeCmacCalculator of its own, which Python owns, holding what this one
+    holds.
+    """
+    return LeCmacCalculator(self)
+
+  def __deepcopy__(self, memo: dict) -> LeCmacCalculator:
+    """As '__copy__': C++ copies a LeCmacCalculator whole."""
+    return LeCmacCalculator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: LeCmacCalculator) -> None:
     """
-    Qt's 'LeCmacCalculator::LeCmacCalculator()': Qt's library has no name for
-    it, and its code in Qt's source does not compile apart from its file: use
-    of undeclared identifier 'QT_BT_BLUEZ'.
+    Notes what was given, for Qt's 'LeCmacCalculator::LeCmacCalculator(const
+    LeCmacCalculator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/lecmaccalculator.html#LeCmacCalculator
+
+    Parameters
+    ----------
+
+    other : LeCmacCalculator
+      Passed on as a value: Qt reads the C++ LeCmacCalculator, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'LeCmacCalculator.__init__' has no cute function yet. Qt's "
-        "'LeCmacCalculator::LeCmacCalculator()': Qt's library has no name "
-        "for it, and its code in Qt's source does not compile apart from "
-        "its file: use of undeclared identifier 'QT_BT_BLUEZ'.")
+    #  LeCmacCalculator::LeCmacCalculator(const LeCmacCalculator &other)
+    self._noteCreation(LeCmacCalculator, lambda: Rituals.call(
+        'ritual_ZN16LeCmacCalculatorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

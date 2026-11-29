@@ -5,6 +5,44 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN12QVkSwapChain14ImageResourcesD1Ev": ["nothing", "address"]
+    "ritual_ZN12QVkSwapChain14ImageResourcesD1Ev": ["nothing", "address"],
+    "ritual_ZN12QVkSwapChain14ImageResourcesC1Ev": ["address"],
+    "ritual_ZN12QVkSwapChain14ImageResourcesC1ERKS0_": ["address", "address"],
+    "ritual_get_12QVkSwapChain14ImageResources5image": ["address", "address"],
+    "ritual_set_12QVkSwapChain14ImageResources5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14ImageResources9imageView": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14ImageResources9imageView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14ImageResources2fb": ["address", "address"],
+    "ritual_set_12QVkSwapChain14ImageResources2fb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14ImageResources9msaaImage": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14ImageResources9msaaImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14ImageResources13msaaImageView": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14ImageResources13msaaImageView": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14ImageResources7drawSem": [
+      "address", "address"
+    ],
+    "ritual_set_12QVkSwapChain14ImageResources7drawSem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QVkSwapChain14ImageResources7lastUse": ["int", "address"],
+    "ritual_set_12QVkSwapChain14ImageResources7lastUse": [
+      "nothing", "address", "int"
+    ]
   }
 }

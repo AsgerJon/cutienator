@@ -5,6 +5,16 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9Qt3DInput22QAbstractAxisInputDataD1Ev": ["nothing", "address"]
+    "ritual_ZN9Qt3DInput22QAbstractAxisInputDataD1Ev": ["nothing", "address"],
+    "ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1Ev": ["address"],
+    "ritual_ZN9Qt3DInput22QAbstractAxisInputDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_9Qt3DInput22QAbstractAxisInputData14sourceDeviceId": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput22QAbstractAxisInputData14sourceDeviceId": [
+      "nothing", "address", "address"
+    ]
   }
 }

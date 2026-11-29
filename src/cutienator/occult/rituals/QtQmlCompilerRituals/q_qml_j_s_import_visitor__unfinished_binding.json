@@ -7,6 +7,29 @@
   "sigils": {
     "ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1Ev": ["address"],
+    "ritual_ZN19QQmlJSImportVisitor17UnfinishedBindingC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QQmlJSImportVisitor17UnfinishedBinding9specifier": [
+      "int", "address"
+    ],
+    "ritual_set_19QQmlJSImportVisitor17UnfinishedBinding9specifier": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQmlJSImportVisitor__UnfinishedBinding": ["address"],
+    "ritual_list_add_QQmlJSImportVisitor__UnfinishedBinding": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlJSImportVisitor__UnfinishedBinding": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlJSImportVisitor__UnfinishedBinding": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlJSImportVisitor__UnfinishedBinding": [
+      "nothing", "address"
     ]
   }
 }

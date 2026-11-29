@@ -18,3 +18,25 @@ void ritual_ZN3q236detail14swap_adl_tests3tagD1Ev(
 }
 
 #endif  // !(defined(_MSC_VER) && _MSC_VER <= 1900)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(defined(_MSC_VER) && _MSC_VER <= 1900)
+
+//  q23::detail::swap_adl_tests::tag::tag()
+extern "C" Q_DECL_EXPORT
+q23::detail::swap_adl_tests::tag *ritual_ZN3q236detail14swap_adl_tests3tagC1Ev() {
+  return new q23::detail::swap_adl_tests::tag();
+}
+
+//  q23::detail::swap_adl_tests::tag::tag(const
+//      q23::detail::swap_adl_tests::tag &other)
+extern "C" Q_DECL_EXPORT
+q23::detail::swap_adl_tests::tag *ritual_ZN3q236detail14swap_adl_tests3tagC1ERKS2_(
+    const q23::detail::swap_adl_tests::tag *other) {
+  return new q23::detail::swap_adl_tests::tag(*other);
+}
+
+#endif  // !(defined(_MSC_VER) && _MSC_VER <= 1900)

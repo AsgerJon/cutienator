@@ -27,6 +27,7 @@
     "ritual_ZNK3QV412CompiledData8Location6columnEv": [
       "unsigned int", "address"
     ],
-    "ritual_ZN3QV412CompiledData8LocationD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV412CompiledData8LocationD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV412CompiledData8LocationC1ERKS1_": ["address", "address"]
   }
 }

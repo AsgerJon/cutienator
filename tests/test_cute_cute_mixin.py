@@ -764,6 +764,26 @@ class TestCuteCuteMixin(BaseTest):
     anew = _Base._cuteAt(other)
     self.assertEqual(anew.uglySide.getAddress(), other)
 
+  def test_a_new_object_inside_another(self) -> None:
+    """An object standing for a member of another, read in place: of
+    the class it is called on, owning nothing, keeping the other alive,
+    and not found by its address, which may be that of the other."""
+    holder = self._made(_Value)
+    at = holder.uglySide.getAddress()
+    inner = _Base._cuteInside(at, holder)
+    self.assertIs(type(inner), _Base)
+    self.assertEqual(inner.uglySide.getAddress(), at)
+    self.assertIs(inner.uglySide.isOwned(), False)
+    self.assertIs(inner.__held_inside__, holder)
+    self.assertIs(Ugly.at(at).getCuteSide(), holder)
+    watching = weakref.ref(holder)
+    del holder
+    gc.collect()
+    self.assertIsNotNone(watching())
+    del inner
+    gc.collect()
+    self.assertIsNone(watching())
+
   def test_a_new_object_owning_a_copy(self) -> None:
     """A value class owns the copy, removed by its delete ritual;
     another class is refused."""

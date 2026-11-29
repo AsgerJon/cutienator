@@ -9,9 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -44,9 +48,10 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlPrivate::SingletonInstanceFunctor that has a
-  ritual and that Python can call so far, 1 name in all: '__call__'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  ritual and that Python can call so far, 1 name in all: '__call__'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQmlPrivate::SingletonInstanceFunctor that Python can read are attributes,
+  1 in all: 'm_engine'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +98,13 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlPrivate::SingletonInstanceFunctor, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_engine = Field()
 
   #  Virtual Variables
 
@@ -100,9 +112,40 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QQmlEngine]:
+    """
+    Reads Qt's data member 'QQmlEngine *
+    QQmlPrivate::SingletonInstanceFunctor::m_engine'.
+    """
+    #  reads the data member QQmlEngine *
+    #      QQmlPrivate::SingletonInstanceFunctor::m_engine
+    address = self.uglySide.call(
+        'ritual_get_11QQmlPrivate24SingletonInstanceFunctor8m_engine',
+    )
+    from . import QQmlEngine
+    return QQmlEngine._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QQmlEngine) -> None:
+    """
+    Writes Qt's data member 'QQmlEngine *
+    QQmlPrivate::SingletonInstanceFunctor::m_engine'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QQmlEngine
+    if not isinstance(value, (QQmlEngine, NoneType)):
+      raise TypeException('m_engine', value, QQmlEngine, NoneType)
+    #  writes the data member QQmlEngine *
+    #      QQmlPrivate::SingletonInstanceFunctor::m_engine
+    self.uglySide.call(
+        'ritual_set_11QQmlPrivate24SingletonInstanceFunctor8m_engine',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +154,18 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> SingletonInstanceFunctor:
+    """
+    Gives a new QQmlPrivate::SingletonInstanceFunctor made by Qt's copy
+    constructor: a C++ QQmlPrivate::SingletonInstanceFunctor of its own,
+    which Python owns, holding what this one holds.
+    """
+    return SingletonInstanceFunctor(self)
+
+  def __deepcopy__(self, memo: dict) -> SingletonInstanceFunctor:
+    """As '__copy__': C++ copies a QQmlPrivate::SingletonInstanceFunctor whole."""
+    return SingletonInstanceFunctor(self)
 
   @overload(QQmlEngine, QJSEngine)
   @overload(QQmlEngine, NoneType)
@@ -160,6 +215,46 @@ class SingletonInstanceFunctor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-singletoninstancefunctor.html
+    """
+    #  QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor()
+    self._noteCreation(SingletonInstanceFunctor, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SingletonInstanceFunctor) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor(const
+    QQmlPrivate::SingletonInstanceFunctor &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprivate-singletoninstancefunctor.html
+
+    Parameters
+    ----------
+
+    other : SingletonInstanceFunctor
+      Passed on as a value: Qt reads the C++
+      QQmlPrivate::SingletonInstanceFunctor, which stays Python's own.
+    """
+    #  QQmlPrivate::SingletonInstanceFunctor::SingletonInstanceFunctor(const
+    #      QQmlPrivate::SingletonInstanceFunctor &other)
+    self._noteCreation(SingletonInstanceFunctor, lambda: Rituals.call(
+        'ritual_ZN11QQmlPrivate24SingletonInstanceFunctorC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

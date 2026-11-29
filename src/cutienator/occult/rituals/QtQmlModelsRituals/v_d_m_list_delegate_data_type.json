@@ -87,6 +87,20 @@
     ],
     "ritual_ZN23VDMListDelegateDataType8setValueIPKcEEvP8QVariantRKT_RKS3_": [
       "nothing", "address", "chars", "address"
+    ],
+    "ritual_get_23VDMListDelegateDataType5model": ["address", "address"],
+    "ritual_set_23VDMListDelegateDataType5model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23VDMListDelegateDataType14propertyOffset": [
+      "int", "address"
+    ],
+    "ritual_set_23VDMListDelegateDataType14propertyOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23VDMListDelegateDataType12signalOffset": ["int", "address"],
+    "ritual_set_23VDMListDelegateDataType12signalOffset": [
+      "nothing", "address", "int"
     ]
   }
 }

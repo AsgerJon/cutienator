@@ -26,6 +26,8 @@
     "ritual_ZN28QQmlPropertyCacheCreatorBaseD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlPropertyCacheCreatorBase__std_optional_QMetaType": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN28QQmlPropertyCacheCreatorBaseC1Ev": ["address"],
+    "ritual_ZN28QQmlPropertyCacheCreatorBaseC1ERKS_": ["address", "address"]
   }
 }

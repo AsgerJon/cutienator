@@ -14,18 +14,22 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObjectPrivate
+from ..QtCore import Qt, QList, QMap, QObjectPrivate
+from . import QGraphicsScene
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QEvent, QPoint, QPointF, QRectF
   from ..QtGui import QFont, QPalette, QTouchEvent
-  from . import QGraphicsItem, QGraphicsScene, QGraphicsSceneDragDropEvent
+  from . import QGraphicsItem, QGraphicsSceneDragDropEvent
   from . import QGraphicsSceneMouseEvent, QGraphicsView, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -34,7 +38,6 @@ else:
   QEvent = WAIT['QEvent']
   QFont = WAIT['QFont']
   QGraphicsItem = WAIT['QGraphicsItem']
-  QGraphicsScene = WAIT['QGraphicsScene']
   QGraphicsSceneDragDropEvent = WAIT['QGraphicsSceneDragDropEvent']
   QGraphicsSceneMouseEvent = WAIT['QGraphicsSceneMouseEvent']
   QGraphicsView = WAIT['QGraphicsView']
@@ -76,7 +79,27 @@ class QGraphicsScenePrivate(QObjectPrivate):
   'updateFont', 'setPalette_helper', 'resolvePalette', 'updatePalette',
   'updateTouchPointsForItem', 'findClosestTouchPointId',
   'enableTouchEventsOnViews', 'updateInputMethodSensitivityInViews'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsScenePrivate that Python can read are attributes, 62 in all:
+  'changedSignalIndex', 'processDirtyItemsIndex', 'polishItemsIndex',
+  'indexMethod', 'index', 'lastItemCount', 'sceneRect', 'hasSceneRect',
+  'dirtyGrowingItemsBoundingRect', 'updateAll', 'calledEmitUpdated',
+  'processDirtyItemsEmitted', 'needSortTopLevelItems',
+  'holesInTopLevelSiblingIndex', 'topLevelSequentialOrdering',
+  'scenePosDescendantsUpdatePending', 'stickyFocus', 'hasFocus',
+  'lastMouseGrabberItemHasImplicitMouseGrab', 'allItemsIgnoreHoverEvents',
+  'allItemsUseDefaultCursor', 'painterStateProtection', 'sortCacheEnabled',
+  'allItemsIgnoreTouchEvents', 'focusOnTouch', 'padding',
+  'minimumRenderSize', 'growingItemsBoundingRect', 'selectionArea',
+  'selectionChanging', 'unpolishedItems', 'topLevelItems', 'backgroundBrush',
+  'foregroundBrush', 'rectAdjust', 'focusItem', 'lastFocusItem',
+  'passiveFocusItem', 'tabFocusFirst', 'activePanel', 'lastActivePanel',
+  'activationRefCount', 'childExplicitActivation', 'popupWidgets',
+  'lastMouseGrabberItem', 'mouseGrabberItems', 'keyboardGrabberItems',
+  'dragDropItem', 'enterWidget', 'lastDropAction', 'cachedItemsUnderMouse',
+  'hoverItems', 'lastSceneMousePos', 'views', 'style', 'font', 'palette',
+  'styleOptionTmp', 'sceneCurrentTouchPoints', 'itemForTouchPointId',
+  'cachedTargetItems', 'modalPanels'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -149,9 +172,8 @@ class QGraphicsScenePrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QGraphicsScenePrivate::UpdatedRectsCmp that has a
-    ritual and that Python can call so far, 1 name in all: '__call__'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    ritual and that Python can call so far, 1 name in all: '__call__'. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -225,6 +247,18 @@ class QGraphicsScenePrivate(QObjectPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> UpdatedRectsCmp:
+      """
+      Gives a new QGraphicsScenePrivate::UpdatedRectsCmp made by Qt's copy
+      constructor: a C++ QGraphicsScenePrivate::UpdatedRectsCmp of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QGraphicsScenePrivate.UpdatedRectsCmp(self)
+
+    def __deepcopy__(self, memo: dict) -> UpdatedRectsCmp:
+      """As '__copy__': C++ copies a QGraphicsScenePrivate::UpdatedRectsCmp whole."""
+      return QGraphicsScenePrivate.UpdatedRectsCmp(self)
+
     @overload(QRectF, QRectF)
     def __call__(self, a: QRectF, b: QRectF) -> bool:
       """
@@ -257,6 +291,48 @@ class QGraphicsScenePrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicssceneprivate-updatedrectscmp.html
+      """
+      #  QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp()
+      self._noteCreation(
+          QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.call(
+              'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QGraphicsScenePrivate.UpdatedRectsCmp) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp(const
+      QGraphicsScenePrivate::UpdatedRectsCmp &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgraphicssceneprivate-updatedrectscmp.html
+
+      Parameters
+      ----------
+
+      other : QGraphicsScenePrivate.UpdatedRectsCmp
+        Passed on as a value: Qt reads the C++
+        QGraphicsScenePrivate::UpdatedRectsCmp, which stays Python's own.
+      """
+      #  QGraphicsScenePrivate::UpdatedRectsCmp::UpdatedRectsCmp(const
+      #      QGraphicsScenePrivate::UpdatedRectsCmp &other)
+      self._noteCreation(
+          QGraphicsScenePrivate.UpdatedRectsCmp, lambda: Rituals.call(
+              'ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,12 +439,879 @@ class QGraphicsScenePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsScenePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  changedSignalIndex = Field()
+  processDirtyItemsIndex = Field()
+  polishItemsIndex = Field()
+  indexMethod = Field()
+  index = Field()
+  lastItemCount = Field()
+  sceneRect = Field()
+  hasSceneRect = Field()
+  dirtyGrowingItemsBoundingRect = Field()
+  updateAll = Field()
+  calledEmitUpdated = Field()
+  processDirtyItemsEmitted = Field()
+  needSortTopLevelItems = Field()
+  holesInTopLevelSiblingIndex = Field()
+  topLevelSequentialOrdering = Field()
+  scenePosDescendantsUpdatePending = Field()
+  stickyFocus = Field()
+  hasFocus = Field()
+  lastMouseGrabberItemHasImplicitMouseGrab = Field()
+  allItemsIgnoreHoverEvents = Field()
+  allItemsUseDefaultCursor = Field()
+  painterStateProtection = Field()
+  sortCacheEnabled = Field()
+  allItemsIgnoreTouchEvents = Field()
+  focusOnTouch = Field()
+  padding = Field()
+  minimumRenderSize = Field()
+  growingItemsBoundingRect = Field()
+  selectionArea = Field()
+  selectionChanging = Field()
+  unpolishedItems = Field()
+  topLevelItems = Field()
+  backgroundBrush = Field()
+  foregroundBrush = Field()
+  rectAdjust = Field()
+  focusItem = Field()
+  lastFocusItem = Field()
+  passiveFocusItem = Field()
+  tabFocusFirst = Field()
+  activePanel = Field()
+  lastActivePanel = Field()
+  activationRefCount = Field()
+  childExplicitActivation = Field()
+  popupWidgets = Field()
+  lastMouseGrabberItem = Field()
+  mouseGrabberItems = Field()
+  keyboardGrabberItems = Field()
+  dragDropItem = Field()
+  enterWidget = Field()
+  lastDropAction = Field()
+  cachedItemsUnderMouse = Field()
+  hoverItems = Field()
+  lastSceneMousePos = Field()
+  views = Field()
+  style = Field()
+  font = Field()
+  palette = Field()
+  styleOptionTmp = Field()
+  sceneCurrentTouchPoints = Field()
+  itemForTouchPointId = Field()
+  cachedTargetItems = Field()
+  modalPanels = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changedSignalIndex.GET
+  def _getChangedSignalIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphicsScenePrivate::changedSignalIndex'.
+    """
+    #  reads the data member int QGraphicsScenePrivate::changedSignalIndex
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate18changedSignalIndex',
+    )
+
+  @processDirtyItemsIndex.GET
+  def _getProcessDirtyItemsIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGraphicsScenePrivate::processDirtyItemsIndex'.
+    """
+    #  reads the data member int
+    #      QGraphicsScenePrivate::processDirtyItemsIndex
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate22processDirtyItemsIndex',
+    )
+
+  @polishItemsIndex.GET
+  def _getPolishItemsIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphicsScenePrivate::polishItemsIndex'.
+    """
+    #  reads the data member int QGraphicsScenePrivate::polishItemsIndex
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate16polishItemsIndex',
+    )
+
+  @indexMethod.GET
+  def _getIndexMethod(self) -> QGraphicsScene.ItemIndexMethod:
+    """
+    Reads Qt's data member 'QGraphicsScene::ItemIndexMethod
+    QGraphicsScenePrivate::indexMethod'.
+    """
+    #  reads the data member QGraphicsScene::ItemIndexMethod
+    #      QGraphicsScenePrivate::indexMethod
+    return QGraphicsScene.ItemIndexMethod(self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate11indexMethod',
+    ))
+
+  @index.GET
+  def _getIndex(self) -> Optional[QGraphicsSceneIndex]:
+    """
+    Reads Qt's data member 'QGraphicsSceneIndex *
+    QGraphicsScenePrivate::index'.
+    """
+    #  reads the data member QGraphicsSceneIndex *
+    #      QGraphicsScenePrivate::index
+    address = self.uglySide.call('ritual_get_21QGraphicsScenePrivate5index')
+    from . import QGraphicsSceneIndex
+    return QGraphicsSceneIndex._cuteAt(address)
+
+  @lastItemCount.GET
+  def _getLastItemCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphicsScenePrivate::lastItemCount'.
+    """
+    #  reads the data member int QGraphicsScenePrivate::lastItemCount
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13lastItemCount',
+    )
+
+  @sceneRect.GET
+  def _getSceneRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGraphicsScenePrivate::sceneRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsScenePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QGraphicsScenePrivate::sceneRect
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate9sceneRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @hasSceneRect.GET
+  def _getHasSceneRect(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::hasSceneRect'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::hasSceneRect
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate12hasSceneRect',
+    )
+
+  @dirtyGrowingItemsBoundingRect.GET
+  def _getDirtyGrowingItemsBoundingRect(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::dirtyGrowingItemsBoundingRect'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::dirtyGrowingItemsBoundingRect
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate29dirtyGrowingItemsBoundingRect',
+    )
+
+  @updateAll.GET
+  def _getUpdateAll(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::updateAll'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::updateAll
+    return self.uglySide.call('ritual_get_21QGraphicsScenePrivate9updateAll')
+
+  @calledEmitUpdated.GET
+  def _getCalledEmitUpdated(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::calledEmitUpdated'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::calledEmitUpdated
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17calledEmitUpdated',
+    )
+
+  @processDirtyItemsEmitted.GET
+  def _getProcessDirtyItemsEmitted(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::processDirtyItemsEmitted'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::processDirtyItemsEmitted
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate24processDirtyItemsEmitted',
+    )
+
+  @needSortTopLevelItems.GET
+  def _getNeedSortTopLevelItems(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::needSortTopLevelItems'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::needSortTopLevelItems
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate21needSortTopLevelItems',
+    )
+
+  @holesInTopLevelSiblingIndex.GET
+  def _getHolesInTopLevelSiblingIndex(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::holesInTopLevelSiblingIndex'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::holesInTopLevelSiblingIndex
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate27holesInTopLevelSiblingIndex',
+    )
+
+  @topLevelSequentialOrdering.GET
+  def _getTopLevelSequentialOrdering(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::topLevelSequentialOrdering'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::topLevelSequentialOrdering
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate26topLevelSequentialOrdering',
+    )
+
+  @scenePosDescendantsUpdatePending.GET
+  def _getScenePosDescendantsUpdatePending(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::scenePosDescendantsUpdatePending'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::scenePosDescendantsUpdatePending
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate32scenePosDescendantsUpdatePendi'
+        'ng',
+    )
+
+  @stickyFocus.GET
+  def _getStickyFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::stickyFocus'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::stickyFocus
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate11stickyFocus',
+    )
+
+  @hasFocus.GET
+  def _getHasFocus(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::hasFocus'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::hasFocus
+    return self.uglySide.call('ritual_get_21QGraphicsScenePrivate8hasFocus')
+
+  @lastMouseGrabberItemHasImplicitMouseGrab.GET
+  def _getLastMouseGrabberItemHasImplicitMouseGrab(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::lastMouseGrabberItemHasImplicitMouseGrab'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::lastMouseGrabberItemHasImplicitMouseGrab
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate40lastMouseGrabberItemHasImplici'
+        'tMouseGrab',
+    )
+
+  @allItemsIgnoreHoverEvents.GET
+  def _getAllItemsIgnoreHoverEvents(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::allItemsIgnoreHoverEvents'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::allItemsIgnoreHoverEvents
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate25allItemsIgnoreHoverEvents',
+    )
+
+  @allItemsUseDefaultCursor.GET
+  def _getAllItemsUseDefaultCursor(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::allItemsUseDefaultCursor'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::allItemsUseDefaultCursor
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate24allItemsUseDefaultCursor',
+    )
+
+  @painterStateProtection.GET
+  def _getPainterStateProtection(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::painterStateProtection'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::painterStateProtection
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate22painterStateProtection',
+    )
+
+  @sortCacheEnabled.GET
+  def _getSortCacheEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::sortCacheEnabled'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::sortCacheEnabled
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate16sortCacheEnabled',
+    )
+
+  @allItemsIgnoreTouchEvents.GET
+  def _getAllItemsIgnoreTouchEvents(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QGraphicsScenePrivate::allItemsIgnoreTouchEvents'.
+    """
+    #  reads the data member quint32
+    #      QGraphicsScenePrivate::allItemsIgnoreTouchEvents
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate25allItemsIgnoreTouchEvents',
+    )
+
+  @focusOnTouch.GET
+  def _getFocusOnTouch(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::focusOnTouch'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::focusOnTouch
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate12focusOnTouch',
+    )
+
+  @padding.GET
+  def _getPadding(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::padding'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::padding
+    return self.uglySide.call('ritual_get_21QGraphicsScenePrivate7padding')
+
+  @minimumRenderSize.GET
+  def _getMinimumRenderSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QGraphicsScenePrivate::minimumRenderSize'.
+    """
+    #  reads the data member qreal QGraphicsScenePrivate::minimumRenderSize
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17minimumRenderSize',
+    )
+
+  @growingItemsBoundingRect.GET
+  def _getGrowingItemsBoundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QGraphicsScenePrivate::growingItemsBoundingRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF
+    #      QGraphicsScenePrivate::growingItemsBoundingRect
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate24growingItemsBoundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @selectionArea.GET
+  def _getSelectionArea(self) -> QPainterPath:
+    """
+    Reads Qt's data member 'QPainterPath
+    QGraphicsScenePrivate::selectionArea' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPainterPath
+    #      QGraphicsScenePrivate::selectionArea
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13selectionArea',
+    )
+    from ..QtGui import QPainterPath
+    return QPainterPath._cuteInside(address, self)
+
+  @selectionChanging.GET
+  def _getSelectionChanging(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphicsScenePrivate::selectionChanging'.
+    """
+    #  reads the data member int QGraphicsScenePrivate::selectionChanging
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17selectionChanging',
+    )
+
+  @unpolishedItems.GET
+  def _getUnpolishedItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::unpolishedItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::unpolishedItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate15unpolishedItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @topLevelItems.GET
+  def _getTopLevelItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::topLevelItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::topLevelItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13topLevelItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @backgroundBrush.GET
+  def _getBackgroundBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QGraphicsScenePrivate::backgroundBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsScenePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QGraphicsScenePrivate::backgroundBrush
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate15backgroundBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @foregroundBrush.GET
+  def _getForegroundBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QGraphicsScenePrivate::foregroundBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsScenePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QGraphicsScenePrivate::foregroundBrush
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate15foregroundBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @rectAdjust.GET
+  def _getRectAdjust(self) -> int:
+    """
+    Reads Qt's data member 'quint32 QGraphicsScenePrivate::rectAdjust'.
+    """
+    #  reads the data member quint32 QGraphicsScenePrivate::rectAdjust
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate10rectAdjust',
+    )
+
+  @focusItem.GET
+  def _getFocusItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::focusItem'.
+    """
+    #  reads the data member QGraphicsItem * QGraphicsScenePrivate::focusItem
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate9focusItem',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @lastFocusItem.GET
+  def _getLastFocusItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::lastFocusItem'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::lastFocusItem
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13lastFocusItem',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @passiveFocusItem.GET
+  def _getPassiveFocusItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::passiveFocusItem'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::passiveFocusItem
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate16passiveFocusItem',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @tabFocusFirst.GET
+  def _getTabFocusFirst(self) -> Optional[QGraphicsWidget]:
+    """
+    Reads Qt's data member 'QGraphicsWidget *
+    QGraphicsScenePrivate::tabFocusFirst'.
+    """
+    #  reads the data member QGraphicsWidget *
+    #      QGraphicsScenePrivate::tabFocusFirst
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate13tabFocusFirst',
+    )
+    from . import QGraphicsWidget
+    return QGraphicsWidget._cuteAt(address)
+
+  @activePanel.GET
+  def _getActivePanel(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::activePanel'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::activePanel
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate11activePanel',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @lastActivePanel.GET
+  def _getLastActivePanel(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::lastActivePanel'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::lastActivePanel
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate15lastActivePanel',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @activationRefCount.GET
+  def _getActivationRefCount(self) -> int:
+    """
+    Reads Qt's data member 'int QGraphicsScenePrivate::activationRefCount'.
+    """
+    #  reads the data member int QGraphicsScenePrivate::activationRefCount
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate18activationRefCount',
+    )
+
+  @childExplicitActivation.GET
+  def _getChildExplicitActivation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGraphicsScenePrivate::childExplicitActivation'.
+    """
+    #  reads the data member int
+    #      QGraphicsScenePrivate::childExplicitActivation
+    return self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate23childExplicitActivation',
+    )
+
+  @popupWidgets.GET
+  def _getPopupWidgets(self) -> QList[QGraphicsWidget]:
+    """
+    Reads Qt's data member 'QList<QGraphicsWidget *>
+    QGraphicsScenePrivate::popupWidgets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsWidget *>
+    #      QGraphicsScenePrivate::popupWidgets
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate12popupWidgets',
+    )
+    from . import QGraphicsWidget
+    return QList[QGraphicsWidget]._cuteInside(address, self)
+
+  @lastMouseGrabberItem.GET
+  def _getLastMouseGrabberItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::lastMouseGrabberItem'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::lastMouseGrabberItem
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate20lastMouseGrabberItem',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @mouseGrabberItems.GET
+  def _getMouseGrabberItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::mouseGrabberItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::mouseGrabberItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17mouseGrabberItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @keyboardGrabberItems.GET
+  def _getKeyboardGrabberItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::keyboardGrabberItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::keyboardGrabberItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate20keyboardGrabberItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @dragDropItem.GET
+  def _getDragDropItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::dragDropItem'.
+    """
+    #  reads the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::dragDropItem
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate12dragDropItem',
+    )
+    from . import QGraphicsItem
+    return QGraphicsItem._cuteAt(address)
+
+  @enterWidget.GET
+  def _getEnterWidget(self) -> Optional[QGraphicsWidget]:
+    """
+    Reads Qt's data member 'QGraphicsWidget *
+    QGraphicsScenePrivate::enterWidget'.
+    """
+    #  reads the data member QGraphicsWidget *
+    #      QGraphicsScenePrivate::enterWidget
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate11enterWidget',
+    )
+    from . import QGraphicsWidget
+    return QGraphicsWidget._cuteAt(address)
+
+  @lastDropAction.GET
+  def _getLastDropAction(self) -> Qt.DropAction:
+    """
+    Reads Qt's data member 'Qt::DropAction
+    QGraphicsScenePrivate::lastDropAction'.
+    """
+    #  reads the data member Qt::DropAction
+    #      QGraphicsScenePrivate::lastDropAction
+    return Qt.DropAction(self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate14lastDropAction',
+    ))
+
+  @cachedItemsUnderMouse.GET
+  def _getCachedItemsUnderMouse(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::cachedItemsUnderMouse' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::cachedItemsUnderMouse
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate21cachedItemsUnderMouse',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @hoverItems.GET
+  def _getHoverItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::hoverItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::hoverItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate10hoverItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @lastSceneMousePos.GET
+  def _getLastSceneMousePos(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QGraphicsScenePrivate::lastSceneMousePos'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsScenePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QGraphicsScenePrivate::lastSceneMousePos
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17lastSceneMousePos',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @views.GET
+  def _getViews(self) -> QList[QGraphicsView]:
+    """
+    Reads Qt's data member 'QList<QGraphicsView *>
+    QGraphicsScenePrivate::views' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsView *>
+    #      QGraphicsScenePrivate::views
+    address = self.uglySide.call('ritual_get_21QGraphicsScenePrivate5views')
+    from . import QGraphicsView
+    return QList[QGraphicsView]._cuteInside(address, self)
+
+  @style.GET
+  def _getStyle(self) -> Optional[QStyle]:
+    """
+    Reads Qt's data member 'QStyle * QGraphicsScenePrivate::style'.
+    """
+    #  reads the data member QStyle * QGraphicsScenePrivate::style
+    address = self.uglySide.call('ritual_get_21QGraphicsScenePrivate5style')
+    from . import QStyle
+    return QStyle._cuteAt(address)
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QGraphicsScenePrivate::font' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphicsScenePrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QFont QGraphicsScenePrivate::font
+    address = self.uglySide.call('ritual_get_21QGraphicsScenePrivate4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @palette.GET
+  def _getPalette(self) -> QPalette:
+    """
+    Reads Qt's data member 'QPalette QGraphicsScenePrivate::palette' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGraphicsScenePrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPalette QGraphicsScenePrivate::palette
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate7palette',
+    )
+    from ..QtGui import QPalette
+    return QPalette._cuteInside(address, self)
+
+  @styleOptionTmp.GET
+  def _getStyleOptionTmp(self) -> QStyleOptionGraphicsItem:
+    """
+    Reads Qt's data member 'QStyleOptionGraphicsItem
+    QGraphicsScenePrivate::styleOptionTmp' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStyleOptionGraphicsItem
+    #      QGraphicsScenePrivate::styleOptionTmp
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate14styleOptionTmp',
+    )
+    from . import QStyleOptionGraphicsItem
+    return QStyleOptionGraphicsItem._cuteInside(address, self)
+
+  @sceneCurrentTouchPoints.GET
+  def _getSceneCurrentTouchPoints(self) -> QMap[int, QEventPoint]:
+    """
+    Reads Qt's data member 'QMap<int, QEventPoint>
+    QGraphicsScenePrivate::sceneCurrentTouchPoints' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QEventPoint>
+    #      QGraphicsScenePrivate::sceneCurrentTouchPoints
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate23sceneCurrentTouchPoints',
+    )
+    from ..QtGui import QEventPoint
+    return QMap[int, QEventPoint]._cuteInside(address, self)
+
+  @itemForTouchPointId.GET
+  def _getItemForTouchPointId(self) -> QMap[int, QGraphicsItem]:
+    """
+    Reads Qt's data member 'QMap<int, QGraphicsItem *>
+    QGraphicsScenePrivate::itemForTouchPointId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMap<int, QGraphicsItem *>
+    #      QGraphicsScenePrivate::itemForTouchPointId
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate19itemForTouchPointId',
+    )
+    from . import QGraphicsItem
+    return QMap[int, QGraphicsItem]._cuteInside(address, self)
+
+  @cachedTargetItems.GET
+  def _getCachedTargetItems(self) -> QList[QGraphicsObject]:
+    """
+    Reads Qt's data member 'QList<QGraphicsObject *>
+    QGraphicsScenePrivate::cachedTargetItems' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsObject *>
+    #      QGraphicsScenePrivate::cachedTargetItems
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate17cachedTargetItems',
+    )
+    from . import QGraphicsObject
+    return QList[QGraphicsObject]._cuteInside(address, self)
+
+  @modalPanels.GET
+  def _getModalPanels(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::modalPanels' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGraphicsScenePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::modalPanels
+    address = self.uglySide.call(
+        'ritual_get_21QGraphicsScenePrivate11modalPanels',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
 
   @overload(QPoint, QPointF, QWidget)
   @overload(QPoint, QPointF, NoneType)
@@ -450,6 +1393,994 @@ class QGraphicsScenePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @changedSignalIndex.SET
+  def _setChangedSignalIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphicsScenePrivate::changedSignalIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('changedSignalIndex', value, int)
+    #  writes the data member int QGraphicsScenePrivate::changedSignalIndex
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate18changedSignalIndex', value,
+    )
+
+  @processDirtyItemsIndex.SET
+  def _setProcessDirtyItemsIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGraphicsScenePrivate::processDirtyItemsIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('processDirtyItemsIndex', value, int)
+    #  writes the data member int
+    #      QGraphicsScenePrivate::processDirtyItemsIndex
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate22processDirtyItemsIndex', value,
+    )
+
+  @polishItemsIndex.SET
+  def _setPolishItemsIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphicsScenePrivate::polishItemsIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('polishItemsIndex', value, int)
+    #  writes the data member int QGraphicsScenePrivate::polishItemsIndex
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate16polishItemsIndex', value,
+    )
+
+  @indexMethod.SET
+  def _setIndexMethod(self, value: QGraphicsScene.ItemIndexMethod) -> None:
+    """
+    Writes Qt's data member 'QGraphicsScene::ItemIndexMethod
+    QGraphicsScenePrivate::indexMethod'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGraphicsScene.ItemIndexMethod):
+      raise TypeException(
+          'indexMethod', value, QGraphicsScene.ItemIndexMethod)
+    #  writes the data member QGraphicsScene::ItemIndexMethod
+    #      QGraphicsScenePrivate::indexMethod
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate11indexMethod', value.value,
+    )
+
+  @index.SET
+  def _setIndex(self, value: QGraphicsSceneIndex) -> None:
+    """
+    Writes Qt's data member 'QGraphicsSceneIndex *
+    QGraphicsScenePrivate::index'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsSceneIndex
+    if not isinstance(value, (QGraphicsSceneIndex, NoneType)):
+      raise TypeException('index', value, QGraphicsSceneIndex, NoneType)
+    #  writes the data member QGraphicsSceneIndex *
+    #      QGraphicsScenePrivate::index
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate5index', self._addressOf(value),
+    )
+
+  @lastItemCount.SET
+  def _setLastItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphicsScenePrivate::lastItemCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastItemCount', value, int)
+    #  writes the data member int QGraphicsScenePrivate::lastItemCount
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13lastItemCount', value,
+    )
+
+  @sceneRect.SET
+  def _setSceneRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QGraphicsScenePrivate::sceneRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('sceneRect', value, QRectF)
+    #  writes the data member QRectF QGraphicsScenePrivate::sceneRect
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate9sceneRect', self._valueOf(value),
+    )
+
+  @hasSceneRect.SET
+  def _setHasSceneRect(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::hasSceneRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasSceneRect', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::hasSceneRect
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate12hasSceneRect', value,
+    )
+
+  @dirtyGrowingItemsBoundingRect.SET
+  def _setDirtyGrowingItemsBoundingRect(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::dirtyGrowingItemsBoundingRect'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dirtyGrowingItemsBoundingRect', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::dirtyGrowingItemsBoundingRect
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate29dirtyGrowingItemsBoundingRect',
+        value,
+    )
+
+  @updateAll.SET
+  def _setUpdateAll(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::updateAll'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('updateAll', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::updateAll
+    self.uglySide.call('ritual_set_21QGraphicsScenePrivate9updateAll', value)
+
+  @calledEmitUpdated.SET
+  def _setCalledEmitUpdated(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::calledEmitUpdated'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('calledEmitUpdated', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::calledEmitUpdated
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17calledEmitUpdated', value,
+    )
+
+  @processDirtyItemsEmitted.SET
+  def _setProcessDirtyItemsEmitted(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::processDirtyItemsEmitted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('processDirtyItemsEmitted', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::processDirtyItemsEmitted
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate24processDirtyItemsEmitted',
+        value,
+    )
+
+  @needSortTopLevelItems.SET
+  def _setNeedSortTopLevelItems(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::needSortTopLevelItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('needSortTopLevelItems', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::needSortTopLevelItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate21needSortTopLevelItems', value,
+    )
+
+  @holesInTopLevelSiblingIndex.SET
+  def _setHolesInTopLevelSiblingIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::holesInTopLevelSiblingIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('holesInTopLevelSiblingIndex', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::holesInTopLevelSiblingIndex
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate27holesInTopLevelSiblingIndex',
+        value,
+    )
+
+  @topLevelSequentialOrdering.SET
+  def _setTopLevelSequentialOrdering(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::topLevelSequentialOrdering'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('topLevelSequentialOrdering', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::topLevelSequentialOrdering
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate26topLevelSequentialOrdering',
+        value,
+    )
+
+  @scenePosDescendantsUpdatePending.SET
+  def _setScenePosDescendantsUpdatePending(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::scenePosDescendantsUpdatePending'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('scenePosDescendantsUpdatePending', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::scenePosDescendantsUpdatePending
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate32scenePosDescendantsUpdatePendi'
+        'ng',
+        value,
+    )
+
+  @stickyFocus.SET
+  def _setStickyFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::stickyFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stickyFocus', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::stickyFocus
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate11stickyFocus', value,
+    )
+
+  @hasFocus.SET
+  def _setHasFocus(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::hasFocus'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasFocus', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::hasFocus
+    self.uglySide.call('ritual_set_21QGraphicsScenePrivate8hasFocus', value)
+
+  @lastMouseGrabberItemHasImplicitMouseGrab.SET
+  def _setLastMouseGrabberItemHasImplicitMouseGrab(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::lastMouseGrabberItemHasImplicitMouseGrab'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException(
+          'lastMouseGrabberItemHasImplicitMouseGrab', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::lastMouseGrabberItemHasImplicitMouseGrab
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate40lastMouseGrabberItemHasImplici'
+        'tMouseGrab',
+        value,
+    )
+
+  @allItemsIgnoreHoverEvents.SET
+  def _setAllItemsIgnoreHoverEvents(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::allItemsIgnoreHoverEvents'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('allItemsIgnoreHoverEvents', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::allItemsIgnoreHoverEvents
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate25allItemsIgnoreHoverEvents',
+        value,
+    )
+
+  @allItemsUseDefaultCursor.SET
+  def _setAllItemsUseDefaultCursor(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::allItemsUseDefaultCursor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('allItemsUseDefaultCursor', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::allItemsUseDefaultCursor
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate24allItemsUseDefaultCursor',
+        value,
+    )
+
+  @painterStateProtection.SET
+  def _setPainterStateProtection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::painterStateProtection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('painterStateProtection', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::painterStateProtection
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate22painterStateProtection', value,
+    )
+
+  @sortCacheEnabled.SET
+  def _setSortCacheEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::sortCacheEnabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sortCacheEnabled', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::sortCacheEnabled
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate16sortCacheEnabled', value,
+    )
+
+  @allItemsIgnoreTouchEvents.SET
+  def _setAllItemsIgnoreTouchEvents(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QGraphicsScenePrivate::allItemsIgnoreTouchEvents'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('allItemsIgnoreTouchEvents', value, int)
+    #  writes the data member quint32
+    #      QGraphicsScenePrivate::allItemsIgnoreTouchEvents
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate25allItemsIgnoreTouchEvents',
+        value,
+    )
+
+  @focusOnTouch.SET
+  def _setFocusOnTouch(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::focusOnTouch'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('focusOnTouch', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::focusOnTouch
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate12focusOnTouch', value,
+    )
+
+  @padding.SET
+  def _setPadding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::padding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('padding', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::padding
+    self.uglySide.call('ritual_set_21QGraphicsScenePrivate7padding', value)
+
+  @minimumRenderSize.SET
+  def _setMinimumRenderSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QGraphicsScenePrivate::minimumRenderSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('minimumRenderSize', value, int, float)
+    #  writes the data member qreal QGraphicsScenePrivate::minimumRenderSize
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17minimumRenderSize', value,
+    )
+
+  @growingItemsBoundingRect.SET
+  def _setGrowingItemsBoundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QGraphicsScenePrivate::growingItemsBoundingRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('growingItemsBoundingRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QGraphicsScenePrivate::growingItemsBoundingRect
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate24growingItemsBoundingRect',
+        self._valueOf(value),
+    )
+
+  @selectionArea.SET
+  def _setSelectionArea(self, value: QPainterPath) -> None:
+    """
+    Writes Qt's data member 'QPainterPath
+    QGraphicsScenePrivate::selectionArea'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if not isinstance(value, QPainterPath):
+      raise TypeException('selectionArea', value, QPainterPath)
+    #  writes the data member QPainterPath
+    #      QGraphicsScenePrivate::selectionArea
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13selectionArea',
+        self._valueOf(value),
+    )
+
+  @selectionChanging.SET
+  def _setSelectionChanging(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphicsScenePrivate::selectionChanging'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('selectionChanging', value, int)
+    #  writes the data member int QGraphicsScenePrivate::selectionChanging
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17selectionChanging', value,
+    )
+
+  @unpolishedItems.SET
+  def _setUnpolishedItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::unpolishedItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('unpolishedItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::unpolishedItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate15unpolishedItems',
+        self._valueOf(value),
+    )
+
+  @topLevelItems.SET
+  def _setTopLevelItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::topLevelItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('topLevelItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::topLevelItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13topLevelItems',
+        self._valueOf(value),
+    )
+
+  @backgroundBrush.SET
+  def _setBackgroundBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QGraphicsScenePrivate::backgroundBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('backgroundBrush', value, QBrush)
+    #  writes the data member QBrush QGraphicsScenePrivate::backgroundBrush
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate15backgroundBrush',
+        self._valueOf(value),
+    )
+
+  @foregroundBrush.SET
+  def _setForegroundBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QGraphicsScenePrivate::foregroundBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('foregroundBrush', value, QBrush)
+    #  writes the data member QBrush QGraphicsScenePrivate::foregroundBrush
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate15foregroundBrush',
+        self._valueOf(value),
+    )
+
+  @rectAdjust.SET
+  def _setRectAdjust(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32 QGraphicsScenePrivate::rectAdjust'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rectAdjust', value, int)
+    #  writes the data member quint32 QGraphicsScenePrivate::rectAdjust
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate10rectAdjust', value,
+    )
+
+  @focusItem.SET
+  def _setFocusItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::focusItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('focusItem', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::focusItem
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate9focusItem',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @lastFocusItem.SET
+  def _setLastFocusItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::lastFocusItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('lastFocusItem', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::lastFocusItem
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13lastFocusItem',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @passiveFocusItem.SET
+  def _setPassiveFocusItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::passiveFocusItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('passiveFocusItem', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::passiveFocusItem
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate16passiveFocusItem',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @tabFocusFirst.SET
+  def _setTabFocusFirst(self, value: QGraphicsWidget) -> None:
+    """
+    Writes Qt's data member 'QGraphicsWidget *
+    QGraphicsScenePrivate::tabFocusFirst'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsWidget
+    if not isinstance(value, (QGraphicsWidget, NoneType)):
+      raise TypeException('tabFocusFirst', value, QGraphicsWidget, NoneType)
+    #  writes the data member QGraphicsWidget *
+    #      QGraphicsScenePrivate::tabFocusFirst
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate13tabFocusFirst',
+        self._addressOf(value),
+    )
+
+  @activePanel.SET
+  def _setActivePanel(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::activePanel'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('activePanel', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::activePanel
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate11activePanel',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @lastActivePanel.SET
+  def _setLastActivePanel(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::lastActivePanel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('lastActivePanel', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::lastActivePanel
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate15lastActivePanel',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @activationRefCount.SET
+  def _setActivationRefCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QGraphicsScenePrivate::activationRefCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('activationRefCount', value, int)
+    #  writes the data member int QGraphicsScenePrivate::activationRefCount
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate18activationRefCount', value,
+    )
+
+  @childExplicitActivation.SET
+  def _setChildExplicitActivation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGraphicsScenePrivate::childExplicitActivation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('childExplicitActivation', value, int)
+    #  writes the data member int
+    #      QGraphicsScenePrivate::childExplicitActivation
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate23childExplicitActivation', value,
+    )
+
+  @popupWidgets.SET
+  def _setPopupWidgets(self, value: QList[QGraphicsWidget]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsWidget *>
+    QGraphicsScenePrivate::popupWidgets'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsWidget](value)
+    if not isinstance(value, QList[QGraphicsWidget]):
+      raise TypeException('popupWidgets', value, QList[QGraphicsWidget])
+    #  writes the data member QList<QGraphicsWidget *>
+    #      QGraphicsScenePrivate::popupWidgets
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate12popupWidgets',
+        self._valueOf(value),
+    )
+
+  @lastMouseGrabberItem.SET
+  def _setLastMouseGrabberItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::lastMouseGrabberItem'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException(
+          'lastMouseGrabberItem', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::lastMouseGrabberItem
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate20lastMouseGrabberItem',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @mouseGrabberItems.SET
+  def _setMouseGrabberItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::mouseGrabberItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('mouseGrabberItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::mouseGrabberItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17mouseGrabberItems',
+        self._valueOf(value),
+    )
+
+  @keyboardGrabberItems.SET
+  def _setKeyboardGrabberItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::keyboardGrabberItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException(
+          'keyboardGrabberItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::keyboardGrabberItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate20keyboardGrabberItems',
+        self._valueOf(value),
+    )
+
+  @dragDropItem.SET
+  def _setDragDropItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem *
+    QGraphicsScenePrivate::dragDropItem'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('dragDropItem', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem *
+    #      QGraphicsScenePrivate::dragDropItem
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate12dragDropItem',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @enterWidget.SET
+  def _setEnterWidget(self, value: QGraphicsWidget) -> None:
+    """
+    Writes Qt's data member 'QGraphicsWidget *
+    QGraphicsScenePrivate::enterWidget'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsWidget
+    if not isinstance(value, (QGraphicsWidget, NoneType)):
+      raise TypeException('enterWidget', value, QGraphicsWidget, NoneType)
+    #  writes the data member QGraphicsWidget *
+    #      QGraphicsScenePrivate::enterWidget
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate11enterWidget',
+        self._addressOf(value),
+    )
+
+  @lastDropAction.SET
+  def _setLastDropAction(self, value: Qt.DropAction) -> None:
+    """
+    Writes Qt's data member 'Qt::DropAction
+    QGraphicsScenePrivate::lastDropAction'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.DropAction):
+      raise TypeException('lastDropAction', value, Qt.DropAction)
+    #  writes the data member Qt::DropAction
+    #      QGraphicsScenePrivate::lastDropAction
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate14lastDropAction', value.value,
+    )
+
+  @cachedItemsUnderMouse.SET
+  def _setCachedItemsUnderMouse(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::cachedItemsUnderMouse'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException(
+          'cachedItemsUnderMouse', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::cachedItemsUnderMouse
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate21cachedItemsUnderMouse',
+        self._valueOf(value),
+    )
+
+  @hoverItems.SET
+  def _setHoverItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::hoverItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('hoverItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::hoverItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate10hoverItems',
+        self._valueOf(value),
+    )
+
+  @lastSceneMousePos.SET
+  def _setLastSceneMousePos(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QGraphicsScenePrivate::lastSceneMousePos'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('lastSceneMousePos', value, QPointF)
+    #  writes the data member QPointF
+    #      QGraphicsScenePrivate::lastSceneMousePos
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17lastSceneMousePos',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @views.SET
+  def _setViews(self, value: QList[QGraphicsView]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsView *>
+    QGraphicsScenePrivate::views'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGraphicsView
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsView](value)
+    if not isinstance(value, QList[QGraphicsView]):
+      raise TypeException('views', value, QList[QGraphicsView])
+    #  writes the data member QList<QGraphicsView *>
+    #      QGraphicsScenePrivate::views
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate5views', self._valueOf(value),
+    )
+
+  @style.SET
+  def _setStyle(self, value: QStyle) -> None:
+    """
+    Writes Qt's data member 'QStyle * QGraphicsScenePrivate::style'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStyle
+    if not isinstance(value, (QStyle, NoneType)):
+      raise TypeException('style', value, QStyle, NoneType)
+    #  writes the data member QStyle * QGraphicsScenePrivate::style
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate5style', self._addressOf(value),
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QGraphicsScenePrivate::font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QGraphicsScenePrivate::font
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate4font', self._valueOf(value),
+    )
+
+  @palette.SET
+  def _setPalette(self, value: QPalette) -> None:
+    """
+    Writes Qt's data member 'QPalette QGraphicsScenePrivate::palette'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPalette
+    if not isinstance(value, QPalette):
+      raise TypeException('palette', value, QPalette)
+    #  writes the data member QPalette QGraphicsScenePrivate::palette
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate7palette', self._valueOf(value),
+    )
+
+  @styleOptionTmp.SET
+  def _setStyleOptionTmp(self, value: QStyleOptionGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionGraphicsItem
+    QGraphicsScenePrivate::styleOptionTmp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QStyleOptionGraphicsItem
+    if not isinstance(value, QStyleOptionGraphicsItem):
+      raise TypeException('styleOptionTmp', value, QStyleOptionGraphicsItem)
+    #  writes the data member QStyleOptionGraphicsItem
+    #      QGraphicsScenePrivate::styleOptionTmp
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate14styleOptionTmp',
+        self._valueOf(value),
+    )
+
+  @sceneCurrentTouchPoints.SET
+  def _setSceneCurrentTouchPoints(
+      self,
+      value: QMap[int, QEventPoint],
+  ) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QEventPoint>
+    QGraphicsScenePrivate::sceneCurrentTouchPoints'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QEventPoint
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QEventPoint](value)
+    if not isinstance(value, QMap[int, QEventPoint]):
+      raise TypeException(
+          'sceneCurrentTouchPoints', value, QMap[int, QEventPoint])
+    #  writes the data member QMap<int, QEventPoint>
+    #      QGraphicsScenePrivate::sceneCurrentTouchPoints
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate23sceneCurrentTouchPoints',
+        self._valueOf(value),
+    )
+
+  @itemForTouchPointId.SET
+  def _setItemForTouchPointId(self, value: QMap[int, QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QMap<int, QGraphicsItem *>
+    QGraphicsScenePrivate::itemForTouchPointId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QMap[int, QGraphicsItem](value)
+    if not isinstance(value, QMap[int, QGraphicsItem]):
+      raise TypeException(
+          'itemForTouchPointId', value, QMap[int, QGraphicsItem])
+    #  writes the data member QMap<int, QGraphicsItem *>
+    #      QGraphicsScenePrivate::itemForTouchPointId
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate19itemForTouchPointId',
+        self._valueOf(value),
+    )
+
+  @cachedTargetItems.SET
+  def _setCachedTargetItems(self, value: QList[QGraphicsObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsObject *>
+    QGraphicsScenePrivate::cachedTargetItems'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsObject](value)
+    if not isinstance(value, QList[QGraphicsObject]):
+      raise TypeException('cachedTargetItems', value, QList[QGraphicsObject])
+    #  writes the data member QList<QGraphicsObject *>
+    #      QGraphicsScenePrivate::cachedTargetItems
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate17cachedTargetItems',
+        self._valueOf(value),
+    )
+
+  @modalPanels.SET
+  def _setModalPanels(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsScenePrivate::modalPanels'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('modalPanels', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsScenePrivate::modalPanels
+    self.uglySide.call(
+        'ritual_set_21QGraphicsScenePrivate11modalPanels',
+        self._valueOf(value),
+    )
 
   @overload(QGraphicsItem, bool)
   @overload(NoneType, bool)
@@ -589,7 +2520,6 @@ class QGraphicsScenePrivate(QObjectPrivate):
     """
     #  QGraphicsScene *QGraphicsScenePrivate::q_func()
     address = self.uglySide.call('ritual_ZN21QGraphicsScenePrivate6q_funcEv')
-    from . import QGraphicsScene
     return QGraphicsScene._cuteAt(address)
 
   def _q_emitUpdated(self) -> None:

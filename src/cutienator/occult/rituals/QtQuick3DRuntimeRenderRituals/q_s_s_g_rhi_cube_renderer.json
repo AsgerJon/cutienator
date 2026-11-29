@@ -14,6 +14,8 @@
     "ritual_ZN19QSSGRhiCubeRenderer13ensureBuffersEP14QSSGRhiContextP23QRhiResourceUpdateBatch": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN19QSSGRhiCubeRendererD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRhiCubeRendererD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRhiCubeRendererC1Ev": ["address"],
+    "ritual_ZN19QSSGRhiCubeRendererC1ERKS_": ["address", "address"]
   }
 }

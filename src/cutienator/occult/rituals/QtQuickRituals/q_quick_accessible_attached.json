@@ -260,6 +260,52 @@
     ],
     "ritual_take_QQuickAccessibleAttached": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QQuickAccessibleAttached6m_role": ["int", "address"],
+    "ritual_set_24QQuickAccessibleAttached6m_role": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQuickAccessibleAttached7m_state": ["address", "address"],
+    "ritual_set_24QQuickAccessibleAttached7m_state": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickAccessibleAttached20m_stateExplicitlySet": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickAccessibleAttached20m_stateExplicitlySet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickAccessibleAttached6m_name": ["text", "address"],
+    "ritual_set_24QQuickAccessibleAttached6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQuickAccessibleAttached19m_nameExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickAccessibleAttached19m_nameExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickAccessibleAttached13m_description": [
+      "text", "address"
+    ],
+    "ritual_set_24QQuickAccessibleAttached13m_description": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQuickAccessibleAttached26m_descriptionExplicitlySet": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQuickAccessibleAttached26m_descriptionExplicitlySet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQuickAccessibleAttached10m_proxying": [
+      "address", "address"
+    ],
+    "ritual_set_24QQuickAccessibleAttached10m_proxying": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQuickAccessibleAttached4m_id": ["text", "address"],
+    "ritual_set_24QQuickAccessibleAttached4m_id": [
+      "nothing", "address", "text"
     ]
   }
 }

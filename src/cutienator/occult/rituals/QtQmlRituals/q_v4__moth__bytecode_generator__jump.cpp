@@ -44,3 +44,39 @@ void ritual_ZN3QV44Moth17BytecodeGenerator4Jump4linkENS1_5LabelE(
     const QV4::Moth::BytecodeGenerator::Label *l) {
   self->link(*l);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member BytecodeGenerator *
+//      QV4::Moth::BytecodeGenerator::Jump::generator
+extern "C" Q_DECL_EXPORT
+QV4::Moth::BytecodeGenerator *ritual_get_3QV44Moth17BytecodeGenerator4Jump9generator(
+    QV4::Moth::BytecodeGenerator::Jump *self) {
+  return self->generator;
+}
+
+//  writes the data member BytecodeGenerator *
+//      QV4::Moth::BytecodeGenerator::Jump::generator
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator4Jump9generator(
+    QV4::Moth::BytecodeGenerator::Jump *self,
+    QV4::Moth::BytecodeGenerator *value) {
+  self->generator = value;
+}
+
+//  reads the data member int QV4::Moth::BytecodeGenerator::Jump::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth17BytecodeGenerator4Jump5index(
+    QV4::Moth::BytecodeGenerator::Jump *self) {
+  return self->index;
+}
+
+//  writes the data member int QV4::Moth::BytecodeGenerator::Jump::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth17BytecodeGenerator4Jump5index(
+    QV4::Moth::BytecodeGenerator::Jump *self,
+    int value) {
+  self->index = value;
+}

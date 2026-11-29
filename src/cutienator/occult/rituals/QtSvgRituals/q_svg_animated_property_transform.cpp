@@ -125,3 +125,41 @@ void ritual_drop_QSvgAnimatedPropertyTransform__QList_QSvgAnimatedPropertyTransf
     QList<QSvgAnimatedPropertyTransform::TransformComponent> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<TransformComponent>
+//      QSvgAnimatedPropertyTransform::m_components
+extern "C" Q_DECL_EXPORT
+QList<QSvgAnimatedPropertyTransform::TransformComponent> *ritual_get_29QSvgAnimatedPropertyTransform12m_components(
+    QSvgAnimatedPropertyTransform *self) {
+  return &self->m_components;
+}
+
+//  writes the data member QList<TransformComponent>
+//      QSvgAnimatedPropertyTransform::m_components
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSvgAnimatedPropertyTransform12m_components(
+    QSvgAnimatedPropertyTransform *self,
+    const QList<QSvgAnimatedPropertyTransform::TransformComponent> *value) {
+  self->m_components = *value;
+}
+
+//  reads the data member quint32
+//      QSvgAnimatedPropertyTransform::m_transformCount
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_29QSvgAnimatedPropertyTransform16m_transformCount(
+    QSvgAnimatedPropertyTransform *self) {
+  return self->m_transformCount;
+}
+
+//  writes the data member quint32
+//      QSvgAnimatedPropertyTransform::m_transformCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QSvgAnimatedPropertyTransform16m_transformCount(
+    QSvgAnimatedPropertyTransform *self,
+    quint32 value) {
+  self->m_transformCount = value;
+}

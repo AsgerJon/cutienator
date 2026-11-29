@@ -16,6 +16,10 @@
     ],
     "ritual_own_ZNK24QSGTexturePlatformOpenGL13nativeTextureEv": [
       "unsigned int", "address"
+    ],
+    "ritual_get_24QSGTexturePlatformOpenGL9m_texture": ["address", "address"],
+    "ritual_set_24QSGTexturePlatformOpenGL9m_texture": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -194,3 +194,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QCollator6detachEv(QCollator *self) {
   self->detach();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCollatorPrivate * QCollator::d
+extern "C" Q_DECL_EXPORT
+QCollatorPrivate *ritual_get_9QCollator1d(QCollator *self) {
+  return self->d;
+}
+
+//  writes the data member QCollatorPrivate * QCollator::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QCollator1d(QCollator *self, QCollatorPrivate *value) {
+  self->d = value;
+}

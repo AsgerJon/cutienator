@@ -167,3 +167,32 @@ void ritual_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qqmlpropertycache_p.h>
+
+//  reads the data member QQmlPropertyCache::ConstPtr
+//      QQmlAdaptorModel::Accessors::propertyCache
+extern "C" Q_DECL_EXPORT
+QQmlPropertyCache::ConstPtr *ritual_get_16QQmlAdaptorModel9Accessors13propertyCache(
+    QQmlAdaptorModel::Accessors *self) {
+  return &self->propertyCache;
+}
+
+//  writes the data member QQmlPropertyCache::ConstPtr
+//      QQmlAdaptorModel::Accessors::propertyCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlAdaptorModel9Accessors13propertyCache(
+    QQmlAdaptorModel::Accessors *self,
+    const QQmlPropertyCache::ConstPtr *value) {
+  self->propertyCache = *value;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

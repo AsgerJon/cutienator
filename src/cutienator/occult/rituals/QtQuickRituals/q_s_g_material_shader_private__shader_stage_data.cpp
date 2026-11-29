@@ -31,3 +31,85 @@ void ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataD1Ev(
     QSGMaterialShaderPrivate::ShaderStageData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QSGMaterialShaderPrivate::ShaderStageData::ShaderStageData(const
+//      QSGMaterialShaderPrivate::ShaderStageData &other)
+extern "C" Q_DECL_EXPORT
+QSGMaterialShaderPrivate::ShaderStageData *ritual_ZN24QSGMaterialShaderPrivate15ShaderStageDataC1ERKS0_(
+    const QSGMaterialShaderPrivate::ShaderStageData *other) {
+  return new QSGMaterialShaderPrivate::ShaderStageData(*other);
+}
+
+//  reads the data member QShader
+//      QSGMaterialShaderPrivate::ShaderStageData::shader
+extern "C" Q_DECL_EXPORT
+QShader *ritual_get_24QSGMaterialShaderPrivate15ShaderStageData6shader(
+    QSGMaterialShaderPrivate::ShaderStageData *self) {
+  return &self->shader;
+}
+
+//  writes the data member QShader
+//      QSGMaterialShaderPrivate::ShaderStageData::shader
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate15ShaderStageData6shader(
+    QSGMaterialShaderPrivate::ShaderStageData *self,
+    const QShader *value) {
+  self->shader = *value;
+}
+
+//  reads the data member QShader::Variant
+//      QSGMaterialShaderPrivate::ShaderStageData::shaderVariant
+extern "C" Q_DECL_EXPORT
+QShader::Variant ritual_get_24QSGMaterialShaderPrivate15ShaderStageData13shaderVariant(
+    QSGMaterialShaderPrivate::ShaderStageData *self) {
+  return self->shaderVariant;
+}
+
+//  writes the data member QShader::Variant
+//      QSGMaterialShaderPrivate::ShaderStageData::shaderVariant
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate15ShaderStageData13shaderVariant(
+    QSGMaterialShaderPrivate::ShaderStageData *self,
+    QShader::Variant value) {
+  self->shaderVariant = value;
+}
+
+//  reads the data member QList<int>
+//      QSGMaterialShaderPrivate::ShaderStageData::vertexInputLocations
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_24QSGMaterialShaderPrivate15ShaderStageData20vertexInputLocations(
+    QSGMaterialShaderPrivate::ShaderStageData *self) {
+  return &self->vertexInputLocations;
+}
+
+//  writes the data member QList<int>
+//      QSGMaterialShaderPrivate::ShaderStageData::vertexInputLocations
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate15ShaderStageData20vertexInputLocations(
+    QSGMaterialShaderPrivate::ShaderStageData *self,
+    const QList<int> *value) {
+  self->vertexInputLocations = *value;
+}
+
+//  reads the data member int
+//      QSGMaterialShaderPrivate::ShaderStageData::qt_order_attrib_location
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QSGMaterialShaderPrivate15ShaderStageData24qt_order_attrib_location(
+    QSGMaterialShaderPrivate::ShaderStageData *self) {
+  return self->qt_order_attrib_location;
+}
+
+//  writes the data member int
+//      QSGMaterialShaderPrivate::ShaderStageData::qt_order_attrib_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QSGMaterialShaderPrivate15ShaderStageData24qt_order_attrib_location(
+    QSGMaterialShaderPrivate::ShaderStageData *self,
+    int value) {
+  self->qt_order_attrib_location = value;
+}

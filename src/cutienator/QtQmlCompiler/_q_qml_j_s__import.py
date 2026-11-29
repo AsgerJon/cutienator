@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,8 +45,10 @@ class Import(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlJS::Import that has a ritual and that Python can
   call so far, 7 names in all: 'isValid', 'prefix', 'name', 'version',
-  'isFile', 'isDependency', '__eq__'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'isFile', 'isDependency', '__eq__'. It can be made from Python, in 3 ways;
+  see '__init__'. The data members of Qt's QQmlJS::Import that Python can
+  read are attributes, 5 in all: 'm_prefix', 'm_name', 'm_version',
+  'm_isFile', 'm_isDependency'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +92,67 @@ class Import(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::Import, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_prefix = Field()
+  m_name = Field()
+  m_version = Field()
+  m_isFile = Field()
+  m_isDependency = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_prefix.GET
+  def _getM_prefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::Import::m_prefix'.
+    """
+    #  reads the data member QString QQmlJS::Import::m_prefix
+    return self.uglySide.call('ritual_get_6QQmlJS6Import8m_prefix')
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlJS::Import::m_name'.
+    """
+    #  reads the data member QString QQmlJS::Import::m_name
+    return self.uglySide.call('ritual_get_6QQmlJS6Import6m_name')
+
+  @m_version.GET
+  def _getM_version(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QQmlJS::Import::m_version' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlJS::Import. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QTypeRevision QQmlJS::Import::m_version
+    address = self.uglySide.call('ritual_get_6QQmlJS6Import9m_version')
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @m_isFile.GET
+  def _getM_isFile(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJS::Import::m_isFile'.
+    """
+    #  reads the data member bool QQmlJS::Import::m_isFile
+    return self.uglySide.call('ritual_get_6QQmlJS6Import8m_isFile')
+
+  @m_isDependency.GET
+  def _getM_isDependency(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJS::Import::m_isDependency'.
+    """
+    #  reads the data member bool QQmlJS::Import::m_isDependency
+    return self.uglySide.call('ritual_get_6QQmlJS6Import14m_isDependency')
 
   def isValid(self) -> bool:
     """
@@ -173,6 +232,64 @@ class Import(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_prefix.SET
+  def _setM_prefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::Import::m_prefix'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_prefix', value, str)
+    #  writes the data member QString QQmlJS::Import::m_prefix
+    self.uglySide.call('ritual_set_6QQmlJS6Import8m_prefix', value)
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlJS::Import::m_name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QQmlJS::Import::m_name
+    self.uglySide.call('ritual_set_6QQmlJS6Import6m_name', value)
+
+  @m_version.SET
+  def _setM_version(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision QQmlJS::Import::m_version'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('m_version', value, QTypeRevision)
+    #  writes the data member QTypeRevision QQmlJS::Import::m_version
+    self.uglySide.call(
+        'ritual_set_6QQmlJS6Import9m_version', self._valueOf(value),
+    )
+
+  @m_isFile.SET
+  def _setM_isFile(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJS::Import::m_isFile'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFile', value, bool)
+    #  writes the data member bool QQmlJS::Import::m_isFile
+    self.uglySide.call('ritual_set_6QQmlJS6Import8m_isFile', value)
+
+  @m_isDependency.SET
+  def _setM_isDependency(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJS::Import::m_isDependency'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDependency', value, bool)
+    #  writes the data member bool QQmlJS::Import::m_isDependency
+    self.uglySide.call('ritual_set_6QQmlJS6Import14m_isDependency', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +297,18 @@ class Import(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Import:
+    """
+    Gives a new QQmlJS::Import made by Qt's copy constructor: a C++
+    QQmlJS::Import of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Import(self)
+
+  def __deepcopy__(self, memo: dict) -> Import:
+    """As '__copy__': C++ copies a QQmlJS::Import whole."""
+    return Import(self)
 
   @overload(THIS)
   def __eq__(self, b: Import) -> bool:
@@ -267,6 +396,26 @@ class Import(CuteMixin, metaclass=MetaCute):
     self._noteCreation(Import, lambda: Rituals.call(
         'ritual_ZN6QQmlJS6ImportC1E7QStringS1_13QTypeRevisionbb',
         prefix, name, self._valueOf(version), isFile, isDependency,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Import) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlJS::Import::Import(const
+    QQmlJS::Import &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qqmljs-import.html#Import
+
+    Parameters
+    ----------
+
+    other : Import
+      Passed on as a value: Qt reads the C++ QQmlJS::Import, which stays
+      Python's own.
+    """
+    #  QQmlJS::Import::Import(const QQmlJS::Import &other)
+    self._noteCreation(Import, lambda: Rituals.call(
+        'ritual_ZN6QQmlJS6ImportC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

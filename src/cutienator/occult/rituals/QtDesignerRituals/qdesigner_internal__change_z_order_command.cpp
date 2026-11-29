@@ -63,3 +63,24 @@ void ritual_own_ZN18qdesigner_internal19ChangeZOrderCommand4undoEv(
     qdesigner_internal::ChangeZOrderCommand *self) {
   self->qdesigner_internal::ChangeZOrderCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWidgetList
+//      qdesigner_internal::ChangeZOrderCommand::m_oldParentZOrder
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZOrder(
+    qdesigner_internal::ChangeZOrderCommand *self) {
+  return &self->m_oldParentZOrder;
+}
+
+//  writes the data member QWidgetList
+//      qdesigner_internal::ChangeZOrderCommand::m_oldParentZOrder
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal19ChangeZOrderCommand17m_oldParentZOrder(
+    qdesigner_internal::ChangeZOrderCommand *self,
+    const QList<QWidget *> *value) {
+  self->m_oldParentZOrder = *value;
+}

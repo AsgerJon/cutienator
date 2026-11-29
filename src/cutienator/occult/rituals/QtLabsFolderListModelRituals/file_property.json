@@ -25,6 +25,27 @@
     "ritual_list_add_FileProperty": ["nothing", "address", "address"],
     "ritual_list_size_FileProperty": ["long long", "address"],
     "ritual_list_at_FileProperty": ["address", "address", "long long"],
-    "ritual_list_drop_FileProperty": ["nothing", "address"]
+    "ritual_list_drop_FileProperty": ["nothing", "address"],
+    "ritual_ZN12FilePropertyC1ERKS_": ["address", "address"],
+    "ritual_get_12FileProperty9mFileName": ["text", "address"],
+    "ritual_set_12FileProperty9mFileName": ["nothing", "address", "text"],
+    "ritual_get_12FileProperty9mFilePath": ["text", "address"],
+    "ritual_set_12FileProperty9mFilePath": ["nothing", "address", "text"],
+    "ritual_get_12FileProperty9mBaseName": ["text", "address"],
+    "ritual_set_12FileProperty9mBaseName": ["nothing", "address", "text"],
+    "ritual_get_12FileProperty7mSuffix": ["text", "address"],
+    "ritual_set_12FileProperty7mSuffix": ["nothing", "address", "text"],
+    "ritual_get_12FileProperty5mSize": ["long long", "address"],
+    "ritual_set_12FileProperty5mSize": ["nothing", "address", "long long"],
+    "ritual_get_12FileProperty6mIsDir": ["bool", "address"],
+    "ritual_set_12FileProperty6mIsDir": ["nothing", "address", "bool"],
+    "ritual_get_12FileProperty7mIsFile": ["bool", "address"],
+    "ritual_set_12FileProperty7mIsFile": ["nothing", "address", "bool"],
+    "ritual_get_12FileProperty13mLastModified": ["address", "address"],
+    "ritual_set_12FileProperty13mLastModified": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12FileProperty9mLastRead": ["address", "address"],
+    "ritual_set_12FileProperty9mLastRead": ["nothing", "address", "address"]
   }
 }

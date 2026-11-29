@@ -15,6 +15,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -42,9 +43,8 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::WriteBarrier that has a ritual and that Python
-  can call so far, 2 names in all: 'write', 'write_slowpath'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  can call so far, 2 names in all: 'write', 'write_slowpath'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +61,7 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 a template.
+  1 of the 8 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -98,9 +98,8 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     -----------
 
     Every function of Qt's QV4::WriteBarrier::HeapObjectWrapperBase that has
-    a ritual and that Python can call so far, 1 name in all: 'clear'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    a ritual and that Python can call so far, 1 name in all: 'clear'. It can
+    be made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -110,6 +109,10 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
       the destructor: Python removes its C++
       QV4::WriteBarrier::HeapObjectWrapperBase by it, and has no other use
       for it.
+    - Qt's 'reads the data member PointerWrapper
+      QV4::WriteBarrier::HeapObjectWrapperBase::wrapped': gives the enum
+      'QV4::WriteBarrier::HeapObjectWrapperBase::PointerWrapper', whose class
+      cannot be named here.
 
     What to expect
     --------------
@@ -169,9 +172,63 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> HeapObjectWrapperBase:
+      """
+      Gives a new QV4::WriteBarrier::HeapObjectWrapperBase made by Qt's copy
+      constructor: a C++ QV4::WriteBarrier::HeapObjectWrapperBase of its own,
+      which Python owns, holding what this one holds.
+      """
+      return WriteBarrier.HeapObjectWrapperBase(self)
+
+    def __deepcopy__(self, memo: dict) -> HeapObjectWrapperBase:
+      """As '__copy__': C++ copies a QV4::WriteBarrier::HeapObjectWrapperBase whole."""
+      return WriteBarrier.HeapObjectWrapperBase(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::WriteBarrier::HeapObjectWrapperBase::HeapObjectWrapperBase()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-writebarrier-heapobjectwrapperbase.html
+      """
+      #  QV4::WriteBarrier::HeapObjectWrapperBase::HeapObjectWrapperBase()
+      self._noteCreation(
+          WriteBarrier.HeapObjectWrapperBase, lambda: Rituals.call(
+              'ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: WriteBarrier.HeapObjectWrapperBase) -> None:
+      """
+      Notes what was given, for Qt's
+      'QV4::WriteBarrier::HeapObjectWrapperBase::HeapObjectWrapperBase(const
+      QV4::WriteBarrier::HeapObjectWrapperBase &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qv4-writebarrier-heapobjectwrapperbase.html
+
+      Parameters
+      ----------
+
+      other : WriteBarrier.HeapObjectWrapperBase
+        Passed on as a value: Qt reads the C++
+        QV4::WriteBarrier::HeapObjectWrapperBase, which stays Python's own.
+      """
+      #  QV4::WriteBarrier::HeapObjectWrapperBase::HeapObjectWrapperBase(
+      #      const QV4::WriteBarrier::HeapObjectWrapperBase &other)
+      self._noteCreation(
+          WriteBarrier.HeapObjectWrapperBase, lambda: Rituals.call(
+              'ritual_ZN3QV412WriteBarrier21HeapObjectWrapperBaseC1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -341,9 +398,54 @@ class WriteBarrier(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> WriteBarrier:
+    """
+    Gives a new QV4::WriteBarrier made by Qt's copy constructor: a C++
+    QV4::WriteBarrier of its own, which Python owns, holding what this one
+    holds.
+    """
+    return WriteBarrier(self)
+
+  def __deepcopy__(self, memo: dict) -> WriteBarrier:
+    """As '__copy__': C++ copies a QV4::WriteBarrier whole."""
+    return WriteBarrier(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::WriteBarrier::WriteBarrier()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-writebarrier.html#WriteBarrier
+    """
+    #  QV4::WriteBarrier::WriteBarrier()
+    self._noteCreation(WriteBarrier, lambda: Rituals.call(
+        'ritual_ZN3QV412WriteBarrierC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: WriteBarrier) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::WriteBarrier::WriteBarrier(const
+    QV4::WriteBarrier &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-writebarrier.html#WriteBarrier
+
+    Parameters
+    ----------
+
+    other : WriteBarrier
+      Passed on as a value: Qt reads the C++ QV4::WriteBarrier, which stays
+      Python's own.
+    """
+    #  QV4::WriteBarrier::WriteBarrier(const QV4::WriteBarrier &other)
+    self._noteCreation(WriteBarrier, lambda: Rituals.call(
+        'ritual_ZN3QV412WriteBarrierC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

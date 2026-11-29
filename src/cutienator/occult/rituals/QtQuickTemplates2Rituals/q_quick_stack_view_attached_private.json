@@ -19,6 +19,18 @@
     ],
     "ritual_take_QQuickStackViewAttachedPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_30QQuickStackViewAttachedPrivate15explicitVisible": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickStackViewAttachedPrivate15explicitVisible": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickStackViewAttachedPrivate7element": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickStackViewAttachedPrivate7element": [
+      "nothing", "address", "address"
     ]
   }
 }

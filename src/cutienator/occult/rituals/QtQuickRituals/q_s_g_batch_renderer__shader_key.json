@@ -5,6 +5,22 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN16QSGBatchRenderer9ShaderKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer9ShaderKeyD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer9ShaderKeyC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer9ShaderKeyC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSGBatchRenderer9ShaderKey4type": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer9ShaderKey4type": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer9ShaderKey10renderMode": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer9ShaderKey10renderMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer9ShaderKey14multiViewCount": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer9ShaderKey14multiViewCount": [
+      "nothing", "address", "int"
+    ]
   }
 }

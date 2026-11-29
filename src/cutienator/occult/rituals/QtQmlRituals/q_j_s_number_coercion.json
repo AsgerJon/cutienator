@@ -21,6 +21,11 @@
       "unsigned long long", "address"
     ],
     "ritual_ZN17QJSNumberCoercion9toIntegerEv": ["int", "address"],
-    "ritual_ZN17QJSNumberCoercionD1Ev": ["nothing", "address"]
+    "ritual_ZN17QJSNumberCoercionD1Ev": ["nothing", "address"],
+    "ritual_ZN17QJSNumberCoercionC1ERKS_": ["address", "address"],
+    "ritual_get_17QJSNumberCoercion1d": ["unsigned long long", "address"],
+    "ritual_set_17QJSNumberCoercion1d": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

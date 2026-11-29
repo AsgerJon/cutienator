@@ -172,8 +172,12 @@ class ClassText:
       worktoy.append('from worktoy.core.sentinels import THIS')
     if 'overload' in top:
       worktoy.append('from worktoy.dispatch import overload')
+    if 'Field' in top:
+      worktoy.append('from worktoy.desc import Field')
     if 'Kee' in top:
       worktoy.append('from worktoy.keenum import Kee')
+    if 'TypeException' in top:
+      worktoy.append('from worktoy.waitaminute import TypeException')
     if worktoy:
       lines.extend((*worktoy, ''))
     cute = [name for name in (
@@ -294,11 +298,22 @@ class ClassText:
     reason, the most frequent first."""
     viewer = self.getViewer()
     reasons = collections.Counter()  # type: Any
-    for _, reason in viewer.getRitualGenerator().getNotWritten():
+    for shown, reason in viewer.getRitualGenerator().getNotWritten():
+      if self._isDataMember(shown):
+        #  No function: a data member, said apart.
+        continue
       reasons[reason.partition(':')[0]] += 1
     return [
         (count, reason) for reason, count in reasons.most_common() if count
     ]
+
+  @staticmethod
+  def _isDataMember(shown: str) -> bool:
+    """Says whether what a ritual is of, as the generator shows it, is
+    a data member of the class and no function; see 'FieldExpert'."""
+    return shown.startswith((
+        'the data member ', 'reads the data member ',
+        'writes the data member '))
 
   def _writeClassDocstring(self) -> List[str]:
     """Gives the docstring of the cute class."""
@@ -353,11 +368,19 @@ class ClassText:
       infoSpec = """ None can be made from Python: one comes out of a
       function of another class that gives one back."""
       info = '%s%s' % (info, infoSpec)
+    fields = viewer.getFields()
+    if fields:
+      infoSpec = """ The data members of Qt's %s that Python can read
+      are attributes, %d in all: %s; see the section 'NAMESPACE'."""
+      shown = ', '.join("'%s'" % field['name'] for field in fields)
+      info = '%s%s' % (info, infoSpec % (className, len(fields), shown))
     paragraphs.append(info)
     if leftOut:
       paragraphs.append(('What has a ritual and is left out, and why', None))
       for shown, reason in leftOut:
         paragraphs.append(('- ', "Qt's '%s': %s." % (shown, reason)))
+    notWritten = [
+        pair for pair in notWritten if not self._isDataMember(pair[0])]
     without = len(notWritten)
     if without:
       paragraphs.append(('What has no ritual', None))
@@ -365,8 +388,10 @@ class ClassText:
       #  A ritual of our own making stands for no function Qt declares,
       #  and one that runs just the class's own function for one that
       #  has a ritual already.
-      ours = ('cast', 'take', 'own', 'list', 'map', 'drop')
-      declared = [plan for plan in written if plan['kind'] not in ours]
+      ours = ('cast', 'take', 'own', 'list', 'map', 'drop', 'field')
+      declared = [
+          plan for plan in written
+          if plan['kind'] not in ours and not plan.get('listedFrom')]
       total = len(declared) + len(notWritten)
       counted = '; '.join(
           '%d %s' % pair for pair in self._countNotWritten())
@@ -475,6 +500,16 @@ class ClassText:
           shortName = flagsName.rpartition('::')[2]
           lines.append('')
           lines.extend(self._writeBinding(shortName, ownName))
+      #  A list of an enum of the class is made right under the enums,
+      #  so that a signature further down can name it.
+      rituals = viewer.getRitualGenerator()
+      for listed in rituals.getOwnListKinds():
+        if listed['crossing'] != 'enum':
+          continue
+        lines.append('')
+        lines.extend(self._writeKind(
+            rituals, listed, listed['holds'],
+            listed['holds'].rpartition('::')[2], '  '))
     inner = viewer.getInnerGenerators()
     if inner:
       infoSpec = """The classes Qt writes inside %s, each a class in here
@@ -484,6 +519,17 @@ class ClassText:
       for generator in inner:
         lines.append('')
         lines.extend(generator.getNestedLines())
+        #  A list of a class Qt writes inside this one is made right
+        #  under that class, so that a signature further down can name
+        #  it.
+        rituals = generator.getRitualGenerator()
+        for listed in rituals.getOwnListKinds():
+          if listed['crossing'] == 'enum':
+            continue
+          lines.append('')
+          lines.extend(self._writeKind(
+              rituals, listed, generator.getClassName(),
+              generator.getPythonName(), '  '))
     return lines
 
   @staticmethod
@@ -869,6 +915,12 @@ class ClassText:
           lines.append(self._writeBringing(otherName, '      '))
         lines.append('      %s = %s' % (name, default['made']))
       passed.append(parameter['passed'])
+    for parameter in function['parameters']:
+      if parameter['kind'] == 'numbers':
+        #  The numbers as C has them, kept for the call by the name.
+        name = parameter['name']
+        lines.append('    %s = (%s * len(%s))(*%s)' % (
+            name, parameter['maker'], name, name))
     changed = self._findChanged(function)
     for parameter in changed:
       name = parameter['name']
@@ -963,8 +1015,13 @@ class ClassText:
         #  The file of the class may not be brought in yet. It is
         #  brought in here, at the first call.
         lines.append(self._writeBringing(gives['bring'], '    '))
-      maker = '_cuteAt' if givenKind == 'address' else '_cuteOwning'
-      lines.append('%s%s.%s(address)' % (giving, holder, maker))
+      if givenKind == 'inside':
+        #  A data member read in place: the cute object stands for the
+        #  member itself, and keeps this object alive while it is held.
+        lines.append('%s%s._cuteInside(address, self)' % (giving, holder))
+      else:
+        maker = '_cuteAt' if givenKind == 'address' else '_cuteOwning'
+        lines.append('%s%s.%s(address)' % (giving, holder, maker))
     if changed:
       left = []
       if function.get('inPlace'):
@@ -1274,27 +1331,13 @@ class ClassText:
     generator = viewer.getRitualGenerator()
     className, lines = viewer.getClassName(), []  # type: str, List[str]
     for listed in generator.getOwnListKinds():
-      names = generator.getListNames(listed)
-      rituals = {
-          plan['listRole']: plan['ritualName']
-          for plan in generator.getWritten()
-          if plan['kind'] == 'list' and plan['listed'] is listed
-      }
-      infoSpec = """Qt's '%s': the list of %s, which 'QList[%s]' gives.
-      It is made here, so that there is one as soon as there can be a
-      %s.""" % (listed['listType'], className, className, className)
-      if names:
-        infoSpec = """%s Qt has a name of its own for it.""" % infoSpec
+      if listed['crossing'] == 'enum':
+        #  Made in the class body, right under the enum; see
+        #  '_writeNames'.
+        continue
       lines.extend(('', ''))
-      lines.extend(self._wrapWords(infoSpec, '#  '))
-      lines.append('%sQList.createKind(' % ''.join(
-          '%s = ' % name for name in names))
-      lines.append("    %s, '%s'," % (className, listed['crossing']))
-      if names:
-        lines.append("    name='%s'," % names[0])
-      for role in ('make', 'add', 'size', 'at', 'drop'):
-        lines.append("    %s='%s'," % (role, rituals[role]))
-      lines.append(')')
+      lines.extend(self._writeKind(
+          generator, listed, className, viewer.getPythonName(), ''))
     for mapped in generator.getOwnMapKinds():
       names = generator.getMapNames(mapped)
       rituals = {
@@ -1325,6 +1368,155 @@ class ClassText:
       lines.append(')')
     return lines
 
+  def _writeKind(
+      self,
+      generator: Any,
+      listed: Record,
+      shownName: str,
+      element: str,
+      indent: str,
+  ) -> List[str]:
+    """
+    Gives the lines that make the class of one kind of list and collect
+    it in 'QList': at the end of the file for the class of the file, in
+    the class body under the class or enum Qt writes inside the class
+    for one of those, so that a signature further down names it.
+
+    Parameters
+    ----------
+
+    generator : Any
+      The 'RitualGenerator' that wrote the rituals of the kind.
+
+    listed : Record
+      The kind, as 'ListExpert.findListKind' describes it.
+
+    shownName : str
+      The class or enum the list holds as Qt writes it.
+
+    element : str
+      The class or enum the list holds as the line names it.
+
+    indent : str
+      What each line begins with.
+    """
+    names = generator.getListNames(listed)
+    rituals = {
+        plan['listRole']: plan['ritualName']
+        for plan in generator.getWritten()
+        if plan['kind'] == 'list' and plan['listed'] is listed
+    }
+    infoSpec = """Qt's '%s': the list of %s, which 'QList[%s]' gives.
+    It is made here, so that there is one as soon as there can be a
+    %s.""" % (listed['listType'], shownName, element, shownName)
+    if names:
+      infoSpec = """%s Qt has a name of its own for it.""" % infoSpec
+    lines = self._wrapWords(infoSpec, '%s#  ' % indent)
+    lines.append('%s%sQList.createKind(' % (indent, ''.join(
+        '%s = ' % name for name in names)))
+    lines.append("%s    %s, '%s'," % (indent, element, listed['crossing']))
+    if names:
+      lines.append("%s    name='%s'," % (indent, names[0]))
+    for role in ('make', 'add', 'size', 'at', 'drop'):
+      lines.append("%s    %s='%s'," % (indent, role, rituals[role]))
+    lines.append('%s)' % indent)
+    return lines
+
+  def _writeCopying(self) -> List[str]:
+    """
+    Gives '__copy__' and '__deepcopy__' for a class Python owns the C++
+    objects of and can make one of by copying another: 'copy.copy' then
+    makes a C++ object of its own by Qt's copy constructor, as C++ copies
+    one. Without them it would copy the Python object alone, and two
+    Python objects would stand for one C++ object.
+    """
+    viewer = self.getViewer()
+    if viewer.getDeleteRitual() is None or not viewer.hasCopying():
+      return []
+    className, localName = viewer.getClassName(), viewer.getLocalName()
+    pythonName = viewer.getPythonName()
+    infoSpec = """Gives a new %s made by Qt's copy constructor: a C++
+    %s of its own, which Python owns, holding what this one holds."""
+    lines = ['', '  def __copy__(self) -> %s:' % pythonName, '    """']
+    lines.extend(self._wrapWords(
+        ' '.join((infoSpec % (className, className)).split()), '    '))
+    lines.extend(('    """', '    return %s(self)' % localName, ''))
+    lines.append(
+        '  def __deepcopy__(self, memo: dict) -> %s:' % pythonName)
+    infoSpec = """As '__copy__': C++ copies a %s whole."""
+    lines.append('    """%s"""' % (infoSpec % className))
+    lines.append('    return %s(self)' % localName)
+    return lines
+
+  def _writeFields(self) -> List[str]:
+    """Gives the lines of the section 'NAMESPACE' that make each data
+    member of Qt's class an attribute: a 'Field' of worktoy, read and
+    written by the functions of the sections 'GETTERS' and 'SETTERS'."""
+    viewer = self.getViewer()
+    fields = viewer.getFields()
+    if not fields:
+      return []
+    className = viewer.getClassName()
+    lines = []  # type: List[str]
+    infoSpec = """The data members of Qt's %s, each read and written
+    by rituals of its own. A member that is a value of a class is read
+    in place: what reading it gives stands for the member itself, so a
+    change made through it changes this object, as in C++. One that
+    cannot be changed has no function writing it, and writing it is
+    refused."""
+    lines.extend(self._wrapWords(infoSpec % className, '  #  '))
+    for field in fields:
+      lines.append('  %s = Field()' % field['name'])
+    return lines
+
+  def _writeAccessor(self, field: Record, role: str) -> List[str]:
+    """Gives the function reading or writing one field, under the
+    decorator of the field that names it."""
+    viewer = self.getViewer()
+    className = viewer.getClassName()
+    function = dict(field[role], overloaded=False)
+    lines = ['  @%s.%s' % (field['name'], 'GET' if role == 'getter' else (
+        'SET'))]
+    lines.extend(self._writeDef(function))
+    shown = "%s %s::%s" % (field['shown'], className, field['cppName'])
+    if role == 'getter' and field['inPlace']:
+      infoSpec = """Reads Qt's data member '%s' in place: what it gives
+      stands for the member itself, and a change made through it changes
+      this %s. It keeps this object alive while it is held."""
+      words = infoSpec % (shown, className)
+    elif role == 'getter':
+      words = """Reads Qt's data member '%s'.""" % shown
+    else:
+      infoSpec = """Writes Qt's data member '%s'. Anything but what the
+      member holds is refused with 'TypeException'."""
+      words = infoSpec % shown
+    lines.append('    """')
+    lines.extend(self._wrapWords(' '.join(words.split()), '    '))
+    lines.append('    """')
+    if role == 'setter':
+      parameter = function['parameters'][0]
+      name = parameter['name']
+      if parameter['late'] and parameter['bring']:
+        #  The file of the class may not be brought in yet. It is
+        #  brought in here, for the test below.
+        lines.append(self._writeBringing(parameter['bring'], '    '))
+      if field['made']:
+        #  A list or tuple of Python is made into the list of Qt.
+        lines.append('    if isinstance(%s, (list, tuple)):' % name)
+        lines.append('      %s = %s(%s)' % (name, field['made'], name))
+      checked = field['checked']
+      wanted = checked[0] if len(checked) == 1 else '(%s)' % ', '.join(
+          checked)
+      lines.append('    if not isinstance(%s, %s):' % (name, wanted))
+      raised = "      raise TypeException('%s', %s, %s)" % (
+          field['name'], name, ', '.join(checked))
+      if len(raised) > _width():
+        raised = "      raise TypeException(\n          '%s', %s, %s)" % (
+            field['name'], name, ', '.join(checked))
+      lines.append(raised)
+    lines.extend(self._writeBody(function))
+    return lines
+
   def _getClassLines(self) -> List[str]:
     """Gives the class statement and everything below it."""
     viewer = self.getViewer()
@@ -1345,7 +1537,21 @@ class ClassText:
       lines.extend(self._writeBanner(sectionName))
       if sectionName == 'NAMESPACE':
         lines.append('')
-        lines.extend(self._writeNamespace())
+        namespace = self._writeNamespace()
+        fields = self._writeFields()
+        if fields:
+          #  The fields stand under the heading of the public variables.
+          place = namespace.index('  #  Public Variables') + 1
+          namespace[place:place] = fields
+        lines.extend(namespace)
+      if sectionName == 'Python API':
+        lines.extend(self._writeCopying())
+      if sectionName in ('GETTERS', 'SETTERS'):
+        role = 'getter' if sectionName == 'GETTERS' else 'setter'
+        for field in viewer.getFields():
+          if field[role] is not None:
+            lines.append('')
+            lines.extend(self._writeAccessor(field, role))
       for function in functions:
         if function['section'] != sectionName:
           continue

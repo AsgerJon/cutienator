@@ -67,6 +67,10 @@
     "ritual_ZeqRK26QPropertyBindingPrivatePtrRKDn": ["bool", "address"],
     "ritual_ZneRK26QPropertyBindingPrivatePtrRKDn": ["bool", "address"],
     "ritual_ZeqRKDnRK26QPropertyBindingPrivatePtr": ["bool", "address"],
-    "ritual_ZneRKDnRK26QPropertyBindingPrivatePtr": ["bool", "address"]
+    "ritual_ZneRKDnRK26QPropertyBindingPrivatePtr": ["bool", "address"],
+    "ritual_get_26QPropertyBindingPrivatePtr1d": ["address", "address"],
+    "ritual_set_26QPropertyBindingPrivatePtr1d": [
+      "nothing", "address", "address"
+    ]
   }
 }

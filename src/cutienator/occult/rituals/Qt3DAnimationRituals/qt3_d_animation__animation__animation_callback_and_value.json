@@ -7,6 +7,30 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1Ev": [
+      "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation25AnimationCallbackAndValueC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation25AnimationCallbackAndValue8callback": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue8callback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation25AnimationCallbackAndValue5flags": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation25AnimationCallbackAndValue5value": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation25AnimationCallbackAndValue5value": [
+      "nothing", "address", "address"
     ]
   }
 }

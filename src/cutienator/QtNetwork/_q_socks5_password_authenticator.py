@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSocks5Authenticator
@@ -56,7 +58,9 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   Every function of Qt's QSocks5PasswordAuthenticator that has a ritual and
   that Python can call so far, 3 names in all: 'beginAuthenticate',
   'continueAuthenticate', 'errorString'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QSocks5PasswordAuthenticator that Python can read are
+  attributes, 2 in all: 'userName', 'password'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +74,7 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 leans on 'QSocks5PasswordAuthenticator.
+  2 of the 7 functions Qt declares: 2 leans on 'QSocks5PasswordAuthenticator.
 
   What to expect
   --------------
@@ -111,6 +115,13 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSocks5PasswordAuthenticator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  userName = Field()
+  password = Field()
 
   #  Virtual Variables
 
@@ -118,9 +129,55 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @userName.GET
+  def _getUserName(self) -> str:
+    """
+    Reads Qt's data member 'QString QSocks5PasswordAuthenticator::userName'.
+    """
+    #  reads the data member QString QSocks5PasswordAuthenticator::userName
+    return self.uglySide.call(
+        'ritual_get_28QSocks5PasswordAuthenticator8userName',
+    )
+
+  @password.GET
+  def _getPassword(self) -> str:
+    """
+    Reads Qt's data member 'QString QSocks5PasswordAuthenticator::password'.
+    """
+    #  reads the data member QString QSocks5PasswordAuthenticator::password
+    return self.uglySide.call(
+        'ritual_get_28QSocks5PasswordAuthenticator8password',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @userName.SET
+  def _setUserName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSocks5PasswordAuthenticator::userName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userName', value, str)
+    #  writes the data member QString QSocks5PasswordAuthenticator::userName
+    self.uglySide.call(
+        'ritual_set_28QSocks5PasswordAuthenticator8userName', value,
+    )
+
+  @password.SET
+  def _setPassword(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSocks5PasswordAuthenticator::password'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('password', value, str)
+    #  writes the data member QString QSocks5PasswordAuthenticator::password
+    self.uglySide.call(
+        'ritual_set_28QSocks5PasswordAuthenticator8password', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,17 +194,27 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
   @staticmethod
   def __init__(*__, **_) -> Never:
     """
-    Qt's 'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
-    QString &userName, const QString &password)': leans on
-    'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*, bool*)',
-    which Qt's source does not mark for use from outside Qt and has no code
-    for that could be taken.
+    - Qt's 'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
+      QString &userName, const QString &password)': leans on
+      'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*,
+      bool*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
+    - Qt's 'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const
+      QSocks5PasswordAuthenticator &other)': leans on
+      'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*,
+      bool*)', which Qt's source does not mark for use from outside Qt and
+      has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSocks5PasswordAuthenticator.__init__' has no cute function yet. "
         "Qt's "
         "'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const "
         "QString &userName, const QString &password)': leans on "
+        "'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*, "
+        "bool*)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken. Qt's "
+        "'QSocks5PasswordAuthenticator::QSocks5PasswordAuthenticator(const "
+        "QSocks5PasswordAuthenticator &other)': leans on "
         "'QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket*, "
         "bool*)', which Qt's source does not mark for use from outside Qt "
         "and has no code for that could be taken.")

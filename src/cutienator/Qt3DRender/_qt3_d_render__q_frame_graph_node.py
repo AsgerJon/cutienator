@@ -13,7 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -334,3 +334,17 @@ class QFrameGraphNode(Qt3DCore.QNode):
         'ritual_ZN10Qt3DRender15QFrameGraphNode6d_funcEv',
     )
     return Qt3DRender.QFrameGraphNodePrivate._cuteAt(address)
+
+
+#  Qt's 'QList<Qt3DRender::QFrameGraphNode *>': the list of
+#  Qt3DRender::QFrameGraphNode, which 'QList[QFrameGraphNode]' gives. It is
+#  made here, so that there is one as soon as there can be a
+#  Qt3DRender::QFrameGraphNode.
+QList.createKind(
+    QFrameGraphNode, 'address',
+    make='ritual_list_make_Qt3DRender__QFrameGraphNode_ptr',
+    add='ritual_list_add_Qt3DRender__QFrameGraphNode_ptr',
+    size='ritual_list_size_Qt3DRender__QFrameGraphNode_ptr',
+    at='ritual_list_at_Qt3DRender__QFrameGraphNode_ptr',
+    drop='ritual_list_drop_Qt3DRender__QFrameGraphNode_ptr',
+)

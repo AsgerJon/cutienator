@@ -113,6 +113,8 @@
     "ritual_ZN15QJSManagedValueC1EPN3QV415ExecutionEngineE": [
       "address", "address"
     ],
-    "ritual_drop_QJSManagedValue__QJSManagedValue": ["nothing", "address"]
+    "ritual_drop_QJSManagedValue__QJSManagedValue": ["nothing", "address"],
+    "ritual_get_15QJSManagedValue1d": ["address", "address"],
+    "ritual_set_15QJSManagedValue1d": ["nothing", "address", "address"]
   }
 }

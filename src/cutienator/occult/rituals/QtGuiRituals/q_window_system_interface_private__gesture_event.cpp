@@ -46,3 +46,155 @@ void ritual_ZN29QWindowSystemInterfacePrivate12GestureEventD1Ev(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+
+//  QWindowSystemInterfacePrivate::GestureEvent::GestureEvent(const
+//      QWindowSystemInterfacePrivate::GestureEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::GestureEvent *ritual_ZN29QWindowSystemInterfacePrivate12GestureEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::GestureEvent *other) {
+  return new QWindowSystemInterfacePrivate::GestureEvent(*other);
+}
+
+//  reads the data member Qt::NativeGestureType
+//      QWindowSystemInterfacePrivate::GestureEvent::type
+extern "C" Q_DECL_EXPORT
+Qt::NativeGestureType ritual_get_29QWindowSystemInterfacePrivate12GestureEvent4type(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return self->type;
+}
+
+//  writes the data member Qt::NativeGestureType
+//      QWindowSystemInterfacePrivate::GestureEvent::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent4type(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    Qt::NativeGestureType value) {
+  self->type = value;
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::GestureEvent::pos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate12GestureEvent3pos(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return &self->pos;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::GestureEvent::pos
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent3pos(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    const QPointF *value) {
+  self->pos = *value;
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::GestureEvent::globalPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate12GestureEvent9globalPos(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return &self->globalPos;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::GestureEvent::globalPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent9globalPos(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    const QPointF *value) {
+  self->globalPos = *value;
+}
+
+//  reads the data member QPointF
+//      QWindowSystemInterfacePrivate::GestureEvent::delta
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_29QWindowSystemInterfacePrivate12GestureEvent5delta(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return &self->delta;
+}
+
+//  writes the data member QPointF
+//      QWindowSystemInterfacePrivate::GestureEvent::delta
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent5delta(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    const QPointF *value) {
+  self->delta = *value;
+}
+
+//  reads the data member int
+//      QWindowSystemInterfacePrivate::GestureEvent::fingerCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QWindowSystemInterfacePrivate12GestureEvent11fingerCount(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return self->fingerCount;
+}
+
+//  writes the data member int
+//      QWindowSystemInterfacePrivate::GestureEvent::fingerCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent11fingerCount(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    int value) {
+  self->fingerCount = value;
+}
+
+//  reads the data member qreal
+//      QWindowSystemInterfacePrivate::GestureEvent::realValue
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_29QWindowSystemInterfacePrivate12GestureEvent9realValue(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return self->realValue;
+}
+
+//  writes the data member qreal
+//      QWindowSystemInterfacePrivate::GestureEvent::realValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent9realValue(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    qreal value) {
+  self->realValue = value;
+}
+
+//  reads the data member ulong
+//      QWindowSystemInterfacePrivate::GestureEvent::sequenceId
+extern "C" Q_DECL_EXPORT
+ulong ritual_get_29QWindowSystemInterfacePrivate12GestureEvent10sequenceId(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return self->sequenceId;
+}
+
+//  writes the data member ulong
+//      QWindowSystemInterfacePrivate::GestureEvent::sequenceId
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent10sequenceId(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    ulong value) {
+  self->sequenceId = value;
+}
+
+//  reads the data member quint64
+//      QWindowSystemInterfacePrivate::GestureEvent::intValue
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_29QWindowSystemInterfacePrivate12GestureEvent8intValue(
+    QWindowSystemInterfacePrivate::GestureEvent *self) {
+  return self->intValue;
+}
+
+//  writes the data member quint64
+//      QWindowSystemInterfacePrivate::GestureEvent::intValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate12GestureEvent8intValue(
+    QWindowSystemInterfacePrivate::GestureEvent *self,
+    quint64 value) {
+  self->intValue = value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

@@ -561,3 +561,176 @@ void ritual_ZN20QCPainterRhiRenderer17textureFormatInfoEN11QRhiTexture6FormatE5Q
       byteSize,
       bytesPerPixel);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QCContext * QCPainterRhiRenderer::ctx
+extern "C" Q_DECL_EXPORT
+QCContext *ritual_get_20QCPainterRhiRenderer3ctx(
+    QCPainterRhiRenderer *self) {
+  return self->ctx;
+}
+
+//  writes the data member QCContext * QCPainterRhiRenderer::ctx
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer3ctx(
+    QCPainterRhiRenderer *self,
+    QCContext *value) {
+  self->ctx = value;
+}
+
+//  reads the data member QCRHIContext * QCPainterRhiRenderer::rhiCtx
+extern "C" Q_DECL_EXPORT
+QCRHIContext *ritual_get_20QCPainterRhiRenderer6rhiCtx(
+    QCPainterRhiRenderer *self) {
+  return self->rhiCtx;
+}
+
+//  writes the data member QCRHIContext * QCPainterRhiRenderer::rhiCtx
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer6rhiCtx(
+    QCPainterRhiRenderer *self,
+    QCRHIContext *value) {
+  self->rhiCtx = value;
+}
+
+//  reads the data member QCanvasPainter * QCPainterRhiRenderer::m_painter
+extern "C" Q_DECL_EXPORT
+QCanvasPainter *ritual_get_20QCPainterRhiRenderer9m_painter(
+    QCPainterRhiRenderer *self) {
+  return self->m_painter;
+}
+
+//  writes the data member QCanvasPainter * QCPainterRhiRenderer::m_painter
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer9m_painter(
+    QCPainterRhiRenderer *self,
+    QCanvasPainter *value) {
+  self->m_painter = value;
+}
+
+//  reads the data member QCPainterEngine * QCPainterRhiRenderer::m_e
+extern "C" Q_DECL_EXPORT
+QCPainterEngine *ritual_get_20QCPainterRhiRenderer3m_e(
+    QCPainterRhiRenderer *self) {
+  return self->m_e;
+}
+
+//  writes the data member QCPainterEngine * QCPainterRhiRenderer::m_e
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer3m_e(
+    QCPainterRhiRenderer *self,
+    QCPainterEngine *value) {
+  self->m_e = value;
+}
+
+//  reads the data member QVector<QCRhiCanvas>
+//      QCPainterRhiRenderer::m_canvases
+extern "C" Q_DECL_EXPORT
+QList<QCRhiCanvas> *ritual_get_20QCPainterRhiRenderer10m_canvases(
+    QCPainterRhiRenderer *self) {
+  return &self->m_canvases;
+}
+
+//  writes the data member QVector<QCRhiCanvas>
+//      QCPainterRhiRenderer::m_canvases
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer10m_canvases(
+    QCPainterRhiRenderer *self,
+    const QList<QCRhiCanvas> *value) {
+  self->m_canvases = *value;
+}
+
+//  reads the data member int QCPainterRhiRenderer::logFillDrawCallCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCPainterRhiRenderer20logFillDrawCallCount(
+    QCPainterRhiRenderer *self) {
+  return self->logFillDrawCallCount;
+}
+
+//  writes the data member int QCPainterRhiRenderer::logFillDrawCallCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer20logFillDrawCallCount(
+    QCPainterRhiRenderer *self,
+    int value) {
+  self->logFillDrawCallCount = value;
+}
+
+//  reads the data member int QCPainterRhiRenderer::logStrokeDrawCallCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCPainterRhiRenderer22logStrokeDrawCallCount(
+    QCPainterRhiRenderer *self) {
+  return self->logStrokeDrawCallCount;
+}
+
+//  writes the data member int QCPainterRhiRenderer::logStrokeDrawCallCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer22logStrokeDrawCallCount(
+    QCPainterRhiRenderer *self,
+    int value) {
+  self->logStrokeDrawCallCount = value;
+}
+
+//  reads the data member int QCPainterRhiRenderer::logTextDrawCallCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCPainterRhiRenderer20logTextDrawCallCount(
+    QCPainterRhiRenderer *self) {
+  return self->logTextDrawCallCount;
+}
+
+//  writes the data member int QCPainterRhiRenderer::logTextDrawCallCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer20logTextDrawCallCount(
+    QCPainterRhiRenderer *self,
+    int value) {
+  self->logTextDrawCallCount = value;
+}
+
+//  reads the data member int QCPainterRhiRenderer::logFillTriCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCPainterRhiRenderer15logFillTriCount(
+    QCPainterRhiRenderer *self) {
+  return self->logFillTriCount;
+}
+
+//  writes the data member int QCPainterRhiRenderer::logFillTriCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer15logFillTriCount(
+    QCPainterRhiRenderer *self,
+    int value) {
+  self->logFillTriCount = value;
+}
+
+//  reads the data member int QCPainterRhiRenderer::logStrokeTriCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCPainterRhiRenderer17logStrokeTriCount(
+    QCPainterRhiRenderer *self) {
+  return self->logStrokeTriCount;
+}
+
+//  writes the data member int QCPainterRhiRenderer::logStrokeTriCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer17logStrokeTriCount(
+    QCPainterRhiRenderer *self,
+    int value) {
+  self->logStrokeTriCount = value;
+}
+
+//  reads the data member int QCPainterRhiRenderer::logTextTriCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCPainterRhiRenderer15logTextTriCount(
+    QCPainterRhiRenderer *self) {
+  return self->logTextTriCount;
+}
+
+//  writes the data member int QCPainterRhiRenderer::logTextTriCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCPainterRhiRenderer15logTextTriCount(
+    QCPainterRhiRenderer *self,
+    int value) {
+  self->logTextTriCount = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QQuickLoaderIncubator(QQmlIncubator):
 
   Every function of Qt's QQuickLoaderIncubator that has a ritual and that
   Python can call so far, 2 names in all: 'statusChanged', 'setInitialState'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QQuickLoaderIncubator that Python can read are attributes, 1 in all:
+  'loader'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -82,6 +86,12 @@ class QQuickLoaderIncubator(QQmlIncubator):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLoaderIncubator, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  loader = Field()
 
   #  Virtual Variables
 
@@ -89,9 +99,37 @@ class QQuickLoaderIncubator(QQmlIncubator):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @loader.GET
+  def _getLoader(self) -> Optional[QQuickLoaderPrivate]:
+    """
+    Reads Qt's data member 'QQuickLoaderPrivate *
+    QQuickLoaderIncubator::loader'.
+    """
+    #  reads the data member QQuickLoaderPrivate *
+    #      QQuickLoaderIncubator::loader
+    address = self.uglySide.call('ritual_get_21QQuickLoaderIncubator6loader')
+    from . import QQuickLoaderPrivate
+    return QQuickLoaderPrivate._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @loader.SET
+  def _setLoader(self, value: QQuickLoaderPrivate) -> None:
+    """
+    Writes Qt's data member 'QQuickLoaderPrivate *
+    QQuickLoaderIncubator::loader'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickLoaderPrivate
+    if not isinstance(value, (QQuickLoaderPrivate, NoneType)):
+      raise TypeException('loader', value, QQuickLoaderPrivate, NoneType)
+    #  writes the data member QQuickLoaderPrivate *
+    #      QQuickLoaderIncubator::loader
+    self.uglySide.call(
+        'ritual_set_21QQuickLoaderIncubator6loader', self._addressOf(value),
+    )
 
   @overload(QObject)
   @overload(NoneType)

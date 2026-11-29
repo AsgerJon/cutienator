@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Undefined(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class Undefined(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtCbor::Undefined yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QtCbor::Undefined yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +97,54 @@ class Undefined(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Undefined:
+    """
+    Gives a new QtCbor::Undefined made by Qt's copy constructor: a C++
+    QtCbor::Undefined of its own, which Python owns, holding what this one
+    holds.
+    """
+    return Undefined(self)
+
+  def __deepcopy__(self, memo: dict) -> Undefined:
+    """As '__copy__': C++ copies a QtCbor::Undefined whole."""
+    return Undefined(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QtCbor::Undefined::Undefined()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtcbor-undefined.html#Undefined
+    """
+    #  QtCbor::Undefined::Undefined()
+    self._noteCreation(Undefined, lambda: Rituals.call(
+        'ritual_ZN6QtCbor9UndefinedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Undefined) -> None:
+    """
+    Notes what was given, for Qt's 'QtCbor::Undefined::Undefined(const
+    QtCbor::Undefined &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtcbor-undefined.html#Undefined
+
+    Parameters
+    ----------
+
+    other : Undefined
+      Passed on as a value: Qt reads the C++ QtCbor::Undefined, which stays
+      Python's own.
+    """
+    #  QtCbor::Undefined::Undefined(const QtCbor::Undefined &other)
+    self._noteCreation(Undefined, lambda: Rituals.call(
+        'ritual_ZN6QtCbor9UndefinedC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

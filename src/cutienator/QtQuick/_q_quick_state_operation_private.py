@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QObjectPrivate
@@ -24,6 +26,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QQuickStateOperation
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickStateOperationPrivate(QObjectPrivate):
@@ -40,7 +46,9 @@ class QQuickStateOperationPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickStateOperationPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickStateOperationPrivate that Python can read are attributes, 1 in all:
+  'm_state'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,12 @@ class QQuickStateOperationPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStateOperationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_state = Field()
 
   #  Virtual Variables
 
@@ -86,9 +100,40 @@ class QQuickStateOperationPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_state.GET
+  def _getM_state(self) -> Optional[QQuickState]:
+    """
+    Reads Qt's data member 'QQuickState *
+    QQuickStateOperationPrivate::m_state'.
+    """
+    #  reads the data member QQuickState *
+    #      QQuickStateOperationPrivate::m_state
+    address = self.uglySide.call(
+        'ritual_get_27QQuickStateOperationPrivate7m_state',
+    )
+    from . import QQuickState
+    return QQuickState._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_state.SET
+  def _setM_state(self, value: QQuickState) -> None:
+    """
+    Writes Qt's data member 'QQuickState *
+    QQuickStateOperationPrivate::m_state'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQuickState
+    if not isinstance(value, (QQuickState, NoneType)):
+      raise TypeException('m_state', value, QQuickState, NoneType)
+    #  writes the data member QQuickState *
+    #      QQuickStateOperationPrivate::m_state
+    self.uglySide.call(
+        'ritual_set_27QQuickStateOperationPrivate7m_state',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

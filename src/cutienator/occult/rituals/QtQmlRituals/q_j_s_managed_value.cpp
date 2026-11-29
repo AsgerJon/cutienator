@@ -460,3 +460,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QJSManagedValue__QJSManagedValue(QJSManagedValue *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QV4::Value * QJSManagedValue::d
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_15QJSManagedValue1d(QJSManagedValue *self) {
+  return self->d;
+}
+
+//  writes the data member QV4::Value * QJSManagedValue::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QJSManagedValue1d(
+    QJSManagedValue *self,
+    QV4::Value *value) {
+  self->d = value;
+}

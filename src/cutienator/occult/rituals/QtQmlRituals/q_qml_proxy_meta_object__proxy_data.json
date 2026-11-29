@@ -5,6 +5,45 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QQmlProxyMetaObject9ProxyDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQmlProxyMetaObject9ProxyDataD1Ev": ["nothing", "address"],
+    "ritual_ZN19QQmlProxyMetaObject9ProxyDataC1Ev": ["address"],
+    "ritual_ZN19QQmlProxyMetaObject9ProxyDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject9ProxyData10metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlProxyMetaObject9ProxyData10metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject9ProxyData10createFunc": [
+      "address", "address"
+    ],
+    "ritual_set_19QQmlProxyMetaObject9ProxyData10createFunc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlProxyMetaObject9ProxyData14propertyOffset": [
+      "int", "address"
+    ],
+    "ritual_set_19QQmlProxyMetaObject9ProxyData14propertyOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QQmlProxyMetaObject9ProxyData12methodOffset": [
+      "int", "address"
+    ],
+    "ritual_set_19QQmlProxyMetaObject9ProxyData12methodOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQmlProxyMetaObject__ProxyData": ["address"],
+    "ritual_list_add_QQmlProxyMetaObject__ProxyData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlProxyMetaObject__ProxyData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlProxyMetaObject__ProxyData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlProxyMetaObject__ProxyData": ["nothing", "address"]
   }
 }

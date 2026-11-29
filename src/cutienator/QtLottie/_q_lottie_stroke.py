@@ -16,10 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
 from . import QLottieBase, QLottieShape
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -57,7 +60,10 @@ class QLottieStroke(QLottieShape):
   Every function of Qt's QLottieStroke that has a ritual and that Python can
   call so far, 8 names in all: 'clone', 'updateProperties', 'render',
   'parse', 'pen', 'opacity', 'getColor', 'updateDashPattern'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QLottieStroke that Python can read are attributes, 6 in all: 'm_capStyle',
+  'm_joinStyle', 'm_miterLimit', 'm_currentDashPattern', 'm_isDashed',
+  'm_isDashPatternAnimated'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +142,83 @@ class QLottieStroke(QLottieShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLottieStroke, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_capStyle = Field()
+  m_joinStyle = Field()
+  m_miterLimit = Field()
+  m_currentDashPattern = Field()
+  m_isDashed = Field()
+  m_isDashPatternAnimated = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_capStyle.GET
+  def _getM_capStyle(self) -> Qt.PenCapStyle:
+    """
+    Reads Qt's data member 'Qt::PenCapStyle QLottieStroke::m_capStyle'.
+    """
+    #  reads the data member Qt::PenCapStyle QLottieStroke::m_capStyle
+    return Qt.PenCapStyle(self.uglySide.call(
+        'ritual_get_13QLottieStroke10m_capStyle',
+    ))
+
+  @m_joinStyle.GET
+  def _getM_joinStyle(self) -> Qt.PenJoinStyle:
+    """
+    Reads Qt's data member 'Qt::PenJoinStyle QLottieStroke::m_joinStyle'.
+    """
+    #  reads the data member Qt::PenJoinStyle QLottieStroke::m_joinStyle
+    return Qt.PenJoinStyle(self.uglySide.call(
+        'ritual_get_13QLottieStroke11m_joinStyle',
+    ))
+
+  @m_miterLimit.GET
+  def _getM_miterLimit(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLottieStroke::m_miterLimit'.
+    """
+    #  reads the data member qreal QLottieStroke::m_miterLimit
+    return self.uglySide.call('ritual_get_13QLottieStroke12m_miterLimit')
+
+  @m_currentDashPattern.GET
+  def _getM_currentDashPattern(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QLottieStroke::m_currentDashPattern'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QLottieStroke. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<qreal> QLottieStroke::m_currentDashPattern
+    address = self.uglySide.call(
+        'ritual_get_13QLottieStroke20m_currentDashPattern',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @m_isDashed.GET
+  def _getM_isDashed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieStroke::m_isDashed'.
+    """
+    #  reads the data member bool QLottieStroke::m_isDashed
+    return self.uglySide.call('ritual_get_13QLottieStroke10m_isDashed')
+
+  @m_isDashPatternAnimated.GET
+  def _getM_isDashPatternAnimated(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLottieStroke::m_isDashPatternAnimated'.
+    """
+    #  reads the data member bool QLottieStroke::m_isDashPatternAnimated
+    return self.uglySide.call(
+        'ritual_get_13QLottieStroke23m_isDashPatternAnimated',
+    )
 
   def clone(self) -> Optional[QLottieBase]:
     """
@@ -213,6 +290,83 @@ class QLottieStroke(QLottieShape):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_capStyle.SET
+  def _setM_capStyle(self, value: Qt.PenCapStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenCapStyle QLottieStroke::m_capStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenCapStyle):
+      raise TypeException('m_capStyle', value, Qt.PenCapStyle)
+    #  writes the data member Qt::PenCapStyle QLottieStroke::m_capStyle
+    self.uglySide.call('ritual_set_13QLottieStroke10m_capStyle', value.value)
+
+  @m_joinStyle.SET
+  def _setM_joinStyle(self, value: Qt.PenJoinStyle) -> None:
+    """
+    Writes Qt's data member 'Qt::PenJoinStyle QLottieStroke::m_joinStyle'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.PenJoinStyle):
+      raise TypeException('m_joinStyle', value, Qt.PenJoinStyle)
+    #  writes the data member Qt::PenJoinStyle QLottieStroke::m_joinStyle
+    self.uglySide.call(
+        'ritual_set_13QLottieStroke11m_joinStyle', value.value,
+    )
+
+  @m_miterLimit.SET
+  def _setM_miterLimit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLottieStroke::m_miterLimit'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_miterLimit', value, int, float)
+    #  writes the data member qreal QLottieStroke::m_miterLimit
+    self.uglySide.call('ritual_set_13QLottieStroke12m_miterLimit', value)
+
+  @m_currentDashPattern.SET
+  def _setM_currentDashPattern(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    QLottieStroke::m_currentDashPattern'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('m_currentDashPattern', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      QLottieStroke::m_currentDashPattern
+    self.uglySide.call(
+        'ritual_set_13QLottieStroke20m_currentDashPattern',
+        self._valueOf(value),
+    )
+
+  @m_isDashed.SET
+  def _setM_isDashed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieStroke::m_isDashed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDashed', value, bool)
+    #  writes the data member bool QLottieStroke::m_isDashed
+    self.uglySide.call('ritual_set_13QLottieStroke10m_isDashed', value)
+
+  @m_isDashPatternAnimated.SET
+  def _setM_isDashPatternAnimated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLottieStroke::m_isDashPatternAnimated'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isDashPatternAnimated', value, bool)
+    #  writes the data member bool QLottieStroke::m_isDashPatternAnimated
+    self.uglySide.call(
+        'ritual_set_13QLottieStroke23m_isDashPatternAnimated', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -220,6 +374,17 @@ class QLottieStroke(QLottieShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QLottieStroke:
+    """
+    Gives a new QLottieStroke made by Qt's copy constructor: a C++
+    QLottieStroke of its own, which Python owns, holding what this one holds.
+    """
+    return QLottieStroke(self)
+
+  def __deepcopy__(self, memo: dict) -> QLottieStroke:
+    """As '__copy__': C++ copies a QLottieStroke whole."""
+    return QLottieStroke(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

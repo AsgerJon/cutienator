@@ -42,6 +42,54 @@
     ],
     "ritual_own_ZN26QQuickRenderControlPrivate14isRenderWindowEPK7QWindow": [
       "bool", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate1q": ["address", "address"],
+    "ritual_set_26QQuickRenderControlPrivate1q": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate11initialized": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickRenderControlPrivate11initialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate6window": ["address", "address"],
+    "ritual_set_26QQuickRenderControlPrivate6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate2rc": ["address", "address"],
+    "ritual_set_26QQuickRenderControlPrivate2rc": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate3rhi": ["address", "address"],
+    "ritual_set_26QQuickRenderControlPrivate3rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate6ownRhi": ["bool", "address"],
+    "ritual_set_26QQuickRenderControlPrivate6ownRhi": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate2cb": ["address", "address"],
+    "ritual_set_26QQuickRenderControlPrivate2cb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate16offscreenSurface": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickRenderControlPrivate16offscreenSurface": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate11sampleCount": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickRenderControlPrivate11sampleCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickRenderControlPrivate11frameStatus": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickRenderControlPrivate11frameStatus": [
+      "nothing", "address", "int"
     ]
   }
 }

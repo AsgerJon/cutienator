@@ -423,3 +423,69 @@ float *ritual_ZN13Qt3DAnimation9Animation6FCurve9localTimeEi(
     int index) {
   return &(self->localTime(index));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DAnimation/6.12.0/Qt3DAnimation/private/functionrangefinder_p.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::FCurve::FCurve(const
+//      Qt3DAnimation::Animation::FCurve &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::FCurve *ritual_ZN13Qt3DAnimation9Animation6FCurveC1ERKS1_(
+    const Qt3DAnimation::Animation::FCurve *other) {
+  return new Qt3DAnimation::Animation::FCurve(*other);
+}
+
+//  reads the data member QList<float>
+//      Qt3DAnimation::Animation::FCurve::m_localTimes
+extern "C" Q_DECL_EXPORT
+QList<float> *ritual_get_13Qt3DAnimation9Animation6FCurve12m_localTimes(
+    Qt3DAnimation::Animation::FCurve *self) {
+  return &self->m_localTimes;
+}
+
+//  writes the data member QList<float>
+//      Qt3DAnimation::Animation::FCurve::m_localTimes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation6FCurve12m_localTimes(
+    Qt3DAnimation::Animation::FCurve *self,
+    const QList<float> *value) {
+  self->m_localTimes = *value;
+}
+
+//  reads the data member QList<Keyframe>
+//      Qt3DAnimation::Animation::FCurve::m_keyframes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::Keyframe> *ritual_get_13Qt3DAnimation9Animation6FCurve11m_keyframes(
+    Qt3DAnimation::Animation::FCurve *self) {
+  return &self->m_keyframes;
+}
+
+//  writes the data member QList<Keyframe>
+//      Qt3DAnimation::Animation::FCurve::m_keyframes
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation6FCurve11m_keyframes(
+    Qt3DAnimation::Animation::FCurve *self,
+    const QList<Qt3DAnimation::Animation::Keyframe> *value) {
+  self->m_keyframes = *value;
+}
+
+//  reads the data member FunctionRangeFinder
+//      Qt3DAnimation::Animation::FCurve::m_rangeFinder
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::FunctionRangeFinder *ritual_get_13Qt3DAnimation9Animation6FCurve13m_rangeFinder(
+    Qt3DAnimation::Animation::FCurve *self) {
+  return &self->m_rangeFinder;
+}
+
+//  writes the data member FunctionRangeFinder
+//      Qt3DAnimation::Animation::FCurve::m_rangeFinder
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation6FCurve13m_rangeFinder(
+    Qt3DAnimation::Animation::FCurve *self,
+    const Qt3DAnimation::Animation::FunctionRangeFinder *value) {
+  self->m_rangeFinder = *value;
+}

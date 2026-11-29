@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1Ev": ["address"],
+    "ritual_ZN17QQmlJSCompilePass20BlocksAndAnnotationsC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

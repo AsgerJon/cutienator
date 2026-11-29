@@ -654,3 +654,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QFont__QList_QFont_Tag(QList<QFont::Tag> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint QFont::resolve_mask
+extern "C" Q_DECL_EXPORT
+uint ritual_get_5QFont12resolve_mask(QFont *self) {
+  return self->resolve_mask;
+}
+
+//  writes the data member uint QFont::resolve_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QFont12resolve_mask(QFont *self, uint value) {
+  self->resolve_mask = value;
+}

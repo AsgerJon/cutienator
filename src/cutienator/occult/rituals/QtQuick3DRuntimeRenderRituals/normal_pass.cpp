@@ -43,3 +43,86 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN10NormalPassD1Ev(NormalPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/private/qssgrenderableobjects_p.h>
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+#include <QtCore/qlist.h>
+
+//  NormalPass::NormalPass()
+extern "C" Q_DECL_EXPORT
+NormalPass *ritual_ZN10NormalPassC1Ev() {
+  return new NormalPass();
+}
+
+//  NormalPass::NormalPass(const NormalPass &other)
+extern "C" Q_DECL_EXPORT
+NormalPass *ritual_ZN10NormalPassC1ERKS_(const NormalPass *other) {
+  return new NormalPass(*other);
+}
+
+//  reads the data member QSSGRenderableObjectList
+//      NormalPass::sortedOpaqueObjects
+extern "C" Q_DECL_EXPORT
+QList<QSSGRenderableObjectHandle> *ritual_get_10NormalPass19sortedOpaqueObjects(
+    NormalPass *self) {
+  return &self->sortedOpaqueObjects;
+}
+
+//  writes the data member QSSGRenderableObjectList
+//      NormalPass::sortedOpaqueObjects
+extern "C" Q_DECL_EXPORT
+void ritual_set_10NormalPass19sortedOpaqueObjects(
+    NormalPass *self,
+    const QList<QSSGRenderableObjectHandle> *value) {
+  self->sortedOpaqueObjects = *value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState NormalPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_10NormalPass2ps(NormalPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState NormalPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_10NormalPass2ps(
+    NormalPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member QSSGRhiRenderableTexture *
+//      NormalPass::normalTexture
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_10NormalPass13normalTexture(
+    NormalPass *self) {
+  return self->normalTexture;
+}
+
+//  writes the data member QSSGRhiRenderableTexture *
+//      NormalPass::normalTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_10NormalPass13normalTexture(
+    NormalPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->normalTexture = value;
+}
+
+//  reads the data member QSSGRhiRenderableTexture * NormalPass::depthBuffer
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_10NormalPass11depthBuffer(
+    NormalPass *self) {
+  return self->depthBuffer;
+}
+
+//  writes the data member QSSGRhiRenderableTexture * NormalPass::depthBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10NormalPass11depthBuffer(
+    NormalPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->depthBuffer = value;
+}

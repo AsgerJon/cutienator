@@ -35,6 +35,16 @@
     ],
     "ritual_own_ZN25QGraphicsSceneLinearIndex10removeItemEP13QGraphicsItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_25QGraphicsSceneLinearIndex7m_items": ["address", "address"],
+    "ritual_set_25QGraphicsSceneLinearIndex7m_items": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QGraphicsSceneLinearIndex19m_numSortedElements": [
+      "int", "address"
+    ],
+    "ritual_set_25QGraphicsSceneLinearIndex19m_numSortedElements": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,9 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   'profilingEnabled', 'profilingEnabledWhileWaiting', 'profilingDisabled',
   'profilingDisabledWhileWaiting', 'dataRequested', 'referenceTimeKnown'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's QQmlAbstractProfilerAdapter
+  that Python can read are attributes, 4 in all: 'service',
+  'featuresEnabled', 'waiting', 'running'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -189,12 +193,67 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlAbstractProfilerAdapter, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  service = Field()
+  featuresEnabled = Field()
+  waiting = Field()
+  running = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @service.GET
+  def _getService(self) -> Optional[QQmlProfilerService]:
+    """
+    Reads Qt's data member 'QQmlProfilerService *
+    QQmlAbstractProfilerAdapter::service'.
+    """
+    #  reads the data member QQmlProfilerService *
+    #      QQmlAbstractProfilerAdapter::service
+    address = self.uglySide.call(
+        'ritual_get_27QQmlAbstractProfilerAdapter7service',
+    )
+    from . import QQmlProfilerService
+    return QQmlProfilerService._cuteAt(address)
+
+  @featuresEnabled.GET
+  def _getFeaturesEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint64
+    QQmlAbstractProfilerAdapter::featuresEnabled'.
+    """
+    #  reads the data member quint64
+    #      QQmlAbstractProfilerAdapter::featuresEnabled
+    return self.uglySide.call(
+        'ritual_get_27QQmlAbstractProfilerAdapter15featuresEnabled',
+    )
+
+  @waiting.GET
+  def _getWaiting(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlAbstractProfilerAdapter::waiting'.
+    """
+    #  reads the data member bool QQmlAbstractProfilerAdapter::waiting
+    return self.uglySide.call(
+        'ritual_get_27QQmlAbstractProfilerAdapter7waiting',
+    )
+
+  @running.GET
+  def _getRunning(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlAbstractProfilerAdapter::running'.
+    """
+    #  reads the data member bool QQmlAbstractProfilerAdapter::running
+    return self.uglySide.call(
+        'ritual_get_27QQmlAbstractProfilerAdapter7running',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -245,6 +304,64 @@ class QQmlAbstractProfilerAdapter(QObject, QQmlProfilerDefinitions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @service.SET
+  def _setService(self, value: QQmlProfilerService) -> None:
+    """
+    Writes Qt's data member 'QQmlProfilerService *
+    QQmlAbstractProfilerAdapter::service'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlProfilerService
+    if not isinstance(value, (QQmlProfilerService, NoneType)):
+      raise TypeException('service', value, QQmlProfilerService, NoneType)
+    #  writes the data member QQmlProfilerService *
+    #      QQmlAbstractProfilerAdapter::service
+    self.uglySide.call(
+        'ritual_set_27QQmlAbstractProfilerAdapter7service',
+        self._addressOf(value),
+    )
+
+  @featuresEnabled.SET
+  def _setFeaturesEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64
+    QQmlAbstractProfilerAdapter::featuresEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('featuresEnabled', value, int)
+    #  writes the data member quint64
+    #      QQmlAbstractProfilerAdapter::featuresEnabled
+    self.uglySide.call(
+        'ritual_set_27QQmlAbstractProfilerAdapter15featuresEnabled', value,
+    )
+
+  @waiting.SET
+  def _setWaiting(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlAbstractProfilerAdapter::waiting'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waiting', value, bool)
+    #  writes the data member bool QQmlAbstractProfilerAdapter::waiting
+    self.uglySide.call(
+        'ritual_set_27QQmlAbstractProfilerAdapter7waiting', value,
+    )
+
+  @running.SET
+  def _setRunning(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlAbstractProfilerAdapter::running'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('running', value, bool)
+    #  writes the data member bool QQmlAbstractProfilerAdapter::running
+    self.uglySide.call(
+        'ritual_set_27QQmlAbstractProfilerAdapter7running', value,
+    )
 
   @overload(QQmlProfilerService)
   @overload(NoneType)

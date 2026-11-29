@@ -33,6 +33,54 @@
     "ritual_take_QLayoutPrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZN14QLayoutPrivate9replaceAtEiP11QLayoutItem": [
       "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_get_14QLayoutPrivate13insideSpacing": ["int", "address"],
+    "ritual_set_14QLayoutPrivate13insideSpacing": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate14userLeftMargin": ["int", "address"],
+    "ritual_set_14QLayoutPrivate14userLeftMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate13userTopMargin": ["int", "address"],
+    "ritual_set_14QLayoutPrivate13userTopMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate15userRightMargin": ["int", "address"],
+    "ritual_set_14QLayoutPrivate15userRightMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate16userBottomMargin": ["int", "address"],
+    "ritual_set_14QLayoutPrivate16userBottomMargin": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate8topLevel": ["unsigned int", "address"],
+    "ritual_set_14QLayoutPrivate8topLevel": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QLayoutPrivate7enabled": ["unsigned int", "address"],
+    "ritual_set_14QLayoutPrivate7enabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QLayoutPrivate9activated": ["unsigned int", "address"],
+    "ritual_set_14QLayoutPrivate9activated": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QLayoutPrivate12autoNewChild": ["unsigned int", "address"],
+    "ritual_set_14QLayoutPrivate12autoNewChild": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14QLayoutPrivate20horizontalConstraint": ["int", "address"],
+    "ritual_set_14QLayoutPrivate20horizontalConstraint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate18verticalConstraint": ["int", "address"],
+    "ritual_set_14QLayoutPrivate18verticalConstraint": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QLayoutPrivate4rect": ["address", "address"],
+    "ritual_set_14QLayoutPrivate4rect": ["nothing", "address", "address"],
+    "ritual_get_14QLayoutPrivate7menubar": ["address", "address"],
+    "ritual_set_14QLayoutPrivate7menubar": ["nothing", "address", "address"]
   }
 }

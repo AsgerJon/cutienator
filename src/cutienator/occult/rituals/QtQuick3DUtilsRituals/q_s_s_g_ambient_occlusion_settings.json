@@ -5,6 +5,40 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN28QSSGAmbientOcclusionSettingsD1Ev": ["nothing", "address"]
+    "ritual_ZN28QSSGAmbientOcclusionSettingsD1Ev": ["nothing", "address"],
+    "ritual_ZN28QSSGAmbientOcclusionSettingsC1Ev": ["address"],
+    "ritual_ZN28QSSGAmbientOcclusionSettingsC1ERKS_": ["address", "address"],
+    "ritual_get_28QSSGAmbientOcclusionSettings10aoStrength": [
+      "float", "address"
+    ],
+    "ritual_set_28QSSGAmbientOcclusionSettings10aoStrength": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QSSGAmbientOcclusionSettings10aoDistance": [
+      "float", "address"
+    ],
+    "ritual_set_28QSSGAmbientOcclusionSettings10aoDistance": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QSSGAmbientOcclusionSettings10aoSoftness": [
+      "float", "address"
+    ],
+    "ritual_set_28QSSGAmbientOcclusionSettings10aoSoftness": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QSSGAmbientOcclusionSettings6aoBias": ["float", "address"],
+    "ritual_set_28QSSGAmbientOcclusionSettings6aoBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QSSGAmbientOcclusionSettings12aoSamplerate": [
+      "int", "address"
+    ],
+    "ritual_set_28QSSGAmbientOcclusionSettings12aoSamplerate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QSSGAmbientOcclusionSettings8aoDither": ["bool", "address"],
+    "ritual_set_28QSSGAmbientOcclusionSettings8aoDither": [
+      "nothing", "address", "bool"
+    ]
   }
 }

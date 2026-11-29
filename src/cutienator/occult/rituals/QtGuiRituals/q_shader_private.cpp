@@ -54,3 +54,66 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QShaderPrivateD1Ev(QShaderPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtGui/6.12.0/QtGui/rhi/qshaderdescription.h>
+
+//  reads the data member QAtomicInt QShaderPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_14QShaderPrivate3ref(QShaderPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QShaderPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderPrivate3ref(
+    QShaderPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member int QShaderPrivate::qsbVersion
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QShaderPrivate10qsbVersion(QShaderPrivate *self) {
+  return self->qsbVersion;
+}
+
+//  writes the data member int QShaderPrivate::qsbVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderPrivate10qsbVersion(
+    QShaderPrivate *self,
+    int value) {
+  self->qsbVersion = value;
+}
+
+//  reads the data member QShader::Stage QShaderPrivate::stage
+extern "C" Q_DECL_EXPORT
+QShader::Stage ritual_get_14QShaderPrivate5stage(QShaderPrivate *self) {
+  return self->stage;
+}
+
+//  writes the data member QShader::Stage QShaderPrivate::stage
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderPrivate5stage(
+    QShaderPrivate *self,
+    QShader::Stage value) {
+  self->stage = value;
+}
+
+//  reads the data member QShaderDescription QShaderPrivate::desc
+extern "C" Q_DECL_EXPORT
+QShaderDescription *ritual_get_14QShaderPrivate4desc(QShaderPrivate *self) {
+  return &self->desc;
+}
+
+//  writes the data member QShaderDescription QShaderPrivate::desc
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QShaderPrivate4desc(
+    QShaderPrivate *self,
+    const QShaderDescription *value) {
+  self->desc = *value;
+}

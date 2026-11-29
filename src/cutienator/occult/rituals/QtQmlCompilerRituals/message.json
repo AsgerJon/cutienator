@@ -6,6 +6,17 @@
   ],
   "sigils": {
     "ritual_ZNK7Message16lineForDisablingEv": ["unsigned int", "address"],
-    "ritual_ZN7MessageD1Ev": ["nothing", "address"]
+    "ritual_ZN7MessageD1Ev": ["nothing", "address"],
+    "ritual_ZN7MessageC1Ev": ["address"],
+    "ritual_ZN7MessageC1ERKS_": ["address", "address"],
+    "ritual_get_7Message2id": ["text", "address"],
+    "ritual_set_7Message2id": ["nothing", "address", "text"],
+    "ritual_get_7Message17compilationStatus": ["int", "address"],
+    "ritual_set_7Message17compilationStatus": ["nothing", "address", "int"],
+    "ritual_list_make_Message": ["address"],
+    "ritual_list_add_Message": ["nothing", "address", "address"],
+    "ritual_list_size_Message": ["long long", "address"],
+    "ritual_list_at_Message": ["address", "address", "long long"],
+    "ritual_list_drop_Message": ["nothing", "address"]
   }
 }

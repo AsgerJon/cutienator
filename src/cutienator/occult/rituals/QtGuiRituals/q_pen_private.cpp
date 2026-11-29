@@ -56,3 +56,129 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QPenPrivateD1Ev(QPenPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QPenPrivate::QPenPrivate(const QPenPrivate &other)
+extern "C" Q_DECL_EXPORT
+QPenPrivate *ritual_ZN11QPenPrivateC1ERKS_(const QPenPrivate *other) {
+  return new QPenPrivate(*other);
+}
+
+//  reads the data member qreal QPenPrivate::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QPenPrivate5width(QPenPrivate *self) {
+  return self->width;
+}
+
+//  writes the data member qreal QPenPrivate::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate5width(QPenPrivate *self, qreal value) {
+  self->width = value;
+}
+
+//  reads the data member QBrush QPenPrivate::brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_11QPenPrivate5brush(QPenPrivate *self) {
+  return &self->brush;
+}
+
+//  writes the data member QBrush QPenPrivate::brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate5brush(QPenPrivate *self, const QBrush *value) {
+  self->brush = *value;
+}
+
+//  reads the data member Qt::PenStyle QPenPrivate::style
+extern "C" Q_DECL_EXPORT
+Qt::PenStyle ritual_get_11QPenPrivate5style(QPenPrivate *self) {
+  return self->style;
+}
+
+//  writes the data member Qt::PenStyle QPenPrivate::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate5style(QPenPrivate *self, Qt::PenStyle value) {
+  self->style = value;
+}
+
+//  reads the data member Qt::PenCapStyle QPenPrivate::capStyle
+extern "C" Q_DECL_EXPORT
+Qt::PenCapStyle ritual_get_11QPenPrivate8capStyle(QPenPrivate *self) {
+  return self->capStyle;
+}
+
+//  writes the data member Qt::PenCapStyle QPenPrivate::capStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate8capStyle(
+    QPenPrivate *self,
+    Qt::PenCapStyle value) {
+  self->capStyle = value;
+}
+
+//  reads the data member Qt::PenJoinStyle QPenPrivate::joinStyle
+extern "C" Q_DECL_EXPORT
+Qt::PenJoinStyle ritual_get_11QPenPrivate9joinStyle(QPenPrivate *self) {
+  return self->joinStyle;
+}
+
+//  writes the data member Qt::PenJoinStyle QPenPrivate::joinStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate9joinStyle(
+    QPenPrivate *self,
+    Qt::PenJoinStyle value) {
+  self->joinStyle = value;
+}
+
+//  reads the data member QList<qreal> QPenPrivate::dashPattern
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_11QPenPrivate11dashPattern(QPenPrivate *self) {
+  return &self->dashPattern;
+}
+
+//  writes the data member QList<qreal> QPenPrivate::dashPattern
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate11dashPattern(
+    QPenPrivate *self,
+    const QList<double> *value) {
+  self->dashPattern = *value;
+}
+
+//  reads the data member qreal QPenPrivate::dashOffset
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QPenPrivate10dashOffset(QPenPrivate *self) {
+  return self->dashOffset;
+}
+
+//  writes the data member qreal QPenPrivate::dashOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate10dashOffset(QPenPrivate *self, qreal value) {
+  self->dashOffset = value;
+}
+
+//  reads the data member qreal QPenPrivate::miterLimit
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_11QPenPrivate10miterLimit(QPenPrivate *self) {
+  return self->miterLimit;
+}
+
+//  writes the data member qreal QPenPrivate::miterLimit
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate10miterLimit(QPenPrivate *self, qreal value) {
+  self->miterLimit = value;
+}
+
+//  reads the data member uint QPenPrivate::cosmetic
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11QPenPrivate8cosmetic(QPenPrivate *self) {
+  return self->cosmetic;
+}
+
+//  writes the data member uint QPenPrivate::cosmetic
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QPenPrivate8cosmetic(QPenPrivate *self, uint value) {
+  self->cosmetic = value;
+}

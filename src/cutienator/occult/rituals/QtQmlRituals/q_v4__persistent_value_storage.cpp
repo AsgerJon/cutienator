@@ -69,3 +69,62 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV422PersistentValueStorage8freePageEPv(void *page) {
   QV4::PersistentValueStorage::freePage(page);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::PersistentValueStorage::PersistentValueStorage(const
+//      QV4::PersistentValueStorage &other)
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValueStorage *ritual_ZN3QV422PersistentValueStorageC1ERKS0_(
+    const QV4::PersistentValueStorage *other) {
+  return new QV4::PersistentValueStorage(*other);
+}
+
+//  reads the data member ExecutionEngine *
+//      QV4::PersistentValueStorage::engine
+extern "C" Q_DECL_EXPORT
+QV4::ExecutionEngine *ritual_get_3QV422PersistentValueStorage6engine(
+    QV4::PersistentValueStorage *self) {
+  return self->engine;
+}
+
+//  writes the data member ExecutionEngine *
+//      QV4::PersistentValueStorage::engine
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV422PersistentValueStorage6engine(
+    QV4::PersistentValueStorage *self,
+    QV4::ExecutionEngine *value) {
+  self->engine = value;
+}
+
+//  reads the data member void * QV4::PersistentValueStorage::firstPage
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV422PersistentValueStorage9firstPage(
+    QV4::PersistentValueStorage *self) {
+  return self->firstPage;
+}
+
+//  writes the data member void * QV4::PersistentValueStorage::firstPage
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV422PersistentValueStorage9firstPage(
+    QV4::PersistentValueStorage *self,
+    void *value) {
+  self->firstPage = value;
+}
+
+//  reads the data member void * QV4::PersistentValueStorage::freePageHint
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV422PersistentValueStorage12freePageHint(
+    QV4::PersistentValueStorage *self) {
+  return self->freePageHint;
+}
+
+//  writes the data member void * QV4::PersistentValueStorage::freePageHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV422PersistentValueStorage12freePageHint(
+    QV4::PersistentValueStorage *self,
+    void *value) {
+  self->freePageHint = value;
+}

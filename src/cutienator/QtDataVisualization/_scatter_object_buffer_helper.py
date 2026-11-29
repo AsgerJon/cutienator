@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +56,9 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
 
   Every function of Qt's ScatterObjectBufferHelper that has a ritual and that
   Python can call so far, 2 names in all: 'updateUVs', 'setScaleY'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  ScatterObjectBufferHelper that Python can read are attributes, 1 in all:
+  'm_scaleY'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +77,7 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   What has no ritual
   ------------------
 
-  2 of the 8 functions Qt declares: 2 leans on 'ScatterObjectBufferHelper.
+  2 of the 9 functions Qt declares: 2 leans on 'ScatterObjectBufferHelper.
 
   What to expect
   --------------
@@ -119,6 +124,12 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterObjectBufferHelper, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_scaleY = Field()
 
   #  Virtual Variables
 
@@ -126,9 +137,32 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_scaleY.GET
+  def _getM_scaleY(self) -> float:
+    """
+    Reads Qt's data member 'float ScatterObjectBufferHelper::m_scaleY'.
+    """
+    #  reads the data member float ScatterObjectBufferHelper::m_scaleY
+    return self.uglySide.call(
+        'ritual_get_25ScatterObjectBufferHelper8m_scaleY',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_scaleY.SET
+  def _setM_scaleY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float ScatterObjectBufferHelper::m_scaleY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_scaleY', value, int, float)
+    #  writes the data member float ScatterObjectBufferHelper::m_scaleY
+    self.uglySide.call(
+        'ritual_set_25ScatterObjectBufferHelper8m_scaleY', value,
+    )
 
   @overload(float)
   def setScaleY(self, scale: float) -> None:
@@ -157,6 +191,18 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ScatterObjectBufferHelper:
+    """
+    Gives a new ScatterObjectBufferHelper made by Qt's copy constructor: a
+    C++ ScatterObjectBufferHelper of its own, which Python owns, holding what
+    this one holds.
+    """
+    return ScatterObjectBufferHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> ScatterObjectBufferHelper:
+    """As '__copy__': C++ copies a ScatterObjectBufferHelper whole."""
+    return ScatterObjectBufferHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -174,6 +220,29 @@ class ScatterObjectBufferHelper(AbstractObjectHelper):
     #  ScatterObjectBufferHelper::ScatterObjectBufferHelper()
     self._noteCreation(ScatterObjectBufferHelper, lambda: Rituals.call(
         'ritual_ZN25ScatterObjectBufferHelperC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ScatterObjectBufferHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'ScatterObjectBufferHelper::ScatterObjectBufferHelper(const
+    ScatterObjectBufferHelper &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatterobjectbufferhelper.html
+
+    Parameters
+    ----------
+
+    other : ScatterObjectBufferHelper
+      Passed on as a value: Qt reads the C++ ScatterObjectBufferHelper, which
+      stays Python's own.
+    """
+    #  ScatterObjectBufferHelper::ScatterObjectBufferHelper(const
+    #      ScatterObjectBufferHelper &other)
+    self._noteCreation(ScatterObjectBufferHelper, lambda: Rituals.call(
+        'ritual_ZN25ScatterObjectBufferHelperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

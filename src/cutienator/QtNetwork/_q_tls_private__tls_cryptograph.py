@@ -72,6 +72,13 @@ class TlsCryptograph(QObject):
     QTlsPrivate::TlsCryptograph::sslContext() const': gives a type Python has
     no way to take yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 20 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -87,8 +94,8 @@ class TlsCryptograph(QObject):
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
   - Each name of Qt's QTlsPrivate::TlsCryptograph that has no cute function
-    yet, 'checkSettingSslContext', 'sslContext', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, '__init__', 'checkSettingSslContext', 'sslContext', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -396,6 +403,19 @@ class TlsCryptograph(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QTlsPrivate::TlsCryptograph::TlsCryptograph()': the class is
+    abstract, so C++ cannot make one, and the C++ class of ours does not fill
+    in every function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QTlsPrivate.TlsCryptograph.__init__' has no cute function yet. "
+        "Qt's 'QTlsPrivate::TlsCryptograph::TlsCryptograph()': the class is "
+        "abstract, so C++ cannot make one, and the C++ class of ours does "
+        "not fill in every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

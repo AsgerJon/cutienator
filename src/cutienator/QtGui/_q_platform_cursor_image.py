@@ -8,16 +8,20 @@ QPlatformCursorImage binding of the Qt C++
 #  lost.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint
   from . import QImage
@@ -42,18 +46,14 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPlatformCursorImage that has a ritual and that
   Python can call so far, 4 names in all: 'image', 'hotspot', 'set',
-  'createSystemCursor'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'createSystemCursor'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QPlatformCursorImage that Python can
+  read are attributes, 2 in all: 'cursorImage', 'hot'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
-    uchar *mask, int width, int height, int hotX, int hotY)': names 'uchar',
-    which has no cute class yet.
-  - Qt's 'void QPlatformCursorImage::set(const uchar *data, const uchar
-    *mask, int width, int height, int hotX, int hotY)': names 'uchar', which
-    has no cute class yet.
   - Qt's 'QPlatformCursorImage::~QPlatformCursorImage()': the destructor:
     Python removes its C++ QPlatformCursorImage by it, and has no other use
     for it.
@@ -70,9 +70,6 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPlatformCursorImage back gives a copy the ritual
     made for Python, in a new cute QPlatformCursorImage.
-  - Each name of Qt's QPlatformCursorImage that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,12 +112,47 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlatformCursorImage, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cursorImage = Field()
+  hot = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cursorImage.GET
+  def _getCursorImage(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QPlatformCursorImage::cursorImage' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPlatformCursorImage. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage QPlatformCursorImage::cursorImage
+    address = self.uglySide.call(
+        'ritual_get_20QPlatformCursorImage11cursorImage',
+    )
+    from . import QImage
+    return QImage._cuteInside(address, self)
+
+  @hot.GET
+  def _getHot(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint QPlatformCursorImage::hot' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPlatformCursorImage. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPoint QPlatformCursorImage::hot
+    address = self.uglySide.call('ritual_get_20QPlatformCursorImage3hot')
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
 
   def hotspot(self) -> QPoint:
     """
@@ -145,6 +177,35 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @cursorImage.SET
+  def _setCursorImage(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QPlatformCursorImage::cursorImage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('cursorImage', value, QImage)
+    #  writes the data member QImage QPlatformCursorImage::cursorImage
+    self.uglySide.call(
+        'ritual_set_20QPlatformCursorImage11cursorImage',
+        self._valueOf(value),
+    )
+
+  @hot.SET
+  def _setHot(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint QPlatformCursorImage::hot'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('hot', value, QPoint)
+    #  writes the data member QPoint QPlatformCursorImage::hot
+    self.uglySide.call(
+        'ritual_set_20QPlatformCursorImage3hot', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,22 +214,96 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlatformCursorImage:
+    """
+    Gives a new QPlatformCursorImage made by Qt's copy constructor: a C++
+    QPlatformCursorImage of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlatformCursorImage(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlatformCursorImage:
+    """As '__copy__': C++ copies a QPlatformCursorImage whole."""
+    return QPlatformCursorImage(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(list, list, int, int, int, int)
+  def __init__(
+      self,
+      data: list,
+      mask: list,
+      width: int,
+      height: int,
+      hotX: int,
+      hotY: int,
+  ) -> None:
     """
-    Qt's 'QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
-    uchar *mask, int width, int height, int hotX, int hotY)': names 'uchar',
-    which has no cute class yet.
+    Notes what was given, for Qt's
+    'QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
+    uchar *mask, int width, int height, int hotX, int hotY)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformcursorimage.html#QPlatformCursorImage
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    mask : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    hotX : int
+      Passed on as it is.
+
+    hotY : int
+      Passed on as it is.
     """
-    raise NotImplementedError(
-        "'QPlatformCursorImage.__init__' has no cute function yet. Qt's "
-        "'QPlatformCursorImage::QPlatformCursorImage(const uchar *data, "
-        "const uchar *mask, int width, int height, int hotX, int hotY)': "
-        "names 'uchar', which has no cute class yet.")
+    #  QPlatformCursorImage::QPlatformCursorImage(const uchar *data, const
+    #      uchar *mask, int width, int height, int hotX, int hotY)
+    data = (ctypes.c_ubyte * len(data))(*data)
+    mask = (ctypes.c_ubyte * len(mask))(*mask)
+    self._noteCreation(QPlatformCursorImage, lambda: Rituals.call(
+        'ritual_ZN20QPlatformCursorImageC1EPKhS1_iiii',
+        ctypes.addressof(data), ctypes.addressof(mask), width, height, hotX,
+        hotY,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlatformCursorImage) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlatformCursorImage::QPlatformCursorImage(const QPlatformCursorImage
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformcursorimage.html#QPlatformCursorImage
+
+    Parameters
+    ----------
+
+    other : QPlatformCursorImage
+      Passed on as a value: Qt reads the C++ QPlatformCursorImage, which
+      stays Python's own.
+    """
+    #  QPlatformCursorImage::QPlatformCursorImage(const QPlatformCursorImage
+    #      &other)
+    self._noteCreation(QPlatformCursorImage, lambda: Rituals.call(
+        'ritual_ZN20QPlatformCursorImageC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -207,6 +342,55 @@ class QPlatformCursorImage(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QPlatformCursorImage5imageEv')
     from . import QImage
     return QImage._cuteAt(address)
+
+  @overload(list, list, int, int, int, int)
+  def set(
+      self,
+      data: list,
+      mask: list,
+      width: int,
+      height: int,
+      hotX: int,
+      hotY: int,
+  ) -> None:
+    """
+    Calls Qt's 'void QPlatformCursorImage::set(const uchar *data, const uchar
+    *mask, int width, int height, int hotX, int hotY)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qplatformcursorimage.html#set
+
+    Parameters
+    ----------
+
+    data : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    mask : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    width : int
+      Passed on as it is.
+
+    height : int
+      Passed on as it is.
+
+    hotX : int
+      Passed on as it is.
+
+    hotY : int
+      Passed on as it is.
+    """
+    #  void QPlatformCursorImage::set(const uchar *data, const uchar *mask,
+    #      int width, int height, int hotX, int hotY)
+    data = (ctypes.c_ubyte * len(data))(*data)
+    mask = (ctypes.c_ubyte * len(mask))(*mask)
+    self.uglySide.call(
+        'ritual_ZN20QPlatformCursorImage3setEPKhS1_iiii',
+        ctypes.addressof(data), ctypes.addressof(mask), width, height, hotX,
+        hotY,
+    )
 
   @overload(QImage, int, int)
   def set(self, image: QImage, hx: int, hy: int) -> None:

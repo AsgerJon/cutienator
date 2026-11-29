@@ -85,3 +85,26 @@ id ritual_own_ZNK23QSGTexturePlatformMetal13nativeTextureEv(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  reads the data member QSGTexture * QSGTexturePlatformMetal::m_texture
+extern "C" Q_DECL_EXPORT
+QSGTexture *ritual_get_23QSGTexturePlatformMetal9m_texture(
+    QSGTexturePlatformMetal *self) {
+  return self->m_texture;
+}
+
+//  writes the data member QSGTexture * QSGTexturePlatformMetal::m_texture
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QSGTexturePlatformMetal9m_texture(
+    QSGTexturePlatformMetal *self,
+    QSGTexture *value) {
+  self->m_texture = value;
+}
+
+#endif  // QT_CONFIG(metal)

@@ -528,3 +528,92 @@ void ritual_own_ZN23QPlatformSessionManager13requestPhase2Ev(
 }
 
 #endif  // !defined(QT_NO_SESSIONMANAGER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_SESSIONMANAGER)
+
+//  reads the data member QString QPlatformSessionManager::m_sessionId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QPlatformSessionManager11m_sessionId(
+    QPlatformSessionManager *self) {
+  return new QString(self->m_sessionId);
+}
+
+//  writes the data member QString QPlatformSessionManager::m_sessionId
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSessionManager11m_sessionId(
+    QPlatformSessionManager *self,
+    const QString *value) {
+  self->m_sessionId = *value;
+}
+
+//  reads the data member QString QPlatformSessionManager::m_sessionKey
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_23QPlatformSessionManager12m_sessionKey(
+    QPlatformSessionManager *self) {
+  return new QString(self->m_sessionKey);
+}
+
+//  writes the data member QString QPlatformSessionManager::m_sessionKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSessionManager12m_sessionKey(
+    QPlatformSessionManager *self,
+    const QString *value) {
+  self->m_sessionKey = *value;
+}
+
+//  reads the data member QStringList
+//      QPlatformSessionManager::m_restartCommand
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_23QPlatformSessionManager16m_restartCommand(
+    QPlatformSessionManager *self) {
+  return &self->m_restartCommand;
+}
+
+//  writes the data member QStringList
+//      QPlatformSessionManager::m_restartCommand
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSessionManager16m_restartCommand(
+    QPlatformSessionManager *self,
+    const QList<QString> *value) {
+  self->m_restartCommand = *value;
+}
+
+//  reads the data member QStringList
+//      QPlatformSessionManager::m_discardCommand
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_23QPlatformSessionManager16m_discardCommand(
+    QPlatformSessionManager *self) {
+  return &self->m_discardCommand;
+}
+
+//  writes the data member QStringList
+//      QPlatformSessionManager::m_discardCommand
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSessionManager16m_discardCommand(
+    QPlatformSessionManager *self,
+    const QList<QString> *value) {
+  self->m_discardCommand = *value;
+}
+
+//  reads the data member QSessionManager::RestartHint
+//      QPlatformSessionManager::m_restartHint
+extern "C" Q_DECL_EXPORT
+QSessionManager::RestartHint ritual_get_23QPlatformSessionManager13m_restartHint(
+    QPlatformSessionManager *self) {
+  return self->m_restartHint;
+}
+
+//  writes the data member QSessionManager::RestartHint
+//      QPlatformSessionManager::m_restartHint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QPlatformSessionManager13m_restartHint(
+    QPlatformSessionManager *self,
+    QSessionManager::RestartHint value) {
+  self->m_restartHint = value;
+}
+
+#endif  // !defined(QT_NO_SESSIONMANAGER)

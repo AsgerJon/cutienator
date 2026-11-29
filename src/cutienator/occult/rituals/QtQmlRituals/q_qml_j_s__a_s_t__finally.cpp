@@ -262,3 +262,37 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST7Finally18lastSourceLocationEv(
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::Finally::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Block * QQmlJS::AST::Finally::statement
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::Block *ritual_get_6QQmlJS3AST7Finally9statement(
+    QQmlJS::AST::Finally *self) {
+  return self->statement;
+}
+
+//  writes the data member Block * QQmlJS::AST::Finally::statement
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST7Finally9statement(
+    QQmlJS::AST::Finally *self,
+    QQmlJS::AST::Block *value) {
+  self->statement = value;
+}
+
+//  reads the data member SourceLocation QQmlJS::AST::Finally::finallyToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST7Finally12finallyToken(
+    QQmlJS::AST::Finally *self) {
+  return &self->finallyToken;
+}
+
+//  writes the data member SourceLocation QQmlJS::AST::Finally::finallyToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST7Finally12finallyToken(
+    QQmlJS::AST::Finally *self,
+    const QQmlJS::SourceLocation *value) {
+  self->finallyToken = *value;
+}

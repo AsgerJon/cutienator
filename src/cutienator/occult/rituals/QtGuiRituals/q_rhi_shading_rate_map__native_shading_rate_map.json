@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1Ev": ["address"],
+    "ritual_ZN18QRhiShadingRateMap20NativeShadingRateMapC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QRhiShadingRateMap20NativeShadingRateMap6object": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_18QRhiShadingRateMap20NativeShadingRateMap6object": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

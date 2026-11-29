@@ -350,3 +350,42 @@ void ritual_own_ZN24QAreaLegendMarkerPrivate7updatedEv(
 }
 
 #endif  // QT_CONFIG(charts_area_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_area_chart)
+
+//  reads the data member QAreaLegendMarker * QAreaLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QAreaLegendMarker *ritual_get_24QAreaLegendMarkerPrivate5q_ptr(
+    QAreaLegendMarkerPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QAreaLegendMarker *
+//      QAreaLegendMarkerPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAreaLegendMarkerPrivate5q_ptr(
+    QAreaLegendMarkerPrivate *self,
+    QAreaLegendMarker *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member QAreaSeries * QAreaLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QAreaSeries *ritual_get_24QAreaLegendMarkerPrivate8m_series(
+    QAreaLegendMarkerPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QAreaSeries * QAreaLegendMarkerPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAreaLegendMarkerPrivate8m_series(
+    QAreaLegendMarkerPrivate *self,
+    QAreaSeries *value) {
+  self->m_series = value;
+}
+
+#endif  // QT_CONFIG(charts_area_chart)

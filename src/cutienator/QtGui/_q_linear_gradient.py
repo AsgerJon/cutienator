@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -42,7 +43,7 @@ class QLinearGradient(QGradient):
 
   Every function of Qt's QLinearGradient that has a ritual and that Python
   can call so far, 4 names in all: 'start', 'setStart', 'finalStop',
-  'setFinalStop'. It can be made from Python, in 3 ways; see '__init__'.
+  'setFinalStop'. It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -217,6 +218,18 @@ class QLinearGradient(QGradient):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QLinearGradient:
+    """
+    Gives a new QLinearGradient made by Qt's copy constructor: a C++
+    QLinearGradient of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QLinearGradient(self)
+
+  def __deepcopy__(self, memo: dict) -> QLinearGradient:
+    """As '__copy__': C++ copies a QLinearGradient whole."""
+    return QLinearGradient(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -299,6 +312,27 @@ class QLinearGradient(QGradient):
     self._noteCreation(QLinearGradient, lambda: Rituals.call(
         'ritual_ZN15QLinearGradientC1Edddd',
         xStart, yStart, xFinalStop, yFinalStop,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QLinearGradient) -> None:
+    """
+    Notes what was given, for Qt's 'QLinearGradient::QLinearGradient(const
+    QLinearGradient &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlineargradient.html#QLinearGradient
+
+    Parameters
+    ----------
+
+    other : QLinearGradient
+      Passed on as a value: Qt reads the C++ QLinearGradient, which stays
+      Python's own.
+    """
+    #  QLinearGradient::QLinearGradient(const QLinearGradient &other)
+    self._noteCreation(QLinearGradient, lambda: Rituals.call(
+        'ritual_ZN15QLinearGradientC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

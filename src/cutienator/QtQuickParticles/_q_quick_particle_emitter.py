@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -72,7 +74,16 @@ class QQuickParticleEmitter(QQuickItem):
   'particleSizeVariation', 'velocity', 'acceleration', 'maxParticleCount',
   'startTime', 'reclaculateGroupId', 'effectiveExtruder', 'isEmitConnected',
   'callSystemEmittersChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickParticleEmitter that Python can
+  read are attributes, 26 in all: 'm_particlesPerSecond',
+  'm_particleDuration', 'm_particleDurationVariation', 'm_enabled',
+  'm_system', 'm_extruder', 'm_defaultExtruder', 'm_velocity',
+  'm_acceleration', 'm_particleSize', 'm_particleEndSize',
+  'm_particleSizeVariation', 'm_startTime', 'm_overwrite', 'm_pulseLeft',
+  'm_maxParticleCount', 'm_velocity_from_movement', 'm_emitCap',
+  'm_reset_last', 'm_last_timestamp', 'm_last_emission', 'm_last_emitter',
+  'm_last_last_emitter', 'm_group', 'm_groupIdNeedRecalculation',
+  'm_groupId'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -200,12 +211,338 @@ class QQuickParticleEmitter(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleEmitter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_particlesPerSecond = Field()
+  m_particleDuration = Field()
+  m_particleDurationVariation = Field()
+  m_enabled = Field()
+  m_system = Field()
+  m_extruder = Field()
+  m_defaultExtruder = Field()
+  m_velocity = Field()
+  m_acceleration = Field()
+  m_particleSize = Field()
+  m_particleEndSize = Field()
+  m_particleSizeVariation = Field()
+  m_startTime = Field()
+  m_overwrite = Field()
+  m_pulseLeft = Field()
+  m_maxParticleCount = Field()
+  m_velocity_from_movement = Field()
+  m_emitCap = Field()
+  m_reset_last = Field()
+  m_last_timestamp = Field()
+  m_last_emission = Field()
+  m_last_emitter = Field()
+  m_last_last_emitter = Field()
+  m_group = Field()
+  m_groupIdNeedRecalculation = Field()
+  m_groupId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particlesPerSecond.GET
+  def _getM_particlesPerSecond(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickParticleEmitter::m_particlesPerSecond'.
+    """
+    #  reads the data member qreal
+    #      QQuickParticleEmitter::m_particlesPerSecond
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter20m_particlesPerSecond',
+    )
+
+  @m_particleDuration.GET
+  def _getM_particleDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleEmitter::m_particleDuration'.
+    """
+    #  reads the data member int QQuickParticleEmitter::m_particleDuration
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter18m_particleDuration',
+    )
+
+  @m_particleDurationVariation.GET
+  def _getM_particleDurationVariation(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickParticleEmitter::m_particleDurationVariation'.
+    """
+    #  reads the data member int
+    #      QQuickParticleEmitter::m_particleDurationVariation
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter27m_particleDurationVariation',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleEmitter::m_enabled'.
+    """
+    #  reads the data member bool QQuickParticleEmitter::m_enabled
+    return self.uglySide.call('ritual_get_21QQuickParticleEmitter9m_enabled')
+
+  @m_system.GET
+  def _getM_system(self) -> Optional[QQuickParticleSystem]:
+    """
+    Reads Qt's data member 'QQuickParticleSystem *
+    QQuickParticleEmitter::m_system'.
+    """
+    #  reads the data member QQuickParticleSystem *
+    #      QQuickParticleEmitter::m_system
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter8m_system',
+    )
+    from . import QQuickParticleSystem
+    return QQuickParticleSystem._cuteAt(address)
+
+  @m_extruder.GET
+  def _getM_extruder(self) -> Optional[QQuickParticleExtruder]:
+    """
+    Reads Qt's data member 'QQuickParticleExtruder *
+    QQuickParticleEmitter::m_extruder'.
+    """
+    #  reads the data member QQuickParticleExtruder *
+    #      QQuickParticleEmitter::m_extruder
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter10m_extruder',
+    )
+    from . import QQuickParticleExtruder
+    return QQuickParticleExtruder._cuteAt(address)
+
+  @m_defaultExtruder.GET
+  def _getM_defaultExtruder(self) -> Optional[QQuickParticleExtruder]:
+    """
+    Reads Qt's data member 'QQuickParticleExtruder *
+    QQuickParticleEmitter::m_defaultExtruder'.
+    """
+    #  reads the data member QQuickParticleExtruder *
+    #      QQuickParticleEmitter::m_defaultExtruder
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter17m_defaultExtruder',
+    )
+    from . import QQuickParticleExtruder
+    return QQuickParticleExtruder._cuteAt(address)
+
+  @m_velocity.GET
+  def _getM_velocity(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickParticleEmitter::m_velocity'.
+    """
+    #  reads the data member QQuickDirection *
+    #      QQuickParticleEmitter::m_velocity
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter10m_velocity',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_acceleration.GET
+  def _getM_acceleration(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickParticleEmitter::m_acceleration'.
+    """
+    #  reads the data member QQuickDirection *
+    #      QQuickParticleEmitter::m_acceleration
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter14m_acceleration',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_particleSize.GET
+  def _getM_particleSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickParticleEmitter::m_particleSize'.
+    """
+    #  reads the data member qreal QQuickParticleEmitter::m_particleSize
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter14m_particleSize',
+    )
+
+  @m_particleEndSize.GET
+  def _getM_particleEndSize(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickParticleEmitter::m_particleEndSize'.
+    """
+    #  reads the data member qreal QQuickParticleEmitter::m_particleEndSize
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter17m_particleEndSize',
+    )
+
+  @m_particleSizeVariation.GET
+  def _getM_particleSizeVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickParticleEmitter::m_particleSizeVariation'.
+    """
+    #  reads the data member qreal
+    #      QQuickParticleEmitter::m_particleSizeVariation
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter23m_particleSizeVariation',
+    )
+
+  @m_startTime.GET
+  def _getM_startTime(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleEmitter::m_startTime'.
+    """
+    #  reads the data member int QQuickParticleEmitter::m_startTime
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter11m_startTime',
+    )
+
+  @m_overwrite.GET
+  def _getM_overwrite(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleEmitter::m_overwrite'.
+    """
+    #  reads the data member bool QQuickParticleEmitter::m_overwrite
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter11m_overwrite',
+    )
+
+  @m_pulseLeft.GET
+  def _getM_pulseLeft(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleEmitter::m_pulseLeft'.
+    """
+    #  reads the data member int QQuickParticleEmitter::m_pulseLeft
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter11m_pulseLeft',
+    )
+
+  @m_maxParticleCount.GET
+  def _getM_maxParticleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleEmitter::m_maxParticleCount'.
+    """
+    #  reads the data member int QQuickParticleEmitter::m_maxParticleCount
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter18m_maxParticleCount',
+    )
+
+  @m_velocity_from_movement.GET
+  def _getM_velocity_from_movement(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickParticleEmitter::m_velocity_from_movement'.
+    """
+    #  reads the data member qreal
+    #      QQuickParticleEmitter::m_velocity_from_movement
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter24m_velocity_from_movement',
+    )
+
+  @m_emitCap.GET
+  def _getM_emitCap(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleEmitter::m_emitCap'.
+    """
+    #  reads the data member int QQuickParticleEmitter::m_emitCap
+    return self.uglySide.call('ritual_get_21QQuickParticleEmitter9m_emitCap')
+
+  @m_reset_last.GET
+  def _getM_reset_last(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickParticleEmitter::m_reset_last'.
+    """
+    #  reads the data member bool QQuickParticleEmitter::m_reset_last
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter12m_reset_last',
+    )
+
+  @m_last_timestamp.GET
+  def _getM_last_timestamp(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickParticleEmitter::m_last_timestamp'.
+    """
+    #  reads the data member qreal QQuickParticleEmitter::m_last_timestamp
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter16m_last_timestamp',
+    )
+
+  @m_last_emission.GET
+  def _getM_last_emission(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickParticleEmitter::m_last_emission'.
+    """
+    #  reads the data member qreal QQuickParticleEmitter::m_last_emission
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter15m_last_emission',
+    )
+
+  @m_last_emitter.GET
+  def _getM_last_emitter(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QQuickParticleEmitter::m_last_emitter' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickParticleEmitter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QQuickParticleEmitter::m_last_emitter
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter14m_last_emitter',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_last_last_emitter.GET
+  def _getM_last_last_emitter(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickParticleEmitter::m_last_last_emitter' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickParticleEmitter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPointF
+    #      QQuickParticleEmitter::m_last_last_emitter
+    address = self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter19m_last_last_emitter',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @m_group.GET
+  def _getM_group(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickParticleEmitter::m_group'.
+    """
+    #  reads the data member QString QQuickParticleEmitter::m_group
+    return self.uglySide.call('ritual_get_21QQuickParticleEmitter7m_group')
+
+  @m_groupIdNeedRecalculation.GET
+  def _getM_groupIdNeedRecalculation(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickParticleEmitter::m_groupIdNeedRecalculation'.
+    """
+    #  reads the data member bool
+    #      QQuickParticleEmitter::m_groupIdNeedRecalculation
+    return self.uglySide.call(
+        'ritual_get_21QQuickParticleEmitter26m_groupIdNeedRecalculation',
+    )
+
+  @m_groupId.GET
+  def _getM_groupId(self) -> int:
+    """
+    Reads Qt's data member 'QQuickParticleGroupData::ID
+    QQuickParticleEmitter::m_groupId'.
+    """
+    #  reads the data member QQuickParticleGroupData::ID
+    #      QQuickParticleEmitter::m_groupId
+    return self.uglySide.call('ritual_get_21QQuickParticleEmitter9m_groupId')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -472,6 +809,379 @@ class QQuickParticleEmitter(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particlesPerSecond.SET
+  def _setM_particlesPerSecond(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickParticleEmitter::m_particlesPerSecond'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particlesPerSecond', value, int, float)
+    #  writes the data member qreal
+    #      QQuickParticleEmitter::m_particlesPerSecond
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter20m_particlesPerSecond', value,
+    )
+
+  @m_particleDuration.SET
+  def _setM_particleDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleEmitter::m_particleDuration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particleDuration', value, int)
+    #  writes the data member int QQuickParticleEmitter::m_particleDuration
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter18m_particleDuration', value,
+    )
+
+  @m_particleDurationVariation.SET
+  def _setM_particleDurationVariation(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickParticleEmitter::m_particleDurationVariation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particleDurationVariation', value, int)
+    #  writes the data member int
+    #      QQuickParticleEmitter::m_particleDurationVariation
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter27m_particleDurationVariation',
+        value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleEmitter::m_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQuickParticleEmitter::m_enabled
+    self.uglySide.call('ritual_set_21QQuickParticleEmitter9m_enabled', value)
+
+  @m_system.SET
+  def _setM_system(self, value: QQuickParticleSystem) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleSystem *
+    QQuickParticleEmitter::m_system'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleSystem
+    if not isinstance(value, (QQuickParticleSystem, NoneType)):
+      raise TypeException('m_system', value, QQuickParticleSystem, NoneType)
+    #  writes the data member QQuickParticleSystem *
+    #      QQuickParticleEmitter::m_system
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter8m_system',
+        self._addressOf(value),
+    )
+
+  @m_extruder.SET
+  def _setM_extruder(self, value: QQuickParticleExtruder) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleExtruder *
+    QQuickParticleEmitter::m_extruder'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleExtruder
+    if not isinstance(value, (QQuickParticleExtruder, NoneType)):
+      raise TypeException(
+          'm_extruder', value, QQuickParticleExtruder, NoneType)
+    #  writes the data member QQuickParticleExtruder *
+    #      QQuickParticleEmitter::m_extruder
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter10m_extruder',
+        self._addressOf(value),
+    )
+
+  @m_defaultExtruder.SET
+  def _setM_defaultExtruder(self, value: QQuickParticleExtruder) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleExtruder *
+    QQuickParticleEmitter::m_defaultExtruder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickParticleExtruder
+    if not isinstance(value, (QQuickParticleExtruder, NoneType)):
+      raise TypeException(
+          'm_defaultExtruder', value, QQuickParticleExtruder, NoneType)
+    #  writes the data member QQuickParticleExtruder *
+    #      QQuickParticleEmitter::m_defaultExtruder
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter17m_defaultExtruder',
+        self._addressOf(value),
+    )
+
+  @m_velocity.SET
+  def _setM_velocity(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickParticleEmitter::m_velocity'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_velocity', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickParticleEmitter::m_velocity
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter10m_velocity',
+        self._addressOf(value),
+    )
+
+  @m_acceleration.SET
+  def _setM_acceleration(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickParticleEmitter::m_acceleration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_acceleration', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickParticleEmitter::m_acceleration
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter14m_acceleration',
+        self._addressOf(value),
+    )
+
+  @m_particleSize.SET
+  def _setM_particleSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickParticleEmitter::m_particleSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleSize', value, int, float)
+    #  writes the data member qreal QQuickParticleEmitter::m_particleSize
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter14m_particleSize', value,
+    )
+
+  @m_particleEndSize.SET
+  def _setM_particleEndSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickParticleEmitter::m_particleEndSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleEndSize', value, int, float)
+    #  writes the data member qreal QQuickParticleEmitter::m_particleEndSize
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter17m_particleEndSize', value,
+    )
+
+  @m_particleSizeVariation.SET
+  def _setM_particleSizeVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickParticleEmitter::m_particleSizeVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_particleSizeVariation', value, int, float)
+    #  writes the data member qreal
+    #      QQuickParticleEmitter::m_particleSizeVariation
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter23m_particleSizeVariation', value,
+    )
+
+  @m_startTime.SET
+  def _setM_startTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleEmitter::m_startTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startTime', value, int)
+    #  writes the data member int QQuickParticleEmitter::m_startTime
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter11m_startTime', value,
+    )
+
+  @m_overwrite.SET
+  def _setM_overwrite(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleEmitter::m_overwrite'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_overwrite', value, bool)
+    #  writes the data member bool QQuickParticleEmitter::m_overwrite
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter11m_overwrite', value,
+    )
+
+  @m_pulseLeft.SET
+  def _setM_pulseLeft(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleEmitter::m_pulseLeft'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pulseLeft', value, int)
+    #  writes the data member int QQuickParticleEmitter::m_pulseLeft
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter11m_pulseLeft', value,
+    )
+
+  @m_maxParticleCount.SET
+  def _setM_maxParticleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleEmitter::m_maxParticleCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_maxParticleCount', value, int)
+    #  writes the data member int QQuickParticleEmitter::m_maxParticleCount
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter18m_maxParticleCount', value,
+    )
+
+  @m_velocity_from_movement.SET
+  def _setM_velocity_from_movement(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickParticleEmitter::m_velocity_from_movement'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_velocity_from_movement', value, int, float)
+    #  writes the data member qreal
+    #      QQuickParticleEmitter::m_velocity_from_movement
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter24m_velocity_from_movement',
+        value,
+    )
+
+  @m_emitCap.SET
+  def _setM_emitCap(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleEmitter::m_emitCap'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_emitCap', value, int)
+    #  writes the data member int QQuickParticleEmitter::m_emitCap
+    self.uglySide.call('ritual_set_21QQuickParticleEmitter9m_emitCap', value)
+
+  @m_reset_last.SET
+  def _setM_reset_last(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickParticleEmitter::m_reset_last'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reset_last', value, bool)
+    #  writes the data member bool QQuickParticleEmitter::m_reset_last
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter12m_reset_last', value,
+    )
+
+  @m_last_timestamp.SET
+  def _setM_last_timestamp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickParticleEmitter::m_last_timestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_last_timestamp', value, int, float)
+    #  writes the data member qreal QQuickParticleEmitter::m_last_timestamp
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter16m_last_timestamp', value,
+    )
+
+  @m_last_emission.SET
+  def _setM_last_emission(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickParticleEmitter::m_last_emission'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_last_emission', value, int, float)
+    #  writes the data member qreal QQuickParticleEmitter::m_last_emission
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter15m_last_emission', value,
+    )
+
+  @m_last_emitter.SET
+  def _setM_last_emitter(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QQuickParticleEmitter::m_last_emitter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_last_emitter', value, QPointF)
+    #  writes the data member QPointF QQuickParticleEmitter::m_last_emitter
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter14m_last_emitter',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_last_last_emitter.SET
+  def _setM_last_last_emitter(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickParticleEmitter::m_last_last_emitter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('m_last_last_emitter', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickParticleEmitter::m_last_last_emitter
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter19m_last_last_emitter',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @m_group.SET
+  def _setM_group(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickParticleEmitter::m_group'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_group', value, str)
+    #  writes the data member QString QQuickParticleEmitter::m_group
+    self.uglySide.call('ritual_set_21QQuickParticleEmitter7m_group', value)
+
+  @m_groupIdNeedRecalculation.SET
+  def _setM_groupIdNeedRecalculation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickParticleEmitter::m_groupIdNeedRecalculation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_groupIdNeedRecalculation', value, bool)
+    #  writes the data member bool
+    #      QQuickParticleEmitter::m_groupIdNeedRecalculation
+    self.uglySide.call(
+        'ritual_set_21QQuickParticleEmitter26m_groupIdNeedRecalculation',
+        value,
+    )
+
+  @m_groupId.SET
+  def _setM_groupId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleGroupData::ID
+    QQuickParticleEmitter::m_groupId'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_groupId', value, int)
+    #  writes the data member QQuickParticleGroupData::ID
+    #      QQuickParticleEmitter::m_groupId
+    self.uglySide.call('ritual_set_21QQuickParticleEmitter9m_groupId', value)
 
   @overload(float)
   def setVelocityFromMovement(self, s: float) -> None:

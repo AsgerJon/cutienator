@@ -51,3 +51,88 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV416PropertyHashDataD1Ev(QV4::PropertyHashData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::PropertyHashData::PropertyHashData(const QV4::PropertyHashData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QV4::PropertyHashData *ritual_ZN3QV416PropertyHashDataC1ERKS0_(
+    const QV4::PropertyHashData *other) {
+  return new QV4::PropertyHashData(*other);
+}
+
+//  reads the data member int QV4::PropertyHashData::refCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV416PropertyHashData8refCount(QV4::PropertyHashData *self) {
+  return self->refCount;
+}
+
+//  writes the data member int QV4::PropertyHashData::refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416PropertyHashData8refCount(
+    QV4::PropertyHashData *self,
+    int value) {
+  self->refCount = value;
+}
+
+//  reads the data member int QV4::PropertyHashData::alloc
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV416PropertyHashData5alloc(QV4::PropertyHashData *self) {
+  return self->alloc;
+}
+
+//  writes the data member int QV4::PropertyHashData::alloc
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416PropertyHashData5alloc(
+    QV4::PropertyHashData *self,
+    int value) {
+  self->alloc = value;
+}
+
+//  reads the data member int QV4::PropertyHashData::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV416PropertyHashData4size(QV4::PropertyHashData *self) {
+  return self->size;
+}
+
+//  writes the data member int QV4::PropertyHashData::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416PropertyHashData4size(
+    QV4::PropertyHashData *self,
+    int value) {
+  self->size = value;
+}
+
+//  reads the data member int QV4::PropertyHashData::numBits
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV416PropertyHashData7numBits(QV4::PropertyHashData *self) {
+  return self->numBits;
+}
+
+//  writes the data member int QV4::PropertyHashData::numBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416PropertyHashData7numBits(
+    QV4::PropertyHashData *self,
+    int value) {
+  self->numBits = value;
+}
+
+//  reads the data member PropertyHash::Entry *
+//      QV4::PropertyHashData::entries
+extern "C" Q_DECL_EXPORT
+QV4::PropertyHash::Entry *ritual_get_3QV416PropertyHashData7entries(
+    QV4::PropertyHashData *self) {
+  return self->entries;
+}
+
+//  writes the data member PropertyHash::Entry *
+//      QV4::PropertyHashData::entries
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV416PropertyHashData7entries(
+    QV4::PropertyHashData *self,
+    QV4::PropertyHash::Entry *value) {
+  self->entries = value;
+}

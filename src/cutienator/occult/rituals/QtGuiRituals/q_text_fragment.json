@@ -23,6 +23,12 @@
     "ritual_ZNK13QTextFragment9glyphRunsEii": [
       "address", "address", "int", "int"
     ],
-    "ritual_ZN13QTextFragmentD1Ev": ["nothing", "address"]
+    "ritual_ZN13QTextFragmentD1Ev": ["nothing", "address"],
+    "ritual_get_13QTextFragment1p": ["address", "address"],
+    "ritual_set_13QTextFragment1p": ["nothing", "address", "address"],
+    "ritual_get_13QTextFragment1n": ["int", "address"],
+    "ritual_set_13QTextFragment1n": ["nothing", "address", "int"],
+    "ritual_get_13QTextFragment2ne": ["int", "address"],
+    "ritual_set_13QTextFragment2ne": ["nothing", "address", "int"]
   }
 }

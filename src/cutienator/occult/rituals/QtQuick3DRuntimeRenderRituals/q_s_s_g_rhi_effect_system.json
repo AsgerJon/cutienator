@@ -64,6 +64,53 @@
     ],
     "ritual_drop_QSSGRhiEffectSystem__QSSGRhiShaderPipelinePtr": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QSSGRhiEffectSystemC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGRhiEffectSystem9m_outSize": ["address", "address"],
+    "ritual_set_19QSSGRhiEffectSystem9m_outSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem14m_depthTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem14m_depthTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem15m_normalTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem15m_normalTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem21m_motionVectorTexture": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem21m_motionVectorTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem17m_cameraClipRange": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem17m_cameraClipRange": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem18m_currentUbufIndex": [
+      "int", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem18m_currentUbufIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem23m_currentShaderPipeline": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem23m_currentShaderPipeline": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiEffectSystem17m_currentUBufData": [
+      "address", "address"
+    ],
+    "ritual_set_19QSSGRhiEffectSystem17m_currentUBufData": [
+      "nothing", "address", "address"
     ]
   }
 }

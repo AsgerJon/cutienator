@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -40,8 +43,9 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QVideoFrameTextures that has a ritual and that
   Python can call so far, 3 names in all: 'texture', 'onFrameEndInvoked',
-  'setSourceFrame'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'setSourceFrame'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QVideoFrameTextures that Python can read are
+  attributes, 1 in all: 'm_sourceFrame'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +123,33 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QVideoFrameTextures, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sourceFrame = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceFrame.GET
+  def _getM_sourceFrame(self) -> QVideoFrame:
+    """
+    Reads Qt's data member 'QVideoFrame QVideoFrameTextures::m_sourceFrame'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QVideoFrameTextures. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVideoFrame QVideoFrameTextures::m_sourceFrame
+    address = self.uglySide.call(
+        'ritual_get_19QVideoFrameTextures13m_sourceFrame',
+    )
+    from . import QVideoFrame
+    return QVideoFrame._cuteInside(address, self)
 
   @overload(int)
   def texture(self, plane: int) -> Optional[QRhiTexture]:
@@ -156,6 +181,21 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceFrame.SET
+  def _setM_sourceFrame(self, value: QVideoFrame) -> None:
+    """
+    Writes Qt's data member 'QVideoFrame QVideoFrameTextures::m_sourceFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QVideoFrame
+    if not isinstance(value, QVideoFrame):
+      raise TypeException('m_sourceFrame', value, QVideoFrame)
+    #  writes the data member QVideoFrame QVideoFrameTextures::m_sourceFrame
+    self.uglySide.call(
+        'ritual_set_19QVideoFrameTextures13m_sourceFrame',
+        self._valueOf(value),
+    )
 
   @overload(QVideoFrame)
   def setSourceFrame(self, sourceFrame: QVideoFrame) -> None:
@@ -190,6 +230,21 @@ class QVideoFrameTextures(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QVideoFrameTextures::QVideoFrameTextures()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qvideoframetextures.html#QVideoFrameTextures
+    """
+    #  QVideoFrameTextures::QVideoFrameTextures()
+    self._noteCreation(QVideoFrameTextures, lambda: Rituals.call(
+        'ritual_ZN19QVideoFrameTexturesC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

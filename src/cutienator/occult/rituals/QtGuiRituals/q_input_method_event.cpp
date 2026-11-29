@@ -184,3 +184,85 @@ QInputMethodEvent *ritual_own_ZNK17QInputMethodEvent5cloneEv(
 }
 
 #endif  // !defined(QT_NO_INPUTMETHOD)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_INPUTMETHOD)
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QInputMethodEvent::m_preedit
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QInputMethodEvent9m_preedit(QInputMethodEvent *self) {
+  return new QString(self->m_preedit);
+}
+
+//  writes the data member QString QInputMethodEvent::m_preedit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QInputMethodEvent9m_preedit(
+    QInputMethodEvent *self,
+    const QString *value) {
+  self->m_preedit = *value;
+}
+
+//  reads the data member QString QInputMethodEvent::m_commit
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QInputMethodEvent8m_commit(QInputMethodEvent *self) {
+  return new QString(self->m_commit);
+}
+
+//  writes the data member QString QInputMethodEvent::m_commit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QInputMethodEvent8m_commit(
+    QInputMethodEvent *self,
+    const QString *value) {
+  self->m_commit = *value;
+}
+
+//  reads the data member QList<Attribute> QInputMethodEvent::m_attributes
+extern "C" Q_DECL_EXPORT
+QList<QInputMethodEvent::Attribute> *ritual_get_17QInputMethodEvent12m_attributes(
+    QInputMethodEvent *self) {
+  return &self->m_attributes;
+}
+
+//  writes the data member QList<Attribute> QInputMethodEvent::m_attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QInputMethodEvent12m_attributes(
+    QInputMethodEvent *self,
+    const QList<QInputMethodEvent::Attribute> *value) {
+  self->m_attributes = *value;
+}
+
+//  reads the data member int QInputMethodEvent::m_replacementStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QInputMethodEvent18m_replacementStart(
+    QInputMethodEvent *self) {
+  return self->m_replacementStart;
+}
+
+//  writes the data member int QInputMethodEvent::m_replacementStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QInputMethodEvent18m_replacementStart(
+    QInputMethodEvent *self,
+    int value) {
+  self->m_replacementStart = value;
+}
+
+//  reads the data member int QInputMethodEvent::m_replacementLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QInputMethodEvent19m_replacementLength(
+    QInputMethodEvent *self) {
+  return self->m_replacementLength;
+}
+
+//  writes the data member int QInputMethodEvent::m_replacementLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QInputMethodEvent19m_replacementLength(
+    QInputMethodEvent *self,
+    int value) {
+  self->m_replacementLength = value;
+}
+
+#endif  // !defined(QT_NO_INPUTMETHOD)

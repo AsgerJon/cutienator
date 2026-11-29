@@ -31,6 +31,18 @@
     ],
     "ritual_own_ZN18qdesigner_internal24ChangeCurrentPageCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal24ChangeCurrentPageCommand10m_oldIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ChangeCurrentPageCommand10m_oldIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18qdesigner_internal24ChangeCurrentPageCommand10m_newIndex": [
+      "int", "address"
+    ],
+    "ritual_set_18qdesigner_internal24ChangeCurrentPageCommand10m_newIndex": [
+      "nothing", "address", "int"
     ]
   }
 }

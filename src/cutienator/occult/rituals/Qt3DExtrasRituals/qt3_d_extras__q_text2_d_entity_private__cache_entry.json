@@ -7,6 +7,24 @@
   "sigils": {
     "ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1Ev": [
+      "address"
+    ],
+    "ritual_ZN10Qt3DExtras20QText2DEntityPrivate10CacheEntryC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate10CacheEntry10glyphCache": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate10CacheEntry10glyphCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras20QText2DEntityPrivate10CacheEntry5count": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras20QText2DEntityPrivate10CacheEntry5count": [
+      "nothing", "address", "int"
     ]
   }
 }

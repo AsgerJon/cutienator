@@ -340,3 +340,22 @@ QmlSensorReading *ritual_own_ZNK17QmlRotationSensor13createReadingEv(
     const QmlRotationSensor *self) {
   return self->QmlRotationSensor::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRotationSensor * QmlRotationSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+QRotationSensor *ritual_get_17QmlRotationSensor8m_sensor(
+    QmlRotationSensor *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QRotationSensor * QmlRotationSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QmlRotationSensor8m_sensor(
+    QmlRotationSensor *self,
+    QRotationSensor *value) {
+  self->m_sensor = value;
+}

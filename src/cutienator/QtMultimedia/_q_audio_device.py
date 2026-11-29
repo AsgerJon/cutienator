@@ -19,7 +19,7 @@ from ..QtCore import QList
 from . import QAudioFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray
   from . import QAudioDevicePrivate
@@ -47,11 +47,11 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAudioDevice that has a ritual and that Python can
-  call so far, 16 names in all: 'swap', '__eq__', '__ne__', 'isNull', 'id',
+  call so far, 17 names in all: 'swap', '__eq__', '__ne__', 'isNull', 'id',
   'description', 'isDefault', 'mode', 'isFormatSupported', 'preferredFormat',
   'minimumSampleRate', 'maximumSampleRate', 'minimumChannelCount',
-  'maximumChannelCount', 'channelConfiguration', 'handle'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'maximumChannelCount', 'supportedSampleFormats', 'channelConfiguration',
+  'handle'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +64,6 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QAudioDevice &QAudioDevice::operator=(const QAudioDevice &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QList<QAudioFormat::SampleFormat>
-    QAudioDevice::supportedSampleFormats() const': gives a type Python has no
-    way to take yet.
 
   What has no ritual
   ------------------
@@ -85,9 +82,6 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QAudioDevice back gives a copy the ritual made for
     Python, in a new cute QAudioDevice.
-  - Each name of Qt's QAudioDevice that has no cute function yet,
-    'supportedSampleFormats', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QAudioDevice, each a class in here as in C++,
@@ -286,6 +280,27 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK12QAudioDevice19maximumChannelCountEv',
     )
 
+  def supportedSampleFormats(self) -> QList[QAudioFormat.SampleFormat]:
+    """
+    Calls Qt's 'QList<QAudioFormat::SampleFormat>
+    QAudioDevice::supportedSampleFormats() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaudiodevice.html#supportedSampleFormats
+
+    Returns
+    -------
+
+    QList[QAudioFormat.SampleFormat]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QAudioFormat::SampleFormat>
+    #      QAudioDevice::supportedSampleFormats() const
+    address = self.uglySide.call(
+        'ritual_ZNK12QAudioDevice22supportedSampleFormatsEv',
+    )
+    return QList[QAudioFormat.SampleFormat]._cuteOwning(address)
+
   def channelConfiguration(self) -> QAudioFormat.ChannelConfig:
     """
     Calls Qt's 'QAudioFormat::ChannelConfig
@@ -336,6 +351,17 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QAudioDevice:
+    """
+    Gives a new QAudioDevice made by Qt's copy constructor: a C++
+    QAudioDevice of its own, which Python owns, holding what this one holds.
+    """
+    return QAudioDevice(self)
+
+  def __deepcopy__(self, memo: dict) -> QAudioDevice:
+    """As '__copy__': C++ copies a QAudioDevice whole."""
+    return QAudioDevice(self)
 
   @overload(THIS)
   def __eq__(self, other: QAudioDevice) -> bool:
@@ -493,19 +519,6 @@ class QAudioDevice(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN12QAudioDevice4swapERS_', self._addressOf(other),
     )
-
-  @staticmethod
-  def supportedSampleFormats(*__, **_) -> Never:
-    """
-    Qt's 'QList<QAudioFormat::SampleFormat>
-    QAudioDevice::supportedSampleFormats() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QAudioDevice.supportedSampleFormats' has no cute function yet. "
-        "Qt's 'QList<QAudioFormat::SampleFormat> "
-        "QAudioDevice::supportedSampleFormats() const': gives a type Python "
-        "has no way to take yet.")
 
 
 #  Qt's 'QList<QAudioDevice>': the list of QAudioDevice, which

@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QList
 from . import QTextCodec
 
@@ -37,7 +40,8 @@ class QSimpleTextCodec(QTextCodec):
   Every function of Qt's QSimpleTextCodec that has a ritual and that Python
   can call so far, 3 names in all: 'name', 'aliases', 'mibEnum'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QSimpleTextCodec that Python can read
+  are attributes, 1 in all: 'forwardIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +98,26 @@ class QSimpleTextCodec(QTextCodec):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSimpleTextCodec, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  forwardIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @forwardIndex.GET
+  def _getForwardIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QSimpleTextCodec::forwardIndex'.
+    """
+    #  reads the data member int QSimpleTextCodec::forwardIndex
+    return self.uglySide.call('ritual_get_16QSimpleTextCodec12forwardIndex')
 
   def name(self) -> QByteArray:
     """
@@ -147,6 +165,17 @@ class QSimpleTextCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @forwardIndex.SET
+  def _setForwardIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSimpleTextCodec::forwardIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('forwardIndex', value, int)
+    #  writes the data member int QSimpleTextCodec::forwardIndex
+    self.uglySide.call('ritual_set_16QSimpleTextCodec12forwardIndex', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

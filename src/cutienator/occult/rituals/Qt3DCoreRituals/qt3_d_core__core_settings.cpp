@@ -40,3 +40,22 @@ void ritual_own_ZN8Qt3DCore12CoreSettings16syncFromFrontEndEPKNS_5QNodeEb(
     bool firstTime) {
   self->Qt3DCore::CoreSettings::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCoreAspect * Qt3DCore::CoreSettings::m_aspect
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QCoreAspect *ritual_get_8Qt3DCore12CoreSettings8m_aspect(
+    Qt3DCore::CoreSettings *self) {
+  return self->m_aspect;
+}
+
+//  writes the data member QCoreAspect * Qt3DCore::CoreSettings::m_aspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12CoreSettings8m_aspect(
+    Qt3DCore::CoreSettings *self,
+    Qt3DCore::QCoreAspect *value) {
+  self->m_aspect = value;
+}

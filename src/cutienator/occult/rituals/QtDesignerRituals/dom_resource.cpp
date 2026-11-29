@@ -101,3 +101,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomResource_ptr(QList<DomResource *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomResource::m_attr_location
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11DomResource15m_attr_location(DomResource *self) {
+  return new QString(self->m_attr_location);
+}
+
+//  writes the data member QString DomResource::m_attr_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomResource15m_attr_location(
+    DomResource *self,
+    const QString *value) {
+  self->m_attr_location = *value;
+}
+
+//  reads the data member bool DomResource::m_has_attr_location
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11DomResource19m_has_attr_location(DomResource *self) {
+  return self->m_has_attr_location;
+}
+
+//  writes the data member bool DomResource::m_has_attr_location
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomResource19m_has_attr_location(
+    DomResource *self,
+    bool value) {
+  self->m_has_attr_location = value;
+}

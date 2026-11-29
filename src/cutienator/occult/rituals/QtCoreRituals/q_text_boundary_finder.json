@@ -43,6 +43,26 @@
       "long long", "address"
     ],
     "ritual_ZNK19QTextBoundaryFinder12isAtBoundaryEv": ["bool", "address"],
-    "ritual_ZNK19QTextBoundaryFinder15boundaryReasonsEv": ["int", "address"]
+    "ritual_ZNK19QTextBoundaryFinder15boundaryReasonsEv": ["int", "address"],
+    "ritual_get_19QTextBoundaryFinder1t": ["int", "address"],
+    "ritual_set_19QTextBoundaryFinder1t": ["nothing", "address", "int"],
+    "ritual_get_19QTextBoundaryFinder1s": ["text", "address"],
+    "ritual_set_19QTextBoundaryFinder1s": ["nothing", "address", "text"],
+    "ritual_get_19QTextBoundaryFinder2sv": ["text", "address"],
+    "ritual_set_19QTextBoundaryFinder2sv": ["nothing", "address", "text"],
+    "ritual_get_19QTextBoundaryFinder3pos": ["long long", "address"],
+    "ritual_set_19QTextBoundaryFinder3pos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_19QTextBoundaryFinder10freeBuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_19QTextBoundaryFinder10freeBuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QTextBoundaryFinder10attributes": ["address", "address"],
+    "ritual_set_19QTextBoundaryFinder10attributes": [
+      "nothing", "address", "address"
+    ]
   }
 }

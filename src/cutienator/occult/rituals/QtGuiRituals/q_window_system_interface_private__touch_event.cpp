@@ -35,3 +35,49 @@ void ritual_ZN29QWindowSystemInterfacePrivate10TouchEventD1Ev(
     QWindowSystemInterfacePrivate::TouchEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::TouchEvent::TouchEvent(const
+//      QWindowSystemInterfacePrivate::TouchEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::TouchEvent *ritual_ZN29QWindowSystemInterfacePrivate10TouchEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::TouchEvent *other) {
+  return new QWindowSystemInterfacePrivate::TouchEvent(*other);
+}
+
+//  reads the data member QList<QEventPoint>
+//      QWindowSystemInterfacePrivate::TouchEvent::points
+extern "C" Q_DECL_EXPORT
+QList<QEventPoint> *ritual_get_29QWindowSystemInterfacePrivate10TouchEvent6points(
+    QWindowSystemInterfacePrivate::TouchEvent *self) {
+  return &self->points;
+}
+
+//  writes the data member QList<QEventPoint>
+//      QWindowSystemInterfacePrivate::TouchEvent::points
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10TouchEvent6points(
+    QWindowSystemInterfacePrivate::TouchEvent *self,
+    const QList<QEventPoint> *value) {
+  self->points = *value;
+}
+
+//  reads the data member QEvent::Type
+//      QWindowSystemInterfacePrivate::TouchEvent::touchType
+extern "C" Q_DECL_EXPORT
+QEvent::Type ritual_get_29QWindowSystemInterfacePrivate10TouchEvent9touchType(
+    QWindowSystemInterfacePrivate::TouchEvent *self) {
+  return self->touchType;
+}
+
+//  writes the data member QEvent::Type
+//      QWindowSystemInterfacePrivate::TouchEvent::touchType
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate10TouchEvent9touchType(
+    QWindowSystemInterfacePrivate::TouchEvent *self,
+    QEvent::Type value) {
+  self->touchType = value;
+}

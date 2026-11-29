@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from ..QtCore import QMap
 
 
 class QPlaceUser(CuteMixin, metaclass=MetaCute):
@@ -186,6 +187,17 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceUser:
+    """
+    Gives a new QPlaceUser made by Qt's copy constructor: a C++ QPlaceUser of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPlaceUser(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceUser:
+    """As '__copy__': C++ copies a QPlaceUser whole."""
+    return QPlaceUser(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceUser) -> bool:
     """
@@ -321,3 +333,19 @@ class QPlaceUser(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10QPlaceUser4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QMap<QString, QPlaceUser>': the QMap from text to QPlaceUser, which
+#  'QMap[str, QPlaceUser]' gives. It is completed here, in the file of the
+#  class of its values.
+QMap.createKind(
+    str, QPlaceUser, 'value',
+    make='ritual_map_make_QMap_QString_QPlaceUser',
+    put='ritual_map_put_QMap_QString_QPlaceUser',
+    size='ritual_map_size_QMap_QString_QPlaceUser',
+    key='ritual_map_key_QMap_QString_QPlaceUser',
+    value='ritual_map_value_QMap_QString_QPlaceUser',
+    has='ritual_map_has_QMap_QString_QPlaceUser',
+    get='ritual_map_get_QMap_QString_QPlaceUser',
+    drop='ritual_map_drop_QMap_QString_QPlaceUser',
+)

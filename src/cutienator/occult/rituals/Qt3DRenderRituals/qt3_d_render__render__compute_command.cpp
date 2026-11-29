@@ -148,3 +148,58 @@ void ritual_own_ZN10Qt3DRender6Render14ComputeCommand16syncFromFrontEndEPKN8Qt3D
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      Qt3DRender::Render::ComputeCommand::m_frameCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render14ComputeCommand12m_frameCount(
+    Qt3DRender::Render::ComputeCommand *self) {
+  return self->m_frameCount;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::ComputeCommand::m_frameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14ComputeCommand12m_frameCount(
+    Qt3DRender::Render::ComputeCommand *self,
+    int value) {
+  self->m_frameCount = value;
+}
+
+//  reads the data member QComputeCommand::RunType
+//      Qt3DRender::Render::ComputeCommand::m_runType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QComputeCommand::RunType ritual_get_10Qt3DRender6Render14ComputeCommand9m_runType(
+    Qt3DRender::Render::ComputeCommand *self) {
+  return self->m_runType;
+}
+
+//  writes the data member QComputeCommand::RunType
+//      Qt3DRender::Render::ComputeCommand::m_runType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14ComputeCommand9m_runType(
+    Qt3DRender::Render::ComputeCommand *self,
+    Qt3DRender::QComputeCommand::RunType value) {
+  self->m_runType = value;
+}
+
+//  reads the data member bool
+//      Qt3DRender::Render::ComputeCommand::m_hasReachedFrameCount
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render14ComputeCommand22m_hasReachedFrameCount(
+    Qt3DRender::Render::ComputeCommand *self) {
+  return self->m_hasReachedFrameCount;
+}
+
+//  writes the data member bool
+//      Qt3DRender::Render::ComputeCommand::m_hasReachedFrameCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render14ComputeCommand22m_hasReachedFrameCount(
+    Qt3DRender::Render::ComputeCommand *self,
+    bool value) {
+  self->m_hasReachedFrameCount = value;
+}

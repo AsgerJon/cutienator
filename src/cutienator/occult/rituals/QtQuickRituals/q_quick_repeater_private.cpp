@@ -520,3 +520,90 @@ bool ritual_take_QQuickRepeaterPrivate(
 
 #endif  // QT_CONFIG(quick_repeater)
 #endif  // QT_CONFIG(quick_repeater)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_repeater)
+#if QT_CONFIG(quick_repeater)
+
+//  reads the data member bool QQuickRepeaterPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickRepeaterPrivate8ownModel(
+    QQuickRepeaterPrivate *self) {
+  return self->ownModel;
+}
+
+//  writes the data member bool QQuickRepeaterPrivate::ownModel
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickRepeaterPrivate8ownModel(
+    QQuickRepeaterPrivate *self,
+    bool value) {
+  self->ownModel = value;
+}
+
+//  reads the data member bool QQuickRepeaterPrivate::delegateValidated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickRepeaterPrivate17delegateValidated(
+    QQuickRepeaterPrivate *self) {
+  return self->delegateValidated;
+}
+
+//  writes the data member bool QQuickRepeaterPrivate::delegateValidated
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickRepeaterPrivate17delegateValidated(
+    QQuickRepeaterPrivate *self,
+    bool value) {
+  self->delegateValidated = value;
+}
+
+//  reads the data member bool QQuickRepeaterPrivate::explicitDelegate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickRepeaterPrivate16explicitDelegate(
+    QQuickRepeaterPrivate *self) {
+  return self->explicitDelegate;
+}
+
+//  writes the data member bool QQuickRepeaterPrivate::explicitDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickRepeaterPrivate16explicitDelegate(
+    QQuickRepeaterPrivate *self,
+    bool value) {
+  self->explicitDelegate = value;
+}
+
+//  reads the data member bool
+//      QQuickRepeaterPrivate::explicitDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickRepeaterPrivate27explicitDelegateModelAccess(
+    QQuickRepeaterPrivate *self) {
+  return self->explicitDelegateModelAccess;
+}
+
+//  writes the data member bool
+//      QQuickRepeaterPrivate::explicitDelegateModelAccess
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickRepeaterPrivate27explicitDelegateModelAccess(
+    QQuickRepeaterPrivate *self,
+    bool value) {
+  self->explicitDelegateModelAccess = value;
+}
+
+//  reads the data member int QQuickRepeaterPrivate::itemCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickRepeaterPrivate9itemCount(
+    QQuickRepeaterPrivate *self) {
+  return self->itemCount;
+}
+
+//  writes the data member int QQuickRepeaterPrivate::itemCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickRepeaterPrivate9itemCount(
+    QQuickRepeaterPrivate *self,
+    int value) {
+  self->itemCount = value;
+}
+
+#endif  // QT_CONFIG(quick_repeater)
+#endif  // QT_CONFIG(quick_repeater)

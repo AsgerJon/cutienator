@@ -1170,3 +1170,52 @@ void ritual_own_ZN18QQuickShaderEffect10itemChangeEN10QQuickItem10ItemChangeERKN
 
 #endif  // QT_CONFIG(quick_shadereffect)
 #endif  // QT_CONFIG(quick_shadereffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+#include <QtCore/qlist.h>
+
+//  QList<QQuickShaderEffect *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickShaderEffect *> *ritual_list_make_QQuickShaderEffect_ptr() {
+  return new QList<QQuickShaderEffect *>();
+}
+
+//  void QList<QQuickShaderEffect *>::append(const QQuickShaderEffect *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickShaderEffect_ptr(
+    QList<QQuickShaderEffect *> *self,
+    QQuickShaderEffect *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickShaderEffect *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickShaderEffect_ptr(
+    const QList<QQuickShaderEffect *> *self) {
+  return self->size();
+}
+
+//  const QQuickShaderEffect * &QList<QQuickShaderEffect *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QQuickShaderEffect *ritual_list_at_QQuickShaderEffect_ptr(
+    const QList<QQuickShaderEffect *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickShaderEffect *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickShaderEffect_ptr(
+    QList<QQuickShaderEffect *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(quick_shadereffect)
+#endif  // QT_CONFIG(quick_shadereffect)

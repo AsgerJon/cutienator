@@ -43,6 +43,16 @@
     ],
     "ritual_own_ZN24QLottieRepeaterTransform16updatePropertiesEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_24QLottieRepeaterTransform8m_copies": ["int", "address"],
+    "ritual_set_24QLottieRepeaterTransform8m_copies": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QLottieRepeaterTransform11m_opacities": [
+      "address", "address"
+    ],
+    "ritual_set_24QLottieRepeaterTransform11m_opacities": [
+      "nothing", "address", "address"
     ]
   }
 }

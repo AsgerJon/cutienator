@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtCore import QMap, QSharedData
 from . import QGeoManeuver
 
@@ -52,9 +55,12 @@ class QGeoManeuverPrivate(QSharedData):
   'id', 'setId', 'position', 'setPosition', 'text', 'setText', 'direction',
   'setDirection', 'timeToNextInstruction', 'setTimeToNextInstruction',
   'distanceToNextInstruction', 'setDistanceToNextInstruction', 'waypoint',
-  'setWaypoint', 'extendedAttributes', 'setExtendedAttributes'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'setWaypoint', 'extendedAttributes', 'setExtendedAttributes'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QGeoManeuverPrivate that Python can read are attributes, 9 in all: 'm_id',
+  'm_position', 'm_text', 'm_waypoint', 'm_extendedAttributes',
+  'm_distanceToNextInstruction', 'm_direction', 'm_timeToNextInstruction',
+  'm_valid'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +105,131 @@ class QGeoManeuverPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoManeuverPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_id = Field()
+  m_position = Field()
+  m_text = Field()
+  m_waypoint = Field()
+  m_extendedAttributes = Field()
+  m_distanceToNextInstruction = Field()
+  m_direction = Field()
+  m_timeToNextInstruction = Field()
+  m_valid = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.GET
+  def _getM_id(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoManeuverPrivate::m_id'.
+    """
+    #  reads the data member QString QGeoManeuverPrivate::m_id
+    return self.uglySide.call('ritual_get_19QGeoManeuverPrivate4m_id')
+
+  @m_position.GET
+  def _getM_position(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate QGeoManeuverPrivate::m_position'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoManeuverPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoCoordinate QGeoManeuverPrivate::m_position
+    address = self.uglySide.call(
+        'ritual_get_19QGeoManeuverPrivate10m_position',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
+  @m_text.GET
+  def _getM_text(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoManeuverPrivate::m_text'.
+    """
+    #  reads the data member QString QGeoManeuverPrivate::m_text
+    return self.uglySide.call('ritual_get_19QGeoManeuverPrivate6m_text')
+
+  @m_waypoint.GET
+  def _getM_waypoint(self) -> QGeoCoordinate:
+    """
+    Reads Qt's data member 'QGeoCoordinate QGeoManeuverPrivate::m_waypoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoManeuverPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QGeoCoordinate QGeoManeuverPrivate::m_waypoint
+    address = self.uglySide.call(
+        'ritual_get_19QGeoManeuverPrivate10m_waypoint',
+    )
+    from ..QtPositioning import QGeoCoordinate
+    return QGeoCoordinate._cuteInside(address, self)
+
+  @m_extendedAttributes.GET
+  def _getM_extendedAttributes(self) -> QMap[str, QVariant]:
+    """
+    Reads Qt's data member 'QVariantMap
+    QGeoManeuverPrivate::m_extendedAttributes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoManeuverPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVariantMap
+    #      QGeoManeuverPrivate::m_extendedAttributes
+    address = self.uglySide.call(
+        'ritual_get_19QGeoManeuverPrivate20m_extendedAttributes',
+    )
+    from ..QtCore import QVariant
+    return QMap[str, QVariant]._cuteInside(address, self)
+
+  @m_distanceToNextInstruction.GET
+  def _getM_distanceToNextInstruction(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QGeoManeuverPrivate::m_distanceToNextInstruction'.
+    """
+    #  reads the data member qreal
+    #      QGeoManeuverPrivate::m_distanceToNextInstruction
+    return self.uglySide.call(
+        'ritual_get_19QGeoManeuverPrivate27m_distanceToNextInstruction',
+    )
+
+  @m_direction.GET
+  def _getM_direction(self) -> QGeoManeuver.InstructionDirection:
+    """
+    Reads Qt's data member 'QGeoManeuver::InstructionDirection
+    QGeoManeuverPrivate::m_direction'.
+    """
+    #  reads the data member QGeoManeuver::InstructionDirection
+    #      QGeoManeuverPrivate::m_direction
+    return QGeoManeuver.InstructionDirection(self.uglySide.call(
+        'ritual_get_19QGeoManeuverPrivate11m_direction',
+    ))
+
+  @m_timeToNextInstruction.GET
+  def _getM_timeToNextInstruction(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGeoManeuverPrivate::m_timeToNextInstruction'.
+    """
+    #  reads the data member int QGeoManeuverPrivate::m_timeToNextInstruction
+    return self.uglySide.call(
+        'ritual_get_19QGeoManeuverPrivate23m_timeToNextInstruction',
+    )
+
+  @m_valid.GET
+  def _getM_valid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoManeuverPrivate::m_valid'.
+    """
+    #  reads the data member bool QGeoManeuverPrivate::m_valid
+    return self.uglySide.call('ritual_get_19QGeoManeuverPrivate7m_valid')
 
   @overload(THIS)
   def equals(self, other: QGeoManeuverPrivate) -> bool:
@@ -273,6 +398,136 @@ class QGeoManeuverPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_id.SET
+  def _setM_id(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoManeuverPrivate::m_id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_id', value, str)
+    #  writes the data member QString QGeoManeuverPrivate::m_id
+    self.uglySide.call('ritual_set_19QGeoManeuverPrivate4m_id', value)
+
+  @m_position.SET
+  def _setM_position(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate QGeoManeuverPrivate::m_position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('m_position', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate QGeoManeuverPrivate::m_position
+    self.uglySide.call(
+        'ritual_set_19QGeoManeuverPrivate10m_position', self._valueOf(value),
+    )
+
+  @m_text.SET
+  def _setM_text(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoManeuverPrivate::m_text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_text', value, str)
+    #  writes the data member QString QGeoManeuverPrivate::m_text
+    self.uglySide.call('ritual_set_19QGeoManeuverPrivate6m_text', value)
+
+  @m_waypoint.SET
+  def _setM_waypoint(self, value: QGeoCoordinate) -> None:
+    """
+    Writes Qt's data member 'QGeoCoordinate QGeoManeuverPrivate::m_waypoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoCoordinate
+    if not isinstance(value, QGeoCoordinate):
+      raise TypeException('m_waypoint', value, QGeoCoordinate)
+    #  writes the data member QGeoCoordinate QGeoManeuverPrivate::m_waypoint
+    self.uglySide.call(
+        'ritual_set_19QGeoManeuverPrivate10m_waypoint', self._valueOf(value),
+    )
+
+  @m_extendedAttributes.SET
+  def _setM_extendedAttributes(self, value: QMap[str, QVariant]) -> None:
+    """
+    Writes Qt's data member 'QVariantMap
+    QGeoManeuverPrivate::m_extendedAttributes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if isinstance(value, (list, tuple)):
+      value = QMap[str, QVariant](value)
+    if not isinstance(value, QMap[str, QVariant]):
+      raise TypeException('m_extendedAttributes', value, QMap[str, QVariant])
+    #  writes the data member QVariantMap
+    #      QGeoManeuverPrivate::m_extendedAttributes
+    self.uglySide.call(
+        'ritual_set_19QGeoManeuverPrivate20m_extendedAttributes',
+        self._valueOf(value),
+    )
+
+  @m_distanceToNextInstruction.SET
+  def _setM_distanceToNextInstruction(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QGeoManeuverPrivate::m_distanceToNextInstruction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distanceToNextInstruction', value, int, float)
+    #  writes the data member qreal
+    #      QGeoManeuverPrivate::m_distanceToNextInstruction
+    self.uglySide.call(
+        'ritual_set_19QGeoManeuverPrivate27m_distanceToNextInstruction',
+        value,
+    )
+
+  @m_direction.SET
+  def _setM_direction(
+      self,
+      value: QGeoManeuver.InstructionDirection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QGeoManeuver::InstructionDirection
+    QGeoManeuverPrivate::m_direction'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoManeuver.InstructionDirection):
+      raise TypeException(
+          'm_direction', value, QGeoManeuver.InstructionDirection)
+    #  writes the data member QGeoManeuver::InstructionDirection
+    #      QGeoManeuverPrivate::m_direction
+    self.uglySide.call(
+        'ritual_set_19QGeoManeuverPrivate11m_direction', value.value,
+    )
+
+  @m_timeToNextInstruction.SET
+  def _setM_timeToNextInstruction(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGeoManeuverPrivate::m_timeToNextInstruction'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeToNextInstruction', value, int)
+    #  writes the data member int
+    #      QGeoManeuverPrivate::m_timeToNextInstruction
+    self.uglySide.call(
+        'ritual_set_19QGeoManeuverPrivate23m_timeToNextInstruction', value,
+    )
+
+  @m_valid.SET
+  def _setM_valid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoManeuverPrivate::m_valid'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_valid', value, bool)
+    #  writes the data member bool QGeoManeuverPrivate::m_valid
+    self.uglySide.call('ritual_set_19QGeoManeuverPrivate7m_valid', value)
 
   @overload(bool)
   def setValid(self, valid: bool) -> None:
@@ -478,9 +733,59 @@ class QGeoManeuverPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGeoManeuverPrivate:
+    """
+    Gives a new QGeoManeuverPrivate made by Qt's copy constructor: a C++
+    QGeoManeuverPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGeoManeuverPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoManeuverPrivate:
+    """As '__copy__': C++ copies a QGeoManeuverPrivate whole."""
+    return QGeoManeuverPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoManeuverPrivate::QGeoManeuverPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomaneuverprivate.html#QGeoManeuverPrivate
+    """
+    #  QGeoManeuverPrivate::QGeoManeuverPrivate()
+    self._noteCreation(QGeoManeuverPrivate, lambda: Rituals.call(
+        'ritual_ZN19QGeoManeuverPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoManeuverPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoManeuverPrivate::QGeoManeuverPrivate(const QGeoManeuverPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeomaneuverprivate.html#QGeoManeuverPrivate
+
+    Parameters
+    ----------
+
+    other : QGeoManeuverPrivate
+      Passed on as a value: Qt reads the C++ QGeoManeuverPrivate, which stays
+      Python's own.
+    """
+    #  QGeoManeuverPrivate::QGeoManeuverPrivate(const QGeoManeuverPrivate
+    #      &other)
+    self._noteCreation(QGeoManeuverPrivate, lambda: Rituals.call(
+        'ritual_ZN19QGeoManeuverPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

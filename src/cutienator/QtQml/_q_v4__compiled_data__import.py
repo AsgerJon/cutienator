@@ -14,10 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 
@@ -34,7 +37,9 @@ class Import(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QV4::CompiledData::Import yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::CompiledData::Import that Python can read are attributes, 2 in all:
+  'location', 'version'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,6 +99,13 @@ class Import(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::Import, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  location = Field()
+  version = Field()
 
   #  Virtual Variables
 
@@ -101,9 +113,69 @@ class Import(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Import::location' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::CompiledData::Import. It keeps this object alive while it is held.
+    """
+    #  reads the data member Location QV4::CompiledData::Import::location
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData6Import8location',
+    )
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
+  @version.GET
+  def _getVersion(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision QV4::CompiledData::Import::version'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::CompiledData::Import. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QTypeRevision QV4::CompiledData::Import::version
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData6Import7version',
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QV4::CompiledData::Import::location'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member Location QV4::CompiledData::Import::location
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData6Import8location',
+        self._valueOf(value),
+    )
+
+  @version.SET
+  def _setVersion(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision
+    QV4::CompiledData::Import::version'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('version', value, QTypeRevision)
+    #  writes the data member QTypeRevision
+    #      QV4::CompiledData::Import::version
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData6Import7version', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -112,6 +184,18 @@ class Import(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Import:
+    """
+    Gives a new QV4::CompiledData::Import made by Qt's copy constructor: a
+    C++ QV4::CompiledData::Import of its own, which Python owns, holding what
+    this one holds.
+    """
+    return Import(self)
+
+  def __deepcopy__(self, memo: dict) -> Import:
+    """As '__copy__': C++ copies a QV4::CompiledData::Import whole."""
+    return Import(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -129,6 +213,28 @@ class Import(CuteMixin, metaclass=MetaCute):
     #  QV4::CompiledData::Import::Import()
     self._noteCreation(Import, lambda: Rituals.call(
         'ritual_ZN3QV412CompiledData6ImportC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Import) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::CompiledData::Import::Import(const
+    QV4::CompiledData::Import &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-import.html#Import
+
+    Parameters
+    ----------
+
+    other : Import
+      Passed on as a value: Qt reads the C++ QV4::CompiledData::Import, which
+      stays Python's own.
+    """
+    #  QV4::CompiledData::Import::Import(const QV4::CompiledData::Import
+    #      &other)
+    self._noteCreation(Import, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData6ImportC1ERKS1_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

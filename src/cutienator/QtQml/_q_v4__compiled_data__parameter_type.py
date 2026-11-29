@@ -15,9 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..occult import Rituals
 
 
 class ParameterType(CuteMixin, metaclass=MetaCute):
@@ -35,9 +37,8 @@ class ParameterType(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CompiledData::ParameterType that has a ritual
   and that Python can call so far, 4 names in all: 'set',
-  'indexIsCommonType', 'isList', 'typeNameIndexOrCommonType'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'indexIsCommonType', 'isList', 'typeNameIndexOrCommonType'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -159,9 +160,61 @@ class ParameterType(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ParameterType:
+    """
+    Gives a new QV4::CompiledData::ParameterType made by Qt's copy
+    constructor: a C++ QV4::CompiledData::ParameterType of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ParameterType(self)
+
+  def __deepcopy__(self, memo: dict) -> ParameterType:
+    """As '__copy__': C++ copies a QV4::CompiledData::ParameterType whole."""
+    return ParameterType(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::ParameterType::ParameterType()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-parametertype.html#ParameterType
+    """
+    #  QV4::CompiledData::ParameterType::ParameterType()
+    self._noteCreation(ParameterType, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData13ParameterTypeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParameterType) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::CompiledData::ParameterType::ParameterType(const
+    QV4::CompiledData::ParameterType &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-compileddata-parametertype.html#ParameterType
+
+    Parameters
+    ----------
+
+    other : ParameterType
+      Passed on as a value: Qt reads the C++
+      QV4::CompiledData::ParameterType, which stays Python's own.
+    """
+    #  QV4::CompiledData::ParameterType::ParameterType(const
+    #      QV4::CompiledData::ParameterType &other)
+    self._noteCreation(ParameterType, lambda: Rituals.call(
+        'ritual_ZN3QV412CompiledData13ParameterTypeC1ERKS1_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

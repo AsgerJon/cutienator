@@ -64,7 +64,7 @@ class QListView(QAbstractItemView):
   -----------
 
   Every function of Qt's QListView that has a ritual and that Python can call
-  so far, 71 names in all: 'metaObject', 'tr', 'setMovement', 'movement',
+  so far, 72 names in all: 'metaObject', 'tr', 'setMovement', 'movement',
   'setFlow', 'flow', 'setWrapping', 'isWrapping', 'setResizeMode',
   'resizeMode', 'setLayoutMode', 'layoutMode', 'setSpacing', 'spacing',
   'setBatchSize', 'batchSize', 'setGridSize', 'gridSize', 'setViewMode',
@@ -74,15 +74,15 @@ class QListView(QAbstractItemView):
   'isSelectionRectVisible', 'setItemAlignment', 'itemAlignment',
   'visualRect', 'scrollTo', 'indexAt', 'doItemsLayout', 'reset',
   'setRootIndex', 'indexesMoved', 'event', 'scrollContentsBy',
-  'resizeContents', 'contentsSize', 'rowsInserted', 'rowsAboutToBeRemoved',
-  'mouseMoveEvent', 'mouseReleaseEvent', 'wheelEvent', 'timerEvent',
-  'resizeEvent', 'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'startDrag',
-  'initViewItemOption', 'paintEvent', 'horizontalOffset', 'verticalOffset',
-  'rectForIndex', 'setPositionForIndex', 'setSelection',
-  'visualRegionForSelection', 'selectedIndexes', 'updateGeometries',
-  'isIndexHidden', 'selectionChanged', 'currentChanged', 'viewportSizeHint',
-  'visualIndex', 'd_func'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'resizeContents', 'contentsSize', 'dataChanged', 'rowsInserted',
+  'rowsAboutToBeRemoved', 'mouseMoveEvent', 'mouseReleaseEvent',
+  'wheelEvent', 'timerEvent', 'resizeEvent', 'dragMoveEvent',
+  'dragLeaveEvent', 'dropEvent', 'startDrag', 'initViewItemOption',
+  'paintEvent', 'horizontalOffset', 'verticalOffset', 'rectForIndex',
+  'setPositionForIndex', 'setSelection', 'visualRegionForSelection',
+  'selectedIndexes', 'updateGeometries', 'isIndexHidden', 'selectionChanged',
+  'currentChanged', 'viewportSizeHint', 'visualIndex', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +93,6 @@ class QListView(QAbstractItemView):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QListView::~QListView()': the destructor: Python never removes a
     C++ QListView.
-  - Qt's 'void QListView::dataChanged(const QModelIndex &topLeft, const
-    QModelIndex &bottomRight, const QList<int> &roles)': names 'QList<int>',
-    which has no cute class yet.
   - Qt's 'QModelIndex QListView::moveCursor(CursorAction cursorAction,
     Qt::KeyboardModifiers modifiers)': names the enum
     'QAbstractItemView::CursorAction', whose class cannot be named here.
@@ -1286,6 +1283,43 @@ class QListView(QAbstractItemView):
     #  void QListView::resizeContents(int width, int height)
     self.uglySide.call(
         'ritual_ZN9QListView14resizeContentsEii', width, height,
+    )
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QListView::dataChanged(const QModelIndex &topLeft, const
+    QModelIndex &bottomRight, const QList<int> &roles)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistview.html#dataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QListView::dataChanged(const QModelIndex &topLeft, const
+    #      QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN9QListView11dataChangedERK11QModelIndexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
     )
 
   @overload(QModelIndex, int, int)

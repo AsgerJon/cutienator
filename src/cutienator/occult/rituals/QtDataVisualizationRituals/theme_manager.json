@@ -95,6 +95,16 @@
     "ritual_ZN12ThemeManager13setColorStyleEP8Q3DThemeNS0_10ColorStyleE": [
       "nothing", "address", "int"
     ],
-    "ritual_take_ThemeManager": ["bool", "address", "chars", "address"]
+    "ritual_take_ThemeManager": ["bool", "address", "chars", "address"],
+    "ritual_get_12ThemeManager13m_activeTheme": ["address", "address"],
+    "ritual_set_12ThemeManager13m_activeTheme": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12ThemeManager8m_themes": ["address", "address"],
+    "ritual_set_12ThemeManager8m_themes": ["nothing", "address", "address"],
+    "ritual_get_12ThemeManager12m_controller": ["address", "address"],
+    "ritual_set_12ThemeManager12m_controller": [
+      "nothing", "address", "address"
+    ]
   }
 }

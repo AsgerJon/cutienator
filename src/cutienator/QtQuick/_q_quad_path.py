@@ -15,12 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
@@ -49,24 +52,23 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuadPath that has a ritual and that Python can call
-  so far, 31 names in all: 'moveTo', 'lineTo', 'quadTo', 'elementAt',
+  so far, 32 names in all: 'moveTo', 'lineTo', 'quadTo', 'elementAt',
   'indexOfChildAt', 'controlPointRect', 'fillRule', 'setFillRule', 'reserve',
   'elementCount', 'isEmpty', 'elementCountRecursive', 'lineCount',
   'fromPainterPath', 'toPainterPath', 'asSvgString', 'subPathsClosed',
-  'addCurvatureData', 'flattened', 'splitElementAt', 'contains',
+  'addCurvatureData', 'flattened', 'dashed', 'splitElementAt', 'contains',
   'closestPointOnLine', 'isPointOnLeft', 'isPointOnLine', 'isPointNearLine',
   'testHint', 'setHint', 'pathHints', 'setPathHints', 'addElement',
-  '__rlshift__'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  '__rlshift__'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QQuadPath that Python can read are attributes, 6 in
+  all: 'm_elements', 'm_childElements', 'm_currentPoint', 'm_subPathToStart',
+  'm_windingFill', 'm_hints'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'const Element &QQuadPath::elementAt(int i) const': takes in Python
     what 'Element &QQuadPath::elementAt(int i)' takes.
-  - Qt's 'QQuadPath QQuadPath::dashed(qreal lineWidth, const QList<qreal>
-    &dashPattern, qreal dashOffset) const': names 'QList<qreal>', which has
-    no cute class yet.
   - Qt's 'Element::FillSide QQuadPath::fillSideOf(int elementIdx, float
     elementT) const': gives the enum 'QQuadPath::Element::FillSide', whose
     class cannot be named here.
@@ -79,7 +81,7 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 42 functions Qt declares: 4 a template.
+  4 of the 44 functions Qt declares: 4 a template.
 
   What to expect
   --------------
@@ -93,7 +95,7 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   - A function giving a QQuadPath back gives a copy the ritual made for
     Python, in a new cute QQuadPath.
   - Each name of Qt's QQuadPath that has no cute function yet,
-    'coordinateOrderOfElement', 'dashed', 'fillSideOf', 'iterateChildrenOf',
+    'coordinateOrderOfElement', 'fillSideOf', 'iterateChildrenOf',
     'iterateElements', holds a function that raises 'NotImplementedError',
     and its docstring says why.
   """
@@ -138,7 +140,11 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     'childCount', 'indexOfChild', 'pointAtFraction', 'tangentAtFraction',
     'normalAtFraction', 'extent', 'setAsConvex', 'setFillOnRight',
     'isFillOnRight', 'isControlPointOnLeft', 'intersectionsAtY',
-    '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
+    '__rlshift__'. It can be made from Python, in 4 ways; see '__init__'. The
+    data members of Qt's QQuadPath::Element that Python can read are
+    attributes, 9 in all: 'sp', 'cp', 'ep', 'm_firstChildIndex',
+    'm_numChildren', 'm_curvatureFlags', 'm_isSubpathStart',
+    'm_isSubpathEnd', 'm_isLine'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -213,12 +219,125 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuadPath::Element, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    sp = Field()
+    cp = Field()
+    ep = Field()
+    m_firstChildIndex = Field()
+    m_numChildren = Field()
+    m_curvatureFlags = Field()
+    m_isSubpathStart = Field()
+    m_isSubpathEnd = Field()
+    m_isLine = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @sp.GET
+    def _getSp(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D QQuadPath::Element::sp' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuadPath::Element. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector2D QQuadPath::Element::sp
+      address = self.uglySide.call('ritual_get_9QQuadPath7Element2sp')
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @cp.GET
+    def _getCp(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D QQuadPath::Element::cp' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuadPath::Element. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector2D QQuadPath::Element::cp
+      address = self.uglySide.call('ritual_get_9QQuadPath7Element2cp')
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @ep.GET
+    def _getEp(self) -> QVector2D:
+      """
+      Reads Qt's data member 'QVector2D QQuadPath::Element::ep' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQuadPath::Element. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QVector2D QQuadPath::Element::ep
+      address = self.uglySide.call('ritual_get_9QQuadPath7Element2ep')
+      from ..QtGui import QVector2D
+      return QVector2D._cuteInside(address, self)
+
+    @m_firstChildIndex.GET
+    def _getM_firstChildIndex(self) -> int:
+      """
+      Reads Qt's data member 'int QQuadPath::Element::m_firstChildIndex'.
+      """
+      #  reads the data member int QQuadPath::Element::m_firstChildIndex
+      return self.uglySide.call(
+          'ritual_get_9QQuadPath7Element17m_firstChildIndex',
+      )
+
+    @m_numChildren.GET
+    def _getM_numChildren(self) -> int:
+      """
+      Reads Qt's data member 'quint8 QQuadPath::Element::m_numChildren'.
+      """
+      #  reads the data member quint8 QQuadPath::Element::m_numChildren
+      return self.uglySide.call(
+          'ritual_get_9QQuadPath7Element13m_numChildren',
+      )
+
+    @m_curvatureFlags.GET
+    def _getM_curvatureFlags(self) -> CurvatureFlags:
+      """
+      Reads Qt's data member 'QQuadPath::Element::CurvatureFlags
+      QQuadPath::Element::m_curvatureFlags'.
+      """
+      #  reads the data member CurvatureFlags
+      #      QQuadPath::Element::m_curvatureFlags
+      return QQuadPath.Element.CurvatureFlags(self.uglySide.call(
+          'ritual_get_9QQuadPath7Element16m_curvatureFlags',
+      ))
+
+    @m_isSubpathStart.GET
+    def _getM_isSubpathStart(self) -> int:
+      """
+      Reads Qt's data member 'quint8 QQuadPath::Element::m_isSubpathStart'.
+      """
+      #  reads the data member quint8 QQuadPath::Element::m_isSubpathStart
+      return self.uglySide.call(
+          'ritual_get_9QQuadPath7Element16m_isSubpathStart',
+      )
+
+    @m_isSubpathEnd.GET
+    def _getM_isSubpathEnd(self) -> int:
+      """
+      Reads Qt's data member 'quint8 QQuadPath::Element::m_isSubpathEnd'.
+      """
+      #  reads the data member quint8 QQuadPath::Element::m_isSubpathEnd
+      return self.uglySide.call(
+          'ritual_get_9QQuadPath7Element14m_isSubpathEnd',
+      )
+
+    @m_isLine.GET
+    def _getM_isLine(self) -> int:
+      """
+      Reads Qt's data member 'quint8 QQuadPath::Element::m_isLine'.
+      """
+      #  reads the data member quint8 QQuadPath::Element::m_isLine
+      return self.uglySide.call('ritual_get_9QQuadPath7Element8m_isLine')
 
     def isSubpathStart(self) -> bool:
       """
@@ -593,6 +712,127 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @sp.SET
+    def _setSp(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D QQuadPath::Element::sp'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('sp', value, QVector2D)
+      #  writes the data member QVector2D QQuadPath::Element::sp
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element2sp', self._valueOf(value),
+      )
+
+    @cp.SET
+    def _setCp(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D QQuadPath::Element::cp'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('cp', value, QVector2D)
+      #  writes the data member QVector2D QQuadPath::Element::cp
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element2cp', self._valueOf(value),
+      )
+
+    @ep.SET
+    def _setEp(self, value: QVector2D) -> None:
+      """
+      Writes Qt's data member 'QVector2D QQuadPath::Element::ep'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QVector2D
+      if not isinstance(value, QVector2D):
+        raise TypeException('ep', value, QVector2D)
+      #  writes the data member QVector2D QQuadPath::Element::ep
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element2ep', self._valueOf(value),
+      )
+
+    @m_firstChildIndex.SET
+    def _setM_firstChildIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QQuadPath::Element::m_firstChildIndex'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_firstChildIndex', value, int)
+      #  writes the data member int QQuadPath::Element::m_firstChildIndex
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element17m_firstChildIndex', value,
+      )
+
+    @m_numChildren.SET
+    def _setM_numChildren(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8 QQuadPath::Element::m_numChildren'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_numChildren', value, int)
+      #  writes the data member quint8 QQuadPath::Element::m_numChildren
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element13m_numChildren', value,
+      )
+
+    @m_curvatureFlags.SET
+    def _setM_curvatureFlags(self, value: CurvatureFlags) -> None:
+      """
+      Writes Qt's data member 'QQuadPath::Element::CurvatureFlags
+      QQuadPath::Element::m_curvatureFlags'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QQuadPath.Element.CurvatureFlags):
+        raise TypeException(
+            'm_curvatureFlags', value, QQuadPath.Element.CurvatureFlags)
+      #  writes the data member CurvatureFlags
+      #      QQuadPath::Element::m_curvatureFlags
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element16m_curvatureFlags', value.value,
+      )
+
+    @m_isSubpathStart.SET
+    def _setM_isSubpathStart(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8 QQuadPath::Element::m_isSubpathStart'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_isSubpathStart', value, int)
+      #  writes the data member quint8 QQuadPath::Element::m_isSubpathStart
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element16m_isSubpathStart', value,
+      )
+
+    @m_isSubpathEnd.SET
+    def _setM_isSubpathEnd(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8 QQuadPath::Element::m_isSubpathEnd'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_isSubpathEnd', value, int)
+      #  writes the data member quint8 QQuadPath::Element::m_isSubpathEnd
+      self.uglySide.call(
+          'ritual_set_9QQuadPath7Element14m_isSubpathEnd', value,
+      )
+
+    @m_isLine.SET
+    def _setM_isLine(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint8 QQuadPath::Element::m_isLine'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('m_isLine', value, int)
+      #  writes the data member quint8 QQuadPath::Element::m_isLine
+      self.uglySide.call('ritual_set_9QQuadPath7Element8m_isLine', value)
+
     @overload(bool)
     def setAsConvex(self, isConvex: bool) -> None:
       """
@@ -639,6 +879,18 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Element:
+      """
+      Gives a new QQuadPath::Element made by Qt's copy constructor: a C++
+      QQuadPath::Element of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QQuadPath.Element(self)
+
+    def __deepcopy__(self, memo: dict) -> Element:
+      """As '__copy__': C++ copies a QQuadPath::Element whole."""
+      return QQuadPath.Element(self)
 
     @overload(QDebug)
     def __rlshift__(self, a0: QDebug) -> QDebug:
@@ -750,6 +1002,26 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
           self._valueOf(s), self._valueOf(e),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQuadPath.Element) -> None:
+      """
+      Notes what was given, for Qt's 'QQuadPath::Element::Element(const
+      QQuadPath::Element &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qquadpath-element.html#Element
+
+      Parameters
+      ----------
+
+      other : QQuadPath.Element
+        Passed on as a value: Qt reads the C++ QQuadPath::Element, which
+        stays Python's own.
+      """
+      #  QQuadPath::Element::Element(const QQuadPath::Element &other)
+      self._noteCreation(QQuadPath.Element, lambda: Rituals.call(
+          'ritual_ZN9QQuadPath7ElementC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -769,6 +1041,18 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuadPath::Element>': the list of QQuadPath::Element, which
+  #  'QList[Element]' gives. It is made here, so that there is one as soon as
+  #  there can be a QQuadPath::Element.
+  QList.createKind(
+      Element, 'value',
+      make='ritual_list_make_QQuadPath__Element',
+      add='ritual_list_add_QQuadPath__Element',
+      size='ritual_list_size_QQuadPath__Element',
+      at='ritual_list_at_QQuadPath__Element',
+      drop='ritual_list_drop_QQuadPath__Element',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -970,12 +1254,85 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuadPath, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_elements = Field()
+  m_childElements = Field()
+  m_currentPoint = Field()
+  m_subPathToStart = Field()
+  m_windingFill = Field()
+  m_hints = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_elements.GET
+  def _getM_elements(self) -> QList[Element]:
+    """
+    Reads Qt's data member 'QList<QQuadPath::Element> QQuadPath::m_elements'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuadPath. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Element> QQuadPath::m_elements
+    address = self.uglySide.call('ritual_get_9QQuadPath10m_elements')
+    return QList[QQuadPath.Element]._cuteInside(address, self)
+
+  @m_childElements.GET
+  def _getM_childElements(self) -> QList[Element]:
+    """
+    Reads Qt's data member 'QList<QQuadPath::Element>
+    QQuadPath::m_childElements' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQuadPath. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QList<Element> QQuadPath::m_childElements
+    address = self.uglySide.call('ritual_get_9QQuadPath15m_childElements')
+    return QList[QQuadPath.Element]._cuteInside(address, self)
+
+  @m_currentPoint.GET
+  def _getM_currentPoint(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QQuadPath::m_currentPoint' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuadPath. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector2D QQuadPath::m_currentPoint
+    address = self.uglySide.call('ritual_get_9QQuadPath14m_currentPoint')
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_subPathToStart.GET
+  def _getM_subPathToStart(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuadPath::m_subPathToStart'.
+    """
+    #  reads the data member bool QQuadPath::m_subPathToStart
+    return self.uglySide.call('ritual_get_9QQuadPath16m_subPathToStart')
+
+  @m_windingFill.GET
+  def _getM_windingFill(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuadPath::m_windingFill'.
+    """
+    #  reads the data member bool QQuadPath::m_windingFill
+    return self.uglySide.call('ritual_get_9QQuadPath13m_windingFill')
+
+  @m_hints.GET
+  def _getM_hints(self) -> PathHints:
+    """
+    Reads Qt's data member 'QQuadPath::PathHints QQuadPath::m_hints'.
+    """
+    #  reads the data member PathHints QQuadPath::m_hints
+    return QQuadPath.PathHints(self.uglySide.call(
+        'ritual_get_9QQuadPath7m_hints',
+    ))
 
   @overload(int, int)
   def indexOfChildAt(self, i: int, childNumber: int) -> int:
@@ -1141,6 +1498,48 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK9QQuadPath9flattenedEv')
     return QQuadPath._cuteOwning(address)
 
+  @overload(float, QList[float])
+  @overload(float, QList[float], float)
+  def dashed(
+      self,
+      lineWidth: float,
+      dashPattern: QList[float],
+      dashOffset: float = 0.0,
+  ) -> QQuadPath:
+    """
+    Calls Qt's 'QQuadPath QQuadPath::dashed(qreal lineWidth, const
+    QList<qreal> &dashPattern, qreal dashOffset) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquadpath.html#dashed
+
+    Parameters
+    ----------
+
+    lineWidth : float
+      Passed on as it is.
+
+    dashPattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    dashOffset : float
+      Passed on as it is. May be left out, as in Qt: it is then 0.0.
+
+    Returns
+    -------
+
+    QQuadPath
+      A new cute QQuadPath around the copy Qt gave back. Python owns it.
+    """
+    #  QQuadPath QQuadPath::dashed(qreal lineWidth, const QList<qreal>
+    #      &dashPattern, qreal dashOffset) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QQuadPath6dashedEdRK5QListIdEd',
+        lineWidth, self._valueOf(dashPattern), dashOffset,
+    )
+    return QQuadPath._cuteOwning(address)
+
   @overload(QVector2D)
   def contains(self, point: QVector2D) -> bool:
     """
@@ -1227,6 +1626,85 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_elements.SET
+  def _setM_elements(self, value: QList[Element]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuadPath::Element>
+    QQuadPath::m_elements'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuadPath.Element](value)
+    if not isinstance(value, QList[QQuadPath.Element]):
+      raise TypeException('m_elements', value, QList[QQuadPath.Element])
+    #  writes the data member QList<Element> QQuadPath::m_elements
+    self.uglySide.call(
+        'ritual_set_9QQuadPath10m_elements', self._valueOf(value),
+    )
+
+  @m_childElements.SET
+  def _setM_childElements(self, value: QList[Element]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuadPath::Element>
+    QQuadPath::m_childElements'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuadPath.Element](value)
+    if not isinstance(value, QList[QQuadPath.Element]):
+      raise TypeException('m_childElements', value, QList[QQuadPath.Element])
+    #  writes the data member QList<Element> QQuadPath::m_childElements
+    self.uglySide.call(
+        'ritual_set_9QQuadPath15m_childElements', self._valueOf(value),
+    )
+
+  @m_currentPoint.SET
+  def _setM_currentPoint(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D QQuadPath::m_currentPoint'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_currentPoint', value, QVector2D)
+    #  writes the data member QVector2D QQuadPath::m_currentPoint
+    self.uglySide.call(
+        'ritual_set_9QQuadPath14m_currentPoint', self._valueOf(value),
+    )
+
+  @m_subPathToStart.SET
+  def _setM_subPathToStart(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuadPath::m_subPathToStart'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_subPathToStart', value, bool)
+    #  writes the data member bool QQuadPath::m_subPathToStart
+    self.uglySide.call('ritual_set_9QQuadPath16m_subPathToStart', value)
+
+  @m_windingFill.SET
+  def _setM_windingFill(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuadPath::m_windingFill'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_windingFill', value, bool)
+    #  writes the data member bool QQuadPath::m_windingFill
+    self.uglySide.call('ritual_set_9QQuadPath13m_windingFill', value)
+
+  @m_hints.SET
+  def _setM_hints(self, value: PathHints) -> None:
+    """
+    Writes Qt's data member 'QQuadPath::PathHints QQuadPath::m_hints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuadPath.PathHints):
+      raise TypeException('m_hints', value, QQuadPath.PathHints)
+    #  writes the data member PathHints QQuadPath::m_hints
+    self.uglySide.call('ritual_set_9QQuadPath7m_hints', value.value)
+
   @overload(Qt.FillRule)
   def setFillRule(self, rule: Qt.FillRule) -> None:
     """
@@ -1294,6 +1772,17 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuadPath:
+    """
+    Gives a new QQuadPath made by Qt's copy constructor: a C++ QQuadPath of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QQuadPath(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuadPath:
+    """As '__copy__': C++ copies a QQuadPath whole."""
+    return QQuadPath(self)
+
   @overload(QDebug)
   def __rlshift__(self, a0: QDebug) -> QDebug:
     """
@@ -1334,6 +1823,39 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQuadPath::QQuadPath()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquadpath.html#QQuadPath
+    """
+    #  QQuadPath::QQuadPath()
+    self._noteCreation(QQuadPath, lambda: Rituals.call(
+        'ritual_ZN9QQuadPathC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuadPath) -> None:
+    """
+    Notes what was given, for Qt's 'QQuadPath::QQuadPath(const QQuadPath
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquadpath.html#QQuadPath
+
+    Parameters
+    ----------
+
+    other : QQuadPath
+      Passed on as a value: Qt reads the C++ QQuadPath, which stays Python's
+      own.
+    """
+    #  QQuadPath::QQuadPath(const QQuadPath &other)
+    self._noteCreation(QQuadPath, lambda: Rituals.call(
+        'ritual_ZN9QQuadPathC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1549,19 +2071,6 @@ class QQuadPath(CuteMixin, metaclass=MetaCute):
         "Qt's 'Element::FillSide QQuadPath::coordinateOrderOfElement(const "
         "Element &element) const': gives the enum "
         "'QQuadPath::Element::FillSide', whose class cannot be named here.")
-
-  @staticmethod
-  def dashed(*__, **_) -> Never:
-    """
-    Qt's 'QQuadPath QQuadPath::dashed(qreal lineWidth, const QList<qreal>
-    &dashPattern, qreal dashOffset) const': names 'QList<qreal>', which has
-    no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuadPath.dashed' has no cute function yet. Qt's 'QQuadPath "
-        "QQuadPath::dashed(qreal lineWidth, const QList<qreal> "
-        "&dashPattern, qreal dashOffset) const': names 'QList<qreal>', "
-        "which has no cute class yet.")
 
   @staticmethod
   def fillSideOf(*__, **_) -> Never:

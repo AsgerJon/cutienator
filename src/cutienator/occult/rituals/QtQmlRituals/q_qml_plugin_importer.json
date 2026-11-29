@@ -11,6 +11,21 @@
     "ritual_ZN18QQmlPluginImporterD1Ev": ["nothing", "address"],
     "ritual_ZN18QQmlPluginImporter19truncateToDirectoryERK7QString": [
       "text", "text"
-    ]
+    ],
+    "ritual_get_18QQmlPluginImporter3uri": ["text", "address"],
+    "ritual_get_18QQmlPluginImporter10qmldirPath": ["text", "address"],
+    "ritual_get_18QQmlPluginImporter6qmldir": ["address", "address"],
+    "ritual_set_18QQmlPluginImporter6qmldir": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlPluginImporter10typeLoader": ["address", "address"],
+    "ritual_set_18QQmlPluginImporter10typeLoader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlPluginImporter6errors": ["address", "address"],
+    "ritual_set_18QQmlPluginImporter6errors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlPluginImporter7version": ["address", "address"]
   }
 }

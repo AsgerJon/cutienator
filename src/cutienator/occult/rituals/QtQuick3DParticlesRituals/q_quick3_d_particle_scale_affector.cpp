@@ -214,3 +214,84 @@ void ritual_own_ZN29QQuick3DParticleScaleAffector14affectParticleERK20QQuick3DPa
       d,
       time);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DParticleScaleAffector::m_minSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QQuick3DParticleScaleAffector9m_minSize(
+    QQuick3DParticleScaleAffector *self) {
+  return self->m_minSize;
+}
+
+//  writes the data member float QQuick3DParticleScaleAffector::m_minSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleScaleAffector9m_minSize(
+    QQuick3DParticleScaleAffector *self,
+    float value) {
+  self->m_minSize = value;
+}
+
+//  reads the data member float QQuick3DParticleScaleAffector::m_maxSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_29QQuick3DParticleScaleAffector9m_maxSize(
+    QQuick3DParticleScaleAffector *self) {
+  return self->m_maxSize;
+}
+
+//  writes the data member float QQuick3DParticleScaleAffector::m_maxSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleScaleAffector9m_maxSize(
+    QQuick3DParticleScaleAffector *self,
+    float value) {
+  self->m_maxSize = value;
+}
+
+//  reads the data member int QQuick3DParticleScaleAffector::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleScaleAffector10m_duration(
+    QQuick3DParticleScaleAffector *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuick3DParticleScaleAffector::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleScaleAffector10m_duration(
+    QQuick3DParticleScaleAffector *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member ScalingType QQuick3DParticleScaleAffector::m_type
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleScaleAffector::ScalingType ritual_get_29QQuick3DParticleScaleAffector6m_type(
+    QQuick3DParticleScaleAffector *self) {
+  return self->m_type;
+}
+
+//  writes the data member ScalingType QQuick3DParticleScaleAffector::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleScaleAffector6m_type(
+    QQuick3DParticleScaleAffector *self,
+    QQuick3DParticleScaleAffector::ScalingType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QEasingCurve
+//      QQuick3DParticleScaleAffector::m_easing
+extern "C" Q_DECL_EXPORT
+QEasingCurve *ritual_get_29QQuick3DParticleScaleAffector8m_easing(
+    QQuick3DParticleScaleAffector *self) {
+  return &self->m_easing;
+}
+
+//  writes the data member QEasingCurve
+//      QQuick3DParticleScaleAffector::m_easing
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleScaleAffector8m_easing(
+    QQuick3DParticleScaleAffector *self,
+    const QEasingCurve *value) {
+  self->m_easing = *value;
+}

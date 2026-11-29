@@ -58,3 +58,156 @@ void ritual_ZN12QQmlTypeData13TypeReferenceD1Ev(
     QQmlTypeData::TypeReference *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmltype_p.h>
+#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+#include <QtCore/qtyperevision.h>
+#include <QtCore/qlist.h>
+
+//  QQmlTypeData::TypeReference::TypeReference()
+extern "C" Q_DECL_EXPORT
+QQmlTypeData::TypeReference *ritual_ZN12QQmlTypeData13TypeReferenceC1Ev() {
+  return new QQmlTypeData::TypeReference();
+}
+
+//  QQmlTypeData::TypeReference::TypeReference(const
+//      QQmlTypeData::TypeReference &other)
+extern "C" Q_DECL_EXPORT
+QQmlTypeData::TypeReference *ritual_ZN12QQmlTypeData13TypeReferenceC1ERKS0_(
+    const QQmlTypeData::TypeReference *other) {
+  return new QQmlTypeData::TypeReference(*other);
+}
+
+//  reads the data member QString QQmlTypeData::TypeReference::prefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_12QQmlTypeData13TypeReference6prefix(
+    QQmlTypeData::TypeReference *self) {
+  return new QString(self->prefix);
+}
+
+//  writes the data member QString QQmlTypeData::TypeReference::prefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData13TypeReference6prefix(
+    QQmlTypeData::TypeReference *self,
+    const QString *value) {
+  self->prefix = *value;
+}
+
+//  reads the data member QQmlType QQmlTypeData::TypeReference::type
+extern "C" Q_DECL_EXPORT
+QQmlType *ritual_get_12QQmlTypeData13TypeReference4type(
+    QQmlTypeData::TypeReference *self) {
+  return &self->type;
+}
+
+//  writes the data member QQmlType QQmlTypeData::TypeReference::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData13TypeReference4type(
+    QQmlTypeData::TypeReference *self,
+    const QQmlType *value) {
+  self->type = *value;
+}
+
+//  reads the data member QV4::CompiledData::Location
+//      QQmlTypeData::TypeReference::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_12QQmlTypeData13TypeReference8location(
+    QQmlTypeData::TypeReference *self) {
+  return &self->location;
+}
+
+//  writes the data member QV4::CompiledData::Location
+//      QQmlTypeData::TypeReference::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData13TypeReference8location(
+    QQmlTypeData::TypeReference *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member QTypeRevision QQmlTypeData::TypeReference::version
+extern "C" Q_DECL_EXPORT
+QTypeRevision *ritual_get_12QQmlTypeData13TypeReference7version(
+    QQmlTypeData::TypeReference *self) {
+  return &self->version;
+}
+
+//  writes the data member QTypeRevision QQmlTypeData::TypeReference::version
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData13TypeReference7version(
+    QQmlTypeData::TypeReference *self,
+    const QTypeRevision *value) {
+  self->version = *value;
+}
+
+//  reads the data member bool QQmlTypeData::TypeReference::selfReference
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlTypeData13TypeReference13selfReference(
+    QQmlTypeData::TypeReference *self) {
+  return self->selfReference;
+}
+
+//  writes the data member bool QQmlTypeData::TypeReference::selfReference
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData13TypeReference13selfReference(
+    QQmlTypeData::TypeReference *self,
+    bool value) {
+  self->selfReference = value;
+}
+
+//  reads the data member bool QQmlTypeData::TypeReference::needsCreation
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQmlTypeData13TypeReference13needsCreation(
+    QQmlTypeData::TypeReference *self) {
+  return self->needsCreation;
+}
+
+//  writes the data member bool QQmlTypeData::TypeReference::needsCreation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlTypeData13TypeReference13needsCreation(
+    QQmlTypeData::TypeReference *self,
+    bool value) {
+  self->needsCreation = value;
+}
+
+//  QList<QQmlTypeData::TypeReference>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlTypeData::TypeReference> *ritual_list_make_QQmlTypeData__TypeReference() {
+  return new QList<QQmlTypeData::TypeReference>();
+}
+
+//  void QList<QQmlTypeData::TypeReference>::append(const
+//      QQmlTypeData::TypeReference &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlTypeData__TypeReference(
+    QList<QQmlTypeData::TypeReference> *self,
+    const QQmlTypeData::TypeReference *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQmlTypeData::TypeReference>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlTypeData__TypeReference(
+    const QList<QQmlTypeData::TypeReference> *self) {
+  return self->size();
+}
+
+//  const QQmlTypeData::TypeReference
+//      &QList<QQmlTypeData::TypeReference>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlTypeData::TypeReference *ritual_list_at_QQmlTypeData__TypeReference(
+    const QList<QQmlTypeData::TypeReference> *self,
+    long long index) {
+  return new QQmlTypeData::TypeReference(self->at(index));
+}
+
+//  QList<QQmlTypeData::TypeReference>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlTypeData__TypeReference(
+    QList<QQmlTypeData::TypeReference> *self) {
+  delete self;
+}

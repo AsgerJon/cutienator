@@ -26,6 +26,8 @@
     ],
     "ritual_own_ZN26QGeoServiceProviderFactory12setQmlEngineEP10QQmlEngine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN26QGeoServiceProviderFactoryC1Ev": ["address"],
+    "ritual_ZN26QGeoServiceProviderFactoryC1ERKS_": ["address", "address"]
   }
 }

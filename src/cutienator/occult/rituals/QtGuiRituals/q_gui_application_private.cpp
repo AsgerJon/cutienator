@@ -1261,3 +1261,186 @@ void ritual_own_ZN22QGuiApplicationPrivate17notifyDragStartedEPK5QDrag(
       a0);
 }
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qwindow.h>
+#include <QtGui/qcursor.h>
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QWindowList QGuiApplicationPrivate::modalWindowList
+extern "C" Q_DECL_EXPORT
+QList<QWindow *> *ritual_get_22QGuiApplicationPrivate15modalWindowList(
+    QGuiApplicationPrivate *self) {
+  return &self->modalWindowList;
+}
+
+//  writes the data member QWindowList
+//      QGuiApplicationPrivate::modalWindowList
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate15modalWindowList(
+    QGuiApplicationPrivate *self,
+    const QList<QWindow *> *value) {
+  self->modalWindowList = *value;
+}
+
+#if !defined(QT_NO_CURSOR)
+//  reads the data member QList<QCursor> QGuiApplicationPrivate::cursor_list
+extern "C" Q_DECL_EXPORT
+QList<QCursor> *ritual_get_22QGuiApplicationPrivate11cursor_list(
+    QGuiApplicationPrivate *self) {
+  return &self->cursor_list;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+#if !defined(QT_NO_CURSOR)
+//  writes the data member QList<QCursor> QGuiApplicationPrivate::cursor_list
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate11cursor_list(
+    QGuiApplicationPrivate *self,
+    const QList<QCursor> *value) {
+  self->cursor_list = *value;
+}
+#endif  // !defined(QT_NO_CURSOR)
+
+//  reads the data member QInputMethod * QGuiApplicationPrivate::inputMethod
+extern "C" Q_DECL_EXPORT
+QInputMethod *ritual_get_22QGuiApplicationPrivate11inputMethod(
+    QGuiApplicationPrivate *self) {
+  return self->inputMethod;
+}
+
+//  writes the data member QInputMethod * QGuiApplicationPrivate::inputMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate11inputMethod(
+    QGuiApplicationPrivate *self,
+    QInputMethod *value) {
+  self->inputMethod = value;
+}
+
+//  reads the data member QString QGuiApplicationPrivate::firstWindowTitle
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QGuiApplicationPrivate16firstWindowTitle(
+    QGuiApplicationPrivate *self) {
+  return new QString(self->firstWindowTitle);
+}
+
+//  writes the data member QString QGuiApplicationPrivate::firstWindowTitle
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate16firstWindowTitle(
+    QGuiApplicationPrivate *self,
+    const QString *value) {
+  self->firstWindowTitle = *value;
+}
+
+//  reads the data member QIcon QGuiApplicationPrivate::forcedWindowIcon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_22QGuiApplicationPrivate16forcedWindowIcon(
+    QGuiApplicationPrivate *self) {
+  return &self->forcedWindowIcon;
+}
+
+//  writes the data member QIcon QGuiApplicationPrivate::forcedWindowIcon
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate16forcedWindowIcon(
+    QGuiApplicationPrivate *self,
+    const QIcon *value) {
+  self->forcedWindowIcon = *value;
+}
+
+#if !defined(QT_NO_SESSIONMANAGER)
+//  reads the data member QSessionManager *
+//      QGuiApplicationPrivate::session_manager
+extern "C" Q_DECL_EXPORT
+QSessionManager *ritual_get_22QGuiApplicationPrivate15session_manager(
+    QGuiApplicationPrivate *self) {
+  return self->session_manager;
+}
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+//  writes the data member QSessionManager *
+//      QGuiApplicationPrivate::session_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate15session_manager(
+    QGuiApplicationPrivate *self,
+    QSessionManager *value) {
+  self->session_manager = value;
+}
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+//  reads the data member bool QGuiApplicationPrivate::is_session_restored
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGuiApplicationPrivate19is_session_restored(
+    QGuiApplicationPrivate *self) {
+  return self->is_session_restored;
+}
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+//  writes the data member bool QGuiApplicationPrivate::is_session_restored
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate19is_session_restored(
+    QGuiApplicationPrivate *self,
+    bool value) {
+  self->is_session_restored = value;
+}
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+//  reads the data member bool QGuiApplicationPrivate::is_saving_session
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGuiApplicationPrivate17is_saving_session(
+    QGuiApplicationPrivate *self) {
+  return self->is_saving_session;
+}
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+#if !defined(QT_NO_SESSIONMANAGER)
+//  writes the data member bool QGuiApplicationPrivate::is_saving_session
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate17is_saving_session(
+    QGuiApplicationPrivate *self,
+    bool value) {
+  self->is_saving_session = value;
+}
+#endif  // !defined(QT_NO_SESSIONMANAGER)
+
+//  reads the data member QEvent::Type QGuiApplicationPrivate::lastTouchType
+extern "C" Q_DECL_EXPORT
+QEvent::Type ritual_get_22QGuiApplicationPrivate13lastTouchType(
+    QGuiApplicationPrivate *self) {
+  return self->lastTouchType;
+}
+
+//  writes the data member QEvent::Type QGuiApplicationPrivate::lastTouchType
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate13lastTouchType(
+    QGuiApplicationPrivate *self,
+    QEvent::Type value) {
+  self->lastTouchType = value;
+}
+
+#if !defined(QT_NO_OPENGL)
+//  reads the data member bool QGuiApplicationPrivate::ownGlobalShareContext
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGuiApplicationPrivate21ownGlobalShareContext(
+    QGuiApplicationPrivate *self) {
+  return self->ownGlobalShareContext;
+}
+#endif  // !defined(QT_NO_OPENGL)
+
+#if !defined(QT_NO_OPENGL)
+//  writes the data member bool QGuiApplicationPrivate::ownGlobalShareContext
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate21ownGlobalShareContext(
+    QGuiApplicationPrivate *self,
+    bool value) {
+  self->ownGlobalShareContext = value;
+}
+#endif  // !defined(QT_NO_OPENGL)

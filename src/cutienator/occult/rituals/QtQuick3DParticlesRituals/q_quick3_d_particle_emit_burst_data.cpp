@@ -13,3 +13,122 @@ void ritual_ZN29QQuick3DParticleEmitBurstDataD1Ev(
     QQuick3DParticleEmitBurstData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  QQuick3DParticleEmitBurstData::QQuick3DParticleEmitBurstData()
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleEmitBurstData *ritual_ZN29QQuick3DParticleEmitBurstDataC1Ev() {
+  return new QQuick3DParticleEmitBurstData();
+}
+
+//  QQuick3DParticleEmitBurstData::QQuick3DParticleEmitBurstData(const
+//      QQuick3DParticleEmitBurstData &other)
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleEmitBurstData *ritual_ZN29QQuick3DParticleEmitBurstDataC1ERKS_(
+    const QQuick3DParticleEmitBurstData *other) {
+  return new QQuick3DParticleEmitBurstData(*other);
+}
+
+//  reads the data member int QQuick3DParticleEmitBurstData::amount
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleEmitBurstData6amount(
+    QQuick3DParticleEmitBurstData *self) {
+  return self->amount;
+}
+
+//  writes the data member int QQuick3DParticleEmitBurstData::amount
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleEmitBurstData6amount(
+    QQuick3DParticleEmitBurstData *self,
+    int value) {
+  self->amount = value;
+}
+
+//  reads the data member int QQuick3DParticleEmitBurstData::time
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleEmitBurstData4time(
+    QQuick3DParticleEmitBurstData *self) {
+  return self->time;
+}
+
+//  writes the data member int QQuick3DParticleEmitBurstData::time
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleEmitBurstData4time(
+    QQuick3DParticleEmitBurstData *self,
+    int value) {
+  self->time = value;
+}
+
+//  reads the data member int QQuick3DParticleEmitBurstData::duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QQuick3DParticleEmitBurstData8duration(
+    QQuick3DParticleEmitBurstData *self) {
+  return self->duration;
+}
+
+//  writes the data member int QQuick3DParticleEmitBurstData::duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleEmitBurstData8duration(
+    QQuick3DParticleEmitBurstData *self,
+    int value) {
+  self->duration = value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleEmitBurstData::position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_29QQuick3DParticleEmitBurstData8position(
+    QQuick3DParticleEmitBurstData *self) {
+  return &self->position;
+}
+
+//  writes the data member QVector3D QQuick3DParticleEmitBurstData::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleEmitBurstData8position(
+    QQuick3DParticleEmitBurstData *self,
+    const QVector3D *value) {
+  self->position = *value;
+}
+
+//  QList<QQuick3DParticleEmitBurstData>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitBurstData> *ritual_list_make_QQuick3DParticleEmitBurstData() {
+  return new QList<QQuick3DParticleEmitBurstData>();
+}
+
+//  void QList<QQuick3DParticleEmitBurstData>::append(const
+//      QQuick3DParticleEmitBurstData &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleEmitBurstData(
+    QList<QQuick3DParticleEmitBurstData> *self,
+    const QQuick3DParticleEmitBurstData *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QQuick3DParticleEmitBurstData>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleEmitBurstData(
+    const QList<QQuick3DParticleEmitBurstData> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleEmitBurstData
+//      &QList<QQuick3DParticleEmitBurstData>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleEmitBurstData *ritual_list_at_QQuick3DParticleEmitBurstData(
+    const QList<QQuick3DParticleEmitBurstData> *self,
+    long long index) {
+  return new QQuick3DParticleEmitBurstData(self->at(index));
+}
+
+//  QList<QQuick3DParticleEmitBurstData>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleEmitBurstData(
+    QList<QQuick3DParticleEmitBurstData> *self) {
+  delete self;
+}

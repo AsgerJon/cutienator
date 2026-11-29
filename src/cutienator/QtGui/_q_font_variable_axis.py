@@ -306,6 +306,18 @@ class QFontVariableAxis(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QFontVariableAxis:
+    """
+    Gives a new QFontVariableAxis made by Qt's copy constructor: a C++
+    QFontVariableAxis of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QFontVariableAxis(self)
+
+  def __deepcopy__(self, memo: dict) -> QFontVariableAxis:
+    """As '__copy__': C++ copies a QFontVariableAxis whole."""
+    return QFontVariableAxis(self)
+
   @overload(QDebug)
   def __rlshift__(self, debug: QDebug) -> QDebug:
     """

@@ -132,3 +132,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSSGBaseTypeHelpersD1Ev(QSSGBaseTypeHelpers *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGBaseTypeHelpers::QSSGBaseTypeHelpers(const QSSGBaseTypeHelpers
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSSGBaseTypeHelpers *ritual_ZN19QSSGBaseTypeHelpersC1ERKS_(
+    const QSSGBaseTypeHelpers *other) {
+  return new QSSGBaseTypeHelpers(*other);
+}

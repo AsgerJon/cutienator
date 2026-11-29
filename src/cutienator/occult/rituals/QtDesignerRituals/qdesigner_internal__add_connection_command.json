@@ -19,6 +19,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal20AddConnectionCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal20AddConnectionCommand5m_con": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal20AddConnectionCommand5m_con": [
+      "nothing", "address", "address"
     ]
   }
 }

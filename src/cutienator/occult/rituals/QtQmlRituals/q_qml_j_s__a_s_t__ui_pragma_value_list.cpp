@@ -289,3 +289,56 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST17UiPragmaValueList18lastSource
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiPragmaValueList::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::UiPragmaValueList::value
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST17UiPragmaValueList5value(
+    QQmlJS::AST::UiPragmaValueList *self) {
+  return new QString(self->value.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiPragmaValueList::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiPragmaValueList5value(
+    QQmlJS::AST::UiPragmaValueList *self,
+    const QString *value) {
+  self->value = QStringView(*value);
+}
+
+//  reads the data member UiPragmaValueList *
+//      QQmlJS::AST::UiPragmaValueList::next
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::UiPragmaValueList *ritual_get_6QQmlJS3AST17UiPragmaValueList4next(
+    QQmlJS::AST::UiPragmaValueList *self) {
+  return self->next;
+}
+
+//  writes the data member UiPragmaValueList *
+//      QQmlJS::AST::UiPragmaValueList::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiPragmaValueList4next(
+    QQmlJS::AST::UiPragmaValueList *self,
+    QQmlJS::AST::UiPragmaValueList *value) {
+  self->next = value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiPragmaValueList::location
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST17UiPragmaValueList8location(
+    QQmlJS::AST::UiPragmaValueList *self) {
+  return &self->location;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiPragmaValueList::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST17UiPragmaValueList8location(
+    QQmlJS::AST::UiPragmaValueList *self,
+    const QQmlJS::SourceLocation *value) {
+  self->location = *value;
+}

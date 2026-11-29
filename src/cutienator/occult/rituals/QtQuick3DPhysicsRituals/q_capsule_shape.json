@@ -32,6 +32,14 @@
     "ritual_own_ZN13QCapsuleShape16getPhysXGeometryEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK13QCapsuleShape13isStaticShapeEv": ["bool", "address"]
+    "ritual_own_ZNK13QCapsuleShape13isStaticShapeEv": ["bool", "address"],
+    "ritual_get_13QCapsuleShape15m_physXGeometry": ["address", "address"],
+    "ritual_set_13QCapsuleShape15m_physXGeometry": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QCapsuleShape10m_diameter": ["float", "address"],
+    "ritual_set_13QCapsuleShape10m_diameter": ["nothing", "address", "float"],
+    "ritual_get_13QCapsuleShape8m_height": ["float", "address"],
+    "ritual_set_13QCapsuleShape8m_height": ["nothing", "address", "float"]
   }
 }

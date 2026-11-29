@@ -136,3 +136,23 @@ void ritual_own_ZN8Qt3DCore12QBackendNode16syncFromFrontEndEPKNS_5QNodeEb(
     bool firstTime) {
   self->Qt3DCore::QBackendNode::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QBackendNodePrivate * Qt3DCore::QBackendNode::d_ptr
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QBackendNodePrivate *ritual_get_8Qt3DCore12QBackendNode5d_ptr(
+    Qt3DCore::QBackendNode *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QBackendNodePrivate *
+//      Qt3DCore::QBackendNode::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore12QBackendNode5d_ptr(
+    Qt3DCore::QBackendNode *self,
+    Qt3DCore::QBackendNodePrivate *value) {
+  self->d_ptr = value;
+}

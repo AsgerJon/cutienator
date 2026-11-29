@@ -36,6 +36,8 @@
     ],
     "ritual_drop_QSpanCollection__QSet_QSpanCollection_Span": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN15QSpanCollectionC1Ev": ["address"],
+    "ritual_ZN15QSpanCollectionC1ERKS_": ["address", "address"]
   }
 }

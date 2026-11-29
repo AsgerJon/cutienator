@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
@@ -58,6 +60,9 @@ class QQuick3DMaterial(QQuick3DObject):
   'setDepthDrawMode', 'lightProbeChanged', 'cullModeChanged',
   'depthDrawModeChanged', 'updateSpatialNode', 'itemChange',
   'updateSceneManager'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DMaterial that Python can read are
+  attributes, 3 in all: 'm_iblProbe', 'm_cullMode', 'm_depthDrawMode'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -214,12 +219,52 @@ class QQuick3DMaterial(QQuick3DObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DMaterial, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_iblProbe = Field()
+  m_cullMode = Field()
+  m_depthDrawMode = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iblProbe.GET
+  def _getM_iblProbe(self) -> Optional[QQuick3DTexture]:
+    """
+    Reads Qt's data member 'QQuick3DTexture * QQuick3DMaterial::m_iblProbe'.
+    """
+    #  reads the data member QQuick3DTexture * QQuick3DMaterial::m_iblProbe
+    address = self.uglySide.call('ritual_get_16QQuick3DMaterial10m_iblProbe')
+    from . import QQuick3DTexture
+    return QQuick3DTexture._cuteAt(address)
+
+  @m_cullMode.GET
+  def _getM_cullMode(self) -> CullMode:
+    """
+    Reads Qt's data member 'QQuick3DMaterial::CullMode
+    QQuick3DMaterial::m_cullMode'.
+    """
+    #  reads the data member CullMode QQuick3DMaterial::m_cullMode
+    return QQuick3DMaterial.CullMode(self.uglySide.call(
+        'ritual_get_16QQuick3DMaterial10m_cullMode',
+    ))
+
+  @m_depthDrawMode.GET
+  def _getM_depthDrawMode(self) -> DepthDrawMode:
+    """
+    Reads Qt's data member 'QQuick3DMaterial::DepthDrawMode
+    QQuick3DMaterial::m_depthDrawMode'.
+    """
+    #  reads the data member DepthDrawMode QQuick3DMaterial::m_depthDrawMode
+    return QQuick3DMaterial.DepthDrawMode(self.uglySide.call(
+        'ritual_get_16QQuick3DMaterial15m_depthDrawMode',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -302,6 +347,49 @@ class QQuick3DMaterial(QQuick3DObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_iblProbe.SET
+  def _setM_iblProbe(self, value: QQuick3DTexture) -> None:
+    """
+    Writes Qt's data member 'QQuick3DTexture * QQuick3DMaterial::m_iblProbe'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DTexture
+    if not isinstance(value, (QQuick3DTexture, NoneType)):
+      raise TypeException('m_iblProbe', value, QQuick3DTexture, NoneType)
+    #  writes the data member QQuick3DTexture * QQuick3DMaterial::m_iblProbe
+    self.uglySide.call(
+        'ritual_set_16QQuick3DMaterial10m_iblProbe', self._addressOf(value),
+    )
+
+  @m_cullMode.SET
+  def _setM_cullMode(self, value: CullMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMaterial::CullMode
+    QQuick3DMaterial::m_cullMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DMaterial.CullMode):
+      raise TypeException('m_cullMode', value, QQuick3DMaterial.CullMode)
+    #  writes the data member CullMode QQuick3DMaterial::m_cullMode
+    self.uglySide.call(
+        'ritual_set_16QQuick3DMaterial10m_cullMode', value.value,
+    )
+
+  @m_depthDrawMode.SET
+  def _setM_depthDrawMode(self, value: DepthDrawMode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DMaterial::DepthDrawMode
+    QQuick3DMaterial::m_depthDrawMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DMaterial.DepthDrawMode):
+      raise TypeException(
+          'm_depthDrawMode', value, QQuick3DMaterial.DepthDrawMode)
+    #  writes the data member DepthDrawMode QQuick3DMaterial::m_depthDrawMode
+    self.uglySide.call(
+        'ritual_set_16QQuick3DMaterial15m_depthDrawMode', value.value,
+    )
 
   @overload(QQuick3DTexture)
   @overload(NoneType)

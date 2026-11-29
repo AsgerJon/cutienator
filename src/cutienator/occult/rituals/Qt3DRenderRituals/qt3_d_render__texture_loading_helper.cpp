@@ -21,3 +21,21 @@ void ritual_drop_Qt3DRender_TextureLoadingHelper__Qt3DRender_QTextureImageDataPt
     Qt3DRender::QTextureImageDataPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::TextureLoadingHelper::TextureLoadingHelper()
+extern "C" Q_DECL_EXPORT
+Qt3DRender::TextureLoadingHelper *ritual_ZN10Qt3DRender20TextureLoadingHelperC1Ev() {
+  return new Qt3DRender::TextureLoadingHelper();
+}
+
+//  Qt3DRender::TextureLoadingHelper::TextureLoadingHelper(const
+//      Qt3DRender::TextureLoadingHelper &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::TextureLoadingHelper *ritual_ZN10Qt3DRender20TextureLoadingHelperC1ERKS0_(
+    const Qt3DRender::TextureLoadingHelper *other) {
+  return new Qt3DRender::TextureLoadingHelper(*other);
+}

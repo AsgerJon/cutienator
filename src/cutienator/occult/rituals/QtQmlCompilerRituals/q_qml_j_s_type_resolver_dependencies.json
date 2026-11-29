@@ -5,6 +5,10 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN30QQmlJSTypeResolverDependenciesD1Ev": ["nothing", "address"]
+    "ritual_ZN30QQmlJSTypeResolverDependenciesD1Ev": ["nothing", "address"],
+    "ritual_ZN30QQmlJSTypeResolverDependenciesC1Ev": ["address"],
+    "ritual_ZN30QQmlJSTypeResolverDependenciesC1ERKS_": [
+      "address", "address"
+    ]
   }
 }

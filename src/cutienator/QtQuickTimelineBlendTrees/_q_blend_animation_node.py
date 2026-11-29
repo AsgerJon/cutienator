@@ -15,16 +15,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QMetaObject, QObject
 from . import QBlendTreeNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
-
-  from ..QtCore import QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -46,7 +46,12 @@ class QBlendAnimationNode(QBlendTreeNode):
   Python can call so far, 12 names in all: 'metaObject', 'tr', 'source1',
   'setSource1', 'source2', 'setSource2', 'weight', 'setWeight',
   'handleInputFrameDataChanged', 'source1Changed', 'source2Changed',
-  'weightChanged'. It can be made from Python, in 1 way; see '__init__'.
+  'weightChanged'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QBlendAnimationNode that Python can read are
+  attributes, 7 in all: 'm_source1', 'm_source2', 'm_weight',
+  'm_source1OutputConnection', 'm_source2OutputConnection',
+  'm_source1DestroyedConnection', 'm_source2DestroyedConnection'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,12 +142,114 @@ class QBlendAnimationNode(QBlendTreeNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBlendAnimationNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_source1 = Field()
+  m_source2 = Field()
+  m_weight = Field()
+  m_source1OutputConnection = Field()
+  m_source2OutputConnection = Field()
+  m_source1DestroyedConnection = Field()
+  m_source2DestroyedConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source1.GET
+  def _getM_source1(self) -> Optional[QBlendTreeNode]:
+    """
+    Reads Qt's data member 'QBlendTreeNode * QBlendAnimationNode::m_source1'.
+    """
+    #  reads the data member QBlendTreeNode * QBlendAnimationNode::m_source1
+    address = self.uglySide.call(
+        'ritual_get_19QBlendAnimationNode9m_source1',
+    )
+    return QBlendTreeNode._cuteAt(address)
+
+  @m_source2.GET
+  def _getM_source2(self) -> Optional[QBlendTreeNode]:
+    """
+    Reads Qt's data member 'QBlendTreeNode * QBlendAnimationNode::m_source2'.
+    """
+    #  reads the data member QBlendTreeNode * QBlendAnimationNode::m_source2
+    address = self.uglySide.call(
+        'ritual_get_19QBlendAnimationNode9m_source2',
+    )
+    return QBlendTreeNode._cuteAt(address)
+
+  @m_weight.GET
+  def _getM_weight(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBlendAnimationNode::m_weight'.
+    """
+    #  reads the data member qreal QBlendAnimationNode::m_weight
+    return self.uglySide.call('ritual_get_19QBlendAnimationNode8m_weight')
+
+  @m_source1OutputConnection.GET
+  def _getM_source1OutputConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source1OutputConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QBlendAnimationNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source1OutputConnection
+    address = self.uglySide.call(
+        'ritual_get_19QBlendAnimationNode25m_source1OutputConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_source2OutputConnection.GET
+  def _getM_source2OutputConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source2OutputConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QBlendAnimationNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source2OutputConnection
+    address = self.uglySide.call(
+        'ritual_get_19QBlendAnimationNode25m_source2OutputConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_source1DestroyedConnection.GET
+  def _getM_source1DestroyedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source1DestroyedConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBlendAnimationNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source1DestroyedConnection
+    address = self.uglySide.call(
+        'ritual_get_19QBlendAnimationNode28m_source1DestroyedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_source2DestroyedConnection.GET
+  def _getM_source2DestroyedConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source2DestroyedConnection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBlendAnimationNode. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source2DestroyedConnection
+    address = self.uglySide.call(
+        'ritual_get_19QBlendAnimationNode28m_source2DestroyedConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -162,7 +269,6 @@ class QBlendAnimationNode(QBlendTreeNode):
     address = self.uglySide.call(
         'ritual_ZNK19QBlendAnimationNode10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def source1(self) -> Optional[QBlendTreeNode]:
@@ -211,6 +317,125 @@ class QBlendAnimationNode(QBlendTreeNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_source1.SET
+  def _setM_source1(self, value: QBlendTreeNode) -> None:
+    """
+    Writes Qt's data member 'QBlendTreeNode *
+    QBlendAnimationNode::m_source1'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBlendTreeNode, NoneType)):
+      raise TypeException('m_source1', value, QBlendTreeNode, NoneType)
+    #  writes the data member QBlendTreeNode * QBlendAnimationNode::m_source1
+    self.uglySide.call(
+        'ritual_set_19QBlendAnimationNode9m_source1', self._addressOf(value),
+    )
+
+  @m_source2.SET
+  def _setM_source2(self, value: QBlendTreeNode) -> None:
+    """
+    Writes Qt's data member 'QBlendTreeNode *
+    QBlendAnimationNode::m_source2'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBlendTreeNode, NoneType)):
+      raise TypeException('m_source2', value, QBlendTreeNode, NoneType)
+    #  writes the data member QBlendTreeNode * QBlendAnimationNode::m_source2
+    self.uglySide.call(
+        'ritual_set_19QBlendAnimationNode9m_source2', self._addressOf(value),
+    )
+
+  @m_weight.SET
+  def _setM_weight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBlendAnimationNode::m_weight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_weight', value, int, float)
+    #  writes the data member qreal QBlendAnimationNode::m_weight
+    self.uglySide.call('ritual_set_19QBlendAnimationNode8m_weight', value)
+
+  @m_source1OutputConnection.SET
+  def _setM_source1OutputConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source1OutputConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_source1OutputConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source1OutputConnection
+    self.uglySide.call(
+        'ritual_set_19QBlendAnimationNode25m_source1OutputConnection',
+        self._valueOf(value),
+    )
+
+  @m_source2OutputConnection.SET
+  def _setM_source2OutputConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source2OutputConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_source2OutputConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source2OutputConnection
+    self.uglySide.call(
+        'ritual_set_19QBlendAnimationNode25m_source2OutputConnection',
+        self._valueOf(value),
+    )
+
+  @m_source1DestroyedConnection.SET
+  def _setM_source1DestroyedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source1DestroyedConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_source1DestroyedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source1DestroyedConnection
+    self.uglySide.call(
+        'ritual_set_19QBlendAnimationNode28m_source1DestroyedConnection',
+        self._valueOf(value),
+    )
+
+  @m_source2DestroyedConnection.SET
+  def _setM_source2DestroyedConnection(
+      self,
+      value: QMetaObject.Connection,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QBlendAnimationNode::m_source2DestroyedConnection'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_source2DestroyedConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QBlendAnimationNode::m_source2DestroyedConnection
+    self.uglySide.call(
+        'ritual_set_19QBlendAnimationNode28m_source2DestroyedConnection',
+        self._valueOf(value),
+    )
 
   @overload(QBlendTreeNode)
   @overload(NoneType)

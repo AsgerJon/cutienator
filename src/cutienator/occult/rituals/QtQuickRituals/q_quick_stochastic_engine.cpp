@@ -491,3 +491,183 @@ void ritual_drop_QQuickStochasticEngine__QQmlListProperty_QQuickStochasticState(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QList<QQuickStochasticState *>
+//      QQuickStochasticEngine::m_states
+extern "C" Q_DECL_EXPORT
+QList<QQuickStochasticState *> *ritual_get_22QQuickStochasticEngine8m_states(
+    QQuickStochasticEngine *self) {
+  return &self->m_states;
+}
+
+//  writes the data member QList<QQuickStochasticState *>
+//      QQuickStochasticEngine::m_states
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine8m_states(
+    QQuickStochasticEngine *self,
+    const QList<QQuickStochasticState *> *value) {
+  self->m_states = *value;
+}
+
+//  reads the data member QList<int> QQuickStochasticEngine::m_things
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QQuickStochasticEngine8m_things(
+    QQuickStochasticEngine *self) {
+  return &self->m_things;
+}
+
+//  writes the data member QList<int> QQuickStochasticEngine::m_things
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine8m_things(
+    QQuickStochasticEngine *self,
+    const QList<int> *value) {
+  self->m_things = *value;
+}
+
+//  reads the data member QList<int> QQuickStochasticEngine::m_goals
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QQuickStochasticEngine7m_goals(
+    QQuickStochasticEngine *self) {
+  return &self->m_goals;
+}
+
+//  writes the data member QList<int> QQuickStochasticEngine::m_goals
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine7m_goals(
+    QQuickStochasticEngine *self,
+    const QList<int> *value) {
+  self->m_goals = *value;
+}
+
+//  reads the data member QList<int> QQuickStochasticEngine::m_duration
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QQuickStochasticEngine10m_duration(
+    QQuickStochasticEngine *self) {
+  return &self->m_duration;
+}
+
+//  writes the data member QList<int> QQuickStochasticEngine::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine10m_duration(
+    QQuickStochasticEngine *self,
+    const QList<int> *value) {
+  self->m_duration = *value;
+}
+
+//  reads the data member QList<int> QQuickStochasticEngine::m_startTimes
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QQuickStochasticEngine12m_startTimes(
+    QQuickStochasticEngine *self) {
+  return &self->m_startTimes;
+}
+
+//  writes the data member QList<int> QQuickStochasticEngine::m_startTimes
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine12m_startTimes(
+    QQuickStochasticEngine *self,
+    const QList<int> *value) {
+  self->m_startTimes = *value;
+}
+
+//  reads the data member QElapsedTimer
+//      QQuickStochasticEngine::m_advanceTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_22QQuickStochasticEngine14m_advanceTimer(
+    QQuickStochasticEngine *self) {
+  return &self->m_advanceTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QQuickStochasticEngine::m_advanceTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine14m_advanceTimer(
+    QQuickStochasticEngine *self,
+    const QElapsedTimer *value) {
+  self->m_advanceTimer = *value;
+}
+
+//  reads the data member uint QQuickStochasticEngine::m_timeOffset
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickStochasticEngine12m_timeOffset(
+    QQuickStochasticEngine *self) {
+  return self->m_timeOffset;
+}
+
+//  writes the data member uint QQuickStochasticEngine::m_timeOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine12m_timeOffset(
+    QQuickStochasticEngine *self,
+    uint value) {
+  self->m_timeOffset = value;
+}
+
+//  reads the data member QString QQuickStochasticEngine::m_globalGoal
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickStochasticEngine12m_globalGoal(
+    QQuickStochasticEngine *self) {
+  return new QString(self->m_globalGoal);
+}
+
+//  writes the data member QString QQuickStochasticEngine::m_globalGoal
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine12m_globalGoal(
+    QQuickStochasticEngine *self,
+    const QString *value) {
+  self->m_globalGoal = *value;
+}
+
+//  reads the data member int QQuickStochasticEngine::m_maxFrames
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickStochasticEngine11m_maxFrames(
+    QQuickStochasticEngine *self) {
+  return self->m_maxFrames;
+}
+
+//  writes the data member int QQuickStochasticEngine::m_maxFrames
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine11m_maxFrames(
+    QQuickStochasticEngine *self,
+    int value) {
+  self->m_maxFrames = value;
+}
+
+//  reads the data member int QQuickStochasticEngine::m_imageStateCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickStochasticEngine17m_imageStateCount(
+    QQuickStochasticEngine *self) {
+  return self->m_imageStateCount;
+}
+
+//  writes the data member int QQuickStochasticEngine::m_imageStateCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine17m_imageStateCount(
+    QQuickStochasticEngine *self,
+    int value) {
+  self->m_imageStateCount = value;
+}
+
+//  reads the data member bool QQuickStochasticEngine::m_addAdvance
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickStochasticEngine12m_addAdvance(
+    QQuickStochasticEngine *self) {
+  return self->m_addAdvance;
+}
+
+//  writes the data member bool QQuickStochasticEngine::m_addAdvance
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStochasticEngine12m_addAdvance(
+    QQuickStochasticEngine *self,
+    bool value) {
+  self->m_addAdvance = value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

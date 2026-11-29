@@ -18,3 +18,25 @@ void ritual_ZN28QMetalShaderResourceBindings17BoundResourceDataD1Ev(
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(metal)
+
+//  QMetalShaderResourceBindings::BoundResourceData::BoundResourceData()
+extern "C" Q_DECL_EXPORT
+QMetalShaderResourceBindings::BoundResourceData *ritual_ZN28QMetalShaderResourceBindings17BoundResourceDataC1Ev() {
+  return new QMetalShaderResourceBindings::BoundResourceData();
+}
+
+//  QMetalShaderResourceBindings::BoundResourceData::BoundResourceData(const
+//      QMetalShaderResourceBindings::BoundResourceData &other)
+extern "C" Q_DECL_EXPORT
+QMetalShaderResourceBindings::BoundResourceData *ritual_ZN28QMetalShaderResourceBindings17BoundResourceDataC1ERKS0_(
+    const QMetalShaderResourceBindings::BoundResourceData *other) {
+  return new QMetalShaderResourceBindings::BoundResourceData(*other);
+}
+
+#endif  // QT_CONFIG(metal)

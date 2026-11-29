@@ -602,3 +602,235 @@ void ritual_list_drop_QQuickSprite_ptr(QList<QQuickSprite *> *self) {
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+
+//  reads the data member int QQuickSprite::m_generatedCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite16m_generatedCount(QQuickSprite *self) {
+  return self->m_generatedCount;
+}
+
+//  writes the data member int QQuickSprite::m_generatedCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite16m_generatedCount(
+    QQuickSprite *self,
+    int value) {
+  self->m_generatedCount = value;
+}
+
+//  reads the data member int QQuickSprite::m_framesPerRow
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite14m_framesPerRow(QQuickSprite *self) {
+  return self->m_framesPerRow;
+}
+
+//  writes the data member int QQuickSprite::m_framesPerRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite14m_framesPerRow(
+    QQuickSprite *self,
+    int value) {
+  self->m_framesPerRow = value;
+}
+
+//  reads the data member int QQuickSprite::m_rowY
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite6m_rowY(QQuickSprite *self) {
+  return self->m_rowY;
+}
+
+//  writes the data member int QQuickSprite::m_rowY
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite6m_rowY(QQuickSprite *self, int value) {
+  self->m_rowY = value;
+}
+
+//  reads the data member int QQuickSprite::m_rowStartX
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite11m_rowStartX(QQuickSprite *self) {
+  return self->m_rowStartX;
+}
+
+//  writes the data member int QQuickSprite::m_rowStartX
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite11m_rowStartX(QQuickSprite *self, int value) {
+  self->m_rowStartX = value;
+}
+
+//  reads the data member QUrl QQuickSprite::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_12QQuickSprite8m_source(QQuickSprite *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuickSprite::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite8m_source(
+    QQuickSprite *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member bool QQuickSprite::m_reverse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQuickSprite9m_reverse(QQuickSprite *self) {
+  return self->m_reverse;
+}
+
+//  writes the data member bool QQuickSprite::m_reverse
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite9m_reverse(QQuickSprite *self, bool value) {
+  self->m_reverse = value;
+}
+
+//  reads the data member int QQuickSprite::m_frameHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite13m_frameHeight(QQuickSprite *self) {
+  return self->m_frameHeight;
+}
+
+//  writes the data member int QQuickSprite::m_frameHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite13m_frameHeight(
+    QQuickSprite *self,
+    int value) {
+  self->m_frameHeight = value;
+}
+
+//  reads the data member int QQuickSprite::m_frameWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite12m_frameWidth(QQuickSprite *self) {
+  return self->m_frameWidth;
+}
+
+//  writes the data member int QQuickSprite::m_frameWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite12m_frameWidth(QQuickSprite *self, int value) {
+  self->m_frameWidth = value;
+}
+
+//  reads the data member int QQuickSprite::m_frames
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite8m_frames(QQuickSprite *self) {
+  return self->m_frames;
+}
+
+//  writes the data member int QQuickSprite::m_frames
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite8m_frames(QQuickSprite *self, int value) {
+  self->m_frames = value;
+}
+
+//  reads the data member int QQuickSprite::m_frameX
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite8m_frameX(QQuickSprite *self) {
+  return self->m_frameX;
+}
+
+//  writes the data member int QQuickSprite::m_frameX
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite8m_frameX(QQuickSprite *self, int value) {
+  self->m_frameX = value;
+}
+
+//  reads the data member int QQuickSprite::m_frameY
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite8m_frameY(QQuickSprite *self) {
+  return self->m_frameY;
+}
+
+//  writes the data member int QQuickSprite::m_frameY
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite8m_frameY(QQuickSprite *self, int value) {
+  self->m_frameY = value;
+}
+
+//  reads the data member qreal QQuickSprite::m_frameRate
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QQuickSprite11m_frameRate(QQuickSprite *self) {
+  return self->m_frameRate;
+}
+
+//  writes the data member qreal QQuickSprite::m_frameRate
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite11m_frameRate(
+    QQuickSprite *self,
+    qreal value) {
+  self->m_frameRate = value;
+}
+
+//  reads the data member qreal QQuickSprite::m_frameRateVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QQuickSprite20m_frameRateVariation(QQuickSprite *self) {
+  return self->m_frameRateVariation;
+}
+
+//  writes the data member qreal QQuickSprite::m_frameRateVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite20m_frameRateVariation(
+    QQuickSprite *self,
+    qreal value) {
+  self->m_frameRateVariation = value;
+}
+
+//  reads the data member int QQuickSprite::m_frameDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite15m_frameDuration(QQuickSprite *self) {
+  return self->m_frameDuration;
+}
+
+//  writes the data member int QQuickSprite::m_frameDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite15m_frameDuration(
+    QQuickSprite *self,
+    int value) {
+  self->m_frameDuration = value;
+}
+
+//  reads the data member int QQuickSprite::m_frameDurationVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QQuickSprite24m_frameDurationVariation(QQuickSprite *self) {
+  return self->m_frameDurationVariation;
+}
+
+//  writes the data member int QQuickSprite::m_frameDurationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite24m_frameDurationVariation(
+    QQuickSprite *self,
+    int value) {
+  self->m_frameDurationVariation = value;
+}
+
+//  reads the data member bool QQuickSprite::m_frameSync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QQuickSprite11m_frameSync(QQuickSprite *self) {
+  return self->m_frameSync;
+}
+
+//  writes the data member bool QQuickSprite::m_frameSync
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite11m_frameSync(QQuickSprite *self, bool value) {
+  self->m_frameSync = value;
+}
+
+//  reads the data member qreal QQuickSprite::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12QQuickSprite18m_devicePixelRatio(QQuickSprite *self) {
+  return self->m_devicePixelRatio;
+}
+
+//  writes the data member qreal QQuickSprite::m_devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQuickSprite18m_devicePixelRatio(
+    QQuickSprite *self,
+    qreal value) {
+  self->m_devicePixelRatio = value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

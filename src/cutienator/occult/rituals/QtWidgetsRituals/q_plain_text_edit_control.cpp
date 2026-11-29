@@ -957,3 +957,43 @@ QVariant *ritual_own_ZN21QPlainTextEditControl12loadResourceEiRK4QUrl(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+//  reads the data member QPlainTextEdit * QPlainTextEditControl::textEdit
+extern "C" Q_DECL_EXPORT
+QPlainTextEdit *ritual_get_21QPlainTextEditControl8textEdit(
+    QPlainTextEditControl *self) {
+  return self->textEdit;
+}
+
+//  writes the data member QPlainTextEdit * QPlainTextEditControl::textEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditControl8textEdit(
+    QPlainTextEditControl *self,
+    QPlainTextEdit *value) {
+  self->textEdit = value;
+}
+
+//  reads the data member int QPlainTextEditControl::topBlock
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QPlainTextEditControl8topBlock(
+    QPlainTextEditControl *self) {
+  return self->topBlock;
+}
+
+//  writes the data member int QPlainTextEditControl::topBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QPlainTextEditControl8topBlock(
+    QPlainTextEditControl *self,
+    int value) {
+  self->topBlock = value;
+}
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

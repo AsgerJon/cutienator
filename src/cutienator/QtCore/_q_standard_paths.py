@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
 from ..occult import Rituals
-from . import QStringList
+from . import QList, QStringList
 
 
 class QStandardPaths(CuteMixin, metaclass=MetaCute):
@@ -93,6 +93,19 @@ class QStandardPaths(CuteMixin, metaclass=MetaCute):
     TemplatesLocation = Kee[int](20)
     StateLocation = Kee[int](21)
     GenericStateLocation = Kee[int](22)
+
+  #  Qt's 'QList<QStandardPaths::StandardLocation>': the list of
+  #  QStandardPaths::StandardLocation, which 'QList[StandardLocation]' gives.
+  #  It is made here, so that there is one as soon as there can be a
+  #  QStandardPaths::StandardLocation.
+  QList.createKind(
+      StandardLocation, 'enum',
+      make='ritual_list_make_QStandardPaths__StandardLocation',
+      add='ritual_list_add_QStandardPaths__StandardLocation',
+      size='ritual_list_size_QStandardPaths__StandardLocation',
+      at='ritual_list_at_QStandardPaths__StandardLocation',
+      drop='ritual_list_drop_QStandardPaths__StandardLocation',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #

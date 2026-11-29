@@ -484,3 +484,296 @@ void ritual_own_ZN18qdesigner_internal18WidgetDataBaseItem10setExtendsERK7QStrin
     const QString *s) {
   self->qdesigner_internal::WidgetDataBaseItem::setExtends(*s);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem6m_name(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem6m_name(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_baseClassName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem15m_baseClassName(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_baseClassName);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_baseClassName
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem15m_baseClassName(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_baseClassName = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_group
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem7m_group(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_group);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_group
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem7m_group(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_group = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_toolTip
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem9m_toolTip(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_toolTip);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_toolTip
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem9m_toolTip(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_toolTip = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_whatsThis
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_whatsThis(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_whatsThis);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_whatsThis
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_whatsThis(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_whatsThis = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_includeFile
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem13m_includeFile(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_includeFile);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_includeFile
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem13m_includeFile(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_includeFile = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_pluginPath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem12m_pluginPath(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_pluginPath);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_pluginPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem12m_pluginPath(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_pluginPath = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_extends
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem9m_extends(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_extends);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_extends
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem9m_extends(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_extends = *value;
+}
+
+//  reads the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_addPageMethod
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal18WidgetDataBaseItem15m_addPageMethod(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return new QString(self->m_addPageMethod);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::WidgetDataBaseItem::m_addPageMethod
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem15m_addPageMethod(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QString *value) {
+  self->m_addPageMethod = *value;
+}
+
+//  reads the data member QIcon
+//      qdesigner_internal::WidgetDataBaseItem::m_icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_18qdesigner_internal18WidgetDataBaseItem6m_icon(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return &self->m_icon;
+}
+
+//  writes the data member QIcon
+//      qdesigner_internal::WidgetDataBaseItem::m_icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem6m_icon(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QIcon *value) {
+  self->m_icon = *value;
+}
+
+//  reads the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_compat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18qdesigner_internal18WidgetDataBaseItem8m_compat(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return self->m_compat;
+}
+
+//  writes the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_compat
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem8m_compat(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    uint value) {
+  self->m_compat = value;
+}
+
+//  reads the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_container
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_container(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return self->m_container;
+}
+
+//  writes the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_container
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_container(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    uint value) {
+  self->m_container = value;
+}
+
+//  reads the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_custom
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18qdesigner_internal18WidgetDataBaseItem8m_custom(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return self->m_custom;
+}
+
+//  writes the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_custom
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem8m_custom(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    uint value) {
+  self->m_custom = value;
+}
+
+//  reads the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_promoted
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18qdesigner_internal18WidgetDataBaseItem10m_promoted(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return self->m_promoted;
+}
+
+//  writes the data member uint
+//      qdesigner_internal::WidgetDataBaseItem::m_promoted
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem10m_promoted(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    uint value) {
+  self->m_promoted = value;
+}
+
+//  reads the data member QList<QVariant>
+//      qdesigner_internal::WidgetDataBaseItem::m_defaultPropertyValues
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_18qdesigner_internal18WidgetDataBaseItem23m_defaultPropertyValues(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return &self->m_defaultPropertyValues;
+}
+
+//  writes the data member QList<QVariant>
+//      qdesigner_internal::WidgetDataBaseItem::m_defaultPropertyValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem23m_defaultPropertyValues(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QList<QVariant> *value) {
+  self->m_defaultPropertyValues = *value;
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::WidgetDataBaseItem::m_fakeSlots
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal18WidgetDataBaseItem11m_fakeSlots(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return &self->m_fakeSlots;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::WidgetDataBaseItem::m_fakeSlots
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem11m_fakeSlots(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QList<QString> *value) {
+  self->m_fakeSlots = *value;
+}
+
+//  reads the data member QStringList
+//      qdesigner_internal::WidgetDataBaseItem::m_fakeSignals
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_18qdesigner_internal18WidgetDataBaseItem13m_fakeSignals(
+    qdesigner_internal::WidgetDataBaseItem *self) {
+  return &self->m_fakeSignals;
+}
+
+//  writes the data member QStringList
+//      qdesigner_internal::WidgetDataBaseItem::m_fakeSignals
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18WidgetDataBaseItem13m_fakeSignals(
+    qdesigner_internal::WidgetDataBaseItem *self,
+    const QList<QString> *value) {
+  self->m_fakeSignals = *value;
+}

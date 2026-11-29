@@ -632,3 +632,267 @@ bool ritual_own_ZNK8QSvgNode22requiresGroupRenderingEv(
     const QSvgNode *self) {
   return self->QSvgNode::requiresGroupRendering();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSvgAnimatedStyle QSvgNode::m_animatedStyle
+extern "C" Q_DECL_EXPORT
+QSvgAnimatedStyle *ritual_get_8QSvgNode15m_animatedStyle(QSvgNode *self) {
+  return &self->m_animatedStyle;
+}
+
+//  writes the data member QSvgAnimatedStyle QSvgNode::m_animatedStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode15m_animatedStyle(
+    QSvgNode *self,
+    const QSvgAnimatedStyle *value) {
+  self->m_animatedStyle = *value;
+}
+
+//  reads the data member QSvgNode * QSvgNode::m_parent
+extern "C" Q_DECL_EXPORT
+QSvgNode *ritual_get_8QSvgNode8m_parent(QSvgNode *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QSvgNode * QSvgNode::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode8m_parent(QSvgNode *self, QSvgNode *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member QStringList QSvgNode::m_requiredFeatures
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QSvgNode18m_requiredFeatures(QSvgNode *self) {
+  return &self->m_requiredFeatures;
+}
+
+//  writes the data member QStringList QSvgNode::m_requiredFeatures
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode18m_requiredFeatures(
+    QSvgNode *self,
+    const QList<QString> *value) {
+  self->m_requiredFeatures = *value;
+}
+
+//  reads the data member QStringList QSvgNode::m_requiredExtensions
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QSvgNode20m_requiredExtensions(QSvgNode *self) {
+  return &self->m_requiredExtensions;
+}
+
+//  writes the data member QStringList QSvgNode::m_requiredExtensions
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode20m_requiredExtensions(
+    QSvgNode *self,
+    const QList<QString> *value) {
+  self->m_requiredExtensions = *value;
+}
+
+//  reads the data member QStringList QSvgNode::m_requiredLanguages
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QSvgNode19m_requiredLanguages(QSvgNode *self) {
+  return &self->m_requiredLanguages;
+}
+
+//  writes the data member QStringList QSvgNode::m_requiredLanguages
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode19m_requiredLanguages(
+    QSvgNode *self,
+    const QList<QString> *value) {
+  self->m_requiredLanguages = *value;
+}
+
+//  reads the data member QStringList QSvgNode::m_requiredFormats
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QSvgNode17m_requiredFormats(QSvgNode *self) {
+  return &self->m_requiredFormats;
+}
+
+//  writes the data member QStringList QSvgNode::m_requiredFormats
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode17m_requiredFormats(
+    QSvgNode *self,
+    const QList<QString> *value) {
+  self->m_requiredFormats = *value;
+}
+
+//  reads the data member QStringList QSvgNode::m_requiredFonts
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_8QSvgNode15m_requiredFonts(QSvgNode *self) {
+  return &self->m_requiredFonts;
+}
+
+//  writes the data member QStringList QSvgNode::m_requiredFonts
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode15m_requiredFonts(
+    QSvgNode *self,
+    const QList<QString> *value) {
+  self->m_requiredFonts = *value;
+}
+
+//  reads the data member QString QSvgNode::m_id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode4m_id(QSvgNode *self) {
+  return new QString(self->m_id);
+}
+
+//  writes the data member QString QSvgNode::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode4m_id(QSvgNode *self, const QString *value) {
+  self->m_id = *value;
+}
+
+//  reads the data member QString QSvgNode::m_class
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode7m_class(QSvgNode *self) {
+  return new QString(self->m_class);
+}
+
+//  writes the data member QString QSvgNode::m_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode7m_class(QSvgNode *self, const QString *value) {
+  self->m_class = *value;
+}
+
+//  reads the data member QString QSvgNode::m_maskId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode8m_maskId(QSvgNode *self) {
+  return new QString(self->m_maskId);
+}
+
+//  writes the data member QString QSvgNode::m_maskId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode8m_maskId(QSvgNode *self, const QString *value) {
+  self->m_maskId = *value;
+}
+
+//  reads the data member QString QSvgNode::m_filterId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode10m_filterId(QSvgNode *self) {
+  return new QString(self->m_filterId);
+}
+
+//  writes the data member QString QSvgNode::m_filterId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode10m_filterId(QSvgNode *self, const QString *value) {
+  self->m_filterId = *value;
+}
+
+//  reads the data member QString QSvgNode::m_markerStartId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode15m_markerStartId(QSvgNode *self) {
+  return new QString(self->m_markerStartId);
+}
+
+//  writes the data member QString QSvgNode::m_markerStartId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode15m_markerStartId(
+    QSvgNode *self,
+    const QString *value) {
+  self->m_markerStartId = *value;
+}
+
+//  reads the data member QString QSvgNode::m_markerMidId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode13m_markerMidId(QSvgNode *self) {
+  return new QString(self->m_markerMidId);
+}
+
+//  writes the data member QString QSvgNode::m_markerMidId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode13m_markerMidId(
+    QSvgNode *self,
+    const QString *value) {
+  self->m_markerMidId = *value;
+}
+
+//  reads the data member QString QSvgNode::m_markerEndId
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_8QSvgNode13m_markerEndId(QSvgNode *self) {
+  return new QString(self->m_markerEndId);
+}
+
+//  writes the data member QString QSvgNode::m_markerEndId
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode13m_markerEndId(
+    QSvgNode *self,
+    const QString *value) {
+  self->m_markerEndId = *value;
+}
+
+//  reads the data member QRectF QSvgNode::m_cachedBounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_8QSvgNode14m_cachedBounds(QSvgNode *self) {
+  return &self->m_cachedBounds;
+}
+
+//  writes the data member QRectF QSvgNode::m_cachedBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode14m_cachedBounds(
+    QSvgNode *self,
+    const QRectF *value) {
+  self->m_cachedBounds = *value;
+}
+
+//  reads the data member DisplayMode QSvgNode::m_displayMode
+extern "C" Q_DECL_EXPORT
+QSvgNode::DisplayMode ritual_get_8QSvgNode13m_displayMode(QSvgNode *self) {
+  return self->m_displayMode;
+}
+
+//  writes the data member DisplayMode QSvgNode::m_displayMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode13m_displayMode(
+    QSvgNode *self,
+    QSvgNode::DisplayMode value) {
+  self->m_displayMode = value;
+}
+
+//  reads the data member bool QSvgNode::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8QSvgNode9m_visible(QSvgNode *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QSvgNode::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_8QSvgNode9m_visible(QSvgNode *self, bool value) {
+  self->m_visible = value;
+}
+
+//  QList<QSvgNode *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSvgNode *> *ritual_list_make_QSvgNode_ptr() {
+  return new QList<QSvgNode *>();
+}
+
+//  void QList<QSvgNode *>::append(const QSvgNode * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSvgNode_ptr(
+    QList<QSvgNode *> *self,
+    QSvgNode *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSvgNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSvgNode_ptr(const QList<QSvgNode *> *self) {
+  return self->size();
+}
+
+//  const QSvgNode * &QList<QSvgNode *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QSvgNode *ritual_list_at_QSvgNode_ptr(
+    const QList<QSvgNode *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSvgNode *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSvgNode_ptr(QList<QSvgNode *> *self) {
+  delete self;
+}

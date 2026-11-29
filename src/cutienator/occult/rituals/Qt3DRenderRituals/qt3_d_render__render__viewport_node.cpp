@@ -122,3 +122,82 @@ void ritual_own_ZN10Qt3DRender6Render12ViewportNode16syncFromFrontEndEPKN8Qt3DCo
       frontEnd,
       firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float Qt3DRender::Render::ViewportNode::m_xMin
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12ViewportNode6m_xMin(
+    Qt3DRender::Render::ViewportNode *self) {
+  return self->m_xMin;
+}
+
+//  writes the data member float Qt3DRender::Render::ViewportNode::m_xMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ViewportNode6m_xMin(
+    Qt3DRender::Render::ViewportNode *self,
+    float value) {
+  self->m_xMin = value;
+}
+
+//  reads the data member float Qt3DRender::Render::ViewportNode::m_yMin
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12ViewportNode6m_yMin(
+    Qt3DRender::Render::ViewportNode *self) {
+  return self->m_yMin;
+}
+
+//  writes the data member float Qt3DRender::Render::ViewportNode::m_yMin
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ViewportNode6m_yMin(
+    Qt3DRender::Render::ViewportNode *self,
+    float value) {
+  self->m_yMin = value;
+}
+
+//  reads the data member float Qt3DRender::Render::ViewportNode::m_xMax
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12ViewportNode6m_xMax(
+    Qt3DRender::Render::ViewportNode *self) {
+  return self->m_xMax;
+}
+
+//  writes the data member float Qt3DRender::Render::ViewportNode::m_xMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ViewportNode6m_xMax(
+    Qt3DRender::Render::ViewportNode *self,
+    float value) {
+  self->m_xMax = value;
+}
+
+//  reads the data member float Qt3DRender::Render::ViewportNode::m_yMax
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12ViewportNode6m_yMax(
+    Qt3DRender::Render::ViewportNode *self) {
+  return self->m_yMax;
+}
+
+//  writes the data member float Qt3DRender::Render::ViewportNode::m_yMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ViewportNode6m_yMax(
+    Qt3DRender::Render::ViewportNode *self,
+    float value) {
+  self->m_yMax = value;
+}
+
+//  reads the data member float Qt3DRender::Render::ViewportNode::m_gamma
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render12ViewportNode7m_gamma(
+    Qt3DRender::Render::ViewportNode *self) {
+  return self->m_gamma;
+}
+
+//  writes the data member float Qt3DRender::Render::ViewportNode::m_gamma
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12ViewportNode7m_gamma(
+    Qt3DRender::Render::ViewportNode *self,
+    float value) {
+  self->m_gamma = value;
+}

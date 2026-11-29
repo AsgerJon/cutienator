@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
   'normalize', '__iadd__', '__isub__', '__imul__', '__itruediv__',
   'dotProduct', '__eq__', '__ne__', '__add__', '__sub__', '__rmul__',
   '__mul__', '__neg__', '__truediv__', 'toVector3D', 'toPointF'. It can be
-  made from Python, in 4 ways; see '__init__'.
+  made from Python, in 5 ways; see '__init__'. The data members of Qt's
+  QDoubleVector2D that Python can read are attributes, 2 in all: 'xp', 'yp';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +125,35 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDoubleVector2D, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  xp = Field()
+  yp = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @xp.GET
+  def _getXp(self) -> float:
+    """
+    Reads Qt's data member 'double QDoubleVector2D::xp'.
+    """
+    #  reads the data member double QDoubleVector2D::xp
+    return self.uglySide.call('ritual_get_15QDoubleVector2D2xp')
+
+  @yp.GET
+  def _getYp(self) -> float:
+    """
+    Reads Qt's data member 'double QDoubleVector2D::yp'.
+    """
+    #  reads the data member double QDoubleVector2D::yp
+    return self.uglySide.call('ritual_get_15QDoubleVector2D2yp')
 
   def manhattanLength(self) -> float:
     """
@@ -250,6 +277,28 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @xp.SET
+  def _setXp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QDoubleVector2D::xp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xp', value, int, float)
+    #  writes the data member double QDoubleVector2D::xp
+    self.uglySide.call('ritual_set_15QDoubleVector2D2xp', value)
+
+  @yp.SET
+  def _setYp(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QDoubleVector2D::yp'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yp', value, int, float)
+    #  writes the data member double QDoubleVector2D::yp
+    self.uglySide.call('ritual_set_15QDoubleVector2D2yp', value)
+
   @overload(float)
   def setX(self, x: float) -> None:
     """
@@ -289,6 +338,18 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDoubleVector2D:
+    """
+    Gives a new QDoubleVector2D made by Qt's copy constructor: a C++
+    QDoubleVector2D of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDoubleVector2D(self)
+
+  def __deepcopy__(self, memo: dict) -> QDoubleVector2D:
+    """As '__copy__': C++ copies a QDoubleVector2D whole."""
+    return QDoubleVector2D(self)
 
   @overload(THIS)
   def __iadd__(self, vector: QDoubleVector2D) -> QDoubleVector2D:
@@ -831,6 +892,27 @@ class QDoubleVector2D(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QDoubleVector2D, lambda: Rituals.call(
         'ritual_ZN15QDoubleVector2DC1ERK15QDoubleVector3D',
         self._valueOf(vector),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDoubleVector2D) -> None:
+    """
+    Notes what was given, for Qt's 'QDoubleVector2D::QDoubleVector2D(const
+    QDoubleVector2D &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdoublevector2d.html#QDoubleVector2D
+
+    Parameters
+    ----------
+
+    other : QDoubleVector2D
+      Passed on as a value: Qt reads the C++ QDoubleVector2D, which stays
+      Python's own.
+    """
+    #  QDoubleVector2D::QDoubleVector2D(const QDoubleVector2D &other)
+    self._noteCreation(QDoubleVector2D, lambda: Rituals.call(
+        'ritual_ZN15QDoubleVector2DC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

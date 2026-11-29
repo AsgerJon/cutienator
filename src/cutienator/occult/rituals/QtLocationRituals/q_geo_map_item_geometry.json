@@ -61,6 +61,68 @@
     "ritual_own_ZNK19QGeoMapItemGeometry8containsERK7QPointF": [
       "bool", "address", "address"
     ],
-    "ritual_drop_QGeoMapItemGeometry__QList_quint32": ["nothing", "address"]
+    "ritual_drop_QGeoMapItemGeometry__QList_quint32": ["nothing", "address"],
+    "ritual_get_19QGeoMapItemGeometry13m_dataChanged": ["bool", "address"],
+    "ritual_set_19QGeoMapItemGeometry13m_dataChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGeoMapItemGeometry12sourceDirty_": ["bool", "address"],
+    "ritual_set_19QGeoMapItemGeometry12sourceDirty_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGeoMapItemGeometry12screenDirty_": ["bool", "address"],
+    "ritual_set_19QGeoMapItemGeometry12screenDirty_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGeoMapItemGeometry15clipToViewport_": ["bool", "address"],
+    "ritual_set_19QGeoMapItemGeometry15clipToViewport_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGeoMapItemGeometry17preserveGeometry_": [
+      "bool", "address"
+    ],
+    "ritual_set_19QGeoMapItemGeometry17preserveGeometry_": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QGeoMapItemGeometry13geoLeftBound_": ["address", "address"],
+    "ritual_set_19QGeoMapItemGeometry13geoLeftBound_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry17firstPointOffset_": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoMapItemGeometry17firstPointOffset_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry14screenOutline_": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoMapItemGeometry14screenOutline_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry13sourceBounds_": ["address", "address"],
+    "ritual_set_19QGeoMapItemGeometry13sourceBounds_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry13screenBounds_": ["address", "address"],
+    "ritual_set_19QGeoMapItemGeometry13screenBounds_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry10srcOrigin_": ["address", "address"],
+    "ritual_set_19QGeoMapItemGeometry10srcOrigin_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry15screenVertices_": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoMapItemGeometry15screenVertices_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QGeoMapItemGeometry14screenIndices_": [
+      "address", "address"
+    ],
+    "ritual_set_19QGeoMapItemGeometry14screenIndices_": [
+      "nothing", "address", "address"
+    ]
   }
 }

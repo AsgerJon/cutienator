@@ -15,3 +15,15 @@ void ritual_ZN10QtTaskTree13ExecutionModeD1Ev(
     QtTaskTree::ExecutionMode *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtTaskTree::ExecutionMode::ExecutionMode(const QtTaskTree::ExecutionMode
+//      &other)
+extern "C" Q_DECL_EXPORT
+QtTaskTree::ExecutionMode *ritual_ZN10QtTaskTree13ExecutionModeC1ERKS0_(
+    const QtTaskTree::ExecutionMode *other) {
+  return new QtTaskTree::ExecutionMode(*other);
+}

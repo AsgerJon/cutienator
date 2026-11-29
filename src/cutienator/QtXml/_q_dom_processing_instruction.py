@@ -196,6 +196,18 @@ class QDomProcessingInstruction(QDomNode):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDomProcessingInstruction:
+    """
+    Gives a new QDomProcessingInstruction made by Qt's copy constructor: a
+    C++ QDomProcessingInstruction of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QDomProcessingInstruction(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomProcessingInstruction:
+    """As '__copy__': C++ copies a QDomProcessingInstruction whole."""
+    return QDomProcessingInstruction(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

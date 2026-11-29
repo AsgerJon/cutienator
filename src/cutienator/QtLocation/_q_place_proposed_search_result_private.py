@@ -15,8 +15,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from . import QPlaceSearchResult, QPlaceSearchResultPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +50,9 @@ class QPlaceProposedSearchResultPrivate(QPlaceSearchResultPrivate):
 
   Every function of Qt's QPlaceProposedSearchResultPrivate that has a ritual
   and that Python can call so far, 3 names in all: 'compare', 'clone',
-  'type'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'type'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QPlaceProposedSearchResultPrivate that Python can read are
+  attributes, 1 in all: 'searchRequest'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -104,12 +109,35 @@ class QPlaceProposedSearchResultPrivate(QPlaceSearchResultPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceProposedSearchResultPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  searchRequest = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @searchRequest.GET
+  def _getSearchRequest(self) -> QPlaceSearchRequest:
+    """
+    Reads Qt's data member 'QPlaceSearchRequest
+    QPlaceProposedSearchResultPrivate::searchRequest' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QPlaceProposedSearchResultPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPlaceSearchRequest
+    #      QPlaceProposedSearchResultPrivate::searchRequest
+    address = self.uglySide.call(
+        'ritual_get_33QPlaceProposedSearchResultPrivate13searchRequest',
+    )
+    from . import QPlaceSearchRequest
+    return QPlaceSearchRequest._cuteInside(address, self)
 
   @overload(QPlaceSearchResultPrivate)
   @overload(NoneType)
@@ -189,6 +217,23 @@ class QPlaceProposedSearchResultPrivate(QPlaceSearchResultPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @searchRequest.SET
+  def _setSearchRequest(self, value: QPlaceSearchRequest) -> None:
+    """
+    Writes Qt's data member 'QPlaceSearchRequest
+    QPlaceProposedSearchResultPrivate::searchRequest'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QPlaceSearchRequest
+    if not isinstance(value, QPlaceSearchRequest):
+      raise TypeException('searchRequest', value, QPlaceSearchRequest)
+    #  writes the data member QPlaceSearchRequest
+    #      QPlaceProposedSearchResultPrivate::searchRequest
+    self.uglySide.call(
+        'ritual_set_33QPlaceProposedSearchResultPrivate13searchRequest',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -197,9 +242,64 @@ class QPlaceProposedSearchResultPrivate(QPlaceSearchResultPrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceProposedSearchResultPrivate:
+    """
+    Gives a new QPlaceProposedSearchResultPrivate made by Qt's copy
+    constructor: a C++ QPlaceProposedSearchResultPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QPlaceProposedSearchResultPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceProposedSearchResultPrivate:
+    """As '__copy__': C++ copies a QPlaceProposedSearchResultPrivate whole."""
+    return QPlaceProposedSearchResultPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceProposedSearchResultPrivate::QPlaceProposedSearchResultPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceproposedsearchresultprivate.html
+    """
+    #  QPlaceProposedSearchResultPrivate::QPlaceProposedSearchResultPrivate()
+    self._noteCreation(
+        QPlaceProposedSearchResultPrivate, lambda: Rituals.call(
+            'ritual_ZN33QPlaceProposedSearchResultPrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceProposedSearchResultPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceProposedSearchResultPrivate::QPlaceProposedSearchResultPrivate(
+    const QPlaceProposedSearchResultPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceproposedsearchresultprivate.html
+
+    Parameters
+    ----------
+
+    other : QPlaceProposedSearchResultPrivate
+      Passed on as a value: Qt reads the C++
+      QPlaceProposedSearchResultPrivate, which stays Python's own.
+    """
+    #  QPlaceProposedSearchResultPrivate::
+    #      QPlaceProposedSearchResultPrivate(const
+    #      QPlaceProposedSearchResultPrivate &other)
+    self._noteCreation(
+        QPlaceProposedSearchResultPrivate, lambda: Rituals.call(
+            'ritual_ZN33QPlaceProposedSearchResultPrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

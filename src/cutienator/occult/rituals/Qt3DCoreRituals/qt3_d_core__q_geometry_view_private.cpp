@@ -111,3 +111,201 @@ void ritual_own_ZN8Qt3DCore20QGeometryViewPrivate6updateEv(
     Qt3DCore::QGeometryViewPrivate *self) {
   self->Qt3DCore::QGeometryViewPrivate::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int Qt3DCore::QGeometryViewPrivate::m_instanceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate15m_instanceCount(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_instanceCount;
+}
+
+//  writes the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_instanceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate15m_instanceCount(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_instanceCount = value;
+}
+
+//  reads the data member int Qt3DCore::QGeometryViewPrivate::m_vertexCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate13m_vertexCount(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_vertexCount;
+}
+
+//  writes the data member int Qt3DCore::QGeometryViewPrivate::m_vertexCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate13m_vertexCount(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_vertexCount = value;
+}
+
+//  reads the data member int Qt3DCore::QGeometryViewPrivate::m_indexOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate13m_indexOffset(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_indexOffset;
+}
+
+//  writes the data member int Qt3DCore::QGeometryViewPrivate::m_indexOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate13m_indexOffset(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_indexOffset = value;
+}
+
+//  reads the data member int Qt3DCore::QGeometryViewPrivate::m_firstInstance
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate15m_firstInstance(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_firstInstance;
+}
+
+//  writes the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_firstInstance
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate15m_firstInstance(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_firstInstance = value;
+}
+
+//  reads the data member int Qt3DCore::QGeometryViewPrivate::m_firstVertex
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate13m_firstVertex(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_firstVertex;
+}
+
+//  writes the data member int Qt3DCore::QGeometryViewPrivate::m_firstVertex
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate13m_firstVertex(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_firstVertex = value;
+}
+
+//  reads the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_indexBufferByteOffset
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate23m_indexBufferByteOffset(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_indexBufferByteOffset;
+}
+
+//  writes the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_indexBufferByteOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate23m_indexBufferByteOffset(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_indexBufferByteOffset = value;
+}
+
+//  reads the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_restartIndexValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate19m_restartIndexValue(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_restartIndexValue;
+}
+
+//  writes the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_restartIndexValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate19m_restartIndexValue(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_restartIndexValue = value;
+}
+
+//  reads the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_verticesPerPatch
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore20QGeometryViewPrivate18m_verticesPerPatch(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_verticesPerPatch;
+}
+
+//  writes the data member int
+//      Qt3DCore::QGeometryViewPrivate::m_verticesPerPatch
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate18m_verticesPerPatch(
+    Qt3DCore::QGeometryViewPrivate *self,
+    int value) {
+  self->m_verticesPerPatch = value;
+}
+
+//  reads the data member bool
+//      Qt3DCore::QGeometryViewPrivate::m_primitiveRestart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore20QGeometryViewPrivate18m_primitiveRestart(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_primitiveRestart;
+}
+
+//  writes the data member bool
+//      Qt3DCore::QGeometryViewPrivate::m_primitiveRestart
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate18m_primitiveRestart(
+    Qt3DCore::QGeometryViewPrivate *self,
+    bool value) {
+  self->m_primitiveRestart = value;
+}
+
+//  reads the data member QGeometry *
+//      Qt3DCore::QGeometryViewPrivate::m_geometry
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QGeometry *ritual_get_8Qt3DCore20QGeometryViewPrivate10m_geometry(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member QGeometry *
+//      Qt3DCore::QGeometryViewPrivate::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate10m_geometry(
+    Qt3DCore::QGeometryViewPrivate *self,
+    Qt3DCore::QGeometry *value) {
+  self->m_geometry = value;
+}
+
+//  reads the data member QGeometryView::PrimitiveType
+//      Qt3DCore::QGeometryViewPrivate::m_primitiveType
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QGeometryView::PrimitiveType ritual_get_8Qt3DCore20QGeometryViewPrivate15m_primitiveType(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_primitiveType;
+}
+
+//  writes the data member QGeometryView::PrimitiveType
+//      Qt3DCore::QGeometryViewPrivate::m_primitiveType
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate15m_primitiveType(
+    Qt3DCore::QGeometryViewPrivate *self,
+    Qt3DCore::QGeometryView::PrimitiveType value) {
+  self->m_primitiveType = value;
+}
+
+//  reads the data member bool Qt3DCore::QGeometryViewPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore20QGeometryViewPrivate7m_dirty(
+    Qt3DCore::QGeometryViewPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DCore::QGeometryViewPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore20QGeometryViewPrivate7m_dirty(
+    Qt3DCore::QGeometryViewPrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}

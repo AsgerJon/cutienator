@@ -550,3 +550,180 @@ QAbstractAxis *ritual_own_ZNK25QAbstractBarSeriesPrivate17createDefaultAxisEN2Qt
 }
 
 #endif  // QT_CONFIG(charts_bar_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_bar_chart)
+
+//  reads the data member QList<QBarSet *>
+//      QAbstractBarSeriesPrivate::m_barSets
+extern "C" Q_DECL_EXPORT
+QList<QBarSet *> *ritual_get_25QAbstractBarSeriesPrivate9m_barSets(
+    QAbstractBarSeriesPrivate *self) {
+  return &self->m_barSets;
+}
+
+//  writes the data member QList<QBarSet *>
+//      QAbstractBarSeriesPrivate::m_barSets
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate9m_barSets(
+    QAbstractBarSeriesPrivate *self,
+    const QList<QBarSet *> *value) {
+  self->m_barSets = *value;
+}
+
+//  reads the data member qreal QAbstractBarSeriesPrivate::m_barWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QAbstractBarSeriesPrivate10m_barWidth(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_barWidth;
+}
+
+//  writes the data member qreal QAbstractBarSeriesPrivate::m_barWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate10m_barWidth(
+    QAbstractBarSeriesPrivate *self,
+    qreal value) {
+  self->m_barWidth = value;
+}
+
+//  reads the data member bool QAbstractBarSeriesPrivate::m_labelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractBarSeriesPrivate15m_labelsVisible(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_labelsVisible;
+}
+
+//  writes the data member bool QAbstractBarSeriesPrivate::m_labelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate15m_labelsVisible(
+    QAbstractBarSeriesPrivate *self,
+    bool value) {
+  self->m_labelsVisible = value;
+}
+
+//  reads the data member bool QAbstractBarSeriesPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractBarSeriesPrivate9m_visible(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_visible;
+}
+
+//  writes the data member bool QAbstractBarSeriesPrivate::m_visible
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate9m_visible(
+    QAbstractBarSeriesPrivate *self,
+    bool value) {
+  self->m_visible = value;
+}
+
+//  reads the data member bool QAbstractBarSeriesPrivate::m_blockBarUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractBarSeriesPrivate16m_blockBarUpdate(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_blockBarUpdate;
+}
+
+//  writes the data member bool QAbstractBarSeriesPrivate::m_blockBarUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate16m_blockBarUpdate(
+    QAbstractBarSeriesPrivate *self,
+    bool value) {
+  self->m_blockBarUpdate = value;
+}
+
+//  reads the data member QString QAbstractBarSeriesPrivate::m_labelsFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QAbstractBarSeriesPrivate14m_labelsFormat(
+    QAbstractBarSeriesPrivate *self) {
+  return new QString(self->m_labelsFormat);
+}
+
+//  writes the data member QString QAbstractBarSeriesPrivate::m_labelsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate14m_labelsFormat(
+    QAbstractBarSeriesPrivate *self,
+    const QString *value) {
+  self->m_labelsFormat = *value;
+}
+
+//  reads the data member QAbstractBarSeries::LabelsPosition
+//      QAbstractBarSeriesPrivate::m_labelsPosition
+extern "C" Q_DECL_EXPORT
+QAbstractBarSeries::LabelsPosition ritual_get_25QAbstractBarSeriesPrivate16m_labelsPosition(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_labelsPosition;
+}
+
+//  writes the data member QAbstractBarSeries::LabelsPosition
+//      QAbstractBarSeriesPrivate::m_labelsPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate16m_labelsPosition(
+    QAbstractBarSeriesPrivate *self,
+    QAbstractBarSeries::LabelsPosition value) {
+  self->m_labelsPosition = value;
+}
+
+//  reads the data member qreal QAbstractBarSeriesPrivate::m_labelsAngle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QAbstractBarSeriesPrivate13m_labelsAngle(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_labelsAngle;
+}
+
+//  writes the data member qreal QAbstractBarSeriesPrivate::m_labelsAngle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate13m_labelsAngle(
+    QAbstractBarSeriesPrivate *self,
+    qreal value) {
+  self->m_labelsAngle = value;
+}
+
+//  reads the data member int QAbstractBarSeriesPrivate::m_labelsPrecision
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QAbstractBarSeriesPrivate17m_labelsPrecision(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_labelsPrecision;
+}
+
+//  writes the data member int QAbstractBarSeriesPrivate::m_labelsPrecision
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate17m_labelsPrecision(
+    QAbstractBarSeriesPrivate *self,
+    int value) {
+  self->m_labelsPrecision = value;
+}
+
+//  reads the data member bool QAbstractBarSeriesPrivate::m_visualsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractBarSeriesPrivate14m_visualsDirty(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_visualsDirty;
+}
+
+//  writes the data member bool QAbstractBarSeriesPrivate::m_visualsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate14m_visualsDirty(
+    QAbstractBarSeriesPrivate *self,
+    bool value) {
+  self->m_visualsDirty = value;
+}
+
+//  reads the data member bool QAbstractBarSeriesPrivate::m_labelsDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QAbstractBarSeriesPrivate13m_labelsDirty(
+    QAbstractBarSeriesPrivate *self) {
+  return self->m_labelsDirty;
+}
+
+//  writes the data member bool QAbstractBarSeriesPrivate::m_labelsDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QAbstractBarSeriesPrivate13m_labelsDirty(
+    QAbstractBarSeriesPrivate *self,
+    bool value) {
+  self->m_labelsDirty = value;
+}
+
+#endif  // QT_CONFIG(charts_bar_chart)

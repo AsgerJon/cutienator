@@ -45,3 +45,62 @@ void ritual_ZN15QStringHashData10rehashNodeEPP15QStringHashNodeiS1_(
     QStringHashNode *node) {
   self->rehashNode(newBuckets, nb, node);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringHashNode ** QStringHashData::buckets
+extern "C" Q_DECL_EXPORT
+QStringHashNode **ritual_get_15QStringHashData7buckets(
+    QStringHashData *self) {
+  return self->buckets;
+}
+
+//  writes the data member QStringHashNode ** QStringHashData::buckets
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashData7buckets(
+    QStringHashData *self,
+    QStringHashNode **value) {
+  self->buckets = value;
+}
+
+//  reads the data member int QStringHashData::numBuckets
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStringHashData10numBuckets(QStringHashData *self) {
+  return self->numBuckets;
+}
+
+//  writes the data member int QStringHashData::numBuckets
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashData10numBuckets(
+    QStringHashData *self,
+    int value) {
+  self->numBuckets = value;
+}
+
+//  reads the data member int QStringHashData::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QStringHashData4size(QStringHashData *self) {
+  return self->size;
+}
+
+//  writes the data member int QStringHashData::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashData4size(QStringHashData *self, int value) {
+  self->size = value;
+}
+
+//  reads the data member short QStringHashData::numBits
+extern "C" Q_DECL_EXPORT
+short ritual_get_15QStringHashData7numBits(QStringHashData *self) {
+  return self->numBits;
+}
+
+//  writes the data member short QStringHashData::numBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QStringHashData7numBits(
+    QStringHashData *self,
+    short value) {
+  self->numBits = value;
+}

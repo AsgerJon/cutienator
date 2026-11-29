@@ -14,12 +14,27 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..QtCore import QList
 from . import AbstractItemModelHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QMetaObject, QModelIndex
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QModelIndex = WAIT['QModelIndex']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class BarItemModelHandler(AbstractItemModelHandler):
@@ -35,9 +50,14 @@ class BarItemModelHandler(AbstractItemModelHandler):
   -----------
 
   Every function of Qt's BarItemModelHandler that has a ritual and that
-  Python can call so far, 2 names in all: 'metaObject', 'resolveModel'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  Python can call so far, 3 names in all: 'metaObject', 'handleDataChanged',
+  'resolveModel'. None can be made from Python: one comes out of a function
+  of another class that gives one back. The data members of Qt's
+  BarItemModelHandler that Python can read are attributes, 10 in all:
+  'm_proxy', 'm_columnCount', 'm_valueRole', 'm_rotationRole',
+  'm_valuePattern', 'm_rotationPattern', 'm_valueReplace',
+  'm_rotationReplace', 'm_haveValuePattern', 'm_haveRotationPattern'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,9 +68,6 @@ class BarItemModelHandler(AbstractItemModelHandler):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'BarItemModelHandler::~BarItemModelHandler()': the destructor:
     Python never removes a C++ BarItemModelHandler.
-  - Qt's 'void BarItemModelHandler::handleDataChanged(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -101,12 +118,141 @@ class BarItemModelHandler(AbstractItemModelHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's BarItemModelHandler, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_proxy = Field()
+  m_columnCount = Field()
+  m_valueRole = Field()
+  m_rotationRole = Field()
+  m_valuePattern = Field()
+  m_rotationPattern = Field()
+  m_valueReplace = Field()
+  m_rotationReplace = Field()
+  m_haveValuePattern = Field()
+  m_haveRotationPattern = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.GET
+  def _getM_proxy(self) -> Optional[QItemModelBarDataProxy]:
+    """
+    Reads Qt's data member 'QItemModelBarDataProxy *
+    BarItemModelHandler::m_proxy'.
+    """
+    #  reads the data member QItemModelBarDataProxy *
+    #      BarItemModelHandler::m_proxy
+    address = self.uglySide.call('ritual_get_19BarItemModelHandler7m_proxy')
+    from . import QItemModelBarDataProxy
+    return QItemModelBarDataProxy._cuteAt(address)
+
+  @m_columnCount.GET
+  def _getM_columnCount(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype BarItemModelHandler::m_columnCount'.
+    """
+    #  reads the data member qsizetype BarItemModelHandler::m_columnCount
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler13m_columnCount',
+    )
+
+  @m_valueRole.GET
+  def _getM_valueRole(self) -> int:
+    """
+    Reads Qt's data member 'int BarItemModelHandler::m_valueRole'.
+    """
+    #  reads the data member int BarItemModelHandler::m_valueRole
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler11m_valueRole',
+    )
+
+  @m_rotationRole.GET
+  def _getM_rotationRole(self) -> int:
+    """
+    Reads Qt's data member 'int BarItemModelHandler::m_rotationRole'.
+    """
+    #  reads the data member int BarItemModelHandler::m_rotationRole
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler14m_rotationRole',
+    )
+
+  @m_valuePattern.GET
+  def _getM_valuePattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    BarItemModelHandler::m_valuePattern' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    BarItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      BarItemModelHandler::m_valuePattern
+    address = self.uglySide.call(
+        'ritual_get_19BarItemModelHandler14m_valuePattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_rotationPattern.GET
+  def _getM_rotationPattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    BarItemModelHandler::m_rotationPattern' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    BarItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      BarItemModelHandler::m_rotationPattern
+    address = self.uglySide.call(
+        'ritual_get_19BarItemModelHandler17m_rotationPattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_valueReplace.GET
+  def _getM_valueReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString BarItemModelHandler::m_valueReplace'.
+    """
+    #  reads the data member QString BarItemModelHandler::m_valueReplace
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler14m_valueReplace',
+    )
+
+  @m_rotationReplace.GET
+  def _getM_rotationReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString BarItemModelHandler::m_rotationReplace'.
+    """
+    #  reads the data member QString BarItemModelHandler::m_rotationReplace
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler17m_rotationReplace',
+    )
+
+  @m_haveValuePattern.GET
+  def _getM_haveValuePattern(self) -> bool:
+    """
+    Reads Qt's data member 'bool BarItemModelHandler::m_haveValuePattern'.
+    """
+    #  reads the data member bool BarItemModelHandler::m_haveValuePattern
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler18m_haveValuePattern',
+    )
+
+  @m_haveRotationPattern.GET
+  def _getM_haveRotationPattern(self) -> bool:
+    """
+    Reads Qt's data member 'bool BarItemModelHandler::m_haveRotationPattern'.
+    """
+    #  reads the data member bool BarItemModelHandler::m_haveRotationPattern
+    return self.uglySide.call(
+        'ritual_get_19BarItemModelHandler21m_haveRotationPattern',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -132,6 +278,148 @@ class BarItemModelHandler(AbstractItemModelHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.SET
+  def _setM_proxy(self, value: QItemModelBarDataProxy) -> None:
+    """
+    Writes Qt's data member 'QItemModelBarDataProxy *
+    BarItemModelHandler::m_proxy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QItemModelBarDataProxy
+    if not isinstance(value, (QItemModelBarDataProxy, NoneType)):
+      raise TypeException('m_proxy', value, QItemModelBarDataProxy, NoneType)
+    #  writes the data member QItemModelBarDataProxy *
+    #      BarItemModelHandler::m_proxy
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler7m_proxy', self._addressOf(value),
+    )
+
+  @m_columnCount.SET
+  def _setM_columnCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype BarItemModelHandler::m_columnCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_columnCount', value, int)
+    #  writes the data member qsizetype BarItemModelHandler::m_columnCount
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler13m_columnCount', value,
+    )
+
+  @m_valueRole.SET
+  def _setM_valueRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int BarItemModelHandler::m_valueRole'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_valueRole', value, int)
+    #  writes the data member int BarItemModelHandler::m_valueRole
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler11m_valueRole', value,
+    )
+
+  @m_rotationRole.SET
+  def _setM_rotationRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int BarItemModelHandler::m_rotationRole'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rotationRole', value, int)
+    #  writes the data member int BarItemModelHandler::m_rotationRole
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler14m_rotationRole', value,
+    )
+
+  @m_valuePattern.SET
+  def _setM_valuePattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    BarItemModelHandler::m_valuePattern'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_valuePattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      BarItemModelHandler::m_valuePattern
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler14m_valuePattern',
+        self._valueOf(value),
+    )
+
+  @m_rotationPattern.SET
+  def _setM_rotationPattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    BarItemModelHandler::m_rotationPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_rotationPattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      BarItemModelHandler::m_rotationPattern
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler17m_rotationPattern',
+        self._valueOf(value),
+    )
+
+  @m_valueReplace.SET
+  def _setM_valueReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString BarItemModelHandler::m_valueReplace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_valueReplace', value, str)
+    #  writes the data member QString BarItemModelHandler::m_valueReplace
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler14m_valueReplace', value,
+    )
+
+  @m_rotationReplace.SET
+  def _setM_rotationReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString BarItemModelHandler::m_rotationReplace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rotationReplace', value, str)
+    #  writes the data member QString BarItemModelHandler::m_rotationReplace
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler17m_rotationReplace', value,
+    )
+
+  @m_haveValuePattern.SET
+  def _setM_haveValuePattern(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool BarItemModelHandler::m_haveValuePattern'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveValuePattern', value, bool)
+    #  writes the data member bool BarItemModelHandler::m_haveValuePattern
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler18m_haveValuePattern', value,
+    )
+
+  @m_haveRotationPattern.SET
+  def _setM_haveRotationPattern(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    BarItemModelHandler::m_haveRotationPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveRotationPattern', value, bool)
+    #  writes the data member bool BarItemModelHandler::m_haveRotationPattern
+    self.uglySide.call(
+        'ritual_set_19BarItemModelHandler21m_haveRotationPattern', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +469,45 @@ class BarItemModelHandler(AbstractItemModelHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def handleDataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void BarItemModelHandler::handleDataChanged(const QModelIndex
+    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/baritemmodelhandler.html#handleDataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void BarItemModelHandler::handleDataChanged(const QModelIndex
+    #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN19BarItemModelHandler17handleDataChangedERK11QModelIndexS'
+        '2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
 
   def resolveModel(self) -> None:
     """

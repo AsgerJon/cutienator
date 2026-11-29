@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuick3DShaderUtilsBufferInput(QQuick3DShaderUtilsRenderCommand):
   Every function of Qt's QQuick3DShaderUtilsBufferInput that has a ritual and
   that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'cloneCommand', 'bufferCount', 'bufferAt', 'buffer', 'setBuffer'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DShaderUtilsBufferInput that Python can read are attributes, 3 in
+  all: 'command', 'sampler', 'm_buffer'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,65 @@ class QQuick3DShaderUtilsBufferInput(QQuick3DShaderUtilsRenderCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DShaderUtilsBufferInput, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  command = Field()
+  sampler = Field()
+  m_buffer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.GET
+  def _getCommand(self) -> QSSGApplyBufferValue:
+    """
+    Reads Qt's data member 'QSSGApplyBufferValue
+    QQuick3DShaderUtilsBufferInput::command' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuick3DShaderUtilsBufferInput. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSSGApplyBufferValue
+    #      QQuick3DShaderUtilsBufferInput::command
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DShaderUtilsBufferInput7command',
+    )
+    from ..QtQuick3DRuntimeRender import QSSGApplyBufferValue
+    return QSSGApplyBufferValue._cuteInside(address, self)
+
+  @sampler.GET
+  def _getSampler(self) -> Optional[QByteArray]:
+    """
+    Reads Qt's data member 'QByteArray &
+    QQuick3DShaderUtilsBufferInput::sampler'.
+    """
+    #  reads the data member QByteArray &
+    #      QQuick3DShaderUtilsBufferInput::sampler
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DShaderUtilsBufferInput7sampler',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteAt(address)
+
+  @m_buffer.GET
+  def _getM_buffer(self) -> Optional[QQuick3DShaderUtilsBuffer]:
+    """
+    Reads Qt's data member 'QQuick3DShaderUtilsBuffer *
+    QQuick3DShaderUtilsBufferInput::m_buffer'.
+    """
+    #  reads the data member QQuick3DShaderUtilsBuffer *
+    #      QQuick3DShaderUtilsBufferInput::m_buffer
+    address = self.uglySide.call(
+        'ritual_get_30QQuick3DShaderUtilsBufferInput8m_buffer',
+    )
+    from . import QQuick3DShaderUtilsBuffer
+    return QQuick3DShaderUtilsBuffer._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -254,6 +311,41 @@ class QQuick3DShaderUtilsBufferInput(QQuick3DShaderUtilsRenderCommand):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command.SET
+  def _setCommand(self, value: QSSGApplyBufferValue) -> None:
+    """
+    Writes Qt's data member 'QSSGApplyBufferValue
+    QQuick3DShaderUtilsBufferInput::command'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DRuntimeRender import QSSGApplyBufferValue
+    if not isinstance(value, QSSGApplyBufferValue):
+      raise TypeException('command', value, QSSGApplyBufferValue)
+    #  writes the data member QSSGApplyBufferValue
+    #      QQuick3DShaderUtilsBufferInput::command
+    self.uglySide.call(
+        'ritual_set_30QQuick3DShaderUtilsBufferInput7command',
+        self._valueOf(value),
+    )
+
+  @m_buffer.SET
+  def _setM_buffer(self, value: QQuick3DShaderUtilsBuffer) -> None:
+    """
+    Writes Qt's data member 'QQuick3DShaderUtilsBuffer *
+    QQuick3DShaderUtilsBufferInput::m_buffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuick3DShaderUtilsBuffer
+    if not isinstance(value, (QQuick3DShaderUtilsBuffer, NoneType)):
+      raise TypeException(
+          'm_buffer', value, QQuick3DShaderUtilsBuffer, NoneType)
+    #  writes the data member QQuick3DShaderUtilsBuffer *
+    #      QQuick3DShaderUtilsBufferInput::m_buffer
+    self.uglySide.call(
+        'ritual_set_30QQuick3DShaderUtilsBufferInput8m_buffer',
+        self._addressOf(value),
+    )
 
   @overload(QQuick3DShaderUtilsBuffer)
   @overload(NoneType)

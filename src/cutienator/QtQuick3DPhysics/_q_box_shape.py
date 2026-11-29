@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QBoxShape(QAbstractCollisionShape):
   Every function of Qt's QBoxShape that has a ritual and that Python can call
   so far, 7 names in all: 'metaObject', 'tr', 'extents', 'isStaticShape',
   'setExtents', 'extentsChanged', 'updatePhysXGeometry'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QBoxShape that
+  Python can read are attributes, 1 in all: 'm_extents'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,6 +67,9 @@ class QBoxShape(QAbstractCollisionShape):
     C++ QBoxShape.
   - Qt's 'physx::PxGeometry *QBoxShape::getPhysXGeometry()': gives
     'physx::PxGeometry', which has no cute class yet.
+  - Qt's 'reads the data member physx::PxBoxGeometry *
+    QBoxShape::m_physXGeometry': gives 'physx::PxBoxGeometry', which has no
+    cute class yet.
 
   What has no ritual
   ------------------
@@ -148,12 +155,30 @@ class QBoxShape(QAbstractCollisionShape):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBoxShape, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_extents = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_extents.GET
+  def _getM_extents(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QBoxShape::m_extents' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QBoxShape. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector3D QBoxShape::m_extents
+    address = self.uglySide.call('ritual_get_9QBoxShape9m_extents')
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -205,6 +230,20 @@ class QBoxShape(QAbstractCollisionShape):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_extents.SET
+  def _setM_extents(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QBoxShape::m_extents'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_extents', value, QVector3D)
+    #  writes the data member QVector3D QBoxShape::m_extents
+    self.uglySide.call(
+        'ritual_set_9QBoxShape9m_extents', self._valueOf(value),
+    )
 
   @overload(QVector3D)
   def setExtents(self, extents: QVector3D) -> None:

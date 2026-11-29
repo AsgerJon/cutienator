@@ -11,6 +11,8 @@
     "ritual_ZN18QStyleHintsForeign22qt_qmlMarker_anonymousEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QStyleHintsForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QStyleHintsForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QStyleHintsForeignC1Ev": ["address"],
+    "ritual_ZN18QStyleHintsForeignC1ERKS_": ["address", "address"]
   }
 }

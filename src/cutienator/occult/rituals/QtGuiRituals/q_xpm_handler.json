@@ -16,6 +16,22 @@
     ],
     "ritual_ZNK11QXpmHandler14supportsOptionEN15QImageIOHandler11ImageOptionE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_get_11QXpmHandler5state": ["int", "address"],
+    "ritual_set_11QXpmHandler5state": ["nothing", "address", "int"],
+    "ritual_get_11QXpmHandler5width": ["int", "address"],
+    "ritual_set_11QXpmHandler5width": ["nothing", "address", "int"],
+    "ritual_get_11QXpmHandler6height": ["int", "address"],
+    "ritual_set_11QXpmHandler6height": ["nothing", "address", "int"],
+    "ritual_get_11QXpmHandler5ncols": ["int", "address"],
+    "ritual_set_11QXpmHandler5ncols": ["nothing", "address", "int"],
+    "ritual_get_11QXpmHandler3cpp": ["int", "address"],
+    "ritual_set_11QXpmHandler3cpp": ["nothing", "address", "int"],
+    "ritual_get_11QXpmHandler6buffer": ["address", "address"],
+    "ritual_set_11QXpmHandler6buffer": ["nothing", "address", "address"],
+    "ritual_get_11QXpmHandler5index": ["int", "address"],
+    "ritual_set_11QXpmHandler5index": ["nothing", "address", "int"],
+    "ritual_get_11QXpmHandler8fileName": ["text", "address"],
+    "ritual_set_11QXpmHandler8fileName": ["nothing", "address", "text"]
   }
 }

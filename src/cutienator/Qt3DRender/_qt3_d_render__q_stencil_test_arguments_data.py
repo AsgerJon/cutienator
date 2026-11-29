@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import Qt3DRender
 
 
 class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,11 @@ class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QStencilTestArgumentsData yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's Qt3DRender::QStencilTestArgumentsData yet. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QStencilTestArgumentsData that Python can read are attributes,
+  4 in all: 'face', 'comparisonMask', 'referenceValue', 'stencilFunction';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +89,16 @@ class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QStencilTestArgumentsData, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  face = Field()
+  comparisonMask = Field()
+  referenceValue = Field()
+  stencilFunction = Field()
 
   #  Virtual Variables
 
@@ -87,9 +106,139 @@ class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @face.GET
+  def _getFace(self) -> Qt3DRender.QStencilTestArguments.StencilFaceMode:
+    """
+    Reads Qt's data member
+    'Qt3DRender::QStencilTestArguments::StencilFaceMode
+    Qt3DRender::QStencilTestArgumentsData::face'.
+    """
+    #  reads the data member QStencilTestArguments::StencilFaceMode
+    #      Qt3DRender::QStencilTestArgumentsData::face
+    return Qt3DRender.QStencilTestArguments.StencilFaceMode(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender25QStencilTestArgumentsData4face',
+        ))
+
+  @comparisonMask.GET
+  def _getComparisonMask(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    Qt3DRender::QStencilTestArgumentsData::comparisonMask'.
+    """
+    #  reads the data member uint
+    #      Qt3DRender::QStencilTestArgumentsData::comparisonMask
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender25QStencilTestArgumentsData14comparisonMask',
+    )
+
+  @referenceValue.GET
+  def _getReferenceValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QStencilTestArgumentsData::referenceValue'.
+    """
+    #  reads the data member int
+    #      Qt3DRender::QStencilTestArgumentsData::referenceValue
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender25QStencilTestArgumentsData14referenceValue',
+    )
+
+  @stencilFunction.GET
+  def _getStencilFunction(
+      self,
+  ) -> Qt3DRender.QStencilTestArguments.StencilFunction:
+    """
+    Reads Qt's data member
+    'Qt3DRender::QStencilTestArguments::StencilFunction
+    Qt3DRender::QStencilTestArgumentsData::stencilFunction'.
+    """
+    #  reads the data member QStencilTestArguments::StencilFunction
+    #      Qt3DRender::QStencilTestArgumentsData::stencilFunction
+    return Qt3DRender.QStencilTestArguments.StencilFunction(
+        self.uglySide.call(
+            'ritual_get_10Qt3DRender25QStencilTestArgumentsData15stencilFun'
+            'ction',
+        ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @face.SET
+  def _setFace(
+      self,
+      value: Qt3DRender.QStencilTestArguments.StencilFaceMode,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QStencilTestArguments::StencilFaceMode
+    Qt3DRender::QStencilTestArgumentsData::face'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilTestArguments.StencilFaceMode):
+      raise TypeException(
+          'face', value, Qt3DRender.QStencilTestArguments.StencilFaceMode)
+    #  writes the data member QStencilTestArguments::StencilFaceMode
+    #      Qt3DRender::QStencilTestArgumentsData::face
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QStencilTestArgumentsData4face',
+        value.value,
+    )
+
+  @comparisonMask.SET
+  def _setComparisonMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    Qt3DRender::QStencilTestArgumentsData::comparisonMask'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('comparisonMask', value, int)
+    #  writes the data member uint
+    #      Qt3DRender::QStencilTestArgumentsData::comparisonMask
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QStencilTestArgumentsData14comparisonMask',
+        value,
+    )
+
+  @referenceValue.SET
+  def _setReferenceValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QStencilTestArgumentsData::referenceValue'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('referenceValue', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QStencilTestArgumentsData::referenceValue
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QStencilTestArgumentsData14referenceValue',
+        value,
+    )
+
+  @stencilFunction.SET
+  def _setStencilFunction(
+      self,
+      value: Qt3DRender.QStencilTestArguments.StencilFunction,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DRender::QStencilTestArguments::StencilFunction
+    Qt3DRender::QStencilTestArgumentsData::stencilFunction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DRender.QStencilTestArguments.StencilFunction):
+      raise TypeException(
+          'stencilFunction', value, Qt3DRender.QStencilTestArguments.StencilFunction)
+    #  writes the data member QStencilTestArguments::StencilFunction
+    #      Qt3DRender::QStencilTestArgumentsData::stencilFunction
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender25QStencilTestArgumentsData15stencilFunctio'
+        'n',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,9 +248,61 @@ class QStencilTestArgumentsData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStencilTestArgumentsData:
+    """
+    Gives a new Qt3DRender::QStencilTestArgumentsData made by Qt's copy
+    constructor: a C++ Qt3DRender::QStencilTestArgumentsData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QStencilTestArgumentsData(self)
+
+  def __deepcopy__(self, memo: dict) -> QStencilTestArgumentsData:
+    """As '__copy__': C++ copies a Qt3DRender::QStencilTestArgumentsData whole."""
+    return QStencilTestArgumentsData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QStencilTestArgumentsData::QStencilTestArgumentsData()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qstenciltestargumentsdata.html
+    """
+    #  Qt3DRender::QStencilTestArgumentsData::QStencilTestArgumentsData()
+    self._noteCreation(QStencilTestArgumentsData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStencilTestArgumentsData) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QStencilTestArgumentsData::QStencilTestArgumentsData(const
+    Qt3DRender::QStencilTestArgumentsData &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qstenciltestargumentsdata.html
+
+    Parameters
+    ----------
+
+    other : QStencilTestArgumentsData
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::QStencilTestArgumentsData, which stays Python's own.
+    """
+    #  Qt3DRender::QStencilTestArgumentsData::QStencilTestArgumentsData(const
+    #      Qt3DRender::QStencilTestArgumentsData &other)
+    self._noteCreation(QStencilTestArgumentsData, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,6 +50,92 @@
     ],
     "ritual_ZN18QTextStreamPrivate16flushWriteBufferEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate6device": ["address", "address"],
+    "ritual_set_18QTextStreamPrivate6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate22aboutToCloseConnection": [
+      "address", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate22aboutToCloseConnection": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate6string": ["address", "address"],
+    "ritual_set_18QTextStreamPrivate6string": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate12stringOffset": ["long long", "address"],
+    "ritual_set_18QTextStreamPrivate12stringOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QTextStreamPrivate14stringOpenMode": ["int", "address"],
+    "ritual_set_18QTextStreamPrivate14stringOpenMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QTextStreamPrivate8encoding": ["int", "address"],
+    "ritual_set_18QTextStreamPrivate8encoding": ["nothing", "address", "int"],
+    "ritual_get_18QTextStreamPrivate11writeBuffer": ["text", "address"],
+    "ritual_set_18QTextStreamPrivate11writeBuffer": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QTextStreamPrivate10readBuffer": ["text", "address"],
+    "ritual_set_18QTextStreamPrivate10readBuffer": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QTextStreamPrivate16readBufferOffset": [
+      "long long", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate16readBufferOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QTextStreamPrivate29readConverterSavedStateOffset": [
+      "long long", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate29readConverterSavedStateOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QTextStreamPrivate24readBufferStartDevicePos": [
+      "long long", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate24readBufferStartDevicePos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QTextStreamPrivate6params": ["address", "address"],
+    "ritual_set_18QTextStreamPrivate6params": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate6status": ["int", "address"],
+    "ritual_set_18QTextStreamPrivate6status": ["nothing", "address", "int"],
+    "ritual_get_18QTextStreamPrivate6locale": ["address", "address"],
+    "ritual_set_18QTextStreamPrivate6locale": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate5q_ptr": ["address", "address"],
+    "ritual_set_18QTextStreamPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QTextStreamPrivate13lastTokenSize": [
+      "long long", "address"
+    ],
+    "ritual_set_18QTextStreamPrivate13lastTokenSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QTextStreamPrivate12deleteDevice": ["bool", "address"],
+    "ritual_set_18QTextStreamPrivate12deleteDevice": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QTextStreamPrivate17autoDetectUnicode": ["bool", "address"],
+    "ritual_set_18QTextStreamPrivate17autoDetectUnicode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QTextStreamPrivate14hasWrittenData": ["bool", "address"],
+    "ritual_set_18QTextStreamPrivate14hasWrittenData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QTextStreamPrivate11generateBOM": ["bool", "address"],
+    "ritual_set_18QTextStreamPrivate11generateBOM": [
+      "nothing", "address", "bool"
     ]
   }
 }

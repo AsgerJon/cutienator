@@ -5,5 +5,34 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_ZN4QQC223QStyleOptionSearchFieldaSERKS0_": [
+      "address", "address", "address"
+    ],
+    "ritual_get_4QQC223QStyleOptionSearchField9popupRect": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionSearchField9popupRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC223QStyleOptionSearchField5frame": ["bool", "address"],
+    "ritual_set_4QQC223QStyleOptionSearchField5frame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_4QQC223QStyleOptionSearchField4text": ["text", "address"],
+    "ritual_set_4QQC223QStyleOptionSearchField4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_4QQC223QStyleOptionSearchField11currentIcon": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionSearchField11currentIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC223QStyleOptionSearchField8iconSize": [
+      "address", "address"
+    ],
+    "ritual_set_4QQC223QStyleOptionSearchField8iconSize": [
+      "nothing", "address", "address"
+    ]
   }
 }

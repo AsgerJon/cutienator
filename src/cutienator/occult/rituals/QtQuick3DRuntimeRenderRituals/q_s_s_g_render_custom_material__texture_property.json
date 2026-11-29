@@ -7,6 +7,112 @@
   "sigils": {
     "ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1Ev": ["address"],
+    "ritual_ZN24QSSGRenderCustomMaterial15TexturePropertyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty8texInput": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty8texInput": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty8texImage": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty8texImage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty4name": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty14shaderDataType": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty14shaderDataType": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty13minFilterType": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty13minFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty13magFilterType": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty13magFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty13mipFilterType": [
+      "int", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty13mipFilterType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty19horizontalClampType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty19horizontalClampType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty17verticalClampType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty17verticalClampType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty10zClampType": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty10zClampType": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty20lastConnectedTexture": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty20lastConnectedTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty20minFilterChangedConn": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty20minFilterChangedConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty20magFilterChangedConn": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty20magFilterChangedConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty20mipFilterChangedConn": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty20mipFilterChangedConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty27horizontalTilingChangedConn": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty27horizontalTilingChangedConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty25verticalTilingChangedConn": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty25verticalTilingChangedConn": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderCustomMaterial15TextureProperty22depthTilingChangedConn": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderCustomMaterial15TextureProperty22depthTilingChangedConn": [
+      "nothing", "address", "address"
     ]
   }
 }

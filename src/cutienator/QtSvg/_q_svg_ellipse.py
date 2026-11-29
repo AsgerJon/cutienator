@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QSvgEllipse(QSvgNode):
   Every function of Qt's QSvgEllipse that has a ritual and that Python can
   call so far, 7 names in all: 'separateFillStroke', 'drawCommand', 'type',
   'internalFastBounds', 'internalBounds', 'decoratedInternalBounds', 'rect'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QSvgEllipse that Python can read are attributes, 1 in all: 'm_bounds';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,12 +100,30 @@ class QSvgEllipse(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgEllipse, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_bounds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSvgEllipse::m_bounds' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgEllipse. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRectF QSvgEllipse::m_bounds
+    address = self.uglySide.call('ritual_get_11QSvgEllipse8m_bounds')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -301,6 +323,20 @@ class QSvgEllipse(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSvgEllipse::m_bounds'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_bounds', value, QRectF)
+    #  writes the data member QRectF QSvgEllipse::m_bounds
+    self.uglySide.call(
+        'ritual_set_11QSvgEllipse8m_bounds', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

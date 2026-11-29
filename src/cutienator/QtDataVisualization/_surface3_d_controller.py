@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -65,7 +68,11 @@ class Surface3DController(Abstract3DController):
   'handleRowsRemoved', 'handleRowsInserted', 'handleItemChanged',
   'handleFlatShadingSupportedChange', 'selectedSeriesChanged',
   'flipHorizontalGridChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Surface3DController that Python can
+  read are attributes, 9 in all: 'm_changeTracker', 'm_renderer',
+  'm_selectedPoint', 'm_selectedSeries', 'm_flatShadingSupported',
+  'm_changedItems', 'm_changedRows', 'm_flipHorizontalGrid',
+  'm_changedTextures'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -114,9 +121,10 @@ class Surface3DController(Abstract3DController):
     What exists
     -----------
 
-    No function of Qt's Surface3DController::ChangeItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's Surface3DController::ChangeItem yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Surface3DController::ChangeItem that Python can read are attributes, 2 in
+    all: 'series', 'point'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -162,6 +170,14 @@ class Surface3DController(Abstract3DController):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Surface3DController::ChangeItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    point = Field()
 
     #  Virtual Variables
 
@@ -169,9 +185,71 @@ class Surface3DController(Abstract3DController):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QSurface3DSeries]:
+      """
+      Reads Qt's data member 'QSurface3DSeries *
+      Surface3DController::ChangeItem::series'.
+      """
+      #  reads the data member QSurface3DSeries *
+      #      Surface3DController::ChangeItem::series
+      address = self.uglySide.call(
+          'ritual_get_19Surface3DController10ChangeItem6series',
+      )
+      from . import QSurface3DSeries
+      return QSurface3DSeries._cuteAt(address)
+
+    @point.GET
+    def _getPoint(self) -> QPoint:
+      """
+      Reads Qt's data member 'QPoint Surface3DController::ChangeItem::point'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this Surface3DController::ChangeItem. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QPoint Surface3DController::ChangeItem::point
+      address = self.uglySide.call(
+          'ritual_get_19Surface3DController10ChangeItem5point',
+      )
+      from ..QtCore import QPoint
+      return QPoint._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QSurface3DSeries) -> None:
+      """
+      Writes Qt's data member 'QSurface3DSeries *
+      Surface3DController::ChangeItem::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSurface3DSeries
+      if not isinstance(value, (QSurface3DSeries, NoneType)):
+        raise TypeException('series', value, QSurface3DSeries, NoneType)
+      #  writes the data member QSurface3DSeries *
+      #      Surface3DController::ChangeItem::series
+      self.uglySide.call(
+          'ritual_set_19Surface3DController10ChangeItem6series',
+          self._addressOf(value),
+      )
+
+    @point.SET
+    def _setPoint(self, value: QPoint) -> None:
+      """
+      Writes Qt's data member 'QPoint
+      Surface3DController::ChangeItem::point'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPoint
+      if not isinstance(value, QPoint):
+        raise TypeException('point', value, QPoint)
+      #  writes the data member QPoint Surface3DController::ChangeItem::point
+      self.uglySide.call(
+          'ritual_set_19Surface3DController10ChangeItem5point',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,9 +259,63 @@ class Surface3DController(Abstract3DController):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeItem:
+      """
+      Gives a new Surface3DController::ChangeItem made by Qt's copy
+      constructor: a C++ Surface3DController::ChangeItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Surface3DController.ChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeItem:
+      """As '__copy__': C++ copies a Surface3DController::ChangeItem whole."""
+      return Surface3DController.ChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Surface3DController::ChangeItem::ChangeItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/surface3dcontroller-changeitem.html#ChangeItem
+      """
+      #  Surface3DController::ChangeItem::ChangeItem()
+      self._noteCreation(
+          Surface3DController.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19Surface3DController10ChangeItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: Surface3DController.ChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'Surface3DController::ChangeItem::ChangeItem(const
+      Surface3DController::ChangeItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/surface3dcontroller-changeitem.html#ChangeItem
+
+      Parameters
+      ----------
+
+      other : Surface3DController.ChangeItem
+        Passed on as a value: Qt reads the C++
+        Surface3DController::ChangeItem, which stays Python's own.
+      """
+      #  Surface3DController::ChangeItem::ChangeItem(const
+      #      Surface3DController::ChangeItem &other)
+      self._noteCreation(
+          Surface3DController.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19Surface3DController10ChangeItemC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -205,6 +337,19 @@ class Surface3DController(Abstract3DController):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<Surface3DController::ChangeItem>': the list of
+  #  Surface3DController::ChangeItem, which 'QList[ChangeItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  Surface3DController::ChangeItem.
+  QList.createKind(
+      ChangeItem, 'value',
+      make='ritual_list_make_Surface3DController__ChangeItem',
+      add='ritual_list_add_Surface3DController__ChangeItem',
+      size='ritual_list_size_Surface3DController__ChangeItem',
+      at='ritual_list_at_Surface3DController__ChangeItem',
+      drop='ritual_list_drop_Surface3DController__ChangeItem',
+  )
+
   class ChangeRow(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's Surface3DController::ChangeRow: a plain Python
@@ -218,9 +363,10 @@ class Surface3DController(Abstract3DController):
     What exists
     -----------
 
-    No function of Qt's Surface3DController::ChangeRow yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's Surface3DController::ChangeRow yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    Surface3DController::ChangeRow that Python can read are attributes, 2 in
+    all: 'series', 'row'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -266,6 +412,14 @@ class Surface3DController(Abstract3DController):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's Surface3DController::ChangeRow, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    row = Field()
 
     #  Virtual Variables
 
@@ -273,9 +427,63 @@ class Surface3DController(Abstract3DController):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QSurface3DSeries]:
+      """
+      Reads Qt's data member 'QSurface3DSeries *
+      Surface3DController::ChangeRow::series'.
+      """
+      #  reads the data member QSurface3DSeries *
+      #      Surface3DController::ChangeRow::series
+      address = self.uglySide.call(
+          'ritual_get_19Surface3DController9ChangeRow6series',
+      )
+      from . import QSurface3DSeries
+      return QSurface3DSeries._cuteAt(address)
+
+    @row.GET
+    def _getRow(self) -> int:
+      """
+      Reads Qt's data member 'int Surface3DController::ChangeRow::row'.
+      """
+      #  reads the data member int Surface3DController::ChangeRow::row
+      return self.uglySide.call(
+          'ritual_get_19Surface3DController9ChangeRow3row',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QSurface3DSeries) -> None:
+      """
+      Writes Qt's data member 'QSurface3DSeries *
+      Surface3DController::ChangeRow::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QSurface3DSeries
+      if not isinstance(value, (QSurface3DSeries, NoneType)):
+        raise TypeException('series', value, QSurface3DSeries, NoneType)
+      #  writes the data member QSurface3DSeries *
+      #      Surface3DController::ChangeRow::series
+      self.uglySide.call(
+          'ritual_set_19Surface3DController9ChangeRow6series',
+          self._addressOf(value),
+      )
+
+    @row.SET
+    def _setRow(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int Surface3DController::ChangeRow::row'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('row', value, int)
+      #  writes the data member int Surface3DController::ChangeRow::row
+      self.uglySide.call(
+          'ritual_set_19Surface3DController9ChangeRow3row', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -285,9 +493,61 @@ class Surface3DController(Abstract3DController):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeRow:
+      """
+      Gives a new Surface3DController::ChangeRow made by Qt's copy
+      constructor: a C++ Surface3DController::ChangeRow of its own, which
+      Python owns, holding what this one holds.
+      """
+      return Surface3DController.ChangeRow(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeRow:
+      """As '__copy__': C++ copies a Surface3DController::ChangeRow whole."""
+      return Surface3DController.ChangeRow(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'Surface3DController::ChangeRow::ChangeRow()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/surface3dcontroller-changerow.html#ChangeRow
+      """
+      #  Surface3DController::ChangeRow::ChangeRow()
+      self._noteCreation(Surface3DController.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN19Surface3DController9ChangeRowC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: Surface3DController.ChangeRow) -> None:
+      """
+      Notes what was given, for Qt's
+      'Surface3DController::ChangeRow::ChangeRow(const
+      Surface3DController::ChangeRow &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/surface3dcontroller-changerow.html#ChangeRow
+
+      Parameters
+      ----------
+
+      other : Surface3DController.ChangeRow
+        Passed on as a value: Qt reads the C++
+        Surface3DController::ChangeRow, which stays Python's own.
+      """
+      #  Surface3DController::ChangeRow::ChangeRow(const
+      #      Surface3DController::ChangeRow &other)
+      self._noteCreation(Surface3DController.ChangeRow, lambda: Rituals.call(
+          'ritual_ZN19Surface3DController9ChangeRowC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,6 +568,19 @@ class Surface3DController(Abstract3DController):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<Surface3DController::ChangeRow>': the list of
+  #  Surface3DController::ChangeRow, which 'QList[ChangeRow]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  Surface3DController::ChangeRow.
+  QList.createKind(
+      ChangeRow, 'value',
+      make='ritual_list_make_Surface3DController__ChangeRow',
+      add='ritual_list_add_Surface3DController__ChangeRow',
+      size='ritual_list_size_Surface3DController__ChangeRow',
+      at='ritual_list_at_Surface3DController__ChangeRow',
+      drop='ritual_list_drop_Surface3DController__ChangeRow',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -406,12 +679,152 @@ class Surface3DController(Abstract3DController):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Surface3DController, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeTracker = Field()
+  m_renderer = Field()
+  m_selectedPoint = Field()
+  m_selectedSeries = Field()
+  m_flatShadingSupported = Field()
+  m_changedItems = Field()
+  m_changedRows = Field()
+  m_flipHorizontalGrid = Field()
+  m_changedTextures = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Surface3DChangeBitField:
+    """
+    Reads Qt's data member 'Surface3DChangeBitField
+    Surface3DController::m_changeTracker' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Surface3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member Surface3DChangeBitField
+    #      Surface3DController::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController15m_changeTracker',
+    )
+    from . import Surface3DChangeBitField
+    return Surface3DChangeBitField._cuteInside(address, self)
+
+  @m_renderer.GET
+  def _getM_renderer(self) -> Optional[Surface3DRenderer]:
+    """
+    Reads Qt's data member 'Surface3DRenderer *
+    Surface3DController::m_renderer'.
+    """
+    #  reads the data member Surface3DRenderer *
+    #      Surface3DController::m_renderer
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController10m_renderer',
+    )
+    from . import Surface3DRenderer
+    return Surface3DRenderer._cuteAt(address)
+
+  @m_selectedPoint.GET
+  def _getM_selectedPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint Surface3DController::m_selectedPoint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Surface3DController. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPoint Surface3DController::m_selectedPoint
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController15m_selectedPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_selectedSeries.GET
+  def _getM_selectedSeries(self) -> Optional[QSurface3DSeries]:
+    """
+    Reads Qt's data member 'QSurface3DSeries *
+    Surface3DController::m_selectedSeries'.
+    """
+    #  reads the data member QSurface3DSeries *
+    #      Surface3DController::m_selectedSeries
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController16m_selectedSeries',
+    )
+    from . import QSurface3DSeries
+    return QSurface3DSeries._cuteAt(address)
+
+  @m_flatShadingSupported.GET
+  def _getM_flatShadingSupported(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Surface3DController::m_flatShadingSupported'.
+    """
+    #  reads the data member bool Surface3DController::m_flatShadingSupported
+    return self.uglySide.call(
+        'ritual_get_19Surface3DController22m_flatShadingSupported',
+    )
+
+  @m_changedItems.GET
+  def _getM_changedItems(self) -> QList[ChangeItem]:
+    """
+    Reads Qt's data member 'QList<Surface3DController::ChangeItem>
+    Surface3DController::m_changedItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Surface3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeItem>
+    #      Surface3DController::m_changedItems
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController14m_changedItems',
+    )
+    return QList[Surface3DController.ChangeItem]._cuteInside(address, self)
+
+  @m_changedRows.GET
+  def _getM_changedRows(self) -> QList[ChangeRow]:
+    """
+    Reads Qt's data member 'QList<Surface3DController::ChangeRow>
+    Surface3DController::m_changedRows' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Surface3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeRow>
+    #      Surface3DController::m_changedRows
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController13m_changedRows',
+    )
+    return QList[Surface3DController.ChangeRow]._cuteInside(address, self)
+
+  @m_flipHorizontalGrid.GET
+  def _getM_flipHorizontalGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool Surface3DController::m_flipHorizontalGrid'.
+    """
+    #  reads the data member bool Surface3DController::m_flipHorizontalGrid
+    return self.uglySide.call(
+        'ritual_get_19Surface3DController20m_flipHorizontalGrid',
+    )
+
+  @m_changedTextures.GET
+  def _getM_changedTextures(self) -> QList[QSurface3DSeries]:
+    """
+    Reads Qt's data member 'QList<QSurface3DSeries *>
+    Surface3DController::m_changedTextures' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Surface3DController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QSurface3DSeries *>
+    #      Surface3DController::m_changedTextures
+    address = self.uglySide.call(
+        'ritual_get_19Surface3DController17m_changedTextures',
+    )
+    from . import QSurface3DSeries
+    return QList[QSurface3DSeries]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -471,6 +884,159 @@ class Surface3DController(Abstract3DController):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Surface3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Surface3DChangeBitField
+    Surface3DController::m_changeTracker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import Surface3DChangeBitField
+    if not isinstance(value, Surface3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Surface3DChangeBitField)
+    #  writes the data member Surface3DChangeBitField
+    #      Surface3DController::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_19Surface3DController15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_renderer.SET
+  def _setM_renderer(self, value: Surface3DRenderer) -> None:
+    """
+    Writes Qt's data member 'Surface3DRenderer *
+    Surface3DController::m_renderer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import Surface3DRenderer
+    if not isinstance(value, (Surface3DRenderer, NoneType)):
+      raise TypeException('m_renderer', value, Surface3DRenderer, NoneType)
+    #  writes the data member Surface3DRenderer *
+    #      Surface3DController::m_renderer
+    self.uglySide.call(
+        'ritual_set_19Surface3DController10m_renderer',
+        self._addressOf(value),
+    )
+
+  @m_selectedPoint.SET
+  def _setM_selectedPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint Surface3DController::m_selectedPoint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_selectedPoint', value, QPoint)
+    #  writes the data member QPoint Surface3DController::m_selectedPoint
+    self.uglySide.call(
+        'ritual_set_19Surface3DController15m_selectedPoint',
+        self._valueOf(value),
+    )
+
+  @m_selectedSeries.SET
+  def _setM_selectedSeries(self, value: QSurface3DSeries) -> None:
+    """
+    Writes Qt's data member 'QSurface3DSeries *
+    Surface3DController::m_selectedSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSurface3DSeries
+    if not isinstance(value, (QSurface3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedSeries', value, QSurface3DSeries, NoneType)
+    #  writes the data member QSurface3DSeries *
+    #      Surface3DController::m_selectedSeries
+    self.uglySide.call(
+        'ritual_set_19Surface3DController16m_selectedSeries',
+        self._addressOf(value),
+    )
+
+  @m_flatShadingSupported.SET
+  def _setM_flatShadingSupported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Surface3DController::m_flatShadingSupported'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flatShadingSupported', value, bool)
+    #  writes the data member bool
+    #      Surface3DController::m_flatShadingSupported
+    self.uglySide.call(
+        'ritual_set_19Surface3DController22m_flatShadingSupported', value,
+    )
+
+  @m_changedItems.SET
+  def _setM_changedItems(self, value: QList[ChangeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<Surface3DController::ChangeItem>
+    Surface3DController::m_changedItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Surface3DController.ChangeItem](value)
+    if not isinstance(value, QList[Surface3DController.ChangeItem]):
+      raise TypeException(
+          'm_changedItems', value, QList[Surface3DController.ChangeItem])
+    #  writes the data member QList<ChangeItem>
+    #      Surface3DController::m_changedItems
+    self.uglySide.call(
+        'ritual_set_19Surface3DController14m_changedItems',
+        self._valueOf(value),
+    )
+
+  @m_changedRows.SET
+  def _setM_changedRows(self, value: QList[ChangeRow]) -> None:
+    """
+    Writes Qt's data member 'QList<Surface3DController::ChangeRow>
+    Surface3DController::m_changedRows'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Surface3DController.ChangeRow](value)
+    if not isinstance(value, QList[Surface3DController.ChangeRow]):
+      raise TypeException(
+          'm_changedRows', value, QList[Surface3DController.ChangeRow])
+    #  writes the data member QList<ChangeRow>
+    #      Surface3DController::m_changedRows
+    self.uglySide.call(
+        'ritual_set_19Surface3DController13m_changedRows',
+        self._valueOf(value),
+    )
+
+  @m_flipHorizontalGrid.SET
+  def _setM_flipHorizontalGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Surface3DController::m_flipHorizontalGrid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_flipHorizontalGrid', value, bool)
+    #  writes the data member bool Surface3DController::m_flipHorizontalGrid
+    self.uglySide.call(
+        'ritual_set_19Surface3DController20m_flipHorizontalGrid', value,
+    )
+
+  @m_changedTextures.SET
+  def _setM_changedTextures(self, value: QList[QSurface3DSeries]) -> None:
+    """
+    Writes Qt's data member 'QList<QSurface3DSeries *>
+    Surface3DController::m_changedTextures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSurface3DSeries
+    if isinstance(value, (list, tuple)):
+      value = QList[QSurface3DSeries](value)
+    if not isinstance(value, QList[QSurface3DSeries]):
+      raise TypeException(
+          'm_changedTextures', value, QList[QSurface3DSeries])
+    #  writes the data member QList<QSurface3DSeries *>
+    #      Surface3DController::m_changedTextures
+    self.uglySide.call(
+        'ritual_set_19Surface3DController17m_changedTextures',
+        self._valueOf(value),
+    )
 
   @overload(QAbstract3DGraph.SelectionFlags)
   def setSelectionMode(self, mode: QAbstract3DGraph.SelectionFlags) -> None:

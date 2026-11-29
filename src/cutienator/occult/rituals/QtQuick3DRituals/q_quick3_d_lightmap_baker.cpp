@@ -323,3 +323,115 @@ void ritual_callback_ZN21QQuick3DLightmapBaker7denoiseESt8functionIFvRK4QMapI7QS
   };
   self->denoise(callback);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuick3DLightmapBaker::m_bakingRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DLightmapBaker17m_bakingRequested(
+    QQuick3DLightmapBaker *self) {
+  return self->m_bakingRequested;
+}
+
+//  writes the data member bool QQuick3DLightmapBaker::m_bakingRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker17m_bakingRequested(
+    QQuick3DLightmapBaker *self,
+    bool value) {
+  self->m_bakingRequested = value;
+}
+
+//  reads the data member bool QQuick3DLightmapBaker::m_denoisingRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DLightmapBaker20m_denoisingRequested(
+    QQuick3DLightmapBaker *self) {
+  return self->m_denoisingRequested;
+}
+
+//  writes the data member bool QQuick3DLightmapBaker::m_denoisingRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker20m_denoisingRequested(
+    QQuick3DLightmapBaker *self,
+    bool value) {
+  self->m_denoisingRequested = value;
+}
+
+//  reads the data member bool QQuick3DLightmapBaker::m_currentlyBaking
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DLightmapBaker17m_currentlyBaking(
+    QQuick3DLightmapBaker *self) {
+  return self->m_currentlyBaking;
+}
+
+//  writes the data member bool QQuick3DLightmapBaker::m_currentlyBaking
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker17m_currentlyBaking(
+    QQuick3DLightmapBaker *self,
+    bool value) {
+  self->m_currentlyBaking = value;
+}
+
+//  reads the data member BakingControl *
+//      QQuick3DLightmapBaker::m_bakingControl
+extern "C" Q_DECL_EXPORT
+QQuick3DLightmapBaker::BakingControl *ritual_get_21QQuick3DLightmapBaker15m_bakingControl(
+    QQuick3DLightmapBaker *self) {
+  return self->m_bakingControl;
+}
+
+//  writes the data member BakingControl *
+//      QQuick3DLightmapBaker::m_bakingControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker15m_bakingControl(
+    QQuick3DLightmapBaker *self,
+    QQuick3DLightmapBaker::BakingControl *value) {
+  self->m_bakingControl = value;
+}
+
+//  reads the data member QQuick3DViewport * QQuick3DLightmapBaker::m_view
+extern "C" Q_DECL_EXPORT
+QQuick3DViewport *ritual_get_21QQuick3DLightmapBaker6m_view(
+    QQuick3DLightmapBaker *self) {
+  return self->m_view;
+}
+
+//  writes the data member QQuick3DViewport * QQuick3DLightmapBaker::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker6m_view(
+    QQuick3DLightmapBaker *self,
+    QQuick3DViewport *value) {
+  self->m_view = value;
+}
+
+//  reads the data member QQuickView * QQuick3DLightmapBaker::m_lmWindow
+extern "C" Q_DECL_EXPORT
+QQuickView *ritual_get_21QQuick3DLightmapBaker10m_lmWindow(
+    QQuick3DLightmapBaker *self) {
+  return self->m_lmWindow;
+}
+
+//  writes the data member QQuickView * QQuick3DLightmapBaker::m_lmWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker10m_lmWindow(
+    QQuick3DLightmapBaker *self,
+    QQuickView *value) {
+  self->m_lmWindow = value;
+}
+
+//  reads the data member bool QQuick3DLightmapBaker::m_windowCancelRequested
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuick3DLightmapBaker23m_windowCancelRequested(
+    QQuick3DLightmapBaker *self) {
+  return self->m_windowCancelRequested;
+}
+
+//  writes the data member bool
+//      QQuick3DLightmapBaker::m_windowCancelRequested
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuick3DLightmapBaker23m_windowCancelRequested(
+    QQuick3DLightmapBaker *self,
+    bool value) {
+  self->m_windowCancelRequested = value;
+}

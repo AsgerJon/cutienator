@@ -211,6 +211,18 @@ class QColorTransform(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QColorTransform:
+    """
+    Gives a new QColorTransform made by Qt's copy constructor: a C++
+    QColorTransform of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QColorTransform(self)
+
+  def __deepcopy__(self, memo: dict) -> QColorTransform:
+    """As '__copy__': C++ copies a QColorTransform whole."""
+    return QColorTransform(self)
+
   @overload(THIS)
   def __eq__(self, ct2: QColorTransform) -> bool:
     """

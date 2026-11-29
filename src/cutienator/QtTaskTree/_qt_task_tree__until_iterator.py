@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from . import QtTaskTree
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..occult import Rituals
+from . import QtTaskTree
 
 
 class UntilIterator(QtTaskTree.Iterator):
@@ -31,8 +32,8 @@ class UntilIterator(QtTaskTree.Iterator):
   What exists
   -----------
 
-  No function of Qt's QtTaskTree::UntilIterator yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QtTaskTree::UntilIterator yet. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +57,6 @@ class UntilIterator(QtTaskTree.Iterator):
     is as in C++.
   - A function giving a QtTaskTree::UntilIterator back gives a copy the
     ritual made for Python, in a new cute QtTaskTree::UntilIterator.
-  - Each name of Qt's QtTaskTree::UntilIterator that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -102,22 +100,44 @@ class UntilIterator(QtTaskTree.Iterator):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> UntilIterator:
+    """
+    Gives a new QtTaskTree::UntilIterator made by Qt's copy constructor: a
+    C++ QtTaskTree::UntilIterator of its own, which Python owns, holding what
+    this one holds.
+    """
+    return UntilIterator(self)
+
+  def __deepcopy__(self, memo: dict) -> UntilIterator:
+    """As '__copy__': C++ copies a QtTaskTree::UntilIterator whole."""
+    return UntilIterator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: UntilIterator) -> None:
     """
-    Qt's 'QtTaskTree::UntilIterator::UntilIterator(const Condition
-    &condition)': names 'QtTaskTree::Iterator::Condition', which has no cute
-    class yet.
+    Notes what was given, for Qt's
+    'QtTaskTree::UntilIterator::UntilIterator(const QtTaskTree::UntilIterator
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qttasktree-untiliterator.html#UntilIterator
+
+    Parameters
+    ----------
+
+    other : UntilIterator
+      Passed on as a value: Qt reads the C++ QtTaskTree::UntilIterator, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QtTaskTree.UntilIterator.__init__' has no cute function yet. Qt's "
-        "'QtTaskTree::UntilIterator::UntilIterator(const Condition "
-        "&condition)': names 'QtTaskTree::Iterator::Condition', which has "
-        "no cute class yet.")
+    #  QtTaskTree::UntilIterator::UntilIterator(const
+    #      QtTaskTree::UntilIterator &other)
+    self._noteCreation(UntilIterator, lambda: Rituals.call(
+        'ritual_ZN10QtTaskTree13UntilIteratorC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

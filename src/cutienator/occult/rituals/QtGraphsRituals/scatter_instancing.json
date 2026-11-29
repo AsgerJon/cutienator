@@ -45,6 +45,34 @@
     "ritual_ZNK17ScatterInstancing7isDirtyEv": ["bool", "address"],
     "ritual_ZN17ScatterInstancing17getInstanceBufferEPi": [
       "address", "address", "address"
+    ],
+    "ritual_get_17ScatterInstancing14m_instanceData": ["address", "address"],
+    "ritual_set_17ScatterInstancing14m_instanceData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17ScatterInstancing11m_dataArray": ["address", "address"],
+    "ritual_set_17ScatterInstancing11m_dataArray": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17ScatterInstancing12m_customData": ["address", "address"],
+    "ritual_set_17ScatterInstancing12m_customData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17ScatterInstancing15m_instanceCount": ["int", "address"],
+    "ritual_set_17ScatterInstancing15m_instanceCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17ScatterInstancing7m_dirty": ["bool", "address"],
+    "ritual_set_17ScatterInstancing7m_dirty": ["nothing", "address", "bool"],
+    "ritual_get_17ScatterInstancing15m_rangeGradient": ["bool", "address"],
+    "ritual_set_17ScatterInstancing15m_rangeGradient": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17ScatterInstancing19m_previousHideIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_17ScatterInstancing19m_previousHideIndex": [
+      "nothing", "address", "long long"
     ]
   }
 }

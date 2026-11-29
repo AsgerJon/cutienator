@@ -93,6 +93,72 @@
     "ritual_take_QLineEditPrivate": ["bool", "address", "chars", "address"],
     "ritual_drop_QLineEditPrivate__QLineEditPrivate_SideWidgetLocation": [
       "nothing", "address"
+    ],
+    "ritual_get_16QLineEditPrivate7control": ["address", "address"],
+    "ritual_set_16QLineEditPrivate7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate11tripleClick": ["address", "address"],
+    "ritual_set_16QLineEditPrivate11tripleClick": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate5frame": ["unsigned int", "address"],
+    "ritual_set_16QLineEditPrivate5frame": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate18contextMenuEnabled": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QLineEditPrivate18contextMenuEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate13cursorVisible": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QLineEditPrivate13cursorVisible": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate11dragEnabled": ["unsigned int", "address"],
+    "ritual_set_16QLineEditPrivate11dragEnabled": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate16clickCausedFocus": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QLineEditPrivate16clickCausedFocus": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate6edited": ["unsigned int", "address"],
+    "ritual_set_16QLineEditPrivate6edited": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate7hscroll": ["int", "address"],
+    "ritual_set_16QLineEditPrivate7hscroll": ["nothing", "address", "int"],
+    "ritual_get_16QLineEditPrivate7vscroll": ["int", "address"],
+    "ritual_set_16QLineEditPrivate7vscroll": ["nothing", "address", "int"],
+    "ritual_get_16QLineEditPrivate9alignment": ["unsigned int", "address"],
+    "ritual_set_16QLineEditPrivate9alignment": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QLineEditPrivate13mousePressPos": ["address", "address"],
+    "ritual_set_16QLineEditPrivate13mousePressPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate11textMargins": ["address", "address"],
+    "ritual_set_16QLineEditPrivate11textMargins": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QLineEditPrivate15placeholderText": ["text", "address"],
+    "ritual_set_16QLineEditPrivate15placeholderText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QLineEditPrivate12lastTextSize": ["int", "address"],
+    "ritual_set_16QLineEditPrivate12lastTextSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QLineEditPrivate15mouseYThreshold": ["int", "address"],
+    "ritual_set_16QLineEditPrivate15mouseYThreshold": [
+      "nothing", "address", "int"
     ]
   }
 }

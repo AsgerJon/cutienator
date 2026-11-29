@@ -266,3 +266,22 @@ bool ritual_take_QQmlGrpcMetadata(
     void *call) {
   return static_cast<CuteQQmlGrpcMetadata *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QVariantMap QQmlGrpcMetadata::m_variantdata
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_16QQmlGrpcMetadata13m_variantdata(
+    QQmlGrpcMetadata *self) {
+  return &self->m_variantdata;
+}
+
+//  writes the data member QVariantMap QQmlGrpcMetadata::m_variantdata
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlGrpcMetadata13m_variantdata(
+    QQmlGrpcMetadata *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_variantdata = *value;
+}

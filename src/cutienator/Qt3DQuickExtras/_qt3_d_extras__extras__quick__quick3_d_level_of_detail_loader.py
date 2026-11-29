@@ -25,7 +25,7 @@ from ..Qt3DRender import Qt3DRender
 from . import Qt3DExtras
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl, QVariant
   from ..QtGui import QVector3D
@@ -57,14 +57,15 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
 
   Every function of Qt's
   Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader that has a ritual and
-  that Python can call so far, 24 names in all: 'metaObject', 'tr',
+  that Python can call so far, 26 names in all: 'metaObject', 'tr',
   'sources', 'setSources', 'camera', 'setCamera', 'currentIndex',
-  'setCurrentIndex', 'thresholdType', 'setThresholdType', 'volumeOverride',
-  'setVolumeOverride', 'createBoundingSphere', 'entity', 'source',
-  'sourcesChanged', 'cameraChanged', 'currentIndexChanged',
-  'thresholdTypeChanged', 'thresholdsChanged', 'volumeOverrideChanged',
-  'entityChanged', 'sourceChanged', 'd_func'. It can be made from Python, in
-  1 way; see '__init__'.
+  'setCurrentIndex', 'thresholdType', 'setThresholdType', 'thresholds',
+  'setThresholds', 'volumeOverride', 'setVolumeOverride',
+  'createBoundingSphere', 'entity', 'source', 'sourcesChanged',
+  'cameraChanged', 'currentIndexChanged', 'thresholdTypeChanged',
+  'thresholdsChanged', 'volumeOverrideChanged', 'entityChanged',
+  'sourceChanged', 'd_func'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,13 +77,6 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::qt_metacall(
     QMetaObject::Call a0, int a1, void **a2)': one of Qt's own inner
     workings.
-  - Qt's 'QList<qreal>
-    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::thresholds()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'void
-    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThresholds(
-    const QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute
-    class yet.
   - Qt's 'const Quick3DLevelOfDetailLoaderPrivate
     *Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::d_func() const':
     takes in Python what 'Quick3DLevelOfDetailLoaderPrivate
@@ -110,9 +104,6 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
     Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader
-    that has no cute function yet, 'setThresholds', 'thresholds', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,6 +293,30 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
         'hresholdTypeEv',
     ))
 
+  def thresholds(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal>
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::thresholds()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-extras-quick-quick3dlevelofdetailloader.html
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal>
+    #      Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::thresholds(
+    #      ) const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoader10t'
+        'hresholdsEv',
+    )
+    return QList[float]._cuteOwning(address)
+
   def volumeOverride(self) -> Qt3DRender.QLevelOfDetailBoundingSphere:
     """
     Calls Qt's 'Qt3DRender::QLevelOfDetailBoundingSphere
@@ -481,6 +496,32 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
         'ritual_ZN10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoader16se'
         'tThresholdTypeEN10Qt3DRender14QLevelOfDetail13ThresholdTypeE',
         thresholdType.value,
+    )
+
+  @overload(QList[float])
+  def setThresholds(self, thresholds: QList[float]) -> None:
+    """
+    Calls Qt's 'void
+    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThresholds(
+    const QList<qreal> &thresholds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dextras-extras-quick-quick3dlevelofdetailloader.html
+
+    Parameters
+    ----------
+
+    thresholds : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::
+    #      setThresholds(const QList<qreal> &thresholds)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DExtras6Extras5Quick26Quick3DLevelOfDetailLoader13se'
+        'tThresholdsERK5QListIdE',
+        self._valueOf(thresholds),
     )
 
   @overload(WAIT['Qt3DRender.QLevelOfDetailBoundingSphere'])
@@ -758,31 +799,3 @@ class Quick3DLevelOfDetailLoader(Qt3DCore.QEntity):
         'uncEv',
     )
     return Qt3DExtras.Extras.Quick.Quick3DLevelOfDetailLoaderPrivate._cuteAt(address)
-
-  @staticmethod
-  def setThresholds(*__, **_) -> Never:
-    """
-    Qt's 'void
-    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThresholds(
-    const QList<qreal> &thresholds)': names 'QList<qreal>', which has no cute
-    class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.Extras.Quick.Quick3DLevelOfDetailLoader.setThresholds' "
-        "has no cute function yet. Qt's 'void "
-        "Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::setThreshold"
-        "s(const QList<qreal> &thresholds)': names 'QList<qreal>', which "
-        "has no cute class yet.")
-
-  @staticmethod
-  def thresholds(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal>
-    Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::thresholds()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DExtras.Extras.Quick.Quick3DLevelOfDetailLoader.thresholds' "
-        "has no cute function yet. Qt's 'QList<qreal> "
-        "Qt3DExtras::Extras::Quick::Quick3DLevelOfDetailLoader::thresholds()"
-        " const': gives a type Python has no way to take yet.")

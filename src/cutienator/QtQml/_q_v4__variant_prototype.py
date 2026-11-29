@@ -47,7 +47,8 @@ class VariantPrototype(QV4.VariantObject):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 leans on 'QV4.
+  4 of the 7 functions Qt declares: 3 leans on 'QV4; 1 the compiler refuses
+  its ritual as it would be written here.
 
   What to expect
   --------------
@@ -61,8 +62,8 @@ class VariantPrototype(QV4.VariantObject):
     is as in C++.
   - Python never removes the C++ QV4::VariantPrototype.
   - Each name of Qt's QV4::VariantPrototype that has no cute function yet,
-    'init', 'method_destroy', 'method_preserve', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    '__init__', 'init', 'method_destroy', 'method_preserve', holds a function
+    that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,6 +243,19 @@ class VariantPrototype(QV4.VariantObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QV4::VariantPrototype::VariantPrototype()': the compiler refuses
+    its ritual as it would be written here: call to implicitly-deleted
+    default constructor of 'QV4::VariantPrototype'.
+    """
+    raise NotImplementedError(
+        "'QV4.VariantPrototype.__init__' has no cute function yet. Qt's "
+        "'QV4::VariantPrototype::VariantPrototype()': the compiler refuses "
+        "its ritual as it would be written here: call to implicitly-deleted "
+        "default constructor of 'QV4::VariantPrototype'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

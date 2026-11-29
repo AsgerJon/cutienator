@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,8 +54,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   'removeActivationObserver', 'queryAccessibleInterface', 'uniqueId',
   'accessibleInterface', 'registerAccessibleInterface',
   'deleteAccessibleInterface', 'updateAccessibility', 'isActive',
-  'setActive', 'setRootObject', 'cleanup'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setActive', 'setRootObject', 'cleanup'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +79,7 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 22 functions Qt declares: 3 not a gap.
+  3 of the 23 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -349,6 +352,18 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     LineBoundary = Kee[int](4)
     NoBoundary = Kee[int](5)
 
+  #  Qt's 'QList<QAccessible::Attribute>': the list of
+  #  QAccessible::Attribute, which 'QList[Attribute]' gives. It is made here,
+  #  so that there is one as soon as there can be a QAccessible::Attribute.
+  QList.createKind(
+      Attribute, 'enum',
+      make='ritual_list_make_QAccessible__Attribute',
+      add='ritual_list_add_QAccessible__Attribute',
+      size='ritual_list_size_QAccessible__Attribute',
+      at='ritual_list_at_QAccessible__Attribute',
+      drop='ritual_list_drop_QAccessible__Attribute',
+  )
+
   #  The classes Qt writes inside QAccessible, each a class in here as in
   #  C++.
 
@@ -362,8 +377,8 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QAccessible::ActivationObserver that has a ritual
     and that Python can call so far, 1 name in all:
-    'accessibilityActiveChanged'. None can be made from Python: one comes out
-    of a function of another class that gives one back.
+    'accessibilityActiveChanged'. It can be made from Python, in 1 way; see
+    '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -444,6 +459,22 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QAccessible::ActivationObserver::ActivationObserver()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qaccessible-activationobserver.html
+      """
+      #  QAccessible::ActivationObserver::ActivationObserver()
+      self._noteCreation(
+          QAccessible.ActivationObserver, lambda: Rituals.call(
+              'ritual_ZN11QAccessible18ActivationObserverC1Ev',
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -504,7 +535,16 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QAccessible::State that has a ritual and that
     Python can call so far, 1 name in all: '__eq__'. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QAccessible::State that Python can read are attributes, 38 in all:
+    'disabled', 'selected', 'focusable', 'focused', 'pressed', 'checkable',
+    'checked', 'checkStateMixed', 'readOnly', 'hotTracked', 'defaultButton',
+    'expanded', 'collapsed', 'busy', 'expandable', 'marqueed', 'animated',
+    'invisible', 'offscreen', 'sizeable', 'movable', 'selfVoicing',
+    'selectable', 'linked', 'traversed', 'multiSelectable', 'extSelectable',
+    'passwordEdit', 'hasPopup', 'modal', 'active', 'invalid', 'editable',
+    'multiLine', 'selectableText', 'supportsAutoCompletion', 'searchEdit',
+    'qt_reserved'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -548,6 +588,49 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QAccessible::State, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    disabled = Field()
+    selected = Field()
+    focusable = Field()
+    focused = Field()
+    pressed = Field()
+    checkable = Field()
+    checked = Field()
+    checkStateMixed = Field()
+    readOnly = Field()
+    hotTracked = Field()
+    defaultButton = Field()
+    expanded = Field()
+    collapsed = Field()
+    busy = Field()
+    expandable = Field()
+    marqueed = Field()
+    animated = Field()
+    invisible = Field()
+    offscreen = Field()
+    sizeable = Field()
+    movable = Field()
+    selfVoicing = Field()
+    selectable = Field()
+    linked = Field()
+    traversed = Field()
+    multiSelectable = Field()
+    extSelectable = Field()
+    passwordEdit = Field()
+    hasPopup = Field()
+    modal = Field()
+    active = Field()
+    invalid = Field()
+    editable = Field()
+    multiLine = Field()
+    selectableText = Field()
+    supportsAutoCompletion = Field()
+    searchEdit = Field()
+    qt_reserved = Field()
 
     #  Virtual Variables
 
@@ -555,9 +638,771 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @disabled.GET
+    def _getDisabled(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::disabled'.
+      """
+      #  reads the data member quint64 QAccessible::State::disabled
+      return self.uglySide.call('ritual_get_11QAccessible5State8disabled')
+
+    @selected.GET
+    def _getSelected(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::selected'.
+      """
+      #  reads the data member quint64 QAccessible::State::selected
+      return self.uglySide.call('ritual_get_11QAccessible5State8selected')
+
+    @focusable.GET
+    def _getFocusable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::focusable'.
+      """
+      #  reads the data member quint64 QAccessible::State::focusable
+      return self.uglySide.call('ritual_get_11QAccessible5State9focusable')
+
+    @focused.GET
+    def _getFocused(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::focused'.
+      """
+      #  reads the data member quint64 QAccessible::State::focused
+      return self.uglySide.call('ritual_get_11QAccessible5State7focused')
+
+    @pressed.GET
+    def _getPressed(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::pressed'.
+      """
+      #  reads the data member quint64 QAccessible::State::pressed
+      return self.uglySide.call('ritual_get_11QAccessible5State7pressed')
+
+    @checkable.GET
+    def _getCheckable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::checkable'.
+      """
+      #  reads the data member quint64 QAccessible::State::checkable
+      return self.uglySide.call('ritual_get_11QAccessible5State9checkable')
+
+    @checked.GET
+    def _getChecked(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::checked'.
+      """
+      #  reads the data member quint64 QAccessible::State::checked
+      return self.uglySide.call('ritual_get_11QAccessible5State7checked')
+
+    @checkStateMixed.GET
+    def _getCheckStateMixed(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::checkStateMixed'.
+      """
+      #  reads the data member quint64 QAccessible::State::checkStateMixed
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State15checkStateMixed',
+      )
+
+    @readOnly.GET
+    def _getReadOnly(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::readOnly'.
+      """
+      #  reads the data member quint64 QAccessible::State::readOnly
+      return self.uglySide.call('ritual_get_11QAccessible5State8readOnly')
+
+    @hotTracked.GET
+    def _getHotTracked(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::hotTracked'.
+      """
+      #  reads the data member quint64 QAccessible::State::hotTracked
+      return self.uglySide.call('ritual_get_11QAccessible5State10hotTracked')
+
+    @defaultButton.GET
+    def _getDefaultButton(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::defaultButton'.
+      """
+      #  reads the data member quint64 QAccessible::State::defaultButton
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State13defaultButton',
+      )
+
+    @expanded.GET
+    def _getExpanded(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::expanded'.
+      """
+      #  reads the data member quint64 QAccessible::State::expanded
+      return self.uglySide.call('ritual_get_11QAccessible5State8expanded')
+
+    @collapsed.GET
+    def _getCollapsed(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::collapsed'.
+      """
+      #  reads the data member quint64 QAccessible::State::collapsed
+      return self.uglySide.call('ritual_get_11QAccessible5State9collapsed')
+
+    @busy.GET
+    def _getBusy(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::busy'.
+      """
+      #  reads the data member quint64 QAccessible::State::busy
+      return self.uglySide.call('ritual_get_11QAccessible5State4busy')
+
+    @expandable.GET
+    def _getExpandable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::expandable'.
+      """
+      #  reads the data member quint64 QAccessible::State::expandable
+      return self.uglySide.call('ritual_get_11QAccessible5State10expandable')
+
+    @marqueed.GET
+    def _getMarqueed(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::marqueed'.
+      """
+      #  reads the data member quint64 QAccessible::State::marqueed
+      return self.uglySide.call('ritual_get_11QAccessible5State8marqueed')
+
+    @animated.GET
+    def _getAnimated(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::animated'.
+      """
+      #  reads the data member quint64 QAccessible::State::animated
+      return self.uglySide.call('ritual_get_11QAccessible5State8animated')
+
+    @invisible.GET
+    def _getInvisible(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::invisible'.
+      """
+      #  reads the data member quint64 QAccessible::State::invisible
+      return self.uglySide.call('ritual_get_11QAccessible5State9invisible')
+
+    @offscreen.GET
+    def _getOffscreen(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::offscreen'.
+      """
+      #  reads the data member quint64 QAccessible::State::offscreen
+      return self.uglySide.call('ritual_get_11QAccessible5State9offscreen')
+
+    @sizeable.GET
+    def _getSizeable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::sizeable'.
+      """
+      #  reads the data member quint64 QAccessible::State::sizeable
+      return self.uglySide.call('ritual_get_11QAccessible5State8sizeable')
+
+    @movable.GET
+    def _getMovable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::movable'.
+      """
+      #  reads the data member quint64 QAccessible::State::movable
+      return self.uglySide.call('ritual_get_11QAccessible5State7movable')
+
+    @selfVoicing.GET
+    def _getSelfVoicing(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::selfVoicing'.
+      """
+      #  reads the data member quint64 QAccessible::State::selfVoicing
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State11selfVoicing',
+      )
+
+    @selectable.GET
+    def _getSelectable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::selectable'.
+      """
+      #  reads the data member quint64 QAccessible::State::selectable
+      return self.uglySide.call('ritual_get_11QAccessible5State10selectable')
+
+    @linked.GET
+    def _getLinked(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::linked'.
+      """
+      #  reads the data member quint64 QAccessible::State::linked
+      return self.uglySide.call('ritual_get_11QAccessible5State6linked')
+
+    @traversed.GET
+    def _getTraversed(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::traversed'.
+      """
+      #  reads the data member quint64 QAccessible::State::traversed
+      return self.uglySide.call('ritual_get_11QAccessible5State9traversed')
+
+    @multiSelectable.GET
+    def _getMultiSelectable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::multiSelectable'.
+      """
+      #  reads the data member quint64 QAccessible::State::multiSelectable
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State15multiSelectable',
+      )
+
+    @extSelectable.GET
+    def _getExtSelectable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::extSelectable'.
+      """
+      #  reads the data member quint64 QAccessible::State::extSelectable
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State13extSelectable',
+      )
+
+    @passwordEdit.GET
+    def _getPasswordEdit(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::passwordEdit'.
+      """
+      #  reads the data member quint64 QAccessible::State::passwordEdit
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State12passwordEdit',
+      )
+
+    @hasPopup.GET
+    def _getHasPopup(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::hasPopup'.
+      """
+      #  reads the data member quint64 QAccessible::State::hasPopup
+      return self.uglySide.call('ritual_get_11QAccessible5State8hasPopup')
+
+    @modal.GET
+    def _getModal(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::modal'.
+      """
+      #  reads the data member quint64 QAccessible::State::modal
+      return self.uglySide.call('ritual_get_11QAccessible5State5modal')
+
+    @active.GET
+    def _getActive(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::active'.
+      """
+      #  reads the data member quint64 QAccessible::State::active
+      return self.uglySide.call('ritual_get_11QAccessible5State6active')
+
+    @invalid.GET
+    def _getInvalid(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::invalid'.
+      """
+      #  reads the data member quint64 QAccessible::State::invalid
+      return self.uglySide.call('ritual_get_11QAccessible5State7invalid')
+
+    @editable.GET
+    def _getEditable(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::editable'.
+      """
+      #  reads the data member quint64 QAccessible::State::editable
+      return self.uglySide.call('ritual_get_11QAccessible5State8editable')
+
+    @multiLine.GET
+    def _getMultiLine(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::multiLine'.
+      """
+      #  reads the data member quint64 QAccessible::State::multiLine
+      return self.uglySide.call('ritual_get_11QAccessible5State9multiLine')
+
+    @selectableText.GET
+    def _getSelectableText(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::selectableText'.
+      """
+      #  reads the data member quint64 QAccessible::State::selectableText
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State14selectableText',
+      )
+
+    @supportsAutoCompletion.GET
+    def _getSupportsAutoCompletion(self) -> int:
+      """
+      Reads Qt's data member 'quint64
+      QAccessible::State::supportsAutoCompletion'.
+      """
+      #  reads the data member quint64
+      #      QAccessible::State::supportsAutoCompletion
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State22supportsAutoCompletion',
+      )
+
+    @searchEdit.GET
+    def _getSearchEdit(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::searchEdit'.
+      """
+      #  reads the data member quint64 QAccessible::State::searchEdit
+      return self.uglySide.call('ritual_get_11QAccessible5State10searchEdit')
+
+    @qt_reserved.GET
+    def _getQt_reserved(self) -> int:
+      """
+      Reads Qt's data member 'quint64 QAccessible::State::qt_reserved'.
+      """
+      #  reads the data member quint64 QAccessible::State::qt_reserved
+      return self.uglySide.call(
+          'ritual_get_11QAccessible5State11qt_reserved',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @disabled.SET
+    def _setDisabled(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::disabled'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('disabled', value, int)
+      #  writes the data member quint64 QAccessible::State::disabled
+      self.uglySide.call('ritual_set_11QAccessible5State8disabled', value)
+
+    @selected.SET
+    def _setSelected(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::selected'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selected', value, int)
+      #  writes the data member quint64 QAccessible::State::selected
+      self.uglySide.call('ritual_set_11QAccessible5State8selected', value)
+
+    @focusable.SET
+    def _setFocusable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::focusable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('focusable', value, int)
+      #  writes the data member quint64 QAccessible::State::focusable
+      self.uglySide.call('ritual_set_11QAccessible5State9focusable', value)
+
+    @focused.SET
+    def _setFocused(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::focused'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('focused', value, int)
+      #  writes the data member quint64 QAccessible::State::focused
+      self.uglySide.call('ritual_set_11QAccessible5State7focused', value)
+
+    @pressed.SET
+    def _setPressed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::pressed'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pressed', value, int)
+      #  writes the data member quint64 QAccessible::State::pressed
+      self.uglySide.call('ritual_set_11QAccessible5State7pressed', value)
+
+    @checkable.SET
+    def _setCheckable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::checkable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('checkable', value, int)
+      #  writes the data member quint64 QAccessible::State::checkable
+      self.uglySide.call('ritual_set_11QAccessible5State9checkable', value)
+
+    @checked.SET
+    def _setChecked(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::checked'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('checked', value, int)
+      #  writes the data member quint64 QAccessible::State::checked
+      self.uglySide.call('ritual_set_11QAccessible5State7checked', value)
+
+    @checkStateMixed.SET
+    def _setCheckStateMixed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::checkStateMixed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('checkStateMixed', value, int)
+      #  writes the data member quint64 QAccessible::State::checkStateMixed
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State15checkStateMixed', value,
+      )
+
+    @readOnly.SET
+    def _setReadOnly(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::readOnly'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('readOnly', value, int)
+      #  writes the data member quint64 QAccessible::State::readOnly
+      self.uglySide.call('ritual_set_11QAccessible5State8readOnly', value)
+
+    @hotTracked.SET
+    def _setHotTracked(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::hotTracked'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hotTracked', value, int)
+      #  writes the data member quint64 QAccessible::State::hotTracked
+      self.uglySide.call('ritual_set_11QAccessible5State10hotTracked', value)
+
+    @defaultButton.SET
+    def _setDefaultButton(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::defaultButton'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('defaultButton', value, int)
+      #  writes the data member quint64 QAccessible::State::defaultButton
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State13defaultButton', value,
+      )
+
+    @expanded.SET
+    def _setExpanded(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::expanded'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('expanded', value, int)
+      #  writes the data member quint64 QAccessible::State::expanded
+      self.uglySide.call('ritual_set_11QAccessible5State8expanded', value)
+
+    @collapsed.SET
+    def _setCollapsed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::collapsed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('collapsed', value, int)
+      #  writes the data member quint64 QAccessible::State::collapsed
+      self.uglySide.call('ritual_set_11QAccessible5State9collapsed', value)
+
+    @busy.SET
+    def _setBusy(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::busy'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('busy', value, int)
+      #  writes the data member quint64 QAccessible::State::busy
+      self.uglySide.call('ritual_set_11QAccessible5State4busy', value)
+
+    @expandable.SET
+    def _setExpandable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::expandable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('expandable', value, int)
+      #  writes the data member quint64 QAccessible::State::expandable
+      self.uglySide.call('ritual_set_11QAccessible5State10expandable', value)
+
+    @marqueed.SET
+    def _setMarqueed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::marqueed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('marqueed', value, int)
+      #  writes the data member quint64 QAccessible::State::marqueed
+      self.uglySide.call('ritual_set_11QAccessible5State8marqueed', value)
+
+    @animated.SET
+    def _setAnimated(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::animated'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('animated', value, int)
+      #  writes the data member quint64 QAccessible::State::animated
+      self.uglySide.call('ritual_set_11QAccessible5State8animated', value)
+
+    @invisible.SET
+    def _setInvisible(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::invisible'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('invisible', value, int)
+      #  writes the data member quint64 QAccessible::State::invisible
+      self.uglySide.call('ritual_set_11QAccessible5State9invisible', value)
+
+    @offscreen.SET
+    def _setOffscreen(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::offscreen'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offscreen', value, int)
+      #  writes the data member quint64 QAccessible::State::offscreen
+      self.uglySide.call('ritual_set_11QAccessible5State9offscreen', value)
+
+    @sizeable.SET
+    def _setSizeable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::sizeable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('sizeable', value, int)
+      #  writes the data member quint64 QAccessible::State::sizeable
+      self.uglySide.call('ritual_set_11QAccessible5State8sizeable', value)
+
+    @movable.SET
+    def _setMovable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::movable'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('movable', value, int)
+      #  writes the data member quint64 QAccessible::State::movable
+      self.uglySide.call('ritual_set_11QAccessible5State7movable', value)
+
+    @selfVoicing.SET
+    def _setSelfVoicing(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::selfVoicing'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selfVoicing', value, int)
+      #  writes the data member quint64 QAccessible::State::selfVoicing
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State11selfVoicing', value,
+      )
+
+    @selectable.SET
+    def _setSelectable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::selectable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selectable', value, int)
+      #  writes the data member quint64 QAccessible::State::selectable
+      self.uglySide.call('ritual_set_11QAccessible5State10selectable', value)
+
+    @linked.SET
+    def _setLinked(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::linked'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('linked', value, int)
+      #  writes the data member quint64 QAccessible::State::linked
+      self.uglySide.call('ritual_set_11QAccessible5State6linked', value)
+
+    @traversed.SET
+    def _setTraversed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::traversed'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('traversed', value, int)
+      #  writes the data member quint64 QAccessible::State::traversed
+      self.uglySide.call('ritual_set_11QAccessible5State9traversed', value)
+
+    @multiSelectable.SET
+    def _setMultiSelectable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::multiSelectable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('multiSelectable', value, int)
+      #  writes the data member quint64 QAccessible::State::multiSelectable
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State15multiSelectable', value,
+      )
+
+    @extSelectable.SET
+    def _setExtSelectable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::extSelectable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('extSelectable', value, int)
+      #  writes the data member quint64 QAccessible::State::extSelectable
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State13extSelectable', value,
+      )
+
+    @passwordEdit.SET
+    def _setPasswordEdit(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::passwordEdit'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('passwordEdit', value, int)
+      #  writes the data member quint64 QAccessible::State::passwordEdit
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State12passwordEdit', value,
+      )
+
+    @hasPopup.SET
+    def _setHasPopup(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::hasPopup'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hasPopup', value, int)
+      #  writes the data member quint64 QAccessible::State::hasPopup
+      self.uglySide.call('ritual_set_11QAccessible5State8hasPopup', value)
+
+    @modal.SET
+    def _setModal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::modal'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('modal', value, int)
+      #  writes the data member quint64 QAccessible::State::modal
+      self.uglySide.call('ritual_set_11QAccessible5State5modal', value)
+
+    @active.SET
+    def _setActive(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::active'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('active', value, int)
+      #  writes the data member quint64 QAccessible::State::active
+      self.uglySide.call('ritual_set_11QAccessible5State6active', value)
+
+    @invalid.SET
+    def _setInvalid(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::invalid'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('invalid', value, int)
+      #  writes the data member quint64 QAccessible::State::invalid
+      self.uglySide.call('ritual_set_11QAccessible5State7invalid', value)
+
+    @editable.SET
+    def _setEditable(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::editable'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('editable', value, int)
+      #  writes the data member quint64 QAccessible::State::editable
+      self.uglySide.call('ritual_set_11QAccessible5State8editable', value)
+
+    @multiLine.SET
+    def _setMultiLine(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::multiLine'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('multiLine', value, int)
+      #  writes the data member quint64 QAccessible::State::multiLine
+      self.uglySide.call('ritual_set_11QAccessible5State9multiLine', value)
+
+    @selectableText.SET
+    def _setSelectableText(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::selectableText'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('selectableText', value, int)
+      #  writes the data member quint64 QAccessible::State::selectableText
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State14selectableText', value,
+      )
+
+    @supportsAutoCompletion.SET
+    def _setSupportsAutoCompletion(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64
+      QAccessible::State::supportsAutoCompletion'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('supportsAutoCompletion', value, int)
+      #  writes the data member quint64
+      #      QAccessible::State::supportsAutoCompletion
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State22supportsAutoCompletion', value,
+      )
+
+    @searchEdit.SET
+    def _setSearchEdit(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::searchEdit'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('searchEdit', value, int)
+      #  writes the data member quint64 QAccessible::State::searchEdit
+      self.uglySide.call('ritual_set_11QAccessible5State10searchEdit', value)
+
+    @qt_reserved.SET
+    def _setQt_reserved(self, value: int) -> None:
+      """
+      Writes Qt's data member 'quint64 QAccessible::State::qt_reserved'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('qt_reserved', value, int)
+      #  writes the data member quint64 QAccessible::State::qt_reserved
+      self.uglySide.call(
+          'ritual_set_11QAccessible5State11qt_reserved', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -566,6 +1411,18 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> State:
+      """
+      Gives a new QAccessible::State made by Qt's copy constructor: a C++
+      QAccessible::State of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QAccessible.State(self)
+
+    def __deepcopy__(self, memo: dict) -> State:
+      """As '__copy__': C++ copies a QAccessible::State whole."""
+      return QAccessible.State(self)
 
     @overload(THIS)
     def __eq__(self, second: QAccessible.State) -> bool:
@@ -614,6 +1471,26 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
       #  QAccessible::State::State()
       self._noteCreation(QAccessible.State, lambda: Rituals.call(
           'ritual_ZN11QAccessible5StateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QAccessible.State) -> None:
+      """
+      Notes what was given, for Qt's 'QAccessible::State::State(const
+      QAccessible::State &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qaccessible-state.html#State
+
+      Parameters
+      ----------
+
+      other : QAccessible.State
+        Passed on as a value: Qt reads the C++ QAccessible::State, which
+        stays Python's own.
+      """
+      #  QAccessible::State::State(const QAccessible::State &other)
+      self._noteCreation(QAccessible.State, lambda: Rituals.call(
+          'ritual_ZN11QAccessible5StateC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -949,6 +1826,17 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QAccessible:
+    """
+    Gives a new QAccessible made by Qt's copy constructor: a C++ QAccessible
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QAccessible(self)
+
+  def __deepcopy__(self, memo: dict) -> QAccessible:
+    """As '__copy__': C++ copies a QAccessible whole."""
+    return QAccessible(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -964,6 +1852,26 @@ class QAccessible(CuteMixin, metaclass=MetaCute):
     #  QAccessible::QAccessible()
     self._noteCreation(QAccessible, lambda: Rituals.call(
         'ritual_ZN11QAccessibleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QAccessible) -> None:
+    """
+    Notes what was given, for Qt's 'QAccessible::QAccessible(const
+    QAccessible &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qaccessible.html#QAccessible
+
+    Parameters
+    ----------
+
+    other : QAccessible
+      Passed on as a value: Qt reads the C++ QAccessible, which stays
+      Python's own.
+    """
+    #  QAccessible::QAccessible(const QAccessible &other)
+    self._noteCreation(QAccessible, lambda: Rituals.call(
+        'ritual_ZN11QAccessibleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -51,6 +51,20 @@
     "ritual_ZN17QHttpServerStream19disconnectResponderEj": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_take_QHttpServerStream": ["bool", "address", "chars", "address"]
+    "ritual_take_QHttpServerStream": ["bool", "address", "chars", "address"],
+    "ritual_get_17QHttpServerStream6parser": ["address", "address"],
+    "ritual_set_17QHttpServerStream6parser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerStream16sslConfiguration": [
+      "address", "address"
+    ],
+    "ritual_set_17QHttpServerStream16sslConfiguration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QHttpServerStream12clientSocket": ["address", "address"],
+    "ritual_set_17QHttpServerStream12clientSocket": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -11,6 +11,8 @@
     "ritual_ZN22QQmlQJsonObjectForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QQmlQJsonObjectForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQmlQJsonObjectForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQmlQJsonObjectForeignC1Ev": ["address"],
+    "ritual_ZN22QQmlQJsonObjectForeignC1ERKS_": ["address", "address"]
   }
 }

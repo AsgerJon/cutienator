@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

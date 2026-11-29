@@ -19,6 +19,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal24DeleteConnectionsCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal24DeleteConnectionsCommand10m_con_list": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal24DeleteConnectionsCommand10m_con_list": [
+      "nothing", "address", "address"
     ]
   }
 }

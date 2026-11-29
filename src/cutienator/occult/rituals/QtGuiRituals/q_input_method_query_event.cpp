@@ -140,3 +140,28 @@ QInputMethodQueryEvent *ritual_own_ZNK22QInputMethodQueryEvent5cloneEv(
 }
 
 #endif  // !defined(QT_NO_INPUTMETHOD)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_INPUTMETHOD)
+
+//  reads the data member Qt::InputMethodQueries
+//      QInputMethodQueryEvent::m_queries
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QInputMethodQueryEvent9m_queries(
+    QInputMethodQueryEvent *self) {
+  return static_cast<int>(self->m_queries.toInt());
+}
+
+//  writes the data member Qt::InputMethodQueries
+//      QInputMethodQueryEvent::m_queries
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QInputMethodQueryEvent9m_queries(
+    QInputMethodQueryEvent *self,
+    int value) {
+  self->m_queries = QFlags<Qt::InputMethodQuery>::fromInt(value);
+}
+
+#endif  // !defined(QT_NO_INPUTMETHOD)

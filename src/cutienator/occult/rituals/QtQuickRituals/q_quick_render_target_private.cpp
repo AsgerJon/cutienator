@@ -53,3 +53,132 @@ void ritual_ZN25QQuickRenderTargetPrivateD1Ev(
     QQuickRenderTargetPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+#include <QtCore/qsize.h>
+
+//  reads the data member QAtomicInt QQuickRenderTargetPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_25QQuickRenderTargetPrivate3ref(
+    QQuickRenderTargetPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QQuickRenderTargetPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate3ref(
+    QQuickRenderTargetPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member Type QQuickRenderTargetPrivate::type
+extern "C" Q_DECL_EXPORT
+QQuickRenderTargetPrivate::Type ritual_get_25QQuickRenderTargetPrivate4type(
+    QQuickRenderTargetPrivate *self) {
+  return self->type;
+}
+
+//  writes the data member Type QQuickRenderTargetPrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate4type(
+    QQuickRenderTargetPrivate *self,
+    QQuickRenderTargetPrivate::Type value) {
+  self->type = value;
+}
+
+//  reads the data member QSize QQuickRenderTargetPrivate::pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_25QQuickRenderTargetPrivate9pixelSize(
+    QQuickRenderTargetPrivate *self) {
+  return &self->pixelSize;
+}
+
+//  writes the data member QSize QQuickRenderTargetPrivate::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate9pixelSize(
+    QQuickRenderTargetPrivate *self,
+    const QSize *value) {
+  self->pixelSize = *value;
+}
+
+//  reads the data member qreal QQuickRenderTargetPrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QQuickRenderTargetPrivate16devicePixelRatio(
+    QQuickRenderTargetPrivate *self) {
+  return self->devicePixelRatio;
+}
+
+//  writes the data member qreal QQuickRenderTargetPrivate::devicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate16devicePixelRatio(
+    QQuickRenderTargetPrivate *self,
+    qreal value) {
+  self->devicePixelRatio = value;
+}
+
+//  reads the data member int QQuickRenderTargetPrivate::sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QQuickRenderTargetPrivate11sampleCount(
+    QQuickRenderTargetPrivate *self) {
+  return self->sampleCount;
+}
+
+//  writes the data member int QQuickRenderTargetPrivate::sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate11sampleCount(
+    QQuickRenderTargetPrivate *self,
+    int value) {
+  self->sampleCount = value;
+}
+
+//  reads the data member QRhiTexture *
+//      QQuickRenderTargetPrivate::customDepthTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_25QQuickRenderTargetPrivate18customDepthTexture(
+    QQuickRenderTargetPrivate *self) {
+  return self->customDepthTexture;
+}
+
+//  writes the data member QRhiTexture *
+//      QQuickRenderTargetPrivate::customDepthTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate18customDepthTexture(
+    QQuickRenderTargetPrivate *self,
+    QRhiTexture *value) {
+  self->customDepthTexture = value;
+}
+
+//  reads the data member bool QQuickRenderTargetPrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickRenderTargetPrivate16mirrorVertically(
+    QQuickRenderTargetPrivate *self) {
+  return self->mirrorVertically;
+}
+
+//  writes the data member bool QQuickRenderTargetPrivate::mirrorVertically
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate16mirrorVertically(
+    QQuickRenderTargetPrivate *self,
+    bool value) {
+  self->mirrorVertically = value;
+}
+
+//  reads the data member bool QQuickRenderTargetPrivate::multisampleResolve
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QQuickRenderTargetPrivate18multisampleResolve(
+    QQuickRenderTargetPrivate *self) {
+  return self->multisampleResolve;
+}
+
+//  writes the data member bool QQuickRenderTargetPrivate::multisampleResolve
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickRenderTargetPrivate18multisampleResolve(
+    QQuickRenderTargetPrivate *self,
+    bool value) {
+  self->multisampleResolve = value;
+}

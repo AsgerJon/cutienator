@@ -208,3 +208,55 @@ void ritual_drop_QCss_Declaration__QList_qreal(QList<qreal> *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+
+//  QCss::Declaration::Declaration(const QCss::Declaration &other)
+extern "C" Q_DECL_EXPORT
+QCss::Declaration *ritual_ZN4QCss11DeclarationC1ERKS0_(
+    const QCss::Declaration *other) {
+  return new QCss::Declaration(*other);
+}
+
+//  QList<QCss::Declaration>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCss::Declaration> *ritual_list_make_QCss__Declaration() {
+  return new QList<QCss::Declaration>();
+}
+
+//  void QList<QCss::Declaration>::append(const QCss::Declaration &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCss__Declaration(
+    QList<QCss::Declaration> *self,
+    const QCss::Declaration *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QCss::Declaration>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCss__Declaration(
+    const QList<QCss::Declaration> *self) {
+  return self->size();
+}
+
+//  const QCss::Declaration &QList<QCss::Declaration>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCss::Declaration *ritual_list_at_QCss__Declaration(
+    const QList<QCss::Declaration> *self,
+    long long index) {
+  return new QCss::Declaration(self->at(index));
+}
+
+//  QList<QCss::Declaration>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCss__Declaration(QList<QCss::Declaration> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

@@ -293,3 +293,44 @@ void ritual_own_ZN24QMacPanGestureRecognizer10timerEventEP11QTimerEvent(
 
 #endif  // !defined(QT_NO_GESTURES)
 #endif  // defined(Q_OS_MACOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_MACOS)
+#if !defined(QT_NO_GESTURES)
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPointF QMacPanGestureRecognizer::_startPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_24QMacPanGestureRecognizer9_startPos(
+    QMacPanGestureRecognizer *self) {
+  return &self->_startPos;
+}
+
+//  writes the data member QPointF QMacPanGestureRecognizer::_startPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMacPanGestureRecognizer9_startPos(
+    QMacPanGestureRecognizer *self,
+    const QPointF *value) {
+  self->_startPos = *value;
+}
+
+//  reads the data member bool QMacPanGestureRecognizer::_panCanceled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QMacPanGestureRecognizer12_panCanceled(
+    QMacPanGestureRecognizer *self) {
+  return self->_panCanceled;
+}
+
+//  writes the data member bool QMacPanGestureRecognizer::_panCanceled
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QMacPanGestureRecognizer12_panCanceled(
+    QMacPanGestureRecognizer *self,
+    bool value) {
+  self->_panCanceled = value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)
+#endif  // defined(Q_OS_MACOS)

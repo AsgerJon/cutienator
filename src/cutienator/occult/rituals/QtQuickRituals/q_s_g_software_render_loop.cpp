@@ -829,3 +829,52 @@ QSGRenderContext *ritual_own_ZNK21QSGSoftwareRenderLoop19createRenderContextEP10
     QSGContext *a0) {
   return self->QSGSoftwareRenderLoop::createRenderContext(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGContext * QSGSoftwareRenderLoop::sg
+extern "C" Q_DECL_EXPORT
+QSGContext *ritual_get_21QSGSoftwareRenderLoop2sg(
+    QSGSoftwareRenderLoop *self) {
+  return self->sg;
+}
+
+//  writes the data member QSGContext * QSGSoftwareRenderLoop::sg
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareRenderLoop2sg(
+    QSGSoftwareRenderLoop *self,
+    QSGContext *value) {
+  self->sg = value;
+}
+
+//  reads the data member QSGRenderContext * QSGSoftwareRenderLoop::rc
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_21QSGSoftwareRenderLoop2rc(
+    QSGSoftwareRenderLoop *self) {
+  return self->rc;
+}
+
+//  writes the data member QSGRenderContext * QSGSoftwareRenderLoop::rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareRenderLoop2rc(
+    QSGSoftwareRenderLoop *self,
+    QSGRenderContext *value) {
+  self->rc = value;
+}
+
+//  reads the data member QImage QSGSoftwareRenderLoop::grabContent
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_21QSGSoftwareRenderLoop11grabContent(
+    QSGSoftwareRenderLoop *self) {
+  return &self->grabContent;
+}
+
+//  writes the data member QImage QSGSoftwareRenderLoop::grabContent
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGSoftwareRenderLoop11grabContent(
+    QSGSoftwareRenderLoop *self,
+    const QImage *value) {
+  self->grabContent = *value;
+}

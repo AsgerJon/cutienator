@@ -9,6 +9,14 @@
       "address", "address", "address"
     ],
     "ritual_ZNK5QmlIR6Signal14parameterCountEv": ["int", "address"],
-    "ritual_ZN5QmlIR6SignalD1Ev": ["nothing", "address"]
+    "ritual_ZN5QmlIR6SignalD1Ev": ["nothing", "address"],
+    "ritual_ZN5QmlIR6SignalC1Ev": ["address"],
+    "ritual_ZN5QmlIR6SignalC1ERKS0_": ["address", "address"],
+    "ritual_get_5QmlIR6Signal9nameIndex": ["int", "address"],
+    "ritual_set_5QmlIR6Signal9nameIndex": ["nothing", "address", "int"],
+    "ritual_get_5QmlIR6Signal8location": ["address", "address"],
+    "ritual_set_5QmlIR6Signal8location": ["nothing", "address", "address"],
+    "ritual_get_5QmlIR6Signal4next": ["address", "address"],
+    "ritual_set_5QmlIR6Signal4next": ["nothing", "address", "address"]
   }
 }

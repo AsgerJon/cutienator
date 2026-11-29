@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV412CompiledData15InlineComponentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData15InlineComponentC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData15InlineComponentC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV412CompiledData15InlineComponent8location": [
+      "address", "address"
+    ],
+    "ritual_set_3QV412CompiledData15InlineComponent8location": [
+      "nothing", "address", "address"
     ]
   }
 }

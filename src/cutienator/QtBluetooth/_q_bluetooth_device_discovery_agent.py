@@ -69,6 +69,9 @@ class QBluetoothDeviceDiscoveryAgent(QObject):
   - Qt's 'const QBluetoothDeviceDiscoveryAgentPrivate
     *QBluetoothDeviceDiscoveryAgent::d_func() const': gives
     'QBluetoothDeviceDiscoveryAgentPrivate', which has no cute class yet.
+  - Qt's 'reads the data member QBluetoothDeviceDiscoveryAgentPrivate *
+    QBluetoothDeviceDiscoveryAgent::d_ptr': gives
+    'QBluetoothDeviceDiscoveryAgentPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

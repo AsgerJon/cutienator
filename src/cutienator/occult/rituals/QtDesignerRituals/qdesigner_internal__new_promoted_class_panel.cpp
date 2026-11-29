@@ -310,3 +310,126 @@ void ritual_ZN18qdesigner_internal21NewPromotedClassPanel13enableButtonsEv(
     qdesigner_internal::NewPromotedClassPanel *self) {
   self->enableButtons();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderSuffix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18qdesigner_internal21NewPromotedClassPanel22m_promotedHeaderSuffix(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return new QString(self->m_promotedHeaderSuffix);
+}
+
+//  writes the data member QString
+//      qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderSuffix
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel22m_promotedHeaderSuffix(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    const QString *value) {
+  self->m_promotedHeaderSuffix = *value;
+}
+
+//  reads the data member bool
+//      qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderLowerCase
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal21NewPromotedClassPanel25m_promotedHeaderLowerCase(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return self->m_promotedHeaderLowerCase;
+}
+
+//  writes the data member bool
+//      qdesigner_internal::NewPromotedClassPanel::m_promotedHeaderLowerCase
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel25m_promotedHeaderLowerCase(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    bool value) {
+  self->m_promotedHeaderLowerCase = value;
+}
+
+//  reads the data member QComboBox *
+//      qdesigner_internal::NewPromotedClassPanel::m_baseClassCombo
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_18qdesigner_internal21NewPromotedClassPanel16m_baseClassCombo(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return self->m_baseClassCombo;
+}
+
+//  writes the data member QComboBox *
+//      qdesigner_internal::NewPromotedClassPanel::m_baseClassCombo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel16m_baseClassCombo(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    QComboBox *value) {
+  self->m_baseClassCombo = value;
+}
+
+//  reads the data member QLineEdit *
+//      qdesigner_internal::NewPromotedClassPanel::m_classNameEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_18qdesigner_internal21NewPromotedClassPanel15m_classNameEdit(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return self->m_classNameEdit;
+}
+
+//  writes the data member QLineEdit *
+//      qdesigner_internal::NewPromotedClassPanel::m_classNameEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel15m_classNameEdit(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    QLineEdit *value) {
+  self->m_classNameEdit = value;
+}
+
+//  reads the data member QLineEdit *
+//      qdesigner_internal::NewPromotedClassPanel::m_includeFileEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_18qdesigner_internal21NewPromotedClassPanel17m_includeFileEdit(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return self->m_includeFileEdit;
+}
+
+//  writes the data member QLineEdit *
+//      qdesigner_internal::NewPromotedClassPanel::m_includeFileEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel17m_includeFileEdit(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    QLineEdit *value) {
+  self->m_includeFileEdit = value;
+}
+
+//  reads the data member QCheckBox *
+//      qdesigner_internal::NewPromotedClassPanel::m_globalIncludeCheckBox
+extern "C" Q_DECL_EXPORT
+QCheckBox *ritual_get_18qdesigner_internal21NewPromotedClassPanel23m_globalIncludeCheckBox(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return self->m_globalIncludeCheckBox;
+}
+
+//  writes the data member QCheckBox *
+//      qdesigner_internal::NewPromotedClassPanel::m_globalIncludeCheckBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel23m_globalIncludeCheckBox(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    QCheckBox *value) {
+  self->m_globalIncludeCheckBox = value;
+}
+
+//  reads the data member QPushButton *
+//      qdesigner_internal::NewPromotedClassPanel::m_addButton
+extern "C" Q_DECL_EXPORT
+QPushButton *ritual_get_18qdesigner_internal21NewPromotedClassPanel11m_addButton(
+    qdesigner_internal::NewPromotedClassPanel *self) {
+  return self->m_addButton;
+}
+
+//  writes the data member QPushButton *
+//      qdesigner_internal::NewPromotedClassPanel::m_addButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal21NewPromotedClassPanel11m_addButton(
+    qdesigner_internal::NewPromotedClassPanel *self,
+    QPushButton *value) {
+  self->m_addButton = value;
+}

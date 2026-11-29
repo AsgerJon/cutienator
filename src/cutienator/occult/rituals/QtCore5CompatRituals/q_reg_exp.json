@@ -72,6 +72,8 @@
     "ritual_ZNK7QRegExp10filterListERK5QListI7QStringE": [
       "address", "address", "address"
     ],
-    "ritual_ZN7QRegExp6escapeERK7QString": ["text", "text"]
+    "ritual_ZN7QRegExp6escapeERK7QString": ["text", "text"],
+    "ritual_get_7QRegExp4priv": ["address", "address"],
+    "ritual_set_7QRegExp4priv": ["nothing", "address", "address"]
   }
 }

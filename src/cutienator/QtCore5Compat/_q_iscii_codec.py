@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,6 +39,8 @@ class QIsciiCodec(QTextCodec):
   Every function of Qt's QIsciiCodec that has a ritual and that Python can
   call so far, 2 names in all: 'name', 'mibEnum'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QIsciiCodec that Python can read are attributes, 1
+  in all: 'idx'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +99,26 @@ class QIsciiCodec(QTextCodec):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIsciiCodec, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  idx = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @idx.GET
+  def _getIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QIsciiCodec::idx'.
+    """
+    #  reads the data member int QIsciiCodec::idx
+    return self.uglySide.call('ritual_get_11QIsciiCodec3idx')
 
   def name(self) -> QByteArray:
     """
@@ -136,6 +155,17 @@ class QIsciiCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @idx.SET
+  def _setIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QIsciiCodec::idx'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('idx', value, int)
+    #  writes the data member int QIsciiCodec::idx
+    self.uglySide.call('ritual_set_11QIsciiCodec3idx', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

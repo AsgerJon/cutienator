@@ -15,13 +15,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QList
 from . import QTextCodec
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from ..QtCore import QByteArray
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSjisCodec(QTextCodec):
@@ -38,6 +46,8 @@ class QSjisCodec(QTextCodec):
   Every function of Qt's QSjisCodec that has a ritual and that Python can
   call so far, 6 names in all: '_name', '_aliases', '_mibEnum', 'name',
   'aliases', 'mibEnum'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QSjisCodec that Python can read are attributes, 1
+  in all: 'conv'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -131,12 +141,28 @@ class QSjisCodec(QTextCodec):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSjisCodec, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  conv = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @conv.GET
+  def _getConv(self) -> Optional[QJpUnicodeConv]:
+    """
+    Reads Qt's data member 'const QJpUnicodeConv * QSjisCodec::conv'.
+    """
+    #  reads the data member const QJpUnicodeConv * QSjisCodec::conv
+    address = self.uglySide.call('ritual_get_10QSjisCodec4conv')
+    from . import QJpUnicodeConv
+    return QJpUnicodeConv._cuteAt(address)
 
   def name(self) -> QByteArray:
     """
@@ -190,6 +216,20 @@ class QSjisCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @conv.SET
+  def _setConv(self, value: QJpUnicodeConv) -> None:
+    """
+    Writes Qt's data member 'const QJpUnicodeConv * QSjisCodec::conv'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QJpUnicodeConv
+    if not isinstance(value, (QJpUnicodeConv, NoneType)):
+      raise TypeException('conv', value, QJpUnicodeConv, NoneType)
+    #  writes the data member const QJpUnicodeConv * QSjisCodec::conv
+    self.uglySide.call(
+        'ritual_set_10QSjisCodec4conv', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

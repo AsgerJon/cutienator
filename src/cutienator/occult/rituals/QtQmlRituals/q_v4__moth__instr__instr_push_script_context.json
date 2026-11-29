@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr23instr_PushScriptContextD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr23instr_PushScriptContextC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr23instr_PushScriptContext5index": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr23instr_PushScriptContext5index": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -11,9 +11,13 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from . import QtProtobufPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,8 +41,8 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtProtobufPrivate::QProtobufPropertyOrdering that
   has a ritual and that Python can call so far, 7 names in all:
   'fieldNumber', 'propertyIndex', 'fieldFlags', 'indexOfFieldNumber',
-  'fieldCount', 'char_data', 'uint_dataForIndex'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'fieldCount', 'char_data', 'uint_dataForIndex'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,11 +63,15 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     ~QProtobufPropertyOrdering()': the destructor: Python removes its C++
     QtProtobufPrivate::QProtobufPropertyOrdering by it, and has no other use
     for it.
+  - Qt's 'reads the data member const struct Data *
+    QtProtobufPrivate::QProtobufPropertyOrdering::data': gives 'struct
+    QtProtobufPrivate::QProtobufPropertyOrdering::Data', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
 
-  1 of the 13 functions Qt declares: 1 takes or gives a type that cannot be
+  1 of the 15 functions Qt declares: 1 takes or gives a type that cannot be
   passed yet.
 
   What to expect
@@ -103,8 +111,11 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QtProtobufPrivate::QProtobufPropertyOrdering::Data
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QtProtobufPrivate::QProtobufPropertyOrdering::Data that
+    Python can read are attributes, 6 in all: 'version', 'numFields',
+    'fieldNumberOffset', 'propertyIndexOffset', 'flagsOffset',
+    'fullPackageNameSize'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -154,6 +165,19 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QtProtobufPrivate::QProtobufPropertyOrdering::Data, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    version = Field()
+    numFields = Field()
+    fieldNumberOffset = Field()
+    propertyIndexOffset = Field()
+    flagsOffset = Field()
+    fullPackageNameSize = Field()
 
     #  Virtual Variables
 
@@ -161,9 +185,195 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @version.GET
+    def _getVersion(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::version'.
+      """
+      #  reads the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::version
+      return self.uglySide.call(
+          'ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data7v'
+          'ersion',
+      )
+
+    @numFields.GET
+    def _getNumFields(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::numFields'.
+      """
+      #  reads the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::numFields
+      return self.uglySide.call(
+          'ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data9n'
+          'umFields',
+      )
+
+    @fieldNumberOffset.GET
+    def _getFieldNumberOffset(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::fieldNumberOffset'.
+      """
+      #  reads the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::
+      #      fieldNumberOffset
+      return self.uglySide.call(
+          'ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data17'
+          'fieldNumberOffset',
+      )
+
+    @propertyIndexOffset.GET
+    def _getPropertyIndexOffset(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::propertyIndexOffset'.
+      """
+      #  reads the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::
+      #      propertyIndexOffset
+      return self.uglySide.call(
+          'ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19'
+          'propertyIndexOffset',
+      )
+
+    @flagsOffset.GET
+    def _getFlagsOffset(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::flagsOffset'.
+      """
+      #  reads the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::flagsOffset
+      return self.uglySide.call(
+          'ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data11'
+          'flagsOffset',
+      )
+
+    @fullPackageNameSize.GET
+    def _getFullPackageNameSize(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::fullPackageNameSize'.
+      """
+      #  reads the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::
+      #      fullPackageNameSize
+      return self.uglySide.call(
+          'ritual_get_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19'
+          'fullPackageNameSize',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @version.SET
+    def _setVersion(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::version'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('version', value, int)
+      #  writes the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::version
+      self.uglySide.call(
+          'ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data7v'
+          'ersion',
+          value,
+      )
+
+    @numFields.SET
+    def _setNumFields(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::numFields'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('numFields', value, int)
+      #  writes the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::numFields
+      self.uglySide.call(
+          'ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data9n'
+          'umFields',
+          value,
+      )
+
+    @fieldNumberOffset.SET
+    def _setFieldNumberOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::fieldNumberOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('fieldNumberOffset', value, int)
+      #  writes the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::
+      #      fieldNumberOffset
+      self.uglySide.call(
+          'ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data17'
+          'fieldNumberOffset',
+          value,
+      )
+
+    @propertyIndexOffset.SET
+    def _setPropertyIndexOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::propertyIndexOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('propertyIndexOffset', value, int)
+      #  writes the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::
+      #      propertyIndexOffset
+      self.uglySide.call(
+          'ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19'
+          'propertyIndexOffset',
+          value,
+      )
+
+    @flagsOffset.SET
+    def _setFlagsOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::flagsOffset'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('flagsOffset', value, int)
+      #  writes the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::flagsOffset
+      self.uglySide.call(
+          'ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data11'
+          'flagsOffset',
+          value,
+      )
+
+    @fullPackageNameSize.SET
+    def _setFullPackageNameSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data::fullPackageNameSize'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('fullPackageNameSize', value, int)
+      #  writes the data member uint
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data::
+      #      fullPackageNameSize
+      self.uglySide.call(
+          'ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19'
+          'fullPackageNameSize',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,9 +383,67 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Data:
+      """
+      Gives a new QtProtobufPrivate::QProtobufPropertyOrdering::Data made by
+      Qt's copy constructor: a C++
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QProtobufPropertyOrdering.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QtProtobufPrivate::QProtobufPropertyOrdering::Data whole."""
+      return QProtobufPropertyOrdering.Data(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QtProtobufPrivate::QProtobufPropertyOrdering::Data::Data()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufpropertyordering-data.html
+      """
+      #  QtProtobufPrivate::QProtobufPropertyOrdering::Data::Data()
+      self._noteCreation(
+          QProtobufPropertyOrdering.Data, lambda: Rituals.call(
+              'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4Data'
+              'C1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QProtobufPropertyOrdering.Data) -> None:
+      """
+      Notes what was given, for Qt's
+      'QtProtobufPrivate::QProtobufPropertyOrdering::Data::Data(const
+      QtProtobufPrivate::QProtobufPropertyOrdering::Data &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufpropertyordering-data.html
+
+      Parameters
+      ----------
+
+      other : QProtobufPropertyOrdering.Data
+        Passed on as a value: Qt reads the C++
+        QtProtobufPrivate::QProtobufPropertyOrdering::Data, which stays
+        Python's own.
+      """
+      #  QtProtobufPrivate::QProtobufPropertyOrdering::Data::Data(const
+      #      QtProtobufPrivate::QProtobufPropertyOrdering::Data &other)
+      self._noteCreation(
+          QProtobufPropertyOrdering.Data, lambda: Rituals.call(
+              'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering4Data'
+              'C1ERKS1_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,9 +675,63 @@ class QProtobufPropertyOrdering(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QProtobufPropertyOrdering:
+    """
+    Gives a new QtProtobufPrivate::QProtobufPropertyOrdering made by Qt's
+    copy constructor: a C++ QtProtobufPrivate::QProtobufPropertyOrdering of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QProtobufPropertyOrdering(self)
+
+  def __deepcopy__(self, memo: dict) -> QProtobufPropertyOrdering:
+    """As '__copy__': C++ copies a QtProtobufPrivate::QProtobufPropertyOrdering whole."""
+    return QProtobufPropertyOrdering(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtProtobufPrivate::QProtobufPropertyOrdering::QProtobufPropertyOrdering(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufpropertyordering.html
+    """
+    #  QtProtobufPrivate::QProtobufPropertyOrdering::
+    #      QProtobufPropertyOrdering()
+    self._noteCreation(QProtobufPropertyOrdering, lambda: Rituals.call(
+        'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QProtobufPropertyOrdering) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtProtobufPrivate::QProtobufPropertyOrdering::QProtobufPropertyOrdering(
+    const QtProtobufPrivate::QProtobufPropertyOrdering &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprotobufprivate-qprotobufpropertyordering.html
+
+    Parameters
+    ----------
+
+    other : QProtobufPropertyOrdering
+      Passed on as a value: Qt reads the C++
+      QtProtobufPrivate::QProtobufPropertyOrdering, which stays Python's own.
+    """
+    #  QtProtobufPrivate::QProtobufPropertyOrdering::
+    #      QProtobufPropertyOrdering(const
+    #      QtProtobufPrivate::QProtobufPropertyOrdering &other)
+    self._noteCreation(QProtobufPropertyOrdering, lambda: Rituals.call(
+        'ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrderingC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

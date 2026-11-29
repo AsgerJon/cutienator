@@ -390,3 +390,52 @@ void ritual_ZN28QQuick3DXrSimpleHapticEffect16frequencyChangedEv(
   static_cast<QObject *>(self)->qt_metacall(
       QMetaObject::InvokeMetaMethod, index, arguments);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DXrSimpleHapticEffect::m_amplitude
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DXrSimpleHapticEffect11m_amplitude(
+    QQuick3DXrSimpleHapticEffect *self) {
+  return self->m_amplitude;
+}
+
+//  writes the data member float QQuick3DXrSimpleHapticEffect::m_amplitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DXrSimpleHapticEffect11m_amplitude(
+    QQuick3DXrSimpleHapticEffect *self,
+    float value) {
+  self->m_amplitude = value;
+}
+
+//  reads the data member float QQuick3DXrSimpleHapticEffect::m_duration
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DXrSimpleHapticEffect10m_duration(
+    QQuick3DXrSimpleHapticEffect *self) {
+  return self->m_duration;
+}
+
+//  writes the data member float QQuick3DXrSimpleHapticEffect::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DXrSimpleHapticEffect10m_duration(
+    QQuick3DXrSimpleHapticEffect *self,
+    float value) {
+  self->m_duration = value;
+}
+
+//  reads the data member float QQuick3DXrSimpleHapticEffect::m_frequency
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QQuick3DXrSimpleHapticEffect11m_frequency(
+    QQuick3DXrSimpleHapticEffect *self) {
+  return self->m_frequency;
+}
+
+//  writes the data member float QQuick3DXrSimpleHapticEffect::m_frequency
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DXrSimpleHapticEffect11m_frequency(
+    QQuick3DXrSimpleHapticEffect *self,
+    float value) {
+  self->m_frequency = value;
+}

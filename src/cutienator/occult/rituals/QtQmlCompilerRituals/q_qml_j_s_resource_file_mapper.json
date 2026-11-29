@@ -40,6 +40,13 @@
     "ritual_ZN24QQmlJSResourceFileMapperD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlJSResourceFileMapper__QList_QQmlJSResourceFileMapper_Entry": [
       "nothing", "address"
+    ],
+    "ritual_ZN24QQmlJSResourceFileMapperC1ERKS_": ["address", "address"],
+    "ritual_get_24QQmlJSResourceFileMapper23qrcPathToFileSystemPath": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlJSResourceFileMapper23qrcPathToFileSystemPath": [
+      "nothing", "address", "address"
     ]
   }
 }

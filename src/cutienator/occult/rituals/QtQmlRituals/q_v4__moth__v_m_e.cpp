@@ -12,3 +12,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV44Moth3VMED1Ev(QV4::Moth::VME *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::VME::VME()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::VME *ritual_ZN3QV44Moth3VMEC1Ev() {
+  return new QV4::Moth::VME();
+}
+
+//  QV4::Moth::VME::VME(const QV4::Moth::VME &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::VME *ritual_ZN3QV44Moth3VMEC1ERKS1_(const QV4::Moth::VME *other) {
+  return new QV4::Moth::VME(*other);
+}

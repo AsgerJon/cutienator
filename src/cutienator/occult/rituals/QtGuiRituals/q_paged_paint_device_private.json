@@ -27,6 +27,24 @@
     ],
     "ritual_take_QPagedPaintDevicePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QPagedPaintDevicePrivate10pageRanges": [
+      "address", "address"
+    ],
+    "ritual_set_24QPagedPaintDevicePrivate10pageRanges": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QPagedPaintDevicePrivate18pageOrderAscending": [
+      "bool", "address"
+    ],
+    "ritual_set_24QPagedPaintDevicePrivate18pageOrderAscending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QPagedPaintDevicePrivate18printSelectionOnly": [
+      "bool", "address"
+    ],
+    "ritual_set_24QPagedPaintDevicePrivate18printSelectionOnly": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from ..QtQml import QV4
 from . import QQmlJSCompilePass
 
@@ -53,7 +56,9 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   'generate_SetLookup', 'generate_CallProperty',
   'generate_CallPropertyLookup', 'endInstruction', 'checkResettable'. None
   can be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQmlJSShadowCheck that Python can
+  read are attributes, 2 in all: 'm_baseTypes', 'm_state'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,6 +121,13 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSShadowCheck, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_baseTypes = Field()
+  m_state = Field()
 
   #  Virtual Variables
 
@@ -123,9 +135,69 @@ class QQmlJSShadowCheck(QQmlJSCompilePass):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_baseTypes.GET
+  def _getM_baseTypes(self) -> QList[QQmlJSRegisterContent]:
+    """
+    Reads Qt's data member 'QList<QQmlJSRegisterContent>
+    QQmlJSShadowCheck::m_baseTypes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlJSShadowCheck. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlJSRegisterContent>
+    #      QQmlJSShadowCheck::m_baseTypes
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSShadowCheck11m_baseTypes',
+    )
+    from . import QQmlJSRegisterContent
+    return QList[QQmlJSRegisterContent]._cuteInside(address, self)
+
+  @m_state.GET
+  def _getM_state(self) -> QQmlJSCompilePass.State:
+    """
+    Reads Qt's data member 'QQmlJSCompilePass::State
+    QQmlJSShadowCheck::m_state' in place: what it gives stands for the member
+    itself, and a change made through it changes this QQmlJSShadowCheck. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member State QQmlJSShadowCheck::m_state
+    address = self.uglySide.call('ritual_get_17QQmlJSShadowCheck7m_state')
+    return QQmlJSCompilePass.State._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_baseTypes.SET
+  def _setM_baseTypes(self, value: QList[QQmlJSRegisterContent]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlJSRegisterContent>
+    QQmlJSShadowCheck::m_baseTypes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlJSRegisterContent
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSRegisterContent](value)
+    if not isinstance(value, QList[QQmlJSRegisterContent]):
+      raise TypeException('m_baseTypes', value, QList[QQmlJSRegisterContent])
+    #  writes the data member QList<QQmlJSRegisterContent>
+    #      QQmlJSShadowCheck::m_baseTypes
+    self.uglySide.call(
+        'ritual_set_17QQmlJSShadowCheck11m_baseTypes', self._valueOf(value),
+    )
+
+  @m_state.SET
+  def _setM_state(self, value: QQmlJSCompilePass.State) -> None:
+    """
+    Writes Qt's data member 'QQmlJSCompilePass::State
+    QQmlJSShadowCheck::m_state'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJSCompilePass.State):
+      raise TypeException('m_state', value, QQmlJSCompilePass.State)
+    #  writes the data member State QQmlJSShadowCheck::m_state
+    self.uglySide.call(
+        'ritual_set_17QQmlJSShadowCheck7m_state', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

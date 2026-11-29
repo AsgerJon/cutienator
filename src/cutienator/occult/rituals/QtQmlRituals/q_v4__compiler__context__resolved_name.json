@@ -10,6 +10,62 @@
     ],
     "ritual_ZN3QV48Compiler7Context12ResolvedNameD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV48Compiler7Context12ResolvedNameC1Ev": ["address"],
+    "ritual_ZN3QV48Compiler7Context12ResolvedNameC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName4type": ["int", "address"],
+    "ritual_set_3QV48Compiler7Context12ResolvedName4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName10memberType": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName10memberType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName11isArgOrEval": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName11isArgOrEval": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName7isConst": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName7isConst": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName16requiresTDZCheck": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName16requiresTDZCheck": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName10isInjected": [
+      "bool", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName10isInjected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName5scope": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName5scope": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName5index": [
+      "int", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName5index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV48Compiler7Context12ResolvedName19declarationLocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV48Compiler7Context12ResolvedName19declarationLocation": [
+      "nothing", "address", "address"
     ]
   }
 }

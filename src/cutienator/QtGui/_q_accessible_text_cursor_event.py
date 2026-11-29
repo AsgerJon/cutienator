@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,6 +49,8 @@ class QAccessibleTextCursorEvent(QAccessibleEvent):
   Every function of Qt's QAccessibleTextCursorEvent that has a ritual and
   that Python can call so far, 2 names in all: 'setCursorPosition',
   'cursorPosition'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QAccessibleTextCursorEvent that Python can read
+  are attributes, 1 in all: 'm_cursorPosition'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +93,29 @@ class QAccessibleTextCursorEvent(QAccessibleEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAccessibleTextCursorEvent, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cursorPosition = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursorPosition.GET
+  def _getM_cursorPosition(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QAccessibleTextCursorEvent::m_cursorPosition'.
+    """
+    #  reads the data member int QAccessibleTextCursorEvent::m_cursorPosition
+    return self.uglySide.call(
+        'ritual_get_26QAccessibleTextCursorEvent16m_cursorPosition',
+    )
 
   def cursorPosition(self) -> int:
     """
@@ -111,6 +132,21 @@ class QAccessibleTextCursorEvent(QAccessibleEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cursorPosition.SET
+  def _setM_cursorPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QAccessibleTextCursorEvent::m_cursorPosition'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_cursorPosition', value, int)
+    #  writes the data member int
+    #      QAccessibleTextCursorEvent::m_cursorPosition
+    self.uglySide.call(
+        'ritual_set_26QAccessibleTextCursorEvent16m_cursorPosition', value,
+    )
 
   @overload(int)
   def setCursorPosition(self, position: int) -> None:

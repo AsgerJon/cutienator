@@ -5,6 +5,16 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QVkBuffer10UsageStateD1Ev": ["nothing", "address"]
+    "ritual_ZN9QVkBuffer10UsageStateD1Ev": ["nothing", "address"],
+    "ritual_ZN9QVkBuffer10UsageStateC1Ev": ["address"],
+    "ritual_ZN9QVkBuffer10UsageStateC1ERKS0_": ["address", "address"],
+    "ritual_get_9QVkBuffer10UsageState6access": ["unsigned int", "address"],
+    "ritual_set_9QVkBuffer10UsageState6access": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QVkBuffer10UsageState5stage": ["unsigned int", "address"],
+    "ritual_set_9QVkBuffer10UsageState5stage": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

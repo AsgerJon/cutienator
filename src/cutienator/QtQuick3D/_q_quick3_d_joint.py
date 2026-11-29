@@ -15,15 +15,17 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QMetaObject
 from . import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
   from ..QtQuick3DRuntimeRender import QSSGRenderGraphObject
   from . import QQuick3DSkeleton
 else:
@@ -53,7 +55,9 @@ class QQuick3DJoint(QQuick3DNode):
   call so far, 10 names in all: 'metaObject', 'tr', 'index', 'skeletonRoot',
   'setIndex', 'setSkeletonRoot', 'indexChanged', 'skeletonRootChanged',
   'updateSpatialNode', 'markAllDirty'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuick3DJoint that Python can read
+  are attributes, 5 in all: 'm_indexDirty', 'm_skeletonRootDirty', 'm_index',
+  'm_skeletonRoot', 'm_skeletonConnection'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -151,12 +155,76 @@ class QQuick3DJoint(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DJoint, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_indexDirty = Field()
+  m_skeletonRootDirty = Field()
+  m_index = Field()
+  m_skeletonRoot = Field()
+  m_skeletonConnection = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_indexDirty.GET
+  def _getM_indexDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DJoint::m_indexDirty'.
+    """
+    #  reads the data member bool QQuick3DJoint::m_indexDirty
+    return self.uglySide.call('ritual_get_13QQuick3DJoint12m_indexDirty')
+
+  @m_skeletonRootDirty.GET
+  def _getM_skeletonRootDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DJoint::m_skeletonRootDirty'.
+    """
+    #  reads the data member bool QQuick3DJoint::m_skeletonRootDirty
+    return self.uglySide.call(
+        'ritual_get_13QQuick3DJoint19m_skeletonRootDirty',
+    )
+
+  @m_index.GET
+  def _getM_index(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DJoint::m_index'.
+    """
+    #  reads the data member int QQuick3DJoint::m_index
+    return self.uglySide.call('ritual_get_13QQuick3DJoint7m_index')
+
+  @m_skeletonRoot.GET
+  def _getM_skeletonRoot(self) -> Optional[QQuick3DSkeleton]:
+    """
+    Reads Qt's data member 'QQuick3DSkeleton *
+    QQuick3DJoint::m_skeletonRoot'.
+    """
+    #  reads the data member QQuick3DSkeleton * QQuick3DJoint::m_skeletonRoot
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DJoint14m_skeletonRoot',
+    )
+    from . import QQuick3DSkeleton
+    return QQuick3DSkeleton._cuteAt(address)
+
+  @m_skeletonConnection.GET
+  def _getM_skeletonConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DJoint::m_skeletonConnection' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuick3DJoint. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DJoint::m_skeletonConnection
+    address = self.uglySide.call(
+        'ritual_get_13QQuick3DJoint20m_skeletonConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -173,7 +241,6 @@ class QQuick3DJoint(QQuick3DNode):
     """
     #  const QMetaObject *QQuick3DJoint::metaObject() const
     address = self.uglySide.call('ritual_ZNK13QQuick3DJoint10metaObjectEv')
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def index(self) -> int:
@@ -206,6 +273,75 @@ class QQuick3DJoint(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_indexDirty.SET
+  def _setM_indexDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DJoint::m_indexDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_indexDirty', value, bool)
+    #  writes the data member bool QQuick3DJoint::m_indexDirty
+    self.uglySide.call('ritual_set_13QQuick3DJoint12m_indexDirty', value)
+
+  @m_skeletonRootDirty.SET
+  def _setM_skeletonRootDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DJoint::m_skeletonRootDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_skeletonRootDirty', value, bool)
+    #  writes the data member bool QQuick3DJoint::m_skeletonRootDirty
+    self.uglySide.call(
+        'ritual_set_13QQuick3DJoint19m_skeletonRootDirty', value,
+    )
+
+  @m_index.SET
+  def _setM_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DJoint::m_index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_index', value, int)
+    #  writes the data member int QQuick3DJoint::m_index
+    self.uglySide.call('ritual_set_13QQuick3DJoint7m_index', value)
+
+  @m_skeletonRoot.SET
+  def _setM_skeletonRoot(self, value: QQuick3DSkeleton) -> None:
+    """
+    Writes Qt's data member 'QQuick3DSkeleton *
+    QQuick3DJoint::m_skeletonRoot'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuick3DSkeleton
+    if not isinstance(value, (QQuick3DSkeleton, NoneType)):
+      raise TypeException(
+          'm_skeletonRoot', value, QQuick3DSkeleton, NoneType)
+    #  writes the data member QQuick3DSkeleton *
+    #      QQuick3DJoint::m_skeletonRoot
+    self.uglySide.call(
+        'ritual_set_13QQuick3DJoint14m_skeletonRoot', self._addressOf(value),
+    )
+
+  @m_skeletonConnection.SET
+  def _setM_skeletonConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DJoint::m_skeletonConnection'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_skeletonConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DJoint::m_skeletonConnection
+    self.uglySide.call(
+        'ritual_set_13QQuick3DJoint20m_skeletonConnection',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setIndex(self, index: int) -> None:

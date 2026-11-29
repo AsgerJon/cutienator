@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +54,9 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's ObjectInCreationGCAnchorList that has a ritual and
   that Python can call so far, 2 names in all: 'trackObject', 'canTrack'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 3 ways; see '__init__'. The data members of
+  Qt's ObjectInCreationGCAnchorList that Python can read are attributes, 1 in
+  all: 'allocationScope'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +108,31 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ObjectInCreationGCAnchorList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  allocationScope = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @allocationScope.GET
+  def _getAllocationScope(self) -> Optional[QV4.Scope]:
+    """
+    Reads Qt's data member 'const QV4::Scope *
+    ObjectInCreationGCAnchorList::allocationScope'.
+    """
+    #  reads the data member const QV4::Scope *
+    #      ObjectInCreationGCAnchorList::allocationScope
+    address = self.uglySide.call(
+        'ritual_get_28ObjectInCreationGCAnchorList15allocationScope',
+    )
+    return QV4.Scope._cuteAt(address)
 
   def canTrack(self) -> bool:
     """
@@ -126,6 +150,22 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @allocationScope.SET
+  def _setAllocationScope(self, value: QV4.Scope) -> None:
+    """
+    Writes Qt's data member 'const QV4::Scope *
+    ObjectInCreationGCAnchorList::allocationScope'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Scope, NoneType)):
+      raise TypeException('allocationScope', value, QV4.Scope, NoneType)
+    #  writes the data member const QV4::Scope *
+    #      ObjectInCreationGCAnchorList::allocationScope
+    self.uglySide.call(
+        'ritual_set_28ObjectInCreationGCAnchorList15allocationScope',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -133,6 +173,18 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ObjectInCreationGCAnchorList:
+    """
+    Gives a new ObjectInCreationGCAnchorList made by Qt's copy constructor: a
+    C++ ObjectInCreationGCAnchorList of its own, which Python owns, holding
+    what this one holds.
+    """
+    return ObjectInCreationGCAnchorList(self)
+
+  def __deepcopy__(self, memo: dict) -> ObjectInCreationGCAnchorList:
+    """As '__copy__': C++ copies a ObjectInCreationGCAnchorList whole."""
+    return ObjectInCreationGCAnchorList(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +227,30 @@ class ObjectInCreationGCAnchorList(CuteMixin, metaclass=MetaCute):
     self._noteCreation(ObjectInCreationGCAnchorList, lambda: Rituals.call(
         'ritual_ZN28ObjectInCreationGCAnchorListC1ERKN3QV45ScopeE',
         self._addressOf(scope),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ObjectInCreationGCAnchorList) -> None:
+    """
+    Notes what was given, for Qt's
+    'ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList(const
+    ObjectInCreationGCAnchorList &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/objectincreationgcanchorlist.html
+
+    Parameters
+    ----------
+
+    other : ObjectInCreationGCAnchorList
+      Passed on as a value: Qt reads the C++ ObjectInCreationGCAnchorList,
+      which stays Python's own.
+    """
+    #  ObjectInCreationGCAnchorList::ObjectInCreationGCAnchorList(const
+    #      ObjectInCreationGCAnchorList &other)
+    self._noteCreation(ObjectInCreationGCAnchorList, lambda: Rituals.call(
+        'ritual_ZN28ObjectInCreationGCAnchorListC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

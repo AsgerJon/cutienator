@@ -539,3 +539,94 @@ void ritual_own_ZN17QColorAxisPrivate8setRangeERK8QVariantS2_(
       *min,
       *max);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qbrush.h>
+
+//  reads the data member qreal QColorAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QColorAxisPrivate5m_min(QColorAxisPrivate *self) {
+  return self->m_min;
+}
+
+//  writes the data member qreal QColorAxisPrivate::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QColorAxisPrivate5m_min(
+    QColorAxisPrivate *self,
+    qreal value) {
+  self->m_min = value;
+}
+
+//  reads the data member qreal QColorAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QColorAxisPrivate5m_max(QColorAxisPrivate *self) {
+  return self->m_max;
+}
+
+//  writes the data member qreal QColorAxisPrivate::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QColorAxisPrivate5m_max(
+    QColorAxisPrivate *self,
+    qreal value) {
+  self->m_max = value;
+}
+
+//  reads the data member int QColorAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QColorAxisPrivate11m_tickCount(QColorAxisPrivate *self) {
+  return self->m_tickCount;
+}
+
+//  writes the data member int QColorAxisPrivate::m_tickCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QColorAxisPrivate11m_tickCount(
+    QColorAxisPrivate *self,
+    int value) {
+  self->m_tickCount = value;
+}
+
+//  reads the data member qreal QColorAxisPrivate::m_size
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QColorAxisPrivate6m_size(QColorAxisPrivate *self) {
+  return self->m_size;
+}
+
+//  writes the data member qreal QColorAxisPrivate::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QColorAxisPrivate6m_size(
+    QColorAxisPrivate *self,
+    qreal value) {
+  self->m_size = value;
+}
+
+//  reads the data member bool QColorAxisPrivate::m_autoRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QColorAxisPrivate11m_autoRange(QColorAxisPrivate *self) {
+  return self->m_autoRange;
+}
+
+//  writes the data member bool QColorAxisPrivate::m_autoRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QColorAxisPrivate11m_autoRange(
+    QColorAxisPrivate *self,
+    bool value) {
+  self->m_autoRange = value;
+}
+
+//  reads the data member QLinearGradient QColorAxisPrivate::m_gradient
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_get_17QColorAxisPrivate10m_gradient(
+    QColorAxisPrivate *self) {
+  return &self->m_gradient;
+}
+
+//  writes the data member QLinearGradient QColorAxisPrivate::m_gradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QColorAxisPrivate10m_gradient(
+    QColorAxisPrivate *self,
+    const QLinearGradient *value) {
+  self->m_gradient = *value;
+}

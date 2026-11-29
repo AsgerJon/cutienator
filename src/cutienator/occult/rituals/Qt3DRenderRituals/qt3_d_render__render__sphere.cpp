@@ -105,3 +105,60 @@ float ritual_own_ZNK10Qt3DRender6Render6Sphere6radiusEv(
     const Qt3DRender::Render::Sphere *self) {
   return self->Qt3DRender::Render::Sphere::radius();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DRender::Render::Sphere::Sphere(const Qt3DRender::Render::Sphere
+//      &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::Sphere *ritual_ZN10Qt3DRender6Render6SphereC1ERKS1_(
+    const Qt3DRender::Render::Sphere *other) {
+  return new Qt3DRender::Render::Sphere(*other);
+}
+
+//  reads the data member Vector3D Qt3DRender::Render::Sphere::m_center
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render6Sphere8m_center(
+    Qt3DRender::Render::Sphere *self) {
+  return &self->m_center;
+}
+
+//  writes the data member Vector3D Qt3DRender::Render::Sphere::m_center
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Sphere8m_center(
+    Qt3DRender::Render::Sphere *self,
+    const QVector3D *value) {
+  self->m_center = *value;
+}
+
+//  reads the data member float Qt3DRender::Render::Sphere::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_10Qt3DRender6Render6Sphere8m_radius(
+    Qt3DRender::Render::Sphere *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float Qt3DRender::Render::Sphere::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Sphere8m_radius(
+    Qt3DRender::Render::Sphere *self,
+    float value) {
+  self->m_radius = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId Qt3DRender::Render::Sphere::m_id
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render6Sphere4m_id(
+    Qt3DRender::Render::Sphere *self) {
+  return &self->m_id;
+}
+
+//  writes the data member Qt3DCore::QNodeId Qt3DRender::Render::Sphere::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render6Sphere4m_id(
+    Qt3DRender::Render::Sphere *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_id = *value;
+}

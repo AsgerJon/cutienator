@@ -265,6 +265,18 @@ class QGrpcCallOptions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QGrpcCallOptions:
+    """
+    Gives a new QGrpcCallOptions made by Qt's copy constructor: a C++
+    QGrpcCallOptions of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QGrpcCallOptions(self)
+
+  def __deepcopy__(self, memo: dict) -> QGrpcCallOptions:
+    """As '__copy__': C++ copies a QGrpcCallOptions whole."""
+    return QGrpcCallOptions(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QGrpcCallOptions) -> bool:
     """

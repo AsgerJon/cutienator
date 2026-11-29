@@ -1544,3 +1544,162 @@ void ritual_drop_QDeclarativeSearchResultModel__QQmlListProperty_QDeclarativeCat
     QQmlListProperty<QDeclarativeCategory> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativecategory_p.h>
+#include <QtLocation/6.12.0/QtLocation/private/qdeclarativeplace_p.h>
+#include <QtLocation/qplaceicon.h>
+
+//  reads the data member QList<QDeclarativeCategory *>
+//      QDeclarativeSearchResultModel::m_categories
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeCategory *> *ritual_get_29QDeclarativeSearchResultModel12m_categories(
+    QDeclarativeSearchResultModel *self) {
+  return &self->m_categories;
+}
+
+//  writes the data member QList<QDeclarativeCategory *>
+//      QDeclarativeSearchResultModel::m_categories
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel12m_categories(
+    QDeclarativeSearchResultModel *self,
+    const QList<QDeclarativeCategory *> *value) {
+  self->m_categories = *value;
+}
+
+//  reads the data member QLocation::VisibilityScope
+//      QDeclarativeSearchResultModel::m_visibilityScope
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QDeclarativeSearchResultModel17m_visibilityScope(
+    QDeclarativeSearchResultModel *self) {
+  return static_cast<int>(self->m_visibilityScope.toInt());
+}
+
+//  writes the data member QLocation::VisibilityScope
+//      QDeclarativeSearchResultModel::m_visibilityScope
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel17m_visibilityScope(
+    QDeclarativeSearchResultModel *self,
+    int value) {
+  self->m_visibilityScope = QFlags<QLocation::Visibility>::fromInt(value);
+}
+
+//  reads the data member QList<QPlaceSearchResult>
+//      QDeclarativeSearchResultModel::m_results
+extern "C" Q_DECL_EXPORT
+QList<QPlaceSearchResult> *ritual_get_29QDeclarativeSearchResultModel9m_results(
+    QDeclarativeSearchResultModel *self) {
+  return &self->m_results;
+}
+
+//  writes the data member QList<QPlaceSearchResult>
+//      QDeclarativeSearchResultModel::m_results
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel9m_results(
+    QDeclarativeSearchResultModel *self,
+    const QList<QPlaceSearchResult> *value) {
+  self->m_results = *value;
+}
+
+//  reads the data member QList<QPlaceSearchResult>
+//      QDeclarativeSearchResultModel::m_resultsBuffer
+extern "C" Q_DECL_EXPORT
+QList<QPlaceSearchResult> *ritual_get_29QDeclarativeSearchResultModel15m_resultsBuffer(
+    QDeclarativeSearchResultModel *self) {
+  return &self->m_resultsBuffer;
+}
+
+//  writes the data member QList<QPlaceSearchResult>
+//      QDeclarativeSearchResultModel::m_resultsBuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel15m_resultsBuffer(
+    QDeclarativeSearchResultModel *self,
+    const QList<QPlaceSearchResult> *value) {
+  self->m_resultsBuffer = *value;
+}
+
+//  reads the data member QList<QDeclarativePlace *>
+//      QDeclarativeSearchResultModel::m_places
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativePlace *> *ritual_get_29QDeclarativeSearchResultModel8m_places(
+    QDeclarativeSearchResultModel *self) {
+  return &self->m_places;
+}
+
+//  writes the data member QList<QDeclarativePlace *>
+//      QDeclarativeSearchResultModel::m_places
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel8m_places(
+    QDeclarativeSearchResultModel *self,
+    const QList<QDeclarativePlace *> *value) {
+  self->m_places = *value;
+}
+
+//  reads the data member QList<QPlaceIcon>
+//      QDeclarativeSearchResultModel::m_icons
+extern "C" Q_DECL_EXPORT
+QList<QPlaceIcon> *ritual_get_29QDeclarativeSearchResultModel7m_icons(
+    QDeclarativeSearchResultModel *self) {
+  return &self->m_icons;
+}
+
+//  writes the data member QList<QPlaceIcon>
+//      QDeclarativeSearchResultModel::m_icons
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel7m_icons(
+    QDeclarativeSearchResultModel *self,
+    const QList<QPlaceIcon> *value) {
+  self->m_icons = *value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeSearchResultModel::m_favoritesPlugin
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_29QDeclarativeSearchResultModel17m_favoritesPlugin(
+    QDeclarativeSearchResultModel *self) {
+  return self->m_favoritesPlugin;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeSearchResultModel::m_favoritesPlugin
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel17m_favoritesPlugin(
+    QDeclarativeSearchResultModel *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->m_favoritesPlugin = value;
+}
+
+//  reads the data member QVariantMap
+//      QDeclarativeSearchResultModel::m_matchParameters
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_29QDeclarativeSearchResultModel17m_matchParameters(
+    QDeclarativeSearchResultModel *self) {
+  return &self->m_matchParameters;
+}
+
+//  writes the data member QVariantMap
+//      QDeclarativeSearchResultModel::m_matchParameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel17m_matchParameters(
+    QDeclarativeSearchResultModel *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_matchParameters = *value;
+}
+
+//  reads the data member bool QDeclarativeSearchResultModel::m_incremental
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QDeclarativeSearchResultModel13m_incremental(
+    QDeclarativeSearchResultModel *self) {
+  return self->m_incremental;
+}
+
+//  writes the data member bool QDeclarativeSearchResultModel::m_incremental
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QDeclarativeSearchResultModel13m_incremental(
+    QDeclarativeSearchResultModel *self,
+    bool value) {
+  self->m_incremental = value;
+}

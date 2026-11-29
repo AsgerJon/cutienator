@@ -26,3 +26,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QAnimationGroupForeignD1Ev(QAnimationGroupForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAnimationGroupForeign::QAnimationGroupForeign()
+extern "C" Q_DECL_EXPORT
+QAnimationGroupForeign *ritual_ZN22QAnimationGroupForeignC1Ev() {
+  return new QAnimationGroupForeign();
+}
+
+//  QAnimationGroupForeign::QAnimationGroupForeign(const
+//      QAnimationGroupForeign &other)
+extern "C" Q_DECL_EXPORT
+QAnimationGroupForeign *ritual_ZN22QAnimationGroupForeignC1ERKS_(
+    const QAnimationGroupForeign *other) {
+  return new QAnimationGroupForeign(*other);
+}

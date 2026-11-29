@@ -47,6 +47,18 @@
     ],
     "ritual_own_ZNK21QSvgFeFilterPrimitive19requiresSourceAlphaEv": [
       "bool", "address"
+    ],
+    "ritual_get_21QSvgFeFilterPrimitive7m_input": ["text", "address"],
+    "ritual_set_21QSvgFeFilterPrimitive7m_input": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QSvgFeFilterPrimitive8m_result": ["text", "address"],
+    "ritual_set_21QSvgFeFilterPrimitive8m_result": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_21QSvgFeFilterPrimitive6m_rect": ["address", "address"],
+    "ritual_set_21QSvgFeFilterPrimitive6m_rect": [
+      "nothing", "address", "address"
     ]
   }
 }

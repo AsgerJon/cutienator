@@ -16,6 +16,25 @@
     ],
     "ritual_ZN36QQuickDialogButtonBoxAttachedPrivate12setButtonBoxEP21QQuickDialogButtonBox": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN36QQuickDialogButtonBoxAttachedPrivateC1Ev": ["address"],
+    "ritual_get_36QQuickDialogButtonBoxAttachedPrivate9buttonBox": [
+      "address", "address"
+    ],
+    "ritual_set_36QQuickDialogButtonBoxAttachedPrivate9buttonBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_36QQuickDialogButtonBoxAttachedPrivate10buttonRole": [
+      "int", "address"
+    ],
+    "ritual_set_36QQuickDialogButtonBoxAttachedPrivate10buttonRole": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_36QQuickDialogButtonBoxAttachedPrivate14standardButton": [
+      "int", "address"
+    ],
+    "ritual_set_36QQuickDialogButtonBoxAttachedPrivate14standardButton": [
+      "nothing", "address", "int"
     ]
   }
 }

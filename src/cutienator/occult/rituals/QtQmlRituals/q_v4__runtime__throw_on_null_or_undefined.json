@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime22ThrowOnNullOrUndefinedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime22ThrowOnNullOrUndefinedC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime22ThrowOnNullOrUndefinedC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

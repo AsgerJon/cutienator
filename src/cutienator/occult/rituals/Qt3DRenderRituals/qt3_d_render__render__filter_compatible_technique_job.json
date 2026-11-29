@@ -25,6 +25,18 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render28FilterCompatibleTechniqueJob3runEv": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render28FilterCompatibleTechniqueJob9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render28FilterCompatibleTechniqueJob9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render28FilterCompatibleTechniqueJob10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render28FilterCompatibleTechniqueJob10m_renderer": [
+      "nothing", "address", "address"
     ]
   }
 }

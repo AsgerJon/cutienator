@@ -72,6 +72,36 @@
     ],
     "ritual_own_ZNK24QOpenGLTextureGlyphCache16maxTextureHeightEv": [
       "int", "address"
+    ],
+    "ritual_get_24QOpenGLTextureGlyphCache17m_textureResource": [
+      "address", "address"
+    ],
+    "ritual_set_24QOpenGLTextureGlyphCache17m_textureResource": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLTextureGlyphCache3pex": ["address", "address"],
+    "ritual_set_24QOpenGLTextureGlyphCache3pex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLTextureGlyphCache13m_blitProgram": [
+      "address", "address"
+    ],
+    "ritual_set_24QOpenGLTextureGlyphCache13m_blitProgram": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QOpenGLTextureGlyphCache12m_filterMode": ["int", "address"],
+    "ritual_set_24QOpenGLTextureGlyphCache12m_filterMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QOpenGLTextureGlyphCache14m_serialNumber": [
+      "int", "address"
+    ],
+    "ritual_set_24QOpenGLTextureGlyphCache14m_serialNumber": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QOpenGLTextureGlyphCache8m_buffer": ["address", "address"],
+    "ritual_set_24QOpenGLTextureGlyphCache8m_buffer": [
+      "nothing", "address", "address"
     ]
   }
 }

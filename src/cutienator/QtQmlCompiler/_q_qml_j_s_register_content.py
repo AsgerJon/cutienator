@@ -49,7 +49,7 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   'conversionResultScope', 'conversionOrigins', 'isMethodCall', 'methodCall',
   'isJavaScriptReturnValue', 'attacher', 'attachee', 'scope', 'storage',
   'original', 'shadowed', 'id', '__eq__', '__ne__'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,6 +80,9 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   - Qt's 'QQmlJSRegisterContent::~QQmlJSRegisterContent()': the destructor:
     Python removes its C++ QQmlJSRegisterContent by it, and has no other use
     for it.
+  - Qt's 'reads the data member QQmlJSRegisterContentPrivate *
+    QQmlJSRegisterContent::d': gives 'QQmlJSRegisterContentPrivate', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -667,6 +670,18 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSRegisterContent:
+    """
+    Gives a new QQmlJSRegisterContent made by Qt's copy constructor: a C++
+    QQmlJSRegisterContent of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQmlJSRegisterContent(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSRegisterContent:
+    """As '__copy__': C++ copies a QQmlJSRegisterContent whole."""
+    return QQmlJSRegisterContent(self)
+
   @overload(THIS)
   def __eq__(self, b: QQmlJSRegisterContent) -> bool:
     """
@@ -746,6 +761,29 @@ class QQmlJSRegisterContent(CuteMixin, metaclass=MetaCute):
     #  QQmlJSRegisterContent::QQmlJSRegisterContent()
     self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.call(
         'ritual_ZN21QQmlJSRegisterContentC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSRegisterContent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSRegisterContent::QQmlJSRegisterContent(const QQmlJSRegisterContent
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsregistercontent.html#QQmlJSRegisterContent
+
+    Parameters
+    ----------
+
+    other : QQmlJSRegisterContent
+      Passed on as a value: Qt reads the C++ QQmlJSRegisterContent, which
+      stays Python's own.
+    """
+    #  QQmlJSRegisterContent::QQmlJSRegisterContent(const
+    #      QQmlJSRegisterContent &other)
+    self._noteCreation(QQmlJSRegisterContent, lambda: Rituals.call(
+        'ritual_ZN21QQmlJSRegisterContentC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

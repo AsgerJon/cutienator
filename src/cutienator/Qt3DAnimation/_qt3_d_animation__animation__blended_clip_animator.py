@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DAnimation
 
@@ -52,7 +55,12 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
   'animationClipMarkedDirty', 'nsSincePreviousFrame', 'setLastGlobalTimeNS',
   'lastLocalTime', 'setLastLocalTime', 'lastNormalizedLocalTime',
   'setLastNormalizedLocalTime', 'isSeeking'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::BlendedClipAnimator that Python can read are
+  attributes, 11 in all: 'm_blendTreeRootId', 'm_mapperId', 'm_clockId',
+  'm_running', 'm_lastGlobalTimeNS', 'm_lastLocalTime', 'm_currentLoop',
+  'm_loops', 'm_normalizedLocalTime', 'm_lastNormalizedLocalTime',
+  'm_mappingData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +108,189 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::BlendedClipAnimator,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_blendTreeRootId = Field()
+  m_mapperId = Field()
+  m_clockId = Field()
+  m_running = Field()
+  m_lastGlobalTimeNS = Field()
+  m_lastLocalTime = Field()
+  m_currentLoop = Field()
+  m_loops = Field()
+  m_normalizedLocalTime = Field()
+  m_lastNormalizedLocalTime = Field()
+  m_mappingData = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_blendTreeRootId.GET
+  def _getM_blendTreeRootId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_blendTreeRootId' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DAnimation::Animation::BlendedClipAnimator. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_blendTreeRootId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator17m_blend'
+        'TreeRootId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_mapperId.GET
+  def _getM_mapperId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_mapperId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::BlendedClipAnimator. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_mapperId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator10m_mappe'
+        'rId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_clockId.GET
+  def _getM_clockId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_clockId' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::BlendedClipAnimator. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_clockId
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator9m_clockI'
+        'd',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_running.GET
+  def _getM_running(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_running'.
+    """
+    #  reads the data member bool
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_running
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator9m_runnin'
+        'g',
+    )
+
+  @m_lastGlobalTimeNS.GET
+  def _getM_lastGlobalTimeNS(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_lastGlobalTimeNS'.
+    """
+    #  reads the data member qint64
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastGlobalTimeNS
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator18m_lastG'
+        'lobalTimeNS',
+    )
+
+  @m_lastLocalTime.GET
+  def _getM_lastLocalTime(self) -> float:
+    """
+    Reads Qt's data member 'double
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_lastLocalTime'.
+    """
+    #  reads the data member double
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastLocalTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator15m_lastL'
+        'ocalTime',
+    )
+
+  @m_currentLoop.GET
+  def _getM_currentLoop(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_currentLoop'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_currentLoop
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator13m_curre'
+        'ntLoop',
+    )
+
+  @m_loops.GET
+  def _getM_loops(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_loops'.
+    """
+    #  reads the data member int
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_loops
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator7m_loops',
+    )
+
+  @m_normalizedLocalTime.GET
+  def _getM_normalizedLocalTime(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_normalizedLocalTime'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::
+    #      m_normalizedLocalTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator21m_norma'
+        'lizedLocalTime',
+    )
+
+  @m_lastNormalizedLocalTime.GET
+  def _getM_lastNormalizedLocalTime(self) -> float:
+    """
+    Reads Qt's data member 'float
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_lastNormalizedLocalTime'.
+    """
+    #  reads the data member float
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::
+    #      m_lastNormalizedLocalTime
+    return self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator25m_lastN'
+        'ormalizedLocalTime',
+    )
+
+  @m_mappingData.GET
+  def _getM_mappingData(self) -> QList[Qt3DAnimation.Animation.MappingData]:
+    """
+    Reads Qt's data member 'QVector<Qt3DAnimation::Animation::MappingData>
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this Qt3DAnimation::Animation::BlendedClipAnimator. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVector<MappingData>
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation19BlendedClipAnimator13m_mappi'
+        'ngData',
+    )
+    return QList[Qt3DAnimation.Animation.MappingData]._cuteInside(address, self)
 
   def blendTreeRootId(self) -> Qt3DCore.QNodeId:
     """
@@ -278,6 +463,200 @@ class BlendedClipAnimator(Qt3DAnimation.Animation.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_blendTreeRootId.SET
+  def _setM_blendTreeRootId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_blendTreeRootId'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_blendTreeRootId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_blendTreeRootId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator17m_blend'
+        'TreeRootId',
+        self._valueOf(value),
+    )
+
+  @m_mapperId.SET
+  def _setM_mapperId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_mapperId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_mapperId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_mapperId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator10m_mappe'
+        'rId',
+        self._valueOf(value),
+    )
+
+  @m_clockId.SET
+  def _setM_clockId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_clockId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_clockId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_clockId
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator9m_clockI'
+        'd',
+        self._valueOf(value),
+    )
+
+  @m_running.SET
+  def _setM_running(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_running'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_running', value, bool)
+    #  writes the data member bool
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_running
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator9m_runnin'
+        'g',
+        value,
+    )
+
+  @m_lastGlobalTimeNS.SET
+  def _setM_lastGlobalTimeNS(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_lastGlobalTimeNS'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastGlobalTimeNS', value, int)
+    #  writes the data member qint64
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastGlobalTimeNS
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator18m_lastG'
+        'lobalTimeNS',
+        value,
+    )
+
+  @m_lastLocalTime.SET
+  def _setM_lastLocalTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_lastLocalTime'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lastLocalTime', value, int, float)
+    #  writes the data member double
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_lastLocalTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator15m_lastL'
+        'ocalTime',
+        value,
+    )
+
+  @m_currentLoop.SET
+  def _setM_currentLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_currentLoop'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentLoop', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_currentLoop
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator13m_curre'
+        'ntLoop',
+        value,
+    )
+
+  @m_loops.SET
+  def _setM_loops(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_loops'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_loops', value, int)
+    #  writes the data member int
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_loops
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator7m_loops',
+        value,
+    )
+
+  @m_normalizedLocalTime.SET
+  def _setM_normalizedLocalTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_normalizedLocalTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_normalizedLocalTime', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::
+    #      m_normalizedLocalTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator21m_norma'
+        'lizedLocalTime',
+        value,
+    )
+
+  @m_lastNormalizedLocalTime.SET
+  def _setM_lastNormalizedLocalTime(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_lastNormalizedLocalTime'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_lastNormalizedLocalTime', value, int, float)
+    #  writes the data member float
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::
+    #      m_lastNormalizedLocalTime
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator25m_lastN'
+        'ormalizedLocalTime',
+        value,
+    )
+
+  @m_mappingData.SET
+  def _setM_mappingData(
+      self,
+      value: QList[Qt3DAnimation.Animation.MappingData],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<Qt3DAnimation::Animation::MappingData>
+    Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.MappingData](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.MappingData]):
+      raise TypeException(
+          'm_mappingData', value, QList[Qt3DAnimation.Animation.MappingData])
+    #  writes the data member QVector<MappingData>
+    #      Qt3DAnimation::Animation::BlendedClipAnimator::m_mappingData
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation19BlendedClipAnimator13m_mappi'
+        'ngData',
+        self._valueOf(value),
+    )
 
   @overload(float)
   @overload(float, bool)

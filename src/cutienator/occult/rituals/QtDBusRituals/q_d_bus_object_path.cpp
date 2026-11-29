@@ -128,3 +128,32 @@ void ritual_list_drop_QDBusObjectPath(QList<QDBusObjectPath> *self) {
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+
+//  QDBusObjectPath::QDBusObjectPath(const QDBusObjectPath &other)
+extern "C" Q_DECL_EXPORT
+QDBusObjectPath *ritual_ZN15QDBusObjectPathC1ERKS_(
+    const QDBusObjectPath *other) {
+  return new QDBusObjectPath(*other);
+}
+
+//  reads the data member QString QDBusObjectPath::m_path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15QDBusObjectPath6m_path(QDBusObjectPath *self) {
+  return new QString(self->m_path);
+}
+
+//  writes the data member QString QDBusObjectPath::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDBusObjectPath6m_path(
+    QDBusObjectPath *self,
+    const QString *value) {
+  self->m_path = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

@@ -7,6 +7,22 @@
   "sigils": {
     "ritual_ZN33QSSGCameraGlobalCalculationResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QSSGCameraGlobalCalculationResultC1Ev": ["address"],
+    "ritual_ZN33QSSGCameraGlobalCalculationResultC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_33QSSGCameraGlobalCalculationResult10m_wasDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_33QSSGCameraGlobalCalculationResult10m_wasDirty": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_33QSSGCameraGlobalCalculationResult25m_computeFrustumSucceeded": [
+      "bool", "address"
+    ],
+    "ritual_set_33QSSGCameraGlobalCalculationResult25m_computeFrustumSucceeded": [
+      "nothing", "address", "bool"
     ]
   }
 }

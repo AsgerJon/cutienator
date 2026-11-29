@@ -85,3 +85,75 @@ void ritual_ZN22QGraphicsEffectPrivate23setGraphicsEffectSourceEP21QGraphicsEffe
 
 #endif  // QT_CONFIG(graphicseffect)
 #endif  // QT_CONFIG(graphicseffect)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicseffect)
+#if QT_CONFIG(graphicseffect)
+
+//  reads the data member QGraphicsEffectSource *
+//      QGraphicsEffectPrivate::source
+extern "C" Q_DECL_EXPORT
+QGraphicsEffectSource *ritual_get_22QGraphicsEffectPrivate6source(
+    QGraphicsEffectPrivate *self) {
+  return self->source;
+}
+
+//  writes the data member QGraphicsEffectSource *
+//      QGraphicsEffectPrivate::source
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsEffectPrivate6source(
+    QGraphicsEffectPrivate *self,
+    QGraphicsEffectSource *value) {
+  self->source = value;
+}
+
+//  reads the data member QRectF QGraphicsEffectPrivate::boundingRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_22QGraphicsEffectPrivate12boundingRect(
+    QGraphicsEffectPrivate *self) {
+  return &self->boundingRect;
+}
+
+//  writes the data member QRectF QGraphicsEffectPrivate::boundingRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsEffectPrivate12boundingRect(
+    QGraphicsEffectPrivate *self,
+    const QRectF *value) {
+  self->boundingRect = *value;
+}
+
+//  reads the data member quint32 QGraphicsEffectPrivate::isEnabled
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsEffectPrivate9isEnabled(
+    QGraphicsEffectPrivate *self) {
+  return self->isEnabled;
+}
+
+//  writes the data member quint32 QGraphicsEffectPrivate::isEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsEffectPrivate9isEnabled(
+    QGraphicsEffectPrivate *self,
+    quint32 value) {
+  self->isEnabled = value;
+}
+
+//  reads the data member quint32 QGraphicsEffectPrivate::padding
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_22QGraphicsEffectPrivate7padding(
+    QGraphicsEffectPrivate *self) {
+  return self->padding;
+}
+
+//  writes the data member quint32 QGraphicsEffectPrivate::padding
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGraphicsEffectPrivate7padding(
+    QGraphicsEffectPrivate *self,
+    quint32 value) {
+  self->padding = value;
+}
+
+#endif  // QT_CONFIG(graphicseffect)
+#endif  // QT_CONFIG(graphicseffect)

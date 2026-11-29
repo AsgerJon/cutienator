@@ -32,6 +32,24 @@
     ],
     "ritual_drop_Qt3DAnimation_Animation_ChannelMapper__QVector_Qt3DAnimation_Animation_ChannelMapping": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13ChannelMapper12m_mappingIds": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13ChannelMapper12m_mappingIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13ChannelMapper10m_mappings": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13ChannelMapper10m_mappings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation13ChannelMapper9m_isDirty": [
+      "bool", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation13ChannelMapper9m_isDirty": [
+      "nothing", "address", "bool"
     ]
   }
 }

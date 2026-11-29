@@ -43,6 +43,10 @@
     "ritual_own_ZN18ChartLogValueAxisY14updateGeometryEv": [
       "nothing", "address"
     ],
-    "ritual_drop_ChartLogValueAxisY__QList_qreal": ["nothing", "address"]
+    "ritual_drop_ChartLogValueAxisY__QList_qreal": ["nothing", "address"],
+    "ritual_get_18ChartLogValueAxisY6m_axis": ["address", "address"],
+    "ritual_set_18ChartLogValueAxisY6m_axis": [
+      "nothing", "address", "address"
+    ]
   }
 }

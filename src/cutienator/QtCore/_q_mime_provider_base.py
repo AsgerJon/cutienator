@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QStringList
@@ -51,7 +53,9 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   'hasGlobDeleteAll', 'globPatterns', 'icon', 'genericIcon', 'ensureLoaded',
   'directory', 'overrideProvider', 'setOverrideProvider',
   'isMimeTypeGlobsExcluded'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QMimeProviderBase that Python can read are attributes, 3 in all: 'm_db',
+  'm_directory', 'm_overrideProvider'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -204,12 +208,51 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeProviderBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_db = Field()
+  m_directory = Field()
+  m_overrideProvider = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_db.GET
+  def _getM_db(self) -> Optional[QMimeDatabasePrivate]:
+    """
+    Reads Qt's data member 'QMimeDatabasePrivate * QMimeProviderBase::m_db'.
+    """
+    #  reads the data member QMimeDatabasePrivate * QMimeProviderBase::m_db
+    address = self.uglySide.call('ritual_get_17QMimeProviderBase4m_db')
+    from . import QMimeDatabasePrivate
+    return QMimeDatabasePrivate._cuteAt(address)
+
+  @m_directory.GET
+  def _getM_directory(self) -> str:
+    """
+    Reads Qt's data member 'QString QMimeProviderBase::m_directory'.
+    """
+    #  reads the data member QString QMimeProviderBase::m_directory
+    return self.uglySide.call('ritual_get_17QMimeProviderBase11m_directory')
+
+  @m_overrideProvider.GET
+  def _getM_overrideProvider(self) -> Optional[QMimeProviderBase]:
+    """
+    Reads Qt's data member 'QMimeProviderBase *
+    QMimeProviderBase::m_overrideProvider'.
+    """
+    #  reads the data member QMimeProviderBase *
+    #      QMimeProviderBase::m_overrideProvider
+    address = self.uglySide.call(
+        'ritual_get_17QMimeProviderBase18m_overrideProvider',
+    )
+    return QMimeProviderBase._cuteAt(address)
 
   def isInternalDatabase(self) -> bool:
     """
@@ -284,6 +327,48 @@ class QMimeProviderBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_db.SET
+  def _setM_db(self, value: QMimeDatabasePrivate) -> None:
+    """
+    Writes Qt's data member 'QMimeDatabasePrivate * QMimeProviderBase::m_db'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QMimeDatabasePrivate
+    if not isinstance(value, (QMimeDatabasePrivate, NoneType)):
+      raise TypeException('m_db', value, QMimeDatabasePrivate, NoneType)
+    #  writes the data member QMimeDatabasePrivate * QMimeProviderBase::m_db
+    self.uglySide.call(
+        'ritual_set_17QMimeProviderBase4m_db', self._addressOf(value),
+    )
+
+  @m_directory.SET
+  def _setM_directory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QMimeProviderBase::m_directory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_directory', value, str)
+    #  writes the data member QString QMimeProviderBase::m_directory
+    self.uglySide.call('ritual_set_17QMimeProviderBase11m_directory', value)
+
+  @m_overrideProvider.SET
+  def _setM_overrideProvider(self, value: QMimeProviderBase) -> None:
+    """
+    Writes Qt's data member 'QMimeProviderBase *
+    QMimeProviderBase::m_overrideProvider'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QMimeProviderBase, NoneType)):
+      raise TypeException(
+          'm_overrideProvider', value, QMimeProviderBase, NoneType)
+    #  writes the data member QMimeProviderBase *
+    #      QMimeProviderBase::m_overrideProvider
+    self.uglySide.call(
+        'ritual_set_17QMimeProviderBase18m_overrideProvider',
+        self._addressOf(value),
+    )
 
   @overload(THIS)
   @overload(NoneType)

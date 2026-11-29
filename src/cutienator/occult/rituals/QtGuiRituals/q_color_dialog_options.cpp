@@ -138,3 +138,23 @@ extern "C" Q_DECL_EXPORT
 QRgb *ritual_ZN19QColorDialogOptions14standardColorsEv() {
   return QColorDialogOptions::standardColors();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QColorDialogOptionsPrivate * QColorDialogOptions::d
+extern "C" Q_DECL_EXPORT
+QColorDialogOptionsPrivate *ritual_get_19QColorDialogOptions1d(
+    QColorDialogOptions *self) {
+  return self->d;
+}
+
+//  writes the data member QColorDialogOptionsPrivate *
+//      QColorDialogOptions::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QColorDialogOptions1d(
+    QColorDialogOptions *self,
+    QColorDialogOptionsPrivate *value) {
+  self->d = value;
+}

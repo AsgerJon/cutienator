@@ -59,6 +59,19 @@
     "ritual_ZN19QSSGRhiContextStats16cleanupLayerInfoEP15QSSGRenderLayer": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN19QSSGRhiContextStatsD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGRhiContextStatsD1Ev": ["nothing", "address"],
+    "ritual_ZN19QSSGRhiContextStatsC1ERKS_": ["address", "address"],
+    "ritual_get_19QSSGRhiContextStats10globalInfo": ["address", "address"],
+    "ritual_set_19QSSGRhiContextStats10globalInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats6rhiCtx": ["address", "address"],
+    "ritual_set_19QSSGRhiContextStats6rhiCtx": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGRhiContextStats8layerKey": ["address", "address"],
+    "ritual_set_19QSSGRhiContextStats8layerKey": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -62,3 +62,113 @@ void ritual_ZN18QPanGesturePrivate19setVerticalVelocityEd(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_GESTURES)
+#include <QtCore/qpoint.h>
+
+//  reads the data member QPointF QPanGesturePrivate::lastOffset
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QPanGesturePrivate10lastOffset(
+    QPanGesturePrivate *self) {
+  return &self->lastOffset;
+}
+
+//  writes the data member QPointF QPanGesturePrivate::lastOffset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate10lastOffset(
+    QPanGesturePrivate *self,
+    const QPointF *value) {
+  self->lastOffset = *value;
+}
+
+//  reads the data member QPointF QPanGesturePrivate::offset
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_18QPanGesturePrivate6offset(QPanGesturePrivate *self) {
+  return &self->offset;
+}
+
+//  writes the data member QPointF QPanGesturePrivate::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate6offset(
+    QPanGesturePrivate *self,
+    const QPointF *value) {
+  self->offset = *value;
+}
+
+//  reads the data member QPoint QPanGesturePrivate::startPosition
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18QPanGesturePrivate13startPosition(
+    QPanGesturePrivate *self) {
+  return &self->startPosition;
+}
+
+//  writes the data member QPoint QPanGesturePrivate::startPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate13startPosition(
+    QPanGesturePrivate *self,
+    const QPoint *value) {
+  self->startPosition = *value;
+}
+
+//  reads the data member qreal QPanGesturePrivate::acceleration
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QPanGesturePrivate12acceleration(
+    QPanGesturePrivate *self) {
+  return self->acceleration;
+}
+
+//  writes the data member qreal QPanGesturePrivate::acceleration
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate12acceleration(
+    QPanGesturePrivate *self,
+    qreal value) {
+  self->acceleration = value;
+}
+
+//  reads the data member qreal QPanGesturePrivate::xVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QPanGesturePrivate9xVelocity(QPanGesturePrivate *self) {
+  return self->xVelocity;
+}
+
+//  writes the data member qreal QPanGesturePrivate::xVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate9xVelocity(
+    QPanGesturePrivate *self,
+    qreal value) {
+  self->xVelocity = value;
+}
+
+//  reads the data member qreal QPanGesturePrivate::yVelocity
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_18QPanGesturePrivate9yVelocity(QPanGesturePrivate *self) {
+  return self->yVelocity;
+}
+
+//  writes the data member qreal QPanGesturePrivate::yVelocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate9yVelocity(
+    QPanGesturePrivate *self,
+    qreal value) {
+  self->yVelocity = value;
+}
+
+//  reads the data member int QPanGesturePrivate::pointCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QPanGesturePrivate10pointCount(QPanGesturePrivate *self) {
+  return self->pointCount;
+}
+
+//  writes the data member int QPanGesturePrivate::pointCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPanGesturePrivate10pointCount(
+    QPanGesturePrivate *self,
+    int value) {
+  self->pointCount = value;
+}
+
+#endif  // !defined(QT_NO_GESTURES)

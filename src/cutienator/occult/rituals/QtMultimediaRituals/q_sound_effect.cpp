@@ -415,3 +415,19 @@ bool ritual_take_QSoundEffect(
     void *call) {
   return static_cast<CuteQSoundEffect *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QSoundEffect::unused
+extern "C" Q_DECL_EXPORT
+void *ritual_get_12QSoundEffect6unused(QSoundEffect *self) {
+  return self->unused;
+}
+
+//  writes the data member void * QSoundEffect::unused
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QSoundEffect6unused(QSoundEffect *self, void *value) {
+  self->unused = value;
+}

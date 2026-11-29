@@ -51,6 +51,18 @@
     ],
     "ritual_own_ZN19QLineEditIconButton10paintEventEP11QPaintEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QLineEditIconButton9m_opacity": ["double", "address"],
+    "ritual_set_19QLineEditIconButton9m_opacity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_19QLineEditIconButton14m_hideWithText": ["bool", "address"],
+    "ritual_set_19QLineEditIconButton14m_hideWithText": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_19QLineEditIconButton11m_fadingOut": ["bool", "address"],
+    "ritual_set_19QLineEditIconButton11m_fadingOut": [
+      "nothing", "address", "bool"
     ]
   }
 }

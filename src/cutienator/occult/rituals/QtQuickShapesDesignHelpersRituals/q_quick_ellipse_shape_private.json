@@ -67,6 +67,38 @@
     ],
     "ritual_take_QQuickEllipseShapePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate4path": ["address", "address"],
+    "ritual_set_25QQuickEllipseShapePrivate4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate10startAngle": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate10startAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate10sweepAngle": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate10sweepAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate13innerArcRatio": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate13innerArcRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate12cornerRadius": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickEllipseShapePrivate12cornerRadius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickEllipseShapePrivate10borderMode": ["int", "address"],
+    "ritual_set_25QQuickEllipseShapePrivate10borderMode": [
+      "nothing", "address", "int"
     ]
   }
 }

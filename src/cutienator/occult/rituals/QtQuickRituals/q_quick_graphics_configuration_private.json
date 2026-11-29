@@ -17,6 +17,36 @@
     ],
     "ritual_ZN34QQuickGraphicsConfigurationPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_get_34QQuickGraphicsConfigurationPrivate3ref": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickGraphicsConfigurationPrivate3ref": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickGraphicsConfigurationPrivate16deviceExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_34QQuickGraphicsConfigurationPrivate16deviceExtensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_34QQuickGraphicsConfigurationPrivate5flags": [
+      "int", "address"
+    ],
+    "ritual_set_34QQuickGraphicsConfigurationPrivate5flags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QQuickGraphicsConfigurationPrivate21pipelineCacheSaveFile": [
+      "text", "address"
+    ],
+    "ritual_set_34QQuickGraphicsConfigurationPrivate21pipelineCacheSaveFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_34QQuickGraphicsConfigurationPrivate21pipelineCacheLoadFile": [
+      "text", "address"
+    ],
+    "ritual_set_34QQuickGraphicsConfigurationPrivate21pipelineCacheLoadFile": [
+      "nothing", "address", "text"
     ]
   }
 }

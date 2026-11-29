@@ -269,6 +269,152 @@
     ],
     "ritual_drop_QQuick3DParticleEmitter__QQmlListProperty_QQuick3DParticleEmitBurst": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_23QQuick3DParticleEmitter10m_velocity": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter10m_velocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter8m_system": ["address", "address"],
+    "ritual_set_23QQuick3DParticleEmitter8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter10m_emitRate": ["float", "address"],
+    "ritual_set_23QQuick3DParticleEmitter10m_emitRate": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter14m_prevEmitTime": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter14m_prevEmitTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter15m_prevBurstTime": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter15m_prevBurstTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter15m_particleScale": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter15m_particleScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter18m_particleEndScale": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter18m_particleEndScale": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter24m_particleScaleVariation": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter24m_particleScaleVariation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter27m_particleEndScaleVariation": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter27m_particleEndScaleVariation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter10m_lifeSpan": ["int", "address"],
+    "ritual_set_23QQuick3DParticleEmitter10m_lifeSpan": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter19m_lifeSpanVariation": [
+      "int", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter19m_lifeSpanVariation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter12m_unemittedF": [
+      "float", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter12m_unemittedF": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter11m_depthBias": ["float", "address"],
+    "ritual_set_23QQuick3DParticleEmitter11m_depthBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter10m_particle": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter10m_particle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter7m_shape": ["address", "address"],
+    "ritual_set_23QQuick3DParticleEmitter7m_shape": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter18m_particleRotation": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter18m_particleRotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter27m_particleRotationVariation": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter27m_particleRotationVariation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter26m_particleRotationVelocity": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter26m_particleRotationVelocity": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter35m_particleRotationVelocityVariation": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter35m_particleRotationVelocityVariation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter9m_enabled": ["bool", "address"],
+    "ritual_set_23QQuick3DParticleEmitter9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter11m_clearData": [
+      "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter16m_burstGenerated": [
+      "bool", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter16m_burstGenerated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter20m_systemSharedParent": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter20m_systemSharedParent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter12m_emitBursts": [
+      "address", "address"
+    ],
+    "ritual_set_23QQuick3DParticleEmitter12m_emitBursts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter10m_reversed": ["bool", "address"],
+    "ritual_set_23QQuick3DParticleEmitter10m_reversed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QQuick3DParticleEmitter10m_emitMode": ["int", "address"],
+    "ritual_set_23QQuick3DParticleEmitter10m_emitMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuick3DParticleEmitter_ptr": ["address"],
+    "ritual_list_add_QQuick3DParticleEmitter_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuick3DParticleEmitter_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DParticleEmitter_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticleEmitter_ptr": ["nothing", "address"]
   }
 }

@@ -63,6 +63,32 @@
     "ritual_ZN11QQuickPinch15maximumXChangedEv": ["nothing", "address"],
     "ritual_ZN11QQuickPinch15minimumYChangedEv": ["nothing", "address"],
     "ritual_ZN11QQuickPinch15maximumYChangedEv": ["nothing", "address"],
-    "ritual_ZN11QQuickPinch13activeChangedEv": ["nothing", "address"]
+    "ritual_ZN11QQuickPinch13activeChangedEv": ["nothing", "address"],
+    "ritual_get_11QQuickPinch8m_target": ["address", "address"],
+    "ritual_set_11QQuickPinch8m_target": ["nothing", "address", "address"],
+    "ritual_get_11QQuickPinch10m_minScale": ["double", "address"],
+    "ritual_set_11QQuickPinch10m_minScale": ["nothing", "address", "double"],
+    "ritual_get_11QQuickPinch10m_maxScale": ["double", "address"],
+    "ritual_set_11QQuickPinch10m_maxScale": ["nothing", "address", "double"],
+    "ritual_get_11QQuickPinch13m_minRotation": ["double", "address"],
+    "ritual_set_11QQuickPinch13m_minRotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QQuickPinch13m_maxRotation": ["double", "address"],
+    "ritual_set_11QQuickPinch13m_maxRotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11QQuickPinch6m_axis": ["int", "address"],
+    "ritual_set_11QQuickPinch6m_axis": ["nothing", "address", "int"],
+    "ritual_get_11QQuickPinch6m_xmin": ["double", "address"],
+    "ritual_set_11QQuickPinch6m_xmin": ["nothing", "address", "double"],
+    "ritual_get_11QQuickPinch6m_xmax": ["double", "address"],
+    "ritual_set_11QQuickPinch6m_xmax": ["nothing", "address", "double"],
+    "ritual_get_11QQuickPinch6m_ymin": ["double", "address"],
+    "ritual_set_11QQuickPinch6m_ymin": ["nothing", "address", "double"],
+    "ritual_get_11QQuickPinch6m_ymax": ["double", "address"],
+    "ritual_set_11QQuickPinch6m_ymax": ["nothing", "address", "double"],
+    "ritual_get_11QQuickPinch8m_active": ["bool", "address"],
+    "ritual_set_11QQuickPinch8m_active": ["nothing", "address", "bool"]
   }
 }

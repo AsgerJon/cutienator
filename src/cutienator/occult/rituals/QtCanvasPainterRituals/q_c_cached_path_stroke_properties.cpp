@@ -13,3 +13,100 @@ void ritual_ZN28QCCachedPathStrokePropertiesD1Ev(
     QCCachedPathStrokeProperties *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCCachedPathStrokeProperties::QCCachedPathStrokeProperties()
+extern "C" Q_DECL_EXPORT
+QCCachedPathStrokeProperties *ritual_ZN28QCCachedPathStrokePropertiesC1Ev() {
+  return new QCCachedPathStrokeProperties();
+}
+
+//  QCCachedPathStrokeProperties::QCCachedPathStrokeProperties(const
+//      QCCachedPathStrokeProperties &other)
+extern "C" Q_DECL_EXPORT
+QCCachedPathStrokeProperties *ritual_ZN28QCCachedPathStrokePropertiesC1ERKS_(
+    const QCCachedPathStrokeProperties *other) {
+  return new QCCachedPathStrokeProperties(*other);
+}
+
+//  reads the data member float QCCachedPathStrokeProperties::antialias
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QCCachedPathStrokeProperties9antialias(
+    QCCachedPathStrokeProperties *self) {
+  return self->antialias;
+}
+
+//  writes the data member float QCCachedPathStrokeProperties::antialias
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCCachedPathStrokeProperties9antialias(
+    QCCachedPathStrokeProperties *self,
+    float value) {
+  self->antialias = value;
+}
+
+//  reads the data member float QCCachedPathStrokeProperties::strokeWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_28QCCachedPathStrokeProperties11strokeWidth(
+    QCCachedPathStrokeProperties *self) {
+  return self->strokeWidth;
+}
+
+//  writes the data member float QCCachedPathStrokeProperties::strokeWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCCachedPathStrokeProperties11strokeWidth(
+    QCCachedPathStrokeProperties *self,
+    float value) {
+  self->strokeWidth = value;
+}
+
+//  reads the data member QCanvasPainter::LineCap
+//      QCCachedPathStrokeProperties::lineCap
+extern "C" Q_DECL_EXPORT
+QCanvasPainter::LineCap ritual_get_28QCCachedPathStrokeProperties7lineCap(
+    QCCachedPathStrokeProperties *self) {
+  return self->lineCap;
+}
+
+//  writes the data member QCanvasPainter::LineCap
+//      QCCachedPathStrokeProperties::lineCap
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCCachedPathStrokeProperties7lineCap(
+    QCCachedPathStrokeProperties *self,
+    QCanvasPainter::LineCap value) {
+  self->lineCap = value;
+}
+
+//  reads the data member QCanvasPainter::LineJoin
+//      QCCachedPathStrokeProperties::lineJoin
+extern "C" Q_DECL_EXPORT
+QCanvasPainter::LineJoin ritual_get_28QCCachedPathStrokeProperties8lineJoin(
+    QCCachedPathStrokeProperties *self) {
+  return self->lineJoin;
+}
+
+//  writes the data member QCanvasPainter::LineJoin
+//      QCCachedPathStrokeProperties::lineJoin
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCCachedPathStrokeProperties8lineJoin(
+    QCCachedPathStrokeProperties *self,
+    QCanvasPainter::LineJoin value) {
+  self->lineJoin = value;
+}
+
+//  reads the data member int QCCachedPathStrokeProperties::renderHints
+extern "C" Q_DECL_EXPORT
+int ritual_get_28QCCachedPathStrokeProperties11renderHints(
+    QCCachedPathStrokeProperties *self) {
+  return self->renderHints;
+}
+
+//  writes the data member int QCCachedPathStrokeProperties::renderHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QCCachedPathStrokeProperties11renderHints(
+    QCCachedPathStrokeProperties *self,
+    int value) {
+  self->renderHints = value;
+}

@@ -108,3 +108,71 @@ void ritual_ZN10QIconThemeD1Ev(QIconTheme *self) {
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+
+//  QIconTheme::QIconTheme(const QIconTheme &other)
+extern "C" Q_DECL_EXPORT
+QIconTheme *ritual_ZN10QIconThemeC1ERKS_(const QIconTheme *other) {
+  return new QIconTheme(*other);
+}
+
+//  reads the data member QStringList QIconTheme::m_contentDirs
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10QIconTheme13m_contentDirs(QIconTheme *self) {
+  return &self->m_contentDirs;
+}
+
+//  writes the data member QStringList QIconTheme::m_contentDirs
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QIconTheme13m_contentDirs(
+    QIconTheme *self,
+    const QList<QString> *value) {
+  self->m_contentDirs = *value;
+}
+
+//  reads the data member QList<QIconDirInfo> QIconTheme::m_keyList
+extern "C" Q_DECL_EXPORT
+QList<QIconDirInfo> *ritual_get_10QIconTheme9m_keyList(QIconTheme *self) {
+  return &self->m_keyList;
+}
+
+//  writes the data member QList<QIconDirInfo> QIconTheme::m_keyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QIconTheme9m_keyList(
+    QIconTheme *self,
+    const QList<QIconDirInfo> *value) {
+  self->m_keyList = *value;
+}
+
+//  reads the data member QStringList QIconTheme::m_parents
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10QIconTheme9m_parents(QIconTheme *self) {
+  return &self->m_parents;
+}
+
+//  writes the data member QStringList QIconTheme::m_parents
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QIconTheme9m_parents(
+    QIconTheme *self,
+    const QList<QString> *value) {
+  self->m_parents = *value;
+}
+
+//  reads the data member bool QIconTheme::m_valid
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QIconTheme7m_valid(QIconTheme *self) {
+  return self->m_valid;
+}
+
+//  writes the data member bool QIconTheme::m_valid
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QIconTheme7m_valid(QIconTheme *self, bool value) {
+  self->m_valid = value;
+}
+
+#endif  // !defined(QT_NO_ICON)

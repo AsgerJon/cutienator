@@ -461,3 +461,101 @@ physx::PxGeometry *ritual_own_ZN10QMeshShape16getPhysXGeometryEv(
     QMeshShape *self) {
   return self->QMeshShape::getPhysXGeometry();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMeshShape::QMeshShape()
+extern "C" Q_DECL_EXPORT
+QMeshShape *ritual_ZN10QMeshShapeC1Ev() {
+  return new CuteQMeshShape();
+}
+
+//  reads the data member bool QMeshShape::m_dirtyPhysx
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10QMeshShape12m_dirtyPhysx(QMeshShape *self) {
+  return self->m_dirtyPhysx;
+}
+
+//  writes the data member bool QMeshShape::m_dirtyPhysx
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMeshShape12m_dirtyPhysx(QMeshShape *self, bool value) {
+  self->m_dirtyPhysx = value;
+}
+
+//  reads the data member physx::PxConvexMeshGeometry *
+//      QMeshShape::m_convexGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxConvexMeshGeometry *ritual_get_10QMeshShape16m_convexGeometry(
+    QMeshShape *self) {
+  return self->m_convexGeometry;
+}
+
+//  writes the data member physx::PxConvexMeshGeometry *
+//      QMeshShape::m_convexGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMeshShape16m_convexGeometry(
+    QMeshShape *self,
+    physx::PxConvexMeshGeometry *value) {
+  self->m_convexGeometry = value;
+}
+
+//  reads the data member physx::PxTriangleMeshGeometry *
+//      QMeshShape::m_triangleGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxTriangleMeshGeometry *ritual_get_10QMeshShape18m_triangleGeometry(
+    QMeshShape *self) {
+  return self->m_triangleGeometry;
+}
+
+//  writes the data member physx::PxTriangleMeshGeometry *
+//      QMeshShape::m_triangleGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMeshShape18m_triangleGeometry(
+    QMeshShape *self,
+    physx::PxTriangleMeshGeometry *value) {
+  self->m_triangleGeometry = value;
+}
+
+//  reads the data member QUrl QMeshShape::m_meshSource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_10QMeshShape12m_meshSource(QMeshShape *self) {
+  return &self->m_meshSource;
+}
+
+//  writes the data member QUrl QMeshShape::m_meshSource
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMeshShape12m_meshSource(
+    QMeshShape *self,
+    const QUrl *value) {
+  self->m_meshSource = *value;
+}
+
+//  reads the data member QQuick3DPhysicsMesh * QMeshShape::m_mesh
+extern "C" Q_DECL_EXPORT
+QQuick3DPhysicsMesh *ritual_get_10QMeshShape6m_mesh(QMeshShape *self) {
+  return self->m_mesh;
+}
+
+//  writes the data member QQuick3DPhysicsMesh * QMeshShape::m_mesh
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMeshShape6m_mesh(
+    QMeshShape *self,
+    QQuick3DPhysicsMesh *value) {
+  self->m_mesh = value;
+}
+
+//  reads the data member QQuick3DGeometry * QMeshShape::m_geometry
+extern "C" Q_DECL_EXPORT
+QQuick3DGeometry *ritual_get_10QMeshShape10m_geometry(QMeshShape *self) {
+  return self->m_geometry;
+}
+
+//  writes the data member QQuick3DGeometry * QMeshShape::m_geometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QMeshShape10m_geometry(
+    QMeshShape *self,
+    QQuick3DGeometry *value) {
+  self->m_geometry = value;
+}

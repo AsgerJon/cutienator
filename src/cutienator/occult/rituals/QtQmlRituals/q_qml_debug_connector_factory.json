@@ -23,6 +23,7 @@
     "ritual_ZN25QQmlDebugConnectorFactoryD1Ev": ["nothing", "address"],
     "ritual_take_QQmlDebugConnectorFactory": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN25QQmlDebugConnectorFactoryC1Ev": ["address"]
   }
 }

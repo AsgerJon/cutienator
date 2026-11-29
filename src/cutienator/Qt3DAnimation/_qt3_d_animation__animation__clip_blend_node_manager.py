@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -47,7 +48,7 @@ class ClipBlendNodeManager(CuteMixin, metaclass=MetaCute):
   Every function of Qt's Qt3DAnimation::Animation::ClipBlendNodeManager that
   has a ritual and that Python can call so far, 4 names in all:
   'containsNode', 'appendNode', 'lookupNode', 'releaseNode'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -178,6 +179,18 @@ class ClipBlendNodeManager(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ClipBlendNodeManager:
+    """
+    Gives a new Qt3DAnimation::Animation::ClipBlendNodeManager made by Qt's
+    copy constructor: a C++ Qt3DAnimation::Animation::ClipBlendNodeManager of
+    its own, which Python owns, holding what this one holds.
+    """
+    return ClipBlendNodeManager(self)
+
+  def __deepcopy__(self, memo: dict) -> ClipBlendNodeManager:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::ClipBlendNodeManager whole."""
+    return ClipBlendNodeManager(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +208,33 @@ class ClipBlendNodeManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::ClipBlendNodeManager::ClipBlendNodeManager()
     self._noteCreation(ClipBlendNodeManager, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClipBlendNodeManager) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ClipBlendNodeManager::ClipBlendNodeManager(
+    const Qt3DAnimation::Animation::ClipBlendNodeManager &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnodemanager.html
+
+    Parameters
+    ----------
+
+    other : ClipBlendNodeManager
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::ClipBlendNodeManager, which stays Python's
+      own.
+    """
+    #  Qt3DAnimation::Animation::ClipBlendNodeManager::
+    #      ClipBlendNodeManager(const
+    #      Qt3DAnimation::Animation::ClipBlendNodeManager &other)
+    self._noteCreation(ClipBlendNodeManager, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

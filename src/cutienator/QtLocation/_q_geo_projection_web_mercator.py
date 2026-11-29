@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -68,7 +71,21 @@ class QGeoProjectionWebMercator(QGeoProjection):
   'quickItemTransformation', 'isProjectable', 'visibleGeometry',
   'visibleGeometryExpanded', 'projectableGeometry', 'setupCamera',
   'updateVisibleRegion'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QGeoProjectionWebMercator that Python
+  can read are attributes, 44 in all: 'm_cameraData', 'm_mapEdgeSize',
+  'm_minimumZoom', 'm_cameraCenterXMercator', 'm_cameraCenterYMercator',
+  'm_viewportWidth', 'm_viewportHeight', 'm_1_viewportWidth',
+  'm_1_viewportHeight', 'm_cameraMatrix', 'm_cameraMatrix0',
+  'm_transformation', 'm_transformation0', 'm_quickItemTransformation',
+  'm_eye', 'm_up', 'm_center', 'm_view', 'm_viewNormalized', 'm_side',
+  'm_centerNearPlane', 'm_sideLengthPixels', 'm_aperture', 'm_nearPlane',
+  'm_farPlane', 'm_halfWidth', 'm_halfHeight', 'm_minimumUnprojectableY',
+  'm_verticalEstateToSkip', 'm_centerMercator', 'm_eyeMercator',
+  'm_eyeMercator0', 'm_viewMercator', 'm_upMercator', 'm_sideMercator',
+  'm_centerNearPlaneMercator', 'm_nearPlaneMercator',
+  'm_nearPlaneMapIntersection', 'm_visibleRegion', 'm_visibleRegionExpanded',
+  'm_projectableRegion', 'm_visibleRegionDirty', 'm_qsgTransform',
+  'm_visibleArea'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,7 +138,9 @@ class QGeoProjectionWebMercator(QGeoProjection):
 
     Every function of Qt's QGeoProjectionWebMercator::Line2D that has a
     ritual and that Python can call so far, 1 name in all: 'isValid'. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QGeoProjectionWebMercator::Line2D that Python can read are attributes, 2
+    in all: 'm_point', 'm_direction'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -173,12 +192,54 @@ class QGeoProjectionWebMercator(QGeoProjection):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGeoProjectionWebMercator::Line2D, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_point = Field()
+    m_direction = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_point.GET
+    def _getM_point(self) -> QDoubleVector2D:
+      """
+      Reads Qt's data member 'QDoubleVector2D
+      QGeoProjectionWebMercator::Line2D::m_point' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGeoProjectionWebMercator::Line2D. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QDoubleVector2D
+      #      QGeoProjectionWebMercator::Line2D::m_point
+      address = self.uglySide.call(
+          'ritual_get_25QGeoProjectionWebMercator6Line2D7m_point',
+      )
+      from ..QtPositioning import QDoubleVector2D
+      return QDoubleVector2D._cuteInside(address, self)
+
+    @m_direction.GET
+    def _getM_direction(self) -> QDoubleVector2D:
+      """
+      Reads Qt's data member 'QDoubleVector2D
+      QGeoProjectionWebMercator::Line2D::m_direction' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGeoProjectionWebMercator::Line2D. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QDoubleVector2D
+      #      QGeoProjectionWebMercator::Line2D::m_direction
+      address = self.uglySide.call(
+          'ritual_get_25QGeoProjectionWebMercator6Line2D11m_direction',
+      )
+      from ..QtPositioning import QDoubleVector2D
+      return QDoubleVector2D._cuteInside(address, self)
 
     def isValid(self) -> bool:
       """
@@ -196,6 +257,40 @@ class QGeoProjectionWebMercator(QGeoProjection):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_point.SET
+    def _setM_point(self, value: QDoubleVector2D) -> None:
+      """
+      Writes Qt's data member 'QDoubleVector2D
+      QGeoProjectionWebMercator::Line2D::m_point'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector2D
+      if not isinstance(value, QDoubleVector2D):
+        raise TypeException('m_point', value, QDoubleVector2D)
+      #  writes the data member QDoubleVector2D
+      #      QGeoProjectionWebMercator::Line2D::m_point
+      self.uglySide.call(
+          'ritual_set_25QGeoProjectionWebMercator6Line2D7m_point',
+          self._valueOf(value),
+      )
+
+    @m_direction.SET
+    def _setM_direction(self, value: QDoubleVector2D) -> None:
+      """
+      Writes Qt's data member 'QDoubleVector2D
+      QGeoProjectionWebMercator::Line2D::m_direction'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector2D
+      if not isinstance(value, QDoubleVector2D):
+        raise TypeException('m_direction', value, QDoubleVector2D)
+      #  writes the data member QDoubleVector2D
+      #      QGeoProjectionWebMercator::Line2D::m_direction
+      self.uglySide.call(
+          'ritual_set_25QGeoProjectionWebMercator6Line2D11m_direction',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +298,18 @@ class QGeoProjectionWebMercator(QGeoProjection):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Line2D:
+      """
+      Gives a new QGeoProjectionWebMercator::Line2D made by Qt's copy
+      constructor: a C++ QGeoProjectionWebMercator::Line2D of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QGeoProjectionWebMercator.Line2D(self)
+
+    def __deepcopy__(self, memo: dict) -> Line2D:
+      """As '__copy__': C++ copies a QGeoProjectionWebMercator::Line2D whole."""
+      return QGeoProjectionWebMercator.Line2D(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +366,32 @@ class QGeoProjectionWebMercator(QGeoProjection):
               self._valueOf(linePoint), self._valueOf(lineDirection),
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QGeoProjectionWebMercator.Line2D) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGeoProjectionWebMercator::Line2D::Line2D(const
+      QGeoProjectionWebMercator::Line2D &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgeoprojectionwebmercator-line2d.html#Line2D
+
+      Parameters
+      ----------
+
+      other : QGeoProjectionWebMercator.Line2D
+        Passed on as a value: Qt reads the C++
+        QGeoProjectionWebMercator::Line2D, which stays Python's own.
+      """
+      #  QGeoProjectionWebMercator::Line2D::Line2D(const
+      #      QGeoProjectionWebMercator::Line2D &other)
+      self._noteCreation(
+          QGeoProjectionWebMercator.Line2D, lambda: Rituals.call(
+              'ritual_ZN25QGeoProjectionWebMercator6Line2DC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,7 +427,10 @@ class QGeoProjectionWebMercator(QGeoProjection):
 
     Every function of Qt's QGeoProjectionWebMercator::Plane that has a ritual
     and that Python can call so far, 2 names in all: 'lineIntersection',
-    'isValid'. It can be made from Python, in 2 ways; see '__init__'.
+    'isValid'. It can be made from Python, in 3 ways; see '__init__'. The
+    data members of Qt's QGeoProjectionWebMercator::Plane that Python can
+    read are attributes, 2 in all: 'm_point', 'm_normal'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -306,7 +442,7 @@ class QGeoProjectionWebMercator(QGeoProjection):
     What has no ritual
     ------------------
 
-    1 of the 7 functions Qt declares: 1 Qt's library has no name for it, and
+    1 of the 8 functions Qt declares: 1 Qt's library has no name for it, and
     its code in Qt's source does not compile apart from its file.
 
     What to expect
@@ -355,12 +491,54 @@ class QGeoProjectionWebMercator(QGeoProjection):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QGeoProjectionWebMercator::Plane, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    m_point = Field()
+    m_normal = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @m_point.GET
+    def _getM_point(self) -> QDoubleVector3D:
+      """
+      Reads Qt's data member 'QDoubleVector3D
+      QGeoProjectionWebMercator::Plane::m_point' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGeoProjectionWebMercator::Plane. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QDoubleVector3D
+      #      QGeoProjectionWebMercator::Plane::m_point
+      address = self.uglySide.call(
+          'ritual_get_25QGeoProjectionWebMercator5Plane7m_point',
+      )
+      from ..QtPositioning import QDoubleVector3D
+      return QDoubleVector3D._cuteInside(address, self)
+
+    @m_normal.GET
+    def _getM_normal(self) -> QDoubleVector3D:
+      """
+      Reads Qt's data member 'QDoubleVector3D
+      QGeoProjectionWebMercator::Plane::m_normal' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QGeoProjectionWebMercator::Plane. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QDoubleVector3D
+      #      QGeoProjectionWebMercator::Plane::m_normal
+      address = self.uglySide.call(
+          'ritual_get_25QGeoProjectionWebMercator5Plane8m_normal',
+      )
+      from ..QtPositioning import QDoubleVector3D
+      return QDoubleVector3D._cuteInside(address, self)
 
     @overload(QDoubleVector3D, QDoubleVector3D)
     def lineIntersection(
@@ -476,6 +654,40 @@ class QGeoProjectionWebMercator(QGeoProjection):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @m_point.SET
+    def _setM_point(self, value: QDoubleVector3D) -> None:
+      """
+      Writes Qt's data member 'QDoubleVector3D
+      QGeoProjectionWebMercator::Plane::m_point'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector3D
+      if not isinstance(value, QDoubleVector3D):
+        raise TypeException('m_point', value, QDoubleVector3D)
+      #  writes the data member QDoubleVector3D
+      #      QGeoProjectionWebMercator::Plane::m_point
+      self.uglySide.call(
+          'ritual_set_25QGeoProjectionWebMercator5Plane7m_point',
+          self._valueOf(value),
+      )
+
+    @m_normal.SET
+    def _setM_normal(self, value: QDoubleVector3D) -> None:
+      """
+      Writes Qt's data member 'QDoubleVector3D
+      QGeoProjectionWebMercator::Plane::m_normal'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtPositioning import QDoubleVector3D
+      if not isinstance(value, QDoubleVector3D):
+        raise TypeException('m_normal', value, QDoubleVector3D)
+      #  writes the data member QDoubleVector3D
+      #      QGeoProjectionWebMercator::Plane::m_normal
+      self.uglySide.call(
+          'ritual_set_25QGeoProjectionWebMercator5Plane8m_normal',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -483,6 +695,18 @@ class QGeoProjectionWebMercator(QGeoProjection):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Plane:
+      """
+      Gives a new QGeoProjectionWebMercator::Plane made by Qt's copy
+      constructor: a C++ QGeoProjectionWebMercator::Plane of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QGeoProjectionWebMercator.Plane(self)
+
+    def __deepcopy__(self, memo: dict) -> Plane:
+      """As '__copy__': C++ copies a QGeoProjectionWebMercator::Plane whole."""
+      return QGeoProjectionWebMercator.Plane(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -537,6 +761,32 @@ class QGeoProjectionWebMercator(QGeoProjection):
               'ritual_ZN25QGeoProjectionWebMercator5PlaneC1ERK15QDoubleVect'
               'or3DS3_',
               self._valueOf(planePoint), self._valueOf(planeNormal),
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QGeoProjectionWebMercator.Plane) -> None:
+      """
+      Notes what was given, for Qt's
+      'QGeoProjectionWebMercator::Plane::Plane(const
+      QGeoProjectionWebMercator::Plane &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qgeoprojectionwebmercator-plane.html#Plane
+
+      Parameters
+      ----------
+
+      other : QGeoProjectionWebMercator.Plane
+        Passed on as a value: Qt reads the C++
+        QGeoProjectionWebMercator::Plane, which stays Python's own.
+      """
+      #  QGeoProjectionWebMercator::Plane::Plane(const
+      #      QGeoProjectionWebMercator::Plane &other)
+      self._noteCreation(
+          QGeoProjectionWebMercator.Plane, lambda: Rituals.call(
+              'ritual_ZN25QGeoProjectionWebMercator5PlaneC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,12 +847,679 @@ class QGeoProjectionWebMercator(QGeoProjection):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoProjectionWebMercator, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cameraData = Field()
+  m_mapEdgeSize = Field()
+  m_minimumZoom = Field()
+  m_cameraCenterXMercator = Field()
+  m_cameraCenterYMercator = Field()
+  m_viewportWidth = Field()
+  m_viewportHeight = Field()
+  m_1_viewportWidth = Field()
+  m_1_viewportHeight = Field()
+  m_cameraMatrix = Field()
+  m_cameraMatrix0 = Field()
+  m_transformation = Field()
+  m_transformation0 = Field()
+  m_quickItemTransformation = Field()
+  m_eye = Field()
+  m_up = Field()
+  m_center = Field()
+  m_view = Field()
+  m_viewNormalized = Field()
+  m_side = Field()
+  m_centerNearPlane = Field()
+  m_sideLengthPixels = Field()
+  m_aperture = Field()
+  m_nearPlane = Field()
+  m_farPlane = Field()
+  m_halfWidth = Field()
+  m_halfHeight = Field()
+  m_minimumUnprojectableY = Field()
+  m_verticalEstateToSkip = Field()
+  m_centerMercator = Field()
+  m_eyeMercator = Field()
+  m_eyeMercator0 = Field()
+  m_viewMercator = Field()
+  m_upMercator = Field()
+  m_sideMercator = Field()
+  m_centerNearPlaneMercator = Field()
+  m_nearPlaneMercator = Field()
+  m_nearPlaneMapIntersection = Field()
+  m_visibleRegion = Field()
+  m_visibleRegionExpanded = Field()
+  m_projectableRegion = Field()
+  m_visibleRegionDirty = Field()
+  m_qsgTransform = Field()
+  m_visibleArea = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cameraData.GET
+  def _getM_cameraData(self) -> QGeoCameraData:
+    """
+    Reads Qt's data member 'QGeoCameraData
+    QGeoProjectionWebMercator::m_cameraData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QGeoCameraData
+    #      QGeoProjectionWebMercator::m_cameraData
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator12m_cameraData',
+    )
+    from . import QGeoCameraData
+    return QGeoCameraData._cuteInside(address, self)
+
+  @m_mapEdgeSize.GET
+  def _getM_mapEdgeSize(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_mapEdgeSize'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_mapEdgeSize
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator13m_mapEdgeSize',
+    )
+
+  @m_minimumZoom.GET
+  def _getM_minimumZoom(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_minimumZoom'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_minimumZoom
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator13m_minimumZoom',
+    )
+
+  @m_cameraCenterXMercator.GET
+  def _getM_cameraCenterXMercator(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_cameraCenterXMercator'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_cameraCenterXMercator
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator23m_cameraCenterXMercator',
+    )
+
+  @m_cameraCenterYMercator.GET
+  def _getM_cameraCenterYMercator(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_cameraCenterYMercator'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_cameraCenterYMercator
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator23m_cameraCenterYMercator',
+    )
+
+  @m_viewportWidth.GET
+  def _getM_viewportWidth(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_viewportWidth'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_viewportWidth
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator15m_viewportWidth',
+    )
+
+  @m_viewportHeight.GET
+  def _getM_viewportHeight(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_viewportHeight'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_viewportHeight
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator16m_viewportHeight',
+    )
+
+  @m_1_viewportWidth.GET
+  def _getM_1_viewportWidth(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_1_viewportWidth'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_1_viewportWidth
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator17m_1_viewportWidth',
+    )
+
+  @m_1_viewportHeight.GET
+  def _getM_1_viewportHeight(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_1_viewportHeight'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_1_viewportHeight
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator18m_1_viewportHeight',
+    )
+
+  @m_cameraMatrix.GET
+  def _getM_cameraMatrix(self) -> QDoubleMatrix4x4:
+    """
+    Reads Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_cameraMatrix' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_cameraMatrix
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator14m_cameraMatrix',
+    )
+    from ..QtPositioning import QDoubleMatrix4x4
+    return QDoubleMatrix4x4._cuteInside(address, self)
+
+  @m_cameraMatrix0.GET
+  def _getM_cameraMatrix0(self) -> QDoubleMatrix4x4:
+    """
+    Reads Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_cameraMatrix0' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_cameraMatrix0
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator15m_cameraMatrix0',
+    )
+    from ..QtPositioning import QDoubleMatrix4x4
+    return QDoubleMatrix4x4._cuteInside(address, self)
+
+  @m_transformation.GET
+  def _getM_transformation(self) -> QDoubleMatrix4x4:
+    """
+    Reads Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_transformation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_transformation
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator16m_transformation',
+    )
+    from ..QtPositioning import QDoubleMatrix4x4
+    return QDoubleMatrix4x4._cuteInside(address, self)
+
+  @m_transformation0.GET
+  def _getM_transformation0(self) -> QDoubleMatrix4x4:
+    """
+    Reads Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_transformation0' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_transformation0
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator17m_transformation0',
+    )
+    from ..QtPositioning import QDoubleMatrix4x4
+    return QDoubleMatrix4x4._cuteInside(address, self)
+
+  @m_quickItemTransformation.GET
+  def _getM_quickItemTransformation(self) -> QDoubleMatrix4x4:
+    """
+    Reads Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_quickItemTransformation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGeoProjectionWebMercator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_quickItemTransformation
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator25m_quickItemTransformation',
+    )
+    from ..QtPositioning import QDoubleMatrix4x4
+    return QDoubleMatrix4x4._cuteInside(address, self)
+
+  @m_eye.GET
+  def _getM_eye(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D QGeoProjectionWebMercator::m_eye'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoProjectionWebMercator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_eye
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator5m_eye',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_up.GET
+  def _getM_up(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D QGeoProjectionWebMercator::m_up'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoProjectionWebMercator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D QGeoProjectionWebMercator::m_up
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator4m_up',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_center.GET
+  def _getM_center(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_center' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_center
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator8m_center',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_view.GET
+  def _getM_view(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_view' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_view
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator6m_view',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_viewNormalized.GET
+  def _getM_viewNormalized(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_viewNormalized' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_viewNormalized
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator16m_viewNormalized',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_side.GET
+  def _getM_side(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_side' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_side
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator6m_side',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_centerNearPlane.GET
+  def _getM_centerNearPlane(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_centerNearPlane' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_centerNearPlane
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator17m_centerNearPlane',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_sideLengthPixels.GET
+  def _getM_sideLengthPixels(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_sideLengthPixels'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_sideLengthPixels
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator18m_sideLengthPixels',
+    )
+
+  @m_aperture.GET
+  def _getM_aperture(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_aperture'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_aperture
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator10m_aperture',
+    )
+
+  @m_nearPlane.GET
+  def _getM_nearPlane(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_nearPlane'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_nearPlane
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator11m_nearPlane',
+    )
+
+  @m_farPlane.GET
+  def _getM_farPlane(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_farPlane'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_farPlane
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator10m_farPlane',
+    )
+
+  @m_halfWidth.GET
+  def _getM_halfWidth(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_halfWidth'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_halfWidth
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator11m_halfWidth',
+    )
+
+  @m_halfHeight.GET
+  def _getM_halfHeight(self) -> float:
+    """
+    Reads Qt's data member 'double QGeoProjectionWebMercator::m_halfHeight'.
+    """
+    #  reads the data member double QGeoProjectionWebMercator::m_halfHeight
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator12m_halfHeight',
+    )
+
+  @m_minimumUnprojectableY.GET
+  def _getM_minimumUnprojectableY(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_minimumUnprojectableY'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_minimumUnprojectableY
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator23m_minimumUnprojectableY',
+    )
+
+  @m_verticalEstateToSkip.GET
+  def _getM_verticalEstateToSkip(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_verticalEstateToSkip'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_verticalEstateToSkip
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator22m_verticalEstateToSkip',
+    )
+
+  @m_centerMercator.GET
+  def _getM_centerMercator(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_centerMercator' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_centerMercator
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator16m_centerMercator',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_eyeMercator.GET
+  def _getM_eyeMercator(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_eyeMercator' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_eyeMercator
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator13m_eyeMercator',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_eyeMercator0.GET
+  def _getM_eyeMercator0(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_eyeMercator0' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_eyeMercator0
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator14m_eyeMercator0',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_viewMercator.GET
+  def _getM_viewMercator(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_viewMercator' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_viewMercator
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator14m_viewMercator',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_upMercator.GET
+  def _getM_upMercator(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_upMercator' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_upMercator
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator12m_upMercator',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_sideMercator.GET
+  def _getM_sideMercator(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_sideMercator' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_sideMercator
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator14m_sideMercator',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_centerNearPlaneMercator.GET
+  def _getM_centerNearPlaneMercator(self) -> QDoubleVector3D:
+    """
+    Reads Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_centerNearPlaneMercator' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGeoProjectionWebMercator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_centerNearPlaneMercator
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator25m_centerNearPlaneMercator',
+    )
+    from ..QtPositioning import QDoubleVector3D
+    return QDoubleVector3D._cuteInside(address, self)
+
+  @m_nearPlaneMercator.GET
+  def _getM_nearPlaneMercator(self) -> float:
+    """
+    Reads Qt's data member 'double
+    QGeoProjectionWebMercator::m_nearPlaneMercator'.
+    """
+    #  reads the data member double
+    #      QGeoProjectionWebMercator::m_nearPlaneMercator
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator19m_nearPlaneMercator',
+    )
+
+  @m_nearPlaneMapIntersection.GET
+  def _getM_nearPlaneMapIntersection(self) -> Line2D:
+    """
+    Reads Qt's data member 'QGeoProjectionWebMercator::Line2D
+    QGeoProjectionWebMercator::m_nearPlaneMapIntersection' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGeoProjectionWebMercator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Line2D
+    #      QGeoProjectionWebMercator::m_nearPlaneMapIntersection
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator26m_nearPlaneMapIntersection',
+    )
+    return QGeoProjectionWebMercator.Line2D._cuteInside(address, self)
+
+  @m_visibleRegion.GET
+  def _getM_visibleRegion(self) -> QList[QDoubleVector2D]:
+    """
+    Reads Qt's data member 'QList<QDoubleVector2D>
+    QGeoProjectionWebMercator::m_visibleRegion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDoubleVector2D>
+    #      QGeoProjectionWebMercator::m_visibleRegion
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator15m_visibleRegion',
+    )
+    from ..QtPositioning import QDoubleVector2D
+    return QList[QDoubleVector2D]._cuteInside(address, self)
+
+  @m_visibleRegionExpanded.GET
+  def _getM_visibleRegionExpanded(self) -> QList[QDoubleVector2D]:
+    """
+    Reads Qt's data member 'QList<QDoubleVector2D>
+    QGeoProjectionWebMercator::m_visibleRegionExpanded' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGeoProjectionWebMercator. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QDoubleVector2D>
+    #      QGeoProjectionWebMercator::m_visibleRegionExpanded
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator23m_visibleRegionExpanded',
+    )
+    from ..QtPositioning import QDoubleVector2D
+    return QList[QDoubleVector2D]._cuteInside(address, self)
+
+  @m_projectableRegion.GET
+  def _getM_projectableRegion(self) -> QList[QDoubleVector2D]:
+    """
+    Reads Qt's data member 'QList<QDoubleVector2D>
+    QGeoProjectionWebMercator::m_projectableRegion' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDoubleVector2D>
+    #      QGeoProjectionWebMercator::m_projectableRegion
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator19m_projectableRegion',
+    )
+    from ..QtPositioning import QDoubleVector2D
+    return QList[QDoubleVector2D]._cuteInside(address, self)
+
+  @m_visibleRegionDirty.GET
+  def _getM_visibleRegionDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGeoProjectionWebMercator::m_visibleRegionDirty'.
+    """
+    #  reads the data member bool
+    #      QGeoProjectionWebMercator::m_visibleRegionDirty
+    return self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator20m_visibleRegionDirty',
+    )
+
+  @m_qsgTransform.GET
+  def _getM_qsgTransform(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QGeoProjectionWebMercator::m_qsgTransform' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoProjectionWebMercator. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QGeoProjectionWebMercator::m_qsgTransform
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator14m_qsgTransform',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_visibleArea.GET
+  def _getM_visibleArea(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QGeoProjectionWebMercator::m_visibleArea'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoProjectionWebMercator. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QGeoProjectionWebMercator::m_visibleArea
+    address = self.uglySide.call(
+        'ritual_get_25QGeoProjectionWebMercator13m_visibleArea',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
 
   def minimumZoom(self) -> float:
     """
@@ -1509,6 +2426,720 @@ class QGeoProjectionWebMercator(QGeoProjection):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cameraData.SET
+  def _setM_cameraData(self, value: QGeoCameraData) -> None:
+    """
+    Writes Qt's data member 'QGeoCameraData
+    QGeoProjectionWebMercator::m_cameraData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGeoCameraData
+    if not isinstance(value, QGeoCameraData):
+      raise TypeException('m_cameraData', value, QGeoCameraData)
+    #  writes the data member QGeoCameraData
+    #      QGeoProjectionWebMercator::m_cameraData
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator12m_cameraData',
+        self._valueOf(value),
+    )
+
+  @m_mapEdgeSize.SET
+  def _setM_mapEdgeSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_mapEdgeSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_mapEdgeSize', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_mapEdgeSize
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator13m_mapEdgeSize', value,
+    )
+
+  @m_minimumZoom.SET
+  def _setM_minimumZoom(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_minimumZoom'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumZoom', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_minimumZoom
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator13m_minimumZoom', value,
+    )
+
+  @m_cameraCenterXMercator.SET
+  def _setM_cameraCenterXMercator(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_cameraCenterXMercator'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_cameraCenterXMercator', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_cameraCenterXMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator23m_cameraCenterXMercator',
+        value,
+    )
+
+  @m_cameraCenterYMercator.SET
+  def _setM_cameraCenterYMercator(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_cameraCenterYMercator'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_cameraCenterYMercator', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_cameraCenterYMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator23m_cameraCenterYMercator',
+        value,
+    )
+
+  @m_viewportWidth.SET
+  def _setM_viewportWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_viewportWidth'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_viewportWidth', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_viewportWidth
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator15m_viewportWidth', value,
+    )
+
+  @m_viewportHeight.SET
+  def _setM_viewportHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_viewportHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_viewportHeight', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_viewportHeight
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator16m_viewportHeight', value,
+    )
+
+  @m_1_viewportWidth.SET
+  def _setM_1_viewportWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_1_viewportWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_1_viewportWidth', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_1_viewportWidth
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator17m_1_viewportWidth', value,
+    )
+
+  @m_1_viewportHeight.SET
+  def _setM_1_viewportHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_1_viewportHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_1_viewportHeight', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_1_viewportHeight
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator18m_1_viewportHeight', value,
+    )
+
+  @m_cameraMatrix.SET
+  def _setM_cameraMatrix(self, value: QDoubleMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_cameraMatrix'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleMatrix4x4
+    if not isinstance(value, QDoubleMatrix4x4):
+      raise TypeException('m_cameraMatrix', value, QDoubleMatrix4x4)
+    #  writes the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_cameraMatrix
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator14m_cameraMatrix',
+        self._valueOf(value),
+    )
+
+  @m_cameraMatrix0.SET
+  def _setM_cameraMatrix0(self, value: QDoubleMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_cameraMatrix0'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleMatrix4x4
+    if not isinstance(value, QDoubleMatrix4x4):
+      raise TypeException('m_cameraMatrix0', value, QDoubleMatrix4x4)
+    #  writes the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_cameraMatrix0
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator15m_cameraMatrix0',
+        self._valueOf(value),
+    )
+
+  @m_transformation.SET
+  def _setM_transformation(self, value: QDoubleMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_transformation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleMatrix4x4
+    if not isinstance(value, QDoubleMatrix4x4):
+      raise TypeException('m_transformation', value, QDoubleMatrix4x4)
+    #  writes the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_transformation
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator16m_transformation',
+        self._valueOf(value),
+    )
+
+  @m_transformation0.SET
+  def _setM_transformation0(self, value: QDoubleMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_transformation0'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleMatrix4x4
+    if not isinstance(value, QDoubleMatrix4x4):
+      raise TypeException('m_transformation0', value, QDoubleMatrix4x4)
+    #  writes the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_transformation0
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator17m_transformation0',
+        self._valueOf(value),
+    )
+
+  @m_quickItemTransformation.SET
+  def _setM_quickItemTransformation(self, value: QDoubleMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QDoubleMatrix4x4
+    QGeoProjectionWebMercator::m_quickItemTransformation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleMatrix4x4
+    if not isinstance(value, QDoubleMatrix4x4):
+      raise TypeException(
+          'm_quickItemTransformation', value, QDoubleMatrix4x4)
+    #  writes the data member QDoubleMatrix4x4
+    #      QGeoProjectionWebMercator::m_quickItemTransformation
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator25m_quickItemTransformation',
+        self._valueOf(value),
+    )
+
+  @m_eye.SET
+  def _setM_eye(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_eye'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_eye', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_eye
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator5m_eye', self._valueOf(value),
+    )
+
+  @m_up.SET
+  def _setM_up(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_up'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_up', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D QGeoProjectionWebMercator::m_up
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator4m_up', self._valueOf(value),
+    )
+
+  @m_center.SET
+  def _setM_center(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_center'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_center', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_center
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator8m_center',
+        self._valueOf(value),
+    )
+
+  @m_view.SET
+  def _setM_view(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_view'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_view', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_view
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator6m_view',
+        self._valueOf(value),
+    )
+
+  @m_viewNormalized.SET
+  def _setM_viewNormalized(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_viewNormalized'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_viewNormalized', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_viewNormalized
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator16m_viewNormalized',
+        self._valueOf(value),
+    )
+
+  @m_side.SET
+  def _setM_side(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_side'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_side', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_side
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator6m_side',
+        self._valueOf(value),
+    )
+
+  @m_centerNearPlane.SET
+  def _setM_centerNearPlane(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_centerNearPlane'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_centerNearPlane', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_centerNearPlane
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator17m_centerNearPlane',
+        self._valueOf(value),
+    )
+
+  @m_sideLengthPixels.SET
+  def _setM_sideLengthPixels(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_sideLengthPixels'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_sideLengthPixels', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_sideLengthPixels
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator18m_sideLengthPixels', value,
+    )
+
+  @m_aperture.SET
+  def _setM_aperture(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoProjectionWebMercator::m_aperture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_aperture', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_aperture
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator10m_aperture', value,
+    )
+
+  @m_nearPlane.SET
+  def _setM_nearPlane(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoProjectionWebMercator::m_nearPlane'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_nearPlane', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_nearPlane
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator11m_nearPlane', value,
+    )
+
+  @m_farPlane.SET
+  def _setM_farPlane(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoProjectionWebMercator::m_farPlane'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_farPlane', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_farPlane
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator10m_farPlane', value,
+    )
+
+  @m_halfWidth.SET
+  def _setM_halfWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoProjectionWebMercator::m_halfWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_halfWidth', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_halfWidth
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator11m_halfWidth', value,
+    )
+
+  @m_halfHeight.SET
+  def _setM_halfHeight(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QGeoProjectionWebMercator::m_halfHeight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_halfHeight', value, int, float)
+    #  writes the data member double QGeoProjectionWebMercator::m_halfHeight
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator12m_halfHeight', value,
+    )
+
+  @m_minimumUnprojectableY.SET
+  def _setM_minimumUnprojectableY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_minimumUnprojectableY'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minimumUnprojectableY', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_minimumUnprojectableY
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator23m_minimumUnprojectableY',
+        value,
+    )
+
+  @m_verticalEstateToSkip.SET
+  def _setM_verticalEstateToSkip(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_verticalEstateToSkip'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_verticalEstateToSkip', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_verticalEstateToSkip
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator22m_verticalEstateToSkip',
+        value,
+    )
+
+  @m_centerMercator.SET
+  def _setM_centerMercator(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_centerMercator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_centerMercator', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_centerMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator16m_centerMercator',
+        self._valueOf(value),
+    )
+
+  @m_eyeMercator.SET
+  def _setM_eyeMercator(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_eyeMercator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_eyeMercator', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_eyeMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator13m_eyeMercator',
+        self._valueOf(value),
+    )
+
+  @m_eyeMercator0.SET
+  def _setM_eyeMercator0(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_eyeMercator0'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_eyeMercator0', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_eyeMercator0
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator14m_eyeMercator0',
+        self._valueOf(value),
+    )
+
+  @m_viewMercator.SET
+  def _setM_viewMercator(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_viewMercator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_viewMercator', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_viewMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator14m_viewMercator',
+        self._valueOf(value),
+    )
+
+  @m_upMercator.SET
+  def _setM_upMercator(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_upMercator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_upMercator', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_upMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator12m_upMercator',
+        self._valueOf(value),
+    )
+
+  @m_sideMercator.SET
+  def _setM_sideMercator(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_sideMercator'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException('m_sideMercator', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_sideMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator14m_sideMercator',
+        self._valueOf(value),
+    )
+
+  @m_centerNearPlaneMercator.SET
+  def _setM_centerNearPlaneMercator(self, value: QDoubleVector3D) -> None:
+    """
+    Writes Qt's data member 'QDoubleVector3D
+    QGeoProjectionWebMercator::m_centerNearPlaneMercator'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector3D
+    if not isinstance(value, QDoubleVector3D):
+      raise TypeException(
+          'm_centerNearPlaneMercator', value, QDoubleVector3D)
+    #  writes the data member QDoubleVector3D
+    #      QGeoProjectionWebMercator::m_centerNearPlaneMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator25m_centerNearPlaneMercator',
+        self._valueOf(value),
+    )
+
+  @m_nearPlaneMercator.SET
+  def _setM_nearPlaneMercator(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double
+    QGeoProjectionWebMercator::m_nearPlaneMercator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_nearPlaneMercator', value, int, float)
+    #  writes the data member double
+    #      QGeoProjectionWebMercator::m_nearPlaneMercator
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator19m_nearPlaneMercator', value,
+    )
+
+  @m_nearPlaneMapIntersection.SET
+  def _setM_nearPlaneMapIntersection(self, value: Line2D) -> None:
+    """
+    Writes Qt's data member 'QGeoProjectionWebMercator::Line2D
+    QGeoProjectionWebMercator::m_nearPlaneMapIntersection'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoProjectionWebMercator.Line2D):
+      raise TypeException(
+          'm_nearPlaneMapIntersection', value, QGeoProjectionWebMercator.Line2D)
+    #  writes the data member Line2D
+    #      QGeoProjectionWebMercator::m_nearPlaneMapIntersection
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator26m_nearPlaneMapIntersection',
+        self._valueOf(value),
+    )
+
+  @m_visibleRegion.SET
+  def _setM_visibleRegion(self, value: QList[QDoubleVector2D]) -> None:
+    """
+    Writes Qt's data member 'QList<QDoubleVector2D>
+    QGeoProjectionWebMercator::m_visibleRegion'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QDoubleVector2D](value)
+    if not isinstance(value, QList[QDoubleVector2D]):
+      raise TypeException('m_visibleRegion', value, QList[QDoubleVector2D])
+    #  writes the data member QList<QDoubleVector2D>
+    #      QGeoProjectionWebMercator::m_visibleRegion
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator15m_visibleRegion',
+        self._valueOf(value),
+    )
+
+  @m_visibleRegionExpanded.SET
+  def _setM_visibleRegionExpanded(
+      self,
+      value: QList[QDoubleVector2D],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDoubleVector2D>
+    QGeoProjectionWebMercator::m_visibleRegionExpanded'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QDoubleVector2D](value)
+    if not isinstance(value, QList[QDoubleVector2D]):
+      raise TypeException(
+          'm_visibleRegionExpanded', value, QList[QDoubleVector2D])
+    #  writes the data member QList<QDoubleVector2D>
+    #      QGeoProjectionWebMercator::m_visibleRegionExpanded
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator23m_visibleRegionExpanded',
+        self._valueOf(value),
+    )
+
+  @m_projectableRegion.SET
+  def _setM_projectableRegion(self, value: QList[QDoubleVector2D]) -> None:
+    """
+    Writes Qt's data member 'QList<QDoubleVector2D>
+    QGeoProjectionWebMercator::m_projectableRegion'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QDoubleVector2D
+    if isinstance(value, (list, tuple)):
+      value = QList[QDoubleVector2D](value)
+    if not isinstance(value, QList[QDoubleVector2D]):
+      raise TypeException(
+          'm_projectableRegion', value, QList[QDoubleVector2D])
+    #  writes the data member QList<QDoubleVector2D>
+    #      QGeoProjectionWebMercator::m_projectableRegion
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator19m_projectableRegion',
+        self._valueOf(value),
+    )
+
+  @m_visibleRegionDirty.SET
+  def _setM_visibleRegionDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGeoProjectionWebMercator::m_visibleRegionDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visibleRegionDirty', value, bool)
+    #  writes the data member bool
+    #      QGeoProjectionWebMercator::m_visibleRegionDirty
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator20m_visibleRegionDirty',
+        value,
+    )
+
+  @m_qsgTransform.SET
+  def _setM_qsgTransform(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QGeoProjectionWebMercator::m_qsgTransform'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_qsgTransform', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QGeoProjectionWebMercator::m_qsgTransform
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator14m_qsgTransform',
+        self._valueOf(value),
+    )
+
+  @m_visibleArea.SET
+  def _setM_visibleArea(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QGeoProjectionWebMercator::m_visibleArea'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_visibleArea', value, QRectF)
+    #  writes the data member QRectF QGeoProjectionWebMercator::m_visibleArea
+    self.uglySide.call(
+        'ritual_set_25QGeoProjectionWebMercator13m_visibleArea',
+        self._valueOf(value),
+    )
 
   @overload(QRectF)
   def setVisibleArea(self, visibleArea: QRectF) -> None:

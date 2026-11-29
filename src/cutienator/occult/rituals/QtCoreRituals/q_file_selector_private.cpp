@@ -80,3 +80,22 @@ QString *ritual_ZNK20QFileSelectorPrivate6selectERK7QString(
     const QString *filePath) {
   return new QString(self->select(*filePath));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringList QFileSelectorPrivate::extras
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_20QFileSelectorPrivate6extras(
+    QFileSelectorPrivate *self) {
+  return &self->extras;
+}
+
+//  writes the data member QStringList QFileSelectorPrivate::extras
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFileSelectorPrivate6extras(
+    QFileSelectorPrivate *self,
+    const QList<QString> *value) {
+  self->extras = *value;
+}

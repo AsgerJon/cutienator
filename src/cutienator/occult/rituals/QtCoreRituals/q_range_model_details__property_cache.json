@@ -9,6 +9,13 @@
     ],
     "ritual_ZN18QRangeModelDetails13PropertyCacheD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QRangeModelDetails13PropertyCacheC1Ev": ["address"],
+    "ritual_get_18QRangeModelDetails13PropertyCache10properties": [
+      "address", "address"
+    ],
+    "ritual_set_18QRangeModelDetails13PropertyCache10properties": [
+      "nothing", "address", "address"
     ]
   }
 }

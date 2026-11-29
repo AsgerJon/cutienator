@@ -308,3 +308,83 @@ QRhiTexture::Format ritual_own_ZNK18QGles2RenderBuffer13backingFormatEv(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+
+//  reads the data member GLuint QGles2RenderBuffer::renderbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_18QGles2RenderBuffer12renderbuffer(
+    QGles2RenderBuffer *self) {
+  return self->renderbuffer;
+}
+
+//  writes the data member GLuint QGles2RenderBuffer::renderbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGles2RenderBuffer12renderbuffer(
+    QGles2RenderBuffer *self,
+    GLuint value) {
+  self->renderbuffer = value;
+}
+
+//  reads the data member GLuint QGles2RenderBuffer::stencilRenderbuffer
+extern "C" Q_DECL_EXPORT
+GLuint ritual_get_18QGles2RenderBuffer19stencilRenderbuffer(
+    QGles2RenderBuffer *self) {
+  return self->stencilRenderbuffer;
+}
+
+//  writes the data member GLuint QGles2RenderBuffer::stencilRenderbuffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGles2RenderBuffer19stencilRenderbuffer(
+    QGles2RenderBuffer *self,
+    GLuint value) {
+  self->stencilRenderbuffer = value;
+}
+
+//  reads the data member int QGles2RenderBuffer::samples
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QGles2RenderBuffer7samples(QGles2RenderBuffer *self) {
+  return self->samples;
+}
+
+//  writes the data member int QGles2RenderBuffer::samples
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGles2RenderBuffer7samples(
+    QGles2RenderBuffer *self,
+    int value) {
+  self->samples = value;
+}
+
+//  reads the data member bool QGles2RenderBuffer::owns
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QGles2RenderBuffer4owns(QGles2RenderBuffer *self) {
+  return self->owns;
+}
+
+//  writes the data member bool QGles2RenderBuffer::owns
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGles2RenderBuffer4owns(
+    QGles2RenderBuffer *self,
+    bool value) {
+  self->owns = value;
+}
+
+//  reads the data member uint QGles2RenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QGles2RenderBuffer10generation(QGles2RenderBuffer *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QGles2RenderBuffer::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QGles2RenderBuffer10generation(
+    QGles2RenderBuffer *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(opengl)

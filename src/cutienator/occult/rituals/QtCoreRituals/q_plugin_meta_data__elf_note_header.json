@@ -7,6 +7,33 @@
     "ritual_ZN15QPluginMetaData13ElfNoteHeaderC1Ej": [
       "address", "unsigned int"
     ],
-    "ritual_ZN15QPluginMetaData13ElfNoteHeaderD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPluginMetaData13ElfNoteHeaderD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPluginMetaData13ElfNoteHeaderC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_15QPluginMetaData13ElfNoteHeader8n_namesz": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QPluginMetaData13ElfNoteHeader8n_namesz": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPluginMetaData13ElfNoteHeader8n_descsz": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QPluginMetaData13ElfNoteHeader8n_descsz": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPluginMetaData13ElfNoteHeader6n_type": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_15QPluginMetaData13ElfNoteHeader6n_type": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_15QPluginMetaData13ElfNoteHeader6header": [
+      "address", "address"
+    ],
+    "ritual_set_15QPluginMetaData13ElfNoteHeader6header": [
+      "nothing", "address", "address"
+    ]
   }
 }

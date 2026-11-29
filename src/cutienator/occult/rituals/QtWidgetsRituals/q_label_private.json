@@ -46,6 +46,86 @@
     "ritual_ZN13QLabelPrivate25createStandardContextMenuERK6QPoint": [
       "address", "address", "address"
     ],
-    "ritual_take_QLabelPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QLabelPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_13QLabelPrivate2sh": ["address", "address"],
+    "ritual_set_13QLabelPrivate2sh": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate3msh": ["address", "address"],
+    "ritual_set_13QLabelPrivate3msh": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate4text": ["text", "address"],
+    "ritual_set_13QLabelPrivate4text": ["nothing", "address", "text"],
+    "ritual_get_13QLabelPrivate10pixmapSize": ["address", "address"],
+    "ritual_set_13QLabelPrivate10pixmapSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QLabelPrivate7control": ["address", "address"],
+    "ritual_set_13QLabelPrivate7control": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate14shortcutCursor": ["address", "address"],
+    "ritual_set_13QLabelPrivate14shortcutCursor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QLabelPrivate6cursor": ["address", "address"],
+    "ritual_set_13QLabelPrivate6cursor": ["nothing", "address", "address"],
+    "ritual_get_13QLabelPrivate10shortcutId": ["int", "address"],
+    "ritual_set_13QLabelPrivate10shortcutId": ["nothing", "address", "int"],
+    "ritual_get_13QLabelPrivate10textformat": ["int", "address"],
+    "ritual_set_13QLabelPrivate10textformat": ["nothing", "address", "int"],
+    "ritual_get_13QLabelPrivate19effectiveTextFormat": ["int", "address"],
+    "ritual_set_13QLabelPrivate19effectiveTextFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QLabelPrivate20textInteractionFlags": ["int", "address"],
+    "ritual_set_13QLabelPrivate20textInteractionFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13QLabelPrivate10sizePolicy": ["address", "address"],
+    "ritual_set_13QLabelPrivate10sizePolicy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QLabelPrivate6margin": ["int", "address"],
+    "ritual_set_13QLabelPrivate6margin": ["nothing", "address", "int"],
+    "ritual_get_13QLabelPrivate5align": ["int", "address"],
+    "ritual_set_13QLabelPrivate5align": ["nothing", "address", "int"],
+    "ritual_get_13QLabelPrivate6indent": ["int", "address"],
+    "ritual_set_13QLabelPrivate6indent": ["nothing", "address", "int"],
+    "ritual_get_13QLabelPrivate11valid_hints": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate11valid_hints": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate14scaledcontents": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate14scaledcontents": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate15textLayoutDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QLabelPrivate15textLayoutDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate9textDirty": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate9textDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate11isTextLabel": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate11isTextLabel": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate11hasShortcut": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate11hasShortcut": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate11validCursor": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate11validCursor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate8onAnchor": ["unsigned int", "address"],
+    "ritual_set_13QLabelPrivate8onAnchor": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_13QLabelPrivate17openExternalLinks": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_13QLabelPrivate17openExternalLinks": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

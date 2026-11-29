@@ -178,3 +178,31 @@ void ritual_drop_QSSGRenderItem2DData__QSSGRenderItem2DData_Item2DRenderer(
     QSSGRenderItem2DData::Item2DRenderer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qmatrix4x4.h>
+
+//  reads the data member const QMatrix4x4 QSSGRenderItem2DData::flipMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_20QSSGRenderItem2DData10flipMatrix(
+    QSSGRenderItem2DData *self) {
+  return new QMatrix4x4(self->flipMatrix);
+}
+
+//  reads the data member quint32 QSSGRenderItem2DData::m_version
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_20QSSGRenderItem2DData9m_version(
+    QSSGRenderItem2DData *self) {
+  return self->m_version;
+}
+
+//  writes the data member quint32 QSSGRenderItem2DData::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QSSGRenderItem2DData9m_version(
+    QSSGRenderItem2DData *self,
+    quint32 value) {
+  self->m_version = value;
+}

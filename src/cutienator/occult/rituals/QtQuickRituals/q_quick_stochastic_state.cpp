@@ -235,3 +235,88 @@ void ritual_list_drop_QQuickStochasticState_ptr(
 
 #endif  // QT_CONFIG(quick_sprite)
 #endif  // QT_CONFIG(quick_sprite)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_sprite)
+#if QT_CONFIG(quick_sprite)
+
+//  reads the data member QString QQuickStochasticState::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QQuickStochasticState6m_name(
+    QQuickStochasticState *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QQuickStochasticState::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStochasticState6m_name(
+    QQuickStochasticState *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QVariantMap QQuickStochasticState::m_to
+extern "C" Q_DECL_EXPORT
+QMap<QString, QVariant> *ritual_get_21QQuickStochasticState4m_to(
+    QQuickStochasticState *self) {
+  return &self->m_to;
+}
+
+//  writes the data member QVariantMap QQuickStochasticState::m_to
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStochasticState4m_to(
+    QQuickStochasticState *self,
+    const QMap<QString, QVariant> *value) {
+  self->m_to = *value;
+}
+
+//  reads the data member int QQuickStochasticState::m_duration
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickStochasticState10m_duration(
+    QQuickStochasticState *self) {
+  return self->m_duration;
+}
+
+//  writes the data member int QQuickStochasticState::m_duration
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStochasticState10m_duration(
+    QQuickStochasticState *self,
+    int value) {
+  self->m_duration = value;
+}
+
+//  reads the data member int QQuickStochasticState::m_durationVariation
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQuickStochasticState19m_durationVariation(
+    QQuickStochasticState *self) {
+  return self->m_durationVariation;
+}
+
+//  writes the data member int QQuickStochasticState::m_durationVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStochasticState19m_durationVariation(
+    QQuickStochasticState *self,
+    int value) {
+  self->m_durationVariation = value;
+}
+
+//  reads the data member bool QQuickStochasticState::m_randomStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickStochasticState13m_randomStart(
+    QQuickStochasticState *self) {
+  return self->m_randomStart;
+}
+
+//  writes the data member bool QQuickStochasticState::m_randomStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStochasticState13m_randomStart(
+    QQuickStochasticState *self,
+    bool value) {
+  self->m_randomStart = value;
+}
+
+#endif  // QT_CONFIG(quick_sprite)
+#endif  // QT_CONFIG(quick_sprite)

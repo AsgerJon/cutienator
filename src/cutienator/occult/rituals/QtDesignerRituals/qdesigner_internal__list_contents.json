@@ -30,6 +30,15 @@
     "ritual_ZN18qdesigner_internalneERKNS_12ListContentsES2_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN18qdesigner_internal12ListContentsD1Ev": ["nothing", "address"]
+    "ritual_ZN18qdesigner_internal12ListContentsD1Ev": ["nothing", "address"],
+    "ritual_ZN18qdesigner_internal12ListContentsC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal12ListContents7m_items": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal12ListContents7m_items": [
+      "nothing", "address", "address"
+    ]
   }
 }

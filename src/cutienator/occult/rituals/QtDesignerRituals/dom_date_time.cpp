@@ -181,3 +181,91 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11DomDateTime15clearElementDayEv(DomDateTime *self) {
   self->clearElementDay();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomDateTime::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_11DomDateTime10m_children(DomDateTime *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomDateTime::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime10m_children(DomDateTime *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomDateTime::m_hour
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomDateTime6m_hour(DomDateTime *self) {
+  return self->m_hour;
+}
+
+//  writes the data member int DomDateTime::m_hour
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime6m_hour(DomDateTime *self, int value) {
+  self->m_hour = value;
+}
+
+//  reads the data member int DomDateTime::m_minute
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomDateTime8m_minute(DomDateTime *self) {
+  return self->m_minute;
+}
+
+//  writes the data member int DomDateTime::m_minute
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime8m_minute(DomDateTime *self, int value) {
+  self->m_minute = value;
+}
+
+//  reads the data member int DomDateTime::m_second
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomDateTime8m_second(DomDateTime *self) {
+  return self->m_second;
+}
+
+//  writes the data member int DomDateTime::m_second
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime8m_second(DomDateTime *self, int value) {
+  self->m_second = value;
+}
+
+//  reads the data member int DomDateTime::m_year
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomDateTime6m_year(DomDateTime *self) {
+  return self->m_year;
+}
+
+//  writes the data member int DomDateTime::m_year
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime6m_year(DomDateTime *self, int value) {
+  self->m_year = value;
+}
+
+//  reads the data member int DomDateTime::m_month
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomDateTime7m_month(DomDateTime *self) {
+  return self->m_month;
+}
+
+//  writes the data member int DomDateTime::m_month
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime7m_month(DomDateTime *self, int value) {
+  self->m_month = value;
+}
+
+//  reads the data member int DomDateTime::m_day
+extern "C" Q_DECL_EXPORT
+int ritual_get_11DomDateTime5m_day(DomDateTime *self) {
+  return self->m_day;
+}
+
+//  writes the data member int DomDateTime::m_day
+extern "C" Q_DECL_EXPORT
+void ritual_set_11DomDateTime5m_day(DomDateTime *self, int value) {
+  self->m_day = value;
+}

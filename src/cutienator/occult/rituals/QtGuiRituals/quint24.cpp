@@ -30,3 +30,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN7quint24D1Ev(quint24 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  quint24::quint24(const quint24 &other)
+extern "C" Q_DECL_EXPORT
+quint24 *ritual_ZN7quint24C1ERKS_(const quint24 *other) {
+  return new quint24(*other);
+}

@@ -10,6 +10,17 @@
       "unsigned long long", "address", "address"
     ],
     "ritual_ZNK4QCss8Selector13pseudoElementEv": ["text", "address"],
-    "ritual_ZN4QCss8SelectorD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss8SelectorD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss8SelectorC1Ev": ["address"],
+    "ritual_ZN4QCss8SelectorC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss8Selector14basicSelectors": ["address", "address"],
+    "ritual_set_4QCss8Selector14basicSelectors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QCss__Selector": ["address"],
+    "ritual_list_add_QCss__Selector": ["nothing", "address", "address"],
+    "ritual_list_size_QCss__Selector": ["long long", "address"],
+    "ritual_list_at_QCss__Selector": ["address", "address", "long long"],
+    "ritual_list_drop_QCss__Selector": ["nothing", "address"]
   }
 }

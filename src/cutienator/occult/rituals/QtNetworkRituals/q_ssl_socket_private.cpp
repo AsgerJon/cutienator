@@ -896,3 +896,187 @@ bool *ritual_ZN17QSslSocketPrivate16readyReadPointerEv(
 }
 
 #endif  // QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(ssl)
+#include <QtNetwork/qsslerror.h>
+
+//  reads the data member bool QSslSocketPrivate::initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate11initialized(QSslSocketPrivate *self) {
+  return self->initialized;
+}
+
+//  writes the data member bool QSslSocketPrivate::initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate11initialized(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->initialized = value;
+}
+
+//  reads the data member QSslSocket::SslMode QSslSocketPrivate::mode
+extern "C" Q_DECL_EXPORT
+QSslSocket::SslMode ritual_get_17QSslSocketPrivate4mode(
+    QSslSocketPrivate *self) {
+  return self->mode;
+}
+
+//  writes the data member QSslSocket::SslMode QSslSocketPrivate::mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate4mode(
+    QSslSocketPrivate *self,
+    QSslSocket::SslMode value) {
+  self->mode = value;
+}
+
+//  reads the data member bool QSslSocketPrivate::autoStartHandshake
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate18autoStartHandshake(
+    QSslSocketPrivate *self) {
+  return self->autoStartHandshake;
+}
+
+//  writes the data member bool QSslSocketPrivate::autoStartHandshake
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate18autoStartHandshake(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->autoStartHandshake = value;
+}
+
+//  reads the data member bool QSslSocketPrivate::connectionEncrypted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate19connectionEncrypted(
+    QSslSocketPrivate *self) {
+  return self->connectionEncrypted;
+}
+
+//  writes the data member bool QSslSocketPrivate::connectionEncrypted
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate19connectionEncrypted(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->connectionEncrypted = value;
+}
+
+//  reads the data member bool QSslSocketPrivate::ignoreAllSslErrors
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate18ignoreAllSslErrors(
+    QSslSocketPrivate *self) {
+  return self->ignoreAllSslErrors;
+}
+
+//  writes the data member bool QSslSocketPrivate::ignoreAllSslErrors
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate18ignoreAllSslErrors(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->ignoreAllSslErrors = value;
+}
+
+//  reads the data member QList<QSslError>
+//      QSslSocketPrivate::ignoreErrorsList
+extern "C" Q_DECL_EXPORT
+QList<QSslError> *ritual_get_17QSslSocketPrivate16ignoreErrorsList(
+    QSslSocketPrivate *self) {
+  return &self->ignoreErrorsList;
+}
+
+//  writes the data member QList<QSslError>
+//      QSslSocketPrivate::ignoreErrorsList
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate16ignoreErrorsList(
+    QSslSocketPrivate *self,
+    const QList<QSslError> *value) {
+  self->ignoreErrorsList = *value;
+}
+
+//  reads the data member QSslConfigurationPrivate
+//      QSslSocketPrivate::configuration
+extern "C" Q_DECL_EXPORT
+QSslConfigurationPrivate *ritual_get_17QSslSocketPrivate13configuration(
+    QSslSocketPrivate *self) {
+  return &self->configuration;
+}
+
+//  reads the data member QString QSslSocketPrivate::verificationPeerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QSslSocketPrivate20verificationPeerName(
+    QSslSocketPrivate *self) {
+  return new QString(self->verificationPeerName);
+}
+
+//  writes the data member QString QSslSocketPrivate::verificationPeerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate20verificationPeerName(
+    QSslSocketPrivate *self,
+    const QString *value) {
+  self->verificationPeerName = *value;
+}
+
+//  reads the data member bool
+//      QSslSocketPrivate::allowRootCertOnDemandLoading
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate28allowRootCertOnDemandLoading(
+    QSslSocketPrivate *self) {
+  return self->allowRootCertOnDemandLoading;
+}
+
+//  writes the data member bool
+//      QSslSocketPrivate::allowRootCertOnDemandLoading
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate28allowRootCertOnDemandLoading(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->allowRootCertOnDemandLoading = value;
+}
+
+//  reads the data member QTcpSocket * QSslSocketPrivate::plainSocket
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_17QSslSocketPrivate11plainSocket(
+    QSslSocketPrivate *self) {
+  return self->plainSocket;
+}
+
+//  writes the data member QTcpSocket * QSslSocketPrivate::plainSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate11plainSocket(
+    QSslSocketPrivate *self,
+    QTcpSocket *value) {
+  self->plainSocket = value;
+}
+
+//  reads the data member bool QSslSocketPrivate::paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate6paused(QSslSocketPrivate *self) {
+  return self->paused;
+}
+
+//  writes the data member bool QSslSocketPrivate::paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate6paused(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->paused = value;
+}
+
+//  reads the data member bool QSslSocketPrivate::flushTriggered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QSslSocketPrivate14flushTriggered(
+    QSslSocketPrivate *self) {
+  return self->flushTriggered;
+}
+
+//  writes the data member bool QSslSocketPrivate::flushTriggered
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QSslSocketPrivate14flushTriggered(
+    QSslSocketPrivate *self,
+    bool value) {
+  self->flushTriggered = value;
+}
+
+#endif  // QT_CONFIG(ssl)

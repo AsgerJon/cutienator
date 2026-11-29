@@ -153,3 +153,86 @@ void ritual_drop_Qt3DRender_Render_Geometry__QList_Qt3DCore_QNodeId(
     QList<Qt3DCore::QNodeId> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Geometry::m_attributes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNodeId> *ritual_get_10Qt3DRender6Render8Geometry12m_attributes(
+    Qt3DRender::Render::Geometry *self) {
+  return &self->m_attributes;
+}
+
+//  writes the data member QList<Qt3DCore::QNodeId>
+//      Qt3DRender::Render::Geometry::m_attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Geometry12m_attributes(
+    Qt3DRender::Render::Geometry *self,
+    const QList<Qt3DCore::QNodeId> *value) {
+  self->m_attributes = *value;
+}
+
+//  reads the data member bool Qt3DRender::Render::Geometry::m_geometryDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DRender6Render8Geometry15m_geometryDirty(
+    Qt3DRender::Render::Geometry *self) {
+  return self->m_geometryDirty;
+}
+
+//  writes the data member bool Qt3DRender::Render::Geometry::m_geometryDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Geometry15m_geometryDirty(
+    Qt3DRender::Render::Geometry *self,
+    bool value) {
+  self->m_geometryDirty = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Geometry::m_boundingPositionAttribute
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render8Geometry27m_boundingPositionAttribute(
+    Qt3DRender::Render::Geometry *self) {
+  return &self->m_boundingPositionAttribute;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::Geometry::m_boundingPositionAttribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Geometry27m_boundingPositionAttribute(
+    Qt3DRender::Render::Geometry *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_boundingPositionAttribute = *value;
+}
+
+//  reads the data member QVector3D Qt3DRender::Render::Geometry::m_min
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render8Geometry5m_min(
+    Qt3DRender::Render::Geometry *self) {
+  return &self->m_min;
+}
+
+//  writes the data member QVector3D Qt3DRender::Render::Geometry::m_min
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Geometry5m_min(
+    Qt3DRender::Render::Geometry *self,
+    const QVector3D *value) {
+  self->m_min = *value;
+}
+
+//  reads the data member QVector3D Qt3DRender::Render::Geometry::m_max
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_10Qt3DRender6Render8Geometry5m_max(
+    Qt3DRender::Render::Geometry *self) {
+  return &self->m_max;
+}
+
+//  writes the data member QVector3D Qt3DRender::Render::Geometry::m_max
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render8Geometry5m_max(
+    Qt3DRender::Render::Geometry *self,
+    const QVector3D *value) {
+  self->m_max = *value;
+}

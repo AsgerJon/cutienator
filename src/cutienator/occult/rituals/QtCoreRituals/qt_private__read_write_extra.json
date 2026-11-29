@@ -5,6 +5,32 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QtPrivate14ReadWriteExtraD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate14ReadWriteExtraD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate14ReadWriteExtraC1Ev": ["address"],
+    "ritual_ZN9QtPrivate14ReadWriteExtraC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate14ReadWriteExtra14totalProcessed": [
+      "long long", "address"
+    ],
+    "ritual_set_9QtPrivate14ReadWriteExtra14totalProcessed": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9QtPrivate14ReadWriteExtra9spanIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_9QtPrivate14ReadWriteExtra9spanIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9QtPrivate14ReadWriteExtra10spanOffset": [
+      "long long", "address"
+    ],
+    "ritual_set_9QtPrivate14ReadWriteExtra10spanOffset": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_9QtPrivate14ReadWriteExtra8numSpans": [
+      "long long", "address"
+    ],
+    "ritual_set_9QtPrivate14ReadWriteExtra8numSpans": [
+      "nothing", "address", "long long"
+    ]
   }
 }

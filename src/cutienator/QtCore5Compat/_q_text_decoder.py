@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QTextDecoder that has a ritual and that Python can
   call so far, 3 names in all: 'toUnicode', 'hasFailure', 'needsMoreData'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QTextDecoder that Python can read are attributes, 1 in all: 'c'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +90,28 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextDecoder, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  c = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.GET
+  def _getC(self) -> Optional[QTextCodec]:
+    """
+    Reads Qt's data member 'const QTextCodec * QTextDecoder::c'.
+    """
+    #  reads the data member const QTextCodec * QTextDecoder::c
+    address = self.uglySide.call('ritual_get_12QTextDecoder1c')
+    from . import QTextCodec
+    return QTextCodec._cuteAt(address)
 
   def hasFailure(self) -> bool:
     """
@@ -114,6 +134,18 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @c.SET
+  def _setC(self, value: QTextCodec) -> None:
+    """
+    Writes Qt's data member 'const QTextCodec * QTextDecoder::c'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextCodec
+    if not isinstance(value, (QTextCodec, NoneType)):
+      raise TypeException('c', value, QTextCodec, NoneType)
+    #  writes the data member const QTextCodec * QTextDecoder::c
+    self.uglySide.call('ritual_set_12QTextDecoder1c', self._addressOf(value))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +232,8 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def toUnicode(self, chars: Optional[str], len: int) -> str:
+  @overload(bytes)
+  def toUnicode(self, chars: bytes) -> str:
     """
     Calls Qt's 'QString QTextDecoder::toUnicode(const char *chars, int len)'.
 
@@ -211,11 +242,9 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    chars : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     Returns
     -------
@@ -225,7 +254,7 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
     """
     #  QString QTextDecoder::toUnicode(const char *chars, int len)
     return self.uglySide.call(
-        'ritual_ZN12QTextDecoder9toUnicodeEPKci', self._bytesOf(chars), len,
+        'ritual_ZN12QTextDecoder9toUnicodeEPKci', chars, len(chars),
     )
 
   @overload(QByteArray)
@@ -254,16 +283,9 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
         self._valueOf(ba),
     )
 
-  @overload(QString, str, int)
-  @overload(QString, NoneType, int)
-  @overload(NoneType, str, int)
-  @overload(NoneType, NoneType, int)
-  def toUnicode(
-      self,
-      target: Optional[QString],
-      chars: Optional[str],
-      len: int,
-  ) -> None:
+  @overload(QString, bytes)
+  @overload(NoneType, bytes)
+  def toUnicode(self, target: Optional[QString], chars: bytes) -> None:
     """
     Calls Qt's 'void QTextDecoder::toUnicode(QString *target, const char
     *chars, int len)'.
@@ -277,15 +299,13 @@ class QTextDecoder(CuteMixin, metaclass=MetaCute):
       Passed on as the address of its C++ object. None is passed on as no
       object.
 
-    chars : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    chars : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  void QTextDecoder::toUnicode(QString *target, const char *chars, int
     #      len)
     self.uglySide.call(
         'ritual_ZN12QTextDecoder9toUnicodeEP7QStringPKci',
-        self._addressOf(target), self._bytesOf(chars), len,
+        self._addressOf(target), chars, len(chars),
     )

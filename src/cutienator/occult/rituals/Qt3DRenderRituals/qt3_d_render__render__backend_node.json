@@ -35,6 +35,12 @@
     ],
     "ritual_drop_Qt3DRender_Render_BackendNode__QSharedPointer_Qt3DRender_Render_RenderBackendResourceAccessor": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render11BackendNode10m_renderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render11BackendNode10m_renderer": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -40,13 +43,17 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QCollatorPrivate that has a ritual and that Python
   can call so far, 1 name in all: 'isC'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QCollatorPrivate that Python
+  can read are attributes, 6 in all: 'ref', 'locale', 'caseSensitivity',
+  'numericMode', 'ignorePunctuation', 'dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCollatorSortKey QCollatorPrivate::sortKeyFromData(CollatorKeyType
     &&data)': takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member CollatorType QCollatorPrivate::collator':
+    gives 'UCollator', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -94,12 +101,87 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCollatorPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  locale = Field()
+  caseSensitivity = Field()
+  numericMode = Field()
+  ignorePunctuation = Field()
+  dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QCollatorPrivate::ref' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QCollatorPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QCollatorPrivate::ref
+    address = self.uglySide.call('ritual_get_16QCollatorPrivate3ref')
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QCollatorPrivate::locale' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QCollatorPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QCollatorPrivate::locale
+    address = self.uglySide.call('ritual_get_16QCollatorPrivate6locale')
+    from . import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @caseSensitivity.GET
+  def _getCaseSensitivity(self) -> Qt.CaseSensitivity:
+    """
+    Reads Qt's data member 'Qt::CaseSensitivity
+    QCollatorPrivate::caseSensitivity'.
+    """
+    #  reads the data member Qt::CaseSensitivity
+    #      QCollatorPrivate::caseSensitivity
+    return Qt.CaseSensitivity(self.uglySide.call(
+        'ritual_get_16QCollatorPrivate15caseSensitivity',
+    ))
+
+  @numericMode.GET
+  def _getNumericMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCollatorPrivate::numericMode'.
+    """
+    #  reads the data member bool QCollatorPrivate::numericMode
+    return self.uglySide.call('ritual_get_16QCollatorPrivate11numericMode')
+
+  @ignorePunctuation.GET
+  def _getIgnorePunctuation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCollatorPrivate::ignorePunctuation'.
+    """
+    #  reads the data member bool QCollatorPrivate::ignorePunctuation
+    return self.uglySide.call(
+        'ritual_get_16QCollatorPrivate17ignorePunctuation',
+    )
+
+  @dirty.GET
+  def _getDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QCollatorPrivate::dirty'.
+    """
+    #  reads the data member bool QCollatorPrivate::dirty
+    return self.uglySide.call('ritual_get_16QCollatorPrivate5dirty')
 
   def isC(self) -> bool:
     """
@@ -113,6 +195,84 @@ class QCollatorPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QCollatorPrivate::ref'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QCollatorPrivate::ref
+    self.uglySide.call(
+        'ritual_set_16QCollatorPrivate3ref', self._valueOf(value),
+    )
+
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QCollatorPrivate::locale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QCollatorPrivate::locale
+    self.uglySide.call(
+        'ritual_set_16QCollatorPrivate6locale', self._valueOf(value),
+    )
+
+  @caseSensitivity.SET
+  def _setCaseSensitivity(self, value: Qt.CaseSensitivity) -> None:
+    """
+    Writes Qt's data member 'Qt::CaseSensitivity
+    QCollatorPrivate::caseSensitivity'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CaseSensitivity):
+      raise TypeException('caseSensitivity', value, Qt.CaseSensitivity)
+    #  writes the data member Qt::CaseSensitivity
+    #      QCollatorPrivate::caseSensitivity
+    self.uglySide.call(
+        'ritual_set_16QCollatorPrivate15caseSensitivity', value.value,
+    )
+
+  @numericMode.SET
+  def _setNumericMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCollatorPrivate::numericMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('numericMode', value, bool)
+    #  writes the data member bool QCollatorPrivate::numericMode
+    self.uglySide.call('ritual_set_16QCollatorPrivate11numericMode', value)
+
+  @ignorePunctuation.SET
+  def _setIgnorePunctuation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCollatorPrivate::ignorePunctuation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ignorePunctuation', value, bool)
+    #  writes the data member bool QCollatorPrivate::ignorePunctuation
+    self.uglySide.call(
+        'ritual_set_16QCollatorPrivate17ignorePunctuation', value,
+    )
+
+  @dirty.SET
+  def _setDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QCollatorPrivate::dirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dirty', value, bool)
+    #  writes the data member bool QCollatorPrivate::dirty
+    self.uglySide.call('ritual_set_16QCollatorPrivate5dirty', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -220,3 +220,53 @@ bool ritual_take_Qt3DCore_RunnableInterface(
     void *call) {
   return static_cast<CuteQt3DCore_RunnableInterface *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  Qt3DCore::RunnableInterface::RunnableInterface()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::RunnableInterface *ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev() {
+  return new CuteQt3DCore_RunnableInterface();
+}
+
+//  QList<Qt3DCore::RunnableInterface *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::RunnableInterface *> *ritual_list_make_Qt3DCore__RunnableInterface_ptr() {
+  return new QList<Qt3DCore::RunnableInterface *>();
+}
+
+//  void QList<Qt3DCore::RunnableInterface *>::append(const
+//      Qt3DCore::RunnableInterface * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__RunnableInterface_ptr(
+    QList<Qt3DCore::RunnableInterface *> *self,
+    Qt3DCore::RunnableInterface *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DCore::RunnableInterface *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__RunnableInterface_ptr(
+    const QList<Qt3DCore::RunnableInterface *> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::RunnableInterface * &QList<Qt3DCore::RunnableInterface
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::RunnableInterface *ritual_list_at_Qt3DCore__RunnableInterface_ptr(
+    const QList<Qt3DCore::RunnableInterface *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DCore::RunnableInterface *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__RunnableInterface_ptr(
+    QList<Qt3DCore::RunnableInterface *> *self) {
+  delete self;
+}

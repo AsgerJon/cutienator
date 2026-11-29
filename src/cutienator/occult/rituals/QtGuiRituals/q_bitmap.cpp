@@ -239,3 +239,13 @@ extern "C" Q_DECL_EXPORT
 bool ritual_take_QBitmap(QBitmap *self, const char *key, void *call) {
   return static_cast<CuteQBitmap *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBitmap::QBitmap(const QBitmap &other)
+extern "C" Q_DECL_EXPORT
+QBitmap *ritual_ZN7QBitmapC1ERKS_(const QBitmap *other) {
+  return new CuteQBitmap(*other);
+}

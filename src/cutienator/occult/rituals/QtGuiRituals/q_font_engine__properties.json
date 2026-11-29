@@ -5,6 +5,54 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QFontEngine10PropertiesD1Ev": ["nothing", "address"]
+    "ritual_ZN11QFontEngine10PropertiesD1Ev": ["nothing", "address"],
+    "ritual_ZN11QFontEngine10PropertiesC1Ev": ["address"],
+    "ritual_ZN11QFontEngine10PropertiesC1ERKS0_": ["address", "address"],
+    "ritual_get_11QFontEngine10Properties14postscriptName": [
+      "address", "address"
+    ],
+    "ritual_set_11QFontEngine10Properties14postscriptName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties9copyright": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties9copyright": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties11boundingBox": [
+      "address", "address"
+    ],
+    "ritual_set_11QFontEngine10Properties11boundingBox": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties8emSquare": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties8emSquare": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties6ascent": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties6ascent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties7descent": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties7descent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties7leading": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties7leading": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties11italicAngle": [
+      "address", "address"
+    ],
+    "ritual_set_11QFontEngine10Properties11italicAngle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties9capHeight": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties9capHeight": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFontEngine10Properties9lineWidth": ["address", "address"],
+    "ritual_set_11QFontEngine10Properties9lineWidth": [
+      "nothing", "address", "address"
+    ]
   }
 }

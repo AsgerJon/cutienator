@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QSetFenceForeignD1Ev(QSetFenceForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSetFenceForeign::QSetFenceForeign()
+extern "C" Q_DECL_EXPORT
+QSetFenceForeign *ritual_ZN16QSetFenceForeignC1Ev() {
+  return new QSetFenceForeign();
+}
+
+//  QSetFenceForeign::QSetFenceForeign(const QSetFenceForeign &other)
+extern "C" Q_DECL_EXPORT
+QSetFenceForeign *ritual_ZN16QSetFenceForeignC1ERKS_(
+    const QSetFenceForeign *other) {
+  return new QSetFenceForeign(*other);
+}

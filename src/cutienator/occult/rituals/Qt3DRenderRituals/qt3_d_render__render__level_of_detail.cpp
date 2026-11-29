@@ -159,3 +159,94 @@ void ritual_drop_Qt3DRender_Render_LevelOfDetail__QList_qreal(
     QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DRender/qlevelofdetailboundingsphere.h>
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::LevelOfDetail::m_camera
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_10Qt3DRender6Render13LevelOfDetail8m_camera(
+    Qt3DRender::Render::LevelOfDetail *self) {
+  return &self->m_camera;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DRender::Render::LevelOfDetail::m_camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13LevelOfDetail8m_camera(
+    Qt3DRender::Render::LevelOfDetail *self,
+    const Qt3DCore::QNodeId *value) {
+  self->m_camera = *value;
+}
+
+//  reads the data member int
+//      Qt3DRender::Render::LevelOfDetail::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender6Render13LevelOfDetail14m_currentIndex(
+    Qt3DRender::Render::LevelOfDetail *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int
+//      Qt3DRender::Render::LevelOfDetail::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13LevelOfDetail14m_currentIndex(
+    Qt3DRender::Render::LevelOfDetail *self,
+    int value) {
+  self->m_currentIndex = value;
+}
+
+//  reads the data member QLevelOfDetail::ThresholdType
+//      Qt3DRender::Render::LevelOfDetail::m_thresholdType
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLevelOfDetail::ThresholdType ritual_get_10Qt3DRender6Render13LevelOfDetail15m_thresholdType(
+    Qt3DRender::Render::LevelOfDetail *self) {
+  return self->m_thresholdType;
+}
+
+//  writes the data member QLevelOfDetail::ThresholdType
+//      Qt3DRender::Render::LevelOfDetail::m_thresholdType
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13LevelOfDetail15m_thresholdType(
+    Qt3DRender::Render::LevelOfDetail *self,
+    Qt3DRender::QLevelOfDetail::ThresholdType value) {
+  self->m_thresholdType = value;
+}
+
+//  reads the data member QList<qreal>
+//      Qt3DRender::Render::LevelOfDetail::m_thresholds
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_10Qt3DRender6Render13LevelOfDetail12m_thresholds(
+    Qt3DRender::Render::LevelOfDetail *self) {
+  return &self->m_thresholds;
+}
+
+//  writes the data member QList<qreal>
+//      Qt3DRender::Render::LevelOfDetail::m_thresholds
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13LevelOfDetail12m_thresholds(
+    Qt3DRender::Render::LevelOfDetail *self,
+    const QList<double> *value) {
+  self->m_thresholds = *value;
+}
+
+//  reads the data member QLevelOfDetailBoundingSphere
+//      Qt3DRender::Render::LevelOfDetail::m_volumeOverride
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QLevelOfDetailBoundingSphere *ritual_get_10Qt3DRender6Render13LevelOfDetail16m_volumeOverride(
+    Qt3DRender::Render::LevelOfDetail *self) {
+  return &self->m_volumeOverride;
+}
+
+//  writes the data member QLevelOfDetailBoundingSphere
+//      Qt3DRender::Render::LevelOfDetail::m_volumeOverride
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render13LevelOfDetail16m_volumeOverride(
+    Qt3DRender::Render::LevelOfDetail *self,
+    const Qt3DRender::QLevelOfDetailBoundingSphere *value) {
+  self->m_volumeOverride = *value;
+}

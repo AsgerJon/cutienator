@@ -188,3 +188,71 @@ QTextCharFormat *ritual_ZNK21QTextFormatCollection17defaultTextFormatEv(
     const QTextFormatCollection *self) {
   return new QTextCharFormat(self->defaultTextFormat());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member FormatVector QTextFormatCollection::formats
+extern "C" Q_DECL_EXPORT
+QList<QTextFormat> *ritual_get_21QTextFormatCollection7formats(
+    QTextFormatCollection *self) {
+  return &self->formats;
+}
+
+//  writes the data member FormatVector QTextFormatCollection::formats
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTextFormatCollection7formats(
+    QTextFormatCollection *self,
+    const QList<QTextFormat> *value) {
+  self->formats = *value;
+}
+
+//  reads the data member QList<qint32> QTextFormatCollection::objFormats
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_21QTextFormatCollection10objFormats(
+    QTextFormatCollection *self) {
+  return &self->objFormats;
+}
+
+//  writes the data member QList<qint32> QTextFormatCollection::objFormats
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTextFormatCollection10objFormats(
+    QTextFormatCollection *self,
+    const QList<int> *value) {
+  self->objFormats = *value;
+}
+
+//  reads the data member QFont QTextFormatCollection::defaultFnt
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_21QTextFormatCollection10defaultFnt(
+    QTextFormatCollection *self) {
+  return &self->defaultFnt;
+}
+
+//  writes the data member QFont QTextFormatCollection::defaultFnt
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTextFormatCollection10defaultFnt(
+    QTextFormatCollection *self,
+    const QFont *value) {
+  self->defaultFnt = *value;
+}
+
+//  reads the data member QTextCharFormat
+//      QTextFormatCollection::defaultFormat
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_get_21QTextFormatCollection13defaultFormat(
+    QTextFormatCollection *self) {
+  return &self->defaultFormat;
+}
+
+//  writes the data member QTextCharFormat
+//      QTextFormatCollection::defaultFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QTextFormatCollection13defaultFormat(
+    QTextFormatCollection *self,
+    const QTextCharFormat *value) {
+  self->defaultFormat = *value;
+}

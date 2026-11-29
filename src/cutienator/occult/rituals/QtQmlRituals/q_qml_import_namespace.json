@@ -16,6 +16,19 @@
     "ritual_ZNK19QQmlImportNamespace12needsSortingEv": ["bool", "address"],
     "ritual_ZN19QQmlImportNamespace15setNeedsSortingEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_ZN19QQmlImportNamespaceC1ERKS_": ["address", "address"],
+    "ritual_get_19QQmlImportNamespace7imports": ["address", "address"],
+    "ritual_set_19QQmlImportNamespace7imports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlImportNamespace6prefix": ["address", "address"],
+    "ritual_set_19QQmlImportNamespace6prefix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QQmlImportNamespace13nextNamespace": ["address", "address"],
+    "ritual_set_19QQmlImportNamespace13nextNamespace": [
+      "nothing", "address", "address"
     ]
   }
 }

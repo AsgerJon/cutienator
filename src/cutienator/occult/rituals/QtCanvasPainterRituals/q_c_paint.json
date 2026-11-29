@@ -5,6 +5,24 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN7QCPaintD1Ev": ["nothing", "address"]
+    "ritual_ZN7QCPaintD1Ev": ["nothing", "address"],
+    "ritual_ZN7QCPaintC1Ev": ["address"],
+    "ritual_ZN7QCPaintC1ERKS_": ["address", "address"],
+    "ritual_get_7QCPaint9transform": ["address", "address"],
+    "ritual_set_7QCPaint9transform": ["nothing", "address", "address"],
+    "ritual_get_7QCPaint10innerColor": ["address", "address"],
+    "ritual_set_7QCPaint10innerColor": ["nothing", "address", "address"],
+    "ritual_get_7QCPaint10outerColor": ["address", "address"],
+    "ritual_set_7QCPaint10outerColor": ["nothing", "address", "address"],
+    "ritual_get_7QCPaint9brushType": ["int", "address"],
+    "ritual_set_7QCPaint9brushType": ["nothing", "address", "int"],
+    "ritual_get_7QCPaint7imageId": ["int", "address"],
+    "ritual_set_7QCPaint7imageId": ["nothing", "address", "int"],
+    "ritual_get_7QCPaint6radius": ["float", "address"],
+    "ritual_set_7QCPaint6radius": ["nothing", "address", "float"],
+    "ritual_get_7QCPaint7feather": ["float", "address"],
+    "ritual_set_7QCPaint7feather": ["nothing", "address", "float"],
+    "ritual_get_7QCPaint5alpha": ["float", "address"],
+    "ritual_set_7QCPaint5alpha": ["nothing", "address", "float"]
   }
 }

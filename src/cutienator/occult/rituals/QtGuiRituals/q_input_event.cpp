@@ -202,3 +202,59 @@ void ritual_own_ZN11QInputEvent12setTimestampEy(
     quint64 timestamp) {
   self->QInputEvent::setTimestamp(timestamp);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QInputDevice * QInputEvent::m_dev
+extern "C" Q_DECL_EXPORT
+const QInputDevice *ritual_get_11QInputEvent5m_dev(QInputEvent *self) {
+  return self->m_dev;
+}
+
+//  writes the data member const QInputDevice * QInputEvent::m_dev
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QInputEvent5m_dev(
+    QInputEvent *self,
+    const QInputDevice *value) {
+  self->m_dev = value;
+}
+
+//  reads the data member quint64 QInputEvent::m_timeStamp
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_11QInputEvent11m_timeStamp(QInputEvent *self) {
+  return self->m_timeStamp;
+}
+
+//  writes the data member quint64 QInputEvent::m_timeStamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QInputEvent11m_timeStamp(
+    QInputEvent *self,
+    quint64 value) {
+  self->m_timeStamp = value;
+}
+
+//  reads the data member Qt::KeyboardModifiers QInputEvent::m_modState
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QInputEvent10m_modState(QInputEvent *self) {
+  return static_cast<int>(self->m_modState.toInt());
+}
+
+//  writes the data member Qt::KeyboardModifiers QInputEvent::m_modState
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QInputEvent10m_modState(QInputEvent *self, int value) {
+  self->m_modState = QFlags<Qt::KeyboardModifier>::fromInt(value);
+}
+
+//  reads the data member quint32 QInputEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_11QInputEvent10m_reserved(QInputEvent *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member quint32 QInputEvent::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QInputEvent10m_reserved(QInputEvent *self, quint32 value) {
+  self->m_reserved = value;
+}

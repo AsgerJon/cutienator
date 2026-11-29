@@ -50,6 +50,22 @@
     ],
     "ritual_drop_QQuickFileNameFilter__QSharedPointer_QFileDialogOptions": [
       "nothing", "address"
+    ],
+    "ritual_get_20QQuickFileNameFilter7m_index": ["int", "address"],
+    "ritual_set_20QQuickFileNameFilter7m_index": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickFileNameFilter6m_name": ["text", "address"],
+    "ritual_set_20QQuickFileNameFilter6m_name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QQuickFileNameFilter12m_extensions": ["address", "address"],
+    "ritual_set_20QQuickFileNameFilter12m_extensions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickFileNameFilter7m_globs": ["address", "address"],
+    "ritual_set_20QQuickFileNameFilter7m_globs": [
+      "nothing", "address", "address"
     ]
   }
 }

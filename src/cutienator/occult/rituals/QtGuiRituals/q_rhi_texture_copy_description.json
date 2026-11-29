@@ -48,6 +48,49 @@
     "ritual_ZN26QRhiTextureCopyDescription21setDestinationTopLeftERK6QPoint": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN26QRhiTextureCopyDescriptionD1Ev": ["nothing", "address"]
+    "ritual_ZN26QRhiTextureCopyDescriptionD1Ev": ["nothing", "address"],
+    "ritual_ZN26QRhiTextureCopyDescriptionC1ERKS_": ["address", "address"],
+    "ritual_get_26QRhiTextureCopyDescription11m_pixelSize": [
+      "address", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription11m_pixelSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRhiTextureCopyDescription13m_sourceLayer": [
+      "int", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription13m_sourceLayer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QRhiTextureCopyDescription13m_sourceLevel": [
+      "int", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription13m_sourceLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QRhiTextureCopyDescription15m_sourceTopLeft": [
+      "address", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription15m_sourceTopLeft": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRhiTextureCopyDescription18m_destinationLayer": [
+      "int", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription18m_destinationLayer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QRhiTextureCopyDescription18m_destinationLevel": [
+      "int", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription18m_destinationLevel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QRhiTextureCopyDescription20m_destinationTopLeft": [
+      "address", "address"
+    ],
+    "ritual_set_26QRhiTextureCopyDescription20m_destinationTopLeft": [
+      "nothing", "address", "address"
+    ]
   }
 }

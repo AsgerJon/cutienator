@@ -80,6 +80,10 @@
     ],
     "ritual_drop_QWaylandXdgSurface__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_18QWaylandXdgSurface10m_children": ["address", "address"],
+    "ritual_set_18QWaylandXdgSurface10m_children": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -13,3 +13,94 @@ void ritual_ZN26QRemoteObjectInternalTypes8EnumPairD1Ev(
     QRemoteObjectInternalTypes::EnumPair *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qlist.h>
+
+//  QRemoteObjectInternalTypes::EnumPair::EnumPair()
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::EnumPair *ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1Ev() {
+  return new QRemoteObjectInternalTypes::EnumPair();
+}
+
+//  QRemoteObjectInternalTypes::EnumPair::EnumPair(const
+//      QRemoteObjectInternalTypes::EnumPair &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::EnumPair *ritual_ZN26QRemoteObjectInternalTypes8EnumPairC1ERKS0_(
+    const QRemoteObjectInternalTypes::EnumPair *other) {
+  return new QRemoteObjectInternalTypes::EnumPair(*other);
+}
+
+//  reads the data member QByteArray
+//      QRemoteObjectInternalTypes::EnumPair::name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QRemoteObjectInternalTypes8EnumPair4name(
+    QRemoteObjectInternalTypes::EnumPair *self) {
+  return &self->name;
+}
+
+//  writes the data member QByteArray
+//      QRemoteObjectInternalTypes::EnumPair::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes8EnumPair4name(
+    QRemoteObjectInternalTypes::EnumPair *self,
+    const QByteArray *value) {
+  self->name = *value;
+}
+
+//  reads the data member int QRemoteObjectInternalTypes::EnumPair::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QRemoteObjectInternalTypes8EnumPair5value(
+    QRemoteObjectInternalTypes::EnumPair *self) {
+  return self->value;
+}
+
+//  writes the data member int QRemoteObjectInternalTypes::EnumPair::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QRemoteObjectInternalTypes8EnumPair5value(
+    QRemoteObjectInternalTypes::EnumPair *self,
+    int value) {
+  self->value = value;
+}
+
+//  QList<QRemoteObjectInternalTypes::EnumPair>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QRemoteObjectInternalTypes::EnumPair> *ritual_list_make_QRemoteObjectInternalTypes__EnumPair() {
+  return new QList<QRemoteObjectInternalTypes::EnumPair>();
+}
+
+//  void QList<QRemoteObjectInternalTypes::EnumPair>::append(const
+//      QRemoteObjectInternalTypes::EnumPair &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QRemoteObjectInternalTypes__EnumPair(
+    QList<QRemoteObjectInternalTypes::EnumPair> *self,
+    const QRemoteObjectInternalTypes::EnumPair *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QRemoteObjectInternalTypes::EnumPair>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QRemoteObjectInternalTypes__EnumPair(
+    const QList<QRemoteObjectInternalTypes::EnumPair> *self) {
+  return self->size();
+}
+
+//  const QRemoteObjectInternalTypes::EnumPair
+//      &QList<QRemoteObjectInternalTypes::EnumPair>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QRemoteObjectInternalTypes::EnumPair *ritual_list_at_QRemoteObjectInternalTypes__EnumPair(
+    const QList<QRemoteObjectInternalTypes::EnumPair> *self,
+    long long index) {
+  return new QRemoteObjectInternalTypes::EnumPair(self->at(index));
+}
+
+//  QList<QRemoteObjectInternalTypes::EnumPair>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QRemoteObjectInternalTypes__EnumPair(
+    QList<QRemoteObjectInternalTypes::EnumPair> *self) {
+  delete self;
+}

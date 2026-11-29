@@ -40,6 +40,33 @@
     ],
     "ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18qdesigner_internal29PropertySheetTranslatableDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18qdesigner_internal29PropertySheetTranslatableData14m_translatable": [
+      "bool", "address"
+    ],
+    "ritual_set_18qdesigner_internal29PropertySheetTranslatableData14m_translatable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18qdesigner_internal29PropertySheetTranslatableData16m_disambiguation": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal29PropertySheetTranslatableData16m_disambiguation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal29PropertySheetTranslatableData9m_comment": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal29PropertySheetTranslatableData9m_comment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal29PropertySheetTranslatableData4m_id": [
+      "text", "address"
+    ],
+    "ritual_set_18qdesigner_internal29PropertySheetTranslatableData4m_id": [
+      "nothing", "address", "text"
     ]
   }
 }

@@ -23,6 +23,40 @@
     ],
     "ritual_take_QQuickShapeStrokeRunnable": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable8orphaned": ["bool", "address"],
+    "ritual_set_25QQuickShapeStrokeRunnable8orphaned": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable4path": ["address", "address"],
+    "ritual_set_25QQuickShapeStrokeRunnable4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable3pen": ["address", "address"],
+    "ritual_set_25QQuickShapeStrokeRunnable3pen": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable11strokeColor": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShapeStrokeRunnable11strokeColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable8clipSize": ["address", "address"],
+    "ritual_set_25QQuickShapeStrokeRunnable8clipSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable18triangulationScale": [
+      "double", "address"
+    ],
+    "ritual_set_25QQuickShapeStrokeRunnable18triangulationScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_25QQuickShapeStrokeRunnable14strokeVertices": [
+      "address", "address"
+    ],
+    "ritual_set_25QQuickShapeStrokeRunnable14strokeVertices": [
+      "nothing", "address", "address"
     ]
   }
 }

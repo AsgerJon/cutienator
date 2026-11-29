@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QList
@@ -63,7 +65,9 @@ class ActionView(QStackedWidget):
   'contextMenuRequested', 'currentActionChanged', 'activated',
   'selectionChanged', 'resourceImageDropped', 'slotCurrentChanged'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's qdesigner_internal::ActionView
+  that Python can read are attributes, 3 in all: 'm_model',
+  'm_actionTreeView', 'm_actionListView'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -115,12 +119,63 @@ class ActionView(QStackedWidget):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ActionView, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_model = Field()
+  m_actionTreeView = Field()
+  m_actionListView = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[qdesigner_internal.ActionModel]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ActionModel *
+    qdesigner_internal::ActionView::m_model'.
+    """
+    #  reads the data member ActionModel *
+    #      qdesigner_internal::ActionView::m_model
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionView7m_model',
+    )
+    return qdesigner_internal.ActionModel._cuteAt(address)
+
+  @m_actionTreeView.GET
+  def _getM_actionTreeView(
+      self,
+  ) -> Optional[qdesigner_internal.ActionTreeView]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ActionTreeView *
+    qdesigner_internal::ActionView::m_actionTreeView'.
+    """
+    #  reads the data member ActionTreeView *
+    #      qdesigner_internal::ActionView::m_actionTreeView
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionView16m_actionTreeView',
+    )
+    return qdesigner_internal.ActionTreeView._cuteAt(address)
+
+  @m_actionListView.GET
+  def _getM_actionListView(
+      self,
+  ) -> Optional[qdesigner_internal.ActionListView]:
+    """
+    Reads Qt's data member 'qdesigner_internal::ActionListView *
+    qdesigner_internal::ActionView::m_actionListView'.
+    """
+    #  reads the data member ActionListView *
+    #      qdesigner_internal::ActionView::m_actionListView
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ActionView16m_actionListView',
+    )
+    return qdesigner_internal.ActionListView._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -265,6 +320,63 @@ class ActionView(QStackedWidget):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_model.SET
+  def _setM_model(self, value: qdesigner_internal.ActionModel) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ActionModel *
+    qdesigner_internal::ActionView::m_model'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ActionModel, NoneType)):
+      raise TypeException(
+          'm_model', value, qdesigner_internal.ActionModel, NoneType)
+    #  writes the data member ActionModel *
+    #      qdesigner_internal::ActionView::m_model
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionView7m_model',
+        self._addressOf(value),
+    )
+
+  @m_actionTreeView.SET
+  def _setM_actionTreeView(
+      self,
+      value: qdesigner_internal.ActionTreeView,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ActionTreeView *
+    qdesigner_internal::ActionView::m_actionTreeView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ActionTreeView, NoneType)):
+      raise TypeException(
+          'm_actionTreeView', value, qdesigner_internal.ActionTreeView, NoneType)
+    #  writes the data member ActionTreeView *
+    #      qdesigner_internal::ActionView::m_actionTreeView
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionView16m_actionTreeView',
+        self._addressOf(value),
+    )
+
+  @m_actionListView.SET
+  def _setM_actionListView(
+      self,
+      value: qdesigner_internal.ActionListView,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::ActionListView *
+    qdesigner_internal::ActionView::m_actionListView'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.ActionListView, NoneType)):
+      raise TypeException(
+          'm_actionListView', value, qdesigner_internal.ActionListView, NoneType)
+    #  writes the data member ActionListView *
+    #      qdesigner_internal::ActionView::m_actionListView
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ActionView16m_actionListView',
+        self._addressOf(value),
+    )
 
   @overload(int)
   def setViewMode(self, lm: int) -> None:

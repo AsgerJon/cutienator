@@ -16,6 +16,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,6 +58,9 @@ class XLogYPolarDomain(PolarDomain):
   'zoomIn', 'zoomOut', 'move', 'calculateDomainPoint', 'attachAxis',
   'detachAxis', 'handleVerticalAxisBaseChanged', 'toAngularCoordinate',
   'toRadialCoordinate'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's XLogYPolarDomain that Python can read are
+  attributes, 3 in all: 'm_logInnerY', 'm_logOuterY', 'm_logBaseY'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -160,12 +165,44 @@ class XLogYPolarDomain(PolarDomain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's XLogYPolarDomain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_logInnerY = Field()
+  m_logOuterY = Field()
+  m_logBaseY = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logInnerY.GET
+  def _getM_logInnerY(self) -> float:
+    """
+    Reads Qt's data member 'qreal XLogYPolarDomain::m_logInnerY'.
+    """
+    #  reads the data member qreal XLogYPolarDomain::m_logInnerY
+    return self.uglySide.call('ritual_get_16XLogYPolarDomain11m_logInnerY')
+
+  @m_logOuterY.GET
+  def _getM_logOuterY(self) -> float:
+    """
+    Reads Qt's data member 'qreal XLogYPolarDomain::m_logOuterY'.
+    """
+    #  reads the data member qreal XLogYPolarDomain::m_logOuterY
+    return self.uglySide.call('ritual_get_16XLogYPolarDomain11m_logOuterY')
+
+  @m_logBaseY.GET
+  def _getM_logBaseY(self) -> float:
+    """
+    Reads Qt's data member 'qreal XLogYPolarDomain::m_logBaseY'.
+    """
+    #  reads the data member qreal XLogYPolarDomain::m_logBaseY
+    return self.uglySide.call('ritual_get_16XLogYPolarDomain10m_logBaseY')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -295,6 +332,39 @@ class XLogYPolarDomain(PolarDomain):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_logInnerY.SET
+  def _setM_logInnerY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal XLogYPolarDomain::m_logInnerY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logInnerY', value, int, float)
+    #  writes the data member qreal XLogYPolarDomain::m_logInnerY
+    self.uglySide.call('ritual_set_16XLogYPolarDomain11m_logInnerY', value)
+
+  @m_logOuterY.SET
+  def _setM_logOuterY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal XLogYPolarDomain::m_logOuterY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logOuterY', value, int, float)
+    #  writes the data member qreal XLogYPolarDomain::m_logOuterY
+    self.uglySide.call('ritual_set_16XLogYPolarDomain11m_logOuterY', value)
+
+  @m_logBaseY.SET
+  def _setM_logBaseY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal XLogYPolarDomain::m_logBaseY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logBaseY', value, int, float)
+    #  writes the data member qreal XLogYPolarDomain::m_logBaseY
+    self.uglySide.call('ritual_set_16XLogYPolarDomain10m_logBaseY', value)
 
   @overload(float, float, float, float)
   def setRange(

@@ -18,3 +18,55 @@ void ritual_ZN26QIORingRequestOffsetFdBaseD1Ev(
 }
 
 #endif  // (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))
+
+//  QIORingRequestOffsetFdBase::QIORingRequestOffsetFdBase()
+extern "C" Q_DECL_EXPORT
+QIORingRequestOffsetFdBase *ritual_ZN26QIORingRequestOffsetFdBaseC1Ev() {
+  return new QIORingRequestOffsetFdBase();
+}
+
+//  QIORingRequestOffsetFdBase::QIORingRequestOffsetFdBase(const
+//      QIORingRequestOffsetFdBase &other)
+extern "C" Q_DECL_EXPORT
+QIORingRequestOffsetFdBase *ritual_ZN26QIORingRequestOffsetFdBaseC1ERKS_(
+    const QIORingRequestOffsetFdBase *other) {
+  return new QIORingRequestOffsetFdBase(*other);
+}
+
+//  reads the data member qintptr QIORingRequestOffsetFdBase::fd
+extern "C" Q_DECL_EXPORT
+qintptr ritual_get_26QIORingRequestOffsetFdBase2fd(
+    QIORingRequestOffsetFdBase *self) {
+  return self->fd;
+}
+
+//  writes the data member qintptr QIORingRequestOffsetFdBase::fd
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIORingRequestOffsetFdBase2fd(
+    QIORingRequestOffsetFdBase *self,
+    qintptr value) {
+  self->fd = value;
+}
+
+//  reads the data member quint64 QIORingRequestOffsetFdBase::offset
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_26QIORingRequestOffsetFdBase6offset(
+    QIORingRequestOffsetFdBase *self) {
+  return self->offset;
+}
+
+//  writes the data member quint64 QIORingRequestOffsetFdBase::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QIORingRequestOffsetFdBase6offset(
+    QIORingRequestOffsetFdBase *self,
+    quint64 value) {
+  self->offset = value;
+}
+
+#endif  // (QT_CONFIG(liburing)) || (QT_CONFIG(windows_ioring))

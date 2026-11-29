@@ -151,3 +151,80 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QGlyphLayoutD1Ev(QGlyphLayout *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGlyphLayout::QGlyphLayout(const QGlyphLayout &other)
+extern "C" Q_DECL_EXPORT
+QGlyphLayout *ritual_ZN12QGlyphLayoutC1ERKS_(const QGlyphLayout *other) {
+  return new QGlyphLayout(*other);
+}
+
+//  reads the data member QFixedPoint * QGlyphLayout::offsets
+extern "C" Q_DECL_EXPORT
+QFixedPoint *ritual_get_12QGlyphLayout7offsets(QGlyphLayout *self) {
+  return self->offsets;
+}
+
+//  writes the data member QFixedPoint * QGlyphLayout::offsets
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGlyphLayout7offsets(
+    QGlyphLayout *self,
+    QFixedPoint *value) {
+  self->offsets = value;
+}
+
+//  reads the data member QFixed * QGlyphLayout::advances
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_get_12QGlyphLayout8advances(QGlyphLayout *self) {
+  return self->advances;
+}
+
+//  writes the data member QFixed * QGlyphLayout::advances
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGlyphLayout8advances(QGlyphLayout *self, QFixed *value) {
+  self->advances = value;
+}
+
+//  reads the data member QGlyphJustification * QGlyphLayout::justifications
+extern "C" Q_DECL_EXPORT
+QGlyphJustification *ritual_get_12QGlyphLayout14justifications(
+    QGlyphLayout *self) {
+  return self->justifications;
+}
+
+//  writes the data member QGlyphJustification * QGlyphLayout::justifications
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGlyphLayout14justifications(
+    QGlyphLayout *self,
+    QGlyphJustification *value) {
+  self->justifications = value;
+}
+
+//  reads the data member QGlyphAttributes * QGlyphLayout::attributes
+extern "C" Q_DECL_EXPORT
+QGlyphAttributes *ritual_get_12QGlyphLayout10attributes(QGlyphLayout *self) {
+  return self->attributes;
+}
+
+//  writes the data member QGlyphAttributes * QGlyphLayout::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGlyphLayout10attributes(
+    QGlyphLayout *self,
+    QGlyphAttributes *value) {
+  self->attributes = value;
+}
+
+//  reads the data member int QGlyphLayout::numGlyphs
+extern "C" Q_DECL_EXPORT
+int ritual_get_12QGlyphLayout9numGlyphs(QGlyphLayout *self) {
+  return self->numGlyphs;
+}
+
+//  writes the data member int QGlyphLayout::numGlyphs
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QGlyphLayout9numGlyphs(QGlyphLayout *self, int value) {
+  self->numGlyphs = value;
+}

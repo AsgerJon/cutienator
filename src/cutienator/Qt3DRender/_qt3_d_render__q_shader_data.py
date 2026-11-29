@@ -13,6 +13,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
@@ -330,3 +331,17 @@ class QShaderData(Qt3DCore.QComponent):
         "Qt's 'PropertyReaderInterfacePtr "
         "Qt3DRender::QShaderData::propertyReader() const': gives a type "
         "Python has no way to take yet.")
+
+
+#  Qt's 'QList<Qt3DRender::QShaderData *>': the list of
+#  Qt3DRender::QShaderData, which 'QList[QShaderData]' gives. It is made
+#  here, so that there is one as soon as there can be a
+#  Qt3DRender::QShaderData.
+QList.createKind(
+    QShaderData, 'address',
+    make='ritual_list_make_Qt3DRender__QShaderData_ptr',
+    add='ritual_list_add_Qt3DRender__QShaderData_ptr',
+    size='ritual_list_size_Qt3DRender__QShaderData_ptr',
+    at='ritual_list_at_Qt3DRender__QShaderData_ptr',
+    drop='ritual_list_drop_Qt3DRender__QShaderData_ptr',
+)

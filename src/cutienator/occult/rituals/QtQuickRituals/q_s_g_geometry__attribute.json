@@ -10,6 +10,34 @@
     "ritual_ZN11QSGGeometry9Attribute23createWithAttributeTypeEiiiNS_13AttributeTypeE": [
       "address", "int", "int", "int", "int"
     ],
-    "ritual_ZN11QSGGeometry9AttributeD1Ev": ["nothing", "address"]
+    "ritual_ZN11QSGGeometry9AttributeD1Ev": ["nothing", "address"],
+    "ritual_ZN11QSGGeometry9AttributeC1Ev": ["address"],
+    "ritual_ZN11QSGGeometry9AttributeC1ERKS0_": ["address", "address"],
+    "ritual_get_11QSGGeometry9Attribute8position": ["int", "address"],
+    "ritual_set_11QSGGeometry9Attribute8position": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QSGGeometry9Attribute9tupleSize": ["int", "address"],
+    "ritual_set_11QSGGeometry9Attribute9tupleSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QSGGeometry9Attribute4type": ["int", "address"],
+    "ritual_set_11QSGGeometry9Attribute4type": ["nothing", "address", "int"],
+    "ritual_get_11QSGGeometry9Attribute18isVertexCoordinate": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGGeometry9Attribute18isVertexCoordinate": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11QSGGeometry9Attribute13attributeType": ["int", "address"],
+    "ritual_set_11QSGGeometry9Attribute13attributeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_11QSGGeometry9Attribute8reserved": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_11QSGGeometry9Attribute8reserved": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -10,6 +10,33 @@
     ],
     "ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRunStatsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore32QSystemInformationServicePrivate11JobRunStatsC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats9startTime": [
+      "long long", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats9startTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats7endTime": [
+      "long long", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats7endTime": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats5jobId": [
+      "address", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats5jobId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats8threadId": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_8Qt3DCore32QSystemInformationServicePrivate11JobRunStats8threadId": [
+      "nothing", "address", "unsigned long long"
     ]
   }
 }

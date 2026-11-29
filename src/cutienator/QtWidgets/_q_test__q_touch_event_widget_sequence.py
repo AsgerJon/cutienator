@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +57,9 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   Every function of Qt's QTest::QTouchEventWidgetSequence that has a ritual
   and that Python can call so far, 6 names in all: 'press', 'move',
   'release', 'stationary', 'commit', 'mapToScreen'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QTest::QTouchEventWidgetSequence that Python can read are attributes, 1 in
+  all: 'targetWidget'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +110,12 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTest::QTouchEventWidgetSequence, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  targetWidget = Field()
 
   #  Virtual Variables
 
@@ -112,9 +123,40 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @targetWidget.GET
+  def _getTargetWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    QTest::QTouchEventWidgetSequence::targetWidget'.
+    """
+    #  reads the data member QWidget *
+    #      QTest::QTouchEventWidgetSequence::targetWidget
+    address = self.uglySide.call(
+        'ritual_get_5QTest25QTouchEventWidgetSequence12targetWidget',
+    )
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @targetWidget.SET
+  def _setTargetWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    QTest::QTouchEventWidgetSequence::targetWidget'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('targetWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      QTest::QTouchEventWidgetSequence::targetWidget
+    self.uglySide.call(
+        'ritual_set_5QTest25QTouchEventWidgetSequence12targetWidget',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,6 +165,18 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTouchEventWidgetSequence:
+    """
+    Gives a new QTest::QTouchEventWidgetSequence made by Qt's copy
+    constructor: a C++ QTest::QTouchEventWidgetSequence of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QTouchEventWidgetSequence(self)
+
+  def __deepcopy__(self, memo: dict) -> QTouchEventWidgetSequence:
+    """As '__copy__': C++ copies a QTest::QTouchEventWidgetSequence whole."""
+    return QTouchEventWidgetSequence(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +221,31 @@ class QTouchEventWidgetSequence(QTest.QTouchEventSequence):
         'ritual_ZN5QTest25QTouchEventWidgetSequenceC1EP7QWidgetP15QPointing'
         'Deviceb',
         self._addressOf(widget), self._addressOf(aDevice), autoCommit,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTouchEventWidgetSequence) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(const
+    QTest::QTouchEventWidgetSequence &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtest-qtoucheventwidgetsequence.html
+
+    Parameters
+    ----------
+
+    other : QTouchEventWidgetSequence
+      Passed on as a value: Qt reads the C++
+      QTest::QTouchEventWidgetSequence, which stays Python's own.
+    """
+    #  QTest::QTouchEventWidgetSequence::QTouchEventWidgetSequence(const
+    #      QTest::QTouchEventWidgetSequence &other)
+    self._noteCreation(QTouchEventWidgetSequence, lambda: Rituals.call(
+        'ritual_ZN5QTest25QTouchEventWidgetSequenceC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

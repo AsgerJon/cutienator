@@ -14,15 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QIODeviceBase
+from . import QFileDevice, QIODeviceBase, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QIODevice
 else:
@@ -45,17 +48,17 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QZipReader that has a ritual and that Python can
-  call so far, 9 names in all: 'device', 'isReadable', 'exists', 'count',
-  'entryInfoAt', 'fileData', 'extractAll', 'status', 'close'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  call so far, 10 names in all: 'device', 'isReadable', 'exists',
+  'fileInfoList', 'count', 'entryInfoAt', 'fileData', 'extractAll', 'status',
+  'close'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QZipReader::~QZipReader()': the destructor: Python never removes a
     C++ QZipReader.
-  - Qt's 'QList<FileInfo> QZipReader::fileInfoList() const': gives a type
-    Python has no way to take yet.
+  - Qt's 'reads the data member QZipReaderPrivate * QZipReader::d': gives
+    'QZipReaderPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -72,9 +75,6 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QZipReader.
-  - Each name of Qt's QZipReader that has no cute function yet,
-    'fileInfoList', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   #  The enums Qt writes inside QZipReader, each a class in here as in C++,
@@ -107,7 +107,10 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
 
     Every function of Qt's QZipReader::FileInfo that has a ritual and that
     Python can call so far, 1 name in all: 'isValid'. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QZipReader::FileInfo that Python can read are attributes, 8 in all:
+    'filePath', 'isDir', 'isFile', 'isSymLink', 'permissions', 'crc', 'size',
+    'lastModified'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -152,12 +155,100 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QZipReader::FileInfo, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    filePath = Field()
+    isDir = Field()
+    isFile = Field()
+    isSymLink = Field()
+    permissions = Field()
+    crc = Field()
+    size = Field()
+    lastModified = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @filePath.GET
+    def _getFilePath(self) -> str:
+      """
+      Reads Qt's data member 'QString QZipReader::FileInfo::filePath'.
+      """
+      #  reads the data member QString QZipReader::FileInfo::filePath
+      return self.uglySide.call('ritual_get_10QZipReader8FileInfo8filePath')
+
+    @isDir.GET
+    def _getIsDir(self) -> int:
+      """
+      Reads Qt's data member 'uint QZipReader::FileInfo::isDir'.
+      """
+      #  reads the data member uint QZipReader::FileInfo::isDir
+      return self.uglySide.call('ritual_get_10QZipReader8FileInfo5isDir')
+
+    @isFile.GET
+    def _getIsFile(self) -> int:
+      """
+      Reads Qt's data member 'uint QZipReader::FileInfo::isFile'.
+      """
+      #  reads the data member uint QZipReader::FileInfo::isFile
+      return self.uglySide.call('ritual_get_10QZipReader8FileInfo6isFile')
+
+    @isSymLink.GET
+    def _getIsSymLink(self) -> int:
+      """
+      Reads Qt's data member 'uint QZipReader::FileInfo::isSymLink'.
+      """
+      #  reads the data member uint QZipReader::FileInfo::isSymLink
+      return self.uglySide.call('ritual_get_10QZipReader8FileInfo9isSymLink')
+
+    @permissions.GET
+    def _getPermissions(self) -> QFileDevice.Permissions:
+      """
+      Reads Qt's data member 'QFile::Permissions
+      QZipReader::FileInfo::permissions'.
+      """
+      #  reads the data member QFile::Permissions
+      #      QZipReader::FileInfo::permissions
+      return QFileDevice.Permissions(self.uglySide.call(
+          'ritual_get_10QZipReader8FileInfo11permissions',
+      ))
+
+    @crc.GET
+    def _getCrc(self) -> int:
+      """
+      Reads Qt's data member 'uint QZipReader::FileInfo::crc'.
+      """
+      #  reads the data member uint QZipReader::FileInfo::crc
+      return self.uglySide.call('ritual_get_10QZipReader8FileInfo3crc')
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'qint64 QZipReader::FileInfo::size'.
+      """
+      #  reads the data member qint64 QZipReader::FileInfo::size
+      return self.uglySide.call('ritual_get_10QZipReader8FileInfo4size')
+
+    @lastModified.GET
+    def _getLastModified(self) -> QDateTime:
+      """
+      Reads Qt's data member 'QDateTime QZipReader::FileInfo::lastModified'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QZipReader::FileInfo. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QDateTime QZipReader::FileInfo::lastModified
+      address = self.uglySide.call(
+          'ritual_get_10QZipReader8FileInfo12lastModified',
+      )
+      from . import QDateTime
+      return QDateTime._cuteInside(address, self)
 
     def isValid(self) -> bool:
       """
@@ -172,6 +263,102 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @filePath.SET
+    def _setFilePath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QZipReader::FileInfo::filePath'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('filePath', value, str)
+      #  writes the data member QString QZipReader::FileInfo::filePath
+      self.uglySide.call('ritual_set_10QZipReader8FileInfo8filePath', value)
+
+    @isDir.SET
+    def _setIsDir(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QZipReader::FileInfo::isDir'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isDir', value, int)
+      #  writes the data member uint QZipReader::FileInfo::isDir
+      self.uglySide.call('ritual_set_10QZipReader8FileInfo5isDir', value)
+
+    @isFile.SET
+    def _setIsFile(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QZipReader::FileInfo::isFile'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isFile', value, int)
+      #  writes the data member uint QZipReader::FileInfo::isFile
+      self.uglySide.call('ritual_set_10QZipReader8FileInfo6isFile', value)
+
+    @isSymLink.SET
+    def _setIsSymLink(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QZipReader::FileInfo::isSymLink'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isSymLink', value, int)
+      #  writes the data member uint QZipReader::FileInfo::isSymLink
+      self.uglySide.call('ritual_set_10QZipReader8FileInfo9isSymLink', value)
+
+    @permissions.SET
+    def _setPermissions(self, value: QFileDevice.Permissions) -> None:
+      """
+      Writes Qt's data member 'QFile::Permissions
+      QZipReader::FileInfo::permissions'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      if not isinstance(value, QFileDevice.Permissions):
+        raise TypeException('permissions', value, QFileDevice.Permissions)
+      #  writes the data member QFile::Permissions
+      #      QZipReader::FileInfo::permissions
+      self.uglySide.call(
+          'ritual_set_10QZipReader8FileInfo11permissions', value.value,
+      )
+
+    @crc.SET
+    def _setCrc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QZipReader::FileInfo::crc'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('crc', value, int)
+      #  writes the data member uint QZipReader::FileInfo::crc
+      self.uglySide.call('ritual_set_10QZipReader8FileInfo3crc', value)
+
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64 QZipReader::FileInfo::size'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member qint64 QZipReader::FileInfo::size
+      self.uglySide.call('ritual_set_10QZipReader8FileInfo4size', value)
+
+    @lastModified.SET
+    def _setLastModified(self, value: QDateTime) -> None:
+      """
+      Writes Qt's data member 'QDateTime QZipReader::FileInfo::lastModified'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QDateTime
+      if not isinstance(value, QDateTime):
+        raise TypeException('lastModified', value, QDateTime)
+      #  writes the data member QDateTime QZipReader::FileInfo::lastModified
+      self.uglySide.call(
+          'ritual_set_10QZipReader8FileInfo12lastModified',
+          self._valueOf(value),
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +366,18 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> FileInfo:
+      """
+      Gives a new QZipReader::FileInfo made by Qt's copy constructor: a C++
+      QZipReader::FileInfo of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QZipReader.FileInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> FileInfo:
+      """As '__copy__': C++ copies a QZipReader::FileInfo whole."""
+      return QZipReader.FileInfo(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +395,27 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
       #  QZipReader::FileInfo::FileInfo()
       self._noteCreation(QZipReader.FileInfo, lambda: Rituals.call(
           'ritual_ZN10QZipReader8FileInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QZipReader.FileInfo) -> None:
+      """
+      Notes what was given, for Qt's 'QZipReader::FileInfo::FileInfo(const
+      QZipReader::FileInfo &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qzipreader-fileinfo.html#FileInfo
+
+      Parameters
+      ----------
+
+      other : QZipReader.FileInfo
+        Passed on as a value: Qt reads the C++ QZipReader::FileInfo, which
+        stays Python's own.
+      """
+      #  QZipReader::FileInfo::FileInfo(const QZipReader::FileInfo &other)
+      self._noteCreation(QZipReader.FileInfo, lambda: Rituals.call(
+          'ritual_ZN10QZipReader8FileInfoC1ERKS0_', self._valueOf(other),
       ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -217,6 +437,18 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QZipReader::FileInfo>': the list of QZipReader::FileInfo,
+  #  which 'QList[FileInfo]' gives. It is made here, so that there is one as
+  #  soon as there can be a QZipReader::FileInfo.
+  QList.createKind(
+      FileInfo, 'value',
+      make='ritual_list_make_QZipReader__FileInfo',
+      add='ritual_list_add_QZipReader__FileInfo',
+      size='ritual_list_size_QZipReader__FileInfo',
+      at='ritual_list_at_QZipReader__FileInfo',
+      drop='ritual_list_drop_QZipReader__FileInfo',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,6 +509,22 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     """
     #  bool QZipReader::exists() const
     return self.uglySide.call('ritual_ZNK10QZipReader6existsEv')
+
+  def fileInfoList(self) -> QList[FileInfo]:
+    """
+    Calls Qt's 'QList<FileInfo> QZipReader::fileInfoList() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qzipreader.html#fileInfoList
+
+    Returns
+    -------
+
+    QList[FileInfo]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<FileInfo> QZipReader::fileInfoList() const
+    address = self.uglySide.call('ritual_ZNK10QZipReader12fileInfoListEv')
+    return QList[QZipReader.FileInfo]._cuteOwning(address)
 
   def count(self) -> int:
     """
@@ -473,14 +721,3 @@ class QZipReader(CuteMixin, metaclass=MetaCute):
     """
     #  void QZipReader::close()
     self.uglySide.call('ritual_ZN10QZipReader5closeEv')
-
-  @staticmethod
-  def fileInfoList(*__, **_) -> Never:
-    """
-    Qt's 'QList<FileInfo> QZipReader::fileInfoList() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QZipReader.fileInfoList' has no cute function yet. Qt's "
-        "'QList<FileInfo> QZipReader::fileInfoList() const': gives a type "
-        "Python has no way to take yet.")

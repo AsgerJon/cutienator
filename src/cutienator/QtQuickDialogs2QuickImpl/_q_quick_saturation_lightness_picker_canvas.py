@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,7 +55,9 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
   Every function of Qt's QQuickSaturationLightnessPickerCanvas that has a
   ritual and that Python can call so far, 7 names in all: 'metaObject', 'tr',
   'hue', 'setHue', 'hueChanged', 'updatePaintNode', 'generateImage'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickSaturationLightnessPickerCanvas that Python can read are attributes,
+  3 in all: 'm_hue', 'm_image', 'm_lastSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -155,12 +159,67 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickSaturationLightnessPickerCanvas, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_hue = Field()
+  m_image = Field()
+  m_lastSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hue.GET
+  def _getM_hue(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickSaturationLightnessPickerCanvas::m_hue'.
+    """
+    #  reads the data member qreal
+    #      QQuickSaturationLightnessPickerCanvas::m_hue
+    return self.uglySide.call(
+        'ritual_get_37QQuickSaturationLightnessPickerCanvas5m_hue',
+    )
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage
+    QQuickSaturationLightnessPickerCanvas::m_image' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickSaturationLightnessPickerCanvas. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QImage
+    #      QQuickSaturationLightnessPickerCanvas::m_image
+    address = self.uglySide.call(
+        'ritual_get_37QQuickSaturationLightnessPickerCanvas7m_image',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_lastSize.GET
+  def _getM_lastSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF
+    QQuickSaturationLightnessPickerCanvas::m_lastSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickSaturationLightnessPickerCanvas. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSizeF
+    #      QQuickSaturationLightnessPickerCanvas::m_lastSize
+    address = self.uglySide.call(
+        'ritual_get_37QQuickSaturationLightnessPickerCanvas10m_lastSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -238,6 +297,55 @@ class QQuickSaturationLightnessPickerCanvas(QQuickItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hue.SET
+  def _setM_hue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickSaturationLightnessPickerCanvas::m_hue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_hue', value, int, float)
+    #  writes the data member qreal
+    #      QQuickSaturationLightnessPickerCanvas::m_hue
+    self.uglySide.call(
+        'ritual_set_37QQuickSaturationLightnessPickerCanvas5m_hue', value,
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage
+    QQuickSaturationLightnessPickerCanvas::m_image'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage
+    #      QQuickSaturationLightnessPickerCanvas::m_image
+    self.uglySide.call(
+        'ritual_set_37QQuickSaturationLightnessPickerCanvas7m_image',
+        self._valueOf(value),
+    )
+
+  @m_lastSize.SET
+  def _setM_lastSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF
+    QQuickSaturationLightnessPickerCanvas::m_lastSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_lastSize', value, QSizeF)
+    #  writes the data member QSizeF
+    #      QQuickSaturationLightnessPickerCanvas::m_lastSize
+    self.uglySide.call(
+        'ritual_set_37QQuickSaturationLightnessPickerCanvas10m_lastSize',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setHue(self, h: float) -> None:

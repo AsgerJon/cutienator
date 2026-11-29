@@ -131,3 +131,105 @@ QQmlNotifier *ritual_ZNK20QQmlNotifierEndpoint16senderAsNotifierEv(
     const QQmlNotifierEndpoint *self) {
   return self->senderAsNotifier();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlNotifierEndpoint::QQmlNotifierEndpoint(const QQmlNotifierEndpoint
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlNotifierEndpoint *ritual_ZN20QQmlNotifierEndpointC1ERKS_(
+    const QQmlNotifierEndpoint *other) {
+  return new QQmlNotifierEndpoint(*other);
+}
+
+//  reads the data member QQmlNotifierEndpoint * QQmlNotifierEndpoint::next
+extern "C" Q_DECL_EXPORT
+QQmlNotifierEndpoint *ritual_get_20QQmlNotifierEndpoint4next(
+    QQmlNotifierEndpoint *self) {
+  return self->next;
+}
+
+//  writes the data member QQmlNotifierEndpoint * QQmlNotifierEndpoint::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlNotifierEndpoint4next(
+    QQmlNotifierEndpoint *self,
+    QQmlNotifierEndpoint *value) {
+  self->next = value;
+}
+
+//  reads the data member QQmlNotifierEndpoint ** QQmlNotifierEndpoint::prev
+extern "C" Q_DECL_EXPORT
+QQmlNotifierEndpoint **ritual_get_20QQmlNotifierEndpoint4prev(
+    QQmlNotifierEndpoint *self) {
+  return self->prev;
+}
+
+//  writes the data member QQmlNotifierEndpoint ** QQmlNotifierEndpoint::prev
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlNotifierEndpoint4prev(
+    QQmlNotifierEndpoint *self,
+    QQmlNotifierEndpoint **value) {
+  self->prev = value;
+}
+
+//  reads the data member qintptr QQmlNotifierEndpoint::senderPtr
+extern "C" Q_DECL_EXPORT
+qintptr ritual_get_20QQmlNotifierEndpoint9senderPtr(
+    QQmlNotifierEndpoint *self) {
+  return self->senderPtr;
+}
+
+//  writes the data member qintptr QQmlNotifierEndpoint::senderPtr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlNotifierEndpoint9senderPtr(
+    QQmlNotifierEndpoint *self,
+    qintptr value) {
+  self->senderPtr = value;
+}
+
+//  reads the data member Callback QQmlNotifierEndpoint::callback
+extern "C" Q_DECL_EXPORT
+QQmlNotifierEndpoint::Callback ritual_get_20QQmlNotifierEndpoint8callback(
+    QQmlNotifierEndpoint *self) {
+  return self->callback;
+}
+
+//  writes the data member Callback QQmlNotifierEndpoint::callback
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlNotifierEndpoint8callback(
+    QQmlNotifierEndpoint *self,
+    QQmlNotifierEndpoint::Callback value) {
+  self->callback = value;
+}
+
+//  reads the data member int QQmlNotifierEndpoint::needsConnectNotify
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQmlNotifierEndpoint18needsConnectNotify(
+    QQmlNotifierEndpoint *self) {
+  return self->needsConnectNotify;
+}
+
+//  writes the data member int QQmlNotifierEndpoint::needsConnectNotify
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlNotifierEndpoint18needsConnectNotify(
+    QQmlNotifierEndpoint *self,
+    int value) {
+  self->needsConnectNotify = value;
+}
+
+//  reads the data member int QQmlNotifierEndpoint::sourceSignal
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QQmlNotifierEndpoint12sourceSignal(
+    QQmlNotifierEndpoint *self) {
+  return self->sourceSignal;
+}
+
+//  writes the data member int QQmlNotifierEndpoint::sourceSignal
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlNotifierEndpoint12sourceSignal(
+    QQmlNotifierEndpoint *self,
+    int value) {
+  self->sourceSignal = value;
+}

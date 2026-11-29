@@ -16,12 +16,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QFont, QFontDatabase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
-  from ..QtCore import QByteArray, QChar, QRectF
+  from ..QtCore import QByteArray, QChar, QPointF, QRectF
   from . import QImage, QPainterPath, QTransform
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -29,6 +30,7 @@ else:
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
   QChar = WAIT['QChar']
+  QPointF = WAIT['QPointF']
   QTransform = WAIT['QTransform']
 
 #  The class of None, for a signature that takes None in the place of an
@@ -49,14 +51,16 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRawFont that has a ritual and that Python can call
-  so far, 32 names in all: 'swap', 'isValid', '__eq__', '__ne__',
+  so far, 35 names in all: 'swap', 'isValid', '__eq__', '__ne__',
   'glyphCount', 'familyName', 'styleName', 'style', 'weight',
-  'glyphIndexesForChars', 'alphaMapForGlyph', 'pathForGlyph', 'boundingRect',
-  'setPixelSize', 'pixelSize', 'hintingPreference', 'ascent', 'capHeight',
-  'descent', 'leading', 'xHeight', 'averageCharWidth', 'maxCharWidth',
-  'lineThickness', 'underlinePosition', 'unitsPerEm', 'glyphName',
-  'loadFromFile', 'loadFromData', 'supportsCharacter', 'fontTable',
-  'fromFont'. It can be made from Python, in 4 ways; see '__init__'.
+  'glyphIndexesForString', 'advancesForGlyphIndexes', 'glyphIndexesForChars',
+  'alphaMapForGlyph', 'pathForGlyph', 'boundingRect', 'setPixelSize',
+  'pixelSize', 'hintingPreference', 'ascent', 'capHeight', 'descent',
+  'leading', 'xHeight', 'averageCharWidth', 'maxCharWidth', 'lineThickness',
+  'underlinePosition', 'unitsPerEm', 'glyphName', 'loadFromFile',
+  'loadFromData', 'supportsCharacter', 'supportedWritingSystems',
+  'fontTable', 'fromFont'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,23 +71,6 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     Python binds a name and has no operator for it.
   - Qt's 'QRawFont::~QRawFont()': the destructor: Python removes its C++
     QRawFont by it, and has no other use for it.
-  - Qt's 'QList<quint32> QRawFont::glyphIndexesForString(const QString &text)
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<QPointF> QRawFont::advancesForGlyphIndexes(const
-    QList<quint32> &glyphIndexes) const': names 'QList<quint32>', which has
-    no cute class yet.
-  - Qt's 'QList<QPointF> QRawFont::advancesForGlyphIndexes(const
-    QList<quint32> &glyphIndexes, LayoutFlags layoutFlags) const': names
-    'QList<quint32>', which has no cute class yet.
-  - Qt's 'bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
-    QPointF *advances, int numGlyphs) const': names 'quint32', which has no
-    cute class yet.
-  - Qt's 'bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
-    QPointF *advances, int numGlyphs, LayoutFlags layoutFlags) const': names
-    'quint32', which has no cute class yet.
-  - Qt's 'QList<QFontDatabase::WritingSystem>
-    QRawFont::supportedWritingSystems() const': gives a type Python has no
-    way to take yet.
 
   What to expect
   --------------
@@ -96,10 +83,6 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QRawFont back gives a copy the ritual made for
     Python, in a new cute QRawFont.
-  - Each name of Qt's QRawFont that has no cute function yet,
-    'advancesForGlyphIndexes', 'glyphIndexesForString',
-    'supportedWritingSystems', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QRawFont, each a class in here as in C++, and
@@ -266,6 +249,191 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
     """
     #  int QRawFont::weight() const
     return self.uglySide.call('ritual_ZNK8QRawFont6weightEv')
+
+  @overload(str)
+  def glyphIndexesForString(self, text: str) -> QList['quint32']:
+    """
+    Calls Qt's 'QList<quint32> QRawFont::glyphIndexesForString(const QString
+    &text) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrawfont.html#glyphIndexesForString
+
+    Parameters
+    ----------
+
+    text : str
+      Passed on as it is: a QString is made of it for the call.
+
+    Returns
+    -------
+
+    QList['quint32']
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<quint32> QRawFont::glyphIndexesForString(const QString &text)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8QRawFont21glyphIndexesForStringERK7QString', text,
+    )
+    return QList['quint32']._cuteOwning(address)
+
+  @overload(QList['quint32'])
+  def advancesForGlyphIndexes(
+      self,
+      glyphIndexes: QList['quint32'],
+  ) -> QList[QPointF]:
+    """
+    Calls Qt's 'QList<QPointF> QRawFont::advancesForGlyphIndexes(const
+    QList<quint32> &glyphIndexes) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrawfont.html#advancesForGlyphIndexes
+
+    Parameters
+    ----------
+
+    glyphIndexes : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[QPointF]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QPointF> QRawFont::advancesForGlyphIndexes(const QList<quint32>
+    #      &glyphIndexes) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QRawFont23advancesForGlyphIndexesERK5QListIjE',
+        self._valueOf(glyphIndexes),
+    )
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteOwning(address)
+
+  @overload(QList['quint32'], LayoutFlags)
+  def advancesForGlyphIndexes(
+      self,
+      glyphIndexes: QList['quint32'],
+      layoutFlags: LayoutFlags,
+  ) -> QList[QPointF]:
+    """
+    Calls Qt's 'QList<QPointF> QRawFont::advancesForGlyphIndexes(const
+    QList<quint32> &glyphIndexes, LayoutFlags layoutFlags) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrawfont.html#advancesForGlyphIndexes
+
+    Parameters
+    ----------
+
+    glyphIndexes : QList['quint32']
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    layoutFlags : LayoutFlags
+      Passed on as its number.
+
+    Returns
+    -------
+
+    QList[QPointF]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QPointF> QRawFont::advancesForGlyphIndexes(const QList<quint32>
+    #      &glyphIndexes, LayoutFlags layoutFlags) const
+    address = self.uglySide.call(
+        'ritual_ZNK8QRawFont23advancesForGlyphIndexesERK5QListIjE6QFlagsINS'
+        '_10LayoutFlagEE',
+        self._valueOf(glyphIndexes), layoutFlags.value,
+    )
+    from ..QtCore import QPointF
+    return QList[QPointF]._cuteOwning(address)
+
+  @overload(list, QPointF, int)
+  @overload(list, NoneType, int)
+  def advancesForGlyphIndexes(
+      self,
+      glyphIndexes: list,
+      advances: Optional[QPointF],
+      numGlyphs: int,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QRawFont::advancesForGlyphIndexes(const quint32
+    *glyphIndexes, QPointF *advances, int numGlyphs) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrawfont.html#advancesForGlyphIndexes
+
+    Parameters
+    ----------
+
+    glyphIndexes : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    advances : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    numGlyphs : int
+      Passed on as it is.
+    """
+    #  bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
+    #      QPointF *advances, int numGlyphs) const
+    glyphIndexes = (ctypes.c_uint * len(glyphIndexes))(*glyphIndexes)
+    return self.uglySide.call(
+        'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi',
+        ctypes.addressof(glyphIndexes), self._addressOf(advances, 'QPointF'),
+        numGlyphs,
+    )
+
+  @overload(list, QPointF, int, LayoutFlags)
+  @overload(list, NoneType, int, LayoutFlags)
+  def advancesForGlyphIndexes(
+      self,
+      glyphIndexes: list,
+      advances: Optional[QPointF],
+      numGlyphs: int,
+      layoutFlags: LayoutFlags,
+  ) -> bool:
+    """
+    Calls Qt's 'bool QRawFont::advancesForGlyphIndexes(const quint32
+    *glyphIndexes, QPointF *advances, int numGlyphs, LayoutFlags layoutFlags)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrawfont.html#advancesForGlyphIndexes
+
+    Parameters
+    ----------
+
+    glyphIndexes : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    advances : Optional[QPointF]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    numGlyphs : int
+      Passed on as it is.
+
+    layoutFlags : LayoutFlags
+      Passed on as its number.
+    """
+    #  bool QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes,
+    #      QPointF *advances, int numGlyphs, LayoutFlags layoutFlags) const
+    glyphIndexes = (ctypes.c_uint * len(glyphIndexes))(*glyphIndexes)
+    return self.uglySide.call(
+        'ritual_ZNK8QRawFont23advancesForGlyphIndexesEPKjP7QPointFi6QFlagsI'
+        'NS_10LayoutFlagEE',
+        ctypes.addressof(glyphIndexes), self._addressOf(advances, 'QPointF'),
+        numGlyphs, layoutFlags.value,
+    )
 
   @overload(QChar, int)
   @overload(NoneType, int)
@@ -587,6 +755,27 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
         self._valueOf(character),
     )
 
+  def supportedWritingSystems(self) -> QList[QFontDatabase.WritingSystem]:
+    """
+    Calls Qt's 'QList<QFontDatabase::WritingSystem>
+    QRawFont::supportedWritingSystems() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrawfont.html#supportedWritingSystems
+
+    Returns
+    -------
+
+    QList[QFontDatabase.WritingSystem]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QFontDatabase::WritingSystem>
+    #      QRawFont::supportedWritingSystems() const
+    address = self.uglySide.call(
+        'ritual_ZNK8QRawFont23supportedWritingSystemsEv',
+    )
+    return QList[QFontDatabase.WritingSystem]._cuteOwning(address)
+
   @overload(str)
   @overload(NoneType)
   def fontTable(self, tagName: Optional[str]) -> QByteArray:
@@ -668,6 +857,17 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRawFont:
+    """
+    Gives a new QRawFont made by Qt's copy constructor: a C++ QRawFont of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QRawFont(self)
+
+  def __deepcopy__(self, memo: dict) -> QRawFont:
+    """As '__copy__': C++ copies a QRawFont whole."""
+    return QRawFont(self)
 
   @overload(THIS)
   def __eq__(self, other: QRawFont) -> bool:
@@ -938,58 +1138,3 @@ class QRawFont(CuteMixin, metaclass=MetaCute):
         'eferenceE',
         self._valueOf(fontData), pixelSize, hintingPreference.value,
     )
-
-  @staticmethod
-  def advancesForGlyphIndexes(*__, **_) -> Never:
-    """
-    - Qt's 'QList<QPointF> QRawFont::advancesForGlyphIndexes(const
-      QList<quint32> &glyphIndexes) const': names 'QList<quint32>', which has
-      no cute class yet.
-    - Qt's 'QList<QPointF> QRawFont::advancesForGlyphIndexes(const
-      QList<quint32> &glyphIndexes, LayoutFlags layoutFlags) const': names
-      'QList<quint32>', which has no cute class yet.
-    - Qt's 'bool QRawFont::advancesForGlyphIndexes(const quint32
-      *glyphIndexes, QPointF *advances, int numGlyphs) const': names
-      'quint32', which has no cute class yet.
-    - Qt's 'bool QRawFont::advancesForGlyphIndexes(const quint32
-      *glyphIndexes, QPointF *advances, int numGlyphs, LayoutFlags
-      layoutFlags) const': names 'quint32', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QRawFont.advancesForGlyphIndexes' has no cute function yet. Qt's "
-        "'QList<QPointF> QRawFont::advancesForGlyphIndexes(const "
-        "QList<quint32> &glyphIndexes) const': names 'QList<quint32>', "
-        "which has no cute class yet. Qt's 'QList<QPointF> "
-        "QRawFont::advancesForGlyphIndexes(const QList<quint32> "
-        "&glyphIndexes, LayoutFlags layoutFlags) const': names "
-        "'QList<quint32>', which has no cute class yet. Qt's 'bool "
-        "QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes, "
-        "QPointF *advances, int numGlyphs) const': names 'quint32', which "
-        "has no cute class yet. Qt's 'bool "
-        "QRawFont::advancesForGlyphIndexes(const quint32 *glyphIndexes, "
-        "QPointF *advances, int numGlyphs, LayoutFlags layoutFlags) const': "
-        "names 'quint32', which has no cute class yet.")
-
-  @staticmethod
-  def glyphIndexesForString(*__, **_) -> Never:
-    """
-    Qt's 'QList<quint32> QRawFont::glyphIndexesForString(const QString &text)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRawFont.glyphIndexesForString' has no cute function yet. Qt's "
-        "'QList<quint32> QRawFont::glyphIndexesForString(const QString "
-        "&text) const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def supportedWritingSystems(*__, **_) -> Never:
-    """
-    Qt's 'QList<QFontDatabase::WritingSystem>
-    QRawFont::supportedWritingSystems() const': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QRawFont.supportedWritingSystems' has no cute function yet. Qt's "
-        "'QList<QFontDatabase::WritingSystem> "
-        "QRawFont::supportedWritingSystems() const': gives a type Python "
-        "has no way to take yet.")

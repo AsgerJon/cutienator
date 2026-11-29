@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -29,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QRect = WAIT['QRect']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
@@ -42,7 +49,9 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickContext2DTile that has a ritual and that
   Python can call so far, 7 names in all: 'dirty', 'markDirty', 'rect',
   'setRect', 'createPainter', 'drawFinished', 'aboutToDraw'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickContext2DTile that Python can read are attributes, 3 in all:
+  'm_dirty', 'm_rect', 'm_device'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -117,12 +126,51 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContext2DTile, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dirty = Field()
+  m_rect = Field()
+  m_device = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QQuickContext2DTile::m_dirty'.
+    """
+    #  reads the data member uint QQuickContext2DTile::m_dirty
+    return self.uglySide.call('ritual_get_19QQuickContext2DTile7m_dirty')
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QQuickContext2DTile::m_rect' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuickContext2DTile. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QQuickContext2DTile::m_rect
+    address = self.uglySide.call('ritual_get_19QQuickContext2DTile6m_rect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_device.GET
+  def _getM_device(self) -> Optional[QPaintDevice]:
+    """
+    Reads Qt's data member 'QPaintDevice * QQuickContext2DTile::m_device'.
+    """
+    #  reads the data member QPaintDevice * QQuickContext2DTile::m_device
+    address = self.uglySide.call('ritual_get_19QQuickContext2DTile8m_device')
+    from ..QtGui import QPaintDevice
+    return QPaintDevice._cuteAt(address)
 
   def dirty(self) -> bool:
     """
@@ -153,6 +201,46 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QQuickContext2DTile::m_dirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dirty', value, int)
+    #  writes the data member uint QQuickContext2DTile::m_dirty
+    self.uglySide.call('ritual_set_19QQuickContext2DTile7m_dirty', value)
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QQuickContext2DTile::m_rect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_rect', value, QRect)
+    #  writes the data member QRect QQuickContext2DTile::m_rect
+    self.uglySide.call(
+        'ritual_set_19QQuickContext2DTile6m_rect', self._valueOf(value),
+    )
+
+  @m_device.SET
+  def _setM_device(self, value: QPaintDevice) -> None:
+    """
+    Writes Qt's data member 'QPaintDevice * QQuickContext2DTile::m_device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPaintDevice
+    if not isinstance(value, (QPaintDevice, NoneType)):
+      raise TypeException('m_device', value, QPaintDevice, NoneType)
+    #  writes the data member QPaintDevice * QQuickContext2DTile::m_device
+    self.uglySide.call(
+        'ritual_set_19QQuickContext2DTile8m_device',
+        self._addressOf(value, 'QPaintDevice'),
+    )
 
   @overload(QRect)
   def setRect(self, r: QRect) -> None:
@@ -298,3 +386,16 @@ class QQuickContext2DTile(CuteMixin, metaclass=MetaCute):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QQuickContext2DTile11aboutToDrawEv'
     self.uglySide.call(ritual)
+
+
+#  Qt's 'QList<QQuickContext2DTile *>': the list of QQuickContext2DTile,
+#  which 'QList[QQuickContext2DTile]' gives. It is made here, so that there
+#  is one as soon as there can be a QQuickContext2DTile.
+QList.createKind(
+    QQuickContext2DTile, 'address',
+    make='ritual_list_make_QQuickContext2DTile_ptr',
+    add='ritual_list_add_QQuickContext2DTile_ptr',
+    size='ritual_list_size_QQuickContext2DTile_ptr',
+    at='ritual_list_at_QQuickContext2DTile_ptr',
+    drop='ritual_list_drop_QQuickContext2DTile_ptr',
+)

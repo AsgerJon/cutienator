@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QImageIOHandler
@@ -50,7 +52,16 @@ class QXpmHandler(QImageIOHandler):
   Every function of Qt's QXpmHandler that has a ritual and that Python can
   call so far, 6 names in all: 'canRead', 'read', 'write', 'option',
   'setOption', 'supportsOption'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QXpmHandler that Python can read are attributes, 7 in all: 'width',
+  'height', 'ncols', 'cpp', 'buffer', 'index', 'fileName'; see the section
+  'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member State QXpmHandler::state': gives the enum
+    'QXpmHandler::State', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -91,12 +102,84 @@ class QXpmHandler(QImageIOHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXpmHandler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
+  ncols = Field()
+  cpp = Field()
+  buffer = Field()
+  index = Field()
+  fileName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QXpmHandler::width'.
+    """
+    #  reads the data member int QXpmHandler::width
+    return self.uglySide.call('ritual_get_11QXpmHandler5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QXpmHandler::height'.
+    """
+    #  reads the data member int QXpmHandler::height
+    return self.uglySide.call('ritual_get_11QXpmHandler6height')
+
+  @ncols.GET
+  def _getNcols(self) -> int:
+    """
+    Reads Qt's data member 'int QXpmHandler::ncols'.
+    """
+    #  reads the data member int QXpmHandler::ncols
+    return self.uglySide.call('ritual_get_11QXpmHandler5ncols')
+
+  @cpp.GET
+  def _getCpp(self) -> int:
+    """
+    Reads Qt's data member 'int QXpmHandler::cpp'.
+    """
+    #  reads the data member int QXpmHandler::cpp
+    return self.uglySide.call('ritual_get_11QXpmHandler3cpp')
+
+  @buffer.GET
+  def _getBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QXpmHandler::buffer' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXpmHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray QXpmHandler::buffer
+    address = self.uglySide.call('ritual_get_11QXpmHandler6buffer')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QXpmHandler::index'.
+    """
+    #  reads the data member int QXpmHandler::index
+    return self.uglySide.call('ritual_get_11QXpmHandler5index')
+
+  @fileName.GET
+  def _getFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QXpmHandler::fileName'.
+    """
+    #  reads the data member QString QXpmHandler::fileName
+    return self.uglySide.call('ritual_get_11QXpmHandler8fileName')
 
   def canRead(self) -> bool:
     """
@@ -157,6 +240,86 @@ class QXpmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXpmHandler::width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QXpmHandler::width
+    self.uglySide.call('ritual_set_11QXpmHandler5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXpmHandler::height'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QXpmHandler::height
+    self.uglySide.call('ritual_set_11QXpmHandler6height', value)
+
+  @ncols.SET
+  def _setNcols(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXpmHandler::ncols'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('ncols', value, int)
+    #  writes the data member int QXpmHandler::ncols
+    self.uglySide.call('ritual_set_11QXpmHandler5ncols', value)
+
+  @cpp.SET
+  def _setCpp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXpmHandler::cpp'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cpp', value, int)
+    #  writes the data member int QXpmHandler::cpp
+    self.uglySide.call('ritual_set_11QXpmHandler3cpp', value)
+
+  @buffer.SET
+  def _setBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QXpmHandler::buffer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('buffer', value, QByteArray)
+    #  writes the data member QByteArray QXpmHandler::buffer
+    self.uglySide.call(
+        'ritual_set_11QXpmHandler6buffer', self._valueOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXpmHandler::index'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QXpmHandler::index
+    self.uglySide.call('ritual_set_11QXpmHandler5index', value)
+
+  @fileName.SET
+  def _setFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QXpmHandler::fileName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fileName', value, str)
+    #  writes the data member QString QXpmHandler::fileName
+    self.uglySide.call('ritual_set_11QXpmHandler8fileName', value)
 
   @overload(QImageIOHandler.ImageOption, QVariant)
   def setOption(

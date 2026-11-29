@@ -111,3 +111,111 @@ QString *ritual_own_ZNK22QtGraphicsAnchorLayout12AnchorVertex8toStringEv(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qlist.h>
+
+//  QtGraphicsAnchorLayout::AnchorVertex::AnchorVertex(const
+//      QtGraphicsAnchorLayout::AnchorVertex &other)
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertex *ritual_ZN22QtGraphicsAnchorLayout12AnchorVertexC1ERKS0_(
+    const QtGraphicsAnchorLayout::AnchorVertex *other) {
+  return new CuteQtGraphicsAnchorLayout_AnchorVertex(*other);
+}
+
+//  reads the data member QGraphicsLayoutItem *
+//      QtGraphicsAnchorLayout::AnchorVertex::m_item
+extern "C" Q_DECL_EXPORT
+QGraphicsLayoutItem *ritual_get_22QtGraphicsAnchorLayout12AnchorVertex6m_item(
+    QtGraphicsAnchorLayout::AnchorVertex *self) {
+  return self->m_item;
+}
+
+//  writes the data member QGraphicsLayoutItem *
+//      QtGraphicsAnchorLayout::AnchorVertex::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout12AnchorVertex6m_item(
+    QtGraphicsAnchorLayout::AnchorVertex *self,
+    QGraphicsLayoutItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member Qt::AnchorPoint
+//      QtGraphicsAnchorLayout::AnchorVertex::m_edge
+extern "C" Q_DECL_EXPORT
+Qt::AnchorPoint ritual_get_22QtGraphicsAnchorLayout12AnchorVertex6m_edge(
+    QtGraphicsAnchorLayout::AnchorVertex *self) {
+  return self->m_edge;
+}
+
+//  writes the data member Qt::AnchorPoint
+//      QtGraphicsAnchorLayout::AnchorVertex::m_edge
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout12AnchorVertex6m_edge(
+    QtGraphicsAnchorLayout::AnchorVertex *self,
+    Qt::AnchorPoint value) {
+  self->m_edge = value;
+}
+
+//  reads the data member qreal
+//      QtGraphicsAnchorLayout::AnchorVertex::distance
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QtGraphicsAnchorLayout12AnchorVertex8distance(
+    QtGraphicsAnchorLayout::AnchorVertex *self) {
+  return self->distance;
+}
+
+//  writes the data member qreal
+//      QtGraphicsAnchorLayout::AnchorVertex::distance
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QtGraphicsAnchorLayout12AnchorVertex8distance(
+    QtGraphicsAnchorLayout::AnchorVertex *self,
+    qreal value) {
+  self->distance = value;
+}
+
+//  QList<QtGraphicsAnchorLayout::AnchorVertex *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QtGraphicsAnchorLayout::AnchorVertex *> *ritual_list_make_QtGraphicsAnchorLayout__AnchorVertex_ptr() {
+  return new QList<QtGraphicsAnchorLayout::AnchorVertex *>();
+}
+
+//  void QList<QtGraphicsAnchorLayout::AnchorVertex *>::append(const
+//      QtGraphicsAnchorLayout::AnchorVertex * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QtGraphicsAnchorLayout__AnchorVertex_ptr(
+    QList<QtGraphicsAnchorLayout::AnchorVertex *> *self,
+    QtGraphicsAnchorLayout::AnchorVertex *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QtGraphicsAnchorLayout::AnchorVertex *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QtGraphicsAnchorLayout__AnchorVertex_ptr(
+    const QList<QtGraphicsAnchorLayout::AnchorVertex *> *self) {
+  return self->size();
+}
+
+//  const QtGraphicsAnchorLayout::AnchorVertex *
+//      &QList<QtGraphicsAnchorLayout::AnchorVertex *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QtGraphicsAnchorLayout::AnchorVertex *ritual_list_at_QtGraphicsAnchorLayout__AnchorVertex_ptr(
+    const QList<QtGraphicsAnchorLayout::AnchorVertex *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QtGraphicsAnchorLayout::AnchorVertex *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QtGraphicsAnchorLayout__AnchorVertex_ptr(
+    QList<QtGraphicsAnchorLayout::AnchorVertex *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

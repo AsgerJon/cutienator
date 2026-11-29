@@ -11,6 +11,20 @@
     "ritual_ZNK13QtParseCommon10ParsedText4usedE11QStringView": [
       "text", "address", "text"
     ],
-    "ritual_ZN13QtParseCommon10ParsedTextD1Ev": ["nothing", "address"]
+    "ritual_ZN13QtParseCommon10ParsedTextD1Ev": ["nothing", "address"],
+    "ritual_ZN13QtParseCommon10ParsedTextC1Ev": ["address"],
+    "ritual_ZN13QtParseCommon10ParsedTextC1ERKS0_": ["address", "address"],
+    "ritual_get_13QtParseCommon10ParsedText10startIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13QtParseCommon10ParsedText10startIndex": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_13QtParseCommon10ParsedText8endIndex": [
+      "long long", "address"
+    ],
+    "ritual_set_13QtParseCommon10ParsedText8endIndex": [
+      "nothing", "address", "long long"
+    ]
   }
 }

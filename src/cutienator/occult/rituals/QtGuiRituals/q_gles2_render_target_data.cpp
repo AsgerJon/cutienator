@@ -31,3 +31,126 @@ void ritual_ZN22QGles2RenderTargetDataD1Ev(QGles2RenderTargetData *self) {
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#include <QtCore/qsize.h>
+
+//  QGles2RenderTargetData::QGles2RenderTargetData(const
+//      QGles2RenderTargetData &other)
+extern "C" Q_DECL_EXPORT
+QGles2RenderTargetData *ritual_ZN22QGles2RenderTargetDataC1ERKS_(
+    const QGles2RenderTargetData *other) {
+  return new QGles2RenderTargetData(*other);
+}
+
+//  reads the data member QGles2RenderPassDescriptor *
+//      QGles2RenderTargetData::rp
+extern "C" Q_DECL_EXPORT
+QGles2RenderPassDescriptor *ritual_get_22QGles2RenderTargetData2rp(
+    QGles2RenderTargetData *self) {
+  return self->rp;
+}
+
+//  writes the data member QGles2RenderPassDescriptor *
+//      QGles2RenderTargetData::rp
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData2rp(
+    QGles2RenderTargetData *self,
+    QGles2RenderPassDescriptor *value) {
+  self->rp = value;
+}
+
+//  reads the data member QSize QGles2RenderTargetData::pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QGles2RenderTargetData9pixelSize(
+    QGles2RenderTargetData *self) {
+  return &self->pixelSize;
+}
+
+//  writes the data member QSize QGles2RenderTargetData::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData9pixelSize(
+    QGles2RenderTargetData *self,
+    const QSize *value) {
+  self->pixelSize = *value;
+}
+
+//  reads the data member float QGles2RenderTargetData::dpr
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QGles2RenderTargetData3dpr(QGles2RenderTargetData *self) {
+  return self->dpr;
+}
+
+//  writes the data member float QGles2RenderTargetData::dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData3dpr(
+    QGles2RenderTargetData *self,
+    float value) {
+  self->dpr = value;
+}
+
+//  reads the data member int QGles2RenderTargetData::sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGles2RenderTargetData11sampleCount(
+    QGles2RenderTargetData *self) {
+  return self->sampleCount;
+}
+
+//  writes the data member int QGles2RenderTargetData::sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData11sampleCount(
+    QGles2RenderTargetData *self,
+    int value) {
+  self->sampleCount = value;
+}
+
+//  reads the data member int QGles2RenderTargetData::colorAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGles2RenderTargetData13colorAttCount(
+    QGles2RenderTargetData *self) {
+  return self->colorAttCount;
+}
+
+//  writes the data member int QGles2RenderTargetData::colorAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData13colorAttCount(
+    QGles2RenderTargetData *self,
+    int value) {
+  self->colorAttCount = value;
+}
+
+//  reads the data member int QGles2RenderTargetData::dsAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QGles2RenderTargetData10dsAttCount(
+    QGles2RenderTargetData *self) {
+  return self->dsAttCount;
+}
+
+//  writes the data member int QGles2RenderTargetData::dsAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData10dsAttCount(
+    QGles2RenderTargetData *self,
+    int value) {
+  self->dsAttCount = value;
+}
+
+//  reads the data member bool QGles2RenderTargetData::srgbUpdateAndBlend
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QGles2RenderTargetData18srgbUpdateAndBlend(
+    QGles2RenderTargetData *self) {
+  return self->srgbUpdateAndBlend;
+}
+
+//  writes the data member bool QGles2RenderTargetData::srgbUpdateAndBlend
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGles2RenderTargetData18srgbUpdateAndBlend(
+    QGles2RenderTargetData *self,
+    bool value) {
+  self->srgbUpdateAndBlend = value;
+}
+
+#endif  // QT_CONFIG(opengl)

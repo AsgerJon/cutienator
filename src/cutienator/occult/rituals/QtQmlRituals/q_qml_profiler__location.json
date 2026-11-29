@@ -8,6 +8,15 @@
     "ritual_ZN12QQmlProfiler8LocationC1ERK18QQmlSourceLocationRK4QUrl": [
       "address", "address", "address"
     ],
-    "ritual_ZN12QQmlProfiler8LocationD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQmlProfiler8LocationD1Ev": ["nothing", "address"],
+    "ritual_ZN12QQmlProfiler8LocationC1ERKS0_": ["address", "address"],
+    "ritual_get_12QQmlProfiler8Location8location": ["address", "address"],
+    "ritual_set_12QQmlProfiler8Location8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QQmlProfiler8Location3url": ["address", "address"],
+    "ritual_set_12QQmlProfiler8Location3url": [
+      "nothing", "address", "address"
+    ]
   }
 }

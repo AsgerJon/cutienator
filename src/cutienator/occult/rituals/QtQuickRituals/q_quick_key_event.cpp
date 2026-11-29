@@ -145,3 +145,115 @@ bool ritual_ZNK14QQuickKeyEvent7matchesEN12QKeySequence11StandardKeyE(
   return self->matches(key);
 }
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QQuickKeyEvent::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQuickKeyEvent6m_text(QQuickKeyEvent *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QQuickKeyEvent::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent6m_text(
+    QQuickKeyEvent *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member quint32 QQuickKeyEvent::m_nativeScanCode
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_14QQuickKeyEvent16m_nativeScanCode(QQuickKeyEvent *self) {
+  return self->m_nativeScanCode;
+}
+
+//  writes the data member quint32 QQuickKeyEvent::m_nativeScanCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent16m_nativeScanCode(
+    QQuickKeyEvent *self,
+    quint32 value) {
+  self->m_nativeScanCode = value;
+}
+
+//  reads the data member QEvent::Type QQuickKeyEvent::m_type
+extern "C" Q_DECL_EXPORT
+QEvent::Type ritual_get_14QQuickKeyEvent6m_type(QQuickKeyEvent *self) {
+  return self->m_type;
+}
+
+//  writes the data member QEvent::Type QQuickKeyEvent::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent6m_type(
+    QQuickKeyEvent *self,
+    QEvent::Type value) {
+  self->m_type = value;
+}
+
+//  reads the data member int QQuickKeyEvent::m_key
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQuickKeyEvent5m_key(QQuickKeyEvent *self) {
+  return self->m_key;
+}
+
+//  writes the data member int QQuickKeyEvent::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent5m_key(QQuickKeyEvent *self, int value) {
+  self->m_key = value;
+}
+
+//  reads the data member int QQuickKeyEvent::m_modifiers
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQuickKeyEvent11m_modifiers(QQuickKeyEvent *self) {
+  return self->m_modifiers;
+}
+
+//  writes the data member int QQuickKeyEvent::m_modifiers
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent11m_modifiers(
+    QQuickKeyEvent *self,
+    int value) {
+  self->m_modifiers = value;
+}
+
+//  reads the data member int QQuickKeyEvent::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QQuickKeyEvent7m_count(QQuickKeyEvent *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QQuickKeyEvent::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent7m_count(QQuickKeyEvent *self, int value) {
+  self->m_count = value;
+}
+
+//  reads the data member bool QQuickKeyEvent::m_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickKeyEvent10m_accepted(QQuickKeyEvent *self) {
+  return self->m_accepted;
+}
+
+//  writes the data member bool QQuickKeyEvent::m_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent10m_accepted(
+    QQuickKeyEvent *self,
+    bool value) {
+  self->m_accepted = value;
+}
+
+//  reads the data member bool QQuickKeyEvent::m_autoRepeat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQuickKeyEvent12m_autoRepeat(QQuickKeyEvent *self) {
+  return self->m_autoRepeat;
+}
+
+//  writes the data member bool QQuickKeyEvent::m_autoRepeat
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQuickKeyEvent12m_autoRepeat(
+    QQuickKeyEvent *self,
+    bool value) {
+  self->m_autoRepeat = value;
+}

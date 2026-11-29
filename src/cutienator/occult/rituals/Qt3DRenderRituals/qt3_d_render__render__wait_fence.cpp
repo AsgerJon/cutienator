@@ -150,3 +150,22 @@ void ritual_own_ZN10Qt3DRender6Render9WaitFence16syncFromFrontEndEPKN8Qt3DCore5Q
     bool firstTime) {
   self->Qt3DRender::Render::WaitFence::syncFromFrontEnd(frontEnd, firstTime);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Data Qt3DRender::Render::WaitFence::m_data
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::WaitFence::Data *ritual_get_10Qt3DRender6Render9WaitFence6m_data(
+    Qt3DRender::Render::WaitFence *self) {
+  return &self->m_data;
+}
+
+//  writes the data member Data Qt3DRender::Render::WaitFence::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render9WaitFence6m_data(
+    Qt3DRender::Render::WaitFence *self,
+    const Qt3DRender::Render::WaitFence::Data *value) {
+  self->m_data = *value;
+}

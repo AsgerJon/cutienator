@@ -14,11 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ForStatement(CuteMixin, metaclass=MetaCute):
@@ -32,7 +39,10 @@ class ForStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ForStatement that has a ritual and that
   Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQmlJS::AST::ForStatement that Python can read are attributes, 6 in all:
+  'declarations', 'forToken', 'lparenToken', 'firstSemicolonToken',
+  'secondSemicolonToken', 'rparenToken'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,6 +55,18 @@ class ForStatement(CuteMixin, metaclass=MetaCute):
     'QQmlJS::AST::ExpressionNode', which has no cute class yet.
   - Qt's 'void QQmlJS::AST::ForStatement::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ForStatement::initialiser': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ForStatement::condition': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ForStatement::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member Statement *
+    QQmlJS::AST::ForStatement::statement': gives 'QQmlJS::AST::Statement',
+    which has no cute class yet.
 
   What to expect
   --------------
@@ -84,12 +106,111 @@ class ForStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ForStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  declarations = Field()
+  forToken = Field()
+  lparenToken = Field()
+  firstSemicolonToken = Field()
+  secondSemicolonToken = Field()
+  rparenToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declarations.GET
+  def _getDeclarations(self) -> Optional[QQmlJS.AST.VariableDeclarationList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::VariableDeclarationList *
+    QQmlJS::AST::ForStatement::declarations'.
+    """
+    #  reads the data member VariableDeclarationList *
+    #      QQmlJS::AST::ForStatement::declarations
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ForStatement12declarations',
+    )
+    return QQmlJS.AST.VariableDeclarationList._cuteAt(address)
+
+  @forToken.GET
+  def _getForToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::forToken' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlJS::AST::ForStatement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::forToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ForStatement8forToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::lparenToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForStatement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ForStatement11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @firstSemicolonToken.GET
+  def _getFirstSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::firstSemicolonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForStatement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::firstSemicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ForStatement19firstSemicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @secondSemicolonToken.GET
+  def _getSecondSemicolonToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::secondSemicolonToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForStatement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::secondSemicolonToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ForStatement20secondSemicolonToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::rparenToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForStatement. It keeps this object alive while it is held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST12ForStatement11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -140,6 +261,108 @@ class ForStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @declarations.SET
+  def _setDeclarations(
+      self,
+      value: QQmlJS.AST.VariableDeclarationList,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::VariableDeclarationList *
+    QQmlJS::AST::ForStatement::declarations'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.VariableDeclarationList, NoneType)):
+      raise TypeException(
+          'declarations', value, QQmlJS.AST.VariableDeclarationList, NoneType)
+    #  writes the data member VariableDeclarationList *
+    #      QQmlJS::AST::ForStatement::declarations
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ForStatement12declarations',
+        self._addressOf(value),
+    )
+
+  @forToken.SET
+  def _setForToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::forToken'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('forToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::forToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ForStatement8forToken',
+        self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::lparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ForStatement11lparenToken',
+        self._valueOf(value),
+    )
+
+  @firstSemicolonToken.SET
+  def _setFirstSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::firstSemicolonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'firstSemicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::firstSemicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ForStatement19firstSemicolonToken',
+        self._valueOf(value),
+    )
+
+  @secondSemicolonToken.SET
+  def _setSecondSemicolonToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::secondSemicolonToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException(
+          'secondSemicolonToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::secondSemicolonToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ForStatement20secondSemicolonToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForStatement::rparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForStatement::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST12ForStatement11rparenToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,7 +16,10 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 
@@ -36,8 +39,10 @@ class QPlaceUserPrivate(QSharedData):
   -----------
 
   Every function of Qt's QPlaceUserPrivate that has a ritual and that Python
-  can call so far, 1 name in all: '__eq__'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QPlaceUserPrivate that
+  Python can read are attributes, 2 in all: 'userId', 'name'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,6 +86,13 @@ class QPlaceUserPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPlaceUserPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  userId = Field()
+  name = Field()
 
   #  Virtual Variables
 
@@ -88,9 +100,47 @@ class QPlaceUserPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @userId.GET
+  def _getUserId(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceUserPrivate::userId'.
+    """
+    #  reads the data member QString QPlaceUserPrivate::userId
+    return self.uglySide.call('ritual_get_17QPlaceUserPrivate6userId')
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QString QPlaceUserPrivate::name'.
+    """
+    #  reads the data member QString QPlaceUserPrivate::name
+    return self.uglySide.call('ritual_get_17QPlaceUserPrivate4name')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @userId.SET
+  def _setUserId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceUserPrivate::userId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('userId', value, str)
+    #  writes the data member QString QPlaceUserPrivate::userId
+    self.uglySide.call('ritual_set_17QPlaceUserPrivate6userId', value)
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QPlaceUserPrivate::name'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QString QPlaceUserPrivate::name
+    self.uglySide.call('ritual_set_17QPlaceUserPrivate4name', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,6 +149,18 @@ class QPlaceUserPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPlaceUserPrivate:
+    """
+    Gives a new QPlaceUserPrivate made by Qt's copy constructor: a C++
+    QPlaceUserPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPlaceUserPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceUserPrivate:
+    """As '__copy__': C++ copies a QPlaceUserPrivate whole."""
+    return QPlaceUserPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QPlaceUserPrivate) -> bool:
@@ -133,6 +195,42 @@ class QPlaceUserPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPlaceUserPrivate::QPlaceUserPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceuserprivate.html#QPlaceUserPrivate
+    """
+    #  QPlaceUserPrivate::QPlaceUserPrivate()
+    self._noteCreation(QPlaceUserPrivate, lambda: Rituals.call(
+        'ritual_ZN17QPlaceUserPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPlaceUserPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPlaceUserPrivate::QPlaceUserPrivate(const QPlaceUserPrivate &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplaceuserprivate.html#QPlaceUserPrivate
+
+    Parameters
+    ----------
+
+    other : QPlaceUserPrivate
+      Passed on as a value: Qt reads the C++ QPlaceUserPrivate, which stays
+      Python's own.
+    """
+    #  QPlaceUserPrivate::QPlaceUserPrivate(const QPlaceUserPrivate &other)
+    self._noteCreation(QPlaceUserPrivate, lambda: Rituals.call(
+        'ritual_ZN17QPlaceUserPrivateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

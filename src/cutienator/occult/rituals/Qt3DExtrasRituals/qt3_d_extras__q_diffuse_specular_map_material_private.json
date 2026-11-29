@@ -34,6 +34,144 @@
     ],
     "ritual_take_Qt3DExtras_QDiffuseSpecularMapMaterialPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate26m_diffuseSpecularMapEffect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate26m_diffuseSpecularMapEffect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate16m_diffuseTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate16m_diffuseTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate17m_specularTexture": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate17m_specularTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate18m_ambientParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate18m_ambientParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate18m_diffuseParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate18m_diffuseParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate19m_specularParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate19m_specularParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate20m_shininessParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate20m_shininessParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate23m_textureScaleParameter": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate23m_textureScaleParameter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapGL3Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapGL3Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapGL2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapGL2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapES2Technique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapES2Technique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapRHITechnique": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapRHITechnique": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapGL3RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapGL3RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapGL2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapGL2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapES2RenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapES2RenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapRHIRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate33m_diffuseSpecularMapRHIRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate29m_diffuseSpecularMapGL3Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate29m_diffuseSpecularMapGL3Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate36m_diffuseSpecularMapGL3ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate36m_diffuseSpecularMapGL3ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapGL2ES2Shader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate32m_diffuseSpecularMapGL2ES2Shader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate39m_diffuseSpecularMapGL2ES2ShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate39m_diffuseSpecularMapGL2ES2ShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate29m_diffuseSpecularMapRHIShader": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate29m_diffuseSpecularMapRHIShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate36m_diffuseSpecularMapRHIShaderBuilder": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate36m_diffuseSpecularMapRHIShaderBuilder": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate11m_filterKey": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras34QDiffuseSpecularMapMaterialPrivate11m_filterKey": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -21,6 +21,8 @@
     "ritual_ZN14QWaitCondition7wakeOneEv": ["nothing", "address"],
     "ritual_ZN14QWaitCondition7wakeAllEv": ["nothing", "address"],
     "ritual_ZN14QWaitCondition10notify_oneEv": ["nothing", "address"],
-    "ritual_ZN14QWaitCondition10notify_allEv": ["nothing", "address"]
+    "ritual_ZN14QWaitCondition10notify_allEv": ["nothing", "address"],
+    "ritual_get_14QWaitCondition1d": ["address", "address"],
+    "ritual_set_14QWaitCondition1d": ["nothing", "address", "address"]
   }
 }

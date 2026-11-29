@@ -20,6 +20,15 @@
     ],
     "ritual_drop_Qt3DExtras_QDistanceFieldGlyphCache__QList_Qt3DExtras_QDistanceFieldGlyphCache_Glyph": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCacheC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras24QDistanceFieldGlyphCache10m_rootNode": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -38,6 +38,16 @@
     ],
     "ritual_ZN23QQStyleKitPropertyGroup18shouldEmitGloballyEv": [
       "bool", "address"
+    ],
+    "ritual_get_23QQStyleKitPropertyGroup12m_groupSpace": [
+      "address", "address"
+    ],
+    "ritual_set_23QQStyleKitPropertyGroup12m_groupSpace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QQStyleKitPropertyGroup11m_pathFlags": ["int", "address"],
+    "ritual_set_23QQStyleKitPropertyGroup11m_pathFlags": [
+      "nothing", "address", "int"
     ]
   }
 }

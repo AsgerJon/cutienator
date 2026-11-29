@@ -43,3 +43,43 @@ void ritual_ZN12QMenuPrivate10DelayState4stopEv(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  reads the data member QMenu * QMenuPrivate::DelayState::parent
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_12QMenuPrivate10DelayState6parent(
+    QMenuPrivate::DelayState *self) {
+  return self->parent;
+}
+
+//  writes the data member QMenu * QMenuPrivate::DelayState::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate10DelayState6parent(
+    QMenuPrivate::DelayState *self,
+    QMenu *value) {
+  self->parent = value;
+}
+
+//  reads the data member QAction * QMenuPrivate::DelayState::action
+extern "C" Q_DECL_EXPORT
+QAction *ritual_get_12QMenuPrivate10DelayState6action(
+    QMenuPrivate::DelayState *self) {
+  return self->action;
+}
+
+//  writes the data member QAction * QMenuPrivate::DelayState::action
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMenuPrivate10DelayState6action(
+    QMenuPrivate::DelayState *self,
+    QAction *value) {
+  self->action = value;
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

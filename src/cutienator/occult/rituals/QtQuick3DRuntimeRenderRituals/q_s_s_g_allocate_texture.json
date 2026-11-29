@@ -19,6 +19,10 @@
     ],
     "ritual_ZNK19QSSGAllocateTexture8addDebugER6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_19QSSGAllocateTexture8m_format": ["address", "address"],
+    "ritual_set_19QSSGAllocateTexture8m_format": [
+      "nothing", "address", "address"
     ]
   }
 }

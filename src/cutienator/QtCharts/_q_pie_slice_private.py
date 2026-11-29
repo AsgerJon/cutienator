@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,9 @@ class QPieSlicePrivate(QObject):
   'setPen', 'setBrush', 'setLabelBrush', 'setLabelFont', 'setPercentage',
   'setStartAngle', 'setAngleSpan', 'labelPositionChanged', 'explodedChanged',
   'labelArmLengthFactorChanged', 'explodeDistanceFactorChanged', 'q_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QPieSlicePrivate that Python can read are attributes, 3 in all: 'q_ptr',
+  'm_data', 'm_series'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -195,12 +199,53 @@ class QPieSlicePrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPieSlicePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  m_data = Field()
+  m_series = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QPieSlice]:
+    """
+    Reads Qt's data member 'QPieSlice * QPieSlicePrivate::q_ptr'.
+    """
+    #  reads the data member QPieSlice *const QPieSlicePrivate::q_ptr
+    address = self.uglySide.call('ritual_get_16QPieSlicePrivate5q_ptr')
+    from . import QPieSlice
+    return QPieSlice._cuteAt(address)
+
+  @m_data.GET
+  def _getM_data(self) -> PieSliceData:
+    """
+    Reads Qt's data member 'PieSliceData QPieSlicePrivate::m_data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPieSlicePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member PieSliceData QPieSlicePrivate::m_data
+    address = self.uglySide.call('ritual_get_16QPieSlicePrivate6m_data')
+    from . import PieSliceData
+    return PieSliceData._cuteInside(address, self)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QPieSeries]:
+    """
+    Reads Qt's data member 'QPieSeries * QPieSlicePrivate::m_series'.
+    """
+    #  reads the data member QPieSeries * QPieSlicePrivate::m_series
+    address = self.uglySide.call('ritual_get_16QPieSlicePrivate8m_series')
+    from . import QPieSeries
+    return QPieSeries._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -225,6 +270,34 @@ class QPieSlicePrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.SET
+  def _setM_data(self, value: PieSliceData) -> None:
+    """
+    Writes Qt's data member 'PieSliceData QPieSlicePrivate::m_data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import PieSliceData
+    if not isinstance(value, PieSliceData):
+      raise TypeException('m_data', value, PieSliceData)
+    #  writes the data member PieSliceData QPieSlicePrivate::m_data
+    self.uglySide.call(
+        'ritual_set_16QPieSlicePrivate6m_data', self._valueOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QPieSeries) -> None:
+    """
+    Writes Qt's data member 'QPieSeries * QPieSlicePrivate::m_series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPieSeries
+    if not isinstance(value, (QPieSeries, NoneType)):
+      raise TypeException('m_series', value, QPieSeries, NoneType)
+    #  writes the data member QPieSeries * QPieSlicePrivate::m_series
+    self.uglySide.call(
+        'ritual_set_16QPieSlicePrivate8m_series', self._addressOf(value),
+    )
 
   @overload(QPen, bool)
   def setPen(self, pen: QPen, themed: bool) -> None:

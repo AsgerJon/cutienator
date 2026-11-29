@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,10 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QTechniqueFilter that has a ritual and
-  that Python can call so far, 7 names in all: 'metaObject', 'tr',
-  'addMatch', 'removeMatch', 'addParameter', 'removeParameter', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  that Python can call so far, 9 names in all: 'metaObject', 'tr',
+  'matchAll', 'addMatch', 'removeMatch', 'addParameter', 'removeParameter',
+  'parameters', 'd_func'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,10 +54,6 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QTechniqueFilter::~QTechniqueFilter()': the destructor:
     Python never removes a C++ Qt3DRender::QTechniqueFilter.
-  - Qt's 'QList<QFilterKey *> Qt3DRender::QTechniqueFilter::matchAll()
-    const': gives a type Python has no way to take yet.
-  - Qt's 'QList<QParameter *> Qt3DRender::QTechniqueFilter::parameters()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QTechniqueFilterPrivate
     *Qt3DRender::QTechniqueFilter::d_func() const': takes in Python what
     'QTechniqueFilterPrivate *Qt3DRender::QTechniqueFilter::d_func()' takes.
@@ -79,9 +77,6 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
   - Qt tells when it has removed the C++ Qt3DRender::QTechniqueFilter. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QTechniqueFilter that has no cute function
-    yet, 'matchAll', 'parameters', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +181,46 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def matchAll(self) -> QList[Qt3DRender.QFilterKey]:
+    """
+    Calls Qt's 'QList<QFilterKey *> Qt3DRender::QTechniqueFilter::matchAll()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtechniquefilter.html#matchAll
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QFilterKey]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QFilterKey *> Qt3DRender::QTechniqueFilter::matchAll() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender16QTechniqueFilter8matchAllEv',
+    )
+    return QList[Qt3DRender.QFilterKey]._cuteOwning(address)
+
+  def parameters(self) -> QList[Qt3DRender.QParameter]:
+    """
+    Calls Qt's 'QList<QParameter *>
+    Qt3DRender::QTechniqueFilter::parameters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qtechniquefilter.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QParameter]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QParameter *> Qt3DRender::QTechniqueFilter::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender16QTechniqueFilter10parametersEv',
+    )
+    return QList[Qt3DRender.QParameter]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -399,26 +434,3 @@ class QTechniqueFilter(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender16QTechniqueFilter6d_funcEv',
     )
     return Qt3DRender.QTechniqueFilterPrivate._cuteAt(address)
-
-  @staticmethod
-  def matchAll(*__, **_) -> Never:
-    """
-    Qt's 'QList<QFilterKey *> Qt3DRender::QTechniqueFilter::matchAll()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTechniqueFilter.matchAll' has no cute function yet. "
-        "Qt's 'QList<QFilterKey *> Qt3DRender::QTechniqueFilter::matchAll() "
-        "const': gives a type Python has no way to take yet.")
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<QParameter *> Qt3DRender::QTechniqueFilter::parameters()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QTechniqueFilter.parameters' has no cute function yet. "
-        "Qt's 'QList<QParameter *> "
-        "Qt3DRender::QTechniqueFilter::parameters() const': gives a type "
-        "Python has no way to take yet.")

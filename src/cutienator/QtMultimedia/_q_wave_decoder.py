@@ -10,6 +10,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class QWaveDecoder(QIODevice):
   'setIODevice', 'size', 'isSequential', 'bytesAvailable', 'formatKnown',
   'parsingError', 'handleData', 'writeData', 'writeHeader',
   'writeDataLength', 'parsingFailed'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QWaveDecoder that Python can read
+  are attributes, 6 in all: 'haveFormat', 'haveHeader', 'dataSize', 'device',
+  'format', 'm_byteSwap'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +63,9 @@ class QWaveDecoder(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWaveDecoder::~QWaveDecoder()': the destructor: Python never
     removes a C++ QWaveDecoder.
-  - Qt's 'qint64 QWaveDecoder::readData(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QWaveDecoder::readData(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
 
   What has no ritual
   ------------------
@@ -172,12 +177,76 @@ class QWaveDecoder(QIODevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaveDecoder, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  haveFormat = Field()
+  haveHeader = Field()
+  dataSize = Field()
+  device = Field()
+  format = Field()
+  m_byteSwap = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @haveFormat.GET
+  def _getHaveFormat(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaveDecoder::haveFormat'.
+    """
+    #  reads the data member bool QWaveDecoder::haveFormat
+    return self.uglySide.call('ritual_get_12QWaveDecoder10haveFormat')
+
+  @haveHeader.GET
+  def _getHaveHeader(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaveDecoder::haveHeader'.
+    """
+    #  reads the data member bool QWaveDecoder::haveHeader
+    return self.uglySide.call('ritual_get_12QWaveDecoder10haveHeader')
+
+  @dataSize.GET
+  def _getDataSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QWaveDecoder::dataSize'.
+    """
+    #  reads the data member qint64 QWaveDecoder::dataSize
+    return self.uglySide.call('ritual_get_12QWaveDecoder8dataSize')
+
+  @device.GET
+  def _getDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QWaveDecoder::device'.
+    """
+    #  reads the data member QIODevice * QWaveDecoder::device
+    address = self.uglySide.call('ritual_get_12QWaveDecoder6device')
+    return QIODevice._cuteAt(address)
+
+  @format.GET
+  def _getFormat(self) -> QAudioFormat:
+    """
+    Reads Qt's data member 'QAudioFormat QWaveDecoder::format' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWaveDecoder. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAudioFormat QWaveDecoder::format
+    address = self.uglySide.call('ritual_get_12QWaveDecoder6format')
+    from . import QAudioFormat
+    return QAudioFormat._cuteInside(address, self)
+
+  @m_byteSwap.GET
+  def _getM_byteSwap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaveDecoder::m_byteSwap'.
+    """
+    #  reads the data member bool QWaveDecoder::m_byteSwap
+    return self.uglySide.call('ritual_get_12QWaveDecoder10m_byteSwap')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -274,6 +343,77 @@ class QWaveDecoder(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @haveFormat.SET
+  def _setHaveFormat(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaveDecoder::haveFormat'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('haveFormat', value, bool)
+    #  writes the data member bool QWaveDecoder::haveFormat
+    self.uglySide.call('ritual_set_12QWaveDecoder10haveFormat', value)
+
+  @haveHeader.SET
+  def _setHaveHeader(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaveDecoder::haveHeader'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('haveHeader', value, bool)
+    #  writes the data member bool QWaveDecoder::haveHeader
+    self.uglySide.call('ritual_set_12QWaveDecoder10haveHeader', value)
+
+  @dataSize.SET
+  def _setDataSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QWaveDecoder::dataSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('dataSize', value, int)
+    #  writes the data member qint64 QWaveDecoder::dataSize
+    self.uglySide.call('ritual_set_12QWaveDecoder8dataSize', value)
+
+  @device.SET
+  def _setDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QWaveDecoder::device'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QWaveDecoder::device
+    self.uglySide.call(
+        'ritual_set_12QWaveDecoder6device', self._addressOf(value),
+    )
+
+  @format.SET
+  def _setFormat(self, value: QAudioFormat) -> None:
+    """
+    Writes Qt's data member 'QAudioFormat QWaveDecoder::format'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QAudioFormat
+    if not isinstance(value, QAudioFormat):
+      raise TypeException('format', value, QAudioFormat)
+    #  writes the data member QAudioFormat QWaveDecoder::format
+    self.uglySide.call(
+        'ritual_set_12QWaveDecoder6format', self._valueOf(value),
+    )
+
+  @m_byteSwap.SET
+  def _setM_byteSwap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWaveDecoder::m_byteSwap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_byteSwap', value, bool)
+    #  writes the data member bool QWaveDecoder::m_byteSwap
+    self.uglySide.call('ritual_set_12QWaveDecoder10m_byteSwap', value)
 
   @overload(QIODevice)
   @overload(NoneType)
@@ -502,9 +642,8 @@ class QWaveDecoder(QIODevice):
     #  void QWaveDecoder::handleData()
     self.uglySide.call('ritual_ZN12QWaveDecoder10handleDataEv')
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], len: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QWaveDecoder::writeData(const char *data, qint64
     len)'.
@@ -514,15 +653,13 @@ class QWaveDecoder(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    len : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
     return self.uglySide.call(
-        'ritual_ZN12QWaveDecoder9writeDataEPKcx', self._bytesOf(data), len,
+        'ritual_ZN12QWaveDecoder9writeDataEPKcx', data, len(data),
     )
 
   def writeHeader(self) -> bool:

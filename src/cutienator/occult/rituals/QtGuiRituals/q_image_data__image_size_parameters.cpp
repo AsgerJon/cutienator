@@ -20,3 +20,55 @@ void ritual_ZN10QImageData19ImageSizeParametersD1Ev(
     QImageData::ImageSizeParameters *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QImageData::ImageSizeParameters::ImageSizeParameters()
+extern "C" Q_DECL_EXPORT
+QImageData::ImageSizeParameters *ritual_ZN10QImageData19ImageSizeParametersC1Ev() {
+  return new QImageData::ImageSizeParameters();
+}
+
+//  QImageData::ImageSizeParameters::ImageSizeParameters(const
+//      QImageData::ImageSizeParameters &other)
+extern "C" Q_DECL_EXPORT
+QImageData::ImageSizeParameters *ritual_ZN10QImageData19ImageSizeParametersC1ERKS0_(
+    const QImageData::ImageSizeParameters *other) {
+  return new QImageData::ImageSizeParameters(*other);
+}
+
+//  reads the data member qsizetype
+//      QImageData::ImageSizeParameters::bytesPerLine
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_10QImageData19ImageSizeParameters12bytesPerLine(
+    QImageData::ImageSizeParameters *self) {
+  return self->bytesPerLine;
+}
+
+//  writes the data member qsizetype
+//      QImageData::ImageSizeParameters::bytesPerLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QImageData19ImageSizeParameters12bytesPerLine(
+    QImageData::ImageSizeParameters *self,
+    qsizetype value) {
+  self->bytesPerLine = value;
+}
+
+//  reads the data member qsizetype
+//      QImageData::ImageSizeParameters::totalSize
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_10QImageData19ImageSizeParameters9totalSize(
+    QImageData::ImageSizeParameters *self) {
+  return self->totalSize;
+}
+
+//  writes the data member qsizetype
+//      QImageData::ImageSizeParameters::totalSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QImageData19ImageSizeParameters9totalSize(
+    QImageData::ImageSizeParameters *self,
+    qsizetype value) {
+  self->totalSize = value;
+}

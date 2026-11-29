@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Qt3DRender::QRenderCaptureRequest yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's Qt3DRender::QRenderCaptureRequest yet. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::QRenderCaptureRequest that Python can read are attributes, 2 in
+  all: 'captureId', 'rect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,6 +87,13 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QRenderCaptureRequest, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  captureId = Field()
+  rect = Field()
 
   #  Virtual Variables
 
@@ -86,9 +101,65 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @captureId.GET
+  def _getCaptureId(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QRenderCaptureRequest::captureId'.
+    """
+    #  reads the data member int Qt3DRender::QRenderCaptureRequest::captureId
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender21QRenderCaptureRequest9captureId',
+    )
+
+  @rect.GET
+  def _getRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect Qt3DRender::QRenderCaptureRequest::rect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::QRenderCaptureRequest. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRect Qt3DRender::QRenderCaptureRequest::rect
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender21QRenderCaptureRequest4rect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @captureId.SET
+  def _setCaptureId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QRenderCaptureRequest::captureId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('captureId', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QRenderCaptureRequest::captureId
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QRenderCaptureRequest9captureId', value,
+    )
+
+  @rect.SET
+  def _setRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect Qt3DRender::QRenderCaptureRequest::rect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('rect', value, QRect)
+    #  writes the data member QRect Qt3DRender::QRenderCaptureRequest::rect
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender21QRenderCaptureRequest4rect',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,9 +169,61 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRenderCaptureRequest:
+    """
+    Gives a new Qt3DRender::QRenderCaptureRequest made by Qt's copy
+    constructor: a C++ Qt3DRender::QRenderCaptureRequest of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QRenderCaptureRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QRenderCaptureRequest:
+    """As '__copy__': C++ copies a Qt3DRender::QRenderCaptureRequest whole."""
+    return QRenderCaptureRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrendercapturerequest.html
+    """
+    #  Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest()
+    self._noteCreation(QRenderCaptureRequest, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRenderCaptureRequest) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest(const
+    Qt3DRender::QRenderCaptureRequest &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrendercapturerequest.html
+
+    Parameters
+    ----------
+
+    other : QRenderCaptureRequest
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::QRenderCaptureRequest, which stays Python's own.
+    """
+    #  Qt3DRender::QRenderCaptureRequest::QRenderCaptureRequest(const
+    #      Qt3DRender::QRenderCaptureRequest &other)
+    self._noteCreation(QRenderCaptureRequest, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender21QRenderCaptureRequestC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,3 +244,17 @@ class QRenderCaptureRequest(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<Qt3DRender::QRenderCaptureRequest>': the list of
+#  Qt3DRender::QRenderCaptureRequest, which 'QList[QRenderCaptureRequest]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  Qt3DRender::QRenderCaptureRequest.
+QList.createKind(
+    QRenderCaptureRequest, 'value',
+    make='ritual_list_make_Qt3DRender__QRenderCaptureRequest',
+    add='ritual_list_add_Qt3DRender__QRenderCaptureRequest',
+    size='ritual_list_size_Qt3DRender__QRenderCaptureRequest',
+    at='ritual_list_at_Qt3DRender__QRenderCaptureRequest',
+    drop='ritual_list_drop_Qt3DRender__QRenderCaptureRequest',
+)

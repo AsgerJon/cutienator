@@ -107,3 +107,69 @@ DocumentModel::AbstractState *ritual_own_ZN13DocumentModel13AbstractState15asAbs
     DocumentModel::AbstractState *self) {
   return self->DocumentModel::AbstractState::asAbstractState();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  DocumentModel::AbstractState::AbstractState()
+extern "C" Q_DECL_EXPORT
+DocumentModel::AbstractState *ritual_ZN13DocumentModel13AbstractStateC1Ev() {
+  return new CuteDocumentModel_AbstractState();
+}
+
+//  reads the data member QString DocumentModel::AbstractState::id
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13DocumentModel13AbstractState2id(
+    DocumentModel::AbstractState *self) {
+  return new QString(self->id);
+}
+
+//  writes the data member QString DocumentModel::AbstractState::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel13AbstractState2id(
+    DocumentModel::AbstractState *self,
+    const QString *value) {
+  self->id = *value;
+}
+
+//  QList<DocumentModel::AbstractState *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::AbstractState *> *ritual_list_make_DocumentModel__AbstractState_ptr() {
+  return new QList<DocumentModel::AbstractState *>();
+}
+
+//  void QList<DocumentModel::AbstractState *>::append(const
+//      DocumentModel::AbstractState * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_DocumentModel__AbstractState_ptr(
+    QList<DocumentModel::AbstractState *> *self,
+    DocumentModel::AbstractState *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<DocumentModel::AbstractState *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_DocumentModel__AbstractState_ptr(
+    const QList<DocumentModel::AbstractState *> *self) {
+  return self->size();
+}
+
+//  const DocumentModel::AbstractState * &QList<DocumentModel::AbstractState
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+DocumentModel::AbstractState *ritual_list_at_DocumentModel__AbstractState_ptr(
+    const QList<DocumentModel::AbstractState *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<DocumentModel::AbstractState *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_DocumentModel__AbstractState_ptr(
+    QList<DocumentModel::AbstractState *> *self) {
+  delete self;
+}

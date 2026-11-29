@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import Qt, QList
 from . import ChartItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -69,7 +71,12 @@ class AbstractBarChartItem(ChartItem):
   'positionLabelsVertical', 'createLabelItems', 'handleSetStructureChange',
   'generateLabelText', 'updateBarItems', 'markLabelsDirty',
   'calculateSeriesPositionAdjustmentAndWidth'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's AbstractBarChartItem that Python can read are attributes,
+  13 in all: 'm_rect', 'm_layout', 'm_animation', 'm_series',
+  'm_firstCategory', 'm_lastCategory', 'm_categoryCount', 'm_oldSize',
+  'm_labelItemsMissing', 'm_orientation', 'm_resetAnimation',
+  'm_seriesPosAdjustment', 'm_seriesWidth'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -232,12 +239,184 @@ class AbstractBarChartItem(ChartItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's AbstractBarChartItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_layout = Field()
+  m_animation = Field()
+  m_series = Field()
+  m_firstCategory = Field()
+  m_lastCategory = Field()
+  m_categoryCount = Field()
+  m_oldSize = Field()
+  m_labelItemsMissing = Field()
+  m_orientation = Field()
+  m_resetAnimation = Field()
+  m_seriesPosAdjustment = Field()
+  m_seriesWidth = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF AbstractBarChartItem::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AbstractBarChartItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF AbstractBarChartItem::m_rect
+    address = self.uglySide.call('ritual_get_20AbstractBarChartItem6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_layout.GET
+  def _getM_layout(self) -> QList[QRectF]:
+    """
+    Reads Qt's data member 'QList<QRectF> AbstractBarChartItem::m_layout' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this AbstractBarChartItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QRectF> AbstractBarChartItem::m_layout
+    address = self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem8m_layout',
+    )
+    from ..QtCore import QRectF
+    return QList[QRectF]._cuteInside(address, self)
+
+  @m_animation.GET
+  def _getM_animation(self) -> Optional[BarAnimation]:
+    """
+    Reads Qt's data member 'BarAnimation *
+    AbstractBarChartItem::m_animation'.
+    """
+    #  reads the data member BarAnimation * AbstractBarChartItem::m_animation
+    address = self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem11m_animation',
+    )
+    from . import BarAnimation
+    return BarAnimation._cuteAt(address)
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QAbstractBarSeries]:
+    """
+    Reads Qt's data member 'QAbstractBarSeries *
+    AbstractBarChartItem::m_series'.
+    """
+    #  reads the data member QAbstractBarSeries *
+    #      AbstractBarChartItem::m_series
+    address = self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem8m_series',
+    )
+    from . import QAbstractBarSeries
+    return QAbstractBarSeries._cuteAt(address)
+
+  @m_firstCategory.GET
+  def _getM_firstCategory(self) -> int:
+    """
+    Reads Qt's data member 'int AbstractBarChartItem::m_firstCategory'.
+    """
+    #  reads the data member int AbstractBarChartItem::m_firstCategory
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem15m_firstCategory',
+    )
+
+  @m_lastCategory.GET
+  def _getM_lastCategory(self) -> int:
+    """
+    Reads Qt's data member 'int AbstractBarChartItem::m_lastCategory'.
+    """
+    #  reads the data member int AbstractBarChartItem::m_lastCategory
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem14m_lastCategory',
+    )
+
+  @m_categoryCount.GET
+  def _getM_categoryCount(self) -> int:
+    """
+    Reads Qt's data member 'int AbstractBarChartItem::m_categoryCount'.
+    """
+    #  reads the data member int AbstractBarChartItem::m_categoryCount
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem15m_categoryCount',
+    )
+
+  @m_oldSize.GET
+  def _getM_oldSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF AbstractBarChartItem::m_oldSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this AbstractBarChartItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF AbstractBarChartItem::m_oldSize
+    address = self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem9m_oldSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @m_labelItemsMissing.GET
+  def _getM_labelItemsMissing(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractBarChartItem::m_labelItemsMissing'.
+    """
+    #  reads the data member bool AbstractBarChartItem::m_labelItemsMissing
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem19m_labelItemsMissing',
+    )
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    AbstractBarChartItem::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      AbstractBarChartItem::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem13m_orientation',
+    ))
+
+  @m_resetAnimation.GET
+  def _getM_resetAnimation(self) -> bool:
+    """
+    Reads Qt's data member 'bool AbstractBarChartItem::m_resetAnimation'.
+    """
+    #  reads the data member bool AbstractBarChartItem::m_resetAnimation
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem16m_resetAnimation',
+    )
+
+  @m_seriesPosAdjustment.GET
+  def _getM_seriesPosAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    AbstractBarChartItem::m_seriesPosAdjustment'.
+    """
+    #  reads the data member qreal
+    #      AbstractBarChartItem::m_seriesPosAdjustment
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem21m_seriesPosAdjustment',
+    )
+
+  @m_seriesWidth.GET
+  def _getM_seriesWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal AbstractBarChartItem::m_seriesWidth'.
+    """
+    #  reads the data member qreal AbstractBarChartItem::m_seriesWidth
+    return self.uglySide.call(
+        'ritual_get_20AbstractBarChartItem13m_seriesWidth',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -325,6 +504,191 @@ class AbstractBarChartItem(ChartItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF AbstractBarChartItem::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF AbstractBarChartItem::m_rect
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem6m_rect', self._valueOf(value),
+    )
+
+  @m_layout.SET
+  def _setM_layout(self, value: QList[QRectF]) -> None:
+    """
+    Writes Qt's data member 'QList<QRectF> AbstractBarChartItem::m_layout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if isinstance(value, (list, tuple)):
+      value = QList[QRectF](value)
+    if not isinstance(value, QList[QRectF]):
+      raise TypeException('m_layout', value, QList[QRectF])
+    #  writes the data member QList<QRectF> AbstractBarChartItem::m_layout
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem8m_layout', self._valueOf(value),
+    )
+
+  @m_animation.SET
+  def _setM_animation(self, value: BarAnimation) -> None:
+    """
+    Writes Qt's data member 'BarAnimation *
+    AbstractBarChartItem::m_animation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import BarAnimation
+    if not isinstance(value, (BarAnimation, NoneType)):
+      raise TypeException('m_animation', value, BarAnimation, NoneType)
+    #  writes the data member BarAnimation *
+    #      AbstractBarChartItem::m_animation
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem11m_animation',
+        self._addressOf(value),
+    )
+
+  @m_series.SET
+  def _setM_series(self, value: QAbstractBarSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstractBarSeries *
+    AbstractBarChartItem::m_series'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QAbstractBarSeries
+    if not isinstance(value, (QAbstractBarSeries, NoneType)):
+      raise TypeException('m_series', value, QAbstractBarSeries, NoneType)
+    #  writes the data member QAbstractBarSeries *
+    #      AbstractBarChartItem::m_series
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem8m_series', self._addressOf(value),
+    )
+
+  @m_firstCategory.SET
+  def _setM_firstCategory(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AbstractBarChartItem::m_firstCategory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_firstCategory', value, int)
+    #  writes the data member int AbstractBarChartItem::m_firstCategory
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem15m_firstCategory', value,
+    )
+
+  @m_lastCategory.SET
+  def _setM_lastCategory(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AbstractBarChartItem::m_lastCategory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastCategory', value, int)
+    #  writes the data member int AbstractBarChartItem::m_lastCategory
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem14m_lastCategory', value,
+    )
+
+  @m_categoryCount.SET
+  def _setM_categoryCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int AbstractBarChartItem::m_categoryCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_categoryCount', value, int)
+    #  writes the data member int AbstractBarChartItem::m_categoryCount
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem15m_categoryCount', value,
+    )
+
+  @m_oldSize.SET
+  def _setM_oldSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF AbstractBarChartItem::m_oldSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('m_oldSize', value, QSizeF)
+    #  writes the data member QSizeF AbstractBarChartItem::m_oldSize
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem9m_oldSize', self._valueOf(value),
+    )
+
+  @m_labelItemsMissing.SET
+  def _setM_labelItemsMissing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractBarChartItem::m_labelItemsMissing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelItemsMissing', value, bool)
+    #  writes the data member bool AbstractBarChartItem::m_labelItemsMissing
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem19m_labelItemsMissing', value,
+    )
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    AbstractBarChartItem::m_orientation'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      AbstractBarChartItem::m_orientation
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem13m_orientation', value.value,
+    )
+
+  @m_resetAnimation.SET
+  def _setM_resetAnimation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool AbstractBarChartItem::m_resetAnimation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_resetAnimation', value, bool)
+    #  writes the data member bool AbstractBarChartItem::m_resetAnimation
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem16m_resetAnimation', value,
+    )
+
+  @m_seriesPosAdjustment.SET
+  def _setM_seriesPosAdjustment(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    AbstractBarChartItem::m_seriesPosAdjustment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesPosAdjustment', value, int, float)
+    #  writes the data member qreal
+    #      AbstractBarChartItem::m_seriesPosAdjustment
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem21m_seriesPosAdjustment', value,
+    )
+
+  @m_seriesWidth.SET
+  def _setM_seriesWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal AbstractBarChartItem::m_seriesWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_seriesWidth', value, int, float)
+    #  writes the data member qreal AbstractBarChartItem::m_seriesWidth
+    self.uglySide.call(
+        'ritual_set_20AbstractBarChartItem13m_seriesWidth', value,
+    )
 
   @overload(BarAnimation)
   @overload(NoneType)

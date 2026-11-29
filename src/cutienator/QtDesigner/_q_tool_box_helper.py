@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class QToolBoxHelper(QObject):
   'addToolBoxContextMenuActions', 'currentItemBackgroundRole',
   'setCurrentItemBackgroundRole', 'eventFilter', 'addContextMenuActions',
   'removeCurrentPage', 'addPage', 'addPageAfter', 'changeOrder'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QToolBoxHelper that Python can read are attributes, 6 in all: 'm_toolbox',
+  'm_actionDeletePage', 'm_actionInsertPage', 'm_actionInsertPageAfter',
+  'm_actionChangePageOrder', 'm_pagePromotionTaskMenu'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -243,12 +249,100 @@ class QToolBoxHelper(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBoxHelper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_toolbox = Field()
+  m_actionDeletePage = Field()
+  m_actionInsertPage = Field()
+  m_actionInsertPageAfter = Field()
+  m_actionChangePageOrder = Field()
+  m_pagePromotionTaskMenu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolbox.GET
+  def _getM_toolbox(self) -> Optional[QToolBox]:
+    """
+    Reads Qt's data member 'QToolBox * QToolBoxHelper::m_toolbox'.
+    """
+    #  reads the data member QToolBox * QToolBoxHelper::m_toolbox
+    address = self.uglySide.call('ritual_get_14QToolBoxHelper9m_toolbox')
+    from ..QtWidgets import QToolBox
+    return QToolBox._cuteAt(address)
+
+  @m_actionDeletePage.GET
+  def _getM_actionDeletePage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QToolBoxHelper::m_actionDeletePage'.
+    """
+    #  reads the data member QAction * QToolBoxHelper::m_actionDeletePage
+    address = self.uglySide.call(
+        'ritual_get_14QToolBoxHelper18m_actionDeletePage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionInsertPage.GET
+  def _getM_actionInsertPage(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction * QToolBoxHelper::m_actionInsertPage'.
+    """
+    #  reads the data member QAction * QToolBoxHelper::m_actionInsertPage
+    address = self.uglySide.call(
+        'ritual_get_14QToolBoxHelper18m_actionInsertPage',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionInsertPageAfter.GET
+  def _getM_actionInsertPageAfter(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QToolBoxHelper::m_actionInsertPageAfter'.
+    """
+    #  reads the data member QAction *
+    #      QToolBoxHelper::m_actionInsertPageAfter
+    address = self.uglySide.call(
+        'ritual_get_14QToolBoxHelper23m_actionInsertPageAfter',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_actionChangePageOrder.GET
+  def _getM_actionChangePageOrder(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    QToolBoxHelper::m_actionChangePageOrder'.
+    """
+    #  reads the data member QAction *
+    #      QToolBoxHelper::m_actionChangePageOrder
+    address = self.uglySide.call(
+        'ritual_get_14QToolBoxHelper23m_actionChangePageOrder',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_pagePromotionTaskMenu.GET
+  def _getM_pagePromotionTaskMenu(
+      self,
+  ) -> Optional[qdesigner_internal.PromotionTaskMenu]:
+    """
+    Reads Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    QToolBoxHelper::m_pagePromotionTaskMenu'.
+    """
+    #  reads the data member qdesigner_internal::PromotionTaskMenu *
+    #      QToolBoxHelper::m_pagePromotionTaskMenu
+    address = self.uglySide.call(
+        'ritual_get_14QToolBoxHelper23m_pagePromotionTaskMenu',
+    )
+    return qdesigner_internal.PromotionTaskMenu._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -324,6 +418,106 @@ class QToolBoxHelper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_toolbox.SET
+  def _setM_toolbox(self, value: QToolBox) -> None:
+    """
+    Writes Qt's data member 'QToolBox * QToolBoxHelper::m_toolbox'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QToolBox
+    if not isinstance(value, (QToolBox, NoneType)):
+      raise TypeException('m_toolbox', value, QToolBox, NoneType)
+    #  writes the data member QToolBox * QToolBoxHelper::m_toolbox
+    self.uglySide.call(
+        'ritual_set_14QToolBoxHelper9m_toolbox', self._addressOf(value),
+    )
+
+  @m_actionDeletePage.SET
+  def _setM_actionDeletePage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QToolBoxHelper::m_actionDeletePage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionDeletePage', value, QAction, NoneType)
+    #  writes the data member QAction * QToolBoxHelper::m_actionDeletePage
+    self.uglySide.call(
+        'ritual_set_14QToolBoxHelper18m_actionDeletePage',
+        self._addressOf(value),
+    )
+
+  @m_actionInsertPage.SET
+  def _setM_actionInsertPage(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction * QToolBoxHelper::m_actionInsertPage'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_actionInsertPage', value, QAction, NoneType)
+    #  writes the data member QAction * QToolBoxHelper::m_actionInsertPage
+    self.uglySide.call(
+        'ritual_set_14QToolBoxHelper18m_actionInsertPage',
+        self._addressOf(value),
+    )
+
+  @m_actionInsertPageAfter.SET
+  def _setM_actionInsertPageAfter(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QToolBoxHelper::m_actionInsertPageAfter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException(
+          'm_actionInsertPageAfter', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QToolBoxHelper::m_actionInsertPageAfter
+    self.uglySide.call(
+        'ritual_set_14QToolBoxHelper23m_actionInsertPageAfter',
+        self._addressOf(value),
+    )
+
+  @m_actionChangePageOrder.SET
+  def _setM_actionChangePageOrder(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    QToolBoxHelper::m_actionChangePageOrder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException(
+          'm_actionChangePageOrder', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      QToolBoxHelper::m_actionChangePageOrder
+    self.uglySide.call(
+        'ritual_set_14QToolBoxHelper23m_actionChangePageOrder',
+        self._addressOf(value),
+    )
+
+  @m_pagePromotionTaskMenu.SET
+  def _setM_pagePromotionTaskMenu(
+      self,
+      value: qdesigner_internal.PromotionTaskMenu,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::PromotionTaskMenu *
+    QToolBoxHelper::m_pagePromotionTaskMenu'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.PromotionTaskMenu, NoneType)):
+      raise TypeException(
+          'm_pagePromotionTaskMenu', value, qdesigner_internal.PromotionTaskMenu, NoneType)
+    #  writes the data member qdesigner_internal::PromotionTaskMenu *
+    #      QToolBoxHelper::m_pagePromotionTaskMenu
+    self.uglySide.call(
+        'ritual_set_14QToolBoxHelper23m_pagePromotionTaskMenu',
+        self._addressOf(value),
+    )
 
   @overload(QPalette.ColorRole)
   def setCurrentItemBackgroundRole(self, role: QPalette.ColorRole) -> None:

@@ -79,3 +79,34 @@ void ritual_ZN19QAndroidAudioDeviceD1Ev(QAndroidAudioDevice *self) {
 }
 
 #endif  // defined(Q_OS_ANDROID)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_ANDROID)
+
+//  QAndroidAudioDevice::QAndroidAudioDevice(const QAndroidAudioDevice
+//      &other)
+extern "C" Q_DECL_EXPORT
+QAndroidAudioDevice *ritual_ZN19QAndroidAudioDeviceC1ERKS_(
+    const QAndroidAudioDevice *other) {
+  return new QAndroidAudioDevice(*other);
+}
+
+//  reads the data member bool QAndroidAudioDevice::m_isBluetoothDevice
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QAndroidAudioDevice19m_isBluetoothDevice(
+    QAndroidAudioDevice *self) {
+  return self->m_isBluetoothDevice;
+}
+
+//  writes the data member bool QAndroidAudioDevice::m_isBluetoothDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAndroidAudioDevice19m_isBluetoothDevice(
+    QAndroidAudioDevice *self,
+    bool value) {
+  self->m_isBluetoothDevice = value;
+}
+
+#endif  // defined(Q_OS_ANDROID)

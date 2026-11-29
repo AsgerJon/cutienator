@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,7 +54,9 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDomParser that has a ritual and that Python can
   call so far, 2 names in all: 'tr', 'result'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QDomParser that Python can
+  read are attributes, 2 in all: 'reader', 'domBuilder'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +67,7 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 8 functions Qt declares: 4 leans on 'QDomNodePrivate.
+  4 of the 9 functions Qt declares: 4 leans on 'QDomNodePrivate.
 
   What to expect
   --------------
@@ -150,12 +155,41 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomParser, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  reader = Field()
+  domBuilder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @reader.GET
+  def _getReader(self) -> Optional[QXmlStreamReader]:
+    """
+    Reads Qt's data member 'QXmlStreamReader * QDomParser::reader'.
+    """
+    #  reads the data member QXmlStreamReader * QDomParser::reader
+    address = self.uglySide.call('ritual_get_10QDomParser6reader')
+    from ..QtCore import QXmlStreamReader
+    return QXmlStreamReader._cuteAt(address)
+
+  @domBuilder.GET
+  def _getDomBuilder(self) -> QDomBuilder:
+    """
+    Reads Qt's data member 'QDomBuilder QDomParser::domBuilder' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDomParser. It keeps this object alive while it is held.
+    """
+    #  reads the data member QDomBuilder QDomParser::domBuilder
+    address = self.uglySide.call('ritual_get_10QDomParser10domBuilder')
+    from . import QDomBuilder
+    return QDomBuilder._cuteInside(address, self)
 
   def result(self) -> QDomDocument.ParseResult:
     """
@@ -178,6 +212,34 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @reader.SET
+  def _setReader(self, value: QXmlStreamReader) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReader * QDomParser::reader'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QXmlStreamReader
+    if not isinstance(value, (QXmlStreamReader, NoneType)):
+      raise TypeException('reader', value, QXmlStreamReader, NoneType)
+    #  writes the data member QXmlStreamReader * QDomParser::reader
+    self.uglySide.call(
+        'ritual_set_10QDomParser6reader', self._addressOf(value),
+    )
+
+  @domBuilder.SET
+  def _setDomBuilder(self, value: QDomBuilder) -> None:
+    """
+    Writes Qt's data member 'QDomBuilder QDomParser::domBuilder'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDomBuilder
+    if not isinstance(value, QDomBuilder):
+      raise TypeException('domBuilder', value, QDomBuilder)
+    #  writes the data member QDomBuilder QDomParser::domBuilder
+    self.uglySide.call(
+        'ritual_set_10QDomParser10domBuilder', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -185,6 +247,17 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDomParser:
+    """
+    Gives a new QDomParser made by Qt's copy constructor: a C++ QDomParser of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QDomParser(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomParser:
+    """As '__copy__': C++ copies a QDomParser whole."""
+    return QDomParser(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -227,6 +300,26 @@ class QDomParser(CuteMixin, metaclass=MetaCute):
         'ritual_ZN10QDomParserC1EP19QDomDocumentPrivateP16QXmlStreamReader6'
         'QFlagsIN12QDomDocument11ParseOptionEE',
         self._addressOf(d), self._addressOf(r), options.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomParser) -> None:
+    """
+    Notes what was given, for Qt's 'QDomParser::QDomParser(const QDomParser
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdomparser.html#QDomParser
+
+    Parameters
+    ----------
+
+    other : QDomParser
+      Passed on as a value: Qt reads the C++ QDomParser, which stays Python's
+      own.
+    """
+    #  QDomParser::QDomParser(const QDomParser &other)
+    self._noteCreation(QDomParser, lambda: Rituals.call(
+        'ritual_ZN10QDomParserC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

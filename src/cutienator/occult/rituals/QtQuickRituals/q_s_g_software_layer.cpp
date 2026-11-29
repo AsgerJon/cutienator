@@ -1125,3 +1125,196 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN16QSGSoftwareLayer11invalidatedEv(QSGSoftwareLayer *self) {
   self->QSGSoftwareLayer::invalidated();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QSGNode * QSGSoftwareLayer::m_item
+extern "C" Q_DECL_EXPORT
+QSGNode *ritual_get_16QSGSoftwareLayer6m_item(QSGSoftwareLayer *self) {
+  return self->m_item;
+}
+
+//  writes the data member QSGNode * QSGSoftwareLayer::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer6m_item(
+    QSGSoftwareLayer *self,
+    QSGNode *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QSGRenderContext * QSGSoftwareLayer::m_context
+extern "C" Q_DECL_EXPORT
+QSGRenderContext *ritual_get_16QSGSoftwareLayer9m_context(
+    QSGSoftwareLayer *self) {
+  return self->m_context;
+}
+
+//  writes the data member QSGRenderContext * QSGSoftwareLayer::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer9m_context(
+    QSGSoftwareLayer *self,
+    QSGRenderContext *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QSGSoftwarePixmapRenderer *
+//      QSGSoftwareLayer::m_renderer
+extern "C" Q_DECL_EXPORT
+QSGSoftwarePixmapRenderer *ritual_get_16QSGSoftwareLayer10m_renderer(
+    QSGSoftwareLayer *self) {
+  return self->m_renderer;
+}
+
+//  writes the data member QSGSoftwarePixmapRenderer *
+//      QSGSoftwareLayer::m_renderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer10m_renderer(
+    QSGSoftwareLayer *self,
+    QSGSoftwarePixmapRenderer *value) {
+  self->m_renderer = value;
+}
+
+//  reads the data member QRectF QSGSoftwareLayer::m_rect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QSGSoftwareLayer6m_rect(QSGSoftwareLayer *self) {
+  return &self->m_rect;
+}
+
+//  writes the data member QRectF QSGSoftwareLayer::m_rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer6m_rect(
+    QSGSoftwareLayer *self,
+    const QRectF *value) {
+  self->m_rect = *value;
+}
+
+//  reads the data member QSize QSGSoftwareLayer::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_16QSGSoftwareLayer6m_size(QSGSoftwareLayer *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSGSoftwareLayer::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer6m_size(
+    QSGSoftwareLayer *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member QPixmap QSGSoftwareLayer::m_pixmap
+extern "C" Q_DECL_EXPORT
+QPixmap *ritual_get_16QSGSoftwareLayer8m_pixmap(QSGSoftwareLayer *self) {
+  return &self->m_pixmap;
+}
+
+//  writes the data member QPixmap QSGSoftwareLayer::m_pixmap
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer8m_pixmap(
+    QSGSoftwareLayer *self,
+    const QPixmap *value) {
+  self->m_pixmap = *value;
+}
+
+//  reads the data member qreal QSGSoftwareLayer::m_device_pixel_ratio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QSGSoftwareLayer20m_device_pixel_ratio(
+    QSGSoftwareLayer *self) {
+  return self->m_device_pixel_ratio;
+}
+
+//  writes the data member qreal QSGSoftwareLayer::m_device_pixel_ratio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer20m_device_pixel_ratio(
+    QSGSoftwareLayer *self,
+    qreal value) {
+  self->m_device_pixel_ratio = value;
+}
+
+//  reads the data member bool QSGSoftwareLayer::m_mirrorHorizontal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGSoftwareLayer18m_mirrorHorizontal(
+    QSGSoftwareLayer *self) {
+  return self->m_mirrorHorizontal;
+}
+
+//  writes the data member bool QSGSoftwareLayer::m_mirrorHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer18m_mirrorHorizontal(
+    QSGSoftwareLayer *self,
+    bool value) {
+  self->m_mirrorHorizontal = value;
+}
+
+//  reads the data member bool QSGSoftwareLayer::m_mirrorVertical
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGSoftwareLayer16m_mirrorVertical(
+    QSGSoftwareLayer *self) {
+  return self->m_mirrorVertical;
+}
+
+//  writes the data member bool QSGSoftwareLayer::m_mirrorVertical
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer16m_mirrorVertical(
+    QSGSoftwareLayer *self,
+    bool value) {
+  self->m_mirrorVertical = value;
+}
+
+//  reads the data member bool QSGSoftwareLayer::m_live
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGSoftwareLayer6m_live(QSGSoftwareLayer *self) {
+  return self->m_live;
+}
+
+//  writes the data member bool QSGSoftwareLayer::m_live
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer6m_live(
+    QSGSoftwareLayer *self,
+    bool value) {
+  self->m_live = value;
+}
+
+//  reads the data member bool QSGSoftwareLayer::m_grab
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGSoftwareLayer6m_grab(QSGSoftwareLayer *self) {
+  return self->m_grab;
+}
+
+//  writes the data member bool QSGSoftwareLayer::m_grab
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer6m_grab(
+    QSGSoftwareLayer *self,
+    bool value) {
+  self->m_grab = value;
+}
+
+//  reads the data member bool QSGSoftwareLayer::m_recursive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGSoftwareLayer11m_recursive(QSGSoftwareLayer *self) {
+  return self->m_recursive;
+}
+
+//  writes the data member bool QSGSoftwareLayer::m_recursive
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer11m_recursive(
+    QSGSoftwareLayer *self,
+    bool value) {
+  self->m_recursive = value;
+}
+
+//  reads the data member bool QSGSoftwareLayer::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QSGSoftwareLayer14m_dirtyTexture(QSGSoftwareLayer *self) {
+  return self->m_dirtyTexture;
+}
+
+//  writes the data member bool QSGSoftwareLayer::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGSoftwareLayer14m_dirtyTexture(
+    QSGSoftwareLayer *self,
+    bool value) {
+  self->m_dirtyTexture = value;
+}

@@ -10,6 +10,31 @@
       "address", "address", "int", "address", "text", "text"
     ],
     "ritual_ZNK23QOAuth1SignaturePrivate6secretEv": ["address", "address"],
-    "ritual_ZN23QOAuth1SignaturePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN23QOAuth1SignaturePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN23QOAuth1SignaturePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_23QOAuth1SignaturePrivate6method": ["int", "address"],
+    "ritual_set_23QOAuth1SignaturePrivate6method": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QOAuth1SignaturePrivate10customVerb": [
+      "address", "address"
+    ],
+    "ritual_set_23QOAuth1SignaturePrivate10customVerb": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOAuth1SignaturePrivate3url": ["address", "address"],
+    "ritual_set_23QOAuth1SignaturePrivate3url": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QOAuth1SignaturePrivate15clientSharedKey": [
+      "text", "address"
+    ],
+    "ritual_set_23QOAuth1SignaturePrivate15clientSharedKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_23QOAuth1SignaturePrivate11tokenSecret": ["text", "address"],
+    "ritual_set_23QOAuth1SignaturePrivate11tokenSecret": [
+      "nothing", "address", "text"
+    ]
   }
 }

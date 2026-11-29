@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class Variant(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QJsonPrivate::Variant yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QJsonPrivate::Variant yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class Variant(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 3 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -105,9 +109,54 @@ class Variant(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Variant:
+    """
+    Gives a new QJsonPrivate::Variant made by Qt's copy constructor: a C++
+    QJsonPrivate::Variant of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Variant(self)
+
+  def __deepcopy__(self, memo: dict) -> Variant:
+    """As '__copy__': C++ copies a QJsonPrivate::Variant whole."""
+    return Variant(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QJsonPrivate::Variant::Variant()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-variant.html#Variant
+    """
+    #  QJsonPrivate::Variant::Variant()
+    self._noteCreation(Variant, lambda: Rituals.call(
+        'ritual_ZN12QJsonPrivate7VariantC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Variant) -> None:
+    """
+    Notes what was given, for Qt's 'QJsonPrivate::Variant::Variant(const
+    QJsonPrivate::Variant &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qjsonprivate-variant.html#Variant
+
+    Parameters
+    ----------
+
+    other : Variant
+      Passed on as a value: Qt reads the C++ QJsonPrivate::Variant, which
+      stays Python's own.
+    """
+    #  QJsonPrivate::Variant::Variant(const QJsonPrivate::Variant &other)
+    self._noteCreation(Variant, lambda: Rituals.call(
+        'ritual_ZN12QJsonPrivate7VariantC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

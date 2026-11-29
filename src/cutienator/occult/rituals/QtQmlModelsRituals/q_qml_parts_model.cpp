@@ -1410,3 +1410,152 @@ void ritual_own_ZN14QQmlPartsModel17destroyingPackageEP13QQuickPackage(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  reads the data member QQmlDelegateModel * QQmlPartsModel::m_model
+extern "C" Q_DECL_EXPORT
+QQmlDelegateModel *ritual_get_14QQmlPartsModel7m_model(
+    QQmlPartsModel *self) {
+  return self->m_model;
+}
+
+//  writes the data member QQmlDelegateModel * QQmlPartsModel::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel7m_model(
+    QQmlPartsModel *self,
+    QQmlDelegateModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member QString QQmlPartsModel::m_part
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlPartsModel6m_part(QQmlPartsModel *self) {
+  return new QString(self->m_part);
+}
+
+//  writes the data member QString QQmlPartsModel::m_part
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel6m_part(
+    QQmlPartsModel *self,
+    const QString *value) {
+  self->m_part = *value;
+}
+
+//  reads the data member QString QQmlPartsModel::m_filterGroup
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QQmlPartsModel13m_filterGroup(QQmlPartsModel *self) {
+  return new QString(self->m_filterGroup);
+}
+
+//  writes the data member QString QQmlPartsModel::m_filterGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel13m_filterGroup(
+    QQmlPartsModel *self,
+    const QString *value) {
+  self->m_filterGroup = *value;
+}
+
+//  reads the data member QList<QByteArray> QQmlPartsModel::m_watchedRoles
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_14QQmlPartsModel14m_watchedRoles(
+    QQmlPartsModel *self) {
+  return &self->m_watchedRoles;
+}
+
+//  writes the data member QList<QByteArray> QQmlPartsModel::m_watchedRoles
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel14m_watchedRoles(
+    QQmlPartsModel *self,
+    const QList<QByteArray> *value) {
+  self->m_watchedRoles = *value;
+}
+
+//  reads the data member QList<int>
+//      QQmlPartsModel::m_pendingPackageInitializations
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_14QQmlPartsModel31m_pendingPackageInitializations(
+    QQmlPartsModel *self) {
+  return &self->m_pendingPackageInitializations;
+}
+
+//  writes the data member QList<int>
+//      QQmlPartsModel::m_pendingPackageInitializations
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel31m_pendingPackageInitializations(
+    QQmlPartsModel *self,
+    const QList<int> *value) {
+  self->m_pendingPackageInitializations = *value;
+}
+
+//  reads the data member bool QQmlPartsModel::m_inheritGroup
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQmlPartsModel14m_inheritGroup(QQmlPartsModel *self) {
+  return self->m_inheritGroup;
+}
+
+//  writes the data member bool QQmlPartsModel::m_inheritGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel14m_inheritGroup(
+    QQmlPartsModel *self,
+    bool value) {
+  self->m_inheritGroup = value;
+}
+
+//  reads the data member bool QQmlPartsModel::m_modelUpdatePending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QQmlPartsModel20m_modelUpdatePending(
+    QQmlPartsModel *self) {
+  return self->m_modelUpdatePending;
+}
+
+//  writes the data member bool QQmlPartsModel::m_modelUpdatePending
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlPartsModel20m_modelUpdatePending(
+    QQmlPartsModel *self,
+    bool value) {
+  self->m_modelUpdatePending = value;
+}
+
+//  QList<QQmlPartsModel *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQmlPartsModel *> *ritual_list_make_QQmlPartsModel_ptr() {
+  return new QList<QQmlPartsModel *>();
+}
+
+//  void QList<QQmlPartsModel *>::append(const QQmlPartsModel * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQmlPartsModel_ptr(
+    QList<QQmlPartsModel *> *self,
+    QQmlPartsModel *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQmlPartsModel *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQmlPartsModel_ptr(
+    const QList<QQmlPartsModel *> *self) {
+  return self->size();
+}
+
+//  const QQmlPartsModel * &QList<QQmlPartsModel *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQmlPartsModel *ritual_list_at_QQmlPartsModel_ptr(
+    const QList<QQmlPartsModel *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQmlPartsModel *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQmlPartsModel_ptr(QList<QQmlPartsModel *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

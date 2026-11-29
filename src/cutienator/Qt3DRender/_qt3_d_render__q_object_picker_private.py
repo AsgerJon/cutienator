@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class QObjectPickerPrivate(Qt3DCore.QComponentPrivate):
   and that Python can call so far, 8 names in all: 'q_func',
   'propagateEvent', 'pressedEvent', 'clickedEvent', 'movedEvent',
   'releasedEvent', 'setPressed', 'setContainsMouse'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QObjectPickerPrivate that Python can read are attributes, 6 in
+  all: 'm_hoverEnabled', 'm_dragEnabled', 'm_pressed', 'm_containsMouse',
+  'm_acceptedLastPressedEvent', 'm_priority'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,6 +111,17 @@ class QObjectPickerPrivate(Qt3DCore.QComponentPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QObjectPickerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_hoverEnabled = Field()
+  m_dragEnabled = Field()
+  m_pressed = Field()
+  m_containsMouse = Field()
+  m_acceptedLastPressedEvent = Field()
+  m_priority = Field()
 
   #  Virtual Variables
 
@@ -113,9 +129,175 @@ class QObjectPickerPrivate(Qt3DCore.QComponentPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_hoverEnabled.GET
+  def _getM_hoverEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_hoverEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_hoverEnabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QObjectPickerPrivate14m_hoverEnabled',
+    )
+
+  @m_dragEnabled.GET
+  def _getM_dragEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_dragEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_dragEnabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QObjectPickerPrivate13m_dragEnabled',
+    )
+
+  @m_pressed.GET
+  def _getM_pressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_pressed'.
+    """
+    #  reads the data member bool Qt3DRender::QObjectPickerPrivate::m_pressed
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QObjectPickerPrivate9m_pressed',
+    )
+
+  @m_containsMouse.GET
+  def _getM_containsMouse(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_containsMouse'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_containsMouse
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QObjectPickerPrivate15m_containsMouse',
+    )
+
+  @m_acceptedLastPressedEvent.GET
+  def _getM_acceptedLastPressedEvent(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_acceptedLastPressedEvent'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_acceptedLastPressedEvent
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QObjectPickerPrivate26m_acceptedLastPress'
+        'edEvent',
+    )
+
+  @m_priority.GET
+  def _getM_priority(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::QObjectPickerPrivate::m_priority'.
+    """
+    #  reads the data member int Qt3DRender::QObjectPickerPrivate::m_priority
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender20QObjectPickerPrivate10m_priority',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_hoverEnabled.SET
+  def _setM_hoverEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_hoverEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hoverEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_hoverEnabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QObjectPickerPrivate14m_hoverEnabled',
+        value,
+    )
+
+  @m_dragEnabled.SET
+  def _setM_dragEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_dragEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dragEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_dragEnabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QObjectPickerPrivate13m_dragEnabled',
+        value,
+    )
+
+  @m_pressed.SET
+  def _setM_pressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_pressed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pressed', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_pressed
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QObjectPickerPrivate9m_pressed', value,
+    )
+
+  @m_containsMouse.SET
+  def _setM_containsMouse(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_containsMouse'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_containsMouse', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_containsMouse
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QObjectPickerPrivate15m_containsMouse',
+        value,
+    )
+
+  @m_acceptedLastPressedEvent.SET
+  def _setM_acceptedLastPressedEvent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QObjectPickerPrivate::m_acceptedLastPressedEvent'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_acceptedLastPressedEvent', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QObjectPickerPrivate::m_acceptedLastPressedEvent
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QObjectPickerPrivate26m_acceptedLastPress'
+        'edEvent',
+        value,
+    )
+
+  @m_priority.SET
+  def _setM_priority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::QObjectPickerPrivate::m_priority'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_priority', value, int)
+    #  writes the data member int
+    #      Qt3DRender::QObjectPickerPrivate::m_priority
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender20QObjectPickerPrivate10m_priority', value,
+    )
 
   @overload(bool)
   def setPressed(self, pressed: bool) -> None:

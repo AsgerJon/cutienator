@@ -296,3 +296,23 @@ void ritual_drop_QSSGBuiltInRhiShaderCache__QSSGRhiShaderPipelinePtr(
     QSSGRhiShaderPipelinePtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGBuiltInRhiShaderCache::QSSGBuiltInRhiShaderCache(const
+//      QSSGBuiltInRhiShaderCache &other)
+extern "C" Q_DECL_EXPORT
+QSSGBuiltInRhiShaderCache *ritual_ZN25QSSGBuiltInRhiShaderCacheC1ERKS_(
+    const QSSGBuiltInRhiShaderCache *other) {
+  return new QSSGBuiltInRhiShaderCache(*other);
+}
+
+//  reads the data member QSSGShaderCache &
+//      QSSGBuiltInRhiShaderCache::m_shaderCache
+extern "C" Q_DECL_EXPORT
+QSSGShaderCache *ritual_get_25QSSGBuiltInRhiShaderCache13m_shaderCache(
+    QSSGBuiltInRhiShaderCache *self) {
+  return &(self->m_shaderCache);
+}

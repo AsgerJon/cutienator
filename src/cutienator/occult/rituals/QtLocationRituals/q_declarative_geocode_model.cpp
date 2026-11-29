@@ -1389,3 +1389,245 @@ QVariant *ritual_own_ZNK24QDeclarativeGeocodeModel4dataERK11QModelIndexi(
     int role) {
   return new QVariant(self->QDeclarativeGeocodeModel::data(*index, role));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeoshape.h>
+#include <QtPositioningQuick/QtPositioningQuick>
+#include <QtPositioningQuick/6.12.0/QtPositioningQuick/private/qdeclarativegeolocation_p.h>
+#include <QtPositioning/qgeocoordinate.h>
+
+//  reads the data member bool QDeclarativeGeocodeModel::autoUpdate_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QDeclarativeGeocodeModel11autoUpdate_(
+    QDeclarativeGeocodeModel *self) {
+  return self->autoUpdate_;
+}
+
+//  writes the data member bool QDeclarativeGeocodeModel::autoUpdate_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel11autoUpdate_(
+    QDeclarativeGeocodeModel *self,
+    bool value) {
+  self->autoUpdate_ = value;
+}
+
+//  reads the data member bool QDeclarativeGeocodeModel::complete_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QDeclarativeGeocodeModel9complete_(
+    QDeclarativeGeocodeModel *self) {
+  return self->complete_;
+}
+
+//  writes the data member bool QDeclarativeGeocodeModel::complete_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel9complete_(
+    QDeclarativeGeocodeModel *self,
+    bool value) {
+  self->complete_ = value;
+}
+
+//  reads the data member QGeoCodeReply * QDeclarativeGeocodeModel::reply_
+extern "C" Q_DECL_EXPORT
+QGeoCodeReply *ritual_get_24QDeclarativeGeocodeModel6reply_(
+    QDeclarativeGeocodeModel *self) {
+  return self->reply_;
+}
+
+//  writes the data member QGeoCodeReply * QDeclarativeGeocodeModel::reply_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel6reply_(
+    QDeclarativeGeocodeModel *self,
+    QGeoCodeReply *value) {
+  self->reply_ = value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeGeocodeModel::plugin_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_24QDeclarativeGeocodeModel7plugin_(
+    QDeclarativeGeocodeModel *self) {
+  return self->plugin_;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeGeocodeModel::plugin_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel7plugin_(
+    QDeclarativeGeocodeModel *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->plugin_ = value;
+}
+
+//  reads the data member QGeoShape QDeclarativeGeocodeModel::boundingArea_
+extern "C" Q_DECL_EXPORT
+QGeoShape *ritual_get_24QDeclarativeGeocodeModel13boundingArea_(
+    QDeclarativeGeocodeModel *self) {
+  return &self->boundingArea_;
+}
+
+//  writes the data member QGeoShape QDeclarativeGeocodeModel::boundingArea_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel13boundingArea_(
+    QDeclarativeGeocodeModel *self,
+    const QGeoShape *value) {
+  self->boundingArea_ = *value;
+}
+
+//  reads the data member QList<QDeclarativeGeoLocation *>
+//      QDeclarativeGeocodeModel::declarativeLocations_
+extern "C" Q_DECL_EXPORT
+QList<QDeclarativeGeoLocation *> *ritual_get_24QDeclarativeGeocodeModel21declarativeLocations_(
+    QDeclarativeGeocodeModel *self) {
+  return &self->declarativeLocations_;
+}
+
+//  writes the data member QList<QDeclarativeGeoLocation *>
+//      QDeclarativeGeocodeModel::declarativeLocations_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel21declarativeLocations_(
+    QDeclarativeGeocodeModel *self,
+    const QList<QDeclarativeGeoLocation *> *value) {
+  self->declarativeLocations_ = *value;
+}
+
+//  reads the data member Status QDeclarativeGeocodeModel::status_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeocodeModel::Status ritual_get_24QDeclarativeGeocodeModel7status_(
+    QDeclarativeGeocodeModel *self) {
+  return self->status_;
+}
+
+//  writes the data member Status QDeclarativeGeocodeModel::status_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel7status_(
+    QDeclarativeGeocodeModel *self,
+    QDeclarativeGeocodeModel::Status value) {
+  self->status_ = value;
+}
+
+//  reads the data member QString QDeclarativeGeocodeModel::errorString_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QDeclarativeGeocodeModel12errorString_(
+    QDeclarativeGeocodeModel *self) {
+  return new QString(self->errorString_);
+}
+
+//  writes the data member QString QDeclarativeGeocodeModel::errorString_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel12errorString_(
+    QDeclarativeGeocodeModel *self,
+    const QString *value) {
+  self->errorString_ = *value;
+}
+
+//  reads the data member GeocodeError QDeclarativeGeocodeModel::error_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeocodeModel::GeocodeError ritual_get_24QDeclarativeGeocodeModel6error_(
+    QDeclarativeGeocodeModel *self) {
+  return self->error_;
+}
+
+//  writes the data member GeocodeError QDeclarativeGeocodeModel::error_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel6error_(
+    QDeclarativeGeocodeModel *self,
+    QDeclarativeGeocodeModel::GeocodeError value) {
+  self->error_ = value;
+}
+
+//  reads the data member QVariant QDeclarativeGeocodeModel::queryVariant_
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_24QDeclarativeGeocodeModel13queryVariant_(
+    QDeclarativeGeocodeModel *self) {
+  return &self->queryVariant_;
+}
+
+//  writes the data member QVariant QDeclarativeGeocodeModel::queryVariant_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel13queryVariant_(
+    QDeclarativeGeocodeModel *self,
+    const QVariant *value) {
+  self->queryVariant_ = *value;
+}
+
+//  reads the data member QGeoCoordinate
+//      QDeclarativeGeocodeModel::coordinate_
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_24QDeclarativeGeocodeModel11coordinate_(
+    QDeclarativeGeocodeModel *self) {
+  return &self->coordinate_;
+}
+
+//  writes the data member QGeoCoordinate
+//      QDeclarativeGeocodeModel::coordinate_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel11coordinate_(
+    QDeclarativeGeocodeModel *self,
+    const QGeoCoordinate *value) {
+  self->coordinate_ = *value;
+}
+
+//  reads the data member QDeclarativeGeoAddress *
+//      QDeclarativeGeocodeModel::address_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoAddress *ritual_get_24QDeclarativeGeocodeModel8address_(
+    QDeclarativeGeocodeModel *self) {
+  return self->address_;
+}
+
+//  writes the data member QDeclarativeGeoAddress *
+//      QDeclarativeGeocodeModel::address_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel8address_(
+    QDeclarativeGeocodeModel *self,
+    QDeclarativeGeoAddress *value) {
+  self->address_ = value;
+}
+
+//  reads the data member QString QDeclarativeGeocodeModel::searchString_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QDeclarativeGeocodeModel13searchString_(
+    QDeclarativeGeocodeModel *self) {
+  return new QString(self->searchString_);
+}
+
+//  writes the data member QString QDeclarativeGeocodeModel::searchString_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel13searchString_(
+    QDeclarativeGeocodeModel *self,
+    const QString *value) {
+  self->searchString_ = *value;
+}
+
+//  reads the data member int QDeclarativeGeocodeModel::limit_
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QDeclarativeGeocodeModel6limit_(
+    QDeclarativeGeocodeModel *self) {
+  return self->limit_;
+}
+
+//  writes the data member int QDeclarativeGeocodeModel::limit_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel6limit_(
+    QDeclarativeGeocodeModel *self,
+    int value) {
+  self->limit_ = value;
+}
+
+//  reads the data member int QDeclarativeGeocodeModel::offset_
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QDeclarativeGeocodeModel7offset_(
+    QDeclarativeGeocodeModel *self) {
+  return self->offset_;
+}
+
+//  writes the data member int QDeclarativeGeocodeModel::offset_
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QDeclarativeGeocodeModel7offset_(
+    QDeclarativeGeocodeModel *self,
+    int value) {
+  self->offset_ = value;
+}

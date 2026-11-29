@@ -14,9 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QSSGBounds3
@@ -40,8 +42,8 @@ class QSSGFrustum(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGFrustum that has a ritual and that Python can
-  call so far, 1 name in all: 'contains'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  call so far, 1 name in all: 'contains'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,9 +125,53 @@ class QSSGFrustum(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGFrustum:
+    """
+    Gives a new QSSGFrustum made by Qt's copy constructor: a C++ QSSGFrustum
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QSSGFrustum(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGFrustum:
+    """As '__copy__': C++ copies a QSSGFrustum whole."""
+    return QSSGFrustum(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGFrustum::QSSGFrustum()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgfrustum.html#QSSGFrustum
+    """
+    #  QSSGFrustum::QSSGFrustum()
+    self._noteCreation(QSSGFrustum, lambda: Rituals.call(
+        'ritual_ZN11QSSGFrustumC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGFrustum) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGFrustum::QSSGFrustum(const
+    QSSGFrustum &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qssgfrustum.html#QSSGFrustum
+
+    Parameters
+    ----------
+
+    other : QSSGFrustum
+      Passed on as a value: Qt reads the C++ QSSGFrustum, which stays
+      Python's own.
+    """
+    #  QSSGFrustum::QSSGFrustum(const QSSGFrustum &other)
+    self._noteCreation(QSSGFrustum, lambda: Rituals.call(
+        'ritual_ZN11QSSGFrustumC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

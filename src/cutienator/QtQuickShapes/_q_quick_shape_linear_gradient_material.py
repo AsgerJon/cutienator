@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QQuickShapeLinearGradientMaterial(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickShapeLinearGradientMaterial that has a ritual
   and that Python can call so far, 4 names in all: 'type', 'compare',
   'createShader', 'node'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickShapeLinearGradientMaterial that
+  Python can read are attributes, 1 in all: 'm_node'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -88,12 +92,32 @@ class QQuickShapeLinearGradientMaterial(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickShapeLinearGradientMaterial, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_node = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.GET
+  def _getM_node(self) -> Optional[QQuickShapeGenericStrokeFillNode]:
+    """
+    Reads Qt's data member 'QQuickShapeGenericStrokeFillNode *
+    QQuickShapeLinearGradientMaterial::m_node'.
+    """
+    #  reads the data member QQuickShapeGenericStrokeFillNode *
+    #      QQuickShapeLinearGradientMaterial::m_node
+    address = self.uglySide.call(
+        'ritual_get_33QQuickShapeLinearGradientMaterial6m_node',
+    )
+    from . import QQuickShapeGenericStrokeFillNode
+    return QQuickShapeGenericStrokeFillNode._cuteAt(address)
 
   def type(self) -> Optional[QSGMaterialType]:
     """
@@ -211,6 +235,24 @@ class QQuickShapeLinearGradientMaterial(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_node.SET
+  def _setM_node(self, value: QQuickShapeGenericStrokeFillNode) -> None:
+    """
+    Writes Qt's data member 'QQuickShapeGenericStrokeFillNode *
+    QQuickShapeLinearGradientMaterial::m_node'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickShapeGenericStrokeFillNode
+    if not isinstance(value, (QQuickShapeGenericStrokeFillNode, NoneType)):
+      raise TypeException(
+          'm_node', value, QQuickShapeGenericStrokeFillNode, NoneType)
+    #  writes the data member QQuickShapeGenericStrokeFillNode *
+    #      QQuickShapeLinearGradientMaterial::m_node
+    self.uglySide.call(
+        'ritual_set_33QQuickShapeLinearGradientMaterial6m_node',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

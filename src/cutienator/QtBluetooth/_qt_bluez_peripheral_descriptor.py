@@ -16,8 +16,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QStringList
 from . import QtBluezPeripheralGattObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -29,6 +32,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
@@ -46,7 +53,10 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
   Every function of Qt's QtBluezPeripheralDescriptor that has a ritual and
   that Python can call so far, 2 names in all: 'metaObject',
   'valueUpdatedByRemote'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QtBluezPeripheralDescriptor that Python can read are attributes, 5 in all:
+  'm_adaptor', 'm_characteristicPath', 'm_value', 'm_flags',
+  'm_characteristicHandle'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +112,92 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtBluezPeripheralDescriptor, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_adaptor = Field()
+  m_characteristicPath = Field()
+  m_value = Field()
+  m_flags = Field()
+  m_characteristicHandle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_adaptor.GET
+  def _getM_adaptor(
+      self,
+  ) -> Optional[QtBluetoothPrivate.OrgBluezGattDescriptor1Adaptor]:
+    """
+    Reads Qt's data member
+    'QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor *
+    QtBluezPeripheralDescriptor::m_adaptor'.
+    """
+    #  reads the data member
+    #      QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor *
+    #      QtBluezPeripheralDescriptor::m_adaptor
+    address = self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralDescriptor9m_adaptor',
+    )
+    return QtBluetoothPrivate.OrgBluezGattDescriptor1Adaptor._cuteAt(address)
+
+  @m_characteristicPath.GET
+  def _getM_characteristicPath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QtBluezPeripheralDescriptor::m_characteristicPath'.
+    """
+    #  reads the data member QString
+    #      QtBluezPeripheralDescriptor::m_characteristicPath
+    return self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralDescriptor20m_characteristicPath',
+    )
+
+  @m_value.GET
+  def _getM_value(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QtBluezPeripheralDescriptor::m_value'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtBluezPeripheralDescriptor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QtBluezPeripheralDescriptor::m_value
+    address = self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralDescriptor7m_value',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_flags.GET
+  def _getM_flags(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QtBluezPeripheralDescriptor::m_flags'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtBluezPeripheralDescriptor. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QStringList QtBluezPeripheralDescriptor::m_flags
+    address = self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralDescriptor7m_flags',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_characteristicHandle.GET
+  def _getM_characteristicHandle(self) -> int:
+    """
+    Reads Qt's data member 'QLowEnergyHandle
+    QtBluezPeripheralDescriptor::m_characteristicHandle'.
+    """
+    #  reads the data member QLowEnergyHandle
+    #      QtBluezPeripheralDescriptor::m_characteristicHandle
+    return self.uglySide.call(
+        'ritual_get_27QtBluezPeripheralDescriptor22m_characteristicHandle',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -134,6 +224,94 @@ class QtBluezPeripheralDescriptor(QtBluezPeripheralGattObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_adaptor.SET
+  def _setM_adaptor(
+      self,
+      value: QtBluetoothPrivate.OrgBluezGattDescriptor1Adaptor,
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor *
+    QtBluezPeripheralDescriptor::m_adaptor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QtBluetoothPrivate.OrgBluezGattDescriptor1Adaptor, NoneType)):
+      raise TypeException(
+          'm_adaptor', value, QtBluetoothPrivate.OrgBluezGattDescriptor1Adaptor, NoneType)
+    #  writes the data member
+    #      QtBluetoothPrivate::OrgBluezGattDescriptor1Adaptor *
+    #      QtBluezPeripheralDescriptor::m_adaptor
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralDescriptor9m_adaptor',
+        self._addressOf(value),
+    )
+
+  @m_characteristicPath.SET
+  def _setM_characteristicPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QtBluezPeripheralDescriptor::m_characteristicPath'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_characteristicPath', value, str)
+    #  writes the data member QString
+    #      QtBluezPeripheralDescriptor::m_characteristicPath
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralDescriptor20m_characteristicPath',
+        value,
+    )
+
+  @m_value.SET
+  def _setM_value(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QtBluezPeripheralDescriptor::m_value'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_value', value, QByteArray)
+    #  writes the data member QByteArray QtBluezPeripheralDescriptor::m_value
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralDescriptor7m_value',
+        self._valueOf(value),
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QtBluezPeripheralDescriptor::m_flags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_flags', value, QStringList)
+    #  writes the data member QStringList
+    #      QtBluezPeripheralDescriptor::m_flags
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralDescriptor7m_flags',
+        self._valueOf(value),
+    )
+
+  @m_characteristicHandle.SET
+  def _setM_characteristicHandle(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QLowEnergyHandle
+    QtBluezPeripheralDescriptor::m_characteristicHandle'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_characteristicHandle', value, int)
+    #  writes the data member QLowEnergyHandle
+    #      QtBluezPeripheralDescriptor::m_characteristicHandle
+    self.uglySide.call(
+        'ritual_set_27QtBluezPeripheralDescriptor22m_characteristicHandle',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

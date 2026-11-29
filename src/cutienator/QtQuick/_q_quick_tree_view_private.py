@@ -15,20 +15,24 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickTableViewPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QObject, QRect, QVariant
+  from ..QtCore import QModelIndex, QObject, QRect, QVariant
   from . import QQuickTreeView
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QModelIndex = WAIT['QModelIndex']
   QObject = WAIT['QObject']
   QQuickTreeView = WAIT['QQuickTreeView']
   QRect = WAIT['QRect']
@@ -52,9 +56,11 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
   -----------
 
   Every function of Qt's QQuickTreeViewPrivate that has a ritual and that
-  Python can call so far, 6 names in all: 'q_func', 'get', 'modelImpl',
-  'setModelImpl', 'updateItemProperties', 'updateSelection'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 7 names in all: 'q_func', 'get', 'modelImpl',
+  'setModelImpl', 'dataChangedCallback', 'updateItemProperties',
+  'updateSelection'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuickTreeViewPrivate that Python can read are
+  attributes, 1 in all: 'm_assignedModel'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +69,6 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
     in Python what 'QQuickTreeView *QQuickTreeViewPrivate::q_func()' takes.
   - Qt's 'QQuickTreeViewPrivate::~QQuickTreeViewPrivate()': the destructor:
     Python never removes a C++ QQuickTreeViewPrivate.
-  - Qt's 'void QQuickTreeViewPrivate::dataChangedCallback(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
 
   What to expect
   --------------
@@ -133,12 +136,33 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTreeViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_assignedModel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assignedModel.GET
+  def _getM_assignedModel(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickTreeViewPrivate::m_assignedModel'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickTreeViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVariant QQuickTreeViewPrivate::m_assignedModel
+    address = self.uglySide.call(
+        'ritual_get_21QQuickTreeViewPrivate15m_assignedModel',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
 
   def modelImpl(self) -> QVariant:
     """
@@ -164,6 +188,22 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_assignedModel.SET
+  def _setM_assignedModel(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QQuickTreeViewPrivate::m_assignedModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_assignedModel', value, QVariant)
+    #  writes the data member QVariant QQuickTreeViewPrivate::m_assignedModel
+    self.uglySide.call(
+        'ritual_set_21QQuickTreeViewPrivate15m_assignedModel',
+        self._valueOf(value),
+    )
 
   @overload(QVariant)
   def setModelImpl(self, newModel: QVariant) -> None:
@@ -252,6 +292,46 @@ class QQuickTreeViewPrivate(QQuickTableViewPrivate):
     address = self.uglySide.call('ritual_ZN21QQuickTreeViewPrivate6q_funcEv')
     from . import QQuickTreeView
     return QQuickTreeView._cuteAt(address)
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def dataChangedCallback(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QQuickTreeViewPrivate::dataChangedCallback(const
+    QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
+    &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktreeviewprivate.html#dataChangedCallback
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickTreeViewPrivate::dataChangedCallback(const QModelIndex
+    #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN21QQuickTreeViewPrivate19dataChangedCallbackERK11QModelIn'
+        'dexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
 
   @overload(int, QObject, bool)
   @overload(int, NoneType, bool)

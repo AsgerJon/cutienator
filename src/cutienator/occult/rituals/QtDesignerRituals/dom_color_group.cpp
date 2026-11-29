@@ -68,3 +68,50 @@ void ritual_ZN13DomColorGroup15setElementColorERK5QListIP8DomColorE(
     const QList<DomColor *> *a) {
   self->setElementColor(*a);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomColorGroup::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_13DomColorGroup10m_children(DomColorGroup *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomColorGroup::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomColorGroup10m_children(
+    DomColorGroup *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomColorRole *> DomColorGroup::m_colorRole
+extern "C" Q_DECL_EXPORT
+QList<DomColorRole *> *ritual_get_13DomColorGroup11m_colorRole(
+    DomColorGroup *self) {
+  return &self->m_colorRole;
+}
+
+//  writes the data member QList<DomColorRole *> DomColorGroup::m_colorRole
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomColorGroup11m_colorRole(
+    DomColorGroup *self,
+    const QList<DomColorRole *> *value) {
+  self->m_colorRole = *value;
+}
+
+//  reads the data member QList<DomColor *> DomColorGroup::m_color
+extern "C" Q_DECL_EXPORT
+QList<DomColor *> *ritual_get_13DomColorGroup7m_color(DomColorGroup *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QList<DomColor *> DomColorGroup::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DomColorGroup7m_color(
+    DomColorGroup *self,
+    const QList<DomColor *> *value) {
+  self->m_color = *value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
   Every function of Qt's QOpenGLProgramBinarySupportCheck that has a ritual
   and that Python can call so far, 3 names in all: 'invalidateResource',
   'freeResource', 'isSupported'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QOpenGLProgramBinarySupportCheck that
+  Python can read are attributes, 1 in all: 'm_supported'; see the section
+  'NAMESPACE'.
 
   What to expect
   --------------
@@ -90,12 +94,30 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLProgramBinarySupportCheck, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_supported = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_supported.GET
+  def _getM_supported(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QOpenGLProgramBinarySupportCheck::m_supported'.
+    """
+    #  reads the data member bool
+    #      QOpenGLProgramBinarySupportCheck::m_supported
+    return self.uglySide.call(
+        'ritual_get_32QOpenGLProgramBinarySupportCheck11m_supported',
+    )
 
   def isSupported(self) -> bool:
     """
@@ -112,6 +134,21 @@ class QOpenGLProgramBinarySupportCheck(QOpenGLSharedResource):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_supported.SET
+  def _setM_supported(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QOpenGLProgramBinarySupportCheck::m_supported'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_supported', value, bool)
+    #  writes the data member bool
+    #      QOpenGLProgramBinarySupportCheck::m_supported
+    self.uglySide.call(
+        'ritual_set_32QOpenGLProgramBinarySupportCheck11m_supported', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

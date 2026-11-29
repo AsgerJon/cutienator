@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QTextObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -51,7 +54,9 @@ class QTextFramePrivate(QTextObjectPrivate):
   Every function of Qt's QTextFramePrivate that has a ritual and that Python
   can call so far, 4 names in all: 'q_func', 'fragmentAdded',
   'fragmentRemoved', 'remove_me'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QTextFramePrivate that Python can read
+  are attributes, 5 in all: 'fragment_start', 'fragment_end', 'parentFrame',
+  'childFrames', 'layoutData'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -123,6 +128,16 @@ class QTextFramePrivate(QTextObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextFramePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fragment_start = Field()
+  fragment_end = Field()
+  parentFrame = Field()
+  childFrames = Field()
+  layoutData = Field()
 
   #  Virtual Variables
 
@@ -130,9 +145,143 @@ class QTextFramePrivate(QTextObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fragment_start.GET
+  def _getFragment_start(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextFramePrivate::fragment_start'.
+    """
+    #  reads the data member uint QTextFramePrivate::fragment_start
+    return self.uglySide.call(
+        'ritual_get_17QTextFramePrivate14fragment_start',
+    )
+
+  @fragment_end.GET
+  def _getFragment_end(self) -> int:
+    """
+    Reads Qt's data member 'uint QTextFramePrivate::fragment_end'.
+    """
+    #  reads the data member uint QTextFramePrivate::fragment_end
+    return self.uglySide.call('ritual_get_17QTextFramePrivate12fragment_end')
+
+  @parentFrame.GET
+  def _getParentFrame(self) -> Optional[QTextFrame]:
+    """
+    Reads Qt's data member 'QTextFrame * QTextFramePrivate::parentFrame'.
+    """
+    #  reads the data member QTextFrame * QTextFramePrivate::parentFrame
+    address = self.uglySide.call(
+        'ritual_get_17QTextFramePrivate11parentFrame',
+    )
+    from . import QTextFrame
+    return QTextFrame._cuteAt(address)
+
+  @childFrames.GET
+  def _getChildFrames(self) -> QList[QTextFrame]:
+    """
+    Reads Qt's data member 'QList<QTextFrame *>
+    QTextFramePrivate::childFrames' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextFramePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QTextFrame *>
+    #      QTextFramePrivate::childFrames
+    address = self.uglySide.call(
+        'ritual_get_17QTextFramePrivate11childFrames',
+    )
+    from . import QTextFrame
+    return QList[QTextFrame]._cuteInside(address, self)
+
+  @layoutData.GET
+  def _getLayoutData(self) -> Optional[QTextFrameLayoutData]:
+    """
+    Reads Qt's data member 'QTextFrameLayoutData *
+    QTextFramePrivate::layoutData'.
+    """
+    #  reads the data member QTextFrameLayoutData *
+    #      QTextFramePrivate::layoutData
+    address = self.uglySide.call(
+        'ritual_get_17QTextFramePrivate10layoutData',
+    )
+    from . import QTextFrameLayoutData
+    return QTextFrameLayoutData._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fragment_start.SET
+  def _setFragment_start(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextFramePrivate::fragment_start'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fragment_start', value, int)
+    #  writes the data member uint QTextFramePrivate::fragment_start
+    self.uglySide.call(
+        'ritual_set_17QTextFramePrivate14fragment_start', value,
+    )
+
+  @fragment_end.SET
+  def _setFragment_end(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QTextFramePrivate::fragment_end'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('fragment_end', value, int)
+    #  writes the data member uint QTextFramePrivate::fragment_end
+    self.uglySide.call('ritual_set_17QTextFramePrivate12fragment_end', value)
+
+  @parentFrame.SET
+  def _setParentFrame(self, value: QTextFrame) -> None:
+    """
+    Writes Qt's data member 'QTextFrame * QTextFramePrivate::parentFrame'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextFrame
+    if not isinstance(value, (QTextFrame, NoneType)):
+      raise TypeException('parentFrame', value, QTextFrame, NoneType)
+    #  writes the data member QTextFrame * QTextFramePrivate::parentFrame
+    self.uglySide.call(
+        'ritual_set_17QTextFramePrivate11parentFrame',
+        self._addressOf(value),
+    )
+
+  @childFrames.SET
+  def _setChildFrames(self, value: QList[QTextFrame]) -> None:
+    """
+    Writes Qt's data member 'QList<QTextFrame *>
+    QTextFramePrivate::childFrames'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextFrame
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextFrame](value)
+    if not isinstance(value, QList[QTextFrame]):
+      raise TypeException('childFrames', value, QList[QTextFrame])
+    #  writes the data member QList<QTextFrame *>
+    #      QTextFramePrivate::childFrames
+    self.uglySide.call(
+        'ritual_set_17QTextFramePrivate11childFrames', self._valueOf(value),
+    )
+
+  @layoutData.SET
+  def _setLayoutData(self, value: QTextFrameLayoutData) -> None:
+    """
+    Writes Qt's data member 'QTextFrameLayoutData *
+    QTextFramePrivate::layoutData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextFrameLayoutData
+    if not isinstance(value, (QTextFrameLayoutData, NoneType)):
+      raise TypeException(
+          'layoutData', value, QTextFrameLayoutData, NoneType)
+    #  writes the data member QTextFrameLayoutData *
+    #      QTextFramePrivate::layoutData
+    self.uglySide.call(
+        'ritual_set_17QTextFramePrivate10layoutData', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,24 @@
     "ritual_ZN21QQmlSorterBasePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK21QQmlSorterBasePrivate6q_funcEv": ["address", "address"],
     "ritual_ZN21QQmlSorterBasePrivateC1Ev": ["address"],
-    "ritual_ZN21QQmlSorterBasePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN21QQmlSorterBasePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_21QQmlSorterBasePrivate9m_enabled": ["bool", "address"],
+    "ritual_set_21QQmlSorterBasePrivate9m_enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_21QQmlSorterBasePrivate11m_sortOrder": ["int", "address"],
+    "ritual_set_21QQmlSorterBasePrivate11m_sortOrder": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQmlSorterBasePrivate16m_sorterPriority": [
+      "int", "address"
+    ],
+    "ritual_set_21QQmlSorterBasePrivate16m_sorterPriority": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_21QQmlSorterBasePrivate12m_sortColumn": ["int", "address"],
+    "ritual_set_21QQmlSorterBasePrivate12m_sortColumn": [
+      "nothing", "address", "int"
+    ]
   }
 }

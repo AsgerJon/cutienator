@@ -300,3 +300,142 @@ bool ritual_take_QQuickShapeFillRunnable(
     void *call) {
   return static_cast<CuteQQuickShapeFillRunnable *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpainterpath.h>
+#include <QtQuick/QtQuick>
+#include <QtQuick/qsggeometry.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickShapeFillRunnable::orphaned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickShapeFillRunnable8orphaned(
+    QQuickShapeFillRunnable *self) {
+  return self->orphaned;
+}
+
+//  writes the data member bool QQuickShapeFillRunnable::orphaned
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable8orphaned(
+    QQuickShapeFillRunnable *self,
+    bool value) {
+  self->orphaned = value;
+}
+
+//  reads the data member QPainterPath QQuickShapeFillRunnable::path
+extern "C" Q_DECL_EXPORT
+QPainterPath *ritual_get_23QQuickShapeFillRunnable4path(
+    QQuickShapeFillRunnable *self) {
+  return &self->path;
+}
+
+//  writes the data member QPainterPath QQuickShapeFillRunnable::path
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable4path(
+    QQuickShapeFillRunnable *self,
+    const QPainterPath *value) {
+  self->path = *value;
+}
+
+//  reads the data member QQuickShapeGenericRenderer::Color4ub
+//      QQuickShapeFillRunnable::fillColor
+extern "C" Q_DECL_EXPORT
+QQuickShapeGenericRenderer::Color4ub *ritual_get_23QQuickShapeFillRunnable9fillColor(
+    QQuickShapeFillRunnable *self) {
+  return &self->fillColor;
+}
+
+//  writes the data member QQuickShapeGenericRenderer::Color4ub
+//      QQuickShapeFillRunnable::fillColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable9fillColor(
+    QQuickShapeFillRunnable *self,
+    const QQuickShapeGenericRenderer::Color4ub *value) {
+  self->fillColor = *value;
+}
+
+//  reads the data member bool
+//      QQuickShapeFillRunnable::supportsElementIndexUint
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuickShapeFillRunnable24supportsElementIndexUint(
+    QQuickShapeFillRunnable *self) {
+  return self->supportsElementIndexUint;
+}
+
+//  writes the data member bool
+//      QQuickShapeFillRunnable::supportsElementIndexUint
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable24supportsElementIndexUint(
+    QQuickShapeFillRunnable *self,
+    bool value) {
+  self->supportsElementIndexUint = value;
+}
+
+//  reads the data member qreal QQuickShapeFillRunnable::triangulationScale
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_23QQuickShapeFillRunnable18triangulationScale(
+    QQuickShapeFillRunnable *self) {
+  return self->triangulationScale;
+}
+
+//  writes the data member qreal QQuickShapeFillRunnable::triangulationScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable18triangulationScale(
+    QQuickShapeFillRunnable *self,
+    qreal value) {
+  self->triangulationScale = value;
+}
+
+//  reads the data member QQuickShapeGenericRenderer::VertexContainerType
+//      QQuickShapeFillRunnable::fillVertices
+extern "C" Q_DECL_EXPORT
+QList<QSGGeometry::ColoredPoint2D> *ritual_get_23QQuickShapeFillRunnable12fillVertices(
+    QQuickShapeFillRunnable *self) {
+  return &self->fillVertices;
+}
+
+//  writes the data member QQuickShapeGenericRenderer::VertexContainerType
+//      QQuickShapeFillRunnable::fillVertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable12fillVertices(
+    QQuickShapeFillRunnable *self,
+    const QList<QSGGeometry::ColoredPoint2D> *value) {
+  self->fillVertices = *value;
+}
+
+//  reads the data member QQuickShapeGenericRenderer::IndexContainerType
+//      QQuickShapeFillRunnable::fillIndices
+extern "C" Q_DECL_EXPORT
+QList<unsigned int> *ritual_get_23QQuickShapeFillRunnable11fillIndices(
+    QQuickShapeFillRunnable *self) {
+  return &self->fillIndices;
+}
+
+//  writes the data member QQuickShapeGenericRenderer::IndexContainerType
+//      QQuickShapeFillRunnable::fillIndices
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable11fillIndices(
+    QQuickShapeFillRunnable *self,
+    const QList<unsigned int> *value) {
+  self->fillIndices = *value;
+}
+
+//  reads the data member QSGGeometry::Type
+//      QQuickShapeFillRunnable::indexType
+extern "C" Q_DECL_EXPORT
+QSGGeometry::Type ritual_get_23QQuickShapeFillRunnable9indexType(
+    QQuickShapeFillRunnable *self) {
+  return self->indexType;
+}
+
+//  writes the data member QSGGeometry::Type
+//      QQuickShapeFillRunnable::indexType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuickShapeFillRunnable9indexType(
+    QQuickShapeFillRunnable *self,
+    QSGGeometry::Type value) {
+  self->indexType = value;
+}

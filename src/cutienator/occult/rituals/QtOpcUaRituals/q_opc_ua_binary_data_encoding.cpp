@@ -198,3 +198,45 @@ extern "C" Q_DECL_EXPORT
 long long ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIxEET_v(QOpcUaBinaryDataEncoding *self) {
   return self->upperBound<long long>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QOpcUaBinaryDataEncoding::QOpcUaBinaryDataEncoding(const
+//      QOpcUaBinaryDataEncoding &other)
+extern "C" Q_DECL_EXPORT
+QOpcUaBinaryDataEncoding *ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_(
+    const QOpcUaBinaryDataEncoding *other) {
+  return new QOpcUaBinaryDataEncoding(*other);
+}
+
+//  reads the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QOpcUaBinaryDataEncoding6m_data(
+    QOpcUaBinaryDataEncoding *self) {
+  return self->m_data;
+}
+
+//  writes the data member QByteArray * QOpcUaBinaryDataEncoding::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpcUaBinaryDataEncoding6m_data(
+    QOpcUaBinaryDataEncoding *self,
+    QByteArray *value) {
+  self->m_data = value;
+}
+
+//  reads the data member int QOpcUaBinaryDataEncoding::m_offset
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QOpcUaBinaryDataEncoding8m_offset(
+    QOpcUaBinaryDataEncoding *self) {
+  return self->m_offset;
+}
+
+//  writes the data member int QOpcUaBinaryDataEncoding::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QOpcUaBinaryDataEncoding8m_offset(
+    QOpcUaBinaryDataEncoding *self,
+    int value) {
+  self->m_offset = value;
+}

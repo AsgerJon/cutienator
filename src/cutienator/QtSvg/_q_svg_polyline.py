@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +56,8 @@ class QSvgPolyline(QSvgNode):
   call so far, 8 names in all: 'separateFillStroke', 'drawCommand', 'type',
   'internalFastBounds', 'internalBounds', 'decoratedInternalBounds',
   'requiresGroupRendering', 'polygon'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QSvgPolyline that Python can read
+  are attributes, 1 in all: 'm_poly'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +103,30 @@ class QSvgPolyline(QSvgNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgPolyline, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_poly = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_poly.GET
+  def _getM_poly(self) -> QPolygonF:
+    """
+    Reads Qt's data member 'QPolygonF QSvgPolyline::m_poly' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgPolyline. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPolygonF QSvgPolyline::m_poly
+    address = self.uglySide.call('ritual_get_12QSvgPolyline6m_poly')
+    from ..QtGui import QPolygonF
+    return QPolygonF._cuteInside(address, self)
 
   @overload(QPainter, QSvgExtraStates)
   @overload(NoneType, QSvgExtraStates)
@@ -318,6 +339,20 @@ class QSvgPolyline(QSvgNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_poly.SET
+  def _setM_poly(self, value: QPolygonF) -> None:
+    """
+    Writes Qt's data member 'QPolygonF QSvgPolyline::m_poly'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPolygonF
+    if not isinstance(value, QPolygonF):
+      raise TypeException('m_poly', value, QPolygonF)
+    #  writes the data member QPolygonF QSvgPolyline::m_poly
+    self.uglySide.call(
+        'ritual_set_12QSvgPolyline6m_poly', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

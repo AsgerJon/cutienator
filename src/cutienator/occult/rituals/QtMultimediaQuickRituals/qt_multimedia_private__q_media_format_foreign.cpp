@@ -20,3 +20,21 @@ void ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignD1Ev(
     QtMultimediaPrivate::QMediaFormatForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign()
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QMediaFormatForeign *ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1Ev() {
+  return new QtMultimediaPrivate::QMediaFormatForeign();
+}
+
+//  QtMultimediaPrivate::QMediaFormatForeign::QMediaFormatForeign(const
+//      QtMultimediaPrivate::QMediaFormatForeign &other)
+extern "C" Q_DECL_EXPORT
+QtMultimediaPrivate::QMediaFormatForeign *ritual_ZN19QtMultimediaPrivate19QMediaFormatForeignC1ERKS0_(
+    const QtMultimediaPrivate::QMediaFormatForeign *other) {
+  return new QtMultimediaPrivate::QMediaFormatForeign(*other);
+}

@@ -15,7 +15,10 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -87,7 +90,14 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   'optimizationChanged', 'updateGraph', 'synchData',
   'handleOptimizationHintChange', 'handleSeriesVisibilityChangedBySender',
   'cameraRotationChanged'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickGraphsScatter that Python can
+  read are attributes, 19 in all: 'm_changeTracker', 'm_changedItems',
+  'm_recordInsertsAndRemoves', 'm_maxItemSize', 'm_defaultMinSize',
+  'm_defaultMaxSize', 'm_itemScaler', 'm_pointScale',
+  'm_indicatorScaleAdjustment', 'm_rangeGradientYHelper', 'm_polarGraph',
+  'm_selectedGradientPos', 'm_selectedItem', 'm_selectedItemSeries',
+  'm_selected', 'm_previousSelected', 'm_optimizationChanged',
+  'm_dotSizedScale', 'm_selectedSeriesColor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -206,9 +216,10 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     What exists
     -----------
 
-    No function of Qt's QQuickGraphsScatter::ChangeItem yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QQuickGraphsScatter::ChangeItem yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQuickGraphsScatter::ChangeItem that Python can read are attributes, 2 in
+    all: 'series', 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -254,6 +265,14 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQuickGraphsScatter::ChangeItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    series = Field()
+    index = Field()
 
     #  Virtual Variables
 
@@ -261,9 +280,67 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @series.GET
+    def _getSeries(self) -> Optional[QScatter3DSeries]:
+      """
+      Reads Qt's data member 'QScatter3DSeries *
+      QQuickGraphsScatter::ChangeItem::series'.
+      """
+      #  reads the data member QScatter3DSeries *
+      #      QQuickGraphsScatter::ChangeItem::series
+      address = self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter10ChangeItem6series',
+      )
+      from . import QScatter3DSeries
+      return QScatter3DSeries._cuteAt(address)
+
+    @index.GET
+    def _getIndex(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype
+      QQuickGraphsScatter::ChangeItem::index'.
+      """
+      #  reads the data member qsizetype
+      #      QQuickGraphsScatter::ChangeItem::index
+      return self.uglySide.call(
+          'ritual_get_19QQuickGraphsScatter10ChangeItem5index',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @series.SET
+    def _setSeries(self, value: QScatter3DSeries) -> None:
+      """
+      Writes Qt's data member 'QScatter3DSeries *
+      QQuickGraphsScatter::ChangeItem::series'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QScatter3DSeries
+      if not isinstance(value, (QScatter3DSeries, NoneType)):
+        raise TypeException('series', value, QScatter3DSeries, NoneType)
+      #  writes the data member QScatter3DSeries *
+      #      QQuickGraphsScatter::ChangeItem::series
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter10ChangeItem6series',
+          self._addressOf(value),
+      )
+
+    @index.SET
+    def _setIndex(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QQuickGraphsScatter::ChangeItem::index'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('index', value, int)
+      #  writes the data member qsizetype
+      #      QQuickGraphsScatter::ChangeItem::index
+      self.uglySide.call(
+          'ritual_set_19QQuickGraphsScatter10ChangeItem5index', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -273,9 +350,63 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ChangeItem:
+      """
+      Gives a new QQuickGraphsScatter::ChangeItem made by Qt's copy
+      constructor: a C++ QQuickGraphsScatter::ChangeItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QQuickGraphsScatter.ChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> ChangeItem:
+      """As '__copy__': C++ copies a QQuickGraphsScatter::ChangeItem whole."""
+      return QQuickGraphsScatter.ChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::ChangeItem::ChangeItem()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-changeitem.html#ChangeItem
+      """
+      #  QQuickGraphsScatter::ChangeItem::ChangeItem()
+      self._noteCreation(
+          QQuickGraphsScatter.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter10ChangeItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QQuickGraphsScatter.ChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQuickGraphsScatter::ChangeItem::ChangeItem(const
+      QQuickGraphsScatter::ChangeItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qquickgraphsscatter-changeitem.html#ChangeItem
+
+      Parameters
+      ----------
+
+      other : QQuickGraphsScatter.ChangeItem
+        Passed on as a value: Qt reads the C++
+        QQuickGraphsScatter::ChangeItem, which stays Python's own.
+      """
+      #  QQuickGraphsScatter::ChangeItem::ChangeItem(const
+      #      QQuickGraphsScatter::ChangeItem &other)
+      self._noteCreation(
+          QQuickGraphsScatter.ChangeItem, lambda: Rituals.call(
+              'ritual_ZN19QQuickGraphsScatter10ChangeItemC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -296,6 +427,19 @@ class QQuickGraphsScatter(QQuickGraphsItem):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  #  Qt's 'QList<QQuickGraphsScatter::ChangeItem>': the list of
+  #  QQuickGraphsScatter::ChangeItem, which 'QList[ChangeItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QQuickGraphsScatter::ChangeItem.
+  QList.createKind(
+      ChangeItem, 'value',
+      make='ritual_list_make_QQuickGraphsScatter__ChangeItem',
+      add='ritual_list_add_QQuickGraphsScatter__ChangeItem',
+      size='ritual_list_size_QQuickGraphsScatter__ChangeItem',
+      at='ritual_list_at_QQuickGraphsScatter__ChangeItem',
+      drop='ritual_list_drop_QQuickGraphsScatter__ChangeItem',
+  )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -375,12 +519,262 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGraphsScatter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeTracker = Field()
+  m_changedItems = Field()
+  m_recordInsertsAndRemoves = Field()
+  m_maxItemSize = Field()
+  m_defaultMinSize = Field()
+  m_defaultMaxSize = Field()
+  m_itemScaler = Field()
+  m_pointScale = Field()
+  m_indicatorScaleAdjustment = Field()
+  m_rangeGradientYHelper = Field()
+  m_polarGraph = Field()
+  m_selectedGradientPos = Field()
+  m_selectedItem = Field()
+  m_selectedItemSeries = Field()
+  m_selected = Field()
+  m_previousSelected = Field()
+  m_optimizationChanged = Field()
+  m_dotSizedScale = Field()
+  m_selectedSeriesColor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> Scatter3DChangeBitField:
+    """
+    Reads Qt's data member 'Scatter3DChangeBitField
+    QQuickGraphsScatter::m_changeTracker' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsScatter. It keeps this object alive while it is held.
+    """
+    #  reads the data member Scatter3DChangeBitField
+    #      QQuickGraphsScatter::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter15m_changeTracker',
+    )
+    from . import Scatter3DChangeBitField
+    return Scatter3DChangeBitField._cuteInside(address, self)
+
+  @m_changedItems.GET
+  def _getM_changedItems(self) -> QList[ChangeItem]:
+    """
+    Reads Qt's data member 'QList<QQuickGraphsScatter::ChangeItem>
+    QQuickGraphsScatter::m_changedItems' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickGraphsScatter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ChangeItem>
+    #      QQuickGraphsScatter::m_changedItems
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter14m_changedItems',
+    )
+    return QList[QQuickGraphsScatter.ChangeItem]._cuteInside(address, self)
+
+  @m_recordInsertsAndRemoves.GET
+  def _getM_recordInsertsAndRemoves(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickGraphsScatter::m_recordInsertsAndRemoves'.
+    """
+    #  reads the data member bool
+    #      QQuickGraphsScatter::m_recordInsertsAndRemoves
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter25m_recordInsertsAndRemoves',
+    )
+
+  @m_maxItemSize.GET
+  def _getM_maxItemSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatter::m_maxItemSize'.
+    """
+    #  reads the data member float QQuickGraphsScatter::m_maxItemSize
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter13m_maxItemSize',
+    )
+
+  @m_defaultMinSize.GET
+  def _getM_defaultMinSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatter::m_defaultMinSize'.
+    """
+    #  reads the data member const float
+    #      QQuickGraphsScatter::m_defaultMinSize
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter16m_defaultMinSize',
+    )
+
+  @m_defaultMaxSize.GET
+  def _getM_defaultMaxSize(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatter::m_defaultMaxSize'.
+    """
+    #  reads the data member const float
+    #      QQuickGraphsScatter::m_defaultMaxSize
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter16m_defaultMaxSize',
+    )
+
+  @m_itemScaler.GET
+  def _getM_itemScaler(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatter::m_itemScaler'.
+    """
+    #  reads the data member const float QQuickGraphsScatter::m_itemScaler
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter12m_itemScaler',
+    )
+
+  @m_pointScale.GET
+  def _getM_pointScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatter::m_pointScale'.
+    """
+    #  reads the data member float QQuickGraphsScatter::m_pointScale
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter12m_pointScale',
+    )
+
+  @m_indicatorScaleAdjustment.GET
+  def _getM_indicatorScaleAdjustment(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuickGraphsScatter::m_indicatorScaleAdjustment'.
+    """
+    #  reads the data member const float
+    #      QQuickGraphsScatter::m_indicatorScaleAdjustment
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter26m_indicatorScaleAdjustment',
+    )
+
+  @m_rangeGradientYHelper.GET
+  def _getM_rangeGradientYHelper(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuickGraphsScatter::m_rangeGradientYHelper'.
+    """
+    #  reads the data member const float
+    #      QQuickGraphsScatter::m_rangeGradientYHelper
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter22m_rangeGradientYHelper',
+    )
+
+  @m_polarGraph.GET
+  def _getM_polarGraph(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsScatter::m_polarGraph'.
+    """
+    #  reads the data member bool QQuickGraphsScatter::m_polarGraph
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter12m_polarGraph',
+    )
+
+  @m_selectedGradientPos.GET
+  def _getM_selectedGradientPos(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuickGraphsScatter::m_selectedGradientPos'.
+    """
+    #  reads the data member float QQuickGraphsScatter::m_selectedGradientPos
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter21m_selectedGradientPos',
+    )
+
+  @m_selectedItem.GET
+  def _getM_selectedItem(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QQuickGraphsScatter::m_selectedItem'.
+    """
+    #  reads the data member qsizetype QQuickGraphsScatter::m_selectedItem
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter14m_selectedItem',
+    )
+
+  @m_selectedItemSeries.GET
+  def _getM_selectedItemSeries(self) -> Optional[QScatter3DSeries]:
+    """
+    Reads Qt's data member 'QScatter3DSeries *
+    QQuickGraphsScatter::m_selectedItemSeries'.
+    """
+    #  reads the data member QScatter3DSeries *
+    #      QQuickGraphsScatter::m_selectedItemSeries
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter20m_selectedItemSeries',
+    )
+    from . import QScatter3DSeries
+    return QScatter3DSeries._cuteAt(address)
+
+  @m_selected.GET
+  def _getM_selected(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel * QQuickGraphsScatter::m_selected'.
+    """
+    #  reads the data member QQuick3DModel * QQuickGraphsScatter::m_selected
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter10m_selected',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_previousSelected.GET
+  def _getM_previousSelected(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuickGraphsScatter::m_previousSelected'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuickGraphsScatter::m_previousSelected
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter18m_previousSelected',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_optimizationChanged.GET
+  def _getM_optimizationChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickGraphsScatter::m_optimizationChanged'.
+    """
+    #  reads the data member bool QQuickGraphsScatter::m_optimizationChanged
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter21m_optimizationChanged',
+    )
+
+  @m_dotSizedScale.GET
+  def _getM_dotSizedScale(self) -> float:
+    """
+    Reads Qt's data member 'float QQuickGraphsScatter::m_dotSizedScale'.
+    """
+    #  reads the data member float QQuickGraphsScatter::m_dotSizedScale
+    return self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter15m_dotSizedScale',
+    )
+
+  @m_selectedSeriesColor.GET
+  def _getM_selectedSeriesColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QQuickGraphsScatter::m_selectedSeriesColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickGraphsScatter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QQuickGraphsScatter::m_selectedSeriesColor
+    address = self.uglySide.call(
+        'ritual_get_19QQuickGraphsScatter21m_selectedSeriesColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -562,6 +956,220 @@ class QQuickGraphsScatter(QQuickGraphsItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(self, value: Scatter3DChangeBitField) -> None:
+    """
+    Writes Qt's data member 'Scatter3DChangeBitField
+    QQuickGraphsScatter::m_changeTracker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import Scatter3DChangeBitField
+    if not isinstance(value, Scatter3DChangeBitField):
+      raise TypeException('m_changeTracker', value, Scatter3DChangeBitField)
+    #  writes the data member Scatter3DChangeBitField
+    #      QQuickGraphsScatter::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_changedItems.SET
+  def _setM_changedItems(self, value: QList[ChangeItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickGraphsScatter::ChangeItem>
+    QQuickGraphsScatter::m_changedItems'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickGraphsScatter.ChangeItem](value)
+    if not isinstance(value, QList[QQuickGraphsScatter.ChangeItem]):
+      raise TypeException(
+          'm_changedItems', value, QList[QQuickGraphsScatter.ChangeItem])
+    #  writes the data member QList<ChangeItem>
+    #      QQuickGraphsScatter::m_changedItems
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter14m_changedItems',
+        self._valueOf(value),
+    )
+
+  @m_recordInsertsAndRemoves.SET
+  def _setM_recordInsertsAndRemoves(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsScatter::m_recordInsertsAndRemoves'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_recordInsertsAndRemoves', value, bool)
+    #  writes the data member bool
+    #      QQuickGraphsScatter::m_recordInsertsAndRemoves
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter25m_recordInsertsAndRemoves', value,
+    )
+
+  @m_maxItemSize.SET
+  def _setM_maxItemSize(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsScatter::m_maxItemSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxItemSize', value, int, float)
+    #  writes the data member float QQuickGraphsScatter::m_maxItemSize
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter13m_maxItemSize', value,
+    )
+
+  @m_pointScale.SET
+  def _setM_pointScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsScatter::m_pointScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_pointScale', value, int, float)
+    #  writes the data member float QQuickGraphsScatter::m_pointScale
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter12m_pointScale', value,
+    )
+
+  @m_polarGraph.SET
+  def _setM_polarGraph(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickGraphsScatter::m_polarGraph'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_polarGraph', value, bool)
+    #  writes the data member bool QQuickGraphsScatter::m_polarGraph
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter12m_polarGraph', value,
+    )
+
+  @m_selectedGradientPos.SET
+  def _setM_selectedGradientPos(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuickGraphsScatter::m_selectedGradientPos'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_selectedGradientPos', value, int, float)
+    #  writes the data member float
+    #      QQuickGraphsScatter::m_selectedGradientPos
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter21m_selectedGradientPos', value,
+    )
+
+  @m_selectedItem.SET
+  def _setM_selectedItem(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QQuickGraphsScatter::m_selectedItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_selectedItem', value, int)
+    #  writes the data member qsizetype QQuickGraphsScatter::m_selectedItem
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter14m_selectedItem', value,
+    )
+
+  @m_selectedItemSeries.SET
+  def _setM_selectedItemSeries(self, value: QScatter3DSeries) -> None:
+    """
+    Writes Qt's data member 'QScatter3DSeries *
+    QQuickGraphsScatter::m_selectedItemSeries'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QScatter3DSeries
+    if not isinstance(value, (QScatter3DSeries, NoneType)):
+      raise TypeException(
+          'm_selectedItemSeries', value, QScatter3DSeries, NoneType)
+    #  writes the data member QScatter3DSeries *
+    #      QQuickGraphsScatter::m_selectedItemSeries
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter20m_selectedItemSeries',
+        self._addressOf(value),
+    )
+
+  @m_selected.SET
+  def _setM_selected(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsScatter::m_selected'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_selected', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel * QQuickGraphsScatter::m_selected
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter10m_selected',
+        self._addressOf(value),
+    )
+
+  @m_previousSelected.SET
+  def _setM_previousSelected(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuickGraphsScatter::m_previousSelected'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException(
+          'm_previousSelected', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuickGraphsScatter::m_previousSelected
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter18m_previousSelected',
+        self._addressOf(value),
+    )
+
+  @m_optimizationChanged.SET
+  def _setM_optimizationChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickGraphsScatter::m_optimizationChanged'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_optimizationChanged', value, bool)
+    #  writes the data member bool QQuickGraphsScatter::m_optimizationChanged
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter21m_optimizationChanged', value,
+    )
+
+  @m_dotSizedScale.SET
+  def _setM_dotSizedScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuickGraphsScatter::m_dotSizedScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dotSizedScale', value, int, float)
+    #  writes the data member float QQuickGraphsScatter::m_dotSizedScale
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter15m_dotSizedScale', value,
+    )
+
+  @m_selectedSeriesColor.SET
+  def _setM_selectedSeriesColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickGraphsScatter::m_selectedSeriesColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_selectedSeriesColor', value, QColor)
+    #  writes the data member QColor
+    #      QQuickGraphsScatter::m_selectedSeriesColor
+    self.uglySide.call(
+        'ritual_set_19QQuickGraphsScatter21m_selectedSeriesColor',
+        self._valueOf(value),
+    )
 
   @overload(QValue3DAxis)
   @overload(NoneType)

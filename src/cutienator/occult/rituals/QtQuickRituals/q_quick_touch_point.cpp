@@ -394,3 +394,256 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QQuickTouchPoint13sceneYChangedEv(QQuickTouchPoint *self) {
   self->sceneYChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int QQuickTouchPoint::_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickTouchPoint3_id(QQuickTouchPoint *self) {
+  return self->_id;
+}
+
+//  writes the data member int QQuickTouchPoint::_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint3_id(QQuickTouchPoint *self, int value) {
+  self->_id = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint2_x(QQuickTouchPoint *self) {
+  return self->_x;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint2_x(QQuickTouchPoint *self, qreal value) {
+  self->_x = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint2_y(QQuickTouchPoint *self) {
+  return self->_y;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint2_y(QQuickTouchPoint *self, qreal value) {
+  self->_y = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_pressure
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint9_pressure(QQuickTouchPoint *self) {
+  return self->_pressure;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_pressure
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint9_pressure(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_pressure = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_rotation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint9_rotation(QQuickTouchPoint *self) {
+  return self->_rotation;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint9_rotation(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_rotation = value;
+}
+
+//  reads the data member QSizeF QQuickTouchPoint::_ellipseDiameters
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QQuickTouchPoint17_ellipseDiameters(
+    QQuickTouchPoint *self) {
+  return &self->_ellipseDiameters;
+}
+
+//  writes the data member QSizeF QQuickTouchPoint::_ellipseDiameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint17_ellipseDiameters(
+    QQuickTouchPoint *self,
+    const QSizeF *value) {
+  self->_ellipseDiameters = *value;
+}
+
+//  reads the data member QVector2D QQuickTouchPoint::_velocity
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_16QQuickTouchPoint9_velocity(QQuickTouchPoint *self) {
+  return &self->_velocity;
+}
+
+//  writes the data member QVector2D QQuickTouchPoint::_velocity
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint9_velocity(
+    QQuickTouchPoint *self,
+    const QVector2D *value) {
+  self->_velocity = *value;
+}
+
+//  reads the data member QRectF QQuickTouchPoint::_area
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_16QQuickTouchPoint5_area(QQuickTouchPoint *self) {
+  return &self->_area;
+}
+
+//  writes the data member QRectF QQuickTouchPoint::_area
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint5_area(
+    QQuickTouchPoint *self,
+    const QRectF *value) {
+  self->_area = *value;
+}
+
+//  reads the data member bool QQuickTouchPoint::_qmlDefined
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickTouchPoint11_qmlDefined(QQuickTouchPoint *self) {
+  return self->_qmlDefined;
+}
+
+//  writes the data member bool QQuickTouchPoint::_qmlDefined
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint11_qmlDefined(
+    QQuickTouchPoint *self,
+    bool value) {
+  self->_qmlDefined = value;
+}
+
+//  reads the data member bool QQuickTouchPoint::_inUse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickTouchPoint6_inUse(QQuickTouchPoint *self) {
+  return self->_inUse;
+}
+
+//  writes the data member bool QQuickTouchPoint::_inUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint6_inUse(
+    QQuickTouchPoint *self,
+    bool value) {
+  self->_inUse = value;
+}
+
+//  reads the data member bool QQuickTouchPoint::_pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickTouchPoint8_pressed(QQuickTouchPoint *self) {
+  return self->_pressed;
+}
+
+//  writes the data member bool QQuickTouchPoint::_pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint8_pressed(
+    QQuickTouchPoint *self,
+    bool value) {
+  self->_pressed = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_startX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint7_startX(QQuickTouchPoint *self) {
+  return self->_startX;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_startX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint7_startX(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_startX = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_startY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint7_startY(QQuickTouchPoint *self) {
+  return self->_startY;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_startY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint7_startY(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_startY = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_previousX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint10_previousX(QQuickTouchPoint *self) {
+  return self->_previousX;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_previousX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint10_previousX(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_previousX = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_previousY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint10_previousY(QQuickTouchPoint *self) {
+  return self->_previousY;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_previousY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint10_previousY(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_previousY = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_sceneX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint7_sceneX(QQuickTouchPoint *self) {
+  return self->_sceneX;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_sceneX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint7_sceneX(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_sceneX = value;
+}
+
+//  reads the data member qreal QQuickTouchPoint::_sceneY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QQuickTouchPoint7_sceneY(QQuickTouchPoint *self) {
+  return self->_sceneY;
+}
+
+//  writes the data member qreal QQuickTouchPoint::_sceneY
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint7_sceneY(
+    QQuickTouchPoint *self,
+    qreal value) {
+  self->_sceneY = value;
+}
+
+//  reads the data member QPointingDeviceUniqueId QQuickTouchPoint::_uniqueId
+extern "C" Q_DECL_EXPORT
+QPointingDeviceUniqueId *ritual_get_16QQuickTouchPoint9_uniqueId(
+    QQuickTouchPoint *self) {
+  return &self->_uniqueId;
+}
+
+//  writes the data member QPointingDeviceUniqueId
+//      QQuickTouchPoint::_uniqueId
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickTouchPoint9_uniqueId(
+    QQuickTouchPoint *self,
+    const QPointingDeviceUniqueId *value) {
+  self->_uniqueId = *value;
+}

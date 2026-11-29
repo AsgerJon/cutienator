@@ -55,6 +55,10 @@
     ],
     "ritual_drop_QmlTiltSensorReading__QBindable_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_20QmlTiltSensorReading8m_sensor": ["address", "address"],
+    "ritual_set_20QmlTiltSensorReading8m_sensor": [
+      "nothing", "address", "address"
     ]
   }
 }

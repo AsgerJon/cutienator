@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QAbstract3DAxisPrivate
 
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QValue3DAxis
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QValue3DAxisPrivate(QAbstract3DAxisPrivate):
@@ -42,7 +48,10 @@ class QValue3DAxisPrivate(QAbstract3DAxisPrivate):
   'setMin', 'setMax', 'emitLabelsChanged', 'formatterDirty', 'updateLabels',
   'allowZero', 'allowNegatives', 'allowMinMaxSame', 'qptr'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's QValue3DAxisPrivate that Python can read are
+  attributes, 6 in all: 'm_segmentCount', 'm_subSegmentCount',
+  'm_labelFormat', 'm_labelsDirty', 'm_formatter', 'm_reversed'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,12 +112,85 @@ class QValue3DAxisPrivate(QAbstract3DAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QValue3DAxisPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_segmentCount = Field()
+  m_subSegmentCount = Field()
+  m_labelFormat = Field()
+  m_labelsDirty = Field()
+  m_formatter = Field()
+  m_reversed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_segmentCount.GET
+  def _getM_segmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int QValue3DAxisPrivate::m_segmentCount'.
+    """
+    #  reads the data member int QValue3DAxisPrivate::m_segmentCount
+    return self.uglySide.call(
+        'ritual_get_19QValue3DAxisPrivate14m_segmentCount',
+    )
+
+  @m_subSegmentCount.GET
+  def _getM_subSegmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int QValue3DAxisPrivate::m_subSegmentCount'.
+    """
+    #  reads the data member int QValue3DAxisPrivate::m_subSegmentCount
+    return self.uglySide.call(
+        'ritual_get_19QValue3DAxisPrivate17m_subSegmentCount',
+    )
+
+  @m_labelFormat.GET
+  def _getM_labelFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString QValue3DAxisPrivate::m_labelFormat'.
+    """
+    #  reads the data member QString QValue3DAxisPrivate::m_labelFormat
+    return self.uglySide.call(
+        'ritual_get_19QValue3DAxisPrivate13m_labelFormat',
+    )
+
+  @m_labelsDirty.GET
+  def _getM_labelsDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QValue3DAxisPrivate::m_labelsDirty'.
+    """
+    #  reads the data member bool QValue3DAxisPrivate::m_labelsDirty
+    return self.uglySide.call(
+        'ritual_get_19QValue3DAxisPrivate13m_labelsDirty',
+    )
+
+  @m_formatter.GET
+  def _getM_formatter(self) -> Optional[QValue3DAxisFormatter]:
+    """
+    Reads Qt's data member 'QValue3DAxisFormatter *
+    QValue3DAxisPrivate::m_formatter'.
+    """
+    #  reads the data member QValue3DAxisFormatter *
+    #      QValue3DAxisPrivate::m_formatter
+    address = self.uglySide.call(
+        'ritual_get_19QValue3DAxisPrivate11m_formatter',
+    )
+    from . import QValue3DAxisFormatter
+    return QValue3DAxisFormatter._cuteAt(address)
+
+  @m_reversed.GET
+  def _getM_reversed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QValue3DAxisPrivate::m_reversed'.
+    """
+    #  reads the data member bool QValue3DAxisPrivate::m_reversed
+    return self.uglySide.call('ritual_get_19QValue3DAxisPrivate10m_reversed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -134,6 +216,87 @@ class QValue3DAxisPrivate(QAbstract3DAxisPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_segmentCount.SET
+  def _setM_segmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QValue3DAxisPrivate::m_segmentCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_segmentCount', value, int)
+    #  writes the data member int QValue3DAxisPrivate::m_segmentCount
+    self.uglySide.call(
+        'ritual_set_19QValue3DAxisPrivate14m_segmentCount', value,
+    )
+
+  @m_subSegmentCount.SET
+  def _setM_subSegmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QValue3DAxisPrivate::m_subSegmentCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_subSegmentCount', value, int)
+    #  writes the data member int QValue3DAxisPrivate::m_subSegmentCount
+    self.uglySide.call(
+        'ritual_set_19QValue3DAxisPrivate17m_subSegmentCount', value,
+    )
+
+  @m_labelFormat.SET
+  def _setM_labelFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QValue3DAxisPrivate::m_labelFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_labelFormat', value, str)
+    #  writes the data member QString QValue3DAxisPrivate::m_labelFormat
+    self.uglySide.call(
+        'ritual_set_19QValue3DAxisPrivate13m_labelFormat', value,
+    )
+
+  @m_labelsDirty.SET
+  def _setM_labelsDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QValue3DAxisPrivate::m_labelsDirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_labelsDirty', value, bool)
+    #  writes the data member bool QValue3DAxisPrivate::m_labelsDirty
+    self.uglySide.call(
+        'ritual_set_19QValue3DAxisPrivate13m_labelsDirty', value,
+    )
+
+  @m_formatter.SET
+  def _setM_formatter(self, value: QValue3DAxisFormatter) -> None:
+    """
+    Writes Qt's data member 'QValue3DAxisFormatter *
+    QValue3DAxisPrivate::m_formatter'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QValue3DAxisFormatter
+    if not isinstance(value, (QValue3DAxisFormatter, NoneType)):
+      raise TypeException(
+          'm_formatter', value, QValue3DAxisFormatter, NoneType)
+    #  writes the data member QValue3DAxisFormatter *
+    #      QValue3DAxisPrivate::m_formatter
+    self.uglySide.call(
+        'ritual_set_19QValue3DAxisPrivate11m_formatter',
+        self._addressOf(value),
+    )
+
+  @m_reversed.SET
+  def _setM_reversed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QValue3DAxisPrivate::m_reversed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reversed', value, bool)
+    #  writes the data member bool QValue3DAxisPrivate::m_reversed
+    self.uglySide.call('ritual_set_19QValue3DAxisPrivate10m_reversed', value)
 
   @overload(float, float)
   @overload(float, float, bool)

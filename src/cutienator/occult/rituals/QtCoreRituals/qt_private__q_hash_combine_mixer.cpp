@@ -18,3 +18,21 @@ void ritual_ZN9QtPrivate17QHashCombineMixerD1Ev(
     QtPrivate::QHashCombineMixer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QtPrivate::QHashCombineMixer::QHashCombineMixer()
+extern "C" Q_DECL_EXPORT
+QtPrivate::QHashCombineMixer *ritual_ZN9QtPrivate17QHashCombineMixerC1Ev() {
+  return new QtPrivate::QHashCombineMixer();
+}
+
+//  QtPrivate::QHashCombineMixer::QHashCombineMixer(const
+//      QtPrivate::QHashCombineMixer &other)
+extern "C" Q_DECL_EXPORT
+QtPrivate::QHashCombineMixer *ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_(
+    const QtPrivate::QHashCombineMixer *other) {
+  return new QtPrivate::QHashCombineMixer(*other);
+}

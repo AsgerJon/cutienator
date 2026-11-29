@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
+from ..QtGui import QPlatformTheme
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -52,7 +55,11 @@ class QQuickLabsPlatformDialog(CuteMixin, metaclass=MetaCute):
   'visibleChanged', 'resultChanged', 'classBegin', 'componentComplete',
   'destroy', 'useNativeDialog', 'onCreate', 'onShow', 'onHide',
   'findParentWindow'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickLabsPlatformDialog that Python can read are attributes, 10 in all:
+  'm_visible', 'm_complete', 'm_result', 'm_parentWindow', 'm_title',
+  'm_flags', 'm_modality', 'm_type', 'm_data', 'm_handle'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -180,12 +187,147 @@ class QQuickLabsPlatformDialog(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickLabsPlatformDialog, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_visible = Field()
+  m_complete = Field()
+  m_result = Field()
+  m_parentWindow = Field()
+  m_title = Field()
+  m_flags = Field()
+  m_modality = Field()
+  m_type = Field()
+  m_data = Field()
+  m_handle = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformDialog::m_visible'.
+    """
+    #  reads the data member bool QQuickLabsPlatformDialog::m_visible
+    return self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog9m_visible',
+    )
+
+  @m_complete.GET
+  def _getM_complete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickLabsPlatformDialog::m_complete'.
+    """
+    #  reads the data member bool QQuickLabsPlatformDialog::m_complete
+    return self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog10m_complete',
+    )
+
+  @m_result.GET
+  def _getM_result(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickLabsPlatformDialog::m_result'.
+    """
+    #  reads the data member int QQuickLabsPlatformDialog::m_result
+    return self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog8m_result',
+    )
+
+  @m_parentWindow.GET
+  def _getM_parentWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow *
+    QQuickLabsPlatformDialog::m_parentWindow'.
+    """
+    #  reads the data member QWindow *
+    #      QQuickLabsPlatformDialog::m_parentWindow
+    address = self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog14m_parentWindow',
+    )
+    from ..QtGui import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_title.GET
+  def _getM_title(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickLabsPlatformDialog::m_title'.
+    """
+    #  reads the data member QString QQuickLabsPlatformDialog::m_title
+    return self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog7m_title',
+    )
+
+  @m_flags.GET
+  def _getM_flags(self) -> Qt.WindowFlags:
+    """
+    Reads Qt's data member 'Qt::WindowFlags
+    QQuickLabsPlatformDialog::m_flags'.
+    """
+    #  reads the data member Qt::WindowFlags
+    #      QQuickLabsPlatformDialog::m_flags
+    return Qt.WindowFlags(self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog7m_flags',
+    ))
+
+  @m_modality.GET
+  def _getM_modality(self) -> Qt.WindowModality:
+    """
+    Reads Qt's data member 'Qt::WindowModality
+    QQuickLabsPlatformDialog::m_modality'.
+    """
+    #  reads the data member Qt::WindowModality
+    #      QQuickLabsPlatformDialog::m_modality
+    return Qt.WindowModality(self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog10m_modality',
+    ))
+
+  @m_type.GET
+  def _getM_type(self) -> QPlatformTheme.DialogType:
+    """
+    Reads Qt's data member 'QPlatformTheme::DialogType
+    QQuickLabsPlatformDialog::m_type'.
+    """
+    #  reads the data member QPlatformTheme::DialogType
+    #      QQuickLabsPlatformDialog::m_type
+    return QPlatformTheme.DialogType(self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog6m_type',
+    ))
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickLabsPlatformDialog::m_data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickLabsPlatformDialog. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickLabsPlatformDialog::m_data
+    address = self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog6m_data',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @m_handle.GET
+  def _getM_handle(self) -> Optional[QPlatformDialogHelper]:
+    """
+    Reads Qt's data member 'QPlatformDialogHelper *
+    QQuickLabsPlatformDialog::m_handle'.
+    """
+    #  reads the data member QPlatformDialogHelper *
+    #      QQuickLabsPlatformDialog::m_handle
+    address = self.uglySide.call(
+        'ritual_get_24QQuickLabsPlatformDialog8m_handle',
+    )
+    from ..QtGui import QPlatformDialogHelper
+    return QPlatformDialogHelper._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -368,6 +510,155 @@ class QQuickLabsPlatformDialog(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLabsPlatformDialog::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QQuickLabsPlatformDialog::m_visible
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog9m_visible', value,
+    )
+
+  @m_complete.SET
+  def _setM_complete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickLabsPlatformDialog::m_complete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_complete', value, bool)
+    #  writes the data member bool QQuickLabsPlatformDialog::m_complete
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog10m_complete', value,
+    )
+
+  @m_result.SET
+  def _setM_result(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickLabsPlatformDialog::m_result'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_result', value, int)
+    #  writes the data member int QQuickLabsPlatformDialog::m_result
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog8m_result', value,
+    )
+
+  @m_parentWindow.SET
+  def _setM_parentWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow *
+    QQuickLabsPlatformDialog::m_parentWindow'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_parentWindow', value, QWindow, NoneType)
+    #  writes the data member QWindow *
+    #      QQuickLabsPlatformDialog::m_parentWindow
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog14m_parentWindow',
+        self._addressOf(value),
+    )
+
+  @m_title.SET
+  def _setM_title(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickLabsPlatformDialog::m_title'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_title', value, str)
+    #  writes the data member QString QQuickLabsPlatformDialog::m_title
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog7m_title', value,
+    )
+
+  @m_flags.SET
+  def _setM_flags(self, value: Qt.WindowFlags) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowFlags
+    QQuickLabsPlatformDialog::m_flags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowFlags):
+      raise TypeException('m_flags', value, Qt.WindowFlags)
+    #  writes the data member Qt::WindowFlags
+    #      QQuickLabsPlatformDialog::m_flags
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog7m_flags', value.value,
+    )
+
+  @m_modality.SET
+  def _setM_modality(self, value: Qt.WindowModality) -> None:
+    """
+    Writes Qt's data member 'Qt::WindowModality
+    QQuickLabsPlatformDialog::m_modality'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.WindowModality):
+      raise TypeException('m_modality', value, Qt.WindowModality)
+    #  writes the data member Qt::WindowModality
+    #      QQuickLabsPlatformDialog::m_modality
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog10m_modality', value.value,
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: QPlatformTheme.DialogType) -> None:
+    """
+    Writes Qt's data member 'QPlatformTheme::DialogType
+    QQuickLabsPlatformDialog::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformTheme.DialogType):
+      raise TypeException('m_type', value, QPlatformTheme.DialogType)
+    #  writes the data member QPlatformTheme::DialogType
+    #      QQuickLabsPlatformDialog::m_type
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog6m_type', value.value,
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickLabsPlatformDialog::m_data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('m_data', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickLabsPlatformDialog::m_data
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog6m_data', self._valueOf(value),
+    )
+
+  @m_handle.SET
+  def _setM_handle(self, value: QPlatformDialogHelper) -> None:
+    """
+    Writes Qt's data member 'QPlatformDialogHelper *
+    QQuickLabsPlatformDialog::m_handle'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QPlatformDialogHelper
+    if not isinstance(value, (QPlatformDialogHelper, NoneType)):
+      raise TypeException('m_handle', value, QPlatformDialogHelper, NoneType)
+    #  writes the data member QPlatformDialogHelper *
+    #      QQuickLabsPlatformDialog::m_handle
+    self.uglySide.call(
+        'ritual_set_24QQuickLabsPlatformDialog8m_handle',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

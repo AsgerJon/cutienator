@@ -6,6 +6,26 @@
   ],
   "sigils": {
     "ritual_ZN16QSGBatchRenderer9ClipState5resetEv": ["nothing", "address"],
-    "ritual_ZN16QSGBatchRenderer9ClipStateD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer9ClipStateD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer9ClipStateC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer9ClipStateC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSGBatchRenderer9ClipState8clipList": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer9ClipState8clipList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer9ClipState4type": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer9ClipState4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer9ClipState7scissor": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer9ClipState7scissor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer9ClipState10stencilRef": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer9ClipState10stencilRef": [
+      "nothing", "address", "int"
+    ]
   }
 }

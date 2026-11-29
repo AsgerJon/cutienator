@@ -35,6 +35,23 @@
     "ritual_list_at_QTableWidgetSelectionRange": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QTableWidgetSelectionRange": ["nothing", "address"]
+    "ritual_list_drop_QTableWidgetSelectionRange": ["nothing", "address"],
+    "ritual_ZN26QTableWidgetSelectionRangeC1ERKS_": ["address", "address"],
+    "ritual_get_26QTableWidgetSelectionRange5m_top": ["int", "address"],
+    "ritual_set_26QTableWidgetSelectionRange5m_top": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QTableWidgetSelectionRange6m_left": ["int", "address"],
+    "ritual_set_26QTableWidgetSelectionRange6m_left": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QTableWidgetSelectionRange8m_bottom": ["int", "address"],
+    "ritual_set_26QTableWidgetSelectionRange8m_bottom": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QTableWidgetSelectionRange7m_right": ["int", "address"],
+    "ritual_set_26QTableWidgetSelectionRange7m_right": [
+      "nothing", "address", "int"
+    ]
   }
 }

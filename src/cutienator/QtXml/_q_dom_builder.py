@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,10 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   call so far, 10 names in all: 'endDocument', 'endElement', 'startEntity',
   'endEntity', 'startDTD', 'parseDTD', 'fatalError', 'result',
   'preserveSpacingOnlyNodes', 'dtdInternalSubset'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QDomBuilder
+  that Python can read are attributes, 6 in all: 'parseResult', 'doc',
+  'node', 'reader', 'entityName', 'parseOptions'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +70,7 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 20 functions Qt declares: 4 leans on 'QDomNodePrivate; 3 leans on
+  8 of the 21 functions Qt declares: 4 leans on 'QDomNodePrivate; 3 leans on
   'QDomDocumentPrivate; 1 leans on 'QDomImplementationPrivate.
 
   What to expect
@@ -107,12 +113,86 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDomBuilder, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  parseResult = Field()
+  doc = Field()
+  node = Field()
+  reader = Field()
+  entityName = Field()
+  parseOptions = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parseResult.GET
+  def _getParseResult(self) -> QDomDocument.ParseResult:
+    """
+    Reads Qt's data member 'QDomDocument::ParseResult
+    QDomBuilder::parseResult' in place: what it gives stands for the member
+    itself, and a change made through it changes this QDomBuilder. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QDomDocument::ParseResult
+    #      QDomBuilder::parseResult
+    address = self.uglySide.call('ritual_get_11QDomBuilder11parseResult')
+    return QDomDocument.ParseResult._cuteInside(address, self)
+
+  @doc.GET
+  def _getDoc(self) -> Optional[QDomDocumentPrivate]:
+    """
+    Reads Qt's data member 'QDomDocumentPrivate * QDomBuilder::doc'.
+    """
+    #  reads the data member QDomDocumentPrivate * QDomBuilder::doc
+    address = self.uglySide.call('ritual_get_11QDomBuilder3doc')
+    from . import QDomDocumentPrivate
+    return QDomDocumentPrivate._cuteAt(address)
+
+  @node.GET
+  def _getNode(self) -> Optional[QDomNodePrivate]:
+    """
+    Reads Qt's data member 'QDomNodePrivate * QDomBuilder::node'.
+    """
+    #  reads the data member QDomNodePrivate * QDomBuilder::node
+    address = self.uglySide.call('ritual_get_11QDomBuilder4node')
+    from . import QDomNodePrivate
+    return QDomNodePrivate._cuteAt(address)
+
+  @reader.GET
+  def _getReader(self) -> Optional[QXmlStreamReader]:
+    """
+    Reads Qt's data member 'QXmlStreamReader * QDomBuilder::reader'.
+    """
+    #  reads the data member QXmlStreamReader * QDomBuilder::reader
+    address = self.uglySide.call('ritual_get_11QDomBuilder6reader')
+    from ..QtCore import QXmlStreamReader
+    return QXmlStreamReader._cuteAt(address)
+
+  @entityName.GET
+  def _getEntityName(self) -> str:
+    """
+    Reads Qt's data member 'QString QDomBuilder::entityName'.
+    """
+    #  reads the data member QString QDomBuilder::entityName
+    return self.uglySide.call('ritual_get_11QDomBuilder10entityName')
+
+  @parseOptions.GET
+  def _getParseOptions(self) -> QDomDocument.ParseOptions:
+    """
+    Reads Qt's data member 'QDomDocument::ParseOptions
+    QDomBuilder::parseOptions'.
+    """
+    #  reads the data member QDomDocument::ParseOptions
+    #      QDomBuilder::parseOptions
+    return QDomDocument.ParseOptions(self.uglySide.call(
+        'ritual_get_11QDomBuilder12parseOptions',
+    ))
 
   def result(self) -> QDomDocument.ParseResult:
     """
@@ -147,6 +227,87 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @parseResult.SET
+  def _setParseResult(self, value: QDomDocument.ParseResult) -> None:
+    """
+    Writes Qt's data member 'QDomDocument::ParseResult
+    QDomBuilder::parseResult'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QDomDocument.ParseResult):
+      raise TypeException('parseResult', value, QDomDocument.ParseResult)
+    #  writes the data member QDomDocument::ParseResult
+    #      QDomBuilder::parseResult
+    self.uglySide.call(
+        'ritual_set_11QDomBuilder11parseResult', self._valueOf(value),
+    )
+
+  @doc.SET
+  def _setDoc(self, value: QDomDocumentPrivate) -> None:
+    """
+    Writes Qt's data member 'QDomDocumentPrivate * QDomBuilder::doc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDomDocumentPrivate
+    if not isinstance(value, (QDomDocumentPrivate, NoneType)):
+      raise TypeException('doc', value, QDomDocumentPrivate, NoneType)
+    #  writes the data member QDomDocumentPrivate * QDomBuilder::doc
+    self.uglySide.call(
+        'ritual_set_11QDomBuilder3doc', self._addressOf(value),
+    )
+
+  @node.SET
+  def _setNode(self, value: QDomNodePrivate) -> None:
+    """
+    Writes Qt's data member 'QDomNodePrivate * QDomBuilder::node'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QDomNodePrivate
+    if not isinstance(value, (QDomNodePrivate, NoneType)):
+      raise TypeException('node', value, QDomNodePrivate, NoneType)
+    #  writes the data member QDomNodePrivate * QDomBuilder::node
+    self.uglySide.call(
+        'ritual_set_11QDomBuilder4node', self._addressOf(value),
+    )
+
+  @reader.SET
+  def _setReader(self, value: QXmlStreamReader) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReader * QDomBuilder::reader'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QXmlStreamReader
+    if not isinstance(value, (QXmlStreamReader, NoneType)):
+      raise TypeException('reader', value, QXmlStreamReader, NoneType)
+    #  writes the data member QXmlStreamReader * QDomBuilder::reader
+    self.uglySide.call(
+        'ritual_set_11QDomBuilder6reader', self._addressOf(value),
+    )
+
+  @entityName.SET
+  def _setEntityName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QDomBuilder::entityName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('entityName', value, str)
+    #  writes the data member QString QDomBuilder::entityName
+    self.uglySide.call('ritual_set_11QDomBuilder10entityName', value)
+
+  @parseOptions.SET
+  def _setParseOptions(self, value: QDomDocument.ParseOptions) -> None:
+    """
+    Writes Qt's data member 'QDomDocument::ParseOptions
+    QDomBuilder::parseOptions'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QDomDocument.ParseOptions):
+      raise TypeException('parseOptions', value, QDomDocument.ParseOptions)
+    #  writes the data member QDomDocument::ParseOptions
+    #      QDomBuilder::parseOptions
+    self.uglySide.call('ritual_set_11QDomBuilder12parseOptions', value.value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +315,17 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDomBuilder:
+    """
+    Gives a new QDomBuilder made by Qt's copy constructor: a C++ QDomBuilder
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QDomBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QDomBuilder:
+    """As '__copy__': C++ copies a QDomBuilder whole."""
+    return QDomBuilder(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,6 +368,26 @@ class QDomBuilder(CuteMixin, metaclass=MetaCute):
         'ritual_ZN11QDomBuilderC1EP19QDomDocumentPrivateP16QXmlStreamReader'
         '6QFlagsIN12QDomDocument11ParseOptionEE',
         self._addressOf(d), self._addressOf(r), options.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QDomBuilder) -> None:
+    """
+    Notes what was given, for Qt's 'QDomBuilder::QDomBuilder(const
+    QDomBuilder &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdombuilder.html#QDomBuilder
+
+    Parameters
+    ----------
+
+    other : QDomBuilder
+      Passed on as a value: Qt reads the C++ QDomBuilder, which stays
+      Python's own.
+    """
+    #  QDomBuilder::QDomBuilder(const QDomBuilder &other)
+    self._noteCreation(QDomBuilder, lambda: Rituals.call(
+        'ritual_ZN11QDomBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -58,6 +58,12 @@
     "ritual_ZN25QQmlJSRegisterContentPool6createEv": ["address", "address"],
     "ritual_ZN25QQmlJSRegisterContentPool6createE21QQmlJSRegisterContentNS0_14ContentVariantE": [
       "address", "address", "address", "int"
+    ],
+    "ritual_get_25QQmlJSRegisterContentPool12m_checkpoint": [
+      "long long", "address"
+    ],
+    "ritual_set_25QQmlJSRegisterContentPool12m_checkpoint": [
+      "nothing", "address", "long long"
     ]
   }
 }

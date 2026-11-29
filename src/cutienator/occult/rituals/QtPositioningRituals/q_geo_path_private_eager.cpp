@@ -70,3 +70,80 @@ void ritual_ZN20QGeoPathPrivateEager13addCoordinateERK14QGeoCoordinate(
     const QGeoCoordinate *coordinate) {
   self->addCoordinate(*coordinate);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<double> QGeoPathPrivateEager::m_deltaXs
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_20QGeoPathPrivateEager9m_deltaXs(
+    QGeoPathPrivateEager *self) {
+  return &self->m_deltaXs;
+}
+
+//  writes the data member QList<double> QGeoPathPrivateEager::m_deltaXs
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoPathPrivateEager9m_deltaXs(
+    QGeoPathPrivateEager *self,
+    const QList<double> *value) {
+  self->m_deltaXs = *value;
+}
+
+//  reads the data member double QGeoPathPrivateEager::m_minX
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QGeoPathPrivateEager6m_minX(QGeoPathPrivateEager *self) {
+  return self->m_minX;
+}
+
+//  writes the data member double QGeoPathPrivateEager::m_minX
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoPathPrivateEager6m_minX(
+    QGeoPathPrivateEager *self,
+    double value) {
+  self->m_minX = value;
+}
+
+//  reads the data member double QGeoPathPrivateEager::m_maxX
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QGeoPathPrivateEager6m_maxX(QGeoPathPrivateEager *self) {
+  return self->m_maxX;
+}
+
+//  writes the data member double QGeoPathPrivateEager::m_maxX
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoPathPrivateEager6m_maxX(
+    QGeoPathPrivateEager *self,
+    double value) {
+  self->m_maxX = value;
+}
+
+//  reads the data member double QGeoPathPrivateEager::m_minLati
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QGeoPathPrivateEager9m_minLati(
+    QGeoPathPrivateEager *self) {
+  return self->m_minLati;
+}
+
+//  writes the data member double QGeoPathPrivateEager::m_minLati
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoPathPrivateEager9m_minLati(
+    QGeoPathPrivateEager *self,
+    double value) {
+  self->m_minLati = value;
+}
+
+//  reads the data member double QGeoPathPrivateEager::m_maxLati
+extern "C" Q_DECL_EXPORT
+double ritual_get_20QGeoPathPrivateEager9m_maxLati(
+    QGeoPathPrivateEager *self) {
+  return self->m_maxLati;
+}
+
+//  writes the data member double QGeoPathPrivateEager::m_maxLati
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QGeoPathPrivateEager9m_maxLati(
+    QGeoPathPrivateEager *self,
+    double value) {
+  self->m_maxLati = value;
+}

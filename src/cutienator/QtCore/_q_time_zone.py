@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,12 +47,12 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTimeZone that has a ritual and that Python can call
-  so far, 33 names in all: 'swap', 'isValid', 'fromSecondsAheadOfUtc',
+  so far, 34 names in all: 'swap', 'isValid', 'fromSecondsAheadOfUtc',
   'timeSpec', 'fixedSecondsAheadOfUtc', 'isUtcOrFixedOffset',
   'asBackendZone', 'hasAlternativeName', 'id', 'country', 'comment',
   'displayName', 'abbreviation', 'offsetFromUtc', 'standardTimeOffset',
   'daylightTimeOffset', 'hasDaylightTime', 'isDaylightTime', 'offsetData',
-  'hasTransitions', 'nextTransition', 'previousTransition',
+  'hasTransitions', 'nextTransition', 'previousTransition', 'transitions',
   'systemTimeZoneId', 'systemTimeZone', 'utc', 'isTimeZoneIdAvailable',
   'availableTimeZoneIds', 'ianaIdToWindowsId', 'windowsIdToDefaultIanaId',
   'windowsIdToIanaIds', '__eq__', '__ne__', '__rlshift__'. It can be made
@@ -77,9 +79,6 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     offset)': takes a type Python has no way to hand over yet.
   - Qt's 'QLocale::Territory QTimeZone::territory() const': gives a type
     Python has no way to take yet.
-  - Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
-    &fromDateTime, const QDateTime &toDateTime) const': gives a type Python
-    has no way to take yet.
   - Qt's 'QList<QByteArray>
     QTimeZone::availableTimeZoneIds(QLocale::Territory territory)': takes a
     type Python has no way to hand over yet.
@@ -109,8 +108,8 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   - A function giving a QTimeZone back gives a copy the ritual made for
     Python, in a new cute QTimeZone.
   - Each name of Qt's QTimeZone that has no cute function yet,
-    'fromDurationAheadOfUtc', 'territory', 'transitions', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    'fromDurationAheadOfUtc', 'territory', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QTimeZone, each a class in here as in C++,
@@ -158,8 +157,11 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QTimeZone::OffsetData yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QTimeZone::OffsetData yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QTimeZone::OffsetData that Python can read are attributes, 5 in all:
+    'abbreviation', 'atUtc', 'offsetFromUtc', 'standardTimeOffset',
+    'daylightTimeOffset'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -204,6 +206,16 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QTimeZone::OffsetData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    abbreviation = Field()
+    atUtc = Field()
+    offsetFromUtc = Field()
+    standardTimeOffset = Field()
+    daylightTimeOffset = Field()
 
     #  Virtual Variables
 
@@ -211,9 +223,130 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @abbreviation.GET
+    def _getAbbreviation(self) -> str:
+      """
+      Reads Qt's data member 'QString QTimeZone::OffsetData::abbreviation'.
+      """
+      #  reads the data member QString QTimeZone::OffsetData::abbreviation
+      return self.uglySide.call(
+          'ritual_get_9QTimeZone10OffsetData12abbreviation',
+      )
+
+    @atUtc.GET
+    def _getAtUtc(self) -> QDateTime:
+      """
+      Reads Qt's data member 'QDateTime QTimeZone::OffsetData::atUtc' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QTimeZone::OffsetData. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QDateTime QTimeZone::OffsetData::atUtc
+      address = self.uglySide.call('ritual_get_9QTimeZone10OffsetData5atUtc')
+      from . import QDateTime
+      return QDateTime._cuteInside(address, self)
+
+    @offsetFromUtc.GET
+    def _getOffsetFromUtc(self) -> int:
+      """
+      Reads Qt's data member 'int QTimeZone::OffsetData::offsetFromUtc'.
+      """
+      #  reads the data member int QTimeZone::OffsetData::offsetFromUtc
+      return self.uglySide.call(
+          'ritual_get_9QTimeZone10OffsetData13offsetFromUtc',
+      )
+
+    @standardTimeOffset.GET
+    def _getStandardTimeOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QTimeZone::OffsetData::standardTimeOffset'.
+      """
+      #  reads the data member int QTimeZone::OffsetData::standardTimeOffset
+      return self.uglySide.call(
+          'ritual_get_9QTimeZone10OffsetData18standardTimeOffset',
+      )
+
+    @daylightTimeOffset.GET
+    def _getDaylightTimeOffset(self) -> int:
+      """
+      Reads Qt's data member 'int QTimeZone::OffsetData::daylightTimeOffset'.
+      """
+      #  reads the data member int QTimeZone::OffsetData::daylightTimeOffset
+      return self.uglySide.call(
+          'ritual_get_9QTimeZone10OffsetData18daylightTimeOffset',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @abbreviation.SET
+    def _setAbbreviation(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QTimeZone::OffsetData::abbreviation'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('abbreviation', value, str)
+      #  writes the data member QString QTimeZone::OffsetData::abbreviation
+      self.uglySide.call(
+          'ritual_set_9QTimeZone10OffsetData12abbreviation', value,
+      )
+
+    @atUtc.SET
+    def _setAtUtc(self, value: QDateTime) -> None:
+      """
+      Writes Qt's data member 'QDateTime QTimeZone::OffsetData::atUtc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from . import QDateTime
+      if not isinstance(value, QDateTime):
+        raise TypeException('atUtc', value, QDateTime)
+      #  writes the data member QDateTime QTimeZone::OffsetData::atUtc
+      self.uglySide.call(
+          'ritual_set_9QTimeZone10OffsetData5atUtc', self._valueOf(value),
+      )
+
+    @offsetFromUtc.SET
+    def _setOffsetFromUtc(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QTimeZone::OffsetData::offsetFromUtc'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('offsetFromUtc', value, int)
+      #  writes the data member int QTimeZone::OffsetData::offsetFromUtc
+      self.uglySide.call(
+          'ritual_set_9QTimeZone10OffsetData13offsetFromUtc', value,
+      )
+
+    @standardTimeOffset.SET
+    def _setStandardTimeOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QTimeZone::OffsetData::standardTimeOffset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('standardTimeOffset', value, int)
+      #  writes the data member int QTimeZone::OffsetData::standardTimeOffset
+      self.uglySide.call(
+          'ritual_set_9QTimeZone10OffsetData18standardTimeOffset', value,
+      )
+
+    @daylightTimeOffset.SET
+    def _setDaylightTimeOffset(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QTimeZone::OffsetData::daylightTimeOffset'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('daylightTimeOffset', value, int)
+      #  writes the data member int QTimeZone::OffsetData::daylightTimeOffset
+      self.uglySide.call(
+          'ritual_set_9QTimeZone10OffsetData18daylightTimeOffset', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -223,9 +356,57 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> OffsetData:
+      """
+      Gives a new QTimeZone::OffsetData made by Qt's copy constructor: a C++
+      QTimeZone::OffsetData of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QTimeZone.OffsetData(self)
+
+    def __deepcopy__(self, memo: dict) -> OffsetData:
+      """As '__copy__': C++ copies a QTimeZone::OffsetData whole."""
+      return QTimeZone.OffsetData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QTimeZone::OffsetData::OffsetData()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtimezone-offsetdata.html#OffsetData
+      """
+      #  QTimeZone::OffsetData::OffsetData()
+      self._noteCreation(QTimeZone.OffsetData, lambda: Rituals.call(
+          'ritual_ZN9QTimeZone10OffsetDataC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QTimeZone.OffsetData) -> None:
+      """
+      Notes what was given, for Qt's 'QTimeZone::OffsetData::OffsetData(const
+      QTimeZone::OffsetData &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qtimezone-offsetdata.html#OffsetData
+
+      Parameters
+      ----------
+
+      other : QTimeZone.OffsetData
+        Passed on as a value: Qt reads the C++ QTimeZone::OffsetData, which
+        stays Python's own.
+      """
+      #  QTimeZone::OffsetData::OffsetData(const QTimeZone::OffsetData
+      #      &other)
+      self._noteCreation(QTimeZone.OffsetData, lambda: Rituals.call(
+          'ritual_ZN9QTimeZone10OffsetDataC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -989,6 +1170,43 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     )
     return QTimeZone.OffsetData._cuteOwning(address)
 
+  @overload(QDateTime, QDateTime)
+  def transitions(
+      self,
+      fromDateTime: QDateTime,
+      toDateTime: QDateTime,
+  ) -> QList[OffsetData]:
+    """
+    Calls Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
+    &fromDateTime, const QDateTime &toDateTime) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtimezone.html#transitions
+
+    Parameters
+    ----------
+
+    fromDateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    toDateTime : QDateTime
+      Passed on as a value: Qt reads the C++ QDateTime, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QList[OffsetData]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  OffsetDataList QTimeZone::transitions(const QDateTime &fromDateTime,
+    #      const QDateTime &toDateTime) const
+    address = self.uglySide.call(
+        'ritual_ZNK9QTimeZone11transitionsERK9QDateTimeS2_',
+        self._valueOf(fromDateTime), self._valueOf(toDateTime),
+    )
+    return QList[QTimeZone.OffsetData]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1000,6 +1218,17 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTimeZone:
+    """
+    Gives a new QTimeZone made by Qt's copy constructor: a C++ QTimeZone of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QTimeZone(self)
+
+  def __deepcopy__(self, memo: dict) -> QTimeZone:
+    """As '__copy__': C++ copies a QTimeZone whole."""
+    return QTimeZone(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QTimeZone) -> bool:
@@ -1280,17 +1509,4 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     raise NotImplementedError(
         "'QTimeZone.territory' has no cute function yet. Qt's "
         "'QLocale::Territory QTimeZone::territory() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def transitions(*__, **_) -> Never:
-    """
-    Qt's 'OffsetDataList QTimeZone::transitions(const QDateTime
-    &fromDateTime, const QDateTime &toDateTime) const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTimeZone.transitions' has no cute function yet. Qt's "
-        "'OffsetDataList QTimeZone::transitions(const QDateTime "
-        "&fromDateTime, const QDateTime &toDateTime) const': gives a type "
         "Python has no way to take yet.")

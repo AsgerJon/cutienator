@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -49,7 +53,10 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 10 names in all: 'keyframeCount',
   'appendKeyframe', 'clearKeyframes', 'localTime', 'keyframe', 'startTime',
   'endTime', 'lowerKeyframeBound', 'read', 'setFromQChannelComponent'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DAnimation::Animation::FCurve that Python can read are attributes, 3 in
+  all: 'm_localTimes', 'm_keyframes', 'm_rangeFinder'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +71,7 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 3 leans on 'Qt3DAnimation; 1 takes or
+  4 of the 18 functions Qt declares: 3 leans on 'Qt3DAnimation; 1 takes or
   gives a type that cannot be passed yet.
 
   What to expect
@@ -107,12 +114,68 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::FCurve, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_localTimes = Field()
+  m_keyframes = Field()
+  m_rangeFinder = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_localTimes.GET
+  def _getM_localTimes(self) -> QList['float']:
+    """
+    Reads Qt's data member 'QList<float>
+    Qt3DAnimation::Animation::FCurve::m_localTimes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::FCurve. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<float>
+    #      Qt3DAnimation::Animation::FCurve::m_localTimes
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation6FCurve12m_localTimes',
+    )
+    return QList['float']._cuteInside(address, self)
+
+  @m_keyframes.GET
+  def _getM_keyframes(self) -> QList[Qt3DAnimation.Animation.Keyframe]:
+    """
+    Reads Qt's data member 'QList<Qt3DAnimation::Animation::Keyframe>
+    Qt3DAnimation::Animation::FCurve::m_keyframes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::FCurve. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Keyframe>
+    #      Qt3DAnimation::Animation::FCurve::m_keyframes
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation6FCurve11m_keyframes',
+    )
+    return QList[Qt3DAnimation.Animation.Keyframe]._cuteInside(address, self)
+
+  @m_rangeFinder.GET
+  def _getM_rangeFinder(self) -> Qt3DAnimation.Animation.FunctionRangeFinder:
+    """
+    Reads Qt's data member 'Qt3DAnimation::Animation::FunctionRangeFinder
+    Qt3DAnimation::Animation::FCurve::m_rangeFinder' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DAnimation::Animation::FCurve. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member FunctionRangeFinder
+    #      Qt3DAnimation::Animation::FCurve::m_rangeFinder
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation6FCurve13m_rangeFinder',
+    )
+    return Qt3DAnimation.Animation.FunctionRangeFinder._cuteInside(address, self)
 
   def keyframeCount(self) -> int:
     """
@@ -227,6 +290,66 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_localTimes.SET
+  def _setM_localTimes(self, value: QList['float']) -> None:
+    """
+    Writes Qt's data member 'QList<float>
+    Qt3DAnimation::Animation::FCurve::m_localTimes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['float'](value)
+    if not isinstance(value, QList['float']):
+      raise TypeException('m_localTimes', value, QList['float'])
+    #  writes the data member QList<float>
+    #      Qt3DAnimation::Animation::FCurve::m_localTimes
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation6FCurve12m_localTimes',
+        self._valueOf(value),
+    )
+
+  @m_keyframes.SET
+  def _setM_keyframes(
+      self,
+      value: QList[Qt3DAnimation.Animation.Keyframe],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DAnimation::Animation::Keyframe>
+    Qt3DAnimation::Animation::FCurve::m_keyframes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DAnimation.Animation.Keyframe](value)
+    if not isinstance(value, QList[Qt3DAnimation.Animation.Keyframe]):
+      raise TypeException(
+          'm_keyframes', value, QList[Qt3DAnimation.Animation.Keyframe])
+    #  writes the data member QList<Keyframe>
+    #      Qt3DAnimation::Animation::FCurve::m_keyframes
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation6FCurve11m_keyframes',
+        self._valueOf(value),
+    )
+
+  @m_rangeFinder.SET
+  def _setM_rangeFinder(
+      self,
+      value: Qt3DAnimation.Animation.FunctionRangeFinder,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::Animation::FunctionRangeFinder
+    Qt3DAnimation::Animation::FCurve::m_rangeFinder'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DAnimation.Animation.FunctionRangeFinder):
+      raise TypeException(
+          'm_rangeFinder', value, Qt3DAnimation.Animation.FunctionRangeFinder)
+    #  writes the data member FunctionRangeFinder
+    #      Qt3DAnimation::Animation::FCurve::m_rangeFinder
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation6FCurve13m_rangeFinder',
+        self._valueOf(value),
+    )
+
   @overload(WAIT['Qt3DAnimation.QChannelComponent'])
   def setFromQChannelComponent(
       self,
@@ -263,6 +386,18 @@ class FCurve(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FCurve:
+    """
+    Gives a new Qt3DAnimation::Animation::FCurve made by Qt's copy
+    constructor: a C++ Qt3DAnimation::Animation::FCurve of its own, which
+    Python owns, holding what this one holds.
+    """
+    return FCurve(self)
+
+  def __deepcopy__(self, memo: dict) -> FCurve:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::FCurve whole."""
+    return FCurve(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -280,6 +415,31 @@ class FCurve(CuteMixin, metaclass=MetaCute):
     #  Qt3DAnimation::Animation::FCurve::FCurve()
     self._noteCreation(FCurve, lambda: Rituals.call(
         'ritual_ZN13Qt3DAnimation9Animation6FCurveC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FCurve) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::FCurve::FCurve(const
+    Qt3DAnimation::Animation::FCurve &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-fcurve.html#FCurve
+
+    Parameters
+    ----------
+
+    other : FCurve
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::FCurve, which stays Python's own.
+    """
+    #  Qt3DAnimation::Animation::FCurve::FCurve(const
+    #      Qt3DAnimation::Animation::FCurve &other)
+    self._noteCreation(FCurve, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation6FCurveC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

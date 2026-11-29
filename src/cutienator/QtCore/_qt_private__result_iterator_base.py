@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -35,8 +37,10 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtPrivate::ResultIteratorBase that has a ritual and
   that Python can call so far, 9 names in all: 'vectorIndex', 'resultIndex',
   'batchSize', 'batchedAdvance', 'isVector', 'canIncrementVectorIndex',
-  'isValid', '__eq__', '__ne__'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'isValid', '__eq__', '__ne__'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QtPrivate::ResultIteratorBase that
+  Python can read are attributes, 1 in all: 'm_vectorIndex'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,7 +57,7 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 17 functions Qt declares: 4 a template.
+  4 of the 18 functions Qt declares: 4 a template.
 
   What to expect
   --------------
@@ -94,12 +98,29 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::ResultIteratorBase, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_vectorIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_vectorIndex.GET
+  def _getM_vectorIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtPrivate::ResultIteratorBase::m_vectorIndex'.
+    """
+    #  reads the data member int QtPrivate::ResultIteratorBase::m_vectorIndex
+    return self.uglySide.call(
+        'ritual_get_9QtPrivate18ResultIteratorBase13m_vectorIndex',
+    )
 
   def vectorIndex(self) -> int:
     """
@@ -179,6 +200,21 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_vectorIndex.SET
+  def _setM_vectorIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtPrivate::ResultIteratorBase::m_vectorIndex'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_vectorIndex', value, int)
+    #  writes the data member int
+    #      QtPrivate::ResultIteratorBase::m_vectorIndex
+    self.uglySide.call(
+        'ritual_set_9QtPrivate18ResultIteratorBase13m_vectorIndex', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,6 +222,18 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ResultIteratorBase:
+    """
+    Gives a new QtPrivate::ResultIteratorBase made by Qt's copy constructor:
+    a C++ QtPrivate::ResultIteratorBase of its own, which Python owns,
+    holding what this one holds.
+    """
+    return ResultIteratorBase(self)
+
+  def __deepcopy__(self, memo: dict) -> ResultIteratorBase:
+    """As '__copy__': C++ copies a QtPrivate::ResultIteratorBase whole."""
+    return ResultIteratorBase(self)
 
   @overload(THIS)
   def __eq__(self, rhs: ResultIteratorBase) -> bool:
@@ -268,6 +316,30 @@ class ResultIteratorBase(CuteMixin, metaclass=MetaCute):
     #  QtPrivate::ResultIteratorBase::ResultIteratorBase()
     self._noteCreation(ResultIteratorBase, lambda: Rituals.call(
         'ritual_ZN9QtPrivate18ResultIteratorBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ResultIteratorBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::ResultIteratorBase::ResultIteratorBase(const
+    QtPrivate::ResultIteratorBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-resultiteratorbase.html
+
+    Parameters
+    ----------
+
+    other : ResultIteratorBase
+      Passed on as a value: Qt reads the C++ QtPrivate::ResultIteratorBase,
+      which stays Python's own.
+    """
+    #  QtPrivate::ResultIteratorBase::ResultIteratorBase(const
+    #      QtPrivate::ResultIteratorBase &other)
+    self._noteCreation(ResultIteratorBase, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate18ResultIteratorBaseC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

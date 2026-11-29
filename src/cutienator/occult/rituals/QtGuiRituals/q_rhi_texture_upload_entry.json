@@ -23,6 +23,19 @@
     "ritual_ZN22QRhiTextureUploadEntry14setDescriptionERK39QRhiTextureSubresourceUploadDescription": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN22QRhiTextureUploadEntryD1Ev": ["nothing", "address"]
+    "ritual_ZN22QRhiTextureUploadEntryD1Ev": ["nothing", "address"],
+    "ritual_ZN22QRhiTextureUploadEntryC1ERKS_": ["address", "address"],
+    "ritual_get_22QRhiTextureUploadEntry7m_layer": ["int", "address"],
+    "ritual_set_22QRhiTextureUploadEntry7m_layer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QRhiTextureUploadEntry7m_level": ["int", "address"],
+    "ritual_set_22QRhiTextureUploadEntry7m_level": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QRhiTextureUploadEntry6m_desc": ["address", "address"],
+    "ritual_set_22QRhiTextureUploadEntry6m_desc": [
+      "nothing", "address", "address"
+    ]
   }
 }

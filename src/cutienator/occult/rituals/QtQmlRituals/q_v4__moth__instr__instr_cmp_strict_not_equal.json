@@ -7,6 +7,16 @@
   "sigils": {
     "ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1Ev": ["address"],
+    "ritual_ZN3QV44Moth5Instr23instr_CmpStrictNotEqualC1ERKS2_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV44Moth5Instr23instr_CmpStrictNotEqual3lhs": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth5Instr23instr_CmpStrictNotEqual3lhs": [
+      "nothing", "address", "int"
     ]
   }
 }

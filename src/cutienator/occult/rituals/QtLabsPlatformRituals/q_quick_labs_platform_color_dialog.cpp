@@ -374,3 +374,43 @@ void ritual_own_ZN29QQuickLabsPlatformColorDialog6onShowEP21QPlatformDialogHelpe
 #endif  // QT_DEPRECATED_SINCE(6, 9)
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member QColor QQuickLabsPlatformColorDialog::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_29QQuickLabsPlatformColorDialog7m_color(
+    QQuickLabsPlatformColorDialog *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickLabsPlatformColorDialog::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickLabsPlatformColorDialog7m_color(
+    QQuickLabsPlatformColorDialog *self,
+    const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member QColor
+//      QQuickLabsPlatformColorDialog::m_currentColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_29QQuickLabsPlatformColorDialog14m_currentColor(
+    QQuickLabsPlatformColorDialog *self) {
+  return &self->m_currentColor;
+}
+
+//  writes the data member QColor
+//      QQuickLabsPlatformColorDialog::m_currentColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickLabsPlatformColorDialog14m_currentColor(
+    QQuickLabsPlatformColorDialog *self,
+    const QColor *value) {
+  self->m_currentColor = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

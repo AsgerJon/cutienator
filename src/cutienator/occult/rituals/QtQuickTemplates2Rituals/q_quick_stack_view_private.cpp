@@ -1466,3 +1466,121 @@ bool ritual_take_QQuickStackViewPrivate(
     void *call) {
   return static_cast<CuteQQuickStackViewPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/qjsvalue.h>
+
+//  reads the data member bool QQuickStackViewPrivate::busy
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickStackViewPrivate4busy(QQuickStackViewPrivate *self) {
+  return self->busy;
+}
+
+//  writes the data member bool QQuickStackViewPrivate::busy
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate4busy(
+    QQuickStackViewPrivate *self,
+    bool value) {
+  self->busy = value;
+}
+
+//  reads the data member bool QQuickStackViewPrivate::modifyingElements
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickStackViewPrivate17modifyingElements(
+    QQuickStackViewPrivate *self) {
+  return self->modifyingElements;
+}
+
+//  writes the data member bool QQuickStackViewPrivate::modifyingElements
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate17modifyingElements(
+    QQuickStackViewPrivate *self,
+    bool value) {
+  self->modifyingElements = value;
+}
+
+//  reads the data member QString QQuickStackViewPrivate::operation
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_22QQuickStackViewPrivate9operation(
+    QQuickStackViewPrivate *self) {
+  return new QString(self->operation);
+}
+
+//  writes the data member QString QQuickStackViewPrivate::operation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate9operation(
+    QQuickStackViewPrivate *self,
+    const QString *value) {
+  self->operation = *value;
+}
+
+//  reads the data member QJSValue QQuickStackViewPrivate::initialItem
+extern "C" Q_DECL_EXPORT
+QJSValue *ritual_get_22QQuickStackViewPrivate11initialItem(
+    QQuickStackViewPrivate *self) {
+  return &self->initialItem;
+}
+
+//  writes the data member QJSValue QQuickStackViewPrivate::initialItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate11initialItem(
+    QQuickStackViewPrivate *self,
+    const QJSValue *value) {
+  self->initialItem = *value;
+}
+
+//  reads the data member QQuickItem * QQuickStackViewPrivate::currentItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_22QQuickStackViewPrivate11currentItem(
+    QQuickStackViewPrivate *self) {
+  return self->currentItem;
+}
+
+//  writes the data member QQuickItem * QQuickStackViewPrivate::currentItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate11currentItem(
+    QQuickStackViewPrivate *self,
+    QQuickItem *value) {
+  self->currentItem = value;
+}
+
+//  reads the data member QList<QQuickStackElement *>
+//      QQuickStackViewPrivate::removed
+extern "C" Q_DECL_EXPORT
+QList<QQuickStackElement *> *ritual_get_22QQuickStackViewPrivate7removed(
+    QQuickStackViewPrivate *self) {
+  return &self->removed;
+}
+
+//  writes the data member QList<QQuickStackElement *>
+//      QQuickStackViewPrivate::removed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate7removed(
+    QQuickStackViewPrivate *self,
+    const QList<QQuickStackElement *> *value) {
+  self->removed = *value;
+}
+
+#if QT_CONFIG(quick_viewtransitions)
+//  reads the data member QQuickItemViewTransitioner *
+//      QQuickStackViewPrivate::transitioner
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitioner *ritual_get_22QQuickStackViewPrivate12transitioner(
+    QQuickStackViewPrivate *self) {
+  return self->transitioner;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)
+
+#if QT_CONFIG(quick_viewtransitions)
+//  writes the data member QQuickItemViewTransitioner *
+//      QQuickStackViewPrivate::transitioner
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickStackViewPrivate12transitioner(
+    QQuickStackViewPrivate *self,
+    QQuickItemViewTransitioner *value) {
+  self->transitioner = value;
+}
+#endif  // QT_CONFIG(quick_viewtransitions)

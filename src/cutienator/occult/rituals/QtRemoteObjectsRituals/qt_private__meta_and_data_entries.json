@@ -5,6 +5,16 @@
     "odeltypes_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9QtPrivate18MetaAndDataEntriesD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate18MetaAndDataEntriesD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate18MetaAndDataEntriesC1Ev": ["address"],
+    "ritual_ZN9QtPrivate18MetaAndDataEntriesC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate18MetaAndDataEntries5roles": ["address", "address"],
+    "ritual_set_9QtPrivate18MetaAndDataEntries5roles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtPrivate18MetaAndDataEntries4size": ["address", "address"],
+    "ritual_set_9QtPrivate18MetaAndDataEntries4size": [
+      "nothing", "address", "address"
+    ]
   }
 }

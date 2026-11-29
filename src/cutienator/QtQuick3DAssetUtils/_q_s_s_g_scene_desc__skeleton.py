@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QSSGSceneDesc
@@ -37,7 +40,9 @@ class Skeleton(QSSGSceneDesc.Node):
   -----------
 
   No function of Qt's QSSGSceneDesc::Skeleton yet. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGSceneDesc::Skeleton that Python can read are attributes, 1 in all:
+  'maxIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,12 @@ class Skeleton(QSSGSceneDesc.Node):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGSceneDesc::Skeleton, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  maxIndex = Field()
 
   #  Virtual Variables
 
@@ -89,9 +100,28 @@ class Skeleton(QSSGSceneDesc.Node):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @maxIndex.GET
+  def _getMaxIndex(self) -> int:
+    """
+    Reads Qt's data member 'size_t QSSGSceneDesc::Skeleton::maxIndex'.
+    """
+    #  reads the data member size_t QSSGSceneDesc::Skeleton::maxIndex
+    return self.uglySide.call('ritual_get_13QSSGSceneDesc8Skeleton8maxIndex')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maxIndex.SET
+  def _setMaxIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'size_t QSSGSceneDesc::Skeleton::maxIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maxIndex', value, int)
+    #  writes the data member size_t QSSGSceneDesc::Skeleton::maxIndex
+    self.uglySide.call('ritual_set_13QSSGSceneDesc8Skeleton8maxIndex', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -100,6 +130,18 @@ class Skeleton(QSSGSceneDesc.Node):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> Skeleton:
+    """
+    Gives a new QSSGSceneDesc::Skeleton made by Qt's copy constructor: a C++
+    QSSGSceneDesc::Skeleton of its own, which Python owns, holding what this
+    one holds.
+    """
+    return Skeleton(self)
+
+  def __deepcopy__(self, memo: dict) -> Skeleton:
+    """As '__copy__': C++ copies a QSSGSceneDesc::Skeleton whole."""
+    return Skeleton(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -117,6 +159,28 @@ class Skeleton(QSSGSceneDesc.Node):
     #  QSSGSceneDesc::Skeleton::Skeleton()
     self._noteCreation(Skeleton, lambda: Rituals.call(
         'ritual_ZN13QSSGSceneDesc8SkeletonC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Skeleton) -> None:
+    """
+    Notes what was given, for Qt's 'QSSGSceneDesc::Skeleton::Skeleton(const
+    QSSGSceneDesc::Skeleton &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-skeleton.html#Skeleton
+
+    Parameters
+    ----------
+
+    other : Skeleton
+      Passed on as a value: Qt reads the C++ QSSGSceneDesc::Skeleton, which
+      stays Python's own.
+    """
+    #  QSSGSceneDesc::Skeleton::Skeleton(const QSSGSceneDesc::Skeleton
+    #      &other)
+    self._noteCreation(Skeleton, lambda: Rituals.call(
+        'ritual_ZN13QSSGSceneDesc8SkeletonC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

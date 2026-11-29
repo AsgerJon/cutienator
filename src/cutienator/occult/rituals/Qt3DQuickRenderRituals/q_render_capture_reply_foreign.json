@@ -11,6 +11,8 @@
     "ritual_ZN26QRenderCaptureReplyForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN26QRenderCaptureReplyForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN26QRenderCaptureReplyForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN26QRenderCaptureReplyForeignC1Ev": ["address"],
+    "ritual_ZN26QRenderCaptureReplyForeignC1ERKS_": ["address", "address"]
   }
 }

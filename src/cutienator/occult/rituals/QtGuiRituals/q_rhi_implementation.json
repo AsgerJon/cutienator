@@ -237,6 +237,52 @@
       "long long", "bool"
     ],
     "ritual_ZN18QRhiImplementation10runCleanupEv": ["nothing", "address"],
-    "ritual_take_QRhiImplementation": ["bool", "address", "chars", "address"]
+    "ritual_take_QRhiImplementation": ["bool", "address", "chars", "address"],
+    "ritual_get_18QRhiImplementation1q": ["address", "address"],
+    "ritual_set_18QRhiImplementation1q": ["nothing", "address", "address"],
+    "ritual_get_18QRhiImplementation12debugMarkers": ["bool", "address"],
+    "ritual_set_18QRhiImplementation12debugMarkers": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QRhiImplementation16currentFrameSlot": ["int", "address"],
+    "ritual_set_18QRhiImplementation16currentFrameSlot": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QRhiImplementation7inFrame": ["bool", "address"],
+    "ritual_set_18QRhiImplementation7inFrame": ["nothing", "address", "bool"],
+    "ritual_get_18QRhiImplementation19requestedRhiAdapter": [
+      "address", "address"
+    ],
+    "ritual_set_18QRhiImplementation19requestedRhiAdapter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QRhiImplementation8implType": ["int", "address"],
+    "ritual_set_18QRhiImplementation8implType": ["nothing", "address", "int"],
+    "ritual_get_18QRhiImplementation10implThread": ["address", "address"],
+    "ritual_set_18QRhiImplementation10implThread": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QRhiImplementation13resUpdPoolMap": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_18QRhiImplementation13resUpdPoolMap": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_18QRhiImplementation13lastResUpdIdx": ["int", "address"],
+    "ritual_set_18QRhiImplementation13lastResUpdIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QRhiImplementation21pipelineCreationTimer": [
+      "address", "address"
+    ],
+    "ritual_set_18QRhiImplementation21pipelineCreationTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QRhiImplementation31accumulatedPipelineCreationTime": [
+      "long long", "address"
+    ],
+    "ritual_set_18QRhiImplementation31accumulatedPipelineCreationTime": [
+      "nothing", "address", "long long"
+    ]
   }
 }

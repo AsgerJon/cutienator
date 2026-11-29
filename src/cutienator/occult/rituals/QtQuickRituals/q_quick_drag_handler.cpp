@@ -216,3 +216,69 @@ void ritual_own_ZN17QQuickDragHandler15onActiveChangedEv(
     QQuickDragHandler *self) {
   static_cast<OwnQQuickDragHandler *>(self)->OwnQQuickDragHandler::onActiveChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QPointF QQuickDragHandler::m_pressTargetPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_17QQuickDragHandler16m_pressTargetPos(
+    QQuickDragHandler *self) {
+  return &self->m_pressTargetPos;
+}
+
+//  writes the data member QPointF QQuickDragHandler::m_pressTargetPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickDragHandler16m_pressTargetPos(
+    QQuickDragHandler *self,
+    const QPointF *value) {
+  self->m_pressTargetPos = *value;
+}
+
+//  reads the data member QQuickDragHandler::SnapMode
+//      QQuickDragHandler::m_snapMode
+extern "C" Q_DECL_EXPORT
+QQuickDragHandler::SnapMode ritual_get_17QQuickDragHandler10m_snapMode(
+    QQuickDragHandler *self) {
+  return self->m_snapMode;
+}
+
+//  writes the data member QQuickDragHandler::SnapMode
+//      QQuickDragHandler::m_snapMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickDragHandler10m_snapMode(
+    QQuickDragHandler *self,
+    QQuickDragHandler::SnapMode value) {
+  self->m_snapMode = value;
+}
+
+//  reads the data member bool QQuickDragHandler::m_pressedInsideParent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickDragHandler21m_pressedInsideParent(
+    QQuickDragHandler *self) {
+  return self->m_pressedInsideParent;
+}
+
+//  writes the data member bool QQuickDragHandler::m_pressedInsideParent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickDragHandler21m_pressedInsideParent(
+    QQuickDragHandler *self,
+    bool value) {
+  self->m_pressedInsideParent = value;
+}
+
+//  reads the data member bool QQuickDragHandler::m_pressedInsideTarget
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickDragHandler21m_pressedInsideTarget(
+    QQuickDragHandler *self) {
+  return self->m_pressedInsideTarget;
+}
+
+//  writes the data member bool QQuickDragHandler::m_pressedInsideTarget
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickDragHandler21m_pressedInsideTarget(
+    QQuickDragHandler *self,
+    bool value) {
+  self->m_pressedInsideTarget = value;
+}

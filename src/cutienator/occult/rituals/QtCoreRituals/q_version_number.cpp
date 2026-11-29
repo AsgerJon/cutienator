@@ -417,3 +417,14 @@ QVersionNumber *ritual_ZN14QVersionNumber10fromStringIvEES_14QAnyStringViewPi(
           suffixIndex));
 }
 #endif
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QVersionNumber::QVersionNumber(const QVersionNumber &other)
+extern "C" Q_DECL_EXPORT
+QVersionNumber *ritual_ZN14QVersionNumberC1ERKS_(
+    const QVersionNumber *other) {
+  return new QVersionNumber(*other);
+}

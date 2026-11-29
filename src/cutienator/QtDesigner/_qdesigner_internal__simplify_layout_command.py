@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -57,7 +59,10 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   Every function of Qt's qdesigner_internal::SimplifyLayoutCommand that has a
   ritual and that Python can call so far, 4 names in all: 'init',
   'canSimplify', 'redo', 'undo'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's
+  qdesigner_internal::SimplifyLayoutCommand that Python can read are
+  attributes, 4 in all: 'm_area', 'm_layoutBase', 'm_layoutHelper',
+  'm_layoutSimplified'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,6 +152,16 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::SimplifyLayoutCommand, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_area = Field()
+  m_layoutBase = Field()
+  m_layoutHelper = Field()
+  m_layoutSimplified = Field()
 
   #  Virtual Variables
 
@@ -154,9 +169,121 @@ class SimplifyLayoutCommand(qdesigner_internal.QDesignerFormWindowCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_area.GET
+  def _getM_area(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    qdesigner_internal::SimplifyLayoutCommand::m_area'.
+    """
+    #  reads the data member const QRect
+    #      qdesigner_internal::SimplifyLayoutCommand::m_area
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21SimplifyLayoutCommand6m_area',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteOwning(address)
+
+  @m_layoutBase.GET
+  def _getM_layoutBase(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::SimplifyLayoutCommand::m_layoutBase'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::SimplifyLayoutCommand::m_layoutBase
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21SimplifyLayoutCommand12m_layoutBa'
+        'se',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_layoutHelper.GET
+  def _getM_layoutHelper(self) -> Optional[qdesigner_internal.LayoutHelper]:
+    """
+    Reads Qt's data member 'qdesigner_internal::LayoutHelper *
+    qdesigner_internal::SimplifyLayoutCommand::m_layoutHelper'.
+    """
+    #  reads the data member LayoutHelper *
+    #      qdesigner_internal::SimplifyLayoutCommand::m_layoutHelper
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal21SimplifyLayoutCommand14m_layoutHe'
+        'lper',
+    )
+    return qdesigner_internal.LayoutHelper._cuteAt(address)
+
+  @m_layoutSimplified.GET
+  def _getM_layoutSimplified(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::SimplifyLayoutCommand::m_layoutSimplified'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::SimplifyLayoutCommand::m_layoutSimplified
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal21SimplifyLayoutCommand18m_layoutSi'
+        'mplified',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_layoutBase.SET
+  def _setM_layoutBase(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::SimplifyLayoutCommand::m_layoutBase'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_layoutBase', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::SimplifyLayoutCommand::m_layoutBase
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21SimplifyLayoutCommand12m_layoutBa'
+        'se',
+        self._addressOf(value),
+    )
+
+  @m_layoutHelper.SET
+  def _setM_layoutHelper(
+      self,
+      value: qdesigner_internal.LayoutHelper,
+  ) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::LayoutHelper *
+    qdesigner_internal::SimplifyLayoutCommand::m_layoutHelper'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (qdesigner_internal.LayoutHelper, NoneType)):
+      raise TypeException(
+          'm_layoutHelper', value, qdesigner_internal.LayoutHelper, NoneType)
+    #  writes the data member LayoutHelper *
+    #      qdesigner_internal::SimplifyLayoutCommand::m_layoutHelper
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21SimplifyLayoutCommand14m_layoutHe'
+        'lper',
+        self._addressOf(value),
+    )
+
+  @m_layoutSimplified.SET
+  def _setM_layoutSimplified(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::SimplifyLayoutCommand::m_layoutSimplified'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_layoutSimplified', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::SimplifyLayoutCommand::m_layoutSimplified
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal21SimplifyLayoutCommand18m_layoutSi'
+        'mplified',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -63,6 +63,14 @@
     "ritual_list_add_QHashedStringRef": ["nothing", "address", "address"],
     "ritual_list_size_QHashedStringRef": ["long long", "address"],
     "ritual_list_at_QHashedStringRef": ["address", "address", "long long"],
-    "ritual_list_drop_QHashedStringRef": ["nothing", "address"]
+    "ritual_list_drop_QHashedStringRef": ["nothing", "address"],
+    "ritual_get_16QHashedStringRef6m_data": ["address", "address"],
+    "ritual_set_16QHashedStringRef6m_data": ["nothing", "address", "address"],
+    "ritual_get_16QHashedStringRef8m_length": ["int", "address"],
+    "ritual_set_16QHashedStringRef8m_length": ["nothing", "address", "int"],
+    "ritual_get_16QHashedStringRef6m_hash": ["unsigned int", "address"],
+    "ritual_set_16QHashedStringRef6m_hash": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

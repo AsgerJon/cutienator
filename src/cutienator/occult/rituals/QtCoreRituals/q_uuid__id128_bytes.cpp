@@ -15,3 +15,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QUuid10Id128BytesD1Ev(QUuid::Id128Bytes *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QUuid::Id128Bytes::Id128Bytes()
+extern "C" Q_DECL_EXPORT
+QUuid::Id128Bytes *ritual_ZN5QUuid10Id128BytesC1Ev() {
+  return new QUuid::Id128Bytes();
+}
+
+//  QUuid::Id128Bytes::Id128Bytes(const QUuid::Id128Bytes &other)
+extern "C" Q_DECL_EXPORT
+QUuid::Id128Bytes *ritual_ZN5QUuid10Id128BytesC1ERKS0_(
+    const QUuid::Id128Bytes *other) {
+  return new QUuid::Id128Bytes(*other);
+}

@@ -18,6 +18,9 @@
     "ritual_ZN7QCmyk329fromColorERK6QColor": ["address", "address"],
     "ritual_ZeqRK7QCmyk32S1_": ["bool", "address", "address"],
     "ritual_ZneRK7QCmyk32S1_": ["bool", "address", "address"],
-    "ritual_ZN7QCmyk32D1Ev": ["nothing", "address"]
+    "ritual_ZN7QCmyk32D1Ev": ["nothing", "address"],
+    "ritual_ZN7QCmyk32C1ERKS_": ["address", "address"],
+    "ritual_get_7QCmyk326m_cmyk": ["unsigned int", "address"],
+    "ritual_set_7QCmyk326m_cmyk": ["nothing", "address", "unsigned int"]
   }
 }

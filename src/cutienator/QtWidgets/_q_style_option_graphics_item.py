@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QStyleOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,7 +46,9 @@ class QStyleOptionGraphicsItem(QStyleOption):
 
   Every function of Qt's QStyleOptionGraphicsItem that has a ritual and that
   Python can call so far, 1 name in all: 'levelOfDetailFromTransform'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QStyleOptionGraphicsItem that Python can read are attributes, 1 in all:
+  'exposedRect'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -143,6 +148,12 @@ class QStyleOptionGraphicsItem(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionGraphicsItem, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  exposedRect = Field()
 
   #  Virtual Variables
 
@@ -150,9 +161,39 @@ class QStyleOptionGraphicsItem(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @exposedRect.GET
+  def _getExposedRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QStyleOptionGraphicsItem::exposedRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionGraphicsItem. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRectF QStyleOptionGraphicsItem::exposedRect
+    address = self.uglySide.call(
+        'ritual_get_24QStyleOptionGraphicsItem11exposedRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @exposedRect.SET
+  def _setExposedRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QStyleOptionGraphicsItem::exposedRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('exposedRect', value, QRectF)
+    #  writes the data member QRectF QStyleOptionGraphicsItem::exposedRect
+    self.uglySide.call(
+        'ritual_set_24QStyleOptionGraphicsItem11exposedRect',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +202,18 @@ class QStyleOptionGraphicsItem(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionGraphicsItem:
+    """
+    Gives a new QStyleOptionGraphicsItem made by Qt's copy constructor: a C++
+    QStyleOptionGraphicsItem of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QStyleOptionGraphicsItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionGraphicsItem:
+    """As '__copy__': C++ copies a QStyleOptionGraphicsItem whole."""
+    return QStyleOptionGraphicsItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -244,3 +297,17 @@ class QStyleOptionGraphicsItem(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QStyleOptionGraphicsItem>': the list of
+#  QStyleOptionGraphicsItem, which 'QList[QStyleOptionGraphicsItem]' gives.
+#  It is made here, so that there is one as soon as there can be a
+#  QStyleOptionGraphicsItem.
+QList.createKind(
+    QStyleOptionGraphicsItem, 'value',
+    make='ritual_list_make_QStyleOptionGraphicsItem',
+    add='ritual_list_add_QStyleOptionGraphicsItem',
+    size='ritual_list_size_QStyleOptionGraphicsItem',
+    at='ritual_list_at_QStyleOptionGraphicsItem',
+    drop='ritual_list_drop_QStyleOptionGraphicsItem',
+)

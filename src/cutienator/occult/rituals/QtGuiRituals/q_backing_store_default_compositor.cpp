@@ -283,3 +283,28 @@ void ritual_drop_QBackingStoreDefaultCompositor__QBackingStoreDefaultCompositor_
     QBackingStoreDefaultCompositor::PerQuadData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBackingStoreDefaultCompositor::QBackingStoreDefaultCompositor()
+extern "C" Q_DECL_EXPORT
+QBackingStoreDefaultCompositor *ritual_ZN30QBackingStoreDefaultCompositorC1Ev() {
+  return new QBackingStoreDefaultCompositor();
+}
+
+//  reads the data member QRhi * QBackingStoreDefaultCompositor::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_30QBackingStoreDefaultCompositor5m_rhi(
+    QBackingStoreDefaultCompositor *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QBackingStoreDefaultCompositor::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QBackingStoreDefaultCompositor5m_rhi(
+    QBackingStoreDefaultCompositor *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}

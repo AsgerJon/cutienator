@@ -114,3 +114,137 @@ void ritual_own_ZN8Qt3DCore17QTransformPrivate6updateEv(
     Qt3DCore::QTransformPrivate *self) {
   self->Qt3DCore::QTransformPrivate::update();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qquaternion.h>
+#include <QtGui/qvectornd.h>
+
+//  reads the data member QQuaternion Qt3DCore::QTransformPrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_8Qt3DCore17QTransformPrivate10m_rotation(
+    Qt3DCore::QTransformPrivate *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion
+//      Qt3DCore::QTransformPrivate::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate10m_rotation(
+    Qt3DCore::QTransformPrivate *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}
+
+//  reads the data member QVector3D Qt3DCore::QTransformPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore17QTransformPrivate7m_scale(
+    Qt3DCore::QTransformPrivate *self) {
+  return &self->m_scale;
+}
+
+//  writes the data member QVector3D Qt3DCore::QTransformPrivate::m_scale
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate7m_scale(
+    Qt3DCore::QTransformPrivate *self,
+    const QVector3D *value) {
+  self->m_scale = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QTransformPrivate::m_translation
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore17QTransformPrivate13m_translation(
+    Qt3DCore::QTransformPrivate *self) {
+  return &self->m_translation;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QTransformPrivate::m_translation
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate13m_translation(
+    Qt3DCore::QTransformPrivate *self,
+    const QVector3D *value) {
+  self->m_translation = *value;
+}
+
+//  reads the data member QVector3D
+//      Qt3DCore::QTransformPrivate::m_eulerRotationAngles
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8Qt3DCore17QTransformPrivate21m_eulerRotationAngles(
+    Qt3DCore::QTransformPrivate *self) {
+  return &self->m_eulerRotationAngles;
+}
+
+//  writes the data member QVector3D
+//      Qt3DCore::QTransformPrivate::m_eulerRotationAngles
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate21m_eulerRotationAngles(
+    Qt3DCore::QTransformPrivate *self,
+    const QVector3D *value) {
+  self->m_eulerRotationAngles = *value;
+}
+
+//  reads the data member QMatrix4x4 Qt3DCore::QTransformPrivate::m_matrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_8Qt3DCore17QTransformPrivate8m_matrix(
+    Qt3DCore::QTransformPrivate *self) {
+  return &self->m_matrix;
+}
+
+//  writes the data member QMatrix4x4 Qt3DCore::QTransformPrivate::m_matrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate8m_matrix(
+    Qt3DCore::QTransformPrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_matrix = *value;
+}
+
+//  reads the data member bool Qt3DCore::QTransformPrivate::m_matrixDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore17QTransformPrivate13m_matrixDirty(
+    Qt3DCore::QTransformPrivate *self) {
+  return self->m_matrixDirty;
+}
+
+//  writes the data member bool Qt3DCore::QTransformPrivate::m_matrixDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate13m_matrixDirty(
+    Qt3DCore::QTransformPrivate *self,
+    bool value) {
+  self->m_matrixDirty = value;
+}
+
+//  reads the data member QMatrix4x4
+//      Qt3DCore::QTransformPrivate::m_worldMatrix
+extern "C" Q_DECL_EXPORT
+QMatrix4x4 *ritual_get_8Qt3DCore17QTransformPrivate13m_worldMatrix(
+    Qt3DCore::QTransformPrivate *self) {
+  return &self->m_worldMatrix;
+}
+
+//  writes the data member QMatrix4x4
+//      Qt3DCore::QTransformPrivate::m_worldMatrix
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate13m_worldMatrix(
+    Qt3DCore::QTransformPrivate *self,
+    const QMatrix4x4 *value) {
+  self->m_worldMatrix = *value;
+}
+
+//  reads the data member bool Qt3DCore::QTransformPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore17QTransformPrivate7m_dirty(
+    Qt3DCore::QTransformPrivate *self) {
+  return self->m_dirty;
+}
+
+//  writes the data member bool Qt3DCore::QTransformPrivate::m_dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore17QTransformPrivate7m_dirty(
+    Qt3DCore::QTransformPrivate *self,
+    bool value) {
+  self->m_dirty = value;
+}

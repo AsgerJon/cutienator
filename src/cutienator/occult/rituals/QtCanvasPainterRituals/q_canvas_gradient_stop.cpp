@@ -93,3 +93,51 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QCanvasGradientStop(QList<QCanvasGradientStop> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  QCanvasGradientStop::QCanvasGradientStop()
+extern "C" Q_DECL_EXPORT
+QCanvasGradientStop *ritual_ZN19QCanvasGradientStopC1Ev() {
+  return new QCanvasGradientStop();
+}
+
+//  QCanvasGradientStop::QCanvasGradientStop(const QCanvasGradientStop
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCanvasGradientStop *ritual_ZN19QCanvasGradientStopC1ERKS_(
+    const QCanvasGradientStop *other) {
+  return new QCanvasGradientStop(*other);
+}
+
+//  reads the data member qreal QCanvasGradientStop::position
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QCanvasGradientStop8position(QCanvasGradientStop *self) {
+  return self->position;
+}
+
+//  writes the data member qreal QCanvasGradientStop::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasGradientStop8position(
+    QCanvasGradientStop *self,
+    qreal value) {
+  self->position = value;
+}
+
+//  reads the data member QColor QCanvasGradientStop::color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_19QCanvasGradientStop5color(QCanvasGradientStop *self) {
+  return &self->color;
+}
+
+//  writes the data member QColor QCanvasGradientStop::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QCanvasGradientStop5color(
+    QCanvasGradientStop *self,
+    const QColor *value) {
+  self->color = *value;
+}

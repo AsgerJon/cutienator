@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -86,8 +88,10 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QNdefFilter::Record yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QNdefFilter::Record yet. It can be made from Python,
+    in 2 ways; see '__init__'. The data members of Qt's QNdefFilter::Record
+    that Python can read are attributes, 4 in all: 'typeNameFormat', 'type',
+    'minimum', 'maximum'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -131,6 +135,15 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QNdefFilter::Record, each read and written by
+    #  rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    typeNameFormat = Field()
+    type = Field()
+    minimum = Field()
+    maximum = Field()
 
     #  Virtual Variables
 
@@ -138,9 +151,102 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @typeNameFormat.GET
+    def _getTypeNameFormat(self) -> QNdefRecord.TypeNameFormat:
+      """
+      Reads Qt's data member 'QNdefRecord::TypeNameFormat
+      QNdefFilter::Record::typeNameFormat'.
+      """
+      #  reads the data member QNdefRecord::TypeNameFormat
+      #      QNdefFilter::Record::typeNameFormat
+      return QNdefRecord.TypeNameFormat(self.uglySide.call(
+          'ritual_get_11QNdefFilter6Record14typeNameFormat',
+      ))
+
+    @type.GET
+    def _getType(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray QNdefFilter::Record::type' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QNdefFilter::Record. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QByteArray QNdefFilter::Record::type
+      address = self.uglySide.call('ritual_get_11QNdefFilter6Record4type')
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @minimum.GET
+    def _getMinimum(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int QNdefFilter::Record::minimum'.
+      """
+      #  reads the data member unsigned int QNdefFilter::Record::minimum
+      return self.uglySide.call('ritual_get_11QNdefFilter6Record7minimum')
+
+    @maximum.GET
+    def _getMaximum(self) -> int:
+      """
+      Reads Qt's data member 'unsigned int QNdefFilter::Record::maximum'.
+      """
+      #  reads the data member unsigned int QNdefFilter::Record::maximum
+      return self.uglySide.call('ritual_get_11QNdefFilter6Record7maximum')
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @typeNameFormat.SET
+    def _setTypeNameFormat(self, value: QNdefRecord.TypeNameFormat) -> None:
+      """
+      Writes Qt's data member 'QNdefRecord::TypeNameFormat
+      QNdefFilter::Record::typeNameFormat'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QNdefRecord.TypeNameFormat):
+        raise TypeException(
+            'typeNameFormat', value, QNdefRecord.TypeNameFormat)
+      #  writes the data member QNdefRecord::TypeNameFormat
+      #      QNdefFilter::Record::typeNameFormat
+      self.uglySide.call(
+          'ritual_set_11QNdefFilter6Record14typeNameFormat', value.value,
+      )
+
+    @type.SET
+    def _setType(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray QNdefFilter::Record::type'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('type', value, QByteArray)
+      #  writes the data member QByteArray QNdefFilter::Record::type
+      self.uglySide.call(
+          'ritual_set_11QNdefFilter6Record4type', self._valueOf(value),
+      )
+
+    @minimum.SET
+    def _setMinimum(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int QNdefFilter::Record::minimum'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('minimum', value, int)
+      #  writes the data member unsigned int QNdefFilter::Record::minimum
+      self.uglySide.call('ritual_set_11QNdefFilter6Record7minimum', value)
+
+    @maximum.SET
+    def _setMaximum(self, value: int) -> None:
+      """
+      Writes Qt's data member 'unsigned int QNdefFilter::Record::maximum'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('maximum', value, int)
+      #  writes the data member unsigned int QNdefFilter::Record::maximum
+      self.uglySide.call('ritual_set_11QNdefFilter6Record7maximum', value)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,9 +256,54 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Record:
+      """
+      Gives a new QNdefFilter::Record made by Qt's copy constructor: a C++
+      QNdefFilter::Record of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QNdefFilter.Record(self)
+
+    def __deepcopy__(self, memo: dict) -> Record:
+      """As '__copy__': C++ copies a QNdefFilter::Record whole."""
+      return QNdefFilter.Record(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QNdefFilter::Record::Record()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qndeffilter-record.html#Record
+      """
+      #  QNdefFilter::Record::Record()
+      self._noteCreation(QNdefFilter.Record, lambda: Rituals.call(
+          'ritual_ZN11QNdefFilter6RecordC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QNdefFilter.Record) -> None:
+      """
+      Notes what was given, for Qt's 'QNdefFilter::Record::Record(const
+      QNdefFilter::Record &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/qndeffilter-record.html#Record
+
+      Parameters
+      ----------
+
+      other : QNdefFilter.Record
+        Passed on as a value: Qt reads the C++ QNdefFilter::Record, which
+        stays Python's own.
+      """
+      #  QNdefFilter::Record::Record(const QNdefFilter::Record &other)
+      self._noteCreation(QNdefFilter.Record, lambda: Rituals.call(
+          'ritual_ZN11QNdefFilter6RecordC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -291,6 +442,17 @@ class QNdefFilter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNdefFilter:
+    """
+    Gives a new QNdefFilter made by Qt's copy constructor: a C++ QNdefFilter
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QNdefFilter(self)
+
+  def __deepcopy__(self, memo: dict) -> QNdefFilter:
+    """As '__copy__': C++ copies a QNdefFilter whole."""
+    return QNdefFilter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

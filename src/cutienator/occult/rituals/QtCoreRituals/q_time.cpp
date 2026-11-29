@@ -260,3 +260,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QTimeD1Ev(QTime *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTime::QTime(const QTime &other)
+extern "C" Q_DECL_EXPORT
+QTime *ritual_ZN5QTimeC1ERKS_(const QTime *other) {
+  return new QTime(*other);
+}
+
+//  reads the data member int QTime::mds
+extern "C" Q_DECL_EXPORT
+int ritual_get_5QTime3mds(QTime *self) {
+  return self->mds;
+}
+
+//  writes the data member int QTime::mds
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QTime3mds(QTime *self, int value) {
+  self->mds = value;
+}

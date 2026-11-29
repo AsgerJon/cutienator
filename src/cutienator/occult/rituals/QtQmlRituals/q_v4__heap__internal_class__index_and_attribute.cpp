@@ -20,3 +20,57 @@ void ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeD1Ev(
     QV4::Heap::InternalClass::IndexAndAttribute *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4global_p.h>
+
+//  QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::InternalClass::IndexAndAttribute *ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1Ev() {
+  return new QV4::Heap::InternalClass::IndexAndAttribute();
+}
+
+//  QV4::Heap::InternalClass::IndexAndAttribute::IndexAndAttribute(const
+//      QV4::Heap::InternalClass::IndexAndAttribute &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::InternalClass::IndexAndAttribute *ritual_ZN3QV44Heap13InternalClass17IndexAndAttributeC1ERKS2_(
+    const QV4::Heap::InternalClass::IndexAndAttribute *other) {
+  return new QV4::Heap::InternalClass::IndexAndAttribute(*other);
+}
+
+//  reads the data member uint
+//      QV4::Heap::InternalClass::IndexAndAttribute::index
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV44Heap13InternalClass17IndexAndAttribute5index(
+    QV4::Heap::InternalClass::IndexAndAttribute *self) {
+  return self->index;
+}
+
+//  writes the data member uint
+//      QV4::Heap::InternalClass::IndexAndAttribute::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5index(
+    QV4::Heap::InternalClass::IndexAndAttribute *self,
+    uint value) {
+  self->index = value;
+}
+
+//  reads the data member PropertyAttributes
+//      QV4::Heap::InternalClass::IndexAndAttribute::attrs
+extern "C" Q_DECL_EXPORT
+QV4::PropertyAttributes *ritual_get_3QV44Heap13InternalClass17IndexAndAttribute5attrs(
+    QV4::Heap::InternalClass::IndexAndAttribute *self) {
+  return &self->attrs;
+}
+
+//  writes the data member PropertyAttributes
+//      QV4::Heap::InternalClass::IndexAndAttribute::attrs
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5attrs(
+    QV4::Heap::InternalClass::IndexAndAttribute *self,
+    const QV4::PropertyAttributes *value) {
+  self->attrs = *value;
+}

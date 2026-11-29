@@ -104,6 +104,112 @@
     "ritual_ZNK11DomGradient19elementGradientStopEv": ["address", "address"],
     "ritual_ZN11DomGradient22setElementGradientStopERK5QListIP15DomGradientStopE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_11DomGradient13m_attr_startX": ["double", "address"],
+    "ritual_set_11DomGradient13m_attr_startX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient17m_has_attr_startX": ["bool", "address"],
+    "ritual_set_11DomGradient17m_has_attr_startX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient13m_attr_startY": ["double", "address"],
+    "ritual_set_11DomGradient13m_attr_startY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient17m_has_attr_startY": ["bool", "address"],
+    "ritual_set_11DomGradient17m_has_attr_startY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient11m_attr_endX": ["double", "address"],
+    "ritual_set_11DomGradient11m_attr_endX": ["nothing", "address", "double"],
+    "ritual_get_11DomGradient15m_has_attr_endX": ["bool", "address"],
+    "ritual_set_11DomGradient15m_has_attr_endX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient11m_attr_endY": ["double", "address"],
+    "ritual_set_11DomGradient11m_attr_endY": ["nothing", "address", "double"],
+    "ritual_get_11DomGradient15m_has_attr_endY": ["bool", "address"],
+    "ritual_set_11DomGradient15m_has_attr_endY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient15m_attr_centralX": ["double", "address"],
+    "ritual_set_11DomGradient15m_attr_centralX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient19m_has_attr_centralX": ["bool", "address"],
+    "ritual_set_11DomGradient19m_has_attr_centralX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient15m_attr_centralY": ["double", "address"],
+    "ritual_set_11DomGradient15m_attr_centralY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient19m_has_attr_centralY": ["bool", "address"],
+    "ritual_set_11DomGradient19m_has_attr_centralY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient13m_attr_focalX": ["double", "address"],
+    "ritual_set_11DomGradient13m_attr_focalX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient17m_has_attr_focalX": ["bool", "address"],
+    "ritual_set_11DomGradient17m_has_attr_focalX": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient13m_attr_focalY": ["double", "address"],
+    "ritual_set_11DomGradient13m_attr_focalY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient17m_has_attr_focalY": ["bool", "address"],
+    "ritual_set_11DomGradient17m_has_attr_focalY": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient13m_attr_radius": ["double", "address"],
+    "ritual_set_11DomGradient13m_attr_radius": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient17m_has_attr_radius": ["bool", "address"],
+    "ritual_set_11DomGradient17m_has_attr_radius": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient12m_attr_angle": ["double", "address"],
+    "ritual_set_11DomGradient12m_attr_angle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_11DomGradient16m_has_attr_angle": ["bool", "address"],
+    "ritual_set_11DomGradient16m_has_attr_angle": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient11m_attr_type": ["text", "address"],
+    "ritual_set_11DomGradient11m_attr_type": ["nothing", "address", "text"],
+    "ritual_get_11DomGradient15m_has_attr_type": ["bool", "address"],
+    "ritual_set_11DomGradient15m_has_attr_type": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient13m_attr_spread": ["text", "address"],
+    "ritual_set_11DomGradient13m_attr_spread": ["nothing", "address", "text"],
+    "ritual_get_11DomGradient17m_has_attr_spread": ["bool", "address"],
+    "ritual_set_11DomGradient17m_has_attr_spread": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient21m_attr_coordinateMode": ["text", "address"],
+    "ritual_set_11DomGradient21m_attr_coordinateMode": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_11DomGradient25m_has_attr_coordinateMode": [
+      "bool", "address"
+    ],
+    "ritual_set_11DomGradient25m_has_attr_coordinateMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_11DomGradient10m_children": ["unsigned int", "address"],
+    "ritual_set_11DomGradient10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_11DomGradient14m_gradientStop": ["address", "address"],
+    "ritual_set_11DomGradient14m_gradientStop": [
+      "nothing", "address", "address"
     ]
   }
 }

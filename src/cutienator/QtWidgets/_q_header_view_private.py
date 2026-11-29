@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -83,6 +86,22 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   'setGlobalHeaderResizeMode', 'viewSectionSizeHint', 'adjustedVisualIndex',
   'setScrollOffset', 'updateSectionsBeforeAfter'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QHeaderViewPrivate that Python can read are
+  attributes, 47 in all: 'headerOffset', 'orientation', 'sortIndicatorOrder',
+  'sortIndicatorSection', 'sortIndicatorShown', 'sortIndicatorClearable',
+  'visualIndices', 'logicalIndices', 'sectionSelected', 'cachedSizeHint',
+  'firstCascadingSection', 'lastCascadingSection', 'lastPos', 'firstPos',
+  'originalSize', 'section', 'target', 'firstPressed', 'pressed', 'hover',
+  'length', 'preventCursorChangeInSetOffset', 'movableSections',
+  'clickableSections', 'highlightSelected', 'stretchLastSection',
+  'cascadingResizing', 'resizeRecursionBlock', 'allowUserMoveOfSection0',
+  'customDefaultSectionSize', 'stretchSections', 'contentsSections',
+  'defaultSectionSize', 'oldDefaultSectionSize', 'minimumSectionSize',
+  'maximumSectionSize', 'lastSectionSize', 'lastSectionLogicalIdx',
+  'sectionIndicatorOffset', 'defaultAlignment', 'sectionIndicator',
+  'globalResizeMode', 'sectionStartposRecalc', 'resizeContentsPrecision',
+  'sectionItems', 'countInNoSectionItemsMode',
+  'layoutChangePersistentSections'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,6 +110,8 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     Python what 'QHeaderView *QHeaderViewPrivate::q_func()' takes.
   - Qt's 'void QHeaderViewPrivate::setHeaderMode(HeaderMode mode)': names the
     enum 'HeaderMode', whose class cannot be named here.
+  - Qt's 'reads the data member HeaderMode QHeaderViewPrivate::headerMode':
+    gives the enum 'HeaderMode', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -157,9 +178,10 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     What exists
     -----------
 
-    No function of Qt's QHeaderViewPrivate::LayoutChangeItem yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QHeaderViewPrivate::LayoutChangeItem yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QHeaderViewPrivate::LayoutChangeItem that Python can read are attributes,
+    1 in all: 'index'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -167,6 +189,10 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     - Qt's 'QHeaderViewPrivate::LayoutChangeItem::~LayoutChangeItem()': the
       destructor: Python removes its C++ QHeaderViewPrivate::LayoutChangeItem
       by it, and has no other use for it.
+    - Qt's 'reads the data member SectionItem
+      QHeaderViewPrivate::LayoutChangeItem::section': names
+      'QHeaderViewPrivate::SectionItem', which stands beside this class
+      inside 'QHeaderViewPrivate' and cannot be named from here.
 
     What to expect
     --------------
@@ -206,6 +232,13 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHeaderViewPrivate::LayoutChangeItem, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    index = Field()
 
     #  Virtual Variables
 
@@ -213,9 +246,43 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @index.GET
+    def _getIndex(self) -> QPersistentModelIndex:
+      """
+      Reads Qt's data member 'QPersistentModelIndex
+      QHeaderViewPrivate::LayoutChangeItem::index' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QHeaderViewPrivate::LayoutChangeItem. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member QPersistentModelIndex
+      #      QHeaderViewPrivate::LayoutChangeItem::index
+      address = self.uglySide.call(
+          'ritual_get_18QHeaderViewPrivate16LayoutChangeItem5index',
+      )
+      from ..QtCore import QPersistentModelIndex
+      return QPersistentModelIndex._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @index.SET
+    def _setIndex(self, value: QPersistentModelIndex) -> None:
+      """
+      Writes Qt's data member 'QPersistentModelIndex
+      QHeaderViewPrivate::LayoutChangeItem::index'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QPersistentModelIndex
+      if not isinstance(value, QPersistentModelIndex):
+        raise TypeException('index', value, QPersistentModelIndex)
+      #  writes the data member QPersistentModelIndex
+      #      QHeaderViewPrivate::LayoutChangeItem::index
+      self.uglySide.call(
+          'ritual_set_18QHeaderViewPrivate16LayoutChangeItem5index',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,9 +292,63 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> LayoutChangeItem:
+      """
+      Gives a new QHeaderViewPrivate::LayoutChangeItem made by Qt's copy
+      constructor: a C++ QHeaderViewPrivate::LayoutChangeItem of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QHeaderViewPrivate.LayoutChangeItem(self)
+
+    def __deepcopy__(self, memo: dict) -> LayoutChangeItem:
+      """As '__copy__': C++ copies a QHeaderViewPrivate::LayoutChangeItem whole."""
+      return QHeaderViewPrivate.LayoutChangeItem(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHeaderViewPrivate::LayoutChangeItem::LayoutChangeItem()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qheaderviewprivate-layoutchangeitem.html
+      """
+      #  QHeaderViewPrivate::LayoutChangeItem::LayoutChangeItem()
+      self._noteCreation(
+          QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.call(
+              'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QHeaderViewPrivate.LayoutChangeItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHeaderViewPrivate::LayoutChangeItem::LayoutChangeItem(const
+      QHeaderViewPrivate::LayoutChangeItem &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qheaderviewprivate-layoutchangeitem.html
+
+      Parameters
+      ----------
+
+      other : QHeaderViewPrivate.LayoutChangeItem
+        Passed on as a value: Qt reads the C++
+        QHeaderViewPrivate::LayoutChangeItem, which stays Python's own.
+      """
+      #  QHeaderViewPrivate::LayoutChangeItem::LayoutChangeItem(const
+      #      QHeaderViewPrivate::LayoutChangeItem &other)
+      self._noteCreation(
+          QHeaderViewPrivate.LayoutChangeItem, lambda: Rituals.call(
+              'ritual_ZN18QHeaderViewPrivate16LayoutChangeItemC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -249,6 +370,19 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QHeaderViewPrivate::LayoutChangeItem>': the list of
+  #  QHeaderViewPrivate::LayoutChangeItem, which 'QList[LayoutChangeItem]'
+  #  gives. It is made here, so that there is one as soon as there can be a
+  #  QHeaderViewPrivate::LayoutChangeItem.
+  QList.createKind(
+      LayoutChangeItem, 'value',
+      make='ritual_list_make_QHeaderViewPrivate__LayoutChangeItem',
+      add='ritual_list_add_QHeaderViewPrivate__LayoutChangeItem',
+      size='ritual_list_size_QHeaderViewPrivate__LayoutChangeItem',
+      at='ritual_list_at_QHeaderViewPrivate__LayoutChangeItem',
+      drop='ritual_list_drop_QHeaderViewPrivate__LayoutChangeItem',
+  )
+
   class SectionItem(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QHeaderViewPrivate::SectionItem: a plain Python
@@ -264,8 +398,11 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
 
     Every function of Qt's QHeaderViewPrivate::SectionItem that has a ritual
     and that Python can call so far, 4 names in all: 'sectionSize',
-    'calculatedEndPos', 'write', 'read'. It can be made from Python, in 2
-    ways; see '__init__'.
+    'calculatedEndPos', 'write', 'read'. It can be made from Python, in 3
+    ways; see '__init__'. The data members of Qt's
+    QHeaderViewPrivate::SectionItem that Python can read are attributes, 4 in
+    all: 'size', 'isHidden', 'resizeMode', 'currentlyUnusedPadding'; see the
+    section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -317,12 +454,68 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QHeaderViewPrivate::SectionItem, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    size = Field()
+    isHidden = Field()
+    resizeMode = Field()
+    currentlyUnusedPadding = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @size.GET
+    def _getSize(self) -> int:
+      """
+      Reads Qt's data member 'uint QHeaderViewPrivate::SectionItem::size'.
+      """
+      #  reads the data member uint QHeaderViewPrivate::SectionItem::size
+      return self.uglySide.call(
+          'ritual_get_18QHeaderViewPrivate11SectionItem4size',
+      )
+
+    @isHidden.GET
+    def _getIsHidden(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QHeaderViewPrivate::SectionItem::isHidden'.
+      """
+      #  reads the data member uint QHeaderViewPrivate::SectionItem::isHidden
+      return self.uglySide.call(
+          'ritual_get_18QHeaderViewPrivate11SectionItem8isHidden',
+      )
+
+    @resizeMode.GET
+    def _getResizeMode(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QHeaderViewPrivate::SectionItem::resizeMode'.
+      """
+      #  reads the data member uint
+      #      QHeaderViewPrivate::SectionItem::resizeMode
+      return self.uglySide.call(
+          'ritual_get_18QHeaderViewPrivate11SectionItem10resizeMode',
+      )
+
+    @currentlyUnusedPadding.GET
+    def _getCurrentlyUnusedPadding(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QHeaderViewPrivate::SectionItem::currentlyUnusedPadding'.
+      """
+      #  reads the data member uint
+      #      QHeaderViewPrivate::SectionItem::currentlyUnusedPadding
+      return self.uglySide.call(
+          'ritual_get_18QHeaderViewPrivate11SectionItem22currentlyUnusedPad'
+          'ding',
+      )
 
     def sectionSize(self) -> int:
       """
@@ -353,6 +546,66 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @size.SET
+    def _setSize(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint QHeaderViewPrivate::SectionItem::size'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('size', value, int)
+      #  writes the data member uint QHeaderViewPrivate::SectionItem::size
+      self.uglySide.call(
+          'ritual_set_18QHeaderViewPrivate11SectionItem4size', value,
+      )
+
+    @isHidden.SET
+    def _setIsHidden(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QHeaderViewPrivate::SectionItem::isHidden'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isHidden', value, int)
+      #  writes the data member uint
+      #      QHeaderViewPrivate::SectionItem::isHidden
+      self.uglySide.call(
+          'ritual_set_18QHeaderViewPrivate11SectionItem8isHidden', value,
+      )
+
+    @resizeMode.SET
+    def _setResizeMode(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QHeaderViewPrivate::SectionItem::resizeMode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('resizeMode', value, int)
+      #  writes the data member uint
+      #      QHeaderViewPrivate::SectionItem::resizeMode
+      self.uglySide.call(
+          'ritual_set_18QHeaderViewPrivate11SectionItem10resizeMode', value,
+      )
+
+    @currentlyUnusedPadding.SET
+    def _setCurrentlyUnusedPadding(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QHeaderViewPrivate::SectionItem::currentlyUnusedPadding'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('currentlyUnusedPadding', value, int)
+      #  writes the data member uint
+      #      QHeaderViewPrivate::SectionItem::currentlyUnusedPadding
+      self.uglySide.call(
+          'ritual_set_18QHeaderViewPrivate11SectionItem22currentlyUnusedPad'
+          'ding',
+          value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -360,6 +613,18 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> SectionItem:
+      """
+      Gives a new QHeaderViewPrivate::SectionItem made by Qt's copy
+      constructor: a C++ QHeaderViewPrivate::SectionItem of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QHeaderViewPrivate.SectionItem(self)
+
+    def __deepcopy__(self, memo: dict) -> SectionItem:
+      """As '__copy__': C++ copies a QHeaderViewPrivate::SectionItem whole."""
+      return QHeaderViewPrivate.SectionItem(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -407,6 +672,32 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
               'ritual_ZN18QHeaderViewPrivate11SectionItemC1EiN11QHeaderView'
               '10ResizeModeE',
               length, mode.value,
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QHeaderViewPrivate.SectionItem) -> None:
+      """
+      Notes what was given, for Qt's
+      'QHeaderViewPrivate::SectionItem::SectionItem(const
+      QHeaderViewPrivate::SectionItem &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qheaderviewprivate-sectionitem.html#SectionItem
+
+      Parameters
+      ----------
+
+      other : QHeaderViewPrivate.SectionItem
+        Passed on as a value: Qt reads the C++
+        QHeaderViewPrivate::SectionItem, which stays Python's own.
+      """
+      #  QHeaderViewPrivate::SectionItem::SectionItem(const
+      #      QHeaderViewPrivate::SectionItem &other)
+      self._noteCreation(
+          QHeaderViewPrivate.SectionItem, lambda: Rituals.call(
+              'ritual_ZN18QHeaderViewPrivate11SectionItemC1ERKS0_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -473,6 +764,19 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
           self._addressOf(in_),
       )
 
+  #  Qt's 'QList<QHeaderViewPrivate::SectionItem>': the list of
+  #  QHeaderViewPrivate::SectionItem, which 'QList[SectionItem]' gives. It is
+  #  made here, so that there is one as soon as there can be a
+  #  QHeaderViewPrivate::SectionItem.
+  QList.createKind(
+      SectionItem, 'value',
+      make='ritual_list_make_QHeaderViewPrivate__SectionItem',
+      add='ritual_list_add_QHeaderViewPrivate__SectionItem',
+      size='ritual_list_size_QHeaderViewPrivate__SectionItem',
+      at='ritual_list_at_QHeaderViewPrivate__SectionItem',
+      drop='ritual_list_drop_QHeaderViewPrivate__SectionItem',
+  )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -495,12 +799,563 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHeaderViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  headerOffset = Field()
+  orientation = Field()
+  sortIndicatorOrder = Field()
+  sortIndicatorSection = Field()
+  sortIndicatorShown = Field()
+  sortIndicatorClearable = Field()
+  visualIndices = Field()
+  logicalIndices = Field()
+  sectionSelected = Field()
+  cachedSizeHint = Field()
+  firstCascadingSection = Field()
+  lastCascadingSection = Field()
+  lastPos = Field()
+  firstPos = Field()
+  originalSize = Field()
+  section = Field()
+  target = Field()
+  firstPressed = Field()
+  pressed = Field()
+  hover = Field()
+  length = Field()
+  preventCursorChangeInSetOffset = Field()
+  movableSections = Field()
+  clickableSections = Field()
+  highlightSelected = Field()
+  stretchLastSection = Field()
+  cascadingResizing = Field()
+  resizeRecursionBlock = Field()
+  allowUserMoveOfSection0 = Field()
+  customDefaultSectionSize = Field()
+  stretchSections = Field()
+  contentsSections = Field()
+  defaultSectionSize = Field()
+  oldDefaultSectionSize = Field()
+  minimumSectionSize = Field()
+  maximumSectionSize = Field()
+  lastSectionSize = Field()
+  lastSectionLogicalIdx = Field()
+  sectionIndicatorOffset = Field()
+  defaultAlignment = Field()
+  sectionIndicator = Field()
+  globalResizeMode = Field()
+  sectionStartposRecalc = Field()
+  resizeContentsPrecision = Field()
+  sectionItems = Field()
+  countInNoSectionItemsMode = Field()
+  layoutChangePersistentSections = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @headerOffset.GET
+  def _getHeaderOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::headerOffset'.
+    """
+    #  reads the data member int QHeaderViewPrivate::headerOffset
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate12headerOffset',
+    )
+
+  @orientation.GET
+  def _getOrientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation QHeaderViewPrivate::orientation'.
+    """
+    #  reads the data member Qt::Orientation QHeaderViewPrivate::orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate11orientation',
+    ))
+
+  @sortIndicatorOrder.GET
+  def _getSortIndicatorOrder(self) -> Qt.SortOrder:
+    """
+    Reads Qt's data member 'Qt::SortOrder
+    QHeaderViewPrivate::sortIndicatorOrder'.
+    """
+    #  reads the data member Qt::SortOrder
+    #      QHeaderViewPrivate::sortIndicatorOrder
+    return Qt.SortOrder(self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate18sortIndicatorOrder',
+    ))
+
+  @sortIndicatorSection.GET
+  def _getSortIndicatorSection(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::sortIndicatorSection'.
+    """
+    #  reads the data member int QHeaderViewPrivate::sortIndicatorSection
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate20sortIndicatorSection',
+    )
+
+  @sortIndicatorShown.GET
+  def _getSortIndicatorShown(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::sortIndicatorShown'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::sortIndicatorShown
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate18sortIndicatorShown',
+    )
+
+  @sortIndicatorClearable.GET
+  def _getSortIndicatorClearable(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::sortIndicatorClearable'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::sortIndicatorClearable
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate22sortIndicatorClearable',
+    )
+
+  @visualIndices.GET
+  def _getVisualIndices(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QHeaderViewPrivate::visualIndices' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHeaderViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QHeaderViewPrivate::visualIndices
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate13visualIndices',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @logicalIndices.GET
+  def _getLogicalIndices(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QHeaderViewPrivate::logicalIndices' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHeaderViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<int> QHeaderViewPrivate::logicalIndices
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate14logicalIndices',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @sectionSelected.GET
+  def _getSectionSelected(self) -> QBitArray:
+    """
+    Reads Qt's data member 'QBitArray QHeaderViewPrivate::sectionSelected' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHeaderViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBitArray QHeaderViewPrivate::sectionSelected
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate15sectionSelected',
+    )
+    from ..QtCore import QBitArray
+    return QBitArray._cuteInside(address, self)
+
+  @cachedSizeHint.GET
+  def _getCachedSizeHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QHeaderViewPrivate::cachedSizeHint' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QHeaderViewPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QHeaderViewPrivate::cachedSizeHint
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate14cachedSizeHint',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @firstCascadingSection.GET
+  def _getFirstCascadingSection(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::firstCascadingSection'.
+    """
+    #  reads the data member int QHeaderViewPrivate::firstCascadingSection
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate21firstCascadingSection',
+    )
+
+  @lastCascadingSection.GET
+  def _getLastCascadingSection(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::lastCascadingSection'.
+    """
+    #  reads the data member int QHeaderViewPrivate::lastCascadingSection
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate20lastCascadingSection',
+    )
+
+  @lastPos.GET
+  def _getLastPos(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::lastPos'.
+    """
+    #  reads the data member int QHeaderViewPrivate::lastPos
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate7lastPos')
+
+  @firstPos.GET
+  def _getFirstPos(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::firstPos'.
+    """
+    #  reads the data member int QHeaderViewPrivate::firstPos
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate8firstPos')
+
+  @originalSize.GET
+  def _getOriginalSize(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::originalSize'.
+    """
+    #  reads the data member int QHeaderViewPrivate::originalSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate12originalSize',
+    )
+
+  @section.GET
+  def _getSection(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::section'.
+    """
+    #  reads the data member int QHeaderViewPrivate::section
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate7section')
+
+  @target.GET
+  def _getTarget(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::target'.
+    """
+    #  reads the data member int QHeaderViewPrivate::target
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate6target')
+
+  @firstPressed.GET
+  def _getFirstPressed(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::firstPressed'.
+    """
+    #  reads the data member int QHeaderViewPrivate::firstPressed
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate12firstPressed',
+    )
+
+  @pressed.GET
+  def _getPressed(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::pressed'.
+    """
+    #  reads the data member int QHeaderViewPrivate::pressed
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate7pressed')
+
+  @hover.GET
+  def _getHover(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::hover'.
+    """
+    #  reads the data member int QHeaderViewPrivate::hover
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate5hover')
+
+  @length.GET
+  def _getLength(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::length'.
+    """
+    #  reads the data member int QHeaderViewPrivate::length
+    return self.uglySide.call('ritual_get_18QHeaderViewPrivate6length')
+
+  @preventCursorChangeInSetOffset.GET
+  def _getPreventCursorChangeInSetOffset(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHeaderViewPrivate::preventCursorChangeInSetOffset'.
+    """
+    #  reads the data member bool
+    #      QHeaderViewPrivate::preventCursorChangeInSetOffset
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate30preventCursorChangeInSetOffset',
+    )
+
+  @movableSections.GET
+  def _getMovableSections(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::movableSections'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::movableSections
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate15movableSections',
+    )
+
+  @clickableSections.GET
+  def _getClickableSections(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::clickableSections'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::clickableSections
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate17clickableSections',
+    )
+
+  @highlightSelected.GET
+  def _getHighlightSelected(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::highlightSelected'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::highlightSelected
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate17highlightSelected',
+    )
+
+  @stretchLastSection.GET
+  def _getStretchLastSection(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::stretchLastSection'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::stretchLastSection
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate18stretchLastSection',
+    )
+
+  @cascadingResizing.GET
+  def _getCascadingResizing(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::cascadingResizing'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::cascadingResizing
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate17cascadingResizing',
+    )
+
+  @resizeRecursionBlock.GET
+  def _getResizeRecursionBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::resizeRecursionBlock'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::resizeRecursionBlock
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate20resizeRecursionBlock',
+    )
+
+  @allowUserMoveOfSection0.GET
+  def _getAllowUserMoveOfSection0(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHeaderViewPrivate::allowUserMoveOfSection0'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::allowUserMoveOfSection0
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate23allowUserMoveOfSection0',
+    )
+
+  @customDefaultSectionSize.GET
+  def _getCustomDefaultSectionSize(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHeaderViewPrivate::customDefaultSectionSize'.
+    """
+    #  reads the data member bool
+    #      QHeaderViewPrivate::customDefaultSectionSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate24customDefaultSectionSize',
+    )
+
+  @stretchSections.GET
+  def _getStretchSections(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::stretchSections'.
+    """
+    #  reads the data member int QHeaderViewPrivate::stretchSections
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate15stretchSections',
+    )
+
+  @contentsSections.GET
+  def _getContentsSections(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::contentsSections'.
+    """
+    #  reads the data member int QHeaderViewPrivate::contentsSections
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate16contentsSections',
+    )
+
+  @defaultSectionSize.GET
+  def _getDefaultSectionSize(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::defaultSectionSize'.
+    """
+    #  reads the data member int QHeaderViewPrivate::defaultSectionSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate18defaultSectionSize',
+    )
+
+  @oldDefaultSectionSize.GET
+  def _getOldDefaultSectionSize(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::oldDefaultSectionSize'.
+    """
+    #  reads the data member int QHeaderViewPrivate::oldDefaultSectionSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate21oldDefaultSectionSize',
+    )
+
+  @minimumSectionSize.GET
+  def _getMinimumSectionSize(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::minimumSectionSize'.
+    """
+    #  reads the data member int QHeaderViewPrivate::minimumSectionSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate18minimumSectionSize',
+    )
+
+  @maximumSectionSize.GET
+  def _getMaximumSectionSize(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::maximumSectionSize'.
+    """
+    #  reads the data member int QHeaderViewPrivate::maximumSectionSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate18maximumSectionSize',
+    )
+
+  @lastSectionSize.GET
+  def _getLastSectionSize(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::lastSectionSize'.
+    """
+    #  reads the data member int QHeaderViewPrivate::lastSectionSize
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate15lastSectionSize',
+    )
+
+  @lastSectionLogicalIdx.GET
+  def _getLastSectionLogicalIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::lastSectionLogicalIdx'.
+    """
+    #  reads the data member int QHeaderViewPrivate::lastSectionLogicalIdx
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate21lastSectionLogicalIdx',
+    )
+
+  @sectionIndicatorOffset.GET
+  def _getSectionIndicatorOffset(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::sectionIndicatorOffset'.
+    """
+    #  reads the data member int QHeaderViewPrivate::sectionIndicatorOffset
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate22sectionIndicatorOffset',
+    )
+
+  @defaultAlignment.GET
+  def _getDefaultAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QHeaderViewPrivate::defaultAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QHeaderViewPrivate::defaultAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate16defaultAlignment',
+    ))
+
+  @sectionIndicator.GET
+  def _getSectionIndicator(self) -> Optional[QLabel]:
+    """
+    Reads Qt's data member 'QLabel * QHeaderViewPrivate::sectionIndicator'.
+    """
+    #  reads the data member QLabel * QHeaderViewPrivate::sectionIndicator
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate16sectionIndicator',
+    )
+    from . import QLabel
+    return QLabel._cuteAt(address)
+
+  @globalResizeMode.GET
+  def _getGlobalResizeMode(self) -> QHeaderView.ResizeMode:
+    """
+    Reads Qt's data member 'QHeaderView::ResizeMode
+    QHeaderViewPrivate::globalResizeMode'.
+    """
+    #  reads the data member QHeaderView::ResizeMode
+    #      QHeaderViewPrivate::globalResizeMode
+    return QHeaderView.ResizeMode(self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate16globalResizeMode',
+    ))
+
+  @sectionStartposRecalc.GET
+  def _getSectionStartposRecalc(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHeaderViewPrivate::sectionStartposRecalc'.
+    """
+    #  reads the data member bool QHeaderViewPrivate::sectionStartposRecalc
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate21sectionStartposRecalc',
+    )
+
+  @resizeContentsPrecision.GET
+  def _getResizeContentsPrecision(self) -> int:
+    """
+    Reads Qt's data member 'int QHeaderViewPrivate::resizeContentsPrecision'.
+    """
+    #  reads the data member int QHeaderViewPrivate::resizeContentsPrecision
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate23resizeContentsPrecision',
+    )
+
+  @sectionItems.GET
+  def _getSectionItems(self) -> QList[SectionItem]:
+    """
+    Reads Qt's data member 'QList<QHeaderViewPrivate::SectionItem>
+    QHeaderViewPrivate::sectionItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QHeaderViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<SectionItem>
+    #      QHeaderViewPrivate::sectionItems
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate12sectionItems',
+    )
+    return QList[QHeaderViewPrivate.SectionItem]._cuteInside(address, self)
+
+  @countInNoSectionItemsMode.GET
+  def _getCountInNoSectionItemsMode(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QHeaderViewPrivate::countInNoSectionItemsMode'.
+    """
+    #  reads the data member qsizetype
+    #      QHeaderViewPrivate::countInNoSectionItemsMode
+    return self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate25countInNoSectionItemsMode',
+    )
+
+  @layoutChangePersistentSections.GET
+  def _getLayoutChangePersistentSections(self) -> QList[LayoutChangeItem]:
+    """
+    Reads Qt's data member 'QList<QHeaderViewPrivate::LayoutChangeItem>
+    QHeaderViewPrivate::layoutChangePersistentSections' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QHeaderViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<LayoutChangeItem>
+    #      QHeaderViewPrivate::layoutChangePersistentSections
+    address = self.uglySide.call(
+        'ritual_get_18QHeaderViewPrivate30layoutChangePersistentSections',
+    )
+    return QList[QHeaderViewPrivate.LayoutChangeItem]._cuteInside(address, self)
 
   def lastVisibleVisualIndex(self) -> int:
     """
@@ -1003,6 +1858,648 @@ class QHeaderViewPrivate(QAbstractItemViewPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @headerOffset.SET
+  def _setHeaderOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::headerOffset'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('headerOffset', value, int)
+    #  writes the data member int QHeaderViewPrivate::headerOffset
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate12headerOffset', value,
+    )
+
+  @orientation.SET
+  def _setOrientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QHeaderViewPrivate::orientation'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation QHeaderViewPrivate::orientation
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate11orientation', value.value,
+    )
+
+  @sortIndicatorOrder.SET
+  def _setSortIndicatorOrder(self, value: Qt.SortOrder) -> None:
+    """
+    Writes Qt's data member 'Qt::SortOrder
+    QHeaderViewPrivate::sortIndicatorOrder'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SortOrder):
+      raise TypeException('sortIndicatorOrder', value, Qt.SortOrder)
+    #  writes the data member Qt::SortOrder
+    #      QHeaderViewPrivate::sortIndicatorOrder
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate18sortIndicatorOrder', value.value,
+    )
+
+  @sortIndicatorSection.SET
+  def _setSortIndicatorSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::sortIndicatorSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sortIndicatorSection', value, int)
+    #  writes the data member int QHeaderViewPrivate::sortIndicatorSection
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate20sortIndicatorSection', value,
+    )
+
+  @sortIndicatorShown.SET
+  def _setSortIndicatorShown(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::sortIndicatorShown'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sortIndicatorShown', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::sortIndicatorShown
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate18sortIndicatorShown', value,
+    )
+
+  @sortIndicatorClearable.SET
+  def _setSortIndicatorClearable(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHeaderViewPrivate::sortIndicatorClearable'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sortIndicatorClearable', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::sortIndicatorClearable
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate22sortIndicatorClearable', value,
+    )
+
+  @visualIndices.SET
+  def _setVisualIndices(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QHeaderViewPrivate::visualIndices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('visualIndices', value, QList[int])
+    #  writes the data member QList<int> QHeaderViewPrivate::visualIndices
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate13visualIndices',
+        self._valueOf(value),
+    )
+
+  @logicalIndices.SET
+  def _setLogicalIndices(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QHeaderViewPrivate::logicalIndices'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('logicalIndices', value, QList[int])
+    #  writes the data member QList<int> QHeaderViewPrivate::logicalIndices
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate14logicalIndices',
+        self._valueOf(value),
+    )
+
+  @sectionSelected.SET
+  def _setSectionSelected(self, value: QBitArray) -> None:
+    """
+    Writes Qt's data member 'QBitArray QHeaderViewPrivate::sectionSelected'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QBitArray
+    if not isinstance(value, QBitArray):
+      raise TypeException('sectionSelected', value, QBitArray)
+    #  writes the data member QBitArray QHeaderViewPrivate::sectionSelected
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate15sectionSelected',
+        self._valueOf(value),
+    )
+
+  @cachedSizeHint.SET
+  def _setCachedSizeHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QHeaderViewPrivate::cachedSizeHint'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('cachedSizeHint', value, QSize)
+    #  writes the data member QSize QHeaderViewPrivate::cachedSizeHint
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate14cachedSizeHint',
+        self._valueOf(value),
+    )
+
+  @firstCascadingSection.SET
+  def _setFirstCascadingSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::firstCascadingSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('firstCascadingSection', value, int)
+    #  writes the data member int QHeaderViewPrivate::firstCascadingSection
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate21firstCascadingSection', value,
+    )
+
+  @lastCascadingSection.SET
+  def _setLastCascadingSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::lastCascadingSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastCascadingSection', value, int)
+    #  writes the data member int QHeaderViewPrivate::lastCascadingSection
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate20lastCascadingSection', value,
+    )
+
+  @lastPos.SET
+  def _setLastPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::lastPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastPos', value, int)
+    #  writes the data member int QHeaderViewPrivate::lastPos
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate7lastPos', value)
+
+  @firstPos.SET
+  def _setFirstPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::firstPos'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('firstPos', value, int)
+    #  writes the data member int QHeaderViewPrivate::firstPos
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate8firstPos', value)
+
+  @originalSize.SET
+  def _setOriginalSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::originalSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('originalSize', value, int)
+    #  writes the data member int QHeaderViewPrivate::originalSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate12originalSize', value,
+    )
+
+  @section.SET
+  def _setSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::section'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('section', value, int)
+    #  writes the data member int QHeaderViewPrivate::section
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate7section', value)
+
+  @target.SET
+  def _setTarget(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::target'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('target', value, int)
+    #  writes the data member int QHeaderViewPrivate::target
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate6target', value)
+
+  @firstPressed.SET
+  def _setFirstPressed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::firstPressed'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('firstPressed', value, int)
+    #  writes the data member int QHeaderViewPrivate::firstPressed
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate12firstPressed', value,
+    )
+
+  @pressed.SET
+  def _setPressed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::pressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressed', value, int)
+    #  writes the data member int QHeaderViewPrivate::pressed
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate7pressed', value)
+
+  @hover.SET
+  def _setHover(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::hover'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hover', value, int)
+    #  writes the data member int QHeaderViewPrivate::hover
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate5hover', value)
+
+  @length.SET
+  def _setLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::length'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('length', value, int)
+    #  writes the data member int QHeaderViewPrivate::length
+    self.uglySide.call('ritual_set_18QHeaderViewPrivate6length', value)
+
+  @preventCursorChangeInSetOffset.SET
+  def _setPreventCursorChangeInSetOffset(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHeaderViewPrivate::preventCursorChangeInSetOffset'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('preventCursorChangeInSetOffset', value, bool)
+    #  writes the data member bool
+    #      QHeaderViewPrivate::preventCursorChangeInSetOffset
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate30preventCursorChangeInSetOffset',
+        value,
+    )
+
+  @movableSections.SET
+  def _setMovableSections(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::movableSections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('movableSections', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::movableSections
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate15movableSections', value,
+    )
+
+  @clickableSections.SET
+  def _setClickableSections(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::clickableSections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('clickableSections', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::clickableSections
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate17clickableSections', value,
+    )
+
+  @highlightSelected.SET
+  def _setHighlightSelected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::highlightSelected'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('highlightSelected', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::highlightSelected
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate17highlightSelected', value,
+    )
+
+  @stretchLastSection.SET
+  def _setStretchLastSection(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::stretchLastSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stretchLastSection', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::stretchLastSection
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate18stretchLastSection', value,
+    )
+
+  @cascadingResizing.SET
+  def _setCascadingResizing(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::cascadingResizing'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cascadingResizing', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::cascadingResizing
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate17cascadingResizing', value,
+    )
+
+  @resizeRecursionBlock.SET
+  def _setResizeRecursionBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::resizeRecursionBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('resizeRecursionBlock', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::resizeRecursionBlock
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate20resizeRecursionBlock', value,
+    )
+
+  @allowUserMoveOfSection0.SET
+  def _setAllowUserMoveOfSection0(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHeaderViewPrivate::allowUserMoveOfSection0'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('allowUserMoveOfSection0', value, bool)
+    #  writes the data member bool
+    #      QHeaderViewPrivate::allowUserMoveOfSection0
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate23allowUserMoveOfSection0', value,
+    )
+
+  @customDefaultSectionSize.SET
+  def _setCustomDefaultSectionSize(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHeaderViewPrivate::customDefaultSectionSize'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('customDefaultSectionSize', value, bool)
+    #  writes the data member bool
+    #      QHeaderViewPrivate::customDefaultSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate24customDefaultSectionSize', value,
+    )
+
+  @stretchSections.SET
+  def _setStretchSections(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::stretchSections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stretchSections', value, int)
+    #  writes the data member int QHeaderViewPrivate::stretchSections
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate15stretchSections', value,
+    )
+
+  @contentsSections.SET
+  def _setContentsSections(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::contentsSections'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('contentsSections', value, int)
+    #  writes the data member int QHeaderViewPrivate::contentsSections
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate16contentsSections', value,
+    )
+
+  @defaultSectionSize.SET
+  def _setDefaultSectionSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::defaultSectionSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('defaultSectionSize', value, int)
+    #  writes the data member int QHeaderViewPrivate::defaultSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate18defaultSectionSize', value,
+    )
+
+  @oldDefaultSectionSize.SET
+  def _setOldDefaultSectionSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::oldDefaultSectionSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('oldDefaultSectionSize', value, int)
+    #  writes the data member int QHeaderViewPrivate::oldDefaultSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate21oldDefaultSectionSize', value,
+    )
+
+  @minimumSectionSize.SET
+  def _setMinimumSectionSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::minimumSectionSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('minimumSectionSize', value, int)
+    #  writes the data member int QHeaderViewPrivate::minimumSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate18minimumSectionSize', value,
+    )
+
+  @maximumSectionSize.SET
+  def _setMaximumSectionSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::maximumSectionSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumSectionSize', value, int)
+    #  writes the data member int QHeaderViewPrivate::maximumSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate18maximumSectionSize', value,
+    )
+
+  @lastSectionSize.SET
+  def _setLastSectionSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::lastSectionSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastSectionSize', value, int)
+    #  writes the data member int QHeaderViewPrivate::lastSectionSize
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate15lastSectionSize', value,
+    )
+
+  @lastSectionLogicalIdx.SET
+  def _setLastSectionLogicalIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::lastSectionLogicalIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastSectionLogicalIdx', value, int)
+    #  writes the data member int QHeaderViewPrivate::lastSectionLogicalIdx
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate21lastSectionLogicalIdx', value,
+    )
+
+  @sectionIndicatorOffset.SET
+  def _setSectionIndicatorOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHeaderViewPrivate::sectionIndicatorOffset'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sectionIndicatorOffset', value, int)
+    #  writes the data member int QHeaderViewPrivate::sectionIndicatorOffset
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate22sectionIndicatorOffset', value,
+    )
+
+  @defaultAlignment.SET
+  def _setDefaultAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QHeaderViewPrivate::defaultAlignment'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('defaultAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QHeaderViewPrivate::defaultAlignment
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate16defaultAlignment', value.value,
+    )
+
+  @sectionIndicator.SET
+  def _setSectionIndicator(self, value: QLabel) -> None:
+    """
+    Writes Qt's data member 'QLabel * QHeaderViewPrivate::sectionIndicator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLabel
+    if not isinstance(value, (QLabel, NoneType)):
+      raise TypeException('sectionIndicator', value, QLabel, NoneType)
+    #  writes the data member QLabel * QHeaderViewPrivate::sectionIndicator
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate16sectionIndicator',
+        self._addressOf(value),
+    )
+
+  @globalResizeMode.SET
+  def _setGlobalResizeMode(self, value: QHeaderView.ResizeMode) -> None:
+    """
+    Writes Qt's data member 'QHeaderView::ResizeMode
+    QHeaderViewPrivate::globalResizeMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHeaderView.ResizeMode):
+      raise TypeException('globalResizeMode', value, QHeaderView.ResizeMode)
+    #  writes the data member QHeaderView::ResizeMode
+    #      QHeaderViewPrivate::globalResizeMode
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate16globalResizeMode', value.value,
+    )
+
+  @sectionStartposRecalc.SET
+  def _setSectionStartposRecalc(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHeaderViewPrivate::sectionStartposRecalc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sectionStartposRecalc', value, bool)
+    #  writes the data member bool QHeaderViewPrivate::sectionStartposRecalc
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate21sectionStartposRecalc', value,
+    )
+
+  @resizeContentsPrecision.SET
+  def _setResizeContentsPrecision(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QHeaderViewPrivate::resizeContentsPrecision'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resizeContentsPrecision', value, int)
+    #  writes the data member int QHeaderViewPrivate::resizeContentsPrecision
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate23resizeContentsPrecision', value,
+    )
+
+  @sectionItems.SET
+  def _setSectionItems(self, value: QList[SectionItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QHeaderViewPrivate::SectionItem>
+    QHeaderViewPrivate::sectionItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QHeaderViewPrivate.SectionItem](value)
+    if not isinstance(value, QList[QHeaderViewPrivate.SectionItem]):
+      raise TypeException(
+          'sectionItems', value, QList[QHeaderViewPrivate.SectionItem])
+    #  writes the data member QList<SectionItem>
+    #      QHeaderViewPrivate::sectionItems
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate12sectionItems',
+        self._valueOf(value),
+    )
+
+  @countInNoSectionItemsMode.SET
+  def _setCountInNoSectionItemsMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QHeaderViewPrivate::countInNoSectionItemsMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('countInNoSectionItemsMode', value, int)
+    #  writes the data member qsizetype
+    #      QHeaderViewPrivate::countInNoSectionItemsMode
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate25countInNoSectionItemsMode', value,
+    )
+
+  @layoutChangePersistentSections.SET
+  def _setLayoutChangePersistentSections(
+      self,
+      value: QList[LayoutChangeItem],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QHeaderViewPrivate::LayoutChangeItem>
+    QHeaderViewPrivate::layoutChangePersistentSections'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QHeaderViewPrivate.LayoutChangeItem](value)
+    if not isinstance(value, QList[QHeaderViewPrivate.LayoutChangeItem]):
+      raise TypeException(
+          'layoutChangePersistentSections', value, QList[QHeaderViewPrivate.LayoutChangeItem])
+    #  writes the data member QList<LayoutChangeItem>
+    #      QHeaderViewPrivate::layoutChangePersistentSections
+    self.uglySide.call(
+        'ritual_set_18QHeaderViewPrivate30layoutChangePersistentSections',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setNewLastSection(self, visualIndexForLastSection: int) -> None:

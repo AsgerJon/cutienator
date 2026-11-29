@@ -14,3 +14,22 @@ void ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedD1Ev(
     QV4::Moth::Instr::instr_ThrowOnNullOrUndefined *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_ThrowOnNullOrUndefined::instr_ThrowOnNullOrUndefi
+//      ned()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_ThrowOnNullOrUndefined *ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1Ev() {
+  return new QV4::Moth::Instr::instr_ThrowOnNullOrUndefined();
+}
+
+//  QV4::Moth::Instr::instr_ThrowOnNullOrUndefined::instr_ThrowOnNullOrUndefi
+//      ned(const QV4::Moth::Instr::instr_ThrowOnNullOrUndefined &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_ThrowOnNullOrUndefined *ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1ERKS2_(
+    const QV4::Moth::Instr::instr_ThrowOnNullOrUndefined *other) {
+  return new QV4::Moth::Instr::instr_ThrowOnNullOrUndefined(*other);
+}

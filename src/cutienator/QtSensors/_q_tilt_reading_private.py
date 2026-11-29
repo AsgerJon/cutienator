@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -33,7 +36,9 @@ class QTiltReadingPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QTiltReadingPrivate yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QTiltReadingPrivate that
+  Python can read are attributes, 2 in all: 'yRotation', 'xRotation'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +83,13 @@ class QTiltReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTiltReadingPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  yRotation = Field()
+  xRotation = Field()
 
   #  Virtual Variables
 
@@ -85,9 +97,47 @@ class QTiltReadingPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @yRotation.GET
+  def _getYRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTiltReadingPrivate::yRotation'.
+    """
+    #  reads the data member qreal QTiltReadingPrivate::yRotation
+    return self.uglySide.call('ritual_get_19QTiltReadingPrivate9yRotation')
+
+  @xRotation.GET
+  def _getXRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QTiltReadingPrivate::xRotation'.
+    """
+    #  reads the data member qreal QTiltReadingPrivate::xRotation
+    return self.uglySide.call('ritual_get_19QTiltReadingPrivate9xRotation')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @yRotation.SET
+  def _setYRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTiltReadingPrivate::yRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('yRotation', value, int, float)
+    #  writes the data member qreal QTiltReadingPrivate::yRotation
+    self.uglySide.call('ritual_set_19QTiltReadingPrivate9yRotation', value)
+
+  @xRotation.SET
+  def _setXRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QTiltReadingPrivate::xRotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('xRotation', value, int, float)
+    #  writes the data member qreal QTiltReadingPrivate::xRotation
+    self.uglySide.call('ritual_set_19QTiltReadingPrivate9xRotation', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +146,18 @@ class QTiltReadingPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTiltReadingPrivate:
+    """
+    Gives a new QTiltReadingPrivate made by Qt's copy constructor: a C++
+    QTiltReadingPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTiltReadingPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QTiltReadingPrivate:
+    """As '__copy__': C++ copies a QTiltReadingPrivate whole."""
+    return QTiltReadingPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +176,29 @@ class QTiltReadingPrivate(CuteMixin, metaclass=MetaCute):
     #  QTiltReadingPrivate::QTiltReadingPrivate()
     self._noteCreation(QTiltReadingPrivate, lambda: Rituals.call(
         'ritual_ZN19QTiltReadingPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTiltReadingPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTiltReadingPrivate::QTiltReadingPrivate(const QTiltReadingPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtiltreadingprivate.html#QTiltReadingPrivate
+
+    Parameters
+    ----------
+
+    other : QTiltReadingPrivate
+      Passed on as a value: Qt reads the C++ QTiltReadingPrivate, which stays
+      Python's own.
+    """
+    #  QTiltReadingPrivate::QTiltReadingPrivate(const QTiltReadingPrivate
+    #      &other)
+    self._noteCreation(QTiltReadingPrivate, lambda: Rituals.call(
+        'ritual_ZN19QTiltReadingPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

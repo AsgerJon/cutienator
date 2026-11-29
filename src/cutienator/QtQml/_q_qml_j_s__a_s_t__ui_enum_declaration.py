@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,10 @@ class UiEnumDeclaration(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiEnumDeclaration that has a ritual and
   that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiEnumDeclaration that Python can
+  read are attributes, 6 in all: 'enumToken', 'identifierToken',
+  'lbraceToken', 'rbraceToken', 'name', 'members'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +92,111 @@ class UiEnumDeclaration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiEnumDeclaration, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  enumToken = Field()
+  identifierToken = Field()
+  lbraceToken = Field()
+  rbraceToken = Field()
+  name = Field()
+  members = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @enumToken.GET
+  def _getEnumToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::enumToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumDeclaration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::enumToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiEnumDeclaration9enumToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @identifierToken.GET
+  def _getIdentifierToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::identifierToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumDeclaration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::identifierToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiEnumDeclaration15identifierToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lbraceToken.GET
+  def _getLbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::lbraceToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumDeclaration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::lbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiEnumDeclaration11lbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rbraceToken.GET
+  def _getRbraceToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::rbraceToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumDeclaration. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::rbraceToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiEnumDeclaration11rbraceToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::UiEnumDeclaration::name'.
+    """
+    #  reads the data member QStringView QQmlJS::AST::UiEnumDeclaration::name
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiEnumDeclaration4name',
+    )
+
+  @members.GET
+  def _getMembers(self) -> Optional[QQmlJS.AST.UiEnumMemberList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiEnumMemberList *
+    QQmlJS::AST::UiEnumDeclaration::members'.
+    """
+    #  reads the data member UiEnumMemberList *
+    #      QQmlJS::AST::UiEnumDeclaration::members
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST17UiEnumDeclaration7members',
+    )
+    return QQmlJS.AST.UiEnumMemberList._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +252,102 @@ class UiEnumDeclaration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @enumToken.SET
+  def _setEnumToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::enumToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('enumToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::enumToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiEnumDeclaration9enumToken',
+        self._valueOf(value),
+    )
+
+  @identifierToken.SET
+  def _setIdentifierToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::identifierToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('identifierToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::identifierToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiEnumDeclaration15identifierToken',
+        self._valueOf(value),
+    )
+
+  @lbraceToken.SET
+  def _setLbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::lbraceToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::lbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiEnumDeclaration11lbraceToken',
+        self._valueOf(value),
+    )
+
+  @rbraceToken.SET
+  def _setRbraceToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumDeclaration::rbraceToken'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rbraceToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumDeclaration::rbraceToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiEnumDeclaration11rbraceToken',
+        self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::UiEnumDeclaration::name'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::UiEnumDeclaration::name
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiEnumDeclaration4name', value,
+    )
+
+  @members.SET
+  def _setMembers(self, value: QQmlJS.AST.UiEnumMemberList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiEnumMemberList *
+    QQmlJS::AST::UiEnumDeclaration::members'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiEnumMemberList, NoneType)):
+      raise TypeException(
+          'members', value, QQmlJS.AST.UiEnumMemberList, NoneType)
+    #  writes the data member UiEnumMemberList *
+    #      QQmlJS::AST::UiEnumDeclaration::members
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST17UiEnumDeclaration7members',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

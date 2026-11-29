@@ -1282,3 +1282,210 @@ bool ritual_take_QQuickSelectionRectanglePrivate(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+#include <QtCore/qsize.h>
+
+//  reads the data member QQmlComponent *
+//      QQuickSelectionRectanglePrivate::m_topLeftHandleDelegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_31QQuickSelectionRectanglePrivate23m_topLeftHandleDelegate(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_topLeftHandleDelegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickSelectionRectanglePrivate::m_topLeftHandleDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate23m_topLeftHandleDelegate(
+    QQuickSelectionRectanglePrivate *self,
+    QQmlComponent *value) {
+  self->m_topLeftHandleDelegate = value;
+}
+
+//  reads the data member QQmlComponent *
+//      QQuickSelectionRectanglePrivate::m_bottomRightHandleDelegate
+extern "C" Q_DECL_EXPORT
+QQmlComponent *ritual_get_31QQuickSelectionRectanglePrivate27m_bottomRightHandleDelegate(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_bottomRightHandleDelegate;
+}
+
+//  writes the data member QQmlComponent *
+//      QQuickSelectionRectanglePrivate::m_bottomRightHandleDelegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate27m_bottomRightHandleDelegate(
+    QQuickSelectionRectanglePrivate *self,
+    QQmlComponent *value) {
+  self->m_bottomRightHandleDelegate = value;
+}
+
+//  reads the data member QQuickSelectable *
+//      QQuickSelectionRectanglePrivate::m_selectable
+extern "C" Q_DECL_EXPORT
+QQuickSelectable *ritual_get_31QQuickSelectionRectanglePrivate12m_selectable(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_selectable;
+}
+
+//  writes the data member QQuickSelectable *
+//      QQuickSelectionRectanglePrivate::m_selectable
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate12m_selectable(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickSelectable *value) {
+  self->m_selectable = value;
+}
+
+//  reads the data member QQuickTapHandler *
+//      QQuickSelectionRectanglePrivate::m_tapHandler
+extern "C" Q_DECL_EXPORT
+QQuickTapHandler *ritual_get_31QQuickSelectionRectanglePrivate12m_tapHandler(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_tapHandler;
+}
+
+//  writes the data member QQuickTapHandler *
+//      QQuickSelectionRectanglePrivate::m_tapHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate12m_tapHandler(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickTapHandler *value) {
+  self->m_tapHandler = value;
+}
+
+//  reads the data member QQuickDragHandler *
+//      QQuickSelectionRectanglePrivate::m_dragHandler
+extern "C" Q_DECL_EXPORT
+QQuickDragHandler *ritual_get_31QQuickSelectionRectanglePrivate13m_dragHandler(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_dragHandler;
+}
+
+//  writes the data member QQuickDragHandler *
+//      QQuickSelectionRectanglePrivate::m_dragHandler
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate13m_dragHandler(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickDragHandler *value) {
+  self->m_dragHandler = value;
+}
+
+//  reads the data member QPointF
+//      QQuickSelectionRectanglePrivate::m_scrollToPoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_31QQuickSelectionRectanglePrivate15m_scrollToPoint(
+    QQuickSelectionRectanglePrivate *self) {
+  return &self->m_scrollToPoint;
+}
+
+//  writes the data member QPointF
+//      QQuickSelectionRectanglePrivate::m_scrollToPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate15m_scrollToPoint(
+    QQuickSelectionRectanglePrivate *self,
+    const QPointF *value) {
+  self->m_scrollToPoint = *value;
+}
+
+//  reads the data member QSizeF
+//      QQuickSelectionRectanglePrivate::m_scrollSpeed
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_31QQuickSelectionRectanglePrivate13m_scrollSpeed(
+    QQuickSelectionRectanglePrivate *self) {
+  return &self->m_scrollSpeed;
+}
+
+//  writes the data member QSizeF
+//      QQuickSelectionRectanglePrivate::m_scrollSpeed
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate13m_scrollSpeed(
+    QQuickSelectionRectanglePrivate *self,
+    const QSizeF *value) {
+  self->m_scrollSpeed = *value;
+}
+
+//  reads the data member QQuickSelectionRectangle::SelectionMode
+//      QQuickSelectionRectanglePrivate::m_selectionMode
+extern "C" Q_DECL_EXPORT
+QQuickSelectionRectangle::SelectionMode ritual_get_31QQuickSelectionRectanglePrivate15m_selectionMode(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_selectionMode;
+}
+
+//  writes the data member QQuickSelectionRectangle::SelectionMode
+//      QQuickSelectionRectanglePrivate::m_selectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate15m_selectionMode(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickSelectionRectangle::SelectionMode value) {
+  self->m_selectionMode = value;
+}
+
+//  reads the data member QQuickSelectionRectangle::SelectionMode
+//      QQuickSelectionRectanglePrivate::m_effectiveSelectionMode
+extern "C" Q_DECL_EXPORT
+QQuickSelectionRectangle::SelectionMode ritual_get_31QQuickSelectionRectanglePrivate24m_effectiveSelectionMode(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_effectiveSelectionMode;
+}
+
+//  writes the data member QQuickSelectionRectangle::SelectionMode
+//      QQuickSelectionRectanglePrivate::m_effectiveSelectionMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate24m_effectiveSelectionMode(
+    QQuickSelectionRectanglePrivate *self,
+    QQuickSelectionRectangle::SelectionMode value) {
+  self->m_effectiveSelectionMode = value;
+}
+
+//  reads the data member bool QQuickSelectionRectanglePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickSelectionRectanglePrivate9m_enabled(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQuickSelectionRectanglePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate9m_enabled(
+    QQuickSelectionRectanglePrivate *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QQuickSelectionRectanglePrivate::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickSelectionRectanglePrivate8m_active(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool QQuickSelectionRectanglePrivate::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate8m_active(
+    QQuickSelectionRectanglePrivate *self,
+    bool value) {
+  self->m_active = value;
+}
+
+//  reads the data member bool QQuickSelectionRectanglePrivate::m_dragging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickSelectionRectanglePrivate10m_dragging(
+    QQuickSelectionRectanglePrivate *self) {
+  return self->m_dragging;
+}
+
+//  writes the data member bool QQuickSelectionRectanglePrivate::m_dragging
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSelectionRectanglePrivate10m_dragging(
+    QQuickSelectionRectanglePrivate *self,
+    bool value) {
+  self->m_dragging = value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

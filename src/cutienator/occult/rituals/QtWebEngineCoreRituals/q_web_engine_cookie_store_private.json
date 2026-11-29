@@ -41,6 +41,35 @@
     "ritual_ZN28QWebEngineCookieStorePrivate15onCookieChangedERK14QNetworkCookieb": [
       "nothing", "address", "address", "bool"
     ],
-    "ritual_ZN28QWebEngineCookieStorePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QWebEngineCookieStorePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN28QWebEngineCookieStorePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_28QWebEngineCookieStorePrivate5q_ptr": ["address", "address"],
+    "ritual_set_28QWebEngineCookieStorePrivate5q_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QWebEngineCookieStorePrivate29m_deleteSessionCookiesPending": [
+      "bool", "address"
+    ],
+    "ritual_set_28QWebEngineCookieStorePrivate29m_deleteSessionCookiesPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QWebEngineCookieStorePrivate25m_deleteAllCookiesPending": [
+      "bool", "address"
+    ],
+    "ritual_set_28QWebEngineCookieStorePrivate25m_deleteAllCookiesPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QWebEngineCookieStorePrivate22m_getAllCookiesPending": [
+      "bool", "address"
+    ],
+    "ritual_set_28QWebEngineCookieStorePrivate22m_getAllCookiesPending": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_28QWebEngineCookieStorePrivate8delegate": [
+      "address", "address"
+    ],
+    "ritual_set_28QWebEngineCookieStorePrivate8delegate": [
+      "nothing", "address", "address"
+    ]
   }
 }

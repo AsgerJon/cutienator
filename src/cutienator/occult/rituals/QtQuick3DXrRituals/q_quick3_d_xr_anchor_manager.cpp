@@ -332,3 +332,96 @@ XrResult ritual_ZN23QQuick3DXrAnchorManager19requestSceneCaptureEPK27XrSceneCapt
 #endif  // !defined(Q_OS_VISIONOS)
 
 #endif  // defined(Q_OS_VISIONOS) || OpenXR
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_VISIONOS)
+#include <QtQuick3DXr/6.12.0/QtQuick3DXr/private/qquick3dxrspatialanchor_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member ar_plane_detection_provider_t
+//      QQuick3DXrAnchorManager::m_planeDetectionProvider
+extern "C" Q_DECL_EXPORT
+ar_plane_detection_provider_t ritual_get_23QQuick3DXrAnchorManager24m_planeDetectionProvider(
+    QQuick3DXrAnchorManager *self) {
+  return self->m_planeDetectionProvider;
+}
+
+//  writes the data member ar_plane_detection_provider_t
+//      QQuick3DXrAnchorManager::m_planeDetectionProvider
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrAnchorManager24m_planeDetectionProvider(
+    QQuick3DXrAnchorManager *self,
+    ar_plane_detection_provider_t value) {
+  self->m_planeDetectionProvider = value;
+}
+
+//  reads the data member QList<QQuick3DXrSpatialAnchor *>
+//      QQuick3DXrAnchorManager::m_anchors
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DXrSpatialAnchor *> *ritual_get_23QQuick3DXrAnchorManager9m_anchors(
+    QQuick3DXrAnchorManager *self) {
+  return &self->m_anchors;
+}
+
+//  writes the data member QList<QQuick3DXrSpatialAnchor *>
+//      QQuick3DXrAnchorManager::m_anchors
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrAnchorManager9m_anchors(
+    QQuick3DXrAnchorManager *self,
+    const QList<QQuick3DXrSpatialAnchor *> *value) {
+  self->m_anchors = *value;
+}
+
+//  reads the data member AnchorType
+//      QQuick3DXrAnchorManager::m_requestedAnchorType
+extern "C" Q_DECL_EXPORT
+QQuick3DXrAnchorManager::AnchorType ritual_get_23QQuick3DXrAnchorManager21m_requestedAnchorType(
+    QQuick3DXrAnchorManager *self) {
+  return self->m_requestedAnchorType;
+}
+
+//  writes the data member AnchorType
+//      QQuick3DXrAnchorManager::m_requestedAnchorType
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrAnchorManager21m_requestedAnchorType(
+    QQuick3DXrAnchorManager *self,
+    QQuick3DXrAnchorManager::AnchorType value) {
+  self->m_requestedAnchorType = value;
+}
+
+//  reads the data member bool QQuick3DXrAnchorManager::m_isInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DXrAnchorManager15m_isInitialized(
+    QQuick3DXrAnchorManager *self) {
+  return self->m_isInitialized;
+}
+
+//  writes the data member bool QQuick3DXrAnchorManager::m_isInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrAnchorManager15m_isInitialized(
+    QQuick3DXrAnchorManager *self,
+    bool value) {
+  self->m_isInitialized = value;
+}
+
+//  reads the data member bool
+//      QQuick3DXrAnchorManager::m_isPlaneDetectionSupported
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported(
+    QQuick3DXrAnchorManager *self) {
+  return self->m_isPlaneDetectionSupported;
+}
+
+//  writes the data member bool
+//      QQuick3DXrAnchorManager::m_isPlaneDetectionSupported
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQuick3DXrAnchorManager27m_isPlaneDetectionSupported(
+    QQuick3DXrAnchorManager *self,
+    bool value) {
+  self->m_isPlaneDetectionSupported = value;
+}
+
+#endif  // defined(Q_OS_VISIONOS)

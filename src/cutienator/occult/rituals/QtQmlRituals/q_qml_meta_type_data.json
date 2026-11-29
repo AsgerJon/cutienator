@@ -48,6 +48,24 @@
     ],
     "ritual_ZN16QQmlMetaTypeData23clearCompositeMetaTypesEv": [
       "nothing", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData5types": ["address", "address"],
+    "ritual_set_16QQmlMetaTypeData5types": ["nothing", "address", "address"],
+    "ritual_get_16QQmlMetaTypeData8idToType": ["address", "address"],
+    "ritual_set_16QQmlMetaTypeData8idToType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData19metaTypeToValueType": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlMetaTypeData19metaTypeToValueType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQmlMetaTypeData26m_typeRegistrationFailures": [
+      "address", "address"
+    ],
+    "ritual_set_16QQmlMetaTypeData26m_typeRegistrationFailures": [
+      "nothing", "address", "address"
     ]
   }
 }

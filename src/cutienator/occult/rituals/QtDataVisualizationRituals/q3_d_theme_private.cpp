@@ -281,3 +281,398 @@ bool ritual_take_Q3DThemePrivate(
     void *call) {
   return static_cast<CuteQ3DThemePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qfont.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member Q3DTheme::Theme Q3DThemePrivate::m_themeId
+extern "C" Q_DECL_EXPORT
+Q3DTheme::Theme ritual_get_15Q3DThemePrivate9m_themeId(
+    Q3DThemePrivate *self) {
+  return self->m_themeId;
+}
+
+//  writes the data member Q3DTheme::Theme Q3DThemePrivate::m_themeId
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate9m_themeId(
+    Q3DThemePrivate *self,
+    Q3DTheme::Theme value) {
+  self->m_themeId = value;
+}
+
+//  reads the data member Q3DThemeDirtyBitField Q3DThemePrivate::m_dirtyBits
+extern "C" Q_DECL_EXPORT
+Q3DThemeDirtyBitField *ritual_get_15Q3DThemePrivate11m_dirtyBits(
+    Q3DThemePrivate *self) {
+  return &self->m_dirtyBits;
+}
+
+//  writes the data member Q3DThemeDirtyBitField Q3DThemePrivate::m_dirtyBits
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate11m_dirtyBits(
+    Q3DThemePrivate *self,
+    const Q3DThemeDirtyBitField *value) {
+  self->m_dirtyBits = *value;
+}
+
+//  reads the data member QList<QColor> Q3DThemePrivate::m_baseColors
+extern "C" Q_DECL_EXPORT
+QList<QColor> *ritual_get_15Q3DThemePrivate12m_baseColors(
+    Q3DThemePrivate *self) {
+  return &self->m_baseColors;
+}
+
+//  writes the data member QList<QColor> Q3DThemePrivate::m_baseColors
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate12m_baseColors(
+    Q3DThemePrivate *self,
+    const QList<QColor> *value) {
+  self->m_baseColors = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_backgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate17m_backgroundColor(
+    Q3DThemePrivate *self) {
+  return &self->m_backgroundColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_backgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate17m_backgroundColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_backgroundColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_windowColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate13m_windowColor(Q3DThemePrivate *self) {
+  return &self->m_windowColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_windowColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate13m_windowColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_windowColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_textColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate11m_textColor(Q3DThemePrivate *self) {
+  return &self->m_textColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_textColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate11m_textColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_textColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_textBackgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate21m_textBackgroundColor(
+    Q3DThemePrivate *self) {
+  return &self->m_textBackgroundColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_textBackgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate21m_textBackgroundColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_textBackgroundColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_gridLineColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate15m_gridLineColor(
+    Q3DThemePrivate *self) {
+  return &self->m_gridLineColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_gridLineColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate15m_gridLineColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_gridLineColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_singleHighlightColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate22m_singleHighlightColor(
+    Q3DThemePrivate *self) {
+  return &self->m_singleHighlightColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_singleHighlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate22m_singleHighlightColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_singleHighlightColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_multiHighlightColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate21m_multiHighlightColor(
+    Q3DThemePrivate *self) {
+  return &self->m_multiHighlightColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_multiHighlightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate21m_multiHighlightColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_multiHighlightColor = *value;
+}
+
+//  reads the data member QColor Q3DThemePrivate::m_lightColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_15Q3DThemePrivate12m_lightColor(Q3DThemePrivate *self) {
+  return &self->m_lightColor;
+}
+
+//  writes the data member QColor Q3DThemePrivate::m_lightColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate12m_lightColor(
+    Q3DThemePrivate *self,
+    const QColor *value) {
+  self->m_lightColor = *value;
+}
+
+//  reads the data member QList<QLinearGradient>
+//      Q3DThemePrivate::m_baseGradients
+extern "C" Q_DECL_EXPORT
+QList<QLinearGradient> *ritual_get_15Q3DThemePrivate15m_baseGradients(
+    Q3DThemePrivate *self) {
+  return &self->m_baseGradients;
+}
+
+//  writes the data member QList<QLinearGradient>
+//      Q3DThemePrivate::m_baseGradients
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate15m_baseGradients(
+    Q3DThemePrivate *self,
+    const QList<QLinearGradient> *value) {
+  self->m_baseGradients = *value;
+}
+
+//  reads the data member QLinearGradient
+//      Q3DThemePrivate::m_singleHighlightGradient
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_get_15Q3DThemePrivate25m_singleHighlightGradient(
+    Q3DThemePrivate *self) {
+  return &self->m_singleHighlightGradient;
+}
+
+//  writes the data member QLinearGradient
+//      Q3DThemePrivate::m_singleHighlightGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate25m_singleHighlightGradient(
+    Q3DThemePrivate *self,
+    const QLinearGradient *value) {
+  self->m_singleHighlightGradient = *value;
+}
+
+//  reads the data member QLinearGradient
+//      Q3DThemePrivate::m_multiHighlightGradient
+extern "C" Q_DECL_EXPORT
+QLinearGradient *ritual_get_15Q3DThemePrivate24m_multiHighlightGradient(
+    Q3DThemePrivate *self) {
+  return &self->m_multiHighlightGradient;
+}
+
+//  writes the data member QLinearGradient
+//      Q3DThemePrivate::m_multiHighlightGradient
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate24m_multiHighlightGradient(
+    Q3DThemePrivate *self,
+    const QLinearGradient *value) {
+  self->m_multiHighlightGradient = *value;
+}
+
+//  reads the data member float Q3DThemePrivate::m_lightStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_15Q3DThemePrivate15m_lightStrength(Q3DThemePrivate *self) {
+  return self->m_lightStrength;
+}
+
+//  writes the data member float Q3DThemePrivate::m_lightStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate15m_lightStrength(
+    Q3DThemePrivate *self,
+    float value) {
+  self->m_lightStrength = value;
+}
+
+//  reads the data member float Q3DThemePrivate::m_ambientLightStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_15Q3DThemePrivate22m_ambientLightStrength(
+    Q3DThemePrivate *self) {
+  return self->m_ambientLightStrength;
+}
+
+//  writes the data member float Q3DThemePrivate::m_ambientLightStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate22m_ambientLightStrength(
+    Q3DThemePrivate *self,
+    float value) {
+  self->m_ambientLightStrength = value;
+}
+
+//  reads the data member float Q3DThemePrivate::m_highlightLightStrength
+extern "C" Q_DECL_EXPORT
+float ritual_get_15Q3DThemePrivate24m_highlightLightStrength(
+    Q3DThemePrivate *self) {
+  return self->m_highlightLightStrength;
+}
+
+//  writes the data member float Q3DThemePrivate::m_highlightLightStrength
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate24m_highlightLightStrength(
+    Q3DThemePrivate *self,
+    float value) {
+  self->m_highlightLightStrength = value;
+}
+
+//  reads the data member bool Q3DThemePrivate::m_labelBorders
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DThemePrivate14m_labelBorders(Q3DThemePrivate *self) {
+  return self->m_labelBorders;
+}
+
+//  writes the data member bool Q3DThemePrivate::m_labelBorders
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate14m_labelBorders(
+    Q3DThemePrivate *self,
+    bool value) {
+  self->m_labelBorders = value;
+}
+
+//  reads the data member Q3DTheme::ColorStyle Q3DThemePrivate::m_colorStyle
+extern "C" Q_DECL_EXPORT
+Q3DTheme::ColorStyle ritual_get_15Q3DThemePrivate12m_colorStyle(
+    Q3DThemePrivate *self) {
+  return self->m_colorStyle;
+}
+
+//  writes the data member Q3DTheme::ColorStyle Q3DThemePrivate::m_colorStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate12m_colorStyle(
+    Q3DThemePrivate *self,
+    Q3DTheme::ColorStyle value) {
+  self->m_colorStyle = value;
+}
+
+//  reads the data member QFont Q3DThemePrivate::m_font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_15Q3DThemePrivate6m_font(Q3DThemePrivate *self) {
+  return &self->m_font;
+}
+
+//  writes the data member QFont Q3DThemePrivate::m_font
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate6m_font(
+    Q3DThemePrivate *self,
+    const QFont *value) {
+  self->m_font = *value;
+}
+
+//  reads the data member bool Q3DThemePrivate::m_backgoundEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DThemePrivate18m_backgoundEnabled(
+    Q3DThemePrivate *self) {
+  return self->m_backgoundEnabled;
+}
+
+//  writes the data member bool Q3DThemePrivate::m_backgoundEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate18m_backgoundEnabled(
+    Q3DThemePrivate *self,
+    bool value) {
+  self->m_backgoundEnabled = value;
+}
+
+//  reads the data member bool Q3DThemePrivate::m_gridEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DThemePrivate13m_gridEnabled(Q3DThemePrivate *self) {
+  return self->m_gridEnabled;
+}
+
+//  writes the data member bool Q3DThemePrivate::m_gridEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate13m_gridEnabled(
+    Q3DThemePrivate *self,
+    bool value) {
+  self->m_gridEnabled = value;
+}
+
+//  reads the data member bool Q3DThemePrivate::m_labelBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DThemePrivate17m_labelBackground(Q3DThemePrivate *self) {
+  return self->m_labelBackground;
+}
+
+//  writes the data member bool Q3DThemePrivate::m_labelBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate17m_labelBackground(
+    Q3DThemePrivate *self,
+    bool value) {
+  self->m_labelBackground = value;
+}
+
+//  reads the data member bool Q3DThemePrivate::m_isDefaultTheme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DThemePrivate16m_isDefaultTheme(Q3DThemePrivate *self) {
+  return self->m_isDefaultTheme;
+}
+
+//  writes the data member bool Q3DThemePrivate::m_isDefaultTheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate16m_isDefaultTheme(
+    Q3DThemePrivate *self,
+    bool value) {
+  self->m_isDefaultTheme = value;
+}
+
+//  reads the data member bool Q3DThemePrivate::m_forcePredefinedType
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15Q3DThemePrivate21m_forcePredefinedType(
+    Q3DThemePrivate *self) {
+  return self->m_forcePredefinedType;
+}
+
+//  writes the data member bool Q3DThemePrivate::m_forcePredefinedType
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate21m_forcePredefinedType(
+    Q3DThemePrivate *self,
+    bool value) {
+  self->m_forcePredefinedType = value;
+}
+
+//  reads the data member Q3DTheme * Q3DThemePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+Q3DTheme *ritual_get_15Q3DThemePrivate5q_ptr(Q3DThemePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member Q3DTheme * Q3DThemePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_15Q3DThemePrivate5q_ptr(
+    Q3DThemePrivate *self,
+    Q3DTheme *value) {
+  self->q_ptr = value;
+}

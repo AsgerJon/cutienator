@@ -142,6 +142,18 @@ class QDnsTextRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsTextRecord:
+    """
+    Gives a new QDnsTextRecord made by Qt's copy constructor: a C++
+    QDnsTextRecord of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QDnsTextRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsTextRecord:
+    """As '__copy__': C++ copies a QDnsTextRecord whole."""
+    return QDnsTextRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

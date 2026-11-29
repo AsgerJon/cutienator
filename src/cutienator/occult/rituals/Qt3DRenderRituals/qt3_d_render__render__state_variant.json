@@ -32,6 +32,14 @@
     ],
     "ritual_ZN10Qt3DRender6Render12StateVariant9fromValueINS0_9LineWidthEEES1_RKT_": [
       "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render12StateVariantC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender6Render12StateVariantC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render12StateVariant4type": ["int", "address"],
+    "ritual_set_10Qt3DRender6Render12StateVariant4type": [
+      "nothing", "address", "int"
     ]
   }
 }

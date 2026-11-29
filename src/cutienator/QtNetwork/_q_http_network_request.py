@@ -975,6 +975,18 @@ class QHttpNetworkRequest(QHttpNetworkHeader):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QHttpNetworkRequest:
+    """
+    Gives a new QHttpNetworkRequest made by Qt's copy constructor: a C++
+    QHttpNetworkRequest of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QHttpNetworkRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpNetworkRequest:
+    """As '__copy__': C++ copies a QHttpNetworkRequest whole."""
+    return QHttpNetworkRequest(self)
+
   @overload(THIS)
   def __eq__(self, other: QHttpNetworkRequest) -> bool:
     """

@@ -15,8 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..QtCore import QList
 from . import AbstractItemModelHandler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -28,6 +31,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QModelIndex = WAIT['QModelIndex']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ScatterItemModelHandler(AbstractItemModelHandler):
@@ -43,9 +50,16 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   -----------
 
   Every function of Qt's ScatterItemModelHandler that has a ritual and that
-  Python can call so far, 4 names in all: 'metaObject', 'handleRowsInserted',
-  'handleRowsRemoved', 'resolveModel'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  Python can call so far, 5 names in all: 'metaObject', 'handleDataChanged',
+  'handleRowsInserted', 'handleRowsRemoved', 'resolveModel'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back. The data members of Qt's ScatterItemModelHandler that Python can read
+  are attributes, 17 in all: 'm_proxy', 'm_xPosRole', 'm_yPosRole',
+  'm_zPosRole', 'm_rotationRole', 'm_xPosPattern', 'm_yPosPattern',
+  'm_zPosPattern', 'm_rotationPattern', 'm_xPosReplace', 'm_yPosReplace',
+  'm_zPosReplace', 'm_rotationReplace', 'm_haveXPosPattern',
+  'm_haveYPosPattern', 'm_haveZPosPattern', 'm_haveRotationPattern'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,9 +70,9 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'ScatterItemModelHandler::~ScatterItemModelHandler()': the
     destructor: Python never removes a C++ ScatterItemModelHandler.
-  - Qt's 'void ScatterItemModelHandler::handleDataChanged(const QModelIndex
-    &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)':
-    names 'QList<int>', which has no cute class yet.
+  - Qt's 'reads the data member QScatterDataArray *
+    ScatterItemModelHandler::m_proxyArray': gives 'QList<QScatterDataItem>',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -110,12 +124,236 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScatterItemModelHandler, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_proxy = Field()
+  m_xPosRole = Field()
+  m_yPosRole = Field()
+  m_zPosRole = Field()
+  m_rotationRole = Field()
+  m_xPosPattern = Field()
+  m_yPosPattern = Field()
+  m_zPosPattern = Field()
+  m_rotationPattern = Field()
+  m_xPosReplace = Field()
+  m_yPosReplace = Field()
+  m_zPosReplace = Field()
+  m_rotationReplace = Field()
+  m_haveXPosPattern = Field()
+  m_haveYPosPattern = Field()
+  m_haveZPosPattern = Field()
+  m_haveRotationPattern = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.GET
+  def _getM_proxy(self) -> Optional[QItemModelScatterDataProxy]:
+    """
+    Reads Qt's data member 'QItemModelScatterDataProxy *
+    ScatterItemModelHandler::m_proxy'.
+    """
+    #  reads the data member QItemModelScatterDataProxy *
+    #      ScatterItemModelHandler::m_proxy
+    address = self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler7m_proxy',
+    )
+    from . import QItemModelScatterDataProxy
+    return QItemModelScatterDataProxy._cuteAt(address)
+
+  @m_xPosRole.GET
+  def _getM_xPosRole(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterItemModelHandler::m_xPosRole'.
+    """
+    #  reads the data member int ScatterItemModelHandler::m_xPosRole
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler10m_xPosRole',
+    )
+
+  @m_yPosRole.GET
+  def _getM_yPosRole(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterItemModelHandler::m_yPosRole'.
+    """
+    #  reads the data member int ScatterItemModelHandler::m_yPosRole
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler10m_yPosRole',
+    )
+
+  @m_zPosRole.GET
+  def _getM_zPosRole(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterItemModelHandler::m_zPosRole'.
+    """
+    #  reads the data member int ScatterItemModelHandler::m_zPosRole
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler10m_zPosRole',
+    )
+
+  @m_rotationRole.GET
+  def _getM_rotationRole(self) -> int:
+    """
+    Reads Qt's data member 'int ScatterItemModelHandler::m_rotationRole'.
+    """
+    #  reads the data member int ScatterItemModelHandler::m_rotationRole
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler14m_rotationRole',
+    )
+
+  @m_xPosPattern.GET
+  def _getM_xPosPattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_xPosPattern' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ScatterItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      ScatterItemModelHandler::m_xPosPattern
+    address = self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler13m_xPosPattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_yPosPattern.GET
+  def _getM_yPosPattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_yPosPattern' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ScatterItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      ScatterItemModelHandler::m_yPosPattern
+    address = self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler13m_yPosPattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_zPosPattern.GET
+  def _getM_zPosPattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_zPosPattern' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    ScatterItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      ScatterItemModelHandler::m_zPosPattern
+    address = self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler13m_zPosPattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_rotationPattern.GET
+  def _getM_rotationPattern(self) -> QRegularExpression:
+    """
+    Reads Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_rotationPattern' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    ScatterItemModelHandler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRegularExpression
+    #      ScatterItemModelHandler::m_rotationPattern
+    address = self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler17m_rotationPattern',
+    )
+    from ..QtCore import QRegularExpression
+    return QRegularExpression._cuteInside(address, self)
+
+  @m_xPosReplace.GET
+  def _getM_xPosReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString ScatterItemModelHandler::m_xPosReplace'.
+    """
+    #  reads the data member QString ScatterItemModelHandler::m_xPosReplace
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler13m_xPosReplace',
+    )
+
+  @m_yPosReplace.GET
+  def _getM_yPosReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString ScatterItemModelHandler::m_yPosReplace'.
+    """
+    #  reads the data member QString ScatterItemModelHandler::m_yPosReplace
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler13m_yPosReplace',
+    )
+
+  @m_zPosReplace.GET
+  def _getM_zPosReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString ScatterItemModelHandler::m_zPosReplace'.
+    """
+    #  reads the data member QString ScatterItemModelHandler::m_zPosReplace
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler13m_zPosReplace',
+    )
+
+  @m_rotationReplace.GET
+  def _getM_rotationReplace(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    ScatterItemModelHandler::m_rotationReplace'.
+    """
+    #  reads the data member QString
+    #      ScatterItemModelHandler::m_rotationReplace
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler17m_rotationReplace',
+    )
+
+  @m_haveXPosPattern.GET
+  def _getM_haveXPosPattern(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterItemModelHandler::m_haveXPosPattern'.
+    """
+    #  reads the data member bool ScatterItemModelHandler::m_haveXPosPattern
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler17m_haveXPosPattern',
+    )
+
+  @m_haveYPosPattern.GET
+  def _getM_haveYPosPattern(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterItemModelHandler::m_haveYPosPattern'.
+    """
+    #  reads the data member bool ScatterItemModelHandler::m_haveYPosPattern
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler17m_haveYPosPattern',
+    )
+
+  @m_haveZPosPattern.GET
+  def _getM_haveZPosPattern(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScatterItemModelHandler::m_haveZPosPattern'.
+    """
+    #  reads the data member bool ScatterItemModelHandler::m_haveZPosPattern
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler17m_haveZPosPattern',
+    )
+
+  @m_haveRotationPattern.GET
+  def _getM_haveRotationPattern(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    ScatterItemModelHandler::m_haveRotationPattern'.
+    """
+    #  reads the data member bool
+    #      ScatterItemModelHandler::m_haveRotationPattern
+    return self.uglySide.call(
+        'ritual_get_23ScatterItemModelHandler21m_haveRotationPattern',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -142,6 +380,255 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.SET
+  def _setM_proxy(self, value: QItemModelScatterDataProxy) -> None:
+    """
+    Writes Qt's data member 'QItemModelScatterDataProxy *
+    ScatterItemModelHandler::m_proxy'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QItemModelScatterDataProxy
+    if not isinstance(value, (QItemModelScatterDataProxy, NoneType)):
+      raise TypeException(
+          'm_proxy', value, QItemModelScatterDataProxy, NoneType)
+    #  writes the data member QItemModelScatterDataProxy *
+    #      ScatterItemModelHandler::m_proxy
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler7m_proxy',
+        self._addressOf(value),
+    )
+
+  @m_xPosRole.SET
+  def _setM_xPosRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterItemModelHandler::m_xPosRole'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_xPosRole', value, int)
+    #  writes the data member int ScatterItemModelHandler::m_xPosRole
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler10m_xPosRole', value,
+    )
+
+  @m_yPosRole.SET
+  def _setM_yPosRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterItemModelHandler::m_yPosRole'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_yPosRole', value, int)
+    #  writes the data member int ScatterItemModelHandler::m_yPosRole
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler10m_yPosRole', value,
+    )
+
+  @m_zPosRole.SET
+  def _setM_zPosRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterItemModelHandler::m_zPosRole'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_zPosRole', value, int)
+    #  writes the data member int ScatterItemModelHandler::m_zPosRole
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler10m_zPosRole', value,
+    )
+
+  @m_rotationRole.SET
+  def _setM_rotationRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int ScatterItemModelHandler::m_rotationRole'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_rotationRole', value, int)
+    #  writes the data member int ScatterItemModelHandler::m_rotationRole
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler14m_rotationRole', value,
+    )
+
+  @m_xPosPattern.SET
+  def _setM_xPosPattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_xPosPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_xPosPattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      ScatterItemModelHandler::m_xPosPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler13m_xPosPattern',
+        self._valueOf(value),
+    )
+
+  @m_yPosPattern.SET
+  def _setM_yPosPattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_yPosPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_yPosPattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      ScatterItemModelHandler::m_yPosPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler13m_yPosPattern',
+        self._valueOf(value),
+    )
+
+  @m_zPosPattern.SET
+  def _setM_zPosPattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_zPosPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_zPosPattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      ScatterItemModelHandler::m_zPosPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler13m_zPosPattern',
+        self._valueOf(value),
+    )
+
+  @m_rotationPattern.SET
+  def _setM_rotationPattern(self, value: QRegularExpression) -> None:
+    """
+    Writes Qt's data member 'QRegularExpression
+    ScatterItemModelHandler::m_rotationPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRegularExpression
+    if not isinstance(value, QRegularExpression):
+      raise TypeException('m_rotationPattern', value, QRegularExpression)
+    #  writes the data member QRegularExpression
+    #      ScatterItemModelHandler::m_rotationPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler17m_rotationPattern',
+        self._valueOf(value),
+    )
+
+  @m_xPosReplace.SET
+  def _setM_xPosReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ScatterItemModelHandler::m_xPosReplace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_xPosReplace', value, str)
+    #  writes the data member QString ScatterItemModelHandler::m_xPosReplace
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler13m_xPosReplace', value,
+    )
+
+  @m_yPosReplace.SET
+  def _setM_yPosReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ScatterItemModelHandler::m_yPosReplace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_yPosReplace', value, str)
+    #  writes the data member QString ScatterItemModelHandler::m_yPosReplace
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler13m_yPosReplace', value,
+    )
+
+  @m_zPosReplace.SET
+  def _setM_zPosReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString ScatterItemModelHandler::m_zPosReplace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_zPosReplace', value, str)
+    #  writes the data member QString ScatterItemModelHandler::m_zPosReplace
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler13m_zPosReplace', value,
+    )
+
+  @m_rotationReplace.SET
+  def _setM_rotationReplace(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    ScatterItemModelHandler::m_rotationReplace'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_rotationReplace', value, str)
+    #  writes the data member QString
+    #      ScatterItemModelHandler::m_rotationReplace
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler17m_rotationReplace', value,
+    )
+
+  @m_haveXPosPattern.SET
+  def _setM_haveXPosPattern(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ScatterItemModelHandler::m_haveXPosPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveXPosPattern', value, bool)
+    #  writes the data member bool ScatterItemModelHandler::m_haveXPosPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler17m_haveXPosPattern', value,
+    )
+
+  @m_haveYPosPattern.SET
+  def _setM_haveYPosPattern(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ScatterItemModelHandler::m_haveYPosPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveYPosPattern', value, bool)
+    #  writes the data member bool ScatterItemModelHandler::m_haveYPosPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler17m_haveYPosPattern', value,
+    )
+
+  @m_haveZPosPattern.SET
+  def _setM_haveZPosPattern(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ScatterItemModelHandler::m_haveZPosPattern'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveZPosPattern', value, bool)
+    #  writes the data member bool ScatterItemModelHandler::m_haveZPosPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler17m_haveZPosPattern', value,
+    )
+
+  @m_haveRotationPattern.SET
+  def _setM_haveRotationPattern(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    ScatterItemModelHandler::m_haveRotationPattern'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_haveRotationPattern', value, bool)
+    #  writes the data member bool
+    #      ScatterItemModelHandler::m_haveRotationPattern
+    self.uglySide.call(
+        'ritual_set_23ScatterItemModelHandler21m_haveRotationPattern', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -191,6 +678,46 @@ class ScatterItemModelHandler(AbstractItemModelHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(QModelIndex, QModelIndex, QList[int])
+  def handleDataChanged(
+      self,
+      topLeft: QModelIndex,
+      bottomRight: QModelIndex,
+      roles: QList[int],
+  ) -> None:
+    """
+    Calls Qt's 'void ScatterItemModelHandler::handleDataChanged(const
+    QModelIndex &topLeft, const QModelIndex &bottomRight, const QList<int>
+    &roles)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/scatteritemmodelhandler.html#handleDataChanged
+
+    Parameters
+    ----------
+
+    topLeft : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    bottomRight : QModelIndex
+      Passed on as a value: Qt reads the C++ QModelIndex, which stays
+      Python's own.
+
+    roles : QList[int]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void ScatterItemModelHandler::handleDataChanged(const QModelIndex
+    #      &topLeft, const QModelIndex &bottomRight, const QList<int> &roles)
+    self.uglySide.call(
+        'ritual_ZN23ScatterItemModelHandler17handleDataChangedERK11QModelIn'
+        'dexS2_RK5QListIiE',
+        self._valueOf(topLeft), self._valueOf(bottomRight),
+        self._valueOf(roles),
+    )
 
   @overload(QModelIndex, int, int)
   def handleRowsInserted(

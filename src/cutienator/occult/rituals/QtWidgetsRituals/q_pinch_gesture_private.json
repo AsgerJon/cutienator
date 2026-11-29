@@ -7,6 +7,66 @@
   "sigils": {
     "ritual_ZN20QPinchGesturePrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK20QPinchGesturePrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN20QPinchGesturePrivateC1Ev": ["address"]
+    "ritual_ZN20QPinchGesturePrivateC1Ev": ["address"],
+    "ritual_get_20QPinchGesturePrivate16totalChangeFlags": ["int", "address"],
+    "ritual_set_20QPinchGesturePrivate16totalChangeFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QPinchGesturePrivate11changeFlags": ["int", "address"],
+    "ritual_set_20QPinchGesturePrivate11changeFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QPinchGesturePrivate16startCenterPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QPinchGesturePrivate16startCenterPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPinchGesturePrivate15lastCenterPoint": [
+      "address", "address"
+    ],
+    "ritual_set_20QPinchGesturePrivate15lastCenterPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPinchGesturePrivate11centerPoint": ["address", "address"],
+    "ritual_set_20QPinchGesturePrivate11centerPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QPinchGesturePrivate16totalScaleFactor": [
+      "double", "address"
+    ],
+    "ritual_set_20QPinchGesturePrivate16totalScaleFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QPinchGesturePrivate15lastScaleFactor": [
+      "double", "address"
+    ],
+    "ritual_set_20QPinchGesturePrivate15lastScaleFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QPinchGesturePrivate11scaleFactor": ["double", "address"],
+    "ritual_set_20QPinchGesturePrivate11scaleFactor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QPinchGesturePrivate18totalRotationAngle": [
+      "double", "address"
+    ],
+    "ritual_set_20QPinchGesturePrivate18totalRotationAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QPinchGesturePrivate17lastRotationAngle": [
+      "double", "address"
+    ],
+    "ritual_set_20QPinchGesturePrivate17lastRotationAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QPinchGesturePrivate13rotationAngle": ["double", "address"],
+    "ritual_set_20QPinchGesturePrivate13rotationAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QPinchGesturePrivate13isNewSequence": ["bool", "address"],
+    "ritual_set_20QPinchGesturePrivate13isNewSequence": [
+      "nothing", "address", "bool"
+    ]
   }
 }

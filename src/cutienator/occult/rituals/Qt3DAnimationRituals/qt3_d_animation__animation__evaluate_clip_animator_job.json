@@ -19,6 +19,12 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation23EvaluateClipAnimatorJob3runEv": [
       "nothing", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation23EvaluateClipAnimatorJob9m_handler": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation23EvaluateClipAnimatorJob9m_handler": [
+      "nothing", "address", "address"
     ]
   }
 }

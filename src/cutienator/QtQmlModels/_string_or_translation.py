@@ -14,9 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtQml import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -48,9 +52,10 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's StringOrTranslation that has a ritual and that
   Python can call so far, 7 names in all: 'isSet', 'isTranslation',
-  'setString', 'setTranslation', 'toString', 'asString', 'clear'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'setString', 'setTranslation', 'toString', 'asString', 'clear'. It can be
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  StringOrTranslation that Python can read are attributes, 1 in all:
+  'stringSize'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,6 +63,9 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   - Qt's 'StringOrTranslation::~StringOrTranslation()': the destructor:
     Python removes its C++ StringOrTranslation by it, and has no other use
     for it.
+  - Qt's 'reads the data member QTypedArrayData<char16_t> *
+    StringOrTranslation::arrayData': gives 'QTypedArrayData<char16_t>', which
+    has no cute class yet.
 
   What to expect
   --------------
@@ -95,12 +103,26 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's StringOrTranslation, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  stringSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @stringSize.GET
+  def _getStringSize(self) -> int:
+    """
+    Reads Qt's data member 'uint StringOrTranslation::stringSize'.
+    """
+    #  reads the data member uint StringOrTranslation::stringSize
+    return self.uglySide.call('ritual_get_19StringOrTranslation10stringSize')
 
   def isSet(self) -> bool:
     """
@@ -171,6 +193,17 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @stringSize.SET
+  def _setStringSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint StringOrTranslation::stringSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stringSize', value, int)
+    #  writes the data member uint StringOrTranslation::stringSize
+    self.uglySide.call('ritual_set_19StringOrTranslation10stringSize', value)
+
   @overload(str)
   def setString(self, s: str) -> None:
     """
@@ -225,9 +258,59 @@ class StringOrTranslation(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StringOrTranslation:
+    """
+    Gives a new StringOrTranslation made by Qt's copy constructor: a C++
+    StringOrTranslation of its own, which Python owns, holding what this one
+    holds.
+    """
+    return StringOrTranslation(self)
+
+  def __deepcopy__(self, memo: dict) -> StringOrTranslation:
+    """As '__copy__': C++ copies a StringOrTranslation whole."""
+    return StringOrTranslation(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'StringOrTranslation::StringOrTranslation()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/stringortranslation.html#StringOrTranslation
+    """
+    #  StringOrTranslation::StringOrTranslation()
+    self._noteCreation(StringOrTranslation, lambda: Rituals.call(
+        'ritual_ZN19StringOrTranslationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StringOrTranslation) -> None:
+    """
+    Notes what was given, for Qt's
+    'StringOrTranslation::StringOrTranslation(const StringOrTranslation
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/stringortranslation.html#StringOrTranslation
+
+    Parameters
+    ----------
+
+    other : StringOrTranslation
+      Passed on as a value: Qt reads the C++ StringOrTranslation, which stays
+      Python's own.
+    """
+    #  StringOrTranslation::StringOrTranslation(const StringOrTranslation
+    #      &other)
+    self._noteCreation(StringOrTranslation, lambda: Rituals.call(
+        'ritual_ZN19StringOrTranslationC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

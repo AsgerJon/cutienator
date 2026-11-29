@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class VariantAssociationObjectData(CuteMixin, metaclass=MetaCute):
@@ -32,9 +36,8 @@ class VariantAssociationObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::VariantAssociationObjectData yet. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  No function of Qt's QV4::Heap::VariantAssociationObjectData yet. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,9 +105,63 @@ class VariantAssociationObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> VariantAssociationObjectData:
+    """
+    Gives a new QV4::Heap::VariantAssociationObjectData made by Qt's copy
+    constructor: a C++ QV4::Heap::VariantAssociationObjectData of its own,
+    which Python owns, holding what this one holds.
+    """
+    return VariantAssociationObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> VariantAssociationObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::VariantAssociationObjectData whole."""
+    return VariantAssociationObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::VariantAssociationObjectData::VariantAssociationObjectData(
+    )', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-variantassociationobjectdata.html
+    """
+    #  QV4::Heap::VariantAssociationObjectData::
+    #      VariantAssociationObjectData()
+    self._noteCreation(VariantAssociationObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap28VariantAssociationObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: VariantAssociationObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::VariantAssociationObjectData::VariantAssociationObjectData(
+    const QV4::Heap::VariantAssociationObjectData &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-variantassociationobjectdata.html
+
+    Parameters
+    ----------
+
+    other : VariantAssociationObjectData
+      Passed on as a value: Qt reads the C++
+      QV4::Heap::VariantAssociationObjectData, which stays Python's own.
+    """
+    #  QV4::Heap::VariantAssociationObjectData::
+    #      VariantAssociationObjectData(const
+    #      QV4::Heap::VariantAssociationObjectData &other)
+    self._noteCreation(VariantAssociationObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap28VariantAssociationObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::VariantAssociationObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

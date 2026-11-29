@@ -94,3 +94,18 @@ const QQuickFileDialogImplAttached *ritual_ZNK35QQuickFileDialogImplAttachedPriv
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  QQuickFileDialogImplAttachedPrivate::QQuickFileDialogImplAttachedPrivate(
+//      )
+extern "C" Q_DECL_EXPORT
+QQuickFileDialogImplAttachedPrivate *ritual_ZN35QQuickFileDialogImplAttachedPrivateC1Ev() {
+  return new QQuickFileDialogImplAttachedPrivate();
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

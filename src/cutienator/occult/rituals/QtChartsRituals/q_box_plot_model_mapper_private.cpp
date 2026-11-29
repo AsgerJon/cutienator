@@ -244,3 +244,193 @@ const QBoxPlotModelMapper *ritual_ZNK26QBoxPlotModelMapperPrivate6q_funcEv(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  reads the data member QBoxPlotSeries *
+//      QBoxPlotModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+QBoxPlotSeries *ritual_get_26QBoxPlotModelMapperPrivate8m_series(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_series;
+}
+
+//  writes the data member QBoxPlotSeries *
+//      QBoxPlotModelMapperPrivate::m_series
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate8m_series(
+    QBoxPlotModelMapperPrivate *self,
+    QBoxPlotSeries *value) {
+  self->m_series = value;
+}
+
+//  reads the data member QList<QBoxSet *>
+//      QBoxPlotModelMapperPrivate::m_boxSets
+extern "C" Q_DECL_EXPORT
+QList<QBoxSet *> *ritual_get_26QBoxPlotModelMapperPrivate9m_boxSets(
+    QBoxPlotModelMapperPrivate *self) {
+  return &self->m_boxSets;
+}
+
+//  writes the data member QList<QBoxSet *>
+//      QBoxPlotModelMapperPrivate::m_boxSets
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate9m_boxSets(
+    QBoxPlotModelMapperPrivate *self,
+    const QList<QBoxSet *> *value) {
+  self->m_boxSets = *value;
+}
+
+//  reads the data member QAbstractItemModel *
+//      QBoxPlotModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+QAbstractItemModel *ritual_get_26QBoxPlotModelMapperPrivate7m_model(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_model;
+}
+
+//  writes the data member QAbstractItemModel *
+//      QBoxPlotModelMapperPrivate::m_model
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate7m_model(
+    QBoxPlotModelMapperPrivate *self,
+    QAbstractItemModel *value) {
+  self->m_model = value;
+}
+
+//  reads the data member int QBoxPlotModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QBoxPlotModelMapperPrivate7m_first(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_first;
+}
+
+//  writes the data member int QBoxPlotModelMapperPrivate::m_first
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate7m_first(
+    QBoxPlotModelMapperPrivate *self,
+    int value) {
+  self->m_first = value;
+}
+
+//  reads the data member int QBoxPlotModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QBoxPlotModelMapperPrivate7m_count(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_count;
+}
+
+//  writes the data member int QBoxPlotModelMapperPrivate::m_count
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate7m_count(
+    QBoxPlotModelMapperPrivate *self,
+    int value) {
+  self->m_count = value;
+}
+
+//  reads the data member Qt::Orientation
+//      QBoxPlotModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_26QBoxPlotModelMapperPrivate13m_orientation(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QBoxPlotModelMapperPrivate::m_orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate13m_orientation(
+    QBoxPlotModelMapperPrivate *self,
+    Qt::Orientation value) {
+  self->m_orientation = value;
+}
+
+//  reads the data member int
+//      QBoxPlotModelMapperPrivate::m_firstBoxSetSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QBoxPlotModelMapperPrivate20m_firstBoxSetSection(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_firstBoxSetSection;
+}
+
+//  writes the data member int
+//      QBoxPlotModelMapperPrivate::m_firstBoxSetSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate20m_firstBoxSetSection(
+    QBoxPlotModelMapperPrivate *self,
+    int value) {
+  self->m_firstBoxSetSection = value;
+}
+
+//  reads the data member int QBoxPlotModelMapperPrivate::m_lastBoxSetSection
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QBoxPlotModelMapperPrivate19m_lastBoxSetSection(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_lastBoxSetSection;
+}
+
+//  writes the data member int
+//      QBoxPlotModelMapperPrivate::m_lastBoxSetSection
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate19m_lastBoxSetSection(
+    QBoxPlotModelMapperPrivate *self,
+    int value) {
+  self->m_lastBoxSetSection = value;
+}
+
+//  reads the data member bool
+//      QBoxPlotModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QBoxPlotModelMapperPrivate20m_seriesSignalsBlock(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_seriesSignalsBlock;
+}
+
+//  writes the data member bool
+//      QBoxPlotModelMapperPrivate::m_seriesSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate20m_seriesSignalsBlock(
+    QBoxPlotModelMapperPrivate *self,
+    bool value) {
+  self->m_seriesSignalsBlock = value;
+}
+
+//  reads the data member bool
+//      QBoxPlotModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QBoxPlotModelMapperPrivate19m_modelSignalsBlock(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->m_modelSignalsBlock;
+}
+
+//  writes the data member bool
+//      QBoxPlotModelMapperPrivate::m_modelSignalsBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate19m_modelSignalsBlock(
+    QBoxPlotModelMapperPrivate *self,
+    bool value) {
+  self->m_modelSignalsBlock = value;
+}
+
+//  reads the data member QBoxPlotModelMapper *
+//      QBoxPlotModelMapperPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QBoxPlotModelMapper *ritual_get_26QBoxPlotModelMapperPrivate5q_ptr(
+    QBoxPlotModelMapperPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QBoxPlotModelMapper *
+//      QBoxPlotModelMapperPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QBoxPlotModelMapperPrivate5q_ptr(
+    QBoxPlotModelMapperPrivate *self,
+    QBoxPlotModelMapper *value) {
+  self->q_ptr = value;
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

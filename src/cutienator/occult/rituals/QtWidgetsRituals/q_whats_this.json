@@ -12,6 +12,7 @@
     ],
     "ritual_ZN10QWhatsThis8hideTextEv": ["nothing"],
     "ritual_ZN10QWhatsThis12createActionEP7QObject": ["address", "address"],
-    "ritual_ZN10QWhatsThisD1Ev": ["nothing", "address"]
+    "ritual_ZN10QWhatsThisD1Ev": ["nothing", "address"],
+    "ritual_ZN10QWhatsThisC1ERKS_": ["address", "address"]
   }
 }

@@ -17,6 +17,15 @@
     ],
     "ritual_own_ZN22QQuickFlickablePrivate8Velocity8setValueEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_ZN22QQuickFlickablePrivate8VelocityC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QQuickFlickablePrivate8Velocity6parent": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickFlickablePrivate8Velocity6parent": [
+      "nothing", "address", "address"
     ]
   }
 }

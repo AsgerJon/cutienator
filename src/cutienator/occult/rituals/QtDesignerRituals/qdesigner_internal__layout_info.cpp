@@ -133,3 +133,21 @@ void ritual_ZN18qdesigner_internal10LayoutInfoD1Ev(
     qdesigner_internal::LayoutInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  qdesigner_internal::LayoutInfo::LayoutInfo()
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutInfo *ritual_ZN18qdesigner_internal10LayoutInfoC1Ev() {
+  return new qdesigner_internal::LayoutInfo();
+}
+
+//  qdesigner_internal::LayoutInfo::LayoutInfo(const
+//      qdesigner_internal::LayoutInfo &other)
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::LayoutInfo *ritual_ZN18qdesigner_internal10LayoutInfoC1ERKS0_(
+    const qdesigner_internal::LayoutInfo *other) {
+  return new qdesigner_internal::LayoutInfo(*other);
+}

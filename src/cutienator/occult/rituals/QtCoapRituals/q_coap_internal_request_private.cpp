@@ -46,3 +46,186 @@ const QCoapInternalRequest *ritual_ZNK27QCoapInternalRequestPrivate6q_funcEv(
     const QCoapInternalRequestPrivate *self) {
   return self->q_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QUrl QCoapInternalRequestPrivate::targetUri
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_27QCoapInternalRequestPrivate9targetUri(
+    QCoapInternalRequestPrivate *self) {
+  return &self->targetUri;
+}
+
+//  writes the data member QUrl QCoapInternalRequestPrivate::targetUri
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate9targetUri(
+    QCoapInternalRequestPrivate *self,
+    const QUrl *value) {
+  self->targetUri = *value;
+}
+
+//  reads the data member QtCoap::Method QCoapInternalRequestPrivate::method
+extern "C" Q_DECL_EXPORT
+QtCoap::Method ritual_get_27QCoapInternalRequestPrivate6method(
+    QCoapInternalRequestPrivate *self) {
+  return self->method;
+}
+
+//  writes the data member QtCoap::Method QCoapInternalRequestPrivate::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate6method(
+    QCoapInternalRequestPrivate *self,
+    QtCoap::Method value) {
+  self->method = value;
+}
+
+//  reads the data member QCoapConnection *
+//      QCoapInternalRequestPrivate::connection
+extern "C" Q_DECL_EXPORT
+QCoapConnection *ritual_get_27QCoapInternalRequestPrivate10connection(
+    QCoapInternalRequestPrivate *self) {
+  return self->connection;
+}
+
+//  writes the data member QCoapConnection *
+//      QCoapInternalRequestPrivate::connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate10connection(
+    QCoapInternalRequestPrivate *self,
+    QCoapConnection *value) {
+  self->connection = value;
+}
+
+//  reads the data member QByteArray QCoapInternalRequestPrivate::fullPayload
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_27QCoapInternalRequestPrivate11fullPayload(
+    QCoapInternalRequestPrivate *self) {
+  return &self->fullPayload;
+}
+
+//  writes the data member QByteArray
+//      QCoapInternalRequestPrivate::fullPayload
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate11fullPayload(
+    QCoapInternalRequestPrivate *self,
+    const QByteArray *value) {
+  self->fullPayload = *value;
+}
+
+//  reads the data member uint QCoapInternalRequestPrivate::timeout
+extern "C" Q_DECL_EXPORT
+uint ritual_get_27QCoapInternalRequestPrivate7timeout(
+    QCoapInternalRequestPrivate *self) {
+  return self->timeout;
+}
+
+//  writes the data member uint QCoapInternalRequestPrivate::timeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate7timeout(
+    QCoapInternalRequestPrivate *self,
+    uint value) {
+  self->timeout = value;
+}
+
+//  reads the data member uint
+//      QCoapInternalRequestPrivate::retransmissionCounter
+extern "C" Q_DECL_EXPORT
+uint ritual_get_27QCoapInternalRequestPrivate21retransmissionCounter(
+    QCoapInternalRequestPrivate *self) {
+  return self->retransmissionCounter;
+}
+
+//  writes the data member uint
+//      QCoapInternalRequestPrivate::retransmissionCounter
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate21retransmissionCounter(
+    QCoapInternalRequestPrivate *self,
+    uint value) {
+  self->retransmissionCounter = value;
+}
+
+//  reads the data member QTimer * QCoapInternalRequestPrivate::timeoutTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_27QCoapInternalRequestPrivate12timeoutTimer(
+    QCoapInternalRequestPrivate *self) {
+  return self->timeoutTimer;
+}
+
+//  writes the data member QTimer * QCoapInternalRequestPrivate::timeoutTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate12timeoutTimer(
+    QCoapInternalRequestPrivate *self,
+    QTimer *value) {
+  self->timeoutTimer = value;
+}
+
+//  reads the data member QTimer *
+//      QCoapInternalRequestPrivate::maxTransmitWaitTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_27QCoapInternalRequestPrivate20maxTransmitWaitTimer(
+    QCoapInternalRequestPrivate *self) {
+  return self->maxTransmitWaitTimer;
+}
+
+//  writes the data member QTimer *
+//      QCoapInternalRequestPrivate::maxTransmitWaitTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate20maxTransmitWaitTimer(
+    QCoapInternalRequestPrivate *self,
+    QTimer *value) {
+  self->maxTransmitWaitTimer = value;
+}
+
+//  reads the data member QTimer *
+//      QCoapInternalRequestPrivate::multicastExpireTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_27QCoapInternalRequestPrivate20multicastExpireTimer(
+    QCoapInternalRequestPrivate *self) {
+  return self->multicastExpireTimer;
+}
+
+//  writes the data member QTimer *
+//      QCoapInternalRequestPrivate::multicastExpireTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate20multicastExpireTimer(
+    QCoapInternalRequestPrivate *self,
+    QTimer *value) {
+  self->multicastExpireTimer = value;
+}
+
+//  reads the data member bool QCoapInternalRequestPrivate::observeCancelled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QCoapInternalRequestPrivate16observeCancelled(
+    QCoapInternalRequestPrivate *self) {
+  return self->observeCancelled;
+}
+
+//  writes the data member bool QCoapInternalRequestPrivate::observeCancelled
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate16observeCancelled(
+    QCoapInternalRequestPrivate *self,
+    bool value) {
+  self->observeCancelled = value;
+}
+
+//  reads the data member bool
+//      QCoapInternalRequestPrivate::transmissionInProgress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QCoapInternalRequestPrivate22transmissionInProgress(
+    QCoapInternalRequestPrivate *self) {
+  return self->transmissionInProgress;
+}
+
+//  writes the data member bool
+//      QCoapInternalRequestPrivate::transmissionInProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalRequestPrivate22transmissionInProgress(
+    QCoapInternalRequestPrivate *self,
+    bool value) {
+  self->transmissionInProgress = value;
+}

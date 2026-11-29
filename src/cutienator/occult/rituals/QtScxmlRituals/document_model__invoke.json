@@ -18,6 +18,49 @@
     "ritual_own_ZN13DocumentModel6Invoke8asInvokeEv": ["address", "address"],
     "ritual_own_ZN13DocumentModel6Invoke6acceptEPNS_11NodeVisitorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_13DocumentModel6Invoke4type": ["text", "address"],
+    "ritual_set_13DocumentModel6Invoke4type": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel6Invoke8typeexpr": ["text", "address"],
+    "ritual_set_13DocumentModel6Invoke8typeexpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel6Invoke3src": ["text", "address"],
+    "ritual_set_13DocumentModel6Invoke3src": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel6Invoke7srcexpr": ["text", "address"],
+    "ritual_set_13DocumentModel6Invoke7srcexpr": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel6Invoke2id": ["text", "address"],
+    "ritual_set_13DocumentModel6Invoke2id": ["nothing", "address", "text"],
+    "ritual_get_13DocumentModel6Invoke10idLocation": ["text", "address"],
+    "ritual_set_13DocumentModel6Invoke10idLocation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13DocumentModel6Invoke8namelist": ["address", "address"],
+    "ritual_set_13DocumentModel6Invoke8namelist": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel6Invoke11autoforward": ["bool", "address"],
+    "ritual_set_13DocumentModel6Invoke11autoforward": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13DocumentModel6Invoke6params": ["address", "address"],
+    "ritual_set_13DocumentModel6Invoke6params": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13DocumentModel6Invoke8finalize": ["address", "address"],
+    "ritual_set_13DocumentModel6Invoke8finalize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_DocumentModel__Invoke_ptr": ["address"],
+    "ritual_list_add_DocumentModel__Invoke_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_DocumentModel__Invoke_ptr": ["long long", "address"],
+    "ritual_list_at_DocumentModel__Invoke_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_DocumentModel__Invoke_ptr": ["nothing", "address"]
   }
 }

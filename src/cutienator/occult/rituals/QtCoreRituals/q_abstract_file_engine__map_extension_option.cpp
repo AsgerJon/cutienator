@@ -19,3 +19,58 @@ QAbstractFileEngine::MapExtensionOption *ritual_ZN19QAbstractFileEngine18MapExte
       sz,
       QFlags<QFileDevice::MemoryMapFlag>::fromInt(f));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qint64
+//      QAbstractFileEngine::MapExtensionOption::offset
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QAbstractFileEngine18MapExtensionOption6offset(
+    QAbstractFileEngine::MapExtensionOption *self) {
+  return self->offset;
+}
+
+//  writes the data member qint64
+//      QAbstractFileEngine::MapExtensionOption::offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAbstractFileEngine18MapExtensionOption6offset(
+    QAbstractFileEngine::MapExtensionOption *self,
+    qint64 value) {
+  self->offset = value;
+}
+
+//  reads the data member qint64
+//      QAbstractFileEngine::MapExtensionOption::size
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_19QAbstractFileEngine18MapExtensionOption4size(
+    QAbstractFileEngine::MapExtensionOption *self) {
+  return self->size;
+}
+
+//  writes the data member qint64
+//      QAbstractFileEngine::MapExtensionOption::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAbstractFileEngine18MapExtensionOption4size(
+    QAbstractFileEngine::MapExtensionOption *self,
+    qint64 value) {
+  self->size = value;
+}
+
+//  reads the data member QFile::MemoryMapFlags
+//      QAbstractFileEngine::MapExtensionOption::flags
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QAbstractFileEngine18MapExtensionOption5flags(
+    QAbstractFileEngine::MapExtensionOption *self) {
+  return static_cast<int>(self->flags.toInt());
+}
+
+//  writes the data member QFile::MemoryMapFlags
+//      QAbstractFileEngine::MapExtensionOption::flags
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QAbstractFileEngine18MapExtensionOption5flags(
+    QAbstractFileEngine::MapExtensionOption *self,
+    int value) {
+  self->flags = QFlags<QFileDevice::MemoryMapFlag>::fromInt(value);
+}

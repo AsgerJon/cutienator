@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,10 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   Python can call so far, 13 names in all: 'q_func', 'childIndex',
   'setChild', 'rowCount', 'columnCount', 'childDeleted', 'setModel',
   'setParentAndModel', 'changeFlags', 'setItemData', 'itemData',
-  'insertRows', 'insertColumns'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'insertRows', 'insertColumns'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QStandardItemPrivate that Python can
+  read are attributes, 8 in all: 'model', 'parent', 'values', 'children',
+  'rows', 'columns', 'q_ptr', 'lastKnownIndex'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,7 +76,7 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 20 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 21 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -113,12 +118,112 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStandardItemPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
+  parent = Field()
+  values = Field()
+  children = Field()
+  rows = Field()
+  columns = Field()
+  q_ptr = Field()
+  lastKnownIndex = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.GET
+  def _getModel(self) -> Optional[QStandardItemModel]:
+    """
+    Reads Qt's data member 'QStandardItemModel *
+    QStandardItemPrivate::model'.
+    """
+    #  reads the data member QStandardItemModel * QStandardItemPrivate::model
+    address = self.uglySide.call('ritual_get_20QStandardItemPrivate5model')
+    from . import QStandardItemModel
+    return QStandardItemModel._cuteAt(address)
+
+  @parent.GET
+  def _getParent(self) -> Optional[QStandardItem]:
+    """
+    Reads Qt's data member 'QStandardItem * QStandardItemPrivate::parent'.
+    """
+    #  reads the data member QStandardItem * QStandardItemPrivate::parent
+    address = self.uglySide.call('ritual_get_20QStandardItemPrivate6parent')
+    from . import QStandardItem
+    return QStandardItem._cuteAt(address)
+
+  @values.GET
+  def _getValues(self) -> QList[QStandardItemData]:
+    """
+    Reads Qt's data member 'QList<QStandardItemData>
+    QStandardItemPrivate::values' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QStandardItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStandardItemData>
+    #      QStandardItemPrivate::values
+    address = self.uglySide.call('ritual_get_20QStandardItemPrivate6values')
+    from . import QStandardItemData
+    return QList[QStandardItemData]._cuteInside(address, self)
+
+  @children.GET
+  def _getChildren(self) -> QList[QStandardItem]:
+    """
+    Reads Qt's data member 'QList<QStandardItem *>
+    QStandardItemPrivate::children' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QStandardItemPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStandardItem *>
+    #      QStandardItemPrivate::children
+    address = self.uglySide.call(
+        'ritual_get_20QStandardItemPrivate8children',
+    )
+    from . import QStandardItem
+    return QList[QStandardItem]._cuteInside(address, self)
+
+  @rows.GET
+  def _getRows(self) -> int:
+    """
+    Reads Qt's data member 'int QStandardItemPrivate::rows'.
+    """
+    #  reads the data member int QStandardItemPrivate::rows
+    return self.uglySide.call('ritual_get_20QStandardItemPrivate4rows')
+
+  @columns.GET
+  def _getColumns(self) -> int:
+    """
+    Reads Qt's data member 'int QStandardItemPrivate::columns'.
+    """
+    #  reads the data member int QStandardItemPrivate::columns
+    return self.uglySide.call('ritual_get_20QStandardItemPrivate7columns')
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QStandardItem]:
+    """
+    Reads Qt's data member 'QStandardItem * QStandardItemPrivate::q_ptr'.
+    """
+    #  reads the data member QStandardItem * QStandardItemPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_20QStandardItemPrivate5q_ptr')
+    from . import QStandardItem
+    return QStandardItem._cuteAt(address)
+
+  @lastKnownIndex.GET
+  def _getLastKnownIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QStandardItemPrivate::lastKnownIndex'.
+    """
+    #  reads the data member int QStandardItemPrivate::lastKnownIndex
+    return self.uglySide.call(
+        'ritual_get_20QStandardItemPrivate14lastKnownIndex',
+    )
 
   @overload(int, int)
   def childIndex(self, row: int, column: int) -> int:
@@ -209,6 +314,121 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QStandardItemModel) -> None:
+    """
+    Writes Qt's data member 'QStandardItemModel *
+    QStandardItemPrivate::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QStandardItemModel
+    if not isinstance(value, (QStandardItemModel, NoneType)):
+      raise TypeException('model', value, QStandardItemModel, NoneType)
+    #  writes the data member QStandardItemModel *
+    #      QStandardItemPrivate::model
+    self.uglySide.call(
+        'ritual_set_20QStandardItemPrivate5model', self._addressOf(value),
+    )
+
+  @parent.SET
+  def _setParent(self, value: QStandardItem) -> None:
+    """
+    Writes Qt's data member 'QStandardItem * QStandardItemPrivate::parent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStandardItem
+    if not isinstance(value, (QStandardItem, NoneType)):
+      raise TypeException('parent', value, QStandardItem, NoneType)
+    #  writes the data member QStandardItem * QStandardItemPrivate::parent
+    self.uglySide.call(
+        'ritual_set_20QStandardItemPrivate6parent', self._addressOf(value),
+    )
+
+  @values.SET
+  def _setValues(self, value: QList[QStandardItemData]) -> None:
+    """
+    Writes Qt's data member 'QList<QStandardItemData>
+    QStandardItemPrivate::values'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QStandardItemData
+    if isinstance(value, (list, tuple)):
+      value = QList[QStandardItemData](value)
+    if not isinstance(value, QList[QStandardItemData]):
+      raise TypeException('values', value, QList[QStandardItemData])
+    #  writes the data member QList<QStandardItemData>
+    #      QStandardItemPrivate::values
+    self.uglySide.call(
+        'ritual_set_20QStandardItemPrivate6values', self._valueOf(value),
+    )
+
+  @children.SET
+  def _setChildren(self, value: QList[QStandardItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QStandardItem *>
+    QStandardItemPrivate::children'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QStandardItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QStandardItem](value)
+    if not isinstance(value, QList[QStandardItem]):
+      raise TypeException('children', value, QList[QStandardItem])
+    #  writes the data member QList<QStandardItem *>
+    #      QStandardItemPrivate::children
+    self.uglySide.call(
+        'ritual_set_20QStandardItemPrivate8children', self._valueOf(value),
+    )
+
+  @rows.SET
+  def _setRows(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStandardItemPrivate::rows'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rows', value, int)
+    #  writes the data member int QStandardItemPrivate::rows
+    self.uglySide.call('ritual_set_20QStandardItemPrivate4rows', value)
+
+  @columns.SET
+  def _setColumns(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStandardItemPrivate::columns'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('columns', value, int)
+    #  writes the data member int QStandardItemPrivate::columns
+    self.uglySide.call('ritual_set_20QStandardItemPrivate7columns', value)
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QStandardItem) -> None:
+    """
+    Writes Qt's data member 'QStandardItem * QStandardItemPrivate::q_ptr'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStandardItem
+    if not isinstance(value, (QStandardItem, NoneType)):
+      raise TypeException('q_ptr', value, QStandardItem, NoneType)
+    #  writes the data member QStandardItem * QStandardItemPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_20QStandardItemPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @lastKnownIndex.SET
+  def _setLastKnownIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStandardItemPrivate::lastKnownIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastKnownIndex', value, int)
+    #  writes the data member int QStandardItemPrivate::lastKnownIndex
+    self.uglySide.call(
+        'ritual_set_20QStandardItemPrivate14lastKnownIndex', value,
+    )
 
   @overload(int, int, QStandardItem)
   @overload(int, int, NoneType)
@@ -339,6 +559,18 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QStandardItemPrivate:
+    """
+    Gives a new QStandardItemPrivate made by Qt's copy constructor: a C++
+    QStandardItemPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStandardItemPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QStandardItemPrivate:
+    """As '__copy__': C++ copies a QStandardItemPrivate whole."""
+    return QStandardItemPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,6 +588,29 @@ class QStandardItemPrivate(CuteMixin, metaclass=MetaCute):
     #  QStandardItemPrivate::QStandardItemPrivate()
     self._noteCreation(QStandardItemPrivate, lambda: Rituals.call(
         'ritual_ZN20QStandardItemPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QStandardItemPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QStandardItemPrivate::QStandardItemPrivate(const QStandardItemPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qstandarditemprivate.html#QStandardItemPrivate
+
+    Parameters
+    ----------
+
+    other : QStandardItemPrivate
+      Passed on as a value: Qt reads the C++ QStandardItemPrivate, which
+      stays Python's own.
+    """
+    #  QStandardItemPrivate::QStandardItemPrivate(const QStandardItemPrivate
+    #      &other)
+    self._noteCreation(QStandardItemPrivate, lambda: Rituals.call(
+        'ritual_ZN20QStandardItemPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -77,6 +77,12 @@
     ],
     "ritual_take_QStatusNotifierItemAdaptor": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_26QStatusNotifierItemAdaptor10m_trayIcon": [
+      "address", "address"
+    ],
+    "ritual_set_26QStatusNotifierItemAdaptor10m_trayIcon": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -60,7 +63,12 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   'completeTransition', 'setNextTransition', 'transitionWillChangePosition',
   'finishedTransition', 'resetNextTransitionPos',
   'clearCurrentScheduledTransition', 'stopTransition'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QQuickItemViewTransitionableItem that Python can read are attributes, 11 in
+  all: 'm_selfDeletable', 'nextTransitionTo', 'lastMovedTo',
+  'nextTransitionFrom', 'item', 'nextTransitionType', 'isTransitionTarget',
+  'nextTransitionToSet', 'nextTransitionFromSet', 'lastMovedToSet',
+  'prepared'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +77,9 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
     'QQuickItemViewTransitionableItem::~QQuickItemViewTransitionableItem()':
     the destructor: Python removes its C++ QQuickItemViewTransitionableItem
     by it, and has no other use for it.
+  - Qt's 'reads the data member QQuickItemViewTransitionJob *
+    QQuickItemViewTransitionableItem::transition': gives
+    'QQuickItemViewTransitionJob', which has no cute class yet.
 
   What to expect
   --------------
@@ -114,12 +125,183 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickItemViewTransitionableItem, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_selfDeletable = Field()
+  nextTransitionTo = Field()
+  lastMovedTo = Field()
+  nextTransitionFrom = Field()
+  item = Field()
+  nextTransitionType = Field()
+  isTransitionTarget = Field()
+  nextTransitionToSet = Field()
+  nextTransitionFromSet = Field()
+  lastMovedToSet = Field()
+  prepared = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_selfDeletable.GET
+  def _getM_selfDeletable(self) -> SelfDeletable:
+    """
+    Reads Qt's data member 'SelfDeletable
+    QQuickItemViewTransitionableItem::m_selfDeletable' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitionableItem. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member SelfDeletable
+    #      QQuickItemViewTransitionableItem::m_selfDeletable
+    address = self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem15m_selfDeletable',
+    )
+    from ..QtQml import SelfDeletable
+    return SelfDeletable._cuteInside(address, self)
+
+  @nextTransitionTo.GET
+  def _getNextTransitionTo(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickItemViewTransitionableItem::nextTransitionTo' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitionableItem. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPointF
+    #      QQuickItemViewTransitionableItem::nextTransitionTo
+    address = self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem16nextTransitionTo',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @lastMovedTo.GET
+  def _getLastMovedTo(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickItemViewTransitionableItem::lastMovedTo' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuickItemViewTransitionableItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF
+    #      QQuickItemViewTransitionableItem::lastMovedTo
+    address = self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem11lastMovedTo',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @nextTransitionFrom.GET
+  def _getNextTransitionFrom(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF
+    QQuickItemViewTransitionableItem::nextTransitionFrom' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickItemViewTransitionableItem. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPointF
+    #      QQuickItemViewTransitionableItem::nextTransitionFrom
+    address = self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem18nextTransitionFrom',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @item.GET
+  def _getItem(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem *
+    QQuickItemViewTransitionableItem::item'.
+    """
+    #  reads the data member QQuickItem *
+    #      QQuickItemViewTransitionableItem::item
+    address = self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem4item',
+    )
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @nextTransitionType.GET
+  def _getNextTransitionType(
+      self,
+  ) -> QQuickItemViewTransitioner.TransitionType:
+    """
+    Reads Qt's data member 'QQuickItemViewTransitioner::TransitionType
+    QQuickItemViewTransitionableItem::nextTransitionType'.
+    """
+    #  reads the data member QQuickItemViewTransitioner::TransitionType
+    #      QQuickItemViewTransitionableItem::nextTransitionType
+    return QQuickItemViewTransitioner.TransitionType(self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem18nextTransitionType',
+    ))
+
+  @isTransitionTarget.GET
+  def _getIsTransitionTarget(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewTransitionableItem::isTransitionTarget'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewTransitionableItem::isTransitionTarget
+    return self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem18isTransitionTarget',
+    )
+
+  @nextTransitionToSet.GET
+  def _getNextTransitionToSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewTransitionableItem::nextTransitionToSet'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewTransitionableItem::nextTransitionToSet
+    return self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem19nextTransitionToSet',
+    )
+
+  @nextTransitionFromSet.GET
+  def _getNextTransitionFromSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewTransitionableItem::nextTransitionFromSet'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewTransitionableItem::nextTransitionFromSet
+    return self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem21nextTransitionFromS'
+        'et',
+    )
+
+  @lastMovedToSet.GET
+  def _getLastMovedToSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickItemViewTransitionableItem::lastMovedToSet'.
+    """
+    #  reads the data member bool
+    #      QQuickItemViewTransitionableItem::lastMovedToSet
+    return self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem14lastMovedToSet',
+    )
+
+  @prepared.GET
+  def _getPrepared(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickItemViewTransitionableItem::prepared'.
+    """
+    #  reads the data member bool QQuickItemViewTransitionableItem::prepared
+    return self.uglySide.call(
+        'ritual_get_32QQuickItemViewTransitionableItem8prepared',
+    )
 
   def itemX(self) -> float:
     """
@@ -205,6 +387,190 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_selfDeletable.SET
+  def _setM_selfDeletable(self, value: SelfDeletable) -> None:
+    """
+    Writes Qt's data member 'SelfDeletable
+    QQuickItemViewTransitionableItem::m_selfDeletable'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import SelfDeletable
+    if not isinstance(value, SelfDeletable):
+      raise TypeException('m_selfDeletable', value, SelfDeletable)
+    #  writes the data member SelfDeletable
+    #      QQuickItemViewTransitionableItem::m_selfDeletable
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem15m_selfDeletable',
+        self._valueOf(value),
+    )
+
+  @nextTransitionTo.SET
+  def _setNextTransitionTo(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickItemViewTransitionableItem::nextTransitionTo'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('nextTransitionTo', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickItemViewTransitionableItem::nextTransitionTo
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem16nextTransitionTo',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @lastMovedTo.SET
+  def _setLastMovedTo(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickItemViewTransitionableItem::lastMovedTo'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('lastMovedTo', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickItemViewTransitionableItem::lastMovedTo
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem11lastMovedTo',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @nextTransitionFrom.SET
+  def _setNextTransitionFrom(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF
+    QQuickItemViewTransitionableItem::nextTransitionFrom'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('nextTransitionFrom', value, QPointF)
+    #  writes the data member QPointF
+    #      QQuickItemViewTransitionableItem::nextTransitionFrom
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem18nextTransitionFrom',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @item.SET
+  def _setItem(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem *
+    QQuickItemViewTransitionableItem::item'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('item', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem *
+    #      QQuickItemViewTransitionableItem::item
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem4item',
+        self._addressOf(value),
+    )
+
+  @nextTransitionType.SET
+  def _setNextTransitionType(
+      self,
+      value: QQuickItemViewTransitioner.TransitionType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQuickItemViewTransitioner::TransitionType
+    QQuickItemViewTransitionableItem::nextTransitionType'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickItemViewTransitioner.TransitionType):
+      raise TypeException(
+          'nextTransitionType', value, QQuickItemViewTransitioner.TransitionType)
+    #  writes the data member QQuickItemViewTransitioner::TransitionType
+    #      QQuickItemViewTransitionableItem::nextTransitionType
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem18nextTransitionType',
+        value.value,
+    )
+
+  @isTransitionTarget.SET
+  def _setIsTransitionTarget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewTransitionableItem::isTransitionTarget'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isTransitionTarget', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewTransitionableItem::isTransitionTarget
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem18isTransitionTarget',
+        value,
+    )
+
+  @nextTransitionToSet.SET
+  def _setNextTransitionToSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewTransitionableItem::nextTransitionToSet'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('nextTransitionToSet', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewTransitionableItem::nextTransitionToSet
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem19nextTransitionToSet',
+        value,
+    )
+
+  @nextTransitionFromSet.SET
+  def _setNextTransitionFromSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewTransitionableItem::nextTransitionFromSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('nextTransitionFromSet', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewTransitionableItem::nextTransitionFromSet
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem21nextTransitionFromS'
+        'et',
+        value,
+    )
+
+  @lastMovedToSet.SET
+  def _setLastMovedToSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewTransitionableItem::lastMovedToSet'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lastMovedToSet', value, bool)
+    #  writes the data member bool
+    #      QQuickItemViewTransitionableItem::lastMovedToSet
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem14lastMovedToSet',
+        value,
+    )
+
+  @prepared.SET
+  def _setPrepared(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickItemViewTransitionableItem::prepared'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('prepared', value, bool)
+    #  writes the data member bool QQuickItemViewTransitionableItem::prepared
+    self.uglySide.call(
+        'ritual_set_32QQuickItemViewTransitionableItem8prepared', value,
+    )
+
   @overload(QQuickItemViewTransitioner.TransitionType, bool)
   def setNextTransition(
       self,
@@ -243,6 +609,18 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickItemViewTransitionableItem:
+    """
+    Gives a new QQuickItemViewTransitionableItem made by Qt's copy
+    constructor: a C++ QQuickItemViewTransitionableItem of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQuickItemViewTransitionableItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickItemViewTransitionableItem:
+    """As '__copy__': C++ copies a QQuickItemViewTransitionableItem whole."""
+    return QQuickItemViewTransitionableItem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -271,6 +649,33 @@ class QQuickItemViewTransitionableItem(CuteMixin, metaclass=MetaCute):
         QQuickItemViewTransitionableItem, lambda: Rituals.call(
             'ritual_ZN32QQuickItemViewTransitionableItemC1EP10QQuickItem',
             self._addressOf(i),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickItemViewTransitionableItem) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickItemViewTransitionableItem::QQuickItemViewTransitionableItem(const
+    QQuickItemViewTransitionableItem &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickitemviewtransitionableitem.html
+
+    Parameters
+    ----------
+
+    other : QQuickItemViewTransitionableItem
+      Passed on as a value: Qt reads the C++
+      QQuickItemViewTransitionableItem, which stays Python's own.
+    """
+    #  QQuickItemViewTransitionableItem::
+    #      QQuickItemViewTransitionableItem(const
+    #      QQuickItemViewTransitionableItem &other)
+    self._noteCreation(
+        QQuickItemViewTransitionableItem, lambda: Rituals.call(
+            'ritual_ZN32QQuickItemViewTransitionableItemC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

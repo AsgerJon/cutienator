@@ -9,6 +9,21 @@
     "ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKNS_7UniformE": [
       "address", "address"
     ],
-    "ritual_ZN24QSSGRenderShaderMetadata5ImageD1Ev": ["nothing", "address"]
+    "ritual_ZN24QSSGRenderShaderMetadata5ImageD1Ev": ["nothing", "address"],
+    "ritual_ZN24QSSGRenderShaderMetadata5ImageC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata5Image9imageType": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata5Image9imageType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QSSGRenderShaderMetadata5Image10qualifiers": [
+      "address", "address"
+    ],
+    "ritual_set_24QSSGRenderShaderMetadata5Image10qualifiers": [
+      "nothing", "address", "address"
+    ]
   }
 }

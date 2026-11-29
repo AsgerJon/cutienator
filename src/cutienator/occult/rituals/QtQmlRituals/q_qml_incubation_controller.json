@@ -24,6 +24,10 @@
     ],
     "ritual_own_ZN24QQmlIncubationController28incubatingObjectCountChangedEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_24QQmlIncubationController1d": ["address", "address"],
+    "ritual_set_24QQmlIncubationController1d": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -138,3 +138,61 @@ void ritual_drop_QFont_Tag__std_optional_QFont_Tag(
     std::optional<QFont::Tag> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QFont::Tag::Tag(const QFont::Tag &other)
+extern "C" Q_DECL_EXPORT
+QFont::Tag *ritual_ZN5QFont3TagC1ERKS0_(const QFont::Tag *other) {
+  return new QFont::Tag(*other);
+}
+
+//  reads the data member quint32 QFont::Tag::m_value
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5QFont3Tag7m_value(QFont::Tag *self) {
+  return self->m_value;
+}
+
+//  writes the data member quint32 QFont::Tag::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QFont3Tag7m_value(QFont::Tag *self, quint32 value) {
+  self->m_value = value;
+}
+
+//  QList<QFont::Tag>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QFont::Tag> *ritual_list_make_QFont__Tag() {
+  return new QList<QFont::Tag>();
+}
+
+//  void QList<QFont::Tag>::append(const QFont::Tag &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QFont__Tag(
+    QList<QFont::Tag> *self,
+    const QFont::Tag *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QFont::Tag>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QFont__Tag(const QList<QFont::Tag> *self) {
+  return self->size();
+}
+
+//  const QFont::Tag &QList<QFont::Tag>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QFont::Tag *ritual_list_at_QFont__Tag(
+    const QList<QFont::Tag> *self,
+    long long index) {
+  return new QFont::Tag(self->at(index));
+}
+
+//  QList<QFont::Tag>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QFont__Tag(QList<QFont::Tag> *self) {
+  delete self;
+}

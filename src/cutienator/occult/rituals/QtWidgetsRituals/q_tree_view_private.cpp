@@ -1984,3 +1984,386 @@ void ritual_drop_QTreeViewPrivate__std_pair_int_int(
 
 #endif  // QT_CONFIG(treeview)
 #endif  // QT_CONFIG(treeview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(treeview)
+#if QT_CONFIG(treeview)
+#include <QtCore/qobjectdefs.h>
+
+//  reads the data member QHeaderView * QTreeViewPrivate::header
+extern "C" Q_DECL_EXPORT
+QHeaderView *ritual_get_16QTreeViewPrivate6header(QTreeViewPrivate *self) {
+  return self->header;
+}
+
+//  writes the data member QHeaderView * QTreeViewPrivate::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate6header(
+    QTreeViewPrivate *self,
+    QHeaderView *value) {
+  self->header = value;
+}
+
+//  reads the data member int QTreeViewPrivate::indent
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate6indent(QTreeViewPrivate *self) {
+  return self->indent;
+}
+
+//  writes the data member int QTreeViewPrivate::indent
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate6indent(
+    QTreeViewPrivate *self,
+    int value) {
+  self->indent = value;
+}
+
+//  reads the data member QList<QTreeViewItem> QTreeViewPrivate::viewItems
+extern "C" Q_DECL_EXPORT
+QList<QTreeViewItem> *ritual_get_16QTreeViewPrivate9viewItems(
+    QTreeViewPrivate *self) {
+  return &self->viewItems;
+}
+
+//  writes the data member QList<QTreeViewItem> QTreeViewPrivate::viewItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate9viewItems(
+    QTreeViewPrivate *self,
+    const QList<QTreeViewItem> *value) {
+  self->viewItems = *value;
+}
+
+//  reads the data member int QTreeViewPrivate::lastViewedItem
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate14lastViewedItem(QTreeViewPrivate *self) {
+  return self->lastViewedItem;
+}
+
+//  writes the data member int QTreeViewPrivate::lastViewedItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate14lastViewedItem(
+    QTreeViewPrivate *self,
+    int value) {
+  self->lastViewedItem = value;
+}
+
+//  reads the data member int QTreeViewPrivate::defaultItemHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate17defaultItemHeight(
+    QTreeViewPrivate *self) {
+  return self->defaultItemHeight;
+}
+
+//  writes the data member int QTreeViewPrivate::defaultItemHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17defaultItemHeight(
+    QTreeViewPrivate *self,
+    int value) {
+  self->defaultItemHeight = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::uniformRowHeights
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate17uniformRowHeights(
+    QTreeViewPrivate *self) {
+  return self->uniformRowHeights;
+}
+
+//  writes the data member bool QTreeViewPrivate::uniformRowHeights
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17uniformRowHeights(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->uniformRowHeights = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::rootDecoration
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate14rootDecoration(QTreeViewPrivate *self) {
+  return self->rootDecoration;
+}
+
+//  writes the data member bool QTreeViewPrivate::rootDecoration
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate14rootDecoration(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->rootDecoration = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::itemsExpandable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate15itemsExpandable(QTreeViewPrivate *self) {
+  return self->itemsExpandable;
+}
+
+//  writes the data member bool QTreeViewPrivate::itemsExpandable
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate15itemsExpandable(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->itemsExpandable = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::sortingEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate14sortingEnabled(QTreeViewPrivate *self) {
+  return self->sortingEnabled;
+}
+
+//  writes the data member bool QTreeViewPrivate::sortingEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate14sortingEnabled(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->sortingEnabled = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::expandsOnDoubleClick
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate20expandsOnDoubleClick(
+    QTreeViewPrivate *self) {
+  return self->expandsOnDoubleClick;
+}
+
+//  writes the data member bool QTreeViewPrivate::expandsOnDoubleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate20expandsOnDoubleClick(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->expandsOnDoubleClick = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::allColumnsShowFocus
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate19allColumnsShowFocus(
+    QTreeViewPrivate *self) {
+  return self->allColumnsShowFocus;
+}
+
+//  writes the data member bool QTreeViewPrivate::allColumnsShowFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate19allColumnsShowFocus(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->allColumnsShowFocus = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::customIndent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate12customIndent(QTreeViewPrivate *self) {
+  return self->customIndent;
+}
+
+//  writes the data member bool QTreeViewPrivate::customIndent
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate12customIndent(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->customIndent = value;
+}
+
+//  reads the data member int QTreeViewPrivate::current
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate7current(QTreeViewPrivate *self) {
+  return self->current;
+}
+
+//  writes the data member int QTreeViewPrivate::current
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate7current(
+    QTreeViewPrivate *self,
+    int value) {
+  self->current = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::spanning
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate8spanning(QTreeViewPrivate *self) {
+  return self->spanning;
+}
+
+//  writes the data member bool QTreeViewPrivate::spanning
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate8spanning(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->spanning = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::animationsEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate17animationsEnabled(
+    QTreeViewPrivate *self) {
+  return self->animationsEnabled;
+}
+
+//  writes the data member bool QTreeViewPrivate::animationsEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate17animationsEnabled(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->animationsEnabled = value;
+}
+
+//  reads the data member QList<int> QTreeViewPrivate::columnsToUpdate
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_16QTreeViewPrivate15columnsToUpdate(
+    QTreeViewPrivate *self) {
+  return &self->columnsToUpdate;
+}
+
+//  writes the data member QList<int> QTreeViewPrivate::columnsToUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate15columnsToUpdate(
+    QTreeViewPrivate *self,
+    const QList<int> *value) {
+  self->columnsToUpdate = *value;
+}
+
+//  reads the data member int QTreeViewPrivate::autoExpandDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate15autoExpandDelay(QTreeViewPrivate *self) {
+  return self->autoExpandDelay;
+}
+
+//  writes the data member int QTreeViewPrivate::autoExpandDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate15autoExpandDelay(
+    QTreeViewPrivate *self,
+    int value) {
+  self->autoExpandDelay = value;
+}
+
+//  reads the data member int QTreeViewPrivate::hoverBranch
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate11hoverBranch(QTreeViewPrivate *self) {
+  return self->hoverBranch;
+}
+
+//  writes the data member int QTreeViewPrivate::hoverBranch
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate11hoverBranch(
+    QTreeViewPrivate *self,
+    int value) {
+  self->hoverBranch = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::geometryRecursionBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate22geometryRecursionBlock(
+    QTreeViewPrivate *self) {
+  return self->geometryRecursionBlock;
+}
+
+//  writes the data member bool QTreeViewPrivate::geometryRecursionBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate22geometryRecursionBlock(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->geometryRecursionBlock = value;
+}
+
+//  reads the data member bool QTreeViewPrivate::hasRemovedItems
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate15hasRemovedItems(QTreeViewPrivate *self) {
+  return self->hasRemovedItems;
+}
+
+//  writes the data member bool QTreeViewPrivate::hasRemovedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate15hasRemovedItems(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->hasRemovedItems = value;
+}
+
+//  reads the data member int QTreeViewPrivate::treePosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTreeViewPrivate12treePosition(QTreeViewPrivate *self) {
+  return self->treePosition;
+}
+
+//  writes the data member int QTreeViewPrivate::treePosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate12treePosition(
+    QTreeViewPrivate *self,
+    int value) {
+  self->treePosition = value;
+}
+
+#if QT_CONFIG(accessibility)
+//  reads the data member bool QTreeViewPrivate::pendingAccessibilityUpdate
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QTreeViewPrivate26pendingAccessibilityUpdate(
+    QTreeViewPrivate *self) {
+  return self->pendingAccessibilityUpdate;
+}
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+//  writes the data member bool QTreeViewPrivate::pendingAccessibilityUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate26pendingAccessibilityUpdate(
+    QTreeViewPrivate *self,
+    bool value) {
+  self->pendingAccessibilityUpdate = value;
+}
+#endif  // QT_CONFIG(accessibility)
+
+//  reads the data member QMetaObject::Connection
+//      QTreeViewPrivate::animationConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_16QTreeViewPrivate19animationConnection(
+    QTreeViewPrivate *self) {
+  return &self->animationConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTreeViewPrivate::animationConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate19animationConnection(
+    QTreeViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->animationConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QTreeViewPrivate::selectionmodelConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_16QTreeViewPrivate24selectionmodelConnection(
+    QTreeViewPrivate *self) {
+  return &self->selectionmodelConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTreeViewPrivate::selectionmodelConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate24selectionmodelConnection(
+    QTreeViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->selectionmodelConnection = *value;
+}
+
+//  reads the data member QMetaObject::Connection
+//      QTreeViewPrivate::sortHeaderConnection
+extern "C" Q_DECL_EXPORT
+QMetaObject::Connection *ritual_get_16QTreeViewPrivate20sortHeaderConnection(
+    QTreeViewPrivate *self) {
+  return &self->sortHeaderConnection;
+}
+
+//  writes the data member QMetaObject::Connection
+//      QTreeViewPrivate::sortHeaderConnection
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTreeViewPrivate20sortHeaderConnection(
+    QTreeViewPrivate *self,
+    const QMetaObject::Connection *value) {
+  self->sortHeaderConnection = *value;
+}
+
+#endif  // QT_CONFIG(treeview)
+#endif  // QT_CONFIG(treeview)

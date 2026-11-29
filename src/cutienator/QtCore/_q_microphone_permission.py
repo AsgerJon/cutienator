@@ -102,6 +102,18 @@ class QMicrophonePermission(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMicrophonePermission:
+    """
+    Gives a new QMicrophonePermission made by Qt's copy constructor: a C++
+    QMicrophonePermission of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMicrophonePermission(self)
+
+  def __deepcopy__(self, memo: dict) -> QMicrophonePermission:
+    """As '__copy__': C++ copies a QMicrophonePermission whole."""
+    return QMicrophonePermission(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

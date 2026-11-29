@@ -16,10 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from ..QtGui import QPainter
 from . import QQuickContext2D
 
@@ -54,7 +56,7 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickContext2DCommandBuffer that has a ritual and
-  that Python can call so far, 50 names in all: 'reset', 'clear', 'size',
+  that Python can call so far, 51 names in all: 'reset', 'clear', 'size',
   'isEmpty', 'hasNext', 'takeNextCommand', 'takeGlobalAlpha',
   'takeGlobalCompositeOperation', 'takeStrokeStyle', 'takeFillStyle',
   'takeLineWidth', 'takeLineCap', 'takeLineJoin', 'takeMiterLimit',
@@ -62,11 +64,16 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
   'drawImage', 'takeShadowOffsetX', 'takeShadowOffsetY', 'takeShadowBlur',
   'takeShadowColor', 'updateMatrix', 'clearRect', 'fillRect', 'strokeRect',
   'fill', 'stroke', 'clip', 'setFillStyle', 'setLineWidth', 'setLineCap',
-  'setLineJoin', 'setLineDashOffset', 'setMiterLimit', 'setShadowOffsetX',
-  'setShadowOffsetY', 'setShadowBlur', 'setShadowColor', 'takeMatrix',
-  'takeRect', 'takePath', 'takeImage', 'takeInt', 'takeBool', 'takeReal',
-  'takeColor', 'takeBrush', 'makePen', 'setPainterState'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'setLineJoin', 'setLineDash', 'setLineDashOffset', 'setMiterLimit',
+  'setShadowOffsetX', 'setShadowOffsetY', 'setShadowBlur', 'setShadowColor',
+  'takeMatrix', 'takeRect', 'takePath', 'takeImage', 'takeInt', 'takeBool',
+  'takeReal', 'takeColor', 'takeBrush', 'makePen', 'setPainterState'. It can
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickContext2DCommandBuffer that Python can read are attributes, 21 in
+  all: 'cmdIdx', 'intIdx', 'boolIdx', 'realIdx', 'rectIdx', 'colorIdx',
+  'matrixIdx', 'brushIdx', 'pathIdx', 'imageIdx', 'pixmapIdx', 'commands',
+  'ints', 'bools', 'reals', 'rects', 'colors', 'matrixes', 'brushes',
+  'pathes', 'images'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,8 +83,6 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQuickContext2DCommandBuffer::drawPixmap(
     QQmlRefPointer<QQuickCanvasPixmap> pixmap, const QRectF &sr, const QRectF
     &dr)': takes a type Python has no way to hand over yet.
-  - Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const QList<qreal>
-    &pattern)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'QQmlRefPointer<QQuickCanvasPixmap>
     QQuickContext2DCommandBuffer::takePixmap()': gives a type Python has no
     way to take yet.
@@ -100,8 +105,8 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuickContext2DCommandBuffer.
   - Each name of Qt's QQuickContext2DCommandBuffer that has no cute function
-    yet, 'drawPixmap', 'replay', 'setLineDash', 'takePixmap', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    yet, 'drawPixmap', 'replay', 'takePixmap', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,12 +159,308 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickContext2DCommandBuffer, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  cmdIdx = Field()
+  intIdx = Field()
+  boolIdx = Field()
+  realIdx = Field()
+  rectIdx = Field()
+  colorIdx = Field()
+  matrixIdx = Field()
+  brushIdx = Field()
+  pathIdx = Field()
+  imageIdx = Field()
+  pixmapIdx = Field()
+  commands = Field()
+  ints = Field()
+  bools = Field()
+  reals = Field()
+  rects = Field()
+  colors = Field()
+  matrixes = Field()
+  brushes = Field()
+  pathes = Field()
+  images = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cmdIdx.GET
+  def _getCmdIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::cmdIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::cmdIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer6cmdIdx',
+    )
+
+  @intIdx.GET
+  def _getIntIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::intIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::intIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer6intIdx',
+    )
+
+  @boolIdx.GET
+  def _getBoolIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::boolIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::boolIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer7boolIdx',
+    )
+
+  @realIdx.GET
+  def _getRealIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::realIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::realIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer7realIdx',
+    )
+
+  @rectIdx.GET
+  def _getRectIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::rectIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::rectIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer7rectIdx',
+    )
+
+  @colorIdx.GET
+  def _getColorIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::colorIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::colorIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer8colorIdx',
+    )
+
+  @matrixIdx.GET
+  def _getMatrixIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::matrixIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::matrixIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer9matrixIdx',
+    )
+
+  @brushIdx.GET
+  def _getBrushIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::brushIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::brushIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer8brushIdx',
+    )
+
+  @pathIdx.GET
+  def _getPathIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::pathIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::pathIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer7pathIdx',
+    )
+
+  @imageIdx.GET
+  def _getImageIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::imageIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::imageIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer8imageIdx',
+    )
+
+  @pixmapIdx.GET
+  def _getPixmapIdx(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickContext2DCommandBuffer::pixmapIdx'.
+    """
+    #  reads the data member int QQuickContext2DCommandBuffer::pixmapIdx
+    return self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer9pixmapIdx',
+    )
+
+  @commands.GET
+  def _getCommands(self) -> QList[QQuickContext2D.PaintCommand]:
+    """
+    Reads Qt's data member 'QList<QQuickContext2D::PaintCommand>
+    QQuickContext2DCommandBuffer::commands' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QQuickContext2D::PaintCommand>
+    #      QQuickContext2DCommandBuffer::commands
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer8commands',
+    )
+    return QList[QQuickContext2D.PaintCommand]._cuteInside(address, self)
+
+  @ints.GET
+  def _getInts(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQuickContext2DCommandBuffer::ints' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DCommandBuffer. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<int> QQuickContext2DCommandBuffer::ints
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer4ints',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @bools.GET
+  def _getBools(self) -> QList['bool']:
+    """
+    Reads Qt's data member 'QList<bool> QQuickContext2DCommandBuffer::bools'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DCommandBuffer. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<bool> QQuickContext2DCommandBuffer::bools
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer5bools',
+    )
+    return QList['bool']._cuteInside(address, self)
+
+  @reals.GET
+  def _getReals(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QQuickContext2DCommandBuffer::reals'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickContext2DCommandBuffer. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<qreal> QQuickContext2DCommandBuffer::reals
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer5reals',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @rects.GET
+  def _getRects(self) -> QList[QRectF]:
+    """
+    Reads Qt's data member 'QList<QRectF>
+    QQuickContext2DCommandBuffer::rects' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QRectF>
+    #      QQuickContext2DCommandBuffer::rects
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer5rects',
+    )
+    from ..QtCore import QRectF
+    return QList[QRectF]._cuteInside(address, self)
+
+  @colors.GET
+  def _getColors(self) -> QList[QColor]:
+    """
+    Reads Qt's data member 'QList<QColor>
+    QQuickContext2DCommandBuffer::colors' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QColor>
+    #      QQuickContext2DCommandBuffer::colors
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer6colors',
+    )
+    from ..QtGui import QColor
+    return QList[QColor]._cuteInside(address, self)
+
+  @matrixes.GET
+  def _getMatrixes(self) -> QList[QTransform]:
+    """
+    Reads Qt's data member 'QList<QTransform>
+    QQuickContext2DCommandBuffer::matrixes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QTransform>
+    #      QQuickContext2DCommandBuffer::matrixes
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer8matrixes',
+    )
+    from ..QtGui import QTransform
+    return QList[QTransform]._cuteInside(address, self)
+
+  @brushes.GET
+  def _getBrushes(self) -> QList[QBrush]:
+    """
+    Reads Qt's data member 'QList<QBrush>
+    QQuickContext2DCommandBuffer::brushes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QBrush>
+    #      QQuickContext2DCommandBuffer::brushes
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer7brushes',
+    )
+    from ..QtGui import QBrush
+    return QList[QBrush]._cuteInside(address, self)
+
+  @pathes.GET
+  def _getPathes(self) -> QList[QPainterPath]:
+    """
+    Reads Qt's data member 'QList<QPainterPath>
+    QQuickContext2DCommandBuffer::pathes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QPainterPath>
+    #      QQuickContext2DCommandBuffer::pathes
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer6pathes',
+    )
+    from ..QtGui import QPainterPath
+    return QList[QPainterPath]._cuteInside(address, self)
+
+  @images.GET
+  def _getImages(self) -> QList[QImage]:
+    """
+    Reads Qt's data member 'QList<QImage>
+    QQuickContext2DCommandBuffer::images' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQuickContext2DCommandBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QImage>
+    #      QQuickContext2DCommandBuffer::images
+    address = self.uglySide.call(
+        'ritual_get_28QQuickContext2DCommandBuffer6images',
+    )
+    from ..QtGui import QImage
+    return QList[QImage]._cuteInside(address, self)
 
   def size(self) -> int:
     """
@@ -200,6 +501,333 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cmdIdx.SET
+  def _setCmdIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::cmdIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('cmdIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::cmdIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer6cmdIdx', value,
+    )
+
+  @intIdx.SET
+  def _setIntIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::intIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('intIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::intIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer6intIdx', value,
+    )
+
+  @boolIdx.SET
+  def _setBoolIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::boolIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('boolIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::boolIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer7boolIdx', value,
+    )
+
+  @realIdx.SET
+  def _setRealIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::realIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('realIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::realIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer7realIdx', value,
+    )
+
+  @rectIdx.SET
+  def _setRectIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::rectIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('rectIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::rectIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer7rectIdx', value,
+    )
+
+  @colorIdx.SET
+  def _setColorIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::colorIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('colorIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::colorIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer8colorIdx', value,
+    )
+
+  @matrixIdx.SET
+  def _setMatrixIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::matrixIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('matrixIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::matrixIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer9matrixIdx', value,
+    )
+
+  @brushIdx.SET
+  def _setBrushIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::brushIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('brushIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::brushIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer8brushIdx', value,
+    )
+
+  @pathIdx.SET
+  def _setPathIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::pathIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pathIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::pathIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer7pathIdx', value,
+    )
+
+  @imageIdx.SET
+  def _setImageIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::imageIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('imageIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::imageIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer8imageIdx', value,
+    )
+
+  @pixmapIdx.SET
+  def _setPixmapIdx(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickContext2DCommandBuffer::pixmapIdx'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pixmapIdx', value, int)
+    #  writes the data member int QQuickContext2DCommandBuffer::pixmapIdx
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer9pixmapIdx', value,
+    )
+
+  @commands.SET
+  def _setCommands(self, value: QList[QQuickContext2D.PaintCommand]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickContext2D::PaintCommand>
+    QQuickContext2DCommandBuffer::commands'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickContext2D.PaintCommand](value)
+    if not isinstance(value, QList[QQuickContext2D.PaintCommand]):
+      raise TypeException(
+          'commands', value, QList[QQuickContext2D.PaintCommand])
+    #  writes the data member QList<QQuickContext2D::PaintCommand>
+    #      QQuickContext2DCommandBuffer::commands
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer8commands',
+        self._valueOf(value),
+    )
+
+  @ints.SET
+  def _setInts(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QQuickContext2DCommandBuffer::ints'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('ints', value, QList[int])
+    #  writes the data member QList<int> QQuickContext2DCommandBuffer::ints
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer4ints',
+        self._valueOf(value),
+    )
+
+  @bools.SET
+  def _setBools(self, value: QList['bool']) -> None:
+    """
+    Writes Qt's data member 'QList<bool>
+    QQuickContext2DCommandBuffer::bools'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['bool'](value)
+    if not isinstance(value, QList['bool']):
+      raise TypeException('bools', value, QList['bool'])
+    #  writes the data member QList<bool> QQuickContext2DCommandBuffer::bools
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer5bools',
+        self._valueOf(value),
+    )
+
+  @reals.SET
+  def _setReals(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal>
+    QQuickContext2DCommandBuffer::reals'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('reals', value, QList[float])
+    #  writes the data member QList<qreal>
+    #      QQuickContext2DCommandBuffer::reals
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer5reals',
+        self._valueOf(value),
+    )
+
+  @rects.SET
+  def _setRects(self, value: QList[QRectF]) -> None:
+    """
+    Writes Qt's data member 'QList<QRectF>
+    QQuickContext2DCommandBuffer::rects'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if isinstance(value, (list, tuple)):
+      value = QList[QRectF](value)
+    if not isinstance(value, QList[QRectF]):
+      raise TypeException('rects', value, QList[QRectF])
+    #  writes the data member QList<QRectF>
+    #      QQuickContext2DCommandBuffer::rects
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer5rects',
+        self._valueOf(value),
+    )
+
+  @colors.SET
+  def _setColors(self, value: QList[QColor]) -> None:
+    """
+    Writes Qt's data member 'QList<QColor>
+    QQuickContext2DCommandBuffer::colors'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if isinstance(value, (list, tuple)):
+      value = QList[QColor](value)
+    if not isinstance(value, QList[QColor]):
+      raise TypeException('colors', value, QList[QColor])
+    #  writes the data member QList<QColor>
+    #      QQuickContext2DCommandBuffer::colors
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer6colors',
+        self._valueOf(value),
+    )
+
+  @matrixes.SET
+  def _setMatrixes(self, value: QList[QTransform]) -> None:
+    """
+    Writes Qt's data member 'QList<QTransform>
+    QQuickContext2DCommandBuffer::matrixes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QTransform
+    if isinstance(value, (list, tuple)):
+      value = QList[QTransform](value)
+    if not isinstance(value, QList[QTransform]):
+      raise TypeException('matrixes', value, QList[QTransform])
+    #  writes the data member QList<QTransform>
+    #      QQuickContext2DCommandBuffer::matrixes
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer8matrixes',
+        self._valueOf(value),
+    )
+
+  @brushes.SET
+  def _setBrushes(self, value: QList[QBrush]) -> None:
+    """
+    Writes Qt's data member 'QList<QBrush>
+    QQuickContext2DCommandBuffer::brushes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if isinstance(value, (list, tuple)):
+      value = QList[QBrush](value)
+    if not isinstance(value, QList[QBrush]):
+      raise TypeException('brushes', value, QList[QBrush])
+    #  writes the data member QList<QBrush>
+    #      QQuickContext2DCommandBuffer::brushes
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer7brushes',
+        self._valueOf(value),
+    )
+
+  @pathes.SET
+  def _setPathes(self, value: QList[QPainterPath]) -> None:
+    """
+    Writes Qt's data member 'QList<QPainterPath>
+    QQuickContext2DCommandBuffer::pathes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QPainterPath
+    if isinstance(value, (list, tuple)):
+      value = QList[QPainterPath](value)
+    if not isinstance(value, QList[QPainterPath]):
+      raise TypeException('pathes', value, QList[QPainterPath])
+    #  writes the data member QList<QPainterPath>
+    #      QQuickContext2DCommandBuffer::pathes
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer6pathes',
+        self._valueOf(value),
+    )
+
+  @images.SET
+  def _setImages(self, value: QList[QImage]) -> None:
+    """
+    Writes Qt's data member 'QList<QImage>
+    QQuickContext2DCommandBuffer::images'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if isinstance(value, (list, tuple)):
+      value = QList[QImage](value)
+    if not isinstance(value, QList[QImage]):
+      raise TypeException('images', value, QList[QImage])
+    #  writes the data member QList<QImage>
+    #      QQuickContext2DCommandBuffer::images
+    self.uglySide.call(
+        'ritual_set_28QQuickContext2DCommandBuffer6images',
+        self._valueOf(value),
+    )
 
   @overload(float)
   def setGlobalAlpha(self, alpha: float) -> None:
@@ -382,6 +1010,30 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
         'ritual_ZN28QQuickContext2DCommandBuffer11setLineJoinEN2Qt12PenJoin'
         'StyleE',
         join.value,
+    )
+
+  @overload(QList[float])
+  def setLineDash(self, pattern: QList[float]) -> None:
+    """
+    Calls Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const
+    QList<qreal> &pattern)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickcontext2dcommandbuffer.html#setLineDash
+
+    Parameters
+    ----------
+
+    pattern : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickContext2DCommandBuffer::setLineDash(const QList<qreal>
+    #      &pattern)
+    self.uglySide.call(
+        'ritual_ZN28QQuickContext2DCommandBuffer11setLineDashERK5QListIdE',
+        self._valueOf(pattern),
     )
 
   @overload(float)
@@ -1205,18 +1857,6 @@ class QQuickContext2DCommandBuffer(CuteMixin, metaclass=MetaCute):
         "Qt's library has no name for it, and its code in Qt's source does "
         "not compile apart from its file: use of undeclared identifier "
         "'HAS_SHADOW'.")
-
-  @staticmethod
-  def setLineDash(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const QList<qreal>
-    &pattern)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickContext2DCommandBuffer.setLineDash' has no cute function "
-        "yet. Qt's 'void QQuickContext2DCommandBuffer::setLineDash(const "
-        "QList<qreal> &pattern)': names 'QList<qreal>', which has no cute "
-        "class yet.")
 
   @staticmethod
   def takePixmap(*__, **_) -> Never:

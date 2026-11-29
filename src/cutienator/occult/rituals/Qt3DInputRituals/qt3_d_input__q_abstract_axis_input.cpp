@@ -275,3 +275,47 @@ bool ritual_take_Qt3DInput_QAbstractAxisInput(
     void *call) {
   return static_cast<CuteQt3DInput_QAbstractAxisInput *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<Qt3DInput::QAbstractAxisInput *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DInput::QAbstractAxisInput *> *ritual_list_make_Qt3DInput__QAbstractAxisInput_ptr() {
+  return new QList<Qt3DInput::QAbstractAxisInput *>();
+}
+
+//  void QList<Qt3DInput::QAbstractAxisInput *>::append(const
+//      Qt3DInput::QAbstractAxisInput * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DInput__QAbstractAxisInput_ptr(
+    QList<Qt3DInput::QAbstractAxisInput *> *self,
+    Qt3DInput::QAbstractAxisInput *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DInput::QAbstractAxisInput *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DInput__QAbstractAxisInput_ptr(
+    const QList<Qt3DInput::QAbstractAxisInput *> *self) {
+  return self->size();
+}
+
+//  const Qt3DInput::QAbstractAxisInput *
+//      &QList<Qt3DInput::QAbstractAxisInput *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QAbstractAxisInput *ritual_list_at_Qt3DInput__QAbstractAxisInput_ptr(
+    const QList<Qt3DInput::QAbstractAxisInput *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DInput::QAbstractAxisInput *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DInput__QAbstractAxisInput_ptr(
+    QList<Qt3DInput::QAbstractAxisInput *> *self) {
+  delete self;
+}

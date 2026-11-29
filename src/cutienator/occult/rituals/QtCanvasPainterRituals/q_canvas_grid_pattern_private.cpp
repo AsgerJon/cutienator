@@ -252,3 +252,174 @@ QCPaint *ritual_own_ZNK25QCanvasGridPatternPrivate11createPaintEP14QCanvasPainte
     QCanvasPainter *painter) {
   return new QCPaint(self->QCanvasGridPatternPrivate::createPaint(painter));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  reads the data member QCPaint QCanvasGridPatternPrivate::paint
+extern "C" Q_DECL_EXPORT
+QCPaint *ritual_get_25QCanvasGridPatternPrivate5paint(
+    QCanvasGridPatternPrivate *self) {
+  return &self->paint;
+}
+
+//  writes the data member QCPaint QCanvasGridPatternPrivate::paint
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate5paint(
+    QCanvasGridPatternPrivate *self,
+    const QCPaint *value) {
+  self->paint = *value;
+}
+
+//  reads the data member QColor QCanvasGridPatternPrivate::lineColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QCanvasGridPatternPrivate9lineColor(
+    QCanvasGridPatternPrivate *self) {
+  return &self->lineColor;
+}
+
+//  writes the data member QColor QCanvasGridPatternPrivate::lineColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate9lineColor(
+    QCanvasGridPatternPrivate *self,
+    const QColor *value) {
+  self->lineColor = *value;
+}
+
+//  reads the data member QColor QCanvasGridPatternPrivate::backgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_25QCanvasGridPatternPrivate15backgroundColor(
+    QCanvasGridPatternPrivate *self) {
+  return &self->backgroundColor;
+}
+
+//  writes the data member QColor QCanvasGridPatternPrivate::backgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate15backgroundColor(
+    QCanvasGridPatternPrivate *self,
+    const QColor *value) {
+  self->backgroundColor = *value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate1x(
+    QCanvasGridPatternPrivate *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate1x(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate1y(
+    QCanvasGridPatternPrivate *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate1y(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate5width(
+    QCanvasGridPatternPrivate *self) {
+  return self->width;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate5width(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->width = value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate6height(
+    QCanvasGridPatternPrivate *self) {
+  return self->height;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate6height(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->height = value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::feather
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate7feather(
+    QCanvasGridPatternPrivate *self) {
+  return self->feather;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::feather
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate7feather(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->feather = value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::angle
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate5angle(
+    QCanvasGridPatternPrivate *self) {
+  return self->angle;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::angle
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate5angle(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->angle = value;
+}
+
+//  reads the data member qreal QCanvasGridPatternPrivate::lineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_25QCanvasGridPatternPrivate9lineWidth(
+    QCanvasGridPatternPrivate *self) {
+  return self->lineWidth;
+}
+
+//  writes the data member qreal QCanvasGridPatternPrivate::lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate9lineWidth(
+    QCanvasGridPatternPrivate *self,
+    qreal value) {
+  self->lineWidth = value;
+}
+
+//  reads the data member bool QCanvasGridPatternPrivate::changed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QCanvasGridPatternPrivate7changed(
+    QCanvasGridPatternPrivate *self) {
+  return self->changed;
+}
+
+//  writes the data member bool QCanvasGridPatternPrivate::changed
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QCanvasGridPatternPrivate7changed(
+    QCanvasGridPatternPrivate *self,
+    bool value) {
+  self->changed = value;
+}

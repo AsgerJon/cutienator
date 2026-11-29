@@ -27,6 +27,8 @@
     ],
     "ritual_ZNK12QSpirvShader23translationErrorMessageEv": [
       "text", "address"
-    ]
+    ],
+    "ritual_get_12QSpirvShader1d": ["address", "address"],
+    "ritual_set_12QSpirvShader1d": ["nothing", "address", "address"]
   }
 }

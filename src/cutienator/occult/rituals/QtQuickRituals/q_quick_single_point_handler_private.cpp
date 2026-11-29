@@ -109,3 +109,43 @@ bool ritual_take_QQuickSinglePointHandlerPrivate(
     void *call) {
   return static_cast<CuteQQuickSinglePointHandlerPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick/6.12.0/QtQuick/private/qquickhandlerpoint_p.h>
+
+//  reads the data member QQuickHandlerPoint
+//      QQuickSinglePointHandlerPrivate::pointInfo
+extern "C" Q_DECL_EXPORT
+QQuickHandlerPoint *ritual_get_31QQuickSinglePointHandlerPrivate9pointInfo(
+    QQuickSinglePointHandlerPrivate *self) {
+  return &self->pointInfo;
+}
+
+//  writes the data member QQuickHandlerPoint
+//      QQuickSinglePointHandlerPrivate::pointInfo
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSinglePointHandlerPrivate9pointInfo(
+    QQuickSinglePointHandlerPrivate *self,
+    const QQuickHandlerPoint *value) {
+  self->pointInfo = *value;
+}
+
+//  reads the data member bool
+//      QQuickSinglePointHandlerPrivate::ignoreAdditionalPoints
+extern "C" Q_DECL_EXPORT
+bool ritual_get_31QQuickSinglePointHandlerPrivate22ignoreAdditionalPoints(
+    QQuickSinglePointHandlerPrivate *self) {
+  return self->ignoreAdditionalPoints;
+}
+
+//  writes the data member bool
+//      QQuickSinglePointHandlerPrivate::ignoreAdditionalPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QQuickSinglePointHandlerPrivate22ignoreAdditionalPoints(
+    QQuickSinglePointHandlerPrivate *self,
+    bool value) {
+  self->ignoreAdditionalPoints = value;
+}

@@ -74,3 +74,27 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QRasterizerD1Ev(QRasterizer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRasterizer::QRasterizer(const QRasterizer &other)
+extern "C" Q_DECL_EXPORT
+QRasterizer *ritual_ZN11QRasterizerC1ERKS_(const QRasterizer *other) {
+  return new QRasterizer(*other);
+}
+
+//  reads the data member QRasterizerPrivate * QRasterizer::d
+extern "C" Q_DECL_EXPORT
+QRasterizerPrivate *ritual_get_11QRasterizer1d(QRasterizer *self) {
+  return self->d;
+}
+
+//  writes the data member QRasterizerPrivate * QRasterizer::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QRasterizer1d(
+    QRasterizer *self,
+    QRasterizerPrivate *value) {
+  self->d = value;
+}

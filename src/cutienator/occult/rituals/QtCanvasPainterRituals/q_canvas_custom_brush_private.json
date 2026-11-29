@@ -41,6 +41,28 @@
     ],
     "ritual_own_ZNK25QCanvasCustomBrushPrivate11createPaintEP14QCanvasPainter": [
       "address", "address", "address"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate14fragmentShader": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate14fragmentShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate12vertexShader": [
+      "address", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate12vertexShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate11timeRunning": [
+      "bool", "address"
+    ],
+    "ritual_set_25QCanvasCustomBrushPrivate11timeRunning": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QCanvasCustomBrushPrivate4time": ["float", "address"],
+    "ritual_set_25QCanvasCustomBrushPrivate4time": [
+      "nothing", "address", "float"
     ]
   }
 }

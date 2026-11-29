@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QPaintEnginePrivate
@@ -23,6 +25,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QPaintEngineEx
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPaintEngineExPrivate(QPaintEnginePrivate):
@@ -40,6 +46,9 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
   Every function of Qt's QPaintEngineExPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'q_func', 'replayClipOperations',
   'hasClipOperations'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QPaintEngineExPrivate that Python can read are
+  attributes, 3 in all: 'activeStroker', 'strokerPen', 'exDeviceRect'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,6 +57,9 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
     in Python what 'QPaintEngineEx *QPaintEngineExPrivate::q_func()' takes.
   - Qt's 'QPaintEngineExPrivate::~QPaintEngineExPrivate()': the destructor:
     Python never removes a C++ QPaintEngineExPrivate.
+  - Qt's 'reads the data member StrokeHandler *
+    QPaintEngineExPrivate::strokeHandler': gives 'StrokeHandler', which has
+    no cute class yet.
 
   What to expect
   --------------
@@ -84,12 +96,64 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPaintEngineExPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  activeStroker = Field()
+  strokerPen = Field()
+  exDeviceRect = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @activeStroker.GET
+  def _getActiveStroker(self) -> Optional[QStrokerOps]:
+    """
+    Reads Qt's data member 'QStrokerOps *
+    QPaintEngineExPrivate::activeStroker'.
+    """
+    #  reads the data member QStrokerOps *
+    #      QPaintEngineExPrivate::activeStroker
+    address = self.uglySide.call(
+        'ritual_get_21QPaintEngineExPrivate13activeStroker',
+    )
+    from . import QStrokerOps
+    return QStrokerOps._cuteAt(address)
+
+  @strokerPen.GET
+  def _getStrokerPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen QPaintEngineExPrivate::strokerPen' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QPaintEngineExPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QPen QPaintEngineExPrivate::strokerPen
+    address = self.uglySide.call(
+        'ritual_get_21QPaintEngineExPrivate10strokerPen',
+    )
+    from . import QPen
+    return QPen._cuteInside(address, self)
+
+  @exDeviceRect.GET
+  def _getExDeviceRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QPaintEngineExPrivate::exDeviceRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPaintEngineExPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRect QPaintEngineExPrivate::exDeviceRect
+    address = self.uglySide.call(
+        'ritual_get_21QPaintEngineExPrivate12exDeviceRect',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
 
   def hasClipOperations(self) -> bool:
     """
@@ -106,6 +170,53 @@ class QPaintEngineExPrivate(QPaintEnginePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @activeStroker.SET
+  def _setActiveStroker(self, value: QStrokerOps) -> None:
+    """
+    Writes Qt's data member 'QStrokerOps *
+    QPaintEngineExPrivate::activeStroker'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QStrokerOps
+    if not isinstance(value, (QStrokerOps, NoneType)):
+      raise TypeException('activeStroker', value, QStrokerOps, NoneType)
+    #  writes the data member QStrokerOps *
+    #      QPaintEngineExPrivate::activeStroker
+    self.uglySide.call(
+        'ritual_set_21QPaintEngineExPrivate13activeStroker',
+        self._addressOf(value),
+    )
+
+  @strokerPen.SET
+  def _setStrokerPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen QPaintEngineExPrivate::strokerPen'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('strokerPen', value, QPen)
+    #  writes the data member QPen QPaintEngineExPrivate::strokerPen
+    self.uglySide.call(
+        'ritual_set_21QPaintEngineExPrivate10strokerPen',
+        self._valueOf(value),
+    )
+
+  @exDeviceRect.SET
+  def _setExDeviceRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QPaintEngineExPrivate::exDeviceRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('exDeviceRect', value, QRect)
+    #  writes the data member QRect QPaintEngineExPrivate::exDeviceRect
+    self.uglySide.call(
+        'ritual_set_21QPaintEngineExPrivate12exDeviceRect',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

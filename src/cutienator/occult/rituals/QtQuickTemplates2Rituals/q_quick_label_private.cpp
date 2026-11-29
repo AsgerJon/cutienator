@@ -1020,3 +1020,22 @@ QPalette *ritual_own_ZNK18QQuickLabelPrivate14defaultPaletteEv(
     const QQuickLabelPrivate *self) {
   return new QPalette(self->QQuickLabelPrivate::defaultPalette());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickLabelPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickLabelPrivate18resizingBackground(
+    QQuickLabelPrivate *self) {
+  return self->resizingBackground;
+}
+
+//  writes the data member bool QQuickLabelPrivate::resizingBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickLabelPrivate18resizingBackground(
+    QQuickLabelPrivate *self,
+    bool value) {
+  self->resizingBackground = value;
+}

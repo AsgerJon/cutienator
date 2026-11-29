@@ -1207,3 +1207,140 @@ void ritual_own_ZN27QDeclarativeGeoMapQuickItem20afterViewportChangedERK26QGeoMa
   static_cast<OwnQDeclarativeGeoMapQuickItem *>(self)->OwnQDeclarativeGeoMapQuickItem::afterViewportChanged(
       *event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtPositioning/qgeorectangle.h>
+
+//  reads the data member QGeoCoordinate
+//      QDeclarativeGeoMapQuickItem::coordinate_
+extern "C" Q_DECL_EXPORT
+QGeoCoordinate *ritual_get_27QDeclarativeGeoMapQuickItem11coordinate_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return &self->coordinate_;
+}
+
+//  writes the data member QGeoCoordinate
+//      QDeclarativeGeoMapQuickItem::coordinate_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem11coordinate_(
+    QDeclarativeGeoMapQuickItem *self,
+    const QGeoCoordinate *value) {
+  self->coordinate_ = *value;
+}
+
+//  reads the data member QGeoRectangle
+//      QDeclarativeGeoMapQuickItem::geoshape_
+extern "C" Q_DECL_EXPORT
+QGeoRectangle *ritual_get_27QDeclarativeGeoMapQuickItem9geoshape_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return &self->geoshape_;
+}
+
+//  writes the data member QGeoRectangle
+//      QDeclarativeGeoMapQuickItem::geoshape_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem9geoshape_(
+    QDeclarativeGeoMapQuickItem *self,
+    const QGeoRectangle *value) {
+  self->geoshape_ = *value;
+}
+
+//  reads the data member QQuickItem *
+//      QDeclarativeGeoMapQuickItem::opacityContainer_
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_27QDeclarativeGeoMapQuickItem17opacityContainer_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return self->opacityContainer_;
+}
+
+//  writes the data member QQuickItem *
+//      QDeclarativeGeoMapQuickItem::opacityContainer_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem17opacityContainer_(
+    QDeclarativeGeoMapQuickItem *self,
+    QQuickItem *value) {
+  self->opacityContainer_ = value;
+}
+
+//  reads the data member QPointF QDeclarativeGeoMapQuickItem::anchorPoint_
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_27QDeclarativeGeoMapQuickItem12anchorPoint_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return &self->anchorPoint_;
+}
+
+//  writes the data member QPointF QDeclarativeGeoMapQuickItem::anchorPoint_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem12anchorPoint_(
+    QDeclarativeGeoMapQuickItem *self,
+    const QPointF *value) {
+  self->anchorPoint_ = *value;
+}
+
+//  reads the data member qreal QDeclarativeGeoMapQuickItem::zoomLevel_
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_27QDeclarativeGeoMapQuickItem10zoomLevel_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return self->zoomLevel_;
+}
+
+//  writes the data member qreal QDeclarativeGeoMapQuickItem::zoomLevel_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem10zoomLevel_(
+    QDeclarativeGeoMapQuickItem *self,
+    qreal value) {
+  self->zoomLevel_ = value;
+}
+
+//  reads the data member bool
+//      QDeclarativeGeoMapQuickItem::mapAndSourceItemSet_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QDeclarativeGeoMapQuickItem20mapAndSourceItemSet_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return self->mapAndSourceItemSet_;
+}
+
+//  writes the data member bool
+//      QDeclarativeGeoMapQuickItem::mapAndSourceItemSet_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem20mapAndSourceItemSet_(
+    QDeclarativeGeoMapQuickItem *self,
+    bool value) {
+  self->mapAndSourceItemSet_ = value;
+}
+
+//  reads the data member bool QDeclarativeGeoMapQuickItem::updatingGeometry_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QDeclarativeGeoMapQuickItem17updatingGeometry_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return self->updatingGeometry_;
+}
+
+//  writes the data member bool
+//      QDeclarativeGeoMapQuickItem::updatingGeometry_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem17updatingGeometry_(
+    QDeclarativeGeoMapQuickItem *self,
+    bool value) {
+  self->updatingGeometry_ = value;
+}
+
+//  reads the data member QMapQuickItemMatrix4x4 *
+//      QDeclarativeGeoMapQuickItem::matrix_
+extern "C" Q_DECL_EXPORT
+QMapQuickItemMatrix4x4 *ritual_get_27QDeclarativeGeoMapQuickItem7matrix_(
+    QDeclarativeGeoMapQuickItem *self) {
+  return self->matrix_;
+}
+
+//  writes the data member QMapQuickItemMatrix4x4 *
+//      QDeclarativeGeoMapQuickItem::matrix_
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QDeclarativeGeoMapQuickItem7matrix_(
+    QDeclarativeGeoMapQuickItem *self,
+    QMapQuickItemMatrix4x4 *value) {
+  self->matrix_ = value;
+}

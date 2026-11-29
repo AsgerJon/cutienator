@@ -30,3 +30,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QSGGradientCacheKeyD1Ev(QSGGradientCacheKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGGradientCacheKey::QSGGradientCacheKey(const QSGGradientCacheKey
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSGGradientCacheKey *ritual_ZN19QSGGradientCacheKeyC1ERKS_(
+    const QSGGradientCacheKey *other) {
+  return new QSGGradientCacheKey(*other);
+}
+
+//  reads the data member QGradient::Spread QSGGradientCacheKey::spread
+extern "C" Q_DECL_EXPORT
+QGradient::Spread ritual_get_19QSGGradientCacheKey6spread(
+    QSGGradientCacheKey *self) {
+  return self->spread;
+}
+
+//  writes the data member QGradient::Spread QSGGradientCacheKey::spread
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSGGradientCacheKey6spread(
+    QSGGradientCacheKey *self,
+    QGradient::Spread value) {
+  self->spread = value;
+}

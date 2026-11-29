@@ -172,3 +172,15 @@ bool ritual_ZneRK17QWaylandBufferRefS1_(
     const QWaylandBufferRef *rhs) {
   return operator!=(*lhs, *rhs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member class QWaylandBufferRefPrivate *const
+//      QWaylandBufferRef::d
+extern "C" Q_DECL_EXPORT
+class QWaylandBufferRefPrivate *ritual_get_17QWaylandBufferRef1d(
+    QWaylandBufferRef *self) {
+  return self->d;
+}

@@ -15,14 +15,21 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..QtCore import Qt
+from ..occult import Rituals
+from ..QtCore import Qt, QList
 from . import QWidgetPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QKeySequenceEdit
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QKeySequenceEditPrivate(QWidgetPrivate):
@@ -39,8 +46,10 @@ class QKeySequenceEditPrivate(QWidgetPrivate):
   Every function of Qt's QKeySequenceEditPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', 'init',
   'translateModifiers', 'resetState', 'finishEditing', 'rebuildKeySequence'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'. The data members of
+  Qt's QKeySequenceEditPrivate that Python can read are attributes, 6 in all:
+  'lineEdit', 'keySequence', 'keyNum', 'maximumSequenceLength', 'prevKey',
+  'finishingKeyCombinations'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,6 +93,17 @@ class QKeySequenceEditPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QKeySequenceEditPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  lineEdit = Field()
+  keySequence = Field()
+  keyNum = Field()
+  maximumSequenceLength = Field()
+  prevKey = Field()
+  finishingKeyCombinations = Field()
 
   #  Virtual Variables
 
@@ -91,9 +111,174 @@ class QKeySequenceEditPrivate(QWidgetPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lineEdit.GET
+  def _getLineEdit(self) -> Optional[QLineEdit]:
+    """
+    Reads Qt's data member 'QLineEdit * QKeySequenceEditPrivate::lineEdit'.
+    """
+    #  reads the data member QLineEdit * QKeySequenceEditPrivate::lineEdit
+    address = self.uglySide.call(
+        'ritual_get_23QKeySequenceEditPrivate8lineEdit',
+    )
+    from . import QLineEdit
+    return QLineEdit._cuteAt(address)
+
+  @keySequence.GET
+  def _getKeySequence(self) -> QKeySequence:
+    """
+    Reads Qt's data member 'QKeySequence
+    QKeySequenceEditPrivate::keySequence' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QKeySequenceEditPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QKeySequence
+    #      QKeySequenceEditPrivate::keySequence
+    address = self.uglySide.call(
+        'ritual_get_23QKeySequenceEditPrivate11keySequence',
+    )
+    from ..QtGui import QKeySequence
+    return QKeySequence._cuteInside(address, self)
+
+  @keyNum.GET
+  def _getKeyNum(self) -> int:
+    """
+    Reads Qt's data member 'int QKeySequenceEditPrivate::keyNum'.
+    """
+    #  reads the data member int QKeySequenceEditPrivate::keyNum
+    return self.uglySide.call('ritual_get_23QKeySequenceEditPrivate6keyNum')
+
+  @maximumSequenceLength.GET
+  def _getMaximumSequenceLength(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QKeySequenceEditPrivate::maximumSequenceLength'.
+    """
+    #  reads the data member int
+    #      QKeySequenceEditPrivate::maximumSequenceLength
+    return self.uglySide.call(
+        'ritual_get_23QKeySequenceEditPrivate21maximumSequenceLength',
+    )
+
+  @prevKey.GET
+  def _getPrevKey(self) -> int:
+    """
+    Reads Qt's data member 'int QKeySequenceEditPrivate::prevKey'.
+    """
+    #  reads the data member int QKeySequenceEditPrivate::prevKey
+    return self.uglySide.call('ritual_get_23QKeySequenceEditPrivate7prevKey')
+
+  @finishingKeyCombinations.GET
+  def _getFinishingKeyCombinations(self) -> QList[QKeyCombination]:
+    """
+    Reads Qt's data member 'QList<QKeyCombination>
+    QKeySequenceEditPrivate::finishingKeyCombinations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QKeySequenceEditPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QKeyCombination>
+    #      QKeySequenceEditPrivate::finishingKeyCombinations
+    address = self.uglySide.call(
+        'ritual_get_23QKeySequenceEditPrivate24finishingKeyCombinations',
+    )
+    from ..QtCore import QKeyCombination
+    return QList[QKeyCombination]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lineEdit.SET
+  def _setLineEdit(self, value: QLineEdit) -> None:
+    """
+    Writes Qt's data member 'QLineEdit * QKeySequenceEditPrivate::lineEdit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLineEdit
+    if not isinstance(value, (QLineEdit, NoneType)):
+      raise TypeException('lineEdit', value, QLineEdit, NoneType)
+    #  writes the data member QLineEdit * QKeySequenceEditPrivate::lineEdit
+    self.uglySide.call(
+        'ritual_set_23QKeySequenceEditPrivate8lineEdit',
+        self._addressOf(value),
+    )
+
+  @keySequence.SET
+  def _setKeySequence(self, value: QKeySequence) -> None:
+    """
+    Writes Qt's data member 'QKeySequence
+    QKeySequenceEditPrivate::keySequence'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QKeySequence
+    if not isinstance(value, QKeySequence):
+      raise TypeException('keySequence', value, QKeySequence)
+    #  writes the data member QKeySequence
+    #      QKeySequenceEditPrivate::keySequence
+    self.uglySide.call(
+        'ritual_set_23QKeySequenceEditPrivate11keySequence',
+        self._valueOf(value),
+    )
+
+  @keyNum.SET
+  def _setKeyNum(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QKeySequenceEditPrivate::keyNum'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keyNum', value, int)
+    #  writes the data member int QKeySequenceEditPrivate::keyNum
+    self.uglySide.call('ritual_set_23QKeySequenceEditPrivate6keyNum', value)
+
+  @maximumSequenceLength.SET
+  def _setMaximumSequenceLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QKeySequenceEditPrivate::maximumSequenceLength'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumSequenceLength', value, int)
+    #  writes the data member int
+    #      QKeySequenceEditPrivate::maximumSequenceLength
+    self.uglySide.call(
+        'ritual_set_23QKeySequenceEditPrivate21maximumSequenceLength', value,
+    )
+
+  @prevKey.SET
+  def _setPrevKey(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QKeySequenceEditPrivate::prevKey'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('prevKey', value, int)
+    #  writes the data member int QKeySequenceEditPrivate::prevKey
+    self.uglySide.call('ritual_set_23QKeySequenceEditPrivate7prevKey', value)
+
+  @finishingKeyCombinations.SET
+  def _setFinishingKeyCombinations(
+      self,
+      value: QList[QKeyCombination],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QKeyCombination>
+    QKeySequenceEditPrivate::finishingKeyCombinations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QKeyCombination
+    if isinstance(value, (list, tuple)):
+      value = QList[QKeyCombination](value)
+    if not isinstance(value, QList[QKeyCombination]):
+      raise TypeException(
+          'finishingKeyCombinations', value, QList[QKeyCombination])
+    #  writes the data member QList<QKeyCombination>
+    #      QKeySequenceEditPrivate::finishingKeyCombinations
+    self.uglySide.call(
+        'ritual_set_23QKeySequenceEditPrivate24finishingKeyCombinations',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +291,21 @@ class QKeySequenceEditPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QKeySequenceEditPrivate::QKeySequenceEditPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qkeysequenceeditprivate.html
+    """
+    #  QKeySequenceEditPrivate::QKeySequenceEditPrivate()
+    self._noteCreation(QKeySequenceEditPrivate, lambda: Rituals.call(
+        'ritual_ZN23QKeySequenceEditPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

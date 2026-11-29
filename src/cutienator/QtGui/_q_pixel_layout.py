@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
+from ..occult import Rituals
 
 
 class QPixelLayout(CuteMixin, metaclass=MetaCute):
@@ -31,14 +36,35 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QPixelLayout yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QPixelLayout yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QPixelLayout that Python can
+  read are attributes, 3 in all: 'hasAlphaChannel', 'premultiplied', 'bpp';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QPixelLayout::~QPixelLayout()': the destructor: Python removes its
     C++ QPixelLayout by it, and has no other use for it.
+  - Qt's 'reads the data member RbSwapFunc QPixelLayout::rbSwap': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member ConvertFunc QPixelLayout::convertToARGB32PM':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member ConvertTo64Func
+    QPixelLayout::convertToRGBA64PM': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member FetchAndConvertPixelsFunc
+    QPixelLayout::fetchToARGB32PM': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member FetchAndConvertPixelsFunc64
+    QPixelLayout::fetchToRGBA64PM': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member ConvertAndStorePixelsFunc
+    QPixelLayout::storeFromARGB32PM': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member ConvertAndStorePixelsFunc
+    QPixelLayout::storeFromRGB32': gives a type Python has no way to take
+    yet.
 
   What to expect
   --------------
@@ -95,6 +121,14 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPixelLayout, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  hasAlphaChannel = Field()
+  premultiplied = Field()
+  bpp = Field()
 
   #  Virtual Variables
 
@@ -102,9 +136,68 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @hasAlphaChannel.GET
+  def _getHasAlphaChannel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPixelLayout::hasAlphaChannel'.
+    """
+    #  reads the data member bool QPixelLayout::hasAlphaChannel
+    return self.uglySide.call('ritual_get_12QPixelLayout15hasAlphaChannel')
+
+  @premultiplied.GET
+  def _getPremultiplied(self) -> bool:
+    """
+    Reads Qt's data member 'bool QPixelLayout::premultiplied'.
+    """
+    #  reads the data member bool QPixelLayout::premultiplied
+    return self.uglySide.call('ritual_get_12QPixelLayout13premultiplied')
+
+  @bpp.GET
+  def _getBpp(self) -> BPP:
+    """
+    Reads Qt's data member 'QPixelLayout::BPP QPixelLayout::bpp'.
+    """
+    #  reads the data member BPP QPixelLayout::bpp
+    return QPixelLayout.BPP(self.uglySide.call(
+        'ritual_get_12QPixelLayout3bpp',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @hasAlphaChannel.SET
+  def _setHasAlphaChannel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPixelLayout::hasAlphaChannel'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('hasAlphaChannel', value, bool)
+    #  writes the data member bool QPixelLayout::hasAlphaChannel
+    self.uglySide.call('ritual_set_12QPixelLayout15hasAlphaChannel', value)
+
+  @premultiplied.SET
+  def _setPremultiplied(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QPixelLayout::premultiplied'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('premultiplied', value, bool)
+    #  writes the data member bool QPixelLayout::premultiplied
+    self.uglySide.call('ritual_set_12QPixelLayout13premultiplied', value)
+
+  @bpp.SET
+  def _setBpp(self, value: BPP) -> None:
+    """
+    Writes Qt's data member 'QPixelLayout::BPP QPixelLayout::bpp'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPixelLayout.BPP):
+      raise TypeException('bpp', value, QPixelLayout.BPP)
+    #  writes the data member BPP QPixelLayout::bpp
+    self.uglySide.call('ritual_set_12QPixelLayout3bpp', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,9 +207,53 @@ class QPixelLayout(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPixelLayout:
+    """
+    Gives a new QPixelLayout made by Qt's copy constructor: a C++
+    QPixelLayout of its own, which Python owns, holding what this one holds.
+    """
+    return QPixelLayout(self)
+
+  def __deepcopy__(self, memo: dict) -> QPixelLayout:
+    """As '__copy__': C++ copies a QPixelLayout whole."""
+    return QPixelLayout(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPixelLayout::QPixelLayout()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixellayout.html#QPixelLayout
+    """
+    #  QPixelLayout::QPixelLayout()
+    self._noteCreation(QPixelLayout, lambda: Rituals.call(
+        'ritual_ZN12QPixelLayoutC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPixelLayout) -> None:
+    """
+    Notes what was given, for Qt's 'QPixelLayout::QPixelLayout(const
+    QPixelLayout &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpixellayout.html#QPixelLayout
+
+    Parameters
+    ----------
+
+    other : QPixelLayout
+      Passed on as a value: Qt reads the C++ QPixelLayout, which stays
+      Python's own.
+    """
+    #  QPixelLayout::QPixelLayout(const QPixelLayout &other)
+    self._noteCreation(QPixelLayout, lambda: Rituals.call(
+        'ritual_ZN12QPixelLayoutC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

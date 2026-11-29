@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -59,7 +62,11 @@ class QSvgFillStyle(QSvgStyleProperty):
   call so far, 12 names in all: 'apply', 'revert', 'type', 'setFillRule',
   'setFillOpacity', 'setBrush', 'qbrush', 'fillOpacity', 'fillRule',
   'paintServer', 'setPaintStyleId', 'paintStyleId'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's QSvgFillStyle
+  that Python can read are attributes, 10 in all: 'm_fill', 'm_oldFill',
+  'm_fillRule', 'm_oldFillRule', 'm_fillOpacity', 'm_oldFillOpacity',
+  'm_paintStyleId', 'm_fillRuleSet', 'm_fillOpacitySet', 'm_fillSet'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -113,12 +120,119 @@ class QSvgFillStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgFillStyle, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_fill = Field()
+  m_oldFill = Field()
+  m_fillRule = Field()
+  m_oldFillRule = Field()
+  m_fillOpacity = Field()
+  m_oldFillOpacity = Field()
+  m_paintStyleId = Field()
+  m_fillRuleSet = Field()
+  m_fillOpacitySet = Field()
+  m_fillSet = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_fill.GET
+  def _getM_fill(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QSvgFillStyle::m_fill' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSvgFillStyle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QSvgFillStyle::m_fill
+    address = self.uglySide.call('ritual_get_13QSvgFillStyle6m_fill')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_oldFill.GET
+  def _getM_oldFill(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QSvgFillStyle::m_oldFill' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSvgFillStyle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QBrush QSvgFillStyle::m_oldFill
+    address = self.uglySide.call('ritual_get_13QSvgFillStyle9m_oldFill')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_fillRule.GET
+  def _getM_fillRule(self) -> Qt.FillRule:
+    """
+    Reads Qt's data member 'Qt::FillRule QSvgFillStyle::m_fillRule'.
+    """
+    #  reads the data member Qt::FillRule QSvgFillStyle::m_fillRule
+    return Qt.FillRule(self.uglySide.call(
+        'ritual_get_13QSvgFillStyle10m_fillRule',
+    ))
+
+  @m_oldFillRule.GET
+  def _getM_oldFillRule(self) -> Qt.FillRule:
+    """
+    Reads Qt's data member 'Qt::FillRule QSvgFillStyle::m_oldFillRule'.
+    """
+    #  reads the data member Qt::FillRule QSvgFillStyle::m_oldFillRule
+    return Qt.FillRule(self.uglySide.call(
+        'ritual_get_13QSvgFillStyle13m_oldFillRule',
+    ))
+
+  @m_fillOpacity.GET
+  def _getM_fillOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFillStyle::m_fillOpacity'.
+    """
+    #  reads the data member qreal QSvgFillStyle::m_fillOpacity
+    return self.uglySide.call('ritual_get_13QSvgFillStyle13m_fillOpacity')
+
+  @m_oldFillOpacity.GET
+  def _getM_oldFillOpacity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QSvgFillStyle::m_oldFillOpacity'.
+    """
+    #  reads the data member qreal QSvgFillStyle::m_oldFillOpacity
+    return self.uglySide.call('ritual_get_13QSvgFillStyle16m_oldFillOpacity')
+
+  @m_paintStyleId.GET
+  def _getM_paintStyleId(self) -> str:
+    """
+    Reads Qt's data member 'QString QSvgFillStyle::m_paintStyleId'.
+    """
+    #  reads the data member QString QSvgFillStyle::m_paintStyleId
+    return self.uglySide.call('ritual_get_13QSvgFillStyle14m_paintStyleId')
+
+  @m_fillRuleSet.GET
+  def _getM_fillRuleSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgFillStyle::m_fillRuleSet'.
+    """
+    #  reads the data member uint QSvgFillStyle::m_fillRuleSet
+    return self.uglySide.call('ritual_get_13QSvgFillStyle13m_fillRuleSet')
+
+  @m_fillOpacitySet.GET
+  def _getM_fillOpacitySet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgFillStyle::m_fillOpacitySet'.
+    """
+    #  reads the data member uint QSvgFillStyle::m_fillOpacitySet
+    return self.uglySide.call('ritual_get_13QSvgFillStyle16m_fillOpacitySet')
+
+  @m_fillSet.GET
+  def _getM_fillSet(self) -> int:
+    """
+    Reads Qt's data member 'uint QSvgFillStyle::m_fillSet'.
+    """
+    #  reads the data member uint QSvgFillStyle::m_fillSet
+    return self.uglySide.call('ritual_get_13QSvgFillStyle9m_fillSet')
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -222,6 +336,124 @@ class QSvgFillStyle(QSvgStyleProperty):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_fill.SET
+  def _setM_fill(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QSvgFillStyle::m_fill'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_fill', value, QBrush)
+    #  writes the data member QBrush QSvgFillStyle::m_fill
+    self.uglySide.call(
+        'ritual_set_13QSvgFillStyle6m_fill', self._valueOf(value),
+    )
+
+  @m_oldFill.SET
+  def _setM_oldFill(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QSvgFillStyle::m_oldFill'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_oldFill', value, QBrush)
+    #  writes the data member QBrush QSvgFillStyle::m_oldFill
+    self.uglySide.call(
+        'ritual_set_13QSvgFillStyle9m_oldFill', self._valueOf(value),
+    )
+
+  @m_fillRule.SET
+  def _setM_fillRule(self, value: Qt.FillRule) -> None:
+    """
+    Writes Qt's data member 'Qt::FillRule QSvgFillStyle::m_fillRule'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FillRule):
+      raise TypeException('m_fillRule', value, Qt.FillRule)
+    #  writes the data member Qt::FillRule QSvgFillStyle::m_fillRule
+    self.uglySide.call('ritual_set_13QSvgFillStyle10m_fillRule', value.value)
+
+  @m_oldFillRule.SET
+  def _setM_oldFillRule(self, value: Qt.FillRule) -> None:
+    """
+    Writes Qt's data member 'Qt::FillRule QSvgFillStyle::m_oldFillRule'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.FillRule):
+      raise TypeException('m_oldFillRule', value, Qt.FillRule)
+    #  writes the data member Qt::FillRule QSvgFillStyle::m_oldFillRule
+    self.uglySide.call(
+        'ritual_set_13QSvgFillStyle13m_oldFillRule', value.value,
+    )
+
+  @m_fillOpacity.SET
+  def _setM_fillOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFillStyle::m_fillOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_fillOpacity', value, int, float)
+    #  writes the data member qreal QSvgFillStyle::m_fillOpacity
+    self.uglySide.call('ritual_set_13QSvgFillStyle13m_fillOpacity', value)
+
+  @m_oldFillOpacity.SET
+  def _setM_oldFillOpacity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QSvgFillStyle::m_oldFillOpacity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_oldFillOpacity', value, int, float)
+    #  writes the data member qreal QSvgFillStyle::m_oldFillOpacity
+    self.uglySide.call('ritual_set_13QSvgFillStyle16m_oldFillOpacity', value)
+
+  @m_paintStyleId.SET
+  def _setM_paintStyleId(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QSvgFillStyle::m_paintStyleId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_paintStyleId', value, str)
+    #  writes the data member QString QSvgFillStyle::m_paintStyleId
+    self.uglySide.call('ritual_set_13QSvgFillStyle14m_paintStyleId', value)
+
+  @m_fillRuleSet.SET
+  def _setM_fillRuleSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgFillStyle::m_fillRuleSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fillRuleSet', value, int)
+    #  writes the data member uint QSvgFillStyle::m_fillRuleSet
+    self.uglySide.call('ritual_set_13QSvgFillStyle13m_fillRuleSet', value)
+
+  @m_fillOpacitySet.SET
+  def _setM_fillOpacitySet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgFillStyle::m_fillOpacitySet'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fillOpacitySet', value, int)
+    #  writes the data member uint QSvgFillStyle::m_fillOpacitySet
+    self.uglySide.call('ritual_set_13QSvgFillStyle16m_fillOpacitySet', value)
+
+  @m_fillSet.SET
+  def _setM_fillSet(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSvgFillStyle::m_fillSet'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_fillSet', value, int)
+    #  writes the data member uint QSvgFillStyle::m_fillSet
+    self.uglySide.call('ritual_set_13QSvgFillStyle9m_fillSet', value)
+
   @overload(Qt.FillRule)
   def setFillRule(self, f: Qt.FillRule) -> None:
     """
@@ -301,6 +533,17 @@ class QSvgFillStyle(QSvgStyleProperty):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSvgFillStyle:
+    """
+    Gives a new QSvgFillStyle made by Qt's copy constructor: a C++
+    QSvgFillStyle of its own, which Python owns, holding what this one holds.
+    """
+    return QSvgFillStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgFillStyle:
+    """As '__copy__': C++ copies a QSvgFillStyle whole."""
+    return QSvgFillStyle(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -316,6 +559,26 @@ class QSvgFillStyle(QSvgStyleProperty):
     #  QSvgFillStyle::QSvgFillStyle()
     self._noteCreation(QSvgFillStyle, lambda: Rituals.call(
         'ritual_ZN13QSvgFillStyleC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgFillStyle) -> None:
+    """
+    Notes what was given, for Qt's 'QSvgFillStyle::QSvgFillStyle(const
+    QSvgFillStyle &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsvgfillstyle.html#QSvgFillStyle
+
+    Parameters
+    ----------
+
+    other : QSvgFillStyle
+      Passed on as a value: Qt reads the C++ QSvgFillStyle, which stays
+      Python's own.
+    """
+    #  QSvgFillStyle::QSvgFillStyle(const QSvgFillStyle &other)
+    self._noteCreation(QSvgFillStyle, lambda: Rituals.call(
+        'ritual_ZN13QSvgFillStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

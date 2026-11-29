@@ -99,3 +99,124 @@ void ritual_ZN21QQuickStackTransitionD1Ev(QQuickStackTransition *self) {
 
 #endif  // QT_CONFIG(quick_viewtransitions)
 #endif  // QT_CONFIG(quick_viewtransitions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_viewtransitions)
+#if QT_CONFIG(quick_viewtransitions)
+#include <QtCore/qrect.h>
+
+//  QQuickStackTransition::QQuickStackTransition()
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransitionC1Ev() {
+  return new QQuickStackTransition();
+}
+
+//  QQuickStackTransition::QQuickStackTransition(const QQuickStackTransition
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQuickStackTransition *ritual_ZN21QQuickStackTransitionC1ERKS_(
+    const QQuickStackTransition *other) {
+  return new QQuickStackTransition(*other);
+}
+
+//  reads the data member bool QQuickStackTransition::target
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickStackTransition6target(QQuickStackTransition *self) {
+  return self->target;
+}
+
+//  writes the data member bool QQuickStackTransition::target
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStackTransition6target(
+    QQuickStackTransition *self,
+    bool value) {
+  self->target = value;
+}
+
+//  reads the data member QQuickStackView::Status
+//      QQuickStackTransition::status
+extern "C" Q_DECL_EXPORT
+QQuickStackView::Status ritual_get_21QQuickStackTransition6status(
+    QQuickStackTransition *self) {
+  return self->status;
+}
+
+//  writes the data member QQuickStackView::Status
+//      QQuickStackTransition::status
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStackTransition6status(
+    QQuickStackTransition *self,
+    QQuickStackView::Status value) {
+  self->status = value;
+}
+
+//  reads the data member QQuickItemViewTransitioner::TransitionType
+//      QQuickStackTransition::type
+extern "C" Q_DECL_EXPORT
+QQuickItemViewTransitioner::TransitionType ritual_get_21QQuickStackTransition4type(
+    QQuickStackTransition *self) {
+  return self->type;
+}
+
+//  writes the data member QQuickItemViewTransitioner::TransitionType
+//      QQuickStackTransition::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStackTransition4type(
+    QQuickStackTransition *self,
+    QQuickItemViewTransitioner::TransitionType value) {
+  self->type = value;
+}
+
+//  reads the data member QRectF QQuickStackTransition::viewBounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_21QQuickStackTransition10viewBounds(
+    QQuickStackTransition *self) {
+  return &self->viewBounds;
+}
+
+//  writes the data member QRectF QQuickStackTransition::viewBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStackTransition10viewBounds(
+    QQuickStackTransition *self,
+    const QRectF *value) {
+  self->viewBounds = *value;
+}
+
+//  reads the data member QQuickStackElement * QQuickStackTransition::element
+extern "C" Q_DECL_EXPORT
+QQuickStackElement *ritual_get_21QQuickStackTransition7element(
+    QQuickStackTransition *self) {
+  return self->element;
+}
+
+//  writes the data member QQuickStackElement *
+//      QQuickStackTransition::element
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStackTransition7element(
+    QQuickStackTransition *self,
+    QQuickStackElement *value) {
+  self->element = value;
+}
+
+//  reads the data member QQuickTransition *
+//      QQuickStackTransition::transition
+extern "C" Q_DECL_EXPORT
+QQuickTransition *ritual_get_21QQuickStackTransition10transition(
+    QQuickStackTransition *self) {
+  return self->transition;
+}
+
+//  writes the data member QQuickTransition *
+//      QQuickStackTransition::transition
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickStackTransition10transition(
+    QQuickStackTransition *self,
+    QQuickTransition *value) {
+  self->transition = value;
+}
+
+#endif  // QT_CONFIG(quick_viewtransitions)
+#endif  // QT_CONFIG(quick_viewtransitions)

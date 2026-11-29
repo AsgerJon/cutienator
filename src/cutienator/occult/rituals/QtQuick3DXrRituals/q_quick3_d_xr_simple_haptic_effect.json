@@ -43,6 +43,24 @@
     ],
     "ritual_ZN28QQuick3DXrSimpleHapticEffect16frequencyChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_28QQuick3DXrSimpleHapticEffect11m_amplitude": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DXrSimpleHapticEffect11m_amplitude": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QQuick3DXrSimpleHapticEffect10m_duration": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DXrSimpleHapticEffect10m_duration": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_28QQuick3DXrSimpleHapticEffect11m_frequency": [
+      "float", "address"
+    ],
+    "ritual_set_28QQuick3DXrSimpleHapticEffect11m_frequency": [
+      "nothing", "address", "float"
     ]
   }
 }

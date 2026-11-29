@@ -145,3 +145,82 @@ void ritual_drop_QQuickParticleGroup__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuickParticleSystem *
+//      QQuickParticleGroup::m_system
+extern "C" Q_DECL_EXPORT
+QQuickParticleSystem *ritual_get_19QQuickParticleGroup8m_system(
+    QQuickParticleGroup *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuickParticleSystem *
+//      QQuickParticleGroup::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickParticleGroup8m_system(
+    QQuickParticleGroup *self,
+    QQuickParticleSystem *value) {
+  self->m_system = value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickParticleGroup::m_delayedRedirects
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_19QQuickParticleGroup18m_delayedRedirects(
+    QQuickParticleGroup *self) {
+  return &self->m_delayedRedirects;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickParticleGroup::m_delayedRedirects
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickParticleGroup18m_delayedRedirects(
+    QQuickParticleGroup *self,
+    const QList<QObject *> *value) {
+  self->m_delayedRedirects = *value;
+}
+
+//  QList<QQuickParticleGroup *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuickParticleGroup *> *ritual_list_make_QQuickParticleGroup_ptr() {
+  return new QList<QQuickParticleGroup *>();
+}
+
+//  void QList<QQuickParticleGroup *>::append(const QQuickParticleGroup *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuickParticleGroup_ptr(
+    QList<QQuickParticleGroup *> *self,
+    QQuickParticleGroup *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuickParticleGroup *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuickParticleGroup_ptr(
+    const QList<QQuickParticleGroup *> *self) {
+  return self->size();
+}
+
+//  const QQuickParticleGroup * &QList<QQuickParticleGroup *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QQuickParticleGroup *ritual_list_at_QQuickParticleGroup_ptr(
+    const QList<QQuickParticleGroup *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuickParticleGroup *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuickParticleGroup_ptr(
+    QList<QQuickParticleGroup *> *self) {
+  delete self;
+}

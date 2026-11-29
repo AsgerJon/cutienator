@@ -16,8 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class QDBusAdaptorConnector(QObject):
   Every function of Qt's QDBusAdaptorConnector that has a ritual and that
   Python can call so far, 4 names in all: 'metaObject', 'relaySlot',
   'polish', 'relaySignal'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QDBusAdaptorConnector that Python can read are attributes, 2 in all:
+  'adaptors', 'waitingForPolish'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,9 +114,10 @@ class QDBusAdaptorConnector(QObject):
     -----------
 
     Every function of Qt's QDBusAdaptorConnector::AdaptorData that has a
-    ritual and that Python can call so far, 1 name in all: '__lt__'. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    ritual and that Python can call so far, 1 name in all: '__lt__'. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QDBusAdaptorConnector::AdaptorData that Python can read are attributes, 2
+    in all: 'interface', 'adaptor'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -163,6 +169,14 @@ class QDBusAdaptorConnector(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDBusAdaptorConnector::AdaptorData, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    interface = Field()
+    adaptor = Field()
 
     #  Virtual Variables
 
@@ -170,9 +184,69 @@ class QDBusAdaptorConnector(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @interface.GET
+    def _getInterface(self) -> Optional[str]:
+      """
+      Reads Qt's data member 'const char *
+      QDBusAdaptorConnector::AdaptorData::interface'.
+      """
+      #  reads the data member const char *
+      #      QDBusAdaptorConnector::AdaptorData::interface
+      chars = self.uglySide.call(
+          'ritual_get_21QDBusAdaptorConnector11AdaptorData9interface',
+      )
+      return None if not chars else ctypes.string_at(chars).decode()
+
+    @adaptor.GET
+    def _getAdaptor(self) -> Optional[QDBusAbstractAdaptor]:
+      """
+      Reads Qt's data member 'QDBusAbstractAdaptor *
+      QDBusAdaptorConnector::AdaptorData::adaptor'.
+      """
+      #  reads the data member QDBusAbstractAdaptor *
+      #      QDBusAdaptorConnector::AdaptorData::adaptor
+      address = self.uglySide.call(
+          'ritual_get_21QDBusAdaptorConnector11AdaptorData7adaptor',
+      )
+      from . import QDBusAbstractAdaptor
+      return QDBusAbstractAdaptor._cuteAt(address)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @interface.SET
+    def _setInterface(self, value: str) -> None:
+      """
+      Writes Qt's data member 'const char *
+      QDBusAdaptorConnector::AdaptorData::interface'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('interface', value, str)
+      #  writes the data member const char *
+      #      QDBusAdaptorConnector::AdaptorData::interface
+      self.uglySide.call(
+          'ritual_set_21QDBusAdaptorConnector11AdaptorData9interface',
+          self._bytesOf(value),
+      )
+
+    @adaptor.SET
+    def _setAdaptor(self, value: QDBusAbstractAdaptor) -> None:
+      """
+      Writes Qt's data member 'QDBusAbstractAdaptor *
+      QDBusAdaptorConnector::AdaptorData::adaptor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QDBusAbstractAdaptor
+      if not isinstance(value, (QDBusAbstractAdaptor, NoneType)):
+        raise TypeException('adaptor', value, QDBusAbstractAdaptor, NoneType)
+      #  writes the data member QDBusAbstractAdaptor *
+      #      QDBusAdaptorConnector::AdaptorData::adaptor
+      self.uglySide.call(
+          'ritual_set_21QDBusAdaptorConnector11AdaptorData7adaptor',
+          self._addressOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +255,18 @@ class QDBusAdaptorConnector(QObject):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> AdaptorData:
+      """
+      Gives a new QDBusAdaptorConnector::AdaptorData made by Qt's copy
+      constructor: a C++ QDBusAdaptorConnector::AdaptorData of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QDBusAdaptorConnector.AdaptorData(self)
+
+    def __deepcopy__(self, memo: dict) -> AdaptorData:
+      """As '__copy__': C++ copies a QDBusAdaptorConnector::AdaptorData whole."""
+      return QDBusAdaptorConnector.AdaptorData(self)
 
     @overload(THIS)
     def __lt__(self, other: QDBusAdaptorConnector.AdaptorData) -> bool:
@@ -265,6 +351,48 @@ class QDBusAdaptorConnector(QObject):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusAdaptorConnector::AdaptorData::AdaptorData()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusadaptorconnector-adaptordata.html
+      """
+      #  QDBusAdaptorConnector::AdaptorData::AdaptorData()
+      self._noteCreation(
+          QDBusAdaptorConnector.AdaptorData, lambda: Rituals.call(
+              'ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QDBusAdaptorConnector.AdaptorData) -> None:
+      """
+      Notes what was given, for Qt's
+      'QDBusAdaptorConnector::AdaptorData::AdaptorData(const
+      QDBusAdaptorConnector::AdaptorData &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdbusadaptorconnector-adaptordata.html
+
+      Parameters
+      ----------
+
+      other : QDBusAdaptorConnector.AdaptorData
+        Passed on as a value: Qt reads the C++
+        QDBusAdaptorConnector::AdaptorData, which stays Python's own.
+      """
+      #  QDBusAdaptorConnector::AdaptorData::AdaptorData(const
+      #      QDBusAdaptorConnector::AdaptorData &other)
+      self._noteCreation(
+          QDBusAdaptorConnector.AdaptorData, lambda: Rituals.call(
+              'ritual_ZN21QDBusAdaptorConnector11AdaptorDataC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,12 +435,43 @@ class QDBusAdaptorConnector(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusAdaptorConnector, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  adaptors = Field()
+  waitingForPolish = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @adaptors.GET
+  def _getAdaptors(self) -> QList[AdaptorData]:
+    """
+    Reads Qt's data member 'QDBusAdaptorConnector::AdaptorMap
+    QDBusAdaptorConnector::adaptors' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QDBusAdaptorConnector. It keeps this object alive while it is held.
+    """
+    #  reads the data member AdaptorMap QDBusAdaptorConnector::adaptors
+    address = self.uglySide.call(
+        'ritual_get_21QDBusAdaptorConnector8adaptors',
+    )
+    return QList[QDBusAdaptorConnector.AdaptorData]._cuteInside(address, self)
+
+  @waitingForPolish.GET
+  def _getWaitingForPolish(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDBusAdaptorConnector::waitingForPolish'.
+    """
+    #  reads the data member bool QDBusAdaptorConnector::waitingForPolish
+    return self.uglySide.call(
+        'ritual_get_21QDBusAdaptorConnector16waitingForPolish',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -339,6 +498,36 @@ class QDBusAdaptorConnector(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @adaptors.SET
+  def _setAdaptors(self, value: QList[AdaptorData]) -> None:
+    """
+    Writes Qt's data member 'QDBusAdaptorConnector::AdaptorMap
+    QDBusAdaptorConnector::adaptors'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QDBusAdaptorConnector.AdaptorData](value)
+    if not isinstance(value, QList[QDBusAdaptorConnector.AdaptorData]):
+      raise TypeException(
+          'adaptors', value, QList[QDBusAdaptorConnector.AdaptorData])
+    #  writes the data member AdaptorMap QDBusAdaptorConnector::adaptors
+    self.uglySide.call(
+        'ritual_set_21QDBusAdaptorConnector8adaptors', self._valueOf(value),
+    )
+
+  @waitingForPolish.SET
+  def _setWaitingForPolish(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDBusAdaptorConnector::waitingForPolish'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('waitingForPolish', value, bool)
+    #  writes the data member bool QDBusAdaptorConnector::waitingForPolish
+    self.uglySide.call(
+        'ritual_set_21QDBusAdaptorConnector16waitingForPolish', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import Qt, QObjectPrivate
 
 
 class QQmlSorterBasePrivate(QObjectPrivate):
@@ -32,7 +34,9 @@ class QQmlSorterBasePrivate(QObjectPrivate):
   -----------
 
   No function of Qt's QQmlSorterBasePrivate yet. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQmlSorterBasePrivate
+  that Python can read are attributes, 4 in all: 'm_enabled', 'm_sortOrder',
+  'm_sorterPriority', 'm_sortColumn'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +78,15 @@ class QQmlSorterBasePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSorterBasePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_enabled = Field()
+  m_sortOrder = Field()
+  m_sorterPriority = Field()
+  m_sortColumn = Field()
 
   #  Virtual Variables
 
@@ -81,9 +94,100 @@ class QQmlSorterBasePrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlSorterBasePrivate::m_enabled'.
+    """
+    #  reads the data member bool QQmlSorterBasePrivate::m_enabled
+    return self.uglySide.call('ritual_get_21QQmlSorterBasePrivate9m_enabled')
+
+  @m_sortOrder.GET
+  def _getM_sortOrder(self) -> Qt.SortOrder:
+    """
+    Reads Qt's data member 'Qt::SortOrder
+    QQmlSorterBasePrivate::m_sortOrder'.
+    """
+    #  reads the data member Qt::SortOrder QQmlSorterBasePrivate::m_sortOrder
+    return Qt.SortOrder(self.uglySide.call(
+        'ritual_get_21QQmlSorterBasePrivate11m_sortOrder',
+    ))
+
+  @m_sorterPriority.GET
+  def _getM_sorterPriority(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlSorterBasePrivate::m_sorterPriority'.
+    """
+    #  reads the data member int QQmlSorterBasePrivate::m_sorterPriority
+    return self.uglySide.call(
+        'ritual_get_21QQmlSorterBasePrivate16m_sorterPriority',
+    )
+
+  @m_sortColumn.GET
+  def _getM_sortColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlSorterBasePrivate::m_sortColumn'.
+    """
+    #  reads the data member int QQmlSorterBasePrivate::m_sortColumn
+    return self.uglySide.call(
+        'ritual_get_21QQmlSorterBasePrivate12m_sortColumn',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlSorterBasePrivate::m_enabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool QQmlSorterBasePrivate::m_enabled
+    self.uglySide.call('ritual_set_21QQmlSorterBasePrivate9m_enabled', value)
+
+  @m_sortOrder.SET
+  def _setM_sortOrder(self, value: Qt.SortOrder) -> None:
+    """
+    Writes Qt's data member 'Qt::SortOrder
+    QQmlSorterBasePrivate::m_sortOrder'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.SortOrder):
+      raise TypeException('m_sortOrder', value, Qt.SortOrder)
+    #  writes the data member Qt::SortOrder
+    #      QQmlSorterBasePrivate::m_sortOrder
+    self.uglySide.call(
+        'ritual_set_21QQmlSorterBasePrivate11m_sortOrder', value.value,
+    )
+
+  @m_sorterPriority.SET
+  def _setM_sorterPriority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlSorterBasePrivate::m_sorterPriority'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sorterPriority', value, int)
+    #  writes the data member int QQmlSorterBasePrivate::m_sorterPriority
+    self.uglySide.call(
+        'ritual_set_21QQmlSorterBasePrivate16m_sorterPriority', value,
+    )
+
+  @m_sortColumn.SET
+  def _setM_sortColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlSorterBasePrivate::m_sortColumn'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sortColumn', value, int)
+    #  writes the data member int QQmlSorterBasePrivate::m_sortColumn
+    self.uglySide.call(
+        'ritual_set_21QQmlSorterBasePrivate12m_sortColumn', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

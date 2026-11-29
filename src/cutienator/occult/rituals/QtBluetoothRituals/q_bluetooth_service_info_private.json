@@ -16,6 +16,42 @@
     ],
     "ritual_take_QBluetoothServiceInfoPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate10deviceInfo": [
+      "address", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate10deviceInfo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate7service": [
+      "address", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate7service": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate13serviceRecord": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate13serviceRecord": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate19currentLocalAdapter": [
+      "address", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate19currentLocalAdapter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate11profilePath": [
+      "text", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate11profilePath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QBluetoothServiceInfoPrivate10registered": [
+      "bool", "address"
+    ],
+    "ritual_set_28QBluetoothServiceInfoPrivate10registered": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -13,6 +13,22 @@
     ],
     "ritual_ZN34QSslDiffieHellmanParametersPrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN34QSslDiffieHellmanParametersPrivateC1Ev": ["address"],
+    "ritual_ZN34QSslDiffieHellmanParametersPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_34QSslDiffieHellmanParametersPrivate5error": [
+      "int", "address"
+    ],
+    "ritual_set_34QSslDiffieHellmanParametersPrivate5error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_34QSslDiffieHellmanParametersPrivate7derData": [
+      "address", "address"
+    ],
+    "ritual_set_34QSslDiffieHellmanParametersPrivate7derData": [
+      "nothing", "address", "address"
     ]
   }
 }

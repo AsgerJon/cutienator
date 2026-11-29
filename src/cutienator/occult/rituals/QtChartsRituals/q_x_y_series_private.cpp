@@ -273,3 +273,264 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QXYSeriesPrivate__QList_qreal(QList<qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qpen.h>
+#include <QtGui/qcolor.h>
+#include <QtGui/qbrush.h>
+#include <QtGui/qfont.h>
+#include <QtGui/qimage.h>
+
+//  reads the data member QList<QPointF> QXYSeriesPrivate::m_points
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_16QXYSeriesPrivate8m_points(
+    QXYSeriesPrivate *self) {
+  return &self->m_points;
+}
+
+//  writes the data member QList<QPointF> QXYSeriesPrivate::m_points
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate8m_points(
+    QXYSeriesPrivate *self,
+    const QList<QPointF> *value) {
+  self->m_points = *value;
+}
+
+//  reads the data member QPen QXYSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_16QXYSeriesPrivate5m_pen(QXYSeriesPrivate *self) {
+  return &self->m_pen;
+}
+
+//  writes the data member QPen QXYSeriesPrivate::m_pen
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate5m_pen(
+    QXYSeriesPrivate *self,
+    const QPen *value) {
+  self->m_pen = *value;
+}
+
+//  reads the data member QColor QXYSeriesPrivate::m_selectedColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QXYSeriesPrivate15m_selectedColor(
+    QXYSeriesPrivate *self) {
+  return &self->m_selectedColor;
+}
+
+//  writes the data member QColor QXYSeriesPrivate::m_selectedColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate15m_selectedColor(
+    QXYSeriesPrivate *self,
+    const QColor *value) {
+  self->m_selectedColor = *value;
+}
+
+//  reads the data member QBrush QXYSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_16QXYSeriesPrivate7m_brush(QXYSeriesPrivate *self) {
+  return &self->m_brush;
+}
+
+//  writes the data member QBrush QXYSeriesPrivate::m_brush
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate7m_brush(
+    QXYSeriesPrivate *self,
+    const QBrush *value) {
+  self->m_brush = *value;
+}
+
+//  reads the data member bool QXYSeriesPrivate::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QXYSeriesPrivate15m_pointsVisible(QXYSeriesPrivate *self) {
+  return self->m_pointsVisible;
+}
+
+//  writes the data member bool QXYSeriesPrivate::m_pointsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate15m_pointsVisible(
+    QXYSeriesPrivate *self,
+    bool value) {
+  self->m_pointsVisible = value;
+}
+
+//  reads the data member QString QXYSeriesPrivate::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QXYSeriesPrivate19m_pointLabelsFormat(
+    QXYSeriesPrivate *self) {
+  return new QString(self->m_pointLabelsFormat);
+}
+
+//  writes the data member QString QXYSeriesPrivate::m_pointLabelsFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate19m_pointLabelsFormat(
+    QXYSeriesPrivate *self,
+    const QString *value) {
+  self->m_pointLabelsFormat = *value;
+}
+
+//  reads the data member bool QXYSeriesPrivate::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QXYSeriesPrivate20m_pointLabelsVisible(
+    QXYSeriesPrivate *self) {
+  return self->m_pointLabelsVisible;
+}
+
+//  writes the data member bool QXYSeriesPrivate::m_pointLabelsVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate20m_pointLabelsVisible(
+    QXYSeriesPrivate *self,
+    bool value) {
+  self->m_pointLabelsVisible = value;
+}
+
+//  reads the data member QFont QXYSeriesPrivate::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_16QXYSeriesPrivate17m_pointLabelsFont(
+    QXYSeriesPrivate *self) {
+  return &self->m_pointLabelsFont;
+}
+
+//  writes the data member QFont QXYSeriesPrivate::m_pointLabelsFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate17m_pointLabelsFont(
+    QXYSeriesPrivate *self,
+    const QFont *value) {
+  self->m_pointLabelsFont = *value;
+}
+
+//  reads the data member QColor QXYSeriesPrivate::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_16QXYSeriesPrivate18m_pointLabelsColor(
+    QXYSeriesPrivate *self) {
+  return &self->m_pointLabelsColor;
+}
+
+//  writes the data member QColor QXYSeriesPrivate::m_pointLabelsColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate18m_pointLabelsColor(
+    QXYSeriesPrivate *self,
+    const QColor *value) {
+  self->m_pointLabelsColor = *value;
+}
+
+//  reads the data member bool QXYSeriesPrivate::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QXYSeriesPrivate21m_pointLabelsClipping(
+    QXYSeriesPrivate *self) {
+  return self->m_pointLabelsClipping;
+}
+
+//  writes the data member bool QXYSeriesPrivate::m_pointLabelsClipping
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate21m_pointLabelsClipping(
+    QXYSeriesPrivate *self,
+    bool value) {
+  self->m_pointLabelsClipping = value;
+}
+
+//  reads the data member QImage QXYSeriesPrivate::m_lightMarker
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_16QXYSeriesPrivate13m_lightMarker(
+    QXYSeriesPrivate *self) {
+  return &self->m_lightMarker;
+}
+
+//  writes the data member QImage QXYSeriesPrivate::m_lightMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate13m_lightMarker(
+    QXYSeriesPrivate *self,
+    const QImage *value) {
+  self->m_lightMarker = *value;
+}
+
+//  reads the data member QImage QXYSeriesPrivate::m_selectedLightMarker
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_16QXYSeriesPrivate21m_selectedLightMarker(
+    QXYSeriesPrivate *self) {
+  return &self->m_selectedLightMarker;
+}
+
+//  writes the data member QImage QXYSeriesPrivate::m_selectedLightMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate21m_selectedLightMarker(
+    QXYSeriesPrivate *self,
+    const QImage *value) {
+  self->m_selectedLightMarker = *value;
+}
+
+//  reads the data member QPen QXYSeriesPrivate::m_bestFitLinePen
+extern "C" Q_DECL_EXPORT
+QPen *ritual_get_16QXYSeriesPrivate16m_bestFitLinePen(
+    QXYSeriesPrivate *self) {
+  return &self->m_bestFitLinePen;
+}
+
+//  writes the data member QPen QXYSeriesPrivate::m_bestFitLinePen
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate16m_bestFitLinePen(
+    QXYSeriesPrivate *self,
+    const QPen *value) {
+  self->m_bestFitLinePen = *value;
+}
+
+//  reads the data member bool QXYSeriesPrivate::m_bestFitLineVisible
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QXYSeriesPrivate20m_bestFitLineVisible(
+    QXYSeriesPrivate *self) {
+  return self->m_bestFitLineVisible;
+}
+
+//  writes the data member bool QXYSeriesPrivate::m_bestFitLineVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate20m_bestFitLineVisible(
+    QXYSeriesPrivate *self,
+    bool value) {
+  self->m_bestFitLineVisible = value;
+}
+
+//  reads the data member qreal QXYSeriesPrivate::m_markerSize
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QXYSeriesPrivate12m_markerSize(QXYSeriesPrivate *self) {
+  return self->m_markerSize;
+}
+
+//  writes the data member qreal QXYSeriesPrivate::m_markerSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate12m_markerSize(
+    QXYSeriesPrivate *self,
+    qreal value) {
+  self->m_markerSize = value;
+}
+
+//  reads the data member bool QXYSeriesPrivate::m_markerSizeDefault
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QXYSeriesPrivate19m_markerSizeDefault(
+    QXYSeriesPrivate *self) {
+  return self->m_markerSizeDefault;
+}
+
+//  writes the data member bool QXYSeriesPrivate::m_markerSizeDefault
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate19m_markerSizeDefault(
+    QXYSeriesPrivate *self,
+    bool value) {
+  self->m_markerSizeDefault = value;
+}
+
+//  reads the data member QList<qreal> QXYSeriesPrivate::m_colorByData
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_16QXYSeriesPrivate13m_colorByData(
+    QXYSeriesPrivate *self) {
+  return &self->m_colorByData;
+}
+
+//  writes the data member QList<qreal> QXYSeriesPrivate::m_colorByData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QXYSeriesPrivate13m_colorByData(
+    QXYSeriesPrivate *self,
+    const QList<double> *value) {
+  self->m_colorByData = *value;
+}

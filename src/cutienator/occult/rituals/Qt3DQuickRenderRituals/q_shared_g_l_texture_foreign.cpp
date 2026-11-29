@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN23QSharedGLTextureForeignD1Ev(QSharedGLTextureForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSharedGLTextureForeign::QSharedGLTextureForeign()
+extern "C" Q_DECL_EXPORT
+QSharedGLTextureForeign *ritual_ZN23QSharedGLTextureForeignC1Ev() {
+  return new QSharedGLTextureForeign();
+}
+
+//  QSharedGLTextureForeign::QSharedGLTextureForeign(const
+//      QSharedGLTextureForeign &other)
+extern "C" Q_DECL_EXPORT
+QSharedGLTextureForeign *ritual_ZN23QSharedGLTextureForeignC1ERKS_(
+    const QSharedGLTextureForeign *other) {
+  return new QSharedGLTextureForeign(*other);
+}

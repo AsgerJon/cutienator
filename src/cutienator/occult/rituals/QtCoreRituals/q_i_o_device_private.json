@@ -63,6 +63,72 @@
     ],
     "ritual_own_ZN16QIODevicePrivate4peekEx": [
       "address", "address", "long long"
+    ],
+    "ritual_get_16QIODevicePrivate3pos": ["long long", "address"],
+    "ritual_set_16QIODevicePrivate3pos": ["nothing", "address", "long long"],
+    "ritual_get_16QIODevicePrivate9devicePos": ["long long", "address"],
+    "ritual_set_16QIODevicePrivate9devicePos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QIODevicePrivate14transactionPos": ["long long", "address"],
+    "ritual_set_16QIODevicePrivate14transactionPos": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_16QIODevicePrivate6buffer": ["address", "address"],
+    "ritual_set_16QIODevicePrivate6buffer": ["nothing", "address", "address"],
+    "ritual_get_16QIODevicePrivate11writeBuffer": ["address", "address"],
+    "ritual_set_16QIODevicePrivate11writeBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QIODevicePrivate17currentWriteChunk": [
+      "address", "address"
+    ],
+    "ritual_set_16QIODevicePrivate17currentWriteChunk": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QIODevicePrivate16readChannelCount": ["int", "address"],
+    "ritual_set_16QIODevicePrivate16readChannelCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QIODevicePrivate17writeChannelCount": ["int", "address"],
+    "ritual_set_16QIODevicePrivate17writeChannelCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QIODevicePrivate18currentReadChannel": ["int", "address"],
+    "ritual_set_16QIODevicePrivate18currentReadChannel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QIODevicePrivate19currentWriteChannel": ["int", "address"],
+    "ritual_set_16QIODevicePrivate19currentWriteChannel": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QIODevicePrivate19readBufferChunkSize": ["int", "address"],
+    "ritual_set_16QIODevicePrivate19readBufferChunkSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QIODevicePrivate20writeBufferChunkSize": ["int", "address"],
+    "ritual_set_16QIODevicePrivate20writeBufferChunkSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QIODevicePrivate11errorString": ["text", "address"],
+    "ritual_set_16QIODevicePrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QIODevicePrivate8openMode": ["int", "address"],
+    "ritual_set_16QIODevicePrivate8openMode": ["nothing", "address", "int"],
+    "ritual_get_16QIODevicePrivate18transactionStarted": ["bool", "address"],
+    "ritual_set_16QIODevicePrivate18transactionStarted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QIODevicePrivate22baseReadLineDataCalled": [
+      "bool", "address"
+    ],
+    "ritual_set_16QIODevicePrivate22baseReadLineDataCalled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QIODevicePrivate10accessMode": ["unsigned char", "address"],
+    "ritual_set_16QIODevicePrivate10accessMode": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

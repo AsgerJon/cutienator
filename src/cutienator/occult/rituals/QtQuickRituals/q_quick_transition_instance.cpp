@@ -344,3 +344,24 @@ bool ritual_take_QQuickTransitionInstance(
     void *call) {
   return static_cast<CuteQQuickTransitionInstance *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractAnimationJob *
+//      QQuickTransitionInstance::m_anim
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationJob *ritual_get_24QQuickTransitionInstance6m_anim(
+    QQuickTransitionInstance *self) {
+  return self->m_anim;
+}
+
+//  writes the data member QAbstractAnimationJob *
+//      QQuickTransitionInstance::m_anim
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickTransitionInstance6m_anim(
+    QQuickTransitionInstance *self,
+    QAbstractAnimationJob *value) {
+  self->m_anim = value;
+}

@@ -36,6 +36,9 @@ class QQuickStyledText(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QQuickStyledText::~QQuickStyledText()': the destructor: Python
     never removes a C++ QQuickStyledText.
+  - Qt's 'reads the data member QQuickStyledTextPrivate *
+    QQuickStyledText::d': gives 'QQuickStyledTextPrivate', which has no cute
+    class yet.
 
   What has no ritual
   ------------------

@@ -38,3 +38,44 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QCanBusFrame9TimeStampD1Ev(QCanBusFrame::TimeStamp *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QCanBusFrame::TimeStamp::TimeStamp(const QCanBusFrame::TimeStamp &other)
+extern "C" Q_DECL_EXPORT
+QCanBusFrame::TimeStamp *ritual_ZN12QCanBusFrame9TimeStampC1ERKS0_(
+    const QCanBusFrame::TimeStamp *other) {
+  return new QCanBusFrame::TimeStamp(*other);
+}
+
+//  reads the data member qint64 QCanBusFrame::TimeStamp::secs
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_12QCanBusFrame9TimeStamp4secs(
+    QCanBusFrame::TimeStamp *self) {
+  return self->secs;
+}
+
+//  writes the data member qint64 QCanBusFrame::TimeStamp::secs
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame9TimeStamp4secs(
+    QCanBusFrame::TimeStamp *self,
+    qint64 value) {
+  self->secs = value;
+}
+
+//  reads the data member qint64 QCanBusFrame::TimeStamp::usecs
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_12QCanBusFrame9TimeStamp5usecs(
+    QCanBusFrame::TimeStamp *self) {
+  return self->usecs;
+}
+
+//  writes the data member qint64 QCanBusFrame::TimeStamp::usecs
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QCanBusFrame9TimeStamp5usecs(
+    QCanBusFrame::TimeStamp *self,
+    qint64 value) {
+  self->usecs = value;
+}

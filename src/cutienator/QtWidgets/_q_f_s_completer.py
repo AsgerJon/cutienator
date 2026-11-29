@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QFSCompleter(QCompleter):
 
   Every function of Qt's QFSCompleter that has a ritual and that Python can
   call so far, 2 names in all: 'pathFromIndex', 'splitPath'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFSCompleter that Python can read are attributes, 2 in all: 'proxyModel',
+  'sourceModel'; see the section 'NAMESPACE'.
 
   What to expect
   --------------
@@ -91,12 +95,39 @@ class QFSCompleter(QCompleter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFSCompleter, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  proxyModel = Field()
+  sourceModel = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyModel.GET
+  def _getProxyModel(self) -> Optional[QAbstractProxyModel]:
+    """
+    Reads Qt's data member 'QAbstractProxyModel * QFSCompleter::proxyModel'.
+    """
+    #  reads the data member QAbstractProxyModel * QFSCompleter::proxyModel
+    address = self.uglySide.call('ritual_get_12QFSCompleter10proxyModel')
+    from ..QtCore import QAbstractProxyModel
+    return QAbstractProxyModel._cuteAt(address)
+
+  @sourceModel.GET
+  def _getSourceModel(self) -> Optional[QFileSystemModel]:
+    """
+    Reads Qt's data member 'QFileSystemModel * QFSCompleter::sourceModel'.
+    """
+    #  reads the data member QFileSystemModel * QFSCompleter::sourceModel
+    address = self.uglySide.call('ritual_get_12QFSCompleter11sourceModel')
+    from ..QtGui import QFileSystemModel
+    return QFileSystemModel._cuteAt(address)
 
   @overload(QModelIndex)
   def pathFromIndex(self, index: QModelIndex) -> str:
@@ -154,6 +185,34 @@ class QFSCompleter(QCompleter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @proxyModel.SET
+  def _setProxyModel(self, value: QAbstractProxyModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractProxyModel * QFSCompleter::proxyModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractProxyModel
+    if not isinstance(value, (QAbstractProxyModel, NoneType)):
+      raise TypeException('proxyModel', value, QAbstractProxyModel, NoneType)
+    #  writes the data member QAbstractProxyModel * QFSCompleter::proxyModel
+    self.uglySide.call(
+        'ritual_set_12QFSCompleter10proxyModel', self._addressOf(value),
+    )
+
+  @sourceModel.SET
+  def _setSourceModel(self, value: QFileSystemModel) -> None:
+    """
+    Writes Qt's data member 'QFileSystemModel * QFSCompleter::sourceModel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFileSystemModel
+    if not isinstance(value, (QFileSystemModel, NoneType)):
+      raise TypeException('sourceModel', value, QFileSystemModel, NoneType)
+    #  writes the data member QFileSystemModel * QFSCompleter::sourceModel
+    self.uglySide.call(
+        'ritual_set_12QFSCompleter11sourceModel', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

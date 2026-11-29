@@ -36,3 +36,69 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QStyleOptionTitleBarD1Ev(QStyleOptionTitleBar *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtGui/qicon.h>
+
+//  reads the data member QString QStyleOptionTitleBar::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QStyleOptionTitleBar4text(QStyleOptionTitleBar *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QStyleOptionTitleBar::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionTitleBar4text(
+    QStyleOptionTitleBar *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QIcon QStyleOptionTitleBar::icon
+extern "C" Q_DECL_EXPORT
+QIcon *ritual_get_20QStyleOptionTitleBar4icon(QStyleOptionTitleBar *self) {
+  return &self->icon;
+}
+
+//  writes the data member QIcon QStyleOptionTitleBar::icon
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionTitleBar4icon(
+    QStyleOptionTitleBar *self,
+    const QIcon *value) {
+  self->icon = *value;
+}
+
+//  reads the data member int QStyleOptionTitleBar::titleBarState
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStyleOptionTitleBar13titleBarState(
+    QStyleOptionTitleBar *self) {
+  return self->titleBarState;
+}
+
+//  writes the data member int QStyleOptionTitleBar::titleBarState
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionTitleBar13titleBarState(
+    QStyleOptionTitleBar *self,
+    int value) {
+  self->titleBarState = value;
+}
+
+//  reads the data member Qt::WindowFlags QStyleOptionTitleBar::titleBarFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStyleOptionTitleBar13titleBarFlags(
+    QStyleOptionTitleBar *self) {
+  return static_cast<int>(self->titleBarFlags.toInt());
+}
+
+//  writes the data member Qt::WindowFlags
+//      QStyleOptionTitleBar::titleBarFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStyleOptionTitleBar13titleBarFlags(
+    QStyleOptionTitleBar *self,
+    int value) {
+  self->titleBarFlags = QFlags<Qt::WindowType>::fromInt(value);
+}

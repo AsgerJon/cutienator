@@ -45,18 +45,16 @@ class QTextCodec(QStringConverterBase):
   -----------
 
   Every function of Qt's QTextCodec that has a ritual and that Python can
-  call so far, 16 names in all: 'codecForName', 'codecForMib',
-  'availableCodecs', 'codecForLocale', 'setCodecForLocale', 'codecForTr',
-  'codecForHtml', 'codecForUtfText', 'canEncode', 'toUnicode', 'fromUnicode',
-  'makeDecoder', 'makeEncoder', 'name', 'aliases', 'mibEnum'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  call so far, 17 names in all: 'codecForName', 'codecForMib',
+  'availableCodecs', 'availableMibs', 'codecForLocale', 'setCodecForLocale',
+  'codecForTr', 'codecForHtml', 'codecForUtfText', 'canEncode', 'toUnicode',
+  'fromUnicode', 'makeDecoder', 'makeEncoder', 'name', 'aliases', 'mibEnum'.
+  None can be made from Python: one comes out of a function of another class
+  that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QList<int> QTextCodec::availableMibs()': gives a type Python has no
-    way to take yet.
   - Qt's 'bool QTextCodec::canEncode(QStringView a0) const': takes in Python
     what 'bool QTextCodec::canEncode(const QString &a0) const' takes.
   - Qt's 'QByteArray QTextCodec::fromUnicode(QStringView uc) const': takes in
@@ -95,8 +93,8 @@ class QTextCodec(QStringConverterBase):
     is as in C++.
   - Python never removes the C++ QTextCodec.
   - Each name of Qt's QTextCodec that has no cute function yet, '__init__',
-    'availableMibs', 'convertFromUnicode', 'convertToUnicode', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'convertFromUnicode', 'convertToUnicode', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +201,23 @@ class QTextCodec(QStringConverterBase):
     address = Rituals.call('ritual_ZN10QTextCodec15availableCodecsEv')
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
+
+  @staticmethod
+  def availableMibs() -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QTextCodec::availableMibs()'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#availableMibs
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QTextCodec::availableMibs()
+    address = Rituals.call('ritual_ZN10QTextCodec13availableMibsEv')
+    return QList[int]._cuteOwning(address)
 
   @staticmethod
   def codecForLocale() -> Optional[QTextCodec]:
@@ -730,17 +745,6 @@ class QTextCodec(QStringConverterBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  def availableMibs(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QTextCodec::availableMibs()': gives a type Python has no
-    way to take yet.
-    """
-    raise NotImplementedError(
-        "'QTextCodec.availableMibs' has no cute function yet. Qt's "
-        "'QList<int> QTextCodec::availableMibs()': gives a type Python has "
-        "no way to take yet.")
-
-  @staticmethod
   def convertFromUnicode(*__, **_) -> Never:
     """
     Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in, int
@@ -765,3 +769,16 @@ class QTextCodec(QStringConverterBase):
         "'QString QTextCodec::convertToUnicode(const char *in, int length, "
         "ConverterState *state) const': names 'QTextCodec::ConverterState', "
         "which has no cute class yet.")
+
+
+#  Qt's 'QList<QTextCodec *>': the list of QTextCodec, which
+#  'QList[QTextCodec]' gives. It is made here, so that there is one as soon
+#  as there can be a QTextCodec.
+QList.createKind(
+    QTextCodec, 'address',
+    make='ritual_list_make_QTextCodec_ptr',
+    add='ritual_list_add_QTextCodec_ptr',
+    size='ritual_list_size_QTextCodec_ptr',
+    at='ritual_list_at_QTextCodec_ptr',
+    drop='ritual_list_drop_QTextCodec_ptr',
+)

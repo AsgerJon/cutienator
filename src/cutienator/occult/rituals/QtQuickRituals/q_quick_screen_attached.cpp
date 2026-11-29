@@ -81,3 +81,37 @@ void ritual_ZN20QQuickScreenAttached13screenChangedEP7QScreen(
     QScreen *a0) {
   self->screenChanged(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuickWindow * QQuickScreenAttached::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_20QQuickScreenAttached8m_window(
+    QQuickScreenAttached *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuickScreenAttached::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickScreenAttached8m_window(
+    QQuickScreenAttached *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QQuickItem * QQuickScreenAttached::m_attachee
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_20QQuickScreenAttached10m_attachee(
+    QQuickScreenAttached *self) {
+  return self->m_attachee;
+}
+
+//  writes the data member QQuickItem * QQuickScreenAttached::m_attachee
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQuickScreenAttached10m_attachee(
+    QQuickScreenAttached *self,
+    QQuickItem *value) {
+  self->m_attachee = value;
+}

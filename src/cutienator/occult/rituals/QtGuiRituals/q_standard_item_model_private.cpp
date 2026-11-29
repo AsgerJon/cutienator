@@ -453,3 +453,84 @@ bool ritual_take_QStandardItemModelPrivate(
 
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(standarditemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+#include <QtCore/qbytearray.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QList<QStandardItem *>
+//      QStandardItemModelPrivate::columnHeaderItems
+extern "C" Q_DECL_EXPORT
+QList<QStandardItem *> *ritual_get_25QStandardItemModelPrivate17columnHeaderItems(
+    QStandardItemModelPrivate *self) {
+  return &self->columnHeaderItems;
+}
+
+//  writes the data member QList<QStandardItem *>
+//      QStandardItemModelPrivate::columnHeaderItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QStandardItemModelPrivate17columnHeaderItems(
+    QStandardItemModelPrivate *self,
+    const QList<QStandardItem *> *value) {
+  self->columnHeaderItems = *value;
+}
+
+//  reads the data member QList<QStandardItem *>
+//      QStandardItemModelPrivate::rowHeaderItems
+extern "C" Q_DECL_EXPORT
+QList<QStandardItem *> *ritual_get_25QStandardItemModelPrivate14rowHeaderItems(
+    QStandardItemModelPrivate *self) {
+  return &self->rowHeaderItems;
+}
+
+//  writes the data member QList<QStandardItem *>
+//      QStandardItemModelPrivate::rowHeaderItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QStandardItemModelPrivate14rowHeaderItems(
+    QStandardItemModelPrivate *self,
+    const QList<QStandardItem *> *value) {
+  self->rowHeaderItems = *value;
+}
+
+//  reads the data member QHash<int, QByteArray>
+//      QStandardItemModelPrivate::roleNames
+extern "C" Q_DECL_EXPORT
+QHash<int, QByteArray> *ritual_get_25QStandardItemModelPrivate9roleNames(
+    QStandardItemModelPrivate *self) {
+  return &self->roleNames;
+}
+
+//  writes the data member QHash<int, QByteArray>
+//      QStandardItemModelPrivate::roleNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QStandardItemModelPrivate9roleNames(
+    QStandardItemModelPrivate *self,
+    const QHash<int, QByteArray> *value) {
+  self->roleNames = *value;
+}
+
+//  reads the data member const QStandardItem *
+//      QStandardItemModelPrivate::itemPrototype
+extern "C" Q_DECL_EXPORT
+const QStandardItem *ritual_get_25QStandardItemModelPrivate13itemPrototype(
+    QStandardItemModelPrivate *self) {
+  return self->itemPrototype;
+}
+
+//  writes the data member const QStandardItem *
+//      QStandardItemModelPrivate::itemPrototype
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QStandardItemModelPrivate13itemPrototype(
+    QStandardItemModelPrivate *self,
+    const QStandardItem *value) {
+  self->itemPrototype = value;
+}
+
+#endif  // QT_CONFIG(standarditemmodel)
+#endif  // QT_CONFIG(standarditemmodel)

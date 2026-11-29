@@ -24,6 +24,96 @@
     "ritual_ZNK16QSGBatchRenderer5Batch13isSafeToBatchEv": [
       "bool", "address"
     ],
-    "ritual_ZN16QSGBatchRenderer5Batch4initEv": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer5Batch4initEv": ["nothing", "address"],
+    "ritual_get_16QSGBatchRenderer5Batch5first": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch5first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch4root": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch4root": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch17positionAttribute": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch17positionAttribute": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch11vertexCount": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch11vertexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch10indexCount": ["int", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch10indexCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch16lastOrderInBatch": [
+      "int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch16lastOrderInBatch": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch8isOpaque": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch8isOpaque": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch11needsUpload": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch11needsUpload": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch6merged": ["unsigned int", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch6merged": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch12isRenderNode": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch12isRenderNode": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch13ubufDataValid": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch13ubufDataValid": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch10needsPurge": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch10needsPurge": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch17uploadedThisFrame": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch17uploadedThisFrame": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch3vbo": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch3vbo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch3ibo": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch3ibo": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch4ubuf": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch4ubuf": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch9clipState": ["address", "address"],
+    "ritual_set_16QSGBatchRenderer5Batch9clipState": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer5Batch13blendConstant": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer5Batch13blendConstant": [
+      "nothing", "address", "address"
+    ]
   }
 }

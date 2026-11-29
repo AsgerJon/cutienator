@@ -10,6 +10,15 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate10PaintEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate10PaintEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate10PaintEvent6region": [
+      "address", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate10PaintEvent6region": [
+      "nothing", "address", "address"
     ]
   }
 }

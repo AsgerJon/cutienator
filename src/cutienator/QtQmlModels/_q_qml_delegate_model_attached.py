@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..QtCore import QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -21,6 +24,10 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
 
   from ..QtCore import QMetaObject
   from . import QQmlDelegateModel
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QQmlDelegateModelAttached(QObject):
@@ -39,6 +46,9 @@ class QQmlDelegateModelAttached(QObject):
   'persistedItemsIndex', 'inItems', 'itemsIndex', 'model', 'groups',
   'isUnresolved', 'groupsChanged', 'unresolvedChanged'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQmlDelegateModelAttached that Python can read are
+  attributes, 2 in all: 'm_cacheItem', 'm_previousGroups'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +110,43 @@ class QQmlDelegateModelAttached(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelAttached, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_cacheItem = Field()
+  m_previousGroups = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheItem.GET
+  def _getM_cacheItem(self) -> Optional[QQmlDelegateModelItem]:
+    """
+    Reads Qt's data member 'QQmlDelegateModelItem *
+    QQmlDelegateModelAttached::m_cacheItem'.
+    """
+    #  reads the data member QQmlDelegateModelItem *
+    #      QQmlDelegateModelAttached::m_cacheItem
+    address = self.uglySide.call(
+        'ritual_get_25QQmlDelegateModelAttached11m_cacheItem',
+    )
+    from . import QQmlDelegateModelItem
+    return QQmlDelegateModelItem._cuteAt(address)
+
+  @m_previousGroups.GET
+  def _getM_previousGroups(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlDelegateModelAttached::m_previousGroups'.
+    """
+    #  reads the data member int QQmlDelegateModelAttached::m_previousGroups
+    return self.uglySide.call(
+        'ritual_get_25QQmlDelegateModelAttached16m_previousGroups',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -232,6 +273,38 @@ class QQmlDelegateModelAttached(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_cacheItem.SET
+  def _setM_cacheItem(self, value: QQmlDelegateModelItem) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModelItem *
+    QQmlDelegateModelAttached::m_cacheItem'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQmlDelegateModelItem
+    if not isinstance(value, (QQmlDelegateModelItem, NoneType)):
+      raise TypeException(
+          'm_cacheItem', value, QQmlDelegateModelItem, NoneType)
+    #  writes the data member QQmlDelegateModelItem *
+    #      QQmlDelegateModelAttached::m_cacheItem
+    self.uglySide.call(
+        'ritual_set_25QQmlDelegateModelAttached11m_cacheItem',
+        self._addressOf(value),
+    )
+
+  @m_previousGroups.SET
+  def _setM_previousGroups(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQmlDelegateModelAttached::m_previousGroups'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_previousGroups', value, int)
+    #  writes the data member int QQmlDelegateModelAttached::m_previousGroups
+    self.uglySide.call(
+        'ritual_set_25QQmlDelegateModelAttached16m_previousGroups', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

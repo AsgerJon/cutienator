@@ -28,6 +28,106 @@
     ],
     "ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN20QQuickTextNodeEngine14BinaryTreeNodeC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8glyphRun": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8glyphRun": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode12boundingRect": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode12boundingRect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14selectionState": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14selectionState": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8clipNode": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8clipNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode11decorations": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode11decorations": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14underlineStyle": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14underlineStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode5color": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode5color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15backgroundColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15backgroundColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15decorationColor": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15decorationColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode8position": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode8position": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode5image": [
+      "address", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode5image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode6ascent": [
+      "double", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode6ascent": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode14leftChildIndex": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode14leftChildIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QQuickTextNodeEngine14BinaryTreeNode15rightChildIndex": [
+      "int", "address"
+    ],
+    "ritual_set_20QQuickTextNodeEngine14BinaryTreeNode15rightChildIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuickTextNodeEngine__BinaryTreeNode": ["address"],
+    "ritual_list_add_QQuickTextNodeEngine__BinaryTreeNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQuickTextNodeEngine__BinaryTreeNode": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQuickTextNodeEngine__BinaryTreeNode": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuickTextNodeEngine__BinaryTreeNode": [
+      "nothing", "address"
     ]
   }
 }

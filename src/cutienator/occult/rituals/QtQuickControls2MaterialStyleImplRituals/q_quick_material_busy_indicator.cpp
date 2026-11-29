@@ -244,3 +244,52 @@ void ritual_own_ZN27QQuickMaterialBusyIndicator10itemChangeEN10QQuickItem10ItemC
       change,
       *data);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickMaterialBusyIndicator::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QQuickMaterialBusyIndicator9m_running(
+    QQuickMaterialBusyIndicator *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuickMaterialBusyIndicator::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialBusyIndicator9m_running(
+    QQuickMaterialBusyIndicator *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member int QQuickMaterialBusyIndicator::m_elapsed
+extern "C" Q_DECL_EXPORT
+int ritual_get_27QQuickMaterialBusyIndicator9m_elapsed(
+    QQuickMaterialBusyIndicator *self) {
+  return self->m_elapsed;
+}
+
+//  writes the data member int QQuickMaterialBusyIndicator::m_elapsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialBusyIndicator9m_elapsed(
+    QQuickMaterialBusyIndicator *self,
+    int value) {
+  self->m_elapsed = value;
+}
+
+//  reads the data member QColor QQuickMaterialBusyIndicator::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_27QQuickMaterialBusyIndicator7m_color(
+    QQuickMaterialBusyIndicator *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor QQuickMaterialBusyIndicator::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickMaterialBusyIndicator7m_color(
+    QQuickMaterialBusyIndicator *self,
+    const QColor *value) {
+  self->m_color = *value;
+}

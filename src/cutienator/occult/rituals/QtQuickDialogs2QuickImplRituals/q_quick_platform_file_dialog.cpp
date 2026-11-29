@@ -664,3 +664,45 @@ void ritual_own_ZN24QQuickPlatformFileDialog4hideEv(
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  reads the data member QQuickFileDialogImpl *
+//      QQuickPlatformFileDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+QQuickFileDialogImpl *ritual_get_24QQuickPlatformFileDialog8m_dialog(
+    QQuickPlatformFileDialog *self) {
+  return self->m_dialog;
+}
+
+//  writes the data member QQuickFileDialogImpl *
+//      QQuickPlatformFileDialog::m_dialog
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPlatformFileDialog8m_dialog(
+    QQuickPlatformFileDialog *self,
+    QQuickFileDialogImpl *value) {
+  self->m_dialog = value;
+}
+
+//  reads the data member QString
+//      QQuickPlatformFileDialog::m_pendingNameFilter
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_24QQuickPlatformFileDialog19m_pendingNameFilter(
+    QQuickPlatformFileDialog *self) {
+  return new QString(self->m_pendingNameFilter);
+}
+
+//  writes the data member QString
+//      QQuickPlatformFileDialog::m_pendingNameFilter
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickPlatformFileDialog19m_pendingNameFilter(
+    QQuickPlatformFileDialog *self,
+    const QString *value) {
+  self->m_pendingNameFilter = *value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

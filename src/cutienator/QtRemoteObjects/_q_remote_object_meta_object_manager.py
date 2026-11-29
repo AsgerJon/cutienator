@@ -15,10 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -50,7 +54,9 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRemoteObjectMetaObjectManager that has a ritual and
   that Python can call so far, 2 names in all: 'metaObjectForType',
-  'addFromMetaObject'. It can be made from Python, in 1 way; see '__init__'.
+  'addFromMetaObject'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QRemoteObjectMetaObjectManager that Python can
+  read are attributes, 1 in all: 'dynamicTypes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +68,7 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 6 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -104,6 +110,12 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRemoteObjectMetaObjectManager, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  dynamicTypes = Field()
 
   #  Virtual Variables
 
@@ -111,9 +123,45 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dynamicTypes.GET
+  def _getDynamicTypes(self) -> QHash[str, QMetaObject]:
+    """
+    Reads Qt's data member 'QHash<QString, QMetaObject *>
+    QRemoteObjectMetaObjectManager::dynamicTypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QRemoteObjectMetaObjectManager. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHash<QString, QMetaObject *>
+    #      QRemoteObjectMetaObjectManager::dynamicTypes
+    address = self.uglySide.call(
+        'ritual_get_30QRemoteObjectMetaObjectManager12dynamicTypes',
+    )
+    from ..QtCore import QMetaObject
+    return QHash[str, QMetaObject]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dynamicTypes.SET
+  def _setDynamicTypes(self, value: QHash[str, QMetaObject]) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QMetaObject *>
+    QRemoteObjectMetaObjectManager::dynamicTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QMetaObject](value)
+    if not isinstance(value, QHash[str, QMetaObject]):
+      raise TypeException('dynamicTypes', value, QHash[str, QMetaObject])
+    #  writes the data member QHash<QString, QMetaObject *>
+    #      QRemoteObjectMetaObjectManager::dynamicTypes
+    self.uglySide.call(
+        'ritual_set_30QRemoteObjectMetaObjectManager12dynamicTypes',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,6 +170,18 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRemoteObjectMetaObjectManager:
+    """
+    Gives a new QRemoteObjectMetaObjectManager made by Qt's copy constructor:
+    a C++ QRemoteObjectMetaObjectManager of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QRemoteObjectMetaObjectManager(self)
+
+  def __deepcopy__(self, memo: dict) -> QRemoteObjectMetaObjectManager:
+    """As '__copy__': C++ copies a QRemoteObjectMetaObjectManager whole."""
+    return QRemoteObjectMetaObjectManager(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +200,31 @@ class QRemoteObjectMetaObjectManager(CuteMixin, metaclass=MetaCute):
     #  QRemoteObjectMetaObjectManager::QRemoteObjectMetaObjectManager()
     self._noteCreation(QRemoteObjectMetaObjectManager, lambda: Rituals.call(
         'ritual_ZN30QRemoteObjectMetaObjectManagerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRemoteObjectMetaObjectManager) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRemoteObjectMetaObjectManager::QRemoteObjectMetaObjectManager(const
+    QRemoteObjectMetaObjectManager &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qremoteobjectmetaobjectmanager.html
+
+    Parameters
+    ----------
+
+    other : QRemoteObjectMetaObjectManager
+      Passed on as a value: Qt reads the C++ QRemoteObjectMetaObjectManager,
+      which stays Python's own.
+    """
+    #  QRemoteObjectMetaObjectManager::QRemoteObjectMetaObjectManager(const
+    #      QRemoteObjectMetaObjectManager &other)
+    self._noteCreation(QRemoteObjectMetaObjectManager, lambda: Rituals.call(
+        'ritual_ZN30QRemoteObjectMetaObjectManagerC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

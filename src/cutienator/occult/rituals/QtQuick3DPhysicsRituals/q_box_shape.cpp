@@ -415,3 +415,36 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK9QBoxShape13isStaticShapeEv(const QBoxShape *self) {
   return self->QBoxShape::isStaticShape();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member physx::PxBoxGeometry * QBoxShape::m_physXGeometry
+extern "C" Q_DECL_EXPORT
+physx::PxBoxGeometry *ritual_get_9QBoxShape15m_physXGeometry(
+    QBoxShape *self) {
+  return self->m_physXGeometry;
+}
+
+//  writes the data member physx::PxBoxGeometry * QBoxShape::m_physXGeometry
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QBoxShape15m_physXGeometry(
+    QBoxShape *self,
+    physx::PxBoxGeometry *value) {
+  self->m_physXGeometry = value;
+}
+
+//  reads the data member QVector3D QBoxShape::m_extents
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_9QBoxShape9m_extents(QBoxShape *self) {
+  return &self->m_extents;
+}
+
+//  writes the data member QVector3D QBoxShape::m_extents
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QBoxShape9m_extents(
+    QBoxShape *self,
+    const QVector3D *value) {
+  self->m_extents = *value;
+}

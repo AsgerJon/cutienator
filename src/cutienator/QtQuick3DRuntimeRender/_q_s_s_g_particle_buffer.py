@@ -15,9 +15,13 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -47,8 +51,11 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
   can call so far, 14 names in all: 'resize', 'resizeLine', 'setBounds',
   'pointer', 'particlesPerSlice', 'sliceStride', 'particleCount',
   'sliceCount', 'size', 'data', 'bounds', 'bufferSize', 'serial', 'segments'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSSGParticleBuffer that Python can read are attributes, 8 in all:
+  'm_particlesPerSlice', 'm_sliceStride', 'm_particleCount', 'm_serial',
+  'm_segments', 'm_size', 'm_particleBuffer', 'm_bounds'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -94,12 +101,112 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGParticleBuffer, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_particlesPerSlice = Field()
+  m_sliceStride = Field()
+  m_particleCount = Field()
+  m_serial = Field()
+  m_segments = Field()
+  m_size = Field()
+  m_particleBuffer = Field()
+  m_bounds = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_particlesPerSlice.GET
+  def _getM_particlesPerSlice(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGParticleBuffer::m_particlesPerSlice'.
+    """
+    #  reads the data member int QSSGParticleBuffer::m_particlesPerSlice
+    return self.uglySide.call(
+        'ritual_get_18QSSGParticleBuffer19m_particlesPerSlice',
+    )
+
+  @m_sliceStride.GET
+  def _getM_sliceStride(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGParticleBuffer::m_sliceStride'.
+    """
+    #  reads the data member int QSSGParticleBuffer::m_sliceStride
+    return self.uglySide.call(
+        'ritual_get_18QSSGParticleBuffer13m_sliceStride',
+    )
+
+  @m_particleCount.GET
+  def _getM_particleCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGParticleBuffer::m_particleCount'.
+    """
+    #  reads the data member int QSSGParticleBuffer::m_particleCount
+    return self.uglySide.call(
+        'ritual_get_18QSSGParticleBuffer15m_particleCount',
+    )
+
+  @m_serial.GET
+  def _getM_serial(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGParticleBuffer::m_serial'.
+    """
+    #  reads the data member int QSSGParticleBuffer::m_serial
+    return self.uglySide.call('ritual_get_18QSSGParticleBuffer8m_serial')
+
+  @m_segments.GET
+  def _getM_segments(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGParticleBuffer::m_segments'.
+    """
+    #  reads the data member int QSSGParticleBuffer::m_segments
+    return self.uglySide.call('ritual_get_18QSSGParticleBuffer10m_segments')
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSSGParticleBuffer::m_size' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QSSGParticleBuffer. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QSSGParticleBuffer::m_size
+    address = self.uglySide.call('ritual_get_18QSSGParticleBuffer6m_size')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_particleBuffer.GET
+  def _getM_particleBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QSSGParticleBuffer::m_particleBuffer'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGParticleBuffer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QByteArray QSSGParticleBuffer::m_particleBuffer
+    address = self.uglySide.call(
+        'ritual_get_18QSSGParticleBuffer16m_particleBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_bounds.GET
+  def _getM_bounds(self) -> QSSGBounds3:
+    """
+    Reads Qt's data member 'QSSGBounds3 QSSGParticleBuffer::m_bounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGParticleBuffer. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSSGBounds3 QSSGParticleBuffer::m_bounds
+    address = self.uglySide.call('ritual_get_18QSSGParticleBuffer8m_bounds')
+    from ..QtQuick3DUtils import QSSGBounds3
+    return QSSGBounds3._cuteInside(address, self)
 
   def pointer(self) -> Optional[str]:
     """
@@ -244,6 +351,111 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_particlesPerSlice.SET
+  def _setM_particlesPerSlice(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGParticleBuffer::m_particlesPerSlice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particlesPerSlice', value, int)
+    #  writes the data member int QSSGParticleBuffer::m_particlesPerSlice
+    self.uglySide.call(
+        'ritual_set_18QSSGParticleBuffer19m_particlesPerSlice', value,
+    )
+
+  @m_sliceStride.SET
+  def _setM_sliceStride(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGParticleBuffer::m_sliceStride'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_sliceStride', value, int)
+    #  writes the data member int QSSGParticleBuffer::m_sliceStride
+    self.uglySide.call(
+        'ritual_set_18QSSGParticleBuffer13m_sliceStride', value,
+    )
+
+  @m_particleCount.SET
+  def _setM_particleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGParticleBuffer::m_particleCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particleCount', value, int)
+    #  writes the data member int QSSGParticleBuffer::m_particleCount
+    self.uglySide.call(
+        'ritual_set_18QSSGParticleBuffer15m_particleCount', value,
+    )
+
+  @m_serial.SET
+  def _setM_serial(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGParticleBuffer::m_serial'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_serial', value, int)
+    #  writes the data member int QSSGParticleBuffer::m_serial
+    self.uglySide.call('ritual_set_18QSSGParticleBuffer8m_serial', value)
+
+  @m_segments.SET
+  def _setM_segments(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGParticleBuffer::m_segments'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_segments', value, int)
+    #  writes the data member int QSSGParticleBuffer::m_segments
+    self.uglySide.call('ritual_set_18QSSGParticleBuffer10m_segments', value)
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSSGParticleBuffer::m_size'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QSSGParticleBuffer::m_size
+    self.uglySide.call(
+        'ritual_set_18QSSGParticleBuffer6m_size', self._valueOf(value),
+    )
+
+  @m_particleBuffer.SET
+  def _setM_particleBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGParticleBuffer::m_particleBuffer'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_particleBuffer', value, QByteArray)
+    #  writes the data member QByteArray QSSGParticleBuffer::m_particleBuffer
+    self.uglySide.call(
+        'ritual_set_18QSSGParticleBuffer16m_particleBuffer',
+        self._valueOf(value),
+    )
+
+  @m_bounds.SET
+  def _setM_bounds(self, value: QSSGBounds3) -> None:
+    """
+    Writes Qt's data member 'QSSGBounds3 QSSGParticleBuffer::m_bounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3DUtils import QSSGBounds3
+    if not isinstance(value, QSSGBounds3):
+      raise TypeException('m_bounds', value, QSSGBounds3)
+    #  writes the data member QSSGBounds3 QSSGParticleBuffer::m_bounds
+    self.uglySide.call(
+        'ritual_set_18QSSGParticleBuffer8m_bounds', self._valueOf(value),
+    )
+
   @overload(QSSGBounds3)
   def setBounds(self, bounds: QSSGBounds3) -> None:
     """
@@ -273,9 +485,59 @@ class QSSGParticleBuffer(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGParticleBuffer:
+    """
+    Gives a new QSSGParticleBuffer made by Qt's copy constructor: a C++
+    QSSGParticleBuffer of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGParticleBuffer(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGParticleBuffer:
+    """As '__copy__': C++ copies a QSSGParticleBuffer whole."""
+    return QSSGParticleBuffer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGParticleBuffer::QSSGParticleBuffer()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlebuffer.html#QSSGParticleBuffer
+    """
+    #  QSSGParticleBuffer::QSSGParticleBuffer()
+    self._noteCreation(QSSGParticleBuffer, lambda: Rituals.call(
+        'ritual_ZN18QSSGParticleBufferC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGParticleBuffer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGParticleBuffer::QSSGParticleBuffer(const QSSGParticleBuffer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgparticlebuffer.html#QSSGParticleBuffer
+
+    Parameters
+    ----------
+
+    other : QSSGParticleBuffer
+      Passed on as a value: Qt reads the C++ QSSGParticleBuffer, which stays
+      Python's own.
+    """
+    #  QSSGParticleBuffer::QSSGParticleBuffer(const QSSGParticleBuffer
+    #      &other)
+    self._noteCreation(QSSGParticleBuffer, lambda: Rituals.call(
+        'ritual_ZN18QSSGParticleBufferC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

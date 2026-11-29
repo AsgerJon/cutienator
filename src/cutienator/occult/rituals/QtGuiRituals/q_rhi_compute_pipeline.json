@@ -27,6 +27,18 @@
     "ritual_take_QRhiComputePipeline": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK19QRhiComputePipeline12resourceTypeEv": ["int", "address"]
+    "ritual_own_ZNK19QRhiComputePipeline12resourceTypeEv": ["int", "address"],
+    "ritual_get_19QRhiComputePipeline7m_flags": ["int", "address"],
+    "ritual_set_19QRhiComputePipeline7m_flags": ["nothing", "address", "int"],
+    "ritual_get_19QRhiComputePipeline13m_shaderStage": ["address", "address"],
+    "ritual_set_19QRhiComputePipeline13m_shaderStage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QRhiComputePipeline24m_shaderResourceBindings": [
+      "address", "address"
+    ],
+    "ritual_set_19QRhiComputePipeline24m_shaderResourceBindings": [
+      "nothing", "address", "address"
+    ]
   }
 }

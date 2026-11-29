@@ -4,6 +4,20 @@
     "QtWidgets/qformlayout.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QFormLayout13TakeRowResultD1Ev": ["nothing", "address"]
+    "ritual_ZN11QFormLayout13TakeRowResultD1Ev": ["nothing", "address"],
+    "ritual_ZN11QFormLayout13TakeRowResultC1Ev": ["address"],
+    "ritual_ZN11QFormLayout13TakeRowResultC1ERKS0_": ["address", "address"],
+    "ritual_get_11QFormLayout13TakeRowResult9labelItem": [
+      "address", "address"
+    ],
+    "ritual_set_11QFormLayout13TakeRowResult9labelItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_11QFormLayout13TakeRowResult9fieldItem": [
+      "address", "address"
+    ],
+    "ritual_set_11QFormLayout13TakeRowResult9fieldItem": [
+      "nothing", "address", "address"
+    ]
   }
 }

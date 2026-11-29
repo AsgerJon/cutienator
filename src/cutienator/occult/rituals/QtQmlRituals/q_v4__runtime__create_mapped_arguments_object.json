@@ -10,6 +10,10 @@
     ],
     "ritual_ZN3QV47Runtime27CreateMappedArgumentsObjectD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV47Runtime27CreateMappedArgumentsObjectC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime27CreateMappedArgumentsObjectC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

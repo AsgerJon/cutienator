@@ -16,10 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -50,6 +52,10 @@ class QUndoStackPrivate(QObjectPrivate):
   Every function of Qt's QUndoStackPrivate that has a ritual and that Python
   can call so far, 4 names in all: 'q_func', 'setIndex', 'checkUndoLimit',
   'setPrefixedText'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QUndoStackPrivate that Python can read are
+  attributes, 8 in all: 'command_list', 'macro_stack', 'index',
+  'clean_index', 'group', 'undo_limit', 'undoActionState', 'redoActionState';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,9 +93,10 @@ class QUndoStackPrivate(QObjectPrivate):
     -----------
 
     Every function of Qt's QUndoStackPrivate::ActionState that has a ritual
-    and that Python can call so far, 2 names in all: '__eq__', '__ne__'. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    and that Python can call so far, 2 names in all: '__eq__', '__ne__'. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QUndoStackPrivate::ActionState that Python can read are attributes,
+    2 in all: 'enabled', 'text'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -135,6 +142,14 @@ class QUndoStackPrivate(QObjectPrivate):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QUndoStackPrivate::ActionState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    enabled = Field()
+    text = Field()
 
     #  Virtual Variables
 
@@ -142,9 +157,55 @@ class QUndoStackPrivate(QObjectPrivate):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @enabled.GET
+    def _getEnabled(self) -> bool:
+      """
+      Reads Qt's data member 'bool QUndoStackPrivate::ActionState::enabled'.
+      """
+      #  reads the data member bool QUndoStackPrivate::ActionState::enabled
+      return self.uglySide.call(
+          'ritual_get_17QUndoStackPrivate11ActionState7enabled',
+      )
+
+    @text.GET
+    def _getText(self) -> str:
+      """
+      Reads Qt's data member 'QString QUndoStackPrivate::ActionState::text'.
+      """
+      #  reads the data member QString QUndoStackPrivate::ActionState::text
+      return self.uglySide.call(
+          'ritual_get_17QUndoStackPrivate11ActionState4text',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @enabled.SET
+    def _setEnabled(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QUndoStackPrivate::ActionState::enabled'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('enabled', value, bool)
+      #  writes the data member bool QUndoStackPrivate::ActionState::enabled
+      self.uglySide.call(
+          'ritual_set_17QUndoStackPrivate11ActionState7enabled', value,
+      )
+
+    @text.SET
+    def _setText(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString QUndoStackPrivate::ActionState::text'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('text', value, str)
+      #  writes the data member QString QUndoStackPrivate::ActionState::text
+      self.uglySide.call(
+          'ritual_set_17QUndoStackPrivate11ActionState4text', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +214,18 @@ class QUndoStackPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> ActionState:
+      """
+      Gives a new QUndoStackPrivate::ActionState made by Qt's copy
+      constructor: a C++ QUndoStackPrivate::ActionState of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QUndoStackPrivate.ActionState(self)
+
+    def __deepcopy__(self, memo: dict) -> ActionState:
+      """As '__copy__': C++ copies a QUndoStackPrivate::ActionState whole."""
+      return QUndoStackPrivate.ActionState(self)
 
     @overload(THIS)
     def __eq__(self, rhs: QUndoStackPrivate.ActionState) -> bool:
@@ -219,6 +292,46 @@ class QUndoStackPrivate(QObjectPrivate):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QUndoStackPrivate::ActionState::ActionState()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qundostackprivate-actionstate.html#ActionState
+      """
+      #  QUndoStackPrivate::ActionState::ActionState()
+      self._noteCreation(QUndoStackPrivate.ActionState, lambda: Rituals.call(
+          'ritual_ZN17QUndoStackPrivate11ActionStateC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QUndoStackPrivate.ActionState) -> None:
+      """
+      Notes what was given, for Qt's
+      'QUndoStackPrivate::ActionState::ActionState(const
+      QUndoStackPrivate::ActionState &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qundostackprivate-actionstate.html#ActionState
+
+      Parameters
+      ----------
+
+      other : QUndoStackPrivate.ActionState
+        Passed on as a value: Qt reads the C++
+        QUndoStackPrivate::ActionState, which stays Python's own.
+      """
+      #  QUndoStackPrivate::ActionState::ActionState(const
+      #      QUndoStackPrivate::ActionState &other)
+      self._noteCreation(QUndoStackPrivate.ActionState, lambda: Rituals.call(
+          'ritual_ZN17QUndoStackPrivate11ActionStateC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +410,19 @@ class QUndoStackPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUndoStackPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  command_list = Field()
+  macro_stack = Field()
+  index = Field()
+  clean_index = Field()
+  group = Field()
+  undo_limit = Field()
+  undoActionState = Field()
+  redoActionState = Field()
 
   #  Virtual Variables
 
@@ -304,9 +430,218 @@ class QUndoStackPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @command_list.GET
+  def _getCommand_list(self) -> QList[QUndoCommand]:
+    """
+    Reads Qt's data member 'QList<QUndoCommand *>
+    QUndoStackPrivate::command_list' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QUndoStackPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QUndoCommand *>
+    #      QUndoStackPrivate::command_list
+    address = self.uglySide.call(
+        'ritual_get_17QUndoStackPrivate12command_list',
+    )
+    from . import QUndoCommand
+    return QList[QUndoCommand]._cuteInside(address, self)
+
+  @macro_stack.GET
+  def _getMacro_stack(self) -> QList[QUndoCommand]:
+    """
+    Reads Qt's data member 'QList<QUndoCommand *>
+    QUndoStackPrivate::macro_stack' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QUndoStackPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QUndoCommand *>
+    #      QUndoStackPrivate::macro_stack
+    address = self.uglySide.call(
+        'ritual_get_17QUndoStackPrivate11macro_stack',
+    )
+    from . import QUndoCommand
+    return QList[QUndoCommand]._cuteInside(address, self)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QUndoStackPrivate::index'.
+    """
+    #  reads the data member int QUndoStackPrivate::index
+    return self.uglySide.call('ritual_get_17QUndoStackPrivate5index')
+
+  @clean_index.GET
+  def _getClean_index(self) -> int:
+    """
+    Reads Qt's data member 'int QUndoStackPrivate::clean_index'.
+    """
+    #  reads the data member int QUndoStackPrivate::clean_index
+    return self.uglySide.call('ritual_get_17QUndoStackPrivate11clean_index')
+
+  @group.GET
+  def _getGroup(self) -> Optional[QUndoGroup]:
+    """
+    Reads Qt's data member 'QUndoGroup * QUndoStackPrivate::group'.
+    """
+    #  reads the data member QUndoGroup * QUndoStackPrivate::group
+    address = self.uglySide.call('ritual_get_17QUndoStackPrivate5group')
+    from . import QUndoGroup
+    return QUndoGroup._cuteAt(address)
+
+  @undo_limit.GET
+  def _getUndo_limit(self) -> int:
+    """
+    Reads Qt's data member 'int QUndoStackPrivate::undo_limit'.
+    """
+    #  reads the data member int QUndoStackPrivate::undo_limit
+    return self.uglySide.call('ritual_get_17QUndoStackPrivate10undo_limit')
+
+  @undoActionState.GET
+  def _getUndoActionState(self) -> ActionState:
+    """
+    Reads Qt's data member 'QUndoStackPrivate::ActionState
+    QUndoStackPrivate::undoActionState' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QUndoStackPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member ActionState QUndoStackPrivate::undoActionState
+    address = self.uglySide.call(
+        'ritual_get_17QUndoStackPrivate15undoActionState',
+    )
+    return QUndoStackPrivate.ActionState._cuteInside(address, self)
+
+  @redoActionState.GET
+  def _getRedoActionState(self) -> ActionState:
+    """
+    Reads Qt's data member 'QUndoStackPrivate::ActionState
+    QUndoStackPrivate::redoActionState' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QUndoStackPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member ActionState QUndoStackPrivate::redoActionState
+    address = self.uglySide.call(
+        'ritual_get_17QUndoStackPrivate15redoActionState',
+    )
+    return QUndoStackPrivate.ActionState._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @command_list.SET
+  def _setCommand_list(self, value: QList[QUndoCommand]) -> None:
+    """
+    Writes Qt's data member 'QList<QUndoCommand *>
+    QUndoStackPrivate::command_list'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QUndoCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QUndoCommand](value)
+    if not isinstance(value, QList[QUndoCommand]):
+      raise TypeException('command_list', value, QList[QUndoCommand])
+    #  writes the data member QList<QUndoCommand *>
+    #      QUndoStackPrivate::command_list
+    self.uglySide.call(
+        'ritual_set_17QUndoStackPrivate12command_list', self._valueOf(value),
+    )
+
+  @macro_stack.SET
+  def _setMacro_stack(self, value: QList[QUndoCommand]) -> None:
+    """
+    Writes Qt's data member 'QList<QUndoCommand *>
+    QUndoStackPrivate::macro_stack'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QUndoCommand
+    if isinstance(value, (list, tuple)):
+      value = QList[QUndoCommand](value)
+    if not isinstance(value, QList[QUndoCommand]):
+      raise TypeException('macro_stack', value, QList[QUndoCommand])
+    #  writes the data member QList<QUndoCommand *>
+    #      QUndoStackPrivate::macro_stack
+    self.uglySide.call(
+        'ritual_set_17QUndoStackPrivate11macro_stack', self._valueOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QUndoStackPrivate::index'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QUndoStackPrivate::index
+    self.uglySide.call('ritual_set_17QUndoStackPrivate5index', value)
+
+  @clean_index.SET
+  def _setClean_index(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QUndoStackPrivate::clean_index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('clean_index', value, int)
+    #  writes the data member int QUndoStackPrivate::clean_index
+    self.uglySide.call('ritual_set_17QUndoStackPrivate11clean_index', value)
+
+  @group.SET
+  def _setGroup(self, value: QUndoGroup) -> None:
+    """
+    Writes Qt's data member 'QUndoGroup * QUndoStackPrivate::group'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QUndoGroup
+    if not isinstance(value, (QUndoGroup, NoneType)):
+      raise TypeException('group', value, QUndoGroup, NoneType)
+    #  writes the data member QUndoGroup * QUndoStackPrivate::group
+    self.uglySide.call(
+        'ritual_set_17QUndoStackPrivate5group', self._addressOf(value),
+    )
+
+  @undo_limit.SET
+  def _setUndo_limit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QUndoStackPrivate::undo_limit'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('undo_limit', value, int)
+    #  writes the data member int QUndoStackPrivate::undo_limit
+    self.uglySide.call('ritual_set_17QUndoStackPrivate10undo_limit', value)
+
+  @undoActionState.SET
+  def _setUndoActionState(self, value: ActionState) -> None:
+    """
+    Writes Qt's data member 'QUndoStackPrivate::ActionState
+    QUndoStackPrivate::undoActionState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QUndoStackPrivate.ActionState):
+      raise TypeException(
+          'undoActionState', value, QUndoStackPrivate.ActionState)
+    #  writes the data member ActionState QUndoStackPrivate::undoActionState
+    self.uglySide.call(
+        'ritual_set_17QUndoStackPrivate15undoActionState',
+        self._valueOf(value),
+    )
+
+  @redoActionState.SET
+  def _setRedoActionState(self, value: ActionState) -> None:
+    """
+    Writes Qt's data member 'QUndoStackPrivate::ActionState
+    QUndoStackPrivate::redoActionState'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QUndoStackPrivate.ActionState):
+      raise TypeException(
+          'redoActionState', value, QUndoStackPrivate.ActionState)
+    #  writes the data member ActionState QUndoStackPrivate::redoActionState
+    self.uglySide.call(
+        'ritual_set_17QUndoStackPrivate15redoActionState',
+        self._valueOf(value),
+    )
 
   @overload(int, bool)
   def setIndex(self, idx: int, clean: bool) -> None:

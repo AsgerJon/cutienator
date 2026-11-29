@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime9ToBoolean4callERKNS_5ValueE": [
       "unsigned int", "address"
     ],
-    "ritual_ZN3QV47Runtime9ToBooleanD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime9ToBooleanD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime9ToBooleanC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime9ToBooleanC1ERKS1_": ["address", "address"]
   }
 }

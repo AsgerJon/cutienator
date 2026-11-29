@@ -15,8 +15,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..QtCore import QDaemonThread, QStringList
+from ..QtCore import QDaemonThread, QHash, QStringList
 from . import QDBusConnectionPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -45,6 +47,8 @@ class QDBusConnectionManager(QDaemonThread):
   'removeConnections', 'disconnectFrom', 'addConnection', 'run',
   'connection', 'removeConnection', 'setConnection'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QDBusConnectionManager that Python can read are
+  attributes, 1 in all: 'connectionHash'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +112,33 @@ class QDBusConnectionManager(QDaemonThread):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDBusConnectionManager, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  connectionHash = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connectionHash.GET
+  def _getConnectionHash(self) -> QHash[str, QDBusConnectionPrivate]:
+    """
+    Reads Qt's data member 'QHash<QString, QDBusConnectionPrivate *>
+    QDBusConnectionManager::connectionHash' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDBusConnectionManager. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QString, QDBusConnectionPrivate *>
+    #      QDBusConnectionManager::connectionHash
+    address = self.uglySide.call(
+        'ritual_get_22QDBusConnectionManager14connectionHash',
+    )
+    return QHash[str, QDBusConnectionPrivate]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -203,6 +228,28 @@ class QDBusConnectionManager(QDaemonThread):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @connectionHash.SET
+  def _setConnectionHash(
+      self,
+      value: QHash[str, QDBusConnectionPrivate],
+  ) -> None:
+    """
+    Writes Qt's data member 'QHash<QString, QDBusConnectionPrivate *>
+    QDBusConnectionManager::connectionHash'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QHash[str, QDBusConnectionPrivate](value)
+    if not isinstance(value, QHash[str, QDBusConnectionPrivate]):
+      raise TypeException(
+          'connectionHash', value, QHash[str, QDBusConnectionPrivate])
+    #  writes the data member QHash<QString, QDBusConnectionPrivate *>
+    #      QDBusConnectionManager::connectionHash
+    self.uglySide.call(
+        'ritual_set_22QDBusConnectionManager14connectionHash',
+        self._valueOf(value),
+    )
 
   @overload(str, QDBusConnectionPrivate)
   @overload(str, NoneType)

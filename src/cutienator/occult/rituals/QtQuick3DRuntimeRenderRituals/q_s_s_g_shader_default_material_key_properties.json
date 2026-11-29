@@ -11,6 +11,237 @@
     ],
     "ritual_ZN38QSSGShaderDefaultMaterialKeyPropertiesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QSSGShaderDefaultMaterialKeyPropertiesC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties13m_hasLighting": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties13m_hasLighting": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties19m_hasPunctualLights": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties19m_hasPunctualLights": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties12m_hasShadows": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties12m_hasShadows": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties8m_hasIbl": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties8m_hasIbl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties17m_specularEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties17m_specularEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties25m_fresnelScaleBiasEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties25m_fresnelScaleBiasEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties34m_clearcoatFresnelScaleBiasEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties34m_clearcoatFresnelScaleBiasEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties16m_fresnelEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties16m_fresnelEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties31m_baseColorSingleChannelEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties31m_baseColorSingleChannelEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties30m_specularSingleChannelEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties30m_specularSingleChannelEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties30m_emissiveSingleChannelEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties30m_emissiveSingleChannelEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties23m_invertOpacityMapValue": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties23m_invertOpacityMapValue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties21m_vertexColorsEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties21m_vertexColorsEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties25m_vertexColorsMaskEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties25m_vertexColorsMaskEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties15m_specularModel": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties15m_specularModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties14m_diffuseModel": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties14m_diffuseModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties15m_isDoubleSided": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties15m_isDoubleSided": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties19m_overridesPosition": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties19m_overridesPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties22m_usesProjectionMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties22m_usesProjectionMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties29m_usesInverseProjectionMatrix": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties29m_usesInverseProjectionMatrix": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties20m_usesPointsTopology": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties20m_usesPointsTopology": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties14m_usesVarColor": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties14m_usesVarColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties11m_alphaMode": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties11m_alphaMode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties18m_vertexAttributes": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties18m_vertexAttributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties23m_usesFloatJointIndices": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties23m_usesFloatJointIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties22m_stringBufferSizeHint": [
+      "long long", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties22m_stringBufferSizeHint": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties16m_usesInstancing": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties16m_usesInstancing": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties16m_blendParticles": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties16m_blendParticles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties18m_clearcoatEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties18m_clearcoatEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties21m_transmissionEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties21m_transmissionEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties19m_specularAAEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties19m_specularAAEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties17m_lightmapEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties17m_lightmapEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties23m_specularGlossyEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties23m_specularGlossyEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties26m_metallicRoughnessEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties26m_metallicRoughnessEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties12m_fogEnabled": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties12m_fogEnabled": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties15m_usesViewIndex": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties15m_usesViewIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties9m_oitMSAA": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties9m_oitMSAA": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties16m_shadowSoftness": [
+      "address", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties16m_shadowSoftness": [
+      "nothing", "address", "address"
     ]
   }
 }

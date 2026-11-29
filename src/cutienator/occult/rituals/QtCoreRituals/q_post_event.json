@@ -9,6 +9,13 @@
     "ritual_ZN10QPostEventC1EP7QObjectP6QEventi": [
       "address", "address", "address", "int"
     ],
-    "ritual_ZN10QPostEventD1Ev": ["nothing", "address"]
+    "ritual_ZN10QPostEventD1Ev": ["nothing", "address"],
+    "ritual_ZN10QPostEventC1ERKS_": ["address", "address"],
+    "ritual_get_10QPostEvent8receiver": ["address", "address"],
+    "ritual_set_10QPostEvent8receiver": ["nothing", "address", "address"],
+    "ritual_get_10QPostEvent5event": ["address", "address"],
+    "ritual_set_10QPostEvent5event": ["nothing", "address", "address"],
+    "ritual_get_10QPostEvent8priority": ["int", "address"],
+    "ritual_set_10QPostEvent8priority": ["nothing", "address", "int"]
   }
 }

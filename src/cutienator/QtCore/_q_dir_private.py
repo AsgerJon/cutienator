@@ -16,11 +16,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QDir, QDirListing, QSharedData, QStringList
+from . import QDir, QDirListing, QList, QSharedData, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -51,7 +53,10 @@ class QDirPrivate(QSharedData):
   Every function of Qt's QDirPrivate that has a ritual and that Python can
   call so far, 5 names in all: 'toDirListingFlags',
   'checkNonDirListingFlags', 'initFileLists', 'getFilterSepChar',
-  'splitFilters'. It can be made from Python, in 1 way; see '__init__'.
+  'splitFilters'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QDirPrivate that Python can read are attributes, 4 in
+  all: 'nameFilters', 'sort', 'filters', 'dirEntry'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,8 +125,11 @@ class QDirPrivate(QSharedData):
     What exists
     -----------
 
-    No function of Qt's QDirPrivate::FileCache yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QDirPrivate::FileCache yet. It can be made from
+    Python, in 1 way; see '__init__'. The data members of Qt's
+    QDirPrivate::FileCache that Python can read are attributes, 4 in all:
+    'files', 'fileInfos', 'absoluteDirEntry', 'metaData'; see the section
+    'NAMESPACE'.
 
     What to expect
     --------------
@@ -153,6 +161,15 @@ class QDirPrivate(QSharedData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QDirPrivate::FileCache, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    files = Field()
+    fileInfos = Field()
+    absoluteDirEntry = Field()
+    metaData = Field()
 
     #  Virtual Variables
 
@@ -160,9 +177,139 @@ class QDirPrivate(QSharedData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @files.GET
+    def _getFiles(self) -> QStringList:
+      """
+      Reads Qt's data member 'QStringList QDirPrivate::FileCache::files' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QDirPrivate::FileCache. It keeps this object
+      alive while it is held.
+      """
+      #  reads the data member QStringList QDirPrivate::FileCache::files
+      address = self.uglySide.call(
+          'ritual_get_11QDirPrivate9FileCache5files',
+      )
+      return QStringList._cuteInside(address, self)
+
+    @fileInfos.GET
+    def _getFileInfos(self) -> QList[QFileInfo]:
+      """
+      Reads Qt's data member 'QFileInfoList
+      QDirPrivate::FileCache::fileInfos' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QDirPrivate::FileCache. It keeps this object alive while it is held.
+      """
+      #  reads the data member QFileInfoList
+      #      QDirPrivate::FileCache::fileInfos
+      address = self.uglySide.call(
+          'ritual_get_11QDirPrivate9FileCache9fileInfos',
+      )
+      from . import QFileInfo
+      return QList[QFileInfo]._cuteInside(address, self)
+
+    @absoluteDirEntry.GET
+    def _getAbsoluteDirEntry(self) -> QFileSystemEntry:
+      """
+      Reads Qt's data member 'QFileSystemEntry
+      QDirPrivate::FileCache::absoluteDirEntry' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QDirPrivate::FileCache. It keeps this object alive while it is held.
+      """
+      #  reads the data member QFileSystemEntry
+      #      QDirPrivate::FileCache::absoluteDirEntry
+      address = self.uglySide.call(
+          'ritual_get_11QDirPrivate9FileCache16absoluteDirEntry',
+      )
+      from . import QFileSystemEntry
+      return QFileSystemEntry._cuteInside(address, self)
+
+    @metaData.GET
+    def _getMetaData(self) -> QFileSystemMetaData:
+      """
+      Reads Qt's data member 'QFileSystemMetaData
+      QDirPrivate::FileCache::metaData' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QDirPrivate::FileCache. It keeps this object alive while it is held.
+      """
+      #  reads the data member QFileSystemMetaData
+      #      QDirPrivate::FileCache::metaData
+      address = self.uglySide.call(
+          'ritual_get_11QDirPrivate9FileCache8metaData',
+      )
+      from . import QFileSystemMetaData
+      return QFileSystemMetaData._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @files.SET
+    def _setFiles(self, value: QStringList) -> None:
+      """
+      Writes Qt's data member 'QStringList QDirPrivate::FileCache::files'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if isinstance(value, (list, tuple)):
+        value = QStringList(value)
+      if not isinstance(value, QStringList):
+        raise TypeException('files', value, QStringList)
+      #  writes the data member QStringList QDirPrivate::FileCache::files
+      self.uglySide.call(
+          'ritual_set_11QDirPrivate9FileCache5files', self._valueOf(value),
+      )
+
+    @fileInfos.SET
+    def _setFileInfos(self, value: QList[QFileInfo]) -> None:
+      """
+      Writes Qt's data member 'QFileInfoList
+      QDirPrivate::FileCache::fileInfos'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QFileInfo
+      if isinstance(value, (list, tuple)):
+        value = QList[QFileInfo](value)
+      if not isinstance(value, QList[QFileInfo]):
+        raise TypeException('fileInfos', value, QList[QFileInfo])
+      #  writes the data member QFileInfoList
+      #      QDirPrivate::FileCache::fileInfos
+      self.uglySide.call(
+          'ritual_set_11QDirPrivate9FileCache9fileInfos',
+          self._valueOf(value),
+      )
+
+    @absoluteDirEntry.SET
+    def _setAbsoluteDirEntry(self, value: QFileSystemEntry) -> None:
+      """
+      Writes Qt's data member 'QFileSystemEntry
+      QDirPrivate::FileCache::absoluteDirEntry'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from . import QFileSystemEntry
+      if not isinstance(value, QFileSystemEntry):
+        raise TypeException('absoluteDirEntry', value, QFileSystemEntry)
+      #  writes the data member QFileSystemEntry
+      #      QDirPrivate::FileCache::absoluteDirEntry
+      self.uglySide.call(
+          'ritual_set_11QDirPrivate9FileCache16absoluteDirEntry',
+          self._valueOf(value),
+      )
+
+    @metaData.SET
+    def _setMetaData(self, value: QFileSystemMetaData) -> None:
+      """
+      Writes Qt's data member 'QFileSystemMetaData
+      QDirPrivate::FileCache::metaData'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QFileSystemMetaData
+      if not isinstance(value, QFileSystemMetaData):
+        raise TypeException('metaData', value, QFileSystemMetaData)
+      #  writes the data member QFileSystemMetaData
+      #      QDirPrivate::FileCache::metaData
+      self.uglySide.call(
+          'ritual_set_11QDirPrivate9FileCache8metaData',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +322,20 @@ class QDirPrivate(QSharedData):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QDirPrivate::FileCache::FileCache()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qdirprivate-filecache.html#FileCache
+      """
+      #  QDirPrivate::FileCache::FileCache()
+      self._noteCreation(QDirPrivate.FileCache, lambda: Rituals.call(
+          'ritual_ZN11QDirPrivate9FileCacheC1Ev',
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -344,6 +505,15 @@ class QDirPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDirPrivate, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  nameFilters = Field()
+  sort = Field()
+  filters = Field()
+  dirEntry = Field()
 
   #  Virtual Variables
 
@@ -351,9 +521,103 @@ class QDirPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @nameFilters.GET
+  def _getNameFilters(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QDirPrivate::nameFilters' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDirPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList QDirPrivate::nameFilters
+    address = self.uglySide.call('ritual_get_11QDirPrivate11nameFilters')
+    return QStringList._cuteInside(address, self)
+
+  @sort.GET
+  def _getSort(self) -> QDir.SortFlags:
+    """
+    Reads Qt's data member 'QDir::SortFlags QDirPrivate::sort'.
+    """
+    #  reads the data member QDir::SortFlags QDirPrivate::sort
+    return QDir.SortFlags(self.uglySide.call(
+        'ritual_get_11QDirPrivate4sort',
+    ))
+
+  @filters.GET
+  def _getFilters(self) -> QDir.Filters:
+    """
+    Reads Qt's data member 'QDir::Filters QDirPrivate::filters'.
+    """
+    #  reads the data member QDir::Filters QDirPrivate::filters
+    return QDir.Filters(self.uglySide.call(
+        'ritual_get_11QDirPrivate7filters',
+    ))
+
+  @dirEntry.GET
+  def _getDirEntry(self) -> QFileSystemEntry:
+    """
+    Reads Qt's data member 'QFileSystemEntry QDirPrivate::dirEntry' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QDirPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFileSystemEntry QDirPrivate::dirEntry
+    address = self.uglySide.call('ritual_get_11QDirPrivate8dirEntry')
+    from . import QFileSystemEntry
+    return QFileSystemEntry._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @nameFilters.SET
+  def _setNameFilters(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QDirPrivate::nameFilters'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('nameFilters', value, QStringList)
+    #  writes the data member QStringList QDirPrivate::nameFilters
+    self.uglySide.call(
+        'ritual_set_11QDirPrivate11nameFilters', self._valueOf(value),
+    )
+
+  @sort.SET
+  def _setSort(self, value: QDir.SortFlags) -> None:
+    """
+    Writes Qt's data member 'QDir::SortFlags QDirPrivate::sort'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDir.SortFlags):
+      raise TypeException('sort', value, QDir.SortFlags)
+    #  writes the data member QDir::SortFlags QDirPrivate::sort
+    self.uglySide.call('ritual_set_11QDirPrivate4sort', value.value)
+
+  @filters.SET
+  def _setFilters(self, value: QDir.Filters) -> None:
+    """
+    Writes Qt's data member 'QDir::Filters QDirPrivate::filters'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDir.Filters):
+      raise TypeException('filters', value, QDir.Filters)
+    #  writes the data member QDir::Filters QDirPrivate::filters
+    self.uglySide.call('ritual_set_11QDirPrivate7filters', value.value)
+
+  @dirEntry.SET
+  def _setDirEntry(self, value: QFileSystemEntry) -> None:
+    """
+    Writes Qt's data member 'QFileSystemEntry QDirPrivate::dirEntry'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFileSystemEntry
+    if not isinstance(value, QFileSystemEntry):
+      raise TypeException('dirEntry', value, QFileSystemEntry)
+    #  writes the data member QFileSystemEntry QDirPrivate::dirEntry
+    self.uglySide.call(
+        'ritual_set_11QDirPrivate8dirEntry', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -362,6 +626,17 @@ class QDirPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QDirPrivate:
+    """
+    Gives a new QDirPrivate made by Qt's copy constructor: a C++ QDirPrivate
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QDirPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QDirPrivate:
+    """As '__copy__': C++ copies a QDirPrivate whole."""
+    return QDirPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

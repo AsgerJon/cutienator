@@ -5,6 +5,19 @@
     "xt_p.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN15QSSGRhiSortDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QSSGRhiSortDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15QSSGRhiSortDataC1Ev": ["address"],
+    "ritual_ZN15QSSGRhiSortDataC1ERKS_": ["address", "address"],
+    "ritual_get_15QSSGRhiSortData1d": ["float", "address"],
+    "ritual_set_15QSSGRhiSortData1d": ["nothing", "address", "float"],
+    "ritual_get_15QSSGRhiSortData13indexOrOffset": ["int", "address"],
+    "ritual_set_15QSSGRhiSortData13indexOrOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QSSGRhiSortData": ["address"],
+    "ritual_list_add_QSSGRhiSortData": ["nothing", "address", "address"],
+    "ritual_list_size_QSSGRhiSortData": ["long long", "address"],
+    "ritual_list_at_QSSGRhiSortData": ["address", "address", "long long"],
+    "ritual_list_drop_QSSGRhiSortData": ["nothing", "address"]
   }
 }

@@ -291,3 +291,39 @@ bool ritual_own_ZNK11QWheelEvent10isEndEventEv(const QWheelEvent *self) {
 }
 
 #endif  // QT_CONFIG(wheelevent)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(wheelevent)
+
+//  reads the data member QPoint QWheelEvent::m_pixelDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_11QWheelEvent12m_pixelDelta(QWheelEvent *self) {
+  return &self->m_pixelDelta;
+}
+
+//  writes the data member QPoint QWheelEvent::m_pixelDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QWheelEvent12m_pixelDelta(
+    QWheelEvent *self,
+    const QPoint *value) {
+  self->m_pixelDelta = *value;
+}
+
+//  reads the data member QPoint QWheelEvent::m_angleDelta
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_11QWheelEvent12m_angleDelta(QWheelEvent *self) {
+  return &self->m_angleDelta;
+}
+
+//  writes the data member QPoint QWheelEvent::m_angleDelta
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QWheelEvent12m_angleDelta(
+    QWheelEvent *self,
+    const QPoint *value) {
+  self->m_angleDelta = *value;
+}
+
+#endif  // QT_CONFIG(wheelevent)

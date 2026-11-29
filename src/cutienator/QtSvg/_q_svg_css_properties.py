@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -44,8 +48,12 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSvgCssProperties that has a ritual and that Python
-  can call so far, 1 name in all: 'offset'. It can be made from Python, in 1
-  way; see '__init__'.
+  can call so far, 1 name in all: 'offset'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QSvgCssProperties that
+  Python can read are attributes, 11 in all: 'm_names', 'm_durations',
+  'm_delays', 'm_iterationCounts', 'm_directions', 'm_timingFunctions',
+  'm_fillModes', 'm_playStates', 'm_offsetPath', 'm_offsetDistance',
+  'm_offsetRotate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +64,7 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 2 Qt's library has no name for it, and
+  2 of the 6 functions Qt declares: 2 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -104,12 +112,178 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgCssProperties, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_names = Field()
+  m_durations = Field()
+  m_delays = Field()
+  m_iterationCounts = Field()
+  m_directions = Field()
+  m_timingFunctions = Field()
+  m_fillModes = Field()
+  m_playStates = Field()
+  m_offsetPath = Field()
+  m_offsetDistance = Field()
+  m_offsetRotate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_names.GET
+  def _getM_names(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView> QSvgCssProperties::m_names' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgCssProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QStringView> QSvgCssProperties::m_names
+    address = self.uglySide.call('ritual_get_17QSvgCssProperties7m_names')
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_durations.GET
+  def _getM_durations(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_durations' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSvgCssProperties. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStringView>
+    #      QSvgCssProperties::m_durations
+    address = self.uglySide.call(
+        'ritual_get_17QSvgCssProperties11m_durations',
+    )
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_delays.GET
+  def _getM_delays(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView> QSvgCssProperties::m_delays'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgCssProperties. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QStringView> QSvgCssProperties::m_delays
+    address = self.uglySide.call('ritual_get_17QSvgCssProperties8m_delays')
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_iterationCounts.GET
+  def _getM_iterationCounts(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_iterationCounts' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSvgCssProperties. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStringView>
+    #      QSvgCssProperties::m_iterationCounts
+    address = self.uglySide.call(
+        'ritual_get_17QSvgCssProperties17m_iterationCounts',
+    )
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_directions.GET
+  def _getM_directions(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_directions' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSvgCssProperties. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStringView>
+    #      QSvgCssProperties::m_directions
+    address = self.uglySide.call(
+        'ritual_get_17QSvgCssProperties12m_directions',
+    )
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_timingFunctions.GET
+  def _getM_timingFunctions(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_timingFunctions' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSvgCssProperties. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStringView>
+    #      QSvgCssProperties::m_timingFunctions
+    address = self.uglySide.call(
+        'ritual_get_17QSvgCssProperties17m_timingFunctions',
+    )
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_fillModes.GET
+  def _getM_fillModes(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_fillModes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSvgCssProperties. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStringView>
+    #      QSvgCssProperties::m_fillModes
+    address = self.uglySide.call(
+        'ritual_get_17QSvgCssProperties11m_fillModes',
+    )
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_playStates.GET
+  def _getM_playStates(self) -> QList[QStringView]:
+    """
+    Reads Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_playStates' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QSvgCssProperties. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QStringView>
+    #      QSvgCssProperties::m_playStates
+    address = self.uglySide.call(
+        'ritual_get_17QSvgCssProperties12m_playStates',
+    )
+    from ..QtCore import QStringView
+    return QList[QStringView]._cuteInside(address, self)
+
+  @m_offsetPath.GET
+  def _getM_offsetPath(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QSvgCssProperties::m_offsetPath'.
+    """
+    #  reads the data member QStringView QSvgCssProperties::m_offsetPath
+    return self.uglySide.call('ritual_get_17QSvgCssProperties12m_offsetPath')
+
+  @m_offsetDistance.GET
+  def _getM_offsetDistance(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QSvgCssProperties::m_offsetDistance'.
+    """
+    #  reads the data member QStringView QSvgCssProperties::m_offsetDistance
+    return self.uglySide.call(
+        'ritual_get_17QSvgCssProperties16m_offsetDistance',
+    )
+
+  @m_offsetRotate.GET
+  def _getM_offsetRotate(self) -> str:
+    """
+    Reads Qt's data member 'QStringView QSvgCssProperties::m_offsetRotate'.
+    """
+    #  reads the data member QStringView QSvgCssProperties::m_offsetRotate
+    return self.uglySide.call(
+        'ritual_get_17QSvgCssProperties14m_offsetRotate',
+    )
 
   def offset(self) -> QSvgOffsetProperty:
     """
@@ -133,6 +307,186 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_names.SET
+  def _setM_names(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView> QSvgCssProperties::m_names'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_names', value, QList[QStringView])
+    #  writes the data member QList<QStringView> QSvgCssProperties::m_names
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties7m_names', self._valueOf(value),
+    )
+
+  @m_durations.SET
+  def _setM_durations(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_durations'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_durations', value, QList[QStringView])
+    #  writes the data member QList<QStringView>
+    #      QSvgCssProperties::m_durations
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties11m_durations', self._valueOf(value),
+    )
+
+  @m_delays.SET
+  def _setM_delays(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView> QSvgCssProperties::m_delays'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_delays', value, QList[QStringView])
+    #  writes the data member QList<QStringView> QSvgCssProperties::m_delays
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties8m_delays', self._valueOf(value),
+    )
+
+  @m_iterationCounts.SET
+  def _setM_iterationCounts(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_iterationCounts'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_iterationCounts', value, QList[QStringView])
+    #  writes the data member QList<QStringView>
+    #      QSvgCssProperties::m_iterationCounts
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties17m_iterationCounts',
+        self._valueOf(value),
+    )
+
+  @m_directions.SET
+  def _setM_directions(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_directions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_directions', value, QList[QStringView])
+    #  writes the data member QList<QStringView>
+    #      QSvgCssProperties::m_directions
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties12m_directions', self._valueOf(value),
+    )
+
+  @m_timingFunctions.SET
+  def _setM_timingFunctions(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_timingFunctions'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_timingFunctions', value, QList[QStringView])
+    #  writes the data member QList<QStringView>
+    #      QSvgCssProperties::m_timingFunctions
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties17m_timingFunctions',
+        self._valueOf(value),
+    )
+
+  @m_fillModes.SET
+  def _setM_fillModes(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_fillModes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_fillModes', value, QList[QStringView])
+    #  writes the data member QList<QStringView>
+    #      QSvgCssProperties::m_fillModes
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties11m_fillModes', self._valueOf(value),
+    )
+
+  @m_playStates.SET
+  def _setM_playStates(self, value: QList[QStringView]) -> None:
+    """
+    Writes Qt's data member 'QList<QStringView>
+    QSvgCssProperties::m_playStates'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QStringView
+    if isinstance(value, (list, tuple)):
+      value = QList[QStringView](value)
+    if not isinstance(value, QList[QStringView]):
+      raise TypeException('m_playStates', value, QList[QStringView])
+    #  writes the data member QList<QStringView>
+    #      QSvgCssProperties::m_playStates
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties12m_playStates', self._valueOf(value),
+    )
+
+  @m_offsetPath.SET
+  def _setM_offsetPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QSvgCssProperties::m_offsetPath'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_offsetPath', value, str)
+    #  writes the data member QStringView QSvgCssProperties::m_offsetPath
+    self.uglySide.call('ritual_set_17QSvgCssProperties12m_offsetPath', value)
+
+  @m_offsetDistance.SET
+  def _setM_offsetDistance(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QSvgCssProperties::m_offsetDistance'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_offsetDistance', value, str)
+    #  writes the data member QStringView QSvgCssProperties::m_offsetDistance
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties16m_offsetDistance', value,
+    )
+
+  @m_offsetRotate.SET
+  def _setM_offsetRotate(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView QSvgCssProperties::m_offsetRotate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_offsetRotate', value, str)
+    #  writes the data member QStringView QSvgCssProperties::m_offsetRotate
+    self.uglySide.call(
+        'ritual_set_17QSvgCssProperties14m_offsetRotate', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,6 +494,18 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgCssProperties:
+    """
+    Gives a new QSvgCssProperties made by Qt's copy constructor: a C++
+    QSvgCssProperties of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSvgCssProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgCssProperties:
+    """As '__copy__': C++ copies a QSvgCssProperties whole."""
+    return QSvgCssProperties(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -167,6 +533,28 @@ class QSvgCssProperties(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QSvgCssProperties, lambda: Rituals.call(
         'ritual_ZN17QSvgCssPropertiesC1ERK20QXmlStreamAttributes',
         self._valueOf(attributes),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgCssProperties) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgCssProperties::QSvgCssProperties(const QSvgCssProperties &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgcssproperties.html#QSvgCssProperties
+
+    Parameters
+    ----------
+
+    other : QSvgCssProperties
+      Passed on as a value: Qt reads the C++ QSvgCssProperties, which stays
+      Python's own.
+    """
+    #  QSvgCssProperties::QSvgCssProperties(const QSvgCssProperties &other)
+    self._noteCreation(QSvgCssProperties, lambda: Rituals.call(
+        'ritual_ZN17QSvgCssPropertiesC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

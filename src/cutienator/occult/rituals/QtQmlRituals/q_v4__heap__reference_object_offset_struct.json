@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN3QV44Heap27ReferenceObjectOffsetStructD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV44Heap27ReferenceObjectOffsetStructC1Ev": ["address"],
+    "ritual_ZN3QV44Heap27ReferenceObjectOffsetStructC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

@@ -777,3 +777,45 @@ void ritual_drop_QCanBusDevice__QList_QCanBusDevice_ConfigurationKey(
     QList<QCanBusDevice::ConfigurationKey> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<QCanBusDevice::ConfigurationKey>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QCanBusDevice::ConfigurationKey> *ritual_list_make_QCanBusDevice__ConfigurationKey() {
+  return new QList<QCanBusDevice::ConfigurationKey>();
+}
+
+//  void QList<QCanBusDevice::ConfigurationKey>::append(const
+//      QCanBusDevice::ConfigurationKey &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QCanBusDevice__ConfigurationKey(
+    QList<QCanBusDevice::ConfigurationKey> *self,
+    QCanBusDevice::ConfigurationKey element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QCanBusDevice::ConfigurationKey>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QCanBusDevice__ConfigurationKey(
+    const QList<QCanBusDevice::ConfigurationKey> *self) {
+  return self->size();
+}
+
+//  const QCanBusDevice::ConfigurationKey
+//      &QList<QCanBusDevice::ConfigurationKey>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QCanBusDevice::ConfigurationKey ritual_list_at_QCanBusDevice__ConfigurationKey(
+    const QList<QCanBusDevice::ConfigurationKey> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QCanBusDevice::ConfigurationKey>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QCanBusDevice__ConfigurationKey(
+    QList<QCanBusDevice::ConfigurationKey> *self) {
+  delete self;
+}

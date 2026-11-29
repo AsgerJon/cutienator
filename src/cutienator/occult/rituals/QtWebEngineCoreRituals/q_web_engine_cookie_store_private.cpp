@@ -113,3 +113,100 @@ void ritual_ZN28QWebEngineCookieStorePrivateD1Ev(
     QWebEngineCookieStorePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWebEngineCookieStorePrivate::QWebEngineCookieStorePrivate(const
+//      QWebEngineCookieStorePrivate &other)
+extern "C" Q_DECL_EXPORT
+QWebEngineCookieStorePrivate *ritual_ZN28QWebEngineCookieStorePrivateC1ERKS_(
+    const QWebEngineCookieStorePrivate *other) {
+  return new QWebEngineCookieStorePrivate(*other);
+}
+
+//  reads the data member QWebEngineCookieStore *
+//      QWebEngineCookieStorePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QWebEngineCookieStore *ritual_get_28QWebEngineCookieStorePrivate5q_ptr(
+    QWebEngineCookieStorePrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QWebEngineCookieStore *
+//      QWebEngineCookieStorePrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineCookieStorePrivate5q_ptr(
+    QWebEngineCookieStorePrivate *self,
+    QWebEngineCookieStore *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member bool
+//      QWebEngineCookieStorePrivate::m_deleteSessionCookiesPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QWebEngineCookieStorePrivate29m_deleteSessionCookiesPending(
+    QWebEngineCookieStorePrivate *self) {
+  return self->m_deleteSessionCookiesPending;
+}
+
+//  writes the data member bool
+//      QWebEngineCookieStorePrivate::m_deleteSessionCookiesPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineCookieStorePrivate29m_deleteSessionCookiesPending(
+    QWebEngineCookieStorePrivate *self,
+    bool value) {
+  self->m_deleteSessionCookiesPending = value;
+}
+
+//  reads the data member bool
+//      QWebEngineCookieStorePrivate::m_deleteAllCookiesPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QWebEngineCookieStorePrivate25m_deleteAllCookiesPending(
+    QWebEngineCookieStorePrivate *self) {
+  return self->m_deleteAllCookiesPending;
+}
+
+//  writes the data member bool
+//      QWebEngineCookieStorePrivate::m_deleteAllCookiesPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineCookieStorePrivate25m_deleteAllCookiesPending(
+    QWebEngineCookieStorePrivate *self,
+    bool value) {
+  self->m_deleteAllCookiesPending = value;
+}
+
+//  reads the data member bool
+//      QWebEngineCookieStorePrivate::m_getAllCookiesPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QWebEngineCookieStorePrivate22m_getAllCookiesPending(
+    QWebEngineCookieStorePrivate *self) {
+  return self->m_getAllCookiesPending;
+}
+
+//  writes the data member bool
+//      QWebEngineCookieStorePrivate::m_getAllCookiesPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineCookieStorePrivate22m_getAllCookiesPending(
+    QWebEngineCookieStorePrivate *self,
+    bool value) {
+  self->m_getAllCookiesPending = value;
+}
+
+//  reads the data member QtWebEngineCore::CookieMonsterDelegateQt *
+//      QWebEngineCookieStorePrivate::delegate
+extern "C" Q_DECL_EXPORT
+QtWebEngineCore::CookieMonsterDelegateQt *ritual_get_28QWebEngineCookieStorePrivate8delegate(
+    QWebEngineCookieStorePrivate *self) {
+  return self->delegate;
+}
+
+//  writes the data member QtWebEngineCore::CookieMonsterDelegateQt *
+//      QWebEngineCookieStorePrivate::delegate
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QWebEngineCookieStorePrivate8delegate(
+    QWebEngineCookieStorePrivate *self,
+    QtWebEngineCore::CookieMonsterDelegateQt *value) {
+  self->delegate = value;
+}

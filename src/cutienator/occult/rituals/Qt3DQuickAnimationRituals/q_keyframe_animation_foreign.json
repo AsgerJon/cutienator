@@ -11,6 +11,8 @@
     "ritual_ZN25QKeyframeAnimationForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QKeyframeAnimationForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QKeyframeAnimationForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QKeyframeAnimationForeignC1Ev": ["address"],
+    "ritual_ZN25QKeyframeAnimationForeignC1ERKS_": ["address", "address"]
   }
 }

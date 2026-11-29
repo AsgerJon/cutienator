@@ -15,10 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QHash, QList
 from ..QtQuick import QQuickItem
 from . import QQuickParticlePainter
 
@@ -82,7 +85,18 @@ class QQuickImageParticle(QQuickParticlePainter):
   'spriteAdvance', 'spritesUpdate', 'mainThreadFetchImageData',
   'invalidateSceneGraph', 'loadingSomething', 'clearShadows',
   'getShadowDatum', 'checkPerfLevel'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickImageParticle that Python
+  can read are attributes, 36 in all: 'm_color', 'm_color_variation',
+  'm_outgoingNode', 'm_nodes', 'm_lastIdxStart', 'm_material',
+  'm_alphaVariation', 'm_alpha', 'm_redVariation', 'm_greenVariation',
+  'm_blueVariation', 'm_rotation', 'm_rotationVariation',
+  'm_rotationVelocity', 'm_rotationVelocityVariation', 'm_autoRotation',
+  'm_xVector', 'm_yVector', 'm_sprites', 'm_spriteEngine',
+  'm_spritesInterpolate', 'm_explicitColor', 'm_explicitRotation',
+  'm_explicitDeformation', 'm_explicitAnimation', 'm_bypassOptimizations',
+  'perfLevel', 'm_targetPerfLevel', 'm_debugMode', 'm_entryEffect',
+  'm_status', 'm_startedImageLoading', 'm_rhi', 'm_apiChecked', 'm_dpr',
+  'm_previousActive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -232,12 +246,441 @@ class QQuickImageParticle(QQuickParticlePainter):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickImageParticle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_color = Field()
+  m_color_variation = Field()
+  m_outgoingNode = Field()
+  m_nodes = Field()
+  m_lastIdxStart = Field()
+  m_material = Field()
+  m_alphaVariation = Field()
+  m_alpha = Field()
+  m_redVariation = Field()
+  m_greenVariation = Field()
+  m_blueVariation = Field()
+  m_rotation = Field()
+  m_rotationVariation = Field()
+  m_rotationVelocity = Field()
+  m_rotationVelocityVariation = Field()
+  m_autoRotation = Field()
+  m_xVector = Field()
+  m_yVector = Field()
+  m_sprites = Field()
+  m_spriteEngine = Field()
+  m_spritesInterpolate = Field()
+  m_explicitColor = Field()
+  m_explicitRotation = Field()
+  m_explicitDeformation = Field()
+  m_explicitAnimation = Field()
+  m_bypassOptimizations = Field()
+  perfLevel = Field()
+  m_targetPerfLevel = Field()
+  m_debugMode = Field()
+  m_entryEffect = Field()
+  m_status = Field()
+  m_startedImageLoading = Field()
+  m_rhi = Field()
+  m_apiChecked = Field()
+  m_dpr = Field()
+  m_previousActive = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.GET
+  def _getM_color(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickImageParticle::m_color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickImageParticle. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QQuickImageParticle::m_color
+    address = self.uglySide.call('ritual_get_19QQuickImageParticle7m_color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_color_variation.GET
+  def _getM_color_variation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_color_variation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_color_variation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle17m_color_variation',
+    )
+
+  @m_outgoingNode.GET
+  def _getM_outgoingNode(self) -> Optional[QSGNode]:
+    """
+    Reads Qt's data member 'QSGNode * QQuickImageParticle::m_outgoingNode'.
+    """
+    #  reads the data member QSGNode * QQuickImageParticle::m_outgoingNode
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle14m_outgoingNode',
+    )
+    from ..QtQuick import QSGNode
+    return QSGNode._cuteAt(address)
+
+  @m_nodes.GET
+  def _getM_nodes(self) -> QHash[int, QSGGeometryNode]:
+    """
+    Reads Qt's data member 'QHash<int, QSGGeometryNode *>
+    QQuickImageParticle::m_nodes' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickImageParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<int, QSGGeometryNode *>
+    #      QQuickImageParticle::m_nodes
+    address = self.uglySide.call('ritual_get_19QQuickImageParticle7m_nodes')
+    from ..QtQuick import QSGGeometryNode
+    return QHash[int, QSGGeometryNode]._cuteInside(address, self)
+
+  @m_lastIdxStart.GET
+  def _getM_lastIdxStart(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickImageParticle::m_lastIdxStart'.
+    """
+    #  reads the data member int QQuickImageParticle::m_lastIdxStart
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle14m_lastIdxStart',
+    )
+
+  @m_material.GET
+  def _getM_material(self) -> Optional[QSGMaterial]:
+    """
+    Reads Qt's data member 'QSGMaterial * QQuickImageParticle::m_material'.
+    """
+    #  reads the data member QSGMaterial * QQuickImageParticle::m_material
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle10m_material',
+    )
+    from ..QtQuick import QSGMaterial
+    return QSGMaterial._cuteAt(address)
+
+  @m_alphaVariation.GET
+  def _getM_alphaVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_alphaVariation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_alphaVariation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle16m_alphaVariation',
+    )
+
+  @m_alpha.GET
+  def _getM_alpha(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_alpha'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_alpha
+    return self.uglySide.call('ritual_get_19QQuickImageParticle7m_alpha')
+
+  @m_redVariation.GET
+  def _getM_redVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_redVariation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_redVariation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle14m_redVariation',
+    )
+
+  @m_greenVariation.GET
+  def _getM_greenVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_greenVariation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_greenVariation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle16m_greenVariation',
+    )
+
+  @m_blueVariation.GET
+  def _getM_blueVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_blueVariation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_blueVariation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle15m_blueVariation',
+    )
+
+  @m_rotation.GET
+  def _getM_rotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_rotation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_rotation
+    return self.uglySide.call('ritual_get_19QQuickImageParticle10m_rotation')
+
+  @m_rotationVariation.GET
+  def _getM_rotationVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_rotationVariation'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_rotationVariation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle19m_rotationVariation',
+    )
+
+  @m_rotationVelocity.GET
+  def _getM_rotationVelocity(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_rotationVelocity'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_rotationVelocity
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle18m_rotationVelocity',
+    )
+
+  @m_rotationVelocityVariation.GET
+  def _getM_rotationVelocityVariation(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickImageParticle::m_rotationVelocityVariation'.
+    """
+    #  reads the data member qreal
+    #      QQuickImageParticle::m_rotationVelocityVariation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle27m_rotationVelocityVariation',
+    )
+
+  @m_autoRotation.GET
+  def _getM_autoRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_autoRotation'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_autoRotation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle14m_autoRotation',
+    )
+
+  @m_xVector.GET
+  def _getM_xVector(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickImageParticle::m_xVector'.
+    """
+    #  reads the data member QQuickDirection * QQuickImageParticle::m_xVector
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle9m_xVector',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_yVector.GET
+  def _getM_yVector(self) -> Optional[QQuickDirection]:
+    """
+    Reads Qt's data member 'QQuickDirection *
+    QQuickImageParticle::m_yVector'.
+    """
+    #  reads the data member QQuickDirection * QQuickImageParticle::m_yVector
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle9m_yVector',
+    )
+    from . import QQuickDirection
+    return QQuickDirection._cuteAt(address)
+
+  @m_sprites.GET
+  def _getM_sprites(self) -> QList[QQuickSprite]:
+    """
+    Reads Qt's data member 'QList<QQuickSprite *>
+    QQuickImageParticle::m_sprites' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickImageParticle. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickSprite *>
+    #      QQuickImageParticle::m_sprites
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle9m_sprites',
+    )
+    from ..QtQuick import QQuickSprite
+    return QList[QQuickSprite]._cuteInside(address, self)
+
+  @m_spriteEngine.GET
+  def _getM_spriteEngine(self) -> Optional[QQuickSpriteEngine]:
+    """
+    Reads Qt's data member 'QQuickSpriteEngine *
+    QQuickImageParticle::m_spriteEngine'.
+    """
+    #  reads the data member QQuickSpriteEngine *
+    #      QQuickImageParticle::m_spriteEngine
+    address = self.uglySide.call(
+        'ritual_get_19QQuickImageParticle14m_spriteEngine',
+    )
+    from ..QtQuick import QQuickSpriteEngine
+    return QQuickSpriteEngine._cuteAt(address)
+
+  @m_spritesInterpolate.GET
+  def _getM_spritesInterpolate(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_spritesInterpolate'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_spritesInterpolate
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle20m_spritesInterpolate',
+    )
+
+  @m_explicitColor.GET
+  def _getM_explicitColor(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_explicitColor'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_explicitColor
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle15m_explicitColor',
+    )
+
+  @m_explicitRotation.GET
+  def _getM_explicitRotation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_explicitRotation'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_explicitRotation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle18m_explicitRotation',
+    )
+
+  @m_explicitDeformation.GET
+  def _getM_explicitDeformation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_explicitDeformation'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_explicitDeformation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle21m_explicitDeformation',
+    )
+
+  @m_explicitAnimation.GET
+  def _getM_explicitAnimation(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_explicitAnimation'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_explicitAnimation
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle19m_explicitAnimation',
+    )
+
+  @m_bypassOptimizations.GET
+  def _getM_bypassOptimizations(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_bypassOptimizations'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_bypassOptimizations
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle21m_bypassOptimizations',
+    )
+
+  @perfLevel.GET
+  def _getPerfLevel(self) -> PerformanceLevel:
+    """
+    Reads Qt's data member 'QQuickImageParticle::PerformanceLevel
+    QQuickImageParticle::perfLevel'.
+    """
+    #  reads the data member PerformanceLevel QQuickImageParticle::perfLevel
+    return QQuickImageParticle.PerformanceLevel(self.uglySide.call(
+        'ritual_get_19QQuickImageParticle9perfLevel',
+    ))
+
+  @m_targetPerfLevel.GET
+  def _getM_targetPerfLevel(self) -> PerformanceLevel:
+    """
+    Reads Qt's data member 'QQuickImageParticle::PerformanceLevel
+    QQuickImageParticle::m_targetPerfLevel'.
+    """
+    #  reads the data member PerformanceLevel
+    #      QQuickImageParticle::m_targetPerfLevel
+    return QQuickImageParticle.PerformanceLevel(self.uglySide.call(
+        'ritual_get_19QQuickImageParticle17m_targetPerfLevel',
+    ))
+
+  @m_debugMode.GET
+  def _getM_debugMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_debugMode'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_debugMode
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle11m_debugMode',
+    )
+
+  @m_entryEffect.GET
+  def _getM_entryEffect(self) -> EntryEffect:
+    """
+    Reads Qt's data member 'QQuickImageParticle::EntryEffect
+    QQuickImageParticle::m_entryEffect'.
+    """
+    #  reads the data member EntryEffect QQuickImageParticle::m_entryEffect
+    return QQuickImageParticle.EntryEffect(self.uglySide.call(
+        'ritual_get_19QQuickImageParticle13m_entryEffect',
+    ))
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QQuickImageParticle::Status
+    QQuickImageParticle::m_status'.
+    """
+    #  reads the data member Status QQuickImageParticle::m_status
+    return QQuickImageParticle.Status(self.uglySide.call(
+        'ritual_get_19QQuickImageParticle8m_status',
+    ))
+
+  @m_startedImageLoading.GET
+  def _getM_startedImageLoading(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickImageParticle::m_startedImageLoading'.
+    """
+    #  reads the data member int QQuickImageParticle::m_startedImageLoading
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle21m_startedImageLoading',
+    )
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QQuickImageParticle::m_rhi'.
+    """
+    #  reads the data member QRhi * QQuickImageParticle::m_rhi
+    address = self.uglySide.call('ritual_get_19QQuickImageParticle5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_apiChecked.GET
+  def _getM_apiChecked(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_apiChecked'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_apiChecked
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle12m_apiChecked',
+    )
+
+  @m_dpr.GET
+  def _getM_dpr(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickImageParticle::m_dpr'.
+    """
+    #  reads the data member qreal QQuickImageParticle::m_dpr
+    return self.uglySide.call('ritual_get_19QQuickImageParticle5m_dpr')
+
+  @m_previousActive.GET
+  def _getM_previousActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickImageParticle::m_previousActive'.
+    """
+    #  reads the data member bool QQuickImageParticle::m_previousActive
+    return self.uglySide.call(
+        'ritual_get_19QQuickImageParticle16m_previousActive',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -581,6 +1024,508 @@ class QQuickImageParticle(QQuickParticlePainter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_color.SET
+  def _setM_color(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickImageParticle::m_color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_color', value, QColor)
+    #  writes the data member QColor QQuickImageParticle::m_color
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle7m_color', self._valueOf(value),
+    )
+
+  @m_color_variation.SET
+  def _setM_color_variation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_color_variation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_color_variation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_color_variation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle17m_color_variation', value,
+    )
+
+  @m_outgoingNode.SET
+  def _setM_outgoingNode(self, value: QSGNode) -> None:
+    """
+    Writes Qt's data member 'QSGNode * QQuickImageParticle::m_outgoingNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGNode
+    if not isinstance(value, (QSGNode, NoneType)):
+      raise TypeException('m_outgoingNode', value, QSGNode, NoneType)
+    #  writes the data member QSGNode * QQuickImageParticle::m_outgoingNode
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle14m_outgoingNode',
+        self._addressOf(value, 'QSGNode'),
+    )
+
+  @m_nodes.SET
+  def _setM_nodes(self, value: QHash[int, QSGGeometryNode]) -> None:
+    """
+    Writes Qt's data member 'QHash<int, QSGGeometryNode *>
+    QQuickImageParticle::m_nodes'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGGeometryNode
+    if isinstance(value, (list, tuple)):
+      value = QHash[int, QSGGeometryNode](value)
+    if not isinstance(value, QHash[int, QSGGeometryNode]):
+      raise TypeException('m_nodes', value, QHash[int, QSGGeometryNode])
+    #  writes the data member QHash<int, QSGGeometryNode *>
+    #      QQuickImageParticle::m_nodes
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle7m_nodes', self._valueOf(value),
+    )
+
+  @m_lastIdxStart.SET
+  def _setM_lastIdxStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickImageParticle::m_lastIdxStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastIdxStart', value, int)
+    #  writes the data member int QQuickImageParticle::m_lastIdxStart
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle14m_lastIdxStart', value,
+    )
+
+  @m_material.SET
+  def _setM_material(self, value: QSGMaterial) -> None:
+    """
+    Writes Qt's data member 'QSGMaterial * QQuickImageParticle::m_material'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick import QSGMaterial
+    if not isinstance(value, (QSGMaterial, NoneType)):
+      raise TypeException('m_material', value, QSGMaterial, NoneType)
+    #  writes the data member QSGMaterial * QQuickImageParticle::m_material
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle10m_material',
+        self._addressOf(value),
+    )
+
+  @m_alphaVariation.SET
+  def _setM_alphaVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_alphaVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_alphaVariation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_alphaVariation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle16m_alphaVariation', value,
+    )
+
+  @m_alpha.SET
+  def _setM_alpha(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_alpha'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_alpha', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_alpha
+    self.uglySide.call('ritual_set_19QQuickImageParticle7m_alpha', value)
+
+  @m_redVariation.SET
+  def _setM_redVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_redVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_redVariation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_redVariation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle14m_redVariation', value,
+    )
+
+  @m_greenVariation.SET
+  def _setM_greenVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_greenVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_greenVariation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_greenVariation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle16m_greenVariation', value,
+    )
+
+  @m_blueVariation.SET
+  def _setM_blueVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_blueVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_blueVariation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_blueVariation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle15m_blueVariation', value,
+    )
+
+  @m_rotation.SET
+  def _setM_rotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_rotation'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_rotation
+    self.uglySide.call('ritual_set_19QQuickImageParticle10m_rotation', value)
+
+  @m_rotationVariation.SET
+  def _setM_rotationVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_rotationVariation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotationVariation', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_rotationVariation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle19m_rotationVariation', value,
+    )
+
+  @m_rotationVelocity.SET
+  def _setM_rotationVelocity(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_rotationVelocity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotationVelocity', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_rotationVelocity
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle18m_rotationVelocity', value,
+    )
+
+  @m_rotationVelocityVariation.SET
+  def _setM_rotationVelocityVariation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickImageParticle::m_rotationVelocityVariation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_rotationVelocityVariation', value, int, float)
+    #  writes the data member qreal
+    #      QQuickImageParticle::m_rotationVelocityVariation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle27m_rotationVelocityVariation',
+        value,
+    )
+
+  @m_autoRotation.SET
+  def _setM_autoRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_autoRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoRotation', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_autoRotation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle14m_autoRotation', value,
+    )
+
+  @m_xVector.SET
+  def _setM_xVector(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickImageParticle::m_xVector'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_xVector', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickImageParticle::m_xVector
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle9m_xVector', self._addressOf(value),
+    )
+
+  @m_yVector.SET
+  def _setM_yVector(self, value: QQuickDirection) -> None:
+    """
+    Writes Qt's data member 'QQuickDirection *
+    QQuickImageParticle::m_yVector'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickDirection
+    if not isinstance(value, (QQuickDirection, NoneType)):
+      raise TypeException('m_yVector', value, QQuickDirection, NoneType)
+    #  writes the data member QQuickDirection *
+    #      QQuickImageParticle::m_yVector
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle9m_yVector', self._addressOf(value),
+    )
+
+  @m_sprites.SET
+  def _setM_sprites(self, value: QList[QQuickSprite]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickSprite *>
+    QQuickImageParticle::m_sprites'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickSprite
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickSprite](value)
+    if not isinstance(value, QList[QQuickSprite]):
+      raise TypeException('m_sprites', value, QList[QQuickSprite])
+    #  writes the data member QList<QQuickSprite *>
+    #      QQuickImageParticle::m_sprites
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle9m_sprites', self._valueOf(value),
+    )
+
+  @m_spriteEngine.SET
+  def _setM_spriteEngine(self, value: QQuickSpriteEngine) -> None:
+    """
+    Writes Qt's data member 'QQuickSpriteEngine *
+    QQuickImageParticle::m_spriteEngine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickSpriteEngine
+    if not isinstance(value, (QQuickSpriteEngine, NoneType)):
+      raise TypeException(
+          'm_spriteEngine', value, QQuickSpriteEngine, NoneType)
+    #  writes the data member QQuickSpriteEngine *
+    #      QQuickImageParticle::m_spriteEngine
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle14m_spriteEngine',
+        self._addressOf(value),
+    )
+
+  @m_spritesInterpolate.SET
+  def _setM_spritesInterpolate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_spritesInterpolate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_spritesInterpolate', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_spritesInterpolate
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle20m_spritesInterpolate', value,
+    )
+
+  @m_explicitColor.SET
+  def _setM_explicitColor(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_explicitColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitColor', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_explicitColor
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle15m_explicitColor', value,
+    )
+
+  @m_explicitRotation.SET
+  def _setM_explicitRotation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_explicitRotation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitRotation', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_explicitRotation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle18m_explicitRotation', value,
+    )
+
+  @m_explicitDeformation.SET
+  def _setM_explicitDeformation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickImageParticle::m_explicitDeformation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitDeformation', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_explicitDeformation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle21m_explicitDeformation', value,
+    )
+
+  @m_explicitAnimation.SET
+  def _setM_explicitAnimation(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_explicitAnimation'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_explicitAnimation', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_explicitAnimation
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle19m_explicitAnimation', value,
+    )
+
+  @m_bypassOptimizations.SET
+  def _setM_bypassOptimizations(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickImageParticle::m_bypassOptimizations'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_bypassOptimizations', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_bypassOptimizations
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle21m_bypassOptimizations', value,
+    )
+
+  @perfLevel.SET
+  def _setPerfLevel(self, value: PerformanceLevel) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle::PerformanceLevel
+    QQuickImageParticle::perfLevel'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImageParticle.PerformanceLevel):
+      raise TypeException(
+          'perfLevel', value, QQuickImageParticle.PerformanceLevel)
+    #  writes the data member PerformanceLevel QQuickImageParticle::perfLevel
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle9perfLevel', value.value,
+    )
+
+  @m_targetPerfLevel.SET
+  def _setM_targetPerfLevel(self, value: PerformanceLevel) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle::PerformanceLevel
+    QQuickImageParticle::m_targetPerfLevel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImageParticle.PerformanceLevel):
+      raise TypeException(
+          'm_targetPerfLevel', value, QQuickImageParticle.PerformanceLevel)
+    #  writes the data member PerformanceLevel
+    #      QQuickImageParticle::m_targetPerfLevel
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle17m_targetPerfLevel', value.value,
+    )
+
+  @m_debugMode.SET
+  def _setM_debugMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_debugMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_debugMode', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_debugMode
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle11m_debugMode', value,
+    )
+
+  @m_entryEffect.SET
+  def _setM_entryEffect(self, value: EntryEffect) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle::EntryEffect
+    QQuickImageParticle::m_entryEffect'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImageParticle.EntryEffect):
+      raise TypeException(
+          'm_entryEffect', value, QQuickImageParticle.EntryEffect)
+    #  writes the data member EntryEffect QQuickImageParticle::m_entryEffect
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle13m_entryEffect', value.value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QQuickImageParticle::Status
+    QQuickImageParticle::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickImageParticle.Status):
+      raise TypeException('m_status', value, QQuickImageParticle.Status)
+    #  writes the data member Status QQuickImageParticle::m_status
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle8m_status', value.value,
+    )
+
+  @m_startedImageLoading.SET
+  def _setM_startedImageLoading(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickImageParticle::m_startedImageLoading'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startedImageLoading', value, int)
+    #  writes the data member int QQuickImageParticle::m_startedImageLoading
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle21m_startedImageLoading', value,
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QQuickImageParticle::m_rhi'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QQuickImageParticle::m_rhi
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle5m_rhi', self._addressOf(value),
+    )
+
+  @m_apiChecked.SET
+  def _setM_apiChecked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_apiChecked'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_apiChecked', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_apiChecked
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle12m_apiChecked', value,
+    )
+
+  @m_dpr.SET
+  def _setM_dpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickImageParticle::m_dpr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dpr', value, int, float)
+    #  writes the data member qreal QQuickImageParticle::m_dpr
+    self.uglySide.call('ritual_set_19QQuickImageParticle5m_dpr', value)
+
+  @m_previousActive.SET
+  def _setM_previousActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickImageParticle::m_previousActive'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_previousActive', value, bool)
+    #  writes the data member bool QQuickImageParticle::m_previousActive
+    self.uglySide.call(
+        'ritual_set_19QQuickImageParticle16m_previousActive', value,
+    )
 
   @overload(QUrl)
   def setImage(self, image: QUrl) -> None:

@@ -9,6 +9,14 @@
     "ritual_ZNK11QStrokerOps7Element8isLineToEv": ["bool", "address"],
     "ritual_ZNK11QStrokerOps7Element9isCurveToEv": ["bool", "address"],
     "ritual_ZN11QStrokerOps7Elementcv8qfixed2dEv": ["address", "address"],
-    "ritual_ZN11QStrokerOps7ElementD1Ev": ["nothing", "address"]
+    "ritual_ZN11QStrokerOps7ElementD1Ev": ["nothing", "address"],
+    "ritual_ZN11QStrokerOps7ElementC1Ev": ["address"],
+    "ritual_ZN11QStrokerOps7ElementC1ERKS0_": ["address", "address"],
+    "ritual_get_11QStrokerOps7Element4type": ["int", "address"],
+    "ritual_set_11QStrokerOps7Element4type": ["nothing", "address", "int"],
+    "ritual_get_11QStrokerOps7Element1x": ["double", "address"],
+    "ritual_set_11QStrokerOps7Element1x": ["nothing", "address", "double"],
+    "ritual_get_11QStrokerOps7Element1y": ["double", "address"],
+    "ritual_set_11QStrokerOps7Element1y": ["nothing", "address", "double"]
   }
 }

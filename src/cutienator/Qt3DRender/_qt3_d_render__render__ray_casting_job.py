@@ -16,13 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
@@ -38,15 +45,15 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
   -----------
 
   Every function of Qt's Qt3DRender::Render::RayCastingJob that has a ritual
-  and that Python can call so far, 2 names in all: 'markCastersDirty',
-  'runHelper'. It can be made from Python, in 1 way; see '__init__'.
+  and that Python can call so far, 3 names in all: 'markCastersDirty',
+  'runHelper', 'pick'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's Qt3DRender::Render::RayCastingJob that Python can
+  read are attributes, 2 in all: 'm_castersDirty', 'm_oneEnabledAtLeast'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QAbstractRayCaster::Hits
-    Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster *rayCaster)':
-    gives a type Python has no way to take yet.
   - Qt's 'bool Qt3DRender::Render::RayCastingJob::pick(const
     QList<QPair<Entity *, RayCaster *>> &entities)': names
     'QList<QPair<Qt3DRender::Render::Entity *, Qt3DRender::Render::RayCaster
@@ -73,7 +80,7 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
     is as in C++.
   - Python never removes the C++ Qt3DRender::Render::RayCastingJob.
   - Each name of Qt's Qt3DRender::Render::RayCastingJob that has no cute
-    function yet, 'dispatchHits', 'pick', holds a function that raises
+    function yet, 'dispatchHits', holds a function that raises
     'NotImplementedError', and its docstring says why.
   """
 
@@ -94,6 +101,13 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::RayCastingJob, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_castersDirty = Field()
+  m_oneEnabledAtLeast = Field()
 
   #  Virtual Variables
 
@@ -101,9 +115,65 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_castersDirty.GET
+  def _getM_castersDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::RayCastingJob::m_castersDirty'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::RayCastingJob::m_castersDirty
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13RayCastingJob14m_castersDirty',
+    )
+
+  @m_oneEnabledAtLeast.GET
+  def _getM_oneEnabledAtLeast(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::RayCastingJob::m_oneEnabledAtLeast'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::RayCastingJob::m_oneEnabledAtLeast
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_castersDirty.SET
+  def _setM_castersDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::RayCastingJob::m_castersDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_castersDirty', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::RayCastingJob::m_castersDirty
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13RayCastingJob14m_castersDirty',
+        value,
+    )
+
+  @m_oneEnabledAtLeast.SET
+  def _setM_oneEnabledAtLeast(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::RayCastingJob::m_oneEnabledAtLeast'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_oneEnabledAtLeast', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::RayCastingJob::m_oneEnabledAtLeast
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13RayCastingJob19m_oneEnabledAtLeast',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -177,6 +247,42 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
       ritual = 'ritual_own_ZN10Qt3DRender6Render13RayCastingJob9runHelperEv'
     return self.uglySide.call(ritual)
 
+  @overload(WAIT['Qt3DRender.QAbstractRayCaster'])
+  @overload(NoneType)
+  def pick(
+      self,
+      rayCaster: Optional[Qt3DRender.QAbstractRayCaster],
+  ) -> QList[Qt3DRender.QRayCasterHit]:
+    """
+    Calls Qt's 'QAbstractRayCaster::Hits
+    Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster *rayCaster)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-raycastingjob.html#pick
+
+    Parameters
+    ----------
+
+    rayCaster : Optional[Qt3DRender.QAbstractRayCaster]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRayCasterHit]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QAbstractRayCaster::Hits
+    #      Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster
+    #      *rayCaster)
+    address = self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render13RayCastingJob4pickEPNS_18QAbstractRa'
+        'yCasterE',
+        self._addressOf(rayCaster),
+    )
+    return QList[Qt3DRender.QRayCasterHit]._cuteOwning(address)
+
   @staticmethod
   def dispatchHits(*__, **_) -> Never:
     """
@@ -191,24 +297,3 @@ class RayCastingJob(Qt3DRender.Render.AbstractPickingJob):
         "*rayCaster, const PickingUtils::HitList &sphereHits)': names "
         "'Qt3DRender::Render::PickingUtils::HitList', which has no cute "
         "class yet.")
-
-  @staticmethod
-  def pick(*__, **_) -> Never:
-    """
-    - Qt's 'QAbstractRayCaster::Hits
-      Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster
-      *rayCaster)': gives a type Python has no way to take yet.
-    - Qt's 'bool Qt3DRender::Render::RayCastingJob::pick(const
-      QList<QPair<Entity *, RayCaster *>> &entities)': names
-      'QList<QPair<Qt3DRender::Render::Entity *,
-      Qt3DRender::Render::RayCaster *>>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.RayCastingJob.pick' has no cute function yet. "
-        "Qt's 'QAbstractRayCaster::Hits "
-        "Qt3DRender::Render::RayCastingJob::pick(QAbstractRayCaster "
-        "*rayCaster)': gives a type Python has no way to take yet. Qt's "
-        "'bool Qt3DRender::Render::RayCastingJob::pick(const "
-        "QList<QPair<Entity *, RayCaster *>> &entities)': names "
-        "'QList<QPair<Qt3DRender::Render::Entity *, "
-        "Qt3DRender::Render::RayCaster *>>', which has no cute class yet.")

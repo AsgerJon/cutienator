@@ -71,6 +71,16 @@
     ],
     "ritual_own_ZNK22QQuickAnimatorProxyJob14debugAnimationE6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickAnimatorProxyJob10m_duration": ["int", "address"],
+    "ritual_set_22QQuickAnimatorProxyJob10m_duration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuickAnimatorProxyJob15m_internalState": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuickAnimatorProxyJob15m_internalState": [
+      "nothing", "address", "int"
     ]
   }
 }

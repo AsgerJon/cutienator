@@ -264,6 +264,18 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasOffscreenCanvas:
+    """
+    Gives a new QCanvasOffscreenCanvas made by Qt's copy constructor: a C++
+    QCanvasOffscreenCanvas of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QCanvasOffscreenCanvas(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasOffscreenCanvas:
+    """As '__copy__': C++ copies a QCanvasOffscreenCanvas whole."""
+    return QCanvasOffscreenCanvas(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCanvasOffscreenCanvas) -> bool:
     """

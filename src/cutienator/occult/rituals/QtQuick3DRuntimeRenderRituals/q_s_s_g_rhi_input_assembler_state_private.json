@@ -13,6 +13,10 @@
     ],
     "ritual_ZN33QSSGRhiInputAssemblerStatePrivateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1Ev": ["address"],
+    "ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1ERKS_": [
+      "address", "address"
     ]
   }
 }

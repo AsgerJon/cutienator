@@ -463,3 +463,26 @@ void ritual_own_ZN30QQuickLabsPlatformFolderDialog6onShowEP21QPlatformDialogHelp
 #endif  // QT_DEPRECATED_SINCE(6, 9)
 
 #endif  // QT_DEPRECATED_SINCE(6, 9)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 9)
+
+//  reads the data member QUrl QQuickLabsPlatformFolderDialog::m_folder
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_30QQuickLabsPlatformFolderDialog8m_folder(
+    QQuickLabsPlatformFolderDialog *self) {
+  return &self->m_folder;
+}
+
+//  writes the data member QUrl QQuickLabsPlatformFolderDialog::m_folder
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickLabsPlatformFolderDialog8m_folder(
+    QQuickLabsPlatformFolderDialog *self,
+    const QUrl *value) {
+  self->m_folder = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 9)

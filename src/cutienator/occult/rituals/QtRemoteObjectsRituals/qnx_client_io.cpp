@@ -211,3 +211,25 @@ void ritual_ZN11QnxClientIo22doDisconnectFromServerEv(QnxClientIo *self) {
 }
 
 #endif  // defined(Q_OS_QNX)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_QNX)
+
+//  reads the data member QQnxNativeIo * QnxClientIo::m_socket
+extern "C" Q_DECL_EXPORT
+QQnxNativeIo *ritual_get_11QnxClientIo8m_socket(QnxClientIo *self) {
+  return self->m_socket;
+}
+
+//  writes the data member QQnxNativeIo * QnxClientIo::m_socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QnxClientIo8m_socket(
+    QnxClientIo *self,
+    QQnxNativeIo *value) {
+  self->m_socket = value;
+}
+
+#endif  // defined(Q_OS_QNX)

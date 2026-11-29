@@ -7,6 +7,28 @@
   "sigils": {
     "ritual_ZN23QSSGRenderableNodeEntry18ExtensionOverridesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QSSGRenderableNodeEntry18ExtensionOverridesC1Ev": ["address"],
+    "ritual_ZN23QSSGRenderableNodeEntry18ExtensionOverridesC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QSSGRenderableNodeEntry18ExtensionOverrides15globalTransform": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGRenderableNodeEntry18ExtensionOverrides15globalTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGRenderableNodeEntry18ExtensionOverrides9materials": [
+      "address", "address"
+    ],
+    "ritual_set_23QSSGRenderableNodeEntry18ExtensionOverrides9materials": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSSGRenderableNodeEntry18ExtensionOverrides13globalOpacity": [
+      "float", "address"
+    ],
+    "ritual_set_23QSSGRenderableNodeEntry18ExtensionOverrides13globalOpacity": [
+      "nothing", "address", "float"
     ]
   }
 }

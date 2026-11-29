@@ -11,6 +11,12 @@
     "ritual_ZN16QSGBatchRenderer2Pt3setEff": [
       "nothing", "address", "float", "float"
     ],
-    "ritual_ZN16QSGBatchRenderer2PtD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSGBatchRenderer2PtD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSGBatchRenderer2PtC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer2PtC1ERKS0_": ["address", "address"],
+    "ritual_get_16QSGBatchRenderer2Pt1x": ["float", "address"],
+    "ritual_set_16QSGBatchRenderer2Pt1x": ["nothing", "address", "float"],
+    "ritual_get_16QSGBatchRenderer2Pt1y": ["float", "address"],
+    "ritual_set_16QSGBatchRenderer2Pt1y": ["nothing", "address", "float"]
   }
 }

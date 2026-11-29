@@ -66,6 +66,9 @@ class QBluetoothLocalDevice(QObject):
   - Qt's 'const QBluetoothLocalDevicePrivate *QBluetoothLocalDevice::d_func()
     const': gives 'QBluetoothLocalDevicePrivate', which has no cute class
     yet.
+  - Qt's 'reads the data member QBluetoothLocalDevicePrivate *
+    QBluetoothLocalDevice::d_ptr': gives 'QBluetoothLocalDevicePrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

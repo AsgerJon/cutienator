@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,7 +60,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
   call so far, 11 names in all: 'metaObject', 'tr', 'startBinding',
   'startCompiling', 'startHandlingSignal', 'startCreating', 'updateCreating',
   'startProfiling', 'stopProfiling', 'reportData', 'setTimer'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlProfiler that Python can read are attributes, 3 in all:
+  'featuresEnabled', 'm_timer', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -111,7 +115,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     -----------
 
     No function of Qt's QQmlProfiler::Location yet. It can be made from
-    Python, in 1 way; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QQmlProfiler::Location that Python can read are attributes, 2 in all:
+    'location', 'url'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -169,6 +175,13 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlProfiler::Location, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    location = Field()
+    url = Field()
 
     #  Virtual Variables
 
@@ -176,9 +189,69 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @location.GET
+    def _getLocation(self) -> QQmlSourceLocation:
+      """
+      Reads Qt's data member 'QQmlSourceLocation
+      QQmlProfiler::Location::location' in place: what it gives stands for
+      the member itself, and a change made through it changes this
+      QQmlProfiler::Location. It keeps this object alive while it is held.
+      """
+      #  reads the data member QQmlSourceLocation
+      #      QQmlProfiler::Location::location
+      address = self.uglySide.call(
+          'ritual_get_12QQmlProfiler8Location8location',
+      )
+      from . import QQmlSourceLocation
+      return QQmlSourceLocation._cuteInside(address, self)
+
+    @url.GET
+    def _getUrl(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl QQmlProfiler::Location::url' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QQmlProfiler::Location. It keeps this object alive
+      while it is held.
+      """
+      #  reads the data member QUrl QQmlProfiler::Location::url
+      address = self.uglySide.call('ritual_get_12QQmlProfiler8Location3url')
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @location.SET
+    def _setLocation(self, value: QQmlSourceLocation) -> None:
+      """
+      Writes Qt's data member 'QQmlSourceLocation
+      QQmlProfiler::Location::location'. Anything but what the member holds
+      is refused with 'TypeException'.
+      """
+      from . import QQmlSourceLocation
+      if not isinstance(value, QQmlSourceLocation):
+        raise TypeException('location', value, QQmlSourceLocation)
+      #  writes the data member QQmlSourceLocation
+      #      QQmlProfiler::Location::location
+      self.uglySide.call(
+          'ritual_set_12QQmlProfiler8Location8location',
+          self._valueOf(value),
+      )
+
+    @url.SET
+    def _setUrl(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl QQmlProfiler::Location::url'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('url', value, QUrl)
+      #  writes the data member QUrl QQmlProfiler::Location::url
+      self.uglySide.call(
+          'ritual_set_12QQmlProfiler8Location3url', self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,6 +260,18 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Location:
+      """
+      Gives a new QQmlProfiler::Location made by Qt's copy constructor: a C++
+      QQmlProfiler::Location of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QQmlProfiler.Location(self)
+
+    def __deepcopy__(self, memo: dict) -> Location:
+      """As '__copy__': C++ copies a QQmlProfiler::Location whole."""
+      return QQmlProfiler.Location(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +318,28 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
           self._valueOf(location), self._valueOf(url),
       ))
 
+    @overload(THIS)
+    def __init__(self, other: QQmlProfiler.Location) -> None:
+      """
+      Notes what was given, for Qt's 'QQmlProfiler::Location::Location(const
+      QQmlProfiler::Location &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmlprofiler-location.html#Location
+
+      Parameters
+      ----------
+
+      other : QQmlProfiler.Location
+        Passed on as a value: Qt reads the C++ QQmlProfiler::Location, which
+        stays Python's own.
+      """
+      #  QQmlProfiler::Location::Location(const QQmlProfiler::Location
+      #      &other)
+      self._noteCreation(QQmlProfiler.Location, lambda: Rituals.call(
+          'ritual_ZN12QQmlProfiler8LocationC1ERKS0_', self._valueOf(other),
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -269,7 +376,9 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     Every function of Qt's QQmlProfiler::RefLocation that has a ritual and
     that Python can call so far, 4 names in all: 'addref', 'release',
     'isValid', 'isNull'. It can be made from Python, in 6 ways; see
-    '__init__'.
+    '__init__'. The data members of Qt's QQmlProfiler::RefLocation that
+    Python can read are attributes, 1 in all: 'sent'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -334,12 +443,29 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QQmlProfiler::RefLocation, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    sent = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @sent.GET
+    def _getSent(self) -> bool:
+      """
+      Reads Qt's data member 'bool QQmlProfiler::RefLocation::sent'.
+      """
+      #  reads the data member bool QQmlProfiler::RefLocation::sent
+      return self.uglySide.call(
+          'ritual_get_12QQmlProfiler11RefLocation4sent',
+      )
 
     def isValid(self) -> bool:
       """
@@ -369,6 +495,19 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @sent.SET
+    def _setSent(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool QQmlProfiler::RefLocation::sent'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('sent', value, bool)
+      #  writes the data member bool QQmlProfiler::RefLocation::sent
+      self.uglySide.call(
+          'ritual_set_12QQmlProfiler11RefLocation4sent', value,
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -376,6 +515,18 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> RefLocation:
+      """
+      Gives a new QQmlProfiler::RefLocation made by Qt's copy constructor: a
+      C++ QQmlProfiler::RefLocation of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QQmlProfiler.RefLocation(self)
+
+    def __deepcopy__(self, memo: dict) -> RefLocation:
+      """As '__copy__': C++ copies a QQmlProfiler::RefLocation whole."""
+      return QQmlProfiler.RefLocation(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -656,12 +807,53 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlProfiler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  featuresEnabled = Field()
+  m_timer = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @featuresEnabled.GET
+  def _getFeaturesEnabled(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QQmlProfiler::featuresEnabled'.
+    """
+    #  reads the data member quint64 QQmlProfiler::featuresEnabled
+    return self.uglySide.call('ritual_get_12QQmlProfiler15featuresEnabled')
+
+  @m_timer.GET
+  def _getM_timer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QQmlProfiler::m_timer' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlProfiler. It keeps this object alive while it is held.
+    """
+    #  reads the data member QElapsedTimer QQmlProfiler::m_timer
+    address = self.uglySide.call('ritual_get_12QQmlProfiler7m_timer')
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QQmlProfilerData]:
+    """
+    Reads Qt's data member 'QList<QQmlProfilerData> QQmlProfiler::m_data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlProfiler. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<QQmlProfilerData> QQmlProfiler::m_data
+    address = self.uglySide.call('ritual_get_12QQmlProfiler6m_data')
+    from . import QQmlProfilerData
+    return QList[QQmlProfilerData]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -684,6 +876,47 @@ class QQmlProfiler(QObject, QQmlProfilerDefinitions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @featuresEnabled.SET
+  def _setFeaturesEnabled(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QQmlProfiler::featuresEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('featuresEnabled', value, int)
+    #  writes the data member quint64 QQmlProfiler::featuresEnabled
+    self.uglySide.call('ritual_set_12QQmlProfiler15featuresEnabled', value)
+
+  @m_timer.SET
+  def _setM_timer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QQmlProfiler::m_timer'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('m_timer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QQmlProfiler::m_timer
+    self.uglySide.call(
+        'ritual_set_12QQmlProfiler7m_timer', self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QQmlProfilerData]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlProfilerData> QQmlProfiler::m_data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlProfilerData
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlProfilerData](value)
+    if not isinstance(value, QList[QQmlProfilerData]):
+      raise TypeException('m_data', value, QList[QQmlProfilerData])
+    #  writes the data member QList<QQmlProfilerData> QQmlProfiler::m_data
+    self.uglySide.call(
+        'ritual_set_12QQmlProfiler6m_data', self._valueOf(value),
+    )
 
   @overload(QElapsedTimer)
   def setTimer(self, timer: QElapsedTimer) -> None:

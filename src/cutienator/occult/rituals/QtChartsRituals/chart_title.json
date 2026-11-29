@@ -17,6 +17,8 @@
     "ritual_ZN10ChartTitle11setGeometryERK6QRectF": [
       "nothing", "address", "address"
     ],
-    "ritual_take_ChartTitle": ["bool", "address", "chars", "address"]
+    "ritual_take_ChartTitle": ["bool", "address", "chars", "address"],
+    "ritual_get_10ChartTitle6m_text": ["text", "address"],
+    "ritual_set_10ChartTitle6m_text": ["nothing", "address", "text"]
   }
 }

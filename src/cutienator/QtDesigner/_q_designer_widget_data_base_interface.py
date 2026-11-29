@@ -11,10 +11,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -48,7 +50,9 @@ class QDesignerWidgetDataBaseInterface(QObject):
   and that Python can call so far, 13 names in all: 'metaObject', 'tr',
   'count', 'item', 'indexOf', 'insert', 'append', 'indexOfObject',
   'indexOfClassName', 'core', 'isContainer', 'isCustom', 'changed'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDesignerWidgetDataBaseInterface that Python can read are attributes, 1 in
+  all: 'm_items'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -221,12 +225,35 @@ class QDesignerWidgetDataBaseInterface(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDesignerWidgetDataBaseInterface, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_items = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_items.GET
+  def _getM_items(self) -> QList[QDesignerWidgetDataBaseItemInterface]:
+    """
+    Reads Qt's data member 'QList<QDesignerWidgetDataBaseItemInterface *>
+    QDesignerWidgetDataBaseInterface::m_items' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDesignerWidgetDataBaseInterface. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QDesignerWidgetDataBaseItemInterface *>
+    #      QDesignerWidgetDataBaseInterface::m_items
+    address = self.uglySide.call(
+        'ritual_get_32QDesignerWidgetDataBaseInterface7m_items',
+    )
+    from . import QDesignerWidgetDataBaseItemInterface
+    return QList[QDesignerWidgetDataBaseItemInterface]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -496,6 +523,29 @@ class QDesignerWidgetDataBaseInterface(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_items.SET
+  def _setM_items(
+      self,
+      value: QList[QDesignerWidgetDataBaseItemInterface],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDesignerWidgetDataBaseItemInterface *>
+    QDesignerWidgetDataBaseInterface::m_items'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDesignerWidgetDataBaseItemInterface
+    if isinstance(value, (list, tuple)):
+      value = QList[QDesignerWidgetDataBaseItemInterface](value)
+    if not isinstance(value, QList[QDesignerWidgetDataBaseItemInterface]):
+      raise TypeException(
+          'm_items', value, QList[QDesignerWidgetDataBaseItemInterface])
+    #  writes the data member QList<QDesignerWidgetDataBaseItemInterface *>
+    #      QDesignerWidgetDataBaseInterface::m_items
+    self.uglySide.call(
+        'ritual_set_32QDesignerWidgetDataBaseInterface7m_items',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

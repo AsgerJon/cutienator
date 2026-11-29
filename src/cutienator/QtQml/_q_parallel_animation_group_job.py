@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -53,6 +55,9 @@ class QParallelAnimationGroupJob(QAnimationGroupJob):
   'updateCurrentTime', 'updateState', 'updateDirection',
   'uncontrolledAnimationFinished', 'debugAnimation', 'shouldAnimationStart',
   'applyGroupState'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QParallelAnimationGroupJob that Python can read
+  are attributes, 2 in all: 'm_previousLoop', 'm_previousCurrentTime'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,12 +105,41 @@ class QParallelAnimationGroupJob(QAnimationGroupJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QParallelAnimationGroupJob, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_previousLoop = Field()
+  m_previousCurrentTime = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_previousLoop.GET
+  def _getM_previousLoop(self) -> int:
+    """
+    Reads Qt's data member 'int QParallelAnimationGroupJob::m_previousLoop'.
+    """
+    #  reads the data member int QParallelAnimationGroupJob::m_previousLoop
+    return self.uglySide.call(
+        'ritual_get_26QParallelAnimationGroupJob14m_previousLoop',
+    )
+
+  @m_previousCurrentTime.GET
+  def _getM_previousCurrentTime(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QParallelAnimationGroupJob::m_previousCurrentTime'.
+    """
+    #  reads the data member int
+    #      QParallelAnimationGroupJob::m_previousCurrentTime
+    return self.uglySide.call(
+        'ritual_get_26QParallelAnimationGroupJob21m_previousCurrentTime',
+    )
 
   def duration(self) -> int:
     """
@@ -156,6 +190,35 @@ class QParallelAnimationGroupJob(QAnimationGroupJob):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_previousLoop.SET
+  def _setM_previousLoop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QParallelAnimationGroupJob::m_previousLoop'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_previousLoop', value, int)
+    #  writes the data member int QParallelAnimationGroupJob::m_previousLoop
+    self.uglySide.call(
+        'ritual_set_26QParallelAnimationGroupJob14m_previousLoop', value,
+    )
+
+  @m_previousCurrentTime.SET
+  def _setM_previousCurrentTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QParallelAnimationGroupJob::m_previousCurrentTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_previousCurrentTime', value, int)
+    #  writes the data member int
+    #      QParallelAnimationGroupJob::m_previousCurrentTime
+    self.uglySide.call(
+        'ritual_set_26QParallelAnimationGroupJob21m_previousCurrentTime',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

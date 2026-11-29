@@ -306,3 +306,251 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_DomLayout_ptr(QList<DomLayout *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomLayout::m_attr_class
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout12m_attr_class(DomLayout *self) {
+  return new QString(self->m_attr_class);
+}
+
+//  writes the data member QString DomLayout::m_attr_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout12m_attr_class(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_class = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_class
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout16m_has_attr_class(DomLayout *self) {
+  return self->m_has_attr_class;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_class
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout16m_has_attr_class(DomLayout *self, bool value) {
+  self->m_has_attr_class = value;
+}
+
+//  reads the data member QString DomLayout::m_attr_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout11m_attr_name(DomLayout *self) {
+  return new QString(self->m_attr_name);
+}
+
+//  writes the data member QString DomLayout::m_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout11m_attr_name(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_name = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout15m_has_attr_name(DomLayout *self) {
+  return self->m_has_attr_name;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout15m_has_attr_name(DomLayout *self, bool value) {
+  self->m_has_attr_name = value;
+}
+
+//  reads the data member QString DomLayout::m_attr_stretch
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout14m_attr_stretch(DomLayout *self) {
+  return new QString(self->m_attr_stretch);
+}
+
+//  writes the data member QString DomLayout::m_attr_stretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout14m_attr_stretch(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_stretch = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_stretch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout18m_has_attr_stretch(DomLayout *self) {
+  return self->m_has_attr_stretch;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_stretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout18m_has_attr_stretch(DomLayout *self, bool value) {
+  self->m_has_attr_stretch = value;
+}
+
+//  reads the data member QString DomLayout::m_attr_rowStretch
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout17m_attr_rowStretch(DomLayout *self) {
+  return new QString(self->m_attr_rowStretch);
+}
+
+//  writes the data member QString DomLayout::m_attr_rowStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout17m_attr_rowStretch(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_rowStretch = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_rowStretch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout21m_has_attr_rowStretch(DomLayout *self) {
+  return self->m_has_attr_rowStretch;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_rowStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout21m_has_attr_rowStretch(
+    DomLayout *self,
+    bool value) {
+  self->m_has_attr_rowStretch = value;
+}
+
+//  reads the data member QString DomLayout::m_attr_columnStretch
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout20m_attr_columnStretch(DomLayout *self) {
+  return new QString(self->m_attr_columnStretch);
+}
+
+//  writes the data member QString DomLayout::m_attr_columnStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout20m_attr_columnStretch(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_columnStretch = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_columnStretch
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout24m_has_attr_columnStretch(DomLayout *self) {
+  return self->m_has_attr_columnStretch;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_columnStretch
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout24m_has_attr_columnStretch(
+    DomLayout *self,
+    bool value) {
+  self->m_has_attr_columnStretch = value;
+}
+
+//  reads the data member QString DomLayout::m_attr_rowMinimumHeight
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout23m_attr_rowMinimumHeight(DomLayout *self) {
+  return new QString(self->m_attr_rowMinimumHeight);
+}
+
+//  writes the data member QString DomLayout::m_attr_rowMinimumHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout23m_attr_rowMinimumHeight(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_rowMinimumHeight = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_rowMinimumHeight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout27m_has_attr_rowMinimumHeight(DomLayout *self) {
+  return self->m_has_attr_rowMinimumHeight;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_rowMinimumHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout27m_has_attr_rowMinimumHeight(
+    DomLayout *self,
+    bool value) {
+  self->m_has_attr_rowMinimumHeight = value;
+}
+
+//  reads the data member QString DomLayout::m_attr_columnMinimumWidth
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_9DomLayout25m_attr_columnMinimumWidth(DomLayout *self) {
+  return new QString(self->m_attr_columnMinimumWidth);
+}
+
+//  writes the data member QString DomLayout::m_attr_columnMinimumWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout25m_attr_columnMinimumWidth(
+    DomLayout *self,
+    const QString *value) {
+  self->m_attr_columnMinimumWidth = *value;
+}
+
+//  reads the data member bool DomLayout::m_has_attr_columnMinimumWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_9DomLayout29m_has_attr_columnMinimumWidth(DomLayout *self) {
+  return self->m_has_attr_columnMinimumWidth;
+}
+
+//  writes the data member bool DomLayout::m_has_attr_columnMinimumWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout29m_has_attr_columnMinimumWidth(
+    DomLayout *self,
+    bool value) {
+  self->m_has_attr_columnMinimumWidth = value;
+}
+
+//  reads the data member uint DomLayout::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_9DomLayout10m_children(DomLayout *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomLayout::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout10m_children(DomLayout *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member QList<DomProperty *> DomLayout::m_property
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomLayout10m_property(DomLayout *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QList<DomProperty *> DomLayout::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout10m_property(
+    DomLayout *self,
+    const QList<DomProperty *> *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QList<DomProperty *> DomLayout::m_attribute
+extern "C" Q_DECL_EXPORT
+QList<DomProperty *> *ritual_get_9DomLayout11m_attribute(DomLayout *self) {
+  return &self->m_attribute;
+}
+
+//  writes the data member QList<DomProperty *> DomLayout::m_attribute
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout11m_attribute(
+    DomLayout *self,
+    const QList<DomProperty *> *value) {
+  self->m_attribute = *value;
+}
+
+//  reads the data member QList<DomLayoutItem *> DomLayout::m_item
+extern "C" Q_DECL_EXPORT
+QList<DomLayoutItem *> *ritual_get_9DomLayout6m_item(DomLayout *self) {
+  return &self->m_item;
+}
+
+//  writes the data member QList<DomLayoutItem *> DomLayout::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_9DomLayout6m_item(
+    DomLayout *self,
+    const QList<DomLayoutItem *> *value) {
+  self->m_item = *value;
+}

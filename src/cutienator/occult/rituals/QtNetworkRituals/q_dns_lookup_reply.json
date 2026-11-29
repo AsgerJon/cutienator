@@ -19,6 +19,58 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK15QDnsLookupReply11allAreEmptyEv": ["bool", "address"],
-    "ritual_ZN15QDnsLookupReplyD1Ev": ["nothing", "address"]
+    "ritual_ZN15QDnsLookupReplyD1Ev": ["nothing", "address"],
+    "ritual_ZN15QDnsLookupReplyC1Ev": ["address"],
+    "ritual_ZN15QDnsLookupReplyC1ERKS_": ["address", "address"],
+    "ritual_get_15QDnsLookupReply5error": ["int", "address"],
+    "ritual_set_15QDnsLookupReply5error": ["nothing", "address", "int"],
+    "ritual_get_15QDnsLookupReply13authenticData": ["bool", "address"],
+    "ritual_set_15QDnsLookupReply13authenticData": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QDnsLookupReply11errorString": ["text", "address"],
+    "ritual_set_15QDnsLookupReply11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QDnsLookupReply20canonicalNameRecords": [
+      "address", "address"
+    ],
+    "ritual_set_15QDnsLookupReply20canonicalNameRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply18hostAddressRecords": [
+      "address", "address"
+    ],
+    "ritual_set_15QDnsLookupReply18hostAddressRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply19mailExchangeRecords": [
+      "address", "address"
+    ],
+    "ritual_set_15QDnsLookupReply19mailExchangeRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply17nameServerRecords": ["address", "address"],
+    "ritual_set_15QDnsLookupReply17nameServerRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply14pointerRecords": ["address", "address"],
+    "ritual_set_15QDnsLookupReply14pointerRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply14serviceRecords": ["address", "address"],
+    "ritual_set_15QDnsLookupReply14serviceRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply21tlsAssociationRecords": [
+      "address", "address"
+    ],
+    "ritual_set_15QDnsLookupReply21tlsAssociationRecords": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QDnsLookupReply11textRecords": ["address", "address"],
+    "ritual_set_15QDnsLookupReply11textRecords": [
+      "nothing", "address", "address"
+    ]
   }
 }

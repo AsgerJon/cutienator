@@ -25,6 +25,43 @@
     ],
     "ritual_own_ZN20AbstractObjectHelper5uvBufEv": [
       "unsigned int", "address"
+    ],
+    "ritual_ZN20AbstractObjectHelperC1ERKS_": ["address", "address"],
+    "ritual_get_20AbstractObjectHelper14m_vertexbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20AbstractObjectHelper14m_vertexbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20AbstractObjectHelper14m_normalbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20AbstractObjectHelper14m_normalbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20AbstractObjectHelper10m_uvbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20AbstractObjectHelper10m_uvbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20AbstractObjectHelper15m_elementbuffer": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20AbstractObjectHelper15m_elementbuffer": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20AbstractObjectHelper12m_indexCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20AbstractObjectHelper12m_indexCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20AbstractObjectHelper16m_meshDataLoaded": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_20AbstractObjectHelper16m_meshDataLoaded": [
+      "nothing", "address", "unsigned char"
     ]
   }
 }

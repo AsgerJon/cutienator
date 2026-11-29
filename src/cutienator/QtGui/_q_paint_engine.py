@@ -11,11 +11,13 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional, Tuple
@@ -65,7 +67,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   'coordinateOffset', 'type', 'fix_neg_rect', 'testDirty', 'setDirty',
   'clearDirty', 'hasFeature', 'painter', 'syncState', 'isExtended',
   'createPixmap', 'createPixmapFromImage', 'setAutoDestruct', 'autoDestruct'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QPaintEngine that Python can read are attributes, 5 in all: 'state',
+  'gccaps', 'active', 'selfDestruct', 'extended'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -381,12 +386,67 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPaintEngine, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  state = Field()
+  gccaps = Field()
+  active = Field()
+  selfDestruct = Field()
+  extended = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.GET
+  def _getState(self) -> Optional[QPaintEngineState]:
+    """
+    Reads Qt's data member 'QPaintEngineState * QPaintEngine::state'.
+    """
+    #  reads the data member QPaintEngineState * QPaintEngine::state
+    address = self.uglySide.call('ritual_get_12QPaintEngine5state')
+    from . import QPaintEngineState
+    return QPaintEngineState._cuteAt(address)
+
+  @gccaps.GET
+  def _getGccaps(self) -> PaintEngineFeatures:
+    """
+    Reads Qt's data member 'QPaintEngine::PaintEngineFeatures
+    QPaintEngine::gccaps'.
+    """
+    #  reads the data member PaintEngineFeatures QPaintEngine::gccaps
+    return QPaintEngine.PaintEngineFeatures(self.uglySide.call(
+        'ritual_get_12QPaintEngine6gccaps',
+    ))
+
+  @active.GET
+  def _getActive(self) -> int:
+    """
+    Reads Qt's data member 'uint QPaintEngine::active'.
+    """
+    #  reads the data member uint QPaintEngine::active
+    return self.uglySide.call('ritual_get_12QPaintEngine6active')
+
+  @selfDestruct.GET
+  def _getSelfDestruct(self) -> int:
+    """
+    Reads Qt's data member 'uint QPaintEngine::selfDestruct'.
+    """
+    #  reads the data member uint QPaintEngine::selfDestruct
+    return self.uglySide.call('ritual_get_12QPaintEngine12selfDestruct')
+
+  @extended.GET
+  def _getExtended(self) -> int:
+    """
+    Reads Qt's data member 'uint QPaintEngine::extended'.
+    """
+    #  reads the data member uint QPaintEngine::extended
+    return self.uglySide.call('ritual_get_12QPaintEngine8extended')
 
   def isActive(self) -> bool:
     """
@@ -547,6 +607,65 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: QPaintEngineState) -> None:
+    """
+    Writes Qt's data member 'QPaintEngineState * QPaintEngine::state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPaintEngineState
+    if not isinstance(value, (QPaintEngineState, NoneType)):
+      raise TypeException('state', value, QPaintEngineState, NoneType)
+    #  writes the data member QPaintEngineState * QPaintEngine::state
+    self.uglySide.call(
+        'ritual_set_12QPaintEngine5state', self._addressOf(value),
+    )
+
+  @gccaps.SET
+  def _setGccaps(self, value: PaintEngineFeatures) -> None:
+    """
+    Writes Qt's data member 'QPaintEngine::PaintEngineFeatures
+    QPaintEngine::gccaps'. Anything but what the member holds is refused with
+    'TypeException'.
+    """
+    if not isinstance(value, QPaintEngine.PaintEngineFeatures):
+      raise TypeException('gccaps', value, QPaintEngine.PaintEngineFeatures)
+    #  writes the data member PaintEngineFeatures QPaintEngine::gccaps
+    self.uglySide.call('ritual_set_12QPaintEngine6gccaps', value.value)
+
+  @active.SET
+  def _setActive(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPaintEngine::active'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('active', value, int)
+    #  writes the data member uint QPaintEngine::active
+    self.uglySide.call('ritual_set_12QPaintEngine6active', value)
+
+  @selfDestruct.SET
+  def _setSelfDestruct(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPaintEngine::selfDestruct'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('selfDestruct', value, int)
+    #  writes the data member uint QPaintEngine::selfDestruct
+    self.uglySide.call('ritual_set_12QPaintEngine12selfDestruct', value)
+
+  @extended.SET
+  def _setExtended(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QPaintEngine::extended'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('extended', value, int)
+    #  writes the data member uint QPaintEngine::extended
+    self.uglySide.call('ritual_set_12QPaintEngine8extended', value)
 
   @overload(bool)
   def setActive(self, newState: bool) -> None:
@@ -820,6 +939,48 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
         self._valueOf(state),
     )
 
+  @overload(QList[QRect])
+  def drawRects(self, rects: QList[QRect]) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawRects(const QList<QRect> &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRect]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngine::drawRects(const QList<QRect> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine9drawRectsEPK5QRecti',
+        self._valueOf(rects),
+    )
+
+  @overload(QList[QRectF])
+  def drawRects(self, rects: QList[QRectF]) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawRects(const QList<QRectF> &rects)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawRects
+
+    Parameters
+    ----------
+
+    rects : QList[QRectF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngine::drawRects(const QList<QRectF> &rects)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine9drawRectsEPK6QRectFi',
+        self._valueOf(rects),
+    )
+
   @overload(QRect, int)
   @overload(NoneType, int)
   def drawRects(self, rects: Optional[QRect], rectCount: int) -> None:
@@ -840,10 +1001,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPaintEngine::drawRects(const QRect *rects, int rectCount)
-    ritual = 'ritual_ZN12QPaintEngine9drawRectsEPK5QRecti'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QPaintEngine9drawRectsEPK5QRecti'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN12QPaintEngine9drawRectsEPK5QRecti',
+        self._addressOf(rects), rectCount,
+    )
 
   @overload(QRectF, int)
   def drawRects(self, rects: Optional[QRectF], rectCount: int) -> None:
@@ -864,10 +1025,52 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPaintEngine::drawRects(const QRectF *rects, int rectCount)
-    ritual = 'ritual_ZN12QPaintEngine9drawRectsEPK6QRectFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QPaintEngine9drawRectsEPK6QRectFi'
-    self.uglySide.call(ritual, self._addressOf(rects), rectCount)
+    self.uglySide.call(
+        'ritual_own_ZN12QPaintEngine9drawRectsEPK6QRectFi',
+        self._addressOf(rects), rectCount,
+    )
+
+  @overload(QList[QLine])
+  def drawLines(self, lines: QList[QLine]) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawLines(const QList<QLine> &lines)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawLines
+
+    Parameters
+    ----------
+
+    lines : QList[QLine]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngine::drawLines(const QList<QLine> &lines)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine9drawLinesEPK5QLinei',
+        self._valueOf(lines),
+    )
+
+  @overload(QList[QLineF])
+  def drawLines(self, lines: QList[QLineF]) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawLines(const QList<QLineF> &lines)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawLines
+
+    Parameters
+    ----------
+
+    lines : QList[QLineF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngine::drawLines(const QList<QLineF> &lines)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine9drawLinesEPK6QLineFi',
+        self._valueOf(lines),
+    )
 
   @overload(QLine, int)
   @overload(NoneType, int)
@@ -889,10 +1092,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPaintEngine::drawLines(const QLine *lines, int lineCount)
-    ritual = 'ritual_ZN12QPaintEngine9drawLinesEPK5QLinei'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QPaintEngine9drawLinesEPK5QLinei'
-    self.uglySide.call(ritual, self._addressOf(lines), lineCount)
+    self.uglySide.call(
+        'ritual_own_ZN12QPaintEngine9drawLinesEPK5QLinei',
+        self._addressOf(lines), lineCount,
+    )
 
   @overload(QLineF, int)
   def drawLines(self, lines: Optional[QLineF], lineCount: int) -> None:
@@ -913,10 +1116,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPaintEngine::drawLines(const QLineF *lines, int lineCount)
-    ritual = 'ritual_ZN12QPaintEngine9drawLinesEPK6QLineFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QPaintEngine9drawLinesEPK6QLineFi'
-    self.uglySide.call(ritual, self._addressOf(lines), lineCount)
+    self.uglySide.call(
+        'ritual_own_ZN12QPaintEngine9drawLinesEPK6QLineFi',
+        self._addressOf(lines), lineCount,
+    )
 
   @overload(QRectF)
   def drawEllipse(self, r: QRectF) -> None:
@@ -977,6 +1180,48 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN12QPaintEngine8drawPathERK12QPainterPath'
     self.uglySide.call(ritual, self._valueOf(path))
 
+  @overload(QList[QPointF])
+  def drawPoints(self, points: QList[QPointF]) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawPoints(const QList<QPointF> &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngine::drawPoints(const QList<QPointF> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine10drawPointsEPK7QPointFi',
+        self._valueOf(points),
+    )
+
+  @overload(QList[QPoint])
+  def drawPoints(self, points: QList[QPoint]) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawPoints(const QList<QPoint> &points)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawPoints
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QPaintEngine::drawPoints(const QList<QPoint> &points)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine10drawPointsEPK6QPointi',
+        self._valueOf(points),
+    )
+
   @overload(QPointF, int)
   @overload(NoneType, int)
   def drawPoints(self, points: Optional[QPointF], pointCount: int) -> None:
@@ -997,11 +1242,9 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPaintEngine::drawPoints(const QPointF *points, int pointCount)
-    ritual = 'ritual_ZN12QPaintEngine10drawPointsEPK7QPointFi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QPaintEngine10drawPointsEPK7QPointFi'
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount,
+        'ritual_own_ZN12QPaintEngine10drawPointsEPK7QPointFi',
+        self._addressOf(points, 'QPointF'), pointCount,
     )
 
   @overload(QPoint, int)
@@ -1023,10 +1266,72 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
     """
     #  void QPaintEngine::drawPoints(const QPoint *points, int pointCount)
-    ritual = 'ritual_ZN12QPaintEngine10drawPointsEPK6QPointi'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QPaintEngine10drawPointsEPK6QPointi'
-    self.uglySide.call(ritual, self._addressOf(points), pointCount)
+    self.uglySide.call(
+        'ritual_own_ZN12QPaintEngine10drawPointsEPK6QPointi',
+        self._addressOf(points), pointCount,
+    )
+
+  @overload(QList[QPointF], PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPointF],
+      mode: PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawPolygon(const QList<QPointF> &points,
+    PolygonDrawMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPointF]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QPaintEngine::drawPolygon(const QList<QPointF> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15Polygo'
+        'nDrawModeE',
+        self._valueOf(points), mode.value,
+    )
+
+  @overload(QList[QPoint], PolygonDrawMode)
+  def drawPolygon(
+      self,
+      points: QList[QPoint],
+      mode: PolygonDrawMode,
+  ) -> None:
+    """
+    Calls Qt's 'void QPaintEngine::drawPolygon(const QList<QPoint> &points,
+    PolygonDrawMode mode)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qpaintengine.html#drawPolygon
+
+    Parameters
+    ----------
+
+    points : QList[QPoint]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    mode : PolygonDrawMode
+      Passed on as its number.
+    """
+    #  void QPaintEngine::drawPolygon(const QList<QPoint> &points,
+    #      PolygonDrawMode mode)
+    self.uglySide.call(
+        'ritual_listed_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15Polygon'
+        'DrawModeE',
+        self._valueOf(points), mode.value,
+    )
 
   @overload(QPointF, int, PolygonDrawMode)
   @overload(NoneType, int, PolygonDrawMode)
@@ -1057,15 +1362,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawPolygon(const QPointF *points, int pointCount,
     #      PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDrawMo'
-        'deE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15Polygon'
-          'DrawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points, 'QPointF'), pointCount, mode.value,
+        'ritual_own_ZN12QPaintEngine11drawPolygonEPK7QPointFiNS_15PolygonDr'
+        'awModeE',
+        self._addressOf(points, 'QPointF'), pointCount, mode.value,
     )
 
   @overload(QPoint, int, PolygonDrawMode)
@@ -1096,15 +1396,10 @@ class QPaintEngine(CuteMixin, metaclass=MetaCute):
     """
     #  void QPaintEngine::drawPolygon(const QPoint *points, int pointCount,
     #      PolygonDrawMode mode)
-    ritual = (
-        'ritual_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDrawMod'
-        'eE')
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonD'
-          'rawModeE')
     self.uglySide.call(
-        ritual, self._addressOf(points), pointCount, mode.value,
+        'ritual_own_ZN12QPaintEngine11drawPolygonEPK6QPointiNS_15PolygonDra'
+        'wModeE',
+        self._addressOf(points), pointCount, mode.value,
     )
 
   @overload(QRectF, QPixmap, QRectF)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -54,7 +56,9 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
   Every function of Qt's QtVirtualKeyboard::HandwritingGestureRecognizer that
   has a ritual and that Python can call so far, 5 names in all: 'metaObject',
   'tr', 'setDpi', 'dpi', 'recognize'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's
+  QtVirtualKeyboard::HandwritingGestureRecognizer that Python can read are
+  attributes, 1 in all: 'm_dpi'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +157,31 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtVirtualKeyboard::HandwritingGestureRecognizer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_dpi = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dpi.GET
+  def _getM_dpi(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QtVirtualKeyboard::HandwritingGestureRecognizer::m_dpi'.
+    """
+    #  reads the data member int
+    #      QtVirtualKeyboard::HandwritingGestureRecognizer::m_dpi
+    return self.uglySide.call(
+        'ritual_get_17QtVirtualKeyboard28HandwritingGestureRecognizer5m_dpi',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -201,6 +224,22 @@ class HandwritingGestureRecognizer(QtVirtualKeyboard.GestureRecognizer):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_dpi.SET
+  def _setM_dpi(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QtVirtualKeyboard::HandwritingGestureRecognizer::m_dpi'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_dpi', value, int)
+    #  writes the data member int
+    #      QtVirtualKeyboard::HandwritingGestureRecognizer::m_dpi
+    self.uglySide.call(
+        'ritual_set_17QtVirtualKeyboard28HandwritingGestureRecognizer5m_dpi',
+        value,
+    )
 
   @overload(int)
   def setDpi(self, dpi: int) -> None:

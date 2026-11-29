@@ -73,6 +73,24 @@
     ],
     "ritual_drop_QQmlTypeLoaderQmldirContent__QQmlDirImports": [
       "nothing", "address"
+    ],
+    "ritual_get_27QQmlTypeLoaderQmldirContent8m_parser": [
+      "address", "address"
+    ],
+    "ritual_set_27QQmlTypeLoaderQmldirContent8m_parser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQmlTypeLoaderQmldirContent10m_location": [
+      "text", "address"
+    ],
+    "ritual_set_27QQmlTypeLoaderQmldirContent10m_location": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQmlTypeLoaderQmldirContent12m_hasContent": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQmlTypeLoaderQmldirContent12m_hasContent": [
+      "nothing", "address", "bool"
     ]
   }
 }

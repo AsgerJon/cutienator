@@ -20,6 +20,25 @@
     "ritual_ZN18BarRenderSliceItem13setSliceLabelERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZNK18BarRenderSliceItem10sliceLabelEv": ["text", "address"]
+    "ritual_ZNK18BarRenderSliceItem10sliceLabelEv": ["text", "address"],
+    "ritual_get_18BarRenderSliceItem12m_sliceLabel": ["text", "address"],
+    "ritual_set_18BarRenderSliceItem12m_sliceLabel": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18BarRenderSliceItem16m_sliceLabelItem": [
+      "address", "address"
+    ],
+    "ritual_set_18BarRenderSliceItem16m_sliceLabelItem": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18BarRenderSliceItem8m_isNull": ["bool", "address"],
+    "ritual_set_18BarRenderSliceItem8m_isNull": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_BarRenderSliceItem": ["address"],
+    "ritual_list_add_BarRenderSliceItem": ["nothing", "address", "address"],
+    "ritual_list_size_BarRenderSliceItem": ["long long", "address"],
+    "ritual_list_at_BarRenderSliceItem": ["address", "address", "long long"],
+    "ritual_list_drop_BarRenderSliceItem": ["nothing", "address"]
   }
 }

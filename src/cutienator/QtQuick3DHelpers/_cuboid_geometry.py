@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,7 +57,11 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   'yzMeshResolutionChanged', 'xzMeshResolutionChanged',
   'xyMeshResolutionChanged', 'asynchronousChanged', 'statusChanged',
   'scheduleGeometryUpdate'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's CuboidGeometry that Python can read
+  are attributes, 10 in all: 'm_xExtent', 'm_yExtent', 'm_zExtent',
+  'm_yzMeshResolution', 'm_xzMeshResolution', 'm_xyMeshResolution',
+  'm_asynchronous', 'm_status', 'm_geometryUpdateRequested',
+  'm_pendingAsyncUpdate'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -183,12 +189,134 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's CuboidGeometry, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_xExtent = Field()
+  m_yExtent = Field()
+  m_zExtent = Field()
+  m_yzMeshResolution = Field()
+  m_xzMeshResolution = Field()
+  m_xyMeshResolution = Field()
+  m_asynchronous = Field()
+  m_status = Field()
+  m_geometryUpdateRequested = Field()
+  m_pendingAsyncUpdate = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_xExtent.GET
+  def _getM_xExtent(self) -> float:
+    """
+    Reads Qt's data member 'float CuboidGeometry::m_xExtent'.
+    """
+    #  reads the data member float CuboidGeometry::m_xExtent
+    return self.uglySide.call('ritual_get_14CuboidGeometry9m_xExtent')
+
+  @m_yExtent.GET
+  def _getM_yExtent(self) -> float:
+    """
+    Reads Qt's data member 'float CuboidGeometry::m_yExtent'.
+    """
+    #  reads the data member float CuboidGeometry::m_yExtent
+    return self.uglySide.call('ritual_get_14CuboidGeometry9m_yExtent')
+
+  @m_zExtent.GET
+  def _getM_zExtent(self) -> float:
+    """
+    Reads Qt's data member 'float CuboidGeometry::m_zExtent'.
+    """
+    #  reads the data member float CuboidGeometry::m_zExtent
+    return self.uglySide.call('ritual_get_14CuboidGeometry9m_zExtent')
+
+  @m_yzMeshResolution.GET
+  def _getM_yzMeshResolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize CuboidGeometry::m_yzMeshResolution' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CuboidGeometry. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize CuboidGeometry::m_yzMeshResolution
+    address = self.uglySide.call(
+        'ritual_get_14CuboidGeometry18m_yzMeshResolution',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_xzMeshResolution.GET
+  def _getM_xzMeshResolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize CuboidGeometry::m_xzMeshResolution' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CuboidGeometry. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize CuboidGeometry::m_xzMeshResolution
+    address = self.uglySide.call(
+        'ritual_get_14CuboidGeometry18m_xzMeshResolution',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_xyMeshResolution.GET
+  def _getM_xyMeshResolution(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize CuboidGeometry::m_xyMeshResolution' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this CuboidGeometry. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSize CuboidGeometry::m_xyMeshResolution
+    address = self.uglySide.call(
+        'ritual_get_14CuboidGeometry18m_xyMeshResolution',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_asynchronous.GET
+  def _getM_asynchronous(self) -> bool:
+    """
+    Reads Qt's data member 'bool CuboidGeometry::m_asynchronous'.
+    """
+    #  reads the data member bool CuboidGeometry::m_asynchronous
+    return self.uglySide.call('ritual_get_14CuboidGeometry14m_asynchronous')
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'CuboidGeometry::Status CuboidGeometry::m_status'.
+    """
+    #  reads the data member Status CuboidGeometry::m_status
+    return CuboidGeometry.Status(self.uglySide.call(
+        'ritual_get_14CuboidGeometry8m_status',
+    ))
+
+  @m_geometryUpdateRequested.GET
+  def _getM_geometryUpdateRequested(self) -> bool:
+    """
+    Reads Qt's data member 'bool CuboidGeometry::m_geometryUpdateRequested'.
+    """
+    #  reads the data member bool CuboidGeometry::m_geometryUpdateRequested
+    return self.uglySide.call(
+        'ritual_get_14CuboidGeometry25m_geometryUpdateRequested',
+    )
+
+  @m_pendingAsyncUpdate.GET
+  def _getM_pendingAsyncUpdate(self) -> bool:
+    """
+    Reads Qt's data member 'bool CuboidGeometry::m_pendingAsyncUpdate'.
+    """
+    #  reads the data member bool CuboidGeometry::m_pendingAsyncUpdate
+    return self.uglySide.call(
+        'ritual_get_14CuboidGeometry20m_pendingAsyncUpdate',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -325,6 +453,133 @@ class CuboidGeometry(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_xExtent.SET
+  def _setM_xExtent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float CuboidGeometry::m_xExtent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xExtent', value, int, float)
+    #  writes the data member float CuboidGeometry::m_xExtent
+    self.uglySide.call('ritual_set_14CuboidGeometry9m_xExtent', value)
+
+  @m_yExtent.SET
+  def _setM_yExtent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float CuboidGeometry::m_yExtent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_yExtent', value, int, float)
+    #  writes the data member float CuboidGeometry::m_yExtent
+    self.uglySide.call('ritual_set_14CuboidGeometry9m_yExtent', value)
+
+  @m_zExtent.SET
+  def _setM_zExtent(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float CuboidGeometry::m_zExtent'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_zExtent', value, int, float)
+    #  writes the data member float CuboidGeometry::m_zExtent
+    self.uglySide.call('ritual_set_14CuboidGeometry9m_zExtent', value)
+
+  @m_yzMeshResolution.SET
+  def _setM_yzMeshResolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize CuboidGeometry::m_yzMeshResolution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_yzMeshResolution', value, QSize)
+    #  writes the data member QSize CuboidGeometry::m_yzMeshResolution
+    self.uglySide.call(
+        'ritual_set_14CuboidGeometry18m_yzMeshResolution',
+        self._valueOf(value),
+    )
+
+  @m_xzMeshResolution.SET
+  def _setM_xzMeshResolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize CuboidGeometry::m_xzMeshResolution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_xzMeshResolution', value, QSize)
+    #  writes the data member QSize CuboidGeometry::m_xzMeshResolution
+    self.uglySide.call(
+        'ritual_set_14CuboidGeometry18m_xzMeshResolution',
+        self._valueOf(value),
+    )
+
+  @m_xyMeshResolution.SET
+  def _setM_xyMeshResolution(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize CuboidGeometry::m_xyMeshResolution'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_xyMeshResolution', value, QSize)
+    #  writes the data member QSize CuboidGeometry::m_xyMeshResolution
+    self.uglySide.call(
+        'ritual_set_14CuboidGeometry18m_xyMeshResolution',
+        self._valueOf(value),
+    )
+
+  @m_asynchronous.SET
+  def _setM_asynchronous(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CuboidGeometry::m_asynchronous'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_asynchronous', value, bool)
+    #  writes the data member bool CuboidGeometry::m_asynchronous
+    self.uglySide.call('ritual_set_14CuboidGeometry14m_asynchronous', value)
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'CuboidGeometry::Status
+    CuboidGeometry::m_status'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, CuboidGeometry.Status):
+      raise TypeException('m_status', value, CuboidGeometry.Status)
+    #  writes the data member Status CuboidGeometry::m_status
+    self.uglySide.call('ritual_set_14CuboidGeometry8m_status', value.value)
+
+  @m_geometryUpdateRequested.SET
+  def _setM_geometryUpdateRequested(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CuboidGeometry::m_geometryUpdateRequested'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_geometryUpdateRequested', value, bool)
+    #  writes the data member bool CuboidGeometry::m_geometryUpdateRequested
+    self.uglySide.call(
+        'ritual_set_14CuboidGeometry25m_geometryUpdateRequested', value,
+    )
+
+  @m_pendingAsyncUpdate.SET
+  def _setM_pendingAsyncUpdate(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool CuboidGeometry::m_pendingAsyncUpdate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_pendingAsyncUpdate', value, bool)
+    #  writes the data member bool CuboidGeometry::m_pendingAsyncUpdate
+    self.uglySide.call(
+        'ritual_set_14CuboidGeometry20m_pendingAsyncUpdate', value,
+    )
 
   @overload(float)
   def setXExtent(self, newXExtent: float) -> None:

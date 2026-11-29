@@ -227,3 +227,113 @@ QPointF *ritual_own_ZN21QQuickTargetDirection6sampleERK7QPointF(
     const QPointF *from) {
   return new QPointF(self->QQuickTargetDirection::sample(*from));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qreal QQuickTargetDirection::m_targetX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTargetDirection9m_targetX(
+    QQuickTargetDirection *self) {
+  return self->m_targetX;
+}
+
+//  writes the data member qreal QQuickTargetDirection::m_targetX
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection9m_targetX(
+    QQuickTargetDirection *self,
+    qreal value) {
+  self->m_targetX = value;
+}
+
+//  reads the data member qreal QQuickTargetDirection::m_targetY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTargetDirection9m_targetY(
+    QQuickTargetDirection *self) {
+  return self->m_targetY;
+}
+
+//  writes the data member qreal QQuickTargetDirection::m_targetY
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection9m_targetY(
+    QQuickTargetDirection *self,
+    qreal value) {
+  self->m_targetY = value;
+}
+
+//  reads the data member qreal QQuickTargetDirection::m_targetVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTargetDirection17m_targetVariation(
+    QQuickTargetDirection *self) {
+  return self->m_targetVariation;
+}
+
+//  writes the data member qreal QQuickTargetDirection::m_targetVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection17m_targetVariation(
+    QQuickTargetDirection *self,
+    qreal value) {
+  self->m_targetVariation = value;
+}
+
+//  reads the data member bool QQuickTargetDirection::m_proportionalMagnitude
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQuickTargetDirection23m_proportionalMagnitude(
+    QQuickTargetDirection *self) {
+  return self->m_proportionalMagnitude;
+}
+
+//  writes the data member bool
+//      QQuickTargetDirection::m_proportionalMagnitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection23m_proportionalMagnitude(
+    QQuickTargetDirection *self,
+    bool value) {
+  self->m_proportionalMagnitude = value;
+}
+
+//  reads the data member qreal QQuickTargetDirection::m_magnitude
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTargetDirection11m_magnitude(
+    QQuickTargetDirection *self) {
+  return self->m_magnitude;
+}
+
+//  writes the data member qreal QQuickTargetDirection::m_magnitude
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection11m_magnitude(
+    QQuickTargetDirection *self,
+    qreal value) {
+  self->m_magnitude = value;
+}
+
+//  reads the data member qreal QQuickTargetDirection::m_magnitudeVariation
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_21QQuickTargetDirection20m_magnitudeVariation(
+    QQuickTargetDirection *self) {
+  return self->m_magnitudeVariation;
+}
+
+//  writes the data member qreal QQuickTargetDirection::m_magnitudeVariation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection20m_magnitudeVariation(
+    QQuickTargetDirection *self,
+    qreal value) {
+  self->m_magnitudeVariation = value;
+}
+
+//  reads the data member QQuickItem * QQuickTargetDirection::m_targetItem
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_21QQuickTargetDirection12m_targetItem(
+    QQuickTargetDirection *self) {
+  return self->m_targetItem;
+}
+
+//  writes the data member QQuickItem * QQuickTargetDirection::m_targetItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQuickTargetDirection12m_targetItem(
+    QQuickTargetDirection *self,
+    QQuickItem *value) {
+  self->m_targetItem = value;
+}

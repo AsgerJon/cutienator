@@ -369,3 +369,103 @@ Qt3DCore::RunnableInterface::RunnableType ritual_own_ZNK8Qt3DCore16SyncTaskRunna
     const Qt3DCore::SyncTaskRunnable *self) {
   return self->Qt3DCore::SyncTaskRunnable::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAbstractAspectJobManager::JobFunction
+//      Qt3DCore::SyncTaskRunnable::m_func
+extern "C" Q_DECL_EXPORT
+void *ritual_get_8Qt3DCore16SyncTaskRunnable6m_func(
+    Qt3DCore::SyncTaskRunnable *self) {
+  return reinterpret_cast<void *>(self->m_func);
+}
+
+//  writes the data member QAbstractAspectJobManager::JobFunction
+//      Qt3DCore::SyncTaskRunnable::m_func
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16SyncTaskRunnable6m_func(
+    Qt3DCore::SyncTaskRunnable *self,
+    void *value) {
+  self->m_func = reinterpret_cast<Qt3DCore::QAbstractAspectJobManager::JobFunction>(value);
+}
+
+//  reads the data member void * Qt3DCore::SyncTaskRunnable::m_arg
+extern "C" Q_DECL_EXPORT
+void *ritual_get_8Qt3DCore16SyncTaskRunnable5m_arg(
+    Qt3DCore::SyncTaskRunnable *self) {
+  return self->m_arg;
+}
+
+//  writes the data member void * Qt3DCore::SyncTaskRunnable::m_arg
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16SyncTaskRunnable5m_arg(
+    Qt3DCore::SyncTaskRunnable *self,
+    void *value) {
+  self->m_arg = value;
+}
+
+//  reads the data member QAtomicInt *
+//      Qt3DCore::SyncTaskRunnable::m_atomicCount
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_8Qt3DCore16SyncTaskRunnable13m_atomicCount(
+    Qt3DCore::SyncTaskRunnable *self) {
+  return self->m_atomicCount;
+}
+
+//  writes the data member QAtomicInt *
+//      Qt3DCore::SyncTaskRunnable::m_atomicCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16SyncTaskRunnable13m_atomicCount(
+    Qt3DCore::SyncTaskRunnable *self,
+    QAtomicInt *value) {
+  self->m_atomicCount = value;
+}
+
+//  reads the data member QThreadPooler *
+//      Qt3DCore::SyncTaskRunnable::m_pooler
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QThreadPooler *ritual_get_8Qt3DCore16SyncTaskRunnable8m_pooler(
+    Qt3DCore::SyncTaskRunnable *self) {
+  return self->m_pooler;
+}
+
+//  writes the data member QThreadPooler *
+//      Qt3DCore::SyncTaskRunnable::m_pooler
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16SyncTaskRunnable8m_pooler(
+    Qt3DCore::SyncTaskRunnable *self,
+    Qt3DCore::QThreadPooler *value) {
+  self->m_pooler = value;
+}
+
+//  reads the data member bool Qt3DCore::SyncTaskRunnable::m_reserved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore16SyncTaskRunnable10m_reserved(
+    Qt3DCore::SyncTaskRunnable *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member bool Qt3DCore::SyncTaskRunnable::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16SyncTaskRunnable10m_reserved(
+    Qt3DCore::SyncTaskRunnable *self,
+    bool value) {
+  self->m_reserved = value;
+}
+
+//  reads the data member int Qt3DCore::SyncTaskRunnable::m_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore16SyncTaskRunnable4m_id(
+    Qt3DCore::SyncTaskRunnable *self) {
+  return self->m_id;
+}
+
+//  writes the data member int Qt3DCore::SyncTaskRunnable::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore16SyncTaskRunnable4m_id(
+    Qt3DCore::SyncTaskRunnable *self,
+    int value) {
+  self->m_id = value;
+}

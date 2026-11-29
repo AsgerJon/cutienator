@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QPdfFile(QFile):
 
   Every function of Qt's QPdfFile that has a ritual and that Python can call
   so far, 3 names in all: 'metaObject', 'tr', 'document'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QPdfFile that
+  Python can read are attributes, 1 in all: 'm_document'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,28 @@ class QPdfFile(QFile):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPdfFile, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_document = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_document.GET
+  def _getM_document(self) -> Optional[QPdfDocument]:
+    """
+    Reads Qt's data member 'QPdfDocument * QPdfFile::m_document'.
+    """
+    #  reads the data member QPdfDocument * QPdfFile::m_document
+    address = self.uglySide.call('ritual_get_8QPdfFile10m_document')
+    from . import QPdfDocument
+    return QPdfDocument._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -172,6 +192,20 @@ class QPdfFile(QFile):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_document.SET
+  def _setM_document(self, value: QPdfDocument) -> None:
+    """
+    Writes Qt's data member 'QPdfDocument * QPdfFile::m_document'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPdfDocument
+    if not isinstance(value, (QPdfDocument, NoneType)):
+      raise TypeException('m_document', value, QPdfDocument, NoneType)
+    #  writes the data member QPdfDocument * QPdfFile::m_document
+    self.uglySide.call(
+        'ritual_set_8QPdfFile10m_document', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

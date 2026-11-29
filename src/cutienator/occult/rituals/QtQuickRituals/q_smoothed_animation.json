@@ -42,6 +42,84 @@
     ],
     "ritual_own_ZNK18QSmoothedAnimation14debugAnimationE6QDebug": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QSmoothedAnimation2to": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2to": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation8velocity": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation8velocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QSmoothedAnimation12userDuration": ["int", "address"],
+    "ritual_set_18QSmoothedAnimation12userDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSmoothedAnimation17maximumEasingTime": ["int", "address"],
+    "ritual_set_18QSmoothedAnimation17maximumEasingTime": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSmoothedAnimation13reversingMode": ["int", "address"],
+    "ritual_set_18QSmoothedAnimation13reversingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSmoothedAnimation15initialVelocity": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation15initialVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QSmoothedAnimation13trackVelocity": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation13trackVelocity": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QSmoothedAnimation6target": ["address", "address"],
+    "ritual_set_18QSmoothedAnimation6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSmoothedAnimation12initialValue": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation12initialValue": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_18QSmoothedAnimation6invert": ["bool", "address"],
+    "ritual_set_18QSmoothedAnimation6invert": ["nothing", "address", "bool"],
+    "ritual_get_18QSmoothedAnimation13finalDuration": ["int", "address"],
+    "ritual_set_18QSmoothedAnimation13finalDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSmoothedAnimation1a": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation1a": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation1d": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation1d": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2tf": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2tf": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2tp": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2tp": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2td": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2td": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2vp": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2vp": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2sp": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2sp": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2sd": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2sd": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation2vi": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation2vi": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation1s": ["double", "address"],
+    "ritual_set_18QSmoothedAnimation1s": ["nothing", "address", "double"],
+    "ritual_get_18QSmoothedAnimation8lastTime": ["int", "address"],
+    "ritual_set_18QSmoothedAnimation8lastTime": ["nothing", "address", "int"],
+    "ritual_get_18QSmoothedAnimation10skipUpdate": ["bool", "address"],
+    "ritual_set_18QSmoothedAnimation10skipUpdate": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSmoothedAnimation16delayedStopTimer": [
+      "address", "address"
+    ],
+    "ritual_set_18QSmoothedAnimation16delayedStopTimer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSmoothedAnimation17animationTemplate": [
+      "address", "address"
+    ],
+    "ritual_set_18QSmoothedAnimation17animationTemplate": [
+      "nothing", "address", "address"
     ]
   }
 }

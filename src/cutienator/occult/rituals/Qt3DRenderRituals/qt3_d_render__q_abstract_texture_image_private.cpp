@@ -107,3 +107,58 @@ void ritual_drop_Qt3DRender_QAbstractTextureImagePrivate__Qt3DRender_QTextureIma
     Qt3DRender::QTextureImageDataGeneratorPtr *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member int
+//      Qt3DRender::QAbstractTextureImagePrivate::m_mipLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender28QAbstractTextureImagePrivate10m_mipLevel(
+    Qt3DRender::QAbstractTextureImagePrivate *self) {
+  return self->m_mipLevel;
+}
+
+//  writes the data member int
+//      Qt3DRender::QAbstractTextureImagePrivate::m_mipLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender28QAbstractTextureImagePrivate10m_mipLevel(
+    Qt3DRender::QAbstractTextureImagePrivate *self,
+    int value) {
+  self->m_mipLevel = value;
+}
+
+//  reads the data member int
+//      Qt3DRender::QAbstractTextureImagePrivate::m_layer
+extern "C" Q_DECL_EXPORT
+int ritual_get_10Qt3DRender28QAbstractTextureImagePrivate7m_layer(
+    Qt3DRender::QAbstractTextureImagePrivate *self) {
+  return self->m_layer;
+}
+
+//  writes the data member int
+//      Qt3DRender::QAbstractTextureImagePrivate::m_layer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender28QAbstractTextureImagePrivate7m_layer(
+    Qt3DRender::QAbstractTextureImagePrivate *self,
+    int value) {
+  self->m_layer = value;
+}
+
+//  reads the data member QAbstractTexture::CubeMapFace
+//      Qt3DRender::QAbstractTextureImagePrivate::m_face
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QAbstractTexture::CubeMapFace ritual_get_10Qt3DRender28QAbstractTextureImagePrivate6m_face(
+    Qt3DRender::QAbstractTextureImagePrivate *self) {
+  return self->m_face;
+}
+
+//  writes the data member QAbstractTexture::CubeMapFace
+//      Qt3DRender::QAbstractTextureImagePrivate::m_face
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender28QAbstractTextureImagePrivate6m_face(
+    Qt3DRender::QAbstractTextureImagePrivate *self,
+    Qt3DRender::QAbstractTexture::CubeMapFace value) {
+  self->m_face = value;
+}

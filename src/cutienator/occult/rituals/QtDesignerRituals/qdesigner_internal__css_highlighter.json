@@ -28,6 +28,9 @@
     ],
     "ritual_own_ZN18qdesigner_internal14CssHighlighter14highlightBlockERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_18qdesigner_internal14CssHighlighter8m_colors": [
+      "address", "address"
     ]
   }
 }

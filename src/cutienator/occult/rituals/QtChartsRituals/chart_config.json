@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN11ChartConfigC1Ev": ["address"],
     "ritual_ZN11ChartConfig8instanceEv": ["address"],
-    "ritual_ZN11ChartConfigD1Ev": ["nothing", "address"]
+    "ritual_ZN11ChartConfigD1Ev": ["nothing", "address"],
+    "ritual_ZN11ChartConfigC1ERKS_": ["address", "address"]
   }
 }

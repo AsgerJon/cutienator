@@ -16,7 +16,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
@@ -48,6 +50,9 @@ class QQuickWebEngineFileDialogRequest(QObject):
   'acceptedMimeTypes', 'defaultFileName', 'mode', 'isAccepted',
   'setAccepted', 'dialogAccept', 'dialogReject'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QQuickWebEngineFileDialogRequest that Python can
+  read are attributes, 4 in all: 'm_filename', 'm_acceptedMimeTypes',
+  'm_mode', 'm_accepted'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -181,12 +186,73 @@ class QQuickWebEngineFileDialogRequest(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickWebEngineFileDialogRequest, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_filename = Field()
+  m_acceptedMimeTypes = Field()
+  m_mode = Field()
+  m_accepted = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filename.GET
+  def _getM_filename(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickWebEngineFileDialogRequest::m_filename'.
+    """
+    #  reads the data member QString
+    #      QQuickWebEngineFileDialogRequest::m_filename
+    return self.uglySide.call(
+        'ritual_get_32QQuickWebEngineFileDialogRequest10m_filename',
+    )
+
+  @m_acceptedMimeTypes.GET
+  def _getM_acceptedMimeTypes(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQuickWebEngineFileDialogRequest::m_acceptedMimeTypes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuickWebEngineFileDialogRequest. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QStringList
+    #      QQuickWebEngineFileDialogRequest::m_acceptedMimeTypes
+    address = self.uglySide.call(
+        'ritual_get_32QQuickWebEngineFileDialogRequest19m_acceptedMimeTypes',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_mode.GET
+  def _getM_mode(self) -> FileMode:
+    """
+    Reads Qt's data member 'QQuickWebEngineFileDialogRequest::FileMode
+    QQuickWebEngineFileDialogRequest::m_mode'.
+    """
+    #  reads the data member FileMode
+    #      QQuickWebEngineFileDialogRequest::m_mode
+    return QQuickWebEngineFileDialogRequest.FileMode(self.uglySide.call(
+        'ritual_get_32QQuickWebEngineFileDialogRequest6m_mode',
+    ))
+
+  @m_accepted.GET
+  def _getM_accepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWebEngineFileDialogRequest::m_accepted'.
+    """
+    #  reads the data member bool
+    #      QQuickWebEngineFileDialogRequest::m_accepted
+    return self.uglySide.call(
+        'ritual_get_32QQuickWebEngineFileDialogRequest10m_accepted',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -285,6 +351,70 @@ class QQuickWebEngineFileDialogRequest(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_filename.SET
+  def _setM_filename(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickWebEngineFileDialogRequest::m_filename'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_filename', value, str)
+    #  writes the data member QString
+    #      QQuickWebEngineFileDialogRequest::m_filename
+    self.uglySide.call(
+        'ritual_set_32QQuickWebEngineFileDialogRequest10m_filename', value,
+    )
+
+  @m_acceptedMimeTypes.SET
+  def _setM_acceptedMimeTypes(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQuickWebEngineFileDialogRequest::m_acceptedMimeTypes'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_acceptedMimeTypes', value, QStringList)
+    #  writes the data member QStringList
+    #      QQuickWebEngineFileDialogRequest::m_acceptedMimeTypes
+    self.uglySide.call(
+        'ritual_set_32QQuickWebEngineFileDialogRequest19m_acceptedMimeTypes',
+        self._valueOf(value),
+    )
+
+  @m_mode.SET
+  def _setM_mode(self, value: FileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickWebEngineFileDialogRequest::FileMode
+    QQuickWebEngineFileDialogRequest::m_mode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickWebEngineFileDialogRequest.FileMode):
+      raise TypeException(
+          'm_mode', value, QQuickWebEngineFileDialogRequest.FileMode)
+    #  writes the data member FileMode
+    #      QQuickWebEngineFileDialogRequest::m_mode
+    self.uglySide.call(
+        'ritual_set_32QQuickWebEngineFileDialogRequest6m_mode', value.value,
+    )
+
+  @m_accepted.SET
+  def _setM_accepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWebEngineFileDialogRequest::m_accepted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_accepted', value, bool)
+    #  writes the data member bool
+    #      QQuickWebEngineFileDialogRequest::m_accepted
+    self.uglySide.call(
+        'ritual_set_32QQuickWebEngineFileDialogRequest10m_accepted', value,
+    )
 
   @overload(bool)
   def setAccepted(self, accepted: bool) -> None:

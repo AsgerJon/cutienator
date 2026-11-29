@@ -155,6 +155,81 @@
     ],
     "ritual_ZNK25QScxmlStateMachinePrivate32invokedServicesActualCalculationEv": [
       "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate11m_sessionId": [
+      "text", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate11m_sessionId": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate11m_isInvoked": [
+      "bool", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate11m_isInvoked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate20m_isProcessingEvents": [
+      "bool", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate20m_isProcessingEvents": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate15m_defaultLoader": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate15m_defaultLoader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate17m_executionEngine": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate17m_executionEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate12m_stateTable": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate12m_stateTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate20m_parentStateMachine": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate20m_parentStateMachine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate12m_metaObject": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate12m_metaObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate15m_configuration": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate15m_configuration": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate15m_internalQueue": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate15m_internalQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate15m_externalQueue": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate15m_externalQueue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate17m_infoSignalProxy": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate17m_infoSignalProxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_QScxmlStateMachinePrivate__std_vector_int": [
+      "nothing", "address"
     ]
   }
 }

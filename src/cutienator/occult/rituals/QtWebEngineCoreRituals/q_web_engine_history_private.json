@@ -15,6 +15,14 @@
     "ritual_ZNK24QWebEngineHistoryPrivate7adapterEv": ["address", "address"],
     "ritual_ZNK24QWebEngineHistoryPrivate21urlOrImageProviderUrlERK4QUrl": [
       "address", "address", "address"
+    ],
+    "ritual_get_24QWebEngineHistoryPrivate6client": ["address", "address"],
+    "ritual_set_24QWebEngineHistoryPrivate6client": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QWebEngineHistoryPrivate5items": ["address", "address"],
+    "ritual_set_24QWebEngineHistoryPrivate5items": [
+      "nothing", "address", "address"
     ]
   }
 }

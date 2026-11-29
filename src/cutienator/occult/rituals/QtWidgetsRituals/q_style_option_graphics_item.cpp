@@ -48,3 +48,63 @@ void ritual_ZN24QStyleOptionGraphicsItemD1Ev(
     QStyleOptionGraphicsItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QRectF QStyleOptionGraphicsItem::exposedRect
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_24QStyleOptionGraphicsItem11exposedRect(
+    QStyleOptionGraphicsItem *self) {
+  return &self->exposedRect;
+}
+
+//  writes the data member QRectF QStyleOptionGraphicsItem::exposedRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QStyleOptionGraphicsItem11exposedRect(
+    QStyleOptionGraphicsItem *self,
+    const QRectF *value) {
+  self->exposedRect = *value;
+}
+
+//  QList<QStyleOptionGraphicsItem>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QStyleOptionGraphicsItem> *ritual_list_make_QStyleOptionGraphicsItem() {
+  return new QList<QStyleOptionGraphicsItem>();
+}
+
+//  void QList<QStyleOptionGraphicsItem>::append(const
+//      QStyleOptionGraphicsItem &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QStyleOptionGraphicsItem(
+    QList<QStyleOptionGraphicsItem> *self,
+    const QStyleOptionGraphicsItem *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QStyleOptionGraphicsItem>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QStyleOptionGraphicsItem(
+    const QList<QStyleOptionGraphicsItem> *self) {
+  return self->size();
+}
+
+//  const QStyleOptionGraphicsItem
+//      &QList<QStyleOptionGraphicsItem>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QStyleOptionGraphicsItem *ritual_list_at_QStyleOptionGraphicsItem(
+    const QList<QStyleOptionGraphicsItem> *self,
+    long long index) {
+  return new QStyleOptionGraphicsItem(self->at(index));
+}
+
+//  QList<QStyleOptionGraphicsItem>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QStyleOptionGraphicsItem(
+    QList<QStyleOptionGraphicsItem> *self) {
+  delete self;
+}

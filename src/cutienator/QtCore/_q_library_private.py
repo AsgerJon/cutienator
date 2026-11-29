@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -39,7 +42,11 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QLibraryPrivate that has a ritual and that Python
   can call so far, 4 names in all: 'loadHints', 'prefix_sys', 'get',
-  'mergeLoadHints'. It can be made from Python, in 1 way; see '__init__'.
+  'mergeLoadHints'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QLibraryPrivate that Python can read are attributes, 8
+  in all: 'fileName', 'fullVersion', 'metaData', 'errorString',
+  'qualifiedFileName', 'loadHintsInt', 'libraryRefCount',
+  'libraryUnloadCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -103,8 +110,8 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QLibraryPrivate::Deleter yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QLibraryPrivate::Deleter yet. It can be made from
+    Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -116,7 +123,7 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 2 functions Qt declares: 1 leans on 'QLibraryPrivate.
+    1 of the 4 functions Qt declares: 1 leans on 'QLibraryPrivate.
 
     What to expect
     --------------
@@ -173,9 +180,57 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Deleter:
+      """
+      Gives a new QLibraryPrivate::Deleter made by Qt's copy constructor: a
+      C++ QLibraryPrivate::Deleter of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QLibraryPrivate.Deleter(self)
+
+    def __deepcopy__(self, memo: dict) -> Deleter:
+      """As '__copy__': C++ copies a QLibraryPrivate::Deleter whole."""
+      return QLibraryPrivate.Deleter(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QLibraryPrivate::Deleter::Deleter()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlibraryprivate-deleter.html#Deleter
+      """
+      #  QLibraryPrivate::Deleter::Deleter()
+      self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.call(
+          'ritual_ZN15QLibraryPrivate7DeleterC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QLibraryPrivate.Deleter) -> None:
+      """
+      Notes what was given, for Qt's 'QLibraryPrivate::Deleter::Deleter(const
+      QLibraryPrivate::Deleter &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qlibraryprivate-deleter.html#Deleter
+
+      Parameters
+      ----------
+
+      other : QLibraryPrivate.Deleter
+        Passed on as a value: Qt reads the C++ QLibraryPrivate::Deleter,
+        which stays Python's own.
+      """
+      #  QLibraryPrivate::Deleter::Deleter(const QLibraryPrivate::Deleter
+      #      &other)
+      self._noteCreation(QLibraryPrivate.Deleter, lambda: Rituals.call(
+          'ritual_ZN15QLibraryPrivate7DeleterC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -260,12 +315,117 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLibraryPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  fileName = Field()
+  fullVersion = Field()
+  metaData = Field()
+  errorString = Field()
+  qualifiedFileName = Field()
+  loadHintsInt = Field()
+  libraryRefCount = Field()
+  libraryUnloadCount = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fileName.GET
+  def _getFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLibraryPrivate::fileName'.
+    """
+    #  reads the data member const QString QLibraryPrivate::fileName
+    return self.uglySide.call('ritual_get_15QLibraryPrivate8fileName')
+
+  @fullVersion.GET
+  def _getFullVersion(self) -> str:
+    """
+    Reads Qt's data member 'QString QLibraryPrivate::fullVersion'.
+    """
+    #  reads the data member const QString QLibraryPrivate::fullVersion
+    return self.uglySide.call('ritual_get_15QLibraryPrivate11fullVersion')
+
+  @metaData.GET
+  def _getMetaData(self) -> QPluginParsedMetaData:
+    """
+    Reads Qt's data member 'QPluginParsedMetaData QLibraryPrivate::metaData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QLibraryPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QPluginParsedMetaData QLibraryPrivate::metaData
+    address = self.uglySide.call('ritual_get_15QLibraryPrivate8metaData')
+    from . import QPluginParsedMetaData
+    return QPluginParsedMetaData._cuteInside(address, self)
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QLibraryPrivate::errorString'.
+    """
+    #  reads the data member QString QLibraryPrivate::errorString
+    return self.uglySide.call('ritual_get_15QLibraryPrivate11errorString')
+
+  @qualifiedFileName.GET
+  def _getQualifiedFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QLibraryPrivate::qualifiedFileName'.
+    """
+    #  reads the data member QString QLibraryPrivate::qualifiedFileName
+    return self.uglySide.call(
+        'ritual_get_15QLibraryPrivate17qualifiedFileName',
+    )
+
+  @loadHintsInt.GET
+  def _getLoadHintsInt(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QLibraryPrivate::loadHintsInt' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLibraryPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QAtomicInt QLibraryPrivate::loadHintsInt
+    address = self.uglySide.call(
+        'ritual_get_15QLibraryPrivate12loadHintsInt',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @libraryRefCount.GET
+  def _getLibraryRefCount(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QLibraryPrivate::libraryRefCount' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QLibraryPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QAtomicInt QLibraryPrivate::libraryRefCount
+    address = self.uglySide.call(
+        'ritual_get_15QLibraryPrivate15libraryRefCount',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @libraryUnloadCount.GET
+  def _getLibraryUnloadCount(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QLibraryPrivate::libraryUnloadCount'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QLibraryPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QAtomicInt QLibraryPrivate::libraryUnloadCount
+    address = self.uglySide.call(
+        'ritual_get_15QLibraryPrivate18libraryUnloadCount',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
 
   def loadHints(self) -> QLibrary.LoadHints:
     """
@@ -287,6 +447,89 @@ class QLibraryPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metaData.SET
+  def _setMetaData(self, value: QPluginParsedMetaData) -> None:
+    """
+    Writes Qt's data member 'QPluginParsedMetaData
+    QLibraryPrivate::metaData'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QPluginParsedMetaData
+    if not isinstance(value, QPluginParsedMetaData):
+      raise TypeException('metaData', value, QPluginParsedMetaData)
+    #  writes the data member QPluginParsedMetaData QLibraryPrivate::metaData
+    self.uglySide.call(
+        'ritual_set_15QLibraryPrivate8metaData', self._valueOf(value),
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLibraryPrivate::errorString'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QLibraryPrivate::errorString
+    self.uglySide.call('ritual_set_15QLibraryPrivate11errorString', value)
+
+  @qualifiedFileName.SET
+  def _setQualifiedFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QLibraryPrivate::qualifiedFileName'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('qualifiedFileName', value, str)
+    #  writes the data member QString QLibraryPrivate::qualifiedFileName
+    self.uglySide.call(
+        'ritual_set_15QLibraryPrivate17qualifiedFileName', value,
+    )
+
+  @loadHintsInt.SET
+  def _setLoadHintsInt(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QLibraryPrivate::loadHintsInt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('loadHintsInt', value, QAtomicInt)
+    #  writes the data member QAtomicInt QLibraryPrivate::loadHintsInt
+    self.uglySide.call(
+        'ritual_set_15QLibraryPrivate12loadHintsInt', self._valueOf(value),
+    )
+
+  @libraryRefCount.SET
+  def _setLibraryRefCount(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QLibraryPrivate::libraryRefCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('libraryRefCount', value, QAtomicInt)
+    #  writes the data member QAtomicInt QLibraryPrivate::libraryRefCount
+    self.uglySide.call(
+        'ritual_set_15QLibraryPrivate15libraryRefCount',
+        self._valueOf(value),
+    )
+
+  @libraryUnloadCount.SET
+  def _setLibraryUnloadCount(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QLibraryPrivate::libraryUnloadCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('libraryUnloadCount', value, QAtomicInt)
+    #  writes the data member QAtomicInt QLibraryPrivate::libraryUnloadCount
+    self.uglySide.call(
+        'ritual_set_15QLibraryPrivate18libraryUnloadCount',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -710,3 +710,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QCborValueConstRefD1Ev(QCborValueConstRef *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QCborContainerPrivate * QCborValueConstRef::d
+extern "C" Q_DECL_EXPORT
+QCborContainerPrivate *ritual_get_18QCborValueConstRef1d(
+    QCborValueConstRef *self) {
+  return self->d;
+}
+
+//  writes the data member QCborContainerPrivate * QCborValueConstRef::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCborValueConstRef1d(
+    QCborValueConstRef *self,
+    QCborContainerPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member qsizetype QCborValueConstRef::i
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_18QCborValueConstRef1i(QCborValueConstRef *self) {
+  return self->i;
+}
+
+//  writes the data member qsizetype QCborValueConstRef::i
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QCborValueConstRef1i(
+    QCborValueConstRef *self,
+    qsizetype value) {
+  self->i = value;
+}

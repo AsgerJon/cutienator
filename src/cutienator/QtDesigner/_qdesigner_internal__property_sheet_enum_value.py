@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -37,7 +40,9 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's qdesigner_internal::PropertySheetEnumValue yet. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  qdesigner_internal::PropertySheetEnumValue that Python can read are
+  attributes, 2 in all: 'value', 'metaEnum'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,14 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::PropertySheetEnumValue,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  value = Field()
+  metaEnum = Field()
 
   #  Virtual Variables
 
@@ -94,9 +107,70 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @value.GET
+  def _getValue(self) -> int:
+    """
+    Reads Qt's data member 'int
+    qdesigner_internal::PropertySheetEnumValue::value'.
+    """
+    #  reads the data member int
+    #      qdesigner_internal::PropertySheetEnumValue::value
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal22PropertySheetEnumValue5value',
+    )
+
+  @metaEnum.GET
+  def _getMetaEnum(self) -> qdesigner_internal.DesignerMetaEnum:
+    """
+    Reads Qt's data member 'qdesigner_internal::DesignerMetaEnum
+    qdesigner_internal::PropertySheetEnumValue::metaEnum' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this qdesigner_internal::PropertySheetEnumValue. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member DesignerMetaEnum
+    #      qdesigner_internal::PropertySheetEnumValue::metaEnum
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal22PropertySheetEnumValue8metaEnum',
+    )
+    return qdesigner_internal.DesignerMetaEnum._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @value.SET
+  def _setValue(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    qdesigner_internal::PropertySheetEnumValue::value'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('value', value, int)
+    #  writes the data member int
+    #      qdesigner_internal::PropertySheetEnumValue::value
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22PropertySheetEnumValue5value',
+        value,
+    )
+
+  @metaEnum.SET
+  def _setMetaEnum(self, value: qdesigner_internal.DesignerMetaEnum) -> None:
+    """
+    Writes Qt's data member 'qdesigner_internal::DesignerMetaEnum
+    qdesigner_internal::PropertySheetEnumValue::metaEnum'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, qdesigner_internal.DesignerMetaEnum):
+      raise TypeException(
+          'metaEnum', value, qdesigner_internal.DesignerMetaEnum)
+    #  writes the data member DesignerMetaEnum
+    #      qdesigner_internal::PropertySheetEnumValue::metaEnum
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal22PropertySheetEnumValue8metaEnum',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +179,18 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> PropertySheetEnumValue:
+    """
+    Gives a new qdesigner_internal::PropertySheetEnumValue made by Qt's copy
+    constructor: a C++ qdesigner_internal::PropertySheetEnumValue of its own,
+    which Python owns, holding what this one holds.
+    """
+    return PropertySheetEnumValue(self)
+
+  def __deepcopy__(self, memo: dict) -> PropertySheetEnumValue:
+    """As '__copy__': C++ copies a qdesigner_internal::PropertySheetEnumValue whole."""
+    return PropertySheetEnumValue(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +241,32 @@ class PropertySheetEnumValue(CuteMixin, metaclass=MetaCute):
     #  qdesigner_internal::PropertySheetEnumValue::PropertySheetEnumValue()
     self._noteCreation(PropertySheetEnumValue, lambda: Rituals.call(
         'ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: PropertySheetEnumValue) -> None:
+    """
+    Notes what was given, for Qt's
+    'qdesigner_internal::PropertySheetEnumValue::PropertySheetEnumValue(const
+    qdesigner_internal::PropertySheetEnumValue &other)', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-propertysheetenumvalue.html
+
+    Parameters
+    ----------
+
+    other : PropertySheetEnumValue
+      Passed on as a value: Qt reads the C++
+      qdesigner_internal::PropertySheetEnumValue, which stays Python's own.
+    """
+    #  qdesigner_internal::PropertySheetEnumValue::
+    #      PropertySheetEnumValue(const
+    #      qdesigner_internal::PropertySheetEnumValue &other)
+    self._noteCreation(PropertySheetEnumValue, lambda: Rituals.call(
+        'ritual_ZN18qdesigner_internal22PropertySheetEnumValueC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -320,3 +320,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DCore_QThreadPooler__QFuture_void(QFuture<void> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qatomic.h>
+
+//  reads the data member QFutureInterface<void> *
+//      Qt3DCore::QThreadPooler::m_futureInterface
+extern "C" Q_DECL_EXPORT
+QFutureInterface<void> *ritual_get_8Qt3DCore13QThreadPooler17m_futureInterface(
+    Qt3DCore::QThreadPooler *self) {
+  return self->m_futureInterface;
+}
+
+//  writes the data member QFutureInterface<void> *
+//      Qt3DCore::QThreadPooler::m_futureInterface
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QThreadPooler17m_futureInterface(
+    Qt3DCore::QThreadPooler *self,
+    QFutureInterface<void> *value) {
+  self->m_futureInterface = value;
+}
+
+//  reads the data member QAtomicInt Qt3DCore::QThreadPooler::m_taskCount
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_8Qt3DCore13QThreadPooler11m_taskCount(
+    Qt3DCore::QThreadPooler *self) {
+  return &self->m_taskCount;
+}
+
+//  writes the data member QAtomicInt Qt3DCore::QThreadPooler::m_taskCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QThreadPooler11m_taskCount(
+    Qt3DCore::QThreadPooler *self,
+    const QAtomicInt *value) {
+  self->m_taskCount = *value;
+}
+
+//  reads the data member QThreadPool * Qt3DCore::QThreadPooler::m_threadPool
+extern "C" Q_DECL_EXPORT
+QThreadPool *ritual_get_8Qt3DCore13QThreadPooler12m_threadPool(
+    Qt3DCore::QThreadPooler *self) {
+  return self->m_threadPool;
+}
+
+//  writes the data member QThreadPool *
+//      Qt3DCore::QThreadPooler::m_threadPool
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QThreadPooler12m_threadPool(
+    Qt3DCore::QThreadPooler *self,
+    QThreadPool *value) {
+  self->m_threadPool = value;
+}
+
+//  reads the data member int Qt3DCore::QThreadPooler::m_totalRunJobs
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore13QThreadPooler14m_totalRunJobs(
+    Qt3DCore::QThreadPooler *self) {
+  return self->m_totalRunJobs;
+}
+
+//  writes the data member int Qt3DCore::QThreadPooler::m_totalRunJobs
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore13QThreadPooler14m_totalRunJobs(
+    Qt3DCore::QThreadPooler *self,
+    int value) {
+  self->m_totalRunJobs = value;
+}

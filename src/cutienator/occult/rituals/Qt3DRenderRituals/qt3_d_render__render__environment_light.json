@@ -13,6 +13,13 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render16EnvironmentLight16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_ZN10Qt3DRender6Render16EnvironmentLightC1Ev": ["address"],
+    "ritual_get_10Qt3DRender6Render16EnvironmentLight14m_shaderDataId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render16EnvironmentLight14m_shaderDataId": [
+      "nothing", "address", "address"
     ]
   }
 }

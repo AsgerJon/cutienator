@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QImageIOHandler
@@ -50,7 +52,15 @@ class QXbmHandler(QImageIOHandler):
   Every function of Qt's QXbmHandler that has a ritual and that Python can
   call so far, 6 names in all: 'canRead', 'read', 'write', 'option',
   'setOption', 'supportsOption'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QXbmHandler that Python can read are attributes, 3 in all: 'width',
+  'height', 'fileName'; see the section 'NAMESPACE'.
+
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member State QXbmHandler::state': gives the enum
+    'QXbmHandler::State', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -92,12 +102,44 @@ class QXbmHandler(QImageIOHandler):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXbmHandler, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  width = Field()
+  height = Field()
+  fileName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QXbmHandler::width'.
+    """
+    #  reads the data member int QXbmHandler::width
+    return self.uglySide.call('ritual_get_11QXbmHandler5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QXbmHandler::height'.
+    """
+    #  reads the data member int QXbmHandler::height
+    return self.uglySide.call('ritual_get_11QXbmHandler6height')
+
+  @fileName.GET
+  def _getFileName(self) -> str:
+    """
+    Reads Qt's data member 'QString QXbmHandler::fileName'.
+    """
+    #  reads the data member QString QXbmHandler::fileName
+    return self.uglySide.call('ritual_get_11QXbmHandler8fileName')
 
   def canRead(self) -> bool:
     """
@@ -161,6 +203,39 @@ class QXbmHandler(QImageIOHandler):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXbmHandler::width'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QXbmHandler::width
+    self.uglySide.call('ritual_set_11QXbmHandler5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXbmHandler::height'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QXbmHandler::height
+    self.uglySide.call('ritual_set_11QXbmHandler6height', value)
+
+  @fileName.SET
+  def _setFileName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QXbmHandler::fileName'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fileName', value, str)
+    #  writes the data member QString QXbmHandler::fileName
+    self.uglySide.call('ritual_set_11QXbmHandler8fileName', value)
 
   @overload(QImageIOHandler.ImageOption, QVariant)
   def setOption(

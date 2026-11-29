@@ -710,3 +710,197 @@ void ritual_ZN20QFSFileEnginePrivateD1Ev(QFSFileEnginePrivate *self) {
 }
 
 #endif  // !defined(QT_NO_FSFILEENGINE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_FSFILEENGINE)
+#include <QtCore/6.12.0/QtCore/private/qfilesystementry_p.h>
+#include <QtCore/6.12.0/QtCore/private/qfilesystemmetadata_p.h>
+
+//  QFSFileEnginePrivate::QFSFileEnginePrivate(const QFSFileEnginePrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QFSFileEnginePrivate *ritual_ZN20QFSFileEnginePrivateC1ERKS_(
+    const QFSFileEnginePrivate *other) {
+  return new QFSFileEnginePrivate(*other);
+}
+
+//  reads the data member QFileSystemEntry QFSFileEnginePrivate::fileEntry
+extern "C" Q_DECL_EXPORT
+QFileSystemEntry *ritual_get_20QFSFileEnginePrivate9fileEntry(
+    QFSFileEnginePrivate *self) {
+  return &self->fileEntry;
+}
+
+//  writes the data member QFileSystemEntry QFSFileEnginePrivate::fileEntry
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate9fileEntry(
+    QFSFileEnginePrivate *self,
+    const QFileSystemEntry *value) {
+  self->fileEntry = *value;
+}
+
+//  reads the data member QIODevice::OpenMode QFSFileEnginePrivate::openMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QFSFileEnginePrivate8openMode(QFSFileEnginePrivate *self) {
+  return static_cast<int>(self->openMode.toInt());
+}
+
+//  writes the data member QIODevice::OpenMode QFSFileEnginePrivate::openMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate8openMode(
+    QFSFileEnginePrivate *self,
+    int value) {
+  self->openMode = QFlags<QIODeviceBase::OpenModeFlag>::fromInt(value);
+}
+
+//  reads the data member QFileSystemMetaData QFSFileEnginePrivate::metaData
+extern "C" Q_DECL_EXPORT
+QFileSystemMetaData *ritual_get_20QFSFileEnginePrivate8metaData(
+    QFSFileEnginePrivate *self) {
+  return &self->metaData;
+}
+
+//  writes the data member QFileSystemMetaData QFSFileEnginePrivate::metaData
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate8metaData(
+    QFSFileEnginePrivate *self,
+    const QFileSystemMetaData *value) {
+  self->metaData = *value;
+}
+
+//  reads the data member FILE * QFSFileEnginePrivate::fh
+extern "C" Q_DECL_EXPORT
+FILE *ritual_get_20QFSFileEnginePrivate2fh(QFSFileEnginePrivate *self) {
+  return self->fh;
+}
+
+//  writes the data member FILE * QFSFileEnginePrivate::fh
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate2fh(
+    QFSFileEnginePrivate *self,
+    FILE *value) {
+  self->fh = value;
+}
+
+//  reads the data member int QFSFileEnginePrivate::fd
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QFSFileEnginePrivate2fd(QFSFileEnginePrivate *self) {
+  return self->fd;
+}
+
+//  writes the data member int QFSFileEnginePrivate::fd
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate2fd(
+    QFSFileEnginePrivate *self,
+    int value) {
+  self->fd = value;
+}
+
+//  reads the data member LastIOCommand QFSFileEnginePrivate::lastIOCommand
+extern "C" Q_DECL_EXPORT
+QFSFileEnginePrivate::LastIOCommand ritual_get_20QFSFileEnginePrivate13lastIOCommand(
+    QFSFileEnginePrivate *self) {
+  return self->lastIOCommand;
+}
+
+//  writes the data member LastIOCommand QFSFileEnginePrivate::lastIOCommand
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate13lastIOCommand(
+    QFSFileEnginePrivate *self,
+    QFSFileEnginePrivate::LastIOCommand value) {
+  self->lastIOCommand = value;
+}
+
+//  reads the data member bool QFSFileEnginePrivate::lastFlushFailed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QFSFileEnginePrivate15lastFlushFailed(
+    QFSFileEnginePrivate *self) {
+  return self->lastFlushFailed;
+}
+
+//  writes the data member bool QFSFileEnginePrivate::lastFlushFailed
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate15lastFlushFailed(
+    QFSFileEnginePrivate *self,
+    bool value) {
+  self->lastFlushFailed = value;
+}
+
+//  reads the data member bool QFSFileEnginePrivate::closeFileHandle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QFSFileEnginePrivate15closeFileHandle(
+    QFSFileEnginePrivate *self) {
+  return self->closeFileHandle;
+}
+
+//  writes the data member bool QFSFileEnginePrivate::closeFileHandle
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate15closeFileHandle(
+    QFSFileEnginePrivate *self,
+    bool value) {
+  self->closeFileHandle = value;
+}
+
+//  reads the data member uint QFSFileEnginePrivate::is_sequential
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QFSFileEnginePrivate13is_sequential(
+    QFSFileEnginePrivate *self) {
+  return self->is_sequential;
+}
+
+//  writes the data member uint QFSFileEnginePrivate::is_sequential
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate13is_sequential(
+    QFSFileEnginePrivate *self,
+    uint value) {
+  self->is_sequential = value;
+}
+
+//  reads the data member uint QFSFileEnginePrivate::tried_stat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QFSFileEnginePrivate10tried_stat(
+    QFSFileEnginePrivate *self) {
+  return self->tried_stat;
+}
+
+//  writes the data member uint QFSFileEnginePrivate::tried_stat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate10tried_stat(
+    QFSFileEnginePrivate *self,
+    uint value) {
+  self->tried_stat = value;
+}
+
+//  reads the data member uint QFSFileEnginePrivate::need_lstat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QFSFileEnginePrivate10need_lstat(
+    QFSFileEnginePrivate *self) {
+  return self->need_lstat;
+}
+
+//  writes the data member uint QFSFileEnginePrivate::need_lstat
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate10need_lstat(
+    QFSFileEnginePrivate *self,
+    uint value) {
+  self->need_lstat = value;
+}
+
+//  reads the data member uint QFSFileEnginePrivate::is_link
+extern "C" Q_DECL_EXPORT
+uint ritual_get_20QFSFileEnginePrivate7is_link(QFSFileEnginePrivate *self) {
+  return self->is_link;
+}
+
+//  writes the data member uint QFSFileEnginePrivate::is_link
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QFSFileEnginePrivate7is_link(
+    QFSFileEnginePrivate *self,
+    uint value) {
+  self->is_link = value;
+}
+
+#endif  // !defined(QT_NO_FSFILEENGINE)

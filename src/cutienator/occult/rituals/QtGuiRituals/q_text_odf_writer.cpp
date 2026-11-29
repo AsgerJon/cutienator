@@ -1356,3 +1356,134 @@ void ritual_ZN14QTextOdfWriterD1Ev(QTextOdfWriter *self) {
 
 #endif  // !defined(QT_NO_TEXTODFWRITER)
 #endif  // QT_CONFIG(textodfwriter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(textodfwriter)
+#if !defined(QT_NO_TEXTODFWRITER)
+#include <QtCore/qstring.h>
+
+//  QTextOdfWriter::QTextOdfWriter(const QTextOdfWriter &other)
+extern "C" Q_DECL_EXPORT
+QTextOdfWriter *ritual_ZN14QTextOdfWriterC1ERKS_(
+    const QTextOdfWriter *other) {
+  return new QTextOdfWriter(*other);
+}
+
+//  reads the data member const QString QTextOdfWriter::officeNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter8officeNS(QTextOdfWriter *self) {
+  return new QString(self->officeNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::textNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter6textNS(QTextOdfWriter *self) {
+  return new QString(self->textNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::styleNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter7styleNS(QTextOdfWriter *self) {
+  return new QString(self->styleNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::foNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter4foNS(QTextOdfWriter *self) {
+  return new QString(self->foNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::tableNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter7tableNS(QTextOdfWriter *self) {
+  return new QString(self->tableNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::drawNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter6drawNS(QTextOdfWriter *self) {
+  return new QString(self->drawNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::xlinkNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter7xlinkNS(QTextOdfWriter *self) {
+  return new QString(self->xlinkNS);
+}
+
+//  reads the data member const QString QTextOdfWriter::svgNS
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_14QTextOdfWriter5svgNS(QTextOdfWriter *self) {
+  return new QString(self->svgNS);
+}
+
+//  reads the data member const int QTextOdfWriter::defaultImageResolution
+extern "C" Q_DECL_EXPORT
+int ritual_get_14QTextOdfWriter22defaultImageResolution(
+    QTextOdfWriter *self) {
+  return self->defaultImageResolution;
+}
+
+//  reads the data member const QTextDocument * QTextOdfWriter::m_document
+extern "C" Q_DECL_EXPORT
+const QTextDocument *ritual_get_14QTextOdfWriter10m_document(
+    QTextOdfWriter *self) {
+  return self->m_document;
+}
+
+//  writes the data member const QTextDocument * QTextOdfWriter::m_document
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextOdfWriter10m_document(
+    QTextOdfWriter *self,
+    const QTextDocument *value) {
+  self->m_document = value;
+}
+
+//  reads the data member QIODevice * QTextOdfWriter::m_device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_14QTextOdfWriter8m_device(QTextOdfWriter *self) {
+  return self->m_device;
+}
+
+//  writes the data member QIODevice * QTextOdfWriter::m_device
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextOdfWriter8m_device(
+    QTextOdfWriter *self,
+    QIODevice *value) {
+  self->m_device = value;
+}
+
+//  reads the data member QOutputStrategy * QTextOdfWriter::m_strategy
+extern "C" Q_DECL_EXPORT
+QOutputStrategy *ritual_get_14QTextOdfWriter10m_strategy(
+    QTextOdfWriter *self) {
+  return self->m_strategy;
+}
+
+//  writes the data member QOutputStrategy * QTextOdfWriter::m_strategy
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextOdfWriter10m_strategy(
+    QTextOdfWriter *self,
+    QOutputStrategy *value) {
+  self->m_strategy = value;
+}
+
+//  reads the data member bool QTextOdfWriter::m_createArchive
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QTextOdfWriter15m_createArchive(QTextOdfWriter *self) {
+  return self->m_createArchive;
+}
+
+//  writes the data member bool QTextOdfWriter::m_createArchive
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTextOdfWriter15m_createArchive(
+    QTextOdfWriter *self,
+    bool value) {
+  self->m_createArchive = value;
+}
+
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+#endif  // QT_CONFIG(textodfwriter)

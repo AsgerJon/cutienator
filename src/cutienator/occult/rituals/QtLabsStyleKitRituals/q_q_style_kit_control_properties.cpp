@@ -323,3 +323,75 @@ void ritual_ZN27QQStyleKitControlProperties11textChangedEv(
     QQStyleKitControlProperties *self) {
   self->textChanged();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQStyleKitDelegateProperties *
+//      QQStyleKitControlProperties::m_background
+extern "C" Q_DECL_EXPORT
+QQStyleKitDelegateProperties *ritual_get_27QQStyleKitControlProperties12m_background(
+    QQStyleKitControlProperties *self) {
+  return self->m_background;
+}
+
+//  writes the data member QQStyleKitDelegateProperties *
+//      QQStyleKitControlProperties::m_background
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitControlProperties12m_background(
+    QQStyleKitControlProperties *self,
+    QQStyleKitDelegateProperties *value) {
+  self->m_background = value;
+}
+
+//  reads the data member QQStyleKitHandleProperties *
+//      QQStyleKitControlProperties::m_handle
+extern "C" Q_DECL_EXPORT
+QQStyleKitHandleProperties *ritual_get_27QQStyleKitControlProperties8m_handle(
+    QQStyleKitControlProperties *self) {
+  return self->m_handle;
+}
+
+//  writes the data member QQStyleKitHandleProperties *
+//      QQStyleKitControlProperties::m_handle
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitControlProperties8m_handle(
+    QQStyleKitControlProperties *self,
+    QQStyleKitHandleProperties *value) {
+  self->m_handle = value;
+}
+
+//  reads the data member QQStyleKitIndicatorWithSubTypes *
+//      QQStyleKitControlProperties::m_indicator
+extern "C" Q_DECL_EXPORT
+QQStyleKitIndicatorWithSubTypes *ritual_get_27QQStyleKitControlProperties11m_indicator(
+    QQStyleKitControlProperties *self) {
+  return self->m_indicator;
+}
+
+//  writes the data member QQStyleKitIndicatorWithSubTypes *
+//      QQStyleKitControlProperties::m_indicator
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitControlProperties11m_indicator(
+    QQStyleKitControlProperties *self,
+    QQStyleKitIndicatorWithSubTypes *value) {
+  self->m_indicator = value;
+}
+
+//  reads the data member QQStyleKitTextProperties *
+//      QQStyleKitControlProperties::m_text
+extern "C" Q_DECL_EXPORT
+QQStyleKitTextProperties *ritual_get_27QQStyleKitControlProperties6m_text(
+    QQStyleKitControlProperties *self) {
+  return self->m_text;
+}
+
+//  writes the data member QQStyleKitTextProperties *
+//      QQStyleKitControlProperties::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQStyleKitControlProperties6m_text(
+    QQStyleKitControlProperties *self,
+    QQStyleKitTextProperties *value) {
+  self->m_text = value;
+}

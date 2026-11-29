@@ -737,3 +737,126 @@ QSGTexture *ritual_own_ZNK17QQuickRhiItemNode7textureEv(
     const QQuickRhiItemNode *self) {
   return self->QQuickRhiItemNode::texture();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qsize.h>
+
+//  reads the data member QQuickRhiItem * QQuickRhiItemNode::m_item
+extern "C" Q_DECL_EXPORT
+QQuickRhiItem *ritual_get_17QQuickRhiItemNode6m_item(
+    QQuickRhiItemNode *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickRhiItem * QQuickRhiItemNode::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode6m_item(
+    QQuickRhiItemNode *self,
+    QQuickRhiItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QQuickWindow * QQuickRhiItemNode::m_window
+extern "C" Q_DECL_EXPORT
+QQuickWindow *ritual_get_17QQuickRhiItemNode8m_window(
+    QQuickRhiItemNode *self) {
+  return self->m_window;
+}
+
+//  writes the data member QQuickWindow * QQuickRhiItemNode::m_window
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode8m_window(
+    QQuickRhiItemNode *self,
+    QQuickWindow *value) {
+  self->m_window = value;
+}
+
+//  reads the data member QSize QQuickRhiItemNode::m_pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_17QQuickRhiItemNode11m_pixelSize(QQuickRhiItemNode *self) {
+  return &self->m_pixelSize;
+}
+
+//  writes the data member QSize QQuickRhiItemNode::m_pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode11m_pixelSize(
+    QQuickRhiItemNode *self,
+    const QSize *value) {
+  self->m_pixelSize = *value;
+}
+
+//  reads the data member qreal QQuickRhiItemNode::m_dpr
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_17QQuickRhiItemNode5m_dpr(QQuickRhiItemNode *self) {
+  return self->m_dpr;
+}
+
+//  writes the data member qreal QQuickRhiItemNode::m_dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode5m_dpr(
+    QQuickRhiItemNode *self,
+    qreal value) {
+  self->m_dpr = value;
+}
+
+//  reads the data member QRhi * QQuickRhiItemNode::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_17QQuickRhiItemNode5m_rhi(QQuickRhiItemNode *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QQuickRhiItemNode::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode5m_rhi(
+    QQuickRhiItemNode *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member bool QQuickRhiItemNode::m_renderPending
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QQuickRhiItemNode15m_renderPending(
+    QQuickRhiItemNode *self) {
+  return self->m_renderPending;
+}
+
+//  writes the data member bool QQuickRhiItemNode::m_renderPending
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode15m_renderPending(
+    QQuickRhiItemNode *self,
+    bool value) {
+  self->m_renderPending = value;
+}
+
+//  reads the data member QRhiTexture * QQuickRhiItemNode::m_colorTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_17QQuickRhiItemNode14m_colorTexture(
+    QQuickRhiItemNode *self) {
+  return self->m_colorTexture;
+}
+
+//  writes the data member QRhiTexture * QQuickRhiItemNode::m_colorTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode14m_colorTexture(
+    QQuickRhiItemNode *self,
+    QRhiTexture *value) {
+  self->m_colorTexture = value;
+}
+
+//  reads the data member QRhiTexture * QQuickRhiItemNode::m_resolveTexture
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_17QQuickRhiItemNode16m_resolveTexture(
+    QQuickRhiItemNode *self) {
+  return self->m_resolveTexture;
+}
+
+//  writes the data member QRhiTexture * QQuickRhiItemNode::m_resolveTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QQuickRhiItemNode16m_resolveTexture(
+    QQuickRhiItemNode *self,
+    QRhiTexture *value) {
+  self->m_resolveTexture = value;
+}

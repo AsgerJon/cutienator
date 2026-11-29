@@ -12,6 +12,18 @@
     "ritual_ZN3QV44Heap9SetObject7destroyEv": ["nothing", "address"],
     "ritual_ZN3QV44Heap9SetObject18removeUnmarkedKeysEv": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV44Heap9SetObject7esTable": ["address", "address"],
+    "ritual_set_3QV44Heap9SetObject7esTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap9SetObject11nextWeakSet": ["address", "address"],
+    "ritual_set_3QV44Heap9SetObject11nextWeakSet": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Heap9SetObject9isWeakSet": ["bool", "address"],
+    "ritual_set_3QV44Heap9SetObject9isWeakSet": [
+      "nothing", "address", "bool"
     ]
   }
 }

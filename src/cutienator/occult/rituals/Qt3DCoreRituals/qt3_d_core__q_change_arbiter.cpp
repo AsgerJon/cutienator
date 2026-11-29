@@ -316,3 +316,58 @@ void ritual_drop_Qt3DCore_QChangeArbiter__QList_Qt3DCore_ComponentRelationshipCh
     QList<Qt3DCore::ComponentRelationshipChange> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/qnode.h>
+
+//  reads the data member QScene * Qt3DCore::QChangeArbiter::m_scene
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QScene *ritual_get_8Qt3DCore14QChangeArbiter7m_scene(
+    Qt3DCore::QChangeArbiter *self) {
+  return self->m_scene;
+}
+
+//  writes the data member QScene * Qt3DCore::QChangeArbiter::m_scene
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QChangeArbiter7m_scene(
+    Qt3DCore::QChangeArbiter *self,
+    Qt3DCore::QScene *value) {
+  self->m_scene = value;
+}
+
+//  reads the data member QList<QNode *>
+//      Qt3DCore::QChangeArbiter::m_dirtyFrontEndNodes
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QNode *> *ritual_get_8Qt3DCore14QChangeArbiter20m_dirtyFrontEndNodes(
+    Qt3DCore::QChangeArbiter *self) {
+  return &self->m_dirtyFrontEndNodes;
+}
+
+//  writes the data member QList<QNode *>
+//      Qt3DCore::QChangeArbiter::m_dirtyFrontEndNodes
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QChangeArbiter20m_dirtyFrontEndNodes(
+    Qt3DCore::QChangeArbiter *self,
+    const QList<Qt3DCore::QNode *> *value) {
+  self->m_dirtyFrontEndNodes = *value;
+}
+
+//  reads the data member QList<ComponentRelationshipChange>
+//      Qt3DCore::QChangeArbiter::m_dirtyEntityComponentNodeChanges
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::ComponentRelationshipChange> *ritual_get_8Qt3DCore14QChangeArbiter33m_dirtyEntityComponentNodeChanges(
+    Qt3DCore::QChangeArbiter *self) {
+  return &self->m_dirtyEntityComponentNodeChanges;
+}
+
+//  writes the data member QList<ComponentRelationshipChange>
+//      Qt3DCore::QChangeArbiter::m_dirtyEntityComponentNodeChanges
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore14QChangeArbiter33m_dirtyEntityComponentNodeChanges(
+    Qt3DCore::QChangeArbiter *self,
+    const QList<Qt3DCore::ComponentRelationshipChange> *value) {
+  self->m_dirtyEntityComponentNodeChanges = *value;
+}

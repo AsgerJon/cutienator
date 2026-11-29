@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -45,8 +46,8 @@ class FrameGraphManager(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DRender::Render::FrameGraphManager that has a
   ritual and that Python can call so far, 4 names in all: 'containsNode',
-  'appendNode', 'lookupNode', 'releaseNode'. It can be made from Python, in 1
-  way; see '__init__'.
+  'appendNode', 'lookupNode', 'releaseNode'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -173,6 +174,18 @@ class FrameGraphManager(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FrameGraphManager:
+    """
+    Gives a new Qt3DRender::Render::FrameGraphManager made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::FrameGraphManager of its own,
+    which Python owns, holding what this one holds.
+    """
+    return FrameGraphManager(self)
+
+  def __deepcopy__(self, memo: dict) -> FrameGraphManager:
+    """As '__copy__': C++ copies a Qt3DRender::Render::FrameGraphManager whole."""
+    return FrameGraphManager(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +203,31 @@ class FrameGraphManager(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::FrameGraphManager::FrameGraphManager()
     self._noteCreation(FrameGraphManager, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FrameGraphManager) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::FrameGraphManager::FrameGraphManager(const
+    Qt3DRender::Render::FrameGraphManager &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-framegraphmanager.html
+
+    Parameters
+    ----------
+
+    other : FrameGraphManager
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::FrameGraphManager, which stays Python's own.
+    """
+    #  Qt3DRender::Render::FrameGraphManager::FrameGraphManager(const
+    #      Qt3DRender::Render::FrameGraphManager &other)
+    self._noteCreation(FrameGraphManager, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render17FrameGraphManagerC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -29,6 +31,10 @@ else:
   QBrush = WAIT['QBrush']
   QColor = WAIT['QColor']
   QDataStream = WAIT['QDataStream']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QPalette(CuteMixin, metaclass=MetaCute):
@@ -52,7 +58,9 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   'highlight', 'highlightedText', 'link', 'linkVisited', 'placeholderText',
   'accent', '__eq__', '__ne__', 'isCopyOf', 'cacheKey', 'resolve',
   'resolveMask', 'setResolveMask', 'init', 'detach', '__rlshift__'. It can be
-  made from Python, in 7 ways; see '__init__'.
+  made from Python, in 7 ways; see '__init__'. The data members of Qt's
+  QPalette that Python can read are attributes, 2 in all: 'd',
+  'currentGroup'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,12 +166,39 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPalette, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
+  currentGroup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QPalettePrivate]:
+    """
+    Reads Qt's data member 'QPalettePrivate * QPalette::d'.
+    """
+    #  reads the data member QPalettePrivate * QPalette::d
+    address = self.uglySide.call('ritual_get_8QPalette1d')
+    from . import QPalettePrivate
+    return QPalettePrivate._cuteAt(address)
+
+  @currentGroup.GET
+  def _getCurrentGroup(self) -> ColorGroup:
+    """
+    Reads Qt's data member 'QPalette::ColorGroup QPalette::currentGroup'.
+    """
+    #  reads the data member ColorGroup QPalette::currentGroup
+    return QPalette.ColorGroup(self.uglySide.call(
+        'ritual_get_8QPalette12currentGroup',
+    ))
 
   def currentColorGroup(self) -> ColorGroup:
     """
@@ -768,6 +803,29 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QPalettePrivate) -> None:
+    """
+    Writes Qt's data member 'QPalettePrivate * QPalette::d'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QPalettePrivate
+    if not isinstance(value, (QPalettePrivate, NoneType)):
+      raise TypeException('d', value, QPalettePrivate, NoneType)
+    #  writes the data member QPalettePrivate * QPalette::d
+    self.uglySide.call('ritual_set_8QPalette1d', self._addressOf(value))
+
+  @currentGroup.SET
+  def _setCurrentGroup(self, value: ColorGroup) -> None:
+    """
+    Writes Qt's data member 'QPalette::ColorGroup QPalette::currentGroup'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPalette.ColorGroup):
+      raise TypeException('currentGroup', value, QPalette.ColorGroup)
+    #  writes the data member ColorGroup QPalette::currentGroup
+    self.uglySide.call('ritual_set_8QPalette12currentGroup', value.value)
+
   @overload(ColorGroup)
   def setCurrentColorGroup(self, cg: ColorGroup) -> None:
     """
@@ -1269,6 +1327,17 @@ class QPalette(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPalette:
+    """
+    Gives a new QPalette made by Qt's copy constructor: a C++ QPalette of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPalette(self)
+
+  def __deepcopy__(self, memo: dict) -> QPalette:
+    """As '__copy__': C++ copies a QPalette whole."""
+    return QPalette(self)
 
   @overload(THIS)
   def __eq__(self, p: QPalette) -> bool:

@@ -14,6 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QDebug, QSize
@@ -225,6 +226,17 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCanvasImage:
+    """
+    Gives a new QCanvasImage made by Qt's copy constructor: a C++
+    QCanvasImage of its own, which Python owns, holding what this one holds.
+    """
+    return QCanvasImage(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasImage:
+    """As '__copy__': C++ copies a QCanvasImage whole."""
+    return QCanvasImage(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QCanvasImage) -> bool:
     """
@@ -406,3 +418,16 @@ class QCanvasImage(CuteMixin, metaclass=MetaCute):
     """
     #  void QCanvasImage::detach()
     self.uglySide.call('ritual_ZN12QCanvasImage6detachEv')
+
+
+#  Qt's 'QList<QCanvasImage>': the list of QCanvasImage, which
+#  'QList[QCanvasImage]' gives. It is made here, so that there is one as soon
+#  as there can be a QCanvasImage.
+QList.createKind(
+    QCanvasImage, 'value',
+    make='ritual_list_make_QCanvasImage',
+    add='ritual_list_add_QCanvasImage',
+    size='ritual_list_size_QCanvasImage',
+    at='ritual_list_at_QCanvasImage',
+    drop='ritual_list_drop_QCanvasImage',
+)

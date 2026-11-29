@@ -692,3 +692,124 @@ void ritual_ZN20QCRhiColorGlyphCache13releaseGlyphsERK4QSetINS_8GlyphKeyEE(
     const QSet<QCRhiColorGlyphCache::GlyphKey> *glyphs) {
   self->releaseGlyphs(*glyphs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qimage.h>
+
+//  QCRhiColorGlyphCache::QCRhiColorGlyphCache(const QCRhiColorGlyphCache
+//      &other)
+extern "C" Q_DECL_EXPORT
+QCRhiColorGlyphCache *ritual_ZN20QCRhiColorGlyphCacheC1ERKS_(
+    const QCRhiColorGlyphCache *other) {
+  return new QCRhiColorGlyphCache(*other);
+}
+
+//  reads the data member QRhi * QCRhiColorGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_20QCRhiColorGlyphCache5m_rhi(QCRhiColorGlyphCache *self) {
+  return self->m_rhi;
+}
+
+//  writes the data member QRhi * QCRhiColorGlyphCache::m_rhi
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache5m_rhi(
+    QCRhiColorGlyphCache *self,
+    QRhi *value) {
+  self->m_rhi = value;
+}
+
+//  reads the data member QRhiTexture * QCRhiColorGlyphCache::m_atlas
+extern "C" Q_DECL_EXPORT
+QRhiTexture *ritual_get_20QCRhiColorGlyphCache7m_atlas(
+    QCRhiColorGlyphCache *self) {
+  return self->m_atlas;
+}
+
+//  writes the data member QRhiTexture * QCRhiColorGlyphCache::m_atlas
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache7m_atlas(
+    QCRhiColorGlyphCache *self,
+    QRhiTexture *value) {
+  self->m_atlas = value;
+}
+
+//  reads the data member QRhiResourceUpdateBatch *
+//      QCRhiColorGlyphCache::m_batch
+extern "C" Q_DECL_EXPORT
+QRhiResourceUpdateBatch *ritual_get_20QCRhiColorGlyphCache7m_batch(
+    QCRhiColorGlyphCache *self) {
+  return self->m_batch;
+}
+
+//  writes the data member QRhiResourceUpdateBatch *
+//      QCRhiColorGlyphCache::m_batch
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache7m_batch(
+    QCRhiColorGlyphCache *self,
+    QRhiResourceUpdateBatch *value) {
+  self->m_batch = value;
+}
+
+//  reads the data member QCAreaAllocator * QCRhiColorGlyphCache::m_allocator
+extern "C" Q_DECL_EXPORT
+QCAreaAllocator *ritual_get_20QCRhiColorGlyphCache11m_allocator(
+    QCRhiColorGlyphCache *self) {
+  return self->m_allocator;
+}
+
+//  writes the data member QCAreaAllocator *
+//      QCRhiColorGlyphCache::m_allocator
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache11m_allocator(
+    QCRhiColorGlyphCache *self,
+    QCAreaAllocator *value) {
+  self->m_allocator = value;
+}
+
+//  reads the data member int QCRhiColorGlyphCache::m_atlasSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCRhiColorGlyphCache11m_atlasSize(
+    QCRhiColorGlyphCache *self) {
+  return self->m_atlasSize;
+}
+
+//  writes the data member int QCRhiColorGlyphCache::m_atlasSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache11m_atlasSize(
+    QCRhiColorGlyphCache *self,
+    int value) {
+  self->m_atlasSize = value;
+}
+
+//  reads the data member int QCRhiColorGlyphCache::m_maxAtlasSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QCRhiColorGlyphCache14m_maxAtlasSize(
+    QCRhiColorGlyphCache *self) {
+  return self->m_maxAtlasSize;
+}
+
+//  writes the data member int QCRhiColorGlyphCache::m_maxAtlasSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache14m_maxAtlasSize(
+    QCRhiColorGlyphCache *self,
+    int value) {
+  self->m_maxAtlasSize = value;
+}
+
+//  reads the data member QImage QCRhiColorGlyphCache::m_atlasImage
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_20QCRhiColorGlyphCache12m_atlasImage(
+    QCRhiColorGlyphCache *self) {
+  return &self->m_atlasImage;
+}
+
+//  writes the data member QImage QCRhiColorGlyphCache::m_atlasImage
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QCRhiColorGlyphCache12m_atlasImage(
+    QCRhiColorGlyphCache *self,
+    const QImage *value) {
+  self->m_atlasImage = *value;
+}

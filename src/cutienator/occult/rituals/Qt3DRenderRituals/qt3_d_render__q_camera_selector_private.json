@@ -14,6 +14,12 @@
     ],
     "ritual_take_Qt3DRender_QCameraSelectorPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender22QCameraSelectorPrivate8m_camera": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender22QCameraSelectorPrivate8m_camera": [
+      "nothing", "address", "address"
     ]
   }
 }

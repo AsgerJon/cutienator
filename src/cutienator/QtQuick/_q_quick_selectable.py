@@ -56,6 +56,13 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
   - Qt's 'void QQuickSelectable::setCallback(std::function<void
     (CallBackFlag)> func)': takes a type Python has no way to hand over yet.
 
+  What has no ritual
+  ------------------
+
+  1 of the 12 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -68,8 +75,8 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQuickSelectable.
   - Each name of Qt's QQuickSelectable that has no cute function yet,
-    'setCallback', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    '__init__', 'setCallback', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickSelectable, each a class in here as in
@@ -304,6 +311,19 @@ class QQuickSelectable(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QQuickSelectable::QQuickSelectable()': the class is abstract, so
+    C++ cannot make one, and the C++ class of ours does not fill in every
+    function it leaves open.
+    """
+    raise NotImplementedError(
+        "'QQuickSelectable.__init__' has no cute function yet. Qt's "
+        "'QQuickSelectable::QQuickSelectable()': the class is abstract, so "
+        "C++ cannot make one, and the C++ class of ours does not fill in "
+        "every function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -31,6 +31,12 @@
     ],
     "ritual_ZN17QtVirtualKeyboard27VirtualKeyboardAttachedType24extraDictionariesChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard27VirtualKeyboardAttachedType18_extraDictionaries": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard27VirtualKeyboardAttachedType18_extraDictionaries": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQmlDelayedCallQueue(QObject):
   Python can call so far, 4 names in all: 'metaObject',
   'addUniquelyAndExecuteLater', 'ticked', 'executeAllExpired_Later'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQmlDelayedCallQueue that Python
+  can read are attributes, 3 in all: 'm_engine', 'm_tickedMethod',
+  'm_callbackOutstanding'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -152,12 +156,59 @@ class QQmlDelayedCallQueue(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelayedCallQueue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_tickedMethod = Field()
+  m_callbackOutstanding = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QQmlDelayedCallQueue::m_engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      QQmlDelayedCallQueue::m_engine
+    address = self.uglySide.call(
+        'ritual_get_20QQmlDelayedCallQueue8m_engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_tickedMethod.GET
+  def _getM_tickedMethod(self) -> QMetaMethod:
+    """
+    Reads Qt's data member 'QMetaMethod QQmlDelayedCallQueue::m_tickedMethod'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlDelayedCallQueue. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QMetaMethod QQmlDelayedCallQueue::m_tickedMethod
+    address = self.uglySide.call(
+        'ritual_get_20QQmlDelayedCallQueue14m_tickedMethod',
+    )
+    from ..QtCore import QMetaMethod
+    return QMetaMethod._cuteInside(address, self)
+
+  @m_callbackOutstanding.GET
+  def _getM_callbackOutstanding(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQmlDelayedCallQueue::m_callbackOutstanding'.
+    """
+    #  reads the data member bool QQmlDelayedCallQueue::m_callbackOutstanding
+    return self.uglySide.call(
+        'ritual_get_20QQmlDelayedCallQueue21m_callbackOutstanding',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -183,6 +234,53 @@ class QQmlDelayedCallQueue(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QQmlDelayedCallQueue::m_engine'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      QQmlDelayedCallQueue::m_engine
+    self.uglySide.call(
+        'ritual_set_20QQmlDelayedCallQueue8m_engine', self._addressOf(value),
+    )
+
+  @m_tickedMethod.SET
+  def _setM_tickedMethod(self, value: QMetaMethod) -> None:
+    """
+    Writes Qt's data member 'QMetaMethod
+    QQmlDelayedCallQueue::m_tickedMethod'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaMethod
+    if not isinstance(value, QMetaMethod):
+      raise TypeException('m_tickedMethod', value, QMetaMethod)
+    #  writes the data member QMetaMethod
+    #      QQmlDelayedCallQueue::m_tickedMethod
+    self.uglySide.call(
+        'ritual_set_20QQmlDelayedCallQueue14m_tickedMethod',
+        self._valueOf(value),
+    )
+
+  @m_callbackOutstanding.SET
+  def _setM_callbackOutstanding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQmlDelayedCallQueue::m_callbackOutstanding'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_callbackOutstanding', value, bool)
+    #  writes the data member bool
+    #      QQmlDelayedCallQueue::m_callbackOutstanding
+    self.uglySide.call(
+        'ritual_set_20QQmlDelayedCallQueue21m_callbackOutstanding', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

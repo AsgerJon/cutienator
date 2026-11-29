@@ -54,3 +54,58 @@ void ritual_own_ZN18qdesigner_internal26ChangeTableContentsCommand4undoEv(
     qdesigner_internal::ChangeTableContentsCommand *self) {
   self->qdesigner_internal::ChangeTableContentsCommand::undo();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member TableWidgetContents
+//      qdesigner_internal::ChangeTableContentsCommand::m_oldContents
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TableWidgetContents *ritual_get_18qdesigner_internal26ChangeTableContentsCommand13m_oldContents(
+    qdesigner_internal::ChangeTableContentsCommand *self) {
+  return &self->m_oldContents;
+}
+
+//  writes the data member TableWidgetContents
+//      qdesigner_internal::ChangeTableContentsCommand::m_oldContents
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal26ChangeTableContentsCommand13m_oldContents(
+    qdesigner_internal::ChangeTableContentsCommand *self,
+    const qdesigner_internal::TableWidgetContents *value) {
+  self->m_oldContents = *value;
+}
+
+//  reads the data member TableWidgetContents
+//      qdesigner_internal::ChangeTableContentsCommand::m_newContents
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::TableWidgetContents *ritual_get_18qdesigner_internal26ChangeTableContentsCommand13m_newContents(
+    qdesigner_internal::ChangeTableContentsCommand *self) {
+  return &self->m_newContents;
+}
+
+//  writes the data member TableWidgetContents
+//      qdesigner_internal::ChangeTableContentsCommand::m_newContents
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal26ChangeTableContentsCommand13m_newContents(
+    qdesigner_internal::ChangeTableContentsCommand *self,
+    const qdesigner_internal::TableWidgetContents *value) {
+  self->m_newContents = *value;
+}
+
+//  reads the data member DesignerIconCache *
+//      qdesigner_internal::ChangeTableContentsCommand::m_iconCache
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::DesignerIconCache *ritual_get_18qdesigner_internal26ChangeTableContentsCommand11m_iconCache(
+    qdesigner_internal::ChangeTableContentsCommand *self) {
+  return self->m_iconCache;
+}
+
+//  writes the data member DesignerIconCache *
+//      qdesigner_internal::ChangeTableContentsCommand::m_iconCache
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal26ChangeTableContentsCommand11m_iconCache(
+    qdesigner_internal::ChangeTableContentsCommand *self,
+    qdesigner_internal::DesignerIconCache *value) {
+  self->m_iconCache = value;
+}

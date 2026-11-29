@@ -23,6 +23,74 @@
     ],
     "ritual_own_ZNK26QSGRhiShaderEffectMaterial4typeEv": [
       "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial6m_node": ["address", "address"],
+    "ritual_set_26QSGRhiShaderEffectMaterial6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial14m_materialType": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial14m_materialType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial22m_materialTypeCacheKey": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial22m_materialTypeCacheKey": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial8m_linker": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial8m_linker": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial18m_textureProviders": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial18m_textureProviders": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial28m_geometryUsesTextureSubRect": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial28m_geometryUsesTextureSubRect": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial10m_cullMode": ["int", "address"],
+    "ritual_set_26QSGRhiShaderEffectMaterial10m_cullMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial23m_hasCustomVertexShader": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial23m_hasCustomVertexShader": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial25m_hasCustomFragmentShader": [
+      "bool", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial25m_hasCustomFragmentShader": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial14m_vertexShader": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial14m_vertexShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial16m_fragmentShader": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial16m_fragmentShader": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QSGRhiShaderEffectMaterial14m_dummyTexture": [
+      "address", "address"
+    ],
+    "ritual_set_26QSGRhiShaderEffectMaterial14m_dummyTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

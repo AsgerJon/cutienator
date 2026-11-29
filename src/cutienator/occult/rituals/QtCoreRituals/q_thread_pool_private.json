@@ -37,6 +37,46 @@
     "ritual_ZN18QThreadPoolPrivate5clearEv": ["nothing", "address"],
     "ritual_ZN18QThreadPoolPrivate19stealAndRunRunnableEP9QRunnable": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_18QThreadPoolPrivate5queue": ["address", "address"],
+    "ritual_set_18QThreadPoolPrivate5queue": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QThreadPoolPrivate10objectName": ["text", "address"],
+    "ritual_set_18QThreadPoolPrivate10objectName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QThreadPoolPrivate13expiryTimeout": [
+      "long long", "address"
+    ],
+    "ritual_set_18QThreadPoolPrivate13expiryTimeout": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QThreadPoolPrivate23requestedMaxThreadCount": [
+      "int", "address"
+    ],
+    "ritual_set_18QThreadPoolPrivate23requestedMaxThreadCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QThreadPoolPrivate15reservedThreads": ["int", "address"],
+    "ritual_set_18QThreadPoolPrivate15reservedThreads": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QThreadPoolPrivate13activeThreads": ["int", "address"],
+    "ritual_set_18QThreadPoolPrivate13activeThreads": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QThreadPoolPrivate9stackSize": ["unsigned int", "address"],
+    "ritual_set_18QThreadPoolPrivate9stackSize": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_18QThreadPoolPrivate14threadPriority": ["int", "address"],
+    "ritual_set_18QThreadPoolPrivate14threadPriority": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QThreadPoolPrivate12serviceLevel": ["int", "address"],
+    "ritual_set_18QThreadPoolPrivate12serviceLevel": [
+      "nothing", "address", "int"
     ]
   }
 }

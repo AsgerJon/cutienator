@@ -43,6 +43,22 @@
     ],
     "ritual_ZN14QQmlTypeModule8findTypeEPK5QListIP15QQmlTypePrivateE13QTypeRevision": [
       "address", "address", "address"
+    ],
+    "ritual_get_14QQmlTypeModule8m_module": ["text", "address"],
+    "ritual_get_14QQmlTypeModule14m_majorVersion": [
+      "unsigned char", "address"
+    ],
+    "ritual_get_14QQmlTypeModule17m_minMinorVersion": ["address", "address"],
+    "ritual_set_14QQmlTypeModule17m_minMinorVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlTypeModule17m_maxMinorVersion": ["address", "address"],
+    "ritual_set_14QQmlTypeModule17m_maxMinorVersion": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QQmlTypeModule11m_lockLevel": ["address", "address"],
+    "ritual_set_14QQmlTypeModule11m_lockLevel": [
+      "nothing", "address", "address"
     ]
   }
 }

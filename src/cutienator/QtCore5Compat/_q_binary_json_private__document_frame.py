@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +46,10 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QBinaryJsonPrivate::DocumentFrame yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QBinaryJsonPrivate::DocumentFrame that Python can read are attributes, 6 in
+  all: 'base', 'key', 'object', 'array', 'index', 'isObject'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +95,17 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBinaryJsonPrivate::DocumentFrame, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  base = Field()
+  key = Field()
+  object = Field()
+  array = Field()
+  index = Field()
+  isObject = Field()
 
   #  Virtual Variables
 
@@ -96,9 +113,178 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @base.GET
+  def _getBase(self) -> Optional[QBinaryJsonPrivate.Base]:
+    """
+    Reads Qt's data member 'const QBinaryJsonPrivate::Base *
+    QBinaryJsonPrivate::DocumentFrame::base'.
+    """
+    #  reads the data member const Base *
+    #      QBinaryJsonPrivate::DocumentFrame::base
+    address = self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate13DocumentFrame4base',
+    )
+    return QBinaryJsonPrivate.Base._cuteAt(address)
+
+  @key.GET
+  def _getKey(self) -> str:
+    """
+    Reads Qt's data member 'QString QBinaryJsonPrivate::DocumentFrame::key'.
+    """
+    #  reads the data member QString QBinaryJsonPrivate::DocumentFrame::key
+    return self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate13DocumentFrame3key',
+    )
+
+  @object.GET
+  def _getObject(self) -> QJsonObject:
+    """
+    Reads Qt's data member 'QJsonObject
+    QBinaryJsonPrivate::DocumentFrame::object' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QBinaryJsonPrivate::DocumentFrame. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QJsonObject
+    #      QBinaryJsonPrivate::DocumentFrame::object
+    address = self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate13DocumentFrame6object',
+    )
+    from ..QtCore import QJsonObject
+    return QJsonObject._cuteInside(address, self)
+
+  @array.GET
+  def _getArray(self) -> QJsonArray:
+    """
+    Reads Qt's data member 'QJsonArray
+    QBinaryJsonPrivate::DocumentFrame::array' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QBinaryJsonPrivate::DocumentFrame. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QJsonArray
+    #      QBinaryJsonPrivate::DocumentFrame::array
+    address = self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate13DocumentFrame5array',
+    )
+    from ..QtCore import QJsonArray
+    return QJsonArray._cuteInside(address, self)
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint QBinaryJsonPrivate::DocumentFrame::index'.
+    """
+    #  reads the data member uint QBinaryJsonPrivate::DocumentFrame::index
+    return self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate13DocumentFrame5index',
+    )
+
+  @isObject.GET
+  def _getIsObject(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QBinaryJsonPrivate::DocumentFrame::isObject'.
+    """
+    #  reads the data member bool QBinaryJsonPrivate::DocumentFrame::isObject
+    return self.uglySide.call(
+        'ritual_get_18QBinaryJsonPrivate13DocumentFrame8isObject',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @base.SET
+  def _setBase(self, value: QBinaryJsonPrivate.Base) -> None:
+    """
+    Writes Qt's data member 'const QBinaryJsonPrivate::Base *
+    QBinaryJsonPrivate::DocumentFrame::base'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QBinaryJsonPrivate.Base, NoneType)):
+      raise TypeException('base', value, QBinaryJsonPrivate.Base, NoneType)
+    #  writes the data member const Base *
+    #      QBinaryJsonPrivate::DocumentFrame::base
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate13DocumentFrame4base',
+        self._addressOf(value),
+    )
+
+  @key.SET
+  def _setKey(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QBinaryJsonPrivate::DocumentFrame::key'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('key', value, str)
+    #  writes the data member QString QBinaryJsonPrivate::DocumentFrame::key
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate13DocumentFrame3key', value,
+    )
+
+  @object.SET
+  def _setObject(self, value: QJsonObject) -> None:
+    """
+    Writes Qt's data member 'QJsonObject
+    QBinaryJsonPrivate::DocumentFrame::object'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QJsonObject
+    if not isinstance(value, QJsonObject):
+      raise TypeException('object', value, QJsonObject)
+    #  writes the data member QJsonObject
+    #      QBinaryJsonPrivate::DocumentFrame::object
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate13DocumentFrame6object',
+        self._valueOf(value),
+    )
+
+  @array.SET
+  def _setArray(self, value: QJsonArray) -> None:
+    """
+    Writes Qt's data member 'QJsonArray
+    QBinaryJsonPrivate::DocumentFrame::array'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QJsonArray
+    if not isinstance(value, QJsonArray):
+      raise TypeException('array', value, QJsonArray)
+    #  writes the data member QJsonArray
+    #      QBinaryJsonPrivate::DocumentFrame::array
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate13DocumentFrame5array',
+        self._valueOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QBinaryJsonPrivate::DocumentFrame::index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member uint QBinaryJsonPrivate::DocumentFrame::index
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate13DocumentFrame5index', value,
+    )
+
+  @isObject.SET
+  def _setIsObject(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QBinaryJsonPrivate::DocumentFrame::isObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isObject', value, bool)
+    #  writes the data member bool
+    #      QBinaryJsonPrivate::DocumentFrame::isObject
+    self.uglySide.call(
+        'ritual_set_18QBinaryJsonPrivate13DocumentFrame8isObject', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -107,6 +293,18 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> DocumentFrame:
+    """
+    Gives a new QBinaryJsonPrivate::DocumentFrame made by Qt's copy
+    constructor: a C++ QBinaryJsonPrivate::DocumentFrame of its own, which
+    Python owns, holding what this one holds.
+    """
+    return DocumentFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> DocumentFrame:
+    """As '__copy__': C++ copies a QBinaryJsonPrivate::DocumentFrame whole."""
+    return DocumentFrame(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +343,31 @@ class DocumentFrame(CuteMixin, metaclass=MetaCute):
     self._noteCreation(DocumentFrame, lambda: Rituals.call(
         'ritual_ZN18QBinaryJsonPrivate13DocumentFrameC1EPKNS_4BaseE7QString',
         self._addressOf(b), k,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DocumentFrame) -> None:
+    """
+    Notes what was given, for Qt's
+    'QBinaryJsonPrivate::DocumentFrame::DocumentFrame(const
+    QBinaryJsonPrivate::DocumentFrame &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qbinaryjsonprivate-documentframe.html
+
+    Parameters
+    ----------
+
+    other : DocumentFrame
+      Passed on as a value: Qt reads the C++
+      QBinaryJsonPrivate::DocumentFrame, which stays Python's own.
+    """
+    #  QBinaryJsonPrivate::DocumentFrame::DocumentFrame(const
+    #      QBinaryJsonPrivate::DocumentFrame &other)
+    self._noteCreation(DocumentFrame, lambda: Rituals.call(
+        'ritual_ZN18QBinaryJsonPrivate13DocumentFrameC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

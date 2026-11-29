@@ -231,3 +231,73 @@ void ritual_own_ZN25QVkShaderResourceBindings15updateResourcesE6QFlagsIN26QRhiSh
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+
+//  reads the data member int QVkShaderResourceBindings::poolIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QVkShaderResourceBindings9poolIndex(
+    QVkShaderResourceBindings *self) {
+  return self->poolIndex;
+}
+
+//  writes the data member int QVkShaderResourceBindings::poolIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings9poolIndex(
+    QVkShaderResourceBindings *self,
+    int value) {
+  self->poolIndex = value;
+}
+
+//  reads the data member VkDescriptorSetLayout
+//      QVkShaderResourceBindings::layout
+extern "C" Q_DECL_EXPORT
+VkDescriptorSetLayout ritual_get_25QVkShaderResourceBindings6layout(
+    QVkShaderResourceBindings *self) {
+  return self->layout;
+}
+
+//  writes the data member VkDescriptorSetLayout
+//      QVkShaderResourceBindings::layout
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings6layout(
+    QVkShaderResourceBindings *self,
+    VkDescriptorSetLayout value) {
+  self->layout = value;
+}
+
+//  reads the data member int QVkShaderResourceBindings::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_25QVkShaderResourceBindings19lastActiveFrameSlot(
+    QVkShaderResourceBindings *self) {
+  return self->lastActiveFrameSlot;
+}
+
+//  writes the data member int QVkShaderResourceBindings::lastActiveFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings19lastActiveFrameSlot(
+    QVkShaderResourceBindings *self,
+    int value) {
+  self->lastActiveFrameSlot = value;
+}
+
+//  reads the data member uint QVkShaderResourceBindings::generation
+extern "C" Q_DECL_EXPORT
+uint ritual_get_25QVkShaderResourceBindings10generation(
+    QVkShaderResourceBindings *self) {
+  return self->generation;
+}
+
+//  writes the data member uint QVkShaderResourceBindings::generation
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QVkShaderResourceBindings10generation(
+    QVkShaderResourceBindings *self,
+    uint value) {
+  self->generation = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

@@ -258,3 +258,281 @@ QByteArray *ritual_ZN26QHttpNetworkRequestPrivate6headerERK19QHttpNetworkRequest
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtCore/qstring.h>
+
+//  reads the data member QHttpNetworkRequest::Operation
+//      QHttpNetworkRequestPrivate::operation
+extern "C" Q_DECL_EXPORT
+QHttpNetworkRequest::Operation ritual_get_26QHttpNetworkRequestPrivate9operation(
+    QHttpNetworkRequestPrivate *self) {
+  return self->operation;
+}
+
+//  writes the data member QHttpNetworkRequest::Operation
+//      QHttpNetworkRequestPrivate::operation
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate9operation(
+    QHttpNetworkRequestPrivate *self,
+    QHttpNetworkRequest::Operation value) {
+  self->operation = value;
+}
+
+//  reads the data member QByteArray QHttpNetworkRequestPrivate::customVerb
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_26QHttpNetworkRequestPrivate10customVerb(
+    QHttpNetworkRequestPrivate *self) {
+  return &self->customVerb;
+}
+
+//  writes the data member QByteArray QHttpNetworkRequestPrivate::customVerb
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate10customVerb(
+    QHttpNetworkRequestPrivate *self,
+    const QByteArray *value) {
+  self->customVerb = *value;
+}
+
+//  reads the data member QString
+//      QHttpNetworkRequestPrivate::fullLocalServerName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QHttpNetworkRequestPrivate19fullLocalServerName(
+    QHttpNetworkRequestPrivate *self) {
+  return new QString(self->fullLocalServerName);
+}
+
+//  writes the data member QString
+//      QHttpNetworkRequestPrivate::fullLocalServerName
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate19fullLocalServerName(
+    QHttpNetworkRequestPrivate *self,
+    const QString *value) {
+  self->fullLocalServerName = *value;
+}
+
+//  reads the data member QHttpNetworkRequest::Priority
+//      QHttpNetworkRequestPrivate::priority
+extern "C" Q_DECL_EXPORT
+QHttpNetworkRequest::Priority ritual_get_26QHttpNetworkRequestPrivate8priority(
+    QHttpNetworkRequestPrivate *self) {
+  return self->priority;
+}
+
+//  writes the data member QHttpNetworkRequest::Priority
+//      QHttpNetworkRequestPrivate::priority
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate8priority(
+    QHttpNetworkRequestPrivate *self,
+    QHttpNetworkRequest::Priority value) {
+  self->priority = value;
+}
+
+//  reads the data member QNonContiguousByteDevice *
+//      QHttpNetworkRequestPrivate::uploadByteDevice
+extern "C" Q_DECL_EXPORT
+QNonContiguousByteDevice *ritual_get_26QHttpNetworkRequestPrivate16uploadByteDevice(
+    QHttpNetworkRequestPrivate *self) {
+  return self->uploadByteDevice;
+}
+
+//  writes the data member QNonContiguousByteDevice *
+//      QHttpNetworkRequestPrivate::uploadByteDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate16uploadByteDevice(
+    QHttpNetworkRequestPrivate *self,
+    QNonContiguousByteDevice *value) {
+  self->uploadByteDevice = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::autoDecompress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate14autoDecompress(
+    QHttpNetworkRequestPrivate *self) {
+  return self->autoDecompress;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::autoDecompress
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate14autoDecompress(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->autoDecompress = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::pipeliningAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate17pipeliningAllowed(
+    QHttpNetworkRequestPrivate *self) {
+  return self->pipeliningAllowed;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::pipeliningAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate17pipeliningAllowed(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->pipeliningAllowed = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::http2Allowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate12http2Allowed(
+    QHttpNetworkRequestPrivate *self) {
+  return self->http2Allowed;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::http2Allowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate12http2Allowed(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->http2Allowed = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::http2Direct
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate11http2Direct(
+    QHttpNetworkRequestPrivate *self) {
+  return self->http2Direct;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::http2Direct
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate11http2Direct(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->http2Direct = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::h2cAllowed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate10h2cAllowed(
+    QHttpNetworkRequestPrivate *self) {
+  return self->h2cAllowed;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::h2cAllowed
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate10h2cAllowed(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->h2cAllowed = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::withCredentials
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate15withCredentials(
+    QHttpNetworkRequestPrivate *self) {
+  return self->withCredentials;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::withCredentials
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate15withCredentials(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->withCredentials = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::ssl
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate3ssl(
+    QHttpNetworkRequestPrivate *self) {
+  return self->ssl;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::ssl
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate3ssl(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->ssl = value;
+}
+
+//  reads the data member bool QHttpNetworkRequestPrivate::preConnect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate10preConnect(
+    QHttpNetworkRequestPrivate *self) {
+  return self->preConnect;
+}
+
+//  writes the data member bool QHttpNetworkRequestPrivate::preConnect
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate10preConnect(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->preConnect = value;
+}
+
+//  reads the data member bool
+//      QHttpNetworkRequestPrivate::needResendWithCredentials
+extern "C" Q_DECL_EXPORT
+bool ritual_get_26QHttpNetworkRequestPrivate25needResendWithCredentials(
+    QHttpNetworkRequestPrivate *self) {
+  return self->needResendWithCredentials;
+}
+
+//  writes the data member bool
+//      QHttpNetworkRequestPrivate::needResendWithCredentials
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate25needResendWithCredentials(
+    QHttpNetworkRequestPrivate *self,
+    bool value) {
+  self->needResendWithCredentials = value;
+}
+
+//  reads the data member int QHttpNetworkRequestPrivate::redirectCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_26QHttpNetworkRequestPrivate13redirectCount(
+    QHttpNetworkRequestPrivate *self) {
+  return self->redirectCount;
+}
+
+//  writes the data member int QHttpNetworkRequestPrivate::redirectCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate13redirectCount(
+    QHttpNetworkRequestPrivate *self,
+    int value) {
+  self->redirectCount = value;
+}
+
+//  reads the data member QNetworkRequest::RedirectPolicy
+//      QHttpNetworkRequestPrivate::redirectPolicy
+extern "C" Q_DECL_EXPORT
+QNetworkRequest::RedirectPolicy ritual_get_26QHttpNetworkRequestPrivate14redirectPolicy(
+    QHttpNetworkRequestPrivate *self) {
+  return self->redirectPolicy;
+}
+
+//  writes the data member QNetworkRequest::RedirectPolicy
+//      QHttpNetworkRequestPrivate::redirectPolicy
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate14redirectPolicy(
+    QHttpNetworkRequestPrivate *self,
+    QNetworkRequest::RedirectPolicy value) {
+  self->redirectPolicy = value;
+}
+
+//  reads the data member QString QHttpNetworkRequestPrivate::peerVerifyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_26QHttpNetworkRequestPrivate14peerVerifyName(
+    QHttpNetworkRequestPrivate *self) {
+  return new QString(self->peerVerifyName);
+}
+
+//  writes the data member QString QHttpNetworkRequestPrivate::peerVerifyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QHttpNetworkRequestPrivate14peerVerifyName(
+    QHttpNetworkRequestPrivate *self,
+    const QString *value) {
+  self->peerVerifyName = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

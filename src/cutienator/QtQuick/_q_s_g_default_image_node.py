@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QSGDefaultImageNode(QSGImageNode):
   'filtering', 'setMipmapFiltering', 'mipmapFiltering', 'setAnisotropyLevel',
   'anisotropyLevel', 'setTextureCoordinatesTransform',
   'textureCoordinatesTransform', 'setOwnsTexture', 'ownsTexture'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSGDefaultImageNode that Python can read are attributes, 6 in all:
+  'm_rect', 'm_sourceRect', 'm_textureSize', 'm_texCoordMode',
+  'm_isAtlasTexture', 'm_ownsTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,12 +100,100 @@ class QSGDefaultImageNode(QSGImageNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGDefaultImageNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_rect = Field()
+  m_sourceRect = Field()
+  m_textureSize = Field()
+  m_texCoordMode = Field()
+  m_isAtlasTexture = Field()
+  m_ownsTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.GET
+  def _getM_rect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGDefaultImageNode::m_rect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSGDefaultImageNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF QSGDefaultImageNode::m_rect
+    address = self.uglySide.call('ritual_get_19QSGDefaultImageNode6m_rect')
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_sourceRect.GET
+  def _getM_sourceRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QSGDefaultImageNode::m_sourceRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultImageNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QSGDefaultImageNode::m_sourceRect
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultImageNode12m_sourceRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_textureSize.GET
+  def _getM_textureSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSGDefaultImageNode::m_textureSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSGDefaultImageNode. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QSGDefaultImageNode::m_textureSize
+    address = self.uglySide.call(
+        'ritual_get_19QSGDefaultImageNode13m_textureSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_texCoordMode.GET
+  def _getM_texCoordMode(
+      self,
+  ) -> QSGImageNode.TextureCoordinatesTransformMode:
+    """
+    Reads Qt's data member 'QSGImageNode::TextureCoordinatesTransformMode
+    QSGDefaultImageNode::m_texCoordMode'.
+    """
+    #  reads the data member TextureCoordinatesTransformMode
+    #      QSGDefaultImageNode::m_texCoordMode
+    return QSGImageNode.TextureCoordinatesTransformMode(self.uglySide.call(
+        'ritual_get_19QSGDefaultImageNode14m_texCoordMode',
+    ))
+
+  @m_isAtlasTexture.GET
+  def _getM_isAtlasTexture(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGDefaultImageNode::m_isAtlasTexture'.
+    """
+    #  reads the data member uint QSGDefaultImageNode::m_isAtlasTexture
+    return self.uglySide.call(
+        'ritual_get_19QSGDefaultImageNode16m_isAtlasTexture',
+    )
+
+  @m_ownsTexture.GET
+  def _getM_ownsTexture(self) -> int:
+    """
+    Reads Qt's data member 'uint QSGDefaultImageNode::m_ownsTexture'.
+    """
+    #  reads the data member uint QSGDefaultImageNode::m_ownsTexture
+    return self.uglySide.call(
+        'ritual_get_19QSGDefaultImageNode13m_ownsTexture',
+    )
 
   def rect(self) -> QRectF:
     """
@@ -272,6 +365,95 @@ class QSGDefaultImageNode(QSGImageNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_rect.SET
+  def _setM_rect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGDefaultImageNode::m_rect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_rect', value, QRectF)
+    #  writes the data member QRectF QSGDefaultImageNode::m_rect
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultImageNode6m_rect', self._valueOf(value),
+    )
+
+  @m_sourceRect.SET
+  def _setM_sourceRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QSGDefaultImageNode::m_sourceRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_sourceRect', value, QRectF)
+    #  writes the data member QRectF QSGDefaultImageNode::m_sourceRect
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultImageNode12m_sourceRect',
+        self._valueOf(value),
+    )
+
+  @m_textureSize.SET
+  def _setM_textureSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSGDefaultImageNode::m_textureSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_textureSize', value, QSize)
+    #  writes the data member QSize QSGDefaultImageNode::m_textureSize
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultImageNode13m_textureSize',
+        self._valueOf(value),
+    )
+
+  @m_texCoordMode.SET
+  def _setM_texCoordMode(
+      self,
+      value: QSGImageNode.TextureCoordinatesTransformMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSGImageNode::TextureCoordinatesTransformMode
+    QSGDefaultImageNode::m_texCoordMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSGImageNode.TextureCoordinatesTransformMode):
+      raise TypeException(
+          'm_texCoordMode', value, QSGImageNode.TextureCoordinatesTransformMode)
+    #  writes the data member TextureCoordinatesTransformMode
+    #      QSGDefaultImageNode::m_texCoordMode
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultImageNode14m_texCoordMode', value.value,
+    )
+
+  @m_isAtlasTexture.SET
+  def _setM_isAtlasTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGDefaultImageNode::m_isAtlasTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_isAtlasTexture', value, int)
+    #  writes the data member uint QSGDefaultImageNode::m_isAtlasTexture
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultImageNode16m_isAtlasTexture', value,
+    )
+
+  @m_ownsTexture.SET
+  def _setM_ownsTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QSGDefaultImageNode::m_ownsTexture'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_ownsTexture', value, int)
+    #  writes the data member uint QSGDefaultImageNode::m_ownsTexture
+    self.uglySide.call(
+        'ritual_set_19QSGDefaultImageNode13m_ownsTexture', value,
+    )
 
   @overload(QRectF)
   def setRect(self, rect: QRectF) -> None:

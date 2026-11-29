@@ -73,6 +73,8 @@ class QQuickTimeLine(QObject, QAbstractAnimationJob):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickTimeLine::~QQuickTimeLine()': the destructor: Python never
     removes a C++ QQuickTimeLine.
+  - Qt's 'reads the data member QQuickTimeLinePrivate * QQuickTimeLine::d':
+    gives 'QQuickTimeLinePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

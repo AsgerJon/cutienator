@@ -22,6 +22,9 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManager11releaseNodeEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

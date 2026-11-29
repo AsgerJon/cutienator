@@ -506,6 +506,18 @@ class QNetworkCookie(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QNetworkCookie:
+    """
+    Gives a new QNetworkCookie made by Qt's copy constructor: a C++
+    QNetworkCookie of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QNetworkCookie(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkCookie:
+    """As '__copy__': C++ copies a QNetworkCookie whole."""
+    return QNetworkCookie(self)
+
   @overload(THIS)
   def __eq__(self, other: QNetworkCookie) -> bool:
     """

@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum
 from ..occult import Rituals
@@ -39,7 +41,9 @@ class QFutureCallOutEvent(QEvent):
 
   Every function of Qt's QFutureCallOutEvent that has a ritual and that
   Python can call so far, 1 name in all: 'clone'. It can be made from Python,
-  in 5 ways; see '__init__'.
+  in 5 ways; see '__init__'. The data members of Qt's QFutureCallOutEvent
+  that Python can read are attributes, 4 in all: 'callOutType', 'index1',
+  'index2', 'text'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +113,56 @@ class QFutureCallOutEvent(QEvent):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QFutureCallOutEvent, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  callOutType = Field()
+  index1 = Field()
+  index2 = Field()
+  text = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @callOutType.GET
+  def _getCallOutType(self) -> CallOutType:
+    """
+    Reads Qt's data member 'QFutureCallOutEvent::CallOutType
+    QFutureCallOutEvent::callOutType'.
+    """
+    #  reads the data member CallOutType QFutureCallOutEvent::callOutType
+    return QFutureCallOutEvent.CallOutType(self.uglySide.call(
+        'ritual_get_19QFutureCallOutEvent11callOutType',
+    ))
+
+  @index1.GET
+  def _getIndex1(self) -> int:
+    """
+    Reads Qt's data member 'int QFutureCallOutEvent::index1'.
+    """
+    #  reads the data member int QFutureCallOutEvent::index1
+    return self.uglySide.call('ritual_get_19QFutureCallOutEvent6index1')
+
+  @index2.GET
+  def _getIndex2(self) -> int:
+    """
+    Reads Qt's data member 'int QFutureCallOutEvent::index2'.
+    """
+    #  reads the data member int QFutureCallOutEvent::index2
+    return self.uglySide.call('ritual_get_19QFutureCallOutEvent6index2')
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QFutureCallOutEvent::text'.
+    """
+    #  reads the data member QString QFutureCallOutEvent::text
+    return self.uglySide.call('ritual_get_19QFutureCallOutEvent4text')
 
   def clone(self) -> Optional[QFutureCallOutEvent]:
     """
@@ -139,6 +187,54 @@ class QFutureCallOutEvent(QEvent):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @callOutType.SET
+  def _setCallOutType(self, value: CallOutType) -> None:
+    """
+    Writes Qt's data member 'QFutureCallOutEvent::CallOutType
+    QFutureCallOutEvent::callOutType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QFutureCallOutEvent.CallOutType):
+      raise TypeException(
+          'callOutType', value, QFutureCallOutEvent.CallOutType)
+    #  writes the data member CallOutType QFutureCallOutEvent::callOutType
+    self.uglySide.call(
+        'ritual_set_19QFutureCallOutEvent11callOutType', value.value,
+    )
+
+  @index1.SET
+  def _setIndex1(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFutureCallOutEvent::index1'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index1', value, int)
+    #  writes the data member int QFutureCallOutEvent::index1
+    self.uglySide.call('ritual_set_19QFutureCallOutEvent6index1', value)
+
+  @index2.SET
+  def _setIndex2(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QFutureCallOutEvent::index2'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index2', value, int)
+    #  writes the data member int QFutureCallOutEvent::index2
+    self.uglySide.call('ritual_set_19QFutureCallOutEvent6index2', value)
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QFutureCallOutEvent::text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QFutureCallOutEvent::text
+    self.uglySide.call('ritual_set_19QFutureCallOutEvent4text', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

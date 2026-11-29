@@ -10,6 +10,18 @@
       "address", "address", "address"
     ],
     "ritual_ZN20QStyleOptionHeaderV2C1Ei": ["address", "int"],
-    "ritual_ZN20QStyleOptionHeaderV2D1Ev": ["nothing", "address"]
+    "ritual_ZN20QStyleOptionHeaderV2D1Ev": ["nothing", "address"],
+    "ritual_get_20QStyleOptionHeaderV213textElideMode": ["int", "address"],
+    "ritual_set_20QStyleOptionHeaderV213textElideMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QStyleOptionHeaderV219isSectionDragTarget": [
+      "bool", "address"
+    ],
+    "ritual_set_20QStyleOptionHeaderV219isSectionDragTarget": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_20QStyleOptionHeaderV26unused": ["int", "address"],
+    "ritual_set_20QStyleOptionHeaderV26unused": ["nothing", "address", "int"]
   }
 }

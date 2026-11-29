@@ -313,6 +313,38 @@
     ],
     "ritual_drop_QQmlJSTypeResolver__QQmlJSScope_ConstPtr": [
       "nothing", "address"
+    ],
+    "ritual_get_18QQmlJSTypeResolver23m_jsGlobalObjectContent": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlJSTypeResolver23m_jsGlobalObjectContent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSTypeResolver13m_objectsById": ["address", "address"],
+    "ritual_set_18QQmlJSTypeResolver13m_objectsById": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSTypeResolver9m_imports": ["address", "address"],
+    "ritual_set_18QQmlJSTypeResolver9m_imports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSTypeResolver22m_seenModuleQualifiers": [
+      "address", "address"
+    ],
+    "ritual_set_18QQmlJSTypeResolver22m_seenModuleQualifiers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlJSTypeResolver12m_parentMode": ["int", "address"],
+    "ritual_set_18QQmlJSTypeResolver12m_parentMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlJSTypeResolver11m_cloneMode": ["int", "address"],
+    "ritual_set_18QQmlJSTypeResolver11m_cloneMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQmlJSTypeResolver8m_logger": ["address", "address"],
+    "ritual_set_18QQmlJSTypeResolver8m_logger": [
+      "nothing", "address", "address"
     ]
   }
 }

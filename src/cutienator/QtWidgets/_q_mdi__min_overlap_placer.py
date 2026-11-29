@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -50,9 +51,8 @@ class MinOverlapPlacer(QMdi.Placer):
 
   Every function of Qt's QMdi::MinOverlapPlacer that has a ritual and that
   Python can call so far, 5 names in all: 'place', 'accumulatedOverlap',
-  'findMinOverlapRect', 'getCandidatePlacements', 'findMaxOverlappers'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'findMinOverlapRect', 'getCandidatePlacements', 'findMaxOverlappers'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -317,9 +317,59 @@ class MinOverlapPlacer(QMdi.Placer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MinOverlapPlacer:
+    """
+    Gives a new QMdi::MinOverlapPlacer made by Qt's copy constructor: a C++
+    QMdi::MinOverlapPlacer of its own, which Python owns, holding what this
+    one holds.
+    """
+    return MinOverlapPlacer(self)
+
+  def __deepcopy__(self, memo: dict) -> MinOverlapPlacer:
+    """As '__copy__': C++ copies a QMdi::MinOverlapPlacer whole."""
+    return MinOverlapPlacer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMdi::MinOverlapPlacer::MinOverlapPlacer()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdi-minoverlapplacer.html#MinOverlapPlacer
+    """
+    #  QMdi::MinOverlapPlacer::MinOverlapPlacer()
+    self._noteCreation(MinOverlapPlacer, lambda: Rituals.call(
+        'ritual_ZN4QMdi16MinOverlapPlacerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MinOverlapPlacer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMdi::MinOverlapPlacer::MinOverlapPlacer(const QMdi::MinOverlapPlacer
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmdi-minoverlapplacer.html#MinOverlapPlacer
+
+    Parameters
+    ----------
+
+    other : MinOverlapPlacer
+      Passed on as a value: Qt reads the C++ QMdi::MinOverlapPlacer, which
+      stays Python's own.
+    """
+    #  QMdi::MinOverlapPlacer::MinOverlapPlacer(const QMdi::MinOverlapPlacer
+    #      &other)
+    self._noteCreation(MinOverlapPlacer, lambda: Rituals.call(
+        'ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

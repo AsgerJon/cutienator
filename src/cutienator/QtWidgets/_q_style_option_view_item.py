@@ -11,11 +11,21 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteFlags, CuteNum
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QStyleOption
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QStyleOptionViewItem(QStyleOption):
@@ -34,7 +44,12 @@ class QStyleOptionViewItem(QStyleOption):
   -----------
 
   No function of Qt's QStyleOptionViewItem yet. It can be made from Python,
-  in 3 ways; see '__init__'.
+  in 3 ways; see '__init__'. The data members of Qt's QStyleOptionViewItem
+  that Python can read are attributes, 16 in all: 'displayAlignment',
+  'decorationAlignment', 'textElideMode', 'decorationPosition',
+  'decorationSize', 'font', 'showDecorationSelected', 'features', 'locale',
+  'widget', 'index', 'checkState', 'icon', 'text', 'viewItemPosition',
+  'backgroundBrush'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -148,6 +163,27 @@ class QStyleOptionViewItem(QStyleOption):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStyleOptionViewItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  displayAlignment = Field()
+  decorationAlignment = Field()
+  textElideMode = Field()
+  decorationPosition = Field()
+  decorationSize = Field()
+  font = Field()
+  showDecorationSelected = Field()
+  features = Field()
+  locale = Field()
+  widget = Field()
+  index = Field()
+  checkState = Field()
+  icon = Field()
+  text = Field()
+  viewItemPosition = Field()
+  backgroundBrush = Field()
 
   #  Virtual Variables
 
@@ -155,9 +191,435 @@ class QStyleOptionViewItem(QStyleOption):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @displayAlignment.GET
+  def _getDisplayAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QStyleOptionViewItem::displayAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QStyleOptionViewItem::displayAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem16displayAlignment',
+    ))
+
+  @decorationAlignment.GET
+  def _getDecorationAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment
+    QStyleOptionViewItem::decorationAlignment'.
+    """
+    #  reads the data member Qt::Alignment
+    #      QStyleOptionViewItem::decorationAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem19decorationAlignment',
+    ))
+
+  @textElideMode.GET
+  def _getTextElideMode(self) -> Qt.TextElideMode:
+    """
+    Reads Qt's data member 'Qt::TextElideMode
+    QStyleOptionViewItem::textElideMode'.
+    """
+    #  reads the data member Qt::TextElideMode
+    #      QStyleOptionViewItem::textElideMode
+    return Qt.TextElideMode(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem13textElideMode',
+    ))
+
+  @decorationPosition.GET
+  def _getDecorationPosition(self) -> Position:
+    """
+    Reads Qt's data member 'QStyleOptionViewItem::Position
+    QStyleOptionViewItem::decorationPosition'.
+    """
+    #  reads the data member Position
+    #      QStyleOptionViewItem::decorationPosition
+    return QStyleOptionViewItem.Position(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem18decorationPosition',
+    ))
+
+  @decorationSize.GET
+  def _getDecorationSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QStyleOptionViewItem::decorationSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionViewItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QStyleOptionViewItem::decorationSize
+    address = self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem14decorationSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QStyleOptionViewItem::font' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionViewItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QFont QStyleOptionViewItem::font
+    address = self.uglySide.call('ritual_get_20QStyleOptionViewItem4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @showDecorationSelected.GET
+  def _getShowDecorationSelected(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QStyleOptionViewItem::showDecorationSelected'.
+    """
+    #  reads the data member bool
+    #      QStyleOptionViewItem::showDecorationSelected
+    return self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem22showDecorationSelected',
+    )
+
+  @features.GET
+  def _getFeatures(self) -> ViewItemFeatures:
+    """
+    Reads Qt's data member 'QStyleOptionViewItem::ViewItemFeatures
+    QStyleOptionViewItem::features'.
+    """
+    #  reads the data member ViewItemFeatures QStyleOptionViewItem::features
+    return QStyleOptionViewItem.ViewItemFeatures(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem8features',
+    ))
+
+  @locale.GET
+  def _getLocale(self) -> QLocale:
+    """
+    Reads Qt's data member 'QLocale QStyleOptionViewItem::locale' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionViewItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLocale QStyleOptionViewItem::locale
+    address = self.uglySide.call('ritual_get_20QStyleOptionViewItem6locale')
+    from ..QtCore import QLocale
+    return QLocale._cuteInside(address, self)
+
+  @widget.GET
+  def _getWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'const QWidget * QStyleOptionViewItem::widget'.
+    """
+    #  reads the data member const QWidget * QStyleOptionViewItem::widget
+    address = self.uglySide.call('ritual_get_20QStyleOptionViewItem6widget')
+    from . import QWidget
+    return QWidget._cuteAt(address)
+
+  @index.GET
+  def _getIndex(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QStyleOptionViewItem::index' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionViewItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QModelIndex QStyleOptionViewItem::index
+    address = self.uglySide.call('ritual_get_20QStyleOptionViewItem5index')
+    from ..QtCore import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @checkState.GET
+  def _getCheckState(self) -> Qt.CheckState:
+    """
+    Reads Qt's data member 'Qt::CheckState QStyleOptionViewItem::checkState'.
+    """
+    #  reads the data member Qt::CheckState QStyleOptionViewItem::checkState
+    return Qt.CheckState(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem10checkState',
+    ))
+
+  @icon.GET
+  def _getIcon(self) -> QIcon:
+    """
+    Reads Qt's data member 'QIcon QStyleOptionViewItem::icon' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QStyleOptionViewItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QIcon QStyleOptionViewItem::icon
+    address = self.uglySide.call('ritual_get_20QStyleOptionViewItem4icon')
+    from ..QtGui import QIcon
+    return QIcon._cuteInside(address, self)
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStyleOptionViewItem::text'.
+    """
+    #  reads the data member QString QStyleOptionViewItem::text
+    return self.uglySide.call('ritual_get_20QStyleOptionViewItem4text')
+
+  @viewItemPosition.GET
+  def _getViewItemPosition(self) -> ViewItemPosition:
+    """
+    Reads Qt's data member 'QStyleOptionViewItem::ViewItemPosition
+    QStyleOptionViewItem::viewItemPosition'.
+    """
+    #  reads the data member ViewItemPosition
+    #      QStyleOptionViewItem::viewItemPosition
+    return QStyleOptionViewItem.ViewItemPosition(self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem16viewItemPosition',
+    ))
+
+  @backgroundBrush.GET
+  def _getBackgroundBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QStyleOptionViewItem::backgroundBrush' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStyleOptionViewItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QStyleOptionViewItem::backgroundBrush
+    address = self.uglySide.call(
+        'ritual_get_20QStyleOptionViewItem15backgroundBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @displayAlignment.SET
+  def _setDisplayAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QStyleOptionViewItem::displayAlignment'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('displayAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QStyleOptionViewItem::displayAlignment
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem16displayAlignment', value.value,
+    )
+
+  @decorationAlignment.SET
+  def _setDecorationAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QStyleOptionViewItem::decorationAlignment'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('decorationAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment
+    #      QStyleOptionViewItem::decorationAlignment
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem19decorationAlignment',
+        value.value,
+    )
+
+  @textElideMode.SET
+  def _setTextElideMode(self, value: Qt.TextElideMode) -> None:
+    """
+    Writes Qt's data member 'Qt::TextElideMode
+    QStyleOptionViewItem::textElideMode'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.TextElideMode):
+      raise TypeException('textElideMode', value, Qt.TextElideMode)
+    #  writes the data member Qt::TextElideMode
+    #      QStyleOptionViewItem::textElideMode
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem13textElideMode', value.value,
+    )
+
+  @decorationPosition.SET
+  def _setDecorationPosition(self, value: Position) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionViewItem::Position
+    QStyleOptionViewItem::decorationPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionViewItem.Position):
+      raise TypeException(
+          'decorationPosition', value, QStyleOptionViewItem.Position)
+    #  writes the data member Position
+    #      QStyleOptionViewItem::decorationPosition
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem18decorationPosition', value.value,
+    )
+
+  @decorationSize.SET
+  def _setDecorationSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QStyleOptionViewItem::decorationSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('decorationSize', value, QSize)
+    #  writes the data member QSize QStyleOptionViewItem::decorationSize
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem14decorationSize',
+        self._valueOf(value),
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QStyleOptionViewItem::font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QStyleOptionViewItem::font
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem4font', self._valueOf(value),
+    )
+
+  @showDecorationSelected.SET
+  def _setShowDecorationSelected(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QStyleOptionViewItem::showDecorationSelected'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showDecorationSelected', value, bool)
+    #  writes the data member bool
+    #      QStyleOptionViewItem::showDecorationSelected
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem22showDecorationSelected', value,
+    )
+
+  @features.SET
+  def _setFeatures(self, value: ViewItemFeatures) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionViewItem::ViewItemFeatures
+    QStyleOptionViewItem::features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionViewItem.ViewItemFeatures):
+      raise TypeException(
+          'features', value, QStyleOptionViewItem.ViewItemFeatures)
+    #  writes the data member ViewItemFeatures QStyleOptionViewItem::features
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem8features', value.value,
+    )
+
+  @locale.SET
+  def _setLocale(self, value: QLocale) -> None:
+    """
+    Writes Qt's data member 'QLocale QStyleOptionViewItem::locale'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QLocale
+    if not isinstance(value, QLocale):
+      raise TypeException('locale', value, QLocale)
+    #  writes the data member QLocale QStyleOptionViewItem::locale
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem6locale', self._valueOf(value),
+    )
+
+  @widget.SET
+  def _setWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'const QWidget * QStyleOptionViewItem::widget'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('widget', value, QWidget, NoneType)
+    #  writes the data member const QWidget * QStyleOptionViewItem::widget
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem6widget', self._addressOf(value),
+    )
+
+  @index.SET
+  def _setIndex(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QStyleOptionViewItem::index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('index', value, QModelIndex)
+    #  writes the data member QModelIndex QStyleOptionViewItem::index
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem5index', self._valueOf(value),
+    )
+
+  @checkState.SET
+  def _setCheckState(self, value: Qt.CheckState) -> None:
+    """
+    Writes Qt's data member 'Qt::CheckState
+    QStyleOptionViewItem::checkState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.CheckState):
+      raise TypeException('checkState', value, Qt.CheckState)
+    #  writes the data member Qt::CheckState QStyleOptionViewItem::checkState
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem10checkState', value.value,
+    )
+
+  @icon.SET
+  def _setIcon(self, value: QIcon) -> None:
+    """
+    Writes Qt's data member 'QIcon QStyleOptionViewItem::icon'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QIcon
+    if not isinstance(value, QIcon):
+      raise TypeException('icon', value, QIcon)
+    #  writes the data member QIcon QStyleOptionViewItem::icon
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem4icon', self._valueOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStyleOptionViewItem::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStyleOptionViewItem::text
+    self.uglySide.call('ritual_set_20QStyleOptionViewItem4text', value)
+
+  @viewItemPosition.SET
+  def _setViewItemPosition(self, value: ViewItemPosition) -> None:
+    """
+    Writes Qt's data member 'QStyleOptionViewItem::ViewItemPosition
+    QStyleOptionViewItem::viewItemPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QStyleOptionViewItem.ViewItemPosition):
+      raise TypeException(
+          'viewItemPosition', value, QStyleOptionViewItem.ViewItemPosition)
+    #  writes the data member ViewItemPosition
+    #      QStyleOptionViewItem::viewItemPosition
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem16viewItemPosition', value.value,
+    )
+
+  @backgroundBrush.SET
+  def _setBackgroundBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QStyleOptionViewItem::backgroundBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('backgroundBrush', value, QBrush)
+    #  writes the data member QBrush QStyleOptionViewItem::backgroundBrush
+    self.uglySide.call(
+        'ritual_set_20QStyleOptionViewItem15backgroundBrush',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -166,6 +628,18 @@ class QStyleOptionViewItem(QStyleOption):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStyleOptionViewItem:
+    """
+    Gives a new QStyleOptionViewItem made by Qt's copy constructor: a C++
+    QStyleOptionViewItem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStyleOptionViewItem(self)
+
+  def __deepcopy__(self, memo: dict) -> QStyleOptionViewItem:
+    """As '__copy__': C++ copies a QStyleOptionViewItem whole."""
+    return QStyleOptionViewItem(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

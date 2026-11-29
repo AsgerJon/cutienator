@@ -21,6 +21,57 @@
     ],
     "ritual_own_ZNK30QQuickAnimationPropertyUpdater12debugUpdaterE6QDebugi": [
       "nothing", "address", "address", "int"
+    ],
+    "ritual_ZN30QQuickAnimationPropertyUpdaterC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater7actions": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater7actions": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater16interpolatorType": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater16interpolatorType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater12interpolator": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater12interpolator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater20extendedInterpolator": [
+      "address", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater20extendedInterpolator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater20prevInterpolatorType": [
+      "int", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater20prevInterpolatorType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater7reverse": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater7reverse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater13fromIsSourced": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater13fromIsSourced": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QQuickAnimationPropertyUpdater13fromIsDefined": [
+      "bool", "address"
+    ],
+    "ritual_set_30QQuickAnimationPropertyUpdater13fromIsDefined": [
+      "nothing", "address", "bool"
     ]
   }
 }

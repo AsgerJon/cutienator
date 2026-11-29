@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -46,7 +49,9 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QNetworkDatagramPrivate yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QNetworkDatagramPrivate that Python can read are attributes, 2 in all:
+  'data', 'header'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,6 +102,13 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkDatagramPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  data = Field()
+  header = Field()
 
   #  Virtual Variables
 
@@ -104,9 +116,66 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QNetworkDatagramPrivate::data' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QNetworkDatagramPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QByteArray QNetworkDatagramPrivate::data
+    address = self.uglySide.call('ritual_get_23QNetworkDatagramPrivate4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @header.GET
+  def _getHeader(self) -> QIpPacketHeader:
+    """
+    Reads Qt's data member 'QIpPacketHeader QNetworkDatagramPrivate::header'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QNetworkDatagramPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QIpPacketHeader QNetworkDatagramPrivate::header
+    address = self.uglySide.call(
+        'ritual_get_23QNetworkDatagramPrivate6header',
+    )
+    from . import QIpPacketHeader
+    return QIpPacketHeader._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QNetworkDatagramPrivate::data'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QNetworkDatagramPrivate::data
+    self.uglySide.call(
+        'ritual_set_23QNetworkDatagramPrivate4data', self._valueOf(value),
+    )
+
+  @header.SET
+  def _setHeader(self, value: QIpPacketHeader) -> None:
+    """
+    Writes Qt's data member 'QIpPacketHeader
+    QNetworkDatagramPrivate::header'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QIpPacketHeader
+    if not isinstance(value, QIpPacketHeader):
+      raise TypeException('header', value, QIpPacketHeader)
+    #  writes the data member QIpPacketHeader QNetworkDatagramPrivate::header
+    self.uglySide.call(
+        'ritual_set_23QNetworkDatagramPrivate6header', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -115,6 +184,18 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QNetworkDatagramPrivate:
+    """
+    Gives a new QNetworkDatagramPrivate made by Qt's copy constructor: a C++
+    QNetworkDatagramPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QNetworkDatagramPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QNetworkDatagramPrivate:
+    """As '__copy__': C++ copies a QNetworkDatagramPrivate whole."""
+    return QNetworkDatagramPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +276,29 @@ class QNetworkDatagramPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN23QNetworkDatagramPrivateC1ERK10QByteArrayRK15QIpPacketHe'
         'ader',
         self._valueOf(data), self._valueOf(header),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QNetworkDatagramPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QNetworkDatagramPrivate::QNetworkDatagramPrivate(const
+    QNetworkDatagramPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnetworkdatagramprivate.html
+
+    Parameters
+    ----------
+
+    other : QNetworkDatagramPrivate
+      Passed on as a value: Qt reads the C++ QNetworkDatagramPrivate, which
+      stays Python's own.
+    """
+    #  QNetworkDatagramPrivate::QNetworkDatagramPrivate(const
+    #      QNetworkDatagramPrivate &other)
+    self._noteCreation(QNetworkDatagramPrivate, lambda: Rituals.call(
+        'ritual_ZN23QNetworkDatagramPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,3 +27,21 @@ void ritual_ZN30QAbstractChannelMappingForeignD1Ev(
     QAbstractChannelMappingForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QAbstractChannelMappingForeign::QAbstractChannelMappingForeign()
+extern "C" Q_DECL_EXPORT
+QAbstractChannelMappingForeign *ritual_ZN30QAbstractChannelMappingForeignC1Ev() {
+  return new QAbstractChannelMappingForeign();
+}
+
+//  QAbstractChannelMappingForeign::QAbstractChannelMappingForeign(const
+//      QAbstractChannelMappingForeign &other)
+extern "C" Q_DECL_EXPORT
+QAbstractChannelMappingForeign *ritual_ZN30QAbstractChannelMappingForeignC1ERKS_(
+    const QAbstractChannelMappingForeign *other) {
+  return new QAbstractChannelMappingForeign(*other);
+}

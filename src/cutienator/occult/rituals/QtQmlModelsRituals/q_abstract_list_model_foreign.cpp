@@ -33,3 +33,25 @@ void ritual_ZN25QAbstractListModelForeignD1Ev(
 }
 
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(itemmodel)
+
+//  QAbstractListModelForeign::QAbstractListModelForeign()
+extern "C" Q_DECL_EXPORT
+QAbstractListModelForeign *ritual_ZN25QAbstractListModelForeignC1Ev() {
+  return new QAbstractListModelForeign();
+}
+
+//  QAbstractListModelForeign::QAbstractListModelForeign(const
+//      QAbstractListModelForeign &other)
+extern "C" Q_DECL_EXPORT
+QAbstractListModelForeign *ritual_ZN25QAbstractListModelForeignC1ERKS_(
+    const QAbstractListModelForeign *other) {
+  return new QAbstractListModelForeign(*other);
+}
+
+#endif  // QT_CONFIG(itemmodel)

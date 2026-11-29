@@ -51,8 +51,7 @@ class QAccessibleCache(QObject):
   can call so far, 12 names in all: 'metaObject', 'tr', 'instance',
   'interfaceForId', 'idForInterface', 'idForObject', 'containsObject',
   'insert', 'deleteInterface', 'sendObjectDestroyedEvent', 'objectDestroyed',
-  'acquireId'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'acquireId'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,7 +66,7 @@ class QAccessibleCache(QObject):
   What has no ritual
   ------------------
 
-  2 of the 17 functions Qt declares: 2 not a gap.
+  2 of the 18 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -353,6 +352,20 @@ class QAccessibleCache(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QAccessibleCache::QAccessibleCache()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessiblecache.html#QAccessibleCache
+    """
+    #  QAccessibleCache::QAccessibleCache()
+    self._noteCreation(QAccessibleCache, lambda: Rituals.call(
+        'ritual_ZN16QAccessibleCacheC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

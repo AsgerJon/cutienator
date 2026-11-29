@@ -35,6 +35,66 @@
     ],
     "ritual_drop_QV4_Moth_BytecodeGenerator__QV4_Moth_BytecodeGenerator_Jump": [
       "nothing", "address"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator6labels": ["address", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator6labels": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator23currentExceptionHandler": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator23currentExceptionHandler": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator8regCount": ["int", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator8regCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator10currentReg": ["int", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator10currentReg": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator9startLine": ["int", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator9startLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator11currentLine": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator11currentLine": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator16currentStatement": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator16currentStatement": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator21currentSourceLocation": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator21currentSourceLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator9debugMode": ["bool", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator9debugMode": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator8hasError": ["bool", "address"],
+    "ritual_set_3QV44Moth17BytecodeGenerator8hasError": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator13lastInstrType": [
+      "int", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator13lastInstrType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_3QV44Moth17BytecodeGenerator9lastInstr": [
+      "address", "address"
+    ],
+    "ritual_set_3QV44Moth17BytecodeGenerator9lastInstr": [
+      "nothing", "address", "address"
     ]
   }
 }

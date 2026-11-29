@@ -642,3 +642,217 @@ void ritual_drop_QAbstractPhysicsNode__QQmlListProperty_QAbstractCollisionShape(
     QQmlListProperty<QAbstractCollisionShape> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DPhysics/6.12.0/QtQuick3DPhysics/private/qabstractcollisionshape_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<QAbstractCollisionShape *>
+//      QAbstractPhysicsNode::m_collisionShapes
+extern "C" Q_DECL_EXPORT
+QList<QAbstractCollisionShape *> *ritual_get_20QAbstractPhysicsNode17m_collisionShapes(
+    QAbstractPhysicsNode *self) {
+  return &self->m_collisionShapes;
+}
+
+//  writes the data member QVector<QAbstractCollisionShape *>
+//      QAbstractPhysicsNode::m_collisionShapes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode17m_collisionShapes(
+    QAbstractPhysicsNode *self,
+    const QList<QAbstractCollisionShape *> *value) {
+  self->m_collisionShapes = *value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_shapesDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode13m_shapesDirty(
+    QAbstractPhysicsNode *self) {
+  return self->m_shapesDirty;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_shapesDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode13m_shapesDirty(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_shapesDirty = value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_sendContactReports
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode20m_sendContactReports(
+    QAbstractPhysicsNode *self) {
+  return self->m_sendContactReports;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_sendContactReports
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode20m_sendContactReports(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_sendContactReports = value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_receiveContactReports
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode23m_receiveContactReports(
+    QAbstractPhysicsNode *self) {
+  return self->m_receiveContactReports;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_receiveContactReports
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode23m_receiveContactReports(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_receiveContactReports = value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_sendTriggerReports
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode20m_sendTriggerReports(
+    QAbstractPhysicsNode *self) {
+  return self->m_sendTriggerReports;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_sendTriggerReports
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode20m_sendTriggerReports(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_sendTriggerReports = value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_receiveTriggerReports
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode23m_receiveTriggerReports(
+    QAbstractPhysicsNode *self) {
+  return self->m_receiveTriggerReports;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_receiveTriggerReports
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode23m_receiveTriggerReports(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_receiveTriggerReports = value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_hasStaticShapes
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode17m_hasStaticShapes(
+    QAbstractPhysicsNode *self) {
+  return self->m_hasStaticShapes;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_hasStaticShapes
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode17m_hasStaticShapes(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_hasStaticShapes = value;
+}
+
+//  reads the data member int QAbstractPhysicsNode::m_filterGroup
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QAbstractPhysicsNode13m_filterGroup(
+    QAbstractPhysicsNode *self) {
+  return self->m_filterGroup;
+}
+
+//  writes the data member int QAbstractPhysicsNode::m_filterGroup
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode13m_filterGroup(
+    QAbstractPhysicsNode *self,
+    int value) {
+  self->m_filterGroup = value;
+}
+
+//  reads the data member int QAbstractPhysicsNode::m_filterIgnoreGroups
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QAbstractPhysicsNode20m_filterIgnoreGroups(
+    QAbstractPhysicsNode *self) {
+  return self->m_filterIgnoreGroups;
+}
+
+//  writes the data member int QAbstractPhysicsNode::m_filterIgnoreGroups
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode20m_filterIgnoreGroups(
+    QAbstractPhysicsNode *self,
+    int value) {
+  self->m_filterIgnoreGroups = value;
+}
+
+//  reads the data member bool QAbstractPhysicsNode::m_filtersDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_20QAbstractPhysicsNode14m_filtersDirty(
+    QAbstractPhysicsNode *self) {
+  return self->m_filtersDirty;
+}
+
+//  writes the data member bool QAbstractPhysicsNode::m_filtersDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode14m_filtersDirty(
+    QAbstractPhysicsNode *self,
+    bool value) {
+  self->m_filtersDirty = value;
+}
+
+//  reads the data member QAbstractPhysXNode *
+//      QAbstractPhysicsNode::m_backendObject
+extern "C" Q_DECL_EXPORT
+QAbstractPhysXNode *ritual_get_20QAbstractPhysicsNode15m_backendObject(
+    QAbstractPhysicsNode *self) {
+  return self->m_backendObject;
+}
+
+//  writes the data member QAbstractPhysXNode *
+//      QAbstractPhysicsNode::m_backendObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QAbstractPhysicsNode15m_backendObject(
+    QAbstractPhysicsNode *self,
+    QAbstractPhysXNode *value) {
+  self->m_backendObject = value;
+}
+
+//  QList<QAbstractPhysicsNode *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAbstractPhysicsNode *> *ritual_list_make_QAbstractPhysicsNode_ptr() {
+  return new QList<QAbstractPhysicsNode *>();
+}
+
+//  void QList<QAbstractPhysicsNode *>::append(const QAbstractPhysicsNode *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAbstractPhysicsNode_ptr(
+    QList<QAbstractPhysicsNode *> *self,
+    QAbstractPhysicsNode *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QAbstractPhysicsNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAbstractPhysicsNode_ptr(
+    const QList<QAbstractPhysicsNode *> *self) {
+  return self->size();
+}
+
+//  const QAbstractPhysicsNode * &QList<QAbstractPhysicsNode *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QAbstractPhysicsNode *ritual_list_at_QAbstractPhysicsNode_ptr(
+    const QList<QAbstractPhysicsNode *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QAbstractPhysicsNode *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAbstractPhysicsNode_ptr(
+    QList<QAbstractPhysicsNode *> *self) {
+  delete self;
+}

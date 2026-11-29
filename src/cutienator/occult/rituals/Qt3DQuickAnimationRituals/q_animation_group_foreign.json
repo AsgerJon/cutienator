@@ -11,6 +11,8 @@
     "ritual_ZN22QAnimationGroupForeign21qt_qmlMarker_extendedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN22QAnimationGroupForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN22QAnimationGroupForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN22QAnimationGroupForeignC1Ev": ["address"],
+    "ritual_ZN22QAnimationGroupForeignC1ERKS_": ["address", "address"]
   }
 }

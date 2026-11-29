@@ -112,3 +112,45 @@ void ritual_map_drop_QHash_QString_QRemoteObjectSourceLocationInfo(
     QHash<QString, QRemoteObjectSourceLocationInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRemoteObjectSourceLocationInfo::QRemoteObjectSourceLocationInfo(const
+//      QRemoteObjectSourceLocationInfo &other)
+extern "C" Q_DECL_EXPORT
+QRemoteObjectSourceLocationInfo *ritual_ZN31QRemoteObjectSourceLocationInfoC1ERKS_(
+    const QRemoteObjectSourceLocationInfo *other) {
+  return new QRemoteObjectSourceLocationInfo(*other);
+}
+
+//  reads the data member QString QRemoteObjectSourceLocationInfo::typeName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_31QRemoteObjectSourceLocationInfo8typeName(
+    QRemoteObjectSourceLocationInfo *self) {
+  return new QString(self->typeName);
+}
+
+//  writes the data member QString QRemoteObjectSourceLocationInfo::typeName
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QRemoteObjectSourceLocationInfo8typeName(
+    QRemoteObjectSourceLocationInfo *self,
+    const QString *value) {
+  self->typeName = *value;
+}
+
+//  reads the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_31QRemoteObjectSourceLocationInfo7hostUrl(
+    QRemoteObjectSourceLocationInfo *self) {
+  return &self->hostUrl;
+}
+
+//  writes the data member QUrl QRemoteObjectSourceLocationInfo::hostUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_31QRemoteObjectSourceLocationInfo7hostUrl(
+    QRemoteObjectSourceLocationInfo *self,
+    const QUrl *value) {
+  self->hostUrl = *value;
+}

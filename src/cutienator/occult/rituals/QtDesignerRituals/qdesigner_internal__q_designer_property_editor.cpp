@@ -172,3 +172,24 @@ void ritual_drop_qdesigner_internal_QDesignerPropertyEditor__qdesigner_internal_
     qdesigner_internal::QDesignerPropertyEditor::StringPropertyParameters *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool qdesigner_internal::QDesignerPropertyEditor::m
+//      _propertyChangedForwardingBlocked
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18qdesigner_internal23QDesignerPropertyEditor34m_propertyChangedForwardingBlocked(
+    qdesigner_internal::QDesignerPropertyEditor *self) {
+  return self->m_propertyChangedForwardingBlocked;
+}
+
+//  writes the data member bool qdesigner_internal::QDesignerPropertyEditor::
+//      m_propertyChangedForwardingBlocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal23QDesignerPropertyEditor34m_propertyChangedForwardingBlocked(
+    qdesigner_internal::QDesignerPropertyEditor *self,
+    bool value) {
+  self->m_propertyChangedForwardingBlocked = value;
+}

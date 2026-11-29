@@ -71,6 +71,60 @@
     ],
     "ritual_own_ZN13Qt3DAnimation9Animation14ChannelMapping16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping13m_channelName": [
+      "text", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping13m_channelName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping10m_targetId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping10m_targetId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping6m_type": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping6m_type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping16m_componentCount": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping16m_componentCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping14m_propertyName": [
+      "chars", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping14m_propertyName": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping10m_callback": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping10m_callback": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping15m_callbackFlags": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping15m_callbackFlags": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping12m_skeletonId": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping12m_skeletonId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation14ChannelMapping13m_mappingType": [
+      "int", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation14ChannelMapping13m_mappingType": [
+      "nothing", "address", "int"
     ]
   }
 }

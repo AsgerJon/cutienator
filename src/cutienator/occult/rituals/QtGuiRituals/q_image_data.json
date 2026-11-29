@@ -25,6 +25,63 @@
     ],
     "ritual_ZN10QImageData24calculateImageParametersExxx": [
       "address", "long long", "long long", "long long"
-    ]
+    ],
+    "ritual_ZN10QImageDataC1ERKS_": ["address", "address"],
+    "ritual_get_10QImageData3ref": ["address", "address"],
+    "ritual_set_10QImageData3ref": ["nothing", "address", "address"],
+    "ritual_get_10QImageData5width": ["int", "address"],
+    "ritual_set_10QImageData5width": ["nothing", "address", "int"],
+    "ritual_get_10QImageData6height": ["int", "address"],
+    "ritual_set_10QImageData6height": ["nothing", "address", "int"],
+    "ritual_get_10QImageData5depth": ["int", "address"],
+    "ritual_set_10QImageData5depth": ["nothing", "address", "int"],
+    "ritual_get_10QImageData6nbytes": ["long long", "address"],
+    "ritual_set_10QImageData6nbytes": ["nothing", "address", "long long"],
+    "ritual_get_10QImageData16devicePixelRatio": ["double", "address"],
+    "ritual_set_10QImageData16devicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_10QImageData10colortable": ["address", "address"],
+    "ritual_set_10QImageData10colortable": ["nothing", "address", "address"],
+    "ritual_get_10QImageData6format": ["int", "address"],
+    "ritual_set_10QImageData6format": ["nothing", "address", "int"],
+    "ritual_get_10QImageData14bytes_per_line": ["long long", "address"],
+    "ritual_set_10QImageData14bytes_per_line": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_10QImageData6ser_no": ["int", "address"],
+    "ritual_set_10QImageData6ser_no": ["nothing", "address", "int"],
+    "ritual_get_10QImageData9detach_no": ["int", "address"],
+    "ritual_set_10QImageData9detach_no": ["nothing", "address", "int"],
+    "ritual_get_10QImageData4dpmx": ["double", "address"],
+    "ritual_set_10QImageData4dpmx": ["nothing", "address", "double"],
+    "ritual_get_10QImageData4dpmy": ["double", "address"],
+    "ritual_set_10QImageData4dpmy": ["nothing", "address", "double"],
+    "ritual_get_10QImageData6offset": ["address", "address"],
+    "ritual_set_10QImageData6offset": ["nothing", "address", "address"],
+    "ritual_get_10QImageData8own_data": ["unsigned int", "address"],
+    "ritual_set_10QImageData8own_data": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QImageData7ro_data": ["unsigned int", "address"],
+    "ritual_set_10QImageData7ro_data": ["nothing", "address", "unsigned int"],
+    "ritual_get_10QImageData14has_alpha_clut": ["unsigned int", "address"],
+    "ritual_set_10QImageData14has_alpha_clut": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QImageData9is_cached": ["unsigned int", "address"],
+    "ritual_set_10QImageData9is_cached": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10QImageData15cleanupFunction": ["address", "address"],
+    "ritual_set_10QImageData15cleanupFunction": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10QImageData11cleanupInfo": ["address", "address"],
+    "ritual_set_10QImageData11cleanupInfo": ["nothing", "address", "address"],
+    "ritual_get_10QImageData11paintEngine": ["address", "address"],
+    "ritual_set_10QImageData11paintEngine": ["nothing", "address", "address"],
+    "ritual_get_10QImageData10colorSpace": ["address", "address"],
+    "ritual_set_10QImageData10colorSpace": ["nothing", "address", "address"]
   }
 }

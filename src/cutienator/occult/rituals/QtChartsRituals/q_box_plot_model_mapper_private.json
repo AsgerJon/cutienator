@@ -75,6 +75,64 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZN26QBoxPlotModelMapperPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZNK26QBoxPlotModelMapperPrivate6q_funcEv": ["address", "address"]
+    "ritual_ZNK26QBoxPlotModelMapperPrivate6q_funcEv": ["address", "address"],
+    "ritual_get_26QBoxPlotModelMapperPrivate8m_series": [
+      "address", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate9m_boxSets": [
+      "address", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate9m_boxSets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate7m_model": ["address", "address"],
+    "ritual_set_26QBoxPlotModelMapperPrivate7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate7m_first": ["int", "address"],
+    "ritual_set_26QBoxPlotModelMapperPrivate7m_first": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate7m_count": ["int", "address"],
+    "ritual_set_26QBoxPlotModelMapperPrivate7m_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate13m_orientation": [
+      "int", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate13m_orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate20m_firstBoxSetSection": [
+      "int", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate20m_firstBoxSetSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate19m_lastBoxSetSection": [
+      "int", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate19m_lastBoxSetSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate20m_seriesSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate20m_seriesSignalsBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate19m_modelSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_26QBoxPlotModelMapperPrivate19m_modelSignalsBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QBoxPlotModelMapperPrivate5q_ptr": ["address", "address"],
+    "ritual_set_26QBoxPlotModelMapperPrivate5q_ptr": [
+      "nothing", "address", "address"
+    ]
   }
 }

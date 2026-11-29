@@ -14,6 +14,7 @@
     ],
     "ritual_ZN31QQuickStyleItemScrollViewCorner17calculateGeometryEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN31QQuickStyleItemScrollViewCornerC1Ev": ["address"]
   }
 }

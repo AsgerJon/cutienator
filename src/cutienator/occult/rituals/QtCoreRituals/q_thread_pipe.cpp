@@ -130,3 +130,32 @@ void ritual_drop_QThreadPipe__pollfd(pollfd *self) {
 }
 
 #endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if defined(Q_OS_UNIX) && !defined(Q_OS_WASM)
+#include <QtCore/qatomic.h>
+
+//  QThreadPipe::QThreadPipe(const QThreadPipe &other)
+extern "C" Q_DECL_EXPORT
+QThreadPipe *ritual_ZN11QThreadPipeC1ERKS_(const QThreadPipe *other) {
+  return new QThreadPipe(*other);
+}
+
+//  reads the data member QAtomicInt QThreadPipe::wakeUps
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_11QThreadPipe7wakeUps(QThreadPipe *self) {
+  return &self->wakeUps;
+}
+
+//  writes the data member QAtomicInt QThreadPipe::wakeUps
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QThreadPipe7wakeUps(
+    QThreadPipe *self,
+    const QAtomicInt *value) {
+  self->wakeUps = *value;
+}
+
+#endif  // defined(Q_OS_UNIX) && !defined(Q_OS_WASM)

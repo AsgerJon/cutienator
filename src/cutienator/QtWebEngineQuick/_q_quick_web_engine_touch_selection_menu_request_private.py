@@ -15,10 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaCute):
@@ -35,9 +38,11 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
   What exists
   -----------
 
-  No function of Qt's QQuickWebEngineTouchSelectionMenuRequestPrivate yet.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  No function of Qt's QQuickWebEngineTouchSelectionMenuRequestPrivate yet. It
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickWebEngineTouchSelectionMenuRequestPrivate that Python can read are
+  attributes, 4 in all: 'accepted', 'selectionBounds',
+  'touchSelectionCommandFlags', 'buttonCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +55,7 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 3 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -66,9 +71,6 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
   - A function giving a QQuickWebEngineTouchSelectionMenuRequestPrivate back
     gives a copy the ritual made for Python, in a new cute
     QQuickWebEngineTouchSelectionMenuRequestPrivate.
-  - Each name of Qt's QQuickWebEngineTouchSelectionMenuRequestPrivate that
-    has no cute function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,6 +97,16 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QQuickWebEngineTouchSelectionMenuRequestPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  accepted = Field()
+  selectionBounds = Field()
+  touchSelectionCommandFlags = Field()
+  buttonCount = Field()
 
   #  Virtual Variables
 
@@ -102,9 +114,137 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @accepted.GET
+  def _getAccepted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::accepted'.
+    """
+    #  reads the data member bool
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::accepted
+    return self.uglySide.call(
+        'ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate8accep'
+        'ted',
+    )
+
+  @selectionBounds.GET
+  def _getSelectionBounds(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::selectionBounds' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickWebEngineTouchSelectionMenuRequestPrivate.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::selectionBounds
+    address = self.uglySide.call(
+        'ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate15sele'
+        'ctionBounds',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @touchSelectionCommandFlags.GET
+  def _getTouchSelectionCommandFlags(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::touchSelectionCommandFlags'.
+    """
+    #  reads the data member uint
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::
+    #      touchSelectionCommandFlags
+    return self.uglySide.call(
+        'ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate26touc'
+        'hSelectionCommandFlags',
+    )
+
+  @buttonCount.GET
+  def _getButtonCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::buttonCount'.
+    """
+    #  reads the data member int
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::buttonCount
+    return self.uglySide.call(
+        'ritual_get_47QQuickWebEngineTouchSelectionMenuRequestPrivate11butt'
+        'onCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @accepted.SET
+  def _setAccepted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::accepted'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('accepted', value, bool)
+    #  writes the data member bool
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::accepted
+    self.uglySide.call(
+        'ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate8accep'
+        'ted',
+        value,
+    )
+
+  @selectionBounds.SET
+  def _setSelectionBounds(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::selectionBounds'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('selectionBounds', value, QRect)
+    #  writes the data member QRect
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::selectionBounds
+    self.uglySide.call(
+        'ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate15sele'
+        'ctionBounds',
+        self._valueOf(value),
+    )
+
+  @touchSelectionCommandFlags.SET
+  def _setTouchSelectionCommandFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::touchSelectionCommandFlags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('touchSelectionCommandFlags', value, int)
+    #  writes the data member uint
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::
+    #      touchSelectionCommandFlags
+    self.uglySide.call(
+        'ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate26touc'
+        'hSelectionCommandFlags',
+        value,
+    )
+
+  @buttonCount.SET
+  def _setButtonCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickWebEngineTouchSelectionMenuRequestPrivate::buttonCount'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('buttonCount', value, int)
+    #  writes the data member int
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate::buttonCount
+    self.uglySide.call(
+        'ritual_set_47QQuickWebEngineTouchSelectionMenuRequestPrivate11butt'
+        'onCount',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,30 +254,54 @@ class QQuickWebEngineTouchSelectionMenuRequestPrivate(CuteMixin, metaclass=MetaC
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickWebEngineTouchSelectionMenuRequestPrivate:
+    """
+    Gives a new QQuickWebEngineTouchSelectionMenuRequestPrivate made by Qt's
+    copy constructor: a C++ QQuickWebEngineTouchSelectionMenuRequestPrivate
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QQuickWebEngineTouchSelectionMenuRequestPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickWebEngineTouchSelectionMenuRequestPrivate:
+    """As '__copy__': C++ copies a QQuickWebEngineTouchSelectionMenuRequestPrivate whole."""
+    return QQuickWebEngineTouchSelectionMenuRequestPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(
+      self,
+      other: QQuickWebEngineTouchSelectionMenuRequestPrivate,
+  ) -> None:
     """
-    Qt's 'QQuickWebEngineTouchSelectionMenuRequestPrivate::
-    QQuickWebEngineTouchSelectionMenuRequestPrivate(QRect bounds,
-    QtWebEngineCore::TouchSelectionMenuController
-    *touchSelectionMenuController)': Qt's library has no name for it, and its
-    code in Qt's source does not compile apart from its file: member access
-    into incomplete type 'QtWebEngineCore::TouchSelectionMenuController'.
+    Notes what was given, for Qt's
+    'QQuickWebEngineTouchSelectionMenuRequestPrivate::
+    QQuickWebEngineTouchSelectionMenuRequestPrivate(const
+    QQuickWebEngineTouchSelectionMenuRequestPrivate &other)', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickwebenginetouchselectionmenurequestprivate.html
+
+    Parameters
+    ----------
+
+    other : QQuickWebEngineTouchSelectionMenuRequestPrivate
+      Passed on as a value: Qt reads the C++
+      QQuickWebEngineTouchSelectionMenuRequestPrivate, which stays Python's
+      own.
     """
-    raise NotImplementedError(
-        "'QQuickWebEngineTouchSelectionMenuRequestPrivate.__init__' has no "
-        "cute function yet. Qt's "
-        "'QQuickWebEngineTouchSelectionMenuRequestPrivate::QQuickWebEngineTo"
-        "uchSelectionMenuRequestPrivate(QRect bounds, "
-        "QtWebEngineCore::TouchSelectionMenuController "
-        "*touchSelectionMenuController)': Qt's library has no name for it, "
-        "and its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type "
-        "'QtWebEngineCore::TouchSelectionMenuController'.")
+    #  QQuickWebEngineTouchSelectionMenuRequestPrivate::
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate(const
+    #      QQuickWebEngineTouchSelectionMenuRequestPrivate &other)
+    self._noteCreation(
+        QQuickWebEngineTouchSelectionMenuRequestPrivate, lambda: Rituals.call(
+            'ritual_ZN47QQuickWebEngineTouchSelectionMenuRequestPrivateC1ER'
+            'KS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -8,6 +8,8 @@
     "ritual_ZN3QV47Runtime10MarkCustom4callERKNS_5ValueE": [
       "nothing", "address"
     ],
-    "ritual_ZN3QV47Runtime10MarkCustomD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV47Runtime10MarkCustomD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV47Runtime10MarkCustomC1Ev": ["address"],
+    "ritual_ZN3QV47Runtime10MarkCustomC1ERKS1_": ["address", "address"]
   }
 }

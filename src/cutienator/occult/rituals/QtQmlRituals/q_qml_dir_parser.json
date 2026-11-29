@@ -61,6 +61,50 @@
     ],
     "ritual_ZN13QQmlDirParser14scanQuotedWordERPK5QChartt": [
       "text", "address", "address", "unsigned short", "unsigned short"
-    ]
+    ],
+    "ritual_ZN13QQmlDirParserC1Ev": ["address"],
+    "ritual_ZN13QQmlDirParserC1ERKS_": ["address", "address"],
+    "ritual_get_13QQmlDirParser7_errors": ["address", "address"],
+    "ritual_set_13QQmlDirParser7_errors": ["nothing", "address", "address"],
+    "ritual_get_13QQmlDirParser14_typeNamespace": ["text", "address"],
+    "ritual_set_13QQmlDirParser14_typeNamespace": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser14_preferredPath": ["text", "address"],
+    "ritual_set_13QQmlDirParser14_preferredPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_13QQmlDirParser13_dependencies": ["address", "address"],
+    "ritual_set_13QQmlDirParser13_dependencies": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlDirParser8_imports": ["address", "address"],
+    "ritual_set_13QQmlDirParser8_imports": ["nothing", "address", "address"],
+    "ritual_get_13QQmlDirParser8_scripts": ["address", "address"],
+    "ritual_set_13QQmlDirParser8_scripts": ["nothing", "address", "address"],
+    "ritual_get_13QQmlDirParser8_plugins": ["address", "address"],
+    "ritual_set_13QQmlDirParser8_plugins": ["nothing", "address", "address"],
+    "ritual_get_13QQmlDirParser18_designerSupported": ["bool", "address"],
+    "ritual_set_13QQmlDirParser18_designerSupported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQmlDirParser15_isStaticModule": ["bool", "address"],
+    "ritual_set_13QQmlDirParser15_isStaticModule": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQmlDirParser15_isSystemModule": ["bool", "address"],
+    "ritual_set_13QQmlDirParser15_isSystemModule": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QQmlDirParser10_typeInfos": ["address", "address"],
+    "ritual_set_13QQmlDirParser10_typeInfos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlDirParser11_classNames": ["address", "address"],
+    "ritual_set_13QQmlDirParser11_classNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QQmlDirParser11_linkTarget": ["text", "address"],
+    "ritual_set_13QQmlDirParser11_linkTarget": ["nothing", "address", "text"]
   }
 }

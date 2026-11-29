@@ -54,6 +54,11 @@
     "ritual_ZNK6QSizeF6toSizeEv": ["address", "address"],
     "ritual_ZN6QSizeFD1Ev": ["nothing", "address"],
     "ritual_ZN6QSizeF6rwidthEv": ["address", "address"],
-    "ritual_ZN6QSizeF7rheightEv": ["address", "address"]
+    "ritual_ZN6QSizeF7rheightEv": ["address", "address"],
+    "ritual_ZN6QSizeFC1ERKS_": ["address", "address"],
+    "ritual_get_6QSizeF2wd": ["double", "address"],
+    "ritual_set_6QSizeF2wd": ["nothing", "address", "double"],
+    "ritual_get_6QSizeF2ht": ["double", "address"],
+    "ritual_set_6QSizeF2ht": ["nothing", "address", "double"]
   }
 }

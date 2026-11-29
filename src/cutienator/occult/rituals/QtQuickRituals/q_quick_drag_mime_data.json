@@ -17,6 +17,18 @@
     ],
     "ritual_ZN18QQuickDragMimeDataC1Ev": ["address"],
     "ritual_ZNK18QQuickDragMimeData4keysEv": ["address", "address"],
-    "ritual_ZNK18QQuickDragMimeData6sourceEv": ["address", "address"]
+    "ritual_ZNK18QQuickDragMimeData6sourceEv": ["address", "address"],
+    "ritual_get_18QQuickDragMimeData8m_source": ["address", "address"],
+    "ritual_set_18QQuickDragMimeData8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQuickDragMimeData18m_supportedActions": ["int", "address"],
+    "ritual_set_18QQuickDragMimeData18m_supportedActions": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QQuickDragMimeData6m_keys": ["address", "address"],
+    "ritual_set_18QQuickDragMimeData6m_keys": [
+      "nothing", "address", "address"
+    ]
   }
 }

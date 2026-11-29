@@ -31,6 +31,18 @@
     ],
     "ritual_ZN17QtVirtualKeyboard11UnipenTrace12setDirectoryERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_17QtVirtualKeyboard11UnipenTrace7m_lines": [
+      "address", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard11UnipenTrace7m_lines": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QtVirtualKeyboard11UnipenTrace11m_directory": [
+      "text", "address"
+    ],
+    "ritual_set_17QtVirtualKeyboard11UnipenTrace11m_directory": [
+      "nothing", "address", "text"
     ]
   }
 }

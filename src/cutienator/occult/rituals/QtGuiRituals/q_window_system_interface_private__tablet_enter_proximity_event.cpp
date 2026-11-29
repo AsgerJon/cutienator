@@ -49,3 +49,17 @@ void ritual_ZN29QWindowSystemInterfacePrivate25TabletEnterProximityEventD1Ev(
     QWindowSystemInterfacePrivate::TabletEnterProximityEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::TabletEnterProximityEvent::TabletEnterProx
+//      imityEvent(const
+//      QWindowSystemInterfacePrivate::TabletEnterProximityEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::TabletEnterProximityEvent *ritual_ZN29QWindowSystemInterfacePrivate25TabletEnterProximityEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::TabletEnterProximityEvent *other) {
+  return new QWindowSystemInterfacePrivate::TabletEnterProximityEvent(
+      *other);
+}

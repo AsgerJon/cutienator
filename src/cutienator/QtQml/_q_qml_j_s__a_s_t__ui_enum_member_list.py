@@ -17,6 +17,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,10 @@ class UiEnumMemberList(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiEnumMemberList that has a ritual and
   that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'finish'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlJS::AST::UiEnumMemberList that
+  Python can read are attributes, 7 in all: 'next', 'member', 'value',
+  'commaToken', 'memberToken', 'equalToken', 'valueToken'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,12 +92,123 @@ class UiEnumMemberList(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiEnumMemberList, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  next = Field()
+  member = Field()
+  value = Field()
+  commaToken = Field()
+  memberToken = Field()
+  equalToken = Field()
+  valueToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.GET
+  def _getNext(self) -> Optional[UiEnumMemberList]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiEnumMemberList *
+    QQmlJS::AST::UiEnumMemberList::next'.
+    """
+    #  reads the data member UiEnumMemberList *
+    #      QQmlJS::AST::UiEnumMemberList::next
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList4next',
+    )
+    return UiEnumMemberList._cuteAt(address)
+
+  @member.GET
+  def _getMember(self) -> str:
+    """
+    Reads Qt's data member 'QStringView
+    QQmlJS::AST::UiEnumMemberList::member'.
+    """
+    #  reads the data member QStringView
+    #      QQmlJS::AST::UiEnumMemberList::member
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList6member',
+    )
+
+  @value.GET
+  def _getValue(self) -> float:
+    """
+    Reads Qt's data member 'double QQmlJS::AST::UiEnumMemberList::value'.
+    """
+    #  reads the data member double QQmlJS::AST::UiEnumMemberList::value
+    return self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList5value',
+    )
+
+  @commaToken.GET
+  def _getCommaToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::commaToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumMemberList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::commaToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList10commaToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @memberToken.GET
+  def _getMemberToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::memberToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumMemberList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::memberToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList11memberToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @equalToken.GET
+  def _getEqualToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::equalToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumMemberList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::equalToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList10equalToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @valueToken.GET
+  def _getValueToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::valueToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::UiEnumMemberList. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::valueToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16UiEnumMemberList10valueToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +263,114 @@ class UiEnumMemberList(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @next.SET
+  def _setNext(self, value: UiEnumMemberList) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiEnumMemberList *
+    QQmlJS::AST::UiEnumMemberList::next'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (UiEnumMemberList, NoneType)):
+      raise TypeException('next', value, UiEnumMemberList, NoneType)
+    #  writes the data member UiEnumMemberList *
+    #      QQmlJS::AST::UiEnumMemberList::next
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList4next',
+        self._addressOf(value),
+    )
+
+  @member.SET
+  def _setMember(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QStringView
+    QQmlJS::AST::UiEnumMemberList::member'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('member', value, str)
+    #  writes the data member QStringView
+    #      QQmlJS::AST::UiEnumMemberList::member
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList6member', value,
+    )
+
+  @value.SET
+  def _setValue(self, value: float) -> None:
+    """
+    Writes Qt's data member 'double QQmlJS::AST::UiEnumMemberList::value'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('value', value, int, float)
+    #  writes the data member double QQmlJS::AST::UiEnumMemberList::value
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList5value', value,
+    )
+
+  @commaToken.SET
+  def _setCommaToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::commaToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('commaToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::commaToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList10commaToken',
+        self._valueOf(value),
+    )
+
+  @memberToken.SET
+  def _setMemberToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::memberToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('memberToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::memberToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList11memberToken',
+        self._valueOf(value),
+    )
+
+  @equalToken.SET
+  def _setEqualToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::equalToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('equalToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::equalToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList10equalToken',
+        self._valueOf(value),
+    )
+
+  @valueToken.SET
+  def _setValueToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::UiEnumMemberList::valueToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('valueToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::UiEnumMemberList::valueToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16UiEnumMemberList10valueToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -54,7 +57,9 @@ class RenderNodeElement(QSGBatchRenderer.Element):
   -----------
 
   No function of Qt's QSGBatchRenderer::RenderNodeElement yet. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSGBatchRenderer::RenderNodeElement that Python can read are attributes, 1
+  in all: 'renderNode'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -107,6 +112,12 @@ class RenderNodeElement(QSGBatchRenderer.Element):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSGBatchRenderer::RenderNodeElement, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  renderNode = Field()
 
   #  Virtual Variables
 
@@ -114,9 +125,40 @@ class RenderNodeElement(QSGBatchRenderer.Element):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @renderNode.GET
+  def _getRenderNode(self) -> Optional[QSGRenderNode]:
+    """
+    Reads Qt's data member 'QSGRenderNode *
+    QSGBatchRenderer::RenderNodeElement::renderNode'.
+    """
+    #  reads the data member QSGRenderNode *
+    #      QSGBatchRenderer::RenderNodeElement::renderNode
+    address = self.uglySide.call(
+        'ritual_get_16QSGBatchRenderer17RenderNodeElement10renderNode',
+    )
+    from . import QSGRenderNode
+    return QSGRenderNode._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @renderNode.SET
+  def _setRenderNode(self, value: QSGRenderNode) -> None:
+    """
+    Writes Qt's data member 'QSGRenderNode *
+    QSGBatchRenderer::RenderNodeElement::renderNode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSGRenderNode
+    if not isinstance(value, (QSGRenderNode, NoneType)):
+      raise TypeException('renderNode', value, QSGRenderNode, NoneType)
+    #  writes the data member QSGRenderNode *
+    #      QSGBatchRenderer::RenderNodeElement::renderNode
+    self.uglySide.call(
+        'ritual_set_16QSGBatchRenderer17RenderNodeElement10renderNode',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -125,6 +167,18 @@ class RenderNodeElement(QSGBatchRenderer.Element):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> RenderNodeElement:
+    """
+    Gives a new QSGBatchRenderer::RenderNodeElement made by Qt's copy
+    constructor: a C++ QSGBatchRenderer::RenderNodeElement of its own, which
+    Python owns, holding what this one holds.
+    """
+    return RenderNodeElement(self)
+
+  def __deepcopy__(self, memo: dict) -> RenderNodeElement:
+    """As '__copy__': C++ copies a QSGBatchRenderer::RenderNodeElement whole."""
+    return RenderNodeElement(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -153,6 +207,31 @@ class RenderNodeElement(QSGBatchRenderer.Element):
     self._noteCreation(RenderNodeElement, lambda: Rituals.call(
         'ritual_ZN16QSGBatchRenderer17RenderNodeElementC1EP13QSGRenderNode',
         self._addressOf(rn),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: RenderNodeElement) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSGBatchRenderer::RenderNodeElement::RenderNodeElement(const
+    QSGBatchRenderer::RenderNodeElement &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgbatchrenderer-rendernodeelement.html
+
+    Parameters
+    ----------
+
+    other : RenderNodeElement
+      Passed on as a value: Qt reads the C++
+      QSGBatchRenderer::RenderNodeElement, which stays Python's own.
+    """
+    #  QSGBatchRenderer::RenderNodeElement::RenderNodeElement(const
+    #      QSGBatchRenderer::RenderNodeElement &other)
+    self._noteCreation(RenderNodeElement, lambda: Rituals.call(
+        'ritual_ZN16QSGBatchRenderer17RenderNodeElementC1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

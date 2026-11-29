@@ -11,6 +11,24 @@
     ],
     "ritual_ZN31QQuickShapeTextureFillRhiShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_": [
       "nothing", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_get_31QQuickShapeTextureFillRhiShader15m_fillTransform": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickShapeTextureFillRhiShader15m_fillTransform": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickShapeTextureFillRhiShader14m_boundsOffset": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickShapeTextureFillRhiShader14m_boundsOffset": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QQuickShapeTextureFillRhiShader12m_boundsSize": [
+      "address", "address"
+    ],
+    "ritual_set_31QQuickShapeTextureFillRhiShader12m_boundsSize": [
+      "nothing", "address", "address"
     ]
   }
 }

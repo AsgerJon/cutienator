@@ -323,3 +323,50 @@ bool ritual_take_HeaderWatcher(
     void *call) {
   return static_cast<CuteHeaderWatcher *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QList<Qt::Orientation> HeaderWatcher::orientations
+extern "C" Q_DECL_EXPORT
+QList<Qt::Orientation> *ritual_get_13HeaderWatcher12orientations(
+    HeaderWatcher *self) {
+  return &self->orientations;
+}
+
+//  writes the data member QList<Qt::Orientation> HeaderWatcher::orientations
+extern "C" Q_DECL_EXPORT
+void ritual_set_13HeaderWatcher12orientations(
+    HeaderWatcher *self,
+    const QList<Qt::Orientation> *value) {
+  self->orientations = *value;
+}
+
+//  reads the data member QList<int> HeaderWatcher::sections
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13HeaderWatcher8sections(HeaderWatcher *self) {
+  return &self->sections;
+}
+
+//  writes the data member QList<int> HeaderWatcher::sections
+extern "C" Q_DECL_EXPORT
+void ritual_set_13HeaderWatcher8sections(
+    HeaderWatcher *self,
+    const QList<int> *value) {
+  self->sections = *value;
+}
+
+//  reads the data member QList<int> HeaderWatcher::roles
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_13HeaderWatcher5roles(HeaderWatcher *self) {
+  return &self->roles;
+}
+
+//  writes the data member QList<int> HeaderWatcher::roles
+extern "C" Q_DECL_EXPORT
+void ritual_set_13HeaderWatcher5roles(
+    HeaderWatcher *self,
+    const QList<int> *value) {
+  self->roles = *value;
+}

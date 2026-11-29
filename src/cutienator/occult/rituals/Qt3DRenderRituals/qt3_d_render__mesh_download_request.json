@@ -14,6 +14,21 @@
     "ritual_ZN10Qt3DRender19MeshDownloadRequestD1Ev": ["nothing", "address"],
     "ritual_own_ZN10Qt3DRender19MeshDownloadRequest11onCompletedEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender19MeshDownloadRequestC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender19MeshDownloadRequest6m_mesh": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender19MeshDownloadRequest6m_mesh": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender19MeshDownloadRequest14m_nodeManagers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender19MeshDownloadRequest14m_nodeManagers": [
+      "nothing", "address", "address"
     ]
   }
 }

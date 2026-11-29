@@ -27,3 +27,21 @@ void ritual_ZN32ForeignWebEngineWebAuthUxRequestD1Ev(
     ForeignWebEngineWebAuthUxRequest *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  ForeignWebEngineWebAuthUxRequest::ForeignWebEngineWebAuthUxRequest()
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineWebAuthUxRequest *ritual_ZN32ForeignWebEngineWebAuthUxRequestC1Ev() {
+  return new ForeignWebEngineWebAuthUxRequest();
+}
+
+//  ForeignWebEngineWebAuthUxRequest::ForeignWebEngineWebAuthUxRequest(const
+//      ForeignWebEngineWebAuthUxRequest &other)
+extern "C" Q_DECL_EXPORT
+ForeignWebEngineWebAuthUxRequest *ritual_ZN32ForeignWebEngineWebAuthUxRequestC1ERKS_(
+    const ForeignWebEngineWebAuthUxRequest *other) {
+  return new ForeignWebEngineWebAuthUxRequest(*other);
+}

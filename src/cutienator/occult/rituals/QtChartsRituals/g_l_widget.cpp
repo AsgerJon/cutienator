@@ -1782,3 +1782,261 @@ void ritual_own_ZN8GLWidget17mouseReleaseEventEP11QMouseEvent(
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+#include <QtCore/qpoint.h>
+
+//  reads the data member QOpenGLShaderProgram * GLWidget::m_program
+extern "C" Q_DECL_EXPORT
+QOpenGLShaderProgram *ritual_get_8GLWidget9m_program(GLWidget *self) {
+  return self->m_program;
+}
+
+//  writes the data member QOpenGLShaderProgram * GLWidget::m_program
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget9m_program(
+    GLWidget *self,
+    QOpenGLShaderProgram *value) {
+  self->m_program = value;
+}
+
+//  reads the data member int GLWidget::m_shaderAttribLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_8GLWidget17m_shaderAttribLoc(GLWidget *self) {
+  return self->m_shaderAttribLoc;
+}
+
+//  writes the data member int GLWidget::m_shaderAttribLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget17m_shaderAttribLoc(GLWidget *self, int value) {
+  self->m_shaderAttribLoc = value;
+}
+
+//  reads the data member int GLWidget::m_colorUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_8GLWidget17m_colorUniformLoc(GLWidget *self) {
+  return self->m_colorUniformLoc;
+}
+
+//  writes the data member int GLWidget::m_colorUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget17m_colorUniformLoc(GLWidget *self, int value) {
+  self->m_colorUniformLoc = value;
+}
+
+//  reads the data member int GLWidget::m_minUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_8GLWidget15m_minUniformLoc(GLWidget *self) {
+  return self->m_minUniformLoc;
+}
+
+//  writes the data member int GLWidget::m_minUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget15m_minUniformLoc(GLWidget *self, int value) {
+  self->m_minUniformLoc = value;
+}
+
+//  reads the data member int GLWidget::m_deltaUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_8GLWidget17m_deltaUniformLoc(GLWidget *self) {
+  return self->m_deltaUniformLoc;
+}
+
+//  writes the data member int GLWidget::m_deltaUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget17m_deltaUniformLoc(GLWidget *self, int value) {
+  self->m_deltaUniformLoc = value;
+}
+
+//  reads the data member int GLWidget::m_pointSizeUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_8GLWidget21m_pointSizeUniformLoc(GLWidget *self) {
+  return self->m_pointSizeUniformLoc;
+}
+
+//  writes the data member int GLWidget::m_pointSizeUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget21m_pointSizeUniformLoc(GLWidget *self, int value) {
+  self->m_pointSizeUniformLoc = value;
+}
+
+//  reads the data member int GLWidget::m_matrixUniformLoc
+extern "C" Q_DECL_EXPORT
+int ritual_get_8GLWidget18m_matrixUniformLoc(GLWidget *self) {
+  return self->m_matrixUniformLoc;
+}
+
+//  writes the data member int GLWidget::m_matrixUniformLoc
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget18m_matrixUniformLoc(GLWidget *self, int value) {
+  self->m_matrixUniformLoc = value;
+}
+
+//  reads the data member GLXYSeriesDataManager * GLWidget::m_xyDataManager
+extern "C" Q_DECL_EXPORT
+GLXYSeriesDataManager *ritual_get_8GLWidget15m_xyDataManager(
+    GLWidget *self) {
+  return self->m_xyDataManager;
+}
+
+//  writes the data member GLXYSeriesDataManager * GLWidget::m_xyDataManager
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget15m_xyDataManager(
+    GLWidget *self,
+    GLXYSeriesDataManager *value) {
+  self->m_xyDataManager = value;
+}
+
+//  reads the data member bool GLWidget::m_antiAlias
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8GLWidget11m_antiAlias(GLWidget *self) {
+  return self->m_antiAlias;
+}
+
+//  writes the data member bool GLWidget::m_antiAlias
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget11m_antiAlias(GLWidget *self, bool value) {
+  self->m_antiAlias = value;
+}
+
+//  reads the data member QGraphicsView * GLWidget::m_view
+extern "C" Q_DECL_EXPORT
+QGraphicsView *ritual_get_8GLWidget6m_view(GLWidget *self) {
+  return self->m_view;
+}
+
+//  writes the data member QGraphicsView * GLWidget::m_view
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget6m_view(GLWidget *self, QGraphicsView *value) {
+  self->m_view = value;
+}
+
+//  reads the data member QOpenGLFramebufferObject * GLWidget::m_selectionFbo
+extern "C" Q_DECL_EXPORT
+QOpenGLFramebufferObject *ritual_get_8GLWidget14m_selectionFbo(
+    GLWidget *self) {
+  return self->m_selectionFbo;
+}
+
+//  writes the data member QOpenGLFramebufferObject *
+//      GLWidget::m_selectionFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget14m_selectionFbo(
+    GLWidget *self,
+    QOpenGLFramebufferObject *value) {
+  self->m_selectionFbo = value;
+}
+
+//  reads the data member QSize GLWidget::m_fboSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_8GLWidget9m_fboSize(GLWidget *self) {
+  return &self->m_fboSize;
+}
+
+//  writes the data member QSize GLWidget::m_fboSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget9m_fboSize(GLWidget *self, const QSize *value) {
+  self->m_fboSize = *value;
+}
+
+//  reads the data member QChart * GLWidget::m_chart
+extern "C" Q_DECL_EXPORT
+QChart *ritual_get_8GLWidget7m_chart(GLWidget *self) {
+  return self->m_chart;
+}
+
+//  writes the data member QChart * GLWidget::m_chart
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget7m_chart(GLWidget *self, QChart *value) {
+  self->m_chart = value;
+}
+
+//  reads the data member bool GLWidget::m_recreateSelectionFbo
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8GLWidget22m_recreateSelectionFbo(GLWidget *self) {
+  return self->m_recreateSelectionFbo;
+}
+
+//  writes the data member bool GLWidget::m_recreateSelectionFbo
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget22m_recreateSelectionFbo(
+    GLWidget *self,
+    bool value) {
+  self->m_recreateSelectionFbo = value;
+}
+
+//  reads the data member bool GLWidget::m_selectionRenderNeeded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8GLWidget23m_selectionRenderNeeded(GLWidget *self) {
+  return self->m_selectionRenderNeeded;
+}
+
+//  writes the data member bool GLWidget::m_selectionRenderNeeded
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget23m_selectionRenderNeeded(
+    GLWidget *self,
+    bool value) {
+  self->m_selectionRenderNeeded = value;
+}
+
+//  reads the data member QPoint GLWidget::m_mousePressPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_8GLWidget15m_mousePressPos(GLWidget *self) {
+  return &self->m_mousePressPos;
+}
+
+//  writes the data member QPoint GLWidget::m_mousePressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget15m_mousePressPos(
+    GLWidget *self,
+    const QPoint *value) {
+  self->m_mousePressPos = *value;
+}
+
+//  reads the data member bool GLWidget::m_mousePressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8GLWidget14m_mousePressed(GLWidget *self) {
+  return self->m_mousePressed;
+}
+
+//  writes the data member bool GLWidget::m_mousePressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget14m_mousePressed(GLWidget *self, bool value) {
+  self->m_mousePressed = value;
+}
+
+//  reads the data member QXYSeries * GLWidget::m_lastPressSeries
+extern "C" Q_DECL_EXPORT
+QXYSeries *ritual_get_8GLWidget17m_lastPressSeries(GLWidget *self) {
+  return self->m_lastPressSeries;
+}
+
+//  writes the data member QXYSeries * GLWidget::m_lastPressSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget17m_lastPressSeries(
+    GLWidget *self,
+    QXYSeries *value) {
+  self->m_lastPressSeries = value;
+}
+
+//  reads the data member QXYSeries * GLWidget::m_lastHoverSeries
+extern "C" Q_DECL_EXPORT
+QXYSeries *ritual_get_8GLWidget17m_lastHoverSeries(GLWidget *self) {
+  return self->m_lastHoverSeries;
+}
+
+//  writes the data member QXYSeries * GLWidget::m_lastHoverSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_8GLWidget17m_lastHoverSeries(
+    GLWidget *self,
+    QXYSeries *value) {
+  self->m_lastHoverSeries = value;
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

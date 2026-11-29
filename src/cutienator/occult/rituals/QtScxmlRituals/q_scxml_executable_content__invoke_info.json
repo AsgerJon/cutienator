@@ -7,6 +7,50 @@
   "sigils": {
     "ritual_ZN23QScxmlExecutableContent10InvokeInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent10InvokeInfoC1Ev": ["address"],
+    "ritual_ZN23QScxmlExecutableContent10InvokeInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo2id": ["int", "address"],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo2id": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo6prefix": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo6prefix": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo8location": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo8location": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo7context": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo7context": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo4expr": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo4expr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo8finalize": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo8finalize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10InvokeInfo11autoforward": [
+      "bool", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10InvokeInfo11autoforward": [
+      "nothing", "address", "bool"
     ]
   }
 }

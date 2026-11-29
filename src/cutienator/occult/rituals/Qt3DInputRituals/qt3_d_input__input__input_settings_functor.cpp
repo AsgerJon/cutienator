@@ -161,3 +161,24 @@ Qt3DCore::QBackendNode *ritual_own_ZNK9Qt3DInput5Input20InputSettingsFunctor3get
     const Qt3DCore::QNodeId *id) {
   return self->Qt3DInput::Input::InputSettingsFunctor::get(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::InputSettingsFunctor::m_handler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input20InputSettingsFunctor9m_handler(
+    Qt3DInput::Input::InputSettingsFunctor *self) {
+  return self->m_handler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::InputSettingsFunctor::m_handler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input20InputSettingsFunctor9m_handler(
+    Qt3DInput::Input::InputSettingsFunctor *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_handler = value;
+}

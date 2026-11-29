@@ -14,6 +14,10 @@
     "ritual_ZNK12QResizeEvent4sizeEv": ["address", "address"],
     "ritual_ZNK12QResizeEvent7oldSizeEv": ["address", "address"],
     "ritual_take_QResizeEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK12QResizeEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK12QResizeEvent5cloneEv": ["address", "address"],
+    "ritual_get_12QResizeEvent6m_size": ["address", "address"],
+    "ritual_set_12QResizeEvent6m_size": ["nothing", "address", "address"],
+    "ritual_get_12QResizeEvent9m_oldSize": ["address", "address"],
+    "ritual_set_12QResizeEvent9m_oldSize": ["nothing", "address", "address"]
   }
 }

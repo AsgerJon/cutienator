@@ -17,10 +17,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from . import QHttpNetworkHeaderPrivate, QHttpNetworkRequest
+from . import QHttpNetworkHeaderPrivate, QHttpNetworkRequest, QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -31,6 +33,10 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QUrl = WAIT['QUrl']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
@@ -52,7 +58,13 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
 
   Every function of Qt's QHttpNetworkRequestPrivate that has a ritual and
   that Python can call so far, 2 names in all: '__eq__', 'header'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QHttpNetworkRequestPrivate that Python can read are attributes, 17 in all:
+  'operation', 'customVerb', 'fullLocalServerName', 'priority',
+  'uploadByteDevice', 'autoDecompress', 'pipeliningAllowed', 'http2Allowed',
+  'http2Direct', 'h2cAllowed', 'withCredentials', 'ssl', 'preConnect',
+  'needResendWithCredentials', 'redirectCount', 'redirectPolicy',
+  'peerVerifyName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,6 +145,28 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QHttpNetworkRequestPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  operation = Field()
+  customVerb = Field()
+  fullLocalServerName = Field()
+  priority = Field()
+  uploadByteDevice = Field()
+  autoDecompress = Field()
+  pipeliningAllowed = Field()
+  http2Allowed = Field()
+  http2Direct = Field()
+  h2cAllowed = Field()
+  withCredentials = Field()
+  ssl = Field()
+  preConnect = Field()
+  needResendWithCredentials = Field()
+  redirectCount = Field()
+  redirectPolicy = Field()
+  peerVerifyName = Field()
 
   #  Virtual Variables
 
@@ -140,9 +174,454 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @operation.GET
+  def _getOperation(self) -> QHttpNetworkRequest.Operation:
+    """
+    Reads Qt's data member 'QHttpNetworkRequest::Operation
+    QHttpNetworkRequestPrivate::operation'.
+    """
+    #  reads the data member QHttpNetworkRequest::Operation
+    #      QHttpNetworkRequestPrivate::operation
+    return QHttpNetworkRequest.Operation(self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate9operation',
+    ))
+
+  @customVerb.GET
+  def _getCustomVerb(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QHttpNetworkRequestPrivate::customVerb' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QHttpNetworkRequestPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QHttpNetworkRequestPrivate::customVerb
+    address = self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate10customVerb',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @fullLocalServerName.GET
+  def _getFullLocalServerName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHttpNetworkRequestPrivate::fullLocalServerName'.
+    """
+    #  reads the data member QString
+    #      QHttpNetworkRequestPrivate::fullLocalServerName
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate19fullLocalServerName',
+    )
+
+  @priority.GET
+  def _getPriority(self) -> QHttpNetworkRequest.Priority:
+    """
+    Reads Qt's data member 'QHttpNetworkRequest::Priority
+    QHttpNetworkRequestPrivate::priority'.
+    """
+    #  reads the data member QHttpNetworkRequest::Priority
+    #      QHttpNetworkRequestPrivate::priority
+    return QHttpNetworkRequest.Priority(self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate8priority',
+    ))
+
+  @uploadByteDevice.GET
+  def _getUploadByteDevice(self) -> Optional[QNonContiguousByteDevice]:
+    """
+    Reads Qt's data member 'QNonContiguousByteDevice *
+    QHttpNetworkRequestPrivate::uploadByteDevice'.
+    """
+    #  reads the data member QNonContiguousByteDevice *
+    #      QHttpNetworkRequestPrivate::uploadByteDevice
+    address = self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate16uploadByteDevice',
+    )
+    from ..QtCore import QNonContiguousByteDevice
+    return QNonContiguousByteDevice._cuteAt(address)
+
+  @autoDecompress.GET
+  def _getAutoDecompress(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkRequestPrivate::autoDecompress'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::autoDecompress
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate14autoDecompress',
+    )
+
+  @pipeliningAllowed.GET
+  def _getPipeliningAllowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkRequestPrivate::pipeliningAllowed'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkRequestPrivate::pipeliningAllowed
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate17pipeliningAllowed',
+    )
+
+  @http2Allowed.GET
+  def _getHttp2Allowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkRequestPrivate::http2Allowed'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::http2Allowed
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate12http2Allowed',
+    )
+
+  @http2Direct.GET
+  def _getHttp2Direct(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkRequestPrivate::http2Direct'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::http2Direct
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate11http2Direct',
+    )
+
+  @h2cAllowed.GET
+  def _getH2cAllowed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkRequestPrivate::h2cAllowed'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::h2cAllowed
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate10h2cAllowed',
+    )
+
+  @withCredentials.GET
+  def _getWithCredentials(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkRequestPrivate::withCredentials'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::withCredentials
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate15withCredentials',
+    )
+
+  @ssl.GET
+  def _getSsl(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkRequestPrivate::ssl'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::ssl
+    return self.uglySide.call('ritual_get_26QHttpNetworkRequestPrivate3ssl')
+
+  @preConnect.GET
+  def _getPreConnect(self) -> bool:
+    """
+    Reads Qt's data member 'bool QHttpNetworkRequestPrivate::preConnect'.
+    """
+    #  reads the data member bool QHttpNetworkRequestPrivate::preConnect
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate10preConnect',
+    )
+
+  @needResendWithCredentials.GET
+  def _getNeedResendWithCredentials(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QHttpNetworkRequestPrivate::needResendWithCredentials'.
+    """
+    #  reads the data member bool
+    #      QHttpNetworkRequestPrivate::needResendWithCredentials
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate25needResendWithCredentials',
+    )
+
+  @redirectCount.GET
+  def _getRedirectCount(self) -> int:
+    """
+    Reads Qt's data member 'int QHttpNetworkRequestPrivate::redirectCount'.
+    """
+    #  reads the data member int QHttpNetworkRequestPrivate::redirectCount
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate13redirectCount',
+    )
+
+  @redirectPolicy.GET
+  def _getRedirectPolicy(self) -> QNetworkRequest.RedirectPolicy:
+    """
+    Reads Qt's data member 'QNetworkRequest::RedirectPolicy
+    QHttpNetworkRequestPrivate::redirectPolicy'.
+    """
+    #  reads the data member QNetworkRequest::RedirectPolicy
+    #      QHttpNetworkRequestPrivate::redirectPolicy
+    return QNetworkRequest.RedirectPolicy(self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate14redirectPolicy',
+    ))
+
+  @peerVerifyName.GET
+  def _getPeerVerifyName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QHttpNetworkRequestPrivate::peerVerifyName'.
+    """
+    #  reads the data member QString
+    #      QHttpNetworkRequestPrivate::peerVerifyName
+    return self.uglySide.call(
+        'ritual_get_26QHttpNetworkRequestPrivate14peerVerifyName',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @operation.SET
+  def _setOperation(self, value: QHttpNetworkRequest.Operation) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkRequest::Operation
+    QHttpNetworkRequestPrivate::operation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkRequest.Operation):
+      raise TypeException('operation', value, QHttpNetworkRequest.Operation)
+    #  writes the data member QHttpNetworkRequest::Operation
+    #      QHttpNetworkRequestPrivate::operation
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate9operation', value.value,
+    )
+
+  @customVerb.SET
+  def _setCustomVerb(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QHttpNetworkRequestPrivate::customVerb'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('customVerb', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QHttpNetworkRequestPrivate::customVerb
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate10customVerb',
+        self._valueOf(value),
+    )
+
+  @fullLocalServerName.SET
+  def _setFullLocalServerName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpNetworkRequestPrivate::fullLocalServerName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('fullLocalServerName', value, str)
+    #  writes the data member QString
+    #      QHttpNetworkRequestPrivate::fullLocalServerName
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate19fullLocalServerName',
+        value,
+    )
+
+  @priority.SET
+  def _setPriority(self, value: QHttpNetworkRequest.Priority) -> None:
+    """
+    Writes Qt's data member 'QHttpNetworkRequest::Priority
+    QHttpNetworkRequestPrivate::priority'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QHttpNetworkRequest.Priority):
+      raise TypeException('priority', value, QHttpNetworkRequest.Priority)
+    #  writes the data member QHttpNetworkRequest::Priority
+    #      QHttpNetworkRequestPrivate::priority
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate8priority', value.value,
+    )
+
+  @uploadByteDevice.SET
+  def _setUploadByteDevice(self, value: QNonContiguousByteDevice) -> None:
+    """
+    Writes Qt's data member 'QNonContiguousByteDevice *
+    QHttpNetworkRequestPrivate::uploadByteDevice'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QNonContiguousByteDevice
+    if not isinstance(value, (QNonContiguousByteDevice, NoneType)):
+      raise TypeException(
+          'uploadByteDevice', value, QNonContiguousByteDevice, NoneType)
+    #  writes the data member QNonContiguousByteDevice *
+    #      QHttpNetworkRequestPrivate::uploadByteDevice
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate16uploadByteDevice',
+        self._addressOf(value),
+    )
+
+  @autoDecompress.SET
+  def _setAutoDecompress(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkRequestPrivate::autoDecompress'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoDecompress', value, bool)
+    #  writes the data member bool QHttpNetworkRequestPrivate::autoDecompress
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate14autoDecompress', value,
+    )
+
+  @pipeliningAllowed.SET
+  def _setPipeliningAllowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkRequestPrivate::pipeliningAllowed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pipeliningAllowed', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkRequestPrivate::pipeliningAllowed
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate17pipeliningAllowed', value,
+    )
+
+  @http2Allowed.SET
+  def _setHttp2Allowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkRequestPrivate::http2Allowed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('http2Allowed', value, bool)
+    #  writes the data member bool QHttpNetworkRequestPrivate::http2Allowed
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate12http2Allowed', value,
+    )
+
+  @http2Direct.SET
+  def _setHttp2Direct(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkRequestPrivate::http2Direct'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('http2Direct', value, bool)
+    #  writes the data member bool QHttpNetworkRequestPrivate::http2Direct
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate11http2Direct', value,
+    )
+
+  @h2cAllowed.SET
+  def _setH2cAllowed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkRequestPrivate::h2cAllowed'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('h2cAllowed', value, bool)
+    #  writes the data member bool QHttpNetworkRequestPrivate::h2cAllowed
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate10h2cAllowed', value,
+    )
+
+  @withCredentials.SET
+  def _setWithCredentials(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkRequestPrivate::withCredentials'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('withCredentials', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkRequestPrivate::withCredentials
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate15withCredentials', value,
+    )
+
+  @ssl.SET
+  def _setSsl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkRequestPrivate::ssl'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ssl', value, bool)
+    #  writes the data member bool QHttpNetworkRequestPrivate::ssl
+    self.uglySide.call('ritual_set_26QHttpNetworkRequestPrivate3ssl', value)
+
+  @preConnect.SET
+  def _setPreConnect(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QHttpNetworkRequestPrivate::preConnect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('preConnect', value, bool)
+    #  writes the data member bool QHttpNetworkRequestPrivate::preConnect
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate10preConnect', value,
+    )
+
+  @needResendWithCredentials.SET
+  def _setNeedResendWithCredentials(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QHttpNetworkRequestPrivate::needResendWithCredentials'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('needResendWithCredentials', value, bool)
+    #  writes the data member bool
+    #      QHttpNetworkRequestPrivate::needResendWithCredentials
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate25needResendWithCredentials',
+        value,
+    )
+
+  @redirectCount.SET
+  def _setRedirectCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QHttpNetworkRequestPrivate::redirectCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('redirectCount', value, int)
+    #  writes the data member int QHttpNetworkRequestPrivate::redirectCount
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate13redirectCount', value,
+    )
+
+  @redirectPolicy.SET
+  def _setRedirectPolicy(
+      self,
+      value: QNetworkRequest.RedirectPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest::RedirectPolicy
+    QHttpNetworkRequestPrivate::redirectPolicy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkRequest.RedirectPolicy):
+      raise TypeException(
+          'redirectPolicy', value, QNetworkRequest.RedirectPolicy)
+    #  writes the data member QNetworkRequest::RedirectPolicy
+    #      QHttpNetworkRequestPrivate::redirectPolicy
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate14redirectPolicy',
+        value.value,
+    )
+
+  @peerVerifyName.SET
+  def _setPeerVerifyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QHttpNetworkRequestPrivate::peerVerifyName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('peerVerifyName', value, str)
+    #  writes the data member QString
+    #      QHttpNetworkRequestPrivate::peerVerifyName
+    self.uglySide.call(
+        'ritual_set_26QHttpNetworkRequestPrivate14peerVerifyName', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +630,18 @@ class QHttpNetworkRequestPrivate(QHttpNetworkHeaderPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QHttpNetworkRequestPrivate:
+    """
+    Gives a new QHttpNetworkRequestPrivate made by Qt's copy constructor: a
+    C++ QHttpNetworkRequestPrivate of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QHttpNetworkRequestPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QHttpNetworkRequestPrivate:
+    """As '__copy__': C++ copies a QHttpNetworkRequestPrivate whole."""
+    return QHttpNetworkRequestPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QHttpNetworkRequestPrivate) -> bool:

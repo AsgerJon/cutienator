@@ -12,6 +12,126 @@
     "ritual_ZN22QQuickPinchAreaPrivate4initEv": ["nothing", "address"],
     "ritual_take_QQuickPinchAreaPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate7enabled": ["bool", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate7enabled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate7inPinch": ["bool", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate7inPinch": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate13pinchRejected": ["bool", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate13pinchRejected": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate14pinchActivated": [
+      "bool", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate14pinchActivated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate9initPinch": ["bool", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate9initPinch": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate3id1": ["int", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate3id1": ["nothing", "address", "int"],
+    "ritual_get_22QQuickPinchAreaPrivate5pinch": ["address", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate5pinch": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate16sceneStartPoint1": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate16sceneStartPoint1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate16sceneStartPoint2": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate16sceneStartPoint2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate10lastPoint1": ["address", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate10lastPoint1": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate10lastPoint2": ["address", "address"],
+    "ritual_set_22QQuickPinchAreaPrivate10lastPoint2": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate14pinchStartDist": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate14pinchStartDist": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate15pinchStartScale": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate15pinchStartScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate14pinchLastScale": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate14pinchLastScale": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate18pinchStartRotation": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate18pinchStartRotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate15pinchStartAngle": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate15pinchStartAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate14pinchLastAngle": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate14pinchLastAngle": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate13pinchRotation": [
+      "double", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate13pinchRotation": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate16sceneStartCenter": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate16sceneStartCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate16pinchStartCenter": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate16pinchStartCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate15sceneLastCenter": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate15sceneLastCenter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate13pinchStartPos": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate13pinchStartPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickPinchAreaPrivate11touchPoints": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuickPinchAreaPrivate11touchPoints": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -54,3 +54,76 @@ QSimplexVariable *ritual_ZN16QSimplexVariableaSEOS_(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+#include <QtCore/qlist.h>
+
+//  reads the data member qreal QSimplexVariable::result
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_16QSimplexVariable6result(QSimplexVariable *self) {
+  return self->result;
+}
+
+//  writes the data member qreal QSimplexVariable::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSimplexVariable6result(
+    QSimplexVariable *self,
+    qreal value) {
+  self->result = value;
+}
+
+//  reads the data member int QSimplexVariable::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QSimplexVariable5index(QSimplexVariable *self) {
+  return self->index;
+}
+
+//  writes the data member int QSimplexVariable::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSimplexVariable5index(QSimplexVariable *self, int value) {
+  self->index = value;
+}
+
+//  QList<QSimplexVariable *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QSimplexVariable *> *ritual_list_make_QSimplexVariable_ptr() {
+  return new QList<QSimplexVariable *>();
+}
+
+//  void QList<QSimplexVariable *>::append(const QSimplexVariable * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QSimplexVariable_ptr(
+    QList<QSimplexVariable *> *self,
+    QSimplexVariable *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QSimplexVariable *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QSimplexVariable_ptr(
+    const QList<QSimplexVariable *> *self) {
+  return self->size();
+}
+
+//  const QSimplexVariable * &QList<QSimplexVariable *>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QSimplexVariable *ritual_list_at_QSimplexVariable_ptr(
+    const QList<QSimplexVariable *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QSimplexVariable *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QSimplexVariable_ptr(QList<QSimplexVariable *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

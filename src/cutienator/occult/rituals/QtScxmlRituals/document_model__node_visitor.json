@@ -173,6 +173,8 @@
     ],
     "ritual_own_ZN13DocumentModel11NodeVisitor8endVisitEPNS_5ScxmlE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN13DocumentModel11NodeVisitorC1Ev": ["address"],
+    "ritual_ZN13DocumentModel11NodeVisitorC1ERKS0_": ["address", "address"]
   }
 }

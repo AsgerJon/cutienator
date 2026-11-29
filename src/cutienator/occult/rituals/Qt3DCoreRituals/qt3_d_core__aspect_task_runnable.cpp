@@ -360,3 +360,143 @@ Qt3DCore::RunnableInterface::RunnableType ritual_own_ZNK8Qt3DCore18AspectTaskRun
     const Qt3DCore::AspectTaskRunnable *self) {
   return self->Qt3DCore::AspectTaskRunnable::type();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<AspectTaskRunnable *>
+//      Qt3DCore::AspectTaskRunnable::m_dependers
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::AspectTaskRunnable *> *ritual_get_8Qt3DCore18AspectTaskRunnable11m_dependers(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return &self->m_dependers;
+}
+
+//  writes the data member QList<AspectTaskRunnable *>
+//      Qt3DCore::AspectTaskRunnable::m_dependers
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable11m_dependers(
+    Qt3DCore::AspectTaskRunnable *self,
+    const QList<Qt3DCore::AspectTaskRunnable *> *value) {
+  self->m_dependers = *value;
+}
+
+//  reads the data member int Qt3DCore::AspectTaskRunnable::m_dependerCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore18AspectTaskRunnable15m_dependerCount(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return self->m_dependerCount;
+}
+
+//  writes the data member int Qt3DCore::AspectTaskRunnable::m_dependerCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable15m_dependerCount(
+    Qt3DCore::AspectTaskRunnable *self,
+    int value) {
+  self->m_dependerCount = value;
+}
+
+//  reads the data member QSystemInformationService *
+//      Qt3DCore::AspectTaskRunnable::m_service
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QSystemInformationService *ritual_get_8Qt3DCore18AspectTaskRunnable9m_service(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return self->m_service;
+}
+
+//  writes the data member QSystemInformationService *
+//      Qt3DCore::AspectTaskRunnable::m_service
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable9m_service(
+    Qt3DCore::AspectTaskRunnable *self,
+    Qt3DCore::QSystemInformationService *value) {
+  self->m_service = value;
+}
+
+//  reads the data member QThreadPooler *
+//      Qt3DCore::AspectTaskRunnable::m_pooler
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QThreadPooler *ritual_get_8Qt3DCore18AspectTaskRunnable8m_pooler(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return self->m_pooler;
+}
+
+//  writes the data member QThreadPooler *
+//      Qt3DCore::AspectTaskRunnable::m_pooler
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable8m_pooler(
+    Qt3DCore::AspectTaskRunnable *self,
+    Qt3DCore::QThreadPooler *value) {
+  self->m_pooler = value;
+}
+
+//  reads the data member int Qt3DCore::AspectTaskRunnable::m_id
+extern "C" Q_DECL_EXPORT
+int ritual_get_8Qt3DCore18AspectTaskRunnable4m_id(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return self->m_id;
+}
+
+//  writes the data member int Qt3DCore::AspectTaskRunnable::m_id
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable4m_id(
+    Qt3DCore::AspectTaskRunnable *self,
+    int value) {
+  self->m_id = value;
+}
+
+//  reads the data member bool Qt3DCore::AspectTaskRunnable::m_reserved
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8Qt3DCore18AspectTaskRunnable10m_reserved(
+    Qt3DCore::AspectTaskRunnable *self) {
+  return self->m_reserved;
+}
+
+//  writes the data member bool Qt3DCore::AspectTaskRunnable::m_reserved
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore18AspectTaskRunnable10m_reserved(
+    Qt3DCore::AspectTaskRunnable *self,
+    bool value) {
+  self->m_reserved = value;
+}
+
+//  QList<Qt3DCore::AspectTaskRunnable *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::AspectTaskRunnable *> *ritual_list_make_Qt3DCore__AspectTaskRunnable_ptr() {
+  return new QList<Qt3DCore::AspectTaskRunnable *>();
+}
+
+//  void QList<Qt3DCore::AspectTaskRunnable *>::append(const
+//      Qt3DCore::AspectTaskRunnable * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__AspectTaskRunnable_ptr(
+    QList<Qt3DCore::AspectTaskRunnable *> *self,
+    Qt3DCore::AspectTaskRunnable *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DCore::AspectTaskRunnable *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__AspectTaskRunnable_ptr(
+    const QList<Qt3DCore::AspectTaskRunnable *> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::AspectTaskRunnable * &QList<Qt3DCore::AspectTaskRunnable
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::AspectTaskRunnable *ritual_list_at_Qt3DCore__AspectTaskRunnable_ptr(
+    const QList<Qt3DCore::AspectTaskRunnable *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DCore::AspectTaskRunnable *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__AspectTaskRunnable_ptr(
+    QList<Qt3DCore::AspectTaskRunnable *> *self) {
+  delete self;
+}

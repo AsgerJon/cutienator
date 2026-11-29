@@ -149,3 +149,40 @@ void ritual_ZN23QQmlModelIndexValueTypeD1Ev(QQmlModelIndexValueType *self) {
 }
 
 #endif  // QT_CONFIG(qml_itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_itemmodel)
+
+//  QQmlModelIndexValueType::QQmlModelIndexValueType()
+extern "C" Q_DECL_EXPORT
+QQmlModelIndexValueType *ritual_ZN23QQmlModelIndexValueTypeC1Ev() {
+  return new QQmlModelIndexValueType();
+}
+
+//  QQmlModelIndexValueType::QQmlModelIndexValueType(const
+//      QQmlModelIndexValueType &other)
+extern "C" Q_DECL_EXPORT
+QQmlModelIndexValueType *ritual_ZN23QQmlModelIndexValueTypeC1ERKS_(
+    const QQmlModelIndexValueType *other) {
+  return new QQmlModelIndexValueType(*other);
+}
+
+//  reads the data member QModelIndex QQmlModelIndexValueType::v
+extern "C" Q_DECL_EXPORT
+QModelIndex *ritual_get_23QQmlModelIndexValueType1v(
+    QQmlModelIndexValueType *self) {
+  return &self->v;
+}
+
+//  writes the data member QModelIndex QQmlModelIndexValueType::v
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QQmlModelIndexValueType1v(
+    QQmlModelIndexValueType *self,
+    const QModelIndex *value) {
+  self->v = *value;
+}
+
+#endif  // QT_CONFIG(qml_itemmodel)

@@ -36,3 +36,36 @@ void ritual_ZN14QObjectPrivate12SignalVectorD1Ev(
     QObjectPrivate::SignalVector *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QObjectPrivate::SignalVector::SignalVector()
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::SignalVector *ritual_ZN14QObjectPrivate12SignalVectorC1Ev() {
+  return new QObjectPrivate::SignalVector();
+}
+
+//  QObjectPrivate::SignalVector::SignalVector(const
+//      QObjectPrivate::SignalVector &other)
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::SignalVector *ritual_ZN14QObjectPrivate12SignalVectorC1ERKS0_(
+    const QObjectPrivate::SignalVector *other) {
+  return new QObjectPrivate::SignalVector(*other);
+}
+
+//  reads the data member quintptr QObjectPrivate::SignalVector::allocated
+extern "C" Q_DECL_EXPORT
+quintptr ritual_get_14QObjectPrivate12SignalVector9allocated(
+    QObjectPrivate::SignalVector *self) {
+  return self->allocated;
+}
+
+//  writes the data member quintptr QObjectPrivate::SignalVector::allocated
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate12SignalVector9allocated(
+    QObjectPrivate::SignalVector *self,
+    quintptr value) {
+  self->allocated = value;
+}

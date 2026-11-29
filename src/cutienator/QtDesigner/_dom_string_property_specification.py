@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class DomStringPropertySpecification(CuteMixin, metaclass=MetaCute):
   'clearAttributeName', 'hasAttributeType', 'attributeType',
   'setAttributeType', 'clearAttributeType', 'hasAttributeNotr',
   'attributeNotr', 'setAttributeNotr', 'clearAttributeNotr'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  DomStringPropertySpecification that Python can read are attributes, 6 in
+  all: 'm_attr_name', 'm_has_attr_name', 'm_attr_type', 'm_has_attr_type',
+  'm_attr_notr', 'm_has_attr_notr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,95 @@ class DomStringPropertySpecification(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomStringPropertySpecification, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_attr_name = Field()
+  m_has_attr_name = Field()
+  m_attr_type = Field()
+  m_has_attr_type = Field()
+  m_attr_notr = Field()
+  m_has_attr_notr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.GET
+  def _getM_attr_name(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    DomStringPropertySpecification::m_attr_name'.
+    """
+    #  reads the data member QString
+    #      DomStringPropertySpecification::m_attr_name
+    return self.uglySide.call(
+        'ritual_get_30DomStringPropertySpecification11m_attr_name',
+    )
+
+  @m_has_attr_name.GET
+  def _getM_has_attr_name(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    DomStringPropertySpecification::m_has_attr_name'.
+    """
+    #  reads the data member bool
+    #      DomStringPropertySpecification::m_has_attr_name
+    return self.uglySide.call(
+        'ritual_get_30DomStringPropertySpecification15m_has_attr_name',
+    )
+
+  @m_attr_type.GET
+  def _getM_attr_type(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    DomStringPropertySpecification::m_attr_type'.
+    """
+    #  reads the data member QString
+    #      DomStringPropertySpecification::m_attr_type
+    return self.uglySide.call(
+        'ritual_get_30DomStringPropertySpecification11m_attr_type',
+    )
+
+  @m_has_attr_type.GET
+  def _getM_has_attr_type(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    DomStringPropertySpecification::m_has_attr_type'.
+    """
+    #  reads the data member bool
+    #      DomStringPropertySpecification::m_has_attr_type
+    return self.uglySide.call(
+        'ritual_get_30DomStringPropertySpecification15m_has_attr_type',
+    )
+
+  @m_attr_notr.GET
+  def _getM_attr_notr(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    DomStringPropertySpecification::m_attr_notr'.
+    """
+    #  reads the data member QString
+    #      DomStringPropertySpecification::m_attr_notr
+    return self.uglySide.call(
+        'ritual_get_30DomStringPropertySpecification11m_attr_notr',
+    )
+
+  @m_has_attr_notr.GET
+  def _getM_has_attr_notr(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    DomStringPropertySpecification::m_has_attr_notr'.
+    """
+    #  reads the data member bool
+    #      DomStringPropertySpecification::m_has_attr_notr
+    return self.uglySide.call(
+        'ritual_get_30DomStringPropertySpecification15m_has_attr_notr',
+    )
 
   def hasAttributeName(self) -> bool:
     """
@@ -195,6 +283,99 @@ class DomStringPropertySpecification(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_name.SET
+  def _setM_attr_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    DomStringPropertySpecification::m_attr_name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_name', value, str)
+    #  writes the data member QString
+    #      DomStringPropertySpecification::m_attr_name
+    self.uglySide.call(
+        'ritual_set_30DomStringPropertySpecification11m_attr_name', value,
+    )
+
+  @m_has_attr_name.SET
+  def _setM_has_attr_name(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    DomStringPropertySpecification::m_has_attr_name'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_name', value, bool)
+    #  writes the data member bool
+    #      DomStringPropertySpecification::m_has_attr_name
+    self.uglySide.call(
+        'ritual_set_30DomStringPropertySpecification15m_has_attr_name',
+        value,
+    )
+
+  @m_attr_type.SET
+  def _setM_attr_type(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    DomStringPropertySpecification::m_attr_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_type', value, str)
+    #  writes the data member QString
+    #      DomStringPropertySpecification::m_attr_type
+    self.uglySide.call(
+        'ritual_set_30DomStringPropertySpecification11m_attr_type', value,
+    )
+
+  @m_has_attr_type.SET
+  def _setM_has_attr_type(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    DomStringPropertySpecification::m_has_attr_type'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_type', value, bool)
+    #  writes the data member bool
+    #      DomStringPropertySpecification::m_has_attr_type
+    self.uglySide.call(
+        'ritual_set_30DomStringPropertySpecification15m_has_attr_type',
+        value,
+    )
+
+  @m_attr_notr.SET
+  def _setM_attr_notr(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    DomStringPropertySpecification::m_attr_notr'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_notr', value, str)
+    #  writes the data member QString
+    #      DomStringPropertySpecification::m_attr_notr
+    self.uglySide.call(
+        'ritual_set_30DomStringPropertySpecification11m_attr_notr', value,
+    )
+
+  @m_has_attr_notr.SET
+  def _setM_has_attr_notr(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    DomStringPropertySpecification::m_has_attr_notr'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_notr', value, bool)
+    #  writes the data member bool
+    #      DomStringPropertySpecification::m_has_attr_notr
+    self.uglySide.call(
+        'ritual_set_30DomStringPropertySpecification15m_has_attr_notr',
+        value,
+    )
 
   @overload(str)
   def setAttributeName(self, a: str) -> None:

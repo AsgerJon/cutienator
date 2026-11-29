@@ -28,3 +28,62 @@ const QQmlFilterBase *ritual_ZNK21QQmlFilterBasePrivate6q_funcEv(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  QQmlFilterBasePrivate::QQmlFilterBasePrivate()
+extern "C" Q_DECL_EXPORT
+QQmlFilterBasePrivate *ritual_ZN21QQmlFilterBasePrivateC1Ev() {
+  return new QQmlFilterBasePrivate();
+}
+
+//  reads the data member bool QQmlFilterBasePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQmlFilterBasePrivate9m_enabled(
+    QQmlFilterBasePrivate *self) {
+  return self->m_enabled;
+}
+
+//  writes the data member bool QQmlFilterBasePrivate::m_enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlFilterBasePrivate9m_enabled(
+    QQmlFilterBasePrivate *self,
+    bool value) {
+  self->m_enabled = value;
+}
+
+//  reads the data member bool QQmlFilterBasePrivate::m_inverted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QQmlFilterBasePrivate10m_inverted(
+    QQmlFilterBasePrivate *self) {
+  return self->m_inverted;
+}
+
+//  writes the data member bool QQmlFilterBasePrivate::m_inverted
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlFilterBasePrivate10m_inverted(
+    QQmlFilterBasePrivate *self,
+    bool value) {
+  self->m_inverted = value;
+}
+
+//  reads the data member int QQmlFilterBasePrivate::m_filterColumn
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QQmlFilterBasePrivate14m_filterColumn(
+    QQmlFilterBasePrivate *self) {
+  return self->m_filterColumn;
+}
+
+//  writes the data member int QQmlFilterBasePrivate::m_filterColumn
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QQmlFilterBasePrivate14m_filterColumn(
+    QQmlFilterBasePrivate *self,
+    int value) {
+  self->m_filterColumn = value;
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

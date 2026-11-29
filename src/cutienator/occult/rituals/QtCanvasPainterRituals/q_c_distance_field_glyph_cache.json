@@ -44,6 +44,34 @@
     ],
     "ritual_ZeqRKN25QCDistanceFieldGlyphCache7FontKeyES2_": [
       "bool", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache16m_lastFontEngine": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache16m_lastFontEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache17m_lastFontKeyData": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache17m_lastFontKeyData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache5m_rhi": ["address", "address"],
+    "ritual_set_25QCDistanceFieldGlyphCache5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache12m_colorCache": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache12m_colorCache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture": [
+      "address", "address"
+    ],
+    "ritual_set_25QCDistanceFieldGlyphCache23m_prevColorGlyphTexture": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -905,3 +905,642 @@ void ritual_ZN19QTextHtmlParserNodeD1Ev(QTextHtmlParserNode *self) {
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#include <QtGui/qtextformat.h>
+#include <QtGui/qbrush.h>
+#include <QtCore/qlist.h>
+
+//  QTextHtmlParserNode::QTextHtmlParserNode(const QTextHtmlParserNode
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTextHtmlParserNode *ritual_ZN19QTextHtmlParserNodeC1ERKS_(
+    const QTextHtmlParserNode *other) {
+  return new QTextHtmlParserNode(*other);
+}
+
+//  reads the data member QString QTextHtmlParserNode::tag
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextHtmlParserNode3tag(QTextHtmlParserNode *self) {
+  return new QString(self->tag);
+}
+
+//  writes the data member QString QTextHtmlParserNode::tag
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode3tag(
+    QTextHtmlParserNode *self,
+    const QString *value) {
+  self->tag = *value;
+}
+
+//  reads the data member QString QTextHtmlParserNode::text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextHtmlParserNode4text(QTextHtmlParserNode *self) {
+  return new QString(self->text);
+}
+
+//  writes the data member QString QTextHtmlParserNode::text
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode4text(
+    QTextHtmlParserNode *self,
+    const QString *value) {
+  self->text = *value;
+}
+
+//  reads the data member QStringList QTextHtmlParserNode::attributes
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_19QTextHtmlParserNode10attributes(
+    QTextHtmlParserNode *self) {
+  return &self->attributes;
+}
+
+//  writes the data member QStringList QTextHtmlParserNode::attributes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode10attributes(
+    QTextHtmlParserNode *self,
+    const QList<QString> *value) {
+  self->attributes = *value;
+}
+
+//  reads the data member int QTextHtmlParserNode::parent
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextHtmlParserNode6parent(QTextHtmlParserNode *self) {
+  return self->parent;
+}
+
+//  writes the data member int QTextHtmlParserNode::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode6parent(
+    QTextHtmlParserNode *self,
+    int value) {
+  self->parent = value;
+}
+
+//  reads the data member QList<int> QTextHtmlParserNode::children
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_19QTextHtmlParserNode8children(
+    QTextHtmlParserNode *self) {
+  return &self->children;
+}
+
+//  writes the data member QList<int> QTextHtmlParserNode::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode8children(
+    QTextHtmlParserNode *self,
+    const QList<int> *value) {
+  self->children = *value;
+}
+
+//  reads the data member QTextHTMLElements QTextHtmlParserNode::id
+extern "C" Q_DECL_EXPORT
+QTextHTMLElements ritual_get_19QTextHtmlParserNode2id(
+    QTextHtmlParserNode *self) {
+  return self->id;
+}
+
+//  writes the data member QTextHTMLElements QTextHtmlParserNode::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode2id(
+    QTextHtmlParserNode *self,
+    QTextHTMLElements value) {
+  self->id = value;
+}
+
+//  reads the data member QTextCharFormat QTextHtmlParserNode::charFormat
+extern "C" Q_DECL_EXPORT
+QTextCharFormat *ritual_get_19QTextHtmlParserNode10charFormat(
+    QTextHtmlParserNode *self) {
+  return &self->charFormat;
+}
+
+//  writes the data member QTextCharFormat QTextHtmlParserNode::charFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode10charFormat(
+    QTextHtmlParserNode *self,
+    const QTextCharFormat *value) {
+  self->charFormat = *value;
+}
+
+//  reads the data member QTextBlockFormat QTextHtmlParserNode::blockFormat
+extern "C" Q_DECL_EXPORT
+QTextBlockFormat *ritual_get_19QTextHtmlParserNode11blockFormat(
+    QTextHtmlParserNode *self) {
+  return &self->blockFormat;
+}
+
+//  writes the data member QTextBlockFormat QTextHtmlParserNode::blockFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11blockFormat(
+    QTextHtmlParserNode *self,
+    const QTextBlockFormat *value) {
+  self->blockFormat = *value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::cssFloat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode8cssFloat(QTextHtmlParserNode *self) {
+  return self->cssFloat;
+}
+
+//  writes the data member uint QTextHtmlParserNode::cssFloat
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode8cssFloat(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->cssFloat = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::hasOwnListStyle
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode15hasOwnListStyle(
+    QTextHtmlParserNode *self) {
+  return self->hasOwnListStyle;
+}
+
+//  writes the data member uint QTextHtmlParserNode::hasOwnListStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode15hasOwnListStyle(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->hasOwnListStyle = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::hasOwnLineHeightType
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode20hasOwnLineHeightType(
+    QTextHtmlParserNode *self) {
+  return self->hasOwnLineHeightType;
+}
+
+//  writes the data member uint QTextHtmlParserNode::hasOwnLineHeightType
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode20hasOwnLineHeightType(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->hasOwnLineHeightType = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::hasLineHeightMultiplier
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode23hasLineHeightMultiplier(
+    QTextHtmlParserNode *self) {
+  return self->hasLineHeightMultiplier;
+}
+
+//  writes the data member uint QTextHtmlParserNode::hasLineHeightMultiplier
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode23hasLineHeightMultiplier(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->hasLineHeightMultiplier = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::hasCssListIndent
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode16hasCssListIndent(
+    QTextHtmlParserNode *self) {
+  return self->hasCssListIndent;
+}
+
+//  writes the data member uint QTextHtmlParserNode::hasCssListIndent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode16hasCssListIndent(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->hasCssListIndent = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::isEmptyParagraph
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode16isEmptyParagraph(
+    QTextHtmlParserNode *self) {
+  return self->isEmptyParagraph;
+}
+
+//  writes the data member uint QTextHtmlParserNode::isEmptyParagraph
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode16isEmptyParagraph(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->isEmptyParagraph = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::isTextFrame
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode11isTextFrame(
+    QTextHtmlParserNode *self) {
+  return self->isTextFrame;
+}
+
+//  writes the data member uint QTextHtmlParserNode::isTextFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11isTextFrame(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->isTextFrame = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::isRootFrame
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode11isRootFrame(
+    QTextHtmlParserNode *self) {
+  return self->isRootFrame;
+}
+
+//  writes the data member uint QTextHtmlParserNode::isRootFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11isRootFrame(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->isRootFrame = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::displayMode
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode11displayMode(
+    QTextHtmlParserNode *self) {
+  return self->displayMode;
+}
+
+//  writes the data member uint QTextHtmlParserNode::displayMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11displayMode(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->displayMode = value;
+}
+
+//  reads the data member uint QTextHtmlParserNode::hasHref
+extern "C" Q_DECL_EXPORT
+uint ritual_get_19QTextHtmlParserNode7hasHref(QTextHtmlParserNode *self) {
+  return self->hasHref;
+}
+
+//  writes the data member uint QTextHtmlParserNode::hasHref
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode7hasHref(
+    QTextHtmlParserNode *self,
+    uint value) {
+  self->hasHref = value;
+}
+
+//  reads the data member QTextListFormat::Style
+//      QTextHtmlParserNode::listStyle
+extern "C" Q_DECL_EXPORT
+QTextListFormat::Style ritual_get_19QTextHtmlParserNode9listStyle(
+    QTextHtmlParserNode *self) {
+  return self->listStyle;
+}
+
+//  writes the data member QTextListFormat::Style
+//      QTextHtmlParserNode::listStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode9listStyle(
+    QTextHtmlParserNode *self,
+    QTextListFormat::Style value) {
+  self->listStyle = value;
+}
+
+//  reads the data member int QTextHtmlParserNode::listStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextHtmlParserNode9listStart(QTextHtmlParserNode *self) {
+  return self->listStart;
+}
+
+//  writes the data member int QTextHtmlParserNode::listStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode9listStart(
+    QTextHtmlParserNode *self,
+    int value) {
+  self->listStart = value;
+}
+
+//  reads the data member QString QTextHtmlParserNode::textListNumberPrefix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextHtmlParserNode20textListNumberPrefix(
+    QTextHtmlParserNode *self) {
+  return new QString(self->textListNumberPrefix);
+}
+
+//  writes the data member QString QTextHtmlParserNode::textListNumberPrefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode20textListNumberPrefix(
+    QTextHtmlParserNode *self,
+    const QString *value) {
+  self->textListNumberPrefix = *value;
+}
+
+//  reads the data member QString QTextHtmlParserNode::textListNumberSuffix
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextHtmlParserNode20textListNumberSuffix(
+    QTextHtmlParserNode *self) {
+  return new QString(self->textListNumberSuffix);
+}
+
+//  writes the data member QString QTextHtmlParserNode::textListNumberSuffix
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode20textListNumberSuffix(
+    QTextHtmlParserNode *self,
+    const QString *value) {
+  self->textListNumberSuffix = *value;
+}
+
+//  reads the data member QString QTextHtmlParserNode::imageName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextHtmlParserNode9imageName(
+    QTextHtmlParserNode *self) {
+  return new QString(self->imageName);
+}
+
+//  writes the data member QString QTextHtmlParserNode::imageName
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode9imageName(
+    QTextHtmlParserNode *self,
+    const QString *value) {
+  self->imageName = *value;
+}
+
+//  reads the data member QString QTextHtmlParserNode::imageAlt
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QTextHtmlParserNode8imageAlt(
+    QTextHtmlParserNode *self) {
+  return new QString(self->imageAlt);
+}
+
+//  writes the data member QString QTextHtmlParserNode::imageAlt
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode8imageAlt(
+    QTextHtmlParserNode *self,
+    const QString *value) {
+  self->imageAlt = *value;
+}
+
+//  reads the data member qreal QTextHtmlParserNode::imageWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTextHtmlParserNode10imageWidth(
+    QTextHtmlParserNode *self) {
+  return self->imageWidth;
+}
+
+//  writes the data member qreal QTextHtmlParserNode::imageWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode10imageWidth(
+    QTextHtmlParserNode *self,
+    qreal value) {
+  self->imageWidth = value;
+}
+
+//  reads the data member qreal QTextHtmlParserNode::imageHeight
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTextHtmlParserNode11imageHeight(
+    QTextHtmlParserNode *self) {
+  return self->imageHeight;
+}
+
+//  writes the data member qreal QTextHtmlParserNode::imageHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11imageHeight(
+    QTextHtmlParserNode *self,
+    qreal value) {
+  self->imageHeight = value;
+}
+
+//  reads the data member QTextLength QTextHtmlParserNode::width
+extern "C" Q_DECL_EXPORT
+QTextLength *ritual_get_19QTextHtmlParserNode5width(
+    QTextHtmlParserNode *self) {
+  return &self->width;
+}
+
+//  writes the data member QTextLength QTextHtmlParserNode::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode5width(
+    QTextHtmlParserNode *self,
+    const QTextLength *value) {
+  self->width = *value;
+}
+
+//  reads the data member QTextLength QTextHtmlParserNode::height
+extern "C" Q_DECL_EXPORT
+QTextLength *ritual_get_19QTextHtmlParserNode6height(
+    QTextHtmlParserNode *self) {
+  return &self->height;
+}
+
+//  writes the data member QTextLength QTextHtmlParserNode::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode6height(
+    QTextHtmlParserNode *self,
+    const QTextLength *value) {
+  self->height = *value;
+}
+
+//  reads the data member qreal QTextHtmlParserNode::tableBorder
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTextHtmlParserNode11tableBorder(
+    QTextHtmlParserNode *self) {
+  return self->tableBorder;
+}
+
+//  writes the data member qreal QTextHtmlParserNode::tableBorder
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11tableBorder(
+    QTextHtmlParserNode *self,
+    qreal value) {
+  self->tableBorder = value;
+}
+
+//  reads the data member int QTextHtmlParserNode::tableCellRowSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextHtmlParserNode16tableCellRowSpan(
+    QTextHtmlParserNode *self) {
+  return self->tableCellRowSpan;
+}
+
+//  writes the data member int QTextHtmlParserNode::tableCellRowSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode16tableCellRowSpan(
+    QTextHtmlParserNode *self,
+    int value) {
+  self->tableCellRowSpan = value;
+}
+
+//  reads the data member int QTextHtmlParserNode::tableCellColSpan
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextHtmlParserNode16tableCellColSpan(
+    QTextHtmlParserNode *self) {
+  return self->tableCellColSpan;
+}
+
+//  writes the data member int QTextHtmlParserNode::tableCellColSpan
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode16tableCellColSpan(
+    QTextHtmlParserNode *self,
+    int value) {
+  self->tableCellColSpan = value;
+}
+
+//  reads the data member qreal QTextHtmlParserNode::tableCellSpacing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTextHtmlParserNode16tableCellSpacing(
+    QTextHtmlParserNode *self) {
+  return self->tableCellSpacing;
+}
+
+//  writes the data member qreal QTextHtmlParserNode::tableCellSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode16tableCellSpacing(
+    QTextHtmlParserNode *self,
+    qreal value) {
+  self->tableCellSpacing = value;
+}
+
+//  reads the data member qreal QTextHtmlParserNode::tableCellPadding
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_19QTextHtmlParserNode16tableCellPadding(
+    QTextHtmlParserNode *self) {
+  return self->tableCellPadding;
+}
+
+//  writes the data member qreal QTextHtmlParserNode::tableCellPadding
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode16tableCellPadding(
+    QTextHtmlParserNode *self,
+    qreal value) {
+  self->tableCellPadding = value;
+}
+
+//  reads the data member QBrush QTextHtmlParserNode::borderBrush
+extern "C" Q_DECL_EXPORT
+QBrush *ritual_get_19QTextHtmlParserNode11borderBrush(
+    QTextHtmlParserNode *self) {
+  return &self->borderBrush;
+}
+
+//  writes the data member QBrush QTextHtmlParserNode::borderBrush
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11borderBrush(
+    QTextHtmlParserNode *self,
+    const QBrush *value) {
+  self->borderBrush = *value;
+}
+
+//  reads the data member QTextFrameFormat::BorderStyle
+//      QTextHtmlParserNode::borderStyle
+extern "C" Q_DECL_EXPORT
+QTextFrameFormat::BorderStyle ritual_get_19QTextHtmlParserNode11borderStyle(
+    QTextHtmlParserNode *self) {
+  return self->borderStyle;
+}
+
+//  writes the data member QTextFrameFormat::BorderStyle
+//      QTextHtmlParserNode::borderStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode11borderStyle(
+    QTextHtmlParserNode *self,
+    QTextFrameFormat::BorderStyle value) {
+  self->borderStyle = value;
+}
+
+//  reads the data member bool QTextHtmlParserNode::borderCollapse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QTextHtmlParserNode14borderCollapse(
+    QTextHtmlParserNode *self) {
+  return self->borderCollapse;
+}
+
+//  writes the data member bool QTextHtmlParserNode::borderCollapse
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode14borderCollapse(
+    QTextHtmlParserNode *self,
+    bool value) {
+  self->borderCollapse = value;
+}
+
+//  reads the data member int QTextHtmlParserNode::userState
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextHtmlParserNode9userState(QTextHtmlParserNode *self) {
+  return self->userState;
+}
+
+//  writes the data member int QTextHtmlParserNode::userState
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode9userState(
+    QTextHtmlParserNode *self,
+    int value) {
+  self->userState = value;
+}
+
+//  reads the data member int QTextHtmlParserNode::cssListIndent
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QTextHtmlParserNode13cssListIndent(
+    QTextHtmlParserNode *self) {
+  return self->cssListIndent;
+}
+
+//  writes the data member int QTextHtmlParserNode::cssListIndent
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode13cssListIndent(
+    QTextHtmlParserNode *self,
+    int value) {
+  self->cssListIndent = value;
+}
+
+//  reads the data member WhiteSpaceMode QTextHtmlParserNode::wsm
+extern "C" Q_DECL_EXPORT
+QTextHtmlParserNode::WhiteSpaceMode ritual_get_19QTextHtmlParserNode3wsm(
+    QTextHtmlParserNode *self) {
+  return self->wsm;
+}
+
+//  writes the data member WhiteSpaceMode QTextHtmlParserNode::wsm
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QTextHtmlParserNode3wsm(
+    QTextHtmlParserNode *self,
+    QTextHtmlParserNode::WhiteSpaceMode value) {
+  self->wsm = value;
+}
+
+//  QList<QTextHtmlParserNode *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QTextHtmlParserNode *> *ritual_list_make_QTextHtmlParserNode_ptr() {
+  return new QList<QTextHtmlParserNode *>();
+}
+
+//  void QList<QTextHtmlParserNode *>::append(const QTextHtmlParserNode *
+//      &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QTextHtmlParserNode_ptr(
+    QList<QTextHtmlParserNode *> *self,
+    QTextHtmlParserNode *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QTextHtmlParserNode *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QTextHtmlParserNode_ptr(
+    const QList<QTextHtmlParserNode *> *self) {
+  return self->size();
+}
+
+//  const QTextHtmlParserNode * &QList<QTextHtmlParserNode *>::at(qsizetype
+//      i) const
+extern "C" Q_DECL_EXPORT
+QTextHtmlParserNode *ritual_list_at_QTextHtmlParserNode_ptr(
+    const QList<QTextHtmlParserNode *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QTextHtmlParserNode *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QTextHtmlParserNode_ptr(
+    QList<QTextHtmlParserNode *> *self) {
+  delete self;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

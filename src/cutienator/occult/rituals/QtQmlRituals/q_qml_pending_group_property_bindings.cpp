@@ -109,3 +109,21 @@ void ritual_ZN32QQmlPendingGroupPropertyBindingsD1Ev(
     QQmlPendingGroupPropertyBindings *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlPendingGroupPropertyBindings::QQmlPendingGroupPropertyBindings()
+extern "C" Q_DECL_EXPORT
+QQmlPendingGroupPropertyBindings *ritual_ZN32QQmlPendingGroupPropertyBindingsC1Ev() {
+  return new QQmlPendingGroupPropertyBindings();
+}
+
+//  QQmlPendingGroupPropertyBindings::QQmlPendingGroupPropertyBindings(const
+//      QQmlPendingGroupPropertyBindings &other)
+extern "C" Q_DECL_EXPORT
+QQmlPendingGroupPropertyBindings *ritual_ZN32QQmlPendingGroupPropertyBindingsC1ERKS_(
+    const QQmlPendingGroupPropertyBindings *other) {
+  return new QQmlPendingGroupPropertyBindings(*other);
+}

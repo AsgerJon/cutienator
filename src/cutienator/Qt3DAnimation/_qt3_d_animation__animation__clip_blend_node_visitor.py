@@ -15,8 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +48,10 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's Qt3DAnimation::Animation::ClipBlendNodeVisitor yet. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's Qt3DAnimation::Animation::ClipBlendNodeVisitor that Python can read
+  are attributes, 3 in all: 'm_manager', 'm_order', 'm_filter'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,6 +148,15 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DAnimation::Animation::ClipBlendNodeVisitor,
+  #  each read and written by rituals of its own. A member that is a value of
+  #  a class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_manager = Field()
+  m_order = Field()
+  m_filter = Field()
 
   #  Virtual Variables
 
@@ -149,9 +164,109 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_manager.GET
+  def _getM_manager(
+      self,
+  ) -> Optional[Qt3DAnimation.Animation.ClipBlendNodeManager]:
+    """
+    Reads Qt's data member 'Qt3DAnimation::Animation::ClipBlendNodeManager *
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_manager'.
+    """
+    #  reads the data member ClipBlendNodeManager *
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_manager
+    address = self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation20ClipBlendNodeVisitor9m_manag'
+        'er',
+    )
+    return Qt3DAnimation.Animation.ClipBlendNodeManager._cuteAt(address)
+
+  @m_order.GET
+  def _getM_order(self) -> TraversalOrder:
+    """
+    Reads Qt's data member
+    'Qt3DAnimation::Animation::ClipBlendNodeVisitor::TraversalOrder
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_order'.
+    """
+    #  reads the data member TraversalOrder
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_order
+    return ClipBlendNodeVisitor.TraversalOrder(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation20ClipBlendNodeVisitor7m_order',
+    ))
+
+  @m_filter.GET
+  def _getM_filter(self) -> NodeFilter:
+    """
+    Reads Qt's data member
+    'Qt3DAnimation::Animation::ClipBlendNodeVisitor::NodeFilter
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_filter'.
+    """
+    #  reads the data member NodeFilter
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_filter
+    return ClipBlendNodeVisitor.NodeFilter(self.uglySide.call(
+        'ritual_get_13Qt3DAnimation9Animation20ClipBlendNodeVisitor8m_filte'
+        'r',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_manager.SET
+  def _setM_manager(
+      self,
+      value: Qt3DAnimation.Animation.ClipBlendNodeManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DAnimation::Animation::ClipBlendNodeManager *
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_manager'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DAnimation.Animation.ClipBlendNodeManager, NoneType)):
+      raise TypeException(
+          'm_manager', value, Qt3DAnimation.Animation.ClipBlendNodeManager, NoneType)
+    #  writes the data member ClipBlendNodeManager *
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_manager
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor9m_manag'
+        'er',
+        self._addressOf(value),
+    )
+
+  @m_order.SET
+  def _setM_order(self, value: TraversalOrder) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DAnimation::Animation::ClipBlendNodeVisitor::TraversalOrder
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_order'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ClipBlendNodeVisitor.TraversalOrder):
+      raise TypeException(
+          'm_order', value, ClipBlendNodeVisitor.TraversalOrder)
+    #  writes the data member TraversalOrder
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_order
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor7m_order',
+        value.value,
+    )
+
+  @m_filter.SET
+  def _setM_filter(self, value: NodeFilter) -> None:
+    """
+    Writes Qt's data member
+    'Qt3DAnimation::Animation::ClipBlendNodeVisitor::NodeFilter
+    Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_filter'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, ClipBlendNodeVisitor.NodeFilter):
+      raise TypeException('m_filter', value, ClipBlendNodeVisitor.NodeFilter)
+    #  writes the data member NodeFilter
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor::m_filter
+    self.uglySide.call(
+        'ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor8m_filte'
+        'r',
+        value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,6 +275,18 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ClipBlendNodeVisitor:
+    """
+    Gives a new Qt3DAnimation::Animation::ClipBlendNodeVisitor made by Qt's
+    copy constructor: a C++ Qt3DAnimation::Animation::ClipBlendNodeVisitor of
+    its own, which Python owns, holding what this one holds.
+    """
+    return ClipBlendNodeVisitor(self)
+
+  def __deepcopy__(self, memo: dict) -> ClipBlendNodeVisitor:
+    """As '__copy__': C++ copies a Qt3DAnimation::Animation::ClipBlendNodeVisitor whole."""
+    return ClipBlendNodeVisitor(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,6 +340,33 @@ class ClipBlendNodeVisitor(CuteMixin, metaclass=MetaCute):
         'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeVisitorC1EPNS0_20'
         'ClipBlendNodeManagerENS1_14TraversalOrderENS1_10NodeFilterE',
         self._addressOf(manager), order.value, filter.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ClipBlendNodeVisitor) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DAnimation::Animation::ClipBlendNodeVisitor::ClipBlendNodeVisitor(
+    const Qt3DAnimation::Animation::ClipBlendNodeVisitor &other)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3danimation-animation-clipblendnodevisitor.html
+
+    Parameters
+    ----------
+
+    other : ClipBlendNodeVisitor
+      Passed on as a value: Qt reads the C++
+      Qt3DAnimation::Animation::ClipBlendNodeVisitor, which stays Python's
+      own.
+    """
+    #  Qt3DAnimation::Animation::ClipBlendNodeVisitor::
+    #      ClipBlendNodeVisitor(const
+    #      Qt3DAnimation::Animation::ClipBlendNodeVisitor &other)
+    self._noteCreation(ClipBlendNodeVisitor, lambda: Rituals.call(
+        'ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeVisitorC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

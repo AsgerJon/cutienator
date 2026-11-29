@@ -18,3 +18,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN2Qt20OrderedUniqueRange_tD1Ev(Qt::OrderedUniqueRange_t *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt::OrderedUniqueRange_t::OrderedUniqueRange_t(const
+//      Qt::OrderedUniqueRange_t &other)
+extern "C" Q_DECL_EXPORT
+Qt::OrderedUniqueRange_t *ritual_ZN2Qt20OrderedUniqueRange_tC1ERKS0_(
+    const Qt::OrderedUniqueRange_t *other) {
+  return new Qt::OrderedUniqueRange_t(*other);
+}

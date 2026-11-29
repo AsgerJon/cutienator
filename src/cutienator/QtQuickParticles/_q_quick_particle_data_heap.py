@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -49,7 +53,9 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQuickParticleDataHeap that has a ritual and that
   Python can call so far, 10 names in all: 'insert', 'insertTimed', 'top',
   'isEmpty', 'clear', 'contains', 'grow', 'swap', 'bubbleUp', 'bubbleDown'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QQuickParticleDataHeap that Python can read are attributes, 4 in all:
+  'm_size', 'm_end', 'm_tmp', 'm_data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,12 +105,67 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickParticleDataHeap, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_size = Field()
+  m_end = Field()
+  m_tmp = Field()
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleDataHeap::m_size'.
+    """
+    #  reads the data member int QQuickParticleDataHeap::m_size
+    return self.uglySide.call('ritual_get_22QQuickParticleDataHeap6m_size')
+
+  @m_end.GET
+  def _getM_end(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickParticleDataHeap::m_end'.
+    """
+    #  reads the data member int QQuickParticleDataHeap::m_end
+    return self.uglySide.call('ritual_get_22QQuickParticleDataHeap5m_end')
+
+  @m_tmp.GET
+  def _getM_tmp(self) -> QQuickParticleDataHeapNode:
+    """
+    Reads Qt's data member 'QQuickParticleDataHeapNode
+    QQuickParticleDataHeap::m_tmp' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleDataHeap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuickParticleDataHeapNode
+    #      QQuickParticleDataHeap::m_tmp
+    address = self.uglySide.call('ritual_get_22QQuickParticleDataHeap5m_tmp')
+    from . import QQuickParticleDataHeapNode
+    return QQuickParticleDataHeapNode._cuteInside(address, self)
+
+  @m_data.GET
+  def _getM_data(self) -> QList[QQuickParticleDataHeapNode]:
+    """
+    Reads Qt's data member 'QList<QQuickParticleDataHeapNode>
+    QQuickParticleDataHeap::m_data' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickParticleDataHeap. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickParticleDataHeapNode>
+    #      QQuickParticleDataHeap::m_data
+    address = self.uglySide.call(
+        'ritual_get_22QQuickParticleDataHeap6m_data',
+    )
+    from . import QQuickParticleDataHeapNode
+    return QList[QQuickParticleDataHeapNode]._cuteInside(address, self)
 
   def isEmpty(self) -> bool:
     """
@@ -120,6 +181,62 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleDataHeap::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member int QQuickParticleDataHeap::m_size
+    self.uglySide.call('ritual_set_22QQuickParticleDataHeap6m_size', value)
+
+  @m_end.SET
+  def _setM_end(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickParticleDataHeap::m_end'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_end', value, int)
+    #  writes the data member int QQuickParticleDataHeap::m_end
+    self.uglySide.call('ritual_set_22QQuickParticleDataHeap5m_end', value)
+
+  @m_tmp.SET
+  def _setM_tmp(self, value: QQuickParticleDataHeapNode) -> None:
+    """
+    Writes Qt's data member 'QQuickParticleDataHeapNode
+    QQuickParticleDataHeap::m_tmp'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleDataHeapNode
+    if not isinstance(value, QQuickParticleDataHeapNode):
+      raise TypeException('m_tmp', value, QQuickParticleDataHeapNode)
+    #  writes the data member QQuickParticleDataHeapNode
+    #      QQuickParticleDataHeap::m_tmp
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleDataHeap5m_tmp', self._valueOf(value),
+    )
+
+  @m_data.SET
+  def _setM_data(self, value: QList[QQuickParticleDataHeapNode]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickParticleDataHeapNode>
+    QQuickParticleDataHeap::m_data'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickParticleDataHeapNode
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickParticleDataHeapNode](value)
+    if not isinstance(value, QList[QQuickParticleDataHeapNode]):
+      raise TypeException('m_data', value, QList[QQuickParticleDataHeapNode])
+    #  writes the data member QList<QQuickParticleDataHeapNode>
+    #      QQuickParticleDataHeap::m_data
+    self.uglySide.call(
+        'ritual_set_22QQuickParticleDataHeap6m_data', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -127,6 +244,18 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickParticleDataHeap:
+    """
+    Gives a new QQuickParticleDataHeap made by Qt's copy constructor: a C++
+    QQuickParticleDataHeap of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickParticleDataHeap(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickParticleDataHeap:
+    """As '__copy__': C++ copies a QQuickParticleDataHeap whole."""
+    return QQuickParticleDataHeap(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -145,6 +274,29 @@ class QQuickParticleDataHeap(CuteMixin, metaclass=MetaCute):
     #  QQuickParticleDataHeap::QQuickParticleDataHeap()
     self._noteCreation(QQuickParticleDataHeap, lambda: Rituals.call(
         'ritual_ZN22QQuickParticleDataHeapC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickParticleDataHeap) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickParticleDataHeap::QQuickParticleDataHeap(const
+    QQuickParticleDataHeap &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickparticledataheap.html#QQuickParticleDataHeap
+
+    Parameters
+    ----------
+
+    other : QQuickParticleDataHeap
+      Passed on as a value: Qt reads the C++ QQuickParticleDataHeap, which
+      stays Python's own.
+    """
+    #  QQuickParticleDataHeap::QQuickParticleDataHeap(const
+    #      QQuickParticleDataHeap &other)
+    self._noteCreation(QQuickParticleDataHeap, lambda: Rituals.call(
+        'ritual_ZN22QQuickParticleDataHeapC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

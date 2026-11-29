@@ -427,3 +427,50 @@ void ritual_own_ZN13AxisAnimation18updateCurrentValueERK8QVariant(
   static_cast<OwnAxisAnimation *>(self)->OwnAxisAnimation::updateCurrentValue(
       *value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member ChartAxisElement * AxisAnimation::m_axis
+extern "C" Q_DECL_EXPORT
+ChartAxisElement *ritual_get_13AxisAnimation6m_axis(AxisAnimation *self) {
+  return self->m_axis;
+}
+
+//  writes the data member ChartAxisElement * AxisAnimation::m_axis
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AxisAnimation6m_axis(
+    AxisAnimation *self,
+    ChartAxisElement *value) {
+  self->m_axis = value;
+}
+
+//  reads the data member Animation AxisAnimation::m_type
+extern "C" Q_DECL_EXPORT
+AxisAnimation::Animation ritual_get_13AxisAnimation6m_type(
+    AxisAnimation *self) {
+  return self->m_type;
+}
+
+//  writes the data member Animation AxisAnimation::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AxisAnimation6m_type(
+    AxisAnimation *self,
+    AxisAnimation::Animation value) {
+  self->m_type = value;
+}
+
+//  reads the data member QPointF AxisAnimation::m_point
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_13AxisAnimation7m_point(AxisAnimation *self) {
+  return &self->m_point;
+}
+
+//  writes the data member QPointF AxisAnimation::m_point
+extern "C" Q_DECL_EXPORT
+void ritual_set_13AxisAnimation7m_point(
+    AxisAnimation *self,
+    const QPointF *value) {
+  self->m_point = *value;
+}

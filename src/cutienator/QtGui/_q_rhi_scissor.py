@@ -33,7 +33,7 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRhiScissor that has a ritual and that Python can
   call so far, 3 names in all: 'setScissor', '__eq__', '__ne__'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,6 +124,17 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QRhiScissor:
+    """
+    Gives a new QRhiScissor made by Qt's copy constructor: a C++ QRhiScissor
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QRhiScissor(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiScissor:
+    """As '__copy__': C++ copies a QRhiScissor whole."""
+    return QRhiScissor(self)
 
   @overload(THIS)
   def __eq__(self, b: QRhiScissor) -> bool:
@@ -226,6 +237,26 @@ class QRhiScissor(CuteMixin, metaclass=MetaCute):
     #  QRhiScissor::QRhiScissor(int x, int y, int w, int h)
     self._noteCreation(QRhiScissor, lambda: Rituals.call(
         'ritual_ZN11QRhiScissorC1Eiiii', x, y, w, h,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiScissor) -> None:
+    """
+    Notes what was given, for Qt's 'QRhiScissor::QRhiScissor(const
+    QRhiScissor &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qrhiscissor.html#QRhiScissor
+
+    Parameters
+    ----------
+
+    other : QRhiScissor
+      Passed on as a value: Qt reads the C++ QRhiScissor, which stays
+      Python's own.
+    """
+    #  QRhiScissor::QRhiScissor(const QRhiScissor &other)
+    self._noteCreation(QRhiScissor, lambda: Rituals.call(
+        'ritual_ZN11QRhiScissorC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

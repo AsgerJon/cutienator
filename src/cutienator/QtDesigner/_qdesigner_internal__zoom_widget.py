@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -64,7 +66,10 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   'applyZoom', 'doResize', 'createProxyWidget', 'widgetSizeToViewSize',
   'resizeToWidgetSize', 'viewPortMargin', 'widgetSize',
   'widgetDecorationSizeF'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's qdesigner_internal::ZoomWidget that
+  Python can read are attributes, 4 in all: 'm_proxy', 'm_viewResizeBlocked',
+  'm_widgetResizeBlocked', 'm_widgetZoomContextMenuEnabled'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -190,12 +195,72 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::ZoomWidget, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_proxy = Field()
+  m_viewResizeBlocked = Field()
+  m_widgetResizeBlocked = Field()
+  m_widgetZoomContextMenuEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.GET
+  def _getM_proxy(self) -> Optional[QGraphicsProxyWidget]:
+    """
+    Reads Qt's data member 'QGraphicsProxyWidget *
+    qdesigner_internal::ZoomWidget::m_proxy'.
+    """
+    #  reads the data member QGraphicsProxyWidget *
+    #      qdesigner_internal::ZoomWidget::m_proxy
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ZoomWidget7m_proxy',
+    )
+    from ..QtWidgets import QGraphicsProxyWidget
+    return QGraphicsProxyWidget._cuteAt(address)
+
+  @m_viewResizeBlocked.GET
+  def _getM_viewResizeBlocked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ZoomWidget::m_viewResizeBlocked'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ZoomWidget::m_viewResizeBlocked
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ZoomWidget19m_viewResizeBlocked',
+    )
+
+  @m_widgetResizeBlocked.GET
+  def _getM_widgetResizeBlocked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ZoomWidget::m_widgetResizeBlocked'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ZoomWidget::m_widgetResizeBlocked
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ZoomWidget21m_widgetResizeBlocked',
+    )
+
+  @m_widgetZoomContextMenuEnabled.GET
+  def _getM_widgetZoomContextMenuEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::ZoomWidget::m_widgetZoomContextMenuEnabled'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::ZoomWidget::m_widgetZoomContextMenuEnabled
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal10ZoomWidget30m_widgetZoomContextMe'
+        'nuEnabled',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -468,6 +533,72 @@ class ZoomWidget(qdesigner_internal.ZoomView):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_proxy.SET
+  def _setM_proxy(self, value: QGraphicsProxyWidget) -> None:
+    """
+    Writes Qt's data member 'QGraphicsProxyWidget *
+    qdesigner_internal::ZoomWidget::m_proxy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsProxyWidget
+    if not isinstance(value, (QGraphicsProxyWidget, NoneType)):
+      raise TypeException('m_proxy', value, QGraphicsProxyWidget, NoneType)
+    #  writes the data member QGraphicsProxyWidget *
+    #      qdesigner_internal::ZoomWidget::m_proxy
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ZoomWidget7m_proxy',
+        self._addressOf(value),
+    )
+
+  @m_viewResizeBlocked.SET
+  def _setM_viewResizeBlocked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ZoomWidget::m_viewResizeBlocked'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_viewResizeBlocked', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ZoomWidget::m_viewResizeBlocked
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ZoomWidget19m_viewResizeBlocked',
+        value,
+    )
+
+  @m_widgetResizeBlocked.SET
+  def _setM_widgetResizeBlocked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ZoomWidget::m_widgetResizeBlocked'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_widgetResizeBlocked', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ZoomWidget::m_widgetResizeBlocked
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ZoomWidget21m_widgetResizeBlocked',
+        value,
+    )
+
+  @m_widgetZoomContextMenuEnabled.SET
+  def _setM_widgetZoomContextMenuEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::ZoomWidget::m_widgetZoomContextMenuEnabled'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_widgetZoomContextMenuEnabled', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::ZoomWidget::m_widgetZoomContextMenuEnabled
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal10ZoomWidget30m_widgetZoomContextMe'
+        'nuEnabled',
+        value,
+    )
 
   @overload(QWidget)
   @overload(NoneType)

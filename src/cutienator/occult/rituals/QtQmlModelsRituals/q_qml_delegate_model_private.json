@@ -77,6 +77,102 @@
     ],
     "ritual_drop_QQmlDelegateModelPrivate__QQmlDelegateModel_ReleaseFlags": [
       "nothing", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate12m_compositor": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate12m_compositor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate17m_delegateChooser": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate17m_delegateChooser": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate24m_delegateChooserChanged": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate24m_delegateChooserChanged": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate7m_parts": ["address", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate7m_parts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate7m_cache": ["address", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate7m_cache": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate19m_reusableItemsPool": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate19m_reusableItemsPool": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate20m_finishedIncubating": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate20m_finishedIncubating": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate14m_watchedRoles": [
+      "address", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate14m_watchedRoles": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate13m_filterGroup": [
+      "text", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate13m_filterGroup": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate7m_count": ["int", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate7m_count": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate12m_groupCount": ["int", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate12m_groupCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate17m_compositorGroup": [
+      "int", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate17m_compositorGroup": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate10m_complete": ["bool", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate10m_complete": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate19m_delegateValidated": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate19m_delegateValidated": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate7m_reset": ["bool", "address"],
+    "ritual_set_24QQmlDelegateModelPrivate7m_reset": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate13m_transaction": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate13m_transaction": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate27m_incubatorCleanupScheduled": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate27m_incubatorCleanupScheduled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_24QQmlDelegateModelPrivate20m_waitingToFetchMore": [
+      "bool", "address"
+    ],
+    "ritual_set_24QQmlDelegateModelPrivate20m_waitingToFetchMore": [
+      "nothing", "address", "bool"
     ]
   }
 }

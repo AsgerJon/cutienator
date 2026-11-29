@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class SystemMillisRange(CuteMixin, metaclass=MetaCute):
@@ -31,9 +37,10 @@ class SystemMillisRange(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QLocalTime::SystemMillisRange yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QLocalTime::SystemMillisRange yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QLocalTime::SystemMillisRange that Python can read are attributes, 4 in
+  all: 'min', 'max', 'minClip', 'maxClip'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +85,15 @@ class SystemMillisRange(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLocalTime::SystemMillisRange, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  min = Field()
+  max = Field()
+  minClip = Field()
+  maxClip = Field()
 
   #  Virtual Variables
 
@@ -85,9 +101,101 @@ class SystemMillisRange(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @min.GET
+  def _getMin(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QLocalTime::SystemMillisRange::min'.
+    """
+    #  reads the data member qint64 QLocalTime::SystemMillisRange::min
+    return self.uglySide.call(
+        'ritual_get_10QLocalTime17SystemMillisRange3min',
+    )
+
+  @max.GET
+  def _getMax(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QLocalTime::SystemMillisRange::max'.
+    """
+    #  reads the data member qint64 QLocalTime::SystemMillisRange::max
+    return self.uglySide.call(
+        'ritual_get_10QLocalTime17SystemMillisRange3max',
+    )
+
+  @minClip.GET
+  def _getMinClip(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLocalTime::SystemMillisRange::minClip'.
+    """
+    #  reads the data member bool QLocalTime::SystemMillisRange::minClip
+    return self.uglySide.call(
+        'ritual_get_10QLocalTime17SystemMillisRange7minClip',
+    )
+
+  @maxClip.GET
+  def _getMaxClip(self) -> bool:
+    """
+    Reads Qt's data member 'bool QLocalTime::SystemMillisRange::maxClip'.
+    """
+    #  reads the data member bool QLocalTime::SystemMillisRange::maxClip
+    return self.uglySide.call(
+        'ritual_get_10QLocalTime17SystemMillisRange7maxClip',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @min.SET
+  def _setMin(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QLocalTime::SystemMillisRange::min'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('min', value, int)
+    #  writes the data member qint64 QLocalTime::SystemMillisRange::min
+    self.uglySide.call(
+        'ritual_set_10QLocalTime17SystemMillisRange3min', value,
+    )
+
+  @max.SET
+  def _setMax(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QLocalTime::SystemMillisRange::max'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('max', value, int)
+    #  writes the data member qint64 QLocalTime::SystemMillisRange::max
+    self.uglySide.call(
+        'ritual_set_10QLocalTime17SystemMillisRange3max', value,
+    )
+
+  @minClip.SET
+  def _setMinClip(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLocalTime::SystemMillisRange::minClip'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('minClip', value, bool)
+    #  writes the data member bool QLocalTime::SystemMillisRange::minClip
+    self.uglySide.call(
+        'ritual_set_10QLocalTime17SystemMillisRange7minClip', value,
+    )
+
+  @maxClip.SET
+  def _setMaxClip(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QLocalTime::SystemMillisRange::maxClip'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('maxClip', value, bool)
+    #  writes the data member bool QLocalTime::SystemMillisRange::maxClip
+    self.uglySide.call(
+        'ritual_set_10QLocalTime17SystemMillisRange7maxClip', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +205,60 @@ class SystemMillisRange(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> SystemMillisRange:
+    """
+    Gives a new QLocalTime::SystemMillisRange made by Qt's copy constructor:
+    a C++ QLocalTime::SystemMillisRange of its own, which Python owns,
+    holding what this one holds.
+    """
+    return SystemMillisRange(self)
+
+  def __deepcopy__(self, memo: dict) -> SystemMillisRange:
+    """As '__copy__': C++ copies a QLocalTime::SystemMillisRange whole."""
+    return SystemMillisRange(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLocalTime::SystemMillisRange::SystemMillisRange()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlocaltime-systemmillisrange.html
+    """
+    #  QLocalTime::SystemMillisRange::SystemMillisRange()
+    self._noteCreation(SystemMillisRange, lambda: Rituals.call(
+        'ritual_ZN10QLocalTime17SystemMillisRangeC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: SystemMillisRange) -> None:
+    """
+    Notes what was given, for Qt's
+    'QLocalTime::SystemMillisRange::SystemMillisRange(const
+    QLocalTime::SystemMillisRange &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qlocaltime-systemmillisrange.html
+
+    Parameters
+    ----------
+
+    other : SystemMillisRange
+      Passed on as a value: Qt reads the C++ QLocalTime::SystemMillisRange,
+      which stays Python's own.
+    """
+    #  QLocalTime::SystemMillisRange::SystemMillisRange(const
+    #      QLocalTime::SystemMillisRange &other)
+    self._noteCreation(SystemMillisRange, lambda: Rituals.call(
+        'ritual_ZN10QLocalTime17SystemMillisRangeC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

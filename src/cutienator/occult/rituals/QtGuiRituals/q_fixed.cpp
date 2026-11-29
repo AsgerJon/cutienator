@@ -342,3 +342,57 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN6QFixedD1Ev(QFixed *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QFixed::QFixed(const QFixed &other)
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_ZN6QFixedC1ERKS_(const QFixed *other) {
+  return new QFixed(*other);
+}
+
+//  reads the data member int QFixed::val
+extern "C" Q_DECL_EXPORT
+int ritual_get_6QFixed3val(QFixed *self) {
+  return self->val;
+}
+
+//  writes the data member int QFixed::val
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QFixed3val(QFixed *self, int value) {
+  self->val = value;
+}
+
+//  QList<QFixed>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QFixed> *ritual_list_make_QFixed() {
+  return new QList<QFixed>();
+}
+
+//  void QList<QFixed>::append(const QFixed &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QFixed(QList<QFixed> *self, const QFixed *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QFixed>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QFixed(const QList<QFixed> *self) {
+  return self->size();
+}
+
+//  const QFixed &QList<QFixed>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QFixed *ritual_list_at_QFixed(const QList<QFixed> *self, long long index) {
+  return new QFixed(self->at(index));
+}
+
+//  QList<QFixed>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QFixed(QList<QFixed> *self) {
+  delete self;
+}

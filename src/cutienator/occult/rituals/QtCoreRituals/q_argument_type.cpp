@@ -55,3 +55,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QArgumentTypeD1Ev(QArgumentType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QArgumentType::QArgumentType(const QArgumentType &other)
+extern "C" Q_DECL_EXPORT
+QArgumentType *ritual_ZN13QArgumentTypeC1ERKS_(const QArgumentType *other) {
+  return new QArgumentType(*other);
+}
+
+//  reads the data member QMetaType QArgumentType::_metaType
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_get_13QArgumentType9_metaType(QArgumentType *self) {
+  return &self->_metaType;
+}
+
+//  writes the data member QMetaType QArgumentType::_metaType
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QArgumentType9_metaType(
+    QArgumentType *self,
+    const QMetaType *value) {
+  self->_metaType = *value;
+}
+
+//  reads the data member QByteArrayView QArgumentType::_name
+extern "C" Q_DECL_EXPORT
+QByteArrayView *ritual_get_13QArgumentType5_name(QArgumentType *self) {
+  return &self->_name;
+}
+
+//  writes the data member QByteArrayView QArgumentType::_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QArgumentType5_name(
+    QArgumentType *self,
+    const QByteArrayView *value) {
+  self->_name = *value;
+}

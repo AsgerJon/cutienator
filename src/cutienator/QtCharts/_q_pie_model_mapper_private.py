@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QList, QObject
+from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -57,7 +59,12 @@ class QPieModelMapperPrivate(QObject):
   'handleSeriesDestroyed', 'initializePieFromModel', 'pieSlice',
   'isLabelIndex', 'isValueIndex', 'valueModelIndex', 'labelModelIndex',
   'insertData', 'removeData', 'blockModelSignals', 'blockSeriesSignals',
-  'q_func'. It can be made from Python, in 1 way; see '__init__'.
+  'q_func'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QPieModelMapperPrivate that Python can read are attributes,
+  11 in all: 'm_series', 'm_slices', 'm_model', 'm_first', 'm_count',
+  'm_orientation', 'm_valuesSection', 'm_labelsSection',
+  'm_seriesSignalsBlock', 'm_modelSignalsBlock', 'q_ptr'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +161,151 @@ class QPieModelMapperPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPieModelMapperPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_series = Field()
+  m_slices = Field()
+  m_model = Field()
+  m_first = Field()
+  m_count = Field()
+  m_orientation = Field()
+  m_valuesSection = Field()
+  m_labelsSection = Field()
+  m_seriesSignalsBlock = Field()
+  m_modelSignalsBlock = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.GET
+  def _getM_series(self) -> Optional[QPieSeries]:
+    """
+    Reads Qt's data member 'QPieSeries * QPieModelMapperPrivate::m_series'.
+    """
+    #  reads the data member QPieSeries * QPieModelMapperPrivate::m_series
+    address = self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate8m_series',
+    )
+    from . import QPieSeries
+    return QPieSeries._cuteAt(address)
+
+  @m_slices.GET
+  def _getM_slices(self) -> QList[QPieSlice]:
+    """
+    Reads Qt's data member 'QList<QPieSlice *>
+    QPieModelMapperPrivate::m_slices' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QPieModelMapperPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QPieSlice *>
+    #      QPieModelMapperPrivate::m_slices
+    address = self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate8m_slices',
+    )
+    from . import QPieSlice
+    return QList[QPieSlice]._cuteInside(address, self)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QAbstractItemModel]:
+    """
+    Reads Qt's data member 'QAbstractItemModel *
+    QPieModelMapperPrivate::m_model'.
+    """
+    #  reads the data member QAbstractItemModel *
+    #      QPieModelMapperPrivate::m_model
+    address = self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate7m_model',
+    )
+    from ..QtCore import QAbstractItemModel
+    return QAbstractItemModel._cuteAt(address)
+
+  @m_first.GET
+  def _getM_first(self) -> int:
+    """
+    Reads Qt's data member 'int QPieModelMapperPrivate::m_first'.
+    """
+    #  reads the data member int QPieModelMapperPrivate::m_first
+    return self.uglySide.call('ritual_get_22QPieModelMapperPrivate7m_first')
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QPieModelMapperPrivate::m_count'.
+    """
+    #  reads the data member int QPieModelMapperPrivate::m_count
+    return self.uglySide.call('ritual_get_22QPieModelMapperPrivate7m_count')
+
+  @m_orientation.GET
+  def _getM_orientation(self) -> Qt.Orientation:
+    """
+    Reads Qt's data member 'Qt::Orientation
+    QPieModelMapperPrivate::m_orientation'.
+    """
+    #  reads the data member Qt::Orientation
+    #      QPieModelMapperPrivate::m_orientation
+    return Qt.Orientation(self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate13m_orientation',
+    ))
+
+  @m_valuesSection.GET
+  def _getM_valuesSection(self) -> int:
+    """
+    Reads Qt's data member 'int QPieModelMapperPrivate::m_valuesSection'.
+    """
+    #  reads the data member int QPieModelMapperPrivate::m_valuesSection
+    return self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate15m_valuesSection',
+    )
+
+  @m_labelsSection.GET
+  def _getM_labelsSection(self) -> int:
+    """
+    Reads Qt's data member 'int QPieModelMapperPrivate::m_labelsSection'.
+    """
+    #  reads the data member int QPieModelMapperPrivate::m_labelsSection
+    return self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate15m_labelsSection',
+    )
+
+  @m_seriesSignalsBlock.GET
+  def _getM_seriesSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPieModelMapperPrivate::m_seriesSignalsBlock'.
+    """
+    #  reads the data member bool
+    #      QPieModelMapperPrivate::m_seriesSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate20m_seriesSignalsBlock',
+    )
+
+  @m_modelSignalsBlock.GET
+  def _getM_modelSignalsBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QPieModelMapperPrivate::m_modelSignalsBlock'.
+    """
+    #  reads the data member bool QPieModelMapperPrivate::m_modelSignalsBlock
+    return self.uglySide.call(
+        'ritual_get_22QPieModelMapperPrivate19m_modelSignalsBlock',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QPieModelMapper]:
+    """
+    Reads Qt's data member 'QPieModelMapper * QPieModelMapperPrivate::q_ptr'.
+    """
+    #  reads the data member QPieModelMapper * QPieModelMapperPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_22QPieModelMapperPrivate5q_ptr')
+    from . import QPieModelMapper
+    return QPieModelMapper._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -261,6 +407,164 @@ class QPieModelMapperPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_series.SET
+  def _setM_series(self, value: QPieSeries) -> None:
+    """
+    Writes Qt's data member 'QPieSeries * QPieModelMapperPrivate::m_series'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QPieSeries
+    if not isinstance(value, (QPieSeries, NoneType)):
+      raise TypeException('m_series', value, QPieSeries, NoneType)
+    #  writes the data member QPieSeries * QPieModelMapperPrivate::m_series
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate8m_series',
+        self._addressOf(value),
+    )
+
+  @m_slices.SET
+  def _setM_slices(self, value: QList[QPieSlice]) -> None:
+    """
+    Writes Qt's data member 'QList<QPieSlice *>
+    QPieModelMapperPrivate::m_slices'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPieSlice
+    if isinstance(value, (list, tuple)):
+      value = QList[QPieSlice](value)
+    if not isinstance(value, QList[QPieSlice]):
+      raise TypeException('m_slices', value, QList[QPieSlice])
+    #  writes the data member QList<QPieSlice *>
+    #      QPieModelMapperPrivate::m_slices
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate8m_slices', self._valueOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QAbstractItemModel) -> None:
+    """
+    Writes Qt's data member 'QAbstractItemModel *
+    QPieModelMapperPrivate::m_model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QAbstractItemModel
+    if not isinstance(value, (QAbstractItemModel, NoneType)):
+      raise TypeException('m_model', value, QAbstractItemModel, NoneType)
+    #  writes the data member QAbstractItemModel *
+    #      QPieModelMapperPrivate::m_model
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate7m_model',
+        self._addressOf(value),
+    )
+
+  @m_first.SET
+  def _setM_first(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPieModelMapperPrivate::m_first'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_first', value, int)
+    #  writes the data member int QPieModelMapperPrivate::m_first
+    self.uglySide.call('ritual_set_22QPieModelMapperPrivate7m_first', value)
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPieModelMapperPrivate::m_count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int QPieModelMapperPrivate::m_count
+    self.uglySide.call('ritual_set_22QPieModelMapperPrivate7m_count', value)
+
+  @m_orientation.SET
+  def _setM_orientation(self, value: Qt.Orientation) -> None:
+    """
+    Writes Qt's data member 'Qt::Orientation
+    QPieModelMapperPrivate::m_orientation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Orientation):
+      raise TypeException('m_orientation', value, Qt.Orientation)
+    #  writes the data member Qt::Orientation
+    #      QPieModelMapperPrivate::m_orientation
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate13m_orientation', value.value,
+    )
+
+  @m_valuesSection.SET
+  def _setM_valuesSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPieModelMapperPrivate::m_valuesSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_valuesSection', value, int)
+    #  writes the data member int QPieModelMapperPrivate::m_valuesSection
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate15m_valuesSection', value,
+    )
+
+  @m_labelsSection.SET
+  def _setM_labelsSection(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPieModelMapperPrivate::m_labelsSection'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_labelsSection', value, int)
+    #  writes the data member int QPieModelMapperPrivate::m_labelsSection
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate15m_labelsSection', value,
+    )
+
+  @m_seriesSignalsBlock.SET
+  def _setM_seriesSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPieModelMapperPrivate::m_seriesSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_seriesSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QPieModelMapperPrivate::m_seriesSignalsBlock
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate20m_seriesSignalsBlock', value,
+    )
+
+  @m_modelSignalsBlock.SET
+  def _setM_modelSignalsBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QPieModelMapperPrivate::m_modelSignalsBlock'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_modelSignalsBlock', value, bool)
+    #  writes the data member bool
+    #      QPieModelMapperPrivate::m_modelSignalsBlock
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate19m_modelSignalsBlock', value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QPieModelMapper) -> None:
+    """
+    Writes Qt's data member 'QPieModelMapper *
+    QPieModelMapperPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QPieModelMapper
+    if not isinstance(value, (QPieModelMapper, NoneType)):
+      raise TypeException('q_ptr', value, QPieModelMapper, NoneType)
+    #  writes the data member QPieModelMapper * QPieModelMapperPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_22QPieModelMapperPrivate5q_ptr', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

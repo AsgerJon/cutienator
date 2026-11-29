@@ -15,12 +15,15 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from . import QScroller
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +59,15 @@ class QScrollerPrivate(QObject):
   'setDpi', 'setDpiFromWidget', 'scrollingSegmentsEndPos',
   'scrollingSegmentsValid', 'nextSnapPos', 'frameRateSkip', 'stateName',
   'inputName', 'targetDestroyed'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QScrollerPrivate that Python can read are attributes, 27 in all:
+  'target', 'properties', 'recognizer', 'recognizerType', 'viewportSize',
+  'contentPosRange', 'contentPosition', 'overshootPosition', 'enabled',
+  'state', 'firstScroll', 'oldVelocity', 'pressPosition', 'lastPosition',
+  'pressTimestamp', 'lastTimestamp', 'dragDistance', 'snapPositionsX',
+  'snapFirstX', 'snapIntervalX', 'snapPositionsY', 'snapFirstY',
+  'snapIntervalY', 'pixelPerMeter', 'monotonicTimer', 'releaseVelocity',
+  'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,6 +81,9 @@ class QScrollerPrivate(QObject):
   - Qt's 'qreal QScrollerPrivate::nextSegmentPosition(QQueue<ScrollSegment>
     &segments, qint64 now, qreal oldPos)': names
     'QQueue<QScrollerPrivate::ScrollSegment>', which has no cute class yet.
+  - Qt's 'reads the data member QScrollTimer *
+    QScrollerPrivate::scrollTimer': gives 'QScrollTimer', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -133,9 +147,11 @@ class QScrollerPrivate(QObject):
     What exists
     -----------
 
-    No function of Qt's QScrollerPrivate::ScrollSegment yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QScrollerPrivate::ScrollSegment yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QScrollerPrivate::ScrollSegment that Python can read are attributes, 7 in
+    all: 'startTime', 'deltaTime', 'startPos', 'deltaPos', 'curve',
+    'stopProgress', 'stopPos'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -143,6 +159,9 @@ class QScrollerPrivate(QObject):
     - Qt's 'QScrollerPrivate::ScrollSegment::~ScrollSegment()': the
       destructor: Python removes its C++ QScrollerPrivate::ScrollSegment by
       it, and has no other use for it.
+    - Qt's 'reads the data member ScrollType
+      QScrollerPrivate::ScrollSegment::type': gives the enum
+      'QScrollerPrivate::ScrollType', whose class cannot be named here.
 
     What to expect
     --------------
@@ -181,6 +200,19 @@ class QScrollerPrivate(QObject):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QScrollerPrivate::ScrollSegment, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    startTime = Field()
+    deltaTime = Field()
+    startPos = Field()
+    deltaPos = Field()
+    curve = Field()
+    stopProgress = Field()
+    stopPos = Field()
 
     #  Virtual Variables
 
@@ -188,9 +220,205 @@ class QScrollerPrivate(QObject):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @startTime.GET
+    def _getStartTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QScrollerPrivate::ScrollSegment::startTime'.
+      """
+      #  reads the data member qint64
+      #      QScrollerPrivate::ScrollSegment::startTime
+      return self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment9startTime',
+      )
+
+    @deltaTime.GET
+    def _getDeltaTime(self) -> int:
+      """
+      Reads Qt's data member 'qint64
+      QScrollerPrivate::ScrollSegment::deltaTime'.
+      """
+      #  reads the data member qint64
+      #      QScrollerPrivate::ScrollSegment::deltaTime
+      return self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment9deltaTime',
+      )
+
+    @startPos.GET
+    def _getStartPos(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::startPos'.
+      """
+      #  reads the data member qreal
+      #      QScrollerPrivate::ScrollSegment::startPos
+      return self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment8startPos',
+      )
+
+    @deltaPos.GET
+    def _getDeltaPos(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::deltaPos'.
+      """
+      #  reads the data member qreal
+      #      QScrollerPrivate::ScrollSegment::deltaPos
+      return self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment8deltaPos',
+      )
+
+    @curve.GET
+    def _getCurve(self) -> QEasingCurve:
+      """
+      Reads Qt's data member 'QEasingCurve
+      QScrollerPrivate::ScrollSegment::curve' in place: what it gives stands
+      for the member itself, and a change made through it changes this
+      QScrollerPrivate::ScrollSegment. It keeps this object alive while it is
+      held.
+      """
+      #  reads the data member QEasingCurve
+      #      QScrollerPrivate::ScrollSegment::curve
+      address = self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment5curve',
+      )
+      from ..QtCore import QEasingCurve
+      return QEasingCurve._cuteInside(address, self)
+
+    @stopProgress.GET
+    def _getStopProgress(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::stopProgress'.
+      """
+      #  reads the data member qreal
+      #      QScrollerPrivate::ScrollSegment::stopProgress
+      return self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment12stopProgress',
+      )
+
+    @stopPos.GET
+    def _getStopPos(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::stopPos'.
+      """
+      #  reads the data member qreal QScrollerPrivate::ScrollSegment::stopPos
+      return self.uglySide.call(
+          'ritual_get_16QScrollerPrivate13ScrollSegment7stopPos',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @startTime.SET
+    def _setStartTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QScrollerPrivate::ScrollSegment::startTime'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('startTime', value, int)
+      #  writes the data member qint64
+      #      QScrollerPrivate::ScrollSegment::startTime
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment9startTime', value,
+      )
+
+    @deltaTime.SET
+    def _setDeltaTime(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint64
+      QScrollerPrivate::ScrollSegment::deltaTime'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('deltaTime', value, int)
+      #  writes the data member qint64
+      #      QScrollerPrivate::ScrollSegment::deltaTime
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment9deltaTime', value,
+      )
+
+    @startPos.SET
+    def _setStartPos(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::startPos'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('startPos', value, int, float)
+      #  writes the data member qreal
+      #      QScrollerPrivate::ScrollSegment::startPos
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment8startPos', value,
+      )
+
+    @deltaPos.SET
+    def _setDeltaPos(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::deltaPos'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('deltaPos', value, int, float)
+      #  writes the data member qreal
+      #      QScrollerPrivate::ScrollSegment::deltaPos
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment8deltaPos', value,
+      )
+
+    @curve.SET
+    def _setCurve(self, value: QEasingCurve) -> None:
+      """
+      Writes Qt's data member 'QEasingCurve
+      QScrollerPrivate::ScrollSegment::curve'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QEasingCurve
+      if not isinstance(value, QEasingCurve):
+        raise TypeException('curve', value, QEasingCurve)
+      #  writes the data member QEasingCurve
+      #      QScrollerPrivate::ScrollSegment::curve
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment5curve',
+          self._valueOf(value),
+      )
+
+    @stopProgress.SET
+    def _setStopProgress(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::stopProgress'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('stopProgress', value, int, float)
+      #  writes the data member qreal
+      #      QScrollerPrivate::ScrollSegment::stopProgress
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment12stopProgress',
+          value,
+      )
+
+    @stopPos.SET
+    def _setStopPos(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QScrollerPrivate::ScrollSegment::stopPos'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('stopPos', value, int, float)
+      #  writes the data member qreal
+      #      QScrollerPrivate::ScrollSegment::stopPos
+      self.uglySide.call(
+          'ritual_set_16QScrollerPrivate13ScrollSegment7stopPos', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -200,9 +428,63 @@ class QScrollerPrivate(QObject):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ScrollSegment:
+      """
+      Gives a new QScrollerPrivate::ScrollSegment made by Qt's copy
+      constructor: a C++ QScrollerPrivate::ScrollSegment of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QScrollerPrivate.ScrollSegment(self)
+
+    def __deepcopy__(self, memo: dict) -> ScrollSegment:
+      """As '__copy__': C++ copies a QScrollerPrivate::ScrollSegment whole."""
+      return QScrollerPrivate.ScrollSegment(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScrollerPrivate::ScrollSegment::ScrollSegment()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscrollerprivate-scrollsegment.html
+      """
+      #  QScrollerPrivate::ScrollSegment::ScrollSegment()
+      self._noteCreation(
+          QScrollerPrivate.ScrollSegment, lambda: Rituals.call(
+              'ritual_ZN16QScrollerPrivate13ScrollSegmentC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QScrollerPrivate.ScrollSegment) -> None:
+      """
+      Notes what was given, for Qt's
+      'QScrollerPrivate::ScrollSegment::ScrollSegment(const
+      QScrollerPrivate::ScrollSegment &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscrollerprivate-scrollsegment.html
+
+      Parameters
+      ----------
+
+      other : QScrollerPrivate.ScrollSegment
+        Passed on as a value: Qt reads the C++
+        QScrollerPrivate::ScrollSegment, which stays Python's own.
+      """
+      #  QScrollerPrivate::ScrollSegment::ScrollSegment(const
+      #      QScrollerPrivate::ScrollSegment &other)
+      self._noteCreation(
+          QScrollerPrivate.ScrollSegment, lambda: Rituals.call(
+              'ritual_ZN16QScrollerPrivate13ScrollSegmentC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -302,12 +584,367 @@ class QScrollerPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QScrollerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  target = Field()
+  properties = Field()
+  recognizer = Field()
+  recognizerType = Field()
+  viewportSize = Field()
+  contentPosRange = Field()
+  contentPosition = Field()
+  overshootPosition = Field()
+  enabled = Field()
+  state = Field()
+  firstScroll = Field()
+  oldVelocity = Field()
+  pressPosition = Field()
+  lastPosition = Field()
+  pressTimestamp = Field()
+  lastTimestamp = Field()
+  dragDistance = Field()
+  snapPositionsX = Field()
+  snapFirstX = Field()
+  snapIntervalX = Field()
+  snapPositionsY = Field()
+  snapFirstY = Field()
+  snapIntervalY = Field()
+  pixelPerMeter = Field()
+  monotonicTimer = Field()
+  releaseVelocity = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject * QScrollerPrivate::target'.
+    """
+    #  reads the data member QObject * QScrollerPrivate::target
+    address = self.uglySide.call('ritual_get_16QScrollerPrivate6target')
+    return QObject._cuteAt(address)
+
+  @properties.GET
+  def _getProperties(self) -> QScrollerProperties:
+    """
+    Reads Qt's data member 'QScrollerProperties QScrollerPrivate::properties'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QScrollerProperties QScrollerPrivate::properties
+    address = self.uglySide.call('ritual_get_16QScrollerPrivate10properties')
+    from . import QScrollerProperties
+    return QScrollerProperties._cuteInside(address, self)
+
+  @recognizer.GET
+  def _getRecognizer(self) -> Optional[QFlickGestureRecognizer]:
+    """
+    Reads Qt's data member 'QFlickGestureRecognizer *
+    QScrollerPrivate::recognizer'.
+    """
+    #  reads the data member QFlickGestureRecognizer *
+    #      QScrollerPrivate::recognizer
+    address = self.uglySide.call('ritual_get_16QScrollerPrivate10recognizer')
+    from . import QFlickGestureRecognizer
+    return QFlickGestureRecognizer._cuteAt(address)
+
+  @recognizerType.GET
+  def _getRecognizerType(self) -> Qt.GestureType:
+    """
+    Reads Qt's data member 'Qt::GestureType
+    QScrollerPrivate::recognizerType'.
+    """
+    #  reads the data member Qt::GestureType QScrollerPrivate::recognizerType
+    return Qt.GestureType(self.uglySide.call(
+        'ritual_get_16QScrollerPrivate14recognizerType',
+    ))
+
+  @viewportSize.GET
+  def _getViewportSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QScrollerPrivate::viewportSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QScrollerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QScrollerPrivate::viewportSize
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate12viewportSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @contentPosRange.GET
+  def _getContentPosRange(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF QScrollerPrivate::contentPosRange' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF QScrollerPrivate::contentPosRange
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate15contentPosRange',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @contentPosition.GET
+  def _getContentPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::contentPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::contentPosition
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate15contentPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @overshootPosition.GET
+  def _getOvershootPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::overshootPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::overshootPosition
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate17overshootPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @enabled.GET
+  def _getEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QScrollerPrivate::enabled'.
+    """
+    #  reads the data member bool QScrollerPrivate::enabled
+    return self.uglySide.call('ritual_get_16QScrollerPrivate7enabled')
+
+  @state.GET
+  def _getState(self) -> QScroller.State:
+    """
+    Reads Qt's data member 'QScroller::State QScrollerPrivate::state'.
+    """
+    #  reads the data member QScroller::State QScrollerPrivate::state
+    return QScroller.State(self.uglySide.call(
+        'ritual_get_16QScrollerPrivate5state',
+    ))
+
+  @firstScroll.GET
+  def _getFirstScroll(self) -> bool:
+    """
+    Reads Qt's data member 'bool QScrollerPrivate::firstScroll'.
+    """
+    #  reads the data member bool QScrollerPrivate::firstScroll
+    return self.uglySide.call('ritual_get_16QScrollerPrivate11firstScroll')
+
+  @oldVelocity.GET
+  def _getOldVelocity(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::oldVelocity' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QScrollerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::oldVelocity
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate11oldVelocity',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @pressPosition.GET
+  def _getPressPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::pressPosition' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::pressPosition
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate13pressPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @lastPosition.GET
+  def _getLastPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::lastPosition' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QScrollerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::lastPosition
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate12lastPosition',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @pressTimestamp.GET
+  def _getPressTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QScrollerPrivate::pressTimestamp'.
+    """
+    #  reads the data member qint64 QScrollerPrivate::pressTimestamp
+    return self.uglySide.call(
+        'ritual_get_16QScrollerPrivate14pressTimestamp',
+    )
+
+  @lastTimestamp.GET
+  def _getLastTimestamp(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QScrollerPrivate::lastTimestamp'.
+    """
+    #  reads the data member qint64 QScrollerPrivate::lastTimestamp
+    return self.uglySide.call('ritual_get_16QScrollerPrivate13lastTimestamp')
+
+  @dragDistance.GET
+  def _getDragDistance(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::dragDistance' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QScrollerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::dragDistance
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate12dragDistance',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @snapPositionsX.GET
+  def _getSnapPositionsX(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QScrollerPrivate::snapPositionsX' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QScrollerPrivate::snapPositionsX
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate14snapPositionsX',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @snapFirstX.GET
+  def _getSnapFirstX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QScrollerPrivate::snapFirstX'.
+    """
+    #  reads the data member qreal QScrollerPrivate::snapFirstX
+    return self.uglySide.call('ritual_get_16QScrollerPrivate10snapFirstX')
+
+  @snapIntervalX.GET
+  def _getSnapIntervalX(self) -> float:
+    """
+    Reads Qt's data member 'qreal QScrollerPrivate::snapIntervalX'.
+    """
+    #  reads the data member qreal QScrollerPrivate::snapIntervalX
+    return self.uglySide.call('ritual_get_16QScrollerPrivate13snapIntervalX')
+
+  @snapPositionsY.GET
+  def _getSnapPositionsY(self) -> QList[float]:
+    """
+    Reads Qt's data member 'QList<qreal> QScrollerPrivate::snapPositionsY' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qreal> QScrollerPrivate::snapPositionsY
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate14snapPositionsY',
+    )
+    return QList[float]._cuteInside(address, self)
+
+  @snapFirstY.GET
+  def _getSnapFirstY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QScrollerPrivate::snapFirstY'.
+    """
+    #  reads the data member qreal QScrollerPrivate::snapFirstY
+    return self.uglySide.call('ritual_get_16QScrollerPrivate10snapFirstY')
+
+  @snapIntervalY.GET
+  def _getSnapIntervalY(self) -> float:
+    """
+    Reads Qt's data member 'qreal QScrollerPrivate::snapIntervalY'.
+    """
+    #  reads the data member qreal QScrollerPrivate::snapIntervalY
+    return self.uglySide.call('ritual_get_16QScrollerPrivate13snapIntervalY')
+
+  @pixelPerMeter.GET
+  def _getPixelPerMeter(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::pixelPerMeter' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::pixelPerMeter
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate13pixelPerMeter',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @monotonicTimer.GET
+  def _getMonotonicTimer(self) -> QElapsedTimer:
+    """
+    Reads Qt's data member 'QElapsedTimer QScrollerPrivate::monotonicTimer'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QElapsedTimer QScrollerPrivate::monotonicTimer
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate14monotonicTimer',
+    )
+    from ..QtCore import QElapsedTimer
+    return QElapsedTimer._cuteInside(address, self)
+
+  @releaseVelocity.GET
+  def _getReleaseVelocity(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QScrollerPrivate::releaseVelocity' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QScrollerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QPointF QScrollerPrivate::releaseVelocity
+    address = self.uglySide.call(
+        'ritual_get_16QScrollerPrivate15releaseVelocity',
+    )
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QScroller]:
+    """
+    Reads Qt's data member 'QScroller * QScrollerPrivate::q_ptr'.
+    """
+    #  reads the data member QScroller * QScrollerPrivate::q_ptr
+    address = self.uglySide.call('ritual_get_16QScrollerPrivate5q_ptr')
+    return QScroller._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -440,6 +1077,378 @@ class QScrollerPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @target.SET
+  def _setTarget(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject * QScrollerPrivate::target'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('target', value, QObject, NoneType)
+    #  writes the data member QObject * QScrollerPrivate::target
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate6target',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @properties.SET
+  def _setProperties(self, value: QScrollerProperties) -> None:
+    """
+    Writes Qt's data member 'QScrollerProperties
+    QScrollerPrivate::properties'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QScrollerProperties
+    if not isinstance(value, QScrollerProperties):
+      raise TypeException('properties', value, QScrollerProperties)
+    #  writes the data member QScrollerProperties
+    #      QScrollerPrivate::properties
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate10properties', self._valueOf(value),
+    )
+
+  @recognizer.SET
+  def _setRecognizer(self, value: QFlickGestureRecognizer) -> None:
+    """
+    Writes Qt's data member 'QFlickGestureRecognizer *
+    QScrollerPrivate::recognizer'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QFlickGestureRecognizer
+    if not isinstance(value, (QFlickGestureRecognizer, NoneType)):
+      raise TypeException(
+          'recognizer', value, QFlickGestureRecognizer, NoneType)
+    #  writes the data member QFlickGestureRecognizer *
+    #      QScrollerPrivate::recognizer
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate10recognizer', self._addressOf(value),
+    )
+
+  @recognizerType.SET
+  def _setRecognizerType(self, value: Qt.GestureType) -> None:
+    """
+    Writes Qt's data member 'Qt::GestureType
+    QScrollerPrivate::recognizerType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.GestureType):
+      raise TypeException('recognizerType', value, Qt.GestureType)
+    #  writes the data member Qt::GestureType
+    #      QScrollerPrivate::recognizerType
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate14recognizerType', value.value,
+    )
+
+  @viewportSize.SET
+  def _setViewportSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QScrollerPrivate::viewportSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('viewportSize', value, QSizeF)
+    #  writes the data member QSizeF QScrollerPrivate::viewportSize
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate12viewportSize', self._valueOf(value),
+    )
+
+  @contentPosRange.SET
+  def _setContentPosRange(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF QScrollerPrivate::contentPosRange'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('contentPosRange', value, QRectF)
+    #  writes the data member QRectF QScrollerPrivate::contentPosRange
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate15contentPosRange',
+        self._valueOf(value),
+    )
+
+  @contentPosition.SET
+  def _setContentPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::contentPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('contentPosition', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::contentPosition
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate15contentPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @overshootPosition.SET
+  def _setOvershootPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::overshootPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('overshootPosition', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::overshootPosition
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate17overshootPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @enabled.SET
+  def _setEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QScrollerPrivate::enabled'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('enabled', value, bool)
+    #  writes the data member bool QScrollerPrivate::enabled
+    self.uglySide.call('ritual_set_16QScrollerPrivate7enabled', value)
+
+  @state.SET
+  def _setState(self, value: QScroller.State) -> None:
+    """
+    Writes Qt's data member 'QScroller::State QScrollerPrivate::state'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QScroller.State):
+      raise TypeException('state', value, QScroller.State)
+    #  writes the data member QScroller::State QScrollerPrivate::state
+    self.uglySide.call('ritual_set_16QScrollerPrivate5state', value.value)
+
+  @firstScroll.SET
+  def _setFirstScroll(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QScrollerPrivate::firstScroll'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('firstScroll', value, bool)
+    #  writes the data member bool QScrollerPrivate::firstScroll
+    self.uglySide.call('ritual_set_16QScrollerPrivate11firstScroll', value)
+
+  @oldVelocity.SET
+  def _setOldVelocity(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::oldVelocity'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('oldVelocity', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::oldVelocity
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate11oldVelocity',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @pressPosition.SET
+  def _setPressPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::pressPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('pressPosition', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::pressPosition
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate13pressPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @lastPosition.SET
+  def _setLastPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::lastPosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('lastPosition', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::lastPosition
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate12lastPosition',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @pressTimestamp.SET
+  def _setPressTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QScrollerPrivate::pressTimestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('pressTimestamp', value, int)
+    #  writes the data member qint64 QScrollerPrivate::pressTimestamp
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate14pressTimestamp', value,
+    )
+
+  @lastTimestamp.SET
+  def _setLastTimestamp(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QScrollerPrivate::lastTimestamp'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastTimestamp', value, int)
+    #  writes the data member qint64 QScrollerPrivate::lastTimestamp
+    self.uglySide.call('ritual_set_16QScrollerPrivate13lastTimestamp', value)
+
+  @dragDistance.SET
+  def _setDragDistance(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::dragDistance'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('dragDistance', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::dragDistance
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate12dragDistance',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @snapPositionsX.SET
+  def _setSnapPositionsX(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QScrollerPrivate::snapPositionsX'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('snapPositionsX', value, QList[float])
+    #  writes the data member QList<qreal> QScrollerPrivate::snapPositionsX
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate14snapPositionsX',
+        self._valueOf(value),
+    )
+
+  @snapFirstX.SET
+  def _setSnapFirstX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QScrollerPrivate::snapFirstX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('snapFirstX', value, int, float)
+    #  writes the data member qreal QScrollerPrivate::snapFirstX
+    self.uglySide.call('ritual_set_16QScrollerPrivate10snapFirstX', value)
+
+  @snapIntervalX.SET
+  def _setSnapIntervalX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QScrollerPrivate::snapIntervalX'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('snapIntervalX', value, int, float)
+    #  writes the data member qreal QScrollerPrivate::snapIntervalX
+    self.uglySide.call('ritual_set_16QScrollerPrivate13snapIntervalX', value)
+
+  @snapPositionsY.SET
+  def _setSnapPositionsY(self, value: QList[float]) -> None:
+    """
+    Writes Qt's data member 'QList<qreal> QScrollerPrivate::snapPositionsY'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[float](value)
+    if not isinstance(value, QList[float]):
+      raise TypeException('snapPositionsY', value, QList[float])
+    #  writes the data member QList<qreal> QScrollerPrivate::snapPositionsY
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate14snapPositionsY',
+        self._valueOf(value),
+    )
+
+  @snapFirstY.SET
+  def _setSnapFirstY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QScrollerPrivate::snapFirstY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('snapFirstY', value, int, float)
+    #  writes the data member qreal QScrollerPrivate::snapFirstY
+    self.uglySide.call('ritual_set_16QScrollerPrivate10snapFirstY', value)
+
+  @snapIntervalY.SET
+  def _setSnapIntervalY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QScrollerPrivate::snapIntervalY'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('snapIntervalY', value, int, float)
+    #  writes the data member qreal QScrollerPrivate::snapIntervalY
+    self.uglySide.call('ritual_set_16QScrollerPrivate13snapIntervalY', value)
+
+  @pixelPerMeter.SET
+  def _setPixelPerMeter(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::pixelPerMeter'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('pixelPerMeter', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::pixelPerMeter
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate13pixelPerMeter',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @monotonicTimer.SET
+  def _setMonotonicTimer(self, value: QElapsedTimer) -> None:
+    """
+    Writes Qt's data member 'QElapsedTimer QScrollerPrivate::monotonicTimer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QElapsedTimer
+    if not isinstance(value, QElapsedTimer):
+      raise TypeException('monotonicTimer', value, QElapsedTimer)
+    #  writes the data member QElapsedTimer QScrollerPrivate::monotonicTimer
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate14monotonicTimer',
+        self._valueOf(value),
+    )
+
+  @releaseVelocity.SET
+  def _setReleaseVelocity(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QScrollerPrivate::releaseVelocity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('releaseVelocity', value, QPointF)
+    #  writes the data member QPointF QScrollerPrivate::releaseVelocity
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate15releaseVelocity',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QScroller) -> None:
+    """
+    Writes Qt's data member 'QScroller * QScrollerPrivate::q_ptr'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QScroller, NoneType)):
+      raise TypeException('q_ptr', value, QScroller, NoneType)
+    #  writes the data member QScroller * QScrollerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_16QScrollerPrivate5q_ptr', self._addressOf(value),
+    )
 
   @overload(QPointF)
   def setDpi(self, dpi: QPointF) -> None:

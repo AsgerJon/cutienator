@@ -462,3 +462,130 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QLottieBase_ptr(QList<QLottieBase *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QJsonObject QLottieBase::m_definition
+extern "C" Q_DECL_EXPORT
+QJsonObject *ritual_get_11QLottieBase12m_definition(QLottieBase *self) {
+  return &self->m_definition;
+}
+
+//  writes the data member QJsonObject QLottieBase::m_definition
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase12m_definition(
+    QLottieBase *self,
+    const QJsonObject *value) {
+  self->m_definition = *value;
+}
+
+//  reads the data member int QLottieBase::m_type
+extern "C" Q_DECL_EXPORT
+int ritual_get_11QLottieBase6m_type(QLottieBase *self) {
+  return self->m_type;
+}
+
+//  writes the data member int QLottieBase::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase6m_type(QLottieBase *self, int value) {
+  self->m_type = value;
+}
+
+//  reads the data member bool QLottieBase::m_hidden
+extern "C" Q_DECL_EXPORT
+bool ritual_get_11QLottieBase8m_hidden(QLottieBase *self) {
+  return self->m_hidden;
+}
+
+//  writes the data member bool QLottieBase::m_hidden
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase8m_hidden(QLottieBase *self, bool value) {
+  self->m_hidden = value;
+}
+
+//  reads the data member qint8 QLottieBase::m_structureDumping
+extern "C" Q_DECL_EXPORT
+qint8 ritual_get_11QLottieBase18m_structureDumping(QLottieBase *self) {
+  return self->m_structureDumping;
+}
+
+//  writes the data member qint8 QLottieBase::m_structureDumping
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase18m_structureDumping(
+    QLottieBase *self,
+    qint8 value) {
+  self->m_structureDumping = value;
+}
+
+//  reads the data member QString QLottieBase::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QLottieBase6m_name(QLottieBase *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString QLottieBase::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase6m_name(
+    QLottieBase *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QString QLottieBase::m_matchName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_11QLottieBase11m_matchName(QLottieBase *self) {
+  return new QString(self->m_matchName);
+}
+
+//  writes the data member QString QLottieBase::m_matchName
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase11m_matchName(
+    QLottieBase *self,
+    const QString *value) {
+  self->m_matchName = *value;
+}
+
+//  reads the data member QLottieBase * QLottieBase::m_parent
+extern "C" Q_DECL_EXPORT
+QLottieBase *ritual_get_11QLottieBase8m_parent(QLottieBase *self) {
+  return self->m_parent;
+}
+
+//  writes the data member QLottieBase * QLottieBase::m_parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase8m_parent(
+    QLottieBase *self,
+    QLottieBase *value) {
+  self->m_parent = value;
+}
+
+//  reads the data member QList<QLottieBase *> QLottieBase::m_children
+extern "C" Q_DECL_EXPORT
+QList<QLottieBase *> *ritual_get_11QLottieBase10m_children(
+    QLottieBase *self) {
+  return &self->m_children;
+}
+
+//  writes the data member QList<QLottieBase *> QLottieBase::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase10m_children(
+    QLottieBase *self,
+    const QList<QLottieBase *> *value) {
+  self->m_children = *value;
+}
+
+//  reads the data member QLottieBase * QLottieBase::m_topRoot
+extern "C" Q_DECL_EXPORT
+QLottieBase *ritual_get_11QLottieBase9m_topRoot(QLottieBase *self) {
+  return self->m_topRoot;
+}
+
+//  writes the data member QLottieBase * QLottieBase::m_topRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLottieBase9m_topRoot(
+    QLottieBase *self,
+    QLottieBase *value) {
+  self->m_topRoot = value;
+}

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QNullSwapChain(QRhiSwapChain):
   call so far, 7 names in all: 'destroy', 'currentFrameCommandBuffer',
   'currentFrameRenderTarget', 'surfacePixelSize', 'isFormatSupported',
   'newCompatibleRenderPassDescriptor', 'createOrResize'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QNullSwapChain
+  that Python can read are attributes, 2 in all: 'window', 'frameCount'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,6 +105,13 @@ class QNullSwapChain(QRhiSwapChain):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNullSwapChain, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  window = Field()
+  frameCount = Field()
 
   #  Virtual Variables
 
@@ -108,9 +119,52 @@ class QNullSwapChain(QRhiSwapChain):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @window.GET
+  def _getWindow(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow * QNullSwapChain::window'.
+    """
+    #  reads the data member QWindow * QNullSwapChain::window
+    address = self.uglySide.call('ritual_get_14QNullSwapChain6window')
+    from . import QWindow
+    return QWindow._cuteAt(address)
+
+  @frameCount.GET
+  def _getFrameCount(self) -> int:
+    """
+    Reads Qt's data member 'int QNullSwapChain::frameCount'.
+    """
+    #  reads the data member int QNullSwapChain::frameCount
+    return self.uglySide.call('ritual_get_14QNullSwapChain10frameCount')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @window.SET
+  def _setWindow(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow * QNullSwapChain::window'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('window', value, QWindow, NoneType)
+    #  writes the data member QWindow * QNullSwapChain::window
+    self.uglySide.call(
+        'ritual_set_14QNullSwapChain6window', self._addressOf(value),
+    )
+
+  @frameCount.SET
+  def _setFrameCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QNullSwapChain::frameCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('frameCount', value, int)
+    #  writes the data member int QNullSwapChain::frameCount
+    self.uglySide.call('ritual_set_14QNullSwapChain10frameCount', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

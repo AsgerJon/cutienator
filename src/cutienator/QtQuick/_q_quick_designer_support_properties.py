@@ -16,6 +16,7 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -64,8 +65,7 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   'keepBindingFromGettingDeleted', 'isPropertyQObject',
   'readQObjectProperty', 'getPropertyCache', 'isPropertyBlackListed',
   'propertyNameListForWritableProperties', 'hasFullImplementedListInterface'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -696,9 +696,61 @@ class QQuickDesignerSupportProperties(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickDesignerSupportProperties:
+    """
+    Gives a new QQuickDesignerSupportProperties made by Qt's copy
+    constructor: a C++ QQuickDesignerSupportProperties of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QQuickDesignerSupportProperties(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickDesignerSupportProperties:
+    """As '__copy__': C++ copies a QQuickDesignerSupportProperties whole."""
+    return QQuickDesignerSupportProperties(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupportProperties::QQuickDesignerSupportProperties()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportproperties.html
+    """
+    #  QQuickDesignerSupportProperties::QQuickDesignerSupportProperties()
+    self._noteCreation(QQuickDesignerSupportProperties, lambda: Rituals.call(
+        'ritual_ZN31QQuickDesignerSupportPropertiesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickDesignerSupportProperties) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickDesignerSupportProperties::QQuickDesignerSupportProperties(const
+    QQuickDesignerSupportProperties &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickdesignersupportproperties.html
+
+    Parameters
+    ----------
+
+    other : QQuickDesignerSupportProperties
+      Passed on as a value: Qt reads the C++ QQuickDesignerSupportProperties,
+      which stays Python's own.
+    """
+    #  QQuickDesignerSupportProperties::QQuickDesignerSupportProperties(const
+    #      QQuickDesignerSupportProperties &other)
+    self._noteCreation(QQuickDesignerSupportProperties, lambda: Rituals.call(
+        'ritual_ZN31QQuickDesignerSupportPropertiesC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

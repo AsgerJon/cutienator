@@ -13,6 +13,7 @@
     "ritual_ZN15QQmlTranslation22contextFromQmlFilenameERK7QString": [
       "text", "text"
     ],
-    "ritual_ZN15QQmlTranslationD1Ev": ["nothing", "address"]
+    "ritual_ZN15QQmlTranslationD1Ev": ["nothing", "address"],
+    "ritual_ZN15QQmlTranslationC1ERKS_": ["address", "address"]
   }
 }

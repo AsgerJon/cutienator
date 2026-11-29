@@ -28,6 +28,12 @@
     ],
     "ritual_own_ZN18qdesigner_internal23AdjustWidgetSizeCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_get_18qdesigner_internal23AdjustWidgetSizeCommand10m_geometry": [
+      "address", "address"
+    ],
+    "ritual_set_18qdesigner_internal23AdjustWidgetSizeCommand10m_geometry": [
+      "nothing", "address", "address"
     ]
   }
 }

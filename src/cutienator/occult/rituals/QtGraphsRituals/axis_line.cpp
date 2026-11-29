@@ -1387,3 +1387,73 @@ void ritual_own_ZN8AxisLine14geometryChangeERK6QRectFS2_(
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))
+
+//  reads the data member QVector3D AxisLine::m_iResolution
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_8AxisLine13m_iResolution(AxisLine *self) {
+  return &self->m_iResolution;
+}
+
+//  writes the data member QVector3D AxisLine::m_iResolution
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisLine13m_iResolution(
+    AxisLine *self,
+    const QVector3D *value) {
+  self->m_iResolution = *value;
+}
+
+//  reads the data member qreal AxisLine::m_smoothing
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisLine11m_smoothing(AxisLine *self) {
+  return self->m_smoothing;
+}
+
+//  writes the data member qreal AxisLine::m_smoothing
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisLine11m_smoothing(AxisLine *self, qreal value) {
+  self->m_smoothing = value;
+}
+
+//  reads the data member QColor AxisLine::m_color
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_8AxisLine7m_color(AxisLine *self) {
+  return &self->m_color;
+}
+
+//  writes the data member QColor AxisLine::m_color
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisLine7m_color(AxisLine *self, const QColor *value) {
+  self->m_color = *value;
+}
+
+//  reads the data member qreal AxisLine::m_lineWidth
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_8AxisLine11m_lineWidth(AxisLine *self) {
+  return self->m_lineWidth;
+}
+
+//  writes the data member qreal AxisLine::m_lineWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisLine11m_lineWidth(AxisLine *self, qreal value) {
+  self->m_lineWidth = value;
+}
+
+//  reads the data member bool AxisLine::m_isHorizontal
+extern "C" Q_DECL_EXPORT
+bool ritual_get_8AxisLine14m_isHorizontal(AxisLine *self) {
+  return self->m_isHorizontal;
+}
+
+//  writes the data member bool AxisLine::m_isHorizontal
+extern "C" Q_DECL_EXPORT
+void ritual_set_8AxisLine14m_isHorizontal(AxisLine *self, bool value) {
+  self->m_isHorizontal = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom)))

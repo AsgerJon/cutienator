@@ -1137,3 +1137,55 @@ void ritual_own_ZN17DateTimeAxisLabel20resetBeforeEditValueEv(
 }
 
 #endif  // QT_CONFIG(charts_datetime_axis)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(charts_datetime_axis)
+
+//  reads the data member QDateTime DateTimeAxisLabel::m_dateTime
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_17DateTimeAxisLabel10m_dateTime(
+    DateTimeAxisLabel *self) {
+  return &self->m_dateTime;
+}
+
+//  writes the data member QDateTime DateTimeAxisLabel::m_dateTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DateTimeAxisLabel10m_dateTime(
+    DateTimeAxisLabel *self,
+    const QDateTime *value) {
+  self->m_dateTime = *value;
+}
+
+//  reads the data member QDateTime DateTimeAxisLabel::m_dateTimeBeforeEdit
+extern "C" Q_DECL_EXPORT
+QDateTime *ritual_get_17DateTimeAxisLabel20m_dateTimeBeforeEdit(
+    DateTimeAxisLabel *self) {
+  return &self->m_dateTimeBeforeEdit;
+}
+
+//  writes the data member QDateTime DateTimeAxisLabel::m_dateTimeBeforeEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DateTimeAxisLabel20m_dateTimeBeforeEdit(
+    DateTimeAxisLabel *self,
+    const QDateTime *value) {
+  self->m_dateTimeBeforeEdit = *value;
+}
+
+//  reads the data member QString DateTimeAxisLabel::m_format
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17DateTimeAxisLabel8m_format(DateTimeAxisLabel *self) {
+  return new QString(self->m_format);
+}
+
+//  writes the data member QString DateTimeAxisLabel::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_17DateTimeAxisLabel8m_format(
+    DateTimeAxisLabel *self,
+    const QString *value) {
+  self->m_format = *value;
+}
+
+#endif  // QT_CONFIG(charts_datetime_axis)

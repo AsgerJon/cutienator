@@ -48,6 +48,18 @@
     ],
     "ritual_ZN27QTransposeProxyModelPrivate20onRowsAboutToBeMovedERK11QModelIndexiiS2_i": [
       "nothing", "address", "address", "int", "int", "address", "int"
+    ],
+    "ritual_get_27QTransposeProxyModelPrivate29layoutChangePersistentIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_27QTransposeProxyModelPrivate29layoutChangePersistentIndexes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QTransposeProxyModelPrivate24layoutChangeProxyIndexes": [
+      "address", "address"
+    ],
+    "ritual_set_27QTransposeProxyModelPrivate24layoutChangeProxyIndexes": [
+      "nothing", "address", "address"
     ]
   }
 }

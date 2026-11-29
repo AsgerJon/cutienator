@@ -123,3 +123,82 @@ void ritual_own_ZN28QQuick3DParticleTrailEmitter5burstEi(
     int count) {
   self->QQuick3DParticleTrailEmitter::burst(count);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticledata_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQuick3DParticle *
+//      QQuick3DParticleTrailEmitter::m_follow
+extern "C" Q_DECL_EXPORT
+QQuick3DParticle *ritual_get_28QQuick3DParticleTrailEmitter8m_follow(
+    QQuick3DParticleTrailEmitter *self) {
+  return self->m_follow;
+}
+
+//  writes the data member QQuick3DParticle *
+//      QQuick3DParticleTrailEmitter::m_follow
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleTrailEmitter8m_follow(
+    QQuick3DParticleTrailEmitter *self,
+    QQuick3DParticle *value) {
+  self->m_follow = value;
+}
+
+//  reads the data member QList<QQuick3DParticleEmitBurstData>
+//      QQuick3DParticleTrailEmitter::m_bursts
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitBurstData> *ritual_get_28QQuick3DParticleTrailEmitter8m_bursts(
+    QQuick3DParticleTrailEmitter *self) {
+  return &self->m_bursts;
+}
+
+//  writes the data member QList<QQuick3DParticleEmitBurstData>
+//      QQuick3DParticleTrailEmitter::m_bursts
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuick3DParticleTrailEmitter8m_bursts(
+    QQuick3DParticleTrailEmitter *self,
+    const QList<QQuick3DParticleEmitBurstData> *value) {
+  self->m_bursts = *value;
+}
+
+//  QList<QQuick3DParticleTrailEmitter *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleTrailEmitter *> *ritual_list_make_QQuick3DParticleTrailEmitter_ptr() {
+  return new QList<QQuick3DParticleTrailEmitter *>();
+}
+
+//  void QList<QQuick3DParticleTrailEmitter *>::append(const
+//      QQuick3DParticleTrailEmitter * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QQuick3DParticleTrailEmitter_ptr(
+    QList<QQuick3DParticleTrailEmitter *> *self,
+    QQuick3DParticleTrailEmitter *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QQuick3DParticleTrailEmitter *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QQuick3DParticleTrailEmitter_ptr(
+    const QList<QQuick3DParticleTrailEmitter *> *self) {
+  return self->size();
+}
+
+//  const QQuick3DParticleTrailEmitter * &QList<QQuick3DParticleTrailEmitter
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleTrailEmitter *ritual_list_at_QQuick3DParticleTrailEmitter_ptr(
+    const QList<QQuick3DParticleTrailEmitter *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QQuick3DParticleTrailEmitter *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QQuick3DParticleTrailEmitter_ptr(
+    QList<QQuick3DParticleTrailEmitter *> *self) {
+  delete self;
+}

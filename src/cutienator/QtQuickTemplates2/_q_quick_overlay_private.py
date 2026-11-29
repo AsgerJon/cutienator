@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -69,8 +71,10 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   'handleMouseEvent', 'handleHoverEvent', 'handleTouchEvent', 'addPopup',
   'removePopup', 'setMouseGrabberPopup', 'stackingOrderPopups',
   'stackingOrderDrawers', 'itemGeometryChanged', 'itemRotationChanged',
-  'updateGeometry'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'updateGeometry'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickOverlayPrivate that Python can read are
+  attributes, 5 in all: 'modal', 'modeless', 'allPopups', 'allDrawers',
+  'closeCascadeStopped'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,7 +85,7 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   What has no ritual
   ------------------
 
-  1 of the 19 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 20 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -180,12 +184,86 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickOverlayPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  modal = Field()
+  modeless = Field()
+  allPopups = Field()
+  allDrawers = Field()
+  closeCascadeStopped = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @modal.GET
+  def _getModal(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickOverlayPrivate::modal'.
+    """
+    #  reads the data member QQmlComponent * QQuickOverlayPrivate::modal
+    address = self.uglySide.call('ritual_get_20QQuickOverlayPrivate5modal')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @modeless.GET
+  def _getModeless(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickOverlayPrivate::modeless'.
+    """
+    #  reads the data member QQmlComponent * QQuickOverlayPrivate::modeless
+    address = self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate8modeless',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @allPopups.GET
+  def _getAllPopups(self) -> QList[QQuickPopup]:
+    """
+    Reads Qt's data member 'QList<QQuickPopup *>
+    QQuickOverlayPrivate::allPopups' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickOverlayPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickPopup *>
+    #      QQuickOverlayPrivate::allPopups
+    address = self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate9allPopups',
+    )
+    from . import QQuickPopup
+    return QList[QQuickPopup]._cuteInside(address, self)
+
+  @allDrawers.GET
+  def _getAllDrawers(self) -> QList[QQuickPopup]:
+    """
+    Reads Qt's data member 'QList<QQuickPopup *>
+    QQuickOverlayPrivate::allDrawers' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickOverlayPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickPopup *>
+    #      QQuickOverlayPrivate::allDrawers
+    address = self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate10allDrawers',
+    )
+    from . import QQuickPopup
+    return QList[QQuickPopup]._cuteInside(address, self)
+
+  @closeCascadeStopped.GET
+  def _getCloseCascadeStopped(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickOverlayPrivate::closeCascadeStopped'.
+    """
+    #  reads the data member bool QQuickOverlayPrivate::closeCascadeStopped
+    return self.uglySide.call(
+        'ritual_get_20QQuickOverlayPrivate19closeCascadeStopped',
+    )
 
   def stackingOrderPopups(self) -> QList[QQuickPopup]:
     """
@@ -234,6 +312,84 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @modal.SET
+  def _setModal(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickOverlayPrivate::modal'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('modal', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickOverlayPrivate::modal
+    self.uglySide.call(
+        'ritual_set_20QQuickOverlayPrivate5modal', self._addressOf(value),
+    )
+
+  @modeless.SET
+  def _setModeless(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickOverlayPrivate::modeless'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('modeless', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickOverlayPrivate::modeless
+    self.uglySide.call(
+        'ritual_set_20QQuickOverlayPrivate8modeless', self._addressOf(value),
+    )
+
+  @allPopups.SET
+  def _setAllPopups(self, value: QList[QQuickPopup]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickPopup *>
+    QQuickOverlayPrivate::allPopups'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickPopup
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickPopup](value)
+    if not isinstance(value, QList[QQuickPopup]):
+      raise TypeException('allPopups', value, QList[QQuickPopup])
+    #  writes the data member QList<QQuickPopup *>
+    #      QQuickOverlayPrivate::allPopups
+    self.uglySide.call(
+        'ritual_set_20QQuickOverlayPrivate9allPopups', self._valueOf(value),
+    )
+
+  @allDrawers.SET
+  def _setAllDrawers(self, value: QList[QQuickPopup]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickPopup *>
+    QQuickOverlayPrivate::allDrawers'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickPopup
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickPopup](value)
+    if not isinstance(value, QList[QQuickPopup]):
+      raise TypeException('allDrawers', value, QList[QQuickPopup])
+    #  writes the data member QList<QQuickPopup *>
+    #      QQuickOverlayPrivate::allDrawers
+    self.uglySide.call(
+        'ritual_set_20QQuickOverlayPrivate10allDrawers',
+        self._valueOf(value),
+    )
+
+  @closeCascadeStopped.SET
+  def _setCloseCascadeStopped(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickOverlayPrivate::closeCascadeStopped'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('closeCascadeStopped', value, bool)
+    #  writes the data member bool QQuickOverlayPrivate::closeCascadeStopped
+    self.uglySide.call(
+        'ritual_set_20QQuickOverlayPrivate19closeCascadeStopped', value,
+    )
+
   @overload(QQuickPopup)
   @overload(NoneType)
   def setMouseGrabberPopup(self, popup: Optional[QQuickPopup]) -> None:
@@ -269,6 +425,21 @@ class QQuickOverlayPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickOverlayPrivate::QQuickOverlayPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickoverlayprivate.html#QQuickOverlayPrivate
+    """
+    #  QQuickOverlayPrivate::QQuickOverlayPrivate()
+    self._noteCreation(QQuickOverlayPrivate, lambda: Rituals.call(
+        'ritual_ZN20QQuickOverlayPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

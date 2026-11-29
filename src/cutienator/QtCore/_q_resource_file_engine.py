@@ -55,8 +55,9 @@ class QResourceFileEngine(QAbstractFileEngine):
   - Qt's 'bool QResourceFileEngine::open(QIODevice::OpenMode flags,
     std::optional<QFile::Permissions> permissions)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'qint64 QResourceFileEngine::read(char *data, qint64 maxlen)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QResourceFileEngine::read(char *data, qint64 maxlen)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
   - Qt's 'QDateTime QResourceFileEngine::fileTime(QFile::FileTime time)
     const': takes a type Python has no way to hand over yet.
   - Qt's 'IteratorUniquePtr QResourceFileEngine::beginEntryList(const QString

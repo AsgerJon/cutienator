@@ -24,3 +24,32 @@ void ritual_ZN29QWindowSystemInterfacePrivate16FocusWindowEventD1Ev(
     QWindowSystemInterfacePrivate::FocusWindowEvent *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWindowSystemInterfacePrivate::FocusWindowEvent::FocusWindowEvent(const
+//      QWindowSystemInterfacePrivate::FocusWindowEvent &other)
+extern "C" Q_DECL_EXPORT
+QWindowSystemInterfacePrivate::FocusWindowEvent *ritual_ZN29QWindowSystemInterfacePrivate16FocusWindowEventC1ERKS0_(
+    const QWindowSystemInterfacePrivate::FocusWindowEvent *other) {
+  return new QWindowSystemInterfacePrivate::FocusWindowEvent(*other);
+}
+
+//  reads the data member Qt::FocusReason
+//      QWindowSystemInterfacePrivate::FocusWindowEvent::reason
+extern "C" Q_DECL_EXPORT
+Qt::FocusReason ritual_get_29QWindowSystemInterfacePrivate16FocusWindowEvent6reason(
+    QWindowSystemInterfacePrivate::FocusWindowEvent *self) {
+  return self->reason;
+}
+
+//  writes the data member Qt::FocusReason
+//      QWindowSystemInterfacePrivate::FocusWindowEvent::reason
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QWindowSystemInterfacePrivate16FocusWindowEvent6reason(
+    QWindowSystemInterfacePrivate::FocusWindowEvent *self,
+    Qt::FocusReason value) {
+  self->reason = value;
+}

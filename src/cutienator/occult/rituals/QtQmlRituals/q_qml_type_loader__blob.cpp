@@ -410,3 +410,24 @@ QString *ritual_own_ZNK14QQmlTypeLoader4Blob8stringAtEi(
       static_cast<const OwnQQmlTypeLoader_Blob *>(self)->OwnQQmlTypeLoader_Blob::stringAt(
           a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlMetaType::CachedUnitLookupError
+//      QQmlTypeLoader::Blob::m_cachedUnitStatus
+extern "C" Q_DECL_EXPORT
+QQmlMetaType::CachedUnitLookupError ritual_get_14QQmlTypeLoader4Blob18m_cachedUnitStatus(
+    QQmlTypeLoader::Blob *self) {
+  return self->m_cachedUnitStatus;
+}
+
+//  writes the data member QQmlMetaType::CachedUnitLookupError
+//      QQmlTypeLoader::Blob::m_cachedUnitStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlTypeLoader4Blob18m_cachedUnitStatus(
+    QQmlTypeLoader::Blob *self,
+    QQmlMetaType::CachedUnitLookupError value) {
+  self->m_cachedUnitStatus = value;
+}

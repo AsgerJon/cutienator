@@ -53,6 +53,43 @@
     ],
     "ritual_drop_Qt3DRender_Render_FrameGraphNode__QList_Qt3DRender_Render_FrameGraphNode": [
       "nothing", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render14FrameGraphNode10m_nodeType": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14FrameGraphNode10m_nodeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender6Render14FrameGraphNode10m_parentId": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14FrameGraphNode10m_parentId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render14FrameGraphNode13m_childrenIds": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14FrameGraphNode13m_childrenIds": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender6Render14FrameGraphNode9m_manager": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender6Render14FrameGraphNode9m_manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DRender__Render__FrameGraphNode_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__Render__FrameGraphNode_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__Render__FrameGraphNode_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__Render__FrameGraphNode_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__Render__FrameGraphNode_ptr": [
+      "nothing", "address"
     ]
   }
 }

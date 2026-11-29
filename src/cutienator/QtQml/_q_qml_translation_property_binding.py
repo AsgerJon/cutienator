@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -34,9 +38,8 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlTranslationPropertyBinding yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QQmlTranslationPropertyBinding yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,9 +122,61 @@ class QQmlTranslationPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlTranslationPropertyBinding:
+    """
+    Gives a new QQmlTranslationPropertyBinding made by Qt's copy constructor:
+    a C++ QQmlTranslationPropertyBinding of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QQmlTranslationPropertyBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlTranslationPropertyBinding:
+    """As '__copy__': C++ copies a QQmlTranslationPropertyBinding whole."""
+    return QQmlTranslationPropertyBinding(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltranslationpropertybinding.html
+    """
+    #  QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding()
+    self._noteCreation(QQmlTranslationPropertyBinding, lambda: Rituals.call(
+        'ritual_ZN30QQmlTranslationPropertyBindingC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlTranslationPropertyBinding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding(const
+    QQmlTranslationPropertyBinding &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltranslationpropertybinding.html
+
+    Parameters
+    ----------
+
+    other : QQmlTranslationPropertyBinding
+      Passed on as a value: Qt reads the C++ QQmlTranslationPropertyBinding,
+      which stays Python's own.
+    """
+    #  QQmlTranslationPropertyBinding::QQmlTranslationPropertyBinding(const
+    #      QQmlTranslationPropertyBinding &other)
+    self._noteCreation(QQmlTranslationPropertyBinding, lambda: Rituals.call(
+        'ritual_ZN30QQmlTranslationPropertyBindingC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -17,6 +17,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,7 +61,11 @@ class Layout(QObject):
   'widgets', 'parentWidget', 'layoutBaseWidget', 'reparentLayoutWidget',
   'setReparentLayoutWidget', 'finishLayout', 'prepareLayout', 'setWidgets',
   'reparentToLayoutBase', 'widgetDestroyed'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's qdesigner_internal::Layout
+  that Python can read are attributes, 9 in all: 'm_widgets',
+  'm_parentWidget', 'm_layoutBase', 'm_formWindow', 'm_layoutType',
+  'm_startPoint', 'm_oldGeometry', 'm_reparentLayoutWidget', 'm_isBreak'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -327,12 +333,148 @@ class Layout(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::Layout, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_widgets = Field()
+  m_parentWidget = Field()
+  m_layoutBase = Field()
+  m_formWindow = Field()
+  m_layoutType = Field()
+  m_startPoint = Field()
+  m_oldGeometry = Field()
+  m_reparentLayoutWidget = Field()
+  m_isBreak = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.GET
+  def _getM_widgets(self) -> QList[QWidget]:
+    """
+    Reads Qt's data member 'QWidgetList
+    qdesigner_internal::Layout::m_widgets' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    qdesigner_internal::Layout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QWidgetList
+    #      qdesigner_internal::Layout::m_widgets
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout9m_widgets',
+    )
+    from ..QtWidgets import QWidget
+    return QList[QWidget]._cuteInside(address, self)
+
+  @m_parentWidget.GET
+  def _getM_parentWidget(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::Layout::m_parentWidget'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::Layout::m_parentWidget
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout14m_parentWidget',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_layoutBase.GET
+  def _getM_layoutBase(self) -> Optional[QWidget]:
+    """
+    Reads Qt's data member 'QWidget *
+    qdesigner_internal::Layout::m_layoutBase'.
+    """
+    #  reads the data member QWidget *
+    #      qdesigner_internal::Layout::m_layoutBase
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout12m_layoutBase',
+    )
+    from ..QtWidgets import QWidget
+    return QWidget._cuteAt(address)
+
+  @m_formWindow.GET
+  def _getM_formWindow(self) -> Optional[QDesignerFormWindowInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::Layout::m_formWindow'.
+    """
+    #  reads the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::Layout::m_formWindow
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout12m_formWindow',
+    )
+    from . import QDesignerFormWindowInterface
+    return QDesignerFormWindowInterface._cuteAt(address)
+
+  @m_layoutType.GET
+  def _getM_layoutType(self) -> qdesigner_internal.LayoutInfo.Type:
+    """
+    Reads Qt's data member 'qdesigner_internal::LayoutInfo::Type
+    qdesigner_internal::Layout::m_layoutType'.
+    """
+    #  reads the data member const LayoutInfo::Type
+    #      qdesigner_internal::Layout::m_layoutType
+    return qdesigner_internal.LayoutInfo.Type(self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout12m_layoutType',
+    ))
+
+  @m_startPoint.GET
+  def _getM_startPoint(self) -> QPoint:
+    """
+    Reads Qt's data member 'QPoint qdesigner_internal::Layout::m_startPoint'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this qdesigner_internal::Layout. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QPoint qdesigner_internal::Layout::m_startPoint
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout12m_startPoint',
+    )
+    from ..QtCore import QPoint
+    return QPoint._cuteInside(address, self)
+
+  @m_oldGeometry.GET
+  def _getM_oldGeometry(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect qdesigner_internal::Layout::m_oldGeometry'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this qdesigner_internal::Layout. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QRect qdesigner_internal::Layout::m_oldGeometry
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout13m_oldGeometry',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @m_reparentLayoutWidget.GET
+  def _getM_reparentLayoutWidget(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    qdesigner_internal::Layout::m_reparentLayoutWidget'.
+    """
+    #  reads the data member bool
+    #      qdesigner_internal::Layout::m_reparentLayoutWidget
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout22m_reparentLayoutWidget',
+    )
+
+  @m_isBreak.GET
+  def _getM_isBreak(self) -> bool:
+    """
+    Reads Qt's data member 'bool qdesigner_internal::Layout::m_isBreak'.
+    """
+    #  reads the data member const bool qdesigner_internal::Layout::m_isBreak
+    return self.uglySide.call(
+        'ritual_get_18qdesigner_internal6Layout9m_isBreak',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -436,6 +578,125 @@ class Layout(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_widgets.SET
+  def _setM_widgets(self, value: QList[QWidget]) -> None:
+    """
+    Writes Qt's data member 'QWidgetList
+    qdesigner_internal::Layout::m_widgets'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if isinstance(value, (list, tuple)):
+      value = QList[QWidget](value)
+    if not isinstance(value, QList[QWidget]):
+      raise TypeException('m_widgets', value, QList[QWidget])
+    #  writes the data member QWidgetList
+    #      qdesigner_internal::Layout::m_widgets
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout9m_widgets',
+        self._valueOf(value),
+    )
+
+  @m_parentWidget.SET
+  def _setM_parentWidget(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::Layout::m_parentWidget'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_parentWidget', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::Layout::m_parentWidget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout14m_parentWidget',
+        self._addressOf(value),
+    )
+
+  @m_layoutBase.SET
+  def _setM_layoutBase(self, value: QWidget) -> None:
+    """
+    Writes Qt's data member 'QWidget *
+    qdesigner_internal::Layout::m_layoutBase'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtWidgets import QWidget
+    if not isinstance(value, (QWidget, NoneType)):
+      raise TypeException('m_layoutBase', value, QWidget, NoneType)
+    #  writes the data member QWidget *
+    #      qdesigner_internal::Layout::m_layoutBase
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout12m_layoutBase',
+        self._addressOf(value),
+    )
+
+  @m_formWindow.SET
+  def _setM_formWindow(self, value: QDesignerFormWindowInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormWindowInterface *
+    qdesigner_internal::Layout::m_formWindow'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormWindowInterface
+    if not isinstance(value, (QDesignerFormWindowInterface, NoneType)):
+      raise TypeException(
+          'm_formWindow', value, QDesignerFormWindowInterface, NoneType)
+    #  writes the data member QDesignerFormWindowInterface *
+    #      qdesigner_internal::Layout::m_formWindow
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout12m_formWindow',
+        self._addressOf(value),
+    )
+
+  @m_startPoint.SET
+  def _setM_startPoint(self, value: QPoint) -> None:
+    """
+    Writes Qt's data member 'QPoint
+    qdesigner_internal::Layout::m_startPoint'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPoint
+    if not isinstance(value, QPoint):
+      raise TypeException('m_startPoint', value, QPoint)
+    #  writes the data member QPoint qdesigner_internal::Layout::m_startPoint
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout12m_startPoint',
+        self._valueOf(value),
+    )
+
+  @m_oldGeometry.SET
+  def _setM_oldGeometry(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect
+    qdesigner_internal::Layout::m_oldGeometry'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('m_oldGeometry', value, QRect)
+    #  writes the data member QRect qdesigner_internal::Layout::m_oldGeometry
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout13m_oldGeometry',
+        self._valueOf(value),
+    )
+
+  @m_reparentLayoutWidget.SET
+  def _setM_reparentLayoutWidget(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    qdesigner_internal::Layout::m_reparentLayoutWidget'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_reparentLayoutWidget', value, bool)
+    #  writes the data member bool
+    #      qdesigner_internal::Layout::m_reparentLayoutWidget
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal6Layout22m_reparentLayoutWidget',
+        value,
+    )
 
   @overload(bool)
   def setReparentLayoutWidget(self, v: bool) -> None:

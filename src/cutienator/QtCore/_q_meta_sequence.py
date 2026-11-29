@@ -49,7 +49,7 @@ class QMetaSequence(QMetaContainer):
   'canSetValueAtIterator', 'canInsertValueAtIterator',
   'canEraseValueAtIterator', 'canEraseRangeAtIterator',
   'canGetValueAtConstIterator', 'iface', '__eq__', '__ne__', 'd'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,7 +91,7 @@ class QMetaSequence(QMetaContainer):
   What has no ritual
   ------------------
 
-  1 of the 38 functions Qt declares: 1 a template.
+  1 of the 39 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -383,6 +383,17 @@ class QMetaSequence(QMetaContainer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMetaSequence:
+    """
+    Gives a new QMetaSequence made by Qt's copy constructor: a C++
+    QMetaSequence of its own, which Python owns, holding what this one holds.
+    """
+    return QMetaSequence(self)
+
+  def __deepcopy__(self, memo: dict) -> QMetaSequence:
+    """As '__copy__': C++ copies a QMetaSequence whole."""
+    return QMetaSequence(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QMetaSequence) -> bool:
     """
@@ -486,6 +497,26 @@ class QMetaSequence(QMetaContainer):
         'ritual_ZN13QMetaSequenceC1EPKN22QtMetaContainerPrivate22QMetaSeque'
         'nceInterfaceE',
         self._addressOf(d),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMetaSequence) -> None:
+    """
+    Notes what was given, for Qt's 'QMetaSequence::QMetaSequence(const
+    QMetaSequence &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmetasequence.html#QMetaSequence
+
+    Parameters
+    ----------
+
+    other : QMetaSequence
+      Passed on as a value: Qt reads the C++ QMetaSequence, which stays
+      Python's own.
+    """
+    #  QMetaSequence::QMetaSequence(const QMetaSequence &other)
+    self._noteCreation(QMetaSequence, lambda: Rituals.call(
+        'ritual_ZN13QMetaSequenceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

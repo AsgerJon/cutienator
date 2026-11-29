@@ -13,6 +13,7 @@
     ],
     "ritual_ZN37QQuickFolderDialogImplAttachedPrivate39folderDialogListViewCurrentIndexChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN37QQuickFolderDialogImplAttachedPrivateC1Ev": ["address"]
   }
 }

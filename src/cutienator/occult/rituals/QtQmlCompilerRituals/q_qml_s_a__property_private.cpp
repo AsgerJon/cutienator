@@ -102,3 +102,47 @@ QQmlSA::Property *ritual_ZN6QQmlSA15PropertyPrivate14createPropertyERK18QQmlJSMe
     const QQmlJSMetaProperty *a0) {
   return new QQmlSA::Property(QQmlSA::PropertyPrivate::createProperty(*a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlSA::PropertyPrivate::PropertyPrivate(const QQmlSA::PropertyPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlSA::PropertyPrivate *ritual_ZN6QQmlSA15PropertyPrivateC1ERKS0_(
+    const QQmlSA::PropertyPrivate *other) {
+  return new QQmlSA::PropertyPrivate(*other);
+}
+
+//  reads the data member QQmlJSMetaProperty
+//      QQmlSA::PropertyPrivate::m_property
+extern "C" Q_DECL_EXPORT
+QQmlJSMetaProperty *ritual_get_6QQmlSA15PropertyPrivate10m_property(
+    QQmlSA::PropertyPrivate *self) {
+  return &self->m_property;
+}
+
+//  writes the data member QQmlJSMetaProperty
+//      QQmlSA::PropertyPrivate::m_property
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA15PropertyPrivate10m_property(
+    QQmlSA::PropertyPrivate *self,
+    const QQmlJSMetaProperty *value) {
+  self->m_property = *value;
+}
+
+//  reads the data member QQmlSA::Property * QQmlSA::PropertyPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QQmlSA::Property *ritual_get_6QQmlSA15PropertyPrivate5q_ptr(
+    QQmlSA::PropertyPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QQmlSA::Property * QQmlSA::PropertyPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlSA15PropertyPrivate5q_ptr(
+    QQmlSA::PropertyPrivate *self,
+    QQmlSA::Property *value) {
+  self->q_ptr = value;
+}

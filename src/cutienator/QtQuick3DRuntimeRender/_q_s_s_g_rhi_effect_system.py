@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -61,8 +64,12 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   Python can call so far, 10 names in all: 'setup', 'process',
   'overriddenOutputFormat', 'releaseResources', 'applyInstanceValueCmd',
   'applyValueCmd', 'bindShaderCmd', 'addCommonEffectUniforms',
-  'addTextureToShaderPipeline', 'releaseTextures'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'addTextureToShaderPipeline', 'releaseTextures'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QSSGRhiEffectSystem that Python can read are attributes, 7 in all:
+  'm_outSize', 'm_depthTexture', 'm_normalTexture', 'm_motionVectorTexture',
+  'm_cameraClipRange', 'm_currentUbufIndex', 'm_currentShaderPipeline'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -99,6 +106,9 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
     gives 'QSSGRhiEffectTexture', which has no cute class yet.
   - Qt's 'void QSSGRhiEffectSystem::releaseTexture(QSSGRhiEffectTexture
     *texture)': names 'QSSGRhiEffectTexture', which has no cute class yet.
+  - Qt's 'reads the data member char *
+    QSSGRhiEffectSystem::m_currentUBufData': gives 'char', which has no cute
+    class yet.
 
   What to expect
   --------------
@@ -113,10 +123,9 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   - A function giving a QSSGRhiEffectSystem back gives a copy the ritual made
     for Python, in a new cute QSSGRhiEffectSystem.
   - Each name of Qt's QSSGRhiEffectSystem that has no cute function yet,
-    '__init__', 'allocateBufferCmd', 'buildShaderForEffect',
-    'doRenderEffect', 'findTexture', 'getTexture', 'releaseTexture',
-    'renderCmd', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    'allocateBufferCmd', 'buildShaderForEffect', 'doRenderEffect',
+    'findTexture', 'getTexture', 'releaseTexture', 'renderCmd', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,6 +188,18 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiEffectSystem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_outSize = Field()
+  m_depthTexture = Field()
+  m_normalTexture = Field()
+  m_motionVectorTexture = Field()
+  m_cameraClipRange = Field()
+  m_currentUbufIndex = Field()
+  m_currentShaderPipeline = Field()
 
   #  Virtual Variables
 
@@ -186,9 +207,216 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_outSize.GET
+  def _getM_outSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QSSGRhiEffectSystem::m_outSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QSSGRhiEffectSystem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QSSGRhiEffectSystem::m_outSize
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem9m_outSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_depthTexture.GET
+  def _getM_depthTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSSGRhiEffectSystem::m_depthTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSSGRhiEffectSystem::m_depthTexture
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem14m_depthTexture',
+    )
+    return QRhiTexture._cuteAt(address)
+
+  @m_normalTexture.GET
+  def _getM_normalTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSSGRhiEffectSystem::m_normalTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSSGRhiEffectSystem::m_normalTexture
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem15m_normalTexture',
+    )
+    return QRhiTexture._cuteAt(address)
+
+  @m_motionVectorTexture.GET
+  def _getM_motionVectorTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QSSGRhiEffectSystem::m_motionVectorTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QSSGRhiEffectSystem::m_motionVectorTexture
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem21m_motionVectorTexture',
+    )
+    return QRhiTexture._cuteAt(address)
+
+  @m_cameraClipRange.GET
+  def _getM_cameraClipRange(self) -> QVector2D:
+    """
+    Reads Qt's data member 'QVector2D QSSGRhiEffectSystem::m_cameraClipRange'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QSSGRhiEffectSystem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector2D QSSGRhiEffectSystem::m_cameraClipRange
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem17m_cameraClipRange',
+    )
+    from ..QtGui import QVector2D
+    return QVector2D._cuteInside(address, self)
+
+  @m_currentUbufIndex.GET
+  def _getM_currentUbufIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiEffectSystem::m_currentUbufIndex'.
+    """
+    #  reads the data member int QSSGRhiEffectSystem::m_currentUbufIndex
+    return self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem18m_currentUbufIndex',
+    )
+
+  @m_currentShaderPipeline.GET
+  def _getM_currentShaderPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'QSSGRhiShaderPipeline *
+    QSSGRhiEffectSystem::m_currentShaderPipeline'.
+    """
+    #  reads the data member QSSGRhiShaderPipeline *
+    #      QSSGRhiEffectSystem::m_currentShaderPipeline
+    address = self.uglySide.call(
+        'ritual_get_19QSSGRhiEffectSystem23m_currentShaderPipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_outSize.SET
+  def _setM_outSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QSSGRhiEffectSystem::m_outSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_outSize', value, QSize)
+    #  writes the data member QSize QSSGRhiEffectSystem::m_outSize
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem9m_outSize', self._valueOf(value),
+    )
+
+  @m_depthTexture.SET
+  def _setM_depthTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSSGRhiEffectSystem::m_depthTexture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_depthTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSSGRhiEffectSystem::m_depthTexture
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem14m_depthTexture',
+        self._addressOf(value),
+    )
+
+  @m_normalTexture.SET
+  def _setM_normalTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSSGRhiEffectSystem::m_normalTexture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_normalTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSSGRhiEffectSystem::m_normalTexture
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem15m_normalTexture',
+        self._addressOf(value),
+    )
+
+  @m_motionVectorTexture.SET
+  def _setM_motionVectorTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QSSGRhiEffectSystem::m_motionVectorTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException(
+          'm_motionVectorTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QSSGRhiEffectSystem::m_motionVectorTexture
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem21m_motionVectorTexture',
+        self._addressOf(value),
+    )
+
+  @m_cameraClipRange.SET
+  def _setM_cameraClipRange(self, value: QVector2D) -> None:
+    """
+    Writes Qt's data member 'QVector2D
+    QSSGRhiEffectSystem::m_cameraClipRange'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector2D
+    if not isinstance(value, QVector2D):
+      raise TypeException('m_cameraClipRange', value, QVector2D)
+    #  writes the data member QVector2D
+    #      QSSGRhiEffectSystem::m_cameraClipRange
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem17m_cameraClipRange',
+        self._valueOf(value),
+    )
+
+  @m_currentUbufIndex.SET
+  def _setM_currentUbufIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiEffectSystem::m_currentUbufIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_currentUbufIndex', value, int)
+    #  writes the data member int QSSGRhiEffectSystem::m_currentUbufIndex
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem18m_currentUbufIndex', value,
+    )
+
+  @m_currentShaderPipeline.SET
+  def _setM_currentShaderPipeline(
+      self,
+      value: QSSGRhiShaderPipeline,
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiShaderPipeline *
+    QSSGRhiEffectSystem::m_currentShaderPipeline'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiShaderPipeline
+    if not isinstance(value, (QSSGRhiShaderPipeline, NoneType)):
+      raise TypeException(
+          'm_currentShaderPipeline', value, QSSGRhiShaderPipeline, NoneType)
+    #  writes the data member QSSGRhiShaderPipeline *
+    #      QSSGRhiEffectSystem::m_currentShaderPipeline
+    self.uglySide.call(
+        'ritual_set_19QSSGRhiEffectSystem23m_currentShaderPipeline',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -198,24 +426,44 @@ class QSSGRhiEffectSystem(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiEffectSystem:
+    """
+    Gives a new QSSGRhiEffectSystem made by Qt's copy constructor: a C++
+    QSSGRhiEffectSystem of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSSGRhiEffectSystem(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiEffectSystem:
+    """As '__copy__': C++ copies a QSSGRhiEffectSystem whole."""
+    return QSSGRhiEffectSystem(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiEffectSystem) -> None:
     """
-    Qt's 'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const
-    std::shared_ptr<QSSGRenderContextInterface> &sgContext)': names
-    'std::shared_ptr<QSSGRenderContextInterface>', which has no cute class
-    yet.
+    Notes what was given, for Qt's
+    'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const QSSGRhiEffectSystem
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhieffectsystem.html#QSSGRhiEffectSystem
+
+    Parameters
+    ----------
+
+    other : QSSGRhiEffectSystem
+      Passed on as a value: Qt reads the C++ QSSGRhiEffectSystem, which stays
+      Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGRhiEffectSystem.__init__' has no cute function yet. Qt's "
-        "'QSSGRhiEffectSystem::QSSGRhiEffectSystem(const "
-        "std::shared_ptr<QSSGRenderContextInterface> &sgContext)': names "
-        "'std::shared_ptr<QSSGRenderContextInterface>', which has no cute "
-        "class yet.")
+    #  QSSGRhiEffectSystem::QSSGRhiEffectSystem(const QSSGRhiEffectSystem
+    #      &other)
+    self._noteCreation(QSSGRhiEffectSystem, lambda: Rituals.call(
+        'ritual_ZN19QSSGRhiEffectSystemC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

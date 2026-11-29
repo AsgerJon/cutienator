@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -54,8 +57,12 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QTextMarkdownWriter that has a ritual and that
   Python can call so far, 6 names in all: 'writeAll', 'writeTable',
   'writeBlock', 'writeFrame', 'writeFrontMatter',
-  'setLinePrefixForBlockQuote'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setLinePrefixForBlockQuote'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QTextMarkdownWriter that Python can
+  read are attributes, 10 in all: 'm_stream', 'm_features', 'm_linePrefix',
+  'm_codeBlockFence', 'm_wrappedLineIndent', 'm_lastListIndent',
+  'm_doubleNewlineWritten', 'm_linePrefixWritten', 'm_indentedCodeBlock',
+  'm_fencedCodeBlock'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +112,21 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextMarkdownWriter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_stream = Field()
+  m_features = Field()
+  m_linePrefix = Field()
+  m_codeBlockFence = Field()
+  m_wrappedLineIndent = Field()
+  m_lastListIndent = Field()
+  m_doubleNewlineWritten = Field()
+  m_linePrefixWritten = Field()
+  m_indentedCodeBlock = Field()
+  m_fencedCodeBlock = Field()
 
   #  Virtual Variables
 
@@ -112,9 +134,234 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_stream.GET
+  def _getM_stream(self) -> Optional[QTextStream]:
+    """
+    Reads Qt's data member 'QTextStream & QTextMarkdownWriter::m_stream'.
+    """
+    #  reads the data member QTextStream & QTextMarkdownWriter::m_stream
+    address = self.uglySide.call('ritual_get_19QTextMarkdownWriter8m_stream')
+    from ..QtCore import QTextStream
+    return QTextStream._cuteAt(address)
+
+  @m_features.GET
+  def _getM_features(self) -> QTextDocument.MarkdownFeatures:
+    """
+    Reads Qt's data member 'QTextDocument::MarkdownFeatures
+    QTextMarkdownWriter::m_features'.
+    """
+    #  reads the data member QTextDocument::MarkdownFeatures
+    #      QTextMarkdownWriter::m_features
+    return QTextDocument.MarkdownFeatures(self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter10m_features',
+    ))
+
+  @m_linePrefix.GET
+  def _getM_linePrefix(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextMarkdownWriter::m_linePrefix'.
+    """
+    #  reads the data member QString QTextMarkdownWriter::m_linePrefix
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter12m_linePrefix',
+    )
+
+  @m_codeBlockFence.GET
+  def _getM_codeBlockFence(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextMarkdownWriter::m_codeBlockFence'.
+    """
+    #  reads the data member QString QTextMarkdownWriter::m_codeBlockFence
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter16m_codeBlockFence',
+    )
+
+  @m_wrappedLineIndent.GET
+  def _getM_wrappedLineIndent(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownWriter::m_wrappedLineIndent'.
+    """
+    #  reads the data member int QTextMarkdownWriter::m_wrappedLineIndent
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter19m_wrappedLineIndent',
+    )
+
+  @m_lastListIndent.GET
+  def _getM_lastListIndent(self) -> int:
+    """
+    Reads Qt's data member 'int QTextMarkdownWriter::m_lastListIndent'.
+    """
+    #  reads the data member int QTextMarkdownWriter::m_lastListIndent
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter16m_lastListIndent',
+    )
+
+  @m_doubleNewlineWritten.GET
+  def _getM_doubleNewlineWritten(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QTextMarkdownWriter::m_doubleNewlineWritten'.
+    """
+    #  reads the data member bool QTextMarkdownWriter::m_doubleNewlineWritten
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter22m_doubleNewlineWritten',
+    )
+
+  @m_linePrefixWritten.GET
+  def _getM_linePrefixWritten(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownWriter::m_linePrefixWritten'.
+    """
+    #  reads the data member bool QTextMarkdownWriter::m_linePrefixWritten
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter19m_linePrefixWritten',
+    )
+
+  @m_indentedCodeBlock.GET
+  def _getM_indentedCodeBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownWriter::m_indentedCodeBlock'.
+    """
+    #  reads the data member bool QTextMarkdownWriter::m_indentedCodeBlock
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter19m_indentedCodeBlock',
+    )
+
+  @m_fencedCodeBlock.GET
+  def _getM_fencedCodeBlock(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextMarkdownWriter::m_fencedCodeBlock'.
+    """
+    #  reads the data member bool QTextMarkdownWriter::m_fencedCodeBlock
+    return self.uglySide.call(
+        'ritual_get_19QTextMarkdownWriter17m_fencedCodeBlock',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_features.SET
+  def _setM_features(self, value: QTextDocument.MarkdownFeatures) -> None:
+    """
+    Writes Qt's data member 'QTextDocument::MarkdownFeatures
+    QTextMarkdownWriter::m_features'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QTextDocument.MarkdownFeatures):
+      raise TypeException(
+          'm_features', value, QTextDocument.MarkdownFeatures)
+    #  writes the data member QTextDocument::MarkdownFeatures
+    #      QTextMarkdownWriter::m_features
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter10m_features', value.value,
+    )
+
+  @m_linePrefix.SET
+  def _setM_linePrefix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextMarkdownWriter::m_linePrefix'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_linePrefix', value, str)
+    #  writes the data member QString QTextMarkdownWriter::m_linePrefix
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter12m_linePrefix', value,
+    )
+
+  @m_codeBlockFence.SET
+  def _setM_codeBlockFence(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextMarkdownWriter::m_codeBlockFence'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_codeBlockFence', value, str)
+    #  writes the data member QString QTextMarkdownWriter::m_codeBlockFence
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter16m_codeBlockFence', value,
+    )
+
+  @m_wrappedLineIndent.SET
+  def _setM_wrappedLineIndent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownWriter::m_wrappedLineIndent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_wrappedLineIndent', value, int)
+    #  writes the data member int QTextMarkdownWriter::m_wrappedLineIndent
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter19m_wrappedLineIndent', value,
+    )
+
+  @m_lastListIndent.SET
+  def _setM_lastListIndent(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QTextMarkdownWriter::m_lastListIndent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastListIndent', value, int)
+    #  writes the data member int QTextMarkdownWriter::m_lastListIndent
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter16m_lastListIndent', value,
+    )
+
+  @m_doubleNewlineWritten.SET
+  def _setM_doubleNewlineWritten(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QTextMarkdownWriter::m_doubleNewlineWritten'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_doubleNewlineWritten', value, bool)
+    #  writes the data member bool
+    #      QTextMarkdownWriter::m_doubleNewlineWritten
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter22m_doubleNewlineWritten', value,
+    )
+
+  @m_linePrefixWritten.SET
+  def _setM_linePrefixWritten(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownWriter::m_linePrefixWritten'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_linePrefixWritten', value, bool)
+    #  writes the data member bool QTextMarkdownWriter::m_linePrefixWritten
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter19m_linePrefixWritten', value,
+    )
+
+  @m_indentedCodeBlock.SET
+  def _setM_indentedCodeBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownWriter::m_indentedCodeBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_indentedCodeBlock', value, bool)
+    #  writes the data member bool QTextMarkdownWriter::m_indentedCodeBlock
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter19m_indentedCodeBlock', value,
+    )
+
+  @m_fencedCodeBlock.SET
+  def _setM_fencedCodeBlock(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextMarkdownWriter::m_fencedCodeBlock'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fencedCodeBlock', value, bool)
+    #  writes the data member bool QTextMarkdownWriter::m_fencedCodeBlock
+    self.uglySide.call(
+        'ritual_set_19QTextMarkdownWriter17m_fencedCodeBlock', value,
+    )
 
   @overload(int)
   def setLinePrefixForBlockQuote(self, level: int) -> None:
@@ -144,6 +391,18 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextMarkdownWriter:
+    """
+    Gives a new QTextMarkdownWriter made by Qt's copy constructor: a C++
+    QTextMarkdownWriter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextMarkdownWriter(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextMarkdownWriter:
+    """As '__copy__': C++ copies a QTextMarkdownWriter whole."""
+    return QTextMarkdownWriter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -180,6 +439,29 @@ class QTextMarkdownWriter(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QTextMarkdownWriterC1ER11QTextStream6QFlagsIN13QTextDoc'
         'ument15MarkdownFeatureEE',
         self._addressOf(stream), features.value,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextMarkdownWriter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextMarkdownWriter::QTextMarkdownWriter(const QTextMarkdownWriter
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextmarkdownwriter.html#QTextMarkdownWriter
+
+    Parameters
+    ----------
+
+    other : QTextMarkdownWriter
+      Passed on as a value: Qt reads the C++ QTextMarkdownWriter, which stays
+      Python's own.
+    """
+    #  QTextMarkdownWriter::QTextMarkdownWriter(const QTextMarkdownWriter
+    #      &other)
+    self._noteCreation(QTextMarkdownWriter, lambda: Rituals.call(
+        'ritual_ZN19QTextMarkdownWriterC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -26,6 +26,18 @@
     ],
     "ritual_take_QtWayland_IviSurfaceIntegration": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9QtWayland21IviSurfaceIntegration6m_item": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland21IviSurfaceIntegration6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_9QtWayland21IviSurfaceIntegration14m_shellSurface": [
+      "address", "address"
+    ],
+    "ritual_set_9QtWayland21IviSurfaceIntegration14m_shellSurface": [
+      "nothing", "address", "address"
     ]
   }
 }

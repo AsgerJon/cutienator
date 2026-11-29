@@ -19,6 +19,42 @@
     ],
     "ritual_ZN23QDBusPendingCallPrivate22checkReceivedSignatureEv": [
       "nothing", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate11sentMessage": [
+      "address", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate10connection": [
+      "address", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate9metaTypes": ["address", "address"],
+    "ritual_set_23QDBusPendingCallPrivate9metaTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate9methodIdx": ["int", "address"],
+    "ritual_set_23QDBusPendingCallPrivate9methodIdx": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate13watcherHelper": [
+      "address", "address"
+    ],
+    "ritual_set_23QDBusPendingCallPrivate13watcherHelper": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate12replyMessage": [
+      "address", "address"
+    ],
+    "ritual_set_23QDBusPendingCallPrivate12replyMessage": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate7pending": ["address", "address"],
+    "ritual_set_23QDBusPendingCallPrivate7pending": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QDBusPendingCallPrivate22expectedReplySignature": [
+      "text", "address"
+    ],
+    "ritual_set_23QDBusPendingCallPrivate22expectedReplySignature": [
+      "nothing", "address", "text"
     ]
   }
 }

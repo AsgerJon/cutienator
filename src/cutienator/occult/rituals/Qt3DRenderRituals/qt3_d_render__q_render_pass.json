@@ -72,6 +72,15 @@
     ],
     "ritual_drop_Qt3DRender_QRenderPass__QList_Qt3DRender_QParameter": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_make_Qt3DRender__QRenderPass_ptr": ["address"],
+    "ritual_list_add_Qt3DRender__QRenderPass_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QRenderPass_ptr": ["long long", "address"],
+    "ritual_list_at_Qt3DRender__QRenderPass_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QRenderPass_ptr": ["nothing", "address"]
   }
 }

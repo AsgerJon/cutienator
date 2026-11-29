@@ -60,6 +60,8 @@ class QVideoSink(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QVideoSink::~QVideoSink()': the destructor: Python never removes a
     C++ QVideoSink.
+  - Qt's 'reads the data member QVideoSinkPrivate * QVideoSink::d': gives
+    'QVideoSinkPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

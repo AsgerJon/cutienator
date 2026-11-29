@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap16RegExpObjectDataD1Ev(
     QV4::Heap::RegExpObjectData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::RegExpObjectData::RegExpObjectData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::RegExpObjectData *ritual_ZN3QV44Heap16RegExpObjectDataC1Ev() {
+  return new QV4::Heap::RegExpObjectData();
+}
+
+//  QV4::Heap::RegExpObjectData::RegExpObjectData(const
+//      QV4::Heap::RegExpObjectData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::RegExpObjectData *ritual_ZN3QV44Heap16RegExpObjectDataC1ERKS1_(
+    const QV4::Heap::RegExpObjectData *other) {
+  return new QV4::Heap::RegExpObjectData(*other);
+}

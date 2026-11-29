@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QQuickPopup, QQuickPopupPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -78,7 +80,12 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   'stopHoverTimer', 'setCurrentIndex', 'activateNextItem',
   'activatePreviousItem', 'firstEnabledMenuItem', 'defaultPalette',
   'resolvedPopupType', 'resetContentItem'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QQuickMenuPrivate that Python
+  can read are attributes, 14 in all: 'cascade', 'collapsibleSeparators',
+  'updatingCollapsedSeparators', 'triedToCreateNativeMenu', 'hoverTimer',
+  'currentIndex', 'overlap', 'textPadding', 'contentData', 'delegate',
+  'title', 'icon', 'nativeItems', 'lastDevicePixelRatio'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -257,12 +264,175 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMenuPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cascade = Field()
+  collapsibleSeparators = Field()
+  updatingCollapsedSeparators = Field()
+  triedToCreateNativeMenu = Field()
+  hoverTimer = Field()
+  currentIndex = Field()
+  overlap = Field()
+  textPadding = Field()
+  contentData = Field()
+  delegate = Field()
+  title = Field()
+  icon = Field()
+  nativeItems = Field()
+  lastDevicePixelRatio = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cascade.GET
+  def _getCascade(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuPrivate::cascade'.
+    """
+    #  reads the data member bool QQuickMenuPrivate::cascade
+    return self.uglySide.call('ritual_get_17QQuickMenuPrivate7cascade')
+
+  @collapsibleSeparators.GET
+  def _getCollapsibleSeparators(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuPrivate::collapsibleSeparators'.
+    """
+    #  reads the data member bool QQuickMenuPrivate::collapsibleSeparators
+    return self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate21collapsibleSeparators',
+    )
+
+  @updatingCollapsedSeparators.GET
+  def _getUpdatingCollapsedSeparators(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickMenuPrivate::updatingCollapsedSeparators'.
+    """
+    #  reads the data member bool
+    #      QQuickMenuPrivate::updatingCollapsedSeparators
+    return self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate27updatingCollapsedSeparators',
+    )
+
+  @triedToCreateNativeMenu.GET
+  def _getTriedToCreateNativeMenu(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuPrivate::triedToCreateNativeMenu'.
+    """
+    #  reads the data member bool QQuickMenuPrivate::triedToCreateNativeMenu
+    return self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate23triedToCreateNativeMenu',
+    )
+
+  @hoverTimer.GET
+  def _getHoverTimer(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMenuPrivate::hoverTimer'.
+    """
+    #  reads the data member int QQuickMenuPrivate::hoverTimer
+    return self.uglySide.call('ritual_get_17QQuickMenuPrivate10hoverTimer')
+
+  @currentIndex.GET
+  def _getCurrentIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickMenuPrivate::currentIndex'.
+    """
+    #  reads the data member int QQuickMenuPrivate::currentIndex
+    return self.uglySide.call('ritual_get_17QQuickMenuPrivate12currentIndex')
+
+  @overlap.GET
+  def _getOverlap(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickMenuPrivate::overlap'.
+    """
+    #  reads the data member qreal QQuickMenuPrivate::overlap
+    return self.uglySide.call('ritual_get_17QQuickMenuPrivate7overlap')
+
+  @textPadding.GET
+  def _getTextPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickMenuPrivate::textPadding'.
+    """
+    #  reads the data member qreal QQuickMenuPrivate::textPadding
+    return self.uglySide.call('ritual_get_17QQuickMenuPrivate11textPadding')
+
+  @contentData.GET
+  def _getContentData(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *> QQuickMenuPrivate::contentData'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickMenuPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QObject *> QQuickMenuPrivate::contentData
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate11contentData',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @delegate.GET
+  def _getDelegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent * QQuickMenuPrivate::delegate'.
+    """
+    #  reads the data member QQmlComponent * QQuickMenuPrivate::delegate
+    address = self.uglySide.call('ritual_get_17QQuickMenuPrivate8delegate')
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @title.GET
+  def _getTitle(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickMenuPrivate::title'.
+    """
+    #  reads the data member QString QQuickMenuPrivate::title
+    return self.uglySide.call('ritual_get_17QQuickMenuPrivate5title')
+
+  @icon.GET
+  def _getIcon(self) -> QQuickIcon:
+    """
+    Reads Qt's data member 'QQuickIcon QQuickMenuPrivate::icon' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickMenuPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QQuickIcon QQuickMenuPrivate::icon
+    address = self.uglySide.call('ritual_get_17QQuickMenuPrivate4icon')
+    from . import QQuickIcon
+    return QQuickIcon._cuteInside(address, self)
+
+  @nativeItems.GET
+  def _getNativeItems(self) -> QList[QQuickNativeMenuItem]:
+    """
+    Reads Qt's data member 'QList<QQuickNativeMenuItem *>
+    QQuickMenuPrivate::nativeItems' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQuickMenuPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickNativeMenuItem *>
+    #      QQuickMenuPrivate::nativeItems
+    address = self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate11nativeItems',
+    )
+    from . import QQuickNativeMenuItem
+    return QList[QQuickNativeMenuItem]._cuteInside(address, self)
+
+  @lastDevicePixelRatio.GET
+  def _getLastDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickMenuPrivate::lastDevicePixelRatio'.
+    """
+    #  reads the data member qreal QQuickMenuPrivate::lastDevicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_17QQuickMenuPrivate20lastDevicePixelRatio',
+    )
 
   def maybeNativeHandle(self) -> Optional[QPlatformMenu]:
     """
@@ -463,6 +633,190 @@ class QQuickMenuPrivate(QQuickPopupPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cascade.SET
+  def _setCascade(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMenuPrivate::cascade'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cascade', value, bool)
+    #  writes the data member bool QQuickMenuPrivate::cascade
+    self.uglySide.call('ritual_set_17QQuickMenuPrivate7cascade', value)
+
+  @collapsibleSeparators.SET
+  def _setCollapsibleSeparators(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMenuPrivate::collapsibleSeparators'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('collapsibleSeparators', value, bool)
+    #  writes the data member bool QQuickMenuPrivate::collapsibleSeparators
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate21collapsibleSeparators', value,
+    )
+
+  @updatingCollapsedSeparators.SET
+  def _setUpdatingCollapsedSeparators(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMenuPrivate::updatingCollapsedSeparators'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updatingCollapsedSeparators', value, bool)
+    #  writes the data member bool
+    #      QQuickMenuPrivate::updatingCollapsedSeparators
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate27updatingCollapsedSeparators', value,
+    )
+
+  @triedToCreateNativeMenu.SET
+  def _setTriedToCreateNativeMenu(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickMenuPrivate::triedToCreateNativeMenu'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('triedToCreateNativeMenu', value, bool)
+    #  writes the data member bool QQuickMenuPrivate::triedToCreateNativeMenu
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate23triedToCreateNativeMenu', value,
+    )
+
+  @hoverTimer.SET
+  def _setHoverTimer(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMenuPrivate::hoverTimer'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hoverTimer', value, int)
+    #  writes the data member int QQuickMenuPrivate::hoverTimer
+    self.uglySide.call('ritual_set_17QQuickMenuPrivate10hoverTimer', value)
+
+  @currentIndex.SET
+  def _setCurrentIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickMenuPrivate::currentIndex'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentIndex', value, int)
+    #  writes the data member int QQuickMenuPrivate::currentIndex
+    self.uglySide.call('ritual_set_17QQuickMenuPrivate12currentIndex', value)
+
+  @overlap.SET
+  def _setOverlap(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickMenuPrivate::overlap'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('overlap', value, int, float)
+    #  writes the data member qreal QQuickMenuPrivate::overlap
+    self.uglySide.call('ritual_set_17QQuickMenuPrivate7overlap', value)
+
+  @textPadding.SET
+  def _setTextPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickMenuPrivate::textPadding'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('textPadding', value, int, float)
+    #  writes the data member qreal QQuickMenuPrivate::textPadding
+    self.uglySide.call('ritual_set_17QQuickMenuPrivate11textPadding', value)
+
+  @contentData.SET
+  def _setContentData(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickMenuPrivate::contentData'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('contentData', value, QList[QObject])
+    #  writes the data member QList<QObject *> QQuickMenuPrivate::contentData
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate11contentData', self._valueOf(value),
+    )
+
+  @delegate.SET
+  def _setDelegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent * QQuickMenuPrivate::delegate'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent * QQuickMenuPrivate::delegate
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate8delegate', self._addressOf(value),
+    )
+
+  @title.SET
+  def _setTitle(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickMenuPrivate::title'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('title', value, str)
+    #  writes the data member QString QQuickMenuPrivate::title
+    self.uglySide.call('ritual_set_17QQuickMenuPrivate5title', value)
+
+  @icon.SET
+  def _setIcon(self, value: QQuickIcon) -> None:
+    """
+    Writes Qt's data member 'QQuickIcon QQuickMenuPrivate::icon'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickIcon
+    if not isinstance(value, QQuickIcon):
+      raise TypeException('icon', value, QQuickIcon)
+    #  writes the data member QQuickIcon QQuickMenuPrivate::icon
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate4icon', self._valueOf(value),
+    )
+
+  @nativeItems.SET
+  def _setNativeItems(self, value: QList[QQuickNativeMenuItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickNativeMenuItem *>
+    QQuickMenuPrivate::nativeItems'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickNativeMenuItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickNativeMenuItem](value)
+    if not isinstance(value, QList[QQuickNativeMenuItem]):
+      raise TypeException('nativeItems', value, QList[QQuickNativeMenuItem])
+    #  writes the data member QList<QQuickNativeMenuItem *>
+    #      QQuickMenuPrivate::nativeItems
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate11nativeItems', self._valueOf(value),
+    )
+
+  @lastDevicePixelRatio.SET
+  def _setLastDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickMenuPrivate::lastDevicePixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lastDevicePixelRatio', value, int, float)
+    #  writes the data member qreal QQuickMenuPrivate::lastDevicePixelRatio
+    self.uglySide.call(
+        'ritual_set_17QQuickMenuPrivate20lastDevicePixelRatio', value,
+    )
 
   @overload(bool)
   def setNativeMenuVisible(self, visible: bool) -> None:

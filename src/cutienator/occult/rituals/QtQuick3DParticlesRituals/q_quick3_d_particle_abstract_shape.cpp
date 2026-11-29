@@ -370,3 +370,41 @@ void ritual_own_ZN29QQuick3DParticleAbstractShape10classBeginEv(
     QQuick3DParticleAbstractShape *self) {
   static_cast<OwnQQuick3DParticleAbstractShape *>(self)->OwnQQuick3DParticleAbstractShape::classBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQuick3DNode *
+//      QQuick3DParticleAbstractShape::m_parentNode
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_29QQuick3DParticleAbstractShape12m_parentNode(
+    QQuick3DParticleAbstractShape *self) {
+  return self->m_parentNode;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuick3DParticleAbstractShape::m_parentNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleAbstractShape12m_parentNode(
+    QQuick3DParticleAbstractShape *self,
+    QQuick3DNode *value) {
+  self->m_parentNode = value;
+}
+
+//  reads the data member QQuick3DParticleSystem *
+//      QQuick3DParticleAbstractShape::m_system
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystem *ritual_get_29QQuick3DParticleAbstractShape8m_system(
+    QQuick3DParticleAbstractShape *self) {
+  return self->m_system;
+}
+
+//  writes the data member QQuick3DParticleSystem *
+//      QQuick3DParticleAbstractShape::m_system
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuick3DParticleAbstractShape8m_system(
+    QQuick3DParticleAbstractShape *self,
+    QQuick3DParticleSystem *value) {
+  self->m_system = value;
+}

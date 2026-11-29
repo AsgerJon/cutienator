@@ -15,18 +15,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import Qt
 from ..QtQuick import QQuickItemPrivate
+from . import QQuickIconLabel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRectF, QSizeF
   from ..QtQuick import QQuickItem
-  from . import QQuickIconLabel
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -61,8 +63,12 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   'syncLabel', 'updateOrSyncLabel', 'updateImplicitSize', 'layout',
   'watchChanges', 'itemImplicitWidthChanged', 'itemImplicitHeightChanged',
   'itemDestroyed', 'textChange', 'displayChange', 'beginClass',
-  'completeComponent', 'alignedRect'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'completeComponent', 'alignedRect'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QQuickIconLabelPrivate that Python
+  can read are attributes, 15 in all: 'mirrored', 'display', 'alignment',
+  'spacing', 'topPadding', 'leftPadding', 'rightPadding', 'bottomPadding',
+  'font', 'color', 'text', 'icon', 'defaultIconColor', 'image', 'label'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,7 +82,7 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   What has no ritual
   ------------------
 
-  3 of the 29 functions Qt declares: 2 cannot be called and cannot be called
+  3 of the 30 functions Qt declares: 2 cannot be called and cannot be called
   through the meta-object and cannot be copied; 1 Qt's library has no name
   for it, and its code in Qt's source does not compile apart from its file.
 
@@ -265,12 +271,194 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickIconLabelPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  mirrored = Field()
+  display = Field()
+  alignment = Field()
+  spacing = Field()
+  topPadding = Field()
+  leftPadding = Field()
+  rightPadding = Field()
+  bottomPadding = Field()
+  font = Field()
+  color = Field()
+  text = Field()
+  icon = Field()
+  defaultIconColor = Field()
+  image = Field()
+  label = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @mirrored.GET
+  def _getMirrored(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickIconLabelPrivate::mirrored'.
+    """
+    #  reads the data member bool QQuickIconLabelPrivate::mirrored
+    return self.uglySide.call('ritual_get_22QQuickIconLabelPrivate8mirrored')
+
+  @display.GET
+  def _getDisplay(self) -> QQuickIconLabel.Display:
+    """
+    Reads Qt's data member 'QQuickIconLabel::Display
+    QQuickIconLabelPrivate::display'.
+    """
+    #  reads the data member QQuickIconLabel::Display
+    #      QQuickIconLabelPrivate::display
+    return QQuickIconLabel.Display(self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate7display',
+    ))
+
+  @alignment.GET
+  def _getAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QQuickIconLabelPrivate::alignment'.
+    """
+    #  reads the data member Qt::Alignment QQuickIconLabelPrivate::alignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate9alignment',
+    ))
+
+  @spacing.GET
+  def _getSpacing(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickIconLabelPrivate::spacing'.
+    """
+    #  reads the data member qreal QQuickIconLabelPrivate::spacing
+    return self.uglySide.call('ritual_get_22QQuickIconLabelPrivate7spacing')
+
+  @topPadding.GET
+  def _getTopPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickIconLabelPrivate::topPadding'.
+    """
+    #  reads the data member qreal QQuickIconLabelPrivate::topPadding
+    return self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate10topPadding',
+    )
+
+  @leftPadding.GET
+  def _getLeftPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickIconLabelPrivate::leftPadding'.
+    """
+    #  reads the data member qreal QQuickIconLabelPrivate::leftPadding
+    return self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate11leftPadding',
+    )
+
+  @rightPadding.GET
+  def _getRightPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickIconLabelPrivate::rightPadding'.
+    """
+    #  reads the data member qreal QQuickIconLabelPrivate::rightPadding
+    return self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate12rightPadding',
+    )
+
+  @bottomPadding.GET
+  def _getBottomPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickIconLabelPrivate::bottomPadding'.
+    """
+    #  reads the data member qreal QQuickIconLabelPrivate::bottomPadding
+    return self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate13bottomPadding',
+    )
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QQuickIconLabelPrivate::font' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickIconLabelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QFont QQuickIconLabelPrivate::font
+    address = self.uglySide.call('ritual_get_22QQuickIconLabelPrivate4font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @color.GET
+  def _getColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickIconLabelPrivate::color' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickIconLabelPrivate. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QColor QQuickIconLabelPrivate::color
+    address = self.uglySide.call('ritual_get_22QQuickIconLabelPrivate5color')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickIconLabelPrivate::text'.
+    """
+    #  reads the data member QString QQuickIconLabelPrivate::text
+    return self.uglySide.call('ritual_get_22QQuickIconLabelPrivate4text')
+
+  @icon.GET
+  def _getIcon(self) -> QQuickIcon:
+    """
+    Reads Qt's data member 'QQuickIcon QQuickIconLabelPrivate::icon' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickIconLabelPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QQuickIcon QQuickIconLabelPrivate::icon
+    address = self.uglySide.call('ritual_get_22QQuickIconLabelPrivate4icon')
+    from ..QtQuickTemplates2 import QQuickIcon
+    return QQuickIcon._cuteInside(address, self)
+
+  @defaultIconColor.GET
+  def _getDefaultIconColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QQuickIconLabelPrivate::defaultIconColor'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickIconLabelPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QQuickIconLabelPrivate::defaultIconColor
+    address = self.uglySide.call(
+        'ritual_get_22QQuickIconLabelPrivate16defaultIconColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @image.GET
+  def _getImage(self) -> Optional[QQuickIconImage]:
+    """
+    Reads Qt's data member 'QQuickIconImage * QQuickIconLabelPrivate::image'.
+    """
+    #  reads the data member QQuickIconImage * QQuickIconLabelPrivate::image
+    address = self.uglySide.call('ritual_get_22QQuickIconLabelPrivate5image')
+    from . import QQuickIconImage
+    return QQuickIconImage._cuteAt(address)
+
+  @label.GET
+  def _getLabel(self) -> Optional[QQuickMnemonicLabel]:
+    """
+    Reads Qt's data member 'QQuickMnemonicLabel *
+    QQuickIconLabelPrivate::label'.
+    """
+    #  reads the data member QQuickMnemonicLabel *
+    #      QQuickIconLabelPrivate::label
+    address = self.uglySide.call('ritual_get_22QQuickIconLabelPrivate5label')
+    from . import QQuickMnemonicLabel
+    return QQuickMnemonicLabel._cuteAt(address)
 
   def hasIcon(self) -> bool:
     """
@@ -296,6 +484,209 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @mirrored.SET
+  def _setMirrored(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickIconLabelPrivate::mirrored'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('mirrored', value, bool)
+    #  writes the data member bool QQuickIconLabelPrivate::mirrored
+    self.uglySide.call('ritual_set_22QQuickIconLabelPrivate8mirrored', value)
+
+  @display.SET
+  def _setDisplay(self, value: QQuickIconLabel.Display) -> None:
+    """
+    Writes Qt's data member 'QQuickIconLabel::Display
+    QQuickIconLabelPrivate::display'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickIconLabel.Display):
+      raise TypeException('display', value, QQuickIconLabel.Display)
+    #  writes the data member QQuickIconLabel::Display
+    #      QQuickIconLabelPrivate::display
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate7display', value.value,
+    )
+
+  @alignment.SET
+  def _setAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment
+    QQuickIconLabelPrivate::alignment'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('alignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QQuickIconLabelPrivate::alignment
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate9alignment', value.value,
+    )
+
+  @spacing.SET
+  def _setSpacing(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickIconLabelPrivate::spacing'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('spacing', value, int, float)
+    #  writes the data member qreal QQuickIconLabelPrivate::spacing
+    self.uglySide.call('ritual_set_22QQuickIconLabelPrivate7spacing', value)
+
+  @topPadding.SET
+  def _setTopPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickIconLabelPrivate::topPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('topPadding', value, int, float)
+    #  writes the data member qreal QQuickIconLabelPrivate::topPadding
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate10topPadding', value,
+    )
+
+  @leftPadding.SET
+  def _setLeftPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickIconLabelPrivate::leftPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('leftPadding', value, int, float)
+    #  writes the data member qreal QQuickIconLabelPrivate::leftPadding
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate11leftPadding', value,
+    )
+
+  @rightPadding.SET
+  def _setRightPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickIconLabelPrivate::rightPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('rightPadding', value, int, float)
+    #  writes the data member qreal QQuickIconLabelPrivate::rightPadding
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate12rightPadding', value,
+    )
+
+  @bottomPadding.SET
+  def _setBottomPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickIconLabelPrivate::bottomPadding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('bottomPadding', value, int, float)
+    #  writes the data member qreal QQuickIconLabelPrivate::bottomPadding
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate13bottomPadding', value,
+    )
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QQuickIconLabelPrivate::font'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QQuickIconLabelPrivate::font
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate4font', self._valueOf(value),
+    )
+
+  @color.SET
+  def _setColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QQuickIconLabelPrivate::color'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('color', value, QColor)
+    #  writes the data member QColor QQuickIconLabelPrivate::color
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate5color', self._valueOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickIconLabelPrivate::text'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QQuickIconLabelPrivate::text
+    self.uglySide.call('ritual_set_22QQuickIconLabelPrivate4text', value)
+
+  @icon.SET
+  def _setIcon(self, value: QQuickIcon) -> None:
+    """
+    Writes Qt's data member 'QQuickIcon QQuickIconLabelPrivate::icon'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuickTemplates2 import QQuickIcon
+    if not isinstance(value, QQuickIcon):
+      raise TypeException('icon', value, QQuickIcon)
+    #  writes the data member QQuickIcon QQuickIconLabelPrivate::icon
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate4icon', self._valueOf(value),
+    )
+
+  @defaultIconColor.SET
+  def _setDefaultIconColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QQuickIconLabelPrivate::defaultIconColor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('defaultIconColor', value, QColor)
+    #  writes the data member QColor QQuickIconLabelPrivate::defaultIconColor
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate16defaultIconColor',
+        self._valueOf(value),
+    )
+
+  @image.SET
+  def _setImage(self, value: QQuickIconImage) -> None:
+    """
+    Writes Qt's data member 'QQuickIconImage *
+    QQuickIconLabelPrivate::image'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickIconImage
+    if not isinstance(value, (QQuickIconImage, NoneType)):
+      raise TypeException('image', value, QQuickIconImage, NoneType)
+    #  writes the data member QQuickIconImage * QQuickIconLabelPrivate::image
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate5image', self._addressOf(value),
+    )
+
+  @label.SET
+  def _setLabel(self, value: QQuickMnemonicLabel) -> None:
+    """
+    Writes Qt's data member 'QQuickMnemonicLabel *
+    QQuickIconLabelPrivate::label'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickMnemonicLabel
+    if not isinstance(value, (QQuickMnemonicLabel, NoneType)):
+      raise TypeException('label', value, QQuickMnemonicLabel, NoneType)
+    #  writes the data member QQuickMnemonicLabel *
+    #      QQuickIconLabelPrivate::label
+    self.uglySide.call(
+        'ritual_set_22QQuickIconLabelPrivate5label', self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -307,6 +698,21 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickIconLabelPrivate::QQuickIconLabelPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickiconlabelprivate.html#QQuickIconLabelPrivate
+    """
+    #  QQuickIconLabelPrivate::QQuickIconLabelPrivate()
+    self._noteCreation(QQuickIconLabelPrivate, lambda: Rituals.call(
+        'ritual_ZN22QQuickIconLabelPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,7 +751,6 @@ class QQuickIconLabelPrivate(QQuickItemPrivate):
     address = self.uglySide.call(
         'ritual_ZN22QQuickIconLabelPrivate6q_funcEv',
     )
-    from . import QQuickIconLabel
     return QQuickIconLabel._cuteAt(address)
 
   def createImage(self) -> bool:

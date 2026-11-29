@@ -266,3 +266,56 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST10UiRequired18lastSourceLocatio
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::UiRequired::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QStringView QQmlJS::AST::UiRequired::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST10UiRequired4name(
+    QQmlJS::AST::UiRequired *self) {
+  return new QString(self->name.toString());
+}
+
+//  writes the data member QStringView QQmlJS::AST::UiRequired::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10UiRequired4name(
+    QQmlJS::AST::UiRequired *self,
+    const QString *value) {
+  self->name = QStringView(*value);
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiRequired::requiredToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST10UiRequired13requiredToken(
+    QQmlJS::AST::UiRequired *self) {
+  return &self->requiredToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiRequired::requiredToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10UiRequired13requiredToken(
+    QQmlJS::AST::UiRequired *self,
+    const QQmlJS::SourceLocation *value) {
+  self->requiredToken = *value;
+}
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::UiRequired::semicolonToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST10UiRequired14semicolonToken(
+    QQmlJS::AST::UiRequired *self) {
+  return &self->semicolonToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::UiRequired::semicolonToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST10UiRequired14semicolonToken(
+    QQmlJS::AST::UiRequired *self,
+    const QQmlJS::SourceLocation *value) {
+  self->semicolonToken = *value;
+}

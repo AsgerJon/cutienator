@@ -15,14 +15,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
 
 
 class ParameterPack(CuteMixin, metaclass=MetaCute):
@@ -39,9 +40,11 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::Render::ParameterPack that has a ritual
-  and that Python can call so far, 3 names in all: 'clear',
-  'appendParameter', 'removeParameter'. It can be made from Python, in 1 way;
-  see '__init__'.
+  and that Python can call so far, 5 names in all: 'clear',
+  'appendParameter', 'removeParameter', 'parameters', 'setParameters'. It can
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ParameterPack that Python can read are attributes, 1 in
+  all: 'm_peers'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -49,12 +52,6 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::Render::ParameterPack::~ParameterPack()': the
     destructor: Python removes its C++ Qt3DRender::Render::ParameterPack by
     it, and has no other use for it.
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::ParameterPack::parameters() const': gives a type
-    Python has no way to take yet.
-  - Qt's 'void Qt3DRender::Render::ParameterPack::setParameters(const
-    Qt3DCore::QNodeIdVector &parameterIds)': names 'Qt3DCore::QNodeIdVector',
-    which has no cute class yet.
 
   What to expect
   --------------
@@ -69,9 +66,6 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   - A function giving a Qt3DRender::Render::ParameterPack back gives a copy
     the ritual made for Python, in a new cute
     Qt3DRender::Render::ParameterPack.
-  - Each name of Qt's Qt3DRender::Render::ParameterPack that has no cute
-    function yet, 'parameters', 'setParameters', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +90,12 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ParameterPack, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_peers = Field()
 
   #  Virtual Variables
 
@@ -103,9 +103,89 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_peers.GET
+  def _getM_peers(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ParameterPack::m_peers' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::ParameterPack. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ParameterPack::m_peers
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render13ParameterPack7m_peers',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  def parameters(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ParameterPack::parameters() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-parameterpack.html#parameters
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ParameterPack::parameters() const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender6Render13ParameterPack10parametersEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_peers.SET
+  def _setM_peers(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DRender::Render::ParameterPack::m_peers'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_peers', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DRender::Render::ParameterPack::m_peers
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render13ParameterPack7m_peers',
+        self._valueOf(value),
+    )
+
+  @overload(QList[WAIT['Qt3DCore.QNodeId']])
+  def setParameters(self, parameterIds: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Calls Qt's 'void Qt3DRender::Render::ParameterPack::setParameters(const
+    Qt3DCore::QNodeIdVector &parameterIds)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-parameterpack.html#setParameters
+
+    Parameters
+    ----------
+
+    parameterIds : QList[Qt3DCore.QNodeId]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DRender::Render::ParameterPack::setParameters(const
+    #      Qt3DCore::QNodeIdVector &parameterIds)
+    self.uglySide.call(
+        'ritual_ZN10Qt3DRender6Render13ParameterPack13setParametersERK5QLis'
+        'tIN8Qt3DCore7QNodeIdEE',
+        self._valueOf(parameterIds),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,6 +194,18 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> ParameterPack:
+    """
+    Gives a new Qt3DRender::Render::ParameterPack made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::ParameterPack of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ParameterPack(self)
+
+  def __deepcopy__(self, memo: dict) -> ParameterPack:
+    """As '__copy__': C++ copies a Qt3DRender::Render::ParameterPack whole."""
+    return ParameterPack(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -132,6 +224,31 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::ParameterPack::ParameterPack()
     self._noteCreation(ParameterPack, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render13ParameterPackC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: ParameterPack) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::ParameterPack::ParameterPack(const
+    Qt3DRender::Render::ParameterPack &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-parameterpack.html#ParameterPack
+
+    Parameters
+    ----------
+
+    other : ParameterPack
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::ParameterPack, which stays Python's own.
+    """
+    #  Qt3DRender::Render::ParameterPack::ParameterPack(const
+    #      Qt3DRender::Render::ParameterPack &other)
+    self._noteCreation(ParameterPack, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render13ParameterPackC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -213,30 +330,3 @@ class ParameterPack(CuteMixin, metaclass=MetaCute):
         'DCore7QNodeIdE',
         self._valueOf(parameterId),
     )
-
-  @staticmethod
-  def parameters(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DRender::Render::ParameterPack::parameters() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.ParameterPack.parameters' has no cute function "
-        "yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DRender::Render::ParameterPack::parameters() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setParameters(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DRender::Render::ParameterPack::setParameters(const
-    Qt3DCore::QNodeIdVector &parameterIds)': names 'Qt3DCore::QNodeIdVector',
-    which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.Render.ParameterPack.setParameters' has no cute "
-        "function yet. Qt's 'void "
-        "Qt3DRender::Render::ParameterPack::setParameters(const "
-        "Qt3DCore::QNodeIdVector &parameterIds)': names "
-        "'Qt3DCore::QNodeIdVector', which has no cute class yet.")

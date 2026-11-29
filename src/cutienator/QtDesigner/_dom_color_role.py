@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -51,6 +53,9 @@ class DomColorRole(CuteMixin, metaclass=MetaCute):
   'attributeRole', 'setAttributeRole', 'clearAttributeRole', 'elementBrush',
   'takeElementBrush', 'setElementBrush', 'hasElementBrush',
   'clearElementBrush'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's DomColorRole that Python can read are attributes,
+  4 in all: 'm_attr_role', 'm_has_attr_role', 'm_children', 'm_brush'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,12 +98,55 @@ class DomColorRole(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomColorRole, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_attr_role = Field()
+  m_has_attr_role = Field()
+  m_children = Field()
+  m_brush = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_role.GET
+  def _getM_attr_role(self) -> str:
+    """
+    Reads Qt's data member 'QString DomColorRole::m_attr_role'.
+    """
+    #  reads the data member QString DomColorRole::m_attr_role
+    return self.uglySide.call('ritual_get_12DomColorRole11m_attr_role')
+
+  @m_has_attr_role.GET
+  def _getM_has_attr_role(self) -> bool:
+    """
+    Reads Qt's data member 'bool DomColorRole::m_has_attr_role'.
+    """
+    #  reads the data member bool DomColorRole::m_has_attr_role
+    return self.uglySide.call('ritual_get_12DomColorRole15m_has_attr_role')
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomColorRole::m_children'.
+    """
+    #  reads the data member uint DomColorRole::m_children
+    return self.uglySide.call('ritual_get_12DomColorRole10m_children')
+
+  @m_brush.GET
+  def _getM_brush(self) -> Optional[DomBrush]:
+    """
+    Reads Qt's data member 'DomBrush * DomColorRole::m_brush'.
+    """
+    #  reads the data member DomBrush * DomColorRole::m_brush
+    address = self.uglySide.call('ritual_get_12DomColorRole7m_brush')
+    from . import DomBrush
+    return DomBrush._cuteAt(address)
 
   def hasAttributeRole(self) -> bool:
     """
@@ -154,6 +202,53 @@ class DomColorRole(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_attr_role.SET
+  def _setM_attr_role(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString DomColorRole::m_attr_role'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_attr_role', value, str)
+    #  writes the data member QString DomColorRole::m_attr_role
+    self.uglySide.call('ritual_set_12DomColorRole11m_attr_role', value)
+
+  @m_has_attr_role.SET
+  def _setM_has_attr_role(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DomColorRole::m_has_attr_role'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_has_attr_role', value, bool)
+    #  writes the data member bool DomColorRole::m_has_attr_role
+    self.uglySide.call('ritual_set_12DomColorRole15m_has_attr_role', value)
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomColorRole::m_children'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomColorRole::m_children
+    self.uglySide.call('ritual_set_12DomColorRole10m_children', value)
+
+  @m_brush.SET
+  def _setM_brush(self, value: DomBrush) -> None:
+    """
+    Writes Qt's data member 'DomBrush * DomColorRole::m_brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import DomBrush
+    if not isinstance(value, (DomBrush, NoneType)):
+      raise TypeException('m_brush', value, DomBrush, NoneType)
+    #  writes the data member DomBrush * DomColorRole::m_brush
+    self.uglySide.call(
+        'ritual_set_12DomColorRole7m_brush', self._addressOf(value),
+    )
 
   @overload(str)
   def setAttributeRole(self, a: str) -> None:

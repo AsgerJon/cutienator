@@ -39,3 +39,71 @@ void ritual_ZN27QCoapInternalMessagePrivateD1Ev(
     QCoapInternalMessagePrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCoap/qcoapmessage.h>
+
+//  reads the data member QCoapMessage QCoapInternalMessagePrivate::message
+extern "C" Q_DECL_EXPORT
+QCoapMessage *ritual_get_27QCoapInternalMessagePrivate7message(
+    QCoapInternalMessagePrivate *self) {
+  return &self->message;
+}
+
+//  writes the data member QCoapMessage QCoapInternalMessagePrivate::message
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalMessagePrivate7message(
+    QCoapInternalMessagePrivate *self,
+    const QCoapMessage *value) {
+  self->message = *value;
+}
+
+//  reads the data member uint
+//      QCoapInternalMessagePrivate::currentBlockNumber
+extern "C" Q_DECL_EXPORT
+uint ritual_get_27QCoapInternalMessagePrivate18currentBlockNumber(
+    QCoapInternalMessagePrivate *self) {
+  return self->currentBlockNumber;
+}
+
+//  writes the data member uint
+//      QCoapInternalMessagePrivate::currentBlockNumber
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalMessagePrivate18currentBlockNumber(
+    QCoapInternalMessagePrivate *self,
+    uint value) {
+  self->currentBlockNumber = value;
+}
+
+//  reads the data member bool QCoapInternalMessagePrivate::hasNextBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QCoapInternalMessagePrivate12hasNextBlock(
+    QCoapInternalMessagePrivate *self) {
+  return self->hasNextBlock;
+}
+
+//  writes the data member bool QCoapInternalMessagePrivate::hasNextBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalMessagePrivate12hasNextBlock(
+    QCoapInternalMessagePrivate *self,
+    bool value) {
+  self->hasNextBlock = value;
+}
+
+//  reads the data member uint QCoapInternalMessagePrivate::blockSize
+extern "C" Q_DECL_EXPORT
+uint ritual_get_27QCoapInternalMessagePrivate9blockSize(
+    QCoapInternalMessagePrivate *self) {
+  return self->blockSize;
+}
+
+//  writes the data member uint QCoapInternalMessagePrivate::blockSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QCoapInternalMessagePrivate9blockSize(
+    QCoapInternalMessagePrivate *self,
+    uint value) {
+  self->blockSize = value;
+}

@@ -20,6 +20,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QV4
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,8 +56,7 @@ class Value(QV4.StaticValue):
   'toPropertyKey', 'toObject', 'isPrimitive', 'asArrayLength',
   'fromReturnedValue', 'sameValue', 'sameValueZero', 'mark', 'emptyValue',
   'fromBoolean', 'fromInt32', 'undefinedValue', 'nullValue', 'fromDouble',
-  'fromUInt32'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'fromUInt32'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,7 +79,7 @@ class Value(QV4.StaticValue):
   What has no ritual
   ------------------
 
-  6 of the 60 functions Qt declares: 5 a template; 1 the compiler refuses its
+  6 of the 62 functions Qt declares: 5 a template; 1 the compiler refuses its
   ritual as it would be written here.
 
   What to expect
@@ -954,9 +954,53 @@ class Value(QV4.StaticValue):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Value:
+    """
+    Gives a new QV4::Value made by Qt's copy constructor: a C++ QV4::Value of
+    its own, which Python owns, holding what this one holds.
+    """
+    return Value(self)
+
+  def __deepcopy__(self, memo: dict) -> Value:
+    """As '__copy__': C++ copies a QV4::Value whole."""
+    return Value(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Value::Value()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-value.html#Value
+    """
+    #  QV4::Value::Value()
+    self._noteCreation(Value, lambda: Rituals.call(
+        'ritual_ZN3QV45ValueC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Value) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::Value::Value(const QV4::Value
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-value.html#Value
+
+    Parameters
+    ----------
+
+    other : Value
+      Passed on as a value: Qt reads the C++ QV4::Value, which stays Python's
+      own.
+    """
+    #  QV4::Value::Value(const QV4::Value &other)
+    self._noteCreation(Value, lambda: Rituals.call(
+        'ritual_ZN3QV45ValueC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1040,3 +1084,29 @@ class Value(QV4.StaticValue):
         "'QV4.Value.managed' has no cute function yet. Qt's 'ManagedPtr "
         "QV4::Value::managed() const': gives 'Managed', which has no cute "
         "class yet.")
+
+
+#  Qt's 'QList<QV4::Value *>': the list of QV4::Value, which 'QList[Value]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QV4::Value.
+QList.createKind(
+    Value, 'address',
+    make='ritual_list_make_QV4__Value_ptr',
+    add='ritual_list_add_QV4__Value_ptr',
+    size='ritual_list_size_QV4__Value_ptr',
+    at='ritual_list_at_QV4__Value_ptr',
+    drop='ritual_list_drop_QV4__Value_ptr',
+)
+
+
+#  Qt's 'QList<QV4::Value>': the list of QV4::Value, which 'QList[Value]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QV4::Value.
+QList.createKind(
+    Value, 'value',
+    make='ritual_list_make_QV4__Value',
+    add='ritual_list_add_QV4__Value',
+    size='ritual_list_size_QV4__Value',
+    at='ritual_list_at_QV4__Value',
+    drop='ritual_list_drop_QV4__Value',
+)

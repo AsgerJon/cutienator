@@ -32,3 +32,102 @@ void ritual_ZN24QAbstractEventDispatcher9TimerInfoD1Ev(
     QAbstractEventDispatcher::TimerInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QAbstractEventDispatcher::TimerInfo::TimerInfo(const
+//      QAbstractEventDispatcher::TimerInfo &other)
+extern "C" Q_DECL_EXPORT
+QAbstractEventDispatcher::TimerInfo *ritual_ZN24QAbstractEventDispatcher9TimerInfoC1ERKS0_(
+    const QAbstractEventDispatcher::TimerInfo *other) {
+  return new QAbstractEventDispatcher::TimerInfo(*other);
+}
+
+//  reads the data member int QAbstractEventDispatcher::TimerInfo::timerId
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractEventDispatcher9TimerInfo7timerId(
+    QAbstractEventDispatcher::TimerInfo *self) {
+  return self->timerId;
+}
+
+//  writes the data member int QAbstractEventDispatcher::TimerInfo::timerId
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractEventDispatcher9TimerInfo7timerId(
+    QAbstractEventDispatcher::TimerInfo *self,
+    int value) {
+  self->timerId = value;
+}
+
+//  reads the data member int QAbstractEventDispatcher::TimerInfo::interval
+extern "C" Q_DECL_EXPORT
+int ritual_get_24QAbstractEventDispatcher9TimerInfo8interval(
+    QAbstractEventDispatcher::TimerInfo *self) {
+  return self->interval;
+}
+
+//  writes the data member int QAbstractEventDispatcher::TimerInfo::interval
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractEventDispatcher9TimerInfo8interval(
+    QAbstractEventDispatcher::TimerInfo *self,
+    int value) {
+  self->interval = value;
+}
+
+//  reads the data member Qt::TimerType
+//      QAbstractEventDispatcher::TimerInfo::timerType
+extern "C" Q_DECL_EXPORT
+Qt::TimerType ritual_get_24QAbstractEventDispatcher9TimerInfo9timerType(
+    QAbstractEventDispatcher::TimerInfo *self) {
+  return self->timerType;
+}
+
+//  writes the data member Qt::TimerType
+//      QAbstractEventDispatcher::TimerInfo::timerType
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractEventDispatcher9TimerInfo9timerType(
+    QAbstractEventDispatcher::TimerInfo *self,
+    Qt::TimerType value) {
+  self->timerType = value;
+}
+
+//  QList<QAbstractEventDispatcher::TimerInfo>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAbstractEventDispatcher::TimerInfo> *ritual_list_make_QAbstractEventDispatcher__TimerInfo() {
+  return new QList<QAbstractEventDispatcher::TimerInfo>();
+}
+
+//  void QList<QAbstractEventDispatcher::TimerInfo>::append(const
+//      QAbstractEventDispatcher::TimerInfo &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAbstractEventDispatcher__TimerInfo(
+    QList<QAbstractEventDispatcher::TimerInfo> *self,
+    const QAbstractEventDispatcher::TimerInfo *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<QAbstractEventDispatcher::TimerInfo>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAbstractEventDispatcher__TimerInfo(
+    const QList<QAbstractEventDispatcher::TimerInfo> *self) {
+  return self->size();
+}
+
+//  const QAbstractEventDispatcher::TimerInfo
+//      &QList<QAbstractEventDispatcher::TimerInfo>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QAbstractEventDispatcher::TimerInfo *ritual_list_at_QAbstractEventDispatcher__TimerInfo(
+    const QList<QAbstractEventDispatcher::TimerInfo> *self,
+    long long index) {
+  return new QAbstractEventDispatcher::TimerInfo(self->at(index));
+}
+
+//  QList<QAbstractEventDispatcher::TimerInfo>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAbstractEventDispatcher__TimerInfo(
+    QList<QAbstractEventDispatcher::TimerInfo> *self) {
+  delete self;
+}

@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,18 +40,17 @@ class QNodeVisitor(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QNodeVisitor that has a ritual and that
-  Python can call so far, 4 names in all: 'rootNode', 'currentNode',
-  'append', 'pop_back'. It can be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 6 names in all: 'rootNode', 'currentNode',
+  'setPath', 'path', 'append', 'pop_back'. It can be made from Python, in 1
+  way; see '__init__'. The data members of Qt's Qt3DCore::QNodeVisitor that
+  Python can read are attributes, 1 in all: 'm_path'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QNodeVisitor::~QNodeVisitor()': the destructor: Python
     never removes a C++ Qt3DCore::QNodeVisitor.
-  - Qt's 'void Qt3DCore::QNodeVisitor::setPath(QNodeVector path)': takes a
-    type Python has no way to hand over yet.
-  - Qt's 'QNodeVector Qt3DCore::QNodeVisitor::path() const': gives a type
-    Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -67,9 +69,9 @@ class QNodeVisitor(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ Qt3DCore::QNodeVisitor.
   - Each name of Qt's Qt3DCore::QNodeVisitor that has no cute function yet,
-    'createFunctor', 'outerVisitNode', 'path', 'setPath', 'startTraversing',
-    'traverse', 'traverseChildren', 'visitEntity', 'visitNode', holds a
-    function that raises 'NotImplementedError', and its docstring says why.
+    'createFunctor', 'outerVisitNode', 'startTraversing', 'traverse',
+    'traverseChildren', 'visitEntity', 'visitNode', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,12 +91,30 @@ class QNodeVisitor(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QNodeVisitor, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_path = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.GET
+  def _getM_path(self) -> QList[Qt3DCore.QNode]:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeVector
+    Qt3DCore::QNodeVisitor::m_path' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    Qt3DCore::QNodeVisitor. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNodeVector Qt3DCore::QNodeVisitor::m_path
+    address = self.uglySide.call('ritual_get_8Qt3DCore12QNodeVisitor6m_path')
+    return QList[Qt3DCore.QNode]._cuteInside(address, self)
 
   def rootNode(self) -> Optional[Qt3DCore.QNode]:
     """
@@ -136,9 +156,62 @@ class QNodeVisitor(CuteMixin, metaclass=MetaCute):
     )
     return Qt3DCore.QNode._cuteAt(address)
 
+  def path(self) -> QList[Qt3DCore.QNode]:
+    """
+    Calls Qt's 'QNodeVector Qt3DCore::QNodeVisitor::path() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnodevisitor.html#path
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QNodeVector Qt3DCore::QNodeVisitor::path() const
+    address = self.uglySide.call('ritual_ZNK8Qt3DCore12QNodeVisitor4pathEv')
+    return QList[Qt3DCore.QNode]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_path.SET
+  def _setM_path(self, value: QList[Qt3DCore.QNode]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeVector
+    Qt3DCore::QNodeVisitor::m_path'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNode](value)
+    if not isinstance(value, QList[Qt3DCore.QNode]):
+      raise TypeException('m_path', value, QList[Qt3DCore.QNode])
+    #  writes the data member QNodeVector Qt3DCore::QNodeVisitor::m_path
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodeVisitor6m_path', self._valueOf(value),
+    )
+
+  @overload(QList[WAIT['Qt3DCore.QNode']])
+  def setPath(self, path: QList[Qt3DCore.QNode]) -> None:
+    """
+    Calls Qt's 'void Qt3DCore::QNodeVisitor::setPath(QNodeVector path)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qnodevisitor.html#setPath
+
+    Parameters
+    ----------
+
+    path : QList[Qt3DCore.QNode]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void Qt3DCore::QNodeVisitor::setPath(QNodeVector path)
+    self.uglySide.call(
+        'ritual_ZN8Qt3DCore12QNodeVisitor7setPathE5QListIPNS_5QNodeEE',
+        self._valueOf(path),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -238,28 +311,6 @@ class QNodeVisitor(CuteMixin, metaclass=MetaCute):
         "'Qt3DCore.QNodeVisitor.outerVisitNode' has no cute function yet. "
         "Qt's 'Qt3DCore::QNodeVisitor::outerVisitNode': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def path(*__, **_) -> Never:
-    """
-    Qt's 'QNodeVector Qt3DCore::QNodeVisitor::path() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QNodeVisitor.path' has no cute function yet. Qt's "
-        "'QNodeVector Qt3DCore::QNodeVisitor::path() const': gives a type "
-        "Python has no way to take yet.")
-
-  @staticmethod
-  def setPath(*__, **_) -> Never:
-    """
-    Qt's 'void Qt3DCore::QNodeVisitor::setPath(QNodeVector path)': takes a
-    type Python has no way to hand over yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QNodeVisitor.setPath' has no cute function yet. Qt's "
-        "'void Qt3DCore::QNodeVisitor::setPath(QNodeVector path)': takes a "
-        "type Python has no way to hand over yet.")
 
   @staticmethod
   def startTraversing(*__, **_) -> Never:

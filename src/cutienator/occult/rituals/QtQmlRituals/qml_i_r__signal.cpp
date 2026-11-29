@@ -66,3 +66,63 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN5QmlIR6SignalD1Ev(QmlIR::Signal *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4compileddata_p.h>
+
+//  QmlIR::Signal::Signal()
+extern "C" Q_DECL_EXPORT
+QmlIR::Signal *ritual_ZN5QmlIR6SignalC1Ev() {
+  return new QmlIR::Signal();
+}
+
+//  QmlIR::Signal::Signal(const QmlIR::Signal &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::Signal *ritual_ZN5QmlIR6SignalC1ERKS0_(const QmlIR::Signal *other) {
+  return new QmlIR::Signal(*other);
+}
+
+//  reads the data member int QmlIR::Signal::nameIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_5QmlIR6Signal9nameIndex(QmlIR::Signal *self) {
+  return self->nameIndex;
+}
+
+//  writes the data member int QmlIR::Signal::nameIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Signal9nameIndex(QmlIR::Signal *self, int value) {
+  self->nameIndex = value;
+}
+
+//  reads the data member QV4::CompiledData::Location QmlIR::Signal::location
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::Location *ritual_get_5QmlIR6Signal8location(
+    QmlIR::Signal *self) {
+  return &self->location;
+}
+
+//  writes the data member QV4::CompiledData::Location
+//      QmlIR::Signal::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Signal8location(
+    QmlIR::Signal *self,
+    const QV4::CompiledData::Location *value) {
+  self->location = *value;
+}
+
+//  reads the data member Signal * QmlIR::Signal::next
+extern "C" Q_DECL_EXPORT
+QmlIR::Signal *ritual_get_5QmlIR6Signal4next(QmlIR::Signal *self) {
+  return self->next;
+}
+
+//  writes the data member Signal * QmlIR::Signal::next
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR6Signal4next(
+    QmlIR::Signal *self,
+    QmlIR::Signal *value) {
+  self->next = value;
+}

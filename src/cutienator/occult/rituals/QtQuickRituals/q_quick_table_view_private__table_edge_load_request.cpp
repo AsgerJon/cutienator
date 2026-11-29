@@ -154,3 +154,144 @@ void ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestD1Ev(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_tableview)
+
+//  QQuickTableViewPrivate::TableEdgeLoadRequest::TableEdgeLoadRequest()
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::TableEdgeLoadRequest *ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1Ev() {
+  return new QQuickTableViewPrivate::TableEdgeLoadRequest();
+}
+
+//  QQuickTableViewPrivate::TableEdgeLoadRequest::TableEdgeLoadRequest(const
+//      QQuickTableViewPrivate::TableEdgeLoadRequest &other)
+extern "C" Q_DECL_EXPORT
+QQuickTableViewPrivate::TableEdgeLoadRequest *ritual_ZN22QQuickTableViewPrivate20TableEdgeLoadRequestC1ERKS0_(
+    const QQuickTableViewPrivate::TableEdgeLoadRequest *other) {
+  return new QQuickTableViewPrivate::TableEdgeLoadRequest(*other);
+}
+
+//  reads the data member Qt::Edge
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edge
+extern "C" Q_DECL_EXPORT
+Qt::Edge ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_edge(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return self->m_edge;
+}
+
+//  writes the data member Qt::Edge
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edge
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_edge(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    Qt::Edge value) {
+  self->m_edge = value;
+}
+
+//  reads the data member QList<int>
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_visibleCellsInEdge
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest20m_visibleCellsInEdge(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return &self->m_visibleCellsInEdge;
+}
+
+//  writes the data member QList<int>
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_visibleCellsInEdge
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest20m_visibleCellsInEdge(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    const QList<int> *value) {
+  self->m_visibleCellsInEdge = *value;
+}
+
+//  reads the data member int
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edgeIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest11m_edgeIndex(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return self->m_edgeIndex;
+}
+
+//  writes the data member int
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_edgeIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest11m_edgeIndex(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    int value) {
+  self->m_edgeIndex = value;
+}
+
+//  reads the data member int
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_currentIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest14m_currentIndex(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return self->m_currentIndex;
+}
+
+//  writes the data member int
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_currentIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest14m_currentIndex(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    int value) {
+  self->m_currentIndex = value;
+}
+
+//  reads the data member bool
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_active
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest8m_active(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return self->m_active;
+}
+
+//  writes the data member bool
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_active
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest8m_active(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    bool value) {
+  self->m_active = value;
+}
+
+//  reads the data member QQmlIncubator::IncubationMode
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_mode
+extern "C" Q_DECL_EXPORT
+QQmlIncubator::IncubationMode ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_mode(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return self->m_mode;
+}
+
+//  writes the data member QQmlIncubator::IncubationMode
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_mode
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest6m_mode(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    QQmlIncubator::IncubationMode value) {
+  self->m_mode = value;
+}
+
+//  reads the data member QPointF
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_startPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_startPos(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self) {
+  return &self->m_startPos;
+}
+
+//  writes the data member QPointF
+//      QQuickTableViewPrivate::TableEdgeLoadRequest::m_startPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_startPos(
+    QQuickTableViewPrivate::TableEdgeLoadRequest *self,
+    const QPointF *value) {
+  self->m_startPos = *value;
+}
+
+#endif  // QT_CONFIG(quick_tableview)

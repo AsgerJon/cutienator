@@ -5,6 +5,46 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QStorageInfoPrivate9MountInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN19QStorageInfoPrivate9MountInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN19QStorageInfoPrivate9MountInfoC1Ev": ["address"],
+    "ritual_ZN19QStorageInfoPrivate9MountInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate9MountInfo10mountPoint": [
+      "text", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate9MountInfo10mountPoint": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_19QStorageInfoPrivate9MountInfo6fsType": [
+      "address", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate9MountInfo6fsType": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate9MountInfo6device": [
+      "address", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate9MountInfo6device": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate9MountInfo6fsRoot": [
+      "address", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate9MountInfo6fsRoot": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_19QStorageInfoPrivate9MountInfo5stDev": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate9MountInfo5stDev": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_19QStorageInfoPrivate9MountInfo5mntid": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_19QStorageInfoPrivate9MountInfo5mntid": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

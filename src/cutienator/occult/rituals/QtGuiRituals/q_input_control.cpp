@@ -89,3 +89,13 @@ QInputControl *ritual_ZN13QInputControlC1ENS_4TypeER14QObjectPrivateP7QObject(
     QObject *parent) {
   return new QInputControl(type, *dd, parent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const Type QInputControl::m_type
+extern "C" Q_DECL_EXPORT
+QInputControl::Type ritual_get_13QInputControl6m_type(QInputControl *self) {
+  return self->m_type;
+}

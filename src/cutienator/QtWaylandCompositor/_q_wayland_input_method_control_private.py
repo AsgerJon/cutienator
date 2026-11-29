@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QWaylandInputMethodControlPrivate(QObjectPrivate):
   Every function of Qt's QWaylandInputMethodControlPrivate that has a ritual
   and that Python can call so far, 4 names in all: 'q_func', 'textInput',
   'textInputV3', 'textInputMethod'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QWaylandInputMethodControlPrivate that
+  Python can read are attributes, 4 in all: 'compositor', 'seat', 'surface',
+  'enabled'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +96,73 @@ class QWaylandInputMethodControlPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWaylandInputMethodControlPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  compositor = Field()
+  seat = Field()
+  surface = Field()
+  enabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compositor.GET
+  def _getCompositor(self) -> Optional[QWaylandCompositor]:
+    """
+    Reads Qt's data member 'QWaylandCompositor *
+    QWaylandInputMethodControlPrivate::compositor'.
+    """
+    #  reads the data member QWaylandCompositor *
+    #      QWaylandInputMethodControlPrivate::compositor
+    address = self.uglySide.call(
+        'ritual_get_33QWaylandInputMethodControlPrivate10compositor',
+    )
+    from . import QWaylandCompositor
+    return QWaylandCompositor._cuteAt(address)
+
+  @seat.GET
+  def _getSeat(self) -> Optional[QWaylandSeat]:
+    """
+    Reads Qt's data member 'QWaylandSeat *
+    QWaylandInputMethodControlPrivate::seat'.
+    """
+    #  reads the data member QWaylandSeat *
+    #      QWaylandInputMethodControlPrivate::seat
+    address = self.uglySide.call(
+        'ritual_get_33QWaylandInputMethodControlPrivate4seat',
+    )
+    from . import QWaylandSeat
+    return QWaylandSeat._cuteAt(address)
+
+  @surface.GET
+  def _getSurface(self) -> Optional[QWaylandSurface]:
+    """
+    Reads Qt's data member 'QWaylandSurface *
+    QWaylandInputMethodControlPrivate::surface'.
+    """
+    #  reads the data member QWaylandSurface *
+    #      QWaylandInputMethodControlPrivate::surface
+    address = self.uglySide.call(
+        'ritual_get_33QWaylandInputMethodControlPrivate7surface',
+    )
+    from . import QWaylandSurface
+    return QWaylandSurface._cuteAt(address)
+
+  @enabled.GET
+  def _getEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWaylandInputMethodControlPrivate::enabled'.
+    """
+    #  reads the data member bool QWaylandInputMethodControlPrivate::enabled
+    return self.uglySide.call(
+        'ritual_get_33QWaylandInputMethodControlPrivate7enabled',
+    )
 
   def textInput(self) -> Optional[QWaylandTextInput]:
     """
@@ -171,6 +236,71 @@ class QWaylandInputMethodControlPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @compositor.SET
+  def _setCompositor(self, value: QWaylandCompositor) -> None:
+    """
+    Writes Qt's data member 'QWaylandCompositor *
+    QWaylandInputMethodControlPrivate::compositor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QWaylandCompositor
+    if not isinstance(value, (QWaylandCompositor, NoneType)):
+      raise TypeException('compositor', value, QWaylandCompositor, NoneType)
+    #  writes the data member QWaylandCompositor *
+    #      QWaylandInputMethodControlPrivate::compositor
+    self.uglySide.call(
+        'ritual_set_33QWaylandInputMethodControlPrivate10compositor',
+        self._addressOf(value),
+    )
+
+  @seat.SET
+  def _setSeat(self, value: QWaylandSeat) -> None:
+    """
+    Writes Qt's data member 'QWaylandSeat *
+    QWaylandInputMethodControlPrivate::seat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandSeat
+    if not isinstance(value, (QWaylandSeat, NoneType)):
+      raise TypeException('seat', value, QWaylandSeat, NoneType)
+    #  writes the data member QWaylandSeat *
+    #      QWaylandInputMethodControlPrivate::seat
+    self.uglySide.call(
+        'ritual_set_33QWaylandInputMethodControlPrivate4seat',
+        self._addressOf(value),
+    )
+
+  @surface.SET
+  def _setSurface(self, value: QWaylandSurface) -> None:
+    """
+    Writes Qt's data member 'QWaylandSurface *
+    QWaylandInputMethodControlPrivate::surface'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QWaylandSurface
+    if not isinstance(value, (QWaylandSurface, NoneType)):
+      raise TypeException('surface', value, QWaylandSurface, NoneType)
+    #  writes the data member QWaylandSurface *
+    #      QWaylandInputMethodControlPrivate::surface
+    self.uglySide.call(
+        'ritual_set_33QWaylandInputMethodControlPrivate7surface',
+        self._addressOf(value),
+    )
+
+  @enabled.SET
+  def _setEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QWaylandInputMethodControlPrivate::enabled'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('enabled', value, bool)
+    #  writes the data member bool QWaylandInputMethodControlPrivate::enabled
+    self.uglySide.call(
+        'ritual_set_33QWaylandInputMethodControlPrivate7enabled', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

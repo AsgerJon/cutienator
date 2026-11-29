@@ -34,6 +34,99 @@
     ],
     "ritual_ZNK38QBluetoothServiceDiscoveryAgentPrivate19isDuplicatedServiceERK21QBluetoothServiceInfo": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN38QBluetoothServiceDiscoveryAgentPrivateC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5error": [
+      "int", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5error": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate11errorString": [
+      "text", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate11errorString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate13deviceAddress": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate13deviceAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate18discoveredServices": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate18discoveredServices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate17discoveredDevices": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate17discoveredDevices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate22m_deviceAdapterAddress": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate22m_deviceAdapterAddress": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5state": [
+      "int", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate10uuidFilter": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate10uuidFilter": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate20deviceDiscoveryAgent": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate20deviceDiscoveryAgent": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate4mode": [
+      "int", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate4mode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate12singleDevice": [
+      "bool", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate12singleDevice": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate20foundHostAdapterPath": [
+      "text", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate20foundHostAdapterPath": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate7manager": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate7manager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate17sdpScannerProcess": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate17sdpScannerProcess": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_38QBluetoothServiceDiscoveryAgentPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_38QBluetoothServiceDiscoveryAgentPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

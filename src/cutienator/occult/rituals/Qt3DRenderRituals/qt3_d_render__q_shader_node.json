@@ -51,6 +51,35 @@
     ],
     "ritual_drop_Qt3DRender_QShaderNode__QList_Qt3DRender_QShaderFormat": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN10Qt3DRender11QShaderNodeC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender11QShaderNodeC1ERKS0_": ["address", "address"],
+    "ritual_get_10Qt3DRender11QShaderNode6m_uuid": ["address", "address"],
+    "ritual_set_10Qt3DRender11QShaderNode6m_uuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11QShaderNode8m_layers": ["address", "address"],
+    "ritual_set_10Qt3DRender11QShaderNode8m_layers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11QShaderNode7m_ports": ["address", "address"],
+    "ritual_set_10Qt3DRender11QShaderNode7m_ports": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender11QShaderNode12m_parameters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender11QShaderNode12m_parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DRender__QShaderNode": ["address"],
+    "ritual_list_add_Qt3DRender__QShaderNode": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QShaderNode": ["long long", "address"],
+    "ritual_list_at_Qt3DRender__QShaderNode": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QShaderNode": ["nothing", "address"]
   }
 }

@@ -128,3 +128,44 @@ QVideoFrameFormat *ritual_own_ZNK18QMemoryVideoBuffer6formatEv(
     const QMemoryVideoBuffer *self) {
   return new QVideoFrameFormat(self->QMemoryVideoBuffer::format());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QMemoryVideoBuffer::QMemoryVideoBuffer(const QMemoryVideoBuffer &other)
+extern "C" Q_DECL_EXPORT
+QMemoryVideoBuffer *ritual_ZN18QMemoryVideoBufferC1ERKS_(
+    const QMemoryVideoBuffer *other) {
+  return new CuteQMemoryVideoBuffer(*other);
+}
+
+//  reads the data member int QMemoryVideoBuffer::m_bytesPerLine
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QMemoryVideoBuffer14m_bytesPerLine(
+    QMemoryVideoBuffer *self) {
+  return self->m_bytesPerLine;
+}
+
+//  writes the data member int QMemoryVideoBuffer::m_bytesPerLine
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMemoryVideoBuffer14m_bytesPerLine(
+    QMemoryVideoBuffer *self,
+    int value) {
+  self->m_bytesPerLine = value;
+}
+
+//  reads the data member QByteArray QMemoryVideoBuffer::m_data
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QMemoryVideoBuffer6m_data(
+    QMemoryVideoBuffer *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QByteArray QMemoryVideoBuffer::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QMemoryVideoBuffer6m_data(
+    QMemoryVideoBuffer *self,
+    const QByteArray *value) {
+  self->m_data = *value;
+}

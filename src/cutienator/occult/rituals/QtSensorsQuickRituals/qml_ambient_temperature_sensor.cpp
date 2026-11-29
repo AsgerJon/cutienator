@@ -328,3 +328,24 @@ QmlSensorReading *ritual_own_ZNK27QmlAmbientTemperatureSensor13createReadingEv(
     const QmlAmbientTemperatureSensor *self) {
   return self->QmlAmbientTemperatureSensor::createReading();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QAmbientTemperatureSensor *
+//      QmlAmbientTemperatureSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+QAmbientTemperatureSensor *ritual_get_27QmlAmbientTemperatureSensor8m_sensor(
+    QmlAmbientTemperatureSensor *self) {
+  return self->m_sensor;
+}
+
+//  writes the data member QAmbientTemperatureSensor *
+//      QmlAmbientTemperatureSensor::m_sensor
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QmlAmbientTemperatureSensor8m_sensor(
+    QmlAmbientTemperatureSensor *self,
+    QAmbientTemperatureSensor *value) {
+  self->m_sensor = value;
+}

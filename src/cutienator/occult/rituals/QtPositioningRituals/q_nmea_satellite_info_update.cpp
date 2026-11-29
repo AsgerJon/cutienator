@@ -299,3 +299,123 @@ void ritual_ZN24QNmeaSatelliteInfoUpdateD1Ev(
     QNmeaSatelliteInfoUpdate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+
+//  QNmeaSatelliteInfoUpdate::QNmeaSatelliteInfoUpdate()
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoUpdate *ritual_ZN24QNmeaSatelliteInfoUpdateC1Ev() {
+  return new QNmeaSatelliteInfoUpdate();
+}
+
+//  QNmeaSatelliteInfoUpdate::QNmeaSatelliteInfoUpdate(const
+//      QNmeaSatelliteInfoUpdate &other)
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoUpdate *ritual_ZN24QNmeaSatelliteInfoUpdateC1ERKS_(
+    const QNmeaSatelliteInfoUpdate *other) {
+  return new QNmeaSatelliteInfoUpdate(*other);
+}
+
+//  reads the data member QList<QGeoSatelliteInfo>
+//      QNmeaSatelliteInfoUpdate::m_satellitesInViewParsed
+extern "C" Q_DECL_EXPORT
+QList<QGeoSatelliteInfo> *ritual_get_24QNmeaSatelliteInfoUpdate24m_satellitesInViewParsed(
+    QNmeaSatelliteInfoUpdate *self) {
+  return &self->m_satellitesInViewParsed;
+}
+
+//  writes the data member QList<QGeoSatelliteInfo>
+//      QNmeaSatelliteInfoUpdate::m_satellitesInViewParsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate24m_satellitesInViewParsed(
+    QNmeaSatelliteInfoUpdate *self,
+    const QList<QGeoSatelliteInfo> *value) {
+  self->m_satellitesInViewParsed = *value;
+}
+
+//  reads the data member bool QNmeaSatelliteInfoUpdate::m_validInView
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QNmeaSatelliteInfoUpdate13m_validInView(
+    QNmeaSatelliteInfoUpdate *self) {
+  return self->m_validInView;
+}
+
+//  writes the data member bool QNmeaSatelliteInfoUpdate::m_validInView
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate13m_validInView(
+    QNmeaSatelliteInfoUpdate *self,
+    bool value) {
+  self->m_validInView = value;
+}
+
+//  reads the data member bool QNmeaSatelliteInfoUpdate::m_validInUse
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QNmeaSatelliteInfoUpdate12m_validInUse(
+    QNmeaSatelliteInfoUpdate *self) {
+  return self->m_validInUse;
+}
+
+//  writes the data member bool QNmeaSatelliteInfoUpdate::m_validInUse
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate12m_validInUse(
+    QNmeaSatelliteInfoUpdate *self,
+    bool value) {
+  self->m_validInUse = value;
+}
+
+//  reads the data member bool QNmeaSatelliteInfoUpdate::m_fresh
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QNmeaSatelliteInfoUpdate7m_fresh(
+    QNmeaSatelliteInfoUpdate *self) {
+  return self->m_fresh;
+}
+
+//  writes the data member bool QNmeaSatelliteInfoUpdate::m_fresh
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate7m_fresh(
+    QNmeaSatelliteInfoUpdate *self,
+    bool value) {
+  self->m_fresh = value;
+}
+
+#if USE_SATELLITE_NMEA_PIMPL
+//  reads the data member QByteArray QNmeaSatelliteInfoUpdate::gsa
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_24QNmeaSatelliteInfoUpdate3gsa(
+    QNmeaSatelliteInfoUpdate *self) {
+  return &self->gsa;
+}
+#endif  // USE_SATELLITE_NMEA_PIMPL
+
+#if USE_SATELLITE_NMEA_PIMPL
+//  writes the data member QByteArray QNmeaSatelliteInfoUpdate::gsa
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate3gsa(
+    QNmeaSatelliteInfoUpdate *self,
+    const QByteArray *value) {
+  self->gsa = *value;
+}
+#endif  // USE_SATELLITE_NMEA_PIMPL
+
+#if USE_SATELLITE_NMEA_PIMPL
+//  reads the data member QList<QByteArray> QNmeaSatelliteInfoUpdate::gsv
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_24QNmeaSatelliteInfoUpdate3gsv(
+    QNmeaSatelliteInfoUpdate *self) {
+  return &self->gsv;
+}
+#endif  // USE_SATELLITE_NMEA_PIMPL
+
+#if USE_SATELLITE_NMEA_PIMPL
+//  writes the data member QList<QByteArray> QNmeaSatelliteInfoUpdate::gsv
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNmeaSatelliteInfoUpdate3gsv(
+    QNmeaSatelliteInfoUpdate *self,
+    const QList<QByteArray> *value) {
+  self->gsv = *value;
+}
+#endif  // USE_SATELLITE_NMEA_PIMPL

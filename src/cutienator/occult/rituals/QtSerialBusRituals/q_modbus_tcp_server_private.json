@@ -21,6 +21,13 @@
     ],
     "ritual_take_QModbusTcpServerPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN23QModbusTcpServerPrivateC1Ev": ["address"],
+    "ritual_get_23QModbusTcpServerPrivate11m_tcpServer": [
+      "address", "address"
+    ],
+    "ritual_set_23QModbusTcpServerPrivate11m_tcpServer": [
+      "nothing", "address", "address"
     ]
   }
 }

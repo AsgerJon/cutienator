@@ -278,3 +278,45 @@ void ritual_drop_QQmlJSImporter_ImportedTypes__QQmlJS_ImportedScope_QQmlJSScope_
     QQmlJS::ImportedScope<QQmlJSScope::ConstPtr> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/QtQml>
+#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QQmlJS::ContextualTypes
+//      QQmlJSImporter::ImportedTypes::m_types
+extern "C" Q_DECL_EXPORT
+QQmlJS::ContextualTypes *ritual_get_14QQmlJSImporter13ImportedTypes7m_types(
+    QQmlJSImporter::ImportedTypes *self) {
+  return &self->m_types;
+}
+
+//  writes the data member QQmlJS::ContextualTypes
+//      QQmlJSImporter::ImportedTypes::m_types
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter13ImportedTypes7m_types(
+    QQmlJSImporter::ImportedTypes *self,
+    const QQmlJS::ContextualTypes *value) {
+  self->m_types = *value;
+}
+
+//  reads the data member QList<QQmlJS::DiagnosticMessage>
+//      QQmlJSImporter::ImportedTypes::m_warnings
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::DiagnosticMessage> *ritual_get_14QQmlJSImporter13ImportedTypes10m_warnings(
+    QQmlJSImporter::ImportedTypes *self) {
+  return &self->m_warnings;
+}
+
+//  writes the data member QList<QQmlJS::DiagnosticMessage>
+//      QQmlJSImporter::ImportedTypes::m_warnings
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QQmlJSImporter13ImportedTypes10m_warnings(
+    QQmlJSImporter::ImportedTypes *self,
+    const QList<QQmlJS::DiagnosticMessage> *value) {
+  self->m_warnings = *value;
+}

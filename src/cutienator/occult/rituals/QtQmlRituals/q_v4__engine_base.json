@@ -8,6 +8,72 @@
     "ritual_ZN3QV410EngineBase15internalClassesENS0_17InternalClassTypeE": [
       "address", "address", "int"
     ],
-    "ritual_ZN3QV410EngineBaseD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV410EngineBaseD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV410EngineBaseC1Ev": ["address"],
+    "ritual_ZN3QV410EngineBaseC1ERKS0_": ["address", "address"],
+    "ritual_get_3QV410EngineBase17currentStackFrame": ["address", "address"],
+    "ritual_set_3QV410EngineBase17currentStackFrame": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase10jsStackTop": ["address", "address"],
+    "ritual_set_3QV410EngineBase10jsStackTop": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase12hasException": ["unsigned char", "address"],
+    "ritual_set_3QV410EngineBase12hasException": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV410EngineBase6unused": ["unsigned short", "address"],
+    "ritual_set_3QV410EngineBase6unused": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_3QV410EngineBase22isExecutingInRegExpJIT": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV410EngineBase22isExecutingInRegExpJIT": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV410EngineBase13isInitialized": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_3QV410EngineBase13isInitialized": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV410EngineBase10inShutdown": ["unsigned char", "address"],
+    "ritual_set_3QV410EngineBase10inShutdown": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV410EngineBase11isGCOngoing": ["unsigned char", "address"],
+    "ritual_set_3QV410EngineBase11isGCOngoing": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_3QV410EngineBase13memoryManager": ["address", "address"],
+    "ritual_set_3QV410EngineBase13memoryManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase13cppStackLimit": ["address", "address"],
+    "ritual_set_3QV410EngineBase13cppStackLimit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase12globalObject": ["address", "address"],
+    "ritual_set_3QV410EngineBase12globalObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase12jsStackLimit": ["address", "address"],
+    "ritual_set_3QV410EngineBase12jsStackLimit": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase11jsStackBase": ["address", "address"],
+    "ritual_set_3QV410EngineBase11jsStackBase": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase15identifierTable": ["address", "address"],
+    "ritual_set_3QV410EngineBase15identifierTable": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_3QV410EngineBase14exceptionValue": ["address", "address"],
+    "ritual_set_3QV410EngineBase14exceptionValue": [
+      "nothing", "address", "address"
+    ]
   }
 }

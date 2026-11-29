@@ -52,13 +52,15 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     by it, and has no other use for it.
   - Qt's 'QList<QOpcUa::UaStatusCode>
     QOpcUaContentFilterElementResult::operandStatusCodes() const': gives a
-    type Python has no way to take yet.
+    list of the enum 'QOpcUa::UaStatusCode', which no class declares, so no
+    class has the rituals of its list.
   - Qt's 'QList<QOpcUa::UaStatusCode>
     &QOpcUaContentFilterElementResult::operandStatusCodesRef()': gives
     'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
   - Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
-    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names
-    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
+    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names a list of the
+    enum 'QOpcUa::UaStatusCode', which no class declares, so no class has the
+    rituals of its list.
 
   What to expect
   --------------
@@ -166,6 +168,18 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaContentFilterElementResult:
+    """
+    Gives a new QOpcUaContentFilterElementResult made by Qt's copy
+    constructor: a C++ QOpcUaContentFilterElementResult of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOpcUaContentFilterElementResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaContentFilterElementResult:
+    """As '__copy__': C++ copies a QOpcUaContentFilterElementResult whole."""
+    return QOpcUaContentFilterElementResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,13 +251,15 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
     """
     Qt's 'QList<QOpcUa::UaStatusCode>
     QOpcUaContentFilterElementResult::operandStatusCodes() const': gives a
-    type Python has no way to take yet.
+    list of the enum 'QOpcUa::UaStatusCode', which no class declares, so no
+    class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QOpcUaContentFilterElementResult.operandStatusCodes' has no cute "
         "function yet. Qt's 'QList<QOpcUa::UaStatusCode> "
         "QOpcUaContentFilterElementResult::operandStatusCodes() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a list of the enum 'QOpcUa::UaStatusCode', which no class "
+        "declares, so no class has the rituals of its list.")
 
   @staticmethod
   def operandStatusCodesRef(*__, **_) -> Never:
@@ -262,15 +278,17 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
   def setOperandStatusCodes(*__, **_) -> Never:
     """
     Qt's 'void QOpcUaContentFilterElementResult::setOperandStatusCodes(const
-    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names
-    'QList<QOpcUa::UaStatusCode>', which has no cute class yet.
+    QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names a list of the
+    enum 'QOpcUa::UaStatusCode', which no class declares, so no class has the
+    rituals of its list.
     """
     raise NotImplementedError(
         "'QOpcUaContentFilterElementResult.setOperandStatusCodes' has no "
         "cute function yet. Qt's 'void "
         "QOpcUaContentFilterElementResult::setOperandStatusCodes(const "
-        "QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names "
-        "'QList<QOpcUa::UaStatusCode>', which has no cute class yet.")
+        "QList<QOpcUa::UaStatusCode> &operandStatusCodes)': names a list of "
+        "the enum 'QOpcUa::UaStatusCode', which no class declares, so no "
+        "class has the rituals of its list.")
 
 
 #  Qt's 'QList<QOpcUaContentFilterElementResult>': the list of

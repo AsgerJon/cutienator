@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 
@@ -56,7 +57,7 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
   can call so far, 9 names in all: 'themeIconNames', 'themeIconIndex',
   'fullyQualifiedThemeIconName', 'loadResource', 'toNativeValue',
   'saveResource', 'isResourceProperty', 'isResourceType', 'iconStateFlags'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -438,6 +439,18 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QResourceBuilder:
+    """
+    Gives a new QResourceBuilder made by Qt's copy constructor: a C++
+    QResourceBuilder of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QResourceBuilder(self)
+
+  def __deepcopy__(self, memo: dict) -> QResourceBuilder:
+    """As '__copy__': C++ copies a QResourceBuilder whole."""
+    return QResourceBuilder(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -454,6 +467,27 @@ class QResourceBuilder(CuteMixin, metaclass=MetaCute):
     #  QResourceBuilder::QResourceBuilder()
     self._noteCreation(QResourceBuilder, lambda: Rituals.call(
         'ritual_ZN16QResourceBuilderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QResourceBuilder) -> None:
+    """
+    Notes what was given, for Qt's 'QResourceBuilder::QResourceBuilder(const
+    QResourceBuilder &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qresourcebuilder.html#QResourceBuilder
+
+    Parameters
+    ----------
+
+    other : QResourceBuilder
+      Passed on as a value: Qt reads the C++ QResourceBuilder, which stays
+      Python's own.
+    """
+    #  QResourceBuilder::QResourceBuilder(const QResourceBuilder &other)
+    self._noteCreation(QResourceBuilder, lambda: Rituals.call(
+        'ritual_ZN16QResourceBuilderC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

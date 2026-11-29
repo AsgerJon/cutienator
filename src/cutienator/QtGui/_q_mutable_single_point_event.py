@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -55,7 +56,7 @@ class QMutableSinglePointEvent(QSinglePointEvent):
 
   Every function of Qt's QMutableSinglePointEvent that has a ritual and that
   Python can call so far, 3 names in all: 'setSource', 'isDoubleClick',
-  'setDoubleClick'. It can be made from Python, in 2 ways; see '__init__'.
+  'setDoubleClick'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -201,9 +202,44 @@ class QMutableSinglePointEvent(QSinglePointEvent):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMutableSinglePointEvent:
+    """
+    Gives a new QMutableSinglePointEvent made by Qt's copy constructor: a C++
+    QMutableSinglePointEvent of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QMutableSinglePointEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QMutableSinglePointEvent:
+    """As '__copy__': C++ copies a QMutableSinglePointEvent whole."""
+    return QMutableSinglePointEvent(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload(THIS)
+  def __init__(self, other: QMutableSinglePointEvent) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMutableSinglePointEvent::QMutableSinglePointEvent(const
+    QMutableSinglePointEvent &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmutablesinglepointevent.html
+
+    Parameters
+    ----------
+
+    other : QMutableSinglePointEvent
+      Passed on as a value: Qt reads the C++ QMutableSinglePointEvent, which
+      stays Python's own.
+    """
+    #  QMutableSinglePointEvent::QMutableSinglePointEvent(const
+    #      QMutableSinglePointEvent &other)
+    self._noteCreation(QMutableSinglePointEvent, lambda: Rituals.call(
+        'ritual_ZN24QMutableSinglePointEventC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QSinglePointEvent)
   def __init__(self, other: QSinglePointEvent) -> None:

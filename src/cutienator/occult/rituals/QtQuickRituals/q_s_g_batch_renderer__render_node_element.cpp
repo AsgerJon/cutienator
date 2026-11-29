@@ -20,3 +20,32 @@ void ritual_ZN16QSGBatchRenderer17RenderNodeElementD1Ev(
     QSGBatchRenderer::RenderNodeElement *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGBatchRenderer::RenderNodeElement::RenderNodeElement(const
+//      QSGBatchRenderer::RenderNodeElement &other)
+extern "C" Q_DECL_EXPORT
+QSGBatchRenderer::RenderNodeElement *ritual_ZN16QSGBatchRenderer17RenderNodeElementC1ERKS0_(
+    const QSGBatchRenderer::RenderNodeElement *other) {
+  return new QSGBatchRenderer::RenderNodeElement(*other);
+}
+
+//  reads the data member QSGRenderNode *
+//      QSGBatchRenderer::RenderNodeElement::renderNode
+extern "C" Q_DECL_EXPORT
+QSGRenderNode *ritual_get_16QSGBatchRenderer17RenderNodeElement10renderNode(
+    QSGBatchRenderer::RenderNodeElement *self) {
+  return self->renderNode;
+}
+
+//  writes the data member QSGRenderNode *
+//      QSGBatchRenderer::RenderNodeElement::renderNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QSGBatchRenderer17RenderNodeElement10renderNode(
+    QSGBatchRenderer::RenderNodeElement *self,
+    QSGRenderNode *value) {
+  self->renderNode = value;
+}

@@ -9,6 +9,36 @@
     "ritual_ZN4QCss10StyleSheet12buildIndexesEN2Qt15CaseSensitivityE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN4QCss10StyleSheetD1Ev": ["nothing", "address"]
+    "ritual_ZN4QCss10StyleSheetD1Ev": ["nothing", "address"],
+    "ritual_ZN4QCss10StyleSheetC1ERKS0_": ["address", "address"],
+    "ritual_get_4QCss10StyleSheet10styleRules": ["address", "address"],
+    "ritual_set_4QCss10StyleSheet10styleRules": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss10StyleSheet10mediaRules": ["address", "address"],
+    "ritual_set_4QCss10StyleSheet10mediaRules": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss10StyleSheet9pageRules": ["address", "address"],
+    "ritual_set_4QCss10StyleSheet9pageRules": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss10StyleSheet14animationRules": ["address", "address"],
+    "ritual_set_4QCss10StyleSheet14animationRules": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss10StyleSheet11importRules": ["address", "address"],
+    "ritual_set_4QCss10StyleSheet11importRules": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QCss10StyleSheet6origin": ["int", "address"],
+    "ritual_set_4QCss10StyleSheet6origin": ["nothing", "address", "int"],
+    "ritual_get_4QCss10StyleSheet5depth": ["int", "address"],
+    "ritual_set_4QCss10StyleSheet5depth": ["nothing", "address", "int"],
+    "ritual_list_make_QCss__StyleSheet": ["address"],
+    "ritual_list_add_QCss__StyleSheet": ["nothing", "address", "address"],
+    "ritual_list_size_QCss__StyleSheet": ["long long", "address"],
+    "ritual_list_at_QCss__StyleSheet": ["address", "address", "long long"],
+    "ritual_list_drop_QCss__StyleSheet": ["nothing", "address"]
   }
 }

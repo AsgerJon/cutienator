@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -47,7 +49,9 @@ class QGeoShapePrivate(QSharedData):
   Every function of Qt's QGeoShapePrivate that has a ritual and that Python
   can call so far, 8 names in all: 'isValid', 'isEmpty', 'contains',
   'center', 'boundingGeoRectangle', 'clone', '__eq__', 'hash'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoShapePrivate that Python can read are attributes, 1 in all: 'type'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +140,28 @@ class QGeoShapePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoShapePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.GET
+  def _getType(self) -> QGeoShape.ShapeType:
+    """
+    Reads Qt's data member 'QGeoShape::ShapeType QGeoShapePrivate::type'.
+    """
+    #  reads the data member QGeoShape::ShapeType QGeoShapePrivate::type
+    return QGeoShape.ShapeType(self.uglySide.call(
+        'ritual_get_16QGeoShapePrivate4type',
+    ))
 
   def isValid(self) -> bool:
     """
@@ -257,6 +277,17 @@ class QGeoShapePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: QGeoShape.ShapeType) -> None:
+    """
+    Writes Qt's data member 'QGeoShape::ShapeType QGeoShapePrivate::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoShape.ShapeType):
+      raise TypeException('type', value, QGeoShape.ShapeType)
+    #  writes the data member QGeoShape::ShapeType QGeoShapePrivate::type
+    self.uglySide.call('ritual_set_16QGeoShapePrivate4type', value.value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

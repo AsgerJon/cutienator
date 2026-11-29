@@ -158,6 +158,87 @@
     ],
     "ritual_own_ZN16QQuick3DParticle12setDepthBiasEf": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_get_16QQuick3DParticle14m_particleData": ["address", "address"],
+    "ritual_set_16QQuick3DParticle14m_particleData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DParticle16m_spriteSequence": ["address", "address"],
+    "ritual_set_16QQuick3DParticle16m_spriteSequence": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DParticle11m_maxAmount": ["int", "address"],
+    "ritual_set_16QQuick3DParticle11m_maxAmount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle14m_currentIndex": ["int", "address"],
+    "ritual_set_16QQuick3DParticle14m_currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle16m_lastBurstIndex": ["int", "address"],
+    "ritual_set_16QQuick3DParticle16m_lastBurstIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle11m_alignMode": ["int", "address"],
+    "ritual_set_16QQuick3DParticle11m_alignMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle13m_alignTarget": ["address", "address"],
+    "ritual_set_16QQuick3DParticle13m_alignTarget": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DParticle8m_system": ["address", "address"],
+    "ritual_set_16QQuick3DParticle8m_system": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DParticle7m_color": ["address", "address"],
+    "ritual_set_16QQuick3DParticle7m_color": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DParticle16m_colorVariation": ["address", "address"],
+    "ritual_set_16QQuick3DParticle16m_colorVariation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QQuick3DParticle23m_unifiedColorVariation": [
+      "bool", "address"
+    ],
+    "ritual_set_16QQuick3DParticle23m_unifiedColorVariation": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DParticle14m_fadeInEffect": ["int", "address"],
+    "ritual_set_16QQuick3DParticle14m_fadeInEffect": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle15m_fadeOutEffect": ["int", "address"],
+    "ritual_set_16QQuick3DParticle15m_fadeOutEffect": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle16m_fadeInDuration": ["int", "address"],
+    "ritual_set_16QQuick3DParticle16m_fadeInDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle17m_fadeOutDuration": ["int", "address"],
+    "ritual_set_16QQuick3DParticle17m_fadeOutDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QQuick3DParticle11m_depthBias": ["float", "address"],
+    "ritual_set_16QQuick3DParticle11m_depthBias": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_16QQuick3DParticle17m_hasTransparency": ["bool", "address"],
+    "ritual_set_16QQuick3DParticle17m_hasTransparency": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QQuick3DParticle10m_sortMode": ["int", "address"],
+    "ritual_set_16QQuick3DParticle10m_sortMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_list_make_QQuick3DParticle_ptr": ["address"],
+    "ritual_list_add_QQuick3DParticle_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QQuick3DParticle_ptr": ["long long", "address"],
+    "ritual_list_at_QQuick3DParticle_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQuick3DParticle_ptr": ["nothing", "address"]
   }
 }

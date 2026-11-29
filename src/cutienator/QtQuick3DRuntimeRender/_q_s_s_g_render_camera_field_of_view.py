@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
@@ -42,7 +44,9 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSSGRenderCameraFieldOfView that has a ritual and
   that Python can call so far, 6 names in all: 'orientation', 'degrees',
   'radians', 'setDegrees', 'asVerticalFov', 'setRadians'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRenderCameraFieldOfView that Python can read are attributes, 3 in all:
+  'fovDegrees', 'fovRadians', 'fovOrientation'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +123,52 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRenderCameraFieldOfView, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  fovDegrees = Field()
+  fovRadians = Field()
+  fovOrientation = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @fovDegrees.GET
+  def _getFovDegrees(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderCameraFieldOfView::fovDegrees'.
+    """
+    #  reads the data member float QSSGRenderCameraFieldOfView::fovDegrees
+    return self.uglySide.call(
+        'ritual_get_27QSSGRenderCameraFieldOfView10fovDegrees',
+    )
+
+  @fovRadians.GET
+  def _getFovRadians(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRenderCameraFieldOfView::fovRadians'.
+    """
+    #  reads the data member float QSSGRenderCameraFieldOfView::fovRadians
+    return self.uglySide.call(
+        'ritual_get_27QSSGRenderCameraFieldOfView10fovRadians',
+    )
+
+  @fovOrientation.GET
+  def _getFovOrientation(self) -> Orientation:
+    """
+    Reads Qt's data member 'QSSGRenderCameraFieldOfView::Orientation
+    QSSGRenderCameraFieldOfView::fovOrientation'.
+    """
+    #  reads the data member Orientation
+    #      QSSGRenderCameraFieldOfView::fovOrientation
+    return QSSGRenderCameraFieldOfView.Orientation(self.uglySide.call(
+        'ritual_get_27QSSGRenderCameraFieldOfView14fovOrientation',
+    ))
 
   def orientation(self) -> Orientation:
     """
@@ -206,6 +250,49 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @fovDegrees.SET
+  def _setFovDegrees(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderCameraFieldOfView::fovDegrees'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('fovDegrees', value, int, float)
+    #  writes the data member float QSSGRenderCameraFieldOfView::fovDegrees
+    self.uglySide.call(
+        'ritual_set_27QSSGRenderCameraFieldOfView10fovDegrees', value,
+    )
+
+  @fovRadians.SET
+  def _setFovRadians(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRenderCameraFieldOfView::fovRadians'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('fovRadians', value, int, float)
+    #  writes the data member float QSSGRenderCameraFieldOfView::fovRadians
+    self.uglySide.call(
+        'ritual_set_27QSSGRenderCameraFieldOfView10fovRadians', value,
+    )
+
+  @fovOrientation.SET
+  def _setFovOrientation(self, value: Orientation) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderCameraFieldOfView::Orientation
+    QSSGRenderCameraFieldOfView::fovOrientation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRenderCameraFieldOfView.Orientation):
+      raise TypeException(
+          'fovOrientation', value, QSSGRenderCameraFieldOfView.Orientation)
+    #  writes the data member Orientation
+    #      QSSGRenderCameraFieldOfView::fovOrientation
+    self.uglySide.call(
+        'ritual_set_27QSSGRenderCameraFieldOfView14fovOrientation',
+        value.value,
+    )
+
   @overload(float)
   def setDegrees(self, fov: float) -> None:
     """
@@ -251,6 +338,18 @@ class QSSGRenderCameraFieldOfView(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSSGRenderCameraFieldOfView:
+    """
+    Gives a new QSSGRenderCameraFieldOfView made by Qt's copy constructor: a
+    C++ QSSGRenderCameraFieldOfView of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGRenderCameraFieldOfView(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRenderCameraFieldOfView:
+    """As '__copy__': C++ copies a QSSGRenderCameraFieldOfView whole."""
+    return QSSGRenderCameraFieldOfView(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

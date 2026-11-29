@@ -16,11 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap, QObject
+from ..QtCore import QList, QMap, QObject
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -73,7 +75,12 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   '_qt_property_m_position_offset', '_qt_property_m_sourceError_offset',
   '_qt_property_m_supportedPositioningMethods_offset',
   '_qt_property_m_isValid_offset'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QDeclarativePositionSource that Python
+  can read are attributes, 10 in all: 'm_positionSource',
+  'm_preferredPositioningMethods', 'm_updateInterval', 'm_parameters',
+  'm_singleUpdate', 'm_regularUpdates', 'm_componentComplete',
+  'm_parametersInitialized', 'm_startRequested', 'm_defaultSourceUsed'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -348,12 +355,153 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativePositionSource, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_positionSource = Field()
+  m_preferredPositioningMethods = Field()
+  m_updateInterval = Field()
+  m_parameters = Field()
+  m_singleUpdate = Field()
+  m_regularUpdates = Field()
+  m_componentComplete = Field()
+  m_parametersInitialized = Field()
+  m_startRequested = Field()
+  m_defaultSourceUsed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_positionSource.GET
+  def _getM_positionSource(self) -> Optional[QGeoPositionInfoSource]:
+    """
+    Reads Qt's data member 'QGeoPositionInfoSource *
+    QDeclarativePositionSource::m_positionSource'.
+    """
+    #  reads the data member QGeoPositionInfoSource *
+    #      QDeclarativePositionSource::m_positionSource
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource16m_positionSource',
+    )
+    from ..QtPositioning import QGeoPositionInfoSource
+    return QGeoPositionInfoSource._cuteAt(address)
+
+  @m_preferredPositioningMethods.GET
+  def _getM_preferredPositioningMethods(self) -> PositioningMethods:
+    """
+    Reads Qt's data member 'QDeclarativePositionSource::PositioningMethods
+    QDeclarativePositionSource::m_preferredPositioningMethods'.
+    """
+    #  reads the data member PositioningMethods
+    #      QDeclarativePositionSource::m_preferredPositioningMethods
+    return QDeclarativePositionSource.PositioningMethods(self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource29m_preferredPositioningMet'
+        'hods',
+    ))
+
+  @m_updateInterval.GET
+  def _getM_updateInterval(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QDeclarativePositionSource::m_updateInterval'.
+    """
+    #  reads the data member int QDeclarativePositionSource::m_updateInterval
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource16m_updateInterval',
+    )
+
+  @m_parameters.GET
+  def _getM_parameters(self) -> QList[QDeclarativePluginParameter]:
+    """
+    Reads Qt's data member 'QList<QDeclarativePluginParameter *>
+    QDeclarativePositionSource::m_parameters' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QDeclarativePositionSource. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QDeclarativePluginParameter *>
+    #      QDeclarativePositionSource::m_parameters
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource12m_parameters',
+    )
+    from . import QDeclarativePluginParameter
+    return QList[QDeclarativePluginParameter]._cuteInside(address, self)
+
+  @m_singleUpdate.GET
+  def _getM_singleUpdate(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativePositionSource::m_singleUpdate'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativePositionSource::m_singleUpdate
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource14m_singleUpdate',
+    )
+
+  @m_regularUpdates.GET
+  def _getM_regularUpdates(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativePositionSource::m_regularUpdates'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativePositionSource::m_regularUpdates
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource16m_regularUpdates',
+    )
+
+  @m_componentComplete.GET
+  def _getM_componentComplete(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativePositionSource::m_componentComplete'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativePositionSource::m_componentComplete
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource19m_componentComplete',
+    )
+
+  @m_parametersInitialized.GET
+  def _getM_parametersInitialized(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativePositionSource::m_parametersInitialized'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativePositionSource::m_parametersInitialized
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource23m_parametersInitialized',
+    )
+
+  @m_startRequested.GET
+  def _getM_startRequested(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativePositionSource::m_startRequested'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativePositionSource::m_startRequested
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource16m_startRequested',
+    )
+
+  @m_defaultSourceUsed.GET
+  def _getM_defaultSourceUsed(self) -> int:
+    """
+    Reads Qt's data member 'quint8
+    QDeclarativePositionSource::m_defaultSourceUsed'.
+    """
+    #  reads the data member quint8
+    #      QDeclarativePositionSource::m_defaultSourceUsed
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativePositionSource19m_defaultSourceUsed',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -605,6 +753,176 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_positionSource.SET
+  def _setM_positionSource(self, value: QGeoPositionInfoSource) -> None:
+    """
+    Writes Qt's data member 'QGeoPositionInfoSource *
+    QDeclarativePositionSource::m_positionSource'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtPositioning import QGeoPositionInfoSource
+    if not isinstance(value, (QGeoPositionInfoSource, NoneType)):
+      raise TypeException(
+          'm_positionSource', value, QGeoPositionInfoSource, NoneType)
+    #  writes the data member QGeoPositionInfoSource *
+    #      QDeclarativePositionSource::m_positionSource
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource16m_positionSource',
+        self._addressOf(value),
+    )
+
+  @m_preferredPositioningMethods.SET
+  def _setM_preferredPositioningMethods(
+      self,
+      value: PositioningMethods,
+  ) -> None:
+    """
+    Writes Qt's data member 'QDeclarativePositionSource::PositioningMethods
+    QDeclarativePositionSource::m_preferredPositioningMethods'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDeclarativePositionSource.PositioningMethods):
+      raise TypeException(
+          'm_preferredPositioningMethods', value, QDeclarativePositionSource.PositioningMethods)
+    #  writes the data member PositioningMethods
+    #      QDeclarativePositionSource::m_preferredPositioningMethods
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource29m_preferredPositioningMet'
+        'hods',
+        value.value,
+    )
+
+  @m_updateInterval.SET
+  def _setM_updateInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QDeclarativePositionSource::m_updateInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_updateInterval', value, int)
+    #  writes the data member int
+    #      QDeclarativePositionSource::m_updateInterval
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource16m_updateInterval', value,
+    )
+
+  @m_parameters.SET
+  def _setM_parameters(
+      self,
+      value: QList[QDeclarativePluginParameter],
+  ) -> None:
+    """
+    Writes Qt's data member 'QList<QDeclarativePluginParameter *>
+    QDeclarativePositionSource::m_parameters'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QDeclarativePluginParameter
+    if isinstance(value, (list, tuple)):
+      value = QList[QDeclarativePluginParameter](value)
+    if not isinstance(value, QList[QDeclarativePluginParameter]):
+      raise TypeException(
+          'm_parameters', value, QList[QDeclarativePluginParameter])
+    #  writes the data member QList<QDeclarativePluginParameter *>
+    #      QDeclarativePositionSource::m_parameters
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource12m_parameters',
+        self._valueOf(value),
+    )
+
+  @m_singleUpdate.SET
+  def _setM_singleUpdate(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativePositionSource::m_singleUpdate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_singleUpdate', value, int)
+    #  writes the data member quint8
+    #      QDeclarativePositionSource::m_singleUpdate
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource14m_singleUpdate', value,
+    )
+
+  @m_regularUpdates.SET
+  def _setM_regularUpdates(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativePositionSource::m_regularUpdates'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_regularUpdates', value, int)
+    #  writes the data member quint8
+    #      QDeclarativePositionSource::m_regularUpdates
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource16m_regularUpdates', value,
+    )
+
+  @m_componentComplete.SET
+  def _setM_componentComplete(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativePositionSource::m_componentComplete'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_componentComplete', value, int)
+    #  writes the data member quint8
+    #      QDeclarativePositionSource::m_componentComplete
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource19m_componentComplete',
+        value,
+    )
+
+  @m_parametersInitialized.SET
+  def _setM_parametersInitialized(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativePositionSource::m_parametersInitialized'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_parametersInitialized', value, int)
+    #  writes the data member quint8
+    #      QDeclarativePositionSource::m_parametersInitialized
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource23m_parametersInitialized',
+        value,
+    )
+
+  @m_startRequested.SET
+  def _setM_startRequested(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativePositionSource::m_startRequested'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startRequested', value, int)
+    #  writes the data member quint8
+    #      QDeclarativePositionSource::m_startRequested
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource16m_startRequested', value,
+    )
+
+  @m_defaultSourceUsed.SET
+  def _setM_defaultSourceUsed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint8
+    QDeclarativePositionSource::m_defaultSourceUsed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_defaultSourceUsed', value, int)
+    #  writes the data member quint8
+    #      QDeclarativePositionSource::m_defaultSourceUsed
+    self.uglySide.call(
+        'ritual_set_26QDeclarativePositionSource19m_defaultSourceUsed',
+        value,
+    )
 
   @overload(int)
   def setUpdateInterval(self, updateInterval: int) -> None:

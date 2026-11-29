@@ -130,3 +130,49 @@ void ritual_own_ZNK8Qt3DCore19CoreSettingsFunctor7destroyENS_7QNodeIdE(
     const Qt3DCore::QNodeId *id) {
   self->Qt3DCore::CoreSettingsFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::CoreSettingsFunctor::CoreSettingsFunctor(const
+//      Qt3DCore::CoreSettingsFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::CoreSettingsFunctor *ritual_ZN8Qt3DCore19CoreSettingsFunctorC1ERKS0_(
+    const Qt3DCore::CoreSettingsFunctor *other) {
+  return new Qt3DCore::CoreSettingsFunctor(*other);
+}
+
+//  reads the data member QCoreAspect *
+//      Qt3DCore::CoreSettingsFunctor::m_aspect
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QCoreAspect *ritual_get_8Qt3DCore19CoreSettingsFunctor8m_aspect(
+    Qt3DCore::CoreSettingsFunctor *self) {
+  return self->m_aspect;
+}
+
+//  writes the data member QCoreAspect *
+//      Qt3DCore::CoreSettingsFunctor::m_aspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore19CoreSettingsFunctor8m_aspect(
+    Qt3DCore::CoreSettingsFunctor *self,
+    Qt3DCore::QCoreAspect *value) {
+  self->m_aspect = value;
+}
+
+//  reads the data member CoreSettings *
+//      Qt3DCore::CoreSettingsFunctor::m_settings
+extern "C" Q_DECL_EXPORT
+Qt3DCore::CoreSettings *ritual_get_8Qt3DCore19CoreSettingsFunctor10m_settings(
+    Qt3DCore::CoreSettingsFunctor *self) {
+  return self->m_settings;
+}
+
+//  writes the data member CoreSettings *
+//      Qt3DCore::CoreSettingsFunctor::m_settings
+extern "C" Q_DECL_EXPORT
+void ritual_set_8Qt3DCore19CoreSettingsFunctor10m_settings(
+    Qt3DCore::CoreSettingsFunctor *self,
+    Qt3DCore::CoreSettings *value) {
+  self->m_settings = value;
+}

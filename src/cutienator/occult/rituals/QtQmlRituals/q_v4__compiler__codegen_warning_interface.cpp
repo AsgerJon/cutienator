@@ -193,3 +193,21 @@ QQmlJS::AST::Visitor *ritual_own_ZN3QV48Compiler23CodegenWarningInterface18unrea
     QV4::Compiler::CodegenWarningInterface *self) {
   return self->QV4::Compiler::CodegenWarningInterface::unreachableVisitor();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Compiler::CodegenWarningInterface::CodegenWarningInterface()
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::CodegenWarningInterface *ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1Ev() {
+  return new CuteQV4_Compiler_CodegenWarningInterface();
+}
+
+//  QV4::Compiler::CodegenWarningInterface::CodegenWarningInterface(const
+//      QV4::Compiler::CodegenWarningInterface &other)
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::CodegenWarningInterface *ritual_ZN3QV48Compiler23CodegenWarningInterfaceC1ERKS1_(
+    const QV4::Compiler::CodegenWarningInterface *other) {
+  return new CuteQV4_Compiler_CodegenWarningInterface(*other);
+}

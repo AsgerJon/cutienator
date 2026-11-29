@@ -75,6 +75,7 @@
     "ritual_ZNK25QQuickQuaternionValueType11fuzzyEqualsERK11QQuaternion": [
       "bool", "address", "address"
     ],
-    "ritual_ZN25QQuickQuaternionValueTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN25QQuickQuaternionValueTypeD1Ev": ["nothing", "address"],
+    "ritual_ZN25QQuickQuaternionValueTypeC1ERKS_": ["address", "address"]
   }
 }

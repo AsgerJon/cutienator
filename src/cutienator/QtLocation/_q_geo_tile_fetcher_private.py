@@ -14,12 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..QtCore import QObjectPrivate
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from ..QtCore import QList, QObjectPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from . import QGeoTileFetcher
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QGeoTileFetcherPrivate(QObjectPrivate):
@@ -34,8 +43,10 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QGeoTileFetcherPrivate that has a ritual and that
-  Python can call so far, 1 name in all: 'q_func'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'q_func'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QGeoTileFetcherPrivate that Python can read are attributes, 3 in all:
+  'queue_', 'engine_', 'enabled_'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,6 +85,14 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTileFetcherPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  queue_ = Field()
+  engine_ = Field()
+  enabled_ = Field()
 
   #  Virtual Variables
 
@@ -81,9 +100,94 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @queue_.GET
+  def _getQueue_(self) -> QList[QGeoTileSpec]:
+    """
+    Reads Qt's data member 'QList<QGeoTileSpec>
+    QGeoTileFetcherPrivate::queue_' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QGeoTileFetcherPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QGeoTileSpec>
+    #      QGeoTileFetcherPrivate::queue_
+    address = self.uglySide.call(
+        'ritual_get_22QGeoTileFetcherPrivate6queue_',
+    )
+    from . import QGeoTileSpec
+    return QList[QGeoTileSpec]._cuteInside(address, self)
+
+  @engine_.GET
+  def _getEngine_(self) -> Optional[QGeoMappingManagerEngine]:
+    """
+    Reads Qt's data member 'QGeoMappingManagerEngine *
+    QGeoTileFetcherPrivate::engine_'.
+    """
+    #  reads the data member QGeoMappingManagerEngine *
+    #      QGeoTileFetcherPrivate::engine_
+    address = self.uglySide.call(
+        'ritual_get_22QGeoTileFetcherPrivate7engine_',
+    )
+    from . import QGeoMappingManagerEngine
+    return QGeoMappingManagerEngine._cuteAt(address)
+
+  @enabled_.GET
+  def _getEnabled_(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTileFetcherPrivate::enabled_'.
+    """
+    #  reads the data member bool QGeoTileFetcherPrivate::enabled_
+    return self.uglySide.call('ritual_get_22QGeoTileFetcherPrivate8enabled_')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @queue_.SET
+  def _setQueue_(self, value: QList[QGeoTileSpec]) -> None:
+    """
+    Writes Qt's data member 'QList<QGeoTileSpec>
+    QGeoTileFetcherPrivate::queue_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoTileSpec
+    if isinstance(value, (list, tuple)):
+      value = QList[QGeoTileSpec](value)
+    if not isinstance(value, QList[QGeoTileSpec]):
+      raise TypeException('queue_', value, QList[QGeoTileSpec])
+    #  writes the data member QList<QGeoTileSpec>
+    #      QGeoTileFetcherPrivate::queue_
+    self.uglySide.call(
+        'ritual_set_22QGeoTileFetcherPrivate6queue_', self._valueOf(value),
+    )
+
+  @engine_.SET
+  def _setEngine_(self, value: QGeoMappingManagerEngine) -> None:
+    """
+    Writes Qt's data member 'QGeoMappingManagerEngine *
+    QGeoTileFetcherPrivate::engine_'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QGeoMappingManagerEngine
+    if not isinstance(value, (QGeoMappingManagerEngine, NoneType)):
+      raise TypeException(
+          'engine_', value, QGeoMappingManagerEngine, NoneType)
+    #  writes the data member QGeoMappingManagerEngine *
+    #      QGeoTileFetcherPrivate::engine_
+    self.uglySide.call(
+        'ritual_set_22QGeoTileFetcherPrivate7engine_',
+        self._addressOf(value),
+    )
+
+  @enabled_.SET
+  def _setEnabled_(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTileFetcherPrivate::enabled_'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('enabled_', value, bool)
+    #  writes the data member bool QGeoTileFetcherPrivate::enabled_
+    self.uglySide.call('ritual_set_22QGeoTileFetcherPrivate8enabled_', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -96,6 +200,21 @@ class QGeoTileFetcherPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoTileFetcherPrivate::QGeoTileFetcherPrivate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotilefetcherprivate.html#QGeoTileFetcherPrivate
+    """
+    #  QGeoTileFetcherPrivate::QGeoTileFetcherPrivate()
+    self._noteCreation(QGeoTileFetcherPrivate, lambda: Rituals.call(
+        'ritual_ZN22QGeoTileFetcherPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

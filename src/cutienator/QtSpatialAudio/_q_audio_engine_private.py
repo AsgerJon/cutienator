@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QAudioEnginePrivate(QObjectPrivate):
   'outputMode', 'addRoom', 'removeRoom', 'currentRoom', 'updateRoomEffects',
   'start', 'stop', 'setPaused', 'isPaused', 'setOutputDevice',
   'outputDevice', 'addSound', 'removeSound'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QAudioEnginePrivate that Python can read are attributes, 5
+  in all: 'm_masterVolume', 'm_sampleRate', 'm_distanceScale',
+  'm_outputMode', 'm_currentRoom'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -238,12 +243,76 @@ class QAudioEnginePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAudioEnginePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_masterVolume = Field()
+  m_sampleRate = Field()
+  m_distanceScale = Field()
+  m_outputMode = Field()
+  m_currentRoom = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_masterVolume.GET
+  def _getM_masterVolume(self) -> float:
+    """
+    Reads Qt's data member 'float QAudioEnginePrivate::m_masterVolume'.
+    """
+    #  reads the data member float QAudioEnginePrivate::m_masterVolume
+    return self.uglySide.call(
+        'ritual_get_19QAudioEnginePrivate14m_masterVolume',
+    )
+
+  @m_sampleRate.GET
+  def _getM_sampleRate(self) -> int:
+    """
+    Reads Qt's data member 'int QAudioEnginePrivate::m_sampleRate'.
+    """
+    #  reads the data member const int QAudioEnginePrivate::m_sampleRate
+    return self.uglySide.call(
+        'ritual_get_19QAudioEnginePrivate12m_sampleRate',
+    )
+
+  @m_distanceScale.GET
+  def _getM_distanceScale(self) -> float:
+    """
+    Reads Qt's data member 'float QAudioEnginePrivate::m_distanceScale'.
+    """
+    #  reads the data member float QAudioEnginePrivate::m_distanceScale
+    return self.uglySide.call(
+        'ritual_get_19QAudioEnginePrivate15m_distanceScale',
+    )
+
+  @m_outputMode.GET
+  def _getM_outputMode(self) -> QAudioEngine.OutputMode:
+    """
+    Reads Qt's data member 'QAudioEngine::OutputMode
+    QAudioEnginePrivate::m_outputMode'.
+    """
+    #  reads the data member QAudioEngine::OutputMode
+    #      QAudioEnginePrivate::m_outputMode
+    return QAudioEngine.OutputMode(self.uglySide.call(
+        'ritual_get_19QAudioEnginePrivate12m_outputMode',
+    ))
+
+  @m_currentRoom.GET
+  def _getM_currentRoom(self) -> Optional[QAudioRoom]:
+    """
+    Reads Qt's data member 'QAudioRoom * QAudioEnginePrivate::m_currentRoom'.
+    """
+    #  reads the data member QAudioRoom * QAudioEnginePrivate::m_currentRoom
+    address = self.uglySide.call(
+        'ritual_get_19QAudioEnginePrivate13m_currentRoom',
+    )
+    from . import QAudioRoom
+    return QAudioRoom._cuteAt(address)
 
   def sampleRate(self) -> int:
     """
@@ -355,6 +424,63 @@ class QAudioEnginePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_masterVolume.SET
+  def _setM_masterVolume(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QAudioEnginePrivate::m_masterVolume'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_masterVolume', value, int, float)
+    #  writes the data member float QAudioEnginePrivate::m_masterVolume
+    self.uglySide.call(
+        'ritual_set_19QAudioEnginePrivate14m_masterVolume', value,
+    )
+
+  @m_distanceScale.SET
+  def _setM_distanceScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QAudioEnginePrivate::m_distanceScale'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_distanceScale', value, int, float)
+    #  writes the data member float QAudioEnginePrivate::m_distanceScale
+    self.uglySide.call(
+        'ritual_set_19QAudioEnginePrivate15m_distanceScale', value,
+    )
+
+  @m_outputMode.SET
+  def _setM_outputMode(self, value: QAudioEngine.OutputMode) -> None:
+    """
+    Writes Qt's data member 'QAudioEngine::OutputMode
+    QAudioEnginePrivate::m_outputMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAudioEngine.OutputMode):
+      raise TypeException('m_outputMode', value, QAudioEngine.OutputMode)
+    #  writes the data member QAudioEngine::OutputMode
+    #      QAudioEnginePrivate::m_outputMode
+    self.uglySide.call(
+        'ritual_set_19QAudioEnginePrivate12m_outputMode', value.value,
+    )
+
+  @m_currentRoom.SET
+  def _setM_currentRoom(self, value: QAudioRoom) -> None:
+    """
+    Writes Qt's data member 'QAudioRoom *
+    QAudioEnginePrivate::m_currentRoom'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QAudioRoom
+    if not isinstance(value, (QAudioRoom, NoneType)):
+      raise TypeException('m_currentRoom', value, QAudioRoom, NoneType)
+    #  writes the data member QAudioRoom * QAudioEnginePrivate::m_currentRoom
+    self.uglySide.call(
+        'ritual_set_19QAudioEnginePrivate13m_currentRoom',
+        self._addressOf(value),
+    )
 
   @overload(float)
   def setDistanceScale(self, scale: float) -> None:

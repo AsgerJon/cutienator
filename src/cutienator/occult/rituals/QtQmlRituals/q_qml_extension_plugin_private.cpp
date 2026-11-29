@@ -34,3 +34,33 @@ QQmlExtensionPluginPrivate *ritual_ZN26QQmlExtensionPluginPrivate3getEP19QQmlExt
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 3)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 3)
+#include <QtCore/qurl.h>
+
+//  QQmlExtensionPluginPrivate::QQmlExtensionPluginPrivate()
+extern "C" Q_DECL_EXPORT
+QQmlExtensionPluginPrivate *ritual_ZN26QQmlExtensionPluginPrivateC1Ev() {
+  return new QQmlExtensionPluginPrivate();
+}
+
+//  reads the data member QUrl QQmlExtensionPluginPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_26QQmlExtensionPluginPrivate7baseUrl(
+    QQmlExtensionPluginPrivate *self) {
+  return &self->baseUrl;
+}
+
+//  writes the data member QUrl QQmlExtensionPluginPrivate::baseUrl
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QQmlExtensionPluginPrivate7baseUrl(
+    QQmlExtensionPluginPrivate *self,
+    const QUrl *value) {
+  self->baseUrl = *value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 3)

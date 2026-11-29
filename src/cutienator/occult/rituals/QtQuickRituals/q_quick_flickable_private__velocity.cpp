@@ -132,3 +132,32 @@ void ritual_own_ZN22QQuickFlickablePrivate8Velocity8setValueEd(
     qreal v) {
   self->QQuickFlickablePrivate::Velocity::setValue(v);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickFlickablePrivate::Velocity::Velocity(const
+//      QQuickFlickablePrivate::Velocity &other)
+extern "C" Q_DECL_EXPORT
+QQuickFlickablePrivate::Velocity *ritual_ZN22QQuickFlickablePrivate8VelocityC1ERKS0_(
+    const QQuickFlickablePrivate::Velocity *other) {
+  return new CuteQQuickFlickablePrivate_Velocity(*other);
+}
+
+//  reads the data member QQuickFlickablePrivate *
+//      QQuickFlickablePrivate::Velocity::parent
+extern "C" Q_DECL_EXPORT
+QQuickFlickablePrivate *ritual_get_22QQuickFlickablePrivate8Velocity6parent(
+    QQuickFlickablePrivate::Velocity *self) {
+  return self->parent;
+}
+
+//  writes the data member QQuickFlickablePrivate *
+//      QQuickFlickablePrivate::Velocity::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickFlickablePrivate8Velocity6parent(
+    QQuickFlickablePrivate::Velocity *self,
+    QQuickFlickablePrivate *value) {
+  self->parent = value;
+}

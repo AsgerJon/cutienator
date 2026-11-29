@@ -309,3 +309,67 @@ bool ritual_take_QQuickShapeCurveRunnable(
     void *call) {
   return static_cast<CuteQQuickShapeCurveRunnable *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickShapeCurveRunnable::isInitialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickShapeCurveRunnable13isInitialized(
+    QQuickShapeCurveRunnable *self) {
+  return self->isInitialized;
+}
+
+//  writes the data member bool QQuickShapeCurveRunnable::isInitialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRunnable13isInitialized(
+    QQuickShapeCurveRunnable *self,
+    bool value) {
+  self->isInitialized = value;
+}
+
+//  reads the data member bool QQuickShapeCurveRunnable::isAsync
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickShapeCurveRunnable7isAsync(
+    QQuickShapeCurveRunnable *self) {
+  return self->isAsync;
+}
+
+//  writes the data member bool QQuickShapeCurveRunnable::isAsync
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRunnable7isAsync(
+    QQuickShapeCurveRunnable *self,
+    bool value) {
+  self->isAsync = value;
+}
+
+//  reads the data member bool QQuickShapeCurveRunnable::isDone
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickShapeCurveRunnable6isDone(
+    QQuickShapeCurveRunnable *self) {
+  return self->isDone;
+}
+
+//  writes the data member bool QQuickShapeCurveRunnable::isDone
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRunnable6isDone(
+    QQuickShapeCurveRunnable *self,
+    bool value) {
+  self->isDone = value;
+}
+
+//  reads the data member bool QQuickShapeCurveRunnable::orphaned
+extern "C" Q_DECL_EXPORT
+bool ritual_get_24QQuickShapeCurveRunnable8orphaned(
+    QQuickShapeCurveRunnable *self) {
+  return self->orphaned;
+}
+
+//  writes the data member bool QQuickShapeCurveRunnable::orphaned
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuickShapeCurveRunnable8orphaned(
+    QQuickShapeCurveRunnable *self,
+    bool value) {
+  self->orphaned = value;
+}

@@ -52,3 +52,74 @@ void ritual_ZN20QQmlDebugTranslation16TranslationIssueD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_debug)
+
+//  QQmlDebugTranslation::TranslationIssue::TranslationIssue()
+extern "C" Q_DECL_EXPORT
+QQmlDebugTranslation::TranslationIssue *ritual_ZN20QQmlDebugTranslation16TranslationIssueC1Ev() {
+  return new QQmlDebugTranslation::TranslationIssue();
+}
+
+//  QQmlDebugTranslation::TranslationIssue::TranslationIssue(const
+//      QQmlDebugTranslation::TranslationIssue &other)
+extern "C" Q_DECL_EXPORT
+QQmlDebugTranslation::TranslationIssue *ritual_ZN20QQmlDebugTranslation16TranslationIssueC1ERKS0_(
+    const QQmlDebugTranslation::TranslationIssue *other) {
+  return new QQmlDebugTranslation::TranslationIssue(*other);
+}
+
+//  reads the data member QString
+//      QQmlDebugTranslation::TranslationIssue::language
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_20QQmlDebugTranslation16TranslationIssue8language(
+    QQmlDebugTranslation::TranslationIssue *self) {
+  return new QString(self->language);
+}
+
+//  writes the data member QString
+//      QQmlDebugTranslation::TranslationIssue::language
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDebugTranslation16TranslationIssue8language(
+    QQmlDebugTranslation::TranslationIssue *self,
+    const QString *value) {
+  self->language = *value;
+}
+
+//  reads the data member Type QQmlDebugTranslation::TranslationIssue::type
+extern "C" Q_DECL_EXPORT
+QQmlDebugTranslation::TranslationIssue::Type ritual_get_20QQmlDebugTranslation16TranslationIssue4type(
+    QQmlDebugTranslation::TranslationIssue *self) {
+  return self->type;
+}
+
+//  writes the data member Type QQmlDebugTranslation::TranslationIssue::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDebugTranslation16TranslationIssue4type(
+    QQmlDebugTranslation::TranslationIssue *self,
+    QQmlDebugTranslation::TranslationIssue::Type value) {
+  self->type = value;
+}
+
+//  reads the data member CodeMarker
+//      QQmlDebugTranslation::TranslationIssue::codeMarker
+extern "C" Q_DECL_EXPORT
+QQmlDebugTranslation::CodeMarker *ritual_get_20QQmlDebugTranslation16TranslationIssue10codeMarker(
+    QQmlDebugTranslation::TranslationIssue *self) {
+  return &self->codeMarker;
+}
+
+//  writes the data member CodeMarker
+//      QQmlDebugTranslation::TranslationIssue::codeMarker
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QQmlDebugTranslation16TranslationIssue10codeMarker(
+    QQmlDebugTranslation::TranslationIssue *self,
+    const QQmlDebugTranslation::CodeMarker *value) {
+  self->codeMarker = *value;
+}
+
+#endif  // QT_CONFIG(qml_debug)

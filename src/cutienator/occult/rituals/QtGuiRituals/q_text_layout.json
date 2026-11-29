@@ -95,6 +95,8 @@
     "ritual_ZN11QTextLayoutC1EP11QTextEngine": ["address", "address"],
     "ritual_drop_QTextLayout__QList_QTextLayout_FormatRange": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_11QTextLayout1d": ["address", "address"],
+    "ritual_set_11QTextLayout1d": ["nothing", "address", "address"]
   }
 }

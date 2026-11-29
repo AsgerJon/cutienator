@@ -9,7 +9,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
+from . import QRhiTexture
 
 
 class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
@@ -24,8 +32,10 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRhiReadbackResult yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiReadbackResult yet. It can be made from Python, in
+  2 ways; see '__init__'. The data members of Qt's QRhiReadbackResult that
+  Python can read are attributes, 3 in all: 'format', 'pixelSize', 'data';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,6 +79,14 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QRhiReadbackResult, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  format = Field()
+  pixelSize = Field()
+  data = Field()
 
   #  Virtual Variables
 
@@ -76,9 +94,84 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @format.GET
+  def _getFormat(self) -> QRhiTexture.Format:
+    """
+    Reads Qt's data member 'QRhiTexture::Format QRhiReadbackResult::format'.
+    """
+    #  reads the data member QRhiTexture::Format QRhiReadbackResult::format
+    return QRhiTexture.Format(self.uglySide.call(
+        'ritual_get_18QRhiReadbackResult6format',
+    ))
+
+  @pixelSize.GET
+  def _getPixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QRhiReadbackResult::pixelSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRhiReadbackResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QRhiReadbackResult::pixelSize
+    address = self.uglySide.call('ritual_get_18QRhiReadbackResult9pixelSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @data.GET
+  def _getData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QRhiReadbackResult::data' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QRhiReadbackResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QRhiReadbackResult::data
+    address = self.uglySide.call('ritual_get_18QRhiReadbackResult4data')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @format.SET
+  def _setFormat(self, value: QRhiTexture.Format) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture::Format QRhiReadbackResult::format'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiTexture.Format):
+      raise TypeException('format', value, QRhiTexture.Format)
+    #  writes the data member QRhiTexture::Format QRhiReadbackResult::format
+    self.uglySide.call('ritual_set_18QRhiReadbackResult6format', value.value)
+
+  @pixelSize.SET
+  def _setPixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QRhiReadbackResult::pixelSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('pixelSize', value, QSize)
+    #  writes the data member QSize QRhiReadbackResult::pixelSize
+    self.uglySide.call(
+        'ritual_set_18QRhiReadbackResult9pixelSize', self._valueOf(value),
+    )
+
+  @data.SET
+  def _setData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QRhiReadbackResult::data'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('data', value, QByteArray)
+    #  writes the data member QByteArray QRhiReadbackResult::data
+    self.uglySide.call(
+        'ritual_set_18QRhiReadbackResult4data', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -88,9 +181,59 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiReadbackResult:
+    """
+    Gives a new QRhiReadbackResult made by Qt's copy constructor: a C++
+    QRhiReadbackResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QRhiReadbackResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiReadbackResult:
+    """As '__copy__': C++ copies a QRhiReadbackResult whole."""
+    return QRhiReadbackResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiReadbackResult::QRhiReadbackResult()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhireadbackresult.html#QRhiReadbackResult
+    """
+    #  QRhiReadbackResult::QRhiReadbackResult()
+    self._noteCreation(QRhiReadbackResult, lambda: Rituals.call(
+        'ritual_ZN18QRhiReadbackResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiReadbackResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiReadbackResult::QRhiReadbackResult(const QRhiReadbackResult
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhireadbackresult.html#QRhiReadbackResult
+
+    Parameters
+    ----------
+
+    other : QRhiReadbackResult
+      Passed on as a value: Qt reads the C++ QRhiReadbackResult, which stays
+      Python's own.
+    """
+    #  QRhiReadbackResult::QRhiReadbackResult(const QRhiReadbackResult
+    #      &other)
+    self._noteCreation(QRhiReadbackResult, lambda: Rituals.call(
+        'ritual_ZN18QRhiReadbackResultC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,3 +254,16 @@ class QRhiReadbackResult(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QRhiReadbackResult *>': the list of QRhiReadbackResult, which
+#  'QList[QRhiReadbackResult]' gives. It is made here, so that there is one
+#  as soon as there can be a QRhiReadbackResult.
+QList.createKind(
+    QRhiReadbackResult, 'address',
+    make='ritual_list_make_QRhiReadbackResult_ptr',
+    add='ritual_list_add_QRhiReadbackResult_ptr',
+    size='ritual_list_size_QRhiReadbackResult_ptr',
+    at='ritual_list_at_QRhiReadbackResult_ptr',
+    drop='ritual_list_drop_QRhiReadbackResult_ptr',
+)

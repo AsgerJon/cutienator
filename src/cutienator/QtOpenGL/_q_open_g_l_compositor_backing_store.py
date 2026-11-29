@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -62,7 +65,11 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
   Every function of Qt's QOpenGLCompositorBackingStore that has a ritual and
   that Python can call so far, 9 names in all: 'paintDevice', 'beginPaint',
   'flush', 'resize', 'toImage', 'rhiFlush', 'textures', 'notifyComposited',
-  'updateTexture'. It can be made from Python, in 1 way; see '__init__'.
+  'updateTexture'. It can be made from Python, in 2 ways; see '__init__'. The
+  data members of Qt's QOpenGLCompositorBackingStore that Python can read are
+  attributes, 9 in all: 'm_window', 'm_image', 'm_dirty', 'm_bsTexture',
+  'm_bsTextureWrapper', 'm_bsTextureContext', 'm_textures',
+  'm_lockedWidgetTextures', 'm_rhi'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -119,12 +126,148 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLCompositorBackingStore, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_window = Field()
+  m_image = Field()
+  m_dirty = Field()
+  m_bsTexture = Field()
+  m_bsTextureWrapper = Field()
+  m_bsTextureContext = Field()
+  m_textures = Field()
+  m_lockedWidgetTextures = Field()
+  m_rhi = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QWindow]:
+    """
+    Reads Qt's data member 'QWindow *
+    QOpenGLCompositorBackingStore::m_window'.
+    """
+    #  reads the data member QWindow *
+    #      QOpenGLCompositorBackingStore::m_window
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore8m_window',
+    )
+    from ..QtGui import QWindow
+    return QWindow._cuteAt(address)
+
+  @m_image.GET
+  def _getM_image(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage QOpenGLCompositorBackingStore::m_image' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLCompositorBackingStore. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QImage QOpenGLCompositorBackingStore::m_image
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore7m_image',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> QRegion:
+    """
+    Reads Qt's data member 'QRegion QOpenGLCompositorBackingStore::m_dirty'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QOpenGLCompositorBackingStore. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QRegion QOpenGLCompositorBackingStore::m_dirty
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore7m_dirty',
+    )
+    from ..QtGui import QRegion
+    return QRegion._cuteInside(address, self)
+
+  @m_bsTexture.GET
+  def _getM_bsTexture(self) -> int:
+    """
+    Reads Qt's data member 'uint QOpenGLCompositorBackingStore::m_bsTexture'.
+    """
+    #  reads the data member uint QOpenGLCompositorBackingStore::m_bsTexture
+    return self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore11m_bsTexture',
+    )
+
+  @m_bsTextureWrapper.GET
+  def _getM_bsTextureWrapper(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QOpenGLCompositorBackingStore::m_bsTextureWrapper'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QOpenGLCompositorBackingStore::m_bsTextureWrapper
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore18m_bsTextureWrapper',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_bsTextureContext.GET
+  def _getM_bsTextureContext(self) -> Optional[QOpenGLContext]:
+    """
+    Reads Qt's data member 'QOpenGLContext *
+    QOpenGLCompositorBackingStore::m_bsTextureContext'.
+    """
+    #  reads the data member QOpenGLContext *
+    #      QOpenGLCompositorBackingStore::m_bsTextureContext
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore18m_bsTextureContext',
+    )
+    from ..QtGui import QOpenGLContext
+    return QOpenGLContext._cuteAt(address)
+
+  @m_textures.GET
+  def _getM_textures(self) -> Optional[QPlatformTextureList]:
+    """
+    Reads Qt's data member 'QPlatformTextureList *
+    QOpenGLCompositorBackingStore::m_textures'.
+    """
+    #  reads the data member QPlatformTextureList *
+    #      QOpenGLCompositorBackingStore::m_textures
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore10m_textures',
+    )
+    from ..QtGui import QPlatformTextureList
+    return QPlatformTextureList._cuteAt(address)
+
+  @m_lockedWidgetTextures.GET
+  def _getM_lockedWidgetTextures(self) -> Optional[QPlatformTextureList]:
+    """
+    Reads Qt's data member 'QPlatformTextureList *
+    QOpenGLCompositorBackingStore::m_lockedWidgetTextures'.
+    """
+    #  reads the data member QPlatformTextureList *
+    #      QOpenGLCompositorBackingStore::m_lockedWidgetTextures
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore22m_lockedWidgetTextures',
+    )
+    from ..QtGui import QPlatformTextureList
+    return QPlatformTextureList._cuteAt(address)
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QOpenGLCompositorBackingStore::m_rhi'.
+    """
+    #  reads the data member QRhi * QOpenGLCompositorBackingStore::m_rhi
+    address = self.uglySide.call(
+        'ritual_get_29QOpenGLCompositorBackingStore5m_rhi',
+    )
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
 
   def toImage(self) -> QImage:
     """
@@ -174,6 +317,153 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_window.SET
+  def _setM_window(self, value: QWindow) -> None:
+    """
+    Writes Qt's data member 'QWindow *
+    QOpenGLCompositorBackingStore::m_window'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QWindow
+    if not isinstance(value, (QWindow, NoneType)):
+      raise TypeException('m_window', value, QWindow, NoneType)
+    #  writes the data member QWindow *
+    #      QOpenGLCompositorBackingStore::m_window
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore8m_window',
+        self._addressOf(value),
+    )
+
+  @m_image.SET
+  def _setM_image(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage QOpenGLCompositorBackingStore::m_image'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_image', value, QImage)
+    #  writes the data member QImage QOpenGLCompositorBackingStore::m_image
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore7m_image',
+        self._valueOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: QRegion) -> None:
+    """
+    Writes Qt's data member 'QRegion QOpenGLCompositorBackingStore::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRegion
+    if not isinstance(value, QRegion):
+      raise TypeException('m_dirty', value, QRegion)
+    #  writes the data member QRegion QOpenGLCompositorBackingStore::m_dirty
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore7m_dirty',
+        self._valueOf(value),
+    )
+
+  @m_bsTexture.SET
+  def _setM_bsTexture(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QOpenGLCompositorBackingStore::m_bsTexture'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bsTexture', value, int)
+    #  writes the data member uint QOpenGLCompositorBackingStore::m_bsTexture
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore11m_bsTexture', value,
+    )
+
+  @m_bsTextureWrapper.SET
+  def _setM_bsTextureWrapper(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QOpenGLCompositorBackingStore::m_bsTextureWrapper'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_bsTextureWrapper', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QOpenGLCompositorBackingStore::m_bsTextureWrapper
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore18m_bsTextureWrapper',
+        self._addressOf(value),
+    )
+
+  @m_bsTextureContext.SET
+  def _setM_bsTextureContext(self, value: QOpenGLContext) -> None:
+    """
+    Writes Qt's data member 'QOpenGLContext *
+    QOpenGLCompositorBackingStore::m_bsTextureContext'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLContext
+    if not isinstance(value, (QOpenGLContext, NoneType)):
+      raise TypeException(
+          'm_bsTextureContext', value, QOpenGLContext, NoneType)
+    #  writes the data member QOpenGLContext *
+    #      QOpenGLCompositorBackingStore::m_bsTextureContext
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore18m_bsTextureContext',
+        self._addressOf(value),
+    )
+
+  @m_textures.SET
+  def _setM_textures(self, value: QPlatformTextureList) -> None:
+    """
+    Writes Qt's data member 'QPlatformTextureList *
+    QOpenGLCompositorBackingStore::m_textures'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPlatformTextureList
+    if not isinstance(value, (QPlatformTextureList, NoneType)):
+      raise TypeException(
+          'm_textures', value, QPlatformTextureList, NoneType)
+    #  writes the data member QPlatformTextureList *
+    #      QOpenGLCompositorBackingStore::m_textures
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore10m_textures',
+        self._addressOf(value),
+    )
+
+  @m_lockedWidgetTextures.SET
+  def _setM_lockedWidgetTextures(self, value: QPlatformTextureList) -> None:
+    """
+    Writes Qt's data member 'QPlatformTextureList *
+    QOpenGLCompositorBackingStore::m_lockedWidgetTextures'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPlatformTextureList
+    if not isinstance(value, (QPlatformTextureList, NoneType)):
+      raise TypeException(
+          'm_lockedWidgetTextures', value, QPlatformTextureList, NoneType)
+    #  writes the data member QPlatformTextureList *
+    #      QOpenGLCompositorBackingStore::m_lockedWidgetTextures
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore22m_lockedWidgetTextures',
+        self._addressOf(value),
+    )
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QOpenGLCompositorBackingStore::m_rhi'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QOpenGLCompositorBackingStore::m_rhi
+    self.uglySide.call(
+        'ritual_set_29QOpenGLCompositorBackingStore5m_rhi',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +471,18 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOpenGLCompositorBackingStore:
+    """
+    Gives a new QOpenGLCompositorBackingStore made by Qt's copy constructor:
+    a C++ QOpenGLCompositorBackingStore of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QOpenGLCompositorBackingStore(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLCompositorBackingStore:
+    """As '__copy__': C++ copies a QOpenGLCompositorBackingStore whole."""
+    return QOpenGLCompositorBackingStore(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,6 +511,30 @@ class QOpenGLCompositorBackingStore(QPlatformBackingStore):
     self._noteCreation(QOpenGLCompositorBackingStore, lambda: Rituals.call(
         'ritual_ZN29QOpenGLCompositorBackingStoreC1EP7QWindow',
         self._addressOf(window),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLCompositorBackingStore) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLCompositorBackingStore::QOpenGLCompositorBackingStore(const
+    QOpenGLCompositorBackingStore &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopenglcompositorbackingstore.html
+
+    Parameters
+    ----------
+
+    other : QOpenGLCompositorBackingStore
+      Passed on as a value: Qt reads the C++ QOpenGLCompositorBackingStore,
+      which stays Python's own.
+    """
+    #  QOpenGLCompositorBackingStore::QOpenGLCompositorBackingStore(const
+    #      QOpenGLCompositorBackingStore &other)
+    self._noteCreation(QOpenGLCompositorBackingStore, lambda: Rituals.call(
+        'ritual_ZN29QOpenGLCompositorBackingStoreC1ERKS_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

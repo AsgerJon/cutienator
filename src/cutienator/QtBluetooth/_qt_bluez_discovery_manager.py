@@ -57,6 +57,9 @@ class QtBluezDiscoveryManager(QObject):
     Qt's own inner workings.
   - Qt's 'int QtBluezDiscoveryManager::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
+  - Qt's 'reads the data member QtBluezDiscoveryManagerPrivate *
+    QtBluezDiscoveryManager::d': gives 'QtBluezDiscoveryManagerPrivate',
+    which has no cute class yet.
 
   What has no ritual
   ------------------

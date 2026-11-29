@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..QtCore import Qt, QList
@@ -69,7 +71,10 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   'modelIndex', 'rowCount', 'initViewItemOption', 'viewport', 'clipRect',
   'cachedItemSize', 'viewItemRect', 'itemSize', 'delegate', 'isHidden',
   'hiddenCount', 'isRightToLeft'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  of a function of another class that gives one back. The data members of
+  Qt's QCommonListViewBase that Python can read are attributes, 5 in all:
+  'dd', 'qq', 'contentsSize', 'batchStartRow', 'batchSavedDeltaSeg'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -306,12 +311,76 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCommonListViewBase, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dd = Field()
+  qq = Field()
+  contentsSize = Field()
+  batchStartRow = Field()
+  batchSavedDeltaSeg = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dd.GET
+  def _getDd(self) -> Optional[QListViewPrivate]:
+    """
+    Reads Qt's data member 'QListViewPrivate * QCommonListViewBase::dd'.
+    """
+    #  reads the data member QListViewPrivate * QCommonListViewBase::dd
+    address = self.uglySide.call('ritual_get_19QCommonListViewBase2dd')
+    from . import QListViewPrivate
+    return QListViewPrivate._cuteAt(address)
+
+  @qq.GET
+  def _getQq(self) -> Optional[QListView]:
+    """
+    Reads Qt's data member 'QListView * QCommonListViewBase::qq'.
+    """
+    #  reads the data member QListView * QCommonListViewBase::qq
+    address = self.uglySide.call('ritual_get_19QCommonListViewBase2qq')
+    return QListView._cuteAt(address)
+
+  @contentsSize.GET
+  def _getContentsSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QCommonListViewBase::contentsSize' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QCommonListViewBase. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QSize QCommonListViewBase::contentsSize
+    address = self.uglySide.call(
+        'ritual_get_19QCommonListViewBase12contentsSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @batchStartRow.GET
+  def _getBatchStartRow(self) -> int:
+    """
+    Reads Qt's data member 'int QCommonListViewBase::batchStartRow'.
+    """
+    #  reads the data member int QCommonListViewBase::batchStartRow
+    return self.uglySide.call(
+        'ritual_get_19QCommonListViewBase13batchStartRow',
+    )
+
+  @batchSavedDeltaSeg.GET
+  def _getBatchSavedDeltaSeg(self) -> int:
+    """
+    Reads Qt's data member 'int QCommonListViewBase::batchSavedDeltaSeg'.
+    """
+    #  reads the data member int QCommonListViewBase::batchSavedDeltaSeg
+    return self.uglySide.call(
+        'ritual_get_19QCommonListViewBase18batchSavedDeltaSeg',
+    )
 
   @overload(QListViewItem)
   def itemIndex(self, item: QListViewItem) -> int:
@@ -867,6 +936,74 @@ class QCommonListViewBase(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dd.SET
+  def _setDd(self, value: QListViewPrivate) -> None:
+    """
+    Writes Qt's data member 'QListViewPrivate * QCommonListViewBase::dd'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QListViewPrivate
+    if not isinstance(value, (QListViewPrivate, NoneType)):
+      raise TypeException('dd', value, QListViewPrivate, NoneType)
+    #  writes the data member QListViewPrivate * QCommonListViewBase::dd
+    self.uglySide.call(
+        'ritual_set_19QCommonListViewBase2dd', self._addressOf(value),
+    )
+
+  @qq.SET
+  def _setQq(self, value: QListView) -> None:
+    """
+    Writes Qt's data member 'QListView * QCommonListViewBase::qq'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QListView, NoneType)):
+      raise TypeException('qq', value, QListView, NoneType)
+    #  writes the data member QListView * QCommonListViewBase::qq
+    self.uglySide.call(
+        'ritual_set_19QCommonListViewBase2qq', self._addressOf(value),
+    )
+
+  @contentsSize.SET
+  def _setContentsSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QCommonListViewBase::contentsSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('contentsSize', value, QSize)
+    #  writes the data member QSize QCommonListViewBase::contentsSize
+    self.uglySide.call(
+        'ritual_set_19QCommonListViewBase12contentsSize',
+        self._valueOf(value),
+    )
+
+  @batchStartRow.SET
+  def _setBatchStartRow(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCommonListViewBase::batchStartRow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('batchStartRow', value, int)
+    #  writes the data member int QCommonListViewBase::batchStartRow
+    self.uglySide.call(
+        'ritual_set_19QCommonListViewBase13batchStartRow', value,
+    )
+
+  @batchSavedDeltaSeg.SET
+  def _setBatchSavedDeltaSeg(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCommonListViewBase::batchSavedDeltaSeg'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('batchSavedDeltaSeg', value, int)
+    #  writes the data member int QCommonListViewBase::batchSavedDeltaSeg
+    self.uglySide.call(
+        'ritual_set_19QCommonListViewBase18batchSavedDeltaSeg', value,
+    )
 
   @overload(int)
   def setRowCount(self, a0: int) -> None:

@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import WAIT
 from . import QQmlJS
 
@@ -38,7 +41,9 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   that Python can call so far, 4 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'asFunctionDefinition', 'asClassDefinition'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQmlJS::AST::NestedExpression that
+  Python can read are attributes, 2 in all: 'lparenToken', 'rparenToken'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,6 +53,9 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
     class yet.
   - Qt's 'void QQmlJS::AST::NestedExpression::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::NestedExpression::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
 
   What to expect
   --------------
@@ -87,12 +95,51 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::NestedExpression, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lparenToken = Field()
+  rparenToken = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::NestedExpression::lparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::NestedExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::NestedExpression::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16NestedExpression11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::NestedExpression::rparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::NestedExpression. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::NestedExpression::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16NestedExpression11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -147,6 +194,38 @@ class NestedExpression(QQmlJS.AST.LeftHandSideExpression):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::NestedExpression::lparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::NestedExpression::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16NestedExpression11lparenToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::NestedExpression::rparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::NestedExpression::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16NestedExpression11rparenToken',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,10 +14,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
@@ -32,8 +43,10 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGBakedLightingModel yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGBakedLightingModel yet. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's QSSGBakedLightingModel
+  that Python can read are attributes, 2 in all: 'model', 'renderables'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,9 +71,6 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSSGBakedLightingModel back gives a copy the ritual
     made for Python, in a new cute QSSGBakedLightingModel.
-  - Each name of Qt's QSSGBakedLightingModel that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -85,6 +95,13 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGBakedLightingModel, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  model = Field()
+  renderables = Field()
 
   #  Virtual Variables
 
@@ -92,9 +109,76 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @model.GET
+  def _getModel(self) -> Optional[QSSGRenderModel]:
+    """
+    Reads Qt's data member 'const QSSGRenderModel *
+    QSSGBakedLightingModel::model'.
+    """
+    #  reads the data member const QSSGRenderModel *
+    #      QSSGBakedLightingModel::model
+    address = self.uglySide.call('ritual_get_22QSSGBakedLightingModel5model')
+    from . import QSSGRenderModel
+    return QSSGRenderModel._cuteAt(address)
+
+  @renderables.GET
+  def _getRenderables(self) -> QList[QSSGRenderableObjectHandle]:
+    """
+    Reads Qt's data member 'QVector<QSSGRenderableObjectHandle>
+    QSSGBakedLightingModel::renderables' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGBakedLightingModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QVector<QSSGRenderableObjectHandle>
+    #      QSSGBakedLightingModel::renderables
+    address = self.uglySide.call(
+        'ritual_get_22QSSGBakedLightingModel11renderables',
+    )
+    from . import QSSGRenderableObjectHandle
+    return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @model.SET
+  def _setModel(self, value: QSSGRenderModel) -> None:
+    """
+    Writes Qt's data member 'const QSSGRenderModel *
+    QSSGBakedLightingModel::model'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderModel
+    if not isinstance(value, (QSSGRenderModel, NoneType)):
+      raise TypeException('model', value, QSSGRenderModel, NoneType)
+    #  writes the data member const QSSGRenderModel *
+    #      QSSGBakedLightingModel::model
+    self.uglySide.call(
+        'ritual_set_22QSSGBakedLightingModel5model', self._addressOf(value),
+    )
+
+  @renderables.SET
+  def _setRenderables(
+      self,
+      value: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Writes Qt's data member 'QVector<QSSGRenderableObjectHandle>
+    QSSGBakedLightingModel::renderables'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableObjectHandle
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableObjectHandle](value)
+    if not isinstance(value, QList[QSSGRenderableObjectHandle]):
+      raise TypeException(
+          'renderables', value, QList[QSSGRenderableObjectHandle])
+    #  writes the data member QVector<QSSGRenderableObjectHandle>
+    #      QSSGBakedLightingModel::renderables
+    self.uglySide.call(
+        'ritual_set_22QSSGBakedLightingModel11renderables',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -104,24 +188,44 @@ class QSSGBakedLightingModel(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGBakedLightingModel:
+    """
+    Gives a new QSSGBakedLightingModel made by Qt's copy constructor: a C++
+    QSSGBakedLightingModel of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGBakedLightingModel(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGBakedLightingModel:
+    """As '__copy__': C++ copies a QSSGBakedLightingModel whole."""
+    return QSSGBakedLightingModel(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QSSGBakedLightingModel) -> None:
     """
-    Qt's 'QSSGBakedLightingModel::QSSGBakedLightingModel(const
-    QSSGRenderModel *model, const QVector<QSSGRenderableObjectHandle>
-    &renderables)': names 'QVector<QSSGRenderableObjectHandle>', which has no
-    cute class yet.
+    Notes what was given, for Qt's
+    'QSSGBakedLightingModel::QSSGBakedLightingModel(const
+    QSSGBakedLightingModel &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgbakedlightingmodel.html#QSSGBakedLightingModel
+
+    Parameters
+    ----------
+
+    other : QSSGBakedLightingModel
+      Passed on as a value: Qt reads the C++ QSSGBakedLightingModel, which
+      stays Python's own.
     """
-    raise NotImplementedError(
-        "'QSSGBakedLightingModel.__init__' has no cute function yet. Qt's "
-        "'QSSGBakedLightingModel::QSSGBakedLightingModel(const "
-        "QSSGRenderModel *model, const QVector<QSSGRenderableObjectHandle> "
-        "&renderables)': names 'QVector<QSSGRenderableObjectHandle>', which "
-        "has no cute class yet.")
+    #  QSSGBakedLightingModel::QSSGBakedLightingModel(const
+    #      QSSGBakedLightingModel &other)
+    self._noteCreation(QSSGBakedLightingModel, lambda: Rituals.call(
+        'ritual_ZN22QSSGBakedLightingModelC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

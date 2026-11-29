@@ -56,6 +56,18 @@
     ],
     "ritual_own_ZNK17EditableAxisLabel12boundingRectEv": [
       "address", "address"
+    ],
+    "ritual_get_17EditableAxisLabel16m_htmlBeforeEdit": ["text", "address"],
+    "ritual_set_17EditableAxisLabel16m_htmlBeforeEdit": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17EditableAxisLabel9m_editing": ["bool", "address"],
+    "ritual_set_17EditableAxisLabel9m_editing": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_17EditableAxisLabel10m_editable": ["bool", "address"],
+    "ritual_set_17EditableAxisLabel10m_editable": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -5,6 +5,12 @@
   ],
   "sigils": {
     "ritual_ZN15QPluginMetaData16archRequirementsEv": ["unsigned char"],
-    "ritual_ZN15QPluginMetaDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPluginMetaDataD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPluginMetaDataC1Ev": ["address"],
+    "ritual_ZN15QPluginMetaDataC1ERKS_": ["address", "address"],
+    "ritual_get_15QPluginMetaData4data": ["address", "address"],
+    "ritual_set_15QPluginMetaData4data": ["nothing", "address", "address"],
+    "ritual_get_15QPluginMetaData4size": ["size_t", "address"],
+    "ritual_set_15QPluginMetaData4size": ["nothing", "address", "size_t"]
   }
 }

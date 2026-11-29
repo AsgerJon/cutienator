@@ -48,6 +48,7 @@
     "ritual_ZN12QSGImageNode15rebuildGeometryEP11QSGGeometryP10QSGTextureRK6QRectFS4_6QFlagsINS_31TextureCoordinatesTransformFlagEE": [
       "nothing", "address", "address", "address", "address", "int"
     ],
-    "ritual_take_QSGImageNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGImageNode": ["bool", "address", "chars", "address"],
+    "ritual_ZN12QSGImageNodeC1Ev": ["address"]
   }
 }

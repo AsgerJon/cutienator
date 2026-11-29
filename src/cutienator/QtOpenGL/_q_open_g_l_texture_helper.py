@@ -12,9 +12,13 @@ QOpenGLTextureHelper binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,32 +53,28 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTextureHelper that has a ritual and that
-  Python can call so far, 33 names in all: 'glTextureParameteri',
-  'glTextureParameterf', 'glGenerateTextureMipmap', 'glTextureStorage3D',
-  'glTextureStorage2D', 'glTextureStorage1D',
-  'glTextureStorage3DMultisample', 'glTextureStorage2DMultisample',
-  'glTextureImage3DMultisample', 'glTextureImage2DMultisample',
-  'dsa_TextureParameteri', 'dsa_TextureParameterf',
-  'dsa_GenerateTextureMipmap', 'dsa_TextureStorage3D',
-  'dsa_TextureStorage2D', 'dsa_TextureStorage1D',
+  Python can call so far, 37 names in all: 'glTextureParameteri',
+  'glTextureParameteriv', 'glTextureParameterf', 'glTextureParameterfv',
+  'glGenerateTextureMipmap', 'glTextureStorage3D', 'glTextureStorage2D',
+  'glTextureStorage1D', 'glTextureStorage3DMultisample',
+  'glTextureStorage2DMultisample', 'glTextureImage3DMultisample',
+  'glTextureImage2DMultisample', 'dsa_TextureParameteri',
+  'dsa_TextureParameteriv', 'dsa_TextureParameterf',
+  'dsa_TextureParameterfv', 'dsa_GenerateTextureMipmap',
+  'dsa_TextureStorage3D', 'dsa_TextureStorage2D', 'dsa_TextureStorage1D',
   'dsa_TextureStorage3DMultisample', 'dsa_TextureStorage2DMultisample',
   'dsa_TextureImage3DMultisample', 'dsa_TextureImage2DMultisample',
   'glActiveTexture', 'glGenerateMipmap', 'glTexImage3DMultisample',
   'glTexImage2DMultisample', 'glTexStorage3D', 'glTexStorage2D',
   'glTexStorage1D', 'glTexStorage3DMultisample', 'glTexStorage2DMultisample',
   'glTexBufferRange', 'glTextureView', 'savePixelUploadOptions',
-  'setPixelUploadOptions'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'setPixelUploadOptions'. It can be made from Python, in 2 ways; see
+  '__init__'. The data members of Qt's QOpenGLTextureHelper that Python can
+  read are attributes, 1 in all: 'functions'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'void QOpenGLTextureHelper::glTextureParameteriv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLint *params)':
-    names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLTextureHelper::glTextureParameterfv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
-    *params)': names 'GLfloat', which has no cute class yet.
   - Qt's 'void QOpenGLTextureHelper::glTextureImage3D(GLuint texture, GLenum
     target, GLenum bindingTarget, GLint level, GLenum internalFormat, GLsizei
     width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum
@@ -136,12 +136,6 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     border, GLsizei imageSize, const GLvoid *bits, const
     QOpenGLPixelTransferOptions *const options)': names 'GLvoid', which has
     no cute class yet.
-  - Qt's 'void QOpenGLTextureHelper::dsa_TextureParameteriv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLint *params)':
-    names 'GLint', which has no cute class yet.
-  - Qt's 'void QOpenGLTextureHelper::dsa_TextureParameterfv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
-    *params)': names 'GLfloat', which has no cute class yet.
   - Qt's 'void QOpenGLTextureHelper::dsa_TextureImage3D(GLuint texture,
     GLenum target, GLenum bindingTarget, GLint level, GLenum internalFormat,
     GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum
@@ -243,11 +237,175 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLTextureHelper::~QOpenGLTextureHelper()': the destructor:
     Python removes its C++ QOpenGLTextureHelper by it, and has no other use
     for it.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLenum, GLint)
+    QOpenGLTextureHelper::TextureParameteriEXT': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLenum, const GLint
+    *) QOpenGLTextureHelper::TextureParameterivEXT': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLenum, GLfloat)
+    QOpenGLTextureHelper::TextureParameterfEXT': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLenum, const
+    GLfloat *) QOpenGLTextureHelper::TextureParameterfvEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum)
+    QOpenGLTextureHelper::GenerateTextureMipmapEXT': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum,
+    GLsizei, GLsizei, GLsizei) QOpenGLTextureHelper::TextureStorage3DEXT':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum,
+    GLsizei, GLsizei) QOpenGLTextureHelper::TextureStorage2DEXT': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum,
+    GLsizei) QOpenGLTextureHelper::TextureStorage1DEXT': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum,
+    GLsizei, GLsizei, GLsizei, GLboolean)
+    QOpenGLTextureHelper::TextureStorage3DMultisampleEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLenum,
+    GLsizei, GLsizei, GLboolean)
+    QOpenGLTextureHelper::TextureStorage2DMultisampleEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLenum,
+    GLsizei, GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TextureImage3DEXT': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLenum,
+    GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TextureImage2DEXT': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLenum,
+    GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TextureImage1DEXT': gives a type Python has no way
+    to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+    GLint, GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TextureSubImage3DEXT': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+    GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TextureSubImage2DEXT': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLint,
+    GLsizei, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TextureSubImage1DEXT': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLint,
+    GLsizei, GLenum, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTextureSubImage1DEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+    GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTextureSubImage2DEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLint, GLint,
+    GLint, GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTextureSubImage3DEXT': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLenum,
+    GLsizei, GLint, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTextureImage1DEXT': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLenum,
+    GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTextureImage2DEXT': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLint, GLenum,
+    GLsizei, GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTextureImage3DEXT': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLint,
+    GLsizei, GLsizei, GLsizei, GLboolean)
+    QOpenGLTextureHelper::TextureImage3DMultisampleNV': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLsizei, GLint,
+    GLsizei, GLsizei, GLboolean)
+    QOpenGLTextureHelper::TextureImage2DMultisampleNV': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLint, GLenum, GLenum, const GLvoid *) QOpenGLTextureHelper::TexImage1D':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLenum, GLenum, const GLvoid *) QOpenGLTextureHelper::TexSubImage1D':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLsizei, GLsizei, GLint, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TexImage3D': gives a type Python has no way to take
+    yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+    GLsizei, GLsizei, GLsizei, GLenum, GLenum, const GLvoid *)
+    QOpenGLTextureHelper::TexSubImage3D': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLvoid *)
+    QOpenGLTextureHelper::GetCompressedTexImage': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLsizei,
+    GLenum, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTexSubImage1D': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint,
+    GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTexSubImage2D': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLint, GLint, GLint,
+    GLsizei, GLsizei, GLsizei, GLenum, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTexSubImage3D': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+    GLint, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTexImage1D': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+    GLsizei, GLint, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTexImage2D': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLint, GLenum, GLsizei,
+    GLsizei, GLsizei, GLint, GLsizei, const GLvoid *)
+    QOpenGLTextureHelper::CompressedTexImage3D': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum)
+    QOpenGLTextureHelper::ActiveTexture': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum)
+    QOpenGLTextureHelper::GenerateMipmap': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLint, GLsizei,
+    GLsizei, GLsizei, GLboolean)
+    QOpenGLTextureHelper::TexImage3DMultisample': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLint, GLsizei,
+    GLsizei, GLboolean) QOpenGLTextureHelper::TexImage2DMultisample': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei, GLsizei) QOpenGLTextureHelper::TexStorage3D': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei) QOpenGLTextureHelper::TexStorage2D': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei)
+    QOpenGLTextureHelper::TexStorage1D': gives a type Python has no way to
+    take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei, GLsizei, GLboolean)
+    QOpenGLTextureHelper::TexStorage3DMultisample': gives a type Python has
+    no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLsizei, GLenum, GLsizei,
+    GLsizei, GLboolean) QOpenGLTextureHelper::TexStorage2DMultisample': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLenum, GLenum, GLuint, GLintptr,
+    GLsizeiptr) QOpenGLTextureHelper::TexBufferRange': gives a type Python
+    has no way to take yet.
+  - Qt's 'reads the data member void (*)(GLuint, GLenum, GLuint, GLenum,
+    GLuint, GLuint, GLuint, GLuint) QOpenGLTextureHelper::TextureView': gives
+    a type Python has no way to take yet.
 
   What has no ritual
   ------------------
 
-  23 of the 98 functions Qt declares: 23 Qt's library has no name for it, and
+  23 of the 99 functions Qt declares: 23 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -267,7 +425,6 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     'dsa_CompressedTextureImage3D', 'dsa_CompressedTextureSubImage1D',
     'dsa_CompressedTextureSubImage2D', 'dsa_CompressedTextureSubImage3D',
     'dsa_TextureImage1D', 'dsa_TextureImage2D', 'dsa_TextureImage3D',
-    'dsa_TextureParameterfv', 'dsa_TextureParameteriv',
     'dsa_TextureSubImage1D', 'dsa_TextureSubImage2D',
     'dsa_TextureSubImage3D', 'glCompressedTexImage1D',
     'glCompressedTexImage2D', 'glCompressedTexImage3D',
@@ -278,9 +435,9 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     'glCompressedTextureSubImage3D', 'glGetCompressedTexImage',
     'glTexImage1D', 'glTexImage3D', 'glTexSubImage1D', 'glTexSubImage3D',
     'glTextureImage1D', 'glTextureImage2D', 'glTextureImage3D',
-    'glTextureParameterfv', 'glTextureParameteriv', 'glTextureSubImage1D',
-    'glTextureSubImage2D', 'glTextureSubImage3D', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    'glTextureSubImage1D', 'glTextureSubImage2D', 'glTextureSubImage3D',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,6 +468,12 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOpenGLTextureHelper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  functions = Field()
 
   #  Virtual Variables
 
@@ -318,9 +481,40 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @functions.GET
+  def _getFunctions(self) -> Optional[QOpenGLFunctions]:
+    """
+    Reads Qt's data member 'QOpenGLFunctions *
+    QOpenGLTextureHelper::functions'.
+    """
+    #  reads the data member QOpenGLFunctions *
+    #      QOpenGLTextureHelper::functions
+    address = self.uglySide.call(
+        'ritual_get_20QOpenGLTextureHelper9functions',
+    )
+    from ..QtGui import QOpenGLFunctions
+    return QOpenGLFunctions._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @functions.SET
+  def _setFunctions(self, value: QOpenGLFunctions) -> None:
+    """
+    Writes Qt's data member 'QOpenGLFunctions *
+    QOpenGLTextureHelper::functions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QOpenGLFunctions
+    if not isinstance(value, (QOpenGLFunctions, NoneType)):
+      raise TypeException('functions', value, QOpenGLFunctions, NoneType)
+    #  writes the data member QOpenGLFunctions *
+    #      QOpenGLTextureHelper::functions
+    self.uglySide.call(
+        'ritual_set_20QOpenGLTextureHelper9functions',
+        self._addressOf(value, 'QOpenGLFunctions'),
+    )
 
   @overload(QOpenGLPixelTransferOptions)
   def setPixelUploadOptions(
@@ -357,6 +551,18 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpenGLTextureHelper:
+    """
+    Gives a new QOpenGLTextureHelper made by Qt's copy constructor: a C++
+    QOpenGLTextureHelper of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpenGLTextureHelper(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpenGLTextureHelper:
+    """As '__copy__': C++ copies a QOpenGLTextureHelper whole."""
+    return QOpenGLTextureHelper(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -383,6 +589,29 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QOpenGLTextureHelper, lambda: Rituals.call(
         'ritual_ZN20QOpenGLTextureHelperC1EP14QOpenGLContext',
         self._addressOf(context),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOpenGLTextureHelper) -> None:
+    """
+    Notes what was given, for Qt's
+    'QOpenGLTextureHelper::QOpenGLTextureHelper(const QOpenGLTextureHelper
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexturehelper.html#QOpenGLTextureHelper
+
+    Parameters
+    ----------
+
+    other : QOpenGLTextureHelper
+      Passed on as a value: Qt reads the C++ QOpenGLTextureHelper, which
+      stays Python's own.
+    """
+    #  QOpenGLTextureHelper::QOpenGLTextureHelper(const QOpenGLTextureHelper
+    #      &other)
+    self._noteCreation(QOpenGLTextureHelper, lambda: Rituals.call(
+        'ritual_ZN20QOpenGLTextureHelperC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -447,6 +676,50 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
         texture, target, bindingTarget, pname, param,
     )
 
+  @overload(int, int, int, int, list)
+  def glTextureParameteriv(
+      self,
+      texture: int,
+      target: int,
+      bindingTarget: int,
+      pname: int,
+      params: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTextureHelper::glTextureParameteriv(GLuint
+    texture, GLenum target, GLenum bindingTarget, GLenum pname, const GLint
+    *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexturehelper.html#glTextureParameteriv
+
+    Parameters
+    ----------
+
+    texture : int
+      Passed on as it is.
+
+    target : int
+      Passed on as it is.
+
+    bindingTarget : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLTextureHelper::glTextureParameteriv(GLuint texture, GLenum
+    #      target, GLenum bindingTarget, GLenum pname, const GLint *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLTextureHelper20glTextureParameterivEjjjjPKi',
+        texture, target, bindingTarget, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, int, int, float)
   def glTextureParameterf(
       self,
@@ -487,6 +760,50 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QOpenGLTextureHelper19glTextureParameterfEjjjjf',
         texture, target, bindingTarget, pname, param,
+    )
+
+  @overload(int, int, int, int, list)
+  def glTextureParameterfv(
+      self,
+      texture: int,
+      target: int,
+      bindingTarget: int,
+      pname: int,
+      params: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTextureHelper::glTextureParameterfv(GLuint
+    texture, GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
+    *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexturehelper.html#glTextureParameterfv
+
+    Parameters
+    ----------
+
+    texture : int
+      Passed on as it is.
+
+    target : int
+      Passed on as it is.
+
+    bindingTarget : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLTextureHelper::glTextureParameterfv(GLuint texture, GLenum
+    #      target, GLenum bindingTarget, GLenum pname, const GLfloat *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLTextureHelper20glTextureParameterfvEjjjjPKf',
+        texture, target, bindingTarget, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, int)
@@ -965,6 +1282,51 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
         texture, target, bindingTarget, pname, param,
     )
 
+  @overload(int, int, int, int, list)
+  def dsa_TextureParameteriv(
+      self,
+      texture: int,
+      target: int,
+      bindingTarget: int,
+      pname: int,
+      params: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTextureHelper::dsa_TextureParameteriv(GLuint
+    texture, GLenum target, GLenum bindingTarget, GLenum pname, const GLint
+    *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexturehelper.html#dsa_TextureParameteriv
+
+    Parameters
+    ----------
+
+    texture : int
+      Passed on as it is.
+
+    target : int
+      Passed on as it is.
+
+    bindingTarget : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLTextureHelper::dsa_TextureParameteriv(GLuint texture,
+    #      GLenum target, GLenum bindingTarget, GLenum pname, const GLint
+    #      *params)
+    params = (ctypes.c_int * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLTextureHelper22dsa_TextureParameterivEjjjjPKi',
+        texture, target, bindingTarget, pname, ctypes.addressof(params),
+    )
+
   @overload(int, int, int, int, float)
   def dsa_TextureParameterf(
       self,
@@ -1005,6 +1367,51 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN20QOpenGLTextureHelper21dsa_TextureParameterfEjjjjf',
         texture, target, bindingTarget, pname, param,
+    )
+
+  @overload(int, int, int, int, list)
+  def dsa_TextureParameterfv(
+      self,
+      texture: int,
+      target: int,
+      bindingTarget: int,
+      pname: int,
+      params: list,
+  ) -> None:
+    """
+    Calls Qt's 'void QOpenGLTextureHelper::dsa_TextureParameterfv(GLuint
+    texture, GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
+    *params)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qopengltexturehelper.html#dsa_TextureParameterfv
+
+    Parameters
+    ----------
+
+    texture : int
+      Passed on as it is.
+
+    target : int
+      Passed on as it is.
+
+    bindingTarget : int
+      Passed on as it is.
+
+    pname : int
+      Passed on as it is.
+
+    params : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  void QOpenGLTextureHelper::dsa_TextureParameterfv(GLuint texture,
+    #      GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
+    #      *params)
+    params = (ctypes.c_float * len(params))(*params)
+    self.uglySide.call(
+        'ritual_ZN20QOpenGLTextureHelper22dsa_TextureParameterfvEjjjjPKf',
+        texture, target, bindingTarget, pname, ctypes.addressof(params),
     )
 
   @overload(int, int, int)
@@ -2078,34 +2485,6 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
         "names 'GLvoid', which has no cute class yet.")
 
   @staticmethod
-  def dsa_TextureParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLTextureHelper::dsa_TextureParameterfv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
-    *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTextureHelper.dsa_TextureParameterfv' has no cute function "
-        "yet. Qt's 'void "
-        "QOpenGLTextureHelper::dsa_TextureParameterfv(GLuint texture, "
-        "GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat "
-        "*params)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def dsa_TextureParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLTextureHelper::dsa_TextureParameteriv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLint *params)':
-    names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTextureHelper.dsa_TextureParameteriv' has no cute function "
-        "yet. Qt's 'void "
-        "QOpenGLTextureHelper::dsa_TextureParameteriv(GLuint texture, "
-        "GLenum target, GLenum bindingTarget, GLenum pname, const GLint "
-        "*params)': names 'GLint', which has no cute class yet.")
-
-  @staticmethod
   def dsa_TextureSubImage1D(*__, **_) -> Never:
     """
     Qt's 'void QOpenGLTextureHelper::dsa_TextureSubImage1D(GLuint texture,
@@ -2484,32 +2863,6 @@ class QOpenGLTextureHelper(CuteMixin, metaclass=MetaCute):
         "internalFormat, GLsizei width, GLsizei height, GLsizei depth, "
         "GLint border, GLenum format, GLenum type, const GLvoid *pixels)': "
         "names 'GLvoid', which has no cute class yet.")
-
-  @staticmethod
-  def glTextureParameterfv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLTextureHelper::glTextureParameterfv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLfloat
-    *params)': names 'GLfloat', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTextureHelper.glTextureParameterfv' has no cute function "
-        "yet. Qt's 'void QOpenGLTextureHelper::glTextureParameterfv(GLuint "
-        "texture, GLenum target, GLenum bindingTarget, GLenum pname, const "
-        "GLfloat *params)': names 'GLfloat', which has no cute class yet.")
-
-  @staticmethod
-  def glTextureParameteriv(*__, **_) -> Never:
-    """
-    Qt's 'void QOpenGLTextureHelper::glTextureParameteriv(GLuint texture,
-    GLenum target, GLenum bindingTarget, GLenum pname, const GLint *params)':
-    names 'GLint', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QOpenGLTextureHelper.glTextureParameteriv' has no cute function "
-        "yet. Qt's 'void QOpenGLTextureHelper::glTextureParameteriv(GLuint "
-        "texture, GLenum target, GLenum bindingTarget, GLenum pname, const "
-        "GLint *params)': names 'GLint', which has no cute class yet.")
 
   @staticmethod
   def glTextureSubImage1D(*__, **_) -> Never:

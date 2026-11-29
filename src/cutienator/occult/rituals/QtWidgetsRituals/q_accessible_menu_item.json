@@ -70,6 +70,10 @@
     "ritual_own_ZNK19QAccessibleMenuItem5stateEv": ["address", "address"],
     "ritual_own_ZN19QAccessibleMenuItem8doActionERK7QString": [
       "nothing", "address", "text"
+    ],
+    "ritual_get_19QAccessibleMenuItem8m_action": ["address", "address"],
+    "ritual_set_19QAccessibleMenuItem8m_action": [
+      "nothing", "address", "address"
     ]
   }
 }

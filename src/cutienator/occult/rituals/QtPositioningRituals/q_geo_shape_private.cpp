@@ -256,3 +256,22 @@ bool ritual_take_QGeoShapePrivate(
     void *call) {
   return static_cast<CuteQGeoShapePrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGeoShape::ShapeType QGeoShapePrivate::type
+extern "C" Q_DECL_EXPORT
+QGeoShape::ShapeType ritual_get_16QGeoShapePrivate4type(
+    QGeoShapePrivate *self) {
+  return self->type;
+}
+
+//  writes the data member QGeoShape::ShapeType QGeoShapePrivate::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QGeoShapePrivate4type(
+    QGeoShapePrivate *self,
+    QGeoShape::ShapeType value) {
+  self->type = value;
+}

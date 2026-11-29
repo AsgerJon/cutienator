@@ -15,6 +15,17 @@
     "ritual_ZN15QPalettePrivate11bitPositionEN8QPalette10ColorGroupENS0_9ColorRoleE": [
       "unsigned long long", "int", "int"
     ],
-    "ritual_ZN15QPalettePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN15QPalettePrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN15QPalettePrivateC1ERKS_": ["address", "address"],
+    "ritual_get_15QPalettePrivate3ref": ["address", "address"],
+    "ritual_set_15QPalettePrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_15QPalettePrivate11resolveMask": [
+      "unsigned long long", "address"
+    ],
+    "ritual_set_15QPalettePrivate11resolveMask": [
+      "nothing", "address", "unsigned long long"
+    ],
+    "ritual_get_15QPalettePrivate9detach_no": ["int", "address"],
+    "ritual_set_15QPalettePrivate9detach_no": ["nothing", "address", "int"]
   }
 }

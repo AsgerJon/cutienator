@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -32,7 +34,9 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QSslEllipticCurve that has a ritual and that Python
   can call so far, 8 names in all: 'fromShortName', 'fromLongName',
   'shortName', 'longName', 'isValid', 'isTlsNamedCurve', '__eq__', '__ne__'.
-  It can be made from Python, in 1 way; see '__init__'.
+  It can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's QSslEllipticCurve that Python can read are attributes, 1 in all: 'id';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -135,12 +139,26 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSslEllipticCurve, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QSslEllipticCurve::id'.
+    """
+    #  reads the data member int QSslEllipticCurve::id
+    return self.uglySide.call('ritual_get_17QSslEllipticCurve2id')
 
   def shortName(self) -> str:
     """
@@ -197,6 +215,17 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSslEllipticCurve::id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QSslEllipticCurve::id
+    self.uglySide.call('ritual_set_17QSslEllipticCurve2id', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -204,6 +233,18 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSslEllipticCurve:
+    """
+    Gives a new QSslEllipticCurve made by Qt's copy constructor: a C++
+    QSslEllipticCurve of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QSslEllipticCurve(self)
+
+  def __deepcopy__(self, memo: dict) -> QSslEllipticCurve:
+    """As '__copy__': C++ copies a QSslEllipticCurve whole."""
+    return QSslEllipticCurve(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QSslEllipticCurve) -> bool:
@@ -281,6 +322,28 @@ class QSslEllipticCurve(CuteMixin, metaclass=MetaCute):
     #  QSslEllipticCurve::QSslEllipticCurve()
     self._noteCreation(QSslEllipticCurve, lambda: Rituals.call(
         'ritual_ZN17QSslEllipticCurveC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSslEllipticCurve) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSslEllipticCurve::QSslEllipticCurve(const QSslEllipticCurve &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsslellipticcurve.html#QSslEllipticCurve
+
+    Parameters
+    ----------
+
+    other : QSslEllipticCurve
+      Passed on as a value: Qt reads the C++ QSslEllipticCurve, which stays
+      Python's own.
+    """
+    #  QSslEllipticCurve::QSslEllipticCurve(const QSslEllipticCurve &other)
+    self._noteCreation(QSslEllipticCurve, lambda: Rituals.call(
+        'ritual_ZN17QSslEllipticCurveC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

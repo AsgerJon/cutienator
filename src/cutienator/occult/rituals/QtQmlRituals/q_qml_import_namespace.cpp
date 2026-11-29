@@ -113,3 +113,67 @@ void ritual_ZN19QQmlImportNamespace15setNeedsSortingEb(
     bool needsSorting) {
   self->setNeedsSorting(needsSorting);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qhashedstring_p.h>
+#include <QtCore/qlist.h>
+
+//  QQmlImportNamespace::QQmlImportNamespace(const QQmlImportNamespace
+//      &other)
+extern "C" Q_DECL_EXPORT
+QQmlImportNamespace *ritual_ZN19QQmlImportNamespaceC1ERKS_(
+    const QQmlImportNamespace *other) {
+  return new QQmlImportNamespace(*other);
+}
+
+//  reads the data member QList<QQmlImportInstance *>
+//      QQmlImportNamespace::imports
+extern "C" Q_DECL_EXPORT
+QList<QQmlImportInstance *> *ritual_get_19QQmlImportNamespace7imports(
+    QQmlImportNamespace *self) {
+  return &self->imports;
+}
+
+//  writes the data member QList<QQmlImportInstance *>
+//      QQmlImportNamespace::imports
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlImportNamespace7imports(
+    QQmlImportNamespace *self,
+    const QList<QQmlImportInstance *> *value) {
+  self->imports = *value;
+}
+
+//  reads the data member QHashedString QQmlImportNamespace::prefix
+extern "C" Q_DECL_EXPORT
+QHashedString *ritual_get_19QQmlImportNamespace6prefix(
+    QQmlImportNamespace *self) {
+  return &self->prefix;
+}
+
+//  writes the data member QHashedString QQmlImportNamespace::prefix
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlImportNamespace6prefix(
+    QQmlImportNamespace *self,
+    const QHashedString *value) {
+  self->prefix = *value;
+}
+
+//  reads the data member QQmlImportNamespace *
+//      QQmlImportNamespace::nextNamespace
+extern "C" Q_DECL_EXPORT
+QQmlImportNamespace *ritual_get_19QQmlImportNamespace13nextNamespace(
+    QQmlImportNamespace *self) {
+  return self->nextNamespace;
+}
+
+//  writes the data member QQmlImportNamespace *
+//      QQmlImportNamespace::nextNamespace
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQmlImportNamespace13nextNamespace(
+    QQmlImportNamespace *self,
+    QQmlImportNamespace *value) {
+  self->nextNamespace = value;
+}

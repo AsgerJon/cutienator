@@ -326,3 +326,97 @@ bool ritual_take_QAbstractAnimationTimer(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QAbstractAnimationTimer::isRegistered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QAbstractAnimationTimer12isRegistered(
+    QAbstractAnimationTimer *self) {
+  return self->isRegistered;
+}
+
+//  writes the data member bool QAbstractAnimationTimer::isRegistered
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractAnimationTimer12isRegistered(
+    QAbstractAnimationTimer *self,
+    bool value) {
+  self->isRegistered = value;
+}
+
+//  reads the data member bool QAbstractAnimationTimer::isPaused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QAbstractAnimationTimer8isPaused(
+    QAbstractAnimationTimer *self) {
+  return self->isPaused;
+}
+
+//  writes the data member bool QAbstractAnimationTimer::isPaused
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractAnimationTimer8isPaused(
+    QAbstractAnimationTimer *self,
+    bool value) {
+  self->isPaused = value;
+}
+
+//  reads the data member int QAbstractAnimationTimer::pauseDuration
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QAbstractAnimationTimer13pauseDuration(
+    QAbstractAnimationTimer *self) {
+  return self->pauseDuration;
+}
+
+//  writes the data member int QAbstractAnimationTimer::pauseDuration
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QAbstractAnimationTimer13pauseDuration(
+    QAbstractAnimationTimer *self,
+    int value) {
+  self->pauseDuration = value;
+}
+
+//  QList<QAbstractAnimationTimer *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QAbstractAnimationTimer *> *ritual_list_make_QAbstractAnimationTimer_ptr() {
+  return new QList<QAbstractAnimationTimer *>();
+}
+
+//  void QList<QAbstractAnimationTimer *>::append(const
+//      QAbstractAnimationTimer * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QAbstractAnimationTimer_ptr(
+    QList<QAbstractAnimationTimer *> *self,
+    QAbstractAnimationTimer *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QAbstractAnimationTimer *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QAbstractAnimationTimer_ptr(
+    const QList<QAbstractAnimationTimer *> *self) {
+  return self->size();
+}
+
+//  const QAbstractAnimationTimer * &QList<QAbstractAnimationTimer
+//      *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QAbstractAnimationTimer *ritual_list_at_QAbstractAnimationTimer_ptr(
+    const QList<QAbstractAnimationTimer *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QAbstractAnimationTimer *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QAbstractAnimationTimer_ptr(
+    QList<QAbstractAnimationTimer *> *self) {
+  delete self;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

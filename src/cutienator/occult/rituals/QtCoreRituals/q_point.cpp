@@ -245,3 +245,13 @@ int *ritual_ZN6QPoint2ryEv(
     QPoint *self) {
   return &(self->ry());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPoint::QPoint(const QPoint &other)
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_ZN6QPointC1ERKS_(const QPoint *other) {
+  return new QPoint(*other);
+}

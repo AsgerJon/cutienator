@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class AssignKeyboardFocusJob(Qt3DCore.QAspectJob):
 
   Every function of Qt's Qt3DInput::Input::AssignKeyboardFocusJob that has a
   ritual and that Python can call so far, 2 names in all: 'setInputHandler',
-  'run'. It can be made from Python, in 1 way; see '__init__'.
+  'run'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's Qt3DInput::Input::AssignKeyboardFocusJob that Python can
+  read are attributes, 2 in all: 'm_inputHandler', 'm_keyboardDevice'; see
+  the section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -83,6 +88,14 @@ class AssignKeyboardFocusJob(Qt3DCore.QAspectJob):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::AssignKeyboardFocusJob, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_inputHandler = Field()
+  m_keyboardDevice = Field()
 
   #  Virtual Variables
 
@@ -90,9 +103,55 @@ class AssignKeyboardFocusJob(Qt3DCore.QAspectJob):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_inputHandler.GET
+  def _getM_inputHandler(self) -> Optional[Qt3DInput.Input.InputHandler]:
+    """
+    Reads Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::AssignKeyboardFocusJob::m_inputHandler'.
+    """
+    #  reads the data member InputHandler *
+    #      Qt3DInput::Input::AssignKeyboardFocusJob::m_inputHandler
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input22AssignKeyboardFocusJob14m_inputHandle'
+        'r',
+    )
+    return Qt3DInput.Input.InputHandler._cuteAt(address)
+
+  @m_keyboardDevice.GET
+  def _getM_keyboardDevice(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::AssignKeyboardFocusJob::m_keyboardDevice'.
+    """
+    #  reads the data member const Qt3DCore::QNodeId
+    #      Qt3DInput::Input::AssignKeyboardFocusJob::m_keyboardDevice
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input22AssignKeyboardFocusJob16m_keyboardDev'
+        'ice',
+    )
+    return Qt3DCore.QNodeId._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_inputHandler.SET
+  def _setM_inputHandler(self, value: Qt3DInput.Input.InputHandler) -> None:
+    """
+    Writes Qt's data member 'Qt3DInput::Input::InputHandler *
+    Qt3DInput::Input::AssignKeyboardFocusJob::m_inputHandler'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DInput.Input.InputHandler, NoneType)):
+      raise TypeException(
+          'm_inputHandler', value, Qt3DInput.Input.InputHandler, NoneType)
+    #  writes the data member InputHandler *
+    #      Qt3DInput::Input::AssignKeyboardFocusJob::m_inputHandler
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input22AssignKeyboardFocusJob14m_inputHandle'
+        'r',
+        self._addressOf(value),
+    )
 
   @overload(WAIT['Qt3DInput.Input.InputHandler'])
   @overload(NoneType)

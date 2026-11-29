@@ -106,6 +106,18 @@
     ],
     "ritual_ZN3QV45Value4castINS_14QObjectWrapperEEEPT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN3QV45ValueC1Ev": ["address"],
+    "ritual_ZN3QV45ValueC1ERKS0_": ["address", "address"],
+    "ritual_list_make_QV4__Value_ptr": ["address"],
+    "ritual_list_add_QV4__Value_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QV4__Value_ptr": ["long long", "address"],
+    "ritual_list_at_QV4__Value_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QV4__Value_ptr": ["nothing", "address"],
+    "ritual_list_make_QV4__Value": ["address"],
+    "ritual_list_add_QV4__Value": ["nothing", "address", "address"],
+    "ritual_list_size_QV4__Value": ["long long", "address"],
+    "ritual_list_at_QV4__Value": ["address", "address", "long long"],
+    "ritual_list_drop_QV4__Value": ["nothing", "address"]
   }
 }

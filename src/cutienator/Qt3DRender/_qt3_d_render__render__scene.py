@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class Scene(Qt3DRender.Render.BackendNode):
   Every function of Qt's Qt3DRender::Render::Scene that has a ritual and that
   Python can call so far, 4 names in all: 'syncFromFrontEnd', 'source',
   'setSceneManager', 'cleanup'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DRender::Render::Scene that Python
+  can read are attributes, 2 in all: 'm_sceneManager', 'm_source'; see the
+  section 'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -87,12 +91,47 @@ class Scene(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::Scene, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sceneManager = Field()
+  m_source = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sceneManager.GET
+  def _getM_sceneManager(self) -> Optional[Qt3DRender.Render.SceneManager]:
+    """
+    Reads Qt's data member 'Qt3DRender::Render::SceneManager *
+    Qt3DRender::Render::Scene::m_sceneManager'.
+    """
+    #  reads the data member SceneManager *
+    #      Qt3DRender::Render::Scene::m_sceneManager
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Scene14m_sceneManager',
+    )
+    return Qt3DRender.Render.SceneManager._cuteAt(address)
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl Qt3DRender::Render::Scene::m_source' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DRender::Render::Scene. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl Qt3DRender::Render::Scene::m_source
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render5Scene8m_source',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def source(self) -> QUrl:
     """
@@ -117,6 +156,41 @@ class Scene(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sceneManager.SET
+  def _setM_sceneManager(
+      self,
+      value: Qt3DRender.Render.SceneManager,
+  ) -> None:
+    """
+    Writes Qt's data member 'Qt3DRender::Render::SceneManager *
+    Qt3DRender::Render::Scene::m_sceneManager'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DRender.Render.SceneManager, NoneType)):
+      raise TypeException(
+          'm_sceneManager', value, Qt3DRender.Render.SceneManager, NoneType)
+    #  writes the data member SceneManager *
+    #      Qt3DRender::Render::Scene::m_sceneManager
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Scene14m_sceneManager',
+        self._addressOf(value),
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl Qt3DRender::Render::Scene::m_source'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl Qt3DRender::Render::Scene::m_source
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render5Scene8m_source',
+        self._valueOf(value),
+    )
 
   @overload(WAIT['Qt3DRender.Render.SceneManager'])
   @overload(NoneType)

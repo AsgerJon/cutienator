@@ -8,6 +8,11 @@
     "ritual_ZN13QSSGSceneDesc4MeshC1E10QByteArrayx": [
       "address", "address", "long long"
     ],
-    "ritual_ZN13QSSGSceneDesc4MeshD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSSGSceneDesc4MeshD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSSGSceneDesc4MeshC1ERKS0_": ["address", "address"],
+    "ritual_get_13QSSGSceneDesc4Mesh3idx": ["long long", "address"],
+    "ritual_set_13QSSGSceneDesc4Mesh3idx": [
+      "nothing", "address", "long long"
+    ]
   }
 }

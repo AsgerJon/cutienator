@@ -3555,3 +3555,870 @@ void ritual_drop_QQuickGraphsBars__QQmlListProperty_QBar3DSeries(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  reads the data member Bars3DChangeBitField
+//      QQuickGraphsBars::m_changeTracker
+extern "C" Q_DECL_EXPORT
+Bars3DChangeBitField *ritual_get_16QQuickGraphsBars15m_changeTracker(
+    QQuickGraphsBars *self) {
+  return &self->m_changeTracker;
+}
+
+//  writes the data member Bars3DChangeBitField
+//      QQuickGraphsBars::m_changeTracker
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars15m_changeTracker(
+    QQuickGraphsBars *self,
+    const Bars3DChangeBitField *value) {
+  self->m_changeTracker = *value;
+}
+
+//  reads the data member QList<ChangeItem> QQuickGraphsBars::m_changedItems
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsBars::ChangeItem> *ritual_get_16QQuickGraphsBars14m_changedItems(
+    QQuickGraphsBars *self) {
+  return &self->m_changedItems;
+}
+
+//  writes the data member QList<ChangeItem> QQuickGraphsBars::m_changedItems
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_changedItems(
+    QQuickGraphsBars *self,
+    const QList<QQuickGraphsBars::ChangeItem> *value) {
+  self->m_changedItems = *value;
+}
+
+//  reads the data member QList<ChangeRow> QQuickGraphsBars::m_changedRows
+extern "C" Q_DECL_EXPORT
+QList<QQuickGraphsBars::ChangeRow> *ritual_get_16QQuickGraphsBars13m_changedRows(
+    QQuickGraphsBars *self) {
+  return &self->m_changedRows;
+}
+
+//  writes the data member QList<ChangeRow> QQuickGraphsBars::m_changedRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars13m_changedRows(
+    QQuickGraphsBars *self,
+    const QList<QQuickGraphsBars::ChangeRow> *value) {
+  self->m_changedRows = *value;
+}
+
+//  reads the data member QBar3DSeries * QQuickGraphsBars::m_primarySeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_16QQuickGraphsBars15m_primarySeries(
+    QQuickGraphsBars *self) {
+  return self->m_primarySeries;
+}
+
+//  writes the data member QBar3DSeries * QQuickGraphsBars::m_primarySeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars15m_primarySeries(
+    QQuickGraphsBars *self,
+    QBar3DSeries *value) {
+  self->m_primarySeries = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_isMultiSeriesUniform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars22m_isMultiSeriesUniform(
+    QQuickGraphsBars *self) {
+  return self->m_isMultiSeriesUniform;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_isMultiSeriesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars22m_isMultiSeriesUniform(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_isMultiSeriesUniform = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_isBarSpecRelative
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars19m_isBarSpecRelative(
+    QQuickGraphsBars *self) {
+  return self->m_isBarSpecRelative;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_isBarSpecRelative
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_isBarSpecRelative(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_isBarSpecRelative = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_barThicknessRatio
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars19m_barThicknessRatio(
+    QQuickGraphsBars *self) {
+  return self->m_barThicknessRatio;
+}
+
+//  writes the data member float QQuickGraphsBars::m_barThicknessRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_barThicknessRatio(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_barThicknessRatio = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBars::m_barSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QQuickGraphsBars12m_barSpacing(QQuickGraphsBars *self) {
+  return &self->m_barSpacing;
+}
+
+//  writes the data member QSizeF QQuickGraphsBars::m_barSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars12m_barSpacing(
+    QQuickGraphsBars *self,
+    const QSizeF *value) {
+  self->m_barSpacing = *value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_floorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars12m_floorLevel(QQuickGraphsBars *self) {
+  return self->m_floorLevel;
+}
+
+//  writes the data member float QQuickGraphsBars::m_floorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars12m_floorLevel(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_floorLevel = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBars::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QQuickGraphsBars17m_barSeriesMargin(
+    QQuickGraphsBars *self) {
+  return &self->m_barSeriesMargin;
+}
+
+//  writes the data member QSizeF QQuickGraphsBars::m_barSeriesMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars17m_barSeriesMargin(
+    QQuickGraphsBars *self,
+    const QSizeF *value) {
+  self->m_barSeriesMargin = *value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_cachedRowCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars16m_cachedRowCount(
+    QQuickGraphsBars *self) {
+  return self->m_cachedRowCount;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_cachedRowCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars16m_cachedRowCount(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_cachedRowCount = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_cachedColumnCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars19m_cachedColumnCount(
+    QQuickGraphsBars *self) {
+  return self->m_cachedColumnCount;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_cachedColumnCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_cachedColumnCount(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_cachedColumnCount = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_minRow
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars8m_minRow(QQuickGraphsBars *self) {
+  return self->m_minRow;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_minRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_minRow(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_minRow = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_maxRow
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars8m_maxRow(QQuickGraphsBars *self) {
+  return self->m_maxRow;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_maxRow
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_maxRow(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_maxRow = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_minCol
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars8m_minCol(QQuickGraphsBars *self) {
+  return self->m_minCol;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_minCol
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_minCol(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_minCol = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_maxCol
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars8m_maxCol(QQuickGraphsBars *self) {
+  return self->m_maxCol;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_maxCol
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_maxCol(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_maxCol = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_newRows
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars9m_newRows(QQuickGraphsBars *self) {
+  return self->m_newRows;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_newRows
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars9m_newRows(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_newRows = value;
+}
+
+//  reads the data member qsizetype QQuickGraphsBars::m_newCols
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_16QQuickGraphsBars9m_newCols(QQuickGraphsBars *self) {
+  return self->m_newCols;
+}
+
+//  writes the data member qsizetype QQuickGraphsBars::m_newCols
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars9m_newCols(
+    QQuickGraphsBars *self,
+    qsizetype value) {
+  self->m_newCols = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_maxSceneSize
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_maxSceneSize(QQuickGraphsBars *self) {
+  return self->m_maxSceneSize;
+}
+
+//  writes the data member float QQuickGraphsBars::m_maxSceneSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_maxSceneSize(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_maxSceneSize = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_rowWidth
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars10m_rowWidth(QQuickGraphsBars *self) {
+  return self->m_rowWidth;
+}
+
+//  writes the data member float QQuickGraphsBars::m_rowWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars10m_rowWidth(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_rowWidth = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_columnDepth
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars13m_columnDepth(QQuickGraphsBars *self) {
+  return self->m_columnDepth;
+}
+
+//  writes the data member float QQuickGraphsBars::m_columnDepth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars13m_columnDepth(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_columnDepth = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_maxDimension
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_maxDimension(QQuickGraphsBars *self) {
+  return self->m_maxDimension;
+}
+
+//  writes the data member float QQuickGraphsBars::m_maxDimension
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_maxDimension(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_maxDimension = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars13m_scaleFactor(QQuickGraphsBars *self) {
+  return self->m_scaleFactor;
+}
+
+//  writes the data member float QQuickGraphsBars::m_scaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars13m_scaleFactor(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_scaleFactor = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_xScaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_xScaleFactor(QQuickGraphsBars *self) {
+  return self->m_xScaleFactor;
+}
+
+//  writes the data member float QQuickGraphsBars::m_xScaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_xScaleFactor(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_xScaleFactor = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_zScaleFactor
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_zScaleFactor(QQuickGraphsBars *self) {
+  return self->m_zScaleFactor;
+}
+
+//  writes the data member float QQuickGraphsBars::m_zScaleFactor
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_zScaleFactor(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_zScaleFactor = value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBars::m_cachedBarSeriesMargin
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QQuickGraphsBars23m_cachedBarSeriesMargin(
+    QQuickGraphsBars *self) {
+  return &self->m_cachedBarSeriesMargin;
+}
+
+//  writes the data member QSizeF QQuickGraphsBars::m_cachedBarSeriesMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars23m_cachedBarSeriesMargin(
+    QQuickGraphsBars *self,
+    const QSizeF *value) {
+  self->m_cachedBarSeriesMargin = *value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBars::m_cachedBarThickness
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QQuickGraphsBars20m_cachedBarThickness(
+    QQuickGraphsBars *self) {
+  return &self->m_cachedBarThickness;
+}
+
+//  writes the data member QSizeF QQuickGraphsBars::m_cachedBarThickness
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars20m_cachedBarThickness(
+    QQuickGraphsBars *self,
+    const QSizeF *value) {
+  self->m_cachedBarThickness = *value;
+}
+
+//  reads the data member QSizeF QQuickGraphsBars::m_cachedBarSpacing
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_16QQuickGraphsBars18m_cachedBarSpacing(
+    QQuickGraphsBars *self) {
+  return &self->m_cachedBarSpacing;
+}
+
+//  writes the data member QSizeF QQuickGraphsBars::m_cachedBarSpacing
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars18m_cachedBarSpacing(
+    QQuickGraphsBars *self,
+    const QSizeF *value) {
+  self->m_cachedBarSpacing = *value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_xScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars8m_xScale(QQuickGraphsBars *self) {
+  return self->m_xScale;
+}
+
+//  writes the data member float QQuickGraphsBars::m_xScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_xScale(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_xScale = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_yScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars8m_yScale(QQuickGraphsBars *self) {
+  return self->m_yScale;
+}
+
+//  writes the data member float QQuickGraphsBars::m_yScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_yScale(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_yScale = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_zScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars8m_zScale(QQuickGraphsBars *self) {
+  return self->m_zScale;
+}
+
+//  writes the data member float QQuickGraphsBars::m_zScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_zScale(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_zScale = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_vBackgroundMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars19m_vBackgroundMargin(
+    QQuickGraphsBars *self) {
+  return self->m_vBackgroundMargin;
+}
+
+//  writes the data member float QQuickGraphsBars::m_vBackgroundMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_vBackgroundMargin(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_vBackgroundMargin = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_hBackgroundMargin
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars19m_hBackgroundMargin(
+    QQuickGraphsBars *self) {
+  return self->m_hBackgroundMargin;
+}
+
+//  writes the data member float QQuickGraphsBars::m_hBackgroundMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_hBackgroundMargin(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_hBackgroundMargin = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_hasNegativeValues
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars19m_hasNegativeValues(
+    QQuickGraphsBars *self) {
+  return self->m_hasNegativeValues;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_hasNegativeValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_hasNegativeValues(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_hasNegativeValues = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_noZeroInRange
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars15m_noZeroInRange(QQuickGraphsBars *self) {
+  return self->m_noZeroInRange;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_noZeroInRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars15m_noZeroInRange(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_noZeroInRange = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_actualFloorLevel
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars18m_actualFloorLevel(
+    QQuickGraphsBars *self) {
+  return self->m_actualFloorLevel;
+}
+
+//  writes the data member float QQuickGraphsBars::m_actualFloorLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars18m_actualFloorLevel(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_actualFloorLevel = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_heightNormalizer
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars18m_heightNormalizer(
+    QQuickGraphsBars *self) {
+  return self->m_heightNormalizer;
+}
+
+//  writes the data member float QQuickGraphsBars::m_heightNormalizer
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars18m_heightNormalizer(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_heightNormalizer = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_backgroundAdjustment
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars22m_backgroundAdjustment(
+    QQuickGraphsBars *self) {
+  return self->m_backgroundAdjustment;
+}
+
+//  writes the data member float QQuickGraphsBars::m_backgroundAdjustment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars22m_backgroundAdjustment(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_backgroundAdjustment = value;
+}
+
+//  reads the data member QQuick3DModel * QQuickGraphsBars::m_floorBackground
+extern "C" Q_DECL_EXPORT
+QQuick3DModel *ritual_get_16QQuickGraphsBars17m_floorBackground(
+    QQuickGraphsBars *self) {
+  return self->m_floorBackground;
+}
+
+//  writes the data member QQuick3DModel *
+//      QQuickGraphsBars::m_floorBackground
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars17m_floorBackground(
+    QQuickGraphsBars *self,
+    QQuick3DModel *value) {
+  self->m_floorBackground = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuickGraphsBars::m_floorBackgroundScale
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsBars22m_floorBackgroundScale(
+    QQuickGraphsBars *self) {
+  return self->m_floorBackgroundScale;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuickGraphsBars::m_floorBackgroundScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars22m_floorBackgroundScale(
+    QQuickGraphsBars *self,
+    QQuick3DNode *value) {
+  self->m_floorBackgroundScale = value;
+}
+
+//  reads the data member QQuick3DNode *
+//      QQuickGraphsBars::m_floorBackgroundRotation
+extern "C" Q_DECL_EXPORT
+QQuick3DNode *ritual_get_16QQuickGraphsBars25m_floorBackgroundRotation(
+    QQuickGraphsBars *self) {
+  return self->m_floorBackgroundRotation;
+}
+
+//  writes the data member QQuick3DNode *
+//      QQuickGraphsBars::m_floorBackgroundRotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars25m_floorBackgroundRotation(
+    QQuickGraphsBars *self,
+    QQuick3DNode *value) {
+  self->m_floorBackgroundRotation = value;
+}
+
+//  reads the data member QBar3DSeries *
+//      QQuickGraphsBars::m_selectedBarSeries
+extern "C" Q_DECL_EXPORT
+QBar3DSeries *ritual_get_16QQuickGraphsBars19m_selectedBarSeries(
+    QQuickGraphsBars *self) {
+  return self->m_selectedBarSeries;
+}
+
+//  writes the data member QBar3DSeries *
+//      QQuickGraphsBars::m_selectedBarSeries
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_selectedBarSeries(
+    QQuickGraphsBars *self,
+    QBar3DSeries *value) {
+  self->m_selectedBarSeries = value;
+}
+
+//  reads the data member QPoint QQuickGraphsBars::m_selectedBar
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QQuickGraphsBars13m_selectedBar(
+    QQuickGraphsBars *self) {
+  return &self->m_selectedBar;
+}
+
+//  writes the data member QPoint QQuickGraphsBars::m_selectedBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars13m_selectedBar(
+    QQuickGraphsBars *self,
+    const QPoint *value) {
+  self->m_selectedBar = *value;
+}
+
+//  reads the data member QVector3D QQuickGraphsBars::m_selectedBarPos
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QQuickGraphsBars16m_selectedBarPos(
+    QQuickGraphsBars *self) {
+  return &self->m_selectedBarPos;
+}
+
+//  writes the data member QVector3D QQuickGraphsBars::m_selectedBarPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars16m_selectedBarPos(
+    QQuickGraphsBars *self,
+    const QVector3D *value) {
+  self->m_selectedBarPos = *value;
+}
+
+//  reads the data member QAbstract3DSeries::Mesh
+//      QQuickGraphsBars::m_meshType
+extern "C" Q_DECL_EXPORT
+QAbstract3DSeries::Mesh ritual_get_16QQuickGraphsBars10m_meshType(
+    QQuickGraphsBars *self) {
+  return self->m_meshType;
+}
+
+//  writes the data member QAbstract3DSeries::Mesh
+//      QQuickGraphsBars::m_meshType
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars10m_meshType(
+    QQuickGraphsBars *self,
+    QAbstract3DSeries::Mesh value) {
+  self->m_meshType = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_smooth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars8m_smooth(QQuickGraphsBars *self) {
+  return self->m_smooth;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars8m_smooth(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_smooth = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_keepSeriesUniform
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars19m_keepSeriesUniform(
+    QQuickGraphsBars *self) {
+  return self->m_keepSeriesUniform;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_keepSeriesUniform
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars19m_keepSeriesUniform(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_keepSeriesUniform = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_hasHighlightTexture
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars21m_hasHighlightTexture(
+    QQuickGraphsBars *self) {
+  return self->m_hasHighlightTexture;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_hasHighlightTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars21m_hasHighlightTexture(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_hasHighlightTexture = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_seriesScaleX
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_seriesScaleX(QQuickGraphsBars *self) {
+  return self->m_seriesScaleX;
+}
+
+//  writes the data member float QQuickGraphsBars::m_seriesScaleX
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_seriesScaleX(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_seriesScaleX = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_seriesScaleZ
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_seriesScaleZ(QQuickGraphsBars *self) {
+  return self->m_seriesScaleZ;
+}
+
+//  writes the data member float QQuickGraphsBars::m_seriesScaleZ
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_seriesScaleZ(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_seriesScaleZ = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_seriesStep
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars12m_seriesStep(QQuickGraphsBars *self) {
+  return self->m_seriesStep;
+}
+
+//  writes the data member float QQuickGraphsBars::m_seriesStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars12m_seriesStep(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_seriesStep = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_seriesStart
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars13m_seriesStart(QQuickGraphsBars *self) {
+  return self->m_seriesStart;
+}
+
+//  writes the data member float QQuickGraphsBars::m_seriesStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars13m_seriesStart(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_seriesStart = value;
+}
+
+//  reads the data member float QQuickGraphsBars::m_zeroPosition
+extern "C" Q_DECL_EXPORT
+float ritual_get_16QQuickGraphsBars14m_zeroPosition(QQuickGraphsBars *self) {
+  return self->m_zeroPosition;
+}
+
+//  writes the data member float QQuickGraphsBars::m_zeroPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars14m_zeroPosition(
+    QQuickGraphsBars *self,
+    float value) {
+  self->m_zeroPosition = value;
+}
+
+//  reads the data member int QQuickGraphsBars::m_visibleSeriesCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QQuickGraphsBars20m_visibleSeriesCount(
+    QQuickGraphsBars *self) {
+  return self->m_visibleSeriesCount;
+}
+
+//  writes the data member int QQuickGraphsBars::m_visibleSeriesCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars20m_visibleSeriesCount(
+    QQuickGraphsBars *self,
+    int value) {
+  self->m_visibleSeriesCount = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuickGraphsBars::m_highlightTexture
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_16QQuickGraphsBars18m_highlightTexture(
+    QQuickGraphsBars *self) {
+  return self->m_highlightTexture;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuickGraphsBars::m_highlightTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars18m_highlightTexture(
+    QQuickGraphsBars *self,
+    QQuick3DTexture *value) {
+  self->m_highlightTexture = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuickGraphsBars::m_multiHighlightTexture
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_16QQuickGraphsBars23m_multiHighlightTexture(
+    QQuickGraphsBars *self) {
+  return self->m_multiHighlightTexture;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuickGraphsBars::m_multiHighlightTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars23m_multiHighlightTexture(
+    QQuickGraphsBars *self,
+    QQuick3DTexture *value) {
+  self->m_multiHighlightTexture = value;
+}
+
+//  reads the data member bool QQuickGraphsBars::m_selectionDirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_16QQuickGraphsBars16m_selectionDirty(
+    QQuickGraphsBars *self) {
+  return self->m_selectionDirty;
+}
+
+//  writes the data member bool QQuickGraphsBars::m_selectionDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars16m_selectionDirty(
+    QQuickGraphsBars *self,
+    bool value) {
+  self->m_selectionDirty = value;
+}
+
+//  reads the data member QImage * QQuickGraphsBars::m_grabresult
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_16QQuickGraphsBars12m_grabresult(QQuickGraphsBars *self) {
+  return self->m_grabresult;
+}
+
+//  writes the data member QImage * QQuickGraphsBars::m_grabresult
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQuickGraphsBars12m_grabresult(
+    QQuickGraphsBars *self,
+    QImage *value) {
+  self->m_grabresult = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

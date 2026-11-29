@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QClipPlaneForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QClipPlaneForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QClipPlaneForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QClipPlaneForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -43,7 +47,7 @@ class QClipPlaneForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -100,9 +104,57 @@ class QClipPlaneForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QClipPlaneForeign:
+    """
+    Gives a new QClipPlaneForeign made by Qt's copy constructor: a C++
+    QClipPlaneForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QClipPlaneForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QClipPlaneForeign:
+    """As '__copy__': C++ copies a QClipPlaneForeign whole."""
+    return QClipPlaneForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QClipPlaneForeign::QClipPlaneForeign()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qclipplaneforeign.html#QClipPlaneForeign
+    """
+    #  QClipPlaneForeign::QClipPlaneForeign()
+    self._noteCreation(QClipPlaneForeign, lambda: Rituals.call(
+        'ritual_ZN17QClipPlaneForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QClipPlaneForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QClipPlaneForeign::QClipPlaneForeign(const QClipPlaneForeign &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qclipplaneforeign.html#QClipPlaneForeign
+
+    Parameters
+    ----------
+
+    other : QClipPlaneForeign
+      Passed on as a value: Qt reads the C++ QClipPlaneForeign, which stays
+      Python's own.
+    """
+    #  QClipPlaneForeign::QClipPlaneForeign(const QClipPlaneForeign &other)
+    self._noteCreation(QClipPlaneForeign, lambda: Rituals.call(
+        'ritual_ZN17QClipPlaneForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

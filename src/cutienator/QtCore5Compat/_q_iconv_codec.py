@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class QIconvCodec(QTextCodec):
 
   Every function of Qt's QIconvCodec that has a ritual and that Python can
   call so far, 3 names in all: 'name', 'mibEnum', 'init'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's QIconvCodec that
+  Python can read are attributes, 1 in all: 'utf16Codec'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,6 +93,8 @@ class QIconvCodec(QTextCodec):
     Every function of Qt's QIconvCodec::IconvState that has a ritual and that
     Python can call so far, 1 name in all: 'saveChars'. None can be made from
     Python: one comes out of a function of another class that gives one back.
+    The data members of Qt's QIconvCodec::IconvState that Python can read are
+    attributes, 1 in all: 'bufferLen'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -97,6 +103,10 @@ class QIconvCodec(QTextCodec):
       which has no cute class yet.
     - Qt's 'QIconvCodec::IconvState::~IconvState()': the destructor: Python
       never removes a C++ QIconvCodec::IconvState.
+    - Qt's 'reads the data member char * QIconvCodec::IconvState::buffer':
+      gives 'char', which has no cute class yet.
+    - Qt's 'reads the data member iconv_t QIconvCodec::IconvState::cd': gives
+      'iconv_t', which has no cute class yet.
 
     What to expect
     --------------
@@ -131,6 +141,13 @@ class QIconvCodec(QTextCodec):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QIconvCodec::IconvState, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    bufferLen = Field()
 
     #  Virtual Variables
 
@@ -138,9 +155,32 @@ class QIconvCodec(QTextCodec):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @bufferLen.GET
+    def _getBufferLen(self) -> int:
+      """
+      Reads Qt's data member 'int QIconvCodec::IconvState::bufferLen'.
+      """
+      #  reads the data member int QIconvCodec::IconvState::bufferLen
+      return self.uglySide.call(
+          'ritual_get_11QIconvCodec10IconvState9bufferLen',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @bufferLen.SET
+    def _setBufferLen(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QIconvCodec::IconvState::bufferLen'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('bufferLen', value, int)
+      #  writes the data member int QIconvCodec::IconvState::bufferLen
+      self.uglySide.call(
+          'ritual_set_11QIconvCodec10IconvState9bufferLen', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -232,12 +272,27 @@ class QIconvCodec(QTextCodec):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QIconvCodec, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  utf16Codec = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @utf16Codec.GET
+  def _getUtf16Codec(self) -> Optional[QTextCodec]:
+    """
+    Reads Qt's data member 'QTextCodec * QIconvCodec::utf16Codec'.
+    """
+    #  reads the data member QTextCodec * QIconvCodec::utf16Codec
+    address = self.uglySide.call('ritual_get_11QIconvCodec10utf16Codec')
+    return QTextCodec._cuteAt(address)
 
   def name(self) -> QByteArray:
     """
@@ -274,6 +329,19 @@ class QIconvCodec(QTextCodec):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @utf16Codec.SET
+  def _setUtf16Codec(self, value: QTextCodec) -> None:
+    """
+    Writes Qt's data member 'QTextCodec * QIconvCodec::utf16Codec'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QTextCodec, NoneType)):
+      raise TypeException('utf16Codec', value, QTextCodec, NoneType)
+    #  writes the data member QTextCodec * QIconvCodec::utf16Codec
+    self.uglySide.call(
+        'ritual_set_11QIconvCodec10utf16Codec', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

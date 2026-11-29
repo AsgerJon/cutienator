@@ -7,6 +7,36 @@
   "sigils": {
     "ritual_ZN20QCoapResourcePrivateC1Ev": ["address"],
     "ritual_ZN20QCoapResourcePrivateC1ERKS_": ["address", "address"],
-    "ritual_ZN20QCoapResourcePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN20QCoapResourcePrivateD1Ev": ["nothing", "address"],
+    "ritual_get_20QCoapResourcePrivate11maximumSize": ["int", "address"],
+    "ritual_set_20QCoapResourcePrivate11maximumSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QCoapResourcePrivate13contentFormat": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QCoapResourcePrivate13contentFormat": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QCoapResourcePrivate12resourceType": ["text", "address"],
+    "ritual_set_20QCoapResourcePrivate12resourceType": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QCoapResourcePrivate9interface": ["text", "address"],
+    "ritual_set_20QCoapResourcePrivate9interface": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_20QCoapResourcePrivate4host": ["address", "address"],
+    "ritual_set_20QCoapResourcePrivate4host": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QCoapResourcePrivate4path": ["text", "address"],
+    "ritual_set_20QCoapResourcePrivate4path": ["nothing", "address", "text"],
+    "ritual_get_20QCoapResourcePrivate5title": ["text", "address"],
+    "ritual_set_20QCoapResourcePrivate5title": ["nothing", "address", "text"],
+    "ritual_get_20QCoapResourcePrivate10observable": ["bool", "address"],
+    "ritual_set_20QCoapResourcePrivate10observable": [
+      "nothing", "address", "bool"
+    ]
   }
 }

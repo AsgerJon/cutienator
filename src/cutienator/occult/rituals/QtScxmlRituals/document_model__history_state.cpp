@@ -320,3 +320,39 @@ void ritual_own_ZN13DocumentModel12HistoryState6acceptEPNS_11NodeVisitorE(
     DocumentModel::NodeVisitor *visitor) {
   self->DocumentModel::HistoryState::accept(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Type DocumentModel::HistoryState::type
+extern "C" Q_DECL_EXPORT
+DocumentModel::HistoryState::Type ritual_get_13DocumentModel12HistoryState4type(
+    DocumentModel::HistoryState *self) {
+  return self->type;
+}
+
+//  writes the data member Type DocumentModel::HistoryState::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel12HistoryState4type(
+    DocumentModel::HistoryState *self,
+    DocumentModel::HistoryState::Type value) {
+  self->type = value;
+}
+
+//  reads the data member QList<StateOrTransition *>
+//      DocumentModel::HistoryState::children
+extern "C" Q_DECL_EXPORT
+QList<DocumentModel::StateOrTransition *> *ritual_get_13DocumentModel12HistoryState8children(
+    DocumentModel::HistoryState *self) {
+  return &self->children;
+}
+
+//  writes the data member QList<StateOrTransition *>
+//      DocumentModel::HistoryState::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_13DocumentModel12HistoryState8children(
+    DocumentModel::HistoryState *self,
+    const QList<DocumentModel::StateOrTransition *> *value) {
+  self->children = *value;
+}

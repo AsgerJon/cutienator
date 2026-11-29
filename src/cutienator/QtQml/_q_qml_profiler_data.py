@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from ..QtCore import QList
@@ -37,8 +40,10 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
   What exists
   -----------
 
-  No function of Qt's QQmlProfilerData yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QQmlProfilerData yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQmlProfilerData that Python
+  can read are attributes, 4 in all: 'time', 'locationId', 'messageType',
+  'detailType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +93,15 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlProfilerData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  time = Field()
+  locationId = Field()
+  messageType = Field()
+  detailType = Field()
 
   #  Virtual Variables
 
@@ -95,9 +109,92 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @time.GET
+  def _getTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QQmlProfilerData::time'.
+    """
+    #  reads the data member qint64 QQmlProfilerData::time
+    return self.uglySide.call('ritual_get_16QQmlProfilerData4time')
+
+  @locationId.GET
+  def _getLocationId(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QQmlProfilerData::locationId'.
+    """
+    #  reads the data member quintptr QQmlProfilerData::locationId
+    return self.uglySide.call('ritual_get_16QQmlProfilerData10locationId')
+
+  @messageType.GET
+  def _getMessageType(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlProfilerData::messageType'.
+    """
+    #  reads the data member int QQmlProfilerData::messageType
+    return self.uglySide.call('ritual_get_16QQmlProfilerData11messageType')
+
+  @detailType.GET
+  def _getDetailType(self) -> QQmlProfilerDefinitions.RangeType:
+    """
+    Reads Qt's data member 'QQmlProfilerDefinitions::RangeType
+    QQmlProfilerData::detailType'.
+    """
+    #  reads the data member RangeType QQmlProfilerData::detailType
+    return QQmlProfilerDefinitions.RangeType(self.uglySide.call(
+        'ritual_get_16QQmlProfilerData10detailType',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @time.SET
+  def _setTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QQmlProfilerData::time'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('time', value, int)
+    #  writes the data member qint64 QQmlProfilerData::time
+    self.uglySide.call('ritual_set_16QQmlProfilerData4time', value)
+
+  @locationId.SET
+  def _setLocationId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QQmlProfilerData::locationId'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('locationId', value, int)
+    #  writes the data member quintptr QQmlProfilerData::locationId
+    self.uglySide.call('ritual_set_16QQmlProfilerData10locationId', value)
+
+  @messageType.SET
+  def _setMessageType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlProfilerData::messageType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('messageType', value, int)
+    #  writes the data member int QQmlProfilerData::messageType
+    self.uglySide.call('ritual_set_16QQmlProfilerData11messageType', value)
+
+  @detailType.SET
+  def _setDetailType(self, value: QQmlProfilerDefinitions.RangeType) -> None:
+    """
+    Writes Qt's data member 'QQmlProfilerDefinitions::RangeType
+    QQmlProfilerData::detailType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlProfilerDefinitions.RangeType):
+      raise TypeException(
+          'detailType', value, QQmlProfilerDefinitions.RangeType)
+    #  writes the data member RangeType QQmlProfilerData::detailType
+    self.uglySide.call(
+        'ritual_set_16QQmlProfilerData10detailType', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +203,18 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQmlProfilerData:
+    """
+    Gives a new QQmlProfilerData made by Qt's copy constructor: a C++
+    QQmlProfilerData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlProfilerData(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlProfilerData:
+    """As '__copy__': C++ copies a QQmlProfilerData whole."""
+    return QQmlProfilerData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +263,27 @@ class QQmlProfilerData(QQmlProfilerDefinitions):
         'ritual_ZN16QQmlProfilerDataC1ExiN23QQmlProfilerDefinitions9RangeTy'
         'peEy',
         time, messageType, detailType.value, locationId,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlProfilerData) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlProfilerData::QQmlProfilerData(const
+    QQmlProfilerData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlprofilerdata.html#QQmlProfilerData
+
+    Parameters
+    ----------
+
+    other : QQmlProfilerData
+      Passed on as a value: Qt reads the C++ QQmlProfilerData, which stays
+      Python's own.
+    """
+    #  QQmlProfilerData::QQmlProfilerData(const QQmlProfilerData &other)
+    self._noteCreation(QQmlProfilerData, lambda: Rituals.call(
+        'ritual_ZN16QQmlProfilerDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

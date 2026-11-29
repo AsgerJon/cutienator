@@ -36,6 +36,23 @@
     "ritual_own_ZN20QQuickGridLayoutItem11setGeometryERK6QRectF": [
       "nothing", "address", "address"
     ],
-    "ritual_own_ZNK20QQuickGridLayoutItem8toStringEv": ["text", "address"]
+    "ritual_own_ZNK20QQuickGridLayoutItem8toStringEv": ["text", "address"],
+    "ritual_ZN20QQuickGridLayoutItemC1ERKS_": ["address", "address"],
+    "ritual_get_20QQuickGridLayoutItem6m_item": ["address", "address"],
+    "ritual_set_20QQuickGridLayoutItem6m_item": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQuickGridLayoutItem18sizeHintCacheDirty": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QQuickGridLayoutItem18sizeHintCacheDirty": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_20QQuickGridLayoutItem26useFallbackToWidthOrHeight": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_20QQuickGridLayoutItem26useFallbackToWidthOrHeight": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

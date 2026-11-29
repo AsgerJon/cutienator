@@ -348,3 +348,28 @@ bool ritual_take_QGnomePortalInterface(
 
 #endif  // QT_CONFIG(dbus)
 #endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+#if QT_CONFIG(dbus)
+
+//  reads the data member uint QGnomePortalInterface::m_version
+extern "C" Q_DECL_EXPORT
+uint ritual_get_21QGnomePortalInterface9m_version(
+    QGnomePortalInterface *self) {
+  return self->m_version;
+}
+
+//  writes the data member uint QGnomePortalInterface::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGnomePortalInterface9m_version(
+    QGnomePortalInterface *self,
+    uint value) {
+  self->m_version = value;
+}
+
+#endif  // QT_CONFIG(dbus)
+#endif  // 1 && defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !defined(Q_OS_MACOS)) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

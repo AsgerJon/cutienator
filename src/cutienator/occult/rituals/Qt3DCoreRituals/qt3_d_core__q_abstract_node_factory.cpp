@@ -68,3 +68,45 @@ Qt3DCore::QEntity * ritual_ZN8Qt3DCore20QAbstractNodeFactory10createNodeINS_7QEn
     const char *type) {
   return Qt3DCore::QAbstractNodeFactory::createNode<Qt3DCore::QEntity>(type);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QList<Qt3DCore::QAbstractNodeFactory *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::QAbstractNodeFactory *> *ritual_list_make_Qt3DCore__QAbstractNodeFactory_ptr() {
+  return new QList<Qt3DCore::QAbstractNodeFactory *>();
+}
+
+//  void QList<Qt3DCore::QAbstractNodeFactory *>::append(const
+//      Qt3DCore::QAbstractNodeFactory * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DCore__QAbstractNodeFactory_ptr(
+    QList<Qt3DCore::QAbstractNodeFactory *> *self,
+    Qt3DCore::QAbstractNodeFactory *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<Qt3DCore::QAbstractNodeFactory *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DCore__QAbstractNodeFactory_ptr(
+    const QList<Qt3DCore::QAbstractNodeFactory *> *self) {
+  return self->size();
+}
+
+//  const Qt3DCore::QAbstractNodeFactory *
+//      &QList<Qt3DCore::QAbstractNodeFactory *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAbstractNodeFactory *ritual_list_at_Qt3DCore__QAbstractNodeFactory_ptr(
+    const QList<Qt3DCore::QAbstractNodeFactory *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<Qt3DCore::QAbstractNodeFactory *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DCore__QAbstractNodeFactory_ptr(
+    QList<Qt3DCore::QAbstractNodeFactory *> *self) {
+  delete self;
+}

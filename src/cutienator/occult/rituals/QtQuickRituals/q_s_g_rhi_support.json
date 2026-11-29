@@ -71,6 +71,13 @@
     "ritual_ZN13QSGRhiSupport21finalizePipelineCacheEP4QRhiRK27QQuickGraphicsConfiguration": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN13QSGRhiSupportD1Ev": ["nothing", "address"]
+    "ritual_ZN13QSGRhiSupportD1Ev": ["nothing", "address"],
+    "ritual_ZN13QSGRhiSupportC1ERKS_": ["address", "address"],
+    "ritual_get_13QSGRhiSupport17m_settingsApplied": ["bool", "address"],
+    "ritual_set_13QSGRhiSupport17m_settingsApplied": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QSGRhiSupport12m_rhiBackend": ["int", "address"],
+    "ritual_set_13QSGRhiSupport12m_rhiBackend": ["nothing", "address", "int"]
   }
 }

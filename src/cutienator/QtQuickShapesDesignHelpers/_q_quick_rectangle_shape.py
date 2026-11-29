@@ -19,11 +19,12 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuickShapes import QQuickShapePath
 from ..QtQuick import QQuickItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
   from . import QQuickRectangleShapePrivate
@@ -50,7 +51,7 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickRectangleShape that has a ritual and that
-  Python can call so far, 102 names in all: 'metaObject', 'tr', 'drawTop',
+  Python can call so far, 104 names in all: 'metaObject', 'tr', 'drawTop',
   'setDrawTop', 'resetDrawTop', 'drawRight', 'setDrawRight',
   'resetDrawRight', 'drawBottom', 'setDrawBottom', 'resetDrawBottom',
   'drawLeft', 'setDrawLeft', 'resetDrawLeft', 'radius', 'setRadius',
@@ -66,11 +67,12 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   'setStrokeWidth', 'fillColor', 'setFillColor', 'fillRule', 'setFillRule',
   'joinStyle', 'setJoinStyle', 'miterLimit', 'setMiterLimit', 'capStyle',
   'setCapStyle', 'strokeStyle', 'setStrokeStyle', 'dashOffset',
-  'setDashOffset', 'fillGradient', 'setFillGradient', 'resetFillGradient',
-  'borderMode', 'setBorderMode', 'resetBorderMode', 'fillItem',
-  'setFillItem', 'drawTopChanged', 'drawRightChanged', 'drawBottomChanged',
-  'drawLeftChanged', 'fillGradientChanged', 'radiusChanged',
-  'topLeftRadiusChanged', 'topRightRadiusChanged', 'bottomLeftRadiusChanged',
+  'setDashOffset', 'dashPattern', 'setDashPattern', 'fillGradient',
+  'setFillGradient', 'resetFillGradient', 'borderMode', 'setBorderMode',
+  'resetBorderMode', 'fillItem', 'setFillItem', 'drawTopChanged',
+  'drawRightChanged', 'drawBottomChanged', 'drawLeftChanged',
+  'fillGradientChanged', 'radiusChanged', 'topLeftRadiusChanged',
+  'topRightRadiusChanged', 'bottomLeftRadiusChanged',
   'bottomRightRadiusChanged', 'bevelChanged', 'topLeftBevelChanged',
   'topRightBevelChanged', 'bottomLeftBevelChanged',
   'bottomRightBevelChanged', 'shapePathChanged', 'strokeColorChanged',
@@ -90,10 +92,6 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QQuickRectangleShape::~QQuickRectangleShape()': the destructor:
     Python never removes a C++ QQuickRectangleShape.
-  - Qt's 'QList<qreal> QQuickRectangleShape::dashPattern() const': gives a
-    type Python has no way to take yet.
-  - Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal>
-    &array)': names 'QList<qreal>', which has no cute class yet.
   - Qt's 'const QQuickRectangleShapePrivate *QQuickRectangleShape::d_func()
     const': takes in Python what 'QQuickRectangleShapePrivate
     *QQuickRectangleShape::d_func()' takes.
@@ -117,9 +115,6 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
   - Qt tells when it has removed the C++ QQuickRectangleShape. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickRectangleShape that has no cute function yet,
-    'dashPattern', 'setDashPattern', holds a function that raises
-    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QQuickRectangleShape, each a class in here as
@@ -546,6 +541,25 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK20QQuickRectangleShape10dashOffsetEv',
     )
+
+  def dashPattern(self) -> QList[float]:
+    """
+    Calls Qt's 'QList<qreal> QQuickRectangleShape::dashPattern() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrectangleshape.html#dashPattern
+
+    Returns
+    -------
+
+    QList[float]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<qreal> QQuickRectangleShape::dashPattern() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QQuickRectangleShape11dashPatternEv',
+    )
+    return QList[float]._cuteOwning(address)
 
   def fillGradient(self) -> Optional[QQuickShapeGradient]:
     """
@@ -1078,6 +1092,29 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
     #  void QQuickRectangleShape::setDashOffset(qreal offset)
     self.uglySide.call(
         'ritual_ZN20QQuickRectangleShape13setDashOffsetEd', offset,
+    )
+
+  @overload(QList[float])
+  def setDashPattern(self, array: QList[float]) -> None:
+    """
+    Calls Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal>
+    &array)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickrectangleshape.html#setDashPattern
+
+    Parameters
+    ----------
+
+    array : QList[float]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  void QQuickRectangleShape::setDashPattern(const QList<qreal> &array)
+    self.uglySide.call(
+        'ritual_ZN20QQuickRectangleShape14setDashPatternERK5QListIdE',
+        self._valueOf(array),
     )
 
   @overload(QQuickShapeGradient)
@@ -1779,25 +1816,3 @@ class QQuickRectangleShape(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZN20QQuickRectangleShape6d_funcEv')
     from . import QQuickRectangleShapePrivate
     return QQuickRectangleShapePrivate._cuteAt(address)
-
-  @staticmethod
-  def dashPattern(*__, **_) -> Never:
-    """
-    Qt's 'QList<qreal> QQuickRectangleShape::dashPattern() const': gives a
-    type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQuickRectangleShape.dashPattern' has no cute function yet. Qt's "
-        "'QList<qreal> QQuickRectangleShape::dashPattern() const': gives a "
-        "type Python has no way to take yet.")
-
-  @staticmethod
-  def setDashPattern(*__, **_) -> Never:
-    """
-    Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal>
-    &array)': names 'QList<qreal>', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QQuickRectangleShape.setDashPattern' has no cute function yet. "
-        "Qt's 'void QQuickRectangleShape::setDashPattern(const QList<qreal> "
-        "&array)': names 'QList<qreal>', which has no cute class yet.")

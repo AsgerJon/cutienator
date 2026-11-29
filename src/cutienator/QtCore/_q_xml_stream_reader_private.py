@@ -14,13 +14,16 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from . import QXmlStreamGrammar, QXmlStreamPrivateTagStack, QXmlStreamReader
-from . import QtPrivate
+from . import QList, QXmlStreamGrammar, QXmlStreamPrivateTagStack
+from . import QXmlStreamReader, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -61,7 +64,25 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   'putStringLiteral', 'putReplacement', 'putReplacementInAttributeValue',
   'injectToken', 'resolveUndeclaredEntity', 'raiseError',
   'raiseWellFormedError', 'raiseNamePrefixTooLongError'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QXmlStreamReaderPrivate that Python can read are attributes, 61 in all:
+  'q_ptr', 'dataInfo', 'rawReadBuffer', 'nbytesread', 'readBuffer',
+  'readBufferPos', 'entityExpansionLimit', 'entityLength', 'device',
+  'deleteDevice', 'atEnd', 'currentContext', 'foundDTD', 'type', 'error',
+  'errorString', 'unresolvedEntity', 'lineNumber', 'lastLineStart',
+  'characterOffset', 'attributes', 'scanDtd', 'lastAttributeValue',
+  'lastAttributeIsCData', 'publicNotationDeclarations',
+  'publicNamespaceDeclarations', 'publicEntityDeclarations', 'text',
+  'prefix', 'namespaceUri', 'qualifiedName', 'name',
+  'processingInstructionTarget', 'processingInstructionData', 'dtdName',
+  'dtdPublicId', 'dtdSystemId', 'documentVersion', 'documentEncoding',
+  'isEmptyElement', 'isWhitespace', 'isCDATA', 'standalone',
+  'hasCheckedStartDocument', 'normalizeLiterals', 'hasSeenTag',
+  'inParseEntity', 'referenceToUnparsedEntityDetected',
+  'referenceToParameterEntityDetected', 'hasExternalDtdSubset',
+  'lockEncoding', 'namespaceProcessing', 'hasStandalone', 'resumeReduction',
+  'tos', 'stack_size', 'sym_stack', 'textBuffer', 'token', 'token_char',
+  'entityResolver'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,9 +163,8 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     What exists
     -----------
 
-    No function of Qt's QXmlStreamReaderPrivate::Attribute yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QXmlStreamReaderPrivate::Attribute yet. It can be
+    made from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -152,6 +172,14 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     - Qt's 'QXmlStreamReaderPrivate::Attribute::~Attribute()': the
       destructor: Python removes its C++ QXmlStreamReaderPrivate::Attribute
       by it, and has no other use for it.
+    - Qt's 'reads the data member Value
+      QXmlStreamReaderPrivate::Attribute::key': names
+      'QXmlStreamReaderPrivate::Value', which stands beside this class inside
+      'QXmlStreamReaderPrivate' and cannot be named from here.
+    - Qt's 'reads the data member Value
+      QXmlStreamReaderPrivate::Attribute::value': names
+      'QXmlStreamReaderPrivate::Value', which stands beside this class inside
+      'QXmlStreamReaderPrivate' and cannot be named from here.
 
     What to expect
     --------------
@@ -209,9 +237,63 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Attribute:
+      """
+      Gives a new QXmlStreamReaderPrivate::Attribute made by Qt's copy
+      constructor: a C++ QXmlStreamReaderPrivate::Attribute of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.Attribute(self)
+
+    def __deepcopy__(self, memo: dict) -> Attribute:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::Attribute whole."""
+      return QXmlStreamReaderPrivate.Attribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::Attribute::Attribute()', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-attribute.html#Attribute
+      """
+      #  QXmlStreamReaderPrivate::Attribute::Attribute()
+      self._noteCreation(
+          QXmlStreamReaderPrivate.Attribute, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate9AttributeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlStreamReaderPrivate.Attribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::Attribute::Attribute(const
+      QXmlStreamReaderPrivate::Attribute &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-attribute.html#Attribute
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.Attribute
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::Attribute, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::Attribute::Attribute(const
+      #      QXmlStreamReaderPrivate::Attribute &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.Attribute, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate9AttributeC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -248,7 +330,9 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     -----------
 
     No function of Qt's QXmlStreamReaderPrivate::BufferAndEncoding yet. It
-    can be made from Python, in 1 way; see '__init__'.
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QXmlStreamReaderPrivate::BufferAndEncoding that Python can read are
+    attributes, 1 in all: 'buffer'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -302,6 +386,13 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::BufferAndEncoding,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    buffer = Field()
 
     #  Virtual Variables
 
@@ -309,9 +400,43 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @buffer.GET
+    def _getBuffer(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QXmlStreamReaderPrivate::BufferAndEncoding::buffer' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::BufferAndEncoding. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QXmlStreamReaderPrivate::BufferAndEncoding::buffer
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17BufferAndEncoding6buffer',
+      )
+      from . import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @buffer.SET
+    def _setBuffer(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QXmlStreamReaderPrivate::BufferAndEncoding::buffer'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      from . import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('buffer', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QXmlStreamReaderPrivate::BufferAndEncoding::buffer
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17BufferAndEncoding6buffer',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,6 +445,18 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> BufferAndEncoding:
+      """
+      Gives a new QXmlStreamReaderPrivate::BufferAndEncoding made by Qt's
+      copy constructor: a C++ QXmlStreamReaderPrivate::BufferAndEncoding of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.BufferAndEncoding(self)
+
+    def __deepcopy__(self, memo: dict) -> BufferAndEncoding:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::BufferAndEncoding whole."""
+      return QXmlStreamReaderPrivate.BufferAndEncoding(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -339,6 +476,36 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       self._noteCreation(
           QXmlStreamReaderPrivate.BufferAndEncoding, lambda: Rituals.call(
               'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QXmlStreamReaderPrivate.BufferAndEncoding,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::BufferAndEncoding::BufferAndEncoding(const
+      QXmlStreamReaderPrivate::BufferAndEncoding &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-bufferandencoding.html
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.BufferAndEncoding
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::BufferAndEncoding, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::BufferAndEncoding::BufferAndEncoding(const
+      #      QXmlStreamReaderPrivate::BufferAndEncoding &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.BufferAndEncoding, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate17BufferAndEncodingC1ERKS0'
+              '_',
+              self._valueOf(other),
           ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,6 +528,19 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Qt's 'QList<QXmlStreamReaderPrivate::BufferAndEncoding>': the list of
+  #  QXmlStreamReaderPrivate::BufferAndEncoding, which
+  #  'QList[BufferAndEncoding]' gives. It is made here, so that there is one
+  #  as soon as there can be a QXmlStreamReaderPrivate::BufferAndEncoding.
+  QList.createKind(
+      BufferAndEncoding, 'value',
+      make='ritual_list_make_QXmlStreamReaderPrivate__BufferAndEncoding',
+      add='ritual_list_add_QXmlStreamReaderPrivate__BufferAndEncoding',
+      size='ritual_list_size_QXmlStreamReaderPrivate__BufferAndEncoding',
+      at='ritual_list_at_QXmlStreamReaderPrivate__BufferAndEncoding',
+      drop='ritual_list_drop_QXmlStreamReaderPrivate__BufferAndEncoding',
+  )
+
   class DtdAttribute(CuteMixin, metaclass=MetaCute):
     """
     The cute side of Qt's QXmlStreamReaderPrivate::DtdAttribute: a plain
@@ -375,9 +555,12 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     What exists
     -----------
 
-    No function of Qt's QXmlStreamReaderPrivate::DtdAttribute yet. None can
-    be made from Python: one comes out of a function of another class that
-    gives one back.
+    No function of Qt's QXmlStreamReaderPrivate::DtdAttribute yet. It can be
+    made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QXmlStreamReaderPrivate::DtdAttribute that Python can read are
+    attributes, 7 in all: 'tagName', 'attributeQualifiedName',
+    'attributePrefix', 'attributeName', 'defaultValue', 'isCDATA',
+    'isNamespaceAttribute'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -426,6 +609,19 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::DtdAttribute, each
+    #  read and written by rituals of its own. A member that is a value of a
+    #  class is read in place: what reading it gives stands for the member
+    #  itself, so a change made through it changes this object, as in C++.
+    #  One that cannot be changed has no function writing it, and writing it
+    #  is refused.
+    tagName = Field()
+    attributeQualifiedName = Field()
+    attributePrefix = Field()
+    attributeName = Field()
+    defaultValue = Field()
+    isCDATA = Field()
+    isNamespaceAttribute = Field()
 
     #  Virtual Variables
 
@@ -433,9 +629,237 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @tagName.GET
+    def _getTagName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::tagName' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QXmlStreamReaderPrivate::DtdAttribute. It keeps this object alive while
+      it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::tagName
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute7tagName',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @attributeQualifiedName.GET
+    def _getAttributeQualifiedName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::attributeQualifiedName' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QXmlStreamReaderPrivate::DtdAttribute. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::attributeQualifiedName
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute22attributeQua'
+          'lifiedName',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @attributePrefix.GET
+    def _getAttributePrefix(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::attributePrefix' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::DtdAttribute. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::attributePrefix
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute15attributePre'
+          'fix',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @attributeName.GET
+    def _getAttributeName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::attributeName' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::DtdAttribute. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::attributeName
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute13attributeNam'
+          'e',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @defaultValue.GET
+    def _getDefaultValue(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::defaultValue' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::DtdAttribute. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::defaultValue
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute12defaultValue',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @isCDATA.GET
+    def _getIsCDATA(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QXmlStreamReaderPrivate::DtdAttribute::isCDATA'.
+      """
+      #  reads the data member bool
+      #      QXmlStreamReaderPrivate::DtdAttribute::isCDATA
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute7isCDATA',
+      )
+
+    @isNamespaceAttribute.GET
+    def _getIsNamespaceAttribute(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QXmlStreamReaderPrivate::DtdAttribute::isNamespaceAttribute'.
+      """
+      #  reads the data member bool
+      #      QXmlStreamReaderPrivate::DtdAttribute::isNamespaceAttribute
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate12DtdAttribute20isNamespaceA'
+          'ttribute',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @tagName.SET
+    def _setTagName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::tagName'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('tagName', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::tagName
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute7tagName',
+          self._valueOf(value),
+      )
+
+    @attributeQualifiedName.SET
+    def _setAttributeQualifiedName(
+        self,
+        value: QtPrivate.XmlStringRef,
+    ) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::attributeQualifiedName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException(
+            'attributeQualifiedName', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::attributeQualifiedName
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute22attributeQua'
+          'lifiedName',
+          self._valueOf(value),
+      )
+
+    @attributePrefix.SET
+    def _setAttributePrefix(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::attributePrefix'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('attributePrefix', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::attributePrefix
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute15attributePre'
+          'fix',
+          self._valueOf(value),
+      )
+
+    @attributeName.SET
+    def _setAttributeName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::attributeName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('attributeName', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::attributeName
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute13attributeNam'
+          'e',
+          self._valueOf(value),
+      )
+
+    @defaultValue.SET
+    def _setDefaultValue(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::DtdAttribute::defaultValue'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('defaultValue', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::DtdAttribute::defaultValue
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute12defaultValue',
+          self._valueOf(value),
+      )
+
+    @isCDATA.SET
+    def _setIsCDATA(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QXmlStreamReaderPrivate::DtdAttribute::isCDATA'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isCDATA', value, bool)
+      #  writes the data member bool
+      #      QXmlStreamReaderPrivate::DtdAttribute::isCDATA
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute7isCDATA',
+          value,
+      )
+
+    @isNamespaceAttribute.SET
+    def _setIsNamespaceAttribute(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QXmlStreamReaderPrivate::DtdAttribute::isNamespaceAttribute'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('isNamespaceAttribute', value, bool)
+      #  writes the data member bool
+      #      QXmlStreamReaderPrivate::DtdAttribute::isNamespaceAttribute
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate12DtdAttribute20isNamespaceA'
+          'ttribute',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -445,9 +869,63 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> DtdAttribute:
+      """
+      Gives a new QXmlStreamReaderPrivate::DtdAttribute made by Qt's copy
+      constructor: a C++ QXmlStreamReaderPrivate::DtdAttribute of its own,
+      which Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.DtdAttribute(self)
+
+    def __deepcopy__(self, memo: dict) -> DtdAttribute:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::DtdAttribute whole."""
+      return QXmlStreamReaderPrivate.DtdAttribute(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::DtdAttribute::DtdAttribute()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-dtdattribute.html
+      """
+      #  QXmlStreamReaderPrivate::DtdAttribute::DtdAttribute()
+      self._noteCreation(
+          QXmlStreamReaderPrivate.DtdAttribute, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlStreamReaderPrivate.DtdAttribute) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::DtdAttribute::DtdAttribute(const
+      QXmlStreamReaderPrivate::DtdAttribute &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-dtdattribute.html
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.DtdAttribute
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::DtdAttribute, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::DtdAttribute::DtdAttribute(const
+      #      QXmlStreamReaderPrivate::DtdAttribute &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.DtdAttribute, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate12DtdAttributeC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -484,7 +962,10 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
 
     Every function of Qt's QXmlStreamReaderPrivate::Entity that has a ritual
     and that Python can call so far, 1 name in all: 'createLiteral'. It can
-    be made from Python, in 2 ways; see '__init__'.
+    be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+    QXmlStreamReaderPrivate::Entity that Python can read are attributes, 7 in
+    all: 'name', 'value', 'external', 'unparsed', 'literal', 'hasBeenParsed',
+    'isCurrentlyReferenced'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -578,6 +1059,19 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::Entity, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    name = Field()
+    value = Field()
+    external = Field()
+    unparsed = Field()
+    literal = Field()
+    hasBeenParsed = Field()
+    isCurrentlyReferenced = Field()
 
     #  Virtual Variables
 
@@ -585,9 +1079,193 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString QXmlStreamReaderPrivate::Entity::name'.
+      """
+      #  reads the data member QString QXmlStreamReaderPrivate::Entity::name
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity4name',
+      )
+
+    @value.GET
+    def _getValue(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QXmlStreamReaderPrivate::Entity::value'.
+      """
+      #  reads the data member QString QXmlStreamReaderPrivate::Entity::value
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity5value',
+      )
+
+    @external.GET
+    def _getExternal(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::external'.
+      """
+      #  reads the data member uint QXmlStreamReaderPrivate::Entity::external
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity8external',
+      )
+
+    @unparsed.GET
+    def _getUnparsed(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::unparsed'.
+      """
+      #  reads the data member uint QXmlStreamReaderPrivate::Entity::unparsed
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity8unparsed',
+      )
+
+    @literal.GET
+    def _getLiteral(self) -> int:
+      """
+      Reads Qt's data member 'uint QXmlStreamReaderPrivate::Entity::literal'.
+      """
+      #  reads the data member uint QXmlStreamReaderPrivate::Entity::literal
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity7literal',
+      )
+
+    @hasBeenParsed.GET
+    def _getHasBeenParsed(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::hasBeenParsed'.
+      """
+      #  reads the data member uint
+      #      QXmlStreamReaderPrivate::Entity::hasBeenParsed
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity13hasBeenParsed',
+      )
+
+    @isCurrentlyReferenced.GET
+    def _getIsCurrentlyReferenced(self) -> int:
+      """
+      Reads Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::isCurrentlyReferenced'.
+      """
+      #  reads the data member uint
+      #      QXmlStreamReaderPrivate::Entity::isCurrentlyReferenced
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate6Entity21isCurrentlyReferenc'
+          'ed',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlStreamReaderPrivate::Entity::name'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString QXmlStreamReaderPrivate::Entity::name
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity4name', value,
+      )
+
+    @value.SET
+    def _setValue(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QXmlStreamReaderPrivate::Entity::value'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('value', value, str)
+      #  writes the data member QString
+      #      QXmlStreamReaderPrivate::Entity::value
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity5value', value,
+      )
+
+    @external.SET
+    def _setExternal(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::external'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('external', value, int)
+      #  writes the data member uint
+      #      QXmlStreamReaderPrivate::Entity::external
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity8external', value,
+      )
+
+    @unparsed.SET
+    def _setUnparsed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::unparsed'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('unparsed', value, int)
+      #  writes the data member uint
+      #      QXmlStreamReaderPrivate::Entity::unparsed
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity8unparsed', value,
+      )
+
+    @literal.SET
+    def _setLiteral(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::literal'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('literal', value, int)
+      #  writes the data member uint QXmlStreamReaderPrivate::Entity::literal
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity7literal', value,
+      )
+
+    @hasBeenParsed.SET
+    def _setHasBeenParsed(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::hasBeenParsed'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('hasBeenParsed', value, int)
+      #  writes the data member uint
+      #      QXmlStreamReaderPrivate::Entity::hasBeenParsed
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity13hasBeenParsed',
+          value,
+      )
+
+    @isCurrentlyReferenced.SET
+    def _setIsCurrentlyReferenced(self, value: int) -> None:
+      """
+      Writes Qt's data member 'uint
+      QXmlStreamReaderPrivate::Entity::isCurrentlyReferenced'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('isCurrentlyReferenced', value, int)
+      #  writes the data member uint
+      #      QXmlStreamReaderPrivate::Entity::isCurrentlyReferenced
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate6Entity21isCurrentlyReferenc'
+          'ed',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -596,6 +1274,18 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Entity:
+      """
+      Gives a new QXmlStreamReaderPrivate::Entity made by Qt's copy
+      constructor: a C++ QXmlStreamReaderPrivate::Entity of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.Entity(self)
+
+    def __deepcopy__(self, memo: dict) -> Entity:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::Entity whole."""
+      return QXmlStreamReaderPrivate.Entity(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -644,6 +1334,32 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
               name, value,
           ))
 
+    @overload(THIS)
+    def __init__(self, other: QXmlStreamReaderPrivate.Entity) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::Entity::Entity(const
+      QXmlStreamReaderPrivate::Entity &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-entity.html#Entity
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.Entity
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::Entity, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::Entity::Entity(const
+      #      QXmlStreamReaderPrivate::Entity &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.Entity, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate6EntityC1ERKS0_',
+              self._valueOf(other),
+          ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -679,9 +1395,11 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     -----------
 
     Every function of Qt's QXmlStreamReaderPrivate::EntityDeclaration that
-    has a ritual and that Python can call so far, 1 name in all: 'clear'.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    has a ritual and that Python can call so far, 1 name in all: 'clear'. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QXmlStreamReaderPrivate::EntityDeclaration that Python can read are
+    attributes, 7 in all: 'name', 'notationName', 'publicId', 'systemId',
+    'value', 'parameter', 'external'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -731,6 +1449,19 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::EntityDeclaration,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    notationName = Field()
+    publicId = Field()
+    systemId = Field()
+    value = Field()
+    parameter = Field()
+    external = Field()
 
     #  Virtual Variables
 
@@ -738,9 +1469,229 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::name' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::EntityDeclaration. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::name
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration4name',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @notationName.GET
+    def _getNotationName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::notationName' in place:
+      what it gives stands for the member itself, and a change made through
+      it changes this QXmlStreamReaderPrivate::EntityDeclaration. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::notationName
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration12notatio'
+          'nName',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @publicId.GET
+    def _getPublicId(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::publicId' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::EntityDeclaration. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::publicId
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration8publicId',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @systemId.GET
+    def _getSystemId(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::systemId' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::EntityDeclaration. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::systemId
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration8systemId',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @value.GET
+    def _getValue(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::value' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::EntityDeclaration. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::value
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration5value',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @parameter.GET
+    def _getParameter(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QXmlStreamReaderPrivate::EntityDeclaration::parameter'.
+      """
+      #  reads the data member bool
+      #      QXmlStreamReaderPrivate::EntityDeclaration::parameter
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration9paramete'
+          'r',
+      )
+
+    @external.GET
+    def _getExternal(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QXmlStreamReaderPrivate::EntityDeclaration::external'.
+      """
+      #  reads the data member bool
+      #      QXmlStreamReaderPrivate::EntityDeclaration::external
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate17EntityDeclaration8external',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('name', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::name
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration4name',
+          self._valueOf(value),
+      )
+
+    @notationName.SET
+    def _setNotationName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::notationName'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('notationName', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::notationName
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration12notatio'
+          'nName',
+          self._valueOf(value),
+      )
+
+    @publicId.SET
+    def _setPublicId(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::publicId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('publicId', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::publicId
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration8publicId',
+          self._valueOf(value),
+      )
+
+    @systemId.SET
+    def _setSystemId(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::systemId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('systemId', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::systemId
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration8systemId',
+          self._valueOf(value),
+      )
+
+    @value.SET
+    def _setValue(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::EntityDeclaration::value'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('value', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::EntityDeclaration::value
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration5value',
+          self._valueOf(value),
+      )
+
+    @parameter.SET
+    def _setParameter(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QXmlStreamReaderPrivate::EntityDeclaration::parameter'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('parameter', value, bool)
+      #  writes the data member bool
+      #      QXmlStreamReaderPrivate::EntityDeclaration::parameter
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration9paramete'
+          'r',
+          value,
+      )
+
+    @external.SET
+    def _setExternal(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QXmlStreamReaderPrivate::EntityDeclaration::external'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('external', value, bool)
+      #  writes the data member bool
+      #      QXmlStreamReaderPrivate::EntityDeclaration::external
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate17EntityDeclaration8external',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -750,9 +1701,67 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> EntityDeclaration:
+      """
+      Gives a new QXmlStreamReaderPrivate::EntityDeclaration made by Qt's
+      copy constructor: a C++ QXmlStreamReaderPrivate::EntityDeclaration of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.EntityDeclaration(self)
+
+    def __deepcopy__(self, memo: dict) -> EntityDeclaration:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::EntityDeclaration whole."""
+      return QXmlStreamReaderPrivate.EntityDeclaration(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::EntityDeclaration::EntityDeclaration()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-entitydeclaration.html
+      """
+      #  QXmlStreamReaderPrivate::EntityDeclaration::EntityDeclaration()
+      self._noteCreation(
+          QXmlStreamReaderPrivate.EntityDeclaration, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate17EntityDeclarationC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QXmlStreamReaderPrivate.EntityDeclaration,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::EntityDeclaration::EntityDeclaration(const
+      QXmlStreamReaderPrivate::EntityDeclaration &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-entitydeclaration.html
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.EntityDeclaration
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::EntityDeclaration, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::EntityDeclaration::EntityDeclaration(const
+      #      QXmlStreamReaderPrivate::EntityDeclaration &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.EntityDeclaration, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate17EntityDeclarationC1ERKS0'
+              '_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -800,9 +1809,11 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     What exists
     -----------
 
-    No function of Qt's QXmlStreamReaderPrivate::NotationDeclaration yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QXmlStreamReaderPrivate::NotationDeclaration yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QXmlStreamReaderPrivate::NotationDeclaration that Python can read
+    are attributes, 3 in all: 'name', 'publicId', 'systemId'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -852,6 +1863,15 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::NotationDeclaration,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
+    publicId = Field()
+    systemId = Field()
 
     #  Virtual Variables
 
@@ -859,9 +1879,109 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::NotationDeclaration::name' in place: what it
+      gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::NotationDeclaration. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::NotationDeclaration::name
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate19NotationDeclaration4name',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @publicId.GET
+    def _getPublicId(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::NotationDeclaration::publicId' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::NotationDeclaration. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::NotationDeclaration::publicId
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate19NotationDeclaration8public'
+          'Id',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+    @systemId.GET
+    def _getSystemId(self) -> QtPrivate.XmlStringRef:
+      """
+      Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::NotationDeclaration::systemId' in place: what
+      it gives stands for the member itself, and a change made through it
+      changes this QXmlStreamReaderPrivate::NotationDeclaration. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::NotationDeclaration::systemId
+      address = self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate19NotationDeclaration8system'
+          'Id',
+      )
+      return QtPrivate.XmlStringRef._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::NotationDeclaration::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('name', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::NotationDeclaration::name
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate19NotationDeclaration4name',
+          self._valueOf(value),
+      )
+
+    @publicId.SET
+    def _setPublicId(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::NotationDeclaration::publicId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('publicId', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::NotationDeclaration::publicId
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate19NotationDeclaration8public'
+          'Id',
+          self._valueOf(value),
+      )
+
+    @systemId.SET
+    def _setSystemId(self, value: QtPrivate.XmlStringRef) -> None:
+      """
+      Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+      QXmlStreamReaderPrivate::NotationDeclaration::systemId'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QtPrivate.XmlStringRef):
+        raise TypeException('systemId', value, QtPrivate.XmlStringRef)
+      #  writes the data member XmlStringRef
+      #      QXmlStreamReaderPrivate::NotationDeclaration::systemId
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate19NotationDeclaration8system'
+          'Id',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -871,9 +1991,69 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> NotationDeclaration:
+      """
+      Gives a new QXmlStreamReaderPrivate::NotationDeclaration made by Qt's
+      copy constructor: a C++ QXmlStreamReaderPrivate::NotationDeclaration of
+      its own, which Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.NotationDeclaration(self)
+
+    def __deepcopy__(self, memo: dict) -> NotationDeclaration:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::NotationDeclaration whole."""
+      return QXmlStreamReaderPrivate.NotationDeclaration(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::NotationDeclaration::NotationDeclaration()',
+      which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-notationdeclaration.html
+      """
+      #  QXmlStreamReaderPrivate::NotationDeclaration::NotationDeclaration()
+      self._noteCreation(
+          QXmlStreamReaderPrivate.NotationDeclaration, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QXmlStreamReaderPrivate.NotationDeclaration,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::NotationDeclaration::NotationDeclaration(
+      const QXmlStreamReaderPrivate::NotationDeclaration &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-notationdeclaration.html
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.NotationDeclaration
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::NotationDeclaration, which stays Python's
+        own.
+      """
+      #  QXmlStreamReaderPrivate::NotationDeclaration::
+      #      NotationDeclaration(const
+      #      QXmlStreamReaderPrivate::NotationDeclaration &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.NotationDeclaration, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate19NotationDeclarationC1ERK'
+              'S0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -909,9 +2089,10 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     What exists
     -----------
 
-    No function of Qt's QXmlStreamReaderPrivate::QEntityReference yet. None
-    can be made from Python: one comes out of a function of another class
-    that gives one back.
+    No function of Qt's QXmlStreamReaderPrivate::QEntityReference yet. It can
+    be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QXmlStreamReaderPrivate::QEntityReference that Python can read are
+    attributes, 1 in all: 'name'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -920,6 +2101,10 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
       the destructor: Python removes its C++
       QXmlStreamReaderPrivate::QEntityReference by it, and has no other use
       for it.
+    - Qt's 'reads the data member QHash<QStringView, Entity> *
+      QXmlStreamReaderPrivate::QEntityReference::hash': gives
+      'QHash<QStringView, QXmlStreamReaderPrivate::Entity>', which has no
+      cute class yet.
 
     What to expect
     --------------
@@ -960,6 +2145,13 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::QEntityReference,
+    #  each read and written by rituals of its own. A member that is a value
+    #  of a class is read in place: what reading it gives stands for the
+    #  member itself, so a change made through it changes this object, as in
+    #  C++. One that cannot be changed has no function writing it, and
+    #  writing it is refused.
+    name = Field()
 
     #  Virtual Variables
 
@@ -967,9 +2159,37 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QStringView
+      QXmlStreamReaderPrivate::QEntityReference::name'.
+      """
+      #  reads the data member QStringView
+      #      QXmlStreamReaderPrivate::QEntityReference::name
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate16QEntityReference4name',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QStringView
+      QXmlStreamReaderPrivate::QEntityReference::name'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QStringView
+      #      QXmlStreamReaderPrivate::QEntityReference::name
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate16QEntityReference4name',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -979,9 +2199,66 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> QEntityReference:
+      """
+      Gives a new QXmlStreamReaderPrivate::QEntityReference made by Qt's copy
+      constructor: a C++ QXmlStreamReaderPrivate::QEntityReference of its
+      own, which Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.QEntityReference(self)
+
+    def __deepcopy__(self, memo: dict) -> QEntityReference:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::QEntityReference whole."""
+      return QXmlStreamReaderPrivate.QEntityReference(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::QEntityReference::QEntityReference()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-qentityreference.html
+      """
+      #  QXmlStreamReaderPrivate::QEntityReference::QEntityReference()
+      self._noteCreation(
+          QXmlStreamReaderPrivate.QEntityReference, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate16QEntityReferenceC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QXmlStreamReaderPrivate.QEntityReference,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::QEntityReference::QEntityReference(const
+      QXmlStreamReaderPrivate::QEntityReference &other)', which is called at
+      the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-qentityreference.html
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.QEntityReference
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::QEntityReference, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::QEntityReference::QEntityReference(const
+      #      QXmlStreamReaderPrivate::QEntityReference &other)
+      self._noteCreation(
+          QXmlStreamReaderPrivate.QEntityReference, lambda: Rituals.call(
+              'ritual_ZN23QXmlStreamReaderPrivate16QEntityReferenceC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1016,9 +2293,10 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     What exists
     -----------
 
-    No function of Qt's QXmlStreamReaderPrivate::Value yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QXmlStreamReaderPrivate::Value yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QXmlStreamReaderPrivate::Value that Python can read are attributes, 4 in
+    all: 'pos', 'len', 'prefix', 'c'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -1064,6 +2342,16 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QXmlStreamReaderPrivate::Value, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    pos = Field()
+    len = Field()
+    prefix = Field()
+    c = Field()
 
     #  Virtual Variables
 
@@ -1071,9 +2359,104 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @pos.GET
+    def _getPos(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype QXmlStreamReaderPrivate::Value::pos'.
+      """
+      #  reads the data member qsizetype QXmlStreamReaderPrivate::Value::pos
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate5Value3pos',
+      )
+
+    @len.GET
+    def _getLen(self) -> int:
+      """
+      Reads Qt's data member 'qsizetype QXmlStreamReaderPrivate::Value::len'.
+      """
+      #  reads the data member qsizetype QXmlStreamReaderPrivate::Value::len
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate5Value3len',
+      )
+
+    @prefix.GET
+    def _getPrefix(self) -> int:
+      """
+      Reads Qt's data member 'qint16 QXmlStreamReaderPrivate::Value::prefix'.
+      """
+      #  reads the data member qint16 QXmlStreamReaderPrivate::Value::prefix
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate5Value6prefix',
+      )
+
+    @c.GET
+    def _getC(self) -> int:
+      """
+      Reads Qt's data member 'ushort QXmlStreamReaderPrivate::Value::c'.
+      """
+      #  reads the data member ushort QXmlStreamReaderPrivate::Value::c
+      return self.uglySide.call(
+          'ritual_get_23QXmlStreamReaderPrivate5Value1c',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @pos.SET
+    def _setPos(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QXmlStreamReaderPrivate::Value::pos'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('pos', value, int)
+      #  writes the data member qsizetype QXmlStreamReaderPrivate::Value::pos
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate5Value3pos', value,
+      )
+
+    @len.SET
+    def _setLen(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qsizetype
+      QXmlStreamReaderPrivate::Value::len'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('len', value, int)
+      #  writes the data member qsizetype QXmlStreamReaderPrivate::Value::len
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate5Value3len', value,
+      )
+
+    @prefix.SET
+    def _setPrefix(self, value: int) -> None:
+      """
+      Writes Qt's data member 'qint16
+      QXmlStreamReaderPrivate::Value::prefix'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('prefix', value, int)
+      #  writes the data member qint16 QXmlStreamReaderPrivate::Value::prefix
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate5Value6prefix', value,
+      )
+
+    @c.SET
+    def _setC(self, value: int) -> None:
+      """
+      Writes Qt's data member 'ushort QXmlStreamReaderPrivate::Value::c'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('c', value, int)
+      #  writes the data member ushort QXmlStreamReaderPrivate::Value::c
+      self.uglySide.call(
+          'ritual_set_23QXmlStreamReaderPrivate5Value1c', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1083,9 +2466,61 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Value:
+      """
+      Gives a new QXmlStreamReaderPrivate::Value made by Qt's copy
+      constructor: a C++ QXmlStreamReaderPrivate::Value of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QXmlStreamReaderPrivate.Value(self)
+
+    def __deepcopy__(self, memo: dict) -> Value:
+      """As '__copy__': C++ copies a QXmlStreamReaderPrivate::Value whole."""
+      return QXmlStreamReaderPrivate.Value(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::Value::Value()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-value.html#Value
+      """
+      #  QXmlStreamReaderPrivate::Value::Value()
+      self._noteCreation(QXmlStreamReaderPrivate.Value, lambda: Rituals.call(
+          'ritual_ZN23QXmlStreamReaderPrivate5ValueC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QXmlStreamReaderPrivate.Value) -> None:
+      """
+      Notes what was given, for Qt's
+      'QXmlStreamReaderPrivate::Value::Value(const
+      QXmlStreamReaderPrivate::Value &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qxmlstreamreaderprivate-value.html#Value
+
+      Parameters
+      ----------
+
+      other : QXmlStreamReaderPrivate.Value
+        Passed on as a value: Qt reads the C++
+        QXmlStreamReaderPrivate::Value, which stays Python's own.
+      """
+      #  QXmlStreamReaderPrivate::Value::Value(const
+      #      QXmlStreamReaderPrivate::Value &other)
+      self._noteCreation(QXmlStreamReaderPrivate.Value, lambda: Rituals.call(
+          'ritual_ZN23QXmlStreamReaderPrivate5ValueC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1139,12 +2574,817 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QXmlStreamReaderPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  q_ptr = Field()
+  dataInfo = Field()
+  rawReadBuffer = Field()
+  nbytesread = Field()
+  readBuffer = Field()
+  readBufferPos = Field()
+  entityExpansionLimit = Field()
+  entityLength = Field()
+  device = Field()
+  deleteDevice = Field()
+  atEnd = Field()
+  currentContext = Field()
+  foundDTD = Field()
+  type = Field()
+  error = Field()
+  errorString = Field()
+  unresolvedEntity = Field()
+  lineNumber = Field()
+  lastLineStart = Field()
+  characterOffset = Field()
+  attributes = Field()
+  scanDtd = Field()
+  lastAttributeValue = Field()
+  lastAttributeIsCData = Field()
+  publicNotationDeclarations = Field()
+  publicNamespaceDeclarations = Field()
+  publicEntityDeclarations = Field()
+  text = Field()
+  prefix = Field()
+  namespaceUri = Field()
+  qualifiedName = Field()
+  name = Field()
+  processingInstructionTarget = Field()
+  processingInstructionData = Field()
+  dtdName = Field()
+  dtdPublicId = Field()
+  dtdSystemId = Field()
+  documentVersion = Field()
+  documentEncoding = Field()
+  isEmptyElement = Field()
+  isWhitespace = Field()
+  isCDATA = Field()
+  standalone = Field()
+  hasCheckedStartDocument = Field()
+  normalizeLiterals = Field()
+  hasSeenTag = Field()
+  inParseEntity = Field()
+  referenceToUnparsedEntityDetected = Field()
+  referenceToParameterEntityDetected = Field()
+  hasExternalDtdSubset = Field()
+  lockEncoding = Field()
+  namespaceProcessing = Field()
+  hasStandalone = Field()
+  resumeReduction = Field()
+  tos = Field()
+  stack_size = Field()
+  sym_stack = Field()
+  textBuffer = Field()
+  token = Field()
+  token_char = Field()
+  entityResolver = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QXmlStreamReader]:
+    """
+    Reads Qt's data member 'QXmlStreamReader *
+    QXmlStreamReaderPrivate::q_ptr'.
+    """
+    #  reads the data member QXmlStreamReader *
+    #      QXmlStreamReaderPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate5q_ptr',
+    )
+    return QXmlStreamReader._cuteAt(address)
+
+  @dataInfo.GET
+  def _getDataInfo(self) -> QList[BufferAndEncoding]:
+    """
+    Reads Qt's data member 'QList<QXmlStreamReaderPrivate::BufferAndEncoding>
+    QXmlStreamReaderPrivate::dataInfo' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<BufferAndEncoding>
+    #      QXmlStreamReaderPrivate::dataInfo
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate8dataInfo',
+    )
+    return QList[QXmlStreamReaderPrivate.BufferAndEncoding]._cuteInside(address, self)
+
+  @rawReadBuffer.GET
+  def _getRawReadBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QXmlStreamReaderPrivate::rawReadBuffer' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QXmlStreamReaderPrivate::rawReadBuffer
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate13rawReadBuffer',
+    )
+    from . import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @nbytesread.GET
+  def _getNbytesread(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QXmlStreamReaderPrivate::nbytesread'.
+    """
+    #  reads the data member qint64 QXmlStreamReaderPrivate::nbytesread
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10nbytesread',
+    )
+
+  @readBuffer.GET
+  def _getReadBuffer(self) -> str:
+    """
+    Reads Qt's data member 'QString QXmlStreamReaderPrivate::readBuffer'.
+    """
+    #  reads the data member QString QXmlStreamReaderPrivate::readBuffer
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10readBuffer',
+    )
+
+  @readBufferPos.GET
+  def _getReadBufferPos(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QXmlStreamReaderPrivate::readBufferPos'.
+    """
+    #  reads the data member qsizetype QXmlStreamReaderPrivate::readBufferPos
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate13readBufferPos',
+    )
+
+  @entityExpansionLimit.GET
+  def _getEntityExpansionLimit(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QXmlStreamReaderPrivate::entityExpansionLimit'.
+    """
+    #  reads the data member int
+    #      QXmlStreamReaderPrivate::entityExpansionLimit
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate20entityExpansionLimit',
+    )
+
+  @entityLength.GET
+  def _getEntityLength(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXmlStreamReaderPrivate::entityLength'.
+    """
+    #  reads the data member qsizetype QXmlStreamReaderPrivate::entityLength
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate12entityLength',
+    )
+
+  @device.GET
+  def _getDevice(self) -> Optional[QIODevice]:
+    """
+    Reads Qt's data member 'QIODevice * QXmlStreamReaderPrivate::device'.
+    """
+    #  reads the data member QIODevice * QXmlStreamReaderPrivate::device
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate6device',
+    )
+    from . import QIODevice
+    return QIODevice._cuteAt(address)
+
+  @deleteDevice.GET
+  def _getDeleteDevice(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXmlStreamReaderPrivate::deleteDevice'.
+    """
+    #  reads the data member bool QXmlStreamReaderPrivate::deleteDevice
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate12deleteDevice',
+    )
+
+  @atEnd.GET
+  def _getAtEnd(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXmlStreamReaderPrivate::atEnd'.
+    """
+    #  reads the data member bool QXmlStreamReaderPrivate::atEnd
+    return self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate5atEnd')
+
+  @currentContext.GET
+  def _getCurrentContext(self) -> XmlContext:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlContext
+    QXmlStreamReaderPrivate::currentContext'.
+    """
+    #  reads the data member XmlContext
+    #      QXmlStreamReaderPrivate::currentContext
+    return QXmlStreamReaderPrivate.XmlContext(self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate14currentContext',
+    ))
+
+  @foundDTD.GET
+  def _getFoundDTD(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXmlStreamReaderPrivate::foundDTD'.
+    """
+    #  reads the data member bool QXmlStreamReaderPrivate::foundDTD
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate8foundDTD',
+    )
+
+  @type.GET
+  def _getType(self) -> QXmlStreamReader.TokenType:
+    """
+    Reads Qt's data member 'QXmlStreamReader::TokenType
+    QXmlStreamReaderPrivate::type'.
+    """
+    #  reads the data member QXmlStreamReader::TokenType
+    #      QXmlStreamReaderPrivate::type
+    return QXmlStreamReader.TokenType(self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate4type',
+    ))
+
+  @error.GET
+  def _getError(self) -> QXmlStreamReader.Error:
+    """
+    Reads Qt's data member 'QXmlStreamReader::Error
+    QXmlStreamReaderPrivate::error'.
+    """
+    #  reads the data member QXmlStreamReader::Error
+    #      QXmlStreamReaderPrivate::error
+    return QXmlStreamReader.Error(self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate5error',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QXmlStreamReaderPrivate::errorString'.
+    """
+    #  reads the data member QString QXmlStreamReaderPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate11errorString',
+    )
+
+  @unresolvedEntity.GET
+  def _getUnresolvedEntity(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QXmlStreamReaderPrivate::unresolvedEntity'.
+    """
+    #  reads the data member QString
+    #      QXmlStreamReaderPrivate::unresolvedEntity
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate16unresolvedEntity',
+    )
+
+  @lineNumber.GET
+  def _getLineNumber(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QXmlStreamReaderPrivate::lineNumber'.
+    """
+    #  reads the data member qint64 QXmlStreamReaderPrivate::lineNumber
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10lineNumber',
+    )
+
+  @lastLineStart.GET
+  def _getLastLineStart(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QXmlStreamReaderPrivate::lastLineStart'.
+    """
+    #  reads the data member qint64 QXmlStreamReaderPrivate::lastLineStart
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate13lastLineStart',
+    )
+
+  @characterOffset.GET
+  def _getCharacterOffset(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QXmlStreamReaderPrivate::characterOffset'.
+    """
+    #  reads the data member qint64 QXmlStreamReaderPrivate::characterOffset
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate15characterOffset',
+    )
+
+  @attributes.GET
+  def _getAttributes(self) -> QXmlStreamAttributes:
+    """
+    Reads Qt's data member 'QXmlStreamAttributes
+    QXmlStreamReaderPrivate::attributes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QXmlStreamAttributes
+    #      QXmlStreamReaderPrivate::attributes
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10attributes',
+    )
+    from . import QXmlStreamAttributes
+    return QXmlStreamAttributes._cuteInside(address, self)
+
+  @scanDtd.GET
+  def _getScanDtd(self) -> bool:
+    """
+    Reads Qt's data member 'bool QXmlStreamReaderPrivate::scanDtd'.
+    """
+    #  reads the data member bool QXmlStreamReaderPrivate::scanDtd
+    return self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate7scanDtd')
+
+  @lastAttributeValue.GET
+  def _getLastAttributeValue(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::lastAttributeValue' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::lastAttributeValue
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate18lastAttributeValue',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @lastAttributeIsCData.GET
+  def _getLastAttributeIsCData(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QXmlStreamReaderPrivate::lastAttributeIsCData'.
+    """
+    #  reads the data member bool
+    #      QXmlStreamReaderPrivate::lastAttributeIsCData
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate20lastAttributeIsCData',
+    )
+
+  @publicNotationDeclarations.GET
+  def _getPublicNotationDeclarations(
+      self,
+  ) -> QList[QXmlStreamNotationDeclaration]:
+    """
+    Reads Qt's data member 'QXmlStreamNotationDeclarations
+    QXmlStreamReaderPrivate::publicNotationDeclarations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXmlStreamReaderPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QXmlStreamNotationDeclarations
+    #      QXmlStreamReaderPrivate::publicNotationDeclarations
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate26publicNotationDeclarations',
+    )
+    from . import QXmlStreamNotationDeclaration
+    return QList[QXmlStreamNotationDeclaration]._cuteInside(address, self)
+
+  @publicNamespaceDeclarations.GET
+  def _getPublicNamespaceDeclarations(
+      self,
+  ) -> QList[QXmlStreamNamespaceDeclaration]:
+    """
+    Reads Qt's data member 'QXmlStreamNamespaceDeclarations
+    QXmlStreamReaderPrivate::publicNamespaceDeclarations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXmlStreamReaderPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QXmlStreamNamespaceDeclarations
+    #      QXmlStreamReaderPrivate::publicNamespaceDeclarations
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate27publicNamespaceDeclarations',
+    )
+    from . import QXmlStreamNamespaceDeclaration
+    return QList[QXmlStreamNamespaceDeclaration]._cuteInside(address, self)
+
+  @publicEntityDeclarations.GET
+  def _getPublicEntityDeclarations(
+      self,
+  ) -> QList[QXmlStreamEntityDeclaration]:
+    """
+    Reads Qt's data member 'QXmlStreamEntityDeclarations
+    QXmlStreamReaderPrivate::publicEntityDeclarations' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXmlStreamReaderPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QXmlStreamEntityDeclarations
+    #      QXmlStreamReaderPrivate::publicEntityDeclarations
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate24publicEntityDeclarations',
+    )
+    from . import QXmlStreamEntityDeclaration
+    return QList[QXmlStreamEntityDeclaration]._cuteInside(address, self)
+
+  @text.GET
+  def _getText(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::text' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef QXmlStreamReaderPrivate::text
+    address = self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate4text')
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @prefix.GET
+  def _getPrefix(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::prefix' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef QXmlStreamReaderPrivate::prefix
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate6prefix',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @namespaceUri.GET
+  def _getNamespaceUri(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::namespaceUri' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::namespaceUri
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate12namespaceUri',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @qualifiedName.GET
+  def _getQualifiedName(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::qualifiedName' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::qualifiedName
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate13qualifiedName',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @name.GET
+  def _getName(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::name' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef QXmlStreamReaderPrivate::name
+    address = self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate4name')
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @processingInstructionTarget.GET
+  def _getProcessingInstructionTarget(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::processingInstructionTarget' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXmlStreamReaderPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::processingInstructionTarget
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate27processingInstructionTarget',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @processingInstructionData.GET
+  def _getProcessingInstructionData(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::processingInstructionData' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QXmlStreamReaderPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::processingInstructionData
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate25processingInstructionData',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @dtdName.GET
+  def _getDtdName(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::dtdName' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef QXmlStreamReaderPrivate::dtdName
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate7dtdName',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @dtdPublicId.GET
+  def _getDtdPublicId(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::dtdPublicId' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::dtdPublicId
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate11dtdPublicId',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @dtdSystemId.GET
+  def _getDtdSystemId(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::dtdSystemId' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::dtdSystemId
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate11dtdSystemId',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @documentVersion.GET
+  def _getDocumentVersion(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::documentVersion' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::documentVersion
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate15documentVersion',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @documentEncoding.GET
+  def _getDocumentEncoding(self) -> QtPrivate.XmlStringRef:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::documentEncoding' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QXmlStreamReaderPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::documentEncoding
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate16documentEncoding',
+    )
+    return QtPrivate.XmlStringRef._cuteInside(address, self)
+
+  @isEmptyElement.GET
+  def _getIsEmptyElement(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::isEmptyElement'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::isEmptyElement
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate14isEmptyElement',
+    )
+
+  @isWhitespace.GET
+  def _getIsWhitespace(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::isWhitespace'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::isWhitespace
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate12isWhitespace',
+    )
+
+  @isCDATA.GET
+  def _getIsCDATA(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::isCDATA'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::isCDATA
+    return self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate7isCDATA')
+
+  @standalone.GET
+  def _getStandalone(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::standalone'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::standalone
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10standalone',
+    )
+
+  @hasCheckedStartDocument.GET
+  def _getHasCheckedStartDocument(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QXmlStreamReaderPrivate::hasCheckedStartDocument'.
+    """
+    #  reads the data member uint
+    #      QXmlStreamReaderPrivate::hasCheckedStartDocument
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate23hasCheckedStartDocument',
+    )
+
+  @normalizeLiterals.GET
+  def _getNormalizeLiterals(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::normalizeLiterals'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::normalizeLiterals
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate17normalizeLiterals',
+    )
+
+  @hasSeenTag.GET
+  def _getHasSeenTag(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::hasSeenTag'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::hasSeenTag
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10hasSeenTag',
+    )
+
+  @inParseEntity.GET
+  def _getInParseEntity(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::inParseEntity'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::inParseEntity
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate13inParseEntity',
+    )
+
+  @referenceToUnparsedEntityDetected.GET
+  def _getReferenceToUnparsedEntityDetected(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QXmlStreamReaderPrivate::referenceToUnparsedEntityDetected'.
+    """
+    #  reads the data member uint
+    #      QXmlStreamReaderPrivate::referenceToUnparsedEntityDetected
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate33referenceToUnparsedEntityDet'
+        'ected',
+    )
+
+  @referenceToParameterEntityDetected.GET
+  def _getReferenceToParameterEntityDetected(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QXmlStreamReaderPrivate::referenceToParameterEntityDetected'.
+    """
+    #  reads the data member uint
+    #      QXmlStreamReaderPrivate::referenceToParameterEntityDetected
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate34referenceToParameterEntityDe'
+        'tected',
+    )
+
+  @hasExternalDtdSubset.GET
+  def _getHasExternalDtdSubset(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QXmlStreamReaderPrivate::hasExternalDtdSubset'.
+    """
+    #  reads the data member uint
+    #      QXmlStreamReaderPrivate::hasExternalDtdSubset
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate20hasExternalDtdSubset',
+    )
+
+  @lockEncoding.GET
+  def _getLockEncoding(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::lockEncoding'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::lockEncoding
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate12lockEncoding',
+    )
+
+  @namespaceProcessing.GET
+  def _getNamespaceProcessing(self) -> int:
+    """
+    Reads Qt's data member 'uint
+    QXmlStreamReaderPrivate::namespaceProcessing'.
+    """
+    #  reads the data member uint
+    #      QXmlStreamReaderPrivate::namespaceProcessing
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate19namespaceProcessing',
+    )
+
+  @hasStandalone.GET
+  def _getHasStandalone(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::hasStandalone'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::hasStandalone
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate13hasStandalone',
+    )
+
+  @resumeReduction.GET
+  def _getResumeReduction(self) -> int:
+    """
+    Reads Qt's data member 'int QXmlStreamReaderPrivate::resumeReduction'.
+    """
+    #  reads the data member int QXmlStreamReaderPrivate::resumeReduction
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate15resumeReduction',
+    )
+
+  @tos.GET
+  def _getTos(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXmlStreamReaderPrivate::tos'.
+    """
+    #  reads the data member qsizetype QXmlStreamReaderPrivate::tos
+    return self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate3tos')
+
+  @stack_size.GET
+  def _getStack_size(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QXmlStreamReaderPrivate::stack_size'.
+    """
+    #  reads the data member qsizetype QXmlStreamReaderPrivate::stack_size
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10stack_size',
+    )
+
+  @sym_stack.GET
+  def _getSym_stack(self) -> Optional[Value]:
+    """
+    Reads Qt's data member 'QXmlStreamReaderPrivate::Value *
+    QXmlStreamReaderPrivate::sym_stack'.
+    """
+    #  reads the data member Value * QXmlStreamReaderPrivate::sym_stack
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate9sym_stack',
+    )
+    return QXmlStreamReaderPrivate.Value._cuteAt(address)
+
+  @textBuffer.GET
+  def _getTextBuffer(self) -> str:
+    """
+    Reads Qt's data member 'QString QXmlStreamReaderPrivate::textBuffer'.
+    """
+    #  reads the data member QString QXmlStreamReaderPrivate::textBuffer
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10textBuffer',
+    )
+
+  @token.GET
+  def _getToken(self) -> int:
+    """
+    Reads Qt's data member 'short QXmlStreamReaderPrivate::token'.
+    """
+    #  reads the data member short QXmlStreamReaderPrivate::token
+    return self.uglySide.call('ritual_get_23QXmlStreamReaderPrivate5token')
+
+  @token_char.GET
+  def _getToken_char(self) -> int:
+    """
+    Reads Qt's data member 'uint QXmlStreamReaderPrivate::token_char'.
+    """
+    #  reads the data member uint QXmlStreamReaderPrivate::token_char
+    return self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate10token_char',
+    )
+
+  @entityResolver.GET
+  def _getEntityResolver(self) -> Optional[QXmlStreamEntityResolver]:
+    """
+    Reads Qt's data member 'QXmlStreamEntityResolver *
+    QXmlStreamReaderPrivate::entityResolver'.
+    """
+    #  reads the data member QXmlStreamEntityResolver *
+    #      QXmlStreamReaderPrivate::entityResolver
+    address = self.uglySide.call(
+        'ritual_get_23QXmlStreamReaderPrivate14entityResolver',
+    )
+    from . import QXmlStreamEntityResolver
+    return QXmlStreamEntityResolver._cuteAt(address)
 
   def entitiesMustBeDeclared(self) -> bool:
     """
@@ -1214,6 +3454,919 @@ class QXmlStreamReaderPrivate(QXmlStreamGrammar, QXmlStreamPrivateTagStack):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QXmlStreamReader) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReader *
+    QXmlStreamReaderPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QXmlStreamReader, NoneType)):
+      raise TypeException('q_ptr', value, QXmlStreamReader, NoneType)
+    #  writes the data member QXmlStreamReader *
+    #      QXmlStreamReaderPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate5q_ptr', self._addressOf(value),
+    )
+
+  @dataInfo.SET
+  def _setDataInfo(self, value: QList[BufferAndEncoding]) -> None:
+    """
+    Writes Qt's data member
+    'QList<QXmlStreamReaderPrivate::BufferAndEncoding>
+    QXmlStreamReaderPrivate::dataInfo'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QXmlStreamReaderPrivate.BufferAndEncoding](value)
+    if not isinstance(value, QList[QXmlStreamReaderPrivate.BufferAndEncoding]):
+      raise TypeException(
+          'dataInfo', value, QList[QXmlStreamReaderPrivate.BufferAndEncoding])
+    #  writes the data member QList<BufferAndEncoding>
+    #      QXmlStreamReaderPrivate::dataInfo
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate8dataInfo',
+        self._valueOf(value),
+    )
+
+  @rawReadBuffer.SET
+  def _setRawReadBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QXmlStreamReaderPrivate::rawReadBuffer'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('rawReadBuffer', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QXmlStreamReaderPrivate::rawReadBuffer
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate13rawReadBuffer',
+        self._valueOf(value),
+    )
+
+  @nbytesread.SET
+  def _setNbytesread(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QXmlStreamReaderPrivate::nbytesread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('nbytesread', value, int)
+    #  writes the data member qint64 QXmlStreamReaderPrivate::nbytesread
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10nbytesread', value,
+    )
+
+  @readBuffer.SET
+  def _setReadBuffer(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QXmlStreamReaderPrivate::readBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('readBuffer', value, str)
+    #  writes the data member QString QXmlStreamReaderPrivate::readBuffer
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10readBuffer', value,
+    )
+
+  @readBufferPos.SET
+  def _setReadBufferPos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QXmlStreamReaderPrivate::readBufferPos'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readBufferPos', value, int)
+    #  writes the data member qsizetype
+    #      QXmlStreamReaderPrivate::readBufferPos
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate13readBufferPos', value,
+    )
+
+  @entityExpansionLimit.SET
+  def _setEntityExpansionLimit(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QXmlStreamReaderPrivate::entityExpansionLimit'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('entityExpansionLimit', value, int)
+    #  writes the data member int
+    #      QXmlStreamReaderPrivate::entityExpansionLimit
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate20entityExpansionLimit', value,
+    )
+
+  @entityLength.SET
+  def _setEntityLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QXmlStreamReaderPrivate::entityLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('entityLength', value, int)
+    #  writes the data member qsizetype QXmlStreamReaderPrivate::entityLength
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate12entityLength', value,
+    )
+
+  @device.SET
+  def _setDevice(self, value: QIODevice) -> None:
+    """
+    Writes Qt's data member 'QIODevice * QXmlStreamReaderPrivate::device'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QIODevice
+    if not isinstance(value, (QIODevice, NoneType)):
+      raise TypeException('device', value, QIODevice, NoneType)
+    #  writes the data member QIODevice * QXmlStreamReaderPrivate::device
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate6device',
+        self._addressOf(value),
+    )
+
+  @deleteDevice.SET
+  def _setDeleteDevice(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXmlStreamReaderPrivate::deleteDevice'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('deleteDevice', value, bool)
+    #  writes the data member bool QXmlStreamReaderPrivate::deleteDevice
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate12deleteDevice', value,
+    )
+
+  @atEnd.SET
+  def _setAtEnd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXmlStreamReaderPrivate::atEnd'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('atEnd', value, bool)
+    #  writes the data member bool QXmlStreamReaderPrivate::atEnd
+    self.uglySide.call('ritual_set_23QXmlStreamReaderPrivate5atEnd', value)
+
+  @currentContext.SET
+  def _setCurrentContext(self, value: XmlContext) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlContext
+    QXmlStreamReaderPrivate::currentContext'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QXmlStreamReaderPrivate.XmlContext):
+      raise TypeException(
+          'currentContext', value, QXmlStreamReaderPrivate.XmlContext)
+    #  writes the data member XmlContext
+    #      QXmlStreamReaderPrivate::currentContext
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate14currentContext', value.value,
+    )
+
+  @foundDTD.SET
+  def _setFoundDTD(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXmlStreamReaderPrivate::foundDTD'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('foundDTD', value, bool)
+    #  writes the data member bool QXmlStreamReaderPrivate::foundDTD
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate8foundDTD', value,
+    )
+
+  @type.SET
+  def _setType(self, value: QXmlStreamReader.TokenType) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReader::TokenType
+    QXmlStreamReaderPrivate::type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QXmlStreamReader.TokenType):
+      raise TypeException('type', value, QXmlStreamReader.TokenType)
+    #  writes the data member QXmlStreamReader::TokenType
+    #      QXmlStreamReaderPrivate::type
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate4type', value.value,
+    )
+
+  @error.SET
+  def _setError(self, value: QXmlStreamReader.Error) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReader::Error
+    QXmlStreamReaderPrivate::error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QXmlStreamReader.Error):
+      raise TypeException('error', value, QXmlStreamReader.Error)
+    #  writes the data member QXmlStreamReader::Error
+    #      QXmlStreamReaderPrivate::error
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate5error', value.value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QXmlStreamReaderPrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QXmlStreamReaderPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate11errorString', value,
+    )
+
+  @unresolvedEntity.SET
+  def _setUnresolvedEntity(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QXmlStreamReaderPrivate::unresolvedEntity'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('unresolvedEntity', value, str)
+    #  writes the data member QString
+    #      QXmlStreamReaderPrivate::unresolvedEntity
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate16unresolvedEntity', value,
+    )
+
+  @lineNumber.SET
+  def _setLineNumber(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QXmlStreamReaderPrivate::lineNumber'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lineNumber', value, int)
+    #  writes the data member qint64 QXmlStreamReaderPrivate::lineNumber
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10lineNumber', value,
+    )
+
+  @lastLineStart.SET
+  def _setLastLineStart(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QXmlStreamReaderPrivate::lastLineStart'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastLineStart', value, int)
+    #  writes the data member qint64 QXmlStreamReaderPrivate::lastLineStart
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate13lastLineStart', value,
+    )
+
+  @characterOffset.SET
+  def _setCharacterOffset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QXmlStreamReaderPrivate::characterOffset'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('characterOffset', value, int)
+    #  writes the data member qint64 QXmlStreamReaderPrivate::characterOffset
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate15characterOffset', value,
+    )
+
+  @attributes.SET
+  def _setAttributes(self, value: QXmlStreamAttributes) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamAttributes
+    QXmlStreamReaderPrivate::attributes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QXmlStreamAttributes
+    if not isinstance(value, QXmlStreamAttributes):
+      raise TypeException('attributes', value, QXmlStreamAttributes)
+    #  writes the data member QXmlStreamAttributes
+    #      QXmlStreamReaderPrivate::attributes
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10attributes',
+        self._valueOf(value),
+    )
+
+  @scanDtd.SET
+  def _setScanDtd(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QXmlStreamReaderPrivate::scanDtd'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('scanDtd', value, bool)
+    #  writes the data member bool QXmlStreamReaderPrivate::scanDtd
+    self.uglySide.call('ritual_set_23QXmlStreamReaderPrivate7scanDtd', value)
+
+  @lastAttributeValue.SET
+  def _setLastAttributeValue(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::lastAttributeValue'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException(
+          'lastAttributeValue', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::lastAttributeValue
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate18lastAttributeValue',
+        self._valueOf(value),
+    )
+
+  @lastAttributeIsCData.SET
+  def _setLastAttributeIsCData(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QXmlStreamReaderPrivate::lastAttributeIsCData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('lastAttributeIsCData', value, bool)
+    #  writes the data member bool
+    #      QXmlStreamReaderPrivate::lastAttributeIsCData
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate20lastAttributeIsCData', value,
+    )
+
+  @publicNotationDeclarations.SET
+  def _setPublicNotationDeclarations(
+      self,
+      value: QList[QXmlStreamNotationDeclaration],
+  ) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamNotationDeclarations
+    QXmlStreamReaderPrivate::publicNotationDeclarations'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QXmlStreamNotationDeclaration
+    if isinstance(value, (list, tuple)):
+      value = QList[QXmlStreamNotationDeclaration](value)
+    if not isinstance(value, QList[QXmlStreamNotationDeclaration]):
+      raise TypeException(
+          'publicNotationDeclarations', value, QList[QXmlStreamNotationDeclaration])
+    #  writes the data member QXmlStreamNotationDeclarations
+    #      QXmlStreamReaderPrivate::publicNotationDeclarations
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate26publicNotationDeclarations',
+        self._valueOf(value),
+    )
+
+  @publicNamespaceDeclarations.SET
+  def _setPublicNamespaceDeclarations(
+      self,
+      value: QList[QXmlStreamNamespaceDeclaration],
+  ) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamNamespaceDeclarations
+    QXmlStreamReaderPrivate::publicNamespaceDeclarations'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import QXmlStreamNamespaceDeclaration
+    if isinstance(value, (list, tuple)):
+      value = QList[QXmlStreamNamespaceDeclaration](value)
+    if not isinstance(value, QList[QXmlStreamNamespaceDeclaration]):
+      raise TypeException(
+          'publicNamespaceDeclarations', value, QList[QXmlStreamNamespaceDeclaration])
+    #  writes the data member QXmlStreamNamespaceDeclarations
+    #      QXmlStreamReaderPrivate::publicNamespaceDeclarations
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate27publicNamespaceDeclarations',
+        self._valueOf(value),
+    )
+
+  @publicEntityDeclarations.SET
+  def _setPublicEntityDeclarations(
+      self,
+      value: QList[QXmlStreamEntityDeclaration],
+  ) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamEntityDeclarations
+    QXmlStreamReaderPrivate::publicEntityDeclarations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QXmlStreamEntityDeclaration
+    if isinstance(value, (list, tuple)):
+      value = QList[QXmlStreamEntityDeclaration](value)
+    if not isinstance(value, QList[QXmlStreamEntityDeclaration]):
+      raise TypeException(
+          'publicEntityDeclarations', value, QList[QXmlStreamEntityDeclaration])
+    #  writes the data member QXmlStreamEntityDeclarations
+    #      QXmlStreamReaderPrivate::publicEntityDeclarations
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate24publicEntityDeclarations',
+        self._valueOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::text'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('text', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef QXmlStreamReaderPrivate::text
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate4text', self._valueOf(value),
+    )
+
+  @prefix.SET
+  def _setPrefix(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::prefix'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('prefix', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef QXmlStreamReaderPrivate::prefix
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate6prefix', self._valueOf(value),
+    )
+
+  @namespaceUri.SET
+  def _setNamespaceUri(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::namespaceUri'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('namespaceUri', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::namespaceUri
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate12namespaceUri',
+        self._valueOf(value),
+    )
+
+  @qualifiedName.SET
+  def _setQualifiedName(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::qualifiedName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('qualifiedName', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::qualifiedName
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate13qualifiedName',
+        self._valueOf(value),
+    )
+
+  @name.SET
+  def _setName(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::name'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('name', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef QXmlStreamReaderPrivate::name
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate4name', self._valueOf(value),
+    )
+
+  @processingInstructionTarget.SET
+  def _setProcessingInstructionTarget(
+      self,
+      value: QtPrivate.XmlStringRef,
+  ) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::processingInstructionTarget'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException(
+          'processingInstructionTarget', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::processingInstructionTarget
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate27processingInstructionTarget',
+        self._valueOf(value),
+    )
+
+  @processingInstructionData.SET
+  def _setProcessingInstructionData(
+      self,
+      value: QtPrivate.XmlStringRef,
+  ) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::processingInstructionData'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException(
+          'processingInstructionData', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::processingInstructionData
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate25processingInstructionData',
+        self._valueOf(value),
+    )
+
+  @dtdName.SET
+  def _setDtdName(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::dtdName'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('dtdName', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef QXmlStreamReaderPrivate::dtdName
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate7dtdName', self._valueOf(value),
+    )
+
+  @dtdPublicId.SET
+  def _setDtdPublicId(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::dtdPublicId'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('dtdPublicId', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::dtdPublicId
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate11dtdPublicId',
+        self._valueOf(value),
+    )
+
+  @dtdSystemId.SET
+  def _setDtdSystemId(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::dtdSystemId'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('dtdSystemId', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::dtdSystemId
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate11dtdSystemId',
+        self._valueOf(value),
+    )
+
+  @documentVersion.SET
+  def _setDocumentVersion(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::documentVersion'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('documentVersion', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::documentVersion
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate15documentVersion',
+        self._valueOf(value),
+    )
+
+  @documentEncoding.SET
+  def _setDocumentEncoding(self, value: QtPrivate.XmlStringRef) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::XmlStringRef
+    QXmlStreamReaderPrivate::documentEncoding'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QtPrivate.XmlStringRef):
+      raise TypeException('documentEncoding', value, QtPrivate.XmlStringRef)
+    #  writes the data member XmlStringRef
+    #      QXmlStreamReaderPrivate::documentEncoding
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate16documentEncoding',
+        self._valueOf(value),
+    )
+
+  @isEmptyElement.SET
+  def _setIsEmptyElement(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::isEmptyElement'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isEmptyElement', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::isEmptyElement
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate14isEmptyElement', value,
+    )
+
+  @isWhitespace.SET
+  def _setIsWhitespace(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::isWhitespace'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isWhitespace', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::isWhitespace
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate12isWhitespace', value,
+    )
+
+  @isCDATA.SET
+  def _setIsCDATA(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::isCDATA'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('isCDATA', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::isCDATA
+    self.uglySide.call('ritual_set_23QXmlStreamReaderPrivate7isCDATA', value)
+
+  @standalone.SET
+  def _setStandalone(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::standalone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('standalone', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::standalone
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10standalone', value,
+    )
+
+  @hasCheckedStartDocument.SET
+  def _setHasCheckedStartDocument(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QXmlStreamReaderPrivate::hasCheckedStartDocument'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasCheckedStartDocument', value, int)
+    #  writes the data member uint
+    #      QXmlStreamReaderPrivate::hasCheckedStartDocument
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate23hasCheckedStartDocument',
+        value,
+    )
+
+  @normalizeLiterals.SET
+  def _setNormalizeLiterals(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QXmlStreamReaderPrivate::normalizeLiterals'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('normalizeLiterals', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::normalizeLiterals
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate17normalizeLiterals', value,
+    )
+
+  @hasSeenTag.SET
+  def _setHasSeenTag(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::hasSeenTag'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasSeenTag', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::hasSeenTag
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10hasSeenTag', value,
+    )
+
+  @inParseEntity.SET
+  def _setInParseEntity(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::inParseEntity'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('inParseEntity', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::inParseEntity
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate13inParseEntity', value,
+    )
+
+  @referenceToUnparsedEntityDetected.SET
+  def _setReferenceToUnparsedEntityDetected(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QXmlStreamReaderPrivate::referenceToUnparsedEntityDetected'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('referenceToUnparsedEntityDetected', value, int)
+    #  writes the data member uint
+    #      QXmlStreamReaderPrivate::referenceToUnparsedEntityDetected
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate33referenceToUnparsedEntityDet'
+        'ected',
+        value,
+    )
+
+  @referenceToParameterEntityDetected.SET
+  def _setReferenceToParameterEntityDetected(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QXmlStreamReaderPrivate::referenceToParameterEntityDetected'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('referenceToParameterEntityDetected', value, int)
+    #  writes the data member uint
+    #      QXmlStreamReaderPrivate::referenceToParameterEntityDetected
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate34referenceToParameterEntityDe'
+        'tected',
+        value,
+    )
+
+  @hasExternalDtdSubset.SET
+  def _setHasExternalDtdSubset(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QXmlStreamReaderPrivate::hasExternalDtdSubset'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasExternalDtdSubset', value, int)
+    #  writes the data member uint
+    #      QXmlStreamReaderPrivate::hasExternalDtdSubset
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate20hasExternalDtdSubset', value,
+    )
+
+  @lockEncoding.SET
+  def _setLockEncoding(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::lockEncoding'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lockEncoding', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::lockEncoding
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate12lockEncoding', value,
+    )
+
+  @namespaceProcessing.SET
+  def _setNamespaceProcessing(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint
+    QXmlStreamReaderPrivate::namespaceProcessing'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('namespaceProcessing', value, int)
+    #  writes the data member uint
+    #      QXmlStreamReaderPrivate::namespaceProcessing
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate19namespaceProcessing', value,
+    )
+
+  @hasStandalone.SET
+  def _setHasStandalone(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::hasStandalone'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('hasStandalone', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::hasStandalone
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate13hasStandalone', value,
+    )
+
+  @resumeReduction.SET
+  def _setResumeReduction(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QXmlStreamReaderPrivate::resumeReduction'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resumeReduction', value, int)
+    #  writes the data member int QXmlStreamReaderPrivate::resumeReduction
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate15resumeReduction', value,
+    )
+
+  @tos.SET
+  def _setTos(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QXmlStreamReaderPrivate::tos'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('tos', value, int)
+    #  writes the data member qsizetype QXmlStreamReaderPrivate::tos
+    self.uglySide.call('ritual_set_23QXmlStreamReaderPrivate3tos', value)
+
+  @stack_size.SET
+  def _setStack_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QXmlStreamReaderPrivate::stack_size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stack_size', value, int)
+    #  writes the data member qsizetype QXmlStreamReaderPrivate::stack_size
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10stack_size', value,
+    )
+
+  @sym_stack.SET
+  def _setSym_stack(self, value: Value) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamReaderPrivate::Value *
+    QXmlStreamReaderPrivate::sym_stack'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QXmlStreamReaderPrivate.Value, NoneType)):
+      raise TypeException(
+          'sym_stack', value, QXmlStreamReaderPrivate.Value, NoneType)
+    #  writes the data member Value * QXmlStreamReaderPrivate::sym_stack
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate9sym_stack',
+        self._addressOf(value),
+    )
+
+  @textBuffer.SET
+  def _setTextBuffer(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QXmlStreamReaderPrivate::textBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('textBuffer', value, str)
+    #  writes the data member QString QXmlStreamReaderPrivate::textBuffer
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10textBuffer', value,
+    )
+
+  @token.SET
+  def _setToken(self, value: int) -> None:
+    """
+    Writes Qt's data member 'short QXmlStreamReaderPrivate::token'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('token', value, int)
+    #  writes the data member short QXmlStreamReaderPrivate::token
+    self.uglySide.call('ritual_set_23QXmlStreamReaderPrivate5token', value)
+
+  @token_char.SET
+  def _setToken_char(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QXmlStreamReaderPrivate::token_char'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('token_char', value, int)
+    #  writes the data member uint QXmlStreamReaderPrivate::token_char
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate10token_char', value,
+    )
+
+  @entityResolver.SET
+  def _setEntityResolver(self, value: QXmlStreamEntityResolver) -> None:
+    """
+    Writes Qt's data member 'QXmlStreamEntityResolver *
+    QXmlStreamReaderPrivate::entityResolver'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QXmlStreamEntityResolver
+    if not isinstance(value, (QXmlStreamEntityResolver, NoneType)):
+      raise TypeException(
+          'entityResolver', value, QXmlStreamEntityResolver, NoneType)
+    #  writes the data member QXmlStreamEntityResolver *
+    #      QXmlStreamReaderPrivate::entityResolver
+    self.uglySide.call(
+        'ritual_set_23QXmlStreamReaderPrivate14entityResolver',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

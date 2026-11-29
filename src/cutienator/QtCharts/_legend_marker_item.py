@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -75,7 +77,13 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
   'displayedLabel', 'setToolTip', 'markerShape', 'setMarkerShape',
   'updateMarkerShapeAndSize', 'effectiveMarkerShape', 'effectiveMarkerWidth',
   'itemType', 'markerRectChanged', 'setItemBrushAndPen', 'setItemRect',
-  'useMaxWidth'. It can be made from Python, in 1 way; see '__init__'.
+  'useMaxWidth'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's LegendMarkerItem that Python can read are attributes,
+  19 in all: 'm_marker', 'm_defaultMarkerRect', 'm_markerRect',
+  'm_boundingRect', 'm_textItem', 'm_markerItem', 'm_margin', 'm_space',
+  'm_label', 'm_markerShape', 'm_seriesLightMarker', 'm_labelBrush', 'm_pen',
+  'm_brush', 'm_seriesPen', 'm_seriesBrush', 'm_font', 'm_hovering',
+  'm_itemType'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -199,12 +207,267 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's LegendMarkerItem, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_marker = Field()
+  m_defaultMarkerRect = Field()
+  m_markerRect = Field()
+  m_boundingRect = Field()
+  m_textItem = Field()
+  m_markerItem = Field()
+  m_margin = Field()
+  m_space = Field()
+  m_label = Field()
+  m_markerShape = Field()
+  m_seriesLightMarker = Field()
+  m_labelBrush = Field()
+  m_pen = Field()
+  m_brush = Field()
+  m_seriesPen = Field()
+  m_seriesBrush = Field()
+  m_font = Field()
+  m_hovering = Field()
+  m_itemType = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_marker.GET
+  def _getM_marker(self) -> Optional[QLegendMarkerPrivate]:
+    """
+    Reads Qt's data member 'QLegendMarkerPrivate *
+    LegendMarkerItem::m_marker'.
+    """
+    #  reads the data member QLegendMarkerPrivate *
+    #      LegendMarkerItem::m_marker
+    address = self.uglySide.call('ritual_get_16LegendMarkerItem8m_marker')
+    from . import QLegendMarkerPrivate
+    return QLegendMarkerPrivate._cuteAt(address)
+
+  @m_defaultMarkerRect.GET
+  def _getM_defaultMarkerRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF LegendMarkerItem::m_defaultMarkerRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this LegendMarkerItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF LegendMarkerItem::m_defaultMarkerRect
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem19m_defaultMarkerRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_markerRect.GET
+  def _getM_markerRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF LegendMarkerItem::m_markerRect' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this LegendMarkerItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF LegendMarkerItem::m_markerRect
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem12m_markerRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_boundingRect.GET
+  def _getM_boundingRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF LegendMarkerItem::m_boundingRect' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this LegendMarkerItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QRectF LegendMarkerItem::m_boundingRect
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem14m_boundingRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @m_textItem.GET
+  def _getM_textItem(self) -> Optional[QGraphicsTextItem]:
+    """
+    Reads Qt's data member 'QGraphicsTextItem *
+    LegendMarkerItem::m_textItem'.
+    """
+    #  reads the data member QGraphicsTextItem * LegendMarkerItem::m_textItem
+    address = self.uglySide.call('ritual_get_16LegendMarkerItem10m_textItem')
+    from ..QtWidgets import QGraphicsTextItem
+    return QGraphicsTextItem._cuteAt(address)
+
+  @m_markerItem.GET
+  def _getM_markerItem(self) -> Optional[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QGraphicsItem * LegendMarkerItem::m_markerItem'.
+    """
+    #  reads the data member QGraphicsItem * LegendMarkerItem::m_markerItem
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem12m_markerItem',
+    )
+    return QGraphicsItem._cuteAt(address)
+
+  @m_margin.GET
+  def _getM_margin(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendMarkerItem::m_margin'.
+    """
+    #  reads the data member qreal LegendMarkerItem::m_margin
+    return self.uglySide.call('ritual_get_16LegendMarkerItem8m_margin')
+
+  @m_space.GET
+  def _getM_space(self) -> float:
+    """
+    Reads Qt's data member 'qreal LegendMarkerItem::m_space'.
+    """
+    #  reads the data member qreal LegendMarkerItem::m_space
+    return self.uglySide.call('ritual_get_16LegendMarkerItem7m_space')
+
+  @m_label.GET
+  def _getM_label(self) -> str:
+    """
+    Reads Qt's data member 'QString LegendMarkerItem::m_label'.
+    """
+    #  reads the data member QString LegendMarkerItem::m_label
+    return self.uglySide.call('ritual_get_16LegendMarkerItem7m_label')
+
+  @m_markerShape.GET
+  def _getM_markerShape(self) -> QLegend.MarkerShape:
+    """
+    Reads Qt's data member 'QLegend::MarkerShape
+    LegendMarkerItem::m_markerShape'.
+    """
+    #  reads the data member QLegend::MarkerShape
+    #      LegendMarkerItem::m_markerShape
+    return QLegend.MarkerShape(self.uglySide.call(
+        'ritual_get_16LegendMarkerItem13m_markerShape',
+    ))
+
+  @m_seriesLightMarker.GET
+  def _getM_seriesLightMarker(self) -> QImage:
+    """
+    Reads Qt's data member 'QImage LegendMarkerItem::m_seriesLightMarker' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this LegendMarkerItem. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QImage LegendMarkerItem::m_seriesLightMarker
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem19m_seriesLightMarker',
+    )
+    from ..QtGui import QImage
+    return QImage._cuteInside(address, self)
+
+  @m_labelBrush.GET
+  def _getM_labelBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush LegendMarkerItem::m_labelBrush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this LegendMarkerItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush LegendMarkerItem::m_labelBrush
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem12m_labelBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_pen.GET
+  def _getM_pen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen LegendMarkerItem::m_pen' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this LegendMarkerItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QPen LegendMarkerItem::m_pen
+    address = self.uglySide.call('ritual_get_16LegendMarkerItem5m_pen')
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_brush.GET
+  def _getM_brush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush LegendMarkerItem::m_brush' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this LegendMarkerItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush LegendMarkerItem::m_brush
+    address = self.uglySide.call('ritual_get_16LegendMarkerItem7m_brush')
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_seriesPen.GET
+  def _getM_seriesPen(self) -> QPen:
+    """
+    Reads Qt's data member 'QPen LegendMarkerItem::m_seriesPen' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this LegendMarkerItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPen LegendMarkerItem::m_seriesPen
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem11m_seriesPen',
+    )
+    from ..QtGui import QPen
+    return QPen._cuteInside(address, self)
+
+  @m_seriesBrush.GET
+  def _getM_seriesBrush(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush LegendMarkerItem::m_seriesBrush' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this LegendMarkerItem. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QBrush LegendMarkerItem::m_seriesBrush
+    address = self.uglySide.call(
+        'ritual_get_16LegendMarkerItem13m_seriesBrush',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_font.GET
+  def _getM_font(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont LegendMarkerItem::m_font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this LegendMarkerItem. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont LegendMarkerItem::m_font
+    address = self.uglySide.call('ritual_get_16LegendMarkerItem6m_font')
+    from ..QtGui import QFont
+    return QFont._cuteInside(address, self)
+
+  @m_hovering.GET
+  def _getM_hovering(self) -> bool:
+    """
+    Reads Qt's data member 'bool LegendMarkerItem::m_hovering'.
+    """
+    #  reads the data member bool LegendMarkerItem::m_hovering
+    return self.uglySide.call('ritual_get_16LegendMarkerItem10m_hovering')
+
+  @m_itemType.GET
+  def _getM_itemType(self) -> ItemType:
+    """
+    Reads Qt's data member 'LegendMarkerItem::ItemType
+    LegendMarkerItem::m_itemType'.
+    """
+    #  reads the data member ItemType LegendMarkerItem::m_itemType
+    return LegendMarkerItem.ItemType(self.uglySide.call(
+        'ritual_get_16LegendMarkerItem10m_itemType',
+    ))
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -487,6 +750,268 @@ class LegendMarkerItem(QGraphicsObject, QGraphicsLayoutItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_marker.SET
+  def _setM_marker(self, value: QLegendMarkerPrivate) -> None:
+    """
+    Writes Qt's data member 'QLegendMarkerPrivate *
+    LegendMarkerItem::m_marker'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QLegendMarkerPrivate
+    if not isinstance(value, (QLegendMarkerPrivate, NoneType)):
+      raise TypeException('m_marker', value, QLegendMarkerPrivate, NoneType)
+    #  writes the data member QLegendMarkerPrivate *
+    #      LegendMarkerItem::m_marker
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem8m_marker', self._addressOf(value),
+    )
+
+  @m_defaultMarkerRect.SET
+  def _setM_defaultMarkerRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF LegendMarkerItem::m_defaultMarkerRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_defaultMarkerRect', value, QRectF)
+    #  writes the data member QRectF LegendMarkerItem::m_defaultMarkerRect
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem19m_defaultMarkerRect',
+        self._valueOf(value),
+    )
+
+  @m_markerRect.SET
+  def _setM_markerRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF LegendMarkerItem::m_markerRect'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_markerRect', value, QRectF)
+    #  writes the data member QRectF LegendMarkerItem::m_markerRect
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem12m_markerRect', self._valueOf(value),
+    )
+
+  @m_boundingRect.SET
+  def _setM_boundingRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF LegendMarkerItem::m_boundingRect'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('m_boundingRect', value, QRectF)
+    #  writes the data member QRectF LegendMarkerItem::m_boundingRect
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem14m_boundingRect',
+        self._valueOf(value),
+    )
+
+  @m_textItem.SET
+  def _setM_textItem(self, value: QGraphicsTextItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsTextItem *
+    LegendMarkerItem::m_textItem'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtWidgets import QGraphicsTextItem
+    if not isinstance(value, (QGraphicsTextItem, NoneType)):
+      raise TypeException('m_textItem', value, QGraphicsTextItem, NoneType)
+    #  writes the data member QGraphicsTextItem *
+    #      LegendMarkerItem::m_textItem
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem10m_textItem', self._addressOf(value),
+    )
+
+  @m_markerItem.SET
+  def _setM_markerItem(self, value: QGraphicsItem) -> None:
+    """
+    Writes Qt's data member 'QGraphicsItem * LegendMarkerItem::m_markerItem'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QGraphicsItem, NoneType)):
+      raise TypeException('m_markerItem', value, QGraphicsItem, NoneType)
+    #  writes the data member QGraphicsItem * LegendMarkerItem::m_markerItem
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem12m_markerItem',
+        self._addressOf(value, 'QGraphicsItem'),
+    )
+
+  @m_margin.SET
+  def _setM_margin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendMarkerItem::m_margin'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_margin', value, int, float)
+    #  writes the data member qreal LegendMarkerItem::m_margin
+    self.uglySide.call('ritual_set_16LegendMarkerItem8m_margin', value)
+
+  @m_space.SET
+  def _setM_space(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal LegendMarkerItem::m_space'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_space', value, int, float)
+    #  writes the data member qreal LegendMarkerItem::m_space
+    self.uglySide.call('ritual_set_16LegendMarkerItem7m_space', value)
+
+  @m_label.SET
+  def _setM_label(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString LegendMarkerItem::m_label'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_label', value, str)
+    #  writes the data member QString LegendMarkerItem::m_label
+    self.uglySide.call('ritual_set_16LegendMarkerItem7m_label', value)
+
+  @m_markerShape.SET
+  def _setM_markerShape(self, value: QLegend.MarkerShape) -> None:
+    """
+    Writes Qt's data member 'QLegend::MarkerShape
+    LegendMarkerItem::m_markerShape'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QLegend.MarkerShape):
+      raise TypeException('m_markerShape', value, QLegend.MarkerShape)
+    #  writes the data member QLegend::MarkerShape
+    #      LegendMarkerItem::m_markerShape
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem13m_markerShape', value.value,
+    )
+
+  @m_seriesLightMarker.SET
+  def _setM_seriesLightMarker(self, value: QImage) -> None:
+    """
+    Writes Qt's data member 'QImage LegendMarkerItem::m_seriesLightMarker'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QImage
+    if not isinstance(value, QImage):
+      raise TypeException('m_seriesLightMarker', value, QImage)
+    #  writes the data member QImage LegendMarkerItem::m_seriesLightMarker
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem19m_seriesLightMarker',
+        self._valueOf(value),
+    )
+
+  @m_labelBrush.SET
+  def _setM_labelBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush LegendMarkerItem::m_labelBrush'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_labelBrush', value, QBrush)
+    #  writes the data member QBrush LegendMarkerItem::m_labelBrush
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem12m_labelBrush', self._valueOf(value),
+    )
+
+  @m_pen.SET
+  def _setM_pen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen LegendMarkerItem::m_pen'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_pen', value, QPen)
+    #  writes the data member QPen LegendMarkerItem::m_pen
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem5m_pen', self._valueOf(value),
+    )
+
+  @m_brush.SET
+  def _setM_brush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush LegendMarkerItem::m_brush'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_brush', value, QBrush)
+    #  writes the data member QBrush LegendMarkerItem::m_brush
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem7m_brush', self._valueOf(value),
+    )
+
+  @m_seriesPen.SET
+  def _setM_seriesPen(self, value: QPen) -> None:
+    """
+    Writes Qt's data member 'QPen LegendMarkerItem::m_seriesPen'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QPen
+    if not isinstance(value, QPen):
+      raise TypeException('m_seriesPen', value, QPen)
+    #  writes the data member QPen LegendMarkerItem::m_seriesPen
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem11m_seriesPen', self._valueOf(value),
+    )
+
+  @m_seriesBrush.SET
+  def _setM_seriesBrush(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush LegendMarkerItem::m_seriesBrush'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_seriesBrush', value, QBrush)
+    #  writes the data member QBrush LegendMarkerItem::m_seriesBrush
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem13m_seriesBrush', self._valueOf(value),
+    )
+
+  @m_font.SET
+  def _setM_font(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont LegendMarkerItem::m_font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('m_font', value, QFont)
+    #  writes the data member QFont LegendMarkerItem::m_font
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem6m_font', self._valueOf(value),
+    )
+
+  @m_hovering.SET
+  def _setM_hovering(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool LegendMarkerItem::m_hovering'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hovering', value, bool)
+    #  writes the data member bool LegendMarkerItem::m_hovering
+    self.uglySide.call('ritual_set_16LegendMarkerItem10m_hovering', value)
+
+  @m_itemType.SET
+  def _setM_itemType(self, value: ItemType) -> None:
+    """
+    Writes Qt's data member 'LegendMarkerItem::ItemType
+    LegendMarkerItem::m_itemType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, LegendMarkerItem.ItemType):
+      raise TypeException('m_itemType', value, LegendMarkerItem.ItemType)
+    #  writes the data member ItemType LegendMarkerItem::m_itemType
+    self.uglySide.call(
+        'ritual_set_16LegendMarkerItem10m_itemType', value.value,
+    )
 
   @overload(QPen)
   def setPen(self, pen: QPen) -> None:

@@ -5,6 +5,40 @@
     "lost."
   ],
   "sigils": {
-    "ritual_ZN30QRhiIndexedIndirectDrawCommandD1Ev": ["nothing", "address"]
+    "ritual_ZN30QRhiIndexedIndirectDrawCommandD1Ev": ["nothing", "address"],
+    "ritual_ZN30QRhiIndexedIndirectDrawCommandC1Ev": ["address"],
+    "ritual_ZN30QRhiIndexedIndirectDrawCommandC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_30QRhiIndexedIndirectDrawCommand10indexCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QRhiIndexedIndirectDrawCommand10indexCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QRhiIndexedIndirectDrawCommand13instanceCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QRhiIndexedIndirectDrawCommand13instanceCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QRhiIndexedIndirectDrawCommand10firstIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QRhiIndexedIndirectDrawCommand10firstIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_30QRhiIndexedIndirectDrawCommand12vertexOffset": [
+      "int", "address"
+    ],
+    "ritual_set_30QRhiIndexedIndirectDrawCommand12vertexOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QRhiIndexedIndirectDrawCommand13firstInstance": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_30QRhiIndexedIndirectDrawCommand13firstInstance": [
+      "nothing", "address", "unsigned int"
+    ]
   }
 }

@@ -124,3 +124,24 @@ DomUI *ritual_ZN18qdesigner_internal18QDesignerWidgetBox7xmlToUiERK7QStringS3_b(
       *xml,
       insertFakeTopLevel);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member LoadMode
+//      qdesigner_internal::QDesignerWidgetBox::m_loadMode
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::QDesignerWidgetBox::LoadMode ritual_get_18qdesigner_internal18QDesignerWidgetBox10m_loadMode(
+    qdesigner_internal::QDesignerWidgetBox *self) {
+  return self->m_loadMode;
+}
+
+//  writes the data member LoadMode
+//      qdesigner_internal::QDesignerWidgetBox::m_loadMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal18QDesignerWidgetBox10m_loadMode(
+    qdesigner_internal::QDesignerWidgetBox *self,
+    qdesigner_internal::QDesignerWidgetBox::LoadMode value) {
+  self->m_loadMode = value;
+}

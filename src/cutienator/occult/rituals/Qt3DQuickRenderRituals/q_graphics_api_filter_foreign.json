@@ -8,6 +8,8 @@
     "ritual_ZN25QGraphicsApiFilterForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN25QGraphicsApiFilterForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN25QGraphicsApiFilterForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN25QGraphicsApiFilterForeignC1Ev": ["address"],
+    "ritual_ZN25QGraphicsApiFilterForeignC1ERKS_": ["address", "address"]
   }
 }

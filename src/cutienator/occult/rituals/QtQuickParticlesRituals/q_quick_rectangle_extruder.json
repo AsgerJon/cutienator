@@ -39,6 +39,10 @@
     ],
     "ritual_own_ZN23QQuickRectangleExtruder8containsERK6QRectFRK7QPointF": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_23QQuickRectangleExtruder6m_fill": ["bool", "address"],
+    "ritual_set_23QQuickRectangleExtruder6m_fill": [
+      "nothing", "address", "bool"
     ]
   }
 }

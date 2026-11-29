@@ -13,3 +13,53 @@ void ritual_ZN3QV414GCStateMachine11GCStateInfoD1Ev(
     QV4::GCStateMachine::GCStateInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::GCStateMachine::GCStateInfo::GCStateInfo()
+extern "C" Q_DECL_EXPORT
+QV4::GCStateMachine::GCStateInfo *ritual_ZN3QV414GCStateMachine11GCStateInfoC1Ev() {
+  return new QV4::GCStateMachine::GCStateInfo();
+}
+
+//  QV4::GCStateMachine::GCStateInfo::GCStateInfo(const
+//      QV4::GCStateMachine::GCStateInfo &other)
+extern "C" Q_DECL_EXPORT
+QV4::GCStateMachine::GCStateInfo *ritual_ZN3QV414GCStateMachine11GCStateInfoC1ERKS1_(
+    const QV4::GCStateMachine::GCStateInfo *other) {
+  return new QV4::GCStateMachine::GCStateInfo(*other);
+}
+
+//  reads the data member GCState (*)(GCStateMachine *, ExtraData &)
+//      QV4::GCStateMachine::GCStateInfo::execute
+extern "C" Q_DECL_EXPORT
+void *ritual_get_3QV414GCStateMachine11GCStateInfo7execute(
+    QV4::GCStateMachine::GCStateInfo *self) {
+  return reinterpret_cast<void *>(self->execute);
+}
+
+//  writes the data member GCState (*)(GCStateMachine *, ExtraData &)
+//      QV4::GCStateMachine::GCStateInfo::execute
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414GCStateMachine11GCStateInfo7execute(
+    QV4::GCStateMachine::GCStateInfo *self,
+    void *value) {
+  self->execute = reinterpret_cast<QV4::GCStateMachine::GCState (*)(QV4::GCStateMachine *, QV4::GCStateMachine::GCStateInfo::ExtraData &)>(value);
+}
+
+//  reads the data member bool QV4::GCStateMachine::GCStateInfo::breakAfter
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV414GCStateMachine11GCStateInfo10breakAfter(
+    QV4::GCStateMachine::GCStateInfo *self) {
+  return self->breakAfter;
+}
+
+//  writes the data member bool QV4::GCStateMachine::GCStateInfo::breakAfter
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV414GCStateMachine11GCStateInfo10breakAfter(
+    QV4::GCStateMachine::GCStateInfo *self,
+    bool value) {
+  self->breakAfter = value;
+}

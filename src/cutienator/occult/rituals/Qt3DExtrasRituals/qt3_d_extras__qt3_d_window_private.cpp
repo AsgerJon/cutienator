@@ -254,3 +254,192 @@ bool ritual_take_Qt3DExtras_Qt3DWindowPrivate(
     void *call) {
   return static_cast<CuteQt3DExtras_Qt3DWindowPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt3DCore::QAspectEngine *
+//      Qt3DExtras::Qt3DWindowPrivate::m_aspectEngine
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAspectEngine *ritual_get_10Qt3DExtras17Qt3DWindowPrivate14m_aspectEngine(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_aspectEngine;
+}
+
+//  writes the data member Qt3DCore::QAspectEngine *
+//      Qt3DExtras::Qt3DWindowPrivate::m_aspectEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate14m_aspectEngine(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DCore::QAspectEngine *value) {
+  self->m_aspectEngine = value;
+}
+
+//  reads the data member Qt3DRender::QRenderAspect *
+//      Qt3DExtras::Qt3DWindowPrivate::m_renderAspect
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderAspect *ritual_get_10Qt3DExtras17Qt3DWindowPrivate14m_renderAspect(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_renderAspect;
+}
+
+//  writes the data member Qt3DRender::QRenderAspect *
+//      Qt3DExtras::Qt3DWindowPrivate::m_renderAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate14m_renderAspect(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DRender::QRenderAspect *value) {
+  self->m_renderAspect = value;
+}
+
+//  reads the data member Qt3DInput::QInputAspect *
+//      Qt3DExtras::Qt3DWindowPrivate::m_inputAspect
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputAspect *ritual_get_10Qt3DExtras17Qt3DWindowPrivate13m_inputAspect(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_inputAspect;
+}
+
+//  writes the data member Qt3DInput::QInputAspect *
+//      Qt3DExtras::Qt3DWindowPrivate::m_inputAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_inputAspect(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DInput::QInputAspect *value) {
+  self->m_inputAspect = value;
+}
+
+//  reads the data member Qt3DLogic::QLogicAspect *
+//      Qt3DExtras::Qt3DWindowPrivate::m_logicAspect
+extern "C" Q_DECL_EXPORT
+Qt3DLogic::QLogicAspect *ritual_get_10Qt3DExtras17Qt3DWindowPrivate13m_logicAspect(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_logicAspect;
+}
+
+//  writes the data member Qt3DLogic::QLogicAspect *
+//      Qt3DExtras::Qt3DWindowPrivate::m_logicAspect
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_logicAspect(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DLogic::QLogicAspect *value) {
+  self->m_logicAspect = value;
+}
+
+//  reads the data member Qt3DRender::QRenderSettings *
+//      Qt3DExtras::Qt3DWindowPrivate::m_renderSettings
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QRenderSettings *ritual_get_10Qt3DExtras17Qt3DWindowPrivate16m_renderSettings(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_renderSettings;
+}
+
+//  writes the data member Qt3DRender::QRenderSettings *
+//      Qt3DExtras::Qt3DWindowPrivate::m_renderSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate16m_renderSettings(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DRender::QRenderSettings *value) {
+  self->m_renderSettings = value;
+}
+
+//  reads the data member Qt3DExtras::QForwardRenderer *
+//      Qt3DExtras::Qt3DWindowPrivate::m_forwardRenderer
+extern "C" Q_DECL_EXPORT
+Qt3DExtras::QForwardRenderer *ritual_get_10Qt3DExtras17Qt3DWindowPrivate17m_forwardRenderer(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_forwardRenderer;
+}
+
+//  writes the data member Qt3DExtras::QForwardRenderer *
+//      Qt3DExtras::Qt3DWindowPrivate::m_forwardRenderer
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate17m_forwardRenderer(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DExtras::QForwardRenderer *value) {
+  self->m_forwardRenderer = value;
+}
+
+//  reads the data member Qt3DRender::QCamera *
+//      Qt3DExtras::Qt3DWindowPrivate::m_defaultCamera
+extern "C" Q_DECL_EXPORT
+Qt3DRender::QCamera *ritual_get_10Qt3DExtras17Qt3DWindowPrivate15m_defaultCamera(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_defaultCamera;
+}
+
+//  writes the data member Qt3DRender::QCamera *
+//      Qt3DExtras::Qt3DWindowPrivate::m_defaultCamera
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate15m_defaultCamera(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DRender::QCamera *value) {
+  self->m_defaultCamera = value;
+}
+
+//  reads the data member Qt3DInput::QInputSettings *
+//      Qt3DExtras::Qt3DWindowPrivate::m_inputSettings
+extern "C" Q_DECL_EXPORT
+Qt3DInput::QInputSettings *ritual_get_10Qt3DExtras17Qt3DWindowPrivate15m_inputSettings(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_inputSettings;
+}
+
+//  writes the data member Qt3DInput::QInputSettings *
+//      Qt3DExtras::Qt3DWindowPrivate::m_inputSettings
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate15m_inputSettings(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DInput::QInputSettings *value) {
+  self->m_inputSettings = value;
+}
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DExtras::Qt3DWindowPrivate::m_root
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_10Qt3DExtras17Qt3DWindowPrivate6m_root(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_root;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DExtras::Qt3DWindowPrivate::m_root
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate6m_root(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_root = value;
+}
+
+//  reads the data member Qt3DCore::QEntity *
+//      Qt3DExtras::Qt3DWindowPrivate::m_userRoot
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QEntity *ritual_get_10Qt3DExtras17Qt3DWindowPrivate10m_userRoot(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_userRoot;
+}
+
+//  writes the data member Qt3DCore::QEntity *
+//      Qt3DExtras::Qt3DWindowPrivate::m_userRoot
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate10m_userRoot(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    Qt3DCore::QEntity *value) {
+  self->m_userRoot = value;
+}
+
+//  reads the data member bool Qt3DExtras::Qt3DWindowPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_10Qt3DExtras17Qt3DWindowPrivate13m_initialized(
+    Qt3DExtras::Qt3DWindowPrivate *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool Qt3DExtras::Qt3DWindowPrivate::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_initialized(
+    Qt3DExtras::Qt3DWindowPrivate *self,
+    bool value) {
+  self->m_initialized = value;
+}

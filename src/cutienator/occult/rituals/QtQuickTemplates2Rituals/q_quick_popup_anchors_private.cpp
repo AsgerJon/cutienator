@@ -29,3 +29,43 @@ QQuickPopupAnchorsPrivate *ritual_ZN25QQuickPopupAnchorsPrivate3getEP18QQuickPop
     QQuickPopupAnchors *popupAnchors) {
   return QQuickPopupAnchorsPrivate::get(popupAnchors);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickPopupAnchorsPrivate::QQuickPopupAnchorsPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickPopupAnchorsPrivate *ritual_ZN25QQuickPopupAnchorsPrivateC1Ev() {
+  return new QQuickPopupAnchorsPrivate();
+}
+
+//  reads the data member QQuickPopup * QQuickPopupAnchorsPrivate::popup
+extern "C" Q_DECL_EXPORT
+QQuickPopup *ritual_get_25QQuickPopupAnchorsPrivate5popup(
+    QQuickPopupAnchorsPrivate *self) {
+  return self->popup;
+}
+
+//  writes the data member QQuickPopup * QQuickPopupAnchorsPrivate::popup
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickPopupAnchorsPrivate5popup(
+    QQuickPopupAnchorsPrivate *self,
+    QQuickPopup *value) {
+  self->popup = value;
+}
+
+//  reads the data member QQuickItem * QQuickPopupAnchorsPrivate::centerIn
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_25QQuickPopupAnchorsPrivate8centerIn(
+    QQuickPopupAnchorsPrivate *self) {
+  return self->centerIn;
+}
+
+//  writes the data member QQuickItem * QQuickPopupAnchorsPrivate::centerIn
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QQuickPopupAnchorsPrivate8centerIn(
+    QQuickPopupAnchorsPrivate *self,
+    QQuickItem *value) {
+  self->centerIn = value;
+}

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +44,10 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QReadWriteLockPrivate that has a ritual and that
   Python can call so far, 3 names in all: 'unlock', 'recursiveLockForWrite',
   'recursiveLockForRead'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QReadWriteLockPrivate that Python can
+  read are attributes, 6 in all: 'readerCount', 'writerCount',
+  'waitingReaders', 'waitingWriters', 'recursive', 'id'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,6 +62,9 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     no cute class yet.
   - Qt's 'quintptr QReadWriteLockPrivate::describeState(void *dd)': names
     'void', which has no cute class yet.
+  - Qt's 'reads the data member Qt::HANDLE
+    QReadWriteLockPrivate::currentWriter': gives 'void', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -96,9 +105,10 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QReadWriteLockPrivate::Reader yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QReadWriteLockPrivate::Reader yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QReadWriteLockPrivate::Reader that Python can read are attributes, 1 in
+    all: 'recursionLevel'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -106,6 +116,9 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     - Qt's 'QReadWriteLockPrivate::Reader::~Reader()': the destructor: Python
       removes its C++ QReadWriteLockPrivate::Reader by it, and has no other
       use for it.
+    - Qt's 'reads the data member Qt::HANDLE
+      QReadWriteLockPrivate::Reader::handle': gives 'void', which has no cute
+      class yet.
 
     What to expect
     --------------
@@ -143,6 +156,13 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QReadWriteLockPrivate::Reader, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    recursionLevel = Field()
 
     #  Virtual Variables
 
@@ -150,9 +170,36 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @recursionLevel.GET
+    def _getRecursionLevel(self) -> int:
+      """
+      Reads Qt's data member 'int
+      QReadWriteLockPrivate::Reader::recursionLevel'.
+      """
+      #  reads the data member int
+      #      QReadWriteLockPrivate::Reader::recursionLevel
+      return self.uglySide.call(
+          'ritual_get_21QReadWriteLockPrivate6Reader14recursionLevel',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @recursionLevel.SET
+    def _setRecursionLevel(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int
+      QReadWriteLockPrivate::Reader::recursionLevel'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('recursionLevel', value, int)
+      #  writes the data member int
+      #      QReadWriteLockPrivate::Reader::recursionLevel
+      self.uglySide.call(
+          'ritual_set_21QReadWriteLockPrivate6Reader14recursionLevel', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -162,9 +209,61 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Reader:
+      """
+      Gives a new QReadWriteLockPrivate::Reader made by Qt's copy
+      constructor: a C++ QReadWriteLockPrivate::Reader of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QReadWriteLockPrivate.Reader(self)
+
+    def __deepcopy__(self, memo: dict) -> Reader:
+      """As '__copy__': C++ copies a QReadWriteLockPrivate::Reader whole."""
+      return QReadWriteLockPrivate.Reader(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QReadWriteLockPrivate::Reader::Reader()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qreadwritelockprivate-reader.html#Reader
+      """
+      #  QReadWriteLockPrivate::Reader::Reader()
+      self._noteCreation(QReadWriteLockPrivate.Reader, lambda: Rituals.call(
+          'ritual_ZN21QReadWriteLockPrivate6ReaderC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QReadWriteLockPrivate.Reader) -> None:
+      """
+      Notes what was given, for Qt's
+      'QReadWriteLockPrivate::Reader::Reader(const
+      QReadWriteLockPrivate::Reader &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qreadwritelockprivate-reader.html#Reader
+
+      Parameters
+      ----------
+
+      other : QReadWriteLockPrivate.Reader
+        Passed on as a value: Qt reads the C++ QReadWriteLockPrivate::Reader,
+        which stays Python's own.
+      """
+      #  QReadWriteLockPrivate::Reader::Reader(const
+      #      QReadWriteLockPrivate::Reader &other)
+      self._noteCreation(QReadWriteLockPrivate.Reader, lambda: Rituals.call(
+          'ritual_ZN21QReadWriteLockPrivate6ReaderC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -203,6 +302,17 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QReadWriteLockPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  readerCount = Field()
+  writerCount = Field()
+  waitingReaders = Field()
+  waitingWriters = Field()
+  recursive = Field()
+  id = Field()
 
   #  Virtual Variables
 
@@ -210,9 +320,128 @@ class QReadWriteLockPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @readerCount.GET
+  def _getReaderCount(self) -> int:
+    """
+    Reads Qt's data member 'int QReadWriteLockPrivate::readerCount'.
+    """
+    #  reads the data member int QReadWriteLockPrivate::readerCount
+    return self.uglySide.call(
+        'ritual_get_21QReadWriteLockPrivate11readerCount',
+    )
+
+  @writerCount.GET
+  def _getWriterCount(self) -> int:
+    """
+    Reads Qt's data member 'int QReadWriteLockPrivate::writerCount'.
+    """
+    #  reads the data member int QReadWriteLockPrivate::writerCount
+    return self.uglySide.call(
+        'ritual_get_21QReadWriteLockPrivate11writerCount',
+    )
+
+  @waitingReaders.GET
+  def _getWaitingReaders(self) -> int:
+    """
+    Reads Qt's data member 'int QReadWriteLockPrivate::waitingReaders'.
+    """
+    #  reads the data member int QReadWriteLockPrivate::waitingReaders
+    return self.uglySide.call(
+        'ritual_get_21QReadWriteLockPrivate14waitingReaders',
+    )
+
+  @waitingWriters.GET
+  def _getWaitingWriters(self) -> int:
+    """
+    Reads Qt's data member 'int QReadWriteLockPrivate::waitingWriters'.
+    """
+    #  reads the data member int QReadWriteLockPrivate::waitingWriters
+    return self.uglySide.call(
+        'ritual_get_21QReadWriteLockPrivate14waitingWriters',
+    )
+
+  @recursive.GET
+  def _getRecursive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QReadWriteLockPrivate::recursive'.
+    """
+    #  reads the data member const bool QReadWriteLockPrivate::recursive
+    return self.uglySide.call('ritual_get_21QReadWriteLockPrivate9recursive')
+
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QReadWriteLockPrivate::id'.
+    """
+    #  reads the data member int QReadWriteLockPrivate::id
+    return self.uglySide.call('ritual_get_21QReadWriteLockPrivate2id')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @readerCount.SET
+  def _setReaderCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QReadWriteLockPrivate::readerCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('readerCount', value, int)
+    #  writes the data member int QReadWriteLockPrivate::readerCount
+    self.uglySide.call(
+        'ritual_set_21QReadWriteLockPrivate11readerCount', value,
+    )
+
+  @writerCount.SET
+  def _setWriterCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QReadWriteLockPrivate::writerCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('writerCount', value, int)
+    #  writes the data member int QReadWriteLockPrivate::writerCount
+    self.uglySide.call(
+        'ritual_set_21QReadWriteLockPrivate11writerCount', value,
+    )
+
+  @waitingReaders.SET
+  def _setWaitingReaders(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QReadWriteLockPrivate::waitingReaders'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('waitingReaders', value, int)
+    #  writes the data member int QReadWriteLockPrivate::waitingReaders
+    self.uglySide.call(
+        'ritual_set_21QReadWriteLockPrivate14waitingReaders', value,
+    )
+
+  @waitingWriters.SET
+  def _setWaitingWriters(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QReadWriteLockPrivate::waitingWriters'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('waitingWriters', value, int)
+    #  writes the data member int QReadWriteLockPrivate::waitingWriters
+    self.uglySide.call(
+        'ritual_set_21QReadWriteLockPrivate14waitingWriters', value,
+    )
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QReadWriteLockPrivate::id'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QReadWriteLockPrivate::id
+    self.uglySide.call('ritual_set_21QReadWriteLockPrivate2id', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DInput
 
@@ -43,17 +46,14 @@ class InputSequence(Qt3DInput.Input.AbstractActionInput):
   -----------
 
   Every function of Qt's Qt3DInput::Input::InputSequence that has a ritual
-  and that Python can call so far, 9 names in all: 'cleanup', 'timeout',
-  'buttonInterval', 'startTime', 'setStartTime', 'reset', 'actionTriggered',
-  'syncFromFrontEnd', 'process'. It can be made from Python, in 1 way; see
-  '__init__'.
-
-  What has a ritual and is left out, and why
-  ------------------------------------------
-
-  - Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::Input::InputSequence::sequences() const': gives a type Python
-    has no way to take yet.
+  and that Python can call so far, 10 names in all: 'cleanup', 'sequences',
+  'timeout', 'buttonInterval', 'startTime', 'setStartTime', 'reset',
+  'actionTriggered', 'syncFromFrontEnd', 'process'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DInput::Input::InputSequence that Python can read are attributes, 7 in
+  all: 'm_sequences', 'm_inputsToTrigger', 'm_timeout', 'm_buttonInterval',
+  'm_startTime', 'm_lastInputTime', 'm_lastInputId'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -73,8 +73,8 @@ class InputSequence(Qt3DInput.Input.AbstractActionInput):
     is as in C++.
   - Python never removes the C++ Qt3DInput::Input::InputSequence.
   - Each name of Qt's Qt3DInput::Input::InputSequence that has no cute
-    function yet, 'sequenceTriggered', 'sequences', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
+    function yet, 'sequenceTriggered', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,12 +94,141 @@ class InputSequence(Qt3DInput.Input.AbstractActionInput):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DInput::Input::InputSequence, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sequences = Field()
+  m_inputsToTrigger = Field()
+  m_timeout = Field()
+  m_buttonInterval = Field()
+  m_startTime = Field()
+  m_lastInputTime = Field()
+  m_lastInputId = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sequences.GET
+  def _getM_sequences(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputSequence::m_sequences' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::Input::InputSequence. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputSequence::m_sequences
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence11m_sequences',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_inputsToTrigger.GET
+  def _getM_inputsToTrigger(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Reads Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputSequence::m_inputsToTrigger' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this Qt3DInput::Input::InputSequence. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputSequence::m_inputsToTrigger
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence17m_inputsToTrigger',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteInside(address, self)
+
+  @m_timeout.GET
+  def _getM_timeout(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_timeout'.
+    """
+    #  reads the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_timeout
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence9m_timeout',
+    )
+
+  @m_buttonInterval.GET
+  def _getM_buttonInterval(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_buttonInterval'.
+    """
+    #  reads the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_buttonInterval
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence16m_buttonInterval',
+    )
+
+  @m_startTime.GET
+  def _getM_startTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_startTime'.
+    """
+    #  reads the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_startTime
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence11m_startTime',
+    )
+
+  @m_lastInputTime.GET
+  def _getM_lastInputTime(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_lastInputTime'.
+    """
+    #  reads the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_lastInputTime
+    return self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence15m_lastInputTime',
+    )
+
+  @m_lastInputId.GET
+  def _getM_lastInputId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::InputSequence::m_lastInputId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DInput::Input::InputSequence. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::InputSequence::m_lastInputId
+    address = self.uglySide.call(
+        'ritual_get_9Qt3DInput5Input13InputSequence13m_lastInputId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  def sequences(self) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputSequence::sequences() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dinput-input-inputsequence.html#sequences
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<Qt3DCore::QNodeId> Qt3DInput::Input::InputSequence::sequences()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK9Qt3DInput5Input13InputSequence9sequencesEv',
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def timeout(self) -> int:
     """
@@ -141,6 +270,120 @@ class InputSequence(Qt3DInput.Input.AbstractActionInput):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sequences.SET
+  def _setM_sequences(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputSequence::m_sequences'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException('m_sequences', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputSequence::m_sequences
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence11m_sequences',
+        self._valueOf(value),
+    )
+
+  @m_inputsToTrigger.SET
+  def _setM_inputsToTrigger(self, value: QList[Qt3DCore.QNodeId]) -> None:
+    """
+    Writes Qt's data member 'QList<Qt3DCore::QNodeId>
+    Qt3DInput::Input::InputSequence::m_inputsToTrigger'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QNodeId](value)
+    if not isinstance(value, QList[Qt3DCore.QNodeId]):
+      raise TypeException(
+          'm_inputsToTrigger', value, QList[Qt3DCore.QNodeId])
+    #  writes the data member QList<Qt3DCore::QNodeId>
+    #      Qt3DInput::Input::InputSequence::m_inputsToTrigger
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence17m_inputsToTrigger',
+        self._valueOf(value),
+    )
+
+  @m_timeout.SET
+  def _setM_timeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_timeout'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_timeout', value, int)
+    #  writes the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_timeout
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence9m_timeout', value,
+    )
+
+  @m_buttonInterval.SET
+  def _setM_buttonInterval(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_buttonInterval'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_buttonInterval', value, int)
+    #  writes the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_buttonInterval
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence16m_buttonInterval',
+        value,
+    )
+
+  @m_startTime.SET
+  def _setM_startTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_startTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_startTime', value, int)
+    #  writes the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_startTime
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence11m_startTime', value,
+    )
+
+  @m_lastInputTime.SET
+  def _setM_lastInputTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    Qt3DInput::Input::InputSequence::m_lastInputTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_lastInputTime', value, int)
+    #  writes the data member qint64
+    #      Qt3DInput::Input::InputSequence::m_lastInputTime
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence15m_lastInputTime', value,
+    )
+
+  @m_lastInputId.SET
+  def _setM_lastInputId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DInput::Input::InputSequence::m_lastInputId'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_lastInputId', value, Qt3DCore.QNodeId)
+    #  writes the data member Qt3DCore::QNodeId
+    #      Qt3DInput::Input::InputSequence::m_lastInputId
+    self.uglySide.call(
+        'ritual_set_9Qt3DInput5Input13InputSequence13m_lastInputId',
+        self._valueOf(value),
+    )
 
   @overload(int)
   def setStartTime(self, time: int) -> None:
@@ -355,16 +598,3 @@ class InputSequence(Qt3DInput.Input.AbstractActionInput):
         "'inline' or nowhere, and it is no signal, slot or invokable "
         "function giving back nothing, of a class built on QObject, and "
         "Qt's source has no code for it that could be told from the rest.")
-
-  @staticmethod
-  def sequences(*__, **_) -> Never:
-    """
-    Qt's 'QList<Qt3DCore::QNodeId>
-    Qt3DInput::Input::InputSequence::sequences() const': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DInput.Input.InputSequence.sequences' has no cute function "
-        "yet. Qt's 'QList<Qt3DCore::QNodeId> "
-        "Qt3DInput::Input::InputSequence::sequences() const': gives a type "
-        "Python has no way to take yet.")

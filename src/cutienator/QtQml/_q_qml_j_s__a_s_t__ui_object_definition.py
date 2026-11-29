@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -40,6 +42,9 @@ class UiObjectDefinition(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::UiObjectDefinition that has a ritual
   and that Python can call so far, 2 names in all: 'firstSourceLocation',
   'lastSourceLocation'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQmlJS::AST::UiObjectDefinition that Python can
+  read are attributes, 2 in all: 'qualifiedTypeNameId', 'initializer'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,12 +91,45 @@ class UiObjectDefinition(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::UiObjectDefinition, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  qualifiedTypeNameId = Field()
+  initializer = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qualifiedTypeNameId.GET
+  def _getQualifiedTypeNameId(self) -> Optional[QQmlJS.AST.UiQualifiedId]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiObjectDefinition::qualifiedTypeNameId'.
+    """
+    #  reads the data member UiQualifiedId *
+    #      QQmlJS::AST::UiObjectDefinition::qualifiedTypeNameId
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18UiObjectDefinition19qualifiedTypeNameId',
+    )
+    return QQmlJS.AST.UiQualifiedId._cuteAt(address)
+
+  @initializer.GET
+  def _getInitializer(self) -> Optional[QQmlJS.AST.UiObjectInitializer]:
+    """
+    Reads Qt's data member 'QQmlJS::AST::UiObjectInitializer *
+    QQmlJS::AST::UiObjectDefinition::initializer'.
+    """
+    #  reads the data member UiObjectInitializer *
+    #      QQmlJS::AST::UiObjectDefinition::initializer
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST18UiObjectDefinition11initializer',
+    )
+    return QQmlJS.AST.UiObjectInitializer._cuteAt(address)
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -148,6 +186,40 @@ class UiObjectDefinition(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @qualifiedTypeNameId.SET
+  def _setQualifiedTypeNameId(self, value: QQmlJS.AST.UiQualifiedId) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiQualifiedId *
+    QQmlJS::AST::UiObjectDefinition::qualifiedTypeNameId'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiQualifiedId, NoneType)):
+      raise TypeException(
+          'qualifiedTypeNameId', value, QQmlJS.AST.UiQualifiedId, NoneType)
+    #  writes the data member UiQualifiedId *
+    #      QQmlJS::AST::UiObjectDefinition::qualifiedTypeNameId
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18UiObjectDefinition19qualifiedTypeNameId',
+        self._addressOf(value),
+    )
+
+  @initializer.SET
+  def _setInitializer(self, value: QQmlJS.AST.UiObjectInitializer) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::UiObjectInitializer *
+    QQmlJS::AST::UiObjectDefinition::initializer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlJS.AST.UiObjectInitializer, NoneType)):
+      raise TypeException(
+          'initializer', value, QQmlJS.AST.UiObjectInitializer, NoneType)
+    #  writes the data member UiObjectInitializer *
+    #      QQmlJS::AST::UiObjectDefinition::initializer
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST18UiObjectDefinition11initializer',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -517,3 +517,85 @@ void ritual_list_drop_QTableWidgetItem_ptr(QList<QTableWidgetItem *> *self) {
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+#include <QtWidgets/QtWidgets>
+#include <QtWidgets/6.12.0/QtWidgets/private/qwidgetitemdata_p.h>
+
+//  reads the data member int QTableWidgetItem::rtti
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTableWidgetItem4rtti(QTableWidgetItem *self) {
+  return self->rtti;
+}
+
+//  writes the data member int QTableWidgetItem::rtti
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTableWidgetItem4rtti(QTableWidgetItem *self, int value) {
+  self->rtti = value;
+}
+
+//  reads the data member QList<QWidgetItemData> QTableWidgetItem::values
+extern "C" Q_DECL_EXPORT
+QList<QWidgetItemData> *ritual_get_16QTableWidgetItem6values(
+    QTableWidgetItem *self) {
+  return &self->values;
+}
+
+//  writes the data member QList<QWidgetItemData> QTableWidgetItem::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTableWidgetItem6values(
+    QTableWidgetItem *self,
+    const QList<QWidgetItemData> *value) {
+  self->values = *value;
+}
+
+//  reads the data member QTableWidget * QTableWidgetItem::view
+extern "C" Q_DECL_EXPORT
+QTableWidget *ritual_get_16QTableWidgetItem4view(QTableWidgetItem *self) {
+  return self->view;
+}
+
+//  writes the data member QTableWidget * QTableWidgetItem::view
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTableWidgetItem4view(
+    QTableWidgetItem *self,
+    QTableWidget *value) {
+  self->view = value;
+}
+
+//  reads the data member QTableWidgetItemPrivate * QTableWidgetItem::d
+extern "C" Q_DECL_EXPORT
+QTableWidgetItemPrivate *ritual_get_16QTableWidgetItem1d(
+    QTableWidgetItem *self) {
+  return self->d;
+}
+
+//  writes the data member QTableWidgetItemPrivate * QTableWidgetItem::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTableWidgetItem1d(
+    QTableWidgetItem *self,
+    QTableWidgetItemPrivate *value) {
+  self->d = value;
+}
+
+//  reads the data member Qt::ItemFlags QTableWidgetItem::itemFlags
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QTableWidgetItem9itemFlags(QTableWidgetItem *self) {
+  return static_cast<int>(self->itemFlags.toInt());
+}
+
+//  writes the data member Qt::ItemFlags QTableWidgetItem::itemFlags
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QTableWidgetItem9itemFlags(
+    QTableWidgetItem *self,
+    int value) {
+  self->itemFlags = QFlags<Qt::ItemFlag>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

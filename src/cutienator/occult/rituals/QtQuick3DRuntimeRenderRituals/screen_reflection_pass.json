@@ -12,6 +12,20 @@
     "ritual_ZN20ScreenReflectionPass13resetForFrameEv": [
       "nothing", "address"
     ],
-    "ritual_ZN20ScreenReflectionPassD1Ev": ["nothing", "address"]
+    "ritual_ZN20ScreenReflectionPassD1Ev": ["nothing", "address"],
+    "ritual_get_20ScreenReflectionPass26sortedScreenTextureObjects": [
+      "address", "address"
+    ],
+    "ritual_set_20ScreenReflectionPass26sortedScreenTextureObjects": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20ScreenReflectionPass16rhiScreenTexture": [
+      "address", "address"
+    ],
+    "ritual_set_20ScreenReflectionPass16rhiScreenTexture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20ScreenReflectionPass2ps": ["address", "address"],
+    "ritual_set_20ScreenReflectionPass2ps": ["nothing", "address", "address"]
   }
 }

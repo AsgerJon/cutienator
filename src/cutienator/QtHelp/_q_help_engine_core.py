@@ -84,6 +84,8 @@ class QHelpEngineCore(QObject):
   - Qt's 'QHelpEngineCore::QHelpEngineCore(QHelpEngineCorePrivate
     *helpEngineCorePrivate, QObject *parent)': names
     'QHelpEngineCorePrivate', which has no cute class yet.
+  - Qt's 'reads the data member QHelpEngineCorePrivate * QHelpEngineCore::d':
+    gives 'QHelpEngineCorePrivate', which has no cute class yet.
 
   What has no ritual
   ------------------

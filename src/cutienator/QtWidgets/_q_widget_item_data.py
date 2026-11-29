@@ -16,9 +16,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ..QtCore import QVariant
@@ -42,8 +45,10 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWidgetItemData that has a ritual and that Python
-  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 2
-  ways; see '__init__'.
+  can call so far, 1 name in all: '__eq__'. It can be made from Python, in 3
+  ways; see '__init__'. The data members of Qt's QWidgetItemData that Python
+  can read are attributes, 2 in all: 'role', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -87,6 +92,13 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWidgetItemData, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  role = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -94,9 +106,55 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @role.GET
+  def _getRole(self) -> int:
+    """
+    Reads Qt's data member 'int QWidgetItemData::role'.
+    """
+    #  reads the data member int QWidgetItemData::role
+    return self.uglySide.call('ritual_get_15QWidgetItemData4role')
+
+  @value.GET
+  def _getValue(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QWidgetItemData::value' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QWidgetItemData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVariant QWidgetItemData::value
+    address = self.uglySide.call('ritual_get_15QWidgetItemData5value')
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @role.SET
+  def _setRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWidgetItemData::role'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('role', value, int)
+    #  writes the data member int QWidgetItemData::role
+    self.uglySide.call('ritual_set_15QWidgetItemData4role', value)
+
+  @value.SET
+  def _setValue(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QWidgetItemData::value'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('value', value, QVariant)
+    #  writes the data member QVariant QWidgetItemData::value
+    self.uglySide.call(
+        'ritual_set_15QWidgetItemData5value', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,6 +163,18 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QWidgetItemData:
+    """
+    Gives a new QWidgetItemData made by Qt's copy constructor: a C++
+    QWidgetItemData of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWidgetItemData(self)
+
+  def __deepcopy__(self, memo: dict) -> QWidgetItemData:
+    """As '__copy__': C++ copies a QWidgetItemData whole."""
+    return QWidgetItemData(self)
 
   @overload(THIS)
   def __eq__(self, other: QWidgetItemData) -> bool:
@@ -177,6 +247,27 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
         'ritual_ZN15QWidgetItemDataC1EiRK8QVariant', r, self._valueOf(v),
     ))
 
+  @overload(THIS)
+  def __init__(self, other: QWidgetItemData) -> None:
+    """
+    Notes what was given, for Qt's 'QWidgetItemData::QWidgetItemData(const
+    QWidgetItemData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwidgetitemdata.html#QWidgetItemData
+
+    Parameters
+    ----------
+
+    other : QWidgetItemData
+      Passed on as a value: Qt reads the C++ QWidgetItemData, which stays
+      Python's own.
+    """
+    #  QWidgetItemData::QWidgetItemData(const QWidgetItemData &other)
+    self._noteCreation(QWidgetItemData, lambda: Rituals.call(
+        'ritual_ZN15QWidgetItemDataC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -196,3 +287,16 @@ class QWidgetItemData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QWidgetItemData>': the list of QWidgetItemData, which
+#  'QList[QWidgetItemData]' gives. It is made here, so that there is one as
+#  soon as there can be a QWidgetItemData.
+QList.createKind(
+    QWidgetItemData, 'value',
+    make='ritual_list_make_QWidgetItemData',
+    add='ritual_list_add_QWidgetItemData',
+    size='ritual_list_size_QWidgetItemData',
+    at='ritual_list_at_QWidgetItemData',
+    drop='ritual_list_drop_QWidgetItemData',
+)

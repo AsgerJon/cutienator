@@ -53,6 +53,44 @@
     ],
     "ritual_take_QLowEnergyServicePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate11startHandle": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_24QLowEnergyServicePrivate11startHandle": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate9endHandle": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_24QLowEnergyServicePrivate9endHandle": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate4uuid": ["address", "address"],
+    "ritual_set_24QLowEnergyServicePrivate4uuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate16includedServices": [
+      "address", "address"
+    ],
+    "ritual_set_24QLowEnergyServicePrivate16includedServices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate4type": ["int", "address"],
+    "ritual_set_24QLowEnergyServicePrivate4type": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate5state": ["int", "address"],
+    "ritual_set_24QLowEnergyServicePrivate5state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate9lastError": ["int", "address"],
+    "ritual_set_24QLowEnergyServicePrivate9lastError": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_24QLowEnergyServicePrivate4mode": ["int", "address"],
+    "ritual_set_24QLowEnergyServicePrivate4mode": [
+      "nothing", "address", "int"
     ]
   }
 }

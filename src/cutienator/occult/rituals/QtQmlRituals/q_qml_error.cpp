@@ -175,3 +175,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QQmlError(QList<QQmlError> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QQmlErrorPrivate * QQmlError::d
+extern "C" Q_DECL_EXPORT
+QQmlErrorPrivate *ritual_get_9QQmlError1d(QQmlError *self) {
+  return self->d;
+}
+
+//  writes the data member QQmlErrorPrivate * QQmlError::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_9QQmlError1d(QQmlError *self, QQmlErrorPrivate *value) {
+  self->d = value;
+}

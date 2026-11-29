@@ -37,6 +37,13 @@ class StrongReference(CuteMixin, metaclass=MetaCute):
   and that Python can call so far, 2 names in all: 'swap', '__bool__'. It can
   be made from Python, in 1 way; see '__init__'.
 
+  What has a ritual and is left out, and why
+  ------------------------------------------
+
+  - Qt's 'reads the data member void *
+    DarwinBluetooth::StrongReference::objCInstance': gives 'void', which has
+    no cute class yet.
+
   What has no ritual
   ------------------
 

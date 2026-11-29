@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtGui import QAction
 from . import QWidgetPrivate
 
@@ -58,7 +61,11 @@ class QMenuBarPrivate(QWidgetPrivate):
   '_q_internalShortcutActivated', '_q_updateLayout', 'isVisible',
   'handleReparent', 'getPlatformMenu', 'findInsertionPlatformMenu',
   'copyActionToPlatformMenu', 'indexOf'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QMenuBarPrivate that Python
+  can read are attributes, 12 in all: 'itemsDirty', 'shortcutIndexMap',
+  'actionRects', 'mouseDown', 'closePopupMode', 'defaultPopDown',
+  'popupState', 'keyboardState', 'altPressed', 'doChildEffects',
+  'hiddenActions', 'platformMenuBar'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,6 +74,9 @@ class QMenuBarPrivate(QWidgetPrivate):
     what 'QMenuBar *QMenuBarPrivate::q_func()' takes.
   - Qt's 'QMenuBarPrivate::~QMenuBarPrivate()': the destructor: Python never
     removes a C++ QMenuBarPrivate.
+  - Qt's 'reads the data member QMenuBarExtension *
+    QMenuBarPrivate::extension': gives 'QMenuBarExtension', which has no cute
+    class yet.
 
   What has no ritual
   ------------------
@@ -112,12 +122,148 @@ class QMenuBarPrivate(QWidgetPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMenuBarPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  itemsDirty = Field()
+  shortcutIndexMap = Field()
+  actionRects = Field()
+  mouseDown = Field()
+  closePopupMode = Field()
+  defaultPopDown = Field()
+  popupState = Field()
+  keyboardState = Field()
+  altPressed = Field()
+  doChildEffects = Field()
+  hiddenActions = Field()
+  platformMenuBar = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemsDirty.GET
+  def _getItemsDirty(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::itemsDirty'.
+    """
+    #  reads the data member uint QMenuBarPrivate::itemsDirty
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate10itemsDirty')
+
+  @shortcutIndexMap.GET
+  def _getShortcutIndexMap(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QMenuBarPrivate::shortcutIndexMap' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMenuBarPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<int> QMenuBarPrivate::shortcutIndexMap
+    address = self.uglySide.call(
+        'ritual_get_15QMenuBarPrivate16shortcutIndexMap',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @actionRects.GET
+  def _getActionRects(self) -> QList[QRect]:
+    """
+    Reads Qt's data member 'QList<QRect> QMenuBarPrivate::actionRects' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMenuBarPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QRect> QMenuBarPrivate::actionRects
+    address = self.uglySide.call('ritual_get_15QMenuBarPrivate11actionRects')
+    from ..QtCore import QRect
+    return QList[QRect]._cuteInside(address, self)
+
+  @mouseDown.GET
+  def _getMouseDown(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::mouseDown'.
+    """
+    #  reads the data member uint QMenuBarPrivate::mouseDown
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate9mouseDown')
+
+  @closePopupMode.GET
+  def _getClosePopupMode(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::closePopupMode'.
+    """
+    #  reads the data member uint QMenuBarPrivate::closePopupMode
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate14closePopupMode')
+
+  @defaultPopDown.GET
+  def _getDefaultPopDown(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::defaultPopDown'.
+    """
+    #  reads the data member uint QMenuBarPrivate::defaultPopDown
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate14defaultPopDown')
+
+  @popupState.GET
+  def _getPopupState(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::popupState'.
+    """
+    #  reads the data member uint QMenuBarPrivate::popupState
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate10popupState')
+
+  @keyboardState.GET
+  def _getKeyboardState(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::keyboardState'.
+    """
+    #  reads the data member uint QMenuBarPrivate::keyboardState
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate13keyboardState')
+
+  @altPressed.GET
+  def _getAltPressed(self) -> int:
+    """
+    Reads Qt's data member 'uint QMenuBarPrivate::altPressed'.
+    """
+    #  reads the data member uint QMenuBarPrivate::altPressed
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate10altPressed')
+
+  @doChildEffects.GET
+  def _getDoChildEffects(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMenuBarPrivate::doChildEffects'.
+    """
+    #  reads the data member bool QMenuBarPrivate::doChildEffects
+    return self.uglySide.call('ritual_get_15QMenuBarPrivate14doChildEffects')
+
+  @hiddenActions.GET
+  def _getHiddenActions(self) -> QList[QAction]:
+    """
+    Reads Qt's data member 'QList<QAction *> QMenuBarPrivate::hiddenActions'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QMenuBarPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QAction *> QMenuBarPrivate::hiddenActions
+    address = self.uglySide.call(
+        'ritual_get_15QMenuBarPrivate13hiddenActions',
+    )
+    return QList[QAction]._cuteInside(address, self)
+
+  @platformMenuBar.GET
+  def _getPlatformMenuBar(self) -> Optional[QPlatformMenuBar]:
+    """
+    Reads Qt's data member 'QPlatformMenuBar *
+    QMenuBarPrivate::platformMenuBar'.
+    """
+    #  reads the data member QPlatformMenuBar *
+    #      QMenuBarPrivate::platformMenuBar
+    address = self.uglySide.call(
+        'ritual_get_15QMenuBarPrivate15platformMenuBar',
+    )
+    from ..QtGui import QPlatformMenuBar
+    return QPlatformMenuBar._cuteAt(address)
 
   @overload(int, int)
   def getNextAction(self, start: int, increment: int) -> Optional[QAction]:
@@ -230,6 +376,160 @@ class QMenuBarPrivate(QWidgetPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @itemsDirty.SET
+  def _setItemsDirty(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::itemsDirty'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemsDirty', value, int)
+    #  writes the data member uint QMenuBarPrivate::itemsDirty
+    self.uglySide.call('ritual_set_15QMenuBarPrivate10itemsDirty', value)
+
+  @shortcutIndexMap.SET
+  def _setShortcutIndexMap(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QMenuBarPrivate::shortcutIndexMap'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('shortcutIndexMap', value, QList[int])
+    #  writes the data member QList<int> QMenuBarPrivate::shortcutIndexMap
+    self.uglySide.call(
+        'ritual_set_15QMenuBarPrivate16shortcutIndexMap',
+        self._valueOf(value),
+    )
+
+  @actionRects.SET
+  def _setActionRects(self, value: QList[QRect]) -> None:
+    """
+    Writes Qt's data member 'QList<QRect> QMenuBarPrivate::actionRects'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if isinstance(value, (list, tuple)):
+      value = QList[QRect](value)
+    if not isinstance(value, QList[QRect]):
+      raise TypeException('actionRects', value, QList[QRect])
+    #  writes the data member QList<QRect> QMenuBarPrivate::actionRects
+    self.uglySide.call(
+        'ritual_set_15QMenuBarPrivate11actionRects', self._valueOf(value),
+    )
+
+  @mouseDown.SET
+  def _setMouseDown(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::mouseDown'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('mouseDown', value, int)
+    #  writes the data member uint QMenuBarPrivate::mouseDown
+    self.uglySide.call('ritual_set_15QMenuBarPrivate9mouseDown', value)
+
+  @closePopupMode.SET
+  def _setClosePopupMode(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::closePopupMode'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('closePopupMode', value, int)
+    #  writes the data member uint QMenuBarPrivate::closePopupMode
+    self.uglySide.call('ritual_set_15QMenuBarPrivate14closePopupMode', value)
+
+  @defaultPopDown.SET
+  def _setDefaultPopDown(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::defaultPopDown'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('defaultPopDown', value, int)
+    #  writes the data member uint QMenuBarPrivate::defaultPopDown
+    self.uglySide.call('ritual_set_15QMenuBarPrivate14defaultPopDown', value)
+
+  @popupState.SET
+  def _setPopupState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::popupState'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('popupState', value, int)
+    #  writes the data member uint QMenuBarPrivate::popupState
+    self.uglySide.call('ritual_set_15QMenuBarPrivate10popupState', value)
+
+  @keyboardState.SET
+  def _setKeyboardState(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::keyboardState'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('keyboardState', value, int)
+    #  writes the data member uint QMenuBarPrivate::keyboardState
+    self.uglySide.call('ritual_set_15QMenuBarPrivate13keyboardState', value)
+
+  @altPressed.SET
+  def _setAltPressed(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QMenuBarPrivate::altPressed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('altPressed', value, int)
+    #  writes the data member uint QMenuBarPrivate::altPressed
+    self.uglySide.call('ritual_set_15QMenuBarPrivate10altPressed', value)
+
+  @doChildEffects.SET
+  def _setDoChildEffects(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMenuBarPrivate::doChildEffects'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('doChildEffects', value, bool)
+    #  writes the data member bool QMenuBarPrivate::doChildEffects
+    self.uglySide.call('ritual_set_15QMenuBarPrivate14doChildEffects', value)
+
+  @hiddenActions.SET
+  def _setHiddenActions(self, value: QList[QAction]) -> None:
+    """
+    Writes Qt's data member 'QList<QAction *>
+    QMenuBarPrivate::hiddenActions'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QAction](value)
+    if not isinstance(value, QList[QAction]):
+      raise TypeException('hiddenActions', value, QList[QAction])
+    #  writes the data member QList<QAction *> QMenuBarPrivate::hiddenActions
+    self.uglySide.call(
+        'ritual_set_15QMenuBarPrivate13hiddenActions', self._valueOf(value),
+    )
+
+  @platformMenuBar.SET
+  def _setPlatformMenuBar(self, value: QPlatformMenuBar) -> None:
+    """
+    Writes Qt's data member 'QPlatformMenuBar *
+    QMenuBarPrivate::platformMenuBar'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QPlatformMenuBar
+    if not isinstance(value, (QPlatformMenuBar, NoneType)):
+      raise TypeException(
+          'platformMenuBar', value, QPlatformMenuBar, NoneType)
+    #  writes the data member QPlatformMenuBar *
+    #      QMenuBarPrivate::platformMenuBar
+    self.uglySide.call(
+        'ritual_set_15QMenuBarPrivate15platformMenuBar',
+        self._addressOf(value),
+    )
 
   @overload(QAction)
   @overload(NoneType)

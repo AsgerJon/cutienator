@@ -26,3 +26,123 @@ void ritual_ZN4QCss11Declaration15DeclarationDataD1Ev(
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+#include <QtCore/qstring.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  QCss::Declaration::DeclarationData::DeclarationData(const
+//      QCss::Declaration::DeclarationData &other)
+extern "C" Q_DECL_EXPORT
+QCss::Declaration::DeclarationData *ritual_ZN4QCss11Declaration15DeclarationDataC1ERKS1_(
+    const QCss::Declaration::DeclarationData *other) {
+  return new QCss::Declaration::DeclarationData(*other);
+}
+
+//  reads the data member QString
+//      QCss::Declaration::DeclarationData::property
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_4QCss11Declaration15DeclarationData8property(
+    QCss::Declaration::DeclarationData *self) {
+  return new QString(self->property);
+}
+
+//  writes the data member QString
+//      QCss::Declaration::DeclarationData::property
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss11Declaration15DeclarationData8property(
+    QCss::Declaration::DeclarationData *self,
+    const QString *value) {
+  self->property = *value;
+}
+
+//  reads the data member Property
+//      QCss::Declaration::DeclarationData::propertyId
+extern "C" Q_DECL_EXPORT
+QCss::Property ritual_get_4QCss11Declaration15DeclarationData10propertyId(
+    QCss::Declaration::DeclarationData *self) {
+  return self->propertyId;
+}
+
+//  writes the data member Property
+//      QCss::Declaration::DeclarationData::propertyId
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss11Declaration15DeclarationData10propertyId(
+    QCss::Declaration::DeclarationData *self,
+    QCss::Property value) {
+  self->propertyId = value;
+}
+
+//  reads the data member QList<Value>
+//      QCss::Declaration::DeclarationData::values
+extern "C" Q_DECL_EXPORT
+QList<QCss::Value> *ritual_get_4QCss11Declaration15DeclarationData6values(
+    QCss::Declaration::DeclarationData *self) {
+  return &self->values;
+}
+
+//  writes the data member QList<Value>
+//      QCss::Declaration::DeclarationData::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss11Declaration15DeclarationData6values(
+    QCss::Declaration::DeclarationData *self,
+    const QList<QCss::Value> *value) {
+  self->values = *value;
+}
+
+//  reads the data member QVariant QCss::Declaration::DeclarationData::parsed
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_4QCss11Declaration15DeclarationData6parsed(
+    QCss::Declaration::DeclarationData *self) {
+  return &self->parsed;
+}
+
+//  writes the data member QVariant
+//      QCss::Declaration::DeclarationData::parsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss11Declaration15DeclarationData6parsed(
+    QCss::Declaration::DeclarationData *self,
+    const QVariant *value) {
+  self->parsed = *value;
+}
+
+//  reads the data member bool QCss::Declaration::DeclarationData::important
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QCss11Declaration15DeclarationData9important(
+    QCss::Declaration::DeclarationData *self) {
+  return self->important;
+}
+
+//  writes the data member bool QCss::Declaration::DeclarationData::important
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss11Declaration15DeclarationData9important(
+    QCss::Declaration::DeclarationData *self,
+    bool value) {
+  self->important = value;
+}
+
+//  reads the data member bool
+//      QCss::Declaration::DeclarationData::inheritable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_4QCss11Declaration15DeclarationData11inheritable(
+    QCss::Declaration::DeclarationData *self) {
+  return self->inheritable;
+}
+
+//  writes the data member bool
+//      QCss::Declaration::DeclarationData::inheritable
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QCss11Declaration15DeclarationData11inheritable(
+    QCss::Declaration::DeclarationData *self,
+    bool value) {
+  self->inheritable = value;
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

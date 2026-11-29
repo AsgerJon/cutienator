@@ -13,6 +13,10 @@
     ],
     "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

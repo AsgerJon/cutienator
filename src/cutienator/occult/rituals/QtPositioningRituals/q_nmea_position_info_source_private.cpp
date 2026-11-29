@@ -759,3 +759,279 @@ void ritual_own_ZN30QNmeaPositionInfoSourcePrivate10timerEventEP11QTimerEvent(
   static_cast<OwnQNmeaPositionInfoSourcePrivate *>(self)->OwnQNmeaPositionInfoSourcePrivate::timerEvent(
       event);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qdatetime.h>
+
+//  reads the data member QNmeaPositionInfoSource::UpdateMode
+//      QNmeaPositionInfoSourcePrivate::m_updateMode
+extern "C" Q_DECL_EXPORT
+QNmeaPositionInfoSource::UpdateMode ritual_get_30QNmeaPositionInfoSourcePrivate12m_updateMode(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_updateMode;
+}
+
+//  writes the data member QNmeaPositionInfoSource::UpdateMode
+//      QNmeaPositionInfoSourcePrivate::m_updateMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate12m_updateMode(
+    QNmeaPositionInfoSourcePrivate *self,
+    QNmeaPositionInfoSource::UpdateMode value) {
+  self->m_updateMode = value;
+}
+
+//  reads the data member QGeoPositionInfo
+//      QNmeaPositionInfoSourcePrivate::m_lastUpdate
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfo *ritual_get_30QNmeaPositionInfoSourcePrivate12m_lastUpdate(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return &self->m_lastUpdate;
+}
+
+//  writes the data member QGeoPositionInfo
+//      QNmeaPositionInfoSourcePrivate::m_lastUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate12m_lastUpdate(
+    QNmeaPositionInfoSourcePrivate *self,
+    const QGeoPositionInfo *value) {
+  self->m_lastUpdate = *value;
+}
+
+//  reads the data member bool QNmeaPositionInfoSourcePrivate::m_invokedStart
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QNmeaPositionInfoSourcePrivate14m_invokedStart(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_invokedStart;
+}
+
+//  writes the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_invokedStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate14m_invokedStart(
+    QNmeaPositionInfoSourcePrivate *self,
+    bool value) {
+  self->m_invokedStart = value;
+}
+
+//  reads the data member QGeoPositionInfoSource::Error
+//      QNmeaPositionInfoSourcePrivate::m_positionError
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfoSource::Error ritual_get_30QNmeaPositionInfoSourcePrivate15m_positionError(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_positionError;
+}
+
+//  writes the data member QGeoPositionInfoSource::Error
+//      QNmeaPositionInfoSourcePrivate::m_positionError
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate15m_positionError(
+    QNmeaPositionInfoSourcePrivate *self,
+    QGeoPositionInfoSource::Error value) {
+  self->m_positionError = value;
+}
+
+//  reads the data member double
+//      QNmeaPositionInfoSourcePrivate::m_userEquivalentRangeError
+extern "C" Q_DECL_EXPORT
+double ritual_get_30QNmeaPositionInfoSourcePrivate26m_userEquivalentRangeError(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_userEquivalentRangeError;
+}
+
+//  writes the data member double
+//      QNmeaPositionInfoSourcePrivate::m_userEquivalentRangeError
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate26m_userEquivalentRangeError(
+    QNmeaPositionInfoSourcePrivate *self,
+    double value) {
+  self->m_userEquivalentRangeError = value;
+}
+
+//  reads the data member QNmeaPositionInfoSource *
+//      QNmeaPositionInfoSourcePrivate::m_source
+extern "C" Q_DECL_EXPORT
+QNmeaPositionInfoSource *ritual_get_30QNmeaPositionInfoSourcePrivate8m_source(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_source;
+}
+
+//  writes the data member QNmeaPositionInfoSource *
+//      QNmeaPositionInfoSourcePrivate::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate8m_source(
+    QNmeaPositionInfoSourcePrivate *self,
+    QNmeaPositionInfoSource *value) {
+  self->m_source = value;
+}
+
+//  reads the data member QNmeaReader *
+//      QNmeaPositionInfoSourcePrivate::m_nmeaReader
+extern "C" Q_DECL_EXPORT
+QNmeaReader *ritual_get_30QNmeaPositionInfoSourcePrivate12m_nmeaReader(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_nmeaReader;
+}
+
+//  writes the data member QNmeaReader *
+//      QNmeaPositionInfoSourcePrivate::m_nmeaReader
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate12m_nmeaReader(
+    QNmeaPositionInfoSourcePrivate *self,
+    QNmeaReader *value) {
+  self->m_nmeaReader = value;
+}
+
+//  reads the data member QGeoPositionInfo
+//      QNmeaPositionInfoSourcePrivate::m_pendingUpdate
+extern "C" Q_DECL_EXPORT
+QGeoPositionInfo *ritual_get_30QNmeaPositionInfoSourcePrivate15m_pendingUpdate(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return &self->m_pendingUpdate;
+}
+
+//  writes the data member QGeoPositionInfo
+//      QNmeaPositionInfoSourcePrivate::m_pendingUpdate
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate15m_pendingUpdate(
+    QNmeaPositionInfoSourcePrivate *self,
+    const QGeoPositionInfo *value) {
+  self->m_pendingUpdate = *value;
+}
+
+//  reads the data member QDate QNmeaPositionInfoSourcePrivate::m_currentDate
+extern "C" Q_DECL_EXPORT
+QDate *ritual_get_30QNmeaPositionInfoSourcePrivate13m_currentDate(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return &self->m_currentDate;
+}
+
+//  writes the data member QDate
+//      QNmeaPositionInfoSourcePrivate::m_currentDate
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate13m_currentDate(
+    QNmeaPositionInfoSourcePrivate *self,
+    const QDate *value) {
+  self->m_currentDate = *value;
+}
+
+//  reads the data member QBasicTimer *
+//      QNmeaPositionInfoSourcePrivate::m_updateTimer
+extern "C" Q_DECL_EXPORT
+QBasicTimer *ritual_get_30QNmeaPositionInfoSourcePrivate13m_updateTimer(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_updateTimer;
+}
+
+//  writes the data member QBasicTimer *
+//      QNmeaPositionInfoSourcePrivate::m_updateTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate13m_updateTimer(
+    QNmeaPositionInfoSourcePrivate *self,
+    QBasicTimer *value) {
+  self->m_updateTimer = value;
+}
+
+//  reads the data member QTimer *
+//      QNmeaPositionInfoSourcePrivate::m_requestTimer
+extern "C" Q_DECL_EXPORT
+QTimer *ritual_get_30QNmeaPositionInfoSourcePrivate14m_requestTimer(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_requestTimer;
+}
+
+//  writes the data member QTimer *
+//      QNmeaPositionInfoSourcePrivate::m_requestTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate14m_requestTimer(
+    QNmeaPositionInfoSourcePrivate *self,
+    QTimer *value) {
+  self->m_requestTimer = value;
+}
+
+//  reads the data member qreal
+//      QNmeaPositionInfoSourcePrivate::m_horizontalAccuracy
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_30QNmeaPositionInfoSourcePrivate20m_horizontalAccuracy(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_horizontalAccuracy;
+}
+
+//  writes the data member qreal
+//      QNmeaPositionInfoSourcePrivate::m_horizontalAccuracy
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate20m_horizontalAccuracy(
+    QNmeaPositionInfoSourcePrivate *self,
+    qreal value) {
+  self->m_horizontalAccuracy = value;
+}
+
+//  reads the data member qreal
+//      QNmeaPositionInfoSourcePrivate::m_verticalAccuracy
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_30QNmeaPositionInfoSourcePrivate18m_verticalAccuracy(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_verticalAccuracy;
+}
+
+//  writes the data member qreal
+//      QNmeaPositionInfoSourcePrivate::m_verticalAccuracy
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate18m_verticalAccuracy(
+    QNmeaPositionInfoSourcePrivate *self,
+    qreal value) {
+  self->m_verticalAccuracy = value;
+}
+
+//  reads the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_noUpdateLastInterval
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QNmeaPositionInfoSourcePrivate22m_noUpdateLastInterval(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_noUpdateLastInterval;
+}
+
+//  writes the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_noUpdateLastInterval
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate22m_noUpdateLastInterval(
+    QNmeaPositionInfoSourcePrivate *self,
+    bool value) {
+  self->m_noUpdateLastInterval = value;
+}
+
+//  reads the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_updateTimeoutSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QNmeaPositionInfoSourcePrivate19m_updateTimeoutSent(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_updateTimeoutSent;
+}
+
+//  writes the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_updateTimeoutSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate19m_updateTimeoutSent(
+    QNmeaPositionInfoSourcePrivate *self,
+    bool value) {
+  self->m_updateTimeoutSent = value;
+}
+
+//  reads the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_connectedReadyRead
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QNmeaPositionInfoSourcePrivate20m_connectedReadyRead(
+    QNmeaPositionInfoSourcePrivate *self) {
+  return self->m_connectedReadyRead;
+}
+
+//  writes the data member bool
+//      QNmeaPositionInfoSourcePrivate::m_connectedReadyRead
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QNmeaPositionInfoSourcePrivate20m_connectedReadyRead(
+    QNmeaPositionInfoSourcePrivate *self,
+    bool value) {
+  self->m_connectedReadyRead = value;
+}

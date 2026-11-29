@@ -13,3 +13,36 @@ void ritual_ZN15QSSGLightmapper13BakingControlD1Ev(
     QSSGLightmapper::BakingControl *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSSGLightmapper::BakingControl::BakingControl()
+extern "C" Q_DECL_EXPORT
+QSSGLightmapper::BakingControl *ritual_ZN15QSSGLightmapper13BakingControlC1Ev() {
+  return new QSSGLightmapper::BakingControl();
+}
+
+//  QSSGLightmapper::BakingControl::BakingControl(const
+//      QSSGLightmapper::BakingControl &other)
+extern "C" Q_DECL_EXPORT
+QSSGLightmapper::BakingControl *ritual_ZN15QSSGLightmapper13BakingControlC1ERKS0_(
+    const QSSGLightmapper::BakingControl *other) {
+  return new QSSGLightmapper::BakingControl(*other);
+}
+
+//  reads the data member bool QSSGLightmapper::BakingControl::cancelled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QSSGLightmapper13BakingControl9cancelled(
+    QSSGLightmapper::BakingControl *self) {
+  return self->cancelled;
+}
+
+//  writes the data member bool QSSGLightmapper::BakingControl::cancelled
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QSSGLightmapper13BakingControl9cancelled(
+    QSSGLightmapper::BakingControl *self,
+    bool value) {
+  self->cancelled = value;
+}

@@ -27,3 +27,75 @@ void ritual_ZN18QDBusIntrospection9InterfaceD1Ev(
 }
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_DBUS)
+#include <QtCore/qstring.h>
+
+//  QDBusIntrospection::Interface::Interface()
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::Interface *ritual_ZN18QDBusIntrospection9InterfaceC1Ev() {
+  return new QDBusIntrospection::Interface();
+}
+
+//  QDBusIntrospection::Interface::Interface(const
+//      QDBusIntrospection::Interface &other)
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::Interface *ritual_ZN18QDBusIntrospection9InterfaceC1ERKS0_(
+    const QDBusIntrospection::Interface *other) {
+  return new QDBusIntrospection::Interface(*other);
+}
+
+//  reads the data member SourceLocation
+//      QDBusIntrospection::Interface::location
+extern "C" Q_DECL_EXPORT
+QDBusIntrospection::SourceLocation *ritual_get_18QDBusIntrospection9Interface8location(
+    QDBusIntrospection::Interface *self) {
+  return &self->location;
+}
+
+//  writes the data member SourceLocation
+//      QDBusIntrospection::Interface::location
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection9Interface8location(
+    QDBusIntrospection::Interface *self,
+    const QDBusIntrospection::SourceLocation *value) {
+  self->location = *value;
+}
+
+//  reads the data member QString QDBusIntrospection::Interface::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QDBusIntrospection9Interface4name(
+    QDBusIntrospection::Interface *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString QDBusIntrospection::Interface::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection9Interface4name(
+    QDBusIntrospection::Interface *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member QString
+//      QDBusIntrospection::Interface::introspection
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QDBusIntrospection9Interface13introspection(
+    QDBusIntrospection::Interface *self) {
+  return new QString(self->introspection);
+}
+
+//  writes the data member QString
+//      QDBusIntrospection::Interface::introspection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDBusIntrospection9Interface13introspection(
+    QDBusIntrospection::Interface *self,
+    const QString *value) {
+  self->introspection = *value;
+}
+
+#endif  // !defined(QT_NO_DBUS)

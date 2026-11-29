@@ -11,6 +11,12 @@
     "ritual_ZNK27QQuickStateOperationPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN27QQuickStateOperationPrivateC1Ev": ["address"]
+    "ritual_ZN27QQuickStateOperationPrivateC1Ev": ["address"],
+    "ritual_get_27QQuickStateOperationPrivate7m_state": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickStateOperationPrivate7m_state": [
+      "nothing", "address", "address"
+    ]
   }
 }

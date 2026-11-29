@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class StringObjectData(CuteMixin, metaclass=MetaCute):
@@ -31,8 +35,8 @@ class StringObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::StringObjectData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QV4::Heap::StringObjectData yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,9 +100,60 @@ class StringObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StringObjectData:
+    """
+    Gives a new QV4::Heap::StringObjectData made by Qt's copy constructor: a
+    C++ QV4::Heap::StringObjectData of its own, which Python owns, holding
+    what this one holds.
+    """
+    return StringObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> StringObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::StringObjectData whole."""
+    return StringObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::StringObjectData::StringObjectData()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-stringobjectdata.html#StringObjectData
+    """
+    #  QV4::Heap::StringObjectData::StringObjectData()
+    self._noteCreation(StringObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap16StringObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StringObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::StringObjectData::StringObjectData(const
+    QV4::Heap::StringObjectData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-stringobjectdata.html#StringObjectData
+
+    Parameters
+    ----------
+
+    other : StringObjectData
+      Passed on as a value: Qt reads the C++ QV4::Heap::StringObjectData,
+      which stays Python's own.
+    """
+    #  QV4::Heap::StringObjectData::StringObjectData(const
+    #      QV4::Heap::StringObjectData &other)
+    self._noteCreation(StringObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap16StringObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::StringObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

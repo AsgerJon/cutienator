@@ -10,7 +10,21 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, CuteFlags, MetaCute
+from ..occult import Rituals
+from ..QtGui import QRhiGraphicsPipeline
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
@@ -26,8 +40,14 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGRhiGraphicsPipelineState yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGRhiGraphicsPipelineState yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGRhiGraphicsPipelineState that Python can read are attributes, 17 in
+  all: 'depthFunc', 'cullMode', 'polygonMode', 'stencilOpFrontState',
+  'stencilWriteMask', 'stencilRef', 'depthBias', 'samples',
+  'colorAttachmentCount', 'viewCount', 'slopeScaledDepthBias', 'lineWidth',
+  'flags', 'viewport', 'scissor', 'userSetCullMode', 'shaderPipeline'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,6 +112,28 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGRhiGraphicsPipelineState, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  depthFunc = Field()
+  cullMode = Field()
+  polygonMode = Field()
+  stencilOpFrontState = Field()
+  stencilWriteMask = Field()
+  stencilRef = Field()
+  depthBias = Field()
+  samples = Field()
+  colorAttachmentCount = Field()
+  viewCount = Field()
+  slopeScaledDepthBias = Field()
+  lineWidth = Field()
+  flags = Field()
+  viewport = Field()
+  scissor = Field()
+  userSetCullMode = Field()
+  shaderPipeline = Field()
 
   #  Virtual Variables
 
@@ -99,9 +141,481 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @depthFunc.GET
+  def _getDepthFunc(self) -> QRhiGraphicsPipeline.CompareOp:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::CompareOp
+    QSSGRhiGraphicsPipelineState::depthFunc'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::CompareOp
+    #      QSSGRhiGraphicsPipelineState::depthFunc
+    return QRhiGraphicsPipeline.CompareOp(self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState9depthFunc',
+    ))
+
+  @cullMode.GET
+  def _getCullMode(self) -> QRhiGraphicsPipeline.CullMode:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::CullMode
+    QSSGRhiGraphicsPipelineState::cullMode'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::CullMode
+    #      QSSGRhiGraphicsPipelineState::cullMode
+    return QRhiGraphicsPipeline.CullMode(self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState8cullMode',
+    ))
+
+  @polygonMode.GET
+  def _getPolygonMode(self) -> QRhiGraphicsPipeline.PolygonMode:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::PolygonMode
+    QSSGRhiGraphicsPipelineState::polygonMode'.
+    """
+    #  reads the data member QRhiGraphicsPipeline::PolygonMode
+    #      QSSGRhiGraphicsPipelineState::polygonMode
+    return QRhiGraphicsPipeline.PolygonMode(self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState11polygonMode',
+    ))
+
+  @stencilOpFrontState.GET
+  def _getStencilOpFrontState(self) -> QRhiGraphicsPipeline.StencilOpState:
+    """
+    Reads Qt's data member 'QRhiGraphicsPipeline::StencilOpState
+    QSSGRhiGraphicsPipelineState::stencilOpFrontState' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QSSGRhiGraphicsPipelineState. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRhiGraphicsPipeline::StencilOpState
+    #      QSSGRhiGraphicsPipelineState::stencilOpFrontState
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState19stencilOpFrontState',
+    )
+    return QRhiGraphicsPipeline.StencilOpState._cuteInside(address, self)
+
+  @stencilWriteMask.GET
+  def _getStencilWriteMask(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGRhiGraphicsPipelineState::stencilWriteMask'.
+    """
+    #  reads the data member quint32
+    #      QSSGRhiGraphicsPipelineState::stencilWriteMask
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState16stencilWriteMask',
+    )
+
+  @stencilRef.GET
+  def _getStencilRef(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGRhiGraphicsPipelineState::stencilRef'.
+    """
+    #  reads the data member quint32 QSSGRhiGraphicsPipelineState::stencilRef
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState10stencilRef',
+    )
+
+  @depthBias.GET
+  def _getDepthBias(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiGraphicsPipelineState::depthBias'.
+    """
+    #  reads the data member int QSSGRhiGraphicsPipelineState::depthBias
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState9depthBias',
+    )
+
+  @samples.GET
+  def _getSamples(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiGraphicsPipelineState::samples'.
+    """
+    #  reads the data member int QSSGRhiGraphicsPipelineState::samples
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState7samples',
+    )
+
+  @colorAttachmentCount.GET
+  def _getColorAttachmentCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QSSGRhiGraphicsPipelineState::colorAttachmentCount'.
+    """
+    #  reads the data member int
+    #      QSSGRhiGraphicsPipelineState::colorAttachmentCount
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState20colorAttachmentCount',
+    )
+
+  @viewCount.GET
+  def _getViewCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSSGRhiGraphicsPipelineState::viewCount'.
+    """
+    #  reads the data member int QSSGRhiGraphicsPipelineState::viewCount
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState9viewCount',
+    )
+
+  @slopeScaledDepthBias.GET
+  def _getSlopeScaledDepthBias(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QSSGRhiGraphicsPipelineState::slopeScaledDepthBias'.
+    """
+    #  reads the data member float
+    #      QSSGRhiGraphicsPipelineState::slopeScaledDepthBias
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState20slopeScaledDepthBias',
+    )
+
+  @lineWidth.GET
+  def _getLineWidth(self) -> float:
+    """
+    Reads Qt's data member 'float QSSGRhiGraphicsPipelineState::lineWidth'.
+    """
+    #  reads the data member float QSSGRhiGraphicsPipelineState::lineWidth
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState9lineWidth',
+    )
+
+  @flags.GET
+  def _getFlags(self) -> Flags:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState::Flags
+    QSSGRhiGraphicsPipelineState::flags'.
+    """
+    #  reads the data member Flags QSSGRhiGraphicsPipelineState::flags
+    return QSSGRhiGraphicsPipelineState.Flags(self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState5flags',
+    ))
+
+  @viewport.GET
+  def _getViewport(self) -> QRhiViewport:
+    """
+    Reads Qt's data member 'QRhiViewport
+    QSSGRhiGraphicsPipelineState::viewport' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGRhiGraphicsPipelineState. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRhiViewport
+    #      QSSGRhiGraphicsPipelineState::viewport
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState8viewport',
+    )
+    from ..QtGui import QRhiViewport
+    return QRhiViewport._cuteInside(address, self)
+
+  @scissor.GET
+  def _getScissor(self) -> QRhiScissor:
+    """
+    Reads Qt's data member 'QRhiScissor
+    QSSGRhiGraphicsPipelineState::scissor' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QSSGRhiGraphicsPipelineState. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRhiScissor
+    #      QSSGRhiGraphicsPipelineState::scissor
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState7scissor',
+    )
+    from ..QtGui import QRhiScissor
+    return QRhiScissor._cuteInside(address, self)
+
+  @userSetCullMode.GET
+  def _getUserSetCullMode(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QSSGRhiGraphicsPipelineState::userSetCullMode'.
+    """
+    #  reads the data member bool
+    #      QSSGRhiGraphicsPipelineState::userSetCullMode
+    return self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState15userSetCullMode',
+    )
+
+  @shaderPipeline.GET
+  def _getShaderPipeline(self) -> Optional[QSSGRhiShaderPipeline]:
+    """
+    Reads Qt's data member 'const QSSGRhiShaderPipeline *
+    QSSGRhiGraphicsPipelineState::shaderPipeline'.
+    """
+    #  reads the data member const QSSGRhiShaderPipeline *
+    #      QSSGRhiGraphicsPipelineState::shaderPipeline
+    address = self.uglySide.call(
+        'ritual_get_28QSSGRhiGraphicsPipelineState14shaderPipeline',
+    )
+    from . import QSSGRhiShaderPipeline
+    return QSSGRhiShaderPipeline._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @depthFunc.SET
+  def _setDepthFunc(self, value: QRhiGraphicsPipeline.CompareOp) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::CompareOp
+    QSSGRhiGraphicsPipelineState::depthFunc'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.CompareOp):
+      raise TypeException('depthFunc', value, QRhiGraphicsPipeline.CompareOp)
+    #  writes the data member QRhiGraphicsPipeline::CompareOp
+    #      QSSGRhiGraphicsPipelineState::depthFunc
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState9depthFunc', value.value,
+    )
+
+  @cullMode.SET
+  def _setCullMode(self, value: QRhiGraphicsPipeline.CullMode) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::CullMode
+    QSSGRhiGraphicsPipelineState::cullMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.CullMode):
+      raise TypeException('cullMode', value, QRhiGraphicsPipeline.CullMode)
+    #  writes the data member QRhiGraphicsPipeline::CullMode
+    #      QSSGRhiGraphicsPipelineState::cullMode
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState8cullMode', value.value,
+    )
+
+  @polygonMode.SET
+  def _setPolygonMode(self, value: QRhiGraphicsPipeline.PolygonMode) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::PolygonMode
+    QSSGRhiGraphicsPipelineState::polygonMode'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.PolygonMode):
+      raise TypeException(
+          'polygonMode', value, QRhiGraphicsPipeline.PolygonMode)
+    #  writes the data member QRhiGraphicsPipeline::PolygonMode
+    #      QSSGRhiGraphicsPipelineState::polygonMode
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState11polygonMode',
+        value.value,
+    )
+
+  @stencilOpFrontState.SET
+  def _setStencilOpFrontState(
+      self,
+      value: QRhiGraphicsPipeline.StencilOpState,
+  ) -> None:
+    """
+    Writes Qt's data member 'QRhiGraphicsPipeline::StencilOpState
+    QSSGRhiGraphicsPipelineState::stencilOpFrontState'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QRhiGraphicsPipeline.StencilOpState):
+      raise TypeException(
+          'stencilOpFrontState', value, QRhiGraphicsPipeline.StencilOpState)
+    #  writes the data member QRhiGraphicsPipeline::StencilOpState
+    #      QSSGRhiGraphicsPipelineState::stencilOpFrontState
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState19stencilOpFrontState',
+        self._valueOf(value),
+    )
+
+  @stencilWriteMask.SET
+  def _setStencilWriteMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGRhiGraphicsPipelineState::stencilWriteMask'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stencilWriteMask', value, int)
+    #  writes the data member quint32
+    #      QSSGRhiGraphicsPipelineState::stencilWriteMask
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState16stencilWriteMask', value,
+    )
+
+  @stencilRef.SET
+  def _setStencilRef(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGRhiGraphicsPipelineState::stencilRef'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('stencilRef', value, int)
+    #  writes the data member quint32
+    #      QSSGRhiGraphicsPipelineState::stencilRef
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState10stencilRef', value,
+    )
+
+  @depthBias.SET
+  def _setDepthBias(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiGraphicsPipelineState::depthBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('depthBias', value, int)
+    #  writes the data member int QSSGRhiGraphicsPipelineState::depthBias
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState9depthBias', value,
+    )
+
+  @samples.SET
+  def _setSamples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiGraphicsPipelineState::samples'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('samples', value, int)
+    #  writes the data member int QSSGRhiGraphicsPipelineState::samples
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState7samples', value,
+    )
+
+  @colorAttachmentCount.SET
+  def _setColorAttachmentCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QSSGRhiGraphicsPipelineState::colorAttachmentCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('colorAttachmentCount', value, int)
+    #  writes the data member int
+    #      QSSGRhiGraphicsPipelineState::colorAttachmentCount
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState20colorAttachmentCount',
+        value,
+    )
+
+  @viewCount.SET
+  def _setViewCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSSGRhiGraphicsPipelineState::viewCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('viewCount', value, int)
+    #  writes the data member int QSSGRhiGraphicsPipelineState::viewCount
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState9viewCount', value,
+    )
+
+  @slopeScaledDepthBias.SET
+  def _setSlopeScaledDepthBias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QSSGRhiGraphicsPipelineState::slopeScaledDepthBias'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('slopeScaledDepthBias', value, int, float)
+    #  writes the data member float
+    #      QSSGRhiGraphicsPipelineState::slopeScaledDepthBias
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState20slopeScaledDepthBias',
+        value,
+    )
+
+  @lineWidth.SET
+  def _setLineWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QSSGRhiGraphicsPipelineState::lineWidth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('lineWidth', value, int, float)
+    #  writes the data member float QSSGRhiGraphicsPipelineState::lineWidth
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState9lineWidth', value,
+    )
+
+  @flags.SET
+  def _setFlags(self, value: Flags) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState::Flags
+    QSSGRhiGraphicsPipelineState::flags'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QSSGRhiGraphicsPipelineState.Flags):
+      raise TypeException('flags', value, QSSGRhiGraphicsPipelineState.Flags)
+    #  writes the data member Flags QSSGRhiGraphicsPipelineState::flags
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState5flags', value.value,
+    )
+
+  @viewport.SET
+  def _setViewport(self, value: QRhiViewport) -> None:
+    """
+    Writes Qt's data member 'QRhiViewport
+    QSSGRhiGraphicsPipelineState::viewport'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiViewport
+    if not isinstance(value, QRhiViewport):
+      raise TypeException('viewport', value, QRhiViewport)
+    #  writes the data member QRhiViewport
+    #      QSSGRhiGraphicsPipelineState::viewport
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState8viewport',
+        self._valueOf(value),
+    )
+
+  @scissor.SET
+  def _setScissor(self, value: QRhiScissor) -> None:
+    """
+    Writes Qt's data member 'QRhiScissor
+    QSSGRhiGraphicsPipelineState::scissor'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiScissor
+    if not isinstance(value, QRhiScissor):
+      raise TypeException('scissor', value, QRhiScissor)
+    #  writes the data member QRhiScissor
+    #      QSSGRhiGraphicsPipelineState::scissor
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState7scissor',
+        self._valueOf(value),
+    )
+
+  @userSetCullMode.SET
+  def _setUserSetCullMode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QSSGRhiGraphicsPipelineState::userSetCullMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('userSetCullMode', value, bool)
+    #  writes the data member bool
+    #      QSSGRhiGraphicsPipelineState::userSetCullMode
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState15userSetCullMode', value,
+    )
+
+  @shaderPipeline.SET
+  def _setShaderPipeline(self, value: QSSGRhiShaderPipeline) -> None:
+    """
+    Writes Qt's data member 'const QSSGRhiShaderPipeline *
+    QSSGRhiGraphicsPipelineState::shaderPipeline'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiShaderPipeline
+    if not isinstance(value, (QSSGRhiShaderPipeline, NoneType)):
+      raise TypeException(
+          'shaderPipeline', value, QSSGRhiShaderPipeline, NoneType)
+    #  writes the data member const QSSGRhiShaderPipeline *
+    #      QSSGRhiGraphicsPipelineState::shaderPipeline
+    self.uglySide.call(
+        'ritual_set_28QSSGRhiGraphicsPipelineState14shaderPipeline',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,9 +625,60 @@ class QSSGRhiGraphicsPipelineState(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Gives a new QSSGRhiGraphicsPipelineState made by Qt's copy constructor: a
+    C++ QSSGRhiGraphicsPipelineState of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QSSGRhiGraphicsPipelineState(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGRhiGraphicsPipelineState:
+    """As '__copy__': C++ copies a QSSGRhiGraphicsPipelineState whole."""
+    return QSSGRhiGraphicsPipelineState(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiGraphicsPipelineState::QSSGRhiGraphicsPipelineState()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhigraphicspipelinestate.html
+    """
+    #  QSSGRhiGraphicsPipelineState::QSSGRhiGraphicsPipelineState()
+    self._noteCreation(QSSGRhiGraphicsPipelineState, lambda: Rituals.call(
+        'ritual_ZN28QSSGRhiGraphicsPipelineStateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGRhiGraphicsPipelineState::QSSGRhiGraphicsPipelineState(const
+    QSSGRhiGraphicsPipelineState &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgrhigraphicspipelinestate.html
+
+    Parameters
+    ----------
+
+    other : QSSGRhiGraphicsPipelineState
+      Passed on as a value: Qt reads the C++ QSSGRhiGraphicsPipelineState,
+      which stays Python's own.
+    """
+    #  QSSGRhiGraphicsPipelineState::QSSGRhiGraphicsPipelineState(const
+    #      QSSGRhiGraphicsPipelineState &other)
+    self._noteCreation(QSSGRhiGraphicsPipelineState, lambda: Rituals.call(
+        'ritual_ZN28QSSGRhiGraphicsPipelineStateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -56,3 +56,21 @@ void ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryD1Ev(
     Qt3DAnimation::QuickAnimationNodeFactory *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::QuickAnimationNodeFactory::QuickAnimationNodeFactory()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QuickAnimationNodeFactory *ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1Ev() {
+  return new Qt3DAnimation::QuickAnimationNodeFactory();
+}
+
+//  Qt3DAnimation::QuickAnimationNodeFactory::QuickAnimationNodeFactory(const
+//      Qt3DAnimation::QuickAnimationNodeFactory &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QuickAnimationNodeFactory *ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1ERKS0_(
+    const Qt3DAnimation::QuickAnimationNodeFactory *other) {
+  return new Qt3DAnimation::QuickAnimationNodeFactory(*other);
+}

@@ -151,6 +151,38 @@
     ],
     "ritual_own_ZN16QDesignerMenuBar15keyReleaseEventEP9QKeyEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_16QDesignerMenuBar9m_addMenu": ["address", "address"],
+    "ritual_set_16QDesignerMenuBar9m_addMenu": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QDesignerMenuBar15m_startPosition": ["address", "address"],
+    "ritual_set_16QDesignerMenuBar15m_startPosition": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QDesignerMenuBar14m_currentIndex": ["int", "address"],
+    "ritual_set_16QDesignerMenuBar14m_currentIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QDesignerMenuBar8m_editor": ["address", "address"],
+    "ritual_set_16QDesignerMenuBar8m_editor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QDesignerMenuBar10m_dragging": ["bool", "address"],
+    "ritual_set_16QDesignerMenuBar10m_dragging": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QDesignerMenuBar21m_lastMenuActionIndex": [
+      "int", "address"
+    ],
+    "ritual_set_16QDesignerMenuBar21m_lastMenuActionIndex": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QDesignerMenuBar19m_promotionTaskMenu": [
+      "address", "address"
+    ],
+    "ritual_set_16QDesignerMenuBar19m_promotionTaskMenu": [
+      "nothing", "address", "address"
     ]
   }
 }

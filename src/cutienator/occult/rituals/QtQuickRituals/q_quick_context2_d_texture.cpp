@@ -1045,3 +1045,263 @@ QSize *ritual_own_ZN22QQuickContext2DTexture16adjustedTileSizeERK5QSize(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+#include <QtQuick/6.12.0/QtQuick/private/qquickcontext2dtile_p.h>
+#include <QtQuick/6.12.0/QtQuick/private/qquickcontext2d_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QList<QQuickContext2DTile *>
+//      QQuickContext2DTexture::m_tiles
+extern "C" Q_DECL_EXPORT
+QList<QQuickContext2DTile *> *ritual_get_22QQuickContext2DTexture7m_tiles(
+    QQuickContext2DTexture *self) {
+  return &self->m_tiles;
+}
+
+//  writes the data member QList<QQuickContext2DTile *>
+//      QQuickContext2DTexture::m_tiles
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture7m_tiles(
+    QQuickContext2DTexture *self,
+    const QList<QQuickContext2DTile *> *value) {
+  self->m_tiles = *value;
+}
+
+//  reads the data member QQuickContext2D * QQuickContext2DTexture::m_context
+extern "C" Q_DECL_EXPORT
+QQuickContext2D *ritual_get_22QQuickContext2DTexture9m_context(
+    QQuickContext2DTexture *self) {
+  return self->m_context;
+}
+
+//  writes the data member QQuickContext2D *
+//      QQuickContext2DTexture::m_context
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture9m_context(
+    QQuickContext2DTexture *self,
+    QQuickContext2D *value) {
+  self->m_context = value;
+}
+
+//  reads the data member QSurface * QQuickContext2DTexture::m_surface
+extern "C" Q_DECL_EXPORT
+QSurface *ritual_get_22QQuickContext2DTexture9m_surface(
+    QQuickContext2DTexture *self) {
+  return self->m_surface;
+}
+
+//  writes the data member QSurface * QQuickContext2DTexture::m_surface
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture9m_surface(
+    QQuickContext2DTexture *self,
+    QSurface *value) {
+  self->m_surface = value;
+}
+
+//  reads the data member QQuickContext2D::State
+//      QQuickContext2DTexture::m_state
+extern "C" Q_DECL_EXPORT
+QQuickContext2D::State *ritual_get_22QQuickContext2DTexture7m_state(
+    QQuickContext2DTexture *self) {
+  return &self->m_state;
+}
+
+//  writes the data member QQuickContext2D::State
+//      QQuickContext2DTexture::m_state
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture7m_state(
+    QQuickContext2DTexture *self,
+    const QQuickContext2D::State *value) {
+  self->m_state = *value;
+}
+
+//  reads the data member QQuickCanvasItem * QQuickContext2DTexture::m_item
+extern "C" Q_DECL_EXPORT
+QQuickCanvasItem *ritual_get_22QQuickContext2DTexture6m_item(
+    QQuickContext2DTexture *self) {
+  return self->m_item;
+}
+
+//  writes the data member QQuickCanvasItem * QQuickContext2DTexture::m_item
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture6m_item(
+    QQuickContext2DTexture *self,
+    QQuickCanvasItem *value) {
+  self->m_item = value;
+}
+
+//  reads the data member QSize QQuickContext2DTexture::m_canvasSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickContext2DTexture12m_canvasSize(
+    QQuickContext2DTexture *self) {
+  return &self->m_canvasSize;
+}
+
+//  writes the data member QSize QQuickContext2DTexture::m_canvasSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture12m_canvasSize(
+    QQuickContext2DTexture *self,
+    const QSize *value) {
+  self->m_canvasSize = *value;
+}
+
+//  reads the data member QSize QQuickContext2DTexture::m_tileSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_22QQuickContext2DTexture10m_tileSize(
+    QQuickContext2DTexture *self) {
+  return &self->m_tileSize;
+}
+
+//  writes the data member QSize QQuickContext2DTexture::m_tileSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture10m_tileSize(
+    QQuickContext2DTexture *self,
+    const QSize *value) {
+  self->m_tileSize = *value;
+}
+
+//  reads the data member QRect QQuickContext2DTexture::m_canvasWindow
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_22QQuickContext2DTexture14m_canvasWindow(
+    QQuickContext2DTexture *self) {
+  return &self->m_canvasWindow;
+}
+
+//  writes the data member QRect QQuickContext2DTexture::m_canvasWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture14m_canvasWindow(
+    QQuickContext2DTexture *self,
+    const QRect *value) {
+  self->m_canvasWindow = *value;
+}
+
+//  reads the data member qreal
+//      QQuickContext2DTexture::m_canvasDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickContext2DTexture24m_canvasDevicePixelRatio(
+    QQuickContext2DTexture *self) {
+  return self->m_canvasDevicePixelRatio;
+}
+
+//  writes the data member qreal
+//      QQuickContext2DTexture::m_canvasDevicePixelRatio
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture24m_canvasDevicePixelRatio(
+    QQuickContext2DTexture *self,
+    qreal value) {
+  self->m_canvasDevicePixelRatio = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_canvasWindowChanged
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture21m_canvasWindowChanged(
+    QQuickContext2DTexture *self) {
+  return self->m_canvasWindowChanged;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_canvasWindowChanged
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture21m_canvasWindowChanged(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_canvasWindowChanged = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture14m_dirtyTexture(
+    QQuickContext2DTexture *self) {
+  return self->m_dirtyTexture;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_dirtyTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture14m_dirtyTexture(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_dirtyTexture = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_smooth
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture8m_smooth(
+    QQuickContext2DTexture *self) {
+  return self->m_smooth;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_smooth
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture8m_smooth(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_smooth = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_antialiasing
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture14m_antialiasing(
+    QQuickContext2DTexture *self) {
+  return self->m_antialiasing;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_antialiasing
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture14m_antialiasing(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_antialiasing = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_tiledCanvas
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture13m_tiledCanvas(
+    QQuickContext2DTexture *self) {
+  return self->m_tiledCanvas;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_tiledCanvas
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture13m_tiledCanvas(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_tiledCanvas = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_painting
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture10m_painting(
+    QQuickContext2DTexture *self) {
+  return self->m_painting;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_painting
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture10m_painting(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_painting = value;
+}
+
+//  reads the data member uint QQuickContext2DTexture::m_onCustomThread
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QQuickContext2DTexture16m_onCustomThread(
+    QQuickContext2DTexture *self) {
+  return self->m_onCustomThread;
+}
+
+//  writes the data member uint QQuickContext2DTexture::m_onCustomThread
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickContext2DTexture16m_onCustomThread(
+    QQuickContext2DTexture *self,
+    uint value) {
+  self->m_onCustomThread = value;
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

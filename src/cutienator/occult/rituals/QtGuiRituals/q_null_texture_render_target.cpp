@@ -373,3 +373,22 @@ bool ritual_own_ZN24QNullTextureRenderTarget6createEv(
     QNullTextureRenderTarget *self) {
   return self->QNullTextureRenderTarget::create();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QNullRenderTargetData QNullTextureRenderTarget::d
+extern "C" Q_DECL_EXPORT
+QNullRenderTargetData *ritual_get_24QNullTextureRenderTarget1d(
+    QNullTextureRenderTarget *self) {
+  return &self->d;
+}
+
+//  writes the data member QNullRenderTargetData QNullTextureRenderTarget::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QNullTextureRenderTarget1d(
+    QNullTextureRenderTarget *self,
+    const QNullRenderTargetData *value) {
+  self->d = *value;
+}

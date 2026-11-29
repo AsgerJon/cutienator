@@ -78,3 +78,43 @@ void ritual_ZN28QQuickIndicatorButtonPrivate16executeIndicatorEb(
     bool complete) {
   self->executeIndicator(complete);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickIndicatorButtonPrivate::QQuickIndicatorButtonPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickIndicatorButtonPrivate *ritual_ZN28QQuickIndicatorButtonPrivateC1Ev() {
+  return new QQuickIndicatorButtonPrivate();
+}
+
+//  reads the data member bool QQuickIndicatorButtonPrivate::pressed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickIndicatorButtonPrivate7pressed(
+    QQuickIndicatorButtonPrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member bool QQuickIndicatorButtonPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickIndicatorButtonPrivate7pressed(
+    QQuickIndicatorButtonPrivate *self,
+    bool value) {
+  self->pressed = value;
+}
+
+//  reads the data member bool QQuickIndicatorButtonPrivate::hovered
+extern "C" Q_DECL_EXPORT
+bool ritual_get_28QQuickIndicatorButtonPrivate7hovered(
+    QQuickIndicatorButtonPrivate *self) {
+  return self->hovered;
+}
+
+//  writes the data member bool QQuickIndicatorButtonPrivate::hovered
+extern "C" Q_DECL_EXPORT
+void ritual_set_28QQuickIndicatorButtonPrivate7hovered(
+    QQuickIndicatorButtonPrivate *self,
+    bool value) {
+  self->hovered = value;
+}

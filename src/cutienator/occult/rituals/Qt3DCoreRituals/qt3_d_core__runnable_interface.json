@@ -24,6 +24,20 @@
     "ritual_ZNK8Qt3DCore17RunnableInterface4typeEv": ["int", "address"],
     "ritual_take_Qt3DCore_RunnableInterface": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN8Qt3DCore17RunnableInterfaceC1Ev": ["address"],
+    "ritual_list_make_Qt3DCore__RunnableInterface_ptr": ["address"],
+    "ritual_list_add_Qt3DCore__RunnableInterface_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DCore__RunnableInterface_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DCore__RunnableInterface_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DCore__RunnableInterface_ptr": [
+      "nothing", "address"
     ]
   }
 }

@@ -18,6 +18,38 @@
     "ritual_ZN12QTextItemInt18initWithScriptItemERK11QScriptItem": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QTextItemIntD1Ev": ["nothing", "address"]
+    "ritual_ZN12QTextItemIntD1Ev": ["nothing", "address"],
+    "ritual_ZN12QTextItemIntC1ERKS_": ["address", "address"],
+    "ritual_get_12QTextItemInt7descent": ["address", "address"],
+    "ritual_set_12QTextItemInt7descent": ["nothing", "address", "address"],
+    "ritual_get_12QTextItemInt6ascent": ["address", "address"],
+    "ritual_set_12QTextItemInt6ascent": ["nothing", "address", "address"],
+    "ritual_get_12QTextItemInt5width": ["address", "address"],
+    "ritual_set_12QTextItemInt5width": ["nothing", "address", "address"],
+    "ritual_get_12QTextItemInt5flags": ["int", "address"],
+    "ritual_set_12QTextItemInt5flags": ["nothing", "address", "int"],
+    "ritual_get_12QTextItemInt9justified": ["bool", "address"],
+    "ritual_set_12QTextItemInt9justified": ["nothing", "address", "bool"],
+    "ritual_get_12QTextItemInt14underlineStyle": ["int", "address"],
+    "ritual_set_12QTextItemInt14underlineStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12QTextItemInt10charFormat": ["address", "address"],
+    "ritual_get_12QTextItemInt9num_chars": ["int", "address"],
+    "ritual_set_12QTextItemInt9num_chars": ["nothing", "address", "int"],
+    "ritual_get_12QTextItemInt5chars": ["address", "address"],
+    "ritual_set_12QTextItemInt5chars": ["nothing", "address", "address"],
+    "ritual_get_12QTextItemInt11logClusters": ["address", "address"],
+    "ritual_set_12QTextItemInt11logClusters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_12QTextItemInt1f": ["address", "address"],
+    "ritual_set_12QTextItemInt1f": ["nothing", "address", "address"],
+    "ritual_get_12QTextItemInt6glyphs": ["address", "address"],
+    "ritual_set_12QTextItemInt6glyphs": ["nothing", "address", "address"],
+    "ritual_get_12QTextItemInt10fontEngine": ["address", "address"],
+    "ritual_set_12QTextItemInt10fontEngine": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -9,6 +9,49 @@
       "address", "address", "address"
     ],
     "ritual_ZN18QQmlImportInstanceD1Ev": ["nothing", "address"],
-    "ritual_drop_QQmlImportInstance__QQmlDirScripts": ["nothing", "address"]
+    "ritual_drop_QQmlImportInstance__QQmlDirScripts": ["nothing", "address"],
+    "ritual_ZN18QQmlImportInstanceC1Ev": ["address"],
+    "ritual_ZN18QQmlImportInstanceC1ERKS_": ["address", "address"],
+    "ritual_get_18QQmlImportInstance3uri": ["text", "address"],
+    "ritual_set_18QQmlImportInstance3uri": ["nothing", "address", "text"],
+    "ritual_get_18QQmlImportInstance3url": ["text", "address"],
+    "ritual_set_18QQmlImportInstance3url": ["nothing", "address", "text"],
+    "ritual_get_18QQmlImportInstance7version": ["address", "address"],
+    "ritual_set_18QQmlImportInstance7version": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QQmlImportInstance9isLibrary": ["bool", "address"],
+    "ritual_set_18QQmlImportInstance9isLibrary": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlImportInstance18implicitlyImported": [
+      "bool", "address"
+    ],
+    "ritual_set_18QQmlImportInstance18implicitlyImported": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlImportInstance17isInlineComponent": ["bool", "address"],
+    "ritual_set_18QQmlImportInstance17isInlineComponent": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QQmlImportInstance10precedence": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_18QQmlImportInstance10precedence": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_18QQmlImportInstance13qmlDirScripts": ["address", "address"],
+    "ritual_set_18QQmlImportInstance13qmlDirScripts": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlImportInstance_ptr": ["address"],
+    "ritual_list_add_QQmlImportInstance_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlImportInstance_ptr": ["long long", "address"],
+    "ritual_list_at_QQmlImportInstance_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlImportInstance_ptr": ["nothing", "address"]
   }
 }

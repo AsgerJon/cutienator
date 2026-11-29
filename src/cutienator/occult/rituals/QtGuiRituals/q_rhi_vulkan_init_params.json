@@ -11,6 +11,22 @@
     "ritual_ZN20QRhiVulkanInitParams36preferredExtensionsForImportedDeviceEv": [
       "address"
     ],
-    "ritual_ZN20QRhiVulkanInitParamsD1Ev": ["nothing", "address"]
+    "ritual_ZN20QRhiVulkanInitParamsD1Ev": ["nothing", "address"],
+    "ritual_ZN20QRhiVulkanInitParamsC1Ev": ["address"],
+    "ritual_ZN20QRhiVulkanInitParamsC1ERKS_": ["address", "address"],
+    "ritual_get_20QRhiVulkanInitParams4inst": ["address", "address"],
+    "ritual_set_20QRhiVulkanInitParams4inst": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRhiVulkanInitParams6window": ["address", "address"],
+    "ritual_set_20QRhiVulkanInitParams6window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QRhiVulkanInitParams16deviceExtensions": [
+      "address", "address"
+    ],
+    "ritual_set_20QRhiVulkanInitParams16deviceExtensions": [
+      "nothing", "address", "address"
+    ]
   }
 }

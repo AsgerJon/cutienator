@@ -1800,3 +1800,122 @@ void ritual_drop_QDockAreaLayout__QSet_QWidget(QSet<QWidget *> *self) {
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+#include <QtWidgets/qwidget.h>
+
+//  QDockAreaLayout::QDockAreaLayout(const QDockAreaLayout &other)
+extern "C" Q_DECL_EXPORT
+QDockAreaLayout *ritual_ZN15QDockAreaLayoutC1ERKS_(
+    const QDockAreaLayout *other) {
+  return new QDockAreaLayout(*other);
+}
+
+//  reads the data member QRect QDockAreaLayout::rect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15QDockAreaLayout4rect(QDockAreaLayout *self) {
+  return &self->rect;
+}
+
+//  writes the data member QRect QDockAreaLayout::rect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout4rect(
+    QDockAreaLayout *self,
+    const QRect *value) {
+  self->rect = *value;
+}
+
+//  reads the data member QLayoutItem * QDockAreaLayout::centralWidgetItem
+extern "C" Q_DECL_EXPORT
+QLayoutItem *ritual_get_15QDockAreaLayout17centralWidgetItem(
+    QDockAreaLayout *self) {
+  return self->centralWidgetItem;
+}
+
+//  writes the data member QLayoutItem * QDockAreaLayout::centralWidgetItem
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout17centralWidgetItem(
+    QDockAreaLayout *self,
+    QLayoutItem *value) {
+  self->centralWidgetItem = value;
+}
+
+//  reads the data member QMainWindow * QDockAreaLayout::mainWindow
+extern "C" Q_DECL_EXPORT
+QMainWindow *ritual_get_15QDockAreaLayout10mainWindow(
+    QDockAreaLayout *self) {
+  return self->mainWindow;
+}
+
+//  writes the data member QMainWindow * QDockAreaLayout::mainWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout10mainWindow(
+    QDockAreaLayout *self,
+    QMainWindow *value) {
+  self->mainWindow = value;
+}
+
+//  reads the data member QRect QDockAreaLayout::centralWidgetRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_15QDockAreaLayout17centralWidgetRect(
+    QDockAreaLayout *self) {
+  return &self->centralWidgetRect;
+}
+
+//  writes the data member QRect QDockAreaLayout::centralWidgetRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout17centralWidgetRect(
+    QDockAreaLayout *self,
+    const QRect *value) {
+  self->centralWidgetRect = *value;
+}
+
+//  reads the data member int QDockAreaLayout::sep
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QDockAreaLayout3sep(QDockAreaLayout *self) {
+  return self->sep;
+}
+
+//  writes the data member int QDockAreaLayout::sep
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout3sep(QDockAreaLayout *self, int value) {
+  self->sep = value;
+}
+
+//  reads the data member bool QDockAreaLayout::fallbackToSizeHints
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15QDockAreaLayout19fallbackToSizeHints(
+    QDockAreaLayout *self) {
+  return self->fallbackToSizeHints;
+}
+
+//  writes the data member bool QDockAreaLayout::fallbackToSizeHints
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout19fallbackToSizeHints(
+    QDockAreaLayout *self,
+    bool value) {
+  self->fallbackToSizeHints = value;
+}
+
+//  reads the data member QList<QWidget *> QDockAreaLayout::separatorWidgets
+extern "C" Q_DECL_EXPORT
+QList<QWidget *> *ritual_get_15QDockAreaLayout16separatorWidgets(
+    QDockAreaLayout *self) {
+  return &self->separatorWidgets;
+}
+
+//  writes the data member QList<QWidget *> QDockAreaLayout::separatorWidgets
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDockAreaLayout16separatorWidgets(
+    QDockAreaLayout *self,
+    const QList<QWidget *> *value) {
+  self->separatorWidgets = *value;
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

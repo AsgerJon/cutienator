@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals
 from . import QTcpServerPrivate
@@ -38,7 +40,9 @@ class QSctpServerPrivate(QTcpServerPrivate):
 
   Every function of Qt's QSctpServerPrivate that has a ritual and that Python
   can call so far, 2 names in all: 'q_func', 'configureCreatedSocket'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QSctpServerPrivate that Python can read are attributes, 1 in all:
+  'maximumChannelCount'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +87,12 @@ class QSctpServerPrivate(QTcpServerPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSctpServerPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  maximumChannelCount = Field()
 
   #  Virtual Variables
 
@@ -90,9 +100,32 @@ class QSctpServerPrivate(QTcpServerPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @maximumChannelCount.GET
+  def _getMaximumChannelCount(self) -> int:
+    """
+    Reads Qt's data member 'int QSctpServerPrivate::maximumChannelCount'.
+    """
+    #  reads the data member int QSctpServerPrivate::maximumChannelCount
+    return self.uglySide.call(
+        'ritual_get_18QSctpServerPrivate19maximumChannelCount',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @maximumChannelCount.SET
+  def _setMaximumChannelCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QSctpServerPrivate::maximumChannelCount'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumChannelCount', value, int)
+    #  writes the data member int QSctpServerPrivate::maximumChannelCount
+    self.uglySide.call(
+        'ritual_set_18QSctpServerPrivate19maximumChannelCount', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

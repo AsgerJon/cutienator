@@ -11,6 +11,57 @@
     ],
     "ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN39QSSGShaderParticleMaterialKeyPropertiesC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties22m_stringBufferSizeHint": [
+      "long long", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties22m_stringBufferSizeHint": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties16m_isSpriteLinear": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties16m_isSpriteLinear": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties20m_isColorTableLinear": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties20m_isColorTableLinear": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties13m_hasLighting": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties13m_hasLighting": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties16m_isLineParticle": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties16m_isLineParticle": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties10m_isMapped": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties10m_isMapped": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties12m_isAnimated": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties12m_isAnimated": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_39QSSGShaderParticleMaterialKeyProperties9m_oitMSAA": [
+      "address", "address"
+    ],
+    "ritual_set_39QSSGShaderParticleMaterialKeyProperties9m_oitMSAA": [
+      "nothing", "address", "address"
     ]
   }
 }

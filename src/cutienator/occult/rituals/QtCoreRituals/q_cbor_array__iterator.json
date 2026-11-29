@@ -91,6 +91,10 @@
     "ritual_ZgeRKN10QCborArray13ConstIteratorERKNS_8IteratorE": [
       "bool", "address", "address"
     ],
-    "ritual_ZN10QCborArray8IteratorD1Ev": ["nothing", "address"]
+    "ritual_ZN10QCborArray8IteratorD1Ev": ["nothing", "address"],
+    "ritual_get_10QCborArray8Iterator4item": ["address", "address"],
+    "ritual_set_10QCborArray8Iterator4item": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -5,6 +5,14 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN11QQmlJSScope14AnnotatedScopeD1Ev": ["nothing", "address"]
+    "ritual_ZN11QQmlJSScope14AnnotatedScopeD1Ev": ["nothing", "address"],
+    "ritual_ZN11QQmlJSScope14AnnotatedScopeC1Ev": ["address"],
+    "ritual_ZN11QQmlJSScope14AnnotatedScopeC1ERKS0_": ["address", "address"],
+    "ritual_get_11QQmlJSScope14AnnotatedScope18extensionSpecifier": [
+      "int", "address"
+    ],
+    "ritual_set_11QQmlJSScope14AnnotatedScope18extensionSpecifier": [
+      "nothing", "address", "int"
+    ]
   }
 }

@@ -131,3 +131,47 @@ void ritual_own_ZN14QTabBarPrivate3Tab15TabBarAnimation11updateStateEN18QAbstrac
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(tabbar)
 #endif  // QT_CONFIG(tabbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(animation)
+
+//  reads the data member Tab * QTabBarPrivate::Tab::TabBarAnimation::tab
+extern "C" Q_DECL_EXPORT
+QTabBarPrivate::Tab *ritual_get_14QTabBarPrivate3Tab15TabBarAnimation3tab(
+    QTabBarPrivate::Tab::TabBarAnimation *self) {
+  return self->tab;
+}
+
+//  writes the data member Tab * QTabBarPrivate::Tab::TabBarAnimation::tab
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab15TabBarAnimation3tab(
+    QTabBarPrivate::Tab::TabBarAnimation *self,
+    QTabBarPrivate::Tab *value) {
+  self->tab = value;
+}
+
+//  reads the data member QTabBarPrivate *
+//      QTabBarPrivate::Tab::TabBarAnimation::priv
+extern "C" Q_DECL_EXPORT
+QTabBarPrivate *ritual_get_14QTabBarPrivate3Tab15TabBarAnimation4priv(
+    QTabBarPrivate::Tab::TabBarAnimation *self) {
+  return self->priv;
+}
+
+//  writes the data member QTabBarPrivate *
+//      QTabBarPrivate::Tab::TabBarAnimation::priv
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QTabBarPrivate3Tab15TabBarAnimation4priv(
+    QTabBarPrivate::Tab::TabBarAnimation *self,
+    QTabBarPrivate *value) {
+  self->priv = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(tabbar)

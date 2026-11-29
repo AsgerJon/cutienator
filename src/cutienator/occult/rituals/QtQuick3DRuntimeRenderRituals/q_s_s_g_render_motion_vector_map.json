@@ -27,6 +27,9 @@
     ],
     "ritual_ZN25QSSGRenderMotionVectorMap22loadAndReleaseIfNeededERKSt10shared_ptrI21QSSGRenderTextureDataE5QSize": [
       "address", "address", "address", "address"
+    ],
+    "ritual_get_25QSSGRenderMotionVectorMap9m_context": [
+      "address", "address"
     ]
   }
 }

@@ -358,3 +358,49 @@ bool ritual_take_qdesigner_internal_QDesignerMimeData(
     void *call) {
   return static_cast<Cuteqdesigner_internal_QDesignerMimeData *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QDesignerDnDItems
+//      qdesigner_internal::QDesignerMimeData::m_items
+extern "C" Q_DECL_EXPORT
+QList<QDesignerDnDItemInterface *> *ritual_get_18qdesigner_internal17QDesignerMimeData7m_items(
+    qdesigner_internal::QDesignerMimeData *self) {
+  return new QList<QDesignerDnDItemInterface *>(self->m_items);
+}
+
+//  reads the data member QPoint
+//      qdesigner_internal::QDesignerMimeData::m_globalStartPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal17QDesignerMimeData16m_globalStartPos(
+    qdesigner_internal::QDesignerMimeData *self) {
+  return &self->m_globalStartPos;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::QDesignerMimeData::m_globalStartPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17QDesignerMimeData16m_globalStartPos(
+    qdesigner_internal::QDesignerMimeData *self,
+    const QPoint *value) {
+  self->m_globalStartPos = *value;
+}
+
+//  reads the data member QPoint
+//      qdesigner_internal::QDesignerMimeData::m_hotSpot
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18qdesigner_internal17QDesignerMimeData9m_hotSpot(
+    qdesigner_internal::QDesignerMimeData *self) {
+  return &self->m_hotSpot;
+}
+
+//  writes the data member QPoint
+//      qdesigner_internal::QDesignerMimeData::m_hotSpot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal17QDesignerMimeData9m_hotSpot(
+    qdesigner_internal::QDesignerMimeData *self,
+    const QPoint *value) {
+  self->m_hotSpot = *value;
+}

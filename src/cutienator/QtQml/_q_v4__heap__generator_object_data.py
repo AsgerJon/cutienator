@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
+from . import QV4
 
 
 class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
@@ -31,9 +38,10 @@ class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QV4::Heap::GeneratorObjectData yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QV4::Heap::GeneratorObjectData yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::Heap::GeneratorObjectData that Python can read are attributes, 2 in
+  all: 'state', 'cppFrame'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +86,13 @@ class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::Heap::GeneratorObjectData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  state = Field()
+  cppFrame = Field()
 
   #  Virtual Variables
 
@@ -85,9 +100,73 @@ class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @state.GET
+  def _getState(self) -> QV4.GeneratorState:
+    """
+    Reads Qt's data member 'QV4::GeneratorState
+    QV4::Heap::GeneratorObjectData::state'.
+    """
+    #  reads the data member GeneratorState
+    #      QV4::Heap::GeneratorObjectData::state
+    return QV4.GeneratorState(self._callAs(
+        'QV4::Heap::GeneratorObjectData',
+        'ritual_get_3QV44Heap19GeneratorObjectData5state',
+    ))
+
+  @cppFrame.GET
+  def _getCppFrame(self) -> QV4.JSTypesStackFrame:
+    """
+    Reads Qt's data member 'QV4::JSTypesStackFrame
+    QV4::Heap::GeneratorObjectData::cppFrame' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QV4::Heap::GeneratorObjectData. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member JSTypesStackFrame
+    #      QV4::Heap::GeneratorObjectData::cppFrame
+    address = self._callAs(
+        'QV4::Heap::GeneratorObjectData',
+        'ritual_get_3QV44Heap19GeneratorObjectData8cppFrame',
+    )
+    return QV4.JSTypesStackFrame._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @state.SET
+  def _setState(self, value: QV4.GeneratorState) -> None:
+    """
+    Writes Qt's data member 'QV4::GeneratorState
+    QV4::Heap::GeneratorObjectData::state'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.GeneratorState):
+      raise TypeException('state', value, QV4.GeneratorState)
+    #  writes the data member GeneratorState
+    #      QV4::Heap::GeneratorObjectData::state
+    self._callAs(
+        'QV4::Heap::GeneratorObjectData',
+        'ritual_set_3QV44Heap19GeneratorObjectData5state',
+        value.value,
+    )
+
+  @cppFrame.SET
+  def _setCppFrame(self, value: QV4.JSTypesStackFrame) -> None:
+    """
+    Writes Qt's data member 'QV4::JSTypesStackFrame
+    QV4::Heap::GeneratorObjectData::cppFrame'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.JSTypesStackFrame):
+      raise TypeException('cppFrame', value, QV4.JSTypesStackFrame)
+    #  writes the data member JSTypesStackFrame
+    #      QV4::Heap::GeneratorObjectData::cppFrame
+    self._callAs(
+        'QV4::Heap::GeneratorObjectData',
+        'ritual_set_3QV44Heap19GeneratorObjectData8cppFrame',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +176,61 @@ class GeneratorObjectData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GeneratorObjectData:
+    """
+    Gives a new QV4::Heap::GeneratorObjectData made by Qt's copy constructor:
+    a C++ QV4::Heap::GeneratorObjectData of its own, which Python owns,
+    holding what this one holds.
+    """
+    return GeneratorObjectData(self)
+
+  def __deepcopy__(self, memo: dict) -> GeneratorObjectData:
+    """As '__copy__': C++ copies a QV4::Heap::GeneratorObjectData whole."""
+    return GeneratorObjectData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::GeneratorObjectData::GeneratorObjectData()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-generatorobjectdata.html
+    """
+    #  QV4::Heap::GeneratorObjectData::GeneratorObjectData()
+    self._noteCreation(GeneratorObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap19GeneratorObjectDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GeneratorObjectData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::Heap::GeneratorObjectData::GeneratorObjectData(const
+    QV4::Heap::GeneratorObjectData &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-heap-generatorobjectdata.html
+
+    Parameters
+    ----------
+
+    other : GeneratorObjectData
+      Passed on as a value: Qt reads the C++ QV4::Heap::GeneratorObjectData,
+      which stays Python's own.
+    """
+    #  QV4::Heap::GeneratorObjectData::GeneratorObjectData(const
+    #      QV4::Heap::GeneratorObjectData &other)
+    self._noteCreation(GeneratorObjectData, lambda: Rituals.call(
+        'ritual_ZN3QV44Heap19GeneratorObjectDataC1ERKS1_',
+        self._valueOf(other, 'QV4::Heap::GeneratorObjectData'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -56,7 +59,9 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
 
   Every function of Qt's QSvgViewportFillStyle that has a ritual and that
   Python can call so far, 4 names in all: 'apply', 'revert', 'type',
-  'qbrush'. It can be made from Python, in 1 way; see '__init__'.
+  'qbrush'. It can be made from Python, in 2 ways; see '__init__'. The data
+  members of Qt's QSvgViewportFillStyle that Python can read are attributes,
+  2 in all: 'm_viewportFill', 'm_oldFill'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -112,12 +117,49 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSvgViewportFillStyle, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_viewportFill = Field()
+  m_oldFill = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_viewportFill.GET
+  def _getM_viewportFill(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QSvgViewportFillStyle::m_viewportFill' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgViewportFillStyle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QSvgViewportFillStyle::m_viewportFill
+    address = self.uglySide.call(
+        'ritual_get_21QSvgViewportFillStyle14m_viewportFill',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
+
+  @m_oldFill.GET
+  def _getM_oldFill(self) -> QBrush:
+    """
+    Reads Qt's data member 'QBrush QSvgViewportFillStyle::m_oldFill' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QSvgViewportFillStyle. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QBrush QSvgViewportFillStyle::m_oldFill
+    address = self.uglySide.call(
+        'ritual_get_21QSvgViewportFillStyle9m_oldFill',
+    )
+    from ..QtGui import QBrush
+    return QBrush._cuteInside(address, self)
 
   def type(self) -> QSvgStyleProperty.Type:
     """
@@ -162,6 +204,35 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_viewportFill.SET
+  def _setM_viewportFill(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QSvgViewportFillStyle::m_viewportFill'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_viewportFill', value, QBrush)
+    #  writes the data member QBrush QSvgViewportFillStyle::m_viewportFill
+    self.uglySide.call(
+        'ritual_set_21QSvgViewportFillStyle14m_viewportFill',
+        self._valueOf(value),
+    )
+
+  @m_oldFill.SET
+  def _setM_oldFill(self, value: QBrush) -> None:
+    """
+    Writes Qt's data member 'QBrush QSvgViewportFillStyle::m_oldFill'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QBrush
+    if not isinstance(value, QBrush):
+      raise TypeException('m_oldFill', value, QBrush)
+    #  writes the data member QBrush QSvgViewportFillStyle::m_oldFill
+    self.uglySide.call(
+        'ritual_set_21QSvgViewportFillStyle9m_oldFill', self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -169,6 +240,18 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QSvgViewportFillStyle:
+    """
+    Gives a new QSvgViewportFillStyle made by Qt's copy constructor: a C++
+    QSvgViewportFillStyle of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSvgViewportFillStyle(self)
+
+  def __deepcopy__(self, memo: dict) -> QSvgViewportFillStyle:
+    """As '__copy__': C++ copies a QSvgViewportFillStyle whole."""
+    return QSvgViewportFillStyle(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +277,29 @@ class QSvgViewportFillStyle(QSvgStyleProperty):
     #  QSvgViewportFillStyle::QSvgViewportFillStyle(const QBrush &brush)
     self._noteCreation(QSvgViewportFillStyle, lambda: Rituals.call(
         'ritual_ZN21QSvgViewportFillStyleC1ERK6QBrush', self._valueOf(brush),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSvgViewportFillStyle) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSvgViewportFillStyle::QSvgViewportFillStyle(const QSvgViewportFillStyle
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsvgviewportfillstyle.html#QSvgViewportFillStyle
+
+    Parameters
+    ----------
+
+    other : QSvgViewportFillStyle
+      Passed on as a value: Qt reads the C++ QSvgViewportFillStyle, which
+      stays Python's own.
+    """
+    #  QSvgViewportFillStyle::QSvgViewportFillStyle(const
+    #      QSvgViewportFillStyle &other)
+    self._noteCreation(QSvgViewportFillStyle, lambda: Rituals.call(
+        'ritual_ZN21QSvgViewportFillStyleC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

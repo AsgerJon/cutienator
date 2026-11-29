@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickAbstractAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -52,7 +55,9 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
   Every function of Qt's QQuickAnimationGroupPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'q_func',
   'restartFromCurrentLoop', 'animationCurrentLoopChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickAnimationGroupPrivate that Python can read are attributes, 2 in all:
+  'animations', 'animationDirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -120,6 +125,13 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickAnimationGroupPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  animations = Field()
+  animationDirty = Field()
 
   #  Virtual Variables
 
@@ -127,9 +139,71 @@ class QQuickAnimationGroupPrivate(QQuickAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @animations.GET
+  def _getAnimations(self) -> QList[QQuickAbstractAnimation]:
+    """
+    Reads Qt's data member 'QList<QQuickAbstractAnimation *>
+    QQuickAnimationGroupPrivate::animations' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickAnimationGroupPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickAbstractAnimation *>
+    #      QQuickAnimationGroupPrivate::animations
+    address = self.uglySide.call(
+        'ritual_get_27QQuickAnimationGroupPrivate10animations',
+    )
+    from . import QQuickAbstractAnimation
+    return QList[QQuickAbstractAnimation]._cuteInside(address, self)
+
+  @animationDirty.GET
+  def _getAnimationDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickAnimationGroupPrivate::animationDirty'.
+    """
+    #  reads the data member bool QQuickAnimationGroupPrivate::animationDirty
+    return self.uglySide.call(
+        'ritual_get_27QQuickAnimationGroupPrivate14animationDirty',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @animations.SET
+  def _setAnimations(self, value: QList[QQuickAbstractAnimation]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickAbstractAnimation *>
+    QQuickAnimationGroupPrivate::animations'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QQuickAbstractAnimation
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickAbstractAnimation](value)
+    if not isinstance(value, QList[QQuickAbstractAnimation]):
+      raise TypeException(
+          'animations', value, QList[QQuickAbstractAnimation])
+    #  writes the data member QList<QQuickAbstractAnimation *>
+    #      QQuickAnimationGroupPrivate::animations
+    self.uglySide.call(
+        'ritual_set_27QQuickAnimationGroupPrivate10animations',
+        self._valueOf(value),
+    )
+
+  @animationDirty.SET
+  def _setAnimationDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickAnimationGroupPrivate::animationDirty'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('animationDirty', value, bool)
+    #  writes the data member bool
+    #      QQuickAnimationGroupPrivate::animationDirty
+    self.uglySide.call(
+        'ritual_set_27QQuickAnimationGroupPrivate14animationDirty', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -23,6 +23,72 @@
     ],
     "ritual_take_Qt3DExtras_QTorusGeometryPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate7m_rings": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate7m_rings": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate8m_slices": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate8m_slices": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate8m_radius": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate8m_radius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate13m_minorRadius": [
+      "float", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate13m_minorRadius": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate19m_positionAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate19m_positionAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate17m_normalAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate17m_normalAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate19m_texCoordAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate19m_texCoordAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate18m_tangentAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate18m_tangentAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate16m_indexAttribute": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate16m_indexAttribute": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate14m_vertexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate14m_vertexBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DExtras21QTorusGeometryPrivate13m_indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DExtras21QTorusGeometryPrivate13m_indexBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

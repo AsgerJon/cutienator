@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -46,7 +48,10 @@ class ObjectPicker(Qt3DRender.Render.BackendNode):
   and that Python can call so far, 9 names in all: 'cleanup',
   'syncFromFrontEnd', 'isPressed', 'isHoverEnabled', 'isDragEnabled',
   'setPressed', 'setPriority', 'priority', 'notifyJob'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::ObjectPicker that Python can read are attributes, 4 in
+  all: 'm_priority', 'm_isPressed', 'm_hoverEnabled', 'm_dragEnabled'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,12 +94,68 @@ class ObjectPicker(Qt3DRender.Render.BackendNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::ObjectPicker, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_priority = Field()
+  m_isPressed = Field()
+  m_hoverEnabled = Field()
+  m_dragEnabled = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_priority.GET
+  def _getM_priority(self) -> int:
+    """
+    Reads Qt's data member 'int
+    Qt3DRender::Render::ObjectPicker::m_priority'.
+    """
+    #  reads the data member int Qt3DRender::Render::ObjectPicker::m_priority
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ObjectPicker10m_priority',
+    )
+
+  @m_isPressed.GET
+  def _getM_isPressed(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::ObjectPicker::m_isPressed'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::ObjectPicker::m_isPressed
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ObjectPicker11m_isPressed',
+    )
+
+  @m_hoverEnabled.GET
+  def _getM_hoverEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::ObjectPicker::m_hoverEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::ObjectPicker::m_hoverEnabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ObjectPicker14m_hoverEnabled',
+    )
+
+  @m_dragEnabled.GET
+  def _getM_dragEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::Render::ObjectPicker::m_dragEnabled'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::Render::ObjectPicker::m_dragEnabled
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render12ObjectPicker13m_dragEnabled',
+    )
 
   def isPressed(self) -> bool:
     """
@@ -149,6 +210,67 @@ class ObjectPicker(Qt3DRender.Render.BackendNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_priority.SET
+  def _setM_priority(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    Qt3DRender::Render::ObjectPicker::m_priority'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_priority', value, int)
+    #  writes the data member int
+    #      Qt3DRender::Render::ObjectPicker::m_priority
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ObjectPicker10m_priority', value,
+    )
+
+  @m_isPressed.SET
+  def _setM_isPressed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::ObjectPicker::m_isPressed'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isPressed', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::ObjectPicker::m_isPressed
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ObjectPicker11m_isPressed', value,
+    )
+
+  @m_hoverEnabled.SET
+  def _setM_hoverEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::ObjectPicker::m_hoverEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hoverEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::ObjectPicker::m_hoverEnabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ObjectPicker14m_hoverEnabled',
+        value,
+    )
+
+  @m_dragEnabled.SET
+  def _setM_dragEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::Render::ObjectPicker::m_dragEnabled'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dragEnabled', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::Render::ObjectPicker::m_dragEnabled
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render12ObjectPicker13m_dragEnabled', value,
+    )
 
   @overload(bool)
   def setPressed(self, pressed: bool) -> None:

@@ -96,3 +96,32 @@ void ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionD1Ev(
     QGuiApplicationPrivate::QLastCursorPosition *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QGuiApplicationPrivate::QLastCursorPosition::QLastCursorPosition(const
+//      QGuiApplicationPrivate::QLastCursorPosition &other)
+extern "C" Q_DECL_EXPORT
+QGuiApplicationPrivate::QLastCursorPosition *ritual_ZN22QGuiApplicationPrivate19QLastCursorPositionC1ERKS0_(
+    const QGuiApplicationPrivate::QLastCursorPosition *other) {
+  return new QGuiApplicationPrivate::QLastCursorPosition(*other);
+}
+
+//  reads the data member QPointF
+//      QGuiApplicationPrivate::QLastCursorPosition::thePoint
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_22QGuiApplicationPrivate19QLastCursorPosition8thePoint(
+    QGuiApplicationPrivate::QLastCursorPosition *self) {
+  return &self->thePoint;
+}
+
+//  writes the data member QPointF
+//      QGuiApplicationPrivate::QLastCursorPosition::thePoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QGuiApplicationPrivate19QLastCursorPosition8thePoint(
+    QGuiApplicationPrivate::QLastCursorPosition *self,
+    const QPointF *value) {
+  self->thePoint = *value;
+}

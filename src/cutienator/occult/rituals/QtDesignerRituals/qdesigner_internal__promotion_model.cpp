@@ -391,3 +391,24 @@ void ritual_ZN18qdesigner_internal14PromotionModel17initializeHeadersEv(
     qdesigner_internal::PromotionModel *self) {
   self->initializeHeaders();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::PromotionModel::m_core
+extern "C" Q_DECL_EXPORT
+QDesignerFormEditorInterface *ritual_get_18qdesigner_internal14PromotionModel6m_core(
+    qdesigner_internal::PromotionModel *self) {
+  return self->m_core;
+}
+
+//  writes the data member QDesignerFormEditorInterface *
+//      qdesigner_internal::PromotionModel::m_core
+extern "C" Q_DECL_EXPORT
+void ritual_set_18qdesigner_internal14PromotionModel6m_core(
+    qdesigner_internal::PromotionModel *self,
+    QDesignerFormEditorInterface *value) {
+  self->m_core = value;
+}

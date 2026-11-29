@@ -14,3 +14,34 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 #endif  // defined(Q_OS_MACOS) || defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qcolor.h>
+
+//  QStyleOptionFocusRect &QQC2::QStyleOptionFocusRect::operator=(const
+//      QStyleOptionFocusRect &a0)
+extern "C" Q_DECL_EXPORT
+QQC2::QStyleOptionFocusRect *ritual_ZN4QQC221QStyleOptionFocusRectaSERKS0_(
+    QQC2::QStyleOptionFocusRect *self,
+    const QQC2::QStyleOptionFocusRect *a0) {
+  return &(self->operator=(*a0));
+}
+
+//  reads the data member QColor QQC2::QStyleOptionFocusRect::backgroundColor
+extern "C" Q_DECL_EXPORT
+QColor *ritual_get_4QQC221QStyleOptionFocusRect15backgroundColor(
+    QQC2::QStyleOptionFocusRect *self) {
+  return &self->backgroundColor;
+}
+
+//  writes the data member QColor
+//      QQC2::QStyleOptionFocusRect::backgroundColor
+extern "C" Q_DECL_EXPORT
+void ritual_set_4QQC221QStyleOptionFocusRect15backgroundColor(
+    QQC2::QStyleOptionFocusRect *self,
+    const QColor *value) {
+  self->backgroundColor = *value;
+}

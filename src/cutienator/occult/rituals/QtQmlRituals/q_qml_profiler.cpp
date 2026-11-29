@@ -361,3 +361,54 @@ long long ritual_ZN12QQmlProfiler2idI7QObjectEEyPKT_(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  reads the data member quint64 QQmlProfiler::featuresEnabled
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_12QQmlProfiler15featuresEnabled(QQmlProfiler *self) {
+  return self->featuresEnabled;
+}
+
+//  writes the data member quint64 QQmlProfiler::featuresEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlProfiler15featuresEnabled(
+    QQmlProfiler *self,
+    quint64 value) {
+  self->featuresEnabled = value;
+}
+
+//  reads the data member QElapsedTimer QQmlProfiler::m_timer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_12QQmlProfiler7m_timer(QQmlProfiler *self) {
+  return &self->m_timer;
+}
+
+//  writes the data member QElapsedTimer QQmlProfiler::m_timer
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlProfiler7m_timer(
+    QQmlProfiler *self,
+    const QElapsedTimer *value) {
+  self->m_timer = *value;
+}
+
+//  reads the data member QList<QQmlProfilerData> QQmlProfiler::m_data
+extern "C" Q_DECL_EXPORT
+QList<QQmlProfilerData> *ritual_get_12QQmlProfiler6m_data(
+    QQmlProfiler *self) {
+  return &self->m_data;
+}
+
+//  writes the data member QList<QQmlProfilerData> QQmlProfiler::m_data
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QQmlProfiler6m_data(
+    QQmlProfiler *self,
+    const QList<QQmlProfilerData> *value) {
+  self->m_data = *value;
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

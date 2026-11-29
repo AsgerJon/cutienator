@@ -15,17 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum
 from ..occult import Rituals
-from ..QtCore import QList
+from ..QtCore import QList, QMetaObject
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QMetaObject
   from ..QtGui import QQuaternion, QVector3D
   from . import QQuick3DXrHandInput
 
@@ -52,6 +53,9 @@ class QQuick3DXrController(QQuick3DNode):
   'actionMapperChanged', 'poseSpaceChanged', 'pokePositionChanged',
   'jointPositionsChanged', 'jointRotationsChanged', 'jointDataUpdated',
   'isActiveChanged'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QQuick3DXrController that Python can read are
+  attributes, 5 in all: 'm_controller', 'm_isActiveConnection',
+  'm_poseSpace', 'm_pokePosition', 'm_isActive'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +175,84 @@ class QQuick3DXrController(QQuick3DNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DXrController, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_controller = Field()
+  m_isActiveConnection = Field()
+  m_poseSpace = Field()
+  m_pokePosition = Field()
+  m_isActive = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_controller.GET
+  def _getM_controller(self) -> Controller:
+    """
+    Reads Qt's data member 'QQuick3DXrController::Controller
+    QQuick3DXrController::m_controller'.
+    """
+    #  reads the data member Controller QQuick3DXrController::m_controller
+    return QQuick3DXrController.Controller(self.uglySide.call(
+        'ritual_get_20QQuick3DXrController12m_controller',
+    ))
+
+  @m_isActiveConnection.GET
+  def _getM_isActiveConnection(self) -> QMetaObject.Connection:
+    """
+    Reads Qt's data member 'QMetaObject::Connection
+    QQuick3DXrController::m_isActiveConnection' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DXrController. It keeps this object alive while it is held.
+    """
+    #  reads the data member QMetaObject::Connection
+    #      QQuick3DXrController::m_isActiveConnection
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DXrController20m_isActiveConnection',
+    )
+    return QMetaObject.Connection._cuteInside(address, self)
+
+  @m_poseSpace.GET
+  def _getM_poseSpace(self) -> HandPoseSpace:
+    """
+    Reads Qt's data member 'QQuick3DXrController::HandPoseSpace
+    QQuick3DXrController::m_poseSpace'.
+    """
+    #  reads the data member HandPoseSpace QQuick3DXrController::m_poseSpace
+    return QQuick3DXrController.HandPoseSpace(self.uglySide.call(
+        'ritual_get_20QQuick3DXrController11m_poseSpace',
+    ))
+
+  @m_pokePosition.GET
+  def _getM_pokePosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QQuick3DXrController::m_pokePosition'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuick3DXrController. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QVector3D QQuick3DXrController::m_pokePosition
+    address = self.uglySide.call(
+        'ritual_get_20QQuick3DXrController14m_pokePosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_isActive.GET
+  def _getM_isActive(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DXrController::m_isActive'.
+    """
+    #  reads the data member bool QQuick3DXrController::m_isActive
+    return self.uglySide.call(
+        'ritual_get_20QQuick3DXrController10m_isActive',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -196,7 +272,6 @@ class QQuick3DXrController(QQuick3DNode):
     address = self.uglySide.call(
         'ritual_ZNK20QQuick3DXrController10metaObjectEv',
     )
-    from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
   def controller(self) -> Controller:
@@ -335,6 +410,81 @@ class QQuick3DXrController(QQuick3DNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_controller.SET
+  def _setM_controller(self, value: Controller) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrController::Controller
+    QQuick3DXrController::m_controller'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrController.Controller):
+      raise TypeException(
+          'm_controller', value, QQuick3DXrController.Controller)
+    #  writes the data member Controller QQuick3DXrController::m_controller
+    self.uglySide.call(
+        'ritual_set_20QQuick3DXrController12m_controller', value.value,
+    )
+
+  @m_isActiveConnection.SET
+  def _setM_isActiveConnection(self, value: QMetaObject.Connection) -> None:
+    """
+    Writes Qt's data member 'QMetaObject::Connection
+    QQuick3DXrController::m_isActiveConnection'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QMetaObject.Connection):
+      raise TypeException(
+          'm_isActiveConnection', value, QMetaObject.Connection)
+    #  writes the data member QMetaObject::Connection
+    #      QQuick3DXrController::m_isActiveConnection
+    self.uglySide.call(
+        'ritual_set_20QQuick3DXrController20m_isActiveConnection',
+        self._valueOf(value),
+    )
+
+  @m_poseSpace.SET
+  def _setM_poseSpace(self, value: HandPoseSpace) -> None:
+    """
+    Writes Qt's data member 'QQuick3DXrController::HandPoseSpace
+    QQuick3DXrController::m_poseSpace'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DXrController.HandPoseSpace):
+      raise TypeException(
+          'm_poseSpace', value, QQuick3DXrController.HandPoseSpace)
+    #  writes the data member HandPoseSpace QQuick3DXrController::m_poseSpace
+    self.uglySide.call(
+        'ritual_set_20QQuick3DXrController11m_poseSpace', value.value,
+    )
+
+  @m_pokePosition.SET
+  def _setM_pokePosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QQuick3DXrController::m_pokePosition'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_pokePosition', value, QVector3D)
+    #  writes the data member QVector3D QQuick3DXrController::m_pokePosition
+    self.uglySide.call(
+        'ritual_set_20QQuick3DXrController14m_pokePosition',
+        self._valueOf(value),
+    )
+
+  @m_isActive.SET
+  def _setM_isActive(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DXrController::m_isActive'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isActive', value, bool)
+    #  writes the data member bool QQuick3DXrController::m_isActive
+    self.uglySide.call(
+        'ritual_set_20QQuick3DXrController10m_isActive', value,
+    )
 
   @overload(Controller)
   def setController(self, newController: Controller) -> None:

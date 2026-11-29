@@ -25,6 +25,10 @@
     ],
     "ritual_drop_QSvgAnimatedPropertyFloat__QList_qreal": [
       "nothing", "address"
+    ],
+    "ritual_get_25QSvgAnimatedPropertyFloat8m_values": ["address", "address"],
+    "ritual_set_25QSvgAnimatedPropertyFloat8m_values": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -18,6 +18,18 @@
     "ritual_ZN19VideoTransformation14appendRotationEj": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN19VideoTransformationD1Ev": ["nothing", "address"]
+    "ritual_ZN19VideoTransformationD1Ev": ["nothing", "address"],
+    "ritual_ZN19VideoTransformationC1Ev": ["address"],
+    "ritual_ZN19VideoTransformationC1ERKS_": ["address", "address"],
+    "ritual_get_19VideoTransformation8rotation": ["int", "address"],
+    "ritual_set_19VideoTransformation8rotation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_19VideoTransformation33mirroredHorizontallyAfterRotation": [
+      "bool", "address"
+    ],
+    "ritual_set_19VideoTransformation33mirroredHorizontallyAfterRotation": [
+      "nothing", "address", "bool"
+    ]
   }
 }

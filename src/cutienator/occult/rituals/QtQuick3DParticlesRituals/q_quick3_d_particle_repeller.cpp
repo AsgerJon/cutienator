@@ -164,3 +164,52 @@ void ritual_own_ZN24QQuick3DParticleRepeller14affectParticleERK20QQuick3DParticl
       d,
       time);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member float QQuick3DParticleRepeller::m_radius
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DParticleRepeller8m_radius(
+    QQuick3DParticleRepeller *self) {
+  return self->m_radius;
+}
+
+//  writes the data member float QQuick3DParticleRepeller::m_radius
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleRepeller8m_radius(
+    QQuick3DParticleRepeller *self,
+    float value) {
+  self->m_radius = value;
+}
+
+//  reads the data member float QQuick3DParticleRepeller::m_outerRadius
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DParticleRepeller13m_outerRadius(
+    QQuick3DParticleRepeller *self) {
+  return self->m_outerRadius;
+}
+
+//  writes the data member float QQuick3DParticleRepeller::m_outerRadius
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleRepeller13m_outerRadius(
+    QQuick3DParticleRepeller *self,
+    float value) {
+  self->m_outerRadius = value;
+}
+
+//  reads the data member float QQuick3DParticleRepeller::m_strength
+extern "C" Q_DECL_EXPORT
+float ritual_get_24QQuick3DParticleRepeller10m_strength(
+    QQuick3DParticleRepeller *self) {
+  return self->m_strength;
+}
+
+//  writes the data member float QQuick3DParticleRepeller::m_strength
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQuick3DParticleRepeller10m_strength(
+    QQuick3DParticleRepeller *self,
+    float value) {
+  self->m_strength = value;
+}

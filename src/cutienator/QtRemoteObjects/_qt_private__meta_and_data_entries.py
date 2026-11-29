@@ -15,6 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QtPrivate
 
 
@@ -35,9 +42,10 @@ class MetaAndDataEntries(QtPrivate.DataEntries):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::MetaAndDataEntries yet. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  No function of Qt's QtPrivate::MetaAndDataEntries yet. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QtPrivate::MetaAndDataEntries that Python can read are attributes, 2 in
+  all: 'roles', 'size'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +90,13 @@ class MetaAndDataEntries(QtPrivate.DataEntries):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtPrivate::MetaAndDataEntries, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  roles = Field()
+  size = Field()
 
   #  Virtual Variables
 
@@ -89,9 +104,70 @@ class MetaAndDataEntries(QtPrivate.DataEntries):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @roles.GET
+  def _getRoles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QtPrivate::MetaAndDataEntries::roles'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QtPrivate::MetaAndDataEntries. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QList<int> QtPrivate::MetaAndDataEntries::roles
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate18MetaAndDataEntries5roles',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @size.GET
+  def _getSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QtPrivate::MetaAndDataEntries::size' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QtPrivate::MetaAndDataEntries. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QSize QtPrivate::MetaAndDataEntries::size
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate18MetaAndDataEntries4size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @roles.SET
+  def _setRoles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QtPrivate::MetaAndDataEntries::roles'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('roles', value, QList[int])
+    #  writes the data member QList<int> QtPrivate::MetaAndDataEntries::roles
+    self.uglySide.call(
+        'ritual_set_9QtPrivate18MetaAndDataEntries5roles',
+        self._valueOf(value),
+    )
+
+  @size.SET
+  def _setSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QtPrivate::MetaAndDataEntries::size'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('size', value, QSize)
+    #  writes the data member QSize QtPrivate::MetaAndDataEntries::size
+    self.uglySide.call(
+        'ritual_set_9QtPrivate18MetaAndDataEntries4size',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -101,9 +177,60 @@ class MetaAndDataEntries(QtPrivate.DataEntries):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> MetaAndDataEntries:
+    """
+    Gives a new QtPrivate::MetaAndDataEntries made by Qt's copy constructor:
+    a C++ QtPrivate::MetaAndDataEntries of its own, which Python owns,
+    holding what this one holds.
+    """
+    return MetaAndDataEntries(self)
+
+  def __deepcopy__(self, memo: dict) -> MetaAndDataEntries:
+    """As '__copy__': C++ copies a QtPrivate::MetaAndDataEntries whole."""
+    return MetaAndDataEntries(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::MetaAndDataEntries::MetaAndDataEntries()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-metaanddataentries.html
+    """
+    #  QtPrivate::MetaAndDataEntries::MetaAndDataEntries()
+    self._noteCreation(MetaAndDataEntries, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate18MetaAndDataEntriesC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MetaAndDataEntries) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::MetaAndDataEntries::MetaAndDataEntries(const
+    QtPrivate::MetaAndDataEntries &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-metaanddataentries.html
+
+    Parameters
+    ----------
+
+    other : MetaAndDataEntries
+      Passed on as a value: Qt reads the C++ QtPrivate::MetaAndDataEntries,
+      which stays Python's own.
+    """
+    #  QtPrivate::MetaAndDataEntries::MetaAndDataEntries(const
+    #      QtPrivate::MetaAndDataEntries &other)
+    self._noteCreation(MetaAndDataEntries, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate18MetaAndDataEntriesC1ERKS0_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

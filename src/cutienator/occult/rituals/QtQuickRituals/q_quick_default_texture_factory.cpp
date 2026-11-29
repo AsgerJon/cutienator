@@ -261,3 +261,37 @@ QImage *ritual_own_ZNK27QQuickDefaultTextureFactory5imageEv(
     const QQuickDefaultTextureFactory *self) {
   return new QImage(self->QQuickDefaultTextureFactory::image());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QImage QQuickDefaultTextureFactory::im
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_27QQuickDefaultTextureFactory2im(
+    QQuickDefaultTextureFactory *self) {
+  return &self->im;
+}
+
+//  writes the data member QImage QQuickDefaultTextureFactory::im
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickDefaultTextureFactory2im(
+    QQuickDefaultTextureFactory *self,
+    const QImage *value) {
+  self->im = *value;
+}
+
+//  reads the data member QSize QQuickDefaultTextureFactory::size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_27QQuickDefaultTextureFactory4size(
+    QQuickDefaultTextureFactory *self) {
+  return &self->size;
+}
+
+//  writes the data member QSize QQuickDefaultTextureFactory::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QQuickDefaultTextureFactory4size(
+    QQuickDefaultTextureFactory *self,
+    const QSize *value) {
+  self->size = *value;
+}

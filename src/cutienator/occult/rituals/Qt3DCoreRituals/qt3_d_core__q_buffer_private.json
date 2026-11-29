@@ -18,6 +18,22 @@
     "ritual_take_Qt3DCore_QBufferPrivate": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN8Qt3DCore14QBufferPrivate6updateEv": ["nothing", "address"]
+    "ritual_own_ZN8Qt3DCore14QBufferPrivate6updateEv": ["nothing", "address"],
+    "ritual_get_8Qt3DCore14QBufferPrivate6m_data": ["address", "address"],
+    "ritual_set_8Qt3DCore14QBufferPrivate6m_data": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_8Qt3DCore14QBufferPrivate7m_usage": ["int", "address"],
+    "ritual_set_8Qt3DCore14QBufferPrivate7m_usage": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore14QBufferPrivate8m_access": ["int", "address"],
+    "ritual_set_8Qt3DCore14QBufferPrivate8m_access": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_8Qt3DCore14QBufferPrivate7m_dirty": ["bool", "address"],
+    "ritual_set_8Qt3DCore14QBufferPrivate7m_dirty": [
+      "nothing", "address", "bool"
+    ]
   }
 }

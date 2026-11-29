@@ -299,3 +299,63 @@ void ritual_ZN3QV47ESTable19stopObservingShiftsERNS0_13ShiftObserverE(
     QV4::ESTable::ShiftObserver *observer) {
   self->stopObservingShifts(*observer);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ESTable::ESTable(const QV4::ESTable &other)
+extern "C" Q_DECL_EXPORT
+QV4::ESTable *ritual_ZN3QV47ESTableC1ERKS0_(const QV4::ESTable *other) {
+  return new QV4::ESTable(*other);
+}
+
+//  reads the data member Value * QV4::ESTable::m_keys
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV47ESTable6m_keys(QV4::ESTable *self) {
+  return self->m_keys;
+}
+
+//  writes the data member Value * QV4::ESTable::m_keys
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV47ESTable6m_keys(QV4::ESTable *self, QV4::Value *value) {
+  self->m_keys = value;
+}
+
+//  reads the data member Value * QV4::ESTable::m_values
+extern "C" Q_DECL_EXPORT
+QV4::Value *ritual_get_3QV47ESTable8m_values(QV4::ESTable *self) {
+  return self->m_values;
+}
+
+//  writes the data member Value * QV4::ESTable::m_values
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV47ESTable8m_values(
+    QV4::ESTable *self,
+    QV4::Value *value) {
+  self->m_values = value;
+}
+
+//  reads the data member uint QV4::ESTable::m_size
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV47ESTable6m_size(QV4::ESTable *self) {
+  return self->m_size;
+}
+
+//  writes the data member uint QV4::ESTable::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV47ESTable6m_size(QV4::ESTable *self, uint value) {
+  self->m_size = value;
+}
+
+//  reads the data member uint QV4::ESTable::m_capacity
+extern "C" Q_DECL_EXPORT
+uint ritual_get_3QV47ESTable10m_capacity(QV4::ESTable *self) {
+  return self->m_capacity;
+}
+
+//  writes the data member uint QV4::ESTable::m_capacity
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV47ESTable10m_capacity(QV4::ESTable *self, uint value) {
+  self->m_capacity = value;
+}

@@ -58,3 +58,46 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QSGDepthStencilBufferD1Ev(QSGDepthStencilBuffer *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGDepthStencilBuffer::QSGDepthStencilBuffer(const QSGDepthStencilBuffer
+//      &other)
+extern "C" Q_DECL_EXPORT
+QSGDepthStencilBuffer *ritual_ZN21QSGDepthStencilBufferC1ERKS_(
+    const QSGDepthStencilBuffer *other) {
+  return new QSGDepthStencilBuffer(*other);
+}
+
+//  reads the data member QRhiRenderBuffer * QSGDepthStencilBuffer::ds
+extern "C" Q_DECL_EXPORT
+QRhiRenderBuffer *ritual_get_21QSGDepthStencilBuffer2ds(
+    QSGDepthStencilBuffer *self) {
+  return self->ds;
+}
+
+//  writes the data member QRhiRenderBuffer * QSGDepthStencilBuffer::ds
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDepthStencilBuffer2ds(
+    QSGDepthStencilBuffer *self,
+    QRhiRenderBuffer *value) {
+  self->ds = value;
+}
+
+//  reads the data member QSGDefaultRenderContext * QSGDepthStencilBuffer::rc
+extern "C" Q_DECL_EXPORT
+QSGDefaultRenderContext *ritual_get_21QSGDepthStencilBuffer2rc(
+    QSGDepthStencilBuffer *self) {
+  return self->rc;
+}
+
+//  writes the data member QSGDefaultRenderContext *
+//      QSGDepthStencilBuffer::rc
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSGDepthStencilBuffer2rc(
+    QSGDepthStencilBuffer *self,
+    QSGDefaultRenderContext *value) {
+  self->rc = value;
+}

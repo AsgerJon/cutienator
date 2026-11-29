@@ -53,6 +53,11 @@
     "ritual_Zeq12QPixelFormatS_": ["bool", "address", "address"],
     "ritual_Zne12QPixelFormatS_": ["bool", "address", "address"],
     "ritual_Zls6QDebugRK12QPixelFormat": ["address", "address", "address"],
-    "ritual_ZN12QPixelFormatD1Ev": ["nothing", "address"]
+    "ritual_ZN12QPixelFormatD1Ev": ["nothing", "address"],
+    "ritual_ZN12QPixelFormatC1ERKS_": ["address", "address"],
+    "ritual_get_12QPixelFormat4data": ["unsigned long long", "address"],
+    "ritual_set_12QPixelFormat4data": [
+      "nothing", "address", "unsigned long long"
+    ]
   }
 }

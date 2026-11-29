@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class L2CapHeader(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's L2CapHeader yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's L2CapHeader yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's L2CapHeader that Python can read
+  are attributes, 2 in all: 'length', 'channelId'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +81,13 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's L2CapHeader, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  length = Field()
+  channelId = Field()
 
   #  Virtual Variables
 
@@ -80,9 +95,47 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @length.GET
+  def _getLength(self) -> int:
+    """
+    Reads Qt's data member 'quint16 L2CapHeader::length'.
+    """
+    #  reads the data member quint16 L2CapHeader::length
+    return self.uglySide.call('ritual_get_11L2CapHeader6length')
+
+  @channelId.GET
+  def _getChannelId(self) -> int:
+    """
+    Reads Qt's data member 'quint16 L2CapHeader::channelId'.
+    """
+    #  reads the data member quint16 L2CapHeader::channelId
+    return self.uglySide.call('ritual_get_11L2CapHeader9channelId')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @length.SET
+  def _setLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 L2CapHeader::length'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('length', value, int)
+    #  writes the data member quint16 L2CapHeader::length
+    self.uglySide.call('ritual_set_11L2CapHeader6length', value)
+
+  @channelId.SET
+  def _setChannelId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16 L2CapHeader::channelId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('channelId', value, int)
+    #  writes the data member quint16 L2CapHeader::channelId
+    self.uglySide.call('ritual_set_11L2CapHeader9channelId', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +145,53 @@ class L2CapHeader(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> L2CapHeader:
+    """
+    Gives a new L2CapHeader made by Qt's copy constructor: a C++ L2CapHeader
+    of its own, which Python owns, holding what this one holds.
+    """
+    return L2CapHeader(self)
+
+  def __deepcopy__(self, memo: dict) -> L2CapHeader:
+    """As '__copy__': C++ copies a L2CapHeader whole."""
+    return L2CapHeader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'L2CapHeader::L2CapHeader()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/l2capheader.html#L2CapHeader
+    """
+    #  L2CapHeader::L2CapHeader()
+    self._noteCreation(L2CapHeader, lambda: Rituals.call(
+        'ritual_ZN11L2CapHeaderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: L2CapHeader) -> None:
+    """
+    Notes what was given, for Qt's 'L2CapHeader::L2CapHeader(const
+    L2CapHeader &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/l2capheader.html#L2CapHeader
+
+    Parameters
+    ----------
+
+    other : L2CapHeader
+      Passed on as a value: Qt reads the C++ L2CapHeader, which stays
+      Python's own.
+    """
+    #  L2CapHeader::L2CapHeader(const L2CapHeader &other)
+    self._noteCreation(L2CapHeader, lambda: Rituals.call(
+        'ritual_ZN11L2CapHeaderC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

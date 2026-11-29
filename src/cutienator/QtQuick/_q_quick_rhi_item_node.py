@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QSGSimpleTextureNode, QSGTextureProvider
@@ -55,7 +57,10 @@ class QQuickRhiItemNode(QSGTextureProvider, QSGSimpleTextureNode):
   'queryCommandBuffer', 'resetColorBufferObjects',
   'resetRenderTargetObjects', 'isValid', 'scheduleUpdate', 'hasRenderer',
   'setRenderer', 'render'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  function of another class that gives one back. The data members of Qt's
+  QQuickRhiItemNode that Python can read are attributes, 8 in all: 'm_item',
+  'm_window', 'm_pixelSize', 'm_dpr', 'm_rhi', 'm_renderPending',
+  'm_colorTexture', 'm_resolveTexture'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -121,12 +126,114 @@ class QQuickRhiItemNode(QSGTextureProvider, QSGSimpleTextureNode):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickRhiItemNode, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_item = Field()
+  m_window = Field()
+  m_pixelSize = Field()
+  m_dpr = Field()
+  m_rhi = Field()
+  m_renderPending = Field()
+  m_colorTexture = Field()
+  m_resolveTexture = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.GET
+  def _getM_item(self) -> Optional[QQuickRhiItem]:
+    """
+    Reads Qt's data member 'QQuickRhiItem * QQuickRhiItemNode::m_item'.
+    """
+    #  reads the data member QQuickRhiItem * QQuickRhiItemNode::m_item
+    address = self.uglySide.call('ritual_get_17QQuickRhiItemNode6m_item')
+    from . import QQuickRhiItem
+    return QQuickRhiItem._cuteAt(address)
+
+  @m_window.GET
+  def _getM_window(self) -> Optional[QQuickWindow]:
+    """
+    Reads Qt's data member 'QQuickWindow * QQuickRhiItemNode::m_window'.
+    """
+    #  reads the data member QQuickWindow * QQuickRhiItemNode::m_window
+    address = self.uglySide.call('ritual_get_17QQuickRhiItemNode8m_window')
+    from . import QQuickWindow
+    return QQuickWindow._cuteAt(address)
+
+  @m_pixelSize.GET
+  def _getM_pixelSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QQuickRhiItemNode::m_pixelSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuickRhiItemNode. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QQuickRhiItemNode::m_pixelSize
+    address = self.uglySide.call(
+        'ritual_get_17QQuickRhiItemNode11m_pixelSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_dpr.GET
+  def _getM_dpr(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickRhiItemNode::m_dpr'.
+    """
+    #  reads the data member qreal QQuickRhiItemNode::m_dpr
+    return self.uglySide.call('ritual_get_17QQuickRhiItemNode5m_dpr')
+
+  @m_rhi.GET
+  def _getM_rhi(self) -> Optional[QRhi]:
+    """
+    Reads Qt's data member 'QRhi * QQuickRhiItemNode::m_rhi'.
+    """
+    #  reads the data member QRhi * QQuickRhiItemNode::m_rhi
+    address = self.uglySide.call('ritual_get_17QQuickRhiItemNode5m_rhi')
+    from ..QtGui import QRhi
+    return QRhi._cuteAt(address)
+
+  @m_renderPending.GET
+  def _getM_renderPending(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickRhiItemNode::m_renderPending'.
+    """
+    #  reads the data member bool QQuickRhiItemNode::m_renderPending
+    return self.uglySide.call(
+        'ritual_get_17QQuickRhiItemNode15m_renderPending',
+    )
+
+  @m_colorTexture.GET
+  def _getM_colorTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture * QQuickRhiItemNode::m_colorTexture'.
+    """
+    #  reads the data member QRhiTexture * QQuickRhiItemNode::m_colorTexture
+    address = self.uglySide.call(
+        'ritual_get_17QQuickRhiItemNode14m_colorTexture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
+
+  @m_resolveTexture.GET
+  def _getM_resolveTexture(self) -> Optional[QRhiTexture]:
+    """
+    Reads Qt's data member 'QRhiTexture *
+    QQuickRhiItemNode::m_resolveTexture'.
+    """
+    #  reads the data member QRhiTexture *
+    #      QQuickRhiItemNode::m_resolveTexture
+    address = self.uglySide.call(
+        'ritual_get_17QQuickRhiItemNode16m_resolveTexture',
+    )
+    from ..QtGui import QRhiTexture
+    return QRhiTexture._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -190,6 +297,119 @@ class QQuickRhiItemNode(QSGTextureProvider, QSGSimpleTextureNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_item.SET
+  def _setM_item(self, value: QQuickRhiItem) -> None:
+    """
+    Writes Qt's data member 'QQuickRhiItem * QQuickRhiItemNode::m_item'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickRhiItem
+    if not isinstance(value, (QQuickRhiItem, NoneType)):
+      raise TypeException('m_item', value, QQuickRhiItem, NoneType)
+    #  writes the data member QQuickRhiItem * QQuickRhiItemNode::m_item
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode6m_item', self._addressOf(value),
+    )
+
+  @m_window.SET
+  def _setM_window(self, value: QQuickWindow) -> None:
+    """
+    Writes Qt's data member 'QQuickWindow * QQuickRhiItemNode::m_window'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickWindow
+    if not isinstance(value, (QQuickWindow, NoneType)):
+      raise TypeException('m_window', value, QQuickWindow, NoneType)
+    #  writes the data member QQuickWindow * QQuickRhiItemNode::m_window
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode8m_window', self._addressOf(value),
+    )
+
+  @m_pixelSize.SET
+  def _setM_pixelSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QQuickRhiItemNode::m_pixelSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_pixelSize', value, QSize)
+    #  writes the data member QSize QQuickRhiItemNode::m_pixelSize
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode11m_pixelSize', self._valueOf(value),
+    )
+
+  @m_dpr.SET
+  def _setM_dpr(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickRhiItemNode::m_dpr'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_dpr', value, int, float)
+    #  writes the data member qreal QQuickRhiItemNode::m_dpr
+    self.uglySide.call('ritual_set_17QQuickRhiItemNode5m_dpr', value)
+
+  @m_rhi.SET
+  def _setM_rhi(self, value: QRhi) -> None:
+    """
+    Writes Qt's data member 'QRhi * QQuickRhiItemNode::m_rhi'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhi
+    if not isinstance(value, (QRhi, NoneType)):
+      raise TypeException('m_rhi', value, QRhi, NoneType)
+    #  writes the data member QRhi * QQuickRhiItemNode::m_rhi
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode5m_rhi', self._addressOf(value),
+    )
+
+  @m_renderPending.SET
+  def _setM_renderPending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickRhiItemNode::m_renderPending'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_renderPending', value, bool)
+    #  writes the data member bool QQuickRhiItemNode::m_renderPending
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode15m_renderPending', value,
+    )
+
+  @m_colorTexture.SET
+  def _setM_colorTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QQuickRhiItemNode::m_colorTexture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_colorTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture * QQuickRhiItemNode::m_colorTexture
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode14m_colorTexture',
+        self._addressOf(value),
+    )
+
+  @m_resolveTexture.SET
+  def _setM_resolveTexture(self, value: QRhiTexture) -> None:
+    """
+    Writes Qt's data member 'QRhiTexture *
+    QQuickRhiItemNode::m_resolveTexture'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtGui import QRhiTexture
+    if not isinstance(value, (QRhiTexture, NoneType)):
+      raise TypeException('m_resolveTexture', value, QRhiTexture, NoneType)
+    #  writes the data member QRhiTexture *
+    #      QQuickRhiItemNode::m_resolveTexture
+    self.uglySide.call(
+        'ritual_set_17QQuickRhiItemNode16m_resolveTexture',
+        self._addressOf(value),
+    )
 
   @overload(QQuickRhiItemRenderer)
   @overload(NoneType)

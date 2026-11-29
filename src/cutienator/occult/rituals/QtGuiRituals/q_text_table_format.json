@@ -40,6 +40,7 @@
     ],
     "ritual_ZNK16QTextTableFormat14borderCollapseEv": ["bool", "address"],
     "ritual_ZN16QTextTableFormatC1ERK11QTextFormat": ["address", "address"],
-    "ritual_ZN16QTextTableFormatD1Ev": ["nothing", "address"]
+    "ritual_ZN16QTextTableFormatD1Ev": ["nothing", "address"],
+    "ritual_ZN16QTextTableFormatC1ERKS_": ["address", "address"]
   }
 }

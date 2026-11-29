@@ -44,3 +44,85 @@ void ritual_ZN14QObjectPrivate9ExtraDataD1Ev(
     QObjectPrivate::ExtraData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qbytearray.h>
+#include <QtCore/qvariant.h>
+#include <QtCore/qlist.h>
+
+//  QObjectPrivate::ExtraData::ExtraData(const QObjectPrivate::ExtraData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QObjectPrivate::ExtraData *ritual_ZN14QObjectPrivate9ExtraDataC1ERKS0_(
+    const QObjectPrivate::ExtraData *other) {
+  return new QObjectPrivate::ExtraData(*other);
+}
+
+//  reads the data member QList<QByteArray>
+//      QObjectPrivate::ExtraData::propertyNames
+extern "C" Q_DECL_EXPORT
+QList<QByteArray> *ritual_get_14QObjectPrivate9ExtraData13propertyNames(
+    QObjectPrivate::ExtraData *self) {
+  return &self->propertyNames;
+}
+
+//  writes the data member QList<QByteArray>
+//      QObjectPrivate::ExtraData::propertyNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate9ExtraData13propertyNames(
+    QObjectPrivate::ExtraData *self,
+    const QList<QByteArray> *value) {
+  self->propertyNames = *value;
+}
+
+//  reads the data member QList<QVariant>
+//      QObjectPrivate::ExtraData::propertyValues
+extern "C" Q_DECL_EXPORT
+QList<QVariant> *ritual_get_14QObjectPrivate9ExtraData14propertyValues(
+    QObjectPrivate::ExtraData *self) {
+  return &self->propertyValues;
+}
+
+//  writes the data member QList<QVariant>
+//      QObjectPrivate::ExtraData::propertyValues
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate9ExtraData14propertyValues(
+    QObjectPrivate::ExtraData *self,
+    const QList<QVariant> *value) {
+  self->propertyValues = *value;
+}
+
+//  reads the data member QList<Qt::TimerId>
+//      QObjectPrivate::ExtraData::runningTimers
+extern "C" Q_DECL_EXPORT
+QList<Qt::TimerId> *ritual_get_14QObjectPrivate9ExtraData13runningTimers(
+    QObjectPrivate::ExtraData *self) {
+  return &self->runningTimers;
+}
+
+//  writes the data member QList<Qt::TimerId>
+//      QObjectPrivate::ExtraData::runningTimers
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate9ExtraData13runningTimers(
+    QObjectPrivate::ExtraData *self,
+    const QList<Qt::TimerId> *value) {
+  self->runningTimers = *value;
+}
+
+//  reads the data member QObjectPrivate * QObjectPrivate::ExtraData::parent
+extern "C" Q_DECL_EXPORT
+QObjectPrivate *ritual_get_14QObjectPrivate9ExtraData6parent(
+    QObjectPrivate::ExtraData *self) {
+  return self->parent;
+}
+
+//  writes the data member QObjectPrivate * QObjectPrivate::ExtraData::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QObjectPrivate9ExtraData6parent(
+    QObjectPrivate::ExtraData *self,
+    QObjectPrivate *value) {
+  self->parent = value;
+}

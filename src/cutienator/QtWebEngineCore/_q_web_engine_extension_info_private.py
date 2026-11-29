@@ -15,7 +15,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import QSharedData
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -43,8 +49,10 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
 
   Every function of Qt's QWebEngineExtensionInfoPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'name', 'description', 'path',
-  'error', 'actionPopupUrl'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'error', 'actionPopupUrl'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QWebEngineExtensionInfoPrivate that
+  Python can read are attributes, 1 in all: 'm_data'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,11 +66,14 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     it, and has no other use for it.
   - Qt's 'std::string QWebEngineExtensionInfoPrivate::id() const': gives a
     type Python has no way to take yet.
+  - Qt's 'reads the data member QtWebEngineCore::ExtensionManager *
+    QWebEngineExtensionInfoPrivate::m_manager': gives
+    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
 
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 3 Qt's library has no name for it, and
+  3 of the 12 functions Qt declares: 3 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -78,9 +89,8 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
   - A function giving a QWebEngineExtensionInfoPrivate back gives a copy the
     ritual made for Python, in a new cute QWebEngineExtensionInfoPrivate.
   - Each name of Qt's QWebEngineExtensionInfoPrivate that has no cute
-    function yet, '__init__', 'id', 'isEnabled', 'isInstalled', 'isLoaded',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    function yet, 'id', 'isEnabled', 'isInstalled', 'isLoaded', holds a
+    function that raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QWebEngineExtensionInfoPrivate, each a
@@ -100,9 +110,11 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     What exists
     -----------
 
-    No function of Qt's QWebEngineExtensionInfoPrivate::ExtensionData yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    No function of Qt's QWebEngineExtensionInfoPrivate::ExtensionData yet. It
+    can be made from Python, in 2 ways; see '__init__'. The data members of
+    Qt's QWebEngineExtensionInfoPrivate::ExtensionData that Python can read
+    are attributes, 5 in all: 'name', 'description', 'path', 'error',
+    'actionPopupUrl'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -151,6 +163,17 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QWebEngineExtensionInfoPrivate::ExtensionData, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    name = Field()
+    description = Field()
+    path = Field()
+    error = Field()
+    actionPopupUrl = Field()
 
     #  Virtual Variables
 
@@ -158,9 +181,159 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @name.GET
+    def _getName(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::name'.
+      """
+      #  reads the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::name
+      return self.uglySide.call(
+          'ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData4name',
+      )
+
+    @description.GET
+    def _getDescription(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::description'.
+      """
+      #  reads the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::description
+      return self.uglySide.call(
+          'ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData11desc'
+          'ription',
+      )
+
+    @path.GET
+    def _getPath(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::path'.
+      """
+      #  reads the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::path
+      return self.uglySide.call(
+          'ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData4path',
+      )
+
+    @error.GET
+    def _getError(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::error'.
+      """
+      #  reads the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::error
+      return self.uglySide.call(
+          'ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData5error',
+      )
+
+    @actionPopupUrl.GET
+    def _getActionPopupUrl(self) -> QUrl:
+      """
+      Reads Qt's data member 'QUrl
+      QWebEngineExtensionInfoPrivate::ExtensionData::actionPopupUrl' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this QWebEngineExtensionInfoPrivate::ExtensionData.
+      It keeps this object alive while it is held.
+      """
+      #  reads the data member QUrl
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::actionPopupUrl
+      address = self.uglySide.call(
+          'ritual_get_30QWebEngineExtensionInfoPrivate13ExtensionData14acti'
+          'onPopupUrl',
+      )
+      from ..QtCore import QUrl
+      return QUrl._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @name.SET
+    def _setName(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::name'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('name', value, str)
+      #  writes the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::name
+      self.uglySide.call(
+          'ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData4name',
+          value,
+      )
+
+    @description.SET
+    def _setDescription(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::description'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('description', value, str)
+      #  writes the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::description
+      self.uglySide.call(
+          'ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData11desc'
+          'ription',
+          value,
+      )
+
+    @path.SET
+    def _setPath(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::path'. Anything but what
+      the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('path', value, str)
+      #  writes the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::path
+      self.uglySide.call(
+          'ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData4path',
+          value,
+      )
+
+    @error.SET
+    def _setError(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QWebEngineExtensionInfoPrivate::ExtensionData::error'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('error', value, str)
+      #  writes the data member QString
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::error
+      self.uglySide.call(
+          'ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData5error',
+          value,
+      )
+
+    @actionPopupUrl.SET
+    def _setActionPopupUrl(self, value: QUrl) -> None:
+      """
+      Writes Qt's data member 'QUrl
+      QWebEngineExtensionInfoPrivate::ExtensionData::actionPopupUrl'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QUrl
+      if not isinstance(value, QUrl):
+        raise TypeException('actionPopupUrl', value, QUrl)
+      #  writes the data member QUrl
+      #      QWebEngineExtensionInfoPrivate::ExtensionData::actionPopupUrl
+      self.uglySide.call(
+          'ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData14acti'
+          'onPopupUrl',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,9 +343,68 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ExtensionData:
+      """
+      Gives a new QWebEngineExtensionInfoPrivate::ExtensionData made by Qt's
+      copy constructor: a C++ QWebEngineExtensionInfoPrivate::ExtensionData
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QWebEngineExtensionInfoPrivate.ExtensionData(self)
+
+    def __deepcopy__(self, memo: dict) -> ExtensionData:
+      """As '__copy__': C++ copies a QWebEngineExtensionInfoPrivate::ExtensionData whole."""
+      return QWebEngineExtensionInfoPrivate.ExtensionData(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData()', which
+      is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwebengineextensioninfoprivate-extensiondata.html
+      """
+      #  QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData()
+      self._noteCreation(
+          QWebEngineExtensionInfoPrivate.ExtensionData, lambda: Rituals.call(
+              'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QWebEngineExtensionInfoPrivate.ExtensionData,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData(const
+      QWebEngineExtensionInfoPrivate::ExtensionData &other)', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qwebengineextensioninfoprivate-extensiondata.html
+
+      Parameters
+      ----------
+
+      other : QWebEngineExtensionInfoPrivate.ExtensionData
+        Passed on as a value: Qt reads the C++
+        QWebEngineExtensionInfoPrivate::ExtensionData, which stays Python's
+        own.
+      """
+      #  QWebEngineExtensionInfoPrivate::ExtensionData::ExtensionData(const
+      #      QWebEngineExtensionInfoPrivate::ExtensionData &other)
+      self._noteCreation(
+          QWebEngineExtensionInfoPrivate.ExtensionData, lambda: Rituals.call(
+              'ritual_ZN30QWebEngineExtensionInfoPrivate13ExtensionDataC1ER'
+              'KS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,12 +448,34 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebEngineExtensionInfoPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_data = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_data.GET
+  def _getM_data(self) -> ExtensionData:
+    """
+    Reads Qt's data member 'QWebEngineExtensionInfoPrivate::ExtensionData
+    QWebEngineExtensionInfoPrivate::m_data' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWebEngineExtensionInfoPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member ExtensionData
+    #      QWebEngineExtensionInfoPrivate::m_data
+    address = self.uglySide.call(
+        'ritual_get_30QWebEngineExtensionInfoPrivate6m_data',
+    )
+    return QWebEngineExtensionInfoPrivate.ExtensionData._cuteInside(address, self)
 
   def name(self) -> str:
     """
@@ -319,6 +573,23 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_data.SET
+  def _setM_data(self, value: ExtensionData) -> None:
+    """
+    Writes Qt's data member 'QWebEngineExtensionInfoPrivate::ExtensionData
+    QWebEngineExtensionInfoPrivate::m_data'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QWebEngineExtensionInfoPrivate.ExtensionData):
+      raise TypeException(
+          'm_data', value, QWebEngineExtensionInfoPrivate.ExtensionData)
+    #  writes the data member ExtensionData
+    #      QWebEngineExtensionInfoPrivate::m_data
+    self.uglySide.call(
+        'ritual_set_30QWebEngineExtensionInfoPrivate6m_data',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -327,25 +598,46 @@ class QWebEngineExtensionInfoPrivate(QSharedData):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineExtensionInfoPrivate:
+    """
+    Gives a new QWebEngineExtensionInfoPrivate made by Qt's copy constructor:
+    a C++ QWebEngineExtensionInfoPrivate of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QWebEngineExtensionInfoPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineExtensionInfoPrivate:
+    """As '__copy__': C++ copies a QWebEngineExtensionInfoPrivate whole."""
+    return QWebEngineExtensionInfoPrivate(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(THIS)
+  def __init__(self, other: QWebEngineExtensionInfoPrivate) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
-    ExtensionData &data, QtWebEngineCore::ExtensionManager *manager)': names
-    'QtWebEngineCore::ExtensionManager', which has no cute class yet.
+    QWebEngineExtensionInfoPrivate &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebengineextensioninfoprivate.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineExtensionInfoPrivate
+      Passed on as a value: Qt reads the C++ QWebEngineExtensionInfoPrivate,
+      which stays Python's own.
     """
-    raise NotImplementedError(
-        "'QWebEngineExtensionInfoPrivate.__init__' has no cute function "
-        "yet. Qt's "
-        "'QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(con"
-        "st ExtensionData &data, QtWebEngineCore::ExtensionManager "
-        "*manager)': names 'QtWebEngineCore::ExtensionManager', which has "
-        "no cute class yet.")
+    #  QWebEngineExtensionInfoPrivate::QWebEngineExtensionInfoPrivate(const
+    #      QWebEngineExtensionInfoPrivate &other)
+    self._noteCreation(QWebEngineExtensionInfoPrivate, lambda: Rituals.call(
+        'ritual_ZN30QWebEngineExtensionInfoPrivateC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

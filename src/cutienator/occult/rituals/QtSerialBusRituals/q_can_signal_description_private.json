@@ -14,6 +14,84 @@
     "ritual_ZN28QCanSignalDescriptionPrivate3getERK21QCanSignalDescription": [
       "address", "address"
     ],
-    "ritual_ZN28QCanSignalDescriptionPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QCanSignalDescriptionPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN28QCanSignalDescriptionPrivateC1Ev": ["address"],
+    "ritual_ZN28QCanSignalDescriptionPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_28QCanSignalDescriptionPrivate4name": ["text", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate4unit": ["text", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate4unit": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate8receiver": ["text", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate8receiver": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate7comment": ["text", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate7comment": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate6source": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate6source": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate6endian": ["int", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate6endian": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate6format": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate6format": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate8startBit": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate8startBit": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate10dataLength": [
+      "unsigned short", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate10dataLength": [
+      "nothing", "address", "unsigned short"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate6factor": ["double", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate6factor": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate6offset": ["double", "address"],
+    "ritual_set_28QCanSignalDescriptionPrivate6offset": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate7scaling": [
+      "double", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate7scaling": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate7minimum": [
+      "double", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate7minimum": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate7maximum": [
+      "double", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate7maximum": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_28QCanSignalDescriptionPrivate8muxState": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_28QCanSignalDescriptionPrivate8muxState": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

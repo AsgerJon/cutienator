@@ -14,9 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from . import QStringList
 
 
 class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
@@ -32,8 +37,12 @@ class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMimeGlobMatchResult that has a ritual and that
-  Python can call so far, 1 name in all: 'addMatch'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'addMatch'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QMimeGlobMatchResult that Python can read are attributes, 5 in all:
+  'm_matchingMimeTypes', 'm_allMatchingMimeTypes', 'm_weight',
+  'm_matchingPatternLength', 'm_knownSuffixLength'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,6 +87,16 @@ class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMimeGlobMatchResult, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_matchingMimeTypes = Field()
+  m_allMatchingMimeTypes = Field()
+  m_weight = Field()
+  m_matchingPatternLength = Field()
+  m_knownSuffixLength = Field()
 
   #  Virtual Variables
 
@@ -85,9 +104,148 @@ class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_matchingMimeTypes.GET
+  def _getM_matchingMimeTypes(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QMimeGlobMatchResult::m_matchingMimeTypes' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QMimeGlobMatchResult. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QMimeGlobMatchResult::m_matchingMimeTypes
+    address = self.uglySide.call(
+        'ritual_get_20QMimeGlobMatchResult19m_matchingMimeTypes',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_allMatchingMimeTypes.GET
+  def _getM_allMatchingMimeTypes(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QMimeGlobMatchResult::m_allMatchingMimeTypes' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QMimeGlobMatchResult. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QMimeGlobMatchResult::m_allMatchingMimeTypes
+    address = self.uglySide.call(
+        'ritual_get_20QMimeGlobMatchResult22m_allMatchingMimeTypes',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_weight.GET
+  def _getM_weight(self) -> int:
+    """
+    Reads Qt's data member 'int QMimeGlobMatchResult::m_weight'.
+    """
+    #  reads the data member int QMimeGlobMatchResult::m_weight
+    return self.uglySide.call('ritual_get_20QMimeGlobMatchResult8m_weight')
+
+  @m_matchingPatternLength.GET
+  def _getM_matchingPatternLength(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QMimeGlobMatchResult::m_matchingPatternLength'.
+    """
+    #  reads the data member qsizetype
+    #      QMimeGlobMatchResult::m_matchingPatternLength
+    return self.uglySide.call(
+        'ritual_get_20QMimeGlobMatchResult23m_matchingPatternLength',
+    )
+
+  @m_knownSuffixLength.GET
+  def _getM_knownSuffixLength(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype
+    QMimeGlobMatchResult::m_knownSuffixLength'.
+    """
+    #  reads the data member qsizetype
+    #      QMimeGlobMatchResult::m_knownSuffixLength
+    return self.uglySide.call(
+        'ritual_get_20QMimeGlobMatchResult19m_knownSuffixLength',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_matchingMimeTypes.SET
+  def _setM_matchingMimeTypes(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QMimeGlobMatchResult::m_matchingMimeTypes'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_matchingMimeTypes', value, QStringList)
+    #  writes the data member QStringList
+    #      QMimeGlobMatchResult::m_matchingMimeTypes
+    self.uglySide.call(
+        'ritual_set_20QMimeGlobMatchResult19m_matchingMimeTypes',
+        self._valueOf(value),
+    )
+
+  @m_allMatchingMimeTypes.SET
+  def _setM_allMatchingMimeTypes(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QMimeGlobMatchResult::m_allMatchingMimeTypes'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_allMatchingMimeTypes', value, QStringList)
+    #  writes the data member QStringList
+    #      QMimeGlobMatchResult::m_allMatchingMimeTypes
+    self.uglySide.call(
+        'ritual_set_20QMimeGlobMatchResult22m_allMatchingMimeTypes',
+        self._valueOf(value),
+    )
+
+  @m_weight.SET
+  def _setM_weight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMimeGlobMatchResult::m_weight'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_weight', value, int)
+    #  writes the data member int QMimeGlobMatchResult::m_weight
+    self.uglySide.call('ritual_set_20QMimeGlobMatchResult8m_weight', value)
+
+  @m_matchingPatternLength.SET
+  def _setM_matchingPatternLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QMimeGlobMatchResult::m_matchingPatternLength'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_matchingPatternLength', value, int)
+    #  writes the data member qsizetype
+    #      QMimeGlobMatchResult::m_matchingPatternLength
+    self.uglySide.call(
+        'ritual_set_20QMimeGlobMatchResult23m_matchingPatternLength', value,
+    )
+
+  @m_knownSuffixLength.SET
+  def _setM_knownSuffixLength(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype
+    QMimeGlobMatchResult::m_knownSuffixLength'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_knownSuffixLength', value, int)
+    #  writes the data member qsizetype
+    #      QMimeGlobMatchResult::m_knownSuffixLength
+    self.uglySide.call(
+        'ritual_set_20QMimeGlobMatchResult19m_knownSuffixLength', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -97,9 +255,59 @@ class QMimeGlobMatchResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMimeGlobMatchResult:
+    """
+    Gives a new QMimeGlobMatchResult made by Qt's copy constructor: a C++
+    QMimeGlobMatchResult of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QMimeGlobMatchResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QMimeGlobMatchResult:
+    """As '__copy__': C++ copies a QMimeGlobMatchResult whole."""
+    return QMimeGlobMatchResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMimeGlobMatchResult::QMimeGlobMatchResult()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeglobmatchresult.html#QMimeGlobMatchResult
+    """
+    #  QMimeGlobMatchResult::QMimeGlobMatchResult()
+    self._noteCreation(QMimeGlobMatchResult, lambda: Rituals.call(
+        'ritual_ZN20QMimeGlobMatchResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMimeGlobMatchResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMimeGlobMatchResult::QMimeGlobMatchResult(const QMimeGlobMatchResult
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmimeglobmatchresult.html#QMimeGlobMatchResult
+
+    Parameters
+    ----------
+
+    other : QMimeGlobMatchResult
+      Passed on as a value: Qt reads the C++ QMimeGlobMatchResult, which
+      stays Python's own.
+    """
+    #  QMimeGlobMatchResult::QMimeGlobMatchResult(const QMimeGlobMatchResult
+    #      &other)
+    self._noteCreation(QMimeGlobMatchResult, lambda: Rituals.call(
+        'ritual_ZN20QMimeGlobMatchResultC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

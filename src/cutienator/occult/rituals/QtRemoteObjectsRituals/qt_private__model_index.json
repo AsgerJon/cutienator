@@ -13,6 +13,20 @@
     "ritual_ZNK9QtPrivate10ModelIndexneERKS0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN9QtPrivate10ModelIndexD1Ev": ["nothing", "address"]
+    "ritual_ZN9QtPrivate10ModelIndexD1Ev": ["nothing", "address"],
+    "ritual_ZN9QtPrivate10ModelIndexC1ERKS0_": ["address", "address"],
+    "ritual_get_9QtPrivate10ModelIndex3row": ["int", "address"],
+    "ritual_set_9QtPrivate10ModelIndex3row": ["nothing", "address", "int"],
+    "ritual_get_9QtPrivate10ModelIndex6column": ["int", "address"],
+    "ritual_set_9QtPrivate10ModelIndex6column": ["nothing", "address", "int"],
+    "ritual_list_make_QtPrivate__ModelIndex": ["address"],
+    "ritual_list_add_QtPrivate__ModelIndex": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QtPrivate__ModelIndex": ["long long", "address"],
+    "ritual_list_at_QtPrivate__ModelIndex": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QtPrivate__ModelIndex": ["nothing", "address"]
   }
 }

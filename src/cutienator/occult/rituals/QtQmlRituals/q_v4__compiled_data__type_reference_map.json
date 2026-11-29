@@ -13,6 +13,10 @@
     ],
     "ritual_ZN3QV412CompiledData16TypeReferenceMap17collectFromObjectINS0_6ObjectEEEvPKT_": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN3QV412CompiledData16TypeReferenceMapC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData16TypeReferenceMapC1ERKS1_": [
+      "address", "address"
     ]
   }
 }

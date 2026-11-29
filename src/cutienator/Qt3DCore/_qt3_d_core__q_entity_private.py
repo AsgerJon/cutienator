@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -44,7 +47,9 @@ class QEntityPrivate(Qt3DCore.QNodePrivate):
   Python can call so far, 6 names in all: 'q_func', 'get', 'parentEntityId',
   'updateComponentRelationShip', 'dumpSceneGraph',
   'removeDestroyedComponent'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DCore::QEntityPrivate that Python
+  can read are attributes, 3 in all: 'm_components', 'm_parentEntityId',
+  'm_dirty'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,12 +132,58 @@ class QEntityPrivate(Qt3DCore.QNodePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QEntityPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_components = Field()
+  m_parentEntityId = Field()
+  m_dirty = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_components.GET
+  def _getM_components(self) -> QList[Qt3DCore.QComponent]:
+    """
+    Reads Qt's data member 'Qt3DCore::QComponentVector
+    Qt3DCore::QEntityPrivate::m_components' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    Qt3DCore::QEntityPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QComponentVector
+    #      Qt3DCore::QEntityPrivate::m_components
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore14QEntityPrivate12m_components',
+    )
+    return QList[Qt3DCore.QComponent]._cuteInside(address, self)
+
+  @m_parentEntityId.GET
+  def _getM_parentEntityId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QEntityPrivate::m_parentEntityId' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DCore::QEntityPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNodeId
+    #      Qt3DCore::QEntityPrivate::m_parentEntityId
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore14QEntityPrivate16m_parentEntityId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_dirty.GET
+  def _getM_dirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QEntityPrivate::m_dirty'.
+    """
+    #  reads the data member bool Qt3DCore::QEntityPrivate::m_dirty
+    return self.uglySide.call('ritual_get_8Qt3DCore14QEntityPrivate7m_dirty')
 
   def parentEntityId(self) -> Qt3DCore.QNodeId:
     """
@@ -175,6 +226,51 @@ class QEntityPrivate(Qt3DCore.QNodePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_components.SET
+  def _setM_components(self, value: QList[Qt3DCore.QComponent]) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QComponentVector
+    Qt3DCore::QEntityPrivate::m_components'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[Qt3DCore.QComponent](value)
+    if not isinstance(value, QList[Qt3DCore.QComponent]):
+      raise TypeException('m_components', value, QList[Qt3DCore.QComponent])
+    #  writes the data member QComponentVector
+    #      Qt3DCore::QEntityPrivate::m_components
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14QEntityPrivate12m_components',
+        self._valueOf(value),
+    )
+
+  @m_parentEntityId.SET
+  def _setM_parentEntityId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QEntityPrivate::m_parentEntityId'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_parentEntityId', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId
+    #      Qt3DCore::QEntityPrivate::m_parentEntityId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore14QEntityPrivate16m_parentEntityId',
+        self._valueOf(value),
+    )
+
+  @m_dirty.SET
+  def _setM_dirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QEntityPrivate::m_dirty'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dirty', value, bool)
+    #  writes the data member bool Qt3DCore::QEntityPrivate::m_dirty
+    self.uglySide.call('ritual_set_8Qt3DCore14QEntityPrivate7m_dirty', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

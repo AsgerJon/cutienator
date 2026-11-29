@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,14 +53,24 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::MarkStack that has a ritual and that Python can
   call so far, 7 names in all: 'push', 'isEmpty', 'remainingBeforeSoftLimit',
-  'engine', 'drain', 'setSoftLimit', 'pop'. It can be made from Python, in 1
-  way; see '__init__'.
+  'engine', 'drain', 'setSoftLimit', 'pop'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QV4::MarkStack that Python
+  can read are attributes, 2 in all: 'm_engine', 'm_drainRecursion'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QV4::MarkStack::~MarkStack()': the destructor: Python removes its
     C++ QV4::MarkStack by it, and has no other use for it.
+  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_top': gives a
+    type Python has no way to take yet.
+  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_base': gives
+    a type Python has no way to take yet.
+  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_softLimit':
+    gives a type Python has no way to take yet.
+  - Qt's 'reads the data member Heap::Base ** QV4::MarkStack::m_hardLimit':
+    gives a type Python has no way to take yet.
 
   What to expect
   --------------
@@ -114,12 +127,36 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::MarkStack, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_drainRecursion = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine * QV4::MarkStack::m_engine'.
+    """
+    #  reads the data member ExecutionEngine * QV4::MarkStack::m_engine
+    address = self.uglySide.call('ritual_get_3QV49MarkStack8m_engine')
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_drainRecursion.GET
+  def _getM_drainRecursion(self) -> int:
+    """
+    Reads Qt's data member 'quintptr QV4::MarkStack::m_drainRecursion'.
+    """
+    #  reads the data member quintptr QV4::MarkStack::m_drainRecursion
+    return self.uglySide.call('ritual_get_3QV49MarkStack16m_drainRecursion')
 
   def isEmpty(self) -> bool:
     """
@@ -163,6 +200,31 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QV4::MarkStack::m_engine'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member ExecutionEngine * QV4::MarkStack::m_engine
+    self.uglySide.call(
+        'ritual_set_3QV49MarkStack8m_engine', self._addressOf(value),
+    )
+
+  @m_drainRecursion.SET
+  def _setM_drainRecursion(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quintptr QV4::MarkStack::m_drainRecursion'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_drainRecursion', value, int)
+    #  writes the data member quintptr QV4::MarkStack::m_drainRecursion
+    self.uglySide.call('ritual_set_3QV49MarkStack16m_drainRecursion', value)
+
   @overload(int)
   def setSoftLimit(self, size: int) -> None:
     """
@@ -186,6 +248,18 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> MarkStack:
+    """
+    Gives a new QV4::MarkStack made by Qt's copy constructor: a C++
+    QV4::MarkStack of its own, which Python owns, holding what this one
+    holds.
+    """
+    return MarkStack(self)
+
+  def __deepcopy__(self, memo: dict) -> MarkStack:
+    """As '__copy__': C++ copies a QV4::MarkStack whole."""
+    return MarkStack(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -211,6 +285,26 @@ class MarkStack(CuteMixin, metaclass=MetaCute):
     self._noteCreation(MarkStack, lambda: Rituals.call(
         'ritual_ZN3QV49MarkStackC1EPNS_15ExecutionEngineE',
         self._addressOf(engine),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: MarkStack) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::MarkStack::MarkStack(const
+    QV4::MarkStack &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-markstack.html#MarkStack
+
+    Parameters
+    ----------
+
+    other : MarkStack
+      Passed on as a value: Qt reads the C++ QV4::MarkStack, which stays
+      Python's own.
+    """
+    #  QV4::MarkStack::MarkStack(const QV4::MarkStack &other)
+    self._noteCreation(MarkStack, lambda: Rituals.call(
+        'ritual_ZN3QV49MarkStackC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

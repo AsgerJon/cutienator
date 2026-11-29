@@ -15,9 +15,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
-from ..QtCore import Qt
+from ..QtCore import Qt, QList
 from . import QLayout, QLayoutItem
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -56,7 +58,11 @@ class QToolBarLayout(QLayout):
   'setUsePopupMenu', 'checkUsePopupMenu', 'movable',
   'updateMarginAndSpacing', 'hasExpandFlag', 'updateMacBorderMetrics',
   'setExpanded', 'updateGeomArray'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QToolBarLayout that Python can read are attributes, 13 in all:
+  'expanded', 'animating', 'items', 'hint', 'minSize', 'dirty', 'expanding',
+  'empty', 'expandFlag', 'geomArray', 'handRect', 'extension', 'popupMenu';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -116,12 +122,160 @@ class QToolBarLayout(QLayout):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QToolBarLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  expanded = Field()
+  animating = Field()
+  items = Field()
+  hint = Field()
+  minSize = Field()
+  dirty = Field()
+  expanding = Field()
+  empty = Field()
+  expandFlag = Field()
+  geomArray = Field()
+  handRect = Field()
+  extension = Field()
+  popupMenu = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expanded.GET
+  def _getExpanded(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarLayout::expanded'.
+    """
+    #  reads the data member bool QToolBarLayout::expanded
+    return self.uglySide.call('ritual_get_14QToolBarLayout8expanded')
+
+  @animating.GET
+  def _getAnimating(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarLayout::animating'.
+    """
+    #  reads the data member bool QToolBarLayout::animating
+    return self.uglySide.call('ritual_get_14QToolBarLayout9animating')
+
+  @items.GET
+  def _getItems(self) -> QList[QToolBarItem]:
+    """
+    Reads Qt's data member 'QList<QToolBarItem *> QToolBarLayout::items' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QToolBarLayout. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QToolBarItem *> QToolBarLayout::items
+    address = self.uglySide.call('ritual_get_14QToolBarLayout5items')
+    from . import QToolBarItem
+    return QList[QToolBarItem]._cuteInside(address, self)
+
+  @hint.GET
+  def _getHint(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QToolBarLayout::hint' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QToolBarLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QToolBarLayout::hint
+    address = self.uglySide.call('ritual_get_14QToolBarLayout4hint')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @minSize.GET
+  def _getMinSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QToolBarLayout::minSize' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QToolBarLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QToolBarLayout::minSize
+    address = self.uglySide.call('ritual_get_14QToolBarLayout7minSize')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @dirty.GET
+  def _getDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarLayout::dirty'.
+    """
+    #  reads the data member bool QToolBarLayout::dirty
+    return self.uglySide.call('ritual_get_14QToolBarLayout5dirty')
+
+  @expanding.GET
+  def _getExpanding(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarLayout::expanding'.
+    """
+    #  reads the data member bool QToolBarLayout::expanding
+    return self.uglySide.call('ritual_get_14QToolBarLayout9expanding')
+
+  @empty.GET
+  def _getEmpty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarLayout::empty'.
+    """
+    #  reads the data member bool QToolBarLayout::empty
+    return self.uglySide.call('ritual_get_14QToolBarLayout5empty')
+
+  @expandFlag.GET
+  def _getExpandFlag(self) -> bool:
+    """
+    Reads Qt's data member 'bool QToolBarLayout::expandFlag'.
+    """
+    #  reads the data member bool QToolBarLayout::expandFlag
+    return self.uglySide.call('ritual_get_14QToolBarLayout10expandFlag')
+
+  @geomArray.GET
+  def _getGeomArray(self) -> QList[QLayoutStruct]:
+    """
+    Reads Qt's data member 'QList<QLayoutStruct> QToolBarLayout::geomArray'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QToolBarLayout. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QLayoutStruct> QToolBarLayout::geomArray
+    address = self.uglySide.call('ritual_get_14QToolBarLayout9geomArray')
+    from . import QLayoutStruct
+    return QList[QLayoutStruct]._cuteInside(address, self)
+
+  @handRect.GET
+  def _getHandRect(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QToolBarLayout::handRect' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QToolBarLayout. It keeps this object alive while it is held.
+    """
+    #  reads the data member QRect QToolBarLayout::handRect
+    address = self.uglySide.call('ritual_get_14QToolBarLayout8handRect')
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @extension.GET
+  def _getExtension(self) -> Optional[QToolBarExtension]:
+    """
+    Reads Qt's data member 'QToolBarExtension * QToolBarLayout::extension'.
+    """
+    #  reads the data member QToolBarExtension * QToolBarLayout::extension
+    address = self.uglySide.call('ritual_get_14QToolBarLayout9extension')
+    from . import QToolBarExtension
+    return QToolBarExtension._cuteAt(address)
+
+  @popupMenu.GET
+  def _getPopupMenu(self) -> Optional[QMenu]:
+    """
+    Reads Qt's data member 'QMenu * QToolBarLayout::popupMenu'.
+    """
+    #  reads the data member QMenu * QToolBarLayout::popupMenu
+    address = self.uglySide.call('ritual_get_14QToolBarLayout9popupMenu')
+    from . import QMenu
+    return QMenu._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -321,6 +475,174 @@ class QToolBarLayout(QLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @expanded.SET
+  def _setExpanded(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarLayout::expanded'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('expanded', value, bool)
+    #  writes the data member bool QToolBarLayout::expanded
+    self.uglySide.call('ritual_set_14QToolBarLayout8expanded', value)
+
+  @animating.SET
+  def _setAnimating(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarLayout::animating'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('animating', value, bool)
+    #  writes the data member bool QToolBarLayout::animating
+    self.uglySide.call('ritual_set_14QToolBarLayout9animating', value)
+
+  @items.SET
+  def _setItems(self, value: QList[QToolBarItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QToolBarItem *> QToolBarLayout::items'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QToolBarItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QToolBarItem](value)
+    if not isinstance(value, QList[QToolBarItem]):
+      raise TypeException('items', value, QList[QToolBarItem])
+    #  writes the data member QList<QToolBarItem *> QToolBarLayout::items
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout5items', self._valueOf(value),
+    )
+
+  @hint.SET
+  def _setHint(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QToolBarLayout::hint'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('hint', value, QSize)
+    #  writes the data member QSize QToolBarLayout::hint
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout4hint', self._valueOf(value),
+    )
+
+  @minSize.SET
+  def _setMinSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QToolBarLayout::minSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('minSize', value, QSize)
+    #  writes the data member QSize QToolBarLayout::minSize
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout7minSize', self._valueOf(value),
+    )
+
+  @dirty.SET
+  def _setDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarLayout::dirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('dirty', value, bool)
+    #  writes the data member bool QToolBarLayout::dirty
+    self.uglySide.call('ritual_set_14QToolBarLayout5dirty', value)
+
+  @expanding.SET
+  def _setExpanding(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarLayout::expanding'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('expanding', value, bool)
+    #  writes the data member bool QToolBarLayout::expanding
+    self.uglySide.call('ritual_set_14QToolBarLayout9expanding', value)
+
+  @empty.SET
+  def _setEmpty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarLayout::empty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('empty', value, bool)
+    #  writes the data member bool QToolBarLayout::empty
+    self.uglySide.call('ritual_set_14QToolBarLayout5empty', value)
+
+  @expandFlag.SET
+  def _setExpandFlag(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QToolBarLayout::expandFlag'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('expandFlag', value, bool)
+    #  writes the data member bool QToolBarLayout::expandFlag
+    self.uglySide.call('ritual_set_14QToolBarLayout10expandFlag', value)
+
+  @geomArray.SET
+  def _setGeomArray(self, value: QList[QLayoutStruct]) -> None:
+    """
+    Writes Qt's data member 'QList<QLayoutStruct> QToolBarLayout::geomArray'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QLayoutStruct
+    if isinstance(value, (list, tuple)):
+      value = QList[QLayoutStruct](value)
+    if not isinstance(value, QList[QLayoutStruct]):
+      raise TypeException('geomArray', value, QList[QLayoutStruct])
+    #  writes the data member QList<QLayoutStruct> QToolBarLayout::geomArray
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout9geomArray', self._valueOf(value),
+    )
+
+  @handRect.SET
+  def _setHandRect(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QToolBarLayout::handRect'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('handRect', value, QRect)
+    #  writes the data member QRect QToolBarLayout::handRect
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout8handRect', self._valueOf(value),
+    )
+
+  @extension.SET
+  def _setExtension(self, value: QToolBarExtension) -> None:
+    """
+    Writes Qt's data member 'QToolBarExtension * QToolBarLayout::extension'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QToolBarExtension
+    if not isinstance(value, (QToolBarExtension, NoneType)):
+      raise TypeException('extension', value, QToolBarExtension, NoneType)
+    #  writes the data member QToolBarExtension * QToolBarLayout::extension
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout9extension', self._addressOf(value),
+    )
+
+  @popupMenu.SET
+  def _setPopupMenu(self, value: QMenu) -> None:
+    """
+    Writes Qt's data member 'QMenu * QToolBarLayout::popupMenu'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QMenu
+    if not isinstance(value, (QMenu, NoneType)):
+      raise TypeException('popupMenu', value, QMenu, NoneType)
+    #  writes the data member QMenu * QToolBarLayout::popupMenu
+    self.uglySide.call(
+        'ritual_set_14QToolBarLayout9popupMenu', self._addressOf(value),
+    )
 
   @overload(QRect)
   def setGeometry(self, r: QRect) -> None:

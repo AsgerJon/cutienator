@@ -232,3 +232,165 @@ void ritual_drop_QMediaFormat__QList_QMediaFormat_AudioCodec(
     QList<QMediaFormat::AudioCodec> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member FileFormat QMediaFormat::fmt
+extern "C" Q_DECL_EXPORT
+QMediaFormat::FileFormat ritual_get_12QMediaFormat3fmt(QMediaFormat *self) {
+  return self->fmt;
+}
+
+//  writes the data member FileFormat QMediaFormat::fmt
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMediaFormat3fmt(
+    QMediaFormat *self,
+    QMediaFormat::FileFormat value) {
+  self->fmt = value;
+}
+
+//  reads the data member AudioCodec QMediaFormat::audio
+extern "C" Q_DECL_EXPORT
+QMediaFormat::AudioCodec ritual_get_12QMediaFormat5audio(
+    QMediaFormat *self) {
+  return self->audio;
+}
+
+//  writes the data member AudioCodec QMediaFormat::audio
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMediaFormat5audio(
+    QMediaFormat *self,
+    QMediaFormat::AudioCodec value) {
+  self->audio = value;
+}
+
+//  reads the data member VideoCodec QMediaFormat::video
+extern "C" Q_DECL_EXPORT
+QMediaFormat::VideoCodec ritual_get_12QMediaFormat5video(
+    QMediaFormat *self) {
+  return self->video;
+}
+
+//  writes the data member VideoCodec QMediaFormat::video
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QMediaFormat5video(
+    QMediaFormat *self,
+    QMediaFormat::VideoCodec value) {
+  self->video = value;
+}
+
+//  QList<QMediaFormat::FileFormat>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMediaFormat::FileFormat> *ritual_list_make_QMediaFormat__FileFormat() {
+  return new QList<QMediaFormat::FileFormat>();
+}
+
+//  void QList<QMediaFormat::FileFormat>::append(const
+//      QMediaFormat::FileFormat &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMediaFormat__FileFormat(
+    QList<QMediaFormat::FileFormat> *self,
+    QMediaFormat::FileFormat element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QMediaFormat::FileFormat>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMediaFormat__FileFormat(
+    const QList<QMediaFormat::FileFormat> *self) {
+  return self->size();
+}
+
+//  const QMediaFormat::FileFormat
+//      &QList<QMediaFormat::FileFormat>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMediaFormat::FileFormat ritual_list_at_QMediaFormat__FileFormat(
+    const QList<QMediaFormat::FileFormat> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QMediaFormat::FileFormat>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMediaFormat__FileFormat(
+    QList<QMediaFormat::FileFormat> *self) {
+  delete self;
+}
+
+//  QList<QMediaFormat::VideoCodec>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMediaFormat::VideoCodec> *ritual_list_make_QMediaFormat__VideoCodec() {
+  return new QList<QMediaFormat::VideoCodec>();
+}
+
+//  void QList<QMediaFormat::VideoCodec>::append(const
+//      QMediaFormat::VideoCodec &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMediaFormat__VideoCodec(
+    QList<QMediaFormat::VideoCodec> *self,
+    QMediaFormat::VideoCodec element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QMediaFormat::VideoCodec>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMediaFormat__VideoCodec(
+    const QList<QMediaFormat::VideoCodec> *self) {
+  return self->size();
+}
+
+//  const QMediaFormat::VideoCodec
+//      &QList<QMediaFormat::VideoCodec>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMediaFormat::VideoCodec ritual_list_at_QMediaFormat__VideoCodec(
+    const QList<QMediaFormat::VideoCodec> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QMediaFormat::VideoCodec>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMediaFormat__VideoCodec(
+    QList<QMediaFormat::VideoCodec> *self) {
+  delete self;
+}
+
+//  QList<QMediaFormat::AudioCodec>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QMediaFormat::AudioCodec> *ritual_list_make_QMediaFormat__AudioCodec() {
+  return new QList<QMediaFormat::AudioCodec>();
+}
+
+//  void QList<QMediaFormat::AudioCodec>::append(const
+//      QMediaFormat::AudioCodec &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QMediaFormat__AudioCodec(
+    QList<QMediaFormat::AudioCodec> *self,
+    QMediaFormat::AudioCodec element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QMediaFormat::AudioCodec>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QMediaFormat__AudioCodec(
+    const QList<QMediaFormat::AudioCodec> *self) {
+  return self->size();
+}
+
+//  const QMediaFormat::AudioCodec
+//      &QList<QMediaFormat::AudioCodec>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QMediaFormat::AudioCodec ritual_list_at_QMediaFormat__AudioCodec(
+    const QList<QMediaFormat::AudioCodec> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QMediaFormat::AudioCodec>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QMediaFormat__AudioCodec(
+    QList<QMediaFormat::AudioCodec> *self) {
+  delete self;
+}

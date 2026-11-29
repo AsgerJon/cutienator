@@ -21,3 +21,22 @@ void ritual_ZN35QFirstPersonCameraControllerForeignD1Ev(
     QFirstPersonCameraControllerForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QFirstPersonCameraControllerForeign::QFirstPersonCameraControllerForeign(
+//      )
+extern "C" Q_DECL_EXPORT
+QFirstPersonCameraControllerForeign *ritual_ZN35QFirstPersonCameraControllerForeignC1Ev() {
+  return new QFirstPersonCameraControllerForeign();
+}
+
+//  QFirstPersonCameraControllerForeign::QFirstPersonCameraControllerForeign(
+//      const QFirstPersonCameraControllerForeign &other)
+extern "C" Q_DECL_EXPORT
+QFirstPersonCameraControllerForeign *ritual_ZN35QFirstPersonCameraControllerForeignC1ERKS_(
+    const QFirstPersonCameraControllerForeign *other) {
+  return new QFirstPersonCameraControllerForeign(*other);
+}

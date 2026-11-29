@@ -27,3 +27,21 @@ void ritual_ZN8Qt3DCore5Quick16QGeometryForeignD1Ev(
     Qt3DCore::Quick::QGeometryForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DCore::Quick::QGeometryForeign::QGeometryForeign()
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QGeometryForeign *ritual_ZN8Qt3DCore5Quick16QGeometryForeignC1Ev() {
+  return new Qt3DCore::Quick::QGeometryForeign();
+}
+
+//  Qt3DCore::Quick::QGeometryForeign::QGeometryForeign(const
+//      Qt3DCore::Quick::QGeometryForeign &other)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::Quick::QGeometryForeign *ritual_ZN8Qt3DCore5Quick16QGeometryForeignC1ERKS1_(
+    const Qt3DCore::Quick::QGeometryForeign *other) {
+  return new Qt3DCore::Quick::QGeometryForeign(*other);
+}

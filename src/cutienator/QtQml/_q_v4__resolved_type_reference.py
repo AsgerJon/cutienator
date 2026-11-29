@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
   'doDynamicTypeCheck', 'type', 'setType', 'typePropertyCache',
   'setTypePropertyCache', 'version', 'setVersion', 'isFullyDynamicType',
   'setFullyDynamicType', 'isSelfReference', 'setIsSelfReference'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QV4::ResolvedTypeReference that Python can read are attributes, 5 in all:
+  'm_type', 'm_typePropertyCache', 'm_version', 'm_isFullyDynamicType',
+  'm_isSelfReference'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +106,92 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::ResolvedTypeReference, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_type = Field()
+  m_typePropertyCache = Field()
+  m_version = Field()
+  m_isFullyDynamicType = Field()
+  m_isSelfReference = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.GET
+  def _getM_type(self) -> QQmlType:
+    """
+    Reads Qt's data member 'QQmlType QV4::ResolvedTypeReference::m_type' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QV4::ResolvedTypeReference. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QQmlType QV4::ResolvedTypeReference::m_type
+    address = self.uglySide.call(
+        'ritual_get_3QV421ResolvedTypeReference6m_type',
+    )
+    from . import QQmlType
+    return QQmlType._cuteInside(address, self)
+
+  @m_typePropertyCache.GET
+  def _getM_typePropertyCache(self) -> QQmlPropertyCache.ConstPtr:
+    """
+    Reads Qt's data member 'QQmlPropertyCache::ConstPtr
+    QV4::ResolvedTypeReference::m_typePropertyCache' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QV4::ResolvedTypeReference. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlPropertyCache::ConstPtr
+    #      QV4::ResolvedTypeReference::m_typePropertyCache
+    address = self.uglySide.call(
+        'ritual_get_3QV421ResolvedTypeReference19m_typePropertyCache',
+    )
+    return QQmlPropertyCache.ConstPtr._cuteInside(address, self)
+
+  @m_version.GET
+  def _getM_version(self) -> QTypeRevision:
+    """
+    Reads Qt's data member 'QTypeRevision
+    QV4::ResolvedTypeReference::m_version' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::ResolvedTypeReference. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTypeRevision
+    #      QV4::ResolvedTypeReference::m_version
+    address = self.uglySide.call(
+        'ritual_get_3QV421ResolvedTypeReference9m_version',
+    )
+    from ..QtCore import QTypeRevision
+    return QTypeRevision._cuteInside(address, self)
+
+  @m_isFullyDynamicType.GET
+  def _getM_isFullyDynamicType(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::ResolvedTypeReference::m_isFullyDynamicType'.
+    """
+    #  reads the data member bool
+    #      QV4::ResolvedTypeReference::m_isFullyDynamicType
+    return self.uglySide.call(
+        'ritual_get_3QV421ResolvedTypeReference20m_isFullyDynamicType',
+    )
+
+  @m_isSelfReference.GET
+  def _getM_isSelfReference(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QV4::ResolvedTypeReference::m_isSelfReference'.
+    """
+    #  reads the data member bool
+    #      QV4::ResolvedTypeReference::m_isSelfReference
+    return self.uglySide.call(
+        'ritual_get_3QV421ResolvedTypeReference17m_isSelfReference',
+    )
 
   def type(self) -> QQmlType:
     """
@@ -197,6 +282,89 @@ class ResolvedTypeReference(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_type.SET
+  def _setM_type(self, value: QQmlType) -> None:
+    """
+    Writes Qt's data member 'QQmlType QV4::ResolvedTypeReference::m_type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQmlType
+    if not isinstance(value, QQmlType):
+      raise TypeException('m_type', value, QQmlType)
+    #  writes the data member QQmlType QV4::ResolvedTypeReference::m_type
+    self.uglySide.call(
+        'ritual_set_3QV421ResolvedTypeReference6m_type',
+        self._valueOf(value),
+    )
+
+  @m_typePropertyCache.SET
+  def _setM_typePropertyCache(
+      self,
+      value: QQmlPropertyCache.ConstPtr,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlPropertyCache::ConstPtr
+    QV4::ResolvedTypeReference::m_typePropertyCache'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlPropertyCache.ConstPtr):
+      raise TypeException(
+          'm_typePropertyCache', value, QQmlPropertyCache.ConstPtr)
+    #  writes the data member QQmlPropertyCache::ConstPtr
+    #      QV4::ResolvedTypeReference::m_typePropertyCache
+    self.uglySide.call(
+        'ritual_set_3QV421ResolvedTypeReference19m_typePropertyCache',
+        self._valueOf(value),
+    )
+
+  @m_version.SET
+  def _setM_version(self, value: QTypeRevision) -> None:
+    """
+    Writes Qt's data member 'QTypeRevision
+    QV4::ResolvedTypeReference::m_version'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QTypeRevision
+    if not isinstance(value, QTypeRevision):
+      raise TypeException('m_version', value, QTypeRevision)
+    #  writes the data member QTypeRevision
+    #      QV4::ResolvedTypeReference::m_version
+    self.uglySide.call(
+        'ritual_set_3QV421ResolvedTypeReference9m_version',
+        self._valueOf(value),
+    )
+
+  @m_isFullyDynamicType.SET
+  def _setM_isFullyDynamicType(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::ResolvedTypeReference::m_isFullyDynamicType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isFullyDynamicType', value, bool)
+    #  writes the data member bool
+    #      QV4::ResolvedTypeReference::m_isFullyDynamicType
+    self.uglySide.call(
+        'ritual_set_3QV421ResolvedTypeReference20m_isFullyDynamicType',
+        value,
+    )
+
+  @m_isSelfReference.SET
+  def _setM_isSelfReference(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QV4::ResolvedTypeReference::m_isSelfReference'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isSelfReference', value, bool)
+    #  writes the data member bool
+    #      QV4::ResolvedTypeReference::m_isSelfReference
+    self.uglySide.call(
+        'ritual_set_3QV421ResolvedTypeReference17m_isSelfReference', value,
+    )
 
   @overload(QQmlType)
   def setType(self, type: QQmlType) -> None:

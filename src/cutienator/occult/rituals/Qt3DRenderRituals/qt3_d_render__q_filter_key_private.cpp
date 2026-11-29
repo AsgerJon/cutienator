@@ -82,3 +82,40 @@ bool ritual_take_Qt3DRender_QFilterKeyPrivate(
     void *call) {
   return static_cast<CuteQt3DRender_QFilterKeyPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+#include <QtCore/qvariant.h>
+
+//  reads the data member QString Qt3DRender::QFilterKeyPrivate::m_name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_10Qt3DRender17QFilterKeyPrivate6m_name(
+    Qt3DRender::QFilterKeyPrivate *self) {
+  return new QString(self->m_name);
+}
+
+//  writes the data member QString Qt3DRender::QFilterKeyPrivate::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QFilterKeyPrivate6m_name(
+    Qt3DRender::QFilterKeyPrivate *self,
+    const QString *value) {
+  self->m_name = *value;
+}
+
+//  reads the data member QVariant Qt3DRender::QFilterKeyPrivate::m_value
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_get_10Qt3DRender17QFilterKeyPrivate7m_value(
+    Qt3DRender::QFilterKeyPrivate *self) {
+  return &self->m_value;
+}
+
+//  writes the data member QVariant Qt3DRender::QFilterKeyPrivate::m_value
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender17QFilterKeyPrivate7m_value(
+    Qt3DRender::QFilterKeyPrivate *self,
+    const QVariant *value) {
+  self->m_value = *value;
+}

@@ -15,10 +15,14 @@ from __future__ import annotations
 import ctypes
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQml import QV4
 from . import QQmlJSAotCompiler, QQmlJSCompilePass
 
@@ -50,23 +54,23 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   -----------
 
   Every function of Qt's QQmlJSBasicBlocks that has a ritual and that Python
-  can call so far, 17 names in all: 'run', 'basicBlocksValidation',
-  'endInstruction', 'generate_Jump', 'generate_JumpTrue',
-  'generate_JumpFalse', 'generate_JumpNoException',
+  can call so far, 18 names in all: 'run', 'basicBlocksValidation',
+  'objectAndArrayDefinitions', 'endInstruction', 'generate_Jump',
+  'generate_JumpTrue', 'generate_JumpFalse', 'generate_JumpNoException',
   'generate_JumpNotUndefined', 'generate_IteratorNext',
   'generate_GetOptionalLookup', 'generate_Ret', 'generate_ThrowException',
   'generate_DefineArray', 'generate_DefineObjectLiteral',
   'generate_Construct', 'dumpBasicBlocks', 'dumpDOTGraph'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQmlJSBasicBlocks that Python can read are attributes, 4 in all:
+  'm_context', 'm_objectAndArrayDefinitions', 'm_skipUntilNextLabel',
+  'm_hadBackJumps'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlJSBasicBlocks::~QQmlJSBasicBlocks()': the destructor: Python
     never removes a C++ QQmlJSBasicBlocks.
-  - Qt's 'QList<ObjectOrArrayDefinition>
-    QQmlJSBasicBlocks::objectAndArrayDefinitions() const': gives a type
-    Python has no way to take yet.
   - Qt's 'QV4::Moth::ByteCodeHandler::Verdict
     QQmlJSBasicBlocks::startInstruction(QV4::Moth::Instr::Type type)': gives
     the enum 'QV4::Moth::ByteCodeHandler::Verdict', whose class cannot be
@@ -94,9 +98,8 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   - Python never removes the C++ QQmlJSBasicBlocks.
   - Each name of Qt's QQmlJSBasicBlocks that has no cute function yet,
     'basicBlockForInstruction', 'constBasicBlockForInstruction',
-    'findBasicBlockForInstruction', 'objectAndArrayDefinitions',
-    'processJump', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+    'findBasicBlockForInstruction', 'processJump', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QQmlJSBasicBlocks, each a class in here as
@@ -117,8 +120,10 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
     -----------
 
     No function of Qt's QQmlJSBasicBlocks::BasicBlocksValidationResult yet.
-    None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    It can be made from Python, in 2 ways; see '__init__'. The data members
+    of Qt's QQmlJSBasicBlocks::BasicBlocksValidationResult that Python can
+    read are attributes, 2 in all: 'success', 'errorMessage'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -168,6 +173,14 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QQmlJSBasicBlocks::BasicBlocksValidationResult, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    success = Field()
+    errorMessage = Field()
 
     #  Virtual Variables
 
@@ -175,9 +188,69 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @success.GET
+    def _getSuccess(self) -> bool:
+      """
+      Reads Qt's data member 'bool
+      QQmlJSBasicBlocks::BasicBlocksValidationResult::success'.
+      """
+      #  reads the data member bool
+      #      QQmlJSBasicBlocks::BasicBlocksValidationResult::success
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSBasicBlocks27BasicBlocksValidationResult7succ'
+          'ess',
+      )
+
+    @errorMessage.GET
+    def _getErrorMessage(self) -> str:
+      """
+      Reads Qt's data member 'QString
+      QQmlJSBasicBlocks::BasicBlocksValidationResult::errorMessage'.
+      """
+      #  reads the data member QString
+      #      QQmlJSBasicBlocks::BasicBlocksValidationResult::errorMessage
+      return self.uglySide.call(
+          'ritual_get_17QQmlJSBasicBlocks27BasicBlocksValidationResult12err'
+          'orMessage',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @success.SET
+    def _setSuccess(self, value: bool) -> None:
+      """
+      Writes Qt's data member 'bool
+      QQmlJSBasicBlocks::BasicBlocksValidationResult::success'. Anything but
+      what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, bool):
+        raise TypeException('success', value, bool)
+      #  writes the data member bool
+      #      QQmlJSBasicBlocks::BasicBlocksValidationResult::success
+      self.uglySide.call(
+          'ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult7succ'
+          'ess',
+          value,
+      )
+
+    @errorMessage.SET
+    def _setErrorMessage(self, value: str) -> None:
+      """
+      Writes Qt's data member 'QString
+      QQmlJSBasicBlocks::BasicBlocksValidationResult::errorMessage'. Anything
+      but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, str):
+        raise TypeException('errorMessage', value, str)
+      #  writes the data member QString
+      #      QQmlJSBasicBlocks::BasicBlocksValidationResult::errorMessage
+      self.uglySide.call(
+          'ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult12err'
+          'orMessage',
+          value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,9 +260,72 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> BasicBlocksValidationResult:
+      """
+      Gives a new QQmlJSBasicBlocks::BasicBlocksValidationResult made by Qt's
+      copy constructor: a C++ QQmlJSBasicBlocks::BasicBlocksValidationResult
+      of its own, which Python owns, holding what this one holds.
+      """
+      return QQmlJSBasicBlocks.BasicBlocksValidationResult(self)
+
+    def __deepcopy__(self, memo: dict) -> BasicBlocksValidationResult:
+      """As '__copy__': C++ copies a QQmlJSBasicBlocks::BasicBlocksValidationResult whole."""
+      return QQmlJSBasicBlocks.BasicBlocksValidationResult(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSBasicBlocks::BasicBlocksValidationResult::
+      BasicBlocksValidationResult()', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsbasicblocks-basicblocksvalidationresult.html
+      """
+      #  QQmlJSBasicBlocks::BasicBlocksValidationResult::
+      #      BasicBlocksValidationResult()
+      self._noteCreation(
+          QQmlJSBasicBlocks.BasicBlocksValidationResult, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1E'
+              'v',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QQmlJSBasicBlocks.BasicBlocksValidationResult,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QQmlJSBasicBlocks::BasicBlocksValidationResult::
+      BasicBlocksValidationResult(const
+      QQmlJSBasicBlocks::BasicBlocksValidationResult &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qqmljsbasicblocks-basicblocksvalidationresult.html
+
+      Parameters
+      ----------
+
+      other : QQmlJSBasicBlocks.BasicBlocksValidationResult
+        Passed on as a value: Qt reads the C++
+        QQmlJSBasicBlocks::BasicBlocksValidationResult, which stays Python's
+        own.
+      """
+      #  QQmlJSBasicBlocks::BasicBlocksValidationResult::
+      #      BasicBlocksValidationResult(const
+      #      QQmlJSBasicBlocks::BasicBlocksValidationResult &other)
+      self._noteCreation(
+          QQmlJSBasicBlocks.BasicBlocksValidationResult, lambda: Rituals.call(
+              'ritual_ZN17QQmlJSBasicBlocks27BasicBlocksValidationResultC1E'
+              'RKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -233,6 +369,15 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSBasicBlocks, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_context = Field()
+  m_objectAndArrayDefinitions = Field()
+  m_skipUntilNextLabel = Field()
+  m_hadBackJumps = Field()
 
   #  Virtual Variables
 
@@ -240,9 +385,144 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_context.GET
+  def _getM_context(self) -> Optional[QV4.Compiler.Context]:
+    """
+    Reads Qt's data member 'const QV4::Compiler::Context *
+    QQmlJSBasicBlocks::m_context'.
+    """
+    #  reads the data member const QV4::Compiler::Context *
+    #      QQmlJSBasicBlocks::m_context
+    address = self.uglySide.call('ritual_get_17QQmlJSBasicBlocks9m_context')
+    return QV4.Compiler.Context._cuteAt(address)
+
+  @m_objectAndArrayDefinitions.GET
+  def _getM_objectAndArrayDefinitions(
+      self,
+  ) -> QList[QQmlJSCompilePass.ObjectOrArrayDefinition]:
+    """
+    Reads Qt's data member 'QList<QQmlJSCompilePass::ObjectOrArrayDefinition>
+    QQmlJSBasicBlocks::m_objectAndArrayDefinitions' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSBasicBlocks. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<ObjectOrArrayDefinition>
+    #      QQmlJSBasicBlocks::m_objectAndArrayDefinitions
+    address = self.uglySide.call(
+        'ritual_get_17QQmlJSBasicBlocks27m_objectAndArrayDefinitions',
+    )
+    return QList[QQmlJSCompilePass.ObjectOrArrayDefinition]._cuteInside(address, self)
+
+  @m_skipUntilNextLabel.GET
+  def _getM_skipUntilNextLabel(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSBasicBlocks::m_skipUntilNextLabel'.
+    """
+    #  reads the data member bool QQmlJSBasicBlocks::m_skipUntilNextLabel
+    return self.uglySide.call(
+        'ritual_get_17QQmlJSBasicBlocks20m_skipUntilNextLabel',
+    )
+
+  @m_hadBackJumps.GET
+  def _getM_hadBackJumps(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlJSBasicBlocks::m_hadBackJumps'.
+    """
+    #  reads the data member bool QQmlJSBasicBlocks::m_hadBackJumps
+    return self.uglySide.call(
+        'ritual_get_17QQmlJSBasicBlocks14m_hadBackJumps',
+    )
+
+  def objectAndArrayDefinitions(
+      self,
+  ) -> QList[QQmlJSCompilePass.ObjectOrArrayDefinition]:
+    """
+    Calls Qt's 'QList<ObjectOrArrayDefinition>
+    QQmlJSBasicBlocks::objectAndArrayDefinitions() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsbasicblocks.html#objectAndArrayDefinitions
+
+    Returns
+    -------
+
+    QList[QQmlJSCompilePass.ObjectOrArrayDefinition]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<ObjectOrArrayDefinition>
+    #      QQmlJSBasicBlocks::objectAndArrayDefinitions() const
+    address = self.uglySide.call(
+        'ritual_ZNK17QQmlJSBasicBlocks25objectAndArrayDefinitionsEv',
+    )
+    return QList[QQmlJSCompilePass.ObjectOrArrayDefinition]._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_context.SET
+  def _setM_context(self, value: QV4.Compiler.Context) -> None:
+    """
+    Writes Qt's data member 'const QV4::Compiler::Context *
+    QQmlJSBasicBlocks::m_context'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.Compiler.Context, NoneType)):
+      raise TypeException('m_context', value, QV4.Compiler.Context, NoneType)
+    #  writes the data member const QV4::Compiler::Context *
+    #      QQmlJSBasicBlocks::m_context
+    self.uglySide.call(
+        'ritual_set_17QQmlJSBasicBlocks9m_context', self._addressOf(value),
+    )
+
+  @m_objectAndArrayDefinitions.SET
+  def _setM_objectAndArrayDefinitions(
+      self,
+      value: QList[QQmlJSCompilePass.ObjectOrArrayDefinition],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QQmlJSCompilePass::ObjectOrArrayDefinition>
+    QQmlJSBasicBlocks::m_objectAndArrayDefinitions'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlJSCompilePass.ObjectOrArrayDefinition](value)
+    if not isinstance(value, QList[QQmlJSCompilePass.ObjectOrArrayDefinition]):
+      raise TypeException(
+          'm_objectAndArrayDefinitions', value, QList[QQmlJSCompilePass.ObjectOrArrayDefinition])
+    #  writes the data member QList<ObjectOrArrayDefinition>
+    #      QQmlJSBasicBlocks::m_objectAndArrayDefinitions
+    self.uglySide.call(
+        'ritual_set_17QQmlJSBasicBlocks27m_objectAndArrayDefinitions',
+        self._valueOf(value),
+    )
+
+  @m_skipUntilNextLabel.SET
+  def _setM_skipUntilNextLabel(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSBasicBlocks::m_skipUntilNextLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_skipUntilNextLabel', value, bool)
+    #  writes the data member bool QQmlJSBasicBlocks::m_skipUntilNextLabel
+    self.uglySide.call(
+        'ritual_set_17QQmlJSBasicBlocks20m_skipUntilNextLabel', value,
+    )
+
+  @m_hadBackJumps.SET
+  def _setM_hadBackJumps(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlJSBasicBlocks::m_hadBackJumps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hadBackJumps', value, bool)
+    #  writes the data member bool QQmlJSBasicBlocks::m_hadBackJumps
+    self.uglySide.call(
+        'ritual_set_17QQmlJSBasicBlocks14m_hadBackJumps', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -792,19 +1072,6 @@ class QQmlJSBasicBlocks(QQmlJSCompilePass):
         "function yet. Qt's "
         "'QQmlJSBasicBlocks::findBasicBlockForInstruction': a template: a "
         "pattern and no single function.")
-
-  @staticmethod
-  def objectAndArrayDefinitions(*__, **_) -> Never:
-    """
-    Qt's 'QList<ObjectOrArrayDefinition>
-    QQmlJSBasicBlocks::objectAndArrayDefinitions() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QQmlJSBasicBlocks.objectAndArrayDefinitions' has no cute function "
-        "yet. Qt's 'QList<ObjectOrArrayDefinition> "
-        "QQmlJSBasicBlocks::objectAndArrayDefinitions() const': gives a "
-        "type Python has no way to take yet.")
 
   @staticmethod
   def processJump(*__, **_) -> Never:

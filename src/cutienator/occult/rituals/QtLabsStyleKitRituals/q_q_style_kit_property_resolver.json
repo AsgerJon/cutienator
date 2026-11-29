@@ -17,6 +17,8 @@
     "ritual_ZN26QQStyleKitPropertyResolverD1Ev": ["nothing", "address"],
     "ritual_drop_QQStyleKitPropertyResolver__QList_QQStyleKitExtendableControlType": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_ZN26QQStyleKitPropertyResolverC1Ev": ["address"],
+    "ritual_ZN26QQStyleKitPropertyResolverC1ERKS_": ["address", "address"]
   }
 }

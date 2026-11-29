@@ -62,6 +62,8 @@
     ],
     "ritual_drop_QPointerEvent__QList_QPointer_QObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_13QPointerEvent8m_points": ["address", "address"],
+    "ritual_set_13QPointerEvent8m_points": ["nothing", "address", "address"]
   }
 }

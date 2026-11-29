@@ -17,8 +17,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
-from ..QtCore import QSharedData
+from ..occult import Rituals
+from ..QtCore import QSharedData, QStringList
 
 
 class QWebSocketHandshakeOptionsPrivate(QSharedData):
@@ -39,9 +42,10 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
   -----------
 
   Every function of Qt's QWebSocketHandshakeOptionsPrivate that has a ritual
-  and that Python can call so far, 1 name in all: '__eq__'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  and that Python can call so far, 1 name in all: '__eq__'. It can be made
+  from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QWebSocketHandshakeOptionsPrivate that Python can read are attributes, 1 in
+  all: 'subprotocols'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,6 +92,12 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketHandshakeOptionsPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  subprotocols = Field()
 
   #  Virtual Variables
 
@@ -95,9 +105,43 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @subprotocols.GET
+  def _getSubprotocols(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QWebSocketHandshakeOptionsPrivate::subprotocols' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QWebSocketHandshakeOptionsPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QStringList
+    #      QWebSocketHandshakeOptionsPrivate::subprotocols
+    address = self.uglySide.call(
+        'ritual_get_33QWebSocketHandshakeOptionsPrivate12subprotocols',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @subprotocols.SET
+  def _setSubprotocols(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QWebSocketHandshakeOptionsPrivate::subprotocols'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('subprotocols', value, QStringList)
+    #  writes the data member QStringList
+    #      QWebSocketHandshakeOptionsPrivate::subprotocols
+    self.uglySide.call(
+        'ritual_set_33QWebSocketHandshakeOptionsPrivate12subprotocols',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -106,6 +150,18 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QWebSocketHandshakeOptionsPrivate:
+    """
+    Gives a new QWebSocketHandshakeOptionsPrivate made by Qt's copy
+    constructor: a C++ QWebSocketHandshakeOptionsPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QWebSocketHandshakeOptionsPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebSocketHandshakeOptionsPrivate:
+    """As '__copy__': C++ copies a QWebSocketHandshakeOptionsPrivate whole."""
+    return QWebSocketHandshakeOptionsPrivate(self)
 
   @overload(THIS)
   def __eq__(self, other: QWebSocketHandshakeOptionsPrivate) -> bool:
@@ -142,6 +198,49 @@ class QWebSocketHandshakeOptionsPrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebSocketHandshakeOptionsPrivate::QWebSocketHandshakeOptionsPrivate()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsockethandshakeoptionsprivate.html
+    """
+    #  QWebSocketHandshakeOptionsPrivate::QWebSocketHandshakeOptionsPrivate()
+    self._noteCreation(
+        QWebSocketHandshakeOptionsPrivate, lambda: Rituals.call(
+            'ritual_ZN33QWebSocketHandshakeOptionsPrivateC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebSocketHandshakeOptionsPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebSocketHandshakeOptionsPrivate::QWebSocketHandshakeOptionsPrivate(
+    const QWebSocketHandshakeOptionsPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebsockethandshakeoptionsprivate.html
+
+    Parameters
+    ----------
+
+    other : QWebSocketHandshakeOptionsPrivate
+      Passed on as a value: Qt reads the C++
+      QWebSocketHandshakeOptionsPrivate, which stays Python's own.
+    """
+    #  QWebSocketHandshakeOptionsPrivate::
+    #      QWebSocketHandshakeOptionsPrivate(const
+    #      QWebSocketHandshakeOptionsPrivate &other)
+    self._noteCreation(
+        QWebSocketHandshakeOptionsPrivate, lambda: Rituals.call(
+            'ritual_ZN33QWebSocketHandshakeOptionsPrivateC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

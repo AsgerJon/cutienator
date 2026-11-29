@@ -7,6 +7,46 @@
   "sigils": {
     "ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1Ev": ["address"],
+    "ritual_ZN9QRhiMetal12TessDrawArgs11IndexedArgsC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs10indexCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs10indexCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13instanceCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs13instanceCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs10firstIndex": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs10firstIndex": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs12vertexOffset": [
+      "int", "address"
+    ],
+    "ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs12vertexOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstance": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs13firstInstance": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9QRhiMetal12TessDrawArgs11IndexedArgs11indexBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_9QRhiMetal12TessDrawArgs11IndexedArgs11indexBuffer": [
+      "nothing", "address", "address"
     ]
   }
 }

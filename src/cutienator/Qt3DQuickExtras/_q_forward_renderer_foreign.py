@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QForwardRendererForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QForwardRendererForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QForwardRendererForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QForwardRendererForeign yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -44,7 +48,7 @@ class QForwardRendererForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class QForwardRendererForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QForwardRendererForeign:
+    """
+    Gives a new QForwardRendererForeign made by Qt's copy constructor: a C++
+    QForwardRendererForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QForwardRendererForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QForwardRendererForeign:
+    """As '__copy__': C++ copies a QForwardRendererForeign whole."""
+    return QForwardRendererForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QForwardRendererForeign::QForwardRendererForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qforwardrendererforeign.html
+    """
+    #  QForwardRendererForeign::QForwardRendererForeign()
+    self._noteCreation(QForwardRendererForeign, lambda: Rituals.call(
+        'ritual_ZN23QForwardRendererForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QForwardRendererForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QForwardRendererForeign::QForwardRendererForeign(const
+    QForwardRendererForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qforwardrendererforeign.html
+
+    Parameters
+    ----------
+
+    other : QForwardRendererForeign
+      Passed on as a value: Qt reads the C++ QForwardRendererForeign, which
+      stays Python's own.
+    """
+    #  QForwardRendererForeign::QForwardRendererForeign(const
+    #      QForwardRendererForeign &other)
+    self._noteCreation(QForwardRendererForeign, lambda: Rituals.call(
+        'ritual_ZN23QForwardRendererForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

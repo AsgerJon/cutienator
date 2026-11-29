@@ -19,6 +19,39 @@
     ],
     "ritual_own_ZNK22QtGraphicsAnchorLayout16AnchorVertexPair8toStringEv": [
       "text", "address"
+    ],
+    "ritual_ZN22QtGraphicsAnchorLayout16AnchorVertexPairC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair7m_first": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair7m_first": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair8m_second": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair8m_second": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair15m_removedAnchor": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair15m_removedAnchor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair14m_firstAnchors": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair14m_firstAnchors": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QtGraphicsAnchorLayout16AnchorVertexPair15m_secondAnchors": [
+      "address", "address"
+    ],
+    "ritual_set_22QtGraphicsAnchorLayout16AnchorVertexPair15m_secondAnchors": [
+      "nothing", "address", "address"
     ]
   }
 }

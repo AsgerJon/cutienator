@@ -14,7 +14,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap
+from ..QtCore import QList, QMap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
@@ -258,6 +258,17 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPlaceIcon:
+    """
+    Gives a new QPlaceIcon made by Qt's copy constructor: a C++ QPlaceIcon of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QPlaceIcon(self)
+
+  def __deepcopy__(self, memo: dict) -> QPlaceIcon:
+    """As '__copy__': C++ copies a QPlaceIcon whole."""
+    return QPlaceIcon(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QPlaceIcon) -> bool:
     """
@@ -393,3 +404,16 @@ class QPlaceIcon(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN10QPlaceIcon4swapERS_', self._addressOf(other),
     )
+
+
+#  Qt's 'QList<QPlaceIcon>': the list of QPlaceIcon, which
+#  'QList[QPlaceIcon]' gives. It is made here, so that there is one as soon
+#  as there can be a QPlaceIcon.
+QList.createKind(
+    QPlaceIcon, 'value',
+    make='ritual_list_make_QPlaceIcon',
+    add='ritual_list_add_QPlaceIcon',
+    size='ritual_list_size_QPlaceIcon',
+    at='ritual_list_at_QPlaceIcon',
+    drop='ritual_list_drop_QPlaceIcon',
+)

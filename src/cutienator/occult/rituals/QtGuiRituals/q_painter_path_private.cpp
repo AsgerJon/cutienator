@@ -405,3 +405,188 @@ const QVectorPath *ritual_ZN19QPainterPathPrivate10vectorPathEv(
     QPainterPathPrivate *self) {
   return &(self->vectorPath());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qrect.h>
+
+//  reads the data member QList<QPainterPath::Element>
+//      QPainterPathPrivate::elements
+extern "C" Q_DECL_EXPORT
+QList<QPainterPath::Element> *ritual_get_19QPainterPathPrivate8elements(
+    QPainterPathPrivate *self) {
+  return &self->elements;
+}
+
+//  writes the data member QList<QPainterPath::Element>
+//      QPainterPathPrivate::elements
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate8elements(
+    QPainterPathPrivate *self,
+    const QList<QPainterPath::Element> *value) {
+  self->elements = *value;
+}
+
+//  reads the data member QList<qreal> QPainterPathPrivate::m_runLengths
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_19QPainterPathPrivate12m_runLengths(
+    QPainterPathPrivate *self) {
+  return &self->m_runLengths;
+}
+
+//  writes the data member QList<qreal> QPainterPathPrivate::m_runLengths
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate12m_runLengths(
+    QPainterPathPrivate *self,
+    const QList<double> *value) {
+  self->m_runLengths = *value;
+}
+
+//  reads the data member QRectF QPainterPathPrivate::bounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QPainterPathPrivate6bounds(QPainterPathPrivate *self) {
+  return &self->bounds;
+}
+
+//  writes the data member QRectF QPainterPathPrivate::bounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate6bounds(
+    QPainterPathPrivate *self,
+    const QRectF *value) {
+  self->bounds = *value;
+}
+
+//  reads the data member QRectF QPainterPathPrivate::controlBounds
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QPainterPathPrivate13controlBounds(
+    QPainterPathPrivate *self) {
+  return &self->controlBounds;
+}
+
+//  writes the data member QRectF QPainterPathPrivate::controlBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate13controlBounds(
+    QPainterPathPrivate *self,
+    const QRectF *value) {
+  self->controlBounds = *value;
+}
+
+//  reads the data member int QPainterPathPrivate::cStart
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QPainterPathPrivate6cStart(QPainterPathPrivate *self) {
+  return self->cStart;
+}
+
+//  writes the data member int QPainterPathPrivate::cStart
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate6cStart(
+    QPainterPathPrivate *self,
+    int value) {
+  self->cStart = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::require_moveTo
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate14require_moveTo(
+    QPainterPathPrivate *self) {
+  return self->require_moveTo;
+}
+
+//  writes the data member bool QPainterPathPrivate::require_moveTo
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate14require_moveTo(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->require_moveTo = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::dirtyBounds
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate11dirtyBounds(
+    QPainterPathPrivate *self) {
+  return self->dirtyBounds;
+}
+
+//  writes the data member bool QPainterPathPrivate::dirtyBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate11dirtyBounds(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->dirtyBounds = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::dirtyControlBounds
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate18dirtyControlBounds(
+    QPainterPathPrivate *self) {
+  return self->dirtyControlBounds;
+}
+
+//  writes the data member bool QPainterPathPrivate::dirtyControlBounds
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate18dirtyControlBounds(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->dirtyControlBounds = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::dirtyRunLengths
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate15dirtyRunLengths(
+    QPainterPathPrivate *self) {
+  return self->dirtyRunLengths;
+}
+
+//  writes the data member bool QPainterPathPrivate::dirtyRunLengths
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate15dirtyRunLengths(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->dirtyRunLengths = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::convex
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate6convex(QPainterPathPrivate *self) {
+  return self->convex;
+}
+
+//  writes the data member bool QPainterPathPrivate::convex
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate6convex(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->convex = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::hasWindingFill
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate14hasWindingFill(
+    QPainterPathPrivate *self) {
+  return self->hasWindingFill;
+}
+
+//  writes the data member bool QPainterPathPrivate::hasWindingFill
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate14hasWindingFill(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->hasWindingFill = value;
+}
+
+//  reads the data member bool QPainterPathPrivate::cacheEnabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19QPainterPathPrivate12cacheEnabled(
+    QPainterPathPrivate *self) {
+  return self->cacheEnabled;
+}
+
+//  writes the data member bool QPainterPathPrivate::cacheEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QPainterPathPrivate12cacheEnabled(
+    QPainterPathPrivate *self,
+    bool value) {
+  self->cacheEnabled = value;
+}

@@ -62,6 +62,12 @@
     ],
     "ritual_drop_DeclarativeCategoryAxis__QQmlListProperty_QObject": [
       "nothing", "address"
+    ],
+    "ritual_get_23DeclarativeCategoryAxis16m_labelsPosition": [
+      "int", "address"
+    ],
+    "ritual_set_23DeclarativeCategoryAxis16m_labelsPosition": [
+      "nothing", "address", "int"
     ]
   }
 }

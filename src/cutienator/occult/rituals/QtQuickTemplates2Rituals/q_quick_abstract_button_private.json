@@ -141,6 +141,161 @@
     ],
     "ritual_own_ZN27QQuickAbstractButtonPrivate13itemDestroyedEP10QQuickItem": [
       "nothing", "address", "address"
+    ],
+    "ritual_ZN27QQuickAbstractButtonPrivateC1Ev": ["address"],
+    "ritual_get_27QQuickAbstractButtonPrivate12explicitText": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate12explicitText": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate4down": ["bool", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate4down": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate12explicitDown": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate12explicitDown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate7pressed": ["bool", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate7pressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate11keepPressed": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate11keepPressed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate7checked": ["bool", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate7checked": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate9checkable": ["bool", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate9checkable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate13autoExclusive": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate13autoExclusive": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate10autoRepeat": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate10autoRepeat": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate7wasHeld": ["bool", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate7wasHeld": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate14wasDoubleClick": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate14wasDoubleClick": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate23wasEnabledBeforeTrigger": [
+      "bool", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate23wasEnabledBeforeTrigger": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate9holdTimer": ["int", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate9holdTimer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate10delayTimer": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate10delayTimer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate11repeatTimer": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate11repeatTimer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate11repeatDelay": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate11repeatDelay": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate14repeatInterval": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate14repeatInterval": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate12animateTimer": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate12animateTimer": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate10shortcutId": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate10shortcutId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate8shortcut": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate8shortcut": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate25lastTouchReleaseTimestamp": [
+      "double", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate25lastTouchReleaseTimestamp": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate4text": ["text", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate4icon": ["address", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate13effectiveIcon": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate13effectiveIcon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate10pressPoint": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate10pressPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate9movePoint": [
+      "address", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate9movePoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate12pressButtons": [
+      "int", "address"
+    ],
+    "ritual_set_27QQuickAbstractButtonPrivate12pressButtons": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate7display": ["int", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate7display": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_27QQuickAbstractButtonPrivate5group": ["address", "address"],
+    "ritual_set_27QQuickAbstractButtonPrivate5group": [
+      "nothing", "address", "address"
     ]
   }
 }

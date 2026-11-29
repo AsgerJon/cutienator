@@ -159,6 +159,18 @@ class QDnsMailExchangeRecord(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QDnsMailExchangeRecord:
+    """
+    Gives a new QDnsMailExchangeRecord made by Qt's copy constructor: a C++
+    QDnsMailExchangeRecord of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QDnsMailExchangeRecord(self)
+
+  def __deepcopy__(self, memo: dict) -> QDnsMailExchangeRecord:
+    """As '__copy__': C++ copies a QDnsMailExchangeRecord whole."""
+    return QDnsMailExchangeRecord(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

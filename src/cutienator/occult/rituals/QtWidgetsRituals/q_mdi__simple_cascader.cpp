@@ -44,3 +44,26 @@ QMdi::Rearranger::Type ritual_own_ZNK4QMdi14SimpleCascader4typeEv(
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  QMdi::SimpleCascader::SimpleCascader()
+extern "C" Q_DECL_EXPORT
+QMdi::SimpleCascader *ritual_ZN4QMdi14SimpleCascaderC1Ev() {
+  return new QMdi::SimpleCascader();
+}
+
+//  QMdi::SimpleCascader::SimpleCascader(const QMdi::SimpleCascader &other)
+extern "C" Q_DECL_EXPORT
+QMdi::SimpleCascader *ritual_ZN4QMdi14SimpleCascaderC1ERKS0_(
+    const QMdi::SimpleCascader *other) {
+  return new QMdi::SimpleCascader(*other);
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

@@ -105,3 +105,41 @@ void ritual_drop_QProtobufMessagePrivate__std_optional_QMetaProperty(
     std::optional<QMetaProperty> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member const QMetaObject *
+//      QProtobufMessagePrivate::metaObject
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_get_23QProtobufMessagePrivate10metaObject(
+    QProtobufMessagePrivate *self) {
+  return self->metaObject;
+}
+
+//  writes the data member const QMetaObject *
+//      QProtobufMessagePrivate::metaObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProtobufMessagePrivate10metaObject(
+    QProtobufMessagePrivate *self,
+    const QMetaObject *value) {
+  self->metaObject = value;
+}
+
+//  reads the data member const QtProtobufPrivate::QProtobufPropertyOrdering
+//      * QProtobufMessagePrivate::ordering
+extern "C" Q_DECL_EXPORT
+const QtProtobufPrivate::QProtobufPropertyOrdering *ritual_get_23QProtobufMessagePrivate8ordering(
+    QProtobufMessagePrivate *self) {
+  return self->ordering;
+}
+
+//  writes the data member const QtProtobufPrivate::QProtobufPropertyOrdering
+//      * QProtobufMessagePrivate::ordering
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QProtobufMessagePrivate8ordering(
+    QProtobufMessagePrivate *self,
+    const QtProtobufPrivate::QProtobufPropertyOrdering *value) {
+  self->ordering = value;
+}

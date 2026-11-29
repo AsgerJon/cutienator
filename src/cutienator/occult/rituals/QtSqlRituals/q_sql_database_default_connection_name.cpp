@@ -16,3 +16,21 @@ void ritual_ZN33QSqlDatabaseDefaultConnectionNameD1Ev(
     QSqlDatabaseDefaultConnectionName *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSqlDatabaseDefaultConnectionName::QSqlDatabaseDefaultConnectionName()
+extern "C" Q_DECL_EXPORT
+QSqlDatabaseDefaultConnectionName *ritual_ZN33QSqlDatabaseDefaultConnectionNameC1Ev() {
+  return new QSqlDatabaseDefaultConnectionName();
+}
+
+//  QSqlDatabaseDefaultConnectionName::QSqlDatabaseDefaultConnectionName(cons
+//      t QSqlDatabaseDefaultConnectionName &other)
+extern "C" Q_DECL_EXPORT
+QSqlDatabaseDefaultConnectionName *ritual_ZN33QSqlDatabaseDefaultConnectionNameC1ERKS_(
+    const QSqlDatabaseDefaultConnectionName *other) {
+  return new QSqlDatabaseDefaultConnectionName(*other);
+}

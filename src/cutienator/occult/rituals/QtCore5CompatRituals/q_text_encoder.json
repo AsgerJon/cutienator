@@ -18,6 +18,8 @@
     "ritual_ZN12QTextEncoder11fromUnicodeEPK5QChari": [
       "address", "address", "address", "int"
     ],
-    "ritual_ZNK12QTextEncoder10hasFailureEv": ["bool", "address"]
+    "ritual_ZNK12QTextEncoder10hasFailureEv": ["bool", "address"],
+    "ritual_get_12QTextEncoder1c": ["address", "address"],
+    "ritual_set_12QTextEncoder1c": ["nothing", "address", "address"]
   }
 }

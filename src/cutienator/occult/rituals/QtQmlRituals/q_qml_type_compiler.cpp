@@ -534,3 +534,109 @@ void ritual_drop_QQmlTypeCompiler__QQmlRefPointer_QV4_CompiledData_CompilationUn
     QQmlRefPointer<QV4::CompiledData::CompilationUnit> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QV4::CompiledData::ResolvedTypeReferenceMap *
+//      QQmlTypeCompiler::resolvedTypes
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::ResolvedTypeReferenceMap *ritual_get_16QQmlTypeCompiler13resolvedTypes(
+    QQmlTypeCompiler *self) {
+  return self->resolvedTypes;
+}
+
+//  writes the data member QV4::CompiledData::ResolvedTypeReferenceMap *
+//      QQmlTypeCompiler::resolvedTypes
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlTypeCompiler13resolvedTypes(
+    QQmlTypeCompiler *self,
+    QV4::CompiledData::ResolvedTypeReferenceMap *value) {
+  self->resolvedTypes = value;
+}
+
+//  reads the data member QList<QQmlError> QQmlTypeCompiler::errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlError> *ritual_get_16QQmlTypeCompiler6errors(
+    QQmlTypeCompiler *self) {
+  return &self->errors;
+}
+
+//  writes the data member QList<QQmlError> QQmlTypeCompiler::errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlTypeCompiler6errors(
+    QQmlTypeCompiler *self,
+    const QList<QQmlError> *value) {
+  self->errors = *value;
+}
+
+//  reads the data member QQmlTypeLoader * QQmlTypeCompiler::loader
+extern "C" Q_DECL_EXPORT
+QQmlTypeLoader *ritual_get_16QQmlTypeCompiler6loader(
+    QQmlTypeCompiler *self) {
+  return self->loader;
+}
+
+//  writes the data member QQmlTypeLoader * QQmlTypeCompiler::loader
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlTypeCompiler6loader(
+    QQmlTypeCompiler *self,
+    QQmlTypeLoader *value) {
+  self->loader = value;
+}
+
+//  reads the data member const QV4::CompiledData::DependentTypesHasher &
+//      QQmlTypeCompiler::dependencyHasher
+extern "C" Q_DECL_EXPORT
+const QV4::CompiledData::DependentTypesHasher *ritual_get_16QQmlTypeCompiler16dependencyHasher(
+    QQmlTypeCompiler *self) {
+  return &(self->dependencyHasher);
+}
+
+//  reads the data member QmlIR::Document * QQmlTypeCompiler::document
+extern "C" Q_DECL_EXPORT
+QmlIR::Document *ritual_get_16QQmlTypeCompiler8document(
+    QQmlTypeCompiler *self) {
+  return self->document;
+}
+
+//  writes the data member QmlIR::Document * QQmlTypeCompiler::document
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlTypeCompiler8document(
+    QQmlTypeCompiler *self,
+    QmlIR::Document *value) {
+  self->document = value;
+}
+
+//  reads the data member QHash<int, QQmlCustomParser *>
+//      QQmlTypeCompiler::customParsers
+extern "C" Q_DECL_EXPORT
+QHash<int, QQmlCustomParser *> *ritual_get_16QQmlTypeCompiler13customParsers(
+    QQmlTypeCompiler *self) {
+  return &self->customParsers;
+}
+
+//  writes the data member QHash<int, QQmlCustomParser *>
+//      QQmlTypeCompiler::customParsers
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlTypeCompiler13customParsers(
+    QQmlTypeCompiler *self,
+    const QHash<int, QQmlCustomParser *> *value) {
+  self->customParsers = *value;
+}
+
+//  reads the data member QQmlTypeData * QQmlTypeCompiler::typeData
+extern "C" Q_DECL_EXPORT
+QQmlTypeData *ritual_get_16QQmlTypeCompiler8typeData(
+    QQmlTypeCompiler *self) {
+  return self->typeData;
+}
+
+//  writes the data member QQmlTypeData * QQmlTypeCompiler::typeData
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QQmlTypeCompiler8typeData(
+    QQmlTypeCompiler *self,
+    QQmlTypeData *value) {
+  self->typeData = value;
+}

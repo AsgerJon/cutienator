@@ -17,6 +17,81 @@
     ],
     "ritual_ZN23QScxmlExecutableContent10StateTableD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN23QScxmlExecutableContent10StateTableC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable7version": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable7version": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable4name": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable4name": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable11childStates": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable11childStates": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable17initialTransition": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable17initialTransition": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable12initialSetup": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable12initialSetup": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable12maxServiceId": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable12maxServiceId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable11stateOffset": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable11stateOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable10stateCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable10stateCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable16transitionOffset": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable16transitionOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable15transitionCount": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable15transitionCount": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable11arrayOffset": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable11arrayOffset": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QScxmlExecutableContent10StateTable9arraySize": [
+      "int", "address"
+    ],
+    "ritual_set_23QScxmlExecutableContent10StateTable9arraySize": [
+      "nothing", "address", "int"
     ]
   }
 }

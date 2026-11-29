@@ -22,6 +22,20 @@
     ],
     "ritual_own_ZN19QOpenGLGlyphTexture18invalidateResourceEv": [
       "nothing", "address"
+    ],
+    "ritual_get_19QOpenGLGlyphTexture9m_texture": ["unsigned int", "address"],
+    "ritual_set_19QOpenGLGlyphTexture9m_texture": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QOpenGLGlyphTexture5m_fbo": ["unsigned int", "address"],
+    "ritual_set_19QOpenGLGlyphTexture5m_fbo": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_19QOpenGLGlyphTexture7m_width": ["int", "address"],
+    "ritual_set_19QOpenGLGlyphTexture7m_width": ["nothing", "address", "int"],
+    "ritual_get_19QOpenGLGlyphTexture8m_height": ["int", "address"],
+    "ritual_set_19QOpenGLGlyphTexture8m_height": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -50,6 +50,78 @@
     "ritual_take_QTextEditPrivate": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK16QTextEditPrivate10resolveUrlERK4QUrl": [
       "address", "address", "address"
+    ],
+    "ritual_get_16QTextEditPrivate7control": ["address", "address"],
+    "ritual_set_16QTextEditPrivate7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTextEditPrivate14autoFormatting": ["int", "address"],
+    "ritual_set_16QTextEditPrivate14autoFormatting": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTextEditPrivate15tabChangesFocus": ["bool", "address"],
+    "ritual_set_16QTextEditPrivate15tabChangesFocus": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QTextEditPrivate17autoScrollDragPos": [
+      "address", "address"
+    ],
+    "ritual_set_16QTextEditPrivate17autoScrollDragPos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QTextEditPrivate8lineWrap": ["int", "address"],
+    "ritual_set_16QTextEditPrivate8lineWrap": ["nothing", "address", "int"],
+    "ritual_get_16QTextEditPrivate21lineWrapColumnOrWidth": [
+      "int", "address"
+    ],
+    "ritual_set_16QTextEditPrivate21lineWrapColumnOrWidth": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16QTextEditPrivate8wordWrap": ["int", "address"],
+    "ritual_set_16QTextEditPrivate8wordWrap": ["nothing", "address", "int"],
+    "ritual_get_16QTextEditPrivate34ignoreAutomaticScrollbarAdjustment": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QTextEditPrivate34ignoreAutomaticScrollbarAdjustment": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextEditPrivate14preferRichText": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QTextEditPrivate14preferRichText": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextEditPrivate23showCursorOnInitialShow": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QTextEditPrivate23showCursorOnInitialShow": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextEditPrivate6inDrag": ["unsigned int", "address"],
+    "ritual_set_16QTextEditPrivate6inDrag": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextEditPrivate16clickCausedFocus": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_16QTextEditPrivate16clickCausedFocus": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_16QTextEditPrivate27anchorToScrollToWhenVisible": [
+      "text", "address"
+    ],
+    "ritual_set_16QTextEditPrivate27anchorToScrollToWhenVisible": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QTextEditPrivate15placeholderText": ["text", "address"],
+    "ritual_set_16QTextEditPrivate15placeholderText": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_16QTextEditPrivate25cursorToRestoreAfterHover": [
+      "int", "address"
+    ],
+    "ritual_set_16QTextEditPrivate25cursorToRestoreAfterHover": [
+      "nothing", "address", "int"
     ]
   }
 }

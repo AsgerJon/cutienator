@@ -31,3 +31,48 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QTextFragmentDataD1Ev(QTextFragmentData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextFragmentData::QTextFragmentData()
+extern "C" Q_DECL_EXPORT
+QTextFragmentData *ritual_ZN17QTextFragmentDataC1Ev() {
+  return new QTextFragmentData();
+}
+
+//  QTextFragmentData::QTextFragmentData(const QTextFragmentData &other)
+extern "C" Q_DECL_EXPORT
+QTextFragmentData *ritual_ZN17QTextFragmentDataC1ERKS_(
+    const QTextFragmentData *other) {
+  return new QTextFragmentData(*other);
+}
+
+//  reads the data member int QTextFragmentData::stringPosition
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextFragmentData14stringPosition(QTextFragmentData *self) {
+  return self->stringPosition;
+}
+
+//  writes the data member int QTextFragmentData::stringPosition
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFragmentData14stringPosition(
+    QTextFragmentData *self,
+    int value) {
+  self->stringPosition = value;
+}
+
+//  reads the data member int QTextFragmentData::format
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextFragmentData6format(QTextFragmentData *self) {
+  return self->format;
+}
+
+//  writes the data member int QTextFragmentData::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextFragmentData6format(
+    QTextFragmentData *self,
+    int value) {
+  self->format = value;
+}

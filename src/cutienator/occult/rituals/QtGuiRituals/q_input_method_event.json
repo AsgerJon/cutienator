@@ -27,6 +27,24 @@
       "bool", "address", "address"
     ],
     "ritual_take_QInputMethodEvent": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QInputMethodEvent5cloneEv": ["address", "address"]
+    "ritual_own_ZNK17QInputMethodEvent5cloneEv": ["address", "address"],
+    "ritual_get_17QInputMethodEvent9m_preedit": ["text", "address"],
+    "ritual_set_17QInputMethodEvent9m_preedit": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_17QInputMethodEvent8m_commit": ["text", "address"],
+    "ritual_set_17QInputMethodEvent8m_commit": ["nothing", "address", "text"],
+    "ritual_get_17QInputMethodEvent12m_attributes": ["address", "address"],
+    "ritual_set_17QInputMethodEvent12m_attributes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17QInputMethodEvent18m_replacementStart": ["int", "address"],
+    "ritual_set_17QInputMethodEvent18m_replacementStart": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_17QInputMethodEvent19m_replacementLength": ["int", "address"],
+    "ritual_set_17QInputMethodEvent19m_replacementLength": [
+      "nothing", "address", "int"
+    ]
   }
 }

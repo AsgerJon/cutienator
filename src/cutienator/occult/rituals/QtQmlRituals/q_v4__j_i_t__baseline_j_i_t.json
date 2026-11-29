@@ -19,6 +19,10 @@
     ],
     "ritual_ZN3QV43JIT11BaselineJIT14endInstructionENS_4Moth5Instr4TypeE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_3QV43JIT11BaselineJIT8function": ["address", "address"],
+    "ritual_set_3QV43JIT11BaselineJIT8function": [
+      "nothing", "address", "address"
     ]
   }
 }

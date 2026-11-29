@@ -308,3 +308,75 @@ QQmlJS::SourceLocation *ritual_own_ZNK6QQmlJS3AST12ImportClause18lastSourceLocat
   return new QQmlJS::SourceLocation(
       self->QQmlJS::AST::ImportClause::lastSourceLocation());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member SourceLocation
+//      QQmlJS::AST::ImportClause::importedDefaultBindingToken
+extern "C" Q_DECL_EXPORT
+QQmlJS::SourceLocation *ritual_get_6QQmlJS3AST12ImportClause27importedDefaultBindingToken(
+    QQmlJS::AST::ImportClause *self) {
+  return &self->importedDefaultBindingToken;
+}
+
+//  writes the data member SourceLocation
+//      QQmlJS::AST::ImportClause::importedDefaultBindingToken
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ImportClause27importedDefaultBindingToken(
+    QQmlJS::AST::ImportClause *self,
+    const QQmlJS::SourceLocation *value) {
+  self->importedDefaultBindingToken = *value;
+}
+
+//  reads the data member QStringView
+//      QQmlJS::AST::ImportClause::importedDefaultBinding
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_6QQmlJS3AST12ImportClause22importedDefaultBinding(
+    QQmlJS::AST::ImportClause *self) {
+  return new QString(self->importedDefaultBinding.toString());
+}
+
+//  writes the data member QStringView
+//      QQmlJS::AST::ImportClause::importedDefaultBinding
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ImportClause22importedDefaultBinding(
+    QQmlJS::AST::ImportClause *self,
+    const QString *value) {
+  self->importedDefaultBinding = QStringView(*value);
+}
+
+//  reads the data member NameSpaceImport *
+//      QQmlJS::AST::ImportClause::nameSpaceImport
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::NameSpaceImport *ritual_get_6QQmlJS3AST12ImportClause15nameSpaceImport(
+    QQmlJS::AST::ImportClause *self) {
+  return self->nameSpaceImport;
+}
+
+//  writes the data member NameSpaceImport *
+//      QQmlJS::AST::ImportClause::nameSpaceImport
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ImportClause15nameSpaceImport(
+    QQmlJS::AST::ImportClause *self,
+    QQmlJS::AST::NameSpaceImport *value) {
+  self->nameSpaceImport = value;
+}
+
+//  reads the data member NamedImports *
+//      QQmlJS::AST::ImportClause::namedImports
+extern "C" Q_DECL_EXPORT
+QQmlJS::AST::NamedImports *ritual_get_6QQmlJS3AST12ImportClause12namedImports(
+    QQmlJS::AST::ImportClause *self) {
+  return self->namedImports;
+}
+
+//  writes the data member NamedImports *
+//      QQmlJS::AST::ImportClause::namedImports
+extern "C" Q_DECL_EXPORT
+void ritual_set_6QQmlJS3AST12ImportClause12namedImports(
+    QQmlJS::AST::ImportClause *self,
+    QQmlJS::AST::NamedImports *value) {
+  self->namedImports = value;
+}

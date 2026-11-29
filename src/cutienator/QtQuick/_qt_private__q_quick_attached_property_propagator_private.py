@@ -16,14 +16,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QObjectPrivate
+from ..QtCore import QList, QObjectPrivate
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QObject
   from ..QtGui import QWindow
@@ -60,12 +62,14 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
   -----------
 
   Every function of Qt's QtPrivate::QQuickAttachedPropertyPropagatorPrivate
-  that has a ritual and that Python can call so far, 12 names in all:
+  that has a ritual and that Python can call so far, 13 names in all:
   'q_func', 'get', 'init', 'attachTo', 'detachFrom', 'setAttachedParent',
   'itemWindowChanged', 'transientParentWindowChanged', 'itemParentChanged',
-  'firstCppMetaObject', 'findAttachedParent', 'findAttachedItem'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'firstCppMetaObject', 'findAttachedParent', 'findAttachedChildren',
+  'findAttachedItem'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QtPrivate::QQuickAttachedPropertyPropagatorPrivate
+  that Python can read are attributes, 2 in all: 'attachedChildren',
+  'attacherMetaObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,10 +78,6 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
     *QtPrivate::QQuickAttachedPropertyPropagatorPrivate::q_func() const':
     takes in Python what 'QQuickAttachedPropertyPropagator
     *QtPrivate::QQuickAttachedPropertyPropagatorPrivate::q_func()' takes.
-  - Qt's 'QList<QQuickAttachedPropertyPropagator *>
-    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::findAttachedChildren(
-    const QMetaObject *attachedType, QObject *object)': gives a type Python
-    has no way to take yet.
 
   What to expect
   --------------
@@ -92,9 +92,6 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
     is as in C++.
   - Python never removes the C++
     QtPrivate::QQuickAttachedPropertyPropagatorPrivate.
-  - Each name of Qt's QtPrivate::QQuickAttachedPropertyPropagatorPrivate that
-    has no cute function yet, 'findAttachedChildren', holds a function that
-    raises 'NotImplementedError', and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,6 +223,52 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
     return QtPrivate.QQuickAttachedPropertyPropagator._cuteAt(address)
 
   @staticmethod
+  @overload(QMetaObject, QObject)
+  @overload(QMetaObject, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def findAttachedChildren(
+      attachedType: Optional[QMetaObject],
+      object: Optional[QObject],
+  ) -> QList[QtPrivate.QQuickAttachedPropertyPropagator]:
+    """
+    Calls Qt's 'QList<QQuickAttachedPropertyPropagator *>
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::findAttachedChildren(
+    const QMetaObject *attachedType, QObject *object)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qquickattachedpropertypropagatorprivate.html
+
+    Parameters
+    ----------
+
+    attachedType : Optional[QMetaObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    object : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    Returns
+    -------
+
+    QList[QtPrivate.QQuickAttachedPropertyPropagator]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QQuickAttachedPropertyPropagator *>
+    #      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    #      findAttachedChildren(const QMetaObject *attachedType, QObject
+    #      *object)
+    address = Rituals.call(
+        'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivate20find'
+        'AttachedChildrenEPK11QMetaObjectP7QObject',
+        CuteMixin._addressOf(attachedType, 'QMetaObject'),
+        CuteMixin._addressOf(object, 'QObject'),
+    )
+    return QList[QtPrivate.QQuickAttachedPropertyPropagator]._cuteOwning(address)
+
+  @staticmethod
   @overload(QObject)
   @overload(NoneType)
   def findAttachedItem(object: Optional[QObject]) -> Optional[QQuickItem]:
@@ -296,6 +339,14 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's
+  #  QtPrivate::QQuickAttachedPropertyPropagatorPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  attachedChildren = Field()
+  attacherMetaObject = Field()
 
   #  Virtual Variables
 
@@ -303,9 +354,90 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @attachedChildren.GET
+  def _getAttachedChildren(
+      self,
+  ) -> QList[QtPrivate.QQuickAttachedPropertyPropagator]:
+    """
+    Reads Qt's data member 'QList<QtPrivate::QQuickAttachedPropertyPropagator
+    *> QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedChildren'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QQuickAttachedPropertyPropagator *>
+    #      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    #      attachedChildren
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16at'
+        'tachedChildren',
+    )
+    return QList[QtPrivate.QQuickAttachedPropertyPropagator]._cuteInside(address, self)
+
+  @attacherMetaObject.GET
+  def _getAttacherMetaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'const QMetaObject *
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attacherMetaObject'.
+    """
+    #  reads the data member const QMetaObject *
+    #      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    #      attacherMetaObject
+    address = self.uglySide.call(
+        'ritual_get_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18at'
+        'tacherMetaObject',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @attachedChildren.SET
+  def _setAttachedChildren(
+      self,
+      value: QList[QtPrivate.QQuickAttachedPropertyPropagator],
+  ) -> None:
+    """
+    Writes Qt's data member
+    'QList<QtPrivate::QQuickAttachedPropertyPropagator *>
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attachedChildren'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtPrivate.QQuickAttachedPropertyPropagator](value)
+    if not isinstance(value, QList[QtPrivate.QQuickAttachedPropertyPropagator]):
+      raise TypeException(
+          'attachedChildren', value, QList[QtPrivate.QQuickAttachedPropertyPropagator])
+    #  writes the data member QList<QQuickAttachedPropertyPropagator *>
+    #      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    #      attachedChildren
+    self.uglySide.call(
+        'ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate16at'
+        'tachedChildren',
+        self._valueOf(value),
+    )
+
+  @attacherMetaObject.SET
+  def _setAttacherMetaObject(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'const QMetaObject *
+    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::attacherMetaObject'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('attacherMetaObject', value, QMetaObject, NoneType)
+    #  writes the data member const QMetaObject *
+    #      QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    #      attacherMetaObject
+    self.uglySide.call(
+        'ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate18at'
+        'tacherMetaObject',
+        self._addressOf(value, 'QMetaObject'),
+    )
 
   @overload(WAIT['QtPrivate.QQuickAttachedPropertyPropagator'])
   @overload(NoneType)
@@ -347,6 +479,25 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    QQuickAttachedPropertyPropagatorPrivate()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-qquickattachedpropertypropagatorprivate.html
+    """
+    #  QtPrivate::QQuickAttachedPropertyPropagatorPrivate::
+    #      QQuickAttachedPropertyPropagatorPrivate()
+    self._noteCreation(
+        QQuickAttachedPropertyPropagatorPrivate, lambda: Rituals.call(
+            'ritual_ZN9QtPrivate39QQuickAttachedPropertyPropagatorPrivateC1'
+            'Ev',
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -551,19 +702,3 @@ class QQuickAttachedPropertyPropagatorPrivate(QObjectPrivate):
     self.uglySide.call(
         ritual, self._addressOf(item), self._addressOf(parent),
     )
-
-  @staticmethod
-  def findAttachedChildren(*__, **_) -> Never:
-    """
-    Qt's 'QList<QQuickAttachedPropertyPropagator *>
-    QtPrivate::QQuickAttachedPropertyPropagatorPrivate::findAttachedChildren(
-    const QMetaObject *attachedType, QObject *object)': gives a type Python
-    has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QtPrivate.QQuickAttachedPropertyPropagatorPrivate.findAttachedChil"
-        "dren' has no cute function yet. Qt's "
-        "'QList<QQuickAttachedPropertyPropagator *> "
-        "QtPrivate::QQuickAttachedPropertyPropagatorPrivate::findAttachedChi"
-        "ldren(const QMetaObject *attachedType, QObject *object)': gives a "
-        "type Python has no way to take yet.")

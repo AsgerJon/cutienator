@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN21QLevelOfDetailForeignD1Ev(QLevelOfDetailForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLevelOfDetailForeign::QLevelOfDetailForeign()
+extern "C" Q_DECL_EXPORT
+QLevelOfDetailForeign *ritual_ZN21QLevelOfDetailForeignC1Ev() {
+  return new QLevelOfDetailForeign();
+}
+
+//  QLevelOfDetailForeign::QLevelOfDetailForeign(const QLevelOfDetailForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QLevelOfDetailForeign *ritual_ZN21QLevelOfDetailForeignC1ERKS_(
+    const QLevelOfDetailForeign *other) {
+  return new QLevelOfDetailForeign(*other);
+}

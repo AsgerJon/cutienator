@@ -15,6 +15,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute, WAIT
 from . import QQmlJS
 
@@ -33,7 +36,10 @@ class ForEachStatement(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlJS::AST::ForEachStatement that has a ritual and
   that Python can call so far, 3 names in all: 'firstSourceLocation',
   'lastSourceLocation', 'declaration'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QQmlJS::AST::ForEachStatement that Python can read are
+  attributes, 5 in all: 'forToken', 'lparenToken', 'inOfToken',
+  'rparenToken', 'type'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,6 +52,14 @@ class ForEachStatement(CuteMixin, metaclass=MetaCute):
     'QQmlJS::AST::ExpressionNode', which has no cute class yet.
   - Qt's 'void QQmlJS::AST::ForEachStatement::accept0(BaseVisitor *visitor)':
     names 'QQmlJS::AST::BaseVisitor', which has no cute class yet.
+  - Qt's 'reads the data member Node * QQmlJS::AST::ForEachStatement::lhs':
+    gives 'QQmlJS::AST::Node', which has no cute class yet.
+  - Qt's 'reads the data member ExpressionNode *
+    QQmlJS::AST::ForEachStatement::expression': gives
+    'QQmlJS::AST::ExpressionNode', which has no cute class yet.
+  - Qt's 'reads the data member Statement *
+    QQmlJS::AST::ForEachStatement::statement': gives
+    'QQmlJS::AST::Statement', which has no cute class yet.
 
   What to expect
   --------------
@@ -85,12 +99,97 @@ class ForEachStatement(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJS::AST::ForEachStatement, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  forToken = Field()
+  lparenToken = Field()
+  inOfToken = Field()
+  rparenToken = Field()
+  type = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @forToken.GET
+  def _getForToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::forToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForEachStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::forToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ForEachStatement8forToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @lparenToken.GET
+  def _getLparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::lparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForEachStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::lparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ForEachStatement11lparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @inOfToken.GET
+  def _getInOfToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::inOfToken' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForEachStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::inOfToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ForEachStatement9inOfToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @rparenToken.GET
+  def _getRparenToken(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::rparenToken' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJS::AST::ForEachStatement. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::rparenToken
+    address = self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ForEachStatement11rparenToken',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @type.GET
+  def _getType(self) -> QQmlJS.AST.ForEachType:
+    """
+    Reads Qt's data member 'QQmlJS::AST::ForEachType
+    QQmlJS::AST::ForEachStatement::type'.
+    """
+    #  reads the data member ForEachType QQmlJS::AST::ForEachStatement::type
+    return QQmlJS.AST.ForEachType(self.uglySide.call(
+        'ritual_get_6QQmlJS3AST16ForEachStatement4type',
+    ))
 
   def firstSourceLocation(self) -> QQmlJS.SourceLocation:
     """
@@ -166,6 +265,84 @@ class ForEachStatement(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @forToken.SET
+  def _setForToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::forToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('forToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::forToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ForEachStatement8forToken',
+        self._valueOf(value),
+    )
+
+  @lparenToken.SET
+  def _setLparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::lparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('lparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::lparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ForEachStatement11lparenToken',
+        self._valueOf(value),
+    )
+
+  @inOfToken.SET
+  def _setInOfToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::inOfToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('inOfToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::inOfToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ForEachStatement9inOfToken',
+        self._valueOf(value),
+    )
+
+  @rparenToken.SET
+  def _setRparenToken(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJS::AST::ForEachStatement::rparenToken'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('rparenToken', value, QQmlJS.SourceLocation)
+    #  writes the data member SourceLocation
+    #      QQmlJS::AST::ForEachStatement::rparenToken
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ForEachStatement11rparenToken',
+        self._valueOf(value),
+    )
+
+  @type.SET
+  def _setType(self, value: QQmlJS.AST.ForEachType) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::AST::ForEachType
+    QQmlJS::AST::ForEachStatement::type'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.AST.ForEachType):
+      raise TypeException('type', value, QQmlJS.AST.ForEachType)
+    #  writes the data member ForEachType QQmlJS::AST::ForEachStatement::type
+    self.uglySide.call(
+        'ritual_set_6QQmlJS3AST16ForEachStatement4type', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

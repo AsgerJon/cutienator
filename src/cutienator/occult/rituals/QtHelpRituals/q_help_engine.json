@@ -17,6 +17,8 @@
     "ritual_ZN11QHelpEngine13contentWidgetEv": ["address", "address"],
     "ritual_ZN11QHelpEngine11indexWidgetEv": ["address", "address"],
     "ritual_ZN11QHelpEngine12searchEngineEv": ["address", "address"],
-    "ritual_take_QHelpEngine": ["bool", "address", "chars", "address"]
+    "ritual_take_QHelpEngine": ["bool", "address", "chars", "address"],
+    "ritual_get_11QHelpEngine1d": ["address", "address"],
+    "ritual_set_11QHelpEngine1d": ["nothing", "address", "address"]
   }
 }

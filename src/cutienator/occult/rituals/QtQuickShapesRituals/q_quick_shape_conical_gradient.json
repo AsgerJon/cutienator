@@ -44,6 +44,16 @@
     ],
     "ritual_ZN26QQuickShapeConicalGradient12angleChangedEv": [
       "nothing", "address"
+    ],
+    "ritual_get_26QQuickShapeConicalGradient13m_centerPoint": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickShapeConicalGradient13m_centerPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickShapeConicalGradient7m_angle": ["double", "address"],
+    "ritual_set_26QQuickShapeConicalGradient7m_angle": [
+      "nothing", "address", "double"
     ]
   }
 }

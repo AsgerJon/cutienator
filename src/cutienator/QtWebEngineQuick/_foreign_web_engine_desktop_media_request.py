@@ -15,7 +15,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class ForeignWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
@@ -31,9 +35,8 @@ class ForeignWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's ForeignWebEngineDesktopMediaRequest yet. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  No function of Qt's ForeignWebEngineDesktopMediaRequest yet. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +51,7 @@ class ForeignWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 3 not a gap.
+  3 of the 7 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -106,9 +109,64 @@ class ForeignWebEngineDesktopMediaRequest(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> ForeignWebEngineDesktopMediaRequest:
+    """
+    Gives a new ForeignWebEngineDesktopMediaRequest made by Qt's copy
+    constructor: a C++ ForeignWebEngineDesktopMediaRequest of its own, which
+    Python owns, holding what this one holds.
+    """
+    return ForeignWebEngineDesktopMediaRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> ForeignWebEngineDesktopMediaRequest:
+    """As '__copy__': C++ copies a ForeignWebEngineDesktopMediaRequest whole."""
+    return ForeignWebEngineDesktopMediaRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'ForeignWebEngineDesktopMediaRequest::
+    ForeignWebEngineDesktopMediaRequest()', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/foreignwebenginedesktopmediarequest.html
+    """
+    #  ForeignWebEngineDesktopMediaRequest::
+    #      ForeignWebEngineDesktopMediaRequest()
+    self._noteCreation(
+        ForeignWebEngineDesktopMediaRequest, lambda: Rituals.call(
+            'ritual_ZN35ForeignWebEngineDesktopMediaRequestC1Ev',
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: ForeignWebEngineDesktopMediaRequest) -> None:
+    """
+    Notes what was given, for Qt's 'ForeignWebEngineDesktopMediaRequest::
+    ForeignWebEngineDesktopMediaRequest(const
+    ForeignWebEngineDesktopMediaRequest &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/foreignwebenginedesktopmediarequest.html
+
+    Parameters
+    ----------
+
+    other : ForeignWebEngineDesktopMediaRequest
+      Passed on as a value: Qt reads the C++
+      ForeignWebEngineDesktopMediaRequest, which stays Python's own.
+    """
+    #  ForeignWebEngineDesktopMediaRequest::
+    #      ForeignWebEngineDesktopMediaRequest(const
+    #      ForeignWebEngineDesktopMediaRequest &other)
+    self._noteCreation(
+        ForeignWebEngineDesktopMediaRequest, lambda: Rituals.call(
+            'ritual_ZN35ForeignWebEngineDesktopMediaRequestC1ERKS_',
+            self._valueOf(other),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -211,3 +211,32 @@ void ritual_own_ZNK9Qt3DInput5Input22KeyboardHandlerFunctor7destroyEN8Qt3DCore7Q
     const Qt3DCore::QNodeId *id) {
   self->Qt3DInput::Input::KeyboardHandlerFunctor::destroy(*id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DInput::Input::KeyboardHandlerFunctor::KeyboardHandlerFunctor(const
+//      Qt3DInput::Input::KeyboardHandlerFunctor &other)
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::KeyboardHandlerFunctor *ritual_ZN9Qt3DInput5Input22KeyboardHandlerFunctorC1ERKS1_(
+    const Qt3DInput::Input::KeyboardHandlerFunctor *other) {
+  return new Qt3DInput::Input::KeyboardHandlerFunctor(*other);
+}
+
+//  reads the data member InputHandler *
+//      Qt3DInput::Input::KeyboardHandlerFunctor::m_handler
+extern "C" Q_DECL_EXPORT
+Qt3DInput::Input::InputHandler *ritual_get_9Qt3DInput5Input22KeyboardHandlerFunctor9m_handler(
+    Qt3DInput::Input::KeyboardHandlerFunctor *self) {
+  return self->m_handler;
+}
+
+//  writes the data member InputHandler *
+//      Qt3DInput::Input::KeyboardHandlerFunctor::m_handler
+extern "C" Q_DECL_EXPORT
+void ritual_set_9Qt3DInput5Input22KeyboardHandlerFunctor9m_handler(
+    Qt3DInput::Input::KeyboardHandlerFunctor *self,
+    Qt3DInput::Input::InputHandler *value) {
+  self->m_handler = value;
+}

@@ -11,6 +11,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -49,7 +51,9 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   'setCaseSensitivity', 'setNumericMode', 'numericMode',
   'setIgnorePunctuation', 'ignorePunctuation', 'compare', '__call__',
   'sortKey', 'defaultCompare', 'defaultSortKey', '__eq__', '__ne__',
-  'detach'. It can be made from Python, in 3 ways; see '__init__'.
+  'detach'. It can be made from Python, in 3 ways; see '__init__'. The data
+  members of Qt's QCollator that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -154,12 +158,28 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCollator, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  d = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d.GET
+  def _getD(self) -> Optional[QCollatorPrivate]:
+    """
+    Reads Qt's data member 'QCollatorPrivate * QCollator::d'.
+    """
+    #  reads the data member QCollatorPrivate * QCollator::d
+    address = self.uglySide.call('ritual_get_9QCollator1d')
+    from . import QCollatorPrivate
+    return QCollatorPrivate._cuteAt(address)
 
   def locale(self) -> QLocale:
     """
@@ -310,6 +330,18 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @d.SET
+  def _setD(self, value: QCollatorPrivate) -> None:
+    """
+    Writes Qt's data member 'QCollatorPrivate * QCollator::d'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QCollatorPrivate
+    if not isinstance(value, (QCollatorPrivate, NoneType)):
+      raise TypeException('d', value, QCollatorPrivate, NoneType)
+    #  writes the data member QCollatorPrivate * QCollator::d
+    self.uglySide.call('ritual_set_9QCollator1d', self._addressOf(value))
+
   @overload(QLocale)
   def setLocale(self, locale: QLocale) -> None:
     """
@@ -388,6 +420,17 @@ class QCollator(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCollator:
+    """
+    Gives a new QCollator made by Qt's copy constructor: a C++ QCollator of
+    its own, which Python owns, holding what this one holds.
+    """
+    return QCollator(self)
+
+  def __deepcopy__(self, memo: dict) -> QCollator:
+    """As '__copy__': C++ copies a QCollator whole."""
+    return QCollator(self)
 
   @overload(str, str)
   def __call__(self, s1: str, s2: str) -> bool:

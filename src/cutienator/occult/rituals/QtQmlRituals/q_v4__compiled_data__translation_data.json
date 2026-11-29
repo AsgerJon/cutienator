@@ -7,6 +7,23 @@
   "sigils": {
     "ritual_ZN3QV412CompiledData15TranslationDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN3QV412CompiledData15TranslationDataC1Ev": ["address"],
+    "ritual_ZN3QV412CompiledData15TranslationDataC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_list_make_QV4__CompiledData__TranslationData": ["address"],
+    "ritual_list_add_QV4__CompiledData__TranslationData": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QV4__CompiledData__TranslationData": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QV4__CompiledData__TranslationData": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QV4__CompiledData__TranslationData": [
+      "nothing", "address"
     ]
   }
 }

@@ -19,3 +19,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QPointLightForeignD1Ev(QPointLightForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QPointLightForeign::QPointLightForeign()
+extern "C" Q_DECL_EXPORT
+QPointLightForeign *ritual_ZN18QPointLightForeignC1Ev() {
+  return new QPointLightForeign();
+}
+
+//  QPointLightForeign::QPointLightForeign(const QPointLightForeign &other)
+extern "C" Q_DECL_EXPORT
+QPointLightForeign *ritual_ZN18QPointLightForeignC1ERKS_(
+    const QPointLightForeign *other) {
+  return new QPointLightForeign(*other);
+}

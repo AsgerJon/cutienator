@@ -268,3 +268,22 @@ void ritual_drop_QShaderDescription__std_array_uint_3(
     std::array<uint, 3> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QShaderDescriptionPrivate * QShaderDescription::d
+extern "C" Q_DECL_EXPORT
+QShaderDescriptionPrivate *ritual_get_18QShaderDescription1d(
+    QShaderDescription *self) {
+  return self->d;
+}
+
+//  writes the data member QShaderDescriptionPrivate * QShaderDescription::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QShaderDescription1d(
+    QShaderDescription *self,
+    QShaderDescriptionPrivate *value) {
+  self->d = value;
+}

@@ -106,6 +106,60 @@
     ],
     "ritual_own_ZN22QQuick3DParticleWander14affectParticleERK20QQuick3DParticleDataP27QQuick3DParticleDataCurrentf": [
       "nothing", "address", "address", "address", "float"
+    ],
+    "ritual_get_22QQuick3DParticleWander14m_globalAmount": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander14m_globalAmount": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleWander12m_globalPace": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander12m_globalPace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleWander17m_globalPaceStart": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander17m_globalPaceStart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleWander14m_uniqueAmount": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander14m_uniqueAmount": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleWander12m_uniquePace": [
+      "address", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander12m_uniquePace": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuick3DParticleWander23m_uniqueAmountVariation": [
+      "float", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander23m_uniqueAmountVariation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QQuick3DParticleWander21m_uniquePaceVariation": [
+      "float", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander21m_uniquePaceVariation": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_22QQuick3DParticleWander16m_fadeInDuration": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander16m_fadeInDuration": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QQuick3DParticleWander17m_fadeOutDuration": [
+      "int", "address"
+    ],
+    "ritual_set_22QQuick3DParticleWander17m_fadeOutDuration": [
+      "nothing", "address", "int"
     ]
   }
 }

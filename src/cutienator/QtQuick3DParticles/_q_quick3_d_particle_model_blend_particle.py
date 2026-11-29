@@ -16,10 +16,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DObject
 from . import QQuick3DParticle
 
@@ -75,7 +78,14 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   'particleEndPosition', 'particleEndRotation', 'randomIndex',
   'commitParticles', 'updateSpatialNode', 'updateParticleBuffer',
   'regenerate', 'updateParticles', 'handleEndNodeChanged'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuick3DParticleModelBlendParticle that Python can read are attributes, 18
+  in all: 'm_centerData', 'm_randomParticles', 'm_nextEmitterIndex',
+  'm_delegate', 'm_model', 'm_modelGeometry', 'm_endNode',
+  'm_endNodePosition', 'm_endNodeRotation', 'm_endNodeScale',
+  'm_endRotationMatrix', 'm_particleCount', 'm_modelBlendMode', 'm_endTime',
+  'm_dataChanged', 'm_emitMode', 'm_activationNode', 'm_maxTriangleRadius';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -216,12 +226,298 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DParticleModelBlendParticle, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_centerData = Field()
+  m_randomParticles = Field()
+  m_nextEmitterIndex = Field()
+  m_delegate = Field()
+  m_model = Field()
+  m_modelGeometry = Field()
+  m_endNode = Field()
+  m_endNodePosition = Field()
+  m_endNodeRotation = Field()
+  m_endNodeScale = Field()
+  m_endRotationMatrix = Field()
+  m_particleCount = Field()
+  m_modelBlendMode = Field()
+  m_endTime = Field()
+  m_dataChanged = Field()
+  m_emitMode = Field()
+  m_activationNode = Field()
+  m_maxTriangleRadius = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_centerData.GET
+  def _getM_centerData(self) -> QList[QVector3D]:
+    """
+    Reads Qt's data member 'QVector<QVector3D>
+    QQuick3DParticleModelBlendParticle::m_centerData' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQuick3DParticleModelBlendParticle. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QVector<QVector3D>
+    #      QQuick3DParticleModelBlendParticle::m_centerData
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle12m_centerData',
+    )
+    from ..QtGui import QVector3D
+    return QList[QVector3D]._cuteInside(address, self)
+
+  @m_randomParticles.GET
+  def _getM_randomParticles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QVector<int>
+    QQuick3DParticleModelBlendParticle::m_randomParticles' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleModelBlendParticle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector<int>
+    #      QQuick3DParticleModelBlendParticle::m_randomParticles
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle17m_randomParticles',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @m_nextEmitterIndex.GET
+  def _getM_nextEmitterIndex(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleModelBlendParticle::m_nextEmitterIndex'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleModelBlendParticle::m_nextEmitterIndex
+    return self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle18m_nextEmitterInde'
+        'x',
+    )
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QQuick3DParticleModelBlendParticle::m_delegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QQuick3DParticleModelBlendParticle::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_model.GET
+  def _getM_model(self) -> Optional[QQuick3DModel]:
+    """
+    Reads Qt's data member 'QQuick3DModel *
+    QQuick3DParticleModelBlendParticle::m_model'.
+    """
+    #  reads the data member QQuick3DModel *
+    #      QQuick3DParticleModelBlendParticle::m_model
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle7m_model',
+    )
+    from ..QtQuick3D import QQuick3DModel
+    return QQuick3DModel._cuteAt(address)
+
+  @m_modelGeometry.GET
+  def _getM_modelGeometry(self) -> Optional[QQuick3DGeometry]:
+    """
+    Reads Qt's data member 'QQuick3DGeometry *
+    QQuick3DParticleModelBlendParticle::m_modelGeometry'.
+    """
+    #  reads the data member QQuick3DGeometry *
+    #      QQuick3DParticleModelBlendParticle::m_modelGeometry
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle15m_modelGeometry',
+    )
+    from ..QtQuick3D import QQuick3DGeometry
+    return QQuick3DGeometry._cuteAt(address)
+
+  @m_endNode.GET
+  def _getM_endNode(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleModelBlendParticle::m_endNode'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleModelBlendParticle::m_endNode
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle9m_endNode',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_endNodePosition.GET
+  def _getM_endNodePosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleModelBlendParticle::m_endNodePosition' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleModelBlendParticle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleModelBlendParticle::m_endNodePosition
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle17m_endNodePosition',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_endNodeRotation.GET
+  def _getM_endNodeRotation(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleModelBlendParticle::m_endNodeRotation' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleModelBlendParticle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleModelBlendParticle::m_endNodeRotation
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle17m_endNodeRotation',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_endNodeScale.GET
+  def _getM_endNodeScale(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D
+    QQuick3DParticleModelBlendParticle::m_endNodeScale' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QQuick3DParticleModelBlendParticle. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QVector3D
+    #      QQuick3DParticleModelBlendParticle::m_endNodeScale
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle14m_endNodeScale',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @m_endRotationMatrix.GET
+  def _getM_endRotationMatrix(self) -> QMatrix4x4:
+    """
+    Reads Qt's data member 'QMatrix4x4
+    QQuick3DParticleModelBlendParticle::m_endRotationMatrix' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQuick3DParticleModelBlendParticle. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QMatrix4x4
+    #      QQuick3DParticleModelBlendParticle::m_endRotationMatrix
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle19m_endRotationMatr'
+        'ix',
+    )
+    from ..QtGui import QMatrix4x4
+    return QMatrix4x4._cuteInside(address, self)
+
+  @m_particleCount.GET
+  def _getM_particleCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleModelBlendParticle::m_particleCount'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleModelBlendParticle::m_particleCount
+    return self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle15m_particleCount',
+    )
+
+  @m_modelBlendMode.GET
+  def _getM_modelBlendMode(self) -> ModelBlendMode:
+    """
+    Reads Qt's data member
+    'QQuick3DParticleModelBlendParticle::ModelBlendMode
+    QQuick3DParticleModelBlendParticle::m_modelBlendMode'.
+    """
+    #  reads the data member ModelBlendMode
+    #      QQuick3DParticleModelBlendParticle::m_modelBlendMode
+    return QQuick3DParticleModelBlendParticle.ModelBlendMode(
+        self.uglySide.call(
+            'ritual_get_34QQuick3DParticleModelBlendParticle16m_modelBlendM'
+            'ode',
+        ))
+
+  @m_endTime.GET
+  def _getM_endTime(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuick3DParticleModelBlendParticle::m_endTime'.
+    """
+    #  reads the data member int
+    #      QQuick3DParticleModelBlendParticle::m_endTime
+    return self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle9m_endTime',
+    )
+
+  @m_dataChanged.GET
+  def _getM_dataChanged(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuick3DParticleModelBlendParticle::m_dataChanged'.
+    """
+    #  reads the data member bool
+    #      QQuick3DParticleModelBlendParticle::m_dataChanged
+    return self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle13m_dataChanged',
+    )
+
+  @m_emitMode.GET
+  def _getM_emitMode(self) -> ModelBlendEmitMode:
+    """
+    Reads Qt's data member
+    'QQuick3DParticleModelBlendParticle::ModelBlendEmitMode
+    QQuick3DParticleModelBlendParticle::m_emitMode'.
+    """
+    #  reads the data member ModelBlendEmitMode
+    #      QQuick3DParticleModelBlendParticle::m_emitMode
+    return QQuick3DParticleModelBlendParticle.ModelBlendEmitMode(
+        self.uglySide.call(
+            'ritual_get_34QQuick3DParticleModelBlendParticle10m_emitMode',
+        ))
+
+  @m_activationNode.GET
+  def _getM_activationNode(self) -> Optional[QQuick3DNode]:
+    """
+    Reads Qt's data member 'QQuick3DNode *
+    QQuick3DParticleModelBlendParticle::m_activationNode'.
+    """
+    #  reads the data member QQuick3DNode *
+    #      QQuick3DParticleModelBlendParticle::m_activationNode
+    address = self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle16m_activationNode',
+    )
+    from ..QtQuick3D import QQuick3DNode
+    return QQuick3DNode._cuteAt(address)
+
+  @m_maxTriangleRadius.GET
+  def _getM_maxTriangleRadius(self) -> float:
+    """
+    Reads Qt's data member 'float
+    QQuick3DParticleModelBlendParticle::m_maxTriangleRadius'.
+    """
+    #  reads the data member float
+    #      QQuick3DParticleModelBlendParticle::m_maxTriangleRadius
+    return self.uglySide.call(
+        'ritual_get_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadi'
+        'us',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -483,6 +779,315 @@ class QQuick3DParticleModelBlendParticle(QQuick3DParticle):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_centerData.SET
+  def _setM_centerData(self, value: QList[QVector3D]) -> None:
+    """
+    Writes Qt's data member 'QVector<QVector3D>
+    QQuick3DParticleModelBlendParticle::m_centerData'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if isinstance(value, (list, tuple)):
+      value = QList[QVector3D](value)
+    if not isinstance(value, QList[QVector3D]):
+      raise TypeException('m_centerData', value, QList[QVector3D])
+    #  writes the data member QVector<QVector3D>
+    #      QQuick3DParticleModelBlendParticle::m_centerData
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle12m_centerData',
+        self._valueOf(value),
+    )
+
+  @m_randomParticles.SET
+  def _setM_randomParticles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QVector<int>
+    QQuick3DParticleModelBlendParticle::m_randomParticles'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_randomParticles', value, QList[int])
+    #  writes the data member QVector<int>
+    #      QQuick3DParticleModelBlendParticle::m_randomParticles
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle17m_randomParticles',
+        self._valueOf(value),
+    )
+
+  @m_nextEmitterIndex.SET
+  def _setM_nextEmitterIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleModelBlendParticle::m_nextEmitterIndex'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextEmitterIndex', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleModelBlendParticle::m_nextEmitterIndex
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle18m_nextEmitterInde'
+        'x',
+        value,
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QQuick3DParticleModelBlendParticle::m_delegate'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QQuick3DParticleModelBlendParticle::m_delegate
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle10m_delegate',
+        self._addressOf(value),
+    )
+
+  @m_model.SET
+  def _setM_model(self, value: QQuick3DModel) -> None:
+    """
+    Writes Qt's data member 'QQuick3DModel *
+    QQuick3DParticleModelBlendParticle::m_model'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DModel
+    if not isinstance(value, (QQuick3DModel, NoneType)):
+      raise TypeException('m_model', value, QQuick3DModel, NoneType)
+    #  writes the data member QQuick3DModel *
+    #      QQuick3DParticleModelBlendParticle::m_model
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle7m_model',
+        self._addressOf(value),
+    )
+
+  @m_modelGeometry.SET
+  def _setM_modelGeometry(self, value: QQuick3DGeometry) -> None:
+    """
+    Writes Qt's data member 'QQuick3DGeometry *
+    QQuick3DParticleModelBlendParticle::m_modelGeometry'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DGeometry
+    if not isinstance(value, (QQuick3DGeometry, NoneType)):
+      raise TypeException(
+          'm_modelGeometry', value, QQuick3DGeometry, NoneType)
+    #  writes the data member QQuick3DGeometry *
+    #      QQuick3DParticleModelBlendParticle::m_modelGeometry
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle15m_modelGeometry',
+        self._addressOf(value),
+    )
+
+  @m_endNode.SET
+  def _setM_endNode(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleModelBlendParticle::m_endNode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_endNode', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleModelBlendParticle::m_endNode
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle9m_endNode',
+        self._addressOf(value),
+    )
+
+  @m_endNodePosition.SET
+  def _setM_endNodePosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleModelBlendParticle::m_endNodePosition'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_endNodePosition', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleModelBlendParticle::m_endNodePosition
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle17m_endNodePosition',
+        self._valueOf(value),
+    )
+
+  @m_endNodeRotation.SET
+  def _setM_endNodeRotation(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleModelBlendParticle::m_endNodeRotation'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_endNodeRotation', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleModelBlendParticle::m_endNodeRotation
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle17m_endNodeRotation',
+        self._valueOf(value),
+    )
+
+  @m_endNodeScale.SET
+  def _setM_endNodeScale(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D
+    QQuick3DParticleModelBlendParticle::m_endNodeScale'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('m_endNodeScale', value, QVector3D)
+    #  writes the data member QVector3D
+    #      QQuick3DParticleModelBlendParticle::m_endNodeScale
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle14m_endNodeScale',
+        self._valueOf(value),
+    )
+
+  @m_endRotationMatrix.SET
+  def _setM_endRotationMatrix(self, value: QMatrix4x4) -> None:
+    """
+    Writes Qt's data member 'QMatrix4x4
+    QQuick3DParticleModelBlendParticle::m_endRotationMatrix'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QMatrix4x4
+    if not isinstance(value, QMatrix4x4):
+      raise TypeException('m_endRotationMatrix', value, QMatrix4x4)
+    #  writes the data member QMatrix4x4
+    #      QQuick3DParticleModelBlendParticle::m_endRotationMatrix
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle19m_endRotationMatr'
+        'ix',
+        self._valueOf(value),
+    )
+
+  @m_particleCount.SET
+  def _setM_particleCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleModelBlendParticle::m_particleCount'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_particleCount', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleModelBlendParticle::m_particleCount
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle15m_particleCount',
+        value,
+    )
+
+  @m_modelBlendMode.SET
+  def _setM_modelBlendMode(self, value: ModelBlendMode) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DParticleModelBlendParticle::ModelBlendMode
+    QQuick3DParticleModelBlendParticle::m_modelBlendMode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleModelBlendParticle.ModelBlendMode):
+      raise TypeException(
+          'm_modelBlendMode', value, QQuick3DParticleModelBlendParticle.ModelBlendMode)
+    #  writes the data member ModelBlendMode
+    #      QQuick3DParticleModelBlendParticle::m_modelBlendMode
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle16m_modelBlendMode',
+        value.value,
+    )
+
+  @m_endTime.SET
+  def _setM_endTime(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuick3DParticleModelBlendParticle::m_endTime'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_endTime', value, int)
+    #  writes the data member int
+    #      QQuick3DParticleModelBlendParticle::m_endTime
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle9m_endTime', value,
+    )
+
+  @m_dataChanged.SET
+  def _setM_dataChanged(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuick3DParticleModelBlendParticle::m_dataChanged'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_dataChanged', value, bool)
+    #  writes the data member bool
+    #      QQuick3DParticleModelBlendParticle::m_dataChanged
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle13m_dataChanged',
+        value,
+    )
+
+  @m_emitMode.SET
+  def _setM_emitMode(self, value: ModelBlendEmitMode) -> None:
+    """
+    Writes Qt's data member
+    'QQuick3DParticleModelBlendParticle::ModelBlendEmitMode
+    QQuick3DParticleModelBlendParticle::m_emitMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuick3DParticleModelBlendParticle.ModelBlendEmitMode):
+      raise TypeException(
+          'm_emitMode', value, QQuick3DParticleModelBlendParticle.ModelBlendEmitMode)
+    #  writes the data member ModelBlendEmitMode
+    #      QQuick3DParticleModelBlendParticle::m_emitMode
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle10m_emitMode',
+        value.value,
+    )
+
+  @m_activationNode.SET
+  def _setM_activationNode(self, value: QQuick3DNode) -> None:
+    """
+    Writes Qt's data member 'QQuick3DNode *
+    QQuick3DParticleModelBlendParticle::m_activationNode'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtQuick3D import QQuick3DNode
+    if not isinstance(value, (QQuick3DNode, NoneType)):
+      raise TypeException('m_activationNode', value, QQuick3DNode, NoneType)
+    #  writes the data member QQuick3DNode *
+    #      QQuick3DParticleModelBlendParticle::m_activationNode
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle16m_activationNode',
+        self._addressOf(value),
+    )
+
+  @m_maxTriangleRadius.SET
+  def _setM_maxTriangleRadius(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float
+    QQuick3DParticleModelBlendParticle::m_maxTriangleRadius'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxTriangleRadius', value, int, float)
+    #  writes the data member float
+    #      QQuick3DParticleModelBlendParticle::m_maxTriangleRadius
+    self.uglySide.call(
+        'ritual_set_34QQuick3DParticleModelBlendParticle19m_maxTriangleRadi'
+        'us',
+        value,
+    )
 
   @overload(QQmlComponent)
   @overload(NoneType)

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -58,9 +60,12 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
   that Python can call so far, 13 names in all: 'q_func', 'instance', 'get',
   'maybeSetVisibleImplicitly', 'setVisible', 'isVisibleExplicitlySet',
   'setDelay', 'isDelayExplicitlySet', 'setTimeout', 'isTimeoutExplicitlySet',
-  'inheritPolicy', 'propagatePolicy', 'warnIfAttacheeIsNotAnItem'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'inheritPolicy', 'propagatePolicy', 'warnIfAttacheeIsNotAnItem'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickToolTipAttachedPrivate that Python can read are attributes, 9 in all:
+  'complete', 'explicitVisible', 'pendingShow', 'explicitDelay',
+  'explicitTimeout', 'delay', 'timeout', 'text', 'policy'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,7 +77,7 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
   What has no ritual
   ------------------
 
-  1 of the 15 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 16 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -184,12 +189,123 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickToolTipAttachedPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  complete = Field()
+  explicitVisible = Field()
+  pendingShow = Field()
+  explicitDelay = Field()
+  explicitTimeout = Field()
+  delay = Field()
+  timeout = Field()
+  text = Field()
+  policy = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @complete.GET
+  def _getComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickToolTipAttachedPrivate::complete'.
+    """
+    #  reads the data member bool QQuickToolTipAttachedPrivate::complete
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate8complete',
+    )
+
+  @explicitVisible.GET
+  def _getExplicitVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickToolTipAttachedPrivate::explicitVisible'.
+    """
+    #  reads the data member bool
+    #      QQuickToolTipAttachedPrivate::explicitVisible
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate15explicitVisible',
+    )
+
+  @pendingShow.GET
+  def _getPendingShow(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickToolTipAttachedPrivate::pendingShow'.
+    """
+    #  reads the data member bool QQuickToolTipAttachedPrivate::pendingShow
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate11pendingShow',
+    )
+
+  @explicitDelay.GET
+  def _getExplicitDelay(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickToolTipAttachedPrivate::explicitDelay'.
+    """
+    #  reads the data member bool QQuickToolTipAttachedPrivate::explicitDelay
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate13explicitDelay',
+    )
+
+  @explicitTimeout.GET
+  def _getExplicitTimeout(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickToolTipAttachedPrivate::explicitTimeout'.
+    """
+    #  reads the data member bool
+    #      QQuickToolTipAttachedPrivate::explicitTimeout
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate15explicitTimeout',
+    )
+
+  @delay.GET
+  def _getDelay(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickToolTipAttachedPrivate::delay'.
+    """
+    #  reads the data member int QQuickToolTipAttachedPrivate::delay
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate5delay',
+    )
+
+  @timeout.GET
+  def _getTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickToolTipAttachedPrivate::timeout'.
+    """
+    #  reads the data member int QQuickToolTipAttachedPrivate::timeout
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate7timeout',
+    )
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickToolTipAttachedPrivate::text'.
+    """
+    #  reads the data member QString QQuickToolTipAttachedPrivate::text
+    return self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate4text',
+    )
+
+  @policy.GET
+  def _getPolicy(self) -> QQuickToolTip.Policy:
+    """
+    Reads Qt's data member 'QQuickToolTip::Policy
+    QQuickToolTipAttachedPrivate::policy'.
+    """
+    #  reads the data member QQuickToolTip::Policy
+    #      QQuickToolTipAttachedPrivate::policy
+    return QQuickToolTip.Policy(self.uglySide.call(
+        'ritual_get_28QQuickToolTipAttachedPrivate6policy',
+    ))
 
   @overload(bool)
   def instance(self, create: bool) -> Optional[QQuickToolTip]:
@@ -262,6 +378,131 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @complete.SET
+  def _setComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickToolTipAttachedPrivate::complete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('complete', value, bool)
+    #  writes the data member bool QQuickToolTipAttachedPrivate::complete
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate8complete', value,
+    )
+
+  @explicitVisible.SET
+  def _setExplicitVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickToolTipAttachedPrivate::explicitVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitVisible', value, bool)
+    #  writes the data member bool
+    #      QQuickToolTipAttachedPrivate::explicitVisible
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate15explicitVisible', value,
+    )
+
+  @pendingShow.SET
+  def _setPendingShow(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickToolTipAttachedPrivate::pendingShow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('pendingShow', value, bool)
+    #  writes the data member bool QQuickToolTipAttachedPrivate::pendingShow
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate11pendingShow', value,
+    )
+
+  @explicitDelay.SET
+  def _setExplicitDelay(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickToolTipAttachedPrivate::explicitDelay'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitDelay', value, bool)
+    #  writes the data member bool
+    #      QQuickToolTipAttachedPrivate::explicitDelay
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate13explicitDelay', value,
+    )
+
+  @explicitTimeout.SET
+  def _setExplicitTimeout(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickToolTipAttachedPrivate::explicitTimeout'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('explicitTimeout', value, bool)
+    #  writes the data member bool
+    #      QQuickToolTipAttachedPrivate::explicitTimeout
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate15explicitTimeout', value,
+    )
+
+  @delay.SET
+  def _setDelay(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickToolTipAttachedPrivate::delay'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('delay', value, int)
+    #  writes the data member int QQuickToolTipAttachedPrivate::delay
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate5delay', value,
+    )
+
+  @timeout.SET
+  def _setTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickToolTipAttachedPrivate::timeout'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('timeout', value, int)
+    #  writes the data member int QQuickToolTipAttachedPrivate::timeout
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate7timeout', value,
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickToolTipAttachedPrivate::text'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QQuickToolTipAttachedPrivate::text
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate4text', value,
+    )
+
+  @policy.SET
+  def _setPolicy(self, value: QQuickToolTip.Policy) -> None:
+    """
+    Writes Qt's data member 'QQuickToolTip::Policy
+    QQuickToolTipAttachedPrivate::policy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickToolTip.Policy):
+      raise TypeException('policy', value, QQuickToolTip.Policy)
+    #  writes the data member QQuickToolTip::Policy
+    #      QQuickToolTipAttachedPrivate::policy
+    self.uglySide.call(
+        'ritual_set_28QQuickToolTipAttachedPrivate6policy', value.value,
+    )
 
   @overload(bool, QQml.PropertyUtils.State)
   def setVisible(
@@ -364,6 +605,21 @@ class QQuickToolTipAttachedPrivate(QtPrivate.QQuickAttachedPropertyPropagatorPri
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickToolTipAttachedPrivate::QQuickToolTipAttachedPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktooltipattachedprivate.html
+    """
+    #  QQuickToolTipAttachedPrivate::QQuickToolTipAttachedPrivate()
+    self._noteCreation(QQuickToolTipAttachedPrivate, lambda: Rituals.call(
+        'ritual_ZN28QQuickToolTipAttachedPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -22,3 +22,128 @@ void ritual_ZN13Qt3DAnimation9Animation8KeyframeD1Ev(
     Qt3DAnimation::Animation::Keyframe *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qvectornd.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DAnimation::Animation::Keyframe::Keyframe()
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Keyframe *ritual_ZN13Qt3DAnimation9Animation8KeyframeC1Ev() {
+  return new Qt3DAnimation::Animation::Keyframe();
+}
+
+//  Qt3DAnimation::Animation::Keyframe::Keyframe(const
+//      Qt3DAnimation::Animation::Keyframe &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Keyframe *ritual_ZN13Qt3DAnimation9Animation8KeyframeC1ERKS1_(
+    const Qt3DAnimation::Animation::Keyframe *other) {
+  return new Qt3DAnimation::Animation::Keyframe(*other);
+}
+
+//  reads the data member float Qt3DAnimation::Animation::Keyframe::value
+extern "C" Q_DECL_EXPORT
+float ritual_get_13Qt3DAnimation9Animation8Keyframe5value(
+    Qt3DAnimation::Animation::Keyframe *self) {
+  return self->value;
+}
+
+//  writes the data member float Qt3DAnimation::Animation::Keyframe::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation8Keyframe5value(
+    Qt3DAnimation::Animation::Keyframe *self,
+    float value) {
+  self->value = value;
+}
+
+//  reads the data member QVector2D
+//      Qt3DAnimation::Animation::Keyframe::leftControlPoint
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_13Qt3DAnimation9Animation8Keyframe16leftControlPoint(
+    Qt3DAnimation::Animation::Keyframe *self) {
+  return &self->leftControlPoint;
+}
+
+//  writes the data member QVector2D
+//      Qt3DAnimation::Animation::Keyframe::leftControlPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation8Keyframe16leftControlPoint(
+    Qt3DAnimation::Animation::Keyframe *self,
+    const QVector2D *value) {
+  self->leftControlPoint = *value;
+}
+
+//  reads the data member QVector2D
+//      Qt3DAnimation::Animation::Keyframe::rightControlPoint
+extern "C" Q_DECL_EXPORT
+QVector2D *ritual_get_13Qt3DAnimation9Animation8Keyframe17rightControlPoint(
+    Qt3DAnimation::Animation::Keyframe *self) {
+  return &self->rightControlPoint;
+}
+
+//  writes the data member QVector2D
+//      Qt3DAnimation::Animation::Keyframe::rightControlPoint
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation8Keyframe17rightControlPoint(
+    Qt3DAnimation::Animation::Keyframe *self,
+    const QVector2D *value) {
+  self->rightControlPoint = *value;
+}
+
+//  reads the data member QKeyFrame::InterpolationType
+//      Qt3DAnimation::Animation::Keyframe::interpolation
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::QKeyFrame::InterpolationType ritual_get_13Qt3DAnimation9Animation8Keyframe13interpolation(
+    Qt3DAnimation::Animation::Keyframe *self) {
+  return self->interpolation;
+}
+
+//  writes the data member QKeyFrame::InterpolationType
+//      Qt3DAnimation::Animation::Keyframe::interpolation
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation8Keyframe13interpolation(
+    Qt3DAnimation::Animation::Keyframe *self,
+    Qt3DAnimation::QKeyFrame::InterpolationType value) {
+  self->interpolation = value;
+}
+
+//  QList<Qt3DAnimation::Animation::Keyframe>::QList()
+extern "C" Q_DECL_EXPORT
+QList<Qt3DAnimation::Animation::Keyframe> *ritual_list_make_Qt3DAnimation__Animation__Keyframe() {
+  return new QList<Qt3DAnimation::Animation::Keyframe>();
+}
+
+//  void QList<Qt3DAnimation::Animation::Keyframe>::append(const
+//      Qt3DAnimation::Animation::Keyframe &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_Qt3DAnimation__Animation__Keyframe(
+    QList<Qt3DAnimation::Animation::Keyframe> *self,
+    const Qt3DAnimation::Animation::Keyframe *element) {
+  self->append(*element);
+}
+
+//  qsizetype QList<Qt3DAnimation::Animation::Keyframe>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_Qt3DAnimation__Animation__Keyframe(
+    const QList<Qt3DAnimation::Animation::Keyframe> *self) {
+  return self->size();
+}
+
+//  const Qt3DAnimation::Animation::Keyframe
+//      &QList<Qt3DAnimation::Animation::Keyframe>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::Keyframe *ritual_list_at_Qt3DAnimation__Animation__Keyframe(
+    const QList<Qt3DAnimation::Animation::Keyframe> *self,
+    long long index) {
+  return new Qt3DAnimation::Animation::Keyframe(self->at(index));
+}
+
+//  QList<Qt3DAnimation::Animation::Keyframe>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_Qt3DAnimation__Animation__Keyframe(
+    QList<Qt3DAnimation::Animation::Keyframe> *self) {
+  delete self;
+}

@@ -15,16 +15,18 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
-from . import QAbstractAxisPrivate
+from ..QtCore import QStringList
+from . import QAbstractAxisPrivate, QBarCategoryAxis
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
   from ..QtCore import QVariant
-  from . import QBarCategoryAxis
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -47,7 +49,10 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
   Every function of Qt's QBarCategoryAxisPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'setRange', 'setMin', 'setMax',
   'min', 'max', 'q_func'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QBarCategoryAxisPrivate that Python
+  can read are attributes, 7 in all: 'm_categories', 'm_minCategory',
+  'm_maxCategory', 'm_min', 'm_max', 'm_count', 'm_labelPosition'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -95,6 +100,18 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBarCategoryAxisPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_categories = Field()
+  m_minCategory = Field()
+  m_maxCategory = Field()
+  m_min = Field()
+  m_max = Field()
+  m_count = Field()
+  m_labelPosition = Field()
 
   #  Virtual Variables
 
@@ -102,9 +119,176 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_categories.GET
+  def _getM_categories(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QBarCategoryAxisPrivate::m_categories' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QBarCategoryAxisPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QBarCategoryAxisPrivate::m_categories
+    address = self.uglySide.call(
+        'ritual_get_23QBarCategoryAxisPrivate12m_categories',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_minCategory.GET
+  def _getM_minCategory(self) -> str:
+    """
+    Reads Qt's data member 'QString QBarCategoryAxisPrivate::m_minCategory'.
+    """
+    #  reads the data member QString QBarCategoryAxisPrivate::m_minCategory
+    return self.uglySide.call(
+        'ritual_get_23QBarCategoryAxisPrivate13m_minCategory',
+    )
+
+  @m_maxCategory.GET
+  def _getM_maxCategory(self) -> str:
+    """
+    Reads Qt's data member 'QString QBarCategoryAxisPrivate::m_maxCategory'.
+    """
+    #  reads the data member QString QBarCategoryAxisPrivate::m_maxCategory
+    return self.uglySide.call(
+        'ritual_get_23QBarCategoryAxisPrivate13m_maxCategory',
+    )
+
+  @m_min.GET
+  def _getM_min(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBarCategoryAxisPrivate::m_min'.
+    """
+    #  reads the data member qreal QBarCategoryAxisPrivate::m_min
+    return self.uglySide.call('ritual_get_23QBarCategoryAxisPrivate5m_min')
+
+  @m_max.GET
+  def _getM_max(self) -> float:
+    """
+    Reads Qt's data member 'qreal QBarCategoryAxisPrivate::m_max'.
+    """
+    #  reads the data member qreal QBarCategoryAxisPrivate::m_max
+    return self.uglySide.call('ritual_get_23QBarCategoryAxisPrivate5m_max')
+
+  @m_count.GET
+  def _getM_count(self) -> int:
+    """
+    Reads Qt's data member 'int QBarCategoryAxisPrivate::m_count'.
+    """
+    #  reads the data member int QBarCategoryAxisPrivate::m_count
+    return self.uglySide.call('ritual_get_23QBarCategoryAxisPrivate7m_count')
+
+  @m_labelPosition.GET
+  def _getM_labelPosition(self) -> QBarCategoryAxis.LabelPosition:
+    """
+    Reads Qt's data member 'QBarCategoryAxis::LabelPosition
+    QBarCategoryAxisPrivate::m_labelPosition'.
+    """
+    #  reads the data member QBarCategoryAxis::LabelPosition
+    #      QBarCategoryAxisPrivate::m_labelPosition
+    return QBarCategoryAxis.LabelPosition(self.uglySide.call(
+        'ritual_get_23QBarCategoryAxisPrivate15m_labelPosition',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_categories.SET
+  def _setM_categories(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QBarCategoryAxisPrivate::m_categories'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_categories', value, QStringList)
+    #  writes the data member QStringList
+    #      QBarCategoryAxisPrivate::m_categories
+    self.uglySide.call(
+        'ritual_set_23QBarCategoryAxisPrivate12m_categories',
+        self._valueOf(value),
+    )
+
+  @m_minCategory.SET
+  def _setM_minCategory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QBarCategoryAxisPrivate::m_minCategory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_minCategory', value, str)
+    #  writes the data member QString QBarCategoryAxisPrivate::m_minCategory
+    self.uglySide.call(
+        'ritual_set_23QBarCategoryAxisPrivate13m_minCategory', value,
+    )
+
+  @m_maxCategory.SET
+  def _setM_maxCategory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QBarCategoryAxisPrivate::m_maxCategory'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_maxCategory', value, str)
+    #  writes the data member QString QBarCategoryAxisPrivate::m_maxCategory
+    self.uglySide.call(
+        'ritual_set_23QBarCategoryAxisPrivate13m_maxCategory', value,
+    )
+
+  @m_min.SET
+  def _setM_min(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBarCategoryAxisPrivate::m_min'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_min', value, int, float)
+    #  writes the data member qreal QBarCategoryAxisPrivate::m_min
+    self.uglySide.call('ritual_set_23QBarCategoryAxisPrivate5m_min', value)
+
+  @m_max.SET
+  def _setM_max(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QBarCategoryAxisPrivate::m_max'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_max', value, int, float)
+    #  writes the data member qreal QBarCategoryAxisPrivate::m_max
+    self.uglySide.call('ritual_set_23QBarCategoryAxisPrivate5m_max', value)
+
+  @m_count.SET
+  def _setM_count(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QBarCategoryAxisPrivate::m_count'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_count', value, int)
+    #  writes the data member int QBarCategoryAxisPrivate::m_count
+    self.uglySide.call('ritual_set_23QBarCategoryAxisPrivate7m_count', value)
+
+  @m_labelPosition.SET
+  def _setM_labelPosition(
+      self,
+      value: QBarCategoryAxis.LabelPosition,
+  ) -> None:
+    """
+    Writes Qt's data member 'QBarCategoryAxis::LabelPosition
+    QBarCategoryAxisPrivate::m_labelPosition'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QBarCategoryAxis.LabelPosition):
+      raise TypeException(
+          'm_labelPosition', value, QBarCategoryAxis.LabelPosition)
+    #  writes the data member QBarCategoryAxis::LabelPosition
+    #      QBarCategoryAxisPrivate::m_labelPosition
+    self.uglySide.call(
+        'ritual_set_23QBarCategoryAxisPrivate15m_labelPosition', value.value,
+    )
 
   @overload(QVariant, QVariant)
   def setRange(self, min: QVariant, max: QVariant) -> None:
@@ -314,5 +498,4 @@ class QBarCategoryAxisPrivate(QAbstractAxisPrivate):
     address = self.uglySide.call(
         'ritual_ZN23QBarCategoryAxisPrivate6q_funcEv',
     )
-    from . import QBarCategoryAxis
     return QBarCategoryAxis._cuteAt(address)

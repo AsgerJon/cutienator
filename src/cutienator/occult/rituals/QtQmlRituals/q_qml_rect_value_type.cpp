@@ -138,3 +138,14 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN17QQmlRectValueTypeD1Ev(QQmlRectValueType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlRectValueType::QQmlRectValueType(const QQmlRectValueType &other)
+extern "C" Q_DECL_EXPORT
+QQmlRectValueType *ritual_ZN17QQmlRectValueTypeC1ERKS_(
+    const QQmlRectValueType *other) {
+  return new QQmlRectValueType(*other);
+}

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -32,8 +36,8 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QSSGLightmapUVGenerator yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QSSGLightmapUVGenerator yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,7 +54,7 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 a template.
+  1 of the 5 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -110,9 +114,59 @@ class QSSGLightmapUVGenerator(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGLightmapUVGenerator:
+    """
+    Gives a new QSSGLightmapUVGenerator made by Qt's copy constructor: a C++
+    QSSGLightmapUVGenerator of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QSSGLightmapUVGenerator(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGLightmapUVGenerator:
+    """As '__copy__': C++ copies a QSSGLightmapUVGenerator whole."""
+    return QSSGLightmapUVGenerator(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLightmapUVGenerator::QSSGLightmapUVGenerator()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapuvgenerator.html
+    """
+    #  QSSGLightmapUVGenerator::QSSGLightmapUVGenerator()
+    self._noteCreation(QSSGLightmapUVGenerator, lambda: Rituals.call(
+        'ritual_ZN23QSSGLightmapUVGeneratorC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGLightmapUVGenerator) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLightmapUVGenerator::QSSGLightmapUVGenerator(const
+    QSSGLightmapUVGenerator &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapuvgenerator.html
+
+    Parameters
+    ----------
+
+    other : QSSGLightmapUVGenerator
+      Passed on as a value: Qt reads the C++ QSSGLightmapUVGenerator, which
+      stays Python's own.
+    """
+    #  QSSGLightmapUVGenerator::QSSGLightmapUVGenerator(const
+    #      QSSGLightmapUVGenerator &other)
+    self._noteCreation(QSSGLightmapUVGenerator, lambda: Rituals.call(
+        'ritual_ZN23QSSGLightmapUVGeneratorC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

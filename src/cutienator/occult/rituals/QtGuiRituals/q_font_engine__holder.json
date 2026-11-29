@@ -21,6 +21,12 @@
     "ritual_ZN11QFontEngine6Holder7releaseEv": ["address", "address"],
     "ritual_ZN11QFontEngine6Holder5resetEv": ["nothing", "address"],
     "ritual_ZNK11QFontEngine6Holder11get_deleterEv": ["address", "address"],
-    "ritual_ZNK11QFontEngine6HolderntEv": ["bool", "address"]
+    "ritual_ZNK11QFontEngine6HolderntEv": ["bool", "address"],
+    "ritual_get_11QFontEngine6Holder3ptr": ["address", "address"],
+    "ritual_set_11QFontEngine6Holder3ptr": ["nothing", "address", "address"],
+    "ritual_get_11QFontEngine6Holder12destroy_func": ["address", "address"],
+    "ritual_set_11QFontEngine6Holder12destroy_func": [
+      "nothing", "address", "address"
+    ]
   }
 }

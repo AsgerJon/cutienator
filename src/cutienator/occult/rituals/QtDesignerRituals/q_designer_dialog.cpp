@@ -87,3 +87,24 @@ void ritual_own_ZN15QDesignerDialog10paintEventEP11QPaintEvent(
     QPaintEvent *e) {
   static_cast<OwnQDesignerDialog *>(self)->OwnQDesignerDialog::paintEvent(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member qdesigner_internal::FormWindowBase *
+//      QDesignerDialog::m_formWindow
+extern "C" Q_DECL_EXPORT
+qdesigner_internal::FormWindowBase *ritual_get_15QDesignerDialog12m_formWindow(
+    QDesignerDialog *self) {
+  return self->m_formWindow;
+}
+
+//  writes the data member qdesigner_internal::FormWindowBase *
+//      QDesignerDialog::m_formWindow
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QDesignerDialog12m_formWindow(
+    QDesignerDialog *self,
+    qdesigner_internal::FormWindowBase *value) {
+  self->m_formWindow = value;
+}

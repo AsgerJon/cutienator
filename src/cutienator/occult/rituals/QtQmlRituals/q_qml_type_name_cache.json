@@ -39,6 +39,12 @@
     ],
     "ritual_ZNK17QQmlTypeNameCache5queryILNS_15QueryNamespacedE1EEENS_6ResultEPKN3QV46StringEPK13QQmlImportRefP14QQmlTypeLoader": [
       "address", "address", "address", "address", "address"
+    ],
+    "ritual_get_17QQmlTypeNameCache18m_anonymousImports": [
+      "address", "address"
+    ],
+    "ritual_set_17QQmlTypeNameCache18m_anonymousImports": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -1111,3 +1111,228 @@ void ritual_drop_QQuick3DParticleSpriteParticle__QQmlListProperty_QQuick3DAbstra
     QQmlListProperty<QQuick3DAbstractLight> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3D/QtQuick3D>
+#include <QtQuick3D/6.12.0/QtQuick3D/private/qquick3dabstractlight_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QVector<SpriteParticleData>
+//      QQuick3DParticleSpriteParticle::m_spriteParticleData
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *ritual_get_30QQuick3DParticleSpriteParticle20m_spriteParticleData(
+    QQuick3DParticleSpriteParticle *self) {
+  return &self->m_spriteParticleData;
+}
+
+//  writes the data member QVector<SpriteParticleData>
+//      QQuick3DParticleSpriteParticle::m_spriteParticleData
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle20m_spriteParticleData(
+    QQuick3DParticleSpriteParticle *self,
+    const QList<QQuick3DParticleSpriteParticle::SpriteParticleData> *value) {
+  self->m_spriteParticleData = *value;
+}
+
+//  reads the data member int
+//      QQuick3DParticleSpriteParticle::m_nextEmitterIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_30QQuick3DParticleSpriteParticle18m_nextEmitterIndex(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_nextEmitterIndex;
+}
+
+//  writes the data member int
+//      QQuick3DParticleSpriteParticle::m_nextEmitterIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18m_nextEmitterIndex(
+    QQuick3DParticleSpriteParticle *self,
+    int value) {
+  self->m_nextEmitterIndex = value;
+}
+
+//  reads the data member FeatureLevel
+//      QQuick3DParticleSpriteParticle::m_featureLevel
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::FeatureLevel ritual_get_30QQuick3DParticleSpriteParticle14m_featureLevel(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_featureLevel;
+}
+
+//  writes the data member FeatureLevel
+//      QQuick3DParticleSpriteParticle::m_featureLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle14m_featureLevel(
+    QQuick3DParticleSpriteParticle *self,
+    QQuick3DParticleSpriteParticle::FeatureLevel value) {
+  self->m_featureLevel = value;
+}
+
+//  reads the data member PerEmitterData
+//      QQuick3DParticleSpriteParticle::n_noPerEmitterData
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::PerEmitterData *ritual_get_30QQuick3DParticleSpriteParticle18n_noPerEmitterData(
+    QQuick3DParticleSpriteParticle *self) {
+  return &self->n_noPerEmitterData;
+}
+
+//  writes the data member PerEmitterData
+//      QQuick3DParticleSpriteParticle::n_noPerEmitterData
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18n_noPerEmitterData(
+    QQuick3DParticleSpriteParticle *self,
+    const QQuick3DParticleSpriteParticle::PerEmitterData *value) {
+  self->n_noPerEmitterData = *value;
+}
+
+//  reads the data member BlendMode
+//      QQuick3DParticleSpriteParticle::m_blendMode
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSpriteParticle::BlendMode ritual_get_30QQuick3DParticleSpriteParticle11m_blendMode(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_blendMode;
+}
+
+//  writes the data member BlendMode
+//      QQuick3DParticleSpriteParticle::m_blendMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle11m_blendMode(
+    QQuick3DParticleSpriteParticle *self,
+    QQuick3DParticleSpriteParticle::BlendMode value) {
+  self->m_blendMode = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DParticleSpriteParticle::m_sprite
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DParticleSpriteParticle8m_sprite(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_sprite;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DParticleSpriteParticle::m_sprite
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle8m_sprite(
+    QQuick3DParticleSpriteParticle *self,
+    QQuick3DTexture *value) {
+  self->m_sprite = value;
+}
+
+//  reads the data member QQuick3DTexture *
+//      QQuick3DParticleSpriteParticle::m_colorTable
+extern "C" Q_DECL_EXPORT
+QQuick3DTexture *ritual_get_30QQuick3DParticleSpriteParticle12m_colorTable(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_colorTable;
+}
+
+//  writes the data member QQuick3DTexture *
+//      QQuick3DParticleSpriteParticle::m_colorTable
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle12m_colorTable(
+    QQuick3DParticleSpriteParticle *self,
+    QQuick3DTexture *value) {
+  self->m_colorTable = value;
+}
+
+//  reads the data member float
+//      QQuick3DParticleSpriteParticle::m_particleScale
+extern "C" Q_DECL_EXPORT
+float ritual_get_30QQuick3DParticleSpriteParticle15m_particleScale(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_particleScale;
+}
+
+//  writes the data member float
+//      QQuick3DParticleSpriteParticle::m_particleScale
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle15m_particleScale(
+    QQuick3DParticleSpriteParticle *self,
+    float value) {
+  self->m_particleScale = value;
+}
+
+//  reads the data member bool QQuick3DParticleSpriteParticle::m_billboard
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DParticleSpriteParticle11m_billboard(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_billboard;
+}
+
+//  writes the data member bool QQuick3DParticleSpriteParticle::m_billboard
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle11m_billboard(
+    QQuick3DParticleSpriteParticle *self,
+    bool value) {
+  self->m_billboard = value;
+}
+
+//  reads the data member bool
+//      QQuick3DParticleSpriteParticle::m_useAnimatedParticle
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_useAnimatedParticle;
+}
+
+//  writes the data member bool
+//      QQuick3DParticleSpriteParticle::m_useAnimatedParticle
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle21m_useAnimatedParticle(
+    QQuick3DParticleSpriteParticle *self,
+    bool value) {
+  self->m_useAnimatedParticle = value;
+}
+
+//  reads the data member QVector<QQuick3DAbstractLight *>
+//      QQuick3DParticleSpriteParticle::m_lights
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DAbstractLight *> *ritual_get_30QQuick3DParticleSpriteParticle8m_lights(
+    QQuick3DParticleSpriteParticle *self) {
+  return &self->m_lights;
+}
+
+//  writes the data member QVector<QQuick3DAbstractLight *>
+//      QQuick3DParticleSpriteParticle::m_lights
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle8m_lights(
+    QQuick3DParticleSpriteParticle *self,
+    const QList<QQuick3DAbstractLight *> *value) {
+  self->m_lights = *value;
+}
+
+//  reads the data member QVector3D QQuick3DParticleSpriteParticle::m_offset
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_30QQuick3DParticleSpriteParticle8m_offset(
+    QQuick3DParticleSpriteParticle *self) {
+  return &self->m_offset;
+}
+
+//  writes the data member QVector3D QQuick3DParticleSpriteParticle::m_offset
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle8m_offset(
+    QQuick3DParticleSpriteParticle *self,
+    const QVector3D *value) {
+  self->m_offset = *value;
+}
+
+//  reads the data member bool
+//      QQuick3DParticleSpriteParticle::m_castsReflections
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuick3DParticleSpriteParticle18m_castsReflections(
+    QQuick3DParticleSpriteParticle *self) {
+  return self->m_castsReflections;
+}
+
+//  writes the data member bool
+//      QQuick3DParticleSpriteParticle::m_castsReflections
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuick3DParticleSpriteParticle18m_castsReflections(
+    QQuick3DParticleSpriteParticle *self,
+    bool value) {
+  self->m_castsReflections = value;
+}

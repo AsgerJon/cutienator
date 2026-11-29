@@ -5,6 +5,22 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN20QSGCompressedTexture10FormatInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN20QSGCompressedTexture10FormatInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN20QSGCompressedTexture10FormatInfoC1Ev": ["address"],
+    "ritual_ZN20QSGCompressedTexture10FormatInfoC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_20QSGCompressedTexture10FormatInfo9rhiFormat": [
+      "int", "address"
+    ],
+    "ritual_set_20QSGCompressedTexture10FormatInfo9rhiFormat": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_20QSGCompressedTexture10FormatInfo6isSRGB": [
+      "bool", "address"
+    ],
+    "ritual_set_20QSGCompressedTexture10FormatInfo6isSRGB": [
+      "nothing", "address", "bool"
+    ]
   }
 }

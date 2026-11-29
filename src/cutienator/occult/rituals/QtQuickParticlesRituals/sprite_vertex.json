@@ -5,6 +5,70 @@
     "Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN12SpriteVertexD1Ev": ["nothing", "address"]
+    "ritual_ZN12SpriteVertexD1Ev": ["nothing", "address"],
+    "ritual_ZN12SpriteVertexC1Ev": ["address"],
+    "ritual_ZN12SpriteVertexC1ERKS_": ["address", "address"],
+    "ritual_get_12SpriteVertex1x": ["float", "address"],
+    "ritual_set_12SpriteVertex1x": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex1y": ["float", "address"],
+    "ritual_set_12SpriteVertex1y": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex8rotation": ["float", "address"],
+    "ritual_set_12SpriteVertex8rotation": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex16rotationVelocity": ["float", "address"],
+    "ritual_set_12SpriteVertex16rotationVelocity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12SpriteVertex1t": ["float", "address"],
+    "ritual_set_12SpriteVertex1t": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex8lifeSpan": ["float", "address"],
+    "ritual_set_12SpriteVertex8lifeSpan": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex4size": ["float", "address"],
+    "ritual_set_12SpriteVertex4size": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex7endSize": ["float", "address"],
+    "ritual_set_12SpriteVertex7endSize": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2vx": ["float", "address"],
+    "ritual_set_12SpriteVertex2vx": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2vy": ["float", "address"],
+    "ritual_set_12SpriteVertex2vy": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2ax": ["float", "address"],
+    "ritual_set_12SpriteVertex2ax": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2ay": ["float", "address"],
+    "ritual_set_12SpriteVertex2ay": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex5color": ["address", "address"],
+    "ritual_set_12SpriteVertex5color": ["nothing", "address", "address"],
+    "ritual_get_12SpriteVertex2xx": ["float", "address"],
+    "ritual_set_12SpriteVertex2xx": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2xy": ["float", "address"],
+    "ritual_set_12SpriteVertex2xy": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2yx": ["float", "address"],
+    "ritual_set_12SpriteVertex2yx": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2yy": ["float", "address"],
+    "ritual_set_12SpriteVertex2yy": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex2tx": ["unsigned char", "address"],
+    "ritual_set_12SpriteVertex2tx": ["nothing", "address", "unsigned char"],
+    "ritual_get_12SpriteVertex2ty": ["unsigned char", "address"],
+    "ritual_set_12SpriteVertex2ty": ["nothing", "address", "unsigned char"],
+    "ritual_get_12SpriteVertex10autoRotate": ["unsigned char", "address"],
+    "ritual_set_12SpriteVertex10autoRotate": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_12SpriteVertex8_padding": ["unsigned char", "address"],
+    "ritual_set_12SpriteVertex8_padding": [
+      "nothing", "address", "unsigned char"
+    ],
+    "ritual_get_12SpriteVertex5animW": ["float", "address"],
+    "ritual_set_12SpriteVertex5animW": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex5animH": ["float", "address"],
+    "ritual_set_12SpriteVertex5animH": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex12animProgress": ["float", "address"],
+    "ritual_set_12SpriteVertex12animProgress": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_12SpriteVertex6animX1": ["float", "address"],
+    "ritual_set_12SpriteVertex6animX1": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex6animY1": ["float", "address"],
+    "ritual_set_12SpriteVertex6animY1": ["nothing", "address", "float"],
+    "ritual_get_12SpriteVertex6animX2": ["float", "address"],
+    "ritual_set_12SpriteVertex6animX2": ["nothing", "address", "float"]
   }
 }

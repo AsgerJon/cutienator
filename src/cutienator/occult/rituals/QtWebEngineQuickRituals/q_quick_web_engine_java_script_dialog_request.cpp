@@ -317,3 +317,109 @@ bool ritual_take_QQuickWebEngineJavaScriptDialogRequest(
     void *call) {
   return static_cast<CuteQQuickWebEngineJavaScriptDialogRequest *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString
+//      QQuickWebEngineJavaScriptDialogRequest::m_message
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_38QQuickWebEngineJavaScriptDialogRequest9m_message(
+    QQuickWebEngineJavaScriptDialogRequest *self) {
+  return new QString(self->m_message);
+}
+
+//  writes the data member QString
+//      QQuickWebEngineJavaScriptDialogRequest::m_message
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineJavaScriptDialogRequest9m_message(
+    QQuickWebEngineJavaScriptDialogRequest *self,
+    const QString *value) {
+  self->m_message = *value;
+}
+
+//  reads the data member QString
+//      QQuickWebEngineJavaScriptDialogRequest::m_defaultPrompt
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_38QQuickWebEngineJavaScriptDialogRequest15m_defaultPrompt(
+    QQuickWebEngineJavaScriptDialogRequest *self) {
+  return new QString(self->m_defaultPrompt);
+}
+
+//  writes the data member QString
+//      QQuickWebEngineJavaScriptDialogRequest::m_defaultPrompt
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineJavaScriptDialogRequest15m_defaultPrompt(
+    QQuickWebEngineJavaScriptDialogRequest *self,
+    const QString *value) {
+  self->m_defaultPrompt = *value;
+}
+
+//  reads the data member QString
+//      QQuickWebEngineJavaScriptDialogRequest::m_title
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_38QQuickWebEngineJavaScriptDialogRequest7m_title(
+    QQuickWebEngineJavaScriptDialogRequest *self) {
+  return new QString(self->m_title);
+}
+
+//  writes the data member QString
+//      QQuickWebEngineJavaScriptDialogRequest::m_title
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineJavaScriptDialogRequest7m_title(
+    QQuickWebEngineJavaScriptDialogRequest *self,
+    const QString *value) {
+  self->m_title = *value;
+}
+
+//  reads the data member DialogType
+//      QQuickWebEngineJavaScriptDialogRequest::m_type
+extern "C" Q_DECL_EXPORT
+QQuickWebEngineJavaScriptDialogRequest::DialogType ritual_get_38QQuickWebEngineJavaScriptDialogRequest6m_type(
+    QQuickWebEngineJavaScriptDialogRequest *self) {
+  return self->m_type;
+}
+
+//  writes the data member DialogType
+//      QQuickWebEngineJavaScriptDialogRequest::m_type
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineJavaScriptDialogRequest6m_type(
+    QQuickWebEngineJavaScriptDialogRequest *self,
+    QQuickWebEngineJavaScriptDialogRequest::DialogType value) {
+  self->m_type = value;
+}
+
+//  reads the data member QUrl
+//      QQuickWebEngineJavaScriptDialogRequest::m_securityOrigin
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_38QQuickWebEngineJavaScriptDialogRequest16m_securityOrigin(
+    QQuickWebEngineJavaScriptDialogRequest *self) {
+  return &self->m_securityOrigin;
+}
+
+//  writes the data member QUrl
+//      QQuickWebEngineJavaScriptDialogRequest::m_securityOrigin
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineJavaScriptDialogRequest16m_securityOrigin(
+    QQuickWebEngineJavaScriptDialogRequest *self,
+    const QUrl *value) {
+  self->m_securityOrigin = *value;
+}
+
+//  reads the data member bool
+//      QQuickWebEngineJavaScriptDialogRequest::m_accepted
+extern "C" Q_DECL_EXPORT
+bool ritual_get_38QQuickWebEngineJavaScriptDialogRequest10m_accepted(
+    QQuickWebEngineJavaScriptDialogRequest *self) {
+  return self->m_accepted;
+}
+
+//  writes the data member bool
+//      QQuickWebEngineJavaScriptDialogRequest::m_accepted
+extern "C" Q_DECL_EXPORT
+void ritual_set_38QQuickWebEngineJavaScriptDialogRequest10m_accepted(
+    QQuickWebEngineJavaScriptDialogRequest *self,
+    bool value) {
+  self->m_accepted = value;
+}

@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -47,7 +49,10 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QV4::CompiledData::SaveableUnitPointer that has a
   ritual and that Python can call so far, 2 names in all: 'writeDataToFile',
-  'size'. It can be made from Python, in 1 way; see '__init__'.
+  'size'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QV4::CompiledData::SaveableUnitPointer that Python can read
+  are attributes, 2 in all: 'unit', 'temporaryFlags'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,14 +90,11 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
-  @overload(str, str, int, QString)
-  @overload(str, str, int, NoneType)
-  @overload(str, NoneType, int, QString)
-  @overload(str, NoneType, int, NoneType)
+  @overload(str, bytes, QString)
+  @overload(str, bytes, NoneType)
   def writeDataToFile(
       outputFileName: str,
-      data: Optional[str],
-      size: int,
+      data: bytes,
       errorString: Optional[QString],
   ) -> bool:
     """
@@ -109,11 +111,9 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
     outputFileName : str
       Passed on as it is: a QString is made of it for the call.
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    size : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
 
     errorString : Optional[QString]
       Passed on as the address of its C++ object. None is passed on as no
@@ -125,8 +125,7 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
     return Rituals.call(
         'ritual_ZN3QV412CompiledData19SaveableUnitPointer15writeDataToFileE'
         'RK7QStringPKcjPS2_',
-        outputFileName, CuteMixin._bytesOf(data), size,
-        CuteMixin._addressOf(errorString),
+        outputFileName, data, len(data), CuteMixin._addressOf(errorString),
     )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -142,12 +141,45 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::CompiledData::SaveableUnitPointer, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  unit = Field()
+  temporaryFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unit.GET
+  def _getUnit(self) -> Optional[QV4.CompiledData.Unit]:
+    """
+    Reads Qt's data member 'const QV4::CompiledData::Unit *
+    QV4::CompiledData::SaveableUnitPointer::unit'.
+    """
+    #  reads the data member const Unit *
+    #      QV4::CompiledData::SaveableUnitPointer::unit
+    address = self.uglySide.call(
+        'ritual_get_3QV412CompiledData19SaveableUnitPointer4unit',
+    )
+    return QV4.CompiledData.Unit._cuteAt(address)
+
+  @temporaryFlags.GET
+  def _getTemporaryFlags(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QV4::CompiledData::SaveableUnitPointer::temporaryFlags'.
+    """
+    #  reads the data member quint32
+    #      QV4::CompiledData::SaveableUnitPointer::temporaryFlags
+    return self.uglySide.call(
+        'ritual_get_3QV412CompiledData19SaveableUnitPointer14temporaryFlags',
+    )
 
   def size(self) -> int:
     """
@@ -165,6 +197,38 @@ class SaveableUnitPointer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @unit.SET
+  def _setUnit(self, value: QV4.CompiledData.Unit) -> None:
+    """
+    Writes Qt's data member 'const QV4::CompiledData::Unit *
+    QV4::CompiledData::SaveableUnitPointer::unit'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.CompiledData.Unit, NoneType)):
+      raise TypeException('unit', value, QV4.CompiledData.Unit, NoneType)
+    #  writes the data member const Unit *
+    #      QV4::CompiledData::SaveableUnitPointer::unit
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData19SaveableUnitPointer4unit',
+        self._addressOf(value),
+    )
+
+  @temporaryFlags.SET
+  def _setTemporaryFlags(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QV4::CompiledData::SaveableUnitPointer::temporaryFlags'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('temporaryFlags', value, int)
+    #  writes the data member quint32
+    #      QV4::CompiledData::SaveableUnitPointer::temporaryFlags
+    self.uglySide.call(
+        'ritual_set_3QV412CompiledData19SaveableUnitPointer14temporaryFlags',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

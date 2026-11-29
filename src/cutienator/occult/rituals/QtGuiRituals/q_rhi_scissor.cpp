@@ -64,3 +64,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QRhiScissor__std_array_int_4(std::array<int, 4> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QRhiScissor::QRhiScissor(const QRhiScissor &other)
+extern "C" Q_DECL_EXPORT
+QRhiScissor *ritual_ZN11QRhiScissorC1ERKS_(const QRhiScissor *other) {
+  return new QRhiScissor(*other);
+}

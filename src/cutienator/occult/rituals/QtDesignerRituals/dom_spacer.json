@@ -22,6 +22,16 @@
     "ritual_ZNK9DomSpacer15elementPropertyEv": ["address", "address"],
     "ritual_ZN9DomSpacer18setElementPropertyERK5QListIP11DomPropertyE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_9DomSpacer11m_attr_name": ["text", "address"],
+    "ritual_set_9DomSpacer11m_attr_name": ["nothing", "address", "text"],
+    "ritual_get_9DomSpacer15m_has_attr_name": ["bool", "address"],
+    "ritual_set_9DomSpacer15m_has_attr_name": ["nothing", "address", "bool"],
+    "ritual_get_9DomSpacer10m_children": ["unsigned int", "address"],
+    "ritual_set_9DomSpacer10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_9DomSpacer10m_property": ["address", "address"],
+    "ritual_set_9DomSpacer10m_property": ["nothing", "address", "address"]
   }
 }

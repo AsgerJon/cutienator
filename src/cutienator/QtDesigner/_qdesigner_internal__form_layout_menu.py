@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -55,7 +57,9 @@ class FormLayoutMenu(QObject):
   Every function of Qt's qdesigner_internal::FormLayoutMenu that has a ritual
   and that Python can call so far, 4 names in all: 'metaObject', 'tr',
   'preferredEditAction', 'slotAddRow'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's qdesigner_internal::FormLayoutMenu
+  that Python can read are attributes, 3 in all: 'm_separator1',
+  'm_populateFormAction', 'm_separator2'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -156,12 +160,63 @@ class FormLayoutMenu(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::FormLayoutMenu, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_separator1 = Field()
+  m_populateFormAction = Field()
+  m_separator2 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_separator1.GET
+  def _getM_separator1(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::FormLayoutMenu::m_separator1'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::FormLayoutMenu::m_separator1
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14FormLayoutMenu12m_separator1',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_populateFormAction.GET
+  def _getM_populateFormAction(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::FormLayoutMenu::m_populateFormAction'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::FormLayoutMenu::m_populateFormAction
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14FormLayoutMenu20m_populateFormAct'
+        'ion',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
+
+  @m_separator2.GET
+  def _getM_separator2(self) -> Optional[QAction]:
+    """
+    Reads Qt's data member 'QAction *
+    qdesigner_internal::FormLayoutMenu::m_separator2'.
+    """
+    #  reads the data member QAction *
+    #      qdesigner_internal::FormLayoutMenu::m_separator2
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal14FormLayoutMenu12m_separator2',
+    )
+    from ..QtGui import QAction
+    return QAction._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -189,6 +244,58 @@ class FormLayoutMenu(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_separator1.SET
+  def _setM_separator1(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::FormLayoutMenu::m_separator1'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_separator1', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::FormLayoutMenu::m_separator1
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator1',
+        self._addressOf(value),
+    )
+
+  @m_populateFormAction.SET
+  def _setM_populateFormAction(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::FormLayoutMenu::m_populateFormAction'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_populateFormAction', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::FormLayoutMenu::m_populateFormAction
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14FormLayoutMenu20m_populateFormAct'
+        'ion',
+        self._addressOf(value),
+    )
+
+  @m_separator2.SET
+  def _setM_separator2(self, value: QAction) -> None:
+    """
+    Writes Qt's data member 'QAction *
+    qdesigner_internal::FormLayoutMenu::m_separator2'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QAction
+    if not isinstance(value, (QAction, NoneType)):
+      raise TypeException('m_separator2', value, QAction, NoneType)
+    #  writes the data member QAction *
+    #      qdesigner_internal::FormLayoutMenu::m_separator2
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal14FormLayoutMenu12m_separator2',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

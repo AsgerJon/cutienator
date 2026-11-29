@@ -604,3 +604,45 @@ bool ritual_own_ZNK11QQmlBinding15hasDependenciesEv(
     const QQmlBinding *self) {
   return self->QQmlBinding::hasDependencies();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qv4persistent_p.h>
+
+//  QQmlBinding::QQmlBinding()
+extern "C" Q_DECL_EXPORT
+QQmlBinding *ritual_ZN11QQmlBindingC1Ev() {
+  return new CuteQQmlBinding();
+}
+
+//  reads the data member QQmlSourceLocation * QQmlBinding::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+QQmlSourceLocation *ritual_get_11QQmlBinding16m_sourceLocation(
+    QQmlBinding *self) {
+  return self->m_sourceLocation;
+}
+
+//  writes the data member QQmlSourceLocation * QQmlBinding::m_sourceLocation
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlBinding16m_sourceLocation(
+    QQmlBinding *self,
+    QQmlSourceLocation *value) {
+  self->m_sourceLocation = value;
+}
+
+//  reads the data member QV4::PersistentValue QQmlBinding::m_boundFunction
+extern "C" Q_DECL_EXPORT
+QV4::PersistentValue *ritual_get_11QQmlBinding15m_boundFunction(
+    QQmlBinding *self) {
+  return &self->m_boundFunction;
+}
+
+//  writes the data member QV4::PersistentValue QQmlBinding::m_boundFunction
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QQmlBinding15m_boundFunction(
+    QQmlBinding *self,
+    const QV4::PersistentValue *value) {
+  self->m_boundFunction = *value;
+}

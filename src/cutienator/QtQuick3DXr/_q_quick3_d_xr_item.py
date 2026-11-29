@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from ..QtCore import QList
 from ..QtQuick3D import QQuick3DNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -508,3 +509,16 @@ class QQuick3DXrItem(QQuick3DNode):
         "QQuick3DXrItem::width() const': Qt's library has no name for it, "
         "and its code in Qt's source does not compile apart from its file: "
         "member access into incomplete type 'const QQuick3DXrItemPrivate'.")
+
+
+#  Qt's 'QList<QQuick3DXrItem *>': the list of QQuick3DXrItem, which
+#  'QList[QQuick3DXrItem]' gives. It is made here, so that there is one as
+#  soon as there can be a QQuick3DXrItem.
+QList.createKind(
+    QQuick3DXrItem, 'address',
+    make='ritual_list_make_QQuick3DXrItem_ptr',
+    add='ritual_list_add_QQuick3DXrItem_ptr',
+    size='ritual_list_size_QQuick3DXrItem_ptr',
+    at='ritual_list_at_QQuick3DXrItem_ptr',
+    drop='ritual_list_drop_QQuick3DXrItem_ptr',
+)

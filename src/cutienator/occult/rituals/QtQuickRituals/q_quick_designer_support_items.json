@@ -33,6 +33,8 @@
     "ritual_ZN26QQuickDesignerSupportItems41registerFixResourcePathsForObjectCallBackEPFvP7QObjectE": [
       "nothing", "address"
     ],
-    "ritual_ZN26QQuickDesignerSupportItemsD1Ev": ["nothing", "address"]
+    "ritual_ZN26QQuickDesignerSupportItemsD1Ev": ["nothing", "address"],
+    "ritual_ZN26QQuickDesignerSupportItemsC1Ev": ["address"],
+    "ritual_ZN26QQuickDesignerSupportItemsC1ERKS_": ["address", "address"]
   }
 }

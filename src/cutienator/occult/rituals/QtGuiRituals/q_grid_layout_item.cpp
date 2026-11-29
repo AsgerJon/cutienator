@@ -491,3 +491,58 @@ QString *ritual_own_ZNK15QGridLayoutItem8toStringEv(
     const QGridLayoutItem *self) {
   return new QString(self->QGridLayoutItem::toString());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member Qt::Alignment QGridLayoutItem::q_alignment
+extern "C" Q_DECL_EXPORT
+int ritual_get_15QGridLayoutItem11q_alignment(QGridLayoutItem *self) {
+  return static_cast<int>(self->q_alignment.toInt());
+}
+
+//  writes the data member Qt::Alignment QGridLayoutItem::q_alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QGridLayoutItem11q_alignment(
+    QGridLayoutItem *self,
+    int value) {
+  self->q_alignment = QFlags<Qt::AlignmentFlag>::fromInt(value);
+}
+
+//  QList<QGridLayoutItem *>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QGridLayoutItem *> *ritual_list_make_QGridLayoutItem_ptr() {
+  return new QList<QGridLayoutItem *>();
+}
+
+//  void QList<QGridLayoutItem *>::append(const QGridLayoutItem * &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QGridLayoutItem_ptr(
+    QList<QGridLayoutItem *> *self,
+    QGridLayoutItem *element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QGridLayoutItem *>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QGridLayoutItem_ptr(
+    const QList<QGridLayoutItem *> *self) {
+  return self->size();
+}
+
+//  const QGridLayoutItem * &QList<QGridLayoutItem *>::at(qsizetype i) const
+extern "C" Q_DECL_EXPORT
+QGridLayoutItem *ritual_list_at_QGridLayoutItem_ptr(
+    const QList<QGridLayoutItem *> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QGridLayoutItem *>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QGridLayoutItem_ptr(QList<QGridLayoutItem *> *self) {
+  delete self;
+}

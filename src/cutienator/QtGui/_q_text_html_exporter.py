@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -58,7 +61,10 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   can call so far, 11 names in all: 'toHtml', 'emitTextFrame', 'emitBlock',
   'emitFragment', 'emitTextLength', 'emitAlignment', 'emitMargins',
   'emitAttribute', 'emitPageBreakPolicy', 'emitFontFamily',
-  'findUrlForImage'. It can be made from Python, in 1 way; see '__init__'.
+  'findUrlForImage'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QTextHtmlExporter that Python can read are
+  attributes, 5 in all: 'html', 'defaultCharFormat', 'doc',
+  'fragmentMarkers', 'closingTags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,7 +80,7 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  6 of the 21 functions Qt declares: 6 Qt's library has no name for it, and
+  6 of the 22 functions Qt declares: 6 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -136,6 +142,16 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextHtmlExporter, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  html = Field()
+  defaultCharFormat = Field()
+  doc = Field()
+  fragmentMarkers = Field()
+  closingTags = Field()
 
   #  Virtual Variables
 
@@ -143,9 +159,137 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @html.GET
+  def _getHtml(self) -> str:
+    """
+    Reads Qt's data member 'QString QTextHtmlExporter::html'.
+    """
+    #  reads the data member QString QTextHtmlExporter::html
+    return self.uglySide.call('ritual_get_17QTextHtmlExporter4html')
+
+  @defaultCharFormat.GET
+  def _getDefaultCharFormat(self) -> QTextCharFormat:
+    """
+    Reads Qt's data member 'QTextCharFormat
+    QTextHtmlExporter::defaultCharFormat' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextHtmlExporter. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextCharFormat
+    #      QTextHtmlExporter::defaultCharFormat
+    address = self.uglySide.call(
+        'ritual_get_17QTextHtmlExporter17defaultCharFormat',
+    )
+    from . import QTextCharFormat
+    return QTextCharFormat._cuteInside(address, self)
+
+  @doc.GET
+  def _getDoc(self) -> Optional[QTextDocument]:
+    """
+    Reads Qt's data member 'const QTextDocument * QTextHtmlExporter::doc'.
+    """
+    #  reads the data member const QTextDocument * QTextHtmlExporter::doc
+    address = self.uglySide.call('ritual_get_17QTextHtmlExporter3doc')
+    from . import QTextDocument
+    return QTextDocument._cuteAt(address)
+
+  @fragmentMarkers.GET
+  def _getFragmentMarkers(self) -> bool:
+    """
+    Reads Qt's data member 'bool QTextHtmlExporter::fragmentMarkers'.
+    """
+    #  reads the data member bool QTextHtmlExporter::fragmentMarkers
+    return self.uglySide.call(
+        'ritual_get_17QTextHtmlExporter15fragmentMarkers',
+    )
+
+  @closingTags.GET
+  def _getClosingTags(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QTextHtmlExporter::closingTags' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextHtmlExporter. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QTextHtmlExporter::closingTags
+    address = self.uglySide.call(
+        'ritual_get_17QTextHtmlExporter11closingTags',
+    )
+    return QStringList._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @html.SET
+  def _setHtml(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QTextHtmlExporter::html'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('html', value, str)
+    #  writes the data member QString QTextHtmlExporter::html
+    self.uglySide.call('ritual_set_17QTextHtmlExporter4html', value)
+
+  @defaultCharFormat.SET
+  def _setDefaultCharFormat(self, value: QTextCharFormat) -> None:
+    """
+    Writes Qt's data member 'QTextCharFormat
+    QTextHtmlExporter::defaultCharFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTextCharFormat
+    if not isinstance(value, QTextCharFormat):
+      raise TypeException('defaultCharFormat', value, QTextCharFormat)
+    #  writes the data member QTextCharFormat
+    #      QTextHtmlExporter::defaultCharFormat
+    self.uglySide.call(
+        'ritual_set_17QTextHtmlExporter17defaultCharFormat',
+        self._valueOf(value),
+    )
+
+  @doc.SET
+  def _setDoc(self, value: QTextDocument) -> None:
+    """
+    Writes Qt's data member 'const QTextDocument * QTextHtmlExporter::doc'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextDocument
+    if not isinstance(value, (QTextDocument, NoneType)):
+      raise TypeException('doc', value, QTextDocument, NoneType)
+    #  writes the data member const QTextDocument * QTextHtmlExporter::doc
+    self.uglySide.call(
+        'ritual_set_17QTextHtmlExporter3doc', self._addressOf(value),
+    )
+
+  @fragmentMarkers.SET
+  def _setFragmentMarkers(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QTextHtmlExporter::fragmentMarkers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fragmentMarkers', value, bool)
+    #  writes the data member bool QTextHtmlExporter::fragmentMarkers
+    self.uglySide.call(
+        'ritual_set_17QTextHtmlExporter15fragmentMarkers', value,
+    )
+
+  @closingTags.SET
+  def _setClosingTags(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QTextHtmlExporter::closingTags'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('closingTags', value, QStringList)
+    #  writes the data member QStringList QTextHtmlExporter::closingTags
+    self.uglySide.call(
+        'ritual_set_17QTextHtmlExporter11closingTags', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -154,6 +298,18 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QTextHtmlExporter:
+    """
+    Gives a new QTextHtmlExporter made by Qt's copy constructor: a C++
+    QTextHtmlExporter of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextHtmlExporter(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextHtmlExporter:
+    """As '__copy__': C++ copies a QTextHtmlExporter whole."""
+    return QTextHtmlExporter(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -181,6 +337,28 @@ class QTextHtmlExporter(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QTextHtmlExporter, lambda: Rituals.call(
         'ritual_ZN17QTextHtmlExporterC1EPK13QTextDocument',
         self._addressOf(_doc),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextHtmlExporter) -> None:
+    """
+    Notes what was given, for Qt's
+    'QTextHtmlExporter::QTextHtmlExporter(const QTextHtmlExporter &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtexthtmlexporter.html#QTextHtmlExporter
+
+    Parameters
+    ----------
+
+    other : QTextHtmlExporter
+      Passed on as a value: Qt reads the C++ QTextHtmlExporter, which stays
+      Python's own.
+    """
+    #  QTextHtmlExporter::QTextHtmlExporter(const QTextHtmlExporter &other)
+    self._noteCreation(QTextHtmlExporter, lambda: Rituals.call(
+        'ritual_ZN17QTextHtmlExporterC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

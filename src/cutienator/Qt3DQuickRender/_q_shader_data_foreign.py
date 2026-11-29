@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QShaderDataForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QShaderDataForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QShaderDataForeign yet. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  No function of Qt's QShaderDataForeign yet. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QShaderDataForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,59 @@ class QShaderDataForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QShaderDataForeign:
+    """
+    Gives a new QShaderDataForeign made by Qt's copy constructor: a C++
+    QShaderDataForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QShaderDataForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QShaderDataForeign:
+    """As '__copy__': C++ copies a QShaderDataForeign whole."""
+    return QShaderDataForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QShaderDataForeign::QShaderDataForeign()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdataforeign.html#QShaderDataForeign
+    """
+    #  QShaderDataForeign::QShaderDataForeign()
+    self._noteCreation(QShaderDataForeign, lambda: Rituals.call(
+        'ritual_ZN18QShaderDataForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QShaderDataForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QShaderDataForeign::QShaderDataForeign(const QShaderDataForeign
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qshaderdataforeign.html#QShaderDataForeign
+
+    Parameters
+    ----------
+
+    other : QShaderDataForeign
+      Passed on as a value: Qt reads the C++ QShaderDataForeign, which stays
+      Python's own.
+    """
+    #  QShaderDataForeign::QShaderDataForeign(const QShaderDataForeign
+    #      &other)
+    self._noteCreation(QShaderDataForeign, lambda: Rituals.call(
+        'ritual_ZN18QShaderDataForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

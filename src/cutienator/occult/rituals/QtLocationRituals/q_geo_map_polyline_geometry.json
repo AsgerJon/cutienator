@@ -8,6 +8,15 @@
     "ritual_ZNK23QGeoMapPolylineGeometry7srcPathEv": ["address", "address"],
     "ritual_take_QGeoMapPolylineGeometry": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_ZN23QGeoMapPolylineGeometryC1Ev": ["address"],
+    "ritual_get_23QGeoMapPolylineGeometry8srcPath_": ["address", "address"],
+    "ritual_set_23QGeoMapPolylineGeometry8srcPath_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QGeoMapPolylineGeometry9maxCoord_": ["double", "address"],
+    "ritual_set_23QGeoMapPolylineGeometry9maxCoord_": [
+      "nothing", "address", "double"
     ]
   }
 }

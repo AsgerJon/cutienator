@@ -11,6 +11,9 @@
     ],
     "ritual_ZN25QAbstractItemModelPrivate10PersistentD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN25QAbstractItemModelPrivate10PersistentC1ERKS0_": [
+      "address", "address"
     ]
   }
 }

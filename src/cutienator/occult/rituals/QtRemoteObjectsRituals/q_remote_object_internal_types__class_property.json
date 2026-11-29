@@ -7,6 +7,47 @@
   "sigils": {
     "ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1Ev": ["address"],
+    "ritual_ZN26QRemoteObjectInternalTypes13ClassPropertyC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes13ClassProperty4name": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes13ClassProperty4name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes13ClassProperty8typeName": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes13ClassProperty8typeName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes13ClassProperty10signalName": [
+      "address", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes13ClassProperty10signalName": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QRemoteObjectInternalTypes13ClassProperty10isWritable": [
+      "bool", "address"
+    ],
+    "ritual_set_26QRemoteObjectInternalTypes13ClassProperty10isWritable": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_list_make_QRemoteObjectInternalTypes__ClassProperty": ["address"],
+    "ritual_list_add_QRemoteObjectInternalTypes__ClassProperty": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QRemoteObjectInternalTypes__ClassProperty": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QRemoteObjectInternalTypes__ClassProperty": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QRemoteObjectInternalTypes__ClassProperty": [
+      "nothing", "address"
     ]
   }
 }

@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QSGGeometryNode
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -37,9 +38,8 @@ class QSGRectangleNode(QSGGeometryNode):
   -----------
 
   Every function of Qt's QSGRectangleNode that has a ritual and that Python
-  can call so far, 4 names in all: 'setRect', 'rect', 'setColor', 'color'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  can call so far, 4 names in all: 'setRect', 'rect', 'setColor', 'color'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -236,6 +236,20 @@ class QSGRectangleNode(QSGGeometryNode):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QSGRectangleNode::QSGRectangleNode()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsgrectanglenode.html#QSGRectangleNode
+    """
+    #  QSGRectangleNode::QSGRectangleNode()
+    self._noteCreation(QSGRectangleNode, lambda: Rituals.call(
+        'ritual_ZN16QSGRectangleNodeC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

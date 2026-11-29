@@ -170,3 +170,14 @@ bool ritual_take_QQuickGeoCoordinateAnimationPrivate(
     void *call) {
   return static_cast<CuteQQuickGeoCoordinateAnimationPrivate *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickGeoCoordinateAnimationPrivate::QQuickGeoCoordinateAnimationPrivate(
+//      )
+extern "C" Q_DECL_EXPORT
+QQuickGeoCoordinateAnimationPrivate *ritual_ZN35QQuickGeoCoordinateAnimationPrivateC1Ev() {
+  return new CuteQQuickGeoCoordinateAnimationPrivate();
+}

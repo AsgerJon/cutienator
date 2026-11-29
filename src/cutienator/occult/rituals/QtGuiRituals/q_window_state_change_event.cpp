@@ -120,3 +120,39 @@ QWindowStateChangeEvent *ritual_own_ZNK23QWindowStateChangeEvent5cloneEv(
     const QWindowStateChangeEvent *self) {
   return self->QWindowStateChangeEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member Qt::WindowStates
+//      QWindowStateChangeEvent::m_oldStates
+extern "C" Q_DECL_EXPORT
+int ritual_get_23QWindowStateChangeEvent11m_oldStates(
+    QWindowStateChangeEvent *self) {
+  return static_cast<int>(self->m_oldStates.toInt());
+}
+
+//  writes the data member Qt::WindowStates
+//      QWindowStateChangeEvent::m_oldStates
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWindowStateChangeEvent11m_oldStates(
+    QWindowStateChangeEvent *self,
+    int value) {
+  self->m_oldStates = QFlags<Qt::WindowState>::fromInt(value);
+}
+
+//  reads the data member bool QWindowStateChangeEvent::m_override
+extern "C" Q_DECL_EXPORT
+bool ritual_get_23QWindowStateChangeEvent10m_override(
+    QWindowStateChangeEvent *self) {
+  return self->m_override;
+}
+
+//  writes the data member bool QWindowStateChangeEvent::m_override
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QWindowStateChangeEvent10m_override(
+    QWindowStateChangeEvent *self,
+    bool value) {
+  self->m_override = value;
+}

@@ -85,3 +85,43 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN8DomPoint13clearElementYEv(DomPoint *self) {
   self->clearElementY();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member uint DomPoint::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_8DomPoint10m_children(DomPoint *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomPoint::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomPoint10m_children(DomPoint *self, uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member int DomPoint::m_x
+extern "C" Q_DECL_EXPORT
+int ritual_get_8DomPoint3m_x(DomPoint *self) {
+  return self->m_x;
+}
+
+//  writes the data member int DomPoint::m_x
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomPoint3m_x(DomPoint *self, int value) {
+  self->m_x = value;
+}
+
+//  reads the data member int DomPoint::m_y
+extern "C" Q_DECL_EXPORT
+int ritual_get_8DomPoint3m_y(DomPoint *self) {
+  return self->m_y;
+}
+
+//  writes the data member int DomPoint::m_y
+extern "C" Q_DECL_EXPORT
+void ritual_set_8DomPoint3m_y(DomPoint *self, int value) {
+  self->m_y = value;
+}

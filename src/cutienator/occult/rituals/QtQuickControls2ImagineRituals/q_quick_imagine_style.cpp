@@ -156,3 +156,36 @@ void ritual_own_ZN18QQuickImagineStyle20attachedParentChangeEP32QQuickAttachedPr
       newParent,
       oldParent);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QQuickImagineStyle::m_explicitPath
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QQuickImagineStyle14m_explicitPath(
+    QQuickImagineStyle *self) {
+  return self->m_explicitPath;
+}
+
+//  writes the data member bool QQuickImagineStyle::m_explicitPath
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagineStyle14m_explicitPath(
+    QQuickImagineStyle *self,
+    bool value) {
+  self->m_explicitPath = value;
+}
+
+//  reads the data member QString QQuickImagineStyle::m_path
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QQuickImagineStyle6m_path(QQuickImagineStyle *self) {
+  return new QString(self->m_path);
+}
+
+//  writes the data member QString QQuickImagineStyle::m_path
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickImagineStyle6m_path(
+    QQuickImagineStyle *self,
+    const QString *value) {
+  self->m_path = *value;
+}

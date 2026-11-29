@@ -7,6 +7,40 @@
   "sigils": {
     "ritual_ZN16QSGBatchRenderer15RenderPassStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN16QSGBatchRenderer15RenderPassStateC1Ev": ["address"],
+    "ritual_ZN16QSGBatchRenderer15RenderPassStateC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer15RenderPassState8viewport": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer15RenderPassState8viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer15RenderPassState10clearColor": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer15RenderPassState10clearColor": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer15RenderPassState7dsClear": [
+      "address", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer15RenderPassState7dsClear": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_16QSGBatchRenderer15RenderPassState11viewportSet": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer15RenderPassState11viewportSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16QSGBatchRenderer15RenderPassState10scissorSet": [
+      "bool", "address"
+    ],
+    "ritual_set_16QSGBatchRenderer15RenderPassState10scissorSet": [
+      "nothing", "address", "bool"
     ]
   }
 }

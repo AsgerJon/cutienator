@@ -15,10 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QObject
+from ..QtCore import Qt, QList, QObject
 from . import QQuickLayout
 from ..QtQuick import QQuickItem
 
@@ -56,7 +58,9 @@ class QQuickStackLayout(QQuickLayout):
   'setStretchFactor', 'itemAt', 'itemCount', 'indexOf',
   'itemSiblingOrderChanged', 'qmlAttachedProperties', 'currentIndexChanged',
   'countChanged', 'collectItemSizeHints', 'shouldIgnoreItem', 'd_func'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can be made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickStackLayout that Python can read are attributes, 1 in all: 'm_items';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -233,12 +237,30 @@ class QQuickStackLayout(QQuickLayout):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickStackLayout, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_items = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_items.GET
+  def _getM_items(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *> QQuickStackLayout::m_items'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickStackLayout. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<QQuickItem *> QQuickStackLayout::m_items
+    address = self.uglySide.call('ritual_get_17QQuickStackLayout7m_items')
+    return QList[QQuickItem]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -395,6 +417,21 @@ class QQuickStackLayout(QQuickLayout):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_items.SET
+  def _setM_items(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *> QQuickStackLayout::m_items'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('m_items', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *> QQuickStackLayout::m_items
+    self.uglySide.call(
+        'ritual_set_17QQuickStackLayout7m_items', self._valueOf(value),
+    )
 
   @overload(int)
   def setCurrentIndex(self, index: int) -> None:

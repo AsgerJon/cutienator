@@ -14,6 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import WAIT
+from ..QtCore import QList
 from . import QRemoteObjectPendingCallWatcher
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -36,7 +41,9 @@ class SizeWatcher(QRemoteObjectPendingCallWatcher):
 
   Every function of Qt's SizeWatcher that has a ritual and that Python can
   call so far, 1 name in all: 'metaObject'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's SizeWatcher that Python can read are attributes, 1 in all:
+  'parentList'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,12 +99,30 @@ class SizeWatcher(QRemoteObjectPendingCallWatcher):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's SizeWatcher, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  parentList = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parentList.GET
+  def _getParentList(self) -> QList[QtPrivate.ModelIndex]:
+    """
+    Reads Qt's data member 'QtPrivate::IndexList SizeWatcher::parentList' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this SizeWatcher. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QtPrivate::IndexList SizeWatcher::parentList
+    address = self.uglySide.call('ritual_get_11SizeWatcher10parentList')
+    return QList[QtPrivate.ModelIndex]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -120,6 +145,21 @@ class SizeWatcher(QRemoteObjectPendingCallWatcher):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @parentList.SET
+  def _setParentList(self, value: QList[QtPrivate.ModelIndex]) -> None:
+    """
+    Writes Qt's data member 'QtPrivate::IndexList SizeWatcher::parentList'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QtPrivate.ModelIndex](value)
+    if not isinstance(value, QList[QtPrivate.ModelIndex]):
+      raise TypeException('parentList', value, QList[QtPrivate.ModelIndex])
+    #  writes the data member QtPrivate::IndexList SizeWatcher::parentList
+    self.uglySide.call(
+        'ritual_set_11SizeWatcher10parentList', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

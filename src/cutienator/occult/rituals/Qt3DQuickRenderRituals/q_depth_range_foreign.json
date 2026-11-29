@@ -8,6 +8,8 @@
     "ritual_ZN18QDepthRangeForeign20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN18QDepthRangeForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN18QDepthRangeForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN18QDepthRangeForeignC1Ev": ["address"],
+    "ritual_ZN18QDepthRangeForeignC1ERKS_": ["address", "address"]
   }
 }

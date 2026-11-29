@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QRhiSwapChainProxyData(CuteMixin, metaclass=MetaCute):
@@ -24,8 +28,8 @@ class QRhiSwapChainProxyData(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QRhiSwapChainProxyData yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QRhiSwapChainProxyData yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,9 +93,59 @@ class QRhiSwapChainProxyData(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QRhiSwapChainProxyData:
+    """
+    Gives a new QRhiSwapChainProxyData made by Qt's copy constructor: a C++
+    QRhiSwapChainProxyData of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QRhiSwapChainProxyData(self)
+
+  def __deepcopy__(self, memo: dict) -> QRhiSwapChainProxyData:
+    """As '__copy__': C++ copies a QRhiSwapChainProxyData whole."""
+    return QRhiSwapChainProxyData(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiSwapChainProxyData::QRhiSwapChainProxyData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiswapchainproxydata.html#QRhiSwapChainProxyData
+    """
+    #  QRhiSwapChainProxyData::QRhiSwapChainProxyData()
+    self._noteCreation(QRhiSwapChainProxyData, lambda: Rituals.call(
+        'ritual_ZN22QRhiSwapChainProxyDataC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QRhiSwapChainProxyData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QRhiSwapChainProxyData::QRhiSwapChainProxyData(const
+    QRhiSwapChainProxyData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiswapchainproxydata.html#QRhiSwapChainProxyData
+
+    Parameters
+    ----------
+
+    other : QRhiSwapChainProxyData
+      Passed on as a value: Qt reads the C++ QRhiSwapChainProxyData, which
+      stays Python's own.
+    """
+    #  QRhiSwapChainProxyData::QRhiSwapChainProxyData(const
+    #      QRhiSwapChainProxyData &other)
+    self._noteCreation(QRhiSwapChainProxyData, lambda: Rituals.call(
+        'ritual_ZN22QRhiSwapChainProxyDataC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

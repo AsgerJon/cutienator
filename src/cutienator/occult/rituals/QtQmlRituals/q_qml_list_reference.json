@@ -44,6 +44,8 @@
       "bool", "address", "long long", "address"
     ],
     "ritual_ZNK17QQmlListReference10removeLastEv": ["bool", "address"],
-    "ritual_ZNK17QQmlListReferenceeqERKS_": ["bool", "address", "address"]
+    "ritual_ZNK17QQmlListReferenceeqERKS_": ["bool", "address", "address"],
+    "ritual_get_17QQmlListReference1d": ["address", "address"],
+    "ritual_set_17QQmlListReference1d": ["nothing", "address", "address"]
   }
 }

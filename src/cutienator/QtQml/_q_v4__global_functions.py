@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
@@ -43,8 +44,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QV4::GlobalFunctions that has a ritual and that
   Python can call so far, 6 names in all: 'method_parseFloat',
   'method_isNaN', 'method_isFinite', 'method_decodeURI', 'method_escape',
-  'method_unescape'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'method_unescape'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +55,7 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  4 of the 11 functions Qt declares: 4 Qt's library has no name for it, and
+  4 of the 13 functions Qt declares: 4 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -433,9 +433,58 @@ class GlobalFunctions(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GlobalFunctions:
+    """
+    Gives a new QV4::GlobalFunctions made by Qt's copy constructor: a C++
+    QV4::GlobalFunctions of its own, which Python owns, holding what this one
+    holds.
+    """
+    return GlobalFunctions(self)
+
+  def __deepcopy__(self, memo: dict) -> GlobalFunctions:
+    """As '__copy__': C++ copies a QV4::GlobalFunctions whole."""
+    return GlobalFunctions(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::GlobalFunctions::GlobalFunctions()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalfunctions.html#GlobalFunctions
+    """
+    #  QV4::GlobalFunctions::GlobalFunctions()
+    self._noteCreation(GlobalFunctions, lambda: Rituals.call(
+        'ritual_ZN3QV415GlobalFunctionsC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GlobalFunctions) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::GlobalFunctions::GlobalFunctions(const QV4::GlobalFunctions
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-globalfunctions.html#GlobalFunctions
+
+    Parameters
+    ----------
+
+    other : GlobalFunctions
+      Passed on as a value: Qt reads the C++ QV4::GlobalFunctions, which
+      stays Python's own.
+    """
+    #  QV4::GlobalFunctions::GlobalFunctions(const QV4::GlobalFunctions
+    #      &other)
+    self._noteCreation(GlobalFunctions, lambda: Rituals.call(
+        'ritual_ZN3QV415GlobalFunctionsC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -10,6 +10,15 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivate16FlushEventsEventD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN29QWindowSystemInterfacePrivate16FlushEventsEventC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_29QWindowSystemInterfacePrivate16FlushEventsEvent5flags": [
+      "int", "address"
+    ],
+    "ritual_set_29QWindowSystemInterfacePrivate16FlushEventsEvent5flags": [
+      "nothing", "address", "int"
     ]
   }
 }

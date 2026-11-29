@@ -70,6 +70,151 @@
     "ritual_ZN12ShaderHelper15sliceFrameWidthEv": ["int", "address"],
     "ritual_ZN12ShaderHelper6posAttEv": ["int", "address"],
     "ritual_ZN12ShaderHelper5uvAttEv": ["int", "address"],
-    "ritual_ZN12ShaderHelper9normalAttEv": ["int", "address"]
+    "ritual_ZN12ShaderHelper9normalAttEv": ["int", "address"],
+    "ritual_ZN12ShaderHelperC1ERKS_": ["address", "address"],
+    "ritual_get_12ShaderHelper8m_caller": ["address", "address"],
+    "ritual_set_12ShaderHelper8m_caller": ["nothing", "address", "address"],
+    "ritual_get_12ShaderHelper9m_program": ["address", "address"],
+    "ritual_set_12ShaderHelper9m_program": ["nothing", "address", "address"],
+    "ritual_get_12ShaderHelper18m_vertexShaderFile": ["text", "address"],
+    "ritual_set_12ShaderHelper18m_vertexShaderFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12ShaderHelper20m_fragmentShaderFile": ["text", "address"],
+    "ritual_set_12ShaderHelper20m_fragmentShaderFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12ShaderHelper13m_textureFile": ["text", "address"],
+    "ritual_set_12ShaderHelper13m_textureFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12ShaderHelper18m_depthTextureFile": ["text", "address"],
+    "ritual_set_12ShaderHelper18m_depthTextureFile": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12ShaderHelper14m_positionAttr": ["int", "address"],
+    "ritual_set_12ShaderHelper14m_positionAttr": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper8m_uvAttr": ["int", "address"],
+    "ritual_set_12ShaderHelper8m_uvAttr": ["nothing", "address", "int"],
+    "ritual_get_12ShaderHelper12m_normalAttr": ["int", "address"],
+    "ritual_set_12ShaderHelper12m_normalAttr": ["nothing", "address", "int"],
+    "ritual_get_12ShaderHelper14m_colorUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper14m_colorUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper19m_viewMatrixUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper19m_viewMatrixUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper20m_modelMatrixUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper20m_modelMatrixUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper28m_invTransModelMatrixUniform": [
+      "int", "address"
+    ],
+    "ritual_set_12ShaderHelper28m_invTransModelMatrixUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper20m_depthMatrixUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper20m_depthMatrixUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper18m_mvpMatrixUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper18m_mvpMatrixUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper22m_lightPositionUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper22m_lightPositionUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper22m_lightStrengthUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper22m_lightStrengthUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper24m_ambientStrengthUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper24m_ambientStrengthUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper22m_shadowQualityUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper22m_shadowQualityUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper16m_textureUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper16m_textureUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper15m_shadowUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper15m_shadowUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper20m_gradientMinUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper20m_gradientMinUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper23m_gradientHeightUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper23m_gradientHeightUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper19m_lightColorUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper19m_lightColorUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper27m_volumeSliceIndicesUniform": [
+      "int", "address"
+    ],
+    "ritual_set_12ShaderHelper27m_volumeSliceIndicesUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper19m_colorIndexUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper19m_colorIndexUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper38m_cameraPositionRelativeToModelUniform": [
+      "int", "address"
+    ],
+    "ritual_set_12ShaderHelper38m_cameraPositionRelativeToModelUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper18m_color8BitUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper18m_color8BitUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper26m_textureDimensionsUniform": [
+      "int", "address"
+    ],
+    "ritual_set_12ShaderHelper26m_textureDimensionsUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper20m_sampleCountUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper20m_sampleCountUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper24m_alphaMultiplierUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper24m_alphaMultiplierUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper24m_preserveOpacityUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper24m_preserveOpacityUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper18m_minBoundsUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper18m_minBoundsUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper18m_maxBoundsUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper18m_maxBoundsUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper24m_sliceFrameWidthUniform": ["int", "address"],
+    "ritual_set_12ShaderHelper24m_sliceFrameWidthUniform": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_12ShaderHelper13m_initialized": ["unsigned char", "address"],
+    "ritual_set_12ShaderHelper13m_initialized": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

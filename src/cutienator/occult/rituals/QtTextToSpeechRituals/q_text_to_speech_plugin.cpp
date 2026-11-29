@@ -23,3 +23,21 @@ QTextToSpeechEngine *ritual_ZNK19QTextToSpeechPlugin24createTextToSpeechEngineER
     QString *errorString) {
   return self->createTextToSpeechEngine(*parameters, parent, errorString);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTextToSpeechPlugin::QTextToSpeechPlugin()
+extern "C" Q_DECL_EXPORT
+QTextToSpeechPlugin *ritual_ZN19QTextToSpeechPluginC1Ev() {
+  return new QTextToSpeechPlugin();
+}
+
+//  QTextToSpeechPlugin::QTextToSpeechPlugin(const QTextToSpeechPlugin
+//      &other)
+extern "C" Q_DECL_EXPORT
+QTextToSpeechPlugin *ritual_ZN19QTextToSpeechPluginC1ERKS_(
+    const QTextToSpeechPlugin *other) {
+  return new QTextToSpeechPlugin(*other);
+}

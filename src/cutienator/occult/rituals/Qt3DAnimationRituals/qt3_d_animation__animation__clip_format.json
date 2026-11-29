@@ -7,6 +7,47 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation9Animation10ClipFormatD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN13Qt3DAnimation9Animation10ClipFormatC1Ev": ["address"],
+    "ritual_ZN13Qt3DAnimation9Animation10ClipFormatC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation10ClipFormat17sourceClipIndices": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation10ClipFormat17sourceClipIndices": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation10ClipFormat14sourceClipMask": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation10ClipFormat14sourceClipMask": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation10ClipFormat13namesAndTypes": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation10ClipFormat13namesAndTypes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13Qt3DAnimation9Animation10ClipFormat22defaultComponentValues": [
+      "address", "address"
+    ],
+    "ritual_set_13Qt3DAnimation9Animation10ClipFormat22defaultComponentValues": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_Qt3DAnimation__Animation__ClipFormat": ["address"],
+    "ritual_list_add_Qt3DAnimation__Animation__ClipFormat": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DAnimation__Animation__ClipFormat": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DAnimation__Animation__ClipFormat": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DAnimation__Animation__ClipFormat": [
+      "nothing", "address"
     ]
   }
 }

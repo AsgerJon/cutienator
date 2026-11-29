@@ -100,6 +100,76 @@
     ],
     "ritual_ZNK30QCandlestickModelMapperPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate8m_series": [
+      "address", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate8m_series": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate11m_timestamp": [
+      "int", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate11m_timestamp": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate6m_open": ["int", "address"],
+    "ritual_set_30QCandlestickModelMapperPrivate6m_open": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate6m_high": ["int", "address"],
+    "ritual_set_30QCandlestickModelMapperPrivate6m_high": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate5m_low": ["int", "address"],
+    "ritual_set_30QCandlestickModelMapperPrivate5m_low": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate7m_close": ["int", "address"],
+    "ritual_set_30QCandlestickModelMapperPrivate7m_close": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate17m_firstSetSection": [
+      "int", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate17m_firstSetSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate16m_lastSetSection": [
+      "int", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate16m_lastSetSection": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate6m_sets": [
+      "address", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate6m_sets": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate19m_modelSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate19m_modelSignalsBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate20m_seriesSignalsBlock": [
+      "bool", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate20m_seriesSignalsBlock": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_30QCandlestickModelMapperPrivate5q_ptr": [
+      "address", "address"
+    ],
+    "ritual_set_30QCandlestickModelMapperPrivate5q_ptr": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -63,6 +63,7 @@
     "ritual_ZN3QV418PropertyAttributesneES0_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN3QV418PropertyAttributesD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV418PropertyAttributesD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV418PropertyAttributesC1ERKS0_": ["address", "address"]
   }
 }

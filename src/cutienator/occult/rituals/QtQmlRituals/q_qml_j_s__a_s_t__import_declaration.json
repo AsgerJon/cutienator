@@ -31,6 +31,36 @@
     ],
     "ritual_own_ZNK6QQmlJS3AST17ImportDeclaration18lastSourceLocationEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ImportDeclaration11importToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ImportDeclaration11importToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ImportDeclaration20moduleSpecifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ImportDeclaration20moduleSpecifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ImportDeclaration15moduleSpecifier": [
+      "text", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ImportDeclaration15moduleSpecifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST17ImportDeclaration12importClause": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ImportDeclaration12importClause": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST17ImportDeclaration10fromClause": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST17ImportDeclaration10fromClause": [
+      "nothing", "address", "address"
     ]
   }
 }

@@ -35,6 +35,12 @@
     ],
     "ritual_own_ZN11QBalloonTip10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_get_11QBalloonTip8trayIcon": ["address", "address"],
+    "ritual_set_11QBalloonTip8trayIcon": ["nothing", "address", "address"],
+    "ritual_get_11QBalloonTip6pixmap": ["address", "address"],
+    "ritual_set_11QBalloonTip6pixmap": ["nothing", "address", "address"],
+    "ritual_get_11QBalloonTip9showArrow": ["bool", "address"],
+    "ritual_set_11QBalloonTip9showArrow": ["nothing", "address", "bool"]
   }
 }

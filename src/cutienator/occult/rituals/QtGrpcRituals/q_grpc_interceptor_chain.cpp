@@ -133,3 +133,24 @@ unsigned long long ritual_ZNK21QGrpcInterceptorChain14capabilitiesAtEx(
   return static_cast<unsigned long long>(
       self->capabilitiesAt(index).toInt());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QGrpcInterceptorChainPrivate *
+//      QGrpcInterceptorChain::d_ptr
+extern "C" Q_DECL_EXPORT
+QGrpcInterceptorChainPrivate *ritual_get_21QGrpcInterceptorChain5d_ptr(
+    QGrpcInterceptorChain *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QGrpcInterceptorChainPrivate *
+//      QGrpcInterceptorChain::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QGrpcInterceptorChain5d_ptr(
+    QGrpcInterceptorChain *self,
+    QGrpcInterceptorChainPrivate *value) {
+  self->d_ptr = value;
+}

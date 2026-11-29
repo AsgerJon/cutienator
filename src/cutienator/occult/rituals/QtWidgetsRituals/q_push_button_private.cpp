@@ -650,3 +650,99 @@ int ritual_own_ZNK18QPushButtonPrivate16styleButtonStateE6QFlagsIN6QStyle9StateF
 
 #endif  // QT_CONFIG(pushbutton)
 #endif  // QT_CONFIG(pushbutton)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(pushbutton)
+#if QT_CONFIG(pushbutton)
+
+//  reads the data member uint QPushButtonPrivate::autoDefault
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QPushButtonPrivate11autoDefault(QPushButtonPrivate *self) {
+  return self->autoDefault;
+}
+
+//  writes the data member uint QPushButtonPrivate::autoDefault
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate11autoDefault(
+    QPushButtonPrivate *self,
+    uint value) {
+  self->autoDefault = value;
+}
+
+//  reads the data member uint QPushButtonPrivate::defaultButton
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QPushButtonPrivate13defaultButton(
+    QPushButtonPrivate *self) {
+  return self->defaultButton;
+}
+
+//  writes the data member uint QPushButtonPrivate::defaultButton
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate13defaultButton(
+    QPushButtonPrivate *self,
+    uint value) {
+  self->defaultButton = value;
+}
+
+//  reads the data member uint QPushButtonPrivate::flat
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QPushButtonPrivate4flat(QPushButtonPrivate *self) {
+  return self->flat;
+}
+
+//  writes the data member uint QPushButtonPrivate::flat
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate4flat(
+    QPushButtonPrivate *self,
+    uint value) {
+  self->flat = value;
+}
+
+//  reads the data member uint QPushButtonPrivate::menuOpen
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QPushButtonPrivate8menuOpen(QPushButtonPrivate *self) {
+  return self->menuOpen;
+}
+
+//  writes the data member uint QPushButtonPrivate::menuOpen
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate8menuOpen(
+    QPushButtonPrivate *self,
+    uint value) {
+  self->menuOpen = value;
+}
+
+//  reads the data member uint QPushButtonPrivate::hovering
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QPushButtonPrivate8hovering(QPushButtonPrivate *self) {
+  return self->hovering;
+}
+
+//  writes the data member uint QPushButtonPrivate::hovering
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate8hovering(
+    QPushButtonPrivate *self,
+    uint value) {
+  self->hovering = value;
+}
+
+//  reads the data member uint QPushButtonPrivate::lastAutoDefault
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QPushButtonPrivate15lastAutoDefault(
+    QPushButtonPrivate *self) {
+  return self->lastAutoDefault;
+}
+
+//  writes the data member uint QPushButtonPrivate::lastAutoDefault
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QPushButtonPrivate15lastAutoDefault(
+    QPushButtonPrivate *self,
+    uint value) {
+  self->lastAutoDefault = value;
+}
+
+#endif  // QT_CONFIG(pushbutton)
+#endif  // QT_CONFIG(pushbutton)

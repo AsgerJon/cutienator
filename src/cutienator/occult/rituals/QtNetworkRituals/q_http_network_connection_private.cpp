@@ -2274,3 +2274,263 @@ void ritual_ZN29QHttpNetworkConnectionPrivate31emitProxyAuthenticationRequiredEP
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#include <QtNetwork/qhttp2configuration.h>
+#include <QtNetwork/6.12.0/QtNetwork/private/qtcpkeepaliveconfiguration_p.h>
+
+//  reads the data member ConnectionState
+//      QHttpNetworkConnectionPrivate::state
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionPrivate::ConnectionState ritual_get_29QHttpNetworkConnectionPrivate5state(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->state;
+}
+
+//  writes the data member ConnectionState
+//      QHttpNetworkConnectionPrivate::state
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate5state(
+    QHttpNetworkConnectionPrivate *self,
+    QHttpNetworkConnectionPrivate::ConnectionState value) {
+  self->state = value;
+}
+
+//  reads the data member NetworkLayerPreferenceState
+//      QHttpNetworkConnectionPrivate::networkLayerState
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionPrivate::NetworkLayerPreferenceState ritual_get_29QHttpNetworkConnectionPrivate17networkLayerState(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->networkLayerState;
+}
+
+//  writes the data member NetworkLayerPreferenceState
+//      QHttpNetworkConnectionPrivate::networkLayerState
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate17networkLayerState(
+    QHttpNetworkConnectionPrivate *self,
+    QHttpNetworkConnectionPrivate::NetworkLayerPreferenceState value) {
+  self->networkLayerState = value;
+}
+
+//  reads the data member QString QHttpNetworkConnectionPrivate::hostName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QHttpNetworkConnectionPrivate8hostName(
+    QHttpNetworkConnectionPrivate *self) {
+  return new QString(self->hostName);
+}
+
+//  writes the data member QString QHttpNetworkConnectionPrivate::hostName
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate8hostName(
+    QHttpNetworkConnectionPrivate *self,
+    const QString *value) {
+  self->hostName = *value;
+}
+
+//  reads the data member quint16 QHttpNetworkConnectionPrivate::port
+extern "C" Q_DECL_EXPORT
+quint16 ritual_get_29QHttpNetworkConnectionPrivate4port(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->port;
+}
+
+//  writes the data member quint16 QHttpNetworkConnectionPrivate::port
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate4port(
+    QHttpNetworkConnectionPrivate *self,
+    quint16 value) {
+  self->port = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionPrivate::encrypt
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionPrivate7encrypt(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->encrypt;
+}
+
+//  writes the data member bool QHttpNetworkConnectionPrivate::encrypt
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate7encrypt(
+    QHttpNetworkConnectionPrivate *self,
+    bool value) {
+  self->encrypt = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionPrivate::isLocalSocket
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionPrivate13isLocalSocket(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->isLocalSocket;
+}
+
+//  writes the data member bool QHttpNetworkConnectionPrivate::isLocalSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate13isLocalSocket(
+    QHttpNetworkConnectionPrivate *self,
+    bool value) {
+  self->isLocalSocket = value;
+}
+
+//  reads the data member bool QHttpNetworkConnectionPrivate::delayIpv4
+extern "C" Q_DECL_EXPORT
+bool ritual_get_29QHttpNetworkConnectionPrivate9delayIpv4(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->delayIpv4;
+}
+
+//  writes the data member bool QHttpNetworkConnectionPrivate::delayIpv4
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate9delayIpv4(
+    QHttpNetworkConnectionPrivate *self,
+    bool value) {
+  self->delayIpv4 = value;
+}
+
+//  reads the data member int
+//      QHttpNetworkConnectionPrivate::activeChannelCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QHttpNetworkConnectionPrivate18activeChannelCount(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->activeChannelCount;
+}
+
+//  writes the data member int
+//      QHttpNetworkConnectionPrivate::activeChannelCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate18activeChannelCount(
+    QHttpNetworkConnectionPrivate *self,
+    int value) {
+  self->activeChannelCount = value;
+}
+
+//  reads the data member const int
+//      QHttpNetworkConnectionPrivate::channelCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QHttpNetworkConnectionPrivate12channelCount(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->channelCount;
+}
+
+//  reads the data member QHttpNetworkConnectionChannel *const
+//      QHttpNetworkConnectionPrivate::channels
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionChannel *ritual_get_29QHttpNetworkConnectionPrivate8channels(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->channels;
+}
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  reads the data member QNetworkProxy
+//      QHttpNetworkConnectionPrivate::networkProxy
+extern "C" Q_DECL_EXPORT
+QNetworkProxy *ritual_get_29QHttpNetworkConnectionPrivate12networkProxy(
+    QHttpNetworkConnectionPrivate *self) {
+  return &self->networkProxy;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+#if !defined(QT_NO_NETWORKPROXY)
+//  writes the data member QNetworkProxy
+//      QHttpNetworkConnectionPrivate::networkProxy
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate12networkProxy(
+    QHttpNetworkConnectionPrivate *self,
+    const QNetworkProxy *value) {
+  self->networkProxy = *value;
+}
+#endif  // !defined(QT_NO_NETWORKPROXY)
+
+//  reads the data member int
+//      QHttpNetworkConnectionPrivate::preConnectRequests
+extern "C" Q_DECL_EXPORT
+int ritual_get_29QHttpNetworkConnectionPrivate18preConnectRequests(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->preConnectRequests;
+}
+
+//  writes the data member int
+//      QHttpNetworkConnectionPrivate::preConnectRequests
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate18preConnectRequests(
+    QHttpNetworkConnectionPrivate *self,
+    int value) {
+  self->preConnectRequests = value;
+}
+
+//  reads the data member QHttpNetworkConnection::ConnectionType
+//      QHttpNetworkConnectionPrivate::connectionType
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnection::ConnectionType ritual_get_29QHttpNetworkConnectionPrivate14connectionType(
+    QHttpNetworkConnectionPrivate *self) {
+  return self->connectionType;
+}
+
+//  writes the data member QHttpNetworkConnection::ConnectionType
+//      QHttpNetworkConnectionPrivate::connectionType
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate14connectionType(
+    QHttpNetworkConnectionPrivate *self,
+    QHttpNetworkConnection::ConnectionType value) {
+  self->connectionType = value;
+}
+
+//  reads the data member QHttp2Configuration
+//      QHttpNetworkConnectionPrivate::http2Parameters
+extern "C" Q_DECL_EXPORT
+QHttp2Configuration *ritual_get_29QHttpNetworkConnectionPrivate15http2Parameters(
+    QHttpNetworkConnectionPrivate *self) {
+  return &self->http2Parameters;
+}
+
+//  writes the data member QHttp2Configuration
+//      QHttpNetworkConnectionPrivate::http2Parameters
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate15http2Parameters(
+    QHttpNetworkConnectionPrivate *self,
+    const QHttp2Configuration *value) {
+  self->http2Parameters = *value;
+}
+
+//  reads the data member QString
+//      QHttpNetworkConnectionPrivate::peerVerifyName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QHttpNetworkConnectionPrivate14peerVerifyName(
+    QHttpNetworkConnectionPrivate *self) {
+  return new QString(self->peerVerifyName);
+}
+
+//  writes the data member QString
+//      QHttpNetworkConnectionPrivate::peerVerifyName
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate14peerVerifyName(
+    QHttpNetworkConnectionPrivate *self,
+    const QString *value) {
+  self->peerVerifyName = *value;
+}
+
+//  reads the data member QTcpKeepAliveConfiguration
+//      QHttpNetworkConnectionPrivate::tcpKeepAliveConfiguration
+extern "C" Q_DECL_EXPORT
+QTcpKeepAliveConfiguration *ritual_get_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfiguration(
+    QHttpNetworkConnectionPrivate *self) {
+  return &self->tcpKeepAliveConfiguration;
+}
+
+//  writes the data member QTcpKeepAliveConfiguration
+//      QHttpNetworkConnectionPrivate::tcpKeepAliveConfiguration
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfiguration(
+    QHttpNetworkConnectionPrivate *self,
+    const QTcpKeepAliveConfiguration *value) {
+  self->tcpKeepAliveConfiguration = *value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

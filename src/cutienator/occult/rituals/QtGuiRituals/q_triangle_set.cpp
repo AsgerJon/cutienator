@@ -12,3 +12,49 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN12QTriangleSetD1Ev(QTriangleSet *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QTriangleSet::QTriangleSet()
+extern "C" Q_DECL_EXPORT
+QTriangleSet *ritual_ZN12QTriangleSetC1Ev() {
+  return new QTriangleSet();
+}
+
+//  QTriangleSet::QTriangleSet(const QTriangleSet &other)
+extern "C" Q_DECL_EXPORT
+QTriangleSet *ritual_ZN12QTriangleSetC1ERKS_(const QTriangleSet *other) {
+  return new QTriangleSet(*other);
+}
+
+//  reads the data member QList<qreal> QTriangleSet::vertices
+extern "C" Q_DECL_EXPORT
+QList<double> *ritual_get_12QTriangleSet8vertices(QTriangleSet *self) {
+  return &self->vertices;
+}
+
+//  writes the data member QList<qreal> QTriangleSet::vertices
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTriangleSet8vertices(
+    QTriangleSet *self,
+    const QList<double> *value) {
+  self->vertices = *value;
+}
+
+//  reads the data member QVertexIndexVector QTriangleSet::indices
+extern "C" Q_DECL_EXPORT
+QVertexIndexVector *ritual_get_12QTriangleSet7indices(QTriangleSet *self) {
+  return &self->indices;
+}
+
+//  writes the data member QVertexIndexVector QTriangleSet::indices
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QTriangleSet7indices(
+    QTriangleSet *self,
+    const QVertexIndexVector *value) {
+  self->indices = *value;
+}

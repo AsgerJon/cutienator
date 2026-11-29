@@ -10,7 +10,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -55,7 +57,8 @@ class QBluetoothSocket(QIODevice):
   'disconnected', 'errorOccurred', 'stateChanged', 'writeData',
   'setSocketState', 'setSocketError', 'doDeviceDiscovery',
   'serviceDiscovered', 'discoveryFinished'. It can be made from Python, in 3
-  ways; see '__init__'.
+  ways; see '__init__'. The data members of Qt's QBluetoothSocket that Python
+  can read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +73,8 @@ class QBluetoothSocket(QIODevice):
   - Qt's 'QBluetoothSocket::~QBluetoothSocket()': the destructor: Python
     never removes a C++ QBluetoothSocket.
   - Qt's 'qint64 QBluetoothSocket::readData(char *data, qint64 maxSize)':
-    names 'char', which has no cute class yet.
+    takes the address of numbers Qt writes, 'char', and Python cannot know
+    how many Qt writes there.
 
   What has no ritual
   ------------------
@@ -193,12 +197,30 @@ class QBluetoothSocket(QIODevice):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QBluetoothSocket, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  d_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.GET
+  def _getD_ptr(self) -> Optional[QBluetoothSocketBasePrivate]:
+    """
+    Reads Qt's data member 'QBluetoothSocketBasePrivate *
+    QBluetoothSocket::d_ptr'.
+    """
+    #  reads the data member QBluetoothSocketBasePrivate *
+    #      QBluetoothSocket::d_ptr
+    address = self.uglySide.call('ritual_get_16QBluetoothSocket5d_ptr')
+    from . import QBluetoothSocketBasePrivate
+    return QBluetoothSocketBasePrivate._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -465,6 +487,23 @@ class QBluetoothSocket(QIODevice):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @d_ptr.SET
+  def _setD_ptr(self, value: QBluetoothSocketBasePrivate) -> None:
+    """
+    Writes Qt's data member 'QBluetoothSocketBasePrivate *
+    QBluetoothSocket::d_ptr'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    from . import QBluetoothSocketBasePrivate
+    if not isinstance(value, (QBluetoothSocketBasePrivate, NoneType)):
+      raise TypeException(
+          'd_ptr', value, QBluetoothSocketBasePrivate, NoneType)
+    #  writes the data member QBluetoothSocketBasePrivate *
+    #      QBluetoothSocket::d_ptr
+    self.uglySide.call(
+        'ritual_set_16QBluetoothSocket5d_ptr', self._addressOf(value),
+    )
 
   @overload(int, QBluetoothServiceInfo.Protocol)
   @overload(int, QBluetoothServiceInfo.Protocol, SocketState)
@@ -984,9 +1023,8 @@ class QBluetoothSocket(QIODevice):
         state.value,
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QBluetoothSocket::writeData(const char *data, qint64
     maxSize)'.
@@ -996,16 +1034,13 @@ class QBluetoothSocket(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QBluetoothSocket::writeData(const char *data, qint64 maxSize)
     return self.uglySide.call(
-        'ritual_ZN16QBluetoothSocket9writeDataEPKcx',
-        self._bytesOf(data), maxSize,
+        'ritual_ZN16QBluetoothSocket9writeDataEPKcx', data, len(data),
     )
 
   @overload(QBluetoothServiceInfo, QIODeviceBase.OpenMode)

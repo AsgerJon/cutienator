@@ -14,6 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
+from ..occult import Rituals
 from ..QtWebEngineCore import QWebEngineScript
 
 
@@ -32,8 +36,8 @@ class QWebEngineScriptDerived(QWebEngineScript):
   What exists
   -----------
 
-  No function of Qt's QWebEngineScriptDerived yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QWebEngineScriptDerived yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QWebEngineScriptDerived(QWebEngineScript):
   What has no ritual
   ------------------
 
-  3 of the 4 functions Qt declares: 3 not a gap.
+  3 of the 6 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,59 @@ class QWebEngineScriptDerived(QWebEngineScript):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineScriptDerived:
+    """
+    Gives a new QWebEngineScriptDerived made by Qt's copy constructor: a C++
+    QWebEngineScriptDerived of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QWebEngineScriptDerived(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineScriptDerived:
+    """As '__copy__': C++ copies a QWebEngineScriptDerived whole."""
+    return QWebEngineScriptDerived(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineScriptDerived::QWebEngineScriptDerived()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginescriptderived.html
+    """
+    #  QWebEngineScriptDerived::QWebEngineScriptDerived()
+    self._noteCreation(QWebEngineScriptDerived, lambda: Rituals.call(
+        'ritual_ZN23QWebEngineScriptDerivedC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWebEngineScriptDerived) -> None:
+    """
+    Notes what was given, for Qt's
+    'QWebEngineScriptDerived::QWebEngineScriptDerived(const
+    QWebEngineScriptDerived &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qwebenginescriptderived.html
+
+    Parameters
+    ----------
+
+    other : QWebEngineScriptDerived
+      Passed on as a value: Qt reads the C++ QWebEngineScriptDerived, which
+      stays Python's own.
+    """
+    #  QWebEngineScriptDerived::QWebEngineScriptDerived(const
+    #      QWebEngineScriptDerived &other)
+    self._noteCreation(QWebEngineScriptDerived, lambda: Rituals.call(
+        'ritual_ZN23QWebEngineScriptDerivedC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

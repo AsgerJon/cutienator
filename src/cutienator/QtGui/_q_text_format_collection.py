@@ -15,9 +15,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QFont, QTextBlockFormat, QTextCharFormat, QTextFormat
@@ -45,7 +48,10 @@ class QTextFormatCollection(CuteMixin, metaclass=MetaCute):
   'blockFormat', 'charFormat', 'listFormat', 'tableFormat', 'imageFormat',
   'numFormats', 'defaultFont', 'setDefaultFont', 'setSuperScriptBaseline',
   'setSubScriptBaseline', 'setBaselineOffset', 'defaultTextFormat'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QTextFormatCollection that Python can read are attributes, 4 in all:
+  'formats', 'objFormats', 'defaultFnt', 'defaultFormat'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,12 +94,81 @@ class QTextFormatCollection(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QTextFormatCollection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  formats = Field()
+  objFormats = Field()
+  defaultFnt = Field()
+  defaultFormat = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @formats.GET
+  def _getFormats(self) -> QList[QTextFormat]:
+    """
+    Reads Qt's data member 'QTextFormatCollection::FormatVector
+    QTextFormatCollection::formats' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QTextFormatCollection. It keeps this object alive while it is held.
+    """
+    #  reads the data member FormatVector QTextFormatCollection::formats
+    address = self.uglySide.call(
+        'ritual_get_21QTextFormatCollection7formats',
+    )
+    from . import QTextFormat
+    return QList[QTextFormat]._cuteInside(address, self)
+
+  @objFormats.GET
+  def _getObjFormats(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<qint32> QTextFormatCollection::objFormats'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QTextFormatCollection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QList<qint32> QTextFormatCollection::objFormats
+    address = self.uglySide.call(
+        'ritual_get_21QTextFormatCollection10objFormats',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @defaultFnt.GET
+  def _getDefaultFnt(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QTextFormatCollection::defaultFnt' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QTextFormatCollection. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QFont QTextFormatCollection::defaultFnt
+    address = self.uglySide.call(
+        'ritual_get_21QTextFormatCollection10defaultFnt',
+    )
+    from . import QFont
+    return QFont._cuteInside(address, self)
+
+  @defaultFormat.GET
+  def _getDefaultFormat(self) -> QTextCharFormat:
+    """
+    Reads Qt's data member 'QTextCharFormat
+    QTextFormatCollection::defaultFormat' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QTextFormatCollection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QTextCharFormat
+    #      QTextFormatCollection::defaultFormat
+    address = self.uglySide.call(
+        'ritual_get_21QTextFormatCollection13defaultFormat',
+    )
+    from . import QTextCharFormat
+    return QTextCharFormat._cuteInside(address, self)
 
   @overload(int)
   def objectFormat(self, objectIndex: int) -> QTextFormat:
@@ -395,6 +470,72 @@ class QTextFormatCollection(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @formats.SET
+  def _setFormats(self, value: QList[QTextFormat]) -> None:
+    """
+    Writes Qt's data member 'QTextFormatCollection::FormatVector
+    QTextFormatCollection::formats'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QTextFormat
+    if isinstance(value, (list, tuple)):
+      value = QList[QTextFormat](value)
+    if not isinstance(value, QList[QTextFormat]):
+      raise TypeException('formats', value, QList[QTextFormat])
+    #  writes the data member FormatVector QTextFormatCollection::formats
+    self.uglySide.call(
+        'ritual_set_21QTextFormatCollection7formats', self._valueOf(value),
+    )
+
+  @objFormats.SET
+  def _setObjFormats(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<qint32>
+    QTextFormatCollection::objFormats'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('objFormats', value, QList[int])
+    #  writes the data member QList<qint32> QTextFormatCollection::objFormats
+    self.uglySide.call(
+        'ritual_set_21QTextFormatCollection10objFormats',
+        self._valueOf(value),
+    )
+
+  @defaultFnt.SET
+  def _setDefaultFnt(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QTextFormatCollection::defaultFnt'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('defaultFnt', value, QFont)
+    #  writes the data member QFont QTextFormatCollection::defaultFnt
+    self.uglySide.call(
+        'ritual_set_21QTextFormatCollection10defaultFnt',
+        self._valueOf(value),
+    )
+
+  @defaultFormat.SET
+  def _setDefaultFormat(self, value: QTextCharFormat) -> None:
+    """
+    Writes Qt's data member 'QTextCharFormat
+    QTextFormatCollection::defaultFormat'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QTextCharFormat
+    if not isinstance(value, QTextCharFormat):
+      raise TypeException('defaultFormat', value, QTextCharFormat)
+    #  writes the data member QTextCharFormat
+    #      QTextFormatCollection::defaultFormat
+    self.uglySide.call(
+        'ritual_set_21QTextFormatCollection13defaultFormat',
+        self._valueOf(value),
+    )
 
   @overload(int, QTextFormat)
   def setObjectFormat(self, objectIndex: int, format: QTextFormat) -> None:

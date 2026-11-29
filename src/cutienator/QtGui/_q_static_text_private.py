@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +55,12 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QStaticTextPrivate that has a ritual and that Python
   can call so far, 3 names in all: 'paintText', 'invalidate', 'get'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QStaticTextPrivate that Python can read are attributes, 15 in all: 'ref',
+  'text', 'font', 'textWidth', 'actualSize', 'position', 'matrix', 'items',
+  'itemCount', 'positionPool', 'textOption', 'needsRelayout',
+  'useBackendOptimizations', 'textFormat', 'untransformedCoordinates'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -137,6 +144,26 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QStaticTextPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  text = Field()
+  font = Field()
+  textWidth = Field()
+  actualSize = Field()
+  position = Field()
+  matrix = Field()
+  items = Field()
+  itemCount = Field()
+  positionPool = Field()
+  textOption = Field()
+  needsRelayout = Field()
+  useBackendOptimizations = Field()
+  textFormat = Field()
+  untransformedCoordinates = Field()
 
   #  Virtual Variables
 
@@ -144,9 +171,380 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QStaticTextPrivate::ref' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStaticTextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QStaticTextPrivate::ref
+    address = self.uglySide.call('ritual_get_18QStaticTextPrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString QStaticTextPrivate::text'.
+    """
+    #  reads the data member QString QStaticTextPrivate::text
+    return self.uglySide.call('ritual_get_18QStaticTextPrivate4text')
+
+  @font.GET
+  def _getFont(self) -> QFont:
+    """
+    Reads Qt's data member 'QFont QStaticTextPrivate::font' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QStaticTextPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QFont QStaticTextPrivate::font
+    address = self.uglySide.call('ritual_get_18QStaticTextPrivate4font')
+    from . import QFont
+    return QFont._cuteInside(address, self)
+
+  @textWidth.GET
+  def _getTextWidth(self) -> float:
+    """
+    Reads Qt's data member 'qreal QStaticTextPrivate::textWidth'.
+    """
+    #  reads the data member qreal QStaticTextPrivate::textWidth
+    return self.uglySide.call('ritual_get_18QStaticTextPrivate9textWidth')
+
+  @actualSize.GET
+  def _getActualSize(self) -> QSizeF:
+    """
+    Reads Qt's data member 'QSizeF QStaticTextPrivate::actualSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStaticTextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSizeF QStaticTextPrivate::actualSize
+    address = self.uglySide.call(
+        'ritual_get_18QStaticTextPrivate10actualSize',
+    )
+    from ..QtCore import QSizeF
+    return QSizeF._cuteInside(address, self)
+
+  @position.GET
+  def _getPosition(self) -> QPointF:
+    """
+    Reads Qt's data member 'QPointF QStaticTextPrivate::position' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStaticTextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QPointF QStaticTextPrivate::position
+    address = self.uglySide.call('ritual_get_18QStaticTextPrivate8position')
+    from ..QtCore import QPointF
+    return QPointF._cuteInside(address, self)
+
+  @matrix.GET
+  def _getMatrix(self) -> QTransform:
+    """
+    Reads Qt's data member 'QTransform QStaticTextPrivate::matrix' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QStaticTextPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QTransform QStaticTextPrivate::matrix
+    address = self.uglySide.call('ritual_get_18QStaticTextPrivate6matrix')
+    from . import QTransform
+    return QTransform._cuteInside(address, self)
+
+  @items.GET
+  def _getItems(self) -> Optional[QStaticTextItem]:
+    """
+    Reads Qt's data member 'QStaticTextItem * QStaticTextPrivate::items'.
+    """
+    #  reads the data member QStaticTextItem * QStaticTextPrivate::items
+    address = self.uglySide.call('ritual_get_18QStaticTextPrivate5items')
+    from . import QStaticTextItem
+    return QStaticTextItem._cuteAt(address)
+
+  @itemCount.GET
+  def _getItemCount(self) -> int:
+    """
+    Reads Qt's data member 'int QStaticTextPrivate::itemCount'.
+    """
+    #  reads the data member int QStaticTextPrivate::itemCount
+    return self.uglySide.call('ritual_get_18QStaticTextPrivate9itemCount')
+
+  @positionPool.GET
+  def _getPositionPool(self) -> Optional[QFixedPoint]:
+    """
+    Reads Qt's data member 'QFixedPoint * QStaticTextPrivate::positionPool'.
+    """
+    #  reads the data member QFixedPoint * QStaticTextPrivate::positionPool
+    address = self.uglySide.call(
+        'ritual_get_18QStaticTextPrivate12positionPool',
+    )
+    from . import QFixedPoint
+    return QFixedPoint._cuteAt(address)
+
+  @textOption.GET
+  def _getTextOption(self) -> QTextOption:
+    """
+    Reads Qt's data member 'QTextOption QStaticTextPrivate::textOption' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QStaticTextPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QTextOption QStaticTextPrivate::textOption
+    address = self.uglySide.call(
+        'ritual_get_18QStaticTextPrivate10textOption',
+    )
+    from . import QTextOption
+    return QTextOption._cuteInside(address, self)
+
+  @needsRelayout.GET
+  def _getNeedsRelayout(self) -> int:
+    """
+    Reads Qt's data member 'unsigned char QStaticTextPrivate::needsRelayout'.
+    """
+    #  reads the data member unsigned char QStaticTextPrivate::needsRelayout
+    return self.uglySide.call(
+        'ritual_get_18QStaticTextPrivate13needsRelayout',
+    )
+
+  @useBackendOptimizations.GET
+  def _getUseBackendOptimizations(self) -> int:
+    """
+    Reads Qt's data member 'unsigned char
+    QStaticTextPrivate::useBackendOptimizations'.
+    """
+    #  reads the data member unsigned char
+    #      QStaticTextPrivate::useBackendOptimizations
+    return self.uglySide.call(
+        'ritual_get_18QStaticTextPrivate23useBackendOptimizations',
+    )
+
+  @textFormat.GET
+  def _getTextFormat(self) -> int:
+    """
+    Reads Qt's data member 'unsigned char QStaticTextPrivate::textFormat'.
+    """
+    #  reads the data member unsigned char QStaticTextPrivate::textFormat
+    return self.uglySide.call('ritual_get_18QStaticTextPrivate10textFormat')
+
+  @untransformedCoordinates.GET
+  def _getUntransformedCoordinates(self) -> int:
+    """
+    Reads Qt's data member 'unsigned char
+    QStaticTextPrivate::untransformedCoordinates'.
+    """
+    #  reads the data member unsigned char
+    #      QStaticTextPrivate::untransformedCoordinates
+    return self.uglySide.call(
+        'ritual_get_18QStaticTextPrivate24untransformedCoordinates',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QStaticTextPrivate::ref'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QStaticTextPrivate::ref
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate3ref', self._valueOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QStaticTextPrivate::text'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString QStaticTextPrivate::text
+    self.uglySide.call('ritual_set_18QStaticTextPrivate4text', value)
+
+  @font.SET
+  def _setFont(self, value: QFont) -> None:
+    """
+    Writes Qt's data member 'QFont QStaticTextPrivate::font'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QFont
+    if not isinstance(value, QFont):
+      raise TypeException('font', value, QFont)
+    #  writes the data member QFont QStaticTextPrivate::font
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate4font', self._valueOf(value),
+    )
+
+  @textWidth.SET
+  def _setTextWidth(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QStaticTextPrivate::textWidth'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('textWidth', value, int, float)
+    #  writes the data member qreal QStaticTextPrivate::textWidth
+    self.uglySide.call('ritual_set_18QStaticTextPrivate9textWidth', value)
+
+  @actualSize.SET
+  def _setActualSize(self, value: QSizeF) -> None:
+    """
+    Writes Qt's data member 'QSizeF QStaticTextPrivate::actualSize'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSizeF
+    if not isinstance(value, QSizeF):
+      raise TypeException('actualSize', value, QSizeF)
+    #  writes the data member QSizeF QStaticTextPrivate::actualSize
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate10actualSize', self._valueOf(value),
+    )
+
+  @position.SET
+  def _setPosition(self, value: QPointF) -> None:
+    """
+    Writes Qt's data member 'QPointF QStaticTextPrivate::position'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QPointF
+    if not isinstance(value, QPointF):
+      raise TypeException('position', value, QPointF)
+    #  writes the data member QPointF QStaticTextPrivate::position
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate8position',
+        self._valueOf(value, 'QPointF'),
+    )
+
+  @matrix.SET
+  def _setMatrix(self, value: QTransform) -> None:
+    """
+    Writes Qt's data member 'QTransform QStaticTextPrivate::matrix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTransform
+    if not isinstance(value, QTransform):
+      raise TypeException('matrix', value, QTransform)
+    #  writes the data member QTransform QStaticTextPrivate::matrix
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate6matrix', self._valueOf(value),
+    )
+
+  @items.SET
+  def _setItems(self, value: QStaticTextItem) -> None:
+    """
+    Writes Qt's data member 'QStaticTextItem * QStaticTextPrivate::items'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QStaticTextItem
+    if not isinstance(value, (QStaticTextItem, NoneType)):
+      raise TypeException('items', value, QStaticTextItem, NoneType)
+    #  writes the data member QStaticTextItem * QStaticTextPrivate::items
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate5items', self._addressOf(value),
+    )
+
+  @itemCount.SET
+  def _setItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QStaticTextPrivate::itemCount'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('itemCount', value, int)
+    #  writes the data member int QStaticTextPrivate::itemCount
+    self.uglySide.call('ritual_set_18QStaticTextPrivate9itemCount', value)
+
+  @positionPool.SET
+  def _setPositionPool(self, value: QFixedPoint) -> None:
+    """
+    Writes Qt's data member 'QFixedPoint * QStaticTextPrivate::positionPool'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QFixedPoint
+    if not isinstance(value, (QFixedPoint, NoneType)):
+      raise TypeException('positionPool', value, QFixedPoint, NoneType)
+    #  writes the data member QFixedPoint * QStaticTextPrivate::positionPool
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate12positionPool',
+        self._addressOf(value),
+    )
+
+  @textOption.SET
+  def _setTextOption(self, value: QTextOption) -> None:
+    """
+    Writes Qt's data member 'QTextOption QStaticTextPrivate::textOption'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QTextOption
+    if not isinstance(value, QTextOption):
+      raise TypeException('textOption', value, QTextOption)
+    #  writes the data member QTextOption QStaticTextPrivate::textOption
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate10textOption', self._valueOf(value),
+    )
+
+  @needsRelayout.SET
+  def _setNeedsRelayout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned char
+    QStaticTextPrivate::needsRelayout'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('needsRelayout', value, int)
+    #  writes the data member unsigned char QStaticTextPrivate::needsRelayout
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate13needsRelayout', value,
+    )
+
+  @useBackendOptimizations.SET
+  def _setUseBackendOptimizations(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned char
+    QStaticTextPrivate::useBackendOptimizations'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('useBackendOptimizations', value, int)
+    #  writes the data member unsigned char
+    #      QStaticTextPrivate::useBackendOptimizations
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate23useBackendOptimizations', value,
+    )
+
+  @textFormat.SET
+  def _setTextFormat(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned char QStaticTextPrivate::textFormat'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('textFormat', value, int)
+    #  writes the data member unsigned char QStaticTextPrivate::textFormat
+    self.uglySide.call('ritual_set_18QStaticTextPrivate10textFormat', value)
+
+  @untransformedCoordinates.SET
+  def _setUntransformedCoordinates(self, value: int) -> None:
+    """
+    Writes Qt's data member 'unsigned char
+    QStaticTextPrivate::untransformedCoordinates'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('untransformedCoordinates', value, int)
+    #  writes the data member unsigned char
+    #      QStaticTextPrivate::untransformedCoordinates
+    self.uglySide.call(
+        'ritual_set_18QStaticTextPrivate24untransformedCoordinates', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,6 +553,18 @@ class QStaticTextPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QStaticTextPrivate:
+    """
+    Gives a new QStaticTextPrivate made by Qt's copy constructor: a C++
+    QStaticTextPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QStaticTextPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QStaticTextPrivate:
+    """As '__copy__': C++ copies a QStaticTextPrivate whole."""
+    return QStaticTextPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

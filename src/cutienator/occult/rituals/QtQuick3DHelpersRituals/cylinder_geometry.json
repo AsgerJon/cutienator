@@ -65,6 +65,34 @@
     "ritual_take_CylinderGeometry": ["bool", "address", "chars", "address"],
     "ritual_drop_CylinderGeometry__CylinderGeometry_GeometryData": [
       "nothing", "address"
+    ],
+    "ritual_get_16CylinderGeometry8m_radius": ["float", "address"],
+    "ritual_set_16CylinderGeometry8m_radius": ["nothing", "address", "float"],
+    "ritual_get_16CylinderGeometry8m_length": ["float", "address"],
+    "ritual_set_16CylinderGeometry8m_length": ["nothing", "address", "float"],
+    "ritual_get_16CylinderGeometry7m_rings": ["int", "address"],
+    "ritual_set_16CylinderGeometry7m_rings": ["nothing", "address", "int"],
+    "ritual_get_16CylinderGeometry10m_segments": ["int", "address"],
+    "ritual_set_16CylinderGeometry10m_segments": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_16CylinderGeometry14m_asynchronous": ["bool", "address"],
+    "ritual_set_16CylinderGeometry14m_asynchronous": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16CylinderGeometry8m_status": ["int", "address"],
+    "ritual_set_16CylinderGeometry8m_status": ["nothing", "address", "int"],
+    "ritual_get_16CylinderGeometry25m_geometryUpdateRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_16CylinderGeometry25m_geometryUpdateRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_16CylinderGeometry20m_pendingAsyncUpdate": [
+      "bool", "address"
+    ],
+    "ritual_set_16CylinderGeometry20m_pendingAsyncUpdate": [
+      "nothing", "address", "bool"
     ]
   }
 }

@@ -14,10 +14,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
+from . import QCoapOption
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -36,7 +40,9 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QCoapOptionPrivate yet. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's QCoapOptionPrivate that
+  Python can read are attributes, 2 in all: 'name', 'value'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +53,7 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 2 leans on 'QCoapOptionPrivate; 1 Qt's
+  3 of the 6 functions Qt declares: 2 leans on 'QCoapOptionPrivate; 1 Qt's
   library has no name for it, and its code in Qt's source does not compile
   apart from its file.
 
@@ -90,6 +96,13 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCoapOptionPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
+  value = Field()
 
   #  Virtual Variables
 
@@ -97,9 +110,60 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @name.GET
+  def _getName(self) -> QCoapOption.OptionName:
+    """
+    Reads Qt's data member 'QCoapOption::OptionName
+    QCoapOptionPrivate::name'.
+    """
+    #  reads the data member QCoapOption::OptionName QCoapOptionPrivate::name
+    return QCoapOption.OptionName(self.uglySide.call(
+        'ritual_get_18QCoapOptionPrivate4name',
+    ))
+
+  @value.GET
+  def _getValue(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QCoapOptionPrivate::value' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCoapOptionPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray QCoapOptionPrivate::value
+    address = self.uglySide.call('ritual_get_18QCoapOptionPrivate5value')
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: QCoapOption.OptionName) -> None:
+    """
+    Writes Qt's data member 'QCoapOption::OptionName
+    QCoapOptionPrivate::name'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QCoapOption.OptionName):
+      raise TypeException('name', value, QCoapOption.OptionName)
+    #  writes the data member QCoapOption::OptionName
+    #      QCoapOptionPrivate::name
+    self.uglySide.call('ritual_set_18QCoapOptionPrivate4name', value.value)
+
+  @value.SET
+  def _setValue(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QCoapOptionPrivate::value'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('value', value, QByteArray)
+    #  writes the data member QByteArray QCoapOptionPrivate::value
+    self.uglySide.call(
+        'ritual_set_18QCoapOptionPrivate5value', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,6 +172,18 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCoapOptionPrivate:
+    """
+    Gives a new QCoapOptionPrivate made by Qt's copy constructor: a C++
+    QCoapOptionPrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCoapOptionPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapOptionPrivate:
+    """As '__copy__': C++ copies a QCoapOptionPrivate whole."""
+    return QCoapOptionPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -126,6 +202,29 @@ class QCoapOptionPrivate(CuteMixin, metaclass=MetaCute):
     #  QCoapOptionPrivate::QCoapOptionPrivate()
     self._noteCreation(QCoapOptionPrivate, lambda: Rituals.call(
         'ritual_ZN18QCoapOptionPrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCoapOptionPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCoapOptionPrivate::QCoapOptionPrivate(const QCoapOptionPrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcoapoptionprivate.html#QCoapOptionPrivate
+
+    Parameters
+    ----------
+
+    other : QCoapOptionPrivate
+      Passed on as a value: Qt reads the C++ QCoapOptionPrivate, which stays
+      Python's own.
+    """
+    #  QCoapOptionPrivate::QCoapOptionPrivate(const QCoapOptionPrivate
+    #      &other)
+    self._noteCreation(QCoapOptionPrivate, lambda: Rituals.call(
+        'ritual_ZN18QCoapOptionPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

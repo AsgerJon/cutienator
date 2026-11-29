@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -44,7 +47,9 @@ class vec2(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDeclarativeGeoMapItemUtils::vec2 that has a ritual
   and that Python can call so far, 1 name in all: 'toDoubleVector2D'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QDeclarativeGeoMapItemUtils::vec2 that Python can read are attributes, 2 in
+  all: 'x', 'y'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -102,12 +107,39 @@ class vec2(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapItemUtils::vec2, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  x = Field()
+  y = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @x.GET
+  def _getX(self) -> float:
+    """
+    Reads Qt's data member 'float QDeclarativeGeoMapItemUtils::vec2::x'.
+    """
+    #  reads the data member float QDeclarativeGeoMapItemUtils::vec2::x
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapItemUtils4vec21x',
+    )
+
+  @y.GET
+  def _getY(self) -> float:
+    """
+    Reads Qt's data member 'float QDeclarativeGeoMapItemUtils::vec2::y'.
+    """
+    #  reads the data member float QDeclarativeGeoMapItemUtils::vec2::y
+    return self.uglySide.call(
+        'ritual_get_27QDeclarativeGeoMapItemUtils4vec21y',
+    )
 
   def toDoubleVector2D(self) -> QDoubleVector2D:
     """
@@ -136,6 +168,32 @@ class vec2(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @x.SET
+  def _setX(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QDeclarativeGeoMapItemUtils::vec2::x'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('x', value, int, float)
+    #  writes the data member float QDeclarativeGeoMapItemUtils::vec2::x
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapItemUtils4vec21x', value,
+    )
+
+  @y.SET
+  def _setY(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QDeclarativeGeoMapItemUtils::vec2::y'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('y', value, int, float)
+    #  writes the data member float QDeclarativeGeoMapItemUtils::vec2::y
+    self.uglySide.call(
+        'ritual_set_27QDeclarativeGeoMapItemUtils4vec21y', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +201,18 @@ class vec2(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> vec2:
+    """
+    Gives a new QDeclarativeGeoMapItemUtils::vec2 made by Qt's copy
+    constructor: a C++ QDeclarativeGeoMapItemUtils::vec2 of its own, which
+    Python owns, holding what this one holds.
+    """
+    return vec2(self)
+
+  def __deepcopy__(self, memo: dict) -> vec2:
+    """As '__copy__': C++ copies a QDeclarativeGeoMapItemUtils::vec2 whole."""
+    return vec2(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -184,6 +254,31 @@ class vec2(CuteMixin, metaclass=MetaCute):
     #  QDeclarativeGeoMapItemUtils::vec2::vec2()
     self._noteCreation(vec2, lambda: Rituals.call(
         'ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: vec2) -> None:
+    """
+    Notes what was given, for Qt's
+    'QDeclarativeGeoMapItemUtils::vec2::vec2(const
+    QDeclarativeGeoMapItemUtils::vec2 &other)', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdeclarativegeomapitemutils-vec2.html#vec2
+
+    Parameters
+    ----------
+
+    other : vec2
+      Passed on as a value: Qt reads the C++
+      QDeclarativeGeoMapItemUtils::vec2, which stays Python's own.
+    """
+    #  QDeclarativeGeoMapItemUtils::vec2::vec2(const
+    #      QDeclarativeGeoMapItemUtils::vec2 &other)
+    self._noteCreation(vec2, lambda: Rituals.call(
+        'ritual_ZN27QDeclarativeGeoMapItemUtils4vec2C1ERKS0_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

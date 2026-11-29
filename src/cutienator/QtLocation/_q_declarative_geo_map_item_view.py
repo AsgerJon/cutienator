@@ -17,10 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObject
+from ..QtQml import QQmlIncubator
 from ..QtQuick import QQuickItem
 from . import QDeclarativeGeoMapItemGroup
 from ..QtQmlModels import QQmlDelegateModel, QQmlInstanceModel
@@ -72,7 +75,12 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
   'removeDelegateFromMap', 'transitionItemOut', 'terminateExitTransition',
   'disposeDelegate', 'insertInstantiatedItem', 'addItemToMap',
   'addItemViewToMap', 'addItemGroupToMap', 'addDelegateToMap'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QDeclarativeGeoMapItemView that Python can read are attributes, 12 in all:
+  'm_incubationMode', 'm_delegate', 'm_itemModel', 'm_map',
+  'm_instantiatedItems', 'm_delegateModel', 'm_enter', 'm_exit',
+  'm_delegateModelAccess', 'm_componentCompleted', 'm_fitViewport',
+  'm_creatingObject'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -171,12 +179,188 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QDeclarativeGeoMapItemView, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_incubationMode = Field()
+  m_delegate = Field()
+  m_itemModel = Field()
+  m_map = Field()
+  m_instantiatedItems = Field()
+  m_delegateModel = Field()
+  m_enter = Field()
+  m_exit = Field()
+  m_delegateModelAccess = Field()
+  m_componentCompleted = Field()
+  m_fitViewport = Field()
+  m_creatingObject = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_incubationMode.GET
+  def _getM_incubationMode(self) -> QQmlIncubator.IncubationMode:
+    """
+    Reads Qt's data member 'QQmlIncubator::IncubationMode
+    QDeclarativeGeoMapItemView::m_incubationMode'.
+    """
+    #  reads the data member QQmlIncubator::IncubationMode
+    #      QDeclarativeGeoMapItemView::m_incubationMode
+    return QQmlIncubator.IncubationMode(self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView16m_incubationMode',
+    ))
+
+  @m_delegate.GET
+  def _getM_delegate(self) -> Optional[QQmlComponent]:
+    """
+    Reads Qt's data member 'QQmlComponent *
+    QDeclarativeGeoMapItemView::m_delegate'.
+    """
+    #  reads the data member QQmlComponent *
+    #      QDeclarativeGeoMapItemView::m_delegate
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView10m_delegate',
+    )
+    from ..QtQml import QQmlComponent
+    return QQmlComponent._cuteAt(address)
+
+  @m_itemModel.GET
+  def _getM_itemModel(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QDeclarativeGeoMapItemView::m_itemModel'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this QDeclarativeGeoMapItemView. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVariant QDeclarativeGeoMapItemView::m_itemModel
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView11m_itemModel',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @m_map.GET
+  def _getM_map(self) -> Optional[QDeclarativeGeoMap]:
+    """
+    Reads Qt's data member 'QDeclarativeGeoMap *
+    QDeclarativeGeoMapItemView::m_map'.
+    """
+    #  reads the data member QDeclarativeGeoMap *
+    #      QDeclarativeGeoMapItemView::m_map
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView5m_map',
+    )
+    from . import QDeclarativeGeoMap
+    return QDeclarativeGeoMap._cuteAt(address)
+
+  @m_instantiatedItems.GET
+  def _getM_instantiatedItems(self) -> QList[QQuickItem]:
+    """
+    Reads Qt's data member 'QList<QQuickItem *>
+    QDeclarativeGeoMapItemView::m_instantiatedItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QDeclarativeGeoMapItemView. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQuickItem *>
+    #      QDeclarativeGeoMapItemView::m_instantiatedItems
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView19m_instantiatedItems',
+    )
+    return QList[QQuickItem]._cuteInside(address, self)
+
+  @m_delegateModel.GET
+  def _getM_delegateModel(self) -> Optional[QQmlDelegateModel]:
+    """
+    Reads Qt's data member 'QQmlDelegateModel *
+    QDeclarativeGeoMapItemView::m_delegateModel'.
+    """
+    #  reads the data member QQmlDelegateModel *
+    #      QDeclarativeGeoMapItemView::m_delegateModel
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView15m_delegateModel',
+    )
+    return QQmlDelegateModel._cuteAt(address)
+
+  @m_enter.GET
+  def _getM_enter(self) -> Optional[QQuickTransition]:
+    """
+    Reads Qt's data member 'QQuickTransition *
+    QDeclarativeGeoMapItemView::m_enter'.
+    """
+    #  reads the data member QQuickTransition *
+    #      QDeclarativeGeoMapItemView::m_enter
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView7m_enter',
+    )
+    from ..QtQuick import QQuickTransition
+    return QQuickTransition._cuteAt(address)
+
+  @m_exit.GET
+  def _getM_exit(self) -> Optional[QQuickTransition]:
+    """
+    Reads Qt's data member 'QQuickTransition *
+    QDeclarativeGeoMapItemView::m_exit'.
+    """
+    #  reads the data member QQuickTransition *
+    #      QDeclarativeGeoMapItemView::m_exit
+    address = self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView6m_exit',
+    )
+    from ..QtQuick import QQuickTransition
+    return QQuickTransition._cuteAt(address)
+
+  @m_delegateModelAccess.GET
+  def _getM_delegateModelAccess(
+      self,
+  ) -> QQmlDelegateModel.DelegateModelAccess:
+    """
+    Reads Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QDeclarativeGeoMapItemView::m_delegateModelAccess'.
+    """
+    #  reads the data member QQmlDelegateModel::DelegateModelAccess
+    #      QDeclarativeGeoMapItemView::m_delegateModelAccess
+    return QQmlDelegateModel.DelegateModelAccess(self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView21m_delegateModelAccess',
+    ))
+
+  @m_componentCompleted.GET
+  def _getM_componentCompleted(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoMapItemView::m_componentCompleted'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoMapItemView::m_componentCompleted
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView20m_componentCompleted',
+    )
+
+  @m_fitViewport.GET
+  def _getM_fitViewport(self) -> bool:
+    """
+    Reads Qt's data member 'bool QDeclarativeGeoMapItemView::m_fitViewport'.
+    """
+    #  reads the data member bool QDeclarativeGeoMapItemView::m_fitViewport
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView13m_fitViewport',
+    )
+
+  @m_creatingObject.GET
+  def _getM_creatingObject(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QDeclarativeGeoMapItemView::m_creatingObject'.
+    """
+    #  reads the data member bool
+    #      QDeclarativeGeoMapItemView::m_creatingObject
+    return self.uglySide.call(
+        'ritual_get_26QDeclarativeGeoMapItemView16m_creatingObject',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -290,6 +474,210 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_incubationMode.SET
+  def _setM_incubationMode(
+      self,
+      value: QQmlIncubator.IncubationMode,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlIncubator::IncubationMode
+    QDeclarativeGeoMapItemView::m_incubationMode'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlIncubator.IncubationMode):
+      raise TypeException(
+          'm_incubationMode', value, QQmlIncubator.IncubationMode)
+    #  writes the data member QQmlIncubator::IncubationMode
+    #      QDeclarativeGeoMapItemView::m_incubationMode
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView16m_incubationMode',
+        value.value,
+    )
+
+  @m_delegate.SET
+  def _setM_delegate(self, value: QQmlComponent) -> None:
+    """
+    Writes Qt's data member 'QQmlComponent *
+    QDeclarativeGeoMapItemView::m_delegate'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtQml import QQmlComponent
+    if not isinstance(value, (QQmlComponent, NoneType)):
+      raise TypeException('m_delegate', value, QQmlComponent, NoneType)
+    #  writes the data member QQmlComponent *
+    #      QDeclarativeGeoMapItemView::m_delegate
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView10m_delegate',
+        self._addressOf(value),
+    )
+
+  @m_itemModel.SET
+  def _setM_itemModel(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant
+    QDeclarativeGeoMapItemView::m_itemModel'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('m_itemModel', value, QVariant)
+    #  writes the data member QVariant
+    #      QDeclarativeGeoMapItemView::m_itemModel
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView11m_itemModel',
+        self._valueOf(value),
+    )
+
+  @m_map.SET
+  def _setM_map(self, value: QDeclarativeGeoMap) -> None:
+    """
+    Writes Qt's data member 'QDeclarativeGeoMap *
+    QDeclarativeGeoMapItemView::m_map'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QDeclarativeGeoMap
+    if not isinstance(value, (QDeclarativeGeoMap, NoneType)):
+      raise TypeException('m_map', value, QDeclarativeGeoMap, NoneType)
+    #  writes the data member QDeclarativeGeoMap *
+    #      QDeclarativeGeoMapItemView::m_map
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView5m_map',
+        self._addressOf(value),
+    )
+
+  @m_instantiatedItems.SET
+  def _setM_instantiatedItems(self, value: QList[QQuickItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QQuickItem *>
+    QDeclarativeGeoMapItemView::m_instantiatedItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[QQuickItem](value)
+    if not isinstance(value, QList[QQuickItem]):
+      raise TypeException('m_instantiatedItems', value, QList[QQuickItem])
+    #  writes the data member QList<QQuickItem *>
+    #      QDeclarativeGeoMapItemView::m_instantiatedItems
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView19m_instantiatedItems',
+        self._valueOf(value),
+    )
+
+  @m_delegateModel.SET
+  def _setM_delegateModel(self, value: QQmlDelegateModel) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel *
+    QDeclarativeGeoMapItemView::m_delegateModel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QQmlDelegateModel, NoneType)):
+      raise TypeException(
+          'm_delegateModel', value, QQmlDelegateModel, NoneType)
+    #  writes the data member QQmlDelegateModel *
+    #      QDeclarativeGeoMapItemView::m_delegateModel
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView15m_delegateModel',
+        self._addressOf(value),
+    )
+
+  @m_enter.SET
+  def _setM_enter(self, value: QQuickTransition) -> None:
+    """
+    Writes Qt's data member 'QQuickTransition *
+    QDeclarativeGeoMapItemView::m_enter'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickTransition
+    if not isinstance(value, (QQuickTransition, NoneType)):
+      raise TypeException('m_enter', value, QQuickTransition, NoneType)
+    #  writes the data member QQuickTransition *
+    #      QDeclarativeGeoMapItemView::m_enter
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView7m_enter',
+        self._addressOf(value),
+    )
+
+  @m_exit.SET
+  def _setM_exit(self, value: QQuickTransition) -> None:
+    """
+    Writes Qt's data member 'QQuickTransition *
+    QDeclarativeGeoMapItemView::m_exit'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtQuick import QQuickTransition
+    if not isinstance(value, (QQuickTransition, NoneType)):
+      raise TypeException('m_exit', value, QQuickTransition, NoneType)
+    #  writes the data member QQuickTransition *
+    #      QDeclarativeGeoMapItemView::m_exit
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView6m_exit',
+        self._addressOf(value),
+    )
+
+  @m_delegateModelAccess.SET
+  def _setM_delegateModelAccess(
+      self,
+      value: QQmlDelegateModel.DelegateModelAccess,
+  ) -> None:
+    """
+    Writes Qt's data member 'QQmlDelegateModel::DelegateModelAccess
+    QDeclarativeGeoMapItemView::m_delegateModelAccess'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlDelegateModel.DelegateModelAccess):
+      raise TypeException(
+          'm_delegateModelAccess', value, QQmlDelegateModel.DelegateModelAccess)
+    #  writes the data member QQmlDelegateModel::DelegateModelAccess
+    #      QDeclarativeGeoMapItemView::m_delegateModelAccess
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView21m_delegateModelAccess',
+        value.value,
+    )
+
+  @m_componentCompleted.SET
+  def _setM_componentCompleted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoMapItemView::m_componentCompleted'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_componentCompleted', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoMapItemView::m_componentCompleted
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView20m_componentCompleted',
+        value,
+    )
+
+  @m_fitViewport.SET
+  def _setM_fitViewport(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QDeclarativeGeoMapItemView::m_fitViewport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_fitViewport', value, bool)
+    #  writes the data member bool QDeclarativeGeoMapItemView::m_fitViewport
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView13m_fitViewport', value,
+    )
+
+  @m_creatingObject.SET
+  def _setM_creatingObject(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QDeclarativeGeoMapItemView::m_creatingObject'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_creatingObject', value, bool)
+    #  writes the data member bool
+    #      QDeclarativeGeoMapItemView::m_creatingObject
+    self.uglySide.call(
+        'ritual_set_26QDeclarativeGeoMapItemView16m_creatingObject', value,
+    )
 
   @overload(QVariant)
   def setModel(self, model: QVariant) -> None:
@@ -1077,3 +1465,17 @@ class QDeclarativeGeoMapItemView(QDeclarativeGeoMapItemGroup):
         'temib',
         self._addressOf(object), index, createdItem,
     )
+
+
+#  Qt's 'QList<QDeclarativeGeoMapItemView *>': the list of
+#  QDeclarativeGeoMapItemView, which 'QList[QDeclarativeGeoMapItemView]'
+#  gives. It is made here, so that there is one as soon as there can be a
+#  QDeclarativeGeoMapItemView.
+QList.createKind(
+    QDeclarativeGeoMapItemView, 'address',
+    make='ritual_list_make_QDeclarativeGeoMapItemView_ptr',
+    add='ritual_list_add_QDeclarativeGeoMapItemView_ptr',
+    size='ritual_list_size_QDeclarativeGeoMapItemView_ptr',
+    at='ritual_list_at_QDeclarativeGeoMapItemView_ptr',
+    drop='ritual_list_drop_QDeclarativeGeoMapItemView_ptr',
+)

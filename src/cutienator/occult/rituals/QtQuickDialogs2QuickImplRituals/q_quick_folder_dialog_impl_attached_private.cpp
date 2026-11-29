@@ -74,3 +74,18 @@ void ritual_ZN37QQuickFolderDialogImplAttachedPrivate39folderDialogListViewCurre
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  QQuickFolderDialogImplAttachedPrivate::QQuickFolderDialogImplAttachedPriv
+//      ate()
+extern "C" Q_DECL_EXPORT
+QQuickFolderDialogImplAttachedPrivate *ritual_ZN37QQuickFolderDialogImplAttachedPrivateC1Ev() {
+  return new QQuickFolderDialogImplAttachedPrivate();
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

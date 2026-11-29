@@ -5,6 +5,51 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN10Qt3DRender12QShaderGraph4EdgeD1Ev": ["nothing", "address"]
+    "ritual_ZN10Qt3DRender12QShaderGraph4EdgeD1Ev": ["nothing", "address"],
+    "ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender12QShaderGraph4EdgeC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph4Edge6layers": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph4Edge6layers": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph4Edge14sourceNodeUuid": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph4Edge14sourceNodeUuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph4Edge14sourcePortName": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph4Edge14sourcePortName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph4Edge14targetNodeUuid": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph4Edge14targetNodeUuid": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender12QShaderGraph4Edge14targetPortName": [
+      "text", "address"
+    ],
+    "ritual_set_10Qt3DRender12QShaderGraph4Edge14targetPortName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_list_make_Qt3DRender__QShaderGraph__Edge": ["address"],
+    "ritual_list_add_Qt3DRender__QShaderGraph__Edge": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_Qt3DRender__QShaderGraph__Edge": [
+      "long long", "address"
+    ],
+    "ritual_list_at_Qt3DRender__QShaderGraph__Edge": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_Qt3DRender__QShaderGraph__Edge": ["nothing", "address"]
   }
 }

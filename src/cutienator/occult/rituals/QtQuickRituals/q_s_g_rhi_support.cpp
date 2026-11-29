@@ -256,3 +256,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN13QSGRhiSupportD1Ev(QSGRhiSupport *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGRhiSupport::QSGRhiSupport(const QSGRhiSupport &other)
+extern "C" Q_DECL_EXPORT
+QSGRhiSupport *ritual_ZN13QSGRhiSupportC1ERKS_(const QSGRhiSupport *other) {
+  return new QSGRhiSupport(*other);
+}
+
+//  reads the data member bool QSGRhiSupport::m_settingsApplied
+extern "C" Q_DECL_EXPORT
+bool ritual_get_13QSGRhiSupport17m_settingsApplied(QSGRhiSupport *self) {
+  return self->m_settingsApplied;
+}
+
+//  writes the data member bool QSGRhiSupport::m_settingsApplied
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSGRhiSupport17m_settingsApplied(
+    QSGRhiSupport *self,
+    bool value) {
+  self->m_settingsApplied = value;
+}
+
+//  reads the data member QRhi::Implementation QSGRhiSupport::m_rhiBackend
+extern "C" Q_DECL_EXPORT
+QRhi::Implementation ritual_get_13QSGRhiSupport12m_rhiBackend(
+    QSGRhiSupport *self) {
+  return self->m_rhiBackend;
+}
+
+//  writes the data member QRhi::Implementation QSGRhiSupport::m_rhiBackend
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QSGRhiSupport12m_rhiBackend(
+    QSGRhiSupport *self,
+    QRhi::Implementation value) {
+  self->m_rhiBackend = value;
+}

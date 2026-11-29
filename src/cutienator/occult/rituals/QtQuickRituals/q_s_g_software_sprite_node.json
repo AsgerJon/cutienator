@@ -60,6 +60,36 @@
     "ritual_own_ZN21QSGSoftwareSpriteNode12setFilteringEN10QSGTexture9FilteringE": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZN21QSGSoftwareSpriteNode6updateEv": ["nothing", "address"]
+    "ritual_own_ZN21QSGSoftwareSpriteNode6updateEv": ["nothing", "address"],
+    "ritual_get_21QSGSoftwareSpriteNode9m_texture": ["address", "address"],
+    "ritual_set_21QSGSoftwareSpriteNode9m_texture": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareSpriteNode6m_time": ["float", "address"],
+    "ritual_set_21QSGSoftwareSpriteNode6m_time": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_21QSGSoftwareSpriteNode9m_sourceA": ["address", "address"],
+    "ritual_set_21QSGSoftwareSpriteNode9m_sourceA": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareSpriteNode9m_sourceB": ["address", "address"],
+    "ritual_set_21QSGSoftwareSpriteNode9m_sourceB": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareSpriteNode12m_spriteSize": [
+      "address", "address"
+    ],
+    "ritual_set_21QSGSoftwareSpriteNode12m_spriteSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareSpriteNode11m_sheetSize": ["address", "address"],
+    "ritual_set_21QSGSoftwareSpriteNode11m_sheetSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_21QSGSoftwareSpriteNode6m_size": ["address", "address"],
+    "ritual_set_21QSGSoftwareSpriteNode6m_size": [
+      "nothing", "address", "address"
+    ]
   }
 }

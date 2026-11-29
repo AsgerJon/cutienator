@@ -133,3 +133,81 @@ bool ritual_own_ZN18QQuickMaskExtruder8containsERK6QRectFRK7QPointF(
     const QPointF *point) {
   return self->QQuickMaskExtruder::contains(*bounds, *point);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtGui/qimage.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member QUrl QQuickMaskExtruder::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QQuickMaskExtruder8m_source(QQuickMaskExtruder *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QQuickMaskExtruder::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickMaskExtruder8m_source(
+    QQuickMaskExtruder *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member int QQuickMaskExtruder::m_lastWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickMaskExtruder11m_lastWidth(QQuickMaskExtruder *self) {
+  return self->m_lastWidth;
+}
+
+//  writes the data member int QQuickMaskExtruder::m_lastWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickMaskExtruder11m_lastWidth(
+    QQuickMaskExtruder *self,
+    int value) {
+  self->m_lastWidth = value;
+}
+
+//  reads the data member int QQuickMaskExtruder::m_lastHeight
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QQuickMaskExtruder12m_lastHeight(QQuickMaskExtruder *self) {
+  return self->m_lastHeight;
+}
+
+//  writes the data member int QQuickMaskExtruder::m_lastHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickMaskExtruder12m_lastHeight(
+    QQuickMaskExtruder *self,
+    int value) {
+  self->m_lastHeight = value;
+}
+
+//  reads the data member QImage QQuickMaskExtruder::m_img
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_18QQuickMaskExtruder5m_img(QQuickMaskExtruder *self) {
+  return &self->m_img;
+}
+
+//  writes the data member QImage QQuickMaskExtruder::m_img
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickMaskExtruder5m_img(
+    QQuickMaskExtruder *self,
+    const QImage *value) {
+  self->m_img = *value;
+}
+
+//  reads the data member QList<QPointF> QQuickMaskExtruder::m_mask
+extern "C" Q_DECL_EXPORT
+QList<QPointF> *ritual_get_18QQuickMaskExtruder6m_mask(
+    QQuickMaskExtruder *self) {
+  return &self->m_mask;
+}
+
+//  writes the data member QList<QPointF> QQuickMaskExtruder::m_mask
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QQuickMaskExtruder6m_mask(
+    QQuickMaskExtruder *self,
+    const QList<QPointF> *value) {
+  self->m_mask = *value;
+}

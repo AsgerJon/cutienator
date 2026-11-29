@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QQuickScaleGrid(QObject):
   'setLeft', 'top', 'setTop', 'right', 'setRight', 'bottom', 'setBottom',
   'borderChanged', 'leftBorderChanged', 'topBorderChanged',
   'rightBorderChanged', 'bottomBorderChanged'. It can be made from Python, in
-  1 way; see '__init__'.
+  1 way; see '__init__'. The data members of Qt's QQuickScaleGrid that Python
+  can read are attributes, 4 in all: '_left', '_top', '_right', '_bottom';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -145,12 +149,53 @@ class QQuickScaleGrid(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickScaleGrid, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _left = Field()
+  _top = Field()
+  _right = Field()
+  _bottom = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_left.GET
+  def _getLeft(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickScaleGrid::_left'.
+    """
+    #  reads the data member int QQuickScaleGrid::_left
+    return self.uglySide.call('ritual_get_15QQuickScaleGrid5_left')
+
+  @_top.GET
+  def _getTop(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickScaleGrid::_top'.
+    """
+    #  reads the data member int QQuickScaleGrid::_top
+    return self.uglySide.call('ritual_get_15QQuickScaleGrid4_top')
+
+  @_right.GET
+  def _getRight(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickScaleGrid::_right'.
+    """
+    #  reads the data member int QQuickScaleGrid::_right
+    return self.uglySide.call('ritual_get_15QQuickScaleGrid6_right')
+
+  @_bottom.GET
+  def _getBottom(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickScaleGrid::_bottom'.
+    """
+    #  reads the data member int QQuickScaleGrid::_bottom
+    return self.uglySide.call('ritual_get_15QQuickScaleGrid7_bottom')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -218,6 +263,50 @@ class QQuickScaleGrid(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_left.SET
+  def _setLeft(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickScaleGrid::_left'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_left', value, int)
+    #  writes the data member int QQuickScaleGrid::_left
+    self.uglySide.call('ritual_set_15QQuickScaleGrid5_left', value)
+
+  @_top.SET
+  def _setTop(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickScaleGrid::_top'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_top', value, int)
+    #  writes the data member int QQuickScaleGrid::_top
+    self.uglySide.call('ritual_set_15QQuickScaleGrid4_top', value)
+
+  @_right.SET
+  def _setRight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickScaleGrid::_right'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_right', value, int)
+    #  writes the data member int QQuickScaleGrid::_right
+    self.uglySide.call('ritual_set_15QQuickScaleGrid6_right', value)
+
+  @_bottom.SET
+  def _setBottom(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickScaleGrid::_bottom'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_bottom', value, int)
+    #  writes the data member int QQuickScaleGrid::_bottom
+    self.uglySide.call('ritual_set_15QQuickScaleGrid7_bottom', value)
 
   @overload(int)
   def setLeft(self, pos: int) -> None:

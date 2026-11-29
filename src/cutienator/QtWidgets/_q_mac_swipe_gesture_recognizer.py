@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -58,7 +59,7 @@ class QMacSwipeGestureRecognizer(QGestureRecognizer):
 
   Every function of Qt's QMacSwipeGestureRecognizer that has a ritual and
   that Python can call so far, 3 names in all: 'create', 'recognize',
-  'reset'. It can be made from Python, in 1 way; see '__init__'.
+  'reset'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -127,6 +128,18 @@ class QMacSwipeGestureRecognizer(QGestureRecognizer):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QMacSwipeGestureRecognizer:
+    """
+    Gives a new QMacSwipeGestureRecognizer made by Qt's copy constructor: a
+    C++ QMacSwipeGestureRecognizer of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QMacSwipeGestureRecognizer(self)
+
+  def __deepcopy__(self, memo: dict) -> QMacSwipeGestureRecognizer:
+    """As '__copy__': C++ copies a QMacSwipeGestureRecognizer whole."""
+    return QMacSwipeGestureRecognizer(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +157,29 @@ class QMacSwipeGestureRecognizer(QGestureRecognizer):
     #  QMacSwipeGestureRecognizer::QMacSwipeGestureRecognizer()
     self._noteCreation(QMacSwipeGestureRecognizer, lambda: Rituals.call(
         'ritual_ZN26QMacSwipeGestureRecognizerC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QMacSwipeGestureRecognizer) -> None:
+    """
+    Notes what was given, for Qt's
+    'QMacSwipeGestureRecognizer::QMacSwipeGestureRecognizer(const
+    QMacSwipeGestureRecognizer &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qmacswipegesturerecognizer.html
+
+    Parameters
+    ----------
+
+    other : QMacSwipeGestureRecognizer
+      Passed on as a value: Qt reads the C++ QMacSwipeGestureRecognizer,
+      which stays Python's own.
+    """
+    #  QMacSwipeGestureRecognizer::QMacSwipeGestureRecognizer(const
+    #      QMacSwipeGestureRecognizer &other)
+    self._noteCreation(QMacSwipeGestureRecognizer, lambda: Rituals.call(
+        'ritual_ZN26QMacSwipeGestureRecognizerC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

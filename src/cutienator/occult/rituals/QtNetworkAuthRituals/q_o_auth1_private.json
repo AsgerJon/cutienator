@@ -24,6 +24,39 @@
     ],
     "ritual_ZN14QOAuth1Private22_q_onTokenRequestErrorEN13QNetworkReply12NetworkErrorE": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_14QOAuth1Private25clientIdentifierSharedKey": [
+      "text", "address"
+    ],
+    "ritual_set_14QOAuth1Private25clientIdentifierSharedKey": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QOAuth1Private11tokenSecret": ["text", "address"],
+    "ritual_set_14QOAuth1Private11tokenSecret": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_14QOAuth1Private8verifier": ["text", "address"],
+    "ritual_set_14QOAuth1Private8verifier": ["nothing", "address", "text"],
+    "ritual_get_14QOAuth1Private23temporaryCredentialsUrl": [
+      "address", "address"
+    ],
+    "ritual_set_14QOAuth1Private23temporaryCredentialsUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOAuth1Private19tokenCredentialsUrl": [
+      "address", "address"
+    ],
+    "ritual_set_14QOAuth1Private19tokenCredentialsUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_14QOAuth1Private15signatureMethod": ["int", "address"],
+    "ritual_set_14QOAuth1Private15signatureMethod": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_14QOAuth1Private12oauthVersion": ["text", "address"],
+    "ritual_get_14QOAuth1Private14tokenRequested": ["bool", "address"],
+    "ritual_set_14QOAuth1Private14tokenRequested": [
+      "nothing", "address", "bool"
     ]
   }
 }

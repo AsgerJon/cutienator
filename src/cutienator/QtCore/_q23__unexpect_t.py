@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, MetaCute
@@ -32,8 +33,8 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's q23::unexpect_t yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's q23::unexpect_t yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -96,6 +97,18 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> unexpect_t:
+    """
+    Gives a new q23::unexpect_t made by Qt's copy constructor: a C++
+    q23::unexpect_t of its own, which Python owns, holding what this one
+    holds.
+    """
+    return unexpect_t(self)
+
+  def __deepcopy__(self, memo: dict) -> unexpect_t:
+    """As '__copy__': C++ copies a q23::unexpect_t whole."""
+    return unexpect_t(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +124,26 @@ class unexpect_t(CuteMixin, metaclass=MetaCute):
     #  q23::unexpect_t::unexpect_t()
     self._noteCreation(unexpect_t, lambda: Rituals.call(
         'ritual_ZN3q2310unexpect_tC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: unexpect_t) -> None:
+    """
+    Notes what was given, for Qt's 'q23::unexpect_t::unexpect_t(const
+    q23::unexpect_t &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/q23-unexpect_t.html#unexpect_t
+
+    Parameters
+    ----------
+
+    other : unexpect_t
+      Passed on as a value: Qt reads the C++ q23::unexpect_t, which stays
+      Python's own.
+    """
+    #  q23::unexpect_t::unexpect_t(const q23::unexpect_t &other)
+    self._noteCreation(unexpect_t, lambda: Rituals.call(
+        'ritual_ZN3q2310unexpect_tC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -719,3 +719,21 @@ void ritual_own_ZN24QQuickItemChangeListener16removeSourceItemEP10QQuickItem(
     QQuickItem *a0) {
   self->QQuickItemChangeListener::removeSourceItem(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQuickItemChangeListener::QQuickItemChangeListener()
+extern "C" Q_DECL_EXPORT
+QQuickItemChangeListener *ritual_ZN24QQuickItemChangeListenerC1Ev() {
+  return new CuteQQuickItemChangeListener();
+}
+
+//  QQuickItemChangeListener::QQuickItemChangeListener(const
+//      QQuickItemChangeListener &other)
+extern "C" Q_DECL_EXPORT
+QQuickItemChangeListener *ritual_ZN24QQuickItemChangeListenerC1ERKS_(
+    const QQuickItemChangeListener *other) {
+  return new CuteQQuickItemChangeListener(*other);
+}

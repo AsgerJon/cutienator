@@ -122,6 +122,10 @@
     ],
     "ritual_own_ZN20QQuick3DSpatialSound17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_get_20QQuick3DSpatialSound7m_sound": ["address", "address"],
+    "ritual_set_20QQuick3DSpatialSound7m_sound": [
+      "nothing", "address", "address"
     ]
   }
 }

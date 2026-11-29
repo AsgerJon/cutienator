@@ -7,6 +7,11 @@
   "sigils": {
     "ritual_ZN25QDomImplementationPrivateC1Ev": ["address"],
     "ritual_ZN25QDomImplementationPrivate5cloneEv": ["address", "address"],
-    "ritual_ZN25QDomImplementationPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN25QDomImplementationPrivateD1Ev": ["nothing", "address"],
+    "ritual_ZN25QDomImplementationPrivateC1ERKS_": ["address", "address"],
+    "ritual_get_25QDomImplementationPrivate3ref": ["address", "address"],
+    "ritual_set_25QDomImplementationPrivate3ref": [
+      "nothing", "address", "address"
+    ]
   }
 }

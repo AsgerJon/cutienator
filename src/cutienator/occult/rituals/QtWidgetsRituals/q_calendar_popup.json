@@ -74,6 +74,16 @@
     ],
     "ritual_own_ZN14QCalendarPopup5eventEP6QEvent": [
       "bool", "address", "address"
+    ],
+    "ritual_get_14QCalendarPopup7oldDate": ["address", "address"],
+    "ritual_set_14QCalendarPopup7oldDate": ["nothing", "address", "address"],
+    "ritual_get_14QCalendarPopup11dateChanged": ["bool", "address"],
+    "ritual_set_14QCalendarPopup11dateChanged": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_14QCalendarPopup14calendarSystem": ["address", "address"],
+    "ritual_set_14QCalendarPopup14calendarSystem": [
+      "nothing", "address", "address"
     ]
   }
 }

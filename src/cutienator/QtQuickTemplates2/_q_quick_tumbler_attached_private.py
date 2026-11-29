@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,8 +54,10 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
 
   Every function of Qt's QQuickTumblerAttachedPrivate that has a ritual and
   that Python can call so far, 5 names in all: 'q_func', 'get', 'init',
-  'calculateDisplacement', 'emitIfDisplacementChanged'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'calculateDisplacement', 'emitIfDisplacementChanged'. It can be made from
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickTumblerAttachedPrivate that Python can read are attributes, 2 in all:
+  'index', 'displacement'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,6 +133,13 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickTumblerAttachedPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  index = Field()
+  displacement = Field()
 
   #  Virtual Variables
 
@@ -136,9 +147,58 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickTumblerAttachedPrivate::index'.
+    """
+    #  reads the data member int QQuickTumblerAttachedPrivate::index
+    return self.uglySide.call(
+        'ritual_get_28QQuickTumblerAttachedPrivate5index',
+    )
+
+  @displacement.GET
+  def _getDisplacement(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickTumblerAttachedPrivate::displacement'.
+    """
+    #  reads the data member qreal QQuickTumblerAttachedPrivate::displacement
+    return self.uglySide.call(
+        'ritual_get_28QQuickTumblerAttachedPrivate12displacement',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickTumblerAttachedPrivate::index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member int QQuickTumblerAttachedPrivate::index
+    self.uglySide.call(
+        'ritual_set_28QQuickTumblerAttachedPrivate5index', value,
+    )
+
+  @displacement.SET
+  def _setDisplacement(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickTumblerAttachedPrivate::displacement'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('displacement', value, int, float)
+    #  writes the data member qreal
+    #      QQuickTumblerAttachedPrivate::displacement
+    self.uglySide.call(
+        'ritual_set_28QQuickTumblerAttachedPrivate12displacement', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +211,21 @@ class QQuickTumblerAttachedPrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTumblerAttachedPrivate::QQuickTumblerAttachedPrivate()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktumblerattachedprivate.html
+    """
+    #  QQuickTumblerAttachedPrivate::QQuickTumblerAttachedPrivate()
+    self._noteCreation(QQuickTumblerAttachedPrivate, lambda: Rituals.call(
+        'ritual_ZN28QQuickTumblerAttachedPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

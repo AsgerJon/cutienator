@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -55,18 +57,17 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   -----------
 
   Every function of Qt's qdesigner_internal::QDesignerPromotion that has a
-  ritual and that Python can call so far, 7 names in all: 'addPromotedClass',
-  'removePromotedClass', 'changePromotedClassName',
+  ritual and that Python can call so far, 8 names in all: 'promotedClasses',
+  'addPromotedClass', 'removePromotedClass', 'changePromotedClassName',
   'setPromotedClassIncludeFile', 'promotionBaseClasses', 'canBePromoted',
   'refreshObjectInspector'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's qdesigner_internal::QDesignerPromotion
+  that Python can read are attributes, 1 in all: 'm_core'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'PromotedClasses
-    qdesigner_internal::QDesignerPromotion::promotedClasses() const': gives a
-    type Python has no way to take yet.
   - Qt's 'QSet<QString>
     qdesigner_internal::QDesignerPromotion::referencedPromotedClassNames()
     const': gives a type Python has no way to take yet.
@@ -101,12 +102,57 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's qdesigner_internal::QDesignerPromotion, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_core = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.GET
+  def _getM_core(self) -> Optional[QDesignerFormEditorInterface]:
+    """
+    Reads Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::QDesignerPromotion::m_core'.
+    """
+    #  reads the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::QDesignerPromotion::m_core
+    address = self.uglySide.call(
+        'ritual_get_18qdesigner_internal18QDesignerPromotion6m_core',
+    )
+    from . import QDesignerFormEditorInterface
+    return QDesignerFormEditorInterface._cuteAt(address)
+
+  def promotedClasses(
+      self,
+  ) -> QList[QDesignerPromotionInterface.PromotedClass]:
+    """
+    Calls Qt's 'PromotedClasses
+    qdesigner_internal::QDesignerPromotion::promotedClasses() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesigner_internal-qdesignerpromotion.html
+
+    Returns
+    -------
+
+    QList[QDesignerPromotionInterface.PromotedClass]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  PromotedClasses
+    #      qdesigner_internal::QDesignerPromotion::promotedClasses() const
+    address = self.uglySide.call(
+        'ritual_ZNK18qdesigner_internal18QDesignerPromotion15promotedClasse'
+        'sEv',
+    )
+    return QList[QDesignerPromotionInterface.PromotedClass]._cuteOwning(address)
 
   def promotionBaseClasses(
       self,
@@ -166,6 +212,24 @@ class QDesignerPromotion(QDesignerPromotionInterface):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_core.SET
+  def _setM_core(self, value: QDesignerFormEditorInterface) -> None:
+    """
+    Writes Qt's data member 'QDesignerFormEditorInterface *
+    qdesigner_internal::QDesignerPromotion::m_core'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QDesignerFormEditorInterface
+    if not isinstance(value, (QDesignerFormEditorInterface, NoneType)):
+      raise TypeException(
+          'm_core', value, QDesignerFormEditorInterface, NoneType)
+    #  writes the data member QDesignerFormEditorInterface *
+    #      qdesigner_internal::QDesignerPromotion::m_core
+    self.uglySide.call(
+        'ritual_set_18qdesigner_internal18QDesignerPromotion6m_core',
+        self._addressOf(value),
+    )
 
   @overload(str, str, QString)
   @overload(str, str, NoneType)

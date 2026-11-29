@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -52,7 +54,9 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
   Python can call so far, 9 names in all: 'isValid', 'gridLeft', 'gridRight',
   'gridTop', 'gridBottom', 'horizontalTileRule', 'verticalTileRule',
   'pixmapUrl', 'stringToRule'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQuickGridScaledImage that Python can
+  read are attributes, 7 in all: '_l', '_r', '_t', '_b', '_h', '_v', '_pix';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -136,12 +140,88 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickGridScaledImage, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _l = Field()
+  _r = Field()
+  _t = Field()
+  _b = Field()
+  _h = Field()
+  _v = Field()
+  _pix = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_l.GET
+  def _getL(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGridScaledImage::_l'.
+    """
+    #  reads the data member int QQuickGridScaledImage::_l
+    return self.uglySide.call('ritual_get_21QQuickGridScaledImage2_l')
+
+  @_r.GET
+  def _getR(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGridScaledImage::_r'.
+    """
+    #  reads the data member int QQuickGridScaledImage::_r
+    return self.uglySide.call('ritual_get_21QQuickGridScaledImage2_r')
+
+  @_t.GET
+  def _getT(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGridScaledImage::_t'.
+    """
+    #  reads the data member int QQuickGridScaledImage::_t
+    return self.uglySide.call('ritual_get_21QQuickGridScaledImage2_t')
+
+  @_b.GET
+  def _getB(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickGridScaledImage::_b'.
+    """
+    #  reads the data member int QQuickGridScaledImage::_b
+    return self.uglySide.call('ritual_get_21QQuickGridScaledImage2_b')
+
+  @_h.GET
+  def _getH(self) -> QQuickBorderImage.TileMode:
+    """
+    Reads Qt's data member 'QQuickBorderImage::TileMode
+    QQuickGridScaledImage::_h'.
+    """
+    #  reads the data member QQuickBorderImage::TileMode
+    #      QQuickGridScaledImage::_h
+    return QQuickBorderImage.TileMode(self.uglySide.call(
+        'ritual_get_21QQuickGridScaledImage2_h',
+    ))
+
+  @_v.GET
+  def _getV(self) -> QQuickBorderImage.TileMode:
+    """
+    Reads Qt's data member 'QQuickBorderImage::TileMode
+    QQuickGridScaledImage::_v'.
+    """
+    #  reads the data member QQuickBorderImage::TileMode
+    #      QQuickGridScaledImage::_v
+    return QQuickBorderImage.TileMode(self.uglySide.call(
+        'ritual_get_21QQuickGridScaledImage2_v',
+    ))
+
+  @_pix.GET
+  def _getPix(self) -> str:
+    """
+    Reads Qt's data member 'QString QQuickGridScaledImage::_pix'.
+    """
+    #  reads the data member QString QQuickGridScaledImage::_pix
+    return self.uglySide.call('ritual_get_21QQuickGridScaledImage4_pix')
 
   def isValid(self) -> bool:
     """
@@ -261,6 +341,87 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_l.SET
+  def _setL(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGridScaledImage::_l'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_l', value, int)
+    #  writes the data member int QQuickGridScaledImage::_l
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage2_l', value)
+
+  @_r.SET
+  def _setR(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGridScaledImage::_r'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_r', value, int)
+    #  writes the data member int QQuickGridScaledImage::_r
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage2_r', value)
+
+  @_t.SET
+  def _setT(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGridScaledImage::_t'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_t', value, int)
+    #  writes the data member int QQuickGridScaledImage::_t
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage2_t', value)
+
+  @_b.SET
+  def _setB(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickGridScaledImage::_b'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_b', value, int)
+    #  writes the data member int QQuickGridScaledImage::_b
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage2_b', value)
+
+  @_h.SET
+  def _setH(self, value: QQuickBorderImage.TileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickBorderImage::TileMode
+    QQuickGridScaledImage::_h'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBorderImage.TileMode):
+      raise TypeException('_h', value, QQuickBorderImage.TileMode)
+    #  writes the data member QQuickBorderImage::TileMode
+    #      QQuickGridScaledImage::_h
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage2_h', value.value)
+
+  @_v.SET
+  def _setV(self, value: QQuickBorderImage.TileMode) -> None:
+    """
+    Writes Qt's data member 'QQuickBorderImage::TileMode
+    QQuickGridScaledImage::_v'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QQuickBorderImage.TileMode):
+      raise TypeException('_v', value, QQuickBorderImage.TileMode)
+    #  writes the data member QQuickBorderImage::TileMode
+    #      QQuickGridScaledImage::_v
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage2_v', value.value)
+
+  @_pix.SET
+  def _setPix(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQuickGridScaledImage::_pix'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('_pix', value, str)
+    #  writes the data member QString QQuickGridScaledImage::_pix
+    self.uglySide.call('ritual_set_21QQuickGridScaledImage4_pix', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -268,6 +429,18 @@ class QQuickGridScaledImage(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QQuickGridScaledImage:
+    """
+    Gives a new QQuickGridScaledImage made by Qt's copy constructor: a C++
+    QQuickGridScaledImage of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickGridScaledImage(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickGridScaledImage:
+    """As '__copy__': C++ copies a QQuickGridScaledImage whole."""
+    return QQuickGridScaledImage(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

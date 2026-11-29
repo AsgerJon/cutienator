@@ -13,6 +13,12 @@
     ],
     "ritual_ZNK19QtMultimediaPrivate6ranges4impl14upper_bound_fnclIR5QListIdEEdSt4lessIvEEEDaOT_RKT0_T1_": [
       "address", "address", "address", "double"
+    ],
+    "ritual_ZN19QtMultimediaPrivate6ranges4impl14upper_bound_fnC1Ev": [
+      "address"
+    ],
+    "ritual_ZN19QtMultimediaPrivate6ranges4impl14upper_bound_fnC1ERKS2_": [
+      "address", "address"
     ]
   }
 }

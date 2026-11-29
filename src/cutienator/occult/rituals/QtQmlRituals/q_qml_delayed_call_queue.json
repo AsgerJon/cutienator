@@ -32,6 +32,22 @@
     ],
     "ritual_take_QQmlDelayedCallQueue": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue8m_engine": ["address", "address"],
+    "ritual_set_20QQmlDelayedCallQueue8m_engine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue14m_tickedMethod": [
+      "address", "address"
+    ],
+    "ritual_set_20QQmlDelayedCallQueue14m_tickedMethod": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_20QQmlDelayedCallQueue21m_callbackOutstanding": [
+      "bool", "address"
+    ],
+    "ritual_set_20QQmlDelayedCallQueue21m_callbackOutstanding": [
+      "nothing", "address", "bool"
     ]
   }
 }

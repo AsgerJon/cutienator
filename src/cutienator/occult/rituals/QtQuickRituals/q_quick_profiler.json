@@ -123,6 +123,14 @@
     ],
     "ritual_ZN14QQuickProfiler18pixmapCountChangedILN23QQmlProfilerDefinitions15PixmapEventTypeE2EEEvRK4QUrli": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_14QQuickProfiler7m_timer": ["address", "address"],
+    "ritual_set_14QQuickProfiler7m_timer": ["nothing", "address", "address"],
+    "ritual_get_14QQuickProfiler6m_data": ["address", "address"],
+    "ritual_set_14QQuickProfiler6m_data": ["nothing", "address", "address"],
+    "ritual_get_14QQuickProfiler16m_sceneGraphData": ["address", "address"],
+    "ritual_set_14QQuickProfiler16m_sceneGraphData": [
+      "nothing", "address", "address"
     ]
   }
 }

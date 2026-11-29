@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
@@ -26,8 +30,8 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlFinalizerHook that has a ritual and that Python
-  can call so far, 1 name in all: 'componentFinalized'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  can call so far, 1 name in all: 'componentFinalized'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,6 +109,20 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QQmlFinalizerHook::QQmlFinalizerHook()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlfinalizerhook.html#QQmlFinalizerHook
+    """
+    #  QQmlFinalizerHook::QQmlFinalizerHook()
+    self._noteCreation(QQmlFinalizerHook, lambda: Rituals.call(
+        'ritual_ZN17QQmlFinalizerHookC1Ev',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -137,3 +155,16 @@ class QQmlFinalizerHook(CuteMixin, metaclass=MetaCute):
         'QQmlFinalizerHook',
         'ritual_ZN17QQmlFinalizerHook18componentFinalizedEv',
     )
+
+
+#  Qt's 'QList<QQmlFinalizerHook *>': the list of QQmlFinalizerHook, which
+#  'QList[QQmlFinalizerHook]' gives. It is made here, so that there is one as
+#  soon as there can be a QQmlFinalizerHook.
+QList.createKind(
+    QQmlFinalizerHook, 'address',
+    make='ritual_list_make_QQmlFinalizerHook_ptr',
+    add='ritual_list_add_QQmlFinalizerHook_ptr',
+    size='ritual_list_size_QQmlFinalizerHook_ptr',
+    at='ritual_list_at_QQmlFinalizerHook_ptr',
+    drop='ritual_list_drop_QQmlFinalizerHook_ptr',
+)

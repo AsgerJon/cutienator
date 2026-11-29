@@ -18,6 +18,7 @@
     "ritual_list_add_QNdefNfcIconRecord": ["nothing", "address", "address"],
     "ritual_list_size_QNdefNfcIconRecord": ["long long", "address"],
     "ritual_list_at_QNdefNfcIconRecord": ["address", "address", "long long"],
-    "ritual_list_drop_QNdefNfcIconRecord": ["nothing", "address"]
+    "ritual_list_drop_QNdefNfcIconRecord": ["nothing", "address"],
+    "ritual_ZN18QNdefNfcIconRecordC1ERKS_": ["address", "address"]
   }
 }

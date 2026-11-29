@@ -9,7 +9,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never
@@ -28,8 +32,8 @@ class FunctorCallBase(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QtPrivate::FunctorCallBase yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QtPrivate::FunctorCallBase yet. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -41,7 +45,7 @@ class FunctorCallBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 2 functions Qt declares: 1 a template.
+  1 of the 4 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -101,9 +105,59 @@ class FunctorCallBase(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> FunctorCallBase:
+    """
+    Gives a new QtPrivate::FunctorCallBase made by Qt's copy constructor: a
+    C++ QtPrivate::FunctorCallBase of its own, which Python owns, holding
+    what this one holds.
+    """
+    return FunctorCallBase(self)
+
+  def __deepcopy__(self, memo: dict) -> FunctorCallBase:
+    """As '__copy__': C++ copies a QtPrivate::FunctorCallBase whole."""
+    return FunctorCallBase(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::FunctorCallBase::FunctorCallBase()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-functorcallbase.html#FunctorCallBase
+    """
+    #  QtPrivate::FunctorCallBase::FunctorCallBase()
+    self._noteCreation(FunctorCallBase, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate15FunctorCallBaseC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: FunctorCallBase) -> None:
+    """
+    Notes what was given, for Qt's
+    'QtPrivate::FunctorCallBase::FunctorCallBase(const
+    QtPrivate::FunctorCallBase &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtprivate-functorcallbase.html#FunctorCallBase
+
+    Parameters
+    ----------
+
+    other : FunctorCallBase
+      Passed on as a value: Qt reads the C++ QtPrivate::FunctorCallBase,
+      which stays Python's own.
+    """
+    #  QtPrivate::FunctorCallBase::FunctorCallBase(const
+    #      QtPrivate::FunctorCallBase &other)
+    self._noteCreation(FunctorCallBase, lambda: Rituals.call(
+        'ritual_ZN9QtPrivate15FunctorCallBaseC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

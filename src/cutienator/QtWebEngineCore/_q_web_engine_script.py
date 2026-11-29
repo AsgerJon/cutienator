@@ -341,6 +341,18 @@ class QWebEngineScript(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineScript:
+    """
+    Gives a new QWebEngineScript made by Qt's copy constructor: a C++
+    QWebEngineScript of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWebEngineScript(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineScript:
+    """As '__copy__': C++ copies a QWebEngineScript whole."""
+    return QWebEngineScript(self)
+
   @overload(THIS)
   def __eq__(self, other: QWebEngineScript) -> bool:
     """

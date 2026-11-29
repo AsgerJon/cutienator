@@ -18,6 +18,7 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteFlags, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -41,23 +42,18 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
   -----------
 
   Every function of Qt's Qt3DCore::QScene that has a ritual and that Python
-  can call so far, 15 names in all: 'engine', 'addObservable',
-  'removeObservable', 'lookupNode', 'rootNode', 'setArbiter', 'arbiter',
-  'addEntityForComponent', 'removeEntityForComponent',
-  'hasEntityForComponent', 'postConstructorInit', 'markDirty', 'dirtyBits',
-  'clearDirtyBits', 'setRootNode'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 17 names in all: 'engine', 'addObservable',
+  'removeObservable', 'lookupNode', 'lookupNodes', 'rootNode', 'setArbiter',
+  'arbiter', 'entitiesForComponent', 'addEntityForComponent',
+  'removeEntityForComponent', 'hasEntityForComponent', 'postConstructorInit',
+  'markDirty', 'dirtyBits', 'clearDirtyBits', 'setRootNode'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QScene::~QScene()': the destructor: Python never removes
     a C++ Qt3DCore::QScene.
-  - Qt's 'QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId>
-    &ids) const': names 'QList<Qt3DCore::QNodeId>', which has no cute class
-    yet.
-  - Qt's 'QList<QNodeId> Qt3DCore::QScene::entitiesForComponent(QNodeId id)
-    const': gives a type Python has no way to take yet.
 
   What has no ritual
   ------------------
@@ -77,8 +73,8 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
     is as in C++.
   - Python never removes the C++ Qt3DCore::QScene.
   - Each name of Qt's Qt3DCore::QScene that has no cute function yet,
-    'd_func', 'entitiesForComponent', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'd_func', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   #  The enums Qt writes inside Qt3DCore::QScene, each a class in here as in
@@ -179,6 +175,39 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
     address = self.uglySide.call(ritual, self._valueOf(id))
     return Qt3DCore.QNode._cuteAt(address)
 
+  @overload(QList[WAIT['Qt3DCore.QNodeId']])
+  def lookupNodes(
+      self,
+      ids: QList[Qt3DCore.QNodeId],
+  ) -> QList[Qt3DCore.QNode]:
+    """
+    Calls Qt's 'QList<QNode *> Qt3DCore::QScene::lookupNodes(const
+    QList<QNodeId> &ids) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qt3dcore-qscene.html#lookupNodes
+
+    Parameters
+    ----------
+
+    ids : QList[Qt3DCore.QNodeId]
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNode]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QNode *> Qt3DCore::QScene::lookupNodes(const QList<QNodeId>
+    #      &ids) const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE',
+        self._valueOf(ids),
+    )
+    return QList[Qt3DCore.QNode]._cuteOwning(address)
+
   def rootNode(self) -> Optional[Qt3DCore.QNode]:
     """
     Calls Qt's 'QNode *Qt3DCore::QScene::rootNode() const'.
@@ -212,6 +241,39 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
     #  QChangeArbiter *Qt3DCore::QScene::arbiter() const
     address = self.uglySide.call('ritual_ZNK8Qt3DCore6QScene7arbiterEv')
     return Qt3DCore.QChangeArbiter._cuteAt(address)
+
+  @overload(WAIT['Qt3DCore.QNodeId'])
+  def entitiesForComponent(
+      self,
+      id: Qt3DCore.QNodeId,
+  ) -> QList[Qt3DCore.QNodeId]:
+    """
+    Calls Qt's 'QList<QNodeId> Qt3DCore::QScene::entitiesForComponent(QNodeId
+    id) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qscene.html#entitiesForComponent
+
+    Parameters
+    ----------
+
+    id : Qt3DCore.QNodeId
+      Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
+      Python's own.
+
+    Returns
+    -------
+
+    QList[Qt3DCore.QNodeId]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QNodeId> Qt3DCore::QScene::entitiesForComponent(QNodeId id)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK8Qt3DCore6QScene20entitiesForComponentENS_7QNodeIdE',
+        self._valueOf(id),
+    )
+    return QList[Qt3DCore.QNodeId]._cuteOwning(address)
 
   def postConstructorInit(
       self,
@@ -542,15 +604,3 @@ class QScene(Qt3DCore.QAbstractFrontEndNodeManager):
         "compiler refuses its ritual as it would be written here: unknown "
         "type name 'QScenePrivate'; did you mean 'Qt3DCore::QScenePrivate'?."
     )
-
-  @staticmethod
-  def entitiesForComponent(*__, **_) -> Never:
-    """
-    Qt's 'QList<QNodeId> Qt3DCore::QScene::entitiesForComponent(QNodeId id)
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DCore.QScene.entitiesForComponent' has no cute function yet. "
-        "Qt's 'QList<QNodeId> "
-        "Qt3DCore::QScene::entitiesForComponent(QNodeId id) const': gives a "
-        "type Python has no way to take yet.")

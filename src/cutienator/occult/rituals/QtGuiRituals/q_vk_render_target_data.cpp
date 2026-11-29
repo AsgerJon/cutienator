@@ -21,3 +21,189 @@ void ritual_ZN19QVkRenderTargetDataD1Ev(QVkRenderTargetData *self) {
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(vulkan)
+#include <QtCore/qsize.h>
+
+//  QVkRenderTargetData::QVkRenderTargetData()
+extern "C" Q_DECL_EXPORT
+QVkRenderTargetData *ritual_ZN19QVkRenderTargetDataC1Ev() {
+  return new QVkRenderTargetData();
+}
+
+//  QVkRenderTargetData::QVkRenderTargetData(const QVkRenderTargetData
+//      &other)
+extern "C" Q_DECL_EXPORT
+QVkRenderTargetData *ritual_ZN19QVkRenderTargetDataC1ERKS_(
+    const QVkRenderTargetData *other) {
+  return new QVkRenderTargetData(*other);
+}
+
+//  reads the data member VkFramebuffer QVkRenderTargetData::fb
+extern "C" Q_DECL_EXPORT
+VkFramebuffer ritual_get_19QVkRenderTargetData2fb(
+    QVkRenderTargetData *self) {
+  return self->fb;
+}
+
+//  writes the data member VkFramebuffer QVkRenderTargetData::fb
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData2fb(
+    QVkRenderTargetData *self,
+    VkFramebuffer value) {
+  self->fb = value;
+}
+
+//  reads the data member QVkRenderPassDescriptor * QVkRenderTargetData::rp
+extern "C" Q_DECL_EXPORT
+QVkRenderPassDescriptor *ritual_get_19QVkRenderTargetData2rp(
+    QVkRenderTargetData *self) {
+  return self->rp;
+}
+
+//  writes the data member QVkRenderPassDescriptor * QVkRenderTargetData::rp
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData2rp(
+    QVkRenderTargetData *self,
+    QVkRenderPassDescriptor *value) {
+  self->rp = value;
+}
+
+//  reads the data member QSize QVkRenderTargetData::pixelSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_19QVkRenderTargetData9pixelSize(
+    QVkRenderTargetData *self) {
+  return &self->pixelSize;
+}
+
+//  writes the data member QSize QVkRenderTargetData::pixelSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData9pixelSize(
+    QVkRenderTargetData *self,
+    const QSize *value) {
+  self->pixelSize = *value;
+}
+
+//  reads the data member float QVkRenderTargetData::dpr
+extern "C" Q_DECL_EXPORT
+float ritual_get_19QVkRenderTargetData3dpr(QVkRenderTargetData *self) {
+  return self->dpr;
+}
+
+//  writes the data member float QVkRenderTargetData::dpr
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData3dpr(
+    QVkRenderTargetData *self,
+    float value) {
+  self->dpr = value;
+}
+
+//  reads the data member int QVkRenderTargetData::sampleCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData11sampleCount(
+    QVkRenderTargetData *self) {
+  return self->sampleCount;
+}
+
+//  writes the data member int QVkRenderTargetData::sampleCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData11sampleCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->sampleCount = value;
+}
+
+//  reads the data member int QVkRenderTargetData::colorAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData13colorAttCount(
+    QVkRenderTargetData *self) {
+  return self->colorAttCount;
+}
+
+//  writes the data member int QVkRenderTargetData::colorAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData13colorAttCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->colorAttCount = value;
+}
+
+//  reads the data member int QVkRenderTargetData::dsAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData10dsAttCount(QVkRenderTargetData *self) {
+  return self->dsAttCount;
+}
+
+//  writes the data member int QVkRenderTargetData::dsAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData10dsAttCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->dsAttCount = value;
+}
+
+//  reads the data member int QVkRenderTargetData::resolveAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData15resolveAttCount(
+    QVkRenderTargetData *self) {
+  return self->resolveAttCount;
+}
+
+//  writes the data member int QVkRenderTargetData::resolveAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData15resolveAttCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->resolveAttCount = value;
+}
+
+//  reads the data member int QVkRenderTargetData::dsResolveAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData17dsResolveAttCount(
+    QVkRenderTargetData *self) {
+  return self->dsResolveAttCount;
+}
+
+//  writes the data member int QVkRenderTargetData::dsResolveAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData17dsResolveAttCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->dsResolveAttCount = value;
+}
+
+//  reads the data member int QVkRenderTargetData::shadingRateAttCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData19shadingRateAttCount(
+    QVkRenderTargetData *self) {
+  return self->shadingRateAttCount;
+}
+
+//  writes the data member int QVkRenderTargetData::shadingRateAttCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData19shadingRateAttCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->shadingRateAttCount = value;
+}
+
+//  reads the data member int QVkRenderTargetData::multiViewCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QVkRenderTargetData14multiViewCount(
+    QVkRenderTargetData *self) {
+  return self->multiViewCount;
+}
+
+//  writes the data member int QVkRenderTargetData::multiViewCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QVkRenderTargetData14multiViewCount(
+    QVkRenderTargetData *self,
+    int value) {
+  self->multiViewCount = value;
+}
+
+#endif  // QT_CONFIG(vulkan)

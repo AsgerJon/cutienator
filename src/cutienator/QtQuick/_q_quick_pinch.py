@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -58,7 +60,10 @@ class QQuickPinch(QObject):
   'maximumScaleChanged', 'minimumRotationChanged', 'maximumRotationChanged',
   'dragAxisChanged', 'minimumXChanged', 'maximumXChanged', 'minimumYChanged',
   'maximumYChanged', 'activeChanged'. It can be made from Python, in 1 way;
-  see '__init__'.
+  see '__init__'. The data members of Qt's QQuickPinch that Python can read
+  are attributes, 11 in all: 'm_target', 'm_minScale', 'm_maxScale',
+  'm_minRotation', 'm_maxRotation', 'm_axis', 'm_xmin', 'm_xmax', 'm_ymin',
+  'm_ymax', 'm_active'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -163,12 +168,120 @@ class QQuickPinch(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPinch, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_target = Field()
+  m_minScale = Field()
+  m_maxScale = Field()
+  m_minRotation = Field()
+  m_maxRotation = Field()
+  m_axis = Field()
+  m_xmin = Field()
+  m_xmax = Field()
+  m_ymin = Field()
+  m_ymax = Field()
+  m_active = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.GET
+  def _getM_target(self) -> Optional[QQuickItem]:
+    """
+    Reads Qt's data member 'QQuickItem * QQuickPinch::m_target'.
+    """
+    #  reads the data member QQuickItem * QQuickPinch::m_target
+    address = self.uglySide.call('ritual_get_11QQuickPinch8m_target')
+    from . import QQuickItem
+    return QQuickItem._cuteAt(address)
+
+  @m_minScale.GET
+  def _getM_minScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_minScale'.
+    """
+    #  reads the data member qreal QQuickPinch::m_minScale
+    return self.uglySide.call('ritual_get_11QQuickPinch10m_minScale')
+
+  @m_maxScale.GET
+  def _getM_maxScale(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_maxScale'.
+    """
+    #  reads the data member qreal QQuickPinch::m_maxScale
+    return self.uglySide.call('ritual_get_11QQuickPinch10m_maxScale')
+
+  @m_minRotation.GET
+  def _getM_minRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_minRotation'.
+    """
+    #  reads the data member qreal QQuickPinch::m_minRotation
+    return self.uglySide.call('ritual_get_11QQuickPinch13m_minRotation')
+
+  @m_maxRotation.GET
+  def _getM_maxRotation(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_maxRotation'.
+    """
+    #  reads the data member qreal QQuickPinch::m_maxRotation
+    return self.uglySide.call('ritual_get_11QQuickPinch13m_maxRotation')
+
+  @m_axis.GET
+  def _getM_axis(self) -> Axis:
+    """
+    Reads Qt's data member 'QQuickPinch::Axis QQuickPinch::m_axis'.
+    """
+    #  reads the data member Axis QQuickPinch::m_axis
+    return QQuickPinch.Axis(self.uglySide.call(
+        'ritual_get_11QQuickPinch6m_axis',
+    ))
+
+  @m_xmin.GET
+  def _getM_xmin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_xmin'.
+    """
+    #  reads the data member qreal QQuickPinch::m_xmin
+    return self.uglySide.call('ritual_get_11QQuickPinch6m_xmin')
+
+  @m_xmax.GET
+  def _getM_xmax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_xmax'.
+    """
+    #  reads the data member qreal QQuickPinch::m_xmax
+    return self.uglySide.call('ritual_get_11QQuickPinch6m_xmax')
+
+  @m_ymin.GET
+  def _getM_ymin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_ymin'.
+    """
+    #  reads the data member qreal QQuickPinch::m_ymin
+    return self.uglySide.call('ritual_get_11QQuickPinch6m_ymin')
+
+  @m_ymax.GET
+  def _getM_ymax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQuickPinch::m_ymax'.
+    """
+    #  reads the data member qreal QQuickPinch::m_ymax
+    return self.uglySide.call('ritual_get_11QQuickPinch6m_ymax')
+
+  @m_active.GET
+  def _getM_active(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickPinch::m_active'.
+    """
+    #  reads the data member bool QQuickPinch::m_active
+    return self.uglySide.call('ritual_get_11QQuickPinch8m_active')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -308,6 +421,130 @@ class QQuickPinch(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_target.SET
+  def _setM_target(self, value: QQuickItem) -> None:
+    """
+    Writes Qt's data member 'QQuickItem * QQuickPinch::m_target'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickItem
+    if not isinstance(value, (QQuickItem, NoneType)):
+      raise TypeException('m_target', value, QQuickItem, NoneType)
+    #  writes the data member QQuickItem * QQuickPinch::m_target
+    self.uglySide.call(
+        'ritual_set_11QQuickPinch8m_target', self._addressOf(value),
+    )
+
+  @m_minScale.SET
+  def _setM_minScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_minScale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minScale', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_minScale
+    self.uglySide.call('ritual_set_11QQuickPinch10m_minScale', value)
+
+  @m_maxScale.SET
+  def _setM_maxScale(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_maxScale'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxScale', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_maxScale
+    self.uglySide.call('ritual_set_11QQuickPinch10m_maxScale', value)
+
+  @m_minRotation.SET
+  def _setM_minRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_minRotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_minRotation', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_minRotation
+    self.uglySide.call('ritual_set_11QQuickPinch13m_minRotation', value)
+
+  @m_maxRotation.SET
+  def _setM_maxRotation(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_maxRotation'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_maxRotation', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_maxRotation
+    self.uglySide.call('ritual_set_11QQuickPinch13m_maxRotation', value)
+
+  @m_axis.SET
+  def _setM_axis(self, value: Axis) -> None:
+    """
+    Writes Qt's data member 'QQuickPinch::Axis QQuickPinch::m_axis'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQuickPinch.Axis):
+      raise TypeException('m_axis', value, QQuickPinch.Axis)
+    #  writes the data member Axis QQuickPinch::m_axis
+    self.uglySide.call('ritual_set_11QQuickPinch6m_axis', value.value)
+
+  @m_xmin.SET
+  def _setM_xmin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_xmin'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xmin', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_xmin
+    self.uglySide.call('ritual_set_11QQuickPinch6m_xmin', value)
+
+  @m_xmax.SET
+  def _setM_xmax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_xmax'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_xmax', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_xmax
+    self.uglySide.call('ritual_set_11QQuickPinch6m_xmax', value)
+
+  @m_ymin.SET
+  def _setM_ymin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_ymin'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_ymin', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_ymin
+    self.uglySide.call('ritual_set_11QQuickPinch6m_ymin', value)
+
+  @m_ymax.SET
+  def _setM_ymax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQuickPinch::m_ymax'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_ymax', value, int, float)
+    #  writes the data member qreal QQuickPinch::m_ymax
+    self.uglySide.call('ritual_set_11QQuickPinch6m_ymax', value)
+
+  @m_active.SET
+  def _setM_active(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickPinch::m_active'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_active', value, bool)
+    #  writes the data member bool QQuickPinch::m_active
+    self.uglySide.call('ritual_set_11QQuickPinch8m_active', value)
 
   @overload(QQuickItem)
   @overload(NoneType)

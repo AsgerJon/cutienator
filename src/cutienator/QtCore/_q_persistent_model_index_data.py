@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -50,7 +52,9 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPersistentModelIndexData that has a ritual and that
   Python can call so far, 2 names in all: 'create', 'destroy'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  from Python, in 3 ways; see '__init__'. The data members of Qt's
+  QPersistentModelIndexData that Python can read are attributes, 2 in all:
+  'index', 'ref'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -158,6 +162,13 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPersistentModelIndexData, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  index = Field()
+  ref = Field()
 
   #  Virtual Variables
 
@@ -165,9 +176,67 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.GET
+  def _getIndex(self) -> QModelIndex:
+    """
+    Reads Qt's data member 'QModelIndex QPersistentModelIndexData::index' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPersistentModelIndexData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QModelIndex QPersistentModelIndexData::index
+    address = self.uglySide.call(
+        'ritual_get_25QPersistentModelIndexData5index',
+    )
+    from . import QModelIndex
+    return QModelIndex._cuteInside(address, self)
+
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QPersistentModelIndexData::ref' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPersistentModelIndexData. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QAtomicInt QPersistentModelIndexData::ref
+    address = self.uglySide.call(
+        'ritual_get_25QPersistentModelIndexData3ref',
+    )
+    from . import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.SET
+  def _setIndex(self, value: QModelIndex) -> None:
+    """
+    Writes Qt's data member 'QModelIndex QPersistentModelIndexData::index'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QModelIndex
+    if not isinstance(value, QModelIndex):
+      raise TypeException('index', value, QModelIndex)
+    #  writes the data member QModelIndex QPersistentModelIndexData::index
+    self.uglySide.call(
+        'ritual_set_25QPersistentModelIndexData5index', self._valueOf(value),
+    )
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QPersistentModelIndexData::ref'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QPersistentModelIndexData::ref
+    self.uglySide.call(
+        'ritual_set_25QPersistentModelIndexData3ref', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +245,18 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPersistentModelIndexData:
+    """
+    Gives a new QPersistentModelIndexData made by Qt's copy constructor: a
+    C++ QPersistentModelIndexData of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QPersistentModelIndexData(self)
+
+  def __deepcopy__(self, memo: dict) -> QPersistentModelIndexData:
+    """As '__copy__': C++ copies a QPersistentModelIndexData whole."""
+    return QPersistentModelIndexData(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -218,6 +299,29 @@ class QPersistentModelIndexData(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QPersistentModelIndexData, lambda: Rituals.call(
         'ritual_ZN25QPersistentModelIndexDataC1ERK11QModelIndex',
         self._valueOf(idx),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPersistentModelIndexData) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPersistentModelIndexData::QPersistentModelIndexData(const
+    QPersistentModelIndexData &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpersistentmodelindexdata.html
+
+    Parameters
+    ----------
+
+    other : QPersistentModelIndexData
+      Passed on as a value: Qt reads the C++ QPersistentModelIndexData, which
+      stays Python's own.
+    """
+    #  QPersistentModelIndexData::QPersistentModelIndexData(const
+    #      QPersistentModelIndexData &other)
+    self._noteCreation(QPersistentModelIndexData, lambda: Rituals.call(
+        'ritual_ZN25QPersistentModelIndexDataC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

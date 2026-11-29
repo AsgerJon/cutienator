@@ -19,3 +19,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QClipBlendValueForeignD1Ev(QClipBlendValueForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QClipBlendValueForeign::QClipBlendValueForeign()
+extern "C" Q_DECL_EXPORT
+QClipBlendValueForeign *ritual_ZN22QClipBlendValueForeignC1Ev() {
+  return new QClipBlendValueForeign();
+}
+
+//  QClipBlendValueForeign::QClipBlendValueForeign(const
+//      QClipBlendValueForeign &other)
+extern "C" Q_DECL_EXPORT
+QClipBlendValueForeign *ritual_ZN22QClipBlendValueForeignC1ERKS_(
+    const QClipBlendValueForeign *other) {
+  return new QClipBlendValueForeign(*other);
+}

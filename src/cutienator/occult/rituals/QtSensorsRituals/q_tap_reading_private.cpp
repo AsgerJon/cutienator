@@ -18,3 +18,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN18QTapReadingPrivateD1Ev(QTapReadingPrivate *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QTapReadingPrivate::QTapReadingPrivate(const QTapReadingPrivate &other)
+extern "C" Q_DECL_EXPORT
+QTapReadingPrivate *ritual_ZN18QTapReadingPrivateC1ERKS_(
+    const QTapReadingPrivate *other) {
+  return new QTapReadingPrivate(*other);
+}
+
+//  reads the data member int QTapReadingPrivate::tapDirection
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QTapReadingPrivate12tapDirection(QTapReadingPrivate *self) {
+  return self->tapDirection;
+}
+
+//  writes the data member int QTapReadingPrivate::tapDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTapReadingPrivate12tapDirection(
+    QTapReadingPrivate *self,
+    int value) {
+  self->tapDirection = value;
+}
+
+//  reads the data member bool QTapReadingPrivate::doubleTap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QTapReadingPrivate9doubleTap(QTapReadingPrivate *self) {
+  return self->doubleTap;
+}
+
+//  writes the data member bool QTapReadingPrivate::doubleTap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QTapReadingPrivate9doubleTap(
+    QTapReadingPrivate *self,
+    bool value) {
+  self->doubleTap = value;
+}

@@ -30,6 +30,7 @@
     ],
     "ritual_ZN13QInputControlC1ENS_4TypeER14QObjectPrivateP7QObject": [
       "address", "int", "address", "address"
-    ]
+    ],
+    "ritual_get_13QInputControl6m_type": ["int", "address"]
   }
 }

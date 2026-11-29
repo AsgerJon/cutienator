@@ -42,6 +42,11 @@
     "ritual_take_QSocketNotifier": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QSocketNotifier5eventEP6QEvent": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_list_make_QSocketNotifier_ptr": ["address"],
+    "ritual_list_add_QSocketNotifier_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QSocketNotifier_ptr": ["long long", "address"],
+    "ritual_list_at_QSocketNotifier_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QSocketNotifier_ptr": ["nothing", "address"]
   }
 }

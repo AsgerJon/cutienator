@@ -14,7 +14,18 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..QtCore import QList
 from . import QSSGRenderPass
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never, Optional
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class ScreenMapPass(QSSGRenderPass):
@@ -35,7 +46,10 @@ class ScreenMapPass(QSSGRenderPass):
   Every function of Qt's ScreenMapPass that has a ritual and that Python can
   call so far, 2 names in all: 'passType', 'resetForFrame'. None can be made
   from Python: one comes out of a function of another class that gives one
-  back.
+  back. The data members of Qt's ScreenMapPass that Python can read are
+  attributes, 6 in all: 'rhiScreenTexture', 'shaderFeatures',
+  'sortedOpaqueObjects', 'ps', 'clearColor', 'wantsMips'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,10 +60,10 @@ class ScreenMapPass(QSSGRenderPass):
   What has no ritual
   ------------------
 
-  2 of the 5 functions Qt declares: 1 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 leans on
-  'vtable for SkyboxPass', which Qt's source does not mark for use from
-  outside Qt and has no code for that could be taken.
+  4 of the 7 functions Qt declares: 3 leans on 'vtable for SkyboxPass', which
+  Qt's source does not mark for use from outside Qt and has no code for that
+  could be taken; 1 Qt's library has no name for it, and its code in Qt's
+  source does not compile apart from its file.
 
   What to expect
   --------------
@@ -63,6 +77,9 @@ class ScreenMapPass(QSSGRenderPass):
     is as in C++.
   - A function giving a ScreenMapPass back gives a copy the ritual made for
     Python, in a new cute ScreenMapPass.
+  - Each name of Qt's ScreenMapPass that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,12 +104,101 @@ class ScreenMapPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's ScreenMapPass, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  rhiScreenTexture = Field()
+  shaderFeatures = Field()
+  sortedOpaqueObjects = Field()
+  ps = Field()
+  clearColor = Field()
+  wantsMips = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @rhiScreenTexture.GET
+  def _getRhiScreenTexture(self) -> Optional[QSSGRhiRenderableTexture]:
+    """
+    Reads Qt's data member 'QSSGRhiRenderableTexture *
+    ScreenMapPass::rhiScreenTexture'.
+    """
+    #  reads the data member QSSGRhiRenderableTexture *
+    #      ScreenMapPass::rhiScreenTexture
+    address = self.uglySide.call(
+        'ritual_get_13ScreenMapPass16rhiScreenTexture',
+    )
+    from . import QSSGRhiRenderableTexture
+    return QSSGRhiRenderableTexture._cuteAt(address)
+
+  @shaderFeatures.GET
+  def _getShaderFeatures(self) -> QSSGShaderFeatures:
+    """
+    Reads Qt's data member 'QSSGShaderFeatures ScreenMapPass::shaderFeatures'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this ScreenMapPass. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSSGShaderFeatures ScreenMapPass::shaderFeatures
+    address = self.uglySide.call(
+        'ritual_get_13ScreenMapPass14shaderFeatures',
+    )
+    from . import QSSGShaderFeatures
+    return QSSGShaderFeatures._cuteInside(address, self)
+
+  @sortedOpaqueObjects.GET
+  def _getSortedOpaqueObjects(self) -> QList[QSSGRenderableObjectHandle]:
+    """
+    Reads Qt's data member 'QSSGRenderableObjectList
+    ScreenMapPass::sortedOpaqueObjects' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    ScreenMapPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderableObjectList
+    #      ScreenMapPass::sortedOpaqueObjects
+    address = self.uglySide.call(
+        'ritual_get_13ScreenMapPass19sortedOpaqueObjects',
+    )
+    from . import QSSGRenderableObjectHandle
+    return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState ScreenMapPass::ps'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this ScreenMapPass. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState ScreenMapPass::ps
+    address = self.uglySide.call('ritual_get_13ScreenMapPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @clearColor.GET
+  def _getClearColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor ScreenMapPass::clearColor' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this ScreenMapPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor ScreenMapPass::clearColor
+    address = self.uglySide.call('ritual_get_13ScreenMapPass10clearColor')
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @wantsMips.GET
+  def _getWantsMips(self) -> bool:
+    """
+    Reads Qt's data member 'bool ScreenMapPass::wantsMips'.
+    """
+    #  reads the data member bool ScreenMapPass::wantsMips
+    return self.uglySide.call('ritual_get_13ScreenMapPass9wantsMips')
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -117,6 +223,100 @@ class ScreenMapPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @rhiScreenTexture.SET
+  def _setRhiScreenTexture(self, value: QSSGRhiRenderableTexture) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiRenderableTexture *
+    ScreenMapPass::rhiScreenTexture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRhiRenderableTexture
+    if not isinstance(value, (QSSGRhiRenderableTexture, NoneType)):
+      raise TypeException(
+          'rhiScreenTexture', value, QSSGRhiRenderableTexture, NoneType)
+    #  writes the data member QSSGRhiRenderableTexture *
+    #      ScreenMapPass::rhiScreenTexture
+    self.uglySide.call(
+        'ritual_set_13ScreenMapPass16rhiScreenTexture',
+        self._addressOf(value),
+    )
+
+  @shaderFeatures.SET
+  def _setShaderFeatures(self, value: QSSGShaderFeatures) -> None:
+    """
+    Writes Qt's data member 'QSSGShaderFeatures
+    ScreenMapPass::shaderFeatures'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGShaderFeatures
+    if not isinstance(value, QSSGShaderFeatures):
+      raise TypeException('shaderFeatures', value, QSSGShaderFeatures)
+    #  writes the data member QSSGShaderFeatures
+    #      ScreenMapPass::shaderFeatures
+    self.uglySide.call(
+        'ritual_set_13ScreenMapPass14shaderFeatures', self._valueOf(value),
+    )
+
+  @sortedOpaqueObjects.SET
+  def _setSortedOpaqueObjects(
+      self,
+      value: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableObjectList
+    ScreenMapPass::sortedOpaqueObjects'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableObjectHandle
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableObjectHandle](value)
+    if not isinstance(value, QList[QSSGRenderableObjectHandle]):
+      raise TypeException(
+          'sortedOpaqueObjects', value, QList[QSSGRenderableObjectHandle])
+    #  writes the data member QSSGRenderableObjectList
+    #      ScreenMapPass::sortedOpaqueObjects
+    self.uglySide.call(
+        'ritual_set_13ScreenMapPass19sortedOpaqueObjects',
+        self._valueOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState ScreenMapPass::ps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState ScreenMapPass::ps
+    self.uglySide.call('ritual_set_13ScreenMapPass2ps', self._valueOf(value))
+
+  @clearColor.SET
+  def _setClearColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor ScreenMapPass::clearColor'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('clearColor', value, QColor)
+    #  writes the data member QColor ScreenMapPass::clearColor
+    self.uglySide.call(
+        'ritual_set_13ScreenMapPass10clearColor', self._valueOf(value),
+    )
+
+  @wantsMips.SET
+  def _setWantsMips(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool ScreenMapPass::wantsMips'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wantsMips', value, bool)
+    #  writes the data member bool ScreenMapPass::wantsMips
+    self.uglySide.call('ritual_set_13ScreenMapPass9wantsMips', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -128,6 +328,25 @@ class ScreenMapPass(QSSGRenderPass):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    - Qt's 'ScreenMapPass::ScreenMapPass()': leans on 'vtable for
+      SkyboxPass', which Qt's source does not mark for use from outside Qt
+      and has no code for that could be taken.
+    - Qt's 'ScreenMapPass::ScreenMapPass(const ScreenMapPass &other)': leans
+      on 'vtable for SkyboxPass', which Qt's source does not mark for use
+      from outside Qt and has no code for that could be taken.
+    """
+    raise NotImplementedError(
+        "'ScreenMapPass.__init__' has no cute function yet. Qt's "
+        "'ScreenMapPass::ScreenMapPass()': leans on 'vtable for "
+        "SkyboxPass', which Qt's source does not mark for use from outside "
+        "Qt and has no code for that could be taken. Qt's "
+        "'ScreenMapPass::ScreenMapPass(const ScreenMapPass &other)': leans "
+        "on 'vtable for SkyboxPass', which Qt's source does not mark for "
+        "use from outside Qt and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

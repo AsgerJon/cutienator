@@ -36,3 +36,37 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QStyleOptionMenuItemV2D1Ev(QStyleOptionMenuItemV2 *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member bool QStyleOptionMenuItemV2::mouseDown
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QStyleOptionMenuItemV29mouseDown(
+    QStyleOptionMenuItemV2 *self) {
+  return self->mouseDown;
+}
+
+//  writes the data member bool QStyleOptionMenuItemV2::mouseDown
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionMenuItemV29mouseDown(
+    QStyleOptionMenuItemV2 *self,
+    bool value) {
+  self->mouseDown = value;
+}
+
+//  reads the data member int QStyleOptionMenuItemV2::unused
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QStyleOptionMenuItemV26unused(
+    QStyleOptionMenuItemV2 *self) {
+  return self->unused;
+}
+
+//  writes the data member int QStyleOptionMenuItemV2::unused
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QStyleOptionMenuItemV26unused(
+    QStyleOptionMenuItemV2 *self,
+    int value) {
+  self->unused = value;
+}

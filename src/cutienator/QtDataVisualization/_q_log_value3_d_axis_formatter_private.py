@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from . import QValue3DAxisFormatterPrivate
@@ -48,7 +50,10 @@ class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
   and that Python can call so far, 6 names in all: 'metaObject',
   'recalculate', 'populateCopy', 'positionAt', 'valueAt', 'qptr'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QLogValue3DAxisFormatterPrivate that
+  Python can read are attributes, 8 in all: 'm_base', 'm_logMin', 'm_logMax',
+  'm_logRangeNormalizer', 'm_autoSubGrid', 'm_showEdgeLabels',
+  'm_evenMinSegment', 'm_evenMaxSegment'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -109,12 +114,115 @@ class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLogValue3DAxisFormatterPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_base = Field()
+  m_logMin = Field()
+  m_logMax = Field()
+  m_logRangeNormalizer = Field()
+  m_autoSubGrid = Field()
+  m_showEdgeLabels = Field()
+  m_evenMinSegment = Field()
+  m_evenMaxSegment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_base.GET
+  def _getM_base(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLogValue3DAxisFormatterPrivate::m_base'.
+    """
+    #  reads the data member qreal QLogValue3DAxisFormatterPrivate::m_base
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate6m_base',
+    )
+
+  @m_logMin.GET
+  def _getM_logMin(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLogValue3DAxisFormatterPrivate::m_logMin'.
+    """
+    #  reads the data member qreal QLogValue3DAxisFormatterPrivate::m_logMin
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate8m_logMin',
+    )
+
+  @m_logMax.GET
+  def _getM_logMax(self) -> float:
+    """
+    Reads Qt's data member 'qreal QLogValue3DAxisFormatterPrivate::m_logMax'.
+    """
+    #  reads the data member qreal QLogValue3DAxisFormatterPrivate::m_logMax
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate8m_logMax',
+    )
+
+  @m_logRangeNormalizer.GET
+  def _getM_logRangeNormalizer(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QLogValue3DAxisFormatterPrivate::m_logRangeNormalizer'.
+    """
+    #  reads the data member qreal
+    #      QLogValue3DAxisFormatterPrivate::m_logRangeNormalizer
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate20m_logRangeNormalizer',
+    )
+
+  @m_autoSubGrid.GET
+  def _getM_autoSubGrid(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_autoSubGrid'.
+    """
+    #  reads the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_autoSubGrid
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate13m_autoSubGrid',
+    )
+
+  @m_showEdgeLabels.GET
+  def _getM_showEdgeLabels(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_showEdgeLabels'.
+    """
+    #  reads the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_showEdgeLabels
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate16m_showEdgeLabels',
+    )
+
+  @m_evenMinSegment.GET
+  def _getM_evenMinSegment(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_evenMinSegment'.
+    """
+    #  reads the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_evenMinSegment
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate16m_evenMinSegment',
+    )
+
+  @m_evenMaxSegment.GET
+  def _getM_evenMaxSegment(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_evenMaxSegment'.
+    """
+    #  reads the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_evenMaxSegment
+    return self.uglySide.call(
+        'ritual_get_31QLogValue3DAxisFormatterPrivate16m_evenMaxSegment',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -181,6 +289,126 @@ class QLogValue3DAxisFormatterPrivate(QValue3DAxisFormatterPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_base.SET
+  def _setM_base(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QLogValue3DAxisFormatterPrivate::m_base'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_base', value, int, float)
+    #  writes the data member qreal QLogValue3DAxisFormatterPrivate::m_base
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate6m_base', value,
+    )
+
+  @m_logMin.SET
+  def _setM_logMin(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QLogValue3DAxisFormatterPrivate::m_logMin'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logMin', value, int, float)
+    #  writes the data member qreal QLogValue3DAxisFormatterPrivate::m_logMin
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate8m_logMin', value,
+    )
+
+  @m_logMax.SET
+  def _setM_logMax(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QLogValue3DAxisFormatterPrivate::m_logMax'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logMax', value, int, float)
+    #  writes the data member qreal QLogValue3DAxisFormatterPrivate::m_logMax
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate8m_logMax', value,
+    )
+
+  @m_logRangeNormalizer.SET
+  def _setM_logRangeNormalizer(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QLogValue3DAxisFormatterPrivate::m_logRangeNormalizer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_logRangeNormalizer', value, int, float)
+    #  writes the data member qreal
+    #      QLogValue3DAxisFormatterPrivate::m_logRangeNormalizer
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate20m_logRangeNormalizer',
+        value,
+    )
+
+  @m_autoSubGrid.SET
+  def _setM_autoSubGrid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_autoSubGrid'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_autoSubGrid', value, bool)
+    #  writes the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_autoSubGrid
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate13m_autoSubGrid', value,
+    )
+
+  @m_showEdgeLabels.SET
+  def _setM_showEdgeLabels(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_showEdgeLabels'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_showEdgeLabels', value, bool)
+    #  writes the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_showEdgeLabels
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate16m_showEdgeLabels',
+        value,
+    )
+
+  @m_evenMinSegment.SET
+  def _setM_evenMinSegment(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_evenMinSegment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_evenMinSegment', value, bool)
+    #  writes the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_evenMinSegment
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate16m_evenMinSegment',
+        value,
+    )
+
+  @m_evenMaxSegment.SET
+  def _setM_evenMaxSegment(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QLogValue3DAxisFormatterPrivate::m_evenMaxSegment'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_evenMaxSegment', value, bool)
+    #  writes the data member bool
+    #      QLogValue3DAxisFormatterPrivate::m_evenMaxSegment
+    self.uglySide.call(
+        'ritual_set_31QLogValue3DAxisFormatterPrivate16m_evenMaxSegment',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

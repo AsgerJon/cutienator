@@ -44,6 +44,12 @@
     ],
     "ritual_own_ZN21QMouseEventTransition12onTransitionEP6QEvent": [
       "nothing", "address", "address"
+    ],
+    "ritual_drop_QMouseEventTransition__QBindable_Qt_MouseButton": [
+      "nothing", "address"
+    ],
+    "ritual_drop_QMouseEventTransition__QBindable_Qt_KeyboardModifiers": [
+      "nothing", "address"
     ]
   }
 }

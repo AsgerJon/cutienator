@@ -33,3 +33,107 @@ void ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordD1Ev(
     QSGDistanceFieldGlyphCache::TexCoord *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QSGDistanceFieldGlyphCache::TexCoord::TexCoord(const
+//      QSGDistanceFieldGlyphCache::TexCoord &other)
+extern "C" Q_DECL_EXPORT
+QSGDistanceFieldGlyphCache::TexCoord *ritual_ZN26QSGDistanceFieldGlyphCache8TexCoordC1ERKS0_(
+    const QSGDistanceFieldGlyphCache::TexCoord *other) {
+  return new QSGDistanceFieldGlyphCache::TexCoord(*other);
+}
+
+//  reads the data member qreal QSGDistanceFieldGlyphCache::TexCoord::x
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QSGDistanceFieldGlyphCache8TexCoord1x(
+    QSGDistanceFieldGlyphCache::TexCoord *self) {
+  return self->x;
+}
+
+//  writes the data member qreal QSGDistanceFieldGlyphCache::TexCoord::x
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache8TexCoord1x(
+    QSGDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->x = value;
+}
+
+//  reads the data member qreal QSGDistanceFieldGlyphCache::TexCoord::y
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QSGDistanceFieldGlyphCache8TexCoord1y(
+    QSGDistanceFieldGlyphCache::TexCoord *self) {
+  return self->y;
+}
+
+//  writes the data member qreal QSGDistanceFieldGlyphCache::TexCoord::y
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache8TexCoord1y(
+    QSGDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->y = value;
+}
+
+//  reads the data member qreal QSGDistanceFieldGlyphCache::TexCoord::width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QSGDistanceFieldGlyphCache8TexCoord5width(
+    QSGDistanceFieldGlyphCache::TexCoord *self) {
+  return self->width;
+}
+
+//  writes the data member qreal QSGDistanceFieldGlyphCache::TexCoord::width
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache8TexCoord5width(
+    QSGDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->width = value;
+}
+
+//  reads the data member qreal QSGDistanceFieldGlyphCache::TexCoord::height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QSGDistanceFieldGlyphCache8TexCoord6height(
+    QSGDistanceFieldGlyphCache::TexCoord *self) {
+  return self->height;
+}
+
+//  writes the data member qreal QSGDistanceFieldGlyphCache::TexCoord::height
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache8TexCoord6height(
+    QSGDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->height = value;
+}
+
+//  reads the data member qreal QSGDistanceFieldGlyphCache::TexCoord::xMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QSGDistanceFieldGlyphCache8TexCoord7xMargin(
+    QSGDistanceFieldGlyphCache::TexCoord *self) {
+  return self->xMargin;
+}
+
+//  writes the data member qreal
+//      QSGDistanceFieldGlyphCache::TexCoord::xMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache8TexCoord7xMargin(
+    QSGDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->xMargin = value;
+}
+
+//  reads the data member qreal QSGDistanceFieldGlyphCache::TexCoord::yMargin
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_26QSGDistanceFieldGlyphCache8TexCoord7yMargin(
+    QSGDistanceFieldGlyphCache::TexCoord *self) {
+  return self->yMargin;
+}
+
+//  writes the data member qreal
+//      QSGDistanceFieldGlyphCache::TexCoord::yMargin
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QSGDistanceFieldGlyphCache8TexCoord7yMargin(
+    QSGDistanceFieldGlyphCache::TexCoord *self,
+    qreal value) {
+  self->yMargin = value;
+}

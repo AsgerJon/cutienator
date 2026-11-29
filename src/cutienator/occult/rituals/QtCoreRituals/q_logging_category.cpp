@@ -117,3 +117,33 @@ QLoggingCategory *ritual_ZN16QLoggingCategoryC1ENS_26UnregisteredInitializationE
     const char *category) {
   return new QLoggingCategory(*a0, category);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member void * QLoggingCategory::d
+extern "C" Q_DECL_EXPORT
+void *ritual_get_16QLoggingCategory1d(QLoggingCategory *self) {
+  return self->d;
+}
+
+//  writes the data member void * QLoggingCategory::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLoggingCategory1d(QLoggingCategory *self, void *value) {
+  self->d = value;
+}
+
+//  reads the data member const char * QLoggingCategory::name
+extern "C" Q_DECL_EXPORT
+const char *ritual_get_16QLoggingCategory4name(QLoggingCategory *self) {
+  return self->name;
+}
+
+//  writes the data member const char * QLoggingCategory::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLoggingCategory4name(
+    QLoggingCategory *self,
+    const char *value) {
+  self->name = value;
+}

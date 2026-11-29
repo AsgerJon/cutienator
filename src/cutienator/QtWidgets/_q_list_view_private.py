@@ -16,19 +16,20 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QItemSelectionModel, QList
-from . import QAbstractItemViewPrivate
+from ..QtCore import Qt, QItemSelectionModel, QList
+from . import QAbstractItemViewPrivate, QListView
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QItemSelection, QModelIndex, QPoint, QRect, QSize
   from ..QtGui import QDropEvent
-  from . import QItemViewPaintPair, QListView, QListViewItem
-  from . import QStyleOptionViewItem
+  from . import QItemViewPaintPair, QListViewItem, QStyleOptionViewItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -59,7 +60,7 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   -----------
 
   Every function of Qt's QListViewPrivate that has a ritual and that Python
-  can call so far, 39 names in all: 'q_func', 'clear', 'prepareItemsLayout',
+  can call so far, 40 names in all: 'q_func', 'clear', 'prepareItemsLayout',
   'doItemsLayout', 'intersectingSet', 'resetBatchStartRow', 'batchStartRow',
   'contentsSize', 'setContentsSize', 'flipX', 'viewItemRect',
   'indexToListViewItem', 'listViewItemToIndex', 'hasRectForIndex',
@@ -68,9 +69,14 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   'selection', 'selectAll', 'dropOn', 'accessibleChildIndex', 'setGridSize',
   'gridSize', 'setWrapping', 'isWrapping', 'setSpacing', 'spacing',
   'setSelectionRectVisible', 'isSelectionRectVisible', 'modelIndex',
-  'isHidden', 'isHiddenOrDisabled', 'scrollElasticBandBy',
+  'isHidden', 'hiddenRowIds', 'isHiddenOrDisabled', 'scrollElasticBandBy',
   'draggablePaintPairs', 'emitIndexesMoved'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
+  one comes out of a function of another class that gives one back. The data
+  members of Qt's QListViewPrivate that Python can read are attributes, 18 in
+  all: 'commonListView', 'wrap', 'space', 'grid', 'flow', 'movement',
+  'resizeMode', 'layoutMode', 'viewMode', 'modeProperties', 'layoutBounds',
+  'column', 'uniformItemSizes', 'cachedItemSize', 'batchSize', 'elasticBand',
+  'showElasticBand', 'itemAlignment'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,8 +96,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     QModelIndex &idx) const': gives the enum
     'QAbstractItemView::DropIndicatorPosition', whose class cannot be named
     here.
-  - Qt's 'QList<int> QListViewPrivate::hiddenRowIds() const': gives a type
-    Python has no way to take yet.
   - Qt's 'void QListViewPrivate::removeCurrentAndDisabled(QList<QModelIndex>
     *indexes, const QModelIndex &current) const': names 'QList<QModelIndex>',
     which has no cute class yet.
@@ -113,9 +117,9 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     is as in C++.
   - Python never removes the C++ QListViewPrivate.
   - Each name of Qt's QListViewPrivate that has no cute function yet,
-    '__init__', 'hiddenRowIds', 'horizontalScrollToValue',
-    'removeCurrentAndDisabled', 'verticalScrollToValue', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+    '__init__', 'horizontalScrollToValue', 'removeCurrentAndDisabled',
+    'verticalScrollToValue', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QListViewPrivate, each a class in here as in
@@ -157,12 +161,232 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QListViewPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  commonListView = Field()
+  wrap = Field()
+  space = Field()
+  grid = Field()
+  flow = Field()
+  movement = Field()
+  resizeMode = Field()
+  layoutMode = Field()
+  viewMode = Field()
+  modeProperties = Field()
+  layoutBounds = Field()
+  column = Field()
+  uniformItemSizes = Field()
+  cachedItemSize = Field()
+  batchSize = Field()
+  elasticBand = Field()
+  showElasticBand = Field()
+  itemAlignment = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commonListView.GET
+  def _getCommonListView(self) -> Optional[QCommonListViewBase]:
+    """
+    Reads Qt's data member 'QCommonListViewBase *
+    QListViewPrivate::commonListView'.
+    """
+    #  reads the data member QCommonListViewBase *
+    #      QListViewPrivate::commonListView
+    address = self.uglySide.call(
+        'ritual_get_16QListViewPrivate14commonListView',
+    )
+    from . import QCommonListViewBase
+    return QCommonListViewBase._cuteAt(address)
+
+  @wrap.GET
+  def _getWrap(self) -> bool:
+    """
+    Reads Qt's data member 'bool QListViewPrivate::wrap'.
+    """
+    #  reads the data member bool QListViewPrivate::wrap
+    return self.uglySide.call('ritual_get_16QListViewPrivate4wrap')
+
+  @space.GET
+  def _getSpace(self) -> int:
+    """
+    Reads Qt's data member 'int QListViewPrivate::space'.
+    """
+    #  reads the data member int QListViewPrivate::space
+    return self.uglySide.call('ritual_get_16QListViewPrivate5space')
+
+  @grid.GET
+  def _getGrid(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QListViewPrivate::grid' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QListViewPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSize QListViewPrivate::grid
+    address = self.uglySide.call('ritual_get_16QListViewPrivate4grid')
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @flow.GET
+  def _getFlow(self) -> QListView.Flow:
+    """
+    Reads Qt's data member 'QListView::Flow QListViewPrivate::flow'.
+    """
+    #  reads the data member QListView::Flow QListViewPrivate::flow
+    return QListView.Flow(self.uglySide.call(
+        'ritual_get_16QListViewPrivate4flow',
+    ))
+
+  @movement.GET
+  def _getMovement(self) -> QListView.Movement:
+    """
+    Reads Qt's data member 'QListView::Movement QListViewPrivate::movement'.
+    """
+    #  reads the data member QListView::Movement QListViewPrivate::movement
+    return QListView.Movement(self.uglySide.call(
+        'ritual_get_16QListViewPrivate8movement',
+    ))
+
+  @resizeMode.GET
+  def _getResizeMode(self) -> QListView.ResizeMode:
+    """
+    Reads Qt's data member 'QListView::ResizeMode
+    QListViewPrivate::resizeMode'.
+    """
+    #  reads the data member QListView::ResizeMode
+    #      QListViewPrivate::resizeMode
+    return QListView.ResizeMode(self.uglySide.call(
+        'ritual_get_16QListViewPrivate10resizeMode',
+    ))
+
+  @layoutMode.GET
+  def _getLayoutMode(self) -> QListView.LayoutMode:
+    """
+    Reads Qt's data member 'QListView::LayoutMode
+    QListViewPrivate::layoutMode'.
+    """
+    #  reads the data member QListView::LayoutMode
+    #      QListViewPrivate::layoutMode
+    return QListView.LayoutMode(self.uglySide.call(
+        'ritual_get_16QListViewPrivate10layoutMode',
+    ))
+
+  @viewMode.GET
+  def _getViewMode(self) -> QListView.ViewMode:
+    """
+    Reads Qt's data member 'QListView::ViewMode QListViewPrivate::viewMode'.
+    """
+    #  reads the data member QListView::ViewMode QListViewPrivate::viewMode
+    return QListView.ViewMode(self.uglySide.call(
+        'ritual_get_16QListViewPrivate8viewMode',
+    ))
+
+  @modeProperties.GET
+  def _getModeProperties(self) -> int:
+    """
+    Reads Qt's data member 'uint QListViewPrivate::modeProperties'.
+    """
+    #  reads the data member uint QListViewPrivate::modeProperties
+    return self.uglySide.call(
+        'ritual_get_16QListViewPrivate14modeProperties',
+    )
+
+  @layoutBounds.GET
+  def _getLayoutBounds(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QListViewPrivate::layoutBounds' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QListViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QListViewPrivate::layoutBounds
+    address = self.uglySide.call(
+        'ritual_get_16QListViewPrivate12layoutBounds',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @column.GET
+  def _getColumn(self) -> int:
+    """
+    Reads Qt's data member 'int QListViewPrivate::column'.
+    """
+    #  reads the data member int QListViewPrivate::column
+    return self.uglySide.call('ritual_get_16QListViewPrivate6column')
+
+  @uniformItemSizes.GET
+  def _getUniformItemSizes(self) -> bool:
+    """
+    Reads Qt's data member 'bool QListViewPrivate::uniformItemSizes'.
+    """
+    #  reads the data member bool QListViewPrivate::uniformItemSizes
+    return self.uglySide.call(
+        'ritual_get_16QListViewPrivate16uniformItemSizes',
+    )
+
+  @cachedItemSize.GET
+  def _getCachedItemSize(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QListViewPrivate::cachedItemSize' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QListViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QSize QListViewPrivate::cachedItemSize
+    address = self.uglySide.call(
+        'ritual_get_16QListViewPrivate14cachedItemSize',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @batchSize.GET
+  def _getBatchSize(self) -> int:
+    """
+    Reads Qt's data member 'int QListViewPrivate::batchSize'.
+    """
+    #  reads the data member int QListViewPrivate::batchSize
+    return self.uglySide.call('ritual_get_16QListViewPrivate9batchSize')
+
+  @elasticBand.GET
+  def _getElasticBand(self) -> QRect:
+    """
+    Reads Qt's data member 'QRect QListViewPrivate::elasticBand' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QListViewPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRect QListViewPrivate::elasticBand
+    address = self.uglySide.call(
+        'ritual_get_16QListViewPrivate11elasticBand',
+    )
+    from ..QtCore import QRect
+    return QRect._cuteInside(address, self)
+
+  @showElasticBand.GET
+  def _getShowElasticBand(self) -> bool:
+    """
+    Reads Qt's data member 'bool QListViewPrivate::showElasticBand'.
+    """
+    #  reads the data member bool QListViewPrivate::showElasticBand
+    return self.uglySide.call(
+        'ritual_get_16QListViewPrivate15showElasticBand',
+    )
+
+  @itemAlignment.GET
+  def _getItemAlignment(self) -> Qt.Alignment:
+    """
+    Reads Qt's data member 'Qt::Alignment QListViewPrivate::itemAlignment'.
+    """
+    #  reads the data member Qt::Alignment QListViewPrivate::itemAlignment
+    return Qt.Alignment(self.uglySide.call(
+        'ritual_get_16QListViewPrivate13itemAlignment',
+    ))
 
   @overload(QRect)
   @overload(QRect, bool)
@@ -725,6 +949,24 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     #  bool QListViewPrivate::isHidden(int row) const
     return self.uglySide.call('ritual_ZNK16QListViewPrivate8isHiddenEi', row)
 
+  def hiddenRowIds(self) -> QList[int]:
+    """
+    Calls Qt's 'QList<int> QListViewPrivate::hiddenRowIds() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlistviewprivate.html#hiddenRowIds
+
+    Returns
+    -------
+
+    QList[int]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<int> QListViewPrivate::hiddenRowIds() const
+    address = self.uglySide.call(
+        'ritual_ZNK16QListViewPrivate12hiddenRowIdsEv',
+    )
+    return QList[int]._cuteOwning(address)
+
   @overload(int)
   def isHiddenOrDisabled(self, row: int) -> bool:
     """
@@ -790,6 +1032,240 @@ class QListViewPrivate(QAbstractItemViewPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @commonListView.SET
+  def _setCommonListView(self, value: QCommonListViewBase) -> None:
+    """
+    Writes Qt's data member 'QCommonListViewBase *
+    QListViewPrivate::commonListView'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QCommonListViewBase
+    if not isinstance(value, (QCommonListViewBase, NoneType)):
+      raise TypeException(
+          'commonListView', value, QCommonListViewBase, NoneType)
+    #  writes the data member QCommonListViewBase *
+    #      QListViewPrivate::commonListView
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate14commonListView',
+        self._addressOf(value),
+    )
+
+  @wrap.SET
+  def _setWrap(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QListViewPrivate::wrap'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('wrap', value, bool)
+    #  writes the data member bool QListViewPrivate::wrap
+    self.uglySide.call('ritual_set_16QListViewPrivate4wrap', value)
+
+  @space.SET
+  def _setSpace(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListViewPrivate::space'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('space', value, int)
+    #  writes the data member int QListViewPrivate::space
+    self.uglySide.call('ritual_set_16QListViewPrivate5space', value)
+
+  @grid.SET
+  def _setGrid(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QListViewPrivate::grid'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('grid', value, QSize)
+    #  writes the data member QSize QListViewPrivate::grid
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate4grid', self._valueOf(value),
+    )
+
+  @flow.SET
+  def _setFlow(self, value: QListView.Flow) -> None:
+    """
+    Writes Qt's data member 'QListView::Flow QListViewPrivate::flow'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QListView.Flow):
+      raise TypeException('flow', value, QListView.Flow)
+    #  writes the data member QListView::Flow QListViewPrivate::flow
+    self.uglySide.call('ritual_set_16QListViewPrivate4flow', value.value)
+
+  @movement.SET
+  def _setMovement(self, value: QListView.Movement) -> None:
+    """
+    Writes Qt's data member 'QListView::Movement QListViewPrivate::movement'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QListView.Movement):
+      raise TypeException('movement', value, QListView.Movement)
+    #  writes the data member QListView::Movement QListViewPrivate::movement
+    self.uglySide.call('ritual_set_16QListViewPrivate8movement', value.value)
+
+  @resizeMode.SET
+  def _setResizeMode(self, value: QListView.ResizeMode) -> None:
+    """
+    Writes Qt's data member 'QListView::ResizeMode
+    QListViewPrivate::resizeMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QListView.ResizeMode):
+      raise TypeException('resizeMode', value, QListView.ResizeMode)
+    #  writes the data member QListView::ResizeMode
+    #      QListViewPrivate::resizeMode
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate10resizeMode', value.value,
+    )
+
+  @layoutMode.SET
+  def _setLayoutMode(self, value: QListView.LayoutMode) -> None:
+    """
+    Writes Qt's data member 'QListView::LayoutMode
+    QListViewPrivate::layoutMode'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QListView.LayoutMode):
+      raise TypeException('layoutMode', value, QListView.LayoutMode)
+    #  writes the data member QListView::LayoutMode
+    #      QListViewPrivate::layoutMode
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate10layoutMode', value.value,
+    )
+
+  @viewMode.SET
+  def _setViewMode(self, value: QListView.ViewMode) -> None:
+    """
+    Writes Qt's data member 'QListView::ViewMode QListViewPrivate::viewMode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QListView.ViewMode):
+      raise TypeException('viewMode', value, QListView.ViewMode)
+    #  writes the data member QListView::ViewMode QListViewPrivate::viewMode
+    self.uglySide.call('ritual_set_16QListViewPrivate8viewMode', value.value)
+
+  @modeProperties.SET
+  def _setModeProperties(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QListViewPrivate::modeProperties'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('modeProperties', value, int)
+    #  writes the data member uint QListViewPrivate::modeProperties
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate14modeProperties', value,
+    )
+
+  @layoutBounds.SET
+  def _setLayoutBounds(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QListViewPrivate::layoutBounds'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('layoutBounds', value, QRect)
+    #  writes the data member QRect QListViewPrivate::layoutBounds
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate12layoutBounds', self._valueOf(value),
+    )
+
+  @column.SET
+  def _setColumn(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListViewPrivate::column'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('column', value, int)
+    #  writes the data member int QListViewPrivate::column
+    self.uglySide.call('ritual_set_16QListViewPrivate6column', value)
+
+  @uniformItemSizes.SET
+  def _setUniformItemSizes(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QListViewPrivate::uniformItemSizes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('uniformItemSizes', value, bool)
+    #  writes the data member bool QListViewPrivate::uniformItemSizes
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate16uniformItemSizes', value,
+    )
+
+  @cachedItemSize.SET
+  def _setCachedItemSize(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QListViewPrivate::cachedItemSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('cachedItemSize', value, QSize)
+    #  writes the data member QSize QListViewPrivate::cachedItemSize
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate14cachedItemSize',
+        self._valueOf(value),
+    )
+
+  @batchSize.SET
+  def _setBatchSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QListViewPrivate::batchSize'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('batchSize', value, int)
+    #  writes the data member int QListViewPrivate::batchSize
+    self.uglySide.call('ritual_set_16QListViewPrivate9batchSize', value)
+
+  @elasticBand.SET
+  def _setElasticBand(self, value: QRect) -> None:
+    """
+    Writes Qt's data member 'QRect QListViewPrivate::elasticBand'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRect
+    if not isinstance(value, QRect):
+      raise TypeException('elasticBand', value, QRect)
+    #  writes the data member QRect QListViewPrivate::elasticBand
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate11elasticBand', self._valueOf(value),
+    )
+
+  @showElasticBand.SET
+  def _setShowElasticBand(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QListViewPrivate::showElasticBand'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('showElasticBand', value, bool)
+    #  writes the data member bool QListViewPrivate::showElasticBand
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate15showElasticBand', value,
+    )
+
+  @itemAlignment.SET
+  def _setItemAlignment(self, value: Qt.Alignment) -> None:
+    """
+    Writes Qt's data member 'Qt::Alignment QListViewPrivate::itemAlignment'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt.Alignment):
+      raise TypeException('itemAlignment', value, Qt.Alignment)
+    #  writes the data member Qt::Alignment QListViewPrivate::itemAlignment
+    self.uglySide.call(
+        'ritual_set_16QListViewPrivate13itemAlignment', value.value,
+    )
 
   @overload(int, int)
   def setContentsSize(self, w: int, h: int) -> None:
@@ -946,7 +1422,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     """
     #  QListView *QListViewPrivate::q_func()
     address = self.uglySide.call('ritual_ZN16QListViewPrivate6q_funcEv')
-    from . import QListView
     return QListView._cuteAt(address)
 
   def clear(self) -> None:
@@ -1153,17 +1628,6 @@ class QListViewPrivate(QAbstractItemViewPrivate):
         'exE',
         self._valueOf(indexes),
     )
-
-  @staticmethod
-  def hiddenRowIds(*__, **_) -> Never:
-    """
-    Qt's 'QList<int> QListViewPrivate::hiddenRowIds() const': gives a type
-    Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'QListViewPrivate.hiddenRowIds' has no cute function yet. Qt's "
-        "'QList<int> QListViewPrivate::hiddenRowIds() const': gives a type "
-        "Python has no way to take yet.")
 
   @staticmethod
   def horizontalScrollToValue(*__, **_) -> Never:

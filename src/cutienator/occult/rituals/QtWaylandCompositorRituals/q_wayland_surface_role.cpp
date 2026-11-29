@@ -23,3 +23,30 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19QWaylandSurfaceRoleD1Ev(QWaylandSurfaceRole *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QWaylandSurfaceRole::QWaylandSurfaceRole(const QWaylandSurfaceRole
+//      &other)
+extern "C" Q_DECL_EXPORT
+QWaylandSurfaceRole *ritual_ZN19QWaylandSurfaceRoleC1ERKS_(
+    const QWaylandSurfaceRole *other) {
+  return new QWaylandSurfaceRole(*other);
+}
+
+//  reads the data member QByteArray QWaylandSurfaceRole::m_name
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_19QWaylandSurfaceRole6m_name(
+    QWaylandSurfaceRole *self) {
+  return &self->m_name;
+}
+
+//  writes the data member QByteArray QWaylandSurfaceRole::m_name
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QWaylandSurfaceRole6m_name(
+    QWaylandSurfaceRole *self,
+    const QByteArray *value) {
+  self->m_name = *value;
+}

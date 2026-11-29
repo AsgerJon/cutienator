@@ -50,6 +50,8 @@
     "ritual_ZN9QCollator14defaultSortKeyE11QStringView": ["address", "text"],
     "ritual_ZeqRK9QCollatorS1_": ["bool", "address", "address"],
     "ritual_ZneRK9QCollatorS1_": ["bool", "address", "address"],
-    "ritual_ZN9QCollator6detachEv": ["nothing", "address"]
+    "ritual_ZN9QCollator6detachEv": ["nothing", "address"],
+    "ritual_get_9QCollator1d": ["address", "address"],
+    "ritual_set_9QCollator1d": ["nothing", "address", "address"]
   }
 }

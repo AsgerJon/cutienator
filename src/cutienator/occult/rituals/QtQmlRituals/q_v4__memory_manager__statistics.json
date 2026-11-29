@@ -5,6 +5,28 @@
     "are lost."
   ],
   "sigils": {
-    "ritual_ZN3QV413MemoryManager10StatisticsD1Ev": ["nothing", "address"]
+    "ritual_ZN3QV413MemoryManager10StatisticsD1Ev": ["nothing", "address"],
+    "ritual_ZN3QV413MemoryManager10StatisticsC1Ev": ["address"],
+    "ritual_ZN3QV413MemoryManager10StatisticsC1ERKS1_": [
+      "address", "address"
+    ],
+    "ritual_get_3QV413MemoryManager10Statistics15maxAllocatedMem": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager10Statistics15maxAllocatedMem": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager10Statistics15maxUsedBeforeGC": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager10Statistics15maxUsedBeforeGC": [
+      "nothing", "address", "size_t"
+    ],
+    "ritual_get_3QV413MemoryManager10Statistics14maxUsedAfterGC": [
+      "size_t", "address"
+    ],
+    "ritual_set_3QV413MemoryManager10Statistics14maxUsedAfterGC": [
+      "nothing", "address", "size_t"
+    ]
   }
 }

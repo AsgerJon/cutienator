@@ -15,6 +15,15 @@
     ],
     "ritual_ZN25QScxmlStateMachinePrivate5Queue7dequeueEv": [
       "address", "address"
+    ],
+    "ritual_ZN25QScxmlStateMachinePrivate5QueueC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_25QScxmlStateMachinePrivate5Queue7storage": [
+      "address", "address"
+    ],
+    "ritual_set_25QScxmlStateMachinePrivate5Queue7storage": [
+      "nothing", "address", "address"
     ]
   }
 }

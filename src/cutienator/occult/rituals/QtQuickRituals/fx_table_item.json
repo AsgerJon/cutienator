@@ -23,6 +23,9 @@
     "ritual_own_ZNK11FxTableItem11sectionSizeEv": ["double", "address"],
     "ritual_own_ZNK11FxTableItem8containsEdd": [
       "bool", "address", "double", "double"
-    ]
+    ],
+    "ritual_ZN11FxTableItemC1ERKS_": ["address", "address"],
+    "ritual_get_11FxTableItem4cell": ["address", "address"],
+    "ritual_set_11FxTableItem4cell": ["nothing", "address", "address"]
   }
 }

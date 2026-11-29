@@ -250,6 +250,18 @@ class QWebEngineCertificateError(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWebEngineCertificateError:
+    """
+    Gives a new QWebEngineCertificateError made by Qt's copy constructor: a
+    C++ QWebEngineCertificateError of its own, which Python owns, holding
+    what this one holds.
+    """
+    return QWebEngineCertificateError(self)
+
+  def __deepcopy__(self, memo: dict) -> QWebEngineCertificateError:
+    """As '__copy__': C++ copies a QWebEngineCertificateError whole."""
+    return QWebEngineCertificateError(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -90,6 +90,32 @@
     ],
     "ritual_own_ZN22QPlatformMediaRecorder14updateAutoStopEv": [
       "nothing", "address"
+    ],
+    "ritual_get_22QPlatformMediaRecorder1q": ["address", "address"],
+    "ritual_set_22QPlatformMediaRecorder1q": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPlatformMediaRecorder16m_actualLocation": [
+      "address", "address"
+    ],
+    "ritual_set_22QPlatformMediaRecorder16m_actualLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPlatformMediaRecorder16m_outputLocation": [
+      "address", "address"
+    ],
+    "ritual_set_22QPlatformMediaRecorder16m_outputLocation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QPlatformMediaRecorder10m_duration": [
+      "long long", "address"
+    ],
+    "ritual_set_22QPlatformMediaRecorder10m_duration": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_22QPlatformMediaRecorder7m_state": ["int", "address"],
+    "ritual_set_22QPlatformMediaRecorder7m_state": [
+      "nothing", "address", "int"
     ]
   }
 }

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -51,7 +53,9 @@ class QQuickDialogPrivate(QQuickPopupPrivate):
   Every function of Qt's QQuickDialogPrivate that has a ritual and that
   Python can call so far, 6 names in all: 'q_func', 'get', 'buttonRole',
   'handleAccept', 'handleReject', 'handleClick'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 1 way; see '__init__'. The data members of Qt's QQuickDialogPrivate that
+  Python can read are attributes, 3 in all: 'result', 'buttonBox',
+  'standardButtons'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -185,6 +189,14 @@ class QQuickDialogPrivate(QQuickPopupPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickDialogPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  result = Field()
+  buttonBox = Field()
+  standardButtons = Field()
 
   #  Virtual Variables
 
@@ -192,9 +204,90 @@ class QQuickDialogPrivate(QQuickPopupPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @result.GET
+  def _getResult(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickDialogPrivate::result'.
+    """
+    #  reads the data member int QQuickDialogPrivate::result
+    return self.uglySide.call('ritual_get_19QQuickDialogPrivate6result')
+
+  @buttonBox.GET
+  def _getButtonBox(self) -> Optional[QQuickDialogButtonBox]:
+    """
+    Reads Qt's data member 'QQuickDialogButtonBox *
+    QQuickDialogPrivate::buttonBox'.
+    """
+    #  reads the data member QQuickDialogButtonBox *
+    #      QQuickDialogPrivate::buttonBox
+    address = self.uglySide.call(
+        'ritual_get_19QQuickDialogPrivate9buttonBox',
+    )
+    from . import QQuickDialogButtonBox
+    return QQuickDialogButtonBox._cuteAt(address)
+
+  @standardButtons.GET
+  def _getStandardButtons(self) -> QPlatformDialogHelper.StandardButtons:
+    """
+    Reads Qt's data member 'QPlatformDialogHelper::StandardButtons
+    QQuickDialogPrivate::standardButtons'.
+    """
+    #  reads the data member QPlatformDialogHelper::StandardButtons
+    #      QQuickDialogPrivate::standardButtons
+    return QPlatformDialogHelper.StandardButtons(self.uglySide.call(
+        'ritual_get_19QQuickDialogPrivate15standardButtons',
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @result.SET
+  def _setResult(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickDialogPrivate::result'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('result', value, int)
+    #  writes the data member int QQuickDialogPrivate::result
+    self.uglySide.call('ritual_set_19QQuickDialogPrivate6result', value)
+
+  @buttonBox.SET
+  def _setButtonBox(self, value: QQuickDialogButtonBox) -> None:
+    """
+    Writes Qt's data member 'QQuickDialogButtonBox *
+    QQuickDialogPrivate::buttonBox'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQuickDialogButtonBox
+    if not isinstance(value, (QQuickDialogButtonBox, NoneType)):
+      raise TypeException(
+          'buttonBox', value, QQuickDialogButtonBox, NoneType)
+    #  writes the data member QQuickDialogButtonBox *
+    #      QQuickDialogPrivate::buttonBox
+    self.uglySide.call(
+        'ritual_set_19QQuickDialogPrivate9buttonBox', self._addressOf(value),
+    )
+
+  @standardButtons.SET
+  def _setStandardButtons(
+      self,
+      value: QPlatformDialogHelper.StandardButtons,
+  ) -> None:
+    """
+    Writes Qt's data member 'QPlatformDialogHelper::StandardButtons
+    QQuickDialogPrivate::standardButtons'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QPlatformDialogHelper.StandardButtons):
+      raise TypeException(
+          'standardButtons', value, QPlatformDialogHelper.StandardButtons)
+    #  writes the data member QPlatformDialogHelper::StandardButtons
+    #      QQuickDialogPrivate::standardButtons
+    self.uglySide.call(
+        'ritual_set_19QQuickDialogPrivate15standardButtons', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

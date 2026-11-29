@@ -1323,3 +1323,498 @@ void ritual_own_ZN18QWidgetLineControl10timerEventEP11QTimerEvent(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+#include <QtCore/qlist.h>
+
+//  reads the data member QString QWidgetLineControl::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QWidgetLineControl6m_text(QWidgetLineControl *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString QWidgetLineControl::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl6m_text(
+    QWidgetLineControl *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QPalette QWidgetLineControl::m_palette
+extern "C" Q_DECL_EXPORT
+QPalette *ritual_get_18QWidgetLineControl9m_palette(
+    QWidgetLineControl *self) {
+  return &self->m_palette;
+}
+
+//  writes the data member QPalette QWidgetLineControl::m_palette
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl9m_palette(
+    QWidgetLineControl *self,
+    const QPalette *value) {
+  self->m_palette = *value;
+}
+
+//  reads the data member int QWidgetLineControl::m_cursor
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl8m_cursor(QWidgetLineControl *self) {
+  return self->m_cursor;
+}
+
+//  writes the data member int QWidgetLineControl::m_cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl8m_cursor(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_cursor = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_preeditCursor
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl15m_preeditCursor(
+    QWidgetLineControl *self) {
+  return self->m_preeditCursor;
+}
+
+//  writes the data member int QWidgetLineControl::m_preeditCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl15m_preeditCursor(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_preeditCursor = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_cursorWidth
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl13m_cursorWidth(
+    QWidgetLineControl *self) {
+  return self->m_cursorWidth;
+}
+
+//  writes the data member int QWidgetLineControl::m_cursorWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl13m_cursorWidth(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_cursorWidth = value;
+}
+
+//  reads the data member Qt::LayoutDirection
+//      QWidgetLineControl::m_layoutDirection
+extern "C" Q_DECL_EXPORT
+Qt::LayoutDirection ritual_get_18QWidgetLineControl17m_layoutDirection(
+    QWidgetLineControl *self) {
+  return self->m_layoutDirection;
+}
+
+//  writes the data member Qt::LayoutDirection
+//      QWidgetLineControl::m_layoutDirection
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl17m_layoutDirection(
+    QWidgetLineControl *self,
+    Qt::LayoutDirection value) {
+  self->m_layoutDirection = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_hideCursor
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl12m_hideCursor(
+    QWidgetLineControl *self) {
+  return self->m_hideCursor;
+}
+
+//  writes the data member uint QWidgetLineControl::m_hideCursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl12m_hideCursor(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_hideCursor = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_separator
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl11m_separator(QWidgetLineControl *self) {
+  return self->m_separator;
+}
+
+//  writes the data member uint QWidgetLineControl::m_separator
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_separator(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_separator = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_readOnly
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl10m_readOnly(QWidgetLineControl *self) {
+  return self->m_readOnly;
+}
+
+//  writes the data member uint QWidgetLineControl::m_readOnly
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl10m_readOnly(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_readOnly = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_dragEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl13m_dragEnabled(
+    QWidgetLineControl *self) {
+  return self->m_dragEnabled;
+}
+
+//  writes the data member uint QWidgetLineControl::m_dragEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl13m_dragEnabled(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_dragEnabled = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_echoMode
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl10m_echoMode(QWidgetLineControl *self) {
+  return self->m_echoMode;
+}
+
+//  writes the data member uint QWidgetLineControl::m_echoMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl10m_echoMode(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_echoMode = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_textDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl11m_textDirty(QWidgetLineControl *self) {
+  return self->m_textDirty;
+}
+
+//  writes the data member uint QWidgetLineControl::m_textDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_textDirty(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_textDirty = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_selDirty
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl10m_selDirty(QWidgetLineControl *self) {
+  return self->m_selDirty;
+}
+
+//  writes the data member uint QWidgetLineControl::m_selDirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl10m_selDirty(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_selDirty = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_validInput
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl12m_validInput(
+    QWidgetLineControl *self) {
+  return self->m_validInput;
+}
+
+//  writes the data member uint QWidgetLineControl::m_validInput
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl12m_validInput(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_validInput = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_blinkStatus
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl13m_blinkStatus(
+    QWidgetLineControl *self) {
+  return self->m_blinkStatus;
+}
+
+//  writes the data member uint QWidgetLineControl::m_blinkStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl13m_blinkStatus(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_blinkStatus = value;
+}
+
+//  reads the data member uint QWidgetLineControl::m_blinkEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_18QWidgetLineControl14m_blinkEnabled(
+    QWidgetLineControl *self) {
+  return self->m_blinkEnabled;
+}
+
+//  writes the data member uint QWidgetLineControl::m_blinkEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl14m_blinkEnabled(
+    QWidgetLineControl *self,
+    uint value) {
+  self->m_blinkEnabled = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_ascent
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl8m_ascent(QWidgetLineControl *self) {
+  return self->m_ascent;
+}
+
+//  writes the data member int QWidgetLineControl::m_ascent
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl8m_ascent(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_ascent = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_maxLength
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl11m_maxLength(QWidgetLineControl *self) {
+  return self->m_maxLength;
+}
+
+//  writes the data member int QWidgetLineControl::m_maxLength
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_maxLength(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_maxLength = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_lastCursorPos
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl15m_lastCursorPos(
+    QWidgetLineControl *self) {
+  return self->m_lastCursorPos;
+}
+
+//  writes the data member int QWidgetLineControl::m_lastCursorPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl15m_lastCursorPos(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_lastCursorPos = value;
+}
+
+//  reads the data member QList<int> QWidgetLineControl::m_transactions
+extern "C" Q_DECL_EXPORT
+QList<int> *ritual_get_18QWidgetLineControl14m_transactions(
+    QWidgetLineControl *self) {
+  return &self->m_transactions;
+}
+
+//  writes the data member QList<int> QWidgetLineControl::m_transactions
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl14m_transactions(
+    QWidgetLineControl *self,
+    const QList<int> *value) {
+  self->m_transactions = *value;
+}
+
+//  reads the data member QPoint QWidgetLineControl::m_tripleClick
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_18QWidgetLineControl13m_tripleClick(
+    QWidgetLineControl *self) {
+  return &self->m_tripleClick;
+}
+
+//  writes the data member QPoint QWidgetLineControl::m_tripleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl13m_tripleClick(
+    QWidgetLineControl *self,
+    const QPoint *value) {
+  self->m_tripleClick = *value;
+}
+
+//  reads the data member QString QWidgetLineControl::m_cancelText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QWidgetLineControl12m_cancelText(
+    QWidgetLineControl *self) {
+  return new QString(self->m_cancelText);
+}
+
+//  writes the data member QString QWidgetLineControl::m_cancelText
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl12m_cancelText(
+    QWidgetLineControl *self,
+    const QString *value) {
+  self->m_cancelText = *value;
+}
+
+//  reads the data member QString QWidgetLineControl::m_inputMask
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QWidgetLineControl11m_inputMask(
+    QWidgetLineControl *self) {
+  return new QString(self->m_inputMask);
+}
+
+//  writes the data member QString QWidgetLineControl::m_inputMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_inputMask(
+    QWidgetLineControl *self,
+    const QString *value) {
+  self->m_inputMask = *value;
+}
+
+//  reads the data member QChar QWidgetLineControl::m_blank
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_18QWidgetLineControl7m_blank(QWidgetLineControl *self) {
+  return &self->m_blank;
+}
+
+//  writes the data member QChar QWidgetLineControl::m_blank
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl7m_blank(
+    QWidgetLineControl *self,
+    const QChar *value) {
+  self->m_blank = *value;
+}
+
+//  reads the data member int QWidgetLineControl::m_modifiedState
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl15m_modifiedState(
+    QWidgetLineControl *self) {
+  return self->m_modifiedState;
+}
+
+//  writes the data member int QWidgetLineControl::m_modifiedState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl15m_modifiedState(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_modifiedState = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_undoState
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl11m_undoState(QWidgetLineControl *self) {
+  return self->m_undoState;
+}
+
+//  writes the data member int QWidgetLineControl::m_undoState
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl11m_undoState(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_undoState = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_selstart
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl10m_selstart(QWidgetLineControl *self) {
+  return self->m_selstart;
+}
+
+//  writes the data member int QWidgetLineControl::m_selstart
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl10m_selstart(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_selstart = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_selend
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl8m_selend(QWidgetLineControl *self) {
+  return self->m_selend;
+}
+
+//  writes the data member int QWidgetLineControl::m_selend
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl8m_selend(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_selend = value;
+}
+
+//  reads the data member bool QWidgetLineControl::m_passwordEchoEditing
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QWidgetLineControl21m_passwordEchoEditing(
+    QWidgetLineControl *self) {
+  return self->m_passwordEchoEditing;
+}
+
+//  writes the data member bool QWidgetLineControl::m_passwordEchoEditing
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl21m_passwordEchoEditing(
+    QWidgetLineControl *self,
+    bool value) {
+  self->m_passwordEchoEditing = value;
+}
+
+//  reads the data member QChar QWidgetLineControl::m_passwordCharacter
+extern "C" Q_DECL_EXPORT
+QChar *ritual_get_18QWidgetLineControl19m_passwordCharacter(
+    QWidgetLineControl *self) {
+  return &self->m_passwordCharacter;
+}
+
+//  writes the data member QChar QWidgetLineControl::m_passwordCharacter
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl19m_passwordCharacter(
+    QWidgetLineControl *self,
+    const QChar *value) {
+  self->m_passwordCharacter = *value;
+}
+
+//  reads the data member int QWidgetLineControl::m_passwordMaskDelay
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl19m_passwordMaskDelay(
+    QWidgetLineControl *self) {
+  return self->m_passwordMaskDelay;
+}
+
+//  writes the data member int QWidgetLineControl::m_passwordMaskDelay
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl19m_passwordMaskDelay(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_passwordMaskDelay = value;
+}
+
+//  reads the data member int QWidgetLineControl::m_keyboardScheme
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QWidgetLineControl16m_keyboardScheme(
+    QWidgetLineControl *self) {
+  return self->m_keyboardScheme;
+}
+
+//  writes the data member int QWidgetLineControl::m_keyboardScheme
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl16m_keyboardScheme(
+    QWidgetLineControl *self,
+    int value) {
+  self->m_keyboardScheme = value;
+}
+
+//  reads the data member QObject * QWidgetLineControl::m_accessibleObject
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_18QWidgetLineControl18m_accessibleObject(
+    QWidgetLineControl *self) {
+  return self->m_accessibleObject;
+}
+
+//  writes the data member QObject * QWidgetLineControl::m_accessibleObject
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QWidgetLineControl18m_accessibleObject(
+    QWidgetLineControl *self,
+    QObject *value) {
+  self->m_accessibleObject = value;
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

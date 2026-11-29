@@ -18,6 +18,14 @@
     ],
     "ritual_ZN14DomConnections20setElementConnectionERK5QListIP13DomConnectionE": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_14DomConnections10m_children": ["unsigned int", "address"],
+    "ritual_set_14DomConnections10m_children": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_14DomConnections12m_connection": ["address", "address"],
+    "ritual_set_14DomConnections12m_connection": [
+      "nothing", "address", "address"
     ]
   }
 }

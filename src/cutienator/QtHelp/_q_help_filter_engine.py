@@ -63,6 +63,9 @@ class QHelpFilterEngine(QObject):
     const': gives a type Python has no way to take yet.
   - Qt's 'QHelpFilterEngine::~QHelpFilterEngine()': the destructor: Python
     never removes a C++ QHelpFilterEngine.
+  - Qt's 'reads the data member QHelpFilterEnginePrivate *
+    QHelpFilterEngine::d': gives 'QHelpFilterEnginePrivate', which has no
+    cute class yet.
 
   What has no ritual
   ------------------

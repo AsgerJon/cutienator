@@ -12,10 +12,13 @@ QColorTrcLut binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,11 +48,13 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QColorTrcLut that has a ritual and that Python can
-  call so far, 13 names in all: 'setFromGamma', 'setFromTransferFunction',
+  call so far, 14 names in all: 'setFromGamma', 'setFromTransferFunction',
   'setFromTransferTable', 'setFromTransferGenericFunction', 'setFromTrc',
   'toLinear64', 'toLinear', 'u8ToLinearF32', 'u16ToLinearF32',
-  'fromLinear64', 'fromLinear', 'u8FromLinearF32', 'u16FromLinearF32'. It can
-  be made from Python, in 1 way; see '__init__'.
+  'fromLinear64', 'fromLinear', 'u8FromLinearF32', 'u16FromLinearF32',
+  'convertWithTable'. It can be made from Python, in 1 way; see '__init__'.
+  The data members of Qt's QColorTrcLut that Python can read are attributes,
+  1 in all: 'm_unclampedToLinear'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,10 +65,6 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     &trc, Direction dir)': gives a type Python has no way to take yet.
   - Qt's 'std::shared_ptr<QColorTrcLut> QColorTrcLut::create()': gives a type
     Python has no way to take yet.
-  - Qt's 'QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort
-    *table)': names 'ushort', which has no cute class yet.
-  - Qt's 'QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const ushort
-    *table)': names 'ushort', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -81,9 +82,9 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QColorTrcLut.
-  - Each name of Qt's QColorTrcLut that has no cute function yet,
-    'convertWithTable', 'create', 'fromGamma', 'fromTrc', holds a function
-    that raises 'NotImplementedError', and its docstring says why.
+  - Each name of Qt's QColorTrcLut that has no cute function yet, 'create',
+    'fromGamma', 'fromTrc', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QColorTrcLut, each a class in here as in C++,
@@ -103,6 +104,68 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  @overload(int, list)
+  def convertWithTable(rgb32: int, table: list) -> int:
+    """
+    Calls Qt's 'QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort
+    *table)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortrclut.html#convertWithTable
+
+    Parameters
+    ----------
+
+    rgb32 : int
+      Passed on as it is.
+
+    table : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+    """
+    #  QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort *table)
+    table = (ctypes.c_ushort * len(table))(*table)
+    return Rituals.call(
+        'ritual_ZN12QColorTrcLut16convertWithTableEjPKt',
+        rgb32, ctypes.addressof(table),
+    )
+
+  @staticmethod
+  @overload(QRgba64, list)
+  def convertWithTable(rgb64: QRgba64, table: list) -> QRgba64:
+    """
+    Calls Qt's 'QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const
+    ushort *table)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qcolortrclut.html#convertWithTable
+
+    Parameters
+    ----------
+
+    rgb64 : QRgba64
+      Passed on as a value: Qt reads the C++ QRgba64, which stays Python's
+      own.
+
+    table : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    Returns
+    -------
+
+    QRgba64
+      A new cute QRgba64 around the copy Qt gave back. Python owns it.
+    """
+    #  QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const ushort
+    #      *table)
+    table = (ctypes.c_ushort * len(table))(*table)
+    address = Rituals.call(
+        'ritual_ZN12QColorTrcLut16convertWithTableE7QRgba64PKt',
+        CuteMixin._valueOf(rgb64), ctypes.addressof(table),
+    )
+    from . import QRgba64
+    return QRgba64._cuteOwning(address)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,12 +179,28 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QColorTrcLut, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_unclampedToLinear = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_unclampedToLinear.GET
+  def _getM_unclampedToLinear(self) -> int:
+    """
+    Reads Qt's data member 'ushort QColorTrcLut::m_unclampedToLinear'.
+    """
+    #  reads the data member ushort QColorTrcLut::m_unclampedToLinear
+    return self.uglySide.call(
+        'ritual_get_12QColorTrcLut19m_unclampedToLinear',
+    )
 
   @overload(int)
   def toLinear64(self, rgb32: int) -> QRgba64:
@@ -364,6 +443,19 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_unclampedToLinear.SET
+  def _setM_unclampedToLinear(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QColorTrcLut::m_unclampedToLinear'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_unclampedToLinear', value, int)
+    #  writes the data member ushort QColorTrcLut::m_unclampedToLinear
+    self.uglySide.call(
+        'ritual_set_12QColorTrcLut19m_unclampedToLinear', value,
+    )
+
   @overload(float)
   @overload(float, Direction)
   def setFromGamma(
@@ -557,21 +649,6 @@ class QColorTrcLut(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def convertWithTable(*__, **_) -> Never:
-    """
-    - Qt's 'QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort
-      *table)': names 'ushort', which has no cute class yet.
-    - Qt's 'QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const
-      ushort *table)': names 'ushort', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QColorTrcLut.convertWithTable' has no cute function yet. Qt's "
-        "'QRgb QColorTrcLut::convertWithTable(QRgb rgb32, const ushort "
-        "*table)': names 'ushort', which has no cute class yet. Qt's "
-        "'QRgba64 QColorTrcLut::convertWithTable(QRgba64 rgb64, const "
-        "ushort *table)': names 'ushort', which has no cute class yet.")
 
   @staticmethod
   def create(*__, **_) -> Never:

@@ -718,3 +718,85 @@ qint64 ritual_own_ZN12QWaveDecoder8readDataEPcx(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_DEPRECATED_SINCE(6, 11)
+
+//  reads the data member bool QWaveDecoder::haveFormat
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QWaveDecoder10haveFormat(QWaveDecoder *self) {
+  return self->haveFormat;
+}
+
+//  writes the data member bool QWaveDecoder::haveFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder10haveFormat(QWaveDecoder *self, bool value) {
+  self->haveFormat = value;
+}
+
+//  reads the data member bool QWaveDecoder::haveHeader
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QWaveDecoder10haveHeader(QWaveDecoder *self) {
+  return self->haveHeader;
+}
+
+//  writes the data member bool QWaveDecoder::haveHeader
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder10haveHeader(QWaveDecoder *self, bool value) {
+  self->haveHeader = value;
+}
+
+//  reads the data member qint64 QWaveDecoder::dataSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_12QWaveDecoder8dataSize(QWaveDecoder *self) {
+  return self->dataSize;
+}
+
+//  writes the data member qint64 QWaveDecoder::dataSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder8dataSize(QWaveDecoder *self, qint64 value) {
+  self->dataSize = value;
+}
+
+//  reads the data member QIODevice * QWaveDecoder::device
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_12QWaveDecoder6device(QWaveDecoder *self) {
+  return self->device;
+}
+
+//  writes the data member QIODevice * QWaveDecoder::device
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder6device(QWaveDecoder *self, QIODevice *value) {
+  self->device = value;
+}
+
+//  reads the data member QAudioFormat QWaveDecoder::format
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_12QWaveDecoder6format(QWaveDecoder *self) {
+  return &self->format;
+}
+
+//  writes the data member QAudioFormat QWaveDecoder::format
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder6format(
+    QWaveDecoder *self,
+    const QAudioFormat *value) {
+  self->format = *value;
+}
+
+//  reads the data member bool QWaveDecoder::m_byteSwap
+extern "C" Q_DECL_EXPORT
+bool ritual_get_12QWaveDecoder10m_byteSwap(QWaveDecoder *self) {
+  return self->m_byteSwap;
+}
+
+//  writes the data member bool QWaveDecoder::m_byteSwap
+extern "C" Q_DECL_EXPORT
+void ritual_set_12QWaveDecoder10m_byteSwap(QWaveDecoder *self, bool value) {
+  self->m_byteSwap = value;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 11)

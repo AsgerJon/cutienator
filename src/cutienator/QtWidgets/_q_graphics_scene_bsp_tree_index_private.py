@@ -17,9 +17,12 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QGraphicsSceneIndexPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -54,7 +57,12 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   and that Python can call so far, 6 names in all: 'q_func',
   'purgeRemovedItems', 'invalidateSortCache', 'climbTree',
   'closestItemFirst_withCache', 'closestItemLast_withCache'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QGraphicsSceneBspTreeIndexPrivate that Python can read are attributes, 13
+  in all: 'bsp', 'sceneRect', 'bspTreeDepth', 'restartIndexTimer',
+  'regenerateIndex', 'lastItemCount', 'indexedItems', 'unindexedItems',
+  'untransformableItems', 'freeItemIndexes', 'purgePending',
+  'sortCacheEnabled', 'updatingSortCache'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -229,6 +237,24 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGraphicsSceneBspTreeIndexPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  bsp = Field()
+  sceneRect = Field()
+  bspTreeDepth = Field()
+  restartIndexTimer = Field()
+  regenerateIndex = Field()
+  lastItemCount = Field()
+  indexedItems = Field()
+  unindexedItems = Field()
+  untransformableItems = Field()
+  freeItemIndexes = Field()
+  purgePending = Field()
+  sortCacheEnabled = Field()
+  updatingSortCache = Field()
 
   #  Virtual Variables
 
@@ -236,9 +262,418 @@ class QGraphicsSceneBspTreeIndexPrivate(QGraphicsSceneIndexPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @bsp.GET
+  def _getBsp(self) -> QGraphicsSceneBspTree:
+    """
+    Reads Qt's data member 'QGraphicsSceneBspTree
+    QGraphicsSceneBspTreeIndexPrivate::bsp' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGraphicsSceneBspTreeIndexPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QGraphicsSceneBspTree
+    #      QGraphicsSceneBspTreeIndexPrivate::bsp
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate3bsp',
+    )
+    from . import QGraphicsSceneBspTree
+    return QGraphicsSceneBspTree._cuteInside(address, self)
+
+  @sceneRect.GET
+  def _getSceneRect(self) -> QRectF:
+    """
+    Reads Qt's data member 'QRectF
+    QGraphicsSceneBspTreeIndexPrivate::sceneRect' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsSceneBspTreeIndexPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QRectF
+    #      QGraphicsSceneBspTreeIndexPrivate::sceneRect
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate9sceneRect',
+    )
+    from ..QtCore import QRectF
+    return QRectF._cuteInside(address, self)
+
+  @bspTreeDepth.GET
+  def _getBspTreeDepth(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGraphicsSceneBspTreeIndexPrivate::bspTreeDepth'.
+    """
+    #  reads the data member int
+    #      QGraphicsSceneBspTreeIndexPrivate::bspTreeDepth
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate12bspTreeDepth',
+    )
+
+  @restartIndexTimer.GET
+  def _getRestartIndexTimer(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::restartIndexTimer'.
+    """
+    #  reads the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::restartIndexTimer
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate17restartIndexTimer',
+    )
+
+  @regenerateIndex.GET
+  def _getRegenerateIndex(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::regenerateIndex'.
+    """
+    #  reads the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::regenerateIndex
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate15regenerateIndex',
+    )
+
+  @lastItemCount.GET
+  def _getLastItemCount(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QGraphicsSceneBspTreeIndexPrivate::lastItemCount'.
+    """
+    #  reads the data member int
+    #      QGraphicsSceneBspTreeIndexPrivate::lastItemCount
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate13lastItemCount',
+    )
+
+  @indexedItems.GET
+  def _getIndexedItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::indexedItems' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QGraphicsSceneBspTreeIndexPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::indexedItems
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate12indexedItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @unindexedItems.GET
+  def _getUnindexedItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::unindexedItems' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGraphicsSceneBspTreeIndexPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::unindexedItems
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate14unindexedItems',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @untransformableItems.GET
+  def _getUntransformableItems(self) -> QList[QGraphicsItem]:
+    """
+    Reads Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::untransformableItems' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QGraphicsSceneBspTreeIndexPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QList<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::untransformableItems
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate20untransformableIte'
+        'ms',
+    )
+    from . import QGraphicsItem
+    return QList[QGraphicsItem]._cuteInside(address, self)
+
+  @freeItemIndexes.GET
+  def _getFreeItemIndexes(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int>
+    QGraphicsSceneBspTreeIndexPrivate::freeItemIndexes' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QGraphicsSceneBspTreeIndexPrivate. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QList<int>
+    #      QGraphicsSceneBspTreeIndexPrivate::freeItemIndexes
+    address = self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate15freeItemIndexes',
+    )
+    return QList[int]._cuteInside(address, self)
+
+  @purgePending.GET
+  def _getPurgePending(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::purgePending'.
+    """
+    #  reads the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::purgePending
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate12purgePending',
+    )
+
+  @sortCacheEnabled.GET
+  def _getSortCacheEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::sortCacheEnabled'.
+    """
+    #  reads the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::sortCacheEnabled
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate16sortCacheEnabled',
+    )
+
+  @updatingSortCache.GET
+  def _getUpdatingSortCache(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::updatingSortCache'.
+    """
+    #  reads the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::updatingSortCache
+    return self.uglySide.call(
+        'ritual_get_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @bsp.SET
+  def _setBsp(self, value: QGraphicsSceneBspTree) -> None:
+    """
+    Writes Qt's data member 'QGraphicsSceneBspTree
+    QGraphicsSceneBspTreeIndexPrivate::bsp'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsSceneBspTree
+    if not isinstance(value, QGraphicsSceneBspTree):
+      raise TypeException('bsp', value, QGraphicsSceneBspTree)
+    #  writes the data member QGraphicsSceneBspTree
+    #      QGraphicsSceneBspTreeIndexPrivate::bsp
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate3bsp',
+        self._valueOf(value),
+    )
+
+  @sceneRect.SET
+  def _setSceneRect(self, value: QRectF) -> None:
+    """
+    Writes Qt's data member 'QRectF
+    QGraphicsSceneBspTreeIndexPrivate::sceneRect'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QRectF
+    if not isinstance(value, QRectF):
+      raise TypeException('sceneRect', value, QRectF)
+    #  writes the data member QRectF
+    #      QGraphicsSceneBspTreeIndexPrivate::sceneRect
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate9sceneRect',
+        self._valueOf(value),
+    )
+
+  @bspTreeDepth.SET
+  def _setBspTreeDepth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGraphicsSceneBspTreeIndexPrivate::bspTreeDepth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('bspTreeDepth', value, int)
+    #  writes the data member int
+    #      QGraphicsSceneBspTreeIndexPrivate::bspTreeDepth
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate12bspTreeDepth',
+        value,
+    )
+
+  @restartIndexTimer.SET
+  def _setRestartIndexTimer(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::restartIndexTimer'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('restartIndexTimer', value, bool)
+    #  writes the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::restartIndexTimer
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate17restartIndexTimer',
+        value,
+    )
+
+  @regenerateIndex.SET
+  def _setRegenerateIndex(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::regenerateIndex'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('regenerateIndex', value, bool)
+    #  writes the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::regenerateIndex
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate15regenerateIndex',
+        value,
+    )
+
+  @lastItemCount.SET
+  def _setLastItemCount(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QGraphicsSceneBspTreeIndexPrivate::lastItemCount'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lastItemCount', value, int)
+    #  writes the data member int
+    #      QGraphicsSceneBspTreeIndexPrivate::lastItemCount
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate13lastItemCount',
+        value,
+    )
+
+  @indexedItems.SET
+  def _setIndexedItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::indexedItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('indexedItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::indexedItems
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate12indexedItems',
+        self._valueOf(value),
+    )
+
+  @unindexedItems.SET
+  def _setUnindexedItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::unindexedItems'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException('unindexedItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::unindexedItems
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate14unindexedItems',
+        self._valueOf(value),
+    )
+
+  @untransformableItems.SET
+  def _setUntransformableItems(self, value: QList[QGraphicsItem]) -> None:
+    """
+    Writes Qt's data member 'QList<QGraphicsItem *>
+    QGraphicsSceneBspTreeIndexPrivate::untransformableItems'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from . import QGraphicsItem
+    if isinstance(value, (list, tuple)):
+      value = QList[QGraphicsItem](value)
+    if not isinstance(value, QList[QGraphicsItem]):
+      raise TypeException(
+          'untransformableItems', value, QList[QGraphicsItem])
+    #  writes the data member QList<QGraphicsItem *>
+    #      QGraphicsSceneBspTreeIndexPrivate::untransformableItems
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate20untransformableIte'
+        'ms',
+        self._valueOf(value),
+    )
+
+  @freeItemIndexes.SET
+  def _setFreeItemIndexes(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int>
+    QGraphicsSceneBspTreeIndexPrivate::freeItemIndexes'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('freeItemIndexes', value, QList[int])
+    #  writes the data member QList<int>
+    #      QGraphicsSceneBspTreeIndexPrivate::freeItemIndexes
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate15freeItemIndexes',
+        self._valueOf(value),
+    )
+
+  @purgePending.SET
+  def _setPurgePending(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::purgePending'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('purgePending', value, bool)
+    #  writes the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::purgePending
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate12purgePending',
+        value,
+    )
+
+  @sortCacheEnabled.SET
+  def _setSortCacheEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::sortCacheEnabled'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('sortCacheEnabled', value, bool)
+    #  writes the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::sortCacheEnabled
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate16sortCacheEnabled',
+        value,
+    )
+
+  @updatingSortCache.SET
+  def _setUpdatingSortCache(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QGraphicsSceneBspTreeIndexPrivate::updatingSortCache'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('updatingSortCache', value, bool)
+    #  writes the data member bool
+    #      QGraphicsSceneBspTreeIndexPrivate::updatingSortCache
+    self.uglySide.call(
+        'ritual_set_33QGraphicsSceneBspTreeIndexPrivate17updatingSortCache',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

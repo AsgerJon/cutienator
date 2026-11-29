@@ -16,9 +16,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from . import QQuickAbstractAnimationPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -55,7 +58,12 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
   Every function of Qt's QQuickPropertyAnimationPrivate that has a ritual and
   that Python can call so far, 3 names in all: 'q_func',
   'animationCurrentLoopChanged', 'convertVariant'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QQuickPropertyAnimationPrivate that Python can read are attributes, 14 in
+  all: 'from_', 'to', 'target', 'propertyName', 'properties', 'exclude',
+  'defaultProperties', 'fromIsDefined', 'toIsDefined', 'ourPropertiesDirty',
+  'defaultToInterpolatorType', 'interpolatorType', 'duration', 'easing'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,6 +72,15 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
     *QQuickPropertyAnimationPrivate::q_func() const': takes in Python what
     'QQuickPropertyAnimation *QQuickPropertyAnimationPrivate::q_func()'
     takes.
+  - Qt's 'reads the data member QVariantAnimation::Interpolator
+    QQuickPropertyAnimationPrivate::interpolator': gives a type Python has no
+    way to take yet.
+  - Qt's 'reads the data member ExtendedInterpolator
+    QQuickPropertyAnimationPrivate::extendedInterpolator': gives a type
+    Python has no way to take yet.
+  - Qt's 'reads the data member QQuickStateActions *
+    QQuickPropertyAnimationPrivate::actions': gives
+    'QList<QQuickStateAction>', which has no cute class yet.
 
   What to expect
   --------------
@@ -129,6 +146,25 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickPropertyAnimationPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  from_ = Field()
+  to = Field()
+  target = Field()
+  propertyName = Field()
+  properties = Field()
+  exclude = Field()
+  defaultProperties = Field()
+  fromIsDefined = Field()
+  toIsDefined = Field()
+  ourPropertiesDirty = Field()
+  defaultToInterpolatorType = Field()
+  interpolatorType = Field()
+  duration = Field()
+  easing = Field()
 
   #  Virtual Variables
 
@@ -136,9 +172,413 @@ class QQuickPropertyAnimationPrivate(QQuickAbstractAnimationPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @from_.GET
+  def _getFrom_(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickPropertyAnimationPrivate::from' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPropertyAnimationPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVariant QQuickPropertyAnimationPrivate::from
+    address = self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate4from',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @to.GET
+  def _getTo(self) -> QVariant:
+    """
+    Reads Qt's data member 'QVariant QQuickPropertyAnimationPrivate::to' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQuickPropertyAnimationPrivate. It keeps this
+    object alive while it is held.
+    """
+    #  reads the data member QVariant QQuickPropertyAnimationPrivate::to
+    address = self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate2to',
+    )
+    from ..QtCore import QVariant
+    return QVariant._cuteInside(address, self)
+
+  @target.GET
+  def _getTarget(self) -> Optional[QObject]:
+    """
+    Reads Qt's data member 'QObject *
+    QQuickPropertyAnimationPrivate::target'.
+    """
+    #  reads the data member QObject * QQuickPropertyAnimationPrivate::target
+    address = self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate6target',
+    )
+    from ..QtCore import QObject
+    return QObject._cuteAt(address)
+
+  @propertyName.GET
+  def _getPropertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickPropertyAnimationPrivate::propertyName'.
+    """
+    #  reads the data member QString
+    #      QQuickPropertyAnimationPrivate::propertyName
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate12propertyName',
+    )
+
+  @properties.GET
+  def _getProperties(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickPropertyAnimationPrivate::properties'.
+    """
+    #  reads the data member QString
+    #      QQuickPropertyAnimationPrivate::properties
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate10properties',
+    )
+
+  @exclude.GET
+  def _getExclude(self) -> QList[QObject]:
+    """
+    Reads Qt's data member 'QList<QObject *>
+    QQuickPropertyAnimationPrivate::exclude' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickPropertyAnimationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<QObject *>
+    #      QQuickPropertyAnimationPrivate::exclude
+    address = self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate7exclude',
+    )
+    from ..QtCore import QObject
+    return QList[QObject]._cuteInside(address, self)
+
+  @defaultProperties.GET
+  def _getDefaultProperties(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQuickPropertyAnimationPrivate::defaultProperties'.
+    """
+    #  reads the data member QString
+    #      QQuickPropertyAnimationPrivate::defaultProperties
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate17defaultProperties',
+    )
+
+  @fromIsDefined.GET
+  def _getFromIsDefined(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::fromIsDefined'.
+    """
+    #  reads the data member bool
+    #      QQuickPropertyAnimationPrivate::fromIsDefined
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate13fromIsDefined',
+    )
+
+  @toIsDefined.GET
+  def _getToIsDefined(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::toIsDefined'.
+    """
+    #  reads the data member bool QQuickPropertyAnimationPrivate::toIsDefined
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate11toIsDefined',
+    )
+
+  @ourPropertiesDirty.GET
+  def _getOurPropertiesDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::ourPropertiesDirty'.
+    """
+    #  reads the data member bool
+    #      QQuickPropertyAnimationPrivate::ourPropertiesDirty
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate18ourPropertiesDirty',
+    )
+
+  @defaultToInterpolatorType.GET
+  def _getDefaultToInterpolatorType(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::defaultToInterpolatorType'.
+    """
+    #  reads the data member bool
+    #      QQuickPropertyAnimationPrivate::defaultToInterpolatorType
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate25defaultToInterpolator'
+        'Type',
+    )
+
+  @interpolatorType.GET
+  def _getInterpolatorType(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQuickPropertyAnimationPrivate::interpolatorType'.
+    """
+    #  reads the data member int
+    #      QQuickPropertyAnimationPrivate::interpolatorType
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate16interpolatorType',
+    )
+
+  @duration.GET
+  def _getDuration(self) -> int:
+    """
+    Reads Qt's data member 'int QQuickPropertyAnimationPrivate::duration'.
+    """
+    #  reads the data member int QQuickPropertyAnimationPrivate::duration
+    return self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate8duration',
+    )
+
+  @easing.GET
+  def _getEasing(self) -> QEasingCurve:
+    """
+    Reads Qt's data member 'QEasingCurve
+    QQuickPropertyAnimationPrivate::easing' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQuickPropertyAnimationPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QEasingCurve
+    #      QQuickPropertyAnimationPrivate::easing
+    address = self.uglySide.call(
+        'ritual_get_30QQuickPropertyAnimationPrivate6easing',
+    )
+    from ..QtCore import QEasingCurve
+    return QEasingCurve._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @from_.SET
+  def _setFrom_(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickPropertyAnimationPrivate::from'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('from_', value, QVariant)
+    #  writes the data member QVariant QQuickPropertyAnimationPrivate::from
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate4from',
+        self._valueOf(value),
+    )
+
+  @to.SET
+  def _setTo(self, value: QVariant) -> None:
+    """
+    Writes Qt's data member 'QVariant QQuickPropertyAnimationPrivate::to'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QVariant
+    if not isinstance(value, QVariant):
+      raise TypeException('to', value, QVariant)
+    #  writes the data member QVariant QQuickPropertyAnimationPrivate::to
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate2to',
+        self._valueOf(value),
+    )
+
+  @target.SET
+  def _setTarget(self, value: QObject) -> None:
+    """
+    Writes Qt's data member 'QObject *
+    QQuickPropertyAnimationPrivate::target'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if not isinstance(value, (QObject, NoneType)):
+      raise TypeException('target', value, QObject, NoneType)
+    #  writes the data member QObject *
+    #      QQuickPropertyAnimationPrivate::target
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate6target',
+        self._addressOf(value, 'QObject'),
+    )
+
+  @propertyName.SET
+  def _setPropertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickPropertyAnimationPrivate::propertyName'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('propertyName', value, str)
+    #  writes the data member QString
+    #      QQuickPropertyAnimationPrivate::propertyName
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate12propertyName', value,
+    )
+
+  @properties.SET
+  def _setProperties(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickPropertyAnimationPrivate::properties'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('properties', value, str)
+    #  writes the data member QString
+    #      QQuickPropertyAnimationPrivate::properties
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate10properties', value,
+    )
+
+  @exclude.SET
+  def _setExclude(self, value: QList[QObject]) -> None:
+    """
+    Writes Qt's data member 'QList<QObject *>
+    QQuickPropertyAnimationPrivate::exclude'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QObject
+    if isinstance(value, (list, tuple)):
+      value = QList[QObject](value)
+    if not isinstance(value, QList[QObject]):
+      raise TypeException('exclude', value, QList[QObject])
+    #  writes the data member QList<QObject *>
+    #      QQuickPropertyAnimationPrivate::exclude
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate7exclude',
+        self._valueOf(value),
+    )
+
+  @defaultProperties.SET
+  def _setDefaultProperties(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQuickPropertyAnimationPrivate::defaultProperties'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('defaultProperties', value, str)
+    #  writes the data member QString
+    #      QQuickPropertyAnimationPrivate::defaultProperties
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate17defaultProperties',
+        value,
+    )
+
+  @fromIsDefined.SET
+  def _setFromIsDefined(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::fromIsDefined'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('fromIsDefined', value, bool)
+    #  writes the data member bool
+    #      QQuickPropertyAnimationPrivate::fromIsDefined
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate13fromIsDefined', value,
+    )
+
+  @toIsDefined.SET
+  def _setToIsDefined(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::toIsDefined'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('toIsDefined', value, bool)
+    #  writes the data member bool
+    #      QQuickPropertyAnimationPrivate::toIsDefined
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate11toIsDefined', value,
+    )
+
+  @ourPropertiesDirty.SET
+  def _setOurPropertiesDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::ourPropertiesDirty'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('ourPropertiesDirty', value, bool)
+    #  writes the data member bool
+    #      QQuickPropertyAnimationPrivate::ourPropertiesDirty
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate18ourPropertiesDirty',
+        value,
+    )
+
+  @defaultToInterpolatorType.SET
+  def _setDefaultToInterpolatorType(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QQuickPropertyAnimationPrivate::defaultToInterpolatorType'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('defaultToInterpolatorType', value, bool)
+    #  writes the data member bool
+    #      QQuickPropertyAnimationPrivate::defaultToInterpolatorType
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate25defaultToInterpolator'
+        'Type',
+        value,
+    )
+
+  @interpolatorType.SET
+  def _setInterpolatorType(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int
+    QQuickPropertyAnimationPrivate::interpolatorType'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('interpolatorType', value, int)
+    #  writes the data member int
+    #      QQuickPropertyAnimationPrivate::interpolatorType
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate16interpolatorType',
+        value,
+    )
+
+  @duration.SET
+  def _setDuration(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuickPropertyAnimationPrivate::duration'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('duration', value, int)
+    #  writes the data member int QQuickPropertyAnimationPrivate::duration
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate8duration', value,
+    )
+
+  @easing.SET
+  def _setEasing(self, value: QEasingCurve) -> None:
+    """
+    Writes Qt's data member 'QEasingCurve
+    QQuickPropertyAnimationPrivate::easing'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QEasingCurve
+    if not isinstance(value, QEasingCurve):
+      raise TypeException('easing', value, QEasingCurve)
+    #  writes the data member QEasingCurve
+    #      QQuickPropertyAnimationPrivate::easing
+    self.uglySide.call(
+        'ritual_set_30QQuickPropertyAnimationPrivate6easing',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

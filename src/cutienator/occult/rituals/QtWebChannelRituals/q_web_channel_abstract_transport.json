@@ -29,6 +29,19 @@
     ],
     "ritual_take_QWebChannelAbstractTransport": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_list_make_QWebChannelAbstractTransport_ptr": ["address"],
+    "ritual_list_add_QWebChannelAbstractTransport_ptr": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QWebChannelAbstractTransport_ptr": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QWebChannelAbstractTransport_ptr": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QWebChannelAbstractTransport_ptr": [
+      "nothing", "address"
     ]
   }
 }

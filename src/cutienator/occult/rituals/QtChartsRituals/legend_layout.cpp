@@ -388,3 +388,123 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN12LegendLayout8removeAtEi(LegendLayout *self, int a0) {
   static_cast<OwnLegendLayout *>(self)->OwnLegendLayout::removeAt(a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QLegend * LegendLayout::m_legend
+extern "C" Q_DECL_EXPORT
+QLegend *ritual_get_12LegendLayout8m_legend(LegendLayout *self) {
+  return self->m_legend;
+}
+
+//  writes the data member QLegend * LegendLayout::m_legend
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout8m_legend(LegendLayout *self, QLegend *value) {
+  self->m_legend = value;
+}
+
+//  reads the data member qreal LegendLayout::m_offsetX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout9m_offsetX(LegendLayout *self) {
+  return self->m_offsetX;
+}
+
+//  writes the data member qreal LegendLayout::m_offsetX
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout9m_offsetX(LegendLayout *self, qreal value) {
+  self->m_offsetX = value;
+}
+
+//  reads the data member qreal LegendLayout::m_offsetY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout9m_offsetY(LegendLayout *self) {
+  return self->m_offsetY;
+}
+
+//  writes the data member qreal LegendLayout::m_offsetY
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout9m_offsetY(LegendLayout *self, qreal value) {
+  self->m_offsetY = value;
+}
+
+//  reads the data member qreal LegendLayout::m_minOffsetX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout12m_minOffsetX(LegendLayout *self) {
+  return self->m_minOffsetX;
+}
+
+//  writes the data member qreal LegendLayout::m_minOffsetX
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout12m_minOffsetX(
+    LegendLayout *self,
+    qreal value) {
+  self->m_minOffsetX = value;
+}
+
+//  reads the data member qreal LegendLayout::m_minOffsetY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout12m_minOffsetY(LegendLayout *self) {
+  return self->m_minOffsetY;
+}
+
+//  writes the data member qreal LegendLayout::m_minOffsetY
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout12m_minOffsetY(
+    LegendLayout *self,
+    qreal value) {
+  self->m_minOffsetY = value;
+}
+
+//  reads the data member qreal LegendLayout::m_maxOffsetX
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout12m_maxOffsetX(LegendLayout *self) {
+  return self->m_maxOffsetX;
+}
+
+//  writes the data member qreal LegendLayout::m_maxOffsetX
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout12m_maxOffsetX(
+    LegendLayout *self,
+    qreal value) {
+  self->m_maxOffsetX = value;
+}
+
+//  reads the data member qreal LegendLayout::m_maxOffsetY
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout12m_maxOffsetY(LegendLayout *self) {
+  return self->m_maxOffsetY;
+}
+
+//  writes the data member qreal LegendLayout::m_maxOffsetY
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout12m_maxOffsetY(
+    LegendLayout *self,
+    qreal value) {
+  self->m_maxOffsetY = value;
+}
+
+//  reads the data member qreal LegendLayout::m_width
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout7m_width(LegendLayout *self) {
+  return self->m_width;
+}
+
+//  writes the data member qreal LegendLayout::m_width
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout7m_width(LegendLayout *self, qreal value) {
+  self->m_width = value;
+}
+
+//  reads the data member qreal LegendLayout::m_height
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_12LegendLayout8m_height(LegendLayout *self) {
+  return self->m_height;
+}
+
+//  writes the data member qreal LegendLayout::m_height
+extern "C" Q_DECL_EXPORT
+void ritual_set_12LegendLayout8m_height(LegendLayout *self, qreal value) {
+  self->m_height = value;
+}

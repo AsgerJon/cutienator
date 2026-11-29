@@ -397,3 +397,213 @@ void ritual_ZN15DomResourceIcon22clearElementSelectedOnEv(
     DomResourceIcon *self) {
   self->clearElementSelectedOn();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString DomResourceIcon::m_text
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomResourceIcon6m_text(DomResourceIcon *self) {
+  return new QString(self->m_text);
+}
+
+//  writes the data member QString DomResourceIcon::m_text
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon6m_text(
+    DomResourceIcon *self,
+    const QString *value) {
+  self->m_text = *value;
+}
+
+//  reads the data member QString DomResourceIcon::m_attr_theme
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomResourceIcon12m_attr_theme(DomResourceIcon *self) {
+  return new QString(self->m_attr_theme);
+}
+
+//  writes the data member QString DomResourceIcon::m_attr_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon12m_attr_theme(
+    DomResourceIcon *self,
+    const QString *value) {
+  self->m_attr_theme = *value;
+}
+
+//  reads the data member bool DomResourceIcon::m_has_attr_theme
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15DomResourceIcon16m_has_attr_theme(DomResourceIcon *self) {
+  return self->m_has_attr_theme;
+}
+
+//  writes the data member bool DomResourceIcon::m_has_attr_theme
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon16m_has_attr_theme(
+    DomResourceIcon *self,
+    bool value) {
+  self->m_has_attr_theme = value;
+}
+
+//  reads the data member QString DomResourceIcon::m_attr_resource
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_15DomResourceIcon15m_attr_resource(
+    DomResourceIcon *self) {
+  return new QString(self->m_attr_resource);
+}
+
+//  writes the data member QString DomResourceIcon::m_attr_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon15m_attr_resource(
+    DomResourceIcon *self,
+    const QString *value) {
+  self->m_attr_resource = *value;
+}
+
+//  reads the data member bool DomResourceIcon::m_has_attr_resource
+extern "C" Q_DECL_EXPORT
+bool ritual_get_15DomResourceIcon19m_has_attr_resource(
+    DomResourceIcon *self) {
+  return self->m_has_attr_resource;
+}
+
+//  writes the data member bool DomResourceIcon::m_has_attr_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon19m_has_attr_resource(
+    DomResourceIcon *self,
+    bool value) {
+  self->m_has_attr_resource = value;
+}
+
+//  reads the data member uint DomResourceIcon::m_children
+extern "C" Q_DECL_EXPORT
+uint ritual_get_15DomResourceIcon10m_children(DomResourceIcon *self) {
+  return self->m_children;
+}
+
+//  writes the data member uint DomResourceIcon::m_children
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon10m_children(
+    DomResourceIcon *self,
+    uint value) {
+  self->m_children = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_normalOff
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon11m_normalOff(
+    DomResourceIcon *self) {
+  return self->m_normalOff;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_normalOff
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon11m_normalOff(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_normalOff = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_normalOn
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon10m_normalOn(
+    DomResourceIcon *self) {
+  return self->m_normalOn;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_normalOn
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon10m_normalOn(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_normalOn = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_disabledOff
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon13m_disabledOff(
+    DomResourceIcon *self) {
+  return self->m_disabledOff;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_disabledOff
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon13m_disabledOff(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_disabledOff = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_disabledOn
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon12m_disabledOn(
+    DomResourceIcon *self) {
+  return self->m_disabledOn;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_disabledOn
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon12m_disabledOn(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_disabledOn = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_activeOff
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon11m_activeOff(
+    DomResourceIcon *self) {
+  return self->m_activeOff;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_activeOff
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon11m_activeOff(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_activeOff = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_activeOn
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon10m_activeOn(
+    DomResourceIcon *self) {
+  return self->m_activeOn;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_activeOn
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon10m_activeOn(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_activeOn = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_selectedOff
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon13m_selectedOff(
+    DomResourceIcon *self) {
+  return self->m_selectedOff;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_selectedOff
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon13m_selectedOff(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_selectedOff = value;
+}
+
+//  reads the data member DomResourcePixmap * DomResourceIcon::m_selectedOn
+extern "C" Q_DECL_EXPORT
+DomResourcePixmap *ritual_get_15DomResourceIcon12m_selectedOn(
+    DomResourceIcon *self) {
+  return self->m_selectedOn;
+}
+
+//  writes the data member DomResourcePixmap * DomResourceIcon::m_selectedOn
+extern "C" Q_DECL_EXPORT
+void ritual_set_15DomResourceIcon12m_selectedOn(
+    DomResourceIcon *self,
+    DomResourcePixmap *value) {
+  self->m_selectedOn = value;
+}

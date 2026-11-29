@@ -6,6 +6,13 @@
   "sigils": {
     "ritual_ZN18QRangeModelDetails17ConnectionStorageD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN18QRangeModelDetails17ConnectionStorageC1Ev": ["address"],
+    "ritual_get_18QRangeModelDetails17ConnectionStorage7context": [
+      "address", "address"
+    ],
+    "ritual_set_18QRangeModelDetails17ConnectionStorage7context": [
+      "nothing", "address", "address"
     ]
   }
 }

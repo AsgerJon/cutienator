@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..occult import Rituals
@@ -39,7 +41,10 @@ class QColorMaskPrivate(Qt3DRender.QRenderStatePrivate):
 
   Every function of Qt's Qt3DRender::QColorMaskPrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  Qt3DRender::QColorMaskPrivate that Python can read are attributes, 4 in
+  all: 'm_redMasked', 'm_greenMasked', 'm_blueMasked', 'm_alphaMasked'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,6 +88,15 @@ class QColorMaskPrivate(Qt3DRender.QRenderStatePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::QColorMaskPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_redMasked = Field()
+  m_greenMasked = Field()
+  m_blueMasked = Field()
+  m_alphaMasked = Field()
 
   #  Virtual Variables
 
@@ -90,9 +104,113 @@ class QColorMaskPrivate(Qt3DRender.QRenderStatePrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_redMasked.GET
+  def _getM_redMasked(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DRender::QColorMaskPrivate::m_redMasked'.
+    """
+    #  reads the data member bool Qt3DRender::QColorMaskPrivate::m_redMasked
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QColorMaskPrivate11m_redMasked',
+    )
+
+  @m_greenMasked.GET
+  def _getM_greenMasked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_greenMasked'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QColorMaskPrivate::m_greenMasked
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QColorMaskPrivate13m_greenMasked',
+    )
+
+  @m_blueMasked.GET
+  def _getM_blueMasked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_blueMasked'.
+    """
+    #  reads the data member bool Qt3DRender::QColorMaskPrivate::m_blueMasked
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QColorMaskPrivate12m_blueMasked',
+    )
+
+  @m_alphaMasked.GET
+  def _getM_alphaMasked(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_alphaMasked'.
+    """
+    #  reads the data member bool
+    #      Qt3DRender::QColorMaskPrivate::m_alphaMasked
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender17QColorMaskPrivate13m_alphaMasked',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_redMasked.SET
+  def _setM_redMasked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_redMasked'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_redMasked', value, bool)
+    #  writes the data member bool Qt3DRender::QColorMaskPrivate::m_redMasked
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QColorMaskPrivate11m_redMasked', value,
+    )
+
+  @m_greenMasked.SET
+  def _setM_greenMasked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_greenMasked'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_greenMasked', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QColorMaskPrivate::m_greenMasked
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QColorMaskPrivate13m_greenMasked', value,
+    )
+
+  @m_blueMasked.SET
+  def _setM_blueMasked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_blueMasked'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blueMasked', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QColorMaskPrivate::m_blueMasked
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QColorMaskPrivate12m_blueMasked', value,
+    )
+
+  @m_alphaMasked.SET
+  def _setM_alphaMasked(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DRender::QColorMaskPrivate::m_alphaMasked'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_alphaMasked', value, bool)
+    #  writes the data member bool
+    #      Qt3DRender::QColorMaskPrivate::m_alphaMasked
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender17QColorMaskPrivate13m_alphaMasked', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

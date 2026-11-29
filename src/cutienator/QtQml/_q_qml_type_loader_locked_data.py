@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -41,7 +43,9 @@ class QQmlTypeLoaderLockedData(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QQmlTypeLoaderLockedData that has a ritual and that
   Python can call so far, 3 names in all: 'thread', 'engine',
   'isCurrentJsEngineThread'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's QQmlTypeLoaderLockedData that Python
+  can read are attributes, 2 in all: 'm_engine', 'm_thread'; see the section
+  'NAMESPACE'.
 
   What has no ritual
   ------------------
@@ -87,12 +91,46 @@ class QQmlTypeLoaderLockedData(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlTypeLoaderLockedData, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_engine = Field()
+  m_thread = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.GET
+  def _getM_engine(self) -> Optional[QV4.ExecutionEngine]:
+    """
+    Reads Qt's data member 'QV4::ExecutionEngine *
+    QQmlTypeLoaderLockedData::m_engine'.
+    """
+    #  reads the data member QV4::ExecutionEngine *
+    #      QQmlTypeLoaderLockedData::m_engine
+    address = self.uglySide.call(
+        'ritual_get_24QQmlTypeLoaderLockedData8m_engine',
+    )
+    return QV4.ExecutionEngine._cuteAt(address)
+
+  @m_thread.GET
+  def _getM_thread(self) -> Optional[QQmlTypeLoaderThread]:
+    """
+    Reads Qt's data member 'QQmlTypeLoaderThread *
+    QQmlTypeLoaderLockedData::m_thread'.
+    """
+    #  reads the data member QQmlTypeLoaderThread *
+    #      QQmlTypeLoaderLockedData::m_thread
+    address = self.uglySide.call(
+        'ritual_get_24QQmlTypeLoaderLockedData8m_thread',
+    )
+    from . import QQmlTypeLoaderThread
+    return QQmlTypeLoaderThread._cuteAt(address)
 
   def thread(self) -> Optional[QQmlTypeLoaderThread]:
     """
@@ -153,6 +191,39 @@ class QQmlTypeLoaderLockedData(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_engine.SET
+  def _setM_engine(self, value: QV4.ExecutionEngine) -> None:
+    """
+    Writes Qt's data member 'QV4::ExecutionEngine *
+    QQmlTypeLoaderLockedData::m_engine'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, (QV4.ExecutionEngine, NoneType)):
+      raise TypeException('m_engine', value, QV4.ExecutionEngine, NoneType)
+    #  writes the data member QV4::ExecutionEngine *
+    #      QQmlTypeLoaderLockedData::m_engine
+    self.uglySide.call(
+        'ritual_set_24QQmlTypeLoaderLockedData8m_engine',
+        self._addressOf(value),
+    )
+
+  @m_thread.SET
+  def _setM_thread(self, value: QQmlTypeLoaderThread) -> None:
+    """
+    Writes Qt's data member 'QQmlTypeLoaderThread *
+    QQmlTypeLoaderLockedData::m_thread'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QQmlTypeLoaderThread
+    if not isinstance(value, (QQmlTypeLoaderThread, NoneType)):
+      raise TypeException('m_thread', value, QQmlTypeLoaderThread, NoneType)
+    #  writes the data member QQmlTypeLoaderThread *
+    #      QQmlTypeLoaderLockedData::m_thread
+    self.uglySide.call(
+        'ritual_set_24QQmlTypeLoaderLockedData8m_thread',
+        self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

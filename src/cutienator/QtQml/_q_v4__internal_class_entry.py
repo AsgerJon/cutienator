@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..cute import CuteMixin, MetaCute
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
+from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 
 class InternalClassEntry(CuteMixin, metaclass=MetaCute):
@@ -30,8 +36,10 @@ class InternalClassEntry(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QV4::InternalClassEntry that has a ritual and that
-  Python can call so far, 1 name in all: 'isValid'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  Python can call so far, 1 name in all: 'isValid'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QV4::InternalClassEntry that Python can read are attributes, 3 in all:
+  'index', 'setterIndex', 'attributes'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,12 +84,53 @@ class InternalClassEntry(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::InternalClassEntry, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  index = Field()
+  setterIndex = Field()
+  attributes = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @index.GET
+  def _getIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::InternalClassEntry::index'.
+    """
+    #  reads the data member uint QV4::InternalClassEntry::index
+    return self.uglySide.call('ritual_get_3QV418InternalClassEntry5index')
+
+  @setterIndex.GET
+  def _getSetterIndex(self) -> int:
+    """
+    Reads Qt's data member 'uint QV4::InternalClassEntry::setterIndex'.
+    """
+    #  reads the data member uint QV4::InternalClassEntry::setterIndex
+    return self.uglySide.call(
+        'ritual_get_3QV418InternalClassEntry11setterIndex',
+    )
+
+  @attributes.GET
+  def _getAttributes(self) -> QV4.PropertyAttributes:
+    """
+    Reads Qt's data member 'QV4::PropertyAttributes
+    QV4::InternalClassEntry::attributes' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QV4::InternalClassEntry. It keeps this object alive while it is held.
+    """
+    #  reads the data member PropertyAttributes
+    #      QV4::InternalClassEntry::attributes
+    address = self.uglySide.call(
+        'ritual_get_3QV418InternalClassEntry10attributes',
+    )
+    return QV4.PropertyAttributes._cuteInside(address, self)
 
   def isValid(self) -> bool:
     """
@@ -97,6 +146,46 @@ class InternalClassEntry(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @index.SET
+  def _setIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::InternalClassEntry::index'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('index', value, int)
+    #  writes the data member uint QV4::InternalClassEntry::index
+    self.uglySide.call('ritual_set_3QV418InternalClassEntry5index', value)
+
+  @setterIndex.SET
+  def _setSetterIndex(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QV4::InternalClassEntry::setterIndex'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('setterIndex', value, int)
+    #  writes the data member uint QV4::InternalClassEntry::setterIndex
+    self.uglySide.call(
+        'ritual_set_3QV418InternalClassEntry11setterIndex', value,
+    )
+
+  @attributes.SET
+  def _setAttributes(self, value: QV4.PropertyAttributes) -> None:
+    """
+    Writes Qt's data member 'QV4::PropertyAttributes
+    QV4::InternalClassEntry::attributes'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, QV4.PropertyAttributes):
+      raise TypeException('attributes', value, QV4.PropertyAttributes)
+    #  writes the data member PropertyAttributes
+    #      QV4::InternalClassEntry::attributes
+    self.uglySide.call(
+        'ritual_set_3QV418InternalClassEntry10attributes',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -105,9 +194,59 @@ class InternalClassEntry(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> InternalClassEntry:
+    """
+    Gives a new QV4::InternalClassEntry made by Qt's copy constructor: a C++
+    QV4::InternalClassEntry of its own, which Python owns, holding what this
+    one holds.
+    """
+    return InternalClassEntry(self)
+
+  def __deepcopy__(self, memo: dict) -> InternalClassEntry:
+    """As '__copy__': C++ copies a QV4::InternalClassEntry whole."""
+    return InternalClassEntry(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::InternalClassEntry::InternalClassEntry()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-internalclassentry.html#InternalClassEntry
+    """
+    #  QV4::InternalClassEntry::InternalClassEntry()
+    self._noteCreation(InternalClassEntry, lambda: Rituals.call(
+        'ritual_ZN3QV418InternalClassEntryC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: InternalClassEntry) -> None:
+    """
+    Notes what was given, for Qt's
+    'QV4::InternalClassEntry::InternalClassEntry(const
+    QV4::InternalClassEntry &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qv4-internalclassentry.html#InternalClassEntry
+
+    Parameters
+    ----------
+
+    other : InternalClassEntry
+      Passed on as a value: Qt reads the C++ QV4::InternalClassEntry, which
+      stays Python's own.
+    """
+    #  QV4::InternalClassEntry::InternalClassEntry(const
+    #      QV4::InternalClassEntry &other)
+    self._noteCreation(InternalClassEntry, lambda: Rituals.call(
+        'ritual_ZN3QV418InternalClassEntryC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

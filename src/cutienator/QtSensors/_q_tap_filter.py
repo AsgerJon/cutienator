@@ -15,7 +15,7 @@ from ..cute import WAIT
 from . import QSensorFilter
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QSensorReading, QTapReading
 else:
@@ -45,6 +45,13 @@ class QTapFilter(QSensorFilter):
   call so far, 1 name in all: 'filter'. None can be made from Python: one
   comes out of a function of another class that gives one back.
 
+  What has no ritual
+  ------------------
+
+  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
+  make one, and the C++ class of ours does not fill in every function it
+  leaves open.
+
   What to expect
   --------------
 
@@ -55,6 +62,9 @@ class QTapFilter(QSensorFilter):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTapFilter.
+  - Each name of Qt's QTapFilter that has no cute function yet, '__init__',
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,6 +120,19 @@ class QTapFilter(QSensorFilter):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @staticmethod
+  def __init__(*__, **_) -> Never:
+    """
+    Qt's 'QTapFilter::QTapFilter()': the class is abstract, so C++ cannot
+    make one, and the C++ class of ours does not fill in every function it
+    leaves open.
+    """
+    raise NotImplementedError(
+        "'QTapFilter.__init__' has no cute function yet. Qt's "
+        "'QTapFilter::QTapFilter()': the class is abstract, so C++ cannot "
+        "make one, and the C++ class of ours does not fill in every "
+        "function it leaves open.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

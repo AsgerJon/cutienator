@@ -39,3 +39,25 @@ void ritual_ZN21QItemSelectionForeignD1Ev(QItemSelectionForeign *self) {
 }
 
 #endif  // QT_CONFIG(qml_itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(qml_itemmodel)
+
+//  QItemSelectionForeign::QItemSelectionForeign()
+extern "C" Q_DECL_EXPORT
+QItemSelectionForeign *ritual_ZN21QItemSelectionForeignC1Ev() {
+  return new QItemSelectionForeign();
+}
+
+//  QItemSelectionForeign::QItemSelectionForeign(const QItemSelectionForeign
+//      &other)
+extern "C" Q_DECL_EXPORT
+QItemSelectionForeign *ritual_ZN21QItemSelectionForeignC1ERKS_(
+    const QItemSelectionForeign *other) {
+  return new QItemSelectionForeign(*other);
+}
+
+#endif  // QT_CONFIG(qml_itemmodel)

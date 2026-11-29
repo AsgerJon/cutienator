@@ -178,6 +178,100 @@
     "ritual_own_ZN13QPhysicsWorld10classBeginEv": ["nothing", "address"],
     "ritual_own_ZN13QPhysicsWorld17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_13QPhysicsWorld8m_joints": ["address", "address"],
+    "ritual_set_13QPhysicsWorld8m_joints": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsWorld17m_newPhysicsNodes": ["address", "address"],
+    "ritual_set_13QPhysicsWorld17m_newPhysicsNodes": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld9m_gravity": ["address", "address"],
+    "ritual_set_13QPhysicsWorld9m_gravity": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsWorld15m_typicalLength": ["float", "address"],
+    "ritual_set_13QPhysicsWorld15m_typicalLength": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QPhysicsWorld14m_typicalSpeed": ["float", "address"],
+    "ritual_set_13QPhysicsWorld14m_typicalSpeed": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QPhysicsWorld16m_defaultDensity": ["float", "address"],
+    "ritual_set_13QPhysicsWorld16m_defaultDensity": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QPhysicsWorld13m_minTimestep": ["float", "address"],
+    "ritual_set_13QPhysicsWorld13m_minTimestep": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QPhysicsWorld13m_maxTimestep": ["float", "address"],
+    "ritual_set_13QPhysicsWorld13m_maxTimestep": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QPhysicsWorld9m_running": ["bool", "address"],
+    "ritual_set_13QPhysicsWorld9m_running": ["nothing", "address", "bool"],
+    "ritual_get_13QPhysicsWorld16m_forceDebugDraw": ["bool", "address"],
+    "ritual_set_13QPhysicsWorld16m_forceDebugDraw": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld24m_hasIndividualDebugDraw": [
+      "bool", "address"
+    ],
+    "ritual_set_13QPhysicsWorld24m_hasIndividualDebugDraw": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld20m_physicsInitialized": ["bool", "address"],
+    "ritual_set_13QPhysicsWorld20m_physicsInitialized": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld11m_enableCCD": ["bool", "address"],
+    "ritual_set_13QPhysicsWorld11m_enableCCD": ["nothing", "address", "bool"],
+    "ritual_get_13QPhysicsWorld7m_physx": ["address", "address"],
+    "ritual_set_13QPhysicsWorld7m_physx": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsWorld10m_viewport": ["address", "address"],
+    "ritual_set_13QPhysicsWorld10m_viewport": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld16m_debugMaterials": ["address", "address"],
+    "ritual_set_13QPhysicsWorld16m_debugMaterials": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld15m_frameAnimator": ["address", "address"],
+    "ritual_set_13QPhysicsWorld15m_frameAnimator": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld7m_scene": ["address", "address"],
+    "ritual_set_13QPhysicsWorld7m_scene": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsWorld16m_inDesignStudio": ["bool", "address"],
+    "ritual_set_13QPhysicsWorld16m_inDesignStudio": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld12m_numThreads": ["int", "address"],
+    "ritual_set_13QPhysicsWorld12m_numThreads": ["nothing", "address", "int"],
+    "ritual_get_13QPhysicsWorld36m_reportKinematicKinematicCollisions": [
+      "bool", "address"
+    ],
+    "ritual_set_13QPhysicsWorld36m_reportKinematicKinematicCollisions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld33m_reportStaticKinematicCollisions": [
+      "bool", "address"
+    ],
+    "ritual_set_13QPhysicsWorld33m_reportStaticKinematicCollisions": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_13QPhysicsWorld7m_timer": ["address", "address"],
+    "ritual_set_13QPhysicsWorld7m_timer": ["nothing", "address", "address"],
+    "ritual_get_13QPhysicsWorld14m_currTimeStep": ["float", "address"],
+    "ritual_set_13QPhysicsWorld14m_currTimeStep": [
+      "nothing", "address", "float"
+    ],
+    "ritual_get_13QPhysicsWorld14m_frameTimings": ["address", "address"],
+    "ritual_set_13QPhysicsWorld14m_frameTimings": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_13QPhysicsWorld14m_frameFetched": ["bool", "address"],
+    "ritual_set_13QPhysicsWorld14m_frameFetched": [
+      "nothing", "address", "bool"
     ]
   }
 }

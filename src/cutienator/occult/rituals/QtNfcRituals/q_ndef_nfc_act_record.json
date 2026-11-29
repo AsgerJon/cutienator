@@ -11,6 +11,7 @@
       "nothing", "address", "int"
     ],
     "ritual_ZNK17QNdefNfcActRecord6actionEv": ["int", "address"],
-    "ritual_ZN17QNdefNfcActRecordD1Ev": ["nothing", "address"]
+    "ritual_ZN17QNdefNfcActRecordD1Ev": ["nothing", "address"],
+    "ritual_ZN17QNdefNfcActRecordC1ERKS_": ["address", "address"]
   }
 }

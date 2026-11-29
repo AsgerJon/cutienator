@@ -16,7 +16,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,8 +55,9 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   'integerValue', 'tryIntegerConversion', 'toBoolean', 'toInt32',
   'asReturnedValue', 'fromReturnedValue', 'emptyValue', 'fromBoolean',
   'fromInt32', 'undefinedValue', 'nullValue', 'fromDouble', 'fromUInt32',
-  'toInteger', 'toUInt32', 'setM'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'toInteger', 'toUInt32', 'setM'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QV4::StaticValue that Python can read
+  are attributes, 1 in all: '_val'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,7 +72,7 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  8 of the 68 functions Qt declares: 6 a template; 2 takes or gives a type
+  8 of the 69 functions Qt declares: 6 a template; 2 takes or gives a type
   that cannot be passed yet.
 
   What to expect
@@ -480,12 +483,26 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QV4::StaticValue, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  _val = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @_val.GET
+  def _getVal(self) -> int:
+    """
+    Reads Qt's data member 'quint64 QV4::StaticValue::_val'.
+    """
+    #  reads the data member quint64 QV4::StaticValue::_val
+    return self.uglySide.call('ritual_get_3QV411StaticValue4_val')
 
   def rawValue(self) -> int:
     """
@@ -810,6 +827,17 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @_val.SET
+  def _setVal(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint64 QV4::StaticValue::_val'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('_val', value, int)
+    #  writes the data member quint64 QV4::StaticValue::_val
+    self.uglySide.call('ritual_set_3QV411StaticValue4_val', value)
+
   @overload(int)
   def setRawValue(self, raw: int) -> None:
     """
@@ -934,6 +962,18 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> StaticValue:
+    """
+    Gives a new QV4::StaticValue made by Qt's copy constructor: a C++
+    QV4::StaticValue of its own, which Python owns, holding what this one
+    holds.
+    """
+    return StaticValue(self)
+
+  def __deepcopy__(self, memo: dict) -> StaticValue:
+    """As '__copy__': C++ copies a QV4::StaticValue whole."""
+    return StaticValue(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -968,6 +1008,26 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     #  QV4::StaticValue::StaticValue(quint64 val)
     self._noteCreation(StaticValue, lambda: Rituals.call(
         'ritual_ZN3QV411StaticValueC1Ey', val,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: StaticValue) -> None:
+    """
+    Notes what was given, for Qt's 'QV4::StaticValue::StaticValue(const
+    QV4::StaticValue &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qv4-staticvalue.html#StaticValue
+
+    Parameters
+    ----------
+
+    other : StaticValue
+      Passed on as a value: Qt reads the C++ QV4::StaticValue, which stays
+      Python's own.
+    """
+    #  QV4::StaticValue::StaticValue(const QV4::StaticValue &other)
+    self._noteCreation(StaticValue, lambda: Rituals.call(
+        'ritual_ZN3QV411StaticValueC1ERKS0_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

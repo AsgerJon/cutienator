@@ -10,6 +10,9 @@
     ],
     "ritual_ZN38QOpenGLFunctions_3_3_DeprecatedBackendD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QOpenGLFunctions_3_3_DeprecatedBackendC1ERKS_": [
+      "address", "address"
     ]
   }
 }

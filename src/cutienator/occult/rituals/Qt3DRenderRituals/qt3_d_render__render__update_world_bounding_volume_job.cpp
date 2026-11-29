@@ -36,3 +36,24 @@ void ritual_own_ZN10Qt3DRender6Render28UpdateWorldBoundingVolumeJob3runEv(
     Qt3DRender::Render::UpdateWorldBoundingVolumeJob *self) {
   self->Qt3DRender::Render::UpdateWorldBoundingVolumeJob::run();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member EntityManager *
+//      Qt3DRender::Render::UpdateWorldBoundingVolumeJob::m_manager
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::EntityManager *ritual_get_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_manager(
+    Qt3DRender::Render::UpdateWorldBoundingVolumeJob *self) {
+  return self->m_manager;
+}
+
+//  writes the data member EntityManager *
+//      Qt3DRender::Render::UpdateWorldBoundingVolumeJob::m_manager
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_manager(
+    Qt3DRender::Render::UpdateWorldBoundingVolumeJob *self,
+    Qt3DRender::Render::EntityManager *value) {
+  self->m_manager = value;
+}

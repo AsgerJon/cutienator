@@ -14,7 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class Fraction(CuteMixin, metaclass=MetaCute):
@@ -29,8 +35,10 @@ class Fraction(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's Fraction yet. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  No function of Qt's Fraction yet. It can be made from Python, in 2 ways;
+  see '__init__'. The data members of Qt's Fraction that Python can read are
+  attributes, 2 in all: 'numerator', 'denominator'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -72,6 +80,13 @@ class Fraction(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Fraction, each read and written by rituals of
+  #  its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  numerator = Field()
+  denominator = Field()
 
   #  Virtual Variables
 
@@ -79,9 +94,47 @@ class Fraction(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @numerator.GET
+  def _getNumerator(self) -> int:
+    """
+    Reads Qt's data member 'int Fraction::numerator'.
+    """
+    #  reads the data member int Fraction::numerator
+    return self.uglySide.call('ritual_get_8Fraction9numerator')
+
+  @denominator.GET
+  def _getDenominator(self) -> int:
+    """
+    Reads Qt's data member 'int Fraction::denominator'.
+    """
+    #  reads the data member int Fraction::denominator
+    return self.uglySide.call('ritual_get_8Fraction11denominator')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @numerator.SET
+  def _setNumerator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Fraction::numerator'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('numerator', value, int)
+    #  writes the data member int Fraction::numerator
+    self.uglySide.call('ritual_set_8Fraction9numerator', value)
+
+  @denominator.SET
+  def _setDenominator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int Fraction::denominator'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('denominator', value, int)
+    #  writes the data member int Fraction::denominator
+    self.uglySide.call('ritual_set_8Fraction11denominator', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,9 +144,53 @@ class Fraction(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Fraction:
+    """
+    Gives a new Fraction made by Qt's copy constructor: a C++ Fraction of its
+    own, which Python owns, holding what this one holds.
+    """
+    return Fraction(self)
+
+  def __deepcopy__(self, memo: dict) -> Fraction:
+    """As '__copy__': C++ copies a Fraction whole."""
+    return Fraction(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'Fraction::Fraction()', which is called at
+    the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/fraction.html#Fraction
+    """
+    #  Fraction::Fraction()
+    self._noteCreation(Fraction, lambda: Rituals.call(
+        'ritual_ZN8FractionC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Fraction) -> None:
+    """
+    Notes what was given, for Qt's 'Fraction::Fraction(const Fraction
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/fraction.html#Fraction
+
+    Parameters
+    ----------
+
+    other : Fraction
+      Passed on as a value: Qt reads the C++ Fraction, which stays Python's
+      own.
+    """
+    #  Fraction::Fraction(const Fraction &other)
+    self._noteCreation(Fraction, lambda: Rituals.call(
+        'ritual_ZN8FractionC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

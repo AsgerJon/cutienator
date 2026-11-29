@@ -58,3 +58,32 @@ void ritual_ZN23QScxmlExecutableContent10StateTable5ArrayD1Ev(
     QScxmlExecutableContent::StateTable::Array *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScxmlExecutableContent::StateTable::Array::Array(const
+//      QScxmlExecutableContent::StateTable::Array &other)
+extern "C" Q_DECL_EXPORT
+QScxmlExecutableContent::StateTable::Array *ritual_ZN23QScxmlExecutableContent10StateTable5ArrayC1ERKS1_(
+    const QScxmlExecutableContent::StateTable::Array *other) {
+  return new QScxmlExecutableContent::StateTable::Array(*other);
+}
+
+//  reads the data member const int *
+//      QScxmlExecutableContent::StateTable::Array::start
+extern "C" Q_DECL_EXPORT
+const int *ritual_get_23QScxmlExecutableContent10StateTable5Array5start(
+    QScxmlExecutableContent::StateTable::Array *self) {
+  return self->start;
+}
+
+//  writes the data member const int *
+//      QScxmlExecutableContent::StateTable::Array::start
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QScxmlExecutableContent10StateTable5Array5start(
+    QScxmlExecutableContent::StateTable::Array *self,
+    const int *value) {
+  self->start = value;
+}

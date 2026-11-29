@@ -156,3 +156,67 @@ QScrollPrepareEvent *ritual_own_ZNK19QScrollPrepareEvent5cloneEv(
     const QScrollPrepareEvent *self) {
   return self->QScrollPrepareEvent::clone();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QRectF QScrollPrepareEvent::m_contentPosRange
+extern "C" Q_DECL_EXPORT
+QRectF *ritual_get_19QScrollPrepareEvent17m_contentPosRange(
+    QScrollPrepareEvent *self) {
+  return &self->m_contentPosRange;
+}
+
+//  writes the data member QRectF QScrollPrepareEvent::m_contentPosRange
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QScrollPrepareEvent17m_contentPosRange(
+    QScrollPrepareEvent *self,
+    const QRectF *value) {
+  self->m_contentPosRange = *value;
+}
+
+//  reads the data member QSizeF QScrollPrepareEvent::m_viewportSize
+extern "C" Q_DECL_EXPORT
+QSizeF *ritual_get_19QScrollPrepareEvent14m_viewportSize(
+    QScrollPrepareEvent *self) {
+  return &self->m_viewportSize;
+}
+
+//  writes the data member QSizeF QScrollPrepareEvent::m_viewportSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QScrollPrepareEvent14m_viewportSize(
+    QScrollPrepareEvent *self,
+    const QSizeF *value) {
+  self->m_viewportSize = *value;
+}
+
+//  reads the data member QPointF QScrollPrepareEvent::m_startPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_19QScrollPrepareEvent10m_startPos(
+    QScrollPrepareEvent *self) {
+  return &self->m_startPos;
+}
+
+//  writes the data member QPointF QScrollPrepareEvent::m_startPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QScrollPrepareEvent10m_startPos(
+    QScrollPrepareEvent *self,
+    const QPointF *value) {
+  self->m_startPos = *value;
+}
+
+//  reads the data member QPointF QScrollPrepareEvent::m_contentPos
+extern "C" Q_DECL_EXPORT
+QPointF *ritual_get_19QScrollPrepareEvent12m_contentPos(
+    QScrollPrepareEvent *self) {
+  return &self->m_contentPos;
+}
+
+//  writes the data member QPointF QScrollPrepareEvent::m_contentPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QScrollPrepareEvent12m_contentPos(
+    QScrollPrepareEvent *self,
+    const QPointF *value) {
+  self->m_contentPos = *value;
+}

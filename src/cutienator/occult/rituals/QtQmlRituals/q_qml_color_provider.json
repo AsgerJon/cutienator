@@ -54,6 +54,8 @@
     ],
     "ritual_own_ZN17QQmlColorProvider4tintERK8QVariantS2_": [
       "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN17QQmlColorProviderC1Ev": ["address"],
+    "ritual_ZN17QQmlColorProviderC1ERKS_": ["address", "address"]
   }
 }

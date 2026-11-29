@@ -51,6 +51,22 @@
     ],
     "ritual_own_ZN26QQuickFileDialogTapHandler15wantsEventPointEPK13QPointerEventRK11QEventPoint": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_get_26QQuickFileDialogTapHandler7m_state": ["int", "address"],
+    "ritual_set_26QQuickFileDialogTapHandler7m_state": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickFileDialogTapHandler11m_sourceUrl": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickFileDialogTapHandler11m_sourceUrl": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickFileDialogTapHandler13m_longPressed": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickFileDialogTapHandler13m_longPressed": [
+      "nothing", "address", "bool"
     ]
   }
 }

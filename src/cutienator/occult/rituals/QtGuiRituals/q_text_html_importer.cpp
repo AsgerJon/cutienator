@@ -1173,3 +1173,215 @@ void ritual_drop_QTextHtmlImporter__QTextHtmlImporter_Table(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  QTextHtmlImporter::QTextHtmlImporter(const QTextHtmlImporter &other)
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter *ritual_ZN17QTextHtmlImporterC1ERKS_(
+    const QTextHtmlImporter *other) {
+  return new QTextHtmlImporter(*other);
+}
+
+//  reads the data member int QTextHtmlImporter::indent
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextHtmlImporter6indent(QTextHtmlImporter *self) {
+  return self->indent;
+}
+
+//  writes the data member int QTextHtmlImporter::indent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter6indent(
+    QTextHtmlImporter *self,
+    int value) {
+  self->indent = value;
+}
+
+//  reads the data member int QTextHtmlImporter::headingLevel
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextHtmlImporter12headingLevel(QTextHtmlImporter *self) {
+  return self->headingLevel;
+}
+
+//  writes the data member int QTextHtmlImporter::headingLevel
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter12headingLevel(
+    QTextHtmlImporter *self,
+    int value) {
+  self->headingLevel = value;
+}
+
+//  reads the data member QStringList QTextHtmlImporter::namedAnchors
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_17QTextHtmlImporter12namedAnchors(
+    QTextHtmlImporter *self) {
+  return &self->namedAnchors;
+}
+
+//  writes the data member QStringList QTextHtmlImporter::namedAnchors
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter12namedAnchors(
+    QTextHtmlImporter *self,
+    const QList<QString> *value) {
+  self->namedAnchors = *value;
+}
+
+//  reads the data member WhiteSpace
+//      QTextHtmlImporter::compressNextWhitespace
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter::WhiteSpace ritual_get_17QTextHtmlImporter22compressNextWhitespace(
+    QTextHtmlImporter *self) {
+  return self->compressNextWhitespace;
+}
+
+//  writes the data member WhiteSpace
+//      QTextHtmlImporter::compressNextWhitespace
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter22compressNextWhitespace(
+    QTextHtmlImporter *self,
+    QTextHtmlImporter::WhiteSpace value) {
+  self->compressNextWhitespace = value;
+}
+
+//  reads the data member QTextDocument * QTextHtmlImporter::doc
+extern "C" Q_DECL_EXPORT
+QTextDocument *ritual_get_17QTextHtmlImporter3doc(QTextHtmlImporter *self) {
+  return self->doc;
+}
+
+//  writes the data member QTextDocument * QTextHtmlImporter::doc
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter3doc(
+    QTextHtmlImporter *self,
+    QTextDocument *value) {
+  self->doc = value;
+}
+
+//  reads the data member QTextCursor QTextHtmlImporter::cursor
+extern "C" Q_DECL_EXPORT
+QTextCursor *ritual_get_17QTextHtmlImporter6cursor(QTextHtmlImporter *self) {
+  return &self->cursor;
+}
+
+//  writes the data member QTextCursor QTextHtmlImporter::cursor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter6cursor(
+    QTextHtmlImporter *self,
+    const QTextCursor *value) {
+  self->cursor = *value;
+}
+
+//  reads the data member QTextHtmlParserNode::WhiteSpaceMode
+//      QTextHtmlImporter::wsm
+extern "C" Q_DECL_EXPORT
+QTextHtmlParserNode::WhiteSpaceMode ritual_get_17QTextHtmlImporter3wsm(
+    QTextHtmlImporter *self) {
+  return self->wsm;
+}
+
+//  writes the data member QTextHtmlParserNode::WhiteSpaceMode
+//      QTextHtmlImporter::wsm
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter3wsm(
+    QTextHtmlImporter *self,
+    QTextHtmlParserNode::WhiteSpaceMode value) {
+  self->wsm = value;
+}
+
+//  reads the data member ImportMode QTextHtmlImporter::importMode
+extern "C" Q_DECL_EXPORT
+QTextHtmlImporter::ImportMode ritual_get_17QTextHtmlImporter10importMode(
+    QTextHtmlImporter *self) {
+  return self->importMode;
+}
+
+//  writes the data member ImportMode QTextHtmlImporter::importMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter10importMode(
+    QTextHtmlImporter *self,
+    QTextHtmlImporter::ImportMode value) {
+  self->importMode = value;
+}
+
+//  reads the data member bool QTextHtmlImporter::hasBlock
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTextHtmlImporter8hasBlock(QTextHtmlImporter *self) {
+  return self->hasBlock;
+}
+
+//  writes the data member bool QTextHtmlImporter::hasBlock
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter8hasBlock(
+    QTextHtmlImporter *self,
+    bool value) {
+  self->hasBlock = value;
+}
+
+//  reads the data member bool QTextHtmlImporter::forceBlockMerging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTextHtmlImporter17forceBlockMerging(
+    QTextHtmlImporter *self) {
+  return self->forceBlockMerging;
+}
+
+//  writes the data member bool QTextHtmlImporter::forceBlockMerging
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter17forceBlockMerging(
+    QTextHtmlImporter *self,
+    bool value) {
+  self->forceBlockMerging = value;
+}
+
+//  reads the data member bool QTextHtmlImporter::blockTagClosed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QTextHtmlImporter14blockTagClosed(
+    QTextHtmlImporter *self) {
+  return self->blockTagClosed;
+}
+
+//  writes the data member bool QTextHtmlImporter::blockTagClosed
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter14blockTagClosed(
+    QTextHtmlImporter *self,
+    bool value) {
+  self->blockTagClosed = value;
+}
+
+//  reads the data member int QTextHtmlImporter::currentNodeIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QTextHtmlImporter14currentNodeIdx(QTextHtmlImporter *self) {
+  return self->currentNodeIdx;
+}
+
+//  writes the data member int QTextHtmlImporter::currentNodeIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter14currentNodeIdx(
+    QTextHtmlImporter *self,
+    int value) {
+  self->currentNodeIdx = value;
+}
+
+//  reads the data member const QTextHtmlParserNode *
+//      QTextHtmlImporter::currentNode
+extern "C" Q_DECL_EXPORT
+const QTextHtmlParserNode *ritual_get_17QTextHtmlImporter11currentNode(
+    QTextHtmlImporter *self) {
+  return self->currentNode;
+}
+
+//  writes the data member const QTextHtmlParserNode *
+//      QTextHtmlImporter::currentNode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QTextHtmlImporter11currentNode(
+    QTextHtmlImporter *self,
+    const QTextHtmlParserNode *value) {
+  self->currentNode = value;
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

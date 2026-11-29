@@ -26,6 +26,20 @@
     "ritual_ZNK22QQuickLabsPlatformIconneERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN22QQuickLabsPlatformIconD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQuickLabsPlatformIconD1Ev": ["nothing", "address"],
+    "ritual_ZN22QQuickLabsPlatformIconC1Ev": ["address"],
+    "ritual_ZN22QQuickLabsPlatformIconC1ERKS_": ["address", "address"],
+    "ritual_get_22QQuickLabsPlatformIcon6m_mask": ["bool", "address"],
+    "ritual_set_22QQuickLabsPlatformIcon6m_mask": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_22QQuickLabsPlatformIcon8m_source": ["address", "address"],
+    "ritual_set_22QQuickLabsPlatformIcon8m_source": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QQuickLabsPlatformIcon6m_name": ["text", "address"],
+    "ritual_set_22QQuickLabsPlatformIcon6m_name": [
+      "nothing", "address", "text"
+    ]
   }
 }

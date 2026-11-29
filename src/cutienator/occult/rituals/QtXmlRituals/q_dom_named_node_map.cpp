@@ -151,3 +151,28 @@ QDomNamedNodeMap *ritual_ZN16QDomNamedNodeMapC1EP23QDomNamedNodeMapPrivate(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member QDomNamedNodeMapPrivate * QDomNamedNodeMap::impl
+extern "C" Q_DECL_EXPORT
+QDomNamedNodeMapPrivate *ritual_get_16QDomNamedNodeMap4impl(
+    QDomNamedNodeMap *self) {
+  return self->impl;
+}
+
+//  writes the data member QDomNamedNodeMapPrivate * QDomNamedNodeMap::impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QDomNamedNodeMap4impl(
+    QDomNamedNodeMap *self,
+    QDomNamedNodeMapPrivate *value) {
+  self->impl = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

@@ -8,6 +8,8 @@
     "ritual_ZN27ForeignWebEngineLoadingInfo20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27ForeignWebEngineLoadingInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN27ForeignWebEngineLoadingInfoD1Ev": ["nothing", "address"],
+    "ritual_ZN27ForeignWebEngineLoadingInfoC1Ev": ["address"],
+    "ritual_ZN27ForeignWebEngineLoadingInfoC1ERKS_": ["address", "address"]
   }
 }

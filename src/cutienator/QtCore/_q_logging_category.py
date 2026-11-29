@@ -11,6 +11,8 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -31,7 +33,9 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   can call so far, 8 names in all: 'isDebugEnabled', 'isInfoEnabled',
   'isWarningEnabled', 'isCriticalEnabled', 'categoryName', '__call__',
   'defaultCategory', 'setFilterRules'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QLoggingCategory that Python can read are attributes, 1 in
+  all: 'name'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,6 +56,8 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QLoggingCategory::QLoggingCategory(UnregisteredInitialization a0,
     const char *category)': takes a type Python has no way to hand over yet.
+  - Qt's 'reads the data member void * QLoggingCategory::d': gives 'void',
+    which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -130,12 +136,27 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QLoggingCategory, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  name = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.GET
+  def _getName(self) -> Optional[str]:
+    """
+    Reads Qt's data member 'const char * QLoggingCategory::name'.
+    """
+    #  reads the data member const char * QLoggingCategory::name
+    chars = self.uglySide.call('ritual_get_16QLoggingCategory4name')
+    return None if not chars else ctypes.string_at(chars).decode()
 
   def isDebugEnabled(self) -> bool:
     """
@@ -206,6 +227,19 @@ class QLoggingCategory(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @name.SET
+  def _setName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'const char * QLoggingCategory::name'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('name', value, str)
+    #  writes the data member const char * QLoggingCategory::name
+    self.uglySide.call(
+        'ritual_set_16QLoggingCategory4name', self._bytesOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

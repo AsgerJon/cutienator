@@ -1183,3 +1183,245 @@ void ritual_drop_QLineEditPrivate__QLineEditPrivate_SideWidgetLocation(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+#include <QtCore/qpoint.h>
+#include <QtCore/qmargins.h>
+
+//  reads the data member QWidgetLineControl * QLineEditPrivate::control
+extern "C" Q_DECL_EXPORT
+QWidgetLineControl *ritual_get_16QLineEditPrivate7control(
+    QLineEditPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QWidgetLineControl * QLineEditPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate7control(
+    QLineEditPrivate *self,
+    QWidgetLineControl *value) {
+  self->control = value;
+}
+
+//  reads the data member QPoint QLineEditPrivate::tripleClick
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QLineEditPrivate11tripleClick(QLineEditPrivate *self) {
+  return &self->tripleClick;
+}
+
+//  writes the data member QPoint QLineEditPrivate::tripleClick
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate11tripleClick(
+    QLineEditPrivate *self,
+    const QPoint *value) {
+  self->tripleClick = *value;
+}
+
+//  reads the data member uint QLineEditPrivate::frame
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate5frame(QLineEditPrivate *self) {
+  return self->frame;
+}
+
+//  writes the data member uint QLineEditPrivate::frame
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate5frame(
+    QLineEditPrivate *self,
+    uint value) {
+  self->frame = value;
+}
+
+//  reads the data member uint QLineEditPrivate::contextMenuEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate18contextMenuEnabled(
+    QLineEditPrivate *self) {
+  return self->contextMenuEnabled;
+}
+
+//  writes the data member uint QLineEditPrivate::contextMenuEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate18contextMenuEnabled(
+    QLineEditPrivate *self,
+    uint value) {
+  self->contextMenuEnabled = value;
+}
+
+//  reads the data member uint QLineEditPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate13cursorVisible(QLineEditPrivate *self) {
+  return self->cursorVisible;
+}
+
+//  writes the data member uint QLineEditPrivate::cursorVisible
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate13cursorVisible(
+    QLineEditPrivate *self,
+    uint value) {
+  self->cursorVisible = value;
+}
+
+//  reads the data member uint QLineEditPrivate::dragEnabled
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate11dragEnabled(QLineEditPrivate *self) {
+  return self->dragEnabled;
+}
+
+//  writes the data member uint QLineEditPrivate::dragEnabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate11dragEnabled(
+    QLineEditPrivate *self,
+    uint value) {
+  self->dragEnabled = value;
+}
+
+//  reads the data member uint QLineEditPrivate::clickCausedFocus
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate16clickCausedFocus(
+    QLineEditPrivate *self) {
+  return self->clickCausedFocus;
+}
+
+//  writes the data member uint QLineEditPrivate::clickCausedFocus
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate16clickCausedFocus(
+    QLineEditPrivate *self,
+    uint value) {
+  self->clickCausedFocus = value;
+}
+
+//  reads the data member uint QLineEditPrivate::edited
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate6edited(QLineEditPrivate *self) {
+  return self->edited;
+}
+
+//  writes the data member uint QLineEditPrivate::edited
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate6edited(
+    QLineEditPrivate *self,
+    uint value) {
+  self->edited = value;
+}
+
+//  reads the data member int QLineEditPrivate::hscroll
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate7hscroll(QLineEditPrivate *self) {
+  return self->hscroll;
+}
+
+//  writes the data member int QLineEditPrivate::hscroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate7hscroll(
+    QLineEditPrivate *self,
+    int value) {
+  self->hscroll = value;
+}
+
+//  reads the data member int QLineEditPrivate::vscroll
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate7vscroll(QLineEditPrivate *self) {
+  return self->vscroll;
+}
+
+//  writes the data member int QLineEditPrivate::vscroll
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate7vscroll(
+    QLineEditPrivate *self,
+    int value) {
+  self->vscroll = value;
+}
+
+//  reads the data member uint QLineEditPrivate::alignment
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QLineEditPrivate9alignment(QLineEditPrivate *self) {
+  return self->alignment;
+}
+
+//  writes the data member uint QLineEditPrivate::alignment
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate9alignment(
+    QLineEditPrivate *self,
+    uint value) {
+  self->alignment = value;
+}
+
+//  reads the data member QPoint QLineEditPrivate::mousePressPos
+extern "C" Q_DECL_EXPORT
+QPoint *ritual_get_16QLineEditPrivate13mousePressPos(
+    QLineEditPrivate *self) {
+  return &self->mousePressPos;
+}
+
+//  writes the data member QPoint QLineEditPrivate::mousePressPos
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate13mousePressPos(
+    QLineEditPrivate *self,
+    const QPoint *value) {
+  self->mousePressPos = *value;
+}
+
+//  reads the data member QMargins QLineEditPrivate::textMargins
+extern "C" Q_DECL_EXPORT
+QMargins *ritual_get_16QLineEditPrivate11textMargins(
+    QLineEditPrivate *self) {
+  return &self->textMargins;
+}
+
+//  writes the data member QMargins QLineEditPrivate::textMargins
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate11textMargins(
+    QLineEditPrivate *self,
+    const QMargins *value) {
+  self->textMargins = *value;
+}
+
+//  reads the data member QString QLineEditPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QLineEditPrivate15placeholderText(
+    QLineEditPrivate *self) {
+  return new QString(self->placeholderText);
+}
+
+//  writes the data member QString QLineEditPrivate::placeholderText
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate15placeholderText(
+    QLineEditPrivate *self,
+    const QString *value) {
+  self->placeholderText = *value;
+}
+
+//  reads the data member int QLineEditPrivate::lastTextSize
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate12lastTextSize(QLineEditPrivate *self) {
+  return self->lastTextSize;
+}
+
+//  writes the data member int QLineEditPrivate::lastTextSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate12lastTextSize(
+    QLineEditPrivate *self,
+    int value) {
+  self->lastTextSize = value;
+}
+
+//  reads the data member int QLineEditPrivate::mouseYThreshold
+extern "C" Q_DECL_EXPORT
+int ritual_get_16QLineEditPrivate15mouseYThreshold(QLineEditPrivate *self) {
+  return self->mouseYThreshold;
+}
+
+//  writes the data member int QLineEditPrivate::mouseYThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QLineEditPrivate15mouseYThreshold(
+    QLineEditPrivate *self,
+    int value) {
+  self->mouseYThreshold = value;
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

@@ -381,3 +381,72 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN19MotionVectorMapPassD1Ev(MotionVectorMapPass *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DRuntimeRender/6.12.0/QtQuick3DRuntimeRender/ssg/qssgrhicontext.h>
+
+//  reads the data member QSSGRhiRenderableTexture *
+//      MotionVectorMapPass::rhiMotionVectorTexture
+extern "C" Q_DECL_EXPORT
+QSSGRhiRenderableTexture *ritual_get_19MotionVectorMapPass22rhiMotionVectorTexture(
+    MotionVectorMapPass *self) {
+  return self->rhiMotionVectorTexture;
+}
+
+//  writes the data member QSSGRhiRenderableTexture *
+//      MotionVectorMapPass::rhiMotionVectorTexture
+extern "C" Q_DECL_EXPORT
+void ritual_set_19MotionVectorMapPass22rhiMotionVectorTexture(
+    MotionVectorMapPass *self,
+    QSSGRhiRenderableTexture *value) {
+  self->rhiMotionVectorTexture = value;
+}
+
+//  reads the data member QSSGRenderCamera * MotionVectorMapPass::camera
+extern "C" Q_DECL_EXPORT
+QSSGRenderCamera *ritual_get_19MotionVectorMapPass6camera(
+    MotionVectorMapPass *self) {
+  return self->camera;
+}
+
+//  writes the data member QSSGRenderCamera * MotionVectorMapPass::camera
+extern "C" Q_DECL_EXPORT
+void ritual_set_19MotionVectorMapPass6camera(
+    MotionVectorMapPass *self,
+    QSSGRenderCamera *value) {
+  self->camera = value;
+}
+
+//  reads the data member QSSGRhiGraphicsPipelineState
+//      MotionVectorMapPass::ps
+extern "C" Q_DECL_EXPORT
+QSSGRhiGraphicsPipelineState *ritual_get_19MotionVectorMapPass2ps(
+    MotionVectorMapPass *self) {
+  return &self->ps;
+}
+
+//  writes the data member QSSGRhiGraphicsPipelineState
+//      MotionVectorMapPass::ps
+extern "C" Q_DECL_EXPORT
+void ritual_set_19MotionVectorMapPass2ps(
+    MotionVectorMapPass *self,
+    const QSSGRhiGraphicsPipelineState *value) {
+  self->ps = *value;
+}
+
+//  reads the data member bool MotionVectorMapPass::enabled
+extern "C" Q_DECL_EXPORT
+bool ritual_get_19MotionVectorMapPass7enabled(MotionVectorMapPass *self) {
+  return self->enabled;
+}
+
+//  writes the data member bool MotionVectorMapPass::enabled
+extern "C" Q_DECL_EXPORT
+void ritual_set_19MotionVectorMapPass7enabled(
+    MotionVectorMapPass *self,
+    bool value) {
+  self->enabled = value;
+}

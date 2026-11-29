@@ -215,3 +215,39 @@ QString *ritual_own_ZNK16QThemeIconEngine3keyEv(
 #endif  // !defined(QT_NO_ICON)
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if !defined(QT_NO_ICON)
+
+//  reads the data member QString QThemeIconEngine::m_iconName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_16QThemeIconEngine10m_iconName(QThemeIconEngine *self) {
+  return new QString(self->m_iconName);
+}
+
+//  writes the data member QString QThemeIconEngine::m_iconName
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QThemeIconEngine10m_iconName(
+    QThemeIconEngine *self,
+    const QString *value) {
+  self->m_iconName = *value;
+}
+
+//  reads the data member uint QThemeIconEngine::m_themeKey
+extern "C" Q_DECL_EXPORT
+uint ritual_get_16QThemeIconEngine10m_themeKey(QThemeIconEngine *self) {
+  return self->m_themeKey;
+}
+
+//  writes the data member uint QThemeIconEngine::m_themeKey
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QThemeIconEngine10m_themeKey(
+    QThemeIconEngine *self,
+    uint value) {
+  self->m_themeKey = value;
+}
+
+#endif  // !defined(QT_NO_ICON)

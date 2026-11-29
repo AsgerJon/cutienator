@@ -1136,3 +1136,108 @@ void ritual_drop_QStyleKitStylePrivate__QStyleKitStylePrivate_ControlMetrics(
 }
 
 #endif  // 1
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if 1
+#include <QtCore/qstring.h>
+
+//  reads the data member QQmlEngine * QStyleKitStylePrivate::qmlEngine
+extern "C" Q_DECL_EXPORT
+QQmlEngine *ritual_get_21QStyleKitStylePrivate9qmlEngine(
+    QStyleKitStylePrivate *self) {
+  return self->qmlEngine;
+}
+
+//  writes the data member QQmlEngine * QStyleKitStylePrivate::qmlEngine
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate9qmlEngine(
+    QStyleKitStylePrivate *self,
+    QQmlEngine *value) {
+  self->qmlEngine = value;
+}
+
+//  reads the data member QQStyleKitStyle * QStyleKitStylePrivate::style
+extern "C" Q_DECL_EXPORT
+QQStyleKitStyle *ritual_get_21QStyleKitStylePrivate5style(
+    QStyleKitStylePrivate *self) {
+  return self->style;
+}
+
+//  writes the data member QQStyleKitStyle * QStyleKitStylePrivate::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate5style(
+    QStyleKitStylePrivate *self,
+    QQStyleKitStyle *value) {
+  self->style = value;
+}
+
+//  reads the data member QQStyleKitStyle *
+//      QStyleKitStylePrivate::defaultStyle
+extern "C" Q_DECL_EXPORT
+QQStyleKitStyle *ritual_get_21QStyleKitStylePrivate12defaultStyle(
+    QStyleKitStylePrivate *self) {
+  return self->defaultStyle;
+}
+
+//  writes the data member QQStyleKitStyle *
+//      QStyleKitStylePrivate::defaultStyle
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate12defaultStyle(
+    QStyleKitStylePrivate *self,
+    QQStyleKitStyle *value) {
+  self->defaultStyle = value;
+}
+
+//  reads the data member QQStyleKitReader *
+//      QStyleKitStylePrivate::sharedReader
+extern "C" Q_DECL_EXPORT
+QQStyleKitReader *ritual_get_21QStyleKitStylePrivate12sharedReader(
+    QStyleKitStylePrivate *self) {
+  return self->sharedReader;
+}
+
+//  writes the data member QQStyleKitReader *
+//      QStyleKitStylePrivate::sharedReader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate12sharedReader(
+    QStyleKitStylePrivate *self,
+    QQStyleKitReader *value) {
+  self->sharedReader = value;
+}
+
+//  reads the data member QQStyleKitReader *
+//      QStyleKitStylePrivate::subElementReader
+extern "C" Q_DECL_EXPORT
+QQStyleKitReader *ritual_get_21QStyleKitStylePrivate16subElementReader(
+    QStyleKitStylePrivate *self) {
+  return self->subElementReader;
+}
+
+//  writes the data member QQStyleKitReader *
+//      QStyleKitStylePrivate::subElementReader
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate16subElementReader(
+    QStyleKitStylePrivate *self,
+    QQStyleKitReader *value) {
+  self->subElementReader = value;
+}
+
+//  reads the data member QString QStyleKitStylePrivate::stylePath
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QStyleKitStylePrivate9stylePath(
+    QStyleKitStylePrivate *self) {
+  return new QString(self->stylePath);
+}
+
+//  writes the data member QString QStyleKitStylePrivate::stylePath
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QStyleKitStylePrivate9stylePath(
+    QStyleKitStylePrivate *self,
+    const QString *value) {
+  self->stylePath = *value;
+}
+
+#endif  // 1

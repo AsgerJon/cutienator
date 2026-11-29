@@ -10,6 +10,15 @@
     ],
     "ritual_ZN38QSSGShaderDefaultMaterialKeyProperties13OffsetVisitorD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN38QSSGShaderDefaultMaterialKeyProperties13OffsetVisitorC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_38QSSGShaderDefaultMaterialKeyProperties13OffsetVisitor8m_offset": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_38QSSGShaderDefaultMaterialKeyProperties13OffsetVisitor8m_offset": [
+      "nothing", "address", "unsigned int"
     ]
   }
 }

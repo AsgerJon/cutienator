@@ -10,6 +10,40 @@
       "address", "address", "address"
     ],
     "ritual_ZN22QStyleOptionToolButtonC1Ei": ["address", "int"],
-    "ritual_ZN22QStyleOptionToolButtonD1Ev": ["nothing", "address"]
+    "ritual_ZN22QStyleOptionToolButtonD1Ev": ["nothing", "address"],
+    "ritual_get_22QStyleOptionToolButton8features": ["int", "address"],
+    "ritual_set_22QStyleOptionToolButton8features": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QStyleOptionToolButton4icon": ["address", "address"],
+    "ritual_set_22QStyleOptionToolButton4icon": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QStyleOptionToolButton8iconSize": ["address", "address"],
+    "ritual_set_22QStyleOptionToolButton8iconSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QStyleOptionToolButton4text": ["text", "address"],
+    "ritual_set_22QStyleOptionToolButton4text": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_22QStyleOptionToolButton9arrowType": ["int", "address"],
+    "ritual_set_22QStyleOptionToolButton9arrowType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QStyleOptionToolButton15toolButtonStyle": [
+      "int", "address"
+    ],
+    "ritual_set_22QStyleOptionToolButton15toolButtonStyle": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_22QStyleOptionToolButton3pos": ["address", "address"],
+    "ritual_set_22QStyleOptionToolButton3pos": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_22QStyleOptionToolButton4font": ["address", "address"],
+    "ritual_set_22QStyleOptionToolButton4font": [
+      "nothing", "address", "address"
+    ]
   }
 }

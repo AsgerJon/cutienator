@@ -372,3 +372,134 @@ QVariant *ritual_own_ZNK25QDeclarativeGeoRouteModel4dataERK11QModelIndexi(
     int role) {
   return new QVariant(self->QDeclarativeGeoRouteModel::data(*index, role));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QDeclarativeGeoRouteModel::complete_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QDeclarativeGeoRouteModel9complete_(
+    QDeclarativeGeoRouteModel *self) {
+  return self->complete_;
+}
+
+//  writes the data member bool QDeclarativeGeoRouteModel::complete_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel9complete_(
+    QDeclarativeGeoRouteModel *self,
+    bool value) {
+  self->complete_ = value;
+}
+
+//  reads the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeGeoRouteModel::plugin_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoServiceProvider *ritual_get_25QDeclarativeGeoRouteModel7plugin_(
+    QDeclarativeGeoRouteModel *self) {
+  return self->plugin_;
+}
+
+//  writes the data member QDeclarativeGeoServiceProvider *
+//      QDeclarativeGeoRouteModel::plugin_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel7plugin_(
+    QDeclarativeGeoRouteModel *self,
+    QDeclarativeGeoServiceProvider *value) {
+  self->plugin_ = value;
+}
+
+//  reads the data member QDeclarativeGeoRouteQuery *
+//      QDeclarativeGeoRouteModel::routeQuery_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoRouteQuery *ritual_get_25QDeclarativeGeoRouteModel11routeQuery_(
+    QDeclarativeGeoRouteModel *self) {
+  return self->routeQuery_;
+}
+
+//  writes the data member QDeclarativeGeoRouteQuery *
+//      QDeclarativeGeoRouteModel::routeQuery_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel11routeQuery_(
+    QDeclarativeGeoRouteModel *self,
+    QDeclarativeGeoRouteQuery *value) {
+  self->routeQuery_ = value;
+}
+
+//  reads the data member QList<QGeoRoute> QDeclarativeGeoRouteModel::routes_
+extern "C" Q_DECL_EXPORT
+QList<QGeoRoute> *ritual_get_25QDeclarativeGeoRouteModel7routes_(
+    QDeclarativeGeoRouteModel *self) {
+  return &self->routes_;
+}
+
+//  writes the data member QList<QGeoRoute>
+//      QDeclarativeGeoRouteModel::routes_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel7routes_(
+    QDeclarativeGeoRouteModel *self,
+    const QList<QGeoRoute> *value) {
+  self->routes_ = *value;
+}
+
+//  reads the data member bool QDeclarativeGeoRouteModel::autoUpdate_
+extern "C" Q_DECL_EXPORT
+bool ritual_get_25QDeclarativeGeoRouteModel11autoUpdate_(
+    QDeclarativeGeoRouteModel *self) {
+  return self->autoUpdate_;
+}
+
+//  writes the data member bool QDeclarativeGeoRouteModel::autoUpdate_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel11autoUpdate_(
+    QDeclarativeGeoRouteModel *self,
+    bool value) {
+  self->autoUpdate_ = value;
+}
+
+//  reads the data member Status QDeclarativeGeoRouteModel::status_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoRouteModel::Status ritual_get_25QDeclarativeGeoRouteModel7status_(
+    QDeclarativeGeoRouteModel *self) {
+  return self->status_;
+}
+
+//  writes the data member Status QDeclarativeGeoRouteModel::status_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel7status_(
+    QDeclarativeGeoRouteModel *self,
+    QDeclarativeGeoRouteModel::Status value) {
+  self->status_ = value;
+}
+
+//  reads the data member QString QDeclarativeGeoRouteModel::errorString_
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_25QDeclarativeGeoRouteModel12errorString_(
+    QDeclarativeGeoRouteModel *self) {
+  return new QString(self->errorString_);
+}
+
+//  writes the data member QString QDeclarativeGeoRouteModel::errorString_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel12errorString_(
+    QDeclarativeGeoRouteModel *self,
+    const QString *value) {
+  self->errorString_ = *value;
+}
+
+//  reads the data member RouteError QDeclarativeGeoRouteModel::error_
+extern "C" Q_DECL_EXPORT
+QDeclarativeGeoRouteModel::RouteError ritual_get_25QDeclarativeGeoRouteModel6error_(
+    QDeclarativeGeoRouteModel *self) {
+  return self->error_;
+}
+
+//  writes the data member RouteError QDeclarativeGeoRouteModel::error_
+extern "C" Q_DECL_EXPORT
+void ritual_set_25QDeclarativeGeoRouteModel6error_(
+    QDeclarativeGeoRouteModel *self,
+    QDeclarativeGeoRouteModel::RouteError value) {
+  self->error_ = value;
+}

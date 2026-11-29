@@ -82,6 +82,48 @@
     "ritual_take_QQStyleKitStyle": ["bool", "address", "chars", "address"],
     "ritual_own_ZN15QQStyleKitStyle17componentCompleteEv": [
       "nothing", "address"
+    ],
+    "ritual_get_15QQStyleKitStyle11m_completed": ["bool", "address"],
+    "ritual_set_15QQStyleKitStyle11m_completed": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQStyleKitStyle19m_isUpdatingPalette": ["bool", "address"],
+    "ritual_set_15QQStyleKitStyle19m_isUpdatingPalette": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQStyleKitStyle15m_hasVariations": ["bool", "address"],
+    "ritual_set_15QQStyleKitStyle15m_hasVariations": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_15QQStyleKitStyle14m_paletteProxy": ["address", "address"],
+    "ritual_set_15QQStyleKitStyle14m_paletteProxy": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQStyleKitStyle18m_effectivePalette": [
+      "address", "address"
+    ],
+    "ritual_set_15QQStyleKitStyle18m_effectivePalette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQStyleKitStyle11m_themeName": ["text", "address"],
+    "ritual_set_15QQStyleKitStyle11m_themeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQStyleKitStyle20m_effectiveThemeName": ["text", "address"],
+    "ritual_set_15QQStyleKitStyle20m_effectiveThemeName": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_15QQStyleKitStyle21m_availableThemeNames": [
+      "address", "address"
+    ],
+    "ritual_set_15QQStyleKitStyle21m_availableThemeNames": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15QQStyleKitStyle18m_customThemeNames": [
+      "address", "address"
+    ],
+    "ritual_set_15QQStyleKitStyle18m_customThemeNames": [
+      "nothing", "address", "address"
     ]
   }
 }

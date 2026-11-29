@@ -759,3 +759,404 @@ void ritual_own_ZN22QQuick3DParticleSystem17componentCompleteEv(
     QQuick3DParticleSystem *self) {
   static_cast<OwnQQuick3DParticleSystem *>(self)->OwnQQuick3DParticleSystem::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticle_p.h>
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleemitter_p.h>
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticletrailemitter_p.h>
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticleaffector_p.h>
+#include <QtCore/qelapsedtimer.h>
+#include <QtQuick3DParticles/6.12.0/QtQuick3DParticles/private/qquick3dparticlerandomizer_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuick3DParticleSystem::m_running
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DParticleSystem9m_running(
+    QQuick3DParticleSystem *self) {
+  return self->m_running;
+}
+
+//  writes the data member bool QQuick3DParticleSystem::m_running
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem9m_running(
+    QQuick3DParticleSystem *self,
+    bool value) {
+  self->m_running = value;
+}
+
+//  reads the data member bool QQuick3DParticleSystem::m_paused
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DParticleSystem8m_paused(
+    QQuick3DParticleSystem *self) {
+  return self->m_paused;
+}
+
+//  writes the data member bool QQuick3DParticleSystem::m_paused
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem8m_paused(
+    QQuick3DParticleSystem *self,
+    bool value) {
+  self->m_paused = value;
+}
+
+//  reads the data member bool QQuick3DParticleSystem::m_initialized
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DParticleSystem13m_initialized(
+    QQuick3DParticleSystem *self) {
+  return self->m_initialized;
+}
+
+//  writes the data member bool QQuick3DParticleSystem::m_initialized
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem13m_initialized(
+    QQuick3DParticleSystem *self,
+    bool value) {
+  self->m_initialized = value;
+}
+
+//  reads the data member bool QQuick3DParticleSystem::m_componentComplete
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DParticleSystem19m_componentComplete(
+    QQuick3DParticleSystem *self) {
+  return self->m_componentComplete;
+}
+
+//  writes the data member bool QQuick3DParticleSystem::m_componentComplete
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem19m_componentComplete(
+    QQuick3DParticleSystem *self,
+    bool value) {
+  self->m_componentComplete = value;
+}
+
+//  reads the data member QQuick3DParticleSystemAnimation *
+//      QQuick3DParticleSystem::m_animation
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystemAnimation *ritual_get_22QQuick3DParticleSystem11m_animation(
+    QQuick3DParticleSystem *self) {
+  return self->m_animation;
+}
+
+//  writes the data member QQuick3DParticleSystemAnimation *
+//      QQuick3DParticleSystem::m_animation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem11m_animation(
+    QQuick3DParticleSystem *self,
+    QQuick3DParticleSystemAnimation *value) {
+  self->m_animation = value;
+}
+
+//  reads the data member QQuick3DParticleSystemUpdate *
+//      QQuick3DParticleSystem::m_updateAnimation
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystemUpdate *ritual_get_22QQuick3DParticleSystem17m_updateAnimation(
+    QQuick3DParticleSystem *self) {
+  return self->m_updateAnimation;
+}
+
+//  writes the data member QQuick3DParticleSystemUpdate *
+//      QQuick3DParticleSystem::m_updateAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem17m_updateAnimation(
+    QQuick3DParticleSystem *self,
+    QQuick3DParticleSystemUpdate *value) {
+  self->m_updateAnimation = value;
+}
+
+//  reads the data member QList<QQuick3DParticle *>
+//      QQuick3DParticleSystem::m_particles
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticle *> *ritual_get_22QQuick3DParticleSystem11m_particles(
+    QQuick3DParticleSystem *self) {
+  return &self->m_particles;
+}
+
+//  writes the data member QList<QQuick3DParticle *>
+//      QQuick3DParticleSystem::m_particles
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem11m_particles(
+    QQuick3DParticleSystem *self,
+    const QList<QQuick3DParticle *> *value) {
+  self->m_particles = *value;
+}
+
+//  reads the data member QList<QQuick3DParticleEmitter *>
+//      QQuick3DParticleSystem::m_emitters
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleEmitter *> *ritual_get_22QQuick3DParticleSystem10m_emitters(
+    QQuick3DParticleSystem *self) {
+  return &self->m_emitters;
+}
+
+//  writes the data member QList<QQuick3DParticleEmitter *>
+//      QQuick3DParticleSystem::m_emitters
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem10m_emitters(
+    QQuick3DParticleSystem *self,
+    const QList<QQuick3DParticleEmitter *> *value) {
+  self->m_emitters = *value;
+}
+
+//  reads the data member QList<QQuick3DParticleTrailEmitter *>
+//      QQuick3DParticleSystem::m_trailEmitters
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleTrailEmitter *> *ritual_get_22QQuick3DParticleSystem15m_trailEmitters(
+    QQuick3DParticleSystem *self) {
+  return &self->m_trailEmitters;
+}
+
+//  writes the data member QList<QQuick3DParticleTrailEmitter *>
+//      QQuick3DParticleSystem::m_trailEmitters
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem15m_trailEmitters(
+    QQuick3DParticleSystem *self,
+    const QList<QQuick3DParticleTrailEmitter *> *value) {
+  self->m_trailEmitters = *value;
+}
+
+//  reads the data member QList<QQuick3DParticleAffector *>
+//      QQuick3DParticleSystem::m_affectors
+extern "C" Q_DECL_EXPORT
+QList<QQuick3DParticleAffector *> *ritual_get_22QQuick3DParticleSystem11m_affectors(
+    QQuick3DParticleSystem *self) {
+  return &self->m_affectors;
+}
+
+//  writes the data member QList<QQuick3DParticleAffector *>
+//      QQuick3DParticleSystem::m_affectors
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem11m_affectors(
+    QQuick3DParticleSystem *self,
+    const QList<QQuick3DParticleAffector *> *value) {
+  self->m_affectors = *value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_startTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem11m_startTime(
+    QQuick3DParticleSystem *self) {
+  return self->m_startTime;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_startTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem11m_startTime(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_startTime = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_time
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem6m_time(
+    QQuick3DParticleSystem *self) {
+  return self->m_time;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_time
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem6m_time(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_time = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_currentTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem13m_currentTime(
+    QQuick3DParticleSystem *self) {
+  return self->m_currentTime;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_currentTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem13m_currentTime(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_currentTime = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_editorTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem12m_editorTime(
+    QQuick3DParticleSystem *self) {
+  return self->m_editorTime;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_editorTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem12m_editorTime(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_editorTime = value;
+}
+
+//  reads the data member QElapsedTimer QQuick3DParticleSystem::m_perfTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_22QQuick3DParticleSystem11m_perfTimer(
+    QQuick3DParticleSystem *self) {
+  return &self->m_perfTimer;
+}
+
+//  writes the data member QElapsedTimer QQuick3DParticleSystem::m_perfTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem11m_perfTimer(
+    QQuick3DParticleSystem *self,
+    const QElapsedTimer *value) {
+  self->m_perfTimer = *value;
+}
+
+//  reads the data member qint64 QQuick3DParticleSystem::m_timeAnimation
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_22QQuick3DParticleSystem15m_timeAnimation(
+    QQuick3DParticleSystem *self) {
+  return self->m_timeAnimation;
+}
+
+//  writes the data member qint64 QQuick3DParticleSystem::m_timeAnimation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem15m_timeAnimation(
+    QQuick3DParticleSystem *self,
+    qint64 value) {
+  self->m_timeAnimation = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_particlesMax
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem14m_particlesMax(
+    QQuick3DParticleSystem *self) {
+  return self->m_particlesMax;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_particlesMax
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem14m_particlesMax(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_particlesMax = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_particlesUsed
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem15m_particlesUsed(
+    QQuick3DParticleSystem *self) {
+  return self->m_particlesUsed;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_particlesUsed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem15m_particlesUsed(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_particlesUsed = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_updates
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem9m_updates(
+    QQuick3DParticleSystem *self) {
+  return self->m_updates;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_updates
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem9m_updates(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_updates = value;
+}
+
+//  reads the data member bool QQuick3DParticleSystem::m_useRandomSeed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DParticleSystem15m_useRandomSeed(
+    QQuick3DParticleSystem *self) {
+  return self->m_useRandomSeed;
+}
+
+//  writes the data member bool QQuick3DParticleSystem::m_useRandomSeed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem15m_useRandomSeed(
+    QQuick3DParticleSystem *self,
+    bool value) {
+  self->m_useRandomSeed = value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_seed
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem6m_seed(
+    QQuick3DParticleSystem *self) {
+  return self->m_seed;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_seed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem6m_seed(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_seed = value;
+}
+
+//  reads the data member bool QQuick3DParticleSystem::m_logging
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuick3DParticleSystem9m_logging(
+    QQuick3DParticleSystem *self) {
+  return self->m_logging;
+}
+
+//  writes the data member bool QQuick3DParticleSystem::m_logging
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem9m_logging(
+    QQuick3DParticleSystem *self,
+    bool value) {
+  self->m_logging = value;
+}
+
+//  reads the data member QQuick3DParticleSystemLogging *
+//      QQuick3DParticleSystem::m_loggingData
+extern "C" Q_DECL_EXPORT
+QQuick3DParticleSystemLogging *ritual_get_22QQuick3DParticleSystem13m_loggingData(
+    QQuick3DParticleSystem *self) {
+  return self->m_loggingData;
+}
+
+//  writes the data member QQuick3DParticleSystemLogging *
+//      QQuick3DParticleSystem::m_loggingData
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem13m_loggingData(
+    QQuick3DParticleSystem *self,
+    QQuick3DParticleSystemLogging *value) {
+  self->m_loggingData = value;
+}
+
+//  reads the data member QPRand QQuick3DParticleSystem::m_rand
+extern "C" Q_DECL_EXPORT
+QPRand *ritual_get_22QQuick3DParticleSystem6m_rand(
+    QQuick3DParticleSystem *self) {
+  return &self->m_rand;
+}
+
+//  writes the data member QPRand QQuick3DParticleSystem::m_rand
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem6m_rand(
+    QQuick3DParticleSystem *self,
+    const QPRand *value) {
+  self->m_rand = *value;
+}
+
+//  reads the data member int QQuick3DParticleSystem::m_particleIdIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QQuick3DParticleSystem17m_particleIdIndex(
+    QQuick3DParticleSystem *self) {
+  return self->m_particleIdIndex;
+}
+
+//  writes the data member int QQuick3DParticleSystem::m_particleIdIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuick3DParticleSystem17m_particleIdIndex(
+    QQuick3DParticleSystem *self,
+    int value) {
+  self->m_particleIdIndex = value;
+}

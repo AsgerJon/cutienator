@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
@@ -53,7 +56,10 @@ class QCanvasImagePrivate(QSharedData):
 
   Every function of Qt's QCanvasImagePrivate that has a ritual and that
   Python can call so far, 1 name in all: 'get'. It can be made from Python,
-  in 1 way; see '__init__'.
+  in 2 ways; see '__init__'. The data members of Qt's QCanvasImagePrivate
+  that Python can read are attributes, 7 in all: 'id', 'width', 'height',
+  'devicePixelRatio', 'type', 'sizeInBytes', 'tintColor'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -147,6 +153,18 @@ class QCanvasImagePrivate(QSharedData):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QCanvasImagePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  id = Field()
+  width = Field()
+  height = Field()
+  devicePixelRatio = Field()
+  type = Field()
+  sizeInBytes = Field()
+  tintColor = Field()
 
   #  Virtual Variables
 
@@ -154,9 +172,164 @@ class QCanvasImagePrivate(QSharedData):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @id.GET
+  def _getId(self) -> int:
+    """
+    Reads Qt's data member 'int QCanvasImagePrivate::id'.
+    """
+    #  reads the data member int QCanvasImagePrivate::id
+    return self.uglySide.call('ritual_get_19QCanvasImagePrivate2id')
+
+  @width.GET
+  def _getWidth(self) -> int:
+    """
+    Reads Qt's data member 'int QCanvasImagePrivate::width'.
+    """
+    #  reads the data member int QCanvasImagePrivate::width
+    return self.uglySide.call('ritual_get_19QCanvasImagePrivate5width')
+
+  @height.GET
+  def _getHeight(self) -> int:
+    """
+    Reads Qt's data member 'int QCanvasImagePrivate::height'.
+    """
+    #  reads the data member int QCanvasImagePrivate::height
+    return self.uglySide.call('ritual_get_19QCanvasImagePrivate6height')
+
+  @devicePixelRatio.GET
+  def _getDevicePixelRatio(self) -> float:
+    """
+    Reads Qt's data member 'qreal QCanvasImagePrivate::devicePixelRatio'.
+    """
+    #  reads the data member qreal QCanvasImagePrivate::devicePixelRatio
+    return self.uglySide.call(
+        'ritual_get_19QCanvasImagePrivate16devicePixelRatio',
+    )
+
+  @type.GET
+  def _getType(self) -> DataType:
+    """
+    Reads Qt's data member 'QCanvasImagePrivate::DataType
+    QCanvasImagePrivate::type'.
+    """
+    #  reads the data member DataType QCanvasImagePrivate::type
+    return QCanvasImagePrivate.DataType(self.uglySide.call(
+        'ritual_get_19QCanvasImagePrivate4type',
+    ))
+
+  @sizeInBytes.GET
+  def _getSizeInBytes(self) -> int:
+    """
+    Reads Qt's data member 'qsizetype QCanvasImagePrivate::sizeInBytes'.
+    """
+    #  reads the data member qsizetype QCanvasImagePrivate::sizeInBytes
+    return self.uglySide.call(
+        'ritual_get_19QCanvasImagePrivate11sizeInBytes',
+    )
+
+  @tintColor.GET
+  def _getTintColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QCanvasImagePrivate::tintColor' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QCanvasImagePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QColor QCanvasImagePrivate::tintColor
+    address = self.uglySide.call(
+        'ritual_get_19QCanvasImagePrivate9tintColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @id.SET
+  def _setId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanvasImagePrivate::id'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('id', value, int)
+    #  writes the data member int QCanvasImagePrivate::id
+    self.uglySide.call('ritual_set_19QCanvasImagePrivate2id', value)
+
+  @width.SET
+  def _setWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanvasImagePrivate::width'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('width', value, int)
+    #  writes the data member int QCanvasImagePrivate::width
+    self.uglySide.call('ritual_set_19QCanvasImagePrivate5width', value)
+
+  @height.SET
+  def _setHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QCanvasImagePrivate::height'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('height', value, int)
+    #  writes the data member int QCanvasImagePrivate::height
+    self.uglySide.call('ritual_set_19QCanvasImagePrivate6height', value)
+
+  @devicePixelRatio.SET
+  def _setDevicePixelRatio(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QCanvasImagePrivate::devicePixelRatio'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('devicePixelRatio', value, int, float)
+    #  writes the data member qreal QCanvasImagePrivate::devicePixelRatio
+    self.uglySide.call(
+        'ritual_set_19QCanvasImagePrivate16devicePixelRatio', value,
+    )
+
+  @type.SET
+  def _setType(self, value: DataType) -> None:
+    """
+    Writes Qt's data member 'QCanvasImagePrivate::DataType
+    QCanvasImagePrivate::type'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QCanvasImagePrivate.DataType):
+      raise TypeException('type', value, QCanvasImagePrivate.DataType)
+    #  writes the data member DataType QCanvasImagePrivate::type
+    self.uglySide.call('ritual_set_19QCanvasImagePrivate4type', value.value)
+
+  @sizeInBytes.SET
+  def _setSizeInBytes(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qsizetype QCanvasImagePrivate::sizeInBytes'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('sizeInBytes', value, int)
+    #  writes the data member qsizetype QCanvasImagePrivate::sizeInBytes
+    self.uglySide.call(
+        'ritual_set_19QCanvasImagePrivate11sizeInBytes', value,
+    )
+
+  @tintColor.SET
+  def _setTintColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QCanvasImagePrivate::tintColor'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('tintColor', value, QColor)
+    #  writes the data member QColor QCanvasImagePrivate::tintColor
+    self.uglySide.call(
+        'ritual_set_19QCanvasImagePrivate9tintColor', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +338,18 @@ class QCanvasImagePrivate(QSharedData):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QCanvasImagePrivate:
+    """
+    Gives a new QCanvasImagePrivate made by Qt's copy constructor: a C++
+    QCanvasImagePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QCanvasImagePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QCanvasImagePrivate:
+    """As '__copy__': C++ copies a QCanvasImagePrivate whole."""
+    return QCanvasImagePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -183,6 +368,29 @@ class QCanvasImagePrivate(QSharedData):
     #  QCanvasImagePrivate::QCanvasImagePrivate()
     self._noteCreation(QCanvasImagePrivate, lambda: Rituals.call(
         'ritual_ZN19QCanvasImagePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QCanvasImagePrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QCanvasImagePrivate::QCanvasImagePrivate(const QCanvasImagePrivate
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcanvasimageprivate.html#QCanvasImagePrivate
+
+    Parameters
+    ----------
+
+    other : QCanvasImagePrivate
+      Passed on as a value: Qt reads the C++ QCanvasImagePrivate, which stays
+      Python's own.
+    """
+    #  QCanvasImagePrivate::QCanvasImagePrivate(const QCanvasImagePrivate
+    #      &other)
+    self._noteCreation(QCanvasImagePrivate, lambda: Rituals.call(
+        'ritual_ZN19QCanvasImagePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

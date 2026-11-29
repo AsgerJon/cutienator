@@ -1652,3 +1652,194 @@ QSize *ritual_own_ZNK14QToolBarLayout8sizeHintEv(
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+#include <QtWidgets/6.12.0/QtWidgets/private/qlayoutengine_p.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QToolBarLayout::expanded
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QToolBarLayout8expanded(QToolBarLayout *self) {
+  return self->expanded;
+}
+
+//  writes the data member bool QToolBarLayout::expanded
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout8expanded(QToolBarLayout *self, bool value) {
+  self->expanded = value;
+}
+
+//  reads the data member bool QToolBarLayout::animating
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QToolBarLayout9animating(QToolBarLayout *self) {
+  return self->animating;
+}
+
+//  writes the data member bool QToolBarLayout::animating
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout9animating(
+    QToolBarLayout *self,
+    bool value) {
+  self->animating = value;
+}
+
+//  reads the data member QList<QToolBarItem *> QToolBarLayout::items
+extern "C" Q_DECL_EXPORT
+QList<QToolBarItem *> *ritual_get_14QToolBarLayout5items(
+    QToolBarLayout *self) {
+  return &self->items;
+}
+
+//  writes the data member QList<QToolBarItem *> QToolBarLayout::items
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout5items(
+    QToolBarLayout *self,
+    const QList<QToolBarItem *> *value) {
+  self->items = *value;
+}
+
+//  reads the data member QSize QToolBarLayout::hint
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QToolBarLayout4hint(QToolBarLayout *self) {
+  return &self->hint;
+}
+
+//  writes the data member QSize QToolBarLayout::hint
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout4hint(
+    QToolBarLayout *self,
+    const QSize *value) {
+  self->hint = *value;
+}
+
+//  reads the data member QSize QToolBarLayout::minSize
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_14QToolBarLayout7minSize(QToolBarLayout *self) {
+  return &self->minSize;
+}
+
+//  writes the data member QSize QToolBarLayout::minSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout7minSize(
+    QToolBarLayout *self,
+    const QSize *value) {
+  self->minSize = *value;
+}
+
+//  reads the data member bool QToolBarLayout::dirty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QToolBarLayout5dirty(QToolBarLayout *self) {
+  return self->dirty;
+}
+
+//  writes the data member bool QToolBarLayout::dirty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout5dirty(QToolBarLayout *self, bool value) {
+  self->dirty = value;
+}
+
+//  reads the data member bool QToolBarLayout::expanding
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QToolBarLayout9expanding(QToolBarLayout *self) {
+  return self->expanding;
+}
+
+//  writes the data member bool QToolBarLayout::expanding
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout9expanding(
+    QToolBarLayout *self,
+    bool value) {
+  self->expanding = value;
+}
+
+//  reads the data member bool QToolBarLayout::empty
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QToolBarLayout5empty(QToolBarLayout *self) {
+  return self->empty;
+}
+
+//  writes the data member bool QToolBarLayout::empty
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout5empty(QToolBarLayout *self, bool value) {
+  self->empty = value;
+}
+
+//  reads the data member bool QToolBarLayout::expandFlag
+extern "C" Q_DECL_EXPORT
+bool ritual_get_14QToolBarLayout10expandFlag(QToolBarLayout *self) {
+  return self->expandFlag;
+}
+
+//  writes the data member bool QToolBarLayout::expandFlag
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout10expandFlag(
+    QToolBarLayout *self,
+    bool value) {
+  self->expandFlag = value;
+}
+
+//  reads the data member QList<QLayoutStruct> QToolBarLayout::geomArray
+extern "C" Q_DECL_EXPORT
+QList<QLayoutStruct> *ritual_get_14QToolBarLayout9geomArray(
+    QToolBarLayout *self) {
+  return &self->geomArray;
+}
+
+//  writes the data member QList<QLayoutStruct> QToolBarLayout::geomArray
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout9geomArray(
+    QToolBarLayout *self,
+    const QList<QLayoutStruct> *value) {
+  self->geomArray = *value;
+}
+
+//  reads the data member QRect QToolBarLayout::handRect
+extern "C" Q_DECL_EXPORT
+QRect *ritual_get_14QToolBarLayout8handRect(QToolBarLayout *self) {
+  return &self->handRect;
+}
+
+//  writes the data member QRect QToolBarLayout::handRect
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout8handRect(
+    QToolBarLayout *self,
+    const QRect *value) {
+  self->handRect = *value;
+}
+
+//  reads the data member QToolBarExtension * QToolBarLayout::extension
+extern "C" Q_DECL_EXPORT
+QToolBarExtension *ritual_get_14QToolBarLayout9extension(
+    QToolBarLayout *self) {
+  return self->extension;
+}
+
+//  writes the data member QToolBarExtension * QToolBarLayout::extension
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout9extension(
+    QToolBarLayout *self,
+    QToolBarExtension *value) {
+  self->extension = value;
+}
+
+//  reads the data member QMenu * QToolBarLayout::popupMenu
+extern "C" Q_DECL_EXPORT
+QMenu *ritual_get_14QToolBarLayout9popupMenu(QToolBarLayout *self) {
+  return self->popupMenu;
+}
+
+//  writes the data member QMenu * QToolBarLayout::popupMenu
+extern "C" Q_DECL_EXPORT
+void ritual_set_14QToolBarLayout9popupMenu(
+    QToolBarLayout *self,
+    QMenu *value) {
+  self->popupMenu = value;
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

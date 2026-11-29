@@ -5,6 +5,12 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN38QQmlTypeLoaderNetworkAccessManagerDataC1Ev": ["address"]
+    "ritual_ZN38QQmlTypeLoaderNetworkAccessManagerDataC1Ev": ["address"],
+    "ritual_get_38QQmlTypeLoaderNetworkAccessManagerData27networkAccessManagerFactory": [
+      "address", "address"
+    ],
+    "ritual_set_38QQmlTypeLoaderNetworkAccessManagerData27networkAccessManagerFactory": [
+      "nothing", "address", "address"
+    ]
   }
 }

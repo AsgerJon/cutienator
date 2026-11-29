@@ -61,6 +61,94 @@
     ],
     "ritual_take_Qt3DRender_Scene3DRenderer": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer14m_aspectEngine": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer14m_aspectEngine": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer14m_renderAspect": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer14m_renderAspect": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer6m_node": ["address", "address"],
+    "ritual_set_10Qt3DRender15Scene3DRenderer6m_node": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer8m_window": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer8m_window": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer10m_lastSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer10m_lastSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer18m_boundingRectSize": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer18m_boundingRectSize": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer13m_multisample": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer13m_multisample": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer17m_lastMultisample": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer17m_lastMultisample": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer15m_needsShutdown": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer15m_needsShutdown": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer14m_shouldRender": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer14m_shouldRender": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer12m_dirtyViews": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer12m_dirtyViews": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer11m_skipFrame": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer11m_skipFrame": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer17m_compositingMode": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer17m_compositingMode": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer16m_resetRequested": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer16m_resetRequested": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_10Qt3DRender15Scene3DRenderer15m_quickRenderer": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender15Scene3DRenderer15m_quickRenderer": [
+      "nothing", "address", "address"
     ]
   }
 }

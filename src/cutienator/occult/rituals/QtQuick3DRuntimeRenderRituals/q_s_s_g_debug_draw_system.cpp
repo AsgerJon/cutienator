@@ -159,3 +159,52 @@ void ritual_ZN19QSSGDebugDrawSystem12debugNormalsER17QSSGBufferManagerRK16QSSGMo
       subsetLevelOfDetail,
       lineLength);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member quint32 QSSGDebugDrawSystem::m_indexSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_19QSSGDebugDrawSystem11m_indexSize(
+    QSSGDebugDrawSystem *self) {
+  return self->m_indexSize;
+}
+
+//  writes the data member quint32 QSSGDebugDrawSystem::m_indexSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem11m_indexSize(
+    QSSGDebugDrawSystem *self,
+    quint32 value) {
+  self->m_indexSize = value;
+}
+
+//  reads the data member quint32 QSSGDebugDrawSystem::m_pointsSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_19QSSGDebugDrawSystem12m_pointsSize(
+    QSSGDebugDrawSystem *self) {
+  return self->m_pointsSize;
+}
+
+//  writes the data member quint32 QSSGDebugDrawSystem::m_pointsSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem12m_pointsSize(
+    QSSGDebugDrawSystem *self,
+    quint32 value) {
+  self->m_pointsSize = value;
+}
+
+//  reads the data member ModeFlagT QSSGDebugDrawSystem::modes
+extern "C" Q_DECL_EXPORT
+QSSGDebugDrawSystem::ModeFlagT ritual_get_19QSSGDebugDrawSystem5modes(
+    QSSGDebugDrawSystem *self) {
+  return self->modes;
+}
+
+//  writes the data member ModeFlagT QSSGDebugDrawSystem::modes
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QSSGDebugDrawSystem5modes(
+    QSSGDebugDrawSystem *self,
+    QSSGDebugDrawSystem::ModeFlagT value) {
+  self->modes = value;
+}

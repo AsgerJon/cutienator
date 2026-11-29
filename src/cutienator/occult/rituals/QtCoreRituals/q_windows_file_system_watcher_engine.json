@@ -11,6 +11,18 @@
     "ritual_ZN31QWindowsFileSystemWatcherEngineD1Ev": ["nothing", "address"],
     "ritual_take_QWindowsFileSystemWatcherEngine": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine7threads": [
+      "address", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine7threads": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QWindowsFileSystemWatcherEngine15m_driveListener": [
+      "address", "address"
+    ],
+    "ritual_set_31QWindowsFileSystemWatcherEngine15m_driveListener": [
+      "nothing", "address", "address"
     ]
   }
 }

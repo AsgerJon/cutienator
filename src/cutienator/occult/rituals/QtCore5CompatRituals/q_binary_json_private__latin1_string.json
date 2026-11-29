@@ -23,6 +23,13 @@
     "ritual_ZNK18QBinaryJsonPrivate12Latin1String8toStringEv": [
       "text", "address"
     ],
-    "ritual_ZN18QBinaryJsonPrivate12Latin1StringD1Ev": ["nothing", "address"]
+    "ritual_ZN18QBinaryJsonPrivate12Latin1StringD1Ev": ["nothing", "address"],
+    "ritual_ZN18QBinaryJsonPrivate12Latin1StringC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_18QBinaryJsonPrivate12Latin1String1d": ["address", "address"],
+    "ritual_set_18QBinaryJsonPrivate12Latin1String1d": [
+      "nothing", "address", "address"
+    ]
   }
 }

@@ -5,6 +5,10 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QGles2CommandBuffer7Command4ArgsD1Ev": ["nothing", "address"]
+    "ritual_ZN19QGles2CommandBuffer7Command4ArgsD1Ev": ["nothing", "address"],
+    "ritual_ZN19QGles2CommandBuffer7Command4ArgsC1Ev": ["address"],
+    "ritual_ZN19QGles2CommandBuffer7Command4ArgsC1ERKS1_": [
+      "address", "address"
+    ]
   }
 }

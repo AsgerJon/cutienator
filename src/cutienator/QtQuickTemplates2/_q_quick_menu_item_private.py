@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -53,8 +55,10 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   Every function of Qt's QQuickMenuItemPrivate that has a ritual and that
   Python can call so far, 8 names in all: 'q_func', 'get', 'setMenu',
   'setSubMenu', 'updateEnabled', 'cancelArrow', 'acceptKeyClick',
-  'defaultPalette'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'defaultPalette'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQuickMenuItemPrivate that Python can read are
+  attributes, 3 in all: 'highlighted', 'menu', 'implicitTextPadding'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,7 +69,7 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   What has no ritual
   ------------------
 
-  1 of the 10 functions Qt declares: 1 Qt's library has no name for it, and
+  1 of the 11 functions Qt declares: 1 Qt's library has no name for it, and
   its code in Qt's source does not compile apart from its file.
 
   What to expect
@@ -138,12 +142,51 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuickMenuItemPrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  highlighted = Field()
+  menu = Field()
+  implicitTextPadding = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @highlighted.GET
+  def _getHighlighted(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuickMenuItemPrivate::highlighted'.
+    """
+    #  reads the data member bool QQuickMenuItemPrivate::highlighted
+    return self.uglySide.call(
+        'ritual_get_21QQuickMenuItemPrivate11highlighted',
+    )
+
+  @menu.GET
+  def _getMenu(self) -> Optional[QQuickMenu]:
+    """
+    Reads Qt's data member 'QQuickMenu * QQuickMenuItemPrivate::menu'.
+    """
+    #  reads the data member QQuickMenu * QQuickMenuItemPrivate::menu
+    address = self.uglySide.call('ritual_get_21QQuickMenuItemPrivate4menu')
+    from . import QQuickMenu
+    return QQuickMenu._cuteAt(address)
+
+  @implicitTextPadding.GET
+  def _getImplicitTextPadding(self) -> float:
+    """
+    Reads Qt's data member 'qreal
+    QQuickMenuItemPrivate::implicitTextPadding'.
+    """
+    #  reads the data member qreal QQuickMenuItemPrivate::implicitTextPadding
+    return self.uglySide.call(
+        'ritual_get_21QQuickMenuItemPrivate19implicitTextPadding',
+    )
 
   @overload(Qt.Key)
   def acceptKeyClick(self, key: Qt.Key) -> bool:
@@ -191,6 +234,48 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @highlighted.SET
+  def _setHighlighted(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuickMenuItemPrivate::highlighted'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('highlighted', value, bool)
+    #  writes the data member bool QQuickMenuItemPrivate::highlighted
+    self.uglySide.call(
+        'ritual_set_21QQuickMenuItemPrivate11highlighted', value,
+    )
+
+  @menu.SET
+  def _setMenu(self, value: QQuickMenu) -> None:
+    """
+    Writes Qt's data member 'QQuickMenu * QQuickMenuItemPrivate::menu'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QQuickMenu
+    if not isinstance(value, (QQuickMenu, NoneType)):
+      raise TypeException('menu', value, QQuickMenu, NoneType)
+    #  writes the data member QQuickMenu * QQuickMenuItemPrivate::menu
+    self.uglySide.call(
+        'ritual_set_21QQuickMenuItemPrivate4menu', self._addressOf(value),
+    )
+
+  @implicitTextPadding.SET
+  def _setImplicitTextPadding(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal
+    QQuickMenuItemPrivate::implicitTextPadding'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('implicitTextPadding', value, int, float)
+    #  writes the data member qreal
+    #      QQuickMenuItemPrivate::implicitTextPadding
+    self.uglySide.call(
+        'ritual_set_21QQuickMenuItemPrivate19implicitTextPadding', value,
+    )
 
   @overload(QQuickMenu)
   @overload(NoneType)
@@ -246,6 +331,21 @@ class QQuickMenuItemPrivate(QQuickAbstractButtonPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickMenuItemPrivate::QQuickMenuItemPrivate()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickmenuitemprivate.html#QQuickMenuItemPrivate
+    """
+    #  QQuickMenuItemPrivate::QQuickMenuItemPrivate()
+    self._noteCreation(QQuickMenuItemPrivate, lambda: Rituals.call(
+        'ritual_ZN21QQuickMenuItemPrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

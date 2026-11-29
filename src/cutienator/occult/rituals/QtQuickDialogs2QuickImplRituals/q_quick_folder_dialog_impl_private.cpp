@@ -662,3 +662,72 @@ void ritual_own_ZN29QQuickFolderDialogImplPrivate11handleClickEP20QQuickAbstract
 }
 
 #endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)
+#include <QtCore/qurl.h>
+
+//  reads the data member QUrl QQuickFolderDialogImplPrivate::currentFolder
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_29QQuickFolderDialogImplPrivate13currentFolder(
+    QQuickFolderDialogImplPrivate *self) {
+  return &self->currentFolder;
+}
+
+//  writes the data member QUrl QQuickFolderDialogImplPrivate::currentFolder
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickFolderDialogImplPrivate13currentFolder(
+    QQuickFolderDialogImplPrivate *self,
+    const QUrl *value) {
+  self->currentFolder = *value;
+}
+
+//  reads the data member QUrl QQuickFolderDialogImplPrivate::selectedFolder
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_29QQuickFolderDialogImplPrivate14selectedFolder(
+    QQuickFolderDialogImplPrivate *self) {
+  return &self->selectedFolder;
+}
+
+//  writes the data member QUrl QQuickFolderDialogImplPrivate::selectedFolder
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickFolderDialogImplPrivate14selectedFolder(
+    QQuickFolderDialogImplPrivate *self,
+    const QUrl *value) {
+  self->selectedFolder = *value;
+}
+
+//  reads the data member QString QQuickFolderDialogImplPrivate::acceptLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QQuickFolderDialogImplPrivate11acceptLabel(
+    QQuickFolderDialogImplPrivate *self) {
+  return new QString(self->acceptLabel);
+}
+
+//  writes the data member QString QQuickFolderDialogImplPrivate::acceptLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickFolderDialogImplPrivate11acceptLabel(
+    QQuickFolderDialogImplPrivate *self,
+    const QString *value) {
+  self->acceptLabel = *value;
+}
+
+//  reads the data member QString QQuickFolderDialogImplPrivate::rejectLabel
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_29QQuickFolderDialogImplPrivate11rejectLabel(
+    QQuickFolderDialogImplPrivate *self) {
+  return new QString(self->rejectLabel);
+}
+
+//  writes the data member QString QQuickFolderDialogImplPrivate::rejectLabel
+extern "C" Q_DECL_EXPORT
+void ritual_set_29QQuickFolderDialogImplPrivate11rejectLabel(
+    QQuickFolderDialogImplPrivate *self,
+    const QString *value) {
+  self->rejectLabel = *value;
+}
+
+#endif  // QT_CONFIG(quick_listview) && QT_CONFIG(quick_draganddrop)

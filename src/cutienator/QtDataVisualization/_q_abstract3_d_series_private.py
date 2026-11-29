@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
 from ..QtCore import QObject
@@ -62,7 +64,15 @@ class QAbstract3DSeriesPrivate(QObject):
   'setMultiHighlightGradient', 'setName', 'resetToTheme', 'itemLabel',
   'markItemLabelDirty', 'itemLabelDirty', 'setItemLabelVisible'. None can be
   made from Python: one comes out of a function of another class that gives
-  one back.
+  one back. The data members of Qt's QAbstract3DSeriesPrivate that Python can
+  read are attributes, 23 in all: 'm_changeTracker', 'm_themeTracker',
+  'q_ptr', 'm_type', 'm_itemLabelFormat', 'm_dataProxy', 'm_visible',
+  'm_controller', 'm_mesh', 'm_meshSmooth', 'm_meshRotation',
+  'm_userDefinedMesh', 'm_colorStyle', 'm_baseColor', 'm_baseGradient',
+  'm_singleHighlightColor', 'm_singleHighlightGradient',
+  'm_multiHighlightColor', 'm_multiHighlightGradient', 'm_name',
+  'm_itemLabel', 'm_itemLabelDirty', 'm_itemLabelVisible'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -162,12 +172,346 @@ class QAbstract3DSeriesPrivate(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QAbstract3DSeriesPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeTracker = Field()
+  m_themeTracker = Field()
+  q_ptr = Field()
+  m_type = Field()
+  m_itemLabelFormat = Field()
+  m_dataProxy = Field()
+  m_visible = Field()
+  m_controller = Field()
+  m_mesh = Field()
+  m_meshSmooth = Field()
+  m_meshRotation = Field()
+  m_userDefinedMesh = Field()
+  m_colorStyle = Field()
+  m_baseColor = Field()
+  m_baseGradient = Field()
+  m_singleHighlightColor = Field()
+  m_singleHighlightGradient = Field()
+  m_multiHighlightColor = Field()
+  m_multiHighlightGradient = Field()
+  m_name = Field()
+  m_itemLabel = Field()
+  m_itemLabelDirty = Field()
+  m_itemLabelVisible = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.GET
+  def _getM_changeTracker(self) -> QAbstract3DSeriesChangeBitField:
+    """
+    Reads Qt's data member 'QAbstract3DSeriesChangeBitField
+    QAbstract3DSeriesPrivate::m_changeTracker' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstract3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAbstract3DSeriesChangeBitField
+    #      QAbstract3DSeriesPrivate::m_changeTracker
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate15m_changeTracker',
+    )
+    from . import QAbstract3DSeriesChangeBitField
+    return QAbstract3DSeriesChangeBitField._cuteInside(address, self)
+
+  @m_themeTracker.GET
+  def _getM_themeTracker(self) -> QAbstract3DSeriesThemeOverrideBitField:
+    """
+    Reads Qt's data member 'QAbstract3DSeriesThemeOverrideBitField
+    QAbstract3DSeriesPrivate::m_themeTracker' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstract3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QAbstract3DSeriesThemeOverrideBitField
+    #      QAbstract3DSeriesPrivate::m_themeTracker
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate14m_themeTracker',
+    )
+    from . import QAbstract3DSeriesThemeOverrideBitField
+    return QAbstract3DSeriesThemeOverrideBitField._cuteInside(address, self)
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QAbstract3DSeries]:
+    """
+    Reads Qt's data member 'QAbstract3DSeries *
+    QAbstract3DSeriesPrivate::q_ptr'.
+    """
+    #  reads the data member QAbstract3DSeries *
+    #      QAbstract3DSeriesPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate5q_ptr',
+    )
+    return QAbstract3DSeries._cuteAt(address)
+
+  @m_type.GET
+  def _getM_type(self) -> QAbstract3DSeries.SeriesType:
+    """
+    Reads Qt's data member 'QAbstract3DSeries::SeriesType
+    QAbstract3DSeriesPrivate::m_type'.
+    """
+    #  reads the data member QAbstract3DSeries::SeriesType
+    #      QAbstract3DSeriesPrivate::m_type
+    return QAbstract3DSeries.SeriesType(self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate6m_type',
+    ))
+
+  @m_itemLabelFormat.GET
+  def _getM_itemLabelFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QAbstract3DSeriesPrivate::m_itemLabelFormat'.
+    """
+    #  reads the data member QString
+    #      QAbstract3DSeriesPrivate::m_itemLabelFormat
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate17m_itemLabelFormat',
+    )
+
+  @m_dataProxy.GET
+  def _getM_dataProxy(self) -> Optional[QAbstractDataProxy]:
+    """
+    Reads Qt's data member 'QAbstractDataProxy *
+    QAbstract3DSeriesPrivate::m_dataProxy'.
+    """
+    #  reads the data member QAbstractDataProxy *
+    #      QAbstract3DSeriesPrivate::m_dataProxy
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate11m_dataProxy',
+    )
+    from . import QAbstractDataProxy
+    return QAbstractDataProxy._cuteAt(address)
+
+  @m_visible.GET
+  def _getM_visible(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DSeriesPrivate::m_visible'.
+    """
+    #  reads the data member bool QAbstract3DSeriesPrivate::m_visible
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate9m_visible',
+    )
+
+  @m_controller.GET
+  def _getM_controller(self) -> Optional[Abstract3DController]:
+    """
+    Reads Qt's data member 'Abstract3DController *
+    QAbstract3DSeriesPrivate::m_controller'.
+    """
+    #  reads the data member Abstract3DController *
+    #      QAbstract3DSeriesPrivate::m_controller
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate12m_controller',
+    )
+    from . import Abstract3DController
+    return Abstract3DController._cuteAt(address)
+
+  @m_mesh.GET
+  def _getM_mesh(self) -> QAbstract3DSeries.Mesh:
+    """
+    Reads Qt's data member 'QAbstract3DSeries::Mesh
+    QAbstract3DSeriesPrivate::m_mesh'.
+    """
+    #  reads the data member QAbstract3DSeries::Mesh
+    #      QAbstract3DSeriesPrivate::m_mesh
+    return QAbstract3DSeries.Mesh(self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate6m_mesh',
+    ))
+
+  @m_meshSmooth.GET
+  def _getM_meshSmooth(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DSeriesPrivate::m_meshSmooth'.
+    """
+    #  reads the data member bool QAbstract3DSeriesPrivate::m_meshSmooth
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate12m_meshSmooth',
+    )
+
+  @m_meshRotation.GET
+  def _getM_meshRotation(self) -> QQuaternion:
+    """
+    Reads Qt's data member 'QQuaternion
+    QAbstract3DSeriesPrivate::m_meshRotation' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstract3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQuaternion
+    #      QAbstract3DSeriesPrivate::m_meshRotation
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate14m_meshRotation',
+    )
+    from ..QtGui import QQuaternion
+    return QQuaternion._cuteInside(address, self)
+
+  @m_userDefinedMesh.GET
+  def _getM_userDefinedMesh(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QAbstract3DSeriesPrivate::m_userDefinedMesh'.
+    """
+    #  reads the data member QString
+    #      QAbstract3DSeriesPrivate::m_userDefinedMesh
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate17m_userDefinedMesh',
+    )
+
+  @m_colorStyle.GET
+  def _getM_colorStyle(self) -> Q3DTheme.ColorStyle:
+    """
+    Reads Qt's data member 'Q3DTheme::ColorStyle
+    QAbstract3DSeriesPrivate::m_colorStyle'.
+    """
+    #  reads the data member Q3DTheme::ColorStyle
+    #      QAbstract3DSeriesPrivate::m_colorStyle
+    return Q3DTheme.ColorStyle(self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate12m_colorStyle',
+    ))
+
+  @m_baseColor.GET
+  def _getM_baseColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor QAbstract3DSeriesPrivate::m_baseColor' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QAbstract3DSeriesPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QColor QAbstract3DSeriesPrivate::m_baseColor
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate11m_baseColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_baseGradient.GET
+  def _getM_baseGradient(self) -> QLinearGradient:
+    """
+    Reads Qt's data member 'QLinearGradient
+    QAbstract3DSeriesPrivate::m_baseGradient' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QAbstract3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QLinearGradient
+    #      QAbstract3DSeriesPrivate::m_baseGradient
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate14m_baseGradient',
+    )
+    from ..QtGui import QLinearGradient
+    return QLinearGradient._cuteInside(address, self)
+
+  @m_singleHighlightColor.GET
+  def _getM_singleHighlightColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QAbstract3DSeriesPrivate::m_singleHighlightColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstract3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QAbstract3DSeriesPrivate::m_singleHighlightColor
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate22m_singleHighlightColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_singleHighlightGradient.GET
+  def _getM_singleHighlightGradient(self) -> QLinearGradient:
+    """
+    Reads Qt's data member 'QLinearGradient
+    QAbstract3DSeriesPrivate::m_singleHighlightGradient' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAbstract3DSeriesPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLinearGradient
+    #      QAbstract3DSeriesPrivate::m_singleHighlightGradient
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate25m_singleHighlightGradient',
+    )
+    from ..QtGui import QLinearGradient
+    return QLinearGradient._cuteInside(address, self)
+
+  @m_multiHighlightColor.GET
+  def _getM_multiHighlightColor(self) -> QColor:
+    """
+    Reads Qt's data member 'QColor
+    QAbstract3DSeriesPrivate::m_multiHighlightColor' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QAbstract3DSeriesPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QColor
+    #      QAbstract3DSeriesPrivate::m_multiHighlightColor
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate21m_multiHighlightColor',
+    )
+    from ..QtGui import QColor
+    return QColor._cuteInside(address, self)
+
+  @m_multiHighlightGradient.GET
+  def _getM_multiHighlightGradient(self) -> QLinearGradient:
+    """
+    Reads Qt's data member 'QLinearGradient
+    QAbstract3DSeriesPrivate::m_multiHighlightGradient' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QAbstract3DSeriesPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QLinearGradient
+    #      QAbstract3DSeriesPrivate::m_multiHighlightGradient
+    address = self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate24m_multiHighlightGradient',
+    )
+    from ..QtGui import QLinearGradient
+    return QLinearGradient._cuteInside(address, self)
+
+  @m_name.GET
+  def _getM_name(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstract3DSeriesPrivate::m_name'.
+    """
+    #  reads the data member QString QAbstract3DSeriesPrivate::m_name
+    return self.uglySide.call('ritual_get_24QAbstract3DSeriesPrivate6m_name')
+
+  @m_itemLabel.GET
+  def _getM_itemLabel(self) -> str:
+    """
+    Reads Qt's data member 'QString QAbstract3DSeriesPrivate::m_itemLabel'.
+    """
+    #  reads the data member QString QAbstract3DSeriesPrivate::m_itemLabel
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate11m_itemLabel',
+    )
+
+  @m_itemLabelDirty.GET
+  def _getM_itemLabelDirty(self) -> bool:
+    """
+    Reads Qt's data member 'bool QAbstract3DSeriesPrivate::m_itemLabelDirty'.
+    """
+    #  reads the data member bool QAbstract3DSeriesPrivate::m_itemLabelDirty
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate16m_itemLabelDirty',
+    )
+
+  @m_itemLabelVisible.GET
+  def _getM_itemLabelVisible(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QAbstract3DSeriesPrivate::m_itemLabelVisible'.
+    """
+    #  reads the data member bool
+    #      QAbstract3DSeriesPrivate::m_itemLabelVisible
+    return self.uglySide.call(
+        'ritual_get_24QAbstract3DSeriesPrivate18m_itemLabelVisible',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -228,6 +572,371 @@ class QAbstract3DSeriesPrivate(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeTracker.SET
+  def _setM_changeTracker(
+      self,
+      value: QAbstract3DSeriesChangeBitField,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeriesChangeBitField
+    QAbstract3DSeriesPrivate::m_changeTracker'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstract3DSeriesChangeBitField
+    if not isinstance(value, QAbstract3DSeriesChangeBitField):
+      raise TypeException(
+          'm_changeTracker', value, QAbstract3DSeriesChangeBitField)
+    #  writes the data member QAbstract3DSeriesChangeBitField
+    #      QAbstract3DSeriesPrivate::m_changeTracker
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate15m_changeTracker',
+        self._valueOf(value),
+    )
+
+  @m_themeTracker.SET
+  def _setM_themeTracker(
+      self,
+      value: QAbstract3DSeriesThemeOverrideBitField,
+  ) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeriesThemeOverrideBitField
+    QAbstract3DSeriesPrivate::m_themeTracker'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstract3DSeriesThemeOverrideBitField
+    if not isinstance(value, QAbstract3DSeriesThemeOverrideBitField):
+      raise TypeException(
+          'm_themeTracker', value, QAbstract3DSeriesThemeOverrideBitField)
+    #  writes the data member QAbstract3DSeriesThemeOverrideBitField
+    #      QAbstract3DSeriesPrivate::m_themeTracker
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate14m_themeTracker',
+        self._valueOf(value),
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QAbstract3DSeries) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries *
+    QAbstract3DSeriesPrivate::q_ptr'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (QAbstract3DSeries, NoneType)):
+      raise TypeException('q_ptr', value, QAbstract3DSeries, NoneType)
+    #  writes the data member QAbstract3DSeries *
+    #      QAbstract3DSeriesPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
+  @m_type.SET
+  def _setM_type(self, value: QAbstract3DSeries.SeriesType) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries::SeriesType
+    QAbstract3DSeriesPrivate::m_type'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DSeries.SeriesType):
+      raise TypeException('m_type', value, QAbstract3DSeries.SeriesType)
+    #  writes the data member QAbstract3DSeries::SeriesType
+    #      QAbstract3DSeriesPrivate::m_type
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate6m_type', value.value,
+    )
+
+  @m_itemLabelFormat.SET
+  def _setM_itemLabelFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstract3DSeriesPrivate::m_itemLabelFormat'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_itemLabelFormat', value, str)
+    #  writes the data member QString
+    #      QAbstract3DSeriesPrivate::m_itemLabelFormat
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate17m_itemLabelFormat', value,
+    )
+
+  @m_dataProxy.SET
+  def _setM_dataProxy(self, value: QAbstractDataProxy) -> None:
+    """
+    Writes Qt's data member 'QAbstractDataProxy *
+    QAbstract3DSeriesPrivate::m_dataProxy'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractDataProxy
+    if not isinstance(value, (QAbstractDataProxy, NoneType)):
+      raise TypeException('m_dataProxy', value, QAbstractDataProxy, NoneType)
+    #  writes the data member QAbstractDataProxy *
+    #      QAbstract3DSeriesPrivate::m_dataProxy
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate11m_dataProxy',
+        self._addressOf(value),
+    )
+
+  @m_visible.SET
+  def _setM_visible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DSeriesPrivate::m_visible'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_visible', value, bool)
+    #  writes the data member bool QAbstract3DSeriesPrivate::m_visible
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate9m_visible', value,
+    )
+
+  @m_controller.SET
+  def _setM_controller(self, value: Abstract3DController) -> None:
+    """
+    Writes Qt's data member 'Abstract3DController *
+    QAbstract3DSeriesPrivate::m_controller'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import Abstract3DController
+    if not isinstance(value, (Abstract3DController, NoneType)):
+      raise TypeException(
+          'm_controller', value, Abstract3DController, NoneType)
+    #  writes the data member Abstract3DController *
+    #      QAbstract3DSeriesPrivate::m_controller
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate12m_controller',
+        self._addressOf(value),
+    )
+
+  @m_mesh.SET
+  def _setM_mesh(self, value: QAbstract3DSeries.Mesh) -> None:
+    """
+    Writes Qt's data member 'QAbstract3DSeries::Mesh
+    QAbstract3DSeriesPrivate::m_mesh'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QAbstract3DSeries.Mesh):
+      raise TypeException('m_mesh', value, QAbstract3DSeries.Mesh)
+    #  writes the data member QAbstract3DSeries::Mesh
+    #      QAbstract3DSeriesPrivate::m_mesh
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate6m_mesh', value.value,
+    )
+
+  @m_meshSmooth.SET
+  def _setM_meshSmooth(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QAbstract3DSeriesPrivate::m_meshSmooth'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_meshSmooth', value, bool)
+    #  writes the data member bool QAbstract3DSeriesPrivate::m_meshSmooth
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate12m_meshSmooth', value,
+    )
+
+  @m_meshRotation.SET
+  def _setM_meshRotation(self, value: QQuaternion) -> None:
+    """
+    Writes Qt's data member 'QQuaternion
+    QAbstract3DSeriesPrivate::m_meshRotation'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QQuaternion
+    if not isinstance(value, QQuaternion):
+      raise TypeException('m_meshRotation', value, QQuaternion)
+    #  writes the data member QQuaternion
+    #      QAbstract3DSeriesPrivate::m_meshRotation
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate14m_meshRotation',
+        self._valueOf(value),
+    )
+
+  @m_userDefinedMesh.SET
+  def _setM_userDefinedMesh(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QAbstract3DSeriesPrivate::m_userDefinedMesh'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_userDefinedMesh', value, str)
+    #  writes the data member QString
+    #      QAbstract3DSeriesPrivate::m_userDefinedMesh
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate17m_userDefinedMesh', value,
+    )
+
+  @m_colorStyle.SET
+  def _setM_colorStyle(self, value: Q3DTheme.ColorStyle) -> None:
+    """
+    Writes Qt's data member 'Q3DTheme::ColorStyle
+    QAbstract3DSeriesPrivate::m_colorStyle'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Q3DTheme.ColorStyle):
+      raise TypeException('m_colorStyle', value, Q3DTheme.ColorStyle)
+    #  writes the data member Q3DTheme::ColorStyle
+    #      QAbstract3DSeriesPrivate::m_colorStyle
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate12m_colorStyle', value.value,
+    )
+
+  @m_baseColor.SET
+  def _setM_baseColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor QAbstract3DSeriesPrivate::m_baseColor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_baseColor', value, QColor)
+    #  writes the data member QColor QAbstract3DSeriesPrivate::m_baseColor
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate11m_baseColor',
+        self._valueOf(value),
+    )
+
+  @m_baseGradient.SET
+  def _setM_baseGradient(self, value: QLinearGradient) -> None:
+    """
+    Writes Qt's data member 'QLinearGradient
+    QAbstract3DSeriesPrivate::m_baseGradient'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QLinearGradient
+    if not isinstance(value, QLinearGradient):
+      raise TypeException('m_baseGradient', value, QLinearGradient)
+    #  writes the data member QLinearGradient
+    #      QAbstract3DSeriesPrivate::m_baseGradient
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate14m_baseGradient',
+        self._valueOf(value),
+    )
+
+  @m_singleHighlightColor.SET
+  def _setM_singleHighlightColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QAbstract3DSeriesPrivate::m_singleHighlightColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_singleHighlightColor', value, QColor)
+    #  writes the data member QColor
+    #      QAbstract3DSeriesPrivate::m_singleHighlightColor
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate22m_singleHighlightColor',
+        self._valueOf(value),
+    )
+
+  @m_singleHighlightGradient.SET
+  def _setM_singleHighlightGradient(self, value: QLinearGradient) -> None:
+    """
+    Writes Qt's data member 'QLinearGradient
+    QAbstract3DSeriesPrivate::m_singleHighlightGradient'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QLinearGradient
+    if not isinstance(value, QLinearGradient):
+      raise TypeException(
+          'm_singleHighlightGradient', value, QLinearGradient)
+    #  writes the data member QLinearGradient
+    #      QAbstract3DSeriesPrivate::m_singleHighlightGradient
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate25m_singleHighlightGradient',
+        self._valueOf(value),
+    )
+
+  @m_multiHighlightColor.SET
+  def _setM_multiHighlightColor(self, value: QColor) -> None:
+    """
+    Writes Qt's data member 'QColor
+    QAbstract3DSeriesPrivate::m_multiHighlightColor'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QColor
+    if not isinstance(value, QColor):
+      raise TypeException('m_multiHighlightColor', value, QColor)
+    #  writes the data member QColor
+    #      QAbstract3DSeriesPrivate::m_multiHighlightColor
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate21m_multiHighlightColor',
+        self._valueOf(value),
+    )
+
+  @m_multiHighlightGradient.SET
+  def _setM_multiHighlightGradient(self, value: QLinearGradient) -> None:
+    """
+    Writes Qt's data member 'QLinearGradient
+    QAbstract3DSeriesPrivate::m_multiHighlightGradient'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QLinearGradient
+    if not isinstance(value, QLinearGradient):
+      raise TypeException('m_multiHighlightGradient', value, QLinearGradient)
+    #  writes the data member QLinearGradient
+    #      QAbstract3DSeriesPrivate::m_multiHighlightGradient
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate24m_multiHighlightGradient',
+        self._valueOf(value),
+    )
+
+  @m_name.SET
+  def _setM_name(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstract3DSeriesPrivate::m_name'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_name', value, str)
+    #  writes the data member QString QAbstract3DSeriesPrivate::m_name
+    self.uglySide.call('ritual_set_24QAbstract3DSeriesPrivate6m_name', value)
+
+  @m_itemLabel.SET
+  def _setM_itemLabel(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QAbstract3DSeriesPrivate::m_itemLabel'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_itemLabel', value, str)
+    #  writes the data member QString QAbstract3DSeriesPrivate::m_itemLabel
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate11m_itemLabel', value,
+    )
+
+  @m_itemLabelDirty.SET
+  def _setM_itemLabelDirty(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstract3DSeriesPrivate::m_itemLabelDirty'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_itemLabelDirty', value, bool)
+    #  writes the data member bool QAbstract3DSeriesPrivate::m_itemLabelDirty
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate16m_itemLabelDirty', value,
+    )
+
+  @m_itemLabelVisible.SET
+  def _setM_itemLabelVisible(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QAbstract3DSeriesPrivate::m_itemLabelVisible'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_itemLabelVisible', value, bool)
+    #  writes the data member bool
+    #      QAbstract3DSeriesPrivate::m_itemLabelVisible
+    self.uglySide.call(
+        'ritual_set_24QAbstract3DSeriesPrivate18m_itemLabelVisible', value,
+    )
 
   @overload(QAbstractDataProxy)
   @overload(NoneType)

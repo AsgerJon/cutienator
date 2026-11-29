@@ -14,12 +14,19 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 from . import QSSGRenderPass
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Optional
+
   from . import QSSGLayerRenderData, QSSGRenderer
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -27,6 +34,10 @@ else:
   #  see 'WAIT'.
   QSSGLayerRenderData = WAIT['QSSGLayerRenderData']
   QSSGRenderer = WAIT['QSSGRenderer']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class DepthMapPass(QSSGRenderPass):
@@ -46,9 +57,11 @@ class DepthMapPass(QSSGRenderPass):
 
   Every function of Qt's DepthMapPass that has a ritual and that Python can
   call so far, 6 names in all: 'renderPrep', 'renderPass', 'passType',
-  'resetForFrame', 'setMultisamplingEnabled', 'isMultisamplingEnabled'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'resetForFrame', 'setMultisamplingEnabled', 'isMultisamplingEnabled'. It
+  can be made from Python, in 2 ways; see '__init__'. The data members of
+  Qt's DepthMapPass that Python can read are attributes, 5 in all:
+  'sortedOpaqueObjects', 'sortedTransparentObjects', 'ps', 'rhiDepthTexture',
+  'm_multisampling'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -91,12 +104,91 @@ class DepthMapPass(QSSGRenderPass):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DepthMapPass, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  sortedOpaqueObjects = Field()
+  sortedTransparentObjects = Field()
+  ps = Field()
+  rhiDepthTexture = Field()
+  m_multisampling = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @sortedOpaqueObjects.GET
+  def _getSortedOpaqueObjects(self) -> QList[QSSGRenderableObjectHandle]:
+    """
+    Reads Qt's data member 'QSSGRenderableObjectList
+    DepthMapPass::sortedOpaqueObjects' in place: what it gives stands for the
+    member itself, and a change made through it changes this DepthMapPass. It
+    keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderableObjectList
+    #      DepthMapPass::sortedOpaqueObjects
+    address = self.uglySide.call(
+        'ritual_get_12DepthMapPass19sortedOpaqueObjects',
+    )
+    from . import QSSGRenderableObjectHandle
+    return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
+  @sortedTransparentObjects.GET
+  def _getSortedTransparentObjects(
+      self,
+  ) -> QList[QSSGRenderableObjectHandle]:
+    """
+    Reads Qt's data member 'QSSGRenderableObjectList
+    DepthMapPass::sortedTransparentObjects' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    DepthMapPass. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSSGRenderableObjectList
+    #      DepthMapPass::sortedTransparentObjects
+    address = self.uglySide.call(
+        'ritual_get_12DepthMapPass24sortedTransparentObjects',
+    )
+    from . import QSSGRenderableObjectHandle
+    return QList[QSSGRenderableObjectHandle]._cuteInside(address, self)
+
+  @ps.GET
+  def _getPs(self) -> QSSGRhiGraphicsPipelineState:
+    """
+    Reads Qt's data member 'QSSGRhiGraphicsPipelineState DepthMapPass::ps' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this DepthMapPass. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSSGRhiGraphicsPipelineState DepthMapPass::ps
+    address = self.uglySide.call('ritual_get_12DepthMapPass2ps')
+    from . import QSSGRhiGraphicsPipelineState
+    return QSSGRhiGraphicsPipelineState._cuteInside(address, self)
+
+  @rhiDepthTexture.GET
+  def _getRhiDepthTexture(self) -> Optional[QSSGRhiRenderableTexture]:
+    """
+    Reads Qt's data member 'QSSGRhiRenderableTexture *
+    DepthMapPass::rhiDepthTexture'.
+    """
+    #  reads the data member QSSGRhiRenderableTexture *
+    #      DepthMapPass::rhiDepthTexture
+    address = self.uglySide.call(
+        'ritual_get_12DepthMapPass15rhiDepthTexture',
+    )
+    from . import QSSGRhiRenderableTexture
+    return QSSGRhiRenderableTexture._cuteAt(address)
+
+  @m_multisampling.GET
+  def _getM_multisampling(self) -> bool:
+    """
+    Reads Qt's data member 'bool DepthMapPass::m_multisampling'.
+    """
+    #  reads the data member bool DepthMapPass::m_multisampling
+    return self.uglySide.call('ritual_get_12DepthMapPass15m_multisampling')
 
   def passType(self) -> QSSGRenderPass.Type:
     """
@@ -133,6 +225,92 @@ class DepthMapPass(QSSGRenderPass):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @sortedOpaqueObjects.SET
+  def _setSortedOpaqueObjects(
+      self,
+      value: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableObjectList
+    DepthMapPass::sortedOpaqueObjects'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRenderableObjectHandle
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableObjectHandle](value)
+    if not isinstance(value, QList[QSSGRenderableObjectHandle]):
+      raise TypeException(
+          'sortedOpaqueObjects', value, QList[QSSGRenderableObjectHandle])
+    #  writes the data member QSSGRenderableObjectList
+    #      DepthMapPass::sortedOpaqueObjects
+    self.uglySide.call(
+        'ritual_set_12DepthMapPass19sortedOpaqueObjects',
+        self._valueOf(value),
+    )
+
+  @sortedTransparentObjects.SET
+  def _setSortedTransparentObjects(
+      self,
+      value: QList[QSSGRenderableObjectHandle],
+  ) -> None:
+    """
+    Writes Qt's data member 'QSSGRenderableObjectList
+    DepthMapPass::sortedTransparentObjects'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QSSGRenderableObjectHandle
+    if isinstance(value, (list, tuple)):
+      value = QList[QSSGRenderableObjectHandle](value)
+    if not isinstance(value, QList[QSSGRenderableObjectHandle]):
+      raise TypeException(
+          'sortedTransparentObjects', value, QList[QSSGRenderableObjectHandle])
+    #  writes the data member QSSGRenderableObjectList
+    #      DepthMapPass::sortedTransparentObjects
+    self.uglySide.call(
+        'ritual_set_12DepthMapPass24sortedTransparentObjects',
+        self._valueOf(value),
+    )
+
+  @ps.SET
+  def _setPs(self, value: QSSGRhiGraphicsPipelineState) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiGraphicsPipelineState DepthMapPass::ps'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QSSGRhiGraphicsPipelineState
+    if not isinstance(value, QSSGRhiGraphicsPipelineState):
+      raise TypeException('ps', value, QSSGRhiGraphicsPipelineState)
+    #  writes the data member QSSGRhiGraphicsPipelineState DepthMapPass::ps
+    self.uglySide.call('ritual_set_12DepthMapPass2ps', self._valueOf(value))
+
+  @rhiDepthTexture.SET
+  def _setRhiDepthTexture(self, value: QSSGRhiRenderableTexture) -> None:
+    """
+    Writes Qt's data member 'QSSGRhiRenderableTexture *
+    DepthMapPass::rhiDepthTexture'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QSSGRhiRenderableTexture
+    if not isinstance(value, (QSSGRhiRenderableTexture, NoneType)):
+      raise TypeException(
+          'rhiDepthTexture', value, QSSGRhiRenderableTexture, NoneType)
+    #  writes the data member QSSGRhiRenderableTexture *
+    #      DepthMapPass::rhiDepthTexture
+    self.uglySide.call(
+        'ritual_set_12DepthMapPass15rhiDepthTexture', self._addressOf(value),
+    )
+
+  @m_multisampling.SET
+  def _setM_multisampling(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool DepthMapPass::m_multisampling'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_multisampling', value, bool)
+    #  writes the data member bool DepthMapPass::m_multisampling
+    self.uglySide.call('ritual_set_12DepthMapPass15m_multisampling', value)
+
   @overload(bool)
   def setMultisamplingEnabled(self, enabled: bool) -> None:
     """
@@ -160,9 +338,53 @@ class DepthMapPass(QSSGRenderPass):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> DepthMapPass:
+    """
+    Gives a new DepthMapPass made by Qt's copy constructor: a C++
+    DepthMapPass of its own, which Python owns, holding what this one holds.
+    """
+    return DepthMapPass(self)
+
+  def __deepcopy__(self, memo: dict) -> DepthMapPass:
+    """As '__copy__': C++ copies a DepthMapPass whole."""
+    return DepthMapPass(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'DepthMapPass::DepthMapPass()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/depthmappass.html#DepthMapPass
+    """
+    #  DepthMapPass::DepthMapPass()
+    self._noteCreation(DepthMapPass, lambda: Rituals.call(
+        'ritual_ZN12DepthMapPassC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: DepthMapPass) -> None:
+    """
+    Notes what was given, for Qt's 'DepthMapPass::DepthMapPass(const
+    DepthMapPass &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/depthmappass.html#DepthMapPass
+
+    Parameters
+    ----------
+
+    other : DepthMapPass
+      Passed on as a value: Qt reads the C++ DepthMapPass, which stays
+      Python's own.
+    """
+    #  DepthMapPass::DepthMapPass(const DepthMapPass &other)
+    self._noteCreation(DepthMapPass, lambda: Rituals.call(
+        'ritual_ZN12DepthMapPassC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

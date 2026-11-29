@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -60,7 +62,11 @@ class QNodePrivate(QObjectPrivate):
   'registerNotifiedProperties', 'unregisterNotifiedProperties',
   'propertyChanged', 'setSceneHelper', 'unsetSceneHelper',
   'addEntityComponentToScene'. It can be made from Python, in 1 way; see
-  '__init__'.
+  '__init__'. The data members of Qt's Qt3DCore::QNodePrivate that Python can
+  read are attributes, 10 in all: 'm_changeArbiter', 'm_typeInfo', 'm_scene',
+  'm_id', 'm_parentId', 'm_blockNotifications', 'm_hasBackendNode',
+  'm_enabled', 'm_notifiedParent', 'm_propertyChangesSetup'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -228,12 +234,143 @@ class QNodePrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DCore::QNodePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_changeArbiter = Field()
+  m_typeInfo = Field()
+  m_scene = Field()
+  m_id = Field()
+  m_parentId = Field()
+  m_blockNotifications = Field()
+  m_hasBackendNode = Field()
+  m_enabled = Field()
+  m_notifiedParent = Field()
+  m_propertyChangesSetup = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeArbiter.GET
+  def _getM_changeArbiter(self) -> Optional[Qt3DCore.QChangeArbiter]:
+    """
+    Reads Qt's data member 'Qt3DCore::QChangeArbiter *
+    Qt3DCore::QNodePrivate::m_changeArbiter'.
+    """
+    #  reads the data member QChangeArbiter *
+    #      Qt3DCore::QNodePrivate::m_changeArbiter
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate15m_changeArbiter',
+    )
+    return Qt3DCore.QChangeArbiter._cuteAt(address)
+
+  @m_typeInfo.GET
+  def _getM_typeInfo(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'QMetaObject *
+    Qt3DCore::QNodePrivate::m_typeInfo'.
+    """
+    #  reads the data member QMetaObject * Qt3DCore::QNodePrivate::m_typeInfo
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate10m_typeInfo',
+    )
+    from ..QtCore import QMetaObject
+    return QMetaObject._cuteAt(address)
+
+  @m_scene.GET
+  def _getM_scene(self) -> Optional[Qt3DCore.QScene]:
+    """
+    Reads Qt's data member 'Qt3DCore::QScene *
+    Qt3DCore::QNodePrivate::m_scene'.
+    """
+    #  reads the data member QScene * Qt3DCore::QNodePrivate::m_scene
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate7m_scene',
+    )
+    return Qt3DCore.QScene._cuteAt(address)
+
+  @m_id.GET
+  def _getM_id(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId Qt3DCore::QNodePrivate::m_id'
+    in place: what it gives stands for the member itself, and a change made
+    through it changes this Qt3DCore::QNodePrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QNodeId Qt3DCore::QNodePrivate::m_id
+    address = self.uglySide.call('ritual_get_8Qt3DCore12QNodePrivate4m_id')
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_parentId.GET
+  def _getM_parentId(self) -> Qt3DCore.QNodeId:
+    """
+    Reads Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QNodePrivate::m_parentId' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    Qt3DCore::QNodePrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QNodeId Qt3DCore::QNodePrivate::m_parentId
+    address = self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate10m_parentId',
+    )
+    return Qt3DCore.QNodeId._cuteInside(address, self)
+
+  @m_blockNotifications.GET
+  def _getM_blockNotifications(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QNodePrivate::m_blockNotifications'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QNodePrivate::m_blockNotifications
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate20m_blockNotifications',
+    )
+
+  @m_hasBackendNode.GET
+  def _getM_hasBackendNode(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QNodePrivate::m_hasBackendNode'.
+    """
+    #  reads the data member bool Qt3DCore::QNodePrivate::m_hasBackendNode
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate16m_hasBackendNode',
+    )
+
+  @m_enabled.GET
+  def _getM_enabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QNodePrivate::m_enabled'.
+    """
+    #  reads the data member bool Qt3DCore::QNodePrivate::m_enabled
+    return self.uglySide.call('ritual_get_8Qt3DCore12QNodePrivate9m_enabled')
+
+  @m_notifiedParent.GET
+  def _getM_notifiedParent(self) -> bool:
+    """
+    Reads Qt's data member 'bool Qt3DCore::QNodePrivate::m_notifiedParent'.
+    """
+    #  reads the data member bool Qt3DCore::QNodePrivate::m_notifiedParent
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate16m_notifiedParent',
+    )
+
+  @m_propertyChangesSetup.GET
+  def _getM_propertyChangesSetup(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    Qt3DCore::QNodePrivate::m_propertyChangesSetup'.
+    """
+    #  reads the data member bool
+    #      Qt3DCore::QNodePrivate::m_propertyChangesSetup
+    return self.uglySide.call(
+        'ritual_get_8Qt3DCore12QNodePrivate22m_propertyChangesSetup',
+    )
 
   def scene(self) -> Optional[Qt3DCore.QScene]:
     """
@@ -255,6 +392,149 @@ class QNodePrivate(QObjectPrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_changeArbiter.SET
+  def _setM_changeArbiter(self, value: Qt3DCore.QChangeArbiter) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QChangeArbiter *
+    Qt3DCore::QNodePrivate::m_changeArbiter'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QChangeArbiter, NoneType)):
+      raise TypeException(
+          'm_changeArbiter', value, Qt3DCore.QChangeArbiter, NoneType)
+    #  writes the data member QChangeArbiter *
+    #      Qt3DCore::QNodePrivate::m_changeArbiter
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate15m_changeArbiter',
+        self._addressOf(value),
+    )
+
+  @m_typeInfo.SET
+  def _setM_typeInfo(self, value: QMetaObject) -> None:
+    """
+    Writes Qt's data member 'QMetaObject *
+    Qt3DCore::QNodePrivate::m_typeInfo'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtCore import QMetaObject
+    if not isinstance(value, (QMetaObject, NoneType)):
+      raise TypeException('m_typeInfo', value, QMetaObject, NoneType)
+    #  writes the data member QMetaObject *
+    #      Qt3DCore::QNodePrivate::m_typeInfo
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate10m_typeInfo',
+        self._addressOf(value, 'QMetaObject'),
+    )
+
+  @m_scene.SET
+  def _setM_scene(self, value: Qt3DCore.QScene) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QScene *
+    Qt3DCore::QNodePrivate::m_scene'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, (Qt3DCore.QScene, NoneType)):
+      raise TypeException('m_scene', value, Qt3DCore.QScene, NoneType)
+    #  writes the data member QScene * Qt3DCore::QNodePrivate::m_scene
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate7m_scene', self._addressOf(value),
+    )
+
+  @m_id.SET
+  def _setM_id(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId Qt3DCore::QNodePrivate::m_id'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_id', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId Qt3DCore::QNodePrivate::m_id
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate4m_id', self._valueOf(value),
+    )
+
+  @m_parentId.SET
+  def _setM_parentId(self, value: Qt3DCore.QNodeId) -> None:
+    """
+    Writes Qt's data member 'Qt3DCore::QNodeId
+    Qt3DCore::QNodePrivate::m_parentId'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    if not isinstance(value, Qt3DCore.QNodeId):
+      raise TypeException('m_parentId', value, Qt3DCore.QNodeId)
+    #  writes the data member QNodeId Qt3DCore::QNodePrivate::m_parentId
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate10m_parentId',
+        self._valueOf(value),
+    )
+
+  @m_blockNotifications.SET
+  def _setM_blockNotifications(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QNodePrivate::m_blockNotifications'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_blockNotifications', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QNodePrivate::m_blockNotifications
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate20m_blockNotifications', value,
+    )
+
+  @m_hasBackendNode.SET
+  def _setM_hasBackendNode(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QNodePrivate::m_hasBackendNode'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_hasBackendNode', value, bool)
+    #  writes the data member bool Qt3DCore::QNodePrivate::m_hasBackendNode
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate16m_hasBackendNode', value,
+    )
+
+  @m_enabled.SET
+  def _setM_enabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QNodePrivate::m_enabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_enabled', value, bool)
+    #  writes the data member bool Qt3DCore::QNodePrivate::m_enabled
+    self.uglySide.call('ritual_set_8Qt3DCore12QNodePrivate9m_enabled', value)
+
+  @m_notifiedParent.SET
+  def _setM_notifiedParent(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool Qt3DCore::QNodePrivate::m_notifiedParent'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_notifiedParent', value, bool)
+    #  writes the data member bool Qt3DCore::QNodePrivate::m_notifiedParent
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate16m_notifiedParent', value,
+    )
+
+  @m_propertyChangesSetup.SET
+  def _setM_propertyChangesSetup(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    Qt3DCore::QNodePrivate::m_propertyChangesSetup'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_propertyChangesSetup', value, bool)
+    #  writes the data member bool
+    #      Qt3DCore::QNodePrivate::m_propertyChangesSetup
+    self.uglySide.call(
+        'ritual_set_8Qt3DCore12QNodePrivate22m_propertyChangesSetup', value,
+    )
 
   @overload(WAIT['Qt3DCore.QScene'])
   @overload(NoneType)

@@ -13,3 +13,21 @@ void ritual_ZN3QV44Heap17PromiseObjectDataD1Ev(
     QV4::Heap::PromiseObjectData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::PromiseObjectData::PromiseObjectData()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::PromiseObjectData *ritual_ZN3QV44Heap17PromiseObjectDataC1Ev() {
+  return new QV4::Heap::PromiseObjectData();
+}
+
+//  QV4::Heap::PromiseObjectData::PromiseObjectData(const
+//      QV4::Heap::PromiseObjectData &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::PromiseObjectData *ritual_ZN3QV44Heap17PromiseObjectDataC1ERKS1_(
+    const QV4::Heap::PromiseObjectData *other) {
+  return new QV4::Heap::PromiseObjectData(*other);
+}

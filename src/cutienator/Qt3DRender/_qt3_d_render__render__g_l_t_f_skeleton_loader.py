@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -53,7 +56,9 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
   'accessorTypeFromJSON', 'accessorTypeSize', 'accessorDataSizeFromJson',
   'setBasePath', 'setJSON', 'cleanup', 'processJSONBuffer',
   'setupNodeParentLinks', 'resolveLocalData'. It can be made from Python, in
-  1 way; see '__init__'.
+  2 ways; see '__init__'. The data members of Qt's
+  Qt3DRender::Render::GLTFSkeletonLoader that Python can read are attributes,
+  2 in all: 'm_json', 'm_basePath'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,7 +82,7 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  7 of the 22 functions Qt declares: 7 leans on 'Qt3DRender.
+  7 of the 23 functions Qt declares: 7 leans on 'Qt3DRender.
 
   What to expect
   --------------
@@ -211,12 +216,49 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's Qt3DRender::Render::GLTFSkeletonLoader, each
+  #  read and written by rituals of its own. A member that is a value of a
+  #  class is read in place: what reading it gives stands for the member
+  #  itself, so a change made through it changes this object, as in C++. One
+  #  that cannot be changed has no function writing it, and writing it is
+  #  refused.
+  m_json = Field()
+  m_basePath = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_json.GET
+  def _getM_json(self) -> QJsonDocument:
+    """
+    Reads Qt's data member 'QJsonDocument
+    Qt3DRender::Render::GLTFSkeletonLoader::m_json' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    Qt3DRender::Render::GLTFSkeletonLoader. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QJsonDocument
+    #      Qt3DRender::Render::GLTFSkeletonLoader::m_json
+    address = self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader6m_json',
+    )
+    from ..QtCore import QJsonDocument
+    return QJsonDocument._cuteInside(address, self)
+
+  @m_basePath.GET
+  def _getM_basePath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    Qt3DRender::Render::GLTFSkeletonLoader::m_basePath'.
+    """
+    #  reads the data member QString
+    #      Qt3DRender::Render::GLTFSkeletonLoader::m_basePath
+    return self.uglySide.call(
+        'ritual_get_10Qt3DRender6Render18GLTFSkeletonLoader10m_basePath',
+    )
 
   @overload(str)
   def resolveLocalData(self, path: str) -> QByteArray:
@@ -254,6 +296,39 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_json.SET
+  def _setM_json(self, value: QJsonDocument) -> None:
+    """
+    Writes Qt's data member 'QJsonDocument
+    Qt3DRender::Render::GLTFSkeletonLoader::m_json'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QJsonDocument
+    if not isinstance(value, QJsonDocument):
+      raise TypeException('m_json', value, QJsonDocument)
+    #  writes the data member QJsonDocument
+    #      Qt3DRender::Render::GLTFSkeletonLoader::m_json
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader6m_json',
+        self._valueOf(value),
+    )
+
+  @m_basePath.SET
+  def _setM_basePath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    Qt3DRender::Render::GLTFSkeletonLoader::m_basePath'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_basePath', value, str)
+    #  writes the data member QString
+    #      Qt3DRender::Render::GLTFSkeletonLoader::m_basePath
+    self.uglySide.call(
+        'ritual_set_10Qt3DRender6Render18GLTFSkeletonLoader10m_basePath',
+        value,
+    )
 
   @overload(str)
   def setBasePath(self, path: str) -> None:
@@ -311,6 +386,18 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> GLTFSkeletonLoader:
+    """
+    Gives a new Qt3DRender::Render::GLTFSkeletonLoader made by Qt's copy
+    constructor: a C++ Qt3DRender::Render::GLTFSkeletonLoader of its own,
+    which Python owns, holding what this one holds.
+    """
+    return GLTFSkeletonLoader(self)
+
+  def __deepcopy__(self, memo: dict) -> GLTFSkeletonLoader:
+    """As '__copy__': C++ copies a Qt3DRender::Render::GLTFSkeletonLoader whole."""
+    return GLTFSkeletonLoader(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,6 +415,31 @@ class GLTFSkeletonLoader(CuteMixin, metaclass=MetaCute):
     #  Qt3DRender::Render::GLTFSkeletonLoader::GLTFSkeletonLoader()
     self._noteCreation(GLTFSkeletonLoader, lambda: Rituals.call(
         'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoaderC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: GLTFSkeletonLoader) -> None:
+    """
+    Notes what was given, for Qt's
+    'Qt3DRender::Render::GLTFSkeletonLoader::GLTFSkeletonLoader(const
+    Qt3DRender::Render::GLTFSkeletonLoader &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-render-gltfskeletonloader.html
+
+    Parameters
+    ----------
+
+    other : GLTFSkeletonLoader
+      Passed on as a value: Qt reads the C++
+      Qt3DRender::Render::GLTFSkeletonLoader, which stays Python's own.
+    """
+    #  Qt3DRender::Render::GLTFSkeletonLoader::GLTFSkeletonLoader(const
+    #      Qt3DRender::Render::GLTFSkeletonLoader &other)
+    self._noteCreation(GLTFSkeletonLoader, lambda: Rituals.call(
+        'ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoaderC1ERKS1_',
+        self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

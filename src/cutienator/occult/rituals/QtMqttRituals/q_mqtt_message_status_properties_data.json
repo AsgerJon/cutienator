@@ -5,6 +5,28 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN32QMqttMessageStatusPropertiesDataD1Ev": ["nothing", "address"]
+    "ritual_ZN32QMqttMessageStatusPropertiesDataD1Ev": ["nothing", "address"],
+    "ritual_ZN32QMqttMessageStatusPropertiesDataC1Ev": ["address"],
+    "ritual_ZN32QMqttMessageStatusPropertiesDataC1ERKS_": [
+      "address", "address"
+    ],
+    "ritual_get_32QMqttMessageStatusPropertiesData14userProperties": [
+      "address", "address"
+    ],
+    "ritual_set_32QMqttMessageStatusPropertiesData14userProperties": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_32QMqttMessageStatusPropertiesData12reasonString": [
+      "text", "address"
+    ],
+    "ritual_set_32QMqttMessageStatusPropertiesData12reasonString": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_32QMqttMessageStatusPropertiesData10reasonCode": [
+      "unsigned char", "address"
+    ],
+    "ritual_set_32QMqttMessageStatusPropertiesData10reasonCode": [
+      "nothing", "address", "unsigned char"
+    ]
   }
 }

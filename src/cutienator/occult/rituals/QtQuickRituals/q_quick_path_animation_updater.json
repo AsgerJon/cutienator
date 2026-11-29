@@ -15,6 +15,89 @@
     ],
     "ritual_own_ZN26QQuickPathAnimationUpdater8setValueEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_ZN26QQuickPathAnimationUpdaterC1ERKS_": ["address", "address"],
+    "ritual_get_26QQuickPathAnimationUpdater4path": ["address", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater4path": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater11painterPath": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater11painterPath": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater7prevBez": ["address", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater7prevBez": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater10pathLength": [
+      "double", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater10pathLength": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater6target": ["address", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater6target": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater7reverse": ["bool", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater7reverse": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater13fromIsSourced": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater13fromIsSourced": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater13fromIsDefined": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater13fromIsDefined": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater11toIsDefined": [
+      "bool", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater11toIsDefined": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater3toX": ["double", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater3toX": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater3toY": ["double", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater3toY": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater8currentV": ["double", "address"],
+    "ritual_set_26QQuickPathAnimationUpdater8currentV": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater11orientation": [
+      "int", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater11orientation": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater11anchorPoint": [
+      "address", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater11anchorPoint": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater13entryInterval": [
+      "double", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater13entryInterval": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_26QQuickPathAnimationUpdater12exitInterval": [
+      "double", "address"
+    ],
+    "ritual_set_26QQuickPathAnimationUpdater12exitInterval": [
+      "nothing", "address", "double"
     ]
   }
 }

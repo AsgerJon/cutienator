@@ -34,6 +34,80 @@
     ],
     "ritual_own_ZN6QQmlJS3AST18FunctionExpression20asFunctionDefinitionEv": [
       "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression4name": ["text", "address"],
+    "ritual_set_6QQmlJS3AST18FunctionExpression4name": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression15isArrowFunction": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression15isArrowFunction": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression11isGenerator": [
+      "bool", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression11isGenerator": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression7formals": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression7formals": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression4body": ["address", "address"],
+    "ritual_set_6QQmlJS3AST18FunctionExpression4body": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression14typeAnnotation": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression14typeAnnotation": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression13functionToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression13functionToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression9starToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression9starToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression15identifierToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression15identifierToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression11lparenToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression11lparenToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression11rparenToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression11rparenToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression11lbraceToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression11lbraceToken": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_6QQmlJS3AST18FunctionExpression11rbraceToken": [
+      "address", "address"
+    ],
+    "ritual_set_6QQmlJS3AST18FunctionExpression11rbraceToken": [
+      "nothing", "address", "address"
     ]
   }
 }

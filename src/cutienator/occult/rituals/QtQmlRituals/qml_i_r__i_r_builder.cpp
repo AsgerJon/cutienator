@@ -4378,3 +4378,171 @@ QmlIR::Signal * ritual_ZN5QmlIR9IRBuilder3NewINS_6SignalEEEPT_v(
     QmlIR::IRBuilder *self) {
   return self->New<QmlIR::Signal>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtQml/6.12.0/QtQml/private/qqmljsdiagnosticmessage_p.h>
+#include <QtCore/qlist.h>
+
+//  QmlIR::IRBuilder::IRBuilder(const QmlIR::IRBuilder &other)
+extern "C" Q_DECL_EXPORT
+QmlIR::IRBuilder *ritual_ZN5QmlIR9IRBuilderC1ERKS0_(
+    const QmlIR::IRBuilder *other) {
+  return new CuteQmlIR_IRBuilder(*other);
+}
+
+//  reads the data member QList<QQmlJS::DiagnosticMessage>
+//      QmlIR::IRBuilder::errors
+extern "C" Q_DECL_EXPORT
+QList<QQmlJS::DiagnosticMessage> *ritual_get_5QmlIR9IRBuilder6errors(
+    QmlIR::IRBuilder *self) {
+  return &self->errors;
+}
+
+//  writes the data member QList<QQmlJS::DiagnosticMessage>
+//      QmlIR::IRBuilder::errors
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder6errors(
+    QmlIR::IRBuilder *self,
+    const QList<QQmlJS::DiagnosticMessage> *value) {
+  self->errors = *value;
+}
+
+//  reads the data member QList<Pragma *> QmlIR::IRBuilder::_pragmas
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Pragma *> *ritual_get_5QmlIR9IRBuilder8_pragmas(
+    QmlIR::IRBuilder *self) {
+  return &self->_pragmas;
+}
+
+//  writes the data member QList<Pragma *> QmlIR::IRBuilder::_pragmas
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder8_pragmas(
+    QmlIR::IRBuilder *self,
+    const QList<QmlIR::Pragma *> *value) {
+  self->_pragmas = *value;
+}
+
+//  reads the data member QList<Object *> QmlIR::IRBuilder::_objects
+extern "C" Q_DECL_EXPORT
+QList<QmlIR::Object *> *ritual_get_5QmlIR9IRBuilder8_objects(
+    QmlIR::IRBuilder *self) {
+  return &self->_objects;
+}
+
+//  writes the data member QList<Object *> QmlIR::IRBuilder::_objects
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder8_objects(
+    QmlIR::IRBuilder *self,
+    const QList<QmlIR::Object *> *value) {
+  self->_objects = *value;
+}
+
+//  reads the data member QV4::CompiledData::TypeReferenceMap
+//      QmlIR::IRBuilder::_typeReferences
+extern "C" Q_DECL_EXPORT
+QV4::CompiledData::TypeReferenceMap *ritual_get_5QmlIR9IRBuilder15_typeReferences(
+    QmlIR::IRBuilder *self) {
+  return &self->_typeReferences;
+}
+
+//  writes the data member QV4::CompiledData::TypeReferenceMap
+//      QmlIR::IRBuilder::_typeReferences
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder15_typeReferences(
+    QmlIR::IRBuilder *self,
+    const QV4::CompiledData::TypeReferenceMap *value) {
+  self->_typeReferences = *value;
+}
+
+//  reads the data member Object * QmlIR::IRBuilder::_object
+extern "C" Q_DECL_EXPORT
+QmlIR::Object *ritual_get_5QmlIR9IRBuilder7_object(QmlIR::IRBuilder *self) {
+  return self->_object;
+}
+
+//  writes the data member Object * QmlIR::IRBuilder::_object
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder7_object(
+    QmlIR::IRBuilder *self,
+    QmlIR::Object *value) {
+  self->_object = value;
+}
+
+//  reads the data member Property * QmlIR::IRBuilder::_propertyDeclaration
+extern "C" Q_DECL_EXPORT
+QmlIR::Property *ritual_get_5QmlIR9IRBuilder20_propertyDeclaration(
+    QmlIR::IRBuilder *self) {
+  return self->_propertyDeclaration;
+}
+
+//  writes the data member Property * QmlIR::IRBuilder::_propertyDeclaration
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder20_propertyDeclaration(
+    QmlIR::IRBuilder *self,
+    QmlIR::Property *value) {
+  self->_propertyDeclaration = value;
+}
+
+//  reads the data member QQmlJS::MemoryPool * QmlIR::IRBuilder::pool
+extern "C" Q_DECL_EXPORT
+QQmlJS::MemoryPool *ritual_get_5QmlIR9IRBuilder4pool(
+    QmlIR::IRBuilder *self) {
+  return self->pool;
+}
+
+//  writes the data member QQmlJS::MemoryPool * QmlIR::IRBuilder::pool
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder4pool(
+    QmlIR::IRBuilder *self,
+    QQmlJS::MemoryPool *value) {
+  self->pool = value;
+}
+
+//  reads the data member QString QmlIR::IRBuilder::sourceCode
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_5QmlIR9IRBuilder10sourceCode(QmlIR::IRBuilder *self) {
+  return new QString(self->sourceCode);
+}
+
+//  writes the data member QString QmlIR::IRBuilder::sourceCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder10sourceCode(
+    QmlIR::IRBuilder *self,
+    const QString *value) {
+  self->sourceCode = *value;
+}
+
+//  reads the data member QV4::Compiler::JSUnitGenerator *
+//      QmlIR::IRBuilder::jsGenerator
+extern "C" Q_DECL_EXPORT
+QV4::Compiler::JSUnitGenerator *ritual_get_5QmlIR9IRBuilder11jsGenerator(
+    QmlIR::IRBuilder *self) {
+  return self->jsGenerator;
+}
+
+//  writes the data member QV4::Compiler::JSUnitGenerator *
+//      QmlIR::IRBuilder::jsGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder11jsGenerator(
+    QmlIR::IRBuilder *self,
+    QV4::Compiler::JSUnitGenerator *value) {
+  self->jsGenerator = value;
+}
+
+//  reads the data member bool QmlIR::IRBuilder::insideInlineComponent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_5QmlIR9IRBuilder21insideInlineComponent(
+    QmlIR::IRBuilder *self) {
+  return self->insideInlineComponent;
+}
+
+//  writes the data member bool QmlIR::IRBuilder::insideInlineComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_5QmlIR9IRBuilder21insideInlineComponent(
+    QmlIR::IRBuilder *self,
+    bool value) {
+  self->insideInlineComponent = value;
+}

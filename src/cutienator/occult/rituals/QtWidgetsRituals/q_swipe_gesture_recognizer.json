@@ -27,6 +27,7 @@
     ],
     "ritual_own_ZN23QSwipeGestureRecognizer5resetEP8QGesture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN23QSwipeGestureRecognizerC1ERKS_": ["address", "address"]
   }
 }

@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QWindowForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QWindowForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QWindowForeign yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QWindowForeign yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,7 +49,7 @@ class QWindowForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 6 functions Qt declares: 3 not a gap.
+  3 of the 8 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -102,9 +106,54 @@ class QWindowForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QWindowForeign:
+    """
+    Gives a new QWindowForeign made by Qt's copy constructor: a C++
+    QWindowForeign of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QWindowForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QWindowForeign:
+    """As '__copy__': C++ copies a QWindowForeign whole."""
+    return QWindowForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QWindowForeign::QWindowForeign()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowforeign.html#QWindowForeign
+    """
+    #  QWindowForeign::QWindowForeign()
+    self._noteCreation(QWindowForeign, lambda: Rituals.call(
+        'ritual_ZN14QWindowForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QWindowForeign) -> None:
+    """
+    Notes what was given, for Qt's 'QWindowForeign::QWindowForeign(const
+    QWindowForeign &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qwindowforeign.html#QWindowForeign
+
+    Parameters
+    ----------
+
+    other : QWindowForeign
+      Passed on as a value: Qt reads the C++ QWindowForeign, which stays
+      Python's own.
+    """
+    #  QWindowForeign::QWindowForeign(const QWindowForeign &other)
+    self._noteCreation(QWindowForeign, lambda: Rituals.call(
+        'ritual_ZN14QWindowForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

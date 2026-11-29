@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -42,7 +45,10 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   No function of Qt's QGeoTiledMapReplyPrivate yet. It can be made from
-  Python, in 2 ways; see '__init__'.
+  Python, in 3 ways; see '__init__'. The data members of Qt's
+  QGeoTiledMapReplyPrivate that Python can read are attributes, 7 in all:
+  'error', 'errorString', 'isFinished', 'isCached', 'spec', 'mapImageData',
+  'mapImageFormat'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,6 +99,18 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QGeoTiledMapReplyPrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  error = Field()
+  errorString = Field()
+  isFinished = Field()
+  isCached = Field()
+  spec = Field()
+  mapImageData = Field()
+  mapImageFormat = Field()
 
   #  Virtual Variables
 
@@ -100,9 +118,193 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @error.GET
+  def _getError(self) -> QGeoTiledMapReply.Error:
+    """
+    Reads Qt's data member 'QGeoTiledMapReply::Error
+    QGeoTiledMapReplyPrivate::error'.
+    """
+    #  reads the data member QGeoTiledMapReply::Error
+    #      QGeoTiledMapReplyPrivate::error
+    return QGeoTiledMapReply.Error(self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate5error',
+    ))
+
+  @errorString.GET
+  def _getErrorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QGeoTiledMapReplyPrivate::errorString'.
+    """
+    #  reads the data member QString QGeoTiledMapReplyPrivate::errorString
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate11errorString',
+    )
+
+  @isFinished.GET
+  def _getIsFinished(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTiledMapReplyPrivate::isFinished'.
+    """
+    #  reads the data member bool QGeoTiledMapReplyPrivate::isFinished
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate10isFinished',
+    )
+
+  @isCached.GET
+  def _getIsCached(self) -> bool:
+    """
+    Reads Qt's data member 'bool QGeoTiledMapReplyPrivate::isCached'.
+    """
+    #  reads the data member bool QGeoTiledMapReplyPrivate::isCached
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate8isCached',
+    )
+
+  @spec.GET
+  def _getSpec(self) -> QGeoTileSpec:
+    """
+    Reads Qt's data member 'QGeoTileSpec QGeoTiledMapReplyPrivate::spec' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QGeoTiledMapReplyPrivate. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QGeoTileSpec QGeoTiledMapReplyPrivate::spec
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate4spec',
+    )
+    from . import QGeoTileSpec
+    return QGeoTileSpec._cuteInside(address, self)
+
+  @mapImageData.GET
+  def _getMapImageData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QGeoTiledMapReplyPrivate::mapImageData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QGeoTiledMapReplyPrivate. It keeps this object alive while it is held.
+    """
+    #  reads the data member QByteArray
+    #      QGeoTiledMapReplyPrivate::mapImageData
+    address = self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate12mapImageData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @mapImageFormat.GET
+  def _getMapImageFormat(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QGeoTiledMapReplyPrivate::mapImageFormat'.
+    """
+    #  reads the data member QString QGeoTiledMapReplyPrivate::mapImageFormat
+    return self.uglySide.call(
+        'ritual_get_24QGeoTiledMapReplyPrivate14mapImageFormat',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @error.SET
+  def _setError(self, value: QGeoTiledMapReply.Error) -> None:
+    """
+    Writes Qt's data member 'QGeoTiledMapReply::Error
+    QGeoTiledMapReplyPrivate::error'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QGeoTiledMapReply.Error):
+      raise TypeException('error', value, QGeoTiledMapReply.Error)
+    #  writes the data member QGeoTiledMapReply::Error
+    #      QGeoTiledMapReplyPrivate::error
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate5error', value.value,
+    )
+
+  @errorString.SET
+  def _setErrorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QGeoTiledMapReplyPrivate::errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('errorString', value, str)
+    #  writes the data member QString QGeoTiledMapReplyPrivate::errorString
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate11errorString', value,
+    )
+
+  @isFinished.SET
+  def _setIsFinished(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTiledMapReplyPrivate::isFinished'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isFinished', value, bool)
+    #  writes the data member bool QGeoTiledMapReplyPrivate::isFinished
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate10isFinished', value,
+    )
+
+  @isCached.SET
+  def _setIsCached(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QGeoTiledMapReplyPrivate::isCached'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('isCached', value, bool)
+    #  writes the data member bool QGeoTiledMapReplyPrivate::isCached
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate8isCached', value,
+    )
+
+  @spec.SET
+  def _setSpec(self, value: QGeoTileSpec) -> None:
+    """
+    Writes Qt's data member 'QGeoTileSpec QGeoTiledMapReplyPrivate::spec'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from . import QGeoTileSpec
+    if not isinstance(value, QGeoTileSpec):
+      raise TypeException('spec', value, QGeoTileSpec)
+    #  writes the data member QGeoTileSpec QGeoTiledMapReplyPrivate::spec
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate4spec', self._valueOf(value),
+    )
+
+  @mapImageData.SET
+  def _setMapImageData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QGeoTiledMapReplyPrivate::mapImageData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('mapImageData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QGeoTiledMapReplyPrivate::mapImageData
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate12mapImageData',
+        self._valueOf(value),
+    )
+
+  @mapImageFormat.SET
+  def _setMapImageFormat(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QGeoTiledMapReplyPrivate::mapImageFormat'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('mapImageFormat', value, str)
+    #  writes the data member QString
+    #      QGeoTiledMapReplyPrivate::mapImageFormat
+    self.uglySide.call(
+        'ritual_set_24QGeoTiledMapReplyPrivate14mapImageFormat', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -111,6 +313,18 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QGeoTiledMapReplyPrivate:
+    """
+    Gives a new QGeoTiledMapReplyPrivate made by Qt's copy constructor: a C++
+    QGeoTiledMapReplyPrivate of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QGeoTiledMapReplyPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QGeoTiledMapReplyPrivate:
+    """As '__copy__': C++ copies a QGeoTiledMapReplyPrivate whole."""
+    return QGeoTiledMapReplyPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,6 +384,29 @@ class QGeoTiledMapReplyPrivate(CuteMixin, metaclass=MetaCute):
         'ritual_ZN24QGeoTiledMapReplyPrivateC1EN17QGeoTiledMapReply5ErrorER'
         'K7QString',
         error.value, errorString,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QGeoTiledMapReplyPrivate) -> None:
+    """
+    Notes what was given, for Qt's
+    'QGeoTiledMapReplyPrivate::QGeoTiledMapReplyPrivate(const
+    QGeoTiledMapReplyPrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeotiledmapreplyprivate.html
+
+    Parameters
+    ----------
+
+    other : QGeoTiledMapReplyPrivate
+      Passed on as a value: Qt reads the C++ QGeoTiledMapReplyPrivate, which
+      stays Python's own.
+    """
+    #  QGeoTiledMapReplyPrivate::QGeoTiledMapReplyPrivate(const
+    #      QGeoTiledMapReplyPrivate &other)
+    self._noteCreation(QGeoTiledMapReplyPrivate, lambda: Rituals.call(
+        'ritual_ZN24QGeoTiledMapReplyPrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

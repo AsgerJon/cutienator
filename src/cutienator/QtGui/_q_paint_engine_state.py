@@ -9,7 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 from ..QtCore import Qt
 from . import QPaintEngine, QPainter
 
@@ -37,8 +43,9 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   'backgroundBrush', 'backgroundMode', 'font', 'transform', 'clipOperation',
   'clipRegion', 'clipPath', 'isClipEnabled', 'renderHints',
   'compositionMode', 'opacity', 'painter', 'brushNeedsResolving',
-  'penNeedsResolving'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'penNeedsResolving'. It can be made from Python, in 2 ways; see '__init__'.
+  The data members of Qt's QPaintEngineState that Python can read are
+  attributes, 1 in all: 'dirtyFlags'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,12 +89,30 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPaintEngineState, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  dirtyFlags = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @dirtyFlags.GET
+  def _getDirtyFlags(self) -> QPaintEngine.DirtyFlags:
+    """
+    Reads Qt's data member 'QPaintEngine::DirtyFlags
+    QPaintEngineState::dirtyFlags'.
+    """
+    #  reads the data member QPaintEngine::DirtyFlags
+    #      QPaintEngineState::dirtyFlags
+    return QPaintEngine.DirtyFlags(self.uglySide.call(
+        'ritual_get_17QPaintEngineState10dirtyFlags',
+    ))
 
   def state(self) -> QPaintEngine.DirtyFlags:
     """
@@ -393,6 +418,21 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @dirtyFlags.SET
+  def _setDirtyFlags(self, value: QPaintEngine.DirtyFlags) -> None:
+    """
+    Writes Qt's data member 'QPaintEngine::DirtyFlags
+    QPaintEngineState::dirtyFlags'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QPaintEngine.DirtyFlags):
+      raise TypeException('dirtyFlags', value, QPaintEngine.DirtyFlags)
+    #  writes the data member QPaintEngine::DirtyFlags
+    #      QPaintEngineState::dirtyFlags
+    self.uglySide.call(
+        'ritual_set_17QPaintEngineState10dirtyFlags', value.value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -401,9 +441,57 @@ class QPaintEngineState(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPaintEngineState:
+    """
+    Gives a new QPaintEngineState made by Qt's copy constructor: a C++
+    QPaintEngineState of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPaintEngineState(self)
+
+  def __deepcopy__(self, memo: dict) -> QPaintEngineState:
+    """As '__copy__': C++ copies a QPaintEngineState whole."""
+    return QPaintEngineState(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QPaintEngineState::QPaintEngineState()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpaintenginestate.html#QPaintEngineState
+    """
+    #  QPaintEngineState::QPaintEngineState()
+    self._noteCreation(QPaintEngineState, lambda: Rituals.call(
+        'ritual_ZN17QPaintEngineStateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPaintEngineState) -> None:
+    """
+    Notes what was given, for Qt's
+    'QPaintEngineState::QPaintEngineState(const QPaintEngineState &other)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpaintenginestate.html#QPaintEngineState
+
+    Parameters
+    ----------
+
+    other : QPaintEngineState
+      Passed on as a value: Qt reads the C++ QPaintEngineState, which stays
+      Python's own.
+    """
+    #  QPaintEngineState::QPaintEngineState(const QPaintEngineState &other)
+    self._noteCreation(QPaintEngineState, lambda: Rituals.call(
+        'ritual_ZN17QPaintEngineStateC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

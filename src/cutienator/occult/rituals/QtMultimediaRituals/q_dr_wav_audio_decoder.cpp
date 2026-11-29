@@ -149,3 +149,66 @@ void ritual_drop_QDrWavAudioDecoder__QDrWavAudioDecoder_QDrWavDecodeResult(
     QDrWavAudioDecoder::QDrWavDecodeResult *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QUrl QDrWavAudioDecoder::m_source
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_18QDrWavAudioDecoder8m_source(QDrWavAudioDecoder *self) {
+  return &self->m_source;
+}
+
+//  writes the data member QUrl QDrWavAudioDecoder::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDrWavAudioDecoder8m_source(
+    QDrWavAudioDecoder *self,
+    const QUrl *value) {
+  self->m_source = *value;
+}
+
+//  reads the data member QIODevice * QDrWavAudioDecoder::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_18QDrWavAudioDecoder14m_sourceDevice(
+    QDrWavAudioDecoder *self) {
+  return self->m_sourceDevice;
+}
+
+//  writes the data member QIODevice * QDrWavAudioDecoder::m_sourceDevice
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDrWavAudioDecoder14m_sourceDevice(
+    QDrWavAudioDecoder *self,
+    QIODevice *value) {
+  self->m_sourceDevice = value;
+}
+
+//  reads the data member QAudioFormat QDrWavAudioDecoder::m_audioFormat
+extern "C" Q_DECL_EXPORT
+QAudioFormat *ritual_get_18QDrWavAudioDecoder13m_audioFormat(
+    QDrWavAudioDecoder *self) {
+  return &self->m_audioFormat;
+}
+
+//  writes the data member QAudioFormat QDrWavAudioDecoder::m_audioFormat
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDrWavAudioDecoder13m_audioFormat(
+    QDrWavAudioDecoder *self,
+    const QAudioFormat *value) {
+  self->m_audioFormat = *value;
+}
+
+//  reads the data member QAudioBuffer QDrWavAudioDecoder::m_buffer
+extern "C" Q_DECL_EXPORT
+QAudioBuffer *ritual_get_18QDrWavAudioDecoder8m_buffer(
+    QDrWavAudioDecoder *self) {
+  return &self->m_buffer;
+}
+
+//  writes the data member QAudioBuffer QDrWavAudioDecoder::m_buffer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QDrWavAudioDecoder8m_buffer(
+    QDrWavAudioDecoder *self,
+    const QAudioBuffer *value) {
+  self->m_buffer = *value;
+}

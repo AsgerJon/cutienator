@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -46,8 +47,8 @@ class QOhosAudioDevice(QAudioDevicePrivate):
   What exists
   -----------
 
-  No function of Qt's QOhosAudioDevice yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QOhosAudioDevice yet. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -110,6 +111,18 @@ class QOhosAudioDevice(QAudioDevicePrivate):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOhosAudioDevice:
+    """
+    Gives a new QOhosAudioDevice made by Qt's copy constructor: a C++
+    QOhosAudioDevice of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOhosAudioDevice(self)
+
+  def __deepcopy__(self, memo: dict) -> QOhosAudioDevice:
+    """As '__copy__': C++ copies a QOhosAudioDevice whole."""
+    return QOhosAudioDevice(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +178,27 @@ class QOhosAudioDevice(QAudioDevicePrivate):
         'ModeE12QAudioFormatib',
         self._valueOf(id), description, mode.value,
         self._valueOf(preferredFormat), maximumChannelCount, isDefaultDevice,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QOhosAudioDevice) -> None:
+    """
+    Notes what was given, for Qt's 'QOhosAudioDevice::QOhosAudioDevice(const
+    QOhosAudioDevice &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qohosaudiodevice.html#QOhosAudioDevice
+
+    Parameters
+    ----------
+
+    other : QOhosAudioDevice
+      Passed on as a value: Qt reads the C++ QOhosAudioDevice, which stays
+      Python's own.
+    """
+    #  QOhosAudioDevice::QOhosAudioDevice(const QOhosAudioDevice &other)
+    self._noteCreation(QOhosAudioDevice, lambda: Rituals.call(
+        'ritual_ZN16QOhosAudioDeviceC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

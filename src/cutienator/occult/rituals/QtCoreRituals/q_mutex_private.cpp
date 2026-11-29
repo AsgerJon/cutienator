@@ -74,3 +74,72 @@ bool ritual_ZN13QMutexPrivate3refEv(QMutexPrivate *self) {
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(thread)
+
+//  QMutexPrivate::QMutexPrivate(const QMutexPrivate &other)
+extern "C" Q_DECL_EXPORT
+QMutexPrivate *ritual_ZN13QMutexPrivateC1ERKS_(const QMutexPrivate *other) {
+  return new QMutexPrivate(*other);
+}
+
+//  reads the data member QAtomicInt QMutexPrivate::refCount
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_13QMutexPrivate8refCount(QMutexPrivate *self) {
+  return &self->refCount;
+}
+
+//  writes the data member QAtomicInt QMutexPrivate::refCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMutexPrivate8refCount(
+    QMutexPrivate *self,
+    const QAtomicInt *value) {
+  self->refCount = *value;
+}
+
+//  reads the data member int QMutexPrivate::id
+extern "C" Q_DECL_EXPORT
+int ritual_get_13QMutexPrivate2id(QMutexPrivate *self) {
+  return self->id;
+}
+
+//  writes the data member int QMutexPrivate::id
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMutexPrivate2id(QMutexPrivate *self, int value) {
+  self->id = value;
+}
+
+//  reads the data member QAtomicInt QMutexPrivate::waiters
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_13QMutexPrivate7waiters(QMutexPrivate *self) {
+  return &self->waiters;
+}
+
+//  writes the data member QAtomicInt QMutexPrivate::waiters
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMutexPrivate7waiters(
+    QMutexPrivate *self,
+    const QAtomicInt *value) {
+  self->waiters = *value;
+}
+
+//  reads the data member QAtomicInt QMutexPrivate::possiblyUnlocked
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_13QMutexPrivate16possiblyUnlocked(
+    QMutexPrivate *self) {
+  return &self->possiblyUnlocked;
+}
+
+//  writes the data member QAtomicInt QMutexPrivate::possiblyUnlocked
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QMutexPrivate16possiblyUnlocked(
+    QMutexPrivate *self,
+    const QAtomicInt *value) {
+  self->possiblyUnlocked = *value;
+}
+
+#endif  // QT_CONFIG(thread)

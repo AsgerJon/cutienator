@@ -28,3 +28,66 @@ bool ritual_ZNK24QQmlJavaScriptExpression13DeleteWatcher10wasDeletedEv(
     const QQmlJavaScriptExpression::DeleteWatcher *self) {
   return self->wasDeleted();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QQmlJavaScriptExpression::DeleteWatcher::DeleteWatcher(const
+//      QQmlJavaScriptExpression::DeleteWatcher &other)
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression::DeleteWatcher *ritual_ZN24QQmlJavaScriptExpression13DeleteWatcherC1ERKS0_(
+    const QQmlJavaScriptExpression::DeleteWatcher *other) {
+  return new QQmlJavaScriptExpression::DeleteWatcher(*other);
+}
+
+//  reads the data member QObject *
+//      QQmlJavaScriptExpression::DeleteWatcher::_c
+extern "C" Q_DECL_EXPORT
+QObject *ritual_get_24QQmlJavaScriptExpression13DeleteWatcher2_c(
+    QQmlJavaScriptExpression::DeleteWatcher *self) {
+  return self->_c;
+}
+
+//  writes the data member QObject *
+//      QQmlJavaScriptExpression::DeleteWatcher::_c
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression13DeleteWatcher2_c(
+    QQmlJavaScriptExpression::DeleteWatcher *self,
+    QObject *value) {
+  self->_c = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression **
+//      QQmlJavaScriptExpression::DeleteWatcher::_w
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression **ritual_get_24QQmlJavaScriptExpression13DeleteWatcher2_w(
+    QQmlJavaScriptExpression::DeleteWatcher *self) {
+  return self->_w;
+}
+
+//  writes the data member QQmlJavaScriptExpression **
+//      QQmlJavaScriptExpression::DeleteWatcher::_w
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression13DeleteWatcher2_w(
+    QQmlJavaScriptExpression::DeleteWatcher *self,
+    QQmlJavaScriptExpression **value) {
+  self->_w = value;
+}
+
+//  reads the data member QQmlJavaScriptExpression *
+//      QQmlJavaScriptExpression::DeleteWatcher::_s
+extern "C" Q_DECL_EXPORT
+QQmlJavaScriptExpression *ritual_get_24QQmlJavaScriptExpression13DeleteWatcher2_s(
+    QQmlJavaScriptExpression::DeleteWatcher *self) {
+  return self->_s;
+}
+
+//  writes the data member QQmlJavaScriptExpression *
+//      QQmlJavaScriptExpression::DeleteWatcher::_s
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QQmlJavaScriptExpression13DeleteWatcher2_s(
+    QQmlJavaScriptExpression::DeleteWatcher *self,
+    QQmlJavaScriptExpression *value) {
+  self->_s = value;
+}

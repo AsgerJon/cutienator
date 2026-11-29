@@ -8,6 +8,12 @@
     "ritual_ZN39QQuick3DTextureProviderExtensionPrivateC1Ev": ["address"],
     "ritual_take_QQuick3DTextureProviderExtensionPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_39QQuick3DTextureProviderExtensionPrivate11samplerHint": [
+      "int", "address"
+    ],
+    "ritual_set_39QQuick3DTextureProviderExtensionPrivate11samplerHint": [
+      "nothing", "address", "int"
     ]
   }
 }

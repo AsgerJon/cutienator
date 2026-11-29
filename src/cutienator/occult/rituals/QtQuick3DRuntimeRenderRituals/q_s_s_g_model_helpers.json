@@ -35,6 +35,7 @@
       "nothing", "address", "unsigned long long", "unsigned long long",
       "float"
     ],
-    "ritual_ZN16QSSGModelHelpersD1Ev": ["nothing", "address"]
+    "ritual_ZN16QSSGModelHelpersD1Ev": ["nothing", "address"],
+    "ritual_ZN16QSSGModelHelpersC1ERKS_": ["address", "address"]
   }
 }

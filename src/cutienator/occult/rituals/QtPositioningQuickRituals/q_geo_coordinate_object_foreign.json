@@ -11,6 +11,8 @@
     "ritual_ZN27QGeoCoordinateObjectForeign22qt_qmlMarker_anonymousEv": [
       "nothing", "address"
     ],
-    "ritual_ZN27QGeoCoordinateObjectForeignD1Ev": ["nothing", "address"]
+    "ritual_ZN27QGeoCoordinateObjectForeignD1Ev": ["nothing", "address"],
+    "ritual_ZN27QGeoCoordinateObjectForeignC1Ev": ["address"],
+    "ritual_ZN27QGeoCoordinateObjectForeignC1ERKS_": ["address", "address"]
   }
 }

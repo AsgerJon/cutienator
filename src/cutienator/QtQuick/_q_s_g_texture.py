@@ -14,7 +14,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -785,3 +785,16 @@ class QSGTexture(QObject):
         "'QSGTexture.resolveInterface' has no cute function yet. Qt's 'void "
         "*QSGTexture::resolveInterface(const char *name, int revision) "
         "const': gives 'void', which has no cute class yet.")
+
+
+#  Qt's 'QList<QSGTexture *>': the list of QSGTexture, which
+#  'QList[QSGTexture]' gives. It is made here, so that there is one as soon
+#  as there can be a QSGTexture.
+QList.createKind(
+    QSGTexture, 'address',
+    make='ritual_list_make_QSGTexture_ptr',
+    add='ritual_list_add_QSGTexture_ptr',
+    size='ritual_list_size_QSGTexture_ptr',
+    at='ritual_list_at_QSGTexture_ptr',
+    drop='ritual_list_drop_QSGTexture_ptr',
+)

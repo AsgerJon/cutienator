@@ -41,6 +41,98 @@
     "ritual_ZN18QSerialPortPrivate15handleExceptionEv": [
       "nothing", "address"
     ],
-    "ritual_take_QSerialPortPrivate": ["bool", "address", "chars", "address"]
+    "ritual_take_QSerialPortPrivate": ["bool", "address", "chars", "address"],
+    "ritual_get_18QSerialPortPrivate17readBufferMaxSize": [
+      "long long", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate17readBufferMaxSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QSerialPortPrivate18writeBufferMaxSize": [
+      "long long", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate18writeBufferMaxSize": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QSerialPortPrivate14systemLocation": ["text", "address"],
+    "ritual_set_18QSerialPortPrivate14systemLocation": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_18QSerialPortPrivate13inputBaudRate": ["int", "address"],
+    "ritual_set_18QSerialPortPrivate13inputBaudRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSerialPortPrivate14outputBaudRate": ["int", "address"],
+    "ritual_set_18QSerialPortPrivate14outputBaudRate": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSerialPortPrivate23settingsRestoredOnClose": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate23settingsRestoredOnClose": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate16emittedReadyRead": ["bool", "address"],
+    "ritual_set_18QSerialPortPrivate16emittedReadyRead": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate10descriptor": ["int", "address"],
+    "ritual_set_18QSerialPortPrivate10descriptor": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_18QSerialPortPrivate12readNotifier": ["address", "address"],
+    "ritual_set_18QSerialPortPrivate12readNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSerialPortPrivate13writeNotifier": ["address", "address"],
+    "ritual_set_18QSerialPortPrivate13writeNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSerialPortPrivate17exceptionNotifier": [
+      "address", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate17exceptionNotifier": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_18QSerialPortPrivate22readPortNotifierCalled": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate22readPortNotifierCalled": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate21readPortNotifierState": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate21readPortNotifierState": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate24readPortNotifierStateSet": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate24readPortNotifierStateSet": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate19emittedBytesWritten": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate19emittedBytesWritten": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate19pendingBytesWritten": [
+      "long long", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate19pendingBytesWritten": [
+      "nothing", "address", "long long"
+    ],
+    "ritual_get_18QSerialPortPrivate20writeSequenceStarted": [
+      "bool", "address"
+    ],
+    "ritual_set_18QSerialPortPrivate20writeSequenceStarted": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_18QSerialPortPrivate12gotException": ["bool", "address"],
+    "ritual_set_18QSerialPortPrivate12gotException": [
+      "nothing", "address", "bool"
+    ]
   }
 }

@@ -16,6 +16,10 @@
     ],
     "ritual_ZN15QDomAttrPrivateD1Ev": ["nothing", "address"],
     "ritual_take_QDomAttrPrivate": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK15QDomAttrPrivate8nodeTypeEv": ["int", "address"]
+    "ritual_own_ZNK15QDomAttrPrivate8nodeTypeEv": ["int", "address"],
+    "ritual_get_15QDomAttrPrivate11m_specified": ["bool", "address"],
+    "ritual_set_15QDomAttrPrivate11m_specified": [
+      "nothing", "address", "bool"
+    ]
   }
 }

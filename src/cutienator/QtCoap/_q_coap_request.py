@@ -215,6 +215,17 @@ class QCoapRequest(QCoapMessage):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QCoapRequest:
+    """
+    Gives a new QCoapRequest made by Qt's copy constructor: a C++
+    QCoapRequest of its own, which Python owns, holding what this one holds.
+    """
+    return QCoapRequest(self)
+
+  def __deepcopy__(self, memo: dict) -> QCoapRequest:
+    """As '__copy__': C++ copies a QCoapRequest whole."""
+    return QCoapRequest(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

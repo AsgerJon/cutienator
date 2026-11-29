@@ -13,3 +13,53 @@ void ritual_ZN3QV44Heap18ModuleOffsetStructD1Ev(
     QV4::Heap::ModuleOffsetStruct *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Heap::ModuleOffsetStruct::ModuleOffsetStruct()
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ModuleOffsetStruct *ritual_ZN3QV44Heap18ModuleOffsetStructC1Ev() {
+  return new QV4::Heap::ModuleOffsetStruct();
+}
+
+//  QV4::Heap::ModuleOffsetStruct::ModuleOffsetStruct(const
+//      QV4::Heap::ModuleOffsetStruct &other)
+extern "C" Q_DECL_EXPORT
+QV4::Heap::ModuleOffsetStruct *ritual_ZN3QV44Heap18ModuleOffsetStructC1ERKS1_(
+    const QV4::Heap::ModuleOffsetStruct *other) {
+  return new QV4::Heap::ModuleOffsetStruct(*other);
+}
+
+//  reads the data member ExecutableCompilationUnit *
+//      QV4::Heap::ModuleOffsetStruct::unit
+extern "C" Q_DECL_EXPORT
+QV4::ExecutableCompilationUnit *ritual_get_3QV44Heap18ModuleOffsetStruct4unit(
+    QV4::Heap::ModuleOffsetStruct *self) {
+  return self->unit;
+}
+
+//  writes the data member ExecutableCompilationUnit *
+//      QV4::Heap::ModuleOffsetStruct::unit
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap18ModuleOffsetStruct4unit(
+    QV4::Heap::ModuleOffsetStruct *self,
+    QV4::ExecutableCompilationUnit *value) {
+  self->unit = value;
+}
+
+//  reads the data member bool QV4::Heap::ModuleOffsetStruct::evaluated
+extern "C" Q_DECL_EXPORT
+bool ritual_get_3QV44Heap18ModuleOffsetStruct9evaluated(
+    QV4::Heap::ModuleOffsetStruct *self) {
+  return self->evaluated;
+}
+
+//  writes the data member bool QV4::Heap::ModuleOffsetStruct::evaluated
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Heap18ModuleOffsetStruct9evaluated(
+    QV4::Heap::ModuleOffsetStruct *self,
+    bool value) {
+  self->evaluated = value;
+}

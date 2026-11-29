@@ -415,3 +415,109 @@ int ritual_ZNK19QDomNodeListPrivate14noexceptLengthEv(
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+#include <QtCore/qlist.h>
+
+//  QDomNodeListPrivate::QDomNodeListPrivate(const QDomNodeListPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QDomNodeListPrivate *ritual_ZN19QDomNodeListPrivateC1ERKS_(
+    const QDomNodeListPrivate *other) {
+  return new QDomNodeListPrivate(*other);
+}
+
+//  reads the data member QAtomicInt QDomNodeListPrivate::ref
+extern "C" Q_DECL_EXPORT
+QAtomicInt *ritual_get_19QDomNodeListPrivate3ref(QDomNodeListPrivate *self) {
+  return &self->ref;
+}
+
+//  writes the data member QAtomicInt QDomNodeListPrivate::ref
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNodeListPrivate3ref(
+    QDomNodeListPrivate *self,
+    const QAtomicInt *value) {
+  self->ref = *value;
+}
+
+//  reads the data member QDomNodePrivate * QDomNodeListPrivate::node_impl
+extern "C" Q_DECL_EXPORT
+QDomNodePrivate *ritual_get_19QDomNodeListPrivate9node_impl(
+    QDomNodeListPrivate *self) {
+  return self->node_impl;
+}
+
+//  writes the data member QDomNodePrivate * QDomNodeListPrivate::node_impl
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNodeListPrivate9node_impl(
+    QDomNodeListPrivate *self,
+    QDomNodePrivate *value) {
+  self->node_impl = value;
+}
+
+//  reads the data member QString QDomNodeListPrivate::tagname
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QDomNodeListPrivate7tagname(
+    QDomNodeListPrivate *self) {
+  return new QString(self->tagname);
+}
+
+//  writes the data member QString QDomNodeListPrivate::tagname
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNodeListPrivate7tagname(
+    QDomNodeListPrivate *self,
+    const QString *value) {
+  self->tagname = *value;
+}
+
+//  reads the data member QString QDomNodeListPrivate::nsURI
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_19QDomNodeListPrivate5nsURI(QDomNodeListPrivate *self) {
+  return new QString(self->nsURI);
+}
+
+//  writes the data member QString QDomNodeListPrivate::nsURI
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNodeListPrivate5nsURI(
+    QDomNodeListPrivate *self,
+    const QString *value) {
+  self->nsURI = *value;
+}
+
+//  reads the data member QList<QDomNodePrivate *> QDomNodeListPrivate::list
+extern "C" Q_DECL_EXPORT
+QList<QDomNodePrivate *> *ritual_get_19QDomNodeListPrivate4list(
+    QDomNodeListPrivate *self) {
+  return &self->list;
+}
+
+//  writes the data member QList<QDomNodePrivate *> QDomNodeListPrivate::list
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNodeListPrivate4list(
+    QDomNodeListPrivate *self,
+    const QList<QDomNodePrivate *> *value) {
+  self->list = *value;
+}
+
+//  reads the data member long QDomNodeListPrivate::timestamp
+extern "C" Q_DECL_EXPORT
+long ritual_get_19QDomNodeListPrivate9timestamp(QDomNodeListPrivate *self) {
+  return self->timestamp;
+}
+
+//  writes the data member long QDomNodeListPrivate::timestamp
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomNodeListPrivate9timestamp(
+    QDomNodeListPrivate *self,
+    long value) {
+  self->timestamp = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -52,7 +54,10 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   Every function of Qt's QNetworkDiskCachePrivate that has a ritual and that
   Python can call so far, 5 names in all: 'uniqueFileName', 'cacheFileName',
   'storeItem', 'prepareLayout', 'q_func'. It can be made from Python, in 1
-  way; see '__init__'.
+  way; see '__init__'. The data members of Qt's QNetworkDiskCachePrivate that
+  Python can read are attributes, 4 in all: 'cacheDirectory',
+  'dataDirectory', 'maximumCacheSize', 'currentCacheSize'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -129,12 +134,66 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkDiskCachePrivate, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  cacheDirectory = Field()
+  dataDirectory = Field()
+  maximumCacheSize = Field()
+  currentCacheSize = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cacheDirectory.GET
+  def _getCacheDirectory(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QNetworkDiskCachePrivate::cacheDirectory'.
+    """
+    #  reads the data member QString QNetworkDiskCachePrivate::cacheDirectory
+    return self.uglySide.call(
+        'ritual_get_24QNetworkDiskCachePrivate14cacheDirectory',
+    )
+
+  @dataDirectory.GET
+  def _getDataDirectory(self) -> str:
+    """
+    Reads Qt's data member 'QString QNetworkDiskCachePrivate::dataDirectory'.
+    """
+    #  reads the data member QString QNetworkDiskCachePrivate::dataDirectory
+    return self.uglySide.call(
+        'ritual_get_24QNetworkDiskCachePrivate13dataDirectory',
+    )
+
+  @maximumCacheSize.GET
+  def _getMaximumCacheSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkDiskCachePrivate::maximumCacheSize'.
+    """
+    #  reads the data member qint64
+    #      QNetworkDiskCachePrivate::maximumCacheSize
+    return self.uglySide.call(
+        'ritual_get_24QNetworkDiskCachePrivate16maximumCacheSize',
+    )
+
+  @currentCacheSize.GET
+  def _getCurrentCacheSize(self) -> int:
+    """
+    Reads Qt's data member 'qint64
+    QNetworkDiskCachePrivate::currentCacheSize'.
+    """
+    #  reads the data member qint64
+    #      QNetworkDiskCachePrivate::currentCacheSize
+    return self.uglySide.call(
+        'ritual_get_24QNetworkDiskCachePrivate16currentCacheSize',
+    )
 
   @overload(QUrl)
   def cacheFileName(self, url: QUrl) -> str:
@@ -166,6 +225,65 @@ class QNetworkDiskCachePrivate(QAbstractNetworkCachePrivate):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @cacheDirectory.SET
+  def _setCacheDirectory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QNetworkDiskCachePrivate::cacheDirectory'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('cacheDirectory', value, str)
+    #  writes the data member QString
+    #      QNetworkDiskCachePrivate::cacheDirectory
+    self.uglySide.call(
+        'ritual_set_24QNetworkDiskCachePrivate14cacheDirectory', value,
+    )
+
+  @dataDirectory.SET
+  def _setDataDirectory(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QNetworkDiskCachePrivate::dataDirectory'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('dataDirectory', value, str)
+    #  writes the data member QString QNetworkDiskCachePrivate::dataDirectory
+    self.uglySide.call(
+        'ritual_set_24QNetworkDiskCachePrivate13dataDirectory', value,
+    )
+
+  @maximumCacheSize.SET
+  def _setMaximumCacheSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkDiskCachePrivate::maximumCacheSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('maximumCacheSize', value, int)
+    #  writes the data member qint64
+    #      QNetworkDiskCachePrivate::maximumCacheSize
+    self.uglySide.call(
+        'ritual_set_24QNetworkDiskCachePrivate16maximumCacheSize', value,
+    )
+
+  @currentCacheSize.SET
+  def _setCurrentCacheSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64
+    QNetworkDiskCachePrivate::currentCacheSize'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('currentCacheSize', value, int)
+    #  writes the data member qint64
+    #      QNetworkDiskCachePrivate::currentCacheSize
+    self.uglySide.call(
+        'ritual_set_24QNetworkDiskCachePrivate16currentCacheSize', value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

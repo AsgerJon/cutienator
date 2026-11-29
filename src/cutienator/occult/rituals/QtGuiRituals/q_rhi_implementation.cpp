@@ -2622,3 +2622,178 @@ bool ritual_take_QRhiImplementation(
     void *call) {
   return static_cast<CuteQRhiImplementation *>(self)->take(key, call);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QRhi * QRhiImplementation::q
+extern "C" Q_DECL_EXPORT
+QRhi *ritual_get_18QRhiImplementation1q(QRhiImplementation *self) {
+  return self->q;
+}
+
+//  writes the data member QRhi * QRhiImplementation::q
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation1q(
+    QRhiImplementation *self,
+    QRhi *value) {
+  self->q = value;
+}
+
+//  reads the data member bool QRhiImplementation::debugMarkers
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QRhiImplementation12debugMarkers(
+    QRhiImplementation *self) {
+  return self->debugMarkers;
+}
+
+//  writes the data member bool QRhiImplementation::debugMarkers
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation12debugMarkers(
+    QRhiImplementation *self,
+    bool value) {
+  self->debugMarkers = value;
+}
+
+//  reads the data member int QRhiImplementation::currentFrameSlot
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QRhiImplementation16currentFrameSlot(
+    QRhiImplementation *self) {
+  return self->currentFrameSlot;
+}
+
+//  writes the data member int QRhiImplementation::currentFrameSlot
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation16currentFrameSlot(
+    QRhiImplementation *self,
+    int value) {
+  self->currentFrameSlot = value;
+}
+
+//  reads the data member bool QRhiImplementation::inFrame
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QRhiImplementation7inFrame(QRhiImplementation *self) {
+  return self->inFrame;
+}
+
+//  writes the data member bool QRhiImplementation::inFrame
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation7inFrame(
+    QRhiImplementation *self,
+    bool value) {
+  self->inFrame = value;
+}
+
+//  reads the data member QRhiAdapter *
+//      QRhiImplementation::requestedRhiAdapter
+extern "C" Q_DECL_EXPORT
+QRhiAdapter *ritual_get_18QRhiImplementation19requestedRhiAdapter(
+    QRhiImplementation *self) {
+  return self->requestedRhiAdapter;
+}
+
+//  writes the data member QRhiAdapter *
+//      QRhiImplementation::requestedRhiAdapter
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation19requestedRhiAdapter(
+    QRhiImplementation *self,
+    QRhiAdapter *value) {
+  self->requestedRhiAdapter = value;
+}
+
+//  reads the data member QRhi::Implementation QRhiImplementation::implType
+extern "C" Q_DECL_EXPORT
+QRhi::Implementation ritual_get_18QRhiImplementation8implType(
+    QRhiImplementation *self) {
+  return self->implType;
+}
+
+//  writes the data member QRhi::Implementation QRhiImplementation::implType
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation8implType(
+    QRhiImplementation *self,
+    QRhi::Implementation value) {
+  self->implType = value;
+}
+
+//  reads the data member QThread * QRhiImplementation::implThread
+extern "C" Q_DECL_EXPORT
+QThread *ritual_get_18QRhiImplementation10implThread(
+    QRhiImplementation *self) {
+  return self->implThread;
+}
+
+//  writes the data member QThread * QRhiImplementation::implThread
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation10implThread(
+    QRhiImplementation *self,
+    QThread *value) {
+  self->implThread = value;
+}
+
+//  reads the data member quint64 QRhiImplementation::resUpdPoolMap
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_18QRhiImplementation13resUpdPoolMap(
+    QRhiImplementation *self) {
+  return self->resUpdPoolMap;
+}
+
+//  writes the data member quint64 QRhiImplementation::resUpdPoolMap
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation13resUpdPoolMap(
+    QRhiImplementation *self,
+    quint64 value) {
+  self->resUpdPoolMap = value;
+}
+
+//  reads the data member int QRhiImplementation::lastResUpdIdx
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QRhiImplementation13lastResUpdIdx(
+    QRhiImplementation *self) {
+  return self->lastResUpdIdx;
+}
+
+//  writes the data member int QRhiImplementation::lastResUpdIdx
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation13lastResUpdIdx(
+    QRhiImplementation *self,
+    int value) {
+  self->lastResUpdIdx = value;
+}
+
+//  reads the data member QElapsedTimer
+//      QRhiImplementation::pipelineCreationTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_18QRhiImplementation21pipelineCreationTimer(
+    QRhiImplementation *self) {
+  return &self->pipelineCreationTimer;
+}
+
+//  writes the data member QElapsedTimer
+//      QRhiImplementation::pipelineCreationTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation21pipelineCreationTimer(
+    QRhiImplementation *self,
+    const QElapsedTimer *value) {
+  self->pipelineCreationTimer = *value;
+}
+
+//  reads the data member qint64
+//      QRhiImplementation::accumulatedPipelineCreationTime
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_18QRhiImplementation31accumulatedPipelineCreationTime(
+    QRhiImplementation *self) {
+  return self->accumulatedPipelineCreationTime;
+}
+
+//  writes the data member qint64
+//      QRhiImplementation::accumulatedPipelineCreationTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QRhiImplementation31accumulatedPipelineCreationTime(
+    QRhiImplementation *self,
+    qint64 value) {
+  self->accumulatedPipelineCreationTime = value;
+}

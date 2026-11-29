@@ -5,6 +5,44 @@
     "here are lost."
   ],
   "sigils": {
-    "ritual_ZN27QRhiVulkanQueueSubmitParamsD1Ev": ["nothing", "address"]
+    "ritual_ZN27QRhiVulkanQueueSubmitParamsD1Ev": ["nothing", "address"],
+    "ritual_ZN27QRhiVulkanQueueSubmitParamsC1Ev": ["address"],
+    "ritual_ZN27QRhiVulkanQueueSubmitParamsC1ERKS_": ["address", "address"],
+    "ritual_get_27QRhiVulkanQueueSubmitParams18waitSemaphoreCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QRhiVulkanQueueSubmitParams18waitSemaphoreCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QRhiVulkanQueueSubmitParams14waitSemaphores": [
+      "address", "address"
+    ],
+    "ritual_set_27QRhiVulkanQueueSubmitParams14waitSemaphores": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QRhiVulkanQueueSubmitParams20signalSemaphoreCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QRhiVulkanQueueSubmitParams20signalSemaphoreCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QRhiVulkanQueueSubmitParams16signalSemaphores": [
+      "address", "address"
+    ],
+    "ritual_set_27QRhiVulkanQueueSubmitParams16signalSemaphores": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_27QRhiVulkanQueueSubmitParams25presentWaitSemaphoreCount": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_27QRhiVulkanQueueSubmitParams25presentWaitSemaphoreCount": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_27QRhiVulkanQueueSubmitParams21presentWaitSemaphores": [
+      "address", "address"
+    ],
+    "ritual_set_27QRhiVulkanQueueSubmitParams21presentWaitSemaphores": [
+      "nothing", "address", "address"
+    ]
   }
 }

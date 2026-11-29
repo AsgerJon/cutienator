@@ -218,3 +218,79 @@ bool ritual_own_ZN24QAbstractProtocolHandler14tryRemoveReplyEP17QHttpNetworkRepl
 
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  reads the data member QHttpNetworkConnectionChannel *
+//      QAbstractProtocolHandler::m_channel
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnectionChannel *ritual_get_24QAbstractProtocolHandler9m_channel(
+    QAbstractProtocolHandler *self) {
+  return self->m_channel;
+}
+
+//  writes the data member QHttpNetworkConnectionChannel *
+//      QAbstractProtocolHandler::m_channel
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractProtocolHandler9m_channel(
+    QAbstractProtocolHandler *self,
+    QHttpNetworkConnectionChannel *value) {
+  self->m_channel = value;
+}
+
+//  reads the data member QHttpNetworkReply *
+//      QAbstractProtocolHandler::m_reply
+extern "C" Q_DECL_EXPORT
+QHttpNetworkReply *ritual_get_24QAbstractProtocolHandler7m_reply(
+    QAbstractProtocolHandler *self) {
+  return self->m_reply;
+}
+
+//  writes the data member QHttpNetworkReply *
+//      QAbstractProtocolHandler::m_reply
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractProtocolHandler7m_reply(
+    QAbstractProtocolHandler *self,
+    QHttpNetworkReply *value) {
+  self->m_reply = value;
+}
+
+//  reads the data member QIODevice * QAbstractProtocolHandler::m_socket
+extern "C" Q_DECL_EXPORT
+QIODevice *ritual_get_24QAbstractProtocolHandler8m_socket(
+    QAbstractProtocolHandler *self) {
+  return self->m_socket;
+}
+
+//  writes the data member QIODevice * QAbstractProtocolHandler::m_socket
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractProtocolHandler8m_socket(
+    QAbstractProtocolHandler *self,
+    QIODevice *value) {
+  self->m_socket = value;
+}
+
+//  reads the data member QHttpNetworkConnection *
+//      QAbstractProtocolHandler::m_connection
+extern "C" Q_DECL_EXPORT
+QHttpNetworkConnection *ritual_get_24QAbstractProtocolHandler12m_connection(
+    QAbstractProtocolHandler *self) {
+  return self->m_connection;
+}
+
+//  writes the data member QHttpNetworkConnection *
+//      QAbstractProtocolHandler::m_connection
+extern "C" Q_DECL_EXPORT
+void ritual_set_24QAbstractProtocolHandler12m_connection(
+    QAbstractProtocolHandler *self,
+    QHttpNetworkConnection *value) {
+  self->m_connection = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)

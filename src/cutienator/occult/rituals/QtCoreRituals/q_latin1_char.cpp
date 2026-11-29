@@ -151,3 +151,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN11QLatin1CharD1Ev(QLatin1Char *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QLatin1Char::QLatin1Char(const QLatin1Char &other)
+extern "C" Q_DECL_EXPORT
+QLatin1Char *ritual_ZN11QLatin1CharC1ERKS_(const QLatin1Char *other) {
+  return new QLatin1Char(*other);
+}
+
+//  reads the data member char QLatin1Char::ch
+extern "C" Q_DECL_EXPORT
+char ritual_get_11QLatin1Char2ch(QLatin1Char *self) {
+  return self->ch;
+}
+
+//  writes the data member char QLatin1Char::ch
+extern "C" Q_DECL_EXPORT
+void ritual_set_11QLatin1Char2ch(QLatin1Char *self, char value) {
+  self->ch = value;
+}

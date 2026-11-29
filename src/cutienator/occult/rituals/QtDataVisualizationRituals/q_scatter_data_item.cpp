@@ -162,3 +162,52 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QScatterDataItem(QList<QScatterDataItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QScatterDataItemPrivate * QScatterDataItem::d_ptr
+extern "C" Q_DECL_EXPORT
+QScatterDataItemPrivate *ritual_get_16QScatterDataItem5d_ptr(
+    QScatterDataItem *self) {
+  return self->d_ptr;
+}
+
+//  writes the data member QScatterDataItemPrivate * QScatterDataItem::d_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScatterDataItem5d_ptr(
+    QScatterDataItem *self,
+    QScatterDataItemPrivate *value) {
+  self->d_ptr = value;
+}
+
+//  reads the data member QVector3D QScatterDataItem::m_position
+extern "C" Q_DECL_EXPORT
+QVector3D *ritual_get_16QScatterDataItem10m_position(
+    QScatterDataItem *self) {
+  return &self->m_position;
+}
+
+//  writes the data member QVector3D QScatterDataItem::m_position
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScatterDataItem10m_position(
+    QScatterDataItem *self,
+    const QVector3D *value) {
+  self->m_position = *value;
+}
+
+//  reads the data member QQuaternion QScatterDataItem::m_rotation
+extern "C" Q_DECL_EXPORT
+QQuaternion *ritual_get_16QScatterDataItem10m_rotation(
+    QScatterDataItem *self) {
+  return &self->m_rotation;
+}
+
+//  writes the data member QQuaternion QScatterDataItem::m_rotation
+extern "C" Q_DECL_EXPORT
+void ritual_set_16QScatterDataItem10m_rotation(
+    QScatterDataItem *self,
+    const QQuaternion *value) {
+  self->m_rotation = *value;
+}

@@ -5,5 +5,35 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
+    "ritual_get_4QQC212QStyleOption7version": ["int", "address"],
+    "ritual_set_4QQC212QStyleOption7version": ["nothing", "address", "int"],
+    "ritual_get_4QQC212QStyleOption4type": ["int", "address"],
+    "ritual_set_4QQC212QStyleOption4type": ["nothing", "address", "int"],
+    "ritual_get_4QQC212QStyleOption5state": ["int", "address"],
+    "ritual_set_4QQC212QStyleOption5state": ["nothing", "address", "int"],
+    "ritual_get_4QQC212QStyleOption9direction": ["int", "address"],
+    "ritual_set_4QQC212QStyleOption9direction": ["nothing", "address", "int"],
+    "ritual_get_4QQC212QStyleOption4rect": ["address", "address"],
+    "ritual_set_4QQC212QStyleOption4rect": ["nothing", "address", "address"],
+    "ritual_get_4QQC212QStyleOption11fontMetrics": ["address", "address"],
+    "ritual_set_4QQC212QStyleOption11fontMetrics": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC212QStyleOption7palette": ["address", "address"],
+    "ritual_set_4QQC212QStyleOption7palette": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC212QStyleOption11styleObject": ["address", "address"],
+    "ritual_set_4QQC212QStyleOption11styleObject": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC212QStyleOption7control": ["address", "address"],
+    "ritual_set_4QQC212QStyleOption7control": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_4QQC212QStyleOption6window": ["address", "address"],
+    "ritual_set_4QQC212QStyleOption6window": [
+      "nothing", "address", "address"
+    ]
   }
 }

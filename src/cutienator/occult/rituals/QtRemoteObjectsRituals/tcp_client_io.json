@@ -27,6 +27,8 @@
     "ritual_ZN11TcpClientIo7doCloseEv": ["nothing", "address"],
     "ritual_ZN11TcpClientIo22doDisconnectFromServerEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_get_11TcpClientIo8m_socket": ["address", "address"],
+    "ritual_set_11TcpClientIo8m_socket": ["nothing", "address", "address"]
   }
 }

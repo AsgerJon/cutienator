@@ -99,3 +99,24 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN20QXmlNamespaceSupport5resetEv(QXmlNamespaceSupport *self) {
   self->reset();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QXmlNamespaceSupportPrivate *
+//      QXmlNamespaceSupport::d
+extern "C" Q_DECL_EXPORT
+QXmlNamespaceSupportPrivate *ritual_get_20QXmlNamespaceSupport1d(
+    QXmlNamespaceSupport *self) {
+  return self->d;
+}
+
+//  writes the data member QXmlNamespaceSupportPrivate *
+//      QXmlNamespaceSupport::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QXmlNamespaceSupport1d(
+    QXmlNamespaceSupport *self,
+    QXmlNamespaceSupportPrivate *value) {
+  self->d = value;
+}

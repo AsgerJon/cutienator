@@ -15,12 +15,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteNum, WAIT
-from ..QtCore import QObject
+from ..QtCore import QList, QObject
 from ..QtNetwork import QAbstractSocket
-from . import QMqttClient
+from . import QMqttClient, QMqttControlPacket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -59,6 +61,12 @@ class QMqttConnection(QObject):
   'transportError', 'timerEvent', 'closeConnection', 'readBuffer',
   'isPendingUnsubscribe', 'findActiveSubscription'. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QMqttConnection that Python can read are
+  attributes, 13 in all: 'm_transportType', 'm_transportIsSet',
+  'm_connectedTransport', 'm_clientPrivate', 'm_sslConfiguration',
+  'm_readBuffer', 'm_readPosition', 'm_missingData', 'm_currentPacket',
+  'm_internalState', 'm_pingTimeout', 'm_receiveAliases', 'm_publishAliases';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +77,9 @@ class QMqttConnection(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QMqttConnection::~QMqttConnection()': the destructor: Python never
     removes a C++ QMqttConnection.
-  - Qt's 'bool QMqttConnection::readBuffer(char *data, quint64 size)': names
-    'char', which has no cute class yet.
+  - Qt's 'bool QMqttConnection::readBuffer(char *data, quint64 size)': takes
+    the address of numbers Qt writes, 'char', and Python cannot know how many
+    Qt writes there.
 
   What has no ritual
   ------------------
@@ -154,12 +163,187 @@ class QMqttConnection(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QMqttConnection, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_transportType = Field()
+  m_transportIsSet = Field()
+  m_connectedTransport = Field()
+  m_clientPrivate = Field()
+  m_sslConfiguration = Field()
+  m_readBuffer = Field()
+  m_readPosition = Field()
+  m_missingData = Field()
+  m_currentPacket = Field()
+  m_internalState = Field()
+  m_pingTimeout = Field()
+  m_receiveAliases = Field()
+  m_publishAliases = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transportType.GET
+  def _getM_transportType(self) -> QMqttClient.TransportType:
+    """
+    Reads Qt's data member 'QMqttClient::TransportType
+    QMqttConnection::m_transportType'.
+    """
+    #  reads the data member QMqttClient::TransportType
+    #      QMqttConnection::m_transportType
+    return QMqttClient.TransportType(self.uglySide.call(
+        'ritual_get_15QMqttConnection15m_transportType',
+    ))
+
+  @m_transportIsSet.GET
+  def _getM_transportIsSet(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMqttConnection::m_transportIsSet'.
+    """
+    #  reads the data member bool QMqttConnection::m_transportIsSet
+    return self.uglySide.call(
+        'ritual_get_15QMqttConnection16m_transportIsSet',
+    )
+
+  @m_connectedTransport.GET
+  def _getM_connectedTransport(self) -> bool:
+    """
+    Reads Qt's data member 'bool QMqttConnection::m_connectedTransport'.
+    """
+    #  reads the data member bool QMqttConnection::m_connectedTransport
+    return self.uglySide.call(
+        'ritual_get_15QMqttConnection20m_connectedTransport',
+    )
+
+  @m_clientPrivate.GET
+  def _getM_clientPrivate(self) -> Optional[QMqttClientPrivate]:
+    """
+    Reads Qt's data member 'QMqttClientPrivate *
+    QMqttConnection::m_clientPrivate'.
+    """
+    #  reads the data member QMqttClientPrivate *
+    #      QMqttConnection::m_clientPrivate
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection15m_clientPrivate',
+    )
+    from . import QMqttClientPrivate
+    return QMqttClientPrivate._cuteAt(address)
+
+  @m_sslConfiguration.GET
+  def _getM_sslConfiguration(self) -> QSslConfiguration:
+    """
+    Reads Qt's data member 'QSslConfiguration
+    QMqttConnection::m_sslConfiguration' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QMqttConnection. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslConfiguration
+    #      QMqttConnection::m_sslConfiguration
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection18m_sslConfiguration',
+    )
+    from ..QtNetwork import QSslConfiguration
+    return QSslConfiguration._cuteInside(address, self)
+
+  @m_readBuffer.GET
+  def _getM_readBuffer(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray QMqttConnection::m_readBuffer' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QMqttConnection. It keeps this object alive while
+    it is held.
+    """
+    #  reads the data member QByteArray QMqttConnection::m_readBuffer
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection12m_readBuffer',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @m_readPosition.GET
+  def _getM_readPosition(self) -> int:
+    """
+    Reads Qt's data member 'int QMqttConnection::m_readPosition'.
+    """
+    #  reads the data member int QMqttConnection::m_readPosition
+    return self.uglySide.call('ritual_get_15QMqttConnection14m_readPosition')
+
+  @m_missingData.GET
+  def _getM_missingData(self) -> int:
+    """
+    Reads Qt's data member 'qint64 QMqttConnection::m_missingData'.
+    """
+    #  reads the data member qint64 QMqttConnection::m_missingData
+    return self.uglySide.call('ritual_get_15QMqttConnection13m_missingData')
+
+  @m_currentPacket.GET
+  def _getM_currentPacket(self) -> QMqttControlPacket.PacketType:
+    """
+    Reads Qt's data member 'QMqttControlPacket::PacketType
+    QMqttConnection::m_currentPacket'.
+    """
+    #  reads the data member QMqttControlPacket::PacketType
+    #      QMqttConnection::m_currentPacket
+    return QMqttControlPacket.PacketType(self.uglySide.call(
+        'ritual_get_15QMqttConnection15m_currentPacket',
+    ))
+
+  @m_internalState.GET
+  def _getM_internalState(self) -> InternalConnectionState:
+    """
+    Reads Qt's data member 'QMqttConnection::InternalConnectionState
+    QMqttConnection::m_internalState'.
+    """
+    #  reads the data member InternalConnectionState
+    #      QMqttConnection::m_internalState
+    return QMqttConnection.InternalConnectionState(self.uglySide.call(
+        'ritual_get_15QMqttConnection15m_internalState',
+    ))
+
+  @m_pingTimeout.GET
+  def _getM_pingTimeout(self) -> int:
+    """
+    Reads Qt's data member 'int QMqttConnection::m_pingTimeout'.
+    """
+    #  reads the data member int QMqttConnection::m_pingTimeout
+    return self.uglySide.call('ritual_get_15QMqttConnection13m_pingTimeout')
+
+  @m_receiveAliases.GET
+  def _getM_receiveAliases(self) -> QList[QMqttTopicName]:
+    """
+    Reads Qt's data member 'QList<QMqttTopicName>
+    QMqttConnection::m_receiveAliases' in place: what it gives stands for the
+    member itself, and a change made through it changes this QMqttConnection.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMqttTopicName>
+    #      QMqttConnection::m_receiveAliases
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection16m_receiveAliases',
+    )
+    from . import QMqttTopicName
+    return QList[QMqttTopicName]._cuteInside(address, self)
+
+  @m_publishAliases.GET
+  def _getM_publishAliases(self) -> QList[QMqttTopicName]:
+    """
+    Reads Qt's data member 'QList<QMqttTopicName>
+    QMqttConnection::m_publishAliases' in place: what it gives stands for the
+    member itself, and a change made through it changes this QMqttConnection.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QMqttTopicName>
+    #      QMqttConnection::m_publishAliases
+    address = self.uglySide.call(
+        'ritual_get_15QMqttConnection16m_publishAliases',
+    )
+    from . import QMqttTopicName
+    return QList[QMqttTopicName]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -294,6 +478,203 @@ class QMqttConnection(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_transportType.SET
+  def _setM_transportType(self, value: QMqttClient.TransportType) -> None:
+    """
+    Writes Qt's data member 'QMqttClient::TransportType
+    QMqttConnection::m_transportType'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMqttClient.TransportType):
+      raise TypeException(
+          'm_transportType', value, QMqttClient.TransportType)
+    #  writes the data member QMqttClient::TransportType
+    #      QMqttConnection::m_transportType
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection15m_transportType', value.value,
+    )
+
+  @m_transportIsSet.SET
+  def _setM_transportIsSet(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMqttConnection::m_transportIsSet'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_transportIsSet', value, bool)
+    #  writes the data member bool QMqttConnection::m_transportIsSet
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection16m_transportIsSet', value,
+    )
+
+  @m_connectedTransport.SET
+  def _setM_connectedTransport(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QMqttConnection::m_connectedTransport'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_connectedTransport', value, bool)
+    #  writes the data member bool QMqttConnection::m_connectedTransport
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection20m_connectedTransport', value,
+    )
+
+  @m_clientPrivate.SET
+  def _setM_clientPrivate(self, value: QMqttClientPrivate) -> None:
+    """
+    Writes Qt's data member 'QMqttClientPrivate *
+    QMqttConnection::m_clientPrivate'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMqttClientPrivate
+    if not isinstance(value, (QMqttClientPrivate, NoneType)):
+      raise TypeException(
+          'm_clientPrivate', value, QMqttClientPrivate, NoneType)
+    #  writes the data member QMqttClientPrivate *
+    #      QMqttConnection::m_clientPrivate
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection15m_clientPrivate',
+        self._addressOf(value),
+    )
+
+  @m_sslConfiguration.SET
+  def _setM_sslConfiguration(self, value: QSslConfiguration) -> None:
+    """
+    Writes Qt's data member 'QSslConfiguration
+    QMqttConnection::m_sslConfiguration'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QSslConfiguration
+    if not isinstance(value, QSslConfiguration):
+      raise TypeException('m_sslConfiguration', value, QSslConfiguration)
+    #  writes the data member QSslConfiguration
+    #      QMqttConnection::m_sslConfiguration
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection18m_sslConfiguration',
+        self._valueOf(value),
+    )
+
+  @m_readBuffer.SET
+  def _setM_readBuffer(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray QMqttConnection::m_readBuffer'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('m_readBuffer', value, QByteArray)
+    #  writes the data member QByteArray QMqttConnection::m_readBuffer
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection12m_readBuffer', self._valueOf(value),
+    )
+
+  @m_readPosition.SET
+  def _setM_readPosition(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMqttConnection::m_readPosition'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_readPosition', value, int)
+    #  writes the data member int QMqttConnection::m_readPosition
+    self.uglySide.call('ritual_set_15QMqttConnection14m_readPosition', value)
+
+  @m_missingData.SET
+  def _setM_missingData(self, value: int) -> None:
+    """
+    Writes Qt's data member 'qint64 QMqttConnection::m_missingData'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_missingData', value, int)
+    #  writes the data member qint64 QMqttConnection::m_missingData
+    self.uglySide.call('ritual_set_15QMqttConnection13m_missingData', value)
+
+  @m_currentPacket.SET
+  def _setM_currentPacket(
+      self,
+      value: QMqttControlPacket.PacketType,
+  ) -> None:
+    """
+    Writes Qt's data member 'QMqttControlPacket::PacketType
+    QMqttConnection::m_currentPacket'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMqttControlPacket.PacketType):
+      raise TypeException(
+          'm_currentPacket', value, QMqttControlPacket.PacketType)
+    #  writes the data member QMqttControlPacket::PacketType
+    #      QMqttConnection::m_currentPacket
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection15m_currentPacket', value.value,
+    )
+
+  @m_internalState.SET
+  def _setM_internalState(self, value: InternalConnectionState) -> None:
+    """
+    Writes Qt's data member 'QMqttConnection::InternalConnectionState
+    QMqttConnection::m_internalState'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QMqttConnection.InternalConnectionState):
+      raise TypeException(
+          'm_internalState', value, QMqttConnection.InternalConnectionState)
+    #  writes the data member InternalConnectionState
+    #      QMqttConnection::m_internalState
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection15m_internalState', value.value,
+    )
+
+  @m_pingTimeout.SET
+  def _setM_pingTimeout(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QMqttConnection::m_pingTimeout'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_pingTimeout', value, int)
+    #  writes the data member int QMqttConnection::m_pingTimeout
+    self.uglySide.call('ritual_set_15QMqttConnection13m_pingTimeout', value)
+
+  @m_receiveAliases.SET
+  def _setM_receiveAliases(self, value: QList[QMqttTopicName]) -> None:
+    """
+    Writes Qt's data member 'QList<QMqttTopicName>
+    QMqttConnection::m_receiveAliases'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMqttTopicName
+    if isinstance(value, (list, tuple)):
+      value = QList[QMqttTopicName](value)
+    if not isinstance(value, QList[QMqttTopicName]):
+      raise TypeException('m_receiveAliases', value, QList[QMqttTopicName])
+    #  writes the data member QList<QMqttTopicName>
+    #      QMqttConnection::m_receiveAliases
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection16m_receiveAliases',
+        self._valueOf(value),
+    )
+
+  @m_publishAliases.SET
+  def _setM_publishAliases(self, value: QList[QMqttTopicName]) -> None:
+    """
+    Writes Qt's data member 'QList<QMqttTopicName>
+    QMqttConnection::m_publishAliases'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QMqttTopicName
+    if isinstance(value, (list, tuple)):
+      value = QList[QMqttTopicName](value)
+    if not isinstance(value, QList[QMqttTopicName]):
+      raise TypeException('m_publishAliases', value, QList[QMqttTopicName])
+    #  writes the data member QList<QMqttTopicName>
+    #      QMqttConnection::m_publishAliases
+    self.uglySide.call(
+        'ritual_set_15QMqttConnection16m_publishAliases',
+        self._valueOf(value),
+    )
 
   @overload(QMqttClientPrivate)
   @overload(NoneType)

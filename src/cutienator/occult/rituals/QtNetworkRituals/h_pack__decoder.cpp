@@ -226,3 +226,39 @@ void ritual_ZN5HPack7Decoder17handleStreamErrorERNS_10BitIStreamE(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(http)
+
+//  reads the data member quint64 HPack::Decoder::headerListSize
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_5HPack7Decoder14headerListSize(HPack::Decoder *self) {
+  return self->headerListSize;
+}
+
+//  writes the data member quint64 HPack::Decoder::headerListSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack7Decoder14headerListSize(
+    HPack::Decoder *self,
+    quint64 value) {
+  self->headerListSize = value;
+}
+
+//  reads the data member quint32 HPack::Decoder::maxHeaderListSize
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_5HPack7Decoder17maxHeaderListSize(HPack::Decoder *self) {
+  return self->maxHeaderListSize;
+}
+
+//  writes the data member quint32 HPack::Decoder::maxHeaderListSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_5HPack7Decoder17maxHeaderListSize(
+    HPack::Decoder *self,
+    quint32 value) {
+  self->maxHeaderListSize = value;
+}
+
+#endif  // QT_CONFIG(http)

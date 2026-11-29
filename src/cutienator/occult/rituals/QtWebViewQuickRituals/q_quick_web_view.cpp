@@ -1061,3 +1061,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN13QQuickWebView10classBeginEv(QQuickWebView *self) {
   static_cast<OwnQQuickWebView *>(self)->OwnQQuickWebView::classBegin();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QWebView * QQuickWebView::m_webView
+extern "C" Q_DECL_EXPORT
+QWebView *ritual_get_13QQuickWebView9m_webView(QQuickWebView *self) {
+  return self->m_webView;
+}
+
+//  writes the data member QWebView * QQuickWebView::m_webView
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickWebView9m_webView(
+    QQuickWebView *self,
+    QWebView *value) {
+  self->m_webView = value;
+}
+
+//  reads the data member QQuickWebViewSettings * QQuickWebView::m_settings
+extern "C" Q_DECL_EXPORT
+QQuickWebViewSettings *ritual_get_13QQuickWebView10m_settings(
+    QQuickWebView *self) {
+  return self->m_settings;
+}
+
+//  writes the data member QQuickWebViewSettings * QQuickWebView::m_settings
+extern "C" Q_DECL_EXPORT
+void ritual_set_13QQuickWebView10m_settings(
+    QQuickWebView *self,
+    QQuickWebViewSettings *value) {
+  self->m_settings = value;
+}

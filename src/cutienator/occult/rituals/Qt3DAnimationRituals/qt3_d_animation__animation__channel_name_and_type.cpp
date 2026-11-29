@@ -62,3 +62,134 @@ void ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeD1Ev(
     Qt3DAnimation::Animation::ChannelNameAndType *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  Qt3DAnimation::Animation::ChannelNameAndType::ChannelNameAndType(const
+//      Qt3DAnimation::Animation::ChannelNameAndType &other)
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::ChannelNameAndType *ritual_ZN13Qt3DAnimation9Animation18ChannelNameAndTypeC1ERKS1_(
+    const Qt3DAnimation::Animation::ChannelNameAndType *other) {
+  return new Qt3DAnimation::Animation::ChannelNameAndType(*other);
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::ChannelNameAndType::jointName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType9jointName(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return new QString(self->jointName);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::ChannelNameAndType::jointName
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType9jointName(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    const QString *value) {
+  self->jointName = *value;
+}
+
+//  reads the data member QString
+//      Qt3DAnimation::Animation::ChannelNameAndType::name
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType4name(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return new QString(self->name);
+}
+
+//  writes the data member QString
+//      Qt3DAnimation::Animation::ChannelNameAndType::name
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType4name(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    const QString *value) {
+  self->name = *value;
+}
+
+//  reads the data member int
+//      Qt3DAnimation::Animation::ChannelNameAndType::type
+extern "C" Q_DECL_EXPORT
+int ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType4type(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return self->type;
+}
+
+//  writes the data member int
+//      Qt3DAnimation::Animation::ChannelNameAndType::type
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType4type(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    int value) {
+  self->type = value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DAnimation::Animation::ChannelNameAndType::jointIndex
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType10jointIndex(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return self->jointIndex;
+}
+
+//  writes the data member qsizetype
+//      Qt3DAnimation::Animation::ChannelNameAndType::jointIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType10jointIndex(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    qsizetype value) {
+  self->jointIndex = value;
+}
+
+//  reads the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ChannelNameAndType::mappingId
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QNodeId *ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType9mappingId(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return &self->mappingId;
+}
+
+//  writes the data member Qt3DCore::QNodeId
+//      Qt3DAnimation::Animation::ChannelNameAndType::mappingId
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType9mappingId(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    const Qt3DCore::QNodeId *value) {
+  self->mappingId = *value;
+}
+
+//  reads the data member JointTransformComponent
+//      Qt3DAnimation::Animation::ChannelNameAndType::jointTransformComponent
+extern "C" Q_DECL_EXPORT
+Qt3DAnimation::Animation::JointTransformComponent ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType23jointTransformComponent(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return self->jointTransformComponent;
+}
+
+//  writes the data member JointTransformComponent
+//      Qt3DAnimation::Animation::ChannelNameAndType::jointTransformComponent
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType23jointTransformComponent(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    Qt3DAnimation::Animation::JointTransformComponent value) {
+  self->jointTransformComponent = value;
+}
+
+//  reads the data member qsizetype
+//      Qt3DAnimation::Animation::ChannelNameAndType::componentCount
+extern "C" Q_DECL_EXPORT
+qsizetype ritual_get_13Qt3DAnimation9Animation18ChannelNameAndType14componentCount(
+    Qt3DAnimation::Animation::ChannelNameAndType *self) {
+  return self->componentCount;
+}
+
+//  writes the data member qsizetype
+//      Qt3DAnimation::Animation::ChannelNameAndType::componentCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_13Qt3DAnimation9Animation18ChannelNameAndType14componentCount(
+    Qt3DAnimation::Animation::ChannelNameAndType *self,
+    qsizetype value) {
+  self->componentCount = value;
+}

@@ -11,6 +11,24 @@
     ],
     "ritual_ZNK10Qt3DRender26QRenderCaptureReplyPrivate6q_funcEv": [
       "address", "address"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCaptureReplyPrivate7m_image": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate7m_image": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCaptureReplyPrivate11m_captureId": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate11m_captureId": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender26QRenderCaptureReplyPrivate10m_complete": [
+      "bool", "address"
+    ],
+    "ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate10m_complete": [
+      "nothing", "address", "bool"
     ]
   }
 }

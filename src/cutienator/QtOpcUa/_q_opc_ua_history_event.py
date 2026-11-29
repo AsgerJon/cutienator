@@ -203,6 +203,18 @@ class QOpcUaHistoryEvent(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QOpcUaHistoryEvent:
+    """
+    Gives a new QOpcUaHistoryEvent made by Qt's copy constructor: a C++
+    QOpcUaHistoryEvent of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QOpcUaHistoryEvent(self)
+
+  def __deepcopy__(self, memo: dict) -> QOpcUaHistoryEvent:
+    """As '__copy__': C++ copies a QOpcUaHistoryEvent whole."""
+    return QOpcUaHistoryEvent(self)
+
   @overload(THIS)
   def __eq__(self, rhs: QOpcUaHistoryEvent) -> bool:
     """

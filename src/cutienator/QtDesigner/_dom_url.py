@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -48,7 +50,9 @@ class DomUrl(CuteMixin, metaclass=MetaCute):
   Every function of Qt's DomUrl that has a ritual and that Python can call so
   far, 7 names in all: 'read', 'write', 'elementString', 'takeElementString',
   'setElementString', 'hasElementString', 'clearElementString'. It can be
-  made from Python, in 1 way; see '__init__'.
+  made from Python, in 1 way; see '__init__'. The data members of Qt's DomUrl
+  that Python can read are attributes, 2 in all: 'm_children', 'm_string';
+  see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -90,12 +94,37 @@ class DomUrl(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's DomUrl, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  m_children = Field()
+  m_string = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.GET
+  def _getM_children(self) -> int:
+    """
+    Reads Qt's data member 'uint DomUrl::m_children'.
+    """
+    #  reads the data member uint DomUrl::m_children
+    return self.uglySide.call('ritual_get_6DomUrl10m_children')
+
+  @m_string.GET
+  def _getM_string(self) -> Optional[DomString]:
+    """
+    Reads Qt's data member 'DomString * DomUrl::m_string'.
+    """
+    #  reads the data member DomString * DomUrl::m_string
+    address = self.uglySide.call('ritual_get_6DomUrl8m_string')
+    from . import DomString
+    return DomString._cuteAt(address)
 
   def elementString(self) -> Optional[DomString]:
     """
@@ -127,6 +156,29 @@ class DomUrl(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_children.SET
+  def _setM_children(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint DomUrl::m_children'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_children', value, int)
+    #  writes the data member uint DomUrl::m_children
+    self.uglySide.call('ritual_set_6DomUrl10m_children', value)
+
+  @m_string.SET
+  def _setM_string(self, value: DomString) -> None:
+    """
+    Writes Qt's data member 'DomString * DomUrl::m_string'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from . import DomString
+    if not isinstance(value, (DomString, NoneType)):
+      raise TypeException('m_string', value, DomString, NoneType)
+    #  writes the data member DomString * DomUrl::m_string
+    self.uglySide.call('ritual_set_6DomUrl8m_string', self._addressOf(value))
 
   @overload(DomString)
   @overload(NoneType)

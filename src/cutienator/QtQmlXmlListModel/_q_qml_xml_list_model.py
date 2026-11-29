@@ -15,11 +15,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QAbstractListModel, QHash, QObject
+from ..QtCore import QAbstractListModel, QHash, QList, QObject, QStringList
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -64,7 +66,12 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   'countChanged', 'sourceChanged', 'queryChanged', 'reload',
   'requestFinished', 'requestProgress', 'dataCleared', 'queryCompleted',
   'notifyQueryStarted', 'tryExecuteQuery', 'createJob', 'nextQueryId',
-  'deleteReply'. It can be made from Python, in 1 way; see '__init__'.
+  'deleteReply'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QQmlXmlListModel that Python can read are attributes,
+  14 in all: 'm_reply', 'm_size', 'm_source', 'm_query', 'm_roleNames',
+  'm_roles', 'm_roleObjects', 'm_isComponentComplete', 'm_status',
+  'm_errorString', 'm_progress', 'm_queryId', 'm_nextQueryIdGenerator',
+  'm_highestRole'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -206,12 +213,175 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlXmlListModel, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_reply = Field()
+  m_size = Field()
+  m_source = Field()
+  m_query = Field()
+  m_roleNames = Field()
+  m_roles = Field()
+  m_roleObjects = Field()
+  m_isComponentComplete = Field()
+  m_status = Field()
+  m_errorString = Field()
+  m_progress = Field()
+  m_queryId = Field()
+  m_nextQueryIdGenerator = Field()
+  m_highestRole = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_reply.GET
+  def _getM_reply(self) -> Optional[QNetworkReply]:
+    """
+    Reads Qt's data member 'QNetworkReply * QQmlXmlListModel::m_reply'.
+    """
+    #  reads the data member QNetworkReply * QQmlXmlListModel::m_reply
+    address = self.uglySide.call('ritual_get_16QQmlXmlListModel7m_reply')
+    from ..QtNetwork import QNetworkReply
+    return QNetworkReply._cuteAt(address)
+
+  @m_size.GET
+  def _getM_size(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlXmlListModel::m_size'.
+    """
+    #  reads the data member int QQmlXmlListModel::m_size
+    return self.uglySide.call('ritual_get_16QQmlXmlListModel6m_size')
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQmlXmlListModel::m_source' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QQmlXmlListModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQmlXmlListModel::m_source
+    address = self.uglySide.call('ritual_get_16QQmlXmlListModel8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_query.GET
+  def _getM_query(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlXmlListModel::m_query'.
+    """
+    #  reads the data member QString QQmlXmlListModel::m_query
+    return self.uglySide.call('ritual_get_16QQmlXmlListModel7m_query')
+
+  @m_roleNames.GET
+  def _getM_roleNames(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList QQmlXmlListModel::m_roleNames' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QQmlXmlListModel. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QStringList QQmlXmlListModel::m_roleNames
+    address = self.uglySide.call(
+        'ritual_get_16QQmlXmlListModel11m_roleNames',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_roles.GET
+  def _getM_roles(self) -> QList[int]:
+    """
+    Reads Qt's data member 'QList<int> QQmlXmlListModel::m_roles' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQmlXmlListModel. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QList<int> QQmlXmlListModel::m_roles
+    address = self.uglySide.call('ritual_get_16QQmlXmlListModel7m_roles')
+    return QList[int]._cuteInside(address, self)
+
+  @m_roleObjects.GET
+  def _getM_roleObjects(self) -> QList[QQmlXmlListModelRole]:
+    """
+    Reads Qt's data member 'QList<QQmlXmlListModelRole *>
+    QQmlXmlListModel::m_roleObjects' in place: what it gives stands for the
+    member itself, and a change made through it changes this
+    QQmlXmlListModel. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QQmlXmlListModelRole *>
+    #      QQmlXmlListModel::m_roleObjects
+    address = self.uglySide.call(
+        'ritual_get_16QQmlXmlListModel13m_roleObjects',
+    )
+    from . import QQmlXmlListModelRole
+    return QList[QQmlXmlListModelRole]._cuteInside(address, self)
+
+  @m_isComponentComplete.GET
+  def _getM_isComponentComplete(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQmlXmlListModel::m_isComponentComplete'.
+    """
+    #  reads the data member bool QQmlXmlListModel::m_isComponentComplete
+    return self.uglySide.call(
+        'ritual_get_16QQmlXmlListModel21m_isComponentComplete',
+    )
+
+  @m_status.GET
+  def _getM_status(self) -> Status:
+    """
+    Reads Qt's data member 'QQmlXmlListModel::Status
+    QQmlXmlListModel::m_status'.
+    """
+    #  reads the data member Status QQmlXmlListModel::m_status
+    return QQmlXmlListModel.Status(self.uglySide.call(
+        'ritual_get_16QQmlXmlListModel8m_status',
+    ))
+
+  @m_errorString.GET
+  def _getM_errorString(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlXmlListModel::m_errorString'.
+    """
+    #  reads the data member QString QQmlXmlListModel::m_errorString
+    return self.uglySide.call('ritual_get_16QQmlXmlListModel13m_errorString')
+
+  @m_progress.GET
+  def _getM_progress(self) -> float:
+    """
+    Reads Qt's data member 'qreal QQmlXmlListModel::m_progress'.
+    """
+    #  reads the data member qreal QQmlXmlListModel::m_progress
+    return self.uglySide.call('ritual_get_16QQmlXmlListModel10m_progress')
+
+  @m_queryId.GET
+  def _getM_queryId(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlXmlListModel::m_queryId'.
+    """
+    #  reads the data member int QQmlXmlListModel::m_queryId
+    return self.uglySide.call('ritual_get_16QQmlXmlListModel9m_queryId')
+
+  @m_nextQueryIdGenerator.GET
+  def _getM_nextQueryIdGenerator(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlXmlListModel::m_nextQueryIdGenerator'.
+    """
+    #  reads the data member int QQmlXmlListModel::m_nextQueryIdGenerator
+    return self.uglySide.call(
+        'ritual_get_16QQmlXmlListModel22m_nextQueryIdGenerator',
+    )
+
+  @m_highestRole.GET
+  def _getM_highestRole(self) -> int:
+    """
+    Reads Qt's data member 'int QQmlXmlListModel::m_highestRole'.
+    """
+    #  reads the data member int QQmlXmlListModel::m_highestRole
+    return self.uglySide.call('ritual_get_16QQmlXmlListModel13m_highestRole')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -426,6 +596,187 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_reply.SET
+  def _setM_reply(self, value: QNetworkReply) -> None:
+    """
+    Writes Qt's data member 'QNetworkReply * QQmlXmlListModel::m_reply'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QNetworkReply
+    if not isinstance(value, (QNetworkReply, NoneType)):
+      raise TypeException('m_reply', value, QNetworkReply, NoneType)
+    #  writes the data member QNetworkReply * QQmlXmlListModel::m_reply
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel7m_reply', self._addressOf(value),
+    )
+
+  @m_size.SET
+  def _setM_size(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlXmlListModel::m_size'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_size', value, int)
+    #  writes the data member int QQmlXmlListModel::m_size
+    self.uglySide.call('ritual_set_16QQmlXmlListModel6m_size', value)
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQmlXmlListModel::m_source'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQmlXmlListModel::m_source
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel8m_source', self._valueOf(value),
+    )
+
+  @m_query.SET
+  def _setM_query(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlXmlListModel::m_query'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_query', value, str)
+    #  writes the data member QString QQmlXmlListModel::m_query
+    self.uglySide.call('ritual_set_16QQmlXmlListModel7m_query', value)
+
+  @m_roleNames.SET
+  def _setM_roleNames(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList QQmlXmlListModel::m_roleNames'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_roleNames', value, QStringList)
+    #  writes the data member QStringList QQmlXmlListModel::m_roleNames
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel11m_roleNames', self._valueOf(value),
+    )
+
+  @m_roles.SET
+  def _setM_roles(self, value: QList[int]) -> None:
+    """
+    Writes Qt's data member 'QList<int> QQmlXmlListModel::m_roles'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList[int](value)
+    if not isinstance(value, QList[int]):
+      raise TypeException('m_roles', value, QList[int])
+    #  writes the data member QList<int> QQmlXmlListModel::m_roles
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel7m_roles', self._valueOf(value),
+    )
+
+  @m_roleObjects.SET
+  def _setM_roleObjects(self, value: QList[QQmlXmlListModelRole]) -> None:
+    """
+    Writes Qt's data member 'QList<QQmlXmlListModelRole *>
+    QQmlXmlListModel::m_roleObjects'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from . import QQmlXmlListModelRole
+    if isinstance(value, (list, tuple)):
+      value = QList[QQmlXmlListModelRole](value)
+    if not isinstance(value, QList[QQmlXmlListModelRole]):
+      raise TypeException(
+          'm_roleObjects', value, QList[QQmlXmlListModelRole])
+    #  writes the data member QList<QQmlXmlListModelRole *>
+    #      QQmlXmlListModel::m_roleObjects
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel13m_roleObjects', self._valueOf(value),
+    )
+
+  @m_isComponentComplete.SET
+  def _setM_isComponentComplete(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQmlXmlListModel::m_isComponentComplete'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isComponentComplete', value, bool)
+    #  writes the data member bool QQmlXmlListModel::m_isComponentComplete
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel21m_isComponentComplete', value,
+    )
+
+  @m_status.SET
+  def _setM_status(self, value: Status) -> None:
+    """
+    Writes Qt's data member 'QQmlXmlListModel::Status
+    QQmlXmlListModel::m_status'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlXmlListModel.Status):
+      raise TypeException('m_status', value, QQmlXmlListModel.Status)
+    #  writes the data member Status QQmlXmlListModel::m_status
+    self.uglySide.call('ritual_set_16QQmlXmlListModel8m_status', value.value)
+
+  @m_errorString.SET
+  def _setM_errorString(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlXmlListModel::m_errorString'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_errorString', value, str)
+    #  writes the data member QString QQmlXmlListModel::m_errorString
+    self.uglySide.call('ritual_set_16QQmlXmlListModel13m_errorString', value)
+
+  @m_progress.SET
+  def _setM_progress(self, value: float) -> None:
+    """
+    Writes Qt's data member 'qreal QQmlXmlListModel::m_progress'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_progress', value, int, float)
+    #  writes the data member qreal QQmlXmlListModel::m_progress
+    self.uglySide.call('ritual_set_16QQmlXmlListModel10m_progress', value)
+
+  @m_queryId.SET
+  def _setM_queryId(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlXmlListModel::m_queryId'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_queryId', value, int)
+    #  writes the data member int QQmlXmlListModel::m_queryId
+    self.uglySide.call('ritual_set_16QQmlXmlListModel9m_queryId', value)
+
+  @m_nextQueryIdGenerator.SET
+  def _setM_nextQueryIdGenerator(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlXmlListModel::m_nextQueryIdGenerator'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_nextQueryIdGenerator', value, int)
+    #  writes the data member int QQmlXmlListModel::m_nextQueryIdGenerator
+    self.uglySide.call(
+        'ritual_set_16QQmlXmlListModel22m_nextQueryIdGenerator', value,
+    )
+
+  @m_highestRole.SET
+  def _setM_highestRole(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQmlXmlListModel::m_highestRole'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_highestRole', value, int)
+    #  writes the data member int QQmlXmlListModel::m_highestRole
+    self.uglySide.call('ritual_set_16QQmlXmlListModel13m_highestRole', value)
 
   @overload(QUrl)
   def setSource(self, src: QUrl) -> None:

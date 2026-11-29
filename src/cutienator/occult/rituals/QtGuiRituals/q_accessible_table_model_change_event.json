@@ -45,6 +45,36 @@
     ],
     "ritual_take_QAccessibleTableModelChangeEvent": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_32QAccessibleTableModelChangeEvent17m_modelChangeType": [
+      "int", "address"
+    ],
+    "ritual_set_32QAccessibleTableModelChangeEvent17m_modelChangeType": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QAccessibleTableModelChangeEvent10m_firstRow": [
+      "int", "address"
+    ],
+    "ritual_set_32QAccessibleTableModelChangeEvent10m_firstRow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QAccessibleTableModelChangeEvent13m_firstColumn": [
+      "int", "address"
+    ],
+    "ritual_set_32QAccessibleTableModelChangeEvent13m_firstColumn": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QAccessibleTableModelChangeEvent9m_lastRow": [
+      "int", "address"
+    ],
+    "ritual_set_32QAccessibleTableModelChangeEvent9m_lastRow": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_32QAccessibleTableModelChangeEvent12m_lastColumn": [
+      "int", "address"
+    ],
+    "ritual_set_32QAccessibleTableModelChangeEvent12m_lastColumn": [
+      "nothing", "address", "int"
     ]
   }
 }

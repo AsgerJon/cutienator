@@ -8,6 +8,8 @@
     "ritual_ZN16CppQDateTimeAxis20qt_qmlMarker_foreignEv": [
       "nothing", "address"
     ],
-    "ritual_ZN16CppQDateTimeAxisD1Ev": ["nothing", "address"]
+    "ritual_ZN16CppQDateTimeAxisD1Ev": ["nothing", "address"],
+    "ritual_ZN16CppQDateTimeAxisC1Ev": ["address"],
+    "ritual_ZN16CppQDateTimeAxisC1ERKS_": ["address", "address"]
   }
 }

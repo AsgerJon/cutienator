@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -56,7 +58,10 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   'regExpValue', 'translationDataValue', 'scriptIndex', 'scriptKind',
   'objectTypeName', 'interceptorTypeName', 'valueSourceTypeName',
   'hasLiteral', 'hasObject', 'hasInterceptor', 'hasValueSource', '__eq__',
-  '__ne__'. It can be made from Python, in 4 ways; see '__init__'.
+  '__ne__'. It can be made from Python, in 5 ways; see '__init__'. The data
+  members of Qt's QQmlJSMetaPropertyBinding that Python can read are
+  attributes, 2 in all: 'm_sourceLocation', 'm_propertyName'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -153,12 +158,46 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlJSMetaPropertyBinding, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_sourceLocation = Field()
+  m_propertyName = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sourceLocation.GET
+  def _getM_sourceLocation(self) -> QQmlJS.SourceLocation:
+    """
+    Reads Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSMetaPropertyBinding::m_sourceLocation' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QQmlJSMetaPropertyBinding. It keeps this object alive while it is held.
+    """
+    #  reads the data member QQmlJS::SourceLocation
+    #      QQmlJSMetaPropertyBinding::m_sourceLocation
+    address = self.uglySide.call(
+        'ritual_get_25QQmlJSMetaPropertyBinding16m_sourceLocation',
+    )
+    return QQmlJS.SourceLocation._cuteInside(address, self)
+
+  @m_propertyName.GET
+  def _getM_propertyName(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QQmlJSMetaPropertyBinding::m_propertyName'.
+    """
+    #  reads the data member QString
+    #      QQmlJSMetaPropertyBinding::m_propertyName
+    return self.uglySide.call(
+        'ritual_get_25QQmlJSMetaPropertyBinding14m_propertyName',
+    )
 
   @overload()
   def isLiteralBinding(self) -> bool:
@@ -518,6 +557,37 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_sourceLocation.SET
+  def _setM_sourceLocation(self, value: QQmlJS.SourceLocation) -> None:
+    """
+    Writes Qt's data member 'QQmlJS::SourceLocation
+    QQmlJSMetaPropertyBinding::m_sourceLocation'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QQmlJS.SourceLocation):
+      raise TypeException('m_sourceLocation', value, QQmlJS.SourceLocation)
+    #  writes the data member QQmlJS::SourceLocation
+    #      QQmlJSMetaPropertyBinding::m_sourceLocation
+    self.uglySide.call(
+        'ritual_set_25QQmlJSMetaPropertyBinding16m_sourceLocation',
+        self._valueOf(value),
+    )
+
+  @m_propertyName.SET
+  def _setM_propertyName(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QQmlJSMetaPropertyBinding::m_propertyName'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_propertyName', value, str)
+    #  writes the data member QString
+    #      QQmlJSMetaPropertyBinding::m_propertyName
+    self.uglySide.call(
+        'ritual_set_25QQmlJSMetaPropertyBinding14m_propertyName', value,
+    )
+
   @overload(str)
   def setPropertyName(self, propertyName: str) -> None:
     """
@@ -707,6 +777,18 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlJSMetaPropertyBinding:
+    """
+    Gives a new QQmlJSMetaPropertyBinding made by Qt's copy constructor: a
+    C++ QQmlJSMetaPropertyBinding of its own, which Python owns, holding what
+    this one holds.
+    """
+    return QQmlJSMetaPropertyBinding(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlJSMetaPropertyBinding:
+    """As '__copy__': C++ copies a QQmlJSMetaPropertyBinding whole."""
+    return QQmlJSMetaPropertyBinding(self)
+
   @overload(THIS)
   def __eq__(self, b: QQmlJSMetaPropertyBinding) -> bool:
     """
@@ -875,6 +957,29 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         'ritual_ZN25QQmlJSMetaPropertyBindingC1EN6QQmlJS14SourceLocationERK'
         '18QQmlJSMetaProperty',
         self._valueOf(location), self._valueOf(prop),
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlJSMetaPropertyBinding) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(const
+    QQmlJSMetaPropertyBinding &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmljsmetapropertybinding.html
+
+    Parameters
+    ----------
+
+    other : QQmlJSMetaPropertyBinding
+      Passed on as a value: Qt reads the C++ QQmlJSMetaPropertyBinding, which
+      stays Python's own.
+    """
+    #  QQmlJSMetaPropertyBinding::QQmlJSMetaPropertyBinding(const
+    #      QQmlJSMetaPropertyBinding &other)
+    self._noteCreation(QQmlJSMetaPropertyBinding, lambda: Rituals.call(
+        'ritual_ZN25QQmlJSMetaPropertyBindingC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

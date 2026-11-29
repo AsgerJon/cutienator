@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from . import QQStyleKitStyleAndThemeBase
 
@@ -42,7 +44,8 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
   can call so far, 5 names in all: 'metaObject', 'style',
   'paletteForControlType', 'componentComplete', 'updateThemeFonts'. None can
   be made from Python: one comes out of a function of another class that
-  gives one back.
+  gives one back. The data members of Qt's QQStyleKitTheme that Python can
+  read are attributes, 1 in all: 'm_completed'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -97,12 +100,26 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQStyleKitTheme, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_completed = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_completed.GET
+  def _getM_completed(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQStyleKitTheme::m_completed'.
+    """
+    #  reads the data member bool QQStyleKitTheme::m_completed
+    return self.uglySide.call('ritual_get_15QQStyleKitTheme11m_completed')
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -173,6 +190,17 @@ class QQStyleKitTheme(QQStyleKitStyleAndThemeBase):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_completed.SET
+  def _setM_completed(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQStyleKitTheme::m_completed'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_completed', value, bool)
+    #  writes the data member bool QQStyleKitTheme::m_completed
+    self.uglySide.call('ritual_set_15QQStyleKitTheme11m_completed', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -109,9 +111,11 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QIconEngine::ScaledPixmapArgument yet. None can be
-    made from Python: one comes out of a function of another class that gives
-    one back.
+    No function of Qt's QIconEngine::ScaledPixmapArgument yet. It can be made
+    from Python, in 2 ways; see '__init__'. The data members of Qt's
+    QIconEngine::ScaledPixmapArgument that Python can read are attributes, 5
+    in all: 'size', 'mode', 'state', 'scale', 'pixmap'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -157,6 +161,17 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QIconEngine::ScaledPixmapArgument, each read
+    #  and written by rituals of its own. A member that is a value of a class
+    #  is read in place: what reading it gives stands for the member itself,
+    #  so a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    size = Field()
+    mode = Field()
+    state = Field()
+    scale = Field()
+    pixmap = Field()
 
     #  Virtual Variables
 
@@ -164,9 +179,155 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @size.GET
+    def _getSize(self) -> QSize:
+      """
+      Reads Qt's data member 'QSize QIconEngine::ScaledPixmapArgument::size'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this QIconEngine::ScaledPixmapArgument. It keeps
+      this object alive while it is held.
+      """
+      #  reads the data member QSize QIconEngine::ScaledPixmapArgument::size
+      address = self.uglySide.call(
+          'ritual_get_11QIconEngine20ScaledPixmapArgument4size',
+      )
+      from ..QtCore import QSize
+      return QSize._cuteInside(address, self)
+
+    @mode.GET
+    def _getMode(self) -> QIcon.Mode:
+      """
+      Reads Qt's data member 'QIcon::Mode
+      QIconEngine::ScaledPixmapArgument::mode'.
+      """
+      #  reads the data member QIcon::Mode
+      #      QIconEngine::ScaledPixmapArgument::mode
+      return QIcon.Mode(self.uglySide.call(
+          'ritual_get_11QIconEngine20ScaledPixmapArgument4mode',
+      ))
+
+    @state.GET
+    def _getState(self) -> QIcon.State:
+      """
+      Reads Qt's data member 'QIcon::State
+      QIconEngine::ScaledPixmapArgument::state'.
+      """
+      #  reads the data member QIcon::State
+      #      QIconEngine::ScaledPixmapArgument::state
+      return QIcon.State(self.uglySide.call(
+          'ritual_get_11QIconEngine20ScaledPixmapArgument5state',
+      ))
+
+    @scale.GET
+    def _getScale(self) -> float:
+      """
+      Reads Qt's data member 'qreal
+      QIconEngine::ScaledPixmapArgument::scale'.
+      """
+      #  reads the data member qreal QIconEngine::ScaledPixmapArgument::scale
+      return self.uglySide.call(
+          'ritual_get_11QIconEngine20ScaledPixmapArgument5scale',
+      )
+
+    @pixmap.GET
+    def _getPixmap(self) -> QPixmap:
+      """
+      Reads Qt's data member 'QPixmap
+      QIconEngine::ScaledPixmapArgument::pixmap' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QIconEngine::ScaledPixmapArgument. It keeps this object alive while it
+      is held.
+      """
+      #  reads the data member QPixmap
+      #      QIconEngine::ScaledPixmapArgument::pixmap
+      address = self.uglySide.call(
+          'ritual_get_11QIconEngine20ScaledPixmapArgument6pixmap',
+      )
+      from . import QPixmap
+      return QPixmap._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @size.SET
+    def _setSize(self, value: QSize) -> None:
+      """
+      Writes Qt's data member 'QSize
+      QIconEngine::ScaledPixmapArgument::size'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QSize
+      if not isinstance(value, QSize):
+        raise TypeException('size', value, QSize)
+      #  writes the data member QSize QIconEngine::ScaledPixmapArgument::size
+      self.uglySide.call(
+          'ritual_set_11QIconEngine20ScaledPixmapArgument4size',
+          self._valueOf(value),
+      )
+
+    @mode.SET
+    def _setMode(self, value: QIcon.Mode) -> None:
+      """
+      Writes Qt's data member 'QIcon::Mode
+      QIconEngine::ScaledPixmapArgument::mode'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QIcon.Mode):
+        raise TypeException('mode', value, QIcon.Mode)
+      #  writes the data member QIcon::Mode
+      #      QIconEngine::ScaledPixmapArgument::mode
+      self.uglySide.call(
+          'ritual_set_11QIconEngine20ScaledPixmapArgument4mode', value.value,
+      )
+
+    @state.SET
+    def _setState(self, value: QIcon.State) -> None:
+      """
+      Writes Qt's data member 'QIcon::State
+      QIconEngine::ScaledPixmapArgument::state'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QIcon.State):
+        raise TypeException('state', value, QIcon.State)
+      #  writes the data member QIcon::State
+      #      QIconEngine::ScaledPixmapArgument::state
+      self.uglySide.call(
+          'ritual_set_11QIconEngine20ScaledPixmapArgument5state',
+          value.value,
+      )
+
+    @scale.SET
+    def _setScale(self, value: float) -> None:
+      """
+      Writes Qt's data member 'qreal
+      QIconEngine::ScaledPixmapArgument::scale'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, (int, float)):
+        raise TypeException('scale', value, int, float)
+      #  writes the data member qreal
+      #      QIconEngine::ScaledPixmapArgument::scale
+      self.uglySide.call(
+          'ritual_set_11QIconEngine20ScaledPixmapArgument5scale', value,
+      )
+
+    @pixmap.SET
+    def _setPixmap(self, value: QPixmap) -> None:
+      """
+      Writes Qt's data member 'QPixmap
+      QIconEngine::ScaledPixmapArgument::pixmap'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from . import QPixmap
+      if not isinstance(value, QPixmap):
+        raise TypeException('pixmap', value, QPixmap)
+      #  writes the data member QPixmap
+      #      QIconEngine::ScaledPixmapArgument::pixmap
+      self.uglySide.call(
+          'ritual_set_11QIconEngine20ScaledPixmapArgument6pixmap',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,9 +337,63 @@ class QIconEngine(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> ScaledPixmapArgument:
+      """
+      Gives a new QIconEngine::ScaledPixmapArgument made by Qt's copy
+      constructor: a C++ QIconEngine::ScaledPixmapArgument of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QIconEngine.ScaledPixmapArgument(self)
+
+    def __deepcopy__(self, memo: dict) -> ScaledPixmapArgument:
+      """As '__copy__': C++ copies a QIconEngine::ScaledPixmapArgument whole."""
+      return QIconEngine.ScaledPixmapArgument(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument()', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiconengine-scaledpixmapargument.html
+      """
+      #  QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument()
+      self._noteCreation(
+          QIconEngine.ScaledPixmapArgument, lambda: Rituals.call(
+              'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(self, other: QIconEngine.ScaledPixmapArgument) -> None:
+      """
+      Notes what was given, for Qt's
+      'QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument(const
+      QIconEngine::ScaledPixmapArgument &other)', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qiconengine-scaledpixmapargument.html
+
+      Parameters
+      ----------
+
+      other : QIconEngine.ScaledPixmapArgument
+        Passed on as a value: Qt reads the C++
+        QIconEngine::ScaledPixmapArgument, which stays Python's own.
+      """
+      #  QIconEngine::ScaledPixmapArgument::ScaledPixmapArgument(const
+      #      QIconEngine::ScaledPixmapArgument &other)
+      self._noteCreation(
+          QIconEngine.ScaledPixmapArgument, lambda: Rituals.call(
+              'ritual_ZN11QIconEngine20ScaledPixmapArgumentC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

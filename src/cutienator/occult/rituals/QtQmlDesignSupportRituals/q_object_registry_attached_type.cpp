@@ -332,3 +332,39 @@ void ritual_own_ZN27QObjectRegistryAttachedType17componentCompleteEv(
     QObjectRegistryAttachedType *self) {
   self->QObjectRegistryAttachedType::componentComplete();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QString QObjectRegistryAttachedType::m_key
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_27QObjectRegistryAttachedType5m_key(
+    QObjectRegistryAttachedType *self) {
+  return new QString(self->m_key);
+}
+
+//  writes the data member QString QObjectRegistryAttachedType::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QObjectRegistryAttachedType5m_key(
+    QObjectRegistryAttachedType *self,
+    const QString *value) {
+  self->m_key = *value;
+}
+
+//  reads the data member bool
+//      QObjectRegistryAttachedType::m_qmlSetupInProgress
+extern "C" Q_DECL_EXPORT
+bool ritual_get_27QObjectRegistryAttachedType20m_qmlSetupInProgress(
+    QObjectRegistryAttachedType *self) {
+  return self->m_qmlSetupInProgress;
+}
+
+//  writes the data member bool
+//      QObjectRegistryAttachedType::m_qmlSetupInProgress
+extern "C" Q_DECL_EXPORT
+void ritual_set_27QObjectRegistryAttachedType20m_qmlSetupInProgress(
+    QObjectRegistryAttachedType *self,
+    bool value) {
+  self->m_qmlSetupInProgress = value;
+}

@@ -15,7 +15,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -57,7 +60,10 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
   ritual and that Python can call so far, 8 names in all: 'q_func',
   'callback', 'callbackHost', '_q_clientConnected', '_q_readData',
   '_q_answerClient', 'initializeLocalServer', 'listen'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QOAuthHttpServerReplyHandlerPrivate that Python can read are attributes, 7
+  in all: 'httpServer', 'text', 'path', 'callbackAddress',
+  'callbackHostname', 'callbackPort', 'q_ptr'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -108,12 +114,117 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QOAuthHttpServerReplyHandlerPrivate, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  httpServer = Field()
+  text = Field()
+  path = Field()
+  callbackAddress = Field()
+  callbackHostname = Field()
+  callbackPort = Field()
+  q_ptr = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @httpServer.GET
+  def _getHttpServer(self) -> Optional[QTcpServer]:
+    """
+    Reads Qt's data member 'QTcpServer *
+    QOAuthHttpServerReplyHandlerPrivate::httpServer'.
+    """
+    #  reads the data member QTcpServer *
+    #      QOAuthHttpServerReplyHandlerPrivate::httpServer
+    address = self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate10httpServer',
+    )
+    from ..QtNetwork import QTcpServer
+    return QTcpServer._cuteAt(address)
+
+  @text.GET
+  def _getText(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QOAuthHttpServerReplyHandlerPrivate::text'.
+    """
+    #  reads the data member QString
+    #      QOAuthHttpServerReplyHandlerPrivate::text
+    return self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate4text',
+    )
+
+  @path.GET
+  def _getPath(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QOAuthHttpServerReplyHandlerPrivate::path'.
+    """
+    #  reads the data member QString
+    #      QOAuthHttpServerReplyHandlerPrivate::path
+    return self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate4path',
+    )
+
+  @callbackAddress.GET
+  def _getCallbackAddress(self) -> QHostAddress:
+    """
+    Reads Qt's data member 'QHostAddress
+    QOAuthHttpServerReplyHandlerPrivate::callbackAddress' in place: what it
+    gives stands for the member itself, and a change made through it changes
+    this QOAuthHttpServerReplyHandlerPrivate. It keeps this object alive
+    while it is held.
+    """
+    #  reads the data member QHostAddress
+    #      QOAuthHttpServerReplyHandlerPrivate::callbackAddress
+    address = self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate15callbackAddress',
+    )
+    from ..QtNetwork import QHostAddress
+    return QHostAddress._cuteInside(address, self)
+
+  @callbackHostname.GET
+  def _getCallbackHostname(self) -> str:
+    """
+    Reads Qt's data member 'QString
+    QOAuthHttpServerReplyHandlerPrivate::callbackHostname'.
+    """
+    #  reads the data member QString
+    #      QOAuthHttpServerReplyHandlerPrivate::callbackHostname
+    return self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate16callbackHostname',
+    )
+
+  @callbackPort.GET
+  def _getCallbackPort(self) -> int:
+    """
+    Reads Qt's data member 'quint16
+    QOAuthHttpServerReplyHandlerPrivate::callbackPort'.
+    """
+    #  reads the data member quint16
+    #      QOAuthHttpServerReplyHandlerPrivate::callbackPort
+    return self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate12callbackPort',
+    )
+
+  @q_ptr.GET
+  def _getQ_ptr(self) -> Optional[QOAuthHttpServerReplyHandler]:
+    """
+    Reads Qt's data member 'QOAuthHttpServerReplyHandler *
+    QOAuthHttpServerReplyHandlerPrivate::q_ptr'.
+    """
+    #  reads the data member QOAuthHttpServerReplyHandler *
+    #      QOAuthHttpServerReplyHandlerPrivate::q_ptr
+    address = self.uglySide.call(
+        'ritual_get_35QOAuthHttpServerReplyHandlerPrivate5q_ptr',
+    )
+    from . import QOAuthHttpServerReplyHandler
+    return QOAuthHttpServerReplyHandler._cuteAt(address)
 
   def callback(self) -> str:
     """
@@ -157,6 +268,120 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @httpServer.SET
+  def _setHttpServer(self, value: QTcpServer) -> None:
+    """
+    Writes Qt's data member 'QTcpServer *
+    QOAuthHttpServerReplyHandlerPrivate::httpServer'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QTcpServer
+    if not isinstance(value, (QTcpServer, NoneType)):
+      raise TypeException('httpServer', value, QTcpServer, NoneType)
+    #  writes the data member QTcpServer *
+    #      QOAuthHttpServerReplyHandlerPrivate::httpServer
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate10httpServer',
+        self._addressOf(value),
+    )
+
+  @text.SET
+  def _setText(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QOAuthHttpServerReplyHandlerPrivate::text'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('text', value, str)
+    #  writes the data member QString
+    #      QOAuthHttpServerReplyHandlerPrivate::text
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate4text', value,
+    )
+
+  @path.SET
+  def _setPath(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QOAuthHttpServerReplyHandlerPrivate::path'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('path', value, str)
+    #  writes the data member QString
+    #      QOAuthHttpServerReplyHandlerPrivate::path
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate4path', value,
+    )
+
+  @callbackAddress.SET
+  def _setCallbackAddress(self, value: QHostAddress) -> None:
+    """
+    Writes Qt's data member 'QHostAddress
+    QOAuthHttpServerReplyHandlerPrivate::callbackAddress'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHostAddress
+    if not isinstance(value, QHostAddress):
+      raise TypeException('callbackAddress', value, QHostAddress)
+    #  writes the data member QHostAddress
+    #      QOAuthHttpServerReplyHandlerPrivate::callbackAddress
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate15callbackAddress',
+        self._valueOf(value),
+    )
+
+  @callbackHostname.SET
+  def _setCallbackHostname(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString
+    QOAuthHttpServerReplyHandlerPrivate::callbackHostname'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('callbackHostname', value, str)
+    #  writes the data member QString
+    #      QOAuthHttpServerReplyHandlerPrivate::callbackHostname
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate16callbackHostname',
+        value,
+    )
+
+  @callbackPort.SET
+  def _setCallbackPort(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint16
+    QOAuthHttpServerReplyHandlerPrivate::callbackPort'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('callbackPort', value, int)
+    #  writes the data member quint16
+    #      QOAuthHttpServerReplyHandlerPrivate::callbackPort
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate12callbackPort',
+        value,
+    )
+
+  @q_ptr.SET
+  def _setQ_ptr(self, value: QOAuthHttpServerReplyHandler) -> None:
+    """
+    Writes Qt's data member 'QOAuthHttpServerReplyHandler *
+    QOAuthHttpServerReplyHandlerPrivate::q_ptr'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QOAuthHttpServerReplyHandler
+    if not isinstance(value, (QOAuthHttpServerReplyHandler, NoneType)):
+      raise TypeException(
+          'q_ptr', value, QOAuthHttpServerReplyHandler, NoneType)
+    #  writes the data member QOAuthHttpServerReplyHandler *
+    #      QOAuthHttpServerReplyHandlerPrivate::q_ptr
+    self.uglySide.call(
+        'ritual_set_35QOAuthHttpServerReplyHandlerPrivate5q_ptr',
+        self._addressOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -164,6 +389,18 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QOAuthHttpServerReplyHandlerPrivate:
+    """
+    Gives a new QOAuthHttpServerReplyHandlerPrivate made by Qt's copy
+    constructor: a C++ QOAuthHttpServerReplyHandlerPrivate of its own, which
+    Python owns, holding what this one holds.
+    """
+    return QOAuthHttpServerReplyHandlerPrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QOAuthHttpServerReplyHandlerPrivate:
+    """As '__copy__': C++ copies a QOAuthHttpServerReplyHandlerPrivate whole."""
+    return QOAuthHttpServerReplyHandlerPrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -195,6 +432,33 @@ class QOAuthHttpServerReplyHandlerPrivate(CuteMixin, metaclass=MetaCute):
             'ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1EP28QOAuthHttp'
             'ServerReplyHandler',
             self._addressOf(p),
+        ))
+
+  @overload(THIS)
+  def __init__(self, other: QOAuthHttpServerReplyHandlerPrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QOAuthHttpServerReplyHandlerPrivate::
+    QOAuthHttpServerReplyHandlerPrivate(const
+    QOAuthHttpServerReplyHandlerPrivate &other)', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qoauthhttpserverreplyhandlerprivate.html
+
+    Parameters
+    ----------
+
+    other : QOAuthHttpServerReplyHandlerPrivate
+      Passed on as a value: Qt reads the C++
+      QOAuthHttpServerReplyHandlerPrivate, which stays Python's own.
+    """
+    #  QOAuthHttpServerReplyHandlerPrivate::
+    #      QOAuthHttpServerReplyHandlerPrivate(const
+    #      QOAuthHttpServerReplyHandlerPrivate &other)
+    self._noteCreation(
+        QOAuthHttpServerReplyHandlerPrivate, lambda: Rituals.call(
+            'ritual_ZN35QOAuthHttpServerReplyHandlerPrivateC1ERKS_',
+            self._valueOf(other),
         ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

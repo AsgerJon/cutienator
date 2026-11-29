@@ -35,6 +35,12 @@
     ],
     "ritual_take_QSpiApplicationAdaptor": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_22QSpiApplicationAdaptor14dbusConnection": [
+      "address", "address"
+    ],
+    "ritual_set_22QSpiApplicationAdaptor14dbusConnection": [
+      "nothing", "address", "address"
     ]
   }
 }

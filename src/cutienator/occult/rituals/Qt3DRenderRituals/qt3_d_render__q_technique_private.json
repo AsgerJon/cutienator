@@ -18,6 +18,24 @@
     ],
     "ritual_take_Qt3DRender_QTechniquePrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_10Qt3DRender17QTechniquePrivate12m_filterKeys": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QTechniquePrivate12m_filterKeys": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QTechniquePrivate12m_parameters": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QTechniquePrivate12m_parameters": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_10Qt3DRender17QTechniquePrivate14m_renderPasses": [
+      "address", "address"
+    ],
+    "ritual_set_10Qt3DRender17QTechniquePrivate14m_renderPasses": [
+      "nothing", "address", "address"
     ]
   }
 }

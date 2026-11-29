@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -55,25 +57,33 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   'peerVerifyDepth', 'sessionTicket', 'sslOptionFlags', 'configuration',
   'setProtocol', 'setPeerVerifyMode', 'setPeerVerifyDepth', 'setCiphers',
   'setSessionTicket', 'setSslOptionFlags', '__eq__', '__ne__',
-  'setSslOptionsList', 'setCiphersList'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'setSslOptionsList', 'setCiphersList'. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QQmlSslConfiguration that
+  Python can read are attributes, 3 in all: 'm_certificateFiles',
+  'm_ciphers', 'm_configuration'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QList<QSsl::SslOption> QQmlSslConfiguration::sslOptions() const':
-    gives a type Python has no way to take yet.
+    gives a list of the enum 'QSsl::SslOption', which no class declares, so
+    no class has the rituals of its list.
   - Qt's 'void QQmlSslConfiguration::setSslOptions(const
-    QList<QSsl::SslOption> &options)': names 'QList<QSsl::SslOption>', which
-    has no cute class yet.
+    QList<QSsl::SslOption> &options)': names a list of the enum
+    'QSsl::SslOption', which no class declares, so no class has the rituals
+    of its list.
   - Qt's 'QQmlSslConfiguration::~QQmlSslConfiguration()': the destructor:
     Python removes its C++ QQmlSslConfiguration by it, and has no other use
     for it.
+  - Qt's 'reads the data member QList<QSsl::SslOption>
+    QQmlSslConfiguration::m_sslOptions': a list of the enum
+    'QSsl::SslOption', which no class declares, so no class has the rituals
+    of its list.
 
   What has no ritual
   ------------------
 
-  3 of the 25 functions Qt declares: 3 not a gap.
+  3 of the 27 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -114,12 +124,59 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlSslConfiguration, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_certificateFiles = Field()
+  m_ciphers = Field()
+  m_configuration = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_certificateFiles.GET
+  def _getM_certificateFiles(self) -> QStringList:
+    """
+    Reads Qt's data member 'QStringList
+    QQmlSslConfiguration::m_certificateFiles' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QQmlSslConfiguration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QStringList
+    #      QQmlSslConfiguration::m_certificateFiles
+    address = self.uglySide.call(
+        'ritual_get_20QQmlSslConfiguration18m_certificateFiles',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_ciphers.GET
+  def _getM_ciphers(self) -> str:
+    """
+    Reads Qt's data member 'QString QQmlSslConfiguration::m_ciphers'.
+    """
+    #  reads the data member QString QQmlSslConfiguration::m_ciphers
+    return self.uglySide.call('ritual_get_20QQmlSslConfiguration9m_ciphers')
+
+  @m_configuration.GET
+  def _getM_configuration(self) -> QSslConfiguration:
+    """
+    Reads Qt's data member 'QSslConfiguration
+    QQmlSslConfiguration::m_configuration' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QQmlSslConfiguration. It keeps this object alive while it is held.
+    """
+    #  reads the data member QSslConfiguration
+    #      QQmlSslConfiguration::m_configuration
+    address = self.uglySide.call(
+        'ritual_get_20QQmlSslConfiguration15m_configuration',
+    )
+    from ..QtNetwork import QSslConfiguration
+    return QSslConfiguration._cuteInside(address, self)
 
   def ciphers(self) -> str:
     """
@@ -231,6 +288,52 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_certificateFiles.SET
+  def _setM_certificateFiles(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QStringList
+    QQmlSslConfiguration::m_certificateFiles'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_certificateFiles', value, QStringList)
+    #  writes the data member QStringList
+    #      QQmlSslConfiguration::m_certificateFiles
+    self.uglySide.call(
+        'ritual_set_20QQmlSslConfiguration18m_certificateFiles',
+        self._valueOf(value),
+    )
+
+  @m_ciphers.SET
+  def _setM_ciphers(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QQmlSslConfiguration::m_ciphers'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_ciphers', value, str)
+    #  writes the data member QString QQmlSslConfiguration::m_ciphers
+    self.uglySide.call('ritual_set_20QQmlSslConfiguration9m_ciphers', value)
+
+  @m_configuration.SET
+  def _setM_configuration(self, value: QSslConfiguration) -> None:
+    """
+    Writes Qt's data member 'QSslConfiguration
+    QQmlSslConfiguration::m_configuration'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QSslConfiguration
+    if not isinstance(value, QSslConfiguration):
+      raise TypeException('m_configuration', value, QSslConfiguration)
+    #  writes the data member QSslConfiguration
+    #      QQmlSslConfiguration::m_configuration
+    self.uglySide.call(
+        'ritual_set_20QQmlSslConfiguration15m_configuration',
+        self._valueOf(value),
+    )
 
   @overload(QStringList)
   def setCertificateFiles(self, certificateFiles: QStringList) -> None:
@@ -465,6 +568,18 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQmlSslConfiguration:
+    """
+    Gives a new QQmlSslConfiguration made by Qt's copy constructor: a C++
+    QQmlSslConfiguration of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QQmlSslConfiguration(self)
+
+  def __deepcopy__(self, memo: dict) -> QQmlSslConfiguration:
+    """As '__copy__': C++ copies a QQmlSslConfiguration whole."""
+    return QQmlSslConfiguration(self)
+
   @overload(THIS)
   def __eq__(self, rval: QQmlSslConfiguration) -> bool:
     """
@@ -533,6 +648,44 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSslConfiguration::QQmlSslConfiguration()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsslconfiguration.html#QQmlSslConfiguration
+    """
+    #  QQmlSslConfiguration::QQmlSslConfiguration()
+    self._noteCreation(QQmlSslConfiguration, lambda: Rituals.call(
+        'ritual_ZN20QQmlSslConfigurationC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQmlSslConfiguration) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQmlSslConfiguration::QQmlSslConfiguration(const QQmlSslConfiguration
+    &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlsslconfiguration.html#QQmlSslConfiguration
+
+    Parameters
+    ----------
+
+    other : QQmlSslConfiguration
+      Passed on as a value: Qt reads the C++ QQmlSslConfiguration, which
+      stays Python's own.
+    """
+    #  QQmlSslConfiguration::QQmlSslConfiguration(const QQmlSslConfiguration
+    #      &other)
+    self._noteCreation(QQmlSslConfiguration, lambda: Rituals.call(
+        'ritual_ZN20QQmlSslConfigurationC1ERKS_', self._valueOf(other),
+    ))
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -579,22 +732,26 @@ class QQmlSslConfiguration(CuteMixin, metaclass=MetaCute):
   def setSslOptions(*__, **_) -> Never:
     """
     Qt's 'void QQmlSslConfiguration::setSslOptions(const
-    QList<QSsl::SslOption> &options)': names 'QList<QSsl::SslOption>', which
-    has no cute class yet.
+    QList<QSsl::SslOption> &options)': names a list of the enum
+    'QSsl::SslOption', which no class declares, so no class has the rituals
+    of its list.
     """
     raise NotImplementedError(
         "'QQmlSslConfiguration.setSslOptions' has no cute function yet. "
         "Qt's 'void QQmlSslConfiguration::setSslOptions(const "
-        "QList<QSsl::SslOption> &options)': names 'QList<QSsl::SslOption>', "
-        "which has no cute class yet.")
+        "QList<QSsl::SslOption> &options)': names a list of the enum "
+        "'QSsl::SslOption', which no class declares, so no class has the "
+        "rituals of its list.")
 
   @staticmethod
   def sslOptions(*__, **_) -> Never:
     """
     Qt's 'QList<QSsl::SslOption> QQmlSslConfiguration::sslOptions() const':
-    gives a type Python has no way to take yet.
+    gives a list of the enum 'QSsl::SslOption', which no class declares, so
+    no class has the rituals of its list.
     """
     raise NotImplementedError(
         "'QQmlSslConfiguration.sslOptions' has no cute function yet. Qt's "
         "'QList<QSsl::SslOption> QQmlSslConfiguration::sslOptions() const': "
-        "gives a type Python has no way to take yet.")
+        "gives a list of the enum 'QSsl::SslOption', which no class "
+        "declares, so no class has the rituals of its list.")

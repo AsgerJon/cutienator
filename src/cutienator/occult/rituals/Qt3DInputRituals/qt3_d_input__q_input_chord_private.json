@@ -8,6 +8,16 @@
     "ritual_ZN9Qt3DInput18QInputChordPrivateC1Ev": ["address"],
     "ritual_take_Qt3DInput_QInputChordPrivate": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_get_9Qt3DInput18QInputChordPrivate9m_timeout": ["int", "address"],
+    "ritual_set_9Qt3DInput18QInputChordPrivate9m_timeout": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_9Qt3DInput18QInputChordPrivate8m_chords": [
+      "address", "address"
+    ],
+    "ritual_set_9Qt3DInput18QInputChordPrivate8m_chords": [
+      "nothing", "address", "address"
     ]
   }
 }

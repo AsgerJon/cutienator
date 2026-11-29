@@ -317,3 +317,28 @@ bool ritual_take_QtBluezDiscoveryManager(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(bluez)
+
+//  reads the data member QtBluezDiscoveryManagerPrivate *
+//      QtBluezDiscoveryManager::d
+extern "C" Q_DECL_EXPORT
+QtBluezDiscoveryManagerPrivate *ritual_get_23QtBluezDiscoveryManager1d(
+    QtBluezDiscoveryManager *self) {
+  return self->d;
+}
+
+//  writes the data member QtBluezDiscoveryManagerPrivate *
+//      QtBluezDiscoveryManager::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_23QtBluezDiscoveryManager1d(
+    QtBluezDiscoveryManager *self,
+    QtBluezDiscoveryManagerPrivate *value) {
+  self->d = value;
+}
+
+#endif  // QT_CONFIG(bluez)

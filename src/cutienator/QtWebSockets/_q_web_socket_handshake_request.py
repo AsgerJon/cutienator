@@ -16,6 +16,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,7 +47,10 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   that Python can call so far, 13 names in all: 'clear', 'port', 'isSecure',
   'isValid', 'headers', 'hasHeader', 'key', 'origin', 'protocols',
   'extensions', 'requestUrl', 'resourceName', 'host'. It can be made from
-  Python, in 1 way; see '__init__'.
+  Python, in 1 way; see '__init__'. The data members of Qt's
+  QWebSocketHandshakeRequest that Python can read are attributes, 9 in all:
+  'm_port', 'm_isSecure', 'm_isValid', 'm_parser', 'm_key', 'm_origin',
+  'm_protocols', 'm_extensions', 'm_requestUrl'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +58,13 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   - Qt's 'QWebSocketHandshakeRequest::~QWebSocketHandshakeRequest()': the
     destructor: Python never removes a C++ QWebSocketHandshakeRequest.
   - Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketHandshakeRequest::versions() const': gives a type Python has no
-    way to take yet.
+    QWebSocketHandshakeRequest::versions() const': gives a list of the enum
+    'QWebSocketProtocol::Version', which no class declares, so no class has
+    the rituals of its list.
+  - Qt's 'reads the data member QList<QWebSocketProtocol::Version>
+    QWebSocketHandshakeRequest::m_versions': a list of the enum
+    'QWebSocketProtocol::Version', which no class declares, so no class has
+    the rituals of its list.
 
   What has no ritual
   ------------------
@@ -95,12 +105,137 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QWebSocketHandshakeRequest, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  m_port = Field()
+  m_isSecure = Field()
+  m_isValid = Field()
+  m_parser = Field()
+  m_key = Field()
+  m_origin = Field()
+  m_protocols = Field()
+  m_extensions = Field()
+  m_requestUrl = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_port.GET
+  def _getM_port(self) -> int:
+    """
+    Reads Qt's data member 'int QWebSocketHandshakeRequest::m_port'.
+    """
+    #  reads the data member int QWebSocketHandshakeRequest::m_port
+    return self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest6m_port',
+    )
+
+  @m_isSecure.GET
+  def _getM_isSecure(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketHandshakeRequest::m_isSecure'.
+    """
+    #  reads the data member bool QWebSocketHandshakeRequest::m_isSecure
+    return self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest10m_isSecure',
+    )
+
+  @m_isValid.GET
+  def _getM_isValid(self) -> bool:
+    """
+    Reads Qt's data member 'bool QWebSocketHandshakeRequest::m_isValid'.
+    """
+    #  reads the data member bool QWebSocketHandshakeRequest::m_isValid
+    return self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest9m_isValid',
+    )
+
+  @m_parser.GET
+  def _getM_parser(self) -> QHttpHeaderParser:
+    """
+    Reads Qt's data member 'QHttpHeaderParser
+    QWebSocketHandshakeRequest::m_parser' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QWebSocketHandshakeRequest. It keeps this object alive while it is held.
+    """
+    #  reads the data member QHttpHeaderParser
+    #      QWebSocketHandshakeRequest::m_parser
+    address = self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest8m_parser',
+    )
+    from ..QtNetwork import QHttpHeaderParser
+    return QHttpHeaderParser._cuteInside(address, self)
+
+  @m_key.GET
+  def _getM_key(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketHandshakeRequest::m_key'.
+    """
+    #  reads the data member QString QWebSocketHandshakeRequest::m_key
+    return self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest5m_key',
+    )
+
+  @m_origin.GET
+  def _getM_origin(self) -> str:
+    """
+    Reads Qt's data member 'QString QWebSocketHandshakeRequest::m_origin'.
+    """
+    #  reads the data member QString QWebSocketHandshakeRequest::m_origin
+    return self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest8m_origin',
+    )
+
+  @m_protocols.GET
+  def _getM_protocols(self) -> QStringList:
+    """
+    Reads Qt's data member 'QList<QString>
+    QWebSocketHandshakeRequest::m_protocols' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWebSocketHandshakeRequest. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QString>
+    #      QWebSocketHandshakeRequest::m_protocols
+    address = self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest11m_protocols',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_extensions.GET
+  def _getM_extensions(self) -> QStringList:
+    """
+    Reads Qt's data member 'QList<QString>
+    QWebSocketHandshakeRequest::m_extensions' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QWebSocketHandshakeRequest. It keeps this object alive while it is held.
+    """
+    #  reads the data member QList<QString>
+    #      QWebSocketHandshakeRequest::m_extensions
+    address = self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest12m_extensions',
+    )
+    return QStringList._cuteInside(address, self)
+
+  @m_requestUrl.GET
+  def _getM_requestUrl(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QWebSocketHandshakeRequest::m_requestUrl' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QWebSocketHandshakeRequest. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QUrl QWebSocketHandshakeRequest::m_requestUrl
+    address = self.uglySide.call(
+        'ritual_get_26QWebSocketHandshakeRequest12m_requestUrl',
+    )
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
 
   def port(self) -> int:
     """
@@ -315,6 +450,139 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @m_port.SET
+  def _setM_port(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QWebSocketHandshakeRequest::m_port'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_port', value, int)
+    #  writes the data member int QWebSocketHandshakeRequest::m_port
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest6m_port', value,
+    )
+
+  @m_isSecure.SET
+  def _setM_isSecure(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketHandshakeRequest::m_isSecure'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isSecure', value, bool)
+    #  writes the data member bool QWebSocketHandshakeRequest::m_isSecure
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest10m_isSecure', value,
+    )
+
+  @m_isValid.SET
+  def _setM_isValid(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QWebSocketHandshakeRequest::m_isValid'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_isValid', value, bool)
+    #  writes the data member bool QWebSocketHandshakeRequest::m_isValid
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest9m_isValid', value,
+    )
+
+  @m_parser.SET
+  def _setM_parser(self, value: QHttpHeaderParser) -> None:
+    """
+    Writes Qt's data member 'QHttpHeaderParser
+    QWebSocketHandshakeRequest::m_parser'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from ..QtNetwork import QHttpHeaderParser
+    if not isinstance(value, QHttpHeaderParser):
+      raise TypeException('m_parser', value, QHttpHeaderParser)
+    #  writes the data member QHttpHeaderParser
+    #      QWebSocketHandshakeRequest::m_parser
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest8m_parser',
+        self._valueOf(value),
+    )
+
+  @m_key.SET
+  def _setM_key(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketHandshakeRequest::m_key'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_key', value, str)
+    #  writes the data member QString QWebSocketHandshakeRequest::m_key
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest5m_key', value,
+    )
+
+  @m_origin.SET
+  def _setM_origin(self, value: str) -> None:
+    """
+    Writes Qt's data member 'QString QWebSocketHandshakeRequest::m_origin'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, str):
+      raise TypeException('m_origin', value, str)
+    #  writes the data member QString QWebSocketHandshakeRequest::m_origin
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest8m_origin', value,
+    )
+
+  @m_protocols.SET
+  def _setM_protocols(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QList<QString>
+    QWebSocketHandshakeRequest::m_protocols'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_protocols', value, QStringList)
+    #  writes the data member QList<QString>
+    #      QWebSocketHandshakeRequest::m_protocols
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest11m_protocols',
+        self._valueOf(value),
+    )
+
+  @m_extensions.SET
+  def _setM_extensions(self, value: QStringList) -> None:
+    """
+    Writes Qt's data member 'QList<QString>
+    QWebSocketHandshakeRequest::m_extensions'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QStringList(value)
+    if not isinstance(value, QStringList):
+      raise TypeException('m_extensions', value, QStringList)
+    #  writes the data member QList<QString>
+    #      QWebSocketHandshakeRequest::m_extensions
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest12m_extensions',
+        self._valueOf(value),
+    )
+
+  @m_requestUrl.SET
+  def _setM_requestUrl(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QWebSocketHandshakeRequest::m_requestUrl'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_requestUrl', value, QUrl)
+    #  writes the data member QUrl QWebSocketHandshakeRequest::m_requestUrl
+    self.uglySide.call(
+        'ritual_set_26QWebSocketHandshakeRequest12m_requestUrl',
+        self._valueOf(value),
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -402,11 +670,13 @@ class QWebSocketHandshakeRequest(CuteMixin, metaclass=MetaCute):
   def versions(*__, **_) -> Never:
     """
     Qt's 'QList<QWebSocketProtocol::Version>
-    QWebSocketHandshakeRequest::versions() const': gives a type Python has no
-    way to take yet.
+    QWebSocketHandshakeRequest::versions() const': gives a list of the enum
+    'QWebSocketProtocol::Version', which no class declares, so no class has
+    the rituals of its list.
     """
     raise NotImplementedError(
         "'QWebSocketHandshakeRequest.versions' has no cute function yet. "
         "Qt's 'QList<QWebSocketProtocol::Version> "
-        "QWebSocketHandshakeRequest::versions() const': gives a type Python "
-        "has no way to take yet.")
+        "QWebSocketHandshakeRequest::versions() const': gives a list of the "
+        "enum 'QWebSocketProtocol::Version', which no class declares, so no "
+        "class has the rituals of its list.")

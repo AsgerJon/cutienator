@@ -13,11 +13,12 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
+from ..QtCore import QList
 from ..Qt3DCore import Qt3DCore
 from . import Qt3DRender
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject
 
@@ -39,9 +40,9 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
   -----------
 
   Every function of Qt's Qt3DRender::QRenderStateSet that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'addRenderState', 'removeRenderState', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  that Python can call so far, 6 names in all: 'metaObject', 'tr',
+  'addRenderState', 'removeRenderState', 'renderStates', 'd_func'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -52,8 +53,6 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DRender::QRenderStateSet::~QRenderStateSet()': the destructor:
     Python never removes a C++ Qt3DRender::QRenderStateSet.
-  - Qt's 'QList<QRenderState *> Qt3DRender::QRenderStateSet::renderStates()
-    const': gives a type Python has no way to take yet.
   - Qt's 'const QRenderStateSetPrivate *Qt3DRender::QRenderStateSet::d_func()
     const': takes in Python what 'QRenderStateSetPrivate
     *Qt3DRender::QRenderStateSet::d_func()' takes.
@@ -77,9 +76,6 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
   - Qt tells when it has removed the C++ Qt3DRender::QRenderStateSet. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's Qt3DRender::QRenderStateSet that has no cute function
-    yet, 'renderStates', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -176,6 +172,27 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
     )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
+
+  def renderStates(self) -> QList[Qt3DRender.QRenderState]:
+    """
+    Calls Qt's 'QList<QRenderState *>
+    Qt3DRender::QRenderStateSet::renderStates() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3drender-qrenderstateset.html#renderStates
+
+    Returns
+    -------
+
+    QList[Qt3DRender.QRenderState]
+      A new cute list around the copy Qt gave back. Python owns it.
+    """
+    #  QList<QRenderState *> Qt3DRender::QRenderStateSet::renderStates()
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender15QRenderStateSet12renderStatesEv',
+    )
+    return QList[Qt3DRender.QRenderState]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -345,15 +362,3 @@ class QRenderStateSet(Qt3DRender.QFrameGraphNode):
         'ritual_ZN10Qt3DRender15QRenderStateSet6d_funcEv',
     )
     return Qt3DRender.QRenderStateSetPrivate._cuteAt(address)
-
-  @staticmethod
-  def renderStates(*__, **_) -> Never:
-    """
-    Qt's 'QList<QRenderState *> Qt3DRender::QRenderStateSet::renderStates()
-    const': gives a type Python has no way to take yet.
-    """
-    raise NotImplementedError(
-        "'Qt3DRender.QRenderStateSet.renderStates' has no cute function "
-        "yet. Qt's 'QList<QRenderState *> "
-        "Qt3DRender::QRenderStateSet::renderStates() const': gives a type "
-        "Python has no way to take yet.")

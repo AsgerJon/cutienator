@@ -251,6 +251,17 @@ class QPdfLink(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QPdfLink:
+    """
+    Gives a new QPdfLink made by Qt's copy constructor: a C++ QPdfLink of its
+    own, which Python owns, holding what this one holds.
+    """
+    return QPdfLink(self)
+
+  def __deepcopy__(self, memo: dict) -> QPdfLink:
+    """As '__copy__': C++ copies a QPdfLink whole."""
+    return QPdfLink(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

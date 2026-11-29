@@ -5,6 +5,33 @@
     "Edited by hand: see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN12QQmlTypeData15ScriptReferenceD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQmlTypeData15ScriptReferenceD1Ev": ["nothing", "address"],
+    "ritual_ZN12QQmlTypeData15ScriptReferenceC1Ev": ["address"],
+    "ritual_ZN12QQmlTypeData15ScriptReferenceC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_12QQmlTypeData15ScriptReference9qualifier": [
+      "text", "address"
+    ],
+    "ritual_set_12QQmlTypeData15ScriptReference9qualifier": [
+      "nothing", "address", "text"
+    ],
+    "ritual_get_12QQmlTypeData15ScriptReference8location": [
+      "address", "address"
+    ],
+    "ritual_set_12QQmlTypeData15ScriptReference8location": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_make_QQmlTypeData__ScriptReference": ["address"],
+    "ritual_list_add_QQmlTypeData__ScriptReference": [
+      "nothing", "address", "address"
+    ],
+    "ritual_list_size_QQmlTypeData__ScriptReference": [
+      "long long", "address"
+    ],
+    "ritual_list_at_QQmlTypeData__ScriptReference": [
+      "address", "address", "long long"
+    ],
+    "ritual_list_drop_QQmlTypeData__ScriptReference": ["nothing", "address"]
   }
 }

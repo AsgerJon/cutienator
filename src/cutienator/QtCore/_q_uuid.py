@@ -11,7 +11,9 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -45,8 +47,10 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   'toRfc4122', 'fromRfc4122', 'isNull', 'compareThreeWay_helper', '__eq__',
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'createUuid',
   'createUuidV5', 'createUuidV3', 'createUuidV7', 'isKnownVersion',
-  'variant', 'version'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  'variant', 'version'. It can be made from Python, in 6 ways; see
+  '__init__'. The data members of Qt's QUuid that Python can read are
+  attributes, 3 in all: 'data1', 'data2', 'data3'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,7 +63,7 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 30 functions Qt declares: 2 a template.
+  2 of the 31 functions Qt declares: 2 a template.
 
   What to expect
   --------------
@@ -123,8 +127,8 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QUuid::Id128Bytes yet. None can be made from Python:
-    one comes out of a function of another class that gives one back.
+    No function of Qt's QUuid::Id128Bytes yet. It can be made from Python, in
+    2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -189,9 +193,54 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> Id128Bytes:
+      """
+      Gives a new QUuid::Id128Bytes made by Qt's copy constructor: a C++
+      QUuid::Id128Bytes of its own, which Python owns, holding what this one
+      holds.
+      """
+      return QUuid.Id128Bytes(self)
+
+    def __deepcopy__(self, memo: dict) -> Id128Bytes:
+      """As '__copy__': C++ copies a QUuid::Id128Bytes whole."""
+      return QUuid.Id128Bytes(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's 'QUuid::Id128Bytes::Id128Bytes()', which
+      is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/quuid-id128bytes.html#Id128Bytes
+      """
+      #  QUuid::Id128Bytes::Id128Bytes()
+      self._noteCreation(QUuid.Id128Bytes, lambda: Rituals.call(
+          'ritual_ZN5QUuid10Id128BytesC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QUuid.Id128Bytes) -> None:
+      """
+      Notes what was given, for Qt's 'QUuid::Id128Bytes::Id128Bytes(const
+      QUuid::Id128Bytes &other)', which is called at the first use.
+
+      Qt's own words: https://doc.qt.io/qt-6/quuid-id128bytes.html#Id128Bytes
+
+      Parameters
+      ----------
+
+      other : QUuid.Id128Bytes
+        Passed on as a value: Qt reads the C++ QUuid::Id128Bytes, which stays
+        Python's own.
+      """
+      #  QUuid::Id128Bytes::Id128Bytes(const QUuid::Id128Bytes &other)
+      self._noteCreation(QUuid.Id128Bytes, lambda: Rituals.call(
+          'ritual_ZN5QUuid10Id128BytesC1ERKS0_', self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -444,12 +493,44 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QUuid, each read and written by rituals of its
+  #  own. A member that is a value of a class is read in place: what reading
+  #  it gives stands for the member itself, so a change made through it
+  #  changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  data1 = Field()
+  data2 = Field()
+  data3 = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @data1.GET
+  def _getData1(self) -> int:
+    """
+    Reads Qt's data member 'uint QUuid::data1'.
+    """
+    #  reads the data member uint QUuid::data1
+    return self.uglySide.call('ritual_get_5QUuid5data1')
+
+  @data2.GET
+  def _getData2(self) -> int:
+    """
+    Reads Qt's data member 'ushort QUuid::data2'.
+    """
+    #  reads the data member ushort QUuid::data2
+    return self.uglySide.call('ritual_get_5QUuid5data2')
+
+  @data3.GET
+  def _getData3(self) -> int:
+    """
+    Reads Qt's data member 'ushort QUuid::data3'.
+    """
+    #  reads the data member ushort QUuid::data3
+    return self.uglySide.call('ritual_get_5QUuid5data3')
 
   @overload()
   @overload(StringFormat)
@@ -631,6 +712,39 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @data1.SET
+  def _setData1(self, value: int) -> None:
+    """
+    Writes Qt's data member 'uint QUuid::data1'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('data1', value, int)
+    #  writes the data member uint QUuid::data1
+    self.uglySide.call('ritual_set_5QUuid5data1', value)
+
+  @data2.SET
+  def _setData2(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QUuid::data2'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('data2', value, int)
+    #  writes the data member ushort QUuid::data2
+    self.uglySide.call('ritual_set_5QUuid5data2', value)
+
+  @data3.SET
+  def _setData3(self, value: int) -> None:
+    """
+    Writes Qt's data member 'ushort QUuid::data3'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('data3', value, int)
+    #  writes the data member ushort QUuid::data3
+    self.uglySide.call('ritual_set_5QUuid5data3', value)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -638,6 +752,17 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QUuid:
+    """
+    Gives a new QUuid made by Qt's copy constructor: a C++ QUuid of its own,
+    which Python owns, holding what this one holds.
+    """
+    return QUuid(self)
+
+  def __deepcopy__(self, memo: dict) -> QUuid:
+    """As '__copy__': C++ copies a QUuid whole."""
+    return QUuid(self)
 
   @overload(THIS)
   def __eq__(self, rhs: QUuid) -> bool:
@@ -953,6 +1078,25 @@ class QUuid(CuteMixin, metaclass=MetaCute):
     #  QUuid::QUuid(QAnyStringView string)
     self._noteCreation(QUuid, lambda: Rituals.call(
         'ritual_ZN5QUuidC1E14QAnyStringView', string,
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QUuid) -> None:
+    """
+    Notes what was given, for Qt's 'QUuid::QUuid(const QUuid &other)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/quuid.html#QUuid
+
+    Parameters
+    ----------
+
+    other : QUuid
+      Passed on as a value: Qt reads the C++ QUuid, which stays Python's own.
+    """
+    #  QUuid::QUuid(const QUuid &other)
+    self._noteCreation(QUuid, lambda: Rituals.call(
+        'ritual_ZN5QUuidC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

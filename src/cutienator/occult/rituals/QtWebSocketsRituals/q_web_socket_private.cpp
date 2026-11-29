@@ -950,3 +950,431 @@ qint64 ritual_ZN17QWebSocketPrivate10writeFrameERK10QByteArray(
     const QByteArray *frame) {
   return self->writeFrame(*frame);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qurl.h>
+#include <QtNetwork/qauthenticator.h>
+#include <QtCore/qelapsedtimer.h>
+
+//  reads the data member QTcpSocket * QWebSocketPrivate::m_pSocket
+extern "C" Q_DECL_EXPORT
+QTcpSocket *ritual_get_17QWebSocketPrivate9m_pSocket(
+    QWebSocketPrivate *self) {
+  return self->m_pSocket;
+}
+
+//  writes the data member QTcpSocket * QWebSocketPrivate::m_pSocket
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate9m_pSocket(
+    QWebSocketPrivate *self,
+    QTcpSocket *value) {
+  self->m_pSocket = value;
+}
+
+//  reads the data member QString QWebSocketPrivate::m_errorString
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QWebSocketPrivate13m_errorString(
+    QWebSocketPrivate *self) {
+  return new QString(self->m_errorString);
+}
+
+//  writes the data member QString QWebSocketPrivate::m_errorString
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate13m_errorString(
+    QWebSocketPrivate *self,
+    const QString *value) {
+  self->m_errorString = *value;
+}
+
+//  reads the data member QWebSocketProtocol::Version
+//      QWebSocketPrivate::m_version
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::Version ritual_get_17QWebSocketPrivate9m_version(
+    QWebSocketPrivate *self) {
+  return self->m_version;
+}
+
+//  writes the data member QWebSocketProtocol::Version
+//      QWebSocketPrivate::m_version
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate9m_version(
+    QWebSocketPrivate *self,
+    QWebSocketProtocol::Version value) {
+  self->m_version = value;
+}
+
+//  reads the data member QUrl QWebSocketPrivate::m_resource
+extern "C" Q_DECL_EXPORT
+QUrl *ritual_get_17QWebSocketPrivate10m_resource(QWebSocketPrivate *self) {
+  return &self->m_resource;
+}
+
+//  writes the data member QUrl QWebSocketPrivate::m_resource
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate10m_resource(
+    QWebSocketPrivate *self,
+    const QUrl *value) {
+  self->m_resource = *value;
+}
+
+//  reads the data member QString QWebSocketPrivate::m_resourceName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QWebSocketPrivate14m_resourceName(
+    QWebSocketPrivate *self) {
+  return new QString(self->m_resourceName);
+}
+
+//  writes the data member QString QWebSocketPrivate::m_resourceName
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate14m_resourceName(
+    QWebSocketPrivate *self,
+    const QString *value) {
+  self->m_resourceName = *value;
+}
+
+//  reads the data member QNetworkRequest QWebSocketPrivate::m_request
+extern "C" Q_DECL_EXPORT
+QNetworkRequest *ritual_get_17QWebSocketPrivate9m_request(
+    QWebSocketPrivate *self) {
+  return &self->m_request;
+}
+
+//  writes the data member QNetworkRequest QWebSocketPrivate::m_request
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate9m_request(
+    QWebSocketPrivate *self,
+    const QNetworkRequest *value) {
+  self->m_request = *value;
+}
+
+//  reads the data member QWebSocketHandshakeOptions
+//      QWebSocketPrivate::m_options
+extern "C" Q_DECL_EXPORT
+QWebSocketHandshakeOptions *ritual_get_17QWebSocketPrivate9m_options(
+    QWebSocketPrivate *self) {
+  return &self->m_options;
+}
+
+//  writes the data member QWebSocketHandshakeOptions
+//      QWebSocketPrivate::m_options
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate9m_options(
+    QWebSocketPrivate *self,
+    const QWebSocketHandshakeOptions *value) {
+  self->m_options = *value;
+}
+
+//  reads the data member QString QWebSocketPrivate::m_origin
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QWebSocketPrivate8m_origin(QWebSocketPrivate *self) {
+  return new QString(self->m_origin);
+}
+
+//  writes the data member QString QWebSocketPrivate::m_origin
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate8m_origin(
+    QWebSocketPrivate *self,
+    const QString *value) {
+  self->m_origin = *value;
+}
+
+//  reads the data member QString QWebSocketPrivate::m_protocol
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QWebSocketPrivate10m_protocol(
+    QWebSocketPrivate *self) {
+  return new QString(self->m_protocol);
+}
+
+//  writes the data member QString QWebSocketPrivate::m_protocol
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate10m_protocol(
+    QWebSocketPrivate *self,
+    const QString *value) {
+  self->m_protocol = *value;
+}
+
+//  reads the data member QString QWebSocketPrivate::m_extension
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QWebSocketPrivate11m_extension(
+    QWebSocketPrivate *self) {
+  return new QString(self->m_extension);
+}
+
+//  writes the data member QString QWebSocketPrivate::m_extension
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate11m_extension(
+    QWebSocketPrivate *self,
+    const QString *value) {
+  self->m_extension = *value;
+}
+
+//  reads the data member QAbstractSocket::SocketState
+//      QWebSocketPrivate::m_socketState
+extern "C" Q_DECL_EXPORT
+QAbstractSocket::SocketState ritual_get_17QWebSocketPrivate13m_socketState(
+    QWebSocketPrivate *self) {
+  return self->m_socketState;
+}
+
+//  writes the data member QAbstractSocket::SocketState
+//      QWebSocketPrivate::m_socketState
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate13m_socketState(
+    QWebSocketPrivate *self,
+    QAbstractSocket::SocketState value) {
+  self->m_socketState = value;
+}
+
+//  reads the data member QAbstractSocket::PauseModes
+//      QWebSocketPrivate::m_pauseMode
+extern "C" Q_DECL_EXPORT
+int ritual_get_17QWebSocketPrivate11m_pauseMode(QWebSocketPrivate *self) {
+  return static_cast<int>(self->m_pauseMode.toInt());
+}
+
+//  writes the data member QAbstractSocket::PauseModes
+//      QWebSocketPrivate::m_pauseMode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate11m_pauseMode(
+    QWebSocketPrivate *self,
+    int value) {
+  self->m_pauseMode = QFlags<QAbstractSocket::PauseMode>::fromInt(value);
+}
+
+//  reads the data member qint64 QWebSocketPrivate::m_readBufferSize
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QWebSocketPrivate16m_readBufferSize(
+    QWebSocketPrivate *self) {
+  return self->m_readBufferSize;
+}
+
+//  writes the data member qint64 QWebSocketPrivate::m_readBufferSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate16m_readBufferSize(
+    QWebSocketPrivate *self,
+    qint64 value) {
+  self->m_readBufferSize = value;
+}
+
+//  reads the data member QAuthenticator QWebSocketPrivate::m_authenticator
+extern "C" Q_DECL_EXPORT
+QAuthenticator *ritual_get_17QWebSocketPrivate15m_authenticator(
+    QWebSocketPrivate *self) {
+  return &self->m_authenticator;
+}
+
+//  writes the data member QAuthenticator QWebSocketPrivate::m_authenticator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate15m_authenticator(
+    QWebSocketPrivate *self,
+    const QAuthenticator *value) {
+  self->m_authenticator = *value;
+}
+
+//  reads the data member qint64
+//      QWebSocketPrivate::m_bytesToSkipBeforeNewResponse
+extern "C" Q_DECL_EXPORT
+qint64 ritual_get_17QWebSocketPrivate30m_bytesToSkipBeforeNewResponse(
+    QWebSocketPrivate *self) {
+  return self->m_bytesToSkipBeforeNewResponse;
+}
+
+//  writes the data member qint64
+//      QWebSocketPrivate::m_bytesToSkipBeforeNewResponse
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate30m_bytesToSkipBeforeNewResponse(
+    QWebSocketPrivate *self,
+    qint64 value) {
+  self->m_bytesToSkipBeforeNewResponse = value;
+}
+
+//  reads the data member QByteArray QWebSocketPrivate::m_key
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_17QWebSocketPrivate5m_key(QWebSocketPrivate *self) {
+  return &self->m_key;
+}
+
+//  writes the data member QByteArray QWebSocketPrivate::m_key
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate5m_key(
+    QWebSocketPrivate *self,
+    const QByteArray *value) {
+  self->m_key = *value;
+}
+
+//  reads the data member bool QWebSocketPrivate::m_mustMask
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QWebSocketPrivate10m_mustMask(QWebSocketPrivate *self) {
+  return self->m_mustMask;
+}
+
+//  writes the data member bool QWebSocketPrivate::m_mustMask
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate10m_mustMask(
+    QWebSocketPrivate *self,
+    bool value) {
+  self->m_mustMask = value;
+}
+
+//  reads the data member bool QWebSocketPrivate::m_isClosingHandshakeSent
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QWebSocketPrivate24m_isClosingHandshakeSent(
+    QWebSocketPrivate *self) {
+  return self->m_isClosingHandshakeSent;
+}
+
+//  writes the data member bool QWebSocketPrivate::m_isClosingHandshakeSent
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate24m_isClosingHandshakeSent(
+    QWebSocketPrivate *self,
+    bool value) {
+  self->m_isClosingHandshakeSent = value;
+}
+
+//  reads the data member bool
+//      QWebSocketPrivate::m_isClosingHandshakeReceived
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QWebSocketPrivate28m_isClosingHandshakeReceived(
+    QWebSocketPrivate *self) {
+  return self->m_isClosingHandshakeReceived;
+}
+
+//  writes the data member bool
+//      QWebSocketPrivate::m_isClosingHandshakeReceived
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate28m_isClosingHandshakeReceived(
+    QWebSocketPrivate *self,
+    bool value) {
+  self->m_isClosingHandshakeReceived = value;
+}
+
+//  reads the data member bool
+//      QWebSocketPrivate::m_needsResendWithCredentials
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QWebSocketPrivate28m_needsResendWithCredentials(
+    QWebSocketPrivate *self) {
+  return self->m_needsResendWithCredentials;
+}
+
+//  writes the data member bool
+//      QWebSocketPrivate::m_needsResendWithCredentials
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate28m_needsResendWithCredentials(
+    QWebSocketPrivate *self,
+    bool value) {
+  self->m_needsResendWithCredentials = value;
+}
+
+//  reads the data member bool QWebSocketPrivate::m_needsReconnect
+extern "C" Q_DECL_EXPORT
+bool ritual_get_17QWebSocketPrivate16m_needsReconnect(
+    QWebSocketPrivate *self) {
+  return self->m_needsReconnect;
+}
+
+//  writes the data member bool QWebSocketPrivate::m_needsReconnect
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate16m_needsReconnect(
+    QWebSocketPrivate *self,
+    bool value) {
+  self->m_needsReconnect = value;
+}
+
+//  reads the data member QWebSocketProtocol::CloseCode
+//      QWebSocketPrivate::m_closeCode
+extern "C" Q_DECL_EXPORT
+QWebSocketProtocol::CloseCode ritual_get_17QWebSocketPrivate11m_closeCode(
+    QWebSocketPrivate *self) {
+  return self->m_closeCode;
+}
+
+//  writes the data member QWebSocketProtocol::CloseCode
+//      QWebSocketPrivate::m_closeCode
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate11m_closeCode(
+    QWebSocketPrivate *self,
+    QWebSocketProtocol::CloseCode value) {
+  self->m_closeCode = value;
+}
+
+//  reads the data member QString QWebSocketPrivate::m_closeReason
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_17QWebSocketPrivate13m_closeReason(
+    QWebSocketPrivate *self) {
+  return new QString(self->m_closeReason);
+}
+
+//  writes the data member QString QWebSocketPrivate::m_closeReason
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate13m_closeReason(
+    QWebSocketPrivate *self,
+    const QString *value) {
+  self->m_closeReason = *value;
+}
+
+//  reads the data member QElapsedTimer QWebSocketPrivate::m_pingTimer
+extern "C" Q_DECL_EXPORT
+QElapsedTimer *ritual_get_17QWebSocketPrivate11m_pingTimer(
+    QWebSocketPrivate *self) {
+  return &self->m_pingTimer;
+}
+
+//  writes the data member QElapsedTimer QWebSocketPrivate::m_pingTimer
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate11m_pingTimer(
+    QWebSocketPrivate *self,
+    const QElapsedTimer *value) {
+  self->m_pingTimer = *value;
+}
+
+//  reads the data member QWebSocketDataProcessor *
+//      QWebSocketPrivate::m_dataProcessor
+extern "C" Q_DECL_EXPORT
+QWebSocketDataProcessor *ritual_get_17QWebSocketPrivate15m_dataProcessor(
+    QWebSocketPrivate *self) {
+  return self->m_dataProcessor;
+}
+
+//  writes the data member QWebSocketDataProcessor *
+//      QWebSocketPrivate::m_dataProcessor
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate15m_dataProcessor(
+    QWebSocketPrivate *self,
+    QWebSocketDataProcessor *value) {
+  self->m_dataProcessor = value;
+}
+
+//  reads the data member QMaskGenerator *
+//      QWebSocketPrivate::m_pMaskGenerator
+extern "C" Q_DECL_EXPORT
+QMaskGenerator *ritual_get_17QWebSocketPrivate16m_pMaskGenerator(
+    QWebSocketPrivate *self) {
+  return self->m_pMaskGenerator;
+}
+
+//  writes the data member QMaskGenerator *
+//      QWebSocketPrivate::m_pMaskGenerator
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate16m_pMaskGenerator(
+    QWebSocketPrivate *self,
+    QMaskGenerator *value) {
+  self->m_pMaskGenerator = value;
+}
+
+//  reads the data member quint64 QWebSocketPrivate::m_outgoingFrameSize
+extern "C" Q_DECL_EXPORT
+quint64 ritual_get_17QWebSocketPrivate19m_outgoingFrameSize(
+    QWebSocketPrivate *self) {
+  return self->m_outgoingFrameSize;
+}
+
+//  writes the data member quint64 QWebSocketPrivate::m_outgoingFrameSize
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QWebSocketPrivate19m_outgoingFrameSize(
+    QWebSocketPrivate *self,
+    quint64 value) {
+  self->m_outgoingFrameSize = value;
+}

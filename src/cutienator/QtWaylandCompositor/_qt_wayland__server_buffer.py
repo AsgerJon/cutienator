@@ -15,7 +15,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
@@ -43,7 +45,9 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QtWayland::ServerBuffer that has a ritual and that
   Python can call so far, 6 names in all: 'bufferInUse', 'toOpenGlTexture',
   'releaseOpenGlTexture', 'isYInverted', 'size', 'format'. It can be made
-  from Python, in 1 way; see '__init__'.
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QtWayland::ServerBuffer that Python can read are attributes, 2 in all:
+  'm_size', 'm_format'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,45 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QtWayland::ServerBuffer, each read and written
+  #  by rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_size = Field()
+  m_format = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.GET
+  def _getM_size(self) -> QSize:
+    """
+    Reads Qt's data member 'QSize QtWayland::ServerBuffer::m_size' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QtWayland::ServerBuffer. It keeps this object alive while it
+    is held.
+    """
+    #  reads the data member QSize QtWayland::ServerBuffer::m_size
+    address = self.uglySide.call(
+        'ritual_get_9QtWayland12ServerBuffer6m_size',
+    )
+    from ..QtCore import QSize
+    return QSize._cuteInside(address, self)
+
+  @m_format.GET
+  def _getM_format(self) -> Format:
+    """
+    Reads Qt's data member 'QtWayland::ServerBuffer::Format
+    QtWayland::ServerBuffer::m_format'.
+    """
+    #  reads the data member Format QtWayland::ServerBuffer::m_format
+    return ServerBuffer.Format(self.uglySide.call(
+        'ritual_get_9QtWayland12ServerBuffer8m_format',
+    ))
 
   def isYInverted(self) -> bool:
     """
@@ -202,6 +239,34 @@ class ServerBuffer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_size.SET
+  def _setM_size(self, value: QSize) -> None:
+    """
+    Writes Qt's data member 'QSize QtWayland::ServerBuffer::m_size'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QSize
+    if not isinstance(value, QSize):
+      raise TypeException('m_size', value, QSize)
+    #  writes the data member QSize QtWayland::ServerBuffer::m_size
+    self.uglySide.call(
+        'ritual_set_9QtWayland12ServerBuffer6m_size', self._valueOf(value),
+    )
+
+  @m_format.SET
+  def _setM_format(self, value: Format) -> None:
+    """
+    Writes Qt's data member 'QtWayland::ServerBuffer::Format
+    QtWayland::ServerBuffer::m_format'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, ServerBuffer.Format):
+      raise TypeException('m_format', value, ServerBuffer.Format)
+    #  writes the data member Format QtWayland::ServerBuffer::m_format
+    self.uglySide.call(
+        'ritual_set_9QtWayland12ServerBuffer8m_format', value.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

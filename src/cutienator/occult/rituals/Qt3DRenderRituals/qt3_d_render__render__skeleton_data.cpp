@@ -57,3 +57,71 @@ void ritual_ZN10Qt3DRender6Render12SkeletonDataD1Ev(
     Qt3DRender::Render::SkeletonData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <Qt3DCore/Qt3DCore>
+#include <Qt3DCore/6.12.0/Qt3DCore/private/sqt_p.h>
+#include <QtCore/qstring.h>
+#include <QtCore/qlist.h>
+
+//  Qt3DRender::Render::SkeletonData::SkeletonData(const
+//      Qt3DRender::Render::SkeletonData &other)
+extern "C" Q_DECL_EXPORT
+Qt3DRender::Render::SkeletonData *ritual_ZN10Qt3DRender6Render12SkeletonDataC1ERKS1_(
+    const Qt3DRender::Render::SkeletonData *other) {
+  return new Qt3DRender::Render::SkeletonData(*other);
+}
+
+//  reads the data member QVector<JointInfo>
+//      Qt3DRender::Render::SkeletonData::joints
+extern "C" Q_DECL_EXPORT
+QList<Qt3DRender::Render::JointInfo> *ritual_get_10Qt3DRender6Render12SkeletonData6joints(
+    Qt3DRender::Render::SkeletonData *self) {
+  return &self->joints;
+}
+
+//  writes the data member QVector<JointInfo>
+//      Qt3DRender::Render::SkeletonData::joints
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12SkeletonData6joints(
+    Qt3DRender::Render::SkeletonData *self,
+    const QList<Qt3DRender::Render::JointInfo> *value) {
+  self->joints = *value;
+}
+
+//  reads the data member QVector<Qt3DCore::Sqt>
+//      Qt3DRender::Render::SkeletonData::localPoses
+extern "C" Q_DECL_EXPORT
+QList<Qt3DCore::Sqt> *ritual_get_10Qt3DRender6Render12SkeletonData10localPoses(
+    Qt3DRender::Render::SkeletonData *self) {
+  return &self->localPoses;
+}
+
+//  writes the data member QVector<Qt3DCore::Sqt>
+//      Qt3DRender::Render::SkeletonData::localPoses
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12SkeletonData10localPoses(
+    Qt3DRender::Render::SkeletonData *self,
+    const QList<Qt3DCore::Sqt> *value) {
+  self->localPoses = *value;
+}
+
+//  reads the data member QVector<QString>
+//      Qt3DRender::Render::SkeletonData::jointNames
+extern "C" Q_DECL_EXPORT
+QList<QString> *ritual_get_10Qt3DRender6Render12SkeletonData10jointNames(
+    Qt3DRender::Render::SkeletonData *self) {
+  return &self->jointNames;
+}
+
+//  writes the data member QVector<QString>
+//      Qt3DRender::Render::SkeletonData::jointNames
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DRender6Render12SkeletonData10jointNames(
+    Qt3DRender::Render::SkeletonData *self,
+    const QList<QString> *value) {
+  self->jointNames = *value;
+}

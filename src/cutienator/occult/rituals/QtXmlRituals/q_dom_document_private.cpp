@@ -1294,3 +1294,28 @@ void ritual_own_ZN19QDomDocumentPrivate5clearEv(QDomDocumentPrivate *self) {
 
 #endif  // QT_CONFIG(dom)
 #endif  // QT_CONFIG(dom)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(dom)
+#if QT_CONFIG(dom)
+
+//  reads the data member long QDomDocumentPrivate::nodeListTime
+extern "C" Q_DECL_EXPORT
+long ritual_get_19QDomDocumentPrivate12nodeListTime(
+    QDomDocumentPrivate *self) {
+  return self->nodeListTime;
+}
+
+//  writes the data member long QDomDocumentPrivate::nodeListTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QDomDocumentPrivate12nodeListTime(
+    QDomDocumentPrivate *self,
+    long value) {
+  self->nodeListTime = value;
+}
+
+#endif  // QT_CONFIG(dom)
+#endif  // QT_CONFIG(dom)

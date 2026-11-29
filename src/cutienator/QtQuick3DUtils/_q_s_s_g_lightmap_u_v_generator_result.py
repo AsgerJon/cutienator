@@ -15,7 +15,14 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
@@ -32,9 +39,11 @@ class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGLightmapUVGeneratorResult that has a ritual and
-  that Python can call so far, 1 name in all: 'isValid'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 1 name in all: 'isValid'. It can be made from
+  Python, in 2 ways; see '__init__'. The data members of Qt's
+  QSSGLightmapUVGeneratorResult that Python can read are attributes, 5 in
+  all: 'lightmapUVChannel', 'vertexMap', 'indexData', 'lightmapWidth',
+  'lightmapHeight'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,12 +88,96 @@ class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QSSGLightmapUVGeneratorResult, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  lightmapUVChannel = Field()
+  vertexMap = Field()
+  indexData = Field()
+  lightmapWidth = Field()
+  lightmapHeight = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @lightmapUVChannel.GET
+  def _getLightmapUVChannel(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGLightmapUVGeneratorResult::lightmapUVChannel' in place: what it gives
+    stands for the member itself, and a change made through it changes this
+    QSSGLightmapUVGeneratorResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGLightmapUVGeneratorResult::lightmapUVChannel
+    address = self.uglySide.call(
+        'ritual_get_29QSSGLightmapUVGeneratorResult17lightmapUVChannel',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @vertexMap.GET
+  def _getVertexMap(self) -> QList['quint32']:
+    """
+    Reads Qt's data member 'QVector<quint32>
+    QSSGLightmapUVGeneratorResult::vertexMap' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLightmapUVGeneratorResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QVector<quint32>
+    #      QSSGLightmapUVGeneratorResult::vertexMap
+    address = self.uglySide.call(
+        'ritual_get_29QSSGLightmapUVGeneratorResult9vertexMap',
+    )
+    return QList['quint32']._cuteInside(address, self)
+
+  @indexData.GET
+  def _getIndexData(self) -> QByteArray:
+    """
+    Reads Qt's data member 'QByteArray
+    QSSGLightmapUVGeneratorResult::indexData' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QSSGLightmapUVGeneratorResult. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QByteArray
+    #      QSSGLightmapUVGeneratorResult::indexData
+    address = self.uglySide.call(
+        'ritual_get_29QSSGLightmapUVGeneratorResult9indexData',
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteInside(address, self)
+
+  @lightmapWidth.GET
+  def _getLightmapWidth(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGLightmapUVGeneratorResult::lightmapWidth'.
+    """
+    #  reads the data member quint32
+    #      QSSGLightmapUVGeneratorResult::lightmapWidth
+    return self.uglySide.call(
+        'ritual_get_29QSSGLightmapUVGeneratorResult13lightmapWidth',
+    )
+
+  @lightmapHeight.GET
+  def _getLightmapHeight(self) -> int:
+    """
+    Reads Qt's data member 'quint32
+    QSSGLightmapUVGeneratorResult::lightmapHeight'.
+    """
+    #  reads the data member quint32
+    #      QSSGLightmapUVGeneratorResult::lightmapHeight
+    return self.uglySide.call(
+        'ritual_get_29QSSGLightmapUVGeneratorResult14lightmapHeight',
+    )
 
   def isValid(self) -> bool:
     """
@@ -102,6 +195,88 @@ class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @lightmapUVChannel.SET
+  def _setLightmapUVChannel(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGLightmapUVGeneratorResult::lightmapUVChannel'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('lightmapUVChannel', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGLightmapUVGeneratorResult::lightmapUVChannel
+    self.uglySide.call(
+        'ritual_set_29QSSGLightmapUVGeneratorResult17lightmapUVChannel',
+        self._valueOf(value),
+    )
+
+  @vertexMap.SET
+  def _setVertexMap(self, value: QList['quint32']) -> None:
+    """
+    Writes Qt's data member 'QVector<quint32>
+    QSSGLightmapUVGeneratorResult::vertexMap'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    if isinstance(value, (list, tuple)):
+      value = QList['quint32'](value)
+    if not isinstance(value, QList['quint32']):
+      raise TypeException('vertexMap', value, QList['quint32'])
+    #  writes the data member QVector<quint32>
+    #      QSSGLightmapUVGeneratorResult::vertexMap
+    self.uglySide.call(
+        'ritual_set_29QSSGLightmapUVGeneratorResult9vertexMap',
+        self._valueOf(value),
+    )
+
+  @indexData.SET
+  def _setIndexData(self, value: QByteArray) -> None:
+    """
+    Writes Qt's data member 'QByteArray
+    QSSGLightmapUVGeneratorResult::indexData'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QByteArray
+    if not isinstance(value, QByteArray):
+      raise TypeException('indexData', value, QByteArray)
+    #  writes the data member QByteArray
+    #      QSSGLightmapUVGeneratorResult::indexData
+    self.uglySide.call(
+        'ritual_set_29QSSGLightmapUVGeneratorResult9indexData',
+        self._valueOf(value),
+    )
+
+  @lightmapWidth.SET
+  def _setLightmapWidth(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGLightmapUVGeneratorResult::lightmapWidth'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lightmapWidth', value, int)
+    #  writes the data member quint32
+    #      QSSGLightmapUVGeneratorResult::lightmapWidth
+    self.uglySide.call(
+        'ritual_set_29QSSGLightmapUVGeneratorResult13lightmapWidth', value,
+    )
+
+  @lightmapHeight.SET
+  def _setLightmapHeight(self, value: int) -> None:
+    """
+    Writes Qt's data member 'quint32
+    QSSGLightmapUVGeneratorResult::lightmapHeight'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('lightmapHeight', value, int)
+    #  writes the data member quint32
+    #      QSSGLightmapUVGeneratorResult::lightmapHeight
+    self.uglySide.call(
+        'ritual_set_29QSSGLightmapUVGeneratorResult14lightmapHeight', value,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,9 +285,60 @@ class QSSGLightmapUVGeneratorResult(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QSSGLightmapUVGeneratorResult:
+    """
+    Gives a new QSSGLightmapUVGeneratorResult made by Qt's copy constructor:
+    a C++ QSSGLightmapUVGeneratorResult of its own, which Python owns,
+    holding what this one holds.
+    """
+    return QSSGLightmapUVGeneratorResult(self)
+
+  def __deepcopy__(self, memo: dict) -> QSSGLightmapUVGeneratorResult:
+    """As '__copy__': C++ copies a QSSGLightmapUVGeneratorResult whole."""
+    return QSSGLightmapUVGeneratorResult(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLightmapUVGeneratorResult::QSSGLightmapUVGeneratorResult()', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapuvgeneratorresult.html
+    """
+    #  QSSGLightmapUVGeneratorResult::QSSGLightmapUVGeneratorResult()
+    self._noteCreation(QSSGLightmapUVGeneratorResult, lambda: Rituals.call(
+        'ritual_ZN29QSSGLightmapUVGeneratorResultC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QSSGLightmapUVGeneratorResult) -> None:
+    """
+    Notes what was given, for Qt's
+    'QSSGLightmapUVGeneratorResult::QSSGLightmapUVGeneratorResult(const
+    QSSGLightmapUVGeneratorResult &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssglightmapuvgeneratorresult.html
+
+    Parameters
+    ----------
+
+    other : QSSGLightmapUVGeneratorResult
+      Passed on as a value: Qt reads the C++ QSSGLightmapUVGeneratorResult,
+      which stays Python's own.
+    """
+    #  QSSGLightmapUVGeneratorResult::QSSGLightmapUVGeneratorResult(const
+    #      QSSGLightmapUVGeneratorResult &other)
+    self._noteCreation(QSSGLightmapUVGeneratorResult, lambda: Rituals.call(
+        'ritual_ZN29QSSGLightmapUVGeneratorResultC1ERKS_',
+        self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

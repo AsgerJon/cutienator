@@ -106,3 +106,55 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QShaderKey(QList<QShaderKey> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QShaderKey::QShaderKey(const QShaderKey &other)
+extern "C" Q_DECL_EXPORT
+QShaderKey *ritual_ZN10QShaderKeyC1ERKS_(const QShaderKey *other) {
+  return new QShaderKey(*other);
+}
+
+//  reads the data member QShader::Source QShaderKey::m_source
+extern "C" Q_DECL_EXPORT
+QShader::Source ritual_get_10QShaderKey8m_source(QShaderKey *self) {
+  return self->m_source;
+}
+
+//  writes the data member QShader::Source QShaderKey::m_source
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QShaderKey8m_source(
+    QShaderKey *self,
+    QShader::Source value) {
+  self->m_source = value;
+}
+
+//  reads the data member QShaderVersion QShaderKey::m_sourceVersion
+extern "C" Q_DECL_EXPORT
+QShaderVersion *ritual_get_10QShaderKey15m_sourceVersion(QShaderKey *self) {
+  return &self->m_sourceVersion;
+}
+
+//  writes the data member QShaderVersion QShaderKey::m_sourceVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QShaderKey15m_sourceVersion(
+    QShaderKey *self,
+    const QShaderVersion *value) {
+  self->m_sourceVersion = *value;
+}
+
+//  reads the data member QShader::Variant QShaderKey::m_sourceVariant
+extern "C" Q_DECL_EXPORT
+QShader::Variant ritual_get_10QShaderKey15m_sourceVariant(QShaderKey *self) {
+  return self->m_sourceVariant;
+}
+
+//  writes the data member QShader::Variant QShaderKey::m_sourceVariant
+extern "C" Q_DECL_EXPORT
+void ritual_set_10QShaderKey15m_sourceVariant(
+    QShaderKey *self,
+    QShader::Variant value) {
+  self->m_sourceVariant = value;
+}

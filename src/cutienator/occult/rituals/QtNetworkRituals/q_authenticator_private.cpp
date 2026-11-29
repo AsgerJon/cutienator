@@ -129,3 +129,207 @@ void ritual_drop_QAuthenticatorPrivate__QHash_QByteArray_QByteArray(
     QHash<QByteArray, QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qvariant.h>
+#include <QtCore/qmap.h>
+#include <QtCore/qhash.h>
+#include <iterator>
+
+//  reads the data member QString QAuthenticatorPrivate::user
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAuthenticatorPrivate4user(
+    QAuthenticatorPrivate *self) {
+  return new QString(self->user);
+}
+
+//  writes the data member QString QAuthenticatorPrivate::user
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate4user(
+    QAuthenticatorPrivate *self,
+    const QString *value) {
+  self->user = *value;
+}
+
+//  reads the data member QString QAuthenticatorPrivate::extractedUser
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAuthenticatorPrivate13extractedUser(
+    QAuthenticatorPrivate *self) {
+  return new QString(self->extractedUser);
+}
+
+//  writes the data member QString QAuthenticatorPrivate::extractedUser
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate13extractedUser(
+    QAuthenticatorPrivate *self,
+    const QString *value) {
+  self->extractedUser = *value;
+}
+
+//  reads the data member QString QAuthenticatorPrivate::password
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAuthenticatorPrivate8password(
+    QAuthenticatorPrivate *self) {
+  return new QString(self->password);
+}
+
+//  writes the data member QString QAuthenticatorPrivate::password
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate8password(
+    QAuthenticatorPrivate *self,
+    const QString *value) {
+  self->password = *value;
+}
+
+//  reads the data member QVariantHash QAuthenticatorPrivate::options
+extern "C" Q_DECL_EXPORT
+QHash<QString, QVariant> *ritual_get_21QAuthenticatorPrivate7options(
+    QAuthenticatorPrivate *self) {
+  return &self->options;
+}
+
+//  writes the data member QVariantHash QAuthenticatorPrivate::options
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate7options(
+    QAuthenticatorPrivate *self,
+    const QHash<QString, QVariant> *value) {
+  self->options = *value;
+}
+
+//  reads the data member Method QAuthenticatorPrivate::method
+extern "C" Q_DECL_EXPORT
+QAuthenticatorPrivate::Method ritual_get_21QAuthenticatorPrivate6method(
+    QAuthenticatorPrivate *self) {
+  return self->method;
+}
+
+//  writes the data member Method QAuthenticatorPrivate::method
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate6method(
+    QAuthenticatorPrivate *self,
+    QAuthenticatorPrivate::Method value) {
+  self->method = value;
+}
+
+//  reads the data member QString QAuthenticatorPrivate::realm
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAuthenticatorPrivate5realm(
+    QAuthenticatorPrivate *self) {
+  return new QString(self->realm);
+}
+
+//  writes the data member QString QAuthenticatorPrivate::realm
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate5realm(
+    QAuthenticatorPrivate *self,
+    const QString *value) {
+  self->realm = *value;
+}
+
+//  reads the data member QByteArray QAuthenticatorPrivate::challenge
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QAuthenticatorPrivate9challenge(
+    QAuthenticatorPrivate *self) {
+  return &self->challenge;
+}
+
+//  writes the data member QByteArray QAuthenticatorPrivate::challenge
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate9challenge(
+    QAuthenticatorPrivate *self,
+    const QByteArray *value) {
+  self->challenge = *value;
+}
+
+//  reads the data member bool QAuthenticatorPrivate::hasFailed
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QAuthenticatorPrivate9hasFailed(
+    QAuthenticatorPrivate *self) {
+  return self->hasFailed;
+}
+
+//  writes the data member bool QAuthenticatorPrivate::hasFailed
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate9hasFailed(
+    QAuthenticatorPrivate *self,
+    bool value) {
+  self->hasFailed = value;
+}
+
+//  reads the data member Phase QAuthenticatorPrivate::phase
+extern "C" Q_DECL_EXPORT
+QAuthenticatorPrivate::Phase ritual_get_21QAuthenticatorPrivate5phase(
+    QAuthenticatorPrivate *self) {
+  return self->phase;
+}
+
+//  writes the data member Phase QAuthenticatorPrivate::phase
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate5phase(
+    QAuthenticatorPrivate *self,
+    QAuthenticatorPrivate::Phase value) {
+  self->phase = value;
+}
+
+//  reads the data member QByteArray QAuthenticatorPrivate::cnonce
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QAuthenticatorPrivate6cnonce(
+    QAuthenticatorPrivate *self) {
+  return &self->cnonce;
+}
+
+//  writes the data member QByteArray QAuthenticatorPrivate::cnonce
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate6cnonce(
+    QAuthenticatorPrivate *self,
+    const QByteArray *value) {
+  self->cnonce = *value;
+}
+
+//  reads the data member int QAuthenticatorPrivate::nonceCount
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QAuthenticatorPrivate10nonceCount(
+    QAuthenticatorPrivate *self) {
+  return self->nonceCount;
+}
+
+//  writes the data member int QAuthenticatorPrivate::nonceCount
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate10nonceCount(
+    QAuthenticatorPrivate *self,
+    int value) {
+  self->nonceCount = value;
+}
+
+//  reads the data member QString QAuthenticatorPrivate::workstation
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAuthenticatorPrivate11workstation(
+    QAuthenticatorPrivate *self) {
+  return new QString(self->workstation);
+}
+
+//  writes the data member QString QAuthenticatorPrivate::workstation
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate11workstation(
+    QAuthenticatorPrivate *self,
+    const QString *value) {
+  self->workstation = *value;
+}
+
+//  reads the data member QString QAuthenticatorPrivate::userDomain
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QAuthenticatorPrivate10userDomain(
+    QAuthenticatorPrivate *self) {
+  return new QString(self->userDomain);
+}
+
+//  writes the data member QString QAuthenticatorPrivate::userDomain
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QAuthenticatorPrivate10userDomain(
+    QAuthenticatorPrivate *self,
+    const QString *value) {
+  self->userDomain = *value;
+}

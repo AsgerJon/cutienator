@@ -157,3 +157,22 @@ QByteArray *ritual_ZN10Qt3DExtras17QTextureAtlasData22createUpdatedImageDataEv(
     Qt3DExtras::QTextureAtlasData *self) {
   return new QByteArray(self->createUpdatedImageData());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QImage Qt3DExtras::QTextureAtlasData::m_image
+extern "C" Q_DECL_EXPORT
+QImage *ritual_get_10Qt3DExtras17QTextureAtlasData7m_image(
+    Qt3DExtras::QTextureAtlasData *self) {
+  return &self->m_image;
+}
+
+//  writes the data member QImage Qt3DExtras::QTextureAtlasData::m_image
+extern "C" Q_DECL_EXPORT
+void ritual_set_10Qt3DExtras17QTextureAtlasData7m_image(
+    Qt3DExtras::QTextureAtlasData *self,
+    const QImage *value) {
+  self->m_image = *value;
+}

@@ -12,6 +12,7 @@ QBlittable binding of the Qt C++
 #  all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
+import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
@@ -24,15 +25,21 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QRectF, QSize
-  from . import QColor, QImage, QPixmap
+  from . import QColor, QFixedPoint, QImage, QPaintEngineState, QPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QColor = WAIT['QColor']
+  QFixedPoint = WAIT['QFixedPoint']
+  QPaintEngineState = WAIT['QPaintEngineState']
   QPixmap = WAIT['QPixmap']
   QRectF = WAIT['QRectF']
   QSize = WAIT['QSize']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QBlittable(CuteMixin, metaclass=MetaCute):
@@ -44,10 +51,10 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QBlittable that has a ritual and that Python can
-  call so far, 11 names in all: 'capabilities', 'size', 'fillRect',
-  'drawPixmap', 'alphaFillRect', 'drawPixmapOpacity', 'lock', 'unlock',
-  'isLocked', 'doLock', 'doUnlock'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 12 names in all: 'capabilities', 'size', 'fillRect',
+  'drawPixmap', 'alphaFillRect', 'drawPixmapOpacity', 'drawCachedGlyphs',
+  'lock', 'unlock', 'isLocked', 'doLock', 'doUnlock'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -58,10 +65,8 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     'QBlittablePrivate', which has no cute class yet.
   - Qt's 'QBlittable::~QBlittable()': the destructor: Python never removes a
     C++ QBlittable.
-  - Qt's 'bool QBlittable::drawCachedGlyphs(const QPaintEngineState *state,
-    QFontEngine::GlyphFormat glyphFormat, int numGlyphs, const glyph_t
-    *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)': names
-    'glyph_t', which has no cute class yet.
+  - Qt's 'reads the data member QBlittablePrivate * QBlittable::d_ptr': gives
+    'QBlittablePrivate', which has no cute class yet.
 
   What to expect
   --------------
@@ -74,8 +79,8 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QBlittable.
   - Each name of Qt's QBlittable that has no cute function yet, 'd_func',
-    'drawCachedGlyphs', holds a function that raises 'NotImplementedError',
-    and its docstring says why.
+    holds a function that raises 'NotImplementedError', and its docstring
+    says why.
   """
 
   #  The enums Qt writes inside QBlittable, each a class in here as in C++,
@@ -452,6 +457,91 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
         cmode.value, opacity,
     )
 
+  @overload(
+      QPaintEngineState, QFontEngine.GlyphFormat, int, list, QFixedPoint,
+      QFontEngine,
+  )
+  @overload(
+      QPaintEngineState, QFontEngine.GlyphFormat, int, list, QFixedPoint,
+      NoneType,
+  )
+  @overload(
+      QPaintEngineState, QFontEngine.GlyphFormat, int, list, NoneType,
+      QFontEngine,
+  )
+  @overload(
+      QPaintEngineState, QFontEngine.GlyphFormat, int, list, NoneType,
+      NoneType,
+  )
+  @overload(
+      NoneType, QFontEngine.GlyphFormat, int, list, QFixedPoint, QFontEngine,
+  )
+  @overload(
+      NoneType, QFontEngine.GlyphFormat, int, list, QFixedPoint, NoneType,
+  )
+  @overload(
+      NoneType, QFontEngine.GlyphFormat, int, list, NoneType, QFontEngine,
+  )
+  @overload(NoneType, QFontEngine.GlyphFormat, int, list, NoneType, NoneType)
+  def drawCachedGlyphs(
+      self,
+      state: Optional[QPaintEngineState],
+      glyphFormat: QFontEngine.GlyphFormat,
+      numGlyphs: int,
+      glyphs: list,
+      positions: Optional[QFixedPoint],
+      fontEngine: Optional[QFontEngine],
+  ) -> bool:
+    """
+    Calls Qt's 'bool QBlittable::drawCachedGlyphs(const QPaintEngineState
+    *state, QFontEngine::GlyphFormat glyphFormat, int numGlyphs, const
+    glyph_t *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qblittable.html#drawCachedGlyphs
+
+    Parameters
+    ----------
+
+    state : Optional[QPaintEngineState]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    glyphFormat : QFontEngine.GlyphFormat
+      Passed on as its number.
+
+    numGlyphs : int
+      Passed on as it is.
+
+    glyphs : list
+      A list of numbers, passed on as Qt takes it: where the numbers begin.
+      Qt reads as many as it needs, as in C++.
+
+    positions : Optional[QFixedPoint]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    fontEngine : Optional[QFontEngine]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  bool QBlittable::drawCachedGlyphs(const QPaintEngineState *state,
+    #      QFontEngine::GlyphFormat glyphFormat, int numGlyphs, const glyph_t
+    #      *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)
+    glyphs = (ctypes.c_uint * len(glyphs))(*glyphs)
+    ritual = (
+        'ritual_ZN10QBlittable16drawCachedGlyphsEPK17QPaintEngineStateN11QF'
+        'ontEngine11GlyphFormatEiPKjPK11QFixedPointPS3_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10QBlittable16drawCachedGlyphsEPK17QPaintEngineStat'
+          'eN11QFontEngine11GlyphFormatEiPKjPK11QFixedPointPS3_')
+    return self.uglySide.call(
+        ritual,
+        self._addressOf(state), glyphFormat.value, numGlyphs,
+        ctypes.addressof(glyphs), self._addressOf(positions),
+        self._addressOf(fontEngine),
+    )
+
   def lock(self) -> Optional[QImage]:
     """
     Calls Qt's 'QImage *QBlittable::lock()'.
@@ -520,18 +610,3 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
         "'QBlittablePrivate', which has no cute class yet. Qt's 'const "
         "QBlittablePrivate *QBlittable::d_func() const': gives "
         "'QBlittablePrivate', which has no cute class yet.")
-
-  @staticmethod
-  def drawCachedGlyphs(*__, **_) -> Never:
-    """
-    Qt's 'bool QBlittable::drawCachedGlyphs(const QPaintEngineState *state,
-    QFontEngine::GlyphFormat glyphFormat, int numGlyphs, const glyph_t
-    *glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)': names
-    'glyph_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QBlittable.drawCachedGlyphs' has no cute function yet. Qt's 'bool "
-        "QBlittable::drawCachedGlyphs(const QPaintEngineState *state, "
-        "QFontEngine::GlyphFormat glyphFormat, int numGlyphs, const glyph_t "
-        "*glyphs, const QFixedPoint *positions, QFontEngine *fontEngine)': "
-        "names 'glyph_t', which has no cute class yet.")

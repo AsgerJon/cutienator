@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
@@ -42,7 +43,7 @@ class QTextImageFormat(QTextCharFormat):
   Every function of Qt's QTextImageFormat that has a ritual and that Python
   can call so far, 11 names in all: 'isValid', 'setName', 'name', 'setWidth',
   'width', 'setMaximumWidth', 'maximumWidth', 'setHeight', 'height',
-  'setQuality', 'quality'. It can be made from Python, in 2 ways; see
+  'setQuality', 'quality'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -278,6 +279,18 @@ class QTextImageFormat(QTextCharFormat):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QTextImageFormat:
+    """
+    Gives a new QTextImageFormat made by Qt's copy constructor: a C++
+    QTextImageFormat of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QTextImageFormat(self)
+
+  def __deepcopy__(self, memo: dict) -> QTextImageFormat:
+    """As '__copy__': C++ copies a QTextImageFormat whole."""
+    return QTextImageFormat(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -294,6 +307,27 @@ class QTextImageFormat(QTextCharFormat):
     #  QTextImageFormat::QTextImageFormat()
     self._noteCreation(QTextImageFormat, lambda: Rituals.call(
         'ritual_ZN16QTextImageFormatC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QTextImageFormat) -> None:
+    """
+    Notes what was given, for Qt's 'QTextImageFormat::QTextImageFormat(const
+    QTextImageFormat &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtextimageformat.html#QTextImageFormat
+
+    Parameters
+    ----------
+
+    other : QTextImageFormat
+      Passed on as a value: Qt reads the C++ QTextImageFormat, which stays
+      Python's own.
+    """
+    #  QTextImageFormat::QTextImageFormat(const QTextImageFormat &other)
+    self._noteCreation(QTextImageFormat, lambda: Rituals.call(
+        'ritual_ZN16QTextImageFormatC1ERKS_', self._valueOf(other),
     ))
 
   @overload(QTextFormat)

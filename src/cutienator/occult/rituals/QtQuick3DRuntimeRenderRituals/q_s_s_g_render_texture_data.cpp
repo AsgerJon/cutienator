@@ -114,3 +114,116 @@ QSSGRenderTextureData *ritual_ZN21QSSGRenderTextureDataC1EN21QSSGRenderGraphObje
     QSSGRenderGraphObject::Type inType) {
   return new QSSGRenderTextureData(inType);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qstring.h>
+
+//  reads the data member QString QSSGRenderTextureData::debugObjectName
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_21QSSGRenderTextureData15debugObjectName(
+    QSSGRenderTextureData *self) {
+  return new QString(self->debugObjectName);
+}
+
+//  writes the data member QString QSSGRenderTextureData::debugObjectName
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData15debugObjectName(
+    QSSGRenderTextureData *self,
+    const QString *value) {
+  self->debugObjectName = *value;
+}
+
+//  reads the data member QByteArray QSSGRenderTextureData::m_textureData
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_21QSSGRenderTextureData13m_textureData(
+    QSSGRenderTextureData *self) {
+  return &self->m_textureData;
+}
+
+//  writes the data member QByteArray QSSGRenderTextureData::m_textureData
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData13m_textureData(
+    QSSGRenderTextureData *self,
+    const QByteArray *value) {
+  self->m_textureData = *value;
+}
+
+//  reads the data member QSize QSSGRenderTextureData::m_size
+extern "C" Q_DECL_EXPORT
+QSize *ritual_get_21QSSGRenderTextureData6m_size(
+    QSSGRenderTextureData *self) {
+  return &self->m_size;
+}
+
+//  writes the data member QSize QSSGRenderTextureData::m_size
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData6m_size(
+    QSSGRenderTextureData *self,
+    const QSize *value) {
+  self->m_size = *value;
+}
+
+//  reads the data member int QSSGRenderTextureData::m_depth
+extern "C" Q_DECL_EXPORT
+int ritual_get_21QSSGRenderTextureData7m_depth(QSSGRenderTextureData *self) {
+  return self->m_depth;
+}
+
+//  writes the data member int QSSGRenderTextureData::m_depth
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData7m_depth(
+    QSSGRenderTextureData *self,
+    int value) {
+  self->m_depth = value;
+}
+
+//  reads the data member quint32 QSSGRenderTextureData::m_textureDataVersion
+extern "C" Q_DECL_EXPORT
+quint32 ritual_get_21QSSGRenderTextureData20m_textureDataVersion(
+    QSSGRenderTextureData *self) {
+  return self->m_textureDataVersion;
+}
+
+//  writes the data member quint32
+//      QSSGRenderTextureData::m_textureDataVersion
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData20m_textureDataVersion(
+    QSSGRenderTextureData *self,
+    quint32 value) {
+  self->m_textureDataVersion = value;
+}
+
+//  reads the data member QSSGRenderTextureFormat
+//      QSSGRenderTextureData::m_format
+extern "C" Q_DECL_EXPORT
+QSSGRenderTextureFormat *ritual_get_21QSSGRenderTextureData8m_format(
+    QSSGRenderTextureData *self) {
+  return &self->m_format;
+}
+
+//  writes the data member QSSGRenderTextureFormat
+//      QSSGRenderTextureData::m_format
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData8m_format(
+    QSSGRenderTextureData *self,
+    const QSSGRenderTextureFormat *value) {
+  self->m_format = *value;
+}
+
+//  reads the data member bool QSSGRenderTextureData::m_hasTransparency
+extern "C" Q_DECL_EXPORT
+bool ritual_get_21QSSGRenderTextureData17m_hasTransparency(
+    QSSGRenderTextureData *self) {
+  return self->m_hasTransparency;
+}
+
+//  writes the data member bool QSSGRenderTextureData::m_hasTransparency
+extern "C" Q_DECL_EXPORT
+void ritual_set_21QSSGRenderTextureData17m_hasTransparency(
+    QSSGRenderTextureData *self,
+    bool value) {
+  self->m_hasTransparency = value;
+}

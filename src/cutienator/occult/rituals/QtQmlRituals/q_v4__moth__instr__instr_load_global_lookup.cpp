@@ -13,3 +13,37 @@ void ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupD1Ev(
     QV4::Moth::Instr::instr_LoadGlobalLookup *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_LoadGlobalLookup::instr_LoadGlobalLookup()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadGlobalLookup *ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1Ev() {
+  return new QV4::Moth::Instr::instr_LoadGlobalLookup();
+}
+
+//  QV4::Moth::Instr::instr_LoadGlobalLookup::instr_LoadGlobalLookup(const
+//      QV4::Moth::Instr::instr_LoadGlobalLookup &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_LoadGlobalLookup *ritual_ZN3QV44Moth5Instr22instr_LoadGlobalLookupC1ERKS2_(
+    const QV4::Moth::Instr::instr_LoadGlobalLookup *other) {
+  return new QV4::Moth::Instr::instr_LoadGlobalLookup(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_LoadGlobalLookup::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr22instr_LoadGlobalLookup5index(
+    QV4::Moth::Instr::instr_LoadGlobalLookup *self) {
+  return self->index;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_LoadGlobalLookup::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr22instr_LoadGlobalLookup5index(
+    QV4::Moth::Instr::instr_LoadGlobalLookup *self,
+    int value) {
+  self->index = value;
+}

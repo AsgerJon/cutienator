@@ -999,3 +999,462 @@ void ritual_own_ZN18QFontDialogPrivate17helperPrepareShowEP21QPlatformDialogHelp
 
 #endif  // QT_CONFIG(fontdialog)
 #endif  // QT_CONFIG(fontdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(fontdialog)
+#if QT_CONFIG(fontdialog)
+#include <QtCore/qbytearray.h>
+
+//  reads the data member QLabel * QFontDialogPrivate::familyAccel
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_get_18QFontDialogPrivate11familyAccel(
+    QFontDialogPrivate *self) {
+  return self->familyAccel;
+}
+
+//  writes the data member QLabel * QFontDialogPrivate::familyAccel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate11familyAccel(
+    QFontDialogPrivate *self,
+    QLabel *value) {
+  self->familyAccel = value;
+}
+
+//  reads the data member QLineEdit * QFontDialogPrivate::familyEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_18QFontDialogPrivate10familyEdit(
+    QFontDialogPrivate *self) {
+  return self->familyEdit;
+}
+
+//  writes the data member QLineEdit * QFontDialogPrivate::familyEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate10familyEdit(
+    QFontDialogPrivate *self,
+    QLineEdit *value) {
+  self->familyEdit = value;
+}
+
+//  reads the data member QFontListView * QFontDialogPrivate::familyList
+extern "C" Q_DECL_EXPORT
+QFontListView *ritual_get_18QFontDialogPrivate10familyList(
+    QFontDialogPrivate *self) {
+  return self->familyList;
+}
+
+//  writes the data member QFontListView * QFontDialogPrivate::familyList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate10familyList(
+    QFontDialogPrivate *self,
+    QFontListView *value) {
+  self->familyList = value;
+}
+
+//  reads the data member QLabel * QFontDialogPrivate::styleAccel
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_get_18QFontDialogPrivate10styleAccel(
+    QFontDialogPrivate *self) {
+  return self->styleAccel;
+}
+
+//  writes the data member QLabel * QFontDialogPrivate::styleAccel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate10styleAccel(
+    QFontDialogPrivate *self,
+    QLabel *value) {
+  self->styleAccel = value;
+}
+
+//  reads the data member QLineEdit * QFontDialogPrivate::styleEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_18QFontDialogPrivate9styleEdit(
+    QFontDialogPrivate *self) {
+  return self->styleEdit;
+}
+
+//  writes the data member QLineEdit * QFontDialogPrivate::styleEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate9styleEdit(
+    QFontDialogPrivate *self,
+    QLineEdit *value) {
+  self->styleEdit = value;
+}
+
+//  reads the data member QFontListView * QFontDialogPrivate::styleList
+extern "C" Q_DECL_EXPORT
+QFontListView *ritual_get_18QFontDialogPrivate9styleList(
+    QFontDialogPrivate *self) {
+  return self->styleList;
+}
+
+//  writes the data member QFontListView * QFontDialogPrivate::styleList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate9styleList(
+    QFontDialogPrivate *self,
+    QFontListView *value) {
+  self->styleList = value;
+}
+
+//  reads the data member QLabel * QFontDialogPrivate::sizeAccel
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_get_18QFontDialogPrivate9sizeAccel(QFontDialogPrivate *self) {
+  return self->sizeAccel;
+}
+
+//  writes the data member QLabel * QFontDialogPrivate::sizeAccel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate9sizeAccel(
+    QFontDialogPrivate *self,
+    QLabel *value) {
+  self->sizeAccel = value;
+}
+
+//  reads the data member QLineEdit * QFontDialogPrivate::sizeEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_18QFontDialogPrivate8sizeEdit(
+    QFontDialogPrivate *self) {
+  return self->sizeEdit;
+}
+
+//  writes the data member QLineEdit * QFontDialogPrivate::sizeEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate8sizeEdit(
+    QFontDialogPrivate *self,
+    QLineEdit *value) {
+  self->sizeEdit = value;
+}
+
+//  reads the data member QFontListView * QFontDialogPrivate::sizeList
+extern "C" Q_DECL_EXPORT
+QFontListView *ritual_get_18QFontDialogPrivate8sizeList(
+    QFontDialogPrivate *self) {
+  return self->sizeList;
+}
+
+//  writes the data member QFontListView * QFontDialogPrivate::sizeList
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate8sizeList(
+    QFontDialogPrivate *self,
+    QFontListView *value) {
+  self->sizeList = value;
+}
+
+//  reads the data member QGroupBox * QFontDialogPrivate::effects
+extern "C" Q_DECL_EXPORT
+QGroupBox *ritual_get_18QFontDialogPrivate7effects(
+    QFontDialogPrivate *self) {
+  return self->effects;
+}
+
+//  writes the data member QGroupBox * QFontDialogPrivate::effects
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate7effects(
+    QFontDialogPrivate *self,
+    QGroupBox *value) {
+  self->effects = value;
+}
+
+//  reads the data member QCheckBox * QFontDialogPrivate::strikeout
+extern "C" Q_DECL_EXPORT
+QCheckBox *ritual_get_18QFontDialogPrivate9strikeout(
+    QFontDialogPrivate *self) {
+  return self->strikeout;
+}
+
+//  writes the data member QCheckBox * QFontDialogPrivate::strikeout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate9strikeout(
+    QFontDialogPrivate *self,
+    QCheckBox *value) {
+  self->strikeout = value;
+}
+
+//  reads the data member QCheckBox * QFontDialogPrivate::underline
+extern "C" Q_DECL_EXPORT
+QCheckBox *ritual_get_18QFontDialogPrivate9underline(
+    QFontDialogPrivate *self) {
+  return self->underline;
+}
+
+//  writes the data member QCheckBox * QFontDialogPrivate::underline
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate9underline(
+    QFontDialogPrivate *self,
+    QCheckBox *value) {
+  self->underline = value;
+}
+
+//  reads the data member QComboBox * QFontDialogPrivate::color
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_18QFontDialogPrivate5color(QFontDialogPrivate *self) {
+  return self->color;
+}
+
+//  writes the data member QComboBox * QFontDialogPrivate::color
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate5color(
+    QFontDialogPrivate *self,
+    QComboBox *value) {
+  self->color = value;
+}
+
+//  reads the data member QGroupBox * QFontDialogPrivate::sample
+extern "C" Q_DECL_EXPORT
+QGroupBox *ritual_get_18QFontDialogPrivate6sample(QFontDialogPrivate *self) {
+  return self->sample;
+}
+
+//  writes the data member QGroupBox * QFontDialogPrivate::sample
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate6sample(
+    QFontDialogPrivate *self,
+    QGroupBox *value) {
+  self->sample = value;
+}
+
+//  reads the data member QLineEdit * QFontDialogPrivate::sampleEdit
+extern "C" Q_DECL_EXPORT
+QLineEdit *ritual_get_18QFontDialogPrivate10sampleEdit(
+    QFontDialogPrivate *self) {
+  return self->sampleEdit;
+}
+
+//  writes the data member QLineEdit * QFontDialogPrivate::sampleEdit
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate10sampleEdit(
+    QFontDialogPrivate *self,
+    QLineEdit *value) {
+  self->sampleEdit = value;
+}
+
+//  reads the data member QLabel * QFontDialogPrivate::writingSystemAccel
+extern "C" Q_DECL_EXPORT
+QLabel *ritual_get_18QFontDialogPrivate18writingSystemAccel(
+    QFontDialogPrivate *self) {
+  return self->writingSystemAccel;
+}
+
+//  writes the data member QLabel * QFontDialogPrivate::writingSystemAccel
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate18writingSystemAccel(
+    QFontDialogPrivate *self,
+    QLabel *value) {
+  self->writingSystemAccel = value;
+}
+
+//  reads the data member QComboBox * QFontDialogPrivate::writingSystemCombo
+extern "C" Q_DECL_EXPORT
+QComboBox *ritual_get_18QFontDialogPrivate18writingSystemCombo(
+    QFontDialogPrivate *self) {
+  return self->writingSystemCombo;
+}
+
+//  writes the data member QComboBox * QFontDialogPrivate::writingSystemCombo
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate18writingSystemCombo(
+    QFontDialogPrivate *self,
+    QComboBox *value) {
+  self->writingSystemCombo = value;
+}
+
+//  reads the data member QBoxLayout * QFontDialogPrivate::buttonLayout
+extern "C" Q_DECL_EXPORT
+QBoxLayout *ritual_get_18QFontDialogPrivate12buttonLayout(
+    QFontDialogPrivate *self) {
+  return self->buttonLayout;
+}
+
+//  writes the data member QBoxLayout * QFontDialogPrivate::buttonLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate12buttonLayout(
+    QFontDialogPrivate *self,
+    QBoxLayout *value) {
+  self->buttonLayout = value;
+}
+
+//  reads the data member QBoxLayout * QFontDialogPrivate::effectsLayout
+extern "C" Q_DECL_EXPORT
+QBoxLayout *ritual_get_18QFontDialogPrivate13effectsLayout(
+    QFontDialogPrivate *self) {
+  return self->effectsLayout;
+}
+
+//  writes the data member QBoxLayout * QFontDialogPrivate::effectsLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate13effectsLayout(
+    QFontDialogPrivate *self,
+    QBoxLayout *value) {
+  self->effectsLayout = value;
+}
+
+//  reads the data member QBoxLayout * QFontDialogPrivate::sampleLayout
+extern "C" Q_DECL_EXPORT
+QBoxLayout *ritual_get_18QFontDialogPrivate12sampleLayout(
+    QFontDialogPrivate *self) {
+  return self->sampleLayout;
+}
+
+//  writes the data member QBoxLayout * QFontDialogPrivate::sampleLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate12sampleLayout(
+    QFontDialogPrivate *self,
+    QBoxLayout *value) {
+  self->sampleLayout = value;
+}
+
+//  reads the data member QBoxLayout * QFontDialogPrivate::sampleEditLayout
+extern "C" Q_DECL_EXPORT
+QBoxLayout *ritual_get_18QFontDialogPrivate16sampleEditLayout(
+    QFontDialogPrivate *self) {
+  return self->sampleEditLayout;
+}
+
+//  writes the data member QBoxLayout * QFontDialogPrivate::sampleEditLayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate16sampleEditLayout(
+    QFontDialogPrivate *self,
+    QBoxLayout *value) {
+  self->sampleEditLayout = value;
+}
+
+//  reads the data member QDialogButtonBox * QFontDialogPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+QDialogButtonBox *ritual_get_18QFontDialogPrivate9buttonBox(
+    QFontDialogPrivate *self) {
+  return self->buttonBox;
+}
+
+//  writes the data member QDialogButtonBox * QFontDialogPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate9buttonBox(
+    QFontDialogPrivate *self,
+    QDialogButtonBox *value) {
+  self->buttonBox = value;
+}
+
+//  reads the data member QString QFontDialogPrivate::family
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QFontDialogPrivate6family(QFontDialogPrivate *self) {
+  return new QString(self->family);
+}
+
+//  writes the data member QString QFontDialogPrivate::family
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate6family(
+    QFontDialogPrivate *self,
+    const QString *value) {
+  self->family = *value;
+}
+
+//  reads the data member QFontDatabase::WritingSystem
+//      QFontDialogPrivate::writingSystem
+extern "C" Q_DECL_EXPORT
+QFontDatabase::WritingSystem ritual_get_18QFontDialogPrivate13writingSystem(
+    QFontDialogPrivate *self) {
+  return self->writingSystem;
+}
+
+//  writes the data member QFontDatabase::WritingSystem
+//      QFontDialogPrivate::writingSystem
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate13writingSystem(
+    QFontDialogPrivate *self,
+    QFontDatabase::WritingSystem value) {
+  self->writingSystem = value;
+}
+
+//  reads the data member QString QFontDialogPrivate::style
+extern "C" Q_DECL_EXPORT
+QString *ritual_get_18QFontDialogPrivate5style(QFontDialogPrivate *self) {
+  return new QString(self->style);
+}
+
+//  writes the data member QString QFontDialogPrivate::style
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate5style(
+    QFontDialogPrivate *self,
+    const QString *value) {
+  self->style = *value;
+}
+
+//  reads the data member int QFontDialogPrivate::size
+extern "C" Q_DECL_EXPORT
+int ritual_get_18QFontDialogPrivate4size(QFontDialogPrivate *self) {
+  return self->size;
+}
+
+//  writes the data member int QFontDialogPrivate::size
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate4size(
+    QFontDialogPrivate *self,
+    int value) {
+  self->size = value;
+}
+
+//  reads the data member bool QFontDialogPrivate::smoothScalable
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QFontDialogPrivate14smoothScalable(
+    QFontDialogPrivate *self) {
+  return self->smoothScalable;
+}
+
+//  writes the data member bool QFontDialogPrivate::smoothScalable
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate14smoothScalable(
+    QFontDialogPrivate *self,
+    bool value) {
+  self->smoothScalable = value;
+}
+
+//  reads the data member QFont QFontDialogPrivate::selectedFont
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_18QFontDialogPrivate12selectedFont(
+    QFontDialogPrivate *self) {
+  return &self->selectedFont;
+}
+
+//  writes the data member QFont QFontDialogPrivate::selectedFont
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate12selectedFont(
+    QFontDialogPrivate *self,
+    const QFont *value) {
+  self->selectedFont = *value;
+}
+
+//  reads the data member QByteArray
+//      QFontDialogPrivate::memberToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_get_18QFontDialogPrivate25memberToDisconnectOnClose(
+    QFontDialogPrivate *self) {
+  return &self->memberToDisconnectOnClose;
+}
+
+//  writes the data member QByteArray
+//      QFontDialogPrivate::memberToDisconnectOnClose
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate25memberToDisconnectOnClose(
+    QFontDialogPrivate *self,
+    const QByteArray *value) {
+  self->memberToDisconnectOnClose = *value;
+}
+
+//  reads the data member bool QFontDialogPrivate::optionsExplicitlySet
+extern "C" Q_DECL_EXPORT
+bool ritual_get_18QFontDialogPrivate20optionsExplicitlySet(
+    QFontDialogPrivate *self) {
+  return self->optionsExplicitlySet;
+}
+
+//  writes the data member bool QFontDialogPrivate::optionsExplicitlySet
+extern "C" Q_DECL_EXPORT
+void ritual_set_18QFontDialogPrivate20optionsExplicitlySet(
+    QFontDialogPrivate *self,
+    bool value) {
+  self->optionsExplicitlySet = value;
+}
+
+#endif  // QT_CONFIG(fontdialog)
+#endif  // QT_CONFIG(fontdialog)

@@ -64,6 +64,24 @@
     ],
     "ritual_drop_QAbstractItemModelSourceAdapter__QList_QtPrivate_IndexValuePair": [
       "nothing", "address"
+    ],
+    "ritual_get_31QAbstractItemModelSourceAdapter7m_model": [
+      "address", "address"
+    ],
+    "ritual_set_31QAbstractItemModelSourceAdapter7m_model": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QAbstractItemModelSourceAdapter16m_selectionModel": [
+      "address", "address"
+    ],
+    "ritual_set_31QAbstractItemModelSourceAdapter16m_selectionModel": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_31QAbstractItemModelSourceAdapter16m_availableRoles": [
+      "address", "address"
+    ],
+    "ritual_set_31QAbstractItemModelSourceAdapter16m_availableRoles": [
+      "nothing", "address", "address"
     ]
   }
 }

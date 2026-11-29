@@ -15,6 +15,14 @@
     "ritual_ZN14QShaderPrivate12qtQsbVersionEN7QShader23SerializedFormatVersionE": [
       "int", "int"
     ],
-    "ritual_ZN14QShaderPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN14QShaderPrivateD1Ev": ["nothing", "address"],
+    "ritual_get_14QShaderPrivate3ref": ["address", "address"],
+    "ritual_set_14QShaderPrivate3ref": ["nothing", "address", "address"],
+    "ritual_get_14QShaderPrivate10qsbVersion": ["int", "address"],
+    "ritual_set_14QShaderPrivate10qsbVersion": ["nothing", "address", "int"],
+    "ritual_get_14QShaderPrivate5stage": ["int", "address"],
+    "ritual_set_14QShaderPrivate5stage": ["nothing", "address", "int"],
+    "ritual_get_14QShaderPrivate4desc": ["address", "address"],
+    "ritual_set_14QShaderPrivate4desc": ["nothing", "address", "address"]
   }
 }

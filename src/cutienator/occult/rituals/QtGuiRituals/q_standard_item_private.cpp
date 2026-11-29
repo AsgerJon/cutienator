@@ -661,3 +661,143 @@ void ritual_drop_QStandardItemPrivate__std_pair_int_int(
 
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(standarditemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+
+//  QStandardItemPrivate::QStandardItemPrivate(const QStandardItemPrivate
+//      &other)
+extern "C" Q_DECL_EXPORT
+QStandardItemPrivate *ritual_ZN20QStandardItemPrivateC1ERKS_(
+    const QStandardItemPrivate *other) {
+  return new QStandardItemPrivate(*other);
+}
+
+//  reads the data member QStandardItemModel * QStandardItemPrivate::model
+extern "C" Q_DECL_EXPORT
+QStandardItemModel *ritual_get_20QStandardItemPrivate5model(
+    QStandardItemPrivate *self) {
+  return self->model;
+}
+
+//  writes the data member QStandardItemModel * QStandardItemPrivate::model
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate5model(
+    QStandardItemPrivate *self,
+    QStandardItemModel *value) {
+  self->model = value;
+}
+
+//  reads the data member QStandardItem * QStandardItemPrivate::parent
+extern "C" Q_DECL_EXPORT
+QStandardItem *ritual_get_20QStandardItemPrivate6parent(
+    QStandardItemPrivate *self) {
+  return self->parent;
+}
+
+//  writes the data member QStandardItem * QStandardItemPrivate::parent
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate6parent(
+    QStandardItemPrivate *self,
+    QStandardItem *value) {
+  self->parent = value;
+}
+
+//  reads the data member QList<QStandardItemData>
+//      QStandardItemPrivate::values
+extern "C" Q_DECL_EXPORT
+QList<QStandardItemData> *ritual_get_20QStandardItemPrivate6values(
+    QStandardItemPrivate *self) {
+  return &self->values;
+}
+
+//  writes the data member QList<QStandardItemData>
+//      QStandardItemPrivate::values
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate6values(
+    QStandardItemPrivate *self,
+    const QList<QStandardItemData> *value) {
+  self->values = *value;
+}
+
+//  reads the data member QList<QStandardItem *>
+//      QStandardItemPrivate::children
+extern "C" Q_DECL_EXPORT
+QList<QStandardItem *> *ritual_get_20QStandardItemPrivate8children(
+    QStandardItemPrivate *self) {
+  return &self->children;
+}
+
+//  writes the data member QList<QStandardItem *>
+//      QStandardItemPrivate::children
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate8children(
+    QStandardItemPrivate *self,
+    const QList<QStandardItem *> *value) {
+  self->children = *value;
+}
+
+//  reads the data member int QStandardItemPrivate::rows
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStandardItemPrivate4rows(QStandardItemPrivate *self) {
+  return self->rows;
+}
+
+//  writes the data member int QStandardItemPrivate::rows
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate4rows(
+    QStandardItemPrivate *self,
+    int value) {
+  self->rows = value;
+}
+
+//  reads the data member int QStandardItemPrivate::columns
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStandardItemPrivate7columns(QStandardItemPrivate *self) {
+  return self->columns;
+}
+
+//  writes the data member int QStandardItemPrivate::columns
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate7columns(
+    QStandardItemPrivate *self,
+    int value) {
+  self->columns = value;
+}
+
+//  reads the data member QStandardItem * QStandardItemPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+QStandardItem *ritual_get_20QStandardItemPrivate5q_ptr(
+    QStandardItemPrivate *self) {
+  return self->q_ptr;
+}
+
+//  writes the data member QStandardItem * QStandardItemPrivate::q_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate5q_ptr(
+    QStandardItemPrivate *self,
+    QStandardItem *value) {
+  self->q_ptr = value;
+}
+
+//  reads the data member int QStandardItemPrivate::lastKnownIndex
+extern "C" Q_DECL_EXPORT
+int ritual_get_20QStandardItemPrivate14lastKnownIndex(
+    QStandardItemPrivate *self) {
+  return self->lastKnownIndex;
+}
+
+//  writes the data member int QStandardItemPrivate::lastKnownIndex
+extern "C" Q_DECL_EXPORT
+void ritual_set_20QStandardItemPrivate14lastKnownIndex(
+    QStandardItemPrivate *self,
+    int value) {
+  self->lastKnownIndex = value;
+}
+
+#endif  // QT_CONFIG(standarditemmodel)
+#endif  // QT_CONFIG(standarditemmodel)

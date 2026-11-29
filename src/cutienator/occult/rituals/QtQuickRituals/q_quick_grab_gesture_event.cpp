@@ -234,3 +234,57 @@ void ritual_drop_QQuickGrabGestureEvent__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qobject.h>
+#include <QtCore/qlist.h>
+
+//  reads the data member bool QQuickGrabGestureEvent::_grab
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QQuickGrabGestureEvent5_grab(
+    QQuickGrabGestureEvent *self) {
+  return self->_grab;
+}
+
+//  writes the data member bool QQuickGrabGestureEvent::_grab
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickGrabGestureEvent5_grab(
+    QQuickGrabGestureEvent *self,
+    bool value) {
+  self->_grab = value;
+}
+
+//  reads the data member qreal QQuickGrabGestureEvent::_dragThreshold
+extern "C" Q_DECL_EXPORT
+qreal ritual_get_22QQuickGrabGestureEvent14_dragThreshold(
+    QQuickGrabGestureEvent *self) {
+  return self->_dragThreshold;
+}
+
+//  writes the data member qreal QQuickGrabGestureEvent::_dragThreshold
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickGrabGestureEvent14_dragThreshold(
+    QQuickGrabGestureEvent *self,
+    qreal value) {
+  self->_dragThreshold = value;
+}
+
+//  reads the data member QList<QObject *>
+//      QQuickGrabGestureEvent::_touchPoints
+extern "C" Q_DECL_EXPORT
+QList<QObject *> *ritual_get_22QQuickGrabGestureEvent12_touchPoints(
+    QQuickGrabGestureEvent *self) {
+  return &self->_touchPoints;
+}
+
+//  writes the data member QList<QObject *>
+//      QQuickGrabGestureEvent::_touchPoints
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QQuickGrabGestureEvent12_touchPoints(
+    QQuickGrabGestureEvent *self,
+    const QList<QObject *> *value) {
+  self->_touchPoints = *value;
+}

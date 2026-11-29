@@ -16,17 +16,20 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from ..QtCore import QList, QObjectPrivate
+from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QThread
   from . import QHttpMultiPart, QNetworkAccessManager, QNetworkProxy
-  from . import QNetworkProxyQuery, QNetworkReply, QNetworkRequest, QSslError
+  from . import QNetworkProxyQuery, QNetworkReply, QSslError
   from . import QSslPreSharedKeyAuthenticator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
@@ -36,7 +39,6 @@ else:
   QNetworkAccessManager = WAIT['QNetworkAccessManager']
   QNetworkProxyQuery = WAIT['QNetworkProxyQuery']
   QNetworkReply = WAIT['QNetworkReply']
-  QNetworkRequest = WAIT['QNetworkRequest']
   QSslError = WAIT['QSslError']
   QSslPreSharedKeyAuthenticator = WAIT['QSslPreSharedKeyAuthenticator']
 
@@ -63,7 +65,11 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   '_q_replySslErrors', '_q_replyPreSharedKeyAuthenticationRequired',
   'postProcess', 'createCookieJar', 'queryProxy', 'prepareMultipart',
   'clearConnectionCache', 'q_func'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  out of a function of another class that gives one back. The data members of
+  Qt's QNetworkAccessManagerPrivate that Python can read are attributes, 11
+  in all: 'networkCache', 'cookieJar', 'thread', 'proxy', 'proxyFactory',
+  'cookieJarCreated', 'defaultAccessControl', 'redirectPolicy', 'stsCache',
+  'stsEnabled', 'autoDeleteReplies'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,6 +79,9 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   - Qt's 'const QNetworkAccessManager *QNetworkAccessManagerPrivate::q_func()
     const': takes in Python what 'QNetworkAccessManager
     *QNetworkAccessManagerPrivate::q_func()' takes.
+  - Qt's 'reads the data member std::chrono::milliseconds
+    QNetworkAccessManagerPrivate::transferTimeout': gives a type Python has
+    no way to take yet.
 
   What has no ritual
   ------------------
@@ -149,6 +158,22 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QNetworkAccessManagerPrivate, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  networkCache = Field()
+  cookieJar = Field()
+  thread = Field()
+  proxy = Field()
+  proxyFactory = Field()
+  cookieJarCreated = Field()
+  defaultAccessControl = Field()
+  redirectPolicy = Field()
+  stsCache = Field()
+  stsEnabled = Field()
+  autoDeleteReplies = Field()
 
   #  Virtual Variables
 
@@ -156,9 +181,337 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @networkCache.GET
+  def _getNetworkCache(self) -> Optional[QAbstractNetworkCache]:
+    """
+    Reads Qt's data member 'QAbstractNetworkCache *
+    QNetworkAccessManagerPrivate::networkCache'.
+    """
+    #  reads the data member QAbstractNetworkCache *
+    #      QNetworkAccessManagerPrivate::networkCache
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate12networkCache',
+    )
+    from . import QAbstractNetworkCache
+    return QAbstractNetworkCache._cuteAt(address)
+
+  @cookieJar.GET
+  def _getCookieJar(self) -> Optional[QNetworkCookieJar]:
+    """
+    Reads Qt's data member 'QNetworkCookieJar *
+    QNetworkAccessManagerPrivate::cookieJar'.
+    """
+    #  reads the data member QNetworkCookieJar *
+    #      QNetworkAccessManagerPrivate::cookieJar
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate9cookieJar',
+    )
+    from . import QNetworkCookieJar
+    return QNetworkCookieJar._cuteAt(address)
+
+  @thread.GET
+  def _getThread(self) -> Optional[QThread]:
+    """
+    Reads Qt's data member 'QThread * QNetworkAccessManagerPrivate::thread'.
+    """
+    #  reads the data member QThread * QNetworkAccessManagerPrivate::thread
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate6thread',
+    )
+    from ..QtCore import QThread
+    return QThread._cuteAt(address)
+
+  @proxy.GET
+  def _getProxy(self) -> QNetworkProxy:
+    """
+    Reads Qt's data member 'QNetworkProxy
+    QNetworkAccessManagerPrivate::proxy' in place: what it gives stands for
+    the member itself, and a change made through it changes this
+    QNetworkAccessManagerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QNetworkProxy
+    #      QNetworkAccessManagerPrivate::proxy
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate5proxy',
+    )
+    from . import QNetworkProxy
+    return QNetworkProxy._cuteInside(address, self)
+
+  @proxyFactory.GET
+  def _getProxyFactory(self) -> Optional[QNetworkProxyFactory]:
+    """
+    Reads Qt's data member 'QNetworkProxyFactory *
+    QNetworkAccessManagerPrivate::proxyFactory'.
+    """
+    #  reads the data member QNetworkProxyFactory *
+    #      QNetworkAccessManagerPrivate::proxyFactory
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate12proxyFactory',
+    )
+    from . import QNetworkProxyFactory
+    return QNetworkProxyFactory._cuteAt(address)
+
+  @cookieJarCreated.GET
+  def _getCookieJarCreated(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkAccessManagerPrivate::cookieJarCreated'.
+    """
+    #  reads the data member bool
+    #      QNetworkAccessManagerPrivate::cookieJarCreated
+    return self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate16cookieJarCreated',
+    )
+
+  @defaultAccessControl.GET
+  def _getDefaultAccessControl(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkAccessManagerPrivate::defaultAccessControl'.
+    """
+    #  reads the data member bool
+    #      QNetworkAccessManagerPrivate::defaultAccessControl
+    return self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate20defaultAccessControl',
+    )
+
+  @redirectPolicy.GET
+  def _getRedirectPolicy(self) -> QNetworkRequest.RedirectPolicy:
+    """
+    Reads Qt's data member 'QNetworkRequest::RedirectPolicy
+    QNetworkAccessManagerPrivate::redirectPolicy'.
+    """
+    #  reads the data member QNetworkRequest::RedirectPolicy
+    #      QNetworkAccessManagerPrivate::redirectPolicy
+    return QNetworkRequest.RedirectPolicy(self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate14redirectPolicy',
+    ))
+
+  @stsCache.GET
+  def _getStsCache(self) -> QHstsCache:
+    """
+    Reads Qt's data member 'QHstsCache
+    QNetworkAccessManagerPrivate::stsCache' in place: what it gives stands
+    for the member itself, and a change made through it changes this
+    QNetworkAccessManagerPrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QHstsCache
+    #      QNetworkAccessManagerPrivate::stsCache
+    address = self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate8stsCache',
+    )
+    from . import QHstsCache
+    return QHstsCache._cuteInside(address, self)
+
+  @stsEnabled.GET
+  def _getStsEnabled(self) -> bool:
+    """
+    Reads Qt's data member 'bool QNetworkAccessManagerPrivate::stsEnabled'.
+    """
+    #  reads the data member bool QNetworkAccessManagerPrivate::stsEnabled
+    return self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate10stsEnabled',
+    )
+
+  @autoDeleteReplies.GET
+  def _getAutoDeleteReplies(self) -> bool:
+    """
+    Reads Qt's data member 'bool
+    QNetworkAccessManagerPrivate::autoDeleteReplies'.
+    """
+    #  reads the data member bool
+    #      QNetworkAccessManagerPrivate::autoDeleteReplies
+    return self.uglySide.call(
+        'ritual_get_28QNetworkAccessManagerPrivate17autoDeleteReplies',
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @networkCache.SET
+  def _setNetworkCache(self, value: QAbstractNetworkCache) -> None:
+    """
+    Writes Qt's data member 'QAbstractNetworkCache *
+    QNetworkAccessManagerPrivate::networkCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QAbstractNetworkCache
+    if not isinstance(value, (QAbstractNetworkCache, NoneType)):
+      raise TypeException(
+          'networkCache', value, QAbstractNetworkCache, NoneType)
+    #  writes the data member QAbstractNetworkCache *
+    #      QNetworkAccessManagerPrivate::networkCache
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate12networkCache',
+        self._addressOf(value),
+    )
+
+  @cookieJar.SET
+  def _setCookieJar(self, value: QNetworkCookieJar) -> None:
+    """
+    Writes Qt's data member 'QNetworkCookieJar *
+    QNetworkAccessManagerPrivate::cookieJar'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNetworkCookieJar
+    if not isinstance(value, (QNetworkCookieJar, NoneType)):
+      raise TypeException('cookieJar', value, QNetworkCookieJar, NoneType)
+    #  writes the data member QNetworkCookieJar *
+    #      QNetworkAccessManagerPrivate::cookieJar
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate9cookieJar',
+        self._addressOf(value),
+    )
+
+  @thread.SET
+  def _setThread(self, value: QThread) -> None:
+    """
+    Writes Qt's data member 'QThread * QNetworkAccessManagerPrivate::thread'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QThread
+    if not isinstance(value, (QThread, NoneType)):
+      raise TypeException('thread', value, QThread, NoneType)
+    #  writes the data member QThread * QNetworkAccessManagerPrivate::thread
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate6thread',
+        self._addressOf(value),
+    )
+
+  @proxy.SET
+  def _setProxy(self, value: QNetworkProxy) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxy
+    QNetworkAccessManagerPrivate::proxy'. Anything but what the member holds
+    is refused with 'TypeException'.
+    """
+    from . import QNetworkProxy
+    if not isinstance(value, QNetworkProxy):
+      raise TypeException('proxy', value, QNetworkProxy)
+    #  writes the data member QNetworkProxy
+    #      QNetworkAccessManagerPrivate::proxy
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate5proxy',
+        self._valueOf(value),
+    )
+
+  @proxyFactory.SET
+  def _setProxyFactory(self, value: QNetworkProxyFactory) -> None:
+    """
+    Writes Qt's data member 'QNetworkProxyFactory *
+    QNetworkAccessManagerPrivate::proxyFactory'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QNetworkProxyFactory
+    if not isinstance(value, (QNetworkProxyFactory, NoneType)):
+      raise TypeException(
+          'proxyFactory', value, QNetworkProxyFactory, NoneType)
+    #  writes the data member QNetworkProxyFactory *
+    #      QNetworkAccessManagerPrivate::proxyFactory
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate12proxyFactory',
+        self._addressOf(value),
+    )
+
+  @cookieJarCreated.SET
+  def _setCookieJarCreated(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkAccessManagerPrivate::cookieJarCreated'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('cookieJarCreated', value, bool)
+    #  writes the data member bool
+    #      QNetworkAccessManagerPrivate::cookieJarCreated
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate16cookieJarCreated', value,
+    )
+
+  @defaultAccessControl.SET
+  def _setDefaultAccessControl(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkAccessManagerPrivate::defaultAccessControl'. Anything but what
+    the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('defaultAccessControl', value, bool)
+    #  writes the data member bool
+    #      QNetworkAccessManagerPrivate::defaultAccessControl
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate20defaultAccessControl',
+        value,
+    )
+
+  @redirectPolicy.SET
+  def _setRedirectPolicy(
+      self,
+      value: QNetworkRequest.RedirectPolicy,
+  ) -> None:
+    """
+    Writes Qt's data member 'QNetworkRequest::RedirectPolicy
+    QNetworkAccessManagerPrivate::redirectPolicy'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QNetworkRequest.RedirectPolicy):
+      raise TypeException(
+          'redirectPolicy', value, QNetworkRequest.RedirectPolicy)
+    #  writes the data member QNetworkRequest::RedirectPolicy
+    #      QNetworkAccessManagerPrivate::redirectPolicy
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate14redirectPolicy',
+        value.value,
+    )
+
+  @stsCache.SET
+  def _setStsCache(self, value: QHstsCache) -> None:
+    """
+    Writes Qt's data member 'QHstsCache
+    QNetworkAccessManagerPrivate::stsCache'. Anything but what the member
+    holds is refused with 'TypeException'.
+    """
+    from . import QHstsCache
+    if not isinstance(value, QHstsCache):
+      raise TypeException('stsCache', value, QHstsCache)
+    #  writes the data member QHstsCache
+    #      QNetworkAccessManagerPrivate::stsCache
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate8stsCache',
+        self._valueOf(value),
+    )
+
+  @stsEnabled.SET
+  def _setStsEnabled(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QNetworkAccessManagerPrivate::stsEnabled'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('stsEnabled', value, bool)
+    #  writes the data member bool QNetworkAccessManagerPrivate::stsEnabled
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate10stsEnabled', value,
+    )
+
+  @autoDeleteReplies.SET
+  def _setAutoDeleteReplies(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool
+    QNetworkAccessManagerPrivate::autoDeleteReplies'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('autoDeleteReplies', value, bool)
+    #  writes the data member bool
+    #      QNetworkAccessManagerPrivate::autoDeleteReplies
+    self.uglySide.call(
+        'ritual_set_28QNetworkAccessManagerPrivate17autoDeleteReplies',
+        value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -467,7 +820,6 @@ class QNetworkAccessManagerPrivate(QObjectPrivate):
         'workRequestP14QHttpMultiPart',
         self._valueOf(request), self._addressOf(multiPart),
     )
-    from . import QNetworkRequest
     return QNetworkRequest._cuteOwning(address)
 
   def q_func(self) -> Optional[QNetworkAccessManager]:

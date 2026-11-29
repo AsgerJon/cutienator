@@ -13,3 +13,67 @@ void ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupD1Ev(
     QV4::Moth::Instr::instr_CallGlobalLookup *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::Moth::Instr::instr_CallGlobalLookup::instr_CallGlobalLookup()
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CallGlobalLookup *ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1Ev() {
+  return new QV4::Moth::Instr::instr_CallGlobalLookup();
+}
+
+//  QV4::Moth::Instr::instr_CallGlobalLookup::instr_CallGlobalLookup(const
+//      QV4::Moth::Instr::instr_CallGlobalLookup &other)
+extern "C" Q_DECL_EXPORT
+QV4::Moth::Instr::instr_CallGlobalLookup *ritual_ZN3QV44Moth5Instr22instr_CallGlobalLookupC1ERKS2_(
+    const QV4::Moth::Instr::instr_CallGlobalLookup *other) {
+  return new QV4::Moth::Instr::instr_CallGlobalLookup(*other);
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_CallGlobalLookup::index
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr22instr_CallGlobalLookup5index(
+    QV4::Moth::Instr::instr_CallGlobalLookup *self) {
+  return self->index;
+}
+
+//  writes the data member int
+//      QV4::Moth::Instr::instr_CallGlobalLookup::index
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr22instr_CallGlobalLookup5index(
+    QV4::Moth::Instr::instr_CallGlobalLookup *self,
+    int value) {
+  self->index = value;
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_CallGlobalLookup::argc
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr22instr_CallGlobalLookup4argc(
+    QV4::Moth::Instr::instr_CallGlobalLookup *self) {
+  return self->argc;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_CallGlobalLookup::argc
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr22instr_CallGlobalLookup4argc(
+    QV4::Moth::Instr::instr_CallGlobalLookup *self,
+    int value) {
+  self->argc = value;
+}
+
+//  reads the data member int QV4::Moth::Instr::instr_CallGlobalLookup::argv
+extern "C" Q_DECL_EXPORT
+int ritual_get_3QV44Moth5Instr22instr_CallGlobalLookup4argv(
+    QV4::Moth::Instr::instr_CallGlobalLookup *self) {
+  return self->argv;
+}
+
+//  writes the data member int QV4::Moth::Instr::instr_CallGlobalLookup::argv
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV44Moth5Instr22instr_CallGlobalLookup4argv(
+    QV4::Moth::Instr::instr_CallGlobalLookup *self,
+    int value) {
+  self->argv = value;
+}

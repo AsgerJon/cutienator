@@ -54,6 +54,18 @@
     ],
     "ritual_ZN15DeclarativeAxes17axisYRightChangedEP13QAbstractAxis": [
       "nothing", "address", "address"
+    ],
+    "ritual_get_15DeclarativeAxes7m_axisX": ["address", "address"],
+    "ritual_set_15DeclarativeAxes7m_axisX": ["nothing", "address", "address"],
+    "ritual_get_15DeclarativeAxes7m_axisY": ["address", "address"],
+    "ritual_set_15DeclarativeAxes7m_axisY": ["nothing", "address", "address"],
+    "ritual_get_15DeclarativeAxes10m_axisXTop": ["address", "address"],
+    "ritual_set_15DeclarativeAxes10m_axisXTop": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_15DeclarativeAxes12m_axisYRight": ["address", "address"],
+    "ritual_set_15DeclarativeAxes12m_axisYRight": [
+      "nothing", "address", "address"
     ]
   }
 }

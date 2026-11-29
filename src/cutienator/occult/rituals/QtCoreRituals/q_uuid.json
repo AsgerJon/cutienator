@@ -63,6 +63,13 @@
     ],
     "ritual_ZN5QUuid12createUuidV5IvEES_RKS_RK7QString": [
       "address", "address", "text"
-    ]
+    ],
+    "ritual_ZN5QUuidC1ERKS_": ["address", "address"],
+    "ritual_get_5QUuid5data1": ["unsigned int", "address"],
+    "ritual_set_5QUuid5data1": ["nothing", "address", "unsigned int"],
+    "ritual_get_5QUuid5data2": ["unsigned short", "address"],
+    "ritual_set_5QUuid5data2": ["nothing", "address", "unsigned short"],
+    "ritual_get_5QUuid5data3": ["unsigned short", "address"],
+    "ritual_set_5QUuid5data3": ["nothing", "address", "unsigned short"]
   }
 }

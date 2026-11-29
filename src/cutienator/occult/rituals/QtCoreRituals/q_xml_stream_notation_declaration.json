@@ -29,6 +29,25 @@
     "ritual_list_at_QXmlStreamNotationDeclaration": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QXmlStreamNotationDeclaration": ["nothing", "address"]
+    "ritual_list_drop_QXmlStreamNotationDeclaration": ["nothing", "address"],
+    "ritual_ZN29QXmlStreamNotationDeclarationC1ERKS_": ["address", "address"],
+    "ritual_get_29QXmlStreamNotationDeclaration6m_name": [
+      "address", "address"
+    ],
+    "ritual_set_29QXmlStreamNotationDeclaration6m_name": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QXmlStreamNotationDeclaration10m_systemId": [
+      "address", "address"
+    ],
+    "ritual_set_29QXmlStreamNotationDeclaration10m_systemId": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_29QXmlStreamNotationDeclaration10m_publicId": [
+      "address", "address"
+    ],
+    "ritual_set_29QXmlStreamNotationDeclaration10m_publicId": [
+      "nothing", "address", "address"
+    ]
   }
 }

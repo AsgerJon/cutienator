@@ -192,3 +192,58 @@ void ritual_ZN26QProtobufSelfcheckIteratorD1Ev(
     QProtobufSelfcheckIterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QByteArrayView::const_iterator
+//      QProtobufSelfcheckIterator::m_containerBegin
+extern "C" Q_DECL_EXPORT
+QByteArrayView::const_iterator ritual_get_26QProtobufSelfcheckIterator16m_containerBegin(
+    QProtobufSelfcheckIterator *self) {
+  return self->m_containerBegin;
+}
+
+//  writes the data member QByteArrayView::const_iterator
+//      QProtobufSelfcheckIterator::m_containerBegin
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSelfcheckIterator16m_containerBegin(
+    QProtobufSelfcheckIterator *self,
+    QByteArrayView::const_iterator value) {
+  self->m_containerBegin = value;
+}
+
+//  reads the data member QByteArrayView::const_iterator
+//      QProtobufSelfcheckIterator::m_containerEnd
+extern "C" Q_DECL_EXPORT
+QByteArrayView::const_iterator ritual_get_26QProtobufSelfcheckIterator14m_containerEnd(
+    QProtobufSelfcheckIterator *self) {
+  return self->m_containerEnd;
+}
+
+//  writes the data member QByteArrayView::const_iterator
+//      QProtobufSelfcheckIterator::m_containerEnd
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSelfcheckIterator14m_containerEnd(
+    QProtobufSelfcheckIterator *self,
+    QByteArrayView::const_iterator value) {
+  self->m_containerEnd = value;
+}
+
+//  reads the data member QByteArrayView::const_iterator
+//      QProtobufSelfcheckIterator::m_it
+extern "C" Q_DECL_EXPORT
+QByteArrayView::const_iterator ritual_get_26QProtobufSelfcheckIterator4m_it(
+    QProtobufSelfcheckIterator *self) {
+  return self->m_it;
+}
+
+//  writes the data member QByteArrayView::const_iterator
+//      QProtobufSelfcheckIterator::m_it
+extern "C" Q_DECL_EXPORT
+void ritual_set_26QProtobufSelfcheckIterator4m_it(
+    QProtobufSelfcheckIterator *self,
+    QByteArrayView::const_iterator value) {
+  self->m_it = value;
+}

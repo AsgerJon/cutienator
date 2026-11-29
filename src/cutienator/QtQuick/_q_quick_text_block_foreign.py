@@ -14,7 +14,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 
 class QQuickTextBlockForeign(CuteMixin, metaclass=MetaCute):
@@ -29,8 +33,8 @@ class QQuickTextBlockForeign(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQuickTextBlockForeign yet. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  No function of Qt's QQuickTextBlockForeign yet. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -48,7 +52,7 @@ class QQuickTextBlockForeign(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 7 functions Qt declares: 3 not a gap.
+  3 of the 9 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -105,9 +109,59 @@ class QQuickTextBlockForeign(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> QQuickTextBlockForeign:
+    """
+    Gives a new QQuickTextBlockForeign made by Qt's copy constructor: a C++
+    QQuickTextBlockForeign of its own, which Python owns, holding what this
+    one holds.
+    """
+    return QQuickTextBlockForeign(self)
+
+  def __deepcopy__(self, memo: dict) -> QQuickTextBlockForeign:
+    """As '__copy__': C++ copies a QQuickTextBlockForeign whole."""
+    return QQuickTextBlockForeign(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTextBlockForeign::QQuickTextBlockForeign()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextblockforeign.html#QQuickTextBlockForeign
+    """
+    #  QQuickTextBlockForeign::QQuickTextBlockForeign()
+    self._noteCreation(QQuickTextBlockForeign, lambda: Rituals.call(
+        'ritual_ZN22QQuickTextBlockForeignC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QQuickTextBlockForeign) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickTextBlockForeign::QQuickTextBlockForeign(const
+    QQuickTextBlockForeign &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquicktextblockforeign.html#QQuickTextBlockForeign
+
+    Parameters
+    ----------
+
+    other : QQuickTextBlockForeign
+      Passed on as a value: Qt reads the C++ QQuickTextBlockForeign, which
+      stays Python's own.
+    """
+    #  QQuickTextBlockForeign::QQuickTextBlockForeign(const
+    #      QQuickTextBlockForeign &other)
+    self._noteCreation(QQuickTextBlockForeign, lambda: Rituals.call(
+        'ritual_ZN22QQuickTextBlockForeignC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

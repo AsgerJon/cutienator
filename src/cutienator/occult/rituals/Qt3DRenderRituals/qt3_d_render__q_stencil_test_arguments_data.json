@@ -7,6 +7,34 @@
   "sigils": {
     "ritual_ZN10Qt3DRender25QStencilTestArgumentsDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1Ev": ["address"],
+    "ritual_ZN10Qt3DRender25QStencilTestArgumentsDataC1ERKS0_": [
+      "address", "address"
+    ],
+    "ritual_get_10Qt3DRender25QStencilTestArgumentsData4face": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QStencilTestArgumentsData4face": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QStencilTestArgumentsData14comparisonMask": [
+      "unsigned int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QStencilTestArgumentsData14comparisonMask": [
+      "nothing", "address", "unsigned int"
+    ],
+    "ritual_get_10Qt3DRender25QStencilTestArgumentsData14referenceValue": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QStencilTestArgumentsData14referenceValue": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_10Qt3DRender25QStencilTestArgumentsData15stencilFunction": [
+      "int", "address"
+    ],
+    "ritual_set_10Qt3DRender25QStencilTestArgumentsData15stencilFunction": [
+      "nothing", "address", "int"
     ]
   }
 }

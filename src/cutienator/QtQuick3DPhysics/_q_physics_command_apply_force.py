@@ -14,6 +14,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
+
 from . import QPhysicsCommand
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -34,6 +37,8 @@ class QPhysicsCommandApplyForce(QPhysicsCommand):
 
   No function of Qt's QPhysicsCommandApplyForce yet. None can be made from
   Python: one comes out of a function of another class that gives one back.
+  The data members of Qt's QPhysicsCommandApplyForce that Python can read are
+  attributes, 2 in all: 'force', 'position'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,6 +87,13 @@ class QPhysicsCommandApplyForce(QPhysicsCommand):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPhysicsCommandApplyForce, each read and
+  #  written by rituals of its own. A member that is a value of a class is
+  #  read in place: what reading it gives stands for the member itself, so a
+  #  change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  force = Field()
+  position = Field()
 
   #  Virtual Variables
 
@@ -89,9 +101,68 @@ class QPhysicsCommandApplyForce(QPhysicsCommand):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @force.GET
+  def _getForce(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsCommandApplyForce::force' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsCommandApplyForce. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsCommandApplyForce::force
+    address = self.uglySide.call(
+        'ritual_get_25QPhysicsCommandApplyForce5force',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
+  @position.GET
+  def _getPosition(self) -> QVector3D:
+    """
+    Reads Qt's data member 'QVector3D QPhysicsCommandApplyForce::position' in
+    place: what it gives stands for the member itself, and a change made
+    through it changes this QPhysicsCommandApplyForce. It keeps this object
+    alive while it is held.
+    """
+    #  reads the data member QVector3D QPhysicsCommandApplyForce::position
+    address = self.uglySide.call(
+        'ritual_get_25QPhysicsCommandApplyForce8position',
+    )
+    from ..QtGui import QVector3D
+    return QVector3D._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @force.SET
+  def _setForce(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsCommandApplyForce::force'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('force', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsCommandApplyForce::force
+    self.uglySide.call(
+        'ritual_set_25QPhysicsCommandApplyForce5force', self._valueOf(value),
+    )
+
+  @position.SET
+  def _setPosition(self, value: QVector3D) -> None:
+    """
+    Writes Qt's data member 'QVector3D QPhysicsCommandApplyForce::position'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtGui import QVector3D
+    if not isinstance(value, QVector3D):
+      raise TypeException('position', value, QVector3D)
+    #  writes the data member QVector3D QPhysicsCommandApplyForce::position
+    self.uglySide.call(
+        'ritual_set_25QPhysicsCommandApplyForce8position',
+        self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

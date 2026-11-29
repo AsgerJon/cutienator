@@ -26,3 +26,20 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QScreenForeignD1Ev(QScreenForeign *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QScreenForeign::QScreenForeign()
+extern "C" Q_DECL_EXPORT
+QScreenForeign *ritual_ZN14QScreenForeignC1Ev() {
+  return new QScreenForeign();
+}
+
+//  QScreenForeign::QScreenForeign(const QScreenForeign &other)
+extern "C" Q_DECL_EXPORT
+QScreenForeign *ritual_ZN14QScreenForeignC1ERKS_(
+    const QScreenForeign *other) {
+  return new QScreenForeign(*other);
+}

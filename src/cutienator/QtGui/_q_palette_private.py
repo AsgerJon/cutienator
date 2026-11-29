@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
@@ -37,7 +39,9 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QPalettePrivate that has a ritual and that Python
   can call so far, 2 names in all: 'colorRoleOffset', 'bitPosition'. It can
-  be made from Python, in 1 way; see '__init__'.
+  be made from Python, in 2 ways; see '__init__'. The data members of Qt's
+  QPalettePrivate that Python can read are attributes, 3 in all: 'ref',
+  'resolveMask', 'detach_no'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,7 +86,9 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QPalettePrivate::Data yet. It can be made from
-    Python, in 2 ways; see '__init__'.
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QPalettePrivate::Data that Python can read are attributes, 1 in all:
+    'ser_no'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -126,12 +132,26 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QPalettePrivate::Data, each read and written
+    #  by rituals of its own. A member that is a value of a class is read in
+    #  place: what reading it gives stands for the member itself, so a change
+    #  made through it changes this object, as in C++. One that cannot be
+    #  changed has no function writing it, and writing it is refused.
+    ser_no = Field()
 
     #  Virtual Variables
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @ser_no.GET
+    def _getSer_no(self) -> int:
+      """
+      Reads Qt's data member 'int QPalettePrivate::Data::ser_no'.
+      """
+      #  reads the data member const int QPalettePrivate::Data::ser_no
+      return self.uglySide.call('ritual_get_15QPalettePrivate4Data6ser_no')
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -144,6 +164,18 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    def __copy__(self) -> Data:
+      """
+      Gives a new QPalettePrivate::Data made by Qt's copy constructor: a C++
+      QPalettePrivate::Data of its own, which Python owns, holding what this
+      one holds.
+      """
+      return QPalettePrivate.Data(self)
+
+    def __deepcopy__(self, memo: dict) -> Data:
+      """As '__copy__': C++ copies a QPalettePrivate::Data whole."""
+      return QPalettePrivate.Data(self)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -279,6 +311,14 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QPalettePrivate, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  ref = Field()
+  resolveMask = Field()
+  detach_no = Field()
 
   #  Virtual Variables
 
@@ -286,9 +326,78 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @ref.GET
+  def _getRef(self) -> QAtomicInt:
+    """
+    Reads Qt's data member 'QAtomicInt QPalettePrivate::ref' in place: what
+    it gives stands for the member itself, and a change made through it
+    changes this QPalettePrivate. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QAtomicInt QPalettePrivate::ref
+    address = self.uglySide.call('ritual_get_15QPalettePrivate3ref')
+    from ..QtCore import QAtomicInt
+    return QAtomicInt._cuteInside(address, self)
+
+  @resolveMask.GET
+  def _getResolveMask(self) -> int:
+    """
+    Reads Qt's data member 'QPalette::ResolveMask
+    QPalettePrivate::resolveMask'.
+    """
+    #  reads the data member QPalette::ResolveMask
+    #      QPalettePrivate::resolveMask
+    return self.uglySide.call('ritual_get_15QPalettePrivate11resolveMask')
+
+  @detach_no.GET
+  def _getDetach_no(self) -> int:
+    """
+    Reads Qt's data member 'int QPalettePrivate::detach_no'.
+    """
+    #  reads the data member int QPalettePrivate::detach_no
+    return self.uglySide.call('ritual_get_15QPalettePrivate9detach_no')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @ref.SET
+  def _setRef(self, value: QAtomicInt) -> None:
+    """
+    Writes Qt's data member 'QAtomicInt QPalettePrivate::ref'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QAtomicInt
+    if not isinstance(value, QAtomicInt):
+      raise TypeException('ref', value, QAtomicInt)
+    #  writes the data member QAtomicInt QPalettePrivate::ref
+    self.uglySide.call(
+        'ritual_set_15QPalettePrivate3ref', self._valueOf(value),
+    )
+
+  @resolveMask.SET
+  def _setResolveMask(self, value: int) -> None:
+    """
+    Writes Qt's data member 'QPalette::ResolveMask
+    QPalettePrivate::resolveMask'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('resolveMask', value, int)
+    #  writes the data member QPalette::ResolveMask
+    #      QPalettePrivate::resolveMask
+    self.uglySide.call('ritual_set_15QPalettePrivate11resolveMask', value)
+
+  @detach_no.SET
+  def _setDetach_no(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QPalettePrivate::detach_no'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('detach_no', value, int)
+    #  writes the data member int QPalettePrivate::detach_no
+    self.uglySide.call('ritual_set_15QPalettePrivate9detach_no', value)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -297,6 +406,18 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QPalettePrivate:
+    """
+    Gives a new QPalettePrivate made by Qt's copy constructor: a C++
+    QPalettePrivate of its own, which Python owns, holding what this one
+    holds.
+    """
+    return QPalettePrivate(self)
+
+  def __deepcopy__(self, memo: dict) -> QPalettePrivate:
+    """As '__copy__': C++ copies a QPalettePrivate whole."""
+    return QPalettePrivate(self)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -314,6 +435,27 @@ class QPalettePrivate(CuteMixin, metaclass=MetaCute):
     #  QPalettePrivate::QPalettePrivate()
     self._noteCreation(QPalettePrivate, lambda: Rituals.call(
         'ritual_ZN15QPalettePrivateC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: QPalettePrivate) -> None:
+    """
+    Notes what was given, for Qt's 'QPalettePrivate::QPalettePrivate(const
+    QPalettePrivate &other)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qpaletteprivate.html#QPalettePrivate
+
+    Parameters
+    ----------
+
+    other : QPalettePrivate
+      Passed on as a value: Qt reads the C++ QPalettePrivate, which stays
+      Python's own.
+    """
+    #  QPalettePrivate::QPalettePrivate(const QPalettePrivate &other)
+    self._noteCreation(QPalettePrivate, lambda: Rituals.call(
+        'ritual_ZN15QPalettePrivateC1ERKS_', self._valueOf(other),
     ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

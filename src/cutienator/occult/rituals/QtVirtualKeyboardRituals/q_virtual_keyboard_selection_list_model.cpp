@@ -1165,3 +1165,48 @@ QVariant *ritual_own_ZNK34QVirtualKeyboardSelectionListModel4dataERK11QModelInde
           *index,
           role));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlist.h>
+
+//  QList<QVirtualKeyboardSelectionListModel::Type>::QList()
+extern "C" Q_DECL_EXPORT
+QList<QVirtualKeyboardSelectionListModel::Type> *ritual_list_make_QVirtualKeyboardSelectionListModel__Type() {
+  return new QList<QVirtualKeyboardSelectionListModel::Type>();
+}
+
+//  void QList<QVirtualKeyboardSelectionListModel::Type>::append(const
+//      QVirtualKeyboardSelectionListModel::Type &value)
+extern "C" Q_DECL_EXPORT
+void ritual_list_add_QVirtualKeyboardSelectionListModel__Type(
+    QList<QVirtualKeyboardSelectionListModel::Type> *self,
+    QVirtualKeyboardSelectionListModel::Type element) {
+  self->append(element);
+}
+
+//  qsizetype QList<QVirtualKeyboardSelectionListModel::Type>::size() const
+extern "C" Q_DECL_EXPORT
+long long ritual_list_size_QVirtualKeyboardSelectionListModel__Type(
+    const QList<QVirtualKeyboardSelectionListModel::Type> *self) {
+  return self->size();
+}
+
+//  const QVirtualKeyboardSelectionListModel::Type
+//      &QList<QVirtualKeyboardSelectionListModel::Type>::at(qsizetype i)
+//      const
+extern "C" Q_DECL_EXPORT
+QVirtualKeyboardSelectionListModel::Type ritual_list_at_QVirtualKeyboardSelectionListModel__Type(
+    const QList<QVirtualKeyboardSelectionListModel::Type> *self,
+    long long index) {
+  return self->at(index);
+}
+
+//  QList<QVirtualKeyboardSelectionListModel::Type>::~QList()
+extern "C" Q_DECL_EXPORT
+void ritual_list_drop_QVirtualKeyboardSelectionListModel__Type(
+    QList<QVirtualKeyboardSelectionListModel::Type> *self) {
+  delete self;
+}

@@ -566,3 +566,287 @@ int ritual_own_ZNK22QAbstractSliderPrivate5boundEi(
 
 #endif  // QT_CONFIG(abstractslider)
 #endif  // QT_CONFIG(abstractslider)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(abstractslider)
+#if QT_CONFIG(abstractslider)
+
+//  reads the data member int QAbstractSliderPrivate::minimum
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate7minimum(
+    QAbstractSliderPrivate *self) {
+  return self->minimum;
+}
+
+//  writes the data member int QAbstractSliderPrivate::minimum
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate7minimum(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->minimum = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::maximum
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate7maximum(
+    QAbstractSliderPrivate *self) {
+  return self->maximum;
+}
+
+//  writes the data member int QAbstractSliderPrivate::maximum
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate7maximum(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->maximum = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::pageStep
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate8pageStep(
+    QAbstractSliderPrivate *self) {
+  return self->pageStep;
+}
+
+//  writes the data member int QAbstractSliderPrivate::pageStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate8pageStep(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->pageStep = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::value
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate5value(QAbstractSliderPrivate *self) {
+  return self->value;
+}
+
+//  writes the data member int QAbstractSliderPrivate::value
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate5value(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->value = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::position
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate8position(
+    QAbstractSliderPrivate *self) {
+  return self->position;
+}
+
+//  writes the data member int QAbstractSliderPrivate::position
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate8position(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->position = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::pressValue
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate10pressValue(
+    QAbstractSliderPrivate *self) {
+  return self->pressValue;
+}
+
+//  writes the data member int QAbstractSliderPrivate::pressValue
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate10pressValue(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->pressValue = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::singleStep
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate10singleStep(
+    QAbstractSliderPrivate *self) {
+  return self->singleStep;
+}
+
+//  writes the data member int QAbstractSliderPrivate::singleStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate10singleStep(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->singleStep = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::singleStepFromItemView
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate22singleStepFromItemView(
+    QAbstractSliderPrivate *self) {
+  return self->singleStepFromItemView;
+}
+
+//  writes the data member int QAbstractSliderPrivate::singleStepFromItemView
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate22singleStepFromItemView(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->singleStepFromItemView = value;
+}
+
+//  reads the data member bool
+//      QAbstractSliderPrivate::viewMayChangeSingleStep
+extern "C" Q_DECL_EXPORT
+bool ritual_get_22QAbstractSliderPrivate23viewMayChangeSingleStep(
+    QAbstractSliderPrivate *self) {
+  return self->viewMayChangeSingleStep;
+}
+
+//  writes the data member bool
+//      QAbstractSliderPrivate::viewMayChangeSingleStep
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate23viewMayChangeSingleStep(
+    QAbstractSliderPrivate *self,
+    bool value) {
+  self->viewMayChangeSingleStep = value;
+}
+
+//  reads the data member float QAbstractSliderPrivate::offset_accumulated
+extern "C" Q_DECL_EXPORT
+float ritual_get_22QAbstractSliderPrivate18offset_accumulated(
+    QAbstractSliderPrivate *self) {
+  return self->offset_accumulated;
+}
+
+//  writes the data member float QAbstractSliderPrivate::offset_accumulated
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate18offset_accumulated(
+    QAbstractSliderPrivate *self,
+    float value) {
+  self->offset_accumulated = value;
+}
+
+//  reads the data member uint QAbstractSliderPrivate::tracking
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractSliderPrivate8tracking(
+    QAbstractSliderPrivate *self) {
+  return self->tracking;
+}
+
+//  writes the data member uint QAbstractSliderPrivate::tracking
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate8tracking(
+    QAbstractSliderPrivate *self,
+    uint value) {
+  self->tracking = value;
+}
+
+//  reads the data member uint QAbstractSliderPrivate::blocktracking
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractSliderPrivate13blocktracking(
+    QAbstractSliderPrivate *self) {
+  return self->blocktracking;
+}
+
+//  writes the data member uint QAbstractSliderPrivate::blocktracking
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate13blocktracking(
+    QAbstractSliderPrivate *self,
+    uint value) {
+  self->blocktracking = value;
+}
+
+//  reads the data member uint QAbstractSliderPrivate::pressed
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractSliderPrivate7pressed(
+    QAbstractSliderPrivate *self) {
+  return self->pressed;
+}
+
+//  writes the data member uint QAbstractSliderPrivate::pressed
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate7pressed(
+    QAbstractSliderPrivate *self,
+    uint value) {
+  self->pressed = value;
+}
+
+//  reads the data member uint QAbstractSliderPrivate::invertedAppearance
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractSliderPrivate18invertedAppearance(
+    QAbstractSliderPrivate *self) {
+  return self->invertedAppearance;
+}
+
+//  writes the data member uint QAbstractSliderPrivate::invertedAppearance
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate18invertedAppearance(
+    QAbstractSliderPrivate *self,
+    uint value) {
+  self->invertedAppearance = value;
+}
+
+//  reads the data member uint QAbstractSliderPrivate::invertedControls
+extern "C" Q_DECL_EXPORT
+uint ritual_get_22QAbstractSliderPrivate16invertedControls(
+    QAbstractSliderPrivate *self) {
+  return self->invertedControls;
+}
+
+//  writes the data member uint QAbstractSliderPrivate::invertedControls
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate16invertedControls(
+    QAbstractSliderPrivate *self,
+    uint value) {
+  self->invertedControls = value;
+}
+
+//  reads the data member Qt::Orientation QAbstractSliderPrivate::orientation
+extern "C" Q_DECL_EXPORT
+Qt::Orientation ritual_get_22QAbstractSliderPrivate11orientation(
+    QAbstractSliderPrivate *self) {
+  return self->orientation;
+}
+
+//  writes the data member Qt::Orientation
+//      QAbstractSliderPrivate::orientation
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate11orientation(
+    QAbstractSliderPrivate *self,
+    Qt::Orientation value) {
+  self->orientation = value;
+}
+
+//  reads the data member int QAbstractSliderPrivate::repeatActionTime
+extern "C" Q_DECL_EXPORT
+int ritual_get_22QAbstractSliderPrivate16repeatActionTime(
+    QAbstractSliderPrivate *self) {
+  return self->repeatActionTime;
+}
+
+//  writes the data member int QAbstractSliderPrivate::repeatActionTime
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate16repeatActionTime(
+    QAbstractSliderPrivate *self,
+    int value) {
+  self->repeatActionTime = value;
+}
+
+//  reads the data member QAbstractSlider::SliderAction
+//      QAbstractSliderPrivate::repeatAction
+extern "C" Q_DECL_EXPORT
+QAbstractSlider::SliderAction ritual_get_22QAbstractSliderPrivate12repeatAction(
+    QAbstractSliderPrivate *self) {
+  return self->repeatAction;
+}
+
+//  writes the data member QAbstractSlider::SliderAction
+//      QAbstractSliderPrivate::repeatAction
+extern "C" Q_DECL_EXPORT
+void ritual_set_22QAbstractSliderPrivate12repeatAction(
+    QAbstractSliderPrivate *self,
+    QAbstractSlider::SliderAction value) {
+  self->repeatAction = value;
+}
+
+#endif  // QT_CONFIG(abstractslider)
+#endif  // QT_CONFIG(abstractslider)

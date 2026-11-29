@@ -156,6 +156,58 @@
     ],
     "ritual_drop_QSGDefaultRenderContext__QSharedPointer_QSGDepthStencilBuffer": [
       "nothing", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext12m_initParams": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext12m_initParams": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext5m_rhi": ["address", "address"],
+    "ritual_set_23QSGDefaultRenderContext5m_rhi": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext16m_maxTextureSize": [
+      "int", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext16m_maxTextureSize": [
+      "nothing", "address", "int"
+    ],
+    "ritual_get_23QSGDefaultRenderContext17m_rhiAtlasManager": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext17m_rhiAtlasManager": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext27m_currentFrameCommandBuffer": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext27m_currentFrameCommandBuffer": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext24m_currentFrameRenderPass": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext24m_currentFrameRenderPass": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_23QSGDefaultRenderContext25m_currentDevicePixelRatio": [
+      "double", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext25m_currentDevicePixelRatio": [
+      "nothing", "address", "double"
+    ],
+    "ritual_get_23QSGDefaultRenderContext21m_useDepthBufferFor2D": [
+      "bool", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext21m_useDepthBufferFor2D": [
+      "nothing", "address", "bool"
+    ],
+    "ritual_get_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates": [
+      "address", "address"
+    ],
+    "ritual_set_23QSGDefaultRenderContext27m_glyphCacheResourceUpdates": [
+      "nothing", "address", "address"
     ]
   }
 }

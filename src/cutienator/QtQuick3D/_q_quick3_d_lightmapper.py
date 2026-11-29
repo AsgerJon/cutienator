@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
@@ -59,8 +61,12 @@ class QQuick3DLightmapper(QObject):
   'indirectLightEnabledChanged', 'samplesChanged',
   'indirectLightWorkgroupSizeChanged', 'bouncesChanged',
   'indirectLightFactorChanged', 'sourceChanged', 'denoiseSigmaChanged',
-  'texelsPerUnitChanged'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'texelsPerUnitChanged'. It can be made from Python, in 1 way; see
+  '__init__'. The data members of Qt's QQuick3DLightmapper that Python can
+  read are attributes, 11 in all: 'm_opacityThreshold', 'm_bias',
+  'm_adaptiveBias', 'm_indirectLight', 'm_samples', 'm_workgroupSize',
+  'm_bounces', 'm_indirectFactor', 'm_source', 'm_denoiseSigma',
+  'm_texelsPerUnit'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,7 +79,7 @@ class QQuick3DLightmapper(QObject):
   What has no ritual
   ------------------
 
-  2 of the 40 functions Qt declares: 2 not a gap.
+  2 of the 41 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -151,12 +157,135 @@ class QQuick3DLightmapper(QObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQuick3DLightmapper, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_opacityThreshold = Field()
+  m_bias = Field()
+  m_adaptiveBias = Field()
+  m_indirectLight = Field()
+  m_samples = Field()
+  m_workgroupSize = Field()
+  m_bounces = Field()
+  m_indirectFactor = Field()
+  m_source = Field()
+  m_denoiseSigma = Field()
+  m_texelsPerUnit = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacityThreshold.GET
+  def _getM_opacityThreshold(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DLightmapper::m_opacityThreshold'.
+    """
+    #  reads the data member float QQuick3DLightmapper::m_opacityThreshold
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper18m_opacityThreshold',
+    )
+
+  @m_bias.GET
+  def _getM_bias(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DLightmapper::m_bias'.
+    """
+    #  reads the data member float QQuick3DLightmapper::m_bias
+    return self.uglySide.call('ritual_get_19QQuick3DLightmapper6m_bias')
+
+  @m_adaptiveBias.GET
+  def _getM_adaptiveBias(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLightmapper::m_adaptiveBias'.
+    """
+    #  reads the data member bool QQuick3DLightmapper::m_adaptiveBias
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper14m_adaptiveBias',
+    )
+
+  @m_indirectLight.GET
+  def _getM_indirectLight(self) -> bool:
+    """
+    Reads Qt's data member 'bool QQuick3DLightmapper::m_indirectLight'.
+    """
+    #  reads the data member bool QQuick3DLightmapper::m_indirectLight
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper15m_indirectLight',
+    )
+
+  @m_samples.GET
+  def _getM_samples(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DLightmapper::m_samples'.
+    """
+    #  reads the data member int QQuick3DLightmapper::m_samples
+    return self.uglySide.call('ritual_get_19QQuick3DLightmapper9m_samples')
+
+  @m_workgroupSize.GET
+  def _getM_workgroupSize(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DLightmapper::m_workgroupSize'.
+    """
+    #  reads the data member int QQuick3DLightmapper::m_workgroupSize
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper15m_workgroupSize',
+    )
+
+  @m_bounces.GET
+  def _getM_bounces(self) -> int:
+    """
+    Reads Qt's data member 'int QQuick3DLightmapper::m_bounces'.
+    """
+    #  reads the data member int QQuick3DLightmapper::m_bounces
+    return self.uglySide.call('ritual_get_19QQuick3DLightmapper9m_bounces')
+
+  @m_indirectFactor.GET
+  def _getM_indirectFactor(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DLightmapper::m_indirectFactor'.
+    """
+    #  reads the data member float QQuick3DLightmapper::m_indirectFactor
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper16m_indirectFactor',
+    )
+
+  @m_source.GET
+  def _getM_source(self) -> QUrl:
+    """
+    Reads Qt's data member 'QUrl QQuick3DLightmapper::m_source' in place:
+    what it gives stands for the member itself, and a change made through it
+    changes this QQuick3DLightmapper. It keeps this object alive while it is
+    held.
+    """
+    #  reads the data member QUrl QQuick3DLightmapper::m_source
+    address = self.uglySide.call('ritual_get_19QQuick3DLightmapper8m_source')
+    from ..QtCore import QUrl
+    return QUrl._cuteInside(address, self)
+
+  @m_denoiseSigma.GET
+  def _getM_denoiseSigma(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DLightmapper::m_denoiseSigma'.
+    """
+    #  reads the data member float QQuick3DLightmapper::m_denoiseSigma
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper14m_denoiseSigma',
+    )
+
+  @m_texelsPerUnit.GET
+  def _getM_texelsPerUnit(self) -> float:
+    """
+    Reads Qt's data member 'float QQuick3DLightmapper::m_texelsPerUnit'.
+    """
+    #  reads the data member float QQuick3DLightmapper::m_texelsPerUnit
+    return self.uglySide.call(
+        'ritual_get_19QQuick3DLightmapper15m_texelsPerUnit',
+    )
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -310,6 +439,144 @@ class QQuick3DLightmapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_opacityThreshold.SET
+  def _setM_opacityThreshold(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DLightmapper::m_opacityThreshold'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_opacityThreshold', value, int, float)
+    #  writes the data member float QQuick3DLightmapper::m_opacityThreshold
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper18m_opacityThreshold', value,
+    )
+
+  @m_bias.SET
+  def _setM_bias(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DLightmapper::m_bias'. Anything but
+    what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_bias', value, int, float)
+    #  writes the data member float QQuick3DLightmapper::m_bias
+    self.uglySide.call('ritual_set_19QQuick3DLightmapper6m_bias', value)
+
+  @m_adaptiveBias.SET
+  def _setM_adaptiveBias(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLightmapper::m_adaptiveBias'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_adaptiveBias', value, bool)
+    #  writes the data member bool QQuick3DLightmapper::m_adaptiveBias
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper14m_adaptiveBias', value,
+    )
+
+  @m_indirectLight.SET
+  def _setM_indirectLight(self, value: bool) -> None:
+    """
+    Writes Qt's data member 'bool QQuick3DLightmapper::m_indirectLight'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, bool):
+      raise TypeException('m_indirectLight', value, bool)
+    #  writes the data member bool QQuick3DLightmapper::m_indirectLight
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper15m_indirectLight', value,
+    )
+
+  @m_samples.SET
+  def _setM_samples(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DLightmapper::m_samples'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_samples', value, int)
+    #  writes the data member int QQuick3DLightmapper::m_samples
+    self.uglySide.call('ritual_set_19QQuick3DLightmapper9m_samples', value)
+
+  @m_workgroupSize.SET
+  def _setM_workgroupSize(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DLightmapper::m_workgroupSize'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_workgroupSize', value, int)
+    #  writes the data member int QQuick3DLightmapper::m_workgroupSize
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper15m_workgroupSize', value,
+    )
+
+  @m_bounces.SET
+  def _setM_bounces(self, value: int) -> None:
+    """
+    Writes Qt's data member 'int QQuick3DLightmapper::m_bounces'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, int):
+      raise TypeException('m_bounces', value, int)
+    #  writes the data member int QQuick3DLightmapper::m_bounces
+    self.uglySide.call('ritual_set_19QQuick3DLightmapper9m_bounces', value)
+
+  @m_indirectFactor.SET
+  def _setM_indirectFactor(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DLightmapper::m_indirectFactor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_indirectFactor', value, int, float)
+    #  writes the data member float QQuick3DLightmapper::m_indirectFactor
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper16m_indirectFactor', value,
+    )
+
+  @m_source.SET
+  def _setM_source(self, value: QUrl) -> None:
+    """
+    Writes Qt's data member 'QUrl QQuick3DLightmapper::m_source'. Anything
+    but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtCore import QUrl
+    if not isinstance(value, QUrl):
+      raise TypeException('m_source', value, QUrl)
+    #  writes the data member QUrl QQuick3DLightmapper::m_source
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper8m_source', self._valueOf(value),
+    )
+
+  @m_denoiseSigma.SET
+  def _setM_denoiseSigma(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DLightmapper::m_denoiseSigma'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_denoiseSigma', value, int, float)
+    #  writes the data member float QQuick3DLightmapper::m_denoiseSigma
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper14m_denoiseSigma', value,
+    )
+
+  @m_texelsPerUnit.SET
+  def _setM_texelsPerUnit(self, value: float) -> None:
+    """
+    Writes Qt's data member 'float QQuick3DLightmapper::m_texelsPerUnit'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, (int, float)):
+      raise TypeException('m_texelsPerUnit', value, int, float)
+    #  writes the data member float QQuick3DLightmapper::m_texelsPerUnit
+    self.uglySide.call(
+        'ritual_set_19QQuick3DLightmapper15m_texelsPerUnit', value,
+    )
 
   @overload(float)
   def setOpacityThreshold(self, opacity: float) -> None:
@@ -533,6 +800,21 @@ class QQuick3DLightmapper(QObject):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuick3DLightmapper::QQuick3DLightmapper()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dlightmapper.html#QQuick3DLightmapper
+    """
+    #  QQuick3DLightmapper::QQuick3DLightmapper()
+    self._noteCreation(QQuick3DLightmapper, lambda: Rituals.call(
+        'ritual_ZN19QQuick3DLightmapperC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

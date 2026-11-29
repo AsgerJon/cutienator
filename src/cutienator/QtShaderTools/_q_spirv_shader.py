@@ -14,7 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
@@ -69,6 +72,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     *nativeBindings, QShader::NativeShaderInfo *shaderInfo, const
     MultiViewInfo &multiViewInfo, const TessellationInfo &tessInfo) const':
     names 'QShader::NativeResourceBindingMap', which has no cute class yet.
+  - Qt's 'reads the data member QSpirvShaderPrivate * QSpirvShader::d': gives
+    'QSpirvShaderPrivate', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -150,9 +155,10 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSpirvShader::MultiViewInfo yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSpirvShader::MultiViewInfo yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QSpirvShader::MultiViewInfo that Python can read are attributes, 1 in
+    all: 'viewCount'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -197,6 +203,13 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QSpirvShader::MultiViewInfo, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    viewCount = Field()
 
     #  Virtual Variables
 
@@ -204,9 +217,32 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @viewCount.GET
+    def _getViewCount(self) -> int:
+      """
+      Reads Qt's data member 'int QSpirvShader::MultiViewInfo::viewCount'.
+      """
+      #  reads the data member int QSpirvShader::MultiViewInfo::viewCount
+      return self.uglySide.call(
+          'ritual_get_12QSpirvShader13MultiViewInfo9viewCount',
+      )
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @viewCount.SET
+    def _setViewCount(self, value: int) -> None:
+      """
+      Writes Qt's data member 'int QSpirvShader::MultiViewInfo::viewCount'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, int):
+        raise TypeException('viewCount', value, int)
+      #  writes the data member int QSpirvShader::MultiViewInfo::viewCount
+      self.uglySide.call(
+          'ritual_set_12QSpirvShader13MultiViewInfo9viewCount', value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,9 +252,60 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> MultiViewInfo:
+      """
+      Gives a new QSpirvShader::MultiViewInfo made by Qt's copy constructor:
+      a C++ QSpirvShader::MultiViewInfo of its own, which Python owns,
+      holding what this one holds.
+      """
+      return QSpirvShader.MultiViewInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> MultiViewInfo:
+      """As '__copy__': C++ copies a QSpirvShader::MultiViewInfo whole."""
+      return QSpirvShader.MultiViewInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSpirvShader::MultiViewInfo::MultiViewInfo()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qspirvshader-multiviewinfo.html#MultiViewInfo
+      """
+      #  QSpirvShader::MultiViewInfo::MultiViewInfo()
+      self._noteCreation(QSpirvShader.MultiViewInfo, lambda: Rituals.call(
+          'ritual_ZN12QSpirvShader13MultiViewInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSpirvShader.MultiViewInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSpirvShader::MultiViewInfo::MultiViewInfo(const
+      QSpirvShader::MultiViewInfo &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qspirvshader-multiviewinfo.html#MultiViewInfo
+
+      Parameters
+      ----------
+
+      other : QSpirvShader.MultiViewInfo
+        Passed on as a value: Qt reads the C++ QSpirvShader::MultiViewInfo,
+        which stays Python's own.
+      """
+      #  QSpirvShader::MultiViewInfo::MultiViewInfo(const
+      #      QSpirvShader::MultiViewInfo &other)
+      self._noteCreation(QSpirvShader.MultiViewInfo, lambda: Rituals.call(
+          'ritual_ZN12QSpirvShader13MultiViewInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -256,8 +343,10 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     -----------
 
     No function of Qt's QSpirvShader::SeparateToCombinedImageSamplerMapping
-    yet. None can be made from Python: one comes out of a function of another
-    class that gives one back.
+    yet. It can be made from Python, in 2 ways; see '__init__'. The data
+    members of Qt's QSpirvShader::SeparateToCombinedImageSamplerMapping that
+    Python can read are attributes, 3 in all: 'textureName', 'samplerName',
+    'combinedSamplerName'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -307,6 +396,16 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's
+    #  QSpirvShader::SeparateToCombinedImageSamplerMapping, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    textureName = Field()
+    samplerName = Field()
+    combinedSamplerName = Field()
 
     #  Virtual Variables
 
@@ -314,9 +413,122 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @textureName.GET
+    def _getTextureName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSpirvShader::SeparateToCombinedImageSamplerMapping::textureName' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSpirvShader::SeparateToCombinedImageSamplerMapping. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping::textureName
+      address = self.uglySide.call(
+          'ritual_get_12QSpirvShader37SeparateToCombinedImageSamplerMapping'
+          '11textureName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @samplerName.GET
+    def _getSamplerName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSpirvShader::SeparateToCombinedImageSamplerMapping::samplerName' in
+      place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSpirvShader::SeparateToCombinedImageSamplerMapping. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping::samplerName
+      address = self.uglySide.call(
+          'ritual_get_12QSpirvShader37SeparateToCombinedImageSamplerMapping'
+          '11samplerName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
+    @combinedSamplerName.GET
+    def _getCombinedSamplerName(self) -> QByteArray:
+      """
+      Reads Qt's data member 'QByteArray
+      QSpirvShader::SeparateToCombinedImageSamplerMapping::combinedSamplerName'
+      in place: what it gives stands for the member itself, and a change made
+      through it changes this
+      QSpirvShader::SeparateToCombinedImageSamplerMapping. It keeps this
+      object alive while it is held.
+      """
+      #  reads the data member QByteArray
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping::
+      #      combinedSamplerName
+      address = self.uglySide.call(
+          'ritual_get_12QSpirvShader37SeparateToCombinedImageSamplerMapping'
+          '19combinedSamplerName',
+      )
+      from ..QtCore import QByteArray
+      return QByteArray._cuteInside(address, self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @textureName.SET
+    def _setTextureName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSpirvShader::SeparateToCombinedImageSamplerMapping::textureName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('textureName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping::textureName
+      self.uglySide.call(
+          'ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping'
+          '11textureName',
+          self._valueOf(value),
+      )
+
+    @samplerName.SET
+    def _setSamplerName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSpirvShader::SeparateToCombinedImageSamplerMapping::samplerName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('samplerName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping::samplerName
+      self.uglySide.call(
+          'ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping'
+          '11samplerName',
+          self._valueOf(value),
+      )
+
+    @combinedSamplerName.SET
+    def _setCombinedSamplerName(self, value: QByteArray) -> None:
+      """
+      Writes Qt's data member 'QByteArray
+      QSpirvShader::SeparateToCombinedImageSamplerMapping::combinedSamplerName'.
+      Anything but what the member holds is refused with 'TypeException'.
+      """
+      from ..QtCore import QByteArray
+      if not isinstance(value, QByteArray):
+        raise TypeException('combinedSamplerName', value, QByteArray)
+      #  writes the data member QByteArray
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping::
+      #      combinedSamplerName
+      self.uglySide.call(
+          'ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping'
+          '19combinedSamplerName',
+          self._valueOf(value),
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -326,9 +538,74 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> SeparateToCombinedImageSamplerMapping:
+      """
+      Gives a new QSpirvShader::SeparateToCombinedImageSamplerMapping made by
+      Qt's copy constructor: a C++
+      QSpirvShader::SeparateToCombinedImageSamplerMapping of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSpirvShader.SeparateToCombinedImageSamplerMapping(self)
+
+    def __deepcopy__(self, memo: dict) -> SeparateToCombinedImageSamplerMapping:
+      """As '__copy__': C++ copies a QSpirvShader::SeparateToCombinedImageSamplerMapping whole."""
+      return QSpirvShader.SeparateToCombinedImageSamplerMapping(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSpirvShader::SeparateToCombinedImageSamplerMapping::
+      SeparateToCombinedImageSamplerMapping()', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qspirvshader-separatetocombinedimagesamplermapping.html
+      """
+      #  QSpirvShader::SeparateToCombinedImageSamplerMapping::
+      #      SeparateToCombinedImageSamplerMapping()
+      self._noteCreation(
+          QSpirvShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+              'ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappi'
+              'ngC1Ev',
+          ))
+
+    @overload(THIS)
+    def __init__(
+        self,
+        other: QSpirvShader.SeparateToCombinedImageSamplerMapping,
+    ) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSpirvShader::SeparateToCombinedImageSamplerMapping::
+      SeparateToCombinedImageSamplerMapping(const
+      QSpirvShader::SeparateToCombinedImageSamplerMapping &other)', which is
+      called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qspirvshader-separatetocombinedimagesamplermapping.html
+
+      Parameters
+      ----------
+
+      other : QSpirvShader.SeparateToCombinedImageSamplerMapping
+        Passed on as a value: Qt reads the C++
+        QSpirvShader::SeparateToCombinedImageSamplerMapping, which stays
+        Python's own.
+      """
+      #  QSpirvShader::SeparateToCombinedImageSamplerMapping::
+      #      SeparateToCombinedImageSamplerMapping(const
+      #      QSpirvShader::SeparateToCombinedImageSamplerMapping &other)
+      self._noteCreation(
+          QSpirvShader.SeparateToCombinedImageSamplerMapping, lambda: Rituals.call(
+              'ritual_ZN12QSpirvShader37SeparateToCombinedImageSamplerMappi'
+              'ngC1ERKS0_',
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -363,9 +640,8 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QSpirvShader::TessellationInfo yet. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    No function of Qt's QSpirvShader::TessellationInfo yet. It can be made
+    from Python, in 2 ways; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -430,9 +706,61 @@ class QSpirvShader(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> TessellationInfo:
+      """
+      Gives a new QSpirvShader::TessellationInfo made by Qt's copy
+      constructor: a C++ QSpirvShader::TessellationInfo of its own, which
+      Python owns, holding what this one holds.
+      """
+      return QSpirvShader.TessellationInfo(self)
+
+    def __deepcopy__(self, memo: dict) -> TessellationInfo:
+      """As '__copy__': C++ copies a QSpirvShader::TessellationInfo whole."""
+      return QSpirvShader.TessellationInfo(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSpirvShader::TessellationInfo::TessellationInfo()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qspirvshader-tessellationinfo.html
+      """
+      #  QSpirvShader::TessellationInfo::TessellationInfo()
+      self._noteCreation(QSpirvShader.TessellationInfo, lambda: Rituals.call(
+          'ritual_ZN12QSpirvShader16TessellationInfoC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QSpirvShader.TessellationInfo) -> None:
+      """
+      Notes what was given, for Qt's
+      'QSpirvShader::TessellationInfo::TessellationInfo(const
+      QSpirvShader::TessellationInfo &other)', which is called at the first
+      use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qspirvshader-tessellationinfo.html
+
+      Parameters
+      ----------
+
+      other : QSpirvShader.TessellationInfo
+        Passed on as a value: Qt reads the C++
+        QSpirvShader::TessellationInfo, which stays Python's own.
+      """
+      #  QSpirvShader::TessellationInfo::TessellationInfo(const
+      #      QSpirvShader::TessellationInfo &other)
+      self._noteCreation(QSpirvShader.TessellationInfo, lambda: Rituals.call(
+          'ritual_ZN12QSpirvShader16TessellationInfoC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -19,3 +19,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN3QV410ObjectItemD1Ev(QV4::ObjectItem *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QV4::ObjectItem::ObjectItem(const QV4::ObjectItem &other)
+extern "C" Q_DECL_EXPORT
+QV4::ObjectItem *ritual_ZN3QV410ObjectItemC1ERKS0_(
+    const QV4::ObjectItem *other) {
+  return new QV4::ObjectItem(*other);
+}
+
+//  reads the data member const QV4::Object * QV4::ObjectItem::o
+extern "C" Q_DECL_EXPORT
+const QV4::Object *ritual_get_3QV410ObjectItem1o(QV4::ObjectItem *self) {
+  return self->o;
+}
+
+//  writes the data member const QV4::Object * QV4::ObjectItem::o
+extern "C" Q_DECL_EXPORT
+void ritual_set_3QV410ObjectItem1o(
+    QV4::ObjectItem *self,
+    const QV4::Object *value) {
+  self->o = value;
+}

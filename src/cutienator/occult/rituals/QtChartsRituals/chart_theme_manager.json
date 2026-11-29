@@ -53,6 +53,17 @@
     "ritual_ZN17ChartThemeManager17handleAxisRemovedEP13QAbstractAxis": [
       "nothing", "address", "address"
     ],
-    "ritual_take_ChartThemeManager": ["bool", "address", "chars", "address"]
+    "ritual_take_ChartThemeManager": ["bool", "address", "chars", "address"],
+    "ritual_get_17ChartThemeManager10m_axisList": ["address", "address"],
+    "ritual_set_17ChartThemeManager10m_axisList": [
+      "nothing", "address", "address"
+    ],
+    "ritual_get_17ChartThemeManager7m_chart": ["address", "address"],
+    "ritual_set_17ChartThemeManager7m_chart": [
+      "nothing", "address", "address"
+    ],
+    "ritual_drop_ChartThemeManager__QHash_QAbstractSeries_int": [
+      "nothing", "address"
+    ]
   }
 }

@@ -87,6 +87,10 @@
     ],
     "ritual_own_ZN23QNmeaPositionInfoSource13requestUpdateEi": [
       "nothing", "address", "int"
+    ],
+    "ritual_get_23QNmeaPositionInfoSource1d": ["address", "address"],
+    "ritual_set_23QNmeaPositionInfoSource1d": [
+      "nothing", "address", "address"
     ]
   }
 }

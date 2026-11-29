@@ -14,9 +14,15 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from worktoy.core.sentinels import THIS
+from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute
+from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
+from ..QtCore import QList
 
 
 class Pragma(CuteMixin, metaclass=MetaCute):
@@ -31,8 +37,10 @@ class Pragma(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QmlIR::Pragma yet. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  No function of Qt's QmlIR::Pragma yet. It can be made from Python, in 2
+  ways; see '__init__'. The data members of Qt's QmlIR::Pragma that Python
+  can read are attributes, 2 in all: 'type', 'location'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,6 +152,13 @@ class Pragma(CuteMixin, metaclass=MetaCute):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlIR::Pragma, each read and written by rituals
+  #  of its own. A member that is a value of a class is read in place: what
+  #  reading it gives stands for the member itself, so a change made through
+  #  it changes this object, as in C++. One that cannot be changed has no
+  #  function writing it, and writing it is refused.
+  type = Field()
+  location = Field()
 
   #  Virtual Variables
 
@@ -151,9 +166,58 @@ class Pragma(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @type.GET
+  def _getType(self) -> PragmaType:
+    """
+    Reads Qt's data member 'QmlIR::Pragma::PragmaType QmlIR::Pragma::type'.
+    """
+    #  reads the data member PragmaType QmlIR::Pragma::type
+    return Pragma.PragmaType(self.uglySide.call(
+        'ritual_get_5QmlIR6Pragma4type',
+    ))
+
+  @location.GET
+  def _getLocation(self) -> QV4.CompiledData.Location:
+    """
+    Reads Qt's data member 'QV4::CompiledData::Location
+    QmlIR::Pragma::location' in place: what it gives stands for the member
+    itself, and a change made through it changes this QmlIR::Pragma. It keeps
+    this object alive while it is held.
+    """
+    #  reads the data member QV4::CompiledData::Location
+    #      QmlIR::Pragma::location
+    address = self.uglySide.call('ritual_get_5QmlIR6Pragma8location')
+    return QV4.CompiledData.Location._cuteInside(address, self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @type.SET
+  def _setType(self, value: PragmaType) -> None:
+    """
+    Writes Qt's data member 'QmlIR::Pragma::PragmaType QmlIR::Pragma::type'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, Pragma.PragmaType):
+      raise TypeException('type', value, Pragma.PragmaType)
+    #  writes the data member PragmaType QmlIR::Pragma::type
+    self.uglySide.call('ritual_set_5QmlIR6Pragma4type', value.value)
+
+  @location.SET
+  def _setLocation(self, value: QV4.CompiledData.Location) -> None:
+    """
+    Writes Qt's data member 'QV4::CompiledData::Location
+    QmlIR::Pragma::location'. Anything but what the member holds is refused
+    with 'TypeException'.
+    """
+    if not isinstance(value, QV4.CompiledData.Location):
+      raise TypeException('location', value, QV4.CompiledData.Location)
+    #  writes the data member QV4::CompiledData::Location
+    #      QmlIR::Pragma::location
+    self.uglySide.call(
+        'ritual_set_5QmlIR6Pragma8location', self._valueOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,9 +227,53 @@ class Pragma(CuteMixin, metaclass=MetaCute):
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def __copy__(self) -> Pragma:
+    """
+    Gives a new QmlIR::Pragma made by Qt's copy constructor: a C++
+    QmlIR::Pragma of its own, which Python owns, holding what this one holds.
+    """
+    return Pragma(self)
+
+  def __deepcopy__(self, memo: dict) -> Pragma:
+    """As '__copy__': C++ copies a QmlIR::Pragma whole."""
+    return Pragma(self)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @overload()
+  def __init__(self) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Pragma::Pragma()', which is called
+    at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-pragma.html#Pragma
+    """
+    #  QmlIR::Pragma::Pragma()
+    self._noteCreation(Pragma, lambda: Rituals.call(
+        'ritual_ZN5QmlIR6PragmaC1Ev',
+    ))
+
+  @overload(THIS)
+  def __init__(self, other: Pragma) -> None:
+    """
+    Notes what was given, for Qt's 'QmlIR::Pragma::Pragma(const QmlIR::Pragma
+    &other)', which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qmlir-pragma.html#Pragma
+
+    Parameters
+    ----------
+
+    other : Pragma
+      Passed on as a value: Qt reads the C++ QmlIR::Pragma, which stays
+      Python's own.
+    """
+    #  QmlIR::Pragma::Pragma(const QmlIR::Pragma &other)
+    self._noteCreation(Pragma, lambda: Rituals.call(
+        'ritual_ZN5QmlIR6PragmaC1ERKS0_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -186,3 +294,16 @@ class Pragma(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+#  Qt's 'QList<QmlIR::Pragma *>': the list of QmlIR::Pragma, which
+#  'QList[Pragma]' gives. It is made here, so that there is one as soon as
+#  there can be a QmlIR::Pragma.
+QList.createKind(
+    Pragma, 'address',
+    make='ritual_list_make_QmlIR__Pragma_ptr',
+    add='ritual_list_add_QmlIR__Pragma_ptr',
+    size='ritual_list_size_QmlIR__Pragma_ptr',
+    at='ritual_list_at_QmlIR__Pragma_ptr',
+    drop='ritual_list_drop_QmlIR__Pragma_ptr',
+)

@@ -16,6 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 
 from ..cute import WAIT
 from ..QtCore import QAbstractDynamicMetaObject
@@ -53,7 +54,10 @@ class QQmlDelegateModelAttachedMetaObject(QAbstractDynamicMetaObject):
   Every function of Qt's QQmlDelegateModelAttachedMetaObject that has a
   ritual and that Python can call so far, 1 name in all: 'objectDestroyed'.
   None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  that gives one back. The data members of Qt's
+  QQmlDelegateModelAttachedMetaObject that Python can read are attributes, 4
+  in all: 'metaType', 'metaObject', 'memberPropertyOffset',
+  'indexPropertyOffset'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,12 +105,74 @@ class QQmlDelegateModelAttachedMetaObject(QAbstractDynamicMetaObject):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QQmlDelegateModelAttachedMetaObject, each read
+  #  and written by rituals of its own. A member that is a value of a class
+  #  is read in place: what reading it gives stands for the member itself, so
+  #  a change made through it changes this object, as in C++. One that cannot
+  #  be changed has no function writing it, and writing it is refused.
+  metaType = Field()
+  metaObject = Field()
+  memberPropertyOffset = Field()
+  indexPropertyOffset = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @metaType.GET
+  def _getMetaType(self) -> Optional[QQmlDelegateModelItemMetaType]:
+    """
+    Reads Qt's data member 'QQmlDelegateModelItemMetaType *
+    QQmlDelegateModelAttachedMetaObject::metaType'.
+    """
+    #  reads the data member QQmlDelegateModelItemMetaType *const
+    #      QQmlDelegateModelAttachedMetaObject::metaType
+    address = self.uglySide.call(
+        'ritual_get_35QQmlDelegateModelAttachedMetaObject8metaType',
+    )
+    from . import QQmlDelegateModelItemMetaType
+    return QQmlDelegateModelItemMetaType._cuteAt(address)
+
+  @metaObject.GET
+  def _getMetaObject(self) -> Optional[QMetaObject]:
+    """
+    Reads Qt's data member 'QMetaObject *
+    QQmlDelegateModelAttachedMetaObject::metaObject'.
+    """
+    #  reads the data member QMetaObject *const
+    #      QQmlDelegateModelAttachedMetaObject::metaObject
+    address = self.uglySide.call(
+        'ritual_get_35QQmlDelegateModelAttachedMetaObject10metaObject',
+    )
+    return QMetaObject._cuteAt(address)
+
+  @memberPropertyOffset.GET
+  def _getMemberPropertyOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlDelegateModelAttachedMetaObject::memberPropertyOffset'.
+    """
+    #  reads the data member const int
+    #      QQmlDelegateModelAttachedMetaObject::memberPropertyOffset
+    return self.uglySide.call(
+        'ritual_get_35QQmlDelegateModelAttachedMetaObject20memberPropertyOf'
+        'fset',
+    )
+
+  @indexPropertyOffset.GET
+  def _getIndexPropertyOffset(self) -> int:
+    """
+    Reads Qt's data member 'int
+    QQmlDelegateModelAttachedMetaObject::indexPropertyOffset'.
+    """
+    #  reads the data member const int
+    #      QQmlDelegateModelAttachedMetaObject::indexPropertyOffset
+    return self.uglySide.call(
+        'ritual_get_35QQmlDelegateModelAttachedMetaObject19indexPropertyOff'
+        'set',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

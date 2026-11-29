@@ -512,3 +512,59 @@ void ritual_own_ZN19QQuickDialogPrivate11handleClickEP20QQuickAbstractButton(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  reads the data member int QQuickDialogPrivate::result
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickDialogPrivate6result(QQuickDialogPrivate *self) {
+  return self->result;
+}
+
+//  writes the data member int QQuickDialogPrivate::result
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDialogPrivate6result(
+    QQuickDialogPrivate *self,
+    int value) {
+  self->result = value;
+}
+
+//  reads the data member QQuickDialogButtonBox *
+//      QQuickDialogPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+QQuickDialogButtonBox *ritual_get_19QQuickDialogPrivate9buttonBox(
+    QQuickDialogPrivate *self) {
+  return self->buttonBox;
+}
+
+//  writes the data member QQuickDialogButtonBox *
+//      QQuickDialogPrivate::buttonBox
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDialogPrivate9buttonBox(
+    QQuickDialogPrivate *self,
+    QQuickDialogButtonBox *value) {
+  self->buttonBox = value;
+}
+
+//  reads the data member QPlatformDialogHelper::StandardButtons
+//      QQuickDialogPrivate::standardButtons
+extern "C" Q_DECL_EXPORT
+int ritual_get_19QQuickDialogPrivate15standardButtons(
+    QQuickDialogPrivate *self) {
+  return static_cast<int>(self->standardButtons.toInt());
+}
+
+//  writes the data member QPlatformDialogHelper::StandardButtons
+//      QQuickDialogPrivate::standardButtons
+extern "C" Q_DECL_EXPORT
+void ritual_set_19QQuickDialogPrivate15standardButtons(
+    QQuickDialogPrivate *self,
+    int value) {
+  self->standardButtons = QFlags<QPlatformDialogHelper::StandardButton>::fromInt(value);
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

@@ -68,6 +68,11 @@
     ],
     "ritual_ZN10QTextCodecD1Ev": ["nothing", "address"],
     "ritual_take_QTextCodec": ["bool", "address", "chars", "address"],
-    "ritual_drop_QTextCodec__QList_int": ["nothing", "address"]
+    "ritual_drop_QTextCodec__QList_int": ["nothing", "address"],
+    "ritual_list_make_QTextCodec_ptr": ["address"],
+    "ritual_list_add_QTextCodec_ptr": ["nothing", "address", "address"],
+    "ritual_list_size_QTextCodec_ptr": ["long long", "address"],
+    "ritual_list_at_QTextCodec_ptr": ["address", "address", "long long"],
+    "ritual_list_drop_QTextCodec_ptr": ["nothing", "address"]
   }
 }

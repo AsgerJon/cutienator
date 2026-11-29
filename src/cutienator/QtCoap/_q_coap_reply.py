@@ -62,8 +62,9 @@ class QCoapReply(QIODevice):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCoapReply::~QCoapReply()': the destructor: Python never removes a
     C++ QCoapReply.
-  - Qt's 'qint64 QCoapReply::readData(char *data, qint64 maxSize)': names
-    'char', which has no cute class yet.
+  - Qt's 'qint64 QCoapReply::readData(char *data, qint64 maxSize)': takes the
+    address of numbers Qt writes, 'char', and Python cannot know how many Qt
+    writes there.
   - Qt's 'const QCoapReplyPrivate *QCoapReply::d_func() const': takes in
     Python what 'QCoapReplyPrivate *QCoapReply::d_func()' takes.
 
@@ -491,9 +492,8 @@ class QCoapReply(QIODevice):
         'ritual_ZN10QCoapReply7abortedERK10QByteArray', self._valueOf(token),
     )
 
-  @overload(str, int)
-  @overload(NoneType, int)
-  def writeData(self, data: Optional[str], maxSize: int) -> int:
+  @overload(bytes)
+  def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QCoapReply::writeData(const char *data, qint64
     maxSize)'.
@@ -503,15 +503,13 @@ class QCoapReply(QIODevice):
     Parameters
     ----------
 
-    data : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    maxSize : int
-      Passed on as it is.
+    data : bytes
+      Passed on as Qt takes them: where the bytes begin, and how many there
+      are.
     """
     #  qint64 QCoapReply::writeData(const char *data, qint64 maxSize)
     return self.uglySide.call(
-        'ritual_ZN10QCoapReply9writeDataEPKcx', self._bytesOf(data), maxSize,
+        'ritual_ZN10QCoapReply9writeDataEPKcx', data, len(data),
     )
 
   def d_func(self) -> Optional[QCoapReplyPrivate]:

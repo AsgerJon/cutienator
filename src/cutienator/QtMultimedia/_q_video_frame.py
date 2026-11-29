@@ -11,10 +11,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
+from worktoy.desc import Field
 from worktoy.keenum import Kee
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
+from ..QtCore import Qt
 from . import QtVideo, QVideoFrameFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -146,8 +149,11 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QVideoFrame::PaintOptions yet. None can be made from
-    Python: one comes out of a function of another class that gives one back.
+    No function of Qt's QVideoFrame::PaintOptions yet. It can be made from
+    Python, in 2 ways; see '__init__'. The data members of Qt's
+    QVideoFrame::PaintOptions that Python can read are attributes, 3 in all:
+    'backgroundColor', 'aspectRatioMode', 'paintFlags'; see the section
+    'NAMESPACE'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -207,6 +213,15 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  Private Variables
 
     #  Public Variables
+    #  The data members of Qt's QVideoFrame::PaintOptions, each read and
+    #  written by rituals of its own. A member that is a value of a class is
+    #  read in place: what reading it gives stands for the member itself, so
+    #  a change made through it changes this object, as in C++. One that
+    #  cannot be changed has no function writing it, and writing it is
+    #  refused.
+    backgroundColor = Field()
+    aspectRatioMode = Field()
+    paintFlags = Field()
 
     #  Virtual Variables
 
@@ -214,9 +229,98 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @backgroundColor.GET
+    def _getBackgroundColor(self) -> QColor:
+      """
+      Reads Qt's data member 'QColor
+      QVideoFrame::PaintOptions::backgroundColor' in place: what it gives
+      stands for the member itself, and a change made through it changes this
+      QVideoFrame::PaintOptions. It keeps this object alive while it is held.
+      """
+      #  reads the data member QColor
+      #      QVideoFrame::PaintOptions::backgroundColor
+      address = self.uglySide.call(
+          'ritual_get_11QVideoFrame12PaintOptions15backgroundColor',
+      )
+      from ..QtGui import QColor
+      return QColor._cuteInside(address, self)
+
+    @aspectRatioMode.GET
+    def _getAspectRatioMode(self) -> Qt.AspectRatioMode:
+      """
+      Reads Qt's data member 'Qt::AspectRatioMode
+      QVideoFrame::PaintOptions::aspectRatioMode'.
+      """
+      #  reads the data member Qt::AspectRatioMode
+      #      QVideoFrame::PaintOptions::aspectRatioMode
+      return Qt.AspectRatioMode(self.uglySide.call(
+          'ritual_get_11QVideoFrame12PaintOptions15aspectRatioMode',
+      ))
+
+    @paintFlags.GET
+    def _getPaintFlags(self) -> PaintFlags:
+      """
+      Reads Qt's data member 'QVideoFrame::PaintOptions::PaintFlags
+      QVideoFrame::PaintOptions::paintFlags'.
+      """
+      #  reads the data member PaintFlags
+      #      QVideoFrame::PaintOptions::paintFlags
+      return QVideoFrame.PaintOptions.PaintFlags(self.uglySide.call(
+          'ritual_get_11QVideoFrame12PaintOptions10paintFlags',
+      ))
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @backgroundColor.SET
+    def _setBackgroundColor(self, value: QColor) -> None:
+      """
+      Writes Qt's data member 'QColor
+      QVideoFrame::PaintOptions::backgroundColor'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      from ..QtGui import QColor
+      if not isinstance(value, QColor):
+        raise TypeException('backgroundColor', value, QColor)
+      #  writes the data member QColor
+      #      QVideoFrame::PaintOptions::backgroundColor
+      self.uglySide.call(
+          'ritual_set_11QVideoFrame12PaintOptions15backgroundColor',
+          self._valueOf(value),
+      )
+
+    @aspectRatioMode.SET
+    def _setAspectRatioMode(self, value: Qt.AspectRatioMode) -> None:
+      """
+      Writes Qt's data member 'Qt::AspectRatioMode
+      QVideoFrame::PaintOptions::aspectRatioMode'. Anything but what the
+      member holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, Qt.AspectRatioMode):
+        raise TypeException('aspectRatioMode', value, Qt.AspectRatioMode)
+      #  writes the data member Qt::AspectRatioMode
+      #      QVideoFrame::PaintOptions::aspectRatioMode
+      self.uglySide.call(
+          'ritual_set_11QVideoFrame12PaintOptions15aspectRatioMode',
+          value.value,
+      )
+
+    @paintFlags.SET
+    def _setPaintFlags(self, value: PaintFlags) -> None:
+      """
+      Writes Qt's data member 'QVideoFrame::PaintOptions::PaintFlags
+      QVideoFrame::PaintOptions::paintFlags'. Anything but what the member
+      holds is refused with 'TypeException'.
+      """
+      if not isinstance(value, QVideoFrame.PaintOptions.PaintFlags):
+        raise TypeException(
+            'paintFlags', value, QVideoFrame.PaintOptions.PaintFlags)
+      #  writes the data member PaintFlags
+      #      QVideoFrame::PaintOptions::paintFlags
+      self.uglySide.call(
+          'ritual_set_11QVideoFrame12PaintOptions10paintFlags', value.value,
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -226,9 +330,60 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
     #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    def __copy__(self) -> PaintOptions:
+      """
+      Gives a new QVideoFrame::PaintOptions made by Qt's copy constructor: a
+      C++ QVideoFrame::PaintOptions of its own, which Python owns, holding
+      what this one holds.
+      """
+      return QVideoFrame.PaintOptions(self)
+
+    def __deepcopy__(self, memo: dict) -> PaintOptions:
+      """As '__copy__': C++ copies a QVideoFrame::PaintOptions whole."""
+      return QVideoFrame.PaintOptions(self)
+
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+    @overload()
+    def __init__(self) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVideoFrame::PaintOptions::PaintOptions()', which is called at the
+      first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvideoframe-paintoptions.html#PaintOptions
+      """
+      #  QVideoFrame::PaintOptions::PaintOptions()
+      self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.call(
+          'ritual_ZN11QVideoFrame12PaintOptionsC1Ev',
+      ))
+
+    @overload(THIS)
+    def __init__(self, other: QVideoFrame.PaintOptions) -> None:
+      """
+      Notes what was given, for Qt's
+      'QVideoFrame::PaintOptions::PaintOptions(const
+      QVideoFrame::PaintOptions &other)', which is called at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qvideoframe-paintoptions.html#PaintOptions
+
+      Parameters
+      ----------
+
+      other : QVideoFrame.PaintOptions
+        Passed on as a value: Qt reads the C++ QVideoFrame::PaintOptions,
+        which stays Python's own.
+      """
+      #  QVideoFrame::PaintOptions::PaintOptions(const
+      #      QVideoFrame::PaintOptions &other)
+      self._noteCreation(QVideoFrame.PaintOptions, lambda: Rituals.call(
+          'ritual_ZN11QVideoFrame12PaintOptionsC1ERKS0_',
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -730,6 +885,17 @@ class QVideoFrame(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def __copy__(self) -> QVideoFrame:
+    """
+    Gives a new QVideoFrame made by Qt's copy constructor: a C++ QVideoFrame
+    of its own, which Python owns, holding what this one holds.
+    """
+    return QVideoFrame(self)
+
+  def __deepcopy__(self, memo: dict) -> QVideoFrame:
+    """As '__copy__': C++ copies a QVideoFrame whole."""
+    return QVideoFrame(self)
 
   @overload(THIS)
   def __eq__(self, other: QVideoFrame) -> bool:

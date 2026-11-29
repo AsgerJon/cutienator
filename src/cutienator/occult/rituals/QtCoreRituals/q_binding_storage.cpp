@@ -111,3 +111,43 @@ QtPrivate::QPropertyBindingData *ritual_ZN15QBindingStorage18bindingData_helperE
     bool create) {
   return self->bindingData_helper(data, create);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  QBindingStorage::QBindingStorage(const QBindingStorage &other)
+extern "C" Q_DECL_EXPORT
+QBindingStorage *ritual_ZN15QBindingStorageC1ERKS_(
+    const QBindingStorage *other) {
+  return new QBindingStorage(*other);
+}
+
+//  reads the data member QBindingStorageData * QBindingStorage::d
+extern "C" Q_DECL_EXPORT
+QBindingStorageData *ritual_get_15QBindingStorage1d(QBindingStorage *self) {
+  return self->d;
+}
+
+//  writes the data member QBindingStorageData * QBindingStorage::d
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QBindingStorage1d(
+    QBindingStorage *self,
+    QBindingStorageData *value) {
+  self->d = value;
+}
+
+//  reads the data member QBindingStatus * QBindingStorage::bindingStatus
+extern "C" Q_DECL_EXPORT
+QBindingStatus *ritual_get_15QBindingStorage13bindingStatus(
+    QBindingStorage *self) {
+  return self->bindingStatus;
+}
+
+//  writes the data member QBindingStatus * QBindingStorage::bindingStatus
+extern "C" Q_DECL_EXPORT
+void ritual_set_15QBindingStorage13bindingStatus(
+    QBindingStorage *self,
+    QBindingStatus *value) {
+  self->bindingStatus = value;
+}

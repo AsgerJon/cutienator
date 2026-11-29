@@ -77,3 +77,24 @@ bool ritual_ZNK17QtProtobufPrivate31QProtobufLazyMessagePointerBasecvbEv(
     const QtProtobufPrivate::QProtobufLazyMessagePointerBase *self) {
   return self->operator bool();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+//  reads the data member QProtobufMessage *
+//      QtProtobufPrivate::QProtobufLazyMessagePointerBase::m_ptr
+extern "C" Q_DECL_EXPORT
+QProtobufMessage *ritual_get_17QtProtobufPrivate31QProtobufLazyMessagePointerBase5m_ptr(
+    QtProtobufPrivate::QProtobufLazyMessagePointerBase *self) {
+  return self->m_ptr;
+}
+
+//  writes the data member QProtobufMessage *
+//      QtProtobufPrivate::QProtobufLazyMessagePointerBase::m_ptr
+extern "C" Q_DECL_EXPORT
+void ritual_set_17QtProtobufPrivate31QProtobufLazyMessagePointerBase5m_ptr(
+    QtProtobufPrivate::QProtobufLazyMessagePointerBase *self,
+    QProtobufMessage *value) {
+  self->m_ptr = value;
+}

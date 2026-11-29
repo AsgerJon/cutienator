@@ -15,6 +15,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
+from worktoy.desc import Field
+from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin
 from ..occult import Rituals
@@ -46,7 +48,9 @@ class QmlPressureSensor(QmlSensor):
 
   Every function of Qt's QmlPressureSensor that has a ritual and that Python
   can call so far, 4 names in all: 'metaObject', 'tr', 'sensor',
-  'createReading'. It can be made from Python, in 1 way; see '__init__'.
+  'createReading'. It can be made from Python, in 1 way; see '__init__'. The
+  data members of Qt's QmlPressureSensor that Python can read are attributes,
+  1 in all: 'm_sensor'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -144,12 +148,28 @@ class QmlPressureSensor(QmlSensor):
   #  Private Variables
 
   #  Public Variables
+  #  The data members of Qt's QmlPressureSensor, each read and written by
+  #  rituals of its own. A member that is a value of a class is read in
+  #  place: what reading it gives stands for the member itself, so a change
+  #  made through it changes this object, as in C++. One that cannot be
+  #  changed has no function writing it, and writing it is refused.
+  m_sensor = Field()
 
   #  Virtual Variables
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.GET
+  def _getM_sensor(self) -> Optional[QPressureSensor]:
+    """
+    Reads Qt's data member 'QPressureSensor * QmlPressureSensor::m_sensor'.
+    """
+    #  reads the data member QPressureSensor * QmlPressureSensor::m_sensor
+    address = self.uglySide.call('ritual_get_17QmlPressureSensor8m_sensor')
+    from ..QtSensors import QPressureSensor
+    return QPressureSensor._cuteAt(address)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -217,6 +237,20 @@ class QmlPressureSensor(QmlSensor):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  @m_sensor.SET
+  def _setM_sensor(self, value: QPressureSensor) -> None:
+    """
+    Writes Qt's data member 'QPressureSensor * QmlPressureSensor::m_sensor'.
+    Anything but what the member holds is refused with 'TypeException'.
+    """
+    from ..QtSensors import QPressureSensor
+    if not isinstance(value, (QPressureSensor, NoneType)):
+      raise TypeException('m_sensor', value, QPressureSensor, NoneType)
+    #  writes the data member QPressureSensor * QmlPressureSensor::m_sensor
+    self.uglySide.call(
+        'ritual_set_17QmlPressureSensor8m_sensor', self._addressOf(value),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -553,3 +553,178 @@ void ritual_drop_QQuickApplicationWindowPrivate__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
+//  what the compiler writes itself, data members, lists, and lists
+//  in the place of an address and a count.
+
+#include <QtCore/qlocale.h>
+
+//  QQuickApplicationWindowPrivate::QQuickApplicationWindowPrivate()
+extern "C" Q_DECL_EXPORT
+QQuickApplicationWindowPrivate *ritual_ZN30QQuickApplicationWindowPrivateC1Ev() {
+  return new CuteQQuickApplicationWindowPrivate();
+}
+
+//  reads the data member QQuickControl *
+//      QQuickApplicationWindowPrivate::control
+extern "C" Q_DECL_EXPORT
+QQuickControl *ritual_get_30QQuickApplicationWindowPrivate7control(
+    QQuickApplicationWindowPrivate *self) {
+  return self->control;
+}
+
+//  writes the data member QQuickControl *
+//      QQuickApplicationWindowPrivate::control
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate7control(
+    QQuickApplicationWindowPrivate *self,
+    QQuickControl *value) {
+  self->control = value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickApplicationWindowPrivate::menuBar
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_30QQuickApplicationWindowPrivate7menuBar(
+    QQuickApplicationWindowPrivate *self) {
+  return self->menuBar;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickApplicationWindowPrivate::menuBar
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate7menuBar(
+    QQuickApplicationWindowPrivate *self,
+    QQuickItem *value) {
+  self->menuBar = value;
+}
+
+//  reads the data member QQuickItem * QQuickApplicationWindowPrivate::header
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_30QQuickApplicationWindowPrivate6header(
+    QQuickApplicationWindowPrivate *self) {
+  return self->header;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickApplicationWindowPrivate::header
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate6header(
+    QQuickApplicationWindowPrivate *self,
+    QQuickItem *value) {
+  self->header = value;
+}
+
+//  reads the data member QQuickItem * QQuickApplicationWindowPrivate::footer
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_30QQuickApplicationWindowPrivate6footer(
+    QQuickApplicationWindowPrivate *self) {
+  return self->footer;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickApplicationWindowPrivate::footer
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate6footer(
+    QQuickApplicationWindowPrivate *self,
+    QQuickItem *value) {
+  self->footer = value;
+}
+
+//  reads the data member QFont QQuickApplicationWindowPrivate::font
+extern "C" Q_DECL_EXPORT
+QFont *ritual_get_30QQuickApplicationWindowPrivate4font(
+    QQuickApplicationWindowPrivate *self) {
+  return &self->font;
+}
+
+//  writes the data member QFont QQuickApplicationWindowPrivate::font
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate4font(
+    QQuickApplicationWindowPrivate *self,
+    const QFont *value) {
+  self->font = *value;
+}
+
+//  reads the data member QLocale QQuickApplicationWindowPrivate::locale
+extern "C" Q_DECL_EXPORT
+QLocale *ritual_get_30QQuickApplicationWindowPrivate6locale(
+    QQuickApplicationWindowPrivate *self) {
+  return &self->locale;
+}
+
+//  writes the data member QLocale QQuickApplicationWindowPrivate::locale
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate6locale(
+    QQuickApplicationWindowPrivate *self,
+    const QLocale *value) {
+  self->locale = *value;
+}
+
+//  reads the data member QQuickItem *
+//      QQuickApplicationWindowPrivate::activeFocusControl
+extern "C" Q_DECL_EXPORT
+QQuickItem *ritual_get_30QQuickApplicationWindowPrivate18activeFocusControl(
+    QQuickApplicationWindowPrivate *self) {
+  return self->activeFocusControl;
+}
+
+//  writes the data member QQuickItem *
+//      QQuickApplicationWindowPrivate::activeFocusControl
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate18activeFocusControl(
+    QQuickApplicationWindowPrivate *self,
+    QQuickItem *value) {
+  self->activeFocusControl = value;
+}
+
+//  reads the data member bool QQuickApplicationWindowPrivate::insideRelayout
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickApplicationWindowPrivate14insideRelayout(
+    QQuickApplicationWindowPrivate *self) {
+  return self->insideRelayout;
+}
+
+//  writes the data member bool
+//      QQuickApplicationWindowPrivate::insideRelayout
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate14insideRelayout(
+    QQuickApplicationWindowPrivate *self,
+    bool value) {
+  self->insideRelayout = value;
+}
+
+//  reads the data member bool
+//      QQuickApplicationWindowPrivate::hasBackgroundWidth
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickApplicationWindowPrivate18hasBackgroundWidth(
+    QQuickApplicationWindowPrivate *self) {
+  return self->hasBackgroundWidth;
+}
+
+//  writes the data member bool
+//      QQuickApplicationWindowPrivate::hasBackgroundWidth
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate18hasBackgroundWidth(
+    QQuickApplicationWindowPrivate *self,
+    bool value) {
+  self->hasBackgroundWidth = value;
+}
+
+//  reads the data member bool
+//      QQuickApplicationWindowPrivate::hasBackgroundHeight
+extern "C" Q_DECL_EXPORT
+bool ritual_get_30QQuickApplicationWindowPrivate19hasBackgroundHeight(
+    QQuickApplicationWindowPrivate *self) {
+  return self->hasBackgroundHeight;
+}
+
+//  writes the data member bool
+//      QQuickApplicationWindowPrivate::hasBackgroundHeight
+extern "C" Q_DECL_EXPORT
+void ritual_set_30QQuickApplicationWindowPrivate19hasBackgroundHeight(
+    QQuickApplicationWindowPrivate *self,
+    bool value) {
+  self->hasBackgroundHeight = value;
+}
